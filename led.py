@@ -46,7 +46,7 @@ class E:
     def mid(s):
         x0, y0, x1, y1 = s.box(); return (x0 + x1 + 1) / 2, (y0 + y1 + 1) / 2
 
-PCOAL = {(38, 48), (38, 52), (41, 45), (47, 42), (44, 50), (33, 48), (38, 46), (42, 44)}
+PCOAL = {(38, 48), (38, 52), (41, 45), (47, 42), (44, 50), (33, 48), (38, 46), (42, 44), (34, 52), (45, 50)}
 def priority(p):
     """A pole of the coal station's own grid?"""
     return p.name in REACH and (98 <= p.x <= 140 and -36 <= p.y <= 1 or (p.x, p.y) in PCOAL or getattr(p, "net", "") == "power")

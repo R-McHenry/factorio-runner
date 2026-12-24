@@ -1,0 +1,16 @@
+fkp 3 fuel3
+cover power
+w 0 copper w/medium6517 w/medium5642
+w 1 copper w/medium970 w/medium6517
+w 2 copper w/medium5641 w/medium6517
+w 3 red w/medium6517 w/medium5642
+w 4 red w/medium6517 w/long6516
+w 5 copper w/medium5642 w/medium5641
+w 6 copper w/medium970 w/medium5641
+w 7 copper w/medium970 w/medium5642
+w 8 red w/medium5642 w/medium5641
+e w/long6516 long-handed-inserter 33,52 circuit_enabled=true circuit_condition='{"comparator":">","constant":300,"first_signal":{"name":"coal","type":"item"}}'
+e w/medium5641 medium-electric-pole 38,48
+e w/medium5642 medium-electric-pole 38,52
+e w/medium6517 medium-electric-pole 34,52
+e w/medium970 medium-electric-pole 33,48

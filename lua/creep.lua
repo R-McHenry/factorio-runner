@@ -1,0 +1,2 @@
+-- the nests within R of X,Y: their middle, how many, and the turrets' ground: creep X Y R
+local w=ARGS.words local s=game.surfaces.nauvis local n,sx,sy=0,0,0 for _,e in pairs(s.find_entities_filtered{force="enemy",type={"unit-spawner","turret"},position={tonumber(w[1]),tonumber(w[2])},radius=tonumber(w[3])}) do n=n+1 sx=sx+e.position.x sy=sy+e.position.y end rcon.print(n.." at "..(n>0 and math.floor(sx/n)..","..math.floor(sy/n) or "-"))
