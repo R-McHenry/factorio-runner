@@ -1,0 +1,46 @@
+fkp 3 flat
+cover w
+e +w/i_i_0 requester-chest 72,90 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"engine-unit","quality":"normal","comparator":"=","count":20},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"=","count":40}]}]}'
+e +w/i_i_1 inserter 72,89 S
+e +w/i_i_2 inserter 70,87 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-engine-unit"},"comparator":"<","constant":300}'
+e +w/i_i_3 passive-provider-chest 69,87
+e +w/i_i_4 inserter 78,93 E
+e +w/i_i_5 inserter 74,93 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":100}'
+e +w/i_i_6 passive-provider-chest 73,93
+e +w/wz__h_g0 pipe-to-ground 80,84 S
+e +w/wz__h_g1 pipe-to-ground 80,77
+e +w/wz__h_p0 pipe 79,85
+e +w/wz__h_p1 pipe 80,85
+e +w/wz__h_p2 pipe 80,76
+e +w/wz__l_g0 pipe-to-ground 82,89 S
+e +w/wz__l_g1 pipe-to-ground 82,79
+e +w/wz__l_p0 pipe 79,91
+e +w/wz__l_p1 pipe 80,91
+e +w/wz__l_p2 pipe 80,90
+e +w/wz__l_p3 pipe 81,90
+e +w/wz__l_p4 pipe 82,90
+e +w/wz__l_p5 pipe 82,78
+e +w/wz__l_p6 pipe 82,77
+e +w/wz__l_p7 pipe 82,76
+e +w/wz__l_p8 pipe 82,75
+e +w/wz__l_p9 pipe 82,74
+e +w/wz__l_p10 pipe 82,73
+e +w/wz__l_p11 pipe 76,91
+e +w/wz__l_p12 pipe 77,91
+e +w/wz__l_p13 pipe 78,91
+e +w/wz__lo_p0 pipe 72,85
+e +w/wz__lo_p1 pipe 73,85
+e +w/wz__lo_p2 pipe 74,85
+e +w/wz__lo_p3 pipe 75,85
+e +w/wz__lo_p4 pipe 76,85
+e +w/wz__lo_p5 pipe 77,85
+e +w/wz__lo_p6 pipe 77,86
+e +w/wz__lo_p7 pipe 77,87
+e +w/wz__lo_p8 pipe 77,88
+e +w/wz__lo_p9 pipe 77,89
+e +w/wz__lo_p10 pipe 78,89
+e +w/wz__lo_p11 pipe 79,89
+e +w/wz_ee_m_m assembling-machine-2 72,87 recipe=electric-engine-unit
+e +w/wz_lu_m_m chemical-plant 80,87 recipe=lubricant
+e +w/wz_rf_m_m assembling-machine-2 76,93 recipe=rocket-fuel
+e +w/wz_sf_m_m chemical-plant 80,93 recipe=solid-fuel-from-light-oil

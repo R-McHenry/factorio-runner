@@ -1,0 +1,16 @@
+# What the island used to send: electric engines from heavy oil's lubricant, rocket fuel from light oil. South of the coal belt.
+import ChemPlant from "machines.fk"
+module Wet<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=$recipe> @(0, 0)
+  port fin: in @m.fluid1
+  port fout: out @m.fluid2
+}
+lu = ChemPlant<recipe=lubricant> @(80, 87)
+ee = Wet<recipe=electric-engine-unit> @(72, 87)
+sf = ChemPlant<recipe=solid-fuel-from-light-oil> @(80, 93)
+rf = Wet<recipe=rocket-fuel> @(76, 93)
+port heavy: in heavy-oil @(80, 76, w) rate=5/s
+port light: in light-oil @(82, 73, n) rate=5/s
+net h: heavy -> lu.in1
+net lo: lu.out1 -> ee.fin
+net l: light -> sf.in1, rf.fin

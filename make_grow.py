@@ -8,7 +8,7 @@ RQ = lambda x, y, **k: n_.put("n", "requester-chest", x, y, attrs=asks_attr({a.r
 RQ(107, 65, logistic_robot=10); n_.put("n", "inserter", 106, 65, "E")      # new robots go straight into the port
 RQ(108, 57, iron_plate=50, copper_plate=50); n_.put("n", "inserter", 108, 58, "N"); n_.put("n", "inserter", 110, 60, "W", limit_attr("battery", 200)); n_.put("n", "passive-provider-chest", 111, 60)
 c_ = Draw("c_"); c_.put("c", "inserter", 128, 22, "E"); c_.put("c", "passive-provider-chest", 127, 22); save(c_.layout(), "cable_out")
-S6 = {"electric-engine-unit": 250, "assembling-machine-2": 8, "space-science-pack": 1000, "requester-chest": 1, "passive-provider-chest": 6}; K6 = {"space-platform-foundation": 12}
+S6 = {"electric-engine-unit": 130, "assembling-machine-2": 8, "space-science-pack": 500}; K6 = {"space-platform-foundation": 12}
 if __name__ == "__main__":
     V.on_vulcanus(); isle.ROCKS = frozenset(); isle.HARD = frozenset(); hand = n_.layout()
     if f := list(invariant_clash(hand)): print("CLASH inside", f[:5])
@@ -20,7 +20,9 @@ if __name__ == "__main__":
     w = merge(only(WW, old), merge(new, flat(c.layout, "nq_"))); at_ = lambda k: min(tuple(q) for q in w.cells(CAT, w.entities[k])); mine = {k for k, e in w.entities.items() if is_pole(e)} - old
     door = {k for k in old if any((at_(k)[0] - at_(m)[0]) ** 2 + (at_(k)[1] - at_(m)[1]) ** 2 <= 81 for m in mine)}
     save(only(w, mine | door), "grow_poles"); save(only(w, set(w.entities) - old - mine), "grow"); write_layout(merge(WW, only(w, set(w.entities) - old)), os.path.join(OUT, "world_grow.fkp")); print(bill(only(w, set(w.entities) - old)))
-    trip6 = ["sixth: game --file lua/route.lua name=raft nauvis:" + ABOARD({**S6, **K6}) + ",carbon>240,firearm-magazine>1750 vulcanus:quiet>36000",
+    pw = Draw("d_"); pw.put("pad3", "cargo-landing-pad", 40, -38, attrs=asks_attr({"iron-ore": 200, "ice": 230, "iron-plate": 140, "refined-concrete": 51})); save(pw.layout(), "pad_nowhite")
+    trip6 = ["paste out/pad_nowhite.fkp @0,0 ghosts force      # the pad asked for white packs and took them off the raft again as fast as they went up",
+     "sixth: game --file lua/route.lua name=raft nauvis:" + ABOARD({**S6, **K6}) + ",carbon>240,firearm-magazine>1750 vulcanus:quiet>36000",
      "on topups repeat 1m when done sixth do game --file lua/topup.lua x=-70 y=-34 platform=raft " + kv({**S6, **K6}), vpad("grow_pad", {**S6, "carbon": 260}).strip(),
      "on unloads repeat 1m when done sixth do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=" + ",".join([*S6, "carbon"])]
     big = {"steel-plate": 1000, "concrete": 1000, "pipe": 100, "processing-unit": 200, "electric-engine-unit": 200}
@@ -30,3 +32,4 @@ if __name__ == "__main__":
      "[ at +10m"] + vjob("W", "rocket-silo", 1, big, base=V5) + POLE + ["  silo: paste out/town_silo.fkp @0,0 ghosts on vulcanus", "  when built silo", "  save second_silo"] + vjob("W", "steel-chest", 40, {}, base=V5) + POLE + ["]",
      "[ at +5s"] + [l for _ in range(8) for l in fetch(45)] + ["  save grow_ends", "  stop", "]", "end 3000m", ""]
     open(os.path.join(HERE, "grow.plan"), "w").write("\n".join(plan))
+    open(os.path.join(HERE, "grow2.plan"), "w").write("\n".join(["# grow.plan again, from the save grow_half, with the pad and the cargo put right."] + ["from grow_half"] + plan[2:]))

@@ -1,0 +1,36 @@
+"""Stage 14 as it was really played (vita.plan, from grow_half): the calcite deposit's rich ground, and everything the town still had from the island made on Vulcanus."""
+from make_grow import *
+WG = read_layout(os.path.join(OUT, "world_grow.fkp"))
+z = Draw("z_")
+for y in range(72, 91): z.put("z", "transport-belt", 168, y, "N")
+for y in range(74, 90, 3): z.put("z", "electric-mining-drill", 166, y, "E", "resource=calcite"); z.put("z", "electric-mining-drill", 170, y, "W", "resource=calcite")
+i_ = Draw("i_"); I = lambda x, y, f, a="": i_.put("i", "inserter", x, y, f, a)
+i_.put("i", "requester-chest", 72, 90, attrs=asks_attr({"engine-unit": 20, "electronic-circuit": 40})); I(72, 89, "S"); I(70, 87, "E", limit_attr("electric-engine-unit", 300)); i_.put("i", "passive-provider-chest", 69, 87)
+I(78, 93, "E"); I(74, 93, "E", limit_attr("rocket-fuel", 100)); i_.put("i", "passive-provider-chest", 73, 93)
+def stage(hand, name, world_, pipes=None):
+    if f := list(invariant_clash(hand)): print("CLASH inside", f[:5])
+    if c := cells(hand) & cells(world_): print("CLASH", name, sorted(c)[:9])
+    new = merge(hand, pipes) if pipes else hand; old = {k for k, e in world_.entities.items() if is_pole(e)}
+    c = place_poles(merge(only(world_, old), new), pole="medium-electric-pole", standing=sorted(old), keep_off=frozenset(cells(world_)))
+    for f in c.findings: print("   ", "warn" if f.warning else "POLE", f.code, f.where, f.msg[:200])
+    w = merge(only(world_, old), merge(new, flat(c.layout, name + "q_"))); at_ = lambda k: min(tuple(q) for q in w.cells(CAT, w.entities[k])); mine = {k for k, e in w.entities.items() if is_pole(e)} - old
+    door = {k for k in old if any((at_(k)[0] - at_(m)[0]) ** 2 + (at_(k)[1] - at_(m)[1]) ** 2 <= 81 for m in mine)}
+    save(only(w, mine | door), name + "_poles"); save(only(w, set(w.entities) - old - mine), name); print(name, bill(only(w, set(w.entities) - old))); return merge(world_, only(w, set(w.entities) - old))
+if __name__ == "__main__":
+    V.on_vulcanus(); isle.ROCKS = frozenset(); isle.HARD = frozenset()
+    w1 = stage(z.layout(), "calcite2", WG)
+    w2 = stage(i_.layout(), "works2", w1, routed("works2.fk", "wz_", merge(w1, i_.layout()), window=(66, 72, 90, 98), reserve=False)); write_layout(w2, os.path.join(OUT, "world_vita.fkp"))
+    M = lambda side, item, n, at_: [f"[ at +{at_}"] + vjob(side, item, n, {}, base=V5) + POLE + ["]"]
+    S7 = {"space-science-pack": 1000}
+    seventh = ["paste out/pad_nowhite.fkp @0,0 ghosts force", "seventh: game --file lua/route.lua name=raft nauvis:space-science-pack>999,carbon>240,firearm-magazine>1750 vulcanus:quiet>36000",
+     "on topups repeat 1m when done seventh do game --file lua/topup.lua x=-70 y=-34 platform=raft space-science-pack=1000", vpad("vita_pad", {"space-science-pack": 1000, "carbon": 260, "electric-mining-drill": 2, "plastic-bar": 400, "sulfur": 300, "electric-engine-unit": 20}).strip(),
+     "on unloads repeat 1m when done seventh do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=space-science-pack,carbon"]
+    big = {"steel-plate": 1000, "concrete": 1000, "pipe": 100, "processing-unit": 200, "electric-engine-unit": 200}
+    plan = ["# Stage 14 (written by make_vita.py): calcite, engines, rocket fuel, robots and a silo, all made on Vulcanus.", "from grow_half", *seventh,
+     "decon 104,74,112,82 on vulcanus      # its four empty places took the assembler every time an arm of the workshop changed its work",
+     "paste out/calcite2_poles.fkp @0,0 ghosts force on vulcanus", "paste out/calcite2.fkp @0,0 ghosts force on vulcanus", "paste out/works2_poles.fkp @0,0 ghosts force on vulcanus", "paste out/works2.fkp @0,0 ghosts force on vulcanus",
+     *M("S", "electric-mining-drill", 14, "2m"), *M("S", "assembling-machine-1", 20, "12m"), *M("S", "assembling-machine-2", 10, "20m"),
+     "[ at +40m", "  paste out/grow_poles.fkp @0,0 ghosts force on vulcanus", "  grown: paste out/grow.fkp @0,0 ghosts force on vulcanus", "  when built grown", "  save grown", "]",
+     "[ at +3h"] + vjob("S", "rocket-silo", 1, big, base=V5) + ["  silo: paste out/town_silo.fkp @0,0 ghosts on vulcanus", "  when built silo", "  save second_silo", "]",
+     "[ at +5s"] + [l for _ in range(8) for l in fetch(45)] + ["  save vita_ends", "  stop", "]", "end 3000m", ""]
+    open(os.path.join(HERE, "vita.plan"), "w").write("\n".join(plan))

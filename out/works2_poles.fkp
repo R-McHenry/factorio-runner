@@ -1,0 +1,9 @@
+fkp 3 flat
+cover w
+w 0 copper +w/kq__power_p2 +w/works2q__power_p2
+w 0 copper +w/works2q__power_p0 +w/works2q__power_p1
+w 0 copper +w/works2q__power_p1 +w/works2q__power_p2
+e +w/kq__power_p2 medium-electric-pole 73,78 power=0
+e +w/works2q__power_p0 medium-electric-pole 76,90 power=0
+e +w/works2q__power_p1 medium-electric-pole 73,90 power=0
+e +w/works2q__power_p2 medium-electric-pole 71,83 power=0

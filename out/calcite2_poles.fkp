@@ -1,0 +1,15 @@
+fkp 3 flat
+cover w
+w 0 copper +w/calcite2q__power_p0 +w/calcite2q__power_p1
+w 0 copper +w/calcite2q__power_p0 +w/calcite2q__power_p2
+w 0 copper +w/calcite2q__power_p0 +w/calcite2q__power_p5
+w 0 copper +w/calcite2q__power_p1 +w/calcite2q__power_p3
+w 0 copper +w/calcite2q__power_p4 +w/calcite2q__power_p5
+w 0 copper +w/calcite2q__power_p4 +w/vc__power_p5
+e +w/calcite2q__power_p0 medium-electric-pole 164,81 power=0
+e +w/calcite2q__power_p1 medium-electric-pole 172,81 power=0
+e +w/calcite2q__power_p2 medium-electric-pole 164,85 power=0
+e +w/calcite2q__power_p3 medium-electric-pole 172,85 power=0
+e +w/calcite2q__power_p4 medium-electric-pole 167,72 power=0
+e +w/calcite2q__power_p5 medium-electric-pole 164,72 power=0
+e +w/vc__power_p5 medium-electric-pole 166,67 power=0
