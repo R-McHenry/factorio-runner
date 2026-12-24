@@ -420,3 +420,29 @@ h = site.layer("caltap"); h.add("inserter", -78, 36, "W", **filters(["calcite"])
 h.pole(-77, 35); polechain(h, (-59, 40), (-77, 35)); h.write()
 # -- 24: calcite in earnest: the first drills stood on the edge of the field and dug it out in thirty hours
 c = site.layer("calc2"); drills(c, 161, 7, 90, 0); c.belt([(181, 90), (159, 90)]); c.write()
+# -- 25: tungsten. Two foundries west of the steam plant: plates straight off the ore belt, and metallurgic packs from a chest; the rest of the ore into a chest for the carbide bench
+t = site.layer("tung")
+t.add("foundry", 40, -54, "S", recipe="tungsten-plate"); t.add("foundry", 32, -54, "S", recipe="metallurgic-science-pack")
+t.line("pipe", 31, -57, 33, -57); t.line("pipe", 39, -57, 41, -57)
+t.add("fast-inserter", 37, -54, "W", **filters(["tungsten-ore"])); t.add("fast-inserter", 38, -51, "N", **below("tungsten-plate", 1000)); t.add("passive-provider-chest", 38, -50)
+t.add("requester-chest", 32, -50, **requests({"tungsten-carbide": 60, "tungsten-plate": 40})); t.add("fast-inserter", 32, -51, "S")
+t.add("fast-inserter", 34, -51, "N", **below("metallurgic-science-pack", 1000)); t.add("passive-provider-chest", 34, -50)
+t.add("fast-inserter", 36, -48, "N", **below("tungsten-ore", 2000)); t.add("passive-provider-chest", 36, -47); t.pole(37, -51); t.pole(33, -51); t.belt([(36, -58), (36, -49)]); t.write()
+i = site.layer("tungpipe")
+i.line("pipe", 30, -59, 30, -57); tube(i, (10, -61), (38, -57), keep=[(x, -61) for x in range(24, 37)]); i.write()
+U4 = [(x, y) for x in range(-100, 33) for y in range(-194, -128)]        # demolisher 4 sleeps here; the field itself is under number 3, asleep far to the east: neither has ever minded what is built
+o = site.layer("tungroad"); p = way(site, (-28, -230), (36, -59), first=0, keep=U4); print("  tungsten", road(o, p), p); o.write()
+def spot(x, y, r=9):
+    """the free 4x4 with a free cell beside it nearest to x,y"""
+    ok = lambda a, b: all((u, v) not in site.cells and (u, v) not in ground() for u in range(a - 2, a + 3) for v in range(b - 2, b + 2))
+    return min((math.dist((a, b), (x, y)), a, b) for a in range(x - r, x + r + 1) for b in range(y - r, y + r + 1) if ok(a, b))[1:]
+q = site.layer("tungports"); last = (43, -57)
+for w in ((38, -77), (40, -126), (42, -170), (50, -208), (4, -223)):
+    a, b = spot(*w); print("  port", a, b); q.add("roboport", a, b); polechain(q, last, (a + 2, b), keep=U4); q.pole(a + 2, b); last = (a + 2, b)
+q.write()
+m = site.layer("tungmine")
+for x in (-33, -38, -43, -48):
+    m.add("big-mining-drill", x, -233, "S"); m.add("big-mining-drill", x, -227, "N")
+m.belt([(-50, -230), (-29, -230)]); 
+polechain(m, last, (-30, -231)); m.pole(-30, -231)
+m.write()

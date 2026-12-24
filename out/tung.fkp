@@ -1,0 +1,35 @@
+fkp 3 tung
+e tung1 foundry 40,-54 S recipe=tungsten-plate
+e tung2 foundry 32,-54 S recipe=metallurgic-science-pack
+e tung3 pipe 31,-57
+e tung4 pipe 32,-57
+e tung5 pipe 33,-57
+e tung6 pipe 39,-57
+e tung7 pipe 40,-57
+e tung8 pipe 41,-57
+e tung9 fast-inserter 37,-54 W filters='[{"comparator":"=","index":1,"name":"tungsten-ore","quality":"normal"}]' use_filters=true
+e tung10 fast-inserter 38,-51 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"tungsten-plate","type":"item"}}'
+e tung11 passive-provider-chest 38,-50
+e tung12 requester-chest 32,-50 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"tungsten-plate","quality":"normal"}],"index":1}]}'
+e tung13 fast-inserter 32,-51 S
+e tung14 fast-inserter 34,-51 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"metallurgic-science-pack","type":"item"}}'
+e tung15 passive-provider-chest 34,-50
+e tung16 fast-inserter 36,-48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"tungsten-ore","type":"item"}}'
+e tung17 passive-provider-chest 36,-47
+e tung18 medium-electric-pole 37,-51
+e tung19 medium-electric-pole 33,-51
+e tung20 transport-belt 36,-58 S
+e tung21 transport-belt 36,-57 S
+e tung22 transport-belt 36,-56 S
+e tung23 transport-belt 36,-55 S
+e tung24 transport-belt 36,-54 S
+e tung25 transport-belt 36,-53 S
+e tung26 transport-belt 36,-52 S
+e tung27 transport-belt 36,-51 S
+e tung28 transport-belt 36,-50 S
+e tung29 transport-belt 36,-49 S
+e acid84 medium-electric-pole 43,-57
+e circ71 medium-electric-pole 27,-54
+w 0 copper tung19 tung18
+w 0 copper tung19 circ71
+w 0 copper tung18 acid84

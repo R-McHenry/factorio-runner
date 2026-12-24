@@ -144,8 +144,10 @@ def ground():
         for x in range(-12, 12):        # the kit's own cells were standing when it was asked
             for y in range(-28, -10): _G.discard((x, y))
         for x in range(-18, -14): _G -= {(x, -24), (x, -23)}
+        # north of -90, for the tungsten: a second map, from -140,-290; the survey copy's own drills stood on the ore, so ore cells count as free
+        _G |= {(x - 140, y - 290) for y, r in enumerate(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "north.txt")).read().split("\n")) if y < 200 for x, c in enumerate(r) if c == "#"}
     return _G
-def way(site, a, b, keep=(), bend=6, box=(-129, -89, 199, 129), first=None, fluid=False):
+def way(site, a, b, keep=(), bend=6, box=(-129, -249, 199, 129), first=None, fluid=False):
     """cells from a to b, both free, as corner points. keep: cells to stay off"""
     bad = ground(); keep = set(keep)
     ok = lambda c: box[0] <= c[0] <= box[2] and box[1] <= c[1] <= box[3] and c not in bad and c not in site.cells and c not in keep

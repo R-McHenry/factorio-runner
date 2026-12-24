@@ -1,0 +1,38 @@
+fkp 3 tungmine
+e tungmine1 big-mining-drill -33,-233 S
+e tungmine2 big-mining-drill -33,-227
+e tungmine3 big-mining-drill -38,-233 S
+e tungmine4 big-mining-drill -38,-227
+e tungmine5 big-mining-drill -43,-233 S
+e tungmine6 big-mining-drill -43,-227
+e tungmine7 big-mining-drill -48,-233 S
+e tungmine8 big-mining-drill -48,-227
+e tungmine9 transport-belt -50,-230 E
+e tungmine10 transport-belt -49,-230 E
+e tungmine11 transport-belt -48,-230 E
+e tungmine12 transport-belt -47,-230 E
+e tungmine13 transport-belt -46,-230 E
+e tungmine14 transport-belt -45,-230 E
+e tungmine15 transport-belt -44,-230 E
+e tungmine16 transport-belt -43,-230 E
+e tungmine17 transport-belt -42,-230 E
+e tungmine18 transport-belt -41,-230 E
+e tungmine19 transport-belt -40,-230 E
+e tungmine20 transport-belt -39,-230 E
+e tungmine21 transport-belt -38,-230 E
+e tungmine22 transport-belt -37,-230 E
+e tungmine23 transport-belt -36,-230 E
+e tungmine24 transport-belt -35,-230 E
+e tungmine25 transport-belt -34,-230 E
+e tungmine26 transport-belt -33,-230 E
+e tungmine27 transport-belt -32,-230 E
+e tungmine28 transport-belt -31,-230 E
+e tungmine29 transport-belt -30,-230 E
+e tungmine30 transport-belt -29,-230 E
+e tungmine31 medium-electric-pole -14,-227
+e tungmine32 medium-electric-pole -22,-231
+e tungmine33 medium-electric-pole -30,-231
+e tungports33 medium-electric-pole -6,-223
+w 0 copper tungmine33 tungmine32
+w 0 copper tungmine31 tungports33
+w 0 copper tungmine32 tungmine31
