@@ -20,12 +20,12 @@ w 16 red w/medium1972 w/Loilsu_m_m
 w 17 red w/medium1973 w/Loiltg_m_m
 w 18 red w/medium1977 w/Loilth_m_m
 w 19 red w/medium1975 w/Loiltl_m_m
-e w/Loilpl_m_m chemical-plant 21,-37 S recipe=plastic-bar circuit_enabled=true circuit_condition='{"comparator":">","constant":500,"first_signal":{"name":"petroleum-gas","type":"fluid"}}' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"plastic-bar","type":"item"}}'
+e w/Loilpl_m_m chemical-plant 21,-37 S recipe=plastic-bar circuit_enabled=true circuit_condition='{"comparator":"<","constant":260,"first_signal":{"name":"plastic-bar","type":"item"}}'
 e w/Loilr1_m_m oil-refinery 2,-22 recipe=basic-oil-processing circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
 e w/Loilr2_m_m oil-refinery 10,-22 recipe=basic-oil-processing circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
 e w/Loilr3_m_m oil-refinery 18,-22 recipe=basic-oil-processing circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
 e w/Loilsea_m_m offshore-pump -10,-55 W
-e w/Loilsu_m_m chemical-plant 27,-37 S recipe=sulfur circuit_enabled=true circuit_condition='{"comparator":">","constant":500,"first_signal":{"name":"petroleum-gas","type":"fluid"}}' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"sulfur","type":"item"}}'
+e w/Loilsu_m_m chemical-plant 27,-37 S recipe=sulfur circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"sulfur","type":"item"}}'
 e w/Loiltg_m_m storage-tank 18,-30
 e w/Loilth_m_m storage-tank 0,-30
 e w/Loiltl_m_m storage-tank 9,-30

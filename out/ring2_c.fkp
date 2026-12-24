@@ -30,36 +30,36 @@ w 26 red w/medium2094 w/medium2093
 w 27 red w/medium2095 w/medium2094
 w 28 red w/medium2096 w/medium2095
 w 29 red w/medium2097 w/medium2096
-e w/assembling2478 assembling-machine-2 47,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
-e w/assembling2481 assembling-machine-2 50,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
-e w/assembling2484 assembling-machine-2 53,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
-e w/assembling2487 assembling-machine-2 56,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
-e w/assembling2490 assembling-machine-2 59,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
-e w/assembling2493 assembling-machine-2 62,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
-e w/assembling2496 assembling-machine-2 65,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
-e w/assembling2499 assembling-machine-2 68,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
-e w/assembling2502 assembling-machine-2 71,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
-e w/assembling2505 assembling-machine-2 74,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/assembling2478 assembling-machine-2 47,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/assembling2481 assembling-machine-2 50,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/assembling2484 assembling-machine-2 53,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/assembling2487 assembling-machine-2 56,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/assembling2490 assembling-machine-2 59,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/assembling2493 assembling-machine-2 62,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/assembling2496 assembling-machine-2 65,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/assembling2499 assembling-machine-2 68,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/assembling2502 assembling-machine-2 71,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/assembling2505 assembling-machine-2 74,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/inserter2479 inserter 47,25
-e w/inserter2480 inserter 48,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/inserter2480 inserter 48,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/inserter2482 inserter 50,25
-e w/inserter2483 inserter 51,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/inserter2483 inserter 51,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/inserter2485 inserter 53,25
-e w/inserter2486 inserter 54,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/inserter2486 inserter 54,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/inserter2488 inserter 56,25
-e w/inserter2489 inserter 57,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/inserter2489 inserter 57,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/inserter2491 inserter 59,25
-e w/inserter2492 inserter 60,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/inserter2492 inserter 60,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/inserter2494 inserter 62,25
-e w/inserter2495 inserter 63,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/inserter2495 inserter 63,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/inserter2497 inserter 65,25
-e w/inserter2498 inserter 66,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/inserter2498 inserter 66,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/inserter2500 inserter 68,25
-e w/inserter2501 inserter 69,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/inserter2501 inserter 69,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/inserter2503 inserter 71,25
-e w/inserter2504 inserter 72,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/inserter2504 inserter 72,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/inserter2506 inserter 74,25
-e w/inserter2507 inserter 75,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
+e w/inserter2507 inserter 75,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/medium2092 medium-electric-pole 46,25
 e w/medium2093 medium-electric-pole 52,25
 e w/medium2094 medium-electric-pole 58,25

@@ -1,5 +1,7 @@
 # Settings of the second loop put right, fast loops, the slots of ring 1 given to packs, the third loop and its labs.
 from blue
+paste out/oil.fkp @0,0 ghosts
+paste out/am2up.fkp @0,0 ghosts
 paste out/ring2_a.fkp @0,0 ghosts
 on keep repeat 1m when alert no-research do research chemical-science-pack battery modules concrete advanced-oil-processing lubricant electric-engine robotics construction-robotics research-speed-1 research-speed-2 logistic-robotics
 decon -12,22,-10,25

@@ -52,6 +52,18 @@ def ring1c(w):
     e = w.at[r.xc(1), 23]; new = dict(e.attrs["circuit_condition"], constant=40); hand = w.at[r.xc(1) + 1, 25]; e.attrs["circuit_condition"] = hand.attrs["circuit_condition"] = new; w.retune("cable40", [e, hand])
     return plan
 
+def am2up(w):
+    """The makers of ring 1, a kind up."""
+    r = w.r1; es = []
+    for row in "TB":
+        for k in range(r.n):
+            e = w.at.get((r.xc(k), r.y0 - 3 if row == "T" else r.y0 + 15))
+            if e and e.name == "assembling-machine-1": e.name = "assembling-machine-2"; es.append(e)
+            if e and e.attrs.get("recipe") == "inserter":
+                for dx in (-1, 1):
+                    h = w.at[r.xc(k) + dx, 25 if row == "T" else 39]; h.name = "fast-inserter"; es.append(h)
+    w.retune("am2up", es); print("am2up", len(es))
+
 def fastring(w, r, name):
     """The loop's own belts, a kind up. The robots change them as they stand."""
     es = []
@@ -63,5 +75,5 @@ def all_labs():
     w = all_blue(); guard(w); w.plan1c = ring1c(w); iron1b(w); r = ring3(w); labrow(w, r, "U", range(12), "labs3_c"); labrow(w, r, "L", range(12), "labs3_c"); return w
 
 if __name__ == "__main__":
-    w = all_labs(); w.write(); recap(w); fastring(w, w.r1, "fast1"); fastring(w, w.r2, "fast2"); print("\n".join(w.plan1c))
+    w = all_labs(); w.write(); recap(w); am2up(w); fastring(w, w.r1, "fast1"); fastring(w, w.r2, "fast2"); print("\n".join(w.plan1c))
     for s in ("ring1c", "ring3_a", "labs3_a", "labs3_b", "labs3_c"): print(s, w.bill(s))

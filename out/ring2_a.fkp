@@ -68,13 +68,15 @@ w 64 red w/medium2115 w/medium2107
 w 65 red w/medium2092 w/transport1980
 w 66 red w/medium2546 w/fast2147
 w 67 red w/medium2546 w/long2148
-w 68 red w/medium2092 w/transport2430
-w 69 red w/medium2100 w/transport2431
-w 70 red w/medium2092 w/transport2432
-w 71 red w/medium2107 w/transport2434
-w 72 red w/medium2107 w/transport2435
-w 73 red w/medium2108 w/underground2146
-w 74 copper w/medium49 w/medium48
+w 68 red w/medium2546 w/transport2152
+w 69 red w/medium2546 w/transport2291
+w 70 red w/medium2092 w/transport2430
+w 71 red w/medium2100 w/transport2431
+w 72 red w/medium2092 w/transport2432
+w 73 red w/medium2107 w/transport2434
+w 74 red w/medium2107 w/transport2435
+w 75 red w/medium2108 w/underground2146
+w 76 copper w/medium49 w/medium48
 e w/fast2141 fast-inserter 35,33 W circuit_set_filters=true use_filters=true circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"signal-anything","type":"virtual"}}'
 e w/fast2147 fast-inserter 21,-39 S circuit_enabled=true circuit_condition='{"comparator":">","constant":100,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
 e w/long2148 long-handed-inserter 27,-39 S circuit_enabled=true circuit_condition='{"comparator":">","constant":100,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
@@ -238,18 +240,16 @@ e w/transport2132 transport-belt 44,17 S
 e w/transport2133 transport-belt 44,18 S
 e w/transport2134 transport-belt 44,19 S
 e w/transport2135 transport-belt 44,20 S
-e w/transport2136 transport-belt 44,21 S
-e w/transport2137 transport-belt 44,22 W
-e w/transport2138 transport-belt 43,22 S
-e w/transport2139 transport-belt 43,23 S
-e w/transport2140 transport-belt 43,24 S
+e w/transport2136 transport-belt 44,21 E
+e w/transport2137 transport-belt 45,21 S
+e w/transport2138 transport-belt 45,22 S
 e w/transport2142 transport-belt 36,33 E
 e w/transport2143 transport-belt 37,33 E
 e w/transport2144 transport-belt 38,33 E
 e w/transport2149 transport-belt 21,-40 E
 e w/transport2150 transport-belt 22,-40 E
 e w/transport2151 transport-belt 23,-40 E
-e w/transport2152 transport-belt 24,-40 E
+e w/transport2152 transport-belt 24,-40 E circuit_read_hand_contents=true circuit_contents_read_mode=2
 e w/transport2153 transport-belt 25,-40 E
 e w/transport2154 transport-belt 26,-40 E
 e w/transport2155 transport-belt 27,-40 E
@@ -388,7 +388,7 @@ e w/transport2287 transport-belt 91,28 W
 e w/transport2288 transport-belt 27,-41 E
 e w/transport2289 transport-belt 28,-41 E
 e w/transport2290 transport-belt 29,-41 E
-e w/transport2291 transport-belt 30,-41 E
+e w/transport2291 transport-belt 30,-41 E circuit_read_hand_contents=true circuit_contents_read_mode=2
 e w/transport2292 transport-belt 31,-41 E
 e w/transport2293 transport-belt 32,-41 E
 e w/transport2294 transport-belt 33,-41 E
@@ -527,12 +527,14 @@ e w/transport2426 transport-belt 93,31 S
 e w/transport2427 transport-belt 93,32 W
 e w/transport2428 transport-belt 92,32 W
 e w/transport2429 transport-belt 91,32 W
-e w/transport2430 transport-belt 43,26 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport2430 transport-belt 43,26 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"copper-plate","type":"item"}}'
 e w/transport2431 transport-belt 43,32 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-plate","type":"item"}}'
-e w/transport2432 transport-belt 43,25 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/transport2432 transport-belt 45,26 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
 e w/transport2434 transport-belt 90,28 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"plastic-bar","type":"item"}}'
 e w/transport2435 transport-belt 90,32 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"sulfur","type":"item"}}'
 e w/underground2124 underground-belt 37,26 E ug=in
 e w/underground2125 underground-belt 41,26 E ug=out
+e w/underground2139 underground-belt 45,23 S ug=in
+e w/underground2140 underground-belt 45,25 S ug=out
 e w/underground2145 underground-belt 39,33 E ug=in
 e w/underground2146 underground-belt 42,33 E ug=out circuit_read_hand_contents=true circuit_contents_read_mode=2

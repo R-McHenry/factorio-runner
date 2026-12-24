@@ -1,0 +1,4 @@
+local f=game.forces.player; local seen,o,tot={}, {}, {}
+local function go(n) if seen[n] then return end seen[n]=true local t=f.technologies[n] if t.researched then return end for _,p in pairs(t.prerequisites) do go(p.name) end local s="" for _,i in pairs(t.research_unit_ingredients) do s=s..i.name:sub(1,2) tot[i.name]=(tot[i.name] or 0)+i.amount*t.research_unit_count end local tr=t.prototype.research_trigger o[#o+1]=n..(tr and "<"..serpent.line(tr)..">" or ":"..t.research_unit_count.."x"..t.research_unit_energy/60 ..s) end
+for _,n in pairs{"rocket-silo","space-science-pack","logistic-system","planet-discovery-vulcanus","advanced-material-processing-2","mining-productivity-2","stronger-explosives-2","electric-energy-distribution-2","worker-robots-speed-2","processing-unit"} do go(n) o[#o+1]="|" end
+rcon.print(table.concat(o," ")) rcon.print(serpent.line(tot))

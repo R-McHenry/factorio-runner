@@ -10,8 +10,8 @@ def oil(w):
         r = str(dict(e.attrs).get("recipe", ""))
         if "heavy-oil-cracking" in r: return dict(on=("heavy-oil", ">", 4000), wire="red:oil")
         if "light-oil-cracking" in r: return dict(on=("light-oil", ">", 9000), wire="red:oil")
-        if "plastic" in r: return dict(on=("petroleum-gas", ">", 500), logi=("plastic-bar", "<", 300), wire="red:oil")
-        if "sulfur" in r: return dict(on=("petroleum-gas", ">", 500), logi=("sulfur", "<", 200), wire="red:oil")
+        if "plastic" in r: return dict(on=("plastic-bar", "<", 260), wire="red:oil")
+        if "sulfur" in r: return dict(on=("sulfur", "<", 200), wire="red:oil")
     es = w.load("oil", "out/oil_raw.fkp", gates)
     for e in es:                                                     # what the first techs allow stands first: wells, then the refineries, then the crackers
         if e.name == "pumpjack": e.stage = "wells"

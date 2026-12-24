@@ -1,0 +1,13 @@
+# Circuits join the second loop from inside; the rest of the labs; research to the silo.
+from labs
+on keep repeat 1m when alert no-research do research processing-unit low-density-structure flammables rocket-fuel advanced-material-processing-2 rocket-silo electric-energy-distribution-2 worker-robots-speed-2 mining-productivity-1 mining-productivity-2 physical-projectile-damage-3 weapon-shooting-speed-3 military-3 electric-energy-accumulators solar-energy productivity-module speed-module efficiency-module bulk-inserter research-speed-3 research-speed-4 advanced-combinators
+[ decon 43,22,43,25
+  decon 44,22,44,22
+  at +20s
+  paste out/ring2_a.fkp @0,0 ghosts
+  paste out/ring2_c.fkp @0,0 ghosts
+  paste out/labs3_b.fkp @0,0 ghosts
+  at +5m
+  save north0
+]
+end +600m
