@@ -1,0 +1,10 @@
+fkp 3 wcu_road_depot
+e w/big-0 big-electric-pole -263,133
+e w/medi1 medium-electric-pole -267,135
+w 2 copper w/big-0 w/medi1
+e w/requ2 requester-chest -270,137 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"firearm-magazine","count":300,"comparator":"=","quality":"normal"},{"index":2,"name":"gun-turret","count":12,"comparator":"=","quality":"normal"},{"index":3,"name":"piercing-rounds-magazine","count":50,"comparator":"=","quality":"normal"}]}]}'
+e w/fast3 fast-inserter -269,137 W
+e w/stor4 storage-chest -268,137
+e w/requ5 requester-chest -270,138 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"firearm-magazine","count":300,"comparator":"=","quality":"normal"},{"index":2,"name":"gun-turret","count":12,"comparator":"=","quality":"normal"},{"index":3,"name":"piercing-rounds-magazine","count":50,"comparator":"=","quality":"normal"}]}]}'
+e w/fast6 fast-inserter -269,138 W
+e w/stor7 storage-chest -268,138
