@@ -1,2 +1,2 @@
 from s16_space import *
-r=Run(); hangar2(r); r.save("s16b"); print(r.stock("battery"), r.stock("steel-plate"))
+r=Run(log=False); r.load("s16b"); print(r.clock(), r.lua(open("lab/_f.lua").read()))

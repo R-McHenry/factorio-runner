@@ -46,7 +46,7 @@ class Guard:
         r, sp = s.r, s.sp; al = s.around(*nest); want = min(1000, 14 * len(al) + 100); s.tubes(); big = len(al) > 6; KIT = {"gun-turret": 16, "piercing-rounds-magazine": 160} if big else {}
         t = sp.trunk()
         if s.rockets() < want or any(t.get(k, 0) < n for k, n in KIT.items()):
-            crew(r, sp); sp.load({**{k: 2 * n for k, n in KIT.items() if r.stock(k) >= 2 * n}, "rocket": min(want + 200, 1000, r.stock("rocket") + t.get("rocket", 0))}, limit=4 * MIN); s.tubes()
+            crew(r, sp); sp.load({**{k: 2 * n for k, n in KIT.items() if r.stock(k) >= 2 * n}, "rocket": min(want + 200, 1000, r.stock("rocket") + t.get("rocket", 0))}, limit=10 * MIN); s.tubes()
         if s.rockets() < 100: r.say("no rockets for", nest); s.pause[nest] = r.tick + 15 * MIN; return False
         r.say("strike at", nest, len(al), "spawners and worms, rockets", s.rockets(), "health", int(sp.hp())); sp.crew_in(); t0 = r.tick; stand = None; n0 = len(al)
         def near():
@@ -70,7 +70,8 @@ class Guard:
     def heal(s, full=2800, limit=8 * MIN):
         """At home the house's robots mend the spider with repair packs."""
         if s.sp.hp() >= full: return True
-        s.sp.crew_in(); s.sp.walk((14, 4)); s.r.wait(lambda: s.sp.hp() >= full, "", every=5 * SEC, limit=limit); return s.sp.hp() >= 2000
+        if s.r.stock("repair-pack") < 5: s.w.want["repair-pack"] = 60
+        s.sp.crew_in(); s.sp.walk((14, 4)); s.r.wait(lambda: s.sp.hp() >= full, "", every=5 * SEC, limit=limit if s.r.stock("repair-pack") else SEC); return s.sp.hp() >= 2000
     def hunt(s, minutes=60):
         """Sortie after sortie, the nest nearest to our things first, home between them to heal and to load, until none is left in reach."""
         t0 = s.r.tick; s.busy = True; n = 0
@@ -98,7 +99,7 @@ class Guard:
         try:
             if s.foes() and s.shots() > 200: s.hunt(40); s.busy = True
             n = sum(len(lost(s.r, S)) for S in s.drawn()) + len(asked(s.r)[1]) // 4; low = rounds(s.r)
-            if n > 3 or low >= 6: mend(s.r, s.w, s.sp, s.sheets, s.road, limit=30 * MIN)
+            if (n > 3 or low >= 6) and s.heal(2000): mend(s.r, s.w, s.sp, s.sheets, s.road, limit=30 * MIN)
         finally: s.busy = False; s.last = s.r.tick
     def drawn(s):
         if not hasattr(s, "_d") or len(s._d) != len(s.sheets): s._d = [f() for f in s.sheets.values()]
