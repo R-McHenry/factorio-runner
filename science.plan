@@ -1,0 +1,9 @@
+# Stage 11 (written by make_packs.py): the labs on Vulcanus at work.
+from packs_stand
+research construction-robotics research-speed-3 utility-science-pack
+[ at +10h
+  game --file lua/labs.lua on=vulcanus
+  save science_runs
+  stop
+]
+end 3000m

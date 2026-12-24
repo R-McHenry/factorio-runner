@@ -41,5 +41,8 @@ if __name__ == "__main__":
      "on unloads repeat 1m when done third do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=" + ",".join([*S, "carbon"]),
      "paste out/packs_poles.fkp @0,0 ghosts force on vulcanus", "quarter: paste out/packs.fkp @0,0 ghosts on vulcanus",
      "[ when built quarter      # the raft has been", "  save quarter_stands"] + fill("carbon", 50, "153,45", range(20, 24)) + fill("steel-plate", 100, "147,45", (11, 12)) + fill("electronic-circuit", 100, "147,45", (14,)) + fill("refined-concrete", 60, "147,45", (15,)) + \
-     ["  at +40m", "  game --file lua/camp_state.lua", "  save packs_stand", "  stop", "]", "end 3000m", ""]
+     ["  at +40m", "  # the camp's iron caster makes three big mining drills: the first unlocks tungsten steel", "  recipe @163,62 foundry big-mining-drill on vulcanus", "  carry tungsten-carbide 60 out @147,45 --name steel-chest on vulcanus", "  at +60s",
+      *[f"  carry {i} {n} in @163,62 --name foundry on vulcanus" for i, n in (("electric-engine-unit", 30), ("advanced-circuit", 30), ("tungsten-carbide", 60), ("electric-mining-drill", 3))], "  at +5m", "  game --file lua/camp_state.lua", "  save packs_stand", "  stop", "]", "end 3000m", ""]
     open(os.path.join(HERE, "packs.plan"), "w").write("\n".join(plan))
+
+    open(os.path.join(HERE, "science.plan"), "w").write("\n".join(["# Stage 11 (written by make_packs.py): the labs on Vulcanus at work.", "from packs_stand", "research construction-robotics research-speed-3 utility-science-pack", "[ at +10h", "  game --file lua/labs.lua on=vulcanus", "  save science_runs", "  stop", "]", "end 3000m", ""]))
