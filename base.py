@@ -637,3 +637,8 @@ def coalplant():
     w.poles(SP,targets=need)
 S35=[coalplant]
 PRE.append(S35)
+def gas_back():
+    '''the gas goes back to sulfur and plastic: coal bears the load, the lake plant only burns what fuel it has'''
+    w.begin('gas_back'); w.take(27,-49)
+S36=[gas_back]
+PRE.append(S36)
