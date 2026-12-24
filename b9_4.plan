@@ -1,0 +1,24 @@
+# TEST BENCH, free: the freighter: built from given goods, then to Fulgora and back
+from start
+game --file lua/bench.lua name=ship techs=all dmg=4 space-platform-foundation:600 transport-belt:70 inserter:60 fast-inserter:3 crusher:3 asteroid-collector:3 solar-panel:14 medium-electric-pole:30 assembling-machine-2:2 electric-furnace:3 decider-combinator:1 constant-combinator:1 gun-turret:17 chemical-plant:5 thruster:1 firearm-magazine:800
+[ at +5s
+  game --file out/ship_floor.lua name=ship
+  at +20m
+  paste out/ship1.fkp @0,0 ghosts on platform-1
+  at +5m
+  paste out/ship.fkp @0,0 ghosts on platform-1
+  at +15m
+  save b9_4
+  game --file platform.lua go name=ship to=fulgora
+  at +2m
+  save b9_4x
+  at +2m
+  save b9_4y
+  at +6m
+  save b9_4f
+  game --file platform.lua go name=ship to=nauvis
+  at +10m
+  save b9_4n
+  stop
+]
+end +90m

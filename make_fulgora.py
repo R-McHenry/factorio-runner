@@ -59,15 +59,24 @@ k0 = 0
 for u, it, n in ((40, "electromagnetic-science-pack", 2000), (41, "electromagnetic-plant", 5), (34, "recycler", 4), (35, "accumulator", 200), (37, "lightning-rod", 30), (38, "rocket-silo", 1)): G.tap(no, u, it, n)
 G.pole(36, YT - 1); G.pole(42, YT - 1)
 # the yard north of the ring: accumulators, twelve to a pole; ports, the landing pad
-for i, x in enumerate((-6, 3, 12)):
+for i, x in enumerate((2, 11, 20)):
     for y in (67, 73):
         L.pole(x, y, tag="yard.acc")
         for a in (-4, -2, 1, 3):
             for b in (-3, -1, 1): L.put("accumulator", x + a + 1, y + b + 1, tag="yard.acc")
-PORTS = ((24, 77), (-2, 105))
+PORTS = ((29, 75), (-2, 105))
 for x, y in PORTS: L.put("roboport", x, y, tag="yard.port")
-L.put("cargo-landing-pad", 26, 67, tag="yard.pad"); L.line((12, 73), (22, 78), tag="yard.line"); L.line((22, 78), (16, 83), tag="yard.line"); L.line((-10, 101), (-5, 105), tag="yard.line")
-for x, y in ((21, 74), (21, 72)): L.put("storage-chest", x, y, tag="yard.port")
+# what the ship drops lands beside the ring; three hands put on it what the first machines lack: what the ring should hold, less what it holds
+L.put("cargo-landing-pad", 28, 83, tag="yard.pad")
+neg = L.put("arithmetic-combinator", 39, 91, tag="gold.guard", arithmetic_conditions={"first_signal": {"type": "virtual", "name": "signal-each"}, "second_constant": -1, "operation": "*", "output_signal": {"type": "virtual", "name": "signal-each"}})
+L.w += [f"w 0 green {neg}#out {L.at[35, 91]}", f"w 0 green {L.at[35, 91]} {L.at[28, 91]}"]
+SEED = ({"steel-plate": 40, "iron-gear-wheel": 30, "processing-unit": 8, "concrete": 30}, {"copper-cable": 24, "stone-brick": 8, "electronic-circuit": 20}, {"solid-fuel": 0, "holmium-ore": 0, "pipe": 20, "copper-plate": 10})
+for x, want in zip((25, 28, 30), SEED):
+    h = L.put("fast-inserter", x, 87, "N", tag="gold.seed", circuit_set_filters=True, use_filters=True)
+    k = L.put("constant-combinator", x + 1 if x < 30 else 32, 87, tag="gold.seed", sections={"sections": [{"index": 1, "filters": [dict(f, type="item", count=want[f["name"]]) for f in filt([i for i in want if want[i]])]}]})
+    L.w += [f"w 0 green {L.at[28, 91]} {h}", f"w 0 red {k} {h}"]
+G.pole(27, 87); G.pole(33, 87); L.line((20, 73), (26, 78), tag="yard.line"); L.line((20, 73), (22, 78), tag="yard.line"); L.line((22, 78), (16, 83), tag="yard.line"); L.line((-10, 101), (-5, 105), tag="yard.line")
+for x, y in ((25, 77), (25, 75)): L.put("storage-chest", x, y, tag="yard.port")
 def rods():
     """Lightning rods over all of it, each on a free cell that a pole feeds."""
     cov = {}
@@ -93,7 +102,7 @@ if __name__ == "__main__":
         write_layout(r.layout, raw)
     L.take_in(raw, "gfluid"); print(rods(), "rods"); L.wire_up(); L.even(G); L.powered()
     rd = next(L.at[c] for c, _ in G.path if L.e[L.at[c]]["wired"])
-    L.w += [f"w 0 red {rd} {total}#in", f"w 0 red {total}#out {L.at[38, 89]}"]
+    L.w += [f"w 0 red {rd} {total}#in", f"w 0 red {rd} {neg}#in", f"w 0 red {total}#out {L.at[38, 89]}"]
     from fk.api import read_terrain
     L.check(read_terrain(HERE + "/fulgora_ground.txt").blocking())
     n = L.write("fulgora"); L.write("fulgora0", lambda k, e: e["tag"].startswith("yard") or any(t in k for t in ("gold.belt", "electric-pole", "combinator"))); print(dict(n)); G.report()

@@ -9,20 +9,20 @@ CH = ["metallic-asteroid-chunk", "carbonic-asteroid-chunk", "oxide-asteroid-chun
 # the front
 for x in (-23, -16, -9):
     L.put("asteroid-collector", x, YT - 3, tag="ship.catch")
-    for d, c in zip((-1, 0, 1), CH): O.hand(x + d, YT - 1, "N", items=[c], limit=(c, 26), tag="catch")
+    for d, c in zip((-1, 0, 1), CH): O.hand(x + d, YT - 1, "N", items=[c], limit=(c, 16), tag="catch")
 def gun(x, y, hx, hy, d): L.put("gun-turret", x, y, tag="ship.gun"); O.hand(hx, hy, d, items=[AM], tag="gun")
 for x in (-26, -19, -12, -5): gun(x, YT - 2, x - 1, YT - 1, "S")
 for x in (-25, -21, -18, -14, -11, -7): O.pole(x, YT - 1)
 for y in (-5, -1): gun(X0 - 2, y + 1, X0 - 1, y, "E")
 O.pole(X0 - 1, -3)
 # inside
-for x0, c, prod, n in ((-26, 0, "iron-ore", 70), (-23, 1, "carbon", 40), (-20, 2, "ice", 50)):
+for x0, c, prod, n in ((-26, 0, "iron-ore", 50), (-23, 1, "carbon", 30), (-20, 2, "ice", 36)):
     L.put("crusher", x0 + 1, YT + 3, tag="ship.crush", recipe=CH[c].replace("-chunk", "-crushing"))
     O.hand(x0, YT + 1, "N", items=[CH[c]], tag="crush"); O.hand(x0 + 1, YT + 1, "S", "fast-inserter" if c == 0 else "inserter", limit=(prod, n), tag="crush")
-L.put("electric-furnace", -16, YT + 3, tag="ship.melt"); O.hand(-17, YT + 1, "N", items=["iron-ore"], tag="melt"); O.hand(-16, YT + 1, "S", limit=("iron-plate", 30), tag="melt")
-L.put("assembling-machine-2", -12, YT + 3, tag="ship.ammo", recipe=AM); O.hand(-13, YT + 1, "N", items=["iron-plate"], tag="ammo"); O.hand(-12, YT + 1, "S", limit=(AM, 45), tag="ammo")
+L.put("electric-furnace", -16, YT + 3, tag="ship.melt"); O.hand(-17, YT + 1, "N", items=["iron-ore"], tag="melt"); O.hand(-16, YT + 1, "S", limit=("iron-plate", 20), tag="melt")
+L.put("assembling-machine-2", -12, YT + 3, tag="ship.ammo", recipe=AM); O.hand(-13, YT + 1, "N", items=["iron-plate"], tag="ammo"); O.hand(-12, YT + 1, "S", limit=(AM, 110), tag="ammo")
 for x in (-24, -21, -18, -14, -10): O.pole(x, YT + 3)
-L.put("electric-furnace", -8, YT + 3, tag="ship.melt"); O.hand(-9, YT + 1, "N", items=["iron-ore"], tag="melt"); O.hand(-8, YT + 1, "S", limit=("iron-plate", 30), tag="melt")
+L.put("electric-furnace", -8, YT + 3, tag="ship.melt"); O.hand(-9, YT + 1, "N", items=["iron-ore"], tag="melt"); O.hand(-8, YT + 1, "S", limit=("iron-plate", 20), tag="melt")
 O.guard(-28, YL + 2)
 # the drive
 T = -18; CY = YL + 3
@@ -42,7 +42,9 @@ for x in (-3, 0, 3): L.put("gun-turret", x, -6, tag="ship.gun"); O.hand(x, -5, "
 for y in (-2, 2): L.put("gun-turret", 6, y + 1, tag="ship.gun"); O.hand(4, y, "W", items=[AM], tag="gun")
 O.pole(-2, -5); O.pole(2, -5); O.pole(-5, 4); O.pole(-5, -3); O.pole(4, 0); O.pole(4, 4)
 # rounds: out of the hold when the ring runs low, into it when there are plenty
-O.hand(-5, 0, "E", "inserter", items=[AM], limit=(AM, 24), tag="hub"); O.hand(-5, -1, "W", "inserter", items=[AM], over=(AM, 36), tag="hub"); O.hand(-5, -2, "W", "inserter", items=[AM], over=(AM, 36), tag="hub")
+for y in (0, -1): O.hand(-5, y, "E", "fast-inserter", items=[AM], limit=(AM, 110), tag="hub")
+O.hand(-5, -2, "W", "inserter", items=[AM], over=(AM, 150), tag="hub")
+O.dense.update({AM: 15})
 if __name__ == "__main__":
     L.wire_up(); L.even(O); L.powered(); L.check()
     n = L.write("ship"); L.write("ship1", lambda k, e: e["name"] != "asteroid-collector")
