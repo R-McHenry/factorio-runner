@@ -207,7 +207,7 @@ w.add("requester-chest", CX, CY, **requests({"steel-plate": 100, "electronic-cir
 for (dx, dy), d, r in (((0, -3), "N", "foundry"), ((3, 0), "E", "electric-engine-unit"), ((0, 3), "S", "refined-concrete"), ((-3, 0), "W", "concrete")): w.add(A, CX + dx, CY + dy, d, recipe=r)
 for x, y, d in ((0, -1, "S"), (1, 0, "W"), (0, 1, "N"), (-1, 0, "E")): w.add("inserter", CX + x, CY + y, d)
 for x, y, d, it, n in ((-2, -3, "E", "foundry", 6), (3, 2, "N", "electric-engine-unit", 100), (2, 3, "W", "refined-concrete", 200), (-3, -2, "S", "concrete", 400)): w.add("inserter", CX + x, CY + y, d, **below(it, n))
-w.add("storage-chest", CX + 3, CY + 3); w.add("storage-chest", CX - 3, CY - 3)
+w.add("storage-chest", CX + 3, CY + 3); w.add("passive-provider-chest", CX - 3, CY - 3)
 w.pole(CX - 2, CY - 2); w.pole(CX + 2, CY + 2)
 def tube(L, a, b, **k): p = way(site, a, b, fluid=True, **k); main(L, p); return p
 tube(w, (CX + 5, CY), (15, 44)); tube(w, (CX, CY - 5), (CX + 5, CY - 1))
@@ -224,11 +224,11 @@ def mall3():
     site.free(-16, 4, -8, 12); site.free(-26, 4, -18, 12); site.free(-6, 14, 2, 22); site.free(-18, -6, -10, 2)
     f = site.layer("mall3"); A = "assembling-machine-2"
     f.quad(-12, 8, {"N": ("iron-gear-wheel", 300), "E": ("copper-cable", 400), "S": ("electronic-circuit", 400), "W": ("transport-belt", 900)},
-           {"iron-plate": 200, "copper-plate": 100, "copper-cable": 200, "iron-gear-wheel": 60}, asm=A)
-    f.quad(-22, 8, {"N": ("assembling-machine-1", 6), "E": ("inserter", 100), "S": ("fast-inserter", 60), "W": ("long-handed-inserter", 40)},
+           {"iron-plate": 200, "copper-plate": 100, "copper-cable": 200, "iron-gear-wheel": 60}, asm=A, hand="fast-inserter")
+    f.quad(-22, 8, {"N": ("assembling-machine-1", 6), "E": ("inserter", 100), "S": ("fast-inserter", 100), "W": ("long-handed-inserter", 40)},
            {"iron-plate": 100, "iron-gear-wheel": 50, "electronic-circuit": 60, "inserter": 20}, asm=A)
     f.quad(-2, 18, {"N": ("pipe", 200), "E": ("repair-pack", 150), "S": ("assembling-machine-2", 12), "W": ("roboport", 3)},
-           {"iron-plate": 100, "steel-plate": 90, "iron-gear-wheel": 90, "electronic-circuit": 50, "advanced-circuit": 90, "pipe": 30, "assembling-machine-1": 6}, asm=A)
+           {"iron-plate": 100, "steel-plate": 90, "iron-gear-wheel": 90, "electronic-circuit": 50, "advanced-circuit": 90, "pipe": 30, "assembling-machine-1": 6}, asm=A, chest="storage-chest")
     f.quad(-14, -2, {"N": ("pipe-to-ground", 100), "E": ("medium-electric-pole", 80), "S": ("underground-belt", 60), "W": ("iron-stick", 200)},
            {"iron-plate": 100, "copper-cable": 40, "steel-plate": 40, "pipe": 60, "iron-stick": 40, "transport-belt": 20}, asm=A, chest="storage-chest")
     f.write()
@@ -281,18 +281,18 @@ for y in (17, 20, 26, 32): l.pole(-58, y); l.pole(-55, y)
 l.write()
 # -- 14b: chips beside the oil works (acid), and rocket fuel, batteries and robots (acid, light oil)
 A = "assembling-machine-2"
-def hub(L, cx, cy, ask, m):
+def hub(L, cx, cy, ask, m, hand="inserter"):
     """a quad whose machines may take a fluid at their outer side. m: {side: (machine, recipe, limit)}"""
     L.add("requester-chest", cx, cy, **requests(ask))
     P = {"N": (0, -3), "E": (3, 0), "S": (0, 3), "W": (-3, 0)}; I = {"N": (0, -1, "S"), "E": (1, 0, "W"), "S": (0, 1, "N"), "W": (-1, 0, "E")}
     O = {"N": (-2, -3, "E"), "E": (3, 2, "N"), "S": (2, 3, "W"), "W": (-3, -2, "S")}
     for k, (ent, r, lim) in m.items():
-        L.add(ent, cx + P[k][0], cy + P[k][1], k, recipe=r); i = I[k]; L.add("inserter", cx + i[0], cy + i[1], i[2]); i = O[k]
+        L.add(ent, cx + P[k][0], cy + P[k][1], k, recipe=r); i = I[k]; L.add(hand, cx + i[0], cy + i[1], i[2]); i = O[k]
         L.add("inserter", cx + i[0], cy + i[1], i[2], **below(r if r != "solid-fuel-from-light-oil" else "solid-fuel", lim))
     L.add("passive-provider-chest", cx + 3, cy + 3); L.add("passive-provider-chest", cx - 3, cy - 3); L.pole(cx - 2, cy - 2); L.pole(cx + 2, cy + 2)
 h = site.layer("qchip")
 hub(h, 8, 83, {"electronic-circuit": 200, "advanced-circuit": 20, "plastic-bar": 40, "copper-cable": 80},
-    {"N": (A, "processing-unit", 300), "W": (A, "processing-unit", 300), "E": (A, "advanced-circuit", 200), "S": (A, "advanced-circuit", 200)})
+    {"N": (A, "processing-unit", 300), "W": (A, "processing-unit", 300), "E": (A, "advanced-circuit", 200), "S": (A, "advanced-circuit", 200)}, hand="fast-inserter")
 h.pipe(8, 78, 8, 78); p = way(site, (3, 83), (7, 78), fluid=True); main(h, p)
 polechain(h, (-20, 84), (6, 81)); h.write()
 h = site.layer("qfuel")

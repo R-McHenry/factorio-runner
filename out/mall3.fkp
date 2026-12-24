@@ -1,17 +1,17 @@
 fkp 3 mall3
 e mall31 requester-chest -12,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":60,"index":4,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
 e mall32 assembling-machine-2 -12,5 recipe=iron-gear-wheel
-e mall33 inserter -12,7 S
-e mall34 inserter -14,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e mall33 fast-inserter -12,7 S
+e mall34 fast-inserter -14,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
 e mall35 assembling-machine-2 -9,8 recipe=copper-cable
-e mall36 inserter -11,8 W
-e mall37 inserter -9,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"copper-cable","type":"item"}}'
+e mall36 fast-inserter -11,8 W
+e mall37 fast-inserter -9,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"copper-cable","type":"item"}}'
 e mall38 assembling-machine-2 -12,11 recipe=electronic-circuit
-e mall39 inserter -12,9
-e mall310 inserter -10,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e mall39 fast-inserter -12,9
+e mall310 fast-inserter -10,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"electronic-circuit","type":"item"}}'
 e mall311 assembling-machine-2 -15,8 recipe=transport-belt
-e mall312 inserter -13,8 E
-e mall313 inserter -15,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":900,"first_signal":{"name":"transport-belt","type":"item"}}'
+e mall312 fast-inserter -13,8 E
+e mall313 fast-inserter -15,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":900,"first_signal":{"name":"transport-belt","type":"item"}}'
 e mall314 passive-provider-chest -9,11
 e mall315 passive-provider-chest -15,5
 e mall316 medium-electric-pole -14,6
@@ -25,7 +25,7 @@ e mall323 inserter -21,8 W
 e mall324 inserter -19,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"inserter","type":"item"}}'
 e mall325 assembling-machine-2 -22,11 recipe=fast-inserter
 e mall326 inserter -22,9
-e mall327 inserter -20,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"fast-inserter","type":"item"}}'
+e mall327 inserter -20,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"fast-inserter","type":"item"}}'
 e mall328 assembling-machine-2 -25,8 recipe=long-handed-inserter
 e mall329 inserter -23,8 E
 e mall330 inserter -25,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
@@ -46,8 +46,8 @@ e mall344 inserter 0,21 W connect_to_logistic_network=true logistic_condition='{
 e mall345 assembling-machine-2 -5,18 recipe=roboport
 e mall346 inserter -3,18 E
 e mall347 inserter -5,16 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"roboport","type":"item"}}'
-e mall348 passive-provider-chest 1,21
-e mall349 passive-provider-chest -5,15
+e mall348 storage-chest 1,21
+e mall349 storage-chest -5,15
 e mall350 medium-electric-pole -4,16
 e mall351 medium-electric-pole 0,20
 e mall352 requester-chest -14,-2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":60,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":40,"index":5,"name":"iron-stick","quality":"normal"},{"comparator":"=","count":20,"index":6,"name":"transport-belt","quality":"normal"}],"index":1}]}'
