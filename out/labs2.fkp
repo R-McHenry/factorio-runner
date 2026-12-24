@@ -1,0 +1,105 @@
+fkp 3 labs2
+inst m literal origin -34,108 rot 0 box 0,0,35,17
+e m/e1 requester-chest -30,112 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"space-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":6,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e2 fast-inserter -30,111 S
+e m/e3 lab -30,109
+e m/e4 fast-inserter -29,112 W
+e m/e5 lab -27,112
+e m/e6 fast-inserter -30,113
+e m/e7 lab -30,115
+e m/e8 fast-inserter -31,112 E
+e m/e9 lab -33,112
+e m/e10 medium-electric-pole -32,110
+e m/e11 medium-electric-pole -28,114
+e m/e12 requester-chest -21,112 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"space-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":6,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e13 fast-inserter -21,111 S
+e m/e14 lab -21,109
+e m/e15 fast-inserter -20,112 W
+e m/e16 lab -18,112
+e m/e17 fast-inserter -21,113
+e m/e18 lab -21,115
+e m/e19 fast-inserter -22,112 E
+e m/e20 lab -24,112
+e m/e21 medium-electric-pole -23,110
+e m/e22 medium-electric-pole -19,114
+e m/e23 requester-chest -12,112 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"space-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":6,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e24 fast-inserter -12,111 S
+e m/e25 lab -12,109
+e m/e26 fast-inserter -11,112 W
+e m/e27 lab -9,112
+e m/e28 fast-inserter -12,113
+e m/e29 lab -12,115
+e m/e30 fast-inserter -13,112 E
+e m/e31 lab -15,112
+e m/e32 medium-electric-pole -14,110
+e m/e33 medium-electric-pole -10,114
+e m/e34 requester-chest -3,112 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"space-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":6,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e35 fast-inserter -3,111 S
+e m/e36 lab -3,109
+e m/e37 fast-inserter -2,112 W
+e m/e38 lab 0,112
+e m/e39 fast-inserter -3,113
+e m/e40 lab -3,115
+e m/e41 fast-inserter -4,112 E
+e m/e42 lab -6,112
+e m/e43 medium-electric-pole -5,110
+e m/e44 medium-electric-pole -1,114
+e m/e45 requester-chest -30,121 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"space-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":6,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e46 fast-inserter -30,120 S
+e m/e47 lab -30,118
+e m/e48 fast-inserter -29,121 W
+e m/e49 lab -27,121
+e m/e50 fast-inserter -30,122
+e m/e51 lab -30,124
+e m/e52 fast-inserter -31,121 E
+e m/e53 lab -33,121
+e m/e54 medium-electric-pole -32,119
+e m/e55 medium-electric-pole -28,123
+e m/e56 requester-chest -21,121 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"space-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":6,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e57 fast-inserter -21,120 S
+e m/e58 lab -21,118
+e m/e59 fast-inserter -20,121 W
+e m/e60 lab -18,121
+e m/e61 fast-inserter -21,122
+e m/e62 lab -21,124
+e m/e63 fast-inserter -22,121 E
+e m/e64 lab -24,121
+e m/e65 medium-electric-pole -23,119
+e m/e66 medium-electric-pole -19,123
+e m/e67 requester-chest -12,121 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"space-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":6,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e68 fast-inserter -12,120 S
+e m/e69 lab -12,118
+e m/e70 fast-inserter -11,121 W
+e m/e71 lab -9,121
+e m/e72 fast-inserter -12,122
+e m/e73 lab -12,124
+e m/e74 fast-inserter -13,121 E
+e m/e75 lab -15,121
+e m/e76 medium-electric-pole -14,119
+e m/e77 medium-electric-pole -10,123
+e m/e78 requester-chest -3,121 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"space-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":6,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e79 fast-inserter -3,120 S
+e m/e80 lab -3,118
+e m/e81 fast-inserter -2,121 W
+e m/e82 lab 0,121
+e m/e83 fast-inserter -3,122
+e m/e84 lab -3,124
+e m/e85 fast-inserter -4,121 E
+e m/e86 lab -6,121
+e m/e87 medium-electric-pole -5,119
+e m/e88 medium-electric-pole -1,123
+w 0 copper m/e10 m/e11
+w 0 copper m/e21 m/e22
+w 0 copper m/e32 m/e33
+w 0 copper m/e43 m/e44
+w 0 copper m/e54 m/e55
+w 0 copper m/e65 m/e66
+w 0 copper m/e76 m/e77
+w 0 copper m/e87 m/e88
+w 0 copper m/e11 m/e21
+w 0 copper m/e11 m/e54
+w 0 copper m/e22 m/e32
+w 0 copper m/e22 m/e65
+w 0 copper m/e33 m/e43
+w 0 copper m/e33 m/e76
+w 0 copper m/e44 m/e87
