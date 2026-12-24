@@ -1,0 +1,11 @@
+fkp 3 coal4
+e coal4/1 passive-provider-chest 53,49
+e coal4/2 electric-mining-drill 51,49 E
+e coal4/3 electric-mining-drill 55,49 W
+e coal4/4 electric-mining-drill 53,47 S
+e coal4/5 electric-mining-drill 53,51 N
+e coal4/6 medium-electric-pole 51,47
+e coal4/7 medium-electric-pole 46,48
+e coal4/8 medium-electric-pole 49,41
+w 0 copper coal4/6 coal4/8
+w 0 copper coal4/7 coal4/6

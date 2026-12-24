@@ -82,6 +82,16 @@ on acid2 repeat 3h when free iron-plate >= 200 and stands requester-chest < 12 d
   paste fast-inserter @18,29 N ghosts
   paste out/mk_passive-provider-chest_15.fkp @0,0 ghosts
   when have passive-provider-chest >= 15
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=12
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 electric-mining-drill
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_electric-mining-drill_4.fkp @0,0 ghosts
+  when have electric-mining-drill >= 4
+  paste out/coal5.fkp @0,0 ghosts force
   request @18,28 requester-chest copper-plate=40 iron-plate=60 advanced-circuit=10 flying-robot-frame=10
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 logistic-robot

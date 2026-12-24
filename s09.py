@@ -37,6 +37,10 @@ if __name__=="__main__":
     l=L("conc"); l.req(44,-27,{"stone-brick":40}); l.req(45,-27,{"iron-ore":20}); l.hand(46,-28,"N",limit=("concrete",1500))
     pipes(l,(46,-32),(49,-32)); l.add(A2,49,-30,"N",recipe="refined-concrete"); l.hand(49,-28,"S"); l.req(49,-27,{"concrete":40,"iron-stick":16,"steel-plate":4}); l.hand(50,-28,"N",limit=("refined-concrete",200)); l.add(P,50,-27)
     l.req(42,-29,{"iron-plate":20}); l.req(42,-28,{"sulfur":50}); l.pole(48,-28); l.save()
+    # the one drill that filled the coal chest ran dry at about 25 h: four on a short belt to a chest the robots reach
+    l=L("coal5"); l.belt((54,49),(43,49)); l.hand(42,49,"E",kind=F,limit=("coal",2400)); l.add(P,41,49)
+    for x,y,d in ((50,47,"S"),(53,47,"S"),(50,51,"N"),(53,51,"N")): l.add("electric-mining-drill",x,y,d)
+    l.pole(48,48); l.pole(42,48); l.save()
     l=L("fuelin"); l.req(49,-40,{"solid-fuel":30}); l.hand(49,-39,"N"); l.raw()
     l=L("silofeed")
     for y,i in ((10,"low-density-structure"),(12,"processing-unit"),(14,"rocket-fuel")): l.req(44,y,{i:50})
@@ -69,6 +73,8 @@ on acid2 repeat 3h when free iron-plate >= 200 and stands requester-chest < 12 d
   {{mk('iron-stick',188)}}
   {{mk('medium-electric-pole',45,copper_cable=40)}}
   {{mk('passive-provider-chest',15)}}
+  {{mk('electric-mining-drill',4)}}
+  paste out/coal5.fkp @0,0 ghosts force
   {{mk('logistic-robot',50)}}
   carry logistic-robot 50 in @18,48
   {{mk('construction-robot',20)}}

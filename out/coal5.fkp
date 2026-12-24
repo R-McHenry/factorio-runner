@@ -1,0 +1,24 @@
+fkp 3 coal5
+e coal5/1 transport-belt 54,49 W
+e coal5/2 transport-belt 53,49 W
+e coal5/3 transport-belt 52,49 W
+e coal5/4 transport-belt 51,49 W
+e coal5/5 transport-belt 50,49 W
+e coal5/6 transport-belt 49,49 W
+e coal5/7 transport-belt 48,49 W
+e coal5/8 transport-belt 47,49 W
+e coal5/9 transport-belt 46,49 W
+e coal5/10 transport-belt 45,49 W
+e coal5/11 transport-belt 44,49 W
+e coal5/12 transport-belt 43,49 W
+e coal5/13 fast-inserter 42,49 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2400,"first_signal":{"name":"coal","type":"item"}}'
+e coal5/14 passive-provider-chest 41,49
+e coal5/15 electric-mining-drill 50,47 S
+e coal5/16 electric-mining-drill 53,47 S
+e coal5/17 electric-mining-drill 50,51 N
+e coal5/18 electric-mining-drill 53,51 N
+e coal5/19 medium-electric-pole 48,48
+e coal5/20 medium-electric-pole 42,48
+e coal5/21 medium-electric-pole 38,51
+w 0 copper coal5/20 coal5/21
+w 0 copper coal5/19 coal5/20
