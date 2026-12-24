@@ -4,20 +4,21 @@ from start
   at +10s
   paste out/camp.fkp @0,0 ghosts on vulcanus
   game --file lua/bench_vulcan.lua build
-  at +1m
+  game --file lua/bench_vulcan.lua fill
+  at +20m
   decon 115,33,115,33 on vulcanus
   decon 137,33,137,33 on vulcanus
   decon 159,62,159,62 on vulcanus
   decon 172,58,172,58 on vulcanus
   game --file lua/bench_vulcan.lua build
   at +10s
-  paste out/town_poles.fkp @0,0 ghosts on vulcanus
+  paste out/town_poles_a.fkp @0,0 ghosts on vulcanus
+  paste out/town_poles_b.fkp @0,0 ghosts on vulcanus
   paste out/town.fkp @0,0 ghosts on vulcanus
   paste out/town_open.fkp @0,0 ghosts on vulcanus
   paste out/town_pad.fkp @0,0 ghosts on vulcanus
   paste out/town_silo.fkp @0,0 ghosts on vulcanus
   game --file lua/bench_vulcan.lua build
-  game --file lua/bench_vulcan.lua fill
   game --file lua/bench_vulcan.lua town
 ]
 end 40h

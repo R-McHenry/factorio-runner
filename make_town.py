@@ -17,10 +17,14 @@ FH(122, 20, "S"); d.put("c", "assembling-machine-2", 122, 18, attrs="recipe=elec
 ask(117, 27, electronic_circuit=100, advanced_circuit=10); H(117, 28, "N"); H(115, 30, "E"); give(114, 30)      # processing units
 ask(126, 30, stone_brick=50); H(125, 30, "E"); H(122, 27 + 6, "N"); give(122, 34)      # concrete
 ask(131, 40, calcite=20); H(131, 39, "S")                          # steam for the water
+# stone is what the melters choke on: a hand at the shore throws what is spare into the lava
+ask(169, 34, stone=400); FH(170, 34, "W")
 # bricks beside the turbines, the old camp's chests opened to the robots, calcite off the belt's end
-ask(162, 36, stone=100); H(163, 36, "W"); d.put("c", "electric-furnace", 165, 36); H(167, 36, "W"); give(168, 36)
-H(168, 53, "S"); give(168, 52)
-for x in (155, 158, 161): d.put("c", "steam-turbine", x, 40)
+ask(165, 33, stone=100); H(165, 34, "N"); d.put("c", "electric-furnace", 165, 36); H(167, 36, "W"); give(168, 36)
+H(168, 53, "S", limit_attr("calcite", 200)); give(168, 52)      # only what passes the steam plant, and not much of that
+for x, f in ((170, "W"), (166, "E")): d.put("c", "electric-mining-drill", x, 73, f, "resource=calcite")
+for y in range(74, 71, -1): d.put("c", "transport-belt", 168, y, "N")
+for x in (155, 158, 161): d.put("c", "steam-turbine", x, 40); d.put("c", "steam-turbine", x, 35)      # end to end: the steam goes through
 hub(d, "c", 113, 38, {"iron-plate": 100, "copper-plate": 100, "steel-plate": 40, "electronic-circuit": 40, "copper-cable": 80, "plastic-bar": 60, "stone-brick": 20, "iron-gear-wheel": 30, "advanced-circuit": 20})
 for s, r, n in (("E", "advanced-circuit", 200), ("S", "low-density-structure", 60), ("W", "pipe", 100), ("N", "iron-gear-wheel", 60)): arm(d, "c", 113, 38, s, r, n, machine="assembling-machine-2")
 d.put("c", "roboport", 122, 38); d.put("c", "roboport", 171, 41); d.put("c", "storage-chest", 125, 40); d.put("c", "storage-chest", 125, 39)
@@ -58,12 +62,19 @@ if __name__ == "__main__":
     if c := cells(only(pipes, {k for k, e in pipes.entities.items() if e.name == "pipe"})) & near: print("PIPES TOUCH", sorted(c))
     if c := cells(pipes) & (cells(hand) | cells(W)): print("CLASH pipes", sorted(c)[:9])
     if c := cells(pipes) & hard: print("PIPES IN LAVA", sorted(c)[:9])
-    new = merge(hand, pipes); w = merge(W, new); jacks = {k for k, e in w.entities.items() if min(tuple(c)[1] for c in w.cells(CAT, e)) < -30}; aside = only(w, jacks); w = only(w, set(w.entities) - jacks)      # nothing of the wells joins the works' wires
-    c = place_poles(w, pole="medium-electric-pole", standing=[k for k, e in w.entities.items() if is_pole(e)], keep_off=frozenset(hard))
-    for f in c.findings: print("   ", "warn" if f.warning else "POLE", f.code, f.where, f.msg[:200])
-    w = merge(merge(merge(w, flat(c.layout, "wq_")), aside), J.layout()); old = set(W.entities); new = only(w, set(w.entities) - old)
+    new = merge(hand, pipes); yy = lambda e: min(tuple(c)[1] for c in new.cells(CAT, e))
+    wells = only(new, {k for k, e in new.entities.items() if yy(e) < -30}); south = only(new, {k for k, e in new.entities.items() if yy(e) > 50}); works = only(new, set(new.entities) - set(wells.entities) - set(south.entities))
+    def poles_for(lay, off, stage):
+        c = place_poles(lay, pole="medium-electric-pole", standing=[k for k, e in lay.entities.items() if is_pole(e)], keep_off=frozenset(hard | off))
+        for f in c.findings: print("   ", "warn" if f.warning else "POLE", f.code, f.where, f.msg[:200])
+        lay = merge(lay, flat(c.layout, stage)); return lay, only(lay, {k for k, e in lay.entities.items() if is_pole(e)})
+    # two grids: the camp keeps its three turbines and makes the steam; the town has the new ones. On one grid the robots' charging pulled the calcite drills down, then the steam, then everything
+    JK = {k for k in W.entities if k.startswith("+w/vj_") or W.entities[k].name == "pumpjack"}
+    c1, pa_ = poles_for(merge(only(W, set(W.entities) - JK), south), cells(works), "wq_"); c2, pb_ = poles_for(works, cells(c1), "wr_")
+    w = merge(merge(merge(c1, only(W, JK)), c2), merge(wells, J.layout())); old = set(W.entities); new = only(w, set(w.entities) - old)
+    save(pa_, "town_poles_a"); save(pb_, "town_poles_b"); pw = set(pa_.entities) | set(pb_.entities)
     part = lambda p: {k for k in new.entities if k.startswith(f"+w/w_{p}_")}
-    si, pa = part("silo"), part("pad"); save(only(new, si), "town_silo"); save(only(new, pa), "town_pad"); pw = {k for k, e in w.entities.items() if is_pole(e)} - set(J.layout().entities) - {k for k in w.entities if k.startswith("+w/vj_")}; save(only(w, pw), "town_poles"); save(only(new, set(new.entities) - si - pa - pw), "town"); write_layout(w, os.path.join(OUT, "world_town.fkp"))
+    si, pa = part("silo"), part("pad"); save(only(new, si), "town_silo"); save(only(new, pa), "town_pad"); save(only(new, set(new.entities) - si - pa - pw), "town"); write_layout(w, os.path.join(OUT, "world_town.fkp"))
     print("rocks under it", len(cells(new) & rock))
     # ---- the orders of the two plans
     lifts = [f"decon {x},{y},{x},{y} on vulcanus" for x, y in sorted(min(tuple(c) for c in CAMP.cells(CAT, CAMP.entities[k])) for k in LIFT)]
@@ -73,6 +84,6 @@ if __name__ == "__main__":
     save(pv.layout(), "town_open")
     BILL = {l.item: int(l.count) for l in bill_of(merge(new, pv.layout())).lines}; json.dump(BILL, open(os.path.join(OUT, "town_bill.json"), "w"))
     open(os.path.join(HERE, "town_bench.plan"), "w").write("\n".join(["# BENCH, free: the camp and the town on our own Vulcanus, everything given; do the works run?", "from start",
-        "[ game --file lua/bench_vulcan.lua make", "  at +10s", "  paste out/camp.fkp @0,0 ghosts on vulcanus", "  game --file lua/bench_vulcan.lua build", "  at +1m"] + ["  " + l for l in lifts] + [f"  decon {x},{y},{x},{y} on vulcanus" for x, y in chests] +
-        ["  game --file lua/bench_vulcan.lua build", "  at +10s"] + [f"  paste out/{f}.fkp @0,0 ghosts on vulcanus" for f in ("town_poles", "town", "town_open", "town_pad", "town_silo")] +
-        ["  game --file lua/bench_vulcan.lua build", "  game --file lua/bench_vulcan.lua fill", "  game --file lua/bench_vulcan.lua town", "]", "end 40h", ""]))
+        "[ game --file lua/bench_vulcan.lua make", "  at +10s", "  paste out/camp.fkp @0,0 ghosts on vulcanus", "  game --file lua/bench_vulcan.lua build", "  game --file lua/bench_vulcan.lua fill", "  at +20m"] + ["  " + l for l in lifts] + [f"  decon {x},{y},{x},{y} on vulcanus" for x, y in chests] +
+        ["  game --file lua/bench_vulcan.lua build", "  at +10s"] + [f"  paste out/{f}.fkp @0,0 ghosts on vulcanus" for f in ("town_poles_a", "town_poles_b", "town", "town_open", "town_pad", "town_silo")] +
+        ["  game --file lua/bench_vulcan.lua build", "  game --file lua/bench_vulcan.lua town", "]", "end 40h", ""]))

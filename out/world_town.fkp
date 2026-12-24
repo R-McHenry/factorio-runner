@@ -3,34 +3,37 @@ cover w
 w 0 copper +w/vc__power_p0 +w/vc__power_p1
 w 0 copper +w/vc__power_p0 +w/vc__power_p3
 w 0 copper +w/vc__power_p1 +w/vc__power_p6
-w 0 copper +w/vc__power_p1 +w/wq__power_p14
 w 0 copper +w/vc__power_p2 +w/vc__power_p4
 w 0 copper +w/vc__power_p2 +w/vc__power_p10
 w 0 copper +w/vc__power_p3 +w/vc__power_p8
 w 0 copper +w/vc__power_p4 +w/vc__power_p5
+w 0 copper +w/vc__power_p5 +w/wq__power_p0
 w 0 copper +w/vc__power_p6 +w/vc__power_p9
 w 0 copper +w/vc__power_p6 +w/vc__power_p10
 w 0 copper +w/vc__power_p7 +w/vc__power_p9
-w 0 copper +w/vc__power_p8 +w/wq__power_p5
-w 0 copper +w/vc__power_p10 +w/wq__power_p13
+w 0 copper +w/vc__power_p10 +w/wq__power_p1
+w 0 copper +w/vc__power_p10 +w/wr__power_p9
 w 0 copper +w/vj_c_0 +w/wj_j_1
-w 0 copper +w/wq__power_p0 +w/wq__power_p9
-w 0 copper +w/wq__power_p0 +w/wq__power_p11
-w 0 copper +w/wq__power_p1 +w/wq__power_p2
-w 0 copper +w/wq__power_p1 +w/wq__power_p10
-w 0 copper +w/wq__power_p1 +w/wq__power_p15
-w 0 copper +w/wq__power_p3 +w/wq__power_p10
-w 0 copper +w/wq__power_p3 +w/wq__power_p16
-w 0 copper +w/wq__power_p4 +w/wq__power_p12
-w 0 copper +w/wq__power_p4 +w/wq__power_p14
-w 0 copper +w/wq__power_p5 +w/wq__power_p7
-w 0 copper +w/wq__power_p5 +w/wq_vc__power_p8
-w 0 copper +w/wq__power_p6 +w/wq__power_p7
-w 0 copper +w/wq__power_p6 +w/wq__power_p8
-w 0 copper +w/wq__power_p8 +w/wq__power_p16
-w 0 copper +w/wq__power_p11 +w/wq__power_p15
-w 0 copper +w/wq__power_p13 +w/wq_vc__power_p10
-w 0 copper +w/wq__power_p14 +w/wq_vc__power_p1
+w 0 copper +w/wq__power_p0 +w/wq_vc__power_p5
+w 0 copper +w/wq__power_p1 +w/wq_vc__power_p10
+w 0 copper +w/wr__power_p0 +w/wr__power_p5
+w 0 copper +w/wr__power_p0 +w/wr__power_p13
+w 0 copper +w/wr__power_p1 +w/wr__power_p3
+w 0 copper +w/wr__power_p1 +w/wr__power_p12
+w 0 copper +w/wr__power_p1 +w/wr__power_p17
+w 0 copper +w/wr__power_p2 +w/wr__power_p9
+w 0 copper +w/wr__power_p2 +w/wr__power_p16
+w 0 copper +w/wr__power_p3 +w/wr__power_p7
+w 0 copper +w/wr__power_p4 +w/wr__power_p10
+w 0 copper +w/wr__power_p4 +w/wr__power_p12
+w 0 copper +w/wr__power_p5 +w/wr__power_p14
+w 0 copper +w/wr__power_p6 +w/wr__power_p15
+w 0 copper +w/wr__power_p6 +w/wr__power_p16
+w 0 copper +w/wr__power_p8 +w/wr__power_p10
+w 0 copper +w/wr__power_p8 +w/wr__power_p11
+w 0 copper +w/wr__power_p11 +w/wr__power_p18
+w 0 copper +w/wr__power_p14 +w/wr__power_p17
+w 0 copper +w/wr__power_p15 +w/wr__power_p18
 e +w/v_c_0 electric-mining-drill 170,70 W resource=calcite
 e +w/v_c_1 electric-mining-drill 166,70 E resource=calcite
 e +w/v_c_2 transport-belt 168,71
@@ -217,41 +220,51 @@ e +w/w_c_32 inserter 122,33
 e +w/w_c_33 passive-provider-chest 122,34
 e +w/w_c_34 requester-chest 131,40 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"calcite","quality":"normal","comparator":"=","count":20}]}]}'
 e +w/w_c_35 inserter 131,39 S
-e +w/w_c_36 requester-chest 162,36 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":100}]}]}'
-e +w/w_c_37 inserter 163,36 W
-e +w/w_c_38 electric-furnace 165,36
-e +w/w_c_39 inserter 167,36 W
-e +w/w_c_40 passive-provider-chest 168,36
-e +w/w_c_41 inserter 168,53 S
-e +w/w_c_42 passive-provider-chest 168,52
-e +w/w_c_43 steam-turbine 155,40
-e +w/w_c_44 steam-turbine 158,40
-e +w/w_c_45 steam-turbine 161,40
-e +w/w_c_46 requester-chest 113,38 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":100},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":100},{"index":3,"name":"steel-plate","quality":"normal","comparator":"=","count":40},{"index":4,"name":"electronic-circuit","quality":"normal","comparator":"=","count":40},{"index":5,"name":"copper-cable","quality":"normal","comparator":"=","count":80},{"index":6,"name":"plastic-bar","quality":"normal","comparator":"=","count":60},{"index":7,"name":"stone-brick","quality":"normal","comparator":"=","count":20},{"index":8,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":30},{"index":9,"name":"advanced-circuit","quality":"normal","comparator":"=","count":20}]}]}'
-e +w/w_c_47 passive-provider-chest 116,41
-e +w/w_c_48 passive-provider-chest 110,35
-e +w/w_c_49 inserter 114,38 W
-e +w/w_c_50 assembling-machine-2 116,38 recipe=advanced-circuit
-e +w/w_c_51 inserter 116,40 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":200}'
-e +w/w_c_52 inserter 113,39
-e +w/w_c_53 assembling-machine-2 113,41 recipe=low-density-structure
-e +w/w_c_54 inserter 115,41 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":60}'
-e +w/w_c_55 inserter 112,38 E
-e +w/w_c_56 assembling-machine-2 110,38 recipe=pipe
-e +w/w_c_57 inserter 110,36 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pipe"},"comparator":"<","constant":100}'
-e +w/w_c_58 inserter 113,37 S
-e +w/w_c_59 assembling-machine-2 113,35 recipe=iron-gear-wheel
-e +w/w_c_60 inserter 111,35 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-gear-wheel"},"comparator":"<","constant":60}'
-e +w/w_c_61 roboport 122,38
-e +w/w_c_62 roboport 171,41
-e +w/w_c_63 storage-chest 125,40
-e +w/w_c_64 storage-chest 125,39
-e +w/w_c_65 pipe 106,-35
-e +w/w_c_66 pipe 106,-34
-e +w/w_c_67 pipe 106,-33
-e +w/w_c_68 pipe 105,-33
-e +w/w_c_69 pipe 104,-33
-e +w/w_c_70 assembling-machine-2 117,30 S recipe=processing-unit
+e +w/w_c_36 requester-chest 169,34 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":400}]}]}'
+e +w/w_c_37 fast-inserter 170,34 W
+e +w/w_c_38 requester-chest 165,33 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":100}]}]}'
+e +w/w_c_39 inserter 165,34
+e +w/w_c_40 electric-furnace 165,36
+e +w/w_c_41 inserter 167,36 W
+e +w/w_c_42 passive-provider-chest 168,36
+e +w/w_c_43 inserter 168,53 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"calcite"},"comparator":"<","constant":200}'
+e +w/w_c_44 passive-provider-chest 168,52
+e +w/w_c_45 electric-mining-drill 170,73 W resource=calcite
+e +w/w_c_46 electric-mining-drill 166,73 E resource=calcite
+e +w/w_c_47 transport-belt 168,74
+e +w/w_c_48 transport-belt 168,73
+e +w/w_c_49 transport-belt 168,72
+e +w/w_c_50 steam-turbine 155,40
+e +w/w_c_51 steam-turbine 155,35
+e +w/w_c_52 steam-turbine 158,40
+e +w/w_c_53 steam-turbine 158,35
+e +w/w_c_54 steam-turbine 161,40
+e +w/w_c_55 steam-turbine 161,35
+e +w/w_c_56 requester-chest 113,38 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":100},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":100},{"index":3,"name":"steel-plate","quality":"normal","comparator":"=","count":40},{"index":4,"name":"electronic-circuit","quality":"normal","comparator":"=","count":40},{"index":5,"name":"copper-cable","quality":"normal","comparator":"=","count":80},{"index":6,"name":"plastic-bar","quality":"normal","comparator":"=","count":60},{"index":7,"name":"stone-brick","quality":"normal","comparator":"=","count":20},{"index":8,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":30},{"index":9,"name":"advanced-circuit","quality":"normal","comparator":"=","count":20}]}]}'
+e +w/w_c_57 passive-provider-chest 116,41
+e +w/w_c_58 passive-provider-chest 110,35
+e +w/w_c_59 inserter 114,38 W
+e +w/w_c_60 assembling-machine-2 116,38 recipe=advanced-circuit
+e +w/w_c_61 inserter 116,40 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":200}'
+e +w/w_c_62 inserter 113,39
+e +w/w_c_63 assembling-machine-2 113,41 recipe=low-density-structure
+e +w/w_c_64 inserter 115,41 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":60}'
+e +w/w_c_65 inserter 112,38 E
+e +w/w_c_66 assembling-machine-2 110,38 recipe=pipe
+e +w/w_c_67 inserter 110,36 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pipe"},"comparator":"<","constant":100}'
+e +w/w_c_68 inserter 113,37 S
+e +w/w_c_69 assembling-machine-2 113,35 recipe=iron-gear-wheel
+e +w/w_c_70 inserter 111,35 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-gear-wheel"},"comparator":"<","constant":60}'
+e +w/w_c_71 roboport 122,38
+e +w/w_c_72 roboport 171,41
+e +w/w_c_73 storage-chest 125,40
+e +w/w_c_74 storage-chest 125,39
+e +w/w_c_75 pipe 106,-35
+e +w/w_c_76 pipe 106,-34
+e +w/w_c_77 pipe 106,-33
+e +w/w_c_78 pipe 105,-33
+e +w/w_c_79 pipe 104,-33
+e +w/w_c_80 assembling-machine-2 117,30 S recipe=processing-unit
 e +w/w_lava_0 offshore-pump 170,32 E
 e +w/w_lava_1 pipe-to-ground 169,32 E
 e +w/w_lava_2 pipe-to-ground 160,32 W
@@ -333,20 +346,24 @@ e +w/wp_kc_m_m foundry 122,30 W recipe=concrete-from-molten-iron
 e +w/wp_np_m_m chemical-plant 131,37 recipe=acid-neutralisation
 e +w/wp_sc_m_m foundry 131,30 W recipe=casting-steel
 e +w/wp_wc_m_m chemical-plant 127,37 recipe=steam-condensation
-e +w/wq__power_p0 medium-electric-pole 114,37 power=0
-e +w/wq__power_p1 medium-electric-pole 120,26 power=0
-e +w/wq__power_p2 medium-electric-pole 124,33 power=0
-e +w/wq__power_p3 medium-electric-pole 123,20 power=0
-e +w/wq__power_p4 medium-electric-pole 164,38 power=0
-e +w/wq__power_p5 medium-electric-pole 134,39 power=0
-e +w/wq__power_p6 medium-electric-pole 138,26 power=0
-e +w/wq__power_p7 medium-electric-pole 134,30 power=0
-e +w/wq__power_p8 medium-electric-pole 134,23 power=0
-e +w/wq__power_p9 medium-electric-pole 118,40 power=0
-e +w/wq__power_p10 medium-electric-pole 119,24 power=0
-e +w/wq__power_p11 medium-electric-pole 111,34 power=0
-e +w/wq__power_p12 medium-electric-pole 166,38 power=0
-e +w/wq__power_p13 medium-electric-pole 165,50 power=0
-e +w/wq__power_p14 medium-electric-pole 156,35 power=0
-e +w/wq__power_p15 medium-electric-pole 114,28 power=0
-e +w/wq__power_p16 medium-electric-pole 126,20 power=0
+e +w/wq__power_p0 medium-electric-pole 166,75 power=0
+e +w/wq__power_p1 medium-electric-pole 165,52 power=0
+e +w/wr__power_p0 medium-electric-pole 114,37 power=0
+e +w/wr__power_p1 medium-electric-pole 120,26 power=0
+e +w/wr__power_p2 medium-electric-pole 167,37 power=0
+e +w/wr__power_p3 medium-electric-pole 124,33 power=0
+e +w/wr__power_p4 medium-electric-pole 123,20 power=0
+e +w/wr__power_p5 medium-electric-pole 113,33 power=0
+e +w/wr__power_p6 medium-electric-pole 157,31 power=0
+e +w/wr__power_p7 medium-electric-pole 129,36 power=0
+e +w/wr__power_p8 medium-electric-pole 133,26 power=0
+e +w/wr__power_p9 medium-electric-pole 162,43 power=0
+e +w/wr__power_p10 medium-electric-pole 128,23 power=0
+e +w/wr__power_p11 medium-electric-pole 138,27 power=0
+e +w/wr__power_p12 medium-electric-pole 119,24 power=0
+e +w/wr__power_p13 medium-electric-pole 118,40 power=0
+e +w/wr__power_p14 medium-electric-pole 111,31 power=0
+e +w/wr__power_p15 medium-electric-pole 151,35 power=0
+e +w/wr__power_p16 medium-electric-pole 163,29 power=0
+e +w/wr__power_p17 medium-electric-pole 114,28 power=0
+e +w/wr__power_p18 medium-electric-pole 145,32 power=0
