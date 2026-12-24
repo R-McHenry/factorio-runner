@@ -1,19 +1,19 @@
 # Run 21: rocket speedrun (least game time to the first launch, Space Age on)
 
-## What stands (24 Dec 2026, 21:50 UTC)
-**No launch from real items yet.**
+## What stands (24 Dec 2026, 23:20 UTC)
+**No launch from real items yet.** Best real play so far (folder p1): blue packs from 0:56, 60/min at 1:09.
 
 ### Played from the kit, real items only
-- Automation 6:18; electric drills 8:46; copper mine ~15:30; red packs from 26-30 min; green 60/min from ~36 min; first steel 34:50; north steel row 45:30.
-- Blue packs from 1:03, 26-46 a minute. Advanced oil 1:09:30, processing unit tech 1:22:30.
-- Both plays that got past 1:20 were ended by biters at 1:21-1:30 (below).
+- Automation 6:18; electric drills 8:46; copper mine ~15:30; red packs from 26-30 min; `save rg` at 32:00; engine 0:37; steel row north 0:46; chemical science known 0:52; blue row pasted 0:53.
+- A play with the older plan got processing units (107 by 1:36), 1,700 concrete, 239 electric engines, 10 low density structures and 1 rocket fuel, then stopped short of 6 fast inserters at 1:53, and lost its western mines to biters at 1:56 (616 entities).
+- The northern guard (16 turrets, 10 magazines each) has held every attack since: 520 kills, no loss there.
 
 ### Bench only (free items, techs given)
-- The whole north (oil 1,800 crude/min, steel 89/min, circuits, engines, blue, rocket goods) pastes without overlap and runs.
-- The launch: a silo with 50 of each good given by hand, a platform asked for (`game --file fk/library/platform.lua create name=P`), the starter pack in a provider chest. Robots bring the pack to the silo and the game launches by itself: `rockets_launched` = 1 and the platform's hub stands. The script's `launch` word is not needed.
+- The launch: a silo with its goods, a platform asked for (`game --file ../fk/library/platform.lua create name=P`), the starter pack in a provider chest. Robots bring the pack and the game launches by itself: `rockets_launched` = 1. The script's `launch` word is not needed.
+- Pack, floor, silo bench and 11 rocket parts from given items.
 
-### Only drawn, never run from real items
-Processing units, low density structures, rocket fuel, concrete, silo bench, platform foundations, the pack.
+### By hand on p1
+- From 1:10 p1 got pastes, recipes and carries from the shell (third copper row, western guard, more hands). Real items only, but p1's play is no longer the plan alone. p2 plays the plan with those fixes in it.
 
 ## How to rebuild
 - `design.py` (executes `north.py`) writes `out/*.fkp`, one file a stage.
@@ -29,9 +29,16 @@ Processing units, low density structures, rocket fuel, concrete, silo bench, pla
 - Studies before blue that blue does not need cost minutes one for one: concrete, advanced material processing and the medium pole tech (the kit's 93 medium poles are enough when the later mines use small ones).
 - Blue rate: 12 assemblers make 45/min; red circuits were short because two first-tier board machines fed them. Three wells with advanced oil and cracking carry ~46/min.
 - A stage's paste must never cut standing copper wires: files list a grow-only tree of wires.
+- **An upgrade ordered on a ghost does nothing**, and lists of upgrades go stale: 20 assemblers and 45 modules lay idle for ten minutes. `up.lua` (every 20 s) gives out second-tier assemblers and speed modules by priority from what the networks hold.
+- **Copper is the ceiling after blue starts**: the north line had 10 drills (300 plates/min); red circuits at 95/min want 480, processing units as much again.
+- Studies without blue (concrete, battery, research speed) go where blue is not flowing yet.
+- Wells and refineries waited for steel, and the first six furnaces for iron: the belt behind the mall now ends at them.
+- Nests to the west (-296,105), (-240,-150), (-351,-11) reach the mines at 1:50-1:56.
+- Robots fly 3.6 tiles/s, 50 tiles from the mall to the north: 28 s an item. The spider with its ten robots is worth more than the rest together there.
+- With `CK=1` a changed plan resumes from the last checkpoint before the change: late fixes cost seconds.
 - `carry` gives up when the network lacks the item: gate it with `when have ITEM >= N`.
 
 ## Next
-1. Hold the 1:21 attack; run the rocket goods from real items; first launch.
-2. More crude (speed modules in the pumpjacks), then more blue than 45/min.
-3. Red packs above 54/min; a faster opening.
+1. The first real launch (p1), then the plan's own (p2).
+2. Blue 60/min as soon after 0:55 as can be; copper for circuits and processing units.
+3. The end: silo bench, floor and pack while the last study runs.

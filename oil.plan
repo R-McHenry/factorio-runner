@@ -1,6 +1,6 @@
 # written by oil.py from oil.in
 from rg
-warn "opening 6fa6a7e522e8"
+warn "opening 49dce4f88223"
 [ # iron for steel, the trunks north, coal
   paste out/red1b.fkp @0,0 ghosts
   i4: paste out/iron4.fkp @0,0 ghosts
@@ -638,12 +638,12 @@ warn "opening 6fa6a7e522e8"
   carry stone-brick 10 in @58,-1
   when made oil-refinery >= 2
   recipe @58,-1 assembling-machine-1 chemical-plant
-  when made chemical-plant >= 9
+  when made chemical-plant >= 10
   recipe @58,-1 assembling-machine-1 pipe-to-ground
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
-  when made pipe-to-ground >= 62
+  when made pipe-to-ground >= 80
   recipe @58,-1 assembling-machine-1 wooden-chest      # the bench rests: nothing brings it wood
 ]
 [ # circuits, engines, blue packs
@@ -667,10 +667,10 @@ warn "opening 6fa6a7e522e8"
   when made chemical-science-pack >= 30
   game --file queue.lua advanced-oil-processing modules speed-module lubricant battery advanced-material-processing concrete
   when research lubricant and research speed-module
-  research electric-engine robotics processing-unit
+  research electric-engine robotics logistic-robotics      # the chests robots take from come before what goes into them
   when research robotics and research concrete
-  research flammables research-speed-1 research-speed-2 logistic-robotics low-density-structure
-  when research logistic-robotics
+  research processing-unit flammables research-speed-1 research-speed-2 low-density-structure
+  when research processing-unit
   research rocket-fuel advanced-material-processing-2 rocket-silo
 ]
 [ # the second half of the oil
@@ -703,7 +703,7 @@ warn "opening 6fa6a7e522e8"
   co: paste out/concrete.fkp @0,0 ghosts
 ]
 [ # speed modules: the three wells first, then red circuits; in between the chests, as soon as they are known
-  when research speed-module and made chemical-plant >= 9 and made pipe-to-ground >= 62
+  when research speed-module and made chemical-plant >= 9 and made pipe-to-ground >= 80
   upgrade @58,-1 assembling-machine-1 assembling-machine-2
   at +60s
   recipe @58,-1 assembling-machine-2 speed-module
@@ -918,7 +918,7 @@ warn "opening 6fa6a7e522e8"
   at +30s
   when have inserter >= 15
   carry inserter 15 in @32,-1
-  when made fast-inserter >= 43
+  when made fast-inserter >= 62
   recipe @32,-1 assembling-machine-1 assembling-machine-1      # a second bench of assemblers until the guns are due
   when made assembling-machine-1 >= 100
   recipe @32,-1 assembling-machine-1 firearm-magazine      # iron only, before the arm ever holds copper
