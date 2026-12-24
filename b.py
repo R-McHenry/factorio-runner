@@ -277,6 +277,7 @@ def hopway(site, a, b, keep=(), bend=6, box=(-129, -249, 199, 129), first=None, 
     """like way(), but it may dive under what is in the way: a list of (entity, x, y, direction, ug) from a to b.
     A dive starts from a cell entered straight and its exit is followed by a straight step"""
     bad = ground(); keep = set(keep); D = [(1, 0), (0, 1), (-1, 0), (0, -1)]; W4 = "ESWN"
+    lava = {tuple(map(int, l.split(","))) for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lava.txt")).read().split("\n") if l}
     ok = lambda c: box[0] <= c[0] <= box[2] and box[1] <= c[1] <= box[3] and c not in bad and c not in site.cells and c not in keep
     for c in (a, b):
         if not ok(c): raise SystemExit(f"hopway: {c} is taken: {site.cells.get(c, 'ground')}")
@@ -295,6 +296,7 @@ def hopway(site, a, b, keep=(), bend=6, box=(-129, -249, 199, 129), first=None, 
             for k, dive in steps:
                 m = (c[0] + D[e][0] * k, c[1] + D[e][1] * k)
                 if not ok(m): continue
+                if dive and any((c[0] + D[e][0] * j, c[1] + D[e][1] * j) in lava for j in range(1, k)): continue      # nothing goes under lava
                 t = (m, e, dive); g = best[s] + k + (bend if e != d else 0) + (fee if dive else 0)
                 if g < best.get(t, 1e9): best[t] = g; frm[t] = s; n += 1; heapq.heappush(q, (g + h(m), n, t))
     if end is None: raise SystemExit(f"no hopway from {a} to {b}")
