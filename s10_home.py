@@ -7,7 +7,7 @@ def old_steel():
     return decon(61.2, 36, 82.5, 47)
 def oil_taps():
     p = Plan("plastic tap"); p.ins(137, 12, W, **K("plastic-bar", 300)); p.chest(136, 12, "storage-chest"); poles(p, [(137, 14)]); return p
-HOME = {8: ("copper-plate", 3000), 15: ("copper-plate", 3000), 9: ("steel-plate", 2000), 16: ("steel-plate", 2000), 10: ("iron-plate", 4000), 17: ("iron-plate", 4000)}
+HOME = {8: ("copper-plate", 3000), 15: ("copper-plate", 3000), 9: ("steel-plate", 2000), 16: ("steel-plate", 2000), 10: ("iron-plate", 4000), 17: ("iron-plate", 4000), 12: ("iron-plate", 4000), 13: ("iron-plate", 4000), 19: ("iron-plate", 4000), 20: ("iron-plate", 4000)}
 def home_in(slots=HOME):
     p = Plan("home goods"); q = Plat(OIL_IN, False)
     for t, (it, n) in slots.items():

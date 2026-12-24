@@ -11,5 +11,8 @@ def posts(names, mags=10):
 def raise_dead():
     """how many pieces stand as ghosts because they died, by place"""
     return jl("R={} for _,e in pairs(S.find_entities_filtered{name='entity-ghost'}) do local k=math.floor(e.position.x/50)*50 ..','..math.floor(e.position.y/50)*50 R[k]=(R[k] or 0)+1 end")
+def send(group, i):
+    """a train goes to call number i of its round now"""
+    return lua(f"for _,t in pairs(game.train_manager.get_trains{{}}) do local s=t.get_schedule() if s.group=='{group}' then s.go_to_station({i}) P('sent',t.id) break end end")
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)
