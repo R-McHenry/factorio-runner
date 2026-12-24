@@ -30,15 +30,29 @@ e tungmine28 transport-belt -31,-230 E
 e tungmine29 transport-belt -30,-230 E
 e tungmine30 transport-belt -29,-230 E
 e tungmine31 medium-electric-pole -17,-197
-e tungmine32 medium-electric-pole -21,-205
-e tungmine33 medium-electric-pole -25,-213
-e tungmine34 medium-electric-pole -29,-221
+e tungmine32 medium-electric-pole -20,-205
+e tungmine33 medium-electric-pole -24,-213
+e tungmine34 medium-electric-pole -28,-221
 e tungmine35 medium-electric-pole -30,-229
 e tungmine36 medium-electric-pole -30,-231
+e tungmine37 medium-electric-pole -30,-236
+e tungmine38 medium-electric-pole -39,-236
+e tungmine39 medium-electric-pole -47,-236
+e tungmine40 medium-electric-pole -30,-224
+e tungmine41 medium-electric-pole -39,-224
+e tungmine42 medium-electric-pole -47,-224
 e tungports22 medium-electric-pole -13,-189
 w 0 copper tungmine36 tungmine35
-w 0 copper tungmine35 tungmine34
-w 0 copper tungmine31 tungports22
+w 0 copper tungmine40 tungmine34
+w 0 copper tungmine37 tungmine36
+w 0 copper tungmine40 tungmine35
+w 0 copper tungmine37 tungmine35
+w 0 copper tungmine40 tungmine36
+w 0 copper tungmine39 tungmine38
+w 0 copper tungmine42 tungmine41
 w 0 copper tungmine32 tungmine31
+w 0 copper tungmine31 tungports22
 w 0 copper tungmine33 tungmine32
 w 0 copper tungmine34 tungmine33
+w 0 copper tungmine38 tungmine37
+w 0 copper tungmine41 tungmine40

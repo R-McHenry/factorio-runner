@@ -1,0 +1,10 @@
+fkp 3 waste
+e waste1 medium-electric-pole -18,-53
+e waste2 fast-inserter -17,-53 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":1200,"first_signal":{"name":"steel-plate","type":"item"}}'
+e waste3 requester-chest -17,-54 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+e waste4 fast-inserter -19,-53 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":900,"first_signal":{"name":"copper-plate","type":"item"}}'
+e waste5 requester-chest -19,-54 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e waste6 fast-inserter -29,-46 E filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"stone","type":"item"}}'
+e waste7 passive-provider-chest -30,-46
+e brick5 medium-electric-pole -11,-53
+w 0 copper waste1 brick5

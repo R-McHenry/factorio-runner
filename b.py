@@ -146,6 +146,8 @@ def ground():
         for x in range(-18, -14): _G -= {(x, -24), (x, -23)}
         # north of -90, for the tungsten: a second map, from -140,-290; the survey copy's own drills stood on the ore, so ore cells count as free
         _G |= {(x - 140, y - 290) for y, r in enumerate(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "north.txt")).read().split("\n")) if y < 200 for x, c in enumerate(r) if c == "#"}
+        # cliffs of the real game the survey copy no longer had (benches had blown them away)
+        _G |= {tuple(map(int, l.split(","))) for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "north2.txt")).read().split("\n") if l}
     return _G
 def way(site, a, b, keep=(), bend=6, box=(-129, -249, 199, 129), first=None, fluid=False):
     """cells from a to b, both free, as corner points. keep: cells to stay off"""

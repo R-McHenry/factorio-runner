@@ -456,6 +456,7 @@ for x in (-33, -38, -43, -48):
     m.add("big-mining-drill", x, -233, "S"); m.add("big-mining-drill", x, -227, "N")
 m.belt([(-50, -230), (-29, -230)]); 
 polechain(m, last, (-30, -231)); m.pole(-30, -231)
+for x, y in ((-30, -236), (-39, -236), (-47, -236), (-30, -224), (-39, -224), (-47, -224)): m.pole(x, y)          # the only row between the drills is the belt's, so the poles stand behind them
 m.write()
 # -- 26: the acid wells and the acid plant on a small grid of their own (panels and a share of two turbines): twice the wells slowed with the grid
 # and the grid with the wells, until everything stood. With the three wires in `island.cuts` cut, they can always start again
@@ -525,6 +526,12 @@ x, y = slot((-10, 27)); b = site.layer("brick2"); b.furnaces(x, y, {z: ("stone",
 # -- 34: stone off the two belts that run to the lava, for bricks
 h = site.layer("stonetap")
 for x in (-14, -40): h.add("fast-inserter", x, -53, "S", **filters(["stone"]), **below("stone", 3000)); h.add("passive-provider-chest", x, -54)
+h.write()
+# -- 34b: stone comes only with molten metal, and full stores melt none: surplus steel and copper ride the stone belt into the lava, and the first iron melter's stone gets a tap too
+h = site.layer("waste")
+h.pole(-18, -53)
+for x, i, n in ((-17, "steel-plate", 1200), (-19, "copper-plate", 900)): h.add("fast-inserter", x, -53, "N", **below(i, n, ">")); h.add("requester-chest", x, -54, **requests({i: 100}))
+h.add("fast-inserter", -29, -46, "E", **filters(["stone"]), **below("stone", 3000)); h.add("passive-provider-chest", -30, -46)
 h.write()
 # -- 35: a battery against the demolisher whose strip lies along our west side (number 4): guns at the border, each laid with its rounds. A hundred at damage 4 kill one in seven seconds (bench_guns.py)
 battery("battle4", flat(-88, -88, 140, (-94, -94, -70, -56)))
