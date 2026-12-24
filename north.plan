@@ -7,8 +7,7 @@ on study3 repeat 1m when alert no-research and research chemical-science-pack do
   decon -17,-53,-9,-46
   decon 0,3,4,5
   at +2m
-  paste out/north_poles.fkp @0,0 ghosts
-  paste out/port4.fkp @0,0 ghosts
+  paste out/iron2_poles.fkp @0,0 ghosts
   i: paste out/iron2.fkp @0,0 ghosts
   paste out/h4.fkp @0,0 ghosts
   paste out/h5.fkp @0,0 ghosts
@@ -22,7 +21,10 @@ on study3 repeat 1m when alert no-research and research chemical-science-pack do
   paste out/h5w.fkp @0,0 ghosts
   paste out/h5n.fkp @0,0 ghosts
   when built i
+  when made medium-electric-pole >= 30
   save iron2
+  paste out/north_poles.fkp @0,0 ghosts
+  paste out/port4.fkp @0,0 ghosts
   b: paste out/blue.fkp @0,0 ghosts
   when built b
   save blue_stands

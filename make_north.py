@@ -16,8 +16,10 @@ for s, f, g in ((1, "W", "E"), (-1, "E", "W")):
 blue = routed("blue.fk", "u_", W, window=(40, -60, 86, -25)); w = merge(W, blue)
 oil = routed("oil.fk", "o_", w, window=(-19, -44, 28, -8), hands=("inserter",)); w = merge(w, oil)
 iron = routed("iron2.fk", "i_", merge(w, dr.layout()), window=(-60, -34, 60, 66))
-adv = lambda k: k.startswith(("o_hc", "o_lc", "o_lu", "o_heavy", "o_light", "o__h_", "o__l_", "o__lo", "o__hw", "o__lw", "o_=hw", "o_=lw"))
-finish("north", W, merge(merge(merge(blue, oil), iron), dr.layout()), {**{p: (lambda k, p=p: k.startswith("n_" + p)) for p in ("port4", "h4e", "h4s", "h4w", "h4n", "h5e", "h5s", "h5w", "h5n", "h4", "h5", "brick")}, "iron2": lambda k: k.startswith("i_") and "comine2" not in k or "comine2" in k,
-    "blue": lambda k: k.startswith("u_"), "oil": lambda k: k.startswith("o_")}, keep=hubs_ground())
+P = lambda *ps: {p: (lambda k, p=p: k.startswith("n_" + p)) for p in ps}
+first = Draw("n_"); second = Draw("n_"); second.parts["port4"] = dr.parts.pop("port4")
+keep = hubs_ground()
+w1 = finish("iron2", W, merge(iron, dr.layout()), {"iron2": lambda k: k.startswith("i_"), **P("h4e", "h4s", "h4w", "h4n", "h5e", "h5s", "h5w", "h5n", "h4", "h5", "brick")}, keep=keep | cells(blue) | cells(oil) | rect(59, -31, 62, -28))
+finish("north", w1, merge(merge(blue, oil), second.layout()), {"blue": lambda k: k.startswith("u_"), "oil": lambda k: k.startswith("o_"), "port4": lambda k: True}, keep=keep)
 # the first weeks run on basic oil: the same refineries, gas only
 t = open(os.path.join(OUT, "oil.fkp")).read(); open(os.path.join(OUT, "oil_basic.fkp"), "w").write(t.replace("recipe=advanced-oil-processing", "recipe=basic-oil-processing"))
