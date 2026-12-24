@@ -55,3 +55,11 @@ def collect(nx, ny):
         if not L: break
         go((round(L[0][0])+3, round(L[0][1]))); run(300)
     wait_robots(); T = trunk(); print("  guns", T.get("gun-turret"), "rounds", T.get("piercing-rounds-magazine"), "robots", T.get("construction-robot"))
+def rearm(low=5, n=10, ammo="piercing-rounds-magazine"):
+    """calls rounds for every standing gun that holds fewer than `low`; returns those out of the robots' reach"""
+    L = jl(f"""R={{}} for _,e in pairs(S.find_entities_filtered{{name='gun-turret',force=F}}) do local i=e.get_inventory(1) local c=i.get_item_count() if c<{low} then
+      for _,q in pairs(S.find_entities_filtered{{name='item-request-proxy',position=e.position,radius=1}}) do q.destroy() end
+      local nm=(i[1].valid_for_read and i[1].name) or '{ammo}'
+      S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{{id={{name=nm}},items={{in_inventory={{{{inventory=defines.inventory.turret_ammo,stack=0,count={n}-c}}}}}}}}}}}}
+      if not S.find_logistic_network_by_position(e.position,F) then local near=false for _,r in pairs(S.find_entities_filtered{{type='roboport',force=F}}) do if math.abs(r.position.x-e.position.x)<54 and math.abs(r.position.y-e.position.y)<54 then near=true end end if not near then R[#R+1]={{e.position.x,e.position.y}} end end end end""") or []
+    print("  guns that wait for the spider:", L); return L
