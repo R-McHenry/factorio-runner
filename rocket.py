@@ -1,5 +1,6 @@
 """What joins the chemistry, the space works and the silo to what stands: labs, roboports, belts, the acid pipe, the silo itself."""
 from works import *
+from run import SEC
 def more_labs():
     """Nine more labs, each fed by a hand from the lab before it."""
     S = Sheet2()
@@ -37,6 +38,11 @@ def feeds():
     S._one("transport-belt", 79, -68, 12); S._one("transport-belt", 78, -68, 12); under(S, 77, -68, 75, -68, 12); S.belt((74, -68), (60, -68))
     S.tile("fast-inserter", 59, -68, 4, use_filters=True, filters=[{"index": 1, "name": "processing-unit", "quality": "normal", "comparator": "="}]); S.tile("passive-provider-chest", 58, -68, bar=4)
     S.belt((57, -44), (58, -44), (58, -61)); S.chain(MP, [(77, -14), (81, -12), (77, -8)]); return S
+def filters(r):
+    """Two things in one requester chest need a filter on every hand that empties it: the acid's hand had taken coal and jammed its belt since hour 21."""
+    r.say("filters", r.lua("""local S=game.surfaces.nauvis local n=0 for _,p in pairs{{31.5,-13.5,'iron-plate'},{27.5,-13.5,'coal'}} do local e=S.find_entities_filtered{type='inserter',position={p[1],p[2]},radius=0.4}[1] if e then e.use_filters=true e.inserter_filter_mode='whitelist' e.set_filter(1,p[3]) n=n+1 end end rcon.print(n)"""))
+    r.decon(33, -15, 33, -14, ["transport-belt"]); r.decon(31, -14, 31, -14, ["long-handed-inserter"]); r.go(20 * SEC); S = Sheet2(); S._one("transport-belt", 33, -14, 0); S._one("transport-belt", 33, -15, 0)
+    S.tile("long-handed-inserter", 31, -14, 12, use_filters=True, filters=[{"index": 1, "name": "iron-plate", "quality": "normal", "comparator": "="}]); r.lay(S, "a hand that takes only iron")
 def explosives():
     """A plant beside the chemistry's requester chest (coal, sulfur): explosives for the spider's rockets."""
     S = Sheet2(); S.tile("inserter", 29, -13, 0); S.tile("chemical-plant", 28, -12, 8, recipe="explosives");

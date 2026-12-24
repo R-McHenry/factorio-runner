@@ -23,8 +23,8 @@ c=c+game.surfaces.nauvis.count_entities_filtered{name='entity-ghost',ghost_name=
     if int(n[2]) < FLEET and r.stock("locomotive") and r.stock("cargo-wagon") >= 2 and r.lua(f"rcon.print(game.surfaces.nauvis.count_entities_filtered{{type={{'locomotive','cargo-wagon'}},area={{{{{x - 32},{y - 2}}},{{{x + 6},{y + 3}}}}}}})") == "0":
         put_train(r, town1.N["depot"][0]); r.say("a new train for the fleet")
 def pits(r):
-    """The two brick furnaces of the stone pit have no belt of coal: robots bring them fifty now and then."""
-    for x, y in r.js("local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name='stone-furnace',force='player',status=defines.entity_status.no_fuel,area={{55,-15},{70,0}}}) do if game.surfaces.nauvis.count_entities_filtered{type='item-request-proxy',position=e.position,radius=0.8}==0 then o[#o+1]={math.floor(e.position.x),math.floor(e.position.y)} end end return {o=o}")["o"] or []: r.carry(x, y, "coal", 50, name="stone-furnace")
+    """The brick furnaces of the stone pit and the steel row on the plate belt have no belt of coal: robots bring them fifty now and then."""
+    for x, y in r.js("local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name='stone-furnace',force='player',status=defines.entity_status.no_fuel,position={105,-5},radius=60}) do if game.surfaces.nauvis.count_entities_filtered{type='item-request-proxy',position=e.position,radius=0.8}==0 then o[#o+1]={math.floor(e.position.x),math.floor(e.position.y)} end end return {o=o}")["o"] or []: r.carry(x, y, "coal", 30, name="stone-furnace")
 def mine_posts():
     """Guns on the northern side of the iron mine: raids from the coal country took its eastern half three times."""
     S = Sheet2(); [S.merge(turrets(cluster(x, y, 6, 3))) for x, y in ((272, -72), (292, -72), (304, -44))]; return S
