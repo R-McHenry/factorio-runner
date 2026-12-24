@@ -177,3 +177,35 @@ def decon(x0, y0, x1, y1, names=None):
 def status(x0=-448, y0=-448, x1=704, y1=448, types=("assembling-machine", "furnace", "mining-drill", "lab")):
     T = ",".join(f"'{t}'" for t in types)
     return jl("local st={} for k,v in pairs(defines.entity_status) do st[v]=k end R={} " + f"for _,e in pairs(S.find_entities_filtered{{area={{{{{x0},{y0}}},{{{x1},{y1}}}}},type={{{T}}},force=F}}) do local rc=(e.type=='assembling-machine' and e.get_recipe()) and e.get_recipe().name or e.type=='furnace' and e.previous_recipe and e.previous_recipe.name.name or '' local k=e.name..' '..tostring(rc)..' '..(st[e.status] or '?') R[k]=(R[k] or 0)+1 end")
+# ---------------- a pod: one requester in the middle, a machine on each side, chests in the corners
+SIDE = {"N": (0, -3), "E": (3, 0), "S": (0, 3), "W": (-3, 0)}
+def pod(p, cx, cy, mach, req, links=(), kind="assembling-machine-1", poles=((2, -2), (-2, 2)), hand="inserter", skip_req=False):
+    """mach {side: recipe}, req {item: n}. links: (dx, dy, to, chest or None, kw) puts a hand at dx,dy dropping `to`; the
+    chest named stands where the hand drops (or takes, with '<' before its name)."""
+    if not skip_req: p.chest(cx, cy, "requester-chest", req=req)
+    step = {"N": (0, -1), "E": (1, 0), "S": (0, 1), "W": (-1, 0)}; D = {"N": N, "E": E, "S": S, "W": W}
+    for s, r in mach.items():
+        dx, dy = SIDE[s]
+        if r == "lab": p.add("lab", cx+dx-1, cy+dy-1)
+        else: p.asm(cx+dx-1, cy+dy-1, r, kind=kind)
+        p.ins(cx+step[s][0], cy+step[s][1], D[s], kind=hand)
+    for l in links:
+        dx, dy, to, ch = l[:4]; kw = l[4] if len(l) > 4 else {}
+        p.ins(cx+dx, cy+dy, D[to], **kw)
+        if ch:
+            k = -1 if ch[0] == "<" else 1
+            pos = (cx+dx+k*step[to][0], cy+dy+k*step[to][1])
+            if pos not in p.cells: p.chest(*pos, kind=ch.lstrip("<"))
+    for dx, dy in poles: p.add("medium-electric-pole", cx+dx, cy+dy)
+def request(x, y, req):
+    """sets what the requester chest on tile x,y asks for (replaces the old list)"""
+    t = "{" + ",".join(f"['{k}']={v}" for k, v in req.items()) + "}"
+    return lua(f"""local e=S.find_entities_filtered{{position={{{x+.5},{y+.5}}},type='logistic-container'}}[1] if not e then P('no chest') return end
+      local pt=e.get_requester_point() local s=pt.get_section(1) or pt.add_section() for i=s.filters_count,1,-1 do s.clear_slot(i) end local i=0
+      for n,c in pairs({t}) do i=i+1 s.set_slot(i,{{value={{type='item',name=n,quality='normal',comparator='='}},min=c}}) end P('ok '..i)""")
+def recipe(x, y, r):
+    """sets the recipe of the machine whose middle tile is x,y; what it held goes to the nearest storage chest, as a player's hands would do"""
+    return lua(f"""local e=S.find_entities_filtered{{position={{{x+.5},{y+.5}}},type='assembling-machine'}}[1] if not e then
+      local g=S.find_entities_filtered{{position={{{x+.5},{y+.5}}},name='entity-ghost'}}[1] if g then g.set_recipe('{r}') P('ghost set') else P('no machine') end return end
+      local back=e.set_recipe('{r}') local c=S.find_entities_filtered{{name='storage-chest',force=F,limit=1}}[1] for _,b in pairs(back) do c.insert{{name=b.name,count=b.count}} end P('ok')""")
+def made(item): return int(float(lua(f"P(F.get_item_production_statistics(S).get_input_count('{item}'))")))
