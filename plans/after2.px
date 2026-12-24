@@ -1,0 +1,146 @@
+# after's first try let a raid in between x=272, y -10 and 60 at 11h40; back at its save `west` (10h33): a laser wall there first,
+# laser damage before logistic-system, and the second belt of western copper into the idle iron array.
+from west
+[ put z3 lasers3
+  put cw2 copperw2
+  decon 28,29,28,48
+  at +20s
+  put co copperout
+  when built z3
+  save walled
+  when built cw2
+  when built co
+  save copper2
+]
+[ when research logistic-system
+  put ck chests
+  put cs coalshelf
+  put bn benches
+  put cc concrete
+  put be better
+  put b2 bat2
+  put sm sunmake
+  save botfed
+]
+[ when research rocket-silo
+  put sb silobench
+  save siloed
+  when have rocket-silo >= 1
+  put sl silo
+  when built sl
+  save silo
+  when made space-science-pack >= 1
+  save launched
+  stop
+]
+[ when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s0 sun0
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s1 sun1
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s2 sun2
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s3 sun3
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s4 sun4
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s5 sun5
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s6 sun6
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s7 sun7
+]
+on fix repeat 15m when time >= 8h40m do paste ../layouts/guard.fkp @0,0 ghosts
+on fixl repeat 15m when time >= 8h40m do paste ../layouts/lasers1.fkp @0,0 ghosts
+on fix3 repeat 15m when time >= 8h40m do paste ../layouts/lasers3.fkp @0,0 ghosts
+include research.inc
+include refill.inc
+include milrep.inc
+[ when time >= 11h15m
+  save h1115
+]
+[ when time >= 12h15m
+  save h1215
+]
+[ when time >= 13h15m
+  save h1315
+]
+[ when time >= 14h15m
+  save h1415
+]
+[ when time >= 15h15m
+  save h1515
+]
+[ when time >= 16h15m
+  save h1615
+]
+[ when time >= 17h15m
+  save h1715
+]
+[ when time >= 18h15m
+  save h1815
+]
+[ when time >= 19h15m
+  save h1915
+]
+[ when time >= 20h15m
+  save h2015
+]
+[ when time >= 21h15m
+  save h2115
+]
+[ when time >= 22h15m
+  save h2215
+]
+[ when time >= 23h15m
+  save h2315
+]
+[ when time >= 24h15m
+  save h2415
+]
+[ when time >= 25h15m
+  save h2515
+]
+[ when time >= 26h15m
+  save h2615
+]
+[ when time >= 27h15m
+  save h2715
+]
+[ when time >= 28h15m
+  save h2815
+]
+[ when time >= 29h15m
+  save h2915
+]
+[ when time >= 30h15m
+  save h3015
+]
+[ when time >= 31h15m
+  save h3115
+]
+[ when time >= 32h15m
+  save h3215
+]
+[ when time >= 33h15m
+  save h3315
+]
+[ when time >= 34h15m
+  save h3415
+]
+[ when time >= 35h15m
+  save h3515
+]
+[ when time >= 36h15m
+  save h3615
+]
+[ when time >= 37h15m
+  save h3715
+]
+[ when time >= 38h15m
+  save h3815
+]
+[ when time >= 39h15m
+  save h3915
+]
+end 5000m

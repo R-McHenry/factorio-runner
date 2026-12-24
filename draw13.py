@@ -15,4 +15,4 @@ open(H + "/plans/mil.inc", "w").write("".join(f"  carry military-science-pack 6 
 hs = W.layer("homesteel")               # the eastern steel to the head of the bus's steel row: the mall and the chest makers stood without
 del W.occ[(178, -18)]; hs.put("splitter", 178, -19, "W")
 hs.path([(177, -19), (175, -19), (175, -29), (47, -29), (47, 34), (80, 34)]); hs.write()
-open(H + "/plans/milrep.inc", "w").write("".join(f"on mil{k}{y} repeat 20m when have military-science-pack >= 112 do carry military-science-pack 4 in @{LX + 3 * k},{y} --name lab\n" for k in range(NL) for y in (70, 76)))
+open(H + "/plans/milrep.inc", "w").write("".join(f"on mil{k}{y} repeat 8m when have military-science-pack >= 112 do carry military-science-pack 4 in @{LX + 3 * k},{y} --name lab\n" for k in range(NL) for y in (70, 76)))

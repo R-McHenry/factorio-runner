@@ -1,0 +1,1 @@
+local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name={"laser-turret"},force="player"}) do if e.position.x>-200 then o[#o+1]=string.format("%d,%d%s:%d",e.position.x,e.position.y,e.energy<1000 and "!" or "",e.kills) end end rcon.print(table.concat(o," "))

@@ -1,0 +1,3 @@
+local s=game.surfaces.nauvis local T={} for _,e in pairs(s.find_entities_filtered{force="enemy",type="unit",position={0,0},radius=420}) do local k=math.floor(e.position.x/24)*24 ..","..math.floor(e.position.y/24)*24 T[k]=(T[k] or 0)+1 end rcon.print(serpent.line(T))
+local G={} for _,e in pairs(s.find_entities_filtered{type="entity-ghost"}) do local k=math.floor(e.position.x/24)*24 ..","..math.floor(e.position.y/24)*24 G[k]=(G[k] or 0)+1 end rcon.print("ghosts "..serpent.line(G))
+local st=game.forces.enemy.get_kill_count_statistics and game.forces.enemy.get_kill_count_statistics(s) if st then rcon.print(serpent.line(st.input_counts)) end

@@ -1,0 +1,2 @@
+-- belt.lua X,Y...: what lies on a belt tile and how fast it is
+local o={} for _,w in ipairs(ARGS.words) do local x,y=w:match("(-?%d+),(-?%d+)") for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{position={tonumber(x)+.5,tonumber(y)+.5},type={"transport-belt","underground-belt","splitter"}}) do local t=w.." "..e.name.." dir"..e.direction for i=1,2 do local l=e.get_transport_line(i) t=t.." | " for _,c in pairs(l.get_contents()) do t=t..c.name.."="..c.count.." " end end o[#o+1]=t end end rcon.print(table.concat(o,"\n"))

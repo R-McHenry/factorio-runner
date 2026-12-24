@@ -1,0 +1,161 @@
+fkp 3 copperout
+inst b literal origin 0,0 rot 0
+e b/1 splitter 163,26 E
+e b/2 transport-belt 28,49
+e b/3 transport-belt 28,48
+e b/4 transport-belt 28,47
+e b/5 transport-belt 28,46
+e b/6 transport-belt 28,45
+e b/7 transport-belt 28,44
+e b/8 transport-belt 28,43
+e b/9 transport-belt 28,42
+e b/10 transport-belt 28,41 E
+e b/11 transport-belt 29,41 E
+e b/12 underground-belt 30,41 E ug=in
+e b/13 underground-belt 35,41 E ug=out
+e b/14 transport-belt 36,41 E
+e b/15 transport-belt 37,41 E
+e b/16 transport-belt 38,41 E
+e b/17 transport-belt 39,41 E
+e b/18 transport-belt 40,41 E
+e b/19 transport-belt 41,41 E
+e b/20 transport-belt 42,41 E
+e b/21 transport-belt 43,41 E
+e b/22 transport-belt 44,41 E
+e b/23 transport-belt 45,41 E
+e b/24 transport-belt 46,41 E
+e b/25 transport-belt 47,41 E
+e b/26 transport-belt 48,41 E
+e b/27 transport-belt 49,41 E
+e b/28 transport-belt 50,41 E
+e b/29 transport-belt 51,41 E
+e b/30 transport-belt 52,41 E
+e b/31 transport-belt 53,41 E
+e b/32 transport-belt 54,41 E
+e b/33 transport-belt 55,41 E
+e b/34 transport-belt 56,41 E
+e b/35 transport-belt 57,41 E
+e b/36 transport-belt 58,41 E
+e b/37 transport-belt 59,41 E
+e b/38 transport-belt 60,41
+e b/39 underground-belt 60,40 ug=in
+e b/40 underground-belt 60,37 ug=out
+e b/41 transport-belt 60,36
+e b/42 underground-belt 60,35 ug=in
+e b/43 underground-belt 60,33 ug=out
+e b/44 transport-belt 60,32
+e b/45 transport-belt 60,31
+e b/46 underground-belt 60,30 ug=in
+e b/47 underground-belt 60,27 ug=out
+e b/48 transport-belt 60,26 E
+e b/49 transport-belt 61,26 E
+e b/50 transport-belt 62,26 E
+e b/51 transport-belt 63,26 S
+e b/52 transport-belt 63,27 E
+e b/53 transport-belt 64,27 E
+e b/54 transport-belt 65,27 E
+e b/55 transport-belt 66,27 E
+e b/56 transport-belt 67,27 E
+e b/57 transport-belt 68,27 E
+e b/58 transport-belt 69,27 E
+e b/59 transport-belt 70,27 E
+e b/60 transport-belt 71,27 E
+e b/61 transport-belt 72,27 E
+e b/62 transport-belt 73,27 E
+e b/63 transport-belt 74,27 E
+e b/64 transport-belt 75,27 E
+e b/65 transport-belt 76,27 E
+e b/66 transport-belt 77,27 E
+e b/67 transport-belt 78,27 E
+e b/68 underground-belt 79,27 E ug=in
+e b/69 underground-belt 84,27 E ug=out
+e b/70 transport-belt 85,27
+e b/71 underground-belt 85,26 ug=in
+e b/72 underground-belt 85,24 ug=out
+e b/73 transport-belt 85,23
+e b/74 transport-belt 85,22
+e b/75 transport-belt 85,21
+e b/76 transport-belt 85,20 E
+e b/77 transport-belt 86,20 E
+e b/78 transport-belt 87,20 E
+e b/79 underground-belt 88,20 E ug=in
+e b/80 underground-belt 93,20 E ug=out
+e b/81 transport-belt 94,20 E
+e b/82 transport-belt 95,20 S
+e b/83 transport-belt 95,21 S
+e b/84 transport-belt 95,22 E
+e b/85 transport-belt 96,22 E
+e b/86 transport-belt 97,22 E
+e b/87 transport-belt 98,22 E
+e b/88 transport-belt 99,22 E
+e b/89 transport-belt 100,22 E
+e b/90 transport-belt 101,22 E
+e b/91 transport-belt 102,22 E
+e b/92 transport-belt 103,22 E
+e b/93 transport-belt 104,22 E
+e b/94 transport-belt 105,22 E
+e b/95 transport-belt 106,22 E
+e b/96 transport-belt 107,22 E
+e b/97 transport-belt 108,22 E
+e b/98 transport-belt 109,22 E
+e b/99 transport-belt 110,22 E
+e b/100 transport-belt 111,22 E
+e b/101 transport-belt 112,22 E
+e b/102 transport-belt 113,22 E
+e b/103 transport-belt 114,22 E
+e b/104 transport-belt 115,22 E
+e b/105 transport-belt 116,22 E
+e b/106 transport-belt 117,22 E
+e b/107 transport-belt 118,22 E
+e b/108 transport-belt 119,22 E
+e b/109 transport-belt 120,22 S
+e b/110 underground-belt 120,23 S ug=in
+e b/111 underground-belt 120,26 S ug=out
+e b/112 transport-belt 120,27 W
+e b/113 transport-belt 119,27 S
+e b/114 underground-belt 119,28 S ug=in
+e b/115 underground-belt 119,30 S ug=out
+e b/116 transport-belt 119,31 W
+e b/117 transport-belt 118,31 S
+e b/118 underground-belt 118,32 S ug=in
+e b/119 underground-belt 118,35 S ug=out
+e b/120 transport-belt 118,36 E
+e b/121 underground-belt 119,36 E ug=in
+e b/122 underground-belt 124,36 E ug=out
+e b/123 transport-belt 125,36 E
+e b/124 transport-belt 126,36 E
+e b/125 transport-belt 127,36 E
+e b/126 transport-belt 128,36 E
+e b/127 transport-belt 129,36 E
+e b/128 transport-belt 130,36 E
+e b/129 transport-belt 131,36 E
+e b/130 transport-belt 132,36 E
+e b/131 underground-belt 133,36 E ug=in
+e b/132 underground-belt 138,36 E ug=out
+e b/133 transport-belt 139,36
+e b/134 underground-belt 139,35 ug=in
+e b/135 underground-belt 139,32 ug=out
+e b/136 transport-belt 139,31
+e b/137 underground-belt 139,30 ug=in
+e b/138 underground-belt 139,28 ug=out
+e b/139 transport-belt 139,27
+e b/140 transport-belt 139,26 E
+e b/141 underground-belt 140,26 E ug=in
+e b/142 underground-belt 145,26 E ug=out
+e b/143 transport-belt 146,26 E
+e b/144 transport-belt 147,26 E
+e b/145 transport-belt 148,26 E
+e b/146 transport-belt 149,26 E
+e b/147 transport-belt 150,26 E
+e b/148 transport-belt 151,26 E
+e b/149 transport-belt 152,26 E
+e b/150 transport-belt 153,26 E
+e b/151 transport-belt 154,26 E
+e b/152 transport-belt 155,26 E
+e b/153 transport-belt 156,26 E
+e b/154 transport-belt 157,26 E
+e b/155 transport-belt 158,26 E
+e b/156 transport-belt 159,26 E
+e b/157 transport-belt 160,26 E
+e b/158 transport-belt 161,26 E
+e b/159 transport-belt 162,26 E
