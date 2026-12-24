@@ -233,5 +233,5 @@ class Hull:
         c = Counter()
         for e in s.ents:
             c[e["name"], e.get("quality", "normal")] += 1
-            for m in e.get("items", []): c[m["id"]["name"], "legendary"] += len(m["items"]["in_inventory"])
+            for m in e.get("items", []): c[m["id"]["name"], "legendary"] += sum(q.get("count", 1) for q in m["items"]["in_inventory"])
         c["space-platform-foundation", "normal"] = len(s.tiles); return c

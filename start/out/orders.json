@@ -261,5 +261,43 @@
 "per": 50
 }
 ],
-"rockets": 215
+"raw": [
+{
+"name": "iron-ore",
+"quality": "normal",
+"count": 800,
+"per": 500
+},
+{
+"name": "copper-ore",
+"quality": "normal",
+"count": 300,
+"per": 500
+},
+{
+"name": "carbon",
+"quality": "normal",
+"count": 1000,
+"per": 500
+},
+{
+"name": "sulfur",
+"quality": "normal",
+"count": 700,
+"per": 500
+},
+{
+"name": "ice",
+"quality": "normal",
+"count": 500,
+"per": 500
+},
+{
+"name": "calcite",
+"quality": "normal",
+"count": 300,
+"per": 500
+}
+],
+"rockets": 262
 }

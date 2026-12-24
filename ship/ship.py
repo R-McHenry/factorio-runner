@@ -77,7 +77,7 @@ def crusher(h, x, y, up, kind, gives, dump=()):
         h.dive(X - 2, e, W, 4); h.belt((X - 7, e), (-25, e)); t = N if up else S; f = -1 if up else 1      # no further west: outside the bow's shade the arms are shot away
         for k in range(-25, -19): h.hand(k, e + f, t, name="bulk-inserter"); h.hole.add((k, e + 2 * f))
     h.hand(x + 2, y + 1, E, f"{kind}-asteroid-chunk")
-    for i, g in enumerate(dump): h.hand(x + 2, y + 2 * i, E, g, (g, ">", LIMIT[g]))
+    for i, g in enumerate(dump): h.hand(x + 2, y + 2 * i, E, g, (g, ">", LIMIT[g] - 1))
 def works(h):
     # ---- catching: collectors in the pocket west of the works, mouths west. chunk belts: carbon above (y -6), metal and oxide a lane each below (y 6)
     for y, k in ((-9, "carbonic"), (-6, "carbonic"), (-3, "carbonic"), (0, "metallic"), (3, "metallic"), (6, "oxide")):
@@ -142,7 +142,7 @@ def works(h):
         P["hot"] += [h.ports(x, Y + 3 * i, 5, 3, d, "hot", [(-1, -3), (1, -3)]) for x, d in ((X, W), (X + 11, E)) for i in (0, 1)]
         P["cold"] += [h.ports(X + 5, Y + 1, 6, 6, E, "cold", [(-3.5, 1.5), (3.5, 1.5), (-3.5, -1.5), (3.5, -1.5)])]
     # what wakes the plants in orbit: four solar panels, and barrels of coolant emptied into the cold side (the empties go overboard)
-    P["cold"].append(made(h, "assembling-machine-3", -22, 35, "empty-fluoroketone-cold-barrel", [(S3, 1)])["cold"]); h.hand(-23, 36, W, name="bulk-inserter"); h.hole.add((-24, 36))
+    P["barrel"] = made(h, "assembling-machine-3", -22, 35, "empty-fluoroketone-cold-barrel", [(S3, 1)])["cold"]; h.hand(-23, 36, W, name="bulk-inserter"); h.hole.add((-24, 36))
     for x in (-18, -15, -8, -5): h.put("solar-panel", x, 36)
     return P
 def lines(h, P, y0, n, order):
@@ -155,7 +155,7 @@ def lines(h, P, y0, n, order):
     def water(): h.join("water", P["ice"]["water"], P["exp"]["water"], P["coal"]["water"], P["ox"]["water"], avoid=lane); h.join("water", (-11, 2), avoid=lane | {(-10, 1)}); h.join("water", P["fu"]["water"], avoid=lane)
     todo = dict(water=water, copper=lambda: h.join("copper", P["cu"]["copper"], P["cable"]["copper"]), iron=lambda: (h.join("iron", P["fe"]["iron"], (7, 11)), h.join("iron", P["plate"]["iron"], P["steel"]["iron"])),
                 ox=lambda: h.join("ox0", P["ox"]["ox"], [((OX[0], OX[1] - 1), S)], box=(-25, -10, 27, y0 - 1)), fuel=lambda: h.join("fuel0", P["fu"]["fuel"], [((FU[0], FU[1] - 1), S)]),
-                cold=lambda: h.join("cold", P["cool"]["cold"], *P["cold"], box=(-24, 25, 27, y0 - 1)), hot=lambda: h.join("hot", *P["hot"], P["cool"]["hot"], box=(-24, 23, 27, y0 - 1)))
+                cold=lambda: (h.join("cold", P["cool"]["cold"], *P["cold"], box=(-24, 25, 27, y0 - 1)), h.join("cold", P["barrel"], box=(-24, 25, 27, y0 - 1))), hot=lambda: h.join("hot", *P["hot"], P["cool"]["hot"], box=(-24, 23, 27, y0 - 1)))
     for k in order: todo[k]()
 def build(n, y0, order):
     h = Hull("Dart"); bow(h, -25, 24, -27); P = works(h)

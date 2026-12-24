@@ -23,7 +23,7 @@ for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) d
 g=build({-d[1],-d[2]}) local n,bad=0,{}
 local wantn=#b.get_blueprint_entities() local got=#g
 for _,e in pairs(g) do if e.valid and (e.type=="entity-ghost" or e.type=="tile-ghost") then local name,pos=e.ghost_name,e.position local _,plan=pcall(function() return e.insert_plan end) if type(plan)~='table' then plan={} end local _,r=e.revive{raise_revive=false}
-  if r and r.valid then n=n+1 for _,i in pairs(plan) do for _,w in pairs(i.items.in_inventory) do r.get_inventory(w.inventory)[w.stack+1].set_stack{name=i.id.name,quality=i.id.quality or "normal",count=1} end end
+  if r and r.valid then n=n+1 for _,i in pairs(plan) do for _,w in pairs(i.items.in_inventory) do r.get_inventory(w.inventory)[w.stack+1].set_stack{name=i.id.name,quality=i.id.quality or "normal",count=w.count or 1} end end
   else bad[name]=(bad[name] or 0)+1 end end end
 local h=p.hub.get_inventory(1) for k,v in pairs(stock) do local c=h.insert{name=k,count=v} if c<v then bad["stock "..k]=v-c end end
 for _,e in pairs(s.find_entities_filtered{type="entity-ghost"}) do bad["ghost "..e.ghost_name]=(bad["ghost "..e.ghost_name] or 0)+1 end

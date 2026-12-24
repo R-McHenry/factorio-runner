@@ -13,8 +13,9 @@ def base():
     h.put("fusion-reactor", X + 5, Y + 1, E, fuel=("fusion-power-cell", 10))
     for i in (0, 1): h.put("fusion-generator", X, Y + 3 * i, W); h.put("fusion-generator", X + 11, Y + 3 * i, E)
     hot = [h.ports(x, Y + 3 * i, 5, 3, d, "hot", [(-1, -3), (1, -3)]) for x, d in ((X, W), (X + 11, E)) for i in (0, 1)]; cold = [h.ports(X + 5, Y + 1, 6, 6, E, "cold", [(-3.5, 1.5), (3.5, 1.5), (-3.5, -1.5), (3.5, -1.5)])]
-    cold.append(made(h, "assembling-machine-3", -14, 9, "empty-fluoroketone-cold-barrel", [(S3, 1)])["cold"]); ask(h, -10, 10, fluoroketone_cold_barrel=20); h.hand(-11, 10, W, "fluoroketone-cold-barrel"); h.hand(-15, 10, W, "barrel"); h.put("storage-chest", -16, 10, q="normal")
-    b = (-38, -6, -4, 20); h.join("cold", P["cool"]["cold"], *cold, box=b); h.join("hot", *hot, P["cool"]["hot"], box=b)
+    barrel = (made(h, "assembling-machine-3", -14, 9, "empty-fluoroketone-cold-barrel", [(S3, 1)])["cold"]); ask(h, -10, 10, fluoroketone_cold_barrel=20); h.hand(-11, 10, W, "fluoroketone-cold-barrel"); h.hand(-15, 10, W, "barrel"); h.put("storage-chest", -16, 10, q="normal")
+    b = (-38, -6, -4, 20); h.join("cold", P["cool"]["cold"], *cold, box=b); h.join("cold", barrel, box=b);      # on its own: it must meet the pipes, not another mouth of the plant
+    h.join("hot", *hot, P["cool"]["hot"], box=b)
     one = len(h.ents)
     for row, (sy, hy, cy) in enumerate(((26, 35, 36), (42, 41, 40))):
         for i in range(4):

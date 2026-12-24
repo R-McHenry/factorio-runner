@@ -56,8 +56,8 @@ def fly(bench, string, at, limit, step, count, stat=0, hurt=os.environ.get('HURT
         if r.get("lost"): out.append(f"{(i + 1) * step}s LOST"); break
         H = r["hold"]; f = lambda d, k: d.get(k, 0) if isinstance(d, dict) else 0
         U = lambda k: (f(r["used"], k) - (f(old["used"], k) if old else 0)) / step; M = lambda k: (f(r["made"], k) - (f(old["made"], k) if old else 0)) / step
-        out.append(f"{(i + 1) * step}s d {r['d']:.4f} v {r['v']:.0f} hub {r['hub']:.0f} tiles {r['tiles']} ghosts {sum(r['ghost'].values()) if r['ghost'] else 0} dry {r['dry'] or 0} free {r['free']} | " + " ".join(f"{a}:{f(H, k)}(+{M(k):.1f}-{U(k):.1f})" for a, k in (("rnd", "railgun-ammo"), ("rkt", "explosive-rocket"), ("mag", "firearm-magazine"), ("Fe", "iron-ore"), ("Cu", "copper-ore"), ("C", "carbon"), ("S", "sulfur"), ("ice", "ice"), ("ca", "calcite"), ("exp", "explosives"), ("coal", "coal"), ("plate", "iron-plate"), ("st", "steel-plate"), ("cab", "copper-cable"))))
-        q = lua(bench, MW, "mw").split(); q = [float(x) for x in q] if len(q) == 2 else [0, 0]; out[-1] += f" | {(q[0] - pw) / step / 1e6:.0f} MW, sat {q[1]:.2f}"; pw = q[0]
+        line = (f"{(i + 1) * step}s d {r['d']:.4f} v {r['v']:.0f} hub {r['hub']:.0f} tiles {r['tiles']} ghosts {sum(r['ghost'].values()) if r['ghost'] else 0} dry {r['dry'] or 0} free {r['free']} | " + " ".join(f"{a}:{f(H, k)}(+{M(k):.1f}-{U(k):.1f})" for a, k in (("rnd", "railgun-ammo"), ("rkt", "explosive-rocket"), ("mag", "firearm-magazine"), ("Fe", "iron-ore"), ("Cu", "copper-ore"), ("C", "carbon"), ("S", "sulfur"), ("ice", "ice"), ("ca", "calcite"), ("exp", "explosives"), ("coal", "coal"), ("plate", "iron-plate"), ("st", "steel-plate"), ("cab", "copper-cable"))))
+        q = lua(bench, MW, "mw").split(); q = [float(x) for x in q] if len(q) == 2 else [0, 0]; out.append(line.replace(" d ", f" {(q[0] - pw) / step / 1e6:.0f} MW, sat {q[1]:.2f} d ", 1)); pw = q[0]
         if hurt: out.append(lua(bench, HURT, 'hurt'))
         if r["v"] < 5: out.append("STANDS STILL"); break
         old = r

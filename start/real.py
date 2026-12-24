@@ -10,11 +10,11 @@ PASTE = r'''local s=%s local F=game.forces.player local inv=game.create_inventor
 local function put(at) return b.build_blueprint{surface=s,force=F,position=at,build_mode=defines.build_mode.forced,skip_fog_of_war=false} end
 -- a blueprint is held by its middle: paste once, see how far off it lies, take the ghosts away, paste where it belongs
 local mine={} for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) do mine[e.unit_number or 0]=true end
-local g=put({0,0}) local vote,best={},nil for _,w in ipairs(b.get_blueprint_entities()) do if w.name=="fusion-reactor" or w.name=="rocket-silo" or w.name=="roboport" then for _,e in pairs(g) do if e.valid and e.type=="entity-ghost" and e.ghost_name==w.name then local k=(e.position.x-w.position.x)..","..(e.position.y-w.position.y) vote[k]=(vote[k] or 0)+1 if not best or vote[k]>best[3] then best={e.position.x-w.position.x,e.position.y-w.position.y,vote[k]} end end end end end
+local known=%s if known then local g=put(known) rcon.print("pasted over: "..#g.." ghosts") return end local g=put({0,0}) local vote,best={},nil for _,w in ipairs(b.get_blueprint_entities()) do if w.name=="fusion-reactor" or w.name=="rocket-silo" or w.name=="roboport" then for _,e in pairs(g) do if e.valid and e.type=="entity-ghost" and e.ghost_name==w.name then local k=(e.position.x-w.position.x)..","..(e.position.y-w.position.y) vote[k]=(vote[k] or 0)+1 if not best or vote[k]>best[3] then best={e.position.x-w.position.x,e.position.y-w.position.y,vote[k]} end end end end end
 for _,e in pairs(g) do if e.valid then e.destroy() end end if not best then rcon.print("could not be placed: "..#g) return end
 g=put({-best[1],-best[2]}) rcon.print("pasted "..#g.." ghosts, moved "..-best[1]..","..-best[2]) inv.destroy()'''
 SHIP = 'local p for _,q in pairs(game.forces.player.platforms) do if q.name=="Dart" then p=q end end if not (p and p.hub) then rcon.print("no hub yet") return end '
-def paste(f, where='game.surfaces.nauvis'): return lua(PASTE % (where, open(f).read().strip()))
+def paste(f, where='game.surfaces.nauvis', known='nil'): return lua(PASTE % (where, open(f).read().strip(), known))
 LEFT = r'''local s=%s local c={} local n=0 for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost","item-request-proxy"}}) do local k=e.type=="item-request-proxy" and "requests" or e.ghost_name c[k]=(c[k] or 0)+1 n=n+1 end
 local F=game.forces.player local net=F.logistic_networks.nauvis local st={} for k,v in pairs(defines.entity_status) do st[v]=k end local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name={"rocket-silo","fusion-reactor","fusion-generator"}}) do local k=e.name.." "..(st[e.status] or "?") o[k]=(o[k] or 0)+1 end
 rcon.print("tick "..game.tick.." left "..n.." "..serpent.line(c,{comment=false}).." | "..serpent.line(o,{comment=false}).." launched "..F.rockets_launched)'''
@@ -31,13 +31,38 @@ def look(): print(left())
 def run(): go(sys.argv[3]); print(left())
 @step
 def platform(): print(lua('local p=game.forces.player.create_space_platform{name="Dart",planet="nauvis",starter_pack="space-platform-starter-pack"} rcon.print(p and "asked for" or "refused")'))
-ORDER = r'''local h=p.hub local L=h.get_logistic_sections() local sec=L.get_section(1) or L.add_section() for i=1,sec.filters_count do sec.clear_slot(i) end local n=0
-for i,w in ipairs(helpers.json_to_table('%s')) do sec.set_slot(i,{value={type="item",name=w.name,quality=w.quality,comparator="="},min=w.want,import_from="nauvis",minimum_delivery_count=math.min(w.per,w.want)}) n=n+1 end rcon.print("asked for "..n.." things")'''
+ORDER = r'''local h=p.hub local L=h.get_logistic_sections() local sec for _,q in pairs(L.sections) do if q.is_manual then sec=q break end end sec=sec or L.add_section() for i=1,sec.filters_count do sec.clear_slot(i) end local n=0
+for i,w in ipairs(helpers.json_to_table('%s')) do sec.set_slot(i,{value={type="item",name=w.name,quality=w.quality,comparator="="},min=w.want,import_from="nauvis",minimum_delivery_count=math.min(w.per,math.ceil(w.want/2))}) n=n+1 end rcon.print("asked for "..n.." things")'''
 @step
 def order():
-    o = json.load(open(HERE + "/out/orders.json")); which = o[sys.argv[3]]; print(lua(SHIP + ORDER % json.dumps([dict(w, want=w["count"]) for w in which])))
+    o = json.load(open(HERE + "/out/orders.json")); which = sum((o[k] for k in sys.argv[3].split('+')), []); print(lua(SHIP + ORDER % json.dumps([dict(w, want=w["count"]) for w in which])))
 @step
-def hull(): print(paste(HERE + "/../ship/out/" + sys.argv[3] + ".txt", '(function() for _,q in pairs(game.forces.player.platforms) do if q.name=="Dart" then return q.surface end end end)()'))
+def hull(): print(paste(HERE + "/../ship/out/" + sys.argv[3] + ".txt", '(function() for _,q in pairs(game.forces.player.platforms) do if q.name=="Dart" then return q.surface end end end)()', "{0,12}" if len(sys.argv) > 4 else "nil"))
+BARRELS = SHIP + r'''local s=p.surface local e for _,q in pairs(s.find_entities_filtered{name="assembling-machine-3"}) do local r=q.get_recipe() if r and r.name=="empty-fluoroketone-cold-barrel" then e=q end end
+if not e then rcon.print("no emptying machine") return end if #s.find_entities_filtered{type="item-request-proxy",position=e.position,radius=1}>0 then rcon.print("one is on its way") return end
+local x=s.create_entity{name="item-request-proxy",position=e.position,force=p.force,target=e,modules={{id={name="fluoroketone-cold-barrel",quality="normal"},items={in_inventory={{inventory=defines.inventory.crafter_input,stack=0,count=10}}}}}} rcon.print(x and "ten barrels asked for" or "refused")'''
+@step
+def barrels():
+    """a player's hand order: ten barrels from the hub's store into the machine that empties them, as often as told"""
+    for i in range(int(sys.argv[3])): a = lua(BARRELS); go("6s")
+    print(a); print(lua(HUB))
+WIRE = SHIP + r'''local s=p.surface local h=p.hub local hw=h.get_wire_connector(defines.wire_connector_id.circuit_red,true) local far=0 local done={h} local subs=s.find_entities_filtered{name="substation"}
+while #subs>0 do local bi,bj,bd for i,a in ipairs(subs) do for j,b in ipairs(done) do local d=(a.position.x-b.position.x)^2+(a.position.y-b.position.y)^2 if not bd or d<bd then bi,bj,bd=i,j,d end end end local a,b=subs[bi],done[bj] if not a.get_wire_connector(1,true).connect_to(b.get_wire_connector(1,true)) then far=far+1 end done[#done+1]=a table.remove(subs,bi) end
+for _,e in pairs(s.find_entities_filtered{name="pump"}) do local bb,bd for _,b in ipairs(done) do local d=(e.position.x-b.position.x)^2+(e.position.y-b.position.y)^2 if not bd or d<bd then bb,bd=b,d end end if not e.get_wire_connector(1,true).connect_to(bb.get_wire_connector(1,true)) then far=far+1 end
+ local c=e.get_or_create_control_behavior() c.circuit_enable_disable=true c.circuit_condition={first_signal={type="virtual",name="signal-V"},comparator="<",constant=%d} end h.get_or_create_control_behavior().read_speed=true rcon.print("speed limit %d, wires that did not reach: "..far)'''
+@step
+def limit(): v = int(sys.argv[3]); print(lua(WIRE % (v, v)))
+ROUTE = SHIP + r'''p.schedule={current=1,records={{station="shattered-planet",wait_conditions={{type="time",compare_type="and",ticks=3600}}}}} p.paused=false rcon.print("route set; "..tostring(p.state))'''
+@step
+def depart(): print(lua(ROUTE))
+FLY = SHIP + r'''local s=p.surface local g,t=0,0 for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) do if e.type=="tile-ghost" then t=t+1 else g=g+1 end end local i=p.hub.get_inventory(1) local dry={} for _,e in pairs(s.find_entities_filtered{type="ammo-turret"}) do if e.get_inventory(defines.inventory.turret_ammo).is_empty() then dry[e.name]=(dry[e.name] or 0)+1 end end local c=p.space_connection
+local st={} for k,v in pairs(defines.space_platform_state) do st[v]=k end rcon.print("tick "..game.tick.." "..st[p.state].." at "..tostring(p.space_location and p.space_location.name).." on "..tostring(c and c.name).." d "..string.format("%%.4f",p.distance or 0).." v "..math.floor(p.speed*60).." tiles "..s.count_tiles_filtered{name="space-platform-foundation"}.." lost "..g.."+"..t.." hub "..p.hub.health.." rounds "..i.get_item_count("railgun-ammo").." rockets "..i.get_item_count("explosive-rocket").." mags "..i.get_item_count("firearm-magazine").." Fe "..i.get_item_count("iron-ore").." C "..i.get_item_count("carbon").." Cu "..i.get_item_count("copper-ore").." floor "..i.get_item_count("space-platform-foundation").." repair "..i.get_item_count("repair-pack").." dry "..serpent.line(dry,{comment=false}))'''
+@step
+def fly():
+    """FOLDER fly STEP COUNT: lets the game run and writes a line a step to log.txt"""
+    for i in range(int(sys.argv[4])):
+        go(sys.argv[3]); a = lua(FLY.replace("%%", "%")); print(a, flush=True); open(f"/tmp/fly.{os.path.basename(F)}", "a").write(a + "\n")
+        if "no hub" in a: break
 HUB = SHIP + r'''local s=p.surface local c={} local n=0 for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost","item-request-proxy"}}) do local k=e.type=="item-request-proxy" and "requests" or e.ghost_name c[k]=(c[k] or 0)+1 n=n+1 end
 local st={} for k,v in pairs(defines.entity_status) do st[v]=k end local o={} for _,e in pairs(s.find_entities_filtered{name={"fusion-reactor","fusion-generator","solar-panel","cryogenic-plant","assembling-machine-3"}}) do local k=e.name.." "..(st[e.status] or "?") o[k]=(o[k] or 0)+1 end
 local i={} for _,x in pairs(p.hub.get_inventory(1).get_contents()) do i[#i+1]=x.name..x.count end rcon.print("tick "..game.tick.." at "..tostring(p.space_location and p.space_location.name).." tiles "..s.count_tiles_filtered{name="space-platform-foundation"}.." left "..n.." "..serpent.line(c,{comment=false}).."\n  "..serpent.line(o,{comment=false}).."\n  hub free "..p.hub.get_inventory(1).count_empty_stacks()..": "..table.concat(i," "))'''
