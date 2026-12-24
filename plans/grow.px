@@ -1,0 +1,9 @@
+# research only, while the next part is drawn: all that red, green and blue packs open
+from bluer
+research battery flammables advanced-oil-processing lubricant electric-engine robotics logistic-robotics modules productivity-module advanced-material-processing-2 railway production-science-pack processing-unit low-density-structure utility-science-pack rocket-fuel concrete speed-module speed-module-2 productivity-module-2 electric-energy-accumulators solar-energy radar mining-productivity-1 mining-productivity-2 research-speed-2
+when research low-density-structure and research utility-science-pack
+save grown
+when research productivity-module-2 and research concrete
+save grown2
+stop
+end 200m
