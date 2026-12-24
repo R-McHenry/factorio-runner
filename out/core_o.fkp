@@ -159,10 +159,10 @@ w 0 red core.frame/medium-electric-pole@-31,26 core.smelt/inserter@-33,28
 w 0 red core.frame/medium-electric-pole@-31,33 core.smelt/inserter@-33,32
 w 0 red core.frame/medium-electric-pole@-31,33 core.smelt/inserter@-33,35
 w 0 red core.frame/medium-electric-pole@-31,33 core.smelt/inserter@-33,30
-w 0 red core.frame/medium-electric-pole@-37,26 core.copper-cable.h/inserter@-35,29
+w 0 red core.frame/medium-electric-pole@-37,26 core.copper-cable.h/fast-inserter@-35,29
 w 0 red core.frame/medium-electric-pole@-37,33 core.electronic-circuit.h/inserter@-35,32
-w 0 red core.frame/medium-electric-pole@-37,33 core.iron-gear-wheel.h/inserter@-35,36
-w 0 red core.frame/medium-electric-pole@-37,40 core.cable2.h/inserter@-35,39
+w 0 red core.frame/medium-electric-pole@-37,33 core.iron-gear-wheel.h/fast-inserter@-35,36
+w 0 red core.frame/medium-electric-pole@-37,40 core.cable2.h/fast-inserter@-35,39
 w 0 red core.frame/medium-electric-pole@-37,40 core.circuit2.h/inserter@-35,43
 w 0 red core.frame/medium-electric-pole@-37,47 core.automation-science-pack.h/inserter@-35,46
 w 0 red core.frame/medium-electric-pole@-37,47 core.red2.h/inserter@-35,50
@@ -171,7 +171,7 @@ w 0 red core.frame/medium-electric-pole@-37,54 core.green1.h/inserter@-35,57
 w 0 red core.frame/medium-electric-pole@-37,61 core.green2.h/inserter@-35,60
 w 0 red core.frame/medium-electric-pole@-37,61 core.green3.h/inserter@-35,64
 w 0 red core.frame/medium-electric-pole@-37,68 core.green4.h/inserter@-35,67
-w 0 red core.frame/medium-electric-pole@-37,26 core.gear2.h/inserter@-35,25
+w 0 red core.frame/medium-electric-pole@-37,26 core.gear2.h/fast-inserter@-35,25
 w 0 red core.frame/medium-electric-pole@-31,54 core.transport-belt.h/inserter@-33,53
 w 0 red core.frame/medium-electric-pole@-31,47 core.inserter.h/inserter@-33,50
 w 0 red core.frame/medium-electric-pole@-43,47 core.iron-stick.h/inserter@-41,44
@@ -218,10 +218,10 @@ w 0 green core.smelt/inserter@-33,28 core.belt/transport-belt@-34,28
 w 0 green core.smelt/inserter@-33,32 core.belt/transport-belt@-34,32
 w 0 green core.smelt/inserter@-33,35 core.belt/transport-belt@-34,35
 w 0 green core.smelt/inserter@-33,30 core.belt/transport-belt@-34,31
-w 0 green core.copper-cable.h/inserter@-35,29 core.belt/transport-belt@-34,31
+w 0 green core.copper-cable.h/fast-inserter@-35,29 core.belt/transport-belt@-34,31
 w 0 green core.electronic-circuit.h/inserter@-35,32 core.belt/transport-belt@-34,32
-w 0 green core.iron-gear-wheel.h/inserter@-35,36 core.belt/transport-belt@-34,38
-w 0 green core.cable2.h/inserter@-35,39 core.belt/transport-belt@-34,39
+w 0 green core.iron-gear-wheel.h/fast-inserter@-35,36 core.belt/transport-belt@-34,38
+w 0 green core.cable2.h/fast-inserter@-35,39 core.belt/transport-belt@-34,39
 w 0 green core.circuit2.h/inserter@-35,43 core.belt/transport-belt@-34,45
 w 0 green core.automation-science-pack.h/inserter@-35,46 core.belt/transport-belt@-34,46
 w 0 green core.red2.h/inserter@-35,50 core.belt/transport-belt@-34,52
@@ -230,7 +230,7 @@ w 0 green core.green1.h/inserter@-35,57 core.belt/transport-belt@-34,59
 w 0 green core.green2.h/inserter@-35,60 core.belt/transport-belt@-34,60
 w 0 green core.green3.h/inserter@-35,64 core.belt/transport-belt@-34,66
 w 0 green core.green4.h/inserter@-35,67 core.belt/transport-belt@-34,67
-w 0 green core.gear2.h/inserter@-35,25 core.belt/transport-belt@-34,25
+w 0 green core.gear2.h/fast-inserter@-35,25 core.belt/transport-belt@-34,25
 w 0 green core.transport-belt.h/inserter@-33,53 core.belt/transport-belt@-34,53
 w 0 green core.inserter.h/inserter@-33,50 core.belt/transport-belt@-34,52
 w 0 green core.iron-stick.h/inserter@-41,44 core.belt/transport-belt@-40,43
@@ -582,13 +582,13 @@ e core.belt/transport-belt@-8,72 transport-belt -8,72 E circuit_read_hand_conten
 e core.belt/transport-belt@-8,78 transport-belt -8,78 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e core.belt/transport-belt@-9,72 transport-belt -9,72 E circuit_read_hand_contents=true circuit_contents_read_mode=1
 e core.belt/transport-belt@-9,78 transport-belt -9,78 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e core.cable2.h/fast-inserter@-35,39 fast-inserter -35,39 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-cable","type":"item"},"comparator":"<","constant":4}'
 e core.cable2.h/inserter@-35,37 inserter -35,37 E use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="}]'
-e core.cable2.h/inserter@-35,39 inserter -35,39 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-cable","type":"item"},"comparator":"<","constant":4}'
 e core.circuit2.h/inserter@-35,41 inserter -35,41 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-cable","quality":"normal","comparator":"="}]'
 e core.circuit2.h/inserter@-35,42 inserter -35,42 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-cable","quality":"normal","comparator":"="}]'
 e core.circuit2.h/inserter@-35,43 inserter -35,43 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"electronic-circuit","type":"item"},"comparator":"<","constant":2}'
+e core.copper-cable.h/fast-inserter@-35,29 fast-inserter -35,29 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-cable","type":"item"},"comparator":"<","constant":4}'
 e core.copper-cable.h/inserter@-35,27 inserter -35,27 E use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="}]'
-e core.copper-cable.h/inserter@-35,29 inserter -35,29 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-cable","type":"item"},"comparator":"<","constant":4}'
 e core.drills/electric-mining-drill@-11,70 electric-mining-drill -11,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
 e core.drills/electric-mining-drill@-15,70 electric-mining-drill -15,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
 e core.drills/electric-mining-drill@-18,70 electric-mining-drill -18,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
@@ -659,7 +659,7 @@ e core.frame/medium-electric-pole@-6,75 medium-electric-pole -6,75
 e core.frame/medium-electric-pole@-6,80 medium-electric-pole -6,80
 e core.gear2.h/fast-inserter@-35,23 fast-inserter -35,23 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
 e core.gear2.h/fast-inserter@-35,24 fast-inserter -35,24 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
-e core.gear2.h/inserter@-35,25 inserter -35,25 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-gear-wheel","type":"item"},"comparator":"<","constant":3}'
+e core.gear2.h/fast-inserter@-35,25 fast-inserter -35,25 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-gear-wheel","type":"item"},"comparator":"<","constant":3}'
 e core.goods/transport-belt@-28,38 transport-belt -28,38 S
 e core.goods/transport-belt@-28,39 transport-belt -28,39 S
 e core.goods/transport-belt@-28,40 transport-belt -28,40 S
@@ -710,7 +710,7 @@ e core.inserter.h/inserter@-33,49 inserter -33,49 W use_filters=true filters='[{
 e core.inserter.h/inserter@-33,50 inserter -33,50 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"inserter","type":"item"},"comparator":"<","constant":1}'
 e core.iron-gear-wheel.h/fast-inserter@-35,34 fast-inserter -35,34 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
 e core.iron-gear-wheel.h/fast-inserter@-35,35 fast-inserter -35,35 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
-e core.iron-gear-wheel.h/inserter@-35,36 inserter -35,36 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-gear-wheel","type":"item"},"comparator":"<","constant":3}'
+e core.iron-gear-wheel.h/fast-inserter@-35,36 fast-inserter -35,36 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-gear-wheel","type":"item"},"comparator":"<","constant":3}'
 e core.iron-stick.h/inserter@-41,42 inserter -41,42 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
 e core.iron-stick.h/inserter@-41,44 inserter -41,44 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-stick","type":"item"},"comparator":"<","constant":1}'
 e core.lab.h/inserter@-29,64 inserter -29,64 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"lab","type":"item"},"comparator":"<","constant":6}'

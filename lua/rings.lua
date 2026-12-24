@@ -4,8 +4,12 @@ for _, w in ipairs(ARGS.words) do
   local x, y, n = w:match("(-?%d+),(-?%d+),(%S+)")
   local e = s.find_entities_filtered{area = {{tonumber(x), tonumber(y)}, {tonumber(x) + 1, tonumber(y) + 1}}, type = "transport-belt"}[1]
   if e then
-    local net = e.get_circuit_network(defines.wire_connector_id.circuit_red) local t, sum = {}, 0
-    if net and net.signals then for _, g in pairs(net.signals) do t[#t + 1] = g.signal.name .. " " .. g.count sum = sum + g.count end end
+    -- follow the belt round, both lanes
+    local t, sum, c, b, seen = {}, 0, {}, e, {}
+    while b and not seen[b.unit_number] do seen[b.unit_number] = true
+      for i = 1, 2 do for _, q in pairs(b.get_transport_line(i).get_contents()) do c[q.name] = (c[q.name] or 0) + q.count end end
+      b = b.belt_neighbours.outputs[1] end
+    for k, v in pairs(c) do t[#t + 1] = k .. " " .. v sum = sum + v end
     table.sort(t) rcon.print(n .. " [" .. sum .. "]: " .. table.concat(t, ", "))
   else rcon.print(n .. ": no belt there") end
 end
