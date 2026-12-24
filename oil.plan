@@ -13,13 +13,6 @@ from rg
   when built st
   cu1: paste out/copper1.fkp @0,0 ghosts
   pc1: paste out/platecu1.fkp @0,0 ghosts
-  when built cu1
-  i4: paste out/iron4.fkp @0,0 ghosts
-  i4d: paste out/iron4d.fkp @0,0 ghosts
-  pl4: paste out/plate4.fkp @0,0 ghosts
-  i4e: paste out/iron4e.fkp @0,0 ghosts
-  when built i4
-  l3: paste out/labs3.fkp @0,0 ghosts
 ]
 [ # the first steel's coal
   s0t: paste out/st0.fkp @0,0 ghosts
@@ -77,7 +70,7 @@ from rg
   recipe @58,-1 assembling-machine-1 roboport      # the bench rests: a recipe it has no red circuits for
   when research oil-processing
   recipe @58,-1 assembling-machine-1 oil-refinery
-  game --file challenge/queue.lua gun-turret engine plastics advanced-circuit sulfur-processing chemical-science-pack flammables
+  game --file queue.lua gun-turret engine plastics advanced-circuit sulfur-processing chemical-science-pack flammables
   r: paste out/refine.fkp @0,0 ghosts
   when made oil-refinery >= 2
   recipe @58,-1 assembling-machine-1 chemical-plant
@@ -97,6 +90,15 @@ from rg
   rc: paste out/rc.fkp @0,0 ghosts
   when built rc
   bl: paste out/blue.fkp @0,0 ghosts
+]
+[ # more iron, once the blue chain stands
+  when built bl
+  i4: paste out/iron4.fkp @0,0 ghosts
+  i4d: paste out/iron4d.fkp @0,0 ghosts
+  pl4: paste out/plate4.fkp @0,0 ghosts
+  i4e: paste out/iron4e.fkp @0,0 ghosts
+  when built i4
+  l3: paste out/labs3.fkp @0,0 ghosts
 ]
 [ # blue studies
   when research chemical-science-pack
@@ -357,7 +359,7 @@ from rg
   si: paste out/silo.fkp @0,0 ghosts
 ]
 [ when research rocket-silo
-  game --file fk/library/platform.lua create name=P
+  game --file ../fk/library/platform.lua create name=P
 ]
 [ # fast hands: the kit's twenty are gone
   when research fast-inserter

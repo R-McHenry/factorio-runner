@@ -92,7 +92,7 @@ tap(49, -42, N, ST, 1200); tap(53, -42, N, ST, 1200); tap(45, -52, S, RC, 60); t
 w.begin("lds"); w.req(56, -18, copper_plate=80, steel_plate=8, plastic_bar=20)
 for x, a, b, c in ((53, 55, 51, 50), (59, 57, 61, 62)): w.mid(AM2, x, -18, 0, recipe="low-density-structure"); w.hand(a, -18, E if a < 56 else W, FAST); w.hand(b, -18, E if b < 56 else W); w.add(STORE, c, -18)
 w.begin("concrete"); ptg(27, -24, 37, -24); ptg(38, -24, 47, -24); w.mid(AM2, 49, -24, W, recipe="concrete"); w.req(49, -21, stone_brick=20, iron_ore=4); w.hand(49, -22, S); w.hand(49, -26, S); w.add(STORE, 49, -27)
-w.begin("brick"); w.req(67, -16, stone=40, coal=5); w.hand(67, -17, S); w.add("stone-furnace", 67, -19); w.hand(69, -19, W); w.add(STORE, 70, -19); w.hand(67, -15, N); w.add("stone-furnace", 67, -14); w.hand(69, -14, W); w.add(STORE, 70, -14)
+w.begin("brick"); w.req(67, -16, stone=40, coal=5); w.hand(67, -17, S); w.add("stone-furnace", 67, -19); w.hand(69, -19, W); w.add("storage-chest", 70, -19); w.hand(67, -15, N); w.add("stone-furnace", 67, -14); w.hand(69, -14, W); w.add("active-provider-chest", 70, -14)
 w.begin("silob"); w.mid(AM2, 53, -28, 0, recipe="rocket-silo")   # its chests are filled while the study runs
 SILOCH = []
 for x, d in ((51, W), (55, E)):
