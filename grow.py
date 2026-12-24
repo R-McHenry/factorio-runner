@@ -71,7 +71,7 @@ def main(step, day, groups=(), research="none", tier="transport-belt", hands=("i
     t0 = time.time()
     if start: import shutil; shutil.copy(P(state + ".try") if "--keep" in sys.argv else P(f"out/{start}.fkp"), P(state))      # --keep: go on from what the last try laid
     force(research=research); write(day)
-    d = elaborate(P(src)); g = read_terrain(P("ground.txt"))
+    d = elaborate(P(src)); g = read_terrain(P("ground12.txt" if day >= 11 else "ground.txt"))
     for f in d.findings:
         if not f.warning: print("  design:", f.code, f.where, f.msg[:200])
     stand = read_reading(P(stands))
@@ -93,7 +93,7 @@ def main(step, day, groups=(), research="none", tier="transport-belt", hands=("i
             if tuple(c) in seen: print("  OVERLAP", tuple(c), k, seen[tuple(c)])
             seen[tuple(c)] = k
     ports = [base.xy(e) for e in base.entities.values() if e.name == "roboport"] + [(8, 8)]
-    far = rect(-140, -140, 160, 180) if day >= 9 else set()      # no robot builds beyond 55 cells of a port: ten belts there stood as ghosts for good
+    far = rect(-200, -140, 340, 180) if day >= 9 else set()      # no robot builds beyond 55 cells of a port: ten belts there stood as ghosts for good
     for px, py in ports: far -= rect(px - 55, py - 55, px + 54, py + 54)
     off = frozenset((hard | polecells | far) - mine)
     t = asks(d)

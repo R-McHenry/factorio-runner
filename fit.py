@@ -5,7 +5,7 @@ from fk.api import *
 from grow import CAT, P, KIT, cells, rect
 class Site:
     def __init__(self, step, trees=True):
-        l = read_layout(P(f"out/{step}.fkp")); g = read_terrain(P("ground.txt"))
+        l = read_layout(P(f"out/{step}.fkp")); g = read_terrain(P("ground12.txt" if int(step.strip("s")) >= 11 else "ground.txt"))
         self.taken = cells(l) | KIT | set(g.blocking()) | set(g.cliffs); self.trees = set(g.trees) | {tuple(c) for v in g.rocks.values() for c in v}
         self.ore = {k: {tuple(c): n for c, n in v.items()} for k, v in g.resources.items()}; self.oils = set(self.ore.get("crude-oil", {}))
         self.allore = set().union(*(set(v) for v in self.ore.values()))
