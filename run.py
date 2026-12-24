@@ -89,7 +89,7 @@ class Run(G):
         S = Sheet2(); n = 0
         for x, y, d in spl:
             k = S.tile(name, x, y, d); c = tiles(*k); n += int(s.decon(min(a for a, _ in c), min(b for _, b in c), max(a for a, _ in c), max(b for _, b in c), ["transport-belt", "fast-transport-belt"]))
-        s.go(8 * SEC); s.wait(lambda: s.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='transport-belt',to_be_deconstructed=true}) do n=n+1 end rcon.print(n)") == "0", "", every=3 * SEC, limit=3 * MIN)
+        s.go(8 * SEC); s.wait(lambda: s.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='transport-belt',to_be_deconstructed=true}) do n=n+1 end rcon.print(n)") == "0", "", every=3 * SEC, limit=12 * MIN)
         s.lay(S, f"{len(spl)} splitters")
     def built(s, what="", limit=30 * MIN, leave=0, area=None):
         a = f",area={{{{{area[0]},{area[1]}}},{{{area[2]},{area[3]}}}}}" if area else ""

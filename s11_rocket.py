@@ -5,12 +5,16 @@ import rocket
 from rocket import *
 from fk.api import Catalog
 _c = Catalog.load()
-def pieces(fkp): return {(e.name, repr(e.piece).rsplit(',', 1)[0]): e for e in read_layout(fkp).entities.values()}
+def pieces(fkp):
+    """An entity by name, first cell and direction: a drawing compared with another."""
+    L = read_layout(fkp); o = {}
+    for e in L.entities.values(): o[e.name, min(tuple(c)[:2] for c in L.cells(_c, e)), repr(e.piece).split(",")[2]] = e
+    return o
 def swap(r, old, new):
     """Takes away what the old drawing has and the new one does not; the paste then finds free ground."""
-    O, N_ = pieces(old), pieces(new); gone = [k for k in O if k not in N_ and k[0] != "medium-electric-pole"]; L = read_layout(old); n = 0
+    O, N_ = pieces(old), pieces(new); gone = [k for k in O if k not in N_ and k[0] != "medium-electric-pole"]; n = 0
     for k in gone:
-        x, y = min((tuple(c)[:2] for c in L.cells(_c, O[k]))); n += int(r.decon(x, y, x, y, [k[0]]))
+        x, y = k[1]; n += int(r.decon(x, y, x, y, [k[0]]))
     r.say("swap: taken away", n, "of", len(gone)); r.wait(lambda: r.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{to_be_deconstructed=true,force='player'}) do n=n+1 end rcon.print(n)") == "0", "", every=5 * SEC, limit=5 * MIN)
 def ask_for(r, x, y, want):
     """The list of a requester chest, as set in its window."""
@@ -65,6 +69,10 @@ def lay_works(r, sp, w, g):
     r.paste("out/space.fkp"); r.lay(feeds(), "feeds of the space works"); r.splice(SPLITS[0]); r.splice(SPLITS[1])
     w.want = {"electronic-circuit": 100, "iron-gear-wheel": 100, "engine-unit": 150}
     w.until(lambda: r.ghosts()["_"] == 0, "packs and space works", limit=60 * MIN, hook=g.look); r.go(60 * SEC); r.say("no power:", wires_ok(r)); r.save("s11c")
+def finish_works(r, sp, w, g):
+    """What the drawings of the works say and the map lacks, until nothing is missing and nothing is dark."""
+    for f in (packs_hook, feeds, ports): S = f(); k = [q for q in lost(r, S)]; r.lay(patch(S, k), "still to stand") if k else None
+    w.until(lambda: r.ghosts()["_"] == 0, "the works whole", limit=60 * MIN, hook=g.look); r.go(60 * SEC); r.say("no power:", wires_ok(r)); r.save("s11w")
 def lay_chem(r, sp, w, g):
     x, y = NEWQUAD[1]; r.decon(x - 4, y - 4, x + 4, y + 4); w.benches.remove(101); w.B.job.pop(101, None); r.go(60 * SEC)
     swap(r, "out/oil.fkp", "out/chem.fkp"); r.paste("out/chem.fkp"); w.until(lambda: r.ghosts()["_"] == 0, "the chemistry", limit=40 * MIN, hook=g.look)
@@ -76,4 +84,5 @@ if __name__ == "__main__":
     if a == "s11a": iron2(r, sp, w, g); a = "s11r"
     if a == "s11r": chem(r, sp, w, g); a = "s11b"
     if a == "s11b": lay_works(r, sp, w, g); a = "s11c"
-    if a == "s11c": lay_chem(r, sp, w, g)
+    if a == "s11c": finish_works(r, sp, w, g); a = "s11w"
+    if a == "s11w": lay_chem(r, sp, w, g)

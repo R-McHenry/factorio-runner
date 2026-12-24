@@ -27,7 +27,7 @@ SPLITS = [(132, 11, 4), (156, 4, 4), (165, 4, 4)]
 def packs_hook():
     """Red and green packs (packs.fk): iron off the row to Load, copper off the column to the space works, robots for what it makes."""
     S = Sheet2(); S.belt((166, 4), (166, 3)); S._one("transport-belt", 159, -30, 4); S._one("transport-belt", 160, -30, 4)
-    S.put("roboport", 163, -44); S.chain(MP, [(173, -39), (166, -42)]); S.chain(MP, [(173, -8), (166, -8)]); return S
+    S.put("roboport", 163, -44); S.chain(MP, [(143, -43), (151, -44), (160, -44), (166, -42), (173, -39)]); return S
 def feeds():
     S = Sheet2(); S.belt((157, 4), (157, -47))                                                           # iron
     S.belt((133, 12), (151, 12)); under(S, 152, 12, 156, 12, 4); S.belt((157, 12), (158, 12), (158, 7)); under(S, 158, 6, 158, 3, 0); S.belt((158, 2), (158, -47)); S.splitter(158, -29, 0)   # copper
@@ -36,7 +36,7 @@ def feeds():
     upipe(S, (57, -26), (70, -26), (70, -50), (79, -50))                                                # acid
     S._one("transport-belt", 79, -68, 12); S._one("transport-belt", 78, -68, 12); under(S, 77, -68, 75, -68, 12); S.belt((74, -68), (60, -68))
     S.tile("fast-inserter", 59, -68, 4, use_filters=True, filters=[{"index": 1, "name": "processing-unit", "quality": "normal", "comparator": "="}]); S.tile("passive-provider-chest", 58, -68, bar=4)
-    S.belt((57, -44), (58, -44), (58, -61)); S.tile(MP, 77, -8); S.tile(MP, 79, -15); return S
+    S.belt((57, -44), (58, -44), (58, -61)); S.chain(MP, [(77, -14), (81, -12), (77, -8)]); return S
 def silo():
     S = Sheet2(); S.tile("rocket-silo", 60, -66)
     for x in (61, 62, 64, 65): S.tile("fast-inserter", x, -67, 0)

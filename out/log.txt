@@ -5935,3 +5935,18 @@
 18:04:51    REFUSED by the ground: 1 [('medium-electric-pole', 79.5, -14.5, 0)]
 18:07:59  GAVE UP waiting: 
 18:07:59  lay 1 splitters import 0 entities 1 ghosts 1 revived 0 bad 0
+18:11:07  GAVE UP waiting: 
+18:11:07  lay 1 splitters import 0 entities 1 ghosts 1 revived 0 bad 0
+18:11:07  quad 0: 4 machines -> engine-unit, up to 152
+18:11:07  quad 1: 4 machines -> engine-unit, up to 152
+18:11:07  bench 0: advanced-circuit -> engine-unit, up to 152
+18:15:07  quad 0: 4 machines -> pipe, up to 10
+19:11:47  GAVE UP packs and space works needs {} ghosts {'_': 298, 'transport-belt': 242, 'splitter': 3, 'underground-belt': 11, 'medium-electric-pole': 3, 'assembling-machine-2': 12, 'inserter': 18, 'fast-inserter': 7, 'long-handed-inserter': 2, 'piercing-rounds-magazine': 56}
+19:12:47  no power: ['fast-inserter -18,12', 'fast-inserter 77,-12', 'inserter 90,-12', 'roboport 163,-44', 'long-handed-inserter 170,-42', 'long-handed-inserter 170,-40', 'assembling-machine-2 170,-28', 'fast-inserter 169,-26', 'assembling-machine-2 170,-24', 'fast-inserter 169,-22', 'assembling-machine-2 170,-12', 'fast-inserter 168,-11', 'fast-inserter 168,-12', 'fast-inserter 170,-30', 'fast-inserter 170,-26', 'long-handed-inserter 171,-22', 'fast-inserter 172,-11']
+19:12:47  saved s11c
+19:12:47  lay still to stand import 0 entities 4 ghosts 2 revived 0 bad 0
+19:12:47  lay still to stand import 0 entities 2 ghosts 1 revived 0 bad 0
+19:14:47  quad 0: 4 machines -> splitter, up to 5
+19:15:27  quad 0: 4 machines -> transport-belt, up to 219
+19:15:27  quad 1: 4 machines -> transport-belt, up to 219
+19:15:27  bench 0: engine-unit -> transport-belt, up to 219
