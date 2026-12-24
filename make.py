@@ -208,29 +208,33 @@ l.poles(); l.save()
 l = Lay("silo"); x, y = 70, 42
 l.put("rocket-silo", x, y, recipe="rocket-part"); l.put(RQ, x - 6, y, **ask(processing_unit=10, low_density_structure=10, rocket_fuel=10)); l.put(FI, x - 5, y, "W"); l.poles(); l.save()
 l = Lay("cells"); l.put(IC, 76, 77, over=True); l.save()      # the reactor's hand (it feeds one cell when the core is under 650 degrees) takes from a plain chest; the request chest is wanted elsewhere
-l = Lay("s8c"); l.put(FI, 17, 84, "W", over=True, **when("copper-ore", "<", 500)); [l.put(FI, 48, q, "E", over=True, **when("copper-plate", "<", 3000)) for q in (112, 122)]; l.save()      # an ordinary hand here held all copper to 0.8 a second
+l = Lay("s8c"); l.put(FI, 3, 66, "E", over=True, **filt("spoilage")); l.put(FI, 17, 84, "W", over=True, **when("copper-ore", "<", 500)); [l.put(FI, 48, q, "E", over=True, **when("copper-plate", "<", 3000)) for q in (112, 122)]; l.save()      # an ordinary hand here held all copper to 0.8 a second
 
 l = Lay("s8d"); l.put(IN, 50, 84, "E", over=True, **filt("spoilage")); l.put(IC, 49, 84); l.put(IN, 18, 87, "E", **filt("spoilage")); l.put(IC, 17, 87)      # what rots on the ore belt goes at its end (rocket fuel in the furnaces, so nobody burns it there); a second chest for the seeder's rot
 l.put(IN, 32, 69, "W", over=True, **filt("rocket-fuel"), **when("rocket-fuel", "<", 450)); l.poles(); l.save()
 
+l = Lay("ytap"); l.put(IN, 42, 112, "W", **filt("yumako"), **when("yumako", "<", 60)); l.belt((43, 112), (45, 112)); l.put(IN, 46, 112, "W"); l.poles(); l.save()      # a little yumako off the belt into the store: the copper seeder is fed by robots
+
 # ---- in orbit: the starter pack's hub on ten by ten tiles (hub -4..3); everything hands in and out of the hub. Keep this last, it clears the map
 for q in (WORLD, WET, CLIFF, POLES, CONS): q.clear()
 MP, EF = "medium-electric-pole", "electric-furnace"
-l = Lay("orbguns")      # first of all: Gleba's orbit throws medium asteroids. Four guns fed out of the hub, two panels for the hands
-for q, r, h, s in ((6, -2, 4, "W"), (6, 3, 4, "W"), (-6, -3, -5, "E"), (-6, 4, -5, "E")): l.put("gun-turret", q, r, "N", items=[dict(id=dict(name="firearm-magazine"), items=dict(in_inventory=[dict(inventory=1, stack=0, count=10)]))]); l.put(IN, h, r - 1, s, **filt("firearm-magazine"))
-for q in (0,): l.put("solar-panel", 6, q)
-for q in ((4, -4), (4, 1), (-5, -1), (-5, 2)): l.put(MP, *q)
-l.save()
-l = Lay("orbammo")      # plates out of the hub, magazines back into it
-l.put(A2, 1, 6, recipe="firearm-magazine"); l.put(IN, 0, 4, "N", **filt("iron-plate")); l.put(IN, 2, 4, "S"); l.put(MP, 1, 4); l.put("solar-panel", 4, 6); l.save()
-l = Lay("orbmine")      # two collectors to the north, a crusher under each hand, all into the hub; ore to plates on the south side
-for q, two in ((-2, ("carbonic", "metallic")), (1, ("oxide", "metallic"))): l.put("asteroid-collector", q, -11, "N", **{"chunk-filter": [dict(index=i + 1, name=f"{k}-asteroid-chunk") for i, k in enumerate(two)]})
-for c, h, k in ((-3, -3, "carbonic"), (-1, -1, "metallic"), (1, 0, "oxide"), (3, 2, "metallic")): l.put("crusher", c, -7, "N", recipe=f"{k}-asteroid-crushing"); l.put(IN, h, -9, "N", **filt(f"{k}-asteroid-chunk")); l.put(IN, h, -5, "N")
-l.put(EF, -3, 6); l.put(IN, -4, 4, "N", **filt("iron-ore")); l.put(IN, -2, 4, "S")
-for q in ((-2, -9), (1, -9), (-2, -5), (1, -5), (-3, 4)): l.put(MP, *q)
-for q in ((-3, 9), (0, 9), (3, 9)): l.put("solar-panel", *q)
-l.save()
-l = Lay("orbsci"); l.put(IN, -5, 0, "E", **filt("ice", "carbon", "iron-plate")); l.put(A2, -7, 0, recipe="space-science-pack"); l.put(IN, -5, 1, "W"); l.save()
-cs = sorted(set(WORLD) | {(q, r) for q in range(-5, 5) for r in range(-5, 5) if not (-4 <= q <= 3 and -4 <= r <= 3)} | {(q, -9) for q in range(-3, 4)})
-open(os.path.join(HERE, "lua", "floor.lua"), "w").write("-- written by make.py: floor ordered again wherever a rock broke it, nearest the hub first\nlocal C={" + ",".join("{%d,%d}" % c for c in sorted(cs, key=lambda c: abs(c[0]) + abs(c[1]))) + "}\nfor _,p in pairs(game.forces.player.platforms) do if p.hub then local s,n=p.surface,0 for _,c in pairs(C) do local q={c[1]+0.5,c[2]+0.5} if s.get_tile(c[1],c[2]).name~=\"space-platform-foundation\" and s.count_entities_filtered{name=\"tile-ghost\",position=q}==0 then s.create_entity{name=\"tile-ghost\",inner_name=\"space-platform-foundation\",position=q,force=\"player\"} n=n+1 end end rcon.print(n..\" floor ordered\") end end\n")
-
+def side(l, kind, c, din, dout, hin, hout, *goods, d=None, **a):
+    """A machine beside the hub with a hand in (only its goods) and a hand out."""
+    l.put(kind, *c, d, **a); l.put(IN, *hin, din, **filt(*goods)); l.put(IN, *hout, dout)
+chunks = lambda *ks: {"chunk-filter": [dict(index=i + 1, name=f"{k}-asteroid-chunk") for i, k in enumerate(ks)]}
+l = Lay("orba")      # science first: one collector, a crusher for coal and one for ice, the pack assembler, two panels
+l.put("asteroid-collector", -3, -7, "N", **chunks("carbonic", "oxide")); l.put(IN, -3, -5, "N")
+side(l, "crusher", (6, -3), "W", "E", (4, -4), (4, -3), "carbonic-asteroid-chunk", d="E", recipe="carbonic-asteroid-crushing"); side(l, "crusher", (6, -1), "W", "E", (4, -2), (4, -1), "oxide-asteroid-chunk", d="E", recipe="oxide-asteroid-crushing")
+side(l, A2, (-7, -3), "E", "W", (-5, -3), (-5, -2), "ice", "carbon", "iron-plate", recipe="space-science-pack")
+for q in (3, -6): l.put("solar-panel", q, 6)
+for q in ((-1, -5), (4, 0), (-5, -1), (-2, 4), (3, 4), (4, -5)): l.put(MP, *q)
+l.save(); CA = set(WORLD)
+l = Lay("orbb")      # then what keeps it alive: metal to plates to magazines, four guns fed out of the hub
+l.put("asteroid-collector", 2, -7, "N", **chunks("metallic")); l.put(IN, 2, -5, "N"); side(l, "crusher", (6, 2), "W", "E", (4, 1), (4, 2), "metallic-asteroid-chunk", d="E", recipe="metallic-asteroid-crushing")
+side(l, EF, (-3, 6), "N", "S", (-4, 4), (-3, 4), "iron-ore"); side(l, A2, (-7, 1), "E", "W", (-5, 0), (-5, 1), "iron-plate", recipe="firearm-magazine")
+for q, h, s in (((6, 4), (4, 3), "W"), ((-6, 4), (-5, 3), "E"), ((0, -6), (0, -5), "S"), ((1, 6), (1, 4), "N")): l.put("gun-turret", *q); l.put(IN, *h, s, **filt("firearm-magazine"))
+l.put("solar-panel", 6, 6); l.put(MP, 4, 4); l.put(MP, -5, 2); l.save()
+ring = {(q, r) for q in range(-5, 5) for r in range(-5, 5) if not (-4 <= q <= 3 and -4 <= r <= 3)}
+for nm, C in (("floora", CA | ring), ("floorb", set(WORLD) | ring)):
+    cs = sorted(C, key=lambda c: abs(c[0]) + abs(c[1]))
+    open(os.path.join(HERE, "lua", nm + ".lua"), "w").write("-- written by make.py: floor ordered again wherever a rock broke it, nearest the hub first; and what was broken off it is ordered by its own ghost\nlocal C={" + ",".join("{%d,%d}" % c for c in cs) + "}\nfor _,p in pairs(game.forces.player.platforms) do if p.hub then local s,n=p.surface,0 for _,c in pairs(C) do local q={c[1]+0.5,c[2]+0.5} if s.get_tile(c[1],c[2]).name~=\"space-platform-foundation\" and s.count_entities_filtered{name=\"tile-ghost\",position=q}==0 then s.create_entity{name=\"tile-ghost\",inner_name=\"space-platform-foundation\",position=q,force=\"player\"} n=n+1 end end rcon.print(n..\" floor ordered of \"..#C) end end\n")

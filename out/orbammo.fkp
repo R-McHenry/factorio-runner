@@ -1,6 +1,0 @@
-fkp 3 orbammo
-e orbammo0 assembling-machine-2 1,6 recipe=firearm-magazine
-e orbammo1 inserter 0,4 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
-e orbammo2 inserter 2,4 S
-e orbammo3 medium-electric-pole 1,4
-e orbammo4 solar-panel 4,6

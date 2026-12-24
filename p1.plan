@@ -1,7 +1,351 @@
 from s9b
 game --file lua/unlock_bench.lua
 game --file lua/orbit_bench.lua
-on flo repeat 1m when time >= 1m do game --file lua/floor.lua
+[ # tending the platform
+  at +8m
+  at +1m
+  game --file lua/floora.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floora.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floora.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floora.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floora.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floora.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floora.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floora.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/floorb.lua
+  paste out/orba.fkp @0,0 ghosts on platform-1
+  paste out/orbb.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+]
 [
   at +7m
   game --file lua/siloload.lua space-platform-starter-pack=1
@@ -9,16 +353,14 @@ on flo repeat 1m when time >= 1m do game --file lua/floor.lua
   game --file platform.lua create name=lantern planet=gleba
   game --file platform.lua launch name=lantern x=70 y=42
   at +15s
-  om: paste out/orbmine.fkp @0,0 ghosts on platform-1
-  oa: paste out/orbammo.fkp @0,0 ghosts on platform-1
-  os: paste out/orbsci.fkp @0,0 ghosts on platform-1
-  og: paste out/orbguns.fkp @0,0 ghosts on platform-1
   at +40s
-  game --file lua/siloload.lua space-platform-foundation=50
+  game --file lua/siloload.lua space-platform-foundation=37 inserter=7 medium-electric-pole=5 solar-panel=1
   at +50s
   game --file lua/rocket.lua name=lantern
-  at +2m30s
-  game --file lua/siloload.lua asteroid-collector=2 crusher=4 electric-furnace=1 inserter=10 medium-electric-pole=5 solar-panel=3
+  at +40s
+  game --file lua/wireup.lua surface=platform-1
+  at +1m50s
+  game --file lua/siloload.lua asteroid-collector=1 crusher=2 assembling-machine-2=1 solar-panel=1 medium-electric-pole=1 space-platform-foundation=12 iron-plate=400
   at +50s
   game --file lua/rocket.lua name=lantern
   at +1m30s
@@ -28,13 +370,7 @@ on flo repeat 1m when time >= 1m do game --file lua/floor.lua
   at +50s
   game --file lua/rocket.lua name=lantern
   at +3m10s
-  game --file lua/siloload.lua assembling-machine-2=2 inserter=8 medium-electric-pole=5 solar-panel=2 gun-turret=4 space-platform-foundation=28
-  at +50s
-  game --file lua/rocket.lua name=lantern
-  at +1m30s
-  game --file lua/wireup.lua surface=platform-1
-  at +1m40s
-  game --file lua/siloload.lua space-platform-foundation=30 iron-plate=400
+  game --file lua/siloload.lua asteroid-collector=1 crusher=1 electric-furnace=1 assembling-machine-2=1 inserter=11 medium-electric-pole=2 solar-panel=1 gun-turret=4 space-platform-foundation=21
   at +50s
   game --file lua/rocket.lua name=lantern
   at +1m30s

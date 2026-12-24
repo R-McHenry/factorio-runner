@@ -1,8 +1,8 @@
 # written by plans.py
 from s8
-on seedi repeat 15m when have jellynut >= 40 do carry jellynut 30 in @20,94
+on seedi repeat 5m when have jellynut >= 40 do carry jellynut 30 in @20,94
 on unjam repeat 45s when time >= 1m do game --file lua/unjam.lua
-on seedc repeat 20m when have yumako >= 40 do carry yumako 15 in @4,94
+on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
 on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,121
 on plas repeat 4m when have plastic-bar < 150 do recipe @14,69 biochamber bioplastic
 on sulf repeat 5m when have sulfur < 60 and have plastic-bar >= 150 do recipe @14,69 biochamber biosulfur
@@ -1519,72 +1519,72 @@ on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h18: paste fast-inserter @49,95 E ghosts
-  when built h18
+  h20: paste fast-inserter @49,95 E ghosts
+  when built h20
   recipe @47,95 assembling-machine-1 assembling-machine-1
   when have assembling-machine-1 >= 7
   request @50,95 requester-chest iron-plate=100 copper-plate=100 iron-gear-wheel=30 electronic-circuit=20 steel-plate=20 assembling-machine-1=7
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h19: paste fast-inserter @49,95 E ghosts
-  when built h19
+  h21: paste fast-inserter @49,95 E ghosts
+  when built h21
   recipe @47,95 assembling-machine-1 assembling-machine-2
   when have assembling-machine-2 >= 6
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h20: paste fast-inserter @49,95 E ghosts
-  when built h20
+  h22: paste fast-inserter @49,95 E ghosts
+  when built h22
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   when have iron-gear-wheel >= 100
   request @50,95 requester-chest iron-plate=100 copper-plate=100 iron-gear-wheel=10 electronic-circuit=10 steel-plate=10 pipe=10
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h21: paste fast-inserter @49,95 E ghosts
-  when built h21
+  h23: paste fast-inserter @49,95 E ghosts
+  when built h23
   recipe @47,95 assembling-machine-1 chemical-plant
   when have chemical-plant >= 1
   request @50,95 requester-chest iron-plate=100 copper-plate=100 steel-plate=60
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h22: paste fast-inserter @49,95 E ghosts
-  when built h22
+  h24: paste fast-inserter @49,95 E ghosts
+  when built h24
   recipe @47,95 assembling-machine-1 steel-chest
   when have steel-chest >= 7
   request @50,95 requester-chest iron-plate=100 copper-plate=100 steel-chest=7 electronic-circuit=30 advanced-circuit=7
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h23: paste fast-inserter @49,95 E ghosts
-  when built h23
+  h25: paste fast-inserter @49,95 E ghosts
+  when built h25
   recipe @47,95 assembling-machine-1 storage-chest
   when have storage-chest >= 7
   request @50,95 requester-chest iron-plate=100 copper-plate=100 pipe=20
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h24: paste fast-inserter @49,95 E ghosts
-  when built h24
+  h26: paste fast-inserter @49,95 E ghosts
+  when built h26
   recipe @47,95 assembling-machine-1 pipe-to-ground
   when have pipe-to-ground >= 2
   request @50,95 requester-chest iron-plate=100 copper-plate=100 inserter=8 electronic-circuit=20
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h25: paste fast-inserter @49,95 E ghosts
-  when built h25
+  h27: paste fast-inserter @49,95 E ghosts
+  when built h27
   recipe @47,95 assembling-machine-1 fast-inserter
   when have fast-inserter >= 8
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h26: paste fast-inserter @49,95 E ghosts
-  when built h26
+  h28: paste fast-inserter @49,95 E ghosts
+  when built h28
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   decon 58,76,58,76
   decon 60,105,60,105
@@ -1606,16 +1606,16 @@ on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h27: paste fast-inserter @49,95 E ghosts
-  when built h27
+  h29: paste fast-inserter @49,95 E ghosts
+  when built h29
   recipe @47,95 assembling-machine-1 rocket-silo
   when have rocket-silo >= 1
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h28: paste fast-inserter @49,95 E ghosts
-  when built h28
+  h30: paste fast-inserter @49,95 E ghosts
+  when built h30
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   si: paste out/silo.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba

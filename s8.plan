@@ -1,8 +1,8 @@
 # written by plans.py
 from s7
-on seedi repeat 15m when have jellynut >= 40 do carry jellynut 30 in @20,94
+on seedi repeat 5m when have jellynut >= 40 do carry jellynut 30 in @20,94
 on unjam repeat 45s when time >= 1m do game --file lua/unjam.lua
-on seedc repeat 20m when have yumako >= 40 do carry yumako 15 in @4,94
+on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
 on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,121
 on plas repeat 4m when have plastic-bar < 150 do recipe @14,69 biochamber bioplastic
 on sulf repeat 5m when have sulfur < 60 and have plastic-bar >= 150 do recipe @14,69 biochamber biosulfur
@@ -2390,6 +2390,25 @@ research flammables rocket-fuel
   game --file lua/unload.lua
 ]
 [ # copper alone in its smelter; steel beside the iron
+  request @60,105 requester-chest transport-belt=20
+  request @50,95 requester-chest iron-plate=100 copper-plate=100 inserter=16 electronic-circuit=30
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h15: paste fast-inserter @49,95 E ghosts
+  when built h15
+  recipe @47,95 assembling-machine-1 fast-inserter
+  at +5m
+  request @50,95 requester-chest iron-plate=100 copper-plate=100
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h16: paste fast-inserter @49,95 E ghosts
+  when built h16
+  recipe @47,95 assembling-machine-1 iron-gear-wheel
+  request @60,105 requester-chest inserter=20 transport-belt=20 copper-plate=20
+  paste out/ytap.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
   request @67,115 requester-chest copper-ore=100 rocket-fuel=10
   decon 56,114,63,115
   decon 56,119,63,120
@@ -2435,15 +2454,15 @@ research flammables rocket-fuel
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h15: paste fast-inserter @49,95 E ghosts
-  when built h15
+  h17: paste fast-inserter @49,95 E ghosts
+  when built h17
   recipe @47,95 assembling-machine-1 assembling-machine-1
   when have assembling-machine-1 >= 8
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h16: paste fast-inserter @49,95 E ghosts
-  when built h16
+  h18: paste fast-inserter @49,95 E ghosts
+  when built h18
   request @50,95 requester-chest iron-plate=100 copper-plate=100 iron-gear-wheel=30 electronic-circuit=20 steel-plate=20 assembling-machine-1=5
   recipe @47,95 assembling-machine-1 assembling-machine-2
   when have assembling-machine-2 >= 7
@@ -2451,8 +2470,8 @@ research flammables rocket-fuel
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h17: paste fast-inserter @49,95 E ghosts
-  when built h17
+  h19: paste fast-inserter @49,95 E ghosts
+  when built h19
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   recipe @72,119 assembling-machine-1 chemical-science-pack
   paste out/f2b.fkp @0,0 ghosts

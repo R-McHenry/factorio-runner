@@ -1,4 +1,0 @@
-fkp 3 orbsci
-e orbsci0 inserter -5,0 E use_filters=true filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="},{"index":2,"name":"carbon","quality":"normal","comparator":"="},{"index":3,"name":"iron-plate","quality":"normal","comparator":"="}]'
-e orbsci1 assembling-machine-2 -7,0 recipe=space-science-pack
-e orbsci2 inserter -5,1 W
