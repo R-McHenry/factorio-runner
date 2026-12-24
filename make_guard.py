@@ -14,3 +14,19 @@ ring("guard_copper", [(-405, -8), (-425, -8), (-445, -8), (-452, -22), (-425, -3
 N = mine("line_north", "mine_coal2")
 ring("guard_north", [(28, -442), (46, -430), (46, -405), (28, -385), (116, -350), (132, -334)], N)
 ring("guard_wells", [(40, 414), (60, 414), (40, 444), (60, 444)], mine("wells"))
+# the second round: each pair on the nests' side grown to a block of six; and home's own ring, in blocks of four
+def block(name, spots, offs, off):
+    L = Lay(name)
+    for x, y in spots:
+        for a, b in offs:
+            if not any((x + a + i, y + b + j) in off for i in (0, 1) for j in (0, 1)): L.put("gun-turret", x + a, y + b)
+            else: print(name, "no room", x + a, y + b)
+    L.save(); return L
+six = [(6, 0), (0, 3), (3, 3), (6, 3)]
+block("guard2_iron", [(400, -8), (418, -8), (436, -8), (454, -8)], six, I)
+block("guard2_copper", [(-405, -8), (-425, -8), (-445, -8)], six, C)
+block("guard3_iron", [(464, -22)], [(0, 3), (3, 3), (0, 6), (3, 6)], I); block("guard3_copper", [(-452, -22)], [(0, 3), (3, 3), (0, 6), (3, 6)], C)
+import glob
+H = set().union(*[cells_of(os.path.basename(p)[:-4]) for p in glob.glob("out/*.fkp") if "guard" not in p and "station" not in p])
+HOME = [(-135, -16), (-128, 24), (-118, 66), (-112, -106), (-60, -112), (-6, -64), (44, -40), (66, 0), (66, 40), (62, 92), (-60, 124), (-20, 132)]
+G = block("guard_home", HOME, [(0, 0), (3, 0), (0, 3), (3, 3)], H)
