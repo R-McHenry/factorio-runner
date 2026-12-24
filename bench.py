@@ -118,3 +118,16 @@ class Study:
         s.g.lua(f"local q=#f.research_queue for n in ('{t};'):gmatch('([^;]+);') do if q>=7 then break end local t=f.technologies[n] if t and not t.researched then local dup=false for _,k in pairs(f.research_queue) do if k.name==n then dup=true end end if not dup and f.add_research(n) then q=#f.research_queue end end end")
 BLUE="advanced-oil-processing lubricant electric-engine robotics construction-robotics processing-unit low-density-structure advanced-material-processing-2 rocket-fuel logistic-robotics worker-robots-speed-2 rocket-silo".split()
 PATH="logistic-science-pack fast-inserter steel-processing logistics military gun-turret stone-wall automation-2 electric-energy-distribution-1 engine advanced-material-processing fluid-handling oil-gathering military-2 oil-processing sulfur-processing plastics advanced-circuit chemical-science-pack research-speed-1 military-science-pack battery physical-projectile-damage-1 weapon-shooting-speed-1 flammables logistics-2 concrete modules research-speed-2 laser processing-unit advanced-oil-processing low-density-structure advanced-material-processing-2 lubricant laser-turret rocket-fuel electric-engine robotics construction-robotics worker-robots-speed-2 logistic-robotics rocket-silo repair-pack radar solar-energy electric-energy-accumulators physical-projectile-damage-2 weapon-shooting-speed-2 efficiency-module mining-productivity-1".split()
+
+def ammo(g,shop,guns,least=10,item='firearm-magazine',idle=None):
+    """robots fill every turret that holds fewer than `least` magazines; the workshop makes what is missing"""
+    t=';'.join(f'{x+1},{y+1}' for x,y in guns)
+    a=g.lua(f"for x,y in ('{t};'):gmatch('([^,;]+),([^,;]+);') do local e=s.find_entity('gun-turret',{{tonumber(x),tonumber(y)}}) rcon.print(e and e.get_inventory(defines.inventory.turret_ammo).get_item_count() or -1) end").split()
+    low=[(p,least-int(n)) for p,n in zip(guns,a) if 0<=int(n)<least/2]
+    if not low: return 0
+    need=sum(n for _,n in low); st=g.stock().get(item,0)
+    if st<need: shop.make({item:need+40},idle=idle)
+    for (x,y),n in low: g.carry(item,n,x,y)
+    return len(low)
+def losses(g):
+    return int(g.lua("local n=0 for k,v in pairs(f.get_kill_count_statistics('nauvis').output_counts) do n=n+v end rcon.print(n)"))

@@ -157,7 +157,7 @@ def lanes(x,y,d,L=None,R=None,k='yellow',**kw):
         if s: w.reserved.add((x+v[0],y+v[1]))
     for s,v,dd in ((L,l,right(d)),(R,r,left(d))):
         if s: w.reserved.discard((x+v[0],y+v[1])); w.route(s[0],s[1],(x+v[0],y+v[1]),dd,k,**kw)
-def asm(x,y,r,am='assembling-machine-1',**kw): return w.put(am,x,y,recipe=r,**kw)
+def asm(x,y,r,am="assembling-machine-1",d=N,**kw): return w.put(am,x,y,d,recipe=r,**kw)
 def gcblock(X=42,Y=0,n=8):
     """copper belt, cable makers handing straight down to circuit makers, iron belt, circuit belt"""
     w.begin('gc'); w.reserved|={(x,y) for x in range(46,400) for y in BUS.values() if y!=BUS['gc'] or x>68}|{(x,BUS['fe2']) for x in range(30,46)}|{(x,BUS['cu2']) for x in range(30,46)}
@@ -317,5 +317,42 @@ def copper2():
     mine(25,pitch(-58,6),E,-58,-39,'copper-ore'); w.b(-38,25,S,7)
     mine(39,pitch(-49,4),E,-49,-36,'copper-ore'); w.b(-35,39,N,7)
     w.ins(157,12,S); w.put('iron-chest',157,13); PULL.append((157,13,'advanced-circuit'))
-S8=[lambda:(copper2(),w.poles(SP))]
+NORTH=[(10,-44),(34,-44),(58,-40),(-14,-40),(82,-40),(106,-40),(130,-40),(154,-40),(178,-40)]
+RING2=[(194,-22),(194,4),(194,32),(-44,-6),(-46,12),(-44,50),(170,42),(146,42),(124,60),(-28,93),(-4,93),(20,90),(44,90),(68,90),(92,88),(112,80)]
+GUNS=[]
+def stands(name,places):
+    '''four gun turrets a stand, on the free ground nearest to each place'''
+    w.begin(name)
+    for X,Y in places:
+        c=min(((x,y) for x in range(X-14,X+15) for y in range(Y-14,Y+15) if all(w.free((x+i,y+j)) and (x+i,y+j) not in w.pointed and w.res.get((x+i,y+j)) is None for i in range(-1,5) for j in range(-1,5))),key=lambda c:(c[0]-X)**2+(c[1]-Y)**2)
+        for i in (0,2):
+            for j in (0,2): w.put('gun-turret',c[0]+i,c[1]+j); GUNS.append((c[0]+i,c[1]+j))
+S8=[lambda:stands('guns1',NORTH),lambda:stands('guns2',RING2),lambda:(copper2(),w.poles(SP))]
 PRE.append(S8)
+def taps2():
+    """more plates for the workshop: fast hands off the second iron lane"""
+    w.begin('taps2')
+    for x in (32,34,36): w.ins(x,BUS['fe2']-1,N,'fast-inserter'); w.put('passive-provider-chest',x,BUS['fe2']-2,bar=21)
+WET={}
+def advoil():
+    """advanced processing: water in, heavy and light out, cracking, lubricant, solid fuel and rocket fuel"""
+    w.begin('advoil')
+    w.pipe([(28,-1),(x_:=OX[0]-1,OY+3)],'water')
+    w.pipe([(x-1,OY+3) for x in OX],'water')
+    Y=-38
+    C=[('heavy-oil-cracking',10),('light-oil-cracking',20),('light-oil-cracking',25),('light-oil-cracking',30)]
+    for r,x in C:
+        w.put('chemical-plant',x,Y,N,recipe=r); a,b=('heavy','light') if r[0]=='h' else ('light','gas')
+        w.fport(x,Y-1,'water'); w.fport(x+2,Y-1,a); w.fport(x,Y+3,b); w.fport(x+2,Y+3,b)
+    w.put('chemical-plant',15,Y,N,recipe='lubricant'); w.fport(15,Y-1,'heavy'); w.fport(17,Y-1,'heavy'); w.fport(15,Y+3,'lube'); w.fport(17,Y+3,'lube')
+    for i,x in enumerate((36,41,46)):
+        f='light' if i<2 else 'gas'
+        w.put('chemical-plant',x,Y,N,recipe='solid-fuel-from-light-oil' if i<2 else 'solid-fuel-from-petroleum-gas'); w.fport(x,Y-1,f); w.fport(x+2,Y-1,f+'x'); w.ins(x+1,Y+3,S)
+    for x in (52,56,60,64):
+        asm(x,-32,'rocket-fuel','assembling-machine-2',d=S); w.ins(x,-33,S); w.fport(x+1,-29,'light'); w.ins(x+2,-29,S,'long-handed-inserter')
+    w.b(36,-34,E,31); w.b(52,-27,E,15)
+    # two tanks, light and heavy
+    w.put('storage-tank',4,-34,N); w.put('storage-tank',30,-32,N)
+    w.pipe([(x-2,OY-3) for x in OX],'heavy'); w.pipe([(x,OY-3) for x in OX],'light')
+    w.pipe([(14,OY-3),(12,Y-1),(15,Y-1)],'heavy')
+    w.pipe([(16,OY-3),(10,Y+3)],'light')
