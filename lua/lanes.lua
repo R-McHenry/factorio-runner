@@ -1,0 +1,2 @@
+-- the belts that cross a row: x, name, direction, both lanes. ARGS y x0 x1
+local s=game.surfaces.nauvis local y=tonumber(ARGS.words[1]) for x=tonumber(ARGS.words[2]),tonumber(ARGS.words[3]) do local e=s.find_entities_filtered{position={x+.5,y+.5},type={'transport-belt','underground-belt','splitter'}}[1] if e then local o={} for i=1,2 do local c={} for _,it in pairs(e.get_transport_line(i).get_contents()) do c[#c+1]=it.name..it.count end o[i]=table.concat(c,'+') end rcon.print(x..' '..e.type:sub(1,6)..' d'..e.direction..' | '..o[1]..' | '..o[2]) end end
