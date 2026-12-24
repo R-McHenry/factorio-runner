@@ -60,7 +60,7 @@ class Game:
         return g.js(f"local s=game.surfaces['{surface}'] local c={{}} for _,e in pairs(s.find_entities_filtered{{type={{'entity-ghost','tile-ghost'}},force=f}}) do c[e.ghost_name]=(c[e.ghost_name] or 0)+1 end rcon.print(helpers.table_to_json({{c=c}}))")['c'] or {}
     def orders(g): return int(g.lua("local n=0 for _,e in pairs(s.find_entities_filtered{to_be_deconstructed=true}) do n=n+1 end for _,e in pairs(s.find_entities_filtered{type='item-request-proxy'}) do n=n+1 end rcon.print(n)"))
     def stock(g):
-        return dict(g.js("local o={} for _,n in pairs(f.logistic_networks['nauvis'] or {}) do if n.cells[1].owner.type=='roboport' then for _,q in pairs(n.get_contents()) do o[q.name]=(o[q.name] or 0)+q.count end end end rcon.print(helpers.table_to_json({c=o}))")['c'] or {})
+        return dict(g.js("local h=s.find_entity('roboport',{8,8}) or s.find_entities_filtered{name='roboport',force=f}[1] local home=h and h.logistic_network local o={} for _,n in pairs(f.logistic_networks['nauvis'] or {}) do if n.cells[1].owner.type=='roboport' and n==home then for _,q in pairs(n.get_contents()) do o[q.name]=(o[q.name] or 0)+q.count end end end rcon.print(helpers.table_to_json({c=o}))")['c'] or {})
     def owed(g):
         '''what item requests still wait for'''
         return dict(g.js("local o={} for _,p in pairs(s.find_entities_filtered{type='item-request-proxy'}) do for _,q in pairs(p.item_requests) do o[q.name]=(o[q.name] or 0)+q.count end end rcon.print(helpers.table_to_json({c=o}))")['c'] or {})

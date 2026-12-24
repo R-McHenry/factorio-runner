@@ -553,10 +553,13 @@ S27=[lambda:(shop2(),w.poles(SP))]
 PRE.insert(PRE.index(S26),S27)
 
 # the northern copper: ports up a corridor, the field, its ore home down the same corridor to the old copper smelters
-PN=[(12,-79),(14,-127),(16,-175),(36,-212)]
+# the north is a network of its own, 52 from the base's last port: robots sent from the base would fly straight over the nests at (55,-155).
+# goods cross on one long hand, from an iron chest the base's robots fill to a provider chest the north's robots see
+PN=[(12,-79),(14,-131),(16,-175)]; GATE=(20,-103)
 def north(k):
     def f():
         w.begin(f'north{k}'); w.reserved=set() if k==1 else w.reserved; w.put('roboport',PN[k-1][0]-2,PN[k-1][1]-2)
+        if k==2: x,y=GATE; w.put('iron-chest',x,y); w.ins(x,y-2,N,'long-handed-inserter'); w.put('passive-provider-chest',x,y-4)
     return f
 def cu_mine():
     w.begin('cu_mine')
@@ -571,5 +574,5 @@ def cu_home():
     for q in [e['t'] for e in list(w.ents) if e['n']=='electric-mining-drill' and e['t'][0] in (-40,-41,-39,-42,-43,-44) and 22<=e['t'][1]<=30]: w.take(*q)
     w.route((x,y+1),S,(-38,24),S)
 RING7=[(6,-222),(44,-224),(48,-200),(8,-196),(30,-180),(30,-150),(28,-118),(-4,-150),(26,-92)]
-S28=[lambda:(north(1)(),w.poles(SP)),lambda:(north(2)(),w.poles(SP)),lambda:(north(3)(),w.poles(SP)),lambda:(north(4)(),w.poles(SP)),lambda:(cu_mine(),w.poles(SP)),cu_home,lambda:stands('guns7',RING7)]
+S28=[lambda:(north(1)(),w.poles(SP)),lambda:(north(2)(),w.poles(SP)),lambda:(north(3)(),w.poles(SP)),lambda:(cu_mine(),w.poles(SP)),cu_home,lambda:stands('guns7',RING7)]
 PRE.append(S28)
