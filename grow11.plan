@@ -11,8 +11,11 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   paste out/guard4.fkp @0,0 ghosts
 ]
 [ # the first bench: furnaces for what the biters broke, then chests, then ports for the highways to the two metal mines
+  recipe @17,46 assembling-machine-2 steel-chest
+  carry steel-plate 520 in @14,45 --name iron-chest
+  at +2m
   recipe @17,46 assembling-machine-2 stone-furnace
-  carry stone 400 in @14,45 --name iron-chest
+  carry stone 400 in @14,46 --name iron-chest
   at +4m
   recipe @17,46 assembling-machine-2 small-electric-pole
   carry wood 20 in @14,45 --name iron-chest
@@ -32,6 +35,12 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   carry steel-plate 400 in @14,45 --name iron-chest
   carry iron-gear-wheel 400 in @14,46 --name iron-chest
 ]
+[ # two more refineries: the fuel works take the gas the plastic wants
+  decon -6,81,-6,81
+  decon 5,81,5,81
+  at +1m
+  paste out/refine2.fkp @0,0 ghosts
+]
 [ # a launch every four minutes
   at +2m
   paste out/fuel8.fkp @0,0 ghosts
@@ -43,7 +52,10 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   paste out/way_copper.fkp @0,0 ghosts
 ]
 [ # the second bench: the freighter's pack and parts
-  when have copper-cable >= 100
+  recipe @17,53 assembling-machine-2 copper-cable
+  carry copper-plate 200 in @14,52 --name iron-chest
+  when have copper-cable >= 300
+  recipe @17,53 assembling-machine-2 substation
   carry copper-cable 40 in @14,52 --name iron-chest
   when made substation >= 1
   when have space-platform-foundation >= 63
@@ -91,6 +103,10 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   carry logistic-robot 36 in @2,96 --name roboport
   when made utility-science-pack >= 3 and made production-science-pack >= 3 and made military-science-pack >= 100
   save yard2
+]
+[ # the second yard's robots: a few lots more than its own stock, from the first bench's red circuits
+  when have logistic-robot >= 1
+  warn "robots come"
 ]
 [ # weapons as soon as their packs are there: a study without packs at the head of the queue stops every lab
   when have military-science-pack >= 150

@@ -1,9 +1,9 @@
-# BENCH, free: the freighter to Fulgora and back with damage and firing speed 3, 40 spare turrets
+# BENCH, free: the freighter to Fulgora and back with damage and firing speed 4, 40 spare turrets
 from mid3
 on sky repeat 2m when ghosts >= 0 do game --file lua/shipsee.lua name=swallow
 [ game --file lua/bench_ride.lua
-  game --file lua/bench_know.lua physical-projectile-damage 3
-  game --file lua/bench_know.lua weapon-shooting-speed 3
+  game --file lua/bench_know.lua physical-projectile-damage 4
+  game --file lua/bench_know.lua weapon-shooting-speed 4
   at +5s
   game --file ../spine/out/swallow_floor.lua surface=platform-2
   at +5s

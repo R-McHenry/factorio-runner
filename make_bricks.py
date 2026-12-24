@@ -7,4 +7,4 @@ for y in (-66, -64, -62, -59, -57, -55, -52, -50):
     L.put("stone-furnace", 1, y); L.ins(3, y, "W", **limit("stone-brick", 800)); L.put("passive-provider-chest", 4, y)
 off = cells_of("line_north", "guard_home", "guard4", "line_iron", "smelt_i0", "taps", "taps_coal", "smelt_i1"); print("clash", off & set(L.at))
 L.save(pole="medium-electric-pole", stand=[p for p in poles_of("smelt_i0", "taps", "line_north") if -1 < p[1] < 8 and -70 < p[2] < -40], off=off); show(L)
-M = Lay("mark"); M.put("burner-mining-drill", 24, -16); M.save()
+M = Lay("mark"); M.put("burner-mining-drill", 14, 4); M.save()
