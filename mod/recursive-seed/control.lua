@@ -1,7 +1,7 @@
 -- The rules of the two entities.
 --
 -- blueprint-deployer (a chest of one slot; a blueprint, a book or a deconstruction planner in it)
---   construction-robot > 0   when this comes true: lay what it holds, as ghosts, once. 1 = forced build
+--   construction-robot > 0   on the green wire (on a red one it may be the stock speaking of real robots): when this comes true: lay what it holds, as ghosts, once. 1 = forced build
 --                            (trees and rocks are ordered out), 2 = plain, 3 = superforce
 --   signal-D > 0             patience: "true" means construction-robot >= D. A decider that adds one to itself while its
 --                            conditions hold makes the count, so a cell waits D ticks of lasting surplus
@@ -174,7 +174,7 @@ script.on_nth_tick(15, function(ev)
       storage.dep[u] = nil
     else
       if e.get_signal(V.C, R, G) > 0 and e.get_inventory(defines.inventory.chest).is_empty() then copy(d) end
-      local n = e.get_signal(BUILD, R, G)
+      local n = e.get_signal(BUILD, G)
       if n > 0 and n >= e.get_signal(V.D, R, G) then
         local page = e.get_signal(V.P, R, G)   -- another page is another order: a page may rewrite the brain that laid it
         if d.on ~= page and not shy(d) and deploy(d, n) then d.on = page end

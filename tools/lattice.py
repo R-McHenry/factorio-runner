@@ -29,7 +29,7 @@ def cell(page=1, reserve=0, bill=None):
         d, s, f, e = c.add(k + "dep", "blueprint-deployer", 1, y), c.add(k + "say", "constant-combinator", 2, y), None, None
         c.ents[s]["kw"] = constant(dict(X=sx - 1, Y=sy - y, P=page, C=1, D=WAIT))
         f = c.add(k + "if", "decider-combinator", 3, y, E, **decider(
-            [(n, ">=", v + reserve) for n, v in bill.items()] + [("N", "=", 0), ("B", "=", 0), ("E", "=", 0)], count=True))
+            [(n, ">=", v + reserve, "red") for n, v in bill.items()] + [("N", "=", 0), ("B", "=", 0), ("E", "=", 0)], count=True))
         o = c.ents[f]["kw"]["control_behavior"]["decider_conditions"]["outputs"][0]
         o["networks"] = {"red": False, "green": True}
         e = c.add(k + "eye", "area-scanner", 5, y, **scanner(sx - 5 - 4, sy - y - 6, 12, 12))

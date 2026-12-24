@@ -133,7 +133,7 @@ def steps():
         return c
     T = {i: (b[2], b[1]) for i, b in enumerate(BENCHES)}
     better = Cell()     # the benches that keep their trade from now on, with better machines
-    for i, r in ((1, ENGINE[0]), (2, "advanced-circuit"), (5, BLUE[0]), (7, BLUE[0])):
+    for i, r in ((0, ENGINE[0]), (1, ENGINE[0]), (2, "advanced-circuit"), (5, BLUE[0]), (7, BLUE[0])):
         x, y = bench_at(i)
         better.add(f"am{i}", "assembling-machine-2", x + 2, y, recipe=r)
     for n in ("wafer", "cablemaker"):       # and the makers of circuits
@@ -156,14 +156,14 @@ def steps():
         ("wells, bricks", all_of(P["wells"], P["bricks"]), {2: ("chemical-plant", HEAVY, 2)}, (9, 43, 1, 3)),   # the red packs' requester goes to the oil
         ("bench 2: refinery", Cell(), {2: ("oil-refinery", dict(HEAVY, **{"stone-brick": 10}), 1)}, None, {"chemical-plant": 2}),
         ("oil", all_of(P["oil"]), {}),
-        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", REDS, 100), 1: ENGINE, 7: ("assembling-machine-2", AM2, 42)}, None, {"plastic-bar": 10}),
+        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", REDS, 100), 1: ENGINE, 7: ("assembling-machine-2", AM2, 43)}, None, {"plastic-bar": 10}),
         # the second generation of the packs organ: laid over its first cell, and from there cell by cell
-        ("packs II", Cell().merge(flower2(territory.PACKS2, linked=False)[0], 22, 36, "ii_"), {}, None, {"assembling-machine-2": 38}),
+        ("packs II", Cell().merge(flower2(territory.PACKS2, linked=False)[0], 22, 36, "ii_"), {}, None, {"assembling-machine-2": 39}),
         ("blue packs", all_of(P["blue"]), {5: BLUE, 7: BLUE, 4: ("advanced-circuit", REDS, 100), 0: ENGINE}, None,
          {"advanced-circuit": 6, "engine-unit": 4, "sulfur": 2}),
         # both stocks full: one maker of each is enough, and the other bench is free. The recipe works once
         # construction-robotics is known
-        ("benches II", better, {}, HANDS, {"advanced-circuit": 95, "engine-unit": 48, "assembling-machine-2": 9}),
+        ("benches II", better, {}, HANDS, {"advanced-circuit": 95, "engine-unit": 48, "assembling-machine-2": 10}),
         ("roboports", Cell(), {4: ROBOPORT, 0: POLES}),
         ("territory", all_of(P["territory"]), {}, None, {"decider-combinator": 9, "constant-combinator": 9, "area-scanner": 10}),
         # fifty robots of the kit carry everything: the base must make its own. A roboport of its own in stock is the sign
@@ -180,7 +180,7 @@ def steps():
         ("poles", Cell(), {0: POLES}, None, {"electric-engine-unit": 1, "battery": 2}),
         # a roboport and its ten robots take 65 red circuits: growth goes before science now
         ("rest 4", Cell(), {}, (-15, 25, 1, 3, 1)),
-        ("bench 7: red circuits", Cell(), {7: ("advanced-circuit", REDS, 100)}),
+        ("bench 7: red circuits", Cell(), {7: ("advanced-circuit", REDS, 400), 2: ("advanced-circuit", REDS, 400)}),
         ("iron C", all_of(P["ciron"]), {}),          # the first row is dug out by minute 400
     ]
     return P, body, out
@@ -212,7 +212,7 @@ def bills():
     return out
 
 
-def benches(c, trade, bill, changed=(), rest=()):
+def benches(c, trade, bill, changed=(), rest=(), better=()):
     """redraw the mall for a bill: the wants of the wired benches, the stock limits of the others"""
     for i, items in MAKES.items():
         x, y = bench_at(i)
@@ -228,7 +228,8 @@ def benches(c, trade, bill, changed=(), rest=()):
         if i in rest and i not in changed:   # about to change its trade: it stops, so that no hand is caught holding the old thing
             c.add(f"out{i}", "inserter", x + 1, y + 2, E, **stock_below(rec, -1000))
         elif i in changed:
-            b = bench({}, need, rec, hand=True, bar=8, limit=(rec, n), am="assembling-machine-2" if (i, rec) == (7, "advanced-circuit") else "assembling-machine-1")   # room beside the leftovers of the old trade
+            am = "assembling-machine-2" if i in better else "assembling-machine-1"
+            b = bench({}, need, rec, hand=True, bar=8, limit=(rec, n), am=am)   # room beside the leftovers of the old trade
             del b.ents["pole"]
             c.merge(b, x, y, f"bench{i}_")
         else:
@@ -237,6 +238,7 @@ def benches(c, trade, bill, changed=(), rest=()):
 
 # After the tape the meristem goes round: trades for one bench, which makes poles otherwise, turn by turn, a rest after
 # each so that no hand is caught. (name, {bench: trade}, what must lie in stock before the next page)
+BETTER = (0, 1, 2, 5, 7)      # benches with assemblers 2 from page 28 on
 LAP = [("rest", {}, {}),
        ("steel chests", {0: STEEL}, {"steel-chest": 16}),
        ("rest", {}, {}),
@@ -246,17 +248,19 @@ LAP = [("rest", {}, {}),
        ("rest", {}, {}),
        ("poles", {0: POLES}, {"medium-electric-pole": 50}),
        ("rest", {}, {}),
-       ("roboports", {0: (*ROBOPORT[:2], 4)}, {"roboport": 3}),
+       ("roboports", {0: (*ROBOPORT[:2], 8)}, {"roboport": 6}),
        ("rest", {}, {}),
-       ("robot frames", {0: ("flying-robot-frame", {"steel-plate": 10, "battery": 20, "electronic-circuit": 30, "electric-engine-unit": 10}, 48)}, {"flying-robot-frame": 40}),
+       ("robot frames", {0: ("flying-robot-frame", {"steel-plate": 10, "battery": 20, "electronic-circuit": 30, "electric-engine-unit": 10}, 60)}, {"flying-robot-frame": 50}),
+       ("rest", {}, {}),
+       ("builders", {0: ("construction-robot", {"flying-robot-frame": 10, "electronic-circuit": 20}, 16)}, {"construction-robot": 14}),
        ("rest", {}, {}),
        ("robots", {0: ("logistic-robot", {"flying-robot-frame": 10, "advanced-circuit": 20}, 60)}, {"logistic-robot": 36}),
        ("rest", {}, {}),
        ("poles", {0: POLES}, {"medium-electric-pole": 50}),
        ("wait", {}, {})]
 # what the territory takes may keep a stock from ever reaching its number: these pages also end when the raw thing is spent
-SPENT = {"provider chests": {"steel-chest": 1}, "robots": {"flying-robot-frame": 1}}
-LOW = {"passive-provider-chest": 6, "gun-turret": 5, "logistic-robot": 10, "roboport": 1}
+SPENT = {"provider chests": {"steel-chest": 1}, "builders": {"flying-robot-frame": 34}, "robots": {"flying-robot-frame": 1}}
+LOW = {"passive-provider-chest": 6, "gun-turret": 5, "logistic-robot": 5, "construction-robot": 2, "roboport": 1}
 
 
 def program():
@@ -273,7 +277,7 @@ def program():
         p.merge(c, pre="o_")
         trade.update(trades)
         coming = B[k + 1:k + 3] if k < len(B) else (B + turns)[k + 1:k + 3]
-        benches(p, trade, nxt, trades, [i for b in coming for i in b[2]])
+        benches(p, trade, nxt, trades, [i for b in coming for i in b[2]], BETTER if FIRST + k > 28 else ())
         if k + 1 < len(B):
             q = stem(FIRST + k + 1, nxt, cut, over=B[k + 1][0].endswith("II"), wait=1800 if cut else WAIT)      # the robots need a while with what is ordered out
         elif k + 1 == len(B):   # the lap begins
