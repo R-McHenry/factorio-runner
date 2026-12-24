@@ -83,8 +83,9 @@ class Layer:
             ax, ay = A[k]; s.add(asm, x + ax, y + ay, recipe=r)
             i = I[k]; s.add(hand, x + i[0], y + i[1], i[2])
             i = O[k]; s.add(hand, x + i[0], y + i[1], i[2], **below(r, lim))
-        if E in m or S in m: s.add(chest, x + 3, y + 3)
-        if N in m or W in m: s.add(chest, x - 3, y - 3)
+        se, nw = chest if isinstance(chest, tuple) else (chest, chest)
+        if E in m or S in m: s.add(se, x + 3, y + 3)
+        if N in m or W in m: s.add(nw, x - 3, y - 3)
         if poles: s.pole(x - 2, y - 2); s.pole(x + 2, y + 2)
     def furnaces(s, x, y, m, ask, out, fuel="coal", ent="stone-furnace"):
         """the same with four 2x2 furnaces. m: {side: (ore, product, limit)}; out: the two chests' items (NW, SE)"""

@@ -1,7 +1,7 @@
 # iron without end: more foundries of our own, the science block on belts, twelve labs
 from p4
 [ (
-[ when research logistic-robotics
+[
   decon -22,9,-22,9
   decon -23,8,-23,8
   decon -3,18,-3,18

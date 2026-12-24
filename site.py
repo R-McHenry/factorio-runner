@@ -228,7 +228,7 @@ def mall3():
     f.quad(-22, 8, {"N": ("assembling-machine-1", 6), "E": ("inserter", 100), "S": ("fast-inserter", 100), "W": ("long-handed-inserter", 40)},
            {"iron-plate": 100, "iron-gear-wheel": 50, "electronic-circuit": 60, "inserter": 20}, asm=A)
     f.quad(-2, 18, {"N": ("pipe", 200), "E": ("repair-pack", 150), "S": ("assembling-machine-2", 12), "W": ("roboport", 3)},
-           {"iron-plate": 100, "steel-plate": 90, "iron-gear-wheel": 90, "electronic-circuit": 50, "advanced-circuit": 90, "pipe": 30, "assembling-machine-1": 6}, asm=A, chest="storage-chest")
+           {"iron-plate": 100, "steel-plate": 90, "iron-gear-wheel": 90, "electronic-circuit": 50, "advanced-circuit": 90, "pipe": 30, "assembling-machine-1": 6}, asm="assembling-machine-1", chest=("passive-provider-chest", "storage-chest"))
     f.quad(-14, -2, {"N": ("pipe-to-ground", 100), "E": ("medium-electric-pole", 80), "S": ("underground-belt", 60), "W": ("iron-stick", 200)},
            {"iron-plate": 100, "copper-cable": 40, "steel-plate": 40, "pipe": 60, "iron-stick": 40, "transport-belt": 20}, asm=A, chest="storage-chest")
     f.write()
