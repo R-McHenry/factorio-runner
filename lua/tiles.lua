@@ -1,0 +1,4 @@
+-- tiles.lua X0,Y0,X1,Y1: each belt piece in the box: name, direction, what lies on each lane, splitter settings
+local a={} for n in ARGS.words[1]:gmatch("-?%d+") do a[#a+1]=tonumber(n) end local N={[0]="N",[4]="E",[8]="S",[12]="W"}
+for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{area={{a[1],a[2]},{a[3]+1,a[4]+1}},type={"transport-belt","underground-belt","splitter"}}) do local t=string.format("%g,%g %s %s",e.position.x-.5,e.position.y-.5,e.name,N[e.direction]) if e.type=="underground-belt" then t=t.." "..e.belt_to_ground_type end if e.type=="splitter" then t=t.." out="..e.splitter_output_priority.." in="..e.splitter_input_priority.." f="..(e.splitter_filter and tostring(e.splitter_filter.name) or "-") end
+ for i=1,e.get_max_transport_line_index() do t=t.." |" for _,c in pairs(e.get_transport_line(i).get_contents()) do t=t.." "..c.name:gsub("%-plate","").."="..c.count end end rcon.print(t) end

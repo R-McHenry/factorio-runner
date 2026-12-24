@@ -1,0 +1,24 @@
+fkp 3 ironsort
+inst b literal origin 0,0 rot 0
+e b/1 splitter 25,49 E filter='{"name":"iron-plate","quality":"normal","comparator":"="}' output_priority=left
+e b/2 transport-belt 26,48 E
+e b/3 transport-belt 27,48
+e b/4 transport-belt 27,47
+e b/5 transport-belt 27,46
+e b/6 transport-belt 27,45
+e b/7 transport-belt 27,44
+e b/8 transport-belt 27,43
+e b/9 transport-belt 27,42
+e b/10 transport-belt 27,41
+e b/11 underground-belt 27,40 ug=in
+e b/12 underground-belt 27,38 ug=out
+e b/13 transport-belt 27,37
+e b/14 transport-belt 27,36
+e b/15 transport-belt 27,35
+e b/16 transport-belt 27,34
+e b/17 transport-belt 27,33
+e b/18 transport-belt 27,32
+e b/19 transport-belt 27,31
+e b/20 transport-belt 27,30
+e b/21 transport-belt 27,29 E
+e b/22 transport-belt 28,29 E
