@@ -39,12 +39,12 @@ def towers():
     l.save()
 def works():
     """gleba_works: what makes nutrients out of fruit; gleba_eggs: the breeder and the pack maker, laid only when bioflux flows (they would eat the first nutrients)"""
-    l=G("gleba_works"); lw=l; le=G("gleba_eggs")
+    l=G("gleba_works"); lw=l; le=G("gleba_eggs"); lp=G("gleba_packs")
     rows=[("pentapod-egg",{"nutrients":40,"pentapod-egg":2},("pentapod-egg",30)),("agricultural-science-pack",{"bioflux":4,"pentapod-egg":3,"nutrients":10},("agricultural-science-pack",2000)),
           ("nutrients-from-bioflux",{"bioflux":15,"nutrients":10},("nutrients",150)),("bioflux",{"yumako-mash":45,"jelly":36,"nutrients":10},("bioflux",150)),
           ("yumako-processing",{"yumako":60,"nutrients":10},("yumako-mash",400)),("jellynut-processing",{"jellynut":60,"nutrients":10},("jelly",400))]
     for i,(r,it,lim) in enumerate(rows):
-        l=le if i<2 else lw; x=258+4*i; l.add(BC,x,R0,"N",recipe=r); req(l,x-1,R0+3,it); hand(l,x-1,R0+2,"S"); hand(l,x+1,R0+2,"N",limit=lim); l.add(P,x+1,R0+3); l.pole(x+2,R0+2)
+        l=le if i<1 else lp if i<2 else lw; x=258+4*i; l.add(BC,x,R0,"N",recipe=r); req(l,x-1,R0+3,it); hand(l,x-1,R0+2,"S"); hand(l,x+1,R0+2,"N",limit=lim); l.add(P,x+1,R0+3); l.pole(x+2,R0+2)
     l=le
     # the breeder's eggs go first back to its own chest; what is over is trashed from there to the net (else the pack maker eats the last egg)
     l.hand(258,R0+3,"E",kind=F,only=["pentapod-egg"])
@@ -52,7 +52,7 @@ def works():
     # the start and every restart: nutrients out of spoilage; and the maker of the chambers themselves
     for i,(r,it,lim) in enumerate((("nutrients-from-spoilage",{"spoilage":100},("nutrients",60)),("biochamber",{"iron-plate":20,"electronic-circuit":5,"nutrients":5,"pentapod-egg":1,"landfill":1},("biochamber",6)))):
         x=277; y=-243+5*i; l.add(A2,x,y,recipe=r); req(l,x+3,y-1,it); hand(l,x+2,y-1,"E"); hand(l,x+2,y+1,"W",limit=lim); l.add(P,x+3,y+1); l.pole(x+3,y)
-    l.save(); le.save()
+    l.save(); le.save(); lp.save()
 def guard():
     l=L("gleba_guard")
     for x,y in ((-66,-322),(-52,-326),(-36,-326),(-20,-312),(-16,-296),(-30,-284),(-66,-300),(-66,-284),(-50,-280),(-70,-312),(-70,-306),(-70,-294),(-60,-326),(-44,-326)): l.add("gun-turret",x,y,"N")

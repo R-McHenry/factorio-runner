@@ -1,0 +1,9 @@
+fkp 3 gleba_packs
+e gleba_packs/1 biochamber -52,-318 N recipe=agricultural-science-pack
+e gleba_packs/2 requester-chest -53,-315 request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"bioflux","quality":"normal"},{"comparator":"=","count":3,"index":2,"name":"pentapod-egg","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e gleba_packs/3 fast-inserter -53,-316 S
+e gleba_packs/4 fast-inserter -51,-316 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"agricultural-science-pack","type":"item"}}'
+e gleba_packs/5 passive-provider-chest -51,-315
+e gleba_packs/6 medium-electric-pole -50,-316
+e gleba_packs/7 medium-electric-pole -46,-316
+w 0 copper gleba_packs/6 gleba_packs/7

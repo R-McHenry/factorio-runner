@@ -5,25 +5,17 @@ e gleba_eggs/3 fast-inserter -57,-316 S
 e gleba_eggs/4 fast-inserter -55,-316 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"pentapod-egg","type":"item"}}'
 e gleba_eggs/5 passive-provider-chest -55,-315
 e gleba_eggs/6 medium-electric-pole -54,-316
-e gleba_eggs/7 biochamber -52,-318 N recipe=agricultural-science-pack
-e gleba_eggs/8 requester-chest -53,-315 request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"bioflux","quality":"normal"},{"comparator":"=","count":3,"index":2,"name":"pentapod-egg","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e gleba_eggs/9 fast-inserter -53,-316 S
-e gleba_eggs/10 fast-inserter -51,-316 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"agricultural-science-pack","type":"item"}}'
-e gleba_eggs/11 passive-provider-chest -51,-315
-e gleba_eggs/12 medium-electric-pole -50,-316
-e gleba_eggs/13 fast-inserter -56,-315 E filters='[{"index":1,"name":"pentapod-egg"}]' use_filters=true
-e gleba_eggs/14 offshore-pump -60,-313 W
-e gleba_eggs/15 pipe -59,-313
-e gleba_eggs/16 pipe -59,-314
-e gleba_eggs/17 pipe -59,-315
-e gleba_eggs/18 pipe -59,-316
-e gleba_eggs/19 pipe -59,-317
-e gleba_eggs/20 pipe -59,-318
-e gleba_eggs/21 pipe -59,-319
-e gleba_eggs/22 pipe -59,-320
-e gleba_eggs/23 pipe -58,-320
-e gleba_eggs/24 pipe -57,-320
-e gleba_eggs/25 medium-electric-pole -55,-315
-e gleba_eggs/26 medium-electric-pole -46,-316
-w 0 copper gleba_eggs/6 gleba_eggs/25
-w 0 copper gleba_eggs/12 gleba_eggs/26
+e gleba_eggs/7 fast-inserter -56,-315 E filters='[{"index":1,"name":"pentapod-egg"}]' use_filters=true
+e gleba_eggs/8 offshore-pump -60,-313 W
+e gleba_eggs/9 pipe -59,-313
+e gleba_eggs/10 pipe -59,-314
+e gleba_eggs/11 pipe -59,-315
+e gleba_eggs/12 pipe -59,-316
+e gleba_eggs/13 pipe -59,-317
+e gleba_eggs/14 pipe -59,-318
+e gleba_eggs/15 pipe -59,-319
+e gleba_eggs/16 pipe -59,-320
+e gleba_eggs/17 pipe -58,-320
+e gleba_eggs/18 pipe -57,-320
+e gleba_eggs/19 medium-electric-pole -55,-315
+w 0 copper gleba_eggs/6 gleba_eggs/19

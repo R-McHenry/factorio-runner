@@ -54,7 +54,10 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   a: paste out/silo.fkp @0,0 ghosts force
   {{mk('space-platform-foundation',170,hand='fast-inserter')}}
   {{mk('space-platform-starter-pack',1,hand='fast-inserter')}}
+  carry stone-brick 200 in @44,-27
+  carry iron-ore 40 in @45,-27
   {{mk('cargo-landing-pad',1)}}
+  {{mk('steel-chest',3,hand='fast-inserter')}}
   when built a
   p: paste out/pad.fkp @0,0 ghosts force
   save s08a

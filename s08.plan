@@ -79,6 +79,8 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste fast-inserter @18,29 N ghosts
   paste out/mk_space-platform-starter-pack_1.fkp @0,0 ghosts
   when have space-platform-starter-pack >= 1
+  carry stone-brick 200 in @44,-27
+  carry iron-ore 40 in @45,-27
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=100 processing-unit=40 concrete=200
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 cargo-landing-pad
@@ -88,6 +90,15 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste fast-inserter @18,29 N ghosts
   paste out/mk_cargo-landing-pad_1.fkp @0,0 ghosts
   when have cargo-landing-pad >= 1
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=32
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 steel-chest
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_steel-chest_3.fkp @0,0 ghosts
+  when have steel-chest >= 3
   when built a
   p: paste out/pad.fkp @0,0 ghosts force
   save s08a
