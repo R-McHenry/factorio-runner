@@ -154,6 +154,24 @@ class World:
             c = min(cand)[1]
             if math.dist(c, (b.x, b.y)) >= math.dist((a.x, a.y), (b.x, b.y)): print("  POLES NOT JOINED near", a.x, a.y, b.x, b.y); break
             s.add(kind, *c)
+    def wiring(s, before):
+        """Copper wires that only ever grow: each stage's new poles join what stands by the shortest wires, no older wire is cut (a paste sets just the wires it lists, and a wire that waits for a pole not yet built carries nothing)."""
+        have = []; top = {}; out = []
+        def root(i):
+            while top[i] != i: i = top[i]
+            return i
+        for st in before:
+            new = [e for e in s.ents if e.stage == st and e.name in SUPPLY]
+            for e in new: top[e.id] = e.id
+            have += new; ed = []
+            for a in new:
+                for b in have:
+                    if b is not a:
+                        d = math.dist((a.x, a.y), (b.x, b.y))
+                        if d <= min(REACH[a.name], REACH[b.name]): ed.append((d, a.id, b.id))
+            for d, a, b in sorted(ed):
+                if root(a) != root(b): top[root(a)] = root(b); out.append((a, b))
+        return out
     # ---- writing
     def anchor(s, e):
         w, h = size(e.name); cs = [(i - w // 2, j - h // 2) for i in range(w) for j in range(h)]
@@ -175,6 +193,9 @@ class World:
         from fk.layout import text
         from fk.api import write_layout
         lay = text.loads(f"fkp 3 {name}\ninst s module origin 0,0 rot 0 box -300,-300,300,300\n" + ("net sig\n" if s.wires else "") + "\n".join(lines) + "\n"); write_layout(lay, os.path.join(OUT, name + ".fkp"), catalog=CAT)
+        if not split:
+            f = os.path.join(OUT, name + ".fkp"); q = [l for l in open(f).read().split("\n") if not l.startswith("w 0 copper")]
+            q[2:2] = [f"w 0 copper {ids[a]} {ids[b]}" for a, b in s.wiring(before) if a in ids and b in ids]; open(f, "w").write("\n".join(q))
         return len(lines)
     def count(s, stages=None):
         from collections import Counter
