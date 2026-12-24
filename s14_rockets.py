@@ -25,5 +25,12 @@ def explosives():
     poles(p, [(130, 0), (130, 4)]); return p
 def lab_port():
     p = Plan("lab port"); p.add("roboport", 152, -12); poles(p, [(157, -10), (157, -2)]); return p
+def tend(m, step=2, each=6):
+    """time moves on while the labs get their military packs and the guns their rounds"""
+    for i in range(int(m/step)):
+        if (stock().get("military-science-pack") or 0) > 0: feed_labs("military-science-pack", each)
+        mins(step)
+def show(*names):
+    s = stock(); print(f"  [{tick()/3600:.0f}m]", {k.replace("_", "-"): s.get(k.replace("_", "-"), 0) for k in names}, queue()[:3], queue()[-1])
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)
