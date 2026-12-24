@@ -2,7 +2,7 @@
 
 Station names: 'L item' loads, 'U a+b' takes a in the front wagon and b in the rear one ('U a': both), 'Fuel' fills the locomotive."""
 import sys; sys.path[:0] = ['challenge/lib', 'challenge', '.']
-from cluster import *; from blocks import *
+from cluster import *; from blocks import *; from oilblock import oil
 import json
 FIELD = {}
 def field(ore):
@@ -16,6 +16,7 @@ def copper0(i, j):
     b = mine(i, j, 'copper-ore', field('copper-ore'), ns=(36, 44), y0=11, y1=34); store(b, 'W', ['iron-plate', 'copper-plate'], 25)
     store(b, 'S', ['steel-plate']); store(b, 'E', ['electronic-circuit']); return b
 PLAN = {      # (column, row): how the block is made
+    (1, 0): ('oil', oil),
     (0, 0): ('steam', lambda i, j: steam(i, j)),
     (2, 0): ('iron mine', lambda i, j: mine(i, j, 'iron-ore', field('iron-ore'), ns=(31, 59), ss=(50, 68))),
     (0, 1): ('copper mine', copper0),
