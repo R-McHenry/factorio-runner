@@ -1,0 +1,12 @@
+"""draw15.py: the way to space packs. A rocket only leaves with a satellite in it AND a landing pad on the ground (tried on a bench, 2.1.28):
+the pad then holds 1000 space science packs."""
+from draw14 import *
+ob = W.layer("orbit")
+bench(ob, 294, 38, "cargo-landing-pad", 1, dict(concrete=200, steel_plate=50, processing_unit=20), bar=1)
+x = next(SX + d for d in (-1, 1, 2, -2, 4, -4) if (SX + d, SY - 5) not in W.occ and (SX + d, SY - 6) not in W.occ)
+ob.put("fast-inserter", x, SY - 5, "N"); ob.put("requester-chest", x, SY - 6, **want(satellite=1))
+ob.cover(MP); ob.write()
+pd = W.layer("landing")
+pd.put("cargo-landing-pad", 145, 88)
+pd.put("fast-inserter", 143, 92, "N"); pd.put("passive-provider-chest", 143, 93); pd.cover(MP); pd.write()
+open(H + "/plans/space.inc", "w").write("".join(f"on sp{k}{y} repeat 6m when have space-science-pack >= 168 do carry space-science-pack 6 in @{LX + 3 * k},{y} --name lab\n" for k in range(NL) for y in (70, 76)))

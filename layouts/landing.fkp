@@ -1,0 +1,6 @@
+fkp 3 landing
+inst b literal origin 0,0 rot 0
+e b/1 cargo-landing-pad 145,88
+e b/2 fast-inserter 143,92
+e b/3 passive-provider-chest 143,93
+e b/4 medium-electric-pole 145,92
