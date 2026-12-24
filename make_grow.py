@@ -7,7 +7,8 @@ for s, r, n in (("E", "advanced-circuit", 1000), ("W", "advanced-circuit", 1000)
 RQ = lambda x, y, **k: n_.put("n", "requester-chest", x, y, attrs=asks_attr({a.replace("_", "-"): c for a, c in k.items()}))
 RQ(107, 65, logistic_robot=10); n_.put("n", "inserter", 106, 65, "E")      # new robots go straight into the port
 RQ(108, 57, iron_plate=50, copper_plate=50); n_.put("n", "inserter", 108, 58, "N"); n_.put("n", "inserter", 110, 60, "W", limit_attr("battery", 200)); n_.put("n", "passive-provider-chest", 111, 60)
-S6 = {"electric-engine-unit": 250, "assembling-machine-2": 8, "space-science-pack": 2000, "rocket-fuel": 50, "low-density-structure": 50, "requester-chest": 1, "passive-provider-chest": 6}; K6 = {"space-platform-foundation": 12}
+c_ = Draw("c_"); c_.put("c", "inserter", 128, 22, "E"); c_.put("c", "passive-provider-chest", 127, 22); save(c_.layout(), "cable_out")
+S6 = {"electric-engine-unit": 250, "assembling-machine-2": 8, "space-science-pack": 1000, "requester-chest": 1, "passive-provider-chest": 6}; K6 = {"space-platform-foundation": 12}
 if __name__ == "__main__":
     V.on_vulcanus(); isle.ROCKS = frozenset(); isle.HARD = frozenset(); hand = n_.layout()
     if f := list(invariant_clash(hand)): print("CLASH inside", f[:5])
@@ -23,8 +24,8 @@ if __name__ == "__main__":
      "on topups repeat 1m when done sixth do game --file lua/topup.lua x=-70 y=-34 platform=raft " + kv({**S6, **K6}), vpad("grow_pad", {**S6, "carbon": 260}).strip(),
      "on unloads repeat 1m when done sixth do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=" + ",".join([*S6, "carbon"])]
     big = {"steel-plate": 1000, "concrete": 1000, "pipe": 100, "processing-unit": 200, "electric-engine-unit": 200}
-    plan = ["# Stage 14 (written by make_grow.py): more hands for the town, white packs for its labs, a silo of its own.", "from metal_runs", *trip6,
-     "recipe @163,62 foundry casting-steel on vulcanus", "paste out/grow_poles.fkp @0,0 ghosts force on vulcanus", "grown: paste out/grow.fkp @0,0 ghosts force on vulcanus", "[ when built grown", "  save grown", "]",
+    plan = ["# Stage 14 (written by make_grow.py): more hands for the town, white packs for its labs, a silo of its own.", "from metal_runs", "[ at +5s      # the island's circuit line has no iron left, but 1,200 circuits lie in its chests"] + job(7, "W", "advanced-circuit", 100, {"electronic-circuit": 60, "plastic-bar": 60, "copper-cable": 100}, A7)[:-1] + ["]", *trip6,
+     "recipe @163,62 foundry casting-steel on vulcanus", "paste out/cable_out.fkp @0,0 ghosts on vulcanus", "recipe @131,23 foundry casting-copper-cable on vulcanus      # the cable foundry makes science now, and circuits stopped for want of cable", "paste out/grow_poles.fkp @0,0 ghosts force on vulcanus", "grown: paste out/grow.fkp @0,0 ghosts force on vulcanus", "[ when built grown", "  save grown", "]",
      "research electric-energy-accumulators coal-liquefaction planet-discovery-fulgora asteroid-reprocessing planet-discovery-gleba",
      "[ at +10m"] + vjob("W", "rocket-silo", 1, big, base=V5) + POLE + ["  silo: paste out/town_silo.fkp @0,0 ghosts on vulcanus", "  when built silo", "  save second_silo"] + vjob("W", "steel-chest", 40, {}, base=V5) + POLE + ["]",
      "[ at +5s"] + [l for _ in range(8) for l in fetch(45)] + ["  save grow_ends", "  stop", "]", "end 3000m", ""]

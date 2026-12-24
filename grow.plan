@@ -1,10 +1,18 @@
 # Stage 14 (written by make_grow.py): more hands for the town, white packs for its labs, a silo of its own.
 from metal_runs
-sixth: game --file lua/route.lua name=raft nauvis:electric-engine-unit>249,assembling-machine-2>7,space-science-pack>1999,rocket-fuel>49,low-density-structure>49,requester-chest>0,passive-provider-chest>5,space-platform-foundation>11,carbon>240,firearm-magazine>1750 vulcanus:quiet>36000
-on topups repeat 1m when done sixth do game --file lua/topup.lua x=-70 y=-34 platform=raft electric-engine-unit=250 assembling-machine-2=8 space-science-pack=2000 rocket-fuel=50 low-density-structure=50 requester-chest=1 passive-provider-chest=6 space-platform-foundation=12
+[ at +5s      # the island's circuit line has no iron left, but 1,200 circuits lie in its chests
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=60 copper-cable=100 electronic-circuit=60
+  paste out/job_h7w_advanced-circuit.fkp @0,0 ghosts
+]
+sixth: game --file lua/route.lua name=raft nauvis:electric-engine-unit>249,assembling-machine-2>7,space-science-pack>999,requester-chest>0,passive-provider-chest>5,space-platform-foundation>11,carbon>240,firearm-magazine>1750 vulcanus:quiet>36000
+on topups repeat 1m when done sixth do game --file lua/topup.lua x=-70 y=-34 platform=raft electric-engine-unit=250 assembling-machine-2=8 space-science-pack=1000 requester-chest=1 passive-provider-chest=6 space-platform-foundation=12
 paste out/grow_pad.fkp @0,0 ghosts force on vulcanus
-on unloads repeat 1m when done sixth do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=electric-engine-unit,assembling-machine-2,space-science-pack,rocket-fuel,low-density-structure,requester-chest,passive-provider-chest,carbon
+on unloads repeat 1m when done sixth do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=electric-engine-unit,assembling-machine-2,space-science-pack,requester-chest,passive-provider-chest,carbon
 recipe @163,62 foundry casting-steel on vulcanus
+paste out/cable_out.fkp @0,0 ghosts on vulcanus
+recipe @131,23 foundry casting-copper-cable on vulcanus      # the cable foundry makes science now, and circuits stopped for want of cable
 paste out/grow_poles.fkp @0,0 ghosts force on vulcanus
 grown: paste out/grow.fkp @0,0 ghosts force on vulcanus
 [ when built grown
