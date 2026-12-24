@@ -1,0 +1,4 @@
+import StarterPlant, OffshorePump from "power.fk"
+plant = StarterPlant @(30, 14)
+pump = OffshorePump @(@PX@, @PY@, rot @R@)
+net water: pump.out -> plant.water
