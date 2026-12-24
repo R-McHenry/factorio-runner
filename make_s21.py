@@ -32,4 +32,5 @@ if __name__ == "__main__":
     shop("accu", 2, "accumulator", 70, times=4)
     shop("turret3", 4, "gun-turret", 27); shop("schest3", 2, "steel-chest", 80)
     shop("thrust", 3, "thruster", 3, times=1); shop("sbar", 2, "barrel", 4)
+    shop("am1", 3, "assembling-machine-1", 12, times=4)
     shop("frame4", 4, "flying-robot-frame", 40)

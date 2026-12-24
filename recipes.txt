@@ -1,4 +1,5 @@
 accumulator: iron-plate 2, battery 5 -> 1 in 10 s
+assembling-machine-1: iron-plate 9, iron-gear-wheel 5, electronic-circuit 3 -> 1 in 0.5 s
 assembling-machine-2: steel-plate 2, iron-gear-wheel 5, electronic-circuit 3, assembling-machine-1 1 -> 1 in 0.5 s
 asteroid-collector: processing-unit 5, electric-engine-unit 8, low-density-structure 20 -> 1 in 10 s
 barrel: steel-plate 1 -> 1 in 1 s
