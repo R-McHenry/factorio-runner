@@ -1,0 +1,60 @@
+fkp 3 eng2nd
+e eng2nd1 steam-engine 110,-74
+e eng2nd2 steam-engine 110,-69
+e eng2nd3 steam-engine 110,-63
+e eng2nd4 steam-engine 110,-58
+e eng2nd5 steam-engine 114,-74
+e eng2nd6 steam-engine 114,-69
+e eng2nd7 steam-engine 114,-63
+e eng2nd8 steam-engine 114,-58
+e eng2nd9 medium-electric-pole 112,-71
+e eng2nd10 medium-electric-pole 112,-61
+e eng2nd11 steam-engine 117,-74
+e eng2nd12 steam-engine 117,-69
+e eng2nd13 steam-engine 117,-63
+e eng2nd14 steam-engine 117,-58
+e eng2nd15 steam-engine 121,-74
+e eng2nd16 steam-engine 121,-69
+e eng2nd17 steam-engine 121,-63
+e eng2nd18 steam-engine 121,-58
+e eng2nd19 medium-electric-pole 119,-71
+e eng2nd20 medium-electric-pole 119,-61
+e eng2nd21 steam-engine 124,-74
+e eng2nd22 steam-engine 124,-69
+e eng2nd23 steam-engine 124,-63
+e eng2nd24 steam-engine 124,-58
+e eng2nd25 steam-engine 128,-74
+e eng2nd26 steam-engine 128,-69
+e eng2nd27 steam-engine 128,-63
+e eng2nd28 steam-engine 128,-58
+e eng2nd29 medium-electric-pole 126,-71
+e eng2nd30 medium-electric-pole 126,-61
+e eng2nd31 pipe 108,-66
+e eng2nd32 pipe 109,-66
+e eng2nd33 pipe 110,-66
+e eng2nd34 pipe 111,-66
+e eng2nd35 pipe 112,-66
+e eng2nd36 pipe 113,-66
+e eng2nd37 pipe 114,-66
+e eng2nd38 pipe 115,-66
+e eng2nd39 pipe 116,-66
+e eng2nd40 pipe 117,-66
+e eng2nd41 pipe 118,-66
+e eng2nd42 pipe 119,-66
+e eng2nd43 pipe 120,-66
+e eng2nd44 pipe 121,-66
+e eng2nd45 pipe 122,-66
+e eng2nd46 pipe 123,-66
+e eng2nd47 pipe 124,-66
+e eng2nd48 pipe 125,-66
+e eng2nd49 pipe 126,-66
+e eng2nd50 pipe 127,-66
+e eng2nd51 pipe 128,-66
+e eng49 medium-electric-pole 105,-71
+e eng50 medium-electric-pole 105,-61
+w 0 copper eng2nd9 eng49
+w 0 copper eng2nd10 eng50
+w 0 copper eng2nd19 eng2nd9
+w 0 copper eng2nd20 eng2nd10
+w 0 copper eng2nd29 eng2nd19
+w 0 copper eng2nd30 eng2nd20

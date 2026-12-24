@@ -680,3 +680,9 @@ c.add("pumpjack", 117, -50, "S"); c.line("pipe", 116, -48, 116, -47); c.line("pi
 c.add("pumpjack", 100, -34, "N"); c.line("pipe", 96, -36, 101, -36); c.add("pumpjack", 104, -35, "N"); c.line("pipe", 101, -37, 105, -37); c.pole(102, -39)
 c.add("pumpjack", 118, -54, "W"); c.line("pipe", 115, -55, 116, -55); c.line("pipe", 115, -54, 115, -48); c.write()
 h = site.layer("steel2"); h.add("long-handed-inserter", -41, -37, "N", **below("steel-plate", 2000)); h.add("passive-provider-chest", -41, -35); h.write()
+t = site.layer("eng2nd")      # and twenty-four more engines along the same steam: 21 MW for the speed modules
+for c_ in (112, 119, 126):
+    for x in (c_ - 2, c_ + 2):
+        for dy in (-8, -3, 3, 8): t.add("steam-engine", x, -66 + dy)
+    t.pole(c_, -71); t.pole(c_, -61)
+t.line("pipe", 108, -66, 128, -66); t.write()
