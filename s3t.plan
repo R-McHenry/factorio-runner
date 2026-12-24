@@ -1,0 +1,67 @@
+# written by plans.py
+from s2
+[ # the eggs home
+  game --file lua/unload.lua only=pentapod-egg
+  at +1m
+  game --file lua/unload.lua
+]
+[ # three chambers out of the circuit machine while its neighbour makes nutrients of spoilage
+  paste out/eggs.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  paste out/s_open.fkp @0,0 ghosts
+  request @50,95 requester-chest iron-plate=100 spoilage=170 nutrients=10 electronic-circuit=20 landfill=3
+  carry pentapod-egg 3 in @50,95
+  recipe @51,99 assembling-machine-1 biochamber
+  when made biochamber >= 3
+  request @50,95 requester-chest spoilage=170
+  recipe @51,99 assembling-machine-1 electronic-circuit
+  when built bio
+  carry pentapod-egg 1 in @17,75
+  carry nutrients 6 in @22,69
+  at +1m30s
+  carry nutrients 5 in @8,75
+  carry spoilage 200 in @2,75
+  at +4m
+  save s3
+]
+bio: paste out/bio1.fkp @0,0 ghosts
+game --file lua/wireup.lua surface=gleba
+[
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+  at +45s
+  game --file lua/eggs.lua
+]
+end +15m
