@@ -40,6 +40,8 @@ Drawings: `python make_ship.py s1|s9|s11|s12|s13` (in `challenge/`), written to 
 | 50–55 | first military packs: seven stone technologies begun |
 | 60 | rocket-silo (its use here is that floor can be made aboard: 160 made since) |
 | 63 | engines and 34 guns on the real ship (`s13`) |
+| 67.8–68.1 | **Nauvis → Gleba → Nauvis, nothing lost**, about 2,750 magazines used (`flight1.txt`) |
+| 78.7–79.0 | **Nauvis → Vulcanus → Nauvis**, home but hurt: 6 guns, 4 collectors and 35 floor lost on the way out (`flight2.txt`). A hole in the bow cut the west ammunition belt, and the hold had no floor left to mend it with. The hub had mended nearly all of it an hour later |
 
 ## What was learnt (measured in the game)
 - **A mixed ring hands things out in bunches.** 40 of one thing pass in five seconds, then none for a minute, so an ordinary hand takes a few and the machine starves beside a full hold. Big hands on what comes in bulk doubled the oil chain.
@@ -52,4 +54,5 @@ Drawings: `python make_ship.py s1|s9|s11|s12|s13` (in `challenge/`), written to 
 - `s10`, rounds made at the tip and laid by two hands: torn apart before Gleba (19 of 30 guns, 660 floor lost).
 - 3,000 magazines in the hold, carried by the north ring to its tip and laid from there on the belt round the ship: reached Gleba with 28 of 30 guns, came home with 24.
 - `s13`, 34 guns between 23 collectors: **Nauvis to Gleba in about 7 minutes with nothing lost**, about 1,450 magazines used.
+- The same ship on the bench also went to Vulcanus and back, and to Fulgora and back, with nothing lost, on some 3,100 magazines a round trip. The real one did worse to Vulcanus: its guns ran low sooner. Its ring is fuller, so probably fewer rounds reach the tip (not measured).
 - Lying at Gleba costs 57 magazines a minute and the ship makes 24: it cannot stay there.
