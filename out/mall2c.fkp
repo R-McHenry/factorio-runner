@@ -5,11 +5,14 @@ w 0 copper s/m0 s/m2364
 w 0 copper s/m1 s/m2
 w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
+w 0 copper s/m2 s/m2372
 w 0 copper s/m3 s/m5
 w 0 copper s/m5 s/m6
 w 0 copper s/m5 s/m2376
 w 0 copper s/m6 s/m2389
+w 0 copper s/m79 s/m87
 w 0 copper s/m79 s/m2385
+w 0 copper s/m87 s/m92
 w 0 copper s/m196 s/m215
 w 0 copper s/m196 s/m2391
 w 0 copper s/m215 s/m234
@@ -25,15 +28,11 @@ w 0 copper s/m302 s/m312
 w 0 copper s/m312 s/m2390
 w 0 copper s/m312 s/m2391
 w 0 copper s/m650 s/m655
-w 0 copper s/m650 s/m2400
+w 0 copper s/m650 s/m2397
 w 0 copper s/m655 s/m660
-w 0 copper s/m660 s/m2397
+w 0 copper s/m660 s/m2394
 w 0 copper s/m759 s/m778
-w 0 copper s/m778 s/m797
-w 0 copper s/m797 s/m816
-w 0 copper s/m797 s/m2396
-w 0 copper s/m816 s/m817
-w 0 copper s/m817 s/m2364
+w 0 copper s/m778 s/m2393
 w 0 copper s/m2359 s/m2360
 w 0 copper s/m2360 s/m2361
 w 0 copper s/m2361 s/m2362
@@ -41,38 +40,42 @@ w 0 copper s/m2362 s/m2363
 w 0 copper s/m2362 s/m2366
 w 0 copper s/m2363 s/m2364
 w 0 copper s/m2365 s/m2366
-w 0 copper s/m2367 s/m2398
+w 0 copper s/m2367 s/m2395
 w 0 copper s/m2368 s/m2369
 w 0 copper s/m2368 s/m2378
-w 0 copper s/m2368 s/m2398
-w 0 copper s/m2370 s/m2399
+w 0 copper s/m2368 s/m2395
+w 0 copper s/m2370 s/m2396
 w 0 copper s/m2371 s/m2372
 w 0 copper s/m2373 s/m2374
 w 0 copper s/m2373 s/m2375
 w 0 copper s/m2373 s/m2376
-w 0 copper s/m2375 s/m2406
-w 0 copper s/m2379 s/m2401
-w 0 copper s/m2379 s/m2406
+w 0 copper s/m2374 s/m2398
+w 0 copper s/m2375 s/m2409
+w 0 copper s/m2379 s/m2409
+w 0 copper s/m2379 s/m2411
 w 0 copper s/m2380 s/m2381
-w 0 copper s/m2380 s/m2401
-w 0 copper s/m2380 s/m2407
+w 0 copper s/m2380 s/m2382
+w 0 copper s/m2380 s/m2404
+w 0 copper s/m2380 s/m2410
 w 0 copper s/m2381 s/m2392
 w 0 copper s/m2382 s/m2383
-w 0 copper s/m2382 s/m2407
 w 0 copper s/m2383 s/m2384
-w 0 copper s/m2383 s/m2395
-w 0 copper s/m2384 s/m2402
+w 0 copper s/m2383 s/m2402
+w 0 copper s/m2384 s/m2406
 w 0 copper s/m2385 s/m2386
 w 0 copper s/m2386 s/m2387
 w 0 copper s/m2387 s/m2388
 w 0 copper s/m2388 s/m2389
-w 0 copper s/m2393 s/m2394
-w 0 copper s/m2394 s/m2404
-w 0 copper s/m2395 s/m2403
-w 0 copper s/m2395 s/m2404
-w 0 copper s/m2396 s/m2399
-w 0 copper s/m2397 s/m2398
-w 0 copper s/m2405 s/m2407
+w 0 copper s/m2393 s/m2396
+w 0 copper s/m2394 s/m2395
+w 0 copper s/m2399 s/m2400
+w 0 copper s/m2400 s/m2401
+w 0 copper s/m2401 s/m2403
+w 0 copper s/m2401 s/m2407
+w 0 copper s/m2402 s/m2405
+w 0 copper s/m2402 s/m2407
+w 0 copper s/m2404 s/m2411
+w 0 copper s/m2408 s/m2410
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -81,6 +84,8 @@ e s/m4 medium-electric-pole 14,18
 e s/m5 medium-electric-pole 21,13
 e s/m6 medium-electric-pole 21,17
 e s/m79 medium-electric-pole 40,57
+e s/m87 medium-electric-pole 47,57
+e s/m92 medium-electric-pole 54,57
 e s/m196 medium-electric-pole -10,60
 e s/m215 medium-electric-pole -8,58
 e s/m234 medium-electric-pole -8,51
@@ -98,27 +103,24 @@ e s/m536 assembling-machine-1 36,-1 recipe=lab
 e s/m537 long-handed-inserter 35,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
 e s/m538 long-handed-inserter 36,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
 e s/m539 inserter 36,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"lab","type":"item"}}'
-e s/m540 passive-provider-chest 36,-4
+e s/m540 storage-chest 36,-4
 e s/m541 inserter 38,-1 E
 e s/m542 assembling-machine-1 40,-1 recipe=transport-belt
 e s/m543 fast-inserter 39,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e s/m544 long-handed-inserter 40,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
 e s/m545 fast-inserter 40,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"transport-belt","type":"item"}}'
-e s/m546 passive-provider-chest 40,-4
+e s/m546 storage-chest 40,-4
 e s/m547 inserter 42,-1 W
 e s/m548 assembling-machine-1 44,-1 recipe=underground-belt
 e s/m549 inserter 43,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e s/m550 long-handed-inserter 44,1 S
 e s/m551 inserter 44,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"underground-belt","type":"item"}}'
-e s/m552 passive-provider-chest 44,-4
+e s/m552 storage-chest 44,-4
 e s/m650 medium-electric-pole -49,36
 e s/m655 medium-electric-pole -42,36
 e s/m660 medium-electric-pole -35,36
 e s/m759 medium-electric-pole -29,11
 e s/m778 medium-electric-pole -22,11
-e s/m797 medium-electric-pole -15,11
-e s/m816 medium-electric-pole -8,11
-e s/m817 medium-electric-pole -1,11
 e s/m2359 medium-electric-pole -8,-34
 e s/m2360 medium-electric-pole -4,-26
 e s/m2361 medium-electric-pole 0,-18
@@ -153,18 +155,22 @@ e s/m2389 medium-electric-pole 26,23
 e s/m2390 medium-electric-pole -14,72
 e s/m2391 medium-electric-pole -10,64
 e s/m2392 medium-electric-pole 39,9
-e s/m2393 medium-electric-pole 64,-6
-e s/m2394 medium-electric-pole 56,-2
-e s/m2395 medium-electric-pole 49,1
-e s/m2396 medium-electric-pole -15,14
-e s/m2397 medium-electric-pole -29,36
-e s/m2398 medium-electric-pole -25,44
-e s/m2399 medium-electric-pole -14,22
-e s/m2400 medium-electric-pole -50,38
-e s/m2401 medium-electric-pole 36,4
-e s/m2402 medium-electric-pole 49,10
-e s/m2403 medium-electric-pole 49,0
-e s/m2404 medium-electric-pole 52,1
-e s/m2405 medium-electric-pole 42,0
-e s/m2406 medium-electric-pole 27,1
-e s/m2407 medium-electric-pole 41,1
+e s/m2393 medium-electric-pole -15,14
+e s/m2394 medium-electric-pole -29,36
+e s/m2395 medium-electric-pole -25,44
+e s/m2396 medium-electric-pole -14,22
+e s/m2397 medium-electric-pole -50,38
+e s/m2398 medium-electric-pole 30,8
+e s/m2399 small-electric-pole 64,-8
+e s/m2400 small-electric-pole 59,-3
+e s/m2401 small-electric-pole 54,1
+e s/m2402 small-electric-pole 49,1
+e s/m2403 small-electric-pole 54,4
+e s/m2404 small-electric-pole 36,4
+e s/m2405 small-electric-pole 49,-2
+e s/m2406 small-electric-pole 50,8
+e s/m2407 medium-electric-pole 52,1
+e s/m2408 small-electric-pole 42,-2
+e s/m2409 small-electric-pole 27,1
+e s/m2410 small-electric-pole 42,0
+e s/m2411 small-electric-pole 37,1

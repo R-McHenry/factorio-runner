@@ -105,11 +105,11 @@ w.begin("mall2a"); top(31, "transport-belt", nk=FAST); out("transport-belt", 32,
 bot(41, "inserter"); out("inserter", 42, False)
 w.begin("mall2l"); w.hand(44, 6, W); bot(45, "long-handed-inserter"); out("long-handed-inserter", 46, False)
 w.begin("mall2d"); bot(48, "electric-mining-drill", 1, 2); out("electric-mining-drill", 49, False, "storage-chest")
-w.begin("mall2b"); top(46, "assembling-machine-1", 2, 1); out("assembling-machine-1", 47, True)
+w.begin("mall2b"); top(46, "assembling-machine-1", 2, 1); out("assembling-machine-1", 47, True, "storage-chest")
 [w.hand(33, y, W) for y in (5, 6)]; board(34); [w.hand(37, y, E) for y in (5, 6)]; cable(38)
 bot(51, "electric-mining-drill", 1, 2); out("electric-mining-drill", 52, False, "storage-chest")
-w.begin("mall2c"); gear(28); w.hand(34, -1, W); top(35, "lab", 0, 2); out("lab", 36, True); w.hand(38, -1, E); top(39, "transport-belt", nk=FAST); out("transport-belt", 40, True, kind=FAST)
-w.hand(42, -1, W); top(43, "underground-belt"); out("underground-belt", 44, True)
+w.begin("mall2c"); gear(28); w.hand(34, -1, W); top(35, "lab", 0, 2); out("lab", 36, True, "storage-chest"); w.hand(38, -1, E); top(39, "transport-belt", nk=FAST); out("transport-belt", 40, True, "storage-chest", kind=FAST)
+w.hand(42, -1, W); top(43, "underground-belt"); out("underground-belt", 44, True, "storage-chest")
 w.begin("sticks"); w.hand(31, 8, N, cond=("copper-cable", 60)); w.add("passive-provider-chest", 31, 9)       # small poles from felled trees
 w.req(32, 11, wood=10, copper_cable=20); w.hand(33, 11, W); w.add(AM1, 34, 10, 0, recipe="small-electric-pole"); w.hand(37, 11, W, cond=("small-electric-pole", 60)); w.add("passive-provider-chest", 38, 11)
 w.begin("mall3")
@@ -168,9 +168,9 @@ iron(-26, -23, 67, 3, "iron4"); w.begin("plate4"); w.run([(-22, 58), (-22, 27), 
 iron(-19, -15, 67, 3, "iron3"); w.begin("plate3"); w.run([(-14, 58), (-14, 28), (4, 28), (4, -12)])
 
 # the order the stages are built in: each one's poles stand on those of the stages before it
-ORDER = "kit boil power1 port1 mall1 trunk1 iron2 plate2 mall0 mall2a mall2l mall2d coal1 iron2d iron2e port3 quarry trunk2 copper2 platecu2 copper2d copper2b iron2b mall2b mall2c sticks mall3 coal2 power2 mall4 copper1 platecu1 iron1 iron1d plate1 sci0 red green labs0 labs1 labs2 labs3".split()
+ORDER = "kit boil power1 port1 mall1 trunk1 iron2 plate2 mall0 mall2a mall2l mall2d coal1 iron2d iron2e port3 trunk2 copper2 platecu2 copper2d iron2b coal2 sticks quarry mall2b mall2c mall3 copper2b power2 mall4 copper1 platecu1 iron1 iron1d plate1 sci0 red green labs0 labs1 labs2 labs3".split()
 w.stages = ORDER + [s for s in w.stages if s not in ORDER]
-SMALL = "red green labs1 labs2 labs3".split()      # wired with small poles: the kit has 93 medium ones
+SMALL = "quarry mall2b mall2c mall3 mall4 power2 sci0 labs0 red green labs1 labs2 labs3".split()      # wired with small poles: the kit has 93 medium ones
 def finish():
     for st in w.stages[1:]: w.begin(st); w.poles(SP if st in SMALL else MP)
 if __name__ == "__main__":

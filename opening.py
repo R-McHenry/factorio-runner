@@ -13,7 +13,7 @@ later = {c for e in w.ents if e.stage in ("plate2", "platecu2", "iron2", "trunk1
 o.nopole = later | {(x, y) for x in range(20, 60) for y in range(-4, 10)}
 FAST = "fast-inserter"; LONG = "long-handed-inserter"; AM = "assembling-machine-1"; G_, C_, F_, U_ = D.G_, D.C_, D.F_, D.U_
 # the head of the mall: plates from two requesters until the smelters' belts arrive
-o.begin("op0"); o.req(22, 11, stone=60); o.hand(23, 11, W, FAST); o.add(AM, 24, 10, 0, recipe="stone-furnace"); o.hand(27, 11, W); o.add("passive-provider-chest", 28, 11)
+o.begin("op0"); o.req(22, 11, stone=60); o.hand(23, 11, W, FAST); o.add(AM, 24, 10, 0, recipe="stone-furnace"); o.hand(27, 11, W, cond=("stone-furnace", 40)); o.add("passive-provider-chest", 28, 11)
 o.begin("op1")
 for x in range(20, 34): o.add("transport-belt", x, 2, E)
 for x in range(22, 34): o.add("transport-belt", x, 3, E)
@@ -47,7 +47,7 @@ BURN = [o.anchor(e) for e in o.ents if e.name == "burner-mining-drill"]
 o.begin("op_labs"); o.req(26, -8, automation_science_pack=9)
 o.hand(25, -8, E); o.add("lab", 22, -9); o.hand(27, -8, W); o.add("lab", 28, -9);
 for st in o.stages[4:]:
-    o.begin(st); o.poles()
+    o.begin(st); o.poles() if st != 'burn' else None      # its one hand stands by a pole of the smelter's
 # machines that go back on a bench they left
 o.poles_done = True
 PORT = lambda e: (e.x, e.y) == (8, 11) or e.stage in ("boil", "power1")      # until the boilers burn the port has a net of its own

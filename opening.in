@@ -76,21 +76,23 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   cud: paste out/copper2d.fkp @0,0 ghosts
   pcu: paste out/platecu2.fkp @0,0 ghosts
   t2: paste out/trunk2.fkp @0,0 ghosts
+  st: paste out/sticks.fkp @0,0 ghosts
   when built cu
   i2b: paste out/iron2b.fkp @0,0 ghosts
   recipe @32,-1 assembling-machine-1 assembling-machine-1
   when made assembling-machine-1 >= 18
   recipe @32,-1 assembling-machine-1 transport-belt
   when built cud
+  c1: paste out/coal1.fkp @0,0 ghosts
+  c2: paste out/coal2.fkp @0,0 ghosts
   q: paste out/quarry.fkp @0,0 ghosts
   mb: paste out/mall2b.fkp @0,0 ghosts
-  when built i2b
-  c2: paste out/coal2.fkp @0,0 ghosts
-  st: paste out/sticks.fkp @0,0 ghosts
   when built mb
-  cu2: paste out/copper2b.fkp @0,0 ghosts
+  decon 29,-4,29,-3
   mc: paste out/mall2c.fkp @0,0 ghosts
   m3: paste out/mall3.fkp @0,0 ghosts
+  when built i2b
+  cu2: paste out/copper2b.fkp @0,0 ghosts
   p2: paste out/power2.fkp @0,0 ghosts
   when built c2 and built cu2
   i1: paste out/iron1.fkp @0,0 ghosts

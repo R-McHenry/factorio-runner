@@ -5,7 +5,6 @@ w 0 copper s/m0 s/m20
 w 0 copper s/m1 s/m2
 w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
-w 0 copper s/m2 s/m223
 w 0 copper s/m3 s/m5
 w 0 copper s/m5 s/m6
 w 0 copper s/m5 s/m78
@@ -26,11 +25,6 @@ w 0 copper s/m77 s/m213
 w 0 copper s/m77 s/m214
 w 0 copper s/m215 s/m217
 w 0 copper s/m216 s/m217
-w 0 copper s/m218 s/m219
-w 0 copper s/m219 s/m220
-w 0 copper s/m220 s/m221
-w 0 copper s/m221 s/m222
-w 0 copper s/m222 s/m223
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -71,9 +65,3 @@ e s/m214 medium-electric-pole 19,1
 e s/m215 medium-electric-pole -2,5
 e s/m216 medium-electric-pole -4,7
 e s/m217 medium-electric-pole -4,5
-e s/m218 medium-electric-pole -10,58
-e s/m219 medium-electric-pole -5,51
-e s/m220 medium-electric-pole -1,43
-e s/m221 medium-electric-pole 3,35
-e s/m222 medium-electric-pole 7,27
-e s/m223 medium-electric-pole 10,19

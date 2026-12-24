@@ -40,6 +40,6 @@ e s/m78 medium-electric-pole 21,12
 e s/m79 requester-chest 22,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
 e s/m80 fast-inserter 23,11 W
 e s/m81 assembling-machine-1 25,11 recipe=stone-furnace
-e s/m82 inserter 27,11 W
+e s/m82 inserter 27,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"stone-furnace","type":"item"}}'
 e s/m83 passive-provider-chest 28,11
 e s/m212 medium-electric-pole 24,13

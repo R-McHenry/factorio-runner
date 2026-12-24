@@ -126,6 +126,7 @@ class World:
                 if not n or not s.free(c): continue
                 near = min((math.dist(c, p[:2]) for p in pos), default=0); k = (n + (1.5 if near <= REACH[kind] else 0), -near)
                 if best is None or k > best[0]: best = (k, c)
+            if best is None and kind == "small-electric-pole": s.join(kind, avoid); return made + s.poles("medium-electric-pole", None, avoid)
             if best is None: print("  NO POLE for", [(need[i].name, need[i].x, need[i].y) for i in left][:8]); break
             c = best[1]; made.append(s.add(kind, *c)); pos.append((*c, REACH[kind])); left -= cov[c]
         s.join(kind, avoid); return made

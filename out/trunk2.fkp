@@ -43,13 +43,10 @@ w 0 copper s/m2380 s/m2382
 w 0 copper s/m2381 s/m2392
 w 0 copper s/m2382 s/m2383
 w 0 copper s/m2383 s/m2384
-w 0 copper s/m2383 s/m2395
 w 0 copper s/m2385 s/m2386
 w 0 copper s/m2386 s/m2387
 w 0 copper s/m2387 s/m2388
 w 0 copper s/m2388 s/m2389
-w 0 copper s/m2393 s/m2394
-w 0 copper s/m2394 s/m2395
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -148,6 +145,3 @@ e s/m2389 medium-electric-pole 26,23
 e s/m2390 medium-electric-pole -14,72
 e s/m2391 medium-electric-pole -10,64
 e s/m2392 medium-electric-pole 39,9
-e s/m2393 medium-electric-pole 64,-6
-e s/m2394 medium-electric-pole 56,-2
-e s/m2395 medium-electric-pole 49,1
