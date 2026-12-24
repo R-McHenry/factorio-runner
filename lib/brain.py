@@ -120,3 +120,12 @@ def strip(g, b, area, kinds=("pipe", "pipe-to-ground", "pump", "inserter", "logi
     K = ",".join(f"'{k}'" for k in kinds)
     code = f"local K={{{keep}}} local n=0 for _,e in pairs(S.find_entities_filtered{{area={area},force=F,type={{{K}}}}}) do if e.name~='storage-chest' and not K[string.format('%s %g %g %d',e.name,e.position.x,e.position.y,e.direction)] and not K[string.format('%s %g %g 0',e.name,e.position.x,e.position.y)] then e.order_deconstruction(F) n=n+1 end end "
     n = g.lua(code+"rcon.print(n)"); ok = g.until("(function() "+code.replace("e.order_deconstruction(F) ", "")+"return n==0 end)()", 600, 5, "stripped"); print("stripped", n, ok, flush=True)
+def relay(g, b, rows=(0, 5, 10, 20, 25), **new):
+    """paste a changed drawing over what stands and keep the orders the target combinators hold now. new: rN={item: count} on top"""
+    at = lambda c: f"S.find_entity('constant-combinator',{{{-18.5 if c == 0 else -16.5},{c+.5}}})"
+    old = {c: g.lua(f"local o={{}} local k={at(c)} if k then for _,f in pairs(k.get_or_create_control_behavior().get_section(1).filters) do if f.value then o[f.value.name]=f.min end end end rcon.print(helpers.table_to_json(o))", js=True) for c in rows}
+    n = g.paste(b); tidy(g, b)
+    for c in rows:
+        o = {**(old[c] if isinstance(old[c], dict) else {}), **new.get(f"r{c}", {})}
+        if o: targets(g, c, **o)
+    return n

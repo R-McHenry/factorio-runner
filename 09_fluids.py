@@ -3,8 +3,9 @@ import sys; sys.path.insert(0, 'challenge/lib'); sys.path.insert(0, 'challenge')
 import importlib; s7 = importlib.import_module("07_second"); s8 = importlib.import_module("08_oil")
 from brain import *
 jam = lambda f, n: [cond(f, ">=", n, R)]                    # the refinery's own box fills only when its pipe is full: that reads as a level
-CHEM = [("sulfur", 2, None, phase(0, 4)), ("plastic-bar", 2, None, phase(0, 4)), ("lubricant", 1, 1, phase(4, 5)+[cond("electric-engine-unit", "<", "electric-engine-unit", R, G), cond("engine-unit", ">=", 1, R)]), ("solid-fuel-from-heavy-oil", 1, 1, jam("heavy-oil", 60)), ("solid-fuel-from-light-oil", 1, 1, jam("light-oil", 90)), ("solid-fuel-from-petroleum-gas", 1, 1, jam("petroleum-gas", 100)), "sulfuric-acid"]
-TC = {"sulfur": 20, "plastic-bar": 60, "solid-fuel": 2000, "sulfuric-acid": 3000, "lubricant": 1, "electric-engine-unit": 0}      # lubricant is made while electric engines are asked for and engines lie there
+# the relief comes first: a full light or heavy box stops the refinery, and with it the gas all else here waits for
+CHEM = [("solid-fuel-from-heavy-oil", 1, 1, jam("heavy-oil", 60)), ("solid-fuel-from-light-oil", 1, 1, jam("light-oil", 90)), ("sulfur", 2, None, phase(0, 4)), ("plastic-bar", 2, None, phase(0, 4)), ("lubricant", 1, 1, phase(4, 5)+[cond("electric-engine-unit", "<", "electric-engine-unit", R, G), cond("engine-unit", ">=", 1, R)]), ("solid-fuel-from-petroleum-gas", 1, 1, jam("petroleum-gas", 100)), "sulfuric-acid"]
+TC = {"sulfur": 20, "plastic-bar": 60, "solid-fuel": 40000, "sulfuric-acid": 3000, "lubricant": 1, "electric-engine-unit": 0}      # lubricant is made while electric engines are asked for and engines lie there
 AM2 = ["advanced-circuit", "engine-unit", "pump", "storage-tank", "electric-furnace", ("processing-unit", 2, 2, phase(0, 2)), ("electric-engine-unit", 2, 2, phase(2, 3)), ("rocket-fuel", 1, 2, phase(3, 4)), ("concrete", 2, 2, phase(4, 5)), "low-density-structure", "inserter", "fast-inserter", "chemical-science-pack", "logistic-science-pack", "automation-science-pack"]
 T2 = {"advanced-circuit": 15, "engine-unit": 6, "inserter": 15, "chemical-science-pack": 30, "logistic-science-pack": 30, "automation-science-pack": 20}
 def ptg(b, x, y, d): return E(b, "pipe-to-ground", x, y, d)       # d: the side its open end looks to
