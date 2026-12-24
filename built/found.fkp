@@ -1,0 +1,12 @@
+fkp 3 found
+e found0 requester-chest 50,49 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":100},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":100}]}]}'
+e found1 inserter 50,48 S use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="}]'
+e found2 assembling-machine-2 49,46 recipe=copper-cable
+e found3 fast-inserter 51,46 W
+e found4 assembling-machine-2 53,46 recipe=space-platform-foundation
+e found5 inserter 51,49 W use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e found6 iron-chest 52,49 bar=2
+e found7 inserter 52,48 S
+e found8 inserter 55,46 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e found9 storage-chest 56,46 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"space-platform-foundation","quality":"normal","comparator":"=","count":1}]}]}'
+e found10 medium-electric-pole 53,48

@@ -1,0 +1,11 @@
+fkp 3 ee
+e ee0 requester-chest 38,57 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"engine-unit","quality":"normal","comparator":"=","count":20},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"=","count":40}]}]}'
+e ee1 inserter 37,57 E
+e ee2 assembling-machine-2 35,57 S recipe=electric-engine-unit
+e ee3 inserter 39,57 W
+e ee4 assembling-machine-2 41,57 S recipe=electric-engine-unit
+e ee5 inserter 35,55 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"electric-engine-unit","type":"item"}}'
+e ee6 storage-chest 35,54 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electric-engine-unit","quality":"normal","comparator":"=","count":1}]}]}'
+e ee7 inserter 41,55 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"electric-engine-unit","type":"item"}}'
+e ee8 storage-chest 41,54 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electric-engine-unit","quality":"normal","comparator":"=","count":1}]}]}'
+e ee9 medium-electric-pole 37,58

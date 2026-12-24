@@ -1,0 +1,84 @@
+fkp 3 smelt
+e smelt0 transport-belt 16,84 S
+e smelt1 transport-belt 16,85 S
+e smelt2 transport-belt 16,86 S
+e smelt3 transport-belt 16,87 S
+e smelt4 transport-belt 16,88 S
+e smelt5 transport-belt 16,89 S
+e smelt6 transport-belt 16,90 S
+e smelt7 transport-belt 16,91 S
+e smelt8 transport-belt 16,92 S
+e smelt9 transport-belt 16,93 S
+e smelt10 transport-belt 16,94 S
+e smelt11 transport-belt 16,95 S
+e smelt12 transport-belt 16,96 S
+e smelt13 transport-belt 16,97 S
+e smelt14 transport-belt 16,98 S
+e smelt15 transport-belt 16,99 S
+e smelt16 transport-belt 16,100 S
+e smelt17 transport-belt 16,101 S
+e smelt18 transport-belt 16,102 S
+e smelt19 transport-belt 16,103 S
+e smelt20 transport-belt 16,104 S
+e smelt21 transport-belt 16,105 S
+e smelt22 transport-belt 16,106 S
+e smelt23 transport-belt 16,107 S
+e smelt24 transport-belt 16,108 S
+e smelt25 transport-belt 16,109 S
+e smelt26 transport-belt 16,110 S
+e smelt27 fast-inserter 16,111 use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e smelt28 storage-chest 16,112 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"spoilage","quality":"normal","comparator":"=","count":1}]}]}'
+e smelt29 transport-belt 21,97 S
+e smelt30 transport-belt 21,98 S
+e smelt31 transport-belt 21,99 S
+e smelt32 transport-belt 21,100 S
+e smelt33 transport-belt 21,101 S
+e smelt34 transport-belt 21,102 S
+e smelt35 transport-belt 21,103 S
+e smelt36 transport-belt 21,104 S
+e smelt37 transport-belt 21,105 S
+e smelt38 transport-belt 21,106 S
+e smelt39 transport-belt 21,107 S
+e smelt40 transport-belt 21,108 S
+e smelt41 transport-belt 21,109 S
+e smelt42 transport-belt 21,110 S
+e smelt43 transport-belt 21,111 S
+e smelt44 transport-belt 21,112 E
+e smelt45 transport-belt 22,112 E
+e smelt46 transport-belt 23,112 E
+e smelt47 transport-belt 24,112 E
+e smelt48 transport-belt 25,112 E
+e smelt49 transport-belt 26,112 E
+e smelt50 transport-belt 27,112 E
+e smelt51 transport-belt 28,112 E
+e smelt52 transport-belt 29,112 E
+e smelt53 transport-belt 30,112 E
+e smelt54 transport-belt 31,112 E
+e smelt55 transport-belt 32,112 E
+e smelt56 fast-inserter 33,112 W
+e smelt57 storage-chest 34,112 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":1}]}]}'
+e smelt58 stone-furnace 19,98
+e smelt59 inserter 17,98 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="}]'
+e smelt60 inserter 20,98 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e smelt61 stone-furnace 19,100
+e smelt62 inserter 17,100 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="}]'
+e smelt63 inserter 20,100 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e smelt64 stone-furnace 19,102
+e smelt65 inserter 17,102 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="}]'
+e smelt66 inserter 20,102 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e smelt67 stone-furnace 19,104
+e smelt68 inserter 17,104 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="}]'
+e smelt69 inserter 20,104 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e smelt70 stone-furnace 19,106
+e smelt71 inserter 17,106 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="}]'
+e smelt72 inserter 20,106 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e smelt73 stone-furnace 19,108
+e smelt74 inserter 17,108 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="}]'
+e smelt75 inserter 20,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e smelt76 stone-furnace 19,110
+e smelt77 inserter 17,110 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="}]'
+e smelt78 inserter 20,110 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e smelt79 medium-electric-pole 20,97
+e smelt80 medium-electric-pole 17,105
+e smelt81 medium-electric-pole 19,113
+e smelt82 medium-electric-pole 30,109

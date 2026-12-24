@@ -1,0 +1,5 @@
+fkp 3 silo
+e silo0 rocket-silo 70,42 recipe=rocket-part
+e silo1 requester-chest 64,42 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":10},{"index":2,"name":"low-density-structure","quality":"normal","comparator":"=","count":10},{"index":3,"name":"rocket-fuel","quality":"normal","comparator":"=","count":10}]}]}'
+e silo2 fast-inserter 65,42 W
+e silo3 medium-electric-pole 65,45

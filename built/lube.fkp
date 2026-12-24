@@ -1,0 +1,20 @@
+fkp 3 lube
+e lube0 biochamber 30,69 S recipe=biolubricant
+e lube1 pipe-to-ground 29,67 S
+e lube2 pipe-to-ground 29,61
+e lube3 pipe 29,60
+e lube4 pipe 30,60
+e lube5 pipe 31,60
+e lube6 pipe 32,60
+e lube7 pipe 33,60
+e lube8 pipe 34,60
+e lube9 pipe 35,60
+e lube10 pipe 36,60
+e lube11 pipe 37,60
+e lube12 pipe 38,60
+e lube13 pipe 39,60
+e lube14 pipe 40,60
+e lube15 pipe 41,60
+e lube16 pipe 35,59
+e lube17 pipe 41,59
+e lube18 fast-inserter 28,69 W use_filters=true filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":100,"first_signal":{"name":"jellynut","type":"item"}}'

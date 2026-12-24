@@ -3039,127 +3039,191 @@ on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
 ]
 game --file lua/cap.lua at=55,46 item=space-platform-foundation n=300
 game --file lua/cap.lua at=51,49 item=space-platform-foundation n=300
+request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20
+[ # panels need a technology: packs laid into the labs
+  game --file lua/front.lua solar-energy
+  game --file lua/labs.lua automation-science-pack=252 logistic-science-pack=252
+  at +12m
+  game --file lua/labs.lua automation-science-pack=90 logistic-science-pack=90
+]
 [ # goods for the platform
-  request @50,95 requester-chest iron-plate=100 copper-plate=100 iron-gear-wheel=30 electronic-circuit=20
+  game --file lua/cap.lua at=20,98 item=stone-brick n=60
+  carry stone 50 in @19,98
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  request @50,95 requester-chest steel-plate=25 processing-unit=10 concrete=200
+  at +5m
+  request @50,95 requester-chest stone=1
+  recipe @47,95 assembling-machine-1 cargo-landing-pad
+  game --file lua/cap.lua at=47,97 item=cargo-landing-pad n=999
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   h22: paste fast-inserter @49,95 E ghosts
   when built h22
+  when have cargo-landing-pad >= 1
+  pa: paste out/pad.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  request @50,95 requester-chest iron-plate=27 iron-gear-wheel=15 electronic-circuit=9
+  at +3m
+  request @50,95 requester-chest stone=1
   recipe @47,95 assembling-machine-1 assembling-machine-1
-  game --file lua/cap.lua at=47,97 item=assembling-machine-1 n=10
-  when have assembling-machine-1 >= 5
-  request @50,95 requester-chest iron-plate=100 copper-plate=100 iron-gear-wheel=30 electronic-circuit=20 steel-plate=20 assembling-machine-1=5
+  game --file lua/cap.lua at=47,97 item=assembling-machine-1 n=999
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   h23: paste fast-inserter @49,95 E ghosts
   when built h23
+  when have assembling-machine-1 >= 3
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  request @50,95 requester-chest assembling-machine-1=3 iron-gear-wheel=15 electronic-circuit=9 steel-plate=6
+  at +3m
+  request @50,95 requester-chest stone=1
   recipe @47,95 assembling-machine-1 assembling-machine-2
-  game --file lua/cap.lua at=47,97 item=assembling-machine-2 n=10
-  when have assembling-machine-2 >= 5
-  request @50,95 requester-chest iron-plate=100 copper-plate=100 inserter=8 electronic-circuit=20
+  game --file lua/cap.lua at=47,97 item=assembling-machine-2 n=999
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   h24: paste fast-inserter @49,95 E ghosts
   when built h24
-  recipe @47,95 assembling-machine-1 fast-inserter
-  game --file lua/cap.lua at=47,97 item=fast-inserter n=9
-  when have fast-inserter >= 4
-  request @50,95 requester-chest iron-plate=100 copper-plate=100 steel-plate=50 processing-unit=10 concrete=200
+  when have assembling-machine-2 >= 3
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  request @50,95 requester-chest iron-plate=48
+  at +1m
+  request @50,95 requester-chest stone=1
+  recipe @47,95 assembling-machine-1 iron-stick
+  game --file lua/cap.lua at=47,97 item=iron-stick n=999
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   h25: paste fast-inserter @49,95 E ghosts
   when built h25
-  recipe @47,95 assembling-machine-1 cargo-landing-pad
-  game --file lua/cap.lua at=47,97 item=cargo-landing-pad n=6
-  when have cargo-landing-pad >= 1
-  pa: paste out/pad.fkp @0,0 ghosts
-  game --file lua/wireup.lua surface=gleba
-  request @50,95 requester-chest iron-plate=100 copper-plate=100 processing-unit=10 electric-engine-unit=16 low-density-structure=40
+  when have iron-stick >= 48
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  request @50,95 requester-chest iron-stick=48 steel-plate=24 copper-cable=24
+  at +3m
+  request @50,95 requester-chest stone=1
+  recipe @47,95 assembling-machine-1 medium-electric-pole
+  game --file lua/cap.lua at=47,97 item=medium-electric-pole n=999
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   h26: paste fast-inserter @49,95 E ghosts
   when built h26
-  recipe @47,95 assembling-machine-1 asteroid-collector
-  game --file lua/cap.lua at=47,97 item=asteroid-collector n=8
-  when have asteroid-collector >= 3
-  request @50,95 requester-chest iron-plate=100 copper-plate=100 steel-plate=20 electric-engine-unit=20 low-density-structure=40
+  when have medium-electric-pole >= 12
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  request @50,95 requester-chest iron-gear-wheel=60 copper-plate=60 iron-plate=120
+  at +3m
+  request @50,95 requester-chest stone=1
+  recipe @47,95 assembling-machine-1 gun-turret
+  game --file lua/cap.lua at=47,97 item=gun-turret n=999
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   h27: paste fast-inserter @49,95 E ghosts
   when built h27
-  recipe @47,95 assembling-machine-1 crusher
-  game --file lua/cap.lua at=47,97 item=crusher n=9
-  when have crusher >= 4
-  request @50,95 requester-chest iron-plate=100 copper-plate=100 steel-plate=20 electronic-circuit=60
+  when have gun-turret >= 6
+  request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   h28: paste fast-inserter @49,95 E ghosts
   when built h28
-  recipe @47,95 assembling-machine-1 solar-panel
-  game --file lua/cap.lua at=47,97 item=solar-panel n=13
-  when have solar-panel >= 8
-  request @50,95 requester-chest iron-plate=100 copper-plate=100 steel-plate=20 advanced-circuit=10 stone-brick=20
+  recipe @47,95 assembling-machine-1 iron-gear-wheel
+  game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
+  when have stone-brick >= 20
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  request @50,95 requester-chest steel-plate=20 advanced-circuit=10 stone-brick=20
+  at +3m
+  request @50,95 requester-chest stone=1
+  recipe @47,95 assembling-machine-1 electric-furnace
+  game --file lua/cap.lua at=47,97 item=electric-furnace n=999
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   h29: paste fast-inserter @49,95 E ghosts
   when built h29
-  recipe @47,95 assembling-machine-1 electric-furnace
-  game --file lua/cap.lua at=47,97 item=electric-furnace n=7
   when have electric-furnace >= 2
-  request @50,95 requester-chest iron-plate=100 copper-plate=100 iron-gear-wheel=30
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  request @50,95 requester-chest steel-plate=20 processing-unit=20 space-platform-foundation=60
+  at +4m
+  request @50,95 requester-chest stone=1
+  recipe @47,95 assembling-machine-1 space-platform-starter-pack
+  game --file lua/cap.lua at=47,97 item=space-platform-starter-pack n=999
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   h30: paste fast-inserter @49,95 E ghosts
   when built h30
-  recipe @47,95 assembling-machine-1 gun-turret
-  game --file lua/cap.lua at=47,97 item=gun-turret n=10
-  when have gun-turret >= 5
-  request @50,95 requester-chest iron-plate=100 copper-plate=100
+  when have space-platform-starter-pack >= 1
+  when research solar-energy
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  request @50,95 requester-chest copper-plate=40 steel-plate=40 electronic-circuit=120
+  at +5m
+  request @50,95 requester-chest stone=1
+  recipe @47,95 assembling-machine-1 solar-panel
+  game --file lua/cap.lua at=47,97 item=solar-panel n=999
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   h31: paste fast-inserter @49,95 E ghosts
   when built h31
-  recipe @47,95 assembling-machine-1 iron-stick
-  game --file lua/cap.lua at=47,97 item=iron-stick n=45
-  when have iron-stick >= 40
-  request @50,95 requester-chest iron-plate=100 copper-plate=100 iron-stick=20 steel-plate=20
+  when have solar-panel >= 8
+  request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   h32: paste fast-inserter @49,95 E ghosts
   when built h32
-  recipe @47,95 assembling-machine-1 medium-electric-pole
-  game --file lua/cap.lua at=47,97 item=medium-electric-pole n=17
-  when have medium-electric-pole >= 12
-  request @50,95 requester-chest iron-plate=100 copper-plate=100
+  recipe @47,95 assembling-machine-1 iron-gear-wheel
+  game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
+  when research space-platform
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  request @50,95 requester-chest processing-unit=15 electric-engine-unit=24 low-density-structure=60
+  at +4m
+  request @50,95 requester-chest stone=1
+  recipe @47,95 assembling-machine-1 asteroid-collector
+  game --file lua/cap.lua at=47,97 item=asteroid-collector n=999
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   h33: paste fast-inserter @49,95 E ghosts
   when built h33
-  recipe @47,95 assembling-machine-1 iron-gear-wheel
-  game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
-  when have iron-gear-wheel >= 100
-  when have space-platform-foundation >= 60
-  request @50,95 requester-chest iron-plate=100 copper-plate=100 steel-plate=40 processing-unit=20 space-platform-foundation=60
+  when have asteroid-collector >= 3
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  request @50,95 requester-chest steel-plate=40 electric-engine-unit=40 low-density-structure=80
+  at +4m
+  request @50,95 requester-chest stone=1
+  recipe @47,95 assembling-machine-1 crusher
+  game --file lua/cap.lua at=47,97 item=crusher n=999
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   h34: paste fast-inserter @49,95 E ghosts
   when built h34
-  recipe @47,95 assembling-machine-1 space-platform-starter-pack
-  game --file lua/cap.lua at=47,97 item=space-platform-starter-pack n=6
-  when have space-platform-starter-pack >= 1
+  when have crusher >= 4
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
@@ -3182,14 +3246,12 @@ on col repeat 1m when research space-platform do game --file lua/collect.lua -3=
 ]
 [ # packs down, labs
   when built pa
-  request @38,46 cargo-landing-pad space-science-pack=500
-  when have space-science-pack >= 100
+  request @38,46 cargo-landing-pad space-science-pack=504
+  when have space-science-pack >= 50
   save s10
-  decon 50,49,50,49
-  at +1m
-  paste out/labrq.fkp @0,0 ghosts
-  game --file lua/wireup.lua surface=gleba
+  when have space-science-pack >= 504
   game --file lua/front.lua logistic-system space-platform-thruster
+  game --file lua/labs.lua automation-science-pack=504 logistic-science-pack=504 chemical-science-pack=504 space-science-pack=504
   when research logistic-system
   save s11
 ]

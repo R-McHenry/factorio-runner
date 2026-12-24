@@ -1980,14 +1980,19 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   game --file lua/cap.lua at=51,49 item=space-platform-foundation n=100
   game --file lua/take.lua item=steel-plate box=52,49,52,49
   when have electric-engine-unit >= 230 and have processing-unit >= 200 and have concrete >= 1000 and have steel-plate >= 1050 and have iron-gear-wheel >= 150
-  request @50,95 requester-chest iron-plate=100 copper-plate=100 steel-plate=1000 processing-unit=200 electric-engine-unit=200 pipe=100 concrete=1000
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  request @50,95 requester-chest steel-plate=1000 processing-unit=200 electric-engine-unit=200 pipe=100 concrete=1000
+  at +20m
+  request @50,95 requester-chest stone=1
+  recipe @47,95 assembling-machine-1 rocket-silo
+  game --file lua/cap.lua at=47,97 item=rocket-silo n=999
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   h78: paste fast-inserter @49,95 E ghosts
   when built h78
-  recipe @47,95 assembling-machine-1 rocket-silo
-  game --file lua/cap.lua at=47,97 item=rocket-silo n=6
   when have rocket-silo >= 1
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
