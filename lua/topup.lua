@@ -1,0 +1,23 @@
+-- a rocket loaded by hand: platform=P x=X y=Y ITEM=N ...   Called every minute.
+-- The silo's own loading sends full tonnes of one item only. This asks the robots (an item request on the standing rocket's hold) for a mixed load of
+-- what the hub of P still lacks, once the stock can fill the tonne or holds all that is missing, and launches when they have brought it.
+local kv,p=ARGS.kv,nil for _,q in pairs(game.forces.player.platforms) do if q.name==kv.platform then p=q end end
+if not (p and p.hub and p.space_location and p.space_location.name=="nauvis") then return end
+local x,y=tonumber(kv.x),tonumber(kv.y) local s=game.surfaces.nauvis
+local silo=s.find_entities_filtered{position={x,y},radius=1,type="rocket-silo"}[1] if not silo then return end
+local inv=silo.get_inventory(defines.inventory.rocket_silo_attached_cargo_unit) if not inv then rcon.print("no rocket stands, parts "..silo.rocket_parts) return end
+local asked for _,c in pairs(s.find_entities_filtered{type="item-request-proxy",position=silo.position}) do if c.proxy_target==silo then asked=c end end
+local held=inv.get_contents()
+if asked then rcon.print("robots bring") return end
+if #held>0 then local ok=silo.launch_rocket{type=defines.cargo_destination.station,station=p.hub} local o={} for _,v in pairs(held) do o[#o+1]=v.name.."="..v.count end rcon.print((ok and "up: " or "not ready: ")..table.concat(o," ")) return end
+local hub,net=p.hub.get_inventory(defines.inventory.hub_main),s.find_logistic_network_by_position(silo.position,"player") if not net then rcon.print("no network") return end
+local miss={} for k,n in pairs(kv) do k=k:gsub('"',"") if prototypes.item[k] and tonumber(n) then local m=tonumber(n)-hub.get_item_count(k) if m>0 then miss[#miss+1]={k,m,prototypes.item[k].weight} end end end
+if #miss==0 then rcon.print("all aboard") return end
+table.sort(miss,function(a,b) if a[2]*a[3]==b[2]*b[3] then return a[1]<b[1] end return a[2]*a[3]>b[2]*b[3] end)
+local kg,slots,plans,all,o=1e6,#inv,{},true,{} local lacks={}
+for _,m in ipairs(miss) do local st=prototypes.item[m[1]].stack_size local n=math.min(m[2],net.get_item_count(m[1]),math.floor(kg/m[3]),slots*st)
+ if n<m[2] then all=false lacks[#lacks+1]=m[1].."="..(m[2]-n) end
+ if n>0 then kg=kg-n*m[3] o[#o+1]=m[1].."="..n local spots={} while n>0 do local c=math.min(n,st) spots[#spots+1]={inventory=defines.inventory.rocket_silo_attached_cargo_unit,stack=#inv-slots,count=c} n=n-c slots=slots-1 end
+  plans[#plans+1]={id={name=m[1],quality="normal"},items={in_inventory=spots}} end end
+if not all and kg>1.5e5 and slots>1 then rcon.print("waits: "..table.concat(lacks," ")) return end
+s.create_entity{name="item-request-proxy",position=silo.position,force="player",target=silo,modules=plans} rcon.print("asked: "..table.concat(o," ").." ; "..math.floor(kg/1000).." kg free")

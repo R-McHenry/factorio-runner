@@ -1,0 +1,6 @@
+# The scout game only: stands still at town_runs so that things can be looked at and tried live.
+from town_runs
+[ at +600m
+  stop
+]
+end 3000m

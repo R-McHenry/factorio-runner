@@ -14,6 +14,33 @@ on empties repeat 1m when done padded do game --file spider.lua empty x=150 y=21
   at +5s
   when arrived kit-spider
   at +5s
+  game --file spider.lua requests pumpjack=1 solar-panel=2 pipe=12 medium-electric-pole=2      # the wells stand outside every roboport
+  at +60s
+  game --file spider.lua go 146,24
+  at +5s
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 104,-28
+  at +5s
+  when arrived kit-spider
+  at +5s
+  at +90s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 146,24
+  at +5s
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 150,48
+  at +5s
+  when arrived kit-spider
+  at +5s
   carry tungsten-ore 50 in @153,45 --name steel-chest --slot 1 on vulcanus
   carry tungsten-ore 50 in @153,45 --name steel-chest --slot 2 on vulcanus
   carry tungsten-ore 50 in @153,45 --name steel-chest --slot 3 on vulcanus
