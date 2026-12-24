@@ -1,0 +1,204 @@
+# written by plans.py
+from s5
+on seedi repeat 5m when have jellynut >= 40 do carry jellynut 15 in @20,94
+on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
+on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,121
+[ # the jellynut round
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +1m
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +1m
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +1m
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +1m
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +1m
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+]
+[ # oil: one well, to open its processing
+  request @50,95 requester-chest iron-plate=100 copper-plate=60 steel-plate=5 iron-gear-wheel=10 electronic-circuit=5 pipe=10
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h11: paste fast-inserter @49,95 E ghosts
+  when built h11
+  recipe @47,95 assembling-machine-1 pumpjack
+  when made pumpjack >= 1
+  request @50,95 requester-chest iron-plate=100 copper-plate=100
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h12: paste fast-inserter @49,95 E ghosts
+  when built h12
+  recipe @47,95 assembling-machine-1 iron-gear-wheel
+  op: paste out/oil.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+]
+[ # labs
+  paste out/labs3.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+]
+on keep repeat 1m when alert no-research do research plastics sulfur-processing advanced-circuit chemical-science-pack solar-energy
+research plastics
+[
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+]
+end +50m

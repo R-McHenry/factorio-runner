@@ -139,3 +139,7 @@ l.put(AT, 270, -103); l.put(FI, 268, -103, "E"); l.put(IC, 267, -103); l.put(IN,
 for q in ((268, -104), (265, -108), (265, -113), (258, -115), (271, -101)): l.put("medium-electric-pole", *q)
 for q in ((256, -117), (256, -114), (260, -117), (260, -114), (263, -114), (267, -112)): l.put("solar-panel", *q)
 l.save()
+l = Lay("labs3")      # two more at the west end of the row
+for q in (49, 45): l.put("inserter", q, 76, "E"); l.put("lab", q - 2, 76)
+l.poles(); l.save()
+l = Lay("oil"); l.put("pumpjack", 30, 120, "N"); l.poles(); l.save()

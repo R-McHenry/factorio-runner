@@ -77,6 +77,19 @@ plan("s4", "s3", [SEED,
 ], "45m")
 JN = 20
 plan("s5", "s4", [SEED + ["on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94"],
-    block("the jellynut farm: panels off the base (the reactor carries it), tower, seeds, four guns; the spider waits for the first crop; green packs wait, they eat every inserter", ask(60, 105, transport_belt=20), [G("pick_base.lua solar-panel 69,105,80,113")] + [f"  decon {c},{c}" for c in ("17,73", "17,77", "19,75", "18,77", "24,76", "28,75", "26,73")] + ["  when have solar-panel >= 6 and have inserter >= 2 and have fast-inserter >= 2", "  when robots construction idle >= 15"], load(solar_panel=6, agricultural_tower=1, inserter=2, fast_inserter=1, iron_chest=3, medium_electric_pole=5, jellynut_seed=JN, gun_turret=4, firearm_magazine=40), go(268, -108), ["  fj: paste out/farmj.fkp @0,0 ghosts", G("guns.lua rounds=10 262,-111 259,-111 270,-112 256,-111"), "  at +1m", G("wireup.lua surface=gleba"), G("putinto.lua item=jellynut-seed n=20 at=273,-103"), "  at +9m", G("take.lua item=jellynut box=266,-104,268,-101"), "  at +30s", G("spi.lua")], home(), unload(3), [G("spi.lua")], ask(60, 105, inserter=20, transport_belt=20)),
-    block("the yumako farm, in robots' reach", ["  at +2m", "  decon 29,75,29,75", "  at +30s", "  fy: paste out/farmy.fkp @0,0 ghosts", G("wireup.lua surface=gleba"), "  when built fy", "  carry yumako-seed 40 in @144,121", "  when have inserter >= 8"], paste("iron2", "i2"), ["  when built i2", "  when have inserter >= 10"], paste("copper1", "c1"), paste("copperline", "cl"), ["  carry yumako 60 in @4,94", "  when built c1", "  save s5"]),
-], "60m")
+    block("the jellynut farm: panels off the base (the reactor carries it), tower, seeds, four guns; the spider waits for the first crop; green packs wait, they eat every inserter", ask(60, 105, transport_belt=20), [G("pick_base.lua solar-panel 69,105,80,113")] + [f"  decon {c},{c}" for c in ("17,73", "17,77", "19,75", "18,77", "24,76", "28,75", "26,73")] + ["  when have solar-panel >= 6 and have inserter >= 2 and have fast-inserter >= 2", "  when robots construction idle >= 15"], load(solar_panel=6, agricultural_tower=1, inserter=2, fast_inserter=1, iron_chest=3, medium_electric_pole=5, jellynut_seed=JN, gun_turret=4, firearm_magazine=40), go(268, -108), ["  fj: paste out/farmj.fkp @0,0 ghosts", G("guns.lua rounds=10 262,-111 259,-111 270,-112 256,-111"), "  at +1m", G("wireup.lua surface=gleba"), G("putinto.lua item=jellynut-seed n=20 at=273,-103"), "  at +9m", G("take.lua item=jellynut box=266,-104,268,-101"), "  at +2m30s", G("spi.lua")], home(), unload(2), [G("spi.lua"), "  save s5"], ask(60, 105, inserter=20, transport_belt=20)),
+    block("the yumako farm, in robots' reach", ["  at +2m", "  decon 29,75,29,75", "  at +30s", "  fy: paste out/farmy.fkp @0,0 ghosts", G("wireup.lua surface=gleba"), "  when built fy", "  carry yumako-seed 40 in @144,121", "  when have inserter >= 8"], paste("iron2", "i2"), ["  when built i2", "  when have inserter >= 10"], paste("copper1", "c1"), paste("copperline", "cl"), ["  carry yumako 60 in @4,94", "  when built c1"]),
+], "36m")
+
+def courier(n, seeds=40):
+    """The spider's round to the jellynut farm: seeds there, fruit back (about seven minutes)."""
+    o = []
+    for i in range(n): o += load(jellynut_seed=seeds) + go(268, -108) + [G(f"putinto.lua item=jellynut-seed n={seeds} at=273,-103"), G("take.lua item=jellynut box=266,-104,268,-101"), "  at +2m30s"] + home() + unload(1)
+    return o
+FEED = SEED + ["on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94", "on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,121"]
+plan("s6", "s5", [FEED,
+    block("the jellynut round", courier(6)),
+    block("oil: one well, to open its processing", ask(50, 95, iron_plate=100, copper_plate=60, steel_plate=5, iron_gear_wheel=10, electronic_circuit=5, pipe=10), rehand(49, 95, "E"), job(47, 95, "pumpjack", 1), ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 iron-gear-wheel", "  op: paste out/oil.fkp @0,0 ghosts", G("wireup.lua surface=gleba")]),
+    block("labs", paste("labs3")),
+    ["on keep repeat 1m when alert no-research do research plastics sulfur-processing advanced-circuit chemical-science-pack solar-energy", "research plastics"],
+], "50m")

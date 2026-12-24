@@ -42,7 +42,7 @@ on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
   game --file lua/putinto.lua item=jellynut-seed n=20 at=273,-103
   at +9m
   game --file lua/take.lua item=jellynut box=266,-104,268,-101
-  at +30s
+  at +2m30s
   game --file lua/spi.lua
   game --file lua/spider.lua go 84,119
   at +25s
@@ -53,8 +53,9 @@ on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
   game --file lua/spider.lua go 84,119
   at +6s
   game --file lua/unload.lua
-  at +3m
+  at +2m
   game --file lua/spi.lua
+  save s5
   request @60,105 requester-chest inserter=20 transport-belt=20
 ]
 [ # the yumako farm, in robots' reach
@@ -75,7 +76,5 @@ on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
   cl: paste out/copperline.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   carry yumako 60 in @4,94
-  when built c1
-  save s5
 ]
-end +60m
+end +36m
