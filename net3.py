@@ -3,8 +3,9 @@ the coal in the north a stop of its own. Same pieces as before; nothing new but 
 from railkit import *
 import net2
 def north():
-    """A tee on the line at 430..460 and a branch north: Load coal, loop."""
-    s = Sheet(); J = tee(s, 460, net2.W2, 12); t = J["branch"]; t.fwd(2); N = {"coal": layby(t)}; t.fwd(2); r = loop(t); r.signal(); back(r, J["in_branch"][:2]); N["J"] = J; N["top"] = (r.x, r.y); return s, N
+    """A tee on the line at 430..460 and a branch north: Load steel on the way up, loop, Load coal on the way back."""
+    s = Sheet(); J = tee(s, 460, net2.W2, 12); t = J["branch"]; t.fwd(2); N = {"steel": layby(t)}; t.fwd(2); r = loop(t); r.signal(); r.fwd(2); N["coal"] = layby(r)
+    r.fwd(2); back(r, J["in_branch"][:2]); N["J"] = J; N["top"] = (r.x, r.y); return s, N
 GONE_N = [("rail-signal", 460.5, 43.5, 4)]                          # the tee's chain signal takes its place
 def south(y_turn=226, x_end=286):
     """From the stub: Drop coal, Load (plastic), then west to the oil: Load crude, loop. On the way back north: Drop crude, a depot."""
