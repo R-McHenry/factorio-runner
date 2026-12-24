@@ -27,6 +27,12 @@ if __name__=="__main__":
         for i in range(n):
             for j in range(2): l.add("gun-turret",x+3*i,y+3*j,"N")
     l.raw()
+    l=L("homeguard4")      # the field in the south-west and the iron mine in the east
+    for x,y,n in ((-34,90,3),(-14,90,3),(6,84,2),(276,-75,3),(300,-73,2),(280,-42,3),(309,-58,3),(250,-76,2)):
+        for i in range(n):
+            for j in range(2): l.add("gun-turret",x+3*i,y+3*j,"N")
+    l.raw()
+    l=L("rounds"); l.hand(24,27,"S",limit=("firearm-magazine",1200)); l.raw()      # the pipe maker of wheel m2 makes rounds from here on
     plan("s08",'''# Stage 8: the silo, the first platform and white packs.
 from s07f
 on keep repeat 10m when alert no-research do research worker-robots-speed-2 rocket-silo electric-energy-accumulators solar-energy modules quality-module research-speed-1 research-speed-2 advanced-material-processing-2
@@ -75,8 +81,12 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   save s08b
   # a rebuild says `game --file lua/autosilo.lua` before `create`: the first run did it by hand, and only then did the silo take the starter pack
   game --file lua/autosilo.lua
+  {{swap(28,28,"W","assembling-machine-1","firearm-magazine")}}
+  paste out/rounds.fkp @0,0 ghosts force
   {{mk('gun-turret',40,hand='fast-inserter')}}
   paste out/homeguard3.fkp @0,0 ghosts force
+  {{mk('gun-turret',44,hand='fast-inserter')}}
+  paste out/homeguard4.fkp @0,0 ghosts force
   {{mk('space-platform-foundation',90,hand='fast-inserter')}}
   {{mk('assembling-machine-2',4,hand='fast-inserter')}}
   {{mk('medium-electric-pole',12,hand='fast-inserter',copper_cable=40)}}

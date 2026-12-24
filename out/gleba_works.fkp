@@ -32,7 +32,7 @@ e gleba_works/30 medium-electric-pole -34,-309
 e gleba_works/31 assembling-machine-2 -37,-304 recipe=biochamber
 e gleba_works/32 requester-chest -34,-305 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":5,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":5,"index":3,"name":"nutrients","quality":"normal"},{"comparator":"=","count":1,"index":4,"name":"pentapod-egg","quality":"normal"},{"comparator":"=","count":1,"index":5,"name":"landfill","quality":"normal"}],"index":1}],"trash_not_requested":true}'
 e gleba_works/33 fast-inserter -35,-305 E
-e gleba_works/34 fast-inserter -35,-303 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"biochamber","type":"item"}}'
+e gleba_works/34 fast-inserter -35,-303 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"biochamber","type":"item"}}'
 e gleba_works/35 passive-provider-chest -34,-303
 e gleba_works/36 medium-electric-pole -34,-304
 e gleba_works/37 medium-electric-pole -42,-303

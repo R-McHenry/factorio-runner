@@ -71,7 +71,7 @@ decon -35,-305,-35,-305 on gleba
 recipe @-37,-304 assembling-machine-2 biochamber on gleba
 at +10s
 at +20s
-request @-34,-305 requester-chest iron-plate=120 electronic-circuit=30 nutrients=30 pentapod-egg=6 landfill=6 on gleba
+request @-34,-305 requester-chest iron-plate=120 electronic-circuit=30 nutrients=30 pentapod-egg=1 landfill=6 on gleba
 paste fast-inserter @-35,-305 E ghosts on gleba
 at +5m
 game --file spider.lua requests construction-robot=30 gun-turret=14 firearm-magazine=300 landfill=60 repair-pack=20 unit=g-towers
@@ -82,6 +82,7 @@ when arrived g-clear
 game --file spider.lua go -18,-318 unit=g-clear
 game --file lua/clear.lua on=gleba box=-115,-372,-86,-342
 when arrived g-chambers
+request @-34,-305 requester-chest iron-plate=20 on gleba
 e: paste out/gleba_eggs.fkp @0,0 ghosts force on gleba
 g2: paste out/gleba_guard2.fkp @0,0 ghosts force on gleba
 at +7m
@@ -98,7 +99,7 @@ request @-54,-309 requester-chest jellynut=5 jelly=50 yumako-mash=50 on gleba'''
 ON='''on hunt1 repeat 10s when done k2 do game --file lua/hunt.lua on=gleba unit=UNIT home=-44,-304 at=-45,-300 r=74 free=34 n=14 done=g-1
 on hunt2 repeat 10s when done nb do game --file lua/hunt.lua on=gleba unit=g-towers home=-44,-304 at=-100,-358 r=25 free=34 n=14 done=g-clear
 on f1 repeat 1m when done w do game --file lua/flag.lua on=gleba need=agricultural-tower:2 from=g-1 label=g-towers
-on f2 repeat 20s when done nb do game --file lua/flag.lua on=gleba need=biochamber:4 from=g-clear label=g-chambers
+on f2 repeat 20s when done nb do game --file lua/flag.lua on=gleba need=biochamber:6 from=g-clear label=g-chambers
 on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5'''
 if __name__=="__main__":
     AB=",".join(w.replace("=",":") for w in CAMP.split())+",spidertron:1"
