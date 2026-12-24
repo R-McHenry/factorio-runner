@@ -50,14 +50,14 @@ from p14a
   decon -23,-118,-23,-118
   at +1m
   paste out/_m_schest.fkp @0,0 ghosts
-  at +1m
-  game --file lua/wren_floor1.lua name=wren
-  paste out/wren_guns.fkp @0,0 ghosts on platform-1
-  game --file lua/ask.lua hub=wren firearm-magazine=400:100
-  at +6m
+  # nothing stands but the hub until it holds every part: a half built ship loses its floor faster than rockets bring it
+  game --file lua/ask.lua hub=wren space-platform-foundation=500:50 gun-turret=14:1 transport-belt=24:1 splitter=1:1 underground-belt=2:1 inserter=26:1 fast-inserter=4:1 long-handed-inserter=3:1 medium-electric-pole=20:1 solar-panel=12:1 accumulator=3:1 crusher=2:1 asteroid-collector=3:1 assembling-machine-2=3:1 electric-furnace=3:1 chemical-plant=3:1 pump=1:1 thruster=1:1 pipe=20:1 firearm-magazine=600:100 iron-plate=1000:500 ice=400:200 iron-ore=100:100 repair-pack=100:50
+  at +75m
+  save p14h
   game --file lua/wren_floor.lua name=wren
   w: paste out/wren.fkp @0,0 ghosts on platform-1
-  game --file lua/ask.lua hub=wren firearm-magazine=800:100 iron-plate=1000:500 ice=400:200 iron-ore=100:100 repair-pack=100:50 gun-turret=4:1
+  at +5m
+  game --file lua/ask.lua hub=wren firearm-magazine=800:100 iron-plate=1000:500 ice=400:200 iron-ore=100:100 repair-pack=100:50 gun-turret=4:1 space-platform-foundation=50:50
   when built w
   save p14w
 ]
