@@ -22,7 +22,7 @@ fs8 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron
 more feore11: {fe} -> fs7[0].ore_in, fs8[0].ore_in
 more coal11: {ck} -> fs7[0].fuel_in, fs8[0].fuel_in
 more feplate4: fs7[-1].p_out ->
-more feplate11: fs8[-1].p_out -> {f(ec)}
+more feplate11: -> {f(ec)}
 more cuplate9: -> {f(cb)}
 more cable11: {f(cb, "take")} -> {f(ec)}
 more circuit11: {f(ec, "take")} -> pu3.feed rate=1.1/s, pu4.feed rate=1.1/s

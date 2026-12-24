@@ -55,8 +55,11 @@ more feore12: fe_ea0.out, fe_ea1.out, fe_ea2.out, fe_ea3.out, fe_ea4.out, fe_ea5
 more feore13: fe_ec0.out, fe_ec1.out, fe_ec2.out, fe_ec3.out, fe_ec4.out, fe_ec5.out, fe_ec6.out, fe_ec7.out -> trunk2.a
 more feore14: trunk1.z -> fs9[0].ore_in, fs10[0].ore_in
 more feore15: trunk2.z -> fs11[0].ore_in
-more coal12: co_v00.out, co_v01.out -> fs9[0].fuel_in, fs10[0].fuel_in, fs11[0].fuel_in
-more feplate7: fs9[-1].p_out ->
+more coal12: co_v00.out, co_v01.out -> fs9[0].fuel_in, fs10[0].fuel_in, fs11[0].fuel_in, steel3[0].fuel_in
+more feplate7: fs8[-1].p_out ->
+more feplate11: fs9[-1].p_out ->
 more feplate3: fs10[-1].p_out ->
-more feplate9: fs11[-1].p_out ->
+steel3 = Stack<cell=SmeltCell, entity=steel-furnace, recipe=steel-plate, ore=iron-plate, fuel=coal, out=steel-plate, n=6> @(104, 22, rot 2)
+more feplate13: fs11[-1].p_out -> steel3[0].ore_in
+more steel9: steel3[-1].p_out ->
 

@@ -37,7 +37,7 @@ fs8 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron
 more feore11: fe_wa0.out, fe_wa1.out, fe_wa2.out, fe_wa3.out, fe_wa4.out, fe_wa5.out, fe_wa6.out, fe_wa7.out, fe_wb0.out, fe_wb1.out, fe_wb2.out, fe_wb3.out, fe_wb4.out, fe_wb5.out, fe_wb6.out, fe_wb7.out -> fs7[0].ore_in, fs8[0].ore_in
 more coal11: co_u0.out, co_u1.out -> fs7[0].fuel_in, fs8[0].fuel_in
 more feplate4: fs7[-1].p_out ->
-more feplate11: fs8[-1].p_out -> ec11_1.feed, ec11_2.feed
+more feplate11: -> ec11_1.feed, ec11_2.feed
 more cuplate9: -> cab11_1.feed, cab11_2.feed, cab11_3.feed
 more cable11: cab11_1.take, cab11_2.take, cab11_3.take -> ec11_1.feed, ec11_2.feed
 more circuit11: ec11_1.take, ec11_2.take -> pu3.feed rate=1.1/s, pu4.feed rate=1.1/s

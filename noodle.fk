@@ -403,6 +403,7 @@ fs11 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iro
 
 trunk1 = Trunk<item=iron-ore> @(272, -44)
 trunk2 = Trunk<item=iron-ore> @(272, -42)
+steel3 = Stack<cell=SmeltCell, entity=steel-furnace, recipe=steel-plate, ore=iron-plate, fuel=coal, out=steel-plate, n=6> @(104, 22, rot 2)
 
 
 # the long nets
@@ -467,7 +468,7 @@ net blue2: labs[-1].o4 -> labs2[0].i4
 net mil2: labs[-1].o3 -> labs2[0].i3
 net feore7: fe_k0.out, fe_k1.out, fe_l0.out, fe_l1.out, fe_m0.out, fe_m1.out, fe_n0.out, fe_n1.out -> fs5[0].ore_in
 net coal7: co_r0.out, co_r1.out -> fs5[0].fuel_in
-net feplate7: fs5[-1].p_out, fs9[-1].p_out -> ec3_1.feed, ec3_2.feed, gear7_1.feed, ec1.feed, acid.feed
+net feplate7: fs5[-1].p_out, fs8[-1].p_out -> ec3_1.feed, ec3_2.feed, gear7_1.feed, ec1.feed, acid.feed
 net cable8: cab7_1.take, cab7_2.take, cab7_3.take -> ec3_1.feed, ec3_2.feed
 net circuit7: ec3_1.take, ec3_2.take -> gi.feed, rc1.feed, rc2.feed, rc3.feed, ee1.feed, ee2.feed, pu1.feed, pu2.feed
 net gear7: gear7_1.take -> gi.feed, gb.feed
@@ -478,8 +479,8 @@ net lube: lub.out1 -> ee1.fin, ee2.fin
 net acid: acid.out1 -> pu1.fin, pu2.fin, pu3.fin, pu4.fin
 net feore9: fe_r0_0.out, fe_r0_1.out, fe_r1_0.out, fe_r1_1.out, fe_r2_0.out, fe_r2_1.out, fe_r3_0.out, fe_r3_1.out -> fs6[0].ore_in
 net coal9: co_s0_0.out, co_s0_1.out -> fs6[0].fuel_in, steel2[0].fuel_in
-net feplate9: fs6[-1].p_out, fs11[-1].p_out -> steel2[0].ore_in
-net steel9: steel2[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed, steel0.fill
+net feplate9: fs6[-1].p_out -> steel2[0].ore_in
+net steel9: steel2[-1].p_out, steel3[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed, steel0.fill
 net cuore9: cu_r0_0.out, cu_r0_1.out, cu_r1_0.out, cu_r1_1.out, cu_r2_0.out, cu_r2_1.out -> cs4[0].ore_in
 net coal10: co_t0_0.out, co_t0_1.out -> cs4[0].fuel_in
 net cuplate9: cs4[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed, cab11_1.feed, cab11_2.feed, cab11_3.feed
@@ -494,11 +495,12 @@ net white: pad.take -> labs2[0].i7
 net metal: pad.take2 -> labs2[0].i8
 net feore11: fe_wa0.out, fe_wa1.out, fe_wa2.out, fe_wa3.out, fe_wa4.out, fe_wa5.out, fe_wa6.out, fe_wa7.out, fe_wb0.out, fe_wb1.out, fe_wb2.out, fe_wb3.out, fe_wb4.out, fe_wb5.out, fe_wb6.out, fe_wb7.out -> fs7[0].ore_in, fs8[0].ore_in
 net coal11: co_u0.out, co_u1.out -> fs7[0].fuel_in, fs8[0].fuel_in
-net feplate11: fs8[-1].p_out -> ec11_1.feed, ec11_2.feed
+net feplate11: fs9[-1].p_out -> ec11_1.feed, ec11_2.feed
 net cable11: cab11_1.take, cab11_2.take, cab11_3.take -> ec11_1.feed, ec11_2.feed
 net circuit11: ec11_1.take, ec11_2.take -> pu3.feed rate=1.1/s, pu4.feed rate=1.1/s
 net feore12: fe_ea0.out, fe_ea1.out, fe_ea2.out, fe_ea3.out, fe_ea4.out, fe_ea5.out, fe_ea6.out, fe_ea7.out, fe_ea8.out, fe_ea9.out, fe_ea10.out, fe_ea11.out, fe_eb0.out, fe_eb1.out, fe_eb2.out, fe_eb3.out, fe_eb4.out, fe_eb5.out, fe_eb6.out, fe_eb7.out, fe_eb8.out, fe_eb9.out, fe_eb10.out, fe_eb11.out -> trunk1.a
 net feore13: fe_ec0.out, fe_ec1.out, fe_ec2.out, fe_ec3.out, fe_ec4.out, fe_ec5.out, fe_ec6.out, fe_ec7.out -> trunk2.a
 net feore14: trunk1.z -> fs9[0].ore_in, fs10[0].ore_in
 net feore15: trunk2.z -> fs11[0].ore_in
-net coal12: co_v00.out, co_v01.out -> fs9[0].fuel_in, fs10[0].fuel_in, fs11[0].fuel_in
+net coal12: co_v00.out, co_v01.out -> fs9[0].fuel_in, fs10[0].fuel_in, fs11[0].fuel_in, steel3[0].fuel_in
+net feplate13: fs11[-1].p_out -> steel3[0].ore_in

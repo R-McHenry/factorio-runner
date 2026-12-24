@@ -4,7 +4,7 @@ from hop import hop
 from common import limits, LIM
 OUT = {"b1": (29, 3), "b2": (26, 13), "b3": (26, 20), "b4": (29, 26), "b5": (25, 31)}
 B = lambda b, item, n: limits(x=(*OUT[b], item, n)).strip()
-SHELF = limits(a=(17,-69,'processing-unit',900), c=(-48,-12,'electric-engine-unit',400), d=(29,-58,'rocket-fuel',200), e=(31,-58,'low-density-structure',400), f=(0,-61,'concrete',1500), g=(33,-51,'advanced-circuit',300))
+SHELF = limits(a=(17,-69,'processing-unit',60), c=(-48,-12,'electric-engine-unit',400), d=(29,-58,'rocket-fuel',200), e=(31,-58,'low-density-structure',200), f=(0,-61,'concrete',1500), g=(33,-51,'advanced-circuit',300))
 AFTER = {"rocket-silo": "  paste out/s10silo.fkp @0,0 ghosts\n  save silo", "cargo-landing-pad": "  paste out/s10pad.fkp @0,0 ghosts"}
 def track(b, steps, skip=()):
     out = []
