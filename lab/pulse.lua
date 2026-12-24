@@ -1,0 +1,10 @@
+local S=game.surfaces.nauvis local o={} local function p(...) o[#o+1]=table.concat({...},' ') end
+local t=game.tick p('clock',math.floor(t/216000)..':'..math.floor(t/3600%60))
+local g={} for _,e in pairs(S.find_entities_filtered{name='entity-ghost'}) do g[e.ghost_name]=(g[e.ghost_name] or 0)+1 end local s='ghosts' for k,v in pairs(g) do s=s..' '..k..v end p(s)
+local n=S.find_entities_filtered{type='roboport',position={8,8},radius=2}[1].logistic_network p('builders',n.all_construction_robots,'idle',n.available_construction_robots,'carriers',n.all_logistic_robots,'idle',n.available_logistic_robots)
+s='stock' for _,k in pairs{'iron-plate','copper-plate','steel-plate','plastic-bar','processing-unit','low-density-structure','rocket-fuel','rocket-silo','inserter','fast-inserter','medium-electric-pole','transport-belt','rail','electronic-circuit','advanced-circuit','chemical-science-pack','military-science-pack','rocket','gun-turret','piercing-rounds-magazine','coal','battery','locomotive','fluid-wagon'} do s=s..' '..k..'='..n.get_item_count(k) end p(s)
+for _,t in pairs(game.train_manager.get_trains{}) do local c='' for _,q in pairs(t.get_contents()) do c=c..q.name..q.count end p('train',t.id,math.floor(t.front_stock.position.x)..','..math.floor(t.front_stock.position.y),t.state,'fuel',t.front_stock.get_fuel_inventory() and t.front_stock.get_fuel_inventory().get_item_count() or '?',c) end
+for _,a in pairs{{100,6,'bench0'}} do local m=S.find_entities_filtered{type='assembling-machine',position={a[1]+.5,a[2]+.5},radius=1}[1] if m then local r=m.get_recipe() local c='' for _,q in pairs(m.get_inventory(defines.inventory.crafter_input).get_contents()) do c=c..' '..q.name..q.count end p(a[3],r and r.name or '-',math.floor(m.crafting_progress*100),c) end end
+local r=S.find_entities_filtered{type='rocket-silo'}[1] if r then p('silo parts',r.rocket_parts,'status',r.status) end
+local f=game.forces.player p('research',f.current_research and f.current_research.name or 'none',math.floor(f.research_progress*100)) p('evo',game.forces.enemy.get_evolution_factor('nauvis'))
+rcon.print(table.concat(o,'\n'))

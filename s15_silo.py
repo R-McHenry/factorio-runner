@@ -1,5 +1,6 @@
 """Stage 15: the tee to the northern district is joined, the fleet grows, and the silo gets its parts."""
 from s14_north import *
+from town1 import tie
 import town3
 LEARN15 = ["inserter-capacity-bonus-2", "production-science-pack", "utility-science-pack", "worker-robots-storage-1", "low-density-structure", "electric-energy-distribution-2", "braking-force-1", "braking-force-2", "stronger-explosives-3", "productivity-module", "mining-productivity-2", "laser-turret", "speed-module", "advanced-material-processing-2", "effect-transmission", "inserter-capacity-bonus-3", "worker-robots-speed-3", "research-speed-5", "uranium-processing"]
 def begin15(name):
@@ -28,6 +29,14 @@ def limits(r):
 def spare_bay(r):
     """Nobody asks for iron plate by train: until its bay gets a better use, it is a depot."""
     x, y, h = town1.N["load_plate"][0]; r.decon(int(x) - 1, int(y) - 3, int(x) + 2, int(y), ["train-stop"]); r.go(25 * SEC); S = Sheet2(); from railkit import Turtle; Turtle(S, x, y, h).stop("Depot", manual_trains_limit=1); r.lay(S, "the plate bay is a depot"); print(S.e)
+def plastic_bay(r):
+    """The plate bay becomes Drop plastic. Its steel chests are upgraded where they stand, so the plates in them become the robots' own; the hands are turned."""
+    nose = town1.N["load_plate"][0]; S = Sheet2(); station(S, nose, "plastic-bar", "drop", keep=1, chest="passive-provider-chest", unload=False)
+    xs = [k[1] for k in S.e if k[0] == "passive-provider-chest"]; y = next(k[2] for k in S.e if k[0] == "passive-provider-chest"); x0, x1 = min(xs), max(xs)
+    r.say("chests upgraded", r.lua(f"local n=0 for _,c in pairs(game.surfaces.nauvis.find_entities_filtered{{name='steel-chest',area={{{{{x0 - 1},{y - .5}}},{{{x1 + 1},{y + .5}}}}}}}) do if c.order_upgrade{{target='passive-provider-chest',force='player'}} then n=n+1 end end rcon.print(n)"))
+    r.decon(int(x0), int(y) - 1, int(x1), int(y) + 1, ["fast-inserter", "inserter"]); r.decon(int(nose[0]), int(nose[1]) - 7, int(nose[0]) + 5, int(nose[1]) - 3, ["arithmetic-combinator", "decider-combinator"]); r.decon(int(nose[0]), int(nose[1]) - 3, int(nose[0]) + 1, int(nose[1]) - 2, ["train-stop"])
+    r.wait(lambda: r.lua(f"rcon.print(game.surfaces.nauvis.count_entities_filtered{{area={{{{{x0 - 12},{y - 8}}},{{{x1 + 2},{y + 3}}}}},to_be_deconstructed=true}}+game.surfaces.nauvis.count_entities_filtered{{area={{{{{x0 - 12},{y - 8}}},{{{x1 + 2},{y + 3}}}}},to_be_upgraded=true}})") == "0", "the plate bay cleared", every=10 * SEC, limit=20 * MIN)
+    S.put("roboport", 186, 9); S.tile(MP, 181, 9); tie(S, (181.5, 9.5), (177.5, 13.5)); r.lay(S, "Drop plastic"); r.say("open bars", r.lua(f"local n=0 for _,c in pairs(game.surfaces.nauvis.find_entities_filtered{{name='passive-provider-chest',area={{{{{x0 - 1},{y - .5}}},{{{x1 + 1},{y + .5}}}}}}}) do c.get_inventory(1).set_bar() n=n+1 end rcon.print(n)")); return S
 def smelter_posts(r):
     """The smelter's western half and its coal belt fell at 34:30 while every builder sat in the spider: guns to the south of it."""
     r.lay(defence.posts(r, [(148, 64), (166, 64), (184, 64), (205, 64), (-28, 90)]), "posts south of the smelter")
