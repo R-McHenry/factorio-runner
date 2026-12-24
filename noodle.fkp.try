@@ -9122,27 +9122,53 @@ e ~pu/b14 transport-belt 30,-77 E net=pu
 e ~pu/b15 transport-belt 31,-77 E net=pu
 e ~pu/b16 transport-belt 32,-77 E net=pu
 e ~pu/b17 transport-belt 33,-77 E net=pu
-e ~pu/b18 transport-belt 16,-67 E net=pu
-e ~pu/b19 transport-belt 17,-67 E net=pu
-e ~pu/b20 transport-belt 18,-67 net=pu
-e ~pu/b21 transport-belt 18,-68 net=pu
-e ~pu/b22 transport-belt 18,-69 net=pu
-e ~pu/b23 transport-belt 18,-70 net=pu
-e ~pu/b24 transport-belt 18,-71 net=pu
-e ~pu/b25 transport-belt 8,-64 W net=pu
-e ~pu/b26 transport-belt 7,-64 net=pu
-e ~pu/b27 transport-belt 7,-65 E net=pu
-e ~pu/b28 transport-belt 18,-65 net=pu
+e ~pu/b18 transport-belt 34,-65 W net=pu
+e ~pu/b19 transport-belt 33,-65 W net=pu
+e ~pu/b20 transport-belt 32,-65 W net=pu
+e ~pu/b21 transport-belt 25,-65 net=pu
+e ~pu/b22 transport-belt 25,-66 W net=pu
+e ~pu/b23 transport-belt 24,-66 W net=pu
+e ~pu/b24 transport-belt 23,-66 W net=pu
+e ~pu/b25 transport-belt 22,-66 W net=pu
+e ~pu/b26 transport-belt 21,-66 W net=pu
+e ~pu/b27 transport-belt 20,-66 W net=pu
+e ~pu/b28 transport-belt 19,-66 W net=pu
 e ~pu/b29 transport-belt 18,-66 net=pu
+e ~pu/b30 transport-belt 18,-67 net=pu
+e ~pu/b31 transport-belt 18,-68 net=pu
+e ~pu/b32 transport-belt 18,-69 net=pu
+e ~pu/b33 transport-belt 18,-70 net=pu
+e ~pu/b34 transport-belt 18,-71 net=pu
+e ~pu/b35 transport-belt 10,-64 net=pu
+e ~pu/b36 transport-belt 10,-65 E net=pu
+e ~pu/b37 transport-belt 11,-65 E net=pu
+e ~pu/b38 transport-belt 18,-65 net=pu
+e ~pu/b39 transport-belt 47,-61 W net=pu
+e ~pu/b40 transport-belt 46,-61 net=pu
+e ~pu/b41 transport-belt 46,-62 net=pu
+e ~pu/b42 transport-belt 46,-63 W net=pu
+e ~pu/b43 transport-belt 39,-63 W net=pu
+e ~pu/b44 transport-belt 38,-63 W net=pu
+e ~pu/b45 transport-belt 37,-63 net=pu
+e ~pu/b46 transport-belt 37,-64 net=pu
+e ~pu/b47 transport-belt 37,-65 net=pu
+e ~pu/b48 transport-belt 37,-66 W net=pu
+e ~pu/b49 transport-belt 36,-66 W net=pu
+e ~pu/b50 transport-belt 35,-66 W net=pu
+e ~pu/b51 transport-belt 34,-66 S net=pu
 e ~pu/i0 inserter 17,-69 E net=pu
 e ~pu/i1 long-handed-inserter 35,-77 W net=pu
-e ~pu/i2 long-handed-inserter 8,-62 S net=pu
+e ~pu/i2 long-handed-inserter 10,-62 S net=pu
 e ~pu/i3 long-handed-inserter 18,-73 S net=pu
-e ~pu/i4 inserter 16,-66 S net=pu
-e ~pu/u0 underground-belt 8,-65 E net=pu ug=in
-e ~pu/u1 underground-belt 12,-65 E net=pu ug=out
-e ~pu/u2 underground-belt 13,-65 E net=pu ug=in
+e ~pu/i4 inserter 13,-65 E net=pu
+e ~pu/i5 long-handed-inserter 36,-65 E net=pu
+e ~pu/i6 long-handed-inserter 47,-63 net=pu
+e ~pu/u0 underground-belt 31,-65 W net=pu ug=in
+e ~pu/u1 underground-belt 26,-65 W net=pu ug=out
+e ~pu/u2 underground-belt 12,-65 E net=pu ug=in
 e ~pu/u3 underground-belt 17,-65 E net=pu ug=out
+e ~pu/u4 underground-belt 45,-63 W net=pu ug=in
+e ~pu/u5 underground-belt 40,-63 W net=pu ug=out
 e ~rcirc/b0 transport-belt 50,-64 W net=rcirc
 e ~rcirc/b1 transport-belt 49,-64 W net=rcirc
 e ~rcirc/b2 transport-belt 48,-64 W net=rcirc
