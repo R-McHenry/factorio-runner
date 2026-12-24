@@ -41,6 +41,15 @@ def blue_belt():
 CNT = lambda it, n: {"type": "item_count", "compare_type": "or", "condition": {"first_signal": {"type": "item", "name": it}, "constant": n, "comparator": ">="}}
 TIME = lambda sec: {"type": "time", "compare_type": "or", "ticks": sec*60}
 EMPTY = [{"type": "empty", "compare_type": "or"}, INACT(15), TIME(150)]
+def refuel(n=20, below=5):
+    """coal is called for every locomotive that holds less than `below`, and the spider carries it to those that stand still"""
+    L = jl(f"""R={{}} for _,t in pairs(game.train_manager.get_trains{{}}) do for _,m in pairs{{t.locomotives.front_movers,t.locomotives.back_movers}} do for _,l in pairs(m) do
+      if t.speed==0 and l.get_fuel_inventory().get_item_count()<{below} then for _,q in pairs(S.find_entities_filtered{{name='item-request-proxy',position=l.position,radius=2}}) do q.destroy() end
+      S.create_entity{{name='item-request-proxy',position=l.position,force=F,target=l,modules={{{{id={{name='coal'}},items={{in_inventory={{{{inventory=defines.inventory.fuel,stack=0,count={n}}}}}}}}}}}}} R[#R+1]={{l.position.x,l.position.y}} end end end end""") or []
+    print("  to refuel", L)
+    if L:
+        go((20, 3)); ask(coal=60, **{"construction-robot": 20}); run(900)
+        for x, y in L: go((x+3, y)); run(900)
 def simple(p, st, item, src, dst, group, n=4000, sec=150):
     """a train of one item: waits at src for n or sec, at dst till empty or sec"""
     train(p, st, item, src, dst, group=group)
