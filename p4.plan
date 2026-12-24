@@ -1,0 +1,25 @@
+# oil out of coal: feeds, refineries, the first blue packs, lubricant, concrete, the first foundry of our own
+from p3
+[ (
+[ f1: paste out/feed1.fkp @0,0 ghosts
+  am: paste out/acidmain.fkp @0,0 ghosts
+  o: paste out/oil.fkp @0,0 ghosts
+  op: paste out/oilpw.fkp @0,0 ghosts
+  f2: paste out/feed2.fkp @0,0 ghosts
+  when built o or time >= 900m
+  when built f2 or time >= 900m
+  when built am or time >= 900m
+  save oilbuilt
+  when research chemical-science-pack
+  q: paste out/qblue.fkp @0,0 ghosts
+  when research concrete
+  w: paste out/wet.fkp @0,0 ghosts
+  when made foundry >= 2 or time >= 1200m
+]
+[ on kee1 repeat 1m when alert no-research do research electric-energy-distribution-1 plastics advanced-circuit sulfur-processing
+  on kee2 repeat 1m when alert no-research do research chemical-science-pack advanced-oil-processing concrete lubricant electric-engine
+  on kee3 repeat 1m when alert no-research do research advanced-material-processing battery robotics advanced-material-processing-2 logistic-robotics
+] )
+save p4
+stop ]
+end +1300m

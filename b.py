@@ -94,7 +94,7 @@ class Layer:
         s.add("requester-chest", x, y, **requests(ask))
         for k, (ore, made, lim) in m.items():
             s.add(ent, x + A[k][0], y + A[k][1])
-            i = I[k]; s.add("inserter", x + i[0], y + i[1], i[2], **filters([ore, fuel]))
+            i = I[k]; s.add("inserter", x + i[0], y + i[1], i[2], **filters([ore, fuel]), **below(made, lim))   # a furnace fills its own slot: stop what feeds it
             i = O[k]; s.add("inserter", x + i[0], y + i[1], i[2], **below(made, lim))
         for (cx, cy), it in zip(((-2, -2), (2, 2)), out):
             s.add("storage-chest", x + cx, y + cy, **requests({it: 1}))

@@ -1,16 +1,16 @@
 fkp 3 fq3
 e fq31 requester-chest -2,-2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"copper-ore","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"stone","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"coal","quality":"normal"}],"index":1}]}'
 e fq32 stone-furnace -1,-4
-e fq33 inserter -2,-3 S filters='[{"comparator":"=","index":1,"name":"copper-ore","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true
+e fq33 inserter -2,-3 S filters='[{"comparator":"=","index":1,"name":"copper-ore","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"copper-plate","type":"item"}}'
 e fq34 inserter -3,-4 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"copper-plate","type":"item"}}'
 e fq35 stone-furnace -4,-1
-e fq36 inserter -3,-2 E filters='[{"comparator":"=","index":1,"name":"copper-ore","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true
+e fq36 inserter -3,-2 E filters='[{"comparator":"=","index":1,"name":"copper-ore","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"copper-plate","type":"item"}}'
 e fq37 inserter -4,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"copper-plate","type":"item"}}'
 e fq38 stone-furnace 1,-2
-e fq39 inserter -1,-2 W filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true
+e fq39 inserter -1,-2 W filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"stone-brick","type":"item"}}'
 e fq310 inserter 0,-1 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"stone-brick","type":"item"}}'
 e fq311 stone-furnace -2,1
-e fq312 inserter -2,-1 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true
+e fq312 inserter -2,-1 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"steel-plate","type":"item"}}'
 e fq313 inserter -1,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"steel-plate","type":"item"}}'
 e fq314 storage-chest -4,-4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
 e fq315 storage-chest 0,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'

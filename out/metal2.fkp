@@ -1,0 +1,180 @@
+fkp 3 metal2
+e metal21 pipe -34,-49
+e metal22 pipe -35,-49
+e metal23 pipe -36,-49
+e metal24 pipe -37,-49
+e metal25 pipe -38,-49
+e metal26 pipe -39,-49
+e metal27 pipe -40,-49
+e metal28 pipe -41,-49
+e metal29 pipe -42,-49
+e metal210 pipe -43,-49
+e metal211 pipe -44,-49
+e metal212 pipe -45,-49
+e metal213 pipe -46,-49
+e metal214 pipe -47,-49
+e metal215 pipe -48,-49
+e metal216 pipe -49,-49
+e metal217 pipe -50,-49
+e metal218 pipe -51,-49
+e metal219 pipe -52,-49
+e metal220 pipe -53,-49
+e metal221 pipe -54,-49
+e metal222 pipe -55,-49
+e metal223 pipe -56,-49
+e metal224 pipe -57,-49
+e metal225 pipe -58,-49
+e metal226 pipe -59,-49
+e metal227 foundry -36,-46 S recipe=molten-iron-from-lava
+e metal228 long-handed-inserter -36,-50 filters='[{"comparator":"=","index":1,"name":"calcite","quality":"normal"}]' use_filters=true
+e metal229 fast-inserter -39,-45 E
+e metal230 fast-inserter -39,-47 E
+e metal231 transport-belt -40,-44
+e metal232 transport-belt -40,-45
+e metal233 transport-belt -40,-46
+e metal234 transport-belt -40,-47
+e metal235 underground-belt -40,-48 ug=in
+e metal236 underground-belt -40,-50 ug=out
+e metal237 transport-belt -40,-51
+e metal238 foundry -58,-46 S recipe=molten-copper-from-lava
+e metal239 long-handed-inserter -58,-50 filters='[{"comparator":"=","index":1,"name":"calcite","quality":"normal"}]' use_filters=true
+e metal240 fast-inserter -61,-45 E
+e metal241 fast-inserter -61,-47 E
+e metal242 transport-belt -62,-44
+e metal243 transport-belt -62,-45
+e metal244 transport-belt -62,-46
+e metal245 transport-belt -62,-47
+e metal246 underground-belt -62,-48 ug=in
+e metal247 underground-belt -62,-50 ug=out
+e metal248 transport-belt -62,-51
+e metal249 transport-belt -74,-52 E
+e metal250 transport-belt -73,-52 E
+e metal251 transport-belt -72,-52 E
+e metal252 transport-belt -71,-52 E
+e metal253 transport-belt -70,-52 E
+e metal254 transport-belt -69,-52 E
+e metal255 transport-belt -68,-52 E
+e metal256 transport-belt -67,-52 E
+e metal257 transport-belt -66,-52 E
+e metal258 transport-belt -65,-52 E
+e metal259 transport-belt -64,-52 E
+e metal260 transport-belt -63,-52 E
+e metal261 transport-belt -62,-52 E
+e metal262 transport-belt -61,-52 E
+e metal263 transport-belt -60,-52 E
+e metal264 transport-belt -59,-52 E
+e metal265 transport-belt -58,-52 E
+e metal266 transport-belt -57,-52 E
+e metal267 transport-belt -56,-52 E
+e metal268 transport-belt -55,-52 E
+e metal269 transport-belt -54,-52 E
+e metal270 transport-belt -53,-52 E
+e metal271 transport-belt -52,-52 E
+e metal272 transport-belt -51,-52 E
+e metal273 transport-belt -50,-52 E
+e metal274 transport-belt -49,-52 E
+e metal275 transport-belt -48,-52 E
+e metal276 transport-belt -47,-52 E
+e metal277 transport-belt -46,-52 E
+e metal278 transport-belt -45,-52 E
+e metal279 transport-belt -44,-52 E
+e metal280 transport-belt -43,-52 E
+e metal281 transport-belt -42,-52 E
+e metal282 transport-belt -41,-52 E
+e metal283 transport-belt -40,-52 E
+e metal284 transport-belt -39,-52 E
+e metal285 transport-belt -38,-52 E
+e metal286 transport-belt -37,-52 E
+e metal287 transport-belt -36,-52
+e metal288 transport-belt -36,-53
+e metal289 transport-belt -36,-54
+e metal290 transport-belt -36,-55
+e metal291 transport-belt -36,-56
+e metal292 transport-belt -36,-57
+e metal293 transport-belt -36,-58
+e metal294 transport-belt -36,-59
+e metal295 transport-belt -36,-60
+e metal296 transport-belt -36,-61
+e metal297 transport-belt -36,-62
+e metal298 transport-belt -36,-63
+e metal299 transport-belt -36,-64
+e metal2100 transport-belt -36,-65
+e metal2101 transport-belt -36,-66
+e metal2102 transport-belt -36,-67
+e metal2103 transport-belt -36,-68
+e metal2104 transport-belt -36,-69
+e metal2105 transport-belt -36,-70
+e metal2106 transport-belt -36,-71
+e metal2107 transport-belt -36,-72
+e metal2108 transport-belt -36,-73
+e metal2109 transport-belt -36,-74
+e metal2110 transport-belt -36,-75 E
+e metal2111 transport-belt -35,-75 E
+e metal2112 transport-belt -34,-75 E
+e metal2113 fast-inserter -36,-76 S filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"}]' use_filters=true
+e metal2114 fast-inserter -35,-76 S filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"}]' use_filters=true
+e metal2115 fast-inserter -34,-76 S filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"}]' use_filters=true
+e metal2116 pipe -49,-43
+e metal2117 pipe -48,-43
+e metal2118 pipe -47,-43
+e metal2119 pipe -46,-43
+e metal2120 pipe -45,-43
+e metal2121 pipe -44,-43
+e metal2122 pipe -43,-43
+e metal2123 pipe -42,-43
+e metal2124 pipe -41,-43
+e metal2125 pipe -40,-43
+e metal2126 pipe -39,-43
+e metal2127 pipe -38,-43
+e metal2128 pipe -37,-43
+e metal2129 pipe -36,-43
+e metal2130 pipe -35,-43
+e metal2131 pipe -65,-43
+e metal2132 pipe -64,-43
+e metal2133 pipe -63,-43
+e metal2134 pipe -62,-43
+e metal2135 pipe -61,-43
+e metal2136 pipe -60,-43
+e metal2137 pipe -59,-43
+e metal2138 pipe -58,-43
+e metal2139 pipe -57,-43
+e metal2140 foundry -36,-40 S recipe=casting-iron
+e metal2141 foundry -42,-40 S recipe=casting-steel
+e metal2142 foundry -48,-40 S recipe=casting-iron
+e metal2143 foundry -58,-40 S recipe=casting-copper
+e metal2144 foundry -64,-40 S recipe=casting-copper
+e metal2145 medium-electric-pole -31,-46
+e metal2146 medium-electric-pole -31,-53
+e metal2147 medium-electric-pole -38,-53
+e metal2148 medium-electric-pole -38,-61
+e metal2149 medium-electric-pole -38,-69
+e metal2150 medium-electric-pole -37,-73
+e metal2151 medium-electric-pole -41,-45
+e metal2152 medium-electric-pole -49,-48
+e metal2153 medium-electric-pole -55,-51
+e metal2154 medium-electric-pole -63,-46
+e metal2155 medium-electric-pole -61,-42
+e metal2156 medium-electric-pole -53,-45
+e metal2157 medium-electric-pole -45,-45
+e fnd1102 medium-electric-pole -28,-43
+e fnd1104 medium-electric-pole -29,-51
+e fnd1106 medium-electric-pole -29,-69
+w 0 copper metal2146 fnd1104
+w 0 copper metal2157 metal2151
+w 0 copper metal2150 metal2149
+w 0 copper metal2145 fnd1102
+w 0 copper metal2155 metal2154
+w 0 copper metal2156 metal2152
+w 0 copper metal2157 metal2152
+w 0 copper metal2145 fnd1104
+w 0 copper metal2156 metal2153
+w 0 copper metal2153 metal2152
+w 0 copper metal2146 metal2145
+w 0 copper metal2147 metal2146
+w 0 copper metal2148 metal2147
+w 0 copper metal2149 metal2148
+w 0 copper metal2157 metal2156
+w 0 copper metal2151 metal2147
+w 0 copper metal2156 metal2155
+w 0 copper metal2150 fnd1106
+w 0 copper metal2149 fnd1106

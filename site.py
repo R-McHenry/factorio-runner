@@ -206,3 +206,17 @@ tube(w, (CX + 5, CY), (15, 44)); tube(w, (CX, CY - 5), (CX + 5, CY - 1))
 tube(w, (CX, CY + 5), (18, 44)); tube(w, (CX - 5, CY), (CX - 1, CY + 5))
 polechain(w, (0, 20), (CX - 2, CY - 2))
 w.write()
+# -- 12: the second metal works, west along the same lava pipe: calcite comes and stone goes on one belt, a lane each
+g = site.layer("metal2")
+A2 = [(-36, "molten-iron-from-lava"), (-58, "molten-copper-from-lava")]
+g.line("pipe", -34, -49, -59, -49)
+for x, r in A2:
+    g.add("foundry", x, -46, "S", recipe=r)
+    g.add("long-handed-inserter", x, -50, "N", **filters(["calcite"]))
+    for y in (-45, -47): g.add("fast-inserter", x - 3, y, "E")
+    g.belt([(x - 4, -44), (x - 4, -47)]); g.add("underground-belt", x - 4, -48, "N", ug="in"); g.add("underground-belt", x - 4, -50, "N", ug="out"); g.add("transport-belt", x - 4, -51, "N")
+g.belt([(-74, -52), (-36, -52), (-36, -75), (-33 - 1, -75)])
+for x in (-36, -35, -34): g.add("fast-inserter", x, -76, "S", **filters(["stone"]))
+g.line("pipe", -49, -43, -35, -43); g.line("pipe", -65, -43, -57, -43)
+for x, r in ((-36, "casting-iron"), (-42, "casting-steel"), (-48, "casting-iron"), (-58, "casting-copper"), (-64, "casting-copper")): g.add("foundry", x, -40, "S", recipe=r)
+for x, y in ((-31, -46), (-31, -53), (-38, -53), (-38, -61), (-38, -69), (-37, -73), (-40 - 1, -45), (-49, -48), (-55, -51), (-62 - 1, -46), (-61, -42), (-53, -45), (-45, -45)): g.pole(x, y)
