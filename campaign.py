@@ -18,18 +18,18 @@ def campaign(g,b):
     if chain: port(g,*chain); run(g,1.5+len(chain)*.7)
     u=[(f[i]-cur[i])/d for i in (0,1)]; dep=(round(cur[0]-u[0]*5-3*u[1]),round(cur[1]-u[1]*5+3*u[0])); 
     def fill():
-        depot(g,*dep,50,450)
+        depot(g,*dep,110,1100)
         for k in range(16):
             run(g,1); t,m=chest(g,*dep)
-            if t>=34 and m>=400: break
+            if t>=70 and m>=700: break
         print('depot',t,m,'min',k+1,flush=True)
-    strike(g,round(cur[0]+u[0]*8),round(cur[1]+u[1]*8),10,14); fill(); b=(min(b[0],int(f[0])-60),min(b[1],int(f[1])-60),max(b[2],int(f[0])+60),max(b[3],int(f[1])+60))
+    strike(g,round(cur[0]+u[0]*8),round(cur[1]+u[1]*8),20,14); fill(); b=(min(b[0],int(f[0])-60),min(b[1],int(f[1])-60),max(b[2],int(f[0])+60),max(b[3],int(f[1])+60))
     for k in range(7):
         F=foes(g,b)
         if not F: break
         f=min(F,key=lambda q:math.dist(q,cur)); d=math.dist(f,cur); u=[(cur[i]-f[i])/d for i in (0,1)]; at=(round(f[0]+u[0]*12),round(f[1]+u[1]*12))
         if max(abs(at[0]-cur[0]),abs(at[1]-cur[1]))>52: print('out of reach',f); break
-        strike(g,*at,34 if len(F)>2 else 14,12); last=None; still=0
+        strike(g,*at,64 if len(F)>2 else 24,12); last=None; still=0
         for i in range(14):
             run(g,.3); s=see(g,*b).split('\n'); n=len(foes(g,b))
             if n==0: break

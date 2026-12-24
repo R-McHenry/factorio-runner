@@ -18,7 +18,7 @@ def port(g,*c):
 def depot(g,x,y,t,m):
     k=mag(g); L=Layout()
     pl=lambda n,q,st,s0: dict(id=dict(name=n),items=dict(in_inventory=[dict(inventory=1,stack=s0+i,count=min(st,q-st*i)) for i in range(-(-q//st))]))
-    L.at('passive-provider-chest',x,y,items=[pl('gun-turret',t,50,0),pl(k,m,100,2)]); print(L.paste(g))
+    L.at('passive-provider-chest',x,y,items=[pl('gun-turret',t,50,0),pl(k,m,100,-(-t//50))]); print(L.paste(g))
 def strike(g,x,y,n,m):
     ammo.AMMO[0]=mag(g); L=ammo.group(g,x,y,n,m); print(ammo.AMMO[0],L.paste(g))
 SEE="""local s=game.surfaces.nauvis local a={{%d,%d},{%d,%d}} local w,sp='','' for _,v in pairs(s.find_entities_filtered{force='enemy',type={'unit-spawner','turret'},area=a}) do local t=math.floor(v.position.x)..','..math.floor(v.position.y)..' ' if v.type=='turret' then w=w..v.name:sub(1,3)..t else sp=sp..t end end
