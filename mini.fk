@@ -2,13 +2,13 @@
 import Assembler from "machines.fk"
 import GunTurret from "defence.fk"
 sh_f1 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(58, 12)
-sh_f2 = Assembler<entity=assembling-machine-2, recipe=gun-turret> @(62, 12)
+sh_f2 = Assembler<entity=assembling-machine-2, recipe=flying-robot-frame> @(62, 12)
 sh_pi = Assembler<entity=assembling-machine-2, recipe=piercing-rounds-magazine> @(58, 16)
 sh_g1 = Assembler<entity=assembling-machine-2, recipe=grenade> @(62, 16)
-sh_g2 = Assembler<entity=assembling-machine-2, recipe=piercing-rounds-magazine> @(58, 5)
+sh_g2 = Assembler<entity=assembling-machine-2, recipe=construction-robot> @(58, 5)
 sh_wa = Assembler<entity=assembling-machine-2, recipe=stone-wall> @(62, 5)
 sh_m1 = Assembler<entity=assembling-machine-2, recipe=military-science-pack> @(58, 9)
-sh_f3 = Assembler<entity=assembling-machine-2, recipe=iron-gear-wheel> @(62, 9)
+sh_f3 = Assembler<entity=assembling-machine-2, recipe=flying-robot-frame> @(62, 9)
 gg0 = GunTurret @(38, -222)
 gg1 = GunTurret @(44, -216)
 gg2 = GunTurret @(44, -206)
