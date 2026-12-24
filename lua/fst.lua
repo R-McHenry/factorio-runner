@@ -1,0 +1,3 @@
+-- ARGS on=SURFACE: machines' energy and contents
+local s=game.surfaces[ARGS.kv.on] rcon.print('tick '..game.tick..' paused '..tostring(game.tick_paused)..' speed '..game.speed)
+for _,e in pairs(s.find_entities_filtered{type={'furnace','assembling-machine','accumulator'}}) do local o={} for n=1,4 do local v=e.type~='accumulator' and e.get_inventory(n) if v then for _,c in pairs(v.get_contents()) do o[#o+1]=n..':'..c.name..' '..c.count end end end rcon.print(e.name..' '..e.position.x..','..e.position.y..' energy '..math.floor(e.energy)..' prog '..(e.type~='accumulator' and e.crafting_progress or '')..' '..table.concat(o,', ')) end

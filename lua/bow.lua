@@ -3,9 +3,9 @@ local O,C='oxide-asteroid-chunk','carbonic-asteroid-chunk'
 for _,p in pairs(game.forces.player.platforms) do local s,hub=p.surface,p.hub if s and hub then local h=hub.get_inventory(defines.inventory.hub_main) local ice,car=h.get_item_count('ice'),h.get_item_count('carbon')
  local col=s.find_entities_filtered{name='asteroid-collector',position={2,-10},radius=1.5}[1] local cr=s.find_entities_filtered{name='crusher',position={1,-6.5},radius=.6}[1]
  if col and cr then col.set_filter(1,C) col.set_filter(2,O)
-  local want if ice<40 and car>=20 then want=O elseif car<40 then want=C elseif ice<300 then want=O elseif car<200 then want=C end
+  local want if ice<40 and car>=20 then want=O elseif car<40 then want=C elseif ice<200 then want=O elseif car<150 then want=C end
   local left if want then local r=want==O and 'oxide-asteroid-crushing' or 'carbonic-asteroid-crushing' local now=cr.get_recipe() if not now or now.name~=r then left=cr.set_recipe(r) for _,i in pairs(left or {}) do h.insert{name=i.name,count=i.count} end end end
   for _,q in pairs{{0.5,-8.5},{1.5,-4.5}} do local i=s.find_entities_filtered{type='inserter',position=q,radius=.4}[1] if i then
    if want and i.held_stack.valid_for_read and i.held_stack.name~=want and (i.held_stack.name==O or i.held_stack.name==C) then if h.insert(i.held_stack)>0 then i.held_stack.clear() end end
-   if want then i.use_filters=true i.set_filter(1,want) end local b=i.get_or_create_control_behavior() b.circuit_enable_disable=false end end
+   i.use_filters=true i.set_filter(1,want or 'promethium-asteroid-chunk') local b=i.get_or_create_control_behavior() b.circuit_enable_disable=false end end
   rcon.print(p.name..' ice '..ice..' carbon '..car..' -> '..tostring(want)..' bow '..serpent.line(col.get_output_inventory().get_contents()):gsub('quality = "normal"','')) end end end
