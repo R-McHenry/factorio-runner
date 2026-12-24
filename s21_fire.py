@@ -15,7 +15,7 @@ def tidy(r, n=8):
     for x, y in [(86, y) for y in range(8, 15)] + [(76, y) for y in range(-6, 6)] + [(65, y) for y in range(-5, 5)]:
         if (x, y) not in no and len(S.e) < n: S.tile("storage-chest", x, y)
     r.lay(S, "storage by the benches")
-def beads(S, no, start, run, groups, n=2, north=False):
+def beads(S, no, start, run, groups, n=2, north=False, east=False):
     """A pipe under everything from start along run (corner points), and in it, at the given places, n flame turrets that face outwards.
     groups: {leg number: [coordinate along the leg]}; the turrets of a leg face away from the house: west for a leg going up or down, south for one going across."""
     pts = [start] + run
@@ -23,11 +23,11 @@ def beads(S, no, start, run, groups, n=2, north=False):
         up = a[0] == b[0]; q = 1 if up else 0; s = 1 if b[q] > a[q] else -1; at = a
         for c in sorted(groups.get(i, []), key=lambda c: s * c):
             for off in range(0, 14):                                    # the nearest free ground
-                lo = c + off * (1 if off % 2 else -1) // 1; line = a[1 - q]; cells = {((line - k, lo + j) if up else (lo + j, line - k if north else line + k)) for j in range(2 * n) for k in range(3)}; ends = [(line, lo - 1), (line, lo + 2 * n)] if up else [(lo - 1, line), (lo + 2 * n, line)]
+                lo = c + off * (1 if off % 2 else -1) // 1; line = a[1 - q]; cells = {((line + k if east else line - k, lo + j) if up else (lo + j, line - k if north else line + k)) for j in range(2 * n) for k in range(3)}; ends = [(line, lo - 1), (line, lo + 2 * n)] if up else [(lo - 1, line), (lo + 2 * n, line)]
                 if not (cells | set(ends)) & no and not {(x + dx, y + dy) for x, y in ends for dx, dy in ((0, 0),)} & no: break
             else: print("no ground for fire at", i, c); continue
             for j in range(n):
-                if up: S.put("flamethrower-turret", line - .5, lo + 2 * j + 1, 12)
+                if up: S.put("flamethrower-turret", line + 1.5 if east else line - .5, lo + 2 * j + 1, 4 if east else 12)
                 else: S.put("flamethrower-turret", lo + 2 * j + 1, line - .5 if north else line + 1.5, 0 if north else 8)
             near, far = (ends if s > 0 else ends[::-1]); power.deep(S, no | cells, at, near); at = far; S.tile("pipe", *far); no |= cells
         if i < len(pts) - 2 or not groups.get(i): power.deep(S, no, at, b)
@@ -39,6 +39,9 @@ def ring_n(r):
     """The north, over the landing pad and the labs: a pump on the line's eastern corner, for one pipeline may span 320 tiles and this one is long enough."""
     no = power.taken(r, 100, -110, 240, 90); S = Sheet2(); S.tile("pipe", 187, 59); S.put("pump", 189, 59.5, 4); f = S.put(MP, 190.5, 65.5); q = S.tile(MP, 189, 61); S.wire(f, q)
     beads(S, no | {c for k in S.e for c in tiles(*k)}, (190, 59), [(215, 59), (215, -72), (150, -72)], {2: [200, 180, 163]}, n=3, north=True); return S
+def ring_m(r):
+    """The iron mine: the northern line goes on over it and down its eastern side."""
+    no = power.taken(r, 205, -110, 345, -10); S = Sheet2(); beads(S, no, (216, -72), [(322, -72), (322, -42)], {0: [246, 266, 300], 1: [-62, -46]}, n=3, north=True, east=True); return S
 def fuel_fix(r):
     """The bay as it is drawn now: s19f still has the one whose hands empty the locomotives."""
     S = coal_drop(); r.decon(121, 34, 122, 36, ["fast-inserter", "inserter", "steel-chest"]); r.decon(120, 36, 120, 36, ["inserter"]); r.decon(123, 35, 123, 35, ["fast-inserter"])
@@ -87,6 +90,12 @@ def whole(r, sp, w, g, limit=90):
     def ok(): w.first = left(); return not w.first
     w.until(ok, "town and mine are whole", limit=limit * MIN, hook=post(r, sp, w, g)); w.first = {}; w.later = (); r.say("left", left()); r.save("s21d")
 PORTS_N = [(300, -78), (330, -108), (352, -128), (384, -160)]
+def mine21(r, sp, w, g):
+    """Belts and poles before all else, then fire round the mine."""
+    M = ring_m(r); r.lay(M, "fire at the iron mine"); w.later = {"laser-turret", "gun-turret", "stone-furnace"}; w.want = {"repair-pack": 40}
+    left = lambda: {k: v for k, v in bill_of_ghosts(r, -75, -125, 330, 125).items() if k in ("transport-belt", "medium-electric-pole", "pipe", "pipe-to-ground", "flamethrower-turret", "electric-mining-drill", "inserter", "underground-belt", "splitter", "big-electric-pole")}
+    def ok(): w.first = left(); return not w.first
+    w.until(ok, "the mine is whole and burns", limit=90 * MIN, hook=post(r, sp, w, g)); w.first = {}; w.later = (); r.say("left", left()); r.save("s21e")
 def tower(r):
     """Green circuits off the two plate belts beside the benches: a cable machine over a circuit machine, sixty a minute and not one plate carried by air."""
     S = Sheet2(); A = "assembling-machine-2"; S.tile(A, 104, 6, 0, recipe="copper-cable"); S.tile(A, 104, 10, 0, recipe="electronic-circuit")
@@ -118,6 +127,7 @@ if __name__ == "__main__":
     r, sp, w, g = begin21(sys.argv[1]); a = sys.argv[2]
     if a == "east": east21(r, sp, w, g); a = "ship"
     if a == "ports": ports(r, sp, w, g); a = "whole"
+    if a == "mine": mine21(r, sp, w, g); a = "space"
     if a == "whole": whole(r, sp, w, g); a = "ship"
     if a == "all": fuel_fix(r); tidy(r); shop(r, w); hold(r, sp, w, g); a = "fire"
     if a == "s21a": bay_fix(r); a = "ring"
