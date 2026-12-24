@@ -9,6 +9,7 @@ from cells import *
 M, STEP = "medium-electric-pole", 48
 SIDES = dict(e=(STEP, 0), s=(0, STEP), w=(-STEP, 0), n=(0, -STEP))
 WAIT = 300
+BILL = {"roboport": 1, M: 13, "blueprint-deployer": 4, "constant-combinator": 4, "decider-combinator": 4, "area-scanner": 4}
 
 
 def cell(page=1, reserve=0):
@@ -22,7 +23,7 @@ def cell(page=1, reserve=0):
             p = c.add(f"p{k}{r}", M, sx // STEP * r, sy // STEP * r)
             c.copper(last, p), c.red(last, p)
             last = p
-    bill = {"roboport": 1, M: 13, "blueprint-deployer": 4, "constant-combinator": 4, "decider-combinator": 4, "area-scanner": 4}
+    bill = BILL
     for i, (k, (sx, sy)) in enumerate(SIDES.items()):
         y = -2 - i
         d, s, f, e = c.add(k + "dep", "blueprint-deployer", 1, y), c.add(k + "say", "constant-combinator", 2, y), None, None

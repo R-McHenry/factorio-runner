@@ -9,6 +9,7 @@
 --   signal-X, signal-Y       where, in tiles from the deployer (its tile is the blueprint's 0,0)
 --   signal-R                 quarter turns clockwise
 --   signal-P                 which page of a book (1 the first)
+--   signal-S                 shy: see below
 --   signal-C > 0             an empty deployer copies what another one on a wire with it holds:
 --                            a blueprint cannot hold itself, so the wire hands it down
 -- area-scanner (a constant combinator; its first section, switched off, holds X, Y, W, H:
@@ -18,7 +19,7 @@
 --   signal-E enemy nests and worms, signal-N things of ours that stand there
 local R, G = defines.wire_connector_id.circuit_red, defines.wire_connector_id.circuit_green
 local V = {}
-for _, l in ipairs{"X", "Y", "R", "P", "C", "W", "H", "D"} do V[l] = {type = "virtual", name = "signal-" .. l} end
+for _, l in ipairs{"X", "Y", "R", "P", "C", "W", "H", "D", "S"} do V[l] = {type = "virtual", name = "signal-" .. l} end
 local BUILD, WRECK = {type = "item", name = "construction-robot"}, {type = "item", name = "deconstruction-planner"}
 local MODE = {defines.build_mode.forced, defines.build_mode.normal, defines.build_mode.superforced}
 
@@ -88,8 +89,19 @@ local function deploy(d, mode)
   local at = {e.position.x + x, e.position.y + y}
   local made = s.build_blueprint{surface = e.surface, force = e.force, position = at, direction = r * 4,
     build_mode = MODE[mode] or MODE[1], skip_fog_of_war = false, raise_built = true}
+  local r1 = network(e, R)
+  if r1 then storage.last = storage.last or {} storage.last[r1] = game.tick end
   if #made > 0 or e.get_signal(V.C, R, G) == 0 then note("deploy", e, {p = page, dx = x, dy = y, r = r, n = #made, l = s.label}) else storage.again = (storage.again or 0) + 1 end
   return true
+end
+
+-- signal-S: a shy deployer keeps still for S ticks after any other one on its red wire has laid something, so that of many
+-- brains that see the same full stock only one spends it
+local function shy(d)
+  local s, r = d.e.get_signal(V.S, R, G), network(d.e, R)
+  if s <= 0 or not r then return false end
+  local t = storage.last and storage.last[r]
+  return t ~= nil and game.tick - t < s
 end
 
 local function wreck(d)
@@ -153,7 +165,7 @@ script.on_nth_tick(15, function(ev)
       local n = e.get_signal(BUILD, R, G)
       if n > 0 and n >= e.get_signal(V.D, R, G) then
         local page = e.get_signal(V.P, R, G)   -- another page is another order: a page may rewrite the brain that laid it
-        if d.on ~= page and deploy(d, n) then d.on = page end
+        if d.on ~= page and not shy(d) and deploy(d, n) then d.on = page end
       else d.on = false end
       local w = e.get_signal(WRECK, R, G) > 0
       if w then   -- another box is another order
@@ -172,8 +184,8 @@ end)
 
 remote.add_interface("seed", {
   -- what a player does by hand: put a blueprint string into the deployer that stands at x,y
-  import = function(x, y, text)
-    local e = game.surfaces.nauvis.find_entity("blueprint-deployer", {x + 0.5, y + 0.5})
+  import = function(x, y, text, surface)
+    local e = game.surfaces[surface or "nauvis"].find_entity("blueprint-deployer", {x + 0.5, y + 0.5})
     if not e then return "no deployer at " .. x .. "," .. y end
     return e.get_inventory(defines.inventory.chest)[1].import_stack(text)
   end,

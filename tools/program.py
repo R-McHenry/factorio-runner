@@ -11,6 +11,8 @@ import seed
 from seed import BENCHES, LIMIT, AUTO, M, Part, bench_at
 
 ON = True                # False plays the older way: the player lays the organs (run.growth)
+import lattice
+STANDING = lattice.BILL    # what the mall goes on making when the tape has run out: the next cell of the territory
 FIRST = 10               # pages 1 to 9 are cells
 STEM = (10, 9)           # the meristem's deployer
 WAIT = 600               # ticks the stock must hold the bill
@@ -199,7 +201,7 @@ def program():
     trade = {i: (b[2], b[1]) for i, b in enumerate(BENCHES) if i in (0, 1, 2, 4, 5, 7)}
     pages = []
     for k, (name, c, trades, _, cut) in enumerate(B):
-        nxt = B[k + 1][3] if k + 1 < len(B) else {}
+        nxt = B[k + 1][3] if k + 1 < len(B) else STANDING
         p = Cell()
         p.merge(c, pre="o_")
         trade.update(trades)
