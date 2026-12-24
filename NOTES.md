@@ -7,20 +7,22 @@ The job began 19:57 UTC on 24 December 2026. Rail is the base's main transport.
 **Played** means it happened in the real game (`.game/main`). **Drawn** means it exists only as a plan or script.
 Bench tests ran in a separate free game (`.game/survey`: everything researched, items free). Nothing from it entered the real run.
 
-## Where it stands (played, game minute 1775)
-- **The Line**: one-way ring drawn as double track, eastbound y=55, westbound y=51, from x -390 to x 341, with a turn at x 54.
-  Stub stations every 32 tiles on both sides, 32 stops (8 of them depots), 16 trains (loco, wagon, wagon, loco; stop limit 1).
-  Everything heavy goes by rail: iron and copper ore, plates, steel, coal, crude, plastic, sulfur, and since minute ~1640 the west works' goods
-  (processing units, low density structure, electric engines). Robots do the last stretch at home.
-- **Coal**: a 212-tile stub at x 325 leads north to a 4.3 M field at (395,-155), 20 drills.
-- **Power**: 36 MW of steam at (402,-190) between that field and the lake, used 21 to 27 MW. Two lines of big poles lead south.
-- **Works**: iron and copper smelters (118..206, 70..130; copper now on steel furnaces and partly fast belts), steel works (231,97),
-  oil works and home refineries (98..140,-24..5), red-green works (172..186,-20), blue works with labs (178..235,-45..0),
-  west works (-130..-50,124..145), rocket silo (-112,172), low density structure and robot frames beside the copper station (208..221,66..80).
-- **Robots**: about 230 logistic and 20 construction. Requester chests since minute 1546.
-- **Space**: platform *Keel* over Nauvis makes space science; about 960 packs in stock.
-- **Science**: all seven Nauvis and space packs are made: red, green, blue (45 a minute at best), military, space, production, utility.
-- **Defence**: the spidertron shells nests with explosive rockets; about 55 gun posts, about 50 laser turrets at home, coal field, iron mine, blue works, steam plant.
+## Where it stands (played, game minute 2245)
+- **The Line**: one-way ring drawn as double track, eastbound y=55, westbound y=51, x -390 to x 430 (turning loops at both ends), stub stations
+  every 32 tiles, 35 stops (8 are depots), 18 trains (engine, wagon, wagon, engine; one train to a stop). By rail: iron and copper ore, plates, steel, coal,
+  crude, plastic, sulfur, and the west works' goods. Robots do the last stretch.
+- **Iron**: two mines, 27 drills at x 291 and 40 drills on an 11 M field at (545,-70), and two smelters (x 105 and x 341, 24 steel furnaces in the new one).
+- **Copper**: one mine far west (-430..-395,217), 39 drills, and the smelter at x 169.
+- **Coal**: a 4.3 M field at (395,-155), stub at x 325.
+- **Oil**: seven southern pumpjacks with two speed modules each, two crude trains; home refineries on advanced processing with one heavy and four light crackers; west oil block.
+- **Power**: 53 to 55 steam engines at (402,-200), 48 MW at best, used 35 to 41 MW. **One plant, one water pipe: the weakest point of the base.**
+- **Works**: smelters, steel works (231,97), oil works (80..140,-26..5), red-green works (172..186,-20), blue works with labs (178..235,-45..0),
+  west works (-130..-50,124..145), rocket silo (-112,172), parts pods at home (27..70,0..25).
+- **Robots**: 223 logistic, about 210 construction. New construction robots go into the roboport at (40,30) through a requester chest and a hand.
+- **Space**: *Keel* flew to Vulcanus and back (minutes ~1936 to ~1943) and makes space science over Nauvis; its iron and the pack store are used up (needs about 1000 plates a rocket).
+- **Science**: 70 packs a minute of red, green, blue with purple or space from stock (seen at minutes 2134, 2206, 2208); purple and yellow are made at about 7 a minute each.
+  Vulcanus and Fulgora discovered; mining productivity 3, physical damage 5, inserter capacity 4 done.
+- **Defence**: the spidertron (nine shields) shells nests with explosive rockets; about 95 gun posts, about 70 lasers.
 
 ## Rebuilding
 Saves are lost with the machine. Run in this order: `s1_home.py`, `s2_rail.py`, `s3_copper.py`, `s4_redgreen.py`, then later stages.
@@ -40,10 +42,18 @@ Each script holds its functions; the calls were given one at a time from the she
 - Iron plates straight up to the platform: 1000 fit in one rocket and make 2500 packs, so Keel needs no metallic crushing and no furnace.
 
 ## What failed, and the fix
-- **Went back to a save three times.** At minute ~883 the spidertron, left beside a nest, had died: back to minute 832. At minute 1427 a raid had taken
+- **Went back to a save four times.** At minute ~883 the spidertron, left beside a nest, had died: back to minute 832. At minute 1427 a raid had taken
   52 drills and with them the coal of the power plant: back to minute 1385. All these stretches were played again differently; the lost ones do not count here.
 - **A third time**: at minute 1789 the spidertron, hurt because no repair packs were left, led biters home, where its launchers are off, and died: back to minute 1755.
   Repair packs are made now, lasers stand round its place at home, and it goes out only at good health.
+- **A fourth time**: at minute 2155 the spidertron died at the nest (-288,222): it stood still until it was at 1290 health, then waited for its robots before it left.
+  Back to minute 2124. `s32_robots_fuel.siege` looks every second, steps back from crowds and leaves at 2000 health without waiting.
+- **Raids and blackouts that were played through, not reloaded**: minutes ~1994, ~2018, ~2162 and ~2214. Each time the steam plant lost its water pipe or its coal belt.
+  The cause twice: the gun posts there were empty. `s33_cracking.rounds()` refills them now, `round33()` watches the plant and mends it.
+- After the raids only 2 construction robots were left at home, and nothing said so: item requests just stood still. Count robots, not only requests.
+- An engine out of coal on the ring stops every train behind it (minutes ~2060 and ~2188). Trains go for coal at under 12 pieces now, not under 3.
+- `plant.power_ok()` said yes in a blackout: it asked whether machines are joined, not whether the engines turn. `watts()` reads what they gave.
+- Works starved for weeks because a train had been told to skip a good that was short at the time (copper for red science, iron for the west). Undo such orders.
 - **My own rockets wrecked my workshops**: the spidertron fired explosive rockets at biters inside the base. Four requester chests, which cannot be made before
   the logistic system, and most builder robots were gone. `spider.fire(False)` keeps its launchers quiet at home.
 - The reactor ran dry twice: once jammed with spent cells, once for want of new ones. Steam replaced it.
@@ -70,5 +80,11 @@ Each script holds its functions; the calls were given one at a time from the she
 - 1690..1755 six nests cleared, second copper train, electric engines by rail, 7.2 MW more steam.
 - 1756..1789 played once and dropped (see above). 1756..1768 five nests, 23 lasers. 1770 the west's spare copper train serves the blue works: blue science back to 44 a minute.
 
+- 1789..1925 iron mine enlarged, fast belts and steel furnaces in the smelters, Keel gets engines, turrets, wings.
+- ~1936..1943 Keel to Vulcanus and back; it lost front parts for want of ammunition on the way home and was repaired.
+- 2064..2080 construction robots again, train jam at the fuel stop cleared. 2090..2124 Line east, second iron mine and smelter.
+- 2124..2155 played once and dropped. 2127..2141 five more boilers. 2150 Fulgora discovered. 2162 raid, blackout, far copper mine razed; both rebuilt by 2182.
+- 2193..2204 four nests. 2214 raid, blackout to ~2219. 2230 home refineries on advanced processing; 2237 four light crackers; 2240 pumpjack modules.
+
 ## What comes next
-Vulcanus discovery research, faster robots, more plates (fast belts, steel furnaces), more coal drills, perhaps a flight of *Keel*.
+A second power plant or a second water pipe; more purple and yellow science; iron up to Keel; the nests at (215,-211), (566,-201), (681,-27).

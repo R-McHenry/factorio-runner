@@ -66,3 +66,17 @@ def rounds(low=8, n=20):
         b = min(L, key=lambda v: math.hypot(v[0]-x, v[1]-y)); near_ = [v for v in L if math.hypot(v[0]-b[0], v[1]-b[1]) < 18]; L = [v for v in L if v not in near_]
         x, y = b; go((round(x)+3, round(y))); run(420)
     return 1
+def more_light():
+    """two more light oil crackers to the west: the first two could not keep up and the light oil stopped the refineries"""
+    p = Plan("more light"); q = lambda *t: [p.add("pipe", x, y) for x, y in t]
+    q(*[(x, -15) for x in range(80, 92)], (86, -14), (86, -13), (80, -14), (80, -13))
+    q((89, -13), (88, -13), (84, -13), (83, -13), (82, -13), (78, -13)); dive(p, 87, -13, 85, -13); dive(p, 81, -13, 79, -13)
+    q((84, -9), (78, -9)); dive(p, 85, -9, 89, -9); dive(p, 79, -9, 83, -9)
+    for x in (84, 78): p.add("chemical-plant", x, -12, N, recipe="light-oil-cracking")
+    poles(p, [(88, -11), (82, -11)]); return p
+def jack_modules():
+    """two speed modules in each of the seven southern pumpjacks"""
+    stockup({"speed-module": 14, "explosive-rocket": 600, "repair-pack": 50}, maxmin=.6)
+    n = lua("local n=0 for _,e in pairs(S.find_entities_filtered{name='pumpjack',area={{150,220},{210,260}}}) do local i=e.get_inventory(defines.inventory.mining_drill_modules) for k=1,#i do if not i[k].valid_for_read then S.create_entity{name='item-request-proxy',position=e.position,force=F,target=e,modules={{id={name='speed-module'},items={in_inventory={{inventory=defines.inventory.mining_drill_modules,stack=0,count=1},{inventory=defines.inventory.mining_drill_modules,stack=1,count=1}}}}}} n=n+1 break end end end P(n)")
+    go((172, 236)); run(500); go((186, 234)); run(500)
+    return n, jl("R={} for _,e in pairs(S.find_entities_filtered{name='pumpjack',area={{150,220},{210,260}}}) do R[#R+1]=e.get_inventory(defines.inventory.mining_drill_modules).get_item_count() end")
