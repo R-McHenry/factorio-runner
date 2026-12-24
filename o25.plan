@@ -1,0 +1,78 @@
+# O25: the real flight to Fulgora and the landing, as rehearsed in f6 and f7. Home goes on beside it.
+from o25start
+game --file lua/unask.lua name=ship
+game --file lua/nofloor.lua platform-2
+game --file platform.lua go name=ship to=fulgora
+[ at +9m
+  save o25orbit
+  game --file spider.lua drop platform=ship x=-171 y=-36 spiders=1 construction-robot=20 solar-panel=30 medium-electric-pole=20 cargo-landing-pad=1 inserter=8 transport-belt=20 fast-inserter=5 assembling-machine-2=1 passive-provider-chest=3
+  at +5s
+  game --file spider.lua drop platform=ship x=-179 y=-42 spiders=0 solar-panel=31 medium-electric-pole=60 roboport=2 storage-chest=3 inserter=6
+  at +1m
+  game --file spider.lua deploy surface=fulgora x=-171 y=-36 radius=8 label=spider-f
+  game --file spider.lua trash unrequested=no unit=spider-f
+  at +10s
+  game --file spider.lua empty x=-171 y=-36 radius=8 unit=spider-f
+  game --file spider.lua empty x=-179 y=-42 radius=8 unit=spider-f
+  at +15s
+  paste out/fulgora_s.fkp @-204,-110 ghosts on fulgora
+  at +90s
+  game --file lua/pick.lua -164,-26
+  at +15s
+  paste out/fulgora_s.fkp @-204,-110 ghosts on fulgora
+  at +90s
+  game --file lua/pick.lua -164,-26
+  at +15s
+  paste out/fulgora_s.fkp @-204,-110 ghosts on fulgora
+  at +90s
+  game --file lua/pick.lua -164,-26
+  at +15s
+  paste out/fulgora_s.fkp @-204,-110 ghosts on fulgora
+  at +90s
+  game --file lua/pick.lua -164,-26
+  at +15s
+  paste out/fulgora_s.fkp @-204,-110 ghosts on fulgora
+  at +90s
+  game --file lua/pick.lua -164,-26
+  at +15s
+  at +5s
+  paste out/fulgora_b.fkp @-204,-110 ghosts on fulgora
+  at +90s
+  game --file spider.lua go -184,-22 unit=spider-f
+  at +90s
+  game --file spider.lua go -190,-6 unit=spider-f
+  at +90s
+  game --file spider.lua go -174,-4 unit=spider-f
+  at +90s
+  game --file spider.lua go -150,-62 -128,-70 -100,-70 -62,-70 -46,-78 -45,-90 unit=spider-f
+  at +50s
+  game --file lua/vault.lua -45,-95 mark
+  at +60s
+  game --file lua/vault.lua -45,-95
+  game --file spider.lua go -46,-78 -62,-70 -100,-70 -128,-70 -150,-62 -175,-41 unit=spider-f
+  at +2m
+  paste out/fulgora_c0.fkp @-204,-110 ghosts on fulgora
+  at +15m
+  save o25c0
+  paste out/fulgora_c0.fkp @-204,-110 ghosts on fulgora
+  at +15m
+  paste out/fulgora_c.fkp @-204,-110 ghosts on fulgora
+  at +30m
+  save o25c
+  paste out/fulgora_c.fkp @-204,-110 ghosts on fulgora
+  at +30m
+  paste out/fulgora_d.fkp @-204,-110 ghosts on fulgora
+  at +90m
+  save o25d
+  paste out/fulgora_d.fkp @-204,-110 ghosts on fulgora
+  at +90m
+  paste out/fulgora_d.fkp @-204,-110 ghosts on fulgora
+  at +60m
+  paste out/fulgora.fkp @-204,-110 ghosts on fulgora
+]
+on again repeat 15m when time > 10m do paste out/full1.fkp @0,0 ghosts
+on guard repeat 15m when time > 10m do paste out/guard2.fkp @0,0 ghosts
+on box repeat 15m when time > 10m do game --file lua/only.lua -122,-60,150,120
+on saver repeat 20m when time > 5m do save o25now
+on tour repeat 5m when time > 5m do game --file lua/arm.lua x firearm-magazine=10 below=5
+end +2400m

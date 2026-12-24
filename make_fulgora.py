@@ -9,7 +9,7 @@ L = Lay(); G = Ring(L, "gold"); AM2 = "assembling-machine-2"
 X0, X1, YT, YL = -16, 44, 88, 94
 G.run([(X0, YT), (X1, YT), (X1, YL), (X0, YL)], reader=(X1, 91))
 no = ((0, YT), (1, 0), (0, -1)); so = ((0, YL), (1, 0), (0, 1)); ni = ((0, YT), (1, 0), (0, 1)); si = ((0, YL), (1, 0), (0, -1))
-G.limits.update({"iron-gear-wheel": 45, "solid-fuel": 40, "concrete": 60, "ice": 40, "steel-plate": 60, "battery": 40, "stone": 24, "advanced-circuit": 12, "copper-cable": 30, "processing-unit": 40, "low-density-structure": 12, "holmium-ore": 60,
+G.limits.update({"iron-gear-wheel": 45, "solid-fuel": 40, "concrete": 60, "ice": 40, "steel-plate": 60, "battery": 40, "stone": 24, "advanced-circuit": 12, "copper-cable": 30, "processing-unit": 40, "low-density-structure": 40, "holmium-ore": 60,
     "electronic-circuit": 40, "plastic-bar": 16, "copper-plate": 16, "iron-plate": 24, "stone-brick": 8, "iron-ore": 6, "copper-ore": 4, "coal": 4, "recycler": 3, "pipe": 24, "electric-engine-unit": 10})
 FULL = 430
 def dig(side, r):
@@ -51,6 +51,10 @@ G.asm(ni, -5, "accumulator", limit=10, machine=AM2, second=True, kind="fast-inse
 dry(ni, -2, "lightning-rod", 6)
 dry(si, 2, "electromagnetic-plant", 1); dry(si, 5, "recycler", 2); dry(si, 9, "rocket-silo", 1)
 
+# the way home for the packs: a silo at the east end, three hands lay in what a rocket is made of
+L.put("rocket-silo", 50, 91, tag="yard.silo", recipe="rocket-part", use_transitional_requests=True)
+for y, it in ((91, "processing-unit"), (92, "low-density-structure"), (93, "rocket-fuel")): G.hand(45, y, "W", "fast-inserter", items=[it], tag="silo")
+G.pole(45, 94)
 G.guard(37, 91)
 total = L.put("arithmetic-combinator", 40, 91, tag="gold.guard", arithmetic_conditions={"first_signal": {"type": "virtual", "name": "signal-each"}, "second_constant": 0, "operation": "+", "output_signal": {"type": "virtual", "name": "signal-T"}})
 G.pole(38, 89)
@@ -67,11 +71,11 @@ for i, x in enumerate((2, 11, 20)):
 PORTS = ((29, 75), (-2, 105))
 for x, y in PORTS: L.put("roboport", x, y, tag="yard.port")
 # what the ship drops lands beside the ring; three hands put on it what the first machines lack: what the ring should hold, less what it holds
-ASK = {'transport-belt': 220, 'inserter': 30, 'long-handed-inserter': 4, 'fast-inserter': 44, 'assembling-machine-2': 13, 'chemical-plant': 5, 'offshore-pump': 1, 'pipe-to-ground': 44, 'pipe': 130, 'electric-mining-drill': 15, 'medium-electric-pole': 110, 'arithmetic-combinator': 2, 'constant-combinator': 4, 'decider-combinator': 1, 'passive-provider-chest': 9, 'storage-chest': 3, 'solar-panel': 40, 'accumulator': 32, 'steel-plate': 500, 'iron-gear-wheel': 300, 'processing-unit': 100, 'concrete': 200, 'copper-cable': 600, 'stone-brick': 200, 'construction-robot': 20, 'logistic-robot': 15}
+ASK = {'transport-belt': 220, 'inserter': 30, 'long-handed-inserter': 4, 'fast-inserter': 44, 'assembling-machine-2': 13, 'chemical-plant': 5, 'offshore-pump': 1, 'pipe-to-ground': 44, 'pipe': 240, 'electric-engine-unit': 200, 'electric-mining-drill': 15, 'medium-electric-pole': 110, 'arithmetic-combinator': 2, 'constant-combinator': 4, 'decider-combinator': 1, 'passive-provider-chest': 9, 'storage-chest': 3, 'solar-panel': 40, 'accumulator': 32, 'steel-plate': 500, 'iron-gear-wheel': 300, 'processing-unit': 100, 'concrete': 200, 'copper-cable': 600, 'stone-brick': 200, 'construction-robot': 20, 'logistic-robot': 15}
 L.put("cargo-landing-pad", 28, 82, tag="yard.pad", request_filters={"sections": [{"index": 1, "filters": [dict(f, count=ASK[f["name"]]) for f in filt(list(ASK))]}]})      # a paste without wishes would wipe the pad's
 neg = L.put("arithmetic-combinator", 39, 91, tag="gold.guard", arithmetic_conditions={"first_signal": {"type": "virtual", "name": "signal-each"}, "second_constant": -1, "operation": "*", "output_signal": {"type": "virtual", "name": "signal-each"}})
 L.w += [f"w 0 green {neg}#out {L.at[35, 91]}", f"w 0 green {L.at[35, 91]} {L.at[28, 91]}"]
-SEED = ({"steel-plate": 40, "iron-gear-wheel": 30, "processing-unit": 8, "concrete": 30}, {"copper-cable": 24, "stone-brick": 8, "electronic-circuit": 20}, {"solid-fuel": 0, "holmium-ore": 0, "pipe": 20, "copper-plate": 10})
+SEED = ({"steel-plate": 40, "iron-gear-wheel": 30, "processing-unit": 8, "concrete": 30}, {"copper-cable": 24, "stone-brick": 8, "electronic-circuit": 20}, {"solid-fuel": 0, "holmium-ore": 0, "pipe": 20, "copper-plate": 10, "electric-engine-unit": 8})
 for x, want in zip((25, 28, 30), SEED):
     h = L.put("long-handed-inserter", x, 86, "N", tag="gold.seed", circuit_set_filters=True, use_filters=True)
     k = L.put("constant-combinator", x + 1 if x < 30 else 32, 86, tag="gold.seed", sections={"sections": [{"index": 1, "filters": [dict(f, type="item", count=want[f["name"]]) for f in filt([i for i in want if want[i]])]}]})
@@ -154,4 +158,4 @@ if __name__ == "__main__":
     print("solo", dict(L.write("fulgora_s", solo)))
     L.write("fulgora_a", first); L.write("fulgora_b", lambda k, e: first(k, e) or k.startswith("spark") or e["tag"] == "yard.rod" and (e["x"] > 20 or e["y"] > 100)); late = lambda k: any(t in k for t in ("in.rocket-silo", "in.electromagnetic-plant", "in.accumulator", "in.acc2", "in.iron-stick")); L.write("fulgora_c", lambda k, e: not late(k))
     # the first three recyclers: the two that void and one that digs; with three diggers and no voider the ring filled with gears and stood
-    L.write("fulgora_c0", lambda k, e: not late(k) and not (e["tag"] == "gold.dig" and not (e["y"] < 88 and e["x"] < 6))); n = L.write("fulgora"); L.write("fulgora0", lambda k, e: e["tag"].startswith("yard") or any(t in k for t in ("gold.belt", "electric-pole", "combinator"))); print(dict(n)); G.report()
+    L.write("fulgora_c0", lambda k, e: not late(k) and not (e["tag"] == "gold.dig" and not (e["y"] < 88 and e["x"] < 6))); L.write("fulgora_d", lambda k, e: "in.rocket-silo" not in k); n = L.write("fulgora"); L.write("fulgora0", lambda k, e: e["tag"].startswith("yard") or any(t in k for t in ("gold.belt", "electric-pole", "combinator"))); print(dict(n)); G.report()

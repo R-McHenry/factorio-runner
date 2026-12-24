@@ -13,7 +13,7 @@ ebelts([(x, EY) for x in range(302, EX, -1)], "W"); ebelts([(EX, y) for y in ran
 for p in (275, 282, 289, 296):
     L.pole(p, EY - 9, tag="east.line")
     for x in (p + 2, p + 5): L.put("electric-mining-drill", x, EY - 10, "S", tag="east.drills"); L.put("electric-mining-drill", x, EY - 6, "N", tag="east.drills")
-ebelts([(x, EY - 8) for x in range(276, 304)], "E"); ebelts([(304, y) for y in range(EY - 8, EY)], "S"); ebelts([(304, EY), (303, EY)], "W")
+L.pole(303, EY - 9, tag="east.line"); ebelts([(x, EY - 8) for x in range(276, 304)], "E"); ebelts([(304, y) for y in range(EY - 8, EY)], "S"); ebelts([(304, EY), (303, EY)], "W")
 EPORTS = ((81, 45), (129, 0), (177, -25), (225, -45), (270, -48))
 for x, y in EPORTS: L.put("roboport", x, y, tag="east.port")
 way = [(62, 45), (78, 47), (127, 3), (175, -22), (223, -42), (267, -46), (275, -53)]
