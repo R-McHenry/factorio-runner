@@ -38,8 +38,8 @@ def regroup(g, old, new):
     """the trains of one line put on another line's schedule"""
     import json
     rec = [dict(station=s, wait_conditions=w) for s, w in line(new)]
-    from trains import FUEL
-    return g.lua(f"""local n=0 for _,t in pairs(game.train_manager.get_trains{{surface='nauvis'}}) do if t.group=='{old}' then local s=t.get_schedule() s.group='{new}' if #(s.get_records() or {{}})==0 or n==0 then s.set_records(helpers.json_to_table([==[{json.dumps(rec)}]==])) if #(s.get_interrupts() or {{}})==0 then s.set_interrupts(helpers.json_to_table([==[{json.dumps([FUEL])}]==])) end end n=n+1 end end for _,t in pairs(game.train_manager.get_trains{{surface='nauvis'}}) do if t.group=='{new}' then t.manual_mode=true t.manual_mode=false end end rcon.print('regrouped '..n)""").strip()
+    from trains import FUEL, PARK
+    return g.lua(f"""local n=0 for _,t in pairs(game.train_manager.get_trains{{surface='nauvis'}}) do if t.group=='{old}' then local s=t.get_schedule() s.group='{new}' if #(s.get_records() or {{}})==0 or n==0 then s.set_records(helpers.json_to_table([==[{json.dumps(rec)}]==])) s.set_interrupts(helpers.json_to_table([==[{json.dumps([FUEL, PARK])}]==])) end n=n+1 end end for _,t in pairs(game.train_manager.get_trains{{surface='nauvis'}}) do if t.group=='{new}' then t.manual_mode=true t.manual_mode=false end end rcon.print('regrouped '..n)""").strip()
 def settle(g, rounds=3, m=3):
     for i in range(rounds): run(g, m); print(bridge(g), '|', light(g), '|', ghosts(g))
 def trains(g, *plan):

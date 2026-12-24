@@ -46,6 +46,7 @@ PLAN.update({      # phase C: rows 3 and 4.  Blocks with many lanes stand on eve
     (3, 4): ('iron mine 3', lambda i, j: mine(i, j, 'iron-ore', field('iron-ore'), ns=(50, 58), ss=(42, 66))),
 })
 BOX = json.load(open('challenge/box.json')) if __import__('os').path.exists('challenge/box.json') else [2, 2]
+DEPOTS = 24
 def clean(it): return it.split('#')[0]
 def stations(b):
     r = []
@@ -81,11 +82,22 @@ def make(cells, streets=None):
     for c, b in B.items():
         for side, name in stations(b): Y.station(*b.sides[side], name, stop=False)
         stops(c, b)
+    # depots: sidings on sides no station uses, where nothing of the block (nor of its neighbour's platform) stands
+    n = 0
+    for c in cells:
+        for side in 'NSWE':
+            sd = block(*c)[side]
+            if sd[:3] not in Y.segs or any(tuple(sd) == tuple(b.sides[s_[0]]) for q, b in B.items() for s_ in b.st if q == c): continue
+            g = Seg(*sd[:3]); cells_ = {(int(x//1)+i, int(y//1)+j) for a in range(S0, S3+1) for x, y in [g.at(a, OFF*sd[3])] for i in (-2, -1, 0, 1, 2) for j in (-2, -1, 0, 1, 2)}
+            occ = B[c].L.occ if c in B else {}
+            if any(k in occ for k in cells_) or n >= DEPOTS: continue
+            Y.station(*sd, 'Depot'); n += 1
+    Y.depots = n
     return Y, B
 if __name__ == '__main__':
     bx = list(map(int, sys.argv[1:3])) or BOX; cells = [(i, j) for i in range(bx[0]+1) for j in range(bx[1]+1)]
     Y, B = make(cells, box_segs(0, 0, *bx)); L = Y.out(); T = dict(L.bill())
-    print('yard', L.clash[:3], L.bill())
+    print('yard', L.clash[:3], 'depots', Y.depots, L.bill())
     for c, b in B.items():
         poles(b.L); print(c, PLAN[c][0], 'clash', b.L.clash[:4], 'dark', b.L.unpowered[:3], 'parts', b.L.pole_parts, b.notes, 'drills', getattr(b, 'drills', ''), stations(b))
         for k, v in b.L.bill().items(): T[k] = T.get(k, 0) + v
