@@ -530,7 +530,7 @@ h.write()
 # -- 34b: stone comes only with molten metal, and full stores melt none: surplus steel and copper ride the stone belt into the lava, and the first iron melter's stone gets a tap too
 h = site.layer("waste")
 h.pole(-18, -53)
-for x, i, n in ((-17, "steel-plate", 1200), (-19, "copper-plate", 900)): h.add("fast-inserter", x, -53, "N", **below(i, n, ">")); h.add("requester-chest", x, -54, **requests({i: 100}))
+h.add("inserter", -17, -53, "N", **below("stone", 1500)); h.add("requester-chest", -17, -54, **requests({"steel-plate": 100}))     # a slow hand, and only for want of stone: a fast one filled the belt and the melters stood on their stone
 h.add("fast-inserter", -29, -46, "E", **filters(["stone"]), **below("stone", 3000)); h.add("passive-provider-chest", -30, -46)
 h.write()
 # -- 35: a battery against the demolisher whose strip lies along our west side (number 4): guns at the border, each laid with its rounds. A hundred at damage 4 kill one in seven seconds (bench_guns.py)

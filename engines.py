@@ -38,3 +38,7 @@ f.add("inserter", -25, 4, "S", **filters(["logistic-robot"])); f.write()
 s = Site(); f = s.layer("arms")
 f.quad(-22, 8, {"N": ("asteroid-collector", 4), "E": ("space-platform-foundation", 900), "S": ("crusher", 3), "W": ("gun-turret", 150)},
        {"steel-plate": 100, "processing-unit": 20, "electric-engine-unit": 20, "copper-cable": 100, "low-density-structure": 40, "iron-plate": 200, "copper-plate": 100, "iron-gear-wheel": 100}, asm="assembling-machine-2"); f.write()
+# packs: its south machine (crushers) makes starter packs, two in hand. `recipe @-22,11 assembling-machine-2 space-platform-starter-pack`
+s = Site(); f = s.layer("packs")
+f.quad(-22, 8, {"N": ("asteroid-collector", 4), "E": ("space-platform-foundation", 900), "S": ("space-platform-starter-pack", 2), "W": ("gun-turret", 150)},
+       {"steel-plate": 100, "processing-unit": 20, "electric-engine-unit": 20, "copper-cable": 100, "low-density-structure": 40, "iron-plate": 200, "copper-plate": 100, "iron-gear-wheel": 100, "space-platform-foundation": 60}, asm="assembling-machine-2"); f.write()
