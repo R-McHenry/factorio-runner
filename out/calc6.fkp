@@ -1,0 +1,19 @@
+fkp 3 calc6
+e calc61 big-mining-drill 156,76 E
+e calc62 big-mining-drill 156,81 E
+e calc63 big-mining-drill 156,86 E
+e calc64 big-mining-drill 146,81 W
+e calc65 big-mining-drill 146,86 W
+e calc66 medium-electric-pole 151,78
+e calc67 medium-electric-pole 151,84
+e calc68 medium-electric-pole 152,89
+e calc24 medium-electric-pole 147,70
+e feed28 medium-electric-pole 152,94
+e feed210 medium-electric-pole 158,94
+e calc349 medium-electric-pole 160,78
+w 0 copper calc68 feed28
+w 0 copper calc68 calc67
+w 0 copper calc67 calc66
+w 0 copper calc68 feed210
+w 0 copper calc66 calc24
+w 0 copper calc66 calc349

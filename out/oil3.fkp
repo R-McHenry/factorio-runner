@@ -4,225 +4,306 @@ e oil32 medium-electric-pole 40,90
 e oil33 underground-belt 35,84 E ug=in
 e oil34 underground-belt 37,84 E ug=out
 e oil35 transport-belt 38,84 E
-e oil36 transport-belt 39,84 E
-e oil37 transport-belt 40,84 E
-e oil38 transport-belt 41,84 E
-e oil39 transport-belt 42,84 E
-e oil310 transport-belt 43,84 E
-e oil311 transport-belt 44,84 E
-e oil312 transport-belt 45,84 E
-e oil313 transport-belt 46,84 E
-e oil314 transport-belt 47,84 E
-e oil315 transport-belt 48,84 E
-e oil316 transport-belt 49,84 E
-e oil317 transport-belt 50,84 E
-e oil318 transport-belt 51,84 E
-e oil319 transport-belt 52,84 E
-e oil320 transport-belt 53,84 E
-e oil321 transport-belt 54,84 E
-e oil322 transport-belt 55,84 E
-e oil323 transport-belt 56,84 E
-e oil324 transport-belt 57,84 E
-e oil325 transport-belt 58,84 E
-e oil326 oil-refinery 42,80 S recipe=simple-coal-liquefaction
-e oil327 fast-inserter 42,83 S
-e oil328 inserter 45,79 E
-e oil329 requester-chest 46,79 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
-e oil330 pipe-to-ground 44,83
-e oil331 pipe-to-ground 44,85 S
-e oil332 medium-electric-pole 45,82
-e oil333 pipe 43,77
-e oil334 oil-refinery 50,80 S recipe=simple-coal-liquefaction
-e oil335 fast-inserter 50,83 S
-e oil336 inserter 53,79 E
-e oil337 requester-chest 54,79 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
-e oil338 pipe-to-ground 52,83
-e oil339 pipe-to-ground 52,85 S
-e oil340 medium-electric-pole 53,82
-e oil341 pipe 51,77
-e oil342 oil-refinery 58,80 S recipe=simple-coal-liquefaction
-e oil343 fast-inserter 58,83 S
-e oil344 inserter 61,79 E
-e oil345 requester-chest 62,79 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
-e oil346 pipe-to-ground 60,83
-e oil347 pipe-to-ground 60,85 S
-e oil348 medium-electric-pole 61,82
-e oil349 pipe 59,77
-e oil350 pipe 43,75
-e oil351 pipe 43,76
-e oil352 pipe 44,76
-e oil353 pipe 45,76
-e oil354 pipe 46,76
-e oil355 pipe 47,76
-e oil356 pipe 48,76
-e oil357 pipe 49,76
-e oil358 pipe 50,76
-e oil359 pipe 51,76
-e oil360 pipe 52,76
-e oil361 pipe 53,76
-e oil362 pipe 54,76
-e oil363 pipe 55,76
-e oil364 pipe 56,76
-e oil365 pipe 57,76
-e oil366 pipe 58,76
-e oil367 pipe 59,76
-e oil368 pipe 37,86
-e oil369 pipe 38,86
-e oil370 pipe 39,86
-e oil371 pipe 40,86
-e oil372 pipe 41,86
-e oil373 pipe 42,86
-e oil374 pipe 43,86
-e oil375 pipe 44,86
-e oil376 pipe 45,86
-e oil377 pipe 46,86
-e oil378 pipe 47,86
-e oil379 pipe 48,86
-e oil380 pipe 49,86
-e oil381 pipe 50,86
-e oil382 pipe 51,86
-e oil383 pipe 52,86
-e oil384 pipe 53,86
-e oil385 pipe 54,86
-e oil386 pipe 55,86
-e oil387 pipe 56,86
-e oil388 pipe 57,86
-e oil389 pipe 58,86
-e oil390 pipe 59,86
-e oil391 pipe 60,86
-e oil392 chemical-plant 44,90 recipe=heavy-oil-cracking
-e oil393 pipe 45,87
-e oil394 pipe 45,88
-e oil395 chemical-plant 44,96 recipe=light-oil-cracking
-e oil396 pipe 45,93
-e oil397 pipe 45,94
-e oil398 pipe 43,98
-e oil399 chemical-plant 50,90 recipe=heavy-oil-cracking
-e oil3100 pipe 51,87
-e oil3101 pipe 51,88
-e oil3102 chemical-plant 50,96 recipe=light-oil-cracking
-e oil3103 pipe 51,93
-e oil3104 pipe 51,94
-e oil3105 pipe 49,98
-e oil3106 pipe 43,88
-e oil3107 pipe-to-ground 44,88 W
-e oil3108 pipe-to-ground 46,88 E
-e oil3109 pipe 47,88
-e oil3110 pipe 48,88
-e oil3111 pipe 49,88
-e oil3112 pipe 42,88
-e oil3113 pipe 43,94
-e oil3114 pipe-to-ground 44,94 W
-e oil3115 pipe-to-ground 46,94 E
-e oil3116 pipe 47,94
-e oil3117 pipe 48,94
-e oil3118 pipe 49,94
-e oil3119 pipe 42,94
-e oil3120 pipe-to-ground 42,89
-e oil3121 pipe-to-ground 42,93 S
-e oil3122 pipe 43,92
-e oil3123 pipe 44,92
-e oil3124 pipe 45,92
-e oil3125 pipe 46,92
-e oil3126 pipe 47,92
-e oil3127 pipe 48,92
-e oil3128 pipe 49,92
-e oil3129 pipe 50,92
-e oil3130 pipe 51,92
-e oil3131 pipe 43,99
-e oil3132 pipe 44,99
-e oil3133 pipe 45,99
-e oil3134 pipe 46,99
-e oil3135 pipe 47,99
-e oil3136 pipe 48,99
-e oil3137 pipe 49,99
-e oil3138 pipe 43,100
-e oil3139 chemical-plant 44,102 recipe=plastic-bar
-e oil3140 inserter 46,102 E
-e oil3141 requester-chest 47,102 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
-e oil3142 fast-inserter 42,102 E
-e oil3143 passive-provider-chest 41,102
-e oil3144 chemical-plant 50,102 recipe=plastic-bar
-e oil3145 pipe 49,100
-e oil3146 inserter 48,102 W
-e oil3147 fast-inserter 52,102 W
-e oil3148 passive-provider-chest 53,102
-e oil3149 medium-electric-pole 52,100
-e oil3150 chemical-plant 56,90 recipe=steam-condensation
-e oil3151 pipe-to-ground 50,94 W
-e oil3152 pipe-to-ground 52,94 E
-e oil3153 pipe 53,94
-e oil3154 pipe 53,93
-e oil3155 pipe 53,92
-e oil3156 pipe 54,92
-e oil3157 pipe 55,92
-e oil3158 medium-electric-pole 47,90
-e oil3159 medium-electric-pole 47,96
-e oil3160 medium-electric-pole 46,100
-e oil3161 medium-electric-pole 53,90
-e oil3162 medium-electric-pole 41,104
-e oil3163 pipe 55,88
-e oil3164 pipe 56,88
-e oil3165 pipe 57,88
-e oil3166 pipe 58,88
-e oil3167 pipe 59,88
-e oil3168 pipe 35,53
-e oil3169 pipe 36,53
-e oil3170 pipe 37,53
-e oil3171 pipe 38,53
-e oil3172 pipe 39,53
-e oil3173 pipe 39,54
-e oil3174 pipe 39,55
-e oil3175 pipe 39,56
-e oil3176 pipe 39,57
-e oil3177 pipe 39,58
-e oil3178 pipe 39,59
-e oil3179 pipe 40,59
-e oil3180 pipe 41,59
-e oil3181 pipe 42,59
-e oil3182 pipe 43,59
-e oil3183 pipe 44,59
-e oil3184 pipe 45,59
-e oil3185 pipe 46,59
-e oil3186 pipe 47,59
-e oil3187 pipe 48,59
-e oil3188 pipe 49,59
-e oil3189 pipe 50,59
-e oil3190 pipe 51,59
-e oil3191 pipe 52,59
-e oil3192 pipe 53,59
-e oil3193 pipe 54,59
-e oil3194 pipe 55,59
-e oil3195 pipe 56,59
-e oil3196 pipe 57,59
-e oil3197 pipe 58,59
-e oil3198 pipe 59,59
-e oil3199 pipe 60,59
-e oil3200 pipe 61,59
-e oil3201 pipe 61,60
-e oil3202 pipe-to-ground 61,61
-e oil3203 pipe-to-ground 61,71 S
-e oil3204 pipe 61,72
-e oil3205 pipe 61,73
-e oil3206 pipe 61,74
-e oil3207 pipe 61,75
-e oil3208 pipe 61,76
-e oil3209 pipe-to-ground 61,77
-e oil3210 pipe-to-ground 61,87 S
-e oil3211 pipe 61,88
-e oil3212 pipe 60,88
-e oil3213 medium-electric-pole 41,83
+e oil36 fast-inserter 37,83 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"coal","type":"item"}}'
+e oil37 passive-provider-chest 37,82
+e oil38 fast-inserter 38,83 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"coal","type":"item"}}'
+e oil39 passive-provider-chest 38,82
+e oil310 oil-refinery 42,80 S recipe=coal-liquefaction
+e oil311 fast-inserter 45,79 E
+e oil312 requester-chest 46,79 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e oil313 pipe-to-ground 44,83
+e oil314 pipe-to-ground 44,85 S
+e oil315 medium-electric-pole 45,82
+e oil316 pipe 43,77
+e oil317 pipe-to-ground 41,74
+e oil318 pipe-to-ground 41,77 S
+e oil319 pipe 42,83
+e oil320 pipe 42,84
+e oil321 pipe 40,83
+e oil322 oil-refinery 50,80 S recipe=coal-liquefaction
+e oil323 fast-inserter 53,79 E
+e oil324 requester-chest 54,79 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e oil325 pipe-to-ground 52,83
+e oil326 pipe-to-ground 52,85 S
+e oil327 medium-electric-pole 53,82
+e oil328 pipe 51,77
+e oil329 pipe-to-ground 49,74
+e oil330 pipe-to-ground 49,77 S
+e oil331 pipe 50,83
+e oil332 pipe 50,84
+e oil333 pipe 48,83
+e oil334 oil-refinery 58,80 S recipe=coal-liquefaction
+e oil335 fast-inserter 61,79 E
+e oil336 requester-chest 62,79 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e oil337 pipe-to-ground 60,83
+e oil338 pipe-to-ground 60,85 S
+e oil339 medium-electric-pole 61,82
+e oil340 pipe 59,77
+e oil341 pipe-to-ground 57,74
+e oil342 pipe-to-ground 57,77 S
+e oil343 pipe 58,83
+e oil344 pipe 58,84
+e oil345 pipe 56,83
+e oil346 medium-electric-pole 39,82
+e oil347 pipe 41,73
+e oil348 pipe 42,73
+e oil349 pipe 43,73
+e oil350 pipe 44,73
+e oil351 pipe 45,73
+e oil352 pipe 46,73
+e oil353 pipe 47,73
+e oil354 pipe 48,73
+e oil355 pipe 49,73
+e oil356 pipe 50,73
+e oil357 pipe 51,73
+e oil358 pipe 52,73
+e oil359 pipe 53,73
+e oil360 pipe 54,73
+e oil361 pipe 55,73
+e oil362 pipe 56,73
+e oil363 pipe 57,73
+e oil364 pipe 58,73
+e oil365 pipe 59,73
+e oil366 pipe 60,73
+e oil367 pipe 61,73
+e oil368 pipe 62,73
+e oil369 pipe 63,73
+e oil370 pipe 64,73
+e oil371 pipe 43,76
+e oil372 pipe 44,76
+e oil373 pipe 45,76
+e oil374 pipe 46,76
+e oil375 pipe 47,76
+e oil376 pipe 48,76
+e oil377 pipe 49,76
+e oil378 pipe 50,76
+e oil379 pipe 51,76
+e oil380 pipe 52,76
+e oil381 pipe 53,76
+e oil382 pipe 54,76
+e oil383 pipe 55,76
+e oil384 pipe 56,76
+e oil385 pipe 57,76
+e oil386 pipe 58,76
+e oil387 pipe 59,76
+e oil388 pipe-to-ground 60,76 W
+e oil389 pipe-to-ground 62,76 E
+e oil390 pipe 63,76
+e oil391 pipe 63,77
+e oil392 pipe 63,78
+e oil393 pipe 63,79
+e oil394 pipe 63,80
+e oil395 pipe 63,81
+e oil396 pipe 63,82
+e oil397 pipe 63,83
+e oil398 pipe 63,84
+e oil399 pipe 63,85
+e oil3100 pipe 63,86
+e oil3101 pipe 61,86
+e oil3102 pipe 62,86
+e oil3103 pipe-to-ground 55,83 E
+e oil3104 pipe-to-ground 49,83 W
+e oil3105 pipe-to-ground 47,83 E
+e oil3106 pipe-to-ground 41,83 W
+e oil3107 pipe 39,83
+e oil3108 pipe-to-ground 39,84
+e oil3109 pipe-to-ground 39,88 S
+e oil3110 pipe 39,89
+e oil3111 pipe 40,89
+e oil3112 pipe 41,89
+e oil3113 pipe-to-ground 41,90
+e oil3114 pipe-to-ground 41,98 S
+e oil3115 pipe 41,99
+e oil3116 pipe 42,99
+e oil3117 pipe-to-ground 43,84 W
+e oil3118 pipe-to-ground 45,84 E
+e oil3119 pipe-to-ground 47,84 W
+e oil3120 pipe-to-ground 49,84 E
+e oil3121 pipe-to-ground 51,84 W
+e oil3122 pipe-to-ground 57,84 E
+e oil3123 pipe 46,84
+e oil3124 pipe-to-ground 46,85
+e oil3125 pipe-to-ground 46,89 S
+e oil3126 pipe 46,90
+e oil3127 pipe 46,91
+e oil3128 pipe 37,86
+e oil3129 pipe 38,86
+e oil3130 pipe 39,86
+e oil3131 pipe 40,86
+e oil3132 pipe 41,86
+e oil3133 pipe 42,86
+e oil3134 pipe 43,86
+e oil3135 pipe 44,86
+e oil3136 pipe 45,86
+e oil3137 pipe 46,86
+e oil3138 pipe 47,86
+e oil3139 pipe 48,86
+e oil3140 pipe 49,86
+e oil3141 pipe 50,86
+e oil3142 pipe 51,86
+e oil3143 pipe 52,86
+e oil3144 pipe 53,86
+e oil3145 pipe 54,86
+e oil3146 pipe 55,86
+e oil3147 pipe 56,86
+e oil3148 pipe 57,86
+e oil3149 pipe 58,86
+e oil3150 pipe 59,86
+e oil3151 pipe 60,86
+e oil3152 chemical-plant 44,90 recipe=heavy-oil-cracking
+e oil3153 pipe 45,87
+e oil3154 pipe 45,88
+e oil3155 chemical-plant 44,96 recipe=light-oil-cracking
+e oil3156 pipe 45,93
+e oil3157 pipe 45,94
+e oil3158 pipe 43,98
+e oil3159 chemical-plant 50,90 recipe=heavy-oil-cracking
+e oil3160 pipe 51,87
+e oil3161 pipe 51,88
+e oil3162 chemical-plant 50,96 recipe=light-oil-cracking
+e oil3163 pipe 51,93
+e oil3164 pipe 51,94
+e oil3165 pipe 49,98
+e oil3166 pipe 43,88
+e oil3167 pipe-to-ground 44,88 W
+e oil3168 pipe-to-ground 46,88 E
+e oil3169 pipe 47,88
+e oil3170 pipe 48,88
+e oil3171 pipe 49,88
+e oil3172 pipe 42,88
+e oil3173 pipe 43,94
+e oil3174 pipe-to-ground 44,94 W
+e oil3175 pipe-to-ground 46,94 E
+e oil3176 pipe 47,94
+e oil3177 pipe 48,94
+e oil3178 pipe 49,94
+e oil3179 pipe 42,94
+e oil3180 pipe-to-ground 42,89
+e oil3181 pipe-to-ground 42,93 S
+e oil3182 pipe 43,92
+e oil3183 pipe 44,92
+e oil3184 pipe 45,92
+e oil3185 pipe 46,92
+e oil3186 pipe 47,92
+e oil3187 pipe 48,92
+e oil3188 pipe 49,92
+e oil3189 pipe 50,92
+e oil3190 pipe 51,92
+e oil3191 pipe 43,99
+e oil3192 pipe 44,99
+e oil3193 pipe 45,99
+e oil3194 pipe 46,99
+e oil3195 pipe 47,99
+e oil3196 pipe 48,99
+e oil3197 pipe 49,99
+e oil3198 pipe 43,100
+e oil3199 chemical-plant 44,102 recipe=plastic-bar
+e oil3200 inserter 46,102 E
+e oil3201 requester-chest 47,102 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e oil3202 fast-inserter 42,102 E
+e oil3203 passive-provider-chest 41,102
+e oil3204 chemical-plant 50,102 recipe=plastic-bar
+e oil3205 pipe 49,100
+e oil3206 inserter 48,102 W
+e oil3207 fast-inserter 52,102 W
+e oil3208 passive-provider-chest 53,102
+e oil3209 medium-electric-pole 52,100
+e oil3210 chemical-plant 56,90 recipe=steam-condensation
+e oil3211 pipe-to-ground 50,94 W
+e oil3212 pipe-to-ground 52,94 E
+e oil3213 pipe 53,94
+e oil3214 pipe 53,93
+e oil3215 pipe 53,92
+e oil3216 pipe 54,92
+e oil3217 pipe 55,92
+e oil3218 medium-electric-pole 47,90
+e oil3219 medium-electric-pole 47,96
+e oil3220 medium-electric-pole 46,100
+e oil3221 medium-electric-pole 53,90
+e oil3222 medium-electric-pole 41,104
+e oil3223 pipe 55,88
+e oil3224 pipe 56,88
+e oil3225 pipe 57,88
+e oil3226 pipe 58,88
+e oil3227 pipe 59,88
+e oil3228 pipe 35,53
+e oil3229 pipe 36,53
+e oil3230 pipe 37,53
+e oil3231 pipe 38,53
+e oil3232 pipe 39,53
+e oil3233 pipe 39,54
+e oil3234 pipe 39,55
+e oil3235 pipe 39,56
+e oil3236 pipe 39,57
+e oil3237 pipe 39,58
+e oil3238 pipe 39,59
+e oil3239 pipe 40,59
+e oil3240 pipe 41,59
+e oil3241 pipe 42,59
+e oil3242 pipe 43,59
+e oil3243 pipe 44,59
+e oil3244 pipe 45,59
+e oil3245 pipe 46,59
+e oil3246 pipe 47,59
+e oil3247 pipe 48,59
+e oil3248 pipe 49,59
+e oil3249 pipe 50,59
+e oil3250 pipe 51,59
+e oil3251 pipe 52,59
+e oil3252 pipe 53,59
+e oil3253 pipe 54,59
+e oil3254 pipe 55,59
+e oil3255 pipe 56,59
+e oil3256 pipe 57,59
+e oil3257 pipe 58,59
+e oil3258 pipe 59,59
+e oil3259 pipe 60,59
+e oil3260 pipe 61,59
+e oil3261 pipe 62,59
+e oil3262 pipe 63,59
+e oil3263 pipe 64,59
+e oil3264 pipe 65,59
+e oil3265 pipe 66,59
+e oil3266 pipe 66,60
+e oil3267 pipe-to-ground 66,61
+e oil3268 pipe-to-ground 66,71 S
+e oil3269 pipe 66,72
+e oil3270 pipe 66,73
+e oil3271 pipe 66,74
+e oil3272 pipe 66,75
+e oil3273 pipe 66,76
+e oil3274 pipe 66,77
+e oil3275 pipe 66,78
+e oil3276 pipe 66,79
+e oil3277 pipe 66,80
+e oil3278 pipe 66,81
+e oil3279 pipe 66,82
+e oil3280 pipe 66,83
+e oil3281 pipe 66,84
+e oil3282 pipe 66,85
+e oil3283 pipe 66,86
+e oil3284 pipe 66,87
+e oil3285 pipe 66,88
+e oil3286 pipe 65,88
+e oil3287 pipe 64,88
+e oil3288 pipe 63,88
+e oil3289 pipe 62,88
+e oil3290 pipe 61,88
+e oil3291 pipe 60,88
+e oil3292 medium-electric-pole 41,84
 e oil269 medium-electric-pole 33,83
-w 0 copper oil3160 oil3159
-w 0 copper oil3213 oil332
-w 0 copper oil3159 oil3158
-w 0 copper oil3160 oil3149
-w 0 copper oil3161 oil3158
-w 0 copper oil3159 oil3149
-w 0 copper oil3162 oil3160
-w 0 copper oil3158 oil32
-w 0 copper oil3213 oil32
-w 0 copper oil340 oil332
-w 0 copper oil348 oil340
-w 0 copper oil3161 oil340
-w 0 copper oil3213 oil269
+w 0 copper oil3292 oil346
+w 0 copper oil3220 oil3219
+w 0 copper oil3292 oil315
+w 0 copper oil346 oil315
+w 0 copper oil3219 oil3218
+w 0 copper oil3220 oil3209
+w 0 copper oil3221 oil3218
+w 0 copper oil346 oil269
+w 0 copper oil3292 oil32
+w 0 copper oil3219 oil3209
+w 0 copper oil3222 oil3220
+w 0 copper oil3218 oil32
+w 0 copper oil327 oil315
+w 0 copper oil339 oil327
+w 0 copper oil3221 oil327
