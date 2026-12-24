@@ -2,13 +2,8 @@ from rg
 [ # iron for steel, the trunks north, coal
   l2: paste out/labs2.fkp @0,0 ghosts
   when made steel-plate >= 20
-  i3: paste out/iron3.fkp @0,0 ghosts
-  i3d: paste out/iron3d.fkp @0,0 ghosts
   p4: paste out/port4.fkp @0,0 ghosts
-  when built i3
-  pl3: paste out/plate3.fkp @0,0 ghosts
   br: paste out/brick.fkp @0,0 ghosts
-  when built pl3
   tr: paste out/trunks.fkp @0,0 ghosts
   c3: paste out/coal3.fkp @0,0 ghosts
   when built tr

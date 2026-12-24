@@ -95,6 +95,14 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   mc: paste out/mall2c.fkp @0,0 ghosts
   m3: paste out/mall3.fkp @0,0 ghosts
   when built i2b
+  i3: paste out/iron3.fkp @0,0 ghosts       # iron first: a line pays for itself in three minutes
+  i3d: paste out/iron3d.fkp @0,0 ghosts
+  when built i3
+  pl3: paste out/plate3.fkp @0,0 ghosts
+  gf: paste out/gearfeed.fkp @0,0 ghosts
+  when built gf and built pl3
+  decon 22,1,22,1
+  decon 25,1,25,1
   cu2: paste out/copper2b.fkp @0,0 ghosts
   p2: paste out/power2.fkp @0,0 ghosts
   when built c2 and built cu2
@@ -117,7 +125,7 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   s0t: paste out/st0.fkp @0,0 ghosts
   gb: paste out/gearbox.fkp @0,0 ghosts
   m4: paste out/mall4.fkp @0,0 ghosts
-  when built s0t
+  when built s0t and have coal >= 125
   carry coal 20 in @61,0
   carry coal 20 in @63,0
   carry coal 20 in @65,0

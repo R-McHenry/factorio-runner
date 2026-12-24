@@ -94,4 +94,12 @@ for x, a, b, c in ((53, 55, 51, 50), (59, 57, 61, 62)): w.mid(AM2, x, -18, 0, re
 w.begin("concrete"); ptg(27, -24, 37, -24); ptg(38, -24, 47, -24); w.mid(AM2, 49, -24, W, recipe="concrete"); w.req(49, -21, stone_brick=20, iron_ore=4); w.hand(49, -22, S); w.hand(49, -26, S); w.add(STORE, 49, -27)
 w.begin("brick"); w.req(70, -14, stone=40, coal=5); w.hand(70, -15, S); w.add("stone-furnace", 70, -17); w.hand(72, -17, W); w.add(STORE, 73, -17); w.hand(70, -13, N); w.add("stone-furnace", 70, -12); w.hand(72, -12, W); w.add(STORE, 73, -12)
 w.begin("silo"); w.mid("rocket-silo", 62, -28, 0, recipe="rocket-part"); w.req(62, -22, processing_unit=10, low_density_structure=10, rocket_fuel=10); w.hand(62, -23, S, FAST)
-NORTH = "wells refine gas water trunks coal3 port4 steel taps0 engines ec plastic sulfur rc blue port5 crack lube fuel ec2 pu taps lds concrete brick silo".split()
+w.begin("silob"); w.mid(AM2, 53, -28, 0, recipe="rocket-silo")   # its chests are filled while the study runs
+SILOCH = []
+for x, d in ((51, W), (55, E)):
+    for y in (-29, -28, -27): w.hand(x, y, d, FAST); w.add("iron-chest", x + DV[d][0], y); SILOCH.append((x + DV[d][0], y))
+w.hand(53, -26, N); w.add(STORE, 53, -25)
+w.begin("found"); FOUND = [30, 34, 38, 42, 46, 50]               # six for the platform's floor, one for the pack
+for x in FOUND: w.mid(AM2, x, -11, 0, recipe="space-platform-foundation"); w.hand(x, -13, N, FAST); w.add("iron-chest", x, -14); w.hand(x, -9, N)
+w.run([(29, -8), (53, -8)]); w.hand(54, -8, W, FAST); w.mid(AM2, 56, -8, 0, recipe="space-platform-starter-pack"); w.hand(56, -10, N, FAST); w.add("iron-chest", 56, -11); w.hand(58, -8, W); w.add(STORE, 59, -8)
+NORTH = "wells refine gas water trunks coal3 port4 steel taps0 engines ec plastic sulfur rc blue port5 crack lube fuel ec2 pu taps lds concrete brick silob found silo".split()

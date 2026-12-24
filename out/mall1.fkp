@@ -6,24 +6,24 @@ w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
 w 0 copper s/m5 s/m6
 w 0 copper s/m3 s/m5
-w 0 copper s/m4123 s/m0
-w 0 copper s/m4121 s/m4122
-w 0 copper s/m4118 s/m4119
-w 0 copper s/m4119 s/m4120
-w 0 copper s/m4120 s/m4121
-w 0 copper s/m4122 s/m4123
-w 0 copper s/m4125 s/m4121
-w 0 copper s/m4124 s/m4125
-w 0 copper s/m4127 s/m4128
-w 0 copper s/m4130 s/m4131
-w 0 copper s/m4131 s/m2
-w 0 copper s/m4126 s/m4127
-w 0 copper s/m4128 s/m4129
-w 0 copper s/m4129 s/m4130
-w 0 copper s/m4135 s/m5
-w 0 copper s/m4132 s/m4134
-w 0 copper s/m4132 s/m4133
-w 0 copper s/m4132 s/m4135
+w 0 copper s/m4220 s/m0
+w 0 copper s/m4218 s/m4219
+w 0 copper s/m4215 s/m4216
+w 0 copper s/m4216 s/m4217
+w 0 copper s/m4217 s/m4218
+w 0 copper s/m4219 s/m4220
+w 0 copper s/m4222 s/m4218
+w 0 copper s/m4221 s/m4222
+w 0 copper s/m4224 s/m4225
+w 0 copper s/m4227 s/m4228
+w 0 copper s/m4228 s/m2
+w 0 copper s/m4223 s/m4224
+w 0 copper s/m4225 s/m4226
+w 0 copper s/m4226 s/m4227
+w 0 copper s/m4232 s/m5
+w 0 copper s/m4229 s/m4231
+w 0 copper s/m4229 s/m4230
+w 0 copper s/m4229 s/m4232
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -50,21 +50,21 @@ e s/m485 fast-inserter 25,1 S filters='[{"comparator":"=","index":1,"name":"iron
 e s/m486 long-handed-inserter 26,1
 e s/m487 inserter 27,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"electronic-circuit","type":"item"}}'
 e s/m488 passive-provider-chest 27,9
-e s/m4118 medium-electric-pole -8,-34
-e s/m4119 medium-electric-pole -4,-26
-e s/m4120 medium-electric-pole 0,-18
-e s/m4121 medium-electric-pole 0,-9
-e s/m4122 medium-electric-pole 5,-2
-e s/m4123 medium-electric-pole 5,7
-e s/m4124 medium-electric-pole -12,-7
-e s/m4125 medium-electric-pole -3,-7
-e s/m4126 medium-electric-pole -25,51
-e s/m4127 medium-electric-pole -20,44
-e s/m4128 medium-electric-pole -17,37
-e s/m4129 medium-electric-pole -12,30
-e s/m4130 medium-electric-pole -4,26
-e s/m4131 medium-electric-pole 4,24
-e s/m4132 medium-electric-pole 24,4
-e s/m4133 medium-electric-pole 29,7
-e s/m4134 medium-electric-pole 24,1
-e s/m4135 medium-electric-pole 21,12
+e s/m4215 medium-electric-pole -8,-34
+e s/m4216 medium-electric-pole -4,-26
+e s/m4217 medium-electric-pole 0,-18
+e s/m4218 medium-electric-pole 0,-9
+e s/m4219 medium-electric-pole 5,-2
+e s/m4220 medium-electric-pole 5,7
+e s/m4221 medium-electric-pole -12,-7
+e s/m4222 medium-electric-pole -3,-7
+e s/m4223 medium-electric-pole -25,51
+e s/m4224 medium-electric-pole -20,44
+e s/m4225 medium-electric-pole -17,37
+e s/m4226 medium-electric-pole -12,30
+e s/m4227 medium-electric-pole -4,26
+e s/m4228 medium-electric-pole 4,24
+e s/m4229 medium-electric-pole 24,4
+e s/m4230 medium-electric-pole 29,7
+e s/m4231 medium-electric-pole 24,1
+e s/m4232 medium-electric-pole 21,12
