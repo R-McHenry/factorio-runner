@@ -9,7 +9,7 @@ AM2 = ["advanced-circuit", "engine-unit", "pump", "storage-tank", "electric-furn
 T2 = {"advanced-circuit": 15, "engine-unit": 6, "inserter": 15, "chemical-science-pack": 30, "logistic-science-pack": 30, "automation-science-pack": 20}
 def ptg(b, x, y, d): return E(b, "pipe-to-ground", x, y, d)       # d: the side its open end looks to
 def rows(b):
-    B = Brain(b); B.crafter(5, s7.AM1, .5, s7.T1, "assembling-machine-1"); a2 = B.crafter(10, AM2, .75, T2, "assembling-machine-2", reads=True)
+    B = Brain(b); B.crafter(5, s7.AM1, .5, s7.T1, "assembling-machine-1"); a2 = B.crafter(10, AM2, .75, T2, "assembling-machine-2", reads=True, direction=4, out_y=1)      # turned: its fluid port looks east
     B.furnace(25, s7.STEEL, 2, s7.TF, "steel-furnace"); B.furnace(20, s7.STONE, 1, s7.TS, "stone-furnace"); s7.stockwire(b, B); return B, a2
 def fluids(b, B, a2):
     P = {}
@@ -40,12 +40,11 @@ def fluids(b, B, a2):
     # its outputs: acid from the left port into the tank, lubricant from the right one
     b.add("pump", -.5, 2, 8, fluid_filter="sulfuric-acid"); pipes(b, [(-1, 3), (-1, 4)]); tk = E(b, "storage-tank", -4, 2, w=3, h=3)
     b.add("pump", 1.5, 2, 8, fluid_filter="lubricant"); pipes(b, [(1, 3), (1, 5), (11, 5)])
-    # assembler 2's port at -10,8 and its row of valves: water, acid, lubricant from the north, light oil from the south
-    pipes(b, [(-10, 8), (1, 8)]); pipes(b, [(-6, -7), (-6, 5)]); pipes(b, [(-2, 5), (-2, 5)])
-    w = [B.valve((x+.5, 7), 8, f, dxy, 10 if f == "sulfuric-acid" else 300 if f == "water" else 30) for x, f, dxy in ((-6, "water", (-5, 6)), (-2, "sulfuric-acid", (-3, 6)), (1, "lubricant", (0, 6)))]
+    # assembler 2's port looks east at -8,10. The pump there is its one-way door: at a change of recipe a machine pushes what is in its box back into the pipe,
+    # and with no way back it is voided. Behind it the row of valves: water, acid, lubricant from the north, light oil from the south
+    b.add("pump", -7, 10.5, 12); pipes(b, [(-6, 10), (-6, 8), (1, 8)]); pipes(b, [(-6, -7), (-6, 5)]); pipes(b, [(-2, 5), (-2, 5)])
+    w = [B.valve((x+.5, 7), 8, f, dxy, 6 if f == "sulfuric-acid" else 300 if f == "water" else 30) for x, f, dxy in ((-6, "water", (-5, 6)), (-2, "sulfuric-acid", (-3, 6)), (1, "lubricant", (0, 6)))]
     w.append(B.valve((-3.5, 10), 0, "light-oil", (-2, 9), 20)); t = B.pulse(0, 9, 1, 9); b.wire(t, 3, w[3], 1)
-    # an acid box holds only one pulse, so what is left goes back to the tank, which always has room
-    bk = b.add("pump", -.5, 7, 0, fluid_filter="sulfuric-acid", control_behavior=dict(circuit_enabled=True, circuit_condition=dict(first_signal=sig("sulfuric-acid"), comparator="=", constant=0))); pipes(b, [(-1, 5), (-1, 5)]); b.wire(bk, 2, w[2], 2)
     pipes(b, [(-4, 11), (-4, 11)]); ptg(b, -3, 11, 12); ptg(b, 6, 11, 4); ptg(b, 7, 11, 12); ptg(b, 11, 11, 4); pipes(b, [(12, 11), (12, 11)])
     ptg(b, 12, 10, 8); ptg(b, 12, 5, 0); ptg(b, 12, 4, 8); ptg(b, 12, -5, 0); pipes(b, [(10, -6), (12, -6)])
     j = find(-9, 7); b.wire(a2["chest"], 2, j, 2); b.wire(j, 2, w[0], 2); b.wire(a2["machine"], 1, w[0], 1)
@@ -62,7 +61,6 @@ def whole():
         if k in cells: print("  !! twice at", k, cells[k], e["name"])
         cells[k] = e["name"]
     return b
-OLD = [(1, -3), (1, -4), (2, -4), (3, -4), (4, -4), (5, -4), (6, -4), (7, -4)]                       # step 8's gas pipes at the port: out first, a shared pipe must start empty
 def orders(g, b, **k):
     """what the building needs, said after the paste"""
     n = s7.count(b); have = lambda x: int(g.lua(f"rcon.print(S.count_entities_filtered{{name='{x}'}})")); st = Hand(g).stock()
@@ -75,11 +73,10 @@ if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[2] == "go":
         import play; play.fill(g, play.RESEARCH)
         g.until("F.technologies['advanced-oil-processing'].researched and F.technologies['lubricant'].researched and F.technologies['processing-unit'].researched", 36000, 60, "studies for the fluids")
-        for x, y in OLD: g.lua(f"local e=S.find_entity('pipe',{{{x+.5},{y+.5}}}) if e then e.order_deconstruction(F) end")
-        g.until("(function() for _,p in pairs{{1.5,-2.5},{1.5,-3.5},{2.5,-3.5},{3.5,-3.5},{4.5,-3.5},{5.5,-3.5},{6.5,-3.5},{7.5,-3.5}} do if S.find_entity('pipe',p) then return false end end return true end)()", 600, 5, "old pipes out")
+        strip(g, b, "{{-12,-23},{18,12}}"); g.lua("S.find_entity('assembling-machine-2',{-9.5,10.5}).direction=4")
         g.paste(b); tidy(g, b); orders(g, b); built(g, 14400, "fluid works"); g.save("s09")
         # pumps set down before their wires ran open for a moment: the shared pipes come up once more, now that all is wired
-        for area in ("{{1.1,-8.9},{1.9,-4.1}}", "{{-9.9,8.1},{1.9,8.9}}"):
+        for area in ("{{1.1,-8.9},{1.9,-4.1}}", "{{-5.9,8.1},{1.9,10.9}}"):
             g.lua(f"for _,e in pairs(S.find_entities_filtered{{name='pipe',area={area}}}) do e.order_deconstruction(F) end")
             g.until(f"S.count_entities_filtered{{name='pipe',area={area}}}==0", 300, 2, "shared pipe up")
         g.paste(b); built(g, 600, "shared pipes relaid"); targets(g, 5, decider_combinator=2, constant_combinator=1, pipe_to_ground=0, pipe=20); targets(g, 10, pump=0, storage_tank=0); g.save("s09")

@@ -13,9 +13,13 @@ Recipes are switched by circuit from the network's stock. Standard map and kit (
 ## Buildings standing (limit one each)
 reactor, heat exchanger, steam turbine, offshore pump, roboport, spidertron, assembler 1, stone furnace, lab, burner drill (coal).
 **Raised:** electric drills 1 -> 2 at 3h02: the kit's copper ore was gone and copper plates were asked for (real stall); one on iron, one on copper.
+Added at one each: assembler 2, steel furnace (9h), pumpjack, refinery, chemical plant (14h), storage tank (28h).
+**Raised:** electric drills 2 -> 3 at 24h40: the iron drill's ground was mined out, iron plates at 0 (real stall); two on iron, one on copper.
+**Raised:** pumps to 11 between 27h and 29h12. The stall was seen on the bench first, not waited for in the real run: with one plant and one assembler 2, the refinery jams on whichever oil is not used, and a second fluid cannot reach a port that holds the first. Three valves and a one-way door at the plant, four and a door at assembler 2, two at the plant's outlets.
 From the kit, standing at the start: six solar panels, two accumulators (to come down to one each).
 
 ## Log (game time)
+- 14:00 oil works; 17:56 first blue packs; 24:40 iron drill moved, a second one; 29:12 advanced oil with fluid switching.
 - 0:12 plant built; 0:47 red science; 2:28 iron line; 3:02 circuit network; 3:06 copper line; 5:07 control block runs assembler and furnace.
 
 ## Rebuild
@@ -23,6 +27,9 @@ From the kit, standing at the start: six solar panels, two accumulators (to come
 A replay from the kit has not been done yet; `06_fix.py` was a one-time repair.
 
 ## Learned
+- **A machine pushes what is in its fluid box back into the pipe when its recipe changes**, and a recipe whose only fluid is water joins both input ports of a plant, so water ran out of the second. An open pump right at the port stops both: the leftover is voided.
+- Pumps built before their wires run open for a moment. A shared pipe has to be taken up and relaid once everything is wired.
+- A recipe chosen while its fluid cannot come holds its machine for ever (lubricant waiting for a refinery jammed on gas). Fluid recipes get only some of six turns of a slow clock (`phase`).
 - One port, several fluids, no flush pump: a valve pump lets in one 20-unit pulse at a time while the machine holds little of it, shuts six seconds before a switch, and the machine drinks the pipe empty (under 2 s at any length). A machine's own box takes four runs' worth and is voided by the recipe change.
 - A plant's left port is water in every two-fluid recipe; a recipe with one fluid takes it at either port.
 - A refinery with `read_contents` shows its fluids on the wire: its box only fills when the pipe behind it is full, a level gauge without a tank.
