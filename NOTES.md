@@ -48,14 +48,21 @@ What was changed from the standard start: nothing. No item was made by script in
 | ~47 | recycling researched; the sorter on Fulgora runs for real; first holmium ore on its ring |
 | 48:40 | **coal out, all 40 generators cold.** New: solar field, coal under the labs, latch retuned |
 | 50:30 | 102 solar panels, 52 accumulators; iron, copper and oil roads mended |
+| 52-54 | Fulgora: EM plant, superconductor, supercapacitor and the **electromagnetic science pack** researched; four EM plants work; 274 packs in its store |
+| 54:20 | a hole of three belts in the southern steel line had stopped engines, structure, robots, all of it; closed (see below) |
+| ~54:30 | **a rocket silo built on Fulgora** out of what the scrap yard keeps (lubricant from the heavy-oil sea, 200 electric engines); its first rocket stood ready soon after |
+| 55:45 | the colony at (-245,180) destroyed (5 nests) by rows of 16-22 guns |
+| 56:20 | **the western copper (1.75M under 16 drills, 500 belts) reaches the smelter**, days before the northern copper runs dry |
 
-47 rockets launched by 50 h. Science made: red 22.9k, green 22.4k, blue 14.9k, plus black, white, purple, yellow in smaller lots.
+47 rockets launched by 50 h, 57 by 56 h. Science made: red 22.9k, green 22.4k, blue 14.9k, plus black, white, purple, yellow in smaller lots.
 
 ## Order of what was pasted live since 12:48
 Everything is in `out/NAME.fkp`; `python -m fk paste out/NAME.fkp @0,0 ghosts --sim`:
 coal60, limits3, guards, of_1..of_5, oil3, of_pipe, of_jacks, of_guard, of_6, platform Kite + ship_floor, requesters, copper120, relief2, iron_in, plastic4, taps, shops, accus | (24 h, blackout) | cut of the coal grid,
 grid1, grid2, grid4, grid3 | (30:21) | east_guard, coal3, solid, sulfur2, sulfur2b, chests, ship.fkp on platform-2 + the hub's wire, sulfur3, speed modules in 11 northern copper drills, lay17, feed, radars, fuel2, fuel3, floor fix |
 Fulgora: yard_f, ring_f, scrap, keep_f, (second flight) keep2, holm | (48:40) solar_0..2, coal5, repairs by re-pasting ncu_belt, ncu_guard, farfast, far_mine, far_guard, far_4, raid1, of_guard, of_pipe, of_jacks.
+(50 h on) solar_3..8 + solar_link, west_cu.py: wcu_bridge, wcu_a, wcu_b (a), wcu_ga, wcu_base; packtap, pierce; erf (rocket fuel in the east, second way into the silo) | wcu_ra0, ra2, ra4, ra5 (the colony), wcu_road_depot, wcu2_port, wcu2_pw, wcu2_g1, wcu2_g2, wcu2_mine, wcu_road |
+Fulgora: flube, fshop, frfuel + lua/frf.lua, fsilo, fsilo_feed (fcirc drawn, not placed). (a) wcu_b's two far ports, wcu_mine, wcu_gb/gc/gm belong to the first try, which was lost: do not paste.
 Do not paste `far_belt` again: it is the old, slower belt, and marks the standing one for a change down.
 
 ## Scripts and plans since then
@@ -81,3 +88,11 @@ Do not paste `far_belt` again: it is the old, slower belt, and marks the standin
   ghosts of what dies are switched off (`force.create_ghost_on_entity_death=false`), so nobody flies out unasked. With that, 8 builders lived where 10 had died in two minutes.
 - The game runs 30 to 60 minutes a minute, also while one thinks. `game.speed` holds: 3 to think, 10 to build. Found late; much ore and many turrets went for nothing.
 - Outposts of four turrets do not last at evolution 0.6; 28 at once, with the rounds ordered every few seconds, took the oil field back.
+- **54:20, all of the base idle and every gate content.** Three belts and one furnace gone at (71..73,80): the steel line. Rings showed every other item at its setpoint, so nothing looked wrong; the one item with *no* line in the ring's reading was the fault.
+  Reading for a ring: look for what is missing from the list, not for what is low. `lua/makers.lua` (makers by status and first missing thing) showed it at once: ten recipes, one word.
+- With no builders left nothing can be mended, and builders need steel. `lua/feedset.lua steel-plate 40` let ring 1's feeder put the store's steel on the loop; 25 game minutes later 40 builders stood.
+- `pause ITEM x` with a word that is no number shut nine red-circuit makers (my slip, two minutes of real time). `on=N` gives back the setpoint: red circuits 50, structure 60, foundation 100.
+- Western copper, first try (52 h): mine at y=216 inside the reach of a big worm (38). Lost. Second: y=230, no worm reaches it. Worms shoot guns, not belts or drills; what kills a mine is the units, and those stop at guns that have rounds.
+- Builders fly straight, not along the road: a new colony under the diagonal took about 40 of them. `lua/peril.lua` says which robots fly near which foe.
+- A port ghost that vanishes each time: a stage pasted with `force` over it. The guns of wcu2_g1 stood on the port's cells.
+- A big pole feeds only the cells at its feet: ports need a medium pole beside them. Pasting a pole again cuts wires its stage does not name.
