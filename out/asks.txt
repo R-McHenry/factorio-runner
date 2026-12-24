@@ -1,0 +1,11 @@
+plant/steam_e            consumer plant/e1.steam                     60.000/s port
+plant/steam_e            consumer plant/e2.steam                     60.000/s port
+plant/steam_e            driver   plant/east.steam                  103.093/s port
+plant/steam_e            total    103.093/s
+plant/steam_w            consumer plant/w1.steam                     60.000/s port
+plant/steam_w            consumer plant/w2.steam                     60.000/s port
+plant/steam_w            driver   plant/west.steam                  103.093/s port
+plant/steam_w            total    103.093/s
+water                    consumer plant.water                       206.180/s port
+water                    driver   pump.out                          206.180/s port
+water                    total    206.180/s

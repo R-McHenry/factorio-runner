@@ -1,0 +1,24 @@
+plant: 18 instances, 23 ports, 3 nets, 20 entities
+  plant $fuel  = uranium-fuel-cell
+  plant $below  = 650
+  plant/reactor fuel $fuel = uranium-fuel-cell
+  plant/reactor $entity  = nuclear-reactor
+  plant/reactor $fuel  = uranium-fuel-cell
+  plant/reactor $spent  = depleted-uranium-fuel-cell
+  plant/reactor $sig  = signal-T
+  plant/reactor/m entity $entity = nuclear-reactor
+  plant/reactor/m fuel $fuel = uranium-fuel-cell
+  plant/west $entity  = heat-exchanger
+  plant/west/m entity $entity = heat-exchanger
+  plant/east $entity  = heat-exchanger
+  plant/east/m entity $entity = heat-exchanger
+  plant/w1 $entity  = steam-turbine
+  plant/w1/m entity $entity = steam-turbine
+  plant/w2 $entity  = steam-turbine
+  plant/w2/m entity $entity = steam-turbine
+  plant/e1 $entity  = steam-turbine
+  plant/e1/m entity $entity = steam-turbine
+  plant/e2 $entity  = steam-turbine
+  plant/e2/m entity $entity = steam-turbine
+  pump $entity  = offshore-pump
+  pump/m entity $entity = offshore-pump
