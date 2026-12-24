@@ -83,3 +83,23 @@ See the log at the end; "stands" means built by robots in the played save, "draw
 | o8now | 30h20 | turrets round the outer mines; relief for copper ore; thruster studied |
 | o9now | 31h05 | **the eastern iron line (16 drills, 430 belts), the sun field (200 panels)**; Fulgora discovered; 117 construction robots |
 | o10now | 31h47 | blue ring on fast belts; 490 iron plates, 250 copper plates, 25 red circuits a minute, the best so far; 6,100 white packs, 21 rockets |
+| o11-o14now | 33h45 | the southern oil field (7 pumpjacks, 290 tiles of pipe), the coal line from the pit, two more solid-fuel plants and two rocket-fuel makers |
+| o15-o18now | 36h50 | the core ring fed from the eastern iron too; the white ring on fast belts; ship hull with collectors, guns, thruster; production and utility packs (120 each) |
+| o21now, o22now | 39h07 | a third row on the north copper; 42 rockets, 12,700 white packs; most of Fulgora's cargo in the ship's hold |
+| o23 (from o22b) | 40h01 | **played three times.** Raids had killed all construction robots at home while 40 lay in the ship. First try: the spidertron walked into the raid and died, the silo fell. Second: robots flew to the far mines one by one and died. Third, kept: robots down from the ship to the pad, ghosts only near home first (`lua/only.lua`), turrets armed, then the rest: 60 robots, nothing missing at 40h35 |
+
+## Fulgora: rehearsed on copies of the real save, not yet flown in the real game
+
+- Benches `b10` (all free) and `f1`, `f2`, `f3` (a copy of the real save, the cargo still missing given free). They are not the real run.
+- Each save has its own Fulgora: the ground of one bench is worth nothing in another game. `read_fulgora.py` read the real one out of a copy that had been
+  there; the site is scrap at (-194,-20), sea just south, no cliffs; everything is pasted at @-204,-110.
+- What the rehearsals found, one landing each: collectors blocked by floor ghosts (ship fell back); the spider throws its robots into its trash unless
+  `trash unrequested=no` comes before it empties the pod; a paste over the landing pad wipes its wishes unless they are in the design; recycling is
+  only studied by taking a vault apart: the spider walks to (-45,-90) over the shallows, robots mine it, one minute.
+- Lightning takes about a panel a minute until the first rods stand.
+
+## Defence, learned late
+
+- Turrets built without rounds are only targets. `lua/arm.lua` right after every paste, and near stands before far ones.
+- Robots serve every ghost in the net, however far, one by one, through whatever stands between. Take far ghosts back until there are fifty robots.
+- `see.sh` shows robots, enemies, ghosts and dry turrets; look at it more often than at the science.
