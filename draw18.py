@@ -1,0 +1,24 @@
+"""draw18.py: the silo again, inside the wall this time."""
+from draw17 import *
+import sys
+R = [(e[1] + 0, e[2]) for l in W.layers.values() for e in l.e.values() if e[0] == "roboport"]
+def spots(w, h, x0, y0, x1, y1):
+    return [(x, y) for y in range(y0, y1) for x in range(x0, x1) if all((a, b) not in W.occ and (a, b) not in HARD for a in range(x, x + w) for b in range(y, y + h))]
+if __name__ == "__main__" and "spots" in sys.argv:
+    print(spots(13, 15, 130, 0, 262, 130)[::15]); print(R)
+
+for l in ("silo", "orbit"):                 # the first silo stood outside the wall and fell at 16h45
+    pass
+s2_ = W.layer("silo2"); SX, SY = 247, 86
+s2_.put("rocket-silo", SX, SY, recipe="rocket-part", launch_to_orbit_automatically=True)
+for dx in (-3, 0, 3):
+    s2_.put("fast-inserter", SX + dx, SY - 5, "N"); s2_.put("requester-chest", SX + dx, SY - 6, **want(processing_unit=60, low_density_structure=60, rocket_fuel=60))
+s2_.put("fast-inserter", SX + 1, SY - 5, "N"); s2_.put("requester-chest", SX + 1, SY - 6, **want(satellite=1))
+s2_.cover(MP); s2_.write()
+sb = W.layer("silobench2")
+bench(sb, 254, 24, "rocket-silo", 1, dict(steel_plate=1000, concrete=1000, processing_unit=200, electric_engine_unit=200, pipe=100), bar=2)
+sb.cover(MP); sb.write()
+em = W.layer("enginetap")               # blue science's engines stand full on their belt; the one maker of electric engines waited for engines
+for y in (104, 106): em.put("fast-inserter", 138, y, "W", **below("engine-unit", 200)); em.put("passive-provider-chest", 139, y)
+em.put("fast-inserter", 208, 77, "W"); em.put("requester-chest", 207, 77, **want(engine_unit=60))
+em.cover(MP); em.write()

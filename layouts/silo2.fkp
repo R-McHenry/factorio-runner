@@ -1,0 +1,12 @@
+fkp 3 silo2
+inst b literal origin 0,0 rot 0
+e b/1 rocket-silo 247,86 launch_to_orbit_automatically=true recipe=rocket-part
+e b/2 fast-inserter 244,81
+e b/3 requester-chest 244,80 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":60},{"index":2,"name":"low-density-structure","quality":"normal","comparator":"=","count":60},{"index":3,"name":"rocket-fuel","quality":"normal","comparator":"=","count":60}]}]}'
+e b/4 fast-inserter 247,81
+e b/5 requester-chest 247,80 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":60},{"index":2,"name":"low-density-structure","quality":"normal","comparator":"=","count":60},{"index":3,"name":"rocket-fuel","quality":"normal","comparator":"=","count":60}]}]}'
+e b/6 fast-inserter 250,81
+e b/7 requester-chest 250,80 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":60},{"index":2,"name":"low-density-structure","quality":"normal","comparator":"=","count":60},{"index":3,"name":"rocket-fuel","quality":"normal","comparator":"=","count":60}]}]}'
+e b/8 fast-inserter 248,81
+e b/9 requester-chest 248,80 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"satellite","quality":"normal","comparator":"=","count":1}]}]}'
+e b/10 medium-electric-pole 247,79

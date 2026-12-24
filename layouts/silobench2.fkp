@@ -1,0 +1,8 @@
+fkp 3 silobench2
+inst b literal origin 0,0 rot 0
+e b/1 assembling-machine-2 254,24 recipe=rocket-silo
+e b/2 fast-inserter 253,26 S
+e b/3 requester-chest 253,27 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":1000},{"index":2,"name":"concrete","quality":"normal","comparator":"=","count":1000},{"index":3,"name":"processing-unit","quality":"normal","comparator":"=","count":200},{"index":4,"name":"electric-engine-unit","quality":"normal","comparator":"=","count":200},{"index":5,"name":"pipe","quality":"normal","comparator":"=","count":100}]}]}'
+e b/4 fast-inserter 255,26 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-silo"},"comparator":"<","constant":1}'
+e b/5 passive-provider-chest 255,27 bar=2
+e b/6 medium-electric-pole 252,23
