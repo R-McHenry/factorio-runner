@@ -15,6 +15,7 @@ for _,d in ipairs(D.ships) do
   if not e then bad[a[1]]=(bad[a[1]] or 0)+1 else
    if x.aim then local i=1 for _,z in ipairs(x.aim) do for _,k in ipairs(ROCK) do e.set_priority_target(i,z.."-"..k.."-asteroid") i=i+1 end end e.ignore_unprioritised_targets=true end
    if x.item then e.get_inventory(1).insert{name=x.item,count=5000} end
+   if x.chunk then e.set_filter(1,x.chunk) end
    if x.pipe then e.set_infinity_pipe_filter{name=x.pipe,percentage=x.fill or 1,mode="exactly"} end
    if a[1]=="electric-energy-interface" then e.power_production=1e9 e.electric_buffer_size=1e10 e.energy=1e10 end
   end end
