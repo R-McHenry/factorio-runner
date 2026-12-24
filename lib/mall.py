@@ -38,7 +38,7 @@ def mall(g, want, minutes, step=3, hook=None):
             d = dict(FIXED.get(chest, {}))
             for m in SHOPS[chest]:
                 if now.get(m):
-                    r = R[now[m]]; f = max(2, min(12, int(8/r['t']))) if max(r['ing'].values()) < 15 else 2
+                    r = R[now[m]]; f = max(8, min(24, int(60/r['t']))) if max(r['ing'].values()) < 100 else 2
                     for i, a in r['ing'].items(): d[i] = d.get(i, 0) + a*f
             request(g, chest, d)
         idle = 1

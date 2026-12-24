@@ -41,7 +41,10 @@ def blue(bi, bj):
     b.row('engine-unit', 9, ['steel-plate', 'iron-gear-wheel', 'pipe'])
     b.row('chemical-science-pack', 14, ['engine-unit', 'advanced-circuit', 'sulfur'])
     b.row('chemical-science-pack', 14, ['engine-unit', 'advanced-circuit', 'sulfur'])
-    return b.build(['chemical-science-pack'])
+    b.build(['chemical-science-pack'])
+    for r in b.rows:                                                   # the last engine machine of each row works for the robots' stores
+        if r['recipe'] == 'engine-unit': X = b.h + 1 + 3*r['n']; b.at('fast-inserter', X, r['y']+8, d=W); b.at('passive-provider-chest', X+1, r['y']+8, bar=5)
+    return b
 def purple(bi, bj):
     """100 a minute: rails, electric furnaces and productivity modules, all from the start"""
     b = Block(bi, bj)
