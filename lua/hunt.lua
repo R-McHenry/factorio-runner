@@ -1,0 +1,5 @@
+-- the small demolisher nearest the tungsten, the guns and their rounds, and the spider
+local s=game.surfaces.vulcanus local w="dead" for _,u in pairs(s.get_segmented_units()) do local p=u.segments[1].position if u.prototype.name:find("small") and p.x>-150 and p.x<110 and p.y>-300 and p.y<0 then w=string.format("%.0f/%.0f at %.0f,%.0f",u.health,u.max_health,p.x,p.y) end end
+local r,e,n=0,0,0 for _,t in pairs(s.find_entities_filtered{name="gun-turret"}) do local c=t.get_inventory(1).get_item_count() n=n+1 r=r+c if c==0 then e=e+1 end end
+rcon.print("demolisher "..w.." | guns "..n.." empty "..e.." rounds "..r.." ghosts "..s.count_entities_filtered{name="entity-ghost"})
+for _,v in pairs(s.find_entities_filtered{name="spidertron"}) do rcon.print("spider "..math.floor(v.position.x)..","..math.floor(v.position.y).." health "..v.health.." guns "..v.get_inventory(defines.inventory.spider_trunk).get_item_count("gun-turret").." rounds "..v.get_inventory(defines.inventory.spider_trunk).get_item_count("piercing-rounds-magazine")) end

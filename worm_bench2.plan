@@ -1,0 +1,102 @@
+# BENCH: the small demolisher that holds the nearest tungsten, against gun turrets with piercing rounds
+from start
+[ game --file lua/bench_worm.lua land
+  at +1s
+  game --file lua/bench_worm.lua guns 34 -184 18 16 10
+  game --file lua/bench_worm.lua guns -14 -167 3 3 10
+  game --file lua/bench_worm.lua guns 2 -168 1 1 10
+  game --file lua/bench_worm.lua guns 12 -168 1 1 10
+  game --file lua/bench_worm.lua guns 22 -170 1 1 10
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  at +2s
+  game --file lua/bench_worm.lua look
+  stop
+]
+end 1h

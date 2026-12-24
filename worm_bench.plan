@@ -1,0 +1,8 @@
+# BENCH: where the block of guns can stand; written to script-output/guns.json
+from start
+[ game --file lua/bench_worm.lua land
+  game --file lua/bench_worm.lua guns 34 -184 18 16 10
+  game --file lua/bench_worm.lua dump
+  stop
+]
+end 1h

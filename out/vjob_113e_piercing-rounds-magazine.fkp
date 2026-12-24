@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/vE_piercing_rounds_magazine_0 fast-inserter 114,38 W
+e +w/vE_piercing_rounds_magazine_1 assembling-machine-2 116,38 recipe=piercing-rounds-magazine
+e +w/vE_piercing_rounds_magazine_2 inserter 116,40 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"piercing-rounds-magazine"},"comparator":"<","constant":2000}'
