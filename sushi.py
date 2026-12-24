@@ -152,7 +152,7 @@ class Ring:
     def furnace(s, side, u, ore, product, limit, name="stone-furnace", fuel="coal", kind="inserter"):
         out, inn = s.dirs(side); tag = "smelt"
         s.l.put(name, *s.sq(side, u, 2), tag=f"{s.name}.{tag}")
-        s.hand(*s.place(side, u, 1), inn, "fast-inserter", items=[ore] + ([fuel] if fuel else []), tag=tag)
+        s.hand(*s.place(side, u, 1), inn, kind, items=[ore] + ([fuel] if fuel else []), tag=tag)
         s.hand(*s.place(side, u + 1, 1), out, "inserter", limit=(product, limit), tag=tag)
     def drill(s, side, u, ore, limit, tag="drills"):
         out, inn = s.dirs(side); s.limits[ore] = max(s.limits.get(ore, 0), limit)

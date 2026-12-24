@@ -14,24 +14,24 @@ R.pole(-43, 75)
 for x in (-34, -27, -20, -13, -6): R.pole(x, 75); R.pole(x, YU - 2) if x > -34 else None; R.pole(x, YL + 2)
 R.pole(-37, 19); R.pole(-37,14)
 # drills
-for y in (28, 31, 35, 38): R.drill(wo, y, "copper-ore", 110)
+for y in (28, 31, 35, 38): R.drill(wo, y, "copper-ore", 90)
 for a in (-27, -20, -13):
-    for x in (a + 2, a + 5): R.drill(uo, x, "iron-ore", 190, tag="drills" if a > -27 else "drills0"); R.drill(lo, x, "iron-ore", 190, tag="drills2")
-R.drill(uo, -29, "iron-ore", 190, tag="drills0"); R.drill(lo, -29, "iron-ore", 190, tag="drills2"); R.drill(lo, -32, "iron-ore", 190, tag="drills2")
+    for x in (a + 2, a + 5): R.drill(uo, x, "iron-ore", 210, tag="drills" if a > -27 else "drills0"); R.drill(lo, x, "iron-ore", 210, tag="drills2")
+R.drill(uo, -29, "iron-ore", 210, tag="drills0"); R.drill(lo, -29, "iron-ore", 210, tag="drills2"); R.drill(lo, -32, "iron-ore", 210, tag="drills2")
 # furnaces: iron on the way north, copper and brick after the copper drills
 for p in (47, 54, 61, 68):
-    for u in (p - 2, p + 1): R.furnace(wo, u, "iron-ore", "iron-plate", 150)
+    for u in (p - 2, p + 1): R.furnace(wo, u, "iron-ore", "iron-plate", 330, kind="fast-inserter" if p > 57 else "inserter")
 for p in (47, 54, 61):
-    R.furnace(wo, p + 3, "iron-ore", "iron-plate", 150)
+    R.furnace(wo, p + 3, "iron-ore", "iron-plate", 330)
 for p in (26, 33):
-    for u in (p - 2, p + 1): R.furnace(eo, u, "copper-ore", "copper-plate", 100)
+    for u in (p - 2, p + 1): R.furnace(eo, u, "copper-ore", "copper-plate", 130)
 R.furnace(eo, 29, "stone", "stone-brick", 20)
 # inside: parts and science
 i_ = [24, 28, 31, 35, 38, 42, 45, 49, 52, 56, 59, 63, 66]
 def inside(u, rec, lim, **k): R.asm(ei, u, rec, limit=lim, **k)
-inside(28, "copper-cable", 60); inside(31, "electronic-circuit", 50, second=True); inside(35, "iron-gear-wheel", 50); inside(38, "copper-cable", 60, tag="cable2"); inside(42, "electronic-circuit", 50, second=True, tag="circuit2")
+inside(28, "copper-cable", 90); inside(31, "electronic-circuit", 60, second=True); inside(35, "iron-gear-wheel", 90, kind="fast-inserter", second=True); inside(38, "copper-cable", 90, tag="cable2"); inside(42, "electronic-circuit", 60, second=True, tag="circuit2")
 inside(45, "automation-science-pack", 24); inside(49, "automation-science-pack", 24, tag="red2"); inside(52, "automation-science-pack", 24, tag="red3")
-inside(56, "logistic-science-pack", 24, tag="green1"); inside(59, "logistic-science-pack", 24, tag="green2"); inside(63, "logistic-science-pack", 24, tag="green3"); inside(66, "logistic-science-pack", 24, tag="green4"); inside(24, "iron-gear-wheel", 50, tag="gear2")
+inside(56, "logistic-science-pack", 24, tag="green1"); inside(59, "logistic-science-pack", 24, tag="green2"); inside(63, "logistic-science-pack", 24, tag="green3"); inside(66, "logistic-science-pack", 24, tag="green4"); inside(24, "iron-gear-wheel", 90, tag="gear2", kind="fast-inserter", second=True)
 # outside, east: the first mall, its goods on a mixed belt to two chests
 def mall(u, rec, stock, ring=None, **k): R.asm(eo, u, rec, limit=ring, stock=stock, **k)
 mall(63, "lab", 6, second=True); mall(59, "stone-furnace", 40); mall(56, "assembling-machine-1", 12, second=True); mall(52, "transport-belt", 200, ring=14)
@@ -44,9 +44,9 @@ R.pole(GX + 1, 64);
 # labs at the top
 R.labs(to, -39, 3); R.labs(to, -35, 3); R.pole(-37, 9)
 # what robots bring
-for k, (it, n, lim) in enumerate([("coal", 100, 90), ("coal", 100, 90)]): R.ask(li, -37 + k, it, n, lim)
-for k, (it, n, lim) in enumerate([("iron-plate", 50, 150), ("copper-plate", 50, 100), ("copper-ore", 50, 110), ("iron-ore", 50, 190)]): R.ask(ui, -33 + (0 if k < 0 else k + 2), it, n, lim, tag="lend")
-R.ask(eo, 36, "stone", 50, 60); R.ask(li, -33, "transport-belt", 5, 6, tag="lend"); R.limits["transport-belt"] = 14
+for k, (it, n, lim) in enumerate([("coal", 100, 60), ("coal", 100, 60)]): R.ask(li, -37 + k, it, n, lim)
+for k, (it, n, lim) in enumerate([("iron-plate", 50, 150), ("copper-plate", 50, 100), ("copper-ore", 50, 60), ("iron-ore", 50, 100)]): R.ask(ui, -33 + (0 if k < 0 else k + 2), it, n, lim, tag="lend")
+R.ask(eo, 36, "stone", 50, 40); R.ask(li, -33, "transport-belt", 5, 6, tag="lend"); R.limits["transport-belt"] = 14
 # ports
 L.put("roboport", -23, 54, tag="port1"); L.put("roboport", 33, 47, tag="port2"); L.pole(-24, 51, tag="line")
 L.line((-31, 47), (-24, 51)); 
@@ -69,7 +69,7 @@ if __name__ == "__main__":
     port = lambda k, e=None: k.startswith(("port", "line", "stands"))
     L.write("ports", port)
     a = L.write("core_a", lambda k, e: not machine(e) and not (e["tag"] == "core.labs" and e["y"] < 21) and not (e["tag"] == "core.smelt" and (-41 >= e["x"] and e["y"] < 58 or e["x"] > -34 and e["y"] > 28 and e["y"] < 60)) and not any(t in k for t in later) and not port(k) or "electric-pole" in k); print("first:", dict(a))
-    b = L.write("core_b", lambda k, e: e["tag"] != "core.burners" and not machine(e) and "core.lend" not in k); print("then:", dict(b))
+    b = L.write("core_b", lambda k, e: e["tag"] != "core.burners" and not machine(e)); print("then:", dict(b))
     for n in ("stone-furnace", "iron-gear-wheel", "copper-cable", "electronic-circuit", "lab", "automation-science-pack", "assembling-machine-1", "inserter", "transport-belt", "electric-mining-drill", "red2", "red3", "gear2", "cable2", "circuit2", "green1", "green2", "green3", "green4", "splitter", "underground-belt"):
         c = L.write("m_" + n, lambda k, e: machine(e) and e["tag"] == "core." + n); assert sum(c.values()) == 1, (n, c)
     L.write("lab1", lambda k, e: e["name"] == "lab" and e["y"] == 19 and e["x"] == -39)

@@ -27,34 +27,37 @@ from start
   decon -38,30,-36,32
   paste out/m_assembling-machine-1.fkp @0,0 ghosts
   when made assembling-machine-1 >= 1
-  paste out/m_iron-gear-wheel.fkp @0,0 ghosts
-  when made assembling-machine-1 >= 2
   paste out/m_electronic-circuit.fkp @0,0 ghosts
-  when made assembling-machine-1 >= 3
+  when made assembling-machine-1 >= 2
   paste out/m_copper-cable.fkp @0,0 ghosts
-  when made assembling-machine-1 >= 4
+  when made assembling-machine-1 >= 3
   paste out/m_transport-belt.fkp @0,0 ghosts
-  when made assembling-machine-1 >= 5
+  when made assembling-machine-1 >= 4
   paste out/core_b.fkp @0,0 ghosts
   paste out/m_inserter.fkp @0,0 ghosts
-  when made assembling-machine-1 >= 6
+  when made assembling-machine-1 >= 5
   paste out/m_electric-mining-drill.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 6
+  paste out/m_stone-furnace.fkp @0,0 ghosts
   when made assembling-machine-1 >= 7
   paste out/m_red2.fkp @0,0 ghosts
   when made assembling-machine-1 >= 8
   paste out/m_splitter.fkp @0,0 ghosts
   save o1
-  at +10m
+  at +5m
   save o1b
   stop
 ]
 [ when made iron-gear-wheel >= 34
   decon -38,34,-36,36
   paste out/m_stone-furnace.fkp @0,0 ghosts
+  when made stone-furnace >= 18
+  decon -32,58,-30,60
+  paste out/m_iron-gear-wheel.fkp @0,0 ghosts
 ]
 on f1 repeat 90s when done fuel and time < 40m do carry coal 4 in @-25,74 --name burner-mining-drill
 on f2 repeat 90s when done fuel and time < 40m do carry coal 4 in @-23,74 --name burner-mining-drill
 on f3 repeat 90s when done fuel and time < 40m do carry coal 4 in @-21,74 --name burner-mining-drill
 on f4 repeat 90s when done fuel and time < 40m do carry coal 4 in @-18,74 --name burner-mining-drill
 on f5 repeat 90s when done fuel and time < 40m do carry coal 4 in @-16,74 --name burner-mining-drill
-end +45m
+end +50m
