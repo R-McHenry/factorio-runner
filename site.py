@@ -119,6 +119,13 @@ u.add("fast-inserter", 65, -55, "S", **below("tungsten-carbide", 800)); u.add("s
 u.pole(63, -56)
 u.write()
 
+# the carbide chest above stands outside the port's logistic square: a second hand and a buried belt bring carbide to one inside it
+u = site.layer("carb2")
+u.add("fast-inserter", 65, -51, "N"); u.add("transport-belt", 65, -50, "S"); u.add("transport-belt", 65, -49, "W")
+u.add("underground-belt", 64, -49, "W", ug="in"); u.add("underground-belt", 59, -49, "W", ug="out")
+u.add("fast-inserter", 59, -48, "N", **below("tungsten-carbide", 400)); u.add("storage-chest", 59, -47, **requests({"tungsten-carbide": 1})); u.pole(59, -45)
+u.write()
+
 # -- 7: the first four foundries: lava down from the pool, one melter and one caster for each metal
 z = site.layer("fnd1")
 z.add("offshore-pump", -33, -76, "N"); z.pipe(-33, -75, -33, -50, ug=False); z.line("pipe", -33, -49, -15, -49)

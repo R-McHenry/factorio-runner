@@ -6,6 +6,7 @@ from p4
   decon -23,8,-23,8
   decon -3,18,-3,18
   decon -14,-1,-14,-1
+  decon -6,-6,2,2
   at +15s
   m: paste out/mall3.fkp @0,0 ghosts
   when have roboport >= 2

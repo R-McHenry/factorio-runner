@@ -13,20 +13,20 @@ RED = []
 def hand(x, y, d, item=None, n=None, only=None):
     k = {}
     if item: k.update(circuit_enabled="true", circuit_condition=J({"comparator": "<", "constant": n, "first_signal": {"name": item, "type": "item"}}))
-    if only: k.update(filters([only]))
+    if only: k.update(filters([only] if isinstance(only, str) else only))      # every hand that takes from the hold names what it takes: one whose machine is shot away throws the hold overboard
     key = s.add("inserter", x, y, d, **k)
     if item: RED.append((key, x, y))
 OX, ME = ({"chunk-filter": J([f"{k}-asteroid-chunk"])} for k in ("oxide", "metallic"))
-hand(-4, 4, "N", "firearm-magazine", 60)                                   # first: the plan ties this one to the hub
+hand(-4, 4, "N", "firearm-magazine", 60, "iron-plate")                                   # first: the plan ties this one to the hub
 for x in (-3, 1): s.add("asteroid-collector", x, -7, "N", **OX); hand(x, -5, "N", "oxide-asteroid-chunk", 50)
 s.add("asteroid-collector", -7, -1, "W", **ME); hand(-5, -1, "W", "metallic-asteroid-chunk", 50)
 s.add("crusher", 6, -2, "N", recipe="oxide-asteroid-crushing"); hand(4, -3, "W", "ice", 300, "oxide-asteroid-chunk"); hand(4, -1, "E")
 s.add("crusher", 1, 6, "N", recipe="metallic-asteroid-crushing"); hand(0, 4, "N", "iron-ore", 200, "metallic-asteroid-chunk"); hand(1, 4, "S")
 s.add("electric-furnace", -7, 2); hand(-5, 1, "E", "iron-plate", 400, "iron-ore"); hand(-5, 3, "W")
-s.add("assembling-machine-2", 6, 2, recipe="space-science-pack"); hand(4, 1, "W"); hand(4, 3, "E", "space-science-pack", 3000)
+s.add("assembling-machine-2", 6, 2, recipe="space-science-pack"); hand(4, 1, "W", only=["ice", "iron-plate", "carbon"]); hand(4, 3, "E", "space-science-pack", 3000)
 s.add("assembling-machine-2", -3, 6, recipe="firearm-magazine"); hand(-2, 4, "S")
 for hx, hy, d, tx, ty in ((3, -5, "S", 4, -6), (-5, -4, "E", -6, -4), (-5, 6, "E", -6, 6), (4, -4, "W", 6, -4), (2, 4, "N", 3, 6)):
-    hand(hx, hy, d); s.add("gun-turret", tx, ty)
+    hand(hx, hy, d, only="firearm-magazine"); s.add("gun-turret", tx, ty)
 for x, y in [(5, 6)] + [(x, y) for y in (9, 13, 17) for x in (-1, 2, 5)]: s.add("solar-panel", x, y)
 for x, y in ((-1, -5), (2, -5), (-5, -2), (-5, 2), (-1, 4), (4, 0), (2, 7), (2, 11), (2, 15)): s.pole(x, y)
 s.write()

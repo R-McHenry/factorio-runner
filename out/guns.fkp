@@ -1,10 +1,15 @@
 fkp 3 guns
-e station1 inserter -4,4 circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e station1 inserter -4,4 circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"firearm-magazine","type":"item"}}' filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e station20 assembling-machine-2 -3,6 recipe=firearm-magazine
+e station22 inserter 3,-5 S filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
 e station23 gun-turret 4,-6
+e station24 inserter -5,-4 E filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
 e station25 gun-turret -6,-4
+e station26 inserter -5,6 E filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
 e station27 gun-turret -6,6
+e station28 inserter 4,-4 W filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
 e station29 gun-turret 6,-4
+e station30 inserter 2,4 filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
 e station31 gun-turret 3,6
 e station32 solar-panel 5,6
 e station33 solar-panel -1,9
@@ -18,11 +23,6 @@ e station46 medium-electric-pole -1,4
 e station47 medium-electric-pole 4,0
 e station48 medium-electric-pole 2,7
 e station21 inserter -2,4 S
-e station22 inserter 3,-5 S
-e station24 inserter -5,-4 E
-e station26 inserter -5,6 E
-e station28 inserter 4,-4 W
-e station30 inserter 2,4
 w 0 copper station43 station42
 w 0 copper station45 station44
 w 0 copper station48 station46
