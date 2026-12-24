@@ -85,6 +85,8 @@ from rg
   r: paste out/refine.fkp @0,0 ghosts
   when made oil-refinery >= 2
   recipe @58,-1 assembling-machine-1 chemical-plant
+]
+[ # circuits, engines, blue packs
   when built p4 and built st
   ec: paste out/ec.fkp @0,0 ghosts
   when built ec

@@ -49,7 +49,7 @@ w.run([(10, -37), (10, -43)]); w.run([(10, -36), (7, -36), (7, -52), (14, -52)])
 SY = -44
 w.begin("steel"); w.run([(10, SY), (38, SY)]); w.run([(12, SY + 1), (38, SY + 1)]); w.tunnel(39, SY + 1, E, 2); smelter(E, 11, SY, 4)
 w.begin("port4"); w.add("roboport", 46, -34)
-w.begin("engines"); w.run([(40, -43), (40, SY), (85, SY)]); w.run([(42, SY + 1), (85, SY + 1)]); w.run([(42, -37), (86, -37), (86, -50), (46, -50)])
+w.begin("engines"); w.run([(40, -43), (40, SY), (85, SY)]); w.run([(47, SY + 1), (85, SY + 1)]); w.run([(42, -37), (86, -37), (86, -50), (46, -50)])
 for k in range(11):
     c = 43 + 4 * k; e = k % 2; r = "engine-unit" if e else (G_ if k % 4 == 0 else "pipe")
     for y, near, lo, sd in ((-47, SY + 1 - 2, S, 1), (-40, SY + 2, N, -1)):
@@ -85,15 +85,14 @@ pp((35, -76), *[(x, -77) for x in range(35, 42)], (41, -76))
 w.mid("chemical-plant", 30, -77, W, recipe="sulfuric-acid"); pp((32, -76), (33, -76), (34, -76)); w.hand(30, -75, S); w.add("iron-chest", 30, -74)
 w.anc("offshore-pump", -6, -62, W); pp((-5, -62)); ptg(-5, -63, -5, -72); ptg(-5, -73, -5, -75); pp((-5, -76)); ptg(-4, -76, 6, -76); ptg(7, -76, 17, -76); ptg(18, -76, 28, -76)
 # ---------------------------------------------------------------- what the robots may take
-w.begin("taps0"); tap(45, -42, N, ST, 400)
+w.begin("taps0"); w.run([(42, SY + 1), (46, SY + 1)]); tap(45, -42, N, ST, 400)
 w.begin("taps")
 tap(49, -42, N, ST, 1200); tap(53, -42, N, ST, 1200); tap(45, -52, S, RC, 60); tap(47, -65, W, U_, 200); tap(47, -64, W, F_, 100); tap(45, -58, W, PL, 200); tap(45, -71, W, C_, 200); tap(45, -50, E, "engine-unit", 60); tap(12, -48, W, SU, 60)
 # ---------------------------------------------------------------- the rocket's goods
 w.begin("lds"); w.req(56, -18, copper_plate=80, steel_plate=8, plastic_bar=20)
 for x, a, b, c in ((53, 55, 51, 50), (59, 57, 61, 62)): w.mid(AM2, x, -18, 0, recipe="low-density-structure"); w.hand(a, -18, E if a < 56 else W, FAST); w.hand(b, -18, E if b < 56 else W); w.add(STORE, c, -18)
 w.begin("concrete"); ptg(27, -24, 37, -24); ptg(38, -24, 47, -24); w.mid(AM2, 49, -24, W, recipe="concrete"); w.req(49, -21, stone_brick=20, iron_ore=4); w.hand(49, -22, S); w.hand(49, -26, S); w.add(STORE, 49, -27)
-w.begin("brick"); w.req(70, -14, stone=40, coal=5); w.hand(70, -15, S); w.add("stone-furnace", 70, -17); w.hand(72, -17, W); w.add(STORE, 73, -17); w.hand(70, -13, N); w.add("stone-furnace", 70, -12); w.hand(72, -12, W); w.add(STORE, 73, -12)
-w.begin("silo"); w.mid("rocket-silo", 62, -28, 0, recipe="rocket-part"); w.req(62, -22, processing_unit=10, low_density_structure=10, rocket_fuel=10); w.hand(62, -23, S, FAST)
+w.begin("brick"); w.req(67, -16, stone=40, coal=5); w.hand(67, -17, S); w.add("stone-furnace", 67, -19); w.hand(69, -19, W); w.add(STORE, 70, -19); w.hand(67, -15, N); w.add("stone-furnace", 67, -14); w.hand(69, -14, W); w.add(STORE, 70, -14)
 w.begin("silob"); w.mid(AM2, 53, -28, 0, recipe="rocket-silo")   # its chests are filled while the study runs
 SILOCH = []
 for x, d in ((51, W), (55, E)):
