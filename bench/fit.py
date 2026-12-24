@@ -38,7 +38,7 @@ for _,p in pairs(F.platforms) do local s=p.surface local r={name=p.name} o[#o+1]
  r.dry={} for _,e in pairs(s.find_entities_filtered{type="ammo-turret"}) do if e.get_inventory(defines.inventory.turret_ammo).is_empty() then r.dry[e.name]=(r.dry[e.name] or 0)+1 end end
  r.hold={} for _,c in pairs(p.hub.get_inventory(1).get_contents()) do r.hold[c.name]=(r.hold[c.name] or 0)+c.count end r.free=p.hub.get_inventory(1).count_empty_stacks() end end rcon.print(helpers.table_to_json(o))'''
 def look(bench): return json.loads(lua(bench, LOOK, "l").splitlines()[0])
-KNOW = {"railgun-damage-1": 1, "railgun-shooting-speed-1": 8, "physical-projectile-damage-7": 16, "laser-weapons-damage-7": 13, "stronger-explosives-7": 16}
+KNOW = {"railgun-damage-1": 1, "railgun-shooting-speed-1": 8, "physical-projectile-damage-7": 16, "laser-weapons-damage-7": 13, "stronger-explosives-7": 16}; KNOW.update(json.loads(os.environ.get("KNOW", "{}")))      # KNOW: other research levels to try
 LEND = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="%s" then p=q end end local s=p.surface local F=game.forces.player
 local want=helpers.json_to_table('%s')
 for _,w in ipairs(want) do local old=s.find_entities_filtered{position={w[1]+0.5,w[2]+0.5},radius=0.2,name="pipe"}[1] if old then old.destroy() end
