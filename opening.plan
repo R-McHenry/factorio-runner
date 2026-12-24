@@ -126,7 +126,6 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   l0: paste out/labs0.fkp @0,0 ghosts
   when built s0
   red: paste out/red.fkp @0,0 ghosts
-  paste out/red1b.fkp @0,0 ghosts
   l1: paste out/labs1.fkp @0,0 ghosts
   when built red
   decon 22,-12,31,-6

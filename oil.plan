@@ -1,7 +1,8 @@
 # written by oil.py from oil.in
 from rg
-warn "opening ca6a7f1acb99"
+warn "opening e61589fd95bd"
 [ # iron for steel, the trunks north, coal
+  paste out/red1b.fkp @0,0 ghosts
   i4: paste out/iron4.fkp @0,0 ghosts
   i4d: paste out/iron4d.fkp @0,0 ghosts
   pl4: paste out/plate4.fkp @0,0 ghosts
@@ -172,7 +173,7 @@ warn "opening ca6a7f1acb99"
   g: paste out/gas.fkp @0,0 ghosts
   wa: paste out/water.fkp @0,0 ghosts
   when made pumpjack >= 3
-  recipe @58,-1 assembling-machine-1 roboport      # the bench rests: a recipe it has no red circuits for
+  recipe @58,-1 assembling-machine-1 wooden-chest      # the bench rests: nothing brings it wood
   when research oil-processing
   recipe @58,-1 assembling-machine-1 oil-refinery
   when have stone-brick >= 10
@@ -193,7 +194,7 @@ warn "opening ca6a7f1acb99"
   at +15s
   paste out/t58.fkp @0,0 force
   when made pipe-to-ground >= 90
-  recipe @58,-1 assembling-machine-1 roboport
+  recipe @58,-1 assembling-machine-1 wooden-chest      # the bench rests: nothing brings it wood
 ]
 [ # circuits, engines, blue packs
   when built p4 and built st
@@ -214,7 +215,7 @@ warn "opening ca6a7f1acb99"
 ]
 [ # blue studies: the game keeps seven in its queue
   when research chemical-science-pack
-  research advanced-material-processing advanced-oil-processing lubricant electric-engine modules speed-module robotics
+  research modules speed-module advanced-oil-processing lubricant electric-engine advanced-material-processing robotics
   when research electric-engine
   research logistic-robotics concrete
   when research robotics
@@ -282,29 +283,29 @@ warn "opening ca6a7f1acb99"
 ]
 [ # and where they go
   when made speed-module >= 2
-  carry speed-module 2 in @6,-10
-  when made speed-module >= 4
-  carry speed-module 2 in @11,-10
-  when made speed-module >= 6
-  carry speed-module 2 in @16,-10
-  when made speed-module >= 8
   carry speed-module 2 in @17,-54
-  when made speed-module >= 10
+  when made speed-module >= 4
   carry speed-module 2 in @20,-54
-  when made speed-module >= 12
+  when made speed-module >= 6
   carry speed-module 2 in @23,-54
-  when made speed-module >= 14
+  when made speed-module >= 8
   carry speed-module 2 in @26,-54
-  when made speed-module >= 16
+  when made speed-module >= 10
   carry speed-module 2 in @29,-54
-  when made speed-module >= 18
+  when made speed-module >= 12
   carry speed-module 2 in @32,-54
-  when made speed-module >= 20
+  when made speed-module >= 14
   carry speed-module 2 in @35,-54
-  when made speed-module >= 22
+  when made speed-module >= 16
   carry speed-module 2 in @38,-54
-  when made speed-module >= 24
+  when made speed-module >= 18
   carry speed-module 2 in @41,-54
+  when made speed-module >= 20
+  carry speed-module 2 in @6,-10
+  when made speed-module >= 22
+  carry speed-module 2 in @11,-10
+  when made speed-module >= 24
+  carry speed-module 2 in @16,-10
 ]
 [ # the rocket's goods
   when research low-density-structure

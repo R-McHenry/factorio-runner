@@ -1,5 +1,6 @@
 from rg
 [ # iron for steel, the trunks north, coal
+  paste out/red1b.fkp @0,0 ghosts
   i4: paste out/iron4.fkp @0,0 ghosts
   i4d: paste out/iron4d.fkp @0,0 ghosts
   pl4: paste out/plate4.fkp @0,0 ghosts
@@ -61,7 +62,7 @@ from rg
   g: paste out/gas.fkp @0,0 ghosts
   wa: paste out/water.fkp @0,0 ghosts
   when made pumpjack >= 3
-  recipe @58,-1 assembling-machine-1 roboport      # the bench rests: a recipe it has no red circuits for
+  recipe @58,-1 assembling-machine-1 wooden-chest      # the bench rests: nothing brings it wood
   when research oil-processing
   recipe @58,-1 assembling-machine-1 oil-refinery
   when have stone-brick >= 10
@@ -82,7 +83,7 @@ from rg
   at +15s
   paste out/t58.fkp @0,0 force
   when made pipe-to-ground >= 90
-  recipe @58,-1 assembling-machine-1 roboport
+  recipe @58,-1 assembling-machine-1 wooden-chest      # the bench rests: nothing brings it wood
 ]
 [ # circuits, engines, blue packs
   when built p4 and built st
@@ -103,7 +104,7 @@ from rg
 ]
 [ # blue studies: the game keeps seven in its queue
   when research chemical-science-pack
-  research advanced-material-processing advanced-oil-processing lubricant electric-engine modules speed-module robotics
+  research modules speed-module advanced-oil-processing lubricant electric-engine advanced-material-processing robotics
   when research electric-engine
   research logistic-robotics concrete
   when research robotics
