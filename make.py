@@ -215,6 +215,12 @@ l.put(IN, 32, 69, "W", over=True, **filt("rocket-fuel"), **when("rocket-fuel", "
 
 l = Lay("ytap"); l.put(IN, 42, 112, "W", **filt("yumako"), **when("yumako", "<", 60)); l.belt((43, 112), (45, 112)); l.put(IN, 46, 112, "W"); l.poles(); l.save()      # a little yumako off the belt into the store: the copper seeder is fed by robots
 
+l = Lay("packs")      # five hundred and more of each pack laid by for logistic-system, before the benches' request chests go to the silo's workshops
+for x, y, s, n in ((53, 107, "N", "automation"), (52, 108, "W", "automation"), (63, 107, "N", "logistic"), (62, 108, "W", "logistic"), (58, 102, "E", "logistic"), (78, 121, "N", "chemical"), (77, 122, "W", "chemical"), (72, 117, "S", "chemical")): l.put(IN, x, y, s, over=True, **when(f"{n}-science-pack", "<", 540))
+l.save()
+l = Lay("pad"); l.put("cargo-landing-pad", 38, 46); l.save()
+l = Lay("labrq"); l.put(RQ, 58, 76, over=True, **ask(automation_science_pack=20, logistic_science_pack=20, chemical_science_pack=20, space_science_pack=20)); l.save()
+
 # ---- in orbit: the starter pack's hub on ten by ten tiles (hub -4..3); everything hands in and out of the hub. Keep this last, it clears the map
 for q in (WORLD, WET, CLIFF, POLES, CONS): q.clear()
 MP, EF = "medium-electric-pole", "electric-furnace"

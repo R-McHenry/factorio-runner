@@ -1,0 +1,9 @@
+fkp 3 packs
+e packs0 inserter 53,107 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":540,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e packs1 inserter 52,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":540,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e packs2 inserter 63,107 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":540,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e packs3 inserter 62,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":540,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e packs4 inserter 58,102 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":540,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e packs5 inserter 78,121 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":540,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e packs6 inserter 77,122 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":540,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e packs7 inserter 72,117 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":540,"first_signal":{"name":"chemical-science-pack","type":"item"}}'

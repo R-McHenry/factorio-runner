@@ -6,6 +6,11 @@ on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
 on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,121
 on plas repeat 4m when have plastic-bar < 150 do recipe @14,69 biochamber bioplastic
 on sulf repeat 5m when have sulfur < 60 and have plastic-bar >= 150 do recipe @14,69 biochamber biosulfur
+request @60,95 requester-chest iron-plate=50 iron-gear-wheel=30 electronic-circuit=30 transport-belt=8 steel-plate=10 pipe=20
+[ # packs laid by
+  decon 58,76,58,76
+  paste out/packs.fkp @0,0 ghosts
+]
 on fu49 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @49,92
 on fu51 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @51,92
 on fu53 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @53,92
@@ -1586,16 +1591,17 @@ on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
   h28: paste fast-inserter @49,95 E ghosts
   when built h28
   recipe @47,95 assembling-machine-1 iron-gear-wheel
-  decon 58,76,58,76
-  decon 60,105,60,105
-  decon 75,119,75,119
-  at +1m
+  at +10s
   co: paste out/conc.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   when built co
   carry rocket-fuel 3 in @48,65
   ya: paste out/yard.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
+  when have logistic-science-pack >= 520 and have chemical-science-pack >= 520
+  decon 60,105,60,105
+  decon 75,119,75,119
+  at +1m
   paste out/lube.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   ee: paste out/ee.fkp @0,0 ghosts

@@ -133,12 +133,13 @@ H8 = float(os.environ.get("H8", "5"))
 plan("s8", "s7", stage8(H8), f"{int(H8 * 60)}m")
 
 def stage9(hours):
-    return [FEED, CHEM, [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)],
+    return [FEED, CHEM, ["request @60,95 requester-chest iron-plate=50 iron-gear-wheel=30 electronic-circuit=30 transport-belt=8 steel-plate=10 pipe=20"],
+    block("packs laid by", ["  decon 58,76,58,76", "  paste out/packs.fkp @0,0 ghosts"]), [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)],
     ["on keep repeat 1m when alert no-research do research research-speed-1 research-speed-2 worker-robots-speed-2 worker-robots-storage-2 mining-productivity-1", "on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65"],
     block("the jellynut round", courier(int(hours * 60 / 6.9))),
     block("parts for the workshops, one after the other", ["  when have iron-gear-wheel >= 150"], mk("assembling-machine-1", 7, iron_gear_wheel=30, electronic_circuit=20), mk("assembling-machine-2", 6, iron_gear_wheel=30, electronic_circuit=20, steel_plate=20, assembling_machine_1=7), GEARS(), ["  when have iron-gear-wheel >= 100"],
         mk("chemical-plant", 1, iron_gear_wheel=10, electronic_circuit=10, steel_plate=10, pipe=10), mk("steel-chest", 7, steel_plate=60), mk("storage-chest", 7, steel_chest=7, electronic_circuit=30, advanced_circuit=7), mk("pipe-to-ground", 2, pipe=20), mk("fast-inserter", 8, inserter=8, electronic_circuit=20), GEARS(),
-        ["  decon 58,76,58,76", "  decon 60,105,60,105", "  decon 75,119,75,119", "  at +1m"], paste("conc", "co"), ["  when built co", "  carry rocket-fuel 3 in @48,65"], paste("yard", "ya"), paste("lube"), paste("ee", "ee"), ["  when built ee",
+        ["  at +10s"], paste("conc", "co"), ["  when built co", "  carry rocket-fuel 3 in @48,65"], paste("yard", "ya"), ["  when have logistic-science-pack >= 520 and have chemical-science-pack >= 520", "  decon 60,105,60,105", "  decon 75,119,75,119", "  at +1m"], paste("lube"), paste("ee", "ee"), ["  when built ee",
         "  when have electric-engine-unit >= 230 and have processing-unit >= 200 and have concrete >= 1000 and have steel-plate >= 1050 and have iron-gear-wheel >= 150"],
         mk("rocket-silo", 1, steel_plate=1000, processing_unit=200, electric_engine_unit=200, pipe=100, concrete=1000), GEARS(), paste("silo", "si"), ["  when built si", "  save s9"]),
     ]
