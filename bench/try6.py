@@ -1,17 +1,23 @@
 """whole outline: bow over the full width, a body for the works behind it, engines edge to edge. words: AT SECS then ships n:rows:side:fill"""
 from try3 import *
-def whole(name, at, n=11, rows="RRG", side=3, fill=1.0, bodyw=30, bodyh=18, raim=("medium", "big", "small"), gaim=("medium", "small"), flank=1, aim=None):
+def whole(name, at, n=11, rows="RRG", side=3, fill=1.0, bodyw=30, bodyh=18, raim=("medium", "big", "small"), gaim=("medium", "small"), flank=1, aim=None, laim=("small", "medium"), mag="uranium-rounds-magazine"):
     s = Ship(name, at); w = 4 * n; x0 = -(w // 2); x1 = x0 + w - 1
-    deep = sum({"G": 5, "R": 6}[c] for c in rows); top = -(bodyh // 2) - deep - 8
+    deep = sum({"G": 5, "R": 6, "L": 2}[c] for c in rows); top = -(bodyh // 2) - deep - 8
     s.floor(x0, top, x1, top + 8 + deep - 1); k = w // 3; c = x0 + (w - 3 * k) / 2
     import math
     for i in range(k): s.rail(math.floor(c) + 3 * i + 1.5, top + 2.5, aim=aim)
     y = top + 8
     for r in rows:
-        if r == "G":
+        if r == "L":
             for i in range(w // 2):
                 X = x0 + 1 + 2 * i
-                if i % 7 != 3: s.gun(X, y + 1, aim=gaim)
+                if i % 7 != 3: s.put("laser-turret", X, y + 1, 0, "legendary", aim=list(laim))
+                else: s.put("substation", X, y + 1, 0, "legendary")
+            y += 2
+        elif r == "G":
+            for i in range(w // 2):
+                X = x0 + 1 + 2 * i
+                if i % 7 != 3: s.gun(X, y + 1, aim=gaim, mag=mag)
                 else: s.put("substation", X, y + 1, 0, "legendary")
             y += 5
         else:

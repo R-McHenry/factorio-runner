@@ -3,9 +3,9 @@
 from try6 import *
 Z = {"b": "big", "h": "huge", "m": "medium", "s": "small"}
 def life(job):
-    bench, at, secs, v = job; o = dict(n="13", rows="RRG", rail="", rkt="mbs", gun="ms", spd="8", expl="14", phys="13", dmg="1", fill="1", side="3", rep="2"); o.update(x.split("=") for x in v.split(",") if x)
-    k = know(int(o["spd"]), int(o["dmg"]), int(o["phys"]), 13, int(o["expl"])); names = lambda a: [Z[c] for c in a]
-    ships = [whole(f"{i}", at, int(o["n"]), o["rows"], int(o["side"]), float(o["fill"]), raim=names(o["rkt"]), gaim=names(o["gun"]), aim=names(o["rail"]) or None) for i in range(int(o["rep"]))]
+    bench, at, secs, v = job; o = dict(n="13", rows="RRG", rail="hb", rkt="ms", gun="ms", spd="8", expl="14", phys="13", dmg="1", fill="1", side="3", rep="2", las="13", mag="uranium"); o.update(x.split("=") for x in v.split(",") if x)
+    k = know(int(o["spd"]), int(o["dmg"]), int(o["phys"]), int(o["las"]), int(o["expl"])); names = lambda a: [Z[c] for c in a]
+    ships = [whole(f"{i}", at, int(o["n"]), o["rows"], int(o["side"]), float(o["fill"]), raim=names(o["rkt"]), gaim=names(o["gun"]), aim=names(o["rail"]) or None, mag=o['mag'] + '-rounds-magazine') for i in range(int(o["rep"]))]
     out = fly(bench, ships, k, secs, 10); lived = [int(l.split("LOST@")[1].split("s")[0]) if "LOST" in l else secs for l in out]
     g = lambda key: [l.split(key)[1].split()[0] for l in out]
     return f'{v:42} lived {lived} v {g(" v ")} rail {g(" rail ")} rounds/s {g("rounds/s ")} rkt/s {g("rkt/s ")} mags/s {g("mags/s ")}'
