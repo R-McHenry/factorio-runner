@@ -65,3 +65,10 @@ def staff(x, y, items):
     """robots carry new robots into the roboport at x,y: {robot: how many more}"""
     m = ",".join(f"{{id={{name='{k}'}},items={{in_inventory={{{{inventory=defines.inventory.roboport_robot,stack={i+3},count={n}}}}}}}}}" for i, (k, n) in enumerate(items.items()))
     return lua(f"local e=S.find_entities_filtered{{name='roboport',position={{{x},{y}}},radius=3}}[1] if not e then P('no port') return end S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{m}}}}} P('asked')")
+FILT = {"Steel": ["steel-plate"], "West plates": ["iron-plate", "copper-plate"], "Iron to steel": ["iron-plate"], "Plates to blue": ["iron-plate", "copper-plate"], "Plates to red-green": ["iron-plate", "copper-plate"],
+        "Oil goods": ["plastic-bar", "sulfur"], "Iron ore": ["iron-ore"], "Copper ore": ["copper-ore"]}
+def wagon_filters():
+    """each wagon's slots take only the train's own goods, so a stop for fuel does not fill it with coal"""
+    for g, L in FILT.items():
+        q = "{" + ",".join(f"'{i}'" for i in L) + "}"
+        print("  ", g, lua(f"local n=0 local L={q} for _,t in pairs(game.train_manager.get_trains{{}}) do if t.get_schedule().group=='{g}' then for w,c in pairs(t.cargo_wagons) do local i=c.get_inventory(defines.inventory.cargo_wagon) for k=1,#i do local it=#L==1 and L[1] or L[(k<=#i/2) and 1 or 2] if i.set_filter(k,it) then n=n+1 end end end end end P(n)"))
