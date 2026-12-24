@@ -9,7 +9,7 @@ from cells import *
 M, STEP = "medium-electric-pole", 48
 SIDES = dict(e=(STEP, 0), s=(0, STEP), w=(-STEP, 0), n=(0, -STEP))
 WAIT = 300
-BILL = {"roboport": 1, M: 13, "blueprint-deployer": 4, "constant-combinator": 4, "decider-combinator": 4, "area-scanner": 4}
+BILL = {"roboport": 1, M: 17, "blueprint-deployer": 4, "constant-combinator": 4, "decider-combinator": 4, "area-scanner": 4}
 
 
 def cell(page=1, reserve=0, bill=None):
@@ -19,7 +19,7 @@ def cell(page=1, reserve=0, bill=None):
     c.add("port", "roboport", 1, 1, control_behavior={"read_items_mode": 1})
     for k, (sx, sy) in SIDES.items():
         last = "mid"
-        for r in (8, 16, 24):
+        for r in (8, 16, 24, 32):      # 24 is shared, 32 is the neighbour's own: a cell laid again after a loss finds the wires itself
             p = c.add(f"p{k}{r}", M, sx // STEP * r, sy // STEP * r)
             c.copper(last, p), c.red(last, p)
             last = p

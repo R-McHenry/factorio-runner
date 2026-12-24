@@ -110,6 +110,8 @@ BLUE = ("chemical-science-pack", {"advanced-circuit": 12, "engine-unit": 8, "sul
 POLES = ("medium-electric-pole", {"steel-plate": 12, "iron-stick": 24, "copper-cable": 20}, 40)      # what the bench does between laps
 STEEL = ("steel-chest", {"steel-plate": 40}, 20)
 CHESTS = ("passive-provider-chest", {"steel-chest": 10, "electronic-circuit": 15, "advanced-circuit": 5}, 16)
+AM2 = {"assembling-machine-1": 4, "steel-plate": 10, "electronic-circuit": 15, "iron-gear-wheel": 25}
+ROBOPORT = ("roboport", {"steel-plate": 45, "iron-gear-wheel": 45, "advanced-circuit": 45}, 2)
 HEAVY = {"steel-plate": 10, "iron-gear-wheel": 20, "electronic-circuit": 20, "pipe": 20}
 
 
@@ -143,7 +145,7 @@ def steps():
         ("wells, bricks", all_of(P["wells"], P["bricks"]), {2: ("chemical-plant", HEAVY, 2)}, (9, 43, 1, 3)),   # the red packs' requester goes to the oil
         ("bench 2: refinery", Cell(), {2: ("oil-refinery", dict(HEAVY, **{"stone-brick": 10}), 1)}, None, {"chemical-plant": 2}),
         ("oil", all_of(P["oil"]), {}),
-        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", REDS, 100), 1: ENGINE, 7: ("assembling-machine-2", {"assembling-machine-1": 4, "steel-plate": 10, "electronic-circuit": 15, "iron-gear-wheel": 25}, 30)}, None, {"plastic-bar": 10}),
+        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", REDS, 100), 1: ENGINE, 7: ("assembling-machine-2", AM2, 28)}, None, {"plastic-bar": 10}),
         # the second generation of the packs organ: laid over its first cell, and from there cell by cell
         ("packs II", Cell().merge(flower2(territory.PACKS2, linked=False)[0], 22, 36, "ii_"), {}, None, {"assembling-machine-2": 24}),
         ("blue packs", all_of(P["blue"]), {5: BLUE, 7: BLUE, 4: ("advanced-circuit", REDS, 100), 0: ENGINE}, None,
@@ -151,17 +153,18 @@ def steps():
         # both stocks full: one maker of each is enough, and the other bench is free. The recipe works once
         # construction-robotics is known
         ("rest", Cell(), {}, None, {"advanced-circuit": 95, "engine-unit": 48}),
-        ("roboports", Cell(), {4: ("roboport", {"steel-plate": 45, "iron-gear-wheel": 45, "advanced-circuit": 45}, 2), 0: POLES}),
+        ("roboports", Cell(), {4: ROBOPORT, 0: POLES}),
         ("territory", all_of(P["territory"]), {}, None, {"decider-combinator": 9, "constant-combinator": 9, "area-scanner": 10}),
         # fifty robots of the kit carry everything: the base must make its own. A roboport of its own in stock is the sign
         # that construction-robotics is known
         ("wait for a roboport", Cell(), {}),
         ("rest 2", Cell(), {}, None, {"roboport": 1}),
-        ("chests and plants", Cell(), {0: STEEL, 7: ("chemical-plant", HEAVY, 3)}),
-        ("bench 7: refinery", Cell(), {7: ("oil-refinery", dict(HEAVY, **{"stone-brick": 10}), 1)}, None, {"steel-chest": 12, "chemical-plant": 3}),
-        ("provider chests", Cell(), {0: CHESTS}, None, {"oil-refinery": 1}),
-        ("bench 7: tanks", Cell(), {7: ("storage-tank", {"iron-plate": 40, "steel-plate": 10}, 3)}, None, {"passive-provider-chest": 6}),
-        ("give up a bench", Cell(), {}, (-16, 25, 1, 1), {"storage-tank": 3}),        # the works need a requester chest
+        ("chests and plants", Cell(), {0: STEEL, 4: ("chemical-plant", HEAVY, 3)}),
+        ("bench 4: refinery", Cell(), {4: ("oil-refinery", dict(HEAVY, **{"stone-brick": 10}), 1)}, None, {"steel-chest": 12, "chemical-plant": 3}),
+        ("provider chests, assembler", Cell(), {0: CHESTS, 4: ("assembling-machine-2", AM2, 2)}, None, {"oil-refinery": 1}),
+        ("rest 3", Cell(), {}, None, {"passive-provider-chest": 6, "assembling-machine-2": 1}),
+        ("bench 4: tanks", Cell(), {4: ("storage-tank", {"iron-plate": 40, "steel-plate": 10}, 3)}),
+        ("give up a bench", Cell(), {}, (-1, 25, 1, 1), {"storage-tank": 3}),        # the works need a requester chest
         ("robot works", Cell().merge(robots.works(), pre="rw_"), {}),
         ("poles", Cell(), {0: POLES}, None, {"electric-engine-unit": 1, "battery": 2}),
     ]
@@ -228,13 +231,15 @@ LAP = [("rest", {}, {}),
        ("rest", {}, {}),
        ("poles", {0: POLES}, {"medium-electric-pole": 20}),
        ("rest", {}, {}),
+       ("roboports", {0: (*ROBOPORT[:2], 4)}, {"roboport": 3}),
+       ("rest", {}, {}),
        ("robot frames", {0: ("flying-robot-frame", {"steel-plate": 10, "battery": 20, "electronic-circuit": 30, "electric-engine-unit": 10}, 24)}, {"flying-robot-frame": 20}),
        ("rest", {}, {}),
        ("robots", {0: ("logistic-robot", {"flying-robot-frame": 10, "advanced-circuit": 20}, 40)}, {"logistic-robot": 18}),
        ("rest", {}, {}),
        ("poles", {0: POLES}, {"medium-electric-pole": 20}),
        ("wait", {}, {})]
-LOW = {"passive-provider-chest": 6, "gun-turret": 5, "logistic-robot": 10}
+LOW = {"passive-provider-chest": 6, "gun-turret": 5, "logistic-robot": 10, "roboport": 1}
 
 
 def program():
