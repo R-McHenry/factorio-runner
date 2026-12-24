@@ -45,12 +45,12 @@ e s/m234 medium-electric-pole -8,51
 e s/m489 assembling-machine-1 32,-1 recipe=transport-belt
 e s/m490 fast-inserter 31,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e s/m491 long-handed-inserter 32,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
-e s/m492 fast-inserter 32,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"transport-belt","type":"item"}}'
+e s/m492 fast-inserter 32,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"transport-belt","type":"item"}}'
 e s/m493 passive-provider-chest 32,-4
 e s/m494 assembling-machine-1 42,6 recipe=inserter
 e s/m495 inserter 41,4 filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
 e s/m496 long-handed-inserter 42,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m497 inserter 42,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"inserter","type":"item"}}'
+e s/m497 inserter 42,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"inserter","type":"item"}}'
 e s/m498 passive-provider-chest 42,9
 e s/m2359 medium-electric-pole -8,-34
 e s/m2360 medium-electric-pole -4,-26

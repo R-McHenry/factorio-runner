@@ -103,7 +103,7 @@ e s/m541 inserter 38,-1 E
 e s/m542 assembling-machine-1 40,-1 recipe=transport-belt
 e s/m543 fast-inserter 39,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e s/m544 long-handed-inserter 40,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
-e s/m545 fast-inserter 40,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"transport-belt","type":"item"}}'
+e s/m545 fast-inserter 40,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"transport-belt","type":"item"}}'
 e s/m546 passive-provider-chest 40,-4
 e s/m547 inserter 42,-1 W
 e s/m548 assembling-machine-1 44,-1 recipe=underground-belt

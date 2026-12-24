@@ -26,15 +26,17 @@ o.add("medium-electric-pole", 31, 4)
 o.hand(31, 1, S, FAST, filt=F_); o.hand(32, 1, S, LONG, filt=(G_, C_)); o.hand(33, 1, S, LONG, filt=(G_, C_))
 for x in (25, 28): o.hand(x, 1, S, filt=U_); o.hand(x + 1, 1, S, LONG, filt=G_)
 for x in (25, 28, 31): o.hand(x + 1, -3, S); o.add("passive-provider-chest", x + 1, -4)
-SINGLE = {"op_ec": (26, 5, C_), "op_lab": (31, -2, "lab"), "op_r25": (25, -2, "automation-science-pack"), "op_r28": (28, -2, "automation-science-pack"), "op_am": (31, -2, AM), "op_cable": (22, 5, "copper-cable"), "op_gear": (22, -2, G_), "op_kiln": (24, 10, "stone-furnace")}
+SINGLE = {"op_ec": (26, 5, C_), "op_lab": (31, -2, "transport-belt"), "op_r25": (25, -2, "automation-science-pack"), "op_r28": (28, -2, "automation-science-pack"), "op_am": (31, -2, AM), "op_cable": (22, 5, "copper-cable"), "op_gear": (22, -2, G_), "op_kiln": (24, 10, "stone-furnace")}
 for n, (x, y, r) in SINGLE.items():
     if o.free((x, y)): o.begin("ghost"); o.add(AM, x, y, 0, recipe=r)
 o.stages = [s for s in o.stages if s != "ghost"]
-# the kit's ore: furnaces in fours round a chest
+# the kit's ore: two hands at the chest that holds the whole kit put it on a belt (iron north lane, copper south), nine furnaces along it
 o.begin("op_melt"); MELT = []
-for i, ore in enumerate(["iron-ore"] * 4 + ["copper-ore"] * 2):
-    x, y = 22 + 7 * (i % 2), 15 + 3 * (i // 2)
-    o.add("stone-furnace", x, y); o.hand(x + 2, y, W); o.add("passive-provider-chest" if i not in (3, 5) else "storage-chest", x + 3, y); o.hand(x + 4, y, E); o.add("stone-furnace", x + 5, y); MELT += [(x + 1, y + 1, ore), (x + 6, y + 1, ore)]
+o.hand(2, 7, S, FAST, filt="iron-ore"); o.hand(1, 8, E, FAST, filt="copper-ore"); o.run([(2, 6), (-7, 6)]); o.run([(0, 8), (0, 7)])
+for i in range(5):
+    x = 1 - 2 * i; o.add("stone-furnace", x, 3); o.hand(x, 5, S, filt="iron-ore"); o.hand(x, 2, S); o.add("storage-chest", x, 1); MELT.append((x + 1, 4))
+for i in range(4):
+    x = -2 - 2 * i; o.add("stone-furnace", x, 8); o.hand(x + 1, 7, N, filt="copper-ore"); o.hand(x + 1, 10, N); o.add("passive-provider-chest" if i else "storage-chest", x + 1, 11); MELT.append((x + 1, 9))
 # the kit's ten burner drills beside the first mine belt, and on the coal
 o.begin("burn")
 for y in (67, 69, 71, 73): o.add("burner-mining-drill", -11, y, W); o.add("burner-mining-drill", -14, y, E) if y > 67 else None
@@ -57,5 +59,5 @@ if __name__ == "__main__":
     for st in w.stages[1:]: w.write(st, split=PORT if st in ("boil", "power1") else None)
     [one_off(n, *q) for n, q in SINGLE.items()]
     o.show(14, -5, 45, 26); print(MELT)
-    melt = "\n".join(f"  carry {ore} 50 in @{x},{y}\n  carry coal 4 in @{x},{y}" for x, y, ore in MELT)
-    open(os.path.join(HERE, "opening.plan"), "w").write("# written by opening.py from opening.in\n" + open(os.path.join(HERE, "opening.in")).read().replace("{MELT}", melt).replace("{REFUEL}", "\n".join(f"  carry coal 5 in @{x},{y} --name burner-mining-drill" for x, y in BURN)).replace("{CUMELT}", "\n".join(f"  carry copper-ore 50 in @{x},{y}\n  carry coal 4 in @{x},{y}" for x, y, ore in MELT if ore == 'copper-ore')).replace("{BURN}", "\n".join(f"  carry coal 8 in @{x},{y} --name burner-mining-drill" for x, y in BURN)))
+    melt = "\n".join(f"  carry coal 5 in @{x},{y}" for x, y in MELT)
+    open(os.path.join(HERE, "opening.plan"), "w").write("# written by opening.py from opening.in\n" + open(os.path.join(HERE, "opening.in")).read().replace("{MELT}", melt).replace("{REFUEL}", "\n".join(f"  carry coal 5 in @{x},{y} --name burner-mining-drill" for x, y in BURN)).replace("{BURN}", "\n".join(f"  carry coal 8 in @{x},{y} --name burner-mining-drill" for x, y in BURN)))

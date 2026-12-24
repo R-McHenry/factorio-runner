@@ -8,24 +8,23 @@ w 0 copper s/m2 s/m4
 w 0 copper s/m3 s/m5
 w 0 copper s/m5 s/m6
 w 0 copper s/m5 s/m78
-w 0 copper s/m5 s/m192
-w 0 copper s/m6 s/m198
+w 0 copper s/m5 s/m212
 w 0 copper s/m15 s/m16
 w 0 copper s/m16 s/m17
 w 0 copper s/m17 s/m18
 w 0 copper s/m18 s/m19
 w 0 copper s/m18 s/m74
 w 0 copper s/m19 s/m20
+w 0 copper s/m20 s/m215
 w 0 copper s/m73 s/m74
 w 0 copper s/m75 s/m76
 w 0 copper s/m75 s/m77
 w 0 copper s/m76 s/m125
-w 0 copper s/m76 s/m192
-w 0 copper s/m77 s/m193
-w 0 copper s/m77 s/m194
-w 0 copper s/m195 s/m197
-w 0 copper s/m196 s/m197
-w 0 copper s/m196 s/m198
+w 0 copper s/m76 s/m212
+w 0 copper s/m77 s/m213
+w 0 copper s/m77 s/m214
+w 0 copper s/m215 s/m217
+w 0 copper s/m216 s/m217
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -46,40 +45,59 @@ e s/m76 medium-electric-pole 29,7
 e s/m77 medium-electric-pole 24,1
 e s/m78 medium-electric-pole 21,12
 e s/m125 medium-electric-pole 31,4
-e s/m143 stone-furnace 23,16
-e s/m144 inserter 24,15 W
-e s/m145 passive-provider-chest 25,15
-e s/m146 inserter 26,15 E
-e s/m147 stone-furnace 28,16
-e s/m148 stone-furnace 30,16
-e s/m149 inserter 31,15 W
-e s/m150 passive-provider-chest 32,15
-e s/m151 inserter 33,15 E
-e s/m152 stone-furnace 35,16
-e s/m153 stone-furnace 23,19
-e s/m154 inserter 24,18 W
-e s/m155 passive-provider-chest 25,18
-e s/m156 inserter 26,18 E
-e s/m157 stone-furnace 28,19
-e s/m158 stone-furnace 30,19
-e s/m159 inserter 31,18 W
-e s/m160 storage-chest 32,18
-e s/m161 inserter 33,18 E
-e s/m162 stone-furnace 35,19
-e s/m163 stone-furnace 23,22
-e s/m164 inserter 24,21 W
-e s/m165 passive-provider-chest 25,21
-e s/m166 inserter 26,21 E
-e s/m167 stone-furnace 28,22
-e s/m168 stone-furnace 30,22
-e s/m169 inserter 31,21 W
-e s/m170 storage-chest 32,21
-e s/m171 inserter 33,21 E
-e s/m172 stone-furnace 35,22
-e s/m192 medium-electric-pole 24,13
-e s/m193 medium-electric-pole 29,-5
-e s/m194 medium-electric-pole 19,1
-e s/m195 medium-electric-pole 30,17
-e s/m196 medium-electric-pole 29,20
-e s/m197 medium-electric-pole 30,20
-e s/m198 medium-electric-pole 27,20
+e s/m143 fast-inserter 2,7 S filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e s/m144 fast-inserter 1,8 E filters='[{"comparator":"=","index":1,"name":"copper-ore","quality":"normal"}]' use_filters=true
+e s/m145 transport-belt 2,6 W
+e s/m146 transport-belt 1,6 W
+e s/m147 transport-belt 0,6 W
+e s/m148 transport-belt -1,6 W
+e s/m149 transport-belt -2,6 W
+e s/m150 transport-belt -3,6 W
+e s/m151 transport-belt -4,6 W
+e s/m152 transport-belt -5,6 W
+e s/m153 transport-belt -6,6 W
+e s/m154 transport-belt -7,6 W
+e s/m155 transport-belt 0,8
+e s/m156 transport-belt 0,7
+e s/m157 stone-furnace 2,4
+e s/m158 inserter 1,5 S filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e s/m159 inserter 1,2 S
+e s/m160 storage-chest 1,1
+e s/m161 stone-furnace 0,4
+e s/m162 inserter -1,5 S filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e s/m163 inserter -1,2 S
+e s/m164 storage-chest -1,1
+e s/m165 stone-furnace -2,4
+e s/m166 inserter -3,5 S filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e s/m167 inserter -3,2 S
+e s/m168 storage-chest -3,1
+e s/m169 stone-furnace -4,4
+e s/m170 inserter -5,5 S filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e s/m171 inserter -5,2 S
+e s/m172 storage-chest -5,1
+e s/m173 stone-furnace -6,4
+e s/m174 inserter -7,5 S filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e s/m175 inserter -7,2 S
+e s/m176 storage-chest -7,1
+e s/m177 stone-furnace -1,9
+e s/m178 inserter -1,7 filters='[{"comparator":"=","index":1,"name":"copper-ore","quality":"normal"}]' use_filters=true
+e s/m179 inserter -1,10
+e s/m180 storage-chest -1,11
+e s/m181 stone-furnace -3,9
+e s/m182 inserter -3,7 filters='[{"comparator":"=","index":1,"name":"copper-ore","quality":"normal"}]' use_filters=true
+e s/m183 inserter -3,10
+e s/m184 passive-provider-chest -3,11
+e s/m185 stone-furnace -5,9
+e s/m186 inserter -5,7 filters='[{"comparator":"=","index":1,"name":"copper-ore","quality":"normal"}]' use_filters=true
+e s/m187 inserter -5,10
+e s/m188 passive-provider-chest -5,11
+e s/m189 stone-furnace -7,9
+e s/m190 inserter -7,7 filters='[{"comparator":"=","index":1,"name":"copper-ore","quality":"normal"}]' use_filters=true
+e s/m191 inserter -7,10
+e s/m192 passive-provider-chest -7,11
+e s/m212 medium-electric-pole 24,13
+e s/m213 medium-electric-pole 29,-5
+e s/m214 medium-electric-pole 19,1
+e s/m215 medium-electric-pole -2,5
+e s/m216 medium-electric-pole -4,7
+e s/m217 medium-electric-pole -4,5

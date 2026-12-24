@@ -47,7 +47,7 @@ e s/m499 inserter 44,6 W
 e s/m500 assembling-machine-1 46,6 recipe=long-handed-inserter
 e s/m501 inserter 45,4 filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
 e s/m502 long-handed-inserter 46,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m503 inserter 46,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e s/m503 inserter 46,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
 e s/m504 passive-provider-chest 46,9
 e s/m2359 medium-electric-pole -8,-34
 e s/m2360 medium-electric-pole -4,-26

@@ -85,7 +85,7 @@ NEED = {"transport-belt": (G_, F_), "lab": (G_, C_), "underground-belt": (F_,), 
 def filt(recipe, *lanes):
     """What a hand of this recipe may take off the belt it reaches: without it a hand that stands before its machine picks up what the machine has no use for, and holds it for ever."""
     f = [i for i in NEED[recipe] if i in lanes]; return f or None
-LIM = {"transport-belt": 400, "inserter": 150, "long-handed-inserter": 60, "electric-mining-drill": 20, "stone-furnace": 60, "assembling-machine-1": 20, "assembling-machine-2": 20, "lab": 12, "pipe": 200,
+LIM = {"transport-belt": 120, "inserter": 40, "long-handed-inserter": 30, "electric-mining-drill": 20, "stone-furnace": 60, "assembling-machine-1": 20, "assembling-machine-2": 20, "lab": 12, "pipe": 200,
        "underground-belt": 40, "splitter": 10, "electronic-circuit": 200, "pipe-to-ground": 50, "fast-inserter": 30}
 def out(item, x, top, chest="passive-provider-chest", kind="inserter", n=None):
     if top: w.hand(x, -3, S, kind, cond=(item, n or LIM[item])); w.add(chest, x, -4)
