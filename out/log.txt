@@ -2689,3 +2689,116 @@
 7:10:39  ok: parts for the way east
 7:10:39  saved s7a
 7:10:39  {'construction-robot': 10, 'passive-provider-chest': 1, 'wood': 262, 'coal': 89, 'stone': 5028, 'iron-plate': 9648, 'iron-gear-wheel': 318, 'copper-cable': 261, 'iron-chest': 1, 'steel-chest': 36, 'transport-belt': 729, 'underground-belt': 26, 'fast-underground-belt': 4, 'splitter': 8, 'inserter': 162, 'long-handed-inserter': 16, 'fast-inserter': 65, 'medium-electric-pole': 64, 'big-electric-pole': 27, 'pipe': 268, 'pipe-to-ground': 20, 'rail': 648, 'train-stop': 4, 'rail-signal': 39, 'rail-chain-signal': 15, 'locomotive': 3, 'cargo-wagon': 5, 'active-provider-chest': 1, 'arithmetic-combinator': 9, 'decider-combinator': 9, 'constant-combinator': 3, 'stone-brick': 1368, 'heat-pipe': 21, 'heat-exchanger': 6, 'steam-turbine': 6, 'burner-mining-drill': 10, 'electric-mining-drill': 34, 'offshore-pump': 2, 'pumpjack': 2, 'stone-furnace': 51, 'assembling-machine-1': 6, 'chemical-plant': 2, 'lab': 2, 'iron-ore': 400, 'copper-ore': 400, 'copper-plate': 5552, 'steel-plate': 7558, 'plastic-bar': 284, 'sulfur': 2400, 'iron-stick': 104, 'electronic-circuit': 264, 'engine-unit': 60, 'uranium-fuel-cell': 78, 'automation-science-pack': 80, 'logistic-science-pack': 82, 'firearm-magazine': 701, 'radar': 6, 'gun-turret': 44}
+7:10:39  bench 5: electronic-circuit -> firearm-magazine, up to 1002
+7:10:39  bench 3: electronic-circuit -> gun-turret, up to 74
+7:10:39  bench 2: electronic-circuit -> iron-gear-wheel, up to 582
+7:10:39  bench 1: copper-cable -> assembling-machine-2, up to 16
+7:10:39  bench 0: copper-cable -> assembling-machine-1, up to 15
+7:11:19  bench 1: assembling-machine-2 -> electronic-circuit, up to 277
+7:11:19  bench 0: assembling-machine-1 -> copper-cable, up to 796
+7:11:59  bench 1: electronic-circuit -> assembling-machine-2, up to 16
+7:11:59  bench 0: copper-cable -> assembling-machine-1, up to 15
+7:12:39  bench 1: assembling-machine-2 -> electronic-circuit, up to 262
+7:13:19  bench 3: gun-turret -> firearm-magazine, up to 1002
+7:13:19  bench 0: assembling-machine-1 -> assembling-machine-2, up to 15
+7:13:59  bench 5: firearm-magazine -> gun-turret, up to 74
+7:13:59  bench 0: assembling-machine-2 -> assembling-machine-1, up to 10
+7:14:39  bench 0: assembling-machine-1 -> assembling-machine-2, up to 15
+7:15:19  bench 0: assembling-machine-2 -> assembling-machine-1, up to 8
+7:15:59  bench 1: electronic-circuit -> copper-cable, up to 202
+7:15:59  bench 0: assembling-machine-1 -> assembling-machine-2, up to 15
+7:16:39  bench 1: copper-cable -> iron-gear-wheel, up to 342
+7:16:39  bench 0: assembling-machine-2 -> assembling-machine-1, up to 5
+7:17:19  bench 0: assembling-machine-1 -> assembling-machine-2, up to 15
+7:17:59  bench 0: assembling-machine-2 -> iron-gear-wheel, up to 272
+7:18:39  bench 2: iron-gear-wheel -> firearm-magazine, up to 1002
+7:18:39  bench 1: iron-gear-wheel -> firearm-magazine, up to 1002
+7:18:39  bench 0: iron-gear-wheel -> gun-turret, up to 74
+7:19:19  bench 3: firearm-magazine -> gun-turret, up to 74
+7:19:19  bench 2: firearm-magazine -> gun-turret, up to 74
+7:19:19  bench 1: firearm-magazine -> gun-turret, up to 74
+7:19:59  ok: guns and rounds
+7:19:59  13 benches to be upgraded
+7:20:11  spider: asked 1
+7:23:01  ok: spider loaded
+7:23:40  nest at (488, -42) {'_': 8, 'unit-spawner': 5, 'turret': 3}
+7:23:43  lay stand at 486,-6 import 0 entities 12 ghosts 12 revived 0 bad 0
+7:25:37    left {'_': 8, 'unit-spawner': 5, 'turret': 3}
+7:25:40  lay stand at 486,-17 import 0 entities 12 ghosts 12 revived 0 bad 0
+7:27:38    left {'_': 7, 'unit-spawner': 4, 'turret': 3}
+7:27:41  lay stand at 486,-28 import 0 entities 12 ghosts 12 revived 0 bad 0
+7:29:41  GAVE UP waiting: 
+7:31:11    left {'_': 6, 'unit-spawner': 3, 'turret': 3}
+7:36:11  GAVE UP waiting: 
+7:10:39  bench 5: electronic-circuit -> piercing-rounds-magazine, up to 1203
+7:10:39  bench 3: electronic-circuit -> firearm-magazine, up to 1902
+7:10:39  bench 2: electronic-circuit -> gun-turret, up to 122
+7:10:39  bench 1: copper-cable -> iron-gear-wheel, up to 1062
+7:10:39  bench 0: copper-cable -> assembling-machine-2, up to 16
+7:11:19  bench 0: assembling-machine-2 -> electronic-circuit, up to 280
+7:11:59  bench 0: electronic-circuit -> assembling-machine-2, up to 16
+7:12:39  bench 0: assembling-machine-2 -> electronic-circuit, up to 274
+7:13:19  bench 0: electronic-circuit -> assembling-machine-2, up to 15
+7:13:59  bench 0: assembling-machine-2 -> electronic-circuit, up to 262
+7:14:39  bench 0: electronic-circuit -> assembling-machine-2, up to 15
+7:15:19  bench 0: assembling-machine-2 -> electronic-circuit, up to 256
+7:15:59  bench 0: electronic-circuit -> assembling-machine-2, up to 15
+7:16:39  bench 0: assembling-machine-2 -> electronic-circuit, up to 256
+7:17:19  bench 0: electronic-circuit -> assembling-machine-2, up to 15
+7:17:59  bench 0: assembling-machine-2 -> electronic-circuit, up to 256
+7:18:39  bench 0: electronic-circuit -> assembling-machine-2, up to 15
+7:19:19  bench 0: assembling-machine-2 -> electronic-circuit, up to 256
+7:19:59  bench 0: electronic-circuit -> assembling-machine-2, up to 15
+7:20:39  bench 0: assembling-machine-2 -> electronic-circuit, up to 256
+7:21:19  bench 0: electronic-circuit -> assembling-machine-2, up to 15
+7:21:59  bench 0: assembling-machine-2 -> electronic-circuit, up to 256
+7:22:39  bench 0: electronic-circuit -> assembling-machine-2, up to 15
+7:23:19  bench 0: assembling-machine-2 -> electronic-circuit, up to 244
+7:23:59  bench 0: electronic-circuit -> assembling-machine-1, up to 10
+7:24:39  bench 0: assembling-machine-1 -> electronic-circuit, up to 235
+7:25:19  bench 0: electronic-circuit -> assembling-machine-2, up to 15
+7:25:59  bench 0: assembling-machine-2 -> electronic-circuit, up to 244
+7:26:39  bench 0: electronic-circuit -> assembling-machine-2, up to 15
+7:27:19  bench 1: iron-gear-wheel -> electronic-circuit, up to 226
+7:27:19  bench 0: assembling-machine-2 -> assembling-machine-1, up to 7
+7:27:59  bench 0: assembling-machine-1 -> iron-gear-wheel, up to 402
+7:28:39  bench 1: electronic-circuit -> piercing-rounds-magazine, up to 1202
+7:28:39  bench 0: iron-gear-wheel -> assembling-machine-2, up to 15
+7:29:19  bench 0: assembling-machine-2 -> iron-gear-wheel, up to 332
+7:29:59  bench 0: iron-gear-wheel -> piercing-rounds-magazine, up to 1202
+7:32:39  bench 2: gun-turret -> piercing-rounds-magazine, up to 1202
+7:52:39  bench 3: firearm-magazine -> piercing-rounds-magazine, up to 1202
+7:53:19  bench 5: piercing-rounds-magazine -> firearm-magazine, up to 849
+7:53:59  bench 5: firearm-magazine -> piercing-rounds-magazine, up to 1202
+7:56:39  ok: guns and rounds
+7:56:39  13 benches to be upgraded
+7:56:51  spider: asked 1
+8:00:11  ok: spider loaded
+8:00:50  nest at (488, -42) {'_': 8, 'unit-spawner': 5, 'turret': 3}
+8:00:53  lay stand at 486,-6 import 0 entities 16 ghosts 16 revived 0 bad 0
+8:02:37    left {'_': 8, 'unit-spawner': 5, 'turret': 3} spider health 3000
+8:02:40  lay stand at 486,-17 import 0 entities 16 ghosts 16 revived 0 bad 0
+8:04:16    left {'_': 7, 'unit-spawner': 4, 'turret': 3} spider health 3000
+8:04:19  lay stand at 486,-26 import 0 entities 16 ghosts 16 revived 0 bad 0
+8:05:27    left {'_': 0} spider health 2816.3991699219
+8:05:39  nest at (500, -193) {'_': 7, 'unit-spawner': 2, 'turret': 5}
+8:05:42  lay stand at 500,-160 import 0 entities 16 ghosts 16 revived 0 bad 0
+8:08:12    left {'_': 7, 'unit-spawner': 2, 'turret': 5} spider health 2816.3991699219
+8:08:15  lay stand at 500,-171 import 0 entities 16 ghosts 16 revived 0 bad 0
+8:09:45  GAVE UP waiting: 
+8:10:45    left {'_': 6, 'unit-spawner': 2, 'turret': 4} spider health 1109.9913330078
+8:10:48  lay stand at 500,-179 import 0 entities 16 ghosts 16 revived 0 bad 0
+8:12:18  GAVE UP waiting: 
+8:13:18    left {'_': 6, 'unit-spawner': 2, 'turret': 4} spider health GONE
+8:18:18  GAVE UP waiting: 
+7:10:39  bench 5: electronic-circuit -> piercing-rounds-magazine, up to 1203
+7:10:39  bench 3: electronic-circuit -> firearm-magazine, up to 1902
+7:10:39  bench 2: electronic-circuit -> gun-turret, up to 122
+7:10:39  bench 1: copper-cable -> iron-gear-wheel, up to 1062
+7:10:39  bench 0: copper-cable -> assembling-machine-2, up to 16
+7:11:19  bench 0: assembling-machine-2 -> electronic-circuit, up to 280
+7:11:59  bench 0: electronic-circuit -> assembling-machine-2, up to 16
+7:12:39  bench 0: assembling-machine-2 -> electronic-circuit, up to 274
+7:13:19  bench 0: electronic-circuit -> assembling-machine-2, up to 15
+7:13:59  bench 0: assembling-machine-2 -> electronic-circuit, up to 262
+7:14:39  bench 0: electronic-circuit -> assembling-machine-2, up to 15
