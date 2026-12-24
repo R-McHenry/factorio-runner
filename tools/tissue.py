@@ -186,11 +186,13 @@ if __name__ == "__main__":
     if len(sys.argv) > 2:       # another world: python tissue.py MINUTES SEED
         folder = "tis" + sys.argv[2]
     g = G(folder, fresh=True, seed=int(sys.argv[2]) if len(sys.argv) > 2 else True)
-    if len(sys.argv) > 2:       # the first cell goes to the open ground that has the four ores nearest
+    if len(sys.argv) > 2:       # the first cell goes to open ground: iron under one of its own eyes, the other ores near
         spot = g.j("""(function() local S=game.surfaces.nauvis S.request_to_generate_chunks({0,0},12) S.force_generate_chunk_requests()
           local O={} for _,r in pairs(S.find_entities_filtered{type='resource',name={'iron-ore','copper-ore','coal','stone'}}) do local k=r.name..math.floor(r.position.x/16)..','..math.floor(r.position.y/16) local q=O[k] or {n=0,name=r.name,x=r.position.x,y=r.position.y} q.n=q.n+1 O[k]=q end
-          local best for x=-240,240,16 do for y=-240,240,16 do local A={{x-52,y-52},{x+52,y+52}} local B={{x-30,y-30},{x+30,y+30}}
-            if S.count_tiles_filtered{area=A,collision_mask='water_tile'}==0 and S.count_entities_filtered{area=A,force='player'}==0 and S.count_entities_filtered{area=B,type={'resource','cliff'}}==0 then
+          for k,q in pairs(O) do if S.count_entities_filtered{area={{q.x-30,q.y-30},{q.x+30,q.y+30}},force='player'}>0 then O[k]=nil end end      -- not the kit's own mines
+          local function eyes(x,y) for _,b in pairs{""" + ",".join("{%d,%d}" % v[:2] for v in SITES.values()) + """} do local n=0 for _,r in pairs(S.find_entities_filtered{name='iron-ore',area={{x+b[1],y+b[2]},{x+b[1]+7,y+b[2]+9}}}) do n=n+r.amount end if n>=3000 then return true end end return false end
+          local best for x=-240,240,8 do for y=-240,240,8 do local A={{x-52,y-52},{x+52,y+52}} local B={{x-30,y-30},{x+30,y+30}}
+            if S.count_tiles_filtered{area=A,collision_mask='water_tile'}==0 and S.count_entities_filtered{area=A,force='player'}==0 and S.count_entities_filtered{area={{x-10,y-24},{x+6,y+6}},type={'resource','cliff'}}==0 and S.count_entities_filtered{area={{x-23,y+5},{x-1,y+22}},type={'resource','cliff'}}==0 and eyes(x,y) then
               local d={} for _,q in pairs(O) do if q.n>60 then local l=math.sqrt((q.x-x)^2+(q.y-y)^2) d[q.name]=math.min(d[q.name] or 1e9,l) end end
               local w=(d['iron-ore'] or 999)*2+(d['copper-ore'] or 999)*1.5+(d.coal or 999)+(d.stone or 999) if not best or w<best.w then best={w=w,x=x,y=y,d=d} end end end end return best or {} end)()""")
         print("the seed", sys.argv[2], "the spot", spot, flush=True)
