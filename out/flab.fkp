@@ -1,0 +1,28 @@
+fkp 3 flab
+e w/flab0 lab -24,-81
+e w/flab1 inserter -24,-83 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electromagnetic-science-pack"},"comparator":">","constant":20}'
+e w/flab2 requester-chest -24,-84 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":2,"name":"logistic-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":3,"name":"chemical-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":4,"name":"space-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":5,"name":"electromagnetic-science-pack","count":30,"comparator":"=","quality":"normal"}]}]}'
+e w/flab3 lab -24,-77
+e w/flab4 inserter -24,-75 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electromagnetic-science-pack"},"comparator":">","constant":20}'
+e w/flab5 requester-chest -24,-74 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":2,"name":"logistic-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":3,"name":"chemical-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":4,"name":"space-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":5,"name":"electromagnetic-science-pack","count":30,"comparator":"=","quality":"normal"}]}]}'
+e w/flab6 lab -20,-81
+e w/flab7 inserter -20,-83 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electromagnetic-science-pack"},"comparator":">","constant":20}'
+e w/flab8 requester-chest -20,-84 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":2,"name":"logistic-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":3,"name":"chemical-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":4,"name":"space-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":5,"name":"electromagnetic-science-pack","count":30,"comparator":"=","quality":"normal"}]}]}'
+e w/flab9 lab -20,-77
+e w/flab10 inserter -20,-75 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electromagnetic-science-pack"},"comparator":">","constant":20}'
+e w/flab11 requester-chest -20,-74 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":2,"name":"logistic-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":3,"name":"chemical-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":4,"name":"space-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":5,"name":"electromagnetic-science-pack","count":30,"comparator":"=","quality":"normal"}]}]}'
+e w/flab12 lab -16,-81
+e w/flab13 inserter -16,-83 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electromagnetic-science-pack"},"comparator":">","constant":20}'
+e w/flab14 requester-chest -16,-84 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":2,"name":"logistic-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":3,"name":"chemical-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":4,"name":"space-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":5,"name":"electromagnetic-science-pack","count":30,"comparator":"=","quality":"normal"}]}]}'
+e w/flab15 lab -16,-77
+e w/flab16 inserter -16,-75 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electromagnetic-science-pack"},"comparator":">","constant":20}'
+e w/flab17 requester-chest -16,-74 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":2,"name":"logistic-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":3,"name":"chemical-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":4,"name":"space-science-pack","count":30,"comparator":"=","quality":"normal"},{"index":5,"name":"electromagnetic-science-pack","count":30,"comparator":"=","quality":"normal"}]}]}'
+e w/flab18 medium-electric-pole -26,-82
+e w/flab19 medium-electric-pole -22,-83
+e w/flab20 medium-electric-pole -18,-83
+e w/flab21 medium-electric-pole -22,-75
+e w/flab22 medium-electric-pole -18,-75
+w 24 copper w/flab18 w/flab19
+w 25 copper w/flab19 w/flab20
+w 26 copper w/flab19 w/flab21
+w 27 copper w/flab21 w/flab22

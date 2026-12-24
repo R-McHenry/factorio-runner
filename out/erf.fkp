@@ -11,5 +11,8 @@ e w/erf8 storage-chest 127,24
 e w/erf9 medium-electric-pole 126,21
 e w/erf10 medium-electric-pole 124,27
 w 12 copper w/erf9 w/erf10
-e w/erf11 fast-inserter 48,-16 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":">","constant":200}'
-e w/erf12 requester-chest 47,-16 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"rocket-fuel","count":50,"comparator":"=","quality":"normal"},{"index":2,"name":"processing-unit","count":20,"comparator":"=","quality":"normal"},{"index":3,"name":"low-density-structure","count":20,"comparator":"=","quality":"normal"}]}]}'
+e w/erf11 fast-inserter 48,-16 W use_filters=true filters=rocket-fuel connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":">","constant":200}'
+e w/erf12 requester-chest 47,-16 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"rocket-fuel","count":100,"comparator":"=","quality":"normal"}]}]}'
+e w/erf13 medium-electric-pole 47,-18
+e w/erf14 medium-electric-pole 43,-16
+w 17 copper w/erf13 w/erf14
