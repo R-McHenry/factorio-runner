@@ -11,7 +11,7 @@ def strike(nx, ny, sx, sy, n=8, mags=10, sec=60, ammo="firearm-magazine", d=14):
     for i in range(n):
         a, b = d + 2.5*(i//4), (i % 4 - 1.5)*2.5
         gun(p, round(nx+ux*a-uy*b), round(ny+uy*a+ux*b), mags, ammo)
-    go((round(nx+ux*(d+26)), round(ny+uy*(d+26)))); p.place(poles=False, show=False)
+    go((round(nx+ux*(d+30)), round(ny+uy*(d+30)))); p.place(poles=False, show=False)
     go((round(nx+ux*(d+14)), round(ny+uy*(d+14))))
     for k in range(sec//5):
         run(300)
@@ -20,3 +20,12 @@ def strike(nx, ny, sx, sy, n=8, mags=10, sec=60, ammo="firearm-magazine", d=14):
 def pack_up(nx, ny):
     lua(f"for _,e in pairs(S.find_entities_filtered{{position={{{nx},{ny}}},radius=45,name={{'gun-turret','entity-ghost'}}}}) do if e.name=='gun-turret' then e.order_deconstruction(F) elseif e.ghost_name=='gun-turret' then e.destroy() end end")
     run(900); wait_robots()
+def post(pts, mags=10, name="post", ammo="firearm-magazine", near=None):
+    """standing guns with ammunition, as ghosts; the spider walks to them if they are out of the robots' reach"""
+    p = Plan(name)
+    for x, y in pts: gun(p, x, y, mags, ammo)
+    r = [s for s in standing(p) if "gun-turret" not in s.split(" on ")[1]]
+    if not r: p.place(poles=False, show=False)
+    return p
+def units(x0=-300, y0=-200, x1=400, y1=300):
+    return jl(f"R={{}} for _,e in pairs(S.find_entities_filtered{{type='unit',force='enemy',area={{{{{x0},{y0}}},{{{x1},{y1}}}}}}}) do R[#R+1]={{math.floor(e.position.x),math.floor(e.position.y)}} end") or []

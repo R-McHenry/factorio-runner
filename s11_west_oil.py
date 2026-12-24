@@ -26,5 +26,15 @@ def two_lane(p, st, near, far, hand="inserter", chest="iron-chest"):
 def west_plats():
     p = Plan("west platforms"); two_lane(p, W_OIL, "coal", "steel-plate")
     unload(p, W_METAL, True, "iron-plate", belt_to=-1, chest="iron-chest"); unload(p, W_METAL, False, "copper-plate", belt_to=-1, chest="iron-chest"); return p
+def all_track():
+    """every track plan as it should stand now"""
+    a = Plan("the Line"); main(a, XW2, X0); L = [a]
+    q = track1(); old = Plan("o"); e = old.track(X0, YW, 12, "L2S11R10"); old.signal(e[0]); old.signal(e[14]); O = {(k["name"], k["position"]["x"], k["position"]["y"]) for k in old.ents}
+    q.ents = [k for k in q.ents if (k["name"], k["position"]["x"], k["position"]["y"]) not in O or k["position"]["y"] in (YE, YW)]; L.append(q)
+    L += [stubs1(), stubs3(), stubs5(), stubs6(), track8(), depots([d for d in DEPOTS if d[0] != 291]), depots(DEPOTS_W), stubs11(), rg_all()]
+    return L
+def all_works():
+    return [fe_in(("w", "e")), fe_out(), coal_far(), coal_more(), mine_fe(), power_line(), mine_cu(), smelt_pair(CU_IN, CU_OUT, "copper-ore", ("w", "e")), power3(), rg_block(), rg_labs(), plats5(), blue_plats(),
+            steel_works(), coal_south(), power8(), links8(), mine_far(), west_plats(), oil_taps(), home_in()]
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)

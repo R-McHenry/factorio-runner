@@ -40,7 +40,7 @@ def wants(box):
         k, m = ("rail", RAILS[n]) if n in RAILS else (n, 1)
         b[k] = b.get(k, 0) + c*m
     return b
-def stockup(b, home=(20, 3), maxmin=6, keep=True):
+def stockup(b, home=(36, 26), maxmin=6, keep=True):
     """at home: asks for the bill b, waits till the trunk holds it or the store has no more"""
     go(home); ask(**{**b, "construction-robot": 20}); t = 0
     while t < maxmin*60:
@@ -50,7 +50,7 @@ def stockup(b, home=(20, 3), maxmin=6, keep=True):
         if not any(st.get(k, 0) > 0 for k in lack): break
     if lack: print("  not to be had:", lack)
     return lack
-def job(box, pts, rounds=3, stay=60, home=(20, 3), maxmin=6):
+def job(box, pts, rounds=3, stay=60, home=(36, 26), maxmin=6):
     """the spider takes on what the ghosts in the box need, walks the points, and comes back for more until they stand"""
     for r in range(rounds):
         b = wants(box)

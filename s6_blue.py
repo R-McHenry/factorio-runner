@@ -47,7 +47,7 @@ def refuel(n=20, below=5):
       S.create_entity{{name='item-request-proxy',position=l.position,force=F,target=l,modules={{{{id={{name='coal'}},items={{in_inventory={{{{inventory=defines.inventory.fuel,stack=0,count={n}}}}}}}}}}}}} R[#R+1]={{l.position.x,l.position.y}} end end end end""") or []
     print("  to refuel", L)
     if L:
-        go((20, 3)); ask(coal=60, **{"construction-robot": 20}); run(900)
+        go((36, 26)); ask(coal=60, **{"construction-robot": 20}); run(900)
         for x, y in L: go((x+3, y)); run(900)
 def simple(p, st, item, src, dst, group, n=4000, sec=150):
     """a train of one item: waits at src for n or sec, at dst till empty or sec"""
