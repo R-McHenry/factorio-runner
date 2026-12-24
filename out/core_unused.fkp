@@ -32,7 +32,6 @@ w 0 copper line/medium-electric-pole@45,47 line/medium-electric-pole@46,52
 w 0 copper core.frame/medium-electric-pole@-31,68 core.frame/medium-electric-pole@-27,64
 w 0 copper stands/medium-electric-pole@-12,-11 stands/medium-electric-pole@-16,-7
 w 0 copper stands/medium-electric-pole@14,14 stands/medium-electric-pole@10,18
-w 0 copper pad/medium-electric-pole@28,42 line/medium-electric-pole@31,37
 w 0 copper core.frame/medium-electric-pole@-27,70 core.frame/medium-electric-pole@-27,64
 w 0 copper core.frame/medium-electric-pole@-31,26 core.frame/medium-electric-pole@-37,26
 w 0 copper core.frame/medium-electric-pole@-31,33 core.frame/medium-electric-pole@-37,33
@@ -50,9 +49,7 @@ w 0 copper core.frame/medium-electric-pole@-37,61 core.frame/medium-electric-pol
 w 0 copper core.frame/medium-electric-pole@-37,68 core.frame/medium-electric-pole@-43,68
 w 0 copper line/medium-electric-pole@46,52 line/medium-electric-pole@46,58
 w 0 copper line/medium-electric-pole@-4,21 line/medium-electric-pole@-10,22
-w 0 copper pad/medium-electric-pole@22,41 pad/medium-electric-pole@28,42
-w 0 copper pad/medium-electric-pole@28,42 pad/medium-electric-pole@34,44
-w 0 copper pad/medium-electric-pole@34,44 line/medium-electric-pole@40,46
+w 0 copper line/medium-electric-pole@34,44 line/medium-electric-pole@40,46
 w 0 copper core.frame/medium-electric-pole@-13,70 core.frame/medium-electric-pole@-6,70
 w 0 copper core.frame/medium-electric-pole@-13,75 core.frame/medium-electric-pole@-6,75
 w 0 copper core.frame/medium-electric-pole@-13,80 core.frame/medium-electric-pole@-6,80
@@ -89,7 +86,7 @@ w 0 copper line/medium-electric-pole@-17,23 line/medium-electric-pole@-24,25
 w 0 copper line/medium-electric-pole@3,19 line/medium-electric-pole@-4,21
 w 0 copper core.frame/medium-electric-pole@-31,54 line/medium-electric-pole@-24,51
 w 0 copper line/medium-electric-pole@28,30 line/medium-electric-pole@31,37
-w 0 copper pad/medium-electric-pole@34,44 line/medium-electric-pole@31,37
+w 0 copper line/medium-electric-pole@31,37 line/medium-electric-pole@34,44
 w 0 copper stands/medium-electric-pole@21,17 line/medium-electric-pole@24,24
 w 0 copper core.frame/medium-electric-pole@-25,17 line/medium-electric-pole@-24,25
 w 0 copper stands/medium-electric-pole@-4,5 stands/medium-electric-pole@4,3
@@ -98,6 +95,9 @@ w 0 copper stands/medium-electric-pole@-12,1 stands/medium-electric-pole@-16,-7
 w 0 copper stands/medium-electric-pole@-12,1 stands/medium-electric-pole@-4,5
 w 0 copper stands/medium-electric-pole@4,3 stands/medium-electric-pole@8,11
 w 0 copper core.frame/medium-electric-pole@-43,75 core.frame/medium-electric-pole@-34,75
+w 0 copper line/medium-electric-pole@31,37 pad/medium-electric-pole@28,42
+w 0 copper pad/medium-electric-pole@22,41 pad/medium-electric-pole@28,42
+w 0 copper line/medium-electric-pole@34,44 pad/medium-electric-pole@28,42
 w 0 red core.frame/medium-electric-pole@-25,17 core.frame/medium-electric-pole@-25,13
 w 0 red core.frame/medium-electric-pole@-29,13 core.frame/medium-electric-pole@-25,13
 w 0 red core.frame/medium-electric-pole@-29,13 core.frame/medium-electric-pole@-33,13
@@ -759,6 +759,7 @@ e line/medium-electric-pole@24,24 medium-electric-pole 24,24
 e line/medium-electric-pole@28,30 medium-electric-pole 28,30
 e line/medium-electric-pole@3,19 medium-electric-pole 3,19
 e line/medium-electric-pole@31,37 medium-electric-pole 31,37
+e line/medium-electric-pole@34,44 medium-electric-pole 34,44
 e line/medium-electric-pole@40,46 medium-electric-pole 40,46
 e line/medium-electric-pole@45,47 medium-electric-pole 45,47
 e line/medium-electric-pole@46,52 medium-electric-pole 46,52
@@ -767,7 +768,6 @@ e pad/cargo-landing-pad@18,42 cargo-landing-pad 18,42 request_filters='{"section
 e pad/fast-inserter@22,42 fast-inserter 22,42 W
 e pad/medium-electric-pole@22,41 medium-electric-pole 22,41
 e pad/medium-electric-pole@28,42 medium-electric-pole 28,42
-e pad/medium-electric-pole@34,44 medium-electric-pole 34,44
 e pad/passive-provider-chest@23,42 passive-provider-chest 23,42
 e stands/medium-electric-pole@-12,-11 medium-electric-pole -12,-11
 e stands/medium-electric-pole@-12,1 medium-electric-pole -12,1

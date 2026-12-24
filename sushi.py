@@ -79,9 +79,10 @@ class Lay:
             def root(k):
                 while top[k] != k: k = top[k]
                 return k
-            links = sorted((math.dist(P[a], P[b]), a, b) for i, a in enumerate(ks) for b in ks[i + 1:] if abs(P[a][0] - P[b][0]) <= 32 and math.dist(P[a], P[b]) <= min(REACH[s.e[a]["name"]], REACH[s.e[b]["name"]]))
+            late = lambda k: k.startswith(("white", "pad", "gold"))      # what is pasted later never carries a link between earlier poles
+            links = sorted((late(a) or late(b), math.dist(P[a], P[b]), a, b) for i, a in enumerate(ks) for b in ks[i + 1:] if abs(P[a][0] - P[b][0]) <= 32 and math.dist(P[a], P[b]) <= min(REACH[s.e[a]["name"]], REACH[s.e[b]["name"]]))
             deg = collections.Counter()
-            for d, a, b in links:
+            for _, d, a, b in links:
                 if root(a) != root(b) or (spare and deg[a] < 3 and deg[b] < 3):
                     top[root(a)] = root(b); s.w.append(f"w 0 {colour} {a} {b}"); deg[a] += 1; deg[b] += 1
             isl = collections.defaultdict(list)

@@ -42,7 +42,6 @@ w 0 copper line/medium-electric-pole@-30,-17 line/medium-electric-pole@-26,-14
 w 0 copper line/medium-electric-pole@46,52 line/medium-electric-pole@46,47
 w 0 copper line/medium-electric-pole@9,-7 line/medium-electric-pole@14,-7
 w 0 copper core.frame/medium-electric-pole@-43,26 core.frame/medium-electric-pole@-42,21
-w 0 copper line/medium-electric-pole@-78,-14 line/medium-electric-pole@-77,-9
 w 0 copper line/medium-electric-pole@40,46 line/medium-electric-pole@45,47
 w 0 copper line/medium-electric-pole@45,47 line/medium-electric-pole@46,52
 w 0 copper core.frame/medium-electric-pole@-37,19 core.frame/medium-electric-pole@-42,21
@@ -118,6 +117,7 @@ w 0 copper line/medium-electric-pole@46,52 line/medium-electric-pole@46,58
 w 0 copper line/medium-electric-pole@-4,21 line/medium-electric-pole@-10,22
 w 0 copper line/medium-electric-pole@40,46 line/medium-electric-pole@46,47
 w 0 copper line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
+w 0 copper line/medium-electric-pole@34,44 line/medium-electric-pole@40,46
 w 0 copper line/medium-electric-pole@-26,-14 line/medium-electric-pole@-21,-10
 w 0 copper line/medium-electric-pole@-38,-6 line/medium-electric-pole@-34,-11
 w 0 copper black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
@@ -154,7 +154,8 @@ w 0 copper blue.frame/medium-electric-pole@-48,7 blue.frame/medium-electric-pole
 w 0 copper blue.frame/medium-electric-pole@-48,70 blue.frame/medium-electric-pole@-48,77
 w 0 copper blue.frame/medium-electric-pole@-48,88 blue.frame/medium-electric-pole@-41,88
 w 0 copper blue.frame/medium-electric-pole@-48,94 blue.frame/medium-electric-pole@-41,94
-w 0 copper blue.frame/medium-electric-pole@-54,-7 blue.frame/medium-electric-pole@-54,0
+w 0 copper blue.frame/medium-electric-pole@-54,-14 blue.frame/medium-electric-pole@-54,-7
+w 0 copper blue.frame/medium-electric-pole@-54,0 blue.frame/medium-electric-pole@-54,7
 w 0 copper blue.frame/medium-electric-pole@-54,14 blue.frame/medium-electric-pole@-54,21
 w 0 copper blue.frame/medium-electric-pole@-54,28 blue.frame/medium-electric-pole@-54,35
 w 0 copper blue.frame/medium-electric-pole@-54,42 blue.frame/medium-electric-pole@-54,49
@@ -204,6 +205,7 @@ w 0 copper line/medium-electric-pole@3,19 line/medium-electric-pole@-4,21
 w 0 copper core.frame/medium-electric-pole@-31,54 line/medium-electric-pole@-24,51
 w 0 copper core.frame/medium-electric-pole@-37,68 core.frame/medium-electric-pole@-34,75
 w 0 copper line/medium-electric-pole@28,30 line/medium-electric-pole@31,37
+w 0 copper line/medium-electric-pole@31,37 line/medium-electric-pole@34,44
 w 0 copper stands/medium-electric-pole@21,17 line/medium-electric-pole@24,24
 w 0 copper core.frame/medium-electric-pole@-6,80 blue.frame/medium-electric-pole@-6,88
 w 0 copper black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
@@ -217,36 +219,6 @@ w 0 copper stands/medium-electric-pole@-12,1 stands/medium-electric-pole@-16,-7
 w 0 copper stands/medium-electric-pole@-12,1 stands/medium-electric-pole@-4,5
 w 0 copper stands/medium-electric-pole@4,3 stands/medium-electric-pole@8,11
 w 0 copper core.frame/medium-electric-pole@-43,75 core.frame/medium-electric-pole@-34,75
-w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
-w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
-w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
-w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
-w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
-w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
-w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
-w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
-w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
-w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@57,62
-w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
-w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
-w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
-w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
-w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
-w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
 w 0 red core.frame/medium-electric-pole@-25,17 core.frame/medium-electric-pole@-25,13
 w 0 red core.frame/medium-electric-pole@-29,13 core.frame/medium-electric-pole@-25,13
 w 0 red core.frame/medium-electric-pole@-29,13 core.frame/medium-electric-pole@-33,13
@@ -513,6 +485,36 @@ w 0 red blue.frame/medium-electric-pole@-6,88 blue.link/fast-inserter@-6,87
 w 0 red blue.frame/medium-electric-pole@-48,-14 blue.chem/inserter@-50,-11
 w 0 red blue.frame/medium-electric-pole@-48,-7 blue.chem/inserter@-50,-8
 w 0 red blue.frame/medium-electric-pole@-48,-7 blue.chem/inserter@-50,-4
+w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
+w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
+w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
+w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
+w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
+w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
+w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
+w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
+w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
+w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@57,62
+w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
+w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
+w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
+w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
+w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
+w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
 w 0 green core.drills/electric-mining-drill@-42,28 core.belt/transport-belt@-40,28
 w 0 green core.drills/electric-mining-drill@-42,31 core.belt/transport-belt@-40,29
 w 0 green core.drills/electric-mining-drill@-42,35 core.belt/transport-belt@-40,35
@@ -2734,14 +2736,12 @@ e line/medium-electric-pole@-38,-6 medium-electric-pole -38,-6
 e line/medium-electric-pole@-4,21 medium-electric-pole -4,21
 e line/medium-electric-pole@-42,0 medium-electric-pole -42,0
 e line/medium-electric-pole@-44,-18 medium-electric-pole -44,-18
-e line/medium-electric-pole@-70,-39 medium-electric-pole -70,-39
-e line/medium-electric-pole@-77,-9 medium-electric-pole -77,-9
-e line/medium-electric-pole@-78,-14 medium-electric-pole -78,-14
 e line/medium-electric-pole@14,-7 medium-electric-pole 14,-7
 e line/medium-electric-pole@24,24 medium-electric-pole 24,24
 e line/medium-electric-pole@28,30 medium-electric-pole 28,30
 e line/medium-electric-pole@3,19 medium-electric-pole 3,19
 e line/medium-electric-pole@31,37 medium-electric-pole 31,37
+e line/medium-electric-pole@34,44 medium-electric-pole 34,44
 e line/medium-electric-pole@40,46 medium-electric-pole 40,46
 e line/medium-electric-pole@45,47 medium-electric-pole 45,47
 e line/medium-electric-pole@46,47 medium-electric-pole 46,47
@@ -3002,7 +3002,6 @@ e oil/pumpjack@6,-10 pumpjack 6,-10
 e port1/roboport@-23,54 roboport -23,54
 e port2/roboport@33,47 roboport 33,47
 e port3/roboport@-41,4 roboport -41,4
-e port4/roboport@-80,-8 roboport -80,-8
 e stands/medium-electric-pole@-12,-11 medium-electric-pole -12,-11
 e stands/medium-electric-pole@-12,1 medium-electric-pole -12,1
 e stands/medium-electric-pole@-16,-7 medium-electric-pole -16,-7

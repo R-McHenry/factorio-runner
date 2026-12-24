@@ -6,7 +6,7 @@ WX, WE, WT, WU = -123, -51, -28, -22
 W.run([(WX, WT), (WE, WT), (WE, WU), (WX, WU)], reader=(WX, -25))
 wn = ((0, WT), E, N); ws = ((0, WU), E, S); wni = ((0, WT), E, S); wsi = ((0, WU), E, N)
 for p in (-121, -114, -107, -100, -86, -79, -72, -65, -58): W.pole(p, -31)
-W.pole(-51, -31); L.line((-72, -31), (-70, -39), tag="line")
+W.pole(-51, -31); L.line((-72, -31), (-70, -39), tag="white.line")
 W.pole(-94, -29)
 for p in (-121, -114, -107, -100, -93, -86, -79, -72, -65, -58): W.pole(p, -19); W.pole(p, -25)
 W.pole(-54, -19); W.pole(-49, -23); L.pole(-44, -18, tag="line")
@@ -46,7 +46,7 @@ for x, items, c in zip((-51, -52, -53, -55, -56), take, ((-52, -16), (-52, -17),
     k = L.put("constant-combinator", *c, tag="white.need", sections={"sections": [{"index": 1, "filters": [dict(f, type="item", count=HOLD[f["name"]]) for f in filt(items)]}]})
     L.w += [f"w 0 green {last} {h}", f"w 0 red {k} {h}"]; last = h
 W.guard(-119, -25)
-L.put("roboport", -80, -8, tag="port4"); L.line((-79, -19), (-77, -9), tag="line")
+L.put("roboport", -80, -8, tag="white.port4"); L.line((-79, -19), (-77, -9), tag="white.line")
 if __name__ == "__main__":
     from fk.api import read_terrain
     g = read_terrain(HERE + "/ground.txt"); L.wire_up(); [L.even(r) for r in (R, K, B, W)]; L.powered(); L.check(g.blocking())
