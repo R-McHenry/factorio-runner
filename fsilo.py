@@ -33,3 +33,7 @@ c = S("fcirc")          # processing units broken into green circuits
 g = G("electronic-circuit", 600)
 c.e("requester-chest", -53, -99, Q({"processing-unit": 20})); c.e("fast-inserter", -53, -100, "S " + g)
 c.write()
+d = S("frfuel")         # light oil under the ring to the third bench, which turns from pipes to rocket fuel (lua/frf.lua does the turning)
+d.e("pipe-to-ground", -40, -111, "N"); d.e("pipe-to-ground", -40, -102, "S"); d.e("pipe", -40, -101); d.e("pipe", -39, -101); d.e("pipe", -39, -100)
+d.write()
+z = S("fsilo"); z.e("rocket-silo", -45, -84); z.write()
