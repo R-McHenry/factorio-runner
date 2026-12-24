@@ -11,7 +11,10 @@ Started 2026-12-24 19:57 UTC. **BENCH** = private test game with free items. **R
 - **REAL attempt 3** (`.game/real3`, `log/real3.txt`): 16 silos had the ship whole at tick 81,745 (22.7 min; 8 silos: 53 min), but it left with empty tanks and drifted. Stopped.
 - (`.game/real4` first try: the kit did not fit its chests; void. Second try, **attempt 4**, `log/real4*.txt`: left at tick 186,145 with 4000 walls, 3900 floor, 120 railguns to spare;
   at full throttle it burned its 380 carbon in 170 s, the inner legs have few carbon rocks, and it drifted back to Aquilo. Stopped.)
-- **REAL attempt 5** (`.game/real5`, `log/real5.txt`): from an empty map, as attempt 4 with 3000 carbon aboard. Running.
+- **REAL attempt 5** (`.game/real5`, `log/real5.txt`): as attempt 4 with 1050 carbon aboard. The rocket works ate the carbon on the inner legs (370 in 30 s), engines starved, drifted back to Aquilo. Stopped.
+- **REAL attempt 6** (`.game/real6`, `log/real6*.txt`): rocket making switched off on the inner legs, 250 km/s there. Left at tick ~205,000, last leg reached at tick ~270,000 (75 min) with full tanks.
+  **Lost at 13.8 % at 337 km/s**, my mistake: the carbon and sulfur limits stood at 2500, the hub filled up, finished rounds and magazines could not come in, the guns ran dry with 3800 floor unused.
+- **REAL attempt 7** (`.game/real7`, `log/real7.txt`): flown design (`ship/flown`), 250 km/s all the way, limits put back at the edge. Running.
 - BENCH: the same ship put at 95 % of the last leg at full throttle (337 km/s) arrived at the shattered planet; so did one from 97 %.
 - Real means: the kit (`start/kit.lua`) gave research and a counted stock once. After that robots built the pad, silos lifted everything, the platform's hub
   built the ship from ghosts. The script only did what a player does by hand: paste, order goods, wire the pumps, put coolant barrels in, set the route, save.
@@ -64,6 +67,13 @@ Started 2026-12-24 19:57 UTC. **BENCH** = private test game with free items. **R
 - Walls along the engines' flanks and gun-less stern beat everything else there. BENCH, both at full throttle: hand-fed gun turrets instead of walls ran dry and were lost within 50 s.
 - 13 engines (BENCH): the ship came to a stop (reported speed -10) within 300 s; not looked into. 9 engines give 337 km/s.
 - Nine engines at full throttle draw no more fuel than the works make, for at least 500 s (BENCH).
-- REAL: harm is per rock met, not per second, so slower is not safer. In the first 25 % of the last leg the ship used about 500 of 1427 spare floor tiles, 150 of 300 spare walls, 600 of 3000 repair packs.
+- REAL: in the first 25 % of the last leg the ship used about 500 of 1427 spare floor tiles, 150 of 300 spare walls, 600 of 3000 repair packs.
 - REAL: launchers use every rocket the works make (29/s); 4 to 20 of them stand empty at any time.
 - Fusion sets lose coolant whenever a part of them is hit; a player's order for barrels and cells puts it back (`start/tend.lua`, requests filled by the hub).
+
+### Fifth round: speed is a question of ammunition
+- The works make a fixed amount a second (31 rockets, 13 rounds). Above about 250 km/s in the second half the launchers want more (38), the stores empty, and then breaches follow, each eating hundreds of parts.
+- BENCH, floor tiles lost per 100 s after the stores were empty: 337 km/s: 50 to 1200; 250 km/s at 50 % and 80 %: 10 to 30; 200 km/s at 80 % and 95 %: 5 to 25. This corrects "slower is not safer" in the fourth round.
+- Spares for a whole crossing at 250 km/s, counted from that: about 2500 floor, 500 walls, 160 railguns, 3300 repair packs. All of it fits the hub.
+- Drawn and flown on the BENCH only: a floor maker (`ship/floor_maker`), an assembler making floor from the works' steel and cable. The steel foundry has none to spare, so it made nearly nothing and slowed the rounds.
+- 16 silos send the whole ship and its spares up in about 25 min; 8 take 53.
