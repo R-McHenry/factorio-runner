@@ -1,0 +1,56 @@
+# (goes on from p17 stopped and saved as s17a) big poles made again, then the oil trip
+from s17a
+on keepc repeat 30s when alert no-research do research space-platform-thruster planet-discovery-vulcanus utility-science-pack worker-robots-speed-2 research-speed-2 mining-productivity-2 planet-discovery-gleba
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
+on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48,-40 --name steel-chest
+on robs repeat 1m when have logistic-robot >= 5 do carry logistic-robot 5 in @29,-21 --name roboport
+( [ request @33,-4 requester-chest iron-plate=60 iron-gear-wheel=60 electronic-circuit=60 steel-plate=100 pipe=60 iron-stick=100 flying-robot-frame=6 copper-plate=40 advanced-circuit=50 stone-brick=20
+    swap R4 W job_bigpoleb
+    when have big-electric-pole >= 14
+    at +20m
+    swap R4 W job_solarc
+  ]
+  [ swap R4 S job_con
+    when have construction-robot >= 24
+    swap R4 S job_portb
+    when made roboport >= 5
+    swap R4 S job_ptgb
+  ]
+  [ when have big-electric-pole >= 12
+    game --file spider.lua requests clear pumpjack=8 pipe-to-ground=74 pipe=60 big-electric-pole=13 medium-electric-pole=10 construction-robot=10
+    at +5m
+    game --file lua/spider.lua
+    game --file spider.lua go 80,-13
+    at +2m
+    game --file spider.lua go 108,-13
+    at +2m
+    game --file spider.lua go 136,-13
+    at +2m
+    game --file spider.lua go 160,-13
+    at +2m
+    game --file spider.lua go 166,8
+    at +2m
+    game --file spider.lua go 166,36
+    at +2m
+    game --file spider.lua go 166,64
+    at +2m
+    game --file spider.lua go 166,92
+    at +2m
+    game --file spider.lua go 166,120
+    at +2m
+    game --file spider.lua go 166,148
+    at +2m
+    game --file spider.lua go 166,176
+    at +2m
+    game --file spider.lua go 166,204
+    at +2m
+    game --file spider.lua go 160,224
+    at +6m
+    game --file spider.lua go 182,232
+    at +5m
+    game --file spider.lua go 166,246
+    at +5m
+    game --file lua/ghosts.lua
+  ]
+)
+end +700m

@@ -1,0 +1,50 @@
+# (goes on from p15 stopped and saved as s15a) steam and oil again: both pastes had been refused, a pole and the wells lay on ground not yet generated
+from s15a
+on keepc repeat 30s when alert no-research do research space-platform-thruster planet-discovery-vulcanus utility-science-pack worker-robots-speed-2 research-speed-2 mining-productivity-2 planet-discovery-gleba
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
+on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48,-40 --name steel-chest
+on robs repeat 1m when have logistic-robot >= 5 do carry logistic-robot 5 in @29,-21 --name roboport
+( [ paste out/steam.fkp @0,0 ghosts
+    at +20m
+    swap R4 E job_solarc
+  ]
+  [ paste out/oil2.fkp @0,0 force ghosts
+    game --file spider.lua go 40,42 58,30 70,14
+    at +1m
+    game --file spider.lua requests clear pumpjack=8 pipe-to-ground=74 pipe=60 big-electric-pole=9 medium-electric-pole=10 construction-robot=10
+    at +8m
+    game --file lua/spider.lua
+    game --file spider.lua go 80,-13
+    at +2m
+    game --file spider.lua go 108,-13
+    at +2m
+    game --file spider.lua go 136,-13
+    at +2m
+    game --file spider.lua go 160,-13
+    at +2m
+    game --file spider.lua go 166,8
+    at +2m
+    game --file spider.lua go 166,36
+    at +2m
+    game --file spider.lua go 166,64
+    at +2m
+    game --file spider.lua go 166,92
+    at +2m
+    game --file spider.lua go 166,120
+    at +2m
+    game --file spider.lua go 166,148
+    at +2m
+    game --file spider.lua go 166,176
+    at +2m
+    game --file spider.lua go 166,204
+    at +2m
+    game --file spider.lua go 160,224
+    at +6m
+    game --file spider.lua go 182,232
+    at +5m
+    game --file spider.lua go 166,246
+    at +5m
+    game --file lua/ghosts.lua
+  ]
+)
+end +700m

@@ -1,0 +1,62 @@
+# (goes on from p16 stopped and saved as s16a) the reactor went cold before coal reached the new boilers and the coal drills stood still with it:
+# robots start the boilers with rocket fuel out of the stock
+from s16a
+on keepc repeat 30s when alert no-research do research space-platform-thruster planet-discovery-vulcanus utility-science-pack worker-robots-speed-2 research-speed-2 mining-productivity-2 planet-discovery-gleba
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
+on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48,-40 --name steel-chest
+on robs repeat 1m when have logistic-robot >= 5 do carry logistic-robot 5 in @29,-21 --name roboport
+( [
+    carry rocket-fuel 10 in @18,59 --name boiler
+    carry rocket-fuel 10 in @22,59 --name boiler
+    carry rocket-fuel 10 in @18,62 --name boiler
+    carry rocket-fuel 10 in @22,62 --name boiler
+    carry rocket-fuel 10 in @18,65 --name boiler
+    carry rocket-fuel 10 in @22,65 --name boiler
+    carry rocket-fuel 10 in @18,68 --name boiler
+    carry rocket-fuel 10 in @22,68 --name boiler
+    carry rocket-fuel 10 in @18,71 --name boiler
+    carry rocket-fuel 10 in @22,71 --name boiler
+    carry rocket-fuel 10 in @18,74 --name boiler
+    carry rocket-fuel 10 in @22,74 --name boiler
+    at +10m
+    game --file lua/health.lua
+    swap R4 E job_solarc
+  ]
+  [ when have big-electric-pole >= 12
+    game --file spider.lua requests clear pumpjack=8 pipe-to-ground=74 pipe=60 big-electric-pole=13 medium-electric-pole=10 construction-robot=10
+    at +5m
+    game --file lua/spider.lua
+    game --file spider.lua go 80,-13
+    at +2m
+    game --file spider.lua go 108,-13
+    at +2m
+    game --file spider.lua go 136,-13
+    at +2m
+    game --file spider.lua go 160,-13
+    at +2m
+    game --file spider.lua go 166,8
+    at +2m
+    game --file spider.lua go 166,36
+    at +2m
+    game --file spider.lua go 166,64
+    at +2m
+    game --file spider.lua go 166,92
+    at +2m
+    game --file spider.lua go 166,120
+    at +2m
+    game --file spider.lua go 166,148
+    at +2m
+    game --file spider.lua go 166,176
+    at +2m
+    game --file spider.lua go 166,204
+    at +2m
+    game --file spider.lua go 160,224
+    at +6m
+    game --file spider.lua go 182,232
+    at +5m
+    game --file spider.lua go 166,246
+    at +5m
+    game --file lua/ghosts.lua
+  ]
+)
+end +700m

@@ -52,3 +52,5 @@ W.autopole(g); W.connect(g)
 print('steam', __import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g]))
 job('job_boil', R4, 'E', 'boiler', 12); job('job_seng', R4, 'S', 'steam-engine', 12)
 W.variants['kitport'] = ['fkp 3 kitport', 'e kp1 roboport 8,8']        # the kit's first port, put back after it was lent to the north
+W.flush()
+p = os.path.join(HERE, 'out', 'steam.fkp'); L = [l for l in open(p) if 'oil2/' not in l]; open(p, 'w').writelines(L)   # the oil field's far poles are none of its business
