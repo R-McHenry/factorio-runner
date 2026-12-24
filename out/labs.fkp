@@ -1,0 +1,12 @@
+fkp 3 labs
+e labs/1 requester-chest 28,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"logistic-science-pack","quality":"normal"}],"index":1}]}'
+e labs/2 lab 31,7
+e labs/3 inserter 29,8 W
+e labs/4 lab 29,11
+e labs/5 inserter 28,9 N
+e labs/6 lab 25,9
+e labs/7 inserter 27,8 E
+e labs/8 lab 27,5
+e labs/9 inserter 28,7 S
+e labs/10 medium-electric-pole 29,9
+e labs/11 medium-electric-pole 27,7

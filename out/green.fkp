@@ -1,0 +1,21 @@
+fkp 3 green
+e green/1 requester-chest 38,28 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e green/2 assembling-machine-1 37,25 recipe=iron-gear-wheel
+e green/3 inserter 38,27 S
+e green/4 assembling-machine-1 41,27 recipe=transport-belt
+e green/5 inserter 39,28 W
+e green/6 assembling-machine-1 35,29 recipe=inserter
+e green/7 inserter 37,28 E
+e green/8 assembling-machine-1 39,31 recipe=logistic-science-pack
+e green/9 inserter 38,29 N
+e green/10 inserter 39,26 W
+e green/11 inserter 36,27 N
+e green/12 inserter 40,29 N
+e green/13 inserter 37,30 W
+e green/14 inserter 41,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e green/15 storage-chest 42,30
+e green/16 medium-electric-pole 39,29
+e green/17 medium-electric-pole 37,27
+e green/18 medium-electric-pole 29,29
+w 0 copper green/17 green/18
+w 0 copper green/16 green/17

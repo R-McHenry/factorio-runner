@@ -62,18 +62,29 @@ GIVE={"NE":((1,-2),"W"),"EN":((1,-2),"E"),"ES":((2,1),"N"),"SE":((2,1),"S"),"SW"
 # output: machine and corner -> hand cell, pick-up side, chest
 OUT={"Ea":((4,1),"N",(4,2)),"Sa":((3,2),"W",(4,2)),"Wb":((-4,-1),"S",(-4,-2)),"Nb":((-3,-2),"E",(-4,-2)),
      "Nc":((1,-4),"W",(2,-4)),"Ec":((2,-3),"S",(2,-4)),"Sd":((-1,4),"E",(-2,4)),"Wd":((-2,3),"N",(-2,4))}
-def wheel(l,cx,cy,req,arms,give=(),out={},chest="storage-chest",feed="inserter",nofeed=(),poles=True):
+# the same for 2x2 furnaces, one cell nearer
+FOUT={"Ea":((3,1),"N",(3,2)),"Sa":((2,2),"W",(3,2)),"Wb":((-3,-1),"S",(-3,-2)),"Nb":((-2,-2),"E",(-3,-2))}
+def wheel(l,cx,cy,req,arms,give=(),out={},chest="storage-chest",feed="inserter",nofeed=(),poles=True,only={}):
     """arms {side:(machine,recipe)}; out {'Ea':(item,limit)}"""
     if req is not None: l.req(cx,cy,req)
     for a,(m,r) in arms.items():
         c=ARM[a][1 if m in FURN else 0]
         kw={"recipe":r} if r else {}
         l.add(m,cx+c[0],cy+c[1],**kw)
-        if a not in nofeed: l.hand(cx+ARM[a][2][0],cy+ARM[a][2][1],ARM[a][3],kind=feed)
+        if a not in nofeed: l.hand(cx+ARM[a][2][0],cy+ARM[a][2][1],ARM[a][3],kind=feed,only=only.get(a))
     for g in give:
         (x,y),d=GIVE[g]; l.hand(cx+x,cy+y,d)
     seen=set()
     for o,lim in out.items():
-        (x,y),d,c=OUT[o]; l.hand(cx+x,cy+y,d,limit=lim)
+        (x,y),d,c=(FOUT if arms[o[0]][0] in FURN else OUT)[o]; l.hand(cx+x,cy+y,d,limit=lim)
         if c not in seen: seen.add(c); l.add(chest,cx+c[0],cy+c[1])
     if poles: l.pole(cx+1,cy+1); l.pole(cx-1,cy-1)
+def swap(cx,cy,arm,machine,recipe,kind="inserter",hands=()):
+    """plan lines that change an arm's recipe: the feed hand (and hand-overs) may hold what the new recipe does not take, so it is lifted and set again"""
+    c=ARM[arm][0]; x,y=cx+ARM[arm][2][0],cy+ARM[arm][2][1]
+    o=[f"decon {x},{y},{x},{y}",f"recipe @{cx+c[0]},{cy+c[1]} {machine} {recipe}","at +8s",f"paste {kind} @{x},{y} {ARM[arm][3]} ghosts"]
+    return "\n  ".join(o)
+def plan(name,src,**k):
+    """a .plan from its text with {swap(...)} filled in"""
+    import re
+    open(f"{H}/{name}.plan","w").write(re.sub(r"\{\{(.+?)\}\}",lambda m:str(eval(m.group(1),globals(),k)),src))

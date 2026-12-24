@@ -1,0 +1,8 @@
+fkp 3 m1w
+e m1w/1 assembling-machine-1 15,29 recipe=iron-gear-wheel
+e m1w/2 inserter 17,28 E
+e m1w/3 inserter 17,30 W
+e m1w/4 inserter 14,27 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e m1w/5 storage-chest 14,26
+e m1w/6 medium-electric-pole 19,29
+e m1w/7 medium-electric-pole 17,27

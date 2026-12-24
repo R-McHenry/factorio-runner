@@ -1,0 +1,9 @@
+fkp 3 wL
+e wL/1 requester-chest 28,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"automation-science-pack","quality":"normal"}],"index":1}]}'
+e wL/2 lab 25,9
+e wL/3 inserter 27,8 E
+e wL/4 medium-electric-pole 29,9
+e wL/5 medium-electric-pole 27,7
+e wL/6 medium-electric-pole 21,13
+w 0 copper wL/5 wL/6
+w 0 copper wL/4 wL/5

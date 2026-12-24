@@ -1,0 +1,49 @@
+# Stage 2: a lab, forty red packs, electric drills; the coal mine and the iron row.
+from s01
+[
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-1 iron-gear-wheel
+  at +8s
+  paste inserter @18,29 N ghosts
+  when have electronic-circuit >= 50 and have iron-gear-wheel >= 14
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=20 transport-belt=8
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-1 lab
+  at +8s
+  paste inserter @18,29 N ghosts
+  when have lab >= 1
+  paste out/wL.fkp @0,0 ghosts
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-1 iron-gear-wheel
+  at +8s
+  paste inserter @18,29 N ghosts
+  request @18,28 requester-chest copper-plate=40 iron-plate=60
+  when have iron-gear-wheel >= 40
+  request @18,28 requester-chest copper-plate=40 iron-plate=20 iron-gear-wheel=20
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-1 automation-science-pack
+  at +8s
+  paste inserter @18,29 N ghosts
+  research electric-mining-drill automation
+  when research electric-mining-drill
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-1 iron-gear-wheel
+  at +8s
+  paste inserter @18,29 N ghosts
+  request @18,28 requester-chest copper-plate=40 iron-plate=60
+  when have iron-gear-wheel >= 50
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-1 electric-mining-drill
+  at +8s
+  paste inserter @18,29 N ghosts
+  save s02a
+  o: paste out/port2.fkp @0,0 ghosts force
+  when built o
+  c: paste out/coal.fkp @0,0 ghosts force
+  i: paste out/iron1.fkp @0,0 ghosts force
+  when built c and built i
+  when made iron-plate >= 900
+  save s02
+]
+end +30m

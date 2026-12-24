@@ -1,0 +1,9 @@
+fkp 3 port2
+e port2/1 roboport 18,48
+e port2/2 medium-electric-pole 15,34
+e port2/3 medium-electric-pole 15,42
+e port2/4 medium-electric-pole 15,50
+e port2/5 medium-electric-pole 19,29
+w 0 copper port2/2 port2/5
+w 0 copper port2/3 port2/2
+w 0 copper port2/4 port2/3

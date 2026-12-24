@@ -1,0 +1,21 @@
+fkp 3 m2
+e m2/1 requester-chest 28,28 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e m2/2 assembling-machine-1 27,25 recipe=inserter
+e m2/3 inserter 28,27 S
+e m2/4 assembling-machine-1 31,27 recipe=transport-belt
+e m2/5 inserter 29,28 W
+e m2/6 assembling-machine-1 29,31 recipe=assembling-machine-1
+e m2/7 inserter 28,29 N
+e m2/8 assembling-machine-1 25,29 recipe=long-handed-inserter
+e m2/9 inserter 27,28 E
+e m2/10 inserter 25,26 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"inserter","type":"item"}}'
+e m2/11 storage-chest 24,26
+e m2/12 inserter 24,27 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e m2/13 inserter 32,29 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"transport-belt","type":"item"}}'
+e m2/14 storage-chest 32,30
+e m2/15 inserter 31,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e m2/16 medium-electric-pole 29,29
+e m2/17 medium-electric-pole 27,27
+e m2/18 medium-electric-pole 19,29
+w 0 copper m2/17 m2/18
+w 0 copper m2/16 m2/17

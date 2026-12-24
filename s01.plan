@@ -8,7 +8,7 @@ from start
   when have stone-furnace >= 4
   f: paste out/wF.fkp @0,0 ghosts
   when built f
-  when made iron-plate >= 20
+  when made iron-plate >= 150
   save s01
 ]
-end +20m
+end +15m

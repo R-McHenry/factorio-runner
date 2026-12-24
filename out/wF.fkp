@@ -1,19 +1,19 @@
 fkp 3 wF
-e wF/1 requester-chest 8,28 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-ore","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"copper-ore","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"coal","quality":"normal"}],"index":1}]}'
+e wF/1 requester-chest 8,28 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-ore","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"copper-ore","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"coal","quality":"normal"}],"index":1}]}'
 e wF/2 stone-furnace 11,28
-e wF/3 inserter 9,28 W
+e wF/3 inserter 9,28 W filters='[{"index":1,"name":"iron-ore"},{"index":2,"name":"coal"}]' use_filters=true
 e wF/4 stone-furnace 9,31
-e wF/5 inserter 8,29 N
+e wF/5 inserter 8,29 N filters='[{"index":1,"name":"iron-ore"},{"index":2,"name":"coal"}]' use_filters=true
 e wF/6 stone-furnace 6,29
-e wF/7 inserter 7,28 E
+e wF/7 inserter 7,28 E filters='[{"index":1,"name":"copper-ore"},{"index":2,"name":"coal"}]' use_filters=true
 e wF/8 stone-furnace 8,26
-e wF/9 inserter 8,27 S
-e wF/10 inserter 12,29 N
-e wF/11 storage-chest 12,30
-e wF/12 inserter 11,30 W
-e wF/13 inserter 4,27 S
-e wF/14 storage-chest 4,26
-e wF/15 inserter 5,26 E
+e wF/9 inserter 8,27 S filters='[{"index":1,"name":"copper-ore"},{"index":2,"name":"coal"}]' use_filters=true
+e wF/10 inserter 11,29 N
+e wF/11 storage-chest 11,30
+e wF/12 inserter 10,30 W
+e wF/13 inserter 5,27 S
+e wF/14 storage-chest 5,26
+e wF/15 inserter 6,26 E
 e wF/16 medium-electric-pole 9,29
 e wF/17 medium-electric-pole 7,27
 e wF/18 medium-electric-pole 9,23

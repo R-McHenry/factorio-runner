@@ -1,0 +1,102 @@
+fkp 3 copper1
+e copper1/1 electric-mining-drill -40,28 S
+e copper1/2 stone-furnace -40,31
+e copper1/3 inserter -41,32 S
+e copper1/4 long-handed-inserter -40,32 N
+e copper1/5 electric-mining-drill -43,28 S
+e copper1/6 stone-furnace -43,31
+e copper1/7 inserter -44,32 S
+e copper1/8 long-handed-inserter -43,32 N
+e copper1/9 electric-mining-drill -46,28 S
+e copper1/10 stone-furnace -46,31
+e copper1/11 inserter -47,32 S
+e copper1/12 long-handed-inserter -46,32 N
+e copper1/13 transport-belt -37,79 W
+e copper1/14 transport-belt -38,79 N
+e copper1/15 transport-belt -38,78 N
+e copper1/16 transport-belt -38,77 N
+e copper1/17 transport-belt -38,76 N
+e copper1/18 transport-belt -38,75 N
+e copper1/19 transport-belt -38,74 N
+e copper1/20 transport-belt -38,73 N
+e copper1/21 transport-belt -38,72 N
+e copper1/22 transport-belt -38,71 N
+e copper1/23 transport-belt -38,70 N
+e copper1/24 transport-belt -38,69 N
+e copper1/25 transport-belt -38,68 N
+e copper1/26 transport-belt -38,67 N
+e copper1/27 transport-belt -38,66 N
+e copper1/28 transport-belt -38,65 N
+e copper1/29 transport-belt -38,64 N
+e copper1/30 transport-belt -38,63 N
+e copper1/31 transport-belt -38,62 N
+e copper1/32 transport-belt -38,61 N
+e copper1/33 transport-belt -38,60 N
+e copper1/34 transport-belt -38,59 N
+e copper1/35 transport-belt -38,58 N
+e copper1/36 transport-belt -38,57 N
+e copper1/37 transport-belt -38,56 N
+e copper1/38 transport-belt -38,55 N
+e copper1/39 transport-belt -38,54 N
+e copper1/40 transport-belt -38,53 N
+e copper1/41 transport-belt -38,52 N
+e copper1/42 transport-belt -38,51 N
+e copper1/43 transport-belt -38,50 N
+e copper1/44 transport-belt -38,49 N
+e copper1/45 transport-belt -38,48 N
+e copper1/46 transport-belt -38,47 N
+e copper1/47 transport-belt -38,46 N
+e copper1/48 transport-belt -38,45 N
+e copper1/49 transport-belt -38,44 N
+e copper1/50 transport-belt -38,43 N
+e copper1/51 transport-belt -38,42 N
+e copper1/52 transport-belt -38,41 N
+e copper1/53 transport-belt -38,40 N
+e copper1/54 transport-belt -38,39 N
+e copper1/55 transport-belt -38,38 N
+e copper1/56 transport-belt -38,37 N
+e copper1/57 transport-belt -38,36 N
+e copper1/58 transport-belt -38,35 N
+e copper1/59 transport-belt -38,34 N
+e copper1/60 transport-belt -38,33 W
+e copper1/61 transport-belt -39,33 W
+e copper1/62 transport-belt -40,33 W
+e copper1/63 transport-belt -41,33 W
+e copper1/64 transport-belt -42,33 W
+e copper1/65 transport-belt -43,33 W
+e copper1/66 transport-belt -44,33 W
+e copper1/67 transport-belt -45,33 W
+e copper1/68 transport-belt -46,33 W
+e copper1/69 transport-belt -47,33 W
+e copper1/70 transport-belt -48,33 W
+e copper1/71 transport-belt -47,34 E
+e copper1/72 transport-belt -46,34 E
+e copper1/73 transport-belt -45,34 E
+e copper1/74 transport-belt -44,34 E
+e copper1/75 transport-belt -43,34 E
+e copper1/76 transport-belt -42,34 E
+e copper1/77 transport-belt -41,34 E
+e copper1/78 transport-belt -40,34 E
+e copper1/79 underground-belt -39,34 E ug=in
+e copper1/80 underground-belt -37,34 E ug=out
+e copper1/81 transport-belt -36,34 E
+e copper1/82 transport-belt -35,34 E
+e copper1/83 transport-belt -34,34 E
+e copper1/84 transport-belt -33,34 E
+e copper1/85 transport-belt -32,34 E
+e copper1/86 transport-belt -31,34 E
+e copper1/87 fast-inserter -31,35 N
+e copper1/88 storage-chest -31,36
+e copper1/89 inserter -32,35 N
+e copper1/90 storage-chest -32,36
+e copper1/91 medium-electric-pole -24,33
+e copper1/92 medium-electric-pole -29,36
+e copper1/93 medium-electric-pole -36,31
+e copper1/94 medium-electric-pole -39,31
+e copper1/95 medium-electric-pole -45,31
+e copper1/96 medium-electric-pole -17,28
+w 0 copper copper1/91 copper1/96
+w 0 copper copper1/92 copper1/91
+w 0 copper copper1/93 copper1/92
+w 0 copper copper1/94 copper1/93
+w 0 copper copper1/95 copper1/94
