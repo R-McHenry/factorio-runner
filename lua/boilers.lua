@@ -1,0 +1,2 @@
+-- boilers.lua: every boiler: coal, water, steam, state
+local N={} for k,v in pairs(defines.entity_status) do N[v]=k end local o={} for _,b in pairs(game.surfaces.nauvis.find_entities_filtered{name="boiler"}) do o[#o+1]=string.format("%d,%d %s c%d w%d s%d",b.position.x,b.position.y,N[b.status],b.get_fuel_inventory().get_item_count(),b.get_fluid_count("water"),b.get_fluid_count("steam")) end rcon.print(table.concat(o,"\n"))

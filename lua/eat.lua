@@ -1,0 +1,5 @@
+-- eat.lua: electric networks: who takes and who gives how many MW (last 5 s), and the accumulators' charge
+local s=game.surfaces.nauvis local seen={} for _,p in pairs(s.find_entities_filtered{type="electric-pole",force="player"}) do local id=p.electric_network_id if id and not seen[id] then seen[id]=true local st=p.electric_network_statistics
+ local function top(t,cat) local L={} for n,_ in pairs(t) do L[#L+1]={n,st.get_flow_count{name=n,category=cat,precision_index=defines.flow_precision_index.five_seconds}*60/1e6} end table.sort(L,function(a,b) return a[2]>b[2] end) local o="" for i=1,math.min(14,#L) do if L[i][2]>0.05 then o=o..L[i][1].."="..string.format("%.1f",L[i][2]).." " end end return o end
+ local i,o=top(st.input_counts,"input"),top(st.output_counts,"output") if #i+#o>0 then rcon.print("net "..id.." @"..p.position.x..","..p.position.y.." takes "..i.."| gives "..o) end end end
+local c=0 local n=0 for _,a in pairs(s.find_entities_filtered{type="accumulator"}) do c=c+a.energy n=n+1 end rcon.print("accumulators "..n.." hold "..math.floor(c/1e6).." MJ, daytime "..s.daytime)
