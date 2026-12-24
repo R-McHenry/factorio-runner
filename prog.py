@@ -34,3 +34,15 @@ on spent repeat 60m when time >= 5h do carry depleted-uranium-fuel-cell 40 out @
 on conc1 repeat 6m when time >= 7h55m do carry iron-ore 20 in @-4,-68 --name assembling-machine-2
 on conc2 repeat 6m when time >= 7h55m do carry stone-brick 100 in @-4,-68 --name assembling-machine-2
 """
+STATION = """[ when made space-platform-starter-pack >= 1
+  game --file platform.lua create name=tangle
+  when used space-platform-starter-pack >= 1
+  warn "the tangle is up"
+  at +2m
+  game --file out/station_floor.lua surface=platform-1
+  at +50m
+  paste out/station.fkp @0,0 ghosts on platform-1
+  game --file lua/meter.lua surface=platform-1 x=0 y=-5
+  request @4,-80 cargo-landing-pad space-science-pack=2000
+]
+"""

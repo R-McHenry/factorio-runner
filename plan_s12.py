@@ -20,7 +20,7 @@ from silo
   save s12a
 ]
 {programme(only=('b1','b3','b4','b5'), skip=('cargo-landing-pad','rocket-silo'))}
-[ at +239m
+{STATION}[ at +239m
   save s12x ]
 end +240m
 """)
