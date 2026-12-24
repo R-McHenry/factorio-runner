@@ -1,8 +1,9 @@
 # the landing on Nauvis: Wren drops the spidertron, it builds the pad and the first roboport out of its trunk, robots do the rest
 from p15
-on leave repeat 1m when stands spidertron < 1 do game --file lua/depart.lua name=wren to=nauvis spidertron=1 firearm-magazine=1000 ice=40
+on leave repeat 1m when stands spidertron < 1 do game --file lua/depart.lua name=wren to=nauvis spidertron=1 firearm-magazine=600 ice=20 ghosts=0
 on helm repeat 2m when time < 100h do game --file lua/helm.lua surface=platform-1 -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
 on guns repeat 5m when time < 100h do game --file lua/guns.lua name=wren
+on way repeat 1m when time < 100h do game --file lua/where.lua
 on dropa repeat 1m when stands spidertron < 1 do game --file spider.lua drop platform=wren x=3 y=53 spiders=1 construction-robot=25 logistic-robot=20 cargo-landing-pad=1 roboport=1 big-electric-pole=1 storage-chest=4 solar-panel=8 medium-electric-pole=4
 on depl repeat 1m when stands spidertron < 1 do game --file spider.lua deploy surface=nauvis x=3 y=53 radius=8 label=kit-spider
 [
