@@ -13,11 +13,14 @@ from s03
 ]
 [ {hop('b4','long-handed-inserter',iron_plate=10,iron_gear_wheel=10,inserter=10).strip()}
   game --file lua/limit.lua 29 26 long-handed-inserter 40
+  when made long-handed-inserter >= 80
+{hop('b4','splitter',iron_plate=10,electronic_circuit=10,transport_belt=8)}
+  game --file lua/limit.lua 29 26 splitter 10
 ]
 [ research logistics logistic-science-pack steel-processing gun-turret stone-wall military fast-inserter
   when built m
   save s04
   stop
 ]
-end 90m
+end 85m
 """)

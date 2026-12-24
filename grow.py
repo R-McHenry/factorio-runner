@@ -39,14 +39,14 @@ def grow_by(d, lay, t, skip, groups, off, eff, surface, work, state):
         others = []
         ok = not mine and not others
         print(f"    {'+'.join(g)}: {'laid' if ok else 'NOT LAID'} {time.time()-s:.0f}s", "" if ok else " | ".join(f"{f.code} {f.where} {f.msg[:260]}" for f in (mine or others)[:2]), flush=True)
-        if ok: lay = r1.layout; write_layout(lay, P(state)); r = r1
+        if ok: lay = r1.layout; write_layout(lay, P(state + ".try")); r = r1
         elif r is None: r = dataclasses.replace(r1, layout=lay) if dataclasses.is_dataclass(r1) else r1
     if r is None: r = route(d, lay, t, options=Options(skip=tuple(skip), keep_off=off))
     return dataclasses.replace(r, layout=lay)
 
 def main(step, day, groups=(), research="none", tier="transport-belt", hands=("inserter", "long-handed-inserter"), pole="medium-electric-pole", fresh=False, src="noodle.fk", state="noodle.fkp", stands="kit.json", extra=(), work=None, surface=("water",), start=None):
     t0 = time.time()
-    if start and "--keep" not in sys.argv: import shutil; shutil.copy(P(f"out/{start}.fkp"), P(state))      # --keep: go on from what the last try laid
+    if start: import shutil; shutil.copy(P(state + ".try") if "--keep" in sys.argv else P(f"out/{start}.fkp"), P(state))      # --keep: go on from what the last try laid
     force(research=research); write(day)
     d = elaborate(P(src)); g = read_terrain(P("ground.txt"))
     for f in d.findings:
@@ -55,6 +55,11 @@ def main(step, day, groups=(), research="none", tier="transport-belt", hands=("i
     prior = None if fresh or not os.path.exists(P(state)) else P(state)
     base = standing_layout(d, prior) if prior else standing_layout(d)
     mine = cells(base)
+    # poles are no part of the design, so standing_layout leaves them out: they are carried by hand, or every day would move them all
+    old = read_layout(P(f'out/{start}.fkp') if start else prior) if prior else None
+    pk = {k: e for k, e in old.entities.items() if k.startswith("+") and "electric-pole" in e.name} if old else {}
+    polecells = {tuple(c) for k in pk for c in old.cells(CAT, pk[k])}; clash = {k for k in pk if tuple(old.xy(pk[k])) in mine}
+    if clash: print("  STANDS ON A POLE:", [tuple(old.xy(pk[k])) for k in clash])
     hard = set(g.blocking()) | g.cliffs | KIT | set(extra)
     bad = mine & hard
     if bad: print("  ON HARD GROUND", sorted(bad)[:10])
@@ -63,7 +68,7 @@ def main(step, day, groups=(), research="none", tier="transport-belt", hands=("i
         for c in base.cells(CAT, e):
             if tuple(c) in seen: print("  OVERLAP", tuple(c), k, seen[tuple(c)])
             seen[tuple(c)] = k
-    off = frozenset(hard - mine)
+    off = frozenset((hard | polecells) - mine)
     t = asks(d)
     eff = Effort(lanes=True, ground=True, inserters=hands, tier=tier)
     skip = [] if not prior else [n for n, how, _ in plan_routes(d, base, t).nets if how in ("keep", "carried")]
@@ -74,8 +79,12 @@ def main(step, day, groups=(), research="none", tier="transport-belt", hands=("i
     say = [f for f in j.findings if not f.warning]
     w = place_wires(d, r.layout, keep_off=off); say += [f for f in w.findings if not f.warning]
     lay, poles, ports = join_standing(w.layout, stand)
-    own = [k for k, e in w.layout.entities.items() if "electric-pole" in e.name]
-    c = place_poles(lay, pole=pole, standing=list(poles) + own, keep_off=off); say += [f for f in c.findings if not f.warning]
+    if pk:
+        node = next(iter(lay.entities.values())).piece.node; lay = lay.with_entities([dataclasses.replace(e, piece=type(e.piece)(*old.xy(e), None, node)) for e in pk.values()]); have = {(x.a, x.b, x.colour) for x in lay.wires}
+        lay = dataclasses.replace(lay, covers=tuple(dict.fromkeys(tuple(lay.covers) + tuple(old.covers))))
+        lay = dataclasses.replace(lay, wires=tuple(lay.wires) + tuple(x for x in old.wires if x.colour == "copper" and x.a in lay.entities and x.b in lay.entities and (x.a, x.b, x.colour) not in have and (x.a in pk or x.b in pk)))
+    own = [k for k, e in w.layout.entities.items() if "electric-pole" in e.name] + list(pk)
+    c = place_poles(lay, name="d" + step, pole=pole, standing=list(poles) + own, keep_off=off); say += [f for f in c.findings if not f.warning]
     lay = merge(lay, c.layout)
     ore = {o: set(m) for o, m in g.resources.items()}
     for k, e in lay.entities.items():

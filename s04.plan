@@ -44,10 +44,19 @@ m: paste out/s04a.fkp @0,0 ghosts
   when built h4
   request @24,26 requester-chest iron-plate=10 iron-gear-wheel=10 inserter=10
   game --file lua/limit.lua 29 26 long-handed-inserter 40
+  when made long-handed-inserter >= 80
+  decon 25,26,25,26
+  recipe @27,26 assembling-machine-1 splitter
+  at +30s
+  h5: paste inserter @25,26 W ghosts
+  when built h5
+  request @24,26 requester-chest iron-plate=10 electronic-circuit=10 transport-belt=8
+
+  game --file lua/limit.lua 29 26 splitter 10
 ]
 [ research logistics logistic-science-pack steel-processing gun-turret stone-wall military fast-inserter
   when built m
   save s04
   stop
 ]
-end 90m
+end 85m
