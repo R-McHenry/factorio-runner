@@ -2,14 +2,14 @@
 where the first stands (x=-171) lay outside every port's reach and were never built. Writes out/guard2.fkp."""
 from make_white import *
 from fk.api import read_terrain
-off = set(read_terrain(HERE + "/ground.txt").blocking()) | set(read_terrain(HERE + "/ground_north.txt").blocking())
+off = set(read_terrain(HERE + "/ground.txt").blocking()) | set(read_terrain(HERE + "/ground_north.txt").blocking()) | set(read_terrain(HERE + "/ground_oil.txt").blocking())
 for f in ("full1", "guard", "guard_far"):
     for l in open(f"{OUT}/{f}.fkp"):
         w = l.split()
         if w[0] == "e" and not w[3].startswith("-171,") and not w[3].startswith("-169,"):
             for c in cells_of(w[2], *map(int, w[3].split(","))): off.add(c)
 G = Lay()
-for x, y in ((12, -218), (24, -220), (37, -217), (40, -209), (30, -203), (18, -203), (0, -208), (-2, -190), (12, -165), (-2, -140), (14, -140), (14, -95), (-160, 68), (-160, 80), (-158, 91)):
+for x, y in ((12, -218), (24, -220), (37, -217), (40, -209), (30, -203), (18, -203), (0, -208), (-2, -190), (12, -165), (168, 228), (192, 228), (180, 250), (-2, -140), (14, -140), (14, -95), (-160, 68), (-160, 80), (-158, 91)):
     ok = lambda a, b: all((i, j) not in off and (i, j) not in G.at for i in range(a - 1, a + 4) for j in range(b - 1, b + 4))
     c = min(((a, b) for a in range(x - 8, x + 9) for b in range(y - 8, y + 9) if ok(a, b)), key=lambda c: math.dist(c, (x, y)))
     for a, b in ((0, 0), (2, 0), (0, 2), (2, 2)): G.put("gun-turret", *corner("gun-turret", c[0] + a, c[1] + b), tag="guard2")

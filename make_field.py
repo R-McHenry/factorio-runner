@@ -1,0 +1,27 @@
+"""The southern oil. The three home wells gave a few hundred crude a minute at hour 32 and plastic ran out; seven wells at (180,238), a thousand per cent
+in all, found by the spidertron. One crude line, most of it underground, runs north and joins the old wells' header at its east end."""
+from make_east import *
+SIZE.setdefault("pumpjack", (3, 3))
+def pipe(cells):
+    for x, y in cells: L.put("pipe", x, y, tag="field.pipe")
+def under(x, y, dx, dy, n):
+    """n cells from x,y on, in dives of eleven; what is left over is a shorter dive or plain pipe."""
+    i = 0
+    while i < n:
+        k = min(11, n - i)
+        if k < 3: pipe([(x + dx * (i + j), y + dy * (i + j)) for j in range(k)])
+        else:
+            a, b = i, i + k - 1
+            L.put("pipe-to-ground", x + dx * a, y + dy * a, D[-dx, -dy], tag="field.pipe"); L.put("pipe-to-ground", x + dx * b, y + dy * b, D[dx, dy], tag="field.pipe")
+        i += k
+TX = 181
+pipe([(18, -12)]); under(18, -13, 0, -1, 20); pipe([(18, -33)]); under(19, -33, 1, 0, TX - 19); pipe([(TX, -33)]); under(TX, -32, 0, 1, 266)
+for (x, y), d in (((176, 236), "E"), ((176, 241), "E"), ((186, 234), "W"), ((186, 240), "W"), ((192, 238), "W"), ((168, 239), "E"), ((173, 244), "N")): L.put("pumpjack", x, y, d, tag="field.well")
+pipe([(TX, y) for y in range(234, 242)]); pipe([(x, 235) for x in (178, 179, 180, 182, 183, 184)]); pipe([(x, 240) for x in (178, 179, 180)]); pipe([(x, 241) for x in (182, 183, 184)])
+pipe([(190, y) for y in (239, 238, 237)] + [(x, 237) for x in range(189, TX, -1)]); pipe([(x, 238) for x in range(170, TX)] + [(174, y) for y in (239, 240, 241, 242)])
+for y in (23, 71, 119, 167, 215): L.put("roboport", 177, y, tag="field.port")
+L.line((180, 20), (180, 232), tag="field.line"); L.line((169, 44), (180, 45), tag="field.line"); [L.pole(*q, tag="field.line") for q in ((178, 237), (183, 238), (189, 238 + 1), (171, 240))]
+if __name__ == "__main__":
+    from fk.api import read_terrain
+    b = set().union(*(read_terrain(HERE + f"/ground{k}.txt").blocking() for k in ("", "_north", "_east", "_oil")))
+    L.wire_up(); [L.even(r) for r in (R, K, B, W, U)]; gates_all(); L.powered(); L.check(b); print([l for l in L.bad][:9])
