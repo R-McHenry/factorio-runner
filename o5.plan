@@ -1,6 +1,8 @@
 # O5: the white ring, the guard, nine more labs; studies up to the rocket silo
 from o4
-[ paste out/white1.fkp @0,0 ghosts
+[ paste out/base.fkp @0,0 ghosts           # more steel, makers for chests and the arithmetic combinator
+  at +1m
+  paste out/white1.fkp @0,0 ghosts
   when research advanced-oil-processing
   paste out/full.fkp @0,0 ghosts         # the refineries change over; crackers and lubricant come in
   when research low-density-structure and research processing-unit and research electric-engine and research rocket-fuel and research concrete

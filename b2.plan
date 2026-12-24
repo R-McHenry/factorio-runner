@@ -3,7 +3,7 @@ from start
 game --file lua/bench.lua name=ship techs=all space-platform-foundation:600 transport-belt:60 inserter:40 crusher:3 asteroid-collector:3 solar-panel:14 medium-electric-pole:30 assembling-machine-2:2 electric-furnace:2 decider-combinator:1 constant-combinator:1 gun-turret:10 chemical-plant:5 thruster:1
 [ at +5s
   game --file out/ship_floor.lua name=ship
-  at +10m
+  at +20m
   paste out/ship1.fkp @0,0 ghosts on platform-1
   at +5m
   paste out/ship.fkp @0,0 ghosts on platform-1
