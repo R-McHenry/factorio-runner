@@ -2,7 +2,7 @@
 import sys; sys.path.insert(0, 'challenge/lib')
 from brain import *
 AM1 = ["iron-gear-wheel", "copper-cable", "electronic-circuit", "iron-stick", "pipe", "decider-combinator", "arithmetic-combinator", "constant-combinator", "medium-electric-pole",
-       "transport-belt", "inserter", "electric-mining-drill", "assembling-machine-2", "engine-unit", "pump", "pumpjack", "oil-refinery", "chemical-plant", "steel-furnace", "pipe-to-ground", "logistic-science-pack", "automation-science-pack"]
+       "transport-belt", "inserter", "electric-mining-drill", "assembling-machine-2", "engine-unit", "pump", "pumpjack", "oil-refinery", "chemical-plant", "steel-furnace", "pipe-to-ground", "automation-science-pack", "logistic-science-pack"]
 T1 = {"iron-gear-wheel": 40, "copper-cable": 120, "electronic-circuit": 40, "iron-stick": 10, "pipe": 20, "transport-belt": 30, "inserter": 15, "decider-combinator": 6, "constant-combinator": 2, "arithmetic-combinator": 2, "logistic-science-pack": 30, "automation-science-pack": 30}
 SMELT = ["copper-plate", "iron-plate", "stone-brick", "steel-plate"]
 TS = {"copper-plate": 150, "iron-plate": 200, "stone-brick": 0, "steel-plate": 0}

@@ -11,13 +11,13 @@ class Brain:
     def __init__(s, b): s.b, s.rows = b, {}
     def dec(s, x, y, conds, outs): return s.b.add("decider-combinator", x+.5, y+1, 0, control_behavior=decider(conds, outs))
     def ari(s, x, y, a, op, c, o): return s.b.add("arithmetic-combinator", x+.5, y+1, 0, control_behavior=dict(arithmetic_conditions=dict(first_signal=sig(a), operation=op, second_constant=c, output_signal=sig(o))))
-    def row(s, c, recipes, speed, targets, smelt=False, dwell_s=40):
+    def row(s, c, recipes, speed, targets, smelt=False, dwell_s=20):
         """recipes: names, best first (or (name, floor, batch)); c the machine's centre row. Returns ids."""
         b, n, oc = s.b, len(recipes), 4 if smelt else 3; R1, R2, p1, p2 = [], [], None, None
         for i, rec in enumerate(recipes):
             name, floor, batch = rec if isinstance(rec, tuple) else (rec, 2, None)
             r = RECIPES[name]; k = n-1-i; x = -17-i
-            if batch is None: batch = max(2, min(40, int(dwell_s*.75*speed/r["t"])+1))
+            if batch is None: batch = max(2, min(40, int(dwell_s*1.0*speed/r["t"])+1))
             batch = min([batch]+[max(1, 200//q) for q in r["ing"].values()])
             a = s.dec(x, c-2, [cond(r["out"], "<", r["out"], R, G)]+[cond(p, ">=", max(1, q*floor), R) for p, q in r["ing"].items()], [out("signal-P", 2**k)])
             top = [cond("signal-P", ">=", 2**k, G)]+([cond("signal-P", "<", 2**(k+1), G)] if k < 30 else [])
