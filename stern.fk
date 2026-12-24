@@ -1,0 +1,16 @@
+# The ship's engine fluids: ice melted, fuel from carbon, oxidizer from iron ore, two thrusters. Only pipes are nets; solids go by hands from the south ring.
+import ChemPlant from "machines.fk"
+module Thruster box (-2, -2) (1, 2) {
+  l = Literal<file="ents/thruster.ent"> @(0, 0)
+  port fuel: in thruster-fuel @(1, 0, e)
+  port ox: in thruster-oxidizer @(-2, 0, w)
+}
+box (-24, 36) (24, 63)
+wt = ChemPlant<recipe=ice-melting> @(-4, 38, rot 1)
+ox = ChemPlant<recipe=thruster-oxidizer> @(-4, 43)
+fu = ChemPlant<recipe=thruster-fuel> @(-4, 49)
+t1 = Thruster @(-6, 60)
+t2 = Thruster @(4, 60)
+net water: wt.out1 -> ox.in1, fu.in1
+net fuel: fu.out1 -> t1.fuel, t2.fuel
+net oxid: ox.out1 -> t1.ox, t2.ox

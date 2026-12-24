@@ -1,0 +1,8 @@
+-- Reading only: how the flight goes. Speed, place, guns and their rounds, thrusters' fluids, hurt pieces, what is lost.
+local p for _,q in pairs(game.forces.player.platforms) do p=p or q end local s=p.surface if not s or not p.hub then rcon.print("NO SHIP") return end
+local g,am,lo=0,0,0 for _,e in pairs(s.find_entities_filtered{name="gun-turret"}) do g=g+1 local n=e.get_item_count("firearm-magazine")+e.get_item_count("piercing-rounds-magazine") am=am+n if n<4 then lo=lo+1 end end
+local f={} for _,e in pairs(s.find_entities_filtered{name="thruster"}) do for k,v in pairs(e.get_fluid_contents()) do f[#f+1]=k:sub(10,12).."="..math.floor(v) end end
+local hurt=0 for _,e in pairs(s.find_entities_filtered{force="player"}) do if e.health and e.health<e.max_health then hurt=hurt+1 end end
+local gh={} for _,e in pairs(s.find_entities_filtered{type="entity-ghost"}) do gh[e.ghost_name]=(gh[e.ghost_name] or 0)+1 end
+local st=game.forces.player.get_item_production_statistics(s) local P=defines.flow_precision_index.ten_minutes local c={} for _,n in pairs{"metallic","carbonic","oxide"} do local a=0 c[#c+1]=n:sub(1,3).." "..string.format("%.0f",st.get_flow_count{name=n.."-asteroid-chunk",category="output",precision_index=P}) end
+rcon.print(string.format("h%.2f %s speed %.0f km/s (d %.2f) hub %d | guns %d rounds %d low %d | %s | hurt %d floor %d | crushed/min %s | mags made %.0f/min | ghosts %s",game.tick/216000,p.space_location and p.space_location.name or "flying",p.speed*60,p.distance or 0,p.hub.health,g,am,lo,table.concat(f," "),hurt,s.count_tiles_filtered{name="space-platform-foundation"},table.concat(c," "),st.get_flow_count{name="firearm-magazine",category="input",precision_index=P},serpent.line(gh)))

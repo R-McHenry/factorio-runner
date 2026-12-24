@@ -180,7 +180,7 @@ class Spine:
     def add(self, key, name, x, y, d=N, **kv):
         if self.south:
             c = self.s.cells(name, x, y, d); w, h = SIZE.get(name, (1, 1)); h = w if d in (E, W) else h
-            y0 = min(j for _, j in c); y = (-1 - (y0 + h - 1)) + h // 2; d = FLIP[d] if name not in ("crusher", "decider-combinator", "arithmetic-combinator") else N
+            y0 = min(j for _, j in c); y = (-1 - (y0 + h - 1)) + h // 2; d = FLIP[d] if name not in ("crusher", "gun-turret", "decider-combinator", "arithmetic-combinator") else N
         return self.s.add(key, name, x, y, d, **kv)
 
     def pole(self, x, y):
@@ -199,8 +199,8 @@ class Spine:
         if limit: self.hubnet.append(k)
         return k
 
-NBILL = {"iron-plate": 160, "copper-plate": 80, "steel-plate": 20, "iron-gear-wheel": 40, "copper-cable": 40, "electronic-circuit": 40, "advanced-circuit": 8, "pipe": 8, "iron-stick": 6, "plastic-bar": 8, "coal": 16, "sulfur": 10,
-         "carbon": 20, "ice": 16, "calcite": 4, "stone-brick": 5, "stone": 3, "battery": 4, "processing-unit": 6, "engine-unit": 4, "electric-engine-unit": 4, "low-density-structure": 6, "inserter": 14, "transport-belt": 14,
+NBILL = {"iron-plate": 160, "copper-plate": 80, "steel-plate": 20, "iron-gear-wheel": 40, "copper-cable": 40, "electronic-circuit": 40, "advanced-circuit": 14, "pipe": 8, "iron-stick": 6, "plastic-bar": 20, "coal": 40, "sulfur": 30,
+         "carbon": 110, "ice": 40, "calcite": 10, "stone-brick": 5, "stone": 3, "battery": 4, "processing-unit": 6, "engine-unit": 4, "electric-engine-unit": 4, "low-density-structure": 6, "inserter": 14, "transport-belt": 14,
          "automation-science-pack": 8, "logistic-science-pack": 8, "chemical-science-pack": 8, "space-science-pack": 8, "production-science-pack": 8, "utility-science-pack": 8, "military-science-pack": 8}
 MORE = {"assembling-machine-1": 1, "electric-furnace": 1, "productivity-module": 2, "rail": 12, "flying-robot-frame": 1, "stone-wall": 2, "grenade": 1, "firearm-magazine": 4, "piercing-rounds-magazine": 1, "fast-inserter": 1}
 SBILL = {"iron-ore": 90, "copper-ore": 45, "iron-plate": 60}
@@ -208,7 +208,6 @@ CHUNK = {"metallic-asteroid-chunk": 18, "carbonic-asteroid-chunk": 16, "oxide-as
 # what the free builder keeps in the hub, by stage; it makes the first of these (in the game's order) that is short
 BUILD1 = {"lab": 4}
 BUILD2 = {"inserter": 30, "transport-belt": 40, "assembling-machine-1": 4, "pipe": 60}
-FY = -38
 
 
 ROWS = {W: [16, 6, -4, -14, -24, -34], E: [36, 26, 16, 6, -4, -14, -24, -34]}
@@ -218,7 +217,8 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     s = Ship(); early = stage < 2
     if early: am = "assembling-machine-1"
     # ---- south: crushers and furnaces
-    B = Spine(s, "S", -41, SBILL, rhand="bulk-inserter", south=True)
+    fly = stage >= 10; STOP = -56 if fly else -41; FY = -53 if fly else -38
+    B = Spine(s, "S", STOP, {**SBILL, **({"carbon": 30, "ice": 16} if fly else {})}, rhand="bulk-inserter", south=True)
     def furnace(key, side, c, recipe):
         src = {"iron-plate": "iron-ore", "copper-plate": "copper-ore", "steel-plate": "iron-plate"}[recipe]
         B.cell(side, c, key, "electric-furnace", (recipe, {"iron-plate": 600, "copper-plate": 400, "steel-plate": 300}[recipe]), infilter=[src])
@@ -244,18 +244,22 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     for side, x0 in ((W, -1), (E, 1)):
         rows = ROWS[side]; X = 15 * x0; n = 0
         for y in range(rows[0], FY, -1): B.add(f"feed{side}{n}", "transport-belt", X, y, N); n += 1
-        for x in range(X, x0, -x0):
-            if x == 3 * x0: setattr(B, "rd" + side, f"feed{side}{n}")
-            B.add(f"feed{side}{n}", "transport-belt", x, FY, E if side == W else W, **(READ if x == 3 * x0 else {})); n += 1
-        n = 0      # and from the stern
-        for x in range(14 * x0, 2 * x0, -x0):
-            B.add(f"stern{side}{n}", "transport-belt", x, -43, E if side == W else W, **(READ if x == 3 * x0 else {})); n += 1
-        setattr(B, "rs" + side, f"stern{side}{n - 1}")
-        for y in (-43, -42, -41): B.add(f"stern{side}{n}", "transport-belt", 2 * x0, y, S); n += 1
-        B.add(f"stern{side}{n}", "transport-belt", 2 * x0, -40, E if side == W else W)
-        for i, x in enumerate((7, 14)):
-            B.add(f"cols{side}{i}", "asteroid-collector", x * x0, -46, N, circuit_set_filters=True)
-            B.add(f"hands{side}{i}", "inserter", x * x0, -44, N, use_filters=True, circuit_set_filters=True); B.pole((x + 1) * x0, -44)
+        end = 3 * x0 if fly else x0      # flying, the belts carry rounds beside the chunks: hands take the chunks off at the end
+        for x in range(X, end, -x0):
+            if x == (5 if fly else 3) * x0: setattr(B, "rd" + side, f"feed{side}{n}")
+            B.add(f"feed{side}{n}", "transport-belt", x, FY, E if side == W else W, **(READ if x == (5 if fly else 3) * x0 else {})); n += 1
+        if fly:
+            for y in (FY, FY - 1): B.add(f"feed{side}{n}", "transport-belt", end, y, N); n += 1; B.add(f"over{side}{y - FY}".replace("-", "m"), "fast-inserter", 2 * x0, y, side, **flt(*CHUNK))
+        else:
+            n = 0      # and from the stern
+            for x in range(14 * x0, 2 * x0, -x0):
+                B.add(f"stern{side}{n}", "transport-belt", x, -43, E if side == W else W, **(READ if x == 3 * x0 else {})); n += 1
+            setattr(B, "rs" + side, f"stern{side}{n - 1}")
+            for y in (-43, -42, -41): B.add(f"stern{side}{n}", "transport-belt", 2 * x0, y, S); n += 1
+            B.add(f"stern{side}{n}", "transport-belt", 2 * x0, -40, E if side == W else W)
+            for i, x in enumerate((7, 14)):
+                B.add(f"cols{side}{i}", "asteroid-collector", x * x0, -46, N, circuit_set_filters=True)
+                B.add(f"hands{side}{i}", "inserter", x * x0, -44, N, use_filters=True, circuit_set_filters=True); B.pole((x + 1) * x0, -44)
         for i, y in enumerate(rows):
             B.add(f"col{side}{i}", "asteroid-collector", 18 * x0, y, side, circuit_set_filters=True)
             B.add(f"hand{side}{i}", "inserter", 16 * x0, y, W if side == W else E, use_filters=True, circuit_set_filters=True)
@@ -267,12 +271,14 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
                 for k, x in enumerate((13, 10, 7)): B.add(f"sun{side}{g}_{-r}_{k}", "solar-panel", x * x0, r)
             for x in (12, 7): B.pole(x * x0, b - 6)
     n, x, y, d, kv = s.e.pop("Sring%d" % 0) if "Sring0" in s.e else (None,) * 5
-    far = B.key_at(-1, -39); n, x, y, d, kv = s.e.pop(far); s.e["Sfar"] = (n, x, y, d, dict(circuit_read_hand_contents=True, circuit_contents_read_mode=2)); s.cell[x, y] = "Sfar"
-    K = B.add("chunkK", "constant-combinator", -5, -40, N, **const(CHUNK)); D = B.add("chunkD", "decider-combinator", -4, -40, N, **WANT)
-    s.net("red", [K, D + ".in"]); s.net("green", [D + ".in", "Sfar", B.rdW, B.rdE, B.rsW, B.rsE])
-    s.net("red", [D + ".out"] + B.poles_near(-4, -40) + [f"{h}{q}{i}" for q in (W, E) for i in range(len(ROWS[q])) for h in ("hand", "col")] + [f"{h}{q}{i}" for q in (W, E) for i in (0, 1) for h in ("hands", "cols")])
+    far = B.key_at(-1, STOP + 2); n, x, y, d, kv = s.e.pop(far); s.e["Sfar"] = (n, x, y, d, dict(circuit_read_hand_contents=True, circuit_contents_read_mode=2)); s.cell[x, y] = "Sfar"
+    K = B.add("chunkK", "constant-combinator", -5, STOP + 1, N, **const({k: 4 * v for k, v in CHUNK.items()} if fly else CHUNK)); D = B.add("chunkD", "decider-combinator", -4, STOP + 1, N, **WANT)
+    s.net("red", [K, D + ".in"]); s.net("green", [D + ".in", "Sfar", B.rdW, B.rdE] + ([] if fly else [B.rsW, B.rsE]))
+    chunky = [f"{h}{q}{i}" for q in (W, E) for i in range(len(ROWS[q])) for h in ("hand", "col")] + ([] if fly else [f"{h}{q}{i}" for q in (W, E) for i in (0, 1) for h in ("hands", "cols")])
+    if fly: engines(s, B); chunky += bow(s, B)
+    s.net("red", [D + ".out"] + B.poles + chunky)
     # ---- north: assembly and fluids
-    A = Spine(s, "N", -61, {**NBILL, **(MORE if more else {})})
+    A = Spine(s, "N", -65 if fly else -61, {**NBILL, **(MORE if more else {})})
     def asm(key, side, c, recipe, lim, item=None, entity=None, **kw):
         A.cell(side, c, key, entity or am, (item or recipe, lim), recipe=recipe, **kw)
     asm("gear", E, -11, "iron-gear-wheel", 100)
@@ -317,6 +323,9 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
                 if k == "r1": A.pole(-2, -30)
             else: s.add(p[1].replace("~", "f_").replace("/", "_"), p[2], x, y, d, **kv)
         for x, y in ((-10, -26), (-10, -35), (-10, -43)): A.pole(x, y)
+    if fly:      # rounds: two makers lay them on the belts that run round the ship
+        for side, x0 in ((W, -1), (E, 1)):
+            A.cell(side, -61, f"mag{side}", am, recipe="firearm-magazine", out=False); A.add(f"mag{side}_out", "inserter", 4 * x0, -63, S)
     # the free builders' recipes: u1 on the east poles' red wire, u2 on the west poles'
     for i, (bill, ux, side) in enumerate(((build1, 13, E), (build2, -9, W))):
         K2 = A.add(f"UK{i}", "constant-combinator", ux - (1 if i == 0 else -1), -7, N, **const(bill)); D3 = A.add(f"UD{i}", "decider-combinator", ux, -7, N, **WANT)
@@ -332,6 +341,40 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     for sp in (A, B): s.net("green", [sp.post] + sp.hubnet + [p for p in sp.poles if p != sp.post])
     for i, (x, y) in enumerate(((-6, -2), (-6, 2), (6, -2), (6, 2), (-10, -2), (-10, 2))): s.add(f"bay{i}", "cargo-bay", x, y)
     return s
+
+
+def bow(s, B):
+    """the front: a belt with rounds on one lane and chunks on the other runs from the bow round both sides; guns and collectors stand along it. Real cells here. Returns what hears which chunks are wanted"""
+    def pole(x, y): k = s.add(f"bow{x}_{y}".replace("-", "m"), POLE, x, y); B.poles.append(k)
+    def gun(k, x, y, hx, hy, d): s.add(f"gun{k}", "gun-turret", x, y); s.add(f"gun{k}_in", "inserter", hx, hy, d)
+    hear = []
+    for side, q, inward in ((W, -1, E), (E, 1, W)):
+        out = side; edge = -21 if q < 0 else 15; m = -1 if q < 0 else 0
+        run = [(4 * q, -64, out), (5 * q, -64, out), (6 * q, -64, N), (6 * q, -65, N)] + [(x, -66, inward) for x in range(6 * q, m, -q)] + [(m, -66, N)]
+        run += [(x, -67, out) for x in range(m, edge, q)]
+        run += [(edge, y, S) for y in range(-67, -19 if q < 0 else -37)]
+        if q < 0: run += [(x, -19, E) for x in range(-21, -15)] + [(-15, -19, S), (-15, -18, S)]
+        for i, (x, y, d) in enumerate(run): s.add(f"bow{side}{i}", "transport-belt", x, y, d)
+        for i, x in enumerate((-17, -8) if q < 0 else (5, 12)):
+            s.add(f"colf{side}{i}", "asteroid-collector", x, -70, N, circuit_set_filters=True); s.add(f"handf{side}{i}", "inserter", x, -68, N, use_filters=True, circuit_set_filters=True); hear += [f"colf{side}{i}", f"handf{side}{i}"]
+        for x in (-20, -13, -11, -4, -1) if q < 0 else (2, 9, 15): gun(f"f{side}{x}".replace("-", "m"), x, -69, x, -68, S)
+        for x in (-19, -14, -9, -3) if q < 0 else (4, 8, 13): pole(x, -68)
+        for y in (-61, -53, -45, -37, -29) if q < 0 else (-61, -53, -45):
+            gun(f"s{side}{-y}", -23 if q < 0 else 18, y, -22 if q < 0 else 16, y, inward); pole(-22 if q < 0 else 16, y + 1)
+    for side, q, inward in ((W, -1, E), (E, 1, W)):
+        for i, y in enumerate(ROWS[side]): B.add(f"gung{side}{i}", "gun-turret", -17 if q < 0 else 18, y - 4); B.add(f"gung{side}{i}_in", "inserter", 16 * q, y - 4, inward)
+    return hear
+
+
+def engines(s, B):
+    for l in open(H + "/out/stern.fkp"):
+        p = l.split()
+        if p[0] != "e": continue
+        x, y = map(int, p[3].split(",")); d = p[4] if len(p) > 4 and p[4] in "NESW" else N; kv = dict(a.split("=") for a in p[4:] if "=" in a and not a.startswith("net="))
+        k = p[1].split("/")[0]
+        if p[2] == "chemical-plant": B.cell(W, -1 - y, k, p[2], None, FLIP[d], out=False, **kv)
+        else: s.add(p[1].replace("~", "e_").replace("/", "_"), p[2], x, y, d, **kv)
+    for y in (-37, -40, -43, -46, -49, -52): B.pole(2, y + 1 if y < -37 else y)
 
 
 def near(self, x, y, r=8.5):

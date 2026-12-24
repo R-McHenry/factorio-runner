@@ -1,0 +1,1753 @@
+fkp 3 s10
+inst ship literal origin 0,0 rot 0
+w 0 red ship/SA1.in ship/SD1.out
+w 1 green ship/SA1.in ship/SK
+w 2 red ship/SA1.out ship/SD2.in
+w 3 green ship/SD2.in ship/Sringread
+w 4 red ship/SD2.out ship/Ssrc4
+w 5 red ship/Ssrc3 ship/Ssrc4
+w 6 red ship/Ssrc2 ship/Ssrc3
+w 7 red ship/Ssrc1 ship/Ssrc2
+w 8 red ship/Ssrc0 ship/Ssrc1
+w 9 red ship/chunkD.in ship/chunkK
+w 10 green ship/chunkD.in ship/feedW79
+w 11 green ship/Sfar ship/chunkD.in
+w 12 green ship/Sfar ship/feedE99
+w 13 red ship/Spolem2_m49 ship/chunkD.out
+w 14 red ship/Spole2_m48 ship/Spolem2_m49
+w 15 red ship/Spole2_m45 ship/Spole2_m48
+w 16 red ship/Spole2_m42 ship/Spole2_m45
+w 17 red ship/Spole2_m39 ship/Spole2_m42
+w 18 red ship/Spole2_m37 ship/Spole2_m39
+w 19 red ship/Spole2_m34 ship/Spole2_m37
+w 20 red ship/Spole2_m48 ship/Spole2_m51
+w 21 red ship/Spole2_m34 ship/Spolem2_m34
+w 22 red ship/Spolem2_m34 ship/Spolem2_m38
+w 23 red ship/Spole2_m42 ship/Spolem2_m43
+w 24 red ship/Spole2_m37 ship/Spole7_m37
+w 25 red ship/Spole7_m37 ship/Spole12_m37
+w 26 red ship/Spole12_m37 ship/Spole16_m35
+w 27 red ship/Spole16_m35 ship/handE7
+w 28 red ship/colE7 ship/handE7
+w 29 red ship/Spolem2_m38 ship/Spolem7_m37
+w 30 red ship/Spolem7_m37 ship/Spolem12_m37
+w 31 red ship/Spolem12_m37 ship/Spolem16_m35
+w 32 red ship/Spolem16_m35 ship/handW5
+w 33 red ship/colW5 ship/handW5
+w 34 red ship/Spolem12_m30 ship/handW5
+w 35 red ship/Spolem7_m30 ship/Spolem12_m30
+w 36 red ship/Spolem2_m28 ship/Spolem7_m30
+w 37 red ship/Spole2_m28 ship/Spolem2_m28
+w 38 red ship/Spole2_m28 ship/Spole7_m30
+w 39 red ship/Spole7_m30 ship/Spole12_m30
+w 40 red ship/Spolem2_m22 ship/Spolem2_m28
+w 41 red ship/Spole2_m22 ship/Spolem2_m22
+w 42 red ship/Spolem2_m22 ship/Spolem7_m23
+w 43 red ship/Spolem7_m23 ship/Spolem12_m23
+w 44 red ship/Spolem12_m23 ship/handW4
+w 45 red ship/Spolem16_m25 ship/handW4
+w 46 red ship/colW4 ship/handW4
+w 47 red ship/Spole2_m22 ship/Spole7_m23
+w 48 red ship/Spole7_m23 ship/Spole12_m23
+w 49 red ship/Spole12_m23 ship/handE6
+w 50 red ship/Spole16_m25 ship/handE6
+w 51 red ship/colE6 ship/handE6
+w 52 red ship/Spolem2_m16 ship/Spolem2_m22
+w 53 red ship/Spole2_m16 ship/Spolem2_m16
+w 54 red ship/Spolem2_m16 ship/Spolem7_m16
+w 55 red ship/Spolem7_m16 ship/Spolem12_m16
+w 56 red ship/Spolem12_m16 ship/Spolem16_m15
+w 57 red ship/Spolem16_m15 ship/handW3
+w 58 red ship/colW3 ship/handW3
+w 59 red ship/Spolem16_m10 ship/handW3
+w 60 red ship/Spolem16_m5 ship/Spolem16_m10
+w 61 red ship/Spolem16_m5 ship/handW2
+w 62 red ship/colW2 ship/handW2
+w 63 red ship/Spolem16_0 ship/handW2
+w 64 red ship/Spolem16_0 ship/Spolem16_5
+w 65 red ship/Spolem16_5 ship/handW1
+w 66 red ship/colW1 ship/handW1
+w 67 red ship/Spolem16_10 ship/handW1
+w 68 red ship/Spolem16_10 ship/Spolem16_15
+w 69 red ship/Spolem16_15 ship/handW0
+w 70 red ship/colW0 ship/handW0
+w 71 red ship/Spole2_m16 ship/Spole7_m16
+w 72 red ship/Spole7_m16 ship/Spole12_m16
+w 73 red ship/Spole12_m16 ship/Spole16_m15
+w 74 red ship/Spole16_m15 ship/handE5
+w 75 red ship/colE5 ship/handE5
+w 76 red ship/Spole16_m10 ship/handE5
+w 77 red ship/Spole16_m5 ship/Spole16_m10
+w 78 red ship/Spole16_m5 ship/handE4
+w 79 red ship/colE4 ship/handE4
+w 80 red ship/Spole16_0 ship/handE4
+w 81 red ship/Spole16_0 ship/Spole16_5
+w 82 red ship/Spole16_5 ship/handE3
+w 83 red ship/colE3 ship/handE3
+w 84 red ship/Spole16_10 ship/handE3
+w 85 red ship/Spole16_10 ship/Spole16_15
+w 86 red ship/Spole16_15 ship/handE2
+w 87 red ship/colE2 ship/handE2
+w 88 red ship/Spole16_20 ship/handE2
+w 89 red ship/Spole16_20 ship/Spole16_25
+w 90 red ship/Spole16_25 ship/handE1
+w 91 red ship/colE1 ship/handE1
+w 92 red ship/Spole16_30 ship/handE1
+w 93 red ship/Spole16_30 ship/Spole16_35
+w 94 red ship/Spole16_35 ship/handE0
+w 95 red ship/colE0 ship/handE0
+w 96 red ship/Spolem2_m10 ship/Spolem2_m16
+w 97 red ship/Spole2_m10 ship/Spolem2_m10
+w 98 red ship/Spole10_m7 ship/Spole16_m5
+w 99 red ship/bow16_m44 ship/handE0
+w 100 red ship/bow16_m44 ship/bow16_m52
+w 101 red ship/bow16_m52 ship/bow16_m60
+w 102 red ship/bow13_m68 ship/bow16_m60
+w 103 red ship/bow13_m68 ship/handfE1
+w 104 red ship/colfE1 ship/handfE1
+w 105 red ship/bow8_m68 ship/handfE1
+w 106 red ship/bow8_m68 ship/handfE0
+w 107 red ship/bow4_m68 ship/handfE0
+w 108 red ship/colfE0 ship/handfE0
+w 109 red ship/bow4_m68 ship/bowm3_m68
+w 110 red ship/bowm3_m68 ship/handfW1
+w 111 red ship/bowm9_m68 ship/handfW1
+w 112 red ship/colfW1 ship/handfW1
+w 113 red ship/bowm9_m68 ship/bowm14_m68
+w 114 red ship/bowm14_m68 ship/handfW0
+w 115 red ship/bowm19_m68 ship/handfW0
+w 116 red ship/colfW0 ship/handfW0
+w 117 red ship/bowm19_m68 ship/bowm22_m60
+w 118 red ship/bowm22_m52 ship/bowm22_m60
+w 119 red ship/bowm22_m44 ship/bowm22_m52
+w 120 red ship/bowm22_m36 ship/bowm22_m44
+w 121 red ship/bowm22_m28 ship/bowm22_m36
+w 122 red ship/NA1.in ship/ND1.out
+w 123 green ship/NA1.in ship/NK
+w 124 red ship/NA1.out ship/ND2.in
+w 125 green ship/ND2.in ship/Nringread
+w 126 red ship/ND2.out ship/Nsrc4
+w 127 red ship/Nsrc3 ship/Nsrc4
+w 128 red ship/Nsrc2 ship/Nsrc3
+w 129 red ship/Nsrc1 ship/Nsrc2
+w 130 red ship/Nsrc0 ship/Nsrc1
+w 131 red ship/UD0.in ship/UK0
+w 132 red ship/Npole10_m7 ship/UD0.out
+w 133 red ship/Npole2_m10 ship/Npole10_m7
+w 134 red ship/Npole2_m10 ship/Npole2_m13
+w 135 red ship/Npole2_m13 ship/Npole2_m17
+w 136 red ship/Npole2_m17 ship/Npole2_m20
+w 137 red ship/Npole2_m20 ship/Npole2_m23
+w 138 red ship/Npole2_m23 ship/Npole2_m26
+w 139 red ship/Npole2_m26 ship/Npole2_m29
+w 140 red ship/Npole2_m29 ship/Npole2_m32
+w 141 red ship/Npole2_m32 ship/Npole2_m35
+w 142 red ship/Npole2_m35 ship/u1
+w 143 red ship/Npole2_m38 ship/u1
+w 144 red ship/Npole2_m38 ship/Npole2_m41
+w 145 red ship/Npole2_m41 ship/Npole2_m44
+w 146 red ship/Npole2_m44 ship/Npole2_m47
+w 147 red ship/Npole2_m47 ship/Npole2_m50
+w 148 red ship/Npole2_m50 ship/Npole2_m53
+w 149 red ship/Npole2_m53 ship/Npole2_m56
+w 150 red ship/Npole2_m56 ship/Npole2_m60
+w 151 red ship/UD1.in ship/UK1
+w 152 red ship/Npolem7_m7 ship/UD1.out
+w 153 red ship/Npolem2_m10 ship/Npolem7_m7
+w 154 red ship/Npolem2_m10 ship/Npolem2_m13
+w 155 red ship/Npolem2_m13 ship/Npolem2_m16
+w 156 red ship/Npolem2_m16 ship/Npolem2_m19
+w 157 red ship/Npolem2_m19 ship/Npolem2_m23
+w 158 red ship/Npolem2_m23 ship/Npolem2_m30
+w 159 red ship/Npolem2_m30 ship/Npolem2_m36
+w 160 red ship/Npolem2_m36 ship/Npolem2_m39
+w 161 red ship/Npolem2_m39 ship/Npolem2_m42
+w 162 red ship/Npolem2_m42 ship/Npolem2_m45
+w 163 red ship/Npolem2_m45 ship/Npolem2_m48
+w 164 red ship/Npolem2_m48 ship/u2
+w 165 red ship/Npolem2_m51 ship/u2
+w 166 red ship/Npolem2_m51 ship/Npolem2_m54
+w 167 red ship/Npolem2_m54 ship/Npolem2_m57
+w 168 red ship/Npolem2_m57 ship/Npolem2_m60
+w 169 copper ship/Npole2_m10 ship/Npole10_m7
+w 170 copper ship/Npole2_m10 ship/Npole2_m13
+w 171 copper ship/Npole2_m13 ship/Npole2_m17
+w 172 copper ship/Npole2_m17 ship/Npole2_m20
+w 173 copper ship/Npole2_m20 ship/Npole2_m23
+w 174 copper ship/Npole2_m23 ship/Npole2_m26
+w 175 copper ship/Npole2_m26 ship/Npole2_m29
+w 176 copper ship/Npole2_m29 ship/Npole2_m32
+w 177 copper ship/Npole2_m32 ship/Npole2_m35
+w 178 copper ship/Npole2_m35 ship/Npole2_m38
+w 179 copper ship/Npole2_m38 ship/Npole2_m41
+w 180 copper ship/Npole2_m41 ship/Npole2_m44
+w 181 copper ship/Npole2_m44 ship/Npole2_m47
+w 182 copper ship/Npole2_m47 ship/Npole2_m50
+w 183 copper ship/Npole2_m50 ship/Npole2_m53
+w 184 copper ship/Npole2_m53 ship/Npole2_m56
+w 185 copper ship/Npole2_m47 ship/Npole6_m47
+w 186 copper ship/Npole6_m47 ship/Npole6_m50
+w 187 copper ship/Npole6_m50 ship/Npole6_m53
+w 188 copper ship/Npole6_m47 ship/Npole10_m47
+w 189 copper ship/Npole10_m47 ship/Npole10_m50
+w 190 copper ship/Npole10_m50 ship/Npole10_m53
+w 191 copper ship/Npole2_m13 ship/Npolem2_m13
+w 192 copper ship/Npolem2_m13 ship/Npolem2_m16
+w 193 copper ship/Npolem2_m10 ship/Npolem2_m13
+w 194 copper ship/Npolem2_m16 ship/Npolem2_m19
+w 195 copper ship/Npole2_m23 ship/Npolem2_m23
+w 196 copper ship/Npole2_m56 ship/Npole2_m60
+w 197 copper ship/Npole2_m60 ship/Npolem2_m60
+w 198 copper ship/Npolem2_m57 ship/Npolem2_m60
+w 199 copper ship/Npolem2_m54 ship/Npolem2_m57
+w 200 copper ship/Npolem2_m51 ship/Npolem2_m54
+w 201 copper ship/Npolem2_m48 ship/Npolem2_m51
+w 202 copper ship/Npolem2_m45 ship/Npolem2_m48
+w 203 copper ship/Npolem2_m42 ship/Npolem2_m45
+w 204 copper ship/Npolem2_m39 ship/Npolem2_m42
+w 205 copper ship/Npolem2_m36 ship/Npolem2_m39
+w 206 copper ship/Npole2_m29 ship/Npolem2_m30
+w 207 copper ship/Npolem2_m10 ship/Npolem7_m7
+w 208 copper ship/Npolem2_m36 ship/Npolem10_m35
+w 209 copper ship/Npolem10_m35 ship/Npolem10_m43
+w 210 copper ship/Npolem2_m23 ship/Npolem10_m26
+w 211 copper ship/Spole10_m7 ship/Spole16_m5
+w 212 copper ship/Spole16_0 ship/Spole16_m5
+w 213 copper ship/Spole16_0 ship/Spole16_5
+w 214 copper ship/Spole16_5 ship/Spole16_10
+w 215 copper ship/Spole16_10 ship/Spole16_15
+w 216 copper ship/Spole16_15 ship/Spole16_20
+w 217 copper ship/Spole16_20 ship/Spole16_25
+w 218 copper ship/Spole16_25 ship/Spole16_30
+w 219 copper ship/Spole16_30 ship/Spole16_35
+w 220 copper ship/Spole16_m5 ship/Spole16_m10
+w 221 copper ship/Spole16_m10 ship/Spole16_m15
+w 222 copper ship/Spole12_m16 ship/Spole16_m15
+w 223 copper ship/Spole7_m16 ship/Spole12_m16
+w 224 copper ship/Spole2_m16 ship/Spole7_m16
+w 225 copper ship/Spole2_m16 ship/Spolem2_m16
+w 226 copper ship/Spolem2_m16 ship/Spolem7_m16
+w 227 copper ship/Spolem7_m16 ship/Spolem12_m16
+w 228 copper ship/Spolem12_m16 ship/Spolem16_m15
+w 229 copper ship/Spolem16_m10 ship/Spolem16_m15
+w 230 copper ship/Spolem16_m5 ship/Spolem16_m10
+w 231 copper ship/Spolem16_0 ship/Spolem16_m5
+w 232 copper ship/Spolem16_0 ship/Spolem16_5
+w 233 copper ship/Spolem16_5 ship/Spolem16_10
+w 234 copper ship/Spolem16_10 ship/Spolem16_15
+w 235 copper ship/Spolem2_m10 ship/Spolem2_m16
+w 236 copper ship/Spole2_m10 ship/Spolem2_m10
+w 237 copper ship/Spolem2_m16 ship/Spolem2_m22
+w 238 copper ship/Spole2_m22 ship/Spolem2_m22
+w 239 copper ship/Spolem2_m22 ship/Spolem7_m23
+w 240 copper ship/Spolem7_m23 ship/Spolem12_m23
+w 241 copper ship/Spolem12_m23 ship/Spolem16_m25
+w 242 copper ship/Spole2_m22 ship/Spole7_m23
+w 243 copper ship/Spole7_m23 ship/Spole12_m23
+w 244 copper ship/Spole12_m23 ship/Spole16_m25
+w 245 copper ship/Spolem2_m22 ship/Spolem2_m28
+w 246 copper ship/Spole2_m28 ship/Spolem2_m28
+w 247 copper ship/Spolem2_m28 ship/Spolem7_m30
+w 248 copper ship/Spolem7_m30 ship/Spolem12_m30
+w 249 copper ship/Spole2_m28 ship/Spole7_m30
+w 250 copper ship/Spole7_m30 ship/Spole12_m30
+w 251 copper ship/Spolem2_m28 ship/Spolem2_m34
+w 252 copper ship/Spole2_m34 ship/Spolem2_m34
+w 253 copper ship/Spole2_m34 ship/Spole2_m37
+w 254 copper ship/Spole2_m37 ship/Spole2_m39
+w 255 copper ship/Spole2_m39 ship/Spole2_m42
+w 256 copper ship/Spole2_m42 ship/Spole2_m45
+w 257 copper ship/Spole2_m45 ship/Spole2_m48
+w 258 copper ship/Spole2_m48 ship/Spole2_m51
+w 259 copper ship/Spolem2_m34 ship/Spolem2_m38
+w 260 copper ship/Spole2_m48 ship/Spolem2_m49
+w 261 copper ship/Spole2_m42 ship/Spolem2_m43
+w 262 copper ship/Spole2_m37 ship/Spole7_m37
+w 263 copper ship/Spole7_m37 ship/Spole12_m37
+w 264 copper ship/Spole12_m37 ship/Spole16_m35
+w 265 copper ship/Spolem2_m38 ship/Spolem7_m37
+w 266 copper ship/Spolem7_m37 ship/Spolem12_m37
+w 267 copper ship/Spolem12_m37 ship/Spolem16_m35
+w 268 copper ship/Spole16_35 ship/bow16_m44
+w 269 copper ship/bow16_m44 ship/bow16_m52
+w 270 copper ship/bow16_m52 ship/bow16_m60
+w 271 copper ship/bow13_m68 ship/bow16_m60
+w 272 copper ship/bow8_m68 ship/bow13_m68
+w 273 copper ship/bow4_m68 ship/bow8_m68
+w 274 copper ship/bow4_m68 ship/bowm3_m68
+w 275 copper ship/bowm3_m68 ship/bowm9_m68
+w 276 copper ship/bowm9_m68 ship/bowm14_m68
+w 277 copper ship/bowm14_m68 ship/bowm19_m68
+w 278 copper ship/bowm19_m68 ship/bowm22_m60
+w 279 copper ship/bowm22_m52 ship/bowm22_m60
+w 280 copper ship/bowm22_m44 ship/bowm22_m52
+w 281 copper ship/bowm22_m36 ship/bowm22_m44
+w 282 copper ship/bowm22_m28 ship/bowm22_m36
+w 283 copper ship/Npole10_m7 ship/mid
+w 284 copper ship/Spole10_m7 ship/mid
+w 285 green ship/Npole10_m7 ship/mid
+w 286 green ship/Spole10_m7 ship/mid
+w 287 green ship/ND1.in ship/Npole10_m7
+w 288 green ship/Npole10_m7 ship/UD0.in
+w 289 green ship/ND1.in ship/gear
+w 290 green ship/Npole2_m10 ship/gear
+w 291 green ship/Npole2_m13 ship/gear
+w 292 green ship/Npole2_m13 ship/cable
+w 293 green ship/Npole2_m17 ship/cable
+w 294 green ship/Npole2_m17 ship/ec
+w 295 green ship/Npole2_m20 ship/ec
+w 296 green ship/Npole2_m20 ship/red
+w 297 green ship/Npole2_m23 ship/red
+w 298 green ship/Npole2_m23 ship/green
+w 299 green ship/Npole2_m26 ship/green
+w 300 green ship/Npole2_m26 ship/blue
+w 301 green ship/Npole2_m29 ship/blue
+w 302 green ship/Npole2_m29 ship/eng
+w 303 green ship/Npole2_m32 ship/eng
+w 304 green ship/Npole2_m32 ship/adv
+w 305 green ship/Npole2_m35 ship/adv
+w 306 green ship/Npole2_m35 ship/Npole2_m38
+w 307 green ship/Npole2_m38 ship/adv2
+w 308 green ship/Npole2_m41 ship/adv2
+w 309 green ship/Npole2_m41 ship/lds
+w 310 green ship/Npole2_m44 ship/lds
+w 311 green ship/Npole2_m44 ship/white
+w 312 green ship/Npole2_m47 ship/white
+w 313 green ship/Npole6_m47 ship/white
+w 314 green ship/Npole2_m47 ship/Npole2_m50
+w 315 green ship/Npole6_m47 ship/Npole6_m50
+w 316 green ship/Npole2_m50 ship/Npole2_m53
+w 317 green ship/Npole2_m53 ship/Npole2_m56
+w 318 green ship/Npole2_m56 ship/frame
+w 319 green ship/Npole6_m50 ship/Npole6_m53
+w 320 green ship/Npole2_m60 ship/frame
+w 321 green ship/Npole6_m47 ship/Npole10_m47
+w 322 green ship/Npole10_m47 ship/Npole10_m50
+w 323 green ship/Npole10_m50 ship/Npole10_m53
+w 324 green ship/Npole2_m13 ship/Npolem2_m13
+w 325 green ship/Npolem2_m13 ship/c1
+w 326 green ship/Npolem2_m16 ship/c1
+w 327 green ship/Npolem2_m16 ship/c2
+w 328 green ship/Npolem2_m19 ship/c2
+w 329 green ship/Npolem2_m10 ship/Npolem2_m13
+w 330 green ship/Npole2_m23 ship/Npolem2_m23
+w 331 green ship/Npole2_m60 ship/Npolem2_m60
+w 332 green ship/Npolem2_m60 ship/mil
+w 333 green ship/Npolem2_m57 ship/mil
+w 334 green ship/Npolem2_m57 ship/yellow
+w 335 green ship/Npolem2_m54 ship/yellow
+w 336 green ship/Npolem2_m54 ship/purple
+w 337 green ship/Npolem2_m51 ship/purple
+w 338 green ship/Npolem2_m48 ship/Npolem2_m51
+w 339 green ship/Npolem2_m48 ship/ee
+w 340 green ship/Npolem2_m45 ship/ee
+w 341 green ship/Npolem2_m45 ship/p1
+w 342 green ship/Npolem2_m42 ship/p1
+w 343 green ship/Npolem2_m42 ship/b1
+w 344 green ship/Npolem2_m39 ship/b1
+w 345 green ship/Npolem2_m39 ship/pu
+w 346 green ship/Npolem2_m36 ship/pu
+w 347 green ship/Npole2_m29 ship/Npolem2_m30
+w 348 green ship/Npolem2_m10 ship/Npolem7_m7
+w 349 green ship/Npolem7_m7 ship/UD1.in
+w 350 green ship/Npolem10_m43 ship/p1
+w 351 green ship/Npolem10_m35 ship/pu
+w 352 green ship/Npolem2_m23 ship/Npolem10_m26
+w 353 green ship/SD1.in ship/Spole10_m7
+w 354 green ship/SD1.in ship/fe0
+w 355 green ship/Spole2_m10 ship/fe0
+w 356 green ship/cm2 ship/fe0
+w 357 green ship/Spole2_m16 ship/cm2
+w 358 green ship/Spole2_m16 ship/fe2
+w 359 green ship/cc2 ship/fe2
+w 360 green ship/Spole2_m22 ship/cc2
+w 361 green ship/Spole2_m22 ship/fe4
+w 362 green ship/Spole7_m23 ship/fe4
+w 363 green ship/co2 ship/fe4
+w 364 green ship/Spole2_m28 ship/co2
+w 365 green ship/Spole2_m28 ship/fe6
+w 366 green ship/Spole7_m16 ship/fe2
+w 367 green ship/Spole7_m30 ship/fe6
+w 368 green ship/Spole2_m10 ship/Spolem2_m10
+w 369 green ship/Spolem2_m10 ship/fw0
+w 370 green ship/cm1 ship/fw0
+w 371 green ship/Spolem2_m16 ship/cm1
+w 372 green ship/Spolem2_m16 ship/fw2
+w 373 green ship/cc1 ship/fw2
+w 374 green ship/Spolem2_m22 ship/cc1
+w 375 green ship/Spolem2_m22 ship/fw4
+w 376 green ship/Spolem7_m23 ship/fw4
+w 377 green ship/co1 ship/fw4
+w 378 green ship/Spolem2_m28 ship/co1
+w 379 green ship/Spolem2_m28 ship/fw6
+w 380 green ship/cm3 ship/fw6
+w 381 green ship/Spolem2_m34 ship/cm3
+w 382 green ship/Spolem2_m34 ship/fw8
+w 383 green ship/Spolem7_m16 ship/fw2
+w 384 green ship/Spolem7_m30 ship/fw6
+w 385 green ship/Spolem7_m37 ship/fw8
+w 386 green ship/Spolem2_m38 ship/fw8
+w 387 green ship/Spole2_m34 ship/Spolem2_m34
+w 388 green ship/Spole2_m34 ship/fe8
+w 389 green ship/Spole2_m37 ship/fe8
+w 390 green ship/Spole2_m37 ship/Spole2_m39
+w 391 green ship/Spole2_m39 ship/Spole2_m42
+w 392 green ship/Spole2_m42 ship/Spole2_m45
+w 393 green ship/Spole2_m45 ship/Spole2_m48
+w 394 green ship/Spole2_m48 ship/Spole2_m51
+w 395 green ship/Spole7_m37 ship/fe8
+w 396 green ship/Spole2_m48 ship/Spolem2_m49
+w 397 green ship/Spole2_m42 ship/Spolem2_m43
+w 398 green ship/Spolem7_m16 ship/Spolem12_m16
+w 399 green ship/Spolem12_m16 ship/Spolem16_m15
+w 400 green ship/Spolem16_m10 ship/Spolem16_m15
+w 401 green ship/Spolem16_m5 ship/Spolem16_m10
+w 402 green ship/Spolem16_0 ship/Spolem16_m5
+w 403 green ship/Spolem16_0 ship/Spolem16_5
+w 404 green ship/Spolem16_5 ship/Spolem16_10
+w 405 green ship/Spolem16_10 ship/Spolem16_15
+w 406 green ship/Spolem7_m23 ship/Spolem12_m23
+w 407 green ship/Spolem12_m23 ship/Spolem16_m25
+w 408 green ship/Spolem7_m30 ship/Spolem12_m30
+w 409 green ship/Spolem7_m37 ship/Spolem12_m37
+w 410 green ship/Spolem12_m37 ship/Spolem16_m35
+w 411 green ship/Spole7_m16 ship/Spole12_m16
+w 412 green ship/Spole12_m16 ship/Spole16_m15
+w 413 green ship/Spole16_m10 ship/Spole16_m15
+w 414 green ship/Spole16_m5 ship/Spole16_m10
+w 415 green ship/Spole16_0 ship/Spole16_m5
+w 416 green ship/Spole16_0 ship/Spole16_5
+w 417 green ship/Spole16_5 ship/Spole16_10
+w 418 green ship/Spole16_10 ship/Spole16_15
+w 419 green ship/Spole16_15 ship/Spole16_20
+w 420 green ship/Spole16_20 ship/Spole16_25
+w 421 green ship/Spole16_25 ship/Spole16_30
+w 422 green ship/Spole16_30 ship/Spole16_35
+w 423 green ship/Spole7_m23 ship/Spole12_m23
+w 424 green ship/Spole12_m23 ship/Spole16_m25
+w 425 green ship/Spole7_m30 ship/Spole12_m30
+w 426 green ship/Spole7_m37 ship/Spole12_m37
+w 427 green ship/Spole12_m37 ship/Spole16_m35
+w 428 green ship/Spole16_35 ship/bow16_m44
+w 429 green ship/bow16_m44 ship/bow16_m52
+w 430 green ship/bow16_m52 ship/bow16_m60
+w 431 green ship/bow13_m68 ship/bow16_m60
+w 432 green ship/bow8_m68 ship/bow13_m68
+w 433 green ship/bow4_m68 ship/bow8_m68
+w 434 green ship/bow4_m68 ship/bowm3_m68
+w 435 green ship/bowm3_m68 ship/bowm9_m68
+w 436 green ship/bowm9_m68 ship/bowm14_m68
+w 437 green ship/bowm14_m68 ship/bowm19_m68
+w 438 green ship/bowm19_m68 ship/bowm22_m60
+w 439 green ship/bowm22_m52 ship/bowm22_m60
+w 440 green ship/bowm22_m44 ship/bowm22_m52
+w 441 green ship/bowm22_m36 ship/bowm22_m44
+w 442 green ship/bowm22_m28 ship/bowm22_m36
+e ship/NA1 arithmetic-combinator 8,-7 arithmetic_conditions='{"first_signal":{"type":"virtual","name":"signal-each"},"second_signal":{"type":"virtual","name":"signal-each"},"operation":"*","output_signal":{"type":"virtual","name":"signal-each"},"first_signal_networks":{"red":true,"green":false},"second_signal_networks":{"red":false,"green":true}}'
+e ship/ND1 decider-combinator 7,-7 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","constant":0,"first_signal_networks":{"red":false,"green":true}}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":false}]}'
+e ship/ND2 decider-combinator 9,-7 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","second_signal":{"type":"virtual","name":"signal-each"},"first_signal_networks":{"red":true,"green":false},"second_signal_networks":{"red":false,"green":true}}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":false}]}'
+e ship/NK constant-combinator 6,-7 sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"iron-plate","quality":"normal","comparator":"=","count":160},{"index":2,"type":"item","name":"copper-plate","quality":"normal","comparator":"=","count":80},{"index":3,"type":"item","name":"steel-plate","quality":"normal","comparator":"=","count":20},{"index":4,"type":"item","name":"iron-gear-wheel","quality":"normal","comparator":"=","count":40},{"index":5,"type":"item","name":"copper-cable","quality":"normal","comparator":"=","count":40},{"index":6,"type":"item","name":"electronic-circuit","quality":"normal","comparator":"=","count":40},{"index":7,"type":"item","name":"advanced-circuit","quality":"normal","comparator":"=","count":14},{"index":8,"type":"item","name":"pipe","quality":"normal","comparator":"=","count":8},{"index":9,"type":"item","name":"iron-stick","quality":"normal","comparator":"=","count":6},{"index":10,"type":"item","name":"plastic-bar","quality":"normal","comparator":"=","count":20},{"index":11,"type":"item","name":"coal","quality":"normal","comparator":"=","count":40},{"index":12,"type":"item","name":"sulfur","quality":"normal","comparator":"=","count":30},{"index":13,"type":"item","name":"carbon","quality":"normal","comparator":"=","count":110},{"index":14,"type":"item","name":"ice","quality":"normal","comparator":"=","count":40},{"index":15,"type":"item","name":"calcite","quality":"normal","comparator":"=","count":10},{"index":16,"type":"item","name":"stone-brick","quality":"normal","comparator":"=","count":5},{"index":17,"type":"item","name":"stone","quality":"normal","comparator":"=","count":3},{"index":18,"type":"item","name":"battery","quality":"normal","comparator":"=","count":4},{"index":19,"type":"item","name":"processing-unit","quality":"normal","comparator":"=","count":6},{"index":20,"type":"item","name":"engine-unit","quality":"normal","comparator":"=","count":4},{"index":21,"type":"item","name":"electric-engine-unit","quality":"normal","comparator":"=","count":4},{"index":22,"type":"item","name":"low-density-structure","quality":"normal","comparator":"=","count":6},{"index":23,"type":"item","name":"inserter","quality":"normal","comparator":"=","count":14},{"index":24,"type":"item","name":"transport-belt","quality":"normal","comparator":"=","count":14},{"index":25,"type":"item","name":"automation-science-pack","quality":"normal","comparator":"=","count":8},{"index":26,"type":"item","name":"logistic-science-pack","quality":"normal","comparator":"=","count":8},{"index":27,"type":"item","name":"chemical-science-pack","quality":"normal","comparator":"=","count":8},{"index":28,"type":"item","name":"space-science-pack","quality":"normal","comparator":"=","count":8},{"index":29,"type":"item","name":"production-science-pack","quality":"normal","comparator":"=","count":8},{"index":30,"type":"item","name":"utility-science-pack","quality":"normal","comparator":"=","count":8},{"index":31,"type":"item","name":"military-science-pack","quality":"normal","comparator":"=","count":8},{"index":32,"type":"item","name":"assembling-machine-1","quality":"normal","comparator":"=","count":1},{"index":33,"type":"item","name":"electric-furnace","quality":"normal","comparator":"=","count":1},{"index":34,"type":"item","name":"productivity-module","quality":"normal","comparator":"=","count":2},{"index":35,"type":"item","name":"rail","quality":"normal","comparator":"=","count":12},{"index":36,"type":"item","name":"flying-robot-frame","quality":"normal","comparator":"=","count":1},{"index":37,"type":"item","name":"stone-wall","quality":"normal","comparator":"=","count":2},{"index":38,"type":"item","name":"grenade","quality":"normal","comparator":"=","count":1},{"index":39,"type":"item","name":"firearm-magazine","quality":"normal","comparator":"=","count":4},{"index":40,"type":"item","name":"piercing-rounds-magazine","quality":"normal","comparator":"=","count":1},{"index":41,"type":"item","name":"fast-inserter","quality":"normal","comparator":"=","count":1}]}]}'
+e ship/Nback0 fast-inserter 0,-5
+e ship/Nback1 fast-inserter 1,-5
+e ship/Npole2_m10 medium-electric-pole 2,-10
+e ship/Npole2_m13 medium-electric-pole 2,-13
+e ship/Npole2_m17 medium-electric-pole 2,-17
+e ship/Npole2_m20 medium-electric-pole 2,-20
+e ship/Npole2_m23 medium-electric-pole 2,-23
+e ship/Npole2_m26 medium-electric-pole 2,-26
+e ship/Npole2_m29 medium-electric-pole 2,-29
+e ship/Npole2_m32 medium-electric-pole 2,-32
+e ship/Npole2_m35 medium-electric-pole 2,-35
+e ship/Npole2_m38 medium-electric-pole 2,-38
+e ship/Npole2_m41 medium-electric-pole 2,-41
+e ship/Npole2_m44 medium-electric-pole 2,-44
+e ship/Npole2_m47 medium-electric-pole 2,-47
+e ship/Npole2_m50 medium-electric-pole 2,-50
+e ship/Npole2_m53 medium-electric-pole 2,-53
+e ship/Npole2_m56 medium-electric-pole 2,-56
+e ship/Npole2_m60 medium-electric-pole 2,-60
+e ship/Npole6_m47 medium-electric-pole 6,-47
+e ship/Npole6_m50 medium-electric-pole 6,-50
+e ship/Npole6_m53 medium-electric-pole 6,-53
+e ship/Npole10_m7 medium-electric-pole 10,-7
+e ship/Npole10_m47 medium-electric-pole 10,-47
+e ship/Npole10_m50 medium-electric-pole 10,-50
+e ship/Npole10_m53 medium-electric-pole 10,-53
+e ship/Npolem2_m10 medium-electric-pole -2,-10
+e ship/Npolem2_m13 medium-electric-pole -2,-13
+e ship/Npolem2_m16 medium-electric-pole -2,-16
+e ship/Npolem2_m19 medium-electric-pole -2,-19
+e ship/Npolem2_m23 medium-electric-pole -2,-23
+e ship/Npolem2_m30 medium-electric-pole -2,-30
+e ship/Npolem2_m36 medium-electric-pole -2,-36
+e ship/Npolem2_m39 medium-electric-pole -2,-39
+e ship/Npolem2_m42 medium-electric-pole -2,-42
+e ship/Npolem2_m45 medium-electric-pole -2,-45
+e ship/Npolem2_m48 medium-electric-pole -2,-48
+e ship/Npolem2_m51 medium-electric-pole -2,-51
+e ship/Npolem2_m54 medium-electric-pole -2,-54
+e ship/Npolem2_m57 medium-electric-pole -2,-57
+e ship/Npolem2_m60 medium-electric-pole -2,-60
+e ship/Npolem7_m7 medium-electric-pole -7,-7
+e ship/Npolem10_m26 medium-electric-pole -10,-26
+e ship/Npolem10_m35 medium-electric-pole -10,-35
+e ship/Npolem10_m43 medium-electric-pole -10,-43
+e ship/Nret0 transport-belt 0,-64 S
+e ship/Nret1 transport-belt 0,-63 S
+e ship/Nret2 transport-belt 0,-62 S
+e ship/Nret3 transport-belt 0,-61 S
+e ship/Nret4 transport-belt 0,-60 S
+e ship/Nret5 transport-belt 0,-59 S
+e ship/Nret6 transport-belt 0,-58 S
+e ship/Nret7 transport-belt 0,-57 S
+e ship/Nret8 transport-belt 0,-56 S
+e ship/Nret9 transport-belt 0,-55 S
+e ship/Nret10 transport-belt 0,-54 S
+e ship/Nret11 transport-belt 0,-53 S
+e ship/Nret12 transport-belt 0,-52 S
+e ship/Nret13 transport-belt 0,-51 S
+e ship/Nret14 transport-belt 0,-50 S
+e ship/Nret15 transport-belt 0,-49 S
+e ship/Nret16 transport-belt 0,-48 S
+e ship/Nret17 transport-belt 0,-47 S
+e ship/Nret18 transport-belt 0,-46 S
+e ship/Nret19 transport-belt 0,-45 S
+e ship/Nret20 transport-belt 0,-44 S
+e ship/Nret21 transport-belt 0,-43 S
+e ship/Nret22 transport-belt 0,-42 S
+e ship/Nret23 transport-belt 0,-41 S
+e ship/Nret24 transport-belt 0,-40 S
+e ship/Nret25 transport-belt 0,-39 S
+e ship/Nret26 transport-belt 0,-38 S
+e ship/Nret27 transport-belt 0,-37 S
+e ship/Nret28 transport-belt 0,-36 S
+e ship/Nret29 transport-belt 0,-35 S
+e ship/Nret30 transport-belt 0,-34 S
+e ship/Nret31 transport-belt 0,-33 S
+e ship/Nret32 transport-belt 0,-32 S
+e ship/Nret33 transport-belt 0,-31 S
+e ship/Nret34 transport-belt 0,-30 S
+e ship/Nret35 transport-belt 0,-29 S
+e ship/Nret36 transport-belt 0,-28 S
+e ship/Nret37 transport-belt 0,-27 S
+e ship/Nret38 transport-belt 0,-26 S
+e ship/Nret39 transport-belt 0,-25 S
+e ship/Nret40 transport-belt 0,-24 S
+e ship/Nret41 transport-belt 0,-23 S
+e ship/Nret42 transport-belt 0,-22 S
+e ship/Nret43 transport-belt 0,-21 S
+e ship/Nret44 transport-belt 0,-20 S
+e ship/Nret45 transport-belt 0,-19 S
+e ship/Nret46 transport-belt 0,-18 S
+e ship/Nret47 transport-belt 0,-17 S
+e ship/Nret48 transport-belt 0,-16 S
+e ship/Nret49 transport-belt 0,-15 S
+e ship/Nret50 transport-belt 0,-14 S
+e ship/Nret51 transport-belt 0,-13 S
+e ship/Nret52 transport-belt 0,-12 S
+e ship/Nret53 transport-belt 0,-11 S
+e ship/Nret54 transport-belt 0,-10 S
+e ship/Nret55 transport-belt 0,-9 S
+e ship/Nret56 transport-belt 0,-8 S
+e ship/Nret57 transport-belt 0,-7 S
+e ship/NretA transport-belt 0,-6 E
+e ship/NretB transport-belt 1,-6 S
+e ship/Nring1 transport-belt 1,-65 S
+e ship/Nring2 transport-belt 1,-64 S
+e ship/Nring3 transport-belt 1,-63 S
+e ship/Nring4 transport-belt 1,-62 S
+e ship/Nring5 transport-belt 1,-61 S
+e ship/Nring6 transport-belt 1,-60 S
+e ship/Nring7 transport-belt 1,-59 S
+e ship/Nring8 transport-belt 1,-58 S
+e ship/Nring9 transport-belt 1,-57 S
+e ship/Nring10 transport-belt 1,-56 S
+e ship/Nring11 transport-belt 1,-55 S
+e ship/Nring12 transport-belt 1,-54 S
+e ship/Nring13 transport-belt 1,-53 S
+e ship/Nring14 transport-belt 1,-52 S
+e ship/Nring15 transport-belt 1,-51 S
+e ship/Nring16 transport-belt 1,-50 S
+e ship/Nring17 transport-belt 1,-49 S
+e ship/Nring18 transport-belt 1,-48 S
+e ship/Nring19 transport-belt 1,-47 S
+e ship/Nring20 transport-belt 1,-46 S
+e ship/Nring21 transport-belt 1,-45 S
+e ship/Nring22 transport-belt 1,-44 S
+e ship/Nring23 transport-belt 1,-43 S
+e ship/Nring24 transport-belt 1,-42 S
+e ship/Nring25 transport-belt 1,-41 S
+e ship/Nring26 transport-belt 1,-40 S
+e ship/Nring27 transport-belt 1,-39 S
+e ship/Nring28 transport-belt 1,-38 S
+e ship/Nring29 transport-belt 1,-37 S
+e ship/Nring30 transport-belt 1,-36 S
+e ship/Nring31 transport-belt 1,-35 S
+e ship/Nring32 transport-belt 1,-34 S
+e ship/Nring33 transport-belt 1,-33 S
+e ship/Nring34 transport-belt 1,-32 S
+e ship/Nring35 transport-belt 1,-31 S
+e ship/Nring36 transport-belt 1,-30 S
+e ship/Nring37 transport-belt 1,-29 S
+e ship/Nring38 transport-belt 1,-28 S
+e ship/Nring39 transport-belt 1,-27 S
+e ship/Nring40 transport-belt 1,-26 S
+e ship/Nring41 transport-belt 1,-25 S
+e ship/Nring42 transport-belt 1,-24 S
+e ship/Nring43 transport-belt 1,-23 S
+e ship/Nring44 transport-belt 1,-22 S
+e ship/Nring45 transport-belt 1,-21 S
+e ship/Nring46 transport-belt 1,-20 S
+e ship/Nring47 transport-belt 1,-19 S
+e ship/Nring48 transport-belt 1,-18 S
+e ship/Nring49 transport-belt 1,-17 S
+e ship/Nring50 transport-belt 1,-16 S
+e ship/Nring51 transport-belt 1,-15 S
+e ship/Nring52 transport-belt 1,-14 S
+e ship/Nring53 transport-belt 1,-13 S
+e ship/Nring54 transport-belt 1,-12 S
+e ship/Nring55 transport-belt 1,-11 S
+e ship/Nring56 transport-belt 1,-10 S
+e ship/Nring57 transport-belt 1,-9 S
+e ship/Nring58 transport-belt 1,-8 E
+e ship/Nring59 transport-belt 2,-8 E
+e ship/Nring60 transport-belt 3,-8 E
+e ship/Nring61 transport-belt 4,-8 S
+e ship/Nring62 transport-belt 4,-7 S
+e ship/Nring63 transport-belt 4,-6 W
+e ship/Nring65 transport-belt 2,-6
+e ship/Nring66 transport-belt 2,-7 W
+e ship/Nring67 transport-belt -3,-7 W
+e ship/Nring68 transport-belt -4,-7 S
+e ship/Nring69 transport-belt -4,-6 E
+e ship/Nring70 transport-belt -3,-6 E
+e ship/Nring71 transport-belt -2,-6 E
+e ship/Nring72 transport-belt -1,-6
+e ship/Nring73 transport-belt -1,-7
+e ship/Nring74 transport-belt -1,-8
+e ship/Nring75 transport-belt -1,-9
+e ship/Nring76 transport-belt -1,-10
+e ship/Nring77 transport-belt -1,-11
+e ship/Nring78 transport-belt -1,-12
+e ship/Nring79 transport-belt -1,-13
+e ship/Nring80 transport-belt -1,-14
+e ship/Nring81 transport-belt -1,-15
+e ship/Nring82 transport-belt -1,-16
+e ship/Nring83 transport-belt -1,-17
+e ship/Nring84 transport-belt -1,-18
+e ship/Nring85 transport-belt -1,-19
+e ship/Nring86 transport-belt -1,-20
+e ship/Nring87 transport-belt -1,-21
+e ship/Nring88 transport-belt -1,-22
+e ship/Nring89 transport-belt -1,-23
+e ship/Nring90 transport-belt -1,-24
+e ship/Nring91 transport-belt -1,-25
+e ship/Nring92 transport-belt -1,-26
+e ship/Nring93 transport-belt -1,-27
+e ship/Nring94 transport-belt -1,-28
+e ship/Nring95 transport-belt -1,-29
+e ship/Nring96 transport-belt -1,-30
+e ship/Nring97 transport-belt -1,-31
+e ship/Nring98 transport-belt -1,-32
+e ship/Nring99 transport-belt -1,-33
+e ship/Nring100 transport-belt -1,-34
+e ship/Nring101 transport-belt -1,-35
+e ship/Nring102 transport-belt -1,-36
+e ship/Nring103 transport-belt -1,-37
+e ship/Nring104 transport-belt -1,-38
+e ship/Nring105 transport-belt -1,-39
+e ship/Nring106 transport-belt -1,-40
+e ship/Nring107 transport-belt -1,-41
+e ship/Nring108 transport-belt -1,-42
+e ship/Nring109 transport-belt -1,-43
+e ship/Nring110 transport-belt -1,-44
+e ship/Nring111 transport-belt -1,-45
+e ship/Nring112 transport-belt -1,-46
+e ship/Nring113 transport-belt -1,-47
+e ship/Nring114 transport-belt -1,-48
+e ship/Nring115 transport-belt -1,-49
+e ship/Nring116 transport-belt -1,-50
+e ship/Nring117 transport-belt -1,-51
+e ship/Nring118 transport-belt -1,-52
+e ship/Nring119 transport-belt -1,-53
+e ship/Nring120 transport-belt -1,-54
+e ship/Nring121 transport-belt -1,-55
+e ship/Nring122 transport-belt -1,-56
+e ship/Nring123 transport-belt -1,-57
+e ship/Nring124 transport-belt -1,-58
+e ship/Nring125 transport-belt -1,-59
+e ship/Nring126 transport-belt -1,-60
+e ship/Nring127 transport-belt -1,-61
+e ship/Nring128 transport-belt -1,-62
+e ship/Nring129 transport-belt -1,-63
+e ship/Nring130 transport-belt -1,-64
+e ship/Nring131 transport-belt -1,-65 E
+e ship/Nring132 transport-belt 0,-65 E
+e ship/Nringread transport-belt 3,-6 W circuit_contents_read_mode=2 circuit_read_hand_contents=true
+e ship/Nringu1 underground-belt 1,-7 W ug=in
+e ship/Nringu2 underground-belt -2,-7 W ug=out
+e ship/Nsrc0 fast-inserter -4,-5 S circuit_set_filters=true use_filters=true
+e ship/Nsrc1 fast-inserter -3,-5 S circuit_set_filters=true use_filters=true
+e ship/Nsrc2 fast-inserter -2,-5 S circuit_set_filters=true use_filters=true
+e ship/Nsrc3 fast-inserter 2,-5 S circuit_set_filters=true use_filters=true
+e ship/Nsrc4 fast-inserter 3,-5 S circuit_set_filters=true use_filters=true
+e ship/SA1 arithmetic-combinator 8,7 arithmetic_conditions='{"first_signal":{"type":"virtual","name":"signal-each"},"second_signal":{"type":"virtual","name":"signal-each"},"operation":"*","output_signal":{"type":"virtual","name":"signal-each"},"first_signal_networks":{"red":true,"green":false},"second_signal_networks":{"red":false,"green":true}}'
+e ship/SD1 decider-combinator 7,7 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","constant":0,"first_signal_networks":{"red":false,"green":true}}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":false}]}'
+e ship/SD2 decider-combinator 9,7 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","second_signal":{"type":"virtual","name":"signal-each"},"first_signal_networks":{"red":true,"green":false},"second_signal_networks":{"red":false,"green":true}}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":false}]}'
+e ship/SK constant-combinator 6,6 S sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"iron-ore","quality":"normal","comparator":"=","count":90},{"index":2,"type":"item","name":"copper-ore","quality":"normal","comparator":"=","count":45},{"index":3,"type":"item","name":"iron-plate","quality":"normal","comparator":"=","count":60},{"index":4,"type":"item","name":"carbon","quality":"normal","comparator":"=","count":30},{"index":5,"type":"item","name":"ice","quality":"normal","comparator":"=","count":16}]}]}'
+e ship/Sback0 bulk-inserter 0,4 S
+e ship/Sback1 bulk-inserter 1,4 S
+e ship/Sfar transport-belt -1,53 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
+e ship/Spole2_m10 medium-electric-pole 2,9 S
+e ship/Spole2_m16 medium-electric-pole 2,15 S
+e ship/Spole2_m22 medium-electric-pole 2,21 S
+e ship/Spole2_m28 medium-electric-pole 2,27 S
+e ship/Spole2_m34 medium-electric-pole 2,33 S
+e ship/Spole2_m37 medium-electric-pole 2,36 S
+e ship/Spole2_m39 medium-electric-pole 2,38 S
+e ship/Spole2_m42 medium-electric-pole 2,41 S
+e ship/Spole2_m45 medium-electric-pole 2,44 S
+e ship/Spole2_m48 medium-electric-pole 2,47 S
+e ship/Spole2_m51 medium-electric-pole 2,50 S
+e ship/Spole7_m16 medium-electric-pole 7,15 S
+e ship/Spole7_m23 medium-electric-pole 7,22 S
+e ship/Spole7_m30 medium-electric-pole 7,29 S
+e ship/Spole7_m37 medium-electric-pole 7,36 S
+e ship/Spole10_m7 medium-electric-pole 10,6 S
+e ship/Spole12_m16 medium-electric-pole 12,15 S
+e ship/Spole12_m23 medium-electric-pole 12,22 S
+e ship/Spole12_m30 medium-electric-pole 12,29 S
+e ship/Spole12_m37 medium-electric-pole 12,36 S
+e ship/Spole16_0 medium-electric-pole 16,-1 S
+e ship/Spole16_5 medium-electric-pole 16,-6 S
+e ship/Spole16_10 medium-electric-pole 16,-11 S
+e ship/Spole16_15 medium-electric-pole 16,-16 S
+e ship/Spole16_20 medium-electric-pole 16,-21 S
+e ship/Spole16_25 medium-electric-pole 16,-26 S
+e ship/Spole16_30 medium-electric-pole 16,-31 S
+e ship/Spole16_35 medium-electric-pole 16,-36 S
+e ship/Spole16_m5 medium-electric-pole 16,4 S
+e ship/Spole16_m10 medium-electric-pole 16,9 S
+e ship/Spole16_m15 medium-electric-pole 16,14 S
+e ship/Spole16_m25 medium-electric-pole 16,24 S
+e ship/Spole16_m35 medium-electric-pole 16,34 S
+e ship/Spolem2_m10 medium-electric-pole -2,9 S
+e ship/Spolem2_m16 medium-electric-pole -2,15 S
+e ship/Spolem2_m22 medium-electric-pole -2,21 S
+e ship/Spolem2_m28 medium-electric-pole -2,27 S
+e ship/Spolem2_m34 medium-electric-pole -2,33 S
+e ship/Spolem2_m38 medium-electric-pole -2,37 S
+e ship/Spolem2_m43 medium-electric-pole -2,42 S
+e ship/Spolem2_m49 medium-electric-pole -2,48 S
+e ship/Spolem7_m16 medium-electric-pole -7,15 S
+e ship/Spolem7_m23 medium-electric-pole -7,22 S
+e ship/Spolem7_m30 medium-electric-pole -7,29 S
+e ship/Spolem7_m37 medium-electric-pole -7,36 S
+e ship/Spolem12_m16 medium-electric-pole -12,15 S
+e ship/Spolem12_m23 medium-electric-pole -12,22 S
+e ship/Spolem12_m30 medium-electric-pole -12,29 S
+e ship/Spolem12_m37 medium-electric-pole -12,36 S
+e ship/Spolem16_0 medium-electric-pole -16,-1 S
+e ship/Spolem16_5 medium-electric-pole -16,-6 S
+e ship/Spolem16_10 medium-electric-pole -16,-11 S
+e ship/Spolem16_15 medium-electric-pole -16,-16 S
+e ship/Spolem16_m5 medium-electric-pole -16,4 S
+e ship/Spolem16_m10 medium-electric-pole -16,9 S
+e ship/Spolem16_m15 medium-electric-pole -16,14 S
+e ship/Spolem16_m25 medium-electric-pole -16,24 S
+e ship/Spolem16_m35 medium-electric-pole -16,34 S
+e ship/Sret0 transport-belt 0,54
+e ship/Sret1 transport-belt 0,53
+e ship/Sret2 transport-belt 0,52
+e ship/Sret3 transport-belt 0,51
+e ship/Sret4 transport-belt 0,50
+e ship/Sret5 transport-belt 0,49
+e ship/Sret6 transport-belt 0,48
+e ship/Sret7 transport-belt 0,47
+e ship/Sret8 transport-belt 0,46
+e ship/Sret9 transport-belt 0,45
+e ship/Sret10 transport-belt 0,44
+e ship/Sret11 transport-belt 0,43
+e ship/Sret12 transport-belt 0,42
+e ship/Sret13 transport-belt 0,41
+e ship/Sret14 transport-belt 0,40
+e ship/Sret15 transport-belt 0,39
+e ship/Sret16 transport-belt 0,38
+e ship/Sret17 transport-belt 0,37
+e ship/Sret18 transport-belt 0,36
+e ship/Sret19 transport-belt 0,35
+e ship/Sret20 transport-belt 0,34
+e ship/Sret21 transport-belt 0,33
+e ship/Sret22 transport-belt 0,32
+e ship/Sret23 transport-belt 0,31
+e ship/Sret24 transport-belt 0,30
+e ship/Sret25 transport-belt 0,29
+e ship/Sret26 transport-belt 0,28
+e ship/Sret27 transport-belt 0,27
+e ship/Sret28 transport-belt 0,26
+e ship/Sret29 transport-belt 0,25
+e ship/Sret30 transport-belt 0,24
+e ship/Sret31 transport-belt 0,23
+e ship/Sret32 transport-belt 0,22
+e ship/Sret33 transport-belt 0,21
+e ship/Sret34 transport-belt 0,20
+e ship/Sret35 transport-belt 0,19
+e ship/Sret36 transport-belt 0,18
+e ship/Sret37 transport-belt 0,17
+e ship/Sret38 transport-belt 0,16
+e ship/Sret39 transport-belt 0,15
+e ship/Sret40 transport-belt 0,14
+e ship/Sret41 transport-belt 0,13
+e ship/Sret42 transport-belt 0,12
+e ship/Sret43 transport-belt 0,11
+e ship/Sret44 transport-belt 0,10
+e ship/Sret45 transport-belt 0,9
+e ship/Sret46 transport-belt 0,8
+e ship/Sret47 transport-belt 0,7
+e ship/Sret48 transport-belt 0,6
+e ship/SretA transport-belt 0,5 E
+e ship/SretB transport-belt 1,5
+e ship/Sring1 transport-belt 1,55
+e ship/Sring2 transport-belt 1,54
+e ship/Sring3 transport-belt 1,53
+e ship/Sring4 transport-belt 1,52
+e ship/Sring5 transport-belt 1,51
+e ship/Sring6 transport-belt 1,50
+e ship/Sring7 transport-belt 1,49
+e ship/Sring8 transport-belt 1,48
+e ship/Sring9 transport-belt 1,47
+e ship/Sring10 transport-belt 1,46
+e ship/Sring11 transport-belt 1,45
+e ship/Sring12 transport-belt 1,44
+e ship/Sring13 transport-belt 1,43
+e ship/Sring14 transport-belt 1,42
+e ship/Sring15 transport-belt 1,41
+e ship/Sring16 transport-belt 1,40
+e ship/Sring17 transport-belt 1,39
+e ship/Sring18 transport-belt 1,38
+e ship/Sring19 transport-belt 1,37
+e ship/Sring20 transport-belt 1,36
+e ship/Sring21 transport-belt 1,35
+e ship/Sring22 transport-belt 1,34
+e ship/Sring23 transport-belt 1,33
+e ship/Sring24 transport-belt 1,32
+e ship/Sring25 transport-belt 1,31
+e ship/Sring26 transport-belt 1,30
+e ship/Sring27 transport-belt 1,29
+e ship/Sring28 transport-belt 1,28
+e ship/Sring29 transport-belt 1,27
+e ship/Sring30 transport-belt 1,26
+e ship/Sring31 transport-belt 1,25
+e ship/Sring32 transport-belt 1,24
+e ship/Sring33 transport-belt 1,23
+e ship/Sring34 transport-belt 1,22
+e ship/Sring35 transport-belt 1,21
+e ship/Sring36 transport-belt 1,20
+e ship/Sring37 transport-belt 1,19
+e ship/Sring38 transport-belt 1,18
+e ship/Sring39 transport-belt 1,17
+e ship/Sring40 transport-belt 1,16
+e ship/Sring41 transport-belt 1,15
+e ship/Sring42 transport-belt 1,14
+e ship/Sring43 transport-belt 1,13
+e ship/Sring44 transport-belt 1,12
+e ship/Sring45 transport-belt 1,11
+e ship/Sring46 transport-belt 1,10
+e ship/Sring47 transport-belt 1,9
+e ship/Sring48 transport-belt 1,8
+e ship/Sring49 transport-belt 1,7 E
+e ship/Sring50 transport-belt 2,7 E
+e ship/Sring51 transport-belt 3,7 E
+e ship/Sring52 transport-belt 4,7
+e ship/Sring53 transport-belt 4,6
+e ship/Sring54 transport-belt 4,5 W
+e ship/Sring56 transport-belt 2,5 S
+e ship/Sring57 transport-belt 2,6 W
+e ship/Sring58 transport-belt -3,6 W
+e ship/Sring59 transport-belt -4,6
+e ship/Sring60 transport-belt -4,5 E
+e ship/Sring61 transport-belt -3,5 E
+e ship/Sring62 transport-belt -2,5 E
+e ship/Sring63 transport-belt -1,5 S
+e ship/Sring64 transport-belt -1,6 S
+e ship/Sring65 transport-belt -1,7 S
+e ship/Sring66 transport-belt -1,8 S
+e ship/Sring67 transport-belt -1,9 S
+e ship/Sring68 transport-belt -1,10 S
+e ship/Sring69 transport-belt -1,11 S
+e ship/Sring70 transport-belt -1,12 S
+e ship/Sring71 transport-belt -1,13 S
+e ship/Sring72 transport-belt -1,14 S
+e ship/Sring73 transport-belt -1,15 S
+e ship/Sring74 transport-belt -1,16 S
+e ship/Sring75 transport-belt -1,17 S
+e ship/Sring76 transport-belt -1,18 S
+e ship/Sring77 transport-belt -1,19 S
+e ship/Sring78 transport-belt -1,20 S
+e ship/Sring79 transport-belt -1,21 S
+e ship/Sring80 transport-belt -1,22 S
+e ship/Sring81 transport-belt -1,23 S
+e ship/Sring82 transport-belt -1,24 S
+e ship/Sring83 transport-belt -1,25 S
+e ship/Sring84 transport-belt -1,26 S
+e ship/Sring85 transport-belt -1,27 S
+e ship/Sring86 transport-belt -1,28 S
+e ship/Sring87 transport-belt -1,29 S
+e ship/Sring88 transport-belt -1,30 S
+e ship/Sring89 transport-belt -1,31 S
+e ship/Sring90 transport-belt -1,32 S
+e ship/Sring91 transport-belt -1,33 S
+e ship/Sring92 transport-belt -1,34 S
+e ship/Sring93 transport-belt -1,35 S
+e ship/Sring94 transport-belt -1,36 S
+e ship/Sring95 transport-belt -1,37 S
+e ship/Sring96 transport-belt -1,38 S
+e ship/Sring97 transport-belt -1,39 S
+e ship/Sring98 transport-belt -1,40 S
+e ship/Sring99 transport-belt -1,41 S
+e ship/Sring100 transport-belt -1,42 S
+e ship/Sring101 transport-belt -1,43 S
+e ship/Sring102 transport-belt -1,44 S
+e ship/Sring103 transport-belt -1,45 S
+e ship/Sring104 transport-belt -1,46 S
+e ship/Sring105 transport-belt -1,47 S
+e ship/Sring106 transport-belt -1,48 S
+e ship/Sring107 transport-belt -1,49 S
+e ship/Sring108 transport-belt -1,50 S
+e ship/Sring109 transport-belt -1,51 S
+e ship/Sring110 transport-belt -1,52 S
+e ship/Sring112 transport-belt -1,54 S
+e ship/Sring113 transport-belt -1,55 E
+e ship/Sring114 transport-belt 0,55 E
+e ship/Sringread transport-belt 3,5 W circuit_contents_read_mode=2 circuit_read_hand_contents=true
+e ship/Sringu1 underground-belt 1,6 W ug=in
+e ship/Sringu2 underground-belt -2,6 W ug=out
+e ship/Ssrc0 fast-inserter -4,4 circuit_set_filters=true use_filters=true
+e ship/Ssrc1 fast-inserter -3,4 circuit_set_filters=true use_filters=true
+e ship/Ssrc2 fast-inserter -2,4 circuit_set_filters=true use_filters=true
+e ship/Ssrc3 fast-inserter 2,4 circuit_set_filters=true use_filters=true
+e ship/Ssrc4 fast-inserter 3,4 circuit_set_filters=true use_filters=true
+e ship/UD0 decider-combinator 13,-7 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","second_signal":{"type":"virtual","name":"signal-each"},"first_signal_networks":{"red":true,"green":false},"second_signal_networks":{"red":false,"green":true}}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":false}]}'
+e ship/UD1 decider-combinator -9,-7 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","second_signal":{"type":"virtual","name":"signal-each"},"first_signal_networks":{"red":true,"green":false},"second_signal_networks":{"red":false,"green":true}}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":false}]}'
+e ship/UK0 constant-combinator 12,-7 sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"lab","quality":"normal","comparator":"=","count":4}]}]}'
+e ship/UK1 constant-combinator -8,-7 sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"inserter","quality":"normal","comparator":"=","count":30},{"index":2,"type":"item","name":"transport-belt","quality":"normal","comparator":"=","count":40},{"index":3,"type":"item","name":"assembling-machine-1","quality":"normal","comparator":"=","count":4},{"index":4,"type":"item","name":"pipe","quality":"normal","comparator":"=","count":60}]}]}'
+e ship/adv assembling-machine-2 4,-33 recipe=advanced-circuit circuit_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/adv2 assembling-machine-2 4,-39 recipe=advanced-circuit circuit_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/adv2_in inserter 2,-40 W
+e ship/adv2_out long-handed-inserter 2,-39 E
+e ship/adv_in inserter 2,-34 W
+e ship/adv_out long-handed-inserter 2,-33 E
+e ship/b1 chemical-plant -4,-40 W recipe=battery circuit_condition='{"first_signal":{"type":"item","name":"battery"},"comparator":"<","constant":100}' circuit_enabled=true
+e ship/b1_in inserter -2,-41 E
+e ship/b1_out long-handed-inserter -2,-40 W
+e ship/bay0 cargo-bay -6,-2
+e ship/bay1 cargo-bay -6,2
+e ship/bay2 cargo-bay 6,-2
+e ship/bay3 cargo-bay 6,2
+e ship/bay4 cargo-bay -10,-2
+e ship/bay5 cargo-bay -10,2
+e ship/blue assembling-machine-2 4,-27 recipe=chemical-science-pack circuit_condition='{"first_signal":{"type":"item","name":"chemical-science-pack"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/blue_in inserter 2,-28 W
+e ship/blue_out long-handed-inserter 2,-27 E
+e ship/bow4_m68 medium-electric-pole 4,-68
+e ship/bow8_m68 medium-electric-pole 8,-68
+e ship/bow13_m68 medium-electric-pole 13,-68
+e ship/bow16_m44 medium-electric-pole 16,-44
+e ship/bow16_m52 medium-electric-pole 16,-52
+e ship/bow16_m60 medium-electric-pole 16,-60
+e ship/bowE0 transport-belt 4,-64 E
+e ship/bowE1 transport-belt 5,-64 E
+e ship/bowE2 transport-belt 6,-64
+e ship/bowE3 transport-belt 6,-65
+e ship/bowE4 transport-belt 6,-66 W
+e ship/bowE5 transport-belt 5,-66 W
+e ship/bowE6 transport-belt 4,-66 W
+e ship/bowE7 transport-belt 3,-66 W
+e ship/bowE8 transport-belt 2,-66 W
+e ship/bowE9 transport-belt 1,-66 W
+e ship/bowE10 transport-belt 0,-66
+e ship/bowE11 transport-belt 0,-67 E
+e ship/bowE12 transport-belt 1,-67 E
+e ship/bowE13 transport-belt 2,-67 E
+e ship/bowE14 transport-belt 3,-67 E
+e ship/bowE15 transport-belt 4,-67 E
+e ship/bowE16 transport-belt 5,-67 E
+e ship/bowE17 transport-belt 6,-67 E
+e ship/bowE18 transport-belt 7,-67 E
+e ship/bowE19 transport-belt 8,-67 E
+e ship/bowE20 transport-belt 9,-67 E
+e ship/bowE21 transport-belt 10,-67 E
+e ship/bowE22 transport-belt 11,-67 E
+e ship/bowE23 transport-belt 12,-67 E
+e ship/bowE24 transport-belt 13,-67 E
+e ship/bowE25 transport-belt 14,-67 E
+e ship/bowE26 transport-belt 15,-67 S
+e ship/bowE27 transport-belt 15,-66 S
+e ship/bowE28 transport-belt 15,-65 S
+e ship/bowE29 transport-belt 15,-64 S
+e ship/bowE30 transport-belt 15,-63 S
+e ship/bowE31 transport-belt 15,-62 S
+e ship/bowE32 transport-belt 15,-61 S
+e ship/bowE33 transport-belt 15,-60 S
+e ship/bowE34 transport-belt 15,-59 S
+e ship/bowE35 transport-belt 15,-58 S
+e ship/bowE36 transport-belt 15,-57 S
+e ship/bowE37 transport-belt 15,-56 S
+e ship/bowE38 transport-belt 15,-55 S
+e ship/bowE39 transport-belt 15,-54 S
+e ship/bowE40 transport-belt 15,-53 S
+e ship/bowE41 transport-belt 15,-52 S
+e ship/bowE42 transport-belt 15,-51 S
+e ship/bowE43 transport-belt 15,-50 S
+e ship/bowE44 transport-belt 15,-49 S
+e ship/bowE45 transport-belt 15,-48 S
+e ship/bowE46 transport-belt 15,-47 S
+e ship/bowE47 transport-belt 15,-46 S
+e ship/bowE48 transport-belt 15,-45 S
+e ship/bowE49 transport-belt 15,-44 S
+e ship/bowE50 transport-belt 15,-43 S
+e ship/bowE51 transport-belt 15,-42 S
+e ship/bowE52 transport-belt 15,-41 S
+e ship/bowE53 transport-belt 15,-40 S
+e ship/bowE54 transport-belt 15,-39 S
+e ship/bowE55 transport-belt 15,-38 S
+e ship/bowW0 transport-belt -4,-64 W
+e ship/bowW1 transport-belt -5,-64 W
+e ship/bowW2 transport-belt -6,-64
+e ship/bowW3 transport-belt -6,-65
+e ship/bowW4 transport-belt -6,-66 E
+e ship/bowW5 transport-belt -5,-66 E
+e ship/bowW6 transport-belt -4,-66 E
+e ship/bowW7 transport-belt -3,-66 E
+e ship/bowW8 transport-belt -2,-66 E
+e ship/bowW9 transport-belt -1,-66
+e ship/bowW10 transport-belt -1,-67 W
+e ship/bowW11 transport-belt -2,-67 W
+e ship/bowW12 transport-belt -3,-67 W
+e ship/bowW13 transport-belt -4,-67 W
+e ship/bowW14 transport-belt -5,-67 W
+e ship/bowW15 transport-belt -6,-67 W
+e ship/bowW16 transport-belt -7,-67 W
+e ship/bowW17 transport-belt -8,-67 W
+e ship/bowW18 transport-belt -9,-67 W
+e ship/bowW19 transport-belt -10,-67 W
+e ship/bowW20 transport-belt -11,-67 W
+e ship/bowW21 transport-belt -12,-67 W
+e ship/bowW22 transport-belt -13,-67 W
+e ship/bowW23 transport-belt -14,-67 W
+e ship/bowW24 transport-belt -15,-67 W
+e ship/bowW25 transport-belt -16,-67 W
+e ship/bowW26 transport-belt -17,-67 W
+e ship/bowW27 transport-belt -18,-67 W
+e ship/bowW28 transport-belt -19,-67 W
+e ship/bowW29 transport-belt -20,-67 W
+e ship/bowW30 transport-belt -21,-67 S
+e ship/bowW31 transport-belt -21,-66 S
+e ship/bowW32 transport-belt -21,-65 S
+e ship/bowW33 transport-belt -21,-64 S
+e ship/bowW34 transport-belt -21,-63 S
+e ship/bowW35 transport-belt -21,-62 S
+e ship/bowW36 transport-belt -21,-61 S
+e ship/bowW37 transport-belt -21,-60 S
+e ship/bowW38 transport-belt -21,-59 S
+e ship/bowW39 transport-belt -21,-58 S
+e ship/bowW40 transport-belt -21,-57 S
+e ship/bowW41 transport-belt -21,-56 S
+e ship/bowW42 transport-belt -21,-55 S
+e ship/bowW43 transport-belt -21,-54 S
+e ship/bowW44 transport-belt -21,-53 S
+e ship/bowW45 transport-belt -21,-52 S
+e ship/bowW46 transport-belt -21,-51 S
+e ship/bowW47 transport-belt -21,-50 S
+e ship/bowW48 transport-belt -21,-49 S
+e ship/bowW49 transport-belt -21,-48 S
+e ship/bowW50 transport-belt -21,-47 S
+e ship/bowW51 transport-belt -21,-46 S
+e ship/bowW52 transport-belt -21,-45 S
+e ship/bowW53 transport-belt -21,-44 S
+e ship/bowW54 transport-belt -21,-43 S
+e ship/bowW55 transport-belt -21,-42 S
+e ship/bowW56 transport-belt -21,-41 S
+e ship/bowW57 transport-belt -21,-40 S
+e ship/bowW58 transport-belt -21,-39 S
+e ship/bowW59 transport-belt -21,-38 S
+e ship/bowW60 transport-belt -21,-37 S
+e ship/bowW61 transport-belt -21,-36 S
+e ship/bowW62 transport-belt -21,-35 S
+e ship/bowW63 transport-belt -21,-34 S
+e ship/bowW64 transport-belt -21,-33 S
+e ship/bowW65 transport-belt -21,-32 S
+e ship/bowW66 transport-belt -21,-31 S
+e ship/bowW67 transport-belt -21,-30 S
+e ship/bowW68 transport-belt -21,-29 S
+e ship/bowW69 transport-belt -21,-28 S
+e ship/bowW70 transport-belt -21,-27 S
+e ship/bowW71 transport-belt -21,-26 S
+e ship/bowW72 transport-belt -21,-25 S
+e ship/bowW73 transport-belt -21,-24 S
+e ship/bowW74 transport-belt -21,-23 S
+e ship/bowW75 transport-belt -21,-22 S
+e ship/bowW76 transport-belt -21,-21 S
+e ship/bowW77 transport-belt -21,-20 S
+e ship/bowW78 transport-belt -21,-19 E
+e ship/bowW79 transport-belt -20,-19 E
+e ship/bowW80 transport-belt -19,-19 E
+e ship/bowW81 transport-belt -18,-19 E
+e ship/bowW82 transport-belt -17,-19 E
+e ship/bowW83 transport-belt -16,-19 E
+e ship/bowW84 transport-belt -15,-19 S
+e ship/bowW85 transport-belt -15,-18 S
+e ship/bowm3_m68 medium-electric-pole -3,-68
+e ship/bowm9_m68 medium-electric-pole -9,-68
+e ship/bowm14_m68 medium-electric-pole -14,-68
+e ship/bowm19_m68 medium-electric-pole -19,-68
+e ship/bowm22_m28 medium-electric-pole -22,-28
+e ship/bowm22_m36 medium-electric-pole -22,-36
+e ship/bowm22_m44 medium-electric-pole -22,-44
+e ship/bowm22_m52 medium-electric-pole -22,-52
+e ship/bowm22_m60 medium-electric-pole -22,-60
+e ship/c1 chemical-plant -4,-14 W recipe=coal-synthesis circuit_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/c1_in inserter -2,-15 E
+e ship/c1_out long-handed-inserter -2,-14 W
+e ship/c2 chemical-plant -4,-17 W recipe=coal-synthesis circuit_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/c2_in inserter -2,-18 E
+e ship/c2_out long-handed-inserter -2,-17 W
+e ship/cable assembling-machine-2 4,-14 recipe=copper-cable circuit_condition='{"first_signal":{"type":"item","name":"copper-cable"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/cable_ec1 inserter 3,-16 S
+e ship/cable_ec2 inserter 4,-16 S
+e ship/cable_in fast-inserter 2,-15 W
+e ship/cable_out long-handed-inserter 2,-14 E
+e ship/cc1 crusher -3,19 recipe=carbonic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":700}' circuit_enabled=true
+e ship/cc1_back inserter -2,18 W filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/cc1_in inserter -2,20 E filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/cc1_out long-handed-inserter -2,19 W filters='[{"index":1,"name":"carbon","quality":"normal","comparator":"="},{"index":2,"name":"sulfur","quality":"normal","comparator":"="}]' use_filters=true
+e ship/cc2 crusher 4,19 recipe=advanced-carbonic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"sulfur"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/cc2_back inserter 2,18 E filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/cc2_in inserter 2,20 W filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/cc2_out long-handed-inserter 2,19 E filters='[{"index":1,"name":"carbon","quality":"normal","comparator":"="},{"index":2,"name":"sulfur","quality":"normal","comparator":"="}]' use_filters=true
+e ship/chunkD decider-combinator -4,55 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","second_signal":{"type":"virtual","name":"signal-each"},"first_signal_networks":{"red":true,"green":false},"second_signal_networks":{"red":false,"green":true}}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":false}]}'
+e ship/chunkK constant-combinator -5,54 S sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"metallic-asteroid-chunk","quality":"normal","comparator":"=","count":72},{"index":2,"type":"item","name":"carbonic-asteroid-chunk","quality":"normal","comparator":"=","count":64},{"index":3,"type":"item","name":"oxide-asteroid-chunk","quality":"normal","comparator":"=","count":40}]}]}'
+e ship/cm1 crusher -3,13 recipe=advanced-metallic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":250}' circuit_enabled=true
+e ship/cm1_back inserter -2,12 W filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/cm1_in fast-inserter -2,14 E filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/cm1_out long-handed-inserter -2,13 W filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"copper-ore","quality":"normal","comparator":"="}]' use_filters=true
+e ship/cm2 crusher 4,13 recipe=advanced-metallic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":250}' circuit_enabled=true
+e ship/cm2_back inserter 2,12 E filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/cm2_in fast-inserter 2,14 W filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/cm2_out long-handed-inserter 2,13 E filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"copper-ore","quality":"normal","comparator":"="}]' use_filters=true
+e ship/cm3 crusher -3,31 recipe=metallic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/cm3_back inserter -2,30 W filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/cm3_in fast-inserter -2,32 E filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/cm3_out long-handed-inserter -2,31 W filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"copper-ore","quality":"normal","comparator":"="}]' use_filters=true
+e ship/co1 crusher -3,25 recipe=oxide-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":500}' circuit_enabled=true
+e ship/co1_back inserter -2,24 W filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/co1_in inserter -2,26 E filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/co1_out long-handed-inserter -2,25 W filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="},{"index":2,"name":"calcite","quality":"normal","comparator":"="}]' use_filters=true
+e ship/co2 crusher 4,25 recipe=advanced-oxide-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"calcite"},"comparator":"<","constant":100}' circuit_enabled=true
+e ship/co2_back inserter 2,24 E filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/co2_in inserter 2,26 W filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/co2_out long-handed-inserter 2,25 E filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="},{"index":2,"name":"calcite","quality":"normal","comparator":"="}]' use_filters=true
+e ship/colE0 asteroid-collector 18,-37 E circuit_set_filters=true
+e ship/colE1 asteroid-collector 18,-27 E circuit_set_filters=true
+e ship/colE2 asteroid-collector 18,-17 E circuit_set_filters=true
+e ship/colE3 asteroid-collector 18,-7 E circuit_set_filters=true
+e ship/colE4 asteroid-collector 18,3 E circuit_set_filters=true
+e ship/colE5 asteroid-collector 18,13 E circuit_set_filters=true
+e ship/colE6 asteroid-collector 18,23 E circuit_set_filters=true
+e ship/colE7 asteroid-collector 18,33 E circuit_set_filters=true
+e ship/colW0 asteroid-collector -18,-17 W circuit_set_filters=true
+e ship/colW1 asteroid-collector -18,-7 W circuit_set_filters=true
+e ship/colW2 asteroid-collector -18,3 W circuit_set_filters=true
+e ship/colW3 asteroid-collector -18,13 W circuit_set_filters=true
+e ship/colW4 asteroid-collector -18,23 W circuit_set_filters=true
+e ship/colW5 asteroid-collector -18,33 W circuit_set_filters=true
+e ship/colfE0 asteroid-collector 5,-70 circuit_set_filters=true
+e ship/colfE1 asteroid-collector 12,-70 circuit_set_filters=true
+e ship/colfW0 asteroid-collector -17,-70 circuit_set_filters=true
+e ship/colfW1 asteroid-collector -8,-70 circuit_set_filters=true
+e ship/e_fuel_g0 pipe-to-ground -7,56 S
+e ship/e_fuel_g1 pipe-to-ground -7,51
+e ship/e_fuel_g2 pipe-to-ground 6,59 E
+e ship/e_fuel_g3 pipe-to-ground -2,59 W
+e ship/e_fuel_p0 pipe -4,60 W
+e ship/e_fuel_p1 pipe -3,60 W
+e ship/e_fuel_p2 pipe -3,59 W
+e ship/e_fuel_p3 pipe -3,58 W
+e ship/e_fuel_p4 pipe -3,57 W
+e ship/e_fuel_p5 pipe -4,57 W
+e ship/e_fuel_p6 pipe -5,57 W
+e ship/e_fuel_p7 pipe -6,57 W
+e ship/e_fuel_p8 pipe -7,57 W
+e ship/e_fuel_p9 pipe -7,50 W
+e ship/e_fuel_p10 pipe -6,50 W
+e ship/e_fuel_p11 pipe -6,51 W
+e ship/e_fuel_p12 pipe -5,51 W
+e ship/e_fuel_p13 pipe 6,60 W
+e ship/e_fuel_p14 pipe 7,60 W
+e ship/e_fuel_p15 pipe 7,59 W
+e ship/e_oxid_g0 pipe-to-ground -9,59 S
+e ship/e_oxid_g1 pipe-to-ground -9,49
+e ship/e_oxid_g2 pipe-to-ground 0,61 E
+e ship/e_oxid_g3 pipe-to-ground -9,61 W
+e ship/e_oxid_p0 pipe -9,60 W
+e ship/e_oxid_p1 pipe -9,48 W
+e ship/e_oxid_p2 pipe -9,47 W
+e ship/e_oxid_p3 pipe -9,46 W
+e ship/e_oxid_p4 pipe -9,45 W
+e ship/e_oxid_p5 pipe -8,45 W
+e ship/e_oxid_p6 pipe -7,45 W
+e ship/e_oxid_p7 pipe -6,45 W
+e ship/e_oxid_p8 pipe -5,45 W
+e ship/e_oxid_p9 pipe 1,60 W
+e ship/e_oxid_p10 pipe 1,61 W
+e ship/e_oxid_p11 pipe -10,61 W
+e ship/e_oxid_p12 pipe -10,60 W
+e ship/e_water_g0 pipe-to-ground -4,46 S
+e ship/e_water_g1 pipe-to-ground -4,41
+e ship/e_water_p0 pipe -5,41 W
+e ship/e_water_p1 pipe -5,40 W
+e ship/e_water_p2 pipe -6,40 W
+e ship/e_water_p3 pipe -7,40 W
+e ship/e_water_p4 pipe -7,39 W
+e ship/e_water_p5 pipe -7,38 W
+e ship/e_water_p6 pipe -7,37 W
+e ship/e_water_p7 pipe -6,37 W
+e ship/e_water_p8 pipe -5,47 W
+e ship/e_water_p9 pipe -4,47 W
+e ship/e_water_p10 pipe -4,40 W
+e ship/ec assembling-machine-2 4,-18 recipe=electronic-circuit circuit_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":400}' circuit_enabled=true
+e ship/ec_in fast-inserter 2,-19 W
+e ship/ec_out long-handed-inserter 2,-18 E
+e ship/ee assembling-machine-2 -4,-46 W recipe=electric-engine-unit circuit_condition='{"first_signal":{"type":"item","name":"electric-engine-unit"},"comparator":"<","constant":50}' circuit_enabled=true
+e ship/ee_in inserter -2,-47 E
+e ship/ee_out long-handed-inserter -2,-46 W
+e ship/eng assembling-machine-2 4,-30 recipe=engine-unit circuit_condition='{"first_signal":{"type":"item","name":"engine-unit"},"comparator":"<","constant":50}' circuit_enabled=true
+e ship/eng_in inserter 2,-31 W
+e ship/eng_out long-handed-inserter 2,-30 E
+e ship/f_acid_g0 pipe-to-ground -7,-36
+e ship/f_acid_g1 pipe-to-ground -7,-28 S
+e ship/f_acid_p0 pipe -6,-28 E
+e ship/f_acid_p1 pipe -6,-27 E
+e ship/f_acid_p2 pipe -5,-27 E
+e ship/f_acid_p3 pipe -4,-27 E
+e ship/f_acid_p4 pipe -3,-27 E
+e ship/f_acid_p5 pipe -3,-26 E
+e ship/f_acid_p6 pipe -6,-37 E
+e ship/f_acid_p7 pipe -7,-37 E
+e ship/f_acid_p8 pipe -7,-27 E
+e ship/f_acid_p9 pipe -6,-39 E
+e ship/f_acid_p10 pipe -6,-38 E
+e ship/f_gas_g0 pipe-to-ground -8,-41
+e ship/f_gas_g1 pipe-to-ground -8,-33 S
+e ship/f_gas_g2 pipe-to-ground -9,-32 E
+e ship/f_gas_g3 pipe-to-ground -14,-32 W
+e ship/f_gas_p0 pipe -6,-42 E
+e ship/f_gas_p1 pipe -7,-42 E
+e ship/f_gas_p2 pipe -8,-42 E
+e ship/f_gas_p3 pipe -8,-32 E
+e ship/f_gas_p4 pipe -15,-32 E
+e ship/f_heavy_g0 pipe-to-ground -11,-34 W
+e ship/f_heavy_g1 pipe-to-ground -8,-34 E
+e ship/f_heavy_g2 pipe-to-ground -12,-44
+e ship/f_heavy_g3 pipe-to-ground -12,-35 S
+e ship/f_heavy_p0 pipe -13,-28 E
+e ship/f_heavy_p1 pipe -13,-29 E
+e ship/f_heavy_p2 pipe -13,-30 E
+e ship/f_heavy_p3 pipe -13,-31 E
+e ship/f_heavy_p4 pipe -12,-31 E
+e ship/f_heavy_p5 pipe -12,-32 E
+e ship/f_heavy_p6 pipe -12,-33 E
+e ship/f_heavy_p7 pipe -12,-34 E
+e ship/f_heavy_p8 pipe -7,-34 E
+e ship/f_heavy_p9 pipe -15,-44 E
+e ship/f_heavy_p10 pipe -15,-45 E
+e ship/f_heavy_p11 pipe -14,-45 E
+e ship/f_heavy_p12 pipe -13,-45 E
+e ship/f_heavy_p13 pipe -12,-45 E
+e ship/f_light_g0 pipe-to-ground -16,-37
+e ship/f_light_g1 pipe-to-ground -16,-27 S
+e ship/f_light_p0 pipe -13,-36 E
+e ship/f_light_p1 pipe -13,-37 E
+e ship/f_light_p2 pipe -13,-38 E
+e ship/f_light_p3 pipe -14,-38 E
+e ship/f_light_p4 pipe -15,-38 E
+e ship/f_light_p5 pipe -16,-38 E
+e ship/f_light_p6 pipe -16,-26 E
+e ship/f_light_p7 pipe -16,-25 E
+e ship/f_light_p8 pipe -16,-24 E
+e ship/f_light_p9 pipe -15,-24 E
+e ship/f_lube_g0 pipe-to-ground -7,-46 E
+e ship/f_lube_g1 pipe-to-ground -16,-46 W
+e ship/f_lube_p0 pipe -6,-46 E
+e ship/f_lube_p1 pipe -17,-46 E
+e ship/f_lube_p2 pipe -17,-45 E
+e ship/f_lube_p3 pipe -17,-44 E
+e ship/f_lube_p4 pipe -17,-43 E
+e ship/f_lube_p5 pipe -17,-42 E
+e ship/f_lube_p6 pipe -17,-41 E
+e ship/f_lube_p7 pipe -17,-40 E
+e ship/f_lube_p8 pipe -16,-40 E
+e ship/f_lube_p9 pipe -15,-40 E
+e ship/f_water_g0 pipe-to-ground -4,-22 E
+e ship/f_water_g1 pipe-to-ground -6,-22 W
+e ship/f_water_g2 pipe-to-ground -17,-28
+e ship/f_water_g3 pipe-to-ground -17,-23 S
+e ship/f_water_g4 pipe-to-ground -16,-22 W
+e ship/f_water_g5 pipe-to-ground -8,-22 E
+e ship/f_water_g6 pipe-to-ground -16,-36 E
+e ship/f_water_g7 pipe-to-ground -18,-36 W
+e ship/f_water_g8 pipe-to-ground -19,-35
+e ship/f_water_g9 pipe-to-ground -19,-30 S
+e ship/f_water_p0 pipe -6,-13 E
+e ship/f_water_p1 pipe -6,-12 E
+e ship/f_water_p2 pipe -6,-16 E
+e ship/f_water_p3 pipe -7,-16 E
+e ship/f_water_p4 pipe -7,-15 E
+e ship/f_water_p5 pipe -7,-14 E
+e ship/f_water_p6 pipe -7,-13 E
+e ship/f_water_p7 pipe -6,-21 E
+e ship/f_water_p8 pipe -7,-21 E
+e ship/f_water_p9 pipe -7,-20 E
+e ship/f_water_p10 pipe -7,-19 E
+e ship/f_water_p11 pipe -7,-18 E
+e ship/f_water_p12 pipe -7,-17 E
+e ship/f_water_p13 pipe -3,-22 E
+e ship/f_water_p14 pipe -7,-22 E
+e ship/f_water_p15 pipe -15,-28 E
+e ship/f_water_p16 pipe -15,-29 E
+e ship/f_water_p17 pipe -16,-29 E
+e ship/f_water_p18 pipe -17,-29 E
+e ship/f_water_p19 pipe -17,-22 E
+e ship/f_water_p20 pipe -15,-36 E
+e ship/f_water_p21 pipe -19,-36 E
+e ship/f_water_p22 pipe -19,-29 E
+e ship/f_water_p23 pipe -18,-29 E
+e ship/fe0 electric-furnace 4,10 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":600}' circuit_enabled=true
+e ship/fe0_in inserter 2,11 W filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
+e ship/fe0_out long-handed-inserter 2,10 E
+e ship/fe2 electric-furnace 4,16 S circuit_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":400}' circuit_enabled=true
+e ship/fe2_in inserter 2,17 W filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="}]' use_filters=true
+e ship/fe2_out long-handed-inserter 2,16 E
+e ship/fe4 electric-furnace 4,22 S circuit_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":300}' circuit_enabled=true
+e ship/fe4_in inserter 2,23 W filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
+e ship/fe4_out long-handed-inserter 2,22 E
+e ship/fe6 electric-furnace 4,28 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":600}' circuit_enabled=true
+e ship/fe6_in inserter 2,29 W filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
+e ship/fe6_out long-handed-inserter 2,28 E
+e ship/fe8 electric-furnace 4,34 S circuit_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":300}' circuit_enabled=true
+e ship/fe8_in inserter 2,35 W filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
+e ship/fe8_out long-handed-inserter 2,34 E
+e ship/feedE0 transport-belt 15,-37 S
+e ship/feedE1 transport-belt 15,-36 S
+e ship/feedE2 transport-belt 15,-35 S
+e ship/feedE3 transport-belt 15,-34 S
+e ship/feedE4 transport-belt 15,-33 S
+e ship/feedE5 transport-belt 15,-32 S
+e ship/feedE6 transport-belt 15,-31 S
+e ship/feedE7 transport-belt 15,-30 S
+e ship/feedE8 transport-belt 15,-29 S
+e ship/feedE9 transport-belt 15,-28 S
+e ship/feedE10 transport-belt 15,-27 S
+e ship/feedE11 transport-belt 15,-26 S
+e ship/feedE12 transport-belt 15,-25 S
+e ship/feedE13 transport-belt 15,-24 S
+e ship/feedE14 transport-belt 15,-23 S
+e ship/feedE15 transport-belt 15,-22 S
+e ship/feedE16 transport-belt 15,-21 S
+e ship/feedE17 transport-belt 15,-20 S
+e ship/feedE18 transport-belt 15,-19 S
+e ship/feedE19 transport-belt 15,-18 S
+e ship/feedE20 transport-belt 15,-17 S
+e ship/feedE21 transport-belt 15,-16 S
+e ship/feedE22 transport-belt 15,-15 S
+e ship/feedE23 transport-belt 15,-14 S
+e ship/feedE24 transport-belt 15,-13 S
+e ship/feedE25 transport-belt 15,-12 S
+e ship/feedE26 transport-belt 15,-11 S
+e ship/feedE27 transport-belt 15,-10 S
+e ship/feedE28 transport-belt 15,-9 S
+e ship/feedE29 transport-belt 15,-8 S
+e ship/feedE30 transport-belt 15,-7 S
+e ship/feedE31 transport-belt 15,-6 S
+e ship/feedE32 transport-belt 15,-5 S
+e ship/feedE33 transport-belt 15,-4 S
+e ship/feedE34 transport-belt 15,-3 S
+e ship/feedE35 transport-belt 15,-2 S
+e ship/feedE36 transport-belt 15,-1 S
+e ship/feedE37 transport-belt 15,0 S
+e ship/feedE38 transport-belt 15,1 S
+e ship/feedE39 transport-belt 15,2 S
+e ship/feedE40 transport-belt 15,3 S
+e ship/feedE41 transport-belt 15,4 S
+e ship/feedE42 transport-belt 15,5 S
+e ship/feedE43 transport-belt 15,6 S
+e ship/feedE44 transport-belt 15,7 S
+e ship/feedE45 transport-belt 15,8 S
+e ship/feedE46 transport-belt 15,9 S
+e ship/feedE47 transport-belt 15,10 S
+e ship/feedE48 transport-belt 15,11 S
+e ship/feedE49 transport-belt 15,12 S
+e ship/feedE50 transport-belt 15,13 S
+e ship/feedE51 transport-belt 15,14 S
+e ship/feedE52 transport-belt 15,15 S
+e ship/feedE53 transport-belt 15,16 S
+e ship/feedE54 transport-belt 15,17 S
+e ship/feedE55 transport-belt 15,18 S
+e ship/feedE56 transport-belt 15,19 S
+e ship/feedE57 transport-belt 15,20 S
+e ship/feedE58 transport-belt 15,21 S
+e ship/feedE59 transport-belt 15,22 S
+e ship/feedE60 transport-belt 15,23 S
+e ship/feedE61 transport-belt 15,24 S
+e ship/feedE62 transport-belt 15,25 S
+e ship/feedE63 transport-belt 15,26 S
+e ship/feedE64 transport-belt 15,27 S
+e ship/feedE65 transport-belt 15,28 S
+e ship/feedE66 transport-belt 15,29 S
+e ship/feedE67 transport-belt 15,30 S
+e ship/feedE68 transport-belt 15,31 S
+e ship/feedE69 transport-belt 15,32 S
+e ship/feedE70 transport-belt 15,33 S
+e ship/feedE71 transport-belt 15,34 S
+e ship/feedE72 transport-belt 15,35 S
+e ship/feedE73 transport-belt 15,36 S
+e ship/feedE74 transport-belt 15,37 S
+e ship/feedE75 transport-belt 15,38 S
+e ship/feedE76 transport-belt 15,39 S
+e ship/feedE77 transport-belt 15,40 S
+e ship/feedE78 transport-belt 15,41 S
+e ship/feedE79 transport-belt 15,42 S
+e ship/feedE80 transport-belt 15,43 S
+e ship/feedE81 transport-belt 15,44 S
+e ship/feedE82 transport-belt 15,45 S
+e ship/feedE83 transport-belt 15,46 S
+e ship/feedE84 transport-belt 15,47 S
+e ship/feedE85 transport-belt 15,48 S
+e ship/feedE86 transport-belt 15,49 S
+e ship/feedE87 transport-belt 15,50 S
+e ship/feedE88 transport-belt 15,51 S
+e ship/feedE89 transport-belt 15,52 W
+e ship/feedE90 transport-belt 14,52 W
+e ship/feedE91 transport-belt 13,52 W
+e ship/feedE92 transport-belt 12,52 W
+e ship/feedE93 transport-belt 11,52 W
+e ship/feedE94 transport-belt 10,52 W
+e ship/feedE95 transport-belt 9,52 W
+e ship/feedE96 transport-belt 8,52 W
+e ship/feedE97 transport-belt 7,52 W
+e ship/feedE98 transport-belt 6,52 W
+e ship/feedE99 transport-belt 5,52 W circuit_contents_read_mode=2 circuit_read_hand_contents=true
+e ship/feedE100 transport-belt 4,52 W
+e ship/feedE101 transport-belt 3,52 S
+e ship/feedE102 transport-belt 3,53 S
+e ship/feedW0 transport-belt -15,-17 S
+e ship/feedW1 transport-belt -15,-16 S
+e ship/feedW2 transport-belt -15,-15 S
+e ship/feedW3 transport-belt -15,-14 S
+e ship/feedW4 transport-belt -15,-13 S
+e ship/feedW5 transport-belt -15,-12 S
+e ship/feedW6 transport-belt -15,-11 S
+e ship/feedW7 transport-belt -15,-10 S
+e ship/feedW8 transport-belt -15,-9 S
+e ship/feedW9 transport-belt -15,-8 S
+e ship/feedW10 transport-belt -15,-7 S
+e ship/feedW11 transport-belt -15,-6 S
+e ship/feedW12 transport-belt -15,-5 S
+e ship/feedW13 transport-belt -15,-4 S
+e ship/feedW14 transport-belt -15,-3 S
+e ship/feedW15 transport-belt -15,-2 S
+e ship/feedW16 transport-belt -15,-1 S
+e ship/feedW17 transport-belt -15,0 S
+e ship/feedW18 transport-belt -15,1 S
+e ship/feedW19 transport-belt -15,2 S
+e ship/feedW20 transport-belt -15,3 S
+e ship/feedW21 transport-belt -15,4 S
+e ship/feedW22 transport-belt -15,5 S
+e ship/feedW23 transport-belt -15,6 S
+e ship/feedW24 transport-belt -15,7 S
+e ship/feedW25 transport-belt -15,8 S
+e ship/feedW26 transport-belt -15,9 S
+e ship/feedW27 transport-belt -15,10 S
+e ship/feedW28 transport-belt -15,11 S
+e ship/feedW29 transport-belt -15,12 S
+e ship/feedW30 transport-belt -15,13 S
+e ship/feedW31 transport-belt -15,14 S
+e ship/feedW32 transport-belt -15,15 S
+e ship/feedW33 transport-belt -15,16 S
+e ship/feedW34 transport-belt -15,17 S
+e ship/feedW35 transport-belt -15,18 S
+e ship/feedW36 transport-belt -15,19 S
+e ship/feedW37 transport-belt -15,20 S
+e ship/feedW38 transport-belt -15,21 S
+e ship/feedW39 transport-belt -15,22 S
+e ship/feedW40 transport-belt -15,23 S
+e ship/feedW41 transport-belt -15,24 S
+e ship/feedW42 transport-belt -15,25 S
+e ship/feedW43 transport-belt -15,26 S
+e ship/feedW44 transport-belt -15,27 S
+e ship/feedW45 transport-belt -15,28 S
+e ship/feedW46 transport-belt -15,29 S
+e ship/feedW47 transport-belt -15,30 S
+e ship/feedW48 transport-belt -15,31 S
+e ship/feedW49 transport-belt -15,32 S
+e ship/feedW50 transport-belt -15,33 S
+e ship/feedW51 transport-belt -15,34 S
+e ship/feedW52 transport-belt -15,35 S
+e ship/feedW53 transport-belt -15,36 S
+e ship/feedW54 transport-belt -15,37 S
+e ship/feedW55 transport-belt -15,38 S
+e ship/feedW56 transport-belt -15,39 S
+e ship/feedW57 transport-belt -15,40 S
+e ship/feedW58 transport-belt -15,41 S
+e ship/feedW59 transport-belt -15,42 S
+e ship/feedW60 transport-belt -15,43 S
+e ship/feedW61 transport-belt -15,44 S
+e ship/feedW62 transport-belt -15,45 S
+e ship/feedW63 transport-belt -15,46 S
+e ship/feedW64 transport-belt -15,47 S
+e ship/feedW65 transport-belt -15,48 S
+e ship/feedW66 transport-belt -15,49 S
+e ship/feedW67 transport-belt -15,50 S
+e ship/feedW68 transport-belt -15,51 S
+e ship/feedW69 transport-belt -15,52 E
+e ship/feedW70 transport-belt -14,52 E
+e ship/feedW71 transport-belt -13,52 E
+e ship/feedW72 transport-belt -12,52 E
+e ship/feedW73 transport-belt -11,52 E
+e ship/feedW74 transport-belt -10,52 E
+e ship/feedW75 transport-belt -9,52 E
+e ship/feedW76 transport-belt -8,52 E
+e ship/feedW77 transport-belt -7,52 E
+e ship/feedW78 transport-belt -6,52 E
+e ship/feedW79 transport-belt -5,52 E circuit_contents_read_mode=2 circuit_read_hand_contents=true
+e ship/feedW80 transport-belt -4,52 E
+e ship/feedW81 transport-belt -3,52 S
+e ship/feedW82 transport-belt -3,53 S
+e ship/frame assembling-machine-2 4,-57 recipe=flying-robot-frame circuit_condition='{"first_signal":{"type":"item","name":"flying-robot-frame"},"comparator":"<","constant":20}' circuit_enabled=true
+e ship/frame_in inserter 2,-58 W
+e ship/frame_out long-handed-inserter 2,-57 E
+e ship/fu chemical-plant -4,49 recipe=thruster-fuel
+e ship/fu_in inserter -2,50 E
+e ship/fw0 electric-furnace -4,10 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":600}' circuit_enabled=true
+e ship/fw0_in inserter -2,11 E filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
+e ship/fw0_out long-handed-inserter -2,10 W
+e ship/fw2 electric-furnace -4,16 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":600}' circuit_enabled=true
+e ship/fw2_in inserter -2,17 E filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
+e ship/fw2_out long-handed-inserter -2,16 W
+e ship/fw4 electric-furnace -4,22 S circuit_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":400}' circuit_enabled=true
+e ship/fw4_in inserter -2,23 E filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="}]' use_filters=true
+e ship/fw4_out long-handed-inserter -2,22 W
+e ship/fw6 electric-furnace -4,28 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":600}' circuit_enabled=true
+e ship/fw6_in inserter -2,29 E filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
+e ship/fw6_out long-handed-inserter -2,28 W
+e ship/fw8 electric-furnace -4,34 S circuit_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":300}' circuit_enabled=true
+e ship/fw8_in inserter -2,35 E filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
+e ship/fw8_out long-handed-inserter -2,34 W
+e ship/g1_m_m chemical-plant -14,-34 recipe=light-oil-cracking
+e ship/gear assembling-machine-2 4,-11 recipe=iron-gear-wheel circuit_condition='{"first_signal":{"type":"item","name":"iron-gear-wheel"},"comparator":"<","constant":100}' circuit_enabled=true
+e ship/gear_in fast-inserter 2,-12 W
+e ship/gear_out long-handed-inserter 2,-11 E
+e ship/green assembling-machine-2 4,-24 recipe=logistic-science-pack circuit_condition='{"first_signal":{"type":"item","name":"logistic-science-pack"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/green_in inserter 2,-25 W
+e ship/green_out long-handed-inserter 2,-24 E
+e ship/gunfE2 gun-turret 2,-69
+e ship/gunfE2_in inserter 2,-68 S
+e ship/gunfE9 gun-turret 9,-69
+e ship/gunfE9_in inserter 9,-68 S
+e ship/gunfE15 gun-turret 15,-69
+e ship/gunfE15_in inserter 15,-68 S
+e ship/gunfWm1 gun-turret -1,-69
+e ship/gunfWm1_in inserter -1,-68 S
+e ship/gunfWm4 gun-turret -4,-69
+e ship/gunfWm4_in inserter -4,-68 S
+e ship/gunfWm11 gun-turret -11,-69
+e ship/gunfWm11_in inserter -11,-68 S
+e ship/gunfWm13 gun-turret -13,-69
+e ship/gunfWm13_in inserter -13,-68 S
+e ship/gunfWm20 gun-turret -20,-69
+e ship/gunfWm20_in inserter -20,-68 S
+e ship/gungE0 gun-turret 18,-32
+e ship/gungE0_in inserter 16,-33 W
+e ship/gungE1 gun-turret 18,-22
+e ship/gungE1_in inserter 16,-23 W
+e ship/gungE2 gun-turret 18,-12
+e ship/gungE2_in inserter 16,-13 W
+e ship/gungE3 gun-turret 18,-2
+e ship/gungE3_in inserter 16,-3 W
+e ship/gungE4 gun-turret 18,8
+e ship/gungE4_in inserter 16,7 W
+e ship/gungE5 gun-turret 18,18
+e ship/gungE5_in inserter 16,17 W
+e ship/gungE6 gun-turret 18,28
+e ship/gungE6_in inserter 16,27 W
+e ship/gungE7 gun-turret 18,38
+e ship/gungE7_in inserter 16,37 W
+e ship/gungW0 gun-turret -17,-12
+e ship/gungW0_in inserter -16,-13 E
+e ship/gungW1 gun-turret -17,-2
+e ship/gungW1_in inserter -16,-3 E
+e ship/gungW2 gun-turret -17,8
+e ship/gungW2_in inserter -16,7 E
+e ship/gungW3 gun-turret -17,18
+e ship/gungW3_in inserter -16,17 E
+e ship/gungW4 gun-turret -17,28
+e ship/gungW4_in inserter -16,27 E
+e ship/gungW5 gun-turret -17,38
+e ship/gungW5_in inserter -16,37 E
+e ship/gunsE45 gun-turret 18,-45
+e ship/gunsE45_in inserter 16,-45 W
+e ship/gunsE53 gun-turret 18,-53
+e ship/gunsE53_in inserter 16,-53 W
+e ship/gunsE61 gun-turret 18,-61
+e ship/gunsE61_in inserter 16,-61 W
+e ship/gunsW29 gun-turret -23,-29
+e ship/gunsW29_in inserter -22,-29 E
+e ship/gunsW37 gun-turret -23,-37
+e ship/gunsW37_in inserter -22,-37 E
+e ship/gunsW45 gun-turret -23,-45
+e ship/gunsW45_in inserter -22,-45 E
+e ship/gunsW53 gun-turret -23,-53
+e ship/gunsW53_in inserter -22,-53 E
+e ship/gunsW61 gun-turret -23,-61
+e ship/gunsW61_in inserter -22,-61 E
+e ship/h1_m_m chemical-plant -14,-26 recipe=heavy-oil-cracking
+e ship/handE0 inserter 16,-37 E circuit_set_filters=true use_filters=true
+e ship/handE1 inserter 16,-27 E circuit_set_filters=true use_filters=true
+e ship/handE2 inserter 16,-17 E circuit_set_filters=true use_filters=true
+e ship/handE3 inserter 16,-7 E circuit_set_filters=true use_filters=true
+e ship/handE4 inserter 16,3 E circuit_set_filters=true use_filters=true
+e ship/handE5 inserter 16,13 E circuit_set_filters=true use_filters=true
+e ship/handE6 inserter 16,23 E circuit_set_filters=true use_filters=true
+e ship/handE7 inserter 16,33 E circuit_set_filters=true use_filters=true
+e ship/handW0 inserter -16,-17 W circuit_set_filters=true use_filters=true
+e ship/handW1 inserter -16,-7 W circuit_set_filters=true use_filters=true
+e ship/handW2 inserter -16,3 W circuit_set_filters=true use_filters=true
+e ship/handW3 inserter -16,13 W circuit_set_filters=true use_filters=true
+e ship/handW4 inserter -16,23 W circuit_set_filters=true use_filters=true
+e ship/handW5 inserter -16,33 W circuit_set_filters=true use_filters=true
+e ship/handfE0 inserter 5,-68 circuit_set_filters=true use_filters=true
+e ship/handfE1 inserter 12,-68 circuit_set_filters=true use_filters=true
+e ship/handfW0 inserter -17,-68 circuit_set_filters=true use_filters=true
+e ship/handfW1 inserter -8,-68 circuit_set_filters=true use_filters=true
+e ship/lab0 lab 4,-48
+e ship/lab0_h inserter 6,-48 W
+e ship/lab0_h2 inserter 10,-48 W
+e ship/lab0_in inserter 2,-49 W
+e ship/lab0b lab 8,-48
+e ship/lab0c lab 12,-48
+e ship/lab1 lab 4,-51
+e ship/lab1_h inserter 6,-51 W
+e ship/lab1_h2 inserter 10,-51 W
+e ship/lab1_in inserter 2,-52 W
+e ship/lab1b lab 8,-51
+e ship/lab1c lab 12,-51
+e ship/lab2 lab 4,-54
+e ship/lab2_h inserter 6,-54 W
+e ship/lab2_h2 inserter 10,-54 W
+e ship/lab2_in inserter 2,-55 W
+e ship/lab2b lab 8,-54
+e ship/lab2c lab 12,-54
+e ship/lds assembling-machine-2 4,-42 recipe=low-density-structure circuit_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":100}' circuit_enabled=true
+e ship/lds_in inserter 2,-43 W
+e ship/lds_out long-handed-inserter 2,-42 E
+e ship/lu_m_m chemical-plant -14,-42 recipe=lubricant
+e ship/magE assembling-machine-2 4,-61 recipe=firearm-magazine
+e ship/magE_in inserter 2,-62 W
+e ship/magE_out inserter 4,-63 S
+e ship/magW assembling-machine-2 -4,-61 recipe=firearm-magazine
+e ship/magW_in inserter -2,-62 E
+e ship/magW_out inserter -4,-63 S
+e ship/mid medium-electric-pole 8,0
+e ship/mil assembling-machine-2 -4,-58 recipe=military-science-pack circuit_condition='{"first_signal":{"type":"item","name":"military-science-pack"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/mil_in inserter -2,-59 E
+e ship/mil_out long-handed-inserter -2,-58 W
+e ship/overE0 fast-inserter 2,52 E filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="},{"index":2,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="},{"index":3,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/overEm1 fast-inserter 2,53 E filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="},{"index":2,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="},{"index":3,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/overW0 fast-inserter -2,52 W filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="},{"index":2,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="},{"index":3,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/overWm1 fast-inserter -2,53 W filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="},{"index":2,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="},{"index":3,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e ship/ox chemical-plant -4,43 recipe=thruster-oxidizer
+e ship/ox_in inserter -2,44 E
+e ship/p1 chemical-plant -4,-43 W recipe=plastic-bar circuit_condition='{"first_signal":{"type":"item","name":"plastic-bar"},"comparator":"<","constant":300}' circuit_enabled=true
+e ship/p1_in inserter -2,-44 E
+e ship/p1_out long-handed-inserter -2,-43 W
+e ship/pu assembling-machine-2 -4,-37 W recipe=processing-unit circuit_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":100}' circuit_enabled=true
+e ship/pu_in inserter -2,-38 E
+e ship/pu_out long-handed-inserter -2,-37 W
+e ship/purple assembling-machine-2 -4,-52 recipe=production-science-pack circuit_condition='{"first_signal":{"type":"item","name":"production-science-pack"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/purple_in inserter -2,-53 E
+e ship/purple_out long-handed-inserter -2,-52 W
+e ship/r1 oil-refinery -5,-31 recipe=simple-coal-liquefaction
+e ship/r1_in inserter -2,-32 E
+e ship/red assembling-machine-2 4,-21 recipe=automation-science-pack circuit_condition='{"first_signal":{"type":"item","name":"automation-science-pack"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/red_in inserter 2,-22 W
+e ship/red_out long-handed-inserter 2,-21 E
+e ship/s1 chemical-plant -4,-24 S recipe=sulfuric-acid
+e ship/s1_in inserter -2,-25 E
+e ship/sunE0_11_0 solar-panel 13,10 S
+e ship/sunE0_11_1 solar-panel 10,10 S
+e ship/sunE0_11_2 solar-panel 7,10 S
+e ship/sunE0_14_0 solar-panel 13,13 S
+e ship/sunE0_14_1 solar-panel 10,13 S
+e ship/sunE0_14_2 solar-panel 7,13 S
+e ship/sunE1_18_0 solar-panel 13,17 S
+e ship/sunE1_18_1 solar-panel 10,17 S
+e ship/sunE1_18_2 solar-panel 7,17 S
+e ship/sunE1_21_0 solar-panel 13,20 S
+e ship/sunE1_21_1 solar-panel 10,20 S
+e ship/sunE1_21_2 solar-panel 7,20 S
+e ship/sunE2_25_0 solar-panel 13,24 S
+e ship/sunE2_25_1 solar-panel 10,24 S
+e ship/sunE2_25_2 solar-panel 7,24 S
+e ship/sunE2_28_0 solar-panel 13,27 S
+e ship/sunE2_28_1 solar-panel 10,27 S
+e ship/sunE2_28_2 solar-panel 7,27 S
+e ship/sunE3_32_0 solar-panel 13,31 S
+e ship/sunE3_32_1 solar-panel 10,31 S
+e ship/sunE3_32_2 solar-panel 7,31 S
+e ship/sunE3_35_0 solar-panel 13,34 S
+e ship/sunE3_35_1 solar-panel 10,34 S
+e ship/sunE3_35_2 solar-panel 7,34 S
+e ship/sunW0_11_0 solar-panel -13,10 S
+e ship/sunW0_11_1 solar-panel -10,10 S
+e ship/sunW0_11_2 solar-panel -7,10 S
+e ship/sunW0_14_0 solar-panel -13,13 S
+e ship/sunW0_14_1 solar-panel -10,13 S
+e ship/sunW0_14_2 solar-panel -7,13 S
+e ship/sunW1_18_0 solar-panel -13,17 S
+e ship/sunW1_18_1 solar-panel -10,17 S
+e ship/sunW1_18_2 solar-panel -7,17 S
+e ship/sunW1_21_0 solar-panel -13,20 S
+e ship/sunW1_21_1 solar-panel -10,20 S
+e ship/sunW1_21_2 solar-panel -7,20 S
+e ship/sunW2_25_0 solar-panel -13,24 S
+e ship/sunW2_25_1 solar-panel -10,24 S
+e ship/sunW2_25_2 solar-panel -7,24 S
+e ship/sunW2_28_0 solar-panel -13,27 S
+e ship/sunW2_28_1 solar-panel -10,27 S
+e ship/sunW2_28_2 solar-panel -7,27 S
+e ship/sunW3_32_0 solar-panel -13,31 S
+e ship/sunW3_32_1 solar-panel -10,31 S
+e ship/sunW3_32_2 solar-panel -7,31 S
+e ship/sunW3_35_0 solar-panel -13,34 S
+e ship/sunW3_35_1 solar-panel -10,34 S
+e ship/sunW3_35_2 solar-panel -7,34 S
+e ship/t1_l_t thruster -6,60
+e ship/t2_l_t thruster 4,60
+e ship/u1 assembling-machine-2 4,-36 set_recipe=true
+e ship/u1_in fast-inserter 2,-37 W
+e ship/u1_out long-handed-inserter 2,-36 E
+e ship/u2 assembling-machine-2 -4,-49 set_recipe=true
+e ship/u2_in fast-inserter -2,-50 E
+e ship/u2_out long-handed-inserter -2,-49 W
+e ship/w1 chemical-plant -4,-11 E recipe=ice-melting
+e ship/w1_in inserter -2,-12 E
+e ship/w2 chemical-plant -4,-20 E recipe=ice-melting
+e ship/w2_in inserter -2,-21 E
+e ship/white assembling-machine-2 4,-45 recipe=space-science-pack circuit_condition='{"first_signal":{"type":"item","name":"space-science-pack"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/white_in inserter 2,-46 W
+e ship/white_out long-handed-inserter 2,-45 E
+e ship/wt chemical-plant -4,38 E recipe=ice-melting
+e ship/wt_in inserter -2,39 E
+e ship/yellow assembling-machine-2 -4,-55 recipe=utility-science-pack circuit_condition='{"first_signal":{"type":"item","name":"utility-science-pack"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/yellow_in inserter -2,-56 E
+e ship/yellow_out long-handed-inserter -2,-55 W

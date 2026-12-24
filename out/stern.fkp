@@ -1,0 +1,70 @@
+fkp 3 stern
+area box -24,36,24,63
+inst fu module origin -4,49 rot 0 box -1,-1,1,1
+inst fu/m literal origin -4,49 rot 0
+inst ox module origin -4,43 rot 0 box -1,-1,1,1
+inst ox/m literal origin -4,43 rot 0
+inst t1 module origin -6,60 rot 0 box -2,-2,1,2
+inst t1/l literal origin -6,60 rot 0
+inst t2 module origin 4,60 rot 0 box -2,-2,1,2
+inst t2/l literal origin 4,60 rot 0
+inst wt module origin -4,38 rot 1 box -1,-1,1,1
+inst wt/m literal origin -4,38 rot 1
+net fuel
+net oxid
+net water
+e fu/m/m chemical-plant -4,49 recipe=thruster-fuel
+e ox/m/m chemical-plant -4,43 recipe=thruster-oxidizer
+e t1/l/t thruster -6,60
+e t2/l/t thruster 4,60
+e wt/m/m chemical-plant -4,38 E recipe=ice-melting
+e ~fuel/g0 pipe-to-ground -7,56 S net=fuel
+e ~fuel/g1 pipe-to-ground -7,51 net=fuel
+e ~fuel/g2 pipe-to-ground 6,59 E net=fuel
+e ~fuel/g3 pipe-to-ground -2,59 W net=fuel
+e ~fuel/p0 pipe -4,60 W net=fuel
+e ~fuel/p1 pipe -3,60 W net=fuel
+e ~fuel/p2 pipe -3,59 W net=fuel
+e ~fuel/p3 pipe -3,58 W net=fuel
+e ~fuel/p4 pipe -3,57 W net=fuel
+e ~fuel/p5 pipe -4,57 W net=fuel
+e ~fuel/p6 pipe -5,57 W net=fuel
+e ~fuel/p7 pipe -6,57 W net=fuel
+e ~fuel/p8 pipe -7,57 W net=fuel
+e ~fuel/p9 pipe -7,50 W net=fuel
+e ~fuel/p10 pipe -6,50 W net=fuel
+e ~fuel/p11 pipe -6,51 W net=fuel
+e ~fuel/p12 pipe -5,51 W net=fuel
+e ~fuel/p13 pipe 6,60 W net=fuel
+e ~fuel/p14 pipe 7,60 W net=fuel
+e ~fuel/p15 pipe 7,59 W net=fuel
+e ~oxid/g0 pipe-to-ground -9,59 S net=oxid
+e ~oxid/g1 pipe-to-ground -9,49 net=oxid
+e ~oxid/g2 pipe-to-ground 0,61 E net=oxid
+e ~oxid/g3 pipe-to-ground -9,61 W net=oxid
+e ~oxid/p0 pipe -9,60 W net=oxid
+e ~oxid/p1 pipe -9,48 W net=oxid
+e ~oxid/p2 pipe -9,47 W net=oxid
+e ~oxid/p3 pipe -9,46 W net=oxid
+e ~oxid/p4 pipe -9,45 W net=oxid
+e ~oxid/p5 pipe -8,45 W net=oxid
+e ~oxid/p6 pipe -7,45 W net=oxid
+e ~oxid/p7 pipe -6,45 W net=oxid
+e ~oxid/p8 pipe -5,45 W net=oxid
+e ~oxid/p9 pipe 1,60 W net=oxid
+e ~oxid/p10 pipe 1,61 W net=oxid
+e ~oxid/p11 pipe -10,61 W net=oxid
+e ~oxid/p12 pipe -10,60 W net=oxid
+e ~water/g0 pipe-to-ground -4,46 S net=water
+e ~water/g1 pipe-to-ground -4,41 net=water
+e ~water/p0 pipe -5,41 W net=water
+e ~water/p1 pipe -5,40 W net=water
+e ~water/p2 pipe -6,40 W net=water
+e ~water/p3 pipe -7,40 W net=water
+e ~water/p4 pipe -7,39 W net=water
+e ~water/p5 pipe -7,38 W net=water
+e ~water/p6 pipe -7,37 W net=water
+e ~water/p7 pipe -6,37 W net=water
+e ~water/p8 pipe -5,47 W net=water
+e ~water/p9 pipe -4,47 W net=water
+e ~water/p10 pipe -4,40 W net=water
