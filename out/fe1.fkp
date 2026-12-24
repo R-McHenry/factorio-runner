@@ -1,0 +1,97 @@
+fkp 3 fe1
+w 0 copper kit/10 kit/11
+w 0 copper kit/10 plant/87
+w 0 copper kit/10 kit/12
+w 0 copper kit/11 kit/13
+w 0 copper kit/11 kit/12
+w 0 copper kit/12 kit/15
+w 0 copper kit/12 kit/13
+w 0 copper kit/12 kit/14
+w 0 copper kit/13 ports/157
+w 0 copper kit/13 kit/14
+w 0 copper kit/14 kit/15
+w 0 copper kit/14 kit/16
+w 0 copper kit/14 ports/157
+w 0 copper kit/15 mall_a/117
+w 0 copper kit/15 kit/16
+w 0 copper plant/87 plant/88
+w 0 copper plant/88 plant/89
+w 0 copper plant/89 plant/90
+w 0 copper plant/90 plant/91
+w 0 copper mall_a/117 mall_a/118
+w 0 copper mall_a/117 mall_a/120
+w 0 copper mall_a/118 mall_a/119
+w 0 copper mall_a/118 mall_a/120
+w 0 copper mall_a/119 ports/155
+w 0 copper kiln/137 lab1/152
+w 0 copper kiln/137 mall_a/120
+w 0 copper kiln/137 kiln/138
+w 0 copper lab1/152 lab1/153
+w 0 copper lab1/152 lab1/154
+w 0 copper lab1/153 lab1/154
+w 0 copper ports/155 ports/156
+w 0 copper ports/157 ports/158
+w 0 copper ports/158 ports/159
+w 0 copper fe1/170 fe1/171
+e kit/10 medium-electric-pole 8,11
+e kit/11 medium-electric-pole 10,14
+e kit/12 medium-electric-pole 14,14
+e kit/13 medium-electric-pole 10,18
+e kit/14 medium-electric-pole 14,18
+e kit/15 medium-electric-pole 21,13
+e kit/16 medium-electric-pole 21,17
+e plant/87 medium-electric-pole 0,8
+e plant/88 medium-electric-pole -6,6
+e plant/89 medium-electric-pole -12,1
+e plant/90 medium-electric-pole -12,-7
+e plant/91 medium-electric-pole -12,-11
+e mall_a/117 medium-electric-pole 25,5
+e mall_a/118 medium-electric-pole 31,5
+e mall_a/119 medium-electric-pole 35,10
+e mall_a/120 medium-electric-pole 25,0
+e kiln/137 medium-electric-pole 25,-9
+e kiln/138 medium-electric-pole 22,-13
+e lab1/152 medium-electric-pole 33,-9
+e lab1/153 medium-electric-pole 38,-9
+e lab1/154 medium-electric-pole 41,-8
+e ports/155 medium-electric-pole 43,10
+e ports/156 medium-electric-pole 47,10
+e ports/157 medium-electric-pole 10,25
+e ports/158 medium-electric-pole 10,33
+e ports/159 medium-electric-pole 10,39
+e fe1/160 transport-belt -9,58
+e fe1/161 transport-belt -9,57
+e fe1/162 transport-belt -9,56
+e fe1/163 transport-belt -9,55
+e fe1/164 transport-belt -9,54
+e fe1/165 transport-belt -9,53
+e fe1/166 transport-belt -9,52
+e fe1/167 transport-belt -9,51
+e fe1/168 transport-belt -9,50
+e fe1/169 transport-belt -9,49
+e fe1/170 medium-electric-pole -11,53
+e fe1/171 medium-electric-pole -6,53
+e fe1/172 inserter -10,56 E
+e fe1/173 stone-furnace -11,57
+e fe1/174 inserter -13,56 E
+e fe1/175 inserter -8,56 W
+e fe1/176 stone-furnace -6,57
+e fe1/177 inserter -5,56 W
+e fe1/178 inserter -10,54 E
+e fe1/179 stone-furnace -11,55
+e fe1/180 inserter -13,54 E
+e fe1/181 inserter -8,54 W
+e fe1/182 stone-furnace -6,55
+e fe1/183 inserter -5,54 W
+e fe1/184 inserter -10,52 E
+e fe1/185 stone-furnace -11,52
+e fe1/186 inserter -13,52 E
+e fe1/187 inserter -8,52 W
+e fe1/188 stone-furnace -6,52
+e fe1/189 inserter -5,52 W
+e fe1/190 inserter -10,50 E
+e fe1/191 stone-furnace -11,50
+e fe1/192 inserter -13,50 E
+e fe1/193 inserter -8,50 W
+e fe1/194 stone-furnace -6,50
+e fe1/195 inserter -5,50 W

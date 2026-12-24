@@ -1,0 +1,38 @@
+# from the kit: its reactor, three assemblers, one lab, then the first electric drills on iron and coal
+from start
+plant: paste out/plant.fkp @0,0 ghosts
+mall: paste out/mall_a.fkp @0,0 ghosts
+paste out/m_furnace.fkp @0,0 ghosts
+paste out/m_cable.fkp @0,0 ghosts
+paste out/m_circuit.fkp @0,0 ghosts
+paste out/kiln.fkp @0,0 ghosts
+[ when made stone-furnace >= 20
+  decon 26,-2,28,0
+  paste out/m_gear.fkp @0,0 ghosts
+  when made electronic-circuit >= 25 and made iron-gear-wheel >= 24
+  decon 29,1,31,3
+  paste out/m_lab.fkp @0,0 ghosts
+  when made lab >= 1
+  decon 29,7,31,9
+  paste out/lab1.fkp @0,0 ghosts
+  paste out/m_red.fkp @0,0 ghosts
+  when made automation-science-pack >= 1
+  research automation electric-mining-drill
+  when research automation
+  decon 26,4,28,6
+  paste out/m_asm.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 1
+  paste out/m_cable.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 2
+  paste out/m_circuit.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 3
+  paste out/m_drill.fkp @0,0 ghosts
+  when made electric-mining-drill >= 1
+  save s01
+  stop
+]
+[ when built plant
+  at +5m
+  paste out/ports.fkp @0,0 ghosts
+]
+end 40m
