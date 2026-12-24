@@ -64,6 +64,10 @@ def unjam(g):
     """a train set down on a platform does not count as arrived; if another holds the stop's one place, it is sent on by its schedule"""
     return g.lua("""local s=game.surfaces.nauvis for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do if t.state==defines.train_state.destination_full and t.schedule then local l=t.front_stock local c=t.schedule.current local nm=t.schedule.records[c].station
  for _,e in pairs(s.find_entities_filtered{name='train-stop',position=l.position,radius=6}) do if e.backer_name==nm and math.abs(e.position.x-l.position.x)+math.abs(e.position.y-l.position.y)<=5.5 and e.get_train_stop_trains then local nx=c%#t.schedule.records+1 t.go_to_station(nx) rcon.print('sent on '..(t.group or '')..' to '..t.schedule.records[nx].station) end end end end""").strip()
+def refuel(g):
+    """a locomotive almost out of coal gets some by robot (it would hold the fuel stop's one place and never arrive)"""
+    return g.lua("""local n=0 for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do for _,l in pairs(t.locomotives.front_movers) do if l.get_fuel_inventory().get_item_count()<12 and #l.surface.find_entities_filtered{name='item-request-proxy',position=l.position,radius=3}==0 then
+ l.surface.create_entity{name='item-request-proxy',position=l.position,force='player',target=l,modules={{id={name='coal'},items={in_inventory={{inventory=defines.inventory.fuel,stack=0,count=50}}}}}} n=n+1 end end end rcon.print('refuel orders '..n)""").strip()
 def tstat(g):
     return g.lua("""local N={} for k,v in pairs(defines.train_state) do N[v]=k end for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do local l=t.front_stock local s=t.schedule local c={} for _,i in pairs(t.get_contents()) do c[#c+1]=i.name..'='..i.count end
  local f=0 for _,x in pairs(t.locomotives.front_movers) do f=f+x.get_fuel_inventory().get_item_count() end rcon.print((t.group or '')..' '..math.floor(l.position.x)..','..math.floor(l.position.y)..' '..(t.manual_mode and 'MANUAL ' or '')..N[t.state]..' -> '..(s and s.records[s.current].station or 'none')..' fuel '..f..' '..table.concat(c,' ')) end""")
@@ -78,7 +82,7 @@ if __name__ == '__main__':
     elif c == 'reline': reline(g)
     elif c == 'regroup': print(regroup(g, *a))
     elif c == 'settle': settle(g, int(a[0]), float(a[1]))
-    elif c == "tstat": guard(g); drive(g); print(unjam(g)); print(tstat(g))
+    elif c == "tstat": guard(g); drive(g); print(refuel(g)); print(unjam(g)); print(tstat(g))
     elif c == 'ghosted': print(ghosted(g))
     elif c == 'go':        # go GROUP i j SIDE ...: one more train of a line of LINES, set down at that platform
         for k in range(0, len(a), 4): trains(g, ((int(a[k+1]), int(a[k+2])), a[k+3], line(a[k]), a[k], a[k].split('+') if '+' in a[k] else None))

@@ -34,6 +34,8 @@ def stands(g, box=None, kind='medium-electric-pole'):
  if pr.type=='electric-pole' then P[#P+1]={e.position.x,e.position.y,n} end
  local b=e.bounding_box C[#C+1]={math.floor(b.left_top.x),math.floor(b.left_top.y),math.ceil(b.right_bottom.x)-1,math.ceil(b.right_bottom.y)-1} end end rcon.print(helpers.table_to_json({P=P,C=C}))""" % a))
     cells = {(x, y) for x0, y0, x1, y1 in t['C'] for x in range(x0, x1+1) for y in range(y0, y1+1)}
+    import os
+    if os.path.exists('challenge/reserved.json'): cells |= {tuple(c) for c in json.load(open('challenge/reserved.json'))}      # what the city's drawing needs (lib/reserve.py)
     return [tuple(p) for p in t['P']], cells
 AUTO = """-- every pole joined to what it can reach on another net, as a player's hand does
 local s=game.surfaces.nauvis local ps=s.find_entities_filtered{type='electric-pole',force='player'} local n=0

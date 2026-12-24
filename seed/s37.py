@@ -59,3 +59,5 @@ L.at('roboport',74,70 if R<68 else 62,4,4)
 print('clash',L.clash[:9],'on',[q for q in L.occ if q in C][:9],L.bill())
 if 'go' in sys.argv:
     lay(g,L); Y=Yard(); Y.station(*block(-1,1)['E'],'L stone+stone-brick'); O=Y.out(); print('siding',O.clash,O.bill()); print(O.paste(g))
+    # brick and stone for the robots
+    L=Layout(); L.at('fast-inserter',126,58,d=W); L.at('passive-provider-chest',127,58); L.at('fast-inserter',127,50,d=E); L.at('passive-provider-chest',126,50); lay(g,L)
