@@ -1,0 +1,20 @@
+fkp 3 stone
+e stone/1 roboport 50,-8
+e stone/2 medium-electric-pole 35,5
+e stone/3 medium-electric-pole 42,1
+e stone/4 medium-electric-pole 47,-4
+e stone/5 medium-electric-pole 55,-7
+e stone/6 electric-mining-drill 59,-8 N
+e stone/7 passive-provider-chest 59,-10
+e stone/8 medium-electric-pole 57,-10
+e stone/9 electric-mining-drill 41,60 W
+e stone/10 passive-provider-chest 39,60
+e stone/11 medium-electric-pole 39,58
+e stone/12 medium-electric-pole 34,56
+e stone/13 medium-electric-pole 29,9
+w 0 copper stone/11 stone/12
+w 0 copper stone/2 stone/13
+w 0 copper stone/3 stone/2
+w 0 copper stone/4 stone/3
+w 0 copper stone/5 stone/4
+w 0 copper stone/8 stone/5

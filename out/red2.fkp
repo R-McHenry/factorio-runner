@@ -1,0 +1,17 @@
+fkp 3 red2
+e red2/1 requester-chest 28,18 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"transport-belt","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"inserter","quality":"normal"}],"index":1}]}'
+e red2/2 assembling-machine-1 27,15 recipe=iron-gear-wheel
+e red2/3 inserter 28,17 S
+e red2/4 assembling-machine-1 31,17 recipe=automation-science-pack
+e red2/5 inserter 29,18 W
+e red2/6 assembling-machine-1 25,19 recipe=automation-science-pack
+e red2/7 inserter 27,18 E
+e red2/8 assembling-machine-1 29,21 recipe=logistic-science-pack
+e red2/9 inserter 28,19 N
+e red2/10 inserter 29,16 W
+e red2/11 inserter 26,17 N
+e red2/12 inserter 32,19 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e red2/13 passive-provider-chest 32,20
+e red2/14 inserter 24,17 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e red2/15 passive-provider-chest 24,16
+e red2/16 inserter 31,20 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"logistic-science-pack","type":"item"}}'

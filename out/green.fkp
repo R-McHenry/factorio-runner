@@ -13,7 +13,7 @@ e green/11 inserter 36,27 N
 e green/12 inserter 40,29 N
 e green/13 inserter 37,30 W
 e green/14 inserter 41,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
-e green/15 storage-chest 42,30
+e green/15 passive-provider-chest 42,30
 e green/16 medium-electric-pole 39,29
 e green/17 medium-electric-pole 37,27
 e green/18 medium-electric-pole 29,29

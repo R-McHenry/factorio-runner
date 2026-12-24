@@ -1,0 +1,45 @@
+fkp 3 iron2
+e iron2/1 electric-mining-drill -23,74 S
+e iron2/2 stone-furnace -23,77
+e iron2/3 inserter -24,78 S
+e iron2/4 long-handed-inserter -23,78 N
+e iron2/5 electric-mining-drill -26,74 S
+e iron2/6 stone-furnace -26,77
+e iron2/7 inserter -27,78 S
+e iron2/8 long-handed-inserter -26,78 N
+e iron2/9 electric-mining-drill -29,74 S
+e iron2/10 stone-furnace -29,77
+e iron2/11 inserter -30,78 S
+e iron2/12 long-handed-inserter -29,78 N
+e iron2/13 electric-mining-drill -32,74 S
+e iron2/14 stone-furnace -32,77
+e iron2/15 inserter -33,78 S
+e iron2/16 long-handed-inserter -32,78 N
+e iron2/17 electric-mining-drill -35,74 S
+e iron2/18 stone-furnace -35,77
+e iron2/19 inserter -36,78 S
+e iron2/20 long-handed-inserter -35,78 N
+e iron2/21 medium-electric-pole -22,77
+e iron2/22 medium-electric-pole -28,77
+e iron2/23 medium-electric-pole -34,77
+e iron2/24 medium-electric-pole -37,77
+e iron2/25 transport-belt -36,80 E
+e iron2/26 transport-belt -35,80 E
+e iron2/27 transport-belt -34,80 E
+e iron2/28 transport-belt -33,80 E
+e iron2/29 transport-belt -32,80 E
+e iron2/30 transport-belt -31,80 E
+e iron2/31 transport-belt -30,80 E
+e iron2/32 transport-belt -29,80 E
+e iron2/33 transport-belt -28,80 E
+e iron2/34 transport-belt -27,80 E
+e iron2/35 transport-belt -26,80 E
+e iron2/36 transport-belt -25,80 E
+e iron2/37 transport-belt -24,80 E
+e iron2/38 transport-belt -23,80 E
+e iron2/39 transport-belt -22,80 E
+e iron2/40 medium-electric-pole -19,77
+w 0 copper iron2/21 iron2/40
+w 0 copper iron2/22 iron2/21
+w 0 copper iron2/23 iron2/22
+w 0 copper iron2/24 iron2/23

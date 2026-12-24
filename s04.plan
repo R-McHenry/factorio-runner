@@ -1,0 +1,34 @@
+# Stage 4: steel and stone, more plates, ten labs, twice the packs.
+from s03
+on keep repeat 1m when alert no-research do research automation-2 logistics engine fluid-handling oil-gathering circuit-network advanced-material-processing
+[
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-1 iron-gear-wheel
+  at +8s
+  paste inserter @18,29 N ghosts
+  a: paste out/iron2.fkp @0,0 ghosts force
+  b: paste out/copper2.fkp @0,0 ghosts force
+  c: paste out/labs2.fkp @0,0 ghosts force
+  d: paste out/red2.fkp @0,0 ghosts force
+  e: paste out/stone.fkp @0,0 ghosts force
+  decon 5,25,11,31
+  at +30s
+  f: paste out/steel.fkp @0,0 ghosts force
+  when built a and built b and built c and built d and built e and built f
+  save s04a
+  when made steel-plate >= 60 and research automation-2
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=20 steel-plate=20 assembling-machine-1=4
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-1 assembling-machine-2
+  at +8s
+  paste inserter @18,29 N ghosts
+  when have assembling-machine-2 >= 6
+  upgrade @31,17 assembling-machine-1 assembling-machine-2
+  upgrade @25,19 assembling-machine-1 assembling-machine-2
+  upgrade @29,21 assembling-machine-1 assembling-machine-2
+  upgrade @39,31 assembling-machine-1 assembling-machine-2
+  upgrade @19,31 assembling-machine-1 assembling-machine-2
+  when research oil-gathering
+  save s04
+]
+end +100m

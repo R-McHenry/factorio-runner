@@ -6,7 +6,7 @@ e red/4 assembling-machine-1 31,17 recipe=automation-science-pack
 e red/5 inserter 29,18 W
 e red/6 inserter 29,16 W
 e red/7 inserter 32,19 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"automation-science-pack","type":"item"}}'
-e red/8 storage-chest 32,20
+e red/8 passive-provider-chest 32,20
 e red/9 medium-electric-pole 29,19
 e red/10 medium-electric-pole 27,17
 e red/11 medium-electric-pole 21,17

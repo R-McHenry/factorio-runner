@@ -1,0 +1,16 @@
+fkp 3 steel
+e steel/1 requester-chest 8,28 request_filters='{"sections":[{"filters":[{"comparator":"=","count":80,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"coal","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"stone","quality":"normal"}],"index":1}]}'
+e steel/2 stone-furnace 11,28
+e steel/3 inserter 9,28 W filters='[{"index":1,"name":"iron-plate"},{"index":2,"name":"coal"}]' use_filters=true
+e steel/4 stone-furnace 9,31
+e steel/5 inserter 8,29 N filters='[{"index":1,"name":"iron-plate"},{"index":2,"name":"coal"}]' use_filters=true
+e steel/6 stone-furnace 6,29
+e steel/7 inserter 7,28 E filters='[{"index":1,"name":"stone"},{"index":2,"name":"coal"}]' use_filters=true
+e steel/8 stone-furnace 8,26
+e steel/9 inserter 8,27 S filters='[{"index":1,"name":"iron-plate"},{"index":2,"name":"coal"}]' use_filters=true
+e steel/10 inserter 11,29 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel/11 storage-chest 11,30
+e steel/12 inserter 10,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel/13 inserter 5,27 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"stone-brick","type":"item"}}'
+e steel/14 storage-chest 5,26
+e steel/15 inserter 6,26 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"steel-plate","type":"item"}}'

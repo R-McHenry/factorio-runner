@@ -1,0 +1,35 @@
+fkp 3 copper2
+e copper2/1 electric-mining-drill -49,28 S
+e copper2/2 stone-furnace -49,31
+e copper2/3 inserter -50,32 S
+e copper2/4 long-handed-inserter -49,32 N
+e copper2/5 electric-mining-drill -52,28 S
+e copper2/6 stone-furnace -52,31
+e copper2/7 inserter -53,32 S
+e copper2/8 long-handed-inserter -52,32 N
+e copper2/9 electric-mining-drill -55,28 S
+e copper2/10 stone-furnace -55,31
+e copper2/11 inserter -56,32 S
+e copper2/12 long-handed-inserter -55,32 N
+e copper2/13 medium-electric-pole -48,31
+e copper2/14 medium-electric-pole -54,31
+e copper2/15 transport-belt -49,33 W
+e copper2/16 transport-belt -50,33 W
+e copper2/17 transport-belt -51,33 W
+e copper2/18 transport-belt -52,33 W
+e copper2/19 transport-belt -53,33 W
+e copper2/20 transport-belt -54,33 W
+e copper2/21 transport-belt -55,33 W
+e copper2/22 transport-belt -56,33 W
+e copper2/23 transport-belt -56,34 E
+e copper2/24 transport-belt -55,34 E
+e copper2/25 transport-belt -54,34 E
+e copper2/26 transport-belt -53,34 E
+e copper2/27 transport-belt -52,34 E
+e copper2/28 transport-belt -51,34 E
+e copper2/29 transport-belt -50,34 E
+e copper2/30 transport-belt -49,34 E
+e copper2/31 transport-belt -48,34 E
+e copper2/32 medium-electric-pole -45,31
+w 0 copper copper2/13 copper2/32
+w 0 copper copper2/14 copper2/13

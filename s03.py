@@ -21,10 +21,10 @@ if __name__=="__main__":
         out={"Nb":("inserter",50),"Wb":("long-handed-inserter",20),"Ea":("transport-belt",200),"Sa":(A1,8)}); l.save()
     l=L("red"); wheel(l,28,18,{"iron-plate":40,"copper-plate":20},
         {"N":(A1,"iron-gear-wheel"),"E":(A1,"automation-science-pack")},give=["NE"],
-        out={"Ea":("automation-science-pack",100)}); l.save()
+        out={"Ea":("automation-science-pack",100)},chest="passive-provider-chest"); l.save()
     l=L("green"); wheel(l,38,28,{"iron-plate":60,"electronic-circuit":20},
         {"N":(A1,"iron-gear-wheel"),"E":(A1,"transport-belt"),"W":(A1,"inserter"),"S":(A1,"logistic-science-pack")},
-        give=["NE","NW","ES","WS"],out={"Sa":("logistic-science-pack",100)}); l.save()
+        give=["NE","NW","ES","WS"],out={"Sa":("logistic-science-pack",100)},chest="passive-provider-chest"); l.save()
     l=L("labs"); wheel(l,28,8,{"automation-science-pack":12,"logistic-science-pack":12},{a:("lab",None) for a in "ESWN"}); l.save()
     plan("s03",'''# Stage 3: machines for the mall, then copper, packs and labs.
 from s02

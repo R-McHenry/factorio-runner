@@ -1,0 +1,27 @@
+fkp 3 labs2
+e labs2/1 lab 35,7
+e labs2/2 inserter 33,7 W
+e labs2/3 lab 39,7
+e labs2/4 inserter 37,7 W
+e labs2/5 lab 27,1
+e labs2/6 inserter 27,3 S
+e labs2/7 lab 27,-3
+e labs2/8 inserter 27,-1 S
+e labs2/9 lab 21,9
+e labs2/10 inserter 23,9 E
+e labs2/11 lab 17,9
+e labs2/12 inserter 19,9 E
+e labs2/13 medium-electric-pole 33,5
+e labs2/14 medium-electric-pole 37,5
+e labs2/15 medium-electric-pole 25,3
+e labs2/16 medium-electric-pole 25,-1
+e labs2/17 medium-electric-pole 23,7
+e labs2/18 medium-electric-pole 19,7
+e labs2/19 medium-electric-pole 35,5
+e labs2/20 medium-electric-pole 27,7
+w 0 copper labs2/13 labs2/19
+w 0 copper labs2/14 labs2/19
+w 0 copper labs2/17 labs2/20
+w 0 copper labs2/18 labs2/17
+w 0 copper labs2/15 labs2/20
+w 0 copper labs2/16 labs2/15
