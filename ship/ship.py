@@ -64,16 +64,18 @@ def made(h, name, x, y, recipe, mods, d=N, **k):
 LIMIT = {"iron-ore": 400, "copper-ore": 150, "carbon": 400, "sulfur": 400, "ice": 300, "calcite": 200, RND: 300, RKT: 2000, MAG: 800}
 def crusher(h, x, y, up, kind, gives, dump=()):
     """an advanced crusher (2 wide, 3 high) with its top left at x,y between a chunk belt and the product belt. up: the chunk belt is above it.
-       gives: product, limit in the hub; dump: products thrown overboard when the hub is full of them. Returned chunks always go overboard."""
+       gives: product, limit in the hub; dump: the by-product, thrown overboard when the hub is full of it; the crusher stops when the main product is full. Returned chunks always go overboard."""
     made(h, "crusher", x, y, f"advanced-{kind}-asteroid-crushing", [(P3, 2)])
     inn, out = (y - 1, y + 3) if up else (y + 3, y - 1)
     h.hand(x, inn, S if up else N, f"{kind}-asteroid-chunk")
     for i, g in enumerate(gives): h.hand(x + i, out, S if up else N, g, (g, "<", LIMIT[g]))
     # the waste runs in a column of its own, dives under the chunk belt and the beacons and goes overboard at the hull's edge (no holes inside the hull: Hull.fill tells why)
-    X, d = x + 3, N if up else S; a, b, c, e = (y + 2, y, y - 1, y - 6) if up else (y, y + 2, y + 3, y + 8)
-    h.belt((X, a), (X, b)); h.dive(X, c, d, 5)
-    if x < -16: h.hand(X - 1, e, W, name="bulk-inserter")                                              # onto the outlet, which comes from the other crusher and ends at one hand
-    else: h.dive(X - 1, e, W, 5); h.hand(X - 7, e, W, name="bulk-inserter"); h.hole |= {(k, e) for k in range(-26, X - 7)}
+    X = x + 3; h.belt((X, y), (X, y + 2))
+    if up: h.dive(X, y + 3, S, 2)                                                                        # under the product belt, onto the lower crusher's column
+    else:
+        h.dive(X, y + 3, S, 5); e = y + 8
+        if x < -16: h.hand(X - 1, e, W, name="bulk-inserter")                                          # onto the outlet, which comes from the other column and ends at one hand
+        else: h.hand(X - 1, e, W, name="bulk-inserter"); h.dive(X - 2, e, W, 4); h.hand(X - 7, e, W, name="bulk-inserter"); h.hole |= {(k, e) for k in range(-26, X - 7)}
     h.hand(x + 2, y + 1, E, f"{kind}-asteroid-chunk")
     for i, g in enumerate(dump): h.hand(x + 2, y + 2 * i, E, g, (g, ">", LIMIT[g] - 100))
 def works(h):
@@ -84,7 +86,7 @@ def works(h):
     h.belt((-20, 1), (-20, 5)); h.belt((-20, 8), (-20, 7)); h.belt((-20, 6), (-15, 6))
     # ---- crushing: product belt y 0 runs east to the hub's west side
     crusher(h, -19, -4, True, "carbonic", ("carbon", "sulfur"), ("carbon",)); crusher(h, -15, -4, True, "carbonic", ("carbon", "sulfur"), ("carbon",))
-    crusher(h, -19, 2, False, "metallic", ("iron-ore", "copper-ore"), ("copper-ore", "iron-ore")); crusher(h, -15, 2, False, "oxide", ("ice", "calcite"), ("calcite", "ice"))
+    crusher(h, -19, 2, False, "metallic", ("iron-ore", "copper-ore"), ("copper-ore",)); crusher(h, -15, 2, False, "oxide", ("ice", "calcite"), ("calcite",))
     h.belt((-19, 0), (-8, 0)); h.split(-7, -1, E); h.belt((-6, 0), (-6, 2)); h.belt((-6, -1), (-6, -2)); h.ents[-1]["direction"] = N
     # five hands into the store. A stack hand waits for a full hand of one thing, so it gets one thing only; each branch ends at a bulk hand that takes anything
     for y, w in ((-2, None), (-1, "carbon"), (0, "carbon"), (1, "iron-ore"), (2, None)): h.hand(-5, y, E, w, name="stack-inserter" if w else "bulk-inserter")
