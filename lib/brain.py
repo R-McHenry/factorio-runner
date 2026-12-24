@@ -11,12 +11,12 @@ class Brain:
     def __init__(s, b): s.b, s.rows = b, {}
     def dec(s, x, y, conds, outs): return s.b.add("decider-combinator", x+.5, y+1, 0, control_behavior=decider(conds, outs))
     def ari(s, x, y, a, op, c, o): return s.b.add("arithmetic-combinator", x+.5, y+1, 0, control_behavior=dict(arithmetic_conditions=dict(first_signal=sig(a), operation=op, second_constant=c, output_signal=sig(o))))
-    def row(s, c, recipes, speed, targets, smelt=False, dwell_s=20):
+    def row(s, c, recipes, speed, targets, smelt=False, dwell_s=20, ox=0):
         """recipes: names, best first (or (name, floor, batch)); c the machine's centre row. Returns ids."""
         b, n, oc = s.b, len(recipes), 4 if smelt else 3; R1, R2, p1, p2 = [], [], None, None
         for i, rec in enumerate(recipes):
             name, floor, batch = rec if isinstance(rec, tuple) else (rec, 2, None)
-            r = RECIPES[name]; k = n-1-i; x = -17-i
+            r = RECIPES[name]; k = n-1-i; x = ox-17-i
             if batch is None: batch = max(2, min(40, int(dwell_s*1.0*speed/r["t"])+1))
             batch = min([batch]+[max(1, 200//q) for q in r["ing"].values()])
             a = s.dec(x, c-2, [cond(r["out"], "<", r["out"], R, G)]+[cond(p, ">=", max(1, q*floor), R) for p, q in r["ing"].items()], [out("signal-P", 2**k)])
@@ -24,14 +24,14 @@ class Brain:
             z = s.dec(x, c+1, top, ([] if smelt else [out(name, BIG)])+[out(p, q*batch) for p, q in r["ing"].items()])
             if R1: b.wire(R1[-1], 1, a, 1); b.wire(R1[-1], 2, a, 2); b.wire(R1[-1], 3, a, 3); b.wire(R2[-1], 2, z, 2); b.wire(R2[-1], oc, z, oc)
             R1.append(a); R2.append(z)
-        la = s.dec(-15, c-2, [cond("signal-C", "=", 1, G)], [out("signal-P", nets=R)])      # green shows the clock a tick after red does,
-        lb = s.dec(-16, c-2, [cond("signal-C", "!=", 2, R)], [out("signal-P", nets=G)])     # so 1 there and 2 here are the same tick: no gap
+        la = s.dec(ox-15, c-2, [cond("signal-C", "=", 1, G)], [out("signal-P", nets=R)])      # green shows the clock a tick after red does,
+        lb = s.dec(ox-16, c-2, [cond("signal-C", "!=", 2, R)], [out("signal-P", nets=G)])     # so 1 there and 2 here are the same tick: no gap
         b.wire(R1[0], 3, la, 1); b.wire(la, 4, lb, 4); b.wire(lb, 4, lb, 2); b.wire(lb, 4, R2[0], 2)
-        ps = [E(b, "medium-electric-pole", x, c) for x in range(-15, -17-n-2, -7)]
+        ps = [E(b, "medium-electric-pole", x, c) for x in range(ox-15, ox-17-n-2, -7)]
         for p, q in zip(ps, ps[1:]): b.wire(p, 5, q, 5)
         # its own clock (signal-C, 1..dwell) and targets, in the pole row
-        one = E(b, "constant-combinator", -16, c, control_behavior=constant([("signal-C", 1)])); tgt = E(b, "constant-combinator", -17, c, control_behavior=constant([(RECIPES[k]["out"], v) for k, v in targets.items()]))
-        clk = b.add("decider-combinator", -18, c+.5, 4, control_behavior=decider([cond("signal-C", "<", dwell_s*60)], [out("signal-C")]))
+        one = E(b, "constant-combinator", ox-16, c, control_behavior=constant([("signal-C", 1)])); tgt = E(b, "constant-combinator", ox-17, c, control_behavior=constant([(RECIPES[k]["out"], v) for k, v in targets.items()]))
+        clk = b.add("decider-combinator", ox-18, c+.5, 4, control_behavior=decider([cond("signal-C", "<", dwell_s*60)], [out("signal-C")]))
         b.wire(one, 1, clk, 1); b.wire(clk, 3, clk, 1); b.wire(clk, 3, lb, 1); b.wire(clk, 4, la, 2); b.wire(tgt, 2, R1[0], 2)
         # the stock comes down the row of first poles on red
         b.wire(ps[0], 1, R1[0], 1)
@@ -39,8 +39,8 @@ class Brain:
         for o in (c-5, c+5):
             if o in s.rows: b.wire(s.rows[o]["pole"], 1, ps[0], 1); b.wire(s.rows[o]["pole"], 5, ps[0], 5)
         if not smelt:
-            f1 = s.dec(-15, c+1, [cond("signal-each", ">=", BIG)], [out("signal-each", 1)])
-            f2 = s.dec(-16, c+1, [cond("signal-each", "<", BIG), cond("signal-each", ">", 0)], [out("signal-each")])
+            f1 = s.dec(ox-15, c+1, [cond("signal-each", ">=", BIG)], [out("signal-each", 1)])
+            f2 = s.dec(ox-16, c+1, [cond("signal-each", "<", BIG), cond("signal-each", ">", 0)], [out("signal-each")])
             b.wire(R2[0], 3, f2, 1); b.wire(f2, 1, f1, 1); me.update(recipe=f1, parts=f2)
         return me
     def crafter(s, c, recipes, speed, targets, name, chest="requester-chest", hand="fast-inserter", **kw):
@@ -71,3 +71,21 @@ o[n]={ing=i,fl=f,t=r.energy,out=(r.main_product and r.main_product.name) or (r.p
     d = json.load(open(f"{g.folder}/planner/write/script-output/recipes.json"))
     for k, v in d.items(): v["ing"] = v["ing"] or {}; v["fl"] = v["fl"] or {}
     RECIPES.update(d)
+def targets(g, c, **t):
+    """edit the target combinator of row c, as its window lets a player do. Names with _ for -"""
+    for n, v in t.items():
+        n = n.replace("_", "-")
+        r = g.lua(f"local k=S.find_entity('constant-combinator',{{-16.5,{c+.5}}}) local s=k.get_or_create_control_behavior().get_section(1) local free for i=1,60 do local f=s.get_slot(i) if f.value and f.value.name=='{n}' then free=i break elseif not f.value and not free then free=i end end s.set_slot(free,{{value={{type='item',name='{n}',quality='normal'}},min={v}}}) rcon.print(free)")
+def table(g, secs, keys, step=600):
+    h = Hand(g)
+    for _ in range(int(secs//step)):
+        g.run(step); st = h.stock(); print(g.clock(), ' '.join(f"{k}={st.get(k,0)}" for k in keys), g.lua("rcon.print(F.current_research and F.current_research.name..' '..string.format('%.2f',F.research_progress) or 'NO RESEARCH')"), flush=True)
+def bring(g, want, limit=14400):
+    """wait till the network holds all of want"""
+    c = " and ".join(f"n.get_item_count('{k}')>={v}" for k, v in want.items())
+    return g.until(f"(function() local n=S.find_logistic_network_by_position({{8,8}},F) return {c} end)()", limit, 20, str(want))
+def tidy(g, b, x0=-60, x1=-14, y0=2, y1=33):
+    """order out combinators and poles of an earlier drawing that this one no longer holds: a stale column still votes"""
+    keep = " ".join(f"['{e['name']} {e['position']['x']:g} {e['position']['y']:g}']=1," for e in b.ents if x0 <= e["position"]["x"] <= x1)
+    r = g.lua(f"local K={{{keep}}} local n=0 for _,e in pairs(S.find_entities_filtered{{area={{{{{x0},{y0}}},{{{x1},{y1}}}}},force=F,type={{'decider-combinator','arithmetic-combinator','constant-combinator'}}}}) do if not K[string.format('%s %g %g',e.name,e.position.x,e.position.y)] then e.order_deconstruction(F) n=n+1 end end rcon.print(n)")
+    print("tidied", r)
