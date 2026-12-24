@@ -182,13 +182,14 @@ exec(open(os.path.join(HERE, "north.py")).read().split("import design as D\n")[1
 # the order the stages are built in: each one's poles stand on those of the stages before it
 ORDER = "kit boil power1 port1 mall1 trunk1 iron2 plate2 mall0 mall2a mall2l mall2d coal1 iron2d iron2e port3 trunk2 copper2 platecu2 copper2d iron2b coaltap coal2 sticks quarry mall2b iron3 iron3d plate3 gearfeed mall2c mall3 copper2b power2 mall4 iron1 iron1d plate1 sci0 red green labs0 labs1 labs2 labs3 st0 gearbox port4 trunks coal3 steel taps0 copper1 platecu1 iron4 iron4d plate4 iron4e".split(); ORDER += [s for s in NORTH if s not in ORDER]
 w.stages = ORDER + [s for s in w.stages if s not in ORDER]
-SMALL = "gearfeed quarry mall2b mall2c mall3 mall4 st0 gearbox power2 sci0 labs0 red green labs1 labs2 labs3 iron3 iron3d copper2b coal3 steel iron4 iron4d iron4e copper1 iron1 iron1d".split() + [s for s in NORTH if s not in ("wells", "port4")]      # wired with small poles: the kit has 93 medium ones
+SMALL = "gearfeed quarry mall2b mall2c mall3 mall4 st0 gearbox power2 sci0 labs0 red green labs1 labs2 labs3 iron3 iron3d copper2b coal3 steel iron4 iron4d iron4e copper1 iron1 iron1d".split() + [s for s in NORTH if s not in ("port4",)]      # wired with small poles: the kit has 93 medium ones
 def finish():
     for st in w.stages[1:]: w.begin(st); w.poles(SP if st in SMALL else MP)
 if __name__ == "__main__":
     # the bench at 32,-1 with an arm for what it makes later: the belt bench's own arm stops while there are 120 belts
     _f = ["gun-turret", "firearm-magazine", "iron-chest", "steel-chest", FAST]; _q = lambda q: json.dumps([{"comparator": "=", "index": i + 1, "name": n, "quality": "normal"} for i, n in enumerate(q)], separators=(",", ":")); open(os.path.join(HERE, "out", "t31.fkp"), "w").write("fkp 3 t31\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 32,-3 S use_filters=true filters='" + _q(_f) + "'\ne s/m1 long-handed-inserter 32,1 S use_filters=true filters='" + _q((G_, C_)) + "'\n")
     print("drills", n2)
+    open(os.path.join(HERE, "out", "cable.fkp"), "w").write("fkp 3 cable\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 31,8 N connect_to_logistic_network=true logistic_condition='" + json.dumps({"comparator": "<", "constant": 400, "first_signal": {"name": "copper-cable", "type": "item"}}, separators=(",", ":")) + "'\n")      # cable for the platform's floor
     finish()
     for st in w.stages[1:]: print(st, w.write(st), dict(w.count([st])))
     w.show(-20, 20, 62, 92) if "-m" in sys.argv else None

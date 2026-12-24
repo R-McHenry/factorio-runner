@@ -46,22 +46,24 @@ from rg
 {GREEN2}
 ]
 [ # oil and what stands on it
-  when made pipe-to-ground >= 60 and research oil-gathering
+  when made pipe-to-ground >= 40 and research oil-gathering
   recipe @58,-1 assembling-machine-1 pumpjack
-  research gun-turret engine
+  research gun-turret
   w: paste out/wells.fkp @0,0 ghosts
   g: paste out/gas.fkp @0,0 ghosts
   wa: paste out/water.fkp @0,0 ghosts
   when made pumpjack >= 3
-  recipe @58,-1 assembling-machine-1 pipe-to-ground
+  recipe @58,-1 assembling-machine-1 roboport      # the bench rests: a recipe it has no red circuits for
   when research oil-processing
   recipe @58,-1 assembling-machine-1 oil-refinery
-  research plastics advanced-circuit sulfur-processing chemical-science-pack flammables
+  game --file challenge/queue.lua gun-turret engine plastics advanced-circuit sulfur-processing chemical-science-pack flammables
   r: paste out/refine.fkp @0,0 ghosts
   when made oil-refinery >= 2
   recipe @58,-1 assembling-machine-1 chemical-plant
   when made chemical-plant >= 9
-  recipe @58,-1 assembling-machine-1 roboport      # a recipe it has no red circuits for: the bench rests
+  recipe @58,-1 assembling-machine-1 pipe-to-ground
+  when made pipe-to-ground >= 90
+  recipe @58,-1 assembling-machine-1 roboport
 ]
 [ # circuits, engines, blue packs
   when built p4 and built st
@@ -77,7 +79,7 @@ from rg
 ]
 [ # blue studies
   when research chemical-science-pack
-  research advanced-material-processing advanced-oil-processing modules speed-module concrete lubricant electric-engine processing-unit battery robotics logistic-robotics low-density-structure
+  research advanced-material-processing concrete advanced-oil-processing modules speed-module lubricant electric-engine processing-unit battery robotics logistic-robotics low-density-structure
   when research robotics
   research advanced-material-processing-2 rocket-fuel rocket-silo
 ]
@@ -105,14 +107,13 @@ from rg
   at +20s
   when have sulfur >= 45
   carry sulfur 45 in @30,-74 --name iron-chest
-  at +20s
 ]
 [ # concrete all the while
   when research concrete and built bl
   co: paste out/concrete.fkp @0,0 ghosts
 ]
 [ # speed modules: the three wells first, then red circuits, then red packs
-  when research speed-module and made chemical-plant >= 9
+  when research speed-module and made chemical-plant >= 9 and made pipe-to-ground >= 90
   upgrade @58,-1 assembling-machine-1 assembling-machine-2
   at +60s
   recipe @58,-1 assembling-machine-2 speed-module
@@ -136,6 +137,9 @@ from rg
   when research rocket-fuel and made iron-chest >= 14
   fo: paste out/found.fkp @0,0 ghosts
   sb: paste out/silob.fkp @0,0 ghosts
+  remove 31,8,31,8
+  at +30s
+  paste out/cable.fkp @0,0 force
 ]
 [ when built sb
   when have steel-plate >= 334
@@ -159,7 +163,6 @@ from rg
   at +20s
   when have concrete >= 334
   carry concrete 334 in @56,-27 --name iron-chest
-  at +20s
 ]
 [ when built sb
   when have electric-engine-unit >= 40
@@ -176,7 +179,6 @@ from rg
   at +20s
   when have electric-engine-unit >= 40
   carry electric-engine-unit 40 in @56,-28 --name iron-chest
-  at +20s
 ]
 [ when built sb
   when have processing-unit >= 40
@@ -197,7 +199,6 @@ from rg
   when built fo
   when have processing-unit >= 20
   carry processing-unit 20 in @56,-11 --name iron-chest
-  at +20s
 ]
 [ when built fo
   when have steel-plate >= 20
@@ -220,7 +221,6 @@ from rg
   at +20s
   when have steel-plate >= 200
   carry steel-plate 200 in @50,-14 --name iron-chest
-  at +20s
 ]
 [ when built fo
   when have copper-cable >= 50
@@ -294,13 +294,12 @@ from rg
   at +20s
   when have copper-cable >= 50
   carry copper-cable 50 in @50,-14 --name iron-chest
-  at +20s
 ]
 [ when made rocket-silo >= 1
   si: paste out/silo.fkp @0,0 ghosts
 ]
 [ when research rocket-silo
-  game --file ../fk/library/platform.lua create name=P
+  game --file fk/library/platform.lua create name=P
 ]
 [ # fast hands: the kit's twenty are gone
   when research fast-inserter
