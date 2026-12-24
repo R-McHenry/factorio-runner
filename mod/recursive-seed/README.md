@@ -1,6 +1,6 @@
 # recursive-seed
 
-A small mod for Factorio 2.1 (Space Age or not) with two things that let a blueprint lay blueprints.
+A small mod for Factorio 2.1 (played here with Space Age on; not tried without) with two things that let a blueprint lay blueprints.
 
 **Blueprint deployer**: a chest of one slot for a blueprint, a book or a deconstruction planner. Wired signals tell it what to do:
 
