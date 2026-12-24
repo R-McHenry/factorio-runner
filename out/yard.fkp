@@ -18,6 +18,8 @@ e yard16 medium-electric-pole -20,-16
 e yard17 medium-electric-pole -16,-12
 e kit13 medium-electric-pole -10,-14
 e s120 medium-electric-pole -10,-8
+e blu317 medium-electric-pole -26,-19
 w 0 copper yard17 yard16
 w 0 copper yard17 kit13
+w 0 copper yard16 blu317
 w 0 copper yard17 s120

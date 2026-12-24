@@ -1,0 +1,22 @@
+fkp 3 eng2
+e eng21 requester-chest -28,-30 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":80,"index":3,"name":"pipe","quality":"normal"}],"index":1}]}'
+e eng22 assembling-machine-2 -28,-33 recipe=engine-unit
+e eng23 inserter -28,-31 S
+e eng24 inserter -30,-33 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"engine-unit","type":"item"}}'
+e eng25 assembling-machine-2 -25,-30 recipe=engine-unit
+e eng26 inserter -27,-30 W
+e eng27 inserter -25,-28 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"engine-unit","type":"item"}}'
+e eng28 assembling-machine-2 -28,-27 recipe=engine-unit
+e eng29 inserter -28,-29
+e eng210 inserter -26,-27 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"engine-unit","type":"item"}}'
+e eng211 assembling-machine-2 -31,-30 recipe=engine-unit
+e eng212 inserter -29,-30 E
+e eng213 inserter -31,-32 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"engine-unit","type":"item"}}'
+e eng214 passive-provider-chest -25,-27
+e eng215 passive-provider-chest -31,-33
+e eng216 medium-electric-pole -30,-32
+e eng217 medium-electric-pole -26,-28
+e fnd310 medium-electric-pole -27,-36
+w 0 copper eng216 fnd310
+w 0 copper eng217 eng216
+w 0 copper eng217 fnd310

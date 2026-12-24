@@ -1,0 +1,26 @@
+fkp 3 grn2
+e grn21 requester-chest -19,-29 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"inserter","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"transport-belt","quality":"normal"}],"index":1}]}'
+e grn22 assembling-machine-2 -19,-32 recipe=logistic-science-pack
+e grn23 inserter -19,-30 S
+e grn24 inserter -21,-32 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e grn25 assembling-machine-2 -16,-29 recipe=logistic-science-pack
+e grn26 inserter -18,-29 W
+e grn27 inserter -16,-27 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e grn28 assembling-machine-2 -19,-26 recipe=logistic-science-pack
+e grn29 inserter -19,-28
+e grn210 inserter -17,-26 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e grn211 assembling-machine-2 -22,-29 recipe=logistic-science-pack
+e grn212 inserter -20,-29 E
+e grn213 inserter -22,-31 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e grn214 passive-provider-chest -16,-26
+e grn215 passive-provider-chest -22,-32
+e grn216 medium-electric-pole -21,-31
+e grn217 medium-electric-pole -17,-27
+e fnd1116 medium-electric-pole -12,-29
+e fnd1117 medium-electric-pole -16,-34
+e eng217 medium-electric-pole -26,-28
+w 0 copper grn217 fnd1116
+w 0 copper grn217 grn216
+w 0 copper grn216 fnd1117
+w 0 copper grn216 eng217
+w 0 copper grn217 fnd1117

@@ -1,0 +1,25 @@
+fkp 3 red2
+e red21 requester-chest -32,-9 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":30,"index":4,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e red22 assembling-machine-2 -32,-12 recipe=automation-science-pack
+e red23 inserter -32,-10 S
+e red24 inserter -34,-12 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e red25 assembling-machine-2 -29,-9 recipe=automation-science-pack
+e red26 inserter -31,-9 W
+e red27 inserter -29,-7 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e red28 assembling-machine-2 -32,-6 recipe=automation-science-pack
+e red29 inserter -32,-8
+e red210 inserter -30,-6 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e red211 assembling-machine-2 -35,-9 recipe=inserter
+e red212 inserter -33,-9 E
+e red213 inserter -35,-11 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"inserter","type":"item"}}'
+e red214 passive-provider-chest -29,-6
+e red215 passive-provider-chest -35,-12
+e red216 medium-electric-pole -34,-11
+e red217 medium-electric-pole -30,-7
+e prod16 medium-electric-pole -25,-7
+e blu217 medium-electric-pole -36,-15
+e prod217 medium-electric-pole -39,-6
+w 0 copper red216 blu217
+w 0 copper red217 prod16
+w 0 copper red217 red216
+w 0 copper red216 prod217
