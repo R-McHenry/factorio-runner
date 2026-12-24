@@ -1,0 +1,2 @@
+-- take back a decon order: surface= x= y=
+for _,e in pairs(game.surfaces[ARGS.kv.surface].find_entities_filtered{position={tonumber(ARGS.kv.x)+.5,tonumber(ARGS.kv.y)+.5},radius=.6}) do if e.to_be_deconstructed() then e.cancel_deconstruction('player') end local c='' local v=e.get_inventory(1) if v then for _,q in pairs(v.get_contents()) do c=c..q.name..'='..q.count..' ' end end rcon.print(e.name..' '..c) end

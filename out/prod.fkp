@@ -1,0 +1,59 @@
+fkp 3 prod
+w 0 copper oil2/3319 prod/4891
+w 0 copper oil2/3319 prod/4888
+w 0 copper iron2p/3648 prod/4887
+w 0 copper prod/4888 prod/4890
+w 0 copper prod/4888 prod/4889
+w 0 copper prod/4889 prod/4890
+e oil2/3319 big-electric-pole 124,-21
+e iron2p/3648 big-electric-pole 100,-28
+e prod/4842 requester-chest 102,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"iron-stick","quality":"normal"}],"index":1}]}'
+e prod/4843 fast-inserter 103,-32 W filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"},{"comparator":"=","index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":3,"name":"iron-stick","quality":"normal"}]' use_filters=true
+e prod/4844 assembling-machine-2 105,-32 recipe=rail
+e prod/4845 fast-inserter 107,-32 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rail","type":"item"}}'
+e prod/4846 passive-provider-chest 108,-32
+e prod/4847 requester-chest 112,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e prod/4848 fast-inserter 113,-32 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e prod/4849 assembling-machine-2 115,-32 recipe=iron-stick
+e prod/4850 fast-inserter 117,-32 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"iron-stick","type":"item"}}'
+e prod/4851 passive-provider-chest 118,-32
+e prod/4852 requester-chest 122,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"stone-brick","quality":"normal"}],"index":1}]}'
+e prod/4853 fast-inserter 123,-32 W filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","index":3,"name":"stone-brick","quality":"normal"}]' use_filters=true
+e prod/4854 assembling-machine-2 125,-32 recipe=electric-furnace
+e prod/4855 fast-inserter 127,-32 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"electric-furnace","type":"item"}}'
+e prod/4856 passive-provider-chest 128,-32
+e prod/4857 requester-chest 102,-28 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e prod/4858 fast-inserter 103,-28 W filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"}]' use_filters=true
+e prod/4859 assembling-machine-2 105,-28 recipe=productivity-module
+e prod/4860 fast-inserter 107,-28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"productivity-module","type":"item"}}'
+e prod/4861 passive-provider-chest 108,-28
+e prod/4862 requester-chest 112,-28 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e prod/4863 fast-inserter 113,-28 W filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"}]' use_filters=true
+e prod/4864 assembling-machine-2 115,-28 recipe=productivity-module
+e prod/4865 fast-inserter 117,-28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"productivity-module","type":"item"}}'
+e prod/4866 passive-provider-chest 118,-28
+e prod/4867 requester-chest 122,-28 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"rail","quality":"normal"},{"comparator":"=","count":4,"index":2,"name":"electric-furnace","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"productivity-module","quality":"normal"}],"index":1}]}'
+e prod/4868 fast-inserter 123,-28 W filters='[{"comparator":"=","index":1,"name":"rail","quality":"normal"},{"comparator":"=","index":2,"name":"electric-furnace","quality":"normal"},{"comparator":"=","index":3,"name":"productivity-module","quality":"normal"}]' use_filters=true
+e prod/4869 assembling-machine-2 125,-28 recipe=production-science-pack
+e prod/4870 fast-inserter 127,-28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"production-science-pack","type":"item"}}'
+e prod/4871 passive-provider-chest 128,-28
+e prod/4872 requester-chest 102,-24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"rail","quality":"normal"},{"comparator":"=","count":4,"index":2,"name":"electric-furnace","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"productivity-module","quality":"normal"}],"index":1}]}'
+e prod/4873 fast-inserter 103,-24 W filters='[{"comparator":"=","index":1,"name":"rail","quality":"normal"},{"comparator":"=","index":2,"name":"electric-furnace","quality":"normal"},{"comparator":"=","index":3,"name":"productivity-module","quality":"normal"}]' use_filters=true
+e prod/4874 assembling-machine-2 105,-24 recipe=production-science-pack
+e prod/4875 fast-inserter 107,-24 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"production-science-pack","type":"item"}}'
+e prod/4876 passive-provider-chest 108,-24
+e prod/4877 requester-chest 112,-24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"rail","quality":"normal"},{"comparator":"=","count":4,"index":2,"name":"electric-furnace","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"productivity-module","quality":"normal"}],"index":1}]}'
+e prod/4878 fast-inserter 113,-24 W filters='[{"comparator":"=","index":1,"name":"rail","quality":"normal"},{"comparator":"=","index":2,"name":"electric-furnace","quality":"normal"},{"comparator":"=","index":3,"name":"productivity-module","quality":"normal"}]' use_filters=true
+e prod/4879 assembling-machine-2 115,-24 recipe=production-science-pack
+e prod/4880 fast-inserter 117,-24 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"production-science-pack","type":"item"}}'
+e prod/4881 passive-provider-chest 118,-24
+e prod/4882 requester-chest 122,-24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e prod/4883 inserter 123,-24 W
+e prod/4884 electric-furnace 125,-24
+e prod/4885 inserter 127,-24 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"stone-brick","type":"item"}}'
+e prod/4886 passive-provider-chest 128,-24
+e prod/4887 medium-electric-pole 104,-26
+e prod/4888 medium-electric-pole 124,-30
+e prod/4889 medium-electric-pole 116,-30
+e prod/4890 medium-electric-pole 116,-26
+e prod/4891 medium-electric-pole 125,-21

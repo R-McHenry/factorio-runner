@@ -49,3 +49,16 @@ for k in range(10):
         except Clash: print('no drill', x, y)
 W.autopole(g); W.connect(g); trim(g)
 W.variants['pole433'] = ['fkp 3 pole433', 'e bp433 big-electric-pole 433,-146']; W.flush()
+# ==== p34: production science from robots: rails, furnaces, modules, packs; each a machine between an asking and a giving chest
+g = 'prod'
+def cell(g, x, y, recipe, out, n, **r):
+    """asking chest x,y; hand; machine at x+3; hand; giving chest x+6"""
+    ask_ = W.add(g, 'requester-chest', x, y, **reqs(**r)); hand(g, x + 1, y, 'W', 'fast-inserter', **ing(recipe)); W.add(g, A2, x + 3, y, recipe=recipe)
+    hand(g, x + 5, y, 'W', 'fast-inserter', **limit(out, n)); W.add(g, 'passive-provider-chest', x + 6, y)
+for i, (rc, out, n, r) in enumerate((('rail', 'rail', 1000, dict(stone=100, steel_plate=100, iron_stick=100)), ('iron-stick', 'iron-stick', 500, dict(iron_plate=100)), ('electric-furnace', 'electric-furnace', 20, dict(steel_plate=40, advanced_circuit=20, stone_brick=40)),
+        ('productivity-module', 'productivity-module', 20, dict(advanced_circuit=40, electronic_circuit=40)), ('productivity-module', 'productivity-module', 20, dict(advanced_circuit=40, electronic_circuit=40)),
+        ('production-science-pack', 'production-science-pack', 1000, dict(rail=200, electric_furnace=4, productivity_module=4)), ('production-science-pack', 'production-science-pack', 1000, dict(rail=200, electric_furnace=4, productivity_module=4)), ('production-science-pack', 'production-science-pack', 1000, dict(rail=200, electric_furnace=4, productivity_module=4)))):
+    cell(g, 102 + 10 * (i % 3), -32 + 4 * (i // 3), rc, out, n, **r)
+W.add(g, 'requester-chest', 122, -24, **reqs(stone=100)); hand(g, 123, -24, 'W'); W.add(g, 'electric-furnace', 125, -24); hand(g, 127, -24, 'W', **limit('stone-brick', 2000)); W.add(g, 'passive-provider-chest', 128, -24)
+W.autopole(g); W.connect(g); trim(g)
+g = 'cuport'; W.add(g, 'roboport', 102, -61); W.autopole(g); W.connect(g); trim(g)      # the copper furnaces' chests lay outside every port's logistic range

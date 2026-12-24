@@ -1,16 +1,16 @@
 fkp 3 cu4p
-w 0 copper cu4p/4040 cu4p/4041
 w 0 copper cu4p/4040 iron2p/3647
+w 0 copper cu4p/4040 cu4p/4041
 w 0 copper cu4p/4041 cu4p/4042
-w 0 copper cu4p/4041 cu4p/4053
+w 0 copper cu4p/4041 cu4p/4054
 w 0 copper cu4p/4042 cu4p/4043
 w 0 copper cu4p/4043 cu4p/4052
 w 0 copper cu4p/4043 cu4p/4044
 w 0 copper cu4p/4044 cu4p/4045
 w 0 copper cu4p/4045 cu4p/4046
-w 0 copper cu4p/4045 cu4p/4054
+w 0 copper cu4p/4045 cu4p/4055
 w 0 copper cu4p/4046 cu4p/4047
-w 0 copper cu4p/4047 cu4p/4055
+w 0 copper cu4p/4047 cu4p/4053
 w 0 copper cu4p/4047 cu4p/4048
 w 0 copper cu4p/4048 cu4p/4049
 w 0 copper cu4p/4048 cu4p/4056
@@ -31,14 +31,14 @@ e cu4p/4043 big-electric-pole 322,-131
 e cu4p/4044 big-electric-pole 348,-146
 e cu4p/4045 big-electric-pole 377,-146
 e cu4p/4046 big-electric-pole 406,-146
-e cu4p/4047 big-electric-pole 435,-146
+e cu4p/4047 big-electric-pole 433,-146
 e cu4p/4048 big-electric-pole 464,-146
 e cu4p/4049 big-electric-pole 493,-146
 e cu4p/4050 big-electric-pole 518,-153
 e cu4p/4051 medium-electric-pole 521,-153
 e cu4p/4052 medium-electric-pole 325,-131
-e cu4p/4053 medium-electric-pole 297,-84
-e cu4p/4054 medium-electric-pole 376,-152
-e cu4p/4055 medium-electric-pole 432,-152
+e cu4p/4053 medium-electric-pole 432,-152
+e cu4p/4054 medium-electric-pole 297,-85
+e cu4p/4055 medium-electric-pole 376,-152
 e cu4p/4056 medium-electric-pole 471,-151
 e cu4p/4057 medium-electric-pole 472,-152
