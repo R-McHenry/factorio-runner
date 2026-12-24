@@ -1,0 +1,2 @@
+fkp 3 mk_passive-provider-chest_30
+e mk_passive-provider-chest_30/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"passive-provider-chest","type":"item"}}'

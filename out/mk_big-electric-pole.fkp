@@ -1,2 +1,0 @@
-fkp 3 mk_big-electric-pole
-e mk_big-electric-pole/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":13,"first_signal":{"name":"big-electric-pole","type":"item"}}'

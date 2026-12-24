@@ -15,7 +15,7 @@ on keep2 repeat 1m when alert no-research and research concrete do research rese
   recipe @19,31 assembling-machine-2 pumpjack
   at +8s
   paste inserter @18,29 N ghosts
-  paste out/mk_pumpjack.fkp @0,0 ghosts
+  paste out/mk_pumpjack_3.fkp @0,0 ghosts
   when have pumpjack >= 3
   w: paste out/wells.fkp @0,0 ghosts force
   request @18,28 requester-chest copper-plate=40 iron-plate=60 pipe=40
@@ -23,7 +23,7 @@ on keep2 repeat 1m when alert no-research and research concrete do research rese
   recipe @19,31 assembling-machine-2 pipe-to-ground
   at +8s
   paste inserter @18,29 N ghosts
-  paste out/mk_pipe-to-ground.fkp @0,0 ghosts
+  paste out/mk_pipe-to-ground_10.fkp @0,0 ghosts
   when have pipe-to-ground >= 10
   when research oil-processing
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 pipe=40 stone-brick=40
@@ -31,14 +31,14 @@ on keep2 repeat 1m when alert no-research and research concrete do research rese
   recipe @19,31 assembling-machine-2 oil-refinery
   at +8s
   paste inserter @18,29 N ghosts
-  paste out/mk_oil-refinery.fkp @0,0 ghosts
+  paste out/mk_oil-refinery_2.fkp @0,0 ghosts
   when have oil-refinery >= 2
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=20 iron-gear-wheel=20 electronic-circuit=20 pipe=20
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 chemical-plant
   at +8s
   paste inserter @18,29 N ghosts
-  paste out/mk_chemical-plant.fkp @0,0 ghosts
+  paste out/mk_chemical-plant_6.fkp @0,0 ghosts
   when have chemical-plant >= 6
   r: paste out/refine.fkp @0,0 ghosts force
   when research advanced-circuit

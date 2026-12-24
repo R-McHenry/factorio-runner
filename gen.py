@@ -143,8 +143,8 @@ def asks(item,**extra):
     return r
 def mk(item,n,machine="assembling-machine-2",stop=None,hand="inserter",**extra):
     """plan lines: the mall's free arm (M1 S) makes an item until n are in store; its output hand stops there too"""
-    l=L("mk_"+item); l.hand(21,30,"W",limit=(item,stop or n)); l.raw()
-    return "request @18,28 requester-chest "+" ".join(f"{k}={v}" for k,v in asks(item,**extra).items())+"\n  "+swap(18,28,"S",machine,item,kind=hand)+f"\n  paste out/mk_{item}.fkp @0,0 ghosts\n  when have {item} >= {n}"
+    nm=f"mk_{item}_{stop or n}"; l=L(nm); l.hand(21,30,"W",limit=(item,stop or n)); l.raw()
+    return "request @18,28 requester-chest "+" ".join(f"{k}={v}" for k,v in asks(item,**extra).items())+"\n  "+swap(18,28,"S",machine,item,kind=hand)+f"\n  paste out/{nm}.fkp @0,0 ghosts\n  when have {item} >= {n}"
 # each stage starts from the registers the stage before it left, so a script may be run again
 import sys,atexit,glob,re as _re,shutil
 STAGE=_re.match(r"(s\d+[a-z]?)",os.path.basename(sys.argv[0] or ""))

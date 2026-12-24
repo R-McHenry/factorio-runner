@@ -1,0 +1,2 @@
+fkp 3 mk_pipe-to-ground_50
+e mk_pipe-to-ground_50/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"pipe-to-ground","type":"item"}}'

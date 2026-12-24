@@ -1,2 +1,0 @@
-fkp 3 mk_fast-inserter
-e mk_fast-inserter/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"fast-inserter","type":"item"}}'

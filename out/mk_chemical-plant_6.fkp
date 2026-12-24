@@ -1,0 +1,2 @@
+fkp 3 mk_chemical-plant_6
+e mk_chemical-plant_6/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"chemical-plant","type":"item"}}'

@@ -1,2 +1,0 @@
-fkp 3 mk_storage-tank
-e mk_storage-tank/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"storage-tank","type":"item"}}'

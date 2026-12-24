@@ -21,8 +21,8 @@ W={
     arms={"N":(A2,"iron-gear-wheel"),"E":(A2,"gun-turret"),"S":(A2,"space-platform-foundation"),"W":(A2,"fast-inserter")},give=["NE"],
     out={"Ea":("gun-turret",40),"Sa":("space-platform-foundation",300),"Wb":("fast-inserter",60)}),
 }
-W["b2"]=W["b3"]=dict(req={"iron-plate":20,"steel-plate":20,"iron-gear-wheel":20,"advanced-circuit":12,"sulfur":8},
-    arms={"N":(A2,"pipe"),"E":(A2,"engine-unit"),"W":(A2,"engine-unit"),"S":(A2,"chemical-science-pack")},give=["NE","NW","ES","WS"],out={"Sa":("chemical-science-pack",200)})
+W["b2"]=dict(req={"engine-unit":16,"advanced-circuit":24,"sulfur":8},arms={k:(A2,"chemical-science-pack") for k in "NESW"},out={k:("chemical-science-pack",200) for k in ("Ea","Sa","Wb","Nb")})
+W["b3"]=dict(req={"iron-plate":20,"steel-plate":20,"iron-gear-wheel":20},arms={"N":(A2,"pipe"),"E":(A2,"engine-unit"),"W":(A2,"engine-unit"),"S":(A2,"engine-unit")},give=["NE","NW","ES"],out={k:("engine-unit",100) for k in ("Ea","Sa","Wb")})
 PACKS=["automation","logistic","chemical","space","military","production","utility","agricultural","metallurgic","electromagnetic","cryogenic"]
 if __name__=="__main__":
     l=L("east"); l.add("roboport",63,33)
@@ -34,3 +34,45 @@ if __name__=="__main__":
     for (x,y),(hx,hy),d in (((7,-1),(5,-1),"W"),((1,7),(1,5),"N"),((-1,-7),(-1,-5),"S")): l.add("lab",cx+x,cy+y); l.hand(cx+hx,cy+hy,d); 
     l.pole(cx+5,cy+1); l.pole(cx+3,cy+5); l.pole(cx-3,cy-5); l.save()
     print({n:len([e for e in open(f"{H}/out/w_{n}.fkp") if e.startswith("e ")]) for n in SITE})
+    l=L("silofeed")
+    for y,i in ((10,"low-density-structure"),(12,"processing-unit"),(14,"rocket-fuel")): l.req(44,y,{i:50})
+    l.raw()
+    plan("s09",'''# Stage 9: requester chests, the east street, quality modules, rounds and the packs behind them.
+from s08
+on keep repeat 1m when alert no-research do research quality-module logistic-system gun-turret efficiency-module military military-2 stone-wall military-science-pack productivity-module physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 space-platform-thruster logistics-2 railway planet-discovery-fulgora production-science-pack utility-science-pack physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 worker-robots-storage-1 landfill planet-discovery-gleba research-speed-3 research-speed-4 quality-module-2 physical-projectile-damage-5 weapon-shooting-speed-5 automation-3
+on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
+on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
+[
+  request @20,2 cargo-landing-pad space-science-pack=1000
+  {{mk('assembling-machine-1',26)}}
+  {{mk('assembling-machine-2',35)}}
+  {{mk('inserter',50)}}
+  {{mk('fast-inserter',45)}}
+  {{mk('medium-electric-pole',45,copper_cable=40)}}
+  {{mk('passive-provider-chest',15)}}
+  {{mk('logistic-robot',50)}}
+  carry logistic-robot 50 in @18,48
+  when research logistic-system
+  {{mk('steel-chest',30)}}
+  {{mk('requester-chest',13)}}
+  paste out/east.fkp @0,0 ghosts force
+  paste out/w_rc2.fkp @0,0 ghosts force
+  paste out/w_mods.fkp @0,0 ghosts force
+  paste out/w_b2.fkp @0,0 ghosts force
+  paste out/w_b3.fkp @0,0 ghosts force
+  paste out/w_mil.fkp @0,0 ghosts force
+  decon 44,10,44,14
+  at +20s
+  paste out/silofeed.fkp @0,0 ghosts
+  paste out/w_lds2.fkp @0,0 ghosts force
+  paste out/w_parts.fkp @0,0 ghosts force
+  paste out/w_purple.fkp @0,0 ghosts force
+  w: paste out/w_yellow.fkp @0,0 ghosts force
+  {{mk('lab',7)}}
+  z: paste out/w_lab2.fkp @0,0 ghosts force
+  when built w and built z
+  save s09
+  stop
+]
+end +600m
+''')

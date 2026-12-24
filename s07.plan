@@ -8,14 +8,14 @@ on keep repeat 1m when alert no-research do research fast-inserter advanced-mate
   recipe @19,31 assembling-machine-2 long-handed-inserter
   at +8s
   paste inserter @18,29 N ghosts
-  paste out/mk_long-handed-inserter.fkp @0,0 ghosts
+  paste out/mk_long-handed-inserter_20.fkp @0,0 ghosts
   when have long-handed-inserter >= 20
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=24 stone-brick=40
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 steel-furnace
   at +8s
   paste inserter @18,29 N ghosts
-  paste out/mk_steel-furnace.fkp @0,0 ghosts
+  paste out/mk_steel-furnace_6.fkp @0,0 ghosts
   when have steel-furnace >= 6
   s: paste out/steel6.fkp @0,0 ghosts force
   paste out/plastic.fkp @0,0 ghosts
@@ -34,14 +34,14 @@ on keep repeat 1m when alert no-research do research fast-inserter advanced-mate
   recipe @19,31 assembling-machine-2 electric-mining-drill
   at +8s
   paste inserter @18,29 N ghosts
-  paste out/mk_electric-mining-drill.fkp @0,0 ghosts
+  paste out/mk_electric-mining-drill_11.fkp @0,0 ghosts
   when have electric-mining-drill >= 11
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=24 stone-brick=40
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 steel-furnace
   at +8s
   paste inserter @18,29 N ghosts
-  paste out/mk_steel-furnace.fkp @0,0 ghosts
+  paste out/mk_steel-furnace_28.fkp @0,0 ghosts
   when have steel-furnace >= 28
   paste out/iron3.fkp @0,0 ghosts force
   upgrade @-5,77 stone-furnace steel-furnace
@@ -66,7 +66,7 @@ on keep repeat 1m when alert no-research do research fast-inserter advanced-mate
   recipe @19,31 assembling-machine-2 steel-chest
   at +8s
   paste inserter @18,29 N ghosts
-  paste out/mk_steel-chest.fkp @0,0 ghosts
+  paste out/mk_steel-chest_16.fkp @0,0 ghosts
   when have steel-chest >= 16
   a: paste out/steam.fkp @0,0 ghosts force
   b: paste out/oil2.fkp @0,0 ghosts force

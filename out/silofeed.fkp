@@ -1,0 +1,4 @@
+fkp 3 silofeed
+e silofeed/1 requester-chest 44,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"low-density-structure","quality":"normal"}],"index":1}]}'
+e silofeed/2 requester-chest 44,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"processing-unit","quality":"normal"}],"index":1}]}'
+e silofeed/3 requester-chest 44,14 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
