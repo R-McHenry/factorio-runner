@@ -64,7 +64,17 @@ Drawings: `python make_ship.py s1|s9|s11|s12|s13` (in `challenge/`), written to 
 `play_all.sh` ran from an empty start at 21:21. I put right four things by hand while it ran, and each is now in the script: the last assemblers were never ordered, poles and pipes ran out twice, and floor ghosts were forgotten. It stood at stage `s12` at game hour 34 (first run: 25) with the better modules in by about hour 43 (first run: 50).
 `play_stone.sh` then smelted too much stone, because it looked only every ten game minutes; it now looks every minute. From there the replay was steered by hand to hour 75 (66 technologies, 780 military packs, 1,310 bricks unspent). **There I stopped its server to free the processor, and stopping does not save: the game is lost.** `fk sim save NAME --folder .game/X` comes first.
 
-**Second replay (game `whole`), `play.sh` from nothing:** the first try stood still from hour 6: nine better assemblers, the blue-pack machine among them, were never built because their builder had run out of plain assemblers. The script now orders those too. The second try started at 22:57; see below for how far it got.
+**Second replay (game `whole`): `play.sh` from nothing, no hand on it.** Two false starts first, both cured in the script:
+- the builder of better assemblers ran out of plain ones, so nine machines were never built and the ship stood still from hour 6;
+- the first productivity modules ate the 285 red circuits of the starting kit before advanced oil was studied. **That is a deadlock**: no cracking, so no plastic, so no red circuits, so no blue packs to study it with. Advanced oil must come first.
+
+The third start (23:03 UTC) runs clean and faster than either game before it:
+| | `main` | `again` | `whole` |
+|---|---|---|---|
+| quick north ring (`s11`) | h16 | | h7 |
+| twelve more collectors (`s12`) | h25 | h34 | h20 |
+| all better modules in | h50 | h43 | h28 |
+| stone smelted, first military packs | h50–55 | | h29 (775 stone kept for rails, 4,558 bricks) |
 
 ## What was learnt (measured in the game)
 - **A mixed ring hands things out in bunches.** 40 of one thing pass in five seconds, then none for a minute, so an ordinary hand takes a few and the machine starves beside a full hold. Big hands on what comes in bulk doubled the oil chain.
