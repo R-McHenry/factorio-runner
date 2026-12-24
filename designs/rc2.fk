@@ -1,0 +1,16 @@
+# red circuits near the yellow block: circuits from gc2, plastic from the southern oil; what circuits are left go on to the bus
+import Assembler from "machines.fk"
+import Cell3 from "cells.fk"
+c1 = Assembler<recipe=copper-cable> @(191, 5)
+c2 = Assembler<recipe=copper-cable> @(196, 5)
+rc = Stack<cell=Cell3, recipe=advanced-circuit, l=electronic-circuit, r=plastic-bar, far=copper-cable, out=advanced-circuit, n=12> @(207, 8)
+port gc: in electronic-circuit @(217, 0, n) rate=8/s
+port cu: in copper-plate @(186, 8, w) rate=3/s
+port pl: in plastic-bar @(186, 20, w) rate=3/s
+port rcout: out advanced-circuit @(186, 16, w)
+port gcout: out electronic-circuit @(186, 12, w)
+net n_cu: cu -> c1.feed, c2.feed
+net n_cab: c1.take, c2.take -> rc[0].f_in
+net n_gc: gc -> rc[0].l_in, gcout
+net n_pl: pl -> rc[0].r_in
+net n_rc: rc[-1].p_out -> rcout
