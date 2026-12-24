@@ -22,12 +22,12 @@ for a in (-34, -27, -20, -13):
 for u in (26, 30, 33, 37, 40): B.drill(beo, u, "copper-ore", OC)
 for u in (30, 33, 37, 40): B.drill(bei, u, "copper-ore", OC)
 def f3(side, p, ore, out, lim, n=3):
-    for u in (p - 2, p + 1, p + 3)[:n]: B.furnace(side, u, ore, out, lim, kind="fast-inserter" if ore == "iron-plate" else "inserter")
+    for u in (p - 2, p + 1, p + 3)[:n]: B.furnace(side, u, ore, out, lim, name="stone-furnace" if ore == "iron-ore" else "steel-furnace", kind="fast-inserter" if ore == "iron-plate" else "inserter")
 # iron melts under the bottom run, right after the drills; steel and what is made of iron stand on the way north
 for p in (-48, -41, -34, -27, -20, -13): f3(blo, p, "iron-ore", "iron-plate", FE, 3 if p < -13 else 2)
-f3(bwo, 77, "iron-plate", "steel-plate", 100); [B.furnace(bwo, u, "iron-plate", "steel-plate", 100, kind="fast-inserter") for u in (71, 73)]
+f3(bwo, 77, "iron-plate", "steel-plate", 100); [B.furnace(bwo, u, "iron-plate", "steel-plate", 100, name="steel-furnace", kind="fast-inserter") for u in (71, 73)]
 for p in (49, 56, 63): f3(beo, p, "copper-ore", "copper-plate", CU)
-B.furnace(beo, 45, "stone", "stone-brick", 50)
+B.furnace(beo, 45, "stone", "stone-brick", 50, name="steel-furnace")
 CABLE, CIRC, GEAR = 150, 100, 100
 def outer(u, rec, lim, n, fast=False, **k): B.asm(bwo, u, rec, limit=lim, tag=f"{rec}{n}", second=True, kind="fast-inserter" if fast else "inserter", **k)
 outer(68, "iron-gear-wheel", GEAR, 1, True); outer(65, "pipe", 70, 1, True); outer(61, "iron-gear-wheel", GEAR, 2, True); outer(58, "iron-gear-wheel", GEAR, 3, True)
@@ -42,7 +42,7 @@ inner(19, "chemical-science-pack", 16, 5)
 # the second mall, both sides of the north
 def mallw(u, rec, stock, ring=None, **k): B.asm(bwo, u, rec, limit=ring, stock=stock, second=True, **k)
 def malle(u, rec, stock, ring=None, **k): B.asm(beo, u, rec, limit=ring, stock=stock, second=True, **k)
-mallw(-12, "chemical-plant", 4); mallw(-9, "pumpjack", 3); mallw(-5, "oil-refinery", 2); mallw(-2, "steel-furnace", 30); mallw(2, "assembling-machine-2", 20); mallw(5, "gun-turret", 40)
+mallw(-12, "chemical-plant", 8); mallw(-9, "pumpjack", 3); mallw(-5, "oil-refinery", 2); mallw(-2, "steel-furnace", 30); mallw(2, "assembling-machine-2", 20); mallw(5, "gun-turret", 40)
 mallw(9, "firearm-magazine", 400, ring=16); mallw(12, "fast-transport-belt", 200, kind="fast-inserter"); mallw(16, "storage-tank", 4); mallw(19, "stone-wall", 100)
 malle(-2, "pipe-to-ground", 40); malle(2, "pipe", 200, tag="pipes"); malle(5, "radar", 3); malle(9, "underground-belt", 20); malle(12, "steel-chest", 20); malle(16, "splitter", 10); malle(19, "big-electric-pole", 20)
 for gx, ys, d in ((BE + 6, range(-3, 22), 1), (BW - 6, range(-13, 24), -1)):

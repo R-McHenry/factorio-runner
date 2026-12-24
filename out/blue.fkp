@@ -197,36 +197,6 @@ w 0 copper stands/medium-electric-pole@-12,1 stands/medium-electric-pole@-16,-7
 w 0 copper stands/medium-electric-pole@-12,1 stands/medium-electric-pole@-4,5
 w 0 copper stands/medium-electric-pole@4,3 stands/medium-electric-pole@8,11
 w 0 copper core.frame/medium-electric-pole@-43,75 core.frame/medium-electric-pole@-34,75
-w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
-w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
-w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
-w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
-w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
-w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
-w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
-w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
-w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
-w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@57,62
-w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
-w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
-w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
-w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
-w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
-w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
 w 0 red blue.frame/medium-electric-pole@-60,21 blue.frame/medium-electric-pole@-64,20
 w 0 red blue.frame/medium-electric-pole@-13,88 blue.frame/medium-electric-pole@-13,83
 w 0 red blue.frame/medium-electric-pole@-20,88 blue.frame/medium-electric-pole@-20,83
@@ -380,6 +350,36 @@ w 0 red blue.frame/medium-electric-pole@-6,88 blue.link/fast-inserter@-6,87
 w 0 red blue.frame/medium-electric-pole@-48,-14 blue.chem/inserter@-50,-11
 w 0 red blue.frame/medium-electric-pole@-48,-7 blue.chem/inserter@-50,-8
 w 0 red blue.frame/medium-electric-pole@-48,-7 blue.chem/inserter@-50,-4
+w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
+w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
+w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
+w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
+w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
+w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
+w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
+w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
+w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
+w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@57,62
+w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
+w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
+w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
+w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
+w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
+w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
 w 0 red core.frame/medium-electric-pole@-31,68 core.frame/medium-electric-pole@-27,70
 w 0 red core.frame/medium-electric-pole@-13,75 core.frame/medium-electric-pole@-13,70
 w 0 red core.frame/medium-electric-pole@-13,75 core.frame/medium-electric-pole@-13,80
@@ -1804,7 +1804,7 @@ e blue.chem/inserter@-50,-4 inserter -50,-4 E circuit_enabled=true circuit_condi
 e blue.chem/inserter@-50,-8 inserter -50,-8 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"plastic-bar","type":"item"},"comparator":"<","constant":2}'
 e blue.chemical-plant.h/inserter@-58,-12 inserter -58,-12 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":4,"name":"pipe","quality":"normal","comparator":"="}]'
 e blue.chemical-plant.h/inserter@-58,-13 inserter -58,-13 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":4,"name":"pipe","quality":"normal","comparator":"="}]'
-e blue.chemical-plant.h/inserter@-62,-11 inserter -62,-11 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"chemical-plant","type":"item"},"comparator":"<","constant":4}'
+e blue.chemical-plant.h/inserter@-62,-11 inserter -62,-11 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"chemical-plant","type":"item"},"comparator":"<","constant":8}'
 e blue.chemical-plant/assembling-machine-1@-60,-12 assembling-machine-1 -60,-12 recipe=chemical-plant
 e blue.chemical-science-pack5.h/inserter@-52,18 inserter -52,18 E use_filters=true filters='[{"index":1,"name":"sulfur","quality":"normal","comparator":"="},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"="},{"index":3,"name":"engine-unit","quality":"normal","comparator":"="}]'
 e blue.chemical-science-pack5.h/inserter@-52,19 inserter -52,19 E use_filters=true filters='[{"index":1,"name":"sulfur","quality":"normal","comparator":"="},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"="},{"index":3,"name":"engine-unit","quality":"normal","comparator":"="}]'
@@ -2157,6 +2157,21 @@ e blue.smelt/inserter@-58,74 inserter -58,74 W circuit_enabled=true circuit_cond
 e blue.smelt/inserter@-58,76 inserter -58,76 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":2}'
 e blue.smelt/inserter@-58,79 inserter -58,79 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":2}'
 e blue.smelt/inserter@-58,81 inserter -58,81 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":2}'
+e blue.smelt/steel-furnace@-48,46 steel-furnace -48,46
+e blue.smelt/steel-furnace@-48,48 steel-furnace -48,48
+e blue.smelt/steel-furnace@-48,51 steel-furnace -48,51
+e blue.smelt/steel-furnace@-48,53 steel-furnace -48,53
+e blue.smelt/steel-furnace@-48,55 steel-furnace -48,55
+e blue.smelt/steel-furnace@-48,58 steel-furnace -48,58
+e blue.smelt/steel-furnace@-48,60 steel-furnace -48,60
+e blue.smelt/steel-furnace@-48,62 steel-furnace -48,62
+e blue.smelt/steel-furnace@-48,65 steel-furnace -48,65
+e blue.smelt/steel-furnace@-48,67 steel-furnace -48,67
+e blue.smelt/steel-furnace@-59,72 steel-furnace -59,72
+e blue.smelt/steel-furnace@-59,74 steel-furnace -59,74
+e blue.smelt/steel-furnace@-59,76 steel-furnace -59,76
+e blue.smelt/steel-furnace@-59,79 steel-furnace -59,79
+e blue.smelt/steel-furnace@-59,81 steel-furnace -59,81
 e blue.smelt/stone-furnace@-11,94 stone-furnace -11,94
 e blue.smelt/stone-furnace@-14,94 stone-furnace -14,94
 e blue.smelt/stone-furnace@-16,94 stone-furnace -16,94
@@ -2173,22 +2188,7 @@ e blue.smelt/stone-furnace@-39,94 stone-furnace -39,94
 e blue.smelt/stone-furnace@-42,94 stone-furnace -42,94
 e blue.smelt/stone-furnace@-44,94 stone-furnace -44,94
 e blue.smelt/stone-furnace@-46,94 stone-furnace -46,94
-e blue.smelt/stone-furnace@-48,46 stone-furnace -48,46
-e blue.smelt/stone-furnace@-48,48 stone-furnace -48,48
-e blue.smelt/stone-furnace@-48,51 stone-furnace -48,51
-e blue.smelt/stone-furnace@-48,53 stone-furnace -48,53
-e blue.smelt/stone-furnace@-48,55 stone-furnace -48,55
-e blue.smelt/stone-furnace@-48,58 stone-furnace -48,58
-e blue.smelt/stone-furnace@-48,60 stone-furnace -48,60
-e blue.smelt/stone-furnace@-48,62 stone-furnace -48,62
-e blue.smelt/stone-furnace@-48,65 stone-furnace -48,65
-e blue.smelt/stone-furnace@-48,67 stone-furnace -48,67
 e blue.smelt/stone-furnace@-49,94 stone-furnace -49,94
-e blue.smelt/stone-furnace@-59,72 stone-furnace -59,72
-e blue.smelt/stone-furnace@-59,74 stone-furnace -59,74
-e blue.smelt/stone-furnace@-59,76 stone-furnace -59,76
-e blue.smelt/stone-furnace@-59,79 stone-furnace -59,79
-e blue.smelt/stone-furnace@-59,81 stone-furnace -59,81
 e blue.splitter.h/inserter@-46,17 inserter -46,17 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"splitter","type":"item"},"comparator":"<","constant":10}'
 e blue.splitter.h/inserter@-50,15 inserter -50,15 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":3,"name":"transport-belt","quality":"normal","comparator":"="}]'
 e blue.splitter.h/inserter@-50,16 inserter -50,16 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":3,"name":"transport-belt","quality":"normal","comparator":"="}]'

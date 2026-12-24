@@ -1,5 +1,5 @@
 """Compiles oil.fk round everything the rings draw. Writes out/oil_raw.fkp, which make_all.py takes in."""
-import sys; from make_blue import *
+import sys; from make_white import *
 from fk.api import *
 force(research="none"); cat = Catalog.load()
 g = read_terrain(HERE + "/ground.txt"); off = set(g.blocking())

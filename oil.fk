@@ -1,16 +1,38 @@
-# The fluid side: three wells, two refineries, water from the lake, and the chemical plants that stand on the blue ring.
-# Their solids go by the ring's own hands (make_blue.py).
+# The fluid side: three wells, two refineries, water from the lake, two crackers, the lubricant plant, the plants of the
+# blue ring (plastic, sulfur) and of the white ring (acid, battery, solid fuel, and the machines that drink).
+# Their solids go by the rings' own hands (make_blue.py, make_white.py). The refineries start on basic oil:
+# make_all.py writes that recipe in until advanced oil is known.
 import Pumpjack, Refinery, ChemPlant from "machines.fk"
 import OffshorePump from "power.fk"
+module Wet<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=$recipe> @(0, 0)
+  port in1: in @m.fluid1
+}
 w1 = Pumpjack @(6, -10)
 w2 = Pumpjack @(11, -10)
 w3 = Pumpjack @(16, -10)
-r1 = Refinery<recipe=basic-oil-processing> @(-34, -21)
-r2 = Refinery<recipe=basic-oil-processing> @(-26, -21)
+r1 = Refinery<recipe=advanced-oil-processing> @(-34, -21)
+r2 = Refinery<recipe=advanced-oil-processing> @(-26, -21)
 sea = OffshorePump @(-42, -29, rot 0)
 p1 = ChemPlant<recipe=plastic-bar> @(-48, -12, rot 1)
 p2 = ChemPlant<recipe=plastic-bar> @(-48, -9, rot 1)
 s1 = ChemPlant<recipe=sulfur> @(-48, -5, rot 1)
+heavy1 = ChemPlant<recipe=heavy-oil-cracking> @(-66, -37)
+light1 = ChemPlant<recipe=light-oil-cracking> @(-74, -37)
+lube = ChemPlant<recipe=lubricant> @(-42, -21, rot 3)
+acid1 = ChemPlant<recipe=sulfuric-acid> @(-61, -29, rot 3)
+batt = ChemPlant<recipe=battery> @(-70, -29)
+sf1 = ChemPlant<recipe=solid-fuel-from-petroleum-gas> @(-74, -29)
+pu1 = Wet<recipe=processing-unit> @(-56, -29)
+pu2 = Wet<recipe=processing-unit> @(-53, -29)
+ee = Wet<recipe=electric-engine-unit> @(-67, -29)
+rf1 = Wet<recipe=rocket-fuel> @(-77, -29)
+rf2 = Wet<recipe=rocket-fuel> @(-81, -29)
+con = Wet<recipe=concrete> @(-84, -29)
 net crude: w1.out, w2.out, w3.out -> r1.in2, r2.in2
-net gas: r1.out3, r2.out3 -> p1.in1, p2.in1, s1.in2
-net water: sea.out -> s1.in1
+net gas: r1.out3, r2.out3, light1.out1 -> p1.in1, p2.in1, s1.in2, sf1.in1
+net light: r1.out2, r2.out2, heavy1.out1 -> light1.in2, rf1.in1, rf2.in1
+net heavy: r1.out1, r2.out1 -> heavy1.in2, lube.in1
+net lubricant: lube.out1 -> ee.in1
+net acid: acid1.out1 -> pu1.in1, pu2.in1, batt.in1
+net water: sea.out -> s1.in1, r1.in1, r2.in1, heavy1.in1, light1.in1, acid1.in1, con.in1
