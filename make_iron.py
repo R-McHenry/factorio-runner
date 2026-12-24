@@ -63,4 +63,4 @@ m.cover(near=["fe1", "arm1", "plant", "s_drill"]); m.link(near=["fe1", "arm1"]);
 # the same shops with higher stocks, for when the base has grown (pasted over the first: only the last hand's limit changes)
 def more(name, sx, y, recipe, limit): m = Lay(name, over=["s_guns", "arm1", "s_drill", "s_circ"]); m.ins(-3 + 3 * sx, y - 6, "N", **upto(recipe, limit)); m.save()
 more("s_guns_x", 1, 24, "gun-turret", 30)
-m = Lay("arm1_x", over=["arm1"]); m.ins(-8, 33, "W", **upto("firearm-magazine", 600)); m.save()
+m = Lay("arm1_x", over=["arm1", "arm1e"]); m.ins(1, 31, "N", **upto("firearm-magazine", 900)); m.ins(-8, 33, "W", **upto("firearm-magazine", 600)); m.save()

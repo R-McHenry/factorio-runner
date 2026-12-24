@@ -1,0 +1,22 @@
+fkp 3 labs8
+e a0 requester-chest 50,-16 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"military-science-pack","quality":"normal"}],"index":1}]}'
+e a1 medium-electric-pole 51,-15
+e a2 inserter 51,-16 W
+e a3 lab 53,-16
+e a4 inserter 55,-16 W
+e a5 lab 57,-16
+e a6 inserter 50,-15
+e a7 lab 50,-13
+e a8 inserter 50,-11
+e a9 lab 50,-9
+e a10 inserter 49,-16 E
+e a11 lab 47,-16
+e a12 inserter 45,-16 E
+e a13 lab 43,-16
+e a14 inserter 50,-17 S
+e a15 lab 50,-19
+e a16 inserter 50,-21 S
+e a17 lab 50,-23
+e a18 medium-electric-pole 53,-13
+e a19 medium-electric-pole 47,-19
+e a20 medium-electric-pole 40,-14

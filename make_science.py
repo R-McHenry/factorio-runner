@@ -1,0 +1,25 @@
+"""Science: hubs the robots feed. Red on the old smelting hub's place, green by the hands and belts, a field of eight labs."""
+import fac; from parts import *
+fac.STANDING[:] = "kit plant op_frame h1_gear h1_circ h1_am h1_furn labs1 ports1 mine_poles coal0 port_ne h3a h3b h3c fe1 arm1 arm1e s_guns s_drill s_circ coal_line coal_more cu1 cu1_d0 cu1_d1 stone1".split(); fac.LATER[:] = []
+def done(l): l.save(); fac.STANDING.append(l.name); return l
+def hub(name, at, asks, near, sides, recipe, limit, chests):
+    l = Lay(name); hub_core(l, *at, **asks)
+    for s, c in zip(sides, chests): hub_side(l, *at, s, recipe, limit, chest=c)
+    l.cover(near=near); l.link(near=near); return done(l)
+P, S = "passive-provider-chest", "storage-chest"      # ten providers are all in use; a storage chest gives as well
+R, G, L = (16, 27), (51, 4), (50, -16)
+def ring(name, at, asks, recipe, near, limit=None, chest=S, out=None):
+    """Four machines round a requester; they hand their work to two chests between them (E and S to one, W and N to the other)."""
+    x, y = at; l = Lay(name); hub_core(l, x, y, **asks)
+    for (hx, hy), (mx, my), d in (((1, 0), (3, 0), "E"), ((0, 1), (0, 3), "S"), ((-1, 0), (-3, 0), "W"), ((0, -1), (0, -3), "N")):
+        l.ins(x + hx, y + hy, d); l.add("assembling-machine-1", x + mx, y + my, recipe=recipe)
+    lim = upto(recipe, limit) if limit else {}
+    l.ins(x + 3, y + 2, "S", **lim); l.add(chest, x + 3, y + 3); l.ins(x + 2, y + 3, "E", **lim)
+    l.ins(x - 3, y - 2, "N", **lim); l.add(chest, x - 3, y - 3); l.ins(x - 2, y - 3, "W", **lim)
+    l.cover(near=near); l.link(near=near); return done(l)
+ring("sc_red", R, dict(iron_gear_wheel=30, copper_plate=30), "automation-science-pack", ["kit", "op_frame"], 100)
+ring("sc_green", G, dict(inserter=20, transport_belt=20), "logistic-science-pack", ["h3a", "port_ne"], 100)
+l = Lay("labs8"); x, y = L; l.add("requester-chest", x, y, request_filters=req(automation_science_pack=20, logistic_science_pack=20, military_science_pack=20)); l.pole(x + 1, y + 1)
+for dx, dy, d in ((1, 0, "E"), (0, 1, "S"), (-1, 0, "W"), (0, -1, "N")):
+    l.ins(x + dx, y + dy, d); l.add("lab", x + 3 * dx, y + 3 * dy); l.ins(x + 5 * dx, y + 5 * dy, d); l.add("lab", x + 7 * dx, y + 7 * dy)
+l.cover(near=["port_ne"]); l.link(near=["port_ne"]); done(l)

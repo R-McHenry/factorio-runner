@@ -1,0 +1,38 @@
+# Red and green science, the guns' first upgrades, twice the rounds
+from copper2
+[ paste out/arm1e.fkp @0,0 ghosts
+  paste out/arm1_x.fkp @0,0 ghosts
+  when have gun-turret >= 8 and have firearm-magazine >= 96
+  game --file lua/stand.lua at=-46,40 n=6 rounds=12       # copper: the west comes over it
+  when have gun-turret >= 8 and have firearm-magazine >= 96
+  game --file lua/stand.lua at=60,59 n=4 rounds=12
+  save guns48
+]
+[ when have electric-mining-drill >= 4
+  paste out/coal_more.fkp @0,0 ghosts
+  when have electric-mining-drill >= 5
+  paste out/cu1_d1.fkp @0,0 ghosts
+]
+[ decon 13,24,16,30                      # the old smelting hub: its chests and its requester, round the pole at 17,28 that feeds the south
+  decon 17,24,20,27
+  decon 18,28,20,28
+  decon 17,29,20,30
+  decon 44,45,49,49                      # the burner drills on coal
+  request @22,4 requester-chest iron-plate=30 iron-gear-wheel=60 copper-cable=20 electronic-circuit=60 transport-belt=20
+  decon 21,4,21,4
+  at +6s
+  paste out/h1_lab.fkp @0,0 ghosts
+  when have storage-chest >= 4 and have requester-chest >= 3
+  paste out/sc_red.fkp @0,0 ghosts
+  paste out/sc_green.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  when have lab >= 4
+  paste out/labs8.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  save labs
+]
+research physical-projectile-damage weapon-shooting-speed stone-wall logistics logistic-science-pack military steel-processing
+on refill repeat 10s when made gun-turret >= 5 do game --file lua/refill.lua min=6 to=12
+on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
+on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
+end +20m

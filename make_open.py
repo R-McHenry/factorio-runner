@@ -68,3 +68,4 @@ fac.STANDING.remove("h1_red"); side("h1_guns", H1, "S", "gun-turret", 14, fast=T
 side("h1_am", H1, "S", "assembling-machine-1", 4, fast=True)
 side("h1_mags", H1, "S", "firearm-magazine", 60, fast=True)
 side("h1_furn", H1, "W", "stone-furnace", 40, fast=True); side("h1_ins", H1, "W", "inserter", 40, fast=True)
+side("h1_lab", H1, "W", "lab", 10, fast=True)
