@@ -13,11 +13,11 @@ def oil(b, B, chem=CHEM, tc=TC, refine="basic-oil-processing"):
     a = E(b, "chemical-plant", CX-1, CY-1, w=3, h=3, control_behavior=dict(set_recipe=True))
     q = E(b, "requester-chest", CX-3, CY, **req(circuit=True)); E(b, "inserter", CX-2, CY, 12); E(b, "inserter", CX+2, CY, 12); E(b, "passive-provider-chest", CX+3, CY)
     c = [(-9, 7), (-9, -1), (-4, 1), (4, 1)]; d = [(12, 7), (13, -1), (13, -10), (5, -14)]
-    P = {p: E(b, "medium-electric-pole", *p) for p in c[1:]+d}
+    P = {p: E(b, "medium-electric-pole", *p) for p in c[1:]+d+[(-13, 1)]}
     for u, v in list(zip(c[1:], c[2:]))+list(zip(d, d[1:])): b.wire(P[u], 5, P[v], 5)
     b.wire(m["pole"], 5, P[(-9, -1)], 5)
-    b.wire(m["recipe"], 3, P[(-9, -1)], 1); b.wire(m["parts"], 4, P[(-9, -1)], 2)
-    for k in (1, 2): b.wire(P[(-9, -1)], k, P[(-4, 1)], k)
+    b.wire(m["recipe"], 3, P[(-13, 1)], 1); b.wire(m["parts"], 4, P[(-13, 1)], 2); b.wire(P[(-13, 1)], 5, P[(-9, -1)], 5)
+    for k in (1, 2): b.wire(P[(-13, 1)], k, P[(-9, -1)], k); b.wire(P[(-9, -1)], k, P[(-4, 1)], k)
     b.wire(P[(-4, 1)], 1, a, 1); b.wire(P[(-4, 1)], 2, q, 2)
 def whole():
     b = BP(); B = s7.rows(b); s7.stockwire(b, B); oil(b, B); return b
