@@ -22,7 +22,8 @@ def dry(u, rec, lim=None, stock=None, chest=False, **k):
     W.asm(ws, u, rec, limit=lim, stock=stock, machine=AM2, second=True, kind="fast-inserter", **k)
     if stock: L.put("passive-provider-chest", *W.place(ws, u + 1, 6), tag="white.goods")
 for i, u in enumerate((-63, -60, -70)): dry(u, "low-density-structure", 30, tag=f"lds{i}")
-W.ask(ws, -77, "processing-unit", 100, 24, tag="ask")        # a silo's maker stood here: it hoarded 200 units for a second one, which come back this way
+W.ask(ws, -77, "low-density-structure", 100, 30, tag="ask")        # a silo's maker stood here
+for u, it, n in ((-115, "steel-plate", 50), (-116, "rocket-fuel", 30)): W.ask(ws, u, it, 100, n, tag="ask")
 dry(-74, "space-platform-foundation", 24, stock=100); dry(-84, "space-platform-starter-pack", stock=1)
 for u, rec, n in ((-67, "solar-panel", 20), (-81, "asteroid-collector", 6), (-91, "crusher", 6), (-88, "cargo-landing-pad", 1), (-98, "electric-furnace", 4), (-95, "thruster", 3), (-105, "cargo-bay", 1), (-102, "roboport", 4)): dry(u, rec, stock=n)
 # inside: what the purple and yellow packs are made of, and the packs; robots carry those to the core ring
@@ -56,11 +57,7 @@ L.w.append(f"w 0 red {L.at[-107, -19]} {rel}#in"); near = rel + "#out"
 for u in (-108, -109, -110):
     h = L.put("fast-inserter", *W.place(ws, u, 1), W.dirs(ws)[1], tag="white.relief", circuit_set_filters=True, use_filters=True); L.put("steel-chest", *W.place(ws, u, 2), tag="white.relief")
     L.w.append(f"w 0 green {near} {h}"); near = h
-# six chests filled in the ring's bad hours: what the rockets want of it goes back, floor and the like to the robots
-for u, it, n in ((-119, "low-density-structure", 30), (-118, "low-density-structure", 30), (-117, "rocket-fuel", 14), (-113, "electronic-circuit", 150), (-112, "copper-plate", 160), (-111, "steel-plate", 50)):
-    W.hand(*W.place(ws, u, 1), W.dirs(ws)[0], "fast-inserter", items=[it], limit=(it, n), tag="back"); L.put("steel-chest", *W.place(ws, u, 2), tag="white.relief")
-    if u < -116:
-        L.put("inserter", *W.place(ws, u, 3), "N", tag="white.relief", use_filters=True, filters=filt(["space-platform-foundation", "electric-furnace"])); L.put("passive-provider-chest", *W.place(ws, u, 4), tag="white.relief")
+# what the first relief chests had swallowed went to the robots' stock; three requester chests bring it back (above)
 L.put("roboport", -80, -8, tag="white.port4"); L.line((-79, -19), (-77, -9), tag="white.line")
 if __name__ == "__main__":
     from fk.api import read_terrain

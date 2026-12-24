@@ -1,12 +1,12 @@
 # O6b: o6 went on by hand (saves o6now); more copper to the white ring
 from o6now
 game --file lua/auto.lua x
-paste out/full1.fkp @0,0 ghosts
-[ when used space-platform-starter-pack >= 1
-  at +2m
-  save o6a
-  game --file out/station_floor.lua name=station
-  at +40m
+decon -116,-21,-115,-19
+[ at +1m
+  paste out/full1.fkp @0,0 ghosts
+]
+[ game --file out/station_floor.lua name=station
+  at +20m
   game --file out/station_floor.lua name=station
   paste out/station1.fkp @0,0 ghosts on platform-1
   at +20m
@@ -15,6 +15,7 @@ paste out/full1.fkp @0,0 ghosts
   save o6
   stop
 ]
+
 on again repeat 30m when time > 1m do paste out/full1.fkp @0,0 ghosts
 on saver repeat 30m when time > 1m do save o6now
 on tour repeat 20m when time > 1m do game --file lua/arm.lua x firearm-magazine=10 below=5
