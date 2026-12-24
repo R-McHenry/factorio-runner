@@ -1,6 +1,7 @@
 """The seed on the standard map: every root, the belts between them, the mall. Absolute tiles.
 parts() -> {name: Cell}; they never share a tile (asserted), and wires stay inside a part or name a pole laid twice."""
 from organs import *
+from oil import oil
 
 M = "medium-electric-pole"
 
@@ -169,9 +170,7 @@ def parts():
     i.under("v", 12, 52, 12, 48, N)
     i.run("up", [(12, 47), (12, 37)])
     i.run("ore", [(-1, 70), (1, 70), (1, 53)])
-    for n, y in enumerate((43, 45)):
-        i.add(f"ci{n}", "fast-inserter", 13, y, W)
-        chest(i, f"cc{n}", 14, y, "iron-plate", 3)
+    i.add("ci0", "fast-inserter", 13, 43, W), chest(i, "cc0", 14, 43, "iron-plate", 6)
     i.poles((4, 58), (4, 66), (-1, 69), start=(0, 51))
     c, o, _ = miner(1, "iron-ore", linked=False)
     i.merge(c, -8, 70, "m_")
@@ -274,6 +273,20 @@ def parts():
     e = part("east")   # the fifth port, for the packs to come
     e.poles((33, 44), (41, 44), (50, 44), (58, 44), start=(33, 49))
     e.add("r5", "roboport", 60, 43)
+    # -- bricks where the furnace works stood, oil, and the labs' blue lane
+    br = part("bricks")
+    for c in [c for c, o in Part.everything.items() if o.startswith(("kiln/", "bench8", "bench9", "bench10", "bench11"))]:
+        del Part.everything[c]
+    br.add("i", "inserter", 60, -10, N)
+    br.add("f", "stone-furnace", 60, -9, items=[{"id": {"name": "coal"}, "items": {"in_inventory": [{"inventory": 1, "stack": 0, "count": 5}]}}])
+    br.add("o", "inserter", 60, -7, N), br.add("c", "passive-provider-chest", 60, -6, bar=1)
+    oil(part("oil"))
+    bl = part("blue")   # from the bench's own chest along the north labs
+    bl.add("take", "inserter", -6, 28, N)
+    bl.run("lane", [(-6, 29), (-6, 30), (-29, 30)])
+    for x in (-8, -11, -15, -18, -22, -25, -29):
+        bl.add(f"in{x}", "inserter", x, 31, N)
+    bl.poles((-20, 29), (-27, 29), start=(-15, 29))
     # -- the yolk: burner drills that drop into furnaces, taken away again
     y = part("yolk")
     y.poles((-15, 67), (-15, 75), (-7, 75), start=(-16, 60))

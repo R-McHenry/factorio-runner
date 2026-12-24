@@ -19,7 +19,7 @@ MAKES = {3: ("assembling-machine-1", "electric-mining-drill", "inserter", "bluep
          6: ("constant-combinator", "decider-combinator", "area-scanner", "arithmetic-combinator")}
 KEEP = {"assembling-machine-1": 2, "electric-mining-drill": 4, "inserter": 20, "blueprint-deployer": 1,
         "constant-combinator": 1, "decider-combinator": 1, "area-scanner": 1}
-KIT = {"splitter", "fast-inserter", "storage-chest", "requester-chest", "passive-provider-chest", "roboport", "medium-electric-pole", "gun-turret", "steel-chest"}
+KIT = {"splitter", "fast-inserter", "storage-chest", "requester-chest", "passive-provider-chest", "roboport", "medium-electric-pole", "pipe", "gun-turret", "steel-chest"}
 
 
 def split(part):
@@ -99,8 +99,11 @@ def nerve():
     return c
 
 
+HEAVY = {"steel-plate": 10, "iron-gear-wheel": 20, "electronic-circuit": 20, "pipe": 20}
+
+
 def steps():
-    """[(name, Cell, {bench: (its new recipe, requests)})]"""
+    """[(name, Cell, {bench: (its new recipe, requests, stock limit)}, box to order out, more to wait for)]"""
     P = seed.parts()
     body, mind = {}, {}
     for n in ("coal", "iron", "copper", "copperore", "labs", "packs"):
@@ -124,7 +127,16 @@ def steps():
         ("port west, pipes", all_of(P["westport"], P["pipes"]), {}),
         ("coal B", all_of(P["bcoal"]), {}, (-20, 58, 5, 5)),      # the old western port goes
         ("iron B", all_of(P["biron"]), {}),
-        ("steel", all_of(P["bsteel"]), {}),
+        ("steel", all_of(P["bsteel"]), {}, (59, -10, 3, 7)),       # the furnace works go, bricks come there
+        ("bench 2: plants", Cell(), {2: ("chemical-plant", HEAVY, 2)}, (15, 45, 1, 1)),   # the first steel chest goes to the plastic
+        ("bench 2: jacks", all_of(P["bricks"]), {2: ("pumpjack", HEAVY, 3)}, (9, 43, 1, 3), {"chemical-plant": 2}),   # the red packs' requester goes to the oil
+        ("bench 2: refinery", Cell(), {2: ("oil-refinery", dict(HEAVY, **{"stone-brick": 10}), 1)}, None, {"pumpjack": 3}),
+        ("oil", all_of(P["oil"]), {}),
+        ("red circuits, engines", Cell(), {2: ("advanced-circuit", {"plastic-bar": 20, "copper-cable": 40, "electronic-circuit": 20}, 100),
+                                           1: ("engine-unit", {"steel-plate": 10, "iron-gear-wheel": 10, "pipe": 20}, 50)}, None, {"plastic-bar": 10}),
+        ("blue packs", all_of(P["blue"]), {5: ("chemical-science-pack", {"advanced-circuit": 12, "engine-unit": 8, "sulfur": 4}, 30)}, None,
+         {"advanced-circuit": 6, "engine-unit": 4, "sulfur": 2}),
+        ("roboports", Cell(), {7: ("roboport", {"steel-plate": 45, "iron-gear-wheel": 45, "advanced-circuit": 45}, 2)}, None, {"advanced-circuit": 20}),
     ]
     return P, body, out
 
@@ -141,14 +153,17 @@ def bills():
             for e in c.ents.values():
                 stands[e["x"], e["y"]] = e["name"]
     out = []
-    for name, c, trades, *cut in S:
+    for name, c, trades, *more in S:
+        cut, gate = (more + [None, None])[:2]
         b = {}
         for e in c.ents.values():
             k = (e["x"], e["y"])
             if stands.get(k) != e["name"]:
                 b[e["name"]] = b.get(e["name"], 0) + 1
                 stands[k] = e["name"]
-        out.append((name, c, trades, b, cut[0] if cut else None))
+        for n, v in (gate or {}).items():    # a page may also wait for a thing it does not lay
+            b[n] = max(b.get(n, 0), v)
+        out.append((name, c, trades, b, cut))
     return out
 
 
@@ -158,12 +173,13 @@ def benches(c, trade, bill, changed=(), rest=()):
         x, y = bench_at(i)
         want = {n: max(KEEP.get(n, 0), bill.get(n, 0)) for n in items}
         c.add(f"want{i}", "constant-combinator", x, y + 1, **constant({k: v for k, v in want.items() if v}))
-    for i, (rec, need) in trade.items():
+    for i, (rec, need, *lim) in trade.items():
         if i in AUTO or i == 8:
             continue
         x, y = bench_at(i)
         n = max({r: LIMIT.get(k, 0) for k, (_, _, r, _) in enumerate(BENCHES)}.get(rec, 0), int(bill.get(rec, 0) * 1.2))
         n = {"electronic-circuit": 150, "transport-belt": max(150, n)}.get(rec, n)
+        n = max([n] + lim)
         if i in rest and i not in changed:   # about to change its trade: it stops, so that no hand is caught holding the old thing
             c.add(f"out{i}", "inserter", x + 1, y + 2, E, **stock_below(rec, -1000))
         elif i in changed:

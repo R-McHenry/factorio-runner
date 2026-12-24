@@ -24,8 +24,9 @@ def oil(c):
     c.add("coali", "inserter", 24, -22, N)
     for k, x, item in (("pl", 26, "plastic-bar"), ("su", 29, "sulfur")):
         c.add(k + "i", "inserter", x, -22, S)
-        c.add(k + "c", "storage-chest", x, -23, bar=4, request_filters={"sections": [{"index": 1, "filters": [
-            {"index": 1, "name": item, "quality": "normal", "comparator": "=", "count": 0}]}]})
+        # the kit has ten storage chests and no way to more before blue packs: sulfur leaves through a passive one
+        c.add(k + "c", "storage-chest" if k == "pl" else "passive-provider-chest", x, -23, bar=4, **({"request_filters": {"sections": [{"index": 1, "filters": [
+            {"index": 1, "name": item, "quality": "normal", "comparator": "=", "count": 0}]}]}} if k == "pl" else {}))
     last = c.add("tp", M, 11, 10, again=True)
     for x, y in ((11, 2), (11, -6), (13, -10), (13, -14), (21, -15), (27, -20)):
         k = c.add(f"pole{x},{y}", M, x, y)
