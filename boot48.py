@@ -1,8 +1,8 @@
 # from b47: the slim Magpie (seven panels): floor, machines, plates for rounds, packed by weight, a rocket after another
 LIB3=True; exec(open('boot45.py').read())
 s_=open('boot35.py').read(); exec(s_[s_.index("KEYS="):s_.index("patch(); info")]); exec(s_[s_.index("def feed"):s_.index("if g.lua(f\"local n=0")])
-W=ship((9,-12)); o=Orbit(g,SH); ALL=bill(W); FL='space-platform-foundation'
-WT=dict(g.js("local o={} for _,n in pairs{"+','.join(f"'{k}'" for k in list(ALL)+['iron-plate','firearm-magazine'])+"} do o[n]=prototypes.item[n].weight end rcon.print(helpers.table_to_json(o))"))
+W=ship((9,-12)); o=Orbit(g,SH); ALL=bill(W.ents); FL='space-platform-foundation'
+WT=dict(g.js("local o={} for _,n in pairs{"+','.join(f"'{k}'" for k in list(ALL)+[FL,'iron-plate','firearm-magazine'])+"} do o[n]=prototypes.item[n].weight end rcon.print(helpers.table_to_json(o))"))
 def need():
     have=Counter(dict(o.js("local o={} for _,e in pairs(s.find_entities_filtered{force=f}) do o[e.name]=(o[e.name] or 0)+1 end rcon.print(helpers.table_to_json({c=o}))")['c'] or {})); h=o.hold()
     n={k:v-have.get(k,0)-h.get(k,0) for k,v in ALL.items() if k!=FL}; n[FL]=len(W.floor-o.floor())-h.get(FL,0)
