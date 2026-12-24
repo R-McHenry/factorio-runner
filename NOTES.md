@@ -68,7 +68,7 @@ Drawings: `python make_ship.py s1|s9|s11|s12|s13` (in `challenge/`), written to 
 - the builder of better assemblers ran out of plain ones, so nine machines were never built and the ship stood still from hour 6;
 - the first productivity modules ate the 285 red circuits of the starting kit before advanced oil was studied. **That is a deadlock**: no cracking, so no plastic, so no red circuits, so no blue packs to study it with. Advanced oil must come first.
 
-The third start (23:03 UTC) runs clean and faster than either game before it:
+The third start (23:03 UTC) ran clean to hour 39 and then stood still for ten hours: the script takes five furnaces down for the purple packs, and all three steel furnaces were among them. No steel, so no rails, no rounds, no engines. The script now leaves one, and the game went on **from its own save at hour 29** (the ten hours are not in it). It is faster than either game before it:
 | | `main` | `again` | `whole` |
 |---|---|---|---|
 | quick north ring (`s11`) | h16 | | h7 |
