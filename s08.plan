@@ -110,6 +110,37 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   save s08b
   # a rebuild says `game --file lua/autosilo.lua` before `create`: the first run did it by hand, and only then did the silo take the starter pack
   game --file lua/autosilo.lua
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=12 advanced-circuit=10 steel-chest=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 storage-chest
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_storage-chest_1.fkp @0,0 ghosts
+  when have storage-chest >= 1
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=32
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 steel-chest
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_steel-chest_2.fkp @0,0 ghosts
+  when have steel-chest >= 2
+  dpe: paste out/depoteast.fkp @0,0 ghosts force
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=10 iron-stick=16 copper-cable=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 medium-electric-pole
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_medium-electric-pole_3.fkp @0,0 ghosts
+  when have medium-electric-pole >= 3
+  when built dpe
+  decon 152,-68,155,-65
+  at +1m
   decon 27,28,27,28
   recipe @25,29 assembling-machine-1 firearm-magazine
   at +8s
@@ -134,9 +165,11 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste fast-inserter @18,29 N ghosts
   at +1m
   paste fast-inserter @18,29 N ghosts
-  paste out/mk_gun-turret_44.fkp @0,0 ghosts
-  when have gun-turret >= 44
+  paste out/mk_gun-turret_42.fkp @0,0 ghosts
+  when have gun-turret >= 42
+  carry gun-turret 26 in @136,-63 --name steel-chest
   paste out/homeguard4.fkp @0,0 ghosts force
+  paste out/homeguard5.fkp @0,0 ghosts force
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=80 copper-cable=80
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 space-platform-foundation
@@ -215,5 +248,14 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   when made space-science-pack >= 5
   save s08
   stop
+]
+[ when done dpe
+  on e1 repeat 2h when free firearm-magazine >= 200 do carry firearm-magazine 200 in @136,-63 --name steel-chest
+]
+[ when done dpe
+  on e2 repeat 4h when free gun-turret >= 6 do carry gun-turret 4 in @136,-63 --name steel-chest
+]
+[ when done dpe
+  on e3 repeat 4h when free construction-robot >= 6 do carry construction-robot 4 in @136,-63 --name steel-chest
 ]
 end +600m

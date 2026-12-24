@@ -28,10 +28,18 @@ if __name__=="__main__":
             for j in range(2): l.add("gun-turret",x+3*i,y+3*j,"N")
     l.raw()
     l=L("homeguard4")      # the field in the south-west and the iron mine in the east
-    for x,y,n in ((-34,90,3),(-14,90,3),(6,84,2),(276,-75,3),(300,-73,2),(280,-42,3),(309,-58,3),(250,-76,2)):
+    for x,y,n in ((-34,90,3),(-14,90,3),(6,84,2)):
         for i in range(n):
             for j in range(2): l.add("gun-turret",x+3*i,y+3*j,"N")
     l.raw()
+    l=L("homeguard5")
+    for x,y,n in ((276,-75,3),(300,-73,2),(280,-42,3),(309,-58,3),(250,-76,2)):
+        for i in range(n):
+            for j in range(2): l.add("gun-turret",x+3*i,y+3*j,"N")
+    l.raw()
+    l=L("depoteast")      # home's builders flew past the nests at (150,0) to the iron mine and died: the east gets a network of its own, goods cross on a belt
+    l.add("steel-chest",136,-63); l.hand(137,-63,"W"); l.belt((138,-63),(202,-63)); l.hand(202,-64,"S"); l.hand(203,-63,"W",only=["firearm-magazine","gun-turret","transport-belt","electric-mining-drill","medium-electric-pole"]); l.add("storage-chest",204,-63)
+    l.pole(137,-64); l.save()
     l=L("rounds"); l.hand(24,27,"S",limit=("firearm-magazine",1200)); l.raw()      # the pipe maker of wheel m2 makes rounds from here on
     plan("s08",'''# Stage 8: the silo, the first platform and white packs.
 from s07f
@@ -81,12 +89,21 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   save s08b
   # a rebuild says `game --file lua/autosilo.lua` before `create`: the first run did it by hand, and only then did the silo take the starter pack
   game --file lua/autosilo.lua
+  {{mk('storage-chest',1,hand='fast-inserter')}}
+  {{mk('steel-chest',2,hand='fast-inserter')}}
+  dpe: paste out/depoteast.fkp @0,0 ghosts force
+  {{mk('medium-electric-pole',3,hand='fast-inserter',copper_cable=40)}}
+  when built dpe
+  decon 152,-68,155,-65
+  at +1m
   {{swap(28,28,"W","assembling-machine-1","firearm-magazine")}}
   paste out/rounds.fkp @0,0 ghosts force
   {{mk('gun-turret',40,hand='fast-inserter')}}
   paste out/homeguard3.fkp @0,0 ghosts force
-  {{mk('gun-turret',44,hand='fast-inserter')}}
+  {{mk('gun-turret',42,hand='fast-inserter')}}
+  carry gun-turret 26 in @136,-63 --name steel-chest
   paste out/homeguard4.fkp @0,0 ghosts force
+  paste out/homeguard5.fkp @0,0 ghosts force
   {{mk('space-platform-foundation',90,hand='fast-inserter')}}
   {{mk('assembling-machine-2',4,hand='fast-inserter')}}
   {{mk('medium-electric-pole',12,hand='fast-inserter',copper_cable=40)}}
@@ -109,6 +126,15 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   when made space-science-pack >= 5
   save s08
   stop
+]
+[ when done dpe
+  on e1 repeat 2h when free firearm-magazine >= 200 do carry firearm-magazine 200 in @136,-63 --name steel-chest
+]
+[ when done dpe
+  on e2 repeat 4h when free gun-turret >= 6 do carry gun-turret 4 in @136,-63 --name steel-chest
+]
+[ when done dpe
+  on e3 repeat 4h when free construction-robot >= 6 do carry construction-robot 4 in @136,-63 --name steel-chest
 ]
 end +600m
 ''',coll=s.coll_line("station"))

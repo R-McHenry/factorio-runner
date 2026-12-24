@@ -1,0 +1,74 @@
+fkp 3 depoteast
+e depoteast/1 steel-chest 136,-63
+e depoteast/2 inserter 137,-63 W
+e depoteast/3 transport-belt 138,-63 E
+e depoteast/4 transport-belt 139,-63 E
+e depoteast/5 transport-belt 140,-63 E
+e depoteast/6 transport-belt 141,-63 E
+e depoteast/7 transport-belt 142,-63 E
+e depoteast/8 transport-belt 143,-63 E
+e depoteast/9 transport-belt 144,-63 E
+e depoteast/10 transport-belt 145,-63 E
+e depoteast/11 transport-belt 146,-63 E
+e depoteast/12 transport-belt 147,-63 E
+e depoteast/13 transport-belt 148,-63 E
+e depoteast/14 transport-belt 149,-63 E
+e depoteast/15 transport-belt 150,-63 E
+e depoteast/16 transport-belt 151,-63 E
+e depoteast/17 transport-belt 152,-63 E
+e depoteast/18 transport-belt 153,-63 E
+e depoteast/19 transport-belt 154,-63 E
+e depoteast/20 transport-belt 155,-63 E
+e depoteast/21 transport-belt 156,-63 E
+e depoteast/22 transport-belt 157,-63 E
+e depoteast/23 transport-belt 158,-63 E
+e depoteast/24 transport-belt 159,-63 E
+e depoteast/25 transport-belt 160,-63 E
+e depoteast/26 transport-belt 161,-63 E
+e depoteast/27 transport-belt 162,-63 E
+e depoteast/28 transport-belt 163,-63 E
+e depoteast/29 transport-belt 164,-63 E
+e depoteast/30 transport-belt 165,-63 E
+e depoteast/31 transport-belt 166,-63 E
+e depoteast/32 transport-belt 167,-63 E
+e depoteast/33 transport-belt 168,-63 E
+e depoteast/34 transport-belt 169,-63 E
+e depoteast/35 transport-belt 170,-63 E
+e depoteast/36 transport-belt 171,-63 E
+e depoteast/37 transport-belt 172,-63 E
+e depoteast/38 transport-belt 173,-63 E
+e depoteast/39 transport-belt 174,-63 E
+e depoteast/40 transport-belt 175,-63 E
+e depoteast/41 transport-belt 176,-63 E
+e depoteast/42 transport-belt 177,-63 E
+e depoteast/43 transport-belt 178,-63 E
+e depoteast/44 transport-belt 179,-63 E
+e depoteast/45 transport-belt 180,-63 E
+e depoteast/46 transport-belt 181,-63 E
+e depoteast/47 transport-belt 182,-63 E
+e depoteast/48 transport-belt 183,-63 E
+e depoteast/49 transport-belt 184,-63 E
+e depoteast/50 transport-belt 185,-63 E
+e depoteast/51 transport-belt 186,-63 E
+e depoteast/52 transport-belt 187,-63 E
+e depoteast/53 transport-belt 188,-63 E
+e depoteast/54 transport-belt 189,-63 E
+e depoteast/55 transport-belt 190,-63 E
+e depoteast/56 transport-belt 191,-63 E
+e depoteast/57 transport-belt 192,-63 E
+e depoteast/58 transport-belt 193,-63 E
+e depoteast/59 transport-belt 194,-63 E
+e depoteast/60 transport-belt 195,-63 E
+e depoteast/61 transport-belt 196,-63 E
+e depoteast/62 transport-belt 197,-63 E
+e depoteast/63 transport-belt 198,-63 E
+e depoteast/64 transport-belt 199,-63 E
+e depoteast/65 transport-belt 200,-63 E
+e depoteast/66 transport-belt 201,-63 E
+e depoteast/67 transport-belt 202,-63 E
+e depoteast/68 inserter 202,-64 S
+e depoteast/69 inserter 203,-63 W filters='[{"index":1,"name":"firearm-magazine"},{"index":2,"name":"gun-turret"},{"index":3,"name":"transport-belt"},{"index":4,"name":"electric-mining-drill"},{"index":5,"name":"medium-electric-pole"}]' use_filters=true
+e depoteast/70 storage-chest 204,-63
+e depoteast/71 medium-electric-pole 137,-64
+e depoteast/72 big-electric-pole 143,-66
+w 0 copper depoteast/71 depoteast/72
