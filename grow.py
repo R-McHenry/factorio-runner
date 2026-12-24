@@ -32,7 +32,7 @@ def grow_by(d, lay, t, skip, groups, off, eff, surface, work, state):
     order += [(n,) for n in todo if not any(n in g for g in order)]
     for g in order:
         s = time.time()
-        opt = Options(skip=tuple(skip) + tuple(n for o in order if o is not g for n in o), keep_off=off, work=work, effort=Scoped(eff, nets=tuple((n, dataclasses.replace(eff, ground=False)) for n in surface)))
+        opt = Options(share=Scoped(len(g) > 1), skip=tuple(skip) + tuple(n for o in order if o is not g for n in o), keep_off=off, work=work, effort=Scoped(eff, nets=tuple((n, dataclasses.replace(eff, ground=False)) for n in surface)))
         r1 = route(d, lay, t, options=opt); j = judge(d, r1.layout, t, routed=r1)
         whole = [f for f in j.findings if not f.warning]
         known = {n for o in order if o is not g for n in o}; whole = [f for f in whole if f.where not in known and not any(f"net {n} " in f.msg for n in known)]; mine = whole
@@ -43,6 +43,24 @@ def grow_by(d, lay, t, skip, groups, off, eff, surface, work, state):
         elif r is None: r = dataclasses.replace(r1, layout=lay) if dataclasses.is_dataclass(r1) else r1
     if r is None: r = route(d, lay, t, options=Options(skip=tuple(skip), keep_off=off))
     return dataclasses.replace(r, layout=lay)
+
+def gone(step, start, benches=()):
+    """out/STEP.decon: plan lines that order out what the last day's layout held and this one does not (a strand laid anew leaves its old hands behind, and an old hand puts the wrong thing in the right chest)."""
+    a, b = read_layout(P(f"out/{start}.fkp")), read_layout(P(f"out/{step}.fkp"))
+    new = {(e.name, tuple(b.xy(e))) for e in b.entities.values()}; keep = cells(b)
+    dead = [e for k, e in a.entities.items() if (e.name, tuple(a.xy(e))) not in new and not any(k.startswith(x) for x in benches)]
+    c = {tuple(q) for e in dead for q in a.cells(CAT, e)}; out = []
+    while c:
+        x0, y0 = min(c, key=lambda p: (p[1], p[0])); x1, y1 = x0, y0
+        while (x1 + 1, y0) in c: x1 += 1
+        while all((x, y1 + 1) in c for x in range(x0, x1 + 1)): y1 += 1
+        out.append(f"  decon {x0},{y0},{x1},{y1}"); c -= rect(x0, y0, x1, y1)
+    open(P(f"out/{step}.decon"), "w").write("\n".join(out)); print("  out:", len(dead), "pieces in", len(out), "boxes")
+
+def bill_new(step, start):
+    """What the day takes beyond what stands: ITEM -> count."""
+    a, b = ({l.item: l.count for l in bill_of(read_layout(P(f"out/{n}.fkp"))).lines} for n in (start, step))
+    return {k: v - a.get(k, 0) for k, v in b.items() if v > a.get(k, 0)}
 
 def main(step, day, groups=(), research="none", tier="transport-belt", hands=("inserter", "long-handed-inserter"), pole="medium-electric-pole", fresh=False, src="noodle.fk", state="noodle.fkp", stands="kit.json", extra=(), work=None, surface=("water",), start=None):
     t0 = time.time()
@@ -94,6 +112,7 @@ def main(step, day, groups=(), research="none", tier="transport-belt", hands=("i
     write_layout(lay, P(state)); n = write_layout(lay, P(f"out/{step}.fkp")).entities
     print(f"{step}: {n} pieces, route {t1-t0:.0f}s judge {t2-t1:.0f}s all {time.time()-t0:.0f}s verdict {j.verdict.complete if hasattr(j.verdict,'complete') else j.verdict}")
     print("  ", ", ".join(f"{l.item} {l.count:g}" for l in bill_of(lay).lines))
+    if start: gone(step, start); print("   new:", ", ".join(f"{k} {v:g}" for k, v in bill_new(step, start).items()))
     dead = {f.where for f in say if f.code == "unrouted"}
     say = [f for f in say if not (f.code in ("short", "no-route") and (f.where in dead or any(f"net {n} " in f.msg for n in dead)))]
     for f in say[:18]: print("  ", f.code, f.where, f.msg[:230])
