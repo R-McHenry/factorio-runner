@@ -1,59 +1,43 @@
 fkp 3 tungports
-e tungports1 roboport 38,-77
-e tungports2 medium-electric-pole 43,-66
-e tungports3 medium-electric-pole 40,-72
-e tungports4 medium-electric-pole 40,-77
-e tungports5 roboport 40,-126
-e tungports6 medium-electric-pole 40,-86
-e tungports7 medium-electric-pole 44,-94
-e tungports8 medium-electric-pole 44,-103
-e tungports9 medium-electric-pole 44,-112
-e tungports10 medium-electric-pole 42,-120
-e tungports11 medium-electric-pole 42,-126
-e tungports12 roboport 41,-166
-e tungports13 medium-electric-pole 42,-135
-e tungports14 medium-electric-pole 40,-143
-e tungports15 medium-electric-pole 40,-152
-e tungports16 medium-electric-pole 40,-161
-e tungports17 medium-electric-pole 43,-166
-e tungports18 roboport 50,-208
-e tungports19 medium-electric-pole 50,-171
-e tungports20 medium-electric-pole 53,-179
-e tungports21 medium-electric-pole 53,-188
-e tungports22 medium-electric-pole 53,-197
-e tungports23 medium-electric-pole 53,-206
-e tungports24 medium-electric-pole 52,-208
-e tungports25 roboport 8,-227
-e tungports26 medium-electric-pole 44,-212
-e tungports27 medium-electric-pole 36,-214
-e tungports28 medium-electric-pole 28,-218
-e tungports29 medium-electric-pole 20,-222
-e tungports30 medium-electric-pole 12,-226
-e tungports31 medium-electric-pole 10,-227
-e acid84 medium-electric-pole 43,-57
-w 0 copper tungports24 tungports23
-w 0 copper tungports31 tungports30
-w 0 copper tungports4 tungports3
-w 0 copper tungports17 tungports16
-w 0 copper tungports11 tungports10
-w 0 copper tungports3 tungports2
-w 0 copper tungports10 tungports9
+e tungports1 roboport 12,-104
+e tungports2 medium-electric-pole 4,-69
+e tungports3 medium-electric-pole 8,-77
+e tungports4 medium-electric-pole 8,-86
+e tungports5 medium-electric-pole 12,-94
+e tungports6 medium-electric-pole 14,-102
+e tungports7 medium-electric-pole 14,-104
+e tungports8 roboport 20,-148
+e tungports9 medium-electric-pole 18,-112
+e tungports10 medium-electric-pole 18,-121
+e tungports11 medium-electric-pole 18,-130
+e tungports12 medium-electric-pole 18,-139
+e tungports13 medium-electric-pole 22,-147
+e tungports14 medium-electric-pole 22,-148
+e tungports15 roboport -15,-189
+e tungports16 medium-electric-pole 18,-156
+e tungports17 medium-electric-pole 13,-163
+e tungports18 medium-electric-pole 9,-171
+e tungports19 medium-electric-pole 1,-175
+e tungports20 medium-electric-pole -3,-183
+e tungports21 medium-electric-pole -9,-184
+e tungports22 medium-electric-pole -13,-189
+e port42 medium-electric-pole 4,-60
 w 0 copper tungports14 tungports13
-w 0 copper tungports27 tungports26
-w 0 copper tungports20 tungports19
-w 0 copper tungports19 tungports17
 w 0 copper tungports7 tungports6
-w 0 copper tungports26 tungports24
-w 0 copper tungports28 tungports27
-w 0 copper tungports29 tungports28
-w 0 copper tungports30 tungports29
-w 0 copper tungports2 acid84
-w 0 copper tungports6 tungports4
-w 0 copper tungports8 tungports7
-w 0 copper tungports9 tungports8
-w 0 copper tungports13 tungports11
-w 0 copper tungports15 tungports14
-w 0 copper tungports16 tungports15
 w 0 copper tungports21 tungports20
 w 0 copper tungports22 tungports21
-w 0 copper tungports23 tungports22
+w 0 copper tungports6 tungports5
+w 0 copper tungports17 tungports16
+w 0 copper tungports3 tungports2
+w 0 copper tungports5 tungports4
+w 0 copper tungports9 tungports7
+w 0 copper tungports13 tungports12
+w 0 copper tungports16 tungports14
+w 0 copper tungports18 tungports17
+w 0 copper tungports19 tungports18
+w 0 copper tungports20 tungports19
+w 0 copper tungports2 port42
+w 0 copper tungports4 tungports3
+w 0 copper tungports10 tungports9
+w 0 copper tungports11 tungports10
+w 0 copper tungports12 tungports11

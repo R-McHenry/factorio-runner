@@ -291,8 +291,8 @@ def hub(L, cx, cy, ask, m, hand="inserter"):
         L.add("inserter", cx + i[0], cy + i[1], i[2], **below(r if r != "solid-fuel-from-light-oil" else "solid-fuel", lim))
     L.add("passive-provider-chest", cx + 3, cy + 3); L.add("passive-provider-chest", cx - 3, cy - 3); L.pole(cx - 2, cy - 2); L.pole(cx + 2, cy + 2)
 h = site.layer("qchip")
-hub(h, 8, 83, {"electronic-circuit": 200, "advanced-circuit": 20, "plastic-bar": 40, "copper-cable": 80},
-    {"N": (A, "processing-unit", 500), "W": (A, "processing-unit", 500), "E": (A, "advanced-circuit", 200), "S": (A, "advanced-circuit", 200)}, hand="fast-inserter")
+hub(h, 8, 83, {"electronic-circuit": 200, "advanced-circuit": 20, "plastic-bar": 40, "copper-cable": 80, "carbon": 40, "tungsten-ore": 80},
+    {"N": (A, "tungsten-carbide", 600), "W": (A, "processing-unit", 500), "E": (A, "advanced-circuit", 200), "S": (A, "advanced-circuit", 200)}, hand="fast-inserter")
 h.pipe(8, 78, 8, 78); p = way(site, (3, 83), (7, 78), fluid=True); main(h, p)
 polechain(h, (-20, 84), (6, 81)); h.write()
 h = site.layer("qfuel")
@@ -431,16 +431,26 @@ t.add("fast-inserter", 34, -51, "N", **below("metallurgic-science-pack", 1000));
 t.add("fast-inserter", 36, -48, "N", **below("tungsten-ore", 2000)); t.add("passive-provider-chest", 36, -47); t.pole(37, -51); t.pole(33, -51); t.belt([(36, -58), (36, -49)]); t.write()
 i = site.layer("tungpipe")
 i.line("pipe", 30, -59, 30, -57); tube(i, (10, -61), (38, -57), keep=[(x, -61) for x in range(24, 37)]); i.write()
+def battery(name, cells, n=10, ammo="piercing-rounds-magazine"):
+    b = Layer(Site(), name); plan = J([{"id": {"name": ammo}, "items": {"in_inventory": [{"count": n, "inventory": 1, "stack": 0}]}}])
+    for x, y in cells: b.add("gun-turret", x, y, items=plan)
+    b.write(); return b
+def flat(cx, cy, n, box):
+    """the n places on a grid of two nearest to cx,cy where a gun stands. Never on its ground: a first battery with thirty guns over the border called it before a round was loaded, and was lost"""
+    x0, y0, x1, y1 = box
+    c = [(x, y) for x in range(x0, x1, 2) for y in range(y0, y1, 2) if all((u, v) not in ground() and (u, v) not in site.cells for u in (x - 1, x) for v in (y - 1, y))]
+    return sorted(c, key=lambda q: math.dist(q, (cx, cy)))[:n]
 U6 = [(x, y) for x in range(0, 130) for y in range(-290, -191)]        # number 6's ground: the first road ran over a corner of it and was torn up
-o = site.layer("tungroad"); p = way(site, (-28, -230), (36, -59), first=0, keep=U6); print("  tungsten", road(o, p), p); o.write()
+o = site.layer("tungroad"); print("  tungsten", hoproad(o, hopway(site, (-28, -230), (36, -59), first=0, keep=U6))); o.write()
 def spot(x, y, r=9):
     """the free 4x4 with a free cell beside it nearest to x,y"""
     ok = lambda a, b: all((u, v) not in site.cells and (u, v) not in ground() for u in range(a - 2, a + 3) for v in range(b - 2, b + 2))
     return min((math.dist((a, b), (x, y)), a, b) for a in range(x - r, x + r + 1) for b in range(y - r, y + r + 1) if ok(a, b))[1:]
-q = site.layer("tungports"); last = (43, -57)
-for w in ((38, -77), (40, -126), (42, -170), (50, -208), (4, -223)):
+q = site.layer("tungports"); last = (4, -60)
+for w in ((12, -105), (18, -148), (-10, -192)):
     a, b = spot(*w); print("  port", a, b); q.add("roboport", a, b); polechain(q, last, (a + 2, b), keep=U6); q.pole(a + 2, b); last = (a + 2, b)
 q.write()
+battery("battle3", flat(-38, -212, 130, (-66, -224, -10, -196)))      # number 3 owns the field: guns before drills
 m = site.layer("tungmine")
 for x in (-33, -38, -43, -48):
     m.add("big-mining-drill", x, -233, "S"); m.add("big-mining-drill", x, -227, "N")
@@ -517,13 +527,4 @@ h = site.layer("stonetap")
 for x in (-14, -40): h.add("fast-inserter", x, -53, "S", **filters(["stone"]), **below("stone", 3000)); h.add("passive-provider-chest", x, -54)
 h.write()
 # -- 35: a battery against the demolisher whose strip lies along our west side (number 4): guns at the border, each laid with its rounds. A hundred at damage 4 kill one in seven seconds (bench_guns.py)
-def battery(name, cells, n=10, ammo="piercing-rounds-magazine"):
-    b = Layer(Site(), name); plan = J([{"id": {"name": ammo}, "items": {"in_inventory": [{"count": n, "inventory": 1, "stack": 0}]}}])
-    for x, y in cells: b.add("gun-turret", x, y, items=plan)
-    b.write(); return b
-def flat(cx, cy, n, box):
-    """the n places on a grid of two nearest to cx,cy where a gun stands. Never on its ground: a first battery with thirty guns over the border called it before a round was loaded, and was lost"""
-    x0, y0, x1, y1 = box
-    c = [(x, y) for x in range(x0, x1, 2) for y in range(y0, y1, 2) if all((u, v) not in ground() and (u, v) not in site.cells for u in (x - 1, x) for v in (y - 1, y))]
-    return sorted(c, key=lambda q: math.dist(q, (cx, cy)))[:n]
 battery("battle4", flat(-88, -88, 140, (-94, -94, -70, -56)))

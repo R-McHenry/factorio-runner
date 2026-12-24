@@ -271,3 +271,40 @@ def drills(L, x0, n, y, item_out, step=3, ent="electric-mining-drill", poles=Tru
     if poles:
         for i in range(0, n, 2):
             for dy in (-4, 4): L.pole(x0 + i * step + 1, y + dy)
+def hopway(site, a, b, keep=(), bend=6, box=(-129, -249, 199, 129), first=None, reach=5, fee=14):
+    """like way(), but it may dive under what is in the way: a list of (entity, x, y, direction, ug) from a to b.
+    A dive starts from a cell entered straight and its exit is followed by a straight step"""
+    bad = ground(); keep = set(keep); D = [(1, 0), (0, 1), (-1, 0), (0, -1)]; W4 = "ESWN"
+    ok = lambda c: box[0] <= c[0] <= box[2] and box[1] <= c[1] <= box[3] and c not in bad and c not in site.cells and c not in keep
+    for c in (a, b):
+        if not ok(c): raise SystemExit(f"hopway: {c} is taken: {site.cells.get(c, 'ground')}")
+    h = lambda c: abs(c[0] - b[0]) + abs(c[1] - b[1]); n = 0
+    q, best, frm = [], {}, {}          # state: cell, direction it was entered in, whether it is a dive's exit
+    for d in range(4):
+        if first is None or d == first: s = (a, d, False); best[s] = 0; q.append((h(a), 0, s))
+    heapq.heapify(q); end = None
+    while q:
+        f, _, s = heapq.heappop(q); c, d, out = s
+        if c == b and not out: end = s; break
+        if f > best[s] + h(c): continue
+        for e in range(4):
+            if (e - d) % 4 == 2 or (out and e != d): continue
+            steps = [(1, False)] + ([(k, True) for k in range(2, reach + 1)] if e == d and not out and s in frm else [])
+            for k, dive in steps:
+                m = (c[0] + D[e][0] * k, c[1] + D[e][1] * k)
+                if not ok(m): continue
+                t = (m, e, dive); g = best[s] + k + (bend if e != d else 0) + (fee if dive else 0)
+                if g < best.get(t, 1e9): best[t] = g; frm[t] = s; n += 1; heapq.heappush(q, (g + h(m), n, t))
+    if end is None: raise SystemExit(f"no hopway from {a} to {b}")
+    st = [end]
+    while st[-1] in frm: st.append(frm[st[-1]])
+    st.reverse(); R = []
+    for i, (c, d, out) in enumerate(st):
+        nx = st[i + 1] if i + 1 < len(st) else None
+        if out: R.append(("underground-belt", *c, W4[d], "out"))
+        elif nx and nx[2]: R.append(("underground-belt", *c, W4[nx[1]], "in"))
+        else: R.append(("transport-belt", *c, W4[nx[1] if nx else d], None))
+    return R
+def hoproad(L, R):
+    for ent, x, y, d, ug in R: L.add(ent, x, y, d, **({"ug": ug} if ug else {}))
+    return len(R)
