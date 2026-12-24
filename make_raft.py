@@ -70,6 +70,16 @@ def floor_of(lay, had=frozenset(), more=()):
         seen.add(c); todo += [(c[0] + a, c[1] + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))]
     if loose := all_ - seen: print("  LOOSE FLOOR", sorted(loose)[:10])
     return all_ - hub_ - set(had)
+def spans(lay):
+    """The cells between the two ends of every underground pipe: it does not join across open space."""
+    ends = {tuple(lay.xy(e)): (lay.dir(e) or 0) for e in lay.entities.values() if e.name == "pipe-to-ground"}; out = set()
+    for (x, y), d in ends.items():      # its open end looks along d, so it digs the other way
+        dx, dy = {0: (0, 1), 4: (-1, 0), 8: (0, -1), 12: (1, 0)}[d if d in (0, 4, 8, 12) else d * 4]; run = []
+        for k in range(1, 11):
+            c = (x + k * dx, y + k * dy)
+            if c in ends: out |= set(run); break
+            run.append(c)
+    return out
 def write_floor(floor, name):
     tiles = ",".join(f"{{{x},{y}}}" for x, y in sorted(floor, key=lambda c: max(abs(c[0]), abs(c[1])))); print(name, len(floor), "floor")
     open(os.path.join(OUT, name + "_floor.lua"), "w").write(f"""-- floor as foundation ghosts, from the hub outwards: ARGS surface=platform-N
@@ -82,8 +92,8 @@ land = isle.HARD, isle.ROCKS, isle.RESERVED; isle.HARD, isle.ROCKS, isle.RESERVE
 both = flat(layout_loads("fkp 3 draw\ncover w\n" + "\n".join(h.dr.parts["a"] + s.dr.parts["a"]) + "\n"))
 if c_ := invariant_clash(both): print("  CLASH", c_[:10])
 pipes = isle.routed("sails.fk", "p_", both, window=(-11, -8, 7, 28), hands=("inserter",), keep=rect(-4, -4, 3, 3), reserve=False)
-S_ = merge(flat(layout_loads("fkp 3 draw\ncover w\n" + "\n".join(s.dr.parts["a"]) + "\n")), pipes); FS = floor_of(merge(H, S_), FH, rect(-8, 17, -2, 20))      # an underground pipe does not join across open space: deck over its whole span
-land_ = 0; write_floor(FS, "sails")
+S_ = merge(flat(layout_loads("fkp 3 draw\ncover w\n" + "\n".join(s.dr.parts["a"]) + "\n")), pipes); FS = floor_of(merge(H, S_), FH, spans(pipes) | rect(-8, 17, -2, 20))
+write_floor(FS, "sails")
 body = [l for l in open(os.path.join(OUT, "sails.fkp")).read().splitlines()] if 0 else None
 save(pipes, "sails_pipes"); open(os.path.join(OUT, "sails.fkp"), "w").write("fkp 3 draw\ncover w\n" + "\n".join([l for l in h.dr.parts["a"] if "medium-electric-pole" in l] + s.dr.parts["a"]) + "\n" + s.wires(h.posts))
 print("hull:", bill(H)); print("sails:", bill(S_))
@@ -95,7 +105,9 @@ dn = Draw("d_"); dn.put("pad", "cargo-landing-pad", 40, -38, attrs="request_filt
 dn.put("whitein", "requester-chest", 36, -33, attrs=asks_attr({"space-science-pack": 100})); dn.put("whitein", "inserter", 36, -32, "N")
 turn = Draw("t_")      # the west half of the first mine turned round: its ore goes to the second line, whose own mines are dug out
 for x in range(-52, -42): turn.put("mine_turn", "transport-belt", x, 42, "W")
-save(turn.layout(), "mine_turn")
+save(turn.layout(), "mine_turn"); turn2 = Draw("t2_")
+for x in range(-42, -39): turn2.put("mine_turn2", "transport-belt", x, 42, "W")
+save(turn2.layout(), "mine_turn2")
 # a second maker of low density structure beside the copper furnaces' chest: twenty plates a piece need no robot; hub 2's requester brings steel and plastic
 dn.put("lds2", "assembling-machine-2", 23, -31, attrs="recipe=low-density-structure"); dn.put("lds2", "fast-inserter", 25, -31, "E")
 dn.put("lds2", "requester-chest", 20, -31, attrs=asks_attr({"steel-plate": 40, "plastic-bar": 100})); dn.put("lds2", "fast-inserter", 21, -31, "W")
@@ -116,7 +128,7 @@ open(os.path.join(HERE, "raft.plan"), "w").write("\n".join(plan))
 # ---- sails.plan
 plan = ["# Stage 6 (written by make_raft.py): the raft gets engines and guns, and goes to look at Vulcanus.", "from thrust_known",
  "on study repeat 1m when alert no-research do research gun-turret physical-projectile-damage-2 weapon-shooting-speed-2 planet-discovery-vulcanus logistic-system",
- "[ game --file out/sails_floor.lua surface=platform-1", "  when done parts and made space-platform-foundation >= %d" % (250 + len(FS)), "  at +25m", "  paste out/sails_pipes.fkp @0,0 ghosts on platform-1", "  paste out/sails.fkp @0,0 ghosts on platform-1", "  at +30m", "  save sails_up", "  when research planet-discovery-vulcanus",
+ "[ paste out/mine_turn2.fkp @0,0 ghosts force      # steel for the deck is what is short", "  game --file out/sails_floor.lua surface=platform-1", "  when done parts and made space-platform-foundation >= %d" % (250 + len(FS)), "  at +25m", "  paste out/sails_pipes.fkp @0,0 ghosts on platform-1", "  paste out/sails.fkp @0,0 ghosts on platform-1", "  at +30m", "  save sails_up", "  when research planet-discovery-vulcanus",
  "  sent: game --file lua/route.lua name=raft nauvis:firearm-magazine>1700 vulcanus:firearm-magazine>1200", "  at +60m", "  game --file lua/voyage.lua", "  save voyage", "  stop", "]",
  "[ when research gun-turret"] + works.job("thruster", 1, {"processing-unit": 20, "electric-engine-unit": 10}) + works.job("gun-turret", 9, {"iron-plate": 60, "iron-gear-wheel": 40}) + works.job("solar-panel", 16, {"electronic-circuit": 90}) + ["  parts: game --file lua/state.lua", "]", "end 3000m", ""]
 open(os.path.join(HERE, "sails.plan"), "w").write("\n".join(plan))

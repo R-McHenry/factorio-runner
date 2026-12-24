@@ -1,8 +1,9 @@
 # Stage 6 (written by make_raft.py): the raft gets engines and guns, and goes to look at Vulcanus.
 from thrust_known
 on study repeat 1m when alert no-research do research gun-turret physical-projectile-damage-2 weapon-shooting-speed-2 planet-discovery-vulcanus logistic-system
-[ game --file out/sails_floor.lua surface=platform-1
-  when done parts and made space-platform-foundation >= 535
+[ paste out/mine_turn2.fkp @0,0 ghosts force      # steel for the deck is what is short
+  game --file out/sails_floor.lua surface=platform-1
+  when done parts and made space-platform-foundation >= 536
   at +25m
   paste out/sails_pipes.fkp @0,0 ghosts on platform-1
   paste out/sails.fkp @0,0 ghosts on platform-1
