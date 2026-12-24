@@ -136,6 +136,8 @@ def works(h):
     P["steel"] = made(h, "foundry", 20, 24, "casting-steel", F4, E); h.hand(21, 23, N, "steel-plate"); h.hand(23, 23, N, "steel-plate"); beacon(h, 14, 24); beacon(h, 17, 24); beacon(h, 15, 27); beacon(h, 15, 4); beacon(h, 18, 4)
     h.belt((23, 22), (18, 22), (18, 7)); beacon(h, 15, 21) if False else None
     for y in range(14, 31): h.put("stone-wall", 26, y); h.put("stone-wall", 27, y)          # a rampart: what drifts in from starboard breaks on it and not on the foundries; the hub puts it up again
+    for x, y0, y1 in ((-25, 24, 30), (-24, 24, 30), (-25, 34, 39), (-24, 34, 39), (-22, 40, 50), (-21, 40, 50), (21, 41, 50), (22, 41, 50)):       # the same at the port side and beside the outer engines, which are hit first of all
+        for y in range(y0, y1 + 1): h.put("stone-wall", x, y)
     # ---- power: two fusion sets lying west to east, one plant cools for both
     P["cool"] = made(h, "cryogenic-plant", -4, 27, "fluoroketone-cooling", [(S3, 4), (E3, 4)], S); P["hot"] = []; P["cold"] = []
     for X, Y in ((-11, 33), (7, 31)):

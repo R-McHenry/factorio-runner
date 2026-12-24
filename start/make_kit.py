@@ -1,7 +1,7 @@
 """The one-time stock of the real run, counted from the drawings. python make_kit.py -> kit.lua (the toolkit's kickoff.lua changed) and out/orders.json (what the ship's hub asks for)."""
 import json, math, os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "../ship")); sys.path.insert(0, HERE)
 import base64, zlib; from collections import Counter
-PER = {"thruster": 5, "railgun-turret": 1, "rocket-turret": 10, "gun-turret": 50, "asteroid-collector": 10, "beacon": 20, "fusion-generator": 5, "fusion-reactor": 1, "assembling-machine-3": 25, "crusher": 10, "foundry": 10, "substation": 50, "pump": 50,
+PER = {"thruster": 5, "railgun-turret": 1, "rocket-turret": 10, "gun-turret": 50, "asteroid-collector": 10, "beacon": 20, "fusion-generator": 5, "fusion-reactor": 1, "assembling-machine-3": 25, "crusher": 10, "foundry": 5, "substation": 50, "pump": 50,
        "chemical-plant": 10, "cryogenic-plant": 5, "turbo-splitter": 25, "turbo-transport-belt": 50, "turbo-underground-belt": 50, "pipe": 200, "pipe-to-ground": 50, "space-platform-foundation": 50, "cargo-bay": 10, "railgun-ammo": 5, "explosive-rocket": 25, "firearm-magazine": 100,
        "fusion-power-cell": 50, "bulk-inserter": 50, "fast-inserter": 50, "stack-inserter": 50, "long-handed-inserter": 50, "speed-module-3": 50, "productivity-module-3": 50, "efficiency-module-3": 50, "repair-pack": 100, "solar-panel": 10, "stone-wall": 100, "fluoroketone-cold-barrel": 10}
 def bill(f):

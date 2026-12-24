@@ -35,9 +35,9 @@ MW = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="s
 for _,e in pairs(p.surface.find_entities_filtered{name="substation"}) do b=b or e end for k,v in pairs(b.electric_network_statistics.output_counts) do n=n+v end
 for _,e in pairs(p.surface.find_entities_filtered{type={"beacon","assembling-machine"}}) do if e.electric_buffer_size>0 then lo=math.min(lo,e.energy/e.electric_buffer_size) end end rcon.print(string.format("%.0f %.3f",n,lo))'''
 HURT = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="ship" then p=q end end if not (p and p.hub) then return end local s=p.surface local o={} local dy=p.hub.position.y
-for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) do o[#o+1]=(e.type=="tile-ghost" and "floor" or e.ghost_name).."@"..math.floor(e.position.x)..","..math.floor(e.position.y-dy) end rcon.print("lost: "..table.concat(o," ",1,math.min(#o,14)))
+for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) do o[#o+1]=(e.type=="tile-ghost" and "floor" or e.ghost_name).."@"..math.floor(e.position.x)..","..math.floor(e.position.y-dy) end rcon.print("lost: "..table.concat(o," ",1,math.min(#o,40)))
 local low=0 local m for _,e in pairs(s.find_entities_filtered{force="player"}) do if e.max_health>0 and e.health<e.max_health then low=low+1 end end local g=s.find_entities_filtered{name="railgun-turret"} local ge=1 for _,e in pairs(g) do ge=math.min(ge,e.energy/e.electric_buffer_size) end rcon.print("hurt "..low.." railguns "..#g.." least charge "..string.format("%.2f",ge))'''
-def fly(bench, string, at, limit, step, count, stat=0, hurt=os.environ.get('HURT'), know=KNOW):
+def fly(bench, string, at, limit, step, count, stat=0, hurt=1, know=KNOW):
     log = open(f"/tmp/run.{bench}", "w", buffering=1)                                  # lines as they come; the caller prints them again at the end
     class Out(list):
         def append(s, x): list.append(s, x); log.write(x + "\n")
@@ -51,7 +51,7 @@ def fly(bench, string, at, limit, step, count, stat=0, hurt=os.environ.get('HURT
             for j in range(step // m): go(bench, f"{m}s"); said.append(mend(bench, string).replace("ghosts ", ""))
             out.append("mended " + ", ".join(said))
         else:
-            for j in range(max(1, step // 25)): go(bench, f"{step // max(1, step // 25)}s"); lua(bench, TEND, "tend")
+            for j in range(max(1, step // 25)): go(bench, f"{step // max(1, step // 25)}s"); lua(bench, TEND, "tend"); a = lua(bench, HURT, "hurt").replace("electric-energy-interface@27,-14", "").split("\n"); (out.append(f"  +{(j + 1) * 25}s {a[0]} | {a[-1]}") if len(a[0]) > 8 else None)
         L = look(bench)
         if not L: out.append("no ship"); break
         r = L[0]

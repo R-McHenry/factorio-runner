@@ -15,3 +15,27 @@ tick 34225 at nauvis tiles 3378 left 0 {}
 tick 34225 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["rocket-silo waiting_to_launch_rocket"] = 8} launched 74
 asked for 2 things
 tick 45025 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["rocket-silo waiting_to_launch_rocket"] = 8} launched 84
+ten barrels asked for
+tick 49345 at nauvis tiles 3378 left 0 {}
+  {["assembling-machine-3 full_output"] = 1, ["cryogenic-plant fluid_ingredient_shortage"] = 1, ["fusion-generator no_input_fluid"] = 4, ["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["fusion-reactor no_input_fluid"] = 1, ["solar-panel working"] = 4}
+  hub free 281: pipe2 fluoroketone-cold-barrel180 fusion-power-cell16 firearm-magazine800
+asked for 34 things
+pasted over: 978 ghosts
+tick 193345 at nauvis tiles 3378 left 5 {foundry = 5}
+  {["assembling-machine-3 full_output"] = 1, ["assembling-machine-3 item_ingredient_shortage"] = 13, ["cryogenic-plant fluid_ingredient_shortage"] = 1, ["cryogenic-plant item_ingredient_shortage"] = 1, ["fusion-generator working"] = 8, ["fusion-reactor full_output"] = 1, ["fusion-reactor low_input_fluid"] = 1, ["solar-panel working"] = 4}
+  hub free 156: turbo-transport-belt612 turbo-underground-belt11 turbo-splitter12 long-handed-inserter12 fast-inserter30 bulk-inserter140 stack-inserter56 substation50 pipe429 pipe-to-ground106 pump12 repair-pack3000 solar-panel10 fusion-reactor4 fusion-generator15 assembling-machine-337 chemical-plant6 cryogenic-plant9 beacon37 speed-module-3162 efficiency-module-312 productivity-module-3122 iron-ore424 copper-ore160 fluoroketone-cold-barrel199 calcite52 fusion-power-cell65 space-platform-foundation1400 asteroid-collector24 crusher16 thruster41 stone-wall266 gun-turret80 rocket-turret40 railgun-turret45
+tick 193345 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["rocket-silo waiting_to_launch_rocket"] = 8} launched 297
+speed limit 250, wires that did not reach: 1
+asked for 40 things
+tick 196945 paused at nauvis on nil d 0.0000 v 0 tiles 3378 lost 5+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 424 C 444 Cu 160 floor 1400 repair 3000 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 200545 paused at nauvis on nil d 0.0000 v 0 tiles 3378 lost 5+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 424 C 444 Cu 160 floor 1400 repair 3000 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 204145 paused at nauvis on nil d 0.0000 v 0 tiles 3378 lost 5+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 424 C 444 Cu 160 floor 1400 repair 3000 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 207745 paused at nauvis on nil d 0.0000 v 0 tiles 3378 lost 5+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 424 C 444 Cu 160 floor 1400 repair 3000 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 211345 paused at nauvis on nil d 0.0000 v 0 tiles 3378 lost 5+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 424 C 444 Cu 160 floor 1400 repair 3000 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 214945 paused at nauvis on nil d 0.0000 v 0 tiles 3378 lost 5+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 424 C 444 Cu 160 floor 1400 repair 3000 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 218545 paused at nauvis on nil d 0.0000 v 0 tiles 3378 lost 5+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 424 C 444 Cu 160 floor 1400 repair 3000 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 222145 paused at nauvis on nil d 0.0000 v 0 tiles 3378 lost 5+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 424 C 444 Cu 160 floor 1400 repair 3000 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 225745 paused at nauvis on nil d 0.0000 v 0 tiles 3378 lost 5+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 424 C 444 Cu 160 floor 1400 repair 3000 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 229345 paused at nauvis on nil d 0.0000 v 0 tiles 3378 lost 5+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 424 C 444 Cu 160 floor 1400 repair 3000 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 232945 paused at nauvis on nil d 0.0000 v 0 tiles 3378 lost 5+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 424 C 444 Cu 160 floor 1400 repair 3000 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 236545 paused at nauvis on nil d 0.0000 v 0 tiles 3378 lost 5+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 424 C 444 Cu 160 floor 1400 repair 3000 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
