@@ -54,3 +54,10 @@ def trains():
 def stations():
     q = """R={} for _,e in pairs(S.find_entities_filtered{name='train-stop'}) do if e.backer_name~='Depot' then local n=e.position.y<53 local y0=n and e.position.y or e.position.y-32 local b={} for _,c in pairs(S.find_entities_filtered{type={'container','logistic-container'},area={{e.position.x-6,y0},{e.position.x+6,y0+32}}}) do for _,i in pairs(c.get_inventory(1).get_contents()) do b[i.name]=(b[i.name] or 0)+i.count end end R[#R+1]={e.backer_name,b,e.trains_limit,e.trains_count} end end"""
     for n, b, l, c in sorted(jl(q), key=lambda r: r[0]): print(f"   {n:18s} limit {l} trains {c} {b}")
+def bring(x, y, items, inv="crafter_input"):
+    """robots put items straight into the machine on tile x,y, topping up to the counts given {item: (slot, count)}"""
+    L = ",".join(f"{{'{k}',{s},{n}}}" for k, (s, n) in items.items())
+    return lua(f"""local e=S.find_entities_filtered{{position={{{x+.5},{y+.5}}},force=F,type={{'assembling-machine','furnace','lab','rocket-silo'}}}}[1] if not e then P('no machine') return end
+      for _,q in pairs(S.find_entities_filtered{{name='item-request-proxy',position=e.position,radius=1}}) do q.destroy() end local m={{}}
+      for _,r in pairs{{{L}}} do local c=e.get_inventory(defines.inventory.{inv}).get_item_count(r[1]) if c<r[3] then m[#m+1]={{id={{name=r[1]}},items={{in_inventory={{{{inventory=defines.inventory.{inv},stack=r[2],count=r[3]-c}}}}}}}} end end
+      if #m>0 then S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules=m}} end P('asked',#m)""")

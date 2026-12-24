@@ -87,3 +87,20 @@ def campaign(targets, load=600, need=200, tries=3):
             if arms_left()[1] < need or arms_left()[0] < 2000: stockup({"rocket": load, "repair-pack": 30}, maxmin=5)
             if siege(*t, maxmin=6): done.append(t); break
     print("  nests gone:", done); return done
+def clusters(reach=130):
+    """nests grouped, those within `reach` tiles of our own machines first; [(x, y, how many, distance to ours, our nearest place)]"""
+    own = jl("R={} for _,e in pairs(S.find_entities_filtered{force=F,type={'assembling-machine','furnace','mining-drill','electric-pole','chemical-plant'}}) do local k=math.floor(e.position.x/20)..','..math.floor(e.position.y/20) R[k]={math.floor(e.position.x),math.floor(e.position.y)} end").values()
+    left, out = [tuple(n[1:]) for n in nests()], []
+    while left:
+        g = [left.pop()]
+        for a in g:
+            for b in [b for b in left if math.hypot(a[0]-b[0], a[1]-b[1]) < 16]: left.remove(b); g.append(b)
+        x, y = sum(a[0] for a in g)//len(g), sum(a[1] for a in g)//len(g)
+        d, ox, oy = min((math.hypot(x-a, y-b), a, b) for a, b in own); out.append((x, y, len(g), round(d), (ox, oy)))
+    return sorted([c for c in out if c[3] <= reach], key=lambda c: c[3])
+def sweep(n=3, reach=130):
+    """the spider goes out against the nearest nests"""
+    L = clusters(reach); print("  nests near us:", [c[:4] for c in L]); t = []
+    for x, y, k, d, (ox, oy) in L[:n]:
+        f = min(1, max(0, (d-60)/max(d, 1))); t.append((x, y, round(ox+(x-ox)*f), round(oy+(y-oy)*f)))
+    return campaign(t) if t else []

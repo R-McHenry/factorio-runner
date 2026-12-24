@@ -218,7 +218,8 @@ def hand_limit(x, y, item, n):
 RQ = """automation-2 fluid-handling oil-gathering advanced-material-processing fluid-wagon military stone-wall gun-turret fast-inserter oil-processing plastics sulfur-processing
 advanced-circuit chemical-science-pack military-2 research-speed-1 research-speed-2 modules landfill concrete solar-energy bulk-inserter flammables battery steel-axe logistics-2 productivity-module electric-energy-accumulators speed-module
 advanced-oil-processing lubricant electric-engine robotics low-density-structure rocket-fuel processing-unit construction-robotics logistic-robotics advanced-material-processing-2
-rocket-silo production-science-pack utility-science-pack logistic-system worker-robots-speed-1 worker-robots-speed-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2 mining-productivity-1 mining-productivity-2""".split()
+rocket-silo production-science-pack utility-science-pack logistic-system worker-robots-speed-1 worker-robots-speed-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2 mining-productivity-1 mining-productivity-2
+exoskeleton-equipment inserter-capacity-bonus-3 laser military-3 stronger-explosives-2 research-speed-3 uranium-mining laser-turret physical-projectile-damage-4 weapon-shooting-speed-4 braking-force-1 electric-energy-distribution-2 nuclear-power research-speed-4 stronger-explosives-3 braking-force-2 worker-robots-storage-2""".split()
 def rq(lst=RQ):
     """fills the research queue from the list, in order"""
     lua("for _,n in pairs{" + ",".join(f"'{t}'" for t in lst) + "} do local t=F.technologies[n] if t and not t.researched and #F.research_queue<7 then F.add_research(n) end end")
