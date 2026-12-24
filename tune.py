@@ -12,7 +12,12 @@ def tune(w):
             if e.attrs["circuit_condition"]["comparator"] == "<": e.attrs["circuit_condition"] = dict(e.attrs["circuit_condition"], constant=n); es.append(e)
     print(len(es), "retuned", [(e.name, e.x, e.y) for e in es]); w.retune("tune", es)
     with w.stage("ncu_4"): p = w.put("roboport", 36, -196)
+    w.at[25, -198].stage = "ncu_4"                                   # the mine's pole carries this port: it stands first
     w.autopoles("ncu_4", "coppern", [p], start=[w.at[26, -191]])
+def ring4fast(w):
+    """A loop carries of each thing what one lap holds: 110 copper a minute at yellow, five low density structures. Fast belts double the laps."""
+    es = [e for e in w.ents.values() if e.name == "transport-belt" and w.r4.X0 <= e.x <= w.r4.x1 and -34 <= e.y <= -22 and (e.x in (w.r4.X0, w.r4.x1) or e.y in (-34, -22))]
+    print(len(es), "loop belts"); w.retune_as("ring4fast", es, FAST)
 def all_tune(): w = all_relief(); tune(w); return w
 if __name__ == "__main__":
-    w = all_tune(); w.write(only=["ncu_4"]); print(w.bill("ncu_4"))
+    w = all_tune(); w.write(only=["ncu_4"]); print(w.bill("ncu_4")); ring4fast(w)
