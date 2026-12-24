@@ -18,31 +18,31 @@
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h49_95_110: paste fast-inserter @49,95 E ghosts
-  when built h49_95_110
+  h1: paste fast-inserter @49,95 E ghosts
+  when built h1
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   when made iron-gear-wheel >= 90
   request @50,95 requester-chest iron-plate=50 copper-plate=50 electronic-circuit=20 iron-gear-wheel=20 transport-belt=8
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h49_95_2100: paste fast-inserter @49,95 E ghosts
-  when built h49_95_2100
+  h2: paste fast-inserter @49,95 E ghosts
+  when built h2
   recipe @47,95 assembling-machine-1 lab
   when made lab >= 2
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h49_95_3102: paste fast-inserter @49,95 E ghosts
-  when built h49_95_3102
+  h3: paste fast-inserter @49,95 E ghosts
+  when built h3
   research automation logistic-science-pack gun-turret steel-processing logistics
   recipe @47,95 assembling-machine-1 automation-science-pack
   when made automation-science-pack >= 10
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h49_95_4112: paste fast-inserter @49,95 E ghosts
-  when built h49_95_4112
+  h4: paste fast-inserter @49,95 E ghosts
+  when built h4
   when research automation
   request @50,95 requester-chest iron-plate=100 copper-plate=100 electronic-circuit=20 iron-gear-wheel=20
   recipe @47,95 assembling-machine-1 assembling-machine-1
@@ -50,8 +50,8 @@
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h49_95_5120: paste fast-inserter @49,95 E ghosts
-  when built h49_95_5120
+  h5: paste fast-inserter @49,95 E ghosts
+  when built h5
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   paste out/f1.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba

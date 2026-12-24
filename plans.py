@@ -9,7 +9,8 @@ def job(x, y, recipe, n, asm="assembling-machine-1", wait=True, item=None):
     return [f"  recipe @{x},{y} {asm} {recipe}"] + ([f"  when made {item} >= {DONE[item]}"] if wait else [])
 def rehand(x, y, d, kind="fast-inserter"):
     """A hand that still holds what the last recipe wanted is taken up by robots and set down again."""
-    return ["  when robots construction idle >= 15", f"  decon {x},{y},{x},{y}", "  at +30s", f"  h{x}_{y}_{len(DONE)}{sum(DONE.values())}: paste {kind} @{x},{y} {d} ghosts", f"  when built h{x}_{y}_{len(DONE)}{sum(DONE.values())}"]
+    DONE["hand"] = DONE.get("hand", 0) + 1; h = f"h{DONE['hand']}"
+    return ["  when robots construction idle >= 15", f"  decon {x},{y},{x},{y}", "  at +30s", f"  {h}: paste {kind} @{x},{y} {d} ghosts", f"  when built {h}"]
 def ask(x, y, **kv): return [f"  request @{x},{y} requester-chest " + " ".join(f"{k.replace('_', '-')}={v}" for k, v in kv.items())]
 def paste(name, tag=None): return [f"  {tag + ': ' if tag else ''}paste out/{name}.fkp @0,0 ghosts", G("wireup.lua surface=gleba")]
 def go(x, y): return [G(f"spider.lua go {x},{y}"), "  at +25s", G(f"spider.lua go {x},{y}"), "  at +6s"]
@@ -46,10 +47,10 @@ plan("s2", "s1", [
         ask(50, 95, iron_plate=60, copper_plate=50, pipe=10), rehand(49, 95, "E"), job(47, 95, "pipe-to-ground", 2), ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), job(47, 95, "iron-gear-wheel", 1, wait=False)),
     block("studies", ["  research landfill"]),
     block("the spider: more iron, then fruit off wild trees, then eggs",
-        fetch(132, 44, "copper-stromatolite", 5, 1), fetch(204, -40, "iron-stromatolite", 5, 1), fetch(174, -34, "iron-stromatolite", 6), fetch(139, -151, "iron-stromatolite", 5, 1), home(), unload(4),
-        ["  when made gun-turret >= 4 and made firearm-magazine >= 40 and research landfill and made landfill >= 6"], fetch(155, 106, "yumako-tree", 2), fetch(272, -96, "jellystem", 3), home(), unload(14), ["  carry spoilage 400 in @2,75", "  at +2m"],
+        fetch(132, 44, "copper-stromatolite", 5, 1), fetch(204, -40, "iron-stromatolite", 5, 1), fetch(174, -34, "iron-stromatolite", 6), fetch(139, -151, "iron-stromatolite", 5, 1), home(), unload(14), fetch(283, -54, "iron-stromatolite", 7), fetch(307, -155, "iron-stromatolite", 5, 1), home(), unload(14),
+        ["  when made gun-turret >= 4 and made firearm-magazine >= 40 and research landfill and made landfill >= 6"], fetch(155, 106, "yumako-tree max=16", 2), fetch(272, -96, "jellystem", 3), home(), unload(9), ["  carry spoilage 400 in @2,75", "  at +2m"],
         ["  ready: " + G("load.lua gun-turret=4 firearm-magazine=40").strip(), "  at +2m", G("spi.lua")], go(142, 200), ["  at +20s", G(f"guns.lua rounds=10 {GUNS}"), "  at +2m", G("loot.lua")], go(142, 219), [G("loot.lua"), "  at +1m", "  gb: " + G("guns.lua back 138,213,148,220").strip(), "  at +40s", G("spi.lua")], home(), [G("unload.lua only=pentapod-egg"), "  at +1m", G("unload.lua")]),
-    block("the first three chambers", ["  when done gb"], ask(50, 95, iron_plate=50, copper_plate=50, spoilage=170), rehand(49, 95, "E"), job(47, 95, "nutrients-from-spoilage", 16, item="nutrients"),
-        ask(50, 95, iron_plate=60, copper_plate=50, nutrients=15, electronic_circuit=15, landfill=3, pentapod_egg=3), rehand(49, 95, "E"), job(47, 95, "biochamber", 3), ["  carry pentapod-egg 1 in @17,75"],
+    block("the first three chambers", ["  when done gb"], ask(50, 95, iron_plate=100, copper_plate=50, spoilage=170), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 nutrients-from-spoilage", "  when have nutrients >= 15"],
+        ask(50, 95, iron_plate=100, copper_plate=50, nutrients=15, electronic_circuit=15, landfill=3, pentapod_egg=3), rehand(49, 95, "E"), job(47, 95, "biochamber", 3), ["  carry pentapod-egg 1 in @17,75"],
         ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), job(47, 95, "iron-gear-wheel", 1, wait=False), ["  at +5m", "  save s2"]),
-], "85m")
+], "135m")

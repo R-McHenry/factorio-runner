@@ -22,16 +22,16 @@ from s1
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h49_95_5121: paste fast-inserter @49,95 E ghosts
-  when built h49_95_5121
+  h6: paste fast-inserter @49,95 E ghosts
+  when built h6
   recipe @47,95 assembling-machine-1 pipe-to-ground
   when made pipe-to-ground >= 2
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h49_95_6123: paste fast-inserter @49,95 E ghosts
-  when built h49_95_6123
+  h7: paste fast-inserter @49,95 E ghosts
+  when built h7
   recipe @47,95 assembling-machine-1 iron-gear-wheel
 ]
 [ # studies
@@ -81,13 +81,39 @@ from s1
   game --file lua/spider.lua go 84,119
   at +6s
   game --file lua/unload.lua
-  at +4m
+  at +14m
+  game --file lua/spider.lua go 283,-54
+  at +25s
+  game --file lua/spider.lua go 283,-54
+  at +6s
+  game --file lua/pick.lua iron-stromatolite
+  at +7m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 307,-155
+  at +25s
+  game --file lua/spider.lua go 307,-155
+  at +6s
+  game --file lua/pick.lua iron-stromatolite
+  at +5m
+  game --file lua/pick.lua iron-stromatolite
+  at +5m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +14m
   when made gun-turret >= 4 and made firearm-magazine >= 40 and research landfill and made landfill >= 6
   game --file lua/spider.lua go 155,106
   at +25s
   game --file lua/spider.lua go 155,106
   at +6s
-  game --file lua/pick.lua yumako-tree
+  game --file lua/pick.lua yumako-tree max=16
   at +2m
   game --file lua/spi.lua
   game --file lua/spider.lua go 272,-96
@@ -106,7 +132,7 @@ from s1
   game --file lua/spider.lua go 84,119
   at +6s
   game --file lua/unload.lua
-  at +14m
+  at +9m
   carry spoilage 400 in @2,75
   at +2m
   ready: game --file lua/load.lua gun-turret=4 firearm-magazine=40
@@ -143,20 +169,20 @@ from s1
 ]
 [ # the first three chambers
   when done gb
-  request @50,95 requester-chest iron-plate=50 copper-plate=50 spoilage=170
+  request @50,95 requester-chest iron-plate=100 copper-plate=50 spoilage=170
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h49_95_6124: paste fast-inserter @49,95 E ghosts
-  when built h49_95_6124
+  h8: paste fast-inserter @49,95 E ghosts
+  when built h8
   recipe @47,95 assembling-machine-1 nutrients-from-spoilage
-  when made nutrients >= 16
-  request @50,95 requester-chest iron-plate=60 copper-plate=50 nutrients=15 electronic-circuit=15 landfill=3 pentapod-egg=3
+  when have nutrients >= 15
+  request @50,95 requester-chest iron-plate=100 copper-plate=50 nutrients=15 electronic-circuit=15 landfill=3 pentapod-egg=3
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h49_95_7140: paste fast-inserter @49,95 E ghosts
-  when built h49_95_7140
+  h9: paste fast-inserter @49,95 E ghosts
+  when built h9
   recipe @47,95 assembling-machine-1 biochamber
   when made biochamber >= 3
   carry pentapod-egg 1 in @17,75
@@ -164,10 +190,10 @@ from s1
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h49_95_8143: paste fast-inserter @49,95 E ghosts
-  when built h49_95_8143
+  h10: paste fast-inserter @49,95 E ghosts
+  when built h10
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   at +5m
   save s2
 ]
-end +85m
+end +135m
