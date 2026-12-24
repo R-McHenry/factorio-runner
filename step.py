@@ -88,4 +88,4 @@ if __name__ == '__main__':
         S2 = {(n, float(x), float(y)) for n, x, y in (l.split() for l in S if l)}
         M = [(e['name'], e['position']['x'], e['position']['y']) for e in L.ents if 'pole' not in e['name']]
         near = lambda m: any((m[0], m[1]+a, m[2]+b) in S2 for a in (-1, -.5, 0, .5, 1) for b in (-1, -.5, 0, .5, 1))
-        print('stand', len(S2), 'drawn', len(M), 'missing', [m for m in M if not near(m)][:20])
+        print('stand', len(S2), 'drawn', len(M), 'missing', (lambda Q: (len(Q), [m for m in Q if m[2] < 280][:60]))([m for m in M if not near(m)]))
