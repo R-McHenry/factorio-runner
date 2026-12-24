@@ -33,8 +33,4 @@ if __name__=='__main__' and not globals().get('LIB3'):
     g.say('moved',back(-30,-82,24,-20)+back(-8,-200,20,-186)+back(22,-170,44,-150)+back(24,-147,47,-139))
     shop.make({'laser-turret':8,'small-electric-pole':80},idle=st,limit=240)
     g.say('lasers',g.stock().get('laser-turret')); B=(128,100,172,130)
-    for x,y,k in((116,86,2),(128,86,3)):
-        guard([(x,y,k)]); g.say(foes(g,B).__len__(),g.stock().get('laser-turret'),g.lua(f"local a,b=0,0 for _,e in pairs(s.find_entities_filtered{{name='laser-turret',position={{{x},{y}}},radius=9}}) do a=a+1 if e.energy>1e5 then b=b+1 end end rcon.print(a..' standing '..b..' charged; enemies '..#s.find_entities_filtered{{force='enemy',type='unit',area={{{{100,70}},{{180,135}}}}}})"))
-    sweep(g,B,foes,g.stock,idle=st,k=4,skip=OCC,turns=10,keep=1,reach=23); info(foes(g,B)); g.save('b45a')
-    shop.make({'piercing-rounds-magazine':600,'assembling-machine-2':20,'passive-provider-chest':20},idle=st,limit=600); info(arms())
-    patch(); g.save('b45')
+    guard([(116,86,2),(142,74,1),(150,72,1),(126,66,1),(252,42,1),(222,-32,1),(168,-44,1),(222,48,1)]); info(arms()); g.save('b45')
