@@ -1,15 +1,30 @@
-# The nest beside the iron goes before anything else is built
-from machines
-[ recipe @25,4 assembling-machine-1 iron-gear-wheel
+# The coal gets a guard, the nest beside the iron goes, and copper comes on its belt
+from ready
+[ game --file lua/stand.lua at=57,59 n=8 rounds=8
+  save guard_coal
+  when have gun-turret >= 12 and have firearm-magazine >= 110
+  game --file lua/stand.lua at=-43,83 n=12 rounds=9
+  at +50s
+  save strike1
   when have gun-turret >= 8 and have firearm-magazine >= 90
-  save ready
-  game --file lua/stand.lua at=-47,82 n=8 rounds=10
-  at +60s
-  game --file lua/away.lua box=-60,60,-30,76 far=34
-  at +30s
-  game --file lua/stand.lua at=-51,88 n=8 rounds=10
-  at +90s
-  game --file lua/stand.lua at=-56,95 n=8 rounds=10
+  game --file lua/stand.lua at=-49,91 n=8 rounds=10
+  at +45s
+  save strike2
+  when have gun-turret >= 8 and have firearm-magazine >= 90
+  game --file lua/stand.lua at=-55,98 n=8 rounds=10
+  at +45s
+  save strike3
+  when have gun-turret >= 8 and have firearm-magazine >= 90
+  game --file lua/stand.lua at=-64,104 n=8 rounds=10
+  at +45s
+  save strike4
 ]
-on refill repeat 20s when made gun-turret >= 5 do game --file lua/refill.lua min=6 to=10
+[ when have long-handed-inserter >= 18 and have inserter >= 18 and have transport-belt >= 130 and have electric-mining-drill >= 4
+  paste out/coalfeed2.fkp @0,0 ghosts
+  paste out/cu1.fkp @0,0 ghosts
+  paste out/cu1_drills.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  save copper
+]
+on refill repeat 15s when made gun-turret >= 5 do game --file lua/refill.lua min=6 to=10
 end +20m

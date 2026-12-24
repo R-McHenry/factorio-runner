@@ -76,6 +76,7 @@ paste out/op_frame.fkp @0,0 ghosts
   paste out/cuA.fkp @0,0 ghosts
   game --file lua/poles.lua
   when made assembling-machine-1 >= 10
+  decon 2,8,3,8                          # two of the kit's six chests: every chest of the ten in stock is spoken for
   paste out/h3c.fkp @0,0 ghosts
   paste out/h3b.fkp @0,0 ghosts
   request @22,4 requester-chest copper-plate=20 iron-plate=60 iron-gear-wheel=30 copper-cable=60 stone=45
