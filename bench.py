@@ -137,7 +137,7 @@ def losses(g):
 
 def wet(shop,WETP):
     """the wet workshop joins the benches: its machines stand by a pipe and keep their recipes"""
-    shop.raws=RAWS-{'electric-engine-unit'}
+    shop.raws=RAWS-{'electric-engine-unit','battery'}
     for r,ps in WETP.items():
         shop.fix[r]=[]
         for p in ps: shop.p.append(p); shop.fix[r].append(len(shop.p)-1)
@@ -156,19 +156,49 @@ def load(g,x,y,items,idle=None,wait=900):
         if g.lua(f"rcon.print(#s.find_entities_filtered{{type='item-request-proxy',position={{{x}+0.5,{y}+0.5}}}})")=='0': return True
     return False
 class Watch:
-    """what runs beside every play: research, rounds for the turrets, a stock of spares; called every few seconds of the game"""
-    def __init__(s,g,st,guns,every=120): s.g=g; s.st=st; s.guns=guns; s.t=0; s.every=every; s.busy=False; s.last=None
+    """what runs beside every play: research, rounds for the turrets, spares off three benches of its own; called every few seconds of the game"""
+    KEEP=[('firearm-magazine',50,700),('iron-gear-wheel',50,150),('gun-turret',5,20)]
+    def __init__(s,g,st,places,every=60): s.g=g; s.st=st; s.p=places; s.t=0; s.every=every; s.keep=list(s.KEEP); s.lab=0
     def __call__(s):
         t=s.g.tick/60
         if t-s.t<s.every: return
-        s.t=t; s.st(); s.rounds()
+        s.t=t; s.st(); s.rounds(); s.spares()
+    def spares(s):
+        g=s.g; st=g.stock()
+        for (x,y),(r,n,k) in zip(s.p,s.keep):
+            if st.get(r,0)>=k: continue
+            a=g.lua(f"local e=s.find_entities_filtered{{position={{{x}+1.5,{y}+1.5}},type='assembling-machine'}}[1] if e then local q=e.get_recipe() rcon.print((q and q.name or '-')..' '..#s.find_entities_filtered{{type='item-request-proxy',position=e.position}}..' '..e.get_inventory(defines.inventory.crafter_input).get_item_count()) end").split()
+            if len(a)<3 or a[1]!='0': continue
+            if a[0]!=r: g.recipe(x+1,y+1,r)
+            if int(a[2])>=sum(m*n for i,m,z in REC[r]['i'])//2: continue
+            for i,m,z in REC[r]['i']: g.carry(i,int(m*n),x+1,y+1)
     def rounds(s,least=10):
         g=s.g
-        a=g.lua("for _,e in pairs(s.find_entities_filtered{name='gun-turret',force=f}) do local v=e.get_inventory(defines.inventory.turret_ammo) local n=v.get_item_count() if n<5 and #s.find_entities_filtered{type='item-request-proxy',position=e.position}==0 then rcon.print(math.floor(e.position.x)..' '..math.floor(e.position.y)..' '..n) end end").split('\n')
+        a=g.lua("for _,e in pairs(s.find_entities_filtered{name='gun-turret',force=f}) do local v=e.get_inventory(defines.inventory.turret_ammo) local n=v.get_item_count() if n<6 and #s.find_entities_filtered{type='item-request-proxy',position=e.position}==0 then rcon.print(math.floor(e.position.x)..' '..math.floor(e.position.y)..' '..n) end end").split('\n')
         st=g.stock().get('firearm-magazine',0)
-        for l in a:
-            if not l.strip(): continue
+        for l in sorted((l for l in a if l.strip()),key=lambda l:int(l.split()[2])):
             x,y,n=map(int,l.split())
             if st<least-n: break
             g.carry('firearm-magazine',least-n,x,y); st-=least-n
-SPARES={'gun-turret':16,'small-electric-pole':20,'medium-electric-pole':6}
+        s.empty=len(a)
+SPARES={'small-electric-pole':20,'medium-electric-pole':6}
+def labpacks(g,item,n):
+    """robots carry packs to the labs, the same to each"""
+    L=[l.split() for l in g.lua("for _,e in pairs(s.find_entities_filtered{name='lab',force=f}) do rcon.print(math.floor(e.position.x)..' '..math.floor(e.position.y)) end").split('\n')]
+    k=-(-n//len(L)); left=n
+    for x,y in L:
+        m=min(k,left); left-=m
+        if m: g.carry(item,m,int(x),int(y))
+def more_robots(g,shop,n,idle=None):
+    """construction robots out of the workshop, carried into the first ports"""
+    shop.make({'construction-robot':n},idle=idle,limit=7200); have=g.stock().get('construction-robot',0); g.say('robots made',have)
+    k=0
+    for x,y in ((172,14),(142,-14),(92,-14),(44,-8)):
+        if have>0: z=g.carry('construction-robot',min(50,have),x-1,y-1); have-=z.get('asked',0)
+    for _ in range(30):
+        g.run(10); idle and idle()
+        if not g.stock().get('construction-robot',0): break
+    g.say(g.robots())
+def front(g,chests,n_guns,n_rounds,idle=None):
+    """guns and rounds carried to the depot beforehand"""
+    (a,b),(c,d)=chests[:2]; load(g,a,b,{'gun-turret':n_guns},idle,300); load(g,c,d,{'firearm-magazine':n_rounds},idle,300)

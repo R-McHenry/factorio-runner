@@ -5,7 +5,9 @@ MPO='medium-electric-pole'
 class Deck(World):
     def __init__(w): super().__init__(ground=None); w.floor=set(); w.wired=[]; w.begin('deck'); [w.occ.__setitem__(c,dict(n='hub',t=c,d=0)) for c in box(-4,-4,3,3)]; w.floor|=box(-4,-4,3,3)
     def put(w,n,x,y,d=0,**kw):
-        e=super().put(n,x,y,d,**kw); w.floor|=set(w.tiles(n,x,y,d)); return e
+        e=super().put(n,x,y,d,**kw); t=set(w.tiles(n,x,y,d))
+        if n=='asteroid-collector': v=V[d]; t={c for c in t if (c[0]-(x+1))*v[0]+(c[1]-(y+1))*v[1]<=0}      # its mouth hangs over nothing
+        w.floor|=t; return e
     def hand(w,x,y,drop,when=None,only=None,n='inserter'):
         """an inserter; when=(item,'<',n) looks at what the hub holds"""
         kw={}
@@ -24,7 +26,7 @@ def station():
     for x,y in ((-5,4),(0,4),(4,0),(0,-5),(-5,-2),(0,8),(0,12),(9,12)): w.put(MPO,x,y)
     for x in (-3,0,3,6,9,12):
         for y in (9,13): w.put('solar-panel',x,y)
-    w.floor|=box(-5,-5,4,4)|box(-3,8,1,8)|box(-3,12,14,12)
+    w.floor|=box(-5,-5,4,4)|box(-4,5,2,8)|box(-3,12,14,12)
     return w
 def bill(w,have=()):
     from collections import Counter

@@ -445,3 +445,19 @@ def batteries():
     w.strict=True; w.pipe([(212,21),(211,26),(206,26)],'acid'); w.strict=False
 S13=[lambda:(magmill(),w.poles(SP)),lambda:stands('guns4',RING4),lambda:(batteries(),w.poles(SP))]
 PRE.append(S13)
+
+KEEPERS=BENCH[7:10]
+S14=[lambda:benches(7,10)]
+PRE.append(S14)
+def crossfeed():
+    """the second iron lane feeds the first, whose rows of ore ran dry"""
+    w.begin('crossfeed'); w.reserved-={(41,24),(42,24),(42,23)}; w.take(41,25); w.split(41,24,E); w.b(42,24,N,2)
+def port_ne():
+    w.begin('port_ne'); w.put('roboport',242,-14)
+S15=[crossfeed,lambda:(port_ne(),w.poles(SP))]
+PRE.append(S15)
+def depot():
+    """a store at the front: provider chests by the north-east port"""
+    w.begin('depot'); [w.put('passive-provider-chest',x,-16) for x in (242,243,244,245)]
+S16=[depot]
+PRE.append(S16)
