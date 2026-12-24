@@ -1,0 +1,149 @@
+fkp 3 holm
+inst cap module origin -29,-112 rot 0 box -2,-2,1,1
+inst cap/m literal origin -29,-112 rot 0
+inst cr module origin -28,-126 rot 0 box -1,-1,1,1
+inst cr/m literal origin -28,-126 rot 0
+inst el module origin -44,-112 rot 0 box -2,-2,1,1
+inst el/m literal origin -44,-112 rot 0
+inst hs module origin -35,-127 rot 0 box -1,-1,1,1
+inst hs/m literal origin -35,-127 rot 0
+inst pk module origin -22,-112 rot 0 box -2,-2,1,1
+inst pk/m literal origin -22,-112 rot 0
+inst pl module origin -29,-120 rot 0 box -1,-1,1,1
+inst pl/m literal origin -29,-120 rot 0
+inst rc module origin -39,-121 rot 0 box -1,-1,1,1
+inst rc/m literal origin -39,-121 rot 0
+inst sc module origin -36,-112 rot 0 box -2,-2,1,1
+inst sc/m literal origin -36,-112 rot 0
+inst sea module origin -20,-118 rot 1 box 0,0,0,0
+inst sea/m literal origin -20,-118 rot 1
+inst te module origin -24,-121 rot 0 box -1,-1,1,1
+inst te/m literal origin -24,-121 rot 0
+inst ts module origin -34,-120 rot 0 box -1,-1,1,1
+inst ts/m literal origin -34,-120 rot 0
+inst wm module origin -42,-127 rot 0 box -1,-1,1,1
+inst wm/m literal origin -42,-127 rot 0
+net heavy
+net light
+net lyte
+net sol
+net water
+e cap/m/m electromagnetic-plant -29,-112 recipe=supercapacitor
+e cr/m/m chemical-plant -28,-126 recipe=heavy-oil-cracking
+e el/m/m electromagnetic-plant -44,-112 recipe=electrolyte
+e hs/m/m chemical-plant -35,-127 recipe=holmium-solution
+e pk/m/m electromagnetic-plant -22,-112 recipe=electromagnetic-science-pack
+e pl/m/m assembling-machine-2 -29,-120 recipe=holmium-plate
+e rc/m/m assembling-machine-2 -39,-121 recipe=refined-concrete
+e sc/m/m electromagnetic-plant -36,-112 recipe=superconductor
+e sea/m/m offshore-pump -20,-118 E
+e te/m/m storage-tank -24,-121
+e ts/m/m storage-tank -34,-120
+e wm/m/m chemical-plant -42,-127 recipe=ice-melting
+e ~heavy/g0 pipe-to-ground -25,-127 net=heavy
+e ~heavy/g1 pipe-to-ground -25,-118 S net=heavy
+e ~heavy/g2 pipe-to-ground -46,-117 W net=heavy
+e ~heavy/g3 pipe-to-ground -36,-117 E net=heavy
+e ~heavy/g4 pipe-to-ground -35,-117 W net=heavy
+e ~heavy/g5 pipe-to-ground -26,-117 E net=heavy
+e ~heavy/p0 pipe -27,-128 W net=heavy
+e ~heavy/p1 pipe -26,-128 W net=heavy
+e ~heavy/p2 pipe -25,-128 W net=heavy
+e ~heavy/p3 pipe -25,-117 W net=heavy
+e ~heavy/p4 pipe -24,-117 W net=heavy
+e ~heavy/p5 pipe -23,-117 W net=heavy
+e ~heavy/p6 pipe -22,-117 W net=heavy
+e ~heavy/p7 pipe -21,-117 W net=heavy
+e ~heavy/p8 pipe -21,-118 W net=heavy
+e ~heavy/p9 pipe -47,-112 W net=heavy
+e ~heavy/p10 pipe -47,-113 W net=heavy
+e ~heavy/p11 pipe -47,-114 W net=heavy
+e ~heavy/p12 pipe -47,-115 W net=heavy
+e ~heavy/p13 pipe -47,-116 W net=heavy
+e ~heavy/p14 pipe -47,-117 W net=heavy
+e ~light/g0 pipe-to-ground -40,-113 S net=light
+e ~light/g1 pipe-to-ground -40,-118 net=light
+e ~light/g2 pipe-to-ground -40,-119 S net=light
+e ~light/g3 pipe-to-ground -40,-124 net=light
+e ~light/g4 pipe-to-ground -39,-125 W net=light
+e ~light/g5 pipe-to-ground -31,-125 E net=light
+e ~light/p0 pipe -39,-112 W net=light
+e ~light/p1 pipe -40,-112 W net=light
+e ~light/p2 pipe -40,-125 W net=light
+e ~light/p3 pipe -30,-125 W net=light
+e ~light/p4 pipe -30,-124 W net=light
+e ~light/p5 pipe -29,-124 W net=light
+e ~lyte/g0 pipe-to-ground -33,-110 E net=lyte
+e ~lyte/g1 pipe-to-ground -43,-110 W net=lyte
+e ~lyte/g2 pipe-to-ground -26,-110 E net=lyte
+e ~lyte/g3 pipe-to-ground -31,-110 W net=lyte
+e ~lyte/g4 pipe-to-ground -26,-121 net=lyte
+e ~lyte/g5 pipe-to-ground -26,-113 S net=lyte
+e ~lyte/p0 pipe -32,-112 W net=lyte
+e ~lyte/p1 pipe -32,-111 W net=lyte
+e ~lyte/p2 pipe -32,-110 W net=lyte
+e ~lyte/p3 pipe -44,-110 W net=lyte
+e ~lyte/p4 pipe -25,-112 W net=lyte
+e ~lyte/p5 pipe -25,-111 W net=lyte
+e ~lyte/p6 pipe -25,-110 W net=lyte
+e ~lyte/p7 pipe -26,-122 W net=lyte
+e ~lyte/p8 pipe -26,-112 W net=lyte
+e ~sol/g0 pipe-to-ground -36,-110 S net=sol
+e ~sol/g1 pipe-to-ground -36,-120 net=sol
+e ~sol/g2 pipe-to-ground -24,-109 E net=sol
+e ~sol/g3 pipe-to-ground -34,-109 W net=sol
+e ~sol/p0 pipe -35,-122 W net=sol
+e ~sol/p1 pipe -35,-123 W net=sol
+e ~sol/p2 pipe -35,-124 W net=sol
+e ~sol/p3 pipe -35,-125 W net=sol
+e ~sol/p4 pipe -36,-125 W net=sol
+e ~sol/p5 pipe -29,-122 W net=sol
+e ~sol/p6 pipe -30,-122 W net=sol
+e ~sol/p7 pipe -31,-122 W net=sol
+e ~sol/p8 pipe -32,-122 W net=sol
+e ~sol/p9 pipe -33,-122 W net=sol
+e ~sol/p10 pipe -34,-122 W net=sol
+e ~sol/p11 pipe -42,-113 W net=sol
+e ~sol/p12 pipe -42,-112 W net=sol
+e ~sol/p13 pipe -42,-111 W net=sol
+e ~sol/p14 pipe -41,-111 W net=sol
+e ~sol/p15 pipe -41,-110 W net=sol
+e ~sol/p16 pipe -41,-109 W net=sol
+e ~sol/p17 pipe -40,-109 W net=sol
+e ~sol/p18 pipe -39,-109 W net=sol
+e ~sol/p19 pipe -38,-109 W net=sol
+e ~sol/p20 pipe -37,-109 W net=sol
+e ~sol/p21 pipe -36,-109 W net=sol
+e ~sol/p22 pipe -36,-121 W net=sol
+e ~sol/p23 pipe -20,-113 W net=sol
+e ~sol/p24 pipe -20,-112 W net=sol
+e ~sol/p25 pipe -20,-111 W net=sol
+e ~sol/p26 pipe -20,-110 W net=sol
+e ~sol/p27 pipe -20,-109 W net=sol
+e ~sol/p28 pipe -21,-109 W net=sol
+e ~sol/p29 pipe -22,-109 W net=sol
+e ~sol/p30 pipe -23,-109 W net=sol
+e ~sol/p31 pipe -35,-109 W net=sol
+e ~water/g0 pipe-to-ground -38,-124 E net=water
+e ~water/g1 pipe-to-ground -42,-124 W net=water
+e ~water/g2 pipe-to-ground -37,-129 E net=water
+e ~water/g3 pipe-to-ground -45,-129 W net=water
+e ~water/g4 pipe-to-ground -30,-129 E net=water
+e ~water/g5 pipe-to-ground -35,-129 W net=water
+e ~water/p0 pipe -39,-123 W net=water
+e ~water/p1 pipe -38,-123 W net=water
+e ~water/p2 pipe -37,-123 W net=water
+e ~water/p3 pipe -37,-124 W net=water
+e ~water/p4 pipe -43,-124 W net=water
+e ~water/p5 pipe -43,-125 W net=water
+e ~water/p6 pipe -36,-129 W net=water
+e ~water/p7 pipe -46,-129 W net=water
+e ~water/p8 pipe -46,-128 W net=water
+e ~water/p9 pipe -46,-127 W net=water
+e ~water/p10 pipe -46,-126 W net=water
+e ~water/p11 pipe -46,-125 W net=water
+e ~water/p12 pipe -46,-124 W net=water
+e ~water/p13 pipe -45,-124 W net=water
+e ~water/p14 pipe -44,-124 W net=water
+e ~water/p15 pipe -29,-128 W net=water
+e ~water/p16 pipe -29,-129 W net=water

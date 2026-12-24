@@ -1,0 +1,34 @@
+# Fulgora's holmium works: water from ice, solution, plates, electrolyte, superconductor, supercapacitor, the pack; heavy oil from the sea.
+import ChemPlant from "machines.fk"
+import Tank from "power.fk"
+module Wet<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=$recipe> @(0, 0)
+  port in1: in @m.fluid1
+}
+module FluidPump<fluid> box (0, 0) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=offshore-pump> @(0, 0)
+  port out: out $fluid @m.fluid1
+}
+module EMPlant<recipe> box (-2, -2) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=electromagnetic-plant, recipe=$recipe> @(0, 0)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+}
+sea = FluidPump<fluid=heavy-oil> @(-20, -118, rot 1)
+wm = ChemPlant<recipe=ice-melting> @(-42, -127)
+hs = ChemPlant<recipe=holmium-solution> @(-35, -127)
+cr = ChemPlant<recipe=heavy-oil-cracking> @(-28, -126)
+ts = Tank<fluid=holmium-solution> @(-34, -120)
+te = Tank<fluid=electrolyte> @(-24, -121)
+pl = Wet<recipe=holmium-plate> @(-29, -120)
+rc = Wet<recipe=refined-concrete> @(-39, -121)
+el = EMPlant<recipe=electrolyte> @(-44, -112)
+sc = EMPlant<recipe=superconductor> @(-36, -112)
+cap = EMPlant<recipe=supercapacitor> @(-29, -112)
+pk = EMPlant<recipe=electromagnetic-science-pack> @(-22, -112)
+net water: wm.out1 -> hs.in1, cr.in1, rc.in1
+net heavy: sea.out -> cr.in2, el.in1
+net sol: hs.out1 -> ts.fill, pl.in1, el.in2, pk.in2
+net lyte: el.out1 -> te.fill, cap.in1, pk.in1
+net light: cr.out1 -> sc.in1
