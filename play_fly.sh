@@ -7,8 +7,9 @@ if [ -z "$3" ]; then
  d 40 20m until=gun-turret:36 until=space-platform-foundation:470 until=thruster:2 until=tech:space-platform-thruster until=pipe-to-ground:12 until=chemical-plant:3
  (cd challenge; python make_ship.py s13 | head -1); python challenge/sync.py $f s13 | grep paste; run 5m; g floorfix.lua surface=platform-1
 fi
-g bill.lua u=1 pipe=60 iron-stick=60; g bill.lua u=2 inserter=30 transport-belt=40 pipe=40 gun-turret=8 space-platform-foundation=60 firearm-magazine=3000; g bill.lua ring=N firearm-magazine=240 | wc -c
-d 40 10m until=firearm-magazine:2950 until=space-platform-foundation:40 until=tech:planet-discovery-$to
+g bill.lua u=1 pipe=60 iron-stick=60; g bill.lua u=2 inserter=30 transport-belt=40 pipe=40 gun-turret=8 space-platform-foundation=60 firearm-magazine=3000; d 40 10m until=firearm-magazine:2950 until=space-platform-foundation:40 until=tech:planet-discovery-$to
+# room on the ring for the rounds: a ring whose bill is more than it holds stops dead
+g bill.lua ring=N iron-plate=90 copper-plate=40 copper-cable=40 electronic-circuit=30 carbon=70 firearm-magazine=240 | wc -c; run 10m; g flight.lua
 g route.lua $to nauvis wait=20
 for i in $(seq 14); do run 60s; g flight.lua; [ $i -gt 5 ] && g flight.lua | grep -q " nauvis speed 0 " && break; [ $i = 8 ] && g route.lua nauvis wait=99999; done
-g route.lua nauvis wait=99999; g bill.lua ring=N firearm-magazine=20 | wc -c; g bill.lua u=2 inserter=30 transport-belt=40 pipe=40 gun-turret=8 space-platform-foundation=60 firearm-magazine=400
+g route.lua nauvis wait=99999; g bill.lua ring=N iron-plate=130 copper-plate=70 copper-cable=60 electronic-circuit=50 carbon=110 firearm-magazine=6 | wc -c; g bill.lua u=2 inserter=30 transport-belt=40 pipe=40 gun-turret=8 space-platform-foundation=60 firearm-magazine=400
