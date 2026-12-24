@@ -111,9 +111,9 @@ def routed(src, pre, before, tier="transport-belt", hands=("inserter", "long-han
     x0, y0, x1, y1 = window; off = frozenset(((rect(x0 - 10, y0 - 10, x1 + 10, y1 + 10) - rect(*window)) | taken | HARD | ROCKS | set(keep) | (RESERVED if reserve else set())) - mine)
     t = asks(d); r = route(d, base, t, options=Options(keep_off=off, effort=Scoped(Effort(lanes=lanes, ground=ground, inserters=hands, tier=tier), nets=tuple((n, Effort(lanes=False, ground=ground, inserters=hands, tier=tier)) for n in plain))))
     j = judge(d, r.layout, t, routed=r); print(" ", src, j.verdict)
-    for f in j.findings:
+    for f in [f for f in j.findings if f.code not in ("short", "leak")] + [f for f in j.findings if f.code in ("short", "leak")][:6]:
         if not f.warning: print("   ", f.code, f.where, f.msg[:230])
-    w = place_wires(d, r.layout, keep_off=off)
+    w = place_wires(d, r.layout, keep_off=off, pole="medium-electric-pole")
     for f in w.findings:
         if not f.warning: print("   ", f.code, f.where, f.msg[:200])
     return flat(w.layout, pre)

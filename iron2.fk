@@ -2,13 +2,23 @@
 import MinePair from "cells.fk"
 import SmeltCell from "rows.fk"
 import Chest from "machines.fk"
-femine2 = Stack<cell=MinePair, item=iron-ore, n=5> @(-52, 49)
+femine2 = Stack<cell=MinePair, item=iron-ore, n=5> @(-52, 50)
 comine2 = Stack<cell=MinePair, item=coal, n=2> @(-26, -2)
 fe2 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=16> @(-24, 47)
 steel = Stack<cell=SmeltCell, recipe=steel-plate, ore=iron-plate, fuel=coal, out=steel-plate, n=10> @(-22, 57)
 sttap = Chest<entity=storage-chest> @(-6, 52)
 net feo: femine2[-1].p_out -> fe2[0].ore_in
 net coal: comine2[-1].p_out -> fe2[0].fuel_in, steel[0].fuel_in
-port iron, steelout: out iron-plate | steel-plate @(56, -26, e)
+port iron: out iron-plate @(53, -25, n)
+port steelout: out steel-plate @(54, -25, n)
+port plin: in plastic-bar @(29, -14, w)
+port suin: in sulfur @(29, -13, w)
+port plout: out plastic-bar @(57, -25, n)
+port suout: out sulfur @(58, -25, n)
+port bluein: in chemical-science-pack @(51, -25, n)
+port blueout: out chemical-science-pack @(31, -31, s)
 net fep: fe2[-1].p_out -> steel[0].ore_in, iron rate=2.5/s
 net st: steel[-1].p_out -> sttap.fill rate=0.4/s, steelout rate=0.3/s
+net pl: plin rate=0.8/s -> plout
+net su: suin rate=0.2/s -> suout
+net bl: bluein rate=0.25/s -> blueout

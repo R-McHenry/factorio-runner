@@ -11,17 +11,19 @@ fetap = Chest<entity=passive-provider-chest> @(14, 32)
 cutap = Chest<entity=passive-provider-chest> @(26, -31)
 net feo: femine[-1].p_out -> fe[0].ore_in
 net cuo: cumine[-1].p_out -> cu[0].ore_in
-net coal: comine[-1].p_out -> fe[0].fuel_in, cu[0].fuel_in
+port coaloil: out coal @(1, -10, n)
+port cunorth: out copper-plate @(43, -45, e)
+net coal: comine[-1].p_out -> fe[0].fuel_in, cu[0].fuel_in, coaloil rate=0.6/s
 net fep: fe[-1].p_out -> fetap.fill rate=1.6/s, ge1.feed, ge2.feed, cir.feed, ins.feed, blt.feed
-net cup: cu[-1].p_out -> cutap.fill rate=0.8/s, cab.feed, reds[0].r_in
+net cup: cu[-1].p_out -> cutap.fill rate=0.8/s, cab.feed, reds[0].r_in, cunorth rate=2/s
 reds = Stack<cell=AsmCellLR, entity=assembling-machine-1, recipe=automation-science-pack, l=iron-gear-wheel, r=copper-plate, out=automation-science-pack, n=5> @(37, 23)
 greens = Stack<cell=AsmCellLR, entity=assembling-machine-1, recipe=logistic-science-pack, l=inserter, r=transport-belt, out=logistic-science-pack, n=6> @(34, 40)
-ge1 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(30, 25)
-ge2 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(26, 36)
-cab = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(30, 35)
-cir = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(39, 33)
-ins = Assembler<entity=assembling-machine-1, recipe=inserter> @(43, 32)
-blt = Assembler<entity=assembling-machine-1, recipe=transport-belt> @(52, 33)
+ge1 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(30, 26)
+ge2 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(25, 37)
+cab = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(28, 37)
+cir = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(39, 35)
+ins = Assembler<entity=assembling-machine-1, recipe=inserter> @(42, 30)
+blt = Assembler<entity=assembling-machine-1, recipe=transport-belt> @(54, 35)
 labs1 = Stack<cell=LabCell4, n=6> @(35, 6)
 labs2 = Stack<cell=LabCell4, n=6> @(35, 14)
 net kb: cab.take -> cir.feed

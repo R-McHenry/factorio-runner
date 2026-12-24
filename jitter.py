@@ -2,6 +2,7 @@
 Shifts each named piece by up to +-dx, +-dy at random, compiles on every core, and writes the first complete design back into SRC."""
 import contextlib, io, time, multiprocessing as mp, os, random, re, sys
 from isle import *
+LIMIT = float(os.environ.get('LIMIT', 40))
 def moved(text, how):
     for n, (dx, dy) in how.items():
         text, k = re.subn(rf"(?m)^({n} = [^@]*@\()(-?\d+), (-?\d+)", lambda m: f"{m[1]}{int(m[2]) + dx}, {int(m[3]) + dy}", text); assert k == 1, n
@@ -18,7 +19,7 @@ def one(a):
         with open(os.path.join(HERE, tmp)): c = Counter_cells(tmp)
         if c & (cells(W) | HARD): return False, 900, text, f"stands on {sorted(c & (cells(W) | HARD))[:9]}"
         with contextlib.redirect_stdout(say): routed(tmp, "j_", W, window=window, **kw)
-    except Exception as e: say.write(f"unrouted {type(e).__name__} {str(e)[:150]}")
+    except Exception as e: return False, 800, text, (f"unrouted {type(e).__name__} {str(e)[:150]}")
     t = say.getvalue(); return ("complete=True" in t and "OVERLAP" not in t and "clash" not in t), t.count("unrouted") + t.count("short") + 5 * t.count("OVERLAP"), text, t
 if __name__ == "__main__":
     src, w, win = sys.argv[1:4]; span, tries, clear, kw = {}, 48, [], {}
@@ -35,8 +36,8 @@ if __name__ == "__main__":
     best = None; t0 = time.time()
     with mp.Pool(4) as pool:
         for i, r in enumerate(pool.imap_unordered(one, jobs)):
-            if time.time() - t0 > 40: print("out of time after", i, "tries; the best says:\n", best[3][:1500]); pool.terminate(); break
-            if best is None or r[1] < best[1]: best = r
+            if time.time() - t0 > LIMIT: print("out of time after", i, "tries; the best says:\n", best[3][:1500]); pool.terminate(); break
+            if best is None or r[1] < best[1]: best = r; open('/tmp/best.fk', 'w').write(r[2])
             if r[0]: open(os.path.join(HERE, src), "w").write(r[2]); print("complete after", i + 1, "tries"); pool.terminate(); break
         else: print("none of", tries, "is complete; the best says:\n", best[3][:1500])
     for f in os.listdir(HERE):

@@ -1,0 +1,29 @@
+# Stage 3c: blue science on the north-east peninsula, 15 a minute. Iron and steel come up on one belt, copper from the north row, plastic and sulfur from the oil.
+import Assembler from "machines.fk"
+import Cell3 from "cells.fk"
+port iron: in iron-plate @(53, -26, s)
+port steel: in steel-plate @(54, -26, s)
+port copper: in copper-plate @(44, -45, w) rate=2/s
+port plastic: in plastic-bar @(57, -26, s)
+port sulfur: in sulfur @(58, -26, s)
+port blue: out chemical-science-pack @(51, -26, s)
+engines = Stack<cell=Cell3, recipe=engine-unit, a=steel-plate, b=iron-gear-wheel, far=pipe, out=engine-unit, n=5> @(57, -56)
+advs = Stack<cell=Cell3, recipe=advanced-circuit, a=plastic-bar, b=electronic-circuit, far=copper-cable, out=advanced-circuit, n=5> @(64, -44)
+blues = Stack<cell=Cell3, recipe=chemical-science-pack, a=advanced-circuit, b=engine-unit, far=sulfur, out=chemical-science-pack, n=6> @(63, -36)
+ge = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(46, -52)
+pi = Assembler<entity=assembling-machine-1, recipe=pipe> @(46, -56)
+ca1 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(54, -48)
+ca2 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(52, -45)
+ci = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(59, -47)
+net fe: iron rate=2.5/s -> ge.feed, pi.feed, ci.feed
+net st: steel rate=0.3/s -> engines[0].a_in
+net cu: copper -> ca1.feed, ca2.feed
+net kb: ca1.take, ca2.take -> ci.feed, advs[0].f_in
+net gc: ci.take -> advs[0].b_in
+net g: ge.take -> engines[0].b_in
+net p: pi.take -> engines[0].f_in
+net pl: plastic rate=0.8/s -> advs[0].a_in
+net su: sulfur rate=0.2/s -> blues[0].f_in
+net en: engines[-1].p_out -> blues[0].b_in
+net ad: advs[-1].p_out -> blues[0].a_in
+net bl: blues[-1].p_out -> blue

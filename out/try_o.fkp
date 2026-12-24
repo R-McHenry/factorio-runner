@@ -1,0 +1,248 @@
+fkp 3 flat
+cover w
+w 0 copper +w/o__hw_p1 +w/o__lw_p1
+w 0 copper +w/o__hw_p1 +w/o__lw_p2
+w hw red +w/o__hw_p1 +w/o_hc_m_m
+w hw red +w/o__hw_p1 +w/o_heavy_m_m
+w lw red +w/o__lw_p1 +w/o__lw_p2
+w lw red +w/o__lw_p1 +w/o_light_m_m
+w lw red +w/o__lw_p2 +w/o_lc_m_m
+e +w/o__c_b0 transport-belt 1,-16
+e +w/o__c_b1 transport-belt 1,-17 W
+e +w/o__c_b2 transport-belt 0,-17 W
+e +w/o__c_b3 transport-belt -1,-17 W
+e +w/o__c_i0 inserter 0,-15 E
+e +w/o__c_i1 inserter -1,-16
+e +w/o__c_u0 underground-belt 1,-11 ug=in
+e +w/o__c_u1 underground-belt 1,-15 ug=out
+e +w/o__crude_g0 pipe-to-ground 11,-12 E
+e +w/o__crude_g1 pipe-to-ground 6,-12 W
+e +w/o__crude_g2 pipe-to-ground 11,-14 E
+e +w/o__crude_g3 pipe-to-ground 8,-14 W
+e +w/o__crude_g4 pipe-to-ground 18,-11 E
+e +w/o__crude_g5 pipe-to-ground 14,-11 W
+e +w/o__crude_g6 pipe-to-ground 20,-14 E
+e +w/o__crude_g7 pipe-to-ground 13,-14 W
+e +w/o__crude_p0 pipe 12,-12 E
+e +w/o__crude_p1 pipe 5,-12 E
+e +w/o__crude_p2 pipe 5,-13 E
+e +w/o__crude_p3 pipe 6,-13 E
+e +w/o__crude_p4 pipe 7,-13 E
+e +w/o__crude_p5 pipe 7,-12 E
+e +w/o__crude_p6 pipe 12,-15 E
+e +w/o__crude_p7 pipe 12,-14 E
+e +w/o__crude_p8 pipe 7,-14 E
+e +w/o__crude_p9 pipe 17,-12 E
+e +w/o__crude_p10 pipe 18,-12 E
+e +w/o__crude_p11 pipe 19,-12 E
+e +w/o__crude_p12 pipe 19,-11 E
+e +w/o__crude_p13 pipe 13,-11 E
+e +w/o__crude_p14 pipe 13,-12 E
+e +w/o__crude_p15 pipe 21,-15 E
+e +w/o__crude_p16 pipe 21,-14 E
+e +w/o__fe_b0 transport-belt -16,-13
+e +w/o__fe_b1 transport-belt -16,-14
+e +w/o__fe_b2 transport-belt -16,-15
+e +w/o__fe_b3 transport-belt -16,-16
+e +w/o__fe_b4 transport-belt -16,-17
+e +w/o__fe_b5 transport-belt -16,-18 E
+e +w/o__fe_b6 transport-belt -15,-18 E
+e +w/o__fe_i0 inserter -14,-18 W
+e +w/o__g_g0 pipe-to-ground -6,-17 S
+e +w/o__g_g1 pipe-to-ground -6,-22
+e +w/o__g_g2 pipe-to-ground 12,-23 E
+e +w/o__g_g3 pipe-to-ground 2,-23 W
+e +w/o__g_g4 pipe-to-ground 1,-23 E
+e +w/o__g_g5 pipe-to-ground -5,-23 W
+e +w/o__g_g6 pipe-to-ground 21,-22 E
+e +w/o__g_g7 pipe-to-ground 14,-22 W
+e +w/o__g_p0 pipe -6,-16 E
+e +w/o__g_p1 pipe -6,-23 E
+e +w/o__g_p2 pipe -7,-23 E
+e +w/o__g_p3 pipe -8,-23 E
+e +w/o__g_p4 pipe -8,-24 E
+e +w/o__g_p5 pipe -3,-16 E
+e +w/o__g_p6 pipe -4,-16 E
+e +w/o__g_p7 pipe -5,-16 E
+e +w/o__g_p8 pipe 13,-21 E
+e +w/o__g_p9 pipe 13,-22 E
+e +w/o__g_p10 pipe 13,-23 E
+e +w/o__g_p11 pipe 22,-21 E
+e +w/o__g_p12 pipe 22,-22 E
+e +w/o__g_p13 pipe 21,-24 E
+e +w/o__g_p14 pipe 21,-23 E
+e +w/o__g_p15 pipe 22,-23 E
+e +w/o__h_g0 pipe-to-ground 0,-28 W
+e +w/o__h_g1 pipe-to-ground 6,-28 E
+e +w/o__h_g2 pipe-to-ground 17,-24 E
+e +w/o__h_g3 pipe-to-ground 10,-24 W
+e +w/o__h_g4 pipe-to-ground -12,-29 W
+e +w/o__h_g5 pipe-to-ground -2,-29 E
+e +w/o__h_p0 pipe 9,-24 E
+e +w/o__h_p1 pipe 9,-23 E
+e +w/o__h_p2 pipe 9,-22 E
+e +w/o__h_p3 pipe 9,-21 E
+e +w/o__h_p4 pipe -1,-28 E
+e +w/o__h_p5 pipe 7,-28 E
+e +w/o__h_p6 pipe 18,-21 E
+e +w/o__h_p7 pipe 18,-22 E
+e +w/o__h_p8 pipe 18,-23 E
+e +w/o__h_p9 pipe 18,-24 E
+e +w/o__h_p10 pipe -13,-28 E
+e +w/o__h_p11 pipe -13,-29 E
+e +w/o__h_p12 pipe -1,-29 E
+e +w/o__hw_p1 small-electric-pole 5,-27
+e +w/o__l_g0 pipe-to-ground 11,-22 S
+e +w/o__l_g1 pipe-to-ground 11,-26
+e +w/o__l_g2 pipe-to-ground 10,-27 E
+e +w/o__l_g3 pipe-to-ground 2,-27 W
+e +w/o__l_g4 pipe-to-ground 1,-27 E
+e +w/o__l_g5 pipe-to-ground -4,-27 W
+e +w/o__l_g6 pipe-to-ground 19,-21 E
+e +w/o__l_g7 pipe-to-ground 12,-21 W
+e +w/o__l_p0 pipe -6,-28 E
+e +w/o__l_p1 pipe -5,-28 E
+e +w/o__l_p2 pipe -5,-27 E
+e +w/o__l_p3 pipe -5,-26 E
+e +w/o__l_p4 pipe -5,-25 E
+e +w/o__l_p5 pipe -4,-25 E
+e +w/o__l_p6 pipe -4,-24 E
+e +w/o__l_p7 pipe -3,-24 E
+e +w/o__l_p8 pipe 11,-21 E
+e +w/o__l_p9 pipe 11,-27 E
+e +w/o__l_p10 pipe 12,-27 E
+e +w/o__l_p11 pipe 20,-21 E
+e +w/o__lw_p1 small-electric-pole 7,-24
+e +w/o__lw_p2 small-electric-pole 0,-26
+e +w/o__p_b0 transport-belt 1,-13 E
+e +w/o__p_b1 transport-belt 2,-13 E
+e +w/o__p_b2 transport-belt 9,-13 E
+e +w/o__p_b3 transport-belt 10,-13 E
+e +w/o__p_b4 transport-belt 11,-13 E
+e +w/o__p_b5 transport-belt 12,-13 E
+e +w/o__p_b6 transport-belt 13,-13 E
+e +w/o__p_b7 transport-belt 14,-13 E
+e +w/o__p_b8 transport-belt 15,-13 E
+e +w/o__p_b9 transport-belt 16,-13 E
+e +w/o__p_b10 transport-belt 17,-13 E
+e +w/o__p_b11 transport-belt 18,-13 E
+e +w/o__p_b12 transport-belt 19,-13 E
+e +w/o__p_b13 transport-belt 20,-13 E
+e +w/o__p_b14 transport-belt 21,-13 E
+e +w/o__p_b15 transport-belt 22,-13 E
+e +w/o__p_b16 transport-belt 23,-13 E
+e +w/o__p_b17 transport-belt 24,-13 E
+e +w/o__p_b18 transport-belt 25,-13 E
+e +w/o__p_b19 transport-belt 26,-13 E
+e +w/o__p_b20 transport-belt 27,-13 E
+e +w/o__p_b21 transport-belt 28,-13 E
+e +w/o__p_i0 inserter 0,-13 W
+e +w/o__p_u0 underground-belt 3,-13 E ug=in
+e +w/o__p_u1 underground-belt 8,-13 E ug=out
+e +w/o__s_b0 transport-belt -10,-15
+e +w/o__s_b1 transport-belt -10,-16 W
+e +w/o__s_b2 transport-belt -11,-16 W
+e +w/o__s_b3 transport-belt -12,-16 W
+e +w/o__s_b4 transport-belt -13,-16 S
+e +w/o__s_b5 transport-belt -13,-15 S
+e +w/o__s_b6 transport-belt -13,-14 S
+e +w/o__s_b7 transport-belt -13,-13 S
+e +w/o__s_b8 transport-belt -13,-12 E
+e +w/o__s_b9 transport-belt -12,-12 E
+e +w/o__s_b10 transport-belt -11,-12 E
+e +w/o__s_b11 transport-belt -10,-12 E
+e +w/o__s_b12 transport-belt -9,-12 E
+e +w/o__s_b13 transport-belt -8,-12 E
+e +w/o__s_b14 transport-belt -7,-12 E
+e +w/o__s_b15 transport-belt -6,-12 E
+e +w/o__s_b16 transport-belt -5,-12 E
+e +w/o__s_b17 transport-belt -4,-12 E
+e +w/o__s_b18 transport-belt -3,-12 E
+e +w/o__s_b19 transport-belt -2,-12 E
+e +w/o__s_b20 transport-belt -1,-12 E
+e +w/o__s_b21 transport-belt 0,-12 E
+e +w/o__s_b22 transport-belt 1,-12 E
+e +w/o__s_b23 transport-belt 2,-12 E
+e +w/o__s_b24 transport-belt 9,-12 E
+e +w/o__s_b25 transport-belt 22,-12 E
+e +w/o__s_b26 transport-belt 23,-12 E
+e +w/o__s_b27 transport-belt 24,-12 E
+e +w/o__s_b28 transport-belt 25,-12 E
+e +w/o__s_b29 transport-belt 26,-12 E
+e +w/o__s_b30 transport-belt 27,-12 E
+e +w/o__s_b31 transport-belt 28,-12 E
+e +w/o__s_b32 transport-belt -10,-14
+e +w/o__s_b33 transport-belt -10,-13
+e +w/o__s_i0 inserter -11,-17 S
+e +w/o__s_i1 inserter -12,-17 S
+e +w/o__s_i2 inserter -13,-17 S
+e +w/o__s_i3 inserter -9,-15 E
+e +w/o__s_i4 inserter -9,-14 E
+e +w/o__s_i5 inserter -9,-13 E
+e +w/o__s_u0 underground-belt 3,-12 E ug=in
+e +w/o__s_u1 underground-belt 8,-12 E ug=out
+e +w/o__s_u2 underground-belt 10,-12 E ug=in
+e +w/o__s_u3 underground-belt 15,-12 E ug=out
+e +w/o__s_u4 underground-belt 16,-12 E ug=in
+e +w/o__s_u5 underground-belt 21,-12 E ug=out
+e +w/o__water_g0 pipe-to-ground 17,-18 S
+e +w/o__water_g1 pipe-to-ground 17,-28
+e +w/o__water_g2 pipe-to-ground 17,-30 S
+e +w/o__water_g3 pipe-to-ground 17,-40
+e +w/o__water_g4 pipe-to-ground 9,-15 E
+e +w/o__water_g5 pipe-to-ground 6,-15 W
+e +w/o__water_g6 pipe-to-ground 6,-16 W
+e +w/o__water_g7 pipe-to-ground 16,-16 E
+e +w/o__water_g8 pipe-to-ground -5,-19 W
+e +w/o__water_g9 pipe-to-ground 5,-19 E
+e +w/o__water_g10 pipe-to-ground -12,-21 W
+e +w/o__water_g11 pipe-to-ground -9,-21 E
+e +w/o__water_g12 pipe-to-ground -9,-27
+e +w/o__water_g13 pipe-to-ground -9,-20 S
+e +w/o__water_g14 pipe-to-ground -4,-28 E
+e +w/o__water_g15 pipe-to-ground -7,-28 W
+e +w/o__water_p0 pipe 19,-15 E
+e +w/o__water_p1 pipe 18,-15 E
+e +w/o__water_p2 pipe 17,-15 E
+e +w/o__water_p3 pipe 17,-16 E
+e +w/o__water_p4 pipe 17,-17 E
+e +w/o__water_p5 pipe 17,-29 E
+e +w/o__water_p6 pipe 17,-41 E
+e +w/o__water_p7 pipe 18,-41 E
+e +w/o__water_p8 pipe 19,-41 E
+e +w/o__water_p9 pipe 20,-41 E
+e +w/o__water_p10 pipe 10,-15 E
+e +w/o__water_p11 pipe 5,-15 E
+e +w/o__water_p12 pipe 5,-16 E
+e +w/o__water_p13 pipe -8,-16 E
+e +w/o__water_p14 pipe -8,-17 E
+e +w/o__water_p15 pipe -8,-18 E
+e +w/o__water_p16 pipe -8,-19 E
+e +w/o__water_p17 pipe -7,-19 E
+e +w/o__water_p18 pipe -6,-19 E
+e +w/o__water_p19 pipe 6,-19 E
+e +w/o__water_p20 pipe 6,-18 E
+e +w/o__water_p21 pipe 6,-17 E
+e +w/o__water_p22 pipe 5,-17 E
+e +w/o__water_p23 pipe -13,-21 E
+e +w/o__water_p24 pipe -8,-21 E
+e +w/o__water_p25 pipe -8,-20 E
+e +w/o__water_p26 pipe -8,-28 E
+e +w/o__water_p27 pipe -9,-28 E
+e +w/o__water_p28 pipe -9,-19 E
+e +w/o__water_p29 pipe -3,-28 E
+e +w/o_ac_m_m chemical-plant -12,-19 recipe=sulfuric-acid
+e +w/o_gas_m_m storage-tank 20,-26
+e +w/o_hc_m_m chemical-plant -2,-26 recipe=heavy-oil-cracking circuit_condition='{"comparator":">","constant":8000,"first_signal":{"name":"heavy-oil","type":"fluid"}}' circuit_enabled=true
+e +w/o_heavy_m_m storage-tank 8,-26
+e +w/o_lc_m_m chemical-plant -7,-26 recipe=light-oil-cracking circuit_condition='{"comparator":">","constant":12000,"first_signal":{"name":"light-oil","type":"fluid"}}' circuit_enabled=true
+e +w/o_light_m_m storage-tank 14,-26
+e +w/o_lu_m_m chemical-plant -12,-26 recipe=lubricant
+e +w/o_pl_m_m chemical-plant -2,-14 recipe=plastic-bar
+e +w/o_r1_m_m oil-refinery 11,-18 recipe=advanced-oil-processing
+e +w/o_r2_m_m oil-refinery 20,-18 recipe=advanced-oil-processing
+e +w/o_sea_m_m offshore-pump 20,-42
+e +w/o_su_m_m chemical-plant -7,-14 recipe=sulfur
+e +w/o_w1_m_m pumpjack 6,-10
+e +w/o_w2_m_m pumpjack 11,-10
+e +w/o_w3_m_m pumpjack 16,-10

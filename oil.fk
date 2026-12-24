@@ -1,0 +1,48 @@
+# Stage 3b: three wells, two refineries and everything that lives on them. The first weeks run on basic oil (gas only); the pieces of advanced oil are pasted after blue science.
+import Refinery, ChemPlant, Pumpjack, Assembler, Requester from "machines.fk"
+import OffshorePump, Tank from "power.fk"
+# a plant that runs while the tank it is wired to holds more than `level`
+module Cracker<recipe, fluid, level> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=$recipe> @(0, 0)
+  set m: circuit_enabled = true
+  set m: circuit_condition = {first_signal: {type: fluid, name: $fluid}, comparator: ">", constant: $level}
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+  port gate: wire m.circuit
+}
+w1 = Pumpjack @(6, -10)
+w2 = Pumpjack @(11, -10)
+w3 = Pumpjack @(16, -10)
+sea = OffshorePump @(20, -42, rot 0)
+r1 = Refinery<recipe=advanced-oil-processing> @(11, -18)
+r2 = Refinery<recipe=advanced-oil-processing> @(20, -18)
+heavy = Tank<fluid=heavy-oil> @(8, -26)
+light = Tank<fluid=light-oil> @(14, -26)
+gas = Tank<fluid=petroleum-gas> @(20, -26)
+wire hw red: heavy.read -> hc.gate
+wire lw red: light.read -> lc.gate
+hc = Cracker<recipe=heavy-oil-cracking, fluid=heavy-oil, level=8000> @(-2, -26)
+lc = Cracker<recipe=light-oil-cracking, fluid=light-oil, level=12000> @(-7, -26)
+lu = ChemPlant<recipe=lubricant> @(-12, -26)
+pl = ChemPlant<recipe=plastic-bar> @(-2, -14)
+su = ChemPlant<recipe=sulfur> @(-7, -14)
+ac = ChemPlant<recipe=sulfuric-acid> @(-12, -19)
+port acid: out sulfuric-acid @(-19, -20, w) rate=5/s
+port lube: out lubricant @(-19, -25, w) rate=5/s
+port lightout: out light-oil @(-19, -32, w) rate=10/s
+port coal: in coal @(1, -11, s) rate=1/s
+port plastic: out plastic-bar @(28, -14, e)
+port sulfur: out sulfur @(28, -13, e)
+net crude: w1.out, w2.out, w3.out -> r1.in2, r2.in2
+net water: sea.out -> r1.in1, r2.in1, hc.in1, lc.in1, su.in1, ac.in1
+net h: r1.out1, r2.out1 -> heavy.fill, hc.in2, lu.in1
+net l: r1.out2, r2.out2, hc.out1 -> light.fill, lc.in2, lightout
+net g: r1.out3, r2.out3, lc.out1 -> gas.fill, pl.in1, su.in2
+net c: coal -> pl.feed
+feacid = Requester<item=iron-plate, count=20> @(-15, -17)
+net fe: feacid.take rate=0.1/s -> ac.feed
+net ao: ac.out1 -> acid
+net lo: lu.out1 -> lube
+net p: pl.take -> plastic rate=0.8/s
+net s: su.take -> ac.feed, sulfur rate=0.2/s

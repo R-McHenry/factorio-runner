@@ -29,7 +29,7 @@ for c in hub_poles(*H1): dr.put("polesx", "medium-electric-pole", *c)
 dr.put("lab1", "requester-chest", 4, 4, attrs=asks_attr({"automation-science-pack": 6})); dr.put("lab1", "inserter", 3, 4, "E"); dr.put("lab1", "lab", 1, 4)
 new = merge(plant, dr.layout()); w = {p: (lambda k, p=p: k.rsplit("_", 1)[0] == p) for p in dr.parts}
 # later faces of the east arm, and the north arm
-finish("open", W, new, {**w, "plant": lambda k: True}, keep=stands_on("base.fk", 1) | hubs_ground())
+finish("open", W, new, {**w, "plant": lambda k: True}, keep=stands_on("base.fk") | stands_on("iron2.fk") | hubs_ground())
 alt = Draw()
 for r, n in (("stone-furnace", 8), ("lab", 1), ("automation-science-pack", 20), ("assembling-machine-1", 8)): arm(alt, "h1e_" + {"stone-furnace": "kiln"}.get(r, r.split("-")[0]), *H1, "E", r, n)
 arm(alt, "h1n", *H1, "N", "iron-gear-wheel", 150)
