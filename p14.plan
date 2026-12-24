@@ -1,0 +1,16 @@
+# (goes on from p13 stopped at 24h50m and saved as s13dark) the reactor had burnt the kit's cells and the base stood without power:
+# the spider, with its own reactor, brings the last 8 cells; then the coal steam plant
+from s13dark
+[ game --file spider.lua go 40,8 30,8
+  when arrived kit-spider
+  decon 21,2,21,2
+  at +2m
+  game --file lua/spider.lua
+  game --file spider.lua go 0,14 -20,6 -20,-4
+  when arrived kit-spider
+  carry uranium-fuel-cell 8 in @-16,-14 --name steel-chest
+  at +2m
+  game --file lua/health.lua
+  game --file lua/spider.lua
+]
+end +30m

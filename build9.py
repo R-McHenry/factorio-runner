@@ -35,3 +35,20 @@ for x, y in [(64, -21), (94, -21), (124, -21), (154, -21), (174, -17)] + [(174, 
 W.autopole(g); W.connect(g)
 print('oil2', __import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g]))
 job('job_ptgb', R4, 'S', 'pipe-to-ground', 90); job('job_jackb', R4, 'E', 'pumpjack', 8, mach=A2); job('job_bigpoleb', R4, 'W', 'big-electric-pole', 16)
+
+# ==== p14: the kit's fuel cells are spent: a coal steam plant on the smelters' coal belt, twelve boilers, the six kit turbines and twelve steam engines
+W.flush()
+g = 'steam'; B = 20
+W.rm(B + 1, 54, B + 1, 54); W.add(g, 'splitter', B + 1, 54, 'W', output_priority='left')
+W.belt(g, [(B, 55), (B, 75)])
+for k in range(6):
+    y = 59 + 3 * k
+    hand(g, B + 1, y, 'W'); W.add(g, 'boiler', B + 2, y, 'E'); W.add(g, 'steam-turbine', B + 6, y, 'E')
+    hand(g, B - 1, y, 'E'); W.add(g, 'boiler', B - 2, y, 'W'); W.add(g, 'steam-engine', B - 6, y, 'W'); W.add(g, 'steam-engine', B - 11, y, 'W')
+ug = lambda x, y, d: W.add(g, 'pipe-to-ground', x, y, d)
+W.add(g, 'pipe', B + 2, 57); ug(B + 1, 57, 'E'); ug(B - 1, 57, 'W'); W.add(g, 'pipe', B - 2, 57)      # water to the first boiler of each side
+W.add(g, 'pipe', -33, -7); ugline(g, -33, -6, -33, 21); ugline(g, -33, 22, 5, 22); ugline(g, 5, 23, 5, 56); ugline(g, 5, 57, B - 3, 57)
+W.autopole(g); W.connect(g)
+print('steam', __import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g]))
+job('job_boil', R4, 'E', 'boiler', 12); job('job_seng', R4, 'S', 'steam-engine', 12)
+W.variants['kitport'] = ['fkp 3 kitport', 'e kp1 roboport 8,8']        # the kit's first port, put back after it was lent to the north
