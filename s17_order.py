@@ -3,7 +3,7 @@ and only then the silo, the platform and space science. Runs from s15a (33:01), 
 from s16_space import *
 LEARN17 = ["laser-turret", "inserter-capacity-bonus-2", "worker-robots-storage-1", "production-science-pack", "utility-science-pack", "physical-projectile-damage-4", "laser-weapons-damage-1", "laser-shooting-speed-1", "electric-energy-distribution-2", "braking-force-1", "logistic-system", "mining-productivity-2", "inserter-capacity-bonus-3", "research-speed-5", "worker-robots-speed-3", "low-density-structure", "effect-transmission", "automation-3"]
 def begin17(name):
-    r, sp, w, g = begin15(name); r.agenda = list(LEARN17); r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study(); g.every = 10 * MIN
+    r, sp, w, g = begin15(name); r.agenda = list(LEARN17); r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study(); g.every = 10 * MIN; Workshop.RAW = Workshop.RAW - {"piercing-rounds-magazine"}
     if name != "s15a": g.sheets["depots"] = depot_yard; g.road = g.road + ROAD_D; g.sites += [(375, 100), (375, 160)]
     return r, sp, w, g
 def house(r, sp, w, g):
@@ -30,12 +30,12 @@ def lights(r, sp, w, g, stop=0):
             laser_post(r, *todo.pop(0)); r.save("s17d")
         r.go(30 * SEC)
     r.say("ok: posts lit, left", todo)
-SOUTH = (14, 54)
+SOUTH = (92, 34)
 def south(r, sp, w, g):
     """The spider guards the south until lasers stand there; the batteries come from two plants."""
-    battery2(r); r.lay(stands(r), "four big stands"); w.B.set(101, "piercing-rounds-magazine", 1200, secs=60); r.say("guns ask", rounds(r, low=7, n=15, area=defence.HOME)); sentry(r, sp, g, at=SOUTH); hook = minder(r, sp, w, g, look=lambda: watch(r, sp, g, SOUTH)); w.want = {"laser-turret": 12, "medium-electric-pole": 16, "construction-robot": 6, "logistic-robot": 4}; t0 = r.tick
-    w.until(lambda: lit(r) >= 8, "eight posts lit", limit=120 * MIN, hook=hook); r.save("s17s")
-STANDS = [(8, 62), (28, 64), (-24, 64), (100, -108)]
+    battery2(r); red_tap(r); r.lay(stands(r), "four big stands"); w.B.set(101, "piercing-rounds-magazine", 1200, secs=60); r.say("guns ask", rounds(r, low=7, n=15, area=defence.HOME)); sentry(r, sp, g, at=SOUTH); hook = minder(r, sp, w, g, look=lambda: watch(r, sp, g, SOUTH)); w.want = {"laser-turret": 12, "medium-electric-pole": 16, "construction-robot": 6, "logistic-robot": 4}; t0 = r.tick
+    w.until(lambda: lit(r) >= 10, "ten posts lit", limit=120 * MIN, hook=hook); r.save("s17s")
+STANDS = [(92, 40), (118, 46), (72, 52), (8, 62), (100, -108)]          # 60..140 in the south was open: that way every raid reached the quad at 91,10
 def stands(r, at=STANDS, n=24):
     """Two dozen guns side by side. Posts of six fell one after another to a wave of fifty: only what stands together shoots together."""
     no = power.taken(r, -80, -125, 185, 125); S = Sheet2()
@@ -48,7 +48,7 @@ def lit(r): return sum(r.lua(f"rcon.print(game.surfaces.nauvis.count_entities_fi
 def watch(r, sp, g, at):
     g.small(); g.tubes()
     if sp.hp() < 1400 or g.rockets() < 120 and r.stock("rocket") > 200: g.heal(2500, limit=4 * MIN); sentry(r, sp, g, at=at)
-SHELF = {"rocket": 400, "laser-turret": 6, "medium-electric-pole": 12, "construction-robot": 4, "logistic-robot": 4, "repair-pack": 40}
+SHELF = {"rocket": 400, "piercing-rounds-magazine": 500, "laser-turret": 6, "medium-electric-pole": 12, "construction-robot": 4, "logistic-robot": 4, "repair-pack": 40}
 def minder(r, sp, w, g, look=None):
     """What goes on beside every stage: the guard's rounds, and a new laser post whenever six are in store."""
     def hook():
@@ -76,7 +76,7 @@ def ship(r, sp, w, g, start=0):
         w.until(ok, f"load {i + 1} and its rocket", limit=400 * MIN, hook=hook); send(r, load); r.go(90 * SEC); rules(r); r.say("hub", hub(r)); r.save(f"s17h{i}")
 if __name__ == "__main__":
     a = sys.argv[1] if len(sys.argv) > 1 else "s15a"; r, sp, w, g = begin17(a)
-    if a == "live": a = sys.argv[2]
+    if a == "live": a = sys.argv[2]; g.sheets["depots"] = depot_yard
     if a == "s15a": house(r, sp, w, g); a = "s17a"
     if a == "s17a": yard(r, sp, w, g); a = "s17b"
     if a == "s17b": grey(r, sp, w, g); a = "s17c"

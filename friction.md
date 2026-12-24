@@ -11,3 +11,9 @@
 - `make` scripts say nothing about the logistic area: a Requester outside every roboport's reach routes as complete.
 - `fk sim run ... | head` ends in a broken pipe traceback.
 - What works very well: the routing of a whole works (21 machines, 600 pieces) in six seconds from thirty lines, right the first time.
+- **`write.carry` to a silo**: by its tile it finds the rocket (`rocket-silo-rocket`) first and says "no inventory"; `name="rocket-silo"` is needed.
+- `library/platform.lua` did its job at once (create, launch with the starter pack from the cargo). I launch mixed loads with the game's own `launch_rocket`.
+- Nothing in the toolkit tells what a guard would ask every few minutes: which turrets are dry, which logistic robots are busy with what, where units
+  gather, what was lost since the last look. I wrote `lab/*.lua` for these; they saved the run several times and would fit a `fk look --raid`.
+- `have()`-like counts include what robots are already carrying to somewhere else; a wait on "stock >= n" can pass while nothing can be delivered.
+

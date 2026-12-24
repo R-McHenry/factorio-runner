@@ -13,6 +13,10 @@ def battery(r):
     r.decon(28, -33, 32, -32, ["pipe", "pipe-to-ground"]); r.decon(27, -32, 29, -30, ["assembling-machine-2"]); r.go(30 * SEC)
     S = Sheet2(); S.tile("chemical-plant", 27, -32, 0, recipe="battery"); no = power.taken(r, 20, -45, 65, -20); power.deep(S, no, (56, -27), (56, -34), (29, -34)); S.tile("pipe", 29, -33); r.lay(S, "a battery plant")
     r.say(r.lua("""local q=game.surfaces.nauvis.find_entities_filtered{name='requester-chest',position={24.5,-30.5},radius=.4}[1] local p=q.get_requester_point() while p.sections_count>0 do p.remove_section(1) end local s=p.add_section() for i,k in ipairs{{'iron-plate',100},{'copper-plate',100},{'electronic-circuit',40},{'engine-unit',10}} do s.set_slot(i,{value={type='item',name=k[1],quality='normal',comparator='='},min=k[2]}) end p.trash_not_requested=true rcon.print('parts chest asks for plates')"""))
+def red_tap(r):
+    """Red circuits for the benches: a hand on the blue works' belt. And blue packs stop at 1,400, or they eat all the plastic."""
+    S = Sheet2(); S.tile("fast-inserter", 110, -20, 0); S.tile("passive-provider-chest", 110, -19, bar=5); r.lay(S, "a tap for red circuits")
+    r.say("blue packs end at", r.lua("local c=game.surfaces.nauvis.find_entities_filtered{name='passive-provider-chest',position={80.5,-11.5},radius=.4}[1] c.get_inventory(1).set_bar(8) rcon.print(c.get_inventory(1).get_item_count())"))
 def battery2(r):
     """A second plant on the other side of the same chest."""
     S = Sheet2(); S.tile("chemical-plant", 23, -35, 4, recipe="battery"); S.tile("inserter", 24, -32, 8); S.tile("inserter", 22, -34, 4); S.tile("passive-provider-chest", 21, -34)
@@ -54,7 +58,7 @@ def small(r, sp, g):
     """The household round with the guard: fresh tubes, home to load when they run low."""
     g.small(); g.tubes()
     if g.rockets() < 120 and r.stock("rocket") > 200 or sp.hp() < 900: sentry(r, sp, g)
-LASERS = [(100, -100), (80, -98), (128, -100), (12, 64), (36, 70), (-30, 64), (-52, 44), (166, 66), (190, 66), (18, -56), (60, -84), (-54, 4), (-30, -14), (148, 66), (60, 68), (240, 66), (176, -62), (-44, -40), (210, 66), (112, 50)]          # the north first, then the south: the two sides raids come from
+LASERS = [(100, -100), (80, -98), (128, -100), (92, 48), (118, 52), (70, 56), (12, 64), (36, 70), (-30, 64), (-52, 44), (166, 66), (190, 66), (18, -56), (60, -84), (-54, 4), (-30, -14), (148, 66), (60, 68), (240, 66), (176, -62), (-44, -40), (210, 66)]          # the north first, then the south: the two sides raids come from
 def laser_post(r, x, y, n=6):
     """Six laser turrets in two rows with a pole between, joined to the nearest pole by a chain of medium ones."""
     no = power.taken(r, x - 40, y - 40, x + 40, y + 40); q = defence.near(no, x, y, w=8, h=6)

@@ -21,14 +21,40 @@ I can still take" on the radar wire, a Load opens only when a full load waits AN
 | 9 | `s9_blue.py` | 10:20 | four trains; the spider's mending round |
 | 10 | `s10_works.py` | 12:55 | the blue works on the line; its copper comes by train, its iron off the smelter's belt |
 | 10b, c | in `s10_works.py` | 15:07 | 984 blue packs in the last hour |
+| 11 | `s11_rocket.py` | 21:01 | the benches moved to the line (two quads, one bench); space works (processing units, low density structure, rocket fuel) |
+| 12, 13 | `s12_district.py`, `s13_power.py` | 25:50 | power (13 more coal drills, 14 boilers, the reactor's spent cells out by a hand), posts, arms block on the plate belts, the spider learns rockets |
+| 14 | `s14_north.py` | 32:47 | the northern district by train: Load steel and Load coal on one branch 460 tiles from home (854 pieces) |
+| 15 | `s15_silo.py` | 33:01 | the tee to the northern district joined (save `s15a`) |
+| 17 | `s17_order.py` | see below | from `s15a`: depot yard, laser posts, silo, platform (it calls the pieces in `s15_silo.py` and `s16_space.py`) |
+
+Stages 15 and 16 were first played in another order (silo at 36:34, a platform's hub in orbit at 37:59, 50 foundations sent up at 38:22) and that
+branch was given up: the guns had run dry and home fell. The game that counts goes `s15a` -> `s17a` ... `s17h`.
 
 ## Works on a free bench (scratch copy of the same map, `.game/scout`, items free)
 - `lab/bench.sh`: two items, two Loads, two Drops, three trains; both Drops filled to exactly two trainloads, then all trains went home.
 - `lab/bench_town.py`: the whole first line: 48 furnaces, 783 plates a minute with two trains, refuelling by itself.
 
+## The railway, piece by piece (what can be used again elsewhere)
+- `railkit.py`: a turtle that lays rail; `layby(k)` (k stopping tracks beside a lane), `tee`, `loop`, `lane`, `station(nose, item, "load"|"drop")`,
+  `fuel_stop`, `cargo_schedule`, `train`. A station is one call: chests, hands, poles, combinators, radar. Options that later bays needed:
+  `unload=False` with provider chests (what comes is the robots' own at once) and `cab_left=True` (combinators on the other side of the track,
+  for a bay with a neighbour on its right).
+- **Demand**: `Drop` puts "trains I can still take" on the radar wire (item count) and "trains on their way here" is taken off again; `Load` opens
+  for as many trains as full loads wait, and only if somebody wants one.
+- **A bay can change its trade.** `s15_silo.py`: the home depot became `Drop steel` (`bay`), the plate `Load` became `Drop plastic` (`plastic_bay`:
+  chests upgraded where they stand, hands turned). The drawing the guard mends by must change in the same step (`town1_now`), or he puts the old one back.
+- **Depots need a limit of one, and there must be enough of them.** Without the limit idle trains queue on the lane and shut loaded ones in
+  (33:58). With too few, an empty train rests in a Drop and the loaded one behind it waits for ever (38:20). `net3.depots` is a yard of four bays on a
+  stub: rails, signals and four names, no power, no guns. Rule: depots >= trains less one.
+- **A tee whose way out is shorter than a train** must end in a chain signal, not a rail signal (`tee(short_exit=True)`): a train that waited there
+  stood across the junction and stopped both lanes for twenty minutes.
+
 ## How to play it again
 `python -m fk sim start --kickoff --folder .game/main`, then in `challenge/`: `python make_plant.py`, then `s0` to `s6` in order (each
-loads the save of the one before; all of it takes about six minutes of real time). `.game/scout` is the same map for benches.
+loads the save of the one before; all of it takes about six minutes of real time), `s7` to `s15` the same way, each with the name of the save it starts
+from as its argument (its last lines list them), then `python s17_order.py s15a`. `.game/scout` is the same map for benches.
+`python s17_order.py live STAGE` goes on with the game as it stands. `lab/see.sh pulse` (stock, trains, silo, research), `guns`, `bots`, `foe`,
+`lab/map.py x0 y0 x1 y1` and `lab/trace.py` show the real game.
 
 ## Fair play
 Ghosts, robots, the kit's spidertron and orders a player can give from the map. The benches' recipes are set by the script while it
@@ -50,3 +76,21 @@ Nothing is created. Nothing is drawn on ground that has not been seen: the spide
 - A splitter drawn over a running belt is refused without a word: lift the belt first (`Run.splice`).
 - A medium pole reaches 3 tiles: a station's radar and outer combinators need one of their own.
 - Benches must never wait for an inserter that a recipe competes for: they all stood still, each lacking the hand the others should make.
+
+### Guns, robots and power (hours 21 to 36)
+- **Rounds before everything.** Three times the northern or southern guns were empty when the raid came, each time because steel had gone to
+  something bigger (the silo takes 1,000). Rounds, rockets and repair packs are now a standing order of every stage (`SHELF`).
+- **What stands together shoots together.** Posts of six guns fall one after another to a wave of fifty. Four stands of 24 (`stands`) with
+  six lasers each beside them held from 34:46 on.
+- **Look where they walk** (`lab/trace.py`): all raids that broke through used one gap, x 60 to 140 in the south, that had no gun at all.
+- Laser turrets cost no carrier. Two battery plants round one requester chest give 30 batteries a minute, a post of six every three minutes.
+- The spider with rockets clears a nest of up to about 20 spawners and worms with 16 guns beside it, and needs 250 rockets for it. A nest of 25 cost two spiders.
+  It must be whole when it goes: two were lost on a second trip with 750 of 3,000 health.
+- **All builders were in the spider's trunk** when the smelter was raided at 34:30, and nobody was left to mend it. New robots, and those that come back,
+  now go into the air by themselves: a storage chest with a filter and a hand into the roboport (`hangar`).
+- **A bench's request list must be short.** For quick recipes they asked for 2,000 of a thing; every change of recipe sent it there and back, and 47 carriers had no
+  free hand for rounds and rockets. Now at most 200.
+- Four machines round one chest share a big recipe's parts and none gets enough: the silo is made on the single bench.
+- The reactor stopped at 50 spent cells: they need a hand and a chest. Steam from coal dies in a spiral when the drills on the coal slow down.
+- Two goods in one requester chest need a filter on every hand that empties it (coal jammed the acid plant for ten hours).
+- Oil with advanced processing needs cracking for light oil too, or the refineries stop when its tank is full.
