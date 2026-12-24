@@ -79,3 +79,11 @@ def siege(nx, ny, sx, sy, r=30, keep_off=32, low=1300, maxmin=8, spare=6):
             lua(SP + f"s.autopilot_destination={{{t[0]},{t[1]}}}")
         run(300)
     print("  time over:", len(nests(nx-r, ny-r, nx+r, ny+r)), "left"); go((sx, sy)); return False
+def campaign(targets, load=600, need=200, tries=3):
+    """sieges one nest after another, each from the side given: [(nx,ny,sx,sy)]; goes home for rockets in between"""
+    done = []
+    for t in targets:
+        for k in range(tries):
+            if arms_left()[1] < need or arms_left()[0] < 2000: stockup({"rocket": load, "repair-pack": 30}, maxmin=5)
+            if siege(*t, maxmin=6): done.append(t); break
+    print("  nests gone:", done); return done
