@@ -1,0 +1,104 @@
+# written by plans.py
+from s1
+[ # green packs, the second bench, more labs
+  paste out/green.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  paste out/f2.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  paste out/labs2.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  paste out/s2b.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  pw: paste out/portw.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  when built pw
+  paste out/water1.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  paste out/bio1.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  paste out/eggs.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+]
+[ # studies
+  research landfill automation-2 fast-inserter advanced-material-processing engine
+  when research landfill
+  research electric-energy-distribution-1 fluid-handling
+]
+[ # the spider: more iron, then fruit off wild trees, then eggs
+  game --file lua/spider.lua go 216,-38
+  at +25s
+  game --file lua/spider.lua go 216,-38
+  at +6s
+  game --file lua/pick.lua iron-stromatolite
+  at +6m
+  game --file lua/pick.lua iron-stromatolite
+  at +6m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +4m
+  when made gun-turret >= 4 and made firearm-magazine >= 40 and research landfill and made landfill >= 6
+  game --file lua/spider.lua go 155,106
+  at +25s
+  game --file lua/spider.lua go 155,106
+  at +6s
+  game --file lua/pick.lua yumako-tree
+  at +2m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 272,-96
+  at +25s
+  game --file lua/spider.lua go 272,-96
+  at +6s
+  game --file lua/pick.lua jellystem
+  at +3m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +3m
+  game --file lua/load.lua gun-turret=4 firearm-magazine=40
+  at +2m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 142,200
+  at +25s
+  game --file lua/spider.lua go 142,200
+  at +6s
+  at +20s
+  game --file lua/guns.lua rounds=10 140,218 142,218 144,218 146,217
+  at +2m
+  game --file lua/loot.lua
+  game --file lua/spider.lua go 142,219
+  at +25s
+  game --file lua/spider.lua go 142,219
+  at +6s
+  game --file lua/loot.lua
+  at +1m
+  game --file lua/guns.lua back 138,213,148,220
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +1m
+  save s2
+]
+end +95m

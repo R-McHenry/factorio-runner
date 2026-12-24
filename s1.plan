@@ -60,8 +60,6 @@
   when built r
   paste out/labs2.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
-  when research logistic-science-pack
-  save s1
 ]
 [ # smelters as soon as there is power; fuel for them is the wood of the plateau
   at +5m
@@ -90,14 +88,14 @@
   at +6s
   game --file lua/unload.lua
   at +3m
-  game --file lua/spider.lua go 216,-38
+  game --file lua/spider.lua go 250,-76
   at +25s
-  game --file lua/spider.lua go 216,-38
+  game --file lua/spider.lua go 250,-76
   at +6s
   game --file lua/pick.lua iron-stromatolite
-  at +6m
+  at +15m
   game --file lua/pick.lua iron-stromatolite
-  at +6m
+  at +15m
   game --file lua/spi.lua
   game --file lua/spider.lua go 84,119
   at +25s
@@ -108,24 +106,8 @@
   game --file lua/spider.lua go 84,119
   at +6s
   game --file lua/unload.lua
-  at +4m
-  game --file lua/spider.lua go 216,-38
-  at +25s
-  game --file lua/spider.lua go 216,-38
-  at +6s
-  game --file lua/pick.lua iron-stromatolite
-  at +6m
-  game --file lua/pick.lua iron-stromatolite
-  at +6m
-  game --file lua/spi.lua
-  game --file lua/spider.lua go 84,119
-  at +25s
-  game --file lua/spider.lua go 84,119
-  at +6s
-  game --file lua/spider.lua go 84,119
-  at +25s
-  game --file lua/spider.lua go 84,119
-  at +6s
-  game --file lua/unload.lua
+  at +5m
+  when research logistic-science-pack
+  save s1
 ]
-end +60m
+end +80m

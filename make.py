@@ -58,7 +58,7 @@ l = Lay("labs2"); l.put("inserter", x + 5, y, "W"); l.put("lab", x + 7, y); l.pu
 l = Lay("f1"); flower(l, 60, 95, recipes=dict(E="assembling-machine-1", S="inserter", W="transport-belt", N="lab"), limits=dict(E=6, S=60, W=150, N=2), iron_plate=50, iron_gear_wheel=30, electronic_circuit=30, transport_belt=8); l.poles(); l.save()
 l = Lay("red"); flower(l, 50, 105, recipes={s: "automation-science-pack" for s in "ESWN"}, limits={s: 60 for s in "ESWN"}, copper_plate=20, iron_gear_wheel=20); l.poles(); l.save()
 l = Lay("green"); flower(l, 60, 105, recipes={s: "logistic-science-pack" for s in "ESWN"}, limits={s: 60 for s in "ESWN"}, inserter=20, transport_belt=20); l.poles(); l.save()
-l = Lay("f2"); flower(l, 75, 119, recipes=dict(E="gun-turret", S="firearm-magazine", W="landfill", N="iron-chest"), limits=dict(E=8, S=100, W=8, N=14), iron_plate=80, iron_gear_wheel=30, copper_plate=30, stone=150); l.poles(); l.save()
+l = Lay("f2"); flower(l, 75, 119, recipes=dict(E="gun-turret", S="firearm-magazine", W="landfill", N="iron-chest"), limits=dict(E=4, S=40, W=8, N=14), iron_plate=80, iron_gear_wheel=30, copper_plate=30, stone=150); l.poles(); l.save()
 l = Lay("s2b"); smelter_cols(l, 117, (59, 57)); l.poles(); l.save()
 
 # ---- the living part, on the plateau's west: fruit belt, ring of bioflux and nutrients, bacteria under it
