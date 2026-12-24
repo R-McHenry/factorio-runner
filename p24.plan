@@ -5,7 +5,10 @@ on helm2 repeat 5m when time < 400h do game --file lua/helm.lua name=robin -2,-9
 on bow repeat 1m when time < 400h do game --file lua/bow.lua
 on lee repeat 1m when time < 400h do game --file lua/lee.lua name=wren ice=100 carbon=150
 on way repeat 1m when time < 400h do game --file lua/where.lua
-game --file lua/ask.lua hub=wren chemical-science-pack=300:200 productivity-module=20:10 asteroid-collector=1:1 gun-turret=2:2
+[
+  at +2m
+  game --file lua/ask.lua hub=wren chemical-science-pack=300:200 productivity-module=20:10 asteroid-collector=1:1 gun-turret=2:2
+]
 on wrens repeat 1m when time < 400h do game --file lua/shuttle.lua name=wren a=nauvis b=fulgora full=2500 low=1300 unless=chemical-science-pack carbon=60 ice=100
 on hopw repeat 1m when time < 400h do game --file lua/hop.lua name=wren from=nauvis to=vulcanus chemical-science-pack=200 firearm-magazine=2200 carbon=60 ice=80 open=1
 on hopr repeat 1m when time < 400h do game --file lua/hop.lua name=robin from=nauvis to=vulcanus automation-science-pack=300 firearm-magazine=2100 carbon=60 ice=80
@@ -16,6 +19,7 @@ on walk repeat 1m when time < 400h do game --file lua/vwalk.lua surface=vulcanus
 on down repeat 1m when time < 400h do game --file lua/unload.lua surface=vulcanus x=150 y=52
 on rocks repeat 20m when time < 400h do game --file lua/vrocks.lua surface=vulcanus
 [
+  at +1m
   v2: paste out/v2_drill.fkp @0,0 ghosts force on vulcanus
   when research tungsten-steel
   v3: paste out/v2_plate.fkp @0,0 ghosts force on vulcanus
