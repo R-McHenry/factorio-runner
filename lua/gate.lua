@@ -1,0 +1,2 @@
+-- a setting: the ring's gate: scrap comes in only while the belt holds fewer than ARGS[1] pieces. One lane of it holds 444: a lane that is full from end to end stops the voiders, and the ring for good
+local n=0 for _,e in pairs(game.surfaces.fulgora.find_entities_filtered{name={'fast-inserter','inserter'},area={{-69,-96},{-68,-85}}}) do local b=e.get_control_behavior() if b and b.circuit_enable_disable then local c=b.circuit_condition c.constant=tonumber(ARGS.words[1]) b.circuit_condition=c n=n+1 end end rcon.print(n..' hands')

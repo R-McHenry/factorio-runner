@@ -33,7 +33,7 @@ def first(e):
 whole_ents = L.ents; L.ents = [e for e in whole_ents if first(e)]; used1 = set()
 for e in L.ents: used1 |= set(L.cells(e[1], e[2], e[3], e[4]))
 G = {k for k, *_ in L.ents}; L.name = "ember_guns"; L.red = []; L.wires = []; L.write(); L.name = "ember"; L.ents = whole_ents
-lib.POLES.clear(); lib.POLES.update(keep); json.dump(keep, open(lib.REG, "w"))
+json.dump(dict(lib.POLES), open(os.path.join(OUT, "ember_poles.json"), "w")); lib.POLES.clear(); lib.POLES.update(keep); json.dump(keep, open(lib.REG, "w"))
 floor = set(L.used); hub = {(x, y) for x in range(-4, 4) for y in range(-4, 4)}; pack = {(x, y) for x in range(-5, 5) for y in range(-5, 5)}
 if hub & floor: print("!! on the hub", hub & floor)
 whole = floor | pack

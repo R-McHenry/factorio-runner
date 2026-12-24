@@ -1,0 +1,33 @@
+# bench, free goods: Ember, then her engines, then Nauvis and back
+from start
+[
+  game --file lua/bench_ship.lua
+  at +5s
+  game --file lua/ember_floor1.lua surface=platform-1
+  paste out/ember_guns.fkp @0,0 ghosts on platform-1
+  at +2m
+  game --file lua/ember_floor.lua surface=platform-1
+  paste out/ember.fkp @0,0 ghosts on platform-1
+  at +8m
+  save e1
+  decon -5,1,-5,3 on platform-1
+  decon -9,1,-6,3 on platform-1
+  decon 4,1,4,3 on platform-1
+  decon 5,1,8,3 on platform-1
+  decon -4,4,4,4 on platform-1
+  decon -4,5,4,7 on platform-1
+  decon -4,9,-2,11 on platform-1
+  decon 2,9,4,11 on platform-1
+  at +20s
+  game --file lua/ship_floor.lua surface=platform-1
+  paste out/ember_ship.fkp @0,0 ghosts on platform-1
+  at +10m
+  save e2
+  game --file ../fk/library/platform.lua go name=ember to=nauvis
+  at +25m
+  save e3
+  game --file ../fk/library/platform.lua go name=ember to=fulgora
+  at +25m
+  save e4
+]
+end +90m

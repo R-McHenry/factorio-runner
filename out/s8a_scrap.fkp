@@ -55,14 +55,14 @@ w 0 copper P_-32_-90 P_-34_-98
 e k1 recycler -67,-86 E
 e tap transport-belt -64,-91 circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e sum arithmetic-combinator -71,-90 arithmetic_conditions='{"first_signal":{"type":"virtual","name":"signal-each"},"second_constant":1,"operation":"*","output_signal":{"type":"virtual","name":"signal-T"}}'
-e k4 fast-inserter -69,-91 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":550}' circuit_enabled=true
-e k5 fast-inserter -69,-90 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":550}' circuit_enabled=true
-e k6 fast-inserter -69,-89 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":550}' circuit_enabled=true
-e k7 fast-inserter -69,-87 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":550}' circuit_enabled=true
-e k8 fast-inserter -69,-86 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":550}' circuit_enabled=true
-e k9 fast-inserter -69,-92 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":550}' circuit_enabled=true
-e k10 fast-inserter -69,-93 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":550}' circuit_enabled=true
-e k11 fast-inserter -69,-95 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":550}' circuit_enabled=true
+e k4 fast-inserter -69,-91 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":400}' circuit_enabled=true
+e k5 fast-inserter -69,-90 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":400}' circuit_enabled=true
+e k6 fast-inserter -69,-89 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":400}' circuit_enabled=true
+e k7 fast-inserter -69,-87 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":400}' circuit_enabled=true
+e k8 fast-inserter -69,-86 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":400}' circuit_enabled=true
+e k9 fast-inserter -69,-92 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":400}' circuit_enabled=true
+e k10 fast-inserter -69,-93 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":400}' circuit_enabled=true
+e k11 fast-inserter -69,-95 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":400}' circuit_enabled=true
 e k12 fast-inserter -59,-88 E
 e k13 fast-inserter -59,-86 E
 e k14 fast-inserter -59,-84 E
