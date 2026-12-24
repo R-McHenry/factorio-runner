@@ -41,3 +41,7 @@ sq = W.layer("sunport"); sq.put("roboport", 97, 300); sq.put("substation", 101, 
 sk = W.layer("sunlink")                 # the first tile hung on a medium pole 9.5 away: 24 MW of sun fed nothing for two hours
 sk.put("substation", 157, 208); sk.wires += [((157, 208), (147, 205)), ((157, 208), (165, 207))]; sk.write()
 z6 = W.layer("lasers6"); guns_at(z6, [(-426, 212, 6), (-424, 236, 3), (296, -36, 8), (322, -56, 4), (192, -68, 4), (226, -76, 3), (-90, 108, 4)]); z6.cover(MP); z6.write()
+fc = Layer(W, "fastcells")              # later the same two cells make fast belts
+for x in (118, 122):
+    fc.put("assembling-machine-1", x, 5, recipe="fast-transport-belt", force=True); fc.put("inserter", x, 3, "S", force=True, **below("fast-transport-belt", 500)); fc.put("requester-chest", x + 1, 2, force=True, **want(transport_belt=60))
+fc.write()
