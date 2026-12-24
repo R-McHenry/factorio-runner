@@ -67,7 +67,7 @@ def bill_new(step, start):
     a, b = ({l.item: l.count for l in bill_of(read_layout(P(f"out/{n}.fkp"))).lines} for n in (start, step))
     return {k: v - a.get(k, 0) for k, v in b.items() if v > a.get(k, 0)}
 
-def main(step, day, groups=(), research="none", tier="transport-belt", hands=("inserter", "long-handed-inserter"), pole="medium-electric-pole", fresh=False, src="noodle.fk", state="noodle.fkp", stands="kit.json", extra=(), work=None, relay=(), surface=("water",), start=None):
+def main(step, day, groups=(), research="none", tier="transport-belt", hands=("inserter", "long-handed-inserter"), pole="medium-electric-pole", fresh=False, src="noodle.fk", state="noodle.fkp", stands="kit.json", extra=(), work=None, relay=(), repole=None, surface=("water",), start=None):
     t0 = time.time()
     if start: import shutil; shutil.copy(P(state + ".try") if "--keep" in sys.argv else P(f"out/{start}.fkp"), P(state))      # --keep: go on from what the last try laid
     force(research=research); write(day)
@@ -82,6 +82,7 @@ def main(step, day, groups=(), research="none", tier="transport-belt", hands=("i
     # poles are no part of the design, so standing_layout leaves them out: they are carried by hand, or every day would move them all
     old = read_layout(P(f'out/{start}.fkp') if start else prior) if prior else None
     pk = {k: e for k, e in old.entities.items() if k.startswith("+") and "electric-pole" in e.name} if old else {}
+    if repole: pk = {k: e for k, e in pk.items() if not (repole[0] <= old.xy(e)[0] <= repole[2] and repole[1] <= old.xy(e)[1] <= repole[3])}      # small poles in this box are set anew: they stand in a strand's way
     polecells = {tuple(c) for k in pk for c in old.cells(CAT, pk[k])}; clash = {k for k in pk if tuple(old.xy(pk[k])) in mine}
     if clash: print("  STANDS ON A POLE:", [tuple(old.xy(pk[k])) for k in clash])
     hard = set(g.blocking()) | g.cliffs | (KIT - rect(5, -11, 17, -8) if day >= 5 else KIT) | set(extra)      # from day 6 on the wells are ours
