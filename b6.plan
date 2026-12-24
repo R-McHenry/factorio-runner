@@ -1,0 +1,7 @@
+from start
+game --file lua/survey.lua fulgora -200,-200,200,200 5 make
+[ at +5s
+  save b6
+  stop
+]
+end +1m

@@ -20,4 +20,15 @@ for x, y in per:
     if not c: miss += 1; continue
     for a, b in ((0, 0), (2, 0), (0, 2), (2, 2)): G.put("gun-turret", *corner("gun-turret", c[0] + a, c[1] + b), tag=f"guard{n}")
     n += 1
+if "--far" in sys.argv:      # stands round the far iron field, once it is mined
+    for l in open(f"{OUT}/full1.fkp"):
+        w = l.split()
+        if w[0] == "e":
+            for c in cells_of(w[2], *map(int, w[3].split(","))): off.add(c)
+    old = set(G.at); G2 = Lay()
+    for x, y in ((-172, 66), (-172, 88), (-160, 104), (-138, 106), (-160, 56), (-138, 58)):
+        ok = lambda a, b: all((i, j) not in off and (i, j) not in old and (i, j) not in G2.at for i in range(a - 1, a + 5) for j in range(b - 1, b + 5))
+        c = min(((a, b) for a in range(x - 8, x + 9) for b in range(y - 8, y + 9) if ok(a, b)), key=lambda c: math.dist(c, (x, y)))
+        for a, b in ((0, 0), (2, 0), (0, 2), (2, 2)): G2.put("gun-turret", *corner("gun-turret", c[0] + a, c[1] + b), tag="far")
+    G2.write("guard_far")
 print(n, "stands", 4 * n, "turrets,", miss, "in the water"); G.write("guard")

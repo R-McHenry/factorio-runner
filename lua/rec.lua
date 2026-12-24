@@ -1,0 +1,3 @@
+for _, w in ipairs(ARGS.words) do local r = prototypes.recipe[w] if r then local c = {} pcall(function() for k in pairs(r.categories or {}) do c[#c + 1] = tostring(k) end end) pcall(function() c[#c + 1] = r.category end) pcall(function() for _, k in pairs(r.additional_categories) do c[#c + 1] = k end end)
+  local m = {} for n, e in pairs(prototypes.get_entity_filtered{{filter = "crafting-machine"}}) do local cc = e.crafting_categories local hit = false for _, k in pairs(c) do if cc[k] then hit = true end end if hit then m[#m + 1] = n end end
+  rcon.print(w .. " [" .. table.concat(c, ",") .. "] in " .. table.concat(m, ", ") .. " surface " .. serpent.line(r.surface_conditions)) end end
