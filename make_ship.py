@@ -145,8 +145,12 @@ TIMES = dict(arithmetic_conditions={"first_signal": EACH, "second_signal": EACH,
 
 FAST = {"gear", "cable", "ec", "u1", "u2", "cm1", "cm2", "cm3"}
 
+BULK = {"c1", "c2", "r1", "p1", "adv", "adv2", "blue", "ec"}      # what is wanted comes round in bunches: a slow hand takes too little of each
+
 
 class Spine:
+    bulk = False
+
     """one ring with its return belt; top is the ring's far row, in north coordinates"""
 
     def __init__(self, sh, tag, top, bill, belt="transport-belt", hand="fast-inserter", rhand="fast-inserter", south=False):
@@ -190,7 +194,7 @@ class Spine:
 
     def cell(self, side, c, key, entity, limit=None, d=N, pole=True, inp=True, out=True, infilter=None, outfilter=None, gated=True, hand=None, mx=None, in2=False, extra=None, **kv):
         """a machine beside the spine: side W or E, c its middle row; limit (item, n): it works while the hub holds fewer"""
-        hand = hand or ("fast-inserter" if key in FAST else "inserter"); s = -1 if side == W else 1; hx = 2 * s; mx = mx if mx is not None else 4 * s
+        hand = hand or ("bulk-inserter" if key in BULK and self.bulk else "fast-inserter" if key in FAST else "inserter"); s = -1 if side == W else 1; hx = 2 * s; mx = mx if mx is not None else 4 * s
         lim = dict(cond(limit[0], "<", limit[1])) if limit else {}
         k = self.add(key, entity, mx, c, d, **{**lim, **kv, **(extra or {})})
         toring = W if side == E else E; toside = E if side == E else W
@@ -220,7 +224,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     s = Ship(); early = stage < 2
     if early: am = "assembling-machine-1"
     # ---- south: crushers and furnaces
-    fly = stage >= 10; STOP = -56 if fly else -41; FY = -53 if fly else -38
+    fly = stage == 10; STOP = -56 if fly else -41; FY = -53 if fly else -38
     B = Spine(s, "S", STOP, {**SBILL, **({"carbon": 30, "ice": 16} if fly else {})}, rhand="bulk-inserter", south=True)
     def furnace(key, side, c, recipe):
         src = {"iron-plate": "iron-ore", "copper-plate": "copper-ore", "steel-plate": "iron-plate"}[recipe]
@@ -281,7 +285,8 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     if fly: engines(s, B); chunky += bow(s, B)
     s.net("red", [D + ".out"] + B.poles + chunky)
     # ---- north: assembly and fluids
-    A = Spine(s, "N", -65 if fly else -61, {**NBILL, **(MORE if more else {})})
+    quick = not early and stage != 9      # stage 11: s9 with quick belts and big hands in the north
+    A = Spine(s, "N", -65 if fly else -61, {**NBILL, **(MORE if more else {})}, belt="fast-transport-belt" if quick else "transport-belt"); A.bulk = quick
     def asm(key, side, c, recipe, lim, item=None, entity=None, **kw):
         A.cell(side, c, key, entity or am, (item or recipe, lim), recipe=recipe, **kw)
     asm("gear", E, -11, "iron-gear-wheel", 100)
@@ -313,7 +318,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
             A.pole(6, c + 1)
             if not early: A.pole(10, c + 1)
     # fluids: the pipes as routed, the machines gated
-    chem = {"w1": (-11, None, False), "w2": (-20, None, False), "c1": (-14, ("coal", 200), True), "c2": (-17, ("coal", 200), True), "s1": (-24, None, False), "r1": (-31, None, False), "pu": (-37, ("processing-unit", 100), True),
+    chem = {"w1": (-11, None, False), "w2": (-20, None, False), "c1": (-14, ("coal", 200), True), "c2": (-17, ("coal", 200), True), "s1": (-24, None, False), "r1": (-31, None, False), "pu": (-37, ("processing-unit", 30), True),
             "b1": (-40, ("battery", 100), True), "p1": (-43, ("plastic-bar", 300), True), "ee": (-46, ("electric-engine-unit", 50), True)}
     if not early:
         for l in open(H + "/out/fluids.fkp"):
