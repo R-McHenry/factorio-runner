@@ -1,0 +1,39 @@
+# the silo: the start's hand-fed benches go, chips, fuel and structures take their chests, then silo, pad and starter pack
+from p5
+[ (
+[ when made chemical-science-pack >= 30
+  decon -38,19,-22,35
+  decon -6,4,2,12
+  decon -36,4,-28,12
+  decon -6,-6,2,2
+  at +60s
+  mn: paste out/mend.fkp @0,0 ghosts
+  c: paste out/qchip.fkp @0,0 ghosts
+  f: paste out/qfuel.fkp @0,0 ghosts
+  when research solar-energy and research advanced-material-processing-2
+  decon -26,4,-18,12
+  at +45s
+  m: paste out/mall4.fkp @0,0 ghosts
+  b: paste out/brick.fkp @0,0 ghosts
+  when built b
+  when built c
+  when built f
+  save chips
+  when research rocket-silo
+  when have solar-panel >= 6
+  decon -26,4,-18,12
+  at +60s
+  q: paste out/qsilo.fkp @0,0 ghosts
+  s: paste out/silo.fkp @0,0 ghosts
+  when built s
+  save silo
+  stop
+]
+[ on kee1 repeat 1m when alert no-research do research electric-energy-distribution-1 plastics advanced-circuit sulfur-processing solar-energy research-speed-1
+  on kee2 repeat 1m when alert no-research do research chemical-science-pack advanced-oil-processing concrete lubricant electric-engine
+  on kee3 repeat 1m when alert no-research do research advanced-material-processing battery robotics advanced-material-processing-2 logistic-robotics construction-robotics
+  on kee4 repeat 1m when alert no-research do research processing-unit low-density-structure flammables rocket-fuel rocket-silo
+  on kee5 repeat 1m when alert no-research do research modules mining-productivity productivity-module electric-energy-accumulators
+] )
+]
+end +4000m

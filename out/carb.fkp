@@ -1,5 +1,5 @@
 fkp 3 carb
-e carb1 inserter 62,-53 S
+e carb1 fast-inserter 62,-53 S
 e carb2 chemical-plant 61,-55 recipe=carbon
 e carb3 pipe 60,-57
 e carb4 pipe 60,-58
@@ -10,11 +10,11 @@ e carb8 pipe 64,-58
 e carb9 pipe 65,-58
 e carb10 pipe 66,-58
 e carb11 pipe 67,-58
-e carb12 inserter 63,-52 W
+e carb12 fast-inserter 63,-52 W
 e carb13 assembling-machine-2 65,-53 E recipe=tungsten-carbide
 e carb14 pipe 67,-53
-e carb15 inserter 63,-54 W
-e carb16 inserter 65,-55 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"tungsten-carbide","type":"item"}}'
+e carb15 fast-inserter 63,-54 W
+e carb16 fast-inserter 65,-55 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"tungsten-carbide","type":"item"}}'
 e carb17 storage-chest 65,-56 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"tungsten-carbide","quality":"normal"}],"index":1}]}'
 e carb18 medium-electric-pole 63,-56
 e acid82 medium-electric-pole 60,-52

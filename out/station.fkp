@@ -1,0 +1,27 @@
+fkp 3 station
+e station1 asteroid-collector -3,-7 chunk-filter='["oxide-asteroid-chunk"]'
+e station2 inserter -3,-5
+e station3 asteroid-collector 1,-7 chunk-filter='["oxide-asteroid-chunk"]'
+e station4 inserter 1,-5
+e station5 asteroid-collector -7,0 W chunk-filter='["oxide-asteroid-chunk"]'
+e station6 inserter -5,0 W
+e station7 crusher 6,-2 recipe=oxide-asteroid-crushing
+e station8 inserter 4,-3 W filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
+e station9 inserter 4,-1 E
+e station10 assembling-machine-2 6,2 recipe=space-science-pack
+e station11 inserter 4,1 W
+e station12 inserter 4,3 E
+e station13 solar-panel -4,6
+e station14 solar-panel -1,6
+e station15 solar-panel 2,6
+e station16 solar-panel 5,6
+e station17 solar-panel -4,9
+e station18 solar-panel -1,9
+e station19 medium-electric-pole -1,-5
+e station20 medium-electric-pole -5,2
+e station21 medium-electric-pole 0,4
+e station22 medium-electric-pole 4,0
+w 0 copper station21 station20
+w 0 copper station22 station21
+w 0 copper station22 station19
+w 0 copper station20 station19

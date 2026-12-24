@@ -48,7 +48,7 @@ e acid46 pipe 65,-48
 e acid47 pipe 66,-48
 e acid48 pipe 67,-48
 e acid49 requester-chest 62,-52 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"calcite","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"coal","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"tungsten-ore","quality":"normal"}],"index":1}]}'
-e acid50 inserter 62,-51
+e acid50 fast-inserter 62,-51
 e acid51 chemical-plant 61,-49 E recipe=acid-neutralisation
 e acid52 pipe 45,-50
 e acid53 pipe 46,-50

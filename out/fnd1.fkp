@@ -26,8 +26,8 @@ e fnd124 pipe -17,-49
 e fnd125 pipe -16,-49
 e fnd126 pipe -15,-49
 e fnd127 requester-chest -20,-46 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
-e fnd128 inserter -21,-46 E
-e fnd129 inserter -19,-46 W
+e fnd128 fast-inserter -21,-46 E
+e fnd129 fast-inserter -19,-46 W
 e fnd130 foundry -24,-46 S recipe=molten-iron-from-lava
 e fnd131 foundry -16,-46 S recipe=molten-copper-from-lava
 e fnd132 pipe -25,-43
