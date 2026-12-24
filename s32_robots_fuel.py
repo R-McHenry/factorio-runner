@@ -85,3 +85,16 @@ def siege(nx, ny, sx, sy, r=30, keep_off=33, low=2000, maxmin=3, spare=6):
         run(60); k += 1
     print("  time over"); retreat(); return False
 war.siege = s30_more_ore.siege = siege
+def also(x, y, **items):
+    """adds items to what the requester chest on tile x,y asks for"""
+    t = "{"+",".join(f"['{k.replace('_', '-')}']={v}" for k, v in items.items())+"}"
+    return lua(f"local T={t} local e=S.find_entities_filtered{{name='requester-chest',position={{{x+.5},{y+.5}}},radius=.6}}[1] local c=e.get_logistic_sections().get_section(1) for n,k in pairs(T) do c.set_slot(c.filters_count+1,{{value={{type='item',name=n,quality='normal',comparator='='}},min=k}}) end P('asks',c.filters_count)")
+def steam_north(rows=5):
+    """five more boilers and ten engines on the east side, north of the first row: the coal belt dives under the water pipe"""
+    p = Plan("steam north"); X = 402
+    p.ug(X, -202, X, -204); p.belt([(X, -205), (X, -206-3*(rows-1))], "fast-transport-belt")
+    for r in range(rows):
+        y = -206-3*r
+        p.ins(X+1, y+1, E); p.add("boiler", X+2, y, E); p.add("steam-engine", X+4, y, E); p.add("steam-engine", X+9, y, E)
+        if r % 2 == 0: poles(p, [(X+1, y+2), (X+14, y+2)])
+    return p
