@@ -21,6 +21,31 @@ local a,b={},{} for k,v in pairs(T) do a[#a+1]=k..'='..v end for k,v in pairs(G)
 rcon.print('tick '..game.tick..' = '..string.format('%.2f',game.tick/216000)..' h') rcon.print('STOCK '..table.concat(a,' ')) rcon.print('GHOSTS '..table.concat(b,' '))
 local r=game.forces.player.current_research rcon.print('RESEARCH '..(r and r.name..' '..string.format('%.2f',game.forces.player.research_progress) or 'none')..' queue '..#game.forces.player.research_queue)"""
 def stock(g): return g.lua(STOCK)
+def recipe(g, x, y, rec, lim=None):
+    """a machine's recipe set, as at its window; what was in it goes to a storage chest. The limit of the hand that empties it follows."""
+    return g.lua(f"""local s=game.surfaces.nauvis local e=s.find_entities_filtered{{position={{{x}+.5,{y}+.5}},type='assembling-machine'}}[1]
+if not e then local h=s.find_entities_filtered{{position={{{x}+.5,{y}+.5}},ghost_type='assembling-machine'}}[1] if h then h.set_recipe('{rec}') rcon.print('ghost {rec}') else rcon.print('no machine at {x},{y}') end return end
+local back=e.set_recipe('{rec}') local c=s.find_entities_filtered{{name='storage-chest',force='player'}}
+for _,i in pairs(back) do for _,k in pairs(c) do local n=k.insert(i) i.count=i.count-n if i.count<1 then break end end end
+local L={lim or 0}
+for _,h in pairs(s.find_entities_filtered{{area={{{{e.position.x-3,e.position.y-3}},{{e.position.x+3,e.position.y+3}}}},type='inserter'}}) do if h.pickup_target==e then
+ local c=h.get_or_create_control_behavior() if L>0 then c.connect_to_logistic_network=true c.logistic_condition={{first_signal={{type='item',name=prototypes.recipe['{rec}'].main_product and prototypes.recipe['{rec}'].main_product.name or '{rec}'}},comparator='<',constant=L}} else c.connect_to_logistic_network=false end end end
+local want={{}} for _,i in pairs(prototypes.recipe['{rec}'].ingredients) do want[i.name]=true end
+for _,h in pairs(s.find_entities_filtered{{area={{{{e.position.x-3,e.position.y-3}},{{e.position.x+3,e.position.y+3}}}},type='inserter'}}) do
+ if h.drop_target==e and h.held_stack.valid_for_read and not want[h.held_stack.name] then local n=h.pickup_target and h.pickup_target.insert{{name=h.held_stack.name,count=h.held_stack.count}} or 0
+  if n==h.held_stack.count then h.held_stack.clear() end end end   -- a wrong item in the hand goes back where it came from (a player takes the hand up and puts it down again)
+rcon.print('{rec} at {x},{y}')""").strip()
+def decon(g, x0, y0, x1, y1, names=None):
+    """what stands in the cells x0..x1, y0..y1 ordered out (names: only these)"""
+    f = ",name={%s}" % ','.join(f"'{n}'" for n in names) if names else ''
+    return g.lua(f"local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{area={{{{{x0}+.1,{y0}+.1}},{{{x1}+.9,{y1}+.9}}}},force='player'{f}}}) do if e.name=='entity-ghost' then e.destroy() n=n+1 elseif e.order_deconstruction('player') then n=n+1 end end rcon.print('ordered out '..n)").strip()
+def ask(g, x, y, **req):
+    """a requester chest's list, whole"""
+    t = ','.join(f"{{'{k.replace('_','-')}',{v}}}" for k, v in req.items())
+    return g.lua(f"""local e=game.surfaces.nauvis.find_entities_filtered{{position={{{x}+.5,{y}+.5}},name='requester-chest'}}[1] local p=e.get_requester_point() local s=p.get_section(1) for i=1,s.filters_count do s.clear_slot(i) end
+for i,r in ipairs{{{t}}} do s.set_slot(i,{{value={{type='item',name=r[1],quality='normal',comparator='='}},min=r[2]}}) end rcon.print('asked')""").strip()
+def research(g, *t):
+    return g.lua("local o={} for _,n in ipairs{%s} do o[#o+1]=n..'='..tostring(game.forces.player.add_research(n)) end rcon.print(table.concat(o,' '))" % ','.join(f"'{x}'" for x in t))
 if __name__ == '__main__':
     g = main(); c, a = sys.argv[1], sys.argv[2:]
     if c == 'run': run(g, float(a[0])); print(stock(g))

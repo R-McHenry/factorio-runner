@@ -105,6 +105,9 @@ def poles(L, kind='medium-electric-pole', off=(), standing=(), box=None, spare=0
     cand = {}
     if box is None:
         xs = [c[0] for c in L.occ]; ys = [c[1] for c in L.occ]; box = (min(xs)-1, min(ys)-1, max(xs)+2, max(ys)+2)
+        if P and P[0:len(standing)]:
+            q = min(P[:len(standing)], key=lambda p: max(box[0]-p[0], p[0]-box[2], 0) + max(box[1]-p[1], p[1]-box[3], 0))
+            box = (min(box[0], int(q[0])-2), min(box[1], int(q[1])-2), max(box[2], int(q[0])+2), max(box[3], int(q[1])+2))
     off_c = size/2
     from collections import defaultdict
     grid = defaultdict(list)
