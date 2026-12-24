@@ -63,7 +63,7 @@ NORTH = [(0, -1), (0, -2)]      # phase E: north of the steam plant, one column:
 PLAN.update({(0, -1): ('processing units', chem), (0, -2): ('yellow', yellow)})
 BOX = json.load(open('challenge/box.json')) if __import__('os').path.exists('challenge/box.json') else [2, 2]
 DEPOTS = 60
-OUTER = [(i, 5, 'N') for i in range(5)] + [(-1, j, 'E') for j in (0, 2, 3, 4)] + [(5, j, 'W') for j in range(5)] + [(-1, -1, 'E'), (-1, -2, 'E'), (1, -1, 'W'), (1, -2, 'W'), (0, -3, 'S')]      # depots on the outer side of the ring street: with 21 for 47 trains an empty train held the steam plant's stop and the city went dark
+OUTER = [(i, 5, 'N') for i in range(5)] + [(-1, j, 'E') for j in (2, 3, 4)] + [(5, j, 'W') for j in range(5)] + [(-1, -1, 'E'), (-1, -2, 'E'), (1, -1, 'W'), (1, -2, 'W'), (0, -3, 'S')]      # depots on the outer side of the ring street: with 21 for 47 trains an empty train held the steam plant's stop and the city went dark
 def segs(): return box_segs(0, 0, *BOX) + [q for q in box_segs(0, -2, 0, -1) if q not in box_segs(0, 0, *BOX)]
 def phase(): return [(i, j) for i in range(BOX[0]+1) for j in range(BOX[1]+1)] + NORTH
 def clean(it): return it.split('#')[0]

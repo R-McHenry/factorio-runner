@@ -1,6 +1,6 @@
 """a pole, turret or port of ours that stands where a drawn rail is missing goes out; then the rail is laid again.  Also the stone siding."""
 from city import *; from g import *; from cluster import *
-g=main(); Y,B=make([(i,j) for i in range(BOX[0]+1) for j in range(BOX[1]+1)], box_segs(0,0,*BOX)); L=Y.out()
+g=main(); Y,B=make(phase(), segs()); L=Y.out()
 Z=Yard(); Z.station(*block(-1,1)['E'],'L stone+stone-brick'); O=Z.out(); n=0; bad=[]
 for M in (L,O):
     E_=[(e['name'],e['position']['x'],e['position']['y'],e.get('direction',0)) for e in M.ents if e['name']!='big-electric-pole']
