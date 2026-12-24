@@ -32,7 +32,7 @@ e bio129 transport-belt 4,66 W
 e bio130 transport-belt 28,64 S
 e bio131 transport-belt 28,65 S
 e bio132 inserter 3,66 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
-e bio133 iron-chest 2,66
+e bio133 storage-chest 2,66 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"spoilage","quality":"normal","comparator":"=","count":1}]}]}'
 e bio134 transport-belt 4,72 E
 e bio135 transport-belt 5,72 E
 e bio136 transport-belt 6,72 E

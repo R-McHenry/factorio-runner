@@ -97,7 +97,7 @@ def seeder(l, x, y, side, fruit, pulp, metal):
 F, B, R = 66, 72, 78
 l = Lay("bio1")
 l.put(RQ, 30, F - 2, **ask(yumako=100, jellynut=60)); l.put(FI, 30, F - 1, "N", **filt("yumako")); l.put(FI, 29, F - 2, "E", **filt("jellynut"))
-l.belt((30, F), (4, F)); l.belt((28, F - 2), (28, F - 1), last="S"); l.put(IN, 3, F, "E", **filt("spoilage")); l.put(IC, 2, F)
+l.belt((30, F), (4, F)); l.belt((28, F - 2), (28, F - 1), last="S"); l.put(IN, 3, F, "E", **filt("spoilage")); l.put(SC, 2, F, **ask(spoilage=1))
 l.belt((4, B), (36, B), (36, R), (4, R), (4, B + 1), last="N")
 fruit_works(l, 17, F, pulp=A1)
 l.put(BC, 8, 75, recipe="nutrients-from-bioflux"); l.put(IN, 7, 73, "N", **filt("bioflux", "nutrients")); l.put(FI, 9, 73, "S", **filt("nutrients")); l.put(IN, 8, 77, "N", **filt("spoilage"))

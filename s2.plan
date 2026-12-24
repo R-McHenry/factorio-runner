@@ -37,7 +37,34 @@ from s1
 [ # studies
   research landfill
 ]
+[ # ten nutrients out of spoilage open the biochamber before any egg is taken
+  when done fruit
+  request @67,82 requester-chest iron-ore=100 wood=20
+  request @50,95 requester-chest iron-plate=100 copper-plate=50 spoilage=170
+  when made gun-turret >= 4
+  paste out/w_open.fkp @0,0 ghosts
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h8: paste fast-inserter @49,95 E ghosts
+  when built h8
+  recipe @47,95 assembling-machine-1 nutrients-from-spoilage
+]
 [ # the spider: more iron, then fruit off wild trees, then eggs
+  game --file lua/spider.lua go 155,106
+  at +25s
+  game --file lua/spider.lua go 155,106
+  at +6s
+  game --file lua/pick.lua yumako-tree max=14
+  at +2m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 272,-96
+  at +25s
+  game --file lua/spider.lua go 272,-96
+  at +6s
+  game --file lua/pick.lua jellystem max=11
+  at +3m
+  game --file lua/spi.lua
   game --file lua/spider.lua go 132,44
   at +25s
   game --file lua/spider.lua go 132,44
@@ -131,8 +158,10 @@ from s1
   at +25s
   game --file lua/spider.lua go 84,119
   at +6s
-  game --file lua/unload.lua
+  fruit: game --file lua/unload.lua
   at +9m
+  when research biochamber
+  request @50,95 requester-chest iron-plate=100 copper-plate=50
   ready: game --file lua/load.lua gun-turret=4 firearm-magazine=40
   at +2m
   game --file lua/spi.lua
@@ -151,14 +180,6 @@ from s1
   game --file lua/loot.lua
   at +1m
   game --file lua/guns.lua back 138,213,148,220
-  paste out/w_open.fkp @0,0 ghosts
-  request @50,95 requester-chest iron-plate=100 copper-plate=50 spoilage=170
-  when robots construction idle >= 15
-  decon 49,95,49,95
-  at +30s
-  h8: paste fast-inserter @49,95 E ghosts
-  when built h8
-  recipe @47,95 assembling-machine-1 nutrients-from-spoilage
   game --file lua/spi.lua
   game --file lua/spider.lua go 84,119
   at +25s
