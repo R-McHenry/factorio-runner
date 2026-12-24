@@ -109,7 +109,7 @@ REDS = {"plastic-bar": 20, "copper-cable": 40, "electronic-circuit": 20}
 ENGINE = ("engine-unit", {"steel-plate": 10, "iron-gear-wheel": 10, "pipe": 20}, 50)
 BLUE = ("chemical-science-pack", {"advanced-circuit": 12, "engine-unit": 8, "sulfur": 4}, 30)
 # the hands of the benches 0 and 4, that change their trade often: taken away before the change, laid anew with it
-HANDS, HANDS0, HANDS4 = (0, 22, 1, 5, 1), (0, 22, 1, 3, 1), (0, 25, 1, 3, 1)
+HANDS, HANDS0, HANDS4, HANDS5 = (0, 22, 1, 5, 1), (0, 22, 1, 3, 1), (0, 25, 1, 3, 1), (-5, 25, 1, 3, 1)
 POLES = ("medium-electric-pole", {"steel-plate": 24, "iron-stick": 48, "copper-cable": 40}, 90)      # what the bench does between laps
 STEEL = ("steel-chest", {"steel-plate": 40}, 20)
 CHESTS = ("passive-provider-chest", {"steel-chest": 10, "electronic-circuit": 15, "advanced-circuit": 5}, 16)
@@ -178,11 +178,10 @@ def steps():
         ("bench 4: tanks", Cell(), {4: ("storage-tank", {"iron-plate": 40, "steel-plate": 10}, 3)}),
         ("give up a bench", Cell(), {}, (-1, 25, 1, 1), {"storage-tank": 3}),        # the works need a requester chest
         ("robot works", Cell().merge(robots.works(), pre="rw_"), {}, HANDS0),
-        ("poles", Cell(), {0: POLES}, (-5, 25, 1, 3, 1), {"electric-engine-unit": 1, "battery": 2}),
+        ("poles", Cell(), {0: POLES}, None, {"electric-engine-unit": 1, "battery": 2}),
         # a roboport and its ten robots take 65 red circuits: growth goes before science now
         ("rest 4", Cell(), {}, (-15, 25, 1, 3, 1)),
-        ("red circuits, frames", Cell(), {7: ("advanced-circuit", REDS, 400), 2: ("advanced-circuit", REDS, 400),
-                                                  5: FRAMES}),      # frames take longest: they get the bench of the blue packs. Growth goes before science here
+        ("bench 7: red circuits", Cell(), {7: ("advanced-circuit", REDS, 400), 2: ("advanced-circuit", REDS, 400)}),
         ("iron C", all_of(P["ciron"]), {}),          # the first row is dug out by minute 400
     ]
     return P, body, out
@@ -254,15 +253,21 @@ LAP = [("rest", {}, {}),
        ("rest", {}, {}),
        ("roboports", {0: (*ROBOPORT[:2], 8)}, {"roboport": 6}),
        ("rest", {}, {}),
+       ("robot frames", {0: FRAMES}, {"flying-robot-frame": 50}),
+       ("rest", {}, {}),
        ("builders", {0: ("construction-robot", {"flying-robot-frame": 10, "electronic-circuit": 20}, 16)}, {"construction-robot": 14}),
        ("rest", {}, {}),
        ("robots", {0: ("logistic-robot", {"flying-robot-frame": 10, "advanced-circuit": 20}, 60)}, {"logistic-robot": 36}),
        ("rest", {}, {}),
        ("poles", {0: POLES}, {"medium-electric-pole": 50}),
+       # frames take longest: from the first lap on they have the bench of the blue packs as well (by then `logistic-robotics`
+       # is known, for the page of the robots waits for it). Growth goes before science
+       ("rest 5", {}, {}),
+       ("frames, bench 5", {5: FRAMES}, {}),
        ("wait", {}, {})]
 # what the territory takes may keep a stock from ever reaching its number: these pages also end when the raw thing is spent
 GUARD = [(-25, -20), (10, -37), (-62, 18), (6, 84)]      # posts of four turrets round the home: the oil, the north, the west, the south
-SPENT = {"roboports": {"advanced-circuit": 1}, "provider chests": {"steel-chest": 1}, "builders": {"flying-robot-frame": 1}, "robots": {"flying-robot-frame": 1}}
+SPENT = {"roboports": {"advanced-circuit": 1}, "provider chests": {"steel-chest": 1}, "builders": {"flying-robot-frame": 34}, "robots": {"flying-robot-frame": 1}}
 LOW = {"passive-provider-chest": 6, "gun-turret": 5, "logistic-robot": 5, "construction-robot": 2, "roboport": 1}
 
 
@@ -276,7 +281,7 @@ def program():
     guard = Cell()
     for i, (x, y) in enumerate(GUARD):
         guard.merge(prospect.post(), x, y, f"guard{i}_")
-    turns = [(f"loop: {n}", guard if n == "home guard" else Cell(), t, w, HANDS0 if n == "rest" else None) for n, t, w in LAP]
+    turns = [(f"loop: {n}", guard if n == "home guard" else Cell(), t, w, {"rest": HANDS0, "rest 5": HANDS5}.get(n)) for n, t, w in LAP]
     for k, (name, c, trades, _, cut) in enumerate(B + turns):
         nxt = B[k + 1][3] if k + 1 < len(B) else STANDING
         p = Cell()
