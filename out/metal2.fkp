@@ -156,6 +156,103 @@ e metal2154 medium-electric-pole -63,-46
 e metal2155 medium-electric-pole -61,-42
 e metal2156 medium-electric-pole -53,-45
 e metal2157 medium-electric-pole -45,-45
+e metal2158 fast-inserter -37,-37
+e metal2159 fast-inserter -36,-37
+e metal2160 fast-inserter -48,-37
+e metal2161 fast-inserter -47,-37
+e metal2162 fast-inserter -58,-37
+e metal2163 fast-inserter -59,-37
+e metal2164 fast-inserter -64,-37
+e metal2165 fast-inserter -63,-37
+e metal2166 long-handed-inserter -42,-37
+e metal2167 transport-belt -42,-35 W
+e metal2168 transport-belt -43,-35 W
+e metal2169 transport-belt -44,-35 W
+e metal2170 transport-belt -45,-35 W
+e metal2171 transport-belt -46,-35 W
+e metal2172 transport-belt -47,-35 W
+e metal2173 transport-belt -48,-35 W
+e metal2174 transport-belt -49,-35 W
+e metal2175 transport-belt -50,-35 W
+e metal2176 transport-belt -51,-35 W
+e metal2177 transport-belt -52,-35 W
+e metal2178 transport-belt -53,-35 W
+e metal2179 transport-belt -54,-35 W
+e metal2180 transport-belt -55,-35 W
+e metal2181 transport-belt -56,-35 W
+e metal2182 transport-belt -49,-36 E
+e metal2183 transport-belt -48,-36 E
+e metal2184 transport-belt -47,-36 E
+e metal2185 transport-belt -46,-36 E
+e metal2186 transport-belt -45,-36 E
+e metal2187 transport-belt -44,-36 E
+e metal2188 transport-belt -43,-36 E
+e metal2189 transport-belt -42,-36 E
+e metal2190 transport-belt -41,-36 E
+e metal2191 transport-belt -40,-36 E
+e metal2192 transport-belt -39,-36 E
+e metal2193 transport-belt -38,-36 E
+e metal2194 transport-belt -37,-36 E
+e metal2195 transport-belt -36,-36 E
+e metal2196 transport-belt -35,-36 E
+e metal2197 transport-belt -34,-36 S
+e metal2198 transport-belt -34,-35 S
+e metal2199 transport-belt -34,-34 S
+e metal2200 transport-belt -34,-33 S
+e metal2201 transport-belt -34,-32 S
+e metal2202 transport-belt -34,-31 S
+e metal2203 transport-belt -34,-30 S
+e metal2204 transport-belt -34,-29 S
+e metal2205 transport-belt -34,-28 W
+e metal2206 transport-belt -35,-28 W
+e metal2207 transport-belt -36,-28 W
+e metal2208 transport-belt -37,-28 W
+e metal2209 transport-belt -38,-28 W
+e metal2210 transport-belt -39,-28 W
+e metal2211 transport-belt -40,-28 W
+e metal2212 transport-belt -57,-36 W
+e metal2213 transport-belt -58,-36 W
+e metal2214 transport-belt -59,-36 W
+e metal2215 transport-belt -60,-36 W
+e metal2216 transport-belt -61,-36 W
+e metal2217 transport-belt -62,-36 W
+e metal2218 transport-belt -63,-36 W
+e metal2219 transport-belt -64,-36 W
+e metal2220 transport-belt -65,-36 W
+e metal2221 transport-belt -66,-36 W
+e metal2222 transport-belt -67,-36 W
+e metal2223 transport-belt -68,-36 W
+e metal2224 transport-belt -69,-36 W
+e metal2225 transport-belt -70,-36 W
+e metal2226 transport-belt -71,-36 W
+e metal2227 transport-belt -72,-36 W
+e metal2228 transport-belt -73,-36 W
+e metal2229 transport-belt -74,-36 W
+e metal2230 transport-belt -75,-36 W
+e metal2231 transport-belt -76,-36 W
+e metal2232 transport-belt -77,-36 W
+e metal2233 transport-belt -78,-36 S
+e metal2234 transport-belt -78,-35 S
+e metal2235 transport-belt -78,-34 S
+e metal2236 transport-belt -78,-33 S
+e metal2237 transport-belt -78,-32 S
+e metal2238 transport-belt -78,-31 S
+e metal2239 transport-belt -78,-30 S
+e metal2240 transport-belt -78,-29 S
+e metal2241 transport-belt -78,-28 S
+e metal2242 transport-belt -78,-27 S
+e metal2243 transport-belt -78,-26 S
+e metal2244 transport-belt -78,-25 S
+e metal2245 transport-belt -78,-24 S
+e metal2246 transport-belt -78,-23 S
+e metal2247 transport-belt -78,-22 S
+e metal2248 transport-belt -78,-21 S
+e metal2249 transport-belt -78,-20 E
+e metal2250 transport-belt -77,-20 E
+e metal2251 medium-electric-pole -39,-37
+e metal2252 medium-electric-pole -45,-37
+e metal2253 medium-electric-pole -53,-37
+e metal2254 medium-electric-pole -61,-37
 e fnd1102 medium-electric-pole -28,-43
 e fnd1104 medium-electric-pole -29,-51
 e fnd1106 medium-electric-pole -29,-69
@@ -166,7 +263,9 @@ w 0 copper metal2145 fnd1102
 w 0 copper metal2155 metal2154
 w 0 copper metal2156 metal2152
 w 0 copper metal2157 metal2152
+w 0 copper metal2254 metal2155
 w 0 copper metal2145 fnd1104
+w 0 copper metal2252 metal2251
 w 0 copper metal2156 metal2153
 w 0 copper metal2153 metal2152
 w 0 copper metal2146 metal2145
@@ -174,7 +273,11 @@ w 0 copper metal2147 metal2146
 w 0 copper metal2148 metal2147
 w 0 copper metal2149 metal2148
 w 0 copper metal2157 metal2156
+w 0 copper metal2252 metal2157
+w 0 copper metal2253 metal2156
+w 0 copper metal2253 metal2252
+w 0 copper metal2254 metal2253
+w 0 copper metal2251 metal2151
 w 0 copper metal2151 metal2147
-w 0 copper metal2156 metal2155
 w 0 copper metal2150 fnd1106
 w 0 copper metal2149 fnd1106

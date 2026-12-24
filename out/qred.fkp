@@ -2,16 +2,16 @@ fkp 3 qred
 e qred1 requester-chest -2,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
 e qred2 assembling-machine-1 -2,5 recipe=automation-science-pack
 e qred3 inserter -2,7 S
-e qred4 inserter -4,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e qred4 inserter -4,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":25,"first_signal":{"name":"automation-science-pack","type":"item"}}'
 e qred5 assembling-machine-1 1,8 recipe=automation-science-pack
 e qred6 inserter -1,8 W
-e qred7 inserter 1,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e qred7 inserter 1,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":25,"first_signal":{"name":"automation-science-pack","type":"item"}}'
 e qred8 assembling-machine-1 -2,11 recipe=automation-science-pack
 e qred9 inserter -2,9
-e qred10 inserter 0,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e qred10 inserter 0,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":25,"first_signal":{"name":"automation-science-pack","type":"item"}}'
 e qred11 assembling-machine-1 -5,8 recipe=automation-science-pack
 e qred12 inserter -3,8 E
-e qred13 inserter -5,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e qred13 inserter -5,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":25,"first_signal":{"name":"automation-science-pack","type":"item"}}'
 e qred14 passive-provider-chest 1,11
 e qred15 passive-provider-chest -5,5
 e qred16 medium-electric-pole -4,6

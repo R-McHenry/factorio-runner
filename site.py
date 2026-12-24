@@ -54,14 +54,14 @@ q.quad(-22, 8, {"N": ("assembling-machine-1", 1), "E": ("inserter", 12), "W": ("
        {"iron-plate": 30, "iron-gear-wheel": 15, "electronic-circuit": 10})
 q.write()
 q = site.layer("qred")
-q.quad(-2, 8, {z: ("automation-science-pack", 200) for z in "NESW"}, {"copper-plate": 20, "iron-gear-wheel": 20})
+q.quad(-2, 8, {z: ("automation-science-pack", 25) for z in "NESW"}, {"copper-plate": 20, "iron-gear-wheel": 20})
 q.write()
 q = site.layer("fq3")
 q.furnaces(-2, -2, {"N": ("copper-ore", "copper-plate", 800), "W": ("copper-ore", "copper-plate", 800), "E": ("stone", "stone-brick", 200), "S": ("iron-plate", "steel-plate", 30)},
            {"iron-plate": 20, "copper-ore": 40, "stone": 20, "coal": 20}, ("copper-plate", "steel-plate"))
 q.write()
 q = site.layer("qgreen")
-q.quad(-32, 8, {z: ("logistic-science-pack", 200) for z in "NESW"}, {"transport-belt": 20, "inserter": 20})
+q.quad(-32, 8, {z: ("logistic-science-pack", 25) for z in "NESW"}, {"transport-belt": 20, "inserter": 20})
 q.write()
 q = site.layer("qd")
 q.quad(-2, 18, {"N": ("pipe", 100), "E": ("chemical-plant", 2), "S": ("assembling-machine-2", 1), "W": ("pumpjack", 2)},
@@ -220,3 +220,30 @@ for x in (-36, -35, -34): g.add("fast-inserter", x, -76, "S", **filters(["stone"
 g.line("pipe", -49, -43, -35, -43); g.line("pipe", -65, -43, -57, -43)
 for x, r in ((-36, "casting-iron"), (-42, "casting-steel"), (-48, "casting-iron"), (-58, "casting-copper"), (-64, "casting-copper")): g.add("foundry", x, -40, "S", recipe=r)
 for x, y in ((-31, -46), (-31, -53), (-38, -53), (-38, -61), (-38, -69), (-37, -73), (-40 - 1, -45), (-49, -48), (-55, -51), (-62 - 1, -46), (-61, -42), (-53, -45), (-45, -45)): g.pole(x, y)
+for x, y in ((-37, -37), (-36, -37), (-48, -37), (-47, -37), (-58, -37), (-59, -37), (-64, -37), (-63, -37)): g.add("fast-inserter", x, y, "N")
+g.add("long-handed-inserter", -42, -37, "N")          # steel, straight onto the science block's belt
+g.belt([(-42, -35), (-56, -35)]); 
+g.belt([(-49, -36), (-34, -36), (-34, -28), (-40, -28)]); g.belt([(-57, -36), (-78, -36), (-78, -20), (-77, -20)])
+for x, y in ((-39, -37), (-45, -37), (-53, -37), (-61, -37)): g.pole(x, y)
+g.write()
+# -- 13: red, green and blue packs by belt
+SCITECH = ["fluid-handling", "logistics", "automation-2", "fast-inserter", "chemical-science-pack", "engine", "advanced-circuit"]
+import pickle; pickle.dump((site.cells, site.poles), open("/tmp/presci.pkl", "wb"))
+sci = district(site, "sci", (-76, -34, -37, 16), SCITECH)
+join(site, sci, "scipw")
+# -- 14: twelve labs along the two pack belts
+l = site.layer("labrows")
+l.belt([(-56, 15), (-56, 34)]); l.belt([(-57, 15), (-57, 34)])
+for i in range(6):
+    y = 17 + 3 * i
+    l.add("lab", -60, y); l.add("lab", -53, y)
+    l.add("inserter", -58, y - 1, "E"); l.add("long-handed-inserter", -58, y + 1, "E")
+    l.add("inserter", -55, y - 1, "W"); l.add("long-handed-inserter", -55, y + 1, "W")
+for y in (17, 20, 26, 32): l.pole(-58, y); l.pole(-55, y)
+l.write()
+# -- 15: calcite for the second metal works; plastic and sulfur for the science block
+r = site.layer("roads")
+KEEP = [(x, y) for x in range(-38, -12) for y in range(3, 35)]
+r.add("inserter", 4, 51, "E"); print("  sulfur", road(r, way(site, (3, 51), (-76, 15), keep=KEEP)))
+r.add("inserter", 4, 60, "E"); print("  plastic", road(r, way(site, (3, 60), (-74, 15), keep=KEEP)))
+r.write()

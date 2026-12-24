@@ -1,0 +1,97 @@
+fkp 3 labrows
+e labrows1 transport-belt -56,15 S
+e labrows2 transport-belt -56,16 S
+e labrows3 transport-belt -56,17 S
+e labrows4 transport-belt -56,18 S
+e labrows5 transport-belt -56,19 S
+e labrows6 transport-belt -56,20 S
+e labrows7 transport-belt -56,21 S
+e labrows8 transport-belt -56,22 S
+e labrows9 transport-belt -56,23 S
+e labrows10 transport-belt -56,24 S
+e labrows11 transport-belt -56,25 S
+e labrows12 transport-belt -56,26 S
+e labrows13 transport-belt -56,27 S
+e labrows14 transport-belt -56,28 S
+e labrows15 transport-belt -56,29 S
+e labrows16 transport-belt -56,30 S
+e labrows17 transport-belt -56,31 S
+e labrows18 transport-belt -56,32 S
+e labrows19 transport-belt -56,33 S
+e labrows20 transport-belt -56,34 S
+e labrows21 transport-belt -57,15 S
+e labrows22 transport-belt -57,16 S
+e labrows23 transport-belt -57,17 S
+e labrows24 transport-belt -57,18 S
+e labrows25 transport-belt -57,19 S
+e labrows26 transport-belt -57,20 S
+e labrows27 transport-belt -57,21 S
+e labrows28 transport-belt -57,22 S
+e labrows29 transport-belt -57,23 S
+e labrows30 transport-belt -57,24 S
+e labrows31 transport-belt -57,25 S
+e labrows32 transport-belt -57,26 S
+e labrows33 transport-belt -57,27 S
+e labrows34 transport-belt -57,28 S
+e labrows35 transport-belt -57,29 S
+e labrows36 transport-belt -57,30 S
+e labrows37 transport-belt -57,31 S
+e labrows38 transport-belt -57,32 S
+e labrows39 transport-belt -57,33 S
+e labrows40 transport-belt -57,34 S
+e labrows41 lab -60,17
+e labrows42 lab -53,17
+e labrows43 inserter -58,16 E
+e labrows44 long-handed-inserter -58,18 E
+e labrows45 inserter -55,16 W
+e labrows46 long-handed-inserter -55,18 W
+e labrows47 lab -60,20
+e labrows48 lab -53,20
+e labrows49 inserter -58,19 E
+e labrows50 long-handed-inserter -58,21 E
+e labrows51 inserter -55,19 W
+e labrows52 long-handed-inserter -55,21 W
+e labrows53 lab -60,23
+e labrows54 lab -53,23
+e labrows55 inserter -58,22 E
+e labrows56 long-handed-inserter -58,24 E
+e labrows57 inserter -55,22 W
+e labrows58 long-handed-inserter -55,24 W
+e labrows59 lab -60,26
+e labrows60 lab -53,26
+e labrows61 inserter -58,25 E
+e labrows62 long-handed-inserter -58,27 E
+e labrows63 inserter -55,25 W
+e labrows64 long-handed-inserter -55,27 W
+e labrows65 lab -60,29
+e labrows66 lab -53,29
+e labrows67 inserter -58,28 E
+e labrows68 long-handed-inserter -58,30 E
+e labrows69 inserter -55,28 W
+e labrows70 long-handed-inserter -55,30 W
+e labrows71 lab -60,32
+e labrows72 lab -53,32
+e labrows73 inserter -58,31 E
+e labrows74 long-handed-inserter -58,33 E
+e labrows75 inserter -55,31 W
+e labrows76 long-handed-inserter -55,33 W
+e labrows77 medium-electric-pole -58,17
+e labrows78 medium-electric-pole -55,17
+e labrows79 medium-electric-pole -58,20
+e labrows80 medium-electric-pole -55,20
+e labrows81 medium-electric-pole -58,26
+e labrows82 medium-electric-pole -55,26
+e labrows83 medium-electric-pole -58,32
+e labrows84 medium-electric-pole -55,32
+w 0 copper labrows78 labrows77
+w 0 copper labrows79 labrows77
+w 0 copper labrows80 labrows78
+w 0 copper labrows80 labrows79
+w 0 copper labrows82 labrows81
+w 0 copper labrows84 labrows83
+w 0 copper labrows79 labrows78
+w 0 copper labrows80 labrows77
+w 0 copper labrows81 labrows79
+w 0 copper labrows83 labrows81
+w 0 copper labrows84 labrows82
+w 0 copper labrows83 labrows82

@@ -136,15 +136,15 @@ class Layer:
 import heapq
 _G = None
 def ground():
-    """cells nothing stands on (lava, cliffs of every kind): asked of the game cell by cell on the map without rocks, from -64,-90"""
+    """cells nothing stands on (lava, cliffs of every kind): asked of the game cell by cell on the map without rocks, from -130,-90"""
     global _G
     if _G is None:
-        _G = {(x - 64, y - 90) for y, r in enumerate(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blocked.txt")).read().split("\n")) for x, c in enumerate(r) if c == "#"}
+        _G = {(x - 130, y - 90) for y, r in enumerate(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blocked.txt")).read().split("\n")) for x, c in enumerate(r) if c == "#"}
         for x in range(-12, 12):        # the kit's own cells were standing when it was asked
             for y in range(-28, -10): _G.discard((x, y))
         for x in range(-18, -14): _G -= {(x, -24), (x, -23)}
     return _G
-def way(site, a, b, keep=(), bend=6, box=(-63, -89, 199, 129), first=None, fluid=False):
+def way(site, a, b, keep=(), bend=6, box=(-129, -89, 199, 129), first=None, fluid=False):
     """cells from a to b, both free, as corner points. keep: cells to stay off"""
     bad = ground(); keep = set(keep)
     ok = lambda c: box[0] <= c[0] <= box[2] and box[1] <= c[1] <= box[3] and c not in bad and c not in site.cells and c not in keep
@@ -193,9 +193,14 @@ def district(site, name, box, research=(), pole="medium-electric-pole", inserter
     import fk.api as A
     here = os.path.dirname(os.path.abspath(__file__))
     x0, y0, x1, y1 = box
+    import hashlib
+    off = frozenset(c for c in set(ground()) | set(site.cells) if x0 - 9 <= c[0] <= x1 + 9 and y0 - 9 <= c[1] <= y1 + 9)
+    src = open(os.path.join(here, "fk", name + ".fk")).read() + open(os.path.join(here, "fk", "mine.fk")).read()
+    h = hashlib.sha1((src + repr(sorted(off)) + repr((sorted(research), pole, inserters, tier))).encode()).hexdigest()
+    hp = os.path.join(OUT, name + ".sha")
+    if os.path.exists(hp) and open(hp).read() == h: print(f"{name}: as routed before"); return take(site, name)
     A.force(research=list(research))
     d = A.elaborate(os.path.join(here, "fk", name + ".fk")); t = A.asks(d)
-    off = frozenset(c for c in set(ground()) | set(site.cells) if x0 - 9 <= c[0] <= x1 + 9 and y0 - 9 <= c[1] <= y1 + 9)
     r = A.route(d, A.standing_layout(d), t, options=A.Options(keep_off=off, effort=A.Scoped(A.Effort(lanes=True, ground=True, inserters=inserters, tier=tier))))
     j = A.judge(d, r.layout, t, routed=r)
     lay = r.layout
@@ -205,6 +210,7 @@ def district(site, name, box, research=(), pole="medium-electric-pole", inserter
     if show:
         for f in bad: print("   ", f.code, f.where, str(f.msg)[:170])
     p = os.path.join(OUT, name + ".fkp"); A.write_layout(lay, p)
+    if not bad: open(hp, 'w').write(h)
     return take(site, name)
 def take(site, name):
     """a layout file into the site: its cells and its poles; and the wire that joins its poles to the rest, as NAME_join"""

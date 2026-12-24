@@ -1,11 +1,11 @@
 # red, green and blue packs from two plate belts: 15 of each a minute
 import Assembler from "machines.fk"
-box (-76, -38) (-37, 16)
-gear = Assembler<recipe=iron-gear-wheel> @(-48, -26)
-cab1 = Assembler<recipe=copper-cable> @(-48, -18)
-cab2 = Assembler<recipe=copper-cable> @(-48, -12)
-circ = Assembler<recipe=electronic-circuit> @(-54, -15)
-pipe1 = Assembler<recipe=pipe> @(-54, -26)
+box (-76, -34) (-37, 16)
+gear = Assembler<recipe=iron-gear-wheel> @(-45, -26)
+cab1 = Assembler<recipe=copper-cable> @(-49, -20)
+cab2 = Assembler<recipe=copper-cable> @(-49, -12)
+circ = Assembler<recipe=electronic-circuit> @(-55, -13)
+pipe1 = Assembler<recipe=pipe> @(-53, -24)
 belt1 = Assembler<recipe=transport-belt> @(-54, -4)
 ins1 = Assembler<recipe=inserter> @(-48, -4)
 eng1 = Assembler<recipe=engine-unit> @(-60, -30)
@@ -23,8 +23,8 @@ blu2 = Assembler<recipe=chemical-science-pack> @(-68, -21)
 blu3 = Assembler<recipe=chemical-science-pack> @(-68, -16)
 blu4 = Assembler<recipe=chemical-science-pack> @(-68, -11)
 port iron: in iron-plate @(-41, -28, e) rate=4.5/s
-port copper: in copper-plate @(-41, -20, e) rate=4.5/s
-port steel: in steel-plate @(-41, -35, e) rate=0.4/s
+port copper: in copper-plate @(-76, -20, w) rate=5/s
+port steel: in steel-plate @(-56, -34, n) rate=0.4/s
 port plastic: in plastic-bar @(-74, 14, s) rate=1/s
 port sulfur: in sulfur @(-76, 14, s) rate=0.3/s
 port red, green: out automation-science-pack | logistic-science-pack @(-56, 14, s)

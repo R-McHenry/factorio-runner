@@ -42,51 +42,102 @@ from p1
   y10: game --file lua/rocks.lua -67 7 43 117
 ]
 [
+  td0: game --file ../fk/library/spider.lua go 175,-91
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tdc0: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  td1: game --file ../fk/library/spider.lua go 213,-91
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tdc1: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  td2: game --file ../fk/library/spider.lua go 251,-91
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tdc2: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  td3: game --file ../fk/library/spider.lua go 251,-53
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tdc3: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  td4: game --file ../fk/library/spider.lua go 213,-53
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tdc4: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  td5: game --file ../fk/library/spider.lua go 175,-53
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tdc5: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  td6: game --file ../fk/library/spider.lua go 175,-15
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tdc6: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  td7: game --file ../fk/library/spider.lua go 213,-15
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tdc7: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  td8: game --file ../fk/library/spider.lua go 251,-15
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tdc8: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  tdh: game --file ../fk/library/spider.lua go -6,-30
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tdr: game --file ../fk/library/spider.lua requests construction-robot=10:10
+  tdx: game --file ../fk/library/spider.lua trash unrequested=yes
+  at +90s
   ta0: game --file ../fk/library/spider.lua go 50,159
   at +4s
   when arrived kit-spider or time >= 400m
   tac0: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   ta1: game --file ../fk/library/spider.lua go 88,159
   at +4s
   when arrived kit-spider or time >= 400m
   tac1: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   ta2: game --file ../fk/library/spider.lua go 126,159
   at +4s
   when arrived kit-spider or time >= 400m
   tac2: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   ta3: game --file ../fk/library/spider.lua go 126,197
   at +4s
   when arrived kit-spider or time >= 400m
   tac3: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   ta4: game --file ../fk/library/spider.lua go 88,197
   at +4s
   when arrived kit-spider or time >= 400m
   tac4: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   ta5: game --file ../fk/library/spider.lua go 50,197
   at +4s
   when arrived kit-spider or time >= 400m
   tac5: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   ta6: game --file ../fk/library/spider.lua go 50,235
   at +4s
   when arrived kit-spider or time >= 400m
   tac6: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   ta7: game --file ../fk/library/spider.lua go 88,235
   at +4s
   when arrived kit-spider or time >= 400m
   tac7: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   ta8: game --file ../fk/library/spider.lua go 126,235
   at +4s
   when arrived kit-spider or time >= 400m
   tac8: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   tah: game --file ../fk/library/spider.lua go -6,-30
   at +4s
   when arrived kit-spider or time >= 400m
@@ -97,98 +148,149 @@ from p1
   at +4s
   when arrived kit-spider or time >= 400m
   tbc0: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   tb1: game --file ../fk/library/spider.lua go 213,134
   at +4s
   when arrived kit-spider or time >= 400m
   tbc1: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   tb2: game --file ../fk/library/spider.lua go 251,134
   at +4s
   when arrived kit-spider or time >= 400m
   tbc2: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   tb3: game --file ../fk/library/spider.lua go 251,172
   at +4s
   when arrived kit-spider or time >= 400m
   tbc3: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   tb4: game --file ../fk/library/spider.lua go 213,172
   at +4s
   when arrived kit-spider or time >= 400m
   tbc4: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   tb5: game --file ../fk/library/spider.lua go 175,172
   at +4s
   when arrived kit-spider or time >= 400m
   tbc5: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   tb6: game --file ../fk/library/spider.lua go 175,210
   at +4s
   when arrived kit-spider or time >= 400m
   tbc6: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   tb7: game --file ../fk/library/spider.lua go 213,210
   at +4s
   when arrived kit-spider or time >= 400m
   tbc7: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   tb8: game --file ../fk/library/spider.lua go 251,210
   at +4s
   when arrived kit-spider or time >= 400m
   tbc8: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +50s
   tbh: game --file ../fk/library/spider.lua go -6,-30
   at +4s
   when arrived kit-spider or time >= 400m
   tbr: game --file ../fk/library/spider.lua requests construction-robot=10:10
   tbx: game --file ../fk/library/spider.lua trash unrequested=yes
   at +90s
+  te0: game --file ../fk/library/spider.lua go 200,9
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tec0: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  te1: game --file ../fk/library/spider.lua go 238,9
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tec1: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  te2: game --file ../fk/library/spider.lua go 276,9
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tec2: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  te3: game --file ../fk/library/spider.lua go 276,47
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tec3: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  te4: game --file ../fk/library/spider.lua go 238,47
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tec4: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  te5: game --file ../fk/library/spider.lua go 200,47
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tec5: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  te6: game --file ../fk/library/spider.lua go 200,85
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tec6: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  te7: game --file ../fk/library/spider.lua go 238,85
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tec7: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  te8: game --file ../fk/library/spider.lua go 276,85
+  at +4s
+  when arrived kit-spider or time >= 400m
+  tec8: game --file ../fk/library/spider.lua clear radius=21
+  at +50s
+  teh: game --file ../fk/library/spider.lua go -6,-30
+  at +4s
+  when arrived kit-spider or time >= 400m
+  ter: game --file ../fk/library/spider.lua requests construction-robot=10:10
+  tex: game --file ../fk/library/spider.lua trash unrequested=yes
+  at +90s
   tc0: game --file ../fk/library/spider.lua go -75,84
   at +4s
   when arrived kit-spider or time >= 400m
   tcc0: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +45s
   tc1: game --file ../fk/library/spider.lua go -37,84
   at +4s
   when arrived kit-spider or time >= 400m
   tcc1: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +45s
   tc2: game --file ../fk/library/spider.lua go 1,84
   at +4s
   when arrived kit-spider or time >= 400m
   tcc2: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +45s
   tc3: game --file ../fk/library/spider.lua go 1,122
   at +4s
   when arrived kit-spider or time >= 400m
   tcc3: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +45s
   tc4: game --file ../fk/library/spider.lua go -37,122
   at +4s
   when arrived kit-spider or time >= 400m
   tcc4: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +45s
   tc5: game --file ../fk/library/spider.lua go -75,122
   at +4s
   when arrived kit-spider or time >= 400m
   tcc5: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +45s
   tc6: game --file ../fk/library/spider.lua go -75,160
   at +4s
   when arrived kit-spider or time >= 400m
   tcc6: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +45s
   tc7: game --file ../fk/library/spider.lua go -37,160
   at +4s
   when arrived kit-spider or time >= 400m
   tcc7: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +45s
   tc8: game --file ../fk/library/spider.lua go 1,160
   at +4s
   when arrived kit-spider or time >= 400m
   tcc8: game --file ../fk/library/spider.lua clear radius=21
-  at +35s
+  at +45s
   tch: game --file ../fk/library/spider.lua go -6,-30
   at +4s
   when arrived kit-spider or time >= 400m
