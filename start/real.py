@@ -37,7 +37,11 @@ for i,w in ipairs(helpers.json_to_table('%s')) do sec.set_slot(i,{value={type="i
 def order():
     o = json.load(open(HERE + "/out/orders.json")); which = sum((o[k] for k in sys.argv[3].split('+')), []); print(lua(SHIP + ORDER % json.dumps([dict(w, want=w["count"]) for w in which])))
 @step
-def hull(): print(paste(HERE + "/../ship/out/" + sys.argv[3] + ".txt", '(function() for _,q in pairs(game.forces.player.platforms) do if q.name=="Dart" then return q.surface end end end)()', "{0,12}" if len(sys.argv) > 4 else "nil"))
+def hull():
+    """FOLDER hull stage1|ship: the first paste finds the offset (the bare hub is all that stands), the later ones keep it: an eye measure over standing parts goes wrong"""
+    keep = f"{ROOT}/{F}/shift.txt"; first = sys.argv[3] == "stage1" and not os.path.exists(keep)
+    a = paste(HERE + "/../ship/out/" + sys.argv[3] + ".txt", '(function() for _,q in pairs(game.forces.player.platforms) do if q.name=="Dart" then return q.surface end end end)()', "nil" if first else "{%s}" % open(keep).read()); print(a)
+    if first: open(keep, "w").write(a.split("moved ")[1].split()[0])
 BARRELS = SHIP + r'''local s=p.surface local e for _,q in pairs(s.find_entities_filtered{name="assembling-machine-3"}) do local r=q.get_recipe() if r and r.name=="empty-fluoroketone-cold-barrel" then e=q end end
 if not e then rcon.print("no emptying machine") return end if #s.find_entities_filtered{type="item-request-proxy",position=e.position,radius=1}>0 then rcon.print("one is on its way") return end
 local x=s.create_entity{name="item-request-proxy",position=e.position,force=p.force,target=e,modules={{id={name="fluoroketone-cold-barrel",quality="normal"},items={in_inventory={{inventory=defines.inventory.crafter_input,stack=0,count=10}}}}}} rcon.print(x and "ten barrels asked for" or "refused")'''
