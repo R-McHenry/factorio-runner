@@ -6,12 +6,14 @@ def yard(g, cells=PHASE, segs=None):
 def ports(g, cells=PHASE):
     L = Layout()
     for c in cells:
-        b = PLAN[c][1](*c)
+        if c not in PLAN: b = Block(*c); [b.at("roboport", px, py, 4, 4) for px, py in PADS]
+        else: b = PLAN[c][1](*c)
         for e in b.L.ents:
             if e['name'] == 'roboport': L.add('roboport', e['position']['x'], e['position']['y'], 0, 4, 4)
     lay(g, L)
 def blocks(g, *cells):
     for c in cells:
+        if c not in PLAN: b = Block(*c); [b.at("roboport", px, py, 4, 4) for px, py in PADS]
         b = PLAN[c][1](*c); M = Layout()
         for e in b.L.ents:
             if e['name'] != 'roboport': M.ents.append(e); e['entity_number'] = len(M.ents)
