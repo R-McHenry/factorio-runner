@@ -1,0 +1,57 @@
+fkp 3 ports
+w 0 copper stands/medium-electric-pole@8,11 stands/medium-electric-pole@10,14
+w 0 copper stands/medium-electric-pole@10,14 stands/medium-electric-pole@10,18
+w 0 copper stands/medium-electric-pole@10,14 stands/medium-electric-pole@14,14
+w 0 copper stands/medium-electric-pole@10,18 stands/medium-electric-pole@14,18
+w 0 copper stands/medium-electric-pole@14,14 stands/medium-electric-pole@14,18
+w 0 copper stands/medium-electric-pole@21,13 stands/medium-electric-pole@21,17
+w 0 copper line/medium-electric-pole@40,46 line/medium-electric-pole@45,47
+w 0 copper line/medium-electric-pole@45,47 line/medium-electric-pole@46,52
+w 0 copper stands/medium-electric-pole@-12,-11 stands/medium-electric-pole@-16,-7
+w 0 copper stands/medium-electric-pole@14,14 stands/medium-electric-pole@10,18
+w 0 copper line/medium-electric-pole@46,52 line/medium-electric-pole@46,58
+w 0 copper line/medium-electric-pole@-4,21 line/medium-electric-pole@-10,22
+w 0 copper line/medium-electric-pole@34,44 line/medium-electric-pole@40,46
+w 0 copper line/medium-electric-pole@-10,22 line/medium-electric-pole@-17,23
+w 0 copper stands/medium-electric-pole@10,18 line/medium-electric-pole@3,19
+w 0 copper stands/medium-electric-pole@21,13 stands/medium-electric-pole@14,14
+w 0 copper stands/medium-electric-pole@21,17 stands/medium-electric-pole@14,18
+w 0 copper line/medium-electric-pole@24,24 line/medium-electric-pole@28,30
+w 0 copper line/medium-electric-pole@-17,23 line/medium-electric-pole@-24,25
+w 0 copper line/medium-electric-pole@3,19 line/medium-electric-pole@-4,21
+w 0 copper line/medium-electric-pole@28,30 line/medium-electric-pole@31,37
+w 0 copper line/medium-electric-pole@31,37 line/medium-electric-pole@34,44
+w 0 copper stands/medium-electric-pole@21,17 line/medium-electric-pole@24,24
+w 0 copper stands/medium-electric-pole@-4,5 stands/medium-electric-pole@4,3
+w 0 copper line/medium-electric-pole@40,46 line/medium-electric-pole@46,52
+w 0 copper stands/medium-electric-pole@-12,1 stands/medium-electric-pole@-16,-7
+w 0 copper stands/medium-electric-pole@-12,1 stands/medium-electric-pole@-4,5
+w 0 copper stands/medium-electric-pole@4,3 stands/medium-electric-pole@8,11
+e line/medium-electric-pole@-10,22 medium-electric-pole -10,22
+e line/medium-electric-pole@-17,23 medium-electric-pole -17,23
+e line/medium-electric-pole@-24,25 medium-electric-pole -24,25
+e line/medium-electric-pole@-24,51 medium-electric-pole -24,51
+e line/medium-electric-pole@-4,21 medium-electric-pole -4,21
+e line/medium-electric-pole@24,24 medium-electric-pole 24,24
+e line/medium-electric-pole@28,30 medium-electric-pole 28,30
+e line/medium-electric-pole@3,19 medium-electric-pole 3,19
+e line/medium-electric-pole@31,37 medium-electric-pole 31,37
+e line/medium-electric-pole@34,44 medium-electric-pole 34,44
+e line/medium-electric-pole@40,46 medium-electric-pole 40,46
+e line/medium-electric-pole@45,47 medium-electric-pole 45,47
+e line/medium-electric-pole@46,52 medium-electric-pole 46,52
+e line/medium-electric-pole@46,58 medium-electric-pole 46,58
+e port1/roboport@-23,54 roboport -23,54
+e port2/roboport@33,47 roboport 33,47
+e stands/medium-electric-pole@-12,-11 medium-electric-pole -12,-11
+e stands/medium-electric-pole@-12,1 medium-electric-pole -12,1
+e stands/medium-electric-pole@-16,-7 medium-electric-pole -16,-7
+e stands/medium-electric-pole@-4,5 medium-electric-pole -4,5
+e stands/medium-electric-pole@10,14 medium-electric-pole 10,14
+e stands/medium-electric-pole@10,18 medium-electric-pole 10,18
+e stands/medium-electric-pole@14,14 medium-electric-pole 14,14
+e stands/medium-electric-pole@14,18 medium-electric-pole 14,18
+e stands/medium-electric-pole@21,13 medium-electric-pole 21,13
+e stands/medium-electric-pole@21,17 medium-electric-pole 21,17
+e stands/medium-electric-pole@4,3 medium-electric-pole 4,3
+e stands/medium-electric-pole@8,11 medium-electric-pole 8,11
