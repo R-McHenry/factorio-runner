@@ -21,7 +21,7 @@ request @33,-4 requester-chest steel-plate=60 iron-plate=60 iron-gear-wheel=40 c
   ]
   [ game --file spider.lua go 60,-20 0,30 -60,68
     when arrived kit-spider
-    game --file spider.lua requests electric-mining-drill=17 transport-belt=130 medium-electric-pole=16 trash=yes
+    game --file spider.lua requests electric-mining-drill=17 transport-belt=130 medium-electric-pole=16 construction-robot=10 trash=no
     at +5m
     game --file lua/spider.lua
     game --file spider.lua go -84,84
