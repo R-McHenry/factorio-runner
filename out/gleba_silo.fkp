@@ -1,15 +1,16 @@
 fkp 3 gleba_silo
-e gleba_silo/1 rocket-silo 279,-228 N recipe=rocket-part
-e gleba_silo/2 requester-chest 278,-222 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"processing-unit","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e gleba_silo/3 fast-inserter 278,-223 S
-e gleba_silo/4 requester-chest 279,-222 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"low-density-structure","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e gleba_silo/5 fast-inserter 279,-223 S
-e gleba_silo/6 requester-chest 280,-222 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e gleba_silo/7 fast-inserter 280,-223 S
-e gleba_silo/8 medium-electric-pole 281,-223
-e gleba_silo/9 medium-electric-pole 273,-223
-e gleba_silo/10 medium-electric-pole 267,-228
-e gleba_silo/11 medium-electric-pole 262,-227
+e gleba_silo/1 rocket-silo -25,-302 N recipe=rocket-part
+e gleba_silo/2 requester-chest -26,-296 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"processing-unit","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e gleba_silo/3 fast-inserter -26,-297 S
+e gleba_silo/4 requester-chest -25,-296 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"low-density-structure","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e gleba_silo/5 fast-inserter -25,-297 S
+e gleba_silo/6 requester-chest -24,-296 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e gleba_silo/7 fast-inserter -24,-297 S
+e gleba_silo/8 medium-electric-pole -23,-297
+e gleba_silo/9 medium-electric-pole -31,-297
+e gleba_silo/10 medium-electric-pole -39,-298
+e gleba_silo/11 medium-electric-pole -42,-303
+e gleba_silo/12 medium-electric-pole -34,-304
 w 0 copper gleba_silo/10 gleba_silo/11
-w 0 copper gleba_silo/9 gleba_silo/10
+w 0 copper gleba_silo/9 gleba_silo/12
 w 0 copper gleba_silo/8 gleba_silo/9

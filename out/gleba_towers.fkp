@@ -1,17 +1,15 @@
 fkp 3 gleba_towers
-e gleba_towers/1 agricultural-tower 247,-246
-e gleba_towers/2 requester-chest 250,-247 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"jellynut-seed","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e gleba_towers/3 fast-inserter 249,-247 E
-e gleba_towers/4 fast-inserter 249,-245 W
-e gleba_towers/5 passive-provider-chest 250,-245
-e gleba_towers/6 medium-electric-pole 250,-246
-e gleba_towers/7 agricultural-tower 250,-213
-e gleba_towers/8 requester-chest 253,-214 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"yumako-seed","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e gleba_towers/9 fast-inserter 252,-214 E
-e gleba_towers/10 fast-inserter 252,-212 W
-e gleba_towers/11 passive-provider-chest 253,-212
-e gleba_towers/12 medium-electric-pole 253,-213
-e gleba_towers/13 medium-electric-pole 255,-219
-e gleba_towers/14 medium-electric-pole 257,-245
+e gleba_towers/1 agricultural-tower -10,-243
+e gleba_towers/2 requester-chest -7,-244 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"jellynut-seed","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e gleba_towers/3 fast-inserter -8,-244 E
+e gleba_towers/4 fast-inserter -8,-242 W
+e gleba_towers/5 passive-provider-chest -7,-242
+e gleba_towers/6 medium-electric-pole -7,-243
+e gleba_towers/7 agricultural-tower -72,-381
+e gleba_towers/8 requester-chest -69,-382 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"yumako-seed","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e gleba_towers/9 fast-inserter -70,-382 E
+e gleba_towers/10 fast-inserter -70,-380 W
+e gleba_towers/11 passive-provider-chest -69,-380
+e gleba_towers/12 medium-electric-pole -69,-381
+e gleba_towers/13 medium-electric-pole -67,-373
 w 0 copper gleba_towers/12 gleba_towers/13
-w 0 copper gleba_towers/6 gleba_towers/14
