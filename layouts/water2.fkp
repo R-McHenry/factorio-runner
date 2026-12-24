@@ -1,0 +1,93 @@
+fkp 3 water2
+inst b literal origin 0,0 rot 0
+e b/1 offshore-pump -14,-46
+e b/2 pipe -14,-45
+e b/3 pipe -14,-41
+e b/4 pipe 60,-41
+e b/5 pipe 60,-30
+e b/6 pipe 168,-30
+e b/7 pipe 168,111
+e b/8 pipe 168,145
+e b/9 pipe-to-ground -14,-44
+e b/10 pipe-to-ground -14,-42 S
+e b/11 pipe-to-ground -13,-41 W
+e b/12 pipe-to-ground -3,-41 E
+e b/13 pipe-to-ground -2,-41 W
+e b/14 pipe-to-ground 8,-41 E
+e b/15 pipe-to-ground 9,-41 W
+e b/16 pipe-to-ground 19,-41 E
+e b/17 pipe-to-ground 20,-41 W
+e b/18 pipe-to-ground 30,-41 E
+e b/19 pipe-to-ground 31,-41 W
+e b/20 pipe-to-ground 41,-41 E
+e b/21 pipe-to-ground 42,-41 W
+e b/22 pipe-to-ground 52,-41 E
+e b/23 pipe-to-ground 53,-41 W
+e b/24 pipe-to-ground 59,-41 E
+e b/25 pipe-to-ground 60,-40
+e b/26 pipe-to-ground 60,-31 S
+e b/27 pipe-to-ground 61,-30 W
+e b/28 pipe-to-ground 71,-30 E
+e b/29 pipe-to-ground 72,-30 W
+e b/30 pipe-to-ground 82,-30 E
+e b/31 pipe-to-ground 83,-30 W
+e b/32 pipe-to-ground 93,-30 E
+e b/33 pipe-to-ground 94,-30 W
+e b/34 pipe-to-ground 104,-30 E
+e b/35 pipe-to-ground 105,-30 W
+e b/36 pipe-to-ground 115,-30 E
+e b/37 pipe-to-ground 116,-30 W
+e b/38 pipe-to-ground 126,-30 E
+e b/39 pipe-to-ground 127,-30 W
+e b/40 pipe-to-ground 137,-30 E
+e b/41 pipe-to-ground 138,-30 W
+e b/42 pipe-to-ground 148,-30 E
+e b/43 pipe-to-ground 149,-30 W
+e b/44 pipe-to-ground 159,-30 E
+e b/45 pipe-to-ground 160,-30 W
+e b/46 pipe-to-ground 167,-30 E
+e b/47 pipe-to-ground 168,-29
+e b/48 pipe-to-ground 168,-19 S
+e b/49 pipe-to-ground 168,-18
+e b/50 pipe-to-ground 168,-8 S
+e b/51 pipe-to-ground 168,-7
+e b/52 pipe-to-ground 168,3 S
+e b/53 pipe-to-ground 168,4
+e b/54 pipe-to-ground 168,14 S
+e b/55 pipe-to-ground 168,15
+e b/56 pipe-to-ground 168,25 S
+e b/57 pipe-to-ground 168,26
+e b/58 pipe-to-ground 168,36 S
+e b/59 pipe-to-ground 168,37
+e b/60 pipe-to-ground 168,47 S
+e b/61 pipe-to-ground 168,48
+e b/62 pipe-to-ground 168,58 S
+e b/63 pipe-to-ground 168,59
+e b/64 pipe-to-ground 168,69 S
+e b/65 pipe-to-ground 168,70
+e b/66 pipe-to-ground 168,80 S
+e b/67 pipe-to-ground 168,81
+e b/68 pipe-to-ground 168,91 S
+e b/69 pipe-to-ground 168,92
+e b/70 pipe-to-ground 168,102 S
+e b/71 pipe-to-ground 168,103
+e b/72 pipe-to-ground 168,110 S
+e b/73 pipe-to-ground 168,112
+e b/74 pipe-to-ground 168,122 S
+e b/75 pipe-to-ground 168,123
+e b/76 pipe-to-ground 168,133 S
+e b/77 pipe-to-ground 168,134
+e b/78 pipe-to-ground 168,144 S
+e b/79 pipe 169,111
+e b/80 pipe 206,111
+e b/81 pipe-to-ground 170,111 W
+e b/82 pipe-to-ground 180,111 E
+e b/83 pipe-to-ground 181,111 W
+e b/84 pipe-to-ground 191,111 E
+e b/85 pipe-to-ground 192,111 W
+e b/86 pipe-to-ground 202,111 E
+e b/87 pipe-to-ground 203,111 W
+e b/88 pipe-to-ground 205,111 E
+e b/89 pipe 169,145
+e b/90 pipe 170,145
+e b/91 pipe 171,145

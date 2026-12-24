@@ -1,0 +1,11 @@
+# the southern oil field, seven wells
+import Pumpjack from "machines.fk"
+w1 = Pumpjack @(186, 234)
+w2 = Pumpjack @(176, 236)
+w3 = Pumpjack @(168, 239)
+w4 = Pumpjack @(192, 238)
+w5 = Pumpjack @(176, 241, rot 1)
+w6 = Pumpjack @(186, 240, rot 1)
+w7 = Pumpjack @(173, 244, rot 3)
+port crude: out crude-oil @(195, 162, n)
+net c: w1.out, w2.out, w3.out, w4.out, w5.out, w6.out, w7.out -> crude

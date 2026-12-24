@@ -1,0 +1,34 @@
+fkp 3 rport
+inst c module origin 127,19 rot 0 box 0,0,0,0
+inst c/m literal origin 127,19 rot 0
+inst g module origin 112,19 rot 0 box -1,-1,1,1
+inst g/m literal origin 112,19 rot 0
+inst r module origin 119,19 rot 0 box -1,-1,1,1
+inst r/m literal origin 119,19 rot 0
+net a
+net b
+net o
+net q
+net s
+e c/m/m passive-provider-chest 127,19
+e g/m/m assembling-machine-2 112,19 recipe=iron-gear-wheel
+e r/m/m assembling-machine-2 119,19 recipe=roboport
+e ~a/b0 transport-belt 110,23 E net=a
+e ~a/b1 transport-belt 111,23 E net=a
+e ~a/i0 long-handed-inserter 111,21 S net=a
+e ~b/b0 transport-belt 115,20 S net=b
+e ~b/i0 long-handed-inserter 117,20 W net=b
+e ~b/i1 fast-inserter 114,20 W net=b
+e ~o/b0 transport-belt 123,19 E net=o
+e ~o/i0 long-handed-inserter 125,19 W net=o
+e ~o/i1 long-handed-inserter 121,19 W net=o
+e ~q/b0 transport-belt 122,23 net=q
+e ~q/b1 transport-belt 122,22 net=q
+e ~q/b2 transport-belt 122,21 net=q
+e ~q/b3 transport-belt 122,20 net=q
+e ~q/i0 fast-inserter 121,20 E net=q
+e ~s/b0 transport-belt 115,23 E net=s
+e ~s/b1 transport-belt 116,23 E net=s
+e ~s/b2 transport-belt 117,23 E net=s
+e ~s/b3 transport-belt 118,23 E net=s
+e ~s/i0 long-handed-inserter 118,21 S net=s

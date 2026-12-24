@@ -1,0 +1,228 @@
+fkp 3 trunk
+inst b literal origin 0,0 rot 0
+w 0 copper b/65 b/66
+w 0 copper b/65 b/222
+w 0 copper b/222 b/223
+e b/1 splitter 35,-2
+e b/2 underground-belt 35,-3 E ug=in
+e b/3 underground-belt 39,-3 E ug=out
+e b/4 transport-belt 40,-3 E
+e b/5 transport-belt 41,-3 E
+e b/6 transport-belt 42,-3 E
+e b/7 transport-belt 43,-3 E
+e b/8 transport-belt 44,-3 E
+e b/9 transport-belt 45,-3 E
+e b/10 transport-belt 46,-3 E
+e b/11 transport-belt 47,-3 E
+e b/12 transport-belt 48,-3 E
+e b/13 transport-belt 49,-3 E
+e b/14 transport-belt 50,-3 E
+e b/15 transport-belt 51,-3 E
+e b/16 transport-belt 52,-3 E
+e b/17 transport-belt 53,-3 E
+e b/18 transport-belt 54,-3 E
+e b/19 transport-belt 55,-3 E
+e b/20 transport-belt 56,-3 E
+e b/21 transport-belt 57,-3 E
+e b/22 transport-belt 58,-3 E
+e b/23 transport-belt 59,-3 E
+e b/24 transport-belt 60,-3 E
+e b/25 transport-belt 61,-3 E
+e b/26 transport-belt 62,-3 E
+e b/27 transport-belt 63,-3 E
+e b/28 transport-belt 64,-3 E
+e b/29 transport-belt 65,-3 E
+e b/30 transport-belt 66,-3 E
+e b/31 transport-belt 67,-3 E
+e b/32 transport-belt 68,-3 E
+e b/33 transport-belt 69,-3 E
+e b/34 transport-belt 70,-3 E
+e b/35 transport-belt 71,-3 E
+e b/36 transport-belt 72,-3 E
+e b/37 transport-belt 73,-3 E
+e b/38 transport-belt 74,-3 E
+e b/39 transport-belt 75,-3 E
+e b/40 transport-belt 76,-3 E
+e b/41 transport-belt 77,-3 E
+e b/42 transport-belt 78,-3 E
+e b/43 transport-belt 79,-3 E
+e b/44 transport-belt 80,-3
+e b/45 transport-belt 80,-4
+e b/46 transport-belt 80,-5
+e b/47 transport-belt 80,-6
+e b/48 transport-belt 80,-7
+e b/49 transport-belt 80,-8
+e b/50 transport-belt 80,-9
+e b/51 transport-belt 80,-10
+e b/52 transport-belt 80,-11
+e b/53 transport-belt 80,-12
+e b/54 transport-belt 80,-13
+e b/55 electric-mining-drill 59,-18 S
+e b/56 electric-mining-drill 59,-14
+e b/57 electric-mining-drill 62,-18 S
+e b/58 electric-mining-drill 62,-14
+e b/59 electric-mining-drill 66,-18 S
+e b/60 electric-mining-drill 66,-14
+e b/61 electric-mining-drill 69,-18 S
+e b/62 electric-mining-drill 69,-14
+e b/63 electric-mining-drill 73,-18 S
+e b/64 electric-mining-drill 73,-14
+e b/65 medium-electric-pole 64,-17
+e b/66 medium-electric-pole 71,-17
+e b/67 transport-belt 58,-16 E
+e b/68 transport-belt 59,-16 E
+e b/69 transport-belt 60,-16 E
+e b/70 transport-belt 61,-16 E
+e b/71 transport-belt 62,-16 E
+e b/72 transport-belt 63,-16 E
+e b/73 transport-belt 64,-16 E
+e b/74 transport-belt 65,-16 E
+e b/75 transport-belt 66,-16 E
+e b/76 transport-belt 67,-16 E
+e b/77 transport-belt 68,-16 E
+e b/78 transport-belt 69,-16 E
+e b/79 transport-belt 70,-16 E
+e b/80 transport-belt 71,-16 E
+e b/81 transport-belt 72,-16 E
+e b/82 transport-belt 73,-16 E
+e b/83 transport-belt 74,-16 E
+e b/84 transport-belt 75,-16 E
+e b/85 transport-belt 76,-16 E
+e b/86 transport-belt 77,-16 E
+e b/87 transport-belt 78,-16 E
+e b/88 transport-belt 79,-16 E
+e b/89 transport-belt 80,-16 S
+e b/90 transport-belt 80,-15 S
+e b/91 transport-belt 79,-14 E
+e b/92 transport-belt 80,-14 E
+e b/93 transport-belt 81,-14 E
+e b/94 transport-belt 82,-14 E
+e b/95 transport-belt 83,-14 E
+e b/96 transport-belt 84,-14 E
+e b/97 transport-belt 85,-14 E
+e b/98 transport-belt 86,-14 E
+e b/99 transport-belt 87,-14 E
+e b/100 transport-belt 88,-14 E
+e b/101 transport-belt 89,-14 E
+e b/102 transport-belt 90,-14 E
+e b/103 transport-belt 91,-14 E
+e b/104 transport-belt 92,-14 E
+e b/105 transport-belt 93,-14 E
+e b/106 transport-belt 94,-14 E
+e b/107 transport-belt 95,-14 E
+e b/108 transport-belt 96,-14 E
+e b/109 transport-belt 97,-14 E
+e b/110 transport-belt 98,-14 E
+e b/111 transport-belt 99,-14 E
+e b/112 transport-belt 100,-14 E
+e b/113 transport-belt 101,-14 E
+e b/114 transport-belt 102,-14 E
+e b/115 transport-belt 103,-14 E
+e b/116 transport-belt 104,-14 E
+e b/117 transport-belt 105,-14 E
+e b/118 transport-belt 106,-14 E
+e b/119 transport-belt 107,-14 E
+e b/120 transport-belt 108,-14 E
+e b/121 transport-belt 109,-14 E
+e b/122 transport-belt 110,-14 E
+e b/123 transport-belt 111,-14 E
+e b/124 transport-belt 112,-14 E
+e b/125 transport-belt 113,-14 E
+e b/126 transport-belt 114,-14 E
+e b/127 transport-belt 115,-14 E
+e b/128 transport-belt 116,-14 E
+e b/129 transport-belt 117,-14 E
+e b/130 transport-belt 118,-14 E
+e b/131 transport-belt 119,-14 E
+e b/132 transport-belt 120,-14 E
+e b/133 transport-belt 121,-14 E
+e b/134 transport-belt 122,-14 E
+e b/135 transport-belt 123,-14 E
+e b/136 transport-belt 124,-14 E
+e b/137 transport-belt 125,-14 E
+e b/138 transport-belt 126,-14 E
+e b/139 transport-belt 127,-14 E
+e b/140 transport-belt 128,-14 E
+e b/141 transport-belt 129,-14 E
+e b/142 transport-belt 130,-14 E
+e b/143 transport-belt 131,-14 E
+e b/144 transport-belt 132,-14 E
+e b/145 transport-belt 133,-14 E
+e b/146 transport-belt 134,-14 E
+e b/147 transport-belt 135,-14 E
+e b/148 transport-belt 136,-14 E
+e b/149 transport-belt 137,-14 E
+e b/150 transport-belt 138,-14 E
+e b/151 transport-belt 139,-14 E
+e b/152 transport-belt 140,-14 E
+e b/153 transport-belt 141,-14 E
+e b/154 transport-belt 142,-14 E
+e b/155 transport-belt 143,-14 E
+e b/156 transport-belt 144,-14 E
+e b/157 transport-belt 145,-14 E
+e b/158 transport-belt 146,-14 E
+e b/159 transport-belt 147,-14 E
+e b/160 transport-belt 148,-14 E
+e b/161 transport-belt 149,-14 E
+e b/162 transport-belt 150,-14 E
+e b/163 transport-belt 151,-14 E
+e b/164 transport-belt 152,-14 E
+e b/165 transport-belt 153,-14 E
+e b/166 transport-belt 154,-14 E
+e b/167 transport-belt 155,-14 E
+e b/168 transport-belt 156,-14 E
+e b/169 transport-belt 157,-14 E
+e b/170 transport-belt 158,-14 E
+e b/171 transport-belt 159,-14 E
+e b/172 transport-belt 160,-14 E
+e b/173 transport-belt 161,-14 E
+e b/174 transport-belt 162,-14 E
+e b/175 transport-belt 163,-14 E
+e b/176 transport-belt 164,-14 E
+e b/177 transport-belt 165,-14 E
+e b/178 transport-belt 166,-14 E
+e b/179 transport-belt 167,-14 E
+e b/180 transport-belt 168,-14 E
+e b/181 transport-belt 169,-14 E
+e b/182 transport-belt 170,-14 E
+e b/183 transport-belt 171,-14 E
+e b/184 transport-belt 172,-14 E
+e b/185 transport-belt 173,-14 E
+e b/186 transport-belt 174,-14 E
+e b/187 transport-belt 175,-14 E
+e b/188 transport-belt 176,-14 E
+e b/189 transport-belt 177,-14 E
+e b/190 transport-belt 178,-14 E
+e b/191 transport-belt 179,-14 E
+e b/192 transport-belt 180,-14 S
+e b/193 transport-belt 180,-13 S
+e b/194 transport-belt 180,-12 S
+e b/195 transport-belt 180,-11 S
+e b/196 transport-belt 180,-10 S
+e b/197 transport-belt 180,-9 S
+e b/198 transport-belt 180,-8 S
+e b/199 transport-belt 180,-7 S
+e b/200 transport-belt 180,-6 S
+e b/201 transport-belt 180,-5 S
+e b/202 transport-belt 180,-4 S
+e b/203 transport-belt 180,-3 S
+e b/204 transport-belt 180,-2 S
+e b/205 transport-belt 180,-1 S
+e b/206 transport-belt 180,0 S
+e b/207 transport-belt 180,1 S
+e b/208 transport-belt 180,2 S
+e b/209 transport-belt 180,3 S
+e b/210 transport-belt 180,4 S
+e b/211 transport-belt 180,5 S
+e b/212 transport-belt 180,6 S
+e b/213 transport-belt 180,7 S
+e b/214 transport-belt 180,8 S
+e b/215 transport-belt 180,9 S
+e b/216 transport-belt 180,10 S
+e b/217 transport-belt 180,11 S
+e b/218 transport-belt 180,12 S
+e b/219 transport-belt 180,13 S
+e b/220 transport-belt 180,14 S
+e b/221 transport-belt 180,15 S
+e b/222 medium-electric-pole 56,-14
+e b/223 medium-electric-pole 56,-13

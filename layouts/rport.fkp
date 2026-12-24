@@ -1,0 +1,28 @@
+fkp 3 rport
+inst b literal origin 0,0 rot 0
+w 0 copper b/23 b/25
+e b/1 passive-provider-chest 127,19
+e b/2 assembling-machine-2 112,19 recipe=iron-gear-wheel
+e b/3 assembling-machine-2 119,19 recipe=roboport
+e b/4 transport-belt 110,23 E
+e b/5 transport-belt 111,23 E
+e b/6 long-handed-inserter 111,21 S
+e b/7 transport-belt 115,20 S
+e b/8 long-handed-inserter 117,20 W
+e b/9 fast-inserter 114,20 W
+e b/10 transport-belt 123,19 E
+e b/11 long-handed-inserter 125,19 W
+e b/12 long-handed-inserter 121,19 W
+e b/13 transport-belt 122,23
+e b/14 transport-belt 122,22
+e b/15 transport-belt 122,21
+e b/16 transport-belt 122,20
+e b/17 fast-inserter 121,20 E
+e b/18 transport-belt 115,23 E
+e b/19 transport-belt 116,23 E
+e b/20 transport-belt 117,23 E
+e b/21 transport-belt 118,23 E
+e b/22 long-handed-inserter 118,21 S
+e b/23 medium-electric-pole 115,21
+e b/24 medium-electric-pole 123,21
+e b/25 medium-electric-pole 108,21

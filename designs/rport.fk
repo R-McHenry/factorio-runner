@@ -1,0 +1,13 @@
+# roboports for the mall: steel, iron and red circuits off the bus
+import Assembler, Provider from "machines.fk"
+port fe: in iron-plate @(110, 23, s) rate=1/s
+port st: in steel-plate @(115, 23, s) rate=1/s
+port rc: in advanced-circuit @(122, 23, s) rate=1/s
+g = Assembler<recipe=iron-gear-wheel> @(112, 19)
+r = Assembler<recipe=roboport> @(119, 19)
+c = Provider @(127, 19)
+net a: fe -> g.feed
+net b: g.take -> r.feed
+net s: st -> r.feed
+net q: rc -> r.feed
+net o: r.take -> c.fill

@@ -1,0 +1,77 @@
+fkp 3 field2
+inst w1 module origin 186,234 rot 0 box -1,-1,1,1
+inst w1/m literal origin 186,234 rot 0
+inst w2 module origin 176,236 rot 0 box -1,-1,1,1
+inst w2/m literal origin 176,236 rot 0
+inst w3 module origin 168,239 rot 0 box -1,-1,1,1
+inst w3/m literal origin 168,239 rot 0
+inst w4 module origin 192,238 rot 0 box -1,-1,1,1
+inst w4/m literal origin 192,238 rot 0
+inst w5 module origin 176,241 rot 1 box -1,-1,1,1
+inst w5/m literal origin 176,241 rot 1
+inst w6 module origin 186,240 rot 1 box -1,-1,1,1
+inst w6/m literal origin 186,240 rot 1
+inst w7 module origin 173,244 rot 3 box -1,-1,1,1
+inst w7/m literal origin 173,244 rot 3
+net c
+e w1/m/m pumpjack 186,234
+e w2/m/m pumpjack 176,236
+e w3/m/m pumpjack 168,239
+e w4/m/m pumpjack 192,238
+e w5/m/m pumpjack 176,241 E
+e w6/m/m pumpjack 186,240 E
+e w7/m/m pumpjack 173,244 W
+e ~c/g0 pipe-to-ground 188,240 S net=c
+e ~c/g1 pipe-to-ground 188,233 net=c
+e ~c/g2 pipe-to-ground 179,242 W net=c
+e ~c/g3 pipe-to-ground 187,242 E net=c
+e ~c/g4 pipe-to-ground 171,244 W net=c
+e ~c/g5 pipe-to-ground 177,244 E net=c
+e ~c/g6 pipe-to-ground 178,235 net=c
+e ~c/g7 pipe-to-ground 178,241 S net=c
+e ~c/g8 pipe-to-ground 195,163 net=c
+e ~c/g9 pipe-to-ground 195,173 S net=c
+e ~c/g10 pipe-to-ground 195,174 net=c
+e ~c/g11 pipe-to-ground 195,184 S net=c
+e ~c/g12 pipe-to-ground 195,185 net=c
+e ~c/g13 pipe-to-ground 195,195 S net=c
+e ~c/g14 pipe-to-ground 195,196 net=c
+e ~c/g15 pipe-to-ground 195,206 S net=c
+e ~c/g16 pipe-to-ground 195,207 net=c
+e ~c/g17 pipe-to-ground 195,217 S net=c
+e ~c/g18 pipe-to-ground 195,218 net=c
+e ~c/g19 pipe-to-ground 195,228 S net=c
+e ~c/p0 pipe 193,236 net=c
+e ~c/p1 pipe 193,235 net=c
+e ~c/p2 pipe 193,234 net=c
+e ~c/p3 pipe 193,233 net=c
+e ~c/p4 pipe 193,232 net=c
+e ~c/p5 pipe 192,232 net=c
+e ~c/p6 pipe 191,232 net=c
+e ~c/p7 pipe 190,232 net=c
+e ~c/p8 pipe 189,232 net=c
+e ~c/p9 pipe 188,232 net=c
+e ~c/p10 pipe 187,232 net=c
+e ~c/p11 pipe 188,241 net=c
+e ~c/p12 pipe 178,242 net=c
+e ~c/p13 pipe 188,242 net=c
+e ~c/p14 pipe 171,243 net=c
+e ~c/p15 pipe 170,243 net=c
+e ~c/p16 pipe 170,244 net=c
+e ~c/p17 pipe 178,244 net=c
+e ~c/p18 pipe 178,243 net=c
+e ~c/p19 pipe 169,237 net=c
+e ~c/p20 pipe 170,237 net=c
+e ~c/p21 pipe 170,238 net=c
+e ~c/p22 pipe 170,239 net=c
+e ~c/p23 pipe 170,240 net=c
+e ~c/p24 pipe 170,241 net=c
+e ~c/p25 pipe 170,242 net=c
+e ~c/p26 pipe 177,234 net=c
+e ~c/p27 pipe 178,234 net=c
+e ~c/p28 pipe 195,162 net=c
+e ~c/p29 pipe 195,229 net=c
+e ~c/p30 pipe 195,230 net=c
+e ~c/p31 pipe 195,231 net=c
+e ~c/p32 pipe 194,231 net=c
+e ~c/p33 pipe 193,231 net=c

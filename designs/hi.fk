@@ -1,0 +1,74 @@
+# purple and yellow packs, processing units, low density structure; the bus's lanes come in from the west
+import Assembler, Furnace, ChemPlant from "machines.fk"
+import Cell3 from "cells.fk"
+import FluidAsm from "fluid.fk"
+port cu: in copper-plate @(172, 25, w) rate=9/s
+port fe: in iron-plate @(172, 29, w) rate=4/s
+port gc: in electronic-circuit @(172, 33, w) rate=8/s
+port st: in steel-plate @(172, 34, w) rate=5/s
+port rc: in advanced-circuit @(172, 37, w) rate=3/s
+port sto, coa: in stone | coal @(180, 16, n) rate=5/s
+port pg: in petroleum-gas @(200, 110, s) rate=70/s
+port water: in water @(206, 110, s) rate=150/s
+port lube: in lubricant @(212, 110, s) rate=2/s
+port purp: out production-science-pack @(172, 72, w)
+port yell: out utility-science-pack @(172, 74, w)
+port puout: out processing-unit @(262, 50, e)
+port ldsout: out low-density-structure @(262, 58, e)
+port batout: out battery @(262, 78, e)
+# purple
+b1 = Furnace<entity=steel-furnace, recipe=stone-brick, fuel=coal> @(187, 27)
+b2 = Furnace<entity=steel-furnace, recipe=stone-brick, fuel=coal> @(192, 27)
+sk = Assembler<recipe=iron-stick> @(198, 32)
+ra = Assembler<recipe=rail> @(205, 32)
+ef = Assembler<recipe=electric-furnace> @(212, 32)
+pm1 = Assembler<recipe=productivity-module> @(219, 32)
+pm2 = Assembler<recipe=productivity-module> @(225, 32)
+pm3 = Assembler<recipe=productivity-module> @(231, 32)
+pp = Stack<cell=Cell3, recipe=production-science-pack, l=electric-furnace, r=productivity-module, far=rail, out=production-science-pack, n=3> @(240, 32)
+net n_sto: sto -> b1.feed, b2.feed, ra.feed
+net n_coal: coa -> b1.feed, b2.feed, pl1.feed, pl2.feed
+net n_br: b1.take, b2.take -> ef.feed
+net n_sk: sk.take -> ra.feed
+net n_ra: ra.take -> pp[0].f_in
+net n_ef: ef.take -> pp[0].l_in
+net n_pm: pm1.take, pm2.take, pm3.take -> pp[0].r_in
+net n_pp: pp[-1].p_out -> purp
+# yellow
+pu1 = FluidAsm<recipe=processing-unit> @(206, 50)
+pu2 = FluidAsm<recipe=processing-unit> @(213, 50)
+pu3 = FluidAsm<recipe=processing-unit> @(220, 50)
+pu4 = FluidAsm<recipe=processing-unit> @(227, 50)
+ld = Stack<cell=Cell3, recipe=low-density-structure, l=steel-plate, r=plastic-bar, far=copper-plate, out=low-density-structure, n=8> @(200, 63)
+gw = Assembler<recipe=iron-gear-wheel> @(190, 77)
+pi = Assembler<recipe=pipe> @(196, 77)
+en = Assembler<recipe=engine-unit> @(203, 77)
+eu = FluidAsm<recipe=electric-engine-unit> @(210, 77)
+ba = ChemPlant<recipe=battery> @(217, 77)
+fr1 = Assembler<recipe=flying-robot-frame> @(226, 77)
+fr2 = Assembler<recipe=flying-robot-frame> @(233, 77)
+yp = Stack<cell=Cell3, recipe=utility-science-pack, l=processing-unit, r=flying-robot-frame, far=low-density-structure, out=utility-science-pack, n=3> @(242, 66)
+ac = ChemPlant<recipe=sulfuric-acid> @(188, 97)
+su = ChemPlant<recipe=sulfur> @(195, 97)
+pl1 = ChemPlant<recipe=plastic-bar> @(202, 97)
+pl2 = ChemPlant<recipe=plastic-bar> @(209, 97)
+net n_fe: fe -> sk.feed, gw.feed, pi.feed, ba.feed, ac.feed
+net n_cu: cu -> ld[0].f_in, ba.feed
+net n_gc: gc -> pu1.feed, pu2.feed, pu3.feed, pu4.feed, pm1.feed, pm2.feed, pm3.feed, eu.feed, fr1.feed, fr2.feed
+net n_rc: rc -> pu1.feed, pu2.feed, pu3.feed, pu4.feed, pm1.feed, pm2.feed, pm3.feed, ef.feed
+net n_st: st -> ra.feed, ef.feed, ld[0].l_in, en.feed, fr1.feed, fr2.feed
+net n_pl: pl1.take, pl2.take -> ld[0].r_in
+net n_gw: gw.take -> en.feed
+net n_pi: pi.take -> en.feed
+net n_en: en.take -> eu.feed
+net n_eu: eu.take -> fr1.feed, fr2.feed
+net n_ba: ba.take -> fr1.feed, fr2.feed, batout
+net n_fr: fr1.take, fr2.take -> yp[0].r_in
+net n_pu: pu1.take, pu2.take, pu3.take, pu4.take -> yp[0].l_in, puout
+net n_ld: ld[-1].p_out -> yp[0].f_in, ldsout
+net n_yp: yp[-1].p_out -> yell
+net pgas: pg -> pl1.in1, pl2.in1, su.in2
+net wat: water -> su.in1, ac.in1
+net acid: ac.out1 -> pu1.in1, pu2.in1, pu3.in1, pu4.in1, ba.in1
+net lub: lube -> eu.in1
+net sulf: su.take -> ac.feed

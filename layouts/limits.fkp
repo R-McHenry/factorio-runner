@@ -1,0 +1,11 @@
+fkp 3 limits
+inst b literal origin 0,0 rot 0
+e b/1 inserter 94,3 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"splitter"},"comparator":"<","constant":60}'
+e b/2 inserter 98,3 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"transport-belt"},"comparator":"<","constant":1600}'
+e b/3 inserter 102,3 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"underground-belt"},"comparator":"<","constant":200}'
+e b/4 inserter 110,3 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pipe-to-ground"},"comparator":"<","constant":150}'
+e b/5 inserter 94,14 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"long-handed-inserter"},"comparator":"<","constant":120}'
+e b/6 inserter 98,14 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"inserter"},"comparator":"<","constant":200}'
+e b/7 inserter 102,14 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"fast-inserter"},"comparator":"<","constant":150}'
+e b/8 inserter 110,14 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-2"},"comparator":"<","constant":80}'
+e b/9 inserter 118,14 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"medium-electric-pole"},"comparator":"<","constant":150}'

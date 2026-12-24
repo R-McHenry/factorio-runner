@@ -1,0 +1,347 @@
+fkp 3 oil2
+inst f1 module origin 222,121 rot 0 box -1,-1,1,1
+inst f1/m literal origin 222,121 rot 0
+inst f2 module origin 229,121 rot 0 box -1,-1,1,1
+inst f2/m literal origin 229,121 rot 0
+inst f3 module origin 236,121 rot 0 box -1,-1,1,1
+inst f3/m literal origin 236,121 rot 0
+inst f4 module origin 243,121 rot 0 box -1,-1,1,1
+inst f4/m literal origin 243,121 rot 0
+inst hc module origin 178,134 rot 0 box -1,-1,1,1
+inst hc/m literal origin 178,134 rot 0
+inst l1 module origin 185,134 rot 0 box -1,-1,1,1
+inst l1/m literal origin 185,134 rot 0
+inst l2 module origin 192,134 rot 0 box -1,-1,1,1
+inst l2/m literal origin 192,134 rot 0
+inst l3 module origin 199,134 rot 0 box -1,-1,1,1
+inst l3/m literal origin 199,134 rot 0
+inst l4 module origin 206,134 rot 0 box -1,-1,1,1
+inst l4/m literal origin 206,134 rot 0
+inst lu module origin 214,134 rot 0 box -1,-1,1,1
+inst lu/m literal origin 214,134 rot 0
+inst r1 module origin 182,152 rot 0 box -2,-2,2,2
+inst r1/m literal origin 182,152 rot 0
+inst r2 module origin 192,152 rot 0 box -2,-2,2,2
+inst r2/m literal origin 192,152 rot 0
+inst r3 module origin 202,152 rot 0 box -2,-2,2,2
+inst r3/m literal origin 202,152 rot 0
+inst r4 module origin 212,152 rot 0 box -2,-2,2,2
+inst r4/m literal origin 212,152 rot 0
+inst s1 module origin 222,134 rot 0 box -1,-1,1,1
+inst s1/m literal origin 222,134 rot 0
+inst s2 module origin 229,134 rot 0 box -1,-1,1,1
+inst s2/m literal origin 229,134 rot 0
+net cr
+net fuel
+net gas
+net heavy
+net light
+net lubr
+net sf
+net wat
+e f1/m/m assembling-machine-2 222,121 recipe=rocket-fuel
+e f2/m/m assembling-machine-2 229,121 recipe=rocket-fuel
+e f3/m/m assembling-machine-2 236,121 recipe=rocket-fuel
+e f4/m/m assembling-machine-2 243,121 recipe=rocket-fuel
+e hc/m/m chemical-plant 178,134 recipe=heavy-oil-cracking
+e l1/m/m chemical-plant 185,134 recipe=light-oil-cracking
+e l2/m/m chemical-plant 192,134 recipe=light-oil-cracking
+e l3/m/m chemical-plant 199,134 recipe=light-oil-cracking
+e l4/m/m chemical-plant 206,134 recipe=light-oil-cracking
+e lu/m/m chemical-plant 214,134 recipe=lubricant
+e r1/m/m oil-refinery 182,152 recipe=advanced-oil-processing
+e r2/m/m oil-refinery 192,152 recipe=advanced-oil-processing
+e r3/m/m oil-refinery 202,152 recipe=advanced-oil-processing
+e r4/m/m oil-refinery 212,152 recipe=advanced-oil-processing
+e s1/m/m chemical-plant 222,134 recipe=solid-fuel-from-light-oil
+e s2/m/m chemical-plant 229,134 recipe=solid-fuel-from-light-oil
+e ~cr/g0 pipe-to-ground 184,156 W net=cr
+e ~cr/g1 pipe-to-ground 192,156 E net=cr
+e ~cr/g2 pipe-to-ground 202,156 E net=cr
+e ~cr/g3 pipe-to-ground 194,156 W net=cr
+e ~cr/g4 pipe-to-ground 212,156 E net=cr
+e ~cr/g5 pipe-to-ground 204,156 W net=cr
+e ~cr/p0 pipe 193,155 E net=cr
+e ~cr/p1 pipe 193,156 E net=cr
+e ~cr/p2 pipe 193,157 E net=cr
+e ~cr/p3 pipe 193,158 E net=cr
+e ~cr/p4 pipe 193,159 E net=cr
+e ~cr/p5 pipe 194,159 E net=cr
+e ~cr/p6 pipe 195,159 E net=cr
+e ~cr/p7 pipe 195,160 E net=cr
+e ~cr/p8 pipe 183,155 E net=cr
+e ~cr/p9 pipe 183,156 E net=cr
+e ~cr/p10 pipe 203,155 E net=cr
+e ~cr/p11 pipe 203,156 E net=cr
+e ~cr/p12 pipe 213,155 E net=cr
+e ~cr/p13 pipe 213,156 E net=cr
+e ~fuel/b0 transport-belt 233,120 E net=fuel
+e ~fuel/b1 transport-belt 240,120 E net=fuel
+e ~fuel/b2 transport-belt 247,120 E net=fuel
+e ~fuel/b3 transport-belt 248,120 E net=fuel
+e ~fuel/b4 transport-belt 249,120 E net=fuel
+e ~fuel/b5 transport-belt 250,120 E net=fuel
+e ~fuel/b6 transport-belt 251,120 E net=fuel
+e ~fuel/b7 transport-belt 252,120 E net=fuel
+e ~fuel/b8 transport-belt 253,120 E net=fuel
+e ~fuel/b9 transport-belt 254,120 E net=fuel
+e ~fuel/b10 transport-belt 255,120 E net=fuel
+e ~fuel/b11 transport-belt 256,120 E net=fuel
+e ~fuel/b12 transport-belt 257,120 E net=fuel
+e ~fuel/b13 transport-belt 258,120 E net=fuel
+e ~fuel/b14 transport-belt 259,120 E net=fuel
+e ~fuel/b15 transport-belt 260,120 E net=fuel
+e ~fuel/b16 transport-belt 261,120 E net=fuel
+e ~fuel/b17 transport-belt 262,120 E net=fuel
+e ~fuel/i0 long-handed-inserter 225,120 W net=fuel
+e ~fuel/i1 fast-inserter 231,120 W net=fuel
+e ~fuel/i2 fast-inserter 238,120 W net=fuel
+e ~fuel/i3 fast-inserter 245,120 W net=fuel
+e ~fuel/u0 underground-belt 227,120 E net=fuel ug=in
+e ~fuel/u1 underground-belt 232,120 E net=fuel ug=out
+e ~fuel/u2 underground-belt 234,120 E net=fuel ug=in
+e ~fuel/u3 underground-belt 239,120 E net=fuel ug=out
+e ~fuel/u4 underground-belt 241,120 E net=fuel ug=in
+e ~fuel/u5 underground-belt 246,120 E net=fuel ug=out
+e ~gas/g0 pipe-to-ground 190,136 E net=gas
+e ~gas/g1 pipe-to-ground 185,136 W net=gas
+e ~gas/g2 pipe-to-ground 197,136 E net=gas
+e ~gas/g3 pipe-to-ground 192,136 W net=gas
+e ~gas/g4 pipe-to-ground 204,136 E net=gas
+e ~gas/g5 pipe-to-ground 199,136 W net=gas
+e ~gas/g6 pipe-to-ground 184,148 S net=gas
+e ~gas/g7 pipe-to-ground 184,138 net=gas
+e ~gas/g8 pipe-to-ground 193,148 E net=gas
+e ~gas/g9 pipe-to-ground 186,148 W net=gas
+e ~gas/g10 pipe-to-ground 203,148 E net=gas
+e ~gas/g11 pipe-to-ground 195,148 W net=gas
+e ~gas/g12 pipe-to-ground 213,148 E net=gas
+e ~gas/g13 pipe-to-ground 205,148 W net=gas
+e ~gas/g14 pipe-to-ground 200,113 net=gas
+e ~gas/g15 pipe-to-ground 200,123 S net=gas
+e ~gas/g16 pipe-to-ground 200,127 net=gas
+e ~gas/g17 pipe-to-ground 200,137 S net=gas
+e ~gas/p0 pipe 191,136 E net=gas
+e ~gas/p1 pipe 184,136 E net=gas
+e ~gas/p2 pipe 198,136 E net=gas
+e ~gas/p3 pipe 205,136 E net=gas
+e ~gas/p4 pipe 184,149 E net=gas
+e ~gas/p5 pipe 184,137 E net=gas
+e ~gas/p6 pipe 194,149 E net=gas
+e ~gas/p7 pipe 194,148 E net=gas
+e ~gas/p8 pipe 185,148 E net=gas
+e ~gas/p9 pipe 185,149 E net=gas
+e ~gas/p10 pipe 204,149 E net=gas
+e ~gas/p11 pipe 204,148 E net=gas
+e ~gas/p12 pipe 214,149 E net=gas
+e ~gas/p13 pipe 214,148 E net=gas
+e ~gas/p14 pipe 200,112 E net=gas
+e ~gas/p15 pipe 200,124 E net=gas
+e ~gas/p16 pipe 200,125 E net=gas
+e ~gas/p17 pipe 200,126 E net=gas
+e ~gas/p18 pipe 200,138 E net=gas
+e ~gas/p19 pipe 199,138 E net=gas
+e ~gas/p20 pipe 198,138 E net=gas
+e ~gas/p21 pipe 198,137 E net=gas
+e ~heavy/g0 pipe-to-ground 189,147 E net=heavy
+e ~heavy/g1 pipe-to-ground 181,147 W net=heavy
+e ~heavy/g2 pipe-to-ground 199,147 E net=heavy
+e ~heavy/g3 pipe-to-ground 191,147 W net=heavy
+e ~heavy/g4 pipe-to-ground 209,147 E net=heavy
+e ~heavy/g5 pipe-to-ground 201,147 W net=heavy
+e ~heavy/g6 pipe-to-ground 180,133 net=heavy
+e ~heavy/g7 pipe-to-ground 180,143 S net=heavy
+e ~heavy/g8 pipe-to-ground 210,133 net=heavy
+e ~heavy/g9 pipe-to-ground 210,143 S net=heavy
+e ~heavy/p0 pipe 190,149 E net=heavy
+e ~heavy/p1 pipe 190,148 E net=heavy
+e ~heavy/p2 pipe 190,147 E net=heavy
+e ~heavy/p3 pipe 180,147 E net=heavy
+e ~heavy/p4 pipe 180,148 E net=heavy
+e ~heavy/p5 pipe 180,149 E net=heavy
+e ~heavy/p6 pipe 200,149 E net=heavy
+e ~heavy/p7 pipe 200,148 E net=heavy
+e ~heavy/p8 pipe 200,147 E net=heavy
+e ~heavy/p9 pipe 210,149 E net=heavy
+e ~heavy/p10 pipe 210,148 E net=heavy
+e ~heavy/p11 pipe 210,147 E net=heavy
+e ~heavy/p12 pipe 179,132 E net=heavy
+e ~heavy/p13 pipe 180,132 E net=heavy
+e ~heavy/p14 pipe 180,144 E net=heavy
+e ~heavy/p15 pipe 180,145 E net=heavy
+e ~heavy/p16 pipe 180,146 E net=heavy
+e ~heavy/p17 pipe 213,132 E net=heavy
+e ~heavy/p18 pipe 212,132 E net=heavy
+e ~heavy/p19 pipe 211,132 E net=heavy
+e ~heavy/p20 pipe 210,132 E net=heavy
+e ~heavy/p21 pipe 210,144 E net=heavy
+e ~heavy/p22 pipe 210,145 E net=heavy
+e ~heavy/p23 pipe 210,146 E net=heavy
+e ~light/g0 pipe-to-ground 186,137 E net=light
+e ~light/g1 pipe-to-ground 178,137 W net=light
+e ~light/g2 pipe-to-ground 192,131 E net=light
+e ~light/g3 pipe-to-ground 188,131 W net=light
+e ~light/g4 pipe-to-ground 199,131 E net=light
+e ~light/g5 pipe-to-ground 194,131 W net=light
+e ~light/g6 pipe-to-ground 206,131 E net=light
+e ~light/g7 pipe-to-ground 201,131 W net=light
+e ~light/g8 pipe-to-ground 218,132 E net=light
+e ~light/g9 pipe-to-ground 208,132 W net=light
+e ~light/g10 pipe-to-ground 227,132 E net=light
+e ~light/g11 pipe-to-ground 222,132 W net=light
+e ~light/g12 pipe-to-ground 220,120 net=light
+e ~light/g13 pipe-to-ground 220,130 S net=light
+e ~light/g14 pipe-to-ground 228,119 E net=light
+e ~light/g15 pipe-to-ground 223,119 W net=light
+e ~light/g16 pipe-to-ground 235,119 E net=light
+e ~light/g17 pipe-to-ground 230,119 W net=light
+e ~light/g18 pipe-to-ground 242,119 E net=light
+e ~light/g19 pipe-to-ground 237,119 W net=light
+e ~light/g20 pipe-to-ground 182,148 S net=light
+e ~light/g21 pipe-to-ground 182,139 net=light
+e ~light/g22 pipe-to-ground 191,149 E net=light
+e ~light/g23 pipe-to-ground 183,149 W net=light
+e ~light/g24 pipe-to-ground 201,149 E net=light
+e ~light/g25 pipe-to-ground 193,149 W net=light
+e ~light/g26 pipe-to-ground 211,149 E net=light
+e ~light/g27 pipe-to-ground 203,149 W net=light
+e ~light/p0 pipe 186,132 E net=light
+e ~light/p1 pipe 187,132 E net=light
+e ~light/p2 pipe 187,133 E net=light
+e ~light/p3 pipe 187,134 E net=light
+e ~light/p4 pipe 187,135 E net=light
+e ~light/p5 pipe 187,136 E net=light
+e ~light/p6 pipe 187,137 E net=light
+e ~light/p7 pipe 177,137 E net=light
+e ~light/p8 pipe 177,136 E net=light
+e ~light/p9 pipe 193,132 E net=light
+e ~light/p10 pipe 193,131 E net=light
+e ~light/p11 pipe 187,131 E net=light
+e ~light/p12 pipe 200,132 E net=light
+e ~light/p13 pipe 200,131 E net=light
+e ~light/p14 pipe 207,132 E net=light
+e ~light/p15 pipe 207,131 E net=light
+e ~light/p16 pipe 221,132 E net=light
+e ~light/p17 pipe 220,132 E net=light
+e ~light/p18 pipe 219,132 E net=light
+e ~light/p19 pipe 228,132 E net=light
+e ~light/p20 pipe 222,119 E net=light
+e ~light/p21 pipe 221,119 E net=light
+e ~light/p22 pipe 220,119 E net=light
+e ~light/p23 pipe 220,131 E net=light
+e ~light/p24 pipe 229,119 E net=light
+e ~light/p25 pipe 236,119 E net=light
+e ~light/p26 pipe 243,119 E net=light
+e ~light/p27 pipe 182,149 E net=light
+e ~light/p28 pipe 182,138 E net=light
+e ~light/p29 pipe 181,138 E net=light
+e ~light/p30 pipe 180,138 E net=light
+e ~light/p31 pipe 179,138 E net=light
+e ~light/p32 pipe 178,138 E net=light
+e ~light/p33 pipe 177,138 E net=light
+e ~light/p34 pipe 192,149 E net=light
+e ~light/p35 pipe 202,149 E net=light
+e ~light/p36 pipe 212,149 E net=light
+e ~lubr/g0 pipe-to-ground 212,113 net=lubr
+e ~lubr/g1 pipe-to-ground 212,123 S net=lubr
+e ~lubr/g2 pipe-to-ground 212,124 net=lubr
+e ~lubr/g3 pipe-to-ground 212,134 S net=lubr
+e ~lubr/p0 pipe 212,112 E net=lubr
+e ~lubr/p1 pipe 212,135 E net=lubr
+e ~lubr/p2 pipe 212,136 E net=lubr
+e ~lubr/p3 pipe 213,136 E net=lubr
+e ~sf/b0 transport-belt 228,129 W net=sf
+e ~sf/b1 transport-belt 227,129 W net=sf
+e ~sf/b2 transport-belt 226,129 W net=sf
+e ~sf/b3 transport-belt 225,129 W net=sf
+e ~sf/b4 transport-belt 224,129 W net=sf
+e ~sf/b5 transport-belt 223,129 net=sf
+e ~sf/b6 transport-belt 223,128 net=sf
+e ~sf/b7 transport-belt 223,127 net=sf
+e ~sf/b8 transport-belt 223,126 net=sf
+e ~sf/b9 transport-belt 223,125 E net=sf
+e ~sf/b10 transport-belt 224,125 E net=sf
+e ~sf/b11 transport-belt 225,125 E net=sf
+e ~sf/b12 transport-belt 226,125 E net=sf
+e ~sf/b13 transport-belt 227,125 E net=sf
+e ~sf/b14 transport-belt 228,125 E net=sf
+e ~sf/b15 transport-belt 229,125 E net=sf
+e ~sf/b16 transport-belt 230,125 E net=sf
+e ~sf/b17 transport-belt 231,125 E net=sf
+e ~sf/b18 transport-belt 232,125 E net=sf
+e ~sf/b19 transport-belt 233,125 E net=sf
+e ~sf/b20 transport-belt 234,125 E net=sf
+e ~sf/b21 transport-belt 235,125 E net=sf
+e ~sf/b22 transport-belt 236,125 E net=sf
+e ~sf/b23 transport-belt 237,125 E net=sf
+e ~sf/b24 transport-belt 238,125 E net=sf
+e ~sf/b25 transport-belt 239,125 E net=sf
+e ~sf/b26 transport-belt 240,125 E net=sf
+e ~sf/b27 transport-belt 241,125 E net=sf
+e ~sf/b28 transport-belt 242,125 E net=sf
+e ~sf/i0 long-handed-inserter 223,123 S net=sf
+e ~sf/i1 long-handed-inserter 228,123 S net=sf
+e ~sf/i2 long-handed-inserter 235,123 S net=sf
+e ~sf/i3 long-handed-inserter 242,123 S net=sf
+e ~sf/i4 long-handed-inserter 223,131 S net=sf
+e ~sf/i5 long-handed-inserter 228,131 S net=sf
+e ~wat/g0 pipe-to-ground 172,133 net=wat
+e ~wat/g1 pipe-to-ground 172,143 S net=wat
+e ~wat/g2 pipe-to-ground 183,131 E net=wat
+e ~wat/g3 pipe-to-ground 178,131 W net=wat
+e ~wat/g4 pipe-to-ground 189,130 E net=wat
+e ~wat/g5 pipe-to-ground 185,130 W net=wat
+e ~wat/g6 pipe-to-ground 196,130 E net=wat
+e ~wat/g7 pipe-to-ground 191,130 W net=wat
+e ~wat/g8 pipe-to-ground 203,130 E net=wat
+e ~wat/g9 pipe-to-ground 198,130 W net=wat
+e ~wat/g10 pipe-to-ground 180,155 E net=wat
+e ~wat/g11 pipe-to-ground 173,155 W net=wat
+e ~wat/g12 pipe-to-ground 172,154 S net=wat
+e ~wat/g13 pipe-to-ground 172,146 net=wat
+e ~wat/g14 pipe-to-ground 189,157 E net=wat
+e ~wat/g15 pipe-to-ground 182,157 W net=wat
+e ~wat/g16 pipe-to-ground 199,157 E net=wat
+e ~wat/g17 pipe-to-ground 191,157 W net=wat
+e ~wat/g18 pipe-to-ground 209,157 E net=wat
+e ~wat/g19 pipe-to-ground 201,157 W net=wat
+e ~wat/p0 pipe 177,132 E net=wat
+e ~wat/p1 pipe 176,132 E net=wat
+e ~wat/p2 pipe 175,132 E net=wat
+e ~wat/p3 pipe 174,132 E net=wat
+e ~wat/p4 pipe 173,132 E net=wat
+e ~wat/p5 pipe 172,132 E net=wat
+e ~wat/p6 pipe 172,144 E net=wat
+e ~wat/p7 pipe 172,145 E net=wat
+e ~wat/p8 pipe 184,132 E net=wat
+e ~wat/p9 pipe 184,131 E net=wat
+e ~wat/p10 pipe 177,131 E net=wat
+e ~wat/p11 pipe 191,132 E net=wat
+e ~wat/p12 pipe 190,132 E net=wat
+e ~wat/p13 pipe 190,131 E net=wat
+e ~wat/p14 pipe 190,130 E net=wat
+e ~wat/p15 pipe 184,130 E net=wat
+e ~wat/p16 pipe 198,132 E net=wat
+e ~wat/p17 pipe 197,132 E net=wat
+e ~wat/p18 pipe 197,131 E net=wat
+e ~wat/p19 pipe 197,130 E net=wat
+e ~wat/p20 pipe 205,132 E net=wat
+e ~wat/p21 pipe 204,132 E net=wat
+e ~wat/p22 pipe 204,131 E net=wat
+e ~wat/p23 pipe 204,130 E net=wat
+e ~wat/p24 pipe 181,155 E net=wat
+e ~wat/p25 pipe 172,155 E net=wat
+e ~wat/p26 pipe 191,155 E net=wat
+e ~wat/p27 pipe 190,155 E net=wat
+e ~wat/p28 pipe 190,156 E net=wat
+e ~wat/p29 pipe 190,157 E net=wat
+e ~wat/p30 pipe 181,157 E net=wat
+e ~wat/p31 pipe 181,156 E net=wat
+e ~wat/p32 pipe 201,155 E net=wat
+e ~wat/p33 pipe 200,155 E net=wat
+e ~wat/p34 pipe 200,156 E net=wat
+e ~wat/p35 pipe 200,157 E net=wat
+e ~wat/p36 pipe 211,155 E net=wat
+e ~wat/p37 pipe 210,155 E net=wat
+e ~wat/p38 pipe 210,156 E net=wat
+e ~wat/p39 pipe 210,157 E net=wat

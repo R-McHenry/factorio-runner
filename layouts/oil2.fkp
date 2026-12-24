@@ -1,0 +1,348 @@
+fkp 3 oil2
+inst b literal origin 0,0 rot 0
+w 0 copper b/307 b/310
+w 0 copper b/307 b/326
+w 0 copper b/308 b/325
+w 0 copper b/308 b/326
+w 0 copper b/309 b/310
+w 0 copper b/309 b/315
+w 0 copper b/310 b/326
+w 0 copper b/311 b/324
+w 0 copper b/311 b/325
+w 0 copper b/312 b/322
+w 0 copper b/312 b/323
+w 0 copper b/312 b/324
+w 0 copper b/313 b/323
+w 0 copper b/314 b/320
+w 0 copper b/314 b/321
+w 0 copper b/316 b/319
+w 0 copper b/316 b/320
+w 0 copper b/317 b/321
+w 0 copper b/318 b/319
+w 0 copper b/320 b/322
+e b/1 assembling-machine-2 222,121 recipe=rocket-fuel
+e b/2 assembling-machine-2 229,121 recipe=rocket-fuel
+e b/3 assembling-machine-2 236,121 recipe=rocket-fuel
+e b/4 assembling-machine-2 243,121 recipe=rocket-fuel
+e b/5 chemical-plant 178,134 recipe=heavy-oil-cracking
+e b/6 chemical-plant 185,134 recipe=light-oil-cracking
+e b/7 chemical-plant 192,134 recipe=light-oil-cracking
+e b/8 chemical-plant 199,134 recipe=light-oil-cracking
+e b/9 chemical-plant 206,134 recipe=light-oil-cracking
+e b/10 chemical-plant 214,134 recipe=lubricant
+e b/11 oil-refinery 182,152 recipe=advanced-oil-processing
+e b/12 oil-refinery 192,152 recipe=advanced-oil-processing
+e b/13 oil-refinery 202,152 recipe=advanced-oil-processing
+e b/14 oil-refinery 212,152 recipe=advanced-oil-processing
+e b/15 chemical-plant 222,134 recipe=solid-fuel-from-light-oil
+e b/16 chemical-plant 229,134 recipe=solid-fuel-from-light-oil
+e b/17 pipe-to-ground 184,156 W
+e b/18 pipe-to-ground 192,156 E
+e b/19 pipe-to-ground 202,156 E
+e b/20 pipe-to-ground 194,156 W
+e b/21 pipe-to-ground 212,156 E
+e b/22 pipe-to-ground 204,156 W
+e b/23 pipe 193,155 E
+e b/24 pipe 193,156 E
+e b/25 pipe 193,157 E
+e b/26 pipe 193,158 E
+e b/27 pipe 193,159 E
+e b/28 pipe 194,159 E
+e b/29 pipe 195,159 E
+e b/30 pipe 195,160 E
+e b/31 pipe 183,155 E
+e b/32 pipe 183,156 E
+e b/33 pipe 203,155 E
+e b/34 pipe 203,156 E
+e b/35 pipe 213,155 E
+e b/36 pipe 213,156 E
+e b/37 transport-belt 233,120 E
+e b/38 transport-belt 240,120 E
+e b/39 transport-belt 247,120 E
+e b/40 transport-belt 248,120 E
+e b/41 transport-belt 249,120 E
+e b/42 transport-belt 250,120 E
+e b/43 transport-belt 251,120 E
+e b/44 transport-belt 252,120 E
+e b/45 transport-belt 253,120 E
+e b/46 transport-belt 254,120 E
+e b/47 transport-belt 255,120 E
+e b/48 transport-belt 256,120 E
+e b/49 transport-belt 257,120 E
+e b/50 transport-belt 258,120 E
+e b/51 transport-belt 259,120 E
+e b/52 transport-belt 260,120 E
+e b/53 transport-belt 261,120 E
+e b/54 transport-belt 262,120 E
+e b/55 long-handed-inserter 225,120 W
+e b/56 fast-inserter 231,120 W
+e b/57 fast-inserter 238,120 W
+e b/58 fast-inserter 245,120 W
+e b/59 underground-belt 227,120 E ug=in
+e b/60 underground-belt 232,120 E ug=out
+e b/61 underground-belt 234,120 E ug=in
+e b/62 underground-belt 239,120 E ug=out
+e b/63 underground-belt 241,120 E ug=in
+e b/64 underground-belt 246,120 E ug=out
+e b/65 pipe-to-ground 190,136 E
+e b/66 pipe-to-ground 185,136 W
+e b/67 pipe-to-ground 197,136 E
+e b/68 pipe-to-ground 192,136 W
+e b/69 pipe-to-ground 204,136 E
+e b/70 pipe-to-ground 199,136 W
+e b/71 pipe-to-ground 184,148 S
+e b/72 pipe-to-ground 184,138
+e b/73 pipe-to-ground 193,148 E
+e b/74 pipe-to-ground 186,148 W
+e b/75 pipe-to-ground 203,148 E
+e b/76 pipe-to-ground 195,148 W
+e b/77 pipe-to-ground 213,148 E
+e b/78 pipe-to-ground 205,148 W
+e b/79 pipe-to-ground 200,113
+e b/80 pipe-to-ground 200,123 S
+e b/81 pipe-to-ground 200,127
+e b/82 pipe-to-ground 200,137 S
+e b/83 pipe 191,136 E
+e b/84 pipe 184,136 E
+e b/85 pipe 198,136 E
+e b/86 pipe 205,136 E
+e b/87 pipe 184,149 E
+e b/88 pipe 184,137 E
+e b/89 pipe 194,149 E
+e b/90 pipe 194,148 E
+e b/91 pipe 185,148 E
+e b/92 pipe 185,149 E
+e b/93 pipe 204,149 E
+e b/94 pipe 204,148 E
+e b/95 pipe 214,149 E
+e b/96 pipe 214,148 E
+e b/97 pipe 200,112 E
+e b/98 pipe 200,124 E
+e b/99 pipe 200,125 E
+e b/100 pipe 200,126 E
+e b/101 pipe 200,138 E
+e b/102 pipe 199,138 E
+e b/103 pipe 198,138 E
+e b/104 pipe 198,137 E
+e b/105 pipe-to-ground 189,147 E
+e b/106 pipe-to-ground 181,147 W
+e b/107 pipe-to-ground 199,147 E
+e b/108 pipe-to-ground 191,147 W
+e b/109 pipe-to-ground 209,147 E
+e b/110 pipe-to-ground 201,147 W
+e b/111 pipe-to-ground 180,133
+e b/112 pipe-to-ground 180,143 S
+e b/113 pipe-to-ground 210,133
+e b/114 pipe-to-ground 210,143 S
+e b/115 pipe 190,149 E
+e b/116 pipe 190,148 E
+e b/117 pipe 190,147 E
+e b/118 pipe 180,147 E
+e b/119 pipe 180,148 E
+e b/120 pipe 180,149 E
+e b/121 pipe 200,149 E
+e b/122 pipe 200,148 E
+e b/123 pipe 200,147 E
+e b/124 pipe 210,149 E
+e b/125 pipe 210,148 E
+e b/126 pipe 210,147 E
+e b/127 pipe 179,132 E
+e b/128 pipe 180,132 E
+e b/129 pipe 180,144 E
+e b/130 pipe 180,145 E
+e b/131 pipe 180,146 E
+e b/132 pipe 213,132 E
+e b/133 pipe 212,132 E
+e b/134 pipe 211,132 E
+e b/135 pipe 210,132 E
+e b/136 pipe 210,144 E
+e b/137 pipe 210,145 E
+e b/138 pipe 210,146 E
+e b/139 pipe-to-ground 186,137 E
+e b/140 pipe-to-ground 178,137 W
+e b/141 pipe-to-ground 192,131 E
+e b/142 pipe-to-ground 188,131 W
+e b/143 pipe-to-ground 199,131 E
+e b/144 pipe-to-ground 194,131 W
+e b/145 pipe-to-ground 206,131 E
+e b/146 pipe-to-ground 201,131 W
+e b/147 pipe-to-ground 218,132 E
+e b/148 pipe-to-ground 208,132 W
+e b/149 pipe-to-ground 227,132 E
+e b/150 pipe-to-ground 222,132 W
+e b/151 pipe-to-ground 220,120
+e b/152 pipe-to-ground 220,130 S
+e b/153 pipe-to-ground 228,119 E
+e b/154 pipe-to-ground 223,119 W
+e b/155 pipe-to-ground 235,119 E
+e b/156 pipe-to-ground 230,119 W
+e b/157 pipe-to-ground 242,119 E
+e b/158 pipe-to-ground 237,119 W
+e b/159 pipe-to-ground 182,148 S
+e b/160 pipe-to-ground 182,139
+e b/161 pipe-to-ground 191,149 E
+e b/162 pipe-to-ground 183,149 W
+e b/163 pipe-to-ground 201,149 E
+e b/164 pipe-to-ground 193,149 W
+e b/165 pipe-to-ground 211,149 E
+e b/166 pipe-to-ground 203,149 W
+e b/167 pipe 186,132 E
+e b/168 pipe 187,132 E
+e b/169 pipe 187,133 E
+e b/170 pipe 187,134 E
+e b/171 pipe 187,135 E
+e b/172 pipe 187,136 E
+e b/173 pipe 187,137 E
+e b/174 pipe 177,137 E
+e b/175 pipe 177,136 E
+e b/176 pipe 193,132 E
+e b/177 pipe 193,131 E
+e b/178 pipe 187,131 E
+e b/179 pipe 200,132 E
+e b/180 pipe 200,131 E
+e b/181 pipe 207,132 E
+e b/182 pipe 207,131 E
+e b/183 pipe 221,132 E
+e b/184 pipe 220,132 E
+e b/185 pipe 219,132 E
+e b/186 pipe 228,132 E
+e b/187 pipe 222,119 E
+e b/188 pipe 221,119 E
+e b/189 pipe 220,119 E
+e b/190 pipe 220,131 E
+e b/191 pipe 229,119 E
+e b/192 pipe 236,119 E
+e b/193 pipe 243,119 E
+e b/194 pipe 182,149 E
+e b/195 pipe 182,138 E
+e b/196 pipe 181,138 E
+e b/197 pipe 180,138 E
+e b/198 pipe 179,138 E
+e b/199 pipe 178,138 E
+e b/200 pipe 177,138 E
+e b/201 pipe 192,149 E
+e b/202 pipe 202,149 E
+e b/203 pipe 212,149 E
+e b/204 pipe-to-ground 212,113
+e b/205 pipe-to-ground 212,123 S
+e b/206 pipe-to-ground 212,124
+e b/207 pipe-to-ground 212,134 S
+e b/208 pipe 212,112 E
+e b/209 pipe 212,135 E
+e b/210 pipe 212,136 E
+e b/211 pipe 213,136 E
+e b/212 transport-belt 228,129 W
+e b/213 transport-belt 227,129 W
+e b/214 transport-belt 226,129 W
+e b/215 transport-belt 225,129 W
+e b/216 transport-belt 224,129 W
+e b/217 transport-belt 223,129
+e b/218 transport-belt 223,128
+e b/219 transport-belt 223,127
+e b/220 transport-belt 223,126
+e b/221 transport-belt 223,125 E
+e b/222 transport-belt 224,125 E
+e b/223 transport-belt 225,125 E
+e b/224 transport-belt 226,125 E
+e b/225 transport-belt 227,125 E
+e b/226 transport-belt 228,125 E
+e b/227 transport-belt 229,125 E
+e b/228 transport-belt 230,125 E
+e b/229 transport-belt 231,125 E
+e b/230 transport-belt 232,125 E
+e b/231 transport-belt 233,125 E
+e b/232 transport-belt 234,125 E
+e b/233 transport-belt 235,125 E
+e b/234 transport-belt 236,125 E
+e b/235 transport-belt 237,125 E
+e b/236 transport-belt 238,125 E
+e b/237 transport-belt 239,125 E
+e b/238 transport-belt 240,125 E
+e b/239 transport-belt 241,125 E
+e b/240 transport-belt 242,125 E
+e b/241 long-handed-inserter 223,123 S
+e b/242 long-handed-inserter 228,123 S
+e b/243 long-handed-inserter 235,123 S
+e b/244 long-handed-inserter 242,123 S
+e b/245 long-handed-inserter 223,131 S
+e b/246 long-handed-inserter 228,131 S
+e b/247 pipe-to-ground 172,133
+e b/248 pipe-to-ground 172,143 S
+e b/249 pipe-to-ground 183,131 E
+e b/250 pipe-to-ground 178,131 W
+e b/251 pipe-to-ground 189,130 E
+e b/252 pipe-to-ground 185,130 W
+e b/253 pipe-to-ground 196,130 E
+e b/254 pipe-to-ground 191,130 W
+e b/255 pipe-to-ground 203,130 E
+e b/256 pipe-to-ground 198,130 W
+e b/257 pipe-to-ground 180,155 E
+e b/258 pipe-to-ground 173,155 W
+e b/259 pipe-to-ground 172,154 S
+e b/260 pipe-to-ground 172,146
+e b/261 pipe-to-ground 189,157 E
+e b/262 pipe-to-ground 182,157 W
+e b/263 pipe-to-ground 199,157 E
+e b/264 pipe-to-ground 191,157 W
+e b/265 pipe-to-ground 209,157 E
+e b/266 pipe-to-ground 201,157 W
+e b/267 pipe 177,132 E
+e b/268 pipe 176,132 E
+e b/269 pipe 175,132 E
+e b/270 pipe 174,132 E
+e b/271 pipe 173,132 E
+e b/272 pipe 172,132 E
+e b/273 pipe 172,144 E
+e b/274 pipe 172,145 E
+e b/275 pipe 184,132 E
+e b/276 pipe 184,131 E
+e b/277 pipe 177,131 E
+e b/278 pipe 191,132 E
+e b/279 pipe 190,132 E
+e b/280 pipe 190,131 E
+e b/281 pipe 190,130 E
+e b/282 pipe 184,130 E
+e b/283 pipe 198,132 E
+e b/284 pipe 197,132 E
+e b/285 pipe 197,131 E
+e b/286 pipe 197,130 E
+e b/287 pipe 205,132 E
+e b/288 pipe 204,132 E
+e b/289 pipe 204,131 E
+e b/290 pipe 204,130 E
+e b/291 pipe 181,155 E
+e b/292 pipe 172,155 E
+e b/293 pipe 191,155 E
+e b/294 pipe 190,155 E
+e b/295 pipe 190,156 E
+e b/296 pipe 190,157 E
+e b/297 pipe 181,157 E
+e b/298 pipe 181,156 E
+e b/299 pipe 201,155 E
+e b/300 pipe 200,155 E
+e b/301 pipe 200,156 E
+e b/302 pipe 200,157 E
+e b/303 pipe 211,155 E
+e b/304 pipe 210,155 E
+e b/305 pipe 210,156 E
+e b/306 pipe 210,157 E
+e b/307 medium-electric-pole 226,120
+e b/308 medium-electric-pole 226,130
+e b/309 medium-electric-pole 239,121
+e b/310 medium-electric-pole 232,123
+e b/311 medium-electric-pole 210,130
+e b/312 medium-electric-pole 196,131
+e b/313 medium-electric-pole 182,131
+e b/314 medium-electric-pole 197,147
+e b/315 medium-electric-pole 247,118
+e b/316 medium-electric-pole 187,147
+e b/317 medium-electric-pole 207,147
+e b/318 medium-electric-pole 170,151
+e b/319 medium-electric-pole 179,151
+e b/320 medium-electric-pole 196,147
+e b/321 medium-electric-pole 206,147
+e b/322 medium-electric-pole 196,138
+e b/323 medium-electric-pole 188,130
+e b/324 medium-electric-pole 205,131
+e b/325 medium-electric-pole 219,130
+e b/326 medium-electric-pole 231,123

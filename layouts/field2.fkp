@@ -1,0 +1,76 @@
+fkp 3 field2
+inst b literal origin 0,0 rot 0
+w 0 copper b/62 b/67
+w 0 copper b/62 b/68
+w 0 copper b/63 b/68
+w 0 copper b/64 b/65
+w 0 copper b/65 b/66
+w 0 copper b/66 b/67
+e b/1 pumpjack 186,234
+e b/2 pumpjack 176,236
+e b/3 pumpjack 168,239
+e b/4 pumpjack 192,238
+e b/5 pumpjack 176,241 E
+e b/6 pumpjack 186,240 E
+e b/7 pumpjack 173,244 W
+e b/8 pipe-to-ground 188,240 S
+e b/9 pipe-to-ground 188,233
+e b/10 pipe-to-ground 179,242 W
+e b/11 pipe-to-ground 187,242 E
+e b/12 pipe-to-ground 171,244 W
+e b/13 pipe-to-ground 177,244 E
+e b/14 pipe-to-ground 178,235
+e b/15 pipe-to-ground 178,241 S
+e b/16 pipe-to-ground 195,163
+e b/17 pipe-to-ground 195,173 S
+e b/18 pipe-to-ground 195,174
+e b/19 pipe-to-ground 195,184 S
+e b/20 pipe-to-ground 195,185
+e b/21 pipe-to-ground 195,195 S
+e b/22 pipe-to-ground 195,196
+e b/23 pipe-to-ground 195,206 S
+e b/24 pipe-to-ground 195,207
+e b/25 pipe-to-ground 195,217 S
+e b/26 pipe-to-ground 195,218
+e b/27 pipe-to-ground 195,228 S
+e b/28 pipe 193,236
+e b/29 pipe 193,235
+e b/30 pipe 193,234
+e b/31 pipe 193,233
+e b/32 pipe 193,232
+e b/33 pipe 192,232
+e b/34 pipe 191,232
+e b/35 pipe 190,232
+e b/36 pipe 189,232
+e b/37 pipe 188,232
+e b/38 pipe 187,232
+e b/39 pipe 188,241
+e b/40 pipe 178,242
+e b/41 pipe 188,242
+e b/42 pipe 171,243
+e b/43 pipe 170,243
+e b/44 pipe 170,244
+e b/45 pipe 178,244
+e b/46 pipe 178,243
+e b/47 pipe 169,237
+e b/48 pipe 170,237
+e b/49 pipe 170,238
+e b/50 pipe 170,239
+e b/51 pipe 170,240
+e b/52 pipe 170,241
+e b/53 pipe 170,242
+e b/54 pipe 177,234
+e b/55 pipe 178,234
+e b/56 pipe 195,162
+e b/57 pipe 195,229
+e b/58 pipe 195,230
+e b/59 pipe 195,231
+e b/60 pipe 194,231
+e b/61 pipe 193,231
+e b/62 medium-electric-pole 172,240
+e b/63 medium-electric-pole 188,238
+e b/64 medium-electric-pole 165,207
+e b/65 medium-electric-pole 165,216
+e b/66 medium-electric-pole 169,224
+e b/67 medium-electric-pole 169,233
+e b/68 medium-electric-pole 181,240

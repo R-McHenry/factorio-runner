@@ -1,0 +1,29 @@
+fkp 3 rport_in
+inst b literal origin 0,0 rot 0
+e b/1 splitter 109,29 E
+e b/2 transport-belt 110,28
+e b/3 transport-belt 110,27
+e b/4 underground-belt 110,26 ug=in
+e b/5 underground-belt 110,24 ug=out
+e b/6 splitter 113,35 E
+e b/7 transport-belt 114,35 S
+e b/8 transport-belt 114,36 E
+e b/9 transport-belt 115,36
+e b/10 underground-belt 115,35 ug=in
+e b/11 underground-belt 115,32 ug=out
+e b/12 transport-belt 115,31
+e b/13 underground-belt 115,30 ug=in
+e b/14 underground-belt 115,28 ug=out
+e b/15 transport-belt 115,27
+e b/16 underground-belt 115,26 ug=in
+e b/17 underground-belt 115,24 ug=out
+e b/18 splitter 121,37 E
+e b/19 transport-belt 122,36
+e b/20 underground-belt 122,35 ug=in
+e b/21 underground-belt 122,32 ug=out
+e b/22 transport-belt 122,31
+e b/23 underground-belt 122,30 ug=in
+e b/24 underground-belt 122,28 ug=out
+e b/25 transport-belt 122,27
+e b/26 underground-belt 122,26 ug=in
+e b/27 underground-belt 122,24 ug=out

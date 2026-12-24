@@ -1,0 +1,94 @@
+fkp 3 joints
+inst b literal origin 0,0 rot 0
+e b/1 pipe 200,111
+e b/2 pipe 212,111
+e b/3 pipe 195,161
+e b/4 transport-belt 171,72 W
+e b/5 transport-belt 170,72 S
+e b/6 transport-belt 171,74 W
+e b/7 transport-belt 170,74
+e b/8 transport-belt 171,73 W
+e b/9 transport-belt 170,73 W
+e b/10 transport-belt 169,73 W
+e b/11 transport-belt 168,73 W
+e b/12 transport-belt 167,73 W
+e b/13 transport-belt 166,73 W
+e b/14 underground-belt 165,73 W ug=in
+e b/15 underground-belt 163,73 W ug=out
+e b/16 transport-belt 162,73 W
+e b/17 underground-belt 161,73 W ug=in
+e b/18 underground-belt 159,73 W ug=out
+e b/19 transport-belt 158,73 W
+e b/20 transport-belt 157,73 W
+e b/21 transport-belt 156,73 W
+e b/22 transport-belt 155,73 W
+e b/23 transport-belt 154,73 W
+e b/24 transport-belt 153,73 W
+e b/25 transport-belt 152,73 W
+e b/26 transport-belt 151,73 W
+e b/27 transport-belt 150,73 W
+e b/28 transport-belt 149,73 W
+e b/29 transport-belt 148,73 W
+e b/30 transport-belt 147,73 W
+e b/31 transport-belt 146,73 W
+e b/32 transport-belt 145,73 W
+e b/33 transport-belt 144,73 W
+e b/34 transport-belt 143,73 W
+e b/35 transport-belt 142,73 W
+e b/36 transport-belt 141,73 W
+e b/37 transport-belt 140,73 W
+e b/38 transport-belt 139,73 W
+e b/39 transport-belt 138,73 W
+e b/40 transport-belt 137,73 W
+e b/41 transport-belt 136,73 W
+e b/42 transport-belt 135,73 W
+e b/43 transport-belt 134,73 W
+e b/44 transport-belt 133,73 W
+e b/45 transport-belt 132,73 W
+e b/46 transport-belt 131,73 W
+e b/47 transport-belt 130,73 W
+e b/48 transport-belt 129,73 W
+e b/49 transport-belt 128,73 W
+e b/50 transport-belt 127,73 W
+e b/51 transport-belt 126,73 W
+e b/52 transport-belt 125,73 W
+e b/53 transport-belt 124,73 W
+e b/54 transport-belt 123,73 W
+e b/55 transport-belt 122,73 W
+e b/56 transport-belt 121,73 W
+e b/57 transport-belt 120,73 W
+e b/58 transport-belt 119,73 W
+e b/59 transport-belt 118,73 W
+e b/60 transport-belt 117,73 W
+e b/61 transport-belt 116,73 W
+e b/62 transport-belt 115,73 W
+e b/63 transport-belt 114,73 W
+e b/64 transport-belt 113,73 W
+e b/65 inserter 115,72 S
+e b/66 inserter 115,74
+e b/67 inserter 118,72 S
+e b/68 inserter 118,74
+e b/69 inserter 121,72 S
+e b/70 inserter 121,74
+e b/71 inserter 124,72 S
+e b/72 inserter 124,74
+e b/73 inserter 127,72 S
+e b/74 inserter 127,74
+e b/75 inserter 130,72 S
+e b/76 inserter 130,74
+e b/77 inserter 133,72 S
+e b/78 inserter 133,74
+e b/79 inserter 136,72 S
+e b/80 inserter 136,74
+e b/81 inserter 139,72 S
+e b/82 inserter 139,74
+e b/83 inserter 142,72 S
+e b/84 inserter 142,74
+e b/85 inserter 145,72 S
+e b/86 inserter 145,74
+e b/87 inserter 148,72 S
+e b/88 inserter 148,74
+e b/89 inserter 151,72 S
+e b/90 inserter 151,74
+e b/91 inserter 154,72 S
+e b/92 inserter 154,74

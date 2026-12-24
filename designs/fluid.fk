@@ -1,0 +1,7 @@
+# an assembling machine that takes one fluid, by its north edge
+module FluidAsm<entity = assembling-machine-2, recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port in1: in @m.fluid1
+}
