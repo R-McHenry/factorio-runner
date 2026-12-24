@@ -26,7 +26,7 @@ def camp():
     l=G("gleba_camp"); l.add("roboport",259,-231); l.add("cargo-landing-pad",267,-222,"N")
     for x in (262,263,264,265): l.add(ST,x,-229)
     for y in (-240,-243):
-        l.add("boiler",BX,y,"E"); l.hand(261,y,"W",kind="burner-inserter"); req(l,260,y,{"jelly":100,"yumako-mash":100,"solid-fuel":50}); req(l,260,y+1,{"spoilage":100}); k=l.hand(261,y+1,"W",kind="burner-inserter",connect_to_logistic_network="true",logistic_condition=cond("spoilage",">",800))
+        l.add("boiler",BX,y,"E"); l.hand(261,y,"W",kind="burner-inserter"); req(l,260,y,{"jelly":100,"yumako-mash":100,"solid-fuel":50}); req(l,260,y+1,{"spoilage":20}); k=l.hand(261,y+1,"W",kind="burner-inserter",connect_to_logistic_network="true",logistic_condition=cond("spoilage",">",800))
         for x in (266,271): l.add("steam-engine",x,y,"E")
     l.add("offshore-pump",253,-240,"W"); pipes(l,(254,-240),(254,-238),(262,-238))
     l.req(255,-232,{"construction-robot":20}); hand(l,256,-232,"W")
@@ -38,15 +38,17 @@ def towers():
         l.add("agricultural-tower",x,y); req(l,x+3,y-1,{s+"-seed":10}); hand(l,x+2,y-1,"E"); hand(l,x+2,y+1,"W"); l.add(P,x+3,y+1); l.pole(x+3,y)
     l.save()
 def works():
-    l=G("gleba_works")
+    """gleba_works: what makes nutrients out of fruit; gleba_eggs: the breeder and the pack maker, laid only when bioflux flows (they would eat the first nutrients)"""
+    l=G("gleba_works"); lw=l; le=G("gleba_eggs")
     rows=[("pentapod-egg",{"nutrients":40,"pentapod-egg":2},("pentapod-egg",30)),("agricultural-science-pack",{"bioflux":4,"pentapod-egg":3,"nutrients":10},("agricultural-science-pack",2000)),
           ("nutrients-from-bioflux",{"bioflux":15,"nutrients":10},("nutrients",150)),("bioflux",{"yumako-mash":45,"jelly":36,"nutrients":10},("bioflux",150)),
           ("yumako-processing",{"yumako":60,"nutrients":10},("yumako-mash",1200)),("jellynut-processing",{"jellynut":60,"nutrients":10},("jelly",1200))]
     for i,(r,it,lim) in enumerate(rows):
-        x=258+4*i; l.add(BC,x,R0,"N",recipe=r); req(l,x-1,R0+3,it); hand(l,x-1,R0+2,"S"); hand(l,x+1,R0+2,"N",limit=lim); l.add(P,x+1,R0+3); l.pole(x+2,R0+2)
+        l=le if i<2 else lw; x=258+4*i; l.add(BC,x,R0,"N",recipe=r); req(l,x-1,R0+3,it); hand(l,x-1,R0+2,"S"); hand(l,x+1,R0+2,"N",limit=lim); l.add(P,x+1,R0+3); l.pole(x+2,R0+2)
+    l=le
     # the breeder's eggs go first back to its own chest; what is over is trashed from there to the net (else the pack maker eats the last egg)
     l.hand(258,R0+3,"E",kind=F,only=["pentapod-egg"])
-    l.add("offshore-pump",254,R0+5,"W"); pipes(l,(255,R0+5),(255,R0-2),(257,R0-2))
+    l.add("offshore-pump",254,R0+5,"W"); pipes(l,(255,R0+5),(255,R0-2),(257,R0-2)); l.save(); l=lw
     # the start and every restart: nutrients out of spoilage; and the maker of the chambers themselves
     for i,(r,it,lim) in enumerate((("nutrients-from-spoilage",{"spoilage":100},("nutrients",60)),("biochamber",{"iron-plate":20,"electronic-circuit":5,"nutrients":5,"pentapod-egg":1,"landfill":1},("biochamber",1)))):
         x=277; y=-243+5*i; l.add(A2,x,y,recipe=r); req(l,x+3,y-1,it); hand(l,x+2,y-1,"E"); hand(l,x+2,y+1,"W",limit=lim); l.add(P,x+3,y+1); l.pole(x+3,y)

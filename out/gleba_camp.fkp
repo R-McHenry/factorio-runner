@@ -8,14 +8,14 @@ e gleba_camp/6 storage-chest -49,-295
 e gleba_camp/7 boiler -52,-306 E
 e gleba_camp/8 burner-inserter -53,-306 W
 e gleba_camp/9 requester-chest -54,-306 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"jelly","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"yumako-mash","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"solid-fuel","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e gleba_camp/10 requester-chest -54,-305 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"spoilage","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e gleba_camp/10 requester-chest -54,-305 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"spoilage","quality":"normal"}],"index":1}],"trash_not_requested":true}'
 e gleba_camp/11 burner-inserter -53,-305 W connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":800,"first_signal":{"name":"spoilage","type":"item"}}'
 e gleba_camp/12 steam-engine -48,-306 E
 e gleba_camp/13 steam-engine -43,-306 E
 e gleba_camp/14 boiler -52,-309 E
 e gleba_camp/15 burner-inserter -53,-309 W
 e gleba_camp/16 requester-chest -54,-309 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"jelly","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"yumako-mash","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"solid-fuel","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e gleba_camp/17 requester-chest -54,-308 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"spoilage","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e gleba_camp/17 requester-chest -54,-308 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"spoilage","quality":"normal"}],"index":1}],"trash_not_requested":true}'
 e gleba_camp/18 burner-inserter -53,-308 W connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":800,"first_signal":{"name":"spoilage","type":"item"}}'
 e gleba_camp/19 steam-engine -48,-309 E
 e gleba_camp/20 steam-engine -43,-309 E
