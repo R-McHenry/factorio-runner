@@ -50,7 +50,7 @@ def trains():
     """every train: where it goes, what it does, what it holds; and what lies at the stations"""
     st = {0: "on the way", 1: "no schedule", 2: "no path", 3: "arriving", 4: "at signal wait", 5: "signal", 6: "waits", 7: "manual", 8: "manual", 9: "dest full"}
     for g, s, t, c, x, y in sorted(jl("""R={} for _,t in pairs(game.train_manager.get_trains{}) do local c={} for _,x in pairs(t.get_contents()) do c[x.name]=x.count end for n,a in pairs(t.get_fluid_contents()) do c[n]=math.floor(a) end
-     local s=t.get_schedule() local r=s.get_record{schedule_index=s.current} R[#R+1]={s.group or '-',r and r.station or '?',t.state,c,math.floor(t.front_stock.position.x),math.floor(t.front_stock.position.y)} end""")): print(f"   {g:20s} -> {s:18s} {st.get(t, t)} {c} at {x},{y}")
+     local s=t.get_schedule() local r=s.get_record{schedule_index=s.current} R[#R+1]={s.group or '-',r and r.station or '?',t.state,c,math.floor(t.front_stock.position.x),math.floor(t.front_stock.position.y)} end"""), key=str): print(f"   {g:20s} -> {s:18s} {st.get(t, t)} {c} at {x},{y}")
 def stations():
     q = """R={} for _,e in pairs(S.find_entities_filtered{name='train-stop'}) do if e.backer_name~='Depot' then local n=e.position.y<53 local y0=n and e.position.y or e.position.y-32 local b={} for _,c in pairs(S.find_entities_filtered{type={'container','logistic-container'},area={{e.position.x-6,y0},{e.position.x+6,y0+32}}}) do for _,i in pairs(c.get_inventory(1).get_contents()) do b[i.name]=(b[i.name] or 0)+i.count end end R[#R+1]={e.backer_name,b,e.trains_limit,e.trains_count} end end"""
     for n, b, l, c in sorted(jl(q), key=lambda r: r[0]): print(f"   {n:18s} limit {l} trains {c} {b}")
