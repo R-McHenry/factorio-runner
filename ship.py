@@ -66,7 +66,7 @@ def station():
         for y in (9,13): w.put('solar-panel',x,y)
     w.floor|=box(-5,-5,4,4)|box(-1,5,0,8)|box(-1,12,1,12)|box(7,12,8,12); w.solid()
     return w
-def ship():
+def ship(wings=(9,13,-16,-12)):
     """flies to the next planet: guns all round the hub with a hand each, chunks in by two short belts, fuel, oxidizer and rounds made aboard"""
     w=Deck(); CH=lambda k:f'{k}-asteroid-chunk'; COL=lambda k:{'chunk-filter':[{'index':1,'name':CH(k)}]}; MAG='firearm-magazine'
     # bow: four guns the hub feeds itself
@@ -92,10 +92,8 @@ def ship():
     w.put('chemical-plant',5,8,N,recipe='thruster-oxidizer'); w.hand(4,9,E); w.fport(5,7,'water'); w.fport(7,7,'nowd'); w.fport(5,11,'ox'); w.fport(7,11,'nowe')
     # flank guns, fed over a tile
     w.put('gun-turret',-9,3); w.hand(-6,3,W,only=MAG,n='long-handed-inserter')
-    for x in (9,13):
-        for y in (-4,-1,2,5): w.put('solar-panel',x,y)
-    for x in (-16,-12):
-        for y in (-3,0,3): w.put('solar-panel',x,y)
+    for x in wings:
+        for y in ((-4,-1,2,5) if x>0 else (-3,0,3)): w.put('solar-panel',x,y)
     T1,T2=(-6,13),(2,13)
     for x,y in (T1,T2): w.put('thruster',x,y,N); w.fport(x-1,y,'fuel'); w.fport(x+4,y,'ox'); w.fport(x+4,y+2,'fuel'); w.fport(x-1,y+2,'ox')
     w.strict=True; B=(-12,-4,16,16)
