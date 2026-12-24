@@ -1992,15 +1992,15 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h78: paste fast-inserter @49,95 E ghosts
-  when built h78
+  h95: paste fast-inserter @49,95 E ghosts
+  when built h95
   when have rocket-silo >= 1
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h79: paste fast-inserter @49,95 E ghosts
-  when built h79
+  h96: paste fast-inserter @49,95 E ghosts
+  when built h96
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   si: paste out/silo.fkp @0,0 ghosts

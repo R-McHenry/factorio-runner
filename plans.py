@@ -161,15 +161,26 @@ def stage10(hours):      # real: the platform's goods, the flights, the pad, the
     block("panels need a technology: packs laid into the labs", [G("front.lua solar-energy"), G("labs.lua automation-science-pack=252 logistic-science-pack=252"), "  at +12m", G("labs.lua automation-science-pack=90 logistic-science-pack=90")]),
     block("goods for the platform", [G("cap.lua at=20,98 item=stone-brick n=60"), "  carry stone 50 in @19,98"], mkx("cargo-landing-pad", 1, 5, steel_plate=25, processing_unit=10, concrete=200), paste("pad", "pa"),
         mkx("assembling-machine-1", 3, 3, iron_plate=9, iron_gear_wheel=5, electronic_circuit=3), mkx("assembling-machine-2", 3, 3, assembling_machine_1=1, iron_gear_wheel=5, electronic_circuit=3, steel_plate=2),
-        mkx("iron-stick", 48, 1, iron_plate=1), mkx("medium-electric-pole", 12, 3, iron_stick=4, steel_plate=2, copper_cable=2), mkx("gun-turret", 6, 3, iron_gear_wheel=10, copper_plate=10, iron_plate=20), GEARS(), ["  when have stone-brick >= 20"], mkx("electric-furnace", 2, 3, steel_plate=10, advanced_circuit=5, stone_brick=10),
-        mkx("space-platform-starter-pack", 1, 4, steel_plate=20, processing_unit=20, space_platform_foundation=60), ["  when research solar-energy"], mkx("solar-panel", 8, 5, copper_plate=5, steel_plate=5, electronic_circuit=15), GEARS(), ["  request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20"],
+        mkx("iron-stick", 48, 1, iron_plate=1), mkx("medium-electric-pole", 12, 3, iron_stick=4, steel_plate=2, copper_cable=2), GEARS(), ["  when have iron-gear-wheel >= 120"], mkx("gun-turret", 6, 3, iron_gear_wheel=10, copper_plate=10, iron_plate=20), GEARS(), ["  when have stone-brick >= 20"], mkx("electric-furnace", 2, 3, steel_plate=10, advanced_circuit=5, stone_brick=10),
+        mkx("space-platform-starter-pack", 1, 4, steel_plate=20, processing_unit=20, space_platform_foundation=60), ["  when research solar-energy"], mkx("solar-panel", 8, 8, copper_plate=5, steel_plate=5, electronic_circuit=15), GEARS(), ["  request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20"],
         ["  when research space-platform"], mkx("asteroid-collector", 3, 4, processing_unit=5, electric_engine_unit=8, low_density_structure=20), mkx("crusher", 4, 4, steel_plate=10, electric_engine_unit=10, low_density_structure=20), GEARS()),
     ["on sup repeat 30s when made space-platform-starter-pack >= 1 do " + G("supply.lua").strip(), "on wir repeat 1m when research space-platform do " + G("wireup.lua surface=platform-1").strip(), "on col repeat 1m when research space-platform do " + G("collect.lua -3=carbonic+oxide 2=metallic").strip()],
     block("the platform's layouts", ["  when research space-platform", "  at +1m"], PASTE),
     block("packs down, labs", ["  when built pa", "  request @38,46 cargo-landing-pad space-science-pack=504", "  when have space-science-pack >= 50", "  save s10", "  when have space-science-pack >= 504", G("front.lua logistic-system space-platform-thruster"), G("labs.lua automation-science-pack=504 logistic-science-pack=504 chemical-science-pack=504 space-science-pack=504"), "  when research logistic-system", "  save s11"]),
     ]
+def stage10b(hours, mark, save):      # picks stage 10 up from a save, from the line MARK of its goods on
+    a = stage10(hours); o = ["from " + save]
+    for b in a:
+        s = str(b)
+        if "panels need" in s: continue
+        if "goods for the platform" in s: j = next(k for k, x in enumerate(b) if mark in x); b = [b[0]] + GEARS() + b[j:]
+        if "packs down" in s: b = [x for x in b if "built pa" not in x]
+        o += b
+    return o + [f"end +{int(hours * 60)}m", ""]
 PASTE = [f"  o{n}: paste out/orb{n}.fkp @0,0 ghosts on platform-1" for n in "gabc"]
 H10 = float(os.environ.get("H10", "14"))
+B10 = os.environ.get("B10", "iron-gear-wheel >= 120,q3").split(",")
+open(os.path.join(HERE, "s10b.plan"), "w").write("\n".join(stage10b(H10, *B10)))
 open(os.path.join(HERE, "s10.plan"), "w").write("\n".join(["from s9"] + sum(stage10(H10), []) + [f"end +{int(H10 * 60)}m", ""]))
 H9 = float(os.environ.get("H9", "7"))
 plan("s9", "s8", stage9(H9), f"{int(H9 * 60)}m")
