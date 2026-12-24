@@ -59,6 +59,7 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   when research planet-discovery-fulgora
   when have refined-concrete >= 200 and have electric-engine-unit >= 200 and have transport-belt >= 80
   goods: game --file lua/cargo.lua on=swift list=2 from=nauvis {{add(CAMP,LATER)}}
+  when research physical-projectile-damage-4 and research weapon-shooting-speed-4
   sail: game --file lua/route.lua name=swift nauvis:spidertron>0,loaded,firearm-magazine>1000 fulgora:spidertron<1,quiet>1800
   save s10a
   when arrived scout

@@ -35,10 +35,10 @@ e gleba_works/33 fast-inserter -35,-305 E
 e gleba_works/34 fast-inserter -35,-303 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"biochamber","type":"item"}}'
 e gleba_works/35 passive-provider-chest -34,-303
 e gleba_works/36 medium-electric-pole -34,-304
-e gleba_works/37 medium-electric-pole -50,-316
-w 0 copper gleba_works/6 gleba_works/37
-w 0 copper gleba_works/12 gleba_works/6
-w 0 copper gleba_works/18 gleba_works/12
-w 0 copper gleba_works/24 gleba_works/18
-w 0 copper gleba_works/30 gleba_works/24
-w 0 copper gleba_works/36 gleba_works/30
+e gleba_works/37 medium-electric-pole -42,-303
+w 0 copper gleba_works/36 gleba_works/37
+w 0 copper gleba_works/30 gleba_works/36
+w 0 copper gleba_works/24 gleba_works/30
+w 0 copper gleba_works/18 gleba_works/24
+w 0 copper gleba_works/12 gleba_works/18
+w 0 copper gleba_works/6 gleba_works/12

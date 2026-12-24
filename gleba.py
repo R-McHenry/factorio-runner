@@ -48,11 +48,11 @@ def works():
     l=le
     # the breeder's eggs go first back to its own chest; what is over is trashed from there to the net (else the pack maker eats the last egg)
     l.hand(258,R0+3,"E",kind=F,only=["pentapod-egg"])
-    l.add("offshore-pump",254,R0+5,"W"); pipes(l,(255,R0+5),(255,R0-2),(257,R0-2)); l.save(); l=lw
+    l.add("offshore-pump",254,R0+5,"W"); pipes(l,(255,R0+5),(255,R0-2),(257,R0-2)); l=lw
     # the start and every restart: nutrients out of spoilage; and the maker of the chambers themselves
     for i,(r,it,lim) in enumerate((("nutrients-from-spoilage",{"spoilage":100},("nutrients",60)),("biochamber",{"iron-plate":20,"electronic-circuit":5,"nutrients":5,"pentapod-egg":1,"landfill":1},("biochamber",6)))):
         x=277; y=-243+5*i; l.add(A2,x,y,recipe=r); req(l,x+3,y-1,it); hand(l,x+2,y-1,"E"); hand(l,x+2,y+1,"W",limit=lim); l.add(P,x+3,y+1); l.pole(x+3,y)
-    l.save()
+    l.save(); le.save()
 def guard():
     l=L("gleba_guard")
     for x,y in ((-66,-322),(-52,-326),(-36,-326),(-20,-312),(-16,-296),(-30,-284),(-66,-300),(-66,-284),(-50,-280),(-82,-392),(-66,-394),(-84,-376),(-82,-364),(-56,-388),(-54,-364),(-70,-350),(-24,-250),(-2,-256),(2,-236),(-18,-230)): l.add("gun-turret",x,y,"N")

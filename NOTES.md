@@ -11,13 +11,30 @@ green (quality-module), epic needs Gleba's packs too.
 | s03 | copper row, mall, red and green packs, 4 labs | 0h53 |
 | s04 | steel, brick, stone, ten labs, assembling-machine-2 | 1h21 |
 | s05 | oil, plastic, sulfur, red circuits, blue packs (first at 2h27) | 2h27 |
-| s06 | blue research to logistic robotics, provider chests | researched by 5h50; being replayed after a mall fix |
+| s06 | blue research to logistic robotics, provider chests | 5h50 |
+| s07 | advanced oil, lubricant, acid, rocket fuel, processing units, robot frames, low density structure, steel, circuit block | done |
+| s07b | iron from the east field (the home iron was running out) | 8h23 |
+| s07c | copper from the far west field, taps, rocket fuel; the forts that guard the mine | being replayed (see "The west mine") |
 
-No quality item has been made yet.
+No quality item has been made in the real run yet.
 
-## Only drawn, not yet run
-- s07: advanced oil, lubricant, acid, rocket fuel, processing units, robot frames, low density structure, steel line, circuit block, steam tanks.
-- s08: silo, starter pack, a small station for white packs, landing pad.
+## Drawn, and partly tried on a free bench (`.game/bench`: goods given, technologies known)
+- s07d the west mine doubled; s08 silo and station; s09 requester chests and the east street; s10 ship and Fulgora; s11 Fulgora at work; s12 Gleba. None of these has been finished in the real run.
+- Fulgora works, one hour on the bench: 141 electromagnetic packs, 3 electromagnetic plants, 100 rocket parts; quality modules in the scrap recyclers gave
+  uncommon and rare goods, a few epic, one legendary processing unit.
+- Fulgora landing (`bland.plan`): the drop, the camp, the robots, the scrap works, all built from the ship's cargo.
+- Gleba works (`gleba.py`), 40 minutes on the bench: 720 agricultural packs. It needs: whole plots of soil (3x3 of the right tile, not just its centre), jelly and mash
+  burnt in the boilers so that every fruit is processed for its seeds, the breeder's eggs led back to its own chest first, and the egg machines laid only when bioflux flows.
+
+## The west mine (what went wrong, and the way round)
+- Home copper wore out at about 14 h. The far west field (8.6 million) lies between nests at (-415,160) and (-470,270).
+- Without guard: lost in minutes. With 20 turrets loaded by hand orders: stood about an hour, 360 killed, then lost.
+- Turrets set ever nearer to the nests: small worms reach further (25) than gun turrets (18) and killed all forty construction robots.
+- Now: ten forts (iron chest, four hands, four turrets) out of the worms' reach, chests filled before the mine runs. Whether that holds is not yet known.
+
+## A decision to know about
+Some technologies on Fulgora and Gleba are learnt by a player's own hands taking a thing down. This run has no player character, and robots taking it down
+did not count on the bench. `lua/mined.lua` marks such a technology known, only once robots really took the thing down and everything before it is known.
 
 ## How to rebuild
 `./all.sh` writes every layout and plan (from s01.py ... in order). Then, with `python -m fk sim start --kickoff --folder .game/main`, play

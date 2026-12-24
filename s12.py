@@ -37,6 +37,8 @@ game --file spider.lua trash unrequested=yes unit=scout
 game --file lua/cargo.lua pad=gleba list=1 {LATER}
 f: paste out/gleba_far.fkp @0,0 ghosts force on gleba
 at +2m
+g: paste out/gleba_guard.fkp @0,0 ghosts force on gleba
+at +4m
 game --file lua/clear.lua on=gleba box=-100,-340,-8,-270
 game --file lua/clear.lua on=gleba box=-84,-392,-62,-373
 game --file lua/clear.lua on=gleba box=-8,-296,-3,-290
@@ -47,7 +49,6 @@ at +10m
 {learn("jellynut","jellystem",-4,-230,3)}
 t: paste out/gleba_towers.fkp @0,0 ghosts force on gleba
 w: paste out/gleba_works.fkp @0,0 ghosts force on gleba
-g: paste out/gleba_guard.fkp @0,0 ghosts force on gleba
 na: paste out/gleba_nest_a.fkp @0,0 ghosts force on gleba
 at +1m
 request @-34,-305 requester-chest steel-plate=20 electronic-circuit=6 spoilage=40 landfill=2 on gleba
@@ -67,8 +68,8 @@ at +6m
 when stands biochamber >= 4
 at +6m
 e: paste out/gleba_eggs.fkp @0,0 ghosts force on gleba'''.split("\n"))
-ON='''on fort repeat 2m when done na do game --file lua/fort.lua on=gleba n=60 low=20
-on arm repeat 3m when done g do game --file lua/arm.lua on=gleba n=10 low=5'''
+ON='''on fort repeat 1m when done na do game --file lua/fort.lua on=gleba n=60 low=20
+on arm repeat 30s when done g do game --file lua/arm.lua on=gleba n=10 low=5'''
 if __name__=="__main__":
     AB=",".join(w.replace("=",":") for w in CAMP.split())+",spidertron:1"
     plan("gland",'''# bench: the landing on Gleba alone (the ship moved there by hand, its hold filled free)
