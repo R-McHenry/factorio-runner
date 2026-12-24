@@ -201,7 +201,7 @@ def podE():
     """engines"""
     p = Plan("pod E")
     pod(p, 57, 12, {q: "engine-unit" for q in "NESW"}, {"steel-plate": 12, "iron-gear-wheel": 12, "pipe": 24},
-        [(2, -3, "E", "storage-chest"), (3, -2, "N", None), (-2, 3, "W", "storage-chest"), (-3, 2, "S", None)]); p.place()
+        [(2, -3, "E", "passive-provider-chest"), (3, -2, "N", None), (-2, 3, "W", "passive-provider-chest"), (-3, 2, "S", None)]); p.place()
 F_ = (57, 3)
 def podF():
     """rail works: rails, locomotives, wagons, and a west machine for stops and signals"""
@@ -209,7 +209,7 @@ def podF():
     pod(p, *F_, {"N": "rail", "E": "locomotive", "S": "cargo-wagon", "W": "train-stop"},
         {"steel-plate": 60, "stone": 20, "iron-stick": 20, "electronic-circuit": 20, "engine-unit": 40, "iron-gear-wheel": 20, "iron-plate": 40},
         [(2, -3, "E", "storage-chest", K("rail", 400)), (3, -2, "N", None, K("locomotive", 8)),
-         (-2, 3, "W", "storage-chest", K("cargo-wagon", 8)), (-3, 2, "S", None, K("train-stop", 10))],
+         (-2, 3, "W", "active-provider-chest", K("cargo-wagon", 8)), (-3, 2, "S", None, K("train-stop", 10))],
         poles=((2, -2), (-2, 2), (2, 2))); p.place()
 BASE["F"] = {"steel-plate": 60, "stone": 20, "iron-stick": 20, "electronic-circuit": 20, "engine-unit": 40, "iron-gear-wheel": 20, "iron-plate": 40}
 def iron_more():
@@ -223,5 +223,15 @@ def iron_more():
         p.ins(x, 33, N); p.add("stone-furnace", x, 31); p.ins(x, 30, N)
     p.belt([(4, 29), (21, 29)]); p.ins(22, 29, E); p.chest(23, 29, "passive-provider-chest")
     poles(p, [(5, 33), (11, 33), (17, 33), (22, 30)]); p.place()
+def iron_west(n=8):
+    """a second drill belt on the near iron: the four drills that stood off the ore, and four more"""
+    for y in (66, 70, 73, 84): decon(-4, y, -1, y+3, [DR])
+    p = Plan("iron west")
+    p.belt([(-12, 87), (-12, 62), (-6, 62)])
+    k = 0
+    for y in (73, 77, 80, 84, 70, 66):
+        for x, d in ((-15, E), (-11, W)):
+            if k < n: p.add(DR, x, y, d); k += 1
+    poles(p, [(-13, 69), (-13, 76), (-13, 83)]); p.place()
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); eval(a)

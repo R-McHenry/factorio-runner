@@ -50,3 +50,70 @@ def train(p, st, item, load, unload, fuel=("coal", 20), cond=None, wagon="cargo-
     rec = [{"station": load, "wait_conditions": cond or [{"type": "full", "compare_type": "and"}]},
            {"station": unload, "wait_conditions": [{"type": "empty", "compare_type": "and"}]}]
     p.sched.append({"locomotives": [ids[0], ids[3]], "schedule": {"records": rec, **({"group": group} if group else {})}})
+# ---------------- platforms. o counts tiles out from the rail (1 hand, 2 chest, 3 hand, 4 belt), t counts tiles back from the
+# dead end: front loco 1..7, wagon one 8..13, wagon two 15..20, rear loco 22..28
+import ground
+class Plat:
+    def __init__(s, st, west):
+        s.c, s.end, s.south, s.west = st["c"], st["end"], st["side"] == "s", west
+        s.out, s.inn = (W, E) if west else (E, W)
+        s.fwd, s.back = (S, N) if s.south else (N, S)       # fwd: toward the dead end
+    def x(s, o): return s.c-1-o if s.west else s.c+o
+    def y(s, t): return s.end-1-t if s.south else s.end+t
+    def at(s, o, t): return s.x(o), s.y(t)
+W1, W2 = (8, 9, 10, 12, 13), (15, 16, 17, 19, 20)
+def fl(*n): return dict(filters=[{"index": i+1, "name": q, "quality": "normal", "comparator": "="} for i, q in enumerate(n)], use_filters=True) if n else {}
+def unload(p, st, west, item=None, coal=False, hand="inserter", chest="wooden-chest", belt_from=21, belt_to=0, hand2=None):
+    """wagons -> chests -> a belt that runs toward the dead end and on. With coal=True the outermost slots take coal, feed both
+    locomotives, and lay coal on the belt's near lane"""
+    q = Plat(st, west); f = fl(item) if item else {}
+    for slots, pole in ((W1, 11), (W2, 18)):
+        for t in slots:
+            c = coal and t in (8, 20)
+            p.ins(*q.at(1, t), q.out, hand, **(fl("coal") if c else f)); p.chest(*q.at(2, t), chest)
+            if not c: p.ins(*q.at(3, t), q.out, hand2 or hand)
+        p.add("medium-electric-pole", *q.at(2, pole))
+    p.belt([q.at(4, belt_from), q.at(4, belt_to)])
+    if coal:
+        p.ins(*q.at(2, 7), q.fwd); p.chest(*q.at(2, 6), chest, bar=4); p.ins(*q.at(1, 6), q.inn); p.ins(*q.at(2, 5), q.fwd)
+        p.belt([q.at(2, 4), q.at(3, 4)]); p.add("medium-electric-pole", *q.at(3, 6))
+        p.ins(*q.at(2, 21), q.back); p.chest(*q.at(2, 22), chest, bar=4); p.ins(*q.at(1, 22), q.inn); p.add("medium-electric-pole", *q.at(3, 22))
+    return q
+def load(p, st, west, hand="inserter", chest="wooden-chest", belt=True, item=None, hand2=None, ends=(21, 8), toward=False):
+    """a belt along the platform -> chests -> wagons. The belt runs away from the dead end (toward=False) or to it"""
+    q = Plat(st, west); f = fl(item) if item else {}
+    for slots, pole in ((W1, 11), (W2, 18)):
+        for t in slots: p.ins(*q.at(3, t), q.inn, hand, **f); p.chest(*q.at(2, t), chest); p.ins(*q.at(1, t), q.inn, hand2 or hand)
+        p.add("medium-electric-pole", *q.at(2, pole))
+    return q
+def check_ground(p, verbose=True):
+    """pieces of a plan that would stand on water or a cliff"""
+    bad = []
+    for e in p.ents:
+        w, h = SZ.get(e["name"], (3, 3))[:2]
+        if "rail" in e["name"] and "signal" not in e["name"]: w = h = 3
+        x, y = e["position"]["x"], e["position"]["y"]
+        for i in range(math.floor(x-w/2), math.ceil(x+w/2)):
+            for j in range(math.floor(y-h/2), math.ceil(y+h/2)):
+                if ground.at(i, j) in (1, 2): bad.append((e["name"], x, y))
+    if bad and verbose: print(f"  ! {p.name}: {len(bad)} cells on water or cliff", sorted(set(bad))[:5])
+    return bad
+def smelter(p, st, ore_belts=("w", "e"), rows=12, y0=None, furnace="stone-furnace"):
+    """behind a south stub's dead end: each platform belt runs down between two columns of furnaces; plates run south on x c-10, c, c+10"""
+    c, y0 = st["c"], st["end"]
+    A = {"w": c-5, "e": c+5}
+    if "e" in ore_belts: p.belt([(c+4, y0), (c+5, y0), (c+5, y0+1)])
+    if "w" in ore_belts: p.belt([(c-5, y0), (c-5, y0+1)])
+    yb = y0+2*rows+3
+    for k in ore_belts:
+        b = A[k]
+        p.belt([(b, y0+2), (b, y0+1+2*rows)])
+        for r in range(rows):
+            y = y0+2+2*r
+            for s_ in (-1, 1):
+                d = W if s_ < 0 else E
+                p.ins(b+s_, y, d); p.add(furnace, b+2 if s_ > 0 else b-3, y); p.ins(b+4*s_, y, d)
+        for r in range(1, rows, 3):
+            y = y0+3+2*r
+            p.add("medium-electric-pole", b+(-1 if k == "w" else 1), y); p.add("medium-electric-pole", b+(4 if k == "w" else -4), y)
+    return yb
