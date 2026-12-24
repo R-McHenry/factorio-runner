@@ -1,7 +1,6 @@
 # O6b: o6 went on by hand (saves o6now); more copper to the white ring
 from o6now
 game --file lua/auto.lua x
-decon -116,-21,-115,-19
 [ at +1m
   paste out/full1.fkp @0,0 ghosts
 ]

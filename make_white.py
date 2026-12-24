@@ -11,7 +11,7 @@ W.pole(-94, -29)
 for p in (-121, -114, -107, -100, -93, -86, -79, -72, -65, -58): W.pole(p, -19); W.pole(p, -25)
 W.pole(-54, -19); W.pole(-49, -23); L.pole(-44, -18, tag="line")
 AM2 = "assembling-machine-2"
-HOLD = {"copper-plate": 160, "copper-cable": 15, "electronic-circuit": 150, "sulfur": 15, "steel-plate": 50, "engine-unit": 10, "iron-gear-wheel": 12, "iron-plate": 20, "advanced-circuit": 20, "stone": 14, "pipe": 8, "plastic-bar": 40, "iron-ore": 6, "stone-brick": 20}
+HOLD = {"copper-plate": 60, "copper-cable": 15, "electronic-circuit": 280, "sulfur": 15, "steel-plate": 40, "engine-unit": 6, "iron-gear-wheel": 12, "iron-plate": 20, "advanced-circuit": 32, "stone": 8, "pipe": 8, "plastic-bar": 40, "iron-ore": 6, "stone-brick": 20}
 W.limits.update(HOLD)
 def wet(u, rec, lim, tag):            # the machine stands in oil.fk; its hands here
     W.hand(*W.place(wn, u - 1, 1), "S", "fast-inserter", items=eats(rec), tag=tag)
@@ -27,7 +27,7 @@ for u, it, n in ((-115, "steel-plate", 50), (-116, "rocket-fuel", 30)): W.ask(ws
 dry(-74, "space-platform-foundation", 24, stock=100); dry(-84, "space-platform-starter-pack", stock=1)
 for u, rec, n in ((-67, "solar-panel", 20), (-81, "asteroid-collector", 6), (-91, "crusher", 6), (-88, "cargo-landing-pad", 1), (-98, "electric-furnace", 4), (-95, "thruster", 3), (-105, "cargo-bay", 1), (-102, "roboport", 4)): dry(u, rec, stock=n)
 # inside: what the purple and yellow packs are made of, and the packs; robots carry those to the core ring
-for u, rec, lim in ((-98, "iron-stick", 14), (-95, "rail", 40), (-91, "productivity-module", 4), (-88, "electric-furnace", 4), (-84, "production-science-pack", 8), (-77, "flying-robot-frame", 6), (-102, "utility-science-pack", 8), (-105, "copper-cable", 20)):
+for u, rec, lim in ((-98, "iron-stick", 7), (-95, "rail", 20), (-91, "productivity-module", 4), (-88, "electric-furnace", 4), (-84, "production-science-pack", 8), (-77, "flying-robot-frame", 6), (-102, "utility-science-pack", 8), (-105, "copper-cable", 20)):
     W.asm(wsi, u, rec, limit=lim, machine=AM2, second=True, kind="fast-inserter", tag="in." + rec)
 W.tap(ws, -86, "production-science-pack", 40); W.tap(ws, -79, "utility-science-pack", 40)
 # the silo: three hands, one for each thing a rocket part is made of

@@ -13,7 +13,7 @@ for x in (-48, -41, -34, -27, -20, -13): B.pole(x, 88)
 for x in (-34, -27, -20, -13): B.pole(x, BU - 2)
 B.pole(-6, 88)
 TURN = (-29, -25, -22, -18, -15)      # here blue's own ore is dug out and the core's drills next door stand idle: those five turn round and feed blue
-FE, CU, OF, OC = 210, 170, 200, 120      # one lane takes what the outside puts down: keep it under three quarters full
+FE, CU, OF, OC = 230, 170, 110, 120      # one lane takes what the outside puts down: keep it under three quarters full
 blo = ((0, BL), E, S)
 for x in (-48, -41, -34, -27, -20, -13): B.pole(x, BL + 3)
 for a in (-34, -27, -20, -13):
@@ -22,20 +22,20 @@ for a in (-34, -27, -20, -13):
         B.drill(buo, x, "iron-ore", OF)
         if x < -9: B.drill(bui, x, "iron-ore", OF)
 for u in (26, 30, 33, 37, 40): B.drill(beo, u, "copper-ore", OC)
-for u in (30, 33, 37, 40): B.drill(bei, u, "copper-ore", OC)
+for u in (26, 30, 33, 37, 40): B.drill(bei, u, "copper-ore", OC)
 def f3(side, p, ore, out, lim, n=3):
     over = 330 if ore == "iron-plate" else None
     for u in (p - 2, p + 1, p + 3)[:n]: B.furnace(side, u, ore, out, lim, name="steel-furnace", kind="fast-inserter" if ore == "iron-plate" else "inserter", over=over)
 # iron melts under the bottom run, right after the drills; steel and what is made of iron stand on the way north
 for p in (-41, -34, -27, -20, -13): f3(blo, p, "iron-ore", "iron-plate", FE, 3 if p < -13 else 2)
-f3(blo, -48, "stone", "stone-brick", 100)       # bricks: walls, concrete, rails; they were iron furnaces once
+f3(blo, -48, "stone", "stone-brick", 36)       # bricks: walls, concrete, rails; they were iron furnaces once
 f3(bwo, 77, "iron-plate", "steel-plate", 80); [B.furnace(bwo, u, "iron-plate", "steel-plate", 80, name="steel-furnace", kind="fast-inserter", over=330) for u in (71, 73)]
 for u in (-53, -51, -47, -45, -43): B.furnace(((0, BL), E, N), u, "iron-plate", "steel-plate", 80, name="steel-furnace", kind="fast-inserter", over=330)      # five more on the inside of the bottom run
 for p in (49, 56, 63): f3(beo, p, "copper-ore", "copper-plate", CU)
-B.furnace(beo, 45, "stone", "stone-brick", 100, name="steel-furnace")
+B.furnace(beo, 45, "stone", "stone-brick", 36, name="steel-furnace")
 CABLE, CIRC, GEAR = 260, 230, 80
 def outer(u, rec, lim, n, fast=False, **k): B.asm(bwo, u, rec, limit=lim, tag=f"{rec}{n}", second=True, kind="fast-inserter" if fast else "inserter", **k)
-outer(68, "iron-gear-wheel", GEAR, 1, True); outer(65, "pipe", 90, 1, True); outer(61, "iron-gear-wheel", GEAR, 2, True); outer(58, "iron-gear-wheel", GEAR, 3, True)
+outer(68, "iron-gear-wheel", GEAR, 1, True); outer(65, "pipe", 40, 1, True); outer(61, "iron-gear-wheel", GEAR, 2, True); outer(58, "iron-gear-wheel", GEAR, 3, True)
 for i, u in enumerate((54, 51, 47, 44, 40, 37)): outer(u, "engine-unit", 40, i + 1)
 # inside: circuits below the copper furnaces, on the way south; red circuits in the north
 def inner(u, rec, lim, n, fast=False, **k): B.asm(bei, u, rec, limit=lim, tag=f"{rec}{n}", second=True, kind="fast-inserter" if fast else "inserter", **k)
@@ -74,10 +74,10 @@ for x in TURN:
     k = L.put("electric-mining-drill", x, 80, "S", tag="blue.turned", circuit_enabled=True, circuit_read_resources=False, circuit_condition=cond("iron-ore", "<", 15))
     for y in (82, 83, 84): L.put("transport-belt", x, y, "S", tag="blue.turned")
     p = min((k for k in L.poles if L.e[k]["y"] == 83 and L.e[k]["x"] < 0), key=lambda q: abs(L.e[q]["x"] - x)); L.w += [f"w 0 green {k} {L.at[x, 85]}", f"w 0 red {k} {p}"]
-if GUARD: B.guard(-56, 22); B.dense.update({"iron-ore": 15, "iron-plate": 14, "copper-ore": 16, "copper-plate": 12, "copper-cable": 14, "electronic-circuit": 12, "iron-gear-wheel": 7, "plastic-bar": 5, "pipe": 8, "engine-unit": 4, "steel-plate": 6, "stone-brick": 7, "stone": 9, "coal": 8})
+if GUARD: B.guard(-56, 22); B.dense.update({"iron-ore": 8, "iron-plate": 14, "copper-ore": 16, "copper-plate": 12, "copper-cable": 14, "electronic-circuit": 12, "iron-gear-wheel": 7, "plastic-bar": 5, "pipe": 8, "engine-unit": 4, "steel-plate": 6, "stone-brick": 3, "stone": 4, "coal": 8})
 # coal and stone from the black ring; blue packs over to the core's labs
-for y in (85, 86): B.hand(-6, y, "E", "fast-inserter", items=["coal"], limit=("coal", 220), tag="link")
-B.hand(-6, 87, "E", "fast-inserter", items=["stone"], limit=("stone", 130), tag="link")
+for y in (85, 86): B.hand(-6, y, "E", "fast-inserter", items=["coal"], limit=("coal", 170), tag="link")
+B.hand(-6, 87, "E", "fast-inserter", items=["stone"], limit=("stone", 40), tag="link")
 B.hand(BE + 1, 22, "W", items=["chemical-science-pack"], tag="link")
 for x in range(BE + 2, XW - 1): L.put("transport-belt", x, 22, "E", tag="blue.packs")
 R.hand(XW - 1, 22, "W", items=["chemical-science-pack"], limit=("chemical-science-pack", 24), tag="link"); R.pole(XW - 2, 21)
