@@ -5,7 +5,7 @@ from rg
   i4d: paste out/iron4d.fkp @0,0 ghosts
   pl4: paste out/plate4.fkp @0,0 ghosts
   i4e: paste out/iron4e.fkp @0,0 ghosts
-  when built i4
+  at 34m30s
   p4: paste out/port4.fkp @0,0 ghosts
   br: paste out/brick.fkp @0,0 ghosts
   tr: paste out/trunks.fkp @0,0 ghosts
@@ -47,6 +47,8 @@ from rg
   upgrade @26,-1 assembling-machine-1 assembling-machine-2
   upgrade @29,-1 assembling-machine-1 assembling-machine-2
 {RED2}
+  upgrade @47,-1 assembling-machine-1 assembling-machine-2      # the bench of assemblers
+  upgrade @51,-1 assembling-machine-1 assembling-machine-2
 {GREEN2}
 ]
 [ # blue packs and engines on the second assembler as they come
@@ -81,7 +83,7 @@ from rg
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
-  when made pipe-to-ground >= 90
+  when made pipe-to-ground >= 62
   recipe @58,-1 assembling-machine-1 wooden-chest      # the bench rests: nothing brings it wood
 ]
 [ # circuits, engines, blue packs
@@ -145,7 +147,7 @@ from rg
   co: paste out/concrete.fkp @0,0 ghosts
 ]
 [ # speed modules: the three wells first, then red circuits; in between the chests, as soon as they are known
-  when research speed-module and made chemical-plant >= 9 and made pipe-to-ground >= 90
+  when research speed-module and made chemical-plant >= 9 and made pipe-to-ground >= 62
   upgrade @58,-1 assembling-machine-1 assembling-machine-2
   at +60s
   recipe @58,-1 assembling-machine-2 speed-module
@@ -356,11 +358,16 @@ from rg
   at +30s
   when have inserter >= 15
   carry inserter 15 in @32,-1
+  when made fast-inserter >= 28
+  recipe @32,-1 assembling-machine-1 assembling-machine-1      # a second bench of assemblers until the guns are due
 ]
 [ # guns to the north
   when built st and research gun-turret
   when made fast-inserter >= 28
   recipe @32,-1 assembling-machine-1 firearm-magazine      # iron only, before the arm ever holds copper
+  remove 32,1,32,1
+  at +20s
+  paste out/t31.fkp @0,0 force
   when made firearm-magazine >= 200
   recipe @32,-1 assembling-machine-1 iron-chest
   when made iron-chest >= 14
@@ -377,6 +384,13 @@ from rg
   remove 31,1,31,1
   at +20s
   paste out/t31b.fkp @0,0 force
+  recipe @32,-1 assembling-machine-1 pipe-to-ground
+  when have pipe >= 60
+  carry pipe 60 in @32,-1
+  at +60s
+  when have pipe >= 60
+  carry pipe 60 in @32,-1
+  at +60s
   recipe @32,-1 assembling-machine-1 firearm-magazine
   when built gu
   at +10m

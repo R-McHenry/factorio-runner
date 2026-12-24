@@ -122,7 +122,7 @@ e s/m563 inserter 49,-1 W
 e s/m564 assembling-machine-1 51,-1 recipe=assembling-machine-2
 e s/m565 long-handed-inserter 50,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
 e s/m566 long-handed-inserter 51,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
-e s/m567 requester-chest 50,-4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":2,"index":4,"name":"assembling-machine-1","quality":"normal"}],"index":1}]}'
+e s/m567 requester-chest 50,-4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":8,"index":4,"name":"assembling-machine-1","quality":"normal"}],"index":1}]}'
 e s/m568 fast-inserter 50,-3
 e s/m569 inserter 51,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
 e s/m570 storage-chest 51,-4

@@ -92,7 +92,7 @@ e s/m307 medium-electric-pole -13,86
 e s/m312 medium-electric-pole -13,72
 e s/m512 assembling-machine-1 47,-1 recipe=assembling-machine-1
 e s/m513 inserter 46,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m514 inserter 47,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m514 long-handed-inserter 47,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
 e s/m515 long-handed-inserter 48,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
 e s/m516 inserter 47,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
 e s/m517 storage-chest 47,-4

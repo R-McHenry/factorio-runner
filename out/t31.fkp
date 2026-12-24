@@ -1,4 +1,4 @@
 fkp 3 t31
 inst s module origin 0,0 rot 0 box -300,-300,300,300
-e s/m0 fast-inserter 32,-3 S use_filters=true filters='[{"comparator":"=","index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","index":2,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","index":3,"name":"iron-chest","quality":"normal"},{"comparator":"=","index":4,"name":"steel-chest","quality":"normal"},{"comparator":"=","index":5,"name":"fast-inserter","quality":"normal"}]'
+e s/m0 fast-inserter 32,-3 S use_filters=true filters='[{"comparator":"=","index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","index":2,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","index":3,"name":"iron-chest","quality":"normal"},{"comparator":"=","index":4,"name":"assembling-machine-1","quality":"normal"},{"comparator":"=","index":5,"name":"fast-inserter","quality":"normal"}]'
 e s/m1 long-handed-inserter 32,1 S use_filters=true filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]'

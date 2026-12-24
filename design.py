@@ -118,7 +118,7 @@ w.req(32, 11, wood=10, copper_cable=20, iron_stick=16); w.hand(33, 11, W); w.add
 w.begin("mall3")
 w.add(AM1, 54, 5, 0, recipe="stone-furnace"); w.req(54, 9, stone=50); w.hand(54, 8, S); out("stone-furnace", 55, False, "storage-chest")
 w.begin("mall4")
-w.hand(49, -1, W); top(50, "assembling-machine-2", 0, 2, nk=FAST); w.req(50, -4, steel_plate=20, electronic_circuit=10, iron_gear_wheel=10, assembling_machine_1=2); w.hand(50, -3, N, FAST); out("assembling-machine-2", 51, True, "storage-chest")
+w.hand(49, -1, W); top(50, "assembling-machine-2", 0, 2, nk=FAST); w.req(50, -4, steel_plate=20, electronic_circuit=10, iron_gear_wheel=10, assembling_machine_1=8); w.hand(50, -3, N, FAST); out("assembling-machine-2", 51, True, "storage-chest")
 top(53, "pipe", 1, 0); out("pipe", 54, True, "storage-chest"); w.hand(56, -1, W); top(57, "pipe-to-ground"); w.hand(58, -3, S); w.add("storage-chest", 58, -4);      # the bench: the plan changes its recipe
 w.req(57, -4, steel_plate=30, pipe=20, iron_gear_wheel=10, advanced_circuit=15, electronic_circuit=10); w.hand(57, -3, N, FAST)
 bot(57, "iron-stick", 0, 1); out("iron-stick", 58, False, "storage-chest", n=100)
@@ -190,9 +190,9 @@ def finish():
     for st in w.stages[1:]: w.begin(st); w.poles(SP if st in SMALL else MP)
 if __name__ == "__main__":
     # the bench at 32,-1 with an arm for what it makes later: the belt bench's own arm stops while there are 120 belts
-    _f = ["gun-turret", "firearm-magazine", "iron-chest", "steel-chest", FAST]; _q = lambda q: json.dumps([{"comparator": "=", "index": i + 1, "name": n, "quality": "normal"} for i, n in enumerate(q)], separators=(",", ":")); open(os.path.join(HERE, "out", "t31.fkp"), "w").write("fkp 3 t31\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 32,-3 S use_filters=true filters='" + _q(_f) + "'\ne s/m1 long-handed-inserter 32,1 S use_filters=true filters='" + _q((G_, C_)) + "'\n")
+    _f = ["gun-turret", "firearm-magazine", "iron-chest", AM1, FAST]; _q = lambda q: json.dumps([{"comparator": "=", "index": i + 1, "name": n, "quality": "normal"} for i, n in enumerate(q)], separators=(",", ":")); open(os.path.join(HERE, "out", "t31.fkp"), "w").write("fkp 3 t31\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 32,-3 S use_filters=true filters='" + _q(_f) + "'\ne s/m1 long-handed-inserter 32,1 S use_filters=true filters='" + _q((G_, C_)) + "'\n")
     print("drills", n2)
-    open(os.path.join(HERE, "out", "t31b.fkp"), "w").write("fkp 3 t31b\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 31,1 S use_filters=true filters='" + _q((F_,)) + "'\n")      # iron alone, once the turrets are made
+    open(os.path.join(HERE, "out", "t31b.fkp"), "w").write("fkp 3 t31b\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 31,1 S use_filters=true filters='" + _q((F_,)) + "'\ne s/m1 fast-inserter 32,-3 S use_filters=true filters='" + _q(("firearm-magazine", "pipe-to-ground")) + "'\n")      # iron alone, once the turrets are made
     open(os.path.join(HERE, "out", "t58.fkp"), "w").write("fkp 3 t58\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 57,-3 N\n")      # the plant bench's arm, set anew so that it holds nothing
     open(os.path.join(HERE, "out", "gearhands.fkp"), "w").write("fkp 3 gearhands\ninst s module origin 0,0 rot 0 box -300,-300,300,300\n" + "".join(f"e s/m{i} fast-inserter {x},1 S use_filters=true filters='{_q((F_,))}'\n" for i, x in enumerate((22, 25))))      # the first gear machines' arms again, once the belt is full of iron
     open(os.path.join(HERE, "out", "cable.fkp"), "w").write("fkp 3 cable\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 31,8 N connect_to_logistic_network=true logistic_condition='" + json.dumps({"comparator": "<", "constant": 400, "first_signal": {"name": "copper-cable", "type": "item"}}, separators=(",", ":")) + "'\n")      # cable for the platform's floor
