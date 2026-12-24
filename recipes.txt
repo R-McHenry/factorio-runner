@@ -32,10 +32,12 @@ passive-provider-chest: electronic-circuit 3, advanced-circuit 1, steel-chest 1 
 piercing-rounds-magazine: copper-plate 2, steel-plate 1, firearm-magazine 2 -> 2 in 6 s
 pipe: iron-plate 1 -> 1 in 0.5 s
 pump: steel-plate 1, engine-unit 1, pipe 1 -> 1 in 2 s
+pumpjack: steel-plate 5, iron-gear-wheel 10, electronic-circuit 5, pipe 10 -> 1 in 5 s
 radar: iron-plate 10, iron-gear-wheel 5, electronic-circuit 5 -> 1 in 0.5 s
 repair-pack: iron-gear-wheel 2, electronic-circuit 2 -> 1 in 0.5 s
 requester-chest: electronic-circuit 3, advanced-circuit 1, steel-chest 1 -> 1 in 0.5 s
 roboport: steel-plate 45, iron-gear-wheel 45, advanced-circuit 45 -> 1 in 5 s
+rocket-part: processing-unit 1, low-density-structure 1, rocket-fuel 1 -> 1 in 3 s
 rocket-silo: steel-plate 1000, processing-unit 200, electric-engine-unit 200, pipe 100, concrete 1000 -> 1 in 30 s
 solar-panel: copper-plate 5, steel-plate 5, electronic-circuit 15 -> 1 in 10 s
 space-platform-foundation: steel-plate 20, copper-cable 20 -> 1 in 10 s

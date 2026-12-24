@@ -1,0 +1,93 @@
+fkp 3 _n2_silo
+w 0 copper P_7_45 P_7_47
+w 0 copper P_-32_-17 P_-36_-17
+w 0 copper P_-32_-25 P_-36_-25
+w 0 copper P_-4_34 P_-8_34
+w 0 copper P_-4_34 P_0_34
+w 0 copper P_-4_54 P_-8_54
+w 0 copper P_-4_54 P_0_54
+w 0 copper P_-9_66 P_-9_70
+w 0 copper P_-9_70 P_-9_74
+w 0 copper P_0_34 P_4_34
+w 0 copper P_0_54 P_4_54
+w 0 copper P_12_34 P_16_34
+w 0 copper P_12_34 P_8_34
+w 0 copper P_12_54 P_16_54
+w 0 copper P_12_54 P_8_54
+w 0 copper P_16_34 P_20_34
+w 0 copper P_16_54 P_20_54
+w 0 copper P_20_34 P_24_34
+w 0 copper P_20_54 P_24_54
+w 0 copper P_24_34 P_28_34
+w 0 copper P_24_54 P_28_54
+w 0 copper P_28_54 P_32_54
+w 0 copper P_32_54 P_36_54
+w 0 copper P_47_47 P_47_51
+w 0 copper P_47_51 P_47_55
+w 0 copper P_4_34 P_8_34
+w 0 copper P_4_54 P_8_54
+w 0 copper P_7_41 P_7_45
+w 0 copper P_-36_46 P_-38_42
+w 0 copper P_-41_31 P_-41_36
+w 0 copper P_-42_-21 P_-47_-21
+w 0 copper P_1_42 P_1_47
+w 0 copper P_52_42 P_55_38
+w 0 copper P_62_-5 P_67_-6
+w 0 copper P_1_47 P_7_47
+w 0 copper P_-30_-3 P_-32_-9
+w 0 copper P_-12_60 P_-9_66
+w 0 copper P_-38_42 P_-41_36
+w 0 copper P_55_7 P_58_1
+w 0 copper P_62_-12 P_62_-5
+w 0 copper P_0_54 P_1_47
+w 0 copper P_47_47 P_52_42
+w 0 copper P_7_41 P_8_34
+w 0 copper P_-12_60 P_-8_54
+w 0 copper P_-36_-17 P_-42_-21
+w 0 copper P_-36_-25 P_-42_-21
+w 0 copper P_58_1 P_62_-5
+w 0 copper P_-32_-17 P_-32_-9
+w 0 copper P_54_-6 P_58_1
+w 0 copper P_-24_-21 P_-32_-17
+w 0 copper P_-30_-3 P_-30_16
+w 0 copper P_33_42 P_55_38
+w 0 copper P_33_42 P_7_45
+w 0 copper P_-12_60 P_-36_46
+w 0 copper P_-30_16 P_-36_46
+w 0 copper P_55_38 P_55_7
+e k1 assembling-machine-2 -4,36 items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]' recipe=rocket-silo
+e k2 inserter -5,34
+e k3 requester-chest -5,33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":200,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":1000,"index":5,"name":"concrete","quality":"normal"}],"index":1}]}'
+e k4 inserter -3,34 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"rocket-silo"},"constant":1,"comparator":"<"}'
+e k5 passive-provider-chest -3,33 bar=6
+e P_-4_34 medium-electric-pole -4,34
+e k7 assembling-machine-2 -8,36 items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]' recipe=pipe
+e k8 inserter -9,34
+e k9 requester-chest -9,33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":3,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e k10 inserter -7,34 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"pipe"},"constant":120,"comparator":"<"}'
+e k11 passive-provider-chest -7,33 bar=6
+e P_-8_34 medium-electric-pole -8,34
+e k13 electric-furnace 32,56
+e k14 inserter 31,54
+e k15 requester-chest 31,53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-ore","quality":"normal"}],"index":1}]}'
+e k16 inserter 33,54 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"iron-plate"},"constant":1500,"comparator":"<"}'
+e k17 passive-provider-chest 33,53 bar=6
+e P_32_54 medium-electric-pole 32,54
+e k19 electric-furnace 36,56
+e k20 inserter 35,54
+e k21 requester-chest 35,53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-ore","quality":"normal"}],"index":1}]}'
+e k22 inserter 37,54 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"iron-plate"},"constant":1500,"comparator":"<"}'
+e k23 passive-provider-chest 37,53 bar=6
+e P_36_54 medium-electric-pole 36,54
+e k25 electric-furnace -4,56
+e k26 inserter -5,54
+e k27 requester-chest -5,53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e k28 inserter -3,54 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"steel-plate"},"constant":1200,"comparator":"<"}'
+e k29 passive-provider-chest -3,53 bar=6
+e P_-4_54 medium-electric-pole -4,54
+e k31 electric-furnace -8,56
+e k32 inserter -9,54
+e k33 requester-chest -9,53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e k34 inserter -7,54 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"steel-plate"},"constant":1200,"comparator":"<"}'
+e k35 passive-provider-chest -7,53 bar=6
+e P_-8_54 medium-electric-pole -8,54

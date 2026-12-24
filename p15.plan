@@ -26,6 +26,16 @@ from p14
   save p15
 ]
 on board repeat 1m when done asked and stands spidertron >= 1 do game --file spider.lua board x=-62 y=-115 surface=fulgora ship=wren
-on up repeat 1m when done asked and stands spidertron < 1 do game --file spider.lua launch x=-62 y=-115 platform=wren surface=fulgora with=spidertron
+on up repeat 1m when done asked and stands spidertron < 1 do game --file lua/up.lua surface=fulgora x=-62 y=-115 platform=wren
 on leave repeat 1m when done asked do game --file lua/depart.lua name=wren to=nauvis spidertron=1 firearm-magazine=1100 piercing-rounds-magazine=500 cargo-landing-pad=1 roboport=6 big-electric-pole=8 medium-electric-pole=43 storage-chest=4 solar-panel=8 offshore-pump=1 pipe=10 boiler=3 steam-engine=6 inserter=37 requester-chest=23 passive-provider-chest=30 electric-mining-drill=20 gun-turret=8 electric-furnace=5 assembling-machine-2=5 lab=6 rocket-fuel=40 efficiency-module=74 logistic-robot=50 construction-robot=30
+[ # the uranium runs out: two boilers on rocket fuel take the places of the heat exchangers
+  when have uranium-fuel-cell < 6 and stands heat-exchanger >= 2
+  decon -30,-110,-28,-108
+  decon -26,-110,-24,-108
+  decon -28,-110,-27,-110
+  decon -29,-112,-29,-111
+  decon -25,-112,-25,-111
+  at +20s
+  paste out/_s22_boilers.fkp @0,0 ghosts
+]
 end +2400m

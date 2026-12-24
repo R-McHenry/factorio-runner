@@ -51,4 +51,9 @@ if __name__ == "__main__":
     for e in N.ents:
         if (e[2], e[3]) in pol0 and e[1] in (POLE, BIG): n1[e[1]] -= 1
     print("seed", dict(n0)); print("rest", dict(n1)); json.dump(dict(seed=n0, rest=n1), open(os.path.join(OUT, "nauvis_bill.json"), "w"))
+    keep_n = dict(lib.POLES); lib.POLES.clear(); lib.POLES.update(keep); json.dump(keep, open(lib.REG, "w"))
+    # the silo that lifts the spidertron on: made here out of Nauvis' own steel, the rest comes with Wren
+    keep = dict(lib.POLES); lib.POLES.clear(); lib.POLES.update({k: v for k, v in keep_n.items()})
+    S = Lay("_n2_silo"); rows(S, [(-4, 36, A2, "rocket-silo", {k: v for k, v in need("rocket-silo").items()}, 1), (-8, 36, A2, "pipe", None, 120), (32, 56, EF, "iron-plate", {"iron-ore": 100}, 1500), (36, 56, EF, "iron-plate", {"iron-ore": 100}, 1500), (-4, 56, EF, "steel-plate", {"iron-plate": 50}, 1200), (-8, 56, EF, "steel-plate", {"iron-plate": 50}, 1200)]); S.write()
+    T = Lay("n2b_silo"); T.add("rocket-silo", 10, 15, recipe="rocket-part", use_transitional_requests="true"); T.ins(5, 15, "W"); T.add(REQ, 4, 15, **reqs(low_density_structure=60, processing_unit=60, rocket_fuel=60)); T.pole((8, 27), (5, 21), (5, 13)); T.write()
     lib.POLES.clear(); lib.POLES.update(keep); json.dump(keep, open(lib.REG, "w"))

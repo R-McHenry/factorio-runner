@@ -1,0 +1,86 @@
+# the shuttle: Wren carries packs and the parts of a silo to Nauvis; the silo lifts the spidertron on
+from p16a
+game --file lua/ask.lua hub=wren firearm-magazine=1600:100 piercing-rounds-magazine=300:50 iron-ore=60:60 ice=150:50 repair-pack=50:50 automation-science-pack=400:100 logistic-science-pack=400:100 chemical-science-pack=200:100 utility-science-pack=100:100 concrete=1000:100 processing-unit=320:50 electric-engine-unit=200:50 low-density-structure=120:50 rocket-fuel=60:10 electric-furnace=4:1 inserter=20:1 assembling-machine-2=2:1 requester-chest=8:1 passive-provider-chest=8:1 medium-electric-pole=12:1 logistic-robot=30:1
+request @22,45 cargo-landing-pad automation-science-pack=400 logistic-science-pack=400 chemical-science-pack=200 utility-science-pack=100 space-science-pack=100 concrete=1000 processing-unit=320 electric-engine-unit=200 low-density-structure=120 rocket-fuel=60 electric-furnace=4 inserter=20 assembling-machine-2=2 requester-chest=8 passive-provider-chest=8 medium-electric-pole=12 logistic-robot=30 on nauvis
+game --file lua/route.lua name=wren at=1 fulgora:loaded,firearm-magazine>1300 nauvis:quiet>90
+game --file lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 physical-projectile-damage-5
+[
+  at +5m
+  paste out/_n2_silo.fkp @0,0 ghosts force on nauvis
+  n2b: paste out/n2b_silo.fkp @0,0 ghosts force on nauvis
+  when research physical-projectile-damage-3
+  save p17a
+  when built n2b and research weapon-shooting-speed-4 and done v2 and done v3 and done v4
+  save p17
+]
+[ # meanwhile at home: what the seat on Vulcanus needs
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_pad.fkp @0,0 ghosts
+  when have cargo-landing-pad >= 1
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_port2.fkp @0,0 ghosts
+  when have roboport >= 3
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_barrel.fkp @0,0 ghosts
+  when have barrel >= 2
+  decon -48,-128,-48,-128
+  at +1m
+  paste out/_s23_barrel.fkp @0,0 ghosts
+  when have lubricant-barrel >= 2
+  at +1m
+  paste out/_s23_back.fkp @0,0 ghosts
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_schest.fkp @0,0 ghosts
+  v2: warn "pad, ports and lubricant are in stock"
+]
+[
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_solar3.fkp @0,0 ghosts
+  when have solar-panel >= 23
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_drill.fkp @0,0 ghosts
+  when have electric-mining-drill >= 2
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_pole2.fkp @0,0 ghosts
+  when have medium-electric-pole >= 45
+  v3: warn "panels, drills and poles are in stock"
+]
+[
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_big2.fkp @0,0 ghosts
+  when have big-electric-pole >= 5
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_am2.fkp @0,0 ghosts
+  when have assembling-machine-2 >= 5
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_rchest2.fkp @0,0 ghosts
+  when have requester-chest >= 11
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_pchest.fkp @0,0 ghosts
+  when have passive-provider-chest >= 10
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_stchest.fkp @0,0 ghosts
+  when have storage-chest >= 5
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_frame4.fkp @0,0 ghosts
+  when have flying-robot-frame >= 30
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_crobot.fkp @0,0 ghosts
+  when have construction-robot >= 30
+  v4: warn "chests and robots are in stock"
+]
+end +2400m
