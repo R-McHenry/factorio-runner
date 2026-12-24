@@ -1,0 +1,4 @@
+-- every fluid segment: what it holds, how full, how many pipes
+local s=game.surfaces.nauvis local seen={}
+for _,e in pairs(s.find_entities_filtered{force="player",area={{-15,-58},{70,-5}}}) do local fb=e.fluidbox if fb then for i=1,#fb do local id=fb.get_fluid_segment_id(i) if id then local r=seen[id] if not r then r={n=0,at=e.position,who={}} local c=fb.get_fluid_segment_contents(i) for k,v in pairs(c or {}) do r.f=(r.f or "")..k.."="..math.floor(v) end r.cap=fb.get_capacity(i) seen[id]=r end r.n=r.n+1 if e.name~="pipe" and e.name~="pipe-to-ground" then r.who[#r.who+1]=e.name:sub(1,8).."@"..math.floor(e.position.x)..","..math.floor(e.position.y) end end end end end
+for id,r in pairs(seen) do if r.n>1 then rcon.print((r.f or "empty").." n"..r.n.." cap"..r.cap.." at "..r.at.x..","..r.at.y.." "..table.concat(r.who," ")) end end
