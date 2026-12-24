@@ -1,17 +1,33 @@
-# Growth, part seven: the rest of the chemistry, processing units, low-density structure, bricks and concrete.
+# Growth, part seven: the rest of the chemistry, processing units, low-density structure, concrete; and beside it the second iron and copper lines with four smelters.
 from blue
 on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
 on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
+on bar repeat 20s when ghosts >= 0 do game --file lua/bar.lua 1_-44=48
 on adv when research advanced-oil-processing do game --file lua/recipe.lua oil-refinery basic-oil-processing advanced-oil-processing
 on keep repeat 20s when alert no-research do research chemical-science-pack advanced-oil-processing concrete lubricant electric-engine advanced-material-processing low-density-structure processing-unit rocket-fuel robotics logistic-robotics advanced-material-processing-2 rocket-silo worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1
 [ game --file lua/research.lua advanced-oil-processing concrete lubricant electric-engine advanced-material-processing low-density-structure processing-unit
-  paste out/bus3.fkp @0,0 ghosts
+  paste out/mine_coal2.fkp @0,0 ghosts
+  recipe @17,46 assembling-machine-2 stone-furnace
+  when have stone >= 520
+  carry stone 490 in @14,45 --name iron-chest
+  when have stone-furnace >= 48
+  paste out/smelt_i2.fkp @0,0 ghosts
+  paste out/smelt_i3.fkp @0,0 ghosts
+  when ghosts <= 20 and have stone-furnace >= 48 and have transport-belt >= 300
+  paste out/smelt_c2.fkp @0,0 ghosts
+  paste out/smelt_c3.fkp @0,0 ghosts
+  when ghosts <= 20 and have transport-belt >= 490
+  paste out/line_iron2.fkp @0,0 ghosts
+  when ghosts <= 100 and have transport-belt >= 380
+  paste out/line_copper2.fkp @0,0 ghosts
+]
+[ paste out/bus3.fkp @0,0 ghosts
   paste out/works.fkp @0,0 ghosts
   paste out/chem2.fkp @0,0 ghosts
   paste out/concrete.fkp @0,0 ghosts
-  when have assembling-machine-2 >= 1 and ghosts <= 40
+  when made stone-furnace >= 215
   recipe @17,46 assembling-machine-2 steel-chest
-  carry steel-plate 160 in @14,45 --name iron-chest
+  carry steel-plate 160 in @14,46 --name iron-chest
   when made steel-chest >= 20
   recipe @17,46 assembling-machine-2 passive-provider-chest
   when have advanced-circuit >= 20 and have steel-chest >= 20
@@ -23,4 +39,4 @@ on keep repeat 20s when alert no-research do research chemical-science-pack adva
   save works
   stop
 ]
-end +120m
+end +200m

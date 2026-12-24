@@ -45,3 +45,7 @@ if __name__ == "__main__":
     for i, n in enumerate(names[:6]):
         for m in names[i + 1:]:
             if a[n] & a[m]: print("both", n, m, sorted(a[n] & a[m])[:9])
+    K = Lay("mine_coal2")                                           # eight more on the coal belt's W side, between the poles that stand there
+    for p in (-393, -400, -407, -414):
+        for y in (p + 1, p + 4): K.put("electric-mining-drill", 37, y, "E")
+    print("coal", cells_of("line_north") & set(K.at)); K.save()
