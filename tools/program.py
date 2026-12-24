@@ -1,0 +1,192 @@
+"""The meristem: one deployer whose genome also holds the plan of the whole base, a page an organ.
+
+Every page does three things: it lays an organ, it redraws the benches of the mall so that they make what the NEXT page
+needs, and it redraws the meristem's own brain: the constant now names the next page, the decider asks for the next page's
+bill. So the program is a tape that rewrites its reader, and nothing goes up before the base holds all it is made of.
+
+    python program.py        the pages, their bills, and who makes what
+"""
+from organs import *
+import seed
+from seed import BENCHES, LIMIT, AUTO, M, Part, bench_at
+
+ON = True                # False plays the older way: the player lays the organs (run.growth)
+FIRST = 9                # pages 1 to 8 are cells
+STEM = (10, 9)           # the meristem's deployer
+WAIT = 600               # ticks the stock must hold the bill
+BRAIN = ("dep", "say", "if", "eye", "theirs")
+MAKES = {3: ("assembling-machine-1", "electric-mining-drill", "inserter", "blueprint-deployer"),
+         6: ("constant-combinator", "decider-combinator", "area-scanner", "arithmetic-combinator")}
+KEEP = {"assembling-machine-1": 2, "electric-mining-drill": 4, "inserter": 20, "blueprint-deployer": 1,
+        "constant-combinator": 1, "decider-combinator": 1, "area-scanner": 1}
+KIT = {"splitter", "fast-inserter", "storage-chest", "requester-chest", "passive-provider-chest", "roboport", "medium-electric-pole", "gun-turret", "steel-chest"}
+
+
+def split(part):
+    """a root without its brain, and the brain alone (drawn with the things it is wired to)"""
+    body, mind = Cell(), Cell()
+    brain_keys = {k for k in part.ents if k.split("_")[-1] in BRAIN}
+    near = {k for a, _, b, _ in part.wires if a in brain_keys or b in brain_keys for k in (a, b)}
+    for k, e in part.ents.items():
+        if k not in brain_keys:
+            body.add(k, e["name"], e["x"], e["y"], e["d"], **e["kw"])
+        if k in near:
+            mind.add(k, e["name"], e["x"], e["y"], e["d"], **e["kw"])
+    for w in part.wires:
+        if w[0] in body.ents and w[2] in body.ents:
+            body.wires.append(w)
+        elif w[0] in mind.ents and w[2] in mind.ents:
+            mind.wires.append(w)
+    return body, mind
+
+
+def at(page, x, y):
+    """page n of the genome's cells, its deployer on the absolute tile x,y"""
+    c, o, _ = {1: miner(1, "iron-ore"), 2: smelter(2, "iron-ore", "iron-plate"), 3: miner(3, "copper-ore")}[page]
+    return Cell().merge(c, x - o[0], y - o[1], f"p{page}_")
+
+
+def stem(page=0, bill=None):
+    """the meristem as it stands while it waits for `bill` to lay `page`"""
+    c = Cell()
+    x, y = STEM
+    c.add("s_dep", "blueprint-deployer", x, y)
+    c.add("s_say", "constant-combinator", x + 1, y, **constant(dict(P=page, D=WAIT)))
+    # each condition looks at the stock's green wire; the count comes back on the red one
+    conds = [(i, ">=", n, "green") for i, n in sorted((bill or {}).items())] or [("G", ">", 100000, "green")]
+    d = decider(conds + [("G", "<", 60, "green")], count=True)
+    for o in d["control_behavior"]["decider_conditions"]["outputs"][:1]:
+        o["networks"] = {"red": True, "green": False}
+    c.add("s_if", "decider-combinator", x + 2, y, E, **d)
+    c.add("s_eye", "area-scanner", x, y + 2, **scanner(-46, -2, 71, 60))
+    c.add("s_pole", M, x + 1, y + 1)
+    c.add("s_near", M, 8, 11)
+    c.add("s_port", "roboport", 6, 6, control_behavior={"read_items_mode": 1})
+    c.copper("s_pole", "s_near")
+    c.green("s_port", "s_if", "s_eye")
+    c.wire("s_if", OGREEN, "s_dep", GREEN)
+    c.green("s_dep", "s_say")
+    c.wire("s_if", ORED, "s_if", RED)
+    c.red("s_dep", "s_pole")
+    return c
+
+
+def nerve():
+    """the red wire that hands the genome from the meristem to every root"""
+    c = Cell()
+    def p(x, y):
+        if f"{x},{y}" not in c.ents:
+            c.add(f"{x},{y}", M, x, y)
+        return f"{x},{y}"
+    def line(*pts, copper=False):
+        k = [p(*a) for a in pts]
+        for a, b in zip(pts, pts[1:]):
+            assert (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 <= 81, (a, b)
+        c.red(*k)
+        if copper:
+            c.copper(*k)
+    line((11, 10), (3, 10), (0, 13), (-7, 13), (-9, 21), (-16, 21), (-23, 21), (-31, 22), (-32, 30), (-40, 30), copper=False)
+    c.copper("11,10", "3,10", "0,13"), c.copper("-7,13", "-9,21", "-16,21", "-23,21")
+    line((11, 10), (14, 14), (14, 18), (11, 25), (11, 33), (11, 41), (11, 47), (4, 51), (0, 51), (-7, 51))
+    line((0, 51), (4, 58), (4, 66), (-1, 69), (-8, 69))
+    line((11, 47), (13, 48), (20, 48), (26, 48), (33, 49), (40, 49))
+    line((11, 33), (9, 35), (1, 35)), line((11, 33), (17, 35), (26, 35), (33, 35))
+    return c
+
+
+def steps():
+    """[(name, Cell, {bench: (its new recipe, requests)})]"""
+    P = seed.parts()
+    body, mind = {}, {}
+    for n in ("coal", "iron", "copper", "copperore", "labs", "packs"):
+        body[n], mind[n] = split(P[n])
+    first = {p: split(at(p, x, y)) for p, x, y in ((1, -15, 68), (2, -14, 50), (3, -47, 29))}
+
+    def all_of(*cells):
+        c = Cell()
+        for i, o in enumerate(cells):
+            c.merge(o, pre=f"{i}_")
+        return c
+    T = {i: (b[2], b[1]) for i, b in enumerate(BENCHES)}
+    out = [
+        ("ground", all_of(first[1][0], first[2][0], first[3][0]), {}),
+        ("works", all_of(P["wafer"], P["makers"], P["kiln"], P["cablemaker"]), {}),
+        ("minds of the iron", all_of(nerve(), first[1][1], first[2][1]), {}),
+        ("minds of the rest", all_of(first[3][1], mind["coal"], mind["copper"], P["steel"]), {1: T[10]}),
+        ("packs", all_of(body["packs"], mind["packs"]), {}),
+        ("minds of the labs", all_of(mind["labs"]), {5: T[9], 0: T[11]}),
+        ("port east", all_of(P["east"]), {}),
+    ]
+    return P, body, out
+
+
+def bills():
+    """what each step adds that does not stand yet"""
+    P, body, S = steps()
+    stands = {}
+    for n in ("kit", "grid", "trunk", "west", "stone", "coalnorth", "labfeed"):
+        for e in P[n].ents.values():
+            stands[e["x"], e["y"]] = e["name"]
+    for c in (*body.values(), stem()):
+        if c is not body["packs"]:
+            for e in c.ents.values():
+                stands[e["x"], e["y"]] = e["name"]
+    out = []
+    for name, c, trades in S:
+        b = {}
+        for e in c.ents.values():
+            k = (e["x"], e["y"])
+            if stands.get(k) != e["name"]:
+                b[e["name"]] = b.get(e["name"], 0) + 1
+                stands[k] = e["name"]
+        out.append((name, c, trades, b))
+    return out
+
+
+def benches(c, trade, bill, changed=()):
+    """redraw the mall for a bill: the wants of the wired benches, the stock limits of the others"""
+    for i, items in MAKES.items():
+        x, y = bench_at(i)
+        want = {n: max(KEEP.get(n, 0), bill.get(n, 0)) for n in items}
+        c.add(f"want{i}", "constant-combinator", x, y + 1, **constant({k: v for k, v in want.items() if v}))
+    for i, (rec, need) in trade.items():
+        if i in AUTO or i == 8:
+            continue
+        x, y = bench_at(i)
+        n = max({r: LIMIT.get(k, 0) for k, (_, _, r, _) in enumerate(BENCHES)}.get(rec, 0), int(bill.get(rec, 0) * 1.2))
+        n = {"electronic-circuit": 150, "transport-belt": max(150, n)}.get(rec, n)
+        if i in changed:
+            b = bench({}, need, rec, hand=True, bar=2, limit=(rec, n))
+            del b.ents["pole"]
+            c.merge(b, x, y, f"bench{i}_")
+        else:
+            c.add(f"out{i}", "inserter", x + 1, y + 2, E, **stock_below(rec, n))
+
+
+def program():
+    """the pages FIRST, FIRST+1, ... and the first bill"""
+    B = bills()
+    trade = {i: (b[2], b[1]) for i, b in enumerate(BENCHES) if i in (0, 1, 2, 4, 5, 7)}
+    pages = []
+    for k, (name, c, trades, _) in enumerate(B):
+        nxt = B[k + 1][3] if k + 1 < len(B) else {}
+        p = Cell()
+        p.merge(c, pre="o_")
+        trade.update(trades)
+        benches(p, trade, nxt, trades)
+        q = stem(FIRST + k + 1 if nxt else 0, nxt)
+        for key, e in q.ents.items():           # the brain is drawn again whole
+            same = p.taken.get((e["x"], e["y"]))
+            assert same is None or p.ents[same]["name"] == e["name"], (name, key, same)
+        p.merge(q)
+        pages.append(p.page(f"{FIRST+k} {name}", STEM))
+    return pages, B[0][3]
+
+
+if __name__ == "__main__":
+    B = bills()
+    made = {n for v in MAKES.values() for n in v} | {b[2] for b in BENCHES}
+    for i, (n, c, t, b) in enumerate(B):
+        print(FIRST + i, n, len(c.ents), b, "| trades", {k: v[0] for k, v in t.items()}, "| NOT MADE" if set(b) - made - KIT else "", set(b) - made - KIT)
+    pages, first = program()
+    print("genome", len(encode(genome(pages))), "characters")

@@ -5,7 +5,7 @@ python run.py FOLDER [MINUTES]    a fresh start, played to MINUTES of game time;
 import json, os, sys, time
 from g import G, HERE, ROOT
 from organs import *
-import seed
+import seed, program
 from fk.api import read_layout
 from fk.game import write as fw
 
@@ -17,6 +17,11 @@ class Run:
     def __init__(self, folder, save=None):
         self.g = G(folder, fresh=not save, save=save)
         self.P = seed.parts()
+        if program.ON:   # the roots go up without brains: the meristem sends those later
+            _, body, _ = program.steps()
+            for n in ("coal", "iron", "copper", "copperore", "labs"):
+                body[n].shared = set()
+                self.P[n] = body[n]
         self.out = os.path.join(HERE, "out", folder + ".jsonl")
         open(self.out, "w").close()
         self.next = self.g.g.tick()
@@ -219,9 +224,6 @@ def growth(r, minutes):
     when((lambda: "makers" in r.laid and r.ghosts("makers") == 0, lambda: r.decon("bench0")))
     when((lambda: "cablemaker" in r.laid and r.ghosts("cablemaker") == 0, lambda: r.decon("bench1")))
     r.research("electric-energy-distribution-1", "research-speed-1", "automation-2")
-    LATER = ["fast-inserter", "logistics-2", "advanced-material-processing", "engine", "fluid-handling", "oil-gathering", "stone-wall", "gun-turret", "military",
-             "physical-projectile-damage-1", "weapon-shooting-speed-1", "military-2", "research-speed-2", "toolbelt", "solar-energy", "physical-projectile-damage-2",
-             "weapon-shooting-speed-2", "circuit-network", "railway", "landfill", "concrete"]
     r.every(5, lambda: r.research(*[t for t in LATER if not known(t)][:6]) if g.lua("rcon.print(#game.forces.player.research_queue)") == "0" else None)
     when((lambda: known("steel-processing"), lambda: r.lay("steel")))
     when((lambda: known("logistic-science-pack"), lambda: (root("packs"), r.lay("bench10"))))
@@ -239,6 +241,50 @@ def growth(r, minutes):
     g.g.save("end")
 
 
+def zygote(r, minutes):
+    """from the save `opening` on: the player builds the meristem and puts the genome into it, once. Then the player
+    only chooses research."""
+    g, made, known, when = r.g, r.made, r.known, r.keep.append
+    pages, first = program.program()
+    gen = encode(genome(pages))
+    r.told = g.g.tick()
+    r.decon("yolk"), r.decon("coaltap")
+    r.recipe(3, "inserter", 30)
+    r.lay("bench6")
+    r.until("bench6", lambda: r.ghosts("bench6") == 0)
+    r.recipe(2, "electronic-circuit", 150), r.recipe(4, "transport-belt", 150)
+    r.until("arithmetic", lambda: made("arithmetic-combinator") >= 1)
+    r.recipe(6, "constant-combinator", 4)
+    r.until("constants", lambda: made("constant-combinator") >= 3)
+    r.lay("stock", "auto3", "auto6")
+    c = Cell()
+    program.benches(c, {}, first)
+    s = program.stem(program.FIRST, first)
+    r.say("meristem", g.lay(encode(s.page("meristem")), 0, 0), g.lay(encode(c.page("wants")), 0, 0))
+    r.until("the meristem", lambda: r.stands("blueprint-deployer", *program.STEM), 15)
+    r.say("genome into the meristem", g.genome(*program.STEM, gen), len(gen), "characters. From here on the wires decide")
+    r.glance()
+    g.g.save("zygote")
+    r.research("logistics", "steel-processing", "logistic-science-pack")
+    r.every(3, lambda: r.research(*[t for t in LATER if not known(t)][:6]) if g.lua("rcon.print(#game.forces.player.research_queue)") == "0" else None)
+    seen = 0
+    while g.g.tick() < minutes * 3600:
+        r.step(.5)
+        for l in g.j(f"remote.call('seed','log',{seen + 1})") or []:
+            seen += 1
+            if l["k"] == "deploy" and l["p"] >= program.FIRST:
+                r.say("THE MERISTEM LAYS", l["p"], pages[l["p"] - program.FIRST]["blueprint"]["label"], "things", l["n"])
+        if g.g.tick() >= r.told:
+            r.glance()
+            r.told += 5 * 3600
+    r.say("ghosts", r.short())
+    g.g.save("end")
+
+
+LATER = ["electric-energy-distribution-1", "research-speed-1", "automation-2", "fast-inserter", "logistics-2", "advanced-material-processing", "engine", "fluid-handling", "oil-gathering",
+         "stone-wall", "gun-turret", "military", "physical-projectile-damage-1", "weapon-shooting-speed-1", "military-2", "research-speed-2", "toolbelt", "solar-energy",
+         "physical-projectile-damage-2", "weapon-shooting-speed-2", "circuit-network", "railway", "landfill", "concrete"]
+
 if __name__ == "__main__":
     folder, minutes = sys.argv[1], float(sys.argv[2])
     if "from" in sys.argv:
@@ -248,4 +294,4 @@ if __name__ == "__main__":
         r = opening(folder)
         json.dump(sorted(r.laid), open(os.path.join(r.g.folder, "laid.json"), "w"))
         r.keep.clear()
-    growth(r, minutes)
+    (zygote if program.ON else growth)(r, minutes)

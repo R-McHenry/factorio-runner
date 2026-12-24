@@ -182,10 +182,6 @@ def parts():
     w.poles((-12, 57), (-16, 60))
     w.copper("sp", "pole-12,57")
     w.add("r2", "roboport", -20, 58)
-    w2 = part("west2")   # its place once the burners are gone, clear of the lines to come
-    w2.add("sp", M, 0, 51, again=True)
-    w2.poles((-1, 47), (-8, 47), (-16, 47)), w2.copper("sp", "pole-1,47")
-    w2.add("r2", "roboport", -20, 43)
     # -- coal
     c5 = part("coal")
     c, o, _ = miner(5, "coal", tip=1, linked=False)
@@ -275,13 +271,9 @@ def parts():
         h.add(f"a{n}", "stone-furnace", x, yy), h.add(f"b{n}", "stone-furnace", x + 5, yy)
         h.add(f"i{n}", "inserter", x + 2, yy, W), h.add(f"j{n}", "inserter", x + 4, yy, E)
         h.add(f"c{n}", "storage-chest", x + 3, yy)
-    g = part("genomewire")   # one red wire from the iron and coal roots to the packs and the labs
-    chain = [(4, 51), (11, 47), (11, 41), (11, 33), (9, 35), (1, 35)]
-    for a in chain + [(0, 51), (-7, 51), (4, 58), (4, 66), (-1, 69), (-8, 69), (13, 48), (20, 48), (26, 48), (33, 49), (40, 49), (17, 35), (26, 35)]:
-        g.add(f"{a[0]},{a[1]}", M, *a, again=True)
-    for line in (chain, [(4, 51), (0, 51), (-7, 51)], [(0, 51), (4, 58), (4, 66), (-1, 69), (-8, 69)], [(11, 47), (13, 48), (20, 48), (26, 48), (33, 49), (40, 49)],
-                 [(11, 33), (17, 35), (26, 35)]):
-        g.red(*[f"{a},{b}" for a, b in line])
+    e = part("east")   # the fifth port, for the packs to come
+    e.poles((33, 44), (41, 44), (50, 44), (58, 44), start=(33, 49))
+    e.add("r5", "roboport", 60, 43)
     # -- the yolk: burner drills that drop into furnaces, taken away again
     y = part("yolk")
     y.poles((-15, 67), (-15, 75), (-7, 75), start=(-16, 60))
