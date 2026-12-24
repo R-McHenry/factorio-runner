@@ -18,6 +18,12 @@ def ring4fast(w):
     """A loop carries of each thing what one lap holds: 110 copper a minute at yellow, five low density structures. Fast belts double the laps."""
     es = [e for e in w.ents.values() if e.name == "transport-belt" and w.r4.X0 <= e.x <= w.r4.x1 and -34 <= e.y <= -22 and (e.x in (w.r4.X0, w.r4.x1) or e.y in (-34, -22))]
     print(len(es), "loop belts"); w.retune_as("ring4fast", es, FAST)
+def grenades(w):
+    """Ten coal a grenade, and one lap of ring 1 brought forty: more coal a lap, and a second maker."""
+    k = w.at[11, 22]; k.attrs["sections"] = board({**FEED1, "coal": 75, "firearm-magazine": 10, "piercing-rounds-magazine": 10, "grenade": 12, "stone-wall": 20, Y: 30}); es = [k]
+    for e in w.gates("ring", "iron-plate"): e.attrs["circuit_condition"] = dict(e.attrs["circuit_condition"], constant=185); es.append(e)
+    w.retune("coal60", es)
+    w.r1.inner("L", 10, "grenade", 50, "grenade2", am="assembling-machine-2")
 def all_tune(): w = all_relief(); tune(w); return w
 if __name__ == "__main__":
-    w = all_tune(); w.write(only=["ncu_4"]); print(w.bill("ncu_4")); ring4fast(w)
+    w = all_tune(); w.write(only=["ncu_4"]); print(w.bill("ncu_4")); ring4fast(w); grenades(w); w.write(only=["grenade2"]); print(w.bill("grenade2"))

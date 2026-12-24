@@ -28,7 +28,7 @@ def far(w):
     for e in w.ents.values():
         if e.name == "transport-belt" and e.y in (62, 52) and -6 < e.x < 30: e.name = FAST; es.append(e)
     w.retune("feedfast", es)
-    es = [e for e in w.ents.values() if e.stage == "far_belt" and e.name == "transport-belt" and (e.y <= 64 and e.x >= 31)]; w.retune_as("farfast", es, FAST)
+    es = [e for e in w.ents.values() if e.stage == "far_belt" and e.name == "transport-belt" and e.y <= 64 and e.x >= 31 and (e.x, e.y) != (39, 64)]; w.retune_as("farfast", es, FAST)            # 39,64 becomes the second steelworks' splitter
     return w
 if __name__ == "__main__":
     w = all_packs(); far(w); g = guard2(w, "far_guard", EAST); print(len(g), "turrets")

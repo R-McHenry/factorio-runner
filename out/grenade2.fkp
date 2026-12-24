@@ -1,0 +1,12 @@
+fkp 3 grenade2
+cover power
+w 0 green w/medium561 w/assembling5465
+w 1 green w/medium552 w/inserter5467
+w 2 copper w/medium561 w/medium552
+w 3 red w/medium561 w/medium552
+w 4 green w/medium561 w/medium552
+e w/assembling5465 assembling-machine-2 13,35 recipe=grenade circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"grenade","type":"item"}}'
+e w/inserter5466 inserter 13,37 S
+e w/inserter5467 inserter 13,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"grenade","type":"item"}}'
+e w/medium552 medium-electric-pole 12,32
+e w/medium561 medium-electric-pole 12,37
