@@ -77,7 +77,7 @@ from rg
 ]
 [ # blue studies
   when research chemical-science-pack
-  research advanced-material-processing advanced-oil-processing concrete lubricant electric-engine processing-unit battery robotics logistic-robotics low-density-structure
+  research advanced-material-processing advanced-oil-processing modules speed-module concrete lubricant electric-engine processing-unit battery robotics logistic-robotics low-density-structure
   when research robotics
   research advanced-material-processing-2 rocket-fuel rocket-silo
 ]
@@ -95,20 +95,35 @@ from rg
   e2: paste out/ec2.fkp @0,0 ghosts
   pu: paste out/pu.fkp @0,0 ghosts
   when built pu
+  when have iron-plate >= 40
   carry iron-plate 40 in @30,-74 --name iron-chest
-  carry sulfur 200 in @30,-74 --name iron-chest
+  when have sulfur >= 45
+  carry sulfur 45 in @30,-74 --name iron-chest
+  at +20s
+  when have sulfur >= 45
+  carry sulfur 45 in @30,-74 --name iron-chest
+  at +20s
+  when have sulfur >= 45
+  carry sulfur 45 in @30,-74 --name iron-chest
+  at +20s
 ]
 [ # concrete all the while
   when research concrete and built bl
   co: paste out/concrete.fkp @0,0 ghosts
 ]
+[ # speed modules: the three wells first, then red circuits, then red packs
+  when research speed-module and made chemical-plant >= 9
+  upgrade @58,-1 assembling-machine-1 assembling-machine-2
+  at +60s
+  recipe @58,-1 assembling-machine-2 speed-module
+{MODULES}
+]
 [ # chests of our own, once they are known
-  when research logistic-robotics and made chemical-plant >= 9
-  recipe @58,-1 assembling-machine-1 steel-chest
+  when research logistic-robotics and made speed-module >= 36
+  recipe @58,-1 assembling-machine-2 steel-chest
   when made steel-chest >= 14
-  recipe @58,-1 assembling-machine-1 passive-provider-chest
+  recipe @58,-1 assembling-machine-2 passive-provider-chest
   carry steel-chest 14 in @58,-1
-  carry advanced-circuit 14 in @58,-1
 ]
 [ # the rocket's goods
   when research low-density-structure
@@ -121,39 +136,185 @@ from rg
   when research rocket-fuel and made iron-chest >= 14
   fo: paste out/found.fkp @0,0 ghosts
   sb: paste out/silob.fkp @0,0 ghosts
-  when built sb
+]
+[ when built sb
+  when have steel-plate >= 334
   carry steel-plate 334 in @50,-29 --name iron-chest
+  at +20s
+  when have steel-plate >= 334
   carry steel-plate 334 in @50,-28 --name iron-chest
+  at +20s
+  when have steel-plate >= 334
   carry steel-plate 334 in @50,-27 --name iron-chest
-  carry concrete 334 in @56,-29 --name iron-chest
-  carry concrete 334 in @56,-28 --name iron-chest
-  carry concrete 334 in @56,-27 --name iron-chest
-  carry processing-unit 200 in @50,-28 --name iron-chest
+  at +20s
+  when have pipe >= 100
   carry pipe 100 in @50,-29 --name iron-chest
-  carry electric-engine-unit 200 in @56,-28 --name iron-chest
+]
+[ when built sb
+  when have concrete >= 334
+  carry concrete 334 in @56,-29 --name iron-chest
+  at +20s
+  when have concrete >= 334
+  carry concrete 334 in @56,-28 --name iron-chest
+  at +20s
+  when have concrete >= 334
+  carry concrete 334 in @56,-27 --name iron-chest
+  at +20s
+]
+[ when built sb
+  when have electric-engine-unit >= 40
+  carry electric-engine-unit 40 in @56,-28 --name iron-chest
+  at +20s
+  when have electric-engine-unit >= 40
+  carry electric-engine-unit 40 in @56,-28 --name iron-chest
+  at +20s
+  when have electric-engine-unit >= 40
+  carry electric-engine-unit 40 in @56,-28 --name iron-chest
+  at +20s
+  when have electric-engine-unit >= 40
+  carry electric-engine-unit 40 in @56,-28 --name iron-chest
+  at +20s
+  when have electric-engine-unit >= 40
+  carry electric-engine-unit 40 in @56,-28 --name iron-chest
+  at +20s
+]
+[ when built sb
+  when have processing-unit >= 40
+  carry processing-unit 40 in @50,-28 --name iron-chest
+  at +20s
+  when have processing-unit >= 40
+  carry processing-unit 40 in @50,-28 --name iron-chest
+  at +20s
+  when have processing-unit >= 40
+  carry processing-unit 40 in @50,-28 --name iron-chest
+  at +20s
+  when have processing-unit >= 40
+  carry processing-unit 40 in @50,-28 --name iron-chest
+  at +20s
+  when have processing-unit >= 40
+  carry processing-unit 40 in @50,-28 --name iron-chest
+  at +20s
   when built fo
-  carry steel-plate 200 in @30,-14 --name iron-chest
-  carry steel-plate 200 in @34,-14 --name iron-chest
-  carry steel-plate 200 in @38,-14 --name iron-chest
-  carry steel-plate 200 in @42,-14 --name iron-chest
-  carry steel-plate 200 in @46,-14 --name iron-chest
-  carry steel-plate 200 in @50,-14 --name iron-chest
-  carry copper-cable 200 in @30,-14 --name iron-chest
-  carry copper-cable 200 in @34,-14 --name iron-chest
-  carry copper-cable 200 in @38,-14 --name iron-chest
-  carry copper-cable 200 in @42,-14 --name iron-chest
-  carry copper-cable 200 in @46,-14 --name iron-chest
-  carry copper-cable 200 in @50,-14 --name iron-chest
-  carry steel-plate 20 in @56,-11 --name iron-chest
+  when have processing-unit >= 20
   carry processing-unit 20 in @56,-11 --name iron-chest
-  when made rocket-silo >= 1
+  at +20s
+]
+[ when built fo
+  when have steel-plate >= 20
+  carry steel-plate 20 in @56,-11 --name iron-chest
+  at +20s
+  when have steel-plate >= 200
+  carry steel-plate 200 in @30,-14 --name iron-chest
+  at +20s
+  when have steel-plate >= 200
+  carry steel-plate 200 in @34,-14 --name iron-chest
+  at +20s
+  when have steel-plate >= 200
+  carry steel-plate 200 in @38,-14 --name iron-chest
+  at +20s
+  when have steel-plate >= 200
+  carry steel-plate 200 in @42,-14 --name iron-chest
+  at +20s
+  when have steel-plate >= 200
+  carry steel-plate 200 in @46,-14 --name iron-chest
+  at +20s
+  when have steel-plate >= 200
+  carry steel-plate 200 in @50,-14 --name iron-chest
+  at +20s
+]
+[ when built fo
+  when have copper-cable >= 50
+  carry copper-cable 50 in @30,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @34,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @38,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @42,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @46,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @50,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @30,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @34,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @38,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @42,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @46,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @50,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @30,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @34,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @38,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @42,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @46,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @50,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @30,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @34,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @38,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @42,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @46,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 50
+  carry copper-cable 50 in @50,-14 --name iron-chest
+  at +20s
+]
+[ when made rocket-silo >= 1
   si: paste out/silo.fkp @0,0 ghosts
-  when research rocket-silo
+]
+[ when research rocket-silo
   game --file ../fk/library/platform.lua create name=P
+]
+[ # fast hands: the kit's twenty are gone
+  when research fast-inserter
+  t31: paste out/t31.fkp @0,0 force
+  recipe @32,-1 assembling-machine-1 fast-inserter
+  when have inserter >= 15
+  carry inserter 15 in @32,-1
+  at +30s
+  when have inserter >= 15
+  carry inserter 15 in @32,-1
 ]
 [ # guns to the north
   when built st and research gun-turret
-  t31: paste out/t31.fkp @0,0 force
+  when made fast-inserter >= 28
   recipe @32,-1 assembling-machine-1 gun-turret
   when made gun-turret >= 16
   recipe @32,-1 assembling-machine-1 firearm-magazine

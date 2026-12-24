@@ -42,15 +42,15 @@ w.begin("trunks")
 w.add("splitter", 3, -13, N); w.run([(3, -14), (3, -64), (46, -64)]); w.run([(4, -14), (4, -37)]); w.add("splitter", 4, -38, N)
 w.run([(4, -39), (4, -46), (10, -46), (10, -45)]); w.run([(1, -13), (1, -65), (46, -65)])
 w.run([(5, -39), (40, -39), (40, -42)]); 
-w.begin("coal3"); drills("coal", 50, 41, 3, vertical=False)
+SMALLP[0] = True; w.begin("coal3"); drills("coal", 50, 41, 3, vertical=False); SMALLP[0] = False
 w.run([(41, 50), (76, 50), (76, -36), (12, -36)]); w.add("splitter", 11, -37, W)
 w.run([(10, -37), (10, -43)]); w.run([(10, -36), (7, -36), (7, -52), (14, -52)])
 # ---------------------------------------------------------------- steel, then engines on the same two belts
 SY = -44
 w.begin("steel"); w.run([(10, SY), (38, SY)]); w.run([(12, SY + 1), (38, SY + 1)]); w.tunnel(39, SY + 1, E, 2); smelter(E, 11, SY, 4)
 w.begin("port4"); w.add("roboport", 46, -34)
-w.begin("engines"); w.run([(40, -43), (40, SY), (85, SY)]); w.run([(47, SY + 1), (85, SY + 1)]); w.run([(42, -37), (86, -37), (86, -50), (46, -50)])
-for k in range(11):
+w.begin("engines"); w.run([(40, -43), (40, SY), (93, SY)]); w.run([(47, SY + 1), (93, SY + 1)]); w.run([(42, -37), (94, -37), (94, -50), (46, -50)])
+for k in range(13):
     c = 43 + 4 * k; e = k % 2; r = "engine-unit" if e else (G_ if k % 4 == 0 else "pipe")
     for y, near, lo, sd in ((-47, SY + 1 - 2, S, 1), (-40, SY + 2, N, -1)):
         w.mid(AM2 if e else AM1, c, y, 0, recipe=r)
@@ -70,10 +70,10 @@ w.run([(8, -58), (44, -58)]); w.run([(44, -57), (16, -57)])
 w.begin("plastic")
 for x in (9, 13): w.mid("chemical-plant", x, -55, W if x == 9 else W, recipe="plastic-bar"); w.hand(x, -57, S, FAST); w.hand(x, -53, S)
 w.begin("sulfur"); w.mid("chemical-plant", 10, -48, W, recipe="sulfur"); w.hand(10, -50, S)
-w.begin("rc"); w.run([(10, -51), (82, -51)])
+w.begin("rc"); w.run([(10, -51), (91, -51)])
 for k in range(9): x = 16 + 3 * k; w.add(AM2, x, -55, 0, recipe=RC); w.hand(x, -56, N); w.hand(x + 1, -56, N, LONG, filt=(C_, PL)); w.hand(x + 1, -52, N)
-w.begin("blue"); w.run([(46, -57), (88, -57), (88, 34), (38, 34)])
-for k in range(12): x = 46 + 3 * k; w.add(AM2, x, -55, 0, recipe="chemical-science-pack"); w.hand(x, -52, S, filt=(RC, SU)); w.hand(x + 1, -52, S, LONG); w.hand(x + 1, -56, S)
+w.begin("blue"); w.run([(46, -57), (96, -57), (96, 34), (38, 34)])
+for k in range(15): x = 46 + 3 * k; w.add(AM2, x, -55, 0, recipe="chemical-science-pack"); w.hand(x, -52, S, filt=(RC, SU)); w.hand(x + 1, -52, S, LONG); w.hand(x + 1, -56, S)
 w.begin("port5"); w.add("roboport", 50, -64)
 # ---------------------------------------------------------------- processing units
 w.begin("ec2"); [cab(x, -69, 1) for x in (8, 16, 24, 32)]; [brd(x, -69, 1) for x in (12, 20, 28)]; w.run([(12, -71), (44, -71)])

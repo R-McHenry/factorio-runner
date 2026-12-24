@@ -114,13 +114,13 @@ bot(51, "electric-mining-drill", 1, 2); out("electric-mining-drill", 52, False, 
 w.begin("mall2c"); w.hand(34, -1, W); top(35, "lab", 0, 2); out("lab", 36, True, "storage-chest"); w.hand(38, -1, E); top(39, "transport-belt", nk=FAST); out("transport-belt", 40, True, "storage-chest", kind=FAST)
 w.hand(42, -1, W); top(43, "underground-belt"); out("underground-belt", 44, True, "storage-chest")
 w.begin("sticks"); w.hand(31, 8, N, cond=("copper-cable", 60)); w.add("passive-provider-chest", 31, 9)       # small poles from felled trees
-w.req(32, 11, wood=10, copper_cable=20, iron_stick=16, steel_plate=8, copper_plate=8); w.hand(33, 11, W); w.add(AM1, 34, 10, 0, recipe="small-electric-pole"); w.hand(37, 11, W); w.add("passive-provider-chest", 38, 11)
+w.req(32, 11, wood=10, copper_cable=20, iron_stick=16); w.hand(33, 11, W); w.add(AM1, 34, 10, 0, recipe="small-electric-pole"); w.hand(37, 11, W); w.add("passive-provider-chest", 38, 11)
 w.begin("mall3")
 w.add(AM1, 54, 5, 0, recipe="stone-furnace"); w.req(54, 9, stone=50); w.hand(54, 8, S); out("stone-furnace", 55, False, "storage-chest")
 w.begin("mall4")
 w.hand(49, -1, W); top(50, "assembling-machine-2", 0, 2, nk=FAST); w.req(50, -4, steel_plate=20); w.hand(50, -3, N); out("assembling-machine-2", 51, True, "storage-chest")
 top(53, "pipe", 1, 0); out("pipe", 54, True, "storage-chest"); w.hand(56, -1, W); top(57, "pipe-to-ground"); w.hand(58, -3, S); w.add("storage-chest", 58, -4);      # the bench: the plan changes its recipe
-w.req(57, -4, steel_plate=30, stone_brick=20, pipe=20); w.hand(57, -3, N)
+w.req(57, -4, steel_plate=30, stone_brick=20, pipe=20, advanced_circuit=15, electronic_circuit=15); w.hand(57, -3, N)
 bot(57, "iron-stick", 0, 1); out("iron-stick", 58, False, "storage-chest", n=100)
 w.begin("st0"); w.run([(60, 2), (71, 2)])                       # the first steel: six furnaces at the end of the mall's iron
 for x in range(60, 72, 2): w.add("stone-furnace", x, -1); w.hand(x, 1, S, filt=F_); w.hand(x, -2, S)
@@ -187,7 +187,7 @@ def finish():
     for st in w.stages[1:]: w.begin(st); w.poles(SP if st in SMALL else MP)
 if __name__ == "__main__":
     # the bench at 32,-1 with an arm for what it makes later: the belt bench's own arm stops while there are 120 belts
-    _f = ["gun-turret", "firearm-magazine", "iron-chest", "steel-chest"]; open(os.path.join(HERE, "out", "t31.fkp"), "w").write("fkp 3 t31\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 32,-3 S use_filters=true filters='" + json.dumps([{"comparator": "=", "index": i + 1, "name": n, "quality": "normal"} for i, n in enumerate(_f)], separators=(",", ":")) + "'\n")
+    _f = ["gun-turret", "firearm-magazine", "iron-chest", "steel-chest", FAST]; _q = lambda q: json.dumps([{"comparator": "=", "index": i + 1, "name": n, "quality": "normal"} for i, n in enumerate(q)], separators=(",", ":")); open(os.path.join(HERE, "out", "t31.fkp"), "w").write("fkp 3 t31\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 32,-3 S use_filters=true filters='" + _q(_f) + "'\ne s/m1 long-handed-inserter 32,1 S use_filters=true filters='" + _q((G_, C_)) + "'\n")
     print("drills", n2)
     finish()
     for st in w.stages[1:]: print(st, w.write(st), dict(w.count([st])))

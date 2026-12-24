@@ -129,7 +129,7 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   l1: paste out/labs1.fkp @0,0 ghosts
   when built red
   decon 22,-12,31,-6
-  research logistics logistic-science-pack steel-processing automation-2 fluid-handling oil-gathering
+  research logistics logistic-science-pack steel-processing fast-inserter automation-2 fluid-handling oil-gathering
   gr: paste out/green.fkp @0,0 ghosts
   s0t: paste out/st0.fkp @0,0 ghosts
   gb: paste out/gearbox.fkp @0,0 ghosts
