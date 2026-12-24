@@ -21,8 +21,10 @@
 | s6 | 4h24m | iron about 3 to 4 ore/s, yumako by belt, rocket fuel in the furnaces, 35 techs |
 | s7 | 6h03m | stone mine, plastic, sulfur, advanced circuits, blue packs, 40 techs |
 | s8 | 13h25m | rocket silo researched; second circuit bench, steel, assembler 2s |
+| s9 | 23h17m | copper smelter at the chambers, heating towers, concrete, processing units, light structures, electric engines, foundations; rocket silo built from the base's own goods |
 
-Stage 9 was then played several times from s8 (see below); the save it ends with is named here when it exists.
+After s9 the real game has flown a platform three times (227 tiles, science machine set), each time replayed from q3 (26h17m)
+because of a fault named below; no space science made for real yet.
 
 Two raids with the spider on the western nests lost the spider both times; no raid since. Breeding is
 off, so the count of biochambers is fixed.
@@ -44,6 +46,15 @@ off, so the count of biochambers is fixed.
 - Requester chests are a fixed number (the kit's; the recipe needs logistic-system). Taking the green and blue benches'
   chests also stopped the cable and pipe makers that shared them, and with those all circuits and engines.
 - The last tile of a belt must lie before the last hand that empties it, or one ore there blocks the rot behind it.
+
+- A workshop with a standing order loads two more crafts; the next recipe destroys them (200 processors, 200 engines and
+  1,000 concrete once). `mkx()` lays an exact batch in the chest while no hand stands, then sets the hand.
+- Rot chests at the seeders hold 6,400 and then stop the iron; `rot.lua` has robots clear the fullest every five minutes.
+- An uncapped iron chest between two hands hid 2,400 steel. `bar.lua` limits it.
+- Jelly must reach bioflux first: when rocket fuel was allowed to take all of it the ring died within an hour.
+- In orbit chunks do not stack: 45 coal chunks filled the hub, no magazine could enter it, the guns ran dry.
+  `collect.lua` leaves out a kind the hub holds four of.
+- Solar panels need their own technology; collectors and crushers can only be made once a platform exists.
 
 ## Shown on the bench only (goods or technologies given free; `lua/*_bench.lua`)
 - Stage 9 (silo and its workshops) from s7, silo built.

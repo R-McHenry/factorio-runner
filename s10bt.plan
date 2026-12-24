@@ -3489,14 +3489,14 @@ on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
 ]
 game --file lua/cap.lua at=55,46 item=space-platform-foundation n=300
 game --file lua/cap.lua at=51,49 item=space-platform-foundation n=300
-game --file lua/cap.lua at=28,69 item=bioflux n=30 above=1
+game --file lua/cap.lua at=28,69 item=jellynut n=120 above=1
 game --file lua/bar.lua at=52,49 slots=1
 game --file lua/take.lua item=steel-plate box=52,49,52,49
 request @60,105 requester-chest copper-plate=100
 game --file lua/cap.lua at=62,52 item=processing-unit n=800
 game --file lua/cap.lua at=67,57 item=processing-unit n=800
 game --file lua/cap.lua at=66,59 item=low-density-structure n=800
-game --file lua/cap.lua at=32,69 item=rocket-fuel n=750
+game --file lua/cap.lua at=32,69 item=rocket-fuel n=700
 [ # goods for the platform
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
@@ -3628,7 +3628,7 @@ game --file lua/cap.lua at=32,69 item=rocket-fuel n=750
 ]
 on sup repeat 30s when made space-platform-starter-pack >= 1 do game --file lua/supply.lua
 on wir repeat 1m when research space-platform do game --file lua/wireup.lua surface=platform-1
-on col repeat 1m when research space-platform do game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+on col repeat 30s when research space-platform do game --file lua/collect.lua -3=carbonic+oxide 2=metallic
 [ # the platform's layouts
   when research space-platform
   at +1m
