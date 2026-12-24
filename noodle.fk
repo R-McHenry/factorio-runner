@@ -350,6 +350,57 @@ gun83 = GunTurret @(-138, 100)
 fs7 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(-100, 92)
 fs8 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(-72, 92)
 
+# --- day 12: the home iron is gone. A mine far in the east, its furnaces on the way, its plates into the old strands
+rp_e1 = Port @(98, -18)
+rp_e2 = Port @(146, -26)
+rp_e3 = Port @(194, -36)
+rp_e4 = Port @(242, -46)
+rp_e5 = Port @(286, -72)
+fe_ea0 = Drill<item=iron-ore> @(280, -52, rot 2)
+fe_ea1 = Drill<item=iron-ore> @(280, -48)
+fe_ea2 = Drill<item=iron-ore> @(283, -52, rot 2)
+fe_ea3 = Drill<item=iron-ore> @(283, -48)
+fe_ea4 = Drill<item=iron-ore> @(286, -52, rot 2)
+fe_ea5 = Drill<item=iron-ore> @(286, -48)
+fe_ea6 = Drill<item=iron-ore> @(289, -52, rot 2)
+fe_ea7 = Drill<item=iron-ore> @(289, -48)
+fe_ea8 = Drill<item=iron-ore> @(292, -52, rot 2)
+fe_ea9 = Drill<item=iron-ore> @(292, -48)
+fe_ea10 = Drill<item=iron-ore> @(295, -52, rot 2)
+fe_ea11 = Drill<item=iron-ore> @(295, -48)
+fe_eb0 = Drill<item=iron-ore> @(280, -60, rot 2)
+fe_eb1 = Drill<item=iron-ore> @(280, -56)
+fe_eb2 = Drill<item=iron-ore> @(283, -60, rot 2)
+fe_eb3 = Drill<item=iron-ore> @(283, -56)
+fe_eb4 = Drill<item=iron-ore> @(286, -60, rot 2)
+fe_eb5 = Drill<item=iron-ore> @(286, -56)
+fe_eb6 = Drill<item=iron-ore> @(289, -60, rot 2)
+fe_eb7 = Drill<item=iron-ore> @(289, -56)
+fe_eb8 = Drill<item=iron-ore> @(292, -60, rot 2)
+fe_eb9 = Drill<item=iron-ore> @(292, -56)
+fe_eb10 = Drill<item=iron-ore> @(295, -60, rot 2)
+fe_eb11 = Drill<item=iron-ore> @(295, -56)
+fe_ec0 = Drill<item=iron-ore> @(287, -67, rot 2)
+fe_ec1 = Drill<item=iron-ore> @(287, -63)
+fe_ec2 = Drill<item=iron-ore> @(290, -67, rot 2)
+fe_ec3 = Drill<item=iron-ore> @(290, -63)
+fe_ec4 = Drill<item=iron-ore> @(293, -67, rot 2)
+fe_ec5 = Drill<item=iron-ore> @(293, -63)
+fe_ec6 = Drill<item=iron-ore> @(296, -67, rot 2)
+fe_ec7 = Drill<item=iron-ore> @(296, -63)
+co_v00 = Drill<item=coal> @(60, 50, rot 2)
+co_v01 = Drill<item=coal> @(60, 54)
+gun90 = GunTurret @(270, -72)
+gun91 = GunTurret @(310, -66)
+gun92 = GunTurret @(308, -38)
+gun93 = GunTurret @(270, -36)
+gun94 = GunTurret @(150, -46)
+gun95 = GunTurret @(150, 6)
+fs9 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=16> @(100, -40)
+fs10 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=16> @(100, -4)
+fs11 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(96, 12)
+
+
 
 # the long nets
 net water: pump.out -> plant.water
@@ -370,7 +421,7 @@ net red: red1.take, red2.take -> lab1.feed
 net stone: stone_d1.out, stone_d2.out -> kb_w.feed rate=0.4/s, stone0.fill rate=0.3/s
 net feore3: fe_e0.out, fe_f0.out, fe_e1.out, fe_f1.out, fe_e2.out, fe_f2.out, fe_e3.out, fe_f3.out -> fs3[0].ore_in
 net coal3: co_d3.out -> fs3[0].fuel_in, steel[0].fuel_in
-net feplate3: fs3[-1].p_out -> steel[0].ore_in, gear2.feed, gi.feed rate=0.5/s, gb.feed rate=0.25/s, kb_n.feed rate=0.1/s, kb_s.feed rate=0.3/s
+net feplate3: fs3[-1].p_out, fs10[-1].p_out -> steel[0].ore_in, gear2.feed, gi.feed rate=0.5/s, gb.feed rate=0.25/s, kb_n.feed rate=0.1/s, kb_s.feed rate=0.3/s
 net steel: steel[-1].p_out -> steel0.fill, kc_s.feed rate=0.1/s, kd_s.feed rate=0.1/s, kd_w.feed rate=0.1/s, ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s, ke_s.feed rate=0.05/s, ke_w.feed rate=0.1/s
 net gear2: gear2.take -> gi.feed rate=0.5/s, gb.feed rate=0.25/s, kb_e.feed rate=0.1/s
 net gib: gi.take -> green1.feed, green2.feed, green3.feed, green4.feed, green5.feed, green6.feed
@@ -413,7 +464,7 @@ net blue2: labs[-1].o4 -> labs2[0].i4
 net mil2: labs[-1].o3 -> labs2[0].i3
 net feore7: fe_k0.out, fe_k1.out, fe_l0.out, fe_l1.out, fe_m0.out, fe_m1.out, fe_n0.out, fe_n1.out -> fs5[0].ore_in
 net coal7: co_r0.out, co_r1.out -> fs5[0].fuel_in
-net feplate7: fs5[-1].p_out -> ec3_1.feed, ec3_2.feed, gear7_1.feed, ec1.feed, acid.feed
+net feplate7: fs5[-1].p_out, fs9[-1].p_out -> ec3_1.feed, ec3_2.feed, gear7_1.feed, ec1.feed, acid.feed
 net cable8: cab7_1.take, cab7_2.take, cab7_3.take -> ec3_1.feed, ec3_2.feed
 net circuit7: ec3_1.take, ec3_2.take -> gi.feed, rc1.feed, rc2.feed, rc3.feed, ee1.feed, ee2.feed, pu1.feed, pu2.feed
 net gear7: gear7_1.take -> gi.feed, gb.feed
@@ -424,7 +475,7 @@ net lube: lub.out1 -> ee1.fin, ee2.fin
 net acid: acid.out1 -> pu1.fin, pu2.fin, pu3.fin, pu4.fin
 net feore9: fe_r0_0.out, fe_r0_1.out, fe_r1_0.out, fe_r1_1.out, fe_r2_0.out, fe_r2_1.out, fe_r3_0.out, fe_r3_1.out -> fs6[0].ore_in
 net coal9: co_s0_0.out, co_s0_1.out -> fs6[0].fuel_in, steel2[0].fuel_in
-net feplate9: fs6[-1].p_out -> steel2[0].ore_in
+net feplate9: fs6[-1].p_out, fs11[-1].p_out -> steel2[0].ore_in
 net steel9: steel2[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed, steel0.fill
 net cuore9: cu_r0_0.out, cu_r0_1.out, cu_r1_0.out, cu_r1_1.out, cu_r2_0.out, cu_r2_1.out -> cs4[0].ore_in
 net coal10: co_t0_0.out, co_t0_1.out -> cs4[0].fuel_in
@@ -443,3 +494,6 @@ net coal11: co_u0.out, co_u1.out -> fs7[0].fuel_in, fs8[0].fuel_in
 net feplate11: fs8[-1].p_out -> ec11_1.feed, ec11_2.feed
 net cable11: cab11_1.take, cab11_2.take, cab11_3.take -> ec11_1.feed, ec11_2.feed
 net circuit11: ec11_1.take, ec11_2.take -> pu3.feed rate=1.1/s, pu4.feed rate=1.1/s
+net feore12: fe_ea0.out, fe_ea1.out, fe_ea2.out, fe_ea3.out, fe_ea4.out, fe_ea5.out, fe_ea6.out, fe_ea7.out, fe_ea8.out, fe_ea9.out, fe_ea10.out, fe_ea11.out, fe_eb0.out, fe_eb1.out, fe_eb2.out, fe_eb3.out, fe_eb4.out, fe_eb5.out, fe_eb6.out, fe_eb7.out, fe_eb8.out, fe_eb9.out, fe_eb10.out, fe_eb11.out -> fs9[0].ore_in, fs10[0].ore_in
+net feore13: fe_ec0.out, fe_ec1.out, fe_ec2.out, fe_ec3.out, fe_ec4.out, fe_ec5.out, fe_ec6.out, fe_ec7.out -> fs11[0].ore_in
+net coal12: co_v00.out, co_v01.out -> fs9[0].fuel_in, fs10[0].fuel_in, fs11[0].fuel_in
