@@ -1,18 +1,24 @@
 fkp 3 mall1
 inst s module origin 0,0 rot 0 box -300,-300,300,300
 w 0 copper s/m0 s/m1
-w 0 copper s/m0 s/m2362
+w 0 copper s/m0 s/m2342
 w 0 copper s/m1 s/m2
 w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
+w 0 copper s/m2 s/m2348
 w 0 copper s/m3 s/m5
 w 0 copper s/m5 s/m6
-w 0 copper s/m5 s/m2366
-w 0 copper s/m2360 s/m2361
-w 0 copper s/m2361 s/m2362
-w 0 copper s/m2363 s/m2364
-w 0 copper s/m2363 s/m2365
-w 0 copper s/m2363 s/m2366
+w 0 copper s/m5 s/m2352
+w 0 copper s/m2340 s/m2341
+w 0 copper s/m2341 s/m2342
+w 0 copper s/m2343 s/m2344
+w 0 copper s/m2344 s/m2345
+w 0 copper s/m2345 s/m2346
+w 0 copper s/m2346 s/m2347
+w 0 copper s/m2347 s/m2348
+w 0 copper s/m2349 s/m2350
+w 0 copper s/m2349 s/m2351
+w 0 copper s/m2349 s/m2352
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -20,29 +26,35 @@ e s/m3 medium-electric-pole 14,14
 e s/m4 medium-electric-pole 14,18
 e s/m5 medium-electric-pole 21,13
 e s/m6 medium-electric-pole 21,17
-e s/m485 assembling-machine-1 23,-1 recipe=iron-gear-wheel
-e s/m486 fast-inserter 22,1 S
-e s/m487 long-handed-inserter 23,1
-e s/m488 assembling-machine-1 23,6 recipe=copper-cable
-e s/m489 long-handed-inserter 22,4
-e s/m490 assembling-machine-1 27,6 recipe=electronic-circuit
-e s/m491 long-handed-inserter 26,4
-e s/m492 fast-inserter 27,4 S
-e s/m493 inserter 25,5 W
-e s/m494 inserter 25,6 W
-e s/m495 inserter 29,5 E
-e s/m496 inserter 29,6 E
-e s/m497 assembling-machine-1 31,6 recipe=copper-cable
-e s/m498 long-handed-inserter 30,4
-e s/m499 assembling-machine-1 26,-1 recipe=iron-gear-wheel
-e s/m500 fast-inserter 25,1 S
-e s/m501 long-handed-inserter 26,1
-e s/m502 inserter 27,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e s/m503 passive-provider-chest 27,9
-e s/m2360 medium-electric-pole -12,1
-e s/m2361 medium-electric-pole -4,5
-e s/m2362 medium-electric-pole 2,11
-e s/m2363 medium-electric-pole 24,4
-e s/m2364 medium-electric-pole 29,7
-e s/m2365 medium-electric-pole 24,1
-e s/m2366 medium-electric-pole 21,12
+e s/m464 assembling-machine-1 23,-1 recipe=iron-gear-wheel
+e s/m465 fast-inserter 22,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m466 long-handed-inserter 23,1
+e s/m467 assembling-machine-1 23,6 recipe=copper-cable
+e s/m468 long-handed-inserter 22,4 filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
+e s/m469 assembling-machine-1 27,6 recipe=electronic-circuit
+e s/m470 long-handed-inserter 26,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m471 fast-inserter 27,4 S
+e s/m472 inserter 25,5 W
+e s/m473 inserter 25,6 W
+e s/m474 inserter 29,5 E
+e s/m475 inserter 29,6 E
+e s/m476 assembling-machine-1 31,6 recipe=copper-cable
+e s/m477 long-handed-inserter 30,4 filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
+e s/m478 assembling-machine-1 26,-1 recipe=iron-gear-wheel
+e s/m479 fast-inserter 25,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m480 long-handed-inserter 26,1
+e s/m481 inserter 27,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e s/m482 passive-provider-chest 27,9
+e s/m2340 medium-electric-pole -12,-2
+e s/m2341 medium-electric-pole -4,2
+e s/m2342 medium-electric-pole 2,7
+e s/m2343 medium-electric-pole -25,51
+e s/m2344 medium-electric-pole -20,44
+e s/m2345 medium-electric-pole -17,37
+e s/m2346 medium-electric-pole -12,30
+e s/m2347 medium-electric-pole -4,26
+e s/m2348 medium-electric-pole 4,24
+e s/m2349 medium-electric-pole 24,4
+e s/m2350 medium-electric-pole 29,7
+e s/m2351 medium-electric-pole 24,1
+e s/m2352 medium-electric-pole 21,12

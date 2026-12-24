@@ -57,14 +57,14 @@ def iron(xm, xb, top, units, trunk=61):
 # ---------------------------------------------------------------- the kit's reactor: two exchangers and four turbines on each side of it
 RX, RY = -12, -14
 def half(sg):
+    """Two exchangers against the reactor's side, with no heat pipes to warm, and two turbines behind each."""
     d = S if sg > 0 else N
-    for x, y in ((-2, 3), (-2, 4), (-2, 5), (-1, 5), (0, 5), (1, 5), (2, 3), (2, 4), (2, 5)): w.add("heat-pipe", RX + sg * x, RY + sg * y)
-    w.add("pipe", RX, RY + sg * 6)
+    w.add("pipe", RX, RY + sg * 3)
     for x in (-2, 2):
-        w.anc("heat-exchanger", RX + sg * x, RY + sg * 6, d); w.anc("steam-turbine", RX + sg * x, RY + sg * 10, d); w.anc("steam-turbine", RX + sg * x, RY + sg * 15, d)
+        w.anc("heat-exchanger", RX + sg * x, RY + sg * 3, d); w.anc("steam-turbine", RX + sg * x, RY + sg * 7, d); w.anc("steam-turbine", RX + sg * x, RY + sg * 12, d)
 w.begin("power1"); w.anc("nuclear-reactor", RX, RY); half(1); w.add("offshore-pump", -14, -46, N)
-w.pipe([(-14, -45), (-6, -45), (-6, -8), (-8, -8)])
-w.begin("power2"); half(-1); w.pipe([(-7, -20), (-8, -20)])
+w.pipe([(-14, -45), (-6, -45), (-6, -11), (-8, -11)])
+w.begin("power2"); half(-1); w.pipe([(-7, -17), (-8, -17)])
 # ---------------------------------------------------------------- coal
 w.begin("coal1"); drills("coal", 58, 34, 1, vertical=False)
 w.begin("coal2"); drills("coal", 58, 41, 2, vertical=False); w.run([(54, 58), (40, 58)])
@@ -76,6 +76,12 @@ w.begin("plate2"); w.run([(-6, 58), (-6, 31)]); w.tunnel(-6, 30, N, 4); w.run([(
 w.begin("mall0")
 M1, M2 = 2, 3
 w.run([(20, 2), (59, 2)]); w.run([(22, 3), (59, 3)])
+G_, C_, F_, U_ = "iron-gear-wheel", "electronic-circuit", "iron-plate", "copper-plate"
+NEED = {"transport-belt": (G_, F_), "lab": (G_, C_), "underground-belt": (F_,), "splitter": (F_, C_), "assembling-machine-1": (G_, F_, C_), "assembling-machine-2": (G_, C_), "pipe": (F_,), "pipe-to-ground": (F_,), "inserter": (G_, C_, F_),
+        "long-handed-inserter": (G_, F_), "electric-mining-drill": (G_, C_, F_), "automation-science-pack": (G_, U_), "copper-cable": (U_,), G_: (F_,), C_: (F_,), "logistic-science-pack": None, "small-electric-pole": ()}
+def filt(recipe, *lanes):
+    """What a hand of this recipe may take off the belt it reaches: without it a hand that stands before its machine picks up what the machine has no use for, and holds it for ever."""
+    f = [i for i in NEED[recipe] if i in lanes]; return f or None
 LIM = {"transport-belt": 400, "inserter": 150, "long-handed-inserter": 60, "electric-mining-drill": 20, "stone-furnace": 60, "assembling-machine-1": 20, "assembling-machine-2": 20, "lab": 12, "pipe": 200,
        "underground-belt": 40, "splitter": 10, "electronic-circuit": 200, "pipe-to-ground": 50, "fast-inserter": 30}
 def out(item, x, top, chest="passive-provider-chest", kind="inserter", n=None):
@@ -83,13 +89,13 @@ def out(item, x, top, chest="passive-provider-chest", kind="inserter", n=None):
     else: w.hand(x, 8, N, kind, cond=(item, n or LIM[item])); w.add(chest, x, 9)
 def top(x, recipe, near=1, far=1, m=AM1, nk="inserter"):
     w.add(m, x, -2, 0, recipe=recipe); q = [("n", nk)] * near + [("f", LONG)] * far
-    for i, (a, k) in enumerate(q): w.hand(x + i, 1, S, k)
+    for i, (a, k) in enumerate(q): w.hand(x + i, 1, S, k, filt=filt(recipe, *((F_, U_) if a == "n" else (G_, C_))))
 def bot(x, recipe, near=1, far=1, m=AM1, nk="inserter"):
     w.add(m, x, 5, 0, recipe=recipe); q = [("n", nk)] * near + [("f", LONG)] * far
-    for i, (a, k) in enumerate(q): w.hand(x + i, 4, N, k)
-def gear(x): w.add(AM1, x, -2, 0, recipe="iron-gear-wheel"); w.hand(x, 1, S, FAST); w.hand(x + 1, 1, N, LONG)
-def cable(x): w.add(AM1, x, 5, 0, recipe="copper-cable"); w.hand(x, 4, N, LONG)
-def board(x): w.add(AM1, x, 5, 0, recipe="electronic-circuit"); w.hand(x, 4, N, LONG); w.hand(x + 1, 4, S, FAST)
+    for i, (a, k) in enumerate(q): w.hand(x + i, 4, N, k, filt=filt(recipe, *((F_, U_) if a == "f" else (G_, C_))))
+def gear(x): w.add(AM1, x, -2, 0, recipe="iron-gear-wheel"); w.hand(x, 1, S, FAST, filt=F_); w.hand(x + 1, 1, N, LONG)
+def cable(x): w.add(AM1, x, 5, 0, recipe="copper-cable"); w.hand(x, 4, N, LONG, filt=U_)
+def board(x): w.add(AM1, x, 5, 0, recipe="electronic-circuit"); w.hand(x, 4, N, LONG, filt=F_); w.hand(x + 1, 4, S, FAST)
 w.begin("mall1"); gear(22); cable(22); board(26); [w.hand(25, y, W) for y in (5, 6)]; [w.hand(29, y, E) for y in (5, 6)]; cable(30); gear(25)
 out("electronic-circuit", 27, False)
 w.begin("mall2"); gear(28); [w.hand(33, y, W) for y in (5, 6)]; board(34); [w.hand(37, y, E) for y in (5, 6)]; cable(38)
@@ -105,7 +111,8 @@ w.begin("mall4")
 w.hand(49, -1, W); top(50, "assembling-machine-2", 0, 2, nk=FAST); w.req(50, -4, steel_plate=20); w.hand(50, -3, N); out("assembling-machine-2", 51, True, "storage-chest")
 top(53, "pipe", 1, 0); out("pipe", 54, True, "storage-chest"); w.hand(56, -1, W); top(57, "pipe-to-ground"); out("pipe-to-ground", 58, True, "storage-chest"); w.req(57, -4, steel_plate=30, stone_brick=20, pipe=20); w.hand(57, -3, N)
 bot(57, "automation-science-pack"); out("automation-science-pack", 58, False, "storage-chest", n=100)
-w.begin("port3"); w.add("roboport", 36, 11)
+w.begin("port3"); w.add("roboport", 40, 12)
+w.begin("port1"); w.add("roboport", -31, 52)
 
 # ---------------------------------------------------------------- copper: two rows of drills, two smelters
 w.begin("trunk2"); w.run([(-13, 61), (-33, 61), (-33, 32)])
@@ -121,16 +128,16 @@ w.begin("platecu1"); w.run([(-28, 21), (1, 21), (1, -12)])
 w.begin("iron1"); iron(-5, 1, 65, 3); w.run([(2, 58), (2, 30), (33, 30), (33, 36)])
 w.begin("sci0"); w.run([(18, 24), (34, 24), (34, 39), (33, 39), (33, 38)]); w.run([(33, 37), (6, 37)]); w.run([(32, 38), (6, 38)])
 Y1, Y2 = 37, 38                                                 # M1 (iron | copper), M2 (gear | circuit); machines at 33..35 above and 40..42 below
-def sgear(x): w.add(AM1, x, 33, 0, recipe="iron-gear-wheel"); w.hand(x, 36, S); w.hand(x + 2, 36, S); w.hand(x + 1, 36, N, LONG)
-def sred(x): w.add(AM1, x, 33, 0, recipe="automation-science-pack"); w.hand(x, 36, S); w.hand(x + 1, 36, S, LONG); w.hand(x + 1, 32, S)
-def scable(x): w.add(AM1, x, 40, 0, recipe="copper-cable"); w.hand(x, 39, N, LONG)
+def sgear(x): w.add(AM1, x, 33, 0, recipe="iron-gear-wheel"); w.hand(x, 36, S, filt=F_); w.hand(x + 2, 36, S, filt=F_); w.hand(x + 1, 36, N, LONG)
+def sred(x): w.add(AM1, x, 33, 0, recipe="automation-science-pack"); w.hand(x, 36, S, filt=U_); w.hand(x + 1, 36, S, LONG, filt=G_); w.hand(x + 1, 32, S)
+def scable(x): w.add(AM1, x, 40, 0, recipe="copper-cable"); w.hand(x, 39, N, LONG, filt=U_)
 w.begin("red")
 sgear(30); sgear(27); [sred(x) for x in (21, 18, 15, 12, 9, 6)]; w.run([(6, 31), (36, 31), (36, 32)])
 w.begin("green"); sgear(24)
-scable(30); scable(22); w.add(AM1, 26, 40, 0, recipe="electronic-circuit"); w.hand(26, 39, N, LONG); w.hand(27, 39, S); w.hand(28, 39, S)
+scable(30); scable(22); w.add(AM1, 26, 40, 0, recipe="electronic-circuit"); w.hand(26, 39, N, LONG, filt=F_); w.hand(27, 39, S); w.hand(28, 39, S)
 [w.hand(29, y, E) for y in (40, 41)]; [w.hand(25, y, W) for y in (40, 41)]
-for x in (19, 16): w.add(AM1, x, 40, 0, recipe="inserter"); w.hand(x, 39, N); w.hand(x + 1, 39, N); w.hand(x + 2, 39, N, LONG); w.hand(x + 1, 43, N)
-w.add(AM1, 13, 40, 0, recipe="transport-belt"); w.hand(13, 39, N); w.hand(14, 39, N, LONG); w.hand(13, 43, N, LONG); w.hand(14, 43, N, LONG)
+for x in (19, 16): w.add(AM1, x, 40, 0, recipe="inserter"); w.hand(x, 39, N, filt=(G_, C_)); w.hand(x + 1, 39, N, filt=(G_, C_)); w.hand(x + 2, 39, N, LONG, filt=F_); w.hand(x + 1, 43, N)
+w.add(AM1, 13, 40, 0, recipe="transport-belt"); w.hand(13, 39, N, filt=G_); w.hand(14, 39, N, LONG, filt=F_); w.hand(13, 43, N, LONG); w.hand(14, 43, N, LONG)
 w.run([(21, 44), (10, 44), (10, 53), (32, 53)]); w.run([(15, 45), (11, 45), (11, 52), (32, 52)])
 for x in range(15, 33, 3):
     w.add(AM1, x, 48, 0, recipe="logistic-science-pack"); w.hand(x, 51, S); w.hand(x + 1, 51, S, LONG); w.hand(x + 1, 47, S)

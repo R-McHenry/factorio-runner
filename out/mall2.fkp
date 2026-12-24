@@ -1,64 +1,66 @@
 fkp 3 mall2
 inst s module origin 0,0 rot 0 box -300,-300,300,300
 w 0 copper s/m0 s/m1
-w 0 copper s/m0 s/m2362
+w 0 copper s/m0 s/m2342
 w 0 copper s/m1 s/m2
 w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
+w 0 copper s/m2 s/m2348
 w 0 copper s/m3 s/m5
 w 0 copper s/m5 s/m6
-w 0 copper s/m5 s/m2366
-w 0 copper s/m6 s/m2371
-w 0 copper s/m94 s/m99
-w 0 copper s/m94 s/m2367
-w 0 copper s/m99 s/m104
-w 0 copper s/m179 s/m184
-w 0 copper s/m179 s/m2375
-w 0 copper s/m184 s/m189
-w 0 copper s/m250 s/m269
-w 0 copper s/m250 s/m2372
-w 0 copper s/m269 s/m288
-w 0 copper s/m288 s/m307
-w 0 copper s/m307 s/m326
-w 0 copper s/m326 s/m327
-w 0 copper s/m327 s/m2373
-w 0 copper s/m651 s/m656
-w 0 copper s/m651 s/m2380
-w 0 copper s/m656 s/m661
-w 0 copper s/m661 s/m2381
-w 0 copper s/m760 s/m779
-w 0 copper s/m760 s/m2382
-w 0 copper s/m779 s/m798
-w 0 copper s/m798 s/m817
-w 0 copper s/m817 s/m818
-w 0 copper s/m818 s/m2361
-w 0 copper s/m818 s/m2362
-w 0 copper s/m818 s/m2374
+w 0 copper s/m5 s/m2352
+w 0 copper s/m6 s/m2357
+w 0 copper s/m73 s/m78
+w 0 copper s/m73 s/m2353
+w 0 copper s/m78 s/m83
+w 0 copper s/m158 s/m163
+w 0 copper s/m158 s/m2359
+w 0 copper s/m163 s/m168
+w 0 copper s/m229 s/m248
+w 0 copper s/m229 s/m2358
+w 0 copper s/m248 s/m267
+w 0 copper s/m267 s/m286
+w 0 copper s/m286 s/m305
+w 0 copper s/m305 s/m306
+w 0 copper s/m306 s/m2346
+w 0 copper s/m306 s/m2347
+w 0 copper s/m631 s/m636
+w 0 copper s/m631 s/m2363
+w 0 copper s/m636 s/m641
+w 0 copper s/m641 s/m2364
+w 0 copper s/m740 s/m759
+w 0 copper s/m759 s/m778
+w 0 copper s/m778 s/m797
+w 0 copper s/m797 s/m798
+w 0 copper s/m798 s/m2342
+w 0 copper s/m2340 s/m2341
+w 0 copper s/m2340 s/m2362
+w 0 copper s/m2341 s/m2342
+w 0 copper s/m2343 s/m2344
+w 0 copper s/m2344 s/m2345
+w 0 copper s/m2344 s/m2364
+w 0 copper s/m2345 s/m2346
+w 0 copper s/m2347 s/m2348
+w 0 copper s/m2349 s/m2350
+w 0 copper s/m2349 s/m2351
+w 0 copper s/m2349 s/m2352
+w 0 copper s/m2351 s/m2371
+w 0 copper s/m2353 s/m2354
+w 0 copper s/m2354 s/m2355
+w 0 copper s/m2355 s/m2356
+w 0 copper s/m2356 s/m2357
+w 0 copper s/m2358 s/m2359
 w 0 copper s/m2360 s/m2361
-w 0 copper s/m2360 s/m2379
-w 0 copper s/m2363 s/m2364
-w 0 copper s/m2363 s/m2365
-w 0 copper s/m2363 s/m2366
-w 0 copper s/m2365 s/m2389
-w 0 copper s/m2367 s/m2368
-w 0 copper s/m2368 s/m2369
-w 0 copper s/m2369 s/m2370
-w 0 copper s/m2370 s/m2371
-w 0 copper s/m2372 s/m2375
-w 0 copper s/m2373 s/m2374
-w 0 copper s/m2376 s/m2377
-w 0 copper s/m2377 s/m2378
-w 0 copper s/m2378 s/m2379
-w 0 copper s/m2381 s/m2382
-w 0 copper s/m2383 s/m2384
-w 0 copper s/m2383 s/m2386
-w 0 copper s/m2384 s/m2387
-w 0 copper s/m2384 s/m2391
-w 0 copper s/m2385 s/m2390
-w 0 copper s/m2385 s/m2391
-w 0 copper s/m2385 s/m2392
-w 0 copper s/m2386 s/m2389
-w 0 copper s/m2388 s/m2391
+w 0 copper s/m2361 s/m2362
+w 0 copper s/m2365 s/m2366
+w 0 copper s/m2365 s/m2368
+w 0 copper s/m2366 s/m2369
+w 0 copper s/m2366 s/m2373
+w 0 copper s/m2367 s/m2372
+w 0 copper s/m2367 s/m2373
+w 0 copper s/m2367 s/m2374
+w 0 copper s/m2368 s/m2371
+w 0 copper s/m2370 s/m2373
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -66,120 +68,122 @@ e s/m3 medium-electric-pole 14,14
 e s/m4 medium-electric-pole 14,18
 e s/m5 medium-electric-pole 21,13
 e s/m6 medium-electric-pole 21,17
-e s/m94 medium-electric-pole 40,57
-e s/m99 medium-electric-pole 47,57
-e s/m104 medium-electric-pole 54,57
-e s/m179 medium-electric-pole -13,72
-e s/m184 medium-electric-pole -13,79
-e s/m189 medium-electric-pole -13,86
-e s/m250 medium-electric-pole -10,60
-e s/m269 medium-electric-pole -8,58
-e s/m288 medium-electric-pole -8,51
-e s/m307 medium-electric-pole -8,44
-e s/m326 medium-electric-pole -8,37
-e s/m327 medium-electric-pole -8,30
-e s/m504 assembling-machine-1 29,-1 recipe=iron-gear-wheel
-e s/m505 fast-inserter 28,1 S
-e s/m506 long-handed-inserter 29,1
-e s/m507 inserter 33,5 W
-e s/m508 inserter 33,6 W
-e s/m509 assembling-machine-1 35,6 recipe=electronic-circuit
-e s/m510 long-handed-inserter 34,4
-e s/m511 fast-inserter 35,4 S
-e s/m512 inserter 37,5 E
-e s/m513 inserter 37,6 E
-e s/m514 assembling-machine-1 39,6 recipe=copper-cable
-e s/m515 long-handed-inserter 38,4
-e s/m516 assembling-machine-1 32,-1 recipe=transport-belt
-e s/m517 fast-inserter 31,1 S
-e s/m518 long-handed-inserter 32,1 S
-e s/m519 fast-inserter 32,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"transport-belt","type":"item"}}'
-e s/m520 passive-provider-chest 32,-4
-e s/m521 inserter 34,-1 W
-e s/m522 assembling-machine-1 36,-1 recipe=lab
-e s/m523 long-handed-inserter 35,1 S
-e s/m524 long-handed-inserter 36,1 S
-e s/m525 inserter 36,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"lab","type":"item"}}'
-e s/m526 passive-provider-chest 36,-4
-e s/m527 inserter 38,-1 E
-e s/m528 assembling-machine-1 40,-1 recipe=transport-belt
-e s/m529 fast-inserter 39,1 S
-e s/m530 long-handed-inserter 40,1 S
-e s/m531 fast-inserter 40,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"transport-belt","type":"item"}}'
-e s/m532 passive-provider-chest 40,-4
-e s/m533 inserter 42,-1 W
-e s/m534 assembling-machine-1 44,-1 recipe=underground-belt
-e s/m535 inserter 43,1 S
-e s/m536 long-handed-inserter 44,1 S
-e s/m537 inserter 44,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"underground-belt","type":"item"}}'
-e s/m538 passive-provider-chest 44,-4
-e s/m539 assembling-machine-1 47,-1 recipe=assembling-machine-1
-e s/m540 inserter 46,1 S
-e s/m541 inserter 47,1 S
-e s/m542 long-handed-inserter 48,1 S
-e s/m543 inserter 47,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
-e s/m544 passive-provider-chest 47,-4
-e s/m545 assembling-machine-1 42,6 recipe=inserter
-e s/m546 inserter 41,4
-e s/m547 long-handed-inserter 42,4
-e s/m548 inserter 42,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"inserter","type":"item"}}'
-e s/m549 passive-provider-chest 42,9
-e s/m550 inserter 44,6 W
-e s/m551 assembling-machine-1 46,6 recipe=long-handed-inserter
-e s/m552 inserter 45,4
-e s/m553 long-handed-inserter 46,4
-e s/m554 inserter 46,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
-e s/m555 passive-provider-chest 46,9
-e s/m556 assembling-machine-1 49,6 recipe=electric-mining-drill
-e s/m557 inserter 48,4
-e s/m558 long-handed-inserter 49,4
-e s/m559 long-handed-inserter 50,4
-e s/m560 inserter 49,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
-e s/m561 passive-provider-chest 49,9
-e s/m562 assembling-machine-1 52,6 recipe=electric-mining-drill
-e s/m563 inserter 51,4
-e s/m564 long-handed-inserter 52,4
-e s/m565 long-handed-inserter 53,4
-e s/m566 inserter 52,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
-e s/m567 storage-chest 52,9
-e s/m651 medium-electric-pole -49,36
-e s/m656 medium-electric-pole -42,36
-e s/m661 medium-electric-pole -35,36
-e s/m760 medium-electric-pole -29,11
-e s/m779 medium-electric-pole -22,11
-e s/m798 medium-electric-pole -15,11
-e s/m817 medium-electric-pole -8,11
-e s/m818 medium-electric-pole -1,11
-e s/m2360 medium-electric-pole -12,1
-e s/m2361 medium-electric-pole -4,5
-e s/m2362 medium-electric-pole 2,11
-e s/m2363 medium-electric-pole 24,4
-e s/m2364 medium-electric-pole 29,7
-e s/m2365 medium-electric-pole 24,1
-e s/m2366 medium-electric-pole 21,12
-e s/m2367 medium-electric-pole 39,54
-e s/m2368 medium-electric-pole 34,47
-e s/m2369 medium-electric-pole 31,39
-e s/m2370 medium-electric-pole 26,32
-e s/m2371 medium-electric-pole 26,23
-e s/m2372 medium-electric-pole -10,63
-e s/m2373 medium-electric-pole -7,22
-e s/m2374 medium-electric-pole -1,16
-e s/m2375 medium-electric-pole -10,64
-e s/m2376 medium-electric-pole -12,-24
-e s/m2377 medium-electric-pole -15,-16
-e s/m2378 medium-electric-pole -16,-8
-e s/m2379 medium-electric-pole -12,0
-e s/m2380 medium-electric-pole -50,38
-e s/m2381 medium-electric-pole -35,27
-e s/m2382 medium-electric-pole -32,19
-e s/m2383 medium-electric-pole 36,4
-e s/m2384 medium-electric-pole 43,4
-e s/m2385 medium-electric-pole 49,1
-e s/m2386 medium-electric-pole 34,0
-e s/m2387 medium-electric-pole 41,-3
-e s/m2388 medium-electric-pole 49,10
-e s/m2389 medium-electric-pole 27,1
-e s/m2390 medium-electric-pole 49,0
-e s/m2391 medium-electric-pole 44,5
-e s/m2392 medium-electric-pole 52,1
+e s/m73 medium-electric-pole 40,57
+e s/m78 medium-electric-pole 47,57
+e s/m83 medium-electric-pole 54,57
+e s/m158 medium-electric-pole -13,72
+e s/m163 medium-electric-pole -13,79
+e s/m168 medium-electric-pole -13,86
+e s/m229 medium-electric-pole -10,60
+e s/m248 medium-electric-pole -8,58
+e s/m267 medium-electric-pole -8,51
+e s/m286 medium-electric-pole -8,44
+e s/m305 medium-electric-pole -8,37
+e s/m306 medium-electric-pole -8,30
+e s/m483 assembling-machine-1 29,-1 recipe=iron-gear-wheel
+e s/m484 fast-inserter 28,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m485 long-handed-inserter 29,1
+e s/m486 inserter 33,5 W
+e s/m487 inserter 33,6 W
+e s/m488 assembling-machine-1 35,6 recipe=electronic-circuit
+e s/m489 long-handed-inserter 34,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m490 fast-inserter 35,4 S
+e s/m491 inserter 37,5 E
+e s/m492 inserter 37,6 E
+e s/m493 assembling-machine-1 39,6 recipe=copper-cable
+e s/m494 long-handed-inserter 38,4 filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
+e s/m495 assembling-machine-1 32,-1 recipe=transport-belt
+e s/m496 fast-inserter 31,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m497 long-handed-inserter 32,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
+e s/m498 fast-inserter 32,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"transport-belt","type":"item"}}'
+e s/m499 passive-provider-chest 32,-4
+e s/m500 inserter 34,-1 W
+e s/m501 assembling-machine-1 36,-1 recipe=lab
+e s/m502 long-handed-inserter 35,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e s/m503 long-handed-inserter 36,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e s/m504 inserter 36,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"lab","type":"item"}}'
+e s/m505 passive-provider-chest 36,-4
+e s/m506 inserter 38,-1 E
+e s/m507 assembling-machine-1 40,-1 recipe=transport-belt
+e s/m508 fast-inserter 39,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m509 long-handed-inserter 40,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
+e s/m510 fast-inserter 40,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"transport-belt","type":"item"}}'
+e s/m511 passive-provider-chest 40,-4
+e s/m512 inserter 42,-1 W
+e s/m513 assembling-machine-1 44,-1 recipe=underground-belt
+e s/m514 inserter 43,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m515 long-handed-inserter 44,1 S
+e s/m516 inserter 44,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"underground-belt","type":"item"}}'
+e s/m517 passive-provider-chest 44,-4
+e s/m518 assembling-machine-1 47,-1 recipe=assembling-machine-1
+e s/m519 inserter 46,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m520 inserter 47,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m521 long-handed-inserter 48,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e s/m522 inserter 47,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e s/m523 passive-provider-chest 47,-4
+e s/m524 assembling-machine-1 42,6 recipe=inserter
+e s/m525 inserter 41,4 filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e s/m526 long-handed-inserter 42,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m527 inserter 42,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"inserter","type":"item"}}'
+e s/m528 passive-provider-chest 42,9
+e s/m529 inserter 44,6 W
+e s/m530 assembling-machine-1 46,6 recipe=long-handed-inserter
+e s/m531 inserter 45,4 filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
+e s/m532 long-handed-inserter 46,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m533 inserter 46,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e s/m534 passive-provider-chest 46,9
+e s/m535 assembling-machine-1 49,6 recipe=electric-mining-drill
+e s/m536 inserter 48,4 filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e s/m537 long-handed-inserter 49,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m538 long-handed-inserter 50,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m539 inserter 49,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e s/m540 passive-provider-chest 49,9
+e s/m541 assembling-machine-1 52,6 recipe=electric-mining-drill
+e s/m542 inserter 51,4 filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e s/m543 long-handed-inserter 52,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m544 long-handed-inserter 53,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m545 inserter 52,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e s/m546 storage-chest 52,9
+e s/m631 medium-electric-pole -49,36
+e s/m636 medium-electric-pole -42,36
+e s/m641 medium-electric-pole -35,36
+e s/m740 medium-electric-pole -29,11
+e s/m759 medium-electric-pole -22,11
+e s/m778 medium-electric-pole -15,11
+e s/m797 medium-electric-pole -8,11
+e s/m798 medium-electric-pole -1,11
+e s/m2340 medium-electric-pole -12,-2
+e s/m2341 medium-electric-pole -4,2
+e s/m2342 medium-electric-pole 2,7
+e s/m2343 medium-electric-pole -25,51
+e s/m2344 medium-electric-pole -20,44
+e s/m2345 medium-electric-pole -17,37
+e s/m2346 medium-electric-pole -12,30
+e s/m2347 medium-electric-pole -4,26
+e s/m2348 medium-electric-pole 4,24
+e s/m2349 medium-electric-pole 24,4
+e s/m2350 medium-electric-pole 29,7
+e s/m2351 medium-electric-pole 24,1
+e s/m2352 medium-electric-pole 21,12
+e s/m2353 medium-electric-pole 39,54
+e s/m2354 medium-electric-pole 34,47
+e s/m2355 medium-electric-pole 31,39
+e s/m2356 medium-electric-pole 26,32
+e s/m2357 medium-electric-pole 26,23
+e s/m2358 medium-electric-pole -10,63
+e s/m2359 medium-electric-pole -10,64
+e s/m2360 medium-electric-pole -12,-21
+e s/m2361 medium-electric-pole -15,-13
+e s/m2362 medium-electric-pole -12,-5
+e s/m2363 medium-electric-pole -50,38
+e s/m2364 medium-electric-pole -27,40
+e s/m2365 medium-electric-pole 36,4
+e s/m2366 medium-electric-pole 43,4
+e s/m2367 medium-electric-pole 49,1
+e s/m2368 medium-electric-pole 34,0
+e s/m2369 medium-electric-pole 41,-3
+e s/m2370 medium-electric-pole 49,10
+e s/m2371 medium-electric-pole 27,1
+e s/m2372 medium-electric-pole 49,0
+e s/m2373 medium-electric-pole 44,5
+e s/m2374 medium-electric-pole 52,1
