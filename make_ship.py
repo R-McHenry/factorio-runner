@@ -132,6 +132,7 @@ def const(bill):
     return dict(sections={"sections": [{"index": 1, "filters": [{"index": i + 1, "type": "item", "name": n, "quality": "normal", "comparator": "=", "count": c} for i, (n, c) in enumerate(bill.items())]}]})
 
 
+READ = dict(circuit_read_hand_contents=True, circuit_contents_read_mode=2)
 EACH = {"type": "virtual", "name": "signal-each"}
 RED, GREEN = {"red": True, "green": False}, {"red": False, "green": True}
 WANT = dict(decider_conditions={"conditions": [{"first_signal": EACH, "comparator": ">", "second_signal": EACH, "first_signal_networks": RED, "second_signal_networks": GREEN}],
@@ -203,14 +204,17 @@ NBILL = {"iron-plate": 160, "copper-plate": 80, "steel-plate": 20, "iron-gear-wh
          "automation-science-pack": 8, "logistic-science-pack": 8, "chemical-science-pack": 8, "space-science-pack": 8, "production-science-pack": 8, "utility-science-pack": 8, "military-science-pack": 8}
 MORE = {"assembling-machine-1": 1, "electric-furnace": 1, "productivity-module": 2, "rail": 12, "flying-robot-frame": 1, "stone-wall": 2, "grenade": 1, "firearm-magazine": 4, "piercing-rounds-magazine": 1, "fast-inserter": 1}
 SBILL = {"iron-ore": 90, "copper-ore": 45, "iron-plate": 60}
-CHUNK = {"metallic-asteroid-chunk": 10, "carbonic-asteroid-chunk": 8, "oxide-asteroid-chunk": 8}
+CHUNK = {"metallic-asteroid-chunk": 18, "carbonic-asteroid-chunk": 16, "oxide-asteroid-chunk": 10}
 # what the free builder keeps in the hub, by stage; it makes the first of these (in the game's order) that is short
-BUILD1 = {"oil-refinery": 1, "chemical-plant": 10, "lab": 4, "long-handed-inserter": 20}
+BUILD1 = {"lab": 4}
 BUILD2 = {"inserter": 30, "transport-belt": 40, "assembling-machine-1": 4, "pipe": 60}
 FY = -38
 
 
-def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=True, collectors=6):
+ROWS = {W: [16, 6, -4, -14, -24, -34], E: [36, 26, 16, 6, -4, -14, -24, -34]}
+
+
+def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=True):
     s = Ship(); early = stage < 2
     if early: am = "assembling-machine-1"
     # ---- south: crushers and furnaces
@@ -237,19 +241,26 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     crusher("co2", E, Y[5], "advanced-oxide-asteroid-crushing", ("calcite", 100), O)
     crusher("cm3", W, Y[7], "metallic-asteroid-crushing", ("iron-ore", 200), M)
     # chunk feeders along both edges, joining the ring by its far end
-    rows = [-14, -24, -34][:collectors // 2]
     for side, x0 in ((W, -1), (E, 1)):
-        y1 = rows[0]
-        X = 15 * x0; n = 0
-        for y in range(y1, FY, -1): B.add(f"feed{side}{n}", "transport-belt", X, y, N); n += 1
-        for x in range(X, 2 * x0 - x0, -x0):
-            B.add(f"feed{side}{n}", "transport-belt", x, FY, E if side == W else W, **(dict(circuit_read_hand_contents=True, circuit_contents_read_mode=2) if x == 3 * x0 else {}))
-            if x == 3 * x0: rd = f"feed{side}{n}"; setattr(B, "rd" + side, rd)
-            n += 1
+        rows = ROWS[side]; X = 15 * x0; n = 0
+        for y in range(rows[0], FY, -1): B.add(f"feed{side}{n}", "transport-belt", X, y, N); n += 1
+        for x in range(X, x0, -x0):
+            if x == 3 * x0: setattr(B, "rd" + side, f"feed{side}{n}")
+            B.add(f"feed{side}{n}", "transport-belt", x, FY, E if side == W else W, **(READ if x == 3 * x0 else {})); n += 1
+        n = 0      # and from the stern
+        for x in range(14 * x0, 2 * x0, -x0):
+            B.add(f"stern{side}{n}", "transport-belt", x, -43, E if side == W else W, **(READ if x == 3 * x0 else {})); n += 1
+        setattr(B, "rs" + side, f"stern{side}{n - 1}")
+        for y in (-43, -42, -41): B.add(f"stern{side}{n}", "transport-belt", 2 * x0, y, S); n += 1
+        B.add(f"stern{side}{n}", "transport-belt", 2 * x0, -40, E if side == W else W)
+        for i, x in enumerate((7, 14)):
+            B.add(f"cols{side}{i}", "asteroid-collector", x * x0, -46, N, circuit_set_filters=True)
+            B.add(f"hands{side}{i}", "inserter", x * x0, -44, N, use_filters=True, circuit_set_filters=True); B.pole((x + 1) * x0, -44)
         for i, y in enumerate(rows):
             B.add(f"col{side}{i}", "asteroid-collector", 18 * x0, y, side, circuit_set_filters=True)
             B.add(f"hand{side}{i}", "inserter", 16 * x0, y, W if side == W else E, use_filters=True, circuit_set_filters=True)
             B.pole(16 * x0, y - 1)
+            if y > -10: B.pole(16 * x0, y - 6)
         for g in range(4):
             b = -10 - 7 * g
             for r in (b - 1, b - 4):
@@ -258,8 +269,8 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     n, x, y, d, kv = s.e.pop("Sring%d" % 0) if "Sring0" in s.e else (None,) * 5
     far = B.key_at(-1, -39); n, x, y, d, kv = s.e.pop(far); s.e["Sfar"] = (n, x, y, d, dict(circuit_read_hand_contents=True, circuit_contents_read_mode=2)); s.cell[x, y] = "Sfar"
     K = B.add("chunkK", "constant-combinator", -5, -40, N, **const(CHUNK)); D = B.add("chunkD", "decider-combinator", -4, -40, N, **WANT)
-    s.net("red", [K, D + ".in"]); s.net("green", [D + ".in", "Sfar", B.rdW, B.rdE])
-    s.net("red", [D + ".out"] + B.poles_near(-4, -40) + [f"{h}{q}{i}" for q in (W, E) for i in range(len(rows)) for h in ("hand", "col")])
+    s.net("red", [K, D + ".in"]); s.net("green", [D + ".in", "Sfar", B.rdW, B.rdE, B.rsW, B.rsE])
+    s.net("red", [D + ".out"] + B.poles_near(-4, -40) + [f"{h}{q}{i}" for q in (W, E) for i in range(len(ROWS[q])) for h in ("hand", "col")] + [f"{h}{q}{i}" for q in (W, E) for i in (0, 1) for h in ("hands", "cols")])
     # ---- north: assembly and fluids
     A = Spine(s, "N", -61, {**NBILL, **(MORE if more else {})})
     def asm(key, side, c, recipe, lim, item=None, entity=None, **kw):
