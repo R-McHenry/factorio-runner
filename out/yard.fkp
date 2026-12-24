@@ -1,0 +1,38 @@
+fkp 3 yard
+e yard0 requester-chest 64,55 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":100},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":20},{"index":3,"name":"iron-plate","quality":"normal","comparator":"=","count":20},{"index":4,"name":"sulfur","quality":"normal","comparator":"=","count":20},{"index":5,"name":"copper-plate","quality":"normal","comparator":"=","count":100},{"index":6,"name":"steel-plate","quality":"normal","comparator":"=","count":20},{"index":7,"name":"plastic-bar","quality":"normal","comparator":"=","count":30}]}]}'
+e yard1 inserter 63,55 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"sulfur","quality":"normal","comparator":"="}]'
+e yard2 chemical-plant 61,55 S recipe=sulfuric-acid
+e yard3 fast-inserter 64,54 S use_filters=true filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"="}]'
+e yard4 assembling-machine-2 64,52 recipe=processing-unit
+e yard5 fast-inserter 65,55 W use_filters=true filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"="}]'
+e yard6 assembling-machine-2 67,55 recipe=processing-unit
+e yard7 fast-inserter 64,56 use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"steel-plate","quality":"normal","comparator":"="},{"index":3,"name":"plastic-bar","quality":"normal","comparator":"="}]'
+e yard8 assembling-machine-2 64,58 recipe=low-density-structure
+e yard9 inserter 62,52 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"processing-unit","type":"item"}}'
+e yard10 storage-chest 61,52 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":1}]}]}'
+e yard11 inserter 67,57 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"processing-unit","type":"item"}}'
+e yard12 storage-chest 67,58 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":1}]}]}'
+e yard13 inserter 66,59 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e yard14 storage-chest 67,59 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"=","count":1}]}]}'
+e yard15 pipe 62,57
+e yard16 pipe 60,57
+e yard17 pipe 62,58
+e yard18 pipe 62,59
+e yard19 pipe 62,60
+e yard20 pipe 62,61
+e yard21 pipe 60,53
+e yard22 pipe 60,52
+e yard23 pipe 60,51
+e yard24 pipe 60,50
+e yard25 pipe 61,50
+e yard26 pipe 62,50
+e yard27 pipe 63,50
+e yard28 pipe 64,50
+e yard29 pipe 65,50
+e yard30 pipe 66,50
+e yard31 pipe 67,50
+e yard32 pipe 67,51
+e yard33 pipe 67,52
+e yard34 pipe 67,53
+e yard35 medium-electric-pole 61,53
+e yard36 medium-electric-pole 68,58

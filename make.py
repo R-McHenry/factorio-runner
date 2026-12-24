@@ -184,3 +184,26 @@ l = Lay("s2r"); [l.put("stone-furnace", q, r, over=True) for q in (63, 61, 59, 5
 l = Lay("f2b"); l.put(IN, 72, 117, "S", over=True, **when("chemical-science-pack", "<", 200)); l.save()
 l = Lay("s8b"); l.put(FI, 2, 76, "N", over=True, **when("spoilage", ">", 800)); l.put(FI, 48, 79, "E", over=True, **filt("iron-plate"), **when("iron-plate", "<", 4000)); l.put(FI, 48, 89, "E", over=True, **filt("iron-plate"), **when("iron-plate", "<", 4000))
 l.put(FI, 49, 88, "S", **filt("steel-plate")); l.put(PP, 49, 87); l.poles(); l.save()      # iron rides the south lane, steel the north one: each has its own hand at the end, so a store full of iron does not stop the steel
+
+# ---- stage 9: what a rocket silo is made of
+A2, CP = "assembling-machine-2", "chemical-plant"
+l = Lay("conc")      # stone off the end of the mine's belt, bricks, concrete with ore off the ore belt; water from the main at y 62
+l.put("underground-belt", 45, 61, "S", ug="in"); l.put("underground-belt", 45, 63, "S", ug="out"); l.belt((45, 64), (45, 65)); l.put(FI, 46, 64, "W"); l.put("stone-furnace", 48, 65); l.put(IN, 47, 66, "N"); l.put(A2, 48, 68, "E", recipe="concrete")
+l.put(LI, 48, 70, "S", **filt("iron-ore")); l.belt((50, 63), (50, 68)) if False else [l.put("pipe", 50, q) for q in range(63, 69)]; l.put(IN, 46, 69, "E", **when("concrete", "<", 2000)); l.put(SC, 45, 69, **ask(concrete=1)); l.poles(); l.save()
+l = Lay("yard"); x, y = 64, 55      # processing units on two sides, their acid from a plant on the third, light structures on the fourth
+l.put(RQ, x, y, **ask(electronic_circuit=100, advanced_circuit=20, iron_plate=20, sulfur=20, copper_plate=100, steel_plate=20, plastic_bar=30))
+l.put(IN, x - 1, y, "E", **filt("iron-plate", "sulfur")); l.put(CP, x - 3, y, "S", recipe="sulfuric-acid")
+l.put(FI, x, y - 1, "S", **filt("electronic-circuit", "advanced-circuit")); l.put(A2, x, y - 3, "N", recipe="processing-unit"); l.put(FI, x + 1, y, "W", **filt("electronic-circuit", "advanced-circuit")); l.put(A2, x + 3, y, "N", recipe="processing-unit")
+l.put(FI, x, y + 1, "N", **filt("copper-plate", "steel-plate", "plastic-bar")); l.put(A2, x, y + 3, recipe="low-density-structure")
+l.put(IN, x - 2, y - 3, "E", **when("processing-unit", "<", 400)); l.put(SC, x - 3, y - 3, **ask(processing_unit=1)); l.put(IN, x + 3, y + 2, "N", **when("processing-unit", "<", 400)); l.put(SC, x + 3, y + 3, **ask(processing_unit=1)); l.put(IN, x + 2, y + 4, "W", **when("low-density-structure", "<", 300)); l.put(SC, x + 3, y + 4, **ask(low_density_structure=1))
+for q in ((x - 2, y + 2), (x - 4, y + 2)): l.put("pipe", *q)      # water and the plant's two mouths, looking south
+[l.put("pipe", x - 2, q) for q in range(y + 3, 62)]
+[l.put("pipe", x - 4, q) for q in range(y - 2, y - 6, -1)]; [l.put("pipe", q, y - 5) for q in range(x - 3, x + 4)]; l.put("pipe", x + 3, y - 4); l.put("pipe", x + 3, y - 3); l.put("pipe", x + 3, y - 2); l.poles(); l.save()
+l = Lay("lube"); l.put(BC, 30, 69, "S", over=True, recipe="biolubricant"); l.put("pipe-to-ground", 29, 67, "S"); l.put("pipe-to-ground", 29, 61, "N"); [l.put("pipe", q, 60) for q in range(29, 42)]; l.put("pipe", 35, 59); l.put("pipe", 41, 59)
+l.put(FI, 28, 69, "W", over=True, **filt("jelly"), **when("jellynut", ">", 100)); l.save()
+l = Lay("ee"); x, y = 38, 57
+l.put(RQ, x, y, **ask(engine_unit=20, electronic_circuit=40)); l.put(IN, x - 1, y, "E"); l.put(A2, x - 3, y, "S", recipe="electric-engine-unit"); l.put(IN, x + 1, y, "W"); l.put(A2, x + 3, y, "S", recipe="electric-engine-unit")
+for q in (x - 3, x + 3): l.put(IN, q, y - 2, "S", **when("electric-engine-unit", "<", 300)); l.put(SC, q, y - 3, **ask(electric_engine_unit=1))
+l.poles(); l.save()
+l = Lay("silo"); x, y = 70, 42
+l.put("rocket-silo", x, y, recipe="rocket-part"); l.put(RQ, x - 6, y, **ask(processing_unit=10, low_density_structure=10, rocket_fuel=10)); l.put(FI, x - 5, y, "W"); l.poles(); l.save()

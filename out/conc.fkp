@@ -1,0 +1,18 @@
+fkp 3 conc
+e conc0 underground-belt 45,61 S ug=in
+e conc1 underground-belt 45,63 S ug=out
+e conc2 transport-belt 45,64 S
+e conc3 transport-belt 45,65 S
+e conc4 fast-inserter 46,64 W
+e conc5 stone-furnace 48,65
+e conc6 inserter 47,66
+e conc7 assembling-machine-2 48,68 E recipe=concrete
+e conc8 long-handed-inserter 48,70 S use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]'
+e conc9 pipe 50,63
+e conc10 pipe 50,64
+e conc11 pipe 50,65
+e conc12 pipe 50,66
+e conc13 pipe 50,67
+e conc14 pipe 50,68
+e conc15 inserter 46,69 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"concrete","type":"item"}}'
+e conc16 storage-chest 45,69 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"concrete","quality":"normal","comparator":"=","count":1}]}]}'
