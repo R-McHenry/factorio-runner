@@ -7,6 +7,7 @@ if __name__=="__main__":
     for y in (10,12,14): l.hand(45,y,"W"); l.add("steel-chest",44,y)
     l.pole(45,8); l.pole(45,11); l.save()
     l=L("pad"); l.add("cargo-landing-pad",20,2,"N"); l.save()
+    l=L("caps"); l.hand(24,-12,"S",limit=("low-density-structure",400)); l.hand(35,-29,"W",limit=("rocket-fuel",300)); l.hand(39,-15,"W",limit=("processing-unit",400)); l.raw()
     s=Ship("station")
     # hub cells -4..3. North side: two crushers; south side: the pack makers; east and west: collectors, panels
     s.hub(-2,-5,"S",only=["carbonic-asteroid-chunk"],when=("carbon","<",100)); s.add("crusher",-1,-7,"N",recipe="carbonic-asteroid-crushing"); s.hub(-1,-5,"N")
@@ -23,7 +24,8 @@ if __name__=="__main__":
     plan("s08",'''# Stage 8: the silo, the first platform and white packs.
 from s07
 on keep repeat 1m when alert no-research do research worker-robots-speed-2 rocket-silo electric-energy-accumulators solar-energy modules quality-module research-speed-1 research-speed-2 advanced-material-processing-2
-on acid repeat 1h when alert no-material chemical-plant do carry sulfur 200 in @42,-28
+on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
+on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
 [ when used space-platform-starter-pack >= 1
   on l1 repeat 5m when free low-density-structure >= 50 do carry low-density-structure 50 in @44,10
 ]
@@ -34,6 +36,7 @@ on acid repeat 1h when alert no-material chemical-plant do carry sulfur 200 in @
   on l3 repeat 5m when free rocket-fuel >= 50 do carry rocket-fuel 50 in @44,14
 ]
 [
+  paste out/caps.fkp @0,0 ghosts
   {{mk('logistic-robot',25)}}
   carry logistic-robot 25 in @8,8
   at +1m

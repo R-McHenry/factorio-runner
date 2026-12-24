@@ -1,7 +1,8 @@
 # Stage 8: the silo, the first platform and white packs.
 from s07
 on keep repeat 1m when alert no-research do research worker-robots-speed-2 rocket-silo electric-energy-accumulators solar-energy modules quality-module research-speed-1 research-speed-2 advanced-material-processing-2
-on acid repeat 1h when alert no-material chemical-plant do carry sulfur 200 in @42,-28
+on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
+on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
 [ when used space-platform-starter-pack >= 1
   on l1 repeat 5m when free low-density-structure >= 50 do carry low-density-structure 50 in @44,10
 ]
@@ -12,6 +13,7 @@ on acid repeat 1h when alert no-material chemical-plant do carry sulfur 200 in @
   on l3 repeat 5m when free rocket-fuel >= 50 do carry rocket-fuel 50 in @44,14
 ]
 [
+  paste out/caps.fkp @0,0 ghosts
   request @18,28 requester-chest copper-plate=40 iron-plate=60 advanced-circuit=10 flying-robot-frame=10
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 logistic-robot

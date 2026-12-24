@@ -1,0 +1,4 @@
+fkp 3 caps
+e caps/1 inserter 24,-12 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e caps/2 inserter 35,-29 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e caps/3 inserter 39,-15 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"processing-unit","type":"item"}}'

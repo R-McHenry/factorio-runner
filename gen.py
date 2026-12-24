@@ -161,7 +161,10 @@ def cond(item,op,n): return {"comparator":op,"constant":n,"first_signal":{"name"
 class Ship(L):
     """a platform: the hub is at 0,0 (cells -4..3); every hand joined by red wire to the hub's stock"""
     def __init__(s,name): super().__init__(name); s.red=[]
-    def link(s,k): s.red.append(k)
+    def collector(s,x,y,d,chunks):
+        """kept out of the .fkp: lua/collectors.lua lays it (its mouth must stay open space)"""
+        s.coll=getattr(s,"coll",[])+[",".join([str(x),str(y),d]+list(chunks))]
+    def coll_line(s,on): return f"game --file lua/collectors.lua on={on} "+" ".join(s.coll)
     def hub(s,x,y,d,only=None,when=None,kind="inserter"):
         kw={}
         if when: kw=dict(circuit_enabled="true",circuit_condition=cond(*when))

@@ -1,141 +1,112 @@
 fkp 3 swift
-e swift/1 cargo-bay -2,6
-e swift/2 cargo-bay 2,6
-e swift/3 inserter -3,-5 S filters='[{"index":1,"name":"firearm-magazine"}]' use_filters=true
-e swift/4 gun-turret -3,-6 N
-e swift/5 inserter -1,-5 S filters='[{"index":1,"name":"firearm-magazine"}]' use_filters=true
-e swift/6 gun-turret -1,-6 N
-e swift/7 inserter 1,-5 S filters='[{"index":1,"name":"firearm-magazine"}]' use_filters=true
-e swift/8 gun-turret 1,-6 N
-e swift/9 inserter 3,-5 S filters='[{"index":1,"name":"firearm-magazine"}]' use_filters=true
-e swift/10 gun-turret 3,-6 N
-e swift/11 inserter 4,-3 W filters='[{"index":1,"name":"firearm-magazine"}]' use_filters=true
-e swift/12 gun-turret 6,-3 E
-e swift/13 asteroid-collector 6,-1 E chunk-filter='["metallic-asteroid-chunk","carbonic-asteroid-chunk","oxide-asteroid-chunk"]'
-e swift/14 inserter 4,-2 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":15,"first_signal":{"name":"metallic-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"metallic-asteroid-chunk"}]' use_filters=true
-e swift/15 inserter 4,-1 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":15,"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"carbonic-asteroid-chunk"}]' use_filters=true
-e swift/16 inserter 4,0 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":15,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"oxide-asteroid-chunk"}]' use_filters=true
-e swift/17 crusher 6,5 E recipe=metallic-asteroid-crushing
-e swift/18 inserter 4,4 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-ore","type":"item"}}' filters='[{"index":1,"name":"metallic-asteroid-chunk"}]' use_filters=true
-e swift/19 inserter 4,5 E
-e swift/20 crusher 6,7 E recipe=carbonic-asteroid-crushing
-e swift/21 inserter 4,6 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"carbon","type":"item"}}' filters='[{"index":1,"name":"carbonic-asteroid-chunk"}]' use_filters=true
-e swift/22 inserter 4,7 E
-e swift/23 inserter -5,-3 E filters='[{"index":1,"name":"firearm-magazine"}]' use_filters=true
-e swift/24 gun-turret -6,-3 W
-e swift/25 asteroid-collector -7,-1 W chunk-filter='["metallic-asteroid-chunk","carbonic-asteroid-chunk","oxide-asteroid-chunk"]'
-e swift/26 inserter -5,-2 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":15,"first_signal":{"name":"metallic-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"metallic-asteroid-chunk"}]' use_filters=true
-e swift/27 inserter -5,-1 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":15,"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"carbonic-asteroid-chunk"}]' use_filters=true
-e swift/28 inserter -5,0 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":15,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"oxide-asteroid-chunk"}]' use_filters=true
-e swift/29 crusher -6,5 E recipe=metallic-asteroid-crushing
-e swift/30 inserter -5,4 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-ore","type":"item"}}' filters='[{"index":1,"name":"metallic-asteroid-chunk"}]' use_filters=true
-e swift/31 inserter -5,5 W
-e swift/32 crusher -6,7 E recipe=oxide-asteroid-crushing
-e swift/33 inserter -5,6 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"ice","type":"item"}}' filters='[{"index":1,"name":"oxide-asteroid-chunk"}]' use_filters=true
-e swift/34 inserter -5,7 W
-e swift/35 electric-furnace -7,2
-e swift/36 inserter -5,1 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-plate","type":"item"}}' filters='[{"index":1,"name":"iron-ore"}]' use_filters=true
-e swift/37 inserter -5,3 W
-e swift/38 assembling-machine-2 6,2 recipe=firearm-magazine
-e swift/39 inserter 4,1 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"firearm-magazine","type":"item"}}' filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
-e swift/40 inserter 4,3 E
-e swift/41 chemical-plant 0,10 N recipe=ice-melting
-e swift/42 inserter 0,8 N filters='[{"index":1,"name":"ice"}]' use_filters=true
-e swift/43 chemical-plant -3,10 S recipe=thruster-fuel
-e swift/44 inserter -3,8 N filters='[{"index":1,"name":"carbon"}]' use_filters=true
-e swift/45 chemical-plant 3,10 S recipe=thruster-oxidizer
-e swift/46 inserter 3,8 N filters='[{"index":1,"name":"iron-ore"}]' use_filters=true
-e swift/47 pipe -2,12
-e swift/48 pipe -1,12
-e swift/49 pipe 0,12
-e swift/50 pipe 1,12
-e swift/51 pipe 2,12
-e swift/52 pipe -4,8
-e swift/53 pipe -5,8
-e swift/54 pipe -5,9
-e swift/55 pipe -5,10
-e swift/56 pipe -5,11
-e swift/57 pipe -5,12
-e swift/58 pipe -5,13
-e swift/59 pipe -5,14
-e swift/60 pipe -4,14
-e swift/61 pipe -3,14
-e swift/62 pipe 4,8
-e swift/63 pipe 5,8
-e swift/64 pipe 5,9
-e swift/65 pipe 5,10
-e swift/66 pipe 5,11
-e swift/67 pipe 5,12
-e swift/68 pipe 5,13
-e swift/69 pipe 5,14
-e swift/70 pipe 4,14
-e swift/71 pipe 3,14
-e swift/72 pipe 2,14
-e swift/73 thruster 0,16 N
-e swift/74 solar-panel 9,4
-e swift/75 solar-panel 9,7
-e swift/76 solar-panel -10,4
-e swift/77 solar-panel -10,7
-e swift/78 solar-panel 8,10
-e swift/79 solar-panel 8,13
-e swift/80 solar-panel -8,10
-e swift/81 solar-panel -8,13
-e swift/82 solar-panel 12,4
-e swift/83 solar-panel 12,7
-e swift/84 solar-panel -13,4
-e swift/85 solar-panel -13,7
-e swift/86 medium-electric-pole -4,-5
-e swift/87 medium-electric-pole 0,-5
-e swift/88 medium-electric-pole 2,-5
-e swift/89 medium-electric-pole 4,-4
-e swift/90 medium-electric-pole -5,-4
-e swift/91 medium-electric-pole 4,2
-e swift/92 medium-electric-pole -5,2
-e swift/93 medium-electric-pole 1,8
-e swift/94 medium-electric-pole -1,8
-e swift/95 medium-electric-pole 6,9
-e swift/96 medium-electric-pole -6,9
-e swift/97 medium-electric-pole 10,2
-e swift/98 medium-electric-pole -10,2
-e swift/99 medium-electric-pole 5,-5
-e swift/100 medium-electric-pole -6,-5
-w 0 copper swift/90 swift/86
-w stock red swift/90 swift/86
-w 0 copper swift/100 swift/90
-w stock red swift/100 swift/90
-w 0 copper swift/87 swift/86
-w stock red swift/87 swift/86
-w 0 copper swift/88 swift/87
-w stock red swift/88 swift/87
-w 0 copper swift/89 swift/88
-w stock red swift/89 swift/88
-w 0 copper swift/99 swift/89
-w stock red swift/99 swift/89
-w 0 copper swift/91 swift/89
-w stock red swift/91 swift/89
-w 0 copper swift/92 swift/90
-w stock red swift/92 swift/90
-w 0 copper swift/98 swift/92
-w stock red swift/98 swift/92
-w 0 copper swift/97 swift/91
-w stock red swift/97 swift/91
-w 0 copper swift/93 swift/91
-w stock red swift/93 swift/91
-w 0 copper swift/94 swift/93
-w stock red swift/94 swift/93
-w 0 copper swift/95 swift/93
-w stock red swift/95 swift/93
-w 0 copper swift/96 swift/94
-w stock red swift/96 swift/94
-w stock red swift/14 swift/89
-w stock red swift/15 swift/89
-w stock red swift/16 swift/91
-w stock red swift/18 swift/91
-w stock red swift/21 swift/93
-w stock red swift/26 swift/90
-w stock red swift/27 swift/90
-w stock red swift/28 swift/92
-w stock red swift/30 swift/92
-w stock red swift/33 swift/96
-w stock red swift/36 swift/92
-w stock red swift/39 swift/91
+e swift/1 inserter -3,-5 S filters='[{"index":1,"name":"firearm-magazine"}]' use_filters=true
+e swift/2 gun-turret -3,-6 N
+e swift/3 inserter 1,-5 S filters='[{"index":1,"name":"firearm-magazine"}]' use_filters=true
+e swift/4 gun-turret 1,-6 N
+e swift/5 inserter 3,-5 S filters='[{"index":1,"name":"firearm-magazine"}]' use_filters=true
+e swift/6 gun-turret 3,-6 N
+e swift/7 crusher -1,-7 N recipe=oxide-asteroid-crushing
+e swift/8 inserter -2,-5 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"ice","type":"item"}}' filters='[{"index":1,"name":"oxide-asteroid-chunk"}]' use_filters=true
+e swift/9 inserter -1,-5 N
+e swift/10 inserter 4,-4 W filters='[{"index":1,"name":"firearm-magazine"}]' use_filters=true
+e swift/11 gun-turret 6,-4 N
+e swift/12 inserter 4,-3 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":15,"first_signal":{"name":"metallic-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"metallic-asteroid-chunk"}]' use_filters=true
+e swift/13 inserter 4,-2 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":15,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"oxide-asteroid-chunk"}]' use_filters=true
+e swift/14 crusher 6,1 E recipe=metallic-asteroid-crushing
+e swift/15 inserter 4,0 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-ore","type":"item"}}' filters='[{"index":1,"name":"metallic-asteroid-chunk"}]' use_filters=true
+e swift/16 inserter 4,1 E
+e swift/17 inserter -5,-4 E filters='[{"index":1,"name":"firearm-magazine"}]' use_filters=true
+e swift/18 gun-turret -6,-4 N
+e swift/19 inserter -5,-3 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":15,"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"carbonic-asteroid-chunk"}]' use_filters=true
+e swift/20 inserter -5,-2 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":15,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"oxide-asteroid-chunk"}]' use_filters=true
+e swift/21 crusher -7,1 E recipe=carbonic-asteroid-crushing
+e swift/22 inserter -5,0 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"carbon","type":"item"}}' filters='[{"index":1,"name":"carbonic-asteroid-chunk"}]' use_filters=true
+e swift/23 inserter -5,1 W
+e swift/24 electric-furnace -7,3
+e swift/25 inserter -5,2 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-plate","type":"item"}}' filters='[{"index":1,"name":"iron-ore"}]' use_filters=true
+e swift/26 inserter -5,3 W
+e swift/27 assembling-machine-2 6,3 recipe=firearm-magazine
+e swift/28 inserter 4,2 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"firearm-magazine","type":"item"}}' filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e swift/29 inserter 4,3 E
+e swift/30 chemical-plant -1,7 S recipe=ice-melting
+e swift/31 long-handed-inserter -1,4 N filters='[{"index":1,"name":"ice"}]' use_filters=true
+e swift/32 chemical-plant -4,7 N recipe=thruster-fuel
+e swift/33 long-handed-inserter -4,4 N filters='[{"index":1,"name":"carbon"}]' use_filters=true
+e swift/34 chemical-plant 2,7 N recipe=thruster-oxidizer
+e swift/35 long-handed-inserter 2,4 N filters='[{"index":1,"name":"iron-ore"}]' use_filters=true
+e swift/36 pipe -3,5
+e swift/37 pipe -2,5
+e swift/38 pipe 0,5
+e swift/39 pipe 1,5
+e swift/40 pipe -3,9
+e swift/41 pipe 3,9
+e swift/42 pipe 2,9
+e swift/43 thruster 0,11 N
+e swift/44 solar-panel 6,6
+e swift/45 solar-panel 9,3
+e swift/46 solar-panel 9,6
+e swift/47 solar-panel -7,6
+e swift/48 solar-panel -10,3
+e swift/49 solar-panel -10,6
+e swift/50 solar-panel 6,10
+e swift/51 solar-panel 9,10
+e swift/52 solar-panel -7,10
+e swift/53 solar-panel -10,10
+e swift/54 medium-electric-pole -4,-5
+e swift/55 medium-electric-pole 0,-5
+e swift/56 medium-electric-pole 2,-5
+e swift/57 medium-electric-pole 4,-5
+e swift/58 medium-electric-pole -5,-5
+e swift/59 medium-electric-pole 4,-1
+e swift/60 medium-electric-pole -5,-1
+e swift/61 medium-electric-pole 3,4
+e swift/62 medium-electric-pole 0,4
+e swift/63 medium-electric-pole -5,4
+e swift/64 medium-electric-pole 4,4
+e swift/65 medium-electric-pole 8,1
+e swift/66 medium-electric-pole -9,1
+e swift/67 medium-electric-pole 4,9
+e swift/68 medium-electric-pole -5,9
+e swift/69 medium-electric-pole 8,8
+e swift/70 medium-electric-pole -9,8
+w 0 copper swift/58 swift/54
+w stock red swift/58 swift/54
+w 0 copper swift/55 swift/54
+w stock red swift/55 swift/54
+w 0 copper swift/56 swift/55
+w stock red swift/56 swift/55
+w 0 copper swift/57 swift/56
+w stock red swift/57 swift/56
+w 0 copper swift/59 swift/57
+w stock red swift/59 swift/57
+w 0 copper swift/60 swift/58
+w stock red swift/60 swift/58
+w 0 copper swift/65 swift/59
+w stock red swift/65 swift/59
+w 0 copper swift/66 swift/60
+w stock red swift/66 swift/60
+w 0 copper swift/63 swift/60
+w stock red swift/63 swift/60
+w 0 copper swift/62 swift/63
+w stock red swift/62 swift/63
+w 0 copper swift/61 swift/62
+w stock red swift/61 swift/62
+w 0 copper swift/64 swift/61
+w stock red swift/64 swift/61
+w 0 copper swift/67 swift/64
+w stock red swift/67 swift/64
+w 0 copper swift/69 swift/67
+w stock red swift/69 swift/67
+w 0 copper swift/68 swift/63
+w stock red swift/68 swift/63
+w 0 copper swift/70 swift/68
+w stock red swift/70 swift/68
+w stock red swift/8 swift/54
+w stock red swift/12 swift/57
+w stock red swift/13 swift/59
+w stock red swift/15 swift/59
+w stock red swift/19 swift/58
+w stock red swift/20 swift/60
+w stock red swift/22 swift/60
+w stock red swift/25 swift/63
+w stock red swift/28 swift/64
