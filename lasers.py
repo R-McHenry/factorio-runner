@@ -18,6 +18,17 @@ def group(g,x,y,k,start=None,skip=()):
         if len(out)>k+40: break
     return out
 def order(g,L):
+    '''the wire first, then the turrets'''
+    P="{"+','.join(f'{{{p[0]+.5},{p[1]+.5}}}' for p,_ in L)+"}"
+    for turn in range(3):
+        g.lua(f"for _,p in pairs{P} do if not s.find_entity('small-electric-pole',p) then for _,e in pairs(s.find_entities_filtered{{position=p,type='entity-ghost'}}) do e.destroy() end s.create_entity{{name='entity-ghost',inner_name='small-electric-pole',position=p,force=f}} end end")
+        for _ in range(12):
+            g.run(5); n=int(g.lua(f"local n=0 for _,p in pairs{P} do if not s.find_entity('small-electric-pole',p) then n=n+1 end end rcon.print(n)"))
+            if not n: break
+        if not n: break
+    if n: g.say('  wire broken at',n,'poles')
+    _order(g,L)
+def _order(g,L):
     for p,t in L:
         g.lua(f"if not s.find_entity('small-electric-pole',{{{p[0]+.5},{p[1]+.5}}}) then s.create_entity{{name='entity-ghost',inner_name='small-electric-pole',position={{{p[0]+.5},{p[1]+.5}}},force=f}} end")
         for x,y in t: g.lua(f"if not s.find_entity('laser-turret',{{{x},{y}}}) then s.create_entity{{name='entity-ghost',inner_name='laser-turret',position={{{x},{y}}},force=f}} end")
