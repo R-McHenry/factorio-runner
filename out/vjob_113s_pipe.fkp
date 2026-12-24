@@ -2,4 +2,4 @@ fkp 3 flat
 cover w
 e +w/vS_pipe_0 inserter 113,39
 e +w/vS_pipe_1 assembling-machine-2 113,41 recipe=pipe
-e +w/vS_pipe_2 inserter 115,41 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pipe"},"comparator":"<","constant":400}'
+e +w/vS_pipe_2 inserter 115,41 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pipe"},"comparator":"<","constant":300}'

@@ -4,7 +4,7 @@ paste out/pad_nowhite.fkp @0,0 ghosts force
 seventh: game --file lua/route.lua name=raft nauvis:space-science-pack>999,carbon>240,firearm-magazine>1750 vulcanus:quiet>36000
 on topups repeat 1m when done seventh do game --file lua/topup.lua x=-70 y=-34 platform=raft space-science-pack=1000
 paste out/vita_pad.fkp @0,0 ghosts force on vulcanus
-on unloads repeat 1m when done seventh do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=space-science-pack,carbon
+on unloads repeat 1m when done seventh do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=space-science-pack
 decon 104,74,112,82 on vulcanus      # its four empty places took the assembler every time an arm of the workshop changed its work
 paste out/calcite2_poles.fkp @0,0 ghosts force on vulcanus
 paste out/calcite2.fkp @0,0 ghosts force on vulcanus

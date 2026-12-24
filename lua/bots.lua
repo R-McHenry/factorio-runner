@@ -1,6 +1,5 @@
--- what the carrier robots carry, and what waits for them
-local s=game.surfaces.nauvis local c,n={},0
-for _,r in pairs(s.find_entities_filtered{type={"logistic-robot","construction-robot"}}) do local i=r.get_inventory(defines.inventory.robot_cargo) local k=r.type:sub(1,3).." " ..(i and i[1].valid_for_read and i[1].name or "empty") c[k]=(c[k] or 0)+1 end
-local o={} for k,v in pairs(c) do o[#o+1]=k.."="..v end
-for _,p in pairs(s.find_entities_filtered{type="roboport"}) do o[#o+1]=("port %d,%d charging %d waiting %d"):format(p.position.x,p.position.y,p.logistic_cell.charging_robot_count,p.logistic_cell.to_charge_robot_count) end
-rcon.print(table.concat(o,"\n"))
+-- what the robots of a planet's network are doing: on=vulcanus
+local s=game.surfaces[ARGS.kv.on] local c,far,n={},0,0
+for _,r in pairs(s.find_entities_filtered{type={"logistic-robot","construction-robot"},force="player"}) do local k="idle" local o=r.robot_order_queue and r.robot_order_queue[1] if o then local i=o.target_item k=tostring(o.type)..":"..(i and (type(i)=="table" and (type(i.name)=="string" and i.name or i.name.name) or tostring(i)) or "?") local t=o.target if t then k=k.."->"..t.name.."@"..math.floor(t.position.x)..","..math.floor(t.position.y) end end c[r.name.." "..k]=(c[r.name.." "..k] or 0)+1 end
+for k,v in pairs(c) do rcon.print(v.." "..k) end
+for k,v in pairs(defines.robot_order_type or {}) do rcon.print("("..k.."="..v..")") end

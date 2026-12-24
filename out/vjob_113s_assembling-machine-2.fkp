@@ -1,5 +1,5 @@
 fkp 3 flat
 cover w
-e +w/vS_assembling_machine_2_0 inserter 113,39
-e +w/vS_assembling_machine_2_1 assembling-machine-2 113,41 recipe=assembling-machine-2
-e +w/vS_assembling_machine_2_2 inserter 115,41 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-2"},"comparator":"<","constant":14}'
+e +w/wS_assembling_machine_2_0 inserter 113,39
+e +w/wS_assembling_machine_2_1 assembling-machine-1 113,41 recipe=assembling-machine-2
+e +w/wS_assembling_machine_2_2 inserter 115,41 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-2"},"comparator":"<","constant":14}'

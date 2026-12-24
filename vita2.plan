@@ -1,5 +1,7 @@
-# vita.plan's second try, from the save vita_half: one arm of the workshop makes the parts in the right order, and the new sites open only when the assemblers lie in stock.
-from vita_half
+# vita.plan's second try, from the save vita_early (46:10): one arm of the workshop makes the parts in the right order, and the new sites open only when the assemblers lie in stock.
+from vita_early
+# she makes carbon herself, so carbon among the goods never stood still and she was never sent home (rounds ran out at 47:46, once)
+game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=space-science-pack
 decon 104,74,112,82 on vulcanus
 decon 109,37,112,39 on vulcanus
 decon 116,22,118,24 on vulcanus      # one of the two circuit makers: 17,000 circuits lie in the chests
