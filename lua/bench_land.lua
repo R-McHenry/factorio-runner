@@ -1,5 +1,5 @@
 -- BENCH ONLY: Wren's hold over Nauvis with everything for the outpost, free
-local f=game.forces.player
+local f=game.forces.player for _,e in pairs(game.surfaces.fulgora.find_entities_filtered{name='spidertron'}) do e.destroy() end
 for _,t in pairs{'physical-projectile-damage-2','weapon-shooting-speed-2','space-science-pack','automation-2','gun-turret','military-2','stone-wall','logistic-system','advanced-material-processing-2','military-science-pack','utility-science-pack','electromagnetic-science-pack','planet-discovery-vulcanus'} do if f.technologies[t] then f.technologies[t].research_recursive() end end
 f.unlock_space_platforms() local p=f.create_space_platform{name='wren',planet='nauvis',starter_pack='space-platform-starter-pack'} p.apply_starter_pack()
 local h=p.hub.get_inventory(defines.inventory.hub_main)

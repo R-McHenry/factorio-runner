@@ -42,8 +42,10 @@ game --file lua/first.lua repair-pack stone-wall military-2 military-science-pac
   when have crusher >= 3
   paste out/_m_repair.fkp @0,0 ghosts
   when have repair-pack >= 200
+  paste out/_m_pipe.fkp @0,0 ghosts
+  when have pipe >= 110
   paste out/_m_am2.fkp @0,0 ghosts
-  when have assembling-machine-2 >= 4 and have electric-furnace >= 3 and have pipe >= 44 and have firearm-magazine >= 1500
+  when have assembling-machine-2 >= 4 and have electric-furnace >= 3 and have firearm-magazine >= 1500
   parts2: warn "guns and machines are in stock"
   when done w
   paste out/_m_pierce.fkp @0,0 ghosts               # for the voyages: a benched flight on these arrived whole, on plain rounds she lost her bow
