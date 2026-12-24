@@ -136,3 +136,6 @@ g.write()
 g = S("wcu2_strike3")
 for y in (189, 186, 183): [g.e("gun-turret", x, y) for x in range(-405, -384, 3)]
 g.write()
+g = S("wcu2_strike4")
+for y in (181, 178): [g.e("gun-turret", x, y) for x in range(-411, -393, 3)]
+g.write()
