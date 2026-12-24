@@ -30,7 +30,10 @@ rcon.print("v "..math.floor(p.speed*60).." d "..p.distance.." damaged "..#p.dama
 MW = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="ship" then p=q end end if not (p and p.hub) then return end local n=0 local lo=1 local b
 for _,e in pairs(p.surface.find_entities_filtered{name="substation"}) do b=b or e end for k,v in pairs(b.electric_network_statistics.output_counts) do n=n+v end
 for _,e in pairs(p.surface.find_entities_filtered{type={"beacon","assembling-machine"}}) do if e.electric_buffer_size>0 then lo=math.min(lo,e.energy/e.electric_buffer_size) end end rcon.print(string.format("%.0f %.3f",n,lo))'''
-def fly(bench, string, at, limit, step, count, stat=0, know=KNOW):
+HURT = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="ship" then p=q end end if not (p and p.hub) then return end local s=p.surface local o={} local dy=p.hub.position.y
+for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) do o[#o+1]=(e.type=="tile-ghost" and "floor" or e.ghost_name).."@"..math.floor(e.position.x)..","..math.floor(e.position.y-dy) end rcon.print("lost: "..table.concat(o," ",1,math.min(#o,14)))
+local low=0 local m for _,e in pairs(s.find_entities_filtered{force="player"}) do if e.max_health>0 and e.health<e.max_health then low=low+1 end end local g=s.find_entities_filtered{name="railgun-turret"} local ge=1 for _,e in pairs(g) do ge=math.min(ge,e.energy/e.electric_buffer_size) end rcon.print("hurt "..low.." railguns "..#g.." least charge "..string.format("%.2f",ge))'''
+def fly(bench, string, at, limit, step, count, stat=0, hurt=os.environ.get('HURT'), know=KNOW):
     out = [f"== {bench} from {at} limit {limit}: " + launch(bench, string, STOCK, know, 0)]; out.append(lua(bench, START % (json.dumps(SPARE), limit, "24,34"), "st"))
     for i in range(6): topup(bench, STOCK); go(bench, "10s")                  # loading in orbit: belts, guns and tanks fill before it leaves
     topup(bench, STOCK); depart(bench, at); old = look(bench)[0]; pw = float((lua(bench, MW, "mw").split() or [0])[0])
@@ -43,6 +46,7 @@ def fly(bench, string, at, limit, step, count, stat=0, know=KNOW):
         U = lambda k: (f(r["used"], k) - (f(old["used"], k) if old else 0)) / step; M = lambda k: (f(r["made"], k) - (f(old["made"], k) if old else 0)) / step
         out.append(f"{(i + 1) * step}s d {r['d']:.4f} v {r['v']:.0f} hub {r['hub']:.0f} tiles {r['tiles']} ghosts {sum(r['ghost'].values()) if r['ghost'] else 0} dry {r['dry'] or 0} free {r['free']} | " + " ".join(f"{a}:{f(H, k)}(+{M(k):.1f}-{U(k):.1f})" for a, k in (("rnd", "railgun-ammo"), ("rkt", "explosive-rocket"), ("mag", "firearm-magazine"), ("Fe", "iron-ore"), ("Cu", "copper-ore"), ("C", "carbon"), ("S", "sulfur"), ("ice", "ice"), ("ca", "calcite"), ("exp", "explosives"), ("coal", "coal"), ("plate", "iron-plate"), ("st", "steel-plate"), ("cab", "copper-cable"))))
         q = lua(bench, MW, "mw").split(); q = [float(x) for x in q] if len(q) == 2 else [0, 0]; out[-1] += f" | {(q[0] - pw) / step / 1e6:.0f} MW, sat {q[1]:.2f}"; pw = q[0]
+        if hurt: out.append(lua(bench, HURT, 'hurt'))
         old = r
         if stat and (i + 1) % stat == 0: out.append(lua(bench, STAT, "stat"))
     return "\n".join(out)
