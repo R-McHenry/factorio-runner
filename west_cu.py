@@ -124,3 +124,9 @@ for x in range(-256, -230, 4): g.e("gun-turret", x, 178)
 g.write()
 r = S("wcu_road"); r.belt([(-372, 216), (-325, 216), (-325, 130)]); r.write()     # the belts alone, to mend them without the dead ports
 r = S("wcu2_road"); r.belt([(-373, 230), (-372, 230), (-372, 233), (-325, 233), (-325, 215)]); r.write()     # past the port's south side: the first join at (-372,216..223) lay in the big worm's acid
+g = S("wcu2_strike")        # the nests over the ore: three rows at once within 18 of the big worm at (-385,187), depot 12 cells behind
+for y in (211, 208, 205): [g.e("gun-turret", x, y) for x in range(-402, -376, 3)]
+g.write()
+f = S("wcu2_depot")         # inside the reach of standing poles; fill once, then switch the asks off, or the depots trade rounds among themselves
+for x in (-352, -359): f.e("requester-chest", x + 1, 230, Q(firearm_magazine=400, gun_turret=24, piercing_rounds_magazine=80)); f.e("fast-inserter", x, 230, "E"); f.e("storage-chest", x - 1, 230)
+f.write()

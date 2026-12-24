@@ -1,0 +1,7 @@
+fkp 3 wcu2_depot
+e w/requ0 requester-chest -351,230 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"firearm-magazine","count":400,"comparator":"=","quality":"normal"},{"index":2,"name":"gun-turret","count":24,"comparator":"=","quality":"normal"},{"index":3,"name":"piercing-rounds-magazine","count":80,"comparator":"=","quality":"normal"}]}]}'
+e w/fast1 fast-inserter -352,230 E
+e w/stor2 storage-chest -353,230
+e w/requ3 requester-chest -358,230 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"firearm-magazine","count":400,"comparator":"=","quality":"normal"},{"index":2,"name":"gun-turret","count":24,"comparator":"=","quality":"normal"},{"index":3,"name":"piercing-rounds-magazine","count":80,"comparator":"=","quality":"normal"}]}]}'
+e w/fast4 fast-inserter -359,230 E
+e w/stor5 storage-chest -360,230
