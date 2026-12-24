@@ -3,24 +3,75 @@ from rocket
 on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
 on arm repeat 1m when ghosts >= 0 do game --file lua/arm.lua 12
 on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
-on keep repeat 20s when alert no-research do research space-platform space-science-pack robotics logistic-robotics worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 advanced-material-processing-2 solar-energy mining-productivity-1 mining-productivity-2 stone-wall gun-turret military military-2
+on sky repeat 6m when ghosts >= 0 do game --file lua/space.lua
+on keep repeat 20s when alert no-research do research space-platform space-science-pack robotics logistic-robotics worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 advanced-material-processing-2 solar-energy mining-productivity-1 mining-productivity-2 stone-wall gun-turret military military-2 physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 electric-energy-accumulators
 [ game --file ../fk/library/platform.lua create name=porch
   paste out/bench2.fkp @0,0 ghosts
-  when ghosts <= 0
+  when have copper-plate >= 700 and ghosts <= 0
   recipe @17,53 assembling-machine-2 copper-cable
-  when have copper-plate >= 700
   carry copper-plate 700 in @14,52 --name iron-chest
   recipe @17,46 assembling-machine-2 space-platform-foundation
-  when have steel-plate >= 1300 and have copper-cable >= 1300
+  when have steel-plate >= 1250 and have copper-cable >= 1250
   carry steel-plate 1200 in @14,45 --name iron-chest
   carry copper-cable 1200 in @14,46 --name iron-chest
-  when have space-platform-foundation >= 60 and have processing-unit >= 20
+  when have copper-plate >= 900
+  carry copper-plate 900 in @14,52 --name iron-chest
+  when have space-platform-foundation >= 60 and have processing-unit >= 20 and have copper-cable >= 1650
+  carry copper-cable 1600 in @14,46 --name iron-chest
   recipe @17,53 assembling-machine-2 space-platform-starter-pack
-  carry space-platform-foundation 60 in @14,52 --name iron-chest
-  carry steel-plate 20 in @14,53 --name iron-chest
-  carry processing-unit 20 in @14,54 --name iron-chest
+  carry space-platform-foundation 60 in @14,53 --name iron-chest
+  carry steel-plate 20 in @14,54 --name iron-chest
+  carry processing-unit 20 in @20,52 --name iron-chest
   when made space-platform-starter-pack >= 1
   when used space-platform-starter-pack >= 1
   save pack
+  at +2m
+  game --file lua/station_floor.lua surface=platform-1
+  st: paste out/station.fkp @0,0 ghosts on platform-1
+  game --file lua/meter.lua surface=platform-1
+  recipe @17,53 assembling-machine-2 crusher
+  when have electric-engine-unit >= 62 and have low-density-structure >= 60
+  carry electric-engine-unit 62 in @20,53 --name iron-chest
+  carry low-density-structure 60 in @14,53 --name iron-chest
+  carry steel-plate 100 in @14,54 --name iron-chest
+  when made crusher >= 3
+  recipe @17,53 assembling-machine-2 asteroid-collector
+  when have low-density-structure >= 80 and have processing-unit >= 20
+  carry low-density-structure 80 in @14,53 --name iron-chest
+  carry processing-unit 20 in @20,52 --name iron-chest
+  when made asteroid-collector >= 4
+  recipe @17,53 assembling-machine-2 solar-panel
+  when have electronic-circuit >= 200 and have copper-plate >= 60
+  carry electronic-circuit 165 in @14,53 --name iron-chest
+  when made solar-panel >= 11
+  recipe @17,53 assembling-machine-2 electric-furnace
+  when have advanced-circuit >= 5 and have stone-brick >= 10
+  carry advanced-circuit 5 in @20,52 --name iron-chest
+  carry stone-brick 10 in @20,53 --name iron-chest
+  when made electric-furnace >= 1
+  recipe @17,53 assembling-machine-2 cargo-landing-pad
+  when have concrete >= 200 and have processing-unit >= 10
+  carry concrete 200 in @14,53 --name iron-chest
+  carry processing-unit 10 in @20,52 --name iron-chest
+  when made cargo-landing-pad >= 1
+  paste out/pad.fkp @0,0 ghosts
+  when made space-science-pack >= 20
+  save white
+  stop
 ]
-end +240m
+[ when used space-platform-starter-pack >= 1
+  when have steel-plate >= 1700
+  carry steel-plate 1600 in @14,45 --name iron-chest
+  when have steel-plate >= 1700
+  carry steel-plate 1500 in @14,45 --name iron-chest
+  carry copper-cable 1500 in @14,46 --name iron-chest
+]
+[ # stone for the pad's concrete
+  when have stone >= 700
+  carry stone 600 in @14,40 --name iron-chest
+  carry coal 60 in @14,40 --name iron-chest
+  when have stone-brick >= 160 and have iron-ore >= 40
+  carry stone-brick 125 in @20,60 --name iron-chest
+  carry iron-ore 25 in @20,60 --name iron-chest
+]
+end +360m
