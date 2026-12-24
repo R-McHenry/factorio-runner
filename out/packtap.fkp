@@ -1,0 +1,8 @@
+fkp 3 packtap
+e p/pole medium-electric-pole 49,53
+e p/h54 fast-inserter 51,54 E use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"automation-science-pack"},"comparator":"<","constant":1000}'
+e p/c54 storage-chest 50,54
+e p/h55 fast-inserter 51,55 E use_filters=true filters='[{"index":1,"name":"logistic-science-pack","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"logistic-science-pack"},"comparator":"<","constant":1000}'
+e p/c55 storage-chest 50,55
+e p/h56 fast-inserter 51,56 E use_filters=true filters='[{"index":1,"name":"chemical-science-pack","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"chemical-science-pack"},"comparator":"<","constant":1000}'
+e p/c56 storage-chest 50,56
