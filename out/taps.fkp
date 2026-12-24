@@ -1,9 +1,9 @@
 fkp 3 flat
 cover w
 e +w/r_taps_0 inserter 58,-42 E connect_to_logistic_network=true filters='[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":300}' use_filters=true
-e +w/r_taps_1 storage-chest 57,-42
+e +w/r_taps_1 passive-provider-chest 57,-42
 e +w/r_taps_2 inserter 58,-40 E connect_to_logistic_network=true filters='[{"index":1,"name":"engine-unit","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"engine-unit"},"comparator":"<","constant":100}' use_filters=true
-e +w/r_taps_3 storage-chest 57,-40
+e +w/r_taps_3 passive-provider-chest 57,-40
 e +w/r_taps_4 inserter 13,-13 connect_to_logistic_network=true filters='[{"index":1,"name":"plastic-bar","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"plastic-bar"},"comparator":"<","constant":400}' use_filters=true
 e +w/r_taps_5 storage-chest 13,-12
 e +w/r_taps_6 inserter 78,-47 W connect_to_logistic_network=true filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":1200}' use_filters=true

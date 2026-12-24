@@ -1,0 +1,13 @@
+# BENCH, free materials: does the raft make white science? From the bare start save.
+from start
+[ game --file lua/bench_raft.lua make
+  at +10s
+  game --file lua/bench_raft.lua fill
+  game --file out/raft_floor.lua surface=platform-1
+  at +6m
+  paste out/raft.fkp @0,0 ghosts on platform-1
+  game --file ../spine/lua/meter.lua surface=platform-1
+  at +2h
+  game --file lua/raft_state.lua
+]
+end 40h
