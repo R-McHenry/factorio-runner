@@ -1,0 +1,10 @@
+fkp 3 f12
+e f120 inserter 63,97 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"engine-unit","type":"item"}}'
+e f121 inserter 58,92 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"engine-unit","type":"item"}}'
+e f122 inserter 78,121 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e f123 inserter 77,122 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e f124 inserter 73,116 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"pipe","type":"item"}}'
+e f125 inserter 72,117 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"landfill","type":"item"}}'
+e f126 inserter 47,103 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e f127 inserter 48,102 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e f128 inserter 57,103 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"copper-cable","type":"item"}}'

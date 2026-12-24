@@ -1,0 +1,5 @@
+fkp 3 sink
+e sink0 assembling-machine-1 36,81 recipe=nutrients-from-spoilage
+e sink1 inserter 38,80 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e sink2 inserter 38,81 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e sink3 inserter 35,79 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]'

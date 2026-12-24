@@ -1,0 +1,89 @@
+fkp 3 mine
+e mine0 electric-mining-drill 43,-3 E
+e mine1 electric-mining-drill 47,-3 W
+e mine2 electric-mining-drill 43,0 E
+e mine3 electric-mining-drill 47,0 W
+e mine4 electric-mining-drill 43,3 E
+e mine5 electric-mining-drill 47,3 W
+e mine6 transport-belt 45,-4 S
+e mine7 transport-belt 45,-3 S
+e mine8 transport-belt 45,-2 S
+e mine9 transport-belt 45,-1 S
+e mine10 transport-belt 45,0 S
+e mine11 transport-belt 45,1 S
+e mine12 transport-belt 45,2 S
+e mine13 transport-belt 45,3 S
+e mine14 transport-belt 45,4 S
+e mine15 transport-belt 45,5 S
+e mine16 transport-belt 45,6 S
+e mine17 transport-belt 45,7 S
+e mine18 transport-belt 45,8 S
+e mine19 transport-belt 45,9 S
+e mine20 transport-belt 45,10 S
+e mine21 transport-belt 45,11 S
+e mine22 transport-belt 45,12 S
+e mine23 transport-belt 45,13 S
+e mine24 transport-belt 45,14 S
+e mine25 transport-belt 45,15 S
+e mine26 transport-belt 45,16 S
+e mine27 transport-belt 45,17 S
+e mine28 transport-belt 45,18 S
+e mine29 transport-belt 45,19 S
+e mine30 transport-belt 45,20 S
+e mine31 transport-belt 45,21 S
+e mine32 transport-belt 45,22 S
+e mine33 transport-belt 45,23 S
+e mine34 transport-belt 45,24 S
+e mine35 transport-belt 45,25 S
+e mine36 transport-belt 45,26 S
+e mine37 transport-belt 45,27 S
+e mine38 transport-belt 45,28 S
+e mine39 transport-belt 45,29 S
+e mine40 transport-belt 45,30 S
+e mine41 transport-belt 45,31 S
+e mine42 transport-belt 45,32 S
+e mine43 transport-belt 45,33 S
+e mine44 transport-belt 45,34 S
+e mine45 transport-belt 45,35 S
+e mine46 transport-belt 45,36 S
+e mine47 transport-belt 45,37 S
+e mine48 transport-belt 45,38 S
+e mine49 transport-belt 45,39 S
+e mine50 transport-belt 45,40 S
+e mine51 transport-belt 45,41 S
+e mine52 transport-belt 45,42 S
+e mine53 transport-belt 45,43 S
+e mine54 transport-belt 45,44 S
+e mine55 transport-belt 45,45 S
+e mine56 transport-belt 45,46 S
+e mine57 transport-belt 45,47 S
+e mine58 transport-belt 45,48 S
+e mine59 transport-belt 45,49 S
+e mine60 transport-belt 45,50 S
+e mine61 transport-belt 45,51 S
+e mine62 transport-belt 45,52 S
+e mine63 transport-belt 45,53 S
+e mine64 transport-belt 45,54 S
+e mine65 transport-belt 45,55 S
+e mine66 transport-belt 45,56 S
+e mine67 transport-belt 45,57 S
+e mine68 transport-belt 45,58 S
+e mine69 transport-belt 45,59 S
+e mine70 transport-belt 45,60 S
+e mine71 fast-inserter 46,60 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"stone","type":"item"}}'
+e mine72 storage-chest 47,60 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":1}]}]}'
+e mine73 medium-electric-pole 44,6
+e mine74 medium-electric-pole 44,14
+e mine75 medium-electric-pole 44,22
+e mine76 medium-electric-pole 44,30
+e mine77 medium-electric-pole 44,38
+e mine78 medium-electric-pole 44,46
+e mine79 medium-electric-pole 44,54
+e mine80 medium-electric-pole 45,-5
+e mine81 medium-electric-pole 49,2
+e mine82 medium-electric-pole 41,-1
+e mine83 medium-electric-pole 49,-2
+e mine84 medium-electric-pole 41,5
+e mine85 roboport 57,58
+e mine86 medium-electric-pole 53,54
+e mine87 medium-electric-pole 44,63

@@ -18,7 +18,7 @@ adopt(os.path.join(OUT, "plant.fkp"), "plant")
 p = Lay("plantpoles"); p.poles(); p.save()
 
 PP, SC, RQ = "passive-provider-chest", "storage-chest", "requester-chest"
-def flower(l, x, y, ins="inserter", asm=A1, sides="ESWN", chest=RQ, out=PP, recipes={}, limits={}, **req):
+def flower(l, x, y, ins="inserter", asm=A1, sides="ESWN", chest=RQ, out=PP, out2=None, recipes={}, limits={}, **req):
     """One requester in the middle, an assembler on each side, their goods in two provider chests at opposite corners."""
     l.put(chest, x, y, **ask(**req)) if req else l.put(chest, x, y)
     R = lambda s: dict(recipe=recipes[s]) if s in recipes else {}
@@ -28,7 +28,7 @@ def flower(l, x, y, ins="inserter", asm=A1, sides="ESWN", chest=RQ, out=PP, reci
     if "W" in sides: l.put(ins, x - 1, y, "E"); l.put(asm, x - 3, y, **R("W")); l.put("inserter", x - 3, y - 2, "S", **W("W"))
     if "N" in sides: l.put(ins, x, y - 1, "S"); l.put(asm, x, y - 3, **R("N")); l.put("inserter", x - 2, y - 3, "E", **W("N"))
     if out and set(sides) & set("ES"): l.put(out, x + 3, y + 3)
-    if out and set(sides) & set("WN"): l.put(out, x - 3, y - 3)
+    if out and set(sides) & set("WN"): l.put(out2 or out, x - 3, y - 3)
 FUELS = ("coal", "wood", "spoilage", "carbon", "rocket-fuel")
 def smelter_head(l, y0, **req):
     """What is smelted on the far lane, fuel on the near one, both out of one requester; belts for seven columns."""
@@ -153,3 +153,19 @@ l = Lay("icf"); l.put(IC, 2, 66, over=True); l.save()
 l = Lay("s1c"); l.belt((56, 84), (50, 84)); smelter_cols(l, 84, (57, 55, 53, 51)); l.poles(); l.save()
 l = Lay("twice"); [l.put(IN, x, R + 5, "N", **filt("iron-bacteria", "iron-ore", "spoilage")) for x in (22, 26)]; l.save()      # a second hand out of each iron chamber
 l = Lay("sink"); l.put(A1, 36, 81, recipe="nutrients-from-spoilage"); [l.put(IN, 38, y, "E", **filt("spoilage")) for y in (80, 81)]; l.put(IN, 35, 79, "S", **filt("nutrients", "spoilage")); l.poles(); l.save()      # the chambers' spoilage comes off the ore belt; ten of it make one nutrient for the ring
+# ---- stage 7: stone, plastic, sulfur, blue packs
+ED = "electric-mining-drill"
+l = Lay("mine")      # six drills on the stone north of the base, a belt south; one hand into a chest for the robots (bricks further down the belt later)
+for y in (-3, 0, 3): l.put(ED, 43, y, "E"); l.put(ED, 47, y, "W")
+l.belt((45, -4), (45, 60)); l.put(FI, 46, 60, "W", **when("stone", "<", 1500)); l.put(SC, 47, 60, **ask(stone=1))
+for y in range(6, 60, 8): l.put("medium-electric-pole", 44, y)
+for q in ((45, -5), (49, 2), (41, -1), (49, -2), (41, 5)): l.put("medium-electric-pole", *q)
+l.put("roboport", 57, 58); l.poles(); l.save()
+l = Lay("chem1")      # bioplastic beside the yumako pulper, biosulfur beyond it, one chest between them
+l.put("medium-electric-pole", 16, 71); l.put("medium-electric-pole", 16, 67)
+l.put(BC, 14, 69, recipe="bioplastic"); l.put(FI, 16, 69, "E", **filt("yumako-mash")); l.put(IN, 14, 71, "S", **filt("bioflux", "nutrients"), **when("bioflux", ">", 20)); l.put(IN, 12, 69, "E", **filt("plastic-bar", "spoilage"), **when("plastic-bar", "<", 400)); l.put(SC, 11, 69, **ask(plastic_bar=1))
+l.put(BC, 8, 69, recipe="biosulfur"); l.put(IN, 7, 71, "S", **filt("bioflux", "nutrients"), **when("bioflux", ">", 20)); l.put(IN, 8, 71, "S", **filt("spoilage"), **when("sulfur", "<", 200)); l.put(IN, 10, 69, "W", **filt("sulfur", "spoilage"), **when("sulfur", "<", 200))
+l.poles(); l.split("bp", BC, 14, 69); l.split("su", BC, 8, 69); l.save()
+l = Lay("f12")      # the first two benches turned to engines, pipe and blue packs: their hands look at other goods now
+for x, y, s, n, k in ((63, 97, "N", "engine-unit", 60), (58, 92, "E", "engine-unit", 60), (78, 121, "N", "chemical-science-pack", 100), (77, 122, "W", "chemical-science-pack", 100), (73, 116, "E", "pipe", 100), (72, 117, "S", "landfill", 20), (47, 103, "S", "advanced-circuit", 200), (48, 102, "E", "advanced-circuit", 200), (57, 103, "S", "copper-cable", 400)): l.put(IN, x, y, s, over=True, **when(n, "<", k))
+l.save()

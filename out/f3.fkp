@@ -1,0 +1,18 @@
+fkp 3 f3
+e f30 requester-chest 86,98 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":20},{"index":2,"name":"plastic-bar","quality":"normal","comparator":"=","count":20},{"index":3,"name":"copper-cable","quality":"normal","comparator":"=","count":40},{"index":4,"name":"copper-plate","quality":"normal","comparator":"=","count":30}]}]}'
+e f31 inserter 87,98 W
+e f32 assembling-machine-1 89,98 recipe=advanced-circuit
+e f33 inserter 89,100 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e f34 inserter 86,99
+e f35 assembling-machine-1 86,101 recipe=advanced-circuit
+e f36 inserter 88,101 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e f37 inserter 85,98 E
+e f38 assembling-machine-1 83,98 recipe=copper-cable
+e f39 inserter 83,96 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"copper-cable","type":"item"}}'
+e f310 inserter 86,97 S
+e f311 assembling-machine-1 86,95 recipe=advanced-circuit
+e f312 inserter 84,95 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e f313 storage-chest 89,101
+e f314 passive-provider-chest 83,95
+e f315 medium-electric-pole 87,97
+e f316 medium-electric-pole 85,99
