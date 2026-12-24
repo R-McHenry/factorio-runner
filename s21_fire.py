@@ -66,12 +66,21 @@ def post(r, sp, w, g, at=(284, -55)):
         g.small(); defence.staff(r); g.tubes()
         if sp.hp() < 1500: sp.bold = 90; sp.crew_in(); sp.walk((237, -20), (224, 40), (120, 24)); g.heal(2800); sp.walk((120, 24), (224, 40), (237, -20), at)
     return hook
+def tower(r):
+    """Green circuits off the two plate belts beside the benches: a cable machine over a circuit machine, sixty a minute and not one plate carried by air."""
+    S = Sheet2(); A = "assembling-machine-2"; S.tile(A, 104, 6, 0, recipe="copper-cable"); S.tile(A, 104, 10, 0, recipe="electronic-circuit")
+    S.tile("fast-inserter", 104, 5, 0); S.tile("fast-inserter", 106, 5, 0)
+    for x in (104, 105, 106): S.tile("fast-inserter", x, 9, 0)
+    S.tile("long-handed-inserter", 108, 5, 0); S.belt((108, 7), (108, 11)); S.tile("fast-inserter", 107, 11, 4); S.tile("fast-inserter", 103, 11, 4); S.tile("passive-provider-chest", 102, 11, bar=10)
+    f = S.put(MP, 113.5, 9.5); a = S.tile(MP, 107, 9); b = S.tile(MP, 105, 5); c = S.tile(MP, 103, 9); S.wire(f, a); S.wire(a, b); S.wire(a, c); return S
 def east21(r, sp, w, g):
     """The south-east lay outside every roboport: a port for it, then the last pipes; and the branch over the north."""
-    laser_post(r, 140, 58, port=True); N = ring_n(r); r.lay(N, "fire over the north"); left = lambda: {k: v for k, v in bill_of_ghosts(r, -75, -110, 240, 100).items() if k in ("pipe", "pipe-to-ground", "flamethrower-turret", "pump", "roboport")}
+    S = tower(r); r.lay(S, "a tower of circuits"); w.later = {"laser-turret", "gun-turret"}; w.first = dict(bill_of_ghosts(r, 101, 4, 110, 13)); w.until(lambda: not bill_of_ghosts(r, 101, 4, 110, 13), "the tower stands", limit=30 * MIN, hook=post(r, sp, w, g))
+    if not r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name='flamethrower-turret'})") >= "24": laser_post(r, 140, 58, port=True); r.lay(ring_n(r), "fire over the north")
+    left = lambda: {k: v for k, v in bill_of_ghosts(r, -75, -110, 240, 100).items() if k in ("pipe", "pipe-to-ground", "flamethrower-turret", "pump", "roboport")}
     w.first = {"roboport": 1, **{k: v for k, v in left().items()}}; w.want = {"military-science-pack": 100, "laser-turret": 6}
     def ok(): w.first = {k: v + (2 if "pipe" in k else 0) for k, v in left().items()}; return not left()
-    w.until(ok, "north and east burn", limit=120 * MIN, hook=post(r, sp, w, g)); w.first = {}; r.save("s21b")
+    w.until(ok, "north and east burn", limit=120 * MIN, hook=post(r, sp, w, g)); w.first = {}; w.later = (); r.save("s21b")
 def fire(r, sp, w, g):
     """Fifty packs and nothing else. Four hundred guns took every piercing round the moment it was made (45:48), so for these minutes they do not ask."""
     r.say("requests of guns put off", r.lua("local n=0 for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{type='item-request-proxy'}) do if p.proxy_target and p.proxy_target.name=='gun-turret' then p.destroy() n=n+1 end end for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost',ghost_name='gun-turret'}) do e.destroy() end rcon.print(n)"))

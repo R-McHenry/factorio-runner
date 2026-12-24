@@ -17,6 +17,9 @@ def red_tap(r):
     """Red circuits for the benches: a hand on the blue works' belt. And blue packs stop at 1,400, or they eat all the plastic."""
     S = Sheet2(); S.tile("fast-inserter", 110, -20, 0); S.tile("passive-provider-chest", 110, -19, bar=5); r.lay(S, "a tap for red circuits")
     r.say("blue packs end at", r.lua("local c=game.surfaces.nauvis.find_entities_filtered{name='passive-provider-chest',position={80.5,-11.5},radius=.4}[1] c.get_inventory(1).set_bar(8) rcon.print(c.get_inventory(1).get_item_count())"))
+def green_tap(r):
+    """Green circuits for the benches from the blue works' own machine, which stands idle once the blue packs are full."""
+    S = Sheet2(); S.tile("fast-inserter", 97, -36, 8); S.tile("passive-provider-chest", 97, -37, bar=8); S.chain(MP, [(96, -32), (98, -36)]); r.lay(S, "a tap for green circuits")
 def battery2(r):
     """A second plant on the other side of the same chest."""
     S = Sheet2(); S.tile("chemical-plant", 23, -35, 4, recipe="battery"); S.tile("inserter", 24, -32, 8); S.tile("inserter", 22, -34, 4); S.tile("passive-provider-chest", 21, -34)

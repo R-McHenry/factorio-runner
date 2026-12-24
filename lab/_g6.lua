@@ -1,0 +1,1 @@
+local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{area={{102,5},{134,10}},force='player'}) do if e.type~='logistic-robot' and e.type~='construction-robot' then o[#o+1]=e.name..' '..e.position.x..','..e.position.y..' '..(pcall(function() return e.get_recipe().name end) and e.get_recipe().name or '') end end rcon.print(table.concat(o,'\n'))

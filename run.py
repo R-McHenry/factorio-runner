@@ -204,7 +204,7 @@ local on={_=0} for n,x in pairs(game.forces.player.recipes) do if x.enabled then
         s.prio = set()
         for i, n in getattr(s, "first", {}).items(): ask(i, n)
         s.prio = set(need)                                            # `first`: these and their parts go before everything else, whatever work is left elsewhere
-        for i, n in (list(g.items()) if not getattr(s, "only", False) else []) + list(s.want.items()):          # only: what is wanted, ghosts wait
+        for i, n in ([(i, n) for i, n in g.items() if i not in getattr(s, 'later', ())] if not getattr(s, "only", False) else []) + list(s.want.items()):          # only: what is wanted, ghosts wait
             if i != "_": ask(i, n)
         s.g = g; return need
     def step(s, benches=None):
