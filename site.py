@@ -731,3 +731,5 @@ for x in (58, 59, 61, 62):
 for x in (58, 59): v.add("fast-inserter", x, 95, "N", **filters(["coal"]), **below("coal", 9000)); v.add("passive-provider-chest", x, 96)
 v.add("fast-inserter", 61, 95, "N", **filters(["calcite"]), **below("calcite", 6000)); v.add("passive-provider-chest", 61, 96)
 v.pole(60, 93); v.pole(60, 95); v.write()
+bench("rail4", {z: ("rail", 1200) for z in "NESW"}, {"steel-plate": 60, "stone": 60, "iron-stick": 60}, near=(-30, 0), hand="fast-inserter")
+bench("stick2", {"N": ("iron-stick", 800), "E": ("iron-stick", 800), "S": ("production-science-pack", 400), "W": ("production-science-pack", 400)}, {"iron-plate": 60, "rail": 120, "electric-furnace": 6, "productivity-module": 6}, near=(-30, 10), hand="fast-inserter")

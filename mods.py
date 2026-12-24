@@ -21,6 +21,7 @@ SETS["fast7"] = every("prod2", "assembling-machine-2") + every("fr2", "assemblin
 SETS["fast8"] = every("blu4", "assembling-machine-2") + every("grn2", "assembling-machine-2")
 SETS["fast9"] = every("circ2", "foundry") + every("circ", "foundry")      # the iron and the cable of both circuit works
 SETS["fast10"] = every("sun", "assembling-machine-2")
+SETS["fast11"] = [("wet", "assembling-machine-2 11,33"), ("mall3x", "x")][:1] + every("rail4", "assembling-machine-2") + every("stick2", "assembling-machine-2")
 for n, L in SETS.items():
     R = []
     for l, k in L:
