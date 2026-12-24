@@ -121,3 +121,14 @@ def light(g):
     M.ents = keep; M.wires = L.wires
     for e in keep: e['entity_number'] = e['entity_number']
     return f'{len(D)} dark; ' + M.paste(g)
+ORDER = """automation logistics logistic-science-pack fast-inserter automation-2 logistics-2 engine electric-energy-distribution-1 railway fluid-handling oil-gathering
+automated-rail-transportation advanced-material-processing gun-turret military stone-wall circuit-network plastics sulfur-processing advanced-circuit chemical-science-pack research-speed-1 mining-productivity-1
+fluid-wagon battery electric-energy-accumulators solar-energy concrete modules productivity-module bulk-inserter flammables speed-module efficiency-module inserter-capacity-bonus-1 research-speed-2 landfill radar
+physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 military-2 steel-axe toolbelt braking-force-1 braking-force-2
+advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics electric-energy-distribution-2 advanced-material-processing-2 worker-robots-speed-2 worker-robots-storage-1 processing-unit low-density-structure mining-productivity-2
+production-science-pack utility-science-pack rocket-fuel uranium-mining laser braking-force-3 research-speed-3 research-speed-4 inserter-capacity-bonus-2 inserter-capacity-bonus-3 rocket-silo logistics-3 automation-3 effect-transmission worker-robots-speed-3 worker-robots-speed-4 research-speed-5 steel-plate-productivity-1""".split()
+def queue(g):
+    """the research list, kept full (the game's queue holds seven); what cannot be queued yet is passed over"""
+    return g.lua("""local F=game.forces.player local o={} for _,n in ipairs{%s} do if #F.research_queue>=7 then break end local t=F.technologies[n]
+ if not t then rcon.print('no '..n) elseif not t.researched and t.enabled then local q=false for _,x in pairs(F.research_queue) do if x==t then q=true end end
+ if not q and not t.prototype.research_trigger and F.add_research(n) then o[#o+1]=n end end end rcon.print(table.concat(o,' '))""" % ','.join(f"'{t}'" for t in ORDER)).strip()
