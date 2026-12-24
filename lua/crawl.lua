@@ -21,6 +21,12 @@ for _, g in pairs(s.find_entities_filtered{type = 'entity-ghost', force = f}) do
     for _, p in pairs(g.insert_plan or {}) do for _, i in pairs(p.items.in_inventory or {}) do need[p.id.name] = (need[p.id.name] or 0) + (i.count or 1) end end
   end
 end
+for _, g in pairs(s.find_entities_filtered{name = 'item-request-proxy', force = f}) do
+  if far(g.position) and g.proxy_target and not g.proxy_target.name:find('spider') then
+    for _, p in pairs(g.insert_plan or {}) do for _, i in pairs(p.items.in_inventory or {}) do local n = type(p.id.name) == 'string' and p.id.name or p.id.name.name
+      need[n] = (need[n] or 0) + (i.count or 1) total = total + (i.count or 1) ghosts[#ghosts + 1] = {g.position, n, i.count or 1} end end
+  end
+end
 local out = {} for _, d in pairs(s.find_entities_filtered{to_be_deconstructed = true, force = {f, 'neutral'}}) do if far(d.position) then out[#out + 1] = {d.position} end end
 local trunk = e.get_inventory(defines.inventory.spider_trunk)
 local net = s.find_logistic_network_by_position({hx, hy}, f)

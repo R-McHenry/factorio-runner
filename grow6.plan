@@ -13,11 +13,20 @@ on bar repeat 20s when ghosts >= 0 do game --file lua/bar.lua 1_-44=48
   recipe @17,46 assembling-machine-2 copper-cable
   carry copper-plate 500 in @14,46 --name iron-chest
 ]
+on arm repeat 1m when ghosts >= 0 do game --file lua/arm.lua 12
+[ when have gun-turret >= 14 and have firearm-magazine >= 160
+  paste out/guard_iron.fkp @0,0 ghosts
+  when have gun-turret >= 22 and have firearm-magazine >= 200
+  paste out/guard_copper.fkp @0,0 ghosts
+  paste out/guard_north.fkp @0,0 ghosts
+  when have gun-turret >= 8 and built wells and have firearm-magazine >= 100
+  paste out/guard_wells.fkp @0,0 ghosts
+]
 [ when have medium-electric-pole >= 60
   paste out/bus2.fkp @0,0 ghosts
   paste out/chem1.fkp @0,0 ghosts
   when have pumpjack >= 6 and have pipe-to-ground >= 78
-  paste out/wells.fkp @0,0 ghosts
+  wells: paste out/wells.fkp @0,0 ghosts
   paste out/blue.fkp @0,0 ghosts
   when made petroleum-gas >= 100
   save oil

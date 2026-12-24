@@ -1,6 +1,7 @@
 # Growth, part nine: the first platform. A starter pack, its floor, a station that makes white science, and the pad it comes down on.
 from rocket
 on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
+on arm repeat 1m when ghosts >= 0 do game --file lua/arm.lua 12
 on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
 on keep repeat 20s when alert no-research do research space-platform space-science-pack robotics logistic-robotics worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 advanced-material-processing-2 solar-energy mining-productivity-1 mining-productivity-2 stone-wall gun-turret military military-2
 [ game --file ../fk/library/platform.lua create name=porch

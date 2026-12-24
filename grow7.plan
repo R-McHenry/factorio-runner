@@ -1,6 +1,7 @@
 # Growth, part seven: the rest of the chemistry, processing units, low-density structure, concrete; and beside it the second iron and copper lines with four smelters.
 from blue
 on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
+on arm repeat 1m when ghosts >= 0 do game --file lua/arm.lua 12
 on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
 on bar repeat 20s when ghosts >= 0 do game --file lua/bar.lua 1_-44=48
 on adv when research advanced-oil-processing do game --file lua/recipe.lua oil-refinery basic-oil-processing advanced-oil-processing

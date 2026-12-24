@@ -1,6 +1,7 @@
 # Growth, part eight: the silo's thousand of everything, the silo, and the first rocket.
 from works
 on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
+on arm repeat 1m when ghosts >= 0 do game --file lua/arm.lua 12
 on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
 on adv when research advanced-oil-processing do game --file lua/recipe.lua oil-refinery basic-oil-processing advanced-oil-processing
 on keep repeat 20s when alert no-research do research chemical-science-pack advanced-oil-processing concrete lubricant electric-engine low-density-structure processing-unit rocket-fuel rocket-silo robotics logistic-robotics worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 advanced-material-processing-2 mining-productivity-1 mining-productivity-2

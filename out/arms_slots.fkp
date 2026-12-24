@@ -1,0 +1,7 @@
+fkp 3 arms_slots
+inst m literal origin -9,-14 rot 0 box 0,0,26,11
+e m/e1 assembling-machine-1 -8,-5 recipe=gun-turret
+e m/e2 inserter -8,-3 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"gun-turret"},"comparator":"<","constant":40}'
+e m/e3 requester-chest -5,-5 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":40},{"index":2,"name":"pipe","quality":"normal","comparator":"=","count":20}]}]}'
+e m/e4 assembling-machine-1 16,-12 recipe=firearm-magazine
+e m/e5 inserter 16,-14 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":600}'
