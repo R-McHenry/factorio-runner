@@ -80,3 +80,6 @@ def feed(x, y, items):
       for i=1,#inv do if not inv[i].valid_for_read then free[#free+1]=i-1 end end local f=1
       for _,r in pairs{{{L}}} do local c=inv.get_item_count(r[1]) local z=prototypes.item[r[1]].stack_size local need=r[2]-c local at={{}} while need>0 and free[f] do local k=math.min(need,z) at[#at+1]={{inventory=defines.inventory.chest,stack=free[f],count=k}} f=f+1 need=need-k end if #at>0 then m[#m+1]={{id={{name=r[1]}},items={{in_inventory=at}}}} end end
       if #m>0 then S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules=m}} end P('asked',#m)""")
+def engines():
+    """every train: group, state, where it goes, and both engines' coal / rocket fuel and place"""
+    for r in jl("R={} for _,t in pairs(game.train_manager.get_trains{}) do local s=t.get_schedule() local r={s.group,t.state,s.get_records()[s.current].station} for _,l in pairs(t.carriages) do if l.type=='locomotive' then local f=l.get_fuel_inventory() r[#r+1]='c'..f.get_item_count('coal')..' r'..f.get_item_count('rocket-fuel')..' @'..math.floor(l.position.x)..','..math.floor(l.position.y) end end R[#R+1]=r end"): print("  ", r)

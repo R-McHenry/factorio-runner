@@ -3,10 +3,10 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from s18_taps import *
 def rules2(coal=5, rf=2, fuel="Coal mine"):
-    """fuel first (only when an engine has neither coal nor rocket fuel), then: destination full -> Depot"""
+    """fuel first (rf=0: coal alone counts. With both, a train whose one engine holds coal and the other rocket fuel never leaves the stop), then: destination full -> Depot"""
     C = lambda n, k: f"{{type='fuel_item_count_any',compare_type='and',condition={{first_signal={{type='item',name='{n}'}},constant={k},comparator='<'}}}}"
     return lua(f"""local k=0 for _,t in pairs(game.train_manager.get_trains{{}}) do local s=t.get_schedule() if s.group then for i=s.interrupt_count,1,-1 do s.remove_interrupt(i) end
-      s.add_interrupt{{name='fuel',inside_interrupt=false,conditions={{{C('coal', coal)},{C('rocket-fuel', rf)}}},targets={{{{station='{fuel}',wait_conditions={{{{type='time',compare_type='or',ticks=1200}}}}}}}}}}
+      s.add_interrupt{{name='fuel',inside_interrupt=false,conditions={{{C('coal', coal) + (',' + C('rocket-fuel', rf) if rf else '')}}},targets={{{{station='{fuel}',wait_conditions={{{{type='time',compare_type='or',ticks=1200}}}}}}}}}}
       s.add_interrupt{{name='wait',inside_interrupt=false,conditions={{{{type='destination_full_or_no_path',compare_type='or'}}}},targets={{{{station='Depot',wait_conditions={{{{type='time',compare_type='or',ticks=300}}}}}}}}}} k=k+1 end end P('rules on',k)""")
 def fuel_up(item="rocket-fuel", n=10, low=5, everywhere=False):
     """robots bring fuel to every engine that stands still in their reach and holds fewer than `low` pieces of it (any fuel counts when coal is brought); returns those out of reach"""
