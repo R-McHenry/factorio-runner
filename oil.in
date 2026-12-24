@@ -14,7 +14,8 @@ from rg
   st: paste out/steel.fkp @0,0 ghosts
   t0: paste out/taps0.fkp @0,0 ghosts
   l2: paste out/labs2.fkp @0,0 ghosts
-  when built st
+  at +15s
+  when robots construction idle >= 13
   cu1: paste out/copper1.fkp @0,0 ghosts
   pc1: paste out/platecu1.fkp @0,0 ghosts
 ]
@@ -77,15 +78,21 @@ from rg
   recipe @58,-1 assembling-machine-1 wooden-chest      # the bench rests: nothing brings it wood
 ]
 [ # circuits, engines, blue packs
-  when built p4 and built st
+  when built p4
+  at +25s
+  at +15s
+  when robots construction idle >= 13
   ec: paste out/ec.fkp @0,0 ghosts
-  when built ec
-  en: paste out/engines.fkp @0,0 ghosts
-  when built en
+  at +15s
+  when robots construction idle >= 13
   pl: paste out/plastic.fkp @0,0 ghosts
   su: paste out/sulfur.fkp @0,0 ghosts
   rc: paste out/rc.fkp @0,0 ghosts
-  when built rc
+  at +15s
+  when robots construction idle >= 13
+  en: paste out/engines.fkp @0,0 ghosts
+  at +15s
+  when robots construction idle >= 13
   bl: paste out/blue.fkp @0,0 ghosts
 ]
 [ when built bl
@@ -160,7 +167,7 @@ from rg
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
-  when made speed-module >= 40
+  when made speed-module >= 32
   recipe @58,-1 assembling-machine-2 wooden-chest
 ]
 [ # the rocket's goods
@@ -388,8 +395,18 @@ from rg
 {GUNS2}
 {GUNS3}
 ]
-[ # more rounds: the arm lets go of the copper it holds, then iron alone
+[ # more rounds at once, then the hands and pipes of the last benches: the arm lets go of the copper it holds, then iron alone
   when made gun-turret >= 32
+  remove 31,1,31,1
+  at +15s
+  paste out/t31b.fkp @0,0 force
+  recipe @32,-1 assembling-machine-2 firearm-magazine
+  when have firearm-magazine >= 160
+{GUNS}
+  at +20s
+  when have firearm-magazine >= 80
+{GUNS3:5}
+{GUNS2:5}
   recipe @32,-1 assembling-machine-2 fast-inserter      # the hands of the last benches
   when have inserter >= 15
   carry inserter 15 in @32,-1
@@ -397,9 +414,6 @@ from rg
   when have inserter >= 15
   carry inserter 15 in @32,-1
   when made fast-inserter >= 70
-  remove 31,1,31,1
-  at +20s
-  paste out/t31b.fkp @0,0 force
   recipe @32,-1 assembling-machine-2 pipe-to-ground
   when have pipe >= 60
   carry pipe 60 in @32,-1
@@ -408,7 +422,6 @@ from rg
   carry pipe 60 in @32,-1
   at +60s
   recipe @32,-1 assembling-machine-2 firearm-magazine
-  when built gu
   at +10m
   when have firearm-magazine >= 160
 {GUNS}

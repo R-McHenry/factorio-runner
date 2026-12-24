@@ -1,4 +1,4 @@
 fkp 3 t31b
 inst s module origin 0,0 rot 0 box -300,-300,300,300
 e s/m0 fast-inserter 31,1 S use_filters=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]'
-e s/m1 fast-inserter 32,-3 S use_filters=true filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","index":2,"name":"pipe-to-ground","quality":"normal"}]'
+e s/m1 fast-inserter 32,-3 S use_filters=true filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","index":2,"name":"pipe-to-ground","quality":"normal"},{"comparator":"=","index":3,"name":"fast-inserter","quality":"normal"}]'

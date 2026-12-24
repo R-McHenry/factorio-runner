@@ -395,8 +395,18 @@ from rg
 {GUNS2}
 {GUNS3}
 ]
-[ # more rounds: the arm lets go of the copper it holds, then iron alone
+[ # more rounds at once, then the hands and pipes of the last benches: the arm lets go of the copper it holds, then iron alone
   when made gun-turret >= 32
+  remove 31,1,31,1
+  at +15s
+  paste out/t31b.fkp @0,0 force
+  recipe @32,-1 assembling-machine-2 firearm-magazine
+  when have firearm-magazine >= 160
+{GUNS}
+  at +20s
+  when have firearm-magazine >= 80
+{GUNS3:5}
+{GUNS2:5}
   recipe @32,-1 assembling-machine-2 fast-inserter      # the hands of the last benches
   when have inserter >= 15
   carry inserter 15 in @32,-1
@@ -404,9 +414,6 @@ from rg
   when have inserter >= 15
   carry inserter 15 in @32,-1
   when made fast-inserter >= 70
-  remove 31,1,31,1
-  at +20s
-  paste out/t31b.fkp @0,0 force
   recipe @32,-1 assembling-machine-2 pipe-to-ground
   when have pipe >= 60
   carry pipe 60 in @32,-1
@@ -415,7 +422,6 @@ from rg
   carry pipe 60 in @32,-1
   at +60s
   recipe @32,-1 assembling-machine-2 firearm-magazine
-  when built gu
   at +10m
   when have firearm-magazine >= 160
 {GUNS}
