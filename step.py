@@ -73,6 +73,7 @@ if __name__ == '__main__':
     if c == 'yard': yard(g)
     elif c == 'ports': n = list(map(int, a)); ports(g, list(zip(n[::2], n[1::2])) or PHASE)
     elif c == 'block': n = list(map(int, a)); blocks(g, *zip(n[::2], n[1::2])); settle(g, 2)
+    elif c == 'repair': yard(g); blocks(g, *[q for q in sorted(PLAN) if q in PHASE])      # everything drawn is laid again: what stands stays, what is lost without a ghost comes back
     elif c == 'restop': n = list(map(int, a)); restop(g, *zip(n[::2], n[1::2]))
     elif c == 'reline': reline(g)
     elif c == 'regroup': print(regroup(g, *a))
