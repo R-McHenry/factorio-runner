@@ -7,7 +7,7 @@ def vbox(side, c=HUBV):
     x, y = c; return {"E": (x + 1, y - 1, x + 4, y + 1), "W": (x - 4, y - 1, x - 1, y + 1), "S": (x - 1, y + 1, x + 1, y + 4), "N": (x - 1, y - 4, x + 1, y - 1)}[side]
 VB = {"iron-plate": 100, "copper-plate": 100, "steel-plate": 40, "electronic-circuit": 40, "copper-cable": 80, "plastic-bar": 60, "stone-brick": 20, "iron-gear-wheel": 30, "advanced-circuit": 20}
 def vjob(side, item, n, asks, name="v", c=HUBV, base=VB, machine="assembling-machine-2"):
-    dr = Draw(f"{name}{side}_"); arm(dr, item, *c, side, item, n, machine=machine, hand="fast-inserter"); f = f"vjob_{c[0]}{side.lower()}_{item}"; save(dr.layout(), f)
+    dr = Draw(f"{name}{side}_"); arm(dr, item, *c, side, item, n, machine=machine, hand="inserter"); f = f"vjob_{c[0]}{side.lower()}_{item}"; save(dr.layout(), f)
     return ["  decon %d,%d,%d,%d on vulcanus" % vbox(side, c), "  at +40s", f"  request @{c[0]},{c[1]} requester-chest {asked({**base, **asks})} on vulcanus", f"  paste out/{f}.fkp @0,0 ghosts on vulcanus"]
 def vpad(name, asks):
     p = Draw("q_"); p.put("p", "cargo-landing-pad", 164, 24, attrs=asks_attr(asks)); save(p.layout(), name); return f"  paste out/{name}.fkp @0,0 ghosts force on vulcanus"

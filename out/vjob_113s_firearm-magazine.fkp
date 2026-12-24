@@ -1,5 +1,5 @@
 fkp 3 flat
 cover w
-e +w/vS_firearm_magazine_0 fast-inserter 113,39
+e +w/vS_firearm_magazine_0 inserter 113,39
 e +w/vS_firearm_magazine_1 assembling-machine-2 113,41 recipe=firearm-magazine
 e +w/vS_firearm_magazine_2 inserter 115,41 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":400}'

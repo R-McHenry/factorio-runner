@@ -11,14 +11,19 @@ save(g.layout(), "hunt_block")
 q = Draw("y_")
 for x, y in DECOYS: q.put("y", "gun-turret", x - 1, y - 1, "W")
 save(q.layout(), "hunt_decoys")
+POLE = ["  paste out/town_poles_b.fkp @0,0 ghosts on vulcanus      # a pole stood in the box the old arm was ordered out of"]
 AMMO = lambda at_: [f"  carry piercing-rounds-magazine {ROUNDS} in @{x - 1},{y - 1} --name gun-turret on vulcanus" for x, y in at_]
 N = len(GUNS) + len(DECOYS)
 W_ = {"iron-plate": 200, "copper-plate": 100, "steel-plate": 100, "electronic-circuit": 40, "copper-cable": 80, "plastic-bar": 60, "stone-brick": 20, "iron-gear-wheel": 100, "advanced-circuit": 20, "firearm-magazine": 100}
 if __name__ == "__main__":
-    plan = ["# Stage 11 (written by make_hunt.py): the small demolisher on the tungsten.", "from packs_stand",
-     "research construction-robotics research-speed-3 utility-science-pack modules toolbelt railway explosives electric-energy-accumulators automobilism",
-     "carry tungsten-carbide 170 out @147,45 --name steel-chest on vulcanus", "[ at +1m", "  recipe @163,62 foundry casting-iron on vulcanus", "]",
-     "[ at +5s"] + vjob("W", "gun-turret", 240, {}, base=W_) + ["]", "[ at +50s"] + vjob("S", "firearm-magazine", 400, {}, base=W_) + ["]", "[ at +100s"] + vjob("E", "piercing-rounds-magazine", 2000, {}, base=W_) + ["]",
+    S = {"plastic-bar": 800, "sulfur": 300, "solar-panel": 8, "logistic-robot": 7, "electric-engine-unit": 60}; KEEP = {"space-platform-foundation": 12}
+    fourth = ["fourth: game --file lua/route.lua name=raft nauvis:" + ABOARD({**S, **KEEP}) + ",carbon>240,firearm-magazine>1750 vulcanus:quiet>36000",
+     "on topups repeat 1m when done fourth do game --file lua/topup.lua x=-70 y=-34 platform=raft " + kv({**S, **KEEP}), vpad("hunt_pad", {**S, "carbon": 260}).strip(),
+     "on unloads repeat 1m when done fourth do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=" + ",".join([*S, "carbon"])]
+    plan = ["# Stage 11 (written by make_hunt.py): the small demolisher on the tungsten.", "from packs_stand", *fourth,
+     "research construction-robotics research-speed-3 utility-science-pack modules toolbelt railway explosives electric-energy-accumulators automobilism research-speed-4 inserter-capacity-bonus-3 electric-energy-distribution-2 laser",
+     "carry tungsten-carbide 170 out @147,45 --name steel-chest on vulcanus", "recipe @131,30 foundry casting-iron on vulcanus      # steel lies in heaps; the thirty robots were spending themselves on iron from the camp, sixty tiles off",
+     "[ at +5s"] + vjob("W", "gun-turret", 240, {}, base=W_) + POLE + ["]", "[ at +50s"] + vjob("S", "firearm-magazine", 400, {}, base=W_) + POLE + ["]", "[ at +100s"] + vjob("E", "piercing-rounds-magazine", 2000, {}, base=W_) + POLE + ["]",
      "[ at +4h      # by then the guns and rounds lie in the town's chests", "  save armed", f"  game --file spider.lua trash stone iron-ore copper-ore sulfur", "  at +2m",
       f"  game --file spider.lua requests gun-turret={N} piercing-rounds-magazine={N * ROUNDS}", "  at +10m", "  game --file spider.lua list"] + \
      tour([(146, 24), (102, 14), (102, -42), (74, -40), (62, -84), (62, -108), (52, -150)], 5) + ["  paste out/hunt_block.fkp @0,0 ghosts on vulcanus"] + AMMO(GUNS) + \

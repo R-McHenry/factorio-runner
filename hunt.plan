@@ -1,27 +1,32 @@
 # Stage 11 (written by make_hunt.py): the small demolisher on the tungsten.
 from packs_stand
-research construction-robotics research-speed-3 utility-science-pack modules toolbelt railway explosives electric-energy-accumulators automobilism
+fourth: game --file lua/route.lua name=raft nauvis:plastic-bar>799,sulfur>299,solar-panel>7,logistic-robot>6,electric-engine-unit>59,space-platform-foundation>11,carbon>240,firearm-magazine>1750 vulcanus:quiet>36000
+on topups repeat 1m when done fourth do game --file lua/topup.lua x=-70 y=-34 platform=raft plastic-bar=800 sulfur=300 solar-panel=8 logistic-robot=7 electric-engine-unit=60 space-platform-foundation=12
+paste out/hunt_pad.fkp @0,0 ghosts force on vulcanus
+on unloads repeat 1m when done fourth do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=plastic-bar,sulfur,solar-panel,logistic-robot,electric-engine-unit,carbon
+research construction-robotics research-speed-3 utility-science-pack modules toolbelt railway explosives electric-energy-accumulators automobilism research-speed-4 inserter-capacity-bonus-3 electric-energy-distribution-2 laser
 carry tungsten-carbide 170 out @147,45 --name steel-chest on vulcanus
-[ at +1m
-  recipe @163,62 foundry casting-iron on vulcanus
-]
+recipe @131,30 foundry casting-iron on vulcanus      # steel lies in heaps; the thirty robots were spending themselves on iron from the camp, sixty tiles off
 [ at +5s
   decon 109,37,112,39 on vulcanus
   at +40s
   request @113,38 requester-chest iron-plate=200 copper-plate=100 steel-plate=100 electronic-circuit=40 copper-cable=80 plastic-bar=60 stone-brick=20 iron-gear-wheel=100 advanced-circuit=20 firearm-magazine=100 on vulcanus
   paste out/vjob_113w_gun-turret.fkp @0,0 ghosts on vulcanus
+  paste out/town_poles_b.fkp @0,0 ghosts on vulcanus      # a pole stood in the box the old arm was ordered out of
 ]
 [ at +50s
   decon 112,39,114,42 on vulcanus
   at +40s
   request @113,38 requester-chest iron-plate=200 copper-plate=100 steel-plate=100 electronic-circuit=40 copper-cable=80 plastic-bar=60 stone-brick=20 iron-gear-wheel=100 advanced-circuit=20 firearm-magazine=100 on vulcanus
   paste out/vjob_113s_firearm-magazine.fkp @0,0 ghosts on vulcanus
+  paste out/town_poles_b.fkp @0,0 ghosts on vulcanus      # a pole stood in the box the old arm was ordered out of
 ]
 [ at +100s
   decon 114,37,117,39 on vulcanus
   at +40s
   request @113,38 requester-chest iron-plate=200 copper-plate=100 steel-plate=100 electronic-circuit=40 copper-cable=80 plastic-bar=60 stone-brick=20 iron-gear-wheel=100 advanced-circuit=20 firearm-magazine=100 on vulcanus
   paste out/vjob_113e_piercing-rounds-magazine.fkp @0,0 ghosts on vulcanus
+  paste out/town_poles_b.fkp @0,0 ghosts on vulcanus      # a pole stood in the box the old arm was ordered out of
 ]
 [ at +4h      # by then the guns and rounds lie in the town's chests
   save armed
