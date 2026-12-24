@@ -1,0 +1,8 @@
+fkp 3 agri
+e agri0 biochamber 26,75 recipe=agricultural-science-pack
+e agri1 inserter 24,76 W use_filters=true filters='[{"index":1,"name":"pentapod-egg","quality":"normal","comparator":"="}]'
+e agri2 fast-inserter 26,73 use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]'
+e agri3 inserter 27,77 use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e agri4 inserter 28,75 W use_filters=true filters='[{"index":1,"name":"agricultural-science-pack","quality":"normal","comparator":"="}]'
+e agri5 storage-chest 29,75
+e agri6 medium-electric-pole 26,77

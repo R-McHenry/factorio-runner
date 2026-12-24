@@ -1,0 +1,5 @@
+-- gun turrets as ghosts with their first rounds in them, as a blueprint with ammunition does: ROUNDS=n X,Y X,Y ... (surface gleba); back X0,Y0,X1,Y1 orders those of a box out again
+local ARGS=ARGS or {kv={},words={}} local s=game.surfaces.gleba local n=0
+if ARGS.words[1]=="back" then local a,b,c,d=ARGS.words[2]:match("(-?%d+),(-?%d+),(-?%d+),(-?%d+)") for _,e in pairs(s.find_entities_filtered{name="gun-turret",force="player",area={{tonumber(a),tonumber(b)},{tonumber(c),tonumber(d)}}}) do e.order_deconstruction("player") n=n+1 end rcon.print(n.." turrets ordered back") return end
+for _,w in pairs(ARGS.words) do local x,y=w:match("^(-?%d+),(-?%d+)$") local g=s.create_entity{name="entity-ghost",inner_name="gun-turret",position={tonumber(x),tonumber(y)},force="player",expires=false}
+ if g then g.insert_plan={{id={name=ARGS.kv.round or "firearm-magazine"},items={in_inventory={{inventory=defines.inventory.turret_ammo,stack=0,count=tonumber(ARGS.kv.rounds or 10)}}}}} n=n+1 end end rcon.print(n.." turrets ordered")

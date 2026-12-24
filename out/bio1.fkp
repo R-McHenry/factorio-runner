@@ -1,0 +1,146 @@
+fkp 3 bio1
+e bio10 requester-chest 30,64 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"yumako","quality":"normal","comparator":"=","count":100},{"index":2,"name":"jellynut","quality":"normal","comparator":"=","count":60}]}]}'
+e bio11 fast-inserter 30,65 use_filters=true filters='[{"index":1,"name":"yumako","quality":"normal","comparator":"="}]'
+e bio12 fast-inserter 29,64 E use_filters=true filters='[{"index":1,"name":"jellynut","quality":"normal","comparator":"="}]'
+e bio13 transport-belt 30,66 W
+e bio14 transport-belt 29,66 W
+e bio15 transport-belt 28,66 W
+e bio16 transport-belt 27,66 W
+e bio17 transport-belt 26,66 W
+e bio18 transport-belt 25,66 W
+e bio19 transport-belt 24,66 W
+e bio110 transport-belt 23,66 W
+e bio111 transport-belt 22,66 W
+e bio112 transport-belt 21,66 W
+e bio113 transport-belt 20,66 W
+e bio114 transport-belt 19,66 W
+e bio115 transport-belt 18,66 W
+e bio116 transport-belt 17,66 W
+e bio117 transport-belt 16,66 W
+e bio118 transport-belt 15,66 W
+e bio119 transport-belt 14,66 W
+e bio120 transport-belt 13,66 W
+e bio121 transport-belt 12,66 W
+e bio122 transport-belt 11,66 W
+e bio123 transport-belt 10,66 W
+e bio124 transport-belt 9,66 W
+e bio125 transport-belt 8,66 W
+e bio126 transport-belt 7,66 W
+e bio127 transport-belt 6,66 W
+e bio128 transport-belt 5,66 W
+e bio129 transport-belt 4,66 W
+e bio130 transport-belt 28,64 S
+e bio131 transport-belt 28,65 S
+e bio132 inserter 3,66 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e bio133 storage-chest 2,66
+e bio134 transport-belt 4,72 E
+e bio135 transport-belt 5,72 E
+e bio136 transport-belt 6,72 E
+e bio137 transport-belt 7,72 E
+e bio138 transport-belt 8,72 E
+e bio139 transport-belt 9,72 E
+e bio140 transport-belt 10,72 E
+e bio141 transport-belt 11,72 E
+e bio142 transport-belt 12,72 E
+e bio143 transport-belt 13,72 E
+e bio144 transport-belt 14,72 E
+e bio145 transport-belt 15,72 E
+e bio146 transport-belt 16,72 E
+e bio147 transport-belt 17,72 E
+e bio148 transport-belt 18,72 E
+e bio149 transport-belt 19,72 E
+e bio150 transport-belt 20,72 E
+e bio151 transport-belt 21,72 E
+e bio152 transport-belt 22,72 E
+e bio153 transport-belt 23,72 E
+e bio154 transport-belt 24,72 E
+e bio155 transport-belt 25,72 E
+e bio156 transport-belt 26,72 E
+e bio157 transport-belt 27,72 E
+e bio158 transport-belt 28,72 E
+e bio159 transport-belt 29,72 E
+e bio160 transport-belt 30,72 E
+e bio161 transport-belt 31,72 E
+e bio162 transport-belt 32,72 E
+e bio163 transport-belt 33,72 E
+e bio164 transport-belt 34,72 E
+e bio165 transport-belt 35,72 E
+e bio166 transport-belt 36,72 S
+e bio167 transport-belt 36,73 S
+e bio168 transport-belt 36,74 S
+e bio169 transport-belt 36,75 S
+e bio170 transport-belt 36,76 S
+e bio171 transport-belt 36,77 S
+e bio172 transport-belt 36,78 W
+e bio173 transport-belt 35,78 W
+e bio174 transport-belt 34,78 W
+e bio175 transport-belt 33,78 W
+e bio176 transport-belt 32,78 W
+e bio177 transport-belt 31,78 W
+e bio178 transport-belt 30,78 W
+e bio179 transport-belt 29,78 W
+e bio180 transport-belt 28,78 W
+e bio181 transport-belt 27,78 W
+e bio182 transport-belt 26,78 W
+e bio183 transport-belt 25,78 W
+e bio184 transport-belt 24,78 W
+e bio185 transport-belt 23,78 W
+e bio186 transport-belt 22,78 W
+e bio187 transport-belt 21,78 W
+e bio188 transport-belt 20,78 W
+e bio189 transport-belt 19,78 W
+e bio190 transport-belt 18,78 W
+e bio191 transport-belt 17,78 W
+e bio192 transport-belt 16,78 W
+e bio193 transport-belt 15,78 W
+e bio194 transport-belt 14,78 W
+e bio195 transport-belt 13,78 W
+e bio196 transport-belt 12,78 W
+e bio197 transport-belt 11,78 W
+e bio198 transport-belt 10,78 W
+e bio199 transport-belt 9,78 W
+e bio1100 transport-belt 8,78 W
+e bio1101 transport-belt 7,78 W
+e bio1102 transport-belt 6,78 W
+e bio1103 transport-belt 5,78 W
+e bio1104 transport-belt 4,78
+e bio1105 transport-belt 4,77
+e bio1106 transport-belt 4,76
+e bio1107 transport-belt 4,75
+e bio1108 transport-belt 4,74
+e bio1109 transport-belt 4,73
+e bio1110 assembling-machine-1 18,69 recipe=yumako-processing
+e bio1111 long-handed-inserter 19,67 S use_filters=true filters='[{"index":1,"name":"yumako-seed","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]'
+e bio1112 storage-chest 19,65
+e bio1113 inserter 17,71 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
+e bio1114 fast-inserter 17,67 use_filters=true filters='[{"index":1,"name":"yumako","quality":"normal","comparator":"="}]'
+e bio1115 biochamber 22,69 recipe=bioflux
+e bio1116 long-handed-inserter 23,67 S use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e bio1117 passive-provider-chest 23,65
+e bio1118 inserter 21,71 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
+e bio1119 assembling-machine-1 26,69 recipe=jellynut-processing
+e bio1120 long-handed-inserter 27,67 S use_filters=true filters='[{"index":1,"name":"jellynut-seed","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]'
+e bio1121 storage-chest 27,65
+e bio1122 inserter 25,71 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
+e bio1123 fast-inserter 25,67 use_filters=true filters='[{"index":1,"name":"jellynut","quality":"normal","comparator":"="}]'
+e bio1124 fast-inserter 20,68 W use_filters=true filters='[{"index":1,"name":"yumako-mash","quality":"normal","comparator":"="}]'
+e bio1125 fast-inserter 24,68 E use_filters=true filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="}]'
+e bio1126 fast-inserter 20,70 W use_filters=true filters='[{"index":1,"name":"yumako-mash","quality":"normal","comparator":"="}]'
+e bio1127 fast-inserter 24,70 E use_filters=true filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="}]'
+e bio1128 fast-inserter 22,71 use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="}]'
+e bio1129 fast-inserter 23,71 use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="}]'
+e bio1130 biochamber 8,75 recipe=nutrients-from-bioflux
+e bio1131 inserter 7,73 use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]'
+e bio1132 fast-inserter 9,73 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
+e bio1133 inserter 8,77 use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e bio1134 fast-inserter 12,73 use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e bio1135 storage-chest 12,74
+e bio1136 fast-inserter 12,77 S use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e bio1137 storage-chest 12,76
+e bio1138 medium-electric-pole 32,76
+e bio1139 medium-electric-pole 24,73
+e bio1140 medium-electric-pole 22,67
+e bio1141 medium-electric-pole 14,70
+e bio1142 medium-electric-pole 10,76
+e bio1143 medium-electric-pole 30,67
+e bio1144 medium-electric-pole 5,69

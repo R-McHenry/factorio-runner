@@ -1,0 +1,15 @@
+fkp 3 eggs
+e eggs0 biochamber 17,75 recipe=pentapod-egg
+e eggs1 fast-inserter 17,73 use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
+e eggs2 fast-inserter 17,77 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
+e eggs3 inserter 18,77 use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e eggs4 fast-inserter 19,75 W use_filters=true filters='[{"index":1,"name":"pentapod-egg","quality":"normal","comparator":"="}]'
+e eggs5 inserter 19,76 E use_filters=true filters='[{"index":1,"name":"pentapod-egg","quality":"normal","comparator":"="}]'
+e eggs6 transport-belt 20,75 S
+e eggs7 transport-belt 20,76 E
+e eggs8 transport-belt 21,76 E
+e eggs9 transport-belt 22,76 E
+e eggs10 transport-belt 23,76 E
+e eggs11 inserter 22,75 S use_filters=true filters='[{"index":1,"name":"pentapod-egg","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"pentapod-egg","type":"item"}}'
+e eggs12 passive-provider-chest 22,74
+e eggs13 medium-electric-pole 19,77

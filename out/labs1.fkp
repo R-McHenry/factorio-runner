@@ -1,5 +1,5 @@
 fkp 3 labs1
-e labs10 requester-chest 58,76 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","count":10}]}]}'
+e labs10 requester-chest 58,76 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","count":10},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"=","count":10}]}]}'
 e labs11 inserter 59,76 W
 e labs12 lab 61,76
 e labs13 inserter 57,76 E

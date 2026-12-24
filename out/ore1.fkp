@@ -1,0 +1,13 @@
+fkp 3 ore1
+e ore10 biochamber 6,81 recipe=iron-bacteria-cultivation
+e ore11 inserter 5,79 use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]'
+e ore12 inserter 7,79 S use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e ore13 fast-inserter 5,83 use_filters=true filters='[{"index":1,"name":"iron-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"iron-ore","quality":"normal","comparator":"="}]'
+e ore14 inserter 7,83 S use_filters=true filters='[{"index":1,"name":"iron-bacteria","quality":"normal","comparator":"="}]'
+e ore15 biochamber 22,81 recipe=copper-bacteria-cultivation
+e ore16 inserter 21,79 use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]'
+e ore17 inserter 23,79 S use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e ore18 fast-inserter 21,83 use_filters=true filters='[{"index":1,"name":"copper-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"copper-ore","quality":"normal","comparator":"="}]'
+e ore19 inserter 23,83 S use_filters=true filters='[{"index":1,"name":"copper-bacteria","quality":"normal","comparator":"="}]'
+e ore110 medium-electric-pole 4,80
+e ore111 medium-electric-pole 24,77
