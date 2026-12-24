@@ -1,0 +1,18 @@
+"""draw10.py: arms and better parts from robot-fed benches; coal, stone and bricks for the robots."""
+from draw9 import *
+cs = W.layer("coalshelf")
+for y, item, n in ((0, "coal", 1500), (3, "stone", 1500)):
+    f = dict(filt(item)); f.update(below(item, n))
+    cs.put("fast-inserter", 181, y, "W", **f); cs.put("passive-provider-chest", 182, y)
+cs.cover(MP); cs.write()
+bk2 = Layer(W, "brick1b"); bk2.put("inserter", 60, -7, "E", force=True, **below("stone-brick", 2500)); bk2.write()
+ar = W.layer("arms")
+A = [("stone-wall", 200, dict(stone_brick=20)), ("grenade", 200, dict(coal=40, iron_plate=20)), ("piercing-rounds-magazine", 600, dict(copper_plate=20, steel_plate=10, firearm_magazine=20)),
+     ("military-science-pack", 400, dict(piercing_rounds_magazine=4, grenade=4, stone_wall=8)), ("laser-turret", 50, dict(steel_plate=40, battery=24, electronic_circuit=40)), ("repair-pack", 100, dict(electronic_circuit=8, iron_gear_wheel=8))]
+for k, (r, n, a) in enumerate(A): bench(ar, 143 + 4 * k, 122, r, n, a, bar=9)
+ar.cover(MP); ar.write()
+be = W.layer("better")
+A = [("fast-underground-belt", 100, dict(iron_gear_wheel=80, underground_belt=4)), ("fast-splitter", 60, dict(iron_gear_wheel=20, electronic_circuit=20, splitter=2)),
+     ("assembling-machine-3", 60, dict(assembling_machine_2=4, speed_module=8)), ("roboport", 10, dict(steel_plate=90, iron_gear_wheel=90, advanced_circuit=90)), ("productivity-module", 80, dict(advanced_circuit=10, electronic_circuit=10))]
+for k, (r, n, a) in enumerate(A): bench(be, 143 + 4 * k, 131, r, n, a, bar=9)
+be.cover(MP); be.write()

@@ -1,0 +1,37 @@
+fkp 3 arms
+inst b literal origin 0,0 rot 0
+w 0 copper b/31 b/32
+w 0 copper b/31 b/33
+e b/1 assembling-machine-2 143,122 recipe=stone-wall
+e b/2 fast-inserter 142,124 S
+e b/3 requester-chest 142,125 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone-brick","quality":"normal","comparator":"=","count":20}]}]}'
+e b/4 fast-inserter 144,124 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-wall"},"comparator":"<","constant":200}'
+e b/5 passive-provider-chest 144,125 bar=9
+e b/6 assembling-machine-2 147,122 recipe=grenade
+e b/7 fast-inserter 146,124 S
+e b/8 requester-chest 146,125 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":40},{"index":2,"name":"iron-plate","quality":"normal","comparator":"=","count":20}]}]}'
+e b/9 fast-inserter 148,124 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"grenade"},"comparator":"<","constant":200}'
+e b/10 passive-provider-chest 148,125 bar=9
+e b/11 assembling-machine-2 151,122 recipe=piercing-rounds-magazine
+e b/12 fast-inserter 150,124 S
+e b/13 requester-chest 150,125 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":20},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":10},{"index":3,"name":"firearm-magazine","quality":"normal","comparator":"=","count":20}]}]}'
+e b/14 fast-inserter 152,124 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"piercing-rounds-magazine"},"comparator":"<","constant":600}'
+e b/15 passive-provider-chest 152,125 bar=9
+e b/16 assembling-machine-2 155,122 recipe=military-science-pack
+e b/17 fast-inserter 154,124 S
+e b/18 requester-chest 154,125 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"piercing-rounds-magazine","quality":"normal","comparator":"=","count":4},{"index":2,"name":"grenade","quality":"normal","comparator":"=","count":4},{"index":3,"name":"stone-wall","quality":"normal","comparator":"=","count":8}]}]}'
+e b/19 fast-inserter 156,124 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"military-science-pack"},"comparator":"<","constant":400}'
+e b/20 passive-provider-chest 156,125 bar=9
+e b/21 assembling-machine-2 159,122 recipe=laser-turret
+e b/22 fast-inserter 158,124 S
+e b/23 requester-chest 158,125 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":40},{"index":2,"name":"battery","quality":"normal","comparator":"=","count":24},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":40}]}]}'
+e b/24 fast-inserter 160,124 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"laser-turret"},"comparator":"<","constant":50}'
+e b/25 passive-provider-chest 160,125 bar=9
+e b/26 assembling-machine-2 163,122 recipe=repair-pack
+e b/27 fast-inserter 162,124 S
+e b/28 requester-chest 162,125 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":8},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":8}]}]}'
+e b/29 fast-inserter 164,124 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"repair-pack"},"comparator":"<","constant":100}'
+e b/30 passive-provider-chest 164,125 bar=9
+e b/31 medium-electric-pole 159,124
+e b/32 medium-electric-pole 152,126
+e b/33 medium-electric-pole 167,121

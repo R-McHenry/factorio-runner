@@ -1,10 +1,10 @@
   carry firearm-magazine 20 in @-20,-40 --name gun-turret
   carry firearm-magazine 20 in @-17,-40 --name gun-turret
-  carry firearm-magazine 20 in @8,-52 --name gun-turret
-  carry firearm-magazine 20 in @11,-52 --name gun-turret
-  carry firearm-magazine 20 in @40,-50 --name gun-turret
-  carry firearm-magazine 20 in @43,-50 --name gun-turret
-  carry firearm-magazine 20 in @40,-53 --name gun-turret
+  carry firearm-magazine 20 in @8,-45 --name gun-turret
+  carry firearm-magazine 20 in @11,-45 --name gun-turret
+  carry firearm-magazine 20 in @44,-45 --name gun-turret
+  carry firearm-magazine 20 in @47,-45 --name gun-turret
+  carry firearm-magazine 20 in @44,-48 --name gun-turret
   carry firearm-magazine 20 in @110,-33 --name gun-turret
   carry firearm-magazine 20 in @113,-33 --name gun-turret
   carry firearm-magazine 20 in @150,-33 --name gun-turret

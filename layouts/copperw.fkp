@@ -11,8 +11,8 @@ w 0 copper b/37 b/55
 w 0 copper b/38 b/56
 w 0 copper b/39 b/57
 w 0 copper b/40 b/58
-w 0 copper b/55 b/661
-w 0 copper b/660 b/661
+w 0 copper b/55 b/663
+w 0 copper b/662 b/663
 e b/1 electric-mining-drill -408,198 E
 e b/2 electric-mining-drill -404,198 W
 e b/3 electric-mining-drill -408,202 E
@@ -661,16 +661,18 @@ e b/645 transport-belt -60,32 E
 e b/646 transport-belt -59,32 E
 e b/647 transport-belt -63,33
 e b/648 transport-belt -63,32
-e b/649 underground-belt -63,31 ug=in
-e b/650 underground-belt -63,28 ug=out
-e b/651 transport-belt -63,27
-e b/652 transport-belt -63,26
-e b/653 transport-belt -63,25 E
-e b/654 transport-belt -62,25 E
-e b/655 transport-belt -61,25 E
-e b/656 transport-belt -60,25 E
-e b/657 transport-belt -59,25 E
-e b/658 transport-belt -58,25 E
-e b/659 transport-belt -57,25 E
-e b/660 medium-electric-pole -381,188
-e b/661 medium-electric-pole -387,194
+e b/649 transport-belt -63,31
+e b/650 transport-belt -63,30
+e b/651 transport-belt -63,29
+e b/652 transport-belt -63,28
+e b/653 transport-belt -63,27
+e b/654 transport-belt -63,26
+e b/655 transport-belt -63,25 E
+e b/656 transport-belt -62,25 E
+e b/657 transport-belt -61,25 E
+e b/658 transport-belt -60,25 E
+e b/659 transport-belt -59,25 E
+e b/660 transport-belt -58,25 E
+e b/661 transport-belt -57,25 E
+e b/662 medium-electric-pole -381,188
+e b/663 medium-electric-pole -387,194

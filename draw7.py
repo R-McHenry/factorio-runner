@@ -51,7 +51,7 @@ for dx in (-3, 0, 3):
 sl.cover(MP); sl.write()
 # ---- gun turrets on the north side, where the nests are; robots carry the rounds
 gd = W.layer("guard"); GUNS = []
-for x, y, n in ((-20, -40, 2), (8, -52, 2), (40, -50, 3), (110, -33, 2), (150, -33, 2), (186, -60, 4), (212, -70, 4), (240, -70, 4), (266, -74, 4), (296, -75, 5), (314, -62, 4), (314, -44, 4)):
+for x, y, n in ((-20, -40, 2), (8, -45, 2), (44, -45, 3), (110, -33, 2), (150, -33, 2), (186, -60, 4), (212, -70, 4), (240, -70, 4), (266, -74, 4), (296, -75, 5), (314, -62, 4), (314, -44, 4)):
     for q in range(n):
         X, Y = x + 3 * (q % 2), y - 3 * (q // 2)
         while any(c in W.occ or c in HARD for c in foot("gun-turret", X, Y)): Y -= 1

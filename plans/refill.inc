@@ -1,10 +1,10 @@
 on g0 repeat 25m when time >= 8h00m do carry firearm-magazine 10 in @-20,-40 --name gun-turret
 on g1 repeat 26m when time >= 8h01m do carry firearm-magazine 10 in @-17,-40 --name gun-turret
-on g2 repeat 27m when time >= 8h02m do carry firearm-magazine 10 in @8,-52 --name gun-turret
-on g3 repeat 28m when time >= 8h03m do carry firearm-magazine 10 in @11,-52 --name gun-turret
-on g4 repeat 29m when time >= 8h04m do carry firearm-magazine 10 in @40,-50 --name gun-turret
-on g5 repeat 30m when time >= 8h05m do carry firearm-magazine 10 in @43,-50 --name gun-turret
-on g6 repeat 31m when time >= 8h06m do carry firearm-magazine 10 in @40,-53 --name gun-turret
+on g2 repeat 27m when time >= 8h02m do carry firearm-magazine 10 in @8,-45 --name gun-turret
+on g3 repeat 28m when time >= 8h03m do carry firearm-magazine 10 in @11,-45 --name gun-turret
+on g4 repeat 29m when time >= 8h04m do carry firearm-magazine 10 in @44,-45 --name gun-turret
+on g5 repeat 30m when time >= 8h05m do carry firearm-magazine 10 in @47,-45 --name gun-turret
+on g6 repeat 31m when time >= 8h06m do carry firearm-magazine 10 in @44,-48 --name gun-turret
 on g7 repeat 25m when time >= 8h07m do carry firearm-magazine 10 in @110,-33 --name gun-turret
 on g8 repeat 26m when time >= 8h08m do carry firearm-magazine 10 in @113,-33 --name gun-turret
 on g9 repeat 27m when time >= 8h09m do carry firearm-magazine 10 in @150,-33 --name gun-turret

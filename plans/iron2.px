@@ -1,17 +1,21 @@
-# iron stood still: port j hung on poles only it could construct. Saved by hand as ironx at 7h37 (fk sim stop; fk sim save ironx)
+# iron stood still: port j hung on poles only it could construct; and guard's paste was refused over chunks not made yet. Saved by hand as ironx at 7h37
 from ironx
-[ put jf jpole
+[ game --file ../lua/chunks.lua 150,-110,340,0
+  put lm limits
+  put jf jpole
   put pk port_k
   at +1m
   hook ore3
   hook iron3
   when built jf
+  put gd guard
   include guard.inc
-  when built pk and time >= 8h45m
+  when built pk and time >= 8h40m
   hook ore3
   hook iron3
   save iron3
   stop
 ]
-on keep repeat 1m when alert no-research do research logistic-system productivity-module-3 speed-module-3 rocket-silo mining-productivity-1 mining-productivity-2 stronger-explosives-1 research-speed-1 research-speed-2 research-speed-3 research-speed-4 worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 worker-robots-storage-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2 laser radar
+on keep repeat 1m when alert no-research do research physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 logistic-system productivity-module-3 speed-module-3 rocket-silo mining-productivity-1 mining-productivity-2 stronger-explosives-1 research-speed-1 research-speed-2 research-speed-3 research-speed-4 worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 worker-robots-storage-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2 laser radar
+include refill.inc
 end 5000m

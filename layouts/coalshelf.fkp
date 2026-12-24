@@ -1,0 +1,7 @@
+fkp 3 coalshelf
+inst b literal origin 0,0 rot 0
+e b/1 fast-inserter 181,0 W connect_to_logistic_network=true filters='[{"index":1,"name":"coal","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":1500}' use_filters=true
+e b/2 passive-provider-chest 182,0
+e b/3 fast-inserter 181,3 W connect_to_logistic_network=true filters='[{"index":1,"name":"stone","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"stone"},"comparator":"<","constant":1500}' use_filters=true
+e b/4 passive-provider-chest 182,3
+e b/5 medium-electric-pole 178,5
