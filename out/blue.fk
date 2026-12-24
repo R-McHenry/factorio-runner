@@ -41,7 +41,7 @@ bl11 = Assembler<entity=assembling-machine-2, recipe=chemical-science-pack> @(23
 bl12 = Assembler<entity=assembling-machine-2, recipe=chemical-science-pack> @(235, -38)
 port iron: in iron-plate @(202, 4, s) rate=6/s
 port copper: in copper-plate @(211, 4, s) rate=6/s
-port plastic, sulfur: in plastic-bar | sulfur @(234, 4, s)
+port sulfur, plastic: in sulfur | plastic-bar @(234, 4, s)
 port steel: in steel-plate @(243, 4, s) rate=1/s
 port blue: out chemical-science-pack @(196, -47, w)
 net fe: iron -> gc1.feed, gc2.feed, ge1.feed, pi1.feed

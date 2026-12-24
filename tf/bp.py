@@ -82,10 +82,11 @@ class Plan:
         xs = [e["position"]["x"] for e in P]; ys = [e["position"]["y"] for e in P]
         old = []
         if reach_out:
-            q = jl(f"R={{}} local a={{{{{min(xs)-32},{min(ys)-32}}},{{{max(xs)+32},{max(ys)+32}}}}} for _,e in pairs(S.find_entities_filtered{{area=a,type='electric-pole'}}) do R[#R+1]={{e.name,e.position.x,e.position.y}} end for _,e in pairs(S.find_entities_filtered{{area=a,name='entity-ghost',ghost_type='electric-pole'}}) do R[#R+1]={{e.ghost_name,e.position.x,e.position.y}} end") or []
+            q = jl(f"R={{}} local a={{{{{min(xs)-32},{min(ys)-32}}},{{{max(xs)+32},{max(ys)+32}}}}} for _,e in pairs(S.find_entities_filtered{{area=a,type='electric-pole'}}) do R[#R+1]={{e.name,e.position.x,e.position.y,e.electric_network_id or 0}} end for _,e in pairs(S.find_entities_filtered{{area=a,name='entity-ghost',ghost_type='electric-pole'}}) do R[#R+1]={{e.ghost_name,e.position.x,e.position.y,-1}} end") or []
             have = {(e["name"], e["position"]["x"], e["position"]["y"]) for e in P}
-            for n, x, y in q:
-                if (n, x, y) not in have: old.append((n, x, y))
+            netid = {}
+            for n, x, y, i in q:
+                if (n, x, y) not in have: old.append((n, x, y)); netid[n, x, y] = i
         nodes = [(e["name"], e["position"]["x"], e["position"]["y"], e["entity_number"]) for e in P] + [(n, x, y, None) for n, x, y in old]
         pairs = []
         for i, a in enumerate(nodes):
@@ -99,9 +100,9 @@ class Plan:
         def find(i):
             while comp[i] != i: comp[i] = comp[comp[i]]; i = comp[i]
             return i
-        # standing poles are taken as one net: each group of new ones needs one wire to it
-        o0 = len(P)
-        for k in range(o0+1, len(nodes)): comp[k] = o0
+        # standing poles are grouped by the network they are in, so a new pole joins separate networks; ghosts count as one group
+        first = {}
+        for k in range(len(P), len(nodes)): comp[k] = first.setdefault(netid[nodes[k][:3]], k)
         def num(i):
             n = nodes[i]
             if n[3] is None:
@@ -110,7 +111,7 @@ class Plan:
         for dd, i, j in pairs:
             if find(i) != find(j):
                 comp[find(i)] = find(j); s.wires.append([num(i), 5, num(j), 5])
-        roots = {find(i) for i in range(len(nodes))}
+        roots = {find(i) for i in range(len(P))}
         if len(roots) > 1: print(f"  ! {s.name}: poles in {len(roots)} nets")
     def bill(s):
         b = {}

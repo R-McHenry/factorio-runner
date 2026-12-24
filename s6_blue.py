@@ -23,5 +23,41 @@ def blue_plats():
     return p
 def steel_works():
     p = smelt_pair(ST_IN, ST_OUT, "iron-plate", ("w",), "steel works"); return p
+def ore_times(sec=100, load=240):
+    """ore trains stand at a smelter for no longer than sec, so that the coal train gets its turn; at the mine till full or no hand moves"""
+    return lua(f"""local n=0 for _,t in pairs(game.train_manager.get_trains{{}}) do local s=t.get_schedule() if s.group=='Iron ore' or s.group=='Copper ore' then
+      local r=s.get_records() local m,u=r[1].station,r[2].station for i=#r,1,-1 do s.remove_record({{schedule_index=i}}) end
+      s.add_record{{station=m,wait_conditions={{{{type='full',compare_type='or'}},{{type='inactivity',compare_type='or',ticks=900}},{{type='time',compare_type='or',ticks={load*60}}}}}}}
+      s.add_record{{station=u,wait_conditions={{{{type='empty',compare_type='or'}},{{type='inactivity',compare_type='or',ticks=300}},{{type='time',compare_type='or',ticks={sec*60}}}}}}}
+      s.go_to_station(1) n=n+1 end end P('ore calls',n)""")
+def quick_load(st, wests=(True,)):
+    """the hands from chest to wagon become fast ones"""
+    for w in wests:
+        q = Plat(st, w)
+        for t in W1+W2: x, y = q.at(1, t); fk("upgrade", f"@{x},{y}", "inserter", "fast-inserter")
+def blue_belt():
+    """blue packs to the labs' second belt"""
+    p = Plan("blue packs"); p.belt([(195, -47), (186, -47), (186, -45)]); return p
+CNT = lambda it, n: {"type": "item_count", "compare_type": "or", "condition": {"first_signal": {"type": "item", "name": it}, "constant": n, "comparator": ">="}}
+TIME = lambda sec: {"type": "time", "compare_type": "or", "ticks": sec*60}
+EMPTY = [{"type": "empty", "compare_type": "or"}, INACT(15), TIME(150)]
+def simple(p, st, item, src, dst, group, n=4000, sec=150):
+    """a train of one item: waits at src for n or sec, at dst till empty or sec"""
+    train(p, st, item, src, dst, group=group)
+    p.sched[-1]["schedule"]["records"] = [{"station": src, "wait_conditions": [CNT(item, n), {"type": "full", "compare_type": "or"}, TIME(sec)]}, {"station": dst, "wait_conditions": EMPTY}]
+def trains6():
+    p = Plan("trains 6")
+    mixed(p, BL_METAL, "iron-plate", "copper-plate", "Iron", "Copper", BL_METAL["name"], 2000, 2000, group="Plates to blue")
+    r = p.sched[-1]["schedule"]["records"]
+    for i in (0, 1): r[i]["wait_conditions"].append(TIME(150))
+    r[2]["wait_conditions"] = EMPTY
+    n0 = len(p.ents)
+    simple(p, OIL_OUT, "plastic-bar", "Oil goods", BL_GOODS["name"], "Oil goods", 1000, 120)
+    for e in p.ents[n0:]:
+        if e["name"] == "cargo-wagon":
+            e["inventory"] = {"filters": [{"index": i+1, "name": "plastic-bar" if i < 20 else "sulfur", "quality": "normal", "comparator": "="} for i in range(40)]}
+    simple(p, ST_IN, "iron-plate", "Iron", ST_IN["name"], "Iron to steel", 4000)
+    simple(p, ST_OUT, "steel-plate", "Steel", BL_GOODS["name"], "Steel", 1000)
+    return p
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)
