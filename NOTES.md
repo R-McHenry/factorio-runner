@@ -26,14 +26,25 @@
 | `oil` | grow6 | 2:52 | six wells, 350 tiles of pipe with one pump, three refineries, plastic, sulfur; guards of 14, 10 and 12 turrets at the mines |
 | `blue` | grow7 | about 2:56 | blue science, 30 a minute (all three colours keep that pace) |
 
-## What is under way
-- grow7, second telling (running): weapon research and doubled guards first, then processing units, low-density structure, concrete, second iron and copper lines, four smelters, a ring of 45 turrets round home.
-- grow8: the silo. grow9: the first platform (`make_station.py`). The station was tried **free on a bench** (`b1.plan`, `lua/bench_porch.lua`): it makes 30 white packs a minute. In the run itself it is only drawn.
+| `works` | grow7, second telling | 3h54 | weapon studies first, guards doubled, processing units, structures, concrete, second iron and copper lines, home's first stands |
+| `rocket` | grow8 | - | the silo and its first rocket |
+| `white` | grow9, 9b | about 10h | the first platform (`porch`), white science coming down: 32 labs on four colours |
+| `mid3` | grow10 | 15h18 | second steel, logistic system, both robot yards standing but dark; `/tmp/saves` only, not named by a plan |
+
+## What is under way (second job, from 24 December 23:04)
+- **grow11** goes on from `mid3`: yards joined to the grid, 19 more stands of turrets round home (`make_ring4.py`, read from the game's own map), rocket fuel times nine and
+  structures times three (`make_launch.py`), bricks beside the stone column (`make_bricks.py`), **robot highways**: a roboport every 45 to 49 cells along both ore lines (`make_highway.py`),
+  the freighter (the toolkit's own Swallow, `spine/out/swallow.fkp`), then the ride to Fulgora with the kit's spider. Blocks are added at the plan's end; `tools/more.sh` resumes.
+- Fulgora's works (`make_fulgora.py`) ran **free on a bench**: 5 packs a minute after two hours; the vault that teaches recycling was taken down by the spider on a bench too. Neither has been played for real.
+- Saves are lost with the machine: `mid3` depends on the whole chain start, open, grow1 to grow10. Tools that lived in /tmp are kept in `tools/`.
 
 ## How to look
 - `python look.py grow6 1`: the last look a play recorded, and what it did. `now.sh` loads the newest state into a second game, `lk.sh lua/idle.lua` asks it why machines stand.
 
 ## What went wrong and what it cost
+- **A plan line that calls Lua costs a second of real time at hour 15** (the toolkit reads the whole world round every action, and saves a checkpoint a minute): nineteen such lines a game
+  minute held the game at 200 updates a second. One combined line (`make_beat.py`) twice a minute: 500 to 900.
+- Rocket fuel from light oil alone stops when the petroleum backs up. Solid fuel out of petroleum and only the makers on light oil keeps the refineries turning.
 - Chests that take ore from a line filled up (2,400 pieces each). Ordering one out sent all forty robots carrying ore two at a time for half an hour, and nothing was built.
   `lua/bar.lua` sets a bar on such chests from the start; do not order out a full chest.
 - A logistic chest is the scarce thing until advanced circuits: 10 requesters, 10 passive, 10 storage, 1 active. A ghost that waits for one stops a plan at `ghosts <= 0`.
