@@ -1,0 +1,66 @@
+fkp 3 fulgora_camp
+e fulgora_camp/1 cargo-landing-pad -31,-124 N
+e fulgora_camp/2 roboport -26,-114
+e fulgora_camp/3 roboport -62,-90
+e fulgora_camp/4 lightning-rod -36,-128
+e fulgora_camp/5 lightning-rod -26,-128
+e fulgora_camp/6 lightning-rod -23,-116
+e fulgora_camp/7 lightning-rod -52,-128
+e fulgora_camp/8 lightning-rod -66,-110
+e fulgora_camp/9 lightning-rod -70,-96
+e fulgora_camp/10 lightning-rod -66,-82
+e fulgora_camp/11 lightning-rod -46,-74
+e fulgora_camp/12 lightning-rod -28,-92
+e fulgora_camp/13 lightning-rod -30,-78
+e fulgora_camp/14 lightning-rod -50,-88
+e fulgora_camp/15 accumulator -33,-117
+e fulgora_camp/16 accumulator -33,-115
+e fulgora_camp/17 accumulator -33,-113
+e fulgora_camp/18 accumulator -33,-111
+e fulgora_camp/19 accumulator -33,-109
+e fulgora_camp/20 accumulator -33,-107
+e fulgora_camp/21 accumulator -33,-105
+e fulgora_camp/22 accumulator -31,-117
+e fulgora_camp/23 accumulator -31,-115
+e fulgora_camp/24 accumulator -31,-113
+e fulgora_camp/25 accumulator -31,-111
+e fulgora_camp/26 accumulator -31,-109
+e fulgora_camp/27 accumulator -31,-107
+e fulgora_camp/28 accumulator -31,-105
+e fulgora_camp/29 accumulator -29,-117
+e fulgora_camp/30 accumulator -29,-115
+e fulgora_camp/31 accumulator -29,-113
+e fulgora_camp/32 accumulator -29,-111
+e fulgora_camp/33 accumulator -29,-109
+e fulgora_camp/34 accumulator -29,-107
+e fulgora_camp/35 accumulator -29,-105
+e fulgora_camp/36 storage-chest -38,-126
+e fulgora_camp/37 storage-chest -38,-121
+e fulgora_camp/38 storage-chest -39,-126
+e fulgora_camp/39 storage-chest -39,-121
+e fulgora_camp/40 storage-chest -40,-126
+e fulgora_camp/41 storage-chest -40,-121
+e fulgora_camp/42 storage-chest -41,-126
+e fulgora_camp/43 storage-chest -41,-121
+e fulgora_camp/44 medium-electric-pole -36,-127
+e fulgora_camp/45 medium-electric-pole -27,-127
+e fulgora_camp/46 medium-electric-pole -25,-117
+e fulgora_camp/47 medium-electric-pole -28,-110
+e fulgora_camp/48 medium-electric-pole -28,-117
+e fulgora_camp/49 medium-electric-pole -35,-120
+e fulgora_camp/50 medium-electric-pole -28,-103
+e fulgora_camp/51 medium-electric-pole -28,-94
+e fulgora_camp/52 medium-electric-pole -43,-124
+e fulgora_camp/53 medium-electric-pole -51,-127
+e fulgora_camp/54 medium-electric-pole -59,-122
+e fulgora_camp/55 medium-electric-pole -65,-115
+e fulgora_camp/56 medium-electric-pole -66,-109
+w 0 copper fulgora_camp/49 fulgora_camp/44
+w 0 copper fulgora_camp/48 fulgora_camp/49
+w 0 copper fulgora_camp/46 fulgora_camp/48
+w 0 copper fulgora_camp/47 fulgora_camp/48
+w 0 copper fulgora_camp/50 fulgora_camp/47
+w 0 copper fulgora_camp/52 fulgora_camp/44
+w 0 copper fulgora_camp/53 fulgora_camp/52
+w 0 copper fulgora_camp/45 fulgora_camp/44
+w 0 copper fulgora_camp/51 fulgora_camp/50

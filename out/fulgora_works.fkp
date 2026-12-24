@@ -1,0 +1,122 @@
+fkp 3 fulgora_works
+e fulgora_works/1 pipe -56,-88
+e fulgora_works/2 pipe -55,-88
+e fulgora_works/3 pipe -54,-88
+e fulgora_works/4 pipe -53,-88
+e fulgora_works/5 pipe -52,-88
+e fulgora_works/6 pipe -51,-88
+e fulgora_works/7 pipe -50,-88
+e fulgora_works/8 pipe -49,-88
+e fulgora_works/9 pipe -48,-88
+e fulgora_works/10 pipe -47,-88
+e fulgora_works/11 pipe -46,-88
+e fulgora_works/12 pipe -56,-84
+e fulgora_works/13 pipe -56,-83
+e fulgora_works/14 pipe -56,-82
+e fulgora_works/15 pipe -56,-81
+e fulgora_works/16 pipe -56,-80
+e fulgora_works/17 pipe -56,-79
+e fulgora_works/18 pipe -56,-78
+e fulgora_works/19 pipe -56,-77
+e fulgora_works/20 pipe -57,-84
+e fulgora_works/21 pipe -58,-84
+e fulgora_works/22 pipe -59,-84
+e fulgora_works/23 pipe -60,-84
+e fulgora_works/24 pipe -61,-84
+e fulgora_works/25 pipe -58,-75
+e fulgora_works/26 pipe -57,-75
+e fulgora_works/27 pipe -56,-75
+e fulgora_works/28 pipe -55,-75
+e fulgora_works/29 pipe -54,-75
+e fulgora_works/30 pipe -53,-75
+e fulgora_works/31 pipe -52,-75
+e fulgora_works/32 pipe -51,-75
+e fulgora_works/33 pipe -51,-76
+e fulgora_works/34 pipe -51,-77
+e fulgora_works/35 pipe -51,-78
+e fulgora_works/36 pipe -46,-84
+e fulgora_works/37 pipe -46,-83
+e fulgora_works/38 pipe -46,-82
+e fulgora_works/39 pipe -46,-81
+e fulgora_works/40 pipe -46,-80
+e fulgora_works/41 pipe -46,-79
+e fulgora_works/42 pipe -46,-78
+e fulgora_works/43 pipe -46,-77
+e fulgora_works/44 pipe -45,-84
+e fulgora_works/45 pipe -44,-84
+e fulgora_works/46 pipe -43,-84
+e fulgora_works/47 pipe -42,-84
+e fulgora_works/48 pipe -61,-77
+e fulgora_works/49 chemical-plant -55,-90 N recipe=ice-melting
+e fulgora_works/50 requester-chest -52,-90 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"ice","quality":"normal"}],"index":1}]}'
+e fulgora_works/51 fast-inserter -53,-90 E
+e fulgora_works/52 chemical-plant -55,-86 N recipe=holmium-solution
+e fulgora_works/53 requester-chest -52,-86 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"holmium-ore","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"stone","quality":"normal"}],"index":1}]}'
+e fulgora_works/54 fast-inserter -53,-86 E
+e fulgora_works/55 chemical-plant -45,-86 N recipe=heavy-oil-cracking
+e fulgora_works/56 assembling-machine-2 -61,-82 N recipe=holmium-plate
+e fulgora_works/57 fast-inserter -63,-82 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":700,"first_signal":{"name":"holmium-plate","type":"item"}}'
+e fulgora_works/58 passive-provider-chest -64,-82
+e fulgora_works/59 assembling-machine-2 -42,-82 N recipe=rocket-fuel
+e fulgora_works/60 requester-chest -39,-82 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
+e fulgora_works/61 fast-inserter -40,-82 E
+e fulgora_works/62 fast-inserter -40,-81 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e fulgora_works/63 passive-provider-chest -39,-81
+e fulgora_works/64 electromagnetic-plant -58,-77 N recipe=electrolyte
+e fulgora_works/65 requester-chest -60,-81 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e fulgora_works/66 fast-inserter -60,-80 N
+e fulgora_works/67 electromagnetic-plant -53,-77 S recipe=electromagnetic-science-pack
+e fulgora_works/68 requester-chest -55,-81 request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"supercapacitor","quality":"normal"},{"comparator":"=","count":4,"index":2,"name":"accumulator","quality":"normal"}],"index":1}]}'
+e fulgora_works/69 fast-inserter -55,-80 N
+e fulgora_works/70 fast-inserter -54,-80 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"electromagnetic-science-pack","type":"item"}}'
+e fulgora_works/71 passive-provider-chest -54,-81
+e fulgora_works/72 electromagnetic-plant -48,-77 N recipe=supercapacitor
+e fulgora_works/73 requester-chest -50,-81 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"battery","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"holmium-plate","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"superconductor","quality":"normal"}],"index":1}]}'
+e fulgora_works/74 fast-inserter -50,-80 N
+e fulgora_works/75 fast-inserter -49,-80 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"supercapacitor","type":"item"}}'
+e fulgora_works/76 passive-provider-chest -49,-81
+e fulgora_works/77 electromagnetic-plant -43,-77 N recipe=superconductor
+e fulgora_works/78 requester-chest -45,-81 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"holmium-plate","quality":"normal"}],"index":1}]}'
+e fulgora_works/79 fast-inserter -45,-80 N
+e fulgora_works/80 fast-inserter -44,-80 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"superconductor","type":"item"}}'
+e fulgora_works/81 passive-provider-chest -44,-81
+e fulgora_works/82 assembling-machine-2 -37,-78 recipe=accumulator
+e fulgora_works/83 requester-chest -34,-79 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"battery","quality":"normal"}],"index":1}]}'
+e fulgora_works/84 fast-inserter -35,-79 E
+e fulgora_works/85 fast-inserter -35,-77 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"accumulator","type":"item"}}'
+e fulgora_works/86 passive-provider-chest -34,-77
+e fulgora_works/87 assembling-machine-2 -37,-83 recipe=accumulator
+e fulgora_works/88 requester-chest -34,-84 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"battery","quality":"normal"}],"index":1}]}'
+e fulgora_works/89 fast-inserter -35,-84 E
+e fulgora_works/90 fast-inserter -35,-82 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"accumulator","type":"item"}}'
+e fulgora_works/91 passive-provider-chest -34,-82
+e fulgora_works/92 assembling-machine-2 -37,-88 recipe=electromagnetic-plant
+e fulgora_works/93 requester-chest -34,-89 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":150,"index":3,"name":"holmium-plate","quality":"normal"},{"comparator":"=","count":50,"index":4,"name":"refined-concrete","quality":"normal"}],"index":1}]}'
+e fulgora_works/94 fast-inserter -35,-89 E
+e fulgora_works/95 fast-inserter -35,-87 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"electromagnetic-plant","type":"item"}}'
+e fulgora_works/96 passive-provider-chest -34,-87
+e fulgora_works/97 medium-electric-pole -57,-80
+e fulgora_works/98 medium-electric-pole -52,-80
+e fulgora_works/99 medium-electric-pole -47,-80
+e fulgora_works/100 medium-electric-pole -63,-81
+e fulgora_works/101 medium-electric-pole -53,-87
+e fulgora_works/102 medium-electric-pole -53,-84
+e fulgora_works/103 medium-electric-pole -43,-86
+e fulgora_works/104 medium-electric-pole -40,-80
+e fulgora_works/105 medium-electric-pole -40,-80
+e fulgora_works/106 medium-electric-pole -35,-77
+e fulgora_works/107 medium-electric-pole -35,-83
+e fulgora_works/108 medium-electric-pole -53,-91
+e fulgora_works/109 medium-electric-pole -60,-96
+w 0 copper fulgora_works/108 fulgora_works/109
+w 0 copper fulgora_works/101 fulgora_works/108
+w 0 copper fulgora_works/102 fulgora_works/101
+w 0 copper fulgora_works/98 fulgora_works/102
+w 0 copper fulgora_works/97 fulgora_works/98
+w 0 copper fulgora_works/99 fulgora_works/98
+w 0 copper fulgora_works/100 fulgora_works/97
+w 0 copper fulgora_works/104 fulgora_works/99
+w 0 copper fulgora_works/105 fulgora_works/104
+w 0 copper fulgora_works/106 fulgora_works/104
+w 0 copper fulgora_works/107 fulgora_works/104
+w 0 copper fulgora_works/103 fulgora_works/104

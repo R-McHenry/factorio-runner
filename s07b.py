@@ -32,7 +32,7 @@ on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
   {{mk('transport-belt',450)}}
   b: paste out/eastbelt.fkp @0,0 ghosts force
   {{mk('roboport',2)}}
-  {{mk('fast-inserter',30)}}
+  {{again('fast-inserter',30)}}
   when built p
   m: paste out/eastmine.fkp @0,0 ghosts force
   when built m and built b
