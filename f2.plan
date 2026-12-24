@@ -1,0 +1,37 @@
+# TEST BENCH: the landing rehearsed on a copy of the real game: the missing cargo given free, the rest as the game does it
+from o22now
+game --file lua/gift.lua name=ship transport-belt:220 inserter:30 long-handed-inserter:4 fast-inserter:44 assembling-machine-2:13 chemical-plant:5 offshore-pump:1 pipe-to-ground:44 pipe:130 electric-mining-drill:15 medium-electric-pole:110 arithmetic-combinator:2 constant-combinator:4 decider-combinator:1 passive-provider-chest:9 storage-chest:3 solar-panel:40 accumulator:32 steel-plate:500 iron-gear-wheel:300 processing-unit:100 concrete:200 copper-cable:600 stone-brick:200 roboport:2 cargo-landing-pad:1 construction-robot:40 logistic-robot:15 solar-panel:61 firearm-magazine:900
+game --file platform.lua go name=ship to=fulgora
+[ at +8m
+  save f2a
+  game --file spider.lua drop platform=ship x=-171 y=-36 spiders=1 construction-robot=20 logistic-robot=10 solar-panel=50 medium-electric-pole=40 roboport=2 cargo-landing-pad=1 inserter=4 storage-chest=3
+  at +1m
+  game --file spider.lua deploy surface=fulgora x=-171 y=-36 radius=8 label=spider-f
+  at +10s
+  game --file spider.lua empty x=-171 y=-36 radius=8 unit=spider-f
+  paste out/fulgora_a.fkp @-204,-110 ghosts on fulgora
+  at +3m
+  save f2b
+  game --file spider.lua go -192,-10 unit=spider-f
+  at +3m
+  game --file spider.lua go -210,-4 unit=spider-f
+  game --file lua/pad.lua surface=fulgora transport-belt:220 inserter:30 long-handed-inserter:4 fast-inserter:44 assembling-machine-2:13 chemical-plant:5 offshore-pump:1 pipe-to-ground:44 pipe:130 electric-mining-drill:15 medium-electric-pole:110 arithmetic-combinator:2 constant-combinator:4 decider-combinator:1 passive-provider-chest:9 storage-chest:3 solar-panel:40 accumulator:32 steel-plate:500 iron-gear-wheel:300 processing-unit:100 concrete:200 copper-cable:600 stone-brick:200 construction-robot:20 logistic-robot:15
+  at +3m
+  save f2c
+  game --file spider.lua go -175,-41 unit=spider-f
+  paste out/fulgora_b.fkp @-204,-110 ghosts on fulgora
+  at +15m
+  save f2d
+  paste out/fulgora_b.fkp @-204,-110 ghosts on fulgora
+  at +15m
+  paste out/fulgora_c.fkp @-204,-110 ghosts on fulgora
+  at +20m
+  save f2e
+  at +60m
+  save f2f
+  paste out/fulgora.fkp @-204,-110 ghosts on fulgora
+  at +120m
+  save f2g
+  stop
+]
+end +400m
