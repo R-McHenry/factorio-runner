@@ -1,20 +1,29 @@
 # the lattices: processing units, low density structure, robots; concrete
 from s05
 KEEP
-( [ request @33,-4 requester-chest iron-plate=60 iron-gear-wheel=90 electronic-circuit=60 pipe=20 steel-plate=120 steel-chest=10 advanced-circuit=90
+on robs repeat 1m when have logistic-robot >= 5 do carry logistic-robot 5 in @29,-21 --name roboport
+( [ when made passive-provider-chest >= 14 and made assembling-machine-2 >= 28
+    swap R4 W job_engW
+    swap R4 E job_engE
+    upgrade @27,-1 assembling-machine-1 assembling-machine-2
+  ]
+  [ request @33,-4 requester-chest iron-plate=60 iron-gear-wheel=90 electronic-circuit=60 pipe=60 steel-plate=120 steel-chest=10 advanced-circuit=6 assembling-machine-1=6
     swap R4 W job_pass
-    swap R4 S job_port
+    swap R4 S job_asm2b
     decon -16,-14,-16,-14
     ce: paste out/cells.fkp @0,0 ghosts
     when built ce
     carry uranium-fuel-cell 80 in @-16,-14 --name steel-chest
-    paste out/parts.fkp @0,0 ghosts
     paste out/fuel2.fkp @0,0 ghosts
+    paste out/fluids2.fkp @0,0 ghosts
     paste out/robots.fkp @0,0 ghosts
     paste out/concrete.fkp @0,0 ghosts
-    at +3m
+    when made assembling-machine-2 >= 30
     carry stone-brick 550 in @48,-40 --name steel-chest
     carry iron-ore 110 in @48,-40 --name steel-chest
+    when made logistic-robot >= 16
+    paste out/parts.fkp @0,0 ghosts
+    save s06a
     when made processing-unit >= 10 and made electric-engine-unit >= 10 and made concrete >= 100
     save s06
     stop

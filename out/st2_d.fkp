@@ -1,73 +1,73 @@
 fkp 3 st2_d
-e st2_d/2125 transport-belt -53,68
-e st2_d/2126 transport-belt -53,67
-e st2_d/2127 transport-belt -53,66
-e st2_d/2128 transport-belt -53,65
-e st2_d/2129 transport-belt -53,64
-e st2_d/2130 transport-belt -53,63
-e st2_d/2131 transport-belt -53,62
-e st2_d/2132 transport-belt -53,61
-e st2_d/2133 transport-belt -53,60
-e st2_d/2134 transport-belt -53,59
-e st2_d/2135 transport-belt -53,58
-e st2_d/2136 transport-belt -53,57
-e st2_d/2137 transport-belt -53,56
-e st2_d/2138 transport-belt -53,55
-e st2_d/2139 transport-belt -53,54
-e st2_d/2140 transport-belt -53,53
-e st2_d/2141 transport-belt -53,52
-e st2_d/2142 transport-belt -53,51
-e st2_d/2143 transport-belt -53,50
-e st2_d/2144 transport-belt -53,49
-e st2_d/2145 transport-belt -53,48
-e st2_d/2146 transport-belt -53,47
-e st2_d/2147 transport-belt -53,46
-e st2_d/2148 transport-belt -53,45
-e st2_d/2149 transport-belt -53,44
-e st2_d/2150 transport-belt -53,43
-e st2_d/2151 transport-belt -53,42
-e st2_d/2152 transport-belt -53,41 E
-e st2_d/2153 transport-belt -52,41 E
-e st2_d/2154 transport-belt -51,41 E
-e st2_d/2155 transport-belt -50,41 E
-e st2_d/2156 transport-belt -49,41 E
-e st2_d/2157 transport-belt -43,68
-e st2_d/2158 transport-belt -43,67
-e st2_d/2159 transport-belt -43,66
-e st2_d/2160 transport-belt -43,65
-e st2_d/2161 transport-belt -43,64
-e st2_d/2162 transport-belt -43,63
-e st2_d/2163 transport-belt -43,62
-e st2_d/2164 transport-belt -43,61
-e st2_d/2165 transport-belt -43,60
-e st2_d/2166 transport-belt -43,59
-e st2_d/2167 transport-belt -43,58
-e st2_d/2168 transport-belt -43,57
-e st2_d/2169 transport-belt -43,56
-e st2_d/2170 transport-belt -43,55
-e st2_d/2171 transport-belt -43,54
-e st2_d/2172 transport-belt -43,53
-e st2_d/2173 transport-belt -43,52
-e st2_d/2174 transport-belt -43,51
-e st2_d/2175 transport-belt -43,50
-e st2_d/2176 transport-belt -43,49
-e st2_d/2177 transport-belt -43,48
-e st2_d/2178 transport-belt -43,47
-e st2_d/2179 transport-belt -43,46
-e st2_d/2180 transport-belt -43,45
-e st2_d/2181 transport-belt -43,44
-e st2_d/2182 transport-belt -43,43
-e st2_d/2183 transport-belt -43,42
-e st2_d/2184 transport-belt -43,41 W
-e st2_d/2185 transport-belt -44,41 W
-e st2_d/2186 transport-belt -45,41 W
-e st2_d/2187 transport-belt -46,41 W
-e st2_d/2188 transport-belt -47,41 W
-e st2_d/2189 transport-belt -48,41
-e st2_d/2190 transport-belt -48,40
-e st2_d/2191 transport-belt -48,39
-e st2_d/2192 transport-belt -48,38
-e st2_d/2193 fast-inserter -47,40 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e st2_d/2194 passive-provider-chest -46,40
-e st2_d/2195 fast-inserter -47,39 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e st2_d/2196 passive-provider-chest -46,39
+e st2_d/2126 transport-belt -53,68
+e st2_d/2127 transport-belt -53,67
+e st2_d/2128 transport-belt -53,66
+e st2_d/2129 transport-belt -53,65
+e st2_d/2130 transport-belt -53,64
+e st2_d/2131 transport-belt -53,63
+e st2_d/2132 transport-belt -53,62
+e st2_d/2133 transport-belt -53,61
+e st2_d/2134 transport-belt -53,60
+e st2_d/2135 transport-belt -53,59
+e st2_d/2136 transport-belt -53,58
+e st2_d/2137 transport-belt -53,57
+e st2_d/2138 transport-belt -53,56
+e st2_d/2139 transport-belt -53,55
+e st2_d/2140 transport-belt -53,54
+e st2_d/2141 transport-belt -53,53
+e st2_d/2142 transport-belt -53,52
+e st2_d/2143 transport-belt -53,51
+e st2_d/2144 transport-belt -53,50
+e st2_d/2145 transport-belt -53,49
+e st2_d/2146 transport-belt -53,48
+e st2_d/2147 transport-belt -53,47
+e st2_d/2148 transport-belt -53,46
+e st2_d/2149 transport-belt -53,45
+e st2_d/2150 transport-belt -53,44
+e st2_d/2151 transport-belt -53,43
+e st2_d/2152 transport-belt -53,42
+e st2_d/2153 transport-belt -53,41 E
+e st2_d/2154 transport-belt -52,41 E
+e st2_d/2155 transport-belt -51,41 E
+e st2_d/2156 transport-belt -50,41 E
+e st2_d/2157 transport-belt -49,41 E
+e st2_d/2158 transport-belt -43,68
+e st2_d/2159 transport-belt -43,67
+e st2_d/2160 transport-belt -43,66
+e st2_d/2161 transport-belt -43,65
+e st2_d/2162 transport-belt -43,64
+e st2_d/2163 transport-belt -43,63
+e st2_d/2164 transport-belt -43,62
+e st2_d/2165 transport-belt -43,61
+e st2_d/2166 transport-belt -43,60
+e st2_d/2167 transport-belt -43,59
+e st2_d/2168 transport-belt -43,58
+e st2_d/2169 transport-belt -43,57
+e st2_d/2170 transport-belt -43,56
+e st2_d/2171 transport-belt -43,55
+e st2_d/2172 transport-belt -43,54
+e st2_d/2173 transport-belt -43,53
+e st2_d/2174 transport-belt -43,52
+e st2_d/2175 transport-belt -43,51
+e st2_d/2176 transport-belt -43,50
+e st2_d/2177 transport-belt -43,49
+e st2_d/2178 transport-belt -43,48
+e st2_d/2179 transport-belt -43,47
+e st2_d/2180 transport-belt -43,46
+e st2_d/2181 transport-belt -43,45
+e st2_d/2182 transport-belt -43,44
+e st2_d/2183 transport-belt -43,43
+e st2_d/2184 transport-belt -43,42
+e st2_d/2185 transport-belt -43,41 W
+e st2_d/2186 transport-belt -44,41 W
+e st2_d/2187 transport-belt -45,41 W
+e st2_d/2188 transport-belt -46,41 W
+e st2_d/2189 transport-belt -47,41 W
+e st2_d/2190 transport-belt -48,41
+e st2_d/2191 transport-belt -48,40
+e st2_d/2192 transport-belt -48,39
+e st2_d/2193 transport-belt -48,38
+e st2_d/2194 fast-inserter -47,40 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e st2_d/2195 passive-provider-chest -46,40
+e st2_d/2196 fast-inserter -47,39 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e st2_d/2197 passive-provider-chest -46,39

@@ -21,7 +21,7 @@ g = 'fuel'
 plant2(g, 12, 'solid-fuel-from-light-oil', [(-1, 'light')])
 hand(g, 12, -40, 'S'); W.add(g, 'assembling-machine-2', 12, -42, 'E', recipe='rocket-fuel')
 dive(g, 14, -41, -33); W.add(g, 'pipe', 14, -42)
-hand(g, 12, -44, 'S', **limit('rocket-fuel', 200)); W.add(g, 'storage-chest', 12, -45)
+hand(g, 12, -44, 'S', **limit('rocket-fuel', 200)); W.add(g, 'passive-provider-chest', 12, -45)
 W.autopole(g)
 g = 'acid'
 plant2(g, 21, 'sulfuric-acid', [(1, 'water')]); hand(g, 19, -38, 'W')
@@ -52,8 +52,9 @@ g = 'robots'
 frame(g, H6, engine_unit=20, electronic_circuit=60, iron_plate=30, copper_plate=30, battery=20, steel_plate=20, electric_engine_unit=20, flying_robot_frame=20, advanced_circuit=20)
 fsite(g, H6, 'N', 'electric-engine-unit', 250, 'E'); fsite(g, H6, 'S', 'battery', 60, 'E', mach='chemical-plant')
 fsite(g, H6, 'W', 'flying-robot-frame', 20); fsite(g, H6, 'E', 'logistic-robot', 20)
+hand(g, 45, -53, 'W', 'inserter') if 0 else None
 g = 'fluids2'
-P(g, (22, -41), 'N', (22, -50), 'N', kind='pipe')
+W.add(g, 'pipe', 22, -40); P(g, (22, -41), 'N', (22, -50), 'N', kind='pipe')
 P(g, (23, -46), 'E', (22, -56), 'W', kind='pipe', avoid=[(27, y) for y in range(-60, -47)])
 P(g, (24, -46), 'E', (40, -49), 'W', kind='pipe') if 0 else None
 W.autopole('parts'); W.autopole('robots')
@@ -83,7 +84,7 @@ for x in (43, 46):
         if (x, y) != (46, 56): W.add('co4', 'electric-mining-drill', x, y, d)
 for q_ in ('st2_mine', 'st2_a', 'st2_c', 'st2_d', 'co4'): W.autopole(q_)
 
-job('job_pass', R4, 'W', 'passive-provider-chest', 14); job('job_port', R4, 'S', 'roboport', 4)
+job('job_engW', R4, 'W', 'engine-unit', 100, mach=A2); job('job_engE', R4, 'E', 'engine-unit', 100, mach=A2); job('job_asm2b', R4, 'S', 'assembling-machine-2', 16); job('job_pass', R4, 'W', 'passive-provider-chest', 14); job('job_port', R4, 'S', 'roboport', 4)
 job('job_engine', R1, 'N', 'engine-unit', 100); job('job_blueW', B1, 'W', 'chemical-science-pack', 60, mach=A2)
 job('job_silo', R4, 'S', 'rocket-silo', 1, mach=A2, inn='fast-inserter'); job('job_ship', R4, 'E', 'space-platform-starter-pack', 1, mach=A2)
 # the reactor's cells by order, so that its asking chest is free
