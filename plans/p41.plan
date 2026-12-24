@@ -1,0 +1,9 @@
+# (goes on from s40c, saved in p40 with the ship loaded over Fulgora: a boiler chest switched to coal under a hand that takes only solid fuel had blacked the base out by 103h) the same keeper
+from s40c
+on fillq repeat 5m when have iron-plate >= 1 do game --file lua/fillq.lua first=physical-projectile-damage-5,weapon-shooting-speed-5,worker-robots-speed-5,scrap-recycling-productivity,mining-productivity-3,research-speed-6,worker-robots-storage-3
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 900 do carry iron-ore 50 in @48,-40 --name steel-chest
+on mods repeat 10m when have efficiency-module >= 6 do game --file lua/mods.lua item=efficiency-module of=electric-furnace,electric-mining-drill
+[ at +1m
+  save s41a
+]
+end +9000m

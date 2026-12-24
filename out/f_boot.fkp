@@ -1,16 +1,16 @@
 fkp 3 f_boot
-w 0 copper f_mall/1 f_mall/430
-w 0 copper f_boot/431 f_boot/432
-w 0 copper f_boot/431 f_mall/1
-w 0 copper f_boot/431 f_mall/430
-w 0 copper f_boot/432 f_boot/433
-w 0 copper f_boot/433 f_boot/435
-w 0 copper f_boot/433 f_boot/436
-w 0 copper f_boot/433 f_boot/434
-w 0 copper f_boot/434 f_boot/435
-w 0 copper f_boot/435 f_boot/436
+w 0 copper f_mall/1 f_mall/436
+w 0 copper f_boot/437 f_boot/438
+w 0 copper f_boot/437 f_mall/1
+w 0 copper f_boot/437 f_mall/436
+w 0 copper f_boot/438 f_boot/439
+w 0 copper f_boot/439 f_boot/441
+w 0 copper f_boot/439 f_boot/440
+w 0 copper f_boot/439 f_boot/442
+w 0 copper f_boot/440 f_boot/441
+w 0 copper f_boot/441 f_boot/442
 e f_mall/1 medium-electric-pole -26,-120
-e f_mall/430 medium-electric-pole -30,-116
+e f_mall/436 medium-electric-pole -30,-116
 e f_boot/30 solar-panel -49,-127
 e f_boot/31 solar-panel -46,-127
 e f_boot/32 solar-panel -43,-127
@@ -25,9 +25,9 @@ e f_boot/40 solar-panel -40,-130
 e f_boot/41 solar-panel -37,-130
 e f_boot/42 solar-panel -34,-130
 e f_boot/43 solar-panel -31,-130
-e f_boot/431 medium-electric-pole -33,-123
-e f_boot/432 medium-electric-pole -33,-132
-e f_boot/433 medium-electric-pole -42,-132
-e f_boot/434 medium-electric-pole -42,-125
-e f_boot/435 medium-electric-pole -45,-125
-e f_boot/436 medium-electric-pole -45,-133
+e f_boot/437 medium-electric-pole -33,-123
+e f_boot/438 medium-electric-pole -33,-132
+e f_boot/439 medium-electric-pole -42,-132
+e f_boot/440 medium-electric-pole -42,-125
+e f_boot/441 medium-electric-pole -45,-125
+e f_boot/442 medium-electric-pole -45,-133

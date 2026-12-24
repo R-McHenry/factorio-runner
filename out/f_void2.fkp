@@ -1,5 +1,5 @@
 fkp 3 f_void2
-e f_void2/270 recycler -58,-109
-e f_void2/271 requester-chest -59,-106 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e f_void2/272 fast-inserter -59,-107 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":3000,"first_signal":{"name":"iron-plate","type":"item"}}'
-e f_void2/273 active-provider-chest -59,-112
+e f_void2/275 recycler -58,-109
+e f_void2/276 requester-chest -59,-106 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e f_void2/277 fast-inserter -59,-107 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":3000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e f_void2/278 active-provider-chest -59,-112

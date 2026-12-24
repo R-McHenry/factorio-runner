@@ -126,3 +126,7 @@ while x < 301:
     if all((x + q, -62) not in W.occ for q in (-1, 0, 1)) and x not in (281, 290): W.add(g, 'electric-mining-drill', x, -62, 'N'); x += 3
     else: x += 1
 W.autopole(g); W.connect(g); trim(g)
+g = 'sci3'      # blue packs stopped every study: eight more makers, seven of engines
+_c = [('chemical-science-pack', 1500, dict(advanced_circuit=30, engine_unit=20, sulfur=20))] * 8 + [('engine-unit', 400, dict(steel_plate=30, iron_gear_wheel=30, pipe=60))] * 7
+for i, (rc, n, r) in enumerate(_c): cell(g, 137 + 9 * (i % 5), (-60, -64, -48)[i // 5], rc, rc, n, **r)
+W.autopole(g); W.connect(g); trim(g)

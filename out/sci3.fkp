@@ -1,0 +1,106 @@
+fkp 3 sci3
+w 0 copper iron2p/3643 sci3/5716
+w 0 copper sci3/5708 sci3/5710
+w 0 copper sci3/5708 steel3/4033
+w 0 copper sci3/5709 steel3/4031
+w 0 copper sci3/5709 sci3/5718
+w 0 copper sci3/5709 steel3/4032
+w 0 copper sci3/5710 sci3/5711
+w 0 copper sci3/5711 sci3/5712
+w 0 copper sci3/5713 sci3/5715
+w 0 copper sci3/5713 steel3/4033
+w 0 copper sci3/5713 sci3/5714
+w 0 copper sci3/5713 steel3/4032
+w 0 copper sci3/5714 steel3/4031
+w 0 copper sci3/5715 steel3/4033
+w 0 copper sci3/5715 sci3/5717
+e iron2p/3643 big-electric-pole 182,-38
+e steel3/4031 medium-electric-pole 140,-53
+e steel3/4032 medium-electric-pole 148,-53
+e steel3/4033 medium-electric-pole 152,-53
+e sci3/5633 requester-chest 137,-60 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"sulfur","quality":"normal"}],"index":1}]}'
+e sci3/5634 fast-inserter 138,-60 W filters='[{"comparator":"=","index":1,"name":"sulfur","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","index":3,"name":"engine-unit","quality":"normal"}]' use_filters=true
+e sci3/5635 assembling-machine-2 140,-60 recipe=chemical-science-pack
+e sci3/5636 fast-inserter 142,-60 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e sci3/5637 passive-provider-chest 143,-60
+e sci3/5638 requester-chest 146,-60 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"sulfur","quality":"normal"}],"index":1}]}'
+e sci3/5639 fast-inserter 147,-60 W filters='[{"comparator":"=","index":1,"name":"sulfur","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","index":3,"name":"engine-unit","quality":"normal"}]' use_filters=true
+e sci3/5640 assembling-machine-2 149,-60 recipe=chemical-science-pack
+e sci3/5641 fast-inserter 151,-60 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e sci3/5642 passive-provider-chest 152,-60
+e sci3/5643 requester-chest 155,-60 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"sulfur","quality":"normal"}],"index":1}]}'
+e sci3/5644 fast-inserter 156,-60 W filters='[{"comparator":"=","index":1,"name":"sulfur","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","index":3,"name":"engine-unit","quality":"normal"}]' use_filters=true
+e sci3/5645 assembling-machine-2 158,-60 recipe=chemical-science-pack
+e sci3/5646 fast-inserter 160,-60 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e sci3/5647 passive-provider-chest 161,-60
+e sci3/5648 requester-chest 164,-60 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"sulfur","quality":"normal"}],"index":1}]}'
+e sci3/5649 fast-inserter 165,-60 W filters='[{"comparator":"=","index":1,"name":"sulfur","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","index":3,"name":"engine-unit","quality":"normal"}]' use_filters=true
+e sci3/5650 assembling-machine-2 167,-60 recipe=chemical-science-pack
+e sci3/5651 fast-inserter 169,-60 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e sci3/5652 passive-provider-chest 170,-60
+e sci3/5653 requester-chest 173,-60 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"sulfur","quality":"normal"}],"index":1}]}'
+e sci3/5654 fast-inserter 174,-60 W filters='[{"comparator":"=","index":1,"name":"sulfur","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","index":3,"name":"engine-unit","quality":"normal"}]' use_filters=true
+e sci3/5655 assembling-machine-2 176,-60 recipe=chemical-science-pack
+e sci3/5656 fast-inserter 178,-60 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e sci3/5657 passive-provider-chest 179,-60
+e sci3/5658 requester-chest 137,-64 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"sulfur","quality":"normal"}],"index":1}]}'
+e sci3/5659 fast-inserter 138,-64 W filters='[{"comparator":"=","index":1,"name":"sulfur","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","index":3,"name":"engine-unit","quality":"normal"}]' use_filters=true
+e sci3/5660 assembling-machine-2 140,-64 recipe=chemical-science-pack
+e sci3/5661 fast-inserter 142,-64 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e sci3/5662 passive-provider-chest 143,-64
+e sci3/5663 requester-chest 146,-64 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"sulfur","quality":"normal"}],"index":1}]}'
+e sci3/5664 fast-inserter 147,-64 W filters='[{"comparator":"=","index":1,"name":"sulfur","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","index":3,"name":"engine-unit","quality":"normal"}]' use_filters=true
+e sci3/5665 assembling-machine-2 149,-64 recipe=chemical-science-pack
+e sci3/5666 fast-inserter 151,-64 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e sci3/5667 passive-provider-chest 152,-64
+e sci3/5668 requester-chest 155,-64 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"sulfur","quality":"normal"}],"index":1}]}'
+e sci3/5669 fast-inserter 156,-64 W filters='[{"comparator":"=","index":1,"name":"sulfur","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","index":3,"name":"engine-unit","quality":"normal"}]' use_filters=true
+e sci3/5670 assembling-machine-2 158,-64 recipe=chemical-science-pack
+e sci3/5671 fast-inserter 160,-64 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e sci3/5672 passive-provider-chest 161,-64
+e sci3/5673 requester-chest 164,-64 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"pipe","quality":"normal"}],"index":1}]}'
+e sci3/5674 fast-inserter 165,-64 W filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":3,"name":"pipe","quality":"normal"}]' use_filters=true
+e sci3/5675 assembling-machine-2 167,-64 recipe=engine-unit
+e sci3/5676 fast-inserter 169,-64 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"engine-unit","type":"item"}}'
+e sci3/5677 passive-provider-chest 170,-64
+e sci3/5678 requester-chest 173,-64 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"pipe","quality":"normal"}],"index":1}]}'
+e sci3/5679 fast-inserter 174,-64 W filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":3,"name":"pipe","quality":"normal"}]' use_filters=true
+e sci3/5680 assembling-machine-2 176,-64 recipe=engine-unit
+e sci3/5681 fast-inserter 178,-64 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"engine-unit","type":"item"}}'
+e sci3/5682 passive-provider-chest 179,-64
+e sci3/5683 requester-chest 137,-48 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"pipe","quality":"normal"}],"index":1}]}'
+e sci3/5684 fast-inserter 138,-48 W filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":3,"name":"pipe","quality":"normal"}]' use_filters=true
+e sci3/5685 assembling-machine-2 140,-48 recipe=engine-unit
+e sci3/5686 fast-inserter 142,-48 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"engine-unit","type":"item"}}'
+e sci3/5687 passive-provider-chest 143,-48
+e sci3/5688 requester-chest 146,-48 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"pipe","quality":"normal"}],"index":1}]}'
+e sci3/5689 fast-inserter 147,-48 W filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":3,"name":"pipe","quality":"normal"}]' use_filters=true
+e sci3/5690 assembling-machine-2 149,-48 recipe=engine-unit
+e sci3/5691 fast-inserter 151,-48 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"engine-unit","type":"item"}}'
+e sci3/5692 passive-provider-chest 152,-48
+e sci3/5693 requester-chest 155,-48 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"pipe","quality":"normal"}],"index":1}]}'
+e sci3/5694 fast-inserter 156,-48 W filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":3,"name":"pipe","quality":"normal"}]' use_filters=true
+e sci3/5695 assembling-machine-2 158,-48 recipe=engine-unit
+e sci3/5696 fast-inserter 160,-48 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"engine-unit","type":"item"}}'
+e sci3/5697 passive-provider-chest 161,-48
+e sci3/5698 requester-chest 164,-48 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"pipe","quality":"normal"}],"index":1}]}'
+e sci3/5699 fast-inserter 165,-48 W filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":3,"name":"pipe","quality":"normal"}]' use_filters=true
+e sci3/5700 assembling-machine-2 167,-48 recipe=engine-unit
+e sci3/5701 fast-inserter 169,-48 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"engine-unit","type":"item"}}'
+e sci3/5702 passive-provider-chest 170,-48
+e sci3/5703 requester-chest 173,-48 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"pipe","quality":"normal"}],"index":1}]}'
+e sci3/5704 fast-inserter 174,-48 W filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":3,"name":"pipe","quality":"normal"}]' use_filters=true
+e sci3/5705 assembling-machine-2 176,-48 recipe=engine-unit
+e sci3/5706 fast-inserter 178,-48 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"engine-unit","type":"item"}}'
+e sci3/5707 passive-provider-chest 179,-48
+e sci3/5708 medium-electric-pole 153,-61
+e sci3/5709 medium-electric-pole 144,-61
+e sci3/5710 medium-electric-pole 162,-61
+e sci3/5711 medium-electric-pole 171,-61
+e sci3/5712 medium-electric-pole 175,-62
+e sci3/5713 medium-electric-pole 148,-51
+e sci3/5714 medium-electric-pole 140,-51
+e sci3/5715 medium-electric-pole 157,-51
+e sci3/5716 medium-electric-pole 177,-45
+e sci3/5717 medium-electric-pole 166,-51
+e sci3/5718 medium-electric-pole 141,-62

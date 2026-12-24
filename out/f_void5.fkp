@@ -1,5 +1,5 @@
 fkp 3 f_void5
-e f_void5/282 recycler -60,-91
-e f_void5/283 requester-chest -61,-88 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
-e f_void5/284 fast-inserter -61,-89 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":1500,"first_signal":{"name":"stone","type":"item"}}'
-e f_void5/285 active-provider-chest -61,-94
+e f_void5/287 recycler -60,-91
+e f_void5/288 requester-chest -61,-88 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e f_void5/289 fast-inserter -61,-89 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":1500,"first_signal":{"name":"stone","type":"item"}}'
+e f_void5/290 active-provider-chest -61,-94

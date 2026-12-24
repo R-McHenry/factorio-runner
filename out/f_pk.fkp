@@ -1,66 +1,66 @@
 fkp 3 f_pk
-w 0 copper f_mall/1 f_mall/430
-w 0 copper f_mall/430 f_rec5/445
-w 0 copper f_mall/430 f_polemaker/442
-w 0 copper f_boot/431 f_boot/432
-w 0 copper f_boot/431 f_mall/1
-w 0 copper f_boot/431 f_rec5/445
-w 0 copper f_boot/431 f_mall/430
-w 0 copper f_boot/432 f_boot/433
-w 0 copper f_boot/433 f_boot/435
-w 0 copper f_boot/433 f_boot/436
-w 0 copper f_boot/433 f_boot/434
-w 0 copper f_boot/434 f_boot/435
-w 0 copper f_boot/435 f_boot/436
-w 0 copper f_base/437 f_rec3/443
-w 0 copper f_base/437 f_base/438
-w 0 copper f_base/437 f_boot/435
-w 0 copper f_base/437 f_boot/434
-w 0 copper f_base/437 f_rec4/444
-w 0 copper f_base/438 f_rec3/443
-w 0 copper f_base/438 f_sol/448
-w 0 copper f_base/438 f_base/439
-w 0 copper f_base/439 f_base/440
-w 0 copper f_base/439 f_sol/449
-w 0 copper f_base/439 f_el/452
-w 0 copper f_base/440 f_base/441
-w 0 copper f_base/441 f_oil/450
-w 0 copper f_base/441 f_rplas/446
-w 0 copper f_rec3/443 f_sol/448
-w 0 copper f_rec3/443 f_rec4/444
-w 0 copper f_rgear/447 f_rplas/446
-w 0 copper f_sol/448 f_sol/449
-w 0 copper f_oil/450 f_pk/453
-w 0 copper f_oil/450 f_oil/451
-w 0 copper f_oil/451 f_pk/453
-w 0 copper f_el/452 f_sol/449
+w 0 copper f_mall/1 f_mall/436
+w 0 copper f_mall/436 f_polemaker/448
+w 0 copper f_mall/436 f_rec5/451
+w 0 copper f_boot/437 f_boot/438
+w 0 copper f_boot/437 f_mall/1
+w 0 copper f_boot/437 f_rec5/451
+w 0 copper f_boot/437 f_mall/436
+w 0 copper f_boot/438 f_boot/439
+w 0 copper f_boot/439 f_boot/441
+w 0 copper f_boot/439 f_boot/440
+w 0 copper f_boot/439 f_boot/442
+w 0 copper f_boot/440 f_boot/441
+w 0 copper f_boot/441 f_boot/442
+w 0 copper f_base/443 f_rec4/450
+w 0 copper f_base/443 f_boot/441
+w 0 copper f_base/443 f_rec3/449
+w 0 copper f_base/443 f_boot/440
+w 0 copper f_base/443 f_base/444
+w 0 copper f_base/444 f_sol/454
+w 0 copper f_base/444 f_base/445
+w 0 copper f_base/444 f_rec3/449
+w 0 copper f_base/445 f_el/458
+w 0 copper f_base/445 f_sol/455
+w 0 copper f_base/445 f_base/446
+w 0 copper f_base/446 f_base/447
+w 0 copper f_base/447 f_oil/456
+w 0 copper f_base/447 f_rplas/452
+w 0 copper f_rec3/449 f_sol/454
+w 0 copper f_rec3/449 f_rec4/450
+w 0 copper f_rgear/453 f_rplas/452
+w 0 copper f_sol/454 f_sol/455
+w 0 copper f_oil/456 f_pk/459
+w 0 copper f_oil/456 f_oil/457
+w 0 copper f_oil/457 f_pk/459
+w 0 copper f_el/458 f_sol/455
 e f_mall/1 medium-electric-pole -26,-120
-e f_mall/430 medium-electric-pole -30,-116
-e f_boot/431 medium-electric-pole -33,-123
-e f_boot/432 medium-electric-pole -33,-132
-e f_boot/433 medium-electric-pole -42,-132
-e f_boot/434 medium-electric-pole -42,-125
-e f_boot/435 medium-electric-pole -45,-125
-e f_boot/436 medium-electric-pole -45,-133
-e f_base/437 medium-electric-pole -46,-117
-e f_base/438 medium-electric-pole -46,-115
-e f_base/439 medium-electric-pole -47,-107
-e f_base/440 medium-electric-pole -47,-99
-e f_base/441 medium-electric-pole -47,-93
-e f_polemaker/442 medium-electric-pole -29,-109
-e f_rec3/443 medium-electric-pole -45,-115
-e f_rec4/444 medium-electric-pole -42,-116
-e f_rec5/445 medium-electric-pole -33,-121
-e f_rplas/446 medium-electric-pole -40,-93
-e f_rgear/447 medium-electric-pole -36,-93
-e f_sol/448 medium-electric-pole -48,-115
-e f_sol/449 medium-electric-pole -48,-107
-e f_oil/450 medium-electric-pole -55,-91
-e f_oil/451 medium-electric-pole -59,-88
-e f_el/452 medium-electric-pole -52,-107
+e f_mall/436 medium-electric-pole -30,-116
+e f_boot/437 medium-electric-pole -33,-123
+e f_boot/438 medium-electric-pole -33,-132
+e f_boot/439 medium-electric-pole -42,-132
+e f_boot/440 medium-electric-pole -42,-125
+e f_boot/441 medium-electric-pole -45,-125
+e f_boot/442 medium-electric-pole -45,-133
+e f_base/443 medium-electric-pole -46,-117
+e f_base/444 medium-electric-pole -46,-115
+e f_base/445 medium-electric-pole -47,-107
+e f_base/446 medium-electric-pole -47,-99
+e f_base/447 medium-electric-pole -47,-93
+e f_polemaker/448 medium-electric-pole -29,-109
+e f_rec3/449 medium-electric-pole -45,-115
+e f_rec4/450 medium-electric-pole -42,-116
+e f_rec5/451 medium-electric-pole -33,-121
+e f_rplas/452 medium-electric-pole -40,-93
+e f_rgear/453 medium-electric-pole -36,-93
+e f_sol/454 medium-electric-pole -48,-115
+e f_sol/455 medium-electric-pole -48,-107
+e f_oil/456 medium-electric-pole -55,-91
+e f_oil/457 medium-electric-pole -59,-88
+e f_el/458 medium-electric-pole -52,-107
 e f_pk/214 electromagnetic-plant -55,-96 recipe=electromagnetic-science-pack
 e f_pk/215 requester-chest -56,-93 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"supercapacitor","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"accumulator","quality":"normal"}],"index":1}]}'
 e f_pk/216 fast-inserter -56,-94 S filters='[{"comparator":"=","index":1,"name":"supercapacitor","quality":"normal"},{"comparator":"=","index":2,"name":"accumulator","quality":"normal"}]' use_filters=true
 e f_pk/217 fast-inserter -54,-94 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"electromagnetic-science-pack","type":"item"}}'
 e f_pk/218 passive-provider-chest -54,-93
-e f_pk/453 medium-electric-pole -55,-92
+e f_pk/459 medium-electric-pole -55,-92
