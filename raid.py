@@ -17,20 +17,20 @@ def alive(g,T): return int(g.lua("local n=0 for _,p in pairs{"+','.join(f'{{{x},
 def clear(g,T):
     """the block's ghosts go: a lost gun is not to be built again under fire"""
     g.lua("for _,p in pairs{"+','.join(f'{{{x},{y}}}' for x,y in T)+"} do for _,e in pairs(s.find_entities_filtered{position=p,ghost_name='gun-turret'}) do e.destroy() end end")
-def raid(g,box,home,step=12,hold=14,n=14,idle=None,turns=60,stock=30,shop=None,quiet=60,depot=None,camp=True,keep=4):
+def raid(g,box,home,step=12,hold=14,n=14,idle=None,turns=60,stock=30,shop=None,quiet=60,depot=None,camp=True,keep=4,store=None):
     """a camp at home, then blocks each `step` beyond the last that held, until every nest is within `hold` of one and dead"""
     mine=[]; adv=step; P=home; first=camp
     for k in range(turns):
         F=foes(g,box)
         if not F: g.say('nothing left of the nests'); break
-        st=g.stock()
+        st=(store or g.stock)()
         if shop and (st.get('gun-turret',0)<n or st.get('firearm-magazine',0)<n*12):
             shop.make({'gun-turret':stock,'firearm-magazine':1200},idle=idle)
             if depot: front(g,depot,stock-5,900,idle)
-            st=g.stock()
+            st=(store or g.stock)()
         for _ in range(24):
             if st.get('gun-turret',0)>=n: break
-            g.run(10); idle and idle(); st=g.stock()
+            g.run(10); idle and idle(); st=(store or g.stock)()
         t=min(F,key=lambda q:(q[1]-P[0])**2+(q[2]-P[1])**2); d=max(1e-6,((t[1]-P[0])**2+(t[2]-P[1])**2)**.5)
         m=0 if first else max(0,min(adv,d-hold+2)); c=(P[0]+(t[1]-P[0])*m/d,P[1]+(t[2]-P[1])*m/d)
         T=block(g,*c,n,12)

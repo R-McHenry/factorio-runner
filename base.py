@@ -573,7 +573,7 @@ def cu_home():
     w.begin('cu_home'); x,y=[e['t'] for e in w.stages['cu_mine'] if e['n']=='transport-belt'][-1]
     for q in [e['t'] for e in list(w.ents) if e['n']=='electric-mining-drill' and e['t'][0] in (-40,-41,-39,-42,-43,-44) and 22<=e['t'][1]<=30]: w.take(*q)
     w.route((x,y+1),S,(-38,24),S)
-RING7=[(6,-222),(44,-224),(48,-200),(8,-196),(21,-180),(21,-150),(28,-118),(-4,-150),(26,-92)]
+RING7=[(6,-222),(44,-224),(32,-196),(44,-210),(24,-196),(21,-180),(42,-200),(28,-118),(-4,-150)]
 S28=[lambda:(north(1)(),w.poles(SP)),lambda:(north(2)(),w.poles(SP)),lambda:(north(3)(),w.poles(SP)),lambda:(cu_mine(),w.poles(SP)),cu_home,lambda:stands('guns7',RING7)]
 PRE.append(S28)
 def cu_last():

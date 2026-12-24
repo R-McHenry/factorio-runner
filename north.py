@@ -22,7 +22,7 @@ class North:
     def settle(s,n):
         """n construction robots: out of the base's ports, into the north's first"""
         g=s.g; left=n
-        for _ in range(12):
+        for _ in range(40):
             if left<=0: break
             left-=int(g.lua(f"local left={left} local got=0 for _,e in pairs(s.find_entities_filtered{{name='roboport',force=f}}) do if left>0 and e.position.y>-100 then local i=e.get_inventory(defines.inventory.roboport_robot) local r={{}} for k=1,#i do if left>0 and i[k].valid_for_read and i[k].name=='construction-robot' then local c=math.min(left,i[k].count) r[#r+1]={{inventory=defines.inventory.roboport_robot,stack=k-1,count=c}} left=left-c got=got+c end end if #r>0 and #s.find_entities_filtered{{type='item-request-proxy',position=e.position}}==0 then s.create_entity{{name='item-request-proxy',position=e.position,force=f,target=e,modules={{}},removal_plan={{{{id={{name='construction-robot'}},items={{in_inventory=r}}}}}}}} else for _,q in pairs(r) do left=left+q.count got=got-q.count end end end end rcon.print(got)"))
             g.run(20)
