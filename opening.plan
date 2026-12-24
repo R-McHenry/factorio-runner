@@ -253,4 +253,7 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   at +200s
   decon -9,6,2,11
 ]
-end 36m
+[ at 32m
+  save rg
+]
+end 32m10s
