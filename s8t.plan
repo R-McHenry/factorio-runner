@@ -1521,6 +1521,7 @@ research flammables rocket-fuel
   at +1m
   paste out/s2r.fkp @0,0 ghosts
   decon 23,65,23,65
+  paste out/s8c.fkp @0,0 ghosts
   st: paste out/steel.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   when built st
@@ -1534,11 +1535,14 @@ research flammables rocket-fuel
   paste out/s8b.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
 ]
-[ # a second circuit bench on the reactor's chest: fifty cells go in at once
-  carry uranium-fuel-cell 45 in @80,77
-  decon 76,77,77,77
+[ # a second circuit bench on the reactor's chest: the cells wait in a plain chest
+  decon 76,77,76,77
   decon 31,76,31,77
-  at +2m
+  at +1m
+  ce: paste out/cells.fkp @0,0 ghosts
+  when built ce
+  game --file lua/putinto.lua item=uranium-fuel-cell n=85 at=76,77
+  at +1m
   c2: paste out/c2.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
 ]

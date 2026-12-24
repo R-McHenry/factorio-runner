@@ -207,3 +207,5 @@ for q in (x - 3, x + 3): l.put(IN, q, y - 2, "S", **when("electric-engine-unit",
 l.poles(); l.save()
 l = Lay("silo"); x, y = 70, 42
 l.put("rocket-silo", x, y, recipe="rocket-part"); l.put(RQ, x - 6, y, **ask(processing_unit=10, low_density_structure=10, rocket_fuel=10)); l.put(FI, x - 5, y, "W"); l.poles(); l.save()
+l = Lay("cells"); l.put(IC, 76, 77, over=True); l.save()      # the reactor's hand (it feeds one cell when the core is under 650 degrees) takes from a plain chest; the request chest is wanted elsewhere
+l = Lay("s8c"); l.put(FI, 17, 84, "W", over=True); l.save()      # an ordinary hand here held all copper to 0.8 a second
