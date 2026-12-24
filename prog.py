@@ -24,13 +24,13 @@ PROG = {
     "b5": [("copper-cable", 9999999, S(copper_plate=200))],
 }
 def programme(only=None, skip=()): return "".join(track(b, s, skip) for b, s in PROG.items() if not only or b in only)
-GUNS = [l for l in open("s08.plan").read().split("\n") if l.startswith("on g")]
+GUNS = [l.replace("repeat 40m","repeat 20m") for l in open("s08.plan").read().split("\n") if l.startswith("on g")]
 def standing():
     """the rules every play carries: coal for the burner drills, the study list, rounds for the guns, spent cells, concrete's goods"""
     from common import ONS, KEEP
     import os
-    g2 = [l.strip() for x in ("guns2.txt", "guns3.txt", "guns4.txt") if os.path.exists(x) for l in open(x)]
-    g2 = [f"on gw{i} repeat 40m when time >= 10h do carry firearm-magazine 10 in @{c} --name gun-turret" for i, c in enumerate(g2)]
+    g2 = [l.strip() for x in ("guns2.txt", "guns3.txt", "guns4.txt", "guns5.txt") if os.path.exists(x) for l in open(x)]
+    g2 = [f"on gw{i} repeat 20m when time >= 10h do carry firearm-magazine 10 in @{c} --name gun-turret" for i, c in enumerate(g2)]
     return ONS + KEEP + "\n".join(GUNS + g2) + """
 on spent repeat 60m when time >= 5h do carry depleted-uranium-fuel-cell 40 out @-12,-14 --name nuclear-reactor
 on crew repeat 5m when have construction-robot >= 5 do carry construction-robot 5 in @8,8 --name roboport

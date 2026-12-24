@@ -3,4 +3,23 @@ import ESteel from "lib.fk"
 steel4 = Stack<cell=ESteel, n=10> @(107, -48, rot 2)
 more feplate11: -> steel4[0].a_in
 more steel9: steel4[-1].p_out ->
-
+# the north furnaces were raided at 12h50: nineteen guns, loaded by robots
+gun16_0 = GunTurret @(50, -110)
+gun16_1 = GunTurret @(54, -110)
+gun16_2 = GunTurret @(60, -110)
+gun16_3 = GunTurret @(66, -110)
+gun16_4 = GunTurret @(72, -108)
+gun16_5 = GunTurret @(76, -105)
+gun16_6 = GunTurret @(82, -98)
+gun16_7 = GunTurret @(82, -92)
+gun16_8 = GunTurret @(80, -86)
+gun16_9 = GunTurret @(46, -108)
+gun16_10 = GunTurret @(44, -100)
+gun16_11 = GunTurret @(69, -78)
+gun16_12 = GunTurret @(75, -78)
+gun16_13 = GunTurret @(44, -160)
+gun16_14 = GunTurret @(46, -140)
+gun16_15 = GunTurret @(28, -140)
+gun16_16 = GunTurret @(30, -160)
+gun16_17 = GunTurret @(46, -124)
+gun16_18 = GunTurret @(28, -120)
