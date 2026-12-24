@@ -63,7 +63,7 @@ class Layer:
             j = i + 1
             if j < n and not self.w.free(cells[j]):
                 if not hop: raise SystemExit(f"{self.name}: belt at {cells[j]} meets {self.w.occ[cells[j]]}")
-                while j < n and not self.w.free(cells[j]): j += 1
+                while j < n and not (self.w.free(cells[j]) and (j == n - 1 or self.w.free(cells[j + 1]))) and j - i <= reach: j += 1
                 if j >= n or j - i > reach or len(set(dirs[i:j])) > 1 or dirs[i] != dirs[j - 1]:
                     raise SystemExit(f"{self.name}: no hop from {c} to {cells[min(j,n-1)]} over {self.w.occ.get(cells[i+1])}")
                 if i and dirs[i - 1] != dirs[i]: raise SystemExit(f"{self.name}: a hop straight after the corner at {c} loses a lane")
@@ -151,10 +151,11 @@ class Layer:
         ks = {k: f"b/{i+1}" for i, k in enumerate(ents)}
         L = [f"fkp 3 {name or self.name}", "inst b literal origin 0,0 rot 0"]
         def key(p): return ks[P[p][1]]
+        end = lambda q: ks[q.split(".")[0]] + ("." + q.split(".")[1] if "." in q else "")
         nat = lambda s: int(s.split("/")[1])
         ws = sorted({tuple(sorted((key(a), key(b)), key=nat)) for a, b in self.wires}, key=lambda t: (nat(t[0]), nat(t[1])))
         L += [f"w 0 copper {a} {b}" for a, b in ws]
-        L += [f"w {i+1} {col} {ks[a]} {ks[b]}" for i, (a, b, col) in enumerate(self.__dict__.get("sig", []))]
+        L += [f"w {i+1} {col} {end(a)} {end(b)}" for i, (a, b, col) in enumerate(self.__dict__.get("sig", []))]
         for k, (n, x, y, d, a) in ents.items():
             s = f"e {ks[k]} {n} {x},{y}" + ("" if d == "N" else f" {d}")
             for q in sorted(a):
@@ -212,3 +213,16 @@ def kit():
         for a in (-1, 0, 1):
             for b in (-1, 0, 1): W.soft.add((wx + a, wy + b))
     return k
+
+_INV = "N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW".split()
+def take(raw, name=None, only=None):
+    """what the router made (layouts/RAW.fkp) as a layer of the board, its attributes and signal wires with it"""
+    from fk.api import read_layout
+    lay = read_layout(os.path.join(OUT, raw + ".fkp")); l = W.layer(name or raw.replace("_raw", "")); l.sig = []
+    for k, e in lay.entities.items():
+        if only and not only(k, e): continue
+        x, y = lay.xy(e); d = _INV[lay.dir(e) or 0]
+        a = {q: v for q, v in dict(e.attrs).items() if q not in ("net", "own", "host", "power", "patch", "seed")}
+        l.put(e.name, x, y, d, key=k, **a)
+    l.sig = [(w.a, w.b, w.colour) for w in lay.wires if w.colour != "copper" and w.a.split(".")[0] in l.e and w.b.split(".")[0] in l.e]
+    return l

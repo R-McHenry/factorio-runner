@@ -1,0 +1,30 @@
+# red circuits, engines and blue packs, 45 a minute, south of the labs; all comes down five columns at its north-west corner
+import Assembler from "machines.fk"
+import Cell3 from "cells.fk"
+c1 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(97, 90)
+c2 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(97, 95)
+rc = Stack<cell=Cell3, recipe=advanced-circuit, l=electronic-circuit, r=plastic-bar, far=copper-cable, out=advanced-circuit, n=10> @(108, 91)
+g1 = Assembler<entity=assembling-machine-2, recipe=iron-gear-wheel> @(97, 101)
+p1 = Assembler<entity=assembling-machine-2, recipe=pipe> @(97, 106)
+en = Stack<cell=Cell3, recipe=engine-unit, l=steel-plate, r=iron-gear-wheel, far=pipe, out=engine-unit, n=10> @(108, 101)
+bl = Stack<cell=Cell3, recipe=chemical-science-pack, l=advanced-circuit, r=sulfur, far=engine-unit, out=chemical-science-pack, n=12> @(108, 112)
+port pl: in plastic-bar @(83, 84, n) rate=2.4/s
+port st: in steel-plate @(85, 84, n) rate=0.8/s
+port gc: in electronic-circuit @(86, 84, n) rate=2.4/s
+port fe: in iron-plate @(87, 84, n) rate=3/s
+port cu: in copper-plate @(88, 84, n) rate=2.4/s
+port su: in sulfur @(84, 84, n) rate=0.4/s
+port packs: out chemical-science-pack @(156, 100, e)
+port rcout: out advanced-circuit @(90, 84, n)
+net n_cu: cu -> c1.feed, c2.feed
+net n_cab: c1.take, c2.take -> rc[0].f_in
+net n_gc: gc -> rc[0].l_in
+net n_pl: pl -> rc[0].r_in
+net n_fe: fe -> g1.feed, p1.feed
+net n_gear: g1.take -> en[0].r_in
+net n_pipe: p1.take -> en[0].f_in
+net n_st: st -> en[0].l_in
+net n_en: en[-1].p_out -> bl[0].f_in
+net n_rc: rc[-1].p_out -> bl[0].l_in, rcout
+net n_su: su -> bl[0].r_in
+net n_bl: bl[-1].p_out -> packs

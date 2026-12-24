@@ -1,0 +1,112 @@
+fkp 3 oil1
+inst pl module origin 30,-20 rot 0 box -1,-1,1,1
+inst pl/m literal origin 30,-20 rot 0
+inst r1 module origin 24,-34 rot 0 box -2,-2,2,2
+inst r1/m literal origin 24,-34 rot 0
+inst r2 module origin 36,-34 rot 0 box -2,-2,2,2
+inst r2/m literal origin 36,-34 rot 0
+inst su module origin 39,-20 rot 0 box -1,-1,1,1
+inst su/m literal origin 39,-20 rot 0
+inst w1 module origin 6,-10 rot 0 box -1,-1,1,1
+inst w1/m literal origin 6,-10 rot 0
+inst w2 module origin 11,-10 rot 0 box -1,-1,1,1
+inst w2/m literal origin 11,-10 rot 0
+inst w3 module origin 16,-10 rot 0 box -1,-1,1,1
+inst w3/m literal origin 16,-10 rot 0
+net coal_
+net crude
+net gas
+net pla
+net sul
+net wat
+e pl/m/m chemical-plant 30,-20 recipe=plastic-bar
+e r1/m/m oil-refinery 24,-34 recipe=basic-oil-processing
+e r2/m/m oil-refinery 36,-34 recipe=basic-oil-processing
+e su/m/m chemical-plant 39,-20 recipe=sulfur
+e w1/m/m pumpjack 6,-10
+e w2/m/m pumpjack 11,-10
+e w3/m/m pumpjack 16,-10
+e ~coal_/b0 transport-belt 34,-11 net=coal_
+e ~coal_/b1 transport-belt 34,-12 net=coal_
+e ~coal_/b2 transport-belt 34,-13 net=coal_
+e ~coal_/b3 transport-belt 34,-14 net=coal_
+e ~coal_/b4 transport-belt 34,-15 net=coal_
+e ~coal_/b5 transport-belt 34,-16 net=coal_
+e ~coal_/b6 transport-belt 34,-17 net=coal_
+e ~coal_/b7 transport-belt 34,-18 net=coal_
+e ~coal_/b8 transport-belt 34,-19 net=coal_
+e ~coal_/i0 long-handed-inserter 32,-19 E net=coal_
+e ~crude/g0 pipe-to-ground 25,-30 net=crude
+e ~crude/g1 pipe-to-ground 25,-20 S net=crude
+e ~crude/g2 pipe-to-ground 25,-19 net=crude
+e ~crude/g3 pipe-to-ground 25,-13 S net=crude
+e ~crude/g4 pipe-to-ground 24,-12 E net=crude
+e ~crude/g5 pipe-to-ground 18,-12 W net=crude
+e ~crude/g6 pipe-to-ground 36,-31 E net=crude
+e ~crude/g7 pipe-to-ground 26,-31 W net=crude
+e ~crude/p0 pipe 12,-12 W net=crude
+e ~crude/p1 pipe 11,-12 W net=crude
+e ~crude/p2 pipe 10,-12 W net=crude
+e ~crude/p3 pipe 9,-12 W net=crude
+e ~crude/p4 pipe 8,-12 W net=crude
+e ~crude/p5 pipe 7,-12 W net=crude
+e ~crude/p6 pipe 17,-12 W net=crude
+e ~crude/p7 pipe 16,-12 W net=crude
+e ~crude/p8 pipe 15,-12 W net=crude
+e ~crude/p9 pipe 14,-12 W net=crude
+e ~crude/p10 pipe 13,-12 W net=crude
+e ~crude/p11 pipe 25,-31 W net=crude
+e ~crude/p12 pipe 25,-12 W net=crude
+e ~crude/p13 pipe 37,-31 W net=crude
+e ~gas/g0 pipe-to-ground 37,-37 E net=gas
+e ~gas/g1 pipe-to-ground 27,-37 W net=gas
+e ~gas/g2 pipe-to-ground 40,-23 S net=gas
+e ~gas/g3 pipe-to-ground 40,-33 net=gas
+e ~gas/g4 pipe-to-ground 30,-24 W net=gas
+e ~gas/g5 pipe-to-ground 40,-24 E net=gas
+e ~gas/p0 pipe 38,-37 W net=gas
+e ~gas/p1 pipe 26,-37 W net=gas
+e ~gas/p2 pipe 40,-22 W net=gas
+e ~gas/p3 pipe 40,-34 W net=gas
+e ~gas/p4 pipe 40,-35 W net=gas
+e ~gas/p5 pipe 40,-36 W net=gas
+e ~gas/p6 pipe 40,-37 W net=gas
+e ~gas/p7 pipe 39,-37 W net=gas
+e ~gas/p8 pipe 29,-22 W net=gas
+e ~gas/p9 pipe 29,-23 W net=gas
+e ~gas/p10 pipe 29,-24 W net=gas
+e ~gas/p11 pipe 41,-24 W net=gas
+e ~gas/p12 pipe 41,-23 W net=gas
+e ~gas/p13 pipe 41,-22 W net=gas
+e ~pla/b0 transport-belt 35,-19 S net=pla
+e ~pla/b1 transport-belt 35,-18 S net=pla
+e ~pla/b2 transport-belt 35,-17 S net=pla
+e ~pla/b3 transport-belt 35,-16 S net=pla
+e ~pla/b4 transport-belt 35,-15 S net=pla
+e ~pla/b5 transport-belt 35,-14 S net=pla
+e ~pla/b6 transport-belt 35,-13 S net=pla
+e ~pla/b7 transport-belt 35,-12 S net=pla
+e ~pla/b8 transport-belt 35,-11 E net=pla
+e ~pla/b9 transport-belt 36,-11 S net=pla
+e ~pla/i0 long-handed-inserter 33,-19 W net=pla
+e ~sul/b0 transport-belt 38,-15 S net=sul
+e ~sul/b1 transport-belt 38,-14 S net=sul
+e ~sul/b2 transport-belt 38,-13 S net=sul
+e ~sul/b3 transport-belt 38,-12 S net=sul
+e ~sul/b4 transport-belt 38,-11 S net=sul
+e ~sul/i0 long-handed-inserter 38,-17 net=sul
+e ~wat/g0 pipe-to-ground 37,-22 E net=wat
+e ~wat/g1 pipe-to-ground 27,-22 W net=wat
+e ~wat/g2 pipe-to-ground 26,-22 E net=wat
+e ~wat/g3 pipe-to-ground 16,-22 W net=wat
+e ~wat/g4 pipe-to-ground 15,-22 E net=wat
+e ~wat/g5 pipe-to-ground 5,-22 W net=wat
+e ~wat/g6 pipe-to-ground 4,-22 E net=wat
+e ~wat/g7 pipe-to-ground -6,-22 W net=wat
+e ~wat/p0 pipe 38,-22 W net=wat
+e ~wat/p1 pipe -7,-22 W net=wat
+e ~wat/p2 pipe -7,-21 W net=wat
+e ~wat/p3 pipe -7,-20 W net=wat
+e ~wat/p4 pipe -7,-19 W net=wat
+e ~wat/p5 pipe -7,-18 W net=wat
+e ~wat/p6 pipe -7,-17 W net=wat

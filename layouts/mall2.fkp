@@ -1,0 +1,218 @@
+fkp 3 mall2
+inst b literal origin 0,0 rot 0
+w 0 copper b/143 b/144
+w 0 copper b/143 b/145
+w 0 copper b/143 b/147
+w 0 copper b/144 b/148
+w 0 copper b/145 b/146
+w 0 copper b/145 b/175
+w 0 copper b/146 b/176
+w 0 copper b/147 b/149
+w 0 copper b/147 b/151
+w 0 copper b/148 b/152
+w 0 copper b/150 b/177
+w 0 copper b/151 b/153
+w 0 copper b/151 b/155
+w 0 copper b/152 b/156
+w 0 copper b/154 b/178
+w 0 copper b/155 b/157
+w 0 copper b/155 b/159
+w 0 copper b/156 b/160
+w 0 copper b/158 b/179
+w 0 copper b/159 b/161
+w 0 copper b/159 b/163
+w 0 copper b/160 b/164
+w 0 copper b/162 b/180
+w 0 copper b/163 b/165
+w 0 copper b/163 b/167
+w 0 copper b/164 b/168
+w 0 copper b/166 b/181
+w 0 copper b/167 b/169
+w 0 copper b/167 b/171
+w 0 copper b/168 b/172
+w 0 copper b/170 b/182
+w 0 copper b/171 b/173
+w 0 copper b/174 b/183
+e b/1 transport-belt 125,8 E
+e b/2 transport-belt 126,8 E
+e b/3 transport-belt 127,8
+e b/4 transport-belt 127,7
+e b/5 transport-belt 127,6
+e b/6 transport-belt 127,5
+e b/7 transport-belt 127,4
+e b/8 transport-belt 127,3
+e b/9 transport-belt 127,2
+e b/10 transport-belt 127,1
+e b/11 transport-belt 127,0
+e b/12 transport-belt 127,-1
+e b/13 transport-belt 127,-2
+e b/14 transport-belt 127,-3
+e b/15 transport-belt 127,-4 W
+e b/16 transport-belt 126,-4 W
+e b/17 transport-belt 125,-4 W
+e b/18 transport-belt 124,-4 W
+e b/19 transport-belt 123,-4 W
+e b/20 transport-belt 122,-4 W
+e b/21 transport-belt 121,-4 W
+e b/22 transport-belt 120,-4 W
+e b/23 transport-belt 119,-4 W
+e b/24 transport-belt 118,-4 W
+e b/25 transport-belt 117,-4 W
+e b/26 transport-belt 116,-4 W
+e b/27 transport-belt 115,-4 W
+e b/28 transport-belt 114,-4 W
+e b/29 transport-belt 113,-4 W
+e b/30 transport-belt 112,-4 W
+e b/31 transport-belt 111,-4 W
+e b/32 transport-belt 110,-4 W
+e b/33 transport-belt 109,-4 W
+e b/34 transport-belt 108,-4 W
+e b/35 transport-belt 107,-4 W
+e b/36 transport-belt 106,-4 W
+e b/37 transport-belt 105,-4 W
+e b/38 transport-belt 104,-4 W
+e b/39 transport-belt 103,-4 W
+e b/40 transport-belt 102,-4 W
+e b/41 transport-belt 101,-4 W
+e b/42 transport-belt 100,-4 W
+e b/43 transport-belt 99,-4 W
+e b/44 transport-belt 98,-4 W
+e b/45 transport-belt 97,-4 W
+e b/46 transport-belt 96,-4 W
+e b/47 transport-belt 95,-4 W
+e b/48 transport-belt 94,-4 W
+e b/49 transport-belt 93,-4 W
+e b/50 transport-belt 92,-4 W
+e b/51 transport-belt 125,9 E
+e b/52 transport-belt 126,9 E
+e b/53 transport-belt 127,9 E
+e b/54 transport-belt 128,9
+e b/55 transport-belt 128,8
+e b/56 transport-belt 128,7
+e b/57 transport-belt 128,6
+e b/58 transport-belt 128,5
+e b/59 transport-belt 128,4
+e b/60 transport-belt 128,3
+e b/61 transport-belt 128,2
+e b/62 transport-belt 128,1
+e b/63 transport-belt 128,0
+e b/64 transport-belt 128,-1
+e b/65 transport-belt 128,-2
+e b/66 transport-belt 128,-3
+e b/67 transport-belt 128,-4
+e b/68 transport-belt 128,-5 W
+e b/69 transport-belt 127,-5 W
+e b/70 transport-belt 126,-5 W
+e b/71 transport-belt 125,-5 W
+e b/72 transport-belt 124,-5 W
+e b/73 transport-belt 123,-5 W
+e b/74 transport-belt 122,-5 W
+e b/75 transport-belt 121,-5 W
+e b/76 transport-belt 120,-5 W
+e b/77 transport-belt 119,-5 W
+e b/78 transport-belt 118,-5 W
+e b/79 transport-belt 117,-5 W
+e b/80 transport-belt 116,-5 W
+e b/81 transport-belt 115,-5 W
+e b/82 transport-belt 114,-5 W
+e b/83 transport-belt 113,-5 W
+e b/84 transport-belt 112,-5 W
+e b/85 transport-belt 111,-5 W
+e b/86 transport-belt 110,-5 W
+e b/87 transport-belt 109,-5 W
+e b/88 transport-belt 108,-5 W
+e b/89 transport-belt 107,-5 W
+e b/90 transport-belt 106,-5 W
+e b/91 transport-belt 105,-5 W
+e b/92 transport-belt 104,-5 W
+e b/93 transport-belt 103,-5 W
+e b/94 transport-belt 102,-5 W
+e b/95 transport-belt 101,-5 W
+e b/96 transport-belt 100,-5 W
+e b/97 transport-belt 99,-5 W
+e b/98 transport-belt 98,-5 W
+e b/99 transport-belt 97,-5 W
+e b/100 transport-belt 96,-5 W
+e b/101 transport-belt 95,-5 W
+e b/102 transport-belt 94,-5 W
+e b/103 transport-belt 93,-5 W
+e b/104 transport-belt 92,-5 W
+e b/105 assembling-machine-1 94,-1 recipe=pumpjack
+e b/106 inserter 93,-3
+e b/107 long-handed-inserter 94,-3
+e b/108 inserter 94,1 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pumpjack"},"comparator":"<","constant":6}'
+e b/109 inserter 95,1 S
+e b/110 requester-chest 95,2 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"pipe","quality":"normal","comparator":"=","count":20}]}]}'
+e b/111 assembling-machine-1 98,-1 recipe=oil-refinery
+e b/112 inserter 97,-3
+e b/113 long-handed-inserter 98,-3
+e b/114 inserter 98,1 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"oil-refinery"},"comparator":"<","constant":4}'
+e b/115 inserter 99,1 S
+e b/116 requester-chest 99,2 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"pipe","quality":"normal","comparator":"=","count":20},{"index":2,"name":"stone-brick","quality":"normal","comparator":"=","count":20}]}]}'
+e b/117 assembling-machine-1 102,-1 recipe=chemical-plant
+e b/118 inserter 101,-3
+e b/119 long-handed-inserter 102,-3
+e b/120 inserter 102,1 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"chemical-plant"},"comparator":"<","constant":12}'
+e b/121 inserter 103,1 S
+e b/122 requester-chest 103,2 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"pipe","quality":"normal","comparator":"=","count":10}]}]}'
+e b/123 assembling-machine-1 106,-1 recipe=storage-tank
+e b/124 inserter 105,-3
+e b/125 long-handed-inserter 106,-3
+e b/126 inserter 106,1 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"storage-tank"},"comparator":"<","constant":6}'
+e b/127 assembling-machine-1 110,-1 recipe=steel-furnace
+e b/128 long-handed-inserter 110,-3
+e b/129 inserter 110,1 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-furnace"},"comparator":"<","constant":100}'
+e b/130 inserter 111,1 S
+e b/131 requester-chest 111,2 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone-brick","quality":"normal","comparator":"=","count":40}]}]}'
+e b/132 assembling-machine-1 114,-1 recipe=radar
+e b/133 inserter 113,-3
+e b/134 long-handed-inserter 114,-3
+e b/135 inserter 114,1 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"radar"},"comparator":"<","constant":4}'
+e b/136 assembling-machine-1 118,-1 recipe=solar-panel
+e b/137 inserter 117,-3
+e b/138 long-handed-inserter 118,-3
+e b/139 inserter 118,1 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solar-panel"},"comparator":"<","constant":20}'
+e b/140 assembling-machine-1 122,-1 recipe=fast-transport-belt
+e b/141 inserter 121,-3
+e b/142 inserter 122,1 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"fast-transport-belt"},"comparator":"<","constant":200}'
+e b/143 small-electric-pole 96,-6
+e b/144 small-electric-pole 96,-10
+e b/145 small-electric-pole 96,-3
+e b/146 small-electric-pole 96,1
+e b/147 small-electric-pole 100,-6
+e b/148 small-electric-pole 100,-10
+e b/149 small-electric-pole 100,-3
+e b/150 small-electric-pole 100,1
+e b/151 small-electric-pole 104,-6
+e b/152 small-electric-pole 104,-10
+e b/153 small-electric-pole 104,-3
+e b/154 small-electric-pole 104,1
+e b/155 small-electric-pole 108,-6
+e b/156 small-electric-pole 108,-10
+e b/157 small-electric-pole 108,-3
+e b/158 small-electric-pole 108,1
+e b/159 small-electric-pole 112,-6
+e b/160 small-electric-pole 112,-10
+e b/161 small-electric-pole 112,-3
+e b/162 small-electric-pole 112,1
+e b/163 small-electric-pole 116,-6
+e b/164 small-electric-pole 116,-10
+e b/165 small-electric-pole 116,-3
+e b/166 small-electric-pole 116,1
+e b/167 small-electric-pole 120,-6
+e b/168 small-electric-pole 120,-10
+e b/169 small-electric-pole 120,-3
+e b/170 small-electric-pole 120,1
+e b/171 small-electric-pole 124,-6
+e b/172 small-electric-pole 124,-10
+e b/173 small-electric-pole 124,-3
+e b/174 small-electric-pole 124,1
+e b/175 small-electric-pole 91,-1
+e b/176 small-electric-pole 96,3
+e b/177 small-electric-pole 100,3
+e b/178 small-electric-pole 104,3
+e b/179 small-electric-pole 108,3
+e b/180 small-electric-pole 112,3
+e b/181 small-electric-pole 116,3
+e b/182 small-electric-pole 120,3
+e b/183 small-electric-pole 124,3

@@ -1,0 +1,8 @@
+fkp 3 brick1
+inst b literal origin 0,0 rot 0
+e b/1 inserter 63,-7 E
+e b/2 stone-furnace 62,-6
+e b/3 inserter 60,-7 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":200}'
+e b/4 active-provider-chest 59,-7
+e b/5 inserter 61,-5 S
+e b/6 requester-chest 61,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'

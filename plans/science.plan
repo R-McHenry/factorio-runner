@@ -15,5 +15,5 @@ from mall
   save science
   stop
 ]
-on keep repeat 1m when alert no-research do research engine fluid-handling oil-gathering oil-processing advanced-material-processing logistics-2 plastics sulfur-processing advanced-circuit chemical-science-pack
-end 170m
+on keep repeat 1m when alert no-research do research engine fluid-handling oil-gathering advanced-material-processing logistics-2 plastics sulfur-processing advanced-circuit chemical-science-pack
+end 150m

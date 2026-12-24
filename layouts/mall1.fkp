@@ -1,41 +1,41 @@
 fkp 3 mall1
 inst b literal origin 0,0 rot 0
-w 0 copper b/228 b/229
-w 0 copper b/228 b/230
-w 0 copper b/228 b/232
-w 0 copper b/229 b/233
-w 0 copper b/229 b/262
 w 0 copper b/230 b/231
+w 0 copper b/230 b/232
+w 0 copper b/230 b/234
 w 0 copper b/231 b/235
-w 0 copper b/232 b/234
-w 0 copper b/232 b/236
+w 0 copper b/231 b/264
+w 0 copper b/232 b/233
 w 0 copper b/233 b/237
+w 0 copper b/234 b/236
+w 0 copper b/234 b/238
 w 0 copper b/235 b/239
-w 0 copper b/235 b/265
-w 0 copper b/236 b/238
-w 0 copper b/236 b/240
 w 0 copper b/237 b/241
+w 0 copper b/237 b/267
+w 0 copper b/238 b/240
+w 0 copper b/238 b/242
 w 0 copper b/239 b/243
-w 0 copper b/240 b/242
-w 0 copper b/240 b/244
 w 0 copper b/241 b/245
+w 0 copper b/242 b/244
+w 0 copper b/242 b/246
 w 0 copper b/243 b/247
-w 0 copper b/244 b/246
-w 0 copper b/244 b/248
 w 0 copper b/245 b/249
+w 0 copper b/246 b/248
+w 0 copper b/246 b/250
 w 0 copper b/247 b/251
-w 0 copper b/248 b/250
-w 0 copper b/248 b/252
 w 0 copper b/249 b/253
+w 0 copper b/250 b/252
+w 0 copper b/250 b/254
 w 0 copper b/251 b/255
-w 0 copper b/252 b/254
-w 0 copper b/252 b/256
 w 0 copper b/253 b/257
+w 0 copper b/254 b/256
+w 0 copper b/254 b/258
 w 0 copper b/255 b/259
-w 0 copper b/256 b/258
-w 0 copper b/260 b/261
-w 0 copper b/260 b/263
-w 0 copper b/263 b/264
+w 0 copper b/257 b/261
+w 0 copper b/258 b/260
+w 0 copper b/262 b/263
+w 0 copper b/262 b/265
+w 0 copper b/265 b/266
 e b/1 transport-belt 89,28
 e b/2 transport-belt 89,27
 e b/3 underground-belt 89,26 ug=in
@@ -257,47 +257,49 @@ e b/218 inserter 117,10
 e b/219 inserter 118,14 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"medium-electric-pole"},"comparator":"<","constant":60}'
 e b/220 passive-provider-chest 118,15
 e b/221 inserter 119,14 S
-e b/222 requester-chest 119,15 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":10}]}]}'
+e b/222 requester-chest 119,15 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-cable","quality":"normal","comparator":"=","count":20}]}]}'
 e b/223 assembling-machine-1 122,12 recipe=electric-mining-drill
 e b/224 inserter 121,10
 e b/225 long-handed-inserter 122,10
 e b/226 inserter 122,14 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-mining-drill"},"comparator":"<","constant":40}'
 e b/227 storage-chest 122,15
-e b/228 small-electric-pole 96,7
-e b/229 small-electric-pole 96,3
-e b/230 small-electric-pole 96,10
-e b/231 small-electric-pole 96,14
-e b/232 small-electric-pole 100,7
-e b/233 small-electric-pole 100,3
-e b/234 small-electric-pole 100,10
-e b/235 small-electric-pole 100,14
-e b/236 small-electric-pole 104,7
-e b/237 small-electric-pole 104,3
-e b/238 small-electric-pole 104,10
-e b/239 small-electric-pole 104,14
-e b/240 small-electric-pole 108,7
-e b/241 small-electric-pole 108,3
-e b/242 small-electric-pole 108,10
-e b/243 small-electric-pole 108,14
-e b/244 small-electric-pole 112,7
-e b/245 small-electric-pole 112,3
-e b/246 small-electric-pole 112,10
-e b/247 small-electric-pole 112,14
-e b/248 small-electric-pole 116,7
-e b/249 small-electric-pole 116,3
-e b/250 small-electric-pole 116,10
-e b/251 small-electric-pole 116,14
-e b/252 small-electric-pole 120,7
-e b/253 small-electric-pole 120,3
-e b/254 small-electric-pole 120,10
-e b/255 small-electric-pole 120,14
-e b/256 small-electric-pole 124,7
-e b/257 small-electric-pole 124,3
-e b/258 small-electric-pole 124,10
-e b/259 small-electric-pole 124,14
-e b/260 small-electric-pole 86,15
-e b/261 small-electric-pole 86,11
-e b/262 small-electric-pole 91,5
-e b/263 small-electric-pole 88,19
-e b/264 medium-electric-pole 86,22
-e b/265 medium-electric-pole 101,21
+e b/228 inserter 61,13 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-cable"},"comparator":"<","constant":150}'
+e b/229 passive-provider-chest 60,13
+e b/230 small-electric-pole 96,7
+e b/231 small-electric-pole 96,3
+e b/232 small-electric-pole 96,10
+e b/233 small-electric-pole 96,14
+e b/234 small-electric-pole 100,7
+e b/235 small-electric-pole 100,3
+e b/236 small-electric-pole 100,10
+e b/237 small-electric-pole 100,14
+e b/238 small-electric-pole 104,7
+e b/239 small-electric-pole 104,3
+e b/240 small-electric-pole 104,10
+e b/241 small-electric-pole 104,14
+e b/242 small-electric-pole 108,7
+e b/243 small-electric-pole 108,3
+e b/244 small-electric-pole 108,10
+e b/245 small-electric-pole 108,14
+e b/246 small-electric-pole 112,7
+e b/247 small-electric-pole 112,3
+e b/248 small-electric-pole 112,10
+e b/249 small-electric-pole 112,14
+e b/250 small-electric-pole 116,7
+e b/251 small-electric-pole 116,3
+e b/252 small-electric-pole 116,10
+e b/253 small-electric-pole 116,14
+e b/254 small-electric-pole 120,7
+e b/255 small-electric-pole 120,3
+e b/256 small-electric-pole 120,10
+e b/257 small-electric-pole 120,14
+e b/258 small-electric-pole 124,7
+e b/259 small-electric-pole 124,3
+e b/260 small-electric-pole 124,10
+e b/261 small-electric-pole 124,14
+e b/262 small-electric-pole 86,15
+e b/263 small-electric-pole 86,11
+e b/264 small-electric-pole 91,5
+e b/265 small-electric-pole 88,19
+e b/266 medium-electric-pole 86,22
+e b/267 medium-electric-pole 101,21

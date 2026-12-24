@@ -1,0 +1,18 @@
+# the mall's second line, the kit's oil, red circuits and blue packs
+from science
+[ m2: paste ../layouts/mall2.fkp @0,0 ghosts
+  bk: paste ../layouts/brick1.fkp @0,0 ghosts
+  of: paste ../layouts/oilfeed.fkp @0,0 ghosts
+  bw: paste ../layouts/blueway.fkp @0,0 ghosts
+  when research oil-gathering and built m2
+  ol: paste ../layouts/oil1.fkp @0,0 ghosts
+  when built bw
+  bl: paste ../layouts/blue.fkp @0,0 ghosts
+  when built bl and built ol
+  save blue
+  when made chemical-science-pack >= 100
+  save bluer
+  stop
+]
+on keep repeat 1m when alert no-research do research engine fluid-handling oil-gathering plastics advanced-circuit sulfur-processing advanced-material-processing chemical-science-pack logistics-2 research-speed-1 military-2 military-science-pack battery modules electric-energy-accumulators solar-energy research-speed-2 mining-productivity-1 explosives flammables rocketry
+end 260m

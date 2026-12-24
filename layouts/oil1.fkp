@@ -1,0 +1,107 @@
+fkp 3 oil1
+inst b literal origin 0,0 rot 0
+w 0 copper b/92 b/95
+w 0 copper b/92 b/98
+w 0 copper b/93 b/94
+w 0 copper b/93 b/99
+w 0 copper b/95 b/96
+w 0 copper b/95 b/97
+e b/1 chemical-plant 30,-20 recipe=plastic-bar
+e b/2 oil-refinery 24,-34 recipe=basic-oil-processing
+e b/3 oil-refinery 36,-34 recipe=basic-oil-processing
+e b/4 chemical-plant 39,-20 recipe=sulfur
+e b/5 pumpjack 6,-10
+e b/6 pumpjack 11,-10
+e b/7 pumpjack 16,-10
+e b/8 transport-belt 34,-11
+e b/9 transport-belt 34,-12
+e b/10 transport-belt 34,-13
+e b/11 transport-belt 34,-14
+e b/12 transport-belt 34,-15
+e b/13 transport-belt 34,-16
+e b/14 transport-belt 34,-17
+e b/15 transport-belt 34,-18
+e b/16 transport-belt 34,-19
+e b/17 long-handed-inserter 32,-19 E
+e b/18 pipe-to-ground 25,-30
+e b/19 pipe-to-ground 25,-20 S
+e b/20 pipe-to-ground 25,-19
+e b/21 pipe-to-ground 25,-13 S
+e b/22 pipe-to-ground 24,-12 E
+e b/23 pipe-to-ground 18,-12 W
+e b/24 pipe-to-ground 36,-31 E
+e b/25 pipe-to-ground 26,-31 W
+e b/26 pipe 12,-12 W
+e b/27 pipe 11,-12 W
+e b/28 pipe 10,-12 W
+e b/29 pipe 9,-12 W
+e b/30 pipe 8,-12 W
+e b/31 pipe 7,-12 W
+e b/32 pipe 17,-12 W
+e b/33 pipe 16,-12 W
+e b/34 pipe 15,-12 W
+e b/35 pipe 14,-12 W
+e b/36 pipe 13,-12 W
+e b/37 pipe 25,-31 W
+e b/38 pipe 25,-12 W
+e b/39 pipe 37,-31 W
+e b/40 pipe-to-ground 37,-37 E
+e b/41 pipe-to-ground 27,-37 W
+e b/42 pipe-to-ground 40,-23 S
+e b/43 pipe-to-ground 40,-33
+e b/44 pipe-to-ground 30,-24 W
+e b/45 pipe-to-ground 40,-24 E
+e b/46 pipe 38,-37 W
+e b/47 pipe 26,-37 W
+e b/48 pipe 40,-22 W
+e b/49 pipe 40,-34 W
+e b/50 pipe 40,-35 W
+e b/51 pipe 40,-36 W
+e b/52 pipe 40,-37 W
+e b/53 pipe 39,-37 W
+e b/54 pipe 29,-22 W
+e b/55 pipe 29,-23 W
+e b/56 pipe 29,-24 W
+e b/57 pipe 41,-24 W
+e b/58 pipe 41,-23 W
+e b/59 pipe 41,-22 W
+e b/60 transport-belt 35,-19 S
+e b/61 transport-belt 35,-18 S
+e b/62 transport-belt 35,-17 S
+e b/63 transport-belt 35,-16 S
+e b/64 transport-belt 35,-15 S
+e b/65 transport-belt 35,-14 S
+e b/66 transport-belt 35,-13 S
+e b/67 transport-belt 35,-12 S
+e b/68 transport-belt 35,-11 E
+e b/69 transport-belt 36,-11 S
+e b/70 long-handed-inserter 33,-19 W
+e b/71 transport-belt 38,-15 S
+e b/72 transport-belt 38,-14 S
+e b/73 transport-belt 38,-13 S
+e b/74 transport-belt 38,-12 S
+e b/75 transport-belt 38,-11 S
+e b/76 long-handed-inserter 38,-17
+e b/77 pipe-to-ground 37,-22 E
+e b/78 pipe-to-ground 27,-22 W
+e b/79 pipe-to-ground 26,-22 E
+e b/80 pipe-to-ground 16,-22 W
+e b/81 pipe-to-ground 15,-22 E
+e b/82 pipe-to-ground 5,-22 W
+e b/83 pipe-to-ground 4,-22 E
+e b/84 pipe-to-ground -6,-22 W
+e b/85 pipe 38,-22 W
+e b/86 pipe -7,-22 W
+e b/87 pipe -7,-21 W
+e b/88 pipe -7,-20 W
+e b/89 pipe -7,-19 W
+e b/90 pipe -7,-18 W
+e b/91 pipe -7,-17 W
+e b/92 medium-electric-pole 35,-20
+e b/93 medium-electric-pole 15,-8
+e b/94 medium-electric-pole 9,-14
+e b/95 medium-electric-pole 27,-23
+e b/96 medium-electric-pole 21,-29
+e b/97 medium-electric-pole 33,-29
+e b/98 medium-electric-pole 29,-14
+e b/99 medium-electric-pole 24,-8
