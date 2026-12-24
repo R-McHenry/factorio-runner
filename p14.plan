@@ -1,0 +1,55 @@
+# the second ship, Wren: she smelts and presses her own rounds out of the asteroids and makes space science over Fulgora
+from p13
+paste out/s21_poles.fkp @0,0 ghosts
+game --file lua/first.lua repair-pack landfill steel-plate-productivity effect-transmission
+[ # her parts: floor is the long one, twenty steel to a tile
+  decon -57,-102,-55,-97
+  paste out/_m_floor2.fkp @0,0 ghosts
+  at +2m
+  paste out/_shop_floor.fkp @0,0 ghosts
+  when have space-platform-foundation >= 420
+  paste out/_m_pack.fkp @0,0 ghosts
+  floor: warn "the floor is in stock"
+]
+[
+  paste out/_m_solar.fkp @0,0 ghosts
+  when have solar-panel >= 13
+  paste out/_m_pole.fkp @0,0 ghosts
+  when have medium-electric-pole >= 30
+  parts1: warn "panels and poles are in stock"
+]
+[
+  paste out/_m_turret.fkp @0,0 ghosts
+  when have gun-turret >= 11
+  paste out/_m_collector.fkp @0,0 ghosts
+  when have asteroid-collector >= 3
+  paste out/_m_crusher.fkp @0,0 ghosts
+  when have crusher >= 3
+  paste out/_m_repair.fkp @0,0 ghosts
+  when have repair-pack >= 200
+  paste out/_m_am2.fkp @0,0 ghosts
+  when have assembling-machine-2 >= 4 and have electric-furnace >= 3 and have pipe >= 44 and have firearm-magazine >= 1500
+  parts2: warn "guns and machines are in stock"
+]
+[
+  when done floor and done parts1 and done parts2
+  save p14a
+  game --file ../fk/library/platform.lua create name=wren planet=fulgora
+  when used space-platform-starter-pack >= 2
+  at +1m
+  game --file lua/wren_floor1.lua name=wren
+  paste out/wren_guns.fkp @0,0 ghosts on platform-2
+  game --file lua/ask.lua hub=wren firearm-magazine=400:100
+  at +6m
+  game --file lua/wren_floor.lua name=wren
+  w: paste out/wren.fkp @0,0 ghosts on platform-2
+  game --file lua/ask.lua hub=wren firearm-magazine=800:100 iron-plate=1000:500 ice=400:200 iron-ore=100:100 repair-pack=100:50 gun-turret=4:1
+  when built w
+  save p14b
+]
+on helm repeat 2m when used space-platform-starter-pack >= 2 and time < 60h do game --file lua/helm.lua surface=platform-2 -2,-9 -2,-5 1,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+[ when have space-science-pack >= 1000
+  save p14
+]
+on keep repeat 1m when alert no-research do research research-speed-3 research-speed-4 mining-productivity-1 mining-productivity-2 worker-robots-speed-3
+end +900m

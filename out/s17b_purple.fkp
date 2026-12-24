@@ -63,13 +63,13 @@ w 0 copper P_-58_-98 P_-63_-93
 w 0 copper P_-50_-80 P_-54_-74
 w 0 copper P_-57_-113 P_-63_-109
 w 0 copper P_-46_-98 P_-47_-90
-e k1 assembling-machine-2 -36,-82 recipe=rail
+e k1 assembling-machine-2 -36,-81 recipe=rail
 e k2 inserter -34,-82 W
 e k3 assembling-machine-2 -32,-82 recipe=production-science-pack
-e k4 inserter -36,-84
-e k5 requester-chest -36,-85 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"stone","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"iron-stick","quality":"normal"}],"index":1}]}'
-e k6 inserter -32,-84
-e k7 requester-chest -32,-85 request_filters='{"sections":[{"filters":[{"comparator":"=","count":3,"index":1,"name":"electric-furnace","quality":"normal"},{"comparator":"=","count":3,"index":2,"name":"productivity-module","quality":"normal"}],"index":1}]}'
+e k4 inserter -36,-83
+e k5 requester-chest -36,-84 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"stone","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"iron-stick","quality":"normal"}],"index":1}]}'
+e k6 inserter -30,-83 E
+e k7 requester-chest -29,-83 request_filters='{"sections":[{"filters":[{"comparator":"=","count":3,"index":1,"name":"electric-furnace","quality":"normal"},{"comparator":"=","count":3,"index":2,"name":"productivity-module","quality":"normal"}],"index":1}]}'
 e k8 inserter -30,-82 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"production-science-pack"},"constant":1500,"comparator":"<"}'
 e k9 passive-provider-chest -29,-82 bar=8
 e P_-57_-118 medium-electric-pole -57,-118

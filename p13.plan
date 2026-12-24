@@ -1,6 +1,6 @@
 # request chests of our own; yellow and purple science; the electromagnetic works
 from p12e
-game --file lua/ask.lua hub=ember      # Ember is given up: 25 rounds a minute is more than the base can lift to her. She made 1,465 packs.
+game --file lua/scuttle.lua name=ember      # Ember is given up: 25 rounds a minute is more than the base can lift to her. She made 1,465 packs, 1,080 of them came down.
 game --file lua/first.lua logistic-system space-platform-thruster efficiency-module      # the queue is full of what the plan before asked for
 [ # engines for Ember: she cannot stay, the asteroids eat more rounds than rockets carry up
   decon -41,-102,-39,-97
@@ -25,7 +25,11 @@ game --file lua/first.lua logistic-system space-platform-thruster efficiency-mod
   decon -37,-102,-35,-97
   at +2m
   paste out/_shop_steel36.fkp @0,0 ghosts
-  when research logistic-system
+  when have steel-chest >= 30
+  decon -37,-102,-35,-97
+  at +2m
+  paste out/_shop_passive.fkp @0,0 ghosts
+  when have passive-provider-chest >= 16 and research logistic-system
   decon -37,-102,-35,-97
   at +2m
   paste out/_shop_requester.fkp @0,0 ghosts

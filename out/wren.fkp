@@ -4,7 +4,6 @@ w 0 copper P_-3_-9 P_-6_-8
 w 0 copper P_-5_-5 P_-6_-8
 w 0 copper P_-5_-1 P_-5_-5
 w 0 copper P_2_-5 P_2_-9
-w 0 copper P_-5_-1 P_-9_0
 w 0 copper P_-4_11 P_-7_8
 w 0 copper P_4_11 P_7_8
 w 0 copper P_-5_4 P_-7_8
@@ -81,13 +80,10 @@ e k63 solar-panel -9,10
 e k64 solar-panel -6,10
 e k65 solar-panel 6,10
 e k66 solar-panel 9,10
-e k67 solar-panel -6,13
-e k68 solar-panel 6,13
-e k69 solar-panel -10,-5
-e k70 solar-panel 6,-7
-e k71 solar-panel 9,0
-e k72 solar-panel 10,3
-e k73 solar-panel -10,2
+e k67 solar-panel -10,-5
+e k68 solar-panel 6,-7
+e k69 solar-panel 9,0
+e k70 solar-panel 10,3
 e P_-5_-5 medium-electric-pole -5,-5
 e P_2_-5 medium-electric-pole 2,-5
 e P_-3_-9 medium-electric-pole -3,-9
@@ -104,8 +100,6 @@ e P_-4_11 medium-electric-pole -4,11
 e P_4_11 medium-electric-pole 4,11
 e P_8_3 medium-electric-pole 8,3
 e P_-8_-5 medium-electric-pole -8,-5
-e P_-9_0 medium-electric-pole -9,0
-e k91 accumulator 9,-7
-e k92 accumulator 9,-5
-e k93 accumulator 9,-3
-e k94 accumulator -10,0
+e k87 accumulator 9,-7
+e k88 accumulator 9,-5
+e k89 accumulator 9,-3

@@ -1,0 +1,17 @@
+fkp 3 wren_guns
+w 0 copper P_-5_-1 P_-5_-5
+w 0 copper P_2_-5 P_7_-5
+w 0 copper P_2_-5 P_4_0
+w 0 copper P_-5_-5 P_2_-5
+e k24 gun-turret 4,-6
+e k25 inserter 3,-5 S filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e k26 gun-turret 6,0
+e k27 inserter 4,-1 W filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e k28 gun-turret -6,0
+e k29 inserter -5,0 E filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e k68 solar-panel 6,-7
+e P_-5_-5 medium-electric-pole -5,-5
+e P_2_-5 medium-electric-pole 2,-5
+e P_-5_-1 medium-electric-pole -5,-1
+e P_4_0 medium-electric-pole 4,0
+e P_7_-5 medium-electric-pole 7,-5

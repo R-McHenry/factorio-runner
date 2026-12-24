@@ -1,0 +1,2 @@
+-- technologies open to research now, with their packs and price
+local f=game.forces.player for n,t in pairs(f.technologies) do if not t.researched and t.enabled then local ok=true for _,p in pairs(t.prerequisites) do if not p.researched then ok=false end end if ok then local o={} for _,i in pairs(t.research_unit_ingredients) do o[#o+1]=i.name:gsub('-science%-pack',''):gsub('-pack','') end rcon.print(n..' x'..t.research_unit_count..' '..table.concat(o,'+')..' '..(t.prototype.research_trigger and 'TRIGGER '..t.prototype.research_trigger.type or '')) end end end

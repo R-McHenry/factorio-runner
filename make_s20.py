@@ -27,13 +27,18 @@ if __name__ == "__main__":
     L.pipe((3, 9), (3, 12)); L.pipe((2, 12), (2, 12))
     for x in (-9, -6, 6, 9): L.add("solar-panel", x, 6)
     for x in (-9, -6, 6, 9): L.add("solar-panel", x, 10)
-    for x in (-6, 6): L.add("solar-panel", x, 13)
-    for x, y in ((-10, -5), (6, -7), (9, 0), (10, 3), (-10, 2)): L.add("solar-panel", x, y)
-    L.pole((-5, -5), (2, -5), (-3, -9), (2, -9), (-5, -1), (4, 0), (-5, 4), (-7, 8), (7, 8), (0, 5), (-6, -8), (7, -5), (-4, 11), (4, 11), (8, 3), (-8, -5), (-9, 0))
-    for x, y in ((8, -8), (8, -6), (8, -4), (-11, -1)): L.tl('accumulator', x, y)
+    for x in (): L.add("solar-panel", x, 13)
+    for x, y in ((-10, -5), (6, -7), (9, 0), (10, 3)): L.add("solar-panel", x, y)
+    L.pole((-5, -5), (2, -5), (-3, -9), (2, -9), (-5, -1), (4, 0), (-5, 4), (-7, 8), (7, 8), (0, 5), (-6, -8), (7, -5), (-4, 11), (4, 11), (8, 3), (-8, -5))
+    for x, y in ((8, -8), (8, -6), (8, -4)): L.tl('accumulator', x, y)
     at = {k: (x, y) for k, n, x, y, *_ in L.ents}; at["valve"] = (-3, 10)
     print("wire joins:", " ".join("%d,%d" % at[k] for k in wired))
     L.write()
+    # the guns come first, with the floor under them
+    whole_ents = L.ents; at = {(x, y) for x, y in ((3, -5), (4, -1), (-5, 0))}; tur = {k for k, n, x, y, *_ in whole_ents if n == "gun-turret" and L.cells(n, x, y, "N")[0] and min(L.cells(n, x, y, "N")) in ((3, -7), (5, -1), (-7, -1))}
+    L.ents = [e for e in whole_ents if e[0] in tur or (e[1] == INS and (e[2], e[3]) in at) or e[1:4] == ("solar-panel", 6, -7) or (e[1] == POLE and (e[2], e[3]) in ((2, -5), (4, 0), (-5, -1), (-5, -5), (7, -5)))]
+    first = {c for e in L.ents for c in L.cells(e[1], e[2], e[3], e[4])}
+    print("guns:", [e[1:4] for e in L.ents]); L.wires = []; G2 = {k for k, *_ in L.ents}; gone = {k: v for k, v in lib.POLES.items() if k not in G2}; [lib.POLES.pop(k) for k in gone]; L.name = "wren_guns"; L.write(); lib.POLES.update(gone); L.name = "wren"; L.ents = whole_ents
     lib.POLES.clear(); lib.POLES.update(keep); json.dump(keep, open(lib.REG, "w"))
     pack = {(x, y) for x in range(-5, 5) for y in range(-5, 5)}; whole = set(L.used) | pack
     out, st = set(), [(-20, -20)]
@@ -52,4 +57,4 @@ if __name__ == "__main__":
         seen.add(c); st += [(c[0] + 1, c[1]), (c[0] - 1, c[1]), (c[0], c[1] + 1), (c[0], c[1] - 1)]
     print("loose floor:", sorted(whole - seen)[:20])
     for y in range(-14, 18): print("%4d " % y + "".join("H" if (-4 <= x < 4 and -4 <= y < 4) else "#" if (x, y) in set(L.used) else "." if (x, y) in whole else " " for x in range(-14, 14)))
-    open(os.path.join(HERE, "lua", "wren_floor.lua"), "w").write("-- the floor of Wren (written by make_s20.py): ARGS surface=platform-N\nlocal s, n = game.surfaces[ARGS.kv.surface], 0\nfor _, c in ipairs{" + ",".join("{%d,%d}" % c for c in need) + "} do if s.get_tile(c[1], c[2]).name == 'empty-space' then s.create_entity{name='tile-ghost', inner_name='space-platform-foundation', position={c[1]+0.5, c[2]+0.5}, force='player'} n = n + 1 end end\nrcon.print(n .. ' floor ghosts')\n")
+    for nm, cells in (("wren_floor", need), ("wren_floor1", sorted(first - pack))): open(os.path.join(HERE, "lua", nm + ".lua"), "w").write("-- the floor of Wren (written by make_s20.py): ARGS surface=platform-N\nlocal s, n = (ARGS.kv.name and (function() for _,p in pairs(game.forces.player.platforms) do if p.name==ARGS.kv.name then return p.surface end end end)() or game.surfaces[ARGS.kv.surface]), 0\nfor _, c in ipairs{" + ",".join("{%d,%d}" % c for c in cells) + "} do if s.get_tile(c[1], c[2]).name == 'empty-space' then s.create_entity{name='tile-ghost', inner_name='space-platform-foundation', position={c[1]+0.5, c[2]+0.5}, force='player'} n = n + 1 end end\nrcon.print(n .. ' floor ghosts')\n")
