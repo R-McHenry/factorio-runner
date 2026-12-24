@@ -1,5 +1,6 @@
 # the outpost on Nauvis: the spidertron rides Wren over, sets up the landing pad, and robots build the rest: military science, the eighth
 from p14
+game --file lua/first.lua planet-discovery-vulcanus steel-plate-productivity
 [ # what is still missing, and the ship's hold
   decon -23,-118,-23,-118
   at +1m

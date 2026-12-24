@@ -69,3 +69,4 @@ w 0 copper P_-46_-98 P_-47_-90
 e k1 assembling-machine-2 -48,-130 W recipe=lubricant-barrel
 e k2 requester-chest -48,-127 request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"barrel","quality":"normal"}],"index":1}]}'
 e k3 inserter -49,-128 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"lubricant-barrel"},"constant":4,"comparator":"<"}'
+e k4 inserter -48,-128 S

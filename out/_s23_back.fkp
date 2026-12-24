@@ -69,3 +69,4 @@ w 0 copper P_-46_-98 P_-47_-90
 e k1 assembling-machine-2 -48,-130 W recipe=electric-engine-unit
 e k2 requester-chest -48,-127 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
 e k3 inserter -49,-128 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"electric-engine-unit"},"constant":300,"comparator":"<"}'
+e k4 inserter -48,-128 S
