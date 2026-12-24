@@ -9976,3 +9976,94 @@
 54:07:42  quad 0: 4 machines -> laser-turret, up to 19
 54:07:42  quad 2: 4 machines -> grenade, up to 32
 54:07:42  bench 0: flamethrower-turret -> pipe, up to 241
+54:13:42  quad 0: 4 machines -> engine-unit, up to 58
+54:13:42  quad 2: 4 machines -> laser-turret, up to 19
+54:13:42  bench 0: pipe -> space-platform-foundation, up to 46
+54:17:02  bench 0: space-platform-foundation -> flamethrower-turret, up to 14
+54:19:42  quad 0: 4 machines -> pipe, up to 143
+54:19:42  quad 2: 4 machines -> solar-panel, up to 8
+54:21:02  quad 0: 4 machines -> engine-unit, up to 28
+54:23:02  quad 2: 4 machines -> laser-turret, up to 11
+54:23:02  bench 0: flamethrower-turret -> stone-wall, up to 62
+54:23:42  quad 0: 4 machines -> military-science-pack, up to 63
+54:24:22  quad 2: 4 machines -> grenade, up to 31
+54:29:02  bench 0: stone-wall -> engine-unit, up to 17
+54:29:42  quad 0: 4 machines -> laser-turret, up to 12
+54:30:22  quad 2: 4 machines -> military-science-pack, up to 63
+54:32:22  quad 0: 4 machines -> grenade, up to 33
+54:36:22  quad 2: 4 machines -> laser-turret, up to 8
+54:38:22  quad 2: 4 machines -> pipe, up to 116
+54:39:42  quad 2: 4 machines -> stone-wall, up to 62
+54:41:02  quad 2: 4 machines -> laser-turret, up to 19
+54:41:02  bench 0: engine-unit -> military-science-pack, up to 63
+54:43:42  quad 1: 4 machines -> engine-unit, up to 28
+54:46:54  GAVE UP waiting: 
+54:48:01  quad 1: 4 machines -> engine-unit, up to 32
+54:48:01  bench 0: military-science-pack -> pipe, up to 85
+54:48:33  GAVE UP waiting: 
+54:49:40  quad 1: 4 machines -> military-science-pack, up to 63
+54:50:12  GAVE UP waiting: 
+54:51:19  bench 0: pipe -> flamethrower-turret, up to 9
+54:51:54  GAVE UP waiting: 
+54:53:33  GAVE UP waiting: 
+54:55:12  GAVE UP waiting: 
+54:56:19  quad 1: 4 machines -> electronic-circuit, up to 416
+54:56:19  bench 0: flamethrower-turret -> stone-wall, up to 63
+54:56:51  GAVE UP waiting: 
+54:58:30  GAVE UP waiting: 
+54:59:37  bench 0: stone-wall -> iron-stick, up to 138
+55:00:09  GAVE UP waiting: 
+55:01:16  bench 0: iron-stick -> engine-unit, up to 8
+55:01:48  GAVE UP waiting: 
+55:03:27  GAVE UP waiting: 
+55:04:37  after Fuel to a Depot 0
+55:04:37  quad 0: 4 machines -> space-platform-foundation, up to 190
+55:04:37  quad 1: 4 machines -> asteroid-collector, up to 7
+55:04:37  quad 2: 4 machines -> crusher, up to 7
+55:04:37  bench 0: engine-unit -> inserter, up to 16
+55:05:06  GAVE UP waiting: 
+55:06:13  bench 0: inserter -> space-platform-foundation, up to 190
+55:06:45  GAVE UP waiting: 
+55:07:52  ok: load 1 and its rocket
+55:07:52  ok: a rocket
+55:08:42  ok: cargo aboard
+55:08:42  launch {'_': 0, 'space-platform-foundation': 50} true
+55:10:12  rules set 0
+55:10:12  hub {'_': 18, 'space-platform-foundation': 32}
+55:10:12  saved s17h0
+55:10:12  quad 1: 4 machines -> space-platform-foundation, up to 90
+55:10:12  quad 2: 4 machines -> space-platform-foundation, up to 90
+55:10:44  GAVE UP waiting: 
+55:12:23  GAVE UP waiting: 
+55:13:30  ok: load 2 and its rocket
+55:13:30  ok: a rocket
+55:33:30  GAVE UP waiting: cargo aboard
+55:33:30  aboard only {'_': 0, 'space-platform-foundation': 24}
+55:33:30  launch {'_': 0, 'space-platform-foundation': 24} true
+55:35:00  rules set 0
+55:35:00  hub {'_': 18, 'space-platform-foundation': 56}
+55:35:00  saved s17h1
+55:35:00  quad 0: 4 machines -> inserter, up to 20
+55:35:00  quad 1: 4 machines -> laser-turret, up to 40
+55:35:00  quad 2: 4 machines -> copper-cable, up to 2140
+55:35:00  bench 0: space-platform-foundation -> engine-unit, up to 43
+55:35:50  after Fuel to a Depot 0
+55:35:50  ok: load 2 and its rocket
+55:35:50  ok: a rocket
+55:36:30  ok: 24 space-platform-foundation aboard
+55:36:55  ok: 6 inserter aboard
+55:36:55  launch {'_': 0, 'inserter': 6, 'space-platform-foundation': 24, 'asteroid-collector': 2, 'crusher': 2} true
+55:38:25  rules set 4
+55:38:25  hub {'_': 8, 'space-platform-foundation': 80}
+55:38:25  saved s17h1
+55:38:25  ok: load 3 and its rocket
+55:38:25  ok: a rocket
+55:39:05  ok: 5 solar-panel aboard
+55:39:30  ok: 1 assembling-machine-2 aboard
+55:39:55  ok: 4 inserter aboard
+55:41:05  ok: 200 iron-plate aboard
+55:41:30  ok: 20 space-platform-foundation aboard
+55:41:30  launch {'_': 0, 'inserter': 4, 'solar-panel': 5, 'assembling-machine-2': 1, 'iron-plate': 200, 'space-platform-foundation': 20} true
+55:43:00  rules set 6
+55:43:00  hub {'_': 0, 'inserter': 2, 'ice': 15, 'iron-plate': 196, 'space-platform-foundation': 100}
+55:43:00  saved s17h2

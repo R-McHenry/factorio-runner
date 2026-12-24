@@ -67,13 +67,15 @@ def starter(r, sp, w, g):
     w.until(lambda: r.stock("cargo-landing-pad") > 0 and r.stock("space-platform-starter-pack") > 0, "pad and starter pack", limit=300 * MIN, hook=hook); pad(r); w.until(lambda: crafted(r), "the first rocket", limit=300 * MIN, hook=hook); found(r); r.go(60 * SEC); r.save("s17g")
 def ship(r, sp, w, g, start=0):
     hook = minder(r, sp, w, g)
-    if start == 0: ring(r)
+    if start == 0 and hub(r)["_"] == 0: ring(r)
     for i, load in list(enumerate(LOADS))[start:]:
         need = Counter()
         for l in LOADS[i:]: need.update({k: n for k, n in l.items() if k != "iron-plate"})
         def ok():
-            have = r.js("local o={_=1} for n,x in pairs(game.forces.player.recipes) do if x.enabled then o[n]=1 end end return o"); w.want = {**{k: n for k, n in need.items() if k in have}, **SHELF}; return crafted(r) and all(r.stock(k) >= n for k, n in load.items())
+            have = r.js("local o={_=1} for n,x in pairs(game.forces.player.recipes) do if x.enabled then o[n]=1 end end return o"); w.want = {**{k: n for k, n in need.items() if k in have}, **SHELF}; w.first = {k: n for l in LOADS[i:] for k, n in l.items() if k in have and k != "iron-plate"}; w.first["space-platform-foundation"] = need["space-platform-foundation"]; return crafted(r) and all(r.stock(k) >= n for k, n in load.items())
+        if all(hub(r).get(k, 0) + 2 >= n for k, n in load.items()) and False: continue
         w.until(ok, f"load {i + 1} and its rocket", limit=400 * MIN, hook=hook); send(r, load); r.go(90 * SEC); rules(r); r.say("hub", hub(r)); r.save(f"s17h{i}")
+    w.first = {}
 if __name__ == "__main__":
     a = sys.argv[1] if len(sys.argv) > 1 else "s15a"; r, sp, w, g = begin17(a)
     if a == "live": a = sys.argv[2]; g.sheets["depots"] = depot_yard

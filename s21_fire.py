@@ -63,7 +63,9 @@ def plain(r):
 def post(r, sp, w, g, at=(284, -55)):
     """The guard's round without its hunts; the spider stands at the mine and goes home only to be mended."""
     def hook():
-        g.small(); defence.staff(r); g.tubes()
+        g.small(); defence.staff(r)
+        if r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{type='spider-vehicle',force='player'})") == "0": return                    # it fell at the mine at 55:20, while a rocket was being loaded and nobody looked after it
+        g.tubes()
         if int(r.lua("local c=game.surfaces.nauvis.find_entities_filtered{name='steel-chest',position={120.5,35.5},radius=.4}[1] rcon.print(c and c.get_inventory(1).get_item_count('coal') or 999)")) < 400 and r.stock("coal") > 600: r.carry(120, 35, "coal", 300, name="steel-chest")
         if sp.hp() < 1500: sp.bold = 90; sp.crew_in(); sp.walk((237, -20), (224, 40), (120, 24)); g.heal(2800); sp.walk((120, 24), (224, 40), (237, -20), at)
     return hook

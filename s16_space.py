@@ -6,7 +6,7 @@ def begin16(name):
     r, sp, w, g = begin15(name); r.agenda = list(LEARN16); r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study(); return r, sp, w, g
 def frames(r):
     """Low density structure from the silo's belt into a chest: collectors, crushers and yellow packs want it."""
-    S = Sheet2(); S.tile("fast-inserter", 69, -69, 8, use_filters=True, filters=[{"index": 1, "name": "low-density-structure", "quality": "normal", "comparator": "="}]); S.tile("passive-provider-chest", 69, -70, bar=10); r.lay(S, "a chest for the frames")
+    S = Sheet2(); S.tile("fast-inserter", 70, -67, 0, use_filters=True, filters=[{"index": 1, "name": "low-density-structure", "quality": "normal", "comparator": "="}]); S.tile("passive-provider-chest", 70, -66, bar=10); r.lay(S, "a chest for the frames")          # at 69,-70 it stood half a tile outside the robots' reach, with 500 frames in it
 def pad(r): S = Sheet2(); S.tile("cargo-landing-pad", *PAD); r.lay(S, "the landing pad")
 def battery(r):
     """The silo has its concrete, so its machine by the parts chest gives way to a battery plant: acid from the line to the space works."""
@@ -99,10 +99,13 @@ def cargo(r): return r.js(f"local s=game.surfaces.nauvis.find_entities_filtered{
 def aboard(r, load, limit=20 * MIN):
     """Robots bring a rocket its cargo, as a player orders it in the silo's window."""
     from fk.game import write as W
-    for i, n in load.items():
-        have = cargo(r).get(i, 0)
-        if have < n: f = W.carry(r.g, SILO, i, n - have, "in", name="rocket-silo", inventory="rocket_silo_attached_cargo_unit").findings; [r.say("cargo", x.msg) for x in f]
-    return r.wait(lambda: all(cargo(r).get(i, 0) >= n for i, n in load.items()), "cargo aboard", every=10 * SEC, limit=limit)
+    for i, n in load.items():                              # one thing after another: a second order to the same silo takes the first one's place (55:33: only the last item was aboard)
+        for _ in range(3):
+            have = cargo(r).get(i, 0)
+            if have >= n: break
+            f = W.carry(r.g, SILO, i, n - have, "in", name="rocket-silo", inventory="rocket_silo_attached_cargo_unit").findings; [r.say("cargo", x.msg) for x in f]
+            r.wait(lambda: cargo(r).get(i, 0) >= n, f"{n} {i} aboard", every=5 * SEC, limit=limit // 5)
+    return all(cargo(r).get(i, 0) >= n for i, n in load.items())
 def plat(r, cmd, **kv):
     """The toolkit's own platform.lua: list, state, create, launch."""
     import fk; kv = ",".join(f"['{k}']='{v}'" for k, v in kv.items()); return json.loads(r.lua(f"local ARGS={{words={{'{cmd}'}},kv={{{kv}}}}}\n" + open(os.path.join(os.path.dirname(fk.__file__), "library", "platform.lua")).read()))
