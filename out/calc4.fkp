@@ -1,0 +1,61 @@
+fkp 3 calc4
+e calc41 electric-mining-drill 161,71 S
+e calc42 electric-mining-drill 161,75
+e calc43 electric-mining-drill 164,71 S
+e calc44 electric-mining-drill 164,75
+e calc45 electric-mining-drill 167,71 S
+e calc46 electric-mining-drill 167,75
+e calc47 electric-mining-drill 170,71 S
+e calc48 electric-mining-drill 170,75
+e calc49 electric-mining-drill 173,71 S
+e calc410 electric-mining-drill 173,75
+e calc411 electric-mining-drill 176,71 S
+e calc412 electric-mining-drill 176,75
+e calc413 electric-mining-drill 179,71 S
+e calc414 electric-mining-drill 179,75
+e calc415 transport-belt 181,73 W
+e calc416 transport-belt 180,73 W
+e calc417 transport-belt 179,73 W
+e calc418 transport-belt 178,73 W
+e calc419 transport-belt 177,73 W
+e calc420 transport-belt 176,73 W
+e calc421 transport-belt 175,73 W
+e calc422 transport-belt 174,73 W
+e calc423 transport-belt 173,73 W
+e calc424 transport-belt 172,73 W
+e calc425 transport-belt 171,73 W
+e calc426 transport-belt 170,73 W
+e calc427 transport-belt 169,73 W
+e calc428 transport-belt 168,73 W
+e calc429 transport-belt 167,73 W
+e calc430 transport-belt 166,73 W
+e calc431 transport-belt 165,73 W
+e calc432 transport-belt 164,73 W
+e calc433 transport-belt 163,73 W
+e calc434 transport-belt 162,73 W
+e calc435 transport-belt 161,73 W
+e calc436 transport-belt 160,73 W
+e calc437 transport-belt 159,73 S
+e calc438 transport-belt 159,74 S
+e calc439 transport-belt 159,75 S
+e calc440 transport-belt 159,76 S
+e calc441 transport-belt 159,77 S
+e calc442 transport-belt 159,78 S
+e calc443 transport-belt 159,79 S
+e calc444 transport-belt 159,80 S
+e calc445 transport-belt 159,81 S
+e calc446 medium-electric-pole 162,69
+e calc447 medium-electric-pole 168,69
+e calc448 medium-electric-pole 174,69
+e calc449 medium-electric-pole 180,69
+e calc315 medium-electric-pole 162,78
+e calc316 medium-electric-pole 168,78
+e calc317 medium-electric-pole 174,78
+e calc318 medium-electric-pole 180,78
+w 0 copper calc447 calc446
+w 0 copper calc448 calc447
+w 0 copper calc449 calc448
+w 0 copper calc446 calc315
+w 0 copper calc447 calc316
+w 0 copper calc448 calc317
+w 0 copper calc449 calc318

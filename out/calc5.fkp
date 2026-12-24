@@ -1,0 +1,51 @@
+fkp 3 calc5
+e calc51 electric-mining-drill 151,97 S
+e calc52 electric-mining-drill 151,101
+e calc53 electric-mining-drill 154,97 S
+e calc54 electric-mining-drill 154,101
+e calc55 electric-mining-drill 157,97 S
+e calc56 electric-mining-drill 157,101
+e calc57 electric-mining-drill 160,97 S
+e calc58 electric-mining-drill 160,101
+e calc59 electric-mining-drill 163,97 S
+e calc510 electric-mining-drill 163,101
+e calc511 electric-mining-drill 166,97 S
+e calc512 electric-mining-drill 166,101
+e calc513 transport-belt 168,99 W
+e calc514 transport-belt 167,99 W
+e calc515 transport-belt 166,99 W
+e calc516 transport-belt 165,99 W
+e calc517 transport-belt 164,99 W
+e calc518 transport-belt 163,99 W
+e calc519 transport-belt 162,99 W
+e calc520 transport-belt 161,99 W
+e calc521 transport-belt 160,99 W
+e calc522 transport-belt 159,99 W
+e calc523 transport-belt 158,99 W
+e calc524 transport-belt 157,99 W
+e calc525 transport-belt 156,99 W
+e calc526 transport-belt 155,99 W
+e calc527 transport-belt 154,99 W
+e calc528 transport-belt 153,99 W
+e calc529 transport-belt 152,99 W
+e calc530 transport-belt 151,99 W
+e calc531 transport-belt 150,99 W
+e calc532 transport-belt 149,99 W
+e calc533 transport-belt 148,99
+e calc534 transport-belt 148,98
+e calc535 transport-belt 148,97
+e calc536 transport-belt 148,96
+e calc537 transport-belt 148,95
+e calc538 transport-belt 148,94
+e calc539 transport-belt 148,93
+e calc540 transport-belt 148,92
+e calc541 transport-belt 148,91
+e calc542 medium-electric-pole 152,103
+e calc543 medium-electric-pole 158,103
+e calc544 medium-electric-pole 164,103
+e feed28 medium-electric-pole 152,94
+e feed210 medium-electric-pole 158,94
+w 0 copper calc543 calc542
+w 0 copper calc544 calc543
+w 0 copper calc542 feed28
+w 0 copper calc543 feed210

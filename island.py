@@ -3,7 +3,7 @@ power can always start again. Any paste of poles nearby joins them once more: ru
 import subprocess, sys
 S = "--sim --folder .game/main".split()
 ISLAND = {(63, -56), (60, -52), (104, -51), (64, -50), (99, -48), (110, -48), (59, -45), (64, -46), (107, -46), (97, -44), (107, -41), (110, -41), (70, -40), (77, -40), (90, -40), (97, -40), (83, -37), (85, -37), (92, -36), (83, -31), (66, -51), (67, -57), (67, -60), (70, -66)}
-BASE = [((57, -57), (62, -60)), ((62, -60), (70, -60)), ((70, -60), (77, -61)), ((64, -50), (66, -51)), ((66, -51), (67, -57)), ((67, -57), (67, -60)), ((67, -60), (70, -66))]
+BASE = [((43, -57), (50, -57)), ((70, -60), (77, -61)), ((73, -68), (77, -71)), ((73, -68), (70, -60)), ((57, -57), (62, -60)), ((62, -60), (70, -60)), ((70, -60), (77, -61)), ((64, -50), (66, -51)), ((66, -51), (67, -57)), ((67, -57), (67, -60)), ((67, -60), (70, -66))]
 LUA = """local s=game.surfaces.vulcanus for _,e in pairs(s.find_entities_filtered{type='electric-pole',area={{40,-80},{118,-15}}}) do for _,c in pairs(e.get_wire_connector(5,true).connections) do local o=c.target.owner if o.type=='electric-pole' then rcon.print(math.floor(e.position.x)..' '..math.floor(e.position.y)..' '..math.floor(o.position.x)..' '..math.floor(o.position.y)..' '..e.name..' '..o.name) end end end"""
 open("/tmp/isl.lua", "w").write(LUA)
 def fk(*a): return subprocess.run(["python", "-m", "fk", *a, *S], capture_output=True, text=True).stdout

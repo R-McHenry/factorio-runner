@@ -48,19 +48,18 @@ e calc346 transport-belt 159,87 S
 e calc347 transport-belt 159,88 S
 e calc348 transport-belt 159,89 S
 e calc349 medium-electric-pole 160,78
-e calc350 medium-electric-pole 159,81
 e feed29 medium-electric-pole 158,86
+e calc215 medium-electric-pole 162,86
 e calc217 medium-electric-pole 168,86
 e calc219 medium-electric-pole 174,86
 e calc221 medium-electric-pole 180,86
 w 0 copper calc349 calc315
-w 0 copper calc350 calc349
-w 0 copper calc350 calc315
-w 0 copper calc350 feed29
 w 0 copper calc316 calc315
 w 0 copper calc317 calc316
 w 0 copper calc318 calc317
+w 0 copper calc315 calc215
 w 0 copper calc316 calc217
 w 0 copper calc317 calc219
 w 0 copper calc318 calc221
 w 0 copper calc349 feed29
+w 0 copper calc349 calc215

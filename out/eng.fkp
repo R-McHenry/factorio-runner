@@ -98,23 +98,23 @@ e eng96 fast-inserter 69,-63 W
 e eng97 requester-chest 68,-63 request_filters='{"sections":[{"filters":[{"comparator":"=","count":300,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
 e eng98 roboport 70,-70
 e eng99 medium-electric-pole 70,-66
-e eng100 medium-electric-pole 73,-64
-e eng101 medium-electric-pole 69,-57
-e eng102 medium-electric-pole 69,-66
-e eng103 medium-electric-pole 66,-57
-e eng104 medium-electric-pole 73,-61
-e acid83 medium-electric-pole 66,-51
+e eng100 medium-electric-pole 67,-57
+e eng101 medium-electric-pole 67,-60
+e eng102 medium-electric-pole 62,-60
+e eng103 medium-electric-pole 70,-60
+e eng104 medium-electric-pole 73,-68
+e acid86 medium-electric-pole 57,-57
 e carb18 medium-electric-pole 63,-56
-w 0 copper eng102 eng99
+w 0 copper eng101 eng100
 w 0 copper eng103 eng101
-w 0 copper eng104 eng100
-w 0 copper eng103 carb18
-w 0 copper eng100 eng99
-w 0 copper eng104 eng10
-w 0 copper eng102 eng100
-w 0 copper eng104 eng101
-w 0 copper eng103 acid83
-w 0 copper eng101 carb18
+w 0 copper eng104 eng99
+w 0 copper eng100 carb18
+w 0 copper eng102 carb18
+w 0 copper eng103 eng100
+w 0 copper eng102 eng101
+w 0 copper eng104 eng9
+w 0 copper eng102 acid86
+w 0 copper eng103 eng99
 w 0 copper eng19 eng9
 w 0 copper eng20 eng10
 w 0 copper eng29 eng19
@@ -123,5 +123,6 @@ w 0 copper eng39 eng29
 w 0 copper eng40 eng30
 w 0 copper eng49 eng39
 w 0 copper eng50 eng40
-w 0 copper eng100 eng9
+w 0 copper eng103 eng10
+w 0 copper eng104 eng10
 w 0 copper eng99 eng9

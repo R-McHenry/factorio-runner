@@ -595,14 +595,26 @@ for c in range(77, 106, 7):
 t.line("pipe", 72, H0, 107, H0); t.add("pipe", 72, H0 + 1); t.add("chemical-plant", 71, H0 + 3, "S", recipe="acid-neutralisation")
 t.line("pipe", 72, H0 + 5, 72, -58); t.line("pipe", 71, -58, 69, -58)
 t.add("fast-inserter", 69, H0 + 3, "W"); t.add("requester-chest", 68, H0 + 3, **requests({"calcite": 300})); t.add("roboport", 70, H0 - 4); t.pole(70, H0)
-for q in ((66, -51), (67, -57), (67, -60)): t.pole(*q)          # the pumps' grid
-for q in ((62, -60), (70, -60)): t.pole(*q)                          # the base's
+for q in ((67, -57), (67, -60)): t.pole(*q)          # the pumps' grid
+for q in ((62, -60), (70, -60), (73, -68)): t.pole(*q)                          # the base's
 t.write()      # after pasting: `python challenge/island.py`
+# -- 34k: big drills from the plate foundry (a thousand plates lie in store): `recipe @40,-54 foundry big-mining-drill`
+t = site.layer("bigd"); t.add("requester-chest", 40, -50, **requests({"advanced-circuit": 30, "electric-engine-unit": 30, "tungsten-carbide": 60, "electric-mining-drill": 3})); t.add("fast-inserter", 40, -51, "S"); t.write()
 # -- 34d: and a second row on the calcite, where it is rich
 c = site.layer("calc3")
 for k in range(7): c.add("electric-mining-drill", 161 + 3 * k, 80, "S"); c.add("electric-mining-drill", 161 + 3 * k, 84, "N")
 for x in range(162, 184, 6): c.pole(x, 78)
-c.belt([(181, 82), (159, 82), (159, 89)]); c.pole(160, 78); c.pole(159, 81); c.write()
+c.belt([(181, 82), (159, 82), (159, 89)]); c.pole(160, 78); c.write()
+c = site.layer("calc4")          # and the last two rich strips, north and south, when the second row was dug out after eighteen hours
+for k in range(7): c.add("electric-mining-drill", 161 + 3 * k, 71, "S"); c.add("electric-mining-drill", 161 + 3 * k, 75, "N")
+c.belt([(181, 73), (159, 73), (159, 81)])
+for x in range(162, 184, 6): c.pole(x, 69)
+c.write()
+c = site.layer("calc5")
+for k in range(6): c.add("electric-mining-drill", 151 + 3 * k, 97, "S"); c.add("electric-mining-drill", 151 + 3 * k, 101, "N")
+c.belt([(168, 99), (148, 99), (148, 91)])
+for x in range(152, 170, 6): c.pole(x, 103)
+c.write()
 # -- 34c: the shipyard: what the ship and the station are mended with
 bench("yard", {"N": ("thruster", 2), "E": ("storage-tank", 2), "S": ("assembling-machine-1", 6), "W": ("solar-panel", 20)}, {"steel-plate": 60, "processing-unit": 20, "electric-engine-unit": 10, "iron-plate": 60, "iron-gear-wheel": 20, "electronic-circuit": 60, "copper-plate": 80})
 bench("yard2", {"N": ("engine-unit", 200), "E": ("chemical-plant", 4), "S": ("steam-engine", 10), "W": ("inserter", 80)}, {"stone-brick": 20, "steel-plate": 60, "iron-gear-wheel": 200, "iron-plate": 60, "copper-plate": 200, "pipe": 100, "electronic-circuit": 40, "assembling-machine-1": 4})
