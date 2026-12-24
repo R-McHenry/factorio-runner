@@ -138,18 +138,18 @@ def works(h):
     for y in range(14, 31): h.put("stone-wall", 26, y); h.put("stone-wall", 27, y)          # a rampart: what drifts in from starboard breaks on it and not on the foundries; the hub puts it up again
     # ---- power: two fusion sets lying west to east, one plant cools for both
     P["cool"] = made(h, "cryogenic-plant", -4, 27, "fluoroketone-cooling", [(S3, 4), (E3, 4)], S); P["hot"] = []; P["cold"] = []
-    for X, Y in ((-22, 27), (7, 31)):
+    for X, Y in ((-11, 33), (7, 31)):
         h.put("fusion-reactor", X + 5, Y + 1, E, fuel=("fusion-power-cell", 50))
         for i in (0, 1): h.put("fusion-generator", X, Y + 3 * i, W); h.put("fusion-generator", X + 11, Y + 3 * i, E)
         P["hot"] += [h.ports(x, Y + 3 * i, 5, 3, d, "hot", [(-1, -3), (1, -3)]) for x, d in ((X, W), (X + 11, E)) for i in (0, 1)]
         P["cold"] += [h.ports(X + 5, Y + 1, 6, 6, E, "cold", [(-3.5, 1.5), (3.5, 1.5), (-3.5, -1.5), (3.5, -1.5)])]
     # what wakes the plants in orbit: four solar panels, and barrels of coolant emptied into the cold side (the empties go overboard)
-    P["barrel"] = made(h, "assembling-machine-3", -22, 35, "empty-fluoroketone-cold-barrel", [(S3, 1)])["cold"]; h.hand(-23, 36, W, name="bulk-inserter"); h.hole.add((-24, 36))
-    for x in (-18, -15, -8, -5): h.put("solar-panel", x, 36)
+    P["barrel"] = made(h, "assembling-machine-3", -20, 31, "empty-fluoroketone-cold-barrel", [(S3, 1)])["cold"]; h.hand(-21, 32, W, name="bulk-inserter"); h.hole.add((-22, 32))
+    for x, y in ((-20, 27), (-17, 27), (-14, 27), (-16, 31)): h.put("solar-panel", x, y)
     return P
 def lines(h, P, y0, n, order):
     """every pipe of the ship. The engine and the pumps first, then the nets in the order given (ship() tries orders)"""
-    x0 = -2 * n; x1 = x0 + 4 * n - 1; engine(h, n, x0, y0); OX, FU = (x1 + 1, y0 - 1), (-11, y0 - 2)
+    x0 = -2 * n; x1 = x0 + 4 * n - 1; engine(h, n, x0, y0); OX, FU = (x1 + 1, y0 - 1), (-16, y0 - 2)
     h.pipes("ox", [(x1 + 1, y0 + 1)])
     for x, y in (OX, FU): h.put("pump", x, y, S)
     h.put("substation", FU[0] + 2, FU[1]); h.put("substation", OX[0] + 1, OX[1])          # the pumps hang on a wire from the hub, which reaches no further
@@ -183,5 +183,5 @@ if __name__ == "__main__":
     os.makedirs("out", exist_ok=True); open("out/ship.txt", "w").write(h.string())
     # stage 1: the whole floor, the power plants and what starts them, the bays; the rest is pasted once the plants run
     keep = ("fusion-reactor", "fusion-generator", "substation", "solar-panel", "cargo-bay")
-    one = lambda e: e["name"] in keep or e.get("recipe") in ("fluoroketone-cooling", "empty-fluoroketone-cold-barrel") or e["position"] == dict(x=-22.5, y=36.5) or (e["name"].startswith("pipe") and h.net.get((int(e["position"]["x"] // 1), int(e["position"]["y"] // 1))) in ("hot", "cold"))
+    one = lambda e: e["name"] in keep or e.get("recipe") in ("fluoroketone-cooling", "empty-fluoroketone-cold-barrel") or e["position"] == dict(x=-20.5, y=32.5) or (e["name"].startswith("pipe") and h.net.get((int(e["position"]["x"] // 1), int(e["position"]["y"] // 1))) in ("hot", "cold"))
     alls = h.ents; h.ents = [e for e in alls if one(e)]; open("out/stage1.txt", "w").write(h.string()); print("stage 1:", len(h.ents), "pieces")

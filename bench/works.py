@@ -7,6 +7,7 @@ STOCK = {"iron-ore": 400, "copper-ore": 150, "carbon": 400, "sulfur": 400, "ice"
          "space-platform-foundation": 1500, "repair-pack": 3000, "turbo-transport-belt": 600, "pipe": 400, "pipe-to-ground": 100, "turbo-underground-belt": 10, "turbo-splitter": 10}
 SPARE = {"thruster": 40, "railgun-turret": 40, "rocket-turret": 40, "gun-turret": 100, "bulk-inserter": 150, "fast-inserter": 50, "stack-inserter": 50, "asteroid-collector": 30, "beacon": 40, "speed-module-3": 150, "productivity-module-3": 100, "efficiency-module-3": 10, "fusion-generator": 15, "fusion-reactor": 4,
          "assembling-machine-3": 50, "crusher": 20, "foundry": 60, "stone-wall": 300, "substation": 50, "pump": 10, "long-handed-inserter": 10, "chemical-plant": 10, "cryogenic-plant": 10, "solar-panel": 10}
+STOCK |= {"fluoroketone-cold-barrel": 200, "fusion-power-cell": 50}
 START = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="ship" then p=q end end local s=p.surface local h=p.hub
 for k,v in pairs(helpers.json_to_table('%s')) do local c=h.get_inventory(1).insert{name=k,count=v,quality="legendary"} if c<v then rcon.print("wires no room for "..k..": "..(v-c)) end end
 for _,e in pairs(s.find_entities_filtered{name="fusion-reactor"}) do e.get_fuel_inventory().insert{name="fusion-power-cell",count=50} e.insert_fluid{name="fluoroketone-cold",amount=1000} end
@@ -28,6 +29,7 @@ for _,e in pairs(s.find_entities_filtered{name="crusher"}) do local i=e.get_inve
 local bl={} for _,e in pairs(s.find_entities_filtered{type="transport-belt",area={{-22,-10},{-13,11}}}) do for _,l in pairs(e.get_transport_line(1).get_contents()) do bl[l.name]=(bl[l.name] or 0)+l.count end for _,l in pairs(e.get_transport_line(2).get_contents()) do bl[l.name]=(bl[l.name] or 0)+l.count end end rcon.print("on west belts "..serpent.line(bl))
 for _,e in pairs(s.find_entities_filtered{name={"thruster"}}) do local c=e.get_fluid_contents() rcon.print("thruster "..serpent.line(c)) break end
 rcon.print("v "..math.floor(p.speed*60).." d "..p.distance.." damaged "..#p.damaged_tiles)'''
+TEND = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../start/tend.lua')).read()
 COOLANT = r'''for _,p in pairs(game.forces.player.platforms) do if p.name=='ship' then local n=0 for _,e in pairs(p.surface.find_entities_filtered{name='fusion-reactor'}) do n=n+e.insert_fluid{name='fluoroketone-cold',amount=1000} end rcon.print('coolant '..n) end end'''
 MW = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="ship" then p=q end end if not (p and p.hub) then return end local n=0 local lo=1 local b
 for _,e in pairs(p.surface.find_entities_filtered{name="substation"}) do b=b or e end for k,v in pairs(b.electric_network_statistics.output_counts) do n=n+v end
@@ -48,7 +50,8 @@ def fly(bench, string, at, limit, step, count, stat=0, hurt=os.environ.get('HURT
             m = int(os.environ["MEND"]); said = []
             for j in range(step // m): go(bench, f"{m}s"); said.append(mend(bench, string).replace("ghosts ", ""))
             out.append("mended " + ", ".join(said))
-        else: go(bench, f"{step}s")
+        else:
+            for j in range(max(1, step // 25)): go(bench, f"{step // max(1, step // 25)}s"); lua(bench, TEND, "tend")
         L = look(bench)
         if not L: out.append("no ship"); break
         r = L[0]

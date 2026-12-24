@@ -1,0 +1,7 @@
+-- the player's care in flight: fuel cells into a reactor that has few, barrels of coolant into the emptying machine while the cold side is low. Orders only; the hub carries them out from its store.
+local p for _,q in pairs(game.forces.player.platforms) do if q.hub and (q.name=="Dart" or q.name=="ship") then p=q end end if not p then return end local s=p.surface local hub=p.hub.get_inventory(1) local said={}
+local function busy(e) return #s.find_entities_filtered{type="item-request-proxy",position=e.position,radius=1}>0 end
+local function order(e,name,inv,count) if busy(e) or hub.get_item_count(name)<1 then return end s.create_entity{name="item-request-proxy",position=e.position,force=p.force,target=e,modules={{id={name=name,quality="normal"},items={in_inventory={{inventory=inv,stack=0,count=math.min(count,hub.get_item_count(name))}}}}}} said[#said+1]=name end
+local low=false for _,e in pairs(s.find_entities_filtered{name="fusion-reactor"}) do local f=e.get_fuel_inventory().get_item_count() if f<5 then order(e,"fusion-power-cell",defines.inventory.fuel,10) end if (e.get_fluid_contents()["fluoroketone-cold"] or 0)<400 then low=true end end
+if low then for _,q in pairs(s.find_entities_filtered{name="assembling-machine-3"}) do local r=q.get_recipe() if r and r.name=="empty-fluoroketone-cold-barrel" and q.get_inventory(defines.inventory.crafter_input).get_item_count()<2 then order(q,"fluoroketone-cold-barrel",defines.inventory.crafter_input,10) end end end
+rcon.print("tended "..table.concat(said,","))
