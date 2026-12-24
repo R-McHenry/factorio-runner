@@ -8,22 +8,25 @@ and free benches that each take one idea further.
 ### In the main run (real: standard map and kit, nothing created by script)
 
 `tools/run.py`. The player lays ghosts, carries fuel and picks research for 28 minutes, builds the **meristem** (one deployer,
-a few combinators, a scanner) and puts one blueprint book into it, 19 thousand characters long. After that the player only picks research.
-The base then laid itself, in run `m3` (`out/m3.log`, `out/m3.svg`):
+a few combinators, a scanner) and puts one blueprint book into it, 40 thousand characters long. After that the player only picks research.
 
-| game minute | the meristem laid |
-|---|---|
-| 29 to 36 | iron, circuits, gears, furnaces; the brains of mines and smelters |
-| 45 to 49 | packs, labs' brains, two roboports, a second coal row |
-| 90 to 98 | a second iron mine and smelter (after a wait for poles), steel |
-| 98 to 104 | pumpjacks, bricks, refinery, chemical plants |
-| 128 to 145 | plastic, red circuits, engines, blue packs |
-| about 300 | `construction-robotics` known, on packs it made itself |
-| 300 to 410 | makes roboports; the territory spreads by itself from 6 to 32 of them |
+| game minute | the meristem lays | run |
+|---|---|---|
+| 29 to 36 | iron, circuits, gears, furnaces; the brains of mines and smelters | m6, m7 |
+| 45 to 98 | packs, labs' brains, roboports, more coal and iron, steel, pumpjacks, refinery | m6, m7 |
+| 118 to 122 | red circuits, engines; assemblers 2 run through the pack organ by themselves | m6, m7 |
+| 134 | blue packs | m6, m7 |
+| 163 | benches and circuit makers get assemblers 2 | m6, m7 |
+| 213 | `construction-robotics` known; the base makes its first roboport | m6, m7 |
+| 222 | the robot works: heavy oil, lubricant, acid, batteries, electric engines | m6, m7 |
+| from 230 | the lap: chests, turrets, poles, roboports, frames, robots, round and round | m6, m7 |
+| 375 / 442 | 15 / 25 roboports, 130 / 150 logistic robots of the kit's 50, all made by itself (`out/map_m7.svg`) | m7 |
 
-At minute 410: 47 technologies, 4379 red and 3921 green packs, 83 drills, 32 furnaces, 44 assemblers, 24 labs, 165 deployers.
-Not done there: no turrets, though the territory comes near nests (none has attacked). No science beyond blue.
-Run `m4` is the same tape with shorter waits (resumed once from its own save): blue packs laid at minute 137, 59 technologies and 21 roboports at 420 (`out/m4.svg`).
+`m6` and `m7` were played from the kit to minute 125 or so and then resumed from their own saves whenever the tape was mended, so no one of them
+is a run in one piece with the last tape. **`m8` is**: see below.
+Earlier runs, kept for their curves: `m3` (one piece, first tape: blue packs 145, `construction-robotics` 300, 32 roboports at 410), `m4`.
+
+By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. The page "iron C" answers that in `m8`.
 
 ### On free benches (things, research or a map given by script)
 
@@ -97,15 +100,20 @@ What stops growth, in the order it was met
 | replicator | logistic robots, all in the air | each cell brings 50: twice as fast |
 | tissue | circuits held by too many malls; robots; cable; stone | malls only when circuits are short |
 | main run | poles, then packs, then the kit's 50 robots | robot works |
+| main run, later | red circuits; then the first iron row was dug out | two benches for red circuits; a third row |
 
 Order
 - *The mall must know the first bill, and the last.* The meristem waited for 8 drills while the mall stopped at 4. After the last page the
   territory needed 13 poles and the mall stopped at 12: the tape now ends with a standing order.
 - *Look at unlocks.* Chemical plants come only once a pumpjack has drawn crude, so wells and works are two pages.
 - *A bench cannot make what its own page needs.* Move the trade one page earlier.
+- *Waiting for a number can be a trap.* The lap waited for 18 robots while the territory took ten from under it and the frames were gone. Such a page
+  also goes on when its raw material is spent.
+- *A page that waits must not already have stopped the bench it waits for.*
 
 Benches (assemblers whose recipe changes)
-- An inserter that holds the old thing never lets go: the page before stops the bench.
+- An inserter that holds the old thing never lets go. Stopping the bench a page earlier mostly helps; what always helps is the knife: it orders
+  out the hands of the bench (signal-I), and the next page lays new ones.
 - Leftovers fill the output chest, and then no new recipe is taken. Robots empty storage chests before provider chests, so the makers
   of gears and circuits must be limited by the whole stock.
 
@@ -119,11 +127,12 @@ Traps
 
 `python` 3.12 in the toolkit folder, `cd challenge/tools`:
 
-    ./bg.sh m4 420                      # the main run from the kit; lines in /tmp/m4.log, a row a minute in out/m4.jsonl
-    ./bg.sh m4 420 resume p24 25        # from the save at page 24, page 25 next
+    ./bg.sh m8 900                      # the main run from the kit; lines in /tmp/m8.log, a row a minute in out/m8.jsonl
+    ./bg.sh m8 900 resume p24 25        # from the save at page 24, page 25 next
     python program.py                   # the pages, their bills
-    python map.py m4 -60 -30 120 95     # what stands, as text;  python ports.py m4   the territory, coarse
-    python chart.py m4                  # out/m4.svg
+    python map.py m8 -60 -30 120 95     # what stands, as text;  python ports.py m8   the territory, coarse
+    python draw.py m8 "title"           # what stands, drawn: out/map_m8.svg
+    python chart.py m8                  # out/m8.svg
     ./job.sh rep replicator.py 120      # a bench in the background, lines in /tmp/rep.log
 
 `mod/` is packed by `g.py`; `designs/plant.fk` + `tools/make_plant.py` give the reactor (`out/plant.fkp`).
