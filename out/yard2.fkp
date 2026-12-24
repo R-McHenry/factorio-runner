@@ -1,0 +1,21 @@
+fkp 3 yard2
+e yard21 requester-chest 7,15 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"pipe","quality":"normal"},{"comparator":"=","count":40,"index":4,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":4,"index":5,"name":"assembling-machine-1","quality":"normal"}],"index":1}]}'
+e yard22 assembling-machine-2 7,12 recipe=engine-unit
+e yard23 inserter 7,14 S
+e yard24 inserter 5,12 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"engine-unit","type":"item"}}'
+e yard25 assembling-machine-2 10,15 recipe=chemical-plant
+e yard26 inserter 8,15 W
+e yard27 inserter 10,17 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"chemical-plant","type":"item"}}'
+e yard28 assembling-machine-2 7,18 recipe=assembling-machine-2
+e yard29 inserter 7,16
+e yard210 inserter 9,18 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+e yard211 assembling-machine-2 4,15 recipe=engine-unit
+e yard212 inserter 6,15 E
+e yard213 inserter 4,13 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"engine-unit","type":"item"}}'
+e yard214 passive-provider-chest 10,18
+e yard215 passive-provider-chest 4,12
+e yard216 medium-electric-pole 5,13
+e yard217 medium-electric-pole 9,17
+e mall351 medium-electric-pole 0,20
+w 0 copper yard217 yard216
+w 0 copper yard216 mall351

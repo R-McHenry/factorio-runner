@@ -1,0 +1,23 @@
+fkp 3 yard
+e yard1 requester-chest -18,-14 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":60,"index":4,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":20,"index":5,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":60,"index":6,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":80,"index":7,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e yard2 assembling-machine-2 -18,-17 recipe=thruster
+e yard3 inserter -18,-15 S
+e yard4 inserter -20,-17 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"thruster","type":"item"}}'
+e yard5 assembling-machine-2 -15,-14 recipe=storage-tank
+e yard6 inserter -17,-14 W
+e yard7 inserter -15,-12 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"storage-tank","type":"item"}}'
+e yard8 assembling-machine-2 -18,-11 recipe=assembling-machine-1
+e yard9 inserter -18,-13
+e yard10 inserter -16,-11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e yard11 assembling-machine-2 -21,-14 recipe=solar-panel
+e yard12 inserter -19,-14 E
+e yard13 inserter -21,-16 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"solar-panel","type":"item"}}'
+e yard14 passive-provider-chest -15,-11
+e yard15 passive-provider-chest -21,-17
+e yard16 medium-electric-pole -20,-16
+e yard17 medium-electric-pole -16,-12
+e kit13 medium-electric-pole -10,-14
+e s120 medium-electric-pole -10,-8
+w 0 copper yard17 yard16
+w 0 copper yard17 kit13
+w 0 copper yard17 s120

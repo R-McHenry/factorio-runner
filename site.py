@@ -417,7 +417,7 @@ def fuel2(X, Y):
     return h
 h = fuel2(-10, 67); h.line("pipe", -7, 51, -6, 51); h.line("pipe", -8, 50, -7, 50); h.add("pipe-to-ground", -8, 51, "N"); h.add("pipe-to-ground", -8, 53, "S"); main(h, way(site, (-12, 67), (-8, 54), fluid=True)); polechain(h, (-9, 59), (-8, 63)); polechain(h, (-8, 63), (-8, 71)); h.pole(-3, 63); h.pole(-3, 71); h.write()
 # -- 23: calcite for the robots (the steam plant eats it), off the belt to the second metal works: the far chest at 151,79 ran dry and the turbines stopped
-h = site.layer("caltap"); h.add("inserter", -78, 36, "W", **filters(["calcite"])); h.add("passive-provider-chest", -77, 36); h.add("fast-inserter", -78, 34, "W", **filters(["calcite"])); h.add("passive-provider-chest", -77, 34)
+h = site.layer("caltap"); h.add("inserter", -78, 36, "W", **filters(["calcite"]), **below("calcite", 400)); h.add("passive-provider-chest", -77, 36); h.add("fast-inserter", -78, 34, "W", **filters(["calcite"]), **below("calcite", 400)); h.add("passive-provider-chest", -77, 34)
 h.pole(-77, 35); polechain(h, (-59, 40), (-77, 35)); h.write()
 # -- 24: calcite in earnest: the first drills stood on the edge of the field and dug it out in thirty hours
 c = site.layer("calc2"); drills(c, 161, 7, 90, 0); c.belt([(181, 90), (159, 90)]); c.write()
@@ -533,5 +533,13 @@ h.pole(-18, -53)
 h.add("inserter", -17, -53, "N", **below("stone", 1500)); h.add("requester-chest", -17, -54, **requests({"steel-plate": 100}))     # a slow hand, and only for want of stone: a fast one filled the belt and the melters stood on their stone
 h.add("fast-inserter", -29, -46, "E", **filters(["stone"]), **below("stone", 3000)); h.add("passive-provider-chest", -30, -46)
 h.write()
+# -- 34d: and a second row on the calcite, where it is rich
+c = site.layer("calc3")
+for k in range(7): c.add("electric-mining-drill", 161 + 3 * k, 80, "S"); c.add("electric-mining-drill", 161 + 3 * k, 84, "N")
+for x in range(162, 184, 6): c.pole(x, 78)
+c.belt([(181, 82), (159, 82), (159, 89)]); c.pole(160, 78); c.pole(159, 81); c.write()
+# -- 34c: the shipyard: what the ship and the station are mended with
+bench("yard", {"N": ("thruster", 2), "E": ("storage-tank", 2), "S": ("assembling-machine-1", 6), "W": ("solar-panel", 20)}, {"steel-plate": 60, "processing-unit": 20, "electric-engine-unit": 10, "iron-plate": 60, "iron-gear-wheel": 20, "electronic-circuit": 60, "copper-plate": 80})
+bench("yard2", {"N": ("engine-unit", 200), "E": ("chemical-plant", 4), "S": ("assembling-machine-2", 6), "W": ("engine-unit", 200)}, {"steel-plate": 40, "iron-gear-wheel": 40, "pipe": 60, "electronic-circuit": 40, "assembling-machine-1": 4})
 # -- 35: a battery against the demolisher whose strip lies along our west side (number 4): guns at the border, each laid with its rounds. A hundred at damage 4 kill one in seven seconds (bench_guns.py)
 battery("battle4", flat(-88, -88, 140, (-94, -94, -70, -56)))

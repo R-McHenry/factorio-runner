@@ -1,0 +1,66 @@
+fkp 3 calc3
+e calc31 electric-mining-drill 161,80 S
+e calc32 electric-mining-drill 161,84
+e calc33 electric-mining-drill 164,80 S
+e calc34 electric-mining-drill 164,84
+e calc35 electric-mining-drill 167,80 S
+e calc36 electric-mining-drill 167,84
+e calc37 electric-mining-drill 170,80 S
+e calc38 electric-mining-drill 170,84
+e calc39 electric-mining-drill 173,80 S
+e calc310 electric-mining-drill 173,84
+e calc311 electric-mining-drill 176,80 S
+e calc312 electric-mining-drill 176,84
+e calc313 electric-mining-drill 179,80 S
+e calc314 electric-mining-drill 179,84
+e calc315 medium-electric-pole 162,78
+e calc316 medium-electric-pole 168,78
+e calc317 medium-electric-pole 174,78
+e calc318 medium-electric-pole 180,78
+e calc319 transport-belt 181,82 W
+e calc320 transport-belt 180,82 W
+e calc321 transport-belt 179,82 W
+e calc322 transport-belt 178,82 W
+e calc323 transport-belt 177,82 W
+e calc324 transport-belt 176,82 W
+e calc325 transport-belt 175,82 W
+e calc326 transport-belt 174,82 W
+e calc327 transport-belt 173,82 W
+e calc328 transport-belt 172,82 W
+e calc329 transport-belt 171,82 W
+e calc330 transport-belt 170,82 W
+e calc331 transport-belt 169,82 W
+e calc332 transport-belt 168,82 W
+e calc333 transport-belt 167,82 W
+e calc334 transport-belt 166,82 W
+e calc335 transport-belt 165,82 W
+e calc336 transport-belt 164,82 W
+e calc337 transport-belt 163,82 W
+e calc338 transport-belt 162,82 W
+e calc339 transport-belt 161,82 W
+e calc340 transport-belt 160,82 W
+e calc341 transport-belt 159,82 S
+e calc342 transport-belt 159,83 S
+e calc343 transport-belt 159,84 S
+e calc344 transport-belt 159,85 S
+e calc345 transport-belt 159,86 S
+e calc346 transport-belt 159,87 S
+e calc347 transport-belt 159,88 S
+e calc348 transport-belt 159,89 S
+e calc349 medium-electric-pole 160,78
+e calc350 medium-electric-pole 159,81
+e feed29 medium-electric-pole 158,86
+e calc217 medium-electric-pole 168,86
+e calc219 medium-electric-pole 174,86
+e calc221 medium-electric-pole 180,86
+w 0 copper calc349 calc315
+w 0 copper calc350 calc349
+w 0 copper calc350 calc315
+w 0 copper calc350 feed29
+w 0 copper calc316 calc315
+w 0 copper calc317 calc316
+w 0 copper calc318 calc317
+w 0 copper calc316 calc217
+w 0 copper calc317 calc219
+w 0 copper calc318 calc221
+w 0 copper calc349 feed29
