@@ -1,7 +1,7 @@
 # the second ship, Wren: she smelts and presses her own rounds out of the asteroids and makes space science over Fulgora
 from p13
 paste out/s21_poles.fkp @0,0 ghosts
-game --file lua/first.lua repair-pack landfill steel-plate-productivity effect-transmission
+game --file lua/first.lua repair-pack stone-wall military-2 military-science-pack landfill steel-plate-productivity effect-transmission
 [ # her parts: floor is the long one, twenty steel to a tile
   decon -57,-102,-55,-97
   paste out/_m_floor2.fkp @0,0 ghosts
@@ -47,7 +47,7 @@ game --file lua/first.lua repair-pack landfill steel-plate-productivity effect-t
   parts2: warn "guns and machines are in stock"
   when done w
   paste out/_m_pierce.fkp @0,0 ghosts               # for the voyages: a benched flight on these arrived whole, on plain rounds she lost her bow
-  when have piercing-rounds-magazine >= 1000
+  when have piercing-rounds-magazine >= 600
   paste out/_m_turret2.fkp @0,0 ghosts
   when have gun-turret >= 8 and have steel-chest >= 26
   paste out/_m_rchest.fkp @0,0 ghosts

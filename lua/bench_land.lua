@@ -1,0 +1,7 @@
+-- BENCH ONLY: Wren's hold over Nauvis with everything for the outpost, free
+local f=game.forces.player
+for _,t in pairs{'physical-projectile-damage-2','weapon-shooting-speed-2','space-science-pack','automation-2','gun-turret','military-2','stone-wall','logistic-system','advanced-material-processing-2','military-science-pack','utility-science-pack','electromagnetic-science-pack','planet-discovery-vulcanus'} do if f.technologies[t] then f.technologies[t].research_recursive() end end
+f.unlock_space_platforms() local p=f.create_space_platform{name='wren',planet='nauvis',starter_pack='space-platform-starter-pack'} p.apply_starter_pack()
+local h=p.hub.get_inventory(defines.inventory.hub_main)
+for k,n in pairs{spidertron=1,['cargo-landing-pad']=1,roboport=6,['big-electric-pole']=8,['medium-electric-pole']=46,['storage-chest']=4,['solar-panel']=8,['offshore-pump']=1,pipe=10,boiler=3,['steam-engine']=6,inserter=44,['requester-chest']=24,['passive-provider-chest']=31,['electric-mining-drill']=21,['gun-turret']=10,['electric-furnace']=6,['assembling-machine-2']=6,lab=6,['rocket-fuel']=40,['logistic-robot']=50,['construction-robot']=30,['firearm-magazine']=1200} do local g=h.insert{name=k,count=n} if g<n then rcon.print('short '..k..g) end end
+for i=1,#h do local s=h[i] if s.valid_for_read and s.name=='spidertron' then s.create_grid() for _,e in pairs{'fission-reactor-equipment','personal-roboport-equipment','personal-roboport-equipment'} do s.grid.put{name=e} end end end

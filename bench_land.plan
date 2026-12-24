@@ -1,0 +1,26 @@
+# the landing on Nauvis: Wren drops the spidertron, it builds the pad and the first roboport out of its trunk, robots do the rest
+from start
+game --file lua/bench_land.lua
+
+on dropa repeat 1m when stands spidertron < 1 do game --file spider.lua drop platform=wren x=3 y=53 spiders=1 construction-robot=25 cargo-landing-pad=1 roboport=1 big-electric-pole=1 storage-chest=4 solar-panel=8 medium-electric-pole=4
+on depl repeat 1m when stands spidertron < 1 do game --file spider.lua deploy surface=nauvis x=3 y=53 radius=8 label=kit-spider
+[
+  when stands spidertron >= 1
+  at +1m
+  game --file spider.lua go 10,49
+  n0: paste out/n0_seed.fkp @0,0 ghosts force on nauvis
+  game --file spider.lua empty x=3 y=52 radius=8
+  when built n0
+  request @22,45 cargo-landing-pad roboport=5 big-electric-pole=7 medium-electric-pole=40 offshore-pump=1 pipe=10 boiler=3 steam-engine=6 inserter=40 requester-chest=23 passive-provider-chest=30 electric-mining-drill=20 gun-turret=8 electric-furnace=5 assembling-machine-2=5 lab=6 rocket-fuel=40 logistic-robot=50 construction-robot=30 firearm-magazine=200 on nauvis
+  when built n0
+  at +2m
+  carry logistic-robot 50 in @8,43 --name roboport on nauvis
+  carry construction-robot 5 in @8,43 --name roboport on nauvis
+  n1a: paste out/n1a_steam.fkp @0,0 ghosts force on nauvis
+  when built n1a
+  at +3m
+  n1b: paste out/n1b_works.fkp @0,0 ghosts force on nauvis
+  when built n1b
+  save p16a
+]
+end +600m

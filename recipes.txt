@@ -16,6 +16,7 @@ electric-mining-drill: iron-plate 10, iron-gear-wheel 5, electronic-circuit 3 ->
 electromagnetic-plant: steel-plate 50, processing-unit 50, holmium-plate 150, refined-concrete 50 -> 1 in 10 s
 fast-inserter: iron-plate 2, electronic-circuit 2, inserter 1 -> 1 in 0.5 s
 firearm-magazine: iron-plate 4 -> 1 in 1 s
+flying-robot-frame: steel-plate 1, battery 2, electronic-circuit 3, electric-engine-unit 1 -> 1 in 20 s
 foundry: steel-plate 50, electronic-circuit 30, tungsten-carbide 50, refined-concrete 20, lubricant 20 -> 1 in 10 s
 grenade: coal 10, iron-plate 5 -> 1 in 8 s
 gun-turret: iron-plate 20, copper-plate 10, iron-gear-wheel 10 -> 1 in 8 s

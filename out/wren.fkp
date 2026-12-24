@@ -18,16 +18,16 @@ w 0 copper P_2_-5 P_4_0
 w 0 copper P_5_-10 P_7_-5
 e k1 crusher -1,-7 recipe=metallic-asteroid-crushing
 e k2 asteroid-collector -2,-11 chunk-filter='["metallic-asteroid-chunk"]'
-e k3 inserter -2,-9 circuit_condition='{"first_signal":{"name":"iron-ore"},"comparator":"<","constant":300}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e k4 inserter -2,-5 S circuit_condition='{"first_signal":{"name":"iron-ore"},"comparator":"<","constant":300}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e k3 inserter -2,-9 circuit_condition='{"first_signal":{"name":"iron-ore"},"comparator":"<","constant":200}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e k4 inserter -2,-5 S circuit_condition='{"first_signal":{"name":"iron-ore"},"comparator":"<","constant":200}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
 e k5 fast-inserter -1,-5
 e k6 crusher 1,-7 recipe=carbonic-asteroid-crushing
 e k7 asteroid-collector 1,-11 chunk-filter='["carbonic-asteroid-chunk"]'
-e k8 inserter 0,-9 circuit_condition='{"first_signal":{"name":"carbon"},"comparator":"<","constant":200}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e k9 inserter 1,-5 S circuit_condition='{"first_signal":{"name":"carbon"},"comparator":"<","constant":200}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e k8 inserter 0,-9 circuit_condition='{"first_signal":{"name":"carbon"},"comparator":"<","constant":100}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e k9 inserter 1,-5 S circuit_condition='{"first_signal":{"name":"carbon"},"comparator":"<","constant":100}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
 e k10 inserter 0,-5
 e k11 assembling-machine-2 -4,-7 recipe=firearm-magazine
-e k12 fast-inserter -4,-5 S circuit_condition='{"first_signal":{"name":"firearm-magazine"},"comparator":"<","constant":2500}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e k12 fast-inserter -4,-5 S circuit_condition='{"first_signal":{"name":"firearm-magazine"},"comparator":"<","constant":1600}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e k13 inserter -3,-5
 e k14 fast-inserter 3,-5 S filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","index":2,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
 e k15 transport-belt 3,-6
@@ -69,10 +69,10 @@ e k50 inserter -9,-10 S
 e k51 gun-turret -10,-11
 e k52 inserter -11,-10 S
 e k53 electric-furnace 6,-3
-e k54 inserter 4,-3 W circuit_condition='{"first_signal":{"name":"iron-ore"},"comparator":">","constant":80}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e k54 inserter 4,-3 W circuit_condition='{"first_signal":{"name":"iron-plate"},"comparator":"<","constant":400}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
 e k55 inserter 4,-2 E
 e k56 electric-furnace -7,-3
-e k57 inserter -5,-3 E circuit_condition='{"first_signal":{"name":"iron-ore"},"comparator":">","constant":80}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e k57 inserter -5,-3 E circuit_condition='{"first_signal":{"name":"iron-plate"},"comparator":"<","constant":400}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
 e k58 inserter -5,-2 W
 e k59 gun-turret 6,0
 e k60 inserter 4,-1 W filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","index":2,"name":"firearm-magazine","quality":"normal"}]' use_filters=true

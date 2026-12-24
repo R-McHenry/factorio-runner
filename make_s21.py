@@ -22,3 +22,4 @@ if __name__ == "__main__":
     shop("schest", 2, "steel-chest", 80); shop("turret2", 4, "gun-turret", 14); shop("engine", 3, "steam-engine", 6); shop("rchest", 4, "requester-chest", 26); shop("pchest", 4, "passive-provider-chest", 34); shop("stchest", 4, "storage-chest", 6)
     shop("ins", 2, "inserter", 80, times=4); shop("solar2", 3, "solar-panel", 10)
     shop("pierce", 4, "piercing-rounds-magazine", 1000, times=10, bar=10); shop("pad", 2, "cargo-landing-pad", 1, times=1); shop("crobot", 4, "construction-robot", 40); shop("belt", 4, "transport-belt", 100)
+    shop("frame", 2, "flying-robot-frame", 40)
