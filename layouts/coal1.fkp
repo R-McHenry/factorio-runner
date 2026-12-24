@@ -3,7 +3,6 @@ inst b literal origin 0,0 rot 0
 w 0 copper b/15 b/16
 w 0 copper b/15 b/161
 w 0 copper b/16 b/17
-w 0 copper b/16 b/162
 e b/1 electric-mining-drill 37,48 S
 e b/2 electric-mining-drill 37,52
 e b/3 electric-mining-drill 40,48 S
@@ -165,4 +164,3 @@ e b/158 underground-belt -26,52 E ug=out
 e b/159 transport-belt -25,52 S
 e b/160 transport-belt -25,53 S
 e b/161 medium-electric-pole 34,52
-e b/162 medium-electric-pole 49,45

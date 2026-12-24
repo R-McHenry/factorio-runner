@@ -27,7 +27,7 @@ def electric(n):
     s = (CAT[n].get("energy") or {}).get("source"); return s == "electric" and n not in POLE
 class World:
     def __init__(self):
-        self.occ = {}; self.poles = {}; self.layers = {}; self.soft = set()
+        self.occ = {}; self.poles = {}; self.layers = {}; self.soft = set(); self.done = {'kit'}
     def layer(self, name): l = Layer(self, name); self.layers[name] = l; return l
     def free(self, c): return c not in self.occ
 W = World()
@@ -144,10 +144,16 @@ class Layer:
         if others and mine and guard >= 200: print(f"  {self.name}: poles not joined")
     def write(self, name=None):
         self.link()
-        P = self.w.poles; ents = dict(self.e); own = {}
-        for a, b in self.wires:
-            for p in (a, b):
-                if P[p][1] not in ents: ents[P[p][1]] = (P[p][0], *p, "N", {}); 
+        P = self.w.poles; ents = dict(self.e); hooks = []
+        for a, b in list(self.wires):               # a standing pole is never in the file (a pasted pole keeps only the wires its file lists): hook.lua strings those
+            if P[a][1] not in ents or P[b][1] not in ents: hooks.append((a, b)); self.wires.remove((a, b))
+        hooks = list(dict.fromkeys(hooks))
+        have = {q for h in hooks for q in h}; extra = 0      # some more ways in, so that one lost pole does not cut the layer off
+        for p in [p for p, v in P.items() if v[2] == self.name]:
+            for q, v in P.items():
+                if v[2] != self.name and extra < 3 and p not in have and q not in have and math.dist(p, q) <= min(POLE[P[p][0]][1], POLE[v[0]][1]) and v[2] in self.w.done: hooks.append((p, q)); have |= {p, q}; extra += 1
+        self.w.done.add(self.name)
+        open(os.path.join(OUT, (name or self.name) + ".hook"), "w").write(" ".join(f"{a[0]},{a[1]}:{b[0]},{b[1]}" for a, b in hooks))
         ks = {k: f"b/{i+1}" for i, k in enumerate(ents)}
         L = [f"fkp 3 {name or self.name}", "inst b literal origin 0,0 rot 0"]
         def key(p): return ks[P[p][1]]
@@ -163,8 +169,8 @@ class Layer:
                 s += f" {q}=" + (shlex.quote(v) if any(ch in v for ch in " \"'\\#{}[]") else v)
             L.append(s)
         p = os.path.join(OUT, (name or self.name) + ".fkp"); open(p, "w").write("\n".join(L) + "\n")
-        ex = [(a, b, P[b][2]) for a, b in self.wires if P[b][2] != self.name] + [(b, a, P[a][2]) for a, b in self.wires if P[a][2] != self.name]
-        if ex: print(f"  {self.name} hooks on:", *(f"{a}-{b} {n}" for a, b, n in ex[:4]))
+        ex = [f"{a}-{b}" for a, b in hooks for q in (a, b) if P[q][2] != self.name and P[q][2] not in self.w.done]
+        if ex: print(f"  {self.name} HOOKS ON WHAT IS NOT WRITTEN YET:", *ex)
         un = self.uncovered()
         if un: print(f"  {self.name}: {len(un)} without power, e.g.", [self.e[k][:3] for k in un[:4]])
         cnt = defaultdict(int)

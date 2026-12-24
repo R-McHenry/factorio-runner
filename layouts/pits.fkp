@@ -2,7 +2,6 @@ fkp 3 pits
 inst b literal origin 0,0 rot 0
 w 0 copper b/25 b/26
 w 0 copper b/25 b/27
-w 0 copper b/27 b/28
 e b/1 burner-mining-drill -11,66 S
 e b/2 stone-furnace -10,69
 e b/3 burner-mining-drill -6,66 S
@@ -30,4 +29,3 @@ e b/24 burner-mining-drill 49,41 W
 e b/25 medium-electric-pole -9,69
 e b/26 medium-electric-pole -7,77
 e b/27 medium-electric-pole -13,68
-e b/28 medium-electric-pole -21,64

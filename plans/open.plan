@@ -3,14 +3,19 @@ from start
 [ at 5s
   game --file ../../fk/library/spider.lua go 30,-50
 ]
-paste ../layouts/hubs.fkp @0,0 ghosts
-[ paste ../layouts/plantpoles.fkp @0,0 ghosts
+plantpoles: paste ../layouts/plantpoles.fkp @0,0 ghosts
+game --file ../lua/hook.lua 0,7:8,11
+hubs: paste ../layouts/hubs.fkp @0,0 ghosts
+game --file ../lua/hook.lua -6,13:0,7 24,5:21,13
+[
   heat: paste ../layouts/plant.fkp @0,0 ghosts
   when built heat
   at +5m
   legs: paste ../layouts/ports1.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 3,22:-3,21 -5,28:-3,21 29,14:21,13
   when built legs and made stone-furnace >= 12
   pits: paste ../layouts/pits.fkp @0,0 ghosts
+  game --file ../lua/hook.lua -13,68:-21,64
   when built pits
   carry coal 5 in @-11,66 --name burner-mining-drill
   carry coal 3 in @-10,69 --name stone-furnace
@@ -27,20 +32,20 @@ paste ../layouts/hubs.fkp @0,0 ghosts
   carry coal 5 in @46,40 --name burner-mining-drill
   carry coal 5 in @49,41 --name burner-mining-drill
 ]
-[ paste ../layouts/m_cable.fkp @0,0 ghosts
-  paste ../layouts/m_circuit.fkp @0,0 ghosts
-  paste ../layouts/m_kiln.fkp @0,0 ghosts
+[ m_cable: paste ../layouts/m_cable.fkp @0,0 ghosts
+  m_circuit: paste ../layouts/m_circuit.fkp @0,0 ghosts
+  m_kiln: paste ../layouts/m_kiln.fkp @0,0 ghosts
   when made stone-furnace >= 16
   decon 22,1,24,3
-  paste ../layouts/m_gear.fkp @0,0 ghosts
+  m_gear: paste ../layouts/m_gear.fkp @0,0 ghosts
   when made electronic-circuit >= 14 and made iron-gear-wheel >= 11
   decon 28,1,30,3
-  paste ../layouts/m_labmake.fkp @0,0 ghosts
+  m_labmake: paste ../layouts/m_labmake.fkp @0,0 ghosts
   when made lab >= 1
   decon 25,-15,27,-12
   at +15s
-  paste ../layouts/m_lab.fkp @0,0 ghosts
-  paste ../layouts/m_red.fkp @0,0 ghosts
+  m_lab: paste ../layouts/m_lab.fkp @0,0 ghosts
+  m_red: paste ../layouts/m_red.fkp @0,0 ghosts
   research automation electric-mining-drill
   when research automation
   decon 28,-12,30,-10
@@ -56,16 +61,22 @@ paste ../layouts/hubs.fkp @0,0 ghosts
   c4: paste ../layouts/m_kiln.fkp @0,0 ghosts
   when built c4
   h4: paste ../layouts/hub4.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 45,6:45,14
   e1: paste ../layouts/coal0.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 49,45:43,39
   when built e1
   s1: paste ../layouts/stone1.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 54,1:46,5
   when built s1 and built h4
   save opened
   i1: paste ../layouts/iron1.fkp @0,0 ghosts
+  game --file ../lua/hook.lua -21,72:-21,64 11,48:3,48
   k1: paste ../layouts/coal1.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 49,49:49,45
   when built i1 and built k1
   save ironed
   u1: paste ../layouts/copper1.fkp @0,0 ghosts
+  game --file ../lua/hook.lua -43,23:-36,18
   when built u1
   decon -5,9,-5,19
   decon -10,14,-6,14

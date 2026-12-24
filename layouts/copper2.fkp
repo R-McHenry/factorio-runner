@@ -1,15 +1,7 @@
 fkp 3 copper2
 inst b literal origin 0,0 rot 0
-w 0 copper b/73 b/178
-w 0 copper b/74 b/179
-w 0 copper b/75 b/180
-w 0 copper b/76 b/181
-w 0 copper b/77 b/182
-w 0 copper b/78 b/183
 w 0 copper b/140 b/141
-w 0 copper b/140 b/184
 w 0 copper b/141 b/142
-w 0 copper b/177 b/184
 e b/1 inserter -24,33 S
 e b/2 stone-furnace -23,32
 e b/3 inserter -24,30 S
@@ -187,10 +179,3 @@ e b/174 underground-belt -26,32 E ug=out
 e b/175 transport-belt -25,32 S
 e b/176 transport-belt -25,33 S
 e b/177 small-electric-pole -59,34
-e b/178 medium-electric-pole -21,28
-e b/179 medium-electric-pole -13,28
-e b/180 medium-electric-pole -5,28
-e b/181 medium-electric-pole 3,28
-e b/182 medium-electric-pole 11,28
-e b/183 medium-electric-pole 19,28
-e b/184 medium-electric-pole -58,27

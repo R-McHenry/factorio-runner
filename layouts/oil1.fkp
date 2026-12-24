@@ -1,9 +1,7 @@
 fkp 3 oil1
 inst b literal origin 0,0 rot 0
 w 0 copper b/92 b/95
-w 0 copper b/92 b/98
 w 0 copper b/93 b/94
-w 0 copper b/93 b/99
 w 0 copper b/95 b/96
 w 0 copper b/95 b/97
 e b/1 chemical-plant 30,-20 recipe=plastic-bar
@@ -103,5 +101,3 @@ e b/94 medium-electric-pole 9,-14
 e b/95 medium-electric-pole 27,-23
 e b/96 medium-electric-pole 21,-29
 e b/97 medium-electric-pole 33,-29
-e b/98 medium-electric-pole 29,-14
-e b/99 medium-electric-pole 24,-8

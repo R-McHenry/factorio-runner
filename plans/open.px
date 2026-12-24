@@ -1,0 +1,89 @@
+# from the kit to the first iron and copper arrays. Three assemblers move from bench to bench.
+from start
+[ at 5s
+  game --file ../../fk/library/spider.lua go 30,-50
+]
+put plantpoles
+put hubs
+[
+  put heat plant
+  when built heat
+  at +5m
+  put legs ports1
+  when built legs and made stone-furnace >= 12
+  put pits pits
+  when built pits
+  carry coal 5 in @-11,66 --name burner-mining-drill
+  carry coal 3 in @-10,69 --name stone-furnace
+  carry coal 5 in @-6,66 --name burner-mining-drill
+  carry coal 3 in @-5,69 --name stone-furnace
+  carry coal 5 in @-11,70 --name burner-mining-drill
+  carry coal 3 in @-10,73 --name stone-furnace
+  carry coal 5 in @-6,70 --name burner-mining-drill
+  carry coal 3 in @-5,73 --name stone-furnace
+  carry coal 5 in @-11,74 --name burner-mining-drill
+  carry coal 3 in @-10,77 --name stone-furnace
+  carry coal 5 in @-6,74 --name burner-mining-drill
+  carry coal 3 in @-5,77 --name stone-furnace
+  carry coal 5 in @46,40 --name burner-mining-drill
+  carry coal 5 in @49,41 --name burner-mining-drill
+]
+[ put m_cable
+  put m_circuit
+  put m_kiln
+  when made stone-furnace >= 16
+  decon 22,1,24,3
+  put m_gear
+  when made electronic-circuit >= 14 and made iron-gear-wheel >= 11
+  decon 28,1,30,3
+  put m_labmake
+  when made lab >= 1
+  decon 25,-15,27,-12
+  at +15s
+  put m_lab
+  put m_red
+  research automation electric-mining-drill
+  when research automation
+  decon 28,-12,30,-10
+  put m1 m_maker
+  when made assembling-machine-1 >= 1
+  put c1 m_circuit
+  when built c1 and made assembling-machine-1 >= 2
+  put c2 m_red
+  when built c2 and research electric-mining-drill
+  research logistics steel-processing logistic-science-pack gun-turret military fast-inserter stone-wall
+  put c3 m_drills
+  when built c3
+  put c4 m_kiln
+  when built c4
+  put h4 hub4
+  put e1 coal0
+  when built e1
+  put s1 stone1
+  when built s1 and built h4
+  save opened
+  put i1 iron1
+  put k1 coal1
+  when built i1 and built k1
+  save ironed
+  put u1 copper1
+  when built u1
+  decon -5,9,-5,19
+  decon -10,14,-6,14
+  save smelting
+]
+on r0 repeat 150s when time >= 9m do carry coal 6 in @-11,66 --name burner-mining-drill
+on r1 repeat 260s when time >= 10m do carry coal 6 in @-10,69 --name stone-furnace
+on r2 repeat 150s when time >= 9m do carry coal 6 in @-6,66 --name burner-mining-drill
+on r3 repeat 260s when time >= 10m do carry coal 6 in @-5,69 --name stone-furnace
+on r4 repeat 150s when time >= 9m do carry coal 6 in @-11,70 --name burner-mining-drill
+on r5 repeat 260s when time >= 10m do carry coal 6 in @-10,73 --name stone-furnace
+on r6 repeat 150s when time >= 9m do carry coal 6 in @-6,70 --name burner-mining-drill
+on r7 repeat 260s when time >= 10m do carry coal 6 in @-5,73 --name stone-furnace
+on r8 repeat 150s when time >= 9m do carry coal 6 in @-11,74 --name burner-mining-drill
+on r9 repeat 260s when time >= 10m do carry coal 6 in @-10,77 --name stone-furnace
+on r10 repeat 150s when time >= 9m do carry coal 6 in @-6,74 --name burner-mining-drill
+on r11 repeat 260s when time >= 10m do carry coal 6 in @-5,77 --name stone-furnace
+on r12 repeat 150s when time >= 9m do carry coal 6 in @46,40 --name burner-mining-drill
+on r13 repeat 150s when time >= 9m do carry coal 6 in @49,41 --name burner-mining-drill
+end 42m

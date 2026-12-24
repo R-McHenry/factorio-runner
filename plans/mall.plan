@@ -1,11 +1,13 @@
 # the bus's first stretch, green circuits, the mall on belts, steel
 from smelting
 [ game --file ../../fk/library/spider.lua go 30,-50
-  paste ../layouts/hubs2.fkp @0,0 ghosts
-  p2: paste ../layouts/port2.fkp @0,0 ghosts
+  hubs2: paste ../layouts/hubs2.fkp @0,0 ghosts
   game --file ../lua/decon.lua -12,65,-3,79
   b2: paste ../layouts/bus2.fkp @0,0 ghosts
   g1: paste ../layouts/gc1.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 60,15:51,15
+  p2: paste ../layouts/port2.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 78,22:76,19
   when built g1 and built p2
   game --file ../lua/decon.lua 27,-12,30,-10
   at +30s
@@ -13,7 +15,9 @@ from smelting
   when built sp
   save greens
   st: paste ../layouts/steel1.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 42,56:42,49 64,48:56,49 49,56:49,49
   ml: paste ../layouts/mall1.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 88,19:86,22 100,14:101,21
   when made assembling-machine-1 >= 38 and have small-electric-pole >= 40
   game --file ../lua/decon.lua 38,1,50,8
   game --file ../lua/decon.lua 20,-17,32,-5

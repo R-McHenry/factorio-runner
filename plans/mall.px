@@ -1,0 +1,30 @@
+# the bus's first stretch, green circuits, the mall on belts, steel
+from smelting
+[ game --file ../../fk/library/spider.lua go 30,-50
+  put hubs2
+  game --file ../lua/decon.lua -12,65,-3,79
+  put b2 bus2
+  put g1 gc1
+  put p2 port2
+  when built g1 and built p2
+  game --file ../lua/decon.lua 27,-12,30,-10
+  at +30s
+  put sp m_smallpoles
+  when built sp
+  save greens
+  put st steel1
+  put ml mall1
+  when made assembling-machine-1 >= 38 and have small-electric-pole >= 40
+  game --file ../lua/decon.lua 38,1,50,8
+  game --file ../lua/decon.lua 20,-17,32,-5
+  game --file ../lua/decon.lua 26,-4,26,1
+  game --file ../lua/decon.lua 27,2,32,2
+  game --file ../lua/decon.lua 26,3,26,8
+  game --file ../lua/decon.lua 45,40,49,45
+  when research steel-processing and built st
+  put ms mall1s
+  when built ml
+  save mall
+  stop
+]
+end 110m

@@ -1,9 +1,7 @@
 fkp 3 iron1
 inst b literal origin 0,0 rot 0
 w 0 copper b/73 b/74
-w 0 copper b/73 b/277
 w 0 copper b/186 b/187
-w 0 copper b/186 b/276
 w 0 copper b/187 b/188
 e b/1 inserter -24,45
 e b/2 stone-furnace -23,47
@@ -280,5 +278,3 @@ e b/272 transport-belt 35,29 E
 e b/273 transport-belt 36,29 E
 e b/274 fast-inserter 32,28 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":400}'
 e b/275 storage-chest 32,27
-e b/276 medium-electric-pole -21,64
-e b/277 medium-electric-pole 3,48

@@ -1,14 +1,7 @@
 fkp 3 iron2
 inst b literal origin 0,0 rot 0
-w 0 copper b/73 b/193
-w 0 copper b/74 b/194
-w 0 copper b/75 b/195
-w 0 copper b/76 b/196
-w 0 copper b/77 b/197
-w 0 copper b/78 b/198
 w 0 copper b/142 b/143
 w 0 copper b/142 b/192
-w 0 copper b/142 b/199
 w 0 copper b/143 b/144
 e b/1 inserter -24,53 S
 e b/2 stone-furnace -23,52
@@ -202,10 +195,3 @@ e b/189 transport-belt -25,57
 e b/190 transport-belt -25,56
 e b/191 transport-belt -25,55
 e b/192 small-electric-pole -14,65
-e b/193 medium-electric-pole -21,48
-e b/194 medium-electric-pole -13,48
-e b/195 medium-electric-pole -5,48
-e b/196 medium-electric-pole 3,48
-e b/197 medium-electric-pole 11,48
-e b/198 medium-electric-pole 19,48
-e b/199 medium-electric-pole -21,72

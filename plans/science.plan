@@ -1,16 +1,21 @@
 # red and green science and the labs, then the arrays' second halves
 from mall
 [ r1: paste ../layouts/rg.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 94,28:94,22
   p3: paste ../layouts/port3.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 110,65:110,58
   when built p3
   l1: paste ../layouts/labs.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 117,67:110,65
   when built l1
   save labs
 ]
 [ research automation-2 electric-energy-distribution-1
   when research electric-energy-distribution-1 and have medium-electric-pole >= 20
   f2: paste ../layouts/iron2.fkp @0,0 ghosts
+  game --file ../lua/hook.lua -21,50:-21,48 -13,50:-13,48 -5,50:-5,48 3,50:3,48 11,50:11,48 19,50:19,48 -14,72:-21,72 -14,79:-21,79 -14,86:-21,86 -14,65:-21,64
   u2: paste ../layouts/copper2.fkp @0,0 ghosts
+  game --file ../lua/hook.lua -21,30:-21,28 -13,30:-13,28 -5,30:-5,28 3,30:3,28 11,30:11,28 19,30:19,28 -59,34:-58,27 -52,31:-58,27 -45,31:-50,24 -38,31:-43,24
   when built f2 and built u2 and built l1 and built r1
   save science
   stop

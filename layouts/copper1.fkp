@@ -3,7 +3,6 @@ inst b literal origin 0,0 rot 0
 w 0 copper b/180 b/181
 w 0 copper b/180 b/236
 w 0 copper b/181 b/237
-w 0 copper b/237 b/238
 e b/1 inserter -24,25
 e b/2 stone-furnace -23,27
 e b/3 inserter -24,28
@@ -241,4 +240,3 @@ e b/234 fast-inserter 32,24 S connect_to_logistic_network=true logistic_conditio
 e b/235 storage-chest 32,23
 e b/236 medium-electric-pole -58,27
 e b/237 medium-electric-pole -43,23
-e b/238 medium-electric-pole -36,18

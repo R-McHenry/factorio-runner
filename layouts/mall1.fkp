@@ -11,7 +11,6 @@ w 0 copper b/234 b/236
 w 0 copper b/234 b/238
 w 0 copper b/235 b/239
 w 0 copper b/237 b/241
-w 0 copper b/237 b/267
 w 0 copper b/238 b/240
 w 0 copper b/238 b/242
 w 0 copper b/239 b/243
@@ -35,7 +34,6 @@ w 0 copper b/257 b/261
 w 0 copper b/258 b/260
 w 0 copper b/262 b/263
 w 0 copper b/262 b/265
-w 0 copper b/265 b/266
 e b/1 transport-belt 89,28
 e b/2 transport-belt 89,27
 e b/3 underground-belt 89,26 ug=in
@@ -301,5 +299,3 @@ e b/262 small-electric-pole 86,15
 e b/263 small-electric-pole 86,11
 e b/264 small-electric-pole 91,5
 e b/265 small-electric-pole 88,19
-e b/266 medium-electric-pole 86,22
-e b/267 medium-electric-pole 101,21
