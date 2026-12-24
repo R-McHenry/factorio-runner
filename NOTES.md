@@ -23,10 +23,12 @@
 | `rg` | grow4 | 2:04 | red and green science (48 and 40 a minute drawn), 32 labs, eight pairs of circuit makers |
 | `circ` | grow5 | 2:19 | the plant at 40 MW, second copper smelter, copper mine at 26 drills, a workbench |
 
-## What is only drawn or under way
-- grow6 (running): six wells, 350 tiles of pipe with one pump, three refineries, chemistry (`make_oil.py`), blue science (`make_blue.py`).
-- grow7: processing units, low-density structure, concrete (`make_silo.py`); second iron and copper lines with four smelters (`make_second.py`).
-- grow8: the silo. grow9: the first platform (`make_station.py`).
+| `oil` | grow6 | 2:52 | six wells, 350 tiles of pipe with one pump, three refineries, plastic, sulfur; guards of 14, 10 and 12 turrets at the mines |
+| `blue` | grow7 | about 2:56 | blue science, 30 a minute (all three colours keep that pace) |
+
+## What is under way
+- grow7, second telling (running): weapon research and doubled guards first, then processing units, low-density structure, concrete, second iron and copper lines, four smelters, a ring of 45 turrets round home.
+- grow8: the silo. grow9: the first platform (`make_station.py`). The station was tried **free on a bench** (`b1.plan`, `lua/bench_porch.lua`): it makes 30 white packs a minute. In the run itself it is only drawn.
 
 ## How to look
 - `python look.py grow6 1`: the last look a play recorded, and what it did. `now.sh` loads the newest state into a second game, `lk.sh lua/idle.lua` asks it why machines stand.
@@ -42,3 +44,8 @@
 - A lane with one cell missing (-49,-31) starved green science for an hour of game time; `make_*` now prints the gaps of a lane when asked (`cells_of`).
 - Chest output of a mall slot is held by a network count: a slot at its limit gives nothing out, so an odd lot must not be made in a full slot.
 - Refineries and chemical plants cannot even be made before the first crude is pumped (a trigger study): wells first, chemistry after.
+- **The first telling of grow7 and grow8 is lost to biters.** From 3h20m groups of small biters (evolution 0.14) wore down 24 turrets at the two metal mines, eight gone by 3h51m; by 4h30m both
+  mines were gone, by 5h10m the west smelters and green science. Nothing told the plan: it waited for concrete. Now: `lost.py` lists losses by the minute, damage and firing speed are studied before
+  advanced oil, six turrets a stand in place of two, and construction robotics early, since dead pieces leave no ghosts before it.
+- A water line drawn over an underground pipe is no joint: the refineries stood dry the moment they were set to the advanced recipe (`make_oil.py`, two cells of pipe at 19,67).
+- A bench's hand keeps the last job's item and blocks the next: `lua/bench.lua` orders such a hand up and puts its ghost back.
