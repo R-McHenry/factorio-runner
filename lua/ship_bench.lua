@@ -1,0 +1,3 @@
+-- BENCH ONLY: the thruster's technology, its goods and rocket parts for free
+local f=game.forces.player f.technologies["space-platform-thruster"].researched=true local s=game.surfaces.gleba
+for i,q in pairs{{34,112},{16,112},{36,63},{46,92}} do local e=s.find_entities_filtered{type="logistic-container",position={q[1]+.5,q[2]+.5},radius=.4}[1] e.clear_items_inside() for n,c in pairs(({{["processing-unit"]=700,["low-density-structure"]=700},{["rocket-fuel"]=300},{["space-platform-foundation"]=200},{thruster=1,["gun-turret"]=14,["chemical-plant"]=3,pipe=50,["medium-electric-pole"]=10,["iron-plate"]=3500,inserter=10}})[i]) do e.insert{name=n,count=c} end end rcon.print("bench filled")

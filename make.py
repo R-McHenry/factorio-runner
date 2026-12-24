@@ -265,5 +265,12 @@ side(l, EF, (-3, 6), "N", "S", (-4, 4), (-3, 4), "iron-ore"); l.put("solar-panel
 l = Lay("orbc")      # power for all of it
 for q in (-4, 0, 3, 7): l.put("solar-panel", q, 10 if q in (-4, 7) else 9)
 POLES((-2, 9), (5, 9)); l.save(); stage()
+l = Lay("orbd")      # the engine: ice to water, water with carbon to fuel and with iron ore to oxidizer, one thruster; ship.lua has the hub lay ice, carbon and ore into the plants
+l.put(CP, 0, 13, recipe="ice-melting"); [l.put("pipe", q, 15) for q in range(-5, 4)]
+l.put(CP, -4, 17, recipe="thruster-oxidizer"); [l.put("pipe", q, 19) for q in (-5, -4, -3)]; l.put(CP, 4, 17, recipe="thruster-fuel"); [l.put("pipe", q, 19) for q in (3, 2)]
+l.put("thruster", 0, 19); POLES((-2, 13), (2, 13)); l.save(); stage({(-2, 10), (-2, 11), (-1, 11), (0, 11), (1, 11), (-2, 12), (2, 12), (-2, 14), (2, 14), (-2, 16), (-1, 16), (0, 16), (1, 16)})
+l = Lay("orbe")      # guns for the voyage, most of them forward; ship.lua has the hub lay rounds into them
+for q in ((-6, -6), (6, -6), (-8, -6), (8, -6), (0, -8), (-10, -6), (10, -6), (-9, 0), (9, 0), (9, 6)): l.put("gun-turret", *q)
+l.save(); stage({(q, r) for q in (-5, -6, 4, 5, 6, 7) for r in (-5,)} | {(8, -1), (8, 0), (8, 5), (8, 6), (8, 7)})
 L = "local STG={" + ",".join("{" + ",".join("{%d,%d}" % c for c in C) + "}" for C in STG) + "}\n"
 s = open(os.path.join(HERE, "supply.lua.in")).read(); open(os.path.join(HERE, "lua", "supply.lua"), "w").write(L + s)

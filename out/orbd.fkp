@@ -1,0 +1,21 @@
+fkp 3 orbd
+e orbd0 chemical-plant 0,13 recipe=ice-melting
+e orbd1 pipe -5,15
+e orbd2 pipe -4,15
+e orbd3 pipe -3,15
+e orbd4 pipe -2,15
+e orbd5 pipe -1,15
+e orbd6 pipe 0,15
+e orbd7 pipe 1,15
+e orbd8 pipe 2,15
+e orbd9 pipe 3,15
+e orbd10 chemical-plant -4,17 recipe=thruster-oxidizer
+e orbd11 pipe -5,19
+e orbd12 pipe -4,19
+e orbd13 pipe -3,19
+e orbd14 chemical-plant 4,17 recipe=thruster-fuel
+e orbd15 pipe 3,19
+e orbd16 pipe 2,19
+e orbd17 thruster 0,19
+e orbd18 medium-electric-pole -2,13
+e orbd19 medium-electric-pole 2,13

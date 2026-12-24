@@ -1,0 +1,534 @@
+from bs
+game --file lua/ship_bench.lua
+on sup repeat 30s when time >= 1s do game --file lua/supply.lua
+on wir repeat 1m when time >= 1s do game --file lua/wireup.lua surface=platform-1
+on col repeat 30s when time >= 1s do game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+on rpg repeat 2m when time >= 1s do paste out/orbg.fkp @0,0 ghosts on platform-1
+on rpa repeat 2m when time >= 1s do paste out/orba.fkp @0,0 ghosts on platform-1
+on rpb repeat 2m when time >= 1s do paste out/orbb.fkp @0,0 ghosts on platform-1
+on rpc repeat 2m when time >= 1s do paste out/orbc.fkp @0,0 ghosts on platform-1
+on rpd repeat 2m when time >= 1s do paste out/orbd.fkp @0,0 ghosts on platform-1
+on rpe repeat 2m when time >= 1s do paste out/orbe.fkp @0,0 ghosts on platform-1
+[
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +1m
+  game --file lua/ship.lua x=1
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+  at +20s
+  game --file lua/ship.lua go=nauvis mags=300
+]
+end +101m

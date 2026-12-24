@@ -137,7 +137,7 @@ FUELUP = ["  recipe @30,69 biochamber rocket-fuel-from-jelly", G("turn.lua at=30
 STEELUP = paste("steel2") + [G("cap.lua at=20,98 item=stone-brick n=100"), G("cap.lua at=20,100 item=stone-brick n=100"), "  carry stone 50 in @19,98", "  carry stone 50 in @19,100", "  when have stone-brick >= 45", "  carry stone 50 in @19,98", "  carry stone 50 in @19,100", "  when have stone-brick >= 70"] + mk("steel-furnace", 4, steel_plate=30, stone_brick=40) + GEARS() + [G("upgrade.lua to=steel-furnace 49,92 51,92 53,92 55,92")]
 def mkx(item, n, wait, **per):
     """N of an item out of exactly N times its goods: laid in the chest while no hand stands, then the asking ends, then the hand. (With a standing order the machine loads two more crafts, and the next recipe destroys them.)"""
-    return ["  when " + " and ".join(f"have {k.replace('_', '-')} >= {v * n}" for k, v in per.items()), "  when robots construction idle >= 15", "  decon 49,95,49,95", "  at +30s"] + ask(50, 95, **{k: v * n for k, v in per.items()}) + [f"  at +{wait}m"] + ask(50, 95, stone=1) + [f"  recipe @47,95 assembling-machine-1 {item}", G(f"cap.lua at=47,97 item={item} n=999")] + rehand(49, 95, "E") + [f"  when have {item} >= {n}"]
+    return ["  when " + " and ".join(f"have {k.replace('_', '-')} >= {v * n}" for k, v in per.items() if k != "electronic_circuit") , "  when robots construction idle >= 15", "  decon 49,95,49,95", "  at +30s"] + ask(50, 95, **{k: v * n for k, v in per.items()}) + [f"  at +{wait}m"] + ask(50, 95, stone=1) + [f"  recipe @47,95 assembling-machine-1 {item}", G(f"cap.lua at=47,97 item={item} n=999")] + rehand(49, 95, "E") + [f"  when have {item} >= {n}"]
 def stage9(hours):
     return [FEED, CHEM, ROT, ["request @60,95 requester-chest iron-plate=50 iron-gear-wheel=30 electronic-circuit=30 transport-belt=8 steel-plate=10 pipe=20"],
     block("packs laid by", ["  when built sm", "  decon 58,76,58,76", "  paste out/packs.fkp @0,0 ghosts"]), [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)],
@@ -191,16 +191,17 @@ def stage12(hours, save, tech="space-platform-thruster"):      # requester chest
     for b in stage10(hours):
         s = str(b)
         if any(k in s for k in ("panels need", "goods for the platform", "platform's layouts")): continue
-        o += [x for x in b if "built pa" not in x] if "packs down" in s else b
-    o += ["request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20"]
-    o += block("chests", ["  when research logistic-system"], mkx("steel-chest", 4, 2, steel_plate=8), mkx("requester-chest", 4, 3, steel_chest=1, electronic_circuit=3, advanced_circuit=1), GEARS(), paste("rq2"), [G(f"front.lua {tech} worker-robots-speed-2 research-speed-1 research-speed-2"), "  save s12"])
-    return o + [f"on rp{n} repeat 2m when research space-platform do paste out/orb{n}.fkp @0,0 ghosts on platform-1" for n in "gabc"] + [f"end +{int(hours * 60)}m", ""]
+        if "packs down" in s: continue
+        o += ["on hol repeat 30s when research space-platform do " + G("supply.lua hold=1").strip(), f"on sup repeat 30s when research {tech} do " + G("supply.lua bank=600").strip()] + [x for x in b if "on sup" not in x] if "on sup" in s else b
+    o += ["request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20", "request @38,46 cargo-landing-pad space-science-pack=1200"]
+    o += block("chests", [], mkx("steel-chest", 4, 2, steel_plate=8), mkx("requester-chest", 4, 12, steel_chest=1, electronic_circuit=3, advanced_circuit=1), GEARS(), paste("rq2"), [G(f"front.lua {tech} worker-robots-speed-2 research-speed-1 research-speed-2"), "  save s12"])
+    return o + [f"on rp{n} repeat 2m when research space-platform do paste out/orb{n}.fkp @0,0 ghosts on platform-1" for n in "gabc"] + [f"on rp{n} repeat 2m when research {tech} do paste out/orb{n}.fkp @0,0 ghosts on platform-1" for n in "de"] + [f"end +{int(hours * 60)}m", ""]
 PASTE = [f"  o{n}: paste out/orb{n}.fkp @0,0 ghosts on platform-1" for n in "gabc"]
 H10 = float(os.environ.get("H10", "14"))
 B10 = os.environ.get("B10", "iron-gear-wheel >= 120,q3").split(",")
 open(os.path.join(HERE, "s10b.plan"), "w").write("\n".join(stage10b(H10, *B10)))
 open(os.path.join(HERE, "s10c.plan"), "w").write("\n".join(stage10c(H10, "r3")))
-open(os.path.join(HERE, "s12.plan"), "w").write("\n".join(stage12(H10, "r4")))
+open(os.path.join(HERE, "s12.plan"), "w").write("\n".join(stage12(H10, "m2")))
 open(os.path.join(HERE, "s10.plan"), "w").write("\n".join(["from s9"] + sum(stage10(H10), []) + [f"end +{int(H10 * 60)}m", ""]))
 H9 = float(os.environ.get("H9", "7"))
 plan("s9", "s8", stage9(H9), f"{int(H9 * 60)}m")
