@@ -27,3 +27,14 @@ for x in (204, 211, 218, 225): pf.put("fast-inserter", x, 49, W.occ[(x, 49)][3],
 pf.write()
 g10 = W.layer("gunsw")                  # batteries ran short: guns with rounds by robot hold the western port meanwhile
 guns_at(g10, [(-392, 176, 5), (-374, 176, 4), (-368, 188, 4), (-396, 190, 4), (-412, 176, 4), (-426, 188, 4)], kind="gun-turret"); g10.write()
+ac = W.layer("acidhands")               # one long hand of sulfur held all acid, so all batteries, at 14 crafts a minute
+W.occ.pop((192, 96), None)
+for y in (96, 97): ac.put("transport-belt", 192, y, "S", force=True)
+ac.put("long-handed-inserter", 190, 97, "E"); ac.cover(MP); ac.write()
+wa = W.layer("westall")                 # all that stands in the west, as the last word on each tile: laid again when a raid has passed
+for l in list(W.layers.values()):
+    if l.name == "westall": continue
+    for k, (n, x, y, d, a) in list(l.e.items()):
+        if x < -330 and W.occ.get((x, y), [0] * 5)[4] == l.name or (x < -330 and any(W.occ.get(c, [0] * 5)[4] == l.name for c in foot(n, x, y, d))): wa.e[k] = (n, x, y, d, a)
+    wa.wires += [w for w in l.wires if w[0][0] < -330 and w[1][0] < -330]
+wa.write()
