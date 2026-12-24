@@ -6175,3 +6175,122 @@
 27:43:09    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
 27:43:09  turrets ask for rounds: 0
 27:43:09  to bring {'gun-turret': 18, 'piercing-rounds-magazine': 276, 'electric-mining-drill': 12, 'transport-belt': 23, 'big-electric-pole': 1, 'medium-electric-pole': 2}
+28:13:49  GAVE UP parts to mend needs {'electric-mining-drill': 31, 'iron-gear-wheel': 1940, 'electronic-circuit': 1078, 'copper-cable': 4123, 'transport-belt': 467, 'gun-turret': 98, 'big-electric-pole': 37, 'iron-stick': 1198, 'medium-electric-pole': 65, 'piercing-rounds-magazine': 1496, 'firearm-magazine': 1496, 'locomotive': 5, 'engine-unit': 104, 'pipe': 1199, 'cargo-wagon': 6, 'fluid-wagon': 4, 'storage-tank': 17, 'rail-chain-signal': 33, 'rail': 1163, 'rail-signal': 46, 'fast-inserter': 63, 'inserter': 102, 'steel-chest': 60, 'train-stop': 10, 'arithmetic-combinator': 21, 'decider-combinator': 6, 'radar': 7, 'underground-belt': 4, 'constant-combinator': 4, 'pump': 4, 'pipe-to-ground': 124, 'offshore-pump': 1, 'chemical-plant': 7, 'long-handed-inserter': 3, 'oil-refinery': 3, 'pumpjack': 7, 'passive-provider-chest': 24, 'advanced-circuit': 114, 'roboport': 2} ghosts {'_': 60, 'electric-mining-drill': 15, 'transport-belt': 24, 'gun-turret': 18, 'big-electric-pole': 1, 'medium-electric-pole': 2, 'piercing-rounds-magazine': 96}
+28:13:52  spider: asked 1
+28:16:42  {'x': 12.47265625, 'y': 4.4140625} {'_': 0, 'construction-robot': 19}
+28:21:01  ok: coal aboard
+28:21:01  lay the seam's belt goes west import 0 entities 24 ghosts 24 revived 0 bad 0
+28:23:16  {'mw': 13.4, 'low': False, 'heat': 504, 'cells': 0}
+28:24:16  {'mw': 7.9, 'low': False, 'heat': 504, 'cells': 0}
+28:25:16  {'mw': 7.6, 'low': False, 'heat': 504, 'cells': 0}
+28:26:16  {'mw': 7.5, 'low': False, 'heat': 504, 'cells': 0}
+28:27:16  {'mw': 7.5, 'low': False, 'heat': 504, 'cells': 0}
+28:27:16  saved s13i
+28:27:16  the districts want {'locomotive': 5, 'cargo-wagon': 6, 'fluid-wagon': 4, 'gun-turret': 80, 'piercing-rounds-magazine': 1400, 'rail-chain-signal': 33, 'rail': 1163, 'rail-signal': 46, 'fast-inserter': 63, 'inserter': 36, 'steel-chest': 36, 'medium-electric-pole': 63, 'transport-belt': 433, 'train-stop': 10, 'arithmetic-combinator': 21, 'decider-combinator': 6, 'radar': 7, 'electric-mining-drill': 16, 'underground-belt': 4, 'big-electric-pole': 36, 'constant-combinator': 4, 'pump': 4, 'pipe': 197, 'storage-tank': 13, 'pipe-to-ground': 124, 'offshore-pump': 1, 'chemical-plant': 7, 'long-handed-inserter': 3, 'oil-refinery': 3, 'pumpjack': 7, 'passive-provider-chest': 24, 'roboport': 2}
+28:27:16  quad 0: 4 machines -> gun-turret, up to 103
+28:27:16  quad 1: 4 machines -> iron-gear-wheel, up to 1028
+28:27:16  bench 0: copper-cable -> piercing-rounds-magazine, up to 1498
+28:27:16  town 1 lacks 3 {'transport-belt': 3}
+28:27:16  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+28:27:16    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+28:27:16  turrets ask for rounds: 0
+28:27:16  to bring {'gun-turret': 18, 'piercing-rounds-magazine': 276, 'electric-mining-drill': 12, 'transport-belt': 23, 'big-electric-pole': 1, 'medium-electric-pole': 2}
+28:27:16  ok: parts to mend
+28:27:22  spider: asked 1
+28:30:32  ok: spider loaded
+28:33:27  after mending {}
+28:34:07  quad 0: 4 machines -> piercing-rounds-magazine, up to 1402
+28:34:07  quad 1: 4 machines -> gun-turret, up to 83
+28:34:07  bench 0: piercing-rounds-magazine -> engine-unit, up to 86
+28:38:07  quad 0: 4 machines -> gun-turret, up to 87
+28:38:07  quad 1: 4 machines -> iron-gear-wheel, up to 1171
+28:42:07  quad 0: 4 machines -> piercing-rounds-magazine, up to 1418
+28:42:07  quad 1: 4 machines -> gun-turret, up to 83
+28:46:07  quad 0: 4 machines -> gun-turret, up to 83
+28:46:07  quad 1: 4 machines -> firearm-magazine, up to 440
+28:50:07  quad 0: 4 machines -> piercing-rounds-magazine, up to 1418
+28:50:07  quad 1: 4 machines -> gun-turret, up to 88
+28:51:27  town 1 lacks 3 {'transport-belt': 3}
+28:51:27  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+28:51:27    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+28:51:27  turrets ask for rounds: 0
+28:51:27  to bring {'gun-turret': 6, 'piercing-rounds-magazine': 35}
+28:51:27  ok: parts to mend
+28:51:30  spider: asked 1
+28:52:10  ok: spider loaded
+28:58:03  GAVE UP waiting: 
+28:27:16  the districts want {'locomotive': 5, 'cargo-wagon': 6, 'fluid-wagon': 4, 'gun-turret': 80, 'piercing-rounds-magazine': 1400, 'repair-pack': 60, 'military-science-pack': 300, 'rail-chain-signal': 33, 'rail': 1163, 'rail-signal': 46, 'fast-inserter': 63, 'inserter': 36, 'steel-chest': 36, 'medium-electric-pole': 63, 'transport-belt': 433, 'train-stop': 10, 'arithmetic-combinator': 21, 'decider-combinator': 6, 'radar': 7, 'electric-mining-drill': 16, 'underground-belt': 4, 'big-electric-pole': 36, 'constant-combinator': 4, 'pump': 4, 'pipe': 197, 'storage-tank': 13, 'pipe-to-ground': 124, 'offshore-pump': 1, 'chemical-plant': 7, 'long-handed-inserter': 3, 'oil-refinery': 3, 'pumpjack': 7, 'passive-provider-chest': 24, 'roboport': 2}
+28:27:16  quad 0: 4 machines -> grenade, up to 153
+28:27:16  quad 1: 4 machines -> piercing-rounds-magazine, up to 1648
+28:27:16  bench 0: copper-cable -> gun-turret, up to 103
+28:27:16  strike at (346, -88) 15 foes from (312, -56)
+28:29:22  GAVE UP waiting: 
+28:37:22  GAVE UP waiting: 
+28:37:22  the trunk's cast-offs still wait
+28:37:25  spider: asked 1
+28:41:25  GAVE UP waiting: spider loaded
+28:41:25  spider lacks {'piercing-rounds-magazine': 402}
+28:42:19  lay stand 0 at 331,-59 import 0 entities 12 ghosts 8 revived 0 bad 0
+28:42:19    REFUSED by the ground: 4 [('gun-turret', 334, -59, 0), ('gun-turret', 334, -57, 0), ('gun-turret', 336, -59, 0), ('gun-turret', 336, -57, 0)]
+28:43:09  GAVE UP waiting: 
+28:43:34    the spider is hurt and turns back 1017.0899658203
+28:43:37  the nest STANDS (346, -88)
+28:43:37  strike at (371, -70) 18 foes from (312, -56)
+28:46:01  GAVE UP waiting: 
+28:54:01  GAVE UP waiting: 
+28:54:01  the trunk's cast-offs still wait
+28:54:04  spider: asked 1
+28:58:04  GAVE UP waiting: spider loaded
+28:58:04  spider lacks {'piercing-rounds-magazine': 421}
+28:58:40  lay stand 0 at 331,-59 import 0 entities 12 ghosts 2 revived 0 bad 0
+28:58:40    REFUSED by the ground: 4 [('gun-turret', 334, -59, 0), ('gun-turret', 334, -57, 0), ('gun-turret', 336, -59, 0), ('gun-turret', 336, -57, 0)]
+28:59:30  GAVE UP waiting: 
+28:59:55    the spider is hurt and turns back 1013.4900512695
+28:59:58  the nest STANDS (371, -70)
+28:59:58  strike at (364, -65) 18 foes from (312, -56)
+29:03:15  spider: asked 1
+29:07:15  GAVE UP waiting: spider loaded
+29:07:15  spider lacks {'piercing-rounds-magazine': 118}
+29:07:51  lay stand 0 at 331,-59 import 0 entities 12 ghosts 3 revived 0 bad 0
+29:07:51    REFUSED by the ground: 4 [('gun-turret', 334, -59, 0), ('gun-turret', 334, -57, 0), ('gun-turret', 336, -59, 0), ('gun-turret', 336, -57, 0)]
+29:08:41  GAVE UP waiting: 
+29:09:06    the spider is hurt and turns back 621.09295654297
+29:09:09  the nest STANDS (364, -65)
+29:09:09  strike at (368, -59) 18 foes from (312, -56)
+29:13:31  spider: asked 1
+29:17:31  GAVE UP waiting: spider loaded
+29:17:31  spider lacks {'piercing-rounds-magazine': 118}
+29:18:01  lay stand 0 at 331,-59 import 0 entities 12 ghosts 8 revived 0 bad 0
+29:18:01    REFUSED by the ground: 4 [('gun-turret', 334, -59, 0), ('gun-turret', 334, -57, 0), ('gun-turret', 336, -59, 0), ('gun-turret', 336, -57, 0)]
+29:18:51  GAVE UP waiting: 
+29:19:16    the spider is hurt and turns back 0.0
+28:27:16  quad 0: 4 machines -> piercing-rounds-magazine, up to 1673
+28:27:16  quad 1: 4 machines -> grenade, up to 78
+28:27:16  bench 0: copper-cable -> gun-turret, up to 103
+28:27:16  town 1 lacks 3 {'transport-belt': 3}
+28:27:16  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+28:27:16    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+28:27:16  turrets ask for rounds: 0
+28:27:16  to bring {'gun-turret': 18, 'piercing-rounds-magazine': 276, 'electric-mining-drill': 12, 'transport-belt': 23, 'big-electric-pole': 1, 'medium-electric-pole': 2}
+28:27:16  ok: parts to mend
+28:27:22  spider: asked 1
+28:30:22  ok: spider loaded
+28:30:22  spider keeps away from (510, -147) 5 foes
+28:31:14  spider keeps away from (312, -56) 1 foes
+28:33:11  after mending {'piercing-rounds-magazine': 16}
+28:33:51  quad 0: 4 machines -> gun-turret, up to 85
+28:33:51  bench 0: gun-turret -> firearm-magazine, up to 417
+28:37:51  quad 0: 4 machines -> piercing-rounds-magazine, up to 1593
+28:37:51  quad 1: 4 machines -> gun-turret, up to 89
+28:37:51  bench 0: firearm-magazine -> grenade, up to 77
+28:41:51  quad 0: 4 machines -> gun-turret, up to 89
+28:41:51  quad 1: 4 machines -> grenade, up to 77
+28:41:51  bench 0: grenade -> iron-gear-wheel, up to 1057
+28:45:11  LIGHTS LOW {'mw': 0.1, 'low': True, 'heat': 504, 'cells': 0}
+28:45:11  town 1 lacks 3 {'transport-belt': 3}
+28:45:11  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+28:45:11    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+28:45:11  turrets ask for rounds: 0
+28:45:11  to bring {'piercing-rounds-magazine': 33}
+28:45:11  quad 1: 4 machines -> firearm-magazine, up to 53
+28:45:51  quad 0: 4 machines -> iron-gear-wheel, up to 138

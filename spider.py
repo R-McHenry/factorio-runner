@@ -2,7 +2,15 @@
 from run import *
 ST = "local s=game.surfaces.nauvis local v=s.find_entities_filtered{type='spider-vehicle',force='player'}[1] if not v then rcon.print('{}') return end "
 class Spider:
-    def __init__(s, r): s.r = r
+    low = 900                                                      # below this health it turns home, whatever it was doing
+    def __init__(s, r): s.r = r; s.fled = False
+    def hp(s): return float(s.r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] rcon.print(v and v.health or 0)"))
+    def foes(s, x, y, rad=52):
+        """Spawners and worms round a place, and biters out for blood close to it."""
+        return int(s.r.lua(f"local S=game.surfaces.nauvis rcon.print(S.count_entities_filtered{{type={{'unit-spawner','turret'}},force='enemy',position={{{x},{y}}},radius={rad}}}+S.count_entities_filtered{{type='unit',force='enemy',position={{{x},{y}}},radius=30}})"))
+    def flee(s):
+        s.fled = True; s.r.say("the spider is hurt and goes home", s.hp(), s.at()); s.r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] v.autopilot_destination=nil v.add_autopilot_destination{120,24} v.add_autopilot_destination{14,4} rcon.print(1)")
+        s.r.wait(lambda: s.r.lua("rcon.print(#game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1].autopilot_destinations)") == "0", "", every=3 * SEC, limit=5 * MIN)
     def at(s): return s.r.js(ST + "return {x=v.position.x,y=v.position.y}" if False else "local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] return {x=v.position.x,y=v.position.y}")
     def trunk(s): return s.r.js("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] local o={_=0} for _,i in pairs(v.get_inventory(defines.inventory.spider_trunk).get_contents()) do o[i.name]=(o[i.name] or 0)+i.count end return o")
     def ask(s, bill):
@@ -19,7 +27,9 @@ class Spider:
         if wait:
             x, y = pts[-1]
             def there(): return s.r.lua("rcon.print(#game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1].autopilot_destinations)") == "0"
-            s.r.wait(there, "", every=3 * SEC, limit=5 * MIN) or s.r.say("spider stands at", s.at(), "wanted", (x, y))
+            h0 = s.hp(); safe = max(s.low, 0) if h0 > s.low + 200 else h0 - 400
+            s.r.wait(lambda: there() or s.hp() < safe, "", every=3 * SEC, limit=5 * MIN) or s.r.say("spider stands at", s.at(), "wanted", (x, y))
+            if s.hp() < safe: s.flee()
     def crew_in(s, limit=45 * SEC):
         """Waits until its robots are back aboard: left behind, they run dry and crawl after it for hours."""
         out = lambda: int(s.r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] local n=v.logistic_cell.logistic_network local k=0 for _,b in pairs(n.construction_robots) do if b.energy>0 and math.abs(b.position.x-v.position.x)+math.abs(b.position.y-v.position.y)<60 then k=k+1 end end rcon.print(k)"))
@@ -33,13 +43,18 @@ class Spider:
         s.ask({}); return ok
     def build(s, pts, radius=14, patience=60 * SEC):
         """Walks from point to point and waits at each until nothing it carries for is left to build round it."""
+        s.fled = False
         for x, y in pts:
+            if s.fled: return False
+            n = s.foes(x, y, 44)
+            if n: s.r.say("spider keeps away from", (x, y), n, "foes"); continue
             s.crew_in(); s.walk((x, y)); last, t0 = None, s.r.tick
             while True:
                 n = int(s.r.lua(f"local t=game.surfaces.nauvis.find_entities_filtered{{type='spider-vehicle',force='player'}}[1].get_inventory(defines.inventory.spider_trunk) local n=0 for _,g in pairs(game.surfaces.nauvis.find_entities_filtered{{name='entity-ghost',area={{{{{x - radius},{y - radius}}},{{{x + radius},{y + radius}}}}}}}) do if t.get_item_count(g.ghost_prototype.items_to_place_this[1].name)>0 then n=n+1 end end rcon.print(n)"))
                 n += orders_at(s.r, x, y, radius)
                 if n == 0: break
                 if n != last: last, t0 = n, s.r.tick
+                elif s.hp() < s.low: s.flee(); return False
                 elif s.r.tick - t0 > patience: s.r.say("spider leaves", n, "orders at", (x, y)); break
                 s.r.go(5 * SEC)
 def bill_of_ghosts(r, x0, y0, x1, y1):

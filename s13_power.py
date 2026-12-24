@@ -14,6 +14,10 @@ def guard_home(r, w, g):
     """The boilers' smoke brought the south-western nest down on a home without a gun: at 25:50 it ate half of it and the spider. Played again from here."""
     r.lay(defence.posts(r), "posts round home"); w.want = {"gun-turret": 20, "piercing-rounds-magazine": 800}
     w.until(lambda: r.ghosts().get("gun-turret", 0) == 0, "posts round home", limit=40 * MIN, hook=g.look); r.save("s13g")
+def war(r, w, g):
+    """Settlers have come close on every side: rounds, repair packs and grey packs for harder rounds come before everything else."""
+    w.want = {"repair-pack": 60, "gun-turret": 80, "piercing-rounds-magazine": 1500, "military-science-pack": 150}
+    w.until(lambda: r.known("physical-projectile-damage-3") and r.stock("piercing-rounds-magazine") >= 1000 and r.stock("gun-turret") >= 72, "armed", limit=240 * MIN, hook=g.look); r.save("s13w")
 def second_quad(r, w):
     """The kit's last requester chest brings the second quad back."""
     if r.stock("requester-chest") > 0: S = Sheet2(); k = quad(S, *NEWQUAD[1], machine="assembling-machine-2"); S.wire(k[0], S.tile(MP, 97, 9)); r.lay(S, "the second quad"); w.benches = [0, 100, 101]
@@ -28,4 +32,6 @@ if __name__ == "__main__":
     if a == "s12p": coal(r, sp, w, g); a = "s13p"
     if a == "s13p": second_quad(r, w); flush(r); guard_home(r, w, g); a = "s13g"
     if a == "s13g": import labs; r.lay(labs.north_port(), "a port for the chemistry"); labs.move(r); r.go(2 * MIN); r.save("s13h"); a = "s13h"
-    if a == "s13h": g_coal(); w.benches = [0, 100, 101]; parts(r, sp, w, g)
+    if a == "s13h": power.black_start(r, sp); r.go(4 * MIN); r.say(power.state(r)); r.save("s13i"); a = "s13i"
+    if a == "s13i": ask_for(r, 181, -50, {p: 60 for p in ("automation-science-pack", "logistic-science-pack", "chemical-science-pack", "military-science-pack")}); g_coal(); w.benches = [0, 100, 101]; war(r, w, g); a = "s13w"
+    if a == "s13w": g_coal(); w.benches = [0, 100, 101]; parts(r, sp, w, g)

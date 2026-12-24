@@ -1,6 +1,6 @@
 """labs: a block of eighteen labs round one requester chest, no lab more than four hands from it. Set it down where the packs are made."""
 from works import *
-PACKS = ("automation-science-pack", "logistic-science-pack", "chemical-science-pack")
+PACKS = ("automation-science-pack", "logistic-science-pack", "chemical-science-pack", "military-science-pack")
 def lab_block(cx, cy, packs=PACKS, keep=60, poles_to=()):
     S = Sheet2(); S.tile("requester-chest", cx, cy, request_filters=dict(sections=[dict(index=1, filters=[dict(index=i + 1, name=p, quality="normal", comparator="=", count=keep) for i, p in enumerate(packs)])]))
     for q in range(3):

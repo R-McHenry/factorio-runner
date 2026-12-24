@@ -37,3 +37,14 @@ def north_row():
 def state(r):
     """Megawatts wanted and made over the last minute, whether machines get all they ask, the reactor's heat and cells."""
     return r.js("local S=game.surfaces.nauvis local e=S.find_entities_filtered{name='nuclear-reactor',force='player'}[1] local p=S.find_entities_filtered{name='lab',force='player'}[1] local n=S.find_entities_filtered{type='electric-pole',force='player',position={2,4},radius=20}[1] local st=n.electric_network_statistics local m=0 for k in pairs(st.output_counts) do m=m+st.get_flow_count{name=k,category='output',precision_index=defines.flow_precision_index.one_minute} end return {mw=math.floor(m*60/1e5)/10,low=p.status==defines.entity_status.low_power or p.status==defines.entity_status.no_power,heat=e and math.floor(e.temperature) or 0,cells=e and e.get_fuel_inventory().get_item_count() or 0}")
+def seam():
+    """Six of the eight drills on the rich seam send their coal west to the boilers; the last two go on feeding the trains' fuel stop."""
+    S = Sheet2(); S.belt((56, 51), (34, 51)); return S
+BOILERS = [(x + 1, 49) for x in (8, 11, 14, 17, 20, 24)] + [(x + 1, 44) for x in (5, 8, 11, 14, 17, 20, 24, 27)]
+def black_start(r, sp, each=40):
+    """A dead grid moves no robot of the house: the spider's crew takes the coal chest apart and carries its coal to the boilers."""
+    sp.crew_in(); sp.walk((20, 58), (45, 62)); r.decon(46, 51, 56, 51, ["transport-belt"]); r.decon(52, 53, 52, 53, ["passive-provider-chest"])
+    r.wait(lambda: sp.trunk().get("coal", 0) > 1200 and sp.trunk().get("passive-provider-chest", 0), "coal aboard", every=5 * SEC, limit=6 * MIN)
+    S = seam(); S.tile("passive-provider-chest", 52, 53); r.lay(S, "the seam's belt goes west"); sp.build([(45, 62)])
+    for x, y in BOILERS: r.carry(x, y, "coal", each, name="boiler")
+    sp.build([(18, 58)]); r.go(MIN); r.say(state(r))

@@ -51,7 +51,7 @@ def mend(r, w, sp, sheets=SHEETS, road=ROAD, extra=(), limit=60 * MIN):
     for a, b in extra: g[a] = g.get(a, 0) + b
     if not g: return True
     crew(r, sp)
-    r.say("to bring", g); w.until(lambda: not {k: 1 for k in g if r.stock(k) < g[k]}, "parts to mend", limit=limit)
+    r.say("to bring", g); keep, w.want = w.want, dict(g); w.until(lambda: not {k: 1 for k in g if r.stock(k) < g[k]}, "parts to mend", limit=limit); w.want = keep          # the bench does nothing else meanwhile
     sp.load(g); go, out = stops(at, road)
     if out: r.say("no road to", sorted(out)[:8])
     sp.build(go)
