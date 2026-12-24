@@ -2,7 +2,7 @@ local STG={{{4,0},{0,4},{-5,0},{-1,4},{0,-5},{4,-1},{4,1},{1,4},{-1,-5},{-2,4},{
 -- (written by make.py: the cells above are the platform's stages)  The platform's supply, called every half minute: floor ordered where it is missing, stage by stage;
 -- what the platform still needs is counted (its ghosts, its floor, its stock), robots lay it into the ready rocket, and the full rocket flies.
 local KEEP={{["iron-plate"]=250},{["iron-plate"]=300},{["iron-plate"]=300,["space-platform-foundation"]=6},{["space-platform-foundation"]=15}}
-local SPARE={{"iron-plate",900},{"space-platform-foundation",20},{"asteroid-collector",1},{"crusher",1},{"inserter",2},{"fast-inserter",1},{"medium-electric-pole",2},{"gun-turret",1},{"assembling-machine-2",1},{"solar-panel",1},{"electric-furnace",1}}
+local SPARE={{"assembling-machine-2",2},{"asteroid-collector",2},{"crusher",1},{"gun-turret",1},{"electric-furnace",1},{"solar-panel",1},{"fast-inserter",1},{"inserter",3},{"medium-electric-pole",2},{"space-platform-foundation",25},{"iron-plate",800}}
 local g=game.surfaces.gleba local F=game.forces.player local e=g.find_entities_filtered{name="rocket-silo"}[1] local p for _,q in pairs(F.platforms) do p=q end
 local I=defines.inventory.rocket_silo_attached_cargo_unit
 local out={} local function say(x) out[#out+1]=x end local function done() rcon.print(table.concat(out," ")) end
@@ -24,7 +24,7 @@ if hub then local s=p.surface
   for _,i in ipairs(order) do local c=need[i] local u=math.min(c,left[i] or 0) left[i]=(left[i] or 0)-u if c>u then short=short.." "..i:sub(1,12)..":"..(c-u) if i~="iron-plate" then blk=true end if not held then local h=net.get_item_count(i)-(load[i] or 0) want(i,c-u) if h<c-u and i~="iron-plate" and i~="space-platform-foundation" then hold=true end end end end if hold then held=true end
   if short~="" then say("stage"..k.." lacks"..short) if blk then open=false end end end
  if not held then for _,q in ipairs(SPARE) do want(q[1],q[2]-(left[q[1]] or 0)) end end
-else want("space-platform-starter-pack",1) local miss="" for i,c in pairs{["space-platform-foundation"]=100,["gun-turret"]=4,["solar-panel"]=1,["assembling-machine-2"]=1,["medium-electric-pole"]=5,inserter=6,["fast-inserter"]=1,["processing-unit"]=650,["low-density-structure"]=650,["rocket-fuel"]=550} do local h=net.get_item_count(i) if h<c then miss=miss.." "..i..":"..(c-h) end end if miss~="" and not p then say("not yet: ground lacks"..miss.." parts "..e.rocket_parts) return done() end end
+else want("space-platform-starter-pack",1) local miss="" for i,c in pairs{["space-platform-foundation"]=100,["gun-turret"]=4,["solar-panel"]=1,["assembling-machine-2"]=1,["medium-electric-pole"]=5,inserter=6,["fast-inserter"]=1,["processing-unit"]=750,["low-density-structure"]=750,["rocket-fuel"]=600} do local h=net.get_item_count(i) if h<c then miss=miss.." "..i..":"..(c-h) end end if miss~="" and not p then say("not yet: ground lacks"..miss.." parts "..e.rocket_parts) return done() end end
 if e.rocket_silo_status~=defines.rocket_silo_status.rocket_ready then say("| rocket not ready, parts "..e.rocket_parts) return done() end
 for _,q in pairs(g.find_entities_filtered{name="item-request-proxy",position=e.position,radius=5}) do if q.proxy_target==e then say("| loading") return done() end end
 local v=e.get_inventory(I) local r,vw="",0 for _,c in pairs(v.get_contents()) do vw=vw+wt(c.name)*c.count r=r.." "..c.name.."="..c.count end
