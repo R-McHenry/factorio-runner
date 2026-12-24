@@ -34,6 +34,12 @@ Looking in: `python -m fk game --sim --folder .game/main --file challenge/lua/X.
 | town (+ land) | 24:17 | seven mixed rockets, the raft over and back (unloaded in five minutes), the **town on Vulcanus**: lava to iron, copper, steel, cable, concrete, circuits; four more foundries made there; home: the last 12.7k iron ore under five new drills |
 | packs.plan | 29:21 | third trip; the **science quarter on Vulcanus**: red, green, blue packs and eight labs. construction-robotics, research-speed-3, utility-science-pack, modules, toolbelt, railway, explosives, accumulators, automobilism researched there; three big mining drills, tungsten-steel known |
 | hunt (+ 2, 3) | 36:28 | 209 gun turrets and about 3,000 piercing rounds made in the town, set by the spider; a **small demolisher killed** (149 guns left) |
+| hunt4, 5, 6 | 41:33 | the second and third small demolisher killed (the third on the tungsten field: guns set as bait on the dead one's land); the oil works meanwhile: coal belt, liquefaction, plastic, sulfur |
+| metal | ~44 h | an outpost of three big drills on 100k tungsten ore, the spider as cart; tungsten plate, **metallurgic science** (some 1,000 packs so far) |
+| grow | 45:50 | batteries, advanced circuits and logistic robots made in the town |
+| vita, vita2, vita3 | 58:45 | twelve new calcite drills, electric engines, rocket fuel; **a second rocket silo, on Vulcanus** (51:50); 237 robots; the raft pressed 640 white packs over Nauvis; **Fulgora discovered** (~62 h) |
+| ride | 70:21 | the raft loaded with a camp and the spider by Vulcanus's own silo, in two visits |
+| guns | 71:29 | military science in the town, projectile damage 3 and shooting speed 3 |
 
 The final files were edited after some of these plays; no fresh run of the whole chain has been made with them.
 Moved by script, not by hand: a platform's hold into its first pod, a rocket's launch with cargo (`lua/spider.lua`, `lua/unload.lua`). Nothing is created.

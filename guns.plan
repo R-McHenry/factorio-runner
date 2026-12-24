@@ -1,0 +1,23 @@
+# Stage 16b (written by make_guns.py): military science, so that the raft lives through Fulgora's sky.
+from overhead
+on cast repeat 2m when stands lab >= 0 do game --file lua/caster.lua on=vulcanus x=131.5 y=23.5 a=copper-plate b=copper-cable ra=casting-copper rb=casting-copper-cable low=1500
+game --file spider.lua drop platform=raft x=60 y=-60 spiders=0 sulfur=94 carbonic-asteroid-chunk=2 metallic-asteroid-chunk=1 carbon=50      # her hold was full to the last slot: no ore came in, so no oxidizer, and she hung there
+paste out/coal_tap.fkp @0,0 ghosts on vulcanus
+request @118,60 requester-chest automation-science-pack=40 logistic-science-pack=40 chemical-science-pack=40 space-science-pack=40 metallurgic-science-pack=40 military-science-pack=40 on vulcanus
+request @127,60 requester-chest automation-science-pack=40 logistic-science-pack=40 chemical-science-pack=40 space-science-pack=40 metallurgic-science-pack=40 military-science-pack=40 on vulcanus
+request @113,38 requester-chest iron-plate=200 copper-plate=100 steel-plate=60 plastic-bar=100 stone-brick=100 iron-gear-wheel=20 coal=60 piercing-rounds-magazine=20 grenade=20 stone-wall=40 on vulcanus
+game --file lua/queue.lua stone-wall military-science-pack physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 planet-discovery-gleba
+[ when research stone-wall
+  game --file lua/turn.lua on=vulcanus x=113 y=35 recipe=stone-wall limit=200
+]
+game --file lua/turn.lua on=vulcanus x=110 y=38 recipe=grenade limit=100
+[ when research military-science-pack
+  game --file lua/turn.lua on=vulcanus x=113 y=41 recipe=military-science-pack limit=400
+]
+[ when research physical-projectile-damage-3 and research weapon-shooting-speed-3
+  save better_guns
+]
+[ at +200h
+  stop
+]
+end 20000m

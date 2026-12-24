@@ -1,0 +1,106 @@
+fkp 3 flat
+cover w
+e +w/ia_a_0 requester-chest -52,-84 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"concrete","quality":"normal","comparator":"=","count":40},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":10},{"index":3,"name":"iron-stick","quality":"normal","comparator":"=","count":40}]}]}'
+e +w/ia_a_1 inserter -51,-84 W
+e +w/ia_a_2 inserter -49,-82
+e +w/ia_a_3 passive-provider-chest -49,-81
+e +w/ia_w_0 inserter -42,-80
+e +w/ia_w_1 assembling-machine-2 -42,-78 recipe=electromagnetic-plant
+e +w/ia_w_2 inserter -40,-78 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electromagnetic-plant"},"comparator":"<","constant":4}'
+e +w/ia_w_3 inserter -43,-81 E
+e +w/ia_w_4 assembling-machine-2 -45,-81 recipe=iron-stick
+e +w/ia_w_5 inserter -45,-83 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-stick"},"comparator":"<","constant":100}'
+e +w/ia_w_6 inserter -42,-82 S
+e +w/ia_w_7 assembling-machine-2 -42,-84 recipe=accumulator
+e +w/ia_w_8 inserter -44,-84 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"accumulator"},"comparator":"<","constant":20}'
+e +w/ib_a_0 requester-chest -36,-125 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":20}]}]}'
+e +w/ib_a_1 inserter -36,-124
+e +w/ib_a_2 requester-chest -29,-118 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":20},{"index":2,"name":"plastic-bar","quality":"normal","comparator":"=","count":20},{"index":3,"name":"holmium-plate","quality":"normal","comparator":"=","count":20}]}]}'
+e +w/ib_a_3 inserter -29,-117
+e +w/ib_a_4 inserter -29,-112
+e +w/ib_a_5 passive-provider-chest -29,-111
+e +w/ib_a_6 requester-chest -38,-118 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"battery","quality":"normal","comparator":"=","count":10},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"=","count":20},{"index":3,"name":"holmium-plate","quality":"normal","comparator":"=","count":10},{"index":4,"name":"superconductor","quality":"normal","comparator":"=","count":10}]}]}'
+e +w/ib_a_7 inserter -38,-117
+e +w/ib_a_8 inserter -38,-112
+e +w/ib_a_9 passive-provider-chest -38,-111
+e +w/ib_a_10 requester-chest -36,-111 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"supercapacitor","quality":"normal","comparator":"=","count":5},{"index":2,"name":"accumulator","quality":"normal","comparator":"=","count":5}]}]}'
+e +w/ib_a_11 inserter -36,-110
+e +w/ib_a_12 inserter -36,-105
+e +w/ib_a_13 passive-provider-chest -36,-104
+e +w/ie__heavy_g0 pipe-to-ground -38,-125 W
+e +w/ie__heavy_g1 pipe-to-ground -28,-125 E
+e +w/ie__heavy_p0 pipe -27,-124 W
+e +w/ie__heavy_p1 pipe -26,-124 W
+e +w/ie__heavy_p2 pipe -25,-124 W
+e +w/ie__heavy_p3 pipe -24,-124 W
+e +w/ie__heavy_p4 pipe -23,-124 W
+e +w/ie__heavy_p5 pipe -23,-125 W
+e +w/ie__heavy_p6 pipe -39,-121 W
+e +w/ie__heavy_p7 pipe -39,-122 W
+e +w/ie__heavy_p8 pipe -39,-123 W
+e +w/ie__heavy_p9 pipe -39,-124 W
+e +w/ie__heavy_p10 pipe -39,-125 W
+e +w/ie__heavy_p11 pipe -27,-125 W
+e +w/ie__light_p0 pipe -32,-114 W
+e +w/ie__light_p1 pipe -32,-115 W
+e +w/ie__light_p2 pipe -32,-116 W
+e +w/ie__light_p3 pipe -32,-117 W
+e +w/ie__light_p4 pipe -32,-118 W
+e +w/ie__light_p5 pipe -32,-119 W
+e +w/ie__light_p6 pipe -31,-119 W
+e +w/ie__light_p7 pipe -30,-119 W
+e +w/ie__light_p8 pipe -29,-119 W
+e +w/ie__light_p9 pipe -29,-120 W
+e +w/ie__ly_g0 pipe-to-ground -39,-108 S
+e +w/ie__ly_g1 pipe-to-ground -39,-118
+e +w/ie__ly_p0 pipe -41,-114 W
+e +w/ie__ly_p1 pipe -41,-115 W
+e +w/ie__ly_p2 pipe -41,-116 W
+e +w/ie__ly_p3 pipe -41,-117 W
+e +w/ie__ly_p4 pipe -41,-118 W
+e +w/ie__ly_p5 pipe -41,-119 W
+e +w/ie__ly_p6 pipe -40,-119 W
+e +w/ie__ly_p7 pipe -39,-119 W
+e +w/ie__ly_p8 pipe -38,-119 W
+e +w/ie__ly_p9 pipe -37,-119 W
+e +w/ie__ly_p10 pipe -36,-119 W
+e +w/ie__ly_p11 pipe -39,-107 W
+e +w/ie__s_g0 pipe-to-ground -35,-105 E
+e +w/ie__s_g1 pipe-to-ground -41,-105 W
+e +w/ie__s_g2 pipe-to-ground -34,-121
+e +w/ie__s_g3 pipe-to-ground -34,-111 S
+e +w/ie__s_p0 pipe -34,-108 W
+e +w/ie__s_p1 pipe -34,-107 W
+e +w/ie__s_p2 pipe -34,-106 W
+e +w/ie__s_p3 pipe -34,-105 W
+e +w/ie__s_p4 pipe -42,-105 W
+e +w/ie__s_p5 pipe -34,-122 W
+e +w/ie__s_p6 pipe -34,-110 W
+e +w/ie__s_p7 pipe -34,-109 W
+e +w/ie__w2_p0 pipe -49,-86 W
+e +w/ie__w2_p1 pipe -49,-87 W
+e +w/ie__w2_p2 pipe -48,-87 W
+e +w/ie__w2_p3 pipe -47,-87 W
+e +w/ie__w2_p4 pipe -46,-87 W
+e +w/ie__w2_p5 pipe -45,-87 W
+e +w/ie__w2_p6 pipe -45,-88 W
+e +w/ie__w_g0 pipe-to-ground -31,-124 E
+e +w/ie__w_g1 pipe-to-ground -41,-124 W
+e +w/ie__w_g2 pipe-to-ground -43,-123
+e +w/ie__w_g3 pipe-to-ground -43,-113 S
+e +w/ie__w_g4 pipe-to-ground -43,-112
+e +w/ie__w_g5 pipe-to-ground -43,-102 S
+e +w/ie__w_p0 pipe -29,-124 W
+e +w/ie__w_p1 pipe -30,-124 W
+e +w/ie__w_p2 pipe -42,-124 W
+e +w/ie__w_p3 pipe -43,-124 W
+e +w/ie__w_p4 pipe -43,-101 W
+e +w/ie__w_p5 pipe -43,-100 W
+e +w/ie__w_p6 pipe -42,-100 W
+e +w/ie_cap_m_m electromagnetic-plant -38,-114 recipe=supercapacitor
+e +w/ie_crack_m_m chemical-plant -28,-122 recipe=heavy-oil-cracking
+e +w/ie_lyte_m_m electromagnetic-plant -36,-121 recipe=electrolyte
+e +w/ie_pack_m_m electromagnetic-plant -36,-107 recipe=electromagnetic-science-pack
+e +w/ie_ref_m_m assembling-machine-2 -49,-84 recipe=refined-concrete
+e +w/ie_sea_m_m offshore-pump -22,-125 E
+e +w/ie_super_m_m electromagnetic-plant -29,-114 recipe=superconductor

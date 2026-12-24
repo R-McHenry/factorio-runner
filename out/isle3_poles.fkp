@@ -1,0 +1,19 @@
+fkp 3 flat
+cover w
+w 0 copper +w/gq__power_p0 +w/gq__power_p5
+w 0 copper +w/gq__power_p1 +w/gq__power_p6
+w 0 copper +w/gq__power_p1 +w/ieq__power_p0
+w 0 copper +w/gq__power_p2 +w/gq__power_p3
+w 0 copper +w/gq__power_p2 +w/gq__power_p6
+w 0 copper +w/gq__power_p3 +w/gq__power_p5
+w 0 copper +w/gq__power_p3 +w/ieq__power_p1
+w 0 copper +w/gq__power_p4 +w/gq__power_p5
+e +w/gq__power_p0 substation -56,-113 power=0
+e +w/gq__power_p1 substation -33,-103 power=0
+e +w/gq__power_p2 substation -35,-86 power=0
+e +w/gq__power_p3 substation -48,-92 power=0
+e +w/gq__power_p4 substation -65,-92 power=0
+e +w/gq__power_p5 substation -60,-103 power=0
+e +w/gq__power_p6 substation -32,-89 power=0
+e +w/ieq__power_p0 substation -35,-115 power=0
+e +w/ieq__power_p1 substation -45,-90 power=0

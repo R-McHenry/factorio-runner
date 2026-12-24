@@ -9,4 +9,4 @@ if not (p.space_location and p.space_location.name==at) then rcon.print("leg "..
 local miss={} local net=ARGS.kv.sx and game.surfaces.vulcanus.find_logistic_network_by_position({tonumber(ARGS.kv.sx),tonumber(ARGS.kv.sy)},"player") for a,i,n in cond:gmatch("(@?)([%w-]+)>(%d+)") do if i=="firearm-magazine" then n="1750" end local h=a=="@" and net.get_item_count(i) or a=="" and p.hub.get_item_count(i) if h<tonumber(n) then miss[#miss+1]=i.."="..(tonumber(n)-h) end end
 for i in cond:gmatch('!([%w-]+)') do local h=p.hub.get_item_count(i) if h>0 then miss[#miss+1]=i..' still aboard' end end
 if #miss>0 then rcon.print("leg "..L.." at "..at.." waits: "..table.concat(miss," ")) return end
-storage.leg=L+1 p.schedule={current=1,records={{station=nxt,wait_conditions={{type="inactivity",compare_type="and",ticks=60*36000}},allows_unloading=(nxt=="vulcanus")}}} p.paused=false rcon.print("leg "..L.." done, off to "..nxt)
+storage.leg=L+1 p.schedule={current=1,records={{station=nxt,wait_conditions={{type="inactivity",compare_type="and",ticks=60*36000}},allows_unloading=(nxt~="nauvis")}}} p.paused=false rcon.print("leg "..L.." done, off to "..nxt)

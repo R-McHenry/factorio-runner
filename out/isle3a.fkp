@@ -1,0 +1,20 @@
+fkp 3 flat
+cover w
+e +w/ia_a_0 requester-chest -52,-84 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"concrete","quality":"normal","comparator":"=","count":40},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":10},{"index":3,"name":"iron-stick","quality":"normal","comparator":"=","count":40}]}]}'
+e +w/ia_a_1 inserter -51,-84 W
+e +w/ia_a_2 inserter -49,-82
+e +w/ia_a_3 passive-provider-chest -49,-81
+e +w/ia_w_0 inserter -43,-81 E
+e +w/ia_w_1 assembling-machine-2 -45,-81 recipe=iron-stick
+e +w/ia_w_2 inserter -45,-83 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-stick"},"comparator":"<","constant":100}'
+e +w/ia_w_3 inserter -42,-82 S
+e +w/ia_w_4 assembling-machine-2 -42,-84 recipe=accumulator
+e +w/ia_w_5 inserter -44,-84 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"accumulator"},"comparator":"<","constant":20}'
+e +w/ie__w2_p0 pipe -49,-86 W
+e +w/ie__w2_p1 pipe -49,-87 W
+e +w/ie__w2_p2 pipe -48,-87 W
+e +w/ie__w2_p3 pipe -47,-87 W
+e +w/ie__w2_p4 pipe -46,-87 W
+e +w/ie__w2_p5 pipe -45,-87 W
+e +w/ie__w2_p6 pipe -45,-88 W
+e +w/ie_ref_m_m assembling-machine-2 -49,-84 recipe=refined-concrete

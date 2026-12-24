@@ -1,0 +1,11 @@
+# BENCH: does the science block fit our Fulgora
+from start
+[ game --file lua/bench_isle.lua -84 -140 -20 -66
+  at +2s
+  paste out/world_isle2.fkp @0,0 ghosts force on fulgora
+  paste out/isle3_poles.fkp @0,0 ghosts force on fulgora
+  paste out/isle3.fkp @0,0 ghosts force on fulgora
+  at +5s
+  stop
+]
+end 1h
