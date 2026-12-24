@@ -2,6 +2,7 @@
 storage.said = {}
 local function crawl() local ARGS = {words = {}, kv = {}} local rcon = {print = function(x) storage.said['crawl'] = x end}
 -- The far builder: what a player at the map view does with the spider, one look at a time. A plan line calls it every few seconds.
+if storage.crawl_off then rcon.print("the spider is on other duty") return end
 -- Far work is every ghost, and everything ordered out, that no roboport's robots reach. At home the spider asks the network for what the far ghosts
 -- need; loaded, it walks to the nearest one it can build, stays while its robots work there, goes on to the next, and comes home when nothing is
 -- left that its trunk can build. It gives itself nothing. ARGS: home=X,Y (default 14,4) least=N (share of the need, in percent, that sends it off)

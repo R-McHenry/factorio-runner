@@ -1,0 +1,56 @@
+fkp 3 bricks
+inst m literal origin 0,-67 rot 0 box 0,0,4,21
+cover power
+w 0 copper +power/p0 m/e43
+w 0 copper +power/p0 m/e44
+w 0 copper +power/p1 m/e42
+w 0 copper +power/p1 m/e43
+w 0 copper m/e41 m/e44
+w 0 copper m/e41 m/e45
+e +power/p0 medium-electric-pole 3,-58 power=0
+e +power/p1 medium-electric-pole 3,-61 power=0
+e m/e1 inserter 0,-66 W
+e m/e2 long-handed-inserter 0,-65 W filters='[{"index":1,"name":"coal","quality":"normal","comparator":"="}]' use_filters=true
+e m/e3 stone-furnace 2,-65
+e m/e4 inserter 3,-66 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":800}'
+e m/e5 passive-provider-chest 4,-66
+e m/e6 inserter 0,-64 W
+e m/e7 long-handed-inserter 0,-63 W filters='[{"index":1,"name":"coal","quality":"normal","comparator":"="}]' use_filters=true
+e m/e8 stone-furnace 2,-63
+e m/e9 inserter 3,-64 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":800}'
+e m/e10 passive-provider-chest 4,-64
+e m/e11 inserter 0,-62 W
+e m/e12 long-handed-inserter 0,-61 W filters='[{"index":1,"name":"coal","quality":"normal","comparator":"="}]' use_filters=true
+e m/e13 stone-furnace 2,-61
+e m/e14 inserter 3,-62 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":800}'
+e m/e15 passive-provider-chest 4,-62
+e m/e16 inserter 0,-59 W
+e m/e17 long-handed-inserter 0,-58 W filters='[{"index":1,"name":"coal","quality":"normal","comparator":"="}]' use_filters=true
+e m/e18 stone-furnace 2,-58
+e m/e19 inserter 3,-59 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":800}'
+e m/e20 passive-provider-chest 4,-59
+e m/e21 inserter 0,-57 W
+e m/e22 long-handed-inserter 0,-56 W filters='[{"index":1,"name":"coal","quality":"normal","comparator":"="}]' use_filters=true
+e m/e23 stone-furnace 2,-56
+e m/e24 inserter 3,-57 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":800}'
+e m/e25 passive-provider-chest 4,-57
+e m/e26 inserter 0,-55 W
+e m/e27 long-handed-inserter 0,-54 W filters='[{"index":1,"name":"coal","quality":"normal","comparator":"="}]' use_filters=true
+e m/e28 stone-furnace 2,-54
+e m/e29 inserter 3,-55 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":800}'
+e m/e30 passive-provider-chest 4,-55
+e m/e31 inserter 0,-52 W
+e m/e32 long-handed-inserter 0,-51 W filters='[{"index":1,"name":"coal","quality":"normal","comparator":"="}]' use_filters=true
+e m/e33 stone-furnace 2,-51
+e m/e34 inserter 3,-52 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":800}'
+e m/e35 passive-provider-chest 4,-52
+e m/e36 inserter 0,-50 W
+e m/e37 long-handed-inserter 0,-49 W filters='[{"index":1,"name":"coal","quality":"normal","comparator":"="}]' use_filters=true
+e m/e38 stone-furnace 2,-49
+e m/e39 inserter 3,-50 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":800}'
+e m/e40 passive-provider-chest 4,-50
+e m/e41 medium-electric-pole 1,-47
+e m/e42 small-electric-pole 1,-67
+e m/e43 small-electric-pole 1,-60
+e m/e44 small-electric-pole 1,-53
+e m/e45 small-electric-pole 1,-46

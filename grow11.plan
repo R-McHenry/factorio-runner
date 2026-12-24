@@ -88,4 +88,69 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   when made utility-science-pack >= 3 and made production-science-pack >= 3 and made military-science-pack >= 100
   save yard2
 ]
-end +400m
+[ bricks: paste out/bricks.fkp @0,0 ghosts ]
+[ # the first bench again: rods for Fulgora, repair packs
+  when made roboport >= 21 and have stone-brick >= 100
+  recipe @17,46 assembling-machine-2 lightning-rod
+  carry steel-plate 120 in @20,45 --name iron-chest
+  carry copper-cable 170 in @20,46 --name iron-chest
+  carry stone-brick 58 in @14,45 --name iron-chest
+  when made lightning-rod >= 14
+  recipe @17,46 assembling-machine-2 repair-pack
+  carry electronic-circuit 120 in @14,45 --name iron-chest
+  carry iron-gear-wheel 60 in @14,46 --name iron-chest
+  when made repair-pack >= 50
+  when research recycling
+  recipe @17,46 assembling-machine-2 recycler
+  carry steel-plate 320 in @14,45 --name iron-chest
+  carry iron-gear-wheel 640 in @14,46 --name iron-chest
+  carry processing-unit 96 in @14,47 --name iron-chest
+  when have concrete >= 320
+  carry concrete 320 in @20,46 --name iron-chest
+]
+[ when have stone-brick >= 300 and have iron-ore >= 60          # concrete for the recyclers
+  carry stone-brick 250 in @20,60 --name iron-chest
+  at +2m
+  carry iron-ore 50 in @20,60 --name iron-chest
+]
+[ # she loads for Fulgora: the yard, and what she needs herself
+  when built sw and research planet-discovery-fulgora
+  game --file ../spine/out/cargo_fulgora.lua hub=swallow trip=own as=own
+  game --file out/cargo_fulgora.lua hub=swallow trip=1
+  sent: game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100,spidertron>0 fulgora:quiet>36000
+  save ship
+  at +30m
+  game --file lua/duty.lua off
+  game --file lua/spider.lua requests clear
+  game --file lua/spider.lua go 14,4 14,28
+  at +2m
+  game --file lua/spider.lua trash unrequested=yes
+  at +3m
+  game --file lua/spider.lua trash unrequested=no
+  foldf: game --file lua/spider.lua list
+  when stands spidertron < 1
+  latef: game --file lua/spider.lua list
+  when arrived spider-f
+  paste out/mark.fkp @0,0 ghosts          # a burner drill as a mark: it ends the beats below
+  game --file out/cargo_fulgora.lua hub=swallow trip=0
+  game --file lua/spider.lua drop platform=swallow x=-172 y=-73 spiders=0 cargo-landing-pad=1 roboport=3 lightning-rod=14 medium-electric-pole=58
+  at +30s
+  game --file lua/spider.lua drop platform=swallow x=-168 y=-73 spiders=0 accumulator=48 storage-chest=40 logistic-robot=100
+  at +40s
+  game --file lua/spider.lua empty x=-170 y=-73 radius=14 unit=spider-f
+  at +1m
+  frods: paste out/f_rods.fkp @0,0 ghosts on fulgora
+  fyard: paste out/f_yard.fkp @0,0 ghosts on fulgora
+  at +2m
+  game --file lua/spider.lua go -178,-66 unit=spider-f
+  when built fyard
+  carry logistic-robot 50 in @-159,-76 --name roboport on fulgora
+  at +2m
+  carry logistic-robot 50 in @-188,-62 --name roboport on fulgora
+  save camp
+]
+on boardf repeat 5m when done foldf and stands spidertron >= 1 do game --file lua/spider.lua board x=6 y=34 ship=swallow aboard=cargo-landing-pad:1,roboport:3,lightning-rod:14,accumulator:48,storage-chest:40,medium-electric-pole:58,construction-robot:50,logistic-robot:100
+on upf repeat 10m when done foldf and stands burner-mining-drill < 1 do game --file lua/spider.lua launch x=6 y=34 platform=swallow with=spidertron
+on downf repeat 10m when done latef and stands burner-mining-drill < 1 do game --file lua/spider.lua drop platform=swallow over=fulgora x=-170 y=-73 construction-robot=50
+on landf repeat 1m when done latef and stands burner-mining-drill < 1 do game --file lua/spider.lua deploy surface=fulgora x=-170 y=-73 radius=8 label=spider-f
+end +900m

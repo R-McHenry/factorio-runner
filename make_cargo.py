@@ -15,7 +15,7 @@ YARD = items("f_rods", "f_yard"); ALL = items("f_rods", "f_yard", "f_works", "f_
 T1 = YARD + Counter({"construction-robot": 50, "logistic-robot": 100, "medium-electric-pole": 5})
 T2 = ALL - YARD
 for k in ("electromagnetic-plant", "recycler"): T2.pop(k, 0)
-T2 += Counter({"medium-electric-pole": 5, "fast-inserter": 2, "pipe": 10, "construction-robot": 50, "electric-mining-drill": 1})
+T2 += Counter({"medium-electric-pole": 5, "fast-inserter": 2, "pipe": 0, "construction-robot": 50, "electric-mining-drill": 1})
 T3 = Counter({"recycler": ALL["recycler"], "repair-pack": 50})
 def lua():
     q = lambda C: "{" + ", ".join(f'["{k}"] = {v}' for k, v in sorted(C.items())) + "}"

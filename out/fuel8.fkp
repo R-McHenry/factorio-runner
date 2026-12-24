@@ -2,14 +2,16 @@ fkp 3 fuel8
 inst m literal origin 14,68 rot 0 box 0,0,30,11
 cover power
 w 0 copper +power/p0 +power/p1
-w 0 copper +power/p0 +power/p2
-w 0 copper +power/p0 m/e92
-w 0 copper +power/p1 m/e91
-w 0 copper +power/p2 m/e93
-w 0 copper m/e90 m/e91
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p0 m/e100
+w 0 copper +power/p1 m/e101
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 m/e99
+w 0 copper m/e98 m/e99
 e +power/p0 medium-electric-pole 34,73 power=0
-e +power/p1 medium-electric-pole 26,73 power=0
-e +power/p2 medium-electric-pole 40,73 power=0
+e +power/p1 medium-electric-pole 41,73 power=0
+e +power/p2 medium-electric-pole 25,72 power=0
+e +power/p3 medium-electric-pole 30,73 power=0
 e m/e1 pipe-to-ground 14,70 W
 e m/e2 pipe-to-ground 19,70 E
 e m/e3 pipe 20,68
@@ -27,79 +29,87 @@ e m/e14 pipe 21,68
 e m/e15 pipe 22,68
 e m/e16 pipe 23,68
 e m/e17 pipe 24,68
-e m/e18 pipe 25,68
-e m/e19 pipe 26,68
-e m/e20 pipe 27,68
-e m/e21 pipe 28,68
-e m/e22 pipe 29,68
-e m/e23 pipe 30,68
-e m/e24 pipe 31,68
-e m/e25 pipe 32,68
-e m/e26 pipe 33,68
-e m/e27 pipe 34,68
-e m/e28 pipe 35,68
-e m/e29 pipe 36,68
-e m/e30 pipe 37,68
-e m/e31 pipe 38,68
-e m/e32 pipe 39,68
-e m/e33 pipe 40,68
-e m/e34 pipe 41,68
-e m/e35 pipe 42,68
-e m/e36 pipe 21,78
-e m/e37 pipe 22,78
-e m/e38 pipe 23,78
-e m/e39 pipe 24,78
-e m/e40 pipe 25,78
-e m/e41 pipe 26,78
-e m/e42 pipe 27,78
-e m/e43 pipe 28,78
-e m/e44 pipe 29,78
-e m/e45 pipe 30,78
-e m/e46 pipe 31,78
-e m/e47 pipe 32,78
-e m/e48 pipe 33,78
-e m/e49 pipe 34,78
-e m/e50 pipe 35,78
-e m/e51 pipe 36,78
-e m/e52 pipe 37,78
-e m/e53 pipe 38,78
-e m/e54 pipe 39,78
-e m/e55 pipe 40,78
-e m/e56 pipe 41,78
-e m/e57 pipe 42,78
-e m/e58 assembling-machine-2 23,70 recipe=rocket-fuel
-e m/e59 chemical-plant 27,70 recipe=solid-fuel-from-light-oil
-e m/e60 assembling-machine-2 31,70 recipe=rocket-fuel
-e m/e61 fast-inserter 25,70 E
-e m/e62 fast-inserter 29,70 W
-e m/e63 inserter 23,72 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":500}'
-e m/e64 inserter 31,72 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":500}'
-e m/e65 assembling-machine-2 23,76 S recipe=rocket-fuel
-e m/e66 chemical-plant 27,76 S recipe=solid-fuel-from-light-oil
-e m/e67 assembling-machine-2 31,76 S recipe=rocket-fuel
-e m/e68 fast-inserter 25,76 E
-e m/e69 fast-inserter 29,76 W
-e m/e70 inserter 23,74 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":500}'
-e m/e71 inserter 31,74 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":500}'
-e m/e72 passive-provider-chest 23,73
-e m/e73 passive-provider-chest 31,73
-e m/e74 assembling-machine-2 35,70 recipe=rocket-fuel
-e m/e75 chemical-plant 39,70 recipe=solid-fuel-from-light-oil
-e m/e76 assembling-machine-2 43,70 recipe=rocket-fuel
-e m/e77 fast-inserter 37,70 E
-e m/e78 fast-inserter 41,70 W
-e m/e79 inserter 35,72 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":500}'
-e m/e80 inserter 43,72 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":500}'
-e m/e81 assembling-machine-2 35,76 S recipe=rocket-fuel
-e m/e82 chemical-plant 39,76 S recipe=solid-fuel-from-light-oil
-e m/e83 assembling-machine-2 43,76 S recipe=rocket-fuel
-e m/e84 fast-inserter 37,76 E
-e m/e85 fast-inserter 41,76 W
-e m/e86 inserter 35,74 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":500}'
-e m/e87 inserter 43,74 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":500}'
-e m/e88 passive-provider-chest 35,73
-e m/e89 passive-provider-chest 43,73
-e m/e90 medium-electric-pole 17,79
-e m/e91 medium-electric-pole 26,79
-e m/e92 medium-electric-pole 35,79
-e m/e93 medium-electric-pole 44,79
+e m/e18 pipe-to-ground 25,68 W
+e m/e19 pipe-to-ground 29,68 E
+e m/e20 pipe 30,68
+e m/e21 pipe 31,68
+e m/e22 pipe 32,68
+e m/e23 pipe 33,68
+e m/e24 pipe 34,68
+e m/e25 pipe 35,68
+e m/e26 pipe 36,68
+e m/e27 pipe-to-ground 37,68 W
+e m/e28 pipe-to-ground 41,68 E
+e m/e29 pipe 42,68
+e m/e30 pipe 43,68
+e m/e31 pipe 21,78
+e m/e32 pipe 22,78
+e m/e33 pipe 23,78
+e m/e34 pipe 24,78
+e m/e35 pipe-to-ground 25,78 W
+e m/e36 pipe-to-ground 29,78 E
+e m/e37 pipe 30,78
+e m/e38 pipe 31,78
+e m/e39 pipe 32,78
+e m/e40 pipe 33,78
+e m/e41 pipe 34,78
+e m/e42 pipe 35,78
+e m/e43 pipe 36,78
+e m/e44 pipe-to-ground 37,78 W
+e m/e45 pipe-to-ground 41,78 E
+e m/e46 pipe 42,78
+e m/e47 pipe 43,78
+e m/e48 pipe-to-ground 18,73 W
+e m/e49 pipe-to-ground 25,73 E
+e m/e50 pipe 26,73
+e m/e51 pipe 27,73
+e m/e52 pipe 28,73
+e m/e53 pipe-to-ground 29,73 W
+e m/e54 pipe-to-ground 37,73 E
+e m/e55 pipe 38,73
+e m/e56 pipe 39,73
+e m/e57 pipe 40,73
+e m/e58 pipe 26,72
+e m/e59 pipe 26,74
+e m/e60 pipe 28,72
+e m/e61 pipe 28,74
+e m/e62 pipe 38,72
+e m/e63 pipe 38,74
+e m/e64 pipe 40,72
+e m/e65 pipe 40,74
+e m/e66 assembling-machine-2 23,70 recipe=rocket-fuel
+e m/e67 chemical-plant 27,70 S recipe=solid-fuel-from-petroleum-gas
+e m/e68 assembling-machine-2 31,70 recipe=rocket-fuel
+e m/e69 fast-inserter 25,70 E
+e m/e70 fast-inserter 29,70 W
+e m/e71 inserter 23,72 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":500}'
+e m/e72 inserter 31,72 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":500}'
+e m/e73 assembling-machine-2 23,76 S recipe=rocket-fuel
+e m/e74 chemical-plant 27,76 recipe=solid-fuel-from-petroleum-gas
+e m/e75 assembling-machine-2 31,76 S recipe=rocket-fuel
+e m/e76 fast-inserter 25,76 E
+e m/e77 fast-inserter 29,76 W
+e m/e78 inserter 23,74 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":500}'
+e m/e79 inserter 31,74 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":500}'
+e m/e80 passive-provider-chest 23,73
+e m/e81 passive-provider-chest 31,73
+e m/e82 assembling-machine-2 35,70 recipe=rocket-fuel
+e m/e83 chemical-plant 39,70 S recipe=solid-fuel-from-petroleum-gas
+e m/e84 assembling-machine-2 43,70 recipe=rocket-fuel
+e m/e85 fast-inserter 37,70 E
+e m/e86 fast-inserter 41,70 W
+e m/e87 inserter 35,72 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":500}'
+e m/e88 inserter 43,72 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":500}'
+e m/e89 assembling-machine-2 35,76 S recipe=rocket-fuel
+e m/e90 chemical-plant 39,76 recipe=solid-fuel-from-petroleum-gas
+e m/e91 assembling-machine-2 43,76 S recipe=rocket-fuel
+e m/e92 fast-inserter 37,76 E
+e m/e93 fast-inserter 41,76 W
+e m/e94 inserter 35,74 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":500}'
+e m/e95 inserter 43,74 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":500}'
+e m/e96 passive-provider-chest 35,73
+e m/e97 passive-provider-chest 43,73
+e m/e98 medium-electric-pole 17,79
+e m/e99 medium-electric-pole 26,79
+e m/e100 medium-electric-pole 35,79
+e m/e101 medium-electric-pole 44,79

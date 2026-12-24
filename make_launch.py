@@ -7,10 +7,15 @@ def live(L, x0=-46, y0=26, f="/tmp/occ2.txt"):
     """cells of the drawing that are taken in the game (f: lua/occupied.lua)"""
     R = open(f).read().split("\n"); return sorted(c for c in L.at if 0 <= c[1] - y0 < len(R) and 0 <= c[0] - x0 < len(R[c[1] - y0]) and R[c[1] - y0][c[0] - x0] != ".")
 def fuel():
-    L = Lay("fuel8"); L.pipe_ug((14, 70), (19, 70)); L.pipe((20, 68), (20, 78)); L.pipe((20, 68), (42, 68)); L.pipe((20, 78), (42, 78))
+    """light oil to the makers alone, by the outer rows; petroleum to the plants between them, by the middle row: so neither ever stops the refineries"""
+    L = Lay("fuel8"); L.pipe_ug((14, 70), (19, 70)); L.pipe((20, 68), (20, 78))
+    for y in (68, 78):
+        L.pipe((20, y), (24, y)); L.pipe_ug((25, y), (29, y)); L.pipe((30, y), (36, y)); L.pipe_ug((37, y), (41, y)); L.pipe((42, y), (43, y))
+    L.pipe_ug((18, 73), (25, 73)); L.pipe((26, 73), (28, 73)); L.pipe_ug((29, 73), (37, 73)); L.pipe((38, 73), (40, 73))
+    for x in (26, 28, 38, 40): L.pipe((x, 72), (x, 72)); L.pipe((x, 74), (x, 74))
     for x in (22, 34):
         for d, my, hy, oy in (("N", 69, 70, 72), ("S", 75, 76, 74)):
-            L.put(AM2, x, my, d, recipe="rocket-fuel"); L.put(CP, x + 4, my, d, recipe="solid-fuel-from-light-oil"); L.put(AM2, x + 8, my, d, recipe="rocket-fuel")
+            L.put(AM2, x, my, d, recipe="rocket-fuel"); L.put(CP, x + 4, my, BACK[d], recipe="solid-fuel-from-petroleum-gas"); L.put(AM2, x + 8, my, d, recipe="rocket-fuel")
             L.ins(x + 3, hy, "E", kind=FI); L.ins(x + 7, hy, "W", kind=FI)
             for u in (x + 1, x + 9): L.ins(u, oy, "N" if d == "N" else "S", **limit("rocket-fuel", 500))
         for u in (x + 1, x + 9): L.put("passive-provider-chest", u, 73)
