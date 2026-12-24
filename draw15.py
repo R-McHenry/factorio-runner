@@ -13,3 +13,4 @@ open(H + "/plans/space.inc", "w").write("".join(f"on sp{k}{y} repeat 6m when hav
 fp = W.layer("fixpole")                 # lasers3's poles hang on the silo bench's, which comes hours later
 c = min((c for c in ((x, y) for x in range(266, 274) for y in range(40, 52)) if W.free(c) and math.dist(c, (264, 46)) < 8.5 and math.dist(c, (276, 46)) < 8.5), key=lambda c: abs(c[0] - 270) + abs(c[1] - 46))
 fp.put(MP, *c); fp.wires += [(c, (264, 46)), (c, (276, 46))]; fp.write()
+z4 = W.layer("lasers4"); guns_at(z4, [(180, 250, 6), (200, 238, 4), (160, 236, 4), (200, 165, 4), (240, 159, 4), (268, 150, 4), (-64, 108, 3), (112, 104, 3), (150, 150, 4)]); z4.cover(MP); z4.write()

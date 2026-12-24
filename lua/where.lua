@@ -1,0 +1,3 @@
+-- where.lua ITEM X0 Y0 X1 Y1: belt tiles holding the item, grouped by row, and what shares the lane
+local w=ARGS.words local s=game.surfaces.nauvis local R={}
+for _,e in pairs(s.find_entities_filtered{area={{tonumber(w[2]),tonumber(w[3])},{tonumber(w[4]),tonumber(w[5])}},type={"transport-belt","underground-belt","splitter"}}) do for i=1,2 do local l=e.get_transport_line(i) if l.get_item_count(w[1])>0 then local c={} for _,q in pairs(l.get_contents()) do c[#c+1]=q.name:sub(1,6)..q.count end R[#R+1]=string.format("%d,%d/%d L%d %s",e.position.x,e.position.y,e.direction,i,table.concat(c,"+")) end end end table.sort(R) rcon.print(#R.."\n"..table.concat(R,"\n",1,math.min(#R,60)))

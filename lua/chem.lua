@@ -1,0 +1,4 @@
+local s=game.surfaces.nauvis local N={} for k,v in pairs(defines.entity_status) do N[v]=k end local o={}
+for _,e in pairs(s.find_entities_filtered{name={"chemical-plant","oil-refinery"},force="player"}) do local r=e.get_recipe() local c={} if r then for _,i in pairs(r.ingredients) do c[#c+1]=i.name.."="..(i.type=="fluid" and math.floor(e.get_fluid_count(i.name)) or e.get_item_count(i.name)) end for _,i in pairs(r.products) do c[#c+1]=">"..i.name.."="..(i.type=="fluid" and math.floor(e.get_fluid_count(i.name)) or e.get_item_count(i.name)) end end o[#o+1]=(r and r.name or "-").." "..math.floor(e.position.x)..","..math.floor(e.position.y).." "..N[e.status].." "..table.concat(c," ") end
+for _,e in pairs(s.find_entities_filtered{name="storage-tank",force="player"}) do for n,a in pairs(e.get_fluid_contents()) do o[#o+1]="tank "..math.floor(e.position.x)..","..math.floor(e.position.y).." "..n.." "..math.floor(a) end end
+table.sort(o) rcon.print(table.concat(o,"\n"))

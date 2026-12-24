@@ -1,0 +1,70 @@
+fkp 3 lasers4
+inst b literal origin 0,0 rot 0
+w 0 copper b/37 b/46
+w 0 copper b/38 b/47
+w 0 copper b/39 b/48
+w 0 copper b/40 b/50
+w 0 copper b/41 b/53
+w 0 copper b/42 b/56
+w 0 copper b/44 b/49
+w 0 copper b/51 b/52
+w 0 copper b/52 b/53
+w 0 copper b/53 b/54
+w 0 copper b/54 b/55
+w 0 copper b/55 b/56
+e b/1 laser-turret 180,250
+e b/2 laser-turret 177,247
+e b/3 laser-turret 177,250
+e b/4 laser-turret 177,253
+e b/5 laser-turret 180,247
+e b/6 laser-turret 180,253
+e b/7 laser-turret 200,238
+e b/8 laser-turret 197,235
+e b/9 laser-turret 197,238
+e b/10 laser-turret 197,241
+e b/11 laser-turret 160,236
+e b/12 laser-turret 157,233
+e b/13 laser-turret 157,236
+e b/14 laser-turret 157,239
+e b/15 laser-turret 200,165
+e b/16 laser-turret 197,162
+e b/17 laser-turret 197,165
+e b/18 laser-turret 197,168
+e b/19 laser-turret 240,159
+e b/20 laser-turret 237,156
+e b/21 laser-turret 237,159
+e b/22 laser-turret 237,162
+e b/23 laser-turret 268,150
+e b/24 laser-turret 265,147
+e b/25 laser-turret 265,150
+e b/26 laser-turret 265,153
+e b/27 laser-turret -64,108
+e b/28 laser-turret -67,105
+e b/29 laser-turret -67,108
+e b/30 laser-turret 106,101
+e b/31 laser-turret 106,104
+e b/32 laser-turret 103,95
+e b/33 laser-turret 150,150
+e b/34 laser-turret 147,147
+e b/35 laser-turret 147,150
+e b/36 laser-turret 147,153
+e b/37 medium-electric-pole 178,249
+e b/38 medium-electric-pole 198,238
+e b/39 medium-electric-pole 158,235
+e b/40 medium-electric-pole 198,164
+e b/41 medium-electric-pole 238,158
+e b/42 medium-electric-pole 266,150
+e b/43 medium-electric-pole 150,151
+e b/44 medium-electric-pole -64,104
+e b/45 medium-electric-pole 105,102
+e b/46 medium-electric-pole 178,248
+e b/47 medium-electric-pole 196,239
+e b/48 medium-electric-pole 160,233
+e b/49 medium-electric-pole -64,99
+e b/50 medium-electric-pole 197,156
+e b/51 medium-electric-pole 230,138
+e b/52 medium-electric-pole 234,146
+e b/53 medium-electric-pole 238,154
+e b/54 medium-electric-pole 247,154
+e b/55 medium-electric-pole 256,154
+e b/56 medium-electric-pole 264,151
