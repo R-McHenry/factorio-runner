@@ -1,0 +1,3 @@
+-- the landing pad: what it asks for, what it holds, what is on the way
+local s=game.surfaces.gleba for _,e in pairs(s.find_entities_filtered{type="cargo-landing-pad"}) do local r="" for _,l in pairs(e.get_logistic_sections() and e.get_logistic_sections().sections or {}) do for _,f in pairs(l.filters) do if f.value then r=r..f.value.name..">="..tostring(f.min).." " end end end r=r.."holds " for _,i in pairs(e.get_inventory(defines.inventory.cargo_landing_pad_main).get_contents()) do r=r..i.name.."="..i.count.." " end rcon.print("pad "..e.position.x..","..e.position.y.." asks "..r) end
+rcon.print("pods "..s.count_entities_filtered{type="cargo-pod"}.." packs in the net "..s.find_logistic_network_by_position({70,100},"player").get_item_count("space-science-pack"))

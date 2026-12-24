@@ -1,23 +1,15 @@
-from p1
+from p5
 [
-  at +4m
-  game --file lua/siloload.lua space-platform-foundation=50
-  at +1m
-  game --file lua/rocket.lua name=lantern
+  game --file lua/pad_bench.lua
+  pa: paste out/pad.fkp @0,0 ghosts
+  when built pa
+  request @38,46 cargo-landing-pad space-science-pack=520
   at +2m
-  o: paste out/orbit.fkp @0,0 ghosts on platform-1
-  game --file lua/orbit.lua map
+  game --file lua/pad.lua
   at +2m
-  game --file lua/siloload.lua asteroid-collector=1 crusher=2 solar-panel=3 assembling-machine-2=1 inserter=6 medium-electric-pole=6 iron-plate=400
-  at +1m30s
-  game --file lua/rocket.lua name=lantern
-  at +4m
-  game --file lua/wireup.lua surface=platform-1
-  game --file lua/orbit.lua map
-  at +10m
-  game --file lua/orbit.lua
-  save p2
-  at +10m
-  game --file lua/orbit.lua
+  game --file lua/pad.lua
+  at +2m
+  game --file lua/pad.lua
+  game --file lua/orbs.lua
 ]
-end +36m
+end +10m

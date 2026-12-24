@@ -195,7 +195,7 @@ l.put(RQ, x, y, **ask(electronic_circuit=100, advanced_circuit=20, iron_plate=20
 l.put(IN, x - 1, y, "E", **filt("iron-plate", "sulfur")); l.put(CP, x - 3, y, "S", recipe="sulfuric-acid")
 l.put(FI, x, y - 1, "S", **filt("electronic-circuit", "advanced-circuit")); l.put(A2, x, y - 3, "N", recipe="processing-unit"); l.put(FI, x + 1, y, "W", **filt("electronic-circuit", "advanced-circuit")); l.put(A2, x + 3, y, "N", recipe="processing-unit")
 l.put(FI, x, y + 1, "N", **filt("copper-plate", "steel-plate", "plastic-bar")); l.put(A2, x, y + 3, recipe="low-density-structure")
-l.put(IN, x - 2, y - 3, "E", **when("processing-unit", "<", 400)); l.put(SC, x - 3, y - 3, **ask(processing_unit=1)); l.put(IN, x + 3, y + 2, "N", **when("processing-unit", "<", 400)); l.put(SC, x + 3, y + 3, **ask(processing_unit=1)); l.put(IN, x + 2, y + 4, "W", **when("low-density-structure", "<", 300)); l.put(SC, x + 3, y + 4, **ask(low_density_structure=1))
+l.put(IN, x - 2, y - 3, "E", **when("processing-unit", "<", 500)); l.put(SC, x - 3, y - 3, **ask(processing_unit=1)); l.put(IN, x + 3, y + 2, "N", **when("processing-unit", "<", 500)); l.put(SC, x + 3, y + 3, **ask(processing_unit=1)); l.put(IN, x + 2, y + 4, "W", **when("low-density-structure", "<", 450)); l.put(SC, x + 3, y + 4, **ask(low_density_structure=1))
 for q in ((x - 2, y + 2), (x - 4, y + 2)): l.put("pipe", *q)      # water and the plant's two mouths, looking south
 [l.put("pipe", x - 2, q) for q in range(y + 3, 62)]
 l.put("pipe", x - 2, y - 2); l.put("pipe", x - 3, y - 2); [l.put("pipe", x - 4, q) for q in range(y - 2, y - 6, -1)]; [l.put("pipe", q, y - 5) for q in range(x - 3, x + 4)]; l.put("pipe", x + 3, y - 4); l.put("pipe", x + 3, y - 3); l.put("pipe", x + 3, y - 2); l.poles(); l.save()
