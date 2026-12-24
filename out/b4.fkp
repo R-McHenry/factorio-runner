@@ -1,12 +1,12 @@
 fkp 3 b4
 cover power
-e assembling29 assembling-machine-1 27,10 recipe=automation-science-pack connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
-e assembling34 assembling-machine-1 27,6 recipe=electronic-circuit connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e inserter28 inserter 25,10 W
-e inserter30 inserter 29,10 W
-e inserter33 inserter 25,6 W
-e inserter35 inserter 29,6 W
-e passive31 passive-provider-chest 30,10
-e passive36 passive-provider-chest 30,6
-e requester27 requester-chest 24,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"copper-plate","quality":"normal"}],"index":1}]}'
-e requester32 requester-chest 24,6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e assembling37 assembling-machine-1 27,10 recipe=automation-science-pack connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e assembling42 assembling-machine-1 27,6 recipe=electronic-circuit connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e inserter36 inserter 25,10 W
+e inserter38 inserter 29,10 W
+e inserter41 inserter 25,6 W
+e inserter43 inserter 29,6 W
+e passive39 passive-provider-chest 30,10
+e passive44 passive-provider-chest 30,6
+e requester35 requester-chest 24,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e requester40 requester-chest 24,6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"copper-cable","quality":"normal"}],"index":1}]}'

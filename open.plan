@@ -1,4 +1,5 @@
 # From the kit: the plant, three benches, two kilns, a lab.
+from start
 heat: paste out/plant.fkp @0,0 ghosts
 paste out/open.fkp @0,0 ghosts
 paste out/b1.fkp @0,0 ghosts

@@ -1,7 +1,7 @@
 fkp 3 b2
 cover power
-e assembling29 assembling-machine-1 27,10 recipe=electronic-circuit connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e inserter28 inserter 25,10 W
-e inserter30 inserter 29,10 W
-e passive31 passive-provider-chest 30,10
-e requester27 requester-chest 24,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"copper-cable","quality":"normal"}],"index":1}]}'
+e assembling37 assembling-machine-1 27,10 recipe=electronic-circuit connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e inserter36 inserter 25,10 W
+e inserter38 inserter 29,10 W
+e passive39 passive-provider-chest 30,10
+e requester35 requester-chest 24,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"copper-cable","quality":"normal"}],"index":1}]}'

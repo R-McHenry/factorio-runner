@@ -16,11 +16,11 @@ def kit(w):
 
 World.rects = lambda s, bs: [(x, y) for b in [bs] for x in range(b[0], b[2] + 1) for y in range(b[1], b[3] + 1)] if not isinstance(bs[0], tuple) else [c for b in bs for c in s.rects(b)]
 
-def bench(w, i, recipe, n, **req):
-    """One of the kit's three assemblers at its bench: a chest that asks, a machine and a hand that stop at n in the network."""
-    y = (2, 6, 10)[i]
+def bench(w, i, recipe, n, out="passive-provider-chest", **req):
+    """An assembler at its bench: a chest that asks, a machine and a hand that stop at n in the network. Benches 0..2 are the kit's machines, 3 and 4 the first two made."""
+    y = (2, 6, 10, -2, 14)[i]
     w.put("requester-chest", 24, y, request_filters=request(**req)); w.put("inserter", 25, y, "W")
-    w.put("assembling-machine-1", 27, y, recipe=recipe, logi=(recipe, "<", n)); w.put("inserter", 29, y, "W"); w.put("passive-provider-chest", 30, y)
+    w.put("assembling-machine-1", 27, y, recipe=recipe, logi=(recipe, "<", n)); w.put("inserter", 29, y, "W"); w.put(out, 30, y)
 
 def opening():
     w = World(G); kit(w)
@@ -35,19 +35,26 @@ def opening():
         w.put("passive-provider-chest", -8, 9); w.put("passive-provider-chest", -4, 9)
         w.put("inserter", 31, 10, "W"); w.put("lab", 33, 10)
     w.write(); print("open", w.bill("open"))
-    # what stands on the three benches in turn: gears and cable first, circuits out of the cable, then the lab, the packs, the machines
+    # what stands on the benches in turn. A recipe changes only after its gate has closed: a hand caught in mid-swing would hold the old item for ever
+    ST = dict(out="storage-chest")
     P = {"b1": [(0, "iron-gear-wheel", 45, dict(iron_plate=20)), (1, "copper-cable", 90, dict(copper_plate=10)), (2, "stone-furnace", 4, dict(stone=20))],
          "b2": [(2, "electronic-circuit", 10, dict(iron_plate=10, copper_cable=30))],
          "b3": [(2, "lab", 1, dict(iron_gear_wheel=10, electronic_circuit=10, transport_belt=4))],
-         "b4": [(2, "automation-science-pack", 40, dict(iron_gear_wheel=10, copper_plate=10)), (1, "electronic-circuit", 40, dict(iron_plate=10, copper_cable=30, copper_plate=10))],
-         "b5": [(1, "copper-cable", 90, dict(copper_plate=10))]}
+         "b4": [(2, "automation-science-pack", 40, dict(iron_gear_wheel=10, copper_plate=10)), (1, "electronic-circuit", 40, dict(iron_plate=10, copper_cable=30))],
+         "c1": [(2, "assembling-machine-1", 2, dict(iron_plate=18, iron_gear_wheel=10, electronic_circuit=6))],
+         "c2": [(3, "copper-cable", 150, dict(copper_plate=20)), (4, "stone-furnace", 12, dict(stone=20, **ST)), (2, "electric-mining-drill", 4, dict(iron_plate=20, iron_gear_wheel=10, electronic_circuit=6))],
+         "c3": [(4, "transport-belt", 150, dict(iron_plate=10, iron_gear_wheel=10, **ST))],
+         "c4": [(4, "inserter", 40, dict(iron_plate=10, iron_gear_wheel=10, electronic_circuit=10, **ST))],
+         "c5": [(4, "assembling-machine-1", 10, dict(iron_plate=20, iron_gear_wheel=10, electronic_circuit=6, **ST))]}
     for st, rows in P.items():
         w = World(G); kit(w)
-        with w.stage(st):
-            for i, r, n, req in rows: bench(w, i, r, n, **req)
-        for x, y in ((25, 4), (31, 4), (25, 8), (31, 8)): w.stages.insert(0, "=o") if "=o" not in w.stages else 0
+        with w.stage(st if st == "c2" else "=o"):
+            for x, y in ((25, 0), (31, 0), (25, 12), (31, 12)): w.pole(x, y, "main")
         with w.stage("=o"):
             for x, y in ((25, 4), (31, 4), (25, 8), (31, 8)): w.pole(x, y, "main")
+        if st == "c2": w.stages.sort(key=lambda s: not s.startswith("="))
+        with w.stage(st):
+            for i, r, n, req in rows: bench(w, i, r, n, **req)
         w.write()
 
 if __name__ == "__main__":

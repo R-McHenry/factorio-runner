@@ -1,0 +1,7 @@
+fkp 3 c3
+cover power
+e assembling37 assembling-machine-1 27,14 recipe=transport-belt connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"transport-belt","type":"item"}}'
+e inserter36 inserter 25,14 W
+e inserter38 inserter 29,14 W
+e requester35 requester-chest 24,14 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
+e storage39 storage-chest 30,14

@@ -1,0 +1,21 @@
+# The first mines and smelters, out of what the benches make.
+from open
+research logistics gun-turret stone-wall
+[ paste out/c1.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 2
+  at +15s
+  p: paste out/ports.fkp @0,0 ghosts
+  paste out/c2.fkp @0,0 ghosts
+  paste out/iron1.fkp @0,0 ghosts
+  when built p and made stone-furnace >= 16
+  at +15s
+  paste out/c3.fkp @0,0 ghosts
+  when made electric-mining-drill >= 4
+  paste out/coal.fkp @0,0 ghosts
+  when made electric-mining-drill >= 6
+  paste out/copper1.fkp @0,0 ghosts
+  when made electric-mining-drill >= 10
+  paste out/stone.fkp @0,0 ghosts
+  save grow
+]
+end +40m

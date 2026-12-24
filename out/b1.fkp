@@ -1,17 +1,17 @@
 fkp 3 b1
 cover power
-e assembling29 assembling-machine-1 27,2 recipe=iron-gear-wheel connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":45,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
-e assembling34 assembling-machine-1 27,6 recipe=copper-cable connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-cable","type":"item"}}'
-e assembling39 assembling-machine-1 27,10 recipe=stone-furnace connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"stone-furnace","type":"item"}}'
-e inserter28 inserter 25,2 W
-e inserter30 inserter 29,2 W
-e inserter33 inserter 25,6 W
-e inserter35 inserter 29,6 W
-e inserter38 inserter 25,10 W
-e inserter40 inserter 29,10 W
-e passive31 passive-provider-chest 30,2
-e passive36 passive-provider-chest 30,6
-e passive41 passive-provider-chest 30,10
-e requester27 requester-chest 24,2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e requester32 requester-chest 24,6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
-e requester37 requester-chest 24,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e assembling37 assembling-machine-1 27,2 recipe=iron-gear-wheel connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":45,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e assembling42 assembling-machine-1 27,6 recipe=copper-cable connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-cable","type":"item"}}'
+e assembling47 assembling-machine-1 27,10 recipe=stone-furnace connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"stone-furnace","type":"item"}}'
+e inserter36 inserter 25,2 W
+e inserter38 inserter 29,2 W
+e inserter41 inserter 25,6 W
+e inserter43 inserter 29,6 W
+e inserter46 inserter 25,10 W
+e inserter48 inserter 29,10 W
+e passive39 passive-provider-chest 30,2
+e passive44 passive-provider-chest 30,6
+e passive49 passive-provider-chest 30,10
+e requester35 requester-chest 24,2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e requester40 requester-chest 24,6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e requester45 requester-chest 24,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'

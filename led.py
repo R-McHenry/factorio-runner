@@ -57,6 +57,7 @@ class World:
         s.n += 1; key = key or f"{name.split('-')[0]}{s.n}"; a = dict(attrs)
         if on: a["circuit_enabled"] = True; a["circuit_condition"] = cond(on)
         if logi: a["connect_to_logistic_network"] = True; a["logistic_condition"] = cond(logi)
+        if name.endswith('mining-drill') and on: a['circuit_read_resources'] = False        # else the ore under the drill counts as ore on the belt
         if cb: a.update(cb)
         e = E(key, name, x, y, d, a, s.cur)
         for c in e.cells():
@@ -67,6 +68,7 @@ class World:
         for w in (wire or "").split(): s.todo.append((e, *w.split(":")))
         return e
     def pole(s, x, y, net="main", name="medium-electric-pole"):
+        if (x, y) in s.at and s.at[x, y].name == name and s.at[x, y].net == net: return s.at[x, y]
         e = s.put(name, x, y); e.net = net; s.nets.setdefault(net, []).append(e); return e
     def link(s, a, b, colour, ca="", cb=""): s.wires.append((colour, a.key + ("." + ca if ca else ""), b.key + ("." + cb if cb else ""), a, b))
     def hang(s, e, colour, net, c=""): s.todo.append((e, colour, net, c))

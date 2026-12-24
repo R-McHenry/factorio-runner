@@ -1,0 +1,7 @@
+fkp 3 c1
+cover power
+e assembling37 assembling-machine-1 27,10 recipe=assembling-machine-1 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e inserter36 inserter 25,10 W
+e inserter38 inserter 29,10 W
+e passive39 passive-provider-chest 30,10
+e requester35 requester-chest 24,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":18,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":6,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'

@@ -1,0 +1,41 @@
+fkp 3 c2
+cover power
+w 0 copper medium27 medium31
+w 1 copper medium28 medium32
+w 2 copper medium29 medium33
+w 3 copper medium30 medium34
+w 4 copper medium2 medium29
+w 5 copper medium5 medium29
+w 6 copper medium27 medium28
+w 7 copper medium29 medium30
+w 8 copper medium5 medium2
+w 9 copper medium33 medium2
+w 10 copper medium31 medium33
+w 11 copper medium32 medium31
+w 12 copper medium34 medium32
+w 13 copper medium33 medium34
+e assembling37 assembling-machine-1 27,-2 recipe=copper-cable connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"copper-cable","type":"item"}}'
+e assembling42 assembling-machine-1 27,14 recipe=stone-furnace connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"stone-furnace","type":"item"}}'
+e assembling47 assembling-machine-1 27,10 recipe=electric-mining-drill connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e inserter36 inserter 25,-2 W
+e inserter38 inserter 29,-2 W
+e inserter41 inserter 25,14 W
+e inserter43 inserter 29,14 W
+e inserter46 inserter 25,10 W
+e inserter48 inserter 29,10 W
+e medium2 medium-electric-pole 21,13
+e medium27 medium-electric-pole 25,0
+e medium28 medium-electric-pole 31,0
+e medium29 medium-electric-pole 25,12
+e medium30 medium-electric-pole 31,12
+e medium31 medium-electric-pole 25,4
+e medium32 medium-electric-pole 31,4
+e medium33 medium-electric-pole 25,8
+e medium34 medium-electric-pole 31,8
+e medium5 medium-electric-pole 21,17
+e passive39 passive-provider-chest 30,-2
+e passive49 passive-provider-chest 30,10
+e requester35 requester-chest 24,-2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e requester40 requester-chest 24,14 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e requester45 requester-chest 24,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":6,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e storage44 storage-chest 30,14

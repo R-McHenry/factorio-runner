@@ -1,0 +1,8 @@
+fkp 3 stone
+cover power
+w 0 copper medium64 medium53
+e electric61 electric-mining-drill 60,-14 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"stone","type":"item"}}'
+e electric62 electric-mining-drill 60,-10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"stone","type":"item"}}'
+e medium53 medium-electric-pole 56,-9
+e medium64 medium-electric-pole 58,-12
+e passive60 passive-provider-chest 60,-12
