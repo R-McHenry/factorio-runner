@@ -39,7 +39,7 @@ g = 'f_empmaker'; hand(g, MX, MY - 1, 'S', **ing('electromagnetic-plant')); F.ad
 def rec(i, x, y): g = f'f_rec{i}'; F.add(g, 'recycler', x, y, 'N'); ask(g, x - 1, y + 3, scrap=300); hand(g, x - 1, y + 2, 'S', 'fast-inserter'); F.add(g, 'active-provider-chest', x - 1, y - 3); return g
 RECS = [rec(i + 1, -47 + 3 * i, -120) for i in range(5)]
 def rec2(g, x, y, **rq): F.add(g, 'recycler', x, y, 'N'); ask(g, x - 1, y + 3, **rq); hand(g, x - 1, y + 2, 'S', 'fast-inserter'); F.add(g, 'active-provider-chest', x - 1, y - 3)      # the same, for another thing than scrap
-rec2('f_rplas', -36, -95, advanced_circuit=200, iron_plate=100)
+rec2('f_rplas', -36, -95, processing_unit=100, iron_plate=100)
 rec2('f_rgear', -32, -96, iron_gear_wheel=300, concrete=200)
 # ---- the fluids: heavy oil at the row OY, solution down x+2, electrolyte down x-3, water down x-9
 g = 'f_sol'
@@ -97,6 +97,14 @@ for x, y in ((-68, -112), (-52, -128), (-40, -128), (-28, -126), (-26, -110), (-
     for q in ((0, 0), (1, 0), (0, 1), (1, 1), (-1, 0), (2, 2)):
         try: F.add(g, 'lightning-rod', x + q[0], y + q[1]); n += 1; break
         except Clash: pass
+for x in range(-72, -18, 9):
+    for y in range(-132, -72, 9):
+        if n < 60 and all((x - a['x']) ** 2 + (y - a['y']) ** 2 > 36 for a in F.ents.values() if a['name'] == 'lightning-rod'):
+            for q in ((0, 0), (1, 0), (0, 1), (-1, 0), (1, 1), (2, 1)):
+                try: F.add(g, 'lightning-rod', x + q[0], y + q[1]); n += 1; break
+                except Clash: pass
+try: F.add(g, 'lightning-rod', -71, -105)
+except Clash: print('no rod by the pump')
 print('rods', n)
 # ---- drills where the most scrap lies under them
 best = []
