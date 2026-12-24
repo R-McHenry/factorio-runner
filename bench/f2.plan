@@ -1,0 +1,46 @@
+# bench: the real ship's flight on one thruster, watched
+from s24x
+[ paste ../out/padstore.fkp @0,0 ghosts
+  game --file ../lua/padmags.lua x=1
+  at +2m
+  game --file ../lua/shipclear.lua step=1
+  game --file ../lua/shipthrust.lua thrusters=1
+  at +5m
+  game --file ../lua/shipclear.lua step=2
+  at +10m
+  game --file ../lua/shipwatch.lua x=1
+  game --file platform.lua go name=ship to=vulcanus
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+]
+end +35m

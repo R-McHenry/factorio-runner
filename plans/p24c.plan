@@ -1,0 +1,9 @@
+# (goes on from p24b, saved as s24y) the flight
+from s24y
+on keepc repeat 30s when alert no-research do research worker-robots-speed-3 worker-robots-speed-4 toolbelt laser
+[ at +10m
+  game --file lua/hub.lua surface=platform-2
+  at +10m
+  game --file lua/hub.lua surface=platform-2
+]
+end +22m

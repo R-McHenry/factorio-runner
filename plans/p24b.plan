@@ -1,0 +1,22 @@
+# (goes on from p24 stopped at 42h55m, saved as s24x) the spider's item lay on the ship's floor beside a full hold: pad and hold cleared, spider fetched, off to Vulcanus
+from s24x
+on keepc repeat 30s when alert no-research do research worker-robots-speed-3 worker-robots-speed-4 toolbelt laser
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
+on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48,-40 --name steel-chest
+[ paste out/padstore.fkp @0,0 ghosts
+  game --file lua/padmags.lua x=1
+  at +2m
+  game --file lua/shipclear.lua step=1
+  at +5m
+  game --file lua/shipclear.lua step=tile
+  at +5m
+  game --file lua/shipclear.lua step=2
+  at +5m
+  game --file lua/shipclear.lua step=2
+  at +5m
+  game --file lua/shipclear.lua step=2
+  game --file platform.lua go name=ship to=vulcanus
+  at +10m
+  game --file lua/hub.lua surface=platform-2
+]
+end +22m
