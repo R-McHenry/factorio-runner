@@ -56,7 +56,7 @@ Drawings: `python make_ship.py s1|s9|s11|s12|s13` (in `challenge/`), written to 
 | 97–101 | **stood still again**: the north ring's bill added up to more than the belt holds (rounds left from the flights, plus rails, stone and walls), and a full ring does not turn. Taking up 36 belts and laying them again freed it |
 
 ## The replay (game `again`): is the run rebuildable?
-`play_all.sh` ran from an empty start at 21:21. I put right four things by hand while it ran, and each is now in the script: the last assemblers were never ordered, poles and pipes ran out twice, and floor ghosts were forgotten. It stood at stage `s12` at game hour 34 (first run: 25) with the better modules in by hour 48 (first run: 50).
+`play_all.sh` ran from an empty start at 21:21. I put right four things by hand while it ran, and each is now in the script: the last assemblers were never ordered, poles and pipes ran out twice, and floor ghosts were forgotten. It stood at stage `s12` at game hour 34 (first run: 25) with the better modules in by about hour 43 (first run: 50).
 `play_stone.sh` then smelted too much stone, because it looked only every ten game minutes. It now looks every minute, but **the corrected version has not been played through**. From there the replay was steered by hand.
 
 ## What was learnt (measured in the game)
