@@ -1,0 +1,15 @@
+fkp 3 erf
+e w/erf0 pipe 121,25
+e w/erf1 pipe 122,25
+e w/erf2 pipe 122,24
+e w/erf3 pipe 122,23
+e w/erf4 assembling-machine-2 124,23 W recipe=rocket-fuel connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":200}'
+e w/erf5 fast-inserter 126,22 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":200}'
+e w/erf6 requester-chest 127,22 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","count":100,"comparator":"=","quality":"normal"}]}]}'
+e w/erf7 inserter 126,24 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":200}'
+e w/erf8 storage-chest 127,24
+e w/erf9 medium-electric-pole 126,21
+e w/erf10 medium-electric-pole 124,27
+w 12 copper w/erf9 w/erf10
+e w/erf11 fast-inserter 48,-16 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":">","constant":200}'
+e w/erf12 requester-chest 47,-16 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"rocket-fuel","count":50,"comparator":"=","quality":"normal"},{"index":2,"name":"processing-unit","count":20,"comparator":"=","quality":"normal"},{"index":3,"name":"low-density-structure","count":20,"comparator":"=","quality":"normal"}]}]}'
