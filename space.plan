@@ -2,6 +2,8 @@
 from silo
 paste out/ironup.fkp @0,0 ghosts
 paste out/copper4.fkp @0,0 ghosts
+paste out/siloauto.fkp @0,0 ghosts
+paste out/bricks.fkp @0,0 ghosts
 on ammo repeat 2m when time >= 1m do game --file lua/ammo.lua lo=8 hi=10
 on keep repeat 1m when alert no-research do game --file lua/study.lua red green blue black only=physical-projectile-damage-3,weapon-shooting-speed-3,research-speed-3,research-speed-4,mining-productivity-2,electric-energy-distribution-2,worker-robots-speed-2
 [ when have space-platform-starter-pack >= 1
