@@ -213,7 +213,7 @@ SBILL = {"iron-ore": 90, "copper-ore": 70, "iron-plate": 60}
 CHUNK = {"metallic-asteroid-chunk": 18, "carbonic-asteroid-chunk": 16, "oxide-asteroid-chunk": 10}
 OVER = {"iron-ore": 300, "copper-ore": 150, "iron-plate": 600, "copper-plate": 400, "carbon": 500, "sulfur": 200, "ice": 300, "calcite": 150}
 # what the free builder keeps in the hub, by stage; it makes the first of these (in the game's order) that is short
-BUILD1 = {"lab": 4, "pipe": 60, "productivity-module": 8, "productivity-module-2": 22}
+BUILD1 = {"lab": 4, "pipe": 60, "productivity-module": 4}
 BUILD2 = {"inserter": 30, "transport-belt": 40, "fast-inserter": 2, "medium-electric-pole": 5, "iron-stick": 10}
 
 
@@ -287,7 +287,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     s.net("red", [D + ".out"] + B.poles + chunky)
     # ---- north: assembly and fluids
     quick = not early and stage != 9      # stage 11: s9 with quick belts and big hands in the north
-    A = Spine(s, "N", -65 if fly else -61, {**NBILL, **(MORE if more else {}), **({"firearm-magazine": 60} if fly else {})}, belt="fast-transport-belt" if quick else "transport-belt"); A.bulk = quick
+    A = Spine(s, "N", -65 if fly else -61, {**NBILL, **(MORE if more else {}), **({"firearm-magazine": 120} if fly else {})}, belt="fast-transport-belt" if quick else "transport-belt"); A.bulk = quick
     def asm(key, side, c, recipe, lim, item=None, entity=None, **kw):
         A.cell(side, c, key, entity or am, (item or recipe, lim), recipe=recipe, **kw)
     asm("gear", E, -11, "iron-gear-wheel", 100)
