@@ -4484,3 +4484,671 @@
 16:31:01  quad 1: 4 machines -> iron-gear-wheel, up to 399
 16:31:41  quad 1: 4 machines -> lab, up to 6
 16:32:21  quad 1: 4 machines -> electronic-circuit, up to 244
+16:33:01  quad 1: 4 machines -> lab, up to 6
+16:33:41  quad 1: 4 machines -> electronic-circuit, up to 214
+16:34:21  quad 1: 4 machines -> iron-gear-wheel, up to 242
+15:08:01  ok: three chests lifted
+15:08:01  lay chests at the iron taps import 0 entities 3 ghosts 3 revived 0 bad 0
+15:09:01  {'_': 1, 'passive-provider-chest': 1}
+15:09:01  lay taps with power import 0 entities 3 ghosts 1 revived 0 bad 0
+15:09:01    REFUSED by the ground: 1 [('medium-electric-pole', 90.5, -9.5, 0)]
+15:09:01  lay nine more labs import 0 entities 23 ghosts 23 revived 0 bad 0
+15:09:01  quad 1: 4 machines -> iron-gear-wheel, up to 96
+15:09:01  quad 0: 4 machines -> iron-gear-wheel, up to 96
+15:09:01  bench 1: advanced-circuit -> iron-gear-wheel, up to 96
+15:09:01  bench 0: advanced-circuit -> iron-gear-wheel, up to 96
+15:09:41  quad 1: 4 machines -> transport-belt, up to 30
+15:09:41  quad 0: 4 machines -> inserter, up to 12
+15:11:01  quad 1: 4 machines -> electronic-circuit, up to 76
+15:11:01  quad 0: 4 machines -> electronic-circuit, up to 76
+15:11:01  bench 1: iron-gear-wheel -> electronic-circuit, up to 76
+15:11:41  quad 1: 4 machines -> lab, up to 10
+15:11:41  quad 0: 4 machines -> lab, up to 10
+15:11:41  bench 1: electronic-circuit -> lab, up to 10
+15:11:41  bench 0: iron-gear-wheel -> lab, up to 10
+15:12:21  quad 1: 4 machines -> electronic-circuit, up to 75
+15:12:21  quad 0: 4 machines -> electronic-circuit, up to 75
+15:12:21  bench 1: lab -> electronic-circuit, up to 75
+15:12:21  bench 0: lab -> transport-belt, up to 31
+15:13:01  quad 1: 4 machines -> lab, up to 10
+15:13:01  quad 0: 4 machines -> lab, up to 10
+15:13:01  bench 1: electronic-circuit -> lab, up to 10
+15:13:01  bench 0: transport-belt -> lab, up to 10
+15:13:41  quad 1: 4 machines -> transport-belt, up to 31
+15:13:41  quad 0: 4 machines -> transport-belt, up to 31
+15:13:41  bench 1: lab -> transport-belt, up to 31
+15:13:41  bench 0: lab -> transport-belt, up to 31
+15:14:21  quad 1: 4 machines -> lab, up to 10
+15:14:21  quad 0: 4 machines -> lab, up to 10
+15:14:21  bench 1: transport-belt -> lab, up to 10
+15:14:21  bench 0: transport-belt -> lab, up to 10
+15:15:01  quad 1: 4 machines -> electronic-circuit, up to 75
+15:15:01  quad 0: 4 machines -> electronic-circuit, up to 75
+15:15:01  bench 1: lab -> electronic-circuit, up to 75
+15:15:01  bench 0: lab -> transport-belt, up to 31
+15:15:41  quad 1: 4 machines -> lab, up to 8
+15:15:41  quad 0: 4 machines -> lab, up to 8
+15:15:41  bench 1: electronic-circuit -> lab, up to 8
+15:15:41  bench 0: transport-belt -> lab, up to 8
+15:16:21  quad 1: 4 machines -> transport-belt, up to 23
+15:16:21  quad 0: 4 machines -> transport-belt, up to 23
+15:16:21  bench 1: lab -> transport-belt, up to 23
+15:16:21  bench 0: lab -> transport-belt, up to 23
+15:17:01  quad 1: 4 machines -> lab, up to 8
+15:17:01  quad 0: 4 machines -> lab, up to 8
+15:17:01  bench 1: transport-belt -> lab, up to 8
+15:17:01  bench 0: transport-belt -> lab, up to 8
+15:17:41  quad 1: 4 machines -> electronic-circuit, up to 55
+15:17:41  quad 0: 4 machines -> electronic-circuit, up to 55
+15:17:41  bench 1: lab -> electronic-circuit, up to 55
+15:17:41  bench 0: lab -> transport-belt, up to 23
+15:18:21  quad 1: 4 machines -> lab, up to 6
+15:18:21  quad 0: 4 machines -> lab, up to 6
+15:18:21  bench 1: electronic-circuit -> lab, up to 6
+15:18:21  bench 0: transport-belt -> lab, up to 6
+15:19:01  quad 1: 4 machines -> transport-belt, up to 15
+15:19:01  quad 0: 4 machines -> transport-belt, up to 15
+15:19:01  bench 1: lab -> transport-belt, up to 15
+15:19:01  bench 0: lab -> transport-belt, up to 15
+15:19:41  quad 1: 4 machines -> lab, up to 6
+15:19:41  quad 0: 4 machines -> lab, up to 6
+15:19:41  bench 1: transport-belt -> lab, up to 6
+15:19:41  bench 0: transport-belt -> lab, up to 6
+15:20:21  quad 1: 4 machines -> electronic-circuit, up to 36
+15:20:21  quad 0: 4 machines -> electronic-circuit, up to 36
+15:20:21  bench 1: lab -> electronic-circuit, up to 36
+15:20:21  bench 0: lab -> transport-belt, up to 15
+15:21:01  quad 1: 4 machines -> lab, up to 5
+15:21:01  quad 0: 4 machines -> lab, up to 5
+15:21:01  bench 1: electronic-circuit -> lab, up to 5
+15:21:01  bench 0: transport-belt -> lab, up to 5
+15:21:41  quad 1: 4 machines -> transport-belt, up to 7
+15:21:41  quad 0: 4 machines -> transport-belt, up to 7
+15:21:41  bench 1: lab -> transport-belt, up to 7
+15:21:41  bench 0: lab -> transport-belt, up to 7
+16:09:41  GAVE UP labs needs {'passive-provider-chest': 1} ghosts {'_': 1, 'passive-provider-chest': 1, 'piercing-rounds-magazine': 96}
+16:09:41  quad 1: 4 machines -> advanced-circuit, up to 196
+16:09:41  quad 0: 4 machines -> advanced-circuit, up to 196
+16:09:41  bench 1: transport-belt -> electronic-circuit, up to 202
+16:09:41  bench 0: transport-belt -> copper-cable, up to 612
+16:11:01  quad 1: 4 machines -> copper-cable, up to 758
+16:11:01  quad 0: 4 machines -> electronic-circuit, up to 159
+16:11:41  quad 1: 4 machines -> advanced-circuit, up to 196
+16:11:41  quad 0: 4 machines -> advanced-circuit, up to 196
+16:11:41  bench 0: copper-cable -> advanced-circuit, up to 196
+16:12:21  quad 1: 4 machines -> copper-cable, up to 424
+16:13:41  quad 1: 4 machines -> advanced-circuit, up to 196
+16:14:21  quad 1: 4 machines -> electronic-circuit, up to 43
+16:14:21  quad 0: 4 machines -> electronic-circuit, up to 43
+16:14:21  bench 0: advanced-circuit -> electronic-circuit, up to 43
+16:15:01  quad 1: 4 machines -> advanced-circuit, up to 196
+16:15:01  quad 0: 4 machines -> advanced-circuit, up to 196
+16:15:01  bench 1: electronic-circuit -> advanced-circuit, up to 196
+16:15:01  bench 0: electronic-circuit -> advanced-circuit, up to 196
+16:15:41  quad 1: 4 machines -> electronic-circuit, up to 15
+16:15:41  quad 0: 4 machines -> electronic-circuit, up to 15
+16:15:41  bench 1: advanced-circuit -> electronic-circuit, up to 15
+16:15:41  bench 0: advanced-circuit -> electronic-circuit, up to 15
+17:10:21  GAVE UP roboports needs {'passive-provider-chest': 4, 'roboport': 2} ghosts {'_': 1, 'passive-provider-chest': 1, 'piercing-rounds-magazine': 96}
+17:10:21  lay robots further out import 0 entities 30 ghosts 26 revived 0 bad 0
+17:10:21  quad 1: 4 machines -> copper-cable, up to 456
+17:10:21  quad 0: 4 machines -> copper-cable, up to 456
+17:10:21  bench 1: electronic-circuit -> copper-cable, up to 456
+17:10:21  bench 0: electronic-circuit -> copper-cable, up to 456
+17:11:01  quad 1: 4 machines -> electronic-circuit, up to 211
+17:11:01  quad 0: 4 machines -> electronic-circuit, up to 211
+17:11:01  bench 1: copper-cable -> electronic-circuit, up to 211
+17:12:21  quad 1: 4 machines -> copper-cable, up to 71
+17:12:21  quad 0: 4 machines -> copper-cable, up to 71
+17:12:21  bench 1: electronic-circuit -> copper-cable, up to 71
+17:13:01  quad 1: 4 machines -> electronic-circuit, up to 211
+17:13:01  quad 0: 4 machines -> electronic-circuit, up to 211
+17:13:01  bench 1: copper-cable -> electronic-circuit, up to 211
+17:13:01  bench 0: copper-cable -> electronic-circuit, up to 211
+15:08:01  ok: three chests lifted
+15:08:01  lay chests at the iron taps import 0 entities 3 ghosts 3 revived 0 bad 0
+15:09:01  {'_': 1, 'passive-provider-chest': 1}
+15:09:01  lay taps with power import 0 entities 2 ghosts 1 revived 0 bad 0
+15:09:01  lay nine more labs import 0 entities 23 ghosts 23 revived 0 bad 0
+15:09:01  quad 1: 4 machines -> iron-gear-wheel, up to 96
+15:09:01  quad 0: 4 machines -> iron-gear-wheel, up to 96
+15:09:01  bench 1: advanced-circuit -> iron-gear-wheel, up to 96
+15:09:01  bench 0: advanced-circuit -> iron-gear-wheel, up to 96
+15:09:41  quad 1: 4 machines -> transport-belt, up to 30
+15:09:41  quad 0: 4 machines -> inserter, up to 12
+15:11:01  quad 1: 4 machines -> electronic-circuit, up to 76
+15:11:01  quad 0: 4 machines -> electronic-circuit, up to 76
+15:11:01  bench 1: iron-gear-wheel -> electronic-circuit, up to 76
+15:11:41  quad 1: 4 machines -> lab, up to 10
+15:11:41  quad 0: 4 machines -> lab, up to 10
+15:11:41  bench 1: electronic-circuit -> lab, up to 10
+15:11:41  bench 0: iron-gear-wheel -> lab, up to 10
+15:12:21  quad 1: 4 machines -> electronic-circuit, up to 75
+15:12:21  quad 0: 4 machines -> electronic-circuit, up to 75
+15:12:21  bench 1: lab -> electronic-circuit, up to 75
+15:12:21  bench 0: lab -> transport-belt, up to 31
+15:13:01  quad 1: 4 machines -> lab, up to 10
+15:13:01  quad 0: 4 machines -> lab, up to 10
+15:13:01  bench 1: electronic-circuit -> lab, up to 10
+15:13:01  bench 0: transport-belt -> lab, up to 10
+15:13:41  quad 1: 4 machines -> transport-belt, up to 31
+15:13:41  quad 0: 4 machines -> transport-belt, up to 31
+15:13:41  bench 1: lab -> transport-belt, up to 31
+15:13:41  bench 0: lab -> transport-belt, up to 31
+15:14:21  quad 1: 4 machines -> lab, up to 10
+15:14:21  quad 0: 4 machines -> lab, up to 10
+15:14:21  bench 1: transport-belt -> lab, up to 10
+15:14:21  bench 0: transport-belt -> lab, up to 10
+15:15:01  quad 1: 4 machines -> electronic-circuit, up to 75
+15:15:01  quad 0: 4 machines -> electronic-circuit, up to 75
+15:15:01  bench 1: lab -> electronic-circuit, up to 75
+15:15:01  bench 0: lab -> transport-belt, up to 31
+15:15:41  quad 1: 4 machines -> lab, up to 8
+15:15:41  quad 0: 4 machines -> lab, up to 8
+15:15:41  bench 1: electronic-circuit -> lab, up to 8
+15:15:41  bench 0: transport-belt -> lab, up to 8
+15:16:21  quad 1: 4 machines -> transport-belt, up to 23
+15:16:21  quad 0: 4 machines -> transport-belt, up to 23
+15:16:21  bench 1: lab -> transport-belt, up to 23
+15:16:21  bench 0: lab -> transport-belt, up to 23
+15:17:01  quad 1: 4 machines -> lab, up to 8
+15:17:01  quad 0: 4 machines -> lab, up to 8
+15:17:01  bench 1: transport-belt -> lab, up to 8
+15:17:01  bench 0: transport-belt -> lab, up to 8
+15:17:41  quad 1: 4 machines -> electronic-circuit, up to 55
+15:17:41  quad 0: 4 machines -> electronic-circuit, up to 55
+15:17:41  bench 1: lab -> electronic-circuit, up to 55
+15:17:41  bench 0: lab -> transport-belt, up to 23
+15:18:21  quad 1: 4 machines -> lab, up to 6
+15:18:21  quad 0: 4 machines -> lab, up to 6
+15:18:21  bench 1: electronic-circuit -> lab, up to 6
+15:18:21  bench 0: transport-belt -> lab, up to 6
+15:19:01  quad 1: 4 machines -> transport-belt, up to 15
+15:19:01  quad 0: 4 machines -> transport-belt, up to 15
+15:19:01  bench 1: lab -> transport-belt, up to 15
+15:19:01  bench 0: lab -> transport-belt, up to 15
+15:19:41  quad 1: 4 machines -> lab, up to 6
+15:19:41  quad 0: 4 machines -> lab, up to 6
+15:19:41  bench 1: transport-belt -> lab, up to 6
+15:19:41  bench 0: transport-belt -> lab, up to 6
+15:20:21  quad 1: 4 machines -> electronic-circuit, up to 36
+15:20:21  quad 0: 4 machines -> electronic-circuit, up to 36
+15:20:21  bench 1: lab -> electronic-circuit, up to 36
+15:20:21  bench 0: lab -> transport-belt, up to 15
+15:21:01  quad 1: 4 machines -> lab, up to 5
+15:21:01  quad 0: 4 machines -> lab, up to 5
+15:21:01  bench 1: electronic-circuit -> lab, up to 5
+15:21:01  bench 0: transport-belt -> lab, up to 5
+15:21:41  quad 1: 4 machines -> transport-belt, up to 7
+15:21:41  quad 0: 4 machines -> transport-belt, up to 7
+15:21:41  bench 1: lab -> transport-belt, up to 7
+15:21:41  bench 0: lab -> transport-belt, up to 7
+15:22:21  ok: labs
+15:22:21  quad 0: 4 machines -> automation-science-pack, up to 400
+15:22:21  quad 1: 4 machines -> logistic-science-pack, up to 400
+15:22:21  bench 0: transport-belt -> transport-belt, up to 202
+15:22:21  bench 1: transport-belt -> inserter, up to 122
+15:27:01  bench 0: transport-belt -> electronic-circuit, up to 125
+15:27:41  bench 0: electronic-circuit -> transport-belt, up to 203
+15:29:41  bench 0: transport-belt -> electronic-circuit, up to 125
+15:36:21  bench 0: electronic-circuit -> transport-belt, up to 203
+15:37:01  bench 0: transport-belt -> electronic-circuit, up to 124
+15:41:41  bench 0: electronic-circuit -> transport-belt, up to 203
+15:43:01  bench 1: inserter -> electronic-circuit, up to 114
+15:43:41  bench 1: electronic-circuit -> inserter, up to 123
+15:44:21  bench 1: inserter -> electronic-circuit, up to 126
+15:45:01  bench 1: electronic-circuit -> inserter, up to 123
+15:45:41  bench 1: inserter -> electronic-circuit, up to 126
+15:46:21  bench 1: electronic-circuit -> inserter, up to 123
+15:47:01  bench 0: transport-belt -> electronic-circuit, up to 125
+15:47:41  bench 1: inserter -> transport-belt, up to 203
+15:48:21  bench 0: electronic-circuit -> inserter, up to 123
+15:49:01  bench 0: inserter -> electronic-circuit, up to 126
+15:49:41  bench 0: electronic-circuit -> inserter, up to 123
+15:50:21  bench 0: inserter -> electronic-circuit, up to 126
+15:51:01  bench 0: electronic-circuit -> inserter, up to 123
+15:51:41  bench 0: inserter -> electronic-circuit, up to 126
+15:52:21  bench 0: electronic-circuit -> inserter, up to 123
+15:53:01  bench 0: inserter -> electronic-circuit, up to 126
+15:53:41  bench 0: electronic-circuit -> inserter, up to 123
+15:54:21  bench 1: transport-belt -> electronic-circuit, up to 125
+15:55:01  bench 0: inserter -> transport-belt, up to 202
+15:55:41  bench 1: electronic-circuit -> inserter, up to 123
+15:57:01  bench 1: inserter -> electronic-circuit, up to 126
+15:57:41  bench 1: electronic-circuit -> inserter, up to 123
+15:58:21  bench 1: inserter -> electronic-circuit, up to 126
+15:59:01  bench 1: electronic-circuit -> inserter, up to 123
+15:59:41  bench 1: inserter -> electronic-circuit, up to 126
+16:00:21  bench 1: electronic-circuit -> inserter, up to 123
+16:01:01  bench 1: inserter -> electronic-circuit, up to 126
+16:01:41  bench 0: transport-belt -> inserter, up to 123
+16:02:21  bench 0: inserter -> copper-cable, up to 371
+16:03:01  bench 1: electronic-circuit -> inserter, up to 123
+16:03:41  bench 1: inserter -> electronic-circuit, up to 126
+16:04:21  bench 1: electronic-circuit -> inserter, up to 123
+16:05:01  bench 1: inserter -> electronic-circuit, up to 125
+16:05:01  bench 0: copper-cable -> transport-belt, up to 202
+16:05:41  bench 1: electronic-circuit -> inserter, up to 123
+16:06:21  bench 0: transport-belt -> electronic-circuit, up to 125
+16:07:01  bench 1: inserter -> transport-belt, up to 202
+16:07:41  bench 0: electronic-circuit -> inserter, up to 123
+16:08:21  bench 0: inserter -> electronic-circuit, up to 126
+16:09:01  bench 0: electronic-circuit -> inserter, up to 123
+16:09:41  bench 0: inserter -> electronic-circuit, up to 126
+16:10:21  bench 1: transport-belt -> inserter, up to 123
+16:11:01  bench 1: inserter -> copper-cable, up to 371
+16:11:41  bench 1: copper-cable -> inserter, up to 123
+16:12:21  bench 1: inserter -> copper-cable, up to 371
+16:13:01  bench 1: copper-cable -> inserter, up to 123
+16:13:41  bench 1: inserter -> copper-cable, up to 371
+16:14:21  bench 1: copper-cable -> inserter, up to 123
+16:14:21  bench 0: electronic-circuit -> transport-belt, up to 202
+16:15:01  bench 0: transport-belt -> electronic-circuit, up to 125
+16:15:41  bench 0: electronic-circuit -> copper-cable, up to 293
+16:16:21  bench 0: copper-cable -> electronic-circuit, up to 125
+16:17:41  bench 1: inserter -> copper-cable, up to 371
+16:18:21  ok: construction robots known
+16:18:21  quad 1: 4 machines -> roboport, up to 5
+16:18:21  quad 0: 4 machines -> roboport, up to 5
+16:18:21  bench 1: copper-cable -> roboport, up to 5
+16:19:01  quad 1: 4 machines -> advanced-circuit, up to 96
+16:19:01  quad 0: 4 machines -> copper-cable, up to 565
+16:19:01  bench 1: roboport -> passive-provider-chest, up to 7
+16:19:41  bench 1: passive-provider-chest -> steel-chest, up to 7
+16:20:21  quad 1: 4 machines -> roboport, up to 5
+16:20:21  quad 0: 4 machines -> roboport, up to 5
+16:20:21  bench 1: steel-chest -> roboport, up to 5
+16:21:01  quad 1: 4 machines -> advanced-circuit, up to 96
+16:21:01  quad 0: 4 machines -> copper-cable, up to 825
+16:21:01  bench 1: roboport -> passive-provider-chest, up to 7
+16:21:41  quad 1: 4 machines -> copper-cable, up to 571
+16:21:41  bench 1: passive-provider-chest -> steel-chest, up to 4
+16:22:21  quad 1: 4 machines -> roboport, up to 5
+16:22:21  quad 0: 4 machines -> roboport, up to 5
+16:22:21  bench 1: steel-chest -> roboport, up to 5
+16:22:21  bench 0: electronic-circuit -> roboport, up to 5
+16:23:01  quad 1: 4 machines -> advanced-circuit, up to 93
+16:23:01  quad 0: 4 machines -> advanced-circuit, up to 93
+16:23:01  bench 1: roboport -> electronic-circuit, up to 182
+16:23:01  bench 0: roboport -> copper-cable, up to 881
+16:23:41  quad 1: 4 machines -> roboport, up to 5
+16:23:41  quad 0: 4 machines -> roboport, up to 5
+16:23:41  bench 1: electronic-circuit -> roboport, up to 5
+16:23:41  bench 0: copper-cable -> roboport, up to 5
+16:24:21  quad 1: 4 machines -> advanced-circuit, up to 93
+16:24:21  quad 0: 4 machines -> advanced-circuit, up to 93
+16:24:21  bench 1: roboport -> electronic-circuit, up to 182
+16:24:21  bench 0: roboport -> copper-cable, up to 875
+16:25:01  quad 1: 4 machines -> roboport, up to 5
+16:25:01  quad 0: 4 machines -> roboport, up to 5
+16:25:01  bench 1: electronic-circuit -> roboport, up to 5
+16:25:01  bench 0: copper-cable -> roboport, up to 5
+16:25:41  quad 1: 4 machines -> advanced-circuit, up to 93
+16:25:41  quad 0: 4 machines -> advanced-circuit, up to 93
+16:25:41  bench 1: roboport -> electronic-circuit, up to 182
+16:25:41  bench 0: roboport -> copper-cable, up to 875
+16:26:21  quad 1: 4 machines -> roboport, up to 5
+16:26:21  quad 0: 4 machines -> roboport, up to 5
+16:26:21  bench 1: electronic-circuit -> roboport, up to 5
+16:26:21  bench 0: copper-cable -> roboport, up to 5
+16:27:01  quad 1: 4 machines -> advanced-circuit, up to 93
+16:27:01  quad 0: 4 machines -> advanced-circuit, up to 93
+16:27:01  bench 1: roboport -> electronic-circuit, up to 182
+16:27:01  bench 0: roboport -> copper-cable, up to 875
+16:27:41  quad 1: 4 machines -> roboport, up to 5
+16:27:41  quad 0: 4 machines -> roboport, up to 5
+16:27:41  bench 1: electronic-circuit -> roboport, up to 5
+16:27:41  bench 0: copper-cable -> roboport, up to 5
+16:28:21  quad 1: 4 machines -> advanced-circuit, up to 93
+16:28:21  quad 0: 4 machines -> advanced-circuit, up to 93
+16:28:21  bench 1: roboport -> advanced-circuit, up to 93
+16:28:21  bench 0: roboport -> electronic-circuit, up to 182
+16:29:01  quad 1: 4 machines -> roboport, up to 5
+16:29:01  quad 0: 4 machines -> roboport, up to 5
+16:29:01  bench 1: advanced-circuit -> roboport, up to 5
+16:29:01  bench 0: electronic-circuit -> roboport, up to 5
+16:29:41  quad 1: 4 machines -> advanced-circuit, up to 93
+16:29:41  quad 0: 4 machines -> advanced-circuit, up to 93
+16:29:41  bench 1: roboport -> electronic-circuit, up to 182
+16:29:41  bench 0: roboport -> copper-cable, up to 878
+16:30:21  quad 1: 4 machines -> roboport, up to 5
+16:30:21  quad 0: 4 machines -> roboport, up to 5
+16:30:21  bench 1: electronic-circuit -> roboport, up to 5
+16:30:21  bench 0: copper-cable -> roboport, up to 5
+16:31:01  quad 1: 4 machines -> advanced-circuit, up to 93
+16:31:01  quad 0: 4 machines -> advanced-circuit, up to 93
+16:31:01  bench 1: roboport -> electronic-circuit, up to 182
+16:31:01  bench 0: roboport -> copper-cable, up to 878
+16:31:41  quad 1: 4 machines -> roboport, up to 5
+16:31:41  quad 0: 4 machines -> roboport, up to 5
+16:31:41  bench 1: electronic-circuit -> roboport, up to 5
+16:31:41  bench 0: copper-cable -> roboport, up to 5
+16:32:21  quad 1: 4 machines -> advanced-circuit, up to 93
+16:32:21  quad 0: 4 machines -> advanced-circuit, up to 93
+16:32:21  bench 1: roboport -> advanced-circuit, up to 93
+16:32:21  bench 0: roboport -> electronic-circuit, up to 182
+16:33:01  quad 1: 4 machines -> roboport, up to 5
+16:33:01  quad 0: 4 machines -> roboport, up to 5
+16:33:01  bench 1: advanced-circuit -> roboport, up to 5
+16:33:01  bench 0: electronic-circuit -> roboport, up to 5
+16:33:41  quad 1: 4 machines -> advanced-circuit, up to 92
+16:33:41  quad 0: 4 machines -> advanced-circuit, up to 92
+16:33:41  bench 1: roboport -> advanced-circuit, up to 92
+16:33:41  bench 0: roboport -> electronic-circuit, up to 160
+16:34:21  quad 1: 4 machines -> roboport, up to 5
+16:34:21  quad 0: 4 machines -> roboport, up to 5
+16:34:21  bench 1: advanced-circuit -> roboport, up to 5
+16:34:21  bench 0: electronic-circuit -> roboport, up to 5
+16:35:01  quad 1: 4 machines -> advanced-circuit, up to 93
+16:35:01  quad 0: 4 machines -> advanced-circuit, up to 93
+16:35:01  bench 1: roboport -> electronic-circuit, up to 182
+16:35:01  bench 0: roboport -> copper-cable, up to 890
+16:35:41  quad 1: 4 machines -> roboport, up to 5
+16:35:41  quad 0: 4 machines -> roboport, up to 5
+16:35:41  bench 1: electronic-circuit -> roboport, up to 5
+16:35:41  bench 0: copper-cable -> roboport, up to 5
+16:36:21  quad 1: 4 machines -> advanced-circuit, up to 93
+16:36:21  quad 0: 4 machines -> advanced-circuit, up to 93
+16:36:21  bench 1: roboport -> advanced-circuit, up to 93
+16:36:21  bench 0: roboport -> electronic-circuit, up to 182
+16:37:01  quad 1: 4 machines -> roboport, up to 5
+16:37:01  quad 0: 4 machines -> roboport, up to 5
+16:37:01  bench 1: advanced-circuit -> roboport, up to 5
+16:37:01  bench 0: electronic-circuit -> roboport, up to 5
+16:37:41  quad 1: 4 machines -> advanced-circuit, up to 92
+16:37:41  quad 0: 4 machines -> advanced-circuit, up to 92
+16:37:41  bench 1: roboport -> advanced-circuit, up to 92
+16:37:41  bench 0: roboport -> electronic-circuit, up to 80
+16:38:21  quad 1: 4 machines -> roboport, up to 5
+16:38:21  quad 0: 4 machines -> roboport, up to 5
+16:38:21  bench 1: advanced-circuit -> roboport, up to 5
+16:38:21  bench 0: electronic-circuit -> roboport, up to 5
+16:39:01  quad 1: 4 machines -> advanced-circuit, up to 93
+16:39:01  quad 0: 4 machines -> advanced-circuit, up to 93
+16:39:01  bench 1: roboport -> electronic-circuit, up to 182
+16:39:01  bench 0: roboport -> copper-cable, up to 890
+16:39:41  quad 1: 4 machines -> roboport, up to 5
+16:39:41  quad 0: 4 machines -> roboport, up to 5
+16:39:41  bench 1: electronic-circuit -> roboport, up to 5
+16:39:41  bench 0: copper-cable -> roboport, up to 5
+16:40:21  quad 1: 4 machines -> advanced-circuit, up to 93
+16:40:21  quad 0: 4 machines -> advanced-circuit, up to 93
+16:40:21  bench 1: roboport -> advanced-circuit, up to 93
+16:40:21  bench 0: roboport -> electronic-circuit, up to 182
+16:41:01  quad 1: 4 machines -> roboport, up to 5
+16:41:01  quad 0: 4 machines -> roboport, up to 5
+16:41:01  bench 1: advanced-circuit -> roboport, up to 5
+16:41:01  bench 0: electronic-circuit -> roboport, up to 5
+16:41:41  quad 1: 4 machines -> advanced-circuit, up to 93
+16:41:41  quad 0: 4 machines -> advanced-circuit, up to 93
+16:41:41  bench 1: roboport -> advanced-circuit, up to 93
+16:41:41  bench 0: roboport -> electronic-circuit, up to 182
+16:42:21  quad 1: 4 machines -> roboport, up to 5
+16:42:21  quad 0: 4 machines -> roboport, up to 5
+16:42:21  bench 1: advanced-circuit -> roboport, up to 5
+16:42:21  bench 0: electronic-circuit -> roboport, up to 5
+16:43:01  quad 1: 4 machines -> advanced-circuit, up to 93
+16:43:01  quad 0: 4 machines -> advanced-circuit, up to 93
+16:43:01  bench 1: roboport -> advanced-circuit, up to 93
+16:43:01  bench 0: roboport -> electronic-circuit, up to 182
+16:43:41  quad 1: 4 machines -> roboport, up to 5
+16:43:41  quad 0: 4 machines -> roboport, up to 5
+16:43:41  bench 1: advanced-circuit -> roboport, up to 5
+16:43:41  bench 0: electronic-circuit -> roboport, up to 5
+16:44:21  quad 1: 4 machines -> advanced-circuit, up to 93
+16:44:21  quad 0: 4 machines -> advanced-circuit, up to 93
+16:44:21  bench 1: roboport -> advanced-circuit, up to 93
+16:44:21  bench 0: roboport -> electronic-circuit, up to 182
+16:45:01  quad 1: 4 machines -> roboport, up to 5
+16:45:01  quad 0: 4 machines -> roboport, up to 5
+16:45:01  bench 1: advanced-circuit -> roboport, up to 5
+16:45:01  bench 0: electronic-circuit -> roboport, up to 5
+16:45:41  quad 1: 4 machines -> advanced-circuit, up to 93
+16:45:41  quad 0: 4 machines -> advanced-circuit, up to 93
+16:45:41  bench 1: roboport -> advanced-circuit, up to 93
+16:45:41  bench 0: roboport -> electronic-circuit, up to 182
+16:46:21  quad 1: 4 machines -> roboport, up to 5
+16:46:21  quad 0: 4 machines -> roboport, up to 5
+16:46:21  bench 1: advanced-circuit -> roboport, up to 5
+16:46:21  bench 0: electronic-circuit -> roboport, up to 5
+16:47:01  quad 1: 4 machines -> advanced-circuit, up to 92
+16:47:01  quad 0: 4 machines -> advanced-circuit, up to 92
+16:47:01  bench 1: roboport -> advanced-circuit, up to 92
+16:47:01  bench 0: roboport -> electronic-circuit, up to 134
+16:47:41  quad 1: 4 machines -> roboport, up to 5
+16:47:41  quad 0: 4 machines -> roboport, up to 5
+16:47:41  bench 1: advanced-circuit -> roboport, up to 5
+16:47:41  bench 0: electronic-circuit -> roboport, up to 5
+16:48:21  quad 1: 4 machines -> advanced-circuit, up to 92
+16:48:21  quad 0: 4 machines -> advanced-circuit, up to 92
+16:48:21  bench 1: roboport -> advanced-circuit, up to 92
+16:48:21  bench 0: roboport -> electronic-circuit, up to 138
+16:49:01  quad 1: 4 machines -> roboport, up to 5
+16:49:01  quad 0: 4 machines -> roboport, up to 5
+16:49:01  bench 1: advanced-circuit -> roboport, up to 5
+16:49:01  bench 0: electronic-circuit -> roboport, up to 5
+16:49:41  quad 1: 4 machines -> advanced-circuit, up to 92
+16:49:41  quad 0: 4 machines -> advanced-circuit, up to 92
+16:49:41  bench 1: roboport -> advanced-circuit, up to 92
+16:49:41  bench 0: roboport -> electronic-circuit, up to 100
+16:50:21  quad 1: 4 machines -> roboport, up to 5
+16:50:21  quad 0: 4 machines -> roboport, up to 5
+16:50:21  bench 1: advanced-circuit -> roboport, up to 5
+16:50:21  bench 0: electronic-circuit -> roboport, up to 5
+16:51:01  quad 1: 4 machines -> advanced-circuit, up to 92
+16:51:01  quad 0: 4 machines -> advanced-circuit, up to 92
+16:51:01  bench 1: roboport -> advanced-circuit, up to 92
+16:51:01  bench 0: roboport -> electronic-circuit, up to 164
+16:51:41  quad 1: 4 machines -> roboport, up to 5
+16:51:41  quad 0: 4 machines -> roboport, up to 5
+16:51:41  bench 1: advanced-circuit -> roboport, up to 5
+16:51:41  bench 0: electronic-circuit -> roboport, up to 5
+16:52:21  quad 1: 4 machines -> advanced-circuit, up to 92
+16:52:21  quad 0: 4 machines -> advanced-circuit, up to 92
+16:52:21  bench 1: roboport -> advanced-circuit, up to 92
+16:52:21  bench 0: roboport -> electronic-circuit, up to 174
+16:53:01  quad 1: 4 machines -> roboport, up to 5
+16:53:01  quad 0: 4 machines -> roboport, up to 5
+16:53:01  bench 1: advanced-circuit -> roboport, up to 5
+16:53:01  bench 0: electronic-circuit -> roboport, up to 5
+16:53:41  quad 1: 4 machines -> advanced-circuit, up to 92
+16:53:41  quad 0: 4 machines -> advanced-circuit, up to 92
+16:53:41  bench 1: roboport -> advanced-circuit, up to 92
+16:53:41  bench 0: roboport -> electronic-circuit, up to 170
+16:54:21  quad 1: 4 machines -> roboport, up to 5
+16:54:21  quad 0: 4 machines -> roboport, up to 5
+16:54:21  bench 1: advanced-circuit -> roboport, up to 5
+16:54:21  bench 0: electronic-circuit -> roboport, up to 5
+16:55:01  quad 1: 4 machines -> advanced-circuit, up to 92
+16:55:01  quad 0: 4 machines -> advanced-circuit, up to 92
+16:55:01  bench 1: roboport -> advanced-circuit, up to 92
+16:55:01  bench 0: roboport -> electronic-circuit, up to 180
+16:55:41  quad 1: 4 machines -> roboport, up to 5
+16:55:41  quad 0: 4 machines -> roboport, up to 5
+16:55:41  bench 1: advanced-circuit -> roboport, up to 5
+16:55:41  bench 0: electronic-circuit -> roboport, up to 5
+16:56:21  quad 1: 4 machines -> advanced-circuit, up to 92
+16:56:21  quad 0: 4 machines -> advanced-circuit, up to 92
+16:56:21  bench 1: roboport -> advanced-circuit, up to 92
+16:56:21  bench 0: roboport -> electronic-circuit, up to 148
+16:57:01  quad 1: 4 machines -> roboport, up to 5
+16:57:01  quad 0: 4 machines -> roboport, up to 5
+16:57:01  bench 1: advanced-circuit -> roboport, up to 5
+16:57:01  bench 0: electronic-circuit -> roboport, up to 5
+16:57:41  quad 1: 4 machines -> advanced-circuit, up to 92
+16:57:41  quad 0: 4 machines -> advanced-circuit, up to 92
+16:57:41  bench 1: roboport -> advanced-circuit, up to 92
+16:57:41  bench 0: roboport -> electronic-circuit, up to 126
+16:58:21  quad 1: 4 machines -> roboport, up to 5
+16:58:21  quad 0: 4 machines -> roboport, up to 5
+16:58:21  bench 1: advanced-circuit -> roboport, up to 5
+16:58:21  bench 0: electronic-circuit -> roboport, up to 5
+16:59:01  quad 1: 4 machines -> electronic-circuit, up to 164
+16:59:01  quad 0: 4 machines -> electronic-circuit, up to 164
+16:59:01  bench 1: roboport -> electronic-circuit, up to 164
+16:59:01  bench 0: roboport -> electronic-circuit, up to 164
+16:59:41  quad 1: 4 machines -> roboport, up to 5
+16:59:41  quad 0: 4 machines -> roboport, up to 5
+16:59:41  bench 1: electronic-circuit -> roboport, up to 5
+16:59:41  bench 0: electronic-circuit -> roboport, up to 5
+17:00:21  quad 1: 4 machines -> electronic-circuit, up to 182
+17:00:21  quad 0: 4 machines -> electronic-circuit, up to 182
+17:00:21  bench 1: roboport -> electronic-circuit, up to 182
+17:00:21  bench 0: roboport -> copper-cable, up to 896
+17:01:01  quad 1: 4 machines -> roboport, up to 5
+17:01:01  quad 0: 4 machines -> roboport, up to 5
+17:01:01  bench 1: electronic-circuit -> roboport, up to 5
+17:01:01  bench 0: copper-cable -> roboport, up to 5
+17:01:41  quad 1: 4 machines -> electronic-circuit, up to 144
+17:01:41  quad 0: 4 machines -> electronic-circuit, up to 144
+17:01:41  bench 1: roboport -> electronic-circuit, up to 144
+17:01:41  bench 0: roboport -> electronic-circuit, up to 144
+17:02:21  quad 1: 4 machines -> roboport, up to 5
+17:02:21  quad 0: 4 machines -> roboport, up to 5
+17:02:21  bench 1: electronic-circuit -> roboport, up to 5
+17:02:21  bench 0: electronic-circuit -> roboport, up to 5
+17:03:01  quad 1: 4 machines -> electronic-circuit, up to 152
+17:03:01  quad 0: 4 machines -> electronic-circuit, up to 152
+17:03:01  bench 1: roboport -> electronic-circuit, up to 152
+17:03:01  bench 0: roboport -> electronic-circuit, up to 152
+17:03:41  quad 1: 4 machines -> roboport, up to 5
+17:03:41  quad 0: 4 machines -> roboport, up to 5
+17:03:41  bench 1: electronic-circuit -> roboport, up to 5
+17:03:41  bench 0: electronic-circuit -> roboport, up to 5
+17:04:21  quad 1: 4 machines -> electronic-circuit, up to 122
+17:04:21  quad 0: 4 machines -> electronic-circuit, up to 122
+17:04:21  bench 1: roboport -> electronic-circuit, up to 122
+17:04:21  bench 0: roboport -> electronic-circuit, up to 122
+17:05:01  quad 1: 4 machines -> roboport, up to 5
+17:05:01  quad 0: 4 machines -> roboport, up to 5
+17:05:01  bench 1: electronic-circuit -> roboport, up to 5
+17:05:01  bench 0: electronic-circuit -> roboport, up to 5
+17:05:41  quad 1: 4 machines -> advanced-circuit, up to 92
+17:05:41  quad 0: 4 machines -> advanced-circuit, up to 92
+17:05:41  bench 1: roboport -> advanced-circuit, up to 92
+17:05:41  bench 0: roboport -> electronic-circuit, up to 174
+17:06:21  quad 1: 4 machines -> roboport, up to 5
+17:06:21  quad 0: 4 machines -> roboport, up to 5
+17:06:21  bench 1: advanced-circuit -> roboport, up to 5
+17:06:21  bench 0: electronic-circuit -> roboport, up to 5
+17:07:01  quad 1: 4 machines -> advanced-circuit, up to 92
+17:07:01  quad 0: 4 machines -> advanced-circuit, up to 92
+17:07:01  bench 1: roboport -> advanced-circuit, up to 92
+17:07:01  bench 0: roboport -> electronic-circuit, up to 90
+17:07:41  quad 1: 4 machines -> roboport, up to 5
+17:07:41  quad 0: 4 machines -> roboport, up to 5
+17:07:41  bench 1: advanced-circuit -> roboport, up to 5
+17:07:41  bench 0: electronic-circuit -> roboport, up to 5
+17:08:21  quad 1: 4 machines -> advanced-circuit, up to 92
+17:08:21  quad 0: 4 machines -> advanced-circuit, up to 92
+17:08:21  bench 1: roboport -> advanced-circuit, up to 92
+17:08:21  bench 0: roboport -> electronic-circuit, up to 162
+17:09:01  quad 1: 4 machines -> roboport, up to 5
+17:09:01  quad 0: 4 machines -> roboport, up to 5
+17:09:01  bench 1: advanced-circuit -> roboport, up to 5
+17:09:01  bench 0: electronic-circuit -> roboport, up to 5
+17:09:41  quad 1: 4 machines -> advanced-circuit, up to 92
+17:09:41  quad 0: 4 machines -> advanced-circuit, up to 92
+17:09:41  bench 1: roboport -> advanced-circuit, up to 92
+17:09:41  bench 0: roboport -> electronic-circuit, up to 170
+17:10:21  quad 1: 4 machines -> roboport, up to 5
+17:10:21  quad 0: 4 machines -> roboport, up to 5
+17:10:21  bench 1: advanced-circuit -> roboport, up to 5
+17:10:21  bench 0: electronic-circuit -> roboport, up to 5
+17:11:01  quad 1: 4 machines -> advanced-circuit, up to 92
+17:11:01  quad 0: 4 machines -> advanced-circuit, up to 92
+17:11:01  bench 1: roboport -> advanced-circuit, up to 92
+17:11:01  bench 0: roboport -> electronic-circuit, up to 158
+17:11:41  quad 1: 4 machines -> roboport, up to 5
+17:11:41  quad 0: 4 machines -> roboport, up to 5
+17:11:41  bench 1: advanced-circuit -> roboport, up to 5
+17:11:41  bench 0: electronic-circuit -> roboport, up to 5
+17:12:21  quad 1: 4 machines -> advanced-circuit, up to 92
+17:12:21  quad 0: 4 machines -> advanced-circuit, up to 92
+17:12:21  bench 1: roboport -> advanced-circuit, up to 92
+17:12:21  bench 0: roboport -> electronic-circuit, up to 126
+17:13:01  quad 1: 4 machines -> roboport, up to 5
+17:13:01  quad 0: 4 machines -> roboport, up to 5
+17:13:01  bench 1: advanced-circuit -> roboport, up to 5
+17:13:01  bench 0: electronic-circuit -> roboport, up to 5
+17:13:41  quad 1: 4 machines -> advanced-circuit, up to 92
+17:13:41  quad 0: 4 machines -> advanced-circuit, up to 92
+17:13:41  bench 1: roboport -> advanced-circuit, up to 92
+17:13:41  bench 0: roboport -> electronic-circuit, up to 170
+17:14:21  quad 1: 4 machines -> roboport, up to 5
+17:14:21  quad 0: 4 machines -> roboport, up to 5
+17:14:21  bench 1: advanced-circuit -> roboport, up to 5
+17:14:21  bench 0: electronic-circuit -> roboport, up to 5
+17:15:01  quad 1: 4 machines -> advanced-circuit, up to 92
+17:15:01  quad 0: 4 machines -> advanced-circuit, up to 92
+17:15:01  bench 1: roboport -> advanced-circuit, up to 92
+17:15:01  bench 0: roboport -> electronic-circuit, up to 142
+17:15:41  quad 1: 4 machines -> roboport, up to 5
+17:15:41  quad 0: 4 machines -> roboport, up to 5
+17:15:41  bench 1: advanced-circuit -> roboport, up to 5
+17:15:41  bench 0: electronic-circuit -> roboport, up to 5
+17:16:21  quad 1: 4 machines -> advanced-circuit, up to 92
+17:16:21  quad 0: 4 machines -> advanced-circuit, up to 92
+17:16:21  bench 1: roboport -> advanced-circuit, up to 92
+17:16:21  bench 0: roboport -> electronic-circuit, up to 172
+17:17:01  quad 1: 4 machines -> roboport, up to 5
+17:17:01  quad 0: 4 machines -> roboport, up to 5
+17:17:01  bench 1: advanced-circuit -> roboport, up to 5
+17:17:01  bench 0: electronic-circuit -> roboport, up to 5
+17:17:41  quad 1: 4 machines -> advanced-circuit, up to 92
+17:17:41  quad 0: 4 machines -> advanced-circuit, up to 92
+17:17:41  bench 1: roboport -> advanced-circuit, up to 92
+17:17:41  bench 0: roboport -> electronic-circuit, up to 144
+17:18:21  quad 1: 4 machines -> roboport, up to 5
+17:18:21  quad 0: 4 machines -> roboport, up to 5
+17:18:21  bench 1: advanced-circuit -> roboport, up to 5
+17:18:21  bench 0: electronic-circuit -> roboport, up to 5
+17:19:01  GAVE UP roboports needs {'roboport': 2, 'advanced-circuit': 90, 'electronic-circuit': 174, 'copper-cable': 29} ghosts {'_': 7, 'gun-turret': 7, 'piercing-rounds-magazine': 72}
+17:19:01  lay robots further out import 0 entities 30 ghosts 26 revived 0 bad 0
+17:19:01  quad 1: 4 machines -> advanced-circuit, up to 93
+17:19:01  quad 0: 4 machines -> advanced-circuit, up to 93
+17:19:01  bench 1: roboport -> electronic-circuit, up to 382
+17:19:01  bench 0: roboport -> copper-cable, up to 1484
+17:19:41  quad 1: 4 machines -> electronic-circuit, up to 203
+17:19:41  quad 0: 4 machines -> electronic-circuit, up to 203
+17:19:41  bench 0: copper-cable -> roboport, up to 5
+17:20:21  quad 1: 4 machines -> advanced-circuit, up to 92
+17:20:21  quad 0: 4 machines -> advanced-circuit, up to 92
+17:20:21  bench 0: roboport -> copper-cable, up to 913
+17:21:01  quad 1: 4 machines -> electronic-circuit, up to 203
+17:21:01  quad 0: 4 machines -> roboport, up to 5
+17:21:41  quad 1: 4 machines -> advanced-circuit, up to 92
+17:21:41  quad 0: 4 machines -> advanced-circuit, up to 92
+17:22:21  quad 1: 4 machines -> electronic-circuit, up to 203
+17:22:21  quad 0: 4 machines -> roboport, up to 5
+17:23:01  quad 1: 4 machines -> advanced-circuit, up to 92
+17:23:01  quad 0: 4 machines -> advanced-circuit, up to 92
+17:23:41  quad 1: 4 machines -> electronic-circuit, up to 203
+17:23:41  quad 0: 4 machines -> roboport, up to 5
+17:24:21  quad 1: 4 machines -> advanced-circuit, up to 92
+17:24:21  quad 0: 4 machines -> advanced-circuit, up to 92
+17:25:01  quad 1: 4 machines -> electronic-circuit, up to 203
+17:25:01  quad 0: 4 machines -> roboport, up to 5
+17:25:41  quad 1: 4 machines -> advanced-circuit, up to 92
+17:25:41  quad 0: 4 machines -> advanced-circuit, up to 92
+17:26:21  quad 1: 4 machines -> electronic-circuit, up to 203
+17:26:21  quad 0: 4 machines -> roboport, up to 5
+17:27:01  quad 1: 4 machines -> advanced-circuit, up to 92
+17:27:01  quad 0: 4 machines -> advanced-circuit, up to 92
+17:27:41  quad 1: 4 machines -> electronic-circuit, up to 203
+17:27:41  quad 0: 4 machines -> roboport, up to 5
+17:28:21  quad 1: 4 machines -> advanced-circuit, up to 92
+17:28:21  quad 0: 4 machines -> advanced-circuit, up to 92
+17:29:01  quad 1: 4 machines -> electronic-circuit, up to 203
+17:29:01  quad 0: 4 machines -> roboport, up to 5
+17:29:41  quad 1: 4 machines -> advanced-circuit, up to 92
+17:29:41  quad 0: 4 machines -> advanced-circuit, up to 92
+17:30:21  quad 1: 4 machines -> electronic-circuit, up to 203
+17:30:21  quad 0: 4 machines -> roboport, up to 5
+17:31:01  bench 0: copper-cable -> electronic-circuit, up to 202
+17:31:41  quad 1: 4 machines -> advanced-circuit, up to 93
+17:31:41  quad 0: 4 machines -> advanced-circuit, up to 93
+17:31:41  bench 1: electronic-circuit -> copper-cable, up to 1376
+17:32:21  quad 1: 4 machines -> electronic-circuit, up to 203
+17:32:21  quad 0: 4 machines -> electronic-circuit, up to 203
+17:32:21  bench 1: copper-cable -> roboport, up to 5

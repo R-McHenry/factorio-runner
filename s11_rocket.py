@@ -22,14 +22,18 @@ FIRST = ["research-speed-3", "advanced-oil-processing", "low-density-structure",
 def borrow(r):
     """Home's iron is gone, and without iron no provider chest can be made to tap the line's: three storage chests move there instead."""
     for x, y in ((4, 9), (3, 9), (4, 8)): r.decon(x, y, x, y, ["storage-chest"])
-    r.wait(lambda: r.stock("storage-chest") >= 3, "three chests lifted", every=5 * SEC, limit=5 * MIN); S = Sheet2()
-    r.decon(121, 1, 123, 1); [S.tile("storage-chest", x, 1) for x in (121, 122, 123)]; r.lay(S, "chests at the iron taps"); r.go(60 * SEC); r.say(r.ghosts())
+    r.wait(lambda: r.stock("storage-chest") >= 3, "three chests lifted", every=5 * SEC, limit=5 * MIN); S = Sheet2(); r.decon(121, 1, 123, 1); [S.tile("storage-chest", x, 1) for x in (121, 122, 123)]; r.lay(S, "chests at the iron taps"); r.go(60 * SEC); r.say(r.ghosts())
 def main(r, sp, w, g):
     r.agenda = list(FIRST); r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study()
     ask_for(r, 78, -12, {"plastic-bar": 1})                         # 2,000 blue packs wait for red and green ones: the plastic goes to the benches first
-    borrow(r); r.lay(more_labs(), "nine more labs"); w.want = {"passive-provider-chest": 3, "advanced-circuit": 150, "inserter": 80, "transport-belt": 260, "roboport": 2, "electronic-circuit": 200, "iron-gear-wheel": 150, "copper-cable": 200}
+    borrow(r); T = works.town_now(); r.lay(patch(T, [k for k in lost(r, T) if k[1] < 190 and k[0] != "passive-provider-chest"]), "taps with power"); r.lay(more_labs(), "nine more labs"); w.want = {}
     w.until(lambda: r.ghosts().get("lab", 0) == 0, "labs", limit=60 * MIN, hook=g.look)
-    w.until(lambda: r.stock("roboport") >= 2, "roboports", limit=60 * MIN, hook=g.look); r.lay(ports(), "robots further out"); w.until(lambda: r.ghosts()["_"] == 0, "robots further out", limit=20 * MIN, hook=g.look); r.save("s11a")
+    # roboports and provider chests can be made only once construction robots are known: the quads go back to red and green packs until then
+    Q = w.B.Q; Q.set(0, "automation-science-pack", 400); Q.set(1, "logistic-science-pack", 400); w.benches = [0, 1]; w.want = {"inserter": 120, "transport-belt": 200, "iron-gear-wheel": 200, "advanced-circuit": 95}
+    r.agenda = ["lubricant", "electric-engine", "robotics", "construction-robotics"] + FIRST; r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study()
+    w.until(lambda: r.known("construction-robotics"), "construction robots known", limit=180 * MIN, hook=g.look); w.benches = [0, 1, 100, 101]; w.want = {"roboport": 2, "passive-provider-chest": 3}
+    w.until(lambda: r.stock("roboport") >= 2 and r.stock("passive-provider-chest") >= 3, "roboports", limit=60 * MIN, hook=g.look); w.want = {"iron-gear-wheel": 200, "electronic-circuit": 200}
+    r.lay(ports(), "robots further out"); w.until(lambda: r.ghosts()["_"] == 0, "robots further out", limit=20 * MIN, hook=g.look); r.save("s11a")
 def chem(r, sp, w, g):
     """The parts are made first, so the old oil works stands still only while robots swap the pipes."""
     B = {"advanced-circuit": 60, "pipe": 160, "pipe-to-ground": 60, "chemical-plant": 5, "assembling-machine-2": 39, "long-handed-inserter": 40, "inserter": 46, "fast-inserter": 46, "storage-tank": 1, "transport-belt": 1150, "underground-belt": 46, "splitter": 12, "medium-electric-pole": 66, "passive-provider-chest": 6, "roboport": 1}

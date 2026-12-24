@@ -1,0 +1,17 @@
+"""Network, phase 3: the southern stub becomes a district line (chemistry by the lake, crude from the far field), and a new tee gives
+the coal in the north a stop of its own. Same pieces as before; nothing new but their places."""
+from railkit import *
+import net2
+def north():
+    """A tee on the line at 430..460 and a branch north: Load coal, loop."""
+    s = Sheet(); J = tee(s, 460, net2.W2, 12); t = J["branch"]; t.fwd(2); N = {"coal": layby(t)}; t.fwd(2); r = loop(t); r.signal(); back(r, J["in_branch"][:2]); N["J"] = J; N["top"] = (r.x, r.y); return s, N
+GONE_N = [("rail-signal", 460.5, 43.5, 4)]                          # the tee's chain signal takes its place
+def south(y_turn=226, x_end=286):
+    """From the stub: Drop coal, Load (plastic), then west to the oil: Load crude, loop. On the way back north: Drop crude, Load (sulfur)."""
+    s = Sheet(); N = {}; J = net2.draw()[1]["tee"]; b = J["branch"]; t = Turtle(s, b.x, b.y, b.h); t.fwd(2); N["drop_coal"] = layby(t); t.fwd(2); N["load_a"] = layby(t)
+    t.signal(); lane(t, y_turn - t.y); t.right(4); t.signal(); lane(t, int(t.x) - x_end); N["load_crude"] = layby(t); t.fwd(2); r = loop(t); r.signal()
+    lane(r, 370 - int(r.x)); r.left(4); r.signal(); r.fwd(6); N["drop_crude"] = layby(r); r.fwd(2); N["load_b"] = layby(r); back(r, J["in_branch"][:2]); return s, N
+if __name__ == "__main__":
+    import checks
+    for f in (north, south):
+        s, N = f(); xs = [k[1] for k in s.e]; ys = [k[2] for k in s.e]; print(f.__name__, {k: v for k, v in N.items() if k != "J"}, "clash", checks.clashes(s)[:4], min(xs), max(xs), min(ys), max(ys), s.bill())

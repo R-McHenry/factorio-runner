@@ -4,6 +4,7 @@ def hook():
     S = Sheet2(); station(S, N["depot"][1], "copper-plate", "drop", keep=1)
     S.belt((132, 11), (133, 11), (133, 7)); S.belt((153, 7), (153, 3)); S._one("transport-belt", 153, 3, 12)
     for y in (-4, -12): S.tile("inserter", 90, y, 4); S.tile("passive-provider-chest", 89, y, bar=9)      # gears and pipes for the robots
+    S.chain(MP, [(94, -10), (90, -7)])
     for x in (121, 122, 123): S.tile("fast-inserter", x, 2, 8); S.tile("storage-chest", x, 1)      # plates off the works' belts for the robots: home's own iron is mined out
     S.tile("fast-inserter", 122, 5, 0); S.tile("passive-provider-chest", 122, 6, bar=20)
     S.tile("fast-inserter", 52, 52, 0); S.tile("passive-provider-chest", 52, 53)                       # coal
