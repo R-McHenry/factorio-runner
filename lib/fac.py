@@ -1,0 +1,100 @@
+"""Driver for run 01: talks to an fk planner game, steps its time, pastes blueprints as ghosts.
+A Game is one folder under .game/. Time only moves inside run()/until(), so a script replays the same."""
+import base64, json, os, re, socket, struct, subprocess, sys, time, zlib
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+class Game:
+    def __init__(s, name):
+        s.name, s.folder = name, f"{ROOT}/.game/{name}"; s.connect()
+    def connect(s):
+        ini = json.load(open(f"{s.folder}/planner/state.json")) if os.path.exists(f"{s.folder}/planner/state.json") else {}
+        s.pid = ini.get("pid")
+        cmd = open(f"/proc/{s.pid}/cmdline").read().split("\0")
+        host, port = cmd[cmd.index("--rcon-bind")+1].split(":")
+        s.sock = socket.create_connection((host, int(port)), 60); s.sock.settimeout(300)
+        s._send(3, cmd[cmd.index("--rcon-password")+1]); s._recv()
+    def _send(s, kind, body):
+        b = struct.pack("<ii", 7, kind)+body.encode()+b"\0\0"; s.sock.sendall(struct.pack("<i", len(b))+b)
+    def _recv(s):
+        def rd(n):
+            o = b""
+            while len(o) < n:
+                c = s.sock.recv(n-len(o))
+                if not c: raise EOFError("game closed")
+                o += c
+            return o
+        n = struct.unpack("<i", rd(4))[0]; return rd(n)[8:-2].decode()
+    def lua(s, code, js=False):
+        wrapped = ("/sc local ok,e=xpcall(function() local S=game.surfaces.nauvis local F=game.forces.player "
+                   + code + " end, debug.traceback) if not ok then rcon.print('LUAERR '..e) end")
+        s._send(2, wrapped); r = s._recv().strip()
+        if r.startswith("LUAERR"): raise RuntimeError(r[:1500]+"\n"+code[:300])
+        return json.loads(r) if js else r
+    def tick(s): return int(s.lua("rcon.print(game.tick)"))
+    def clock(s): t = s.tick()//60; return f"{t//3600}h{t//60%60:02d}m{t%60:02d}"
+    def run(s, sec):
+        n = int(sec*60); s.lua(f"game.speed=1000 game.tick_paused=true game.ticks_to_run={n}")
+        while True:
+            left = int(s.lua("rcon.print(game.ticks_to_run)"))
+            if left <= 0: return
+            time.sleep(min(0.5, max(0.01, left/9000/2)))
+    def until(s, cond, limit=3600, step=20, what=""):
+        """run till the Lua expression `cond` is true; False once `limit` seconds have gone"""
+        t = 0
+        while True:
+            if s.lua(f"rcon.print(tostring(({cond}) and true or false))") == "true": return True
+            if t >= limit: print(f"  !! {s.clock()} not reached in {limit}s: {what or cond[:90]}"); return False
+            s.run(step); t += step
+    def save(s, name):
+        s.fk("sim", "save", name)
+    def fk(s, *a, quiet=False):
+        r = subprocess.run([sys.executable, "-m", "fk", *a, "--folder", s.folder], cwd=ROOT, capture_output=True, text=True, timeout=110)
+        if r.returncode and not quiet: print("fk", a, r.stdout[-600:], r.stderr[-600:])
+        return r.stdout
+    def paste(s, bp, free=False):
+        """a blueprint as ghosts (what a player's paste does); free=True revives them: benches only"""
+        st = bp.string()
+        r = s.lua("local i=game.create_inventory(1) i[1].import_stack([==["+st+"]==]) "
+          "local g=i[1].build_blueprint{surface=S,force=F,position={0,0},build_mode=defines.build_mode.forced,skip_fog_of_war=false} "
+          "local n=0 " + ("for k=1,4 do for _,e in pairs(g) do if e.valid and e.type=='entity-ghost' then e.silent_revive{raise_revive=true} end end end " if free else "")
+          + "rcon.print(#g) i.destroy()")
+        if int(r) != len(bp.ents): print(f"  !! paste: {r} of {len(bp.ents)} placed")
+        return int(r)
+
+class BP:
+    """entities by their centre; wires by (entity, connector). Connectors: 1 red 2 green (combinator in), 3 red 4 green (out), 5 copper"""
+    def __init__(s): s.ents, s.wires = [], []
+    def add(s, name, x, y, d=0, **kw):
+        e = dict(entity_number=len(s.ents)+1, name=name, position=dict(x=x, y=y), **kw)
+        if d: e["direction"] = d
+        s.ents.append(e); return e["entity_number"]
+    def wire(s, a, ca, b, cb): s.wires.append([a, ca, b, cb])
+    def string(s):
+        # absolute snapping with an even grid keeps every entity on its written tile
+        o = dict(blueprint=dict(item="blueprint", version=562954248388608, icons=[dict(signal=dict(name="pipe"), index=1)],
+             entities=s.ents, wires=s.wires, **{"snap-to-grid": dict(x=2, y=2), "absolute-snapping": True}))
+        return "0"+base64.b64encode(zlib.compress(json.dumps(o).encode(), 9)).decode()
+
+def sig(name, type=None, quality=None):
+    t = type or ("virtual" if name.startswith("signal-") else "fluid" if name in FLUIDS else "item")
+    d = dict(name=name)
+    if t != "item": d["type"] = t
+    return d
+FLUIDS = {"water","steam","crude-oil","petroleum-gas","light-oil","heavy-oil","sulfuric-acid","lubricant"}
+R, G = dict(red=True, green=False), dict(red=False, green=True)
+def cond(a, op, b, first=None, second=None, kind="and"):
+    """one decider condition; b a number or a signal; first/second pick the wire colour"""
+    c = dict(first_signal=sig(a) if isinstance(a, str) else a, comparator=op, compare_type=kind)
+    if isinstance(b, (int, float)): c["constant"] = b
+    else: c["second_signal"] = sig(b)
+    if first: c["first_signal_networks"] = first
+    if second: c["second_signal_networks"] = second
+    return c
+def out(name, constant=None, nets=None):
+    o = dict(signal=sig(name) if isinstance(name, str) else name, copy_count_from_input=constant is None)
+    if constant is not None: o["constant"] = constant
+    if nets: o["networks"] = nets
+    return o
+def decider(conds, outs): return dict(decider_conditions=dict(conditions=conds, outputs=outs))
+def constant(pairs):
+    return dict(sections=dict(sections=[dict(index=1, filters=[dict(index=i+1, name=n, quality="normal", comparator="=", count=c, **({} if sig(n).get("type") is None else dict(type=sig(n)["type"]))) for i, (n, c) in enumerate(pairs)])]))
