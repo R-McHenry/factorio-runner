@@ -129,3 +129,95 @@ class Layer:
             f.write(f"fkp 3 {s.name}\n" + "\n".join(rows) + "\n" + "".join(f"w 0 copper {a} {b}\n" for a, b in wires))
         s.site.poles += new
         print(f"{s.name}: {s.n} entities, {len(wires)} wires")
+
+# -- long roads: the cheapest way over free ground, few bends
+import heapq
+_G = None
+def ground():
+    global _G
+    if _G is None:
+        from fk.api import read_terrain
+        g = read_terrain(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ground.txt"))
+        _G = set(g.blocking()) | set(g.cliffs)
+    return _G
+def way(site, a, b, keep=(), bend=6, box=(-63, -89, 199, 129), first=None):
+    """cells from a to b, both free, as corner points. keep: cells to stay off"""
+    bad = ground(); keep = set(keep)
+    ok = lambda c: box[0] <= c[0] <= box[2] and box[1] <= c[1] <= box[3] and c not in bad and c not in site.cells and c not in keep
+    for c in (a, b):
+        if not ok(c): raise SystemExit(f"way: {c} is taken: {site.cells.get(c, 'ground')}")
+    D = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+    q = [(0, 0, a, d) for d in range(4) if first is None or d == first]; best, frm = {}, {}
+    n = 0
+    for x in q: best[(a, x[3])] = 0
+    while q:
+        f, _, c, d = heapq.heappop(q)
+        if c == b:
+            path = [c]; k = (c, d)
+            while k in frm: k = frm[k]; path.append(k[0])
+            path.reverse(); pts = [path[0]]
+            for i in range(1, len(path) - 1):
+                if (path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]) != (path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]): pts.append(path[i])
+            return pts + [path[-1]]
+        g0 = best[(c, d)]
+        for e in range(4):
+            if (e - d) % 4 == 2: continue
+            m = (c[0] + D[e][0], c[1] + D[e][1])
+            if not ok(m): continue
+            g = g0 + 1 + (bend if e != d else 0)
+            if g < best.get((m, e), 1e9):
+                best[(m, e)] = g; frm[(m, e)] = (c, d); n += 1
+                heapq.heappush(q, (g + abs(m[0] - b[0]) + abs(m[1] - b[1]), n, m, e))
+    raise SystemExit(f"no way from {a} to {b}")
+def road(L, pts, ent="transport-belt"): L.belt(pts, ent); return sum(abs(p[0] - q[0]) + abs(p[1] - q[1]) for p, q in zip(pts, pts[1:])) + 1
+def main(L, pts):
+    """a long pipe along corner points: pipes at the corners, undergrounds between"""
+    for i, (p, q) in enumerate(zip(pts, pts[1:])):
+        dx, dy = (q[0] > p[0]) - (q[0] < p[0]), (q[1] > p[1]) - (q[1] < p[1])
+        L.add("pipe", *p)
+        a, b = (p[0] + dx, p[1] + dy), (q[0] - dx, q[1] - dy)
+        if a != q: L.pipe(*a, *b)
+    L.add("pipe", *pts[-1])
+
+# -- districts drawn as .fk and routed by the toolkit, taken into the same site
+ALL = None
+def district(site, name, box, research=(), pole="medium-electric-pole", inserters=("inserter", "long-handed-inserter", "fast-inserter"), tier="transport-belt", show=True):
+    """fk/NAME.fk -> out/NAME.fkp: routed on the ground and round what the site holds, poles placed and joined to the site's"""
+    import fk.api as A
+    here = os.path.dirname(os.path.abspath(__file__))
+    x0, y0, x1, y1 = box
+    A.force(research=list(research))
+    d = A.elaborate(os.path.join(here, "fk", name + ".fk")); t = A.asks(d)
+    off = frozenset(c for c in set(ground()) | set(site.cells) if x0 - 9 <= c[0] <= x1 + 9 and y0 - 9 <= c[1] <= y1 + 9)
+    r = A.route(d, A.standing_layout(d), t, options=A.Options(keep_off=off, effort=A.Scoped(A.Effort(lanes=True, ground=True, inserters=inserters, tier=tier))))
+    j = A.judge(d, r.layout, t, routed=r)
+    lay = r.layout
+    c = A.place_poles(lay, pole=pole, keep_off=off); lay = A.merge(lay, c.layout)
+    bad = [f for f in list(j.findings) + list(c.findings) if not f.warning]
+    print(f"{name}: {'complete' if j.verdict.complete else 'NOT complete'}, {len(list(lay.entities.values()))} entities, {len(bad)} findings")
+    if show:
+        for f in bad: print("   ", f.code, f.where, str(f.msg)[:170])
+    p = os.path.join(OUT, name + ".fkp"); A.write_layout(lay, p)
+    return take(site, name)
+def take(site, name):
+    """a layout file into the site: its cells and its poles; and the wire that joins its poles to the rest, as NAME_join"""
+    L = Layer(site, name); hit = []
+    for row in open(os.path.join(OUT, name + ".fkp")):
+        f = row.split()
+        if not f or f[0] != "e": continue
+        ent, (x, y) = f[2], map(int, f[3].split(",")); d = f[4] if len(f) > 4 and f[4] in "NESW" else "N"
+        w, h = CAT.size(ent)
+        if d in "EW": w, h = h, w
+        for i in range(w):
+            for j in range(h):
+                c = (x - w // 2 + i, y - h // 2 + j)
+                if c in site.cells: hit.append((ent, x, y, site.cells[c]))
+                site.cells[c] = f"{ent}@{x},{y}"
+        if ent in REACH: L.newp.append((f"{name}:{x},{y}", x, y, ent, w))
+    if hit: print("    HITS", hit[:6])
+    return L
+def join(site, L, name, extra=()):
+    """a layer that wires a routed district's poles to the nearest standing ones, over extra poles if it needs them"""
+    J2 = Layer(site, name)
+    for x, y in extra: J2.pole(x, y)
+    site.poles += L.newp; J2.write()

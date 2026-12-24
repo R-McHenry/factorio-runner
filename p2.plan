@@ -1,6 +1,6 @@
 # the rocks age, second half: ports hop from field to field while the labs work up to the pumpjack
 from p1
-(
+[ (
 [ w1: paste out/w1.fkp @0,0 ghosts
   when built w1 or time >= 60m
   w2: paste out/w2a.fkp @0,0 ghosts
@@ -32,7 +32,12 @@ from p1
   y6: game --file lua/rocks.lua 33 -133 143 -23
   at +90s
   when robots construction idle >= 30 or time >= 125m
-  save p2
+  decon 86,-80,89,-77
+  e3: paste out/e3.fkp @0,0 ghosts
+  when built e3 or time >= 130m
+  y7: game --file lua/rocks.lua -17 -133 93 -23
+  at +90s
+  when robots construction idle >= 30 or time >= 140m
 ]
 [ on keep repeat 1m when alert no-research do research automation electric-mining-drill logistic-science-pack steel-processing logistics automation-2 engine
   on kee2 repeat 1m when alert no-research do research fluid-handling oil-gathering
@@ -41,6 +46,7 @@ from p1
   when research steel-processing
   d: paste out/qd.fkp @0,0 ghosts
   when research oil-gathering
-  save oil
 ] )
+save p2
+stop ]
 end +180m

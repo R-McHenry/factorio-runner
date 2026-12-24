@@ -1,0 +1,208 @@
+fkp 3 oil
+inst cp module origin 5,60 rot 0 box 0,0,0,0
+inst cp/m literal origin 5,60 rot 0
+inst cs module origin 5,51 rot 0 box 0,0,0,0
+inst cs/m literal origin 5,51 rot 0
+inst hc1 module origin 27,60 rot 0 box -1,-1,1,1
+inst hc1/m literal origin 27,60 rot 0
+inst hc2 module origin 21,60 rot 0 box -1,-1,1,1
+inst hc2/m literal origin 21,60 rot 0
+inst lc1 module origin 27,52 rot 0 box -1,-1,1,1
+inst lc1/m literal origin 27,52 rot 0
+inst lc2 module origin 21,52 rot 0 box -1,-1,1,1
+inst lc2/m literal origin 21,52 rot 0
+inst lu module origin 15,60 rot 0 box -1,-1,1,1
+inst lu/m literal origin 15,60 rot 0
+inst pl module origin 9,60 rot 0 box -1,-1,1,1
+inst pl/m literal origin 9,60 rot 0
+inst r1 module origin 27,72 rot 0 box -2,-2,2,2
+inst r1/m literal origin 27,72 rot 0
+inst r2 module origin 17,72 rot 0 box -2,-2,2,2
+inst r2/m literal origin 17,72 rot 0
+inst sp module origin 35,63 rot 0 box -1,-1,1,1
+inst sp/m literal origin 35,63 rot 0
+inst su module origin 9,51 rot 0 box -1,-1,1,1
+inst su/m literal origin 9,51 rot 0
+inst wc module origin 35,55 rot 0 box -1,-1,1,1
+inst wc/m literal origin 35,55 rot 0
+net acid
+net calcite
+net coal
+net gas
+net heavy
+net light
+net lube
+net p
+net s
+net steam
+net water
+cover power
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p0 +power/p5
+w 0 copper +power/p0 +power/p7
+w 0 copper +power/p1 +power/p4
+w 0 copper +power/p2 +power/p5
+w 0 copper +power/p3 +power/p6
+w 0 copper +power/p4 +power/p7
+e +power/p0 medium-electric-pole 23,56 power=0
+e +power/p1 medium-electric-pole 10,58 power=0
+e +power/p2 medium-electric-pole 22,67 power=0
+e +power/p3 medium-electric-pole 31,59 power=0
+e +power/p4 medium-electric-pole 10,53 power=0
+e +power/p5 medium-electric-pole 19,60 power=0
+e +power/p6 medium-electric-pole 33,62 power=0
+e +power/p7 medium-electric-pole 15,52 power=0
+e cp/m/m storage-chest 5,60
+e cs/m/m storage-chest 5,51
+e hc1/m/m chemical-plant 27,60 recipe=heavy-oil-cracking
+e hc2/m/m chemical-plant 21,60 recipe=heavy-oil-cracking
+e lc1/m/m chemical-plant 27,52 recipe=light-oil-cracking
+e lc2/m/m chemical-plant 21,52 recipe=light-oil-cracking
+e lu/m/m chemical-plant 15,60 recipe=lubricant
+e pl/m/m chemical-plant 9,60 recipe=plastic-bar
+e r1/m/m oil-refinery 27,72 recipe=simple-coal-liquefaction
+e r2/m/m oil-refinery 17,72 recipe=simple-coal-liquefaction
+e sp/m/m chemical-plant 35,63 recipe=acid-neutralisation
+e su/m/m chemical-plant 9,51 recipe=sulfur
+e wc/m/m chemical-plant 35,55 recipe=steam-condensation
+e ~acid/g0 pipe-to-ground 27,75 W net=acid
+e ~acid/g1 pipe-to-ground 37,75 E net=acid
+e ~acid/g2 pipe-to-ground 17,75 W net=acid
+e ~acid/g3 pipe-to-ground 25,75 E net=acid
+e ~acid/g4 pipe-to-ground 38,61 net=acid
+e ~acid/g5 pipe-to-ground 38,71 S net=acid
+e ~acid/p0 pipe 26,75 net=acid
+e ~acid/p1 pipe 38,75 net=acid
+e ~acid/p2 pipe 16,75 net=acid
+e ~acid/p3 pipe 34,61 net=acid
+e ~acid/p4 pipe 34,60 net=acid
+e ~acid/p5 pipe 35,60 net=acid
+e ~acid/p6 pipe 36,60 net=acid
+e ~acid/p7 pipe 37,60 net=acid
+e ~acid/p8 pipe 38,60 net=acid
+e ~acid/p9 pipe 38,72 net=acid
+e ~acid/p10 pipe 38,73 net=acid
+e ~acid/p11 pipe 38,74 net=acid
+e ~calcite/b0 transport-belt 38,66 W net=calcite
+e ~calcite/b1 transport-belt 37,66 W net=calcite
+e ~calcite/b2 transport-belt 36,66 W net=calcite
+e ~calcite/i0 fast-inserter 36,65 S net=calcite
+e ~coal/b0 transport-belt 2,66 E net=coal
+e ~coal/b1 transport-belt 3,66 E net=coal
+e ~coal/b2 transport-belt 4,66 E net=coal
+e ~coal/b3 transport-belt 5,66 net=coal
+e ~coal/b4 transport-belt 5,65 net=coal
+e ~coal/b5 transport-belt 5,64 net=coal
+e ~coal/b6 transport-belt 5,63 net=coal
+e ~coal/b7 transport-belt 5,62 net=coal
+e ~coal/b8 transport-belt 5,61 net=coal
+e ~coal/i0 long-handed-inserter 7,61 W net=coal
+e ~gas/g0 pipe-to-ground 21,54 W net=gas
+e ~gas/g1 pipe-to-ground 25,54 E net=gas
+e ~gas/g2 pipe-to-ground 12,54 W net=gas
+e ~gas/g3 pipe-to-ground 19,54 E net=gas
+e ~gas/p0 pipe 20,54 net=gas
+e ~gas/p1 pipe 26,54 net=gas
+e ~gas/p2 pipe 10,49 net=gas
+e ~gas/p3 pipe 11,49 net=gas
+e ~gas/p4 pipe 11,50 net=gas
+e ~gas/p5 pipe 11,51 net=gas
+e ~gas/p6 pipe 11,52 net=gas
+e ~gas/p7 pipe 11,53 net=gas
+e ~gas/p8 pipe 11,54 net=gas
+e ~gas/p9 pipe 8,58 net=gas
+e ~gas/p10 pipe 8,57 net=gas
+e ~gas/p11 pipe 8,56 net=gas
+e ~gas/p12 pipe 8,55 net=gas
+e ~gas/p13 pipe 8,54 net=gas
+e ~gas/p14 pipe 9,54 net=gas
+e ~gas/p15 pipe 10,54 net=gas
+e ~heavy/g0 pipe-to-ground 16,69 W net=heavy
+e ~heavy/g1 pipe-to-ground 24,69 E net=heavy
+e ~heavy/g2 pipe-to-ground 15,58 net=heavy
+e ~heavy/g3 pipe-to-ground 15,68 S net=heavy
+e ~heavy/g4 pipe-to-ground 21,57 E net=heavy
+e ~heavy/g5 pipe-to-ground 16,57 W net=heavy
+e ~heavy/g6 pipe-to-ground 27,57 E net=heavy
+e ~heavy/g7 pipe-to-ground 23,57 W net=heavy
+e ~heavy/p0 pipe 15,69 net=heavy
+e ~heavy/p1 pipe 25,69 net=heavy
+e ~heavy/p2 pipe 14,58 net=heavy
+e ~heavy/p3 pipe 14,57 net=heavy
+e ~heavy/p4 pipe 15,57 net=heavy
+e ~heavy/p5 pipe 22,58 net=heavy
+e ~heavy/p6 pipe 22,57 net=heavy
+e ~heavy/p7 pipe 28,58 net=heavy
+e ~heavy/p8 pipe 28,57 net=heavy
+e ~light/g0 pipe-to-ground 21,62 W net=light
+e ~light/g1 pipe-to-ground 25,62 E net=light
+e ~light/g2 pipe-to-ground 29,51 net=light
+e ~light/g3 pipe-to-ground 29,61 S net=light
+e ~light/g4 pipe-to-ground 23,49 W net=light
+e ~light/g5 pipe-to-ground 27,49 E net=light
+e ~light/p0 pipe 20,62 net=light
+e ~light/p1 pipe 26,62 net=light
+e ~light/p2 pipe 28,50 net=light
+e ~light/p3 pipe 29,50 net=light
+e ~light/p4 pipe 29,62 net=light
+e ~light/p5 pipe 29,63 net=light
+e ~light/p6 pipe 28,63 net=light
+e ~light/p7 pipe 27,63 net=light
+e ~light/p8 pipe 26,63 net=light
+e ~light/p9 pipe 22,50 net=light
+e ~light/p10 pipe 22,49 net=light
+e ~light/p11 pipe 28,49 net=light
+e ~lube/g0 pipe-to-ground 13,49 net=lube
+e ~lube/g1 pipe-to-ground 13,59 S net=lube
+e ~lube/p0 pipe 15,45 net=lube
+e ~lube/p1 pipe 15,46 net=lube
+e ~lube/p2 pipe 15,47 net=lube
+e ~lube/p3 pipe 15,48 net=lube
+e ~lube/p4 pipe 14,48 net=lube
+e ~lube/p5 pipe 13,48 net=lube
+e ~lube/p6 pipe 13,60 net=lube
+e ~lube/p7 pipe 13,61 net=lube
+e ~lube/p8 pipe 13,62 net=lube
+e ~lube/p9 pipe 14,62 net=lube
+e ~p/i0 long-handed-inserter 7,60 E net=p
+e ~s/i0 long-handed-inserter 7,51 E net=s
+e ~steam/g0 pipe-to-ground 33,54 net=steam
+e ~steam/g1 pipe-to-ground 33,64 S net=steam
+e ~steam/p0 pipe 34,53 net=steam
+e ~steam/p1 pipe 33,53 net=steam
+e ~steam/p2 pipe 33,65 net=steam
+e ~steam/p3 pipe 34,65 net=steam
+e ~water/g0 pipe-to-ground 26,56 W net=water
+e ~water/g1 pipe-to-ground 32,56 E net=water
+e ~water/g2 pipe-to-ground 20,56 W net=water
+e ~water/g3 pipe-to-ground 24,56 E net=water
+e ~water/g4 pipe-to-ground 24,51 net=water
+e ~water/g5 pipe-to-ground 24,58 S net=water
+e ~water/g6 pipe-to-ground 18,51 net=water
+e ~water/g7 pipe-to-ground 18,55 S net=water
+e ~water/g8 pipe-to-ground 9,48 W net=water
+e ~water/g9 pipe-to-ground 17,48 E net=water
+e ~water/p0 pipe 26,58 net=water
+e ~water/p1 pipe 25,58 net=water
+e ~water/p2 pipe 25,57 net=water
+e ~water/p3 pipe 25,56 net=water
+e ~water/p4 pipe 33,56 net=water
+e ~water/p5 pipe 33,57 net=water
+e ~water/p6 pipe 34,57 net=water
+e ~water/p7 pipe 20,58 net=water
+e ~water/p8 pipe 19,58 net=water
+e ~water/p9 pipe 19,57 net=water
+e ~water/p10 pipe 19,56 net=water
+e ~water/p11 pipe 26,50 net=water
+e ~water/p12 pipe 25,50 net=water
+e ~water/p13 pipe 24,50 net=water
+e ~water/p14 pipe 24,59 net=water
+e ~water/p15 pipe 25,59 net=water
+e ~water/p16 pipe 20,50 net=water
+e ~water/p17 pipe 19,50 net=water
+e ~water/p18 pipe 18,50 net=water
+e ~water/p19 pipe 18,56 net=water
+e ~water/p20 pipe 8,49 net=water
+e ~water/p21 pipe 8,48 net=water
+e ~water/p22 pipe 18,48 net=water
+e ~water/p23 pipe 18,49 net=water

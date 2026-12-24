@@ -94,7 +94,7 @@ hop("e1", (88, -28), [(45, -25), (54, -25), (63, -25), (71, -28), (79, -26), (85
 site.free(86, -30, 89, -27)
 hop("e2", (88, -78), [(45, -31), (50, -38), (54, -46), (58, -54), (64, -60), (71, -65), (77, -71), (84, -75)])
 site.free(43, -32, 90, -31); site.free(43, -80, 90, -33)
-hop("e3", (38, -78), [(42, -30), (45, -38), (43, -46), (40, -54), (37, -62), (36, -70), (36, -74)])
+hop("e3", (38, -78), [(42, -30), (45, -38), (43, -46), (40, -54), (37, -62), (38, -70), (41, -78)])
 site.free(34, -80, 46, -30)
 hop("e4", (88, 22), [(87, -19), (87, -10), (87, -1), (87, 8), (87, 17)])
 site.free(80, -20, 95, 30)
@@ -144,6 +144,9 @@ z.write()
 # -- 8: calcite, at the end of two ports from the acid field
 m = site.layer("calc")
 m.add("roboport", 88, 10); m.add("roboport", 138, 60)
-for x, y in ((85, -29), (87, -21), (87, -12), (87, -3), (87, 5), (91, 12), (97, 18), (103, 24), (109, 30), (115, 36), (121, 42), (126, 49), (132, 55), (138, 57 - 1), (141, 64), (147, 70), (149, 78)): m.pole(x, y)
+for x, y in ((85, -29), (87, -21), (87, -12), (87, -3), (87, 5), (91, 12), (97, 18), (103, 24), (109, 30), (115, 36), (119, 44), (119, 52), (125, 58), (131, 60), (138, 56), (141, 64), (147, 70), (149, 78)): m.pole(x, y)
 m.add("electric-mining-drill", 151, 77, "S"); m.add("electric-mining-drill", 151, 81, "N"); m.add("storage-chest", 151, 79, **requests({"calcite": 1}))
 m.write()
+
+OILTECH = ["fluid-handling", "logistics", "automation-2", "fast-inserter", "plastics", "sulfur-processing", "advanced-oil-processing", "lubricant", "calcite-processing", "oil-processing", "logistic-science-pack", "steel-processing", "engine", "advanced-circuit"]
+oil = district(site, "oil", (0, 44, 40, 78), OILTECH)

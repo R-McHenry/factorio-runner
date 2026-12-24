@@ -49,5 +49,6 @@ from start
   when built c
   f: paste out/fq3.fkp @0,0 ghosts
   save p1
+  stop
 ] )
 end +60m

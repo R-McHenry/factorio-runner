@@ -1,0 +1,1 @@
+for n,t in pairs(game.forces.player.technologies) do if t.researched and t.prototype.level==1 then rcon.print(n) end end local q={} for _,t in ipairs(game.forces.player.research_queue) do q[#q+1]=t.name end rcon.print('queue '..table.concat(q,' ')..' '..game.forces.player.research_progress)
