@@ -2,7 +2,7 @@
 
 Station names: 'L item' loads, 'U a+b' takes a in the front wagon and b in the rear one ('U a': both), 'Fuel' fills the locomotive."""
 import sys; sys.path[:0] = ['challenge/lib', 'challenge', '.']
-from blocks import *; from cluster import *
+from cluster import *; from blocks import *
 import json
 FIELD = {}
 def field(ore):
