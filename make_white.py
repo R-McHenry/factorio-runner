@@ -2,16 +2,16 @@
 five hands whose filters are set by wire: what the ring should hold, less what it holds. oil.fk brings acid, lubricant, light oil, gas and water."""
 from make_blue import *
 W = Ring(L, "white")
-WX, WE, WT, WU = -109, -51, -28, -22
+WX, WE, WT, WU = -123, -51, -28, -22
 W.run([(WX, WT), (WE, WT), (WE, WU), (WX, WU)], reader=(WX, -25))
 wn = ((0, WT), E, N); ws = ((0, WU), E, S); wni = ((0, WT), E, S); wsi = ((0, WU), E, N)
-for p in (-107, -100, -86, -79, -72, -65, -58): W.pole(p, -31)
+for p in (-121, -114, -107, -100, -86, -79, -72, -65, -58): W.pole(p, -31)
 W.pole(-51, -31); L.line((-72, -31), (-70, -39), tag="line")
 W.pole(-94, -29)
-for p in (-107, -100, -93, -86, -79, -72, -65, -58): W.pole(p, -19); W.pole(p, -25)
+for p in (-121, -114, -107, -100, -93, -86, -79, -72, -65, -58): W.pole(p, -19); W.pole(p, -25)
 W.pole(-54, -19); W.pole(-49, -23); L.pole(-44, -18, tag="line")
 AM2 = "assembling-machine-2"
-HOLD = {"copper-plate": 100, "copper-cable": 15, "electronic-circuit": 80, "sulfur": 15, "steel-plate": 50, "engine-unit": 10, "iron-gear-wheel": 12, "iron-plate": 20, "advanced-circuit": 20, "stone": 6, "pipe": 8, "plastic-bar": 40, "iron-ore": 6, "stone-brick": 20}
+HOLD = {"copper-plate": 100, "copper-cable": 15, "electronic-circuit": 80, "sulfur": 15, "steel-plate": 50, "engine-unit": 10, "iron-gear-wheel": 12, "iron-plate": 20, "advanced-circuit": 20, "stone": 14, "pipe": 8, "plastic-bar": 40, "iron-ore": 6, "stone-brick": 20}
 W.limits.update(HOLD)
 def wet(u, rec, lim, tag):            # the machine stands in oil.fk; its hands here
     W.hand(*W.place(wn, u - 1, 1), "S", "fast-inserter", items=eats(rec), tag=tag)
@@ -24,6 +24,10 @@ def dry(u, rec, lim=None, stock=None, chest=False, **k):
 for i, u in enumerate((-63, -60, -70)): dry(u, "low-density-structure", 30, tag=f"lds{i}")
 dry(-77, "rocket-silo", stock=1); dry(-74, "space-platform-foundation", 24, stock=100); dry(-84, "space-platform-starter-pack", stock=1)
 for u, rec, n in ((-67, "solar-panel", 20), (-81, "asteroid-collector", 6), (-91, "crusher", 6), (-88, "cargo-landing-pad", 1), (-98, "electric-furnace", 4), (-95, "thruster", 3), (-105, "cargo-bay", 1), (-102, "roboport", 4)): dry(u, rec, stock=n)
+# inside: what the purple and yellow packs are made of, and the packs; robots carry those to the core ring
+for u, rec, lim in ((-98, "iron-stick", 14), (-95, "rail", 40), (-91, "productivity-module", 4), (-88, "electric-furnace", 4), (-84, "production-science-pack", 8), (-77, "flying-robot-frame", 6), (-102, "utility-science-pack", 8), (-105, "copper-cable", 20)):
+    W.asm(wsi, u, rec, limit=lim, machine=AM2, second=True, kind="fast-inserter", tag="in." + rec)
+W.tap(ws, -86, "production-science-pack", 40); W.tap(ws, -79, "utility-science-pack", 40)
 # the silo: three hands, one for each thing a rocket part is made of
 L.put("rocket-silo", -95, -34, tag="white.silo", recipe="rocket-part")
 for u, it in ((-96, "processing-unit"), (-95, "low-density-structure"), (-92, "rocket-fuel")): W.hand(u, -29, "S", "fast-inserter", items=[it], tag="silo.h")
@@ -41,7 +45,7 @@ for x, items, c in zip((-51, -52, -53, -55, -56), take, ((-52, -16), (-52, -17),
     h = L.put("fast-inserter", x, -19, "S", tag="white.link", circuit_set_filters=True, use_filters=True)
     k = L.put("constant-combinator", *c, tag="white.need", sections={"sections": [{"index": 1, "filters": [dict(f, type="item", count=HOLD[f["name"]]) for f in filt(items)]}]})
     L.w += [f"w 0 green {last} {h}", f"w 0 red {k} {h}"]; last = h
-W.guard(-105, -25)
+W.guard(-119, -25)
 L.put("roboport", -80, -8, tag="port4"); L.line((-79, -19), (-77, -9), tag="line")
 if __name__ == "__main__":
     from fk.api import read_terrain
