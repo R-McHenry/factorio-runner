@@ -10,11 +10,6 @@ game --file lua/ask.lua hub=raft
   when have electric-furnace >= 2
   decon -54,-37,-51,-35
   at +40s
-  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 iron-gear-wheel=100 pipe=60
-  paste out/job_h7w_steam-turbine.fkp @0,0 ghosts
-  when have steam-turbine >= 6
-  decon -54,-37,-51,-35
-  at +40s
   request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 processing-unit=10 concrete=200
   paste out/job_h7w_cargo-landing-pad.fkp @0,0 ghosts
   when have cargo-landing-pad >= 1
@@ -69,11 +64,14 @@ game --file lua/ask.lua hub=raft
   recipe @-34,-24 assembling-machine-2 electric-engine-unit
   paste out/h6ee.fkp @0,0 ghosts force
 ]
-carry logistic-robot 20 out @-28,29 --name roboport
-carry logistic-robot 10 out @8,8 --name roboport
-carry construction-robot 10 out @-23,-28 --name roboport
-[ when have assembling-machine-2 >= 7 and have chemical-plant >= 2 and have electric-furnace >= 1 and have electric-mining-drill >= 2 and have fast-inserter >= 6 and have offshore-pump >= 1 and have passive-provider-chest >= 15 and have pipe >= 49 and have pipe-to-ground >= 20 and have pumpjack >= 1 and have requester-chest >= 11 and have solar-panel >= 2 and have steam-turbine >= 6 and have storage-chest >= 2 and have transport-belt >= 3 and have roboport >= 3 and have inserter >= 26 and have medium-electric-pole >= 25 and have refined-concrete >= 120 and have lubricant-barrel >= 3 and have steel-plate >= 300 and have electronic-circuit >= 180 and have cargo-landing-pad >= 1
-  loaded: game --file lua/ask.lua hub=raft least=1 assembling-machine-2=7 chemical-plant=2 electric-furnace=1 electric-mining-drill=2 fast-inserter=6 offshore-pump=1 passive-provider-chest=15 pipe=49 pipe-to-ground=20 pumpjack=1 requester-chest=11 solar-panel=2 steam-turbine=6 storage-chest=2 transport-belt=3 roboport=3 inserter=26 medium-electric-pole=25 refined-concrete=120 lubricant-barrel=3 steel-plate=300 electronic-circuit=180 logistic-robot=30 construction-robot=10 cargo-landing-pad=1
+carry logistic-robot 14 out @-28,29 --name roboport
+carry logistic-robot 14 out @8,8 --name roboport
+carry logistic-robot 14 out @-58,-22 --name roboport
+carry construction-robot 6 out @-28,29 --name roboport
+carry construction-robot 6 out @8,8 --name roboport
+carry construction-robot 6 out @-58,-22 --name roboport
+[ when have assembling-machine-2 >= 7 and have chemical-plant >= 2 and have electric-furnace >= 1 and have electric-mining-drill >= 2 and have fast-inserter >= 6 and have offshore-pump >= 1 and have passive-provider-chest >= 15 and have pipe >= 49 and have pipe-to-ground >= 20 and have pumpjack >= 1 and have requester-chest >= 11 and have solar-panel >= 2 and have steam-turbine >= 3 and have storage-chest >= 2 and have transport-belt >= 3 and have roboport >= 3 and have inserter >= 26 and have medium-electric-pole >= 24 and have refined-concrete >= 120 and have lubricant-barrel >= 3 and have steel-plate >= 300 and have electronic-circuit >= 180 and have cargo-landing-pad >= 1
+  loaded: game --file lua/ask.lua hub=raft least=1 assembling-machine-2=7 chemical-plant=2 electric-furnace=1 electric-mining-drill=2 fast-inserter=6 offshore-pump=1 passive-provider-chest=15 pipe=49 pipe-to-ground=20 pumpjack=1 requester-chest=11 solar-panel=2 steam-turbine=3 storage-chest=2 transport-belt=3 roboport=3 inserter=26 medium-electric-pole=24 refined-concrete=120 lubricant-barrel=3 steel-plate=300 electronic-circuit=180 logistic-robot=30 construction-robot=10 cargo-landing-pad=1
   game --file lua/route.lua name=raft nauvis:loaded,firearm-magazine>1900 vulcanus:quiet>36000
 ]
 # the spider: rocks for tungsten first, then the town's ghosts, then it waits where the pods come down
