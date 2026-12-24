@@ -1,0 +1,15 @@
+fkp 3 carb2
+e carb21 fast-inserter 65,-51
+e carb22 transport-belt 65,-50 S
+e carb23 transport-belt 65,-49 W
+e carb24 underground-belt 64,-49 W ug=in
+e carb25 underground-belt 59,-49 W ug=out
+e carb26 fast-inserter 59,-48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"tungsten-carbide","type":"item"}}'
+e carb27 storage-chest 59,-47 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"tungsten-carbide","quality":"normal"}],"index":1}]}'
+e carb28 medium-electric-pole 59,-45
+e acid80 medium-electric-pole 56,-43
+e acid81 medium-electric-pole 64,-46
+e acid82 medium-electric-pole 60,-52
+w 0 copper carb28 acid80
+w 0 copper carb28 acid81
+w 0 copper carb28 acid82

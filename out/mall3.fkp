@@ -37,9 +37,9 @@ e mall335 requester-chest -2,18 request_filters='{"sections":[{"filters":[{"comp
 e mall336 assembling-machine-2 -2,15 recipe=pipe
 e mall337 inserter -2,17 S
 e mall338 inserter -4,15 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"pipe","type":"item"}}'
-e mall339 assembling-machine-2 1,18 recipe=chemical-plant
+e mall339 assembling-machine-2 1,18 recipe=repair-pack
 e mall340 inserter -1,18 W
-e mall341 inserter 1,20 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"chemical-plant","type":"item"}}'
+e mall341 inserter 1,20 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"repair-pack","type":"item"}}'
 e mall342 assembling-machine-2 -2,21 recipe=assembling-machine-2
 e mall343 inserter -2,19
 e mall344 inserter 0,21 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"assembling-machine-2","type":"item"}}'

@@ -13,7 +13,7 @@ e station11 crusher 1,6 recipe=metallic-asteroid-crushing
 e station12 inserter 0,4 circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-ore","type":"item"}}' filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
 e station13 inserter 1,4 S
 e station14 electric-furnace -7,2
-e station15 inserter -5,1 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}' filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e station15 inserter -5,1 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}' filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
 e station16 inserter -5,3 W
 e station17 assembling-machine-2 6,2 recipe=space-science-pack
 e station18 inserter 4,1 W filters='[{"comparator":"=","index":1,"name":"ice","quality":"normal"},{"comparator":"=","index":2,"name":"iron-plate","quality":"normal"},{"comparator":"=","index":3,"name":"carbon","quality":"normal"}]' use_filters=true

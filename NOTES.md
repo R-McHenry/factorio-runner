@@ -35,5 +35,9 @@ All pastes are ghosts built by robots from stock; packs are paid in labs; rocks 
 - A hand keeps what the last recipe left in it: take it up, change the recipe, lay it again.
 
 ## Benches (free parts, another game, nothing of it enters the run)
-- `bench_station.py`: the station over Vulcanus. Without guns medium asteroids took it apart within an hour. With five guns and 400 iron
-  it made 50 white packs in ten minutes and then ran out of rounds: a medium asteroid costs nine yellow magazines, 36 iron.
+- `bench_station.py`: the station over Vulcanus, 80 minutes at a time. What it taught:
+  - Medium asteroids come to a station that stands still. Unarmed it is gone within the hour; a bare hub loses 650 of 5,000 health in 30 minutes.
+  - A hub never lays a tile that would close a ring round empty space: the floor must be solid (`out/station_floor.lua`).
+  - A medium asteroid costs about six yellow magazines after two damage upgrades; the station eats 52 iron plates a minute: a rocket of iron each 20 minutes.
+  - Hands that take from the hold must name what they take. One whose machine is shot away throws the hold overboard.
+  - Lost machines leave ghosts only once construction robotics is known. With spares and repair packs aboard it mends itself: 300 white packs in 50 minutes, nothing lost for good.
