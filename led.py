@@ -197,7 +197,7 @@ class World:
             del s.ents[k]
             for c in e.cells(): s.at.pop(c, None)
         s.todo = [t for t in s.todo if t[0].key not in gone]; s.wires = [t for t in s.wires if t[3].key not in gone and t[4].key not in gone]
-        return f"decon {x0},{y0},{x1},{y1}"
+        return "\n".join("decon %d,%d,%d,%d" % e.box() for e in gone.values())          # one box a piece: a box over all would take the poles too
     def gates(s, net, item):
         return [e for e in s.ents.values() if any(t[0] is e and t[2] == net for t in s.todo) and e.attrs.get("circuit_condition", {}).get("first_signal", {}).get("name") == item]
     def audit(s):

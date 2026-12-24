@@ -1,0 +1,12 @@
+fkp 3 far_2
+cover power
+w 0 copper w/big4049 w/big4046
+w 1 copper w/medium4051 w/big4049
+w 2 copper w/medium4052 w/medium4051
+w 3 copper w/medium4053 w/medium4052
+e w/big4046 big-electric-pole 120,-50
+e w/big4049 big-electric-pole 149,-50
+e w/medium4051 medium-electric-pole 157,-48
+e w/medium4052 medium-electric-pole 166,-48
+e w/medium4053 medium-electric-pole 168,-49
+e w/roboport4050 roboport 173,-44

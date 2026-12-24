@@ -1,6 +1,6 @@
 """base.py: the whole base of run 14, stage by stage. `python base.py` writes out/*.fkp."""
 from led import *
-G = ("ground/ground-home.txt",)
+G = ("ground/ground-home.txt", "ground/ground-east.txt")
 R, S = "red:ring", "green:ring"          # red: the ring's ledger (what rides the loop); green: the store's ledger (the robots' network)
 
 def kit(w):

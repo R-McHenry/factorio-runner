@@ -1,0 +1,13 @@
+fkp 3 arms4
+cover power
+e w/assembling4012 assembling-machine-2 81,-31 recipe=firearm-magazine connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":900,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e w/assembling4016 assembling-machine-2 84,-31 recipe=firearm-magazine connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":900,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e w/assembling4020 assembling-machine-2 84,-25 recipe=firearm-magazine connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":900,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e w/fast4013 fast-inserter 81,-33
+e w/fast4017 fast-inserter 84,-33
+e w/fast4021 fast-inserter 84,-23 S
+e w/inserter4014 inserter 81,-29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":900,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e w/inserter4018 inserter 84,-29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":900,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e w/inserter4022 inserter 84,-27 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":900,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e w/passive4015 passive-provider-chest 81,-28
+e w/passive4019 passive-provider-chest 84,-28

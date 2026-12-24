@@ -1,0 +1,10 @@
+fkp 3 aw_port
+cover power
+w 0 copper w/medium4024 w/medium3713
+w 1 copper w/medium4025 w/medium4024
+w 2 red w/medium4024 w/medium3713
+w 3 red w/medium4025 w/medium4024
+e w/medium3713 medium-electric-pole -163,76
+e w/medium4024 medium-electric-pole -167,68
+e w/medium4025 medium-electric-pole -172,61
+e w/roboport4023 roboport -167,58

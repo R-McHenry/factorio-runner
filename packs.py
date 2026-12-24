@@ -24,8 +24,8 @@ def boards3(w):
     b(42, 37, {"steel-plate": 40, PACKS[0]: 25, PACKS[1]: 25, "stone-brick": 25, M: 25, Y: 25, "rail": 60})
     b(85, 40, {**{p: 50 for p in PACKS}, M: 50, Y: 50, P: 50}); w.retune("boards3", es)
 def all_packs():
-    w = all_metal(); ironwest(w); guard2(w, "guardn", NORTH); guard2(w, "guardw", WEST); limits(w); arms(w); padmaker(w)
+    w = all_metal(); ironwest(w); guard2(w, "guardn", NORTH); guard2(w, "guardw", WEST); limits(w); arms(w); west_assault(w); padmaker(w)
     w.l_pad = pad(w); yellow(w); w.l_purple = purple(w); boards3(w); return w
 if __name__ == "__main__":
-    w = all_packs(); w.write(only=["pad", "yellow", "purple", "labs3_c"]); print(w.l_pad, w.l_purple)
+    w = all_packs(); w.write(only=["arms", "arms4", "aw_port", "aw_guns", "pad", "yellow", "purple", "labs3_c"]); print(w.l_pad, w.l_purple)
     for s in ("pad", "yellow", "purple"): print(s, w.bill(s))

@@ -1,27 +1,27 @@
 fkp 3 arms
 cover power
-w 0 green w/medium564 w/assembling3948
-w 1 green w/medium555 w/inserter3950
-w 2 green w/medium564 w/assembling3951
-w 3 green w/medium555 w/inserter3953
-w 4 red w/medium546 w/assembling3955
-w 5 red w/medium546 w/inserter3957
+w 0 green w/medium564 w/assembling4002
+w 1 green w/medium555 w/inserter4004
+w 2 green w/medium564 w/assembling4005
+w 3 green w/medium555 w/inserter4007
+w 4 red w/medium546 w/assembling4009
+w 5 red w/medium546 w/inserter4011
 w 6 copper w/medium555 w/medium546
 w 7 copper w/medium564 w/medium555
 w 8 red w/medium555 w/medium546
 w 9 red w/medium564 w/medium555
 w 10 green w/medium555 w/medium546
 w 11 green w/medium564 w/medium555
-e w/assembling3948 assembling-machine-2 28,35 recipe=piercing-rounds-magazine circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
-e w/assembling3951 assembling-machine-2 31,35 recipe=grenade circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"grenade","type":"item"}}'
-e w/assembling3955 assembling-machine-2 31,29 recipe=military-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"military-science-pack","type":"item"}}'
-e w/inserter3949 inserter 28,37 S
-e w/inserter3950 inserter 28,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
-e w/inserter3952 inserter 31,37 S
-e w/inserter3953 inserter 31,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"grenade","type":"item"}}'
-e w/inserter3956 inserter 31,27
-e w/inserter3957 inserter 32,27 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"military-science-pack","type":"item"}}'
+e w/assembling4002 assembling-machine-2 28,35 recipe=piercing-rounds-magazine circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}' connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":300,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e w/assembling4005 assembling-machine-2 31,35 recipe=grenade circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"grenade","type":"item"}}'
+e w/assembling4009 assembling-machine-2 31,29 recipe=military-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"military-science-pack","type":"item"}}'
+e w/inserter4003 inserter 28,37 S
+e w/inserter4004 inserter 28,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}' connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":300,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e w/inserter4006 inserter 31,37 S
+e w/inserter4007 inserter 31,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"grenade","type":"item"}}'
+e w/inserter4010 inserter 31,27
+e w/inserter4011 inserter 32,27 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"military-science-pack","type":"item"}}'
 e w/medium546 medium-electric-pole 30,27
 e w/medium555 medium-electric-pole 30,32
 e w/medium564 medium-electric-pole 30,37
-e w/passive3954 passive-provider-chest 31,32
+e w/passive4008 passive-provider-chest 31,32
