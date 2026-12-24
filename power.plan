@@ -1,7 +1,8 @@
-# The kit's cells run out about hour 10: a coal station first, and grenades.
+# The reactor stopped at 9:28 with fifty spent cells in it and no hand to take them; a coal station beside it, and grenades.
 from on2
 on ammo repeat 1m when time >= 1m do game --file lua/ammo.lua lo=12 hi=20
 on keep repeat 1m when alert no-research do game --file lua/study.lua red green blue white black yellow purple only=worker-robots-speed-3,research-speed-3,worker-robots-storage-2,mining-productivity-3,effect-transmission,logistic-system,physical-projectile-damage-4,weapon-shooting-speed-4,research-speed-4,laser-turret,physical-projectile-damage-5
+paste out/spent.fkp @0,0 ghosts
 [ decon -12,34,-10,36
   decon -11,33,-11,33
   decon -11,37,-11,37
@@ -16,6 +17,8 @@ on keep repeat 1m when alert no-research do game --file lua/study.lua red green 
   at +10m
   save coalpower
 ]
+paste out/steel90.fkp @0,0 ghosts
+paste out/floors.fkp @0,0 ghosts
 [ at +100m
   save p1
   at +60m

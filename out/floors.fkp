@@ -1,0 +1,10 @@
+fkp 3 floors
+cover power
+e w/assembling5815 assembling-machine-2 68,33 recipe=space-platform-foundation connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e w/assembling5819 assembling-machine-2 71,33 recipe=space-platform-foundation connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e w/fast5816 fast-inserter 68,35 S
+e w/fast5820 fast-inserter 71,35 S
+e w/inserter5817 inserter 68,31 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e w/inserter5821 inserter 71,31 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e w/passive5818 passive-provider-chest 68,30
+e w/passive5822 passive-provider-chest 71,30

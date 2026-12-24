@@ -1,0 +1,4 @@
+fkp 3 spent
+cover power
+e w/inserter5813 inserter -15,-13 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"depleted-uranium-fuel-cell","type":"item"}}'
+e w/passive5814 passive-provider-chest -16,-13

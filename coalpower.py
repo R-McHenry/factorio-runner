@@ -1,4 +1,4 @@
-"""coalpower.py: lasting power, for the kit's cells were burnt by hour 10. Sixteen boilers, thirty-two engines, 28.8 MW, east of the rings; ten drills in the home coal; water from the lake.
+"""coalpower.py: lasting power beside the reactor, whose cells will not last. Sixteen boilers, thirty-two engines, 28.8 MW, east of the rings; ten drills in the home coal; water from the lake.
 The hands that fire the boilers read the charge of four accumulators: the grid says when it wants more."""
 from tune import *
 import heapq
@@ -47,7 +47,7 @@ def coalpower(w, n=8, W=107, B=-14):
         for k in range(n):
             x = X(k); c = dict(on=("signal-A", "<", 98), wire="red:" + N)
             w.put("boiler", x, B - 2); w.put("inserter", x, B - 1, "S", **c); w.put("steam-engine", x, B - 6); w.put("steam-engine", x, B - 11)
-            w.put("boiler", x, B + 3, "S"); w.put("inserter", x, B + 1, "N", **c); w.put("steam-engine", x, B + 6); w.put("steam-engine", x, B + 11)
+            w.put("boiler", x, B + 2, "S"); w.put("inserter", x, B + 1, "N", **c); w.put("steam-engine", x, B + 6); w.put("steam-engine", x, B + 11)
         for y in (B - 1, B + 1):
             for x in range(W + 4, X(n), 6): w.pole(x, y, N)
         for y in (B - 14, B + 14):
@@ -60,7 +60,7 @@ def coalpower(w, n=8, W=107, B=-14):
         line = w.belt([(106, B), (X(n) - 1, B)]); read_belt(line[2]); w.hang(line[2], "red", N)
     with w.stage("power_water"):
         w.put("offshore-pump", -11, -51, "W"); w.put("pipe", -10, -51); 
-        out = pipeway(w, (-9, -51), (W, B - 4), "E", "S", box=(-12, -70, 112, -10)); w.put("pipe", W, B - 3); print("water", len(out), "pieces")
+        out = pipeway(w, (-9, -51), (W, B - 4), "E", "S", box=(-12, -70, 112, -10)); w.put("pipe", W, B - 3); w.put("pipe", W, B - 4); print("water", len(out), "pieces")
     with w.stage(st):
         for x, y in ((98, -33), (106, -33)): w.pole(x, y, N)
     with w.stage("power_coal"):
@@ -73,9 +73,12 @@ def coalpower(w, n=8, W=107, B=-14):
         w.belt([(51, 46), (41, 46)]); trail(w, (40, 46), (33, 49), "S", start="W", box=(30, 40, 56, 60))
         t = trail(w, (33, 50), (105, B), "E", start="S", box=(20, -30, 112, 100)); read_belt(t[6]); w.hang(t[6], "red", "pcoal"); print("coal", len(t), "pieces", [(e.x, e.y, e.d) for i, e in enumerate(t) if e.name != "transport-belt" or i and t[i-1].d != e.d])
     w.autopoles("power_coal", "pcoal", [e for e in w.ents.values() if e.stage == "power_coal" and "drill" in e.name], start=w.nets["pcoal"])
+    with w.stage("spent"):                                           # fifty spent cells fill the reactor's own place for them, and it stops: a hand takes them out
+        w.hard -= {(-15, -13), (-16, -13)}
+        w.put("inserter", -15, -13, "E", logi=("depleted-uranium-fuel-cell", "<", 2000)); w.put("passive-provider-chest", -16, -13)
     return w
 def all_coalpower(): w = all_tune(); ring4fast(w); grenades(w); coalpower(w); return w
 if __name__ == "__main__":
     w = all_coalpower()
-    w.write(only=["power_makers", "power1", "power_water", "power_coal", "grenade2"]); print(w.l_boiler)
+    w.write(only=["power_makers", "power1", "power_water", "power_coal", "grenade2", "spent"]); print(w.l_boiler)
     for s in ("power_makers", "power1", "power_water", "power_coal"): print(s, w.bill(s))
