@@ -1,0 +1,38 @@
+# After the first rocket: the station, room on ring 2, the second steelworks, the northern copper.
+from orbit
+on ammo repeat 1m when time >= 1m do game --file lua/ammo.lua lo=12 hi=20
+on keep repeat 1m when alert no-research do game --file lua/study.lua red green blue white black yellow purple only=physical-projectile-damage-3,weapon-shooting-speed-3,logistic-system,mining-productivity-2,research-speed-3,research-speed-4,physical-projectile-damage-4,weapon-shooting-speed-4,electric-energy-distribution-2,worker-robots-speed-2,mining-productivity-3,physical-projectile-damage-5,weapon-shooting-speed-5
+paste out/relief.fkp @0,0 ghosts
+paste out/purge2.fkp @0,0 ghosts
+[ game --file lua/station_floor.lua surface=platform-1
+  o: paste out/station.fkp @0,0 ghosts on platform-1
+  wire @-2,-5 medium-electric-pole @0,0 space-platform-hub red on platform-1
+]
+[ when have cargo-landing-pad >= 1
+  decon 72,52,72,52
+  at +20s
+  paste out/pad.fkp @0,0 ghosts
+]
+[ paste out/feedfast.fkp @0,0 ghosts
+  paste out/orefast.fkp @0,0 ghosts
+  s: paste out/steelb.fkp @0,0 ghosts
+  paste out/steelb_out.fkp @0,0 ghosts
+  paste out/far_mine2.fkp @0,0 ghosts
+  when built s and have fast-transport-belt >= 200
+  paste out/farfast.fkp @0,0 ghosts
+  save steelb
+]
+[ when have roboport >= 1
+  a: paste out/ncu_1.fkp @0,0 ghosts
+  when built a and have roboport >= 1
+  b: paste out/ncu_2.fkp @0,0 ghosts
+  when built b and have roboport >= 1
+  c: paste out/ncu_3.fkp @0,0 ghosts
+  when built c
+  paste out/ncu_guard.fkp @0,0 ghosts
+  paste out/ncu_belt.fkp @0,0 ghosts
+  m: paste out/ncu_mine.fkp @0,0 ghosts
+  when built m
+  save ncopper
+]
+end +600m

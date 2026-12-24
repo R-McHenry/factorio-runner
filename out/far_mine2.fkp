@@ -1,0 +1,99 @@
+fkp 3 far_mine2
+cover power
+w 0 copper w/medium5037 w/medium4101
+w 1 copper w/medium5038 w/medium4102
+w 2 copper w/medium5049 w/medium4114
+w 3 copper w/medium5061 w/medium4126
+w 4 copper w/medium5073 w/medium4138
+w 5 copper w/medium5037 w/medium5038
+w 6 copper w/medium5038 w/medium5049
+w 7 copper w/medium5049 w/medium5061
+w 8 copper w/medium5061 w/medium5073
+w 9 red w/medium5037 w/medium4101
+w 10 red w/medium5038 w/medium4102
+w 11 red w/medium5049 w/medium4114
+w 12 red w/medium5061 w/medium4126
+w 13 red w/medium5073 w/medium4138
+w 14 red w/medium5037 w/electric5046
+w 15 red w/medium5038 w/electric5047
+w 16 red w/medium5038 w/electric5048
+w 17 red w/medium5038 w/electric5057
+w 18 red w/medium5038 w/electric5058
+w 19 red w/medium5049 w/electric5059
+w 20 red w/medium5049 w/electric5060
+w 21 red w/medium5049 w/electric5069
+w 22 red w/medium5049 w/electric5070
+w 23 red w/medium5061 w/electric5071
+w 24 red w/medium5061 w/electric5072
+w 25 red w/medium5061 w/electric5081
+w 26 red w/medium5061 w/electric5082
+w 27 red w/medium5073 w/electric5083
+w 28 red w/medium5073 w/electric5084
+w 29 copper w/medium4102 w/medium4101
+w 30 copper w/medium4114 w/medium4102
+w 31 copper w/medium4126 w/medium4114
+w 32 copper w/medium4138 w/medium4126
+w 33 red w/medium4102 w/medium4101
+w 34 red w/medium4114 w/medium4102
+w 35 red w/medium4126 w/medium4114
+w 36 red w/medium4138 w/medium4126
+e w/electric5046 electric-mining-drill 276,-63 circuit_enabled=true circuit_condition='{"comparator":"<","constant":260,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric5047 electric-mining-drill 279,-63 circuit_enabled=true circuit_condition='{"comparator":"<","constant":260,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric5048 electric-mining-drill 279,-67 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":260,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric5057 electric-mining-drill 283,-63 circuit_enabled=true circuit_condition='{"comparator":"<","constant":260,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric5058 electric-mining-drill 283,-67 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":260,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric5059 electric-mining-drill 286,-63 circuit_enabled=true circuit_condition='{"comparator":"<","constant":260,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric5060 electric-mining-drill 286,-67 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":260,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric5069 electric-mining-drill 290,-63 circuit_enabled=true circuit_condition='{"comparator":"<","constant":260,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric5070 electric-mining-drill 290,-67 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":260,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric5071 electric-mining-drill 293,-63 circuit_enabled=true circuit_condition='{"comparator":"<","constant":260,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric5072 electric-mining-drill 293,-67 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":260,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric5081 electric-mining-drill 297,-63 circuit_enabled=true circuit_condition='{"comparator":"<","constant":260,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric5082 electric-mining-drill 297,-67 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":260,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric5083 electric-mining-drill 300,-63 circuit_enabled=true circuit_condition='{"comparator":"<","constant":260,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric5084 electric-mining-drill 300,-67 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":260,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/medium4101 medium-electric-pole 274,-57
+e w/medium4102 medium-electric-pole 281,-57
+e w/medium4114 medium-electric-pole 288,-57
+e w/medium4126 medium-electric-pole 295,-57
+e w/medium4138 medium-electric-pole 302,-57
+e w/medium5037 medium-electric-pole 274,-64
+e w/medium5038 medium-electric-pole 281,-64
+e w/medium5049 medium-electric-pole 288,-64
+e w/medium5061 medium-electric-pole 295,-64
+e w/medium5073 medium-electric-pole 302,-64
+e w/transport5039 transport-belt 274,-65 W
+e w/transport5040 transport-belt 275,-65 W
+e w/transport5041 transport-belt 276,-65 W
+e w/transport5042 transport-belt 277,-65 W
+e w/transport5043 transport-belt 278,-65 W
+e w/transport5044 transport-belt 279,-65 W
+e w/transport5045 transport-belt 280,-65 W
+e w/transport5050 transport-belt 281,-65 W
+e w/transport5051 transport-belt 282,-65 W
+e w/transport5052 transport-belt 283,-65 W
+e w/transport5053 transport-belt 284,-65 W
+e w/transport5054 transport-belt 285,-65 W
+e w/transport5055 transport-belt 286,-65 W
+e w/transport5056 transport-belt 287,-65 W
+e w/transport5062 transport-belt 288,-65 W
+e w/transport5063 transport-belt 289,-65 W
+e w/transport5064 transport-belt 290,-65 W
+e w/transport5065 transport-belt 291,-65 W
+e w/transport5066 transport-belt 292,-65 W
+e w/transport5067 transport-belt 293,-65 W
+e w/transport5068 transport-belt 294,-65 W
+e w/transport5074 transport-belt 295,-65 W
+e w/transport5075 transport-belt 296,-65 W
+e w/transport5076 transport-belt 297,-65 W
+e w/transport5077 transport-belt 298,-65 W
+e w/transport5078 transport-belt 299,-65 W
+e w/transport5079 transport-belt 300,-65 W
+e w/transport5080 transport-belt 301,-65 W
+e w/transport5085 transport-belt 273,-65 S
+e w/transport5086 transport-belt 273,-64 S
+e w/transport5087 transport-belt 273,-63 S
+e w/transport5088 transport-belt 273,-62 S
+e w/transport5089 transport-belt 273,-61 S
+e w/transport5090 transport-belt 273,-60 S
+e w/transport5091 transport-belt 273,-59 S

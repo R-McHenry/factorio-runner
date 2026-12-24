@@ -1,0 +1,477 @@
+fkp 3 steelb
+cover power
+w 0 copper w/medium5242 w/medium972
+w 1 copper w/medium5243 w/medium5242
+w 2 copper w/medium5244 w/medium5243
+w 3 copper w/medium5258 w/medium5244
+w 4 copper w/medium5259 w/medium5258
+w 5 copper w/medium5245 w/medium5259
+w 6 copper w/medium5278 w/medium5258
+w 7 copper w/medium5279 w/medium5278
+w 8 copper w/medium5298 w/medium5278
+w 9 copper w/medium5299 w/medium5298
+w 10 copper w/medium5318 w/medium5298
+w 11 copper w/medium5319 w/medium5318
+w 12 copper w/medium5338 w/medium5318
+w 13 copper w/medium5339 w/medium5338
+w 14 copper w/medium5358 w/medium5338
+w 15 copper w/medium5359 w/medium5358
+w 16 copper w/medium5378 w/medium5358
+w 17 copper w/medium5379 w/medium5378
+w 18 copper w/medium5398 w/medium5378
+w 19 copper w/medium5399 w/medium5398
+w 20 copper w/medium5244 w/medium5245
+w 21 copper w/medium5244 w/medium5259
+w 22 copper w/medium5258 w/medium5279
+w 23 copper w/medium5259 w/medium5278
+w 24 copper w/medium5259 w/medium5279
+w 25 copper w/medium5278 w/medium5299
+w 26 copper w/medium5279 w/medium5298
+w 27 copper w/medium5279 w/medium5299
+w 28 copper w/medium5298 w/medium5319
+w 29 copper w/medium5299 w/medium5318
+w 30 copper w/medium5299 w/medium5319
+w 31 copper w/medium5318 w/medium5339
+w 32 copper w/medium5319 w/medium5338
+w 33 copper w/medium5319 w/medium5339
+w 34 copper w/medium5338 w/medium5359
+w 35 copper w/medium5339 w/medium5358
+w 36 copper w/medium5339 w/medium5359
+w 37 copper w/medium5358 w/medium5379
+w 38 copper w/medium5359 w/medium5378
+w 39 copper w/medium5359 w/medium5379
+w 40 copper w/medium5378 w/medium5399
+w 41 copper w/medium5379 w/medium5398
+w 42 copper w/medium5379 w/medium5399
+w 43 red w/medium5243 w/medium5242
+w 44 red w/medium5244 w/medium5243
+w 45 red w/medium5258 w/medium5244
+w 46 red w/medium5259 w/medium5258
+w 47 red w/medium5245 w/medium5259
+w 48 red w/medium5278 w/medium5258
+w 49 red w/medium5279 w/medium5278
+w 50 red w/medium5298 w/medium5278
+w 51 red w/medium5299 w/medium5298
+w 52 red w/medium5318 w/medium5298
+w 53 red w/medium5319 w/medium5318
+w 54 red w/medium5338 w/medium5318
+w 55 red w/medium5339 w/medium5338
+w 56 red w/medium5358 w/medium5338
+w 57 red w/medium5359 w/medium5358
+w 58 red w/medium5378 w/medium5358
+w 59 red w/medium5379 w/medium5378
+w 60 red w/medium5398 w/medium5378
+w 61 red w/medium5399 w/medium5398
+w 62 green w/medium5243 w/medium5242
+w 63 green w/medium5244 w/medium5243
+w 64 green w/medium5258 w/medium5244
+w 65 green w/medium5259 w/medium5258
+w 66 green w/medium5245 w/medium5259
+w 67 green w/medium5278 w/medium5258
+w 68 green w/medium5279 w/medium5278
+w 69 green w/medium5298 w/medium5278
+w 70 green w/medium5299 w/medium5298
+w 71 green w/medium5318 w/medium5298
+w 72 green w/medium5319 w/medium5318
+w 73 green w/medium5338 w/medium5318
+w 74 green w/medium5339 w/medium5338
+w 75 green w/medium5358 w/medium5338
+w 76 green w/medium5359 w/medium5358
+w 77 green w/medium5378 w/medium5358
+w 78 green w/medium5379 w/medium5378
+w 79 green w/medium5398 w/medium5378
+w 80 green w/medium5399 w/medium5398
+w 81 red w/medium5244 w/transport5099
+w 82 red w/medium5244 w/transport5118
+w 83 green w/medium5245 w/transport5132
+w 84 red w/medium5244 w/transport5138
+w 85 green w/medium5245 w/transport5192
+w 86 green w/medium5258 w/steel5247
+w 87 green w/medium5259 w/steel5249
+w 88 green w/medium5245 w/inserter5251
+w 89 green w/medium5258 w/steel5253
+w 90 green w/medium5259 w/steel5255
+w 91 green w/medium5259 w/inserter5257
+w 92 green w/medium5258 w/steel5261
+w 93 green w/medium5259 w/steel5263
+w 94 green w/medium5259 w/inserter5265
+w 95 green w/medium5278 w/steel5267
+w 96 green w/medium5279 w/steel5269
+w 97 green w/medium5279 w/inserter5271
+w 98 green w/medium5278 w/steel5273
+w 99 green w/medium5279 w/steel5275
+w 100 green w/medium5279 w/inserter5277
+w 101 green w/medium5278 w/steel5281
+w 102 green w/medium5279 w/steel5283
+w 103 green w/medium5279 w/inserter5285
+w 104 green w/medium5298 w/steel5287
+w 105 green w/medium5299 w/steel5289
+w 106 green w/medium5299 w/inserter5291
+w 107 green w/medium5298 w/steel5293
+w 108 green w/medium5299 w/steel5295
+w 109 green w/medium5299 w/inserter5297
+w 110 green w/medium5298 w/steel5301
+w 111 green w/medium5299 w/steel5303
+w 112 green w/medium5299 w/inserter5305
+w 113 green w/medium5318 w/steel5307
+w 114 green w/medium5319 w/steel5309
+w 115 green w/medium5319 w/inserter5311
+w 116 green w/medium5318 w/steel5313
+w 117 green w/medium5319 w/steel5315
+w 118 green w/medium5319 w/inserter5317
+w 119 green w/medium5318 w/steel5321
+w 120 green w/medium5319 w/steel5323
+w 121 green w/medium5319 w/inserter5325
+w 122 green w/medium5338 w/steel5327
+w 123 green w/medium5339 w/steel5329
+w 124 green w/medium5339 w/inserter5331
+w 125 green w/medium5338 w/steel5333
+w 126 green w/medium5339 w/steel5335
+w 127 green w/medium5339 w/inserter5337
+w 128 green w/medium5338 w/steel5341
+w 129 green w/medium5339 w/steel5343
+w 130 green w/medium5339 w/inserter5345
+w 131 green w/medium5358 w/steel5347
+w 132 green w/medium5359 w/steel5349
+w 133 green w/medium5359 w/inserter5351
+w 134 green w/medium5358 w/steel5353
+w 135 green w/medium5359 w/steel5355
+w 136 green w/medium5359 w/inserter5357
+w 137 green w/medium5358 w/steel5361
+w 138 green w/medium5359 w/steel5363
+w 139 green w/medium5359 w/inserter5365
+w 140 green w/medium5378 w/steel5367
+w 141 green w/medium5379 w/steel5369
+w 142 green w/medium5379 w/inserter5371
+w 143 green w/medium5378 w/steel5373
+w 144 green w/medium5379 w/steel5375
+w 145 green w/medium5379 w/inserter5377
+w 146 green w/medium5378 w/steel5381
+w 147 green w/medium5379 w/steel5383
+w 148 green w/medium5379 w/inserter5385
+w 149 green w/medium5398 w/steel5387
+w 150 green w/medium5399 w/steel5389
+w 151 green w/medium5399 w/inserter5391
+w 152 green w/medium5398 w/steel5393
+w 153 green w/medium5399 w/steel5395
+w 154 green w/medium5399 w/inserter5397
+w 155 green w/medium5398 w/steel5401
+w 156 green w/medium5399 w/steel5403
+w 157 green w/medium5399 w/inserter5405
+e w/inserter5246 inserter 43,73
+e w/inserter5248 inserter 43,76
+e w/inserter5250 inserter 43,79
+e w/inserter5251 inserter 42,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5252 inserter 45,73
+e w/inserter5254 inserter 45,76
+e w/inserter5256 inserter 45,79
+e w/inserter5257 inserter 44,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5260 inserter 47,73
+e w/inserter5262 inserter 47,76
+e w/inserter5264 inserter 47,79
+e w/inserter5265 inserter 46,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5266 inserter 49,73
+e w/inserter5268 inserter 49,76
+e w/inserter5270 inserter 49,79
+e w/inserter5271 inserter 48,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5272 inserter 51,73
+e w/inserter5274 inserter 51,76
+e w/inserter5276 inserter 51,79
+e w/inserter5277 inserter 50,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5280 inserter 53,73
+e w/inserter5282 inserter 53,76
+e w/inserter5284 inserter 53,79
+e w/inserter5285 inserter 52,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5286 inserter 55,73
+e w/inserter5288 inserter 55,76
+e w/inserter5290 inserter 55,79
+e w/inserter5291 inserter 54,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5292 inserter 57,73
+e w/inserter5294 inserter 57,76
+e w/inserter5296 inserter 57,79
+e w/inserter5297 inserter 56,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5300 inserter 59,73
+e w/inserter5302 inserter 59,76
+e w/inserter5304 inserter 59,79
+e w/inserter5305 inserter 58,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5306 inserter 61,73
+e w/inserter5308 inserter 61,76
+e w/inserter5310 inserter 61,79
+e w/inserter5311 inserter 60,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5312 inserter 63,73
+e w/inserter5314 inserter 63,76
+e w/inserter5316 inserter 63,79
+e w/inserter5317 inserter 62,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5320 inserter 65,73
+e w/inserter5322 inserter 65,76
+e w/inserter5324 inserter 65,79
+e w/inserter5325 inserter 64,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5326 inserter 67,73
+e w/inserter5328 inserter 67,76
+e w/inserter5330 inserter 67,79
+e w/inserter5331 inserter 66,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5332 inserter 69,73
+e w/inserter5334 inserter 69,76
+e w/inserter5336 inserter 69,79
+e w/inserter5337 inserter 68,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5340 inserter 71,73
+e w/inserter5342 inserter 71,76
+e w/inserter5344 inserter 71,79
+e w/inserter5345 inserter 70,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5346 inserter 73,73
+e w/inserter5348 inserter 73,76
+e w/inserter5350 inserter 73,79
+e w/inserter5351 inserter 72,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5352 inserter 75,73
+e w/inserter5354 inserter 75,76
+e w/inserter5356 inserter 75,79
+e w/inserter5357 inserter 74,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5360 inserter 77,73
+e w/inserter5362 inserter 77,76
+e w/inserter5364 inserter 77,79
+e w/inserter5365 inserter 76,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5366 inserter 79,73
+e w/inserter5368 inserter 79,76
+e w/inserter5370 inserter 79,79
+e w/inserter5371 inserter 78,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5372 inserter 81,73
+e w/inserter5374 inserter 81,76
+e w/inserter5376 inserter 81,79
+e w/inserter5377 inserter 80,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5380 inserter 83,73
+e w/inserter5382 inserter 83,76
+e w/inserter5384 inserter 83,79
+e w/inserter5385 inserter 82,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5386 inserter 85,73
+e w/inserter5388 inserter 85,76
+e w/inserter5390 inserter 85,79
+e w/inserter5391 inserter 84,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5392 inserter 87,73
+e w/inserter5394 inserter 87,76
+e w/inserter5396 inserter 87,79
+e w/inserter5397 inserter 86,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter5400 inserter 89,73
+e w/inserter5402 inserter 89,76
+e w/inserter5404 inserter 89,79
+e w/inserter5405 inserter 88,79 S circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"coal","type":"item"}}'
+e w/medium5242 medium-electric-pole 36,61
+e w/medium5243 medium-electric-pole 36,67
+e w/medium5244 medium-electric-pole 40,73
+e w/medium5245 medium-electric-pole 40,79
+e w/medium5258 medium-electric-pole 44,73
+e w/medium5259 medium-electric-pole 44,76
+e w/medium5278 medium-electric-pole 50,73
+e w/medium5279 medium-electric-pole 50,76
+e w/medium5298 medium-electric-pole 56,73
+e w/medium5299 medium-electric-pole 56,76
+e w/medium5318 medium-electric-pole 62,73
+e w/medium5319 medium-electric-pole 62,76
+e w/medium5338 medium-electric-pole 68,73
+e w/medium5339 medium-electric-pole 68,76
+e w/medium5358 medium-electric-pole 74,73
+e w/medium5359 medium-electric-pole 74,76
+e w/medium5378 medium-electric-pole 80,73
+e w/medium5379 medium-electric-pole 80,76
+e w/medium5398 medium-electric-pole 86,73
+e w/medium5399 medium-electric-pole 86,76
+e w/medium972 medium-electric-pole 36,58
+e w/splitter5092 splitter 39,64 W
+e w/splitter5100 splitter 33,59 S
+e w/splitter5109 splitter 34,70 S
+e w/splitter5406 splitter 93,80 E filter=coal output_priority=left
+e w/steel5247 steel-furnace 43,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5249 steel-furnace 43,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5253 steel-furnace 45,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5255 steel-furnace 45,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5261 steel-furnace 47,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5263 steel-furnace 47,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5267 steel-furnace 49,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5269 steel-furnace 49,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5273 steel-furnace 51,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5275 steel-furnace 51,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5281 steel-furnace 53,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5283 steel-furnace 53,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5287 steel-furnace 55,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5289 steel-furnace 55,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5293 steel-furnace 57,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5295 steel-furnace 57,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5301 steel-furnace 59,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5303 steel-furnace 59,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5307 steel-furnace 61,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5309 steel-furnace 61,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5313 steel-furnace 63,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5315 steel-furnace 63,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5321 steel-furnace 65,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5323 steel-furnace 65,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5327 steel-furnace 67,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5329 steel-furnace 67,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5333 steel-furnace 69,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5335 steel-furnace 69,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5341 steel-furnace 71,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5343 steel-furnace 71,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5347 steel-furnace 73,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5349 steel-furnace 73,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5353 steel-furnace 75,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5355 steel-furnace 75,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5361 steel-furnace 77,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5363 steel-furnace 77,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5367 steel-furnace 79,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5369 steel-furnace 79,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5373 steel-furnace 81,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5375 steel-furnace 81,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5381 steel-furnace 83,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5383 steel-furnace 83,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5387 steel-furnace 85,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5389 steel-furnace 85,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5393 steel-furnace 87,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5395 steel-furnace 87,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5401 steel-furnace 89,75 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/steel5403 steel-furnace 89,78 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/transport5093 transport-belt 38,65 S
+e w/transport5094 transport-belt 38,66 S
+e w/transport5095 transport-belt 38,67 S
+e w/transport5096 transport-belt 38,68 S
+e w/transport5097 transport-belt 38,69 S
+e w/transport5098 transport-belt 38,70 S
+e w/transport5099 transport-belt 38,71 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":190,"first_signal":{"name":"iron-ore","type":"item"}}'
+e w/transport5101 transport-belt 34,60 S
+e w/transport5102 transport-belt 34,61 S
+e w/transport5103 transport-belt 34,62 S
+e w/transport5106 transport-belt 34,67 S
+e w/transport5107 transport-belt 34,68 S
+e w/transport5108 transport-belt 34,69 S
+e w/transport5110 transport-belt 35,71 S
+e w/transport5111 transport-belt 35,72 S
+e w/transport5112 transport-belt 35,73 S
+e w/transport5113 transport-belt 35,74 E
+e w/transport5114 transport-belt 36,74 E
+e w/transport5115 transport-belt 37,74 E
+e w/transport5116 transport-belt 38,74 E
+e w/transport5117 transport-belt 39,74 N
+e w/transport5118 transport-belt 39,73 N circuit_enabled=true circuit_condition='{"comparator":"<","constant":190,"first_signal":{"name":"coal","type":"item"}}'
+e w/transport5119 transport-belt 34,71 S
+e w/transport5120 transport-belt 34,72 S
+e w/transport5121 transport-belt 34,73 S
+e w/transport5122 transport-belt 34,74 S
+e w/transport5123 transport-belt 34,75 S
+e w/transport5124 transport-belt 34,76 S
+e w/transport5125 transport-belt 34,77 S
+e w/transport5126 transport-belt 34,78 E
+e w/transport5127 transport-belt 35,78 E
+e w/transport5128 transport-belt 36,78 E
+e w/transport5129 transport-belt 37,78 E
+e w/transport5130 transport-belt 38,78 E
+e w/transport5131 transport-belt 39,78 S
+e w/transport5132 transport-belt 39,79 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":190,"first_signal":{"name":"coal","type":"item"}}'
+e w/transport5133 transport-belt 37,72 E
+e w/transport5134 transport-belt 38,72 E
+e w/transport5135 transport-belt 39,72 E
+e w/transport5136 transport-belt 40,72 E
+e w/transport5137 transport-belt 41,72 E
+e w/transport5138 transport-belt 42,72 E circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport5139 transport-belt 43,72 E
+e w/transport5140 transport-belt 44,72 E
+e w/transport5141 transport-belt 45,72 E
+e w/transport5142 transport-belt 46,72 E
+e w/transport5143 transport-belt 47,72 E
+e w/transport5144 transport-belt 48,72 E
+e w/transport5145 transport-belt 49,72 E
+e w/transport5146 transport-belt 50,72 E
+e w/transport5147 transport-belt 51,72 E
+e w/transport5148 transport-belt 52,72 E
+e w/transport5149 transport-belt 53,72 E
+e w/transport5150 transport-belt 54,72 E
+e w/transport5151 transport-belt 55,72 E
+e w/transport5152 transport-belt 56,72 E
+e w/transport5153 transport-belt 57,72 E
+e w/transport5154 transport-belt 58,72 E
+e w/transport5155 transport-belt 59,72 E
+e w/transport5156 transport-belt 60,72 E
+e w/transport5157 transport-belt 61,72 E
+e w/transport5158 transport-belt 62,72 E
+e w/transport5159 transport-belt 63,72 E
+e w/transport5160 transport-belt 64,72 E
+e w/transport5161 transport-belt 65,72 E
+e w/transport5162 transport-belt 66,72 E
+e w/transport5163 transport-belt 67,72 E
+e w/transport5164 transport-belt 68,72 E
+e w/transport5165 transport-belt 69,72 E
+e w/transport5166 transport-belt 70,72 E
+e w/transport5167 transport-belt 71,72 E
+e w/transport5168 transport-belt 72,72 E
+e w/transport5169 transport-belt 73,72 E
+e w/transport5170 transport-belt 74,72 E
+e w/transport5171 transport-belt 75,72 E
+e w/transport5172 transport-belt 76,72 E
+e w/transport5173 transport-belt 77,72 E
+e w/transport5174 transport-belt 78,72 E
+e w/transport5175 transport-belt 79,72 E
+e w/transport5176 transport-belt 80,72 E
+e w/transport5177 transport-belt 81,72 E
+e w/transport5178 transport-belt 82,72 E
+e w/transport5179 transport-belt 83,72 E
+e w/transport5180 transport-belt 84,72 E
+e w/transport5181 transport-belt 85,72 E
+e w/transport5182 transport-belt 86,72 E
+e w/transport5183 transport-belt 87,72 E
+e w/transport5184 transport-belt 88,72 E
+e w/transport5185 transport-belt 89,72 E
+e w/transport5186 transport-belt 90,72 E
+e w/transport5187 transport-belt 38,80 E
+e w/transport5188 transport-belt 39,80 E
+e w/transport5189 transport-belt 40,80 E
+e w/transport5190 transport-belt 41,80 E
+e w/transport5191 transport-belt 42,80 E
+e w/transport5192 transport-belt 43,80 E circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport5193 transport-belt 44,80 E
+e w/transport5194 transport-belt 45,80 E
+e w/transport5195 transport-belt 46,80 E
+e w/transport5196 transport-belt 47,80 E
+e w/transport5197 transport-belt 48,80 E
+e w/transport5198 transport-belt 49,80 E
+e w/transport5199 transport-belt 50,80 E
+e w/transport5200 transport-belt 51,80 E
+e w/transport5201 transport-belt 52,80 E
+e w/transport5202 transport-belt 53,80 E
+e w/transport5203 transport-belt 54,80 E
+e w/transport5204 transport-belt 55,80 E
+e w/transport5205 transport-belt 56,80 E
+e w/transport5206 transport-belt 57,80 E
+e w/transport5207 transport-belt 58,80 E
+e w/transport5208 transport-belt 59,80 E
+e w/transport5209 transport-belt 60,80 E
+e w/transport5210 transport-belt 61,80 E
+e w/transport5211 transport-belt 62,80 E
+e w/transport5212 transport-belt 63,80 E
+e w/transport5213 transport-belt 64,80 E
+e w/transport5214 transport-belt 65,80 E
+e w/transport5215 transport-belt 66,80 E
+e w/transport5216 transport-belt 67,80 E
+e w/transport5217 transport-belt 68,80 E
+e w/transport5218 transport-belt 69,80 E
+e w/transport5219 transport-belt 70,80 E
+e w/transport5220 transport-belt 71,80 E
+e w/transport5221 transport-belt 72,80 E
+e w/transport5222 transport-belt 73,80 E
+e w/transport5223 transport-belt 74,80 E
+e w/transport5224 transport-belt 75,80 E
+e w/transport5225 transport-belt 76,80 E
+e w/transport5226 transport-belt 77,80 E
+e w/transport5227 transport-belt 78,80 E
+e w/transport5228 transport-belt 79,80 E
+e w/transport5229 transport-belt 80,80 E
+e w/transport5230 transport-belt 81,80 E
+e w/transport5231 transport-belt 82,80 E
+e w/transport5232 transport-belt 83,80 E
+e w/transport5233 transport-belt 84,80 E
+e w/transport5234 transport-belt 85,80 E
+e w/transport5235 transport-belt 86,80 E
+e w/transport5236 transport-belt 87,80 E
+e w/transport5237 transport-belt 88,80 E
+e w/transport5238 transport-belt 89,80 E
+e w/transport5239 transport-belt 90,80 E
+e w/transport5240 transport-belt 91,80 E
+e w/transport5241 transport-belt 92,80 E
+e w/transport5407 transport-belt 94,79 E
+e w/underground5104 underground-belt 34,63 S ug=in
+e w/underground5105 underground-belt 34,66 S ug=out

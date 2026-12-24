@@ -1,0 +1,56 @@
+fkp 3 steelb_out
+cover power
+w 0 red w/medium2115 w/transport5459
+e w/medium2115 medium-electric-pole 88,35
+e w/transport5408 transport-belt 94,80 E
+e w/transport5409 transport-belt 95,80 N
+e w/transport5410 transport-belt 95,79 N
+e w/transport5411 transport-belt 95,78 N
+e w/transport5412 transport-belt 95,77 N
+e w/transport5413 transport-belt 95,76 N
+e w/transport5414 transport-belt 95,75 N
+e w/transport5415 transport-belt 95,74 N
+e w/transport5416 transport-belt 95,73 N
+e w/transport5417 transport-belt 95,72 N
+e w/transport5418 transport-belt 95,71 N
+e w/transport5419 transport-belt 95,70 N
+e w/transport5420 transport-belt 95,69 N
+e w/transport5421 transport-belt 95,68 N
+e w/transport5422 transport-belt 95,67 N
+e w/transport5423 transport-belt 95,66 N
+e w/transport5426 transport-belt 95,62 N
+e w/transport5427 transport-belt 95,61 N
+e w/transport5428 transport-belt 95,60 N
+e w/transport5429 transport-belt 95,59 N
+e w/transport5430 transport-belt 95,58 N
+e w/transport5431 transport-belt 95,57 N
+e w/transport5432 transport-belt 95,56 N
+e w/transport5433 transport-belt 95,55 N
+e w/transport5434 transport-belt 95,54 N
+e w/transport5435 transport-belt 95,53 N
+e w/transport5436 transport-belt 95,52 N
+e w/transport5437 transport-belt 95,51 N
+e w/transport5438 transport-belt 95,50 N
+e w/transport5439 transport-belt 95,49 N
+e w/transport5440 transport-belt 95,48 N
+e w/transport5441 transport-belt 95,47 N
+e w/transport5442 transport-belt 95,46 N
+e w/transport5443 transport-belt 95,45 N
+e w/transport5444 transport-belt 95,44 N
+e w/transport5445 transport-belt 95,43 N
+e w/transport5446 transport-belt 95,42 N
+e w/transport5447 transport-belt 95,41 N
+e w/transport5448 transport-belt 95,40 N
+e w/transport5449 transport-belt 95,39 N
+e w/transport5450 transport-belt 95,38 N
+e w/transport5451 transport-belt 95,37 N
+e w/transport5452 transport-belt 95,36 N
+e w/transport5453 transport-belt 95,35 N
+e w/transport5454 transport-belt 95,34 W
+e w/transport5455 transport-belt 94,34 W
+e w/transport5456 transport-belt 93,34 W
+e w/transport5457 transport-belt 92,34 W
+e w/transport5458 transport-belt 91,34 W
+e w/transport5459 transport-belt 90,34 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/underground5424 underground-belt 95,65 N ug=in
+e w/underground5425 underground-belt 95,63 N ug=out
