@@ -1,5 +1,5 @@
 fkp 3 chem2
-inst m literal origin -18,54 rot 0 box 0,0,34,9
+inst m literal origin -18,54 rot 0 box 0,0,38,13
 e m/e1 inserter -18,62 W
 e m/e2 chemical-plant -16,62 S recipe=sulfuric-acid
 e m/e3 inserter -16,60
@@ -22,3 +22,5 @@ e m/e19 inserter 11,62 W
 e m/e20 assembling-machine-2 13,62 S recipe=rocket-fuel
 e m/e21 inserter 15,62 W
 e m/e22 passive-provider-chest 16,62
+e m/e23 pipe 19,67
+e m/e24 pipe 20,67

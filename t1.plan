@@ -1,0 +1,5 @@
+from play-4dd9a5498320
+on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
+paste out/chem2.fkp @0,0 ghosts
+
+end +15m

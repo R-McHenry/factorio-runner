@@ -88,6 +88,7 @@ if __name__ == "__main__":
     C2 = Lay("chem2")
     for k, e in L.e.items():
         if k in keep: C2.put(e[0], min(c[0] for c in e[5]), min(c[1] for c in e[5]), e[3], **e[4])
+    C2.pipe((19, 67), (20, 67))                      # the refineries' own water: joined to the plants' water line
     C2.save()
     show(L, 6 - 40, 50, 55, 85)
     from collections import Counter
