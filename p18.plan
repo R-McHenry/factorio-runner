@@ -11,7 +11,7 @@ game --file ../fk/library/platform.lua create name=robin planet=fulgora
   asked: warn "the hub is asked for everything but the floor"
   at +65m
   game --file lua/ask.lua hub=robin space-platform-foundation=450:50 gun-turret=12:12 transport-belt=24:24 splitter=1:1 underground-belt=2:2 fast-inserter=4:4 long-handed-inserter=3:3 accumulator=3:3 crusher=2:2 asteroid-collector=3:3 chemical-plant=3:3 pump=1:1 thruster=1:1 repair-pack=50:50 ice=50:50 inserter=46:46 medium-electric-pole=36:36 solar-panel=12:12 assembling-machine-2=6:6 electric-furnace=5:5 pipe=20:20 processing-unit=260:260 electric-engine-unit=200:200 requester-chest=8:8 passive-provider-chest=8:8 logistic-robot=30:30 firearm-magazine=1600:100
-  at +20m
+  at +38m                                          # with 1,600 magazines aboard; played: saved by hand at this point
   game --file lua/held.lua name=robin
   save p18
 ]

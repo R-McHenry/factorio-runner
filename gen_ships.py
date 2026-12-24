@@ -15,7 +15,7 @@ game --file ../fk/library/platform.lua create name={name} planet=fulgora
   asked: warn "the hub is asked for everything but the floor"
   at +{first}m
   game --file lua/ask.lua hub={name} space-platform-foundation=450:50 {bill}
-  at +20m
+  at +38m                                          # with 1,600 magazines aboard; played: saved by hand at this point
   game --file lua/held.lua name={name}
   save {plan}
 ]
