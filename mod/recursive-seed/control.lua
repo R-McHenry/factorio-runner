@@ -14,6 +14,7 @@
 -- area-scanner (a constant combinator; its first section, switched off, holds X, Y, W, H:
 --   a box W by H whose north-west tile is X,Y tiles from the scanner). Once a second it puts out:
 --   each ore's amount in the box, signal-G ghosts (in the box and signal-M tiles round it), signal-B tiles that cannot be built on (water, cliffs),
+--   signal-A 1 when something of ours stands on the probe tile U,V (an organ's telomere: long enough, no more)
 --   signal-E enemy nests and worms, signal-N things of ours that stand there
 local R, G = defines.wire_connector_id.circuit_red, defines.wire_connector_id.circuit_green
 local V = {}
@@ -96,7 +97,7 @@ local function wreck(d)
   local x, y = e.position.x + e.get_signal(V.X, R, G), e.position.y + e.get_signal(V.Y, R, G)
   local w, h = e.get_signal(V.W, R, G) / 2, e.get_signal(V.H, R, G) / 2
   if w <= 0 or h <= 0 then return end
-  e.surface.deconstruct_area{area = {{x - w, y - h}, {x + w, y + h}}, force = e.force}
+  e.surface.deconstruct_area{area = {{x - w + .3, y - h + .3}, {x + w - .3, y + h - .3}}, force = e.force}
   note("wreck", e)
 end
 
@@ -105,7 +106,7 @@ local function scan(e)
   if not cb then return end
   local a = cb.get_section(1)
   if not a then return end
-  local p = {X = 0, Y = 0, W = 0, H = 0, M = 0}
+  local p = {X = 0, Y = 0, W = 0, H = 0, M = 0, U = 0, V = 0}
   for _, f in pairs(a.filters) do
     if f.value and f.value.name then
       local l = f.value.name:match("^signal%-(%u)$")
@@ -134,6 +135,10 @@ local function scan(e)
   put("E", s.count_entities_filtered{type = {"unit-spawner", "turret"}, force = "enemy", area = area})
   put("N", s.count_entities_filtered{force = e.force, area = area}
     - s.count_entities_filtered{type = "entity-ghost", force = e.force, area = area})
+  if p.U ~= 0 or p.V ~= 0 then   -- the probe: one tile, U,V from the scanner
+    local t = {math.floor(e.position.x) + p.U + 0.5, math.floor(e.position.y) + p.V + 0.5}
+    put("A", s.count_entities_filtered{force = e.force, position = t} - s.count_entities_filtered{type = "entity-ghost", force = e.force, position = t})
+  end
   local b = cb.get_section(2) or cb.add_section()
   b.filters = out
 end

@@ -2,6 +2,7 @@
 parts() -> {name: Cell}; they never share a tile (asserted), and wires stay inside a part or name a pole laid twice."""
 from organs import *
 from oil import oil
+import lattice
 
 M = "medium-electric-pole"
 
@@ -287,6 +288,14 @@ def parts():
     for x in (-8, -11, -15, -18, -22, -25, -29):
         bl.add(f"in{x}", "inserter", x, 31, N)
     bl.poles((-20, 29), (-27, 29), start=(-15, 29))
+    te = part("territory")   # the first cell of the roboport lattice, east of the quarry
+    te.poles((63, -3), (71, 1), start=(58, -9))
+    te.merge(lattice.cell(9), 95, 1, "t_")
+    te.poles((71, 1), start=None)
+    way = [(11, 10), (14, 14), (21, 13), (29, 11), (37, 8), (44, 4), (50, -2), (54, -6), (58, -9)]
+    for a in way[:-1]:
+        te.add("w%d,%d" % a, M, *a, again=True)
+    te.red(*["w%d,%d" % a for a in way[:-1]], "pole58,-9", "pole63,-3", "pole71,1")
     # -- the yolk: burner drills that drop into furnaces, taken away again
     y = part("yolk")
     y.poles((-15, 67), (-15, 75), (-7, 75), start=(-16, 60))

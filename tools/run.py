@@ -47,6 +47,11 @@ class Run:
         r = fw.research(self.g.g, list(t))
         self.say("research", *t, *[f.msg for f in r.findings])
 
+    def study(self):
+        """the first of LATER that can be begun now"""
+        t = self.g.lua("local o={} local F=game.forces.player for _,n in ipairs{%s} do local t=F.technologies[n] if t and not t.researched and #o<3 and not t.prototype.research_trigger then local ok=true for _,p in pairs(t.prerequisites) do ok=ok and p.researched end if ok then o[#o+1]=n end end end rcon.print(table.concat(o,' '))" % ",".join(f"'{t}'" for t in LATER))
+        self.research(*t.split())
+
     def carry(self, x, y, item, n, name=None):
         fw.carry(self.g.g, (x, y), item, n, "in", name=name)
 
@@ -266,14 +271,22 @@ def zygote(r, minutes):
     r.glance()
     g.g.save("zygote")
     r.research("logistics", "steel-processing", "logistic-science-pack")
-    r.every(3, lambda: r.research(*[t for t in LATER if not known(t)][:6]) if g.lua("rcon.print(#game.forces.player.research_queue)") == "0" else None)
-    seen, last, left = 0, g.g.tick(), len(pages)
+    tape(r, pages, minutes)
+
+
+def tape(r, pages, minutes, seen=0, laid=0):
+    """the game goes on by itself; here it is only watched, and research chosen"""
+    g = r.g
+    r.every(1, lambda: r.study() if g.lua("rcon.print(#game.forces.player.research_queue)") == "0" else None)
+    last, left = g.g.tick(), len(pages) - laid
     while g.g.tick() < minutes * 3600:
         r.step(1)
         for l in g.j(f"remote.call('seed','log',{seen + 1})") or []:
             seen += 1
             if l["k"] == "deploy" and l["p"] >= program.FIRST:
                 last, left = l["t"], left - 1
+                if l["p"] % 3 == 0:
+                    g.g.save(f"p{l['p']}")
                 r.say("THE MERISTEM LAYS", l["p"], pages[l["p"] - program.FIRST]["blueprint"]["label"], "things", l["n"])
         if g.g.tick() >= r.told:
             r.glance()
@@ -299,6 +312,21 @@ LATER = ["electric-energy-distribution-1", "automation-2", "research-speed-1", "
 
 if __name__ == "__main__":
     folder, minutes = sys.argv[1], float(sys.argv[2])
+    if "resume" in sys.argv:    # a save p<N> taken along the tape: a new genome goes into the meristem, the rest stands
+        save = sys.argv[sys.argv.index("resume") + 1]
+        r = Run(folder, save=save)
+        r.told = r.g.g.tick()
+        pages, _ = program.program()
+        r.say("genome", r.g.genome(*program.STEM, encode(genome(pages))))
+        n = r.g.g.lua("rcon.print(remote.call('seed','count'))")
+        k = [l["p"] for l in r.g.j("remote.call('seed','log')") if l["k"] == "deploy"]
+        k = max(k) + 1 - program.FIRST
+        # the order that waits is drawn again too
+        c = Cell()
+        nxt = program.bills()[k]
+        r.say("waits for", nxt[0], r.g.lay(encode(program.stem(program.FIRST + k, nxt[3], None).page("stem")), 0, 0))
+        tape(r, pages, minutes, int(n), k)
+        raise SystemExit
     if "from" in sys.argv:
         r = Run(folder, save=sys.argv[sys.argv.index("from") + 1])
         r.laid = set(json.load(open(os.path.join(r.g.folder, "laid.json"))))

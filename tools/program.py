@@ -11,7 +11,7 @@ import seed
 from seed import BENCHES, LIMIT, AUTO, M, Part, bench_at
 
 ON = True                # False plays the older way: the player lays the organs (run.growth)
-FIRST = 9                # pages 1 to 8 are cells
+FIRST = 10               # pages 1 to 9 are cells
 STEM = (10, 9)           # the meristem's deployer
 WAIT = 600               # ticks the stock must hold the bill
 BRAIN = ("dep", "say", "if", "eye", "theirs")
@@ -137,6 +137,7 @@ def steps():
         ("blue packs", all_of(P["blue"]), {5: ("chemical-science-pack", {"advanced-circuit": 12, "engine-unit": 8, "sulfur": 4}, 30)}, None,
          {"advanced-circuit": 6, "engine-unit": 4, "sulfur": 2}),
         ("roboports", Cell(), {7: ("roboport", {"steel-plate": 45, "iron-gear-wheel": 45, "advanced-circuit": 45}, 2)}, None, {"advanced-circuit": 20}),
+        ("territory", all_of(P["territory"]), {}),
     ]
     return P, body, out
 
