@@ -206,14 +206,14 @@ class Spine:
         return k
 
 NBILL = {"iron-plate": 160, "copper-plate": 80, "steel-plate": 20, "iron-gear-wheel": 40, "copper-cable": 40, "electronic-circuit": 40, "advanced-circuit": 14, "pipe": 8, "iron-stick": 6, "plastic-bar": 20, "coal": 40, "sulfur": 30,
-         "carbon": 110, "ice": 40, "calcite": 10, "stone-brick": 5, "stone": 3, "battery": 4, "processing-unit": 8, "engine-unit": 4, "electric-engine-unit": 8, "low-density-structure": 12, "inserter": 14, "transport-belt": 14,
+         "carbon": 110, "ice": 40, "calcite": 10, "stone-brick": 15, "stone": 3, "battery": 4, "processing-unit": 8, "engine-unit": 4, "electric-engine-unit": 8, "low-density-structure": 12, "inserter": 14, "transport-belt": 14,
          "automation-science-pack": 8, "logistic-science-pack": 8, "chemical-science-pack": 8, "space-science-pack": 8, "production-science-pack": 8, "utility-science-pack": 8, "military-science-pack": 8}
-MORE = {"assembling-machine-1": 1, "electric-furnace": 1, "productivity-module": 6, "rail": 12, "flying-robot-frame": 1, "stone-wall": 2, "grenade": 1, "firearm-magazine": 4, "piercing-rounds-magazine": 1, "fast-inserter": 1, "underground-belt": 2}
+MORE = {"assembling-machine-1": 1, "electric-furnace": 1, "productivity-module": 6, "rail": 12, "flying-robot-frame": 1, "stone-wall": 8, "grenade": 4, "firearm-magazine": 6, "piercing-rounds-magazine": 4, "fast-inserter": 1, "underground-belt": 2}
 SBILL = {"iron-ore": 90, "copper-ore": 70, "iron-plate": 60}
 CHUNK = {"metallic-asteroid-chunk": 18, "carbonic-asteroid-chunk": 16, "oxide-asteroid-chunk": 10}
 OVER = {"iron-ore": 300, "copper-ore": 150, "iron-plate": 600, "copper-plate": 400, "carbon": 500, "sulfur": 200, "ice": 300, "calcite": 150}
 # what the free builder keeps in the hub, by stage; it makes the first of these (in the game's order) that is short
-BUILD1 = {"lab": 4, "pipe": 60, "productivity-module": 4}
+BUILD1 = {"pipe": 60, "stone-wall": 20, "grenade": 10, "firearm-magazine": 20, "piercing-rounds-magazine": 10}
 BUILD2 = {"inserter": 30, "transport-belt": 40, "fast-inserter": 2, "medium-electric-pole": 5, "iron-stick": 10}
 
 
@@ -295,22 +295,22 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     asm("cable", E, -14, "copper-cable", 200)
     asm("ec", E, -18, "electronic-circuit", 400)
     A.add("cable_ec1", "inserter", 3, -16, S); A.add("cable_ec2", "inserter", 4, -16, S)
-    asm("red", E, -21, "automation-science-pack", 200)
-    asm("green", E, -24, "logistic-science-pack", 200)
+    asm("red", E, -21, "automation-science-pack", 600)
+    asm("green", E, -24, "logistic-science-pack", 600)
     asm("eng", E, -30, "engine-unit", 50)
     A.cell(E, -36, "u1", am, set_recipe=True); A.cell(W, -49, "u2", am, set_recipe=True)
     if early:
         for y in (-26, -32, -38, -41, -44, -56): A.pole(2, y)
         for y in (-10, -16, -22, -28, -34, -40, -45, -51): A.pole(-2, y)
     if not early:
-        asm("blue", E, -27, "chemical-science-pack", 200)
+        asm("blue", E, -27, "chemical-science-pack", 2000)
         asm("adv", E, -33, "advanced-circuit", 100)
         asm("adv2", E, -39, "advanced-circuit", 100)
         asm("lds", E, -42, "low-density-structure", 60)
-        asm("white", E, -45, "space-science-pack", 200)
+        asm("white", E, -45, "space-science-pack", 600)
         asm("purple", W, -52, "production-science-pack", 200)
         asm("yellow", W, -55, "utility-science-pack", 200)
-        asm("mil", W, -58, "military-science-pack", 200)
+        asm("mil", W, -58, "military-science-pack", 60)
         asm("frame", E, -57, "flying-robot-frame", 20)
     for i, c in enumerate((-48, -51, -54)):
         A.cell(E, c, f"lab{i}", "lab", out=False)
