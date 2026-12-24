@@ -57,7 +57,7 @@ PLAN = {      # (column, row): how the block is made
     (2, 0): ('iron mine', lambda i, j: mine(i, j, 'iron-ore', field('iron-ore'), ns=(31, 59), ss=(50, 68))),
     (0, 1): ('copper mine', copper0),
     (1, 1): ('iron smelter', lambda i, j: smelter(i, j, 'iron-ore', 'iron-plate', furnace='stone-furnace', tier=YELLOW, pairs=2)),
-    (2, 1): ('copper smelter', lambda i, j: smelter(i, j, 'copper-ore', 'copper-plate', furnace='stone-furnace', tier=YELLOW, pairs=1)),
+    (2, 1): ('copper smelter', lambda i, j: smelter(i, j, 'copper-ore', 'copper-plate', furnace='stone-furnace', tier=RED, pairs=1)),
     (2, 2): ('coal mine', coalmine),
     (1, 2): ('circuits', lambda i, j: circuits(i, j)),
     (0, 2): ('steel', lambda i, j: smelter(i, j, 'iron-plate', 'steel-plate', furnace='stone-furnace', pairs=1, tier=YELLOW)),
@@ -65,7 +65,7 @@ PLAN = {      # (column, row): how the block is made
 PLAN.update({      # phase B: columns 3 and 4
     (3, 0): ('copper mine 2', lambda i, j: mine(i, j, 'copper-ore', field('copper-ore'), ns=(50, 58), ss=(42, 66))),
     (4, 1): ('iron mine 2', lambda i, j: mine(i, j, 'iron-ore', field('iron-ore'), ns=(72, 80), ss=(56, 64))),
-    (3, 1): ('copper smelter 2', lambda i, j: smelter(i, j, 'copper-ore', 'copper-plate', pairs=2, **S_)),
+    (3, 1): ('copper smelter 2', lambda i, j: smelter(i, j, 'copper-ore', 'copper-plate', pairs=2, furnace='stone-furnace', tier=RED)),
     (4, 0): ('red circuits', redcircuits),
     (3, 2): ('red and green', redgreen),
     (4, 2): ('blue', blue),
