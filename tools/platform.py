@@ -20,7 +20,7 @@ def raft(keep=0):
     bill = {F: 64, "solar-panel": 1, "blueprint-deployer": 4, "constant-combinator": 4, "decider-combinator": 4, "area-scanner": 4}
     for i, (k, (dx, dy)) in enumerate(SIDES.items()):
         d = c.add(k + "dep", "blueprint-deployer", 1, i)
-        s = c.add(k + "say", "constant-combinator", 2, i, **constant(dict(X=dx - 1, Y=dy - i, P=1, C=1, D=120, S=60)))
+        s = c.add(k + "say", "constant-combinator", 2, i, **constant(dict(X=dx - 1, Y=dy - i, P=1, C=1, D=120, S=400)))
         f = c.add(k + "if", "decider-combinator", 3, i, E, **decider([(n, ">=", v * (1 + keep), "red") for n, v in bill.items()] + [("N", "=", 0, "green"), ("G", "=", 0, "green")], count=True))
         c.ents[f]["kw"]["control_behavior"]["decider_conditions"]["outputs"][0]["networks"] = {"red": False, "green": True}
         e = c.add(k + "eye", "area-scanner", 5, i, **scanner(dx - 5, dy - i, 8, 8))
@@ -46,7 +46,7 @@ if __name__ == "__main__":
     minutes = int(sys.argv[1]) if len(sys.argv) > 1 else 10
     c, bill = raft()
     for i, k in enumerate(SIDES):        # each side has its own page, for each draws another parent
-        c.ents[k + "say"]["kw"] = constant(dict(X=SIDES[k][0] - 1, Y=SIDES[k][1] - i, P=i + 1, C=1, D=120, S=60))
+        c.ents[k + "say"]["kw"] = constant(dict(X=SIDES[k][0] - 1, Y=SIDES[k][1] - i, P=i + 1, C=1, D=120, S=400))
     pages = []
     for k in SIDES:
         p = linked(k)
