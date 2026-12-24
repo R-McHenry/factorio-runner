@@ -14,11 +14,33 @@ from copper2
   game --file lua/stand.lua at=60,56 n=4 rounds=12
   game --file lua/stand.lua at=-20,63 n=6 rounds=12
   save guns58
+  when have assembling-machine-1 >= 2
+  paste out/s_mags.fkp @0,0 ghosts
+  game --file lua/poles.lua
   when have gun-turret >= 24 and have firearm-magazine >= 300     # the strike's stock comes out of what is left
   paste out/depot.fkp @0,0 ghosts
   game --file lua/poles.lua
-  game --file spider.lua requests firearm-magazine=300 gun-turret=16
+  game --file spider.lua requests firearm-magazine=400 gun-turret=20
   save stock
+  when have gun-turret >= 24 and have firearm-magazine >= 350
+  at +60s
+  save strike                             # the south-west nests: the spider's robots and the base's own build stands, each nearer than the last
+  game --file spider.lua go -44,86
+  at +10s
+  game --file lua/stand.lua at=-50,92 n=24 rounds=12
+  at +70s
+  when have gun-turret >= 6 and have firearm-magazine >= 60
+  game --file lua/stand.lua at=-60,102 n=14 rounds=12
+  at +80s
+  game --file spider.lua go -56,100
+  when have gun-turret >= 6 and have firearm-magazine >= 60
+  game --file lua/stand.lua at=-66,113 n=14 rounds=12
+  at +90s
+  save struck
+  game --file lua/spots.lua box=-130,60,20,190
+  game --file lua/away.lua box=-90,82,-36,130 far=26
+  at +40s
+  game --file spider.lua go -30,64
 ]
 [ when have electric-mining-drill >= 4
   paste out/coal_more.fkp @0,0 ghosts
@@ -54,10 +76,11 @@ from copper2
   save labs
 ]
 research physical-projectile-damage weapon-shooting-speed stone-wall logistics logistic-science-pack military steel-processing fast-inserter military-2 physical-projectile-damage weapon-shooting-speed automation-2 military-science-pack engine fluid-handling oil-gathering sulfur-processing plastics advanced-circuit
-on refill repeat 10s when made gun-turret >= 5 do game --file lua/refill.lua min=6 to=12
+on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=7 to=13
 on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
+on nest repeat 60s when made gun-turret >= 5 do game --file lua/spots.lua box=-130,60,20,190
 on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
-[ at 1h10m
-  save h110
+[ at 1h12m
+  save h112
 ]
-end 1h10m10s
+end 1h12m10s
