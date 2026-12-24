@@ -1,0 +1,53 @@
+fkp 3 ring_c
+cover power
+w 0 green medium538 assembling605
+w 1 green medium547 inserter607
+w 2 green medium556 assembling609
+w 3 green medium547 inserter611
+w 4 green medium539 assembling612
+w 5 green medium548 inserter614
+w 6 green medium557 assembling616
+w 7 green medium548 inserter618
+w 8 green medium557 assembling619
+w 9 green medium548 inserter621
+w 10 copper medium539 medium538
+w 11 copper medium548 medium539
+w 12 copper medium557 medium548
+w 13 copper medium538 medium547
+w 14 copper medium547 medium548
+w 15 copper medium547 medium556
+w 16 copper medium556 medium557
+w 17 red medium548 medium539
+w 18 red medium557 medium548
+w 19 red medium538 medium539
+w 20 red medium547 medium538
+w 21 red medium556 medium547
+w 22 green medium548 medium539
+w 23 green medium557 medium548
+w 24 green medium538 medium539
+w 25 green medium547 medium538
+w 26 green medium556 medium547
+e assembling605 assembling-machine-1 -17,29 recipe=assembling-machine-1 circuit_enabled=true circuit_condition='{"comparator":"<","constant":12,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e assembling609 assembling-machine-1 -17,35 recipe=electric-mining-drill circuit_enabled=true circuit_condition='{"comparator":"<","constant":12,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e assembling612 assembling-machine-1 -14,29 recipe=transport-belt circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"transport-belt","type":"item"}}'
+e assembling616 assembling-machine-1 -14,35 recipe=inserter circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"inserter","type":"item"}}'
+e assembling619 assembling-machine-1 -11,35 recipe=lab circuit_enabled=true circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"lab","type":"item"}}'
+e inserter606 inserter -17,27
+e inserter607 inserter -17,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":12,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e inserter610 inserter -17,37 S
+e inserter611 inserter -17,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":12,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e inserter613 inserter -14,27
+e inserter614 inserter -14,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"transport-belt","type":"item"}}'
+e inserter617 inserter -14,37 S
+e inserter618 inserter -14,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"inserter","type":"item"}}'
+e inserter620 inserter -11,37 S
+e inserter621 inserter -11,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"lab","type":"item"}}'
+e medium538 medium-electric-pole -18,27
+e medium539 medium-electric-pole -12,27
+e medium547 medium-electric-pole -18,32
+e medium548 medium-electric-pole -12,32
+e medium556 medium-electric-pole -18,37
+e medium557 medium-electric-pole -12,37
+e storage608 storage-chest -17,32
+e storage615 storage-chest -14,32
+e storage622 storage-chest -11,32

@@ -1,0 +1,8 @@
+fkp 3 kilns
+cover power
+e requester869 requester-chest -6,6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"stone","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"coal","quality":"normal"}],"index":1}]}'
+e requester872 requester-chest -6,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"coal","quality":"normal"}],"index":1}]}'
+e stone870 stone-furnace -8,7 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"stone-brick","type":"item"}}'
+e stone871 stone-furnace -3,7 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"stone-brick","type":"item"}}'
+e stone873 stone-furnace -8,12 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"steel-plate","type":"item"}}'
+e stone874 stone-furnace -3,12 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"steel-plate","type":"item"}}'

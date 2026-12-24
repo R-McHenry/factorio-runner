@@ -45,7 +45,8 @@ def opening():
          "c2": [(3, "copper-cable", 150, dict(copper_plate=20)), (4, "stone-furnace", 12, dict(stone=20, **ST)), (2, "electric-mining-drill", 4, dict(iron_plate=20, iron_gear_wheel=10, electronic_circuit=6))],
          "c3": [(4, "transport-belt", 150, dict(iron_plate=10, iron_gear_wheel=10, **ST))],
          "c4": [(4, "inserter", 40, dict(iron_plate=10, iron_gear_wheel=10, electronic_circuit=10, **ST))],
-         "c5": [(4, "assembling-machine-1", 10, dict(iron_plate=20, iron_gear_wheel=10, electronic_circuit=6, **ST))]}
+         "c5": [(4, "assembling-machine-1", 10, dict(iron_plate=20, iron_gear_wheel=10, electronic_circuit=6, **ST))],
+         "c6": [(2, "stone-furnace", 20, dict(stone=20))]}
     for st, rows in P.items():
         w = World(G); kit(w)
         with w.stage(st if st == "c2" else "=o"):

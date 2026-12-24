@@ -1,0 +1,26 @@
+# The ring: its belt and wires, then the makers of parts, then of machines, then packs and labs.
+from grow
+[ when have transport-belt >= 140
+  a: paste out/ring_a.fkp @0,0 ghosts
+  when built a
+  at +15s
+  paste out/c4.fkp @0,0 ghosts
+  when have inserter >= 38
+  at +15s
+  paste out/c5.fkp @0,0 ghosts
+  b: paste out/ring_b.fkp @0,0 ghosts
+  when built b
+  paste out/ring_c.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 13
+  paste out/ring_d.fkp @0,0 ghosts
+  paste out/labs_a.fkp @0,0 ghosts
+  paste out/iron2.fkp @0,0 ghosts
+  when made electric-mining-drill >= 8
+  paste out/copper2.fkp @0,0 ghosts
+  when made electric-mining-drill >= 14
+  at +15s
+  paste out/c6.fkp @0,0 ghosts
+  save ring
+]
+on keep repeat 1m when alert no-research do research steel-processing logistic-science-pack military fast-inserter lamp heavy-armor radar
+end +30m

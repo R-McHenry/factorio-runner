@@ -1,60 +1,60 @@
 fkp 3 iron1
 cover power
 w 0 copper medium77 medium43
-w 1 copper medium146 medium43
-w 2 copper medium162 medium146
-w 3 copper medium222 medium77
-w 4 copper medium223 medium222
-w 5 copper medium77 medium146
-w 6 red medium222 medium77
-w 7 red medium146 medium77
-w 8 red medium162 medium146
-w 9 red medium223 medium222
+w 1 copper medium145 medium43
+w 2 copper medium161 medium145
+w 3 copper medium221 medium77
+w 4 copper medium222 medium221
+w 5 copper medium77 medium145
+w 6 red medium221 medium77
+w 7 red medium145 medium77
+w 8 red medium161 medium145
+w 9 red medium222 medium221
 w 10 red medium77 transport66
-w 11 red medium146 inserter68
-w 12 red medium162 transport82
-w 13 red medium146 stone139
-w 14 red medium146 stone144
-w 15 red medium146 stone150
-w 16 red medium162 stone155
-w 17 red medium162 stone160
-w 18 red medium162 stone166
-w 19 red medium222 electric231
-w 20 red medium222 electric232
-w 21 red medium223 electric233
-w 22 red medium223 electric234
-e electric231 electric-mining-drill -25,69 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric232 electric-mining-drill -29,69 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric233 electric-mining-drill -25,72 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric234 electric-mining-drill -29,72 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e inserter114 inserter -20,41 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}'
-e inserter138 inserter -28,57 S
-e inserter140 inserter -28,54 S
-e inserter143 inserter -30,57 S
-e inserter145 inserter -30,54 S
-e inserter149 inserter -32,57 S
-e inserter151 inserter -32,54 S
-e inserter154 inserter -34,57 S
-e inserter156 inserter -34,54 S
-e inserter159 inserter -36,57 S
-e inserter161 inserter -36,54 S
-e inserter165 inserter -38,57 S
-e inserter167 inserter -38,54 S
+w 11 red medium145 inserter68
+w 12 red medium161 transport82
+w 13 red medium145 stone138
+w 14 red medium145 stone143
+w 15 red medium145 stone149
+w 16 red medium161 stone154
+w 17 red medium161 stone159
+w 18 red medium161 stone165
+w 19 red medium221 electric230
+w 20 red medium221 electric231
+w 21 red medium222 electric232
+w 22 red medium222 electric233
+e electric230 electric-mining-drill -25,69 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric231 electric-mining-drill -29,69 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric232 electric-mining-drill -25,72 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric233 electric-mining-drill -29,72 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e inserter113 inserter -20,41 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}'
+e inserter137 inserter -28,57 S
+e inserter139 inserter -28,54 S
+e inserter142 inserter -30,57 S
+e inserter144 inserter -30,54 S
+e inserter148 inserter -32,57 S
+e inserter150 inserter -32,54 S
+e inserter153 inserter -34,57 S
+e inserter155 inserter -34,54 S
+e inserter158 inserter -36,57 S
+e inserter160 inserter -36,54 S
+e inserter164 inserter -38,57 S
+e inserter166 inserter -38,54 S
 e inserter68 inserter -29,59 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":24,"first_signal":{"name":"coal","type":"item"}}'
-e medium146 medium-electric-pole -31,57
-e medium162 medium-electric-pole -37,57
-e medium222 medium-electric-pole -26,67
-e medium223 medium-electric-pole -26,74
+e medium145 medium-electric-pole -31,57
+e medium161 medium-electric-pole -37,57
+e medium221 medium-electric-pole -26,67
+e medium222 medium-electric-pole -26,74
 e medium43 medium-electric-pole -26,56
 e medium77 medium-electric-pole -26,61
-e passive115 passive-provider-chest -19,41
+e passive114 passive-provider-chest -19,41
 e requester67 requester-chest -29,60 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
-e stone139 stone-furnace -28,56 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"iron-plate","type":"item"}}'
-e stone144 stone-furnace -30,56 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"iron-plate","type":"item"}}'
-e stone150 stone-furnace -32,56 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"iron-plate","type":"item"}}'
-e stone155 stone-furnace -34,56 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"iron-plate","type":"item"}}'
-e stone160 stone-furnace -36,56 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"iron-plate","type":"item"}}'
-e stone166 stone-furnace -38,56 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone138 stone-furnace -28,56 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone143 stone-furnace -30,56 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone149 stone-furnace -32,56 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone154 stone-furnace -34,56 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone159 stone-furnace -36,56 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone165 stone-furnace -38,56 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"iron-plate","type":"item"}}'
 e transport100 transport-belt -21,49 N
 e transport101 transport-belt -21,48 N
 e transport102 transport-belt -21,47 N
@@ -68,26 +68,25 @@ e transport109 transport-belt -21,40 N
 e transport110 transport-belt -21,39 N
 e transport111 transport-belt -21,38 N
 e transport112 transport-belt -21,37 N
-e transport113 transport-belt -21,36 N
-e transport136 transport-belt -28,58 W
-e transport137 transport-belt -29,58 W
-e transport141 transport-belt -30,58 W
-e transport142 transport-belt -31,58 W
-e transport147 transport-belt -32,58 W
-e transport148 transport-belt -33,58 W
-e transport152 transport-belt -34,58 W
-e transport153 transport-belt -35,58 W
-e transport157 transport-belt -36,58 W
-e transport158 transport-belt -37,58 W
-e transport163 transport-belt -38,58 W
-e transport164 transport-belt -39,58 W
-e transport224 transport-belt -27,67 N
-e transport225 transport-belt -27,68 N
-e transport226 transport-belt -27,69 N
-e transport227 transport-belt -27,70 N
-e transport228 transport-belt -27,71 N
-e transport229 transport-belt -27,72 N
-e transport230 transport-belt -27,73 N
+e transport135 transport-belt -28,58 W
+e transport136 transport-belt -29,58 W
+e transport140 transport-belt -30,58 W
+e transport141 transport-belt -31,58 W
+e transport146 transport-belt -32,58 W
+e transport147 transport-belt -33,58 W
+e transport151 transport-belt -34,58 W
+e transport152 transport-belt -35,58 W
+e transport156 transport-belt -36,58 W
+e transport157 transport-belt -37,58 W
+e transport162 transport-belt -38,58 W
+e transport163 transport-belt -39,58 W
+e transport223 transport-belt -27,67 N
+e transport224 transport-belt -27,68 N
+e transport225 transport-belt -27,69 N
+e transport226 transport-belt -27,70 N
+e transport227 transport-belt -27,71 N
+e transport228 transport-belt -27,72 N
+e transport229 transport-belt -27,73 N
 e transport65 transport-belt -26,58 W
 e transport66 transport-belt -27,58 W circuit_read_hand_contents=true circuit_contents_read_mode=2
 e transport69 transport-belt -27,66 N

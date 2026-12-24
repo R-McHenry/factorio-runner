@@ -1,0 +1,58 @@
+fkp 3 mall_b
+cover power
+w 0 green medium540 assembling652
+w 1 green medium549 inserter654
+w 2 green medium558 assembling656
+w 3 green medium549 inserter658
+w 4 green medium540 assembling659
+w 5 green medium549 inserter661
+w 6 green medium558 assembling663
+w 7 green medium549 inserter665
+w 8 green medium541 assembling666
+w 9 green medium550 inserter668
+w 10 green medium559 assembling670
+w 11 green medium550 inserter672
+w 12 copper medium549 medium540
+w 13 copper medium558 medium549
+w 14 copper medium550 medium541
+w 15 copper medium559 medium550
+w 16 copper medium540 medium541
+w 17 copper medium549 medium550
+w 18 copper medium558 medium559
+w 19 red medium550 medium541
+w 20 red medium559 medium550
+w 21 red medium540 medium541
+w 22 red medium549 medium540
+w 23 red medium558 medium549
+w 24 green medium550 medium541
+w 25 green medium559 medium550
+w 26 green medium540 medium541
+w 27 green medium549 medium540
+w 28 green medium558 medium549
+e assembling652 assembling-machine-1 -8,29 recipe=underground-belt circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"underground-belt","type":"item"}}'
+e assembling656 assembling-machine-1 -8,35 recipe=splitter circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"splitter","type":"item"}}'
+e assembling659 assembling-machine-1 -5,29 recipe=long-handed-inserter circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e assembling663 assembling-machine-1 -5,35 recipe=gun-turret circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"gun-turret","type":"item"}}'
+e assembling666 assembling-machine-1 -2,29 recipe=firearm-magazine circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e assembling670 assembling-machine-1 -2,35 recipe=pipe circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"pipe","type":"item"}}'
+e inserter653 inserter -8,27
+e inserter654 inserter -8,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"underground-belt","type":"item"}}'
+e inserter657 inserter -8,37 S
+e inserter658 inserter -8,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"splitter","type":"item"}}'
+e inserter660 inserter -5,27
+e inserter661 inserter -5,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e inserter664 inserter -5,37 S
+e inserter665 inserter -5,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"gun-turret","type":"item"}}'
+e inserter667 inserter -2,27
+e inserter668 inserter -2,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e inserter671 inserter -2,37 S
+e inserter672 inserter -2,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"pipe","type":"item"}}'
+e medium540 medium-electric-pole -6,27
+e medium541 medium-electric-pole 0,27
+e medium549 medium-electric-pole -6,32
+e medium550 medium-electric-pole 0,32
+e medium558 medium-electric-pole -6,37
+e medium559 medium-electric-pole 0,37
+e storage655 storage-chest -8,32
+e storage662 storage-chest -5,32
+e storage669 storage-chest -2,32

@@ -55,7 +55,7 @@ def iron(w):
         w.put("transport-belt", -26, 58, "W"); read_belt(w.put("transport-belt", -27, 58, "W", wire="red:iron"))
         w.put("requester-chest", -29, 60, request_filters=request(coal=50)); w.put("inserter", -29, 59, "S", on=("coal", "<", 24), wire="red:iron")
         w.belt([(-27, 66), (-27, 59)]); w.pole(-26, 61, "iron")
-        a = w.belt([(-39, 53), (-21, 53), (-21, 36)]); read_belt(a[4]); w.hang(a[4], "red", "iron")
+        a = w.belt([(-39, 53), (-21, 53), (-21, 37)]); read_belt(a[4]); w.hang(a[4], "red", "iron")
         w.put("inserter", -20, 41, "W", logi=("iron-plate", "<", 400)); w.put("passive-provider-chest", -19, 41)
     with w.stage("iron2"): w.belt([(-59, 53), (-40, 53)])
     smelter(w, "", "iron-plate", "iron-ore", at, "W", "E", {10: [("iron1", 0, 6), ("iron2", 6, 16)]}, "iron", 250)

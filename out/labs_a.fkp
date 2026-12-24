@@ -1,0 +1,19 @@
+fkp 3 labs_a
+cover power
+w 0 red medium556 inserter624
+w 1 red medium557 inserter626
+w 2 red medium557 inserter628
+w 3 red medium558 inserter630
+w 4 copper medium556 medium557
+w 5 copper medium557 medium558
+e inserter624 inserter -17,39 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e inserter626 inserter -14,39 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e inserter628 inserter -11,39 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e inserter630 inserter -8,39 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e lab623 lab -17,41
+e lab625 lab -14,41
+e lab627 lab -11,41
+e lab629 lab -8,41
+e medium556 medium-electric-pole -18,37
+e medium557 medium-electric-pole -12,37
+e medium558 medium-electric-pole -6,37

@@ -1,0 +1,7 @@
+fkp 3 c6
+cover power
+e assembling37 assembling-machine-1 27,10 recipe=stone-furnace connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"stone-furnace","type":"item"}}'
+e inserter36 inserter 25,10 W
+e inserter38 inserter 29,10 W
+e passive39 passive-provider-chest 30,10
+e requester35 requester-chest 24,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'

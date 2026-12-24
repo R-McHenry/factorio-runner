@@ -1,0 +1,45 @@
+fkp 3 green
+cover power
+w 0 red medium545 assembling631
+w 1 red medium545 inserter633
+w 2 red medium545 assembling634
+w 3 red medium545 inserter636
+w 4 red medium546 assembling637
+w 5 red medium546 inserter639
+w 6 red medium546 assembling640
+w 7 red medium546 inserter642
+w 8 red medium563 assembling643
+w 9 red medium563 inserter645
+w 10 red medium564 assembling646
+w 11 red medium564 inserter648
+w 12 red medium564 assembling649
+w 13 red medium564 inserter651
+w 14 copper medium546 medium545
+w 15 copper medium563 medium564
+w 16 red medium546 medium545
+w 17 green medium546 medium545
+e assembling631 assembling-machine-1 22,23 recipe=logistic-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e assembling634 assembling-machine-1 25,23 recipe=logistic-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e assembling637 assembling-machine-1 28,23 recipe=logistic-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e assembling640 assembling-machine-1 31,23 recipe=logistic-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e assembling643 assembling-machine-1 25,41 recipe=logistic-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e assembling646 assembling-machine-1 28,41 recipe=logistic-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e assembling649 assembling-machine-1 31,41 recipe=logistic-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e inserter632 inserter 21,25 S
+e inserter633 inserter 23,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e inserter635 inserter 24,25 S
+e inserter636 inserter 26,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e inserter638 inserter 27,25 S
+e inserter639 inserter 29,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e inserter641 inserter 30,25 S
+e inserter642 inserter 32,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e inserter644 inserter 24,39
+e inserter645 inserter 26,39 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e inserter647 inserter 27,39
+e inserter648 inserter 29,39 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e inserter650 inserter 30,39
+e inserter651 inserter 32,39 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e medium545 medium-electric-pole 24,27
+e medium546 medium-electric-pole 30,27
+e medium563 medium-electric-pole 24,37
+e medium564 medium-electric-pole 30,37
