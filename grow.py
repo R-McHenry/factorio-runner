@@ -81,7 +81,7 @@ def main(step, day, groups=(), research="none", tier="transport-belt", hands=("i
     pk = {k: e for k, e in old.entities.items() if k.startswith("+") and "electric-pole" in e.name} if old else {}
     polecells = {tuple(c) for k in pk for c in old.cells(CAT, pk[k])}; clash = {k for k in pk if tuple(old.xy(pk[k])) in mine}
     if clash: print("  STANDS ON A POLE:", [tuple(old.xy(pk[k])) for k in clash])
-    hard = set(g.blocking()) | g.cliffs | KIT | set(extra)
+    hard = set(g.blocking()) | g.cliffs | (KIT - rect(5, -11, 17, -8) if day >= 5 else KIT) | set(extra)      # from day 6 on the wells are ours
     bad = mine & hard
     if bad: print("  ON HARD GROUND", sorted(bad)[:10])
     seen = {}

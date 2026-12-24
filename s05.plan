@@ -50,8 +50,9 @@ on study repeat 1m when alert no-research do research logistics logistic-science
   decon 3,62,3,62
   decon 5,62,5,62
   decon 5,64,5,64
-  at +40s
+  at +110s
   f04: paste out/s04a.fkp @0,0 ghosts
+  at +4m
 
 game --file lua/limit.lua 0 35 transport-belt 1100
 game --file lua/limit.lua 1 36 inserter 200
@@ -60,7 +61,6 @@ game --file lua/limit.lua -1 36 electric-mining-drill 30
 game --file lua/limit.lua 24 43 underground-belt 80
 game --file lua/limit.lua 24 41 splitter 20
 game --file lua/limit.lua 25 42 lab 14
-  when built f04
   save s05a
   when have assembling-machine-1 >= 15 and have electric-mining-drill >= 16 and have inserter >= 58 and have long-handed-inserter >= 56 and have small-electric-pole >= 54 and have splitter >= 4 and have stone-furnace >= 12 and have transport-belt >= 783 and have underground-belt >= 58
   warn "the parts are there"
@@ -102,8 +102,8 @@ game --file lua/limit.lua 25 42 lab 14
   when built h2
   request @30,31 requester-chest iron-plate=20 iron-gear-wheel=20
   game --file lua/limit.lua 25 31 transport-belt 400
-  when built f04
-  at +2m
+  when have transport-belt >= 160
+  at +9m
   decon 29,31,29,31
   recipe @27,31 assembling-machine-1 small-electric-pole
   at +30s
