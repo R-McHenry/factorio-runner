@@ -11,7 +11,8 @@ def play(g, hours, names=RESEARCH, step=1800, keys=KEYS):
     h = Hand(g); stop = f"/tmp/stop_{g.name}"; n = 0
     if os.path.exists(stop): os.remove(stop)
     while n < hours*3600:
-        fill(g, names); g.run(600); n += 600
+        fill(g, names); g.run(600); n += 600; f = foul(g)
+        if f: print('FOUL', g.clock(), f[:200], flush=True)
         if n % step == 0:
             st = h.stock(); print(g.clock(), ' '.join(f"{k.replace('-science-pack','').replace('electronic-circuit','ec')}={st.get(k,0)}" for k in keys), g.lua("rcon.print(F.current_research and F.current_research.name..' '..string.format('%.2f',F.research_progress) or 'NO RESEARCH')"), flush=True)
         if n % 18000 == 0: g.save("auto")

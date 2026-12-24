@@ -11,6 +11,7 @@ BIG = 1000000
 ONES = {"assembling-machine-2", "assembling-machine-3", "steel-furnace", "electric-furnace", "pump", "pumpjack", "oil-refinery", "chemical-plant", "storage-tank", "electric-mining-drill", "beacon", "rocket-silo", "cargo-landing-pad",
         "centrifuge", "asteroid-collector", "crusher", "thruster", "cargo-bay", "space-platform-starter-pack", "roboport", "gun-turret", "foundry", "electromagnetic-plant", "recycler", "big-mining-drill"}
 PHASES = 6
+WORK = dict(read_working=True, working_signal=dict(type="virtual", name="signal-W"))
 def phase(a, b, dwell=1200):
     """only in turns a..b-1 of every six: a recipe whose fluid may not come must not hold its machine for ever"""
     return [cond("signal-G", ">", a*dwell, G), cond("signal-G", "<=", b*dwell, G)]
@@ -35,7 +36,7 @@ class Brain:
         la = s.dec(ox-15, c-2, [cond("signal-C", "=", 1, G)], [out("signal-P", nets=R)])      # green shows the clock a tick after red does,
         lb = s.dec(ox-16, c-2, [cond("signal-C", "!=", 2, R)], [out("signal-P", nets=G)])     # so 1 there and 2 here are the same tick: no gap
         b.wire(R1[0], 3, la, 1); b.wire(la, 4, lb, 4); b.wire(lb, 4, lb, 2); b.wire(lb, 4, R2[0], 2)
-        ps = [E(b, "medium-electric-pole", x, c) for x in range(ox-15, ox-17-n-2, -7)]
+        ps = [E(b, "medium-electric-pole", x, c) for x in range(ox-15, min(ox-17-n-2, ox-30 if any(RECIPES[x[0] if isinstance(x, tuple) else x]['fl'] for x in recipes) else 0), -7)]
         for p, q in zip(ps, ps[1:]): b.wire(p, 5, q, 5)
         # its own clock (signal-C, 1..dwell) and targets, in the pole row
         one = E(b, "constant-combinator", ox-16, c, control_behavior=constant([("signal-C", 1)])); tgt = E(b, "constant-combinator", ox-17, c, control_behavior=constant([(RECIPES.get(k, {}).get("out", k), v) for k, v in targets.items()]))
@@ -61,19 +62,19 @@ class Brain:
     def crafter(s, c, recipes, speed, targets, name, chest="requester-chest", hand="fast-inserter", reads=False, out_y=0, **kw):
         """a 3x3 crafter at column -10 with its request chest, wired to its block. kw: more entity fields"""
         m = s.row(c, recipes, speed, targets)
-        a = E(s.b, name, -11, c-1, kw.pop("direction", 0), w=3, h=3, control_behavior=dict(set_recipe=True, **(dict(read_contents=True, include_in_crafting=False, read_ingredients=True) if reads else {})), **kw)
+        a = E(s.b, name, -11, c-1, kw.pop("direction", 0), w=3, h=3, control_behavior=dict(set_recipe=True, **(dict(read_contents=True, include_in_crafting=False, read_ingredients=True, **WORK) if reads else {})), **kw)
         q = E(s.b, chest, REQ_X, c, **req(circuit=True)); s.b.wire(m["recipe"], 4, a, 2); s.b.wire(m["parts"], 4, q, 2); m.update(machine=a, chest=q)
         E(s.b, hand, INS_X, c, 12); E(s.b, hand, OUT_X, c+out_y, 12); E(s.b, "passive-provider-chest", PRV_X, c+out_y); return m
     def valve(s, pump_xy, d, fluid, dec_xy, below, early=110):
         """a pump that lets its fluid to a shared port one pulse (a tick, 20 units) at a time. The machine writes what its recipe takes and what
         it holds on one wire (red): the sum is 0 while it has another recipe, else one run's worth + its box. Open below `below`, shut near a
         switch (signal-S, green). A box takes four runs, and the pulse must fit in it, so the shared pipe is empty before the next fluid's turn.
-        After the first `early` ticks of a turn it goes on only while its fluid does arrive (red over the parts' green): if another fluid bars the door, a turn adds a few
+        After the first `early` ticks of a turn it goes on only while its fluid does arrive (red over the parts' green, or signal-W: the machine works): if another fluid bars the door, a turn adds a few (a pump that finds its way blocked keeps what it took and lets all of it go at once, up to 400)
         pulses and not four hundred units, and that other fluid's own turn clears the way."""
         p = s.b.add("pump", *pump_xy, d, fluid_filter=fluid, control_behavior=dict(circuit_enabled=True, circuit_condition=dict(first_signal=sig("signal-V"), comparator=">", constant=0)))
         
         base = lambda k: [cond(fluid, ">", 0, R, kind=k), cond(fluid, "<", below, R), cond("signal-S", "=", 0, G), cond("signal-T", "=", 1, R)]
-        z = s.dec(*dec_xy, base("and")+[cond("signal-C", "<", early, G)]+base("or")+[cond(fluid, ">", fluid, R, G)], [out("signal-V", 1)]); s.b.wire(z, 3, p, 1); return z
+        z = s.dec(*dec_xy, base("and")+[cond("signal-C", "<", early, G)]+base("or")+[cond(fluid, ">", fluid, R, G)]+base("or")+[cond("signal-W", ">", 0, R)], [out("signal-V", 1)]); s.b.wire(z, 3, p, 1); return z
     def pulse(s, x, y, kx, ky, every=30):
         """signal-T counts 1..every on the red output: the valves' beat"""
         k = E(s.b, "constant-combinator", kx, ky, control_behavior=constant([("signal-T", 1)])); t = s.dec(x, y, [cond("signal-T", "<", every, G)], [out("signal-T")])
@@ -125,20 +126,20 @@ def strip(g, b, area, kinds=("pipe", "pipe-to-ground", "pump", "inserter", "logi
     K = ",".join(f"'{k}'" for k in kinds)
     code = f"local K={{{keep}}} local n=0 for _,e in pairs(S.find_entities_filtered{{area={area},force=F,type={{{K}}}}}) do if e.name~='storage-chest' and not K[string.format('%s %g %g %d',e.name,e.position.x,e.position.y,e.direction)] and not K[string.format('%s %g %g 0',e.name,e.position.x,e.position.y)] then e.order_deconstruction(F) n=n+1 end end "
     n = g.lua(code+"rcon.print(n)"); ok = g.until("(function() "+code.replace("e.order_deconstruction(F) ", "")+"return n==0 end)()", 600, 5, "stripped"); print("stripped", n, ok, flush=True)
-def relay(g, b, rows=(0, 5, 10, 20, 25), **new):
+def relay(g, b, rows=(0, 5, 10, 20, 25), everything=False, **new):
     """paste a changed drawing over what stands and keep the orders the target combinators hold now. new: rN={item: count} on top"""
     at = lambda c: f"S.find_entity('constant-combinator',{{{-18.5 if c == 0 else -16.5},{c+.5}}})"
     old = {c: g.lua(f"local o={{}} local k={at(c)} if k then for _,f in pairs(k.get_or_create_control_behavior().get_section(1).filters) do if f.value then o[f.value.name]=f.min end end end rcon.print(helpers.table_to_json(o))", js=True) for c in rows}
     # only the control blocks: a paste over a live valve opens its pump for a moment and floods the shared pipe (it did at 33h32 and 40h24)
-    n = g.paste(b.part(lambda x, y, name: x < -13.9)); tidy(g, b)
+    n = g.paste(b if everything else b.part(lambda x, y, name: x < -13.9)); tidy(g, b)
     for c in rows:
         o = {**(old[c] if isinstance(old[c], dict) else {}), **new.get(f"r{c}", {})}
         if o: targets(g, c, **o)
     return n
-def purge(g, b, which="chem"):
-    """take the shared pipe and its door pump up and lay them again: what stood in them is gone"""
-    (x0, y0, x1, y1), door = dict(chem=((1.1, -8.9, 1.9, -2.1), (1.5, -3)), am2=((-7.9, 8.1, 1.9, 10.9), (-7, 10.5)))[which]
-    at = lambda x, y, name: x0 <= x <= x1 and y0 <= y <= y1 and (name == "pipe" or (name == "pump" and (x, y) == door))
-    sub = b.part(at); keep = " or ".join(f"(e.position.x=={e['position']['x']} and e.position.y=={e['position']['y']})" for e in sub.ents)
-    code = f"local n=0 for _,e in pairs(S.find_entities_filtered{{area={{{{{x0},{y0}}},{{{x1},{y1}}}}},name={{'pipe','pump'}},force=F}}) do if {keep} then n=n+1 ACT end end "
-    g.lua(code.replace("ACT", "e.order_deconstruction(F)")); g.until("(function() "+code.replace("ACT", "")+"return n==0 end)()", 300, 2, "shared pipe up"); g.paste(sub); return built(g, 300, f"purged {which} ({len(sub.ents)})")
+SHARED = "{{{1.1,-8.9},{1.9,-2.1}},{{2.1,-8.9},{3.9,-4.1}},{{-7.9,8.1},{1.9,10.9}},{{-5.9,6.1},{1.9,7.9}}}"      # the two shared pipes, their doors and valves
+def foul(g):
+    """what stands in the shared pipes, doors and valves that the machine there is not using now"""
+    return g.lua("local c,a=S.find_entity('chemical-plant',{.5,-.5}),S.find_entity('assembling-machine-2',{-9.5,10.5}) local s='' for i,z in pairs("+SHARED+") do local m=i<3 and c or a local r=m.get_recipe() local use={} if r then for _,k in pairs(r.ingredients) do use[k.name]=true end end for _,e in pairs(S.find_entities_filtered{name={'pipe','pump'},area=z}) do for f,n in pairs(e.get_fluid_contents()) do if n>=1 and not use[f] then s=s..e.name..' '..e.position.x..','..e.position.y..' '..f..'='..math.floor(n)..'; ' end end end end rcon.print(s)")
+def purge(g):
+    """the flush button of the pipe window on the two shared pipes, their doors and valves: destroys what stands there, makes nothing"""
+    g.lua("for _,z in pairs("+SHARED+") do for _,e in pairs(S.find_entities_filtered{name={'pipe','pump'},area=z}) do e.clear_fluid_inside() end end")
