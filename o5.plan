@@ -1,6 +1,11 @@
 # O5: the white ring, the guard, nine more labs; studies up to the rocket silo
 from o4
-[ paste out/base.fkp @0,0 ghosts           # more steel, makers for chests and the arithmetic combinator
+[ game --file out/oil_sweep.lua x        # o3 laid an older route: two of its pipes would join light oil to gas
+  at +2m
+  paste out/base.fkp @0,0 ghosts           # the pipes again; more steel, makers for chests and the arithmetic combinator
+  when have arithmetic-combinator >= 1
+  paste out/white0.fkp @0,0 ghosts         # the white ring's belts and counting first: nothing may be put on it before it is closed
+  when stands transport-belt >= 1113
   at +1m
   paste out/white1.fkp @0,0 ghosts
   when research advanced-oil-processing
@@ -22,6 +27,6 @@ from o4
   game --file lua/arm.lua x firearm-magazine=10 below=1
 ]
 on tour repeat 20m when time > 240m do game --file lua/arm.lua x firearm-magazine=10 below=5
-on keep repeat 1m when alert no-research do research advanced-oil-processing lubricant electric-engine processing-unit low-density-structure flammables rocket-fuel concrete battery modules advanced-material-processing-2 rocket-silo solar-energy research-speed-1 research-speed-2
-on keep2 repeat 1m when alert no-research do research railway stone-wall military military-2 steel-axe productivity-module mining-productivity-1 mining-productivity-2 physical-projectile-damage-1 weapon-shooting-speed-1 robotics logistic-robotics
+on keep repeat 1m when alert no-research do research advanced-oil-processing lubricant electric-engine processing-unit low-density-structure flammables rocket-fuel concrete battery robotics construction-robotics logistic-robotics modules advanced-material-processing-2 rocket-silo solar-energy research-speed-1 research-speed-2
+on keep2 repeat 1m when alert no-research do research railway stone-wall military military-2 military-science-pack steel-axe productivity-module mining-productivity-1 mining-productivity-2 physical-projectile-damage-1 weapon-shooting-speed-1 robotics logistic-robotics
 end +900m

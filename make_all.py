@@ -16,6 +16,15 @@ if __name__ == "__main__":
     recipes("basic-oil-processing")
     L.write("base_noask", lambda k, e: early(k, e) and not k.startswith("blue.ask"))
     print("blue:", dict(L.write("base", early)))
+    L.write("white0", lambda k, e: not k.startswith(("core.far", "pad")) and (early(k, e) or k.startswith("white") and (any(t in k for t in ("belt@", "electric-pole", "combinator", "roboport@")))) )
     print("white frame:", dict(L.write("white1", lambda k, e: not (e["tag"] == "oil" and e["name"] in LATE and not early(k, e)))))
     recipes("advanced-oil-processing")
     print("all:", dict(L.write("full")))
+    keep = {tuple(l.split()[3].split(",")) for l in open(OUT + "/plant.fkp") if l.startswith("e ") and l.split()[2].startswith("pipe")}
+    open(OUT + "/oil_sweep.lua", "w").write("""-- robots take up every pipe that is not the reactor's, so that the oil works can be piped afresh (written by make_all.py)
+local keep, n = {}, 0 for _, c in pairs{""" + ",".join('"%s,%s"' % c for c in sorted(keep)) + """} do keep[c] = true end
+local s = game.surfaces.nauvis
+for _, e in pairs(s.find_entities_filtered{force = "player", type = {"pipe", "pipe-to-ground"}}) do if not keep[math.floor(e.position.x) .. "," .. math.floor(e.position.y)] then e.order_deconstruction("player") n = n + 1 end end
+for _, e in pairs(s.find_entities_filtered{type = "entity-ghost", ghost_type = {"pipe", "pipe-to-ground"}}) do e.destroy() end
+rcon.print(n .. " pipes to take up")
+""")
