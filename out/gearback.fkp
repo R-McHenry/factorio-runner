@@ -1,0 +1,719 @@
+fkp 3 gearback
+inst s module origin 0,0 rot 0 box -300,-300,300,300
+w 0 copper s/m0 s/m1
+w 0 copper s/m1 s/m2
+w 0 copper s/m1 s/m3
+w 0 copper s/m2 s/m4
+w 0 copper s/m5 s/m6
+w 0 copper s/m3 s/m5
+w 0 copper s/m39 s/m0
+w 0 copper s/m37 s/m38
+w 0 copper s/m34 s/m35
+w 0 copper s/m35 s/m36
+w 0 copper s/m36 s/m37
+w 0 copper s/m38 s/m39
+w 0 copper s/m41 s/m37
+w 0 copper s/m40 s/m41
+w 0 copper s/m47 s/m2
+w 0 copper s/m43 s/m44
+w 0 copper s/m42 s/m43
+w 0 copper s/m44 s/m45
+w 0 copper s/m45 s/m46
+w 0 copper s/m46 s/m47
+w 0 copper s/m51 s/m5
+w 0 copper s/m48 s/m50
+w 0 copper s/m48 s/m49
+w 0 copper s/m48 s/m51
+w 0 copper s/m10 s/m11
+w 0 copper s/m53 s/m44
+w 0 copper s/m11 s/m12
+w 0 copper s/m12 s/m52
+w 0 copper s/m52 s/m53
+w 0 copper s/m55 s/m56
+w 0 copper s/m54 s/m55
+w 0 copper s/m54 s/m49
+w 0 copper s/m57 s/m55
+w 0 copper s/m58 s/m57
+w 0 copper s/m58 s/m59
+w 0 copper s/m7 s/m60
+w 0 copper s/m64 s/m6
+w 0 copper s/m61 s/m62
+w 0 copper s/m60 s/m61
+w 0 copper s/m62 s/m63
+w 0 copper s/m63 s/m64
+w 0 copper s/m66 s/m10
+w 0 copper s/m16 s/m17
+w 0 copper s/m16 s/m65
+w 0 copper s/m65 s/m66
+w 0 copper s/m18 s/m65
+w 0 copper s/m67 s/m56
+w 0 copper s/m70 s/m43
+w 0 copper s/m22 s/m23
+w 0 copper s/m23 s/m68
+w 0 copper s/m68 s/m71
+w 0 copper s/m71 s/m45
+w 0 copper s/m69 s/m70
+w 0 copper s/m19 s/m72
+w 0 copper s/m21 s/m69
+w 0 copper s/m19 s/m20
+w 0 copper s/m20 s/m21
+w 0 copper s/m14 s/m53
+w 0 copper s/m13 s/m52
+w 0 copper s/m15 s/m45
+w 0 copper s/m8 s/m7
+w 0 copper s/m8 s/m9
+w 0 copper s/m73 s/m49
+w 0 copper s/m77 s/m58
+w 0 copper s/m76 s/m77
+w 0 copper s/m74 s/m75
+w 0 copper s/m75 s/m76
+w 0 copper s/m82 s/m76
+w 0 copper s/m78 s/m76
+w 0 copper s/m79 s/m55
+w 0 copper s/m80 s/m77
+w 0 copper s/m81 s/m59
+w 0 copper s/m83 s/m43
+w 0 copper s/m83 s/m91
+w 0 copper s/m84 s/m90
+w 0 copper s/m89 s/m92
+w 0 copper s/m89 s/m10
+w 0 copper s/m84 s/m12
+w 0 copper s/m85 s/m13
+w 0 copper s/m86 s/m90
+w 0 copper s/m88 s/m92
+w 0 copper s/m87 s/m45
+w 0 copper s/m93 s/m65
+w 0 copper s/m94 s/m16
+w 0 copper s/m95 s/m17
+w 0 copper s/m93 s/m96
+w 0 copper s/m97 s/m50
+w 0 copper s/m103 s/m104
+w 0 copper s/m99 s/m75
+w 0 copper s/m103 s/m74
+w 0 copper s/m100 s/m75
+w 0 copper s/m98 s/m101
+w 0 copper s/m98 s/m80
+w 0 copper s/m102 s/m104
+w 0 copper s/m105 s/m101
+w 0 copper s/m106 s/m101
+w 0 copper s/m107 s/m81
+w 0 copper s/m24 s/m68
+w 0 copper s/m24 s/m25
+w 0 copper s/m25 s/m26
+w 0 copper s/m109 s/m35
+w 0 copper s/m108 s/m109
+w 0 copper s/m110 s/m78
+w 0 copper s/m111 s/m76
+w 0 copper s/m112 s/m107
+w 0 copper s/m114 s/m123
+w 0 copper s/m116 s/m122
+w 0 copper s/m118 s/m124
+w 0 copper s/m120 s/m125
+w 0 copper s/m114 s/m52
+w 0 copper s/m115 s/m123
+w 0 copper s/m117 s/m122
+w 0 copper s/m119 s/m124
+w 0 copper s/m121 s/m125
+w 0 copper s/m116 s/m12
+w 0 copper s/m118 s/m14
+w 0 copper s/m120 s/m11
+w 0 copper s/m113 s/m124
+w 0 copper s/m129 s/m66
+w 0 copper s/m126 s/m127
+w 0 copper s/m126 s/m129
+w 0 copper s/m127 s/m128
+w 0 copper s/m136 s/m63
+w 0 copper s/m137 s/m62
+w 0 copper s/m130 s/m135
+w 0 copper s/m131 s/m134
+w 0 copper s/m132 s/m133
+w 0 copper s/m130 s/m119
+w 0 copper s/m130 s/m131
+w 0 copper s/m131 s/m132
+w 0 copper s/m139 s/m64
+w 0 copper s/m139 s/m140
+w 0 copper s/m138 s/m133
+w 0 copper s/m142 s/m150
+w 0 copper s/m143 s/m144
+w 0 copper s/m145 s/m146
+w 0 copper s/m147 s/m148
+w 0 copper s/m150 s/m132
+w 0 copper s/m153 s/m156
+w 0 copper s/m157 s/m131
+w 0 copper s/m141 s/m131
+w 0 copper s/m149 s/m151
+w 0 copper s/m141 s/m151
+w 0 copper s/m144 s/m155
+w 0 copper s/m145 s/m153
+w 0 copper s/m146 s/m154
+w 0 copper s/m148 s/m152
+w 0 copper s/m143 s/m156
+w 0 copper s/m149 s/m153
+w 0 copper s/m145 s/m147
+w 0 copper s/m166 s/m62
+w 0 copper s/m160 s/m162
+w 0 copper s/m161 s/m163
+w 0 copper s/m158 s/m162
+w 0 copper s/m159 s/m163
+w 0 copper s/m160 s/m164
+w 0 copper s/m161 s/m165
+w 0 copper s/m158 s/m159
+w 0 copper s/m158 s/m166
+w 0 copper s/m168 s/m171
+w 0 copper s/m170 s/m172
+w 0 copper s/m167 s/m171
+w 0 copper s/m168 s/m173
+w 0 copper s/m169 s/m172
+w 0 copper s/m170 s/m174
+w 0 copper s/m167 s/m165
+w 0 copper s/m167 s/m169
+w 0 copper s/m176 s/m179
+w 0 copper s/m178 s/m180
+w 0 copper s/m175 s/m179
+w 0 copper s/m176 s/m181
+w 0 copper s/m177 s/m180
+w 0 copper s/m178 s/m182
+w 0 copper s/m175 s/m169
+w 0 copper s/m175 s/m177
+w 0 copper s/m185 s/m103
+w 0 copper s/m183 s/m184
+w 0 copper s/m183 s/m111
+w 0 copper s/m186 s/m50
+w 0 copper s/m187 s/m97
+w 0 copper s/m190 s/m75
+w 0 copper s/m188 s/m189
+w 0 copper s/m189 s/m190
+w 0 copper s/m194 s/m60
+w 0 copper s/m191 s/m8
+w 0 copper s/m192 s/m9
+w 0 copper s/m192 s/m193
+w 0 copper s/m196 s/m188
+w 0 copper s/m29 s/m30
+w 0 copper s/m30 s/m31
+w 0 copper s/m31 s/m32
+w 0 copper s/m32 s/m33
+w 0 copper s/m195 s/m196
+w 0 copper s/m33 s/m195
+w 0 copper s/m197 s/m195
+w 0 copper s/m200 s/m211
+w 0 copper s/m198 s/m210
+w 0 copper s/m201 s/m209
+w 0 copper s/m204 s/m212
+w 0 copper s/m199 s/m210
+w 0 copper s/m202 s/m209
+w 0 copper s/m205 s/m212
+w 0 copper s/m198 s/m46
+w 0 copper s/m200 s/m47
+w 0 copper s/m208 s/m21
+w 0 copper s/m203 s/m19
+w 0 copper s/m206 s/m20
+w 0 copper s/m201 s/m23
+w 0 copper s/m202 s/m212
+w 0 copper s/m203 s/m207
+w 0 copper s/m217 s/m220
+w 0 copper s/m221 s/m42
+w 0 copper s/m216 s/m219
+w 0 copper s/m214 s/m86
+w 0 copper s/m215 s/m44
+w 0 copper s/m218 s/m88
+w 0 copper s/m216 s/m69
+w 0 copper s/m218 s/m220
+w 0 copper s/m213 s/m219
+w 0 copper s/m222 s/m93
+w 0 copper s/m222 s/m223
+w 0 copper s/m223 s/m225
+w 0 copper s/m224 s/m217
+w 0 copper s/m229 s/m222
+w 0 copper s/m226 s/m229
+w 0 copper s/m227 s/m229
+w 0 copper s/m226 s/m228
+w 0 copper s/m230 s/m231
+w 0 copper s/m230 s/m38
+w 0 copper s/m232 s/m36
+w 0 copper s/m233 s/m231
+w 0 copper s/m234 s/m257
+w 0 copper s/m236 s/m247
+w 0 copper s/m243 s/m259
+w 0 copper s/m244 s/m245
+w 0 copper s/m246 s/m197
+w 0 copper s/m247 s/m258
+w 0 copper s/m234 s/m248
+w 0 copper s/m248 s/m260
+w 0 copper s/m235 s/m248
+w 0 copper s/m237 s/m247
+w 0 copper s/m243 s/m245
+w 0 copper s/m248 s/m197
+w 0 copper s/m249 s/m257
+w 0 copper s/m235 s/m247
+w 0 copper s/m236 s/m250
+w 0 copper s/m237 s/m238
+w 0 copper s/m237 s/m251
+w 0 copper s/m238 s/m239
+w 0 copper s/m238 s/m252
+w 0 copper s/m239 s/m240
+w 0 copper s/m239 s/m253
+w 0 copper s/m240 s/m241
+w 0 copper s/m240 s/m254
+w 0 copper s/m241 s/m242
+w 0 copper s/m241 s/m255
+w 0 copper s/m242 s/m243
+w 0 copper s/m242 s/m256
+w 0 copper s/m263 s/m267
+w 0 copper s/m264 s/m270
+w 0 copper s/m267 s/m271
+w 0 copper s/m261 s/m265
+w 0 copper s/m268 s/m270
+w 0 copper s/m262 s/m263
+w 0 copper s/m262 s/m264
+w 0 copper s/m266 s/m269
+w 0 copper s/m261 s/m268
+w 0 copper s/m265 s/m266
+w 0 copper s/m261 s/m272
+w 0 copper s/m272 s/m32
+w 0 copper s/m273 s/m271
+w 0 copper s/m274 s/m29
+w 0 copper s/m276 s/m279
+w 0 copper s/m282 s/m283
+w 0 copper s/m278 s/m261
+w 0 copper s/m275 s/m281
+w 0 copper s/m276 s/m282
+w 0 copper s/m277 s/m280
+w 0 copper s/m275 s/m270
+w 0 copper s/m276 s/m261
+w 0 copper s/m275 s/m277
+w 0 copper s/m284 s/m283
+w 0 copper s/m297 s/m300
+w 0 copper s/m298 s/m301
+w 0 copper s/m285 s/m292
+w 0 copper s/m288 s/m291
+w 0 copper s/m290 s/m293
+w 0 copper s/m299 s/m302
+w 0 copper s/m285 s/m252
+w 0 copper s/m285 s/m297
+w 0 copper s/m286 s/m294
+w 0 copper s/m287 s/m295
+w 0 copper s/m288 s/m296
+w 0 copper s/m289 s/m298
+w 0 copper s/m290 s/m299
+w 0 copper s/m286 s/m257
+w 0 copper s/m287 s/m249
+w 0 copper s/m288 s/m250
+w 0 copper s/m289 s/m254
+w 0 copper s/m290 s/m256
+w 0 copper s/m303 s/m269
+w 0 copper s/m308 s/m312
+w 0 copper s/m311 s/m294
+w 0 copper s/m312 s/m313
+w 0 copper s/m307 s/m314
+w 0 copper s/m309 s/m298
+w 0 copper s/m309 s/m316
+w 0 copper s/m310 s/m300
+w 0 copper s/m310 s/m315
+w 0 copper s/m313 s/m302
+w 0 copper s/m304 s/m315
+w 0 copper s/m306 s/m316
+w 0 copper s/m307 s/m303
+w 0 copper s/m305 s/m299
+w 0 copper s/m318 s/m320
+w 0 copper s/m317 s/m232
+w 0 copper s/m317 s/m318
+w 0 copper s/m319 s/m320
+w 0 copper s/m322 s/m196
+w 0 copper s/m321 s/m323
+w 0 copper s/m323 s/m324
+w 0 copper s/m321 s/m195
+w 0 copper s/m325 s/m326
+w 0 copper s/m325 s/m322
+w 0 copper s/m331 s/m334
+w 0 copper s/m332 s/m335
+w 0 copper s/m327 s/m267
+w 0 copper s/m328 s/m262
+w 0 copper s/m327 s/m333
+w 0 copper s/m328 s/m331
+w 0 copper s/m329 s/m332
+w 0 copper s/m329 s/m264
+w 0 copper s/m330 s/m265
+w 0 copper s/m337 s/m338
+w 0 copper s/m337 s/m339
+w 0 copper s/m336 s/m338
+w 0 copper s/m336 s/m335
+w 0 copper s/m340 s/m303
+w 0 copper s/m341 s/m269
+w 0 copper s/m342 s/m339
+w 0 copper s/m343 s/m189
+w 0 copper s/m344 s/m189
+w 0 copper s/m346 s/m347
+w 0 copper s/m345 s/m346
+w 0 copper s/m345 s/m343
+w 0 copper s/m348 s/m349
+w 0 copper s/m348 s/m188
+w 0 copper s/m353 s/m101
+w 0 copper s/m350 s/m354
+w 0 copper s/m350 s/m352
+w 0 copper s/m350 s/m353
+w 0 copper s/m351 s/m354
+w 0 copper s/m355 s/m343
+w 0 copper s/m356 s/m358
+w 0 copper s/m357 s/m206
+w 0 copper s/m356 s/m203
+w 0 copper s/m359 s/m187
+e s/m0 medium-electric-pole 8,11
+e s/m1 medium-electric-pole 10,14
+e s/m2 medium-electric-pole 10,18
+e s/m3 medium-electric-pole 14,14
+e s/m4 medium-electric-pole 14,18
+e s/m5 medium-electric-pole 21,13
+e s/m6 medium-electric-pole 21,17
+e s/m7 medium-electric-pole 40,57
+e s/m8 medium-electric-pole 47,57
+e s/m9 medium-electric-pole 54,57
+e s/m10 medium-electric-pole -10,60
+e s/m11 medium-electric-pole -8,58
+e s/m12 medium-electric-pole -8,51
+e s/m13 medium-electric-pole -8,44
+e s/m14 medium-electric-pole -8,37
+e s/m15 medium-electric-pole -8,30
+e s/m16 medium-electric-pole -13,79
+e s/m17 medium-electric-pole -13,86
+e s/m18 medium-electric-pole -13,72
+e s/m19 medium-electric-pole -49,36
+e s/m20 medium-electric-pole -42,36
+e s/m21 medium-electric-pole -35,36
+e s/m22 medium-electric-pole -29,11
+e s/m23 medium-electric-pole -22,11
+e s/m24 medium-electric-pole -15,11
+e s/m25 medium-electric-pole -8,11
+e s/m26 medium-electric-pole -1,11
+e s/m27 long-handed-inserter 28,-3 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m28 long-handed-inserter 30,-3 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m29 medium-electric-pole 11,-45
+e s/m30 medium-electric-pole 18,-45
+e s/m31 medium-electric-pole 25,-45
+e s/m32 medium-electric-pole 32,-45
+e s/m33 medium-electric-pole 39,-45
+e s/m34 medium-electric-pole -8,-34
+e s/m35 medium-electric-pole -4,-26
+e s/m36 medium-electric-pole 0,-18
+e s/m37 medium-electric-pole 0,-9
+e s/m38 medium-electric-pole 5,-2
+e s/m39 medium-electric-pole 5,7
+e s/m40 medium-electric-pole -12,-7
+e s/m41 medium-electric-pole -3,-7
+e s/m42 medium-electric-pole -25,51
+e s/m43 medium-electric-pole -20,44
+e s/m44 medium-electric-pole -16,37
+e s/m45 medium-electric-pole -11,30
+e s/m46 medium-electric-pole -3,26
+e s/m47 medium-electric-pole 5,22
+e s/m48 medium-electric-pole 24,4
+e s/m49 medium-electric-pole 29,7
+e s/m50 medium-electric-pole 24,1
+e s/m51 medium-electric-pole 21,12
+e s/m52 medium-electric-pole -5,44
+e s/m53 medium-electric-pole -10,37
+e s/m54 medium-electric-pole 34,0
+e s/m55 medium-electric-pole 39,4
+e s/m56 medium-electric-pole 39,8
+e s/m57 medium-electric-pole 44,5
+e s/m58 medium-electric-pole 47,4
+e s/m59 medium-electric-pole 47,8
+e s/m60 medium-electric-pole 39,54
+e s/m61 medium-electric-pole 34,47
+e s/m62 medium-electric-pole 31,39
+e s/m63 medium-electric-pole 26,32
+e s/m64 medium-electric-pole 26,23
+e s/m65 medium-electric-pole -14,72
+e s/m66 medium-electric-pole -10,64
+e s/m67 medium-electric-pole 39,9
+e s/m68 medium-electric-pole -15,14
+e s/m69 medium-electric-pole -29,36
+e s/m70 medium-electric-pole -25,44
+e s/m71 medium-electric-pole -14,22
+e s/m72 medium-electric-pole -50,38
+e s/m73 medium-electric-pole 30,8
+e s/m74 small-electric-pole 63,-7
+e s/m75 small-electric-pole 56,-6
+e s/m76 small-electric-pole 54,1
+e s/m77 small-electric-pole 49,1
+e s/m78 small-electric-pole 54,4
+e s/m79 small-electric-pole 36,4
+e s/m80 small-electric-pole 49,-2
+e s/m81 small-electric-pole 50,8
+e s/m82 medium-electric-pole 52,1
+e s/m83 small-electric-pole -18,44
+e s/m84 small-electric-pole -11,51
+e s/m85 small-electric-pole -11,44
+e s/m86 small-electric-pole -16,51
+e s/m87 small-electric-pole -15,31
+e s/m88 small-electric-pole -16,58
+e s/m89 small-electric-pole -11,58
+e s/m90 medium-electric-pole -13,51
+e s/m91 medium-electric-pole -16,44
+e s/m92 medium-electric-pole -13,58
+e s/m93 small-electric-pole -18,73
+e s/m94 small-electric-pole -18,80
+e s/m95 small-electric-pole -18,87
+e s/m96 small-electric-pole -18,66
+e s/m97 small-electric-pole 24,-3
+e s/m98 small-electric-pole 45,-3
+e s/m99 small-electric-pole 55,-4
+e s/m100 small-electric-pole 59,-4
+e s/m101 small-electric-pole 41,-3
+e s/m102 small-electric-pole 72,-4
+e s/m103 small-electric-pole 65,-6
+e s/m104 medium-electric-pole 66,-5
+e s/m105 small-electric-pole 38,-3
+e s/m106 small-electric-pole 42,0
+e s/m107 small-electric-pole 53,8
+e s/m108 small-electric-pole -12,-25
+e s/m109 small-electric-pole -5,-26
+e s/m110 small-electric-pole 55,4
+e s/m111 small-electric-pole 56,1
+e s/m112 small-electric-pole 56,8
+e s/m113 small-electric-pole 1,31
+e s/m114 small-electric-pole -2,44
+e s/m115 small-electric-pole 3,44
+e s/m116 small-electric-pole -2,51
+e s/m117 small-electric-pole 3,51
+e s/m118 small-electric-pole -2,37
+e s/m119 small-electric-pole 3,37
+e s/m120 small-electric-pole -2,58
+e s/m121 small-electric-pole 3,58
+e s/m122 medium-electric-pole 0,51
+e s/m123 medium-electric-pole 0,44
+e s/m124 medium-electric-pole 0,37
+e s/m125 medium-electric-pole 0,58
+e s/m126 small-electric-pole -6,71
+e s/m127 small-electric-pole -6,78
+e s/m128 small-electric-pole -6,85
+e s/m129 small-electric-pole -6,64
+e s/m130 small-electric-pole 8,36
+e s/m131 small-electric-pole 14,36
+e s/m132 small-electric-pole 20,36
+e s/m133 small-electric-pole 20,32
+e s/m134 small-electric-pole 14,32
+e s/m135 small-electric-pole 8,32
+e s/m136 small-electric-pole 28,32
+e s/m137 medium-electric-pole 29,39
+e s/m138 small-electric-pole 22,29
+e s/m139 small-electric-pole 26,25
+e s/m140 small-electric-pole 23,25
+e s/m141 small-electric-pole 15,39
+e s/m142 small-electric-pole 23,39
+e s/m143 small-electric-pole 29,51
+e s/m144 small-electric-pole 29,54
+e s/m145 small-electric-pole 23,51
+e s/m146 small-electric-pole 23,54
+e s/m147 small-electric-pole 17,51
+e s/m148 small-electric-pole 17,54
+e s/m149 small-electric-pole 18,45
+e s/m150 small-electric-pole 23,36
+e s/m151 small-electric-pole 15,43
+e s/m152 small-electric-pole 17,58
+e s/m153 small-electric-pole 23,47
+e s/m154 small-electric-pole 23,58
+e s/m155 small-electric-pole 29,58
+e s/m156 small-electric-pole 26,47
+e s/m157 medium-electric-pole 17,36
+e s/m158 small-electric-pole 40,39
+e s/m159 small-electric-pole 46,39
+e s/m160 small-electric-pole 40,32
+e s/m161 small-electric-pole 46,32
+e s/m162 small-electric-pole 40,35
+e s/m163 small-electric-pole 46,35
+e s/m164 small-electric-pole 40,28
+e s/m165 small-electric-pole 46,28
+e s/m166 small-electric-pole 33,40
+e s/m167 small-electric-pole 52,28
+e s/m168 small-electric-pole 52,35
+e s/m169 small-electric-pole 58,28
+e s/m170 small-electric-pole 58,35
+e s/m171 small-electric-pole 52,32
+e s/m172 small-electric-pole 58,32
+e s/m173 small-electric-pole 52,39
+e s/m174 small-electric-pole 58,39
+e s/m175 small-electric-pole 64,28
+e s/m176 small-electric-pole 64,35
+e s/m177 small-electric-pole 70,28
+e s/m178 small-electric-pole 70,35
+e s/m179 small-electric-pole 64,32
+e s/m180 small-electric-pole 70,32
+e s/m181 small-electric-pole 64,39
+e s/m182 small-electric-pole 70,39
+e s/m183 small-electric-pole 62,3
+e s/m184 small-electric-pole 68,3
+e s/m185 medium-electric-pole 65,-5
+e s/m186 small-electric-pole 27,1
+e s/m187 small-electric-pole 27,-3
+e s/m188 medium-electric-pole 49,-28
+e s/m189 medium-electric-pole 53,-20
+e s/m190 medium-electric-pole 53,-11
+e s/m191 small-electric-pole 47,51
+e s/m192 small-electric-pole 54,51
+e s/m193 small-electric-pole 61,51
+e s/m194 small-electric-pole 39,51
+e s/m195 small-electric-pole 41,-38
+e s/m196 small-electric-pole 45,-32
+e s/m197 small-electric-pole 44,-42
+e s/m198 small-electric-pole -7,24
+e s/m199 small-electric-pole -7,19
+e s/m200 small-electric-pole 0,20
+e s/m201 small-electric-pole -21,17
+e s/m202 small-electric-pole -21,22
+e s/m203 small-electric-pole -52,31
+e s/m204 small-electric-pole -28,24
+e s/m205 small-electric-pole -28,19
+e s/m206 small-electric-pole -45,31
+e s/m207 small-electric-pole -59,31
+e s/m208 small-electric-pole -37,31
+e s/m209 medium-electric-pole -21,19
+e s/m210 medium-electric-pole -7,22
+e s/m211 medium-electric-pole 0,19
+e s/m212 medium-electric-pole -28,22
+e s/m213 small-electric-pole -23,31
+e s/m214 small-electric-pole -19,51
+e s/m215 small-electric-pole -19,37
+e s/m216 small-electric-pole -26,37
+e s/m217 small-electric-pole -25,58
+e s/m218 small-electric-pole -19,58
+e s/m219 medium-electric-pole -24,37
+e s/m220 medium-electric-pole -24,58
+e s/m221 medium-electric-pole -24,51
+e s/m222 small-electric-pole -25,73
+e s/m223 small-electric-pole -25,80
+e s/m224 small-electric-pole -25,65
+e s/m225 small-electric-pole -25,87
+e s/m226 small-electric-pole -32,76
+e s/m227 small-electric-pole -32,69
+e s/m228 small-electric-pole -32,83
+e s/m229 small-electric-pole -27,73
+e s/m230 small-electric-pole 8,-7
+e s/m231 small-electric-pole 13,-7
+e s/m232 small-electric-pole 6,-18
+e s/m233 small-electric-pole 16,-13
+e s/m234 small-electric-pole 49,-45
+e s/m235 small-electric-pole 52,-42
+e s/m236 small-electric-pole 57,-45
+e s/m237 small-electric-pole 61,-42
+e s/m238 small-electric-pole 65,-45
+e s/m239 small-electric-pole 69,-42
+e s/m240 small-electric-pole 73,-45
+e s/m241 small-electric-pole 77,-42
+e s/m242 small-electric-pole 81,-45
+e s/m243 small-electric-pole 85,-42
+e s/m244 small-electric-pole 89,-45
+e s/m245 small-electric-pole 89,-42
+e s/m246 small-electric-pole 44,-45
+e s/m247 small-electric-pole 57,-42
+e s/m248 small-electric-pole 48,-42
+e s/m249 small-electric-pole 53,-48
+e s/m250 small-electric-pole 61,-48
+e s/m251 small-electric-pole 64,-38
+e s/m252 small-electric-pole 69,-48
+e s/m253 small-electric-pole 72,-38
+e s/m254 small-electric-pole 77,-48
+e s/m255 small-electric-pole 80,-38
+e s/m256 small-electric-pole 85,-48
+e s/m257 small-electric-pole 49,-48
+e s/m258 small-electric-pole 57,-39
+e s/m259 small-electric-pole 85,-39
+e s/m260 small-electric-pole 49,-39
+e s/m261 small-electric-pole 32,-59
+e s/m262 small-electric-pole 18,-63
+e s/m263 small-electric-pole 13,-63
+e s/m264 small-electric-pole 23,-63
+e s/m265 small-electric-pole 33,-63
+e s/m266 small-electric-pole 38,-61
+e s/m267 small-electric-pole 10,-63
+e s/m268 small-electric-pole 27,-61
+e s/m269 small-electric-pole 43,-61
+e s/m270 small-electric-pole 23,-60
+e s/m271 small-electric-pole 11,-60
+e s/m272 small-electric-pole 31,-52
+e s/m273 small-electric-pole 11,-55
+e s/m274 small-electric-pole 12,-48
+e s/m275 small-electric-pole 24,-56
+e s/m276 small-electric-pole 36,-56
+e s/m277 small-electric-pole 18,-56
+e s/m278 small-electric-pole 30,-56
+e s/m279 small-electric-pole 39,-56
+e s/m280 small-electric-pole 18,-52
+e s/m281 small-electric-pole 24,-52
+e s/m282 small-electric-pole 36,-52
+e s/m283 small-electric-pole 39,-52
+e s/m284 small-electric-pole 43,-52
+e s/m285 small-electric-pole 69,-52
+e s/m286 small-electric-pole 48,-52
+e s/m287 small-electric-pole 54,-52
+e s/m288 small-electric-pole 60,-52
+e s/m289 small-electric-pole 78,-52
+e s/m290 small-electric-pole 84,-52
+e s/m291 small-electric-pole 63,-52
+e s/m292 small-electric-pole 72,-52
+e s/m293 small-electric-pole 87,-52
+e s/m294 small-electric-pole 48,-56
+e s/m295 small-electric-pole 54,-56
+e s/m296 small-electric-pole 60,-56
+e s/m297 small-electric-pole 69,-56
+e s/m298 small-electric-pole 78,-56
+e s/m299 small-electric-pole 84,-56
+e s/m300 small-electric-pole 67,-56
+e s/m301 small-electric-pole 76,-56
+e s/m302 small-electric-pole 87,-56
+e s/m303 small-electric-pole 48,-66
+e s/m304 small-electric-pole 59,-61
+e s/m305 small-electric-pole 83,-61
+e s/m306 small-electric-pole 71,-61
+e s/m307 small-electric-pole 51,-63
+e s/m308 small-electric-pole 91,-62
+e s/m309 small-electric-pole 77,-59
+e s/m310 small-electric-pole 65,-59
+e s/m311 small-electric-pole 48,-58
+e s/m312 small-electric-pole 91,-60
+e s/m313 small-electric-pole 89,-59
+e s/m314 small-electric-pole 54,-63
+e s/m315 small-electric-pole 63,-62
+e s/m316 small-electric-pole 75,-62
+e s/m317 small-electric-pole 6,-25
+e s/m318 small-electric-pole 13,-25
+e s/m319 small-electric-pole 22,-25
+e s/m320 small-electric-pole 15,-25
+e s/m321 small-electric-pole 36,-35
+e s/m322 small-electric-pole 43,-32
+e s/m323 small-electric-pole 33,-35
+e s/m324 small-electric-pole 32,-30
+e s/m325 small-electric-pole 42,-29
+e s/m326 small-electric-pole 41,-29
+e s/m327 small-electric-pole 10,-66
+e s/m328 small-electric-pole 18,-66
+e s/m329 small-electric-pole 26,-66
+e s/m330 small-electric-pole 31,-67
+e s/m331 small-electric-pole 17,-70
+e s/m332 small-electric-pole 25,-70
+e s/m333 small-electric-pole 11,-70
+e s/m334 small-electric-pole 19,-70
+e s/m335 small-electric-pole 27,-70
+e s/m336 small-electric-pole 32,-75
+e s/m337 small-electric-pole 39,-73
+e s/m338 small-electric-pole 37,-73
+e s/m339 small-electric-pole 42,-72
+e s/m340 small-electric-pole 47,-66
+e s/m341 small-electric-pole 43,-60
+e s/m342 small-electric-pole 43,-72
+e s/m343 small-electric-pole 59,-20
+e s/m344 small-electric-pole 51,-20
+e s/m345 small-electric-pole 65,-17
+e s/m346 small-electric-pole 68,-17
+e s/m347 small-electric-pole 68,-16
+e s/m348 small-electric-pole 54,-26
+e s/m349 small-electric-pole 57,-27
+e s/m350 small-electric-pole 40,-11
+e s/m351 small-electric-pole 32,-11
+e s/m352 small-electric-pole 44,-11
+e s/m353 small-electric-pole 41,-4
+e s/m354 small-electric-pole 39,-13
+e s/m355 small-electric-pole 62,-21
+e s/m356 small-electric-pole -52,24
+e s/m357 small-electric-pole -45,28
+e s/m358 small-electric-pole -54,22
+e s/m359 small-electric-pole 28,-4
