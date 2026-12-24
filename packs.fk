@@ -1,0 +1,24 @@
+# Red and green packs, 33 a minute of each, from iron and copper plates.
+import Assembler, Provider from "machines.fk"
+import AsmCellLR from "rows.fk"
+import GreenCell from "cells.fk"
+box (161, -48) (226, 2)
+port iron: in iron-plate @(166, 2, s) rate=4.5/s
+port copper: in copper-plate @(161, -30, w) rate=1.6/s
+gear1 = Assembler<recipe=iron-gear-wheel> @(170, -6)
+gear2 = Assembler<recipe=iron-gear-wheel> @(170, -12)
+belts = Assembler<recipe=transport-belt> @(178, -6)
+circ = GreenCell @(170, -24)
+hands = Assembler<recipe=inserter> @(180, -16)
+red = Stack<cell=AsmCellLR, recipe=automation-science-pack, l=copper-plate, r=iron-gear-wheel, out=automation-science-pack, n=4> @(190, -34)
+grn = Stack<cell=AsmCellLR, recipe=logistic-science-pack, l=inserter, r=transport-belt, out=logistic-science-pack, n=5> @(190, -12)
+o1 = Provider @(168, -40)
+o2 = Provider @(168, -42)
+net fe: iron -> gear1.feed, gear2.feed, belts.feed, hands.feed, circ.fe_in
+net cu: copper -> circ.cu_in, red[0].l_in
+net ge: gear1.take, gear2.take -> belts.feed, hands.feed, red[0].r_in
+net gr: circ.p_out -> hands.feed
+net hn: hands.take -> grn[0].l_in
+net bt: belts.take -> grn[0].r_in
+net rp: red[-1].p_out -> o1.fill
+net gp: grn[-1].p_out -> o2.fill

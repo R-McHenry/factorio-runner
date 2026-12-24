@@ -1,6 +1,6 @@
 """Stage 8: the nests on the way are cleared by turrets the spider sets up; then it lays the line to the far copper."""
 from s7_parts import *
-import town2
+import town2, sys
 def turrets(spots, rounds=10):
     S = Sheet2()
     for x, y in spots: S.put("gun-turret", x, y, 0, items=[{"id": {"name": "piercing-rounds-magazine"}, "items": {"in_inventory": [{"inventory": 1, "stack": 0, "count": rounds}]}}])
@@ -46,4 +46,5 @@ def main2(r, w, sp):
     b = bill_of_ghosts(r, 190, -260, 600, 90); r.say("far bill", b); sp.load(b); sp.build(ROUTE); r.say("left", r.ghosts()); r.save("s8c")
 AGENDA3 = "military military-2 physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 oil-processing plastics sulfur-processing advanced-circuit chemical-science-pack battery flammables modules speed-module productivity-module bulk-inserter inserter-capacity-bonus-1 explosives military-science-pack military-3".split()
 if __name__ == "__main__":
+    if sys.argv[1:] == ["nest"]: r = Run(); r.load("s7a"); main(r); sys.exit()          # first this, then the line
     r = Run(); r.load("s8a"); Q = Quads(r, QUAD); w = Workshop(r, benches(r), {**WANT, "gun-turret": 40, "piercing-rounds-magazine": 400}); w.benches.remove(6); sp = Spider(r); lay_line(r, w, sp); main2(r, w, sp)

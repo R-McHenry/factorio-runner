@@ -1,0 +1,53 @@
+"""What joins the chemistry, the space works and the silo to what stands: labs, roboports, belts, the acid pipe, the silo itself."""
+from works import *
+def more_labs():
+    """Nine more labs, each fed by a hand from the lab before it."""
+    S = Sheet2()
+    for x in (1, 5, 9, 13, 17): S.tile("lab", x, 22); S.tile("inserter", x, 25, 8)
+    for x in (5, 9, 13, 17):
+        S.tile("inserter", x, 29, 0); S.tile("lab", x, 30)
+    S.chain(MP, [(20, 26), (20, 31), (16, 32), (12, 32), (8, 32)]); return S
+def upipe(S, *pts):
+    """A pipe under everything: pairs of pipe-to-ground along straight legs, a plain pipe at each corner."""
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        dx = (x1 > x0) - (x1 < x0); dy = (y1 > y0) - (y1 < y0); n = abs(x1 - x0) + abs(y1 - y0); S.tile("pipe", x0, y0); S.tile("pipe", x1, y1); i = 1
+        f = {(0, -1): 0, (1, 0): 4, (0, 1): 8, (-1, 0): 12}[dx, dy]                                    # a pipe-to-ground faces its open end
+        while i < n:
+            j = min(i + 10, n - 1)
+            if j <= i: S.tile("pipe", x0 + dx * i, y0 + dy * i); break
+            S.tile("pipe-to-ground", x0 + dx * i, y0 + dy * i, (f + 8) % 16); S.tile("pipe-to-ground", x0 + dx * j, y0 + dy * j, f); i = j + 1
+def under(S, x0, y0, x1, y1, d): S._one("underground-belt", x0, y0, d); S.e[next(k for k in S.e if k[0] == "underground-belt" and k[1:3] == (x0 + .5, y0 + .5))]["type"] = "input"; S.tile("underground-belt", x1, y1, d, type="output")
+def ports():
+    S = Sheet2(); S.put("roboport", 70, -44); S.put("roboport", 120, -64)
+    for y in (-34, -20): S.tile("inserter", 90, y, 4); S.tile("passive-provider-chest", 89, y, bar=9)          # circuits and cable of the blue works for the robots
+    S.chain(MP, [(95, -32), (90, -31)]); S.chain(MP, [(95, -21), (90, -22)])
+    k = S.chain(MP, [(118, -34), (118, -41), (117, -47), (110, -51)]); S.chain(MP, [(110, -61), (117, -62)])
+    S.chain(MP, [(92, -73), (84, -73), (78, -66), (71, -69), (63, -67), (57, -66)]); S.chain(MP, [(63, -67), (70, -62), (70, -55), (70, -47)]); return S
+SPLITS = [(132, 11, 4), (156, 4, 4), (165, 4, 4)]
+def packs_hook():
+    """Red and green packs (packs.fk): iron off the row to Load, copper off the column to the space works, robots for what it makes."""
+    S = Sheet2(); S.belt((166, 4), (166, 3)); S._one("transport-belt", 159, -30, 4); S._one("transport-belt", 160, -30, 4)
+    S.put("roboport", 163, -44); S.chain(MP, [(173, -39), (166, -42)]); S.chain(MP, [(173, -8), (166, -8)]); return S
+def feeds():
+    S = Sheet2(); S.belt((157, 4), (157, -47))                                                           # iron
+    S.belt((133, 12), (151, 12)); under(S, 152, 12, 156, 12, 4); S.belt((157, 12), (158, 12), (158, 7)); under(S, 158, 6, 158, 3, 0); S.belt((158, 2), (158, -47)); S.splitter(158, -29, 0)   # copper
+    S.tile("long-handed-inserter", 76, -9, 4); S.belt((74, -9), (74, -56)); S._one("transport-belt", 74, -56, 4); under(S, 75, -56, 77, -56, 4); S.belt((78, -56), (79, -56))                     # steel
+    S.tile("fast-inserter", 77, -12, 4); S.belt((76, -12), (76, -70), (79, -70))                        # plastic
+    upipe(S, (57, -26), (70, -26), (70, -50), (79, -50))                                                # acid
+    S._one("transport-belt", 79, -68, 12); S._one("transport-belt", 78, -68, 12); under(S, 77, -68, 75, -68, 12); S.belt((74, -68), (60, -68))
+    S.tile("fast-inserter", 59, -68, 4, use_filters=True, filters=[{"index": 1, "name": "processing-unit", "quality": "normal", "comparator": "="}]); S.tile("passive-provider-chest", 58, -68, bar=4)
+    S.belt((57, -44), (58, -44), (58, -61)); S.tile(MP, 77, -8); S.tile(MP, 79, -15); return S
+def silo():
+    S = Sheet2(); S.tile("rocket-silo", 60, -66)
+    for x in (61, 62, 64, 65): S.tile("fast-inserter", x, -67, 0)
+    for y in (-61, -62): S.tile("fast-inserter", 59, y, 12)
+    S.chain(MP, [(57, -66), (57, -60)]); return S
+if __name__ == "__main__":
+    A = Sheet2(); [A.merge(f()) for f in (more_labs, ports, feeds, silo, packs_hook)]; print(clashes(A)); print(A.bill())
+    from fk.api import read_layout, Catalog
+    cat = Catalog.load(); taken = {}
+    for n in ("blue", "space", "chem", "packs"):
+        L = read_layout(f"out/{n}.fkp")
+        for e in L.entities.values():
+            for q in L.cells(cat, e): taken[tuple(q)[:2]] = n + " " + e.name
+    print([(k, taken[c]) for k in A.e for c in tiles(*k) if c in taken and "pole" not in k[0]][:12])

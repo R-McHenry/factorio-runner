@@ -168,6 +168,15 @@ local n=math.min({cap},math.max(1,math.ceil({secs}*#ms*ms[1].crafting_speed/{t})
 rcon.print('quad {i}: '..#ms..' machines -> {item}, up to {target}')"""
         s.job[i] = (item, target); r.say(r.lua(code))
 
+class Yard:
+    """Benches and quads as one: the quads stand behind the benches, numbered from 100."""
+    def __init__(s, B, Q): s.B, s.Q = B, Q; s.plots = B.plots; s.job = {}; s.quiet = True
+    def set(s, i, item, target, **kw):
+        if i >= 100: s.Q.set(i - 100, item, target, **kw); s.job[i] = (item, target)
+        else:
+            s.B.set(i, item, target, **kw)
+            if i in s.B.job: s.job[i] = s.B.job[i]
+            else: s.job.pop(i, None)
 class Workshop:
     """The benches as one workshop. What to make is read off the map: what the ghosts lack, plus a shelf stock (`want`), worked back to
     parts. Each look gives every bench the most work left among the things whose parts are in stock: a player at the map does the same."""
