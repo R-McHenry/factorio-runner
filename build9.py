@@ -113,3 +113,27 @@ for x in (27, 34):
     hand(g, x + 2, -43, 'W', **limit('processing-unit', 1000)); W.add(g, 'passive-provider-chest', x + 3, -43)
 W.autopole(g); W.flush()
 p = os.path.join(HERE, 'out', 'pu2.fkp'); L = [l for l in open(p) if 'oil2/' not in l]; open(p, 'w').writelines(L)
+job('job_speed', R4, 'W', 'speed-module', 12, mach=A2); job('job_givec', R4, 'E', 'passive-provider-chest', 30)
+W.flush()
+# ==== p30: the eastern iron (2.0M at 275..306,-67..-40): four ports in a chain build it, one belt of ore west, twenty electric furnaces that give to the robots
+W.flush()
+g3 = __import__('fk.terrain', fromlist=['load']).load(os.path.join(HERE, 'ground3.txt')); W.block |= {tuple(c) for c in g3.blocking()} | {tuple(c) for c in g3.cliffs}
+IY = -46; g = 'iron2p'
+for x, y in ((110, -37), (159, -39), (208, -39), (257, -39)): W.add(g, 'roboport', x, y)
+for x, y in ((106, -36), (133, -38), (155, -38), (182, -38), (204, -38), (231, -38), (253, -38), (270, -38)): W.add(g, 'big-electric-pole', x, y)
+W.add(g, 'big-electric-pole', 100, -22 - 6)
+W.autopole(g); W.connect(g)
+g = 'iron2'
+W.belt(g, [(305, IY), (92, IY)])
+for k in range(10):
+    x = 277 + 3 * k
+    W.add(g, 'electric-mining-drill', x, IY - 2, 'S'); W.add(g, 'electric-mining-drill', x, IY + 2, 'N')
+    x = 93 + 3 * k
+    for s_, a in ((-1, 'S'), (1, 'N')):
+        hand(g, x, IY + s_, a); W.add(g, 'electric-furnace', x, IY + 3 * s_); hand(g, x, IY + 5 * s_, a, **limit('iron-plate', 12000)); W.add(g, 'passive-provider-chest', x, IY + 6 * s_)
+W.autopole(g); W.connect(g); W.flush()
+for n_ in ('iron2p', 'iron2'):
+    p = os.path.join(HERE, 'out', n_ + '.fkp'); L = [l for l in open(p) if 'oil2/' not in l or n_ == 'iron2p']; open(p, 'w').writelines(L)
+print({k: __import__('collections').Counter(W.ents[e]['name'] for e in W.groups[k]) for k in ('iron2p', 'iron2')})
+job('job_porte', R4, 'S', 'roboport', 4); job('job_efurn3', R4, 'E', 'electric-furnace', 20, mach=A2); job('job_pole2', R4, 'W', 'medium-electric-pole', 60)
+W.flush()

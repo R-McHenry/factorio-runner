@@ -1,0 +1,26 @@
+# (goes on from p29 stopped and saved as s29a) the eastern iron: ports in a chain, 20 drills, a belt, 20 electric furnaces; speed modules for the refineries
+from s29a
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 900 do carry iron-ore 50 in @48,-40 --name steel-chest
+on keepc repeat 30s when alert no-research do research laser railway production-science-pack nuclear-power uranium-mining electric-energy-accumulators
+( [ request @33,-4 requester-chest iron-plate=100 iron-gear-wheel=100 electronic-circuit=100 steel-plate=200 pipe=20 iron-stick=60 copper-cable=60 copper-plate=60 advanced-circuit=100 stone-brick=60 assembling-machine-1=4 flying-robot-frame=6 steel-chest=4 inserter=10 battery=10 electric-engine-unit=10 low-density-structure=10 engine-unit=4 stone-furnace=12
+    paste out/iron2p.fkp @0,0 force ghosts
+    paste out/iron2.fkp @0,0 force ghosts
+  ]
+  [ swap R4 S job_porte
+    when made roboport >= 10
+    swap R4 S job_ptgb
+  ]
+  [ swap R4 E job_efurn3
+    when made electric-furnace >= 37
+    swap R4 E job_givec
+  ]
+  [ swap R4 W job_pole2
+    at +60m
+    swap R4 W job_speed
+    when have speed-module >= 6
+    carry speed-module 3 in @2,-24 --name oil-refinery
+    carry speed-module 3 in @12,-24 --name oil-refinery
+    swap R4 W job_pole2
+  ]
+)
+end +700m

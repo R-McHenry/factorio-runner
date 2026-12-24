@@ -1,0 +1,47 @@
+# (goes on from p29 stopped and saved as s29a) the eastern iron: ports in a chain, 20 drills, a belt, 20 electric furnaces; speed modules for the refineries
+from s29a
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 900 do carry iron-ore 50 in @48,-40 --name steel-chest
+on keepc repeat 30s when alert no-research do research laser railway production-science-pack nuclear-power uranium-mining electric-energy-accumulators
+( [ request @33,-4 requester-chest iron-plate=100 iron-gear-wheel=100 electronic-circuit=100 steel-plate=200 pipe=20 iron-stick=60 copper-cable=60 copper-plate=60 advanced-circuit=100 stone-brick=60 assembling-machine-1=4 flying-robot-frame=6 steel-chest=4 inserter=10 battery=10 electric-engine-unit=10 low-density-structure=10 engine-unit=4 stone-furnace=12
+    paste out/iron2p.fkp @0,0 force ghosts
+    paste out/iron2.fkp @0,0 force ghosts
+  ]
+  [ decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_porte.fkp @0,0 ghosts
+    when made roboport >= 10
+    decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_ptgb.fkp @0,0 ghosts
+  ]
+  [ decon 34,-4,34,-4
+    decon 35,-5,37,-3
+    decon 38,-4,38,-4
+    paste out/job_efurn3.fkp @0,0 ghosts
+    when made electric-furnace >= 37
+    decon 34,-4,34,-4
+    decon 35,-5,37,-3
+    decon 38,-4,38,-4
+    paste out/job_givec.fkp @0,0 ghosts
+  ]
+  [ decon 32,-4,32,-4
+    decon 29,-5,31,-3
+    decon 28,-4,28,-4
+    paste out/job_pole2.fkp @0,0 ghosts
+    at +60m
+    decon 32,-4,32,-4
+    decon 29,-5,31,-3
+    decon 28,-4,28,-4
+    paste out/job_speed.fkp @0,0 ghosts
+    when have speed-module >= 6
+    carry speed-module 3 in @2,-24 --name oil-refinery
+    carry speed-module 3 in @12,-24 --name oil-refinery
+    decon 32,-4,32,-4
+    decon 29,-5,31,-3
+    decon 28,-4,28,-4
+    paste out/job_pole2.fkp @0,0 ghosts
+  ]
+)
+end +700m
