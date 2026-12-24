@@ -16,4 +16,7 @@ e blu414 passive-provider-chest -29,47
 e blu415 passive-provider-chest -35,41
 e blu416 medium-electric-pole -34,42
 e blu417 medium-electric-pole -30,46
+e link41 medium-electric-pole -31,38
+w 0 copper blu416 link41
 w 0 copper blu417 blu416
+w 0 copper blu417 link41

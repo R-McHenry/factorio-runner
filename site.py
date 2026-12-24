@@ -624,6 +624,7 @@ h.write()
 h = site.layer("iron2"); h.add("fast-inserter", -50, -37, "N", **below("iron-plate", 2500)); h.add("passive-provider-chest", -50, -36); h.write()     # a second iron foundry gives to the robots too
 for n, at in (("advs3", (-30, 28)), ("advs4", (-46, 28))): bench(n, {z: ("advanced-circuit", 600) for z in "NESW"}, {"electronic-circuit": 60, "plastic-bar": 60, "copper-cable": 100}, near=at)
 bench("fr2", {"N": ("flying-robot-frame", 60), "E": ("flying-robot-frame", 60), "S": ("electric-furnace", 30), "W": ("production-science-pack", 400)}, {"steel-plate": 40, "battery": 20, "electronic-circuit": 30, "electric-engine-unit": 12, "advanced-circuit": 40, "stone-brick": 60, "rail": 120, "electric-furnace": 6, "productivity-module": 6}, near=(-30, 25))
+h = site.layer("link4"); h.pole(-31, 38); h.write()
 bench("blu4", {z: ("chemical-science-pack", 500) for z in "NESW"}, {"sulfur": 20, "advanced-circuit": 60, "engine-unit": 40}, near=(-32, 40))
 # -- 34d: and a second row on the calcite, where it is rich
 c = site.layer("calc3")
