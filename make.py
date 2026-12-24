@@ -189,7 +189,7 @@ l.put(FI, 49, 88, "S", **filt("steel-plate")); l.put(PP, 49, 87); l.poles(); l.s
 A2, CP = "assembling-machine-2", "chemical-plant"
 l = Lay("conc")      # stone off the end of the mine's belt, bricks, concrete with ore off the ore belt; water from the main at y 62
 l.put("underground-belt", 45, 61, "S", ug="in"); l.put("underground-belt", 45, 63, "S", ug="out"); l.belt((45, 64), (45, 65)); l.put(FI, 46, 64, "W"); l.put("stone-furnace", 48, 65); l.put(IN, 47, 66, "N"); l.put(A2, 48, 68, "E", recipe="concrete")
-l.put(LI, 48, 70, "S", **filt("iron-ore")); l.belt((50, 63), (50, 68)) if False else [l.put("pipe", 50, q) for q in range(63, 69)]; l.put(IN, 46, 69, "E", **when("concrete", "<", 2000)); l.put(SC, 45, 69, **ask(concrete=1)); l.poles(); l.save()
+l.put(LI, 48, 70, "S", **filt("iron-ore")); [l.put("pipe", 50, q) for q in range(63, 69)]; l.put(IN, 46, 69, "E", **when("concrete", "<", 2000)); l.put(SC, 45, 69, **ask(concrete=1)); l.poles(); l.save()
 l = Lay("yard"); x, y = 64, 55      # processing units on two sides, their acid from a plant on the third, light structures on the fourth
 l.put(RQ, x, y, **ask(electronic_circuit=100, advanced_circuit=20, iron_plate=20, sulfur=20, copper_plate=100, steel_plate=20, plastic_bar=30))
 l.put(IN, x - 1, y, "E", **filt("iron-plate", "sulfur")); l.put(CP, x - 3, y, "S", recipe="sulfuric-acid")
@@ -198,7 +198,7 @@ l.put(FI, x, y + 1, "N", **filt("copper-plate", "steel-plate", "plastic-bar")); 
 l.put(IN, x - 2, y - 3, "E", **when("processing-unit", "<", 400)); l.put(SC, x - 3, y - 3, **ask(processing_unit=1)); l.put(IN, x + 3, y + 2, "N", **when("processing-unit", "<", 400)); l.put(SC, x + 3, y + 3, **ask(processing_unit=1)); l.put(IN, x + 2, y + 4, "W", **when("low-density-structure", "<", 300)); l.put(SC, x + 3, y + 4, **ask(low_density_structure=1))
 for q in ((x - 2, y + 2), (x - 4, y + 2)): l.put("pipe", *q)      # water and the plant's two mouths, looking south
 [l.put("pipe", x - 2, q) for q in range(y + 3, 62)]
-[l.put("pipe", x - 4, q) for q in range(y - 2, y - 6, -1)]; [l.put("pipe", q, y - 5) for q in range(x - 3, x + 4)]; l.put("pipe", x + 3, y - 4); l.put("pipe", x + 3, y - 3); l.put("pipe", x + 3, y - 2); l.poles(); l.save()
+l.put("pipe", x - 2, y - 2); l.put("pipe", x - 3, y - 2); [l.put("pipe", x - 4, q) for q in range(y - 2, y - 6, -1)]; [l.put("pipe", q, y - 5) for q in range(x - 3, x + 4)]; l.put("pipe", x + 3, y - 4); l.put("pipe", x + 3, y - 3); l.put("pipe", x + 3, y - 2); l.poles(); l.save()
 l = Lay("lube"); l.put(BC, 30, 69, "S", over=True, recipe="biolubricant"); l.put("pipe-to-ground", 29, 67, "S"); l.put("pipe-to-ground", 29, 61, "N"); [l.put("pipe", q, 60) for q in range(29, 42)]; l.put("pipe", 35, 59); l.put("pipe", 41, 59)
 l.put(FI, 28, 69, "W", over=True, **filt("jelly"), **when("jellynut", ">", 100)); l.save()
 l = Lay("ee"); x, y = 38, 57

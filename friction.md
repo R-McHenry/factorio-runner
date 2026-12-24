@@ -4,3 +4,8 @@
 - Lines a `game --file` script returns show only in the record jsonl, not in `sim read`.
 - A pasted pole brings only the wires in its file; `lua/wireup.lua` connects the rest.
 - `game --file X.lua` with no words has no `ARGS`, and the script fails quietly.
+- `carry` puts a fuel item in the fuel slot and never in an ingredient slot of a machine that takes both; `lua/putin.lua` does the latter.
+- `recipe @x,y` on a working machine destroys its contents (the game does that to scripts; a player gets them back).
+- `research` only appends to the queue, there is no way to put one first.
+- Pasting a layout again over standing poles leaves poles unwired; `lua/wireup.lua` after every paste.
+- The spider's trunk sorts itself, so an order for many kinds arrives in part; two kinds at a time, twice, works.
