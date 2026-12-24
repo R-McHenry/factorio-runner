@@ -9,5 +9,7 @@ e a6 fast-inserter -1,-3 S
 e a7 fast-inserter -1,-7
 e a8 inserter -3,-5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"electronic-circuit","type":"item"}}'
 e a9 storage-chest -4,-5
-e a10 medium-electric-pole 0,-3
-e a11 medium-electric-pole 1,-6
+e a10 inserter -3,-9 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"copper-cable","type":"item"}}'
+e a11 storage-chest -4,-9
+e a12 medium-electric-pole 0,-3
+e a13 medium-electric-pole 0,-7

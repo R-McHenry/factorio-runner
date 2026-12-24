@@ -10,7 +10,7 @@ e a7 inserter 53,7 W connect_to_logistic_network=true logistic_condition='{"comp
 e a8 inserter 50,4 E
 e a9 assembling-machine-1 48,4 recipe=long-handed-inserter
 e a10 inserter 48,2 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
-e a11 inserter 51,3 S
+e a11 inserter 51,3 S use_filters=true filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]'
 e a12 stone-furnace 51,2
 e a13 inserter 49,1 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"stone-brick","type":"item"}}'
 e a14 storage-chest 54,7

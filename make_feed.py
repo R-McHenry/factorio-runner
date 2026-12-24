@@ -9,9 +9,15 @@ p = Lay("blue_port"); p.add("roboport", 24, -32); p.pole(32, -13); p.cover(near=
 c = Lay("circ", over=["feed"])          # circuits straight off the two belts: two cable machines feed the one between them
 for y in (-1, -9): c.ins(1, y, "W", "long-handed-inserter"); c.add("assembling-machine-1", -1, y, recipe="copper-cable")
 c.add("assembling-machine-1", -1, -5, recipe="electronic-circuit"); c.ins(1, -5, "W", "fast-inserter"); c.ins(-1, -3, "N", "fast-inserter"); c.ins(-1, -7, "S", "fast-inserter")
-c.ins(-3, -5, "W", **upto("electronic-circuit", 400)); c.add("storage-chest", -4, -5)
+c.ins(-3, -5, "W", **upto("electronic-circuit", 400)); c.add("storage-chest", -4, -5); c.ins(-3, -9, "W", **upto("copper-cable", 200)); c.add("storage-chest", -4, -9)
 c.cover(near=["plant", "kit", "op_frame", "port_ne"]); c.link(near=["plant", "kit", "op_frame", "port_ne"]); c.save()
 b = Lay("lab_belt")
 b.add("requester-chest", 62, 22, request_filters=req(chemical_science_pack=30)); b.ins(63, 22, "E"); b.belt((64, 22), (84, 22), (84, 34), (65, 34))
 for x in range(66, 82, 3): b.ins(x, 23, "S"); b.ins(x, 33, "N")
 b.cover(near=["block_labs", "block"]); b.link(near=["block_labs", "block"]); b.save()
+# the pumpjacks of the blue works alone, with power: the first crude opens oil-processing, which the works wait for
+B = read_layout(OUT + "/blue.fkp"); j = Lay("jacks", over=["blue"])
+for e in B.entities.values():
+    if e.name == "pumpjack": j.add("pumpjack", *B.xy(e))
+for x in (10, 19, 27): j.pole(x, -14)
+j.pole(32, -13); j.save()
