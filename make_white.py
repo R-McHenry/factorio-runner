@@ -22,14 +22,16 @@ def dry(u, rec, lim=None, stock=None, chest=False, **k):
     W.asm(ws, u, rec, limit=lim, stock=stock, machine=AM2, second=True, kind="fast-inserter", **k)
     if stock: L.put("passive-provider-chest", *W.place(ws, u + 1, 6), tag="white.goods")
 for i, u in enumerate((-63, -60, -70)): dry(u, "low-density-structure", 30, tag=f"lds{i}")
-dry(-77, "rocket-silo", stock=1); dry(-74, "space-platform-foundation", 24, stock=100); dry(-84, "space-platform-starter-pack", stock=1)
+W.ask(ws, -77, "processing-unit", 100, 24, tag="ask")        # a silo's maker stood here: it hoarded 200 units for a second one, which come back this way
+dry(-74, "space-platform-foundation", 24, stock=100); dry(-84, "space-platform-starter-pack", stock=1)
 for u, rec, n in ((-67, "solar-panel", 20), (-81, "asteroid-collector", 6), (-91, "crusher", 6), (-88, "cargo-landing-pad", 1), (-98, "electric-furnace", 4), (-95, "thruster", 3), (-105, "cargo-bay", 1), (-102, "roboport", 4)): dry(u, rec, stock=n)
 # inside: what the purple and yellow packs are made of, and the packs; robots carry those to the core ring
 for u, rec, lim in ((-98, "iron-stick", 14), (-95, "rail", 40), (-91, "productivity-module", 4), (-88, "electric-furnace", 4), (-84, "production-science-pack", 8), (-77, "flying-robot-frame", 6), (-102, "utility-science-pack", 8), (-105, "copper-cable", 20)):
     W.asm(wsi, u, rec, limit=lim, machine=AM2, second=True, kind="fast-inserter", tag="in." + rec)
 W.tap(ws, -86, "production-science-pack", 40); W.tap(ws, -79, "utility-science-pack", 40)
 # the silo: three hands, one for each thing a rocket part is made of
-L.put("rocket-silo", -95, -34, tag="white.silo", recipe="rocket-part")
+L.put("rocket-silo", -95, -34, tag="white.silo", recipe="rocket-part", use_transitional_requests=True)
+L.put("roboport", -102, -33, tag="white.port7")      # the silo stands half a tile outside the other port's reach
 for u, it in ((-96, "processing-unit"), (-95, "low-density-structure"), (-92, "rocket-fuel")): W.hand(u, -29, "S", "fast-inserter", items=[it], tag="silo.h")
 # from the blue ring: hands told by wire what to take
 take = [("copper-plate",), ("electronic-circuit", "sulfur"), ("steel-plate", "engine-unit"), ("iron-plate", "advanced-circuit", "stone", "pipe"), ("plastic-bar", "iron-ore", "stone-brick"), ("copper-cable", "iron-gear-wheel", "copper-plate")]
@@ -46,12 +48,19 @@ for x, items, c in zip((-51, -52, -53, -55, -56, -57), take, ((-52, -16), (-52, 
     k = L.put("constant-combinator", *c, tag="white.need", sections={"sections": [{"index": 1, "filters": [dict(f, type="item", count=HOLD[f["name"]]) for f in filt(items)]}]})
     L.w += [f"w 0 green {last} {h}", f"w 0 red {k} {h}"]; last = h
 W.guard(-119, -25)
-# relief: what the guard counts as over goes into chests (their filters are the guard's own wire)
-for u in (-119, -118, -117):
-    L.put("fast-inserter", *W.place(ws, u, 1), W.dirs(ws)[1], tag="white.relief", ring="white", wired=True, circuit_set_filters=True, use_filters=True); L.put("steel-chest", *W.place(ws, u, 2), tag="white.relief")
-# three chests filled that way in the ring's bad hours: what the rockets want of it goes back
-for u, it, n in ((-113, "electronic-circuit", 90), (-112, "copper-plate", 100), (-111, "steel-plate", 50)):
+# relief: what lies more than twelve over its limit goes into chests. The margin matters: without it the makers stopped at one over, the hands
+# took that one away, and a thousand structures went into chests in ten hours
+rel = L.put("decider-combinator", -109, -17, tag="white.relief", decider_conditions={"conditions": [{"first_signal": {"type": "virtual", "name": "signal-each"}, "comparator": ">", "constant": 12}],
+    "outputs": [{"signal": {"type": "virtual", "name": "signal-each"}, "copy_count_from_input": True}]})
+L.w.append(f"w 0 red {L.at[-107, -19]} {rel}#in"); near = rel + "#out"
+for u in (-108, -109, -110):
+    h = L.put("fast-inserter", *W.place(ws, u, 1), W.dirs(ws)[1], tag="white.relief", circuit_set_filters=True, use_filters=True); L.put("steel-chest", *W.place(ws, u, 2), tag="white.relief")
+    L.w.append(f"w 0 green {near} {h}"); near = h
+# six chests filled in the ring's bad hours: what the rockets want of it goes back, floor and the like to the robots
+for u, it, n in ((-119, "low-density-structure", 30), (-118, "low-density-structure", 30), (-117, "rocket-fuel", 14), (-113, "electronic-circuit", 150), (-112, "copper-plate", 160), (-111, "steel-plate", 50)):
     W.hand(*W.place(ws, u, 1), W.dirs(ws)[0], "fast-inserter", items=[it], limit=(it, n), tag="back"); L.put("steel-chest", *W.place(ws, u, 2), tag="white.relief")
+    if u < -116:
+        L.put("inserter", *W.place(ws, u, 3), "N", tag="white.relief", use_filters=True, filters=filt(["space-platform-foundation", "electric-furnace"])); L.put("passive-provider-chest", *W.place(ws, u, 4), tag="white.relief")
 L.put("roboport", -80, -8, tag="white.port4"); L.line((-79, -19), (-77, -9), tag="white.line")
 if __name__ == "__main__":
     from fk.api import read_terrain

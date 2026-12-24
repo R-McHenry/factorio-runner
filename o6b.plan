@@ -1,8 +1,7 @@
 # O6b: o6 went on by hand (saves o6now); more copper to the white ring
 from o6now
-[ at +2m
-  paste out/full1.fkp @0,0 ghosts
-]
+game --file lua/auto.lua x
+paste out/full1.fkp @0,0 ghosts
 [ when used space-platform-starter-pack >= 1
   at +2m
   save o6a
