@@ -35,7 +35,9 @@ for y in (9, 12, 15):
     for x in (-7, -3, 0, 4): h.put("solar-panel", x, y)
 for p in ((-2, -5), (1, -9), (-5, -8), (1, 4), (-2, 4), (-5, 4), (4, 4), (-5, 10), (2, 10), (-5, 15), (2, 15)): h.put("medium-electric-pole", *p)
 s = Ship("s_")      # the sails
-for y in (-4, -1, 3): s.put("inserter", -5, y, "E")
+# the throttle: above CRUISE km/s no carbon goes to the fuel plant. At full speed (86) nine guns could not clear the way
+CRUISE = int(os.environ.get("CRUISE", 40)); slow = "circuit_enabled=true circuit_condition=" + js({"first_signal": {"type": "virtual", "name": "signal-S"}, "comparator": "<", "constant": CRUISE})
+s.put("inserter", -5, -4, "E", slow, True); s.put("inserter", -5, -1, "E"); s.put("inserter", -5, 3, "E")
 s.put("fast-inserter", 4, -1, "W", only_("firearm-magazine"));
 def belt(cells_, d):
     for x, y in cells_: s.put("transport-belt", x, y, d)
@@ -45,7 +47,7 @@ belt([(x, -9) for x in range(-5, -12, -1)], "W"); belt([(-12, y) for y in range(
 for hx, hy, d, gx, gy in ((5, -10, "S", 6, -11), (-5, -10, "S", -5, -11), (-9, -10, "S", -9, -11), (6, -8, "W", 8, -8), (6, -5, "W", 8, -5), (6, -2, "W", 8, -2), (-13, -7, "E", -14, -7), (-13, -3, "E", -14, -3), (-13, 1, "E", -14, 1)):
     s.put("inserter", hx, hy, d); s.put("gun-turret", gx, gy)
 for x, y in ((7, 9), (7, 12), (7, 15), (-11, 9)): s.put("solar-panel", x, y)
-s.put("inserter", 4, 3, "W", only_("iron-plate") + " " + when("firearm-magazine", "<", 800), True); s.put("inserter", 4, 2, "E"); s.put("assembling-machine-2", 6, 3, attrs="recipe=firearm-magazine")
+s.put("inserter", 4, 3, "W", only_("iron-plate") + " " + when("firearm-magazine", "<", 2000), True); s.put("inserter", 4, 2, "E"); s.put("assembling-machine-2", 6, 3, attrs="recipe=firearm-magazine")
 for p in ((6, -10), (6, -6), (-11, -7), (-11, -1), (5, 5), (9, 12), (-9, 10), (-7, -11)): s.put("medium-electric-pole", *p)
 hull = h.dr.text() + h.wires(); sails = s.dr.text() + s.wires(h.posts)
 open(os.path.join(OUT, "hull.fkp"), "w").write(hull); H = flat(layout_loads(hull))
@@ -80,7 +82,7 @@ land = isle.HARD, isle.ROCKS, isle.RESERVED; isle.HARD, isle.ROCKS, isle.RESERVE
 both = flat(layout_loads("fkp 3 draw\ncover w\n" + "\n".join(h.dr.parts["a"] + s.dr.parts["a"]) + "\n"))
 if c_ := invariant_clash(both): print("  CLASH", c_[:10])
 pipes = isle.routed("sails.fk", "p_", both, window=(-11, -8, 7, 28), hands=("inserter",), keep=rect(-4, -4, 3, 3), reserve=False)
-S_ = merge(flat(layout_loads("fkp 3 draw\ncover w\n" + "\n".join(s.dr.parts["a"]) + "\n")), pipes); FS = floor_of(merge(H, S_), FH, rect(-6, 17, 5, 20) | rect(-2, 21, 1, 24))      # an underground pipe does not join across open space: deck over its whole span
+S_ = merge(flat(layout_loads("fkp 3 draw\ncover w\n" + "\n".join(s.dr.parts["a"]) + "\n")), pipes); FS = floor_of(merge(H, S_), FH, rect(-8, 17, -2, 20))      # an underground pipe does not join across open space: deck over its whole span
 land_ = 0; write_floor(FS, "sails")
 body = [l for l in open(os.path.join(OUT, "sails.fkp")).read().splitlines()] if 0 else None
 save(pipes, "sails_pipes"); open(os.path.join(OUT, "sails.fkp"), "w").write("fkp 3 draw\ncover w\n" + "\n".join([l for l in h.dr.parts["a"] if "medium-electric-pole" in l] + s.dr.parts["a"]) + "\n" + s.wires(h.posts))
@@ -115,6 +117,6 @@ open(os.path.join(HERE, "raft.plan"), "w").write("\n".join(plan))
 plan = ["# Stage 6 (written by make_raft.py): the raft gets engines and guns, and goes to look at Vulcanus.", "from thrust_known",
  "on study repeat 1m when alert no-research do research gun-turret physical-projectile-damage-2 weapon-shooting-speed-2 planet-discovery-vulcanus logistic-system",
  "[ game --file out/sails_floor.lua surface=platform-1", "  when done parts and made space-platform-foundation >= %d" % (250 + len(FS)), "  at +25m", "  paste out/sails_pipes.fkp @0,0 ghosts on platform-1", "  paste out/sails.fkp @0,0 ghosts on platform-1", "  at +30m", "  save sails_up", "  when research planet-discovery-vulcanus",
- "  sent: game --file lua/route.lua name=raft nauvis:firearm-magazine>700 vulcanus:firearm-magazine>500", "  at +60m", "  game --file lua/voyage.lua", "  save voyage", "  stop", "]",
- "[ when research gun-turret"] + works.job("thruster", 2, {"processing-unit": 20, "electric-engine-unit": 10}) + works.job("gun-turret", 9, {"iron-plate": 60, "iron-gear-wheel": 40}) + works.job("solar-panel", 16, {"electronic-circuit": 90}) + ["  parts: game --file lua/state.lua", "]", "end 3000m", ""]
+ "  sent: game --file lua/route.lua name=raft nauvis:firearm-magazine>1700 vulcanus:firearm-magazine>1200", "  at +60m", "  game --file lua/voyage.lua", "  save voyage", "  stop", "]",
+ "[ when research gun-turret"] + works.job("thruster", 1, {"processing-unit": 20, "electric-engine-unit": 10}) + works.job("gun-turret", 9, {"iron-plate": 60, "iron-gear-wheel": 40}) + works.job("solar-panel", 16, {"electronic-circuit": 90}) + ["  parts: game --file lua/state.lua", "]", "end 3000m", ""]
 open(os.path.join(HERE, "sails.plan"), "w").write("\n".join(plan))

@@ -14,7 +14,6 @@ from start
   game --file lua/bench_ship.lua rounds n=2000
   at +2m
   game --file lua/route.lua name=raft nauvis:firearm-magazine>700 vulcanus:firearm-magazine>500
-  game --file lua/bench_ship.lua one
   save ready
 ]
 on look repeat 1m when time > 37m do game --file lua/voyage.lua
