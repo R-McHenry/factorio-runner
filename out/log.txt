@@ -8747,3 +8747,119 @@
 43:05:24  lay the seam's belt goes east again import 0 entities 11 ghosts 11 revived 0 bad 0
 43:07:24  {'mw': 14.4, 'low': False, 'heat': 504, 'cells': 0}
 43:07:24  saved s19d
+43:07:24  quad 1: 4 machines -> flying-robot-frame, up to 68
+43:07:24  bench 0: firearm-magazine -> firearm-magazine, up to 415
+43:07:24  too big for the spider: (326, -146) 25
+43:07:24  too big for the spider: (54, 115) 25
+43:07:27  spider: asked 1
+43:11:27  GAVE UP waiting: spider loaded
+43:11:27  spider lacks {'rocket': 400}
+43:11:27  strike at (434, 157) 10 spawners and worms, rockets 440 health 3000
+43:11:59  lay a stand at 395,137 import 0 entities 16 ghosts 16 revived 0 bad 0
+43:12:29  GAVE UP waiting: 
+43:13:07  struck (434, 157) rockets 313 health 2878 in 100 s
+43:13:30  too big for the spider: (326, -146) 25
+43:13:30  too big for the spider: (54, 115) 25
+43:13:30  too big for the spider: (152, -158) 22
+43:13:30  too big for the spider: (348, 225) 21
+43:13:30  too big for the spider: (-63, -67) 25
+43:13:30  strike at (458, 118) 2 spawners and worms, rockets 313 health 2878
+43:13:44  struck (458, 118) rockets 280 health 2861 in 14 s
+43:14:20  spider: asked 1
+43:18:20  GAVE UP waiting: spider loaded
+43:18:20  spider lacks {'rocket': 146}
+43:18:20  strike at (630, -127) 9 spawners and worms, rockets 280 health 2861
+43:19:06  lay a stand at 590,-101 import 0 entities 16 ghosts 16 revived 0 bad 0
+43:19:36  GAVE UP waiting: 
+43:20:12  struck (630, -127) rockets 132 health 2046 in 112 s
+43:21:25  GAVE UP waiting: 
+43:21:25  too big for the spider: (326, -146) 25
+43:21:33  GAVE UP waiting: 
+43:21:33  too big for the spider: (54, 115) 25
+43:21:41  GAVE UP waiting: 
+43:21:44  spider: asked 1
+43:25:44  GAVE UP waiting: spider loaded
+43:25:44  spider lacks {'rocket': 252}
+43:25:44  not enough for (436, 140) 6 rockets 252 health 2046
+43:25:52  GAVE UP waiting: 
+43:25:52  too big for the spider: (326, -146) 25
+43:26:00  GAVE UP waiting: 
+43:26:00  too big for the spider: (54, 115) 25
+43:26:08  GAVE UP waiting: 
+43:26:11  spider: asked 1
+43:30:11  GAVE UP waiting: spider loaded
+43:30:11  spider lacks {'rocket': 230}
+43:30:11  not enough for (434, 157) 13 rockets 252 health 2046
+43:30:19  GAVE UP waiting: 
+43:30:19  too big for the spider: (414, 126) 18
+43:30:27  GAVE UP waiting: 
+43:30:27  too big for the spider: (326, -146) 25
+43:30:35  GAVE UP waiting: 
+43:30:35  too big for the spider: (54, 115) 25
+43:30:43  GAVE UP waiting: 
+43:30:43  too big for the spider: (152, -158) 22
+43:30:51  GAVE UP waiting: 
+43:30:51  too big for the spider: (348, 225) 21
+43:30:59  GAVE UP waiting: 
+43:30:59  too big for the spider: (-63, -67) 25
+43:31:07  GAVE UP waiting: 
+43:31:10  spider: asked 1
+43:35:10  GAVE UP waiting: spider loaded
+43:35:10  spider lacks {'rocket': 244}
+43:35:10  not enough for (468, 123) 14 rockets 252 health 2046
+43:35:18  GAVE UP waiting: 
+43:35:18  too big for the spider: (414, 126) 18
+43:35:26  GAVE UP waiting: 
+43:35:26  too big for the spider: (326, -146) 25
+43:35:34  GAVE UP waiting: 
+43:35:34  too big for the spider: (54, 115) 25
+43:35:42  GAVE UP waiting: 
+43:35:42  too big for the spider: (152, -158) 22
+43:35:50  GAVE UP waiting: 
+43:35:50  too big for the spider: (348, 225) 21
+43:35:58  GAVE UP waiting: 
+43:35:58  too big for the spider: (-63, -67) 25
+43:36:01  hunt over: 3 nests struck, 60 spawners left in reach, rockets 922
+43:36:01  town 1 lacks 3 {'transport-belt': 3}
+43:36:01  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+43:36:01    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+43:36:01  north lacks 1 {'electric-mining-drill': 1}
+43:36:01  lay north import 0 entities 1 ghosts 0 revived 0 bad 0
+43:36:01    REFUSED by the ground: 1 [('electric-mining-drill', 521.5, -76.5, 8)]
+43:36:01  turrets ask for rounds: 0
+43:36:01  to bring {'electric-mining-drill': 35, 'transport-belt': 60, 'medium-electric-pole': 7, 'gun-turret': 22, 'big-electric-pole': 1, 'assembling-machine-2': 1, 'piercing-rounds-magazine': 98}
+43:36:01  quad 1: 4 machines -> laser-turret, up to 15
+43:36:01  bench 0: firearm-magazine -> electric-mining-drill, up to 72
+43:40:41  quad 1: 4 machines -> transport-belt, up to 142
+43:42:41  quad 1: 4 machines -> construction-robot, up to 74
+43:44:41  bench 0: electric-mining-drill -> laser-turret, up to 7
+43:48:01  bench 0: laser-turret -> medium-electric-pole, up to 17
+43:48:41  quad 1: 4 machines -> assembling-machine-2, up to 6
+43:49:21  ok: parts to mend
+43:49:24  spider: asked 1
+43:51:54  ok: spider loaded
+43:51:54  no road to [(193.5, -33.5), (194.5, -41.5), (195.5, -41.5), (195.5, -39.5), (196.5, -41.5), (197.5, -41.5)]
+43:55:38  after mending {'gun-turret': 1}
+43:55:38  robots to the ports {'construction-robot': 38}
+43:56:18  quad 1: 4 machines -> piercing-rounds-magazine, up to 570
+43:56:18  bench 0: medium-electric-pole -> laser-turret, up to 12
+43:56:18  robots to the ports {'construction-robot': 20}
+43:58:58  robots to the ports {'construction-robot': 10}
+43:59:38  robots to the ports {'construction-robot': 20}
+44:00:18  robots to the ports {'construction-robot': 10}
+44:00:58  robots to the ports {'construction-robot': 10}
+44:02:18  robots to the ports {'construction-robot': 10}
+44:05:38  quad 1: 4 machines -> space-platform-starter-pack, up to 4
+44:05:46  GAVE UP waiting: 
+44:05:49  hunt over: 0 nests struck, 74 spawners left in reach, rockets 826
+44:05:57  GAVE UP waiting: 
+44:06:37  robots to the ports {'construction-robot': 20}
+44:08:37  bench 0: laser-turret -> piercing-rounds-magazine, up to 632
+44:09:17  robots to the ports {'construction-robot': 10}
+44:11:57  quad 1: 4 machines -> space-platform-foundation, up to 63
+44:14:37  bench 0: piercing-rounds-magazine -> firearm-magazine, up to 600
+44:15:57  LIGHTS LOW {'mw': 0.1, 'low': True, 'heat': 504, 'cells': 0}
+44:16:05  GAVE UP waiting: 
+44:16:08  hunt over: 0 nests struck, 78 spawners left in reach, rockets 826
+44:16:16  GAVE UP waiting: 
+44:18:16  quad 1: 4 machines -> rocket, up to 402

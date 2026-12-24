@@ -1,3 +1,6 @@
 from s17_order import *
-r=Run(log=False); r.load("s19b"); print(r.clock(), {k:r.stock(k) for k in ("construction-robot","logistic-robot","flying-robot-frame","electric-engine-unit","battery","engine-unit","steel-plate","electronic-circuit","pipe","pipe-to-ground","solar-panel","accumulator","steam-engine","boiler","solid-fuel","rocket-fuel","coal","repair-pack")}, Spider(r).trunk())
-print(r.lua("local o={} for _,c in pairs(game.surfaces.nauvis.find_entities_filtered{force='player',type={'logistic-container','container'}}) do local n=c.get_inventory(1).get_item_count('construction-robot') if n>0 then o[#o+1]=c.name..c.position.x..','..c.position.y..' '..n end end local e=game.surfaces.nauvis.find_entities_filtered{name='inserter',position={7.5,10.5},radius=.4}[1] local c=e.get_control_behavior() o[#o+1]=tostring(c and c.connect_to_logistic_network)..serpent.line(c.logistic_condition) ..' st '..e.status rcon.print(table.concat(o,' ; '))"))
+import guard
+r=Run(log=False); r.load("s19c"); S=town4.district()[0]; k=lost(r,S)
+print(len(k), [q for q in k if q[0] not in("gun-turret",)][:60])
+g=guard.SITES
+print(r.lua("""local o={} local S=game.surfaces.nauvis for _,e in pairs(S.find_entities_filtered{type='unit-spawner',force='enemy',area={{340,-220},{600,120}}}) do o[#o+1]=math.floor(e.position.x)..','..math.floor(e.position.y) end rcon.print(table.concat(o,' '))"""))
