@@ -2,7 +2,7 @@
 from v4
 [
   game --file vmore.lua
-  request @-96,-246 cargo-landing-pad steel-plate=300 electronic-circuit=200 refined-concrete=120 advanced-circuit=70 electric-engine-unit=70 lubricant-barrel=4 sulfuric-acid-barrel=60 carbon=900 electric-mining-drill=4 on vulcanus
+  at +1s
   at +40m
   when research metallurgic-science-pack
   paste ../out/v_f4.fkp @0,0 ghosts on vulcanus

@@ -30,6 +30,7 @@ on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48
   at +1m
   game --file platform.lua go name=ship to=nauvis
   game --file spider.lua deploy surface=vulcanus x=152 y=94 radius=6 label=vspider
+  game --file spider.lua requests clear trash=no unit=vspider
   at +5s
   at +20s
   game --file spider.lua empty x=152 y=94 radius=8 unit=vspider
@@ -54,6 +55,7 @@ on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48
   at +1m
   game --file lua/spider.lua
   game --file spider.lua go 153,93 -25,-115 -25,-149 -29,-181 -88,-230 unit=vspider
+  save s26rocks
   at +3m
   game --file lua/spider.lua
   when arrived vspider

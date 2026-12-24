@@ -1,0 +1,70 @@
+# (goes on from p26's own save s26rocks: 239 tungsten ore, 2,000 calcite in the spider) the base's pods first, the ore into the chests, then the other pods
+from s26rocks
+on keepc repeat 30s when alert no-research do research worker-robots-speed-3 worker-robots-speed-4 toolbelt laser
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
+on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48,-40 --name steel-chest
+(
+  [ when have passive-provider-chest >= 20
+    swap R4 E job_log
+  ]
+  [
+  at +10s
+  at +3m
+  game --file lua/spider.lua
+  when arrived vspider
+  game --file spider.lua empty x=-87 y=-227 radius=4 unit=vspider
+  at +1m
+  paste out/v_base.fkp @0,0 ghosts on vulcanus
+  paste out/v_solar.fkp @0,0 ghosts on vulcanus
+  at +6m
+  game --file lua/spider.lua
+  game --file lua/vst.lua
+  carry logistic-robot 30 in @-84,-244 --name roboport on vulcanus
+  at +1m
+  game --file spider.lua requests construction-robot=10 inserter=0 trash=no unit=vspider
+  game --file spider.lua go -76,-226 unit=vspider
+  at +3m
+  game --file spider.lua go -92,-222 unit=vspider
+  at +2m
+  game --file lua/vst.lua surface=vulcanus
+  game --file spider.lua requests construction-robot=10 trash=yes unit=vspider
+  at +4m
+  game --file spider.lua requests clear trash=no unit=vspider
+  game --file spider.lua go -96,-222 unit=vspider
+  at +1m
+  game --file spider.lua empty x=-95 y=-227 radius=10 unit=vspider
+  game --file lua/spider.lua
+  at +10s
+  game --file spider.lua requests construction-robot=10 trash=yes unit=vspider
+  at +5m
+  game --file lua/spider.lua
+  save s27base
+  paste out/v_lava.fkp @0,0 ghosts on vulcanus
+  paste out/v_melt.fkp @0,0 ghosts on vulcanus
+  paste out/v_carbide.fkp @0,0 ghosts on vulcanus
+  paste out/v_foundrymaker.fkp @0,0 ghosts on vulcanus
+  paste out/v_f1.fkp @0,0 ghosts on vulcanus
+  at +9m
+  game --file lua/vst.lua surface=vulcanus
+  when research big-mining-drill
+  paste out/v_drillmaker.fkp @0,0 ghosts on vulcanus
+  at +10m
+  decon -101,-233,-99,-231 on vulcanus
+  decon -98,-232,-97,-232 on vulcanus
+  when research tungsten-steel
+  paste out/v_drill1.fkp @0,0 ghosts on vulcanus
+  at +15m
+  paste out/v_drill2.fkp @0,0 ghosts on vulcanus
+  paste out/v_foundrymaker.fkp @0,0 ghosts on vulcanus
+  paste out/v_f2.fkp @0,0 ghosts on vulcanus
+  paste out/v_pack.fkp @0,0 ghosts on vulcanus
+  at +20m
+  paste out/v_f3.fkp @0,0 ghosts on vulcanus
+  when research metallurgic-science-pack
+  paste out/v_f4.fkp @0,0 ghosts on vulcanus
+  paste out/v_drill3.fkp @0,0 ghosts on vulcanus
+  paste out/v_drill4.fkp @0,0 ghosts on vulcanus
+  paste out/v_drill5.fkp @0,0 ghosts on vulcanus
+  ]
+)
+end +700m
