@@ -1,7 +1,9 @@
 # Stage 17 (written by make_land2.py): Fulgora. The spider lands, then the pad's pod; the pad takes the rest from the raft.
 from overhead
 on cast repeat 2m when stands lab >= 0 do game --file lua/caster.lua on=vulcanus x=131.5 y=23.5 a=copper-plate b=copper-cable ra=casting-copper rb=casting-copper-cable low=1500
-[ game --file spider.lua drop platform=raft x=-58 y=-80 construction-robot=10
+[ game --file lua/first_ground.lua planet=fulgora x=-50 y=-95 r=5
+  at +5s
+  game --file spider.lua drop platform=raft x=-58 y=-80 construction-robot=10
   at +40s
   game --file spider.lua deploy surface=fulgora x=-58 y=-80 radius=8 label=isle-spider
   at +2s

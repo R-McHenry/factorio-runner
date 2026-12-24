@@ -1,0 +1,2 @@
+-- the ground of a planet under the first pod, as the game makes it when one lands: planet= x= y= r=CHUNKS
+local kv=ARGS.kv local pl=game.planets[kv.planet] local s=pl.surface or pl.create_surface() local x,y=tonumber(kv.x),tonumber(kv.y) s.request_to_generate_chunks({x,y},tonumber(kv.r)) s.force_generate_chunk_requests() game.forces.player.chart(s,{{x-80,y-80},{x+80,y+80}}) rcon.print(s.name.." "..s.get_tile(x,y).name.." things "..#s.find_entities_filtered{position={x,y},radius=6})
