@@ -14,10 +14,6 @@ from s1
   when built pw
   at +1m
   game --file lua/pick_base.lua trees 1,36,81,144
-  paste out/water1.fkp @0,0 ghosts
-  game --file lua/wireup.lua surface=gleba
-  paste out/bio1.fkp @0,0 ghosts
-  game --file lua/wireup.lua surface=gleba
   request @50,95 requester-chest iron-plate=60 copper-plate=50 pipe=10
   when robots construction idle >= 15
   decon 49,95,49,95
@@ -26,6 +22,10 @@ from s1
   when built h6
   recipe @47,95 assembling-machine-1 pipe-to-ground
   when made pipe-to-ground >= 2
+  paste out/water1.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  paste out/bio1.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95

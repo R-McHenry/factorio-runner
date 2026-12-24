@@ -103,7 +103,7 @@ fruit_works(l, 17, F, pulp=A1)
 l.put(BC, 8, 75, recipe="nutrients-from-bioflux"); l.put(IN, 7, 73, "N", **filt("bioflux", "nutrients")); l.put(FI, 9, 73, "S", **filt("nutrients")); l.put(IN, 8, 77, "N", **filt("spoilage"))
 # spoilage off the ring into a chest, one assembler turns it back into nutrients: also how the ring is started (spoilage carried into that chest)
 l.put(FI, 3, 75, "E", **filt("spoilage")); l.put(IC, 2, 75); l.put(IN, 2, 76, "N"); l.put(A1, 1, 78, recipe="nutrients-from-spoilage"); l.put(IN, 3, 78, "W", **filt("nutrients", "spoilage"))
-l.poles(); l.save()
+l.poles(); l.split("bf", BC, 22, 69); l.split("nb", BC, 8, 75); l.save()
 l = Lay("water1")      # from the plant's pipe, north round everything, into the ring from above
 for y in range(82, 61, -1): l.put("pipe", 86, y)
 for x in range(85, 15, -1): l.put("pipe", x, 62)

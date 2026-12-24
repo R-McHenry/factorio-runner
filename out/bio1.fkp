@@ -114,7 +114,6 @@ e bio1111 long-handed-inserter 19,67 S use_filters=true filters='[{"index":1,"na
 e bio1112 storage-chest 19,65 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"yumako-seed","quality":"normal","comparator":"=","count":1}]}]}'
 e bio1113 inserter 17,71 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
 e bio1114 fast-inserter 17,67 use_filters=true filters='[{"index":1,"name":"yumako","quality":"normal","comparator":"="}]'
-e bio1115 biochamber 22,69 recipe=bioflux
 e bio1116 long-handed-inserter 23,67 S use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
 e bio1117 storage-chest 23,65 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"spoilage","quality":"normal","comparator":"=","count":1}]}]}'
 e bio1118 inserter 21,71 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
@@ -129,7 +128,6 @@ e bio1126 fast-inserter 20,70 W use_filters=true filters='[{"index":1,"name":"yu
 e bio1127 fast-inserter 24,70 E use_filters=true filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="}]'
 e bio1128 fast-inserter 22,71 use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="}]'
 e bio1129 fast-inserter 23,71 use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="}]'
-e bio1130 biochamber 8,75 recipe=nutrients-from-bioflux
 e bio1131 inserter 7,73 use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]'
 e bio1132 fast-inserter 9,73 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
 e bio1133 inserter 8,77 use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'

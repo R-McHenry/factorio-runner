@@ -78,6 +78,10 @@ class Lay:
                 if (best[0] - goal[0]) ** 2 + (best[1] - goal[1]) ** 2 >= (near_[0] - goal[0]) ** 2 + (near_[1] - goal[1]) ** 2: self.bad.append(("pole", "no way to", goal)); break
             self.put(kind, *best); made += 1; need = [c for c in need if not lit(c)]
         return made
+    def split(self, name, kind, x, y):
+        """The machine of that kind on that cell goes into a layout of its own, so that it can be pasted when its turn comes."""
+        i = next(i for i, m in enumerate(self.mine) if m[:3] == (kind, x, y)); o = Lay(name)
+        o.rows = [self.rows[i]]; o.mine = [self.mine[i]]; del self.rows[i], self.mine[i]; o.save()
     def save(self):
         if DRY: return
         open(os.path.join(OUT, self.name + ".fkp"), "w").write(f"fkp 3 {self.name}\n" + "\n".join(self.rows) + "\n")

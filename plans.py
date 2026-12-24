@@ -43,8 +43,8 @@ plan("s1", None, [
 GUNS = "140,218 142,218 144,218 146,217"
 carry = lambda item, n, x, y: [f"  carry {item} {n} in @{x},{y}"]
 plan("s2", "s1", [
-    block("green packs, the second bench, more labs, the living part", paste("green"), paste("f2"), paste("labs2"), paste("s2b"), paste("portw", "pw"), ["  when built pw", "  at +1m"], [G("pick_base.lua trees 1,36,81,144")], paste("water1"), paste("bio1"),
-        ask(50, 95, iron_plate=60, copper_plate=50, pipe=10), rehand(49, 95, "E"), job(47, 95, "pipe-to-ground", 2), ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), job(47, 95, "iron-gear-wheel", 1, wait=False)),
+    block("green packs, the second bench, more labs, the living part", paste("green"), paste("f2"), paste("labs2"), paste("s2b"), paste("portw", "pw"), ["  when built pw", "  at +1m"], [G("pick_base.lua trees 1,36,81,144")],
+        ask(50, 95, iron_plate=60, copper_plate=50, pipe=10), rehand(49, 95, "E"), job(47, 95, "pipe-to-ground", 2), paste("water1"), paste("bio1"), ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), job(47, 95, "iron-gear-wheel", 1, wait=False)),
     block("studies", ["  research landfill"]),
     block("ten nutrients out of spoilage open the biochamber before any egg is taken", ["  when done fruit"], ask(67, 82, iron_ore=100, wood=20), ask(50, 95, iron_plate=100, copper_plate=50, spoilage=170), ["  when made gun-turret >= 4", "  paste out/w_open.fkp @0,0 ghosts"], rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 nutrients-from-spoilage"]),
     block("the spider: more iron, then fruit off wild trees, then eggs",
@@ -52,9 +52,10 @@ plan("s2", "s1", [
         ["  when made gun-turret >= 4 and made firearm-magazine >= 40 and research landfill and made landfill >= 6"], fetch(155, 106, "yumako-tree max=16", 2), fetch(272, -96, "jellystem", 3), home(), ["  fruit: "+G("unload.lua").strip(), "  at +9m"],
         ["  when research biochamber"], ask(50, 95, iron_plate=100, copper_plate=50), ["  ready: " + G("load.lua gun-turret=4 firearm-magazine=40").strip(), "  at +2m", G("spi.lua")], go(142, 200), ["  at +20s", G(f"guns.lua rounds=10 {GUNS}"), "  at +2m", G("loot.lua")], go(142, 219), [G("loot.lua"), "  at +1m", G("guns.lua back 138,213,148,220"),], [G("spi.lua")], home(), ["  save s2"]),
 ], "170m")
+PUT = lambda item, n, x, y: G(f"putin.lua item={item} n={n} at={x},{y}")
 plan("s3", "s2", [
-    block("the eggs home", [G("unload.lua only=pentapod-egg"), "  at +2m", G("unload.lua")]),
-    block("three chambers out of the circuit machine while its neighbour makes nutrients of spoilage", paste("eggs"), ["  paste out/s_open.fkp @0,0 ghosts"], ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, pentapod_egg=1), job(51, 99, "biochamber", 3, wait=False), ["  at +1m"], ask(50, 95, iron_plate=100, spoilage=170, nutrients=10, electronic_circuit=20, landfill=3), ["  when made biochamber >= 3"],
-        ask(50, 95, spoilage=170), ["  recipe @51,99 assembling-machine-1 electronic-circuit", "  when built bio", "  carry pentapod-egg 1 in @17,75", "  carry nutrients 6 in @22,69", "  at +1m30s", "  carry nutrients 5 in @8,75", "  carry spoilage 200 in @2,75", "  at +4m", "  save s3"]),
-    ["bio: paste out/bio1.fkp @0,0 ghosts", G("wireup.lua surface=gleba").strip()],
-], "15m")
+    block("the eggs home; the first chamber is the breeder, one egg goes into it, the other chambers are made as eggs come", [G("unload.lua only=pentapod-egg")], paste("eggs", "eg"), ["  paste out/s_open.fkp @0,0 ghosts", "  carry spoilage 300 in @2,75"], ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, nutrients=5, spoilage=170), job(51, 99, "biochamber", 1, wait=False), [PUT("pentapod-egg", 1, 51, 99)],
+        ["  when built eg", PUT("pentapod-egg", 1, 17, 75), "  carry nutrients 5 in @17,75", "  at +1m", PUT("nutrients", 30, 17, 75), PUT("pentapod-egg", 1, 51, 99), "  bf: paste out/bf.fkp @0,0 ghosts", "  when built bf", "  carry nutrients 6 in @22,69"],
+        ["  when made pentapod-egg >= 1", PUT("pentapod-egg", 1, 51, 99), "  nb: paste out/nb.fkp @0,0 ghosts", "  when built nb", "  carry nutrients 5 in @8,75", "  when made nutrients-from-bioflux >= 1" if 0 else "  at +5m", "  save s3"]),
+    ["later: at 0m" if 0 else "[", "  at +4m", G("unload.lua"), "]"],
+], "22m")
