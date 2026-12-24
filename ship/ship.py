@@ -43,7 +43,7 @@ def engine(h, n, x0, y0):
     ox |= {(x1 + 1, y) for y in range(y0 + 2, (y0 + 3 if n % 2 else y0 + 5) + 1)}
     for x in fc: fuel |= {(x, y0 + 2), (x, y0 + 1)}
     fuel |= {(x, y0) for x in range(x0 - 1, max(fc) + 1)}
-    for x in range(x0, x1 + 1):
+    for x in range(x0 + 4, x1 + 1):           # not over the first thruster: there the row would touch the first fuel riser and mix
         if x in fc or x + 1 in fc: continue
         if x - 1 in fc and x - 1 >= x0: continue
         ox.add((x, y0 + 2))
@@ -134,6 +134,7 @@ def works(h):
     for y in (16, 18): h.hand(19, y, W, "copper-cable")                    # a lane carries 120 a second and five assemblers want 150: more cable where the first ones have emptied it
     P["steel"] = made(h, "foundry", 20, 24, "casting-steel", F4, E); h.hand(21, 23, N, "steel-plate"); h.hand(23, 23, N, "steel-plate"); beacon(h, 14, 24); beacon(h, 17, 24); beacon(h, 15, 27); beacon(h, 15, 4); beacon(h, 18, 4)
     h.belt((23, 22), (18, 22), (18, 7)); beacon(h, 15, 21) if False else None
+    for y in range(14, 31): h.put("stone-wall", 26, y); h.put("stone-wall", 27, y)          # a rampart: what drifts in from starboard breaks on it and not on the foundries; the hub puts it up again
     # ---- power: two fusion sets lying west to east, one plant cools for both
     P["cool"] = made(h, "cryogenic-plant", -4, 27, "fluoroketone-cooling", [(S3, 4), (E3, 4)], S); P["hot"] = []; P["cold"] = []
     for X, Y in ((-22, 27), (7, 31)):

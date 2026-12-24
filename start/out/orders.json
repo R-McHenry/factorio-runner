@@ -299,5 +299,19 @@
 "per": 500
 }
 ],
-"rockets": 262
+"rockets": 262,
+"wake": [
+{
+"name": "fluoroketone-cold-barrel",
+"quality": "normal",
+"count": 120,
+"per": 10
+},
+{
+"name": "firearm-magazine",
+"quality": "normal",
+"count": 800,
+"per": 100
+}
+]
 }

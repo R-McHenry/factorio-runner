@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor as TP
 STOCK = {"iron-ore": 400, "copper-ore": 150, "carbon": 400, "sulfur": 400, "ice": 300, "calcite": 200, "railgun-ammo": 300, "explosive-rocket": 2000, "firearm-magazine": 800,
          "space-platform-foundation": 500, "repair-pack": 1000, "turbo-transport-belt": 300, "pipe": 200, "pipe-to-ground": 50, "turbo-underground-belt": 10, "turbo-splitter": 10}
 SPARE = {"thruster": 10, "railgun-turret": 20, "rocket-turret": 20, "gun-turret": 50, "bulk-inserter": 100, "fast-inserter": 50, "stack-inserter": 50, "asteroid-collector": 20, "beacon": 20, "speed-module-3": 50, "productivity-module-3": 50, "fusion-generator": 5,
-         "assembling-machine-3": 10, "crusher": 5, "foundry": 5, "substation": 50, "pump": 5, "long-handed-inserter": 10, "chemical-plant": 3, "cryogenic-plant": 1}
+         "assembling-machine-3": 10, "crusher": 5, "foundry": 10, "stone-wall": 100, "substation": 50, "pump": 5, "long-handed-inserter": 10, "chemical-plant": 3, "cryogenic-plant": 1}
 START = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="ship" then p=q end end local s=p.surface local h=p.hub
 for k,v in pairs(helpers.json_to_table('%s')) do local c=h.get_inventory(1).insert{name=k,count=v,quality="legendary"} if c<v then rcon.print("wires no room for "..k..": "..(v-c)) end end
 for _,e in pairs(s.find_entities_filtered{name="fusion-reactor"}) do e.get_fuel_inventory().insert{name="fusion-power-cell",count=50} e.insert_fluid{name="fluoroketone-cold",amount=1000} end

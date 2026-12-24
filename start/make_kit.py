@@ -1,9 +1,9 @@
 """The one-time stock of the real run, counted from the drawings. python make_kit.py -> kit.lua (the toolkit's kickoff.lua changed) and out/orders.json (what the ship's hub asks for)."""
 import json, math, os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "../ship")); sys.path.insert(0, HERE)
 import base64, zlib; from collections import Counter
-PER = {"thruster": 5, "railgun-turret": 1, "rocket-turret": 10, "gun-turret": 50, "asteroid-collector": 10, "beacon": 20, "fusion-generator": 5, "fusion-reactor": 1, "assembling-machine-3": 25, "crusher": 10, "foundry": 5, "substation": 50, "pump": 50,
+PER = {"thruster": 5, "railgun-turret": 1, "rocket-turret": 10, "gun-turret": 50, "asteroid-collector": 10, "beacon": 20, "fusion-generator": 5, "fusion-reactor": 1, "assembling-machine-3": 25, "crusher": 10, "foundry": 10, "substation": 50, "pump": 50,
        "chemical-plant": 10, "cryogenic-plant": 5, "turbo-splitter": 25, "turbo-transport-belt": 50, "turbo-underground-belt": 50, "pipe": 200, "pipe-to-ground": 50, "space-platform-foundation": 50, "cargo-bay": 10, "railgun-ammo": 5, "explosive-rocket": 25, "firearm-magazine": 100,
-       "fusion-power-cell": 50, "bulk-inserter": 50, "fast-inserter": 50, "stack-inserter": 50, "long-handed-inserter": 50, "speed-module-3": 50, "productivity-module-3": 50, "efficiency-module-3": 50, "repair-pack": 100, "solar-panel": 10, "fluoroketone-cold-barrel": 10}
+       "fusion-power-cell": 50, "bulk-inserter": 50, "fast-inserter": 50, "stack-inserter": 50, "long-handed-inserter": 50, "speed-module-3": 50, "productivity-module-3": 50, "efficiency-module-3": 50, "repair-pack": 100, "solar-panel": 10, "stone-wall": 100, "fluoroketone-cold-barrel": 10}
 def bill(f):
     b = json.loads(zlib.decompress(base64.b64decode(open(f).read().strip()[1:])))["blueprint"]; c = Counter()
     for e in b["entities"]:
@@ -12,7 +12,7 @@ def bill(f):
     for t in b.get("tiles", []): c[t["name"], "normal"] += 1
     return c
 SPARE = {"thruster": 6, "railgun-turret": 20, "rocket-turret": 20, "gun-turret": 30, "bulk-inserter": 100, "fast-inserter": 30, "stack-inserter": 9, "asteroid-collector": 14, "beacon": 17, "speed-module-3": 50, "productivity-module-3": 50, "fusion-generator": 2,
-         "assembling-machine-3": 12, "crusher": 6, "foundry": 5, "substation": 38, "pump": 8, "long-handed-inserter": 8, "chemical-plant": 6, "cryogenic-plant": 3}
+         "assembling-machine-3": 12, "crusher": 6, "foundry": 5, "substation": 38, "pump": 8, "long-handed-inserter": 8, "chemical-plant": 6, "cryogenic-plant": 3, "stone-wall": 66}
 PLAIN = {"space-platform-foundation": 400, "repair-pack": 1000, "turbo-transport-belt": 300, "pipe": 200, "pipe-to-ground": 50, "turbo-underground-belt": 10, "turbo-splitter": 10}
 # raw goods for the first load of ammunition, fuel and oxidizer: Nauvis' orbit has too few asteroids. (what the hub keeps, what the base has, a rocketful)
 RAW = {"iron-ore": (800, 3500, 500), "copper-ore": (300, 700, 500), "carbon": (1000, 5500, 500), "sulfur": (700, 3300, 500), "ice": (500, 1800, 500), "calcite": (300, 600, 500)}
@@ -24,7 +24,7 @@ def main():
     for k in (("fluoroketone-cold-barrel", "normal"), ("firearm-magazine", "normal")): first[k] += left.pop(k)
     ls = lambda c: [dict(name=n, quality=q, count=v, per=PER[n]) for (n, q), v in sorted(c.items()) if v > 0]
     rockets = sum(math.ceil(v / PER[n]) for c in (first, left) for (n, q), v in c.items()); rockets += sum(math.ceil(2 * t / w) for w, t, p in RAW.values()); parts = 50 * (rockets + 25)
-    json.dump(dict(first=ls(first), rest=ls(left), raw=[dict(name=n, quality="normal", count=w, per=p) for n, (w, t, p) in RAW.items()], rockets=rockets), open(HERE + "/out/orders.json", "w"), indent=0)
+    json.dump(dict(first=ls(first), rest=ls(left), wake=[dict(name='fluoroketone-cold-barrel', quality='normal', count=120, per=10), dict(name='firearm-magazine', quality='normal', count=800, per=100)], raw=[dict(name=n, quality="normal", count=w, per=p) for n, (w, t, p) in RAW.items()], rockets=rockets), open(HERE + "/out/orders.json", "w"), indent=0)
     kit = total + ground + Counter({("low-density-structure", "normal"): parts, ("processing-unit", "normal"): parts, ("rocket-fuel", "normal"): parts, ("space-platform-starter-pack", "normal"): 1, ("fluoroketone-cold-barrel", "normal"): 80, ("fusion-power-cell", "normal"): 10, ("roboport", "normal"): 1, ("storage-chest", "normal"): 4}) + Counter({(n, "normal"): t for n, (w, t, p) in RAW.items()})
     for k in list(kit): kit[k] += 0 if "rocket" in k[0] and k[0] != "rocket-turret" else max(2, min(50, kit[k] // 10))      # a margin: the hub's own building orders come on top of the list
     src = open("/home/runner/factorio-toolkit/fk/library/kit/kickoff.lua").read()
