@@ -2,5 +2,5 @@ fkp 3 a_poles
 inst m literal origin -12,25 rot 0 box 0,0,5,2
 e m/e1 inserter -7,26 E
 e m/e2 assembling-machine-1 -9,26 recipe=small-electric-pole
-e m/e3 inserter -11,26 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"small-electric-pole"},"comparator":"<","constant":90}'
+e m/e3 inserter -11,26 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"small-electric-pole"},"comparator":"<","constant":120}'
 e m/e4 passive-provider-chest -12,26

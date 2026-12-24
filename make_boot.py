@@ -19,19 +19,19 @@ def arm(L, hx, hy, side, recipe, n, kind="assembling-machine-1", w=3, hand="inse
     L.ins(*at(2 + w), BACK[side], **limit(recipe, n)); L.put("storage-chest" if kind == "stone-furnace" else "passive-provider-chest", *at(3 + w))
 H1, H2, H3, H4, H5 = (-6, 12), (-6, 26), (14, 28), (4, 28), (-4, -4)
 ARMS = {"gear": (H1, "W", "iron-gear-wheel", 60), "cable": (H1, "E", "copper-cable", 90), "circuit": (H1, "N", "electronic-circuit", 60), "kiln": (H1, "S", "stone-furnace", 30),
-        "belts": (H1, "S", "transport-belt", 700),
-        "lab": (H2, "W", "lab", 2), "red": (H2, "E", "automation-science-pack", 30), "maker": (H2, "N", "assembling-machine-1", 14), "hands": (H2, "E", "inserter", 60), "poles": (H2, "W", "small-electric-pole", 90), "drill": (H2, "S", "electric-mining-drill", 24)}
+        "kiln2": (H2, "N", "stone-furnace", 60), "belts": (H1, "S", "transport-belt", 700),
+        "lab": (H2, "W", "lab", 2), "red": (H2, "E", "automation-science-pack", 30), "maker": (H2, "N", "assembling-machine-1", 14), "hands": (H2, "E", "inserter", 110), "poles": (H2, "W", "small-electric-pole", 120), "drill": (H2, "S", "electric-mining-drill", 24)}
 box = {}
 def build():
     allarms = Lay("arms")
     for nm, (h, s, r, n) in ARMS.items():
         L = Lay("a_" + nm); arm(L, *h, s, r, n, hand="fast-inserter" if nm in ("circuit", "red") else "inserter"); L.save()
         xs = [c[0] for c in L.at]; ys = [c[1] for c in L.at]; box[nm] = (min(xs), min(ys), max(xs), max(ys))
-        if nm not in ("belts", "poles", "hands"):
+        if nm not in ("belts", "poles", "hands", "kiln2"):
             for (e, ax, ay, d, kw, cs) in L.e.values(): allarms.put(e, cs[0][0], cs[0][1], d)
     F = Lay("hubs")
     F.ask(*H1, {"iron-plate": 60, "copper-plate": 40, "copper-cable": 60, "stone": 20, "iron-gear-wheel": 20})
-    F.ask(*H2, {"iron-plate": 40, "iron-gear-wheel": 40, "electronic-circuit": 30, "copper-plate": 10, "transport-belt": 4, "wood": 10, "copper-cable": 10})
+    F.ask(*H2, {"iron-plate": 40, "iron-gear-wheel": 40, "electronic-circuit": 30, "copper-plate": 10, "transport-belt": 4, "wood": 10, "copper-cable": 10, "stone": 20})
     F.ask(*H3, {"iron-ore": 60, "coal": 10})
     for s in "WENS": arm(F, *H3, s, "iron-plate", 100000, kind="stone-furnace", w=2)
     F.ask(*H4, {"automation-science-pack": 10})

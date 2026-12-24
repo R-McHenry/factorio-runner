@@ -1,5 +1,5 @@
 fkp 3 line_north
-inst m literal origin -2,-440 rot 0 box 0,0,133,400
+inst m literal origin -2,-440 rot 0 box 0,0,134,400
 e m/e1 small-electric-pole 39,-440
 e m/e2 electric-mining-drill 38,-438 E
 e m/e3 electric-mining-drill 38,-435 E
@@ -397,337 +397,337 @@ e m/e394 electric-mining-drill 127,-342 S
 e m/e395 electric-mining-drill 127,-338
 e m/e396 electric-mining-drill 130,-342 S
 e m/e397 electric-mining-drill 130,-338
-e m/e398 transport-belt 131,-340 W
-e m/e399 transport-belt 130,-340 W
-e m/e400 transport-belt 129,-340 W
-e m/e401 transport-belt 128,-340 W
-e m/e402 transport-belt 127,-340 W
-e m/e403 transport-belt 126,-340 W
-e m/e404 transport-belt 125,-340 W
-e m/e405 transport-belt 124,-340 W
-e m/e406 transport-belt 123,-340 W
-e m/e407 transport-belt 122,-340 W
-e m/e408 transport-belt 121,-340 W
-e m/e409 transport-belt 120,-340 W
-e m/e410 transport-belt 119,-340 W
-e m/e411 transport-belt 118,-340 W
-e m/e412 transport-belt 117,-340 W
-e m/e413 transport-belt 116,-340 W
-e m/e414 transport-belt 115,-340 W
-e m/e415 transport-belt 114,-340 W
-e m/e416 transport-belt 113,-340 W
-e m/e417 transport-belt 112,-340 W
-e m/e418 transport-belt 111,-340 W
-e m/e419 transport-belt 110,-340 W
-e m/e420 transport-belt 109,-340 W
-e m/e421 transport-belt 108,-340 W
-e m/e422 transport-belt 107,-340 W
-e m/e423 transport-belt 106,-340 W
-e m/e424 transport-belt 105,-340 W
-e m/e425 transport-belt 104,-340 W
-e m/e426 transport-belt 103,-340 W
-e m/e427 transport-belt 102,-340 W
-e m/e428 transport-belt 101,-340 W
-e m/e429 transport-belt 100,-340 W
-e m/e430 transport-belt 99,-340 W
-e m/e431 transport-belt 98,-340 W
-e m/e432 transport-belt 97,-340 W
-e m/e433 transport-belt 96,-340 W
-e m/e434 transport-belt 95,-340 W
-e m/e435 transport-belt 94,-340 W
-e m/e436 transport-belt 93,-340 W
-e m/e437 transport-belt 92,-340 W
-e m/e438 transport-belt 91,-340 W
-e m/e439 transport-belt 90,-340 W
-e m/e440 transport-belt 89,-340 W
-e m/e441 transport-belt 88,-340 W
-e m/e442 transport-belt 87,-340 W
-e m/e443 transport-belt 86,-340 W
-e m/e444 transport-belt 85,-340 W
-e m/e445 transport-belt 84,-340 W
-e m/e446 transport-belt 83,-340 W
-e m/e447 transport-belt 82,-340 W
-e m/e448 transport-belt 81,-340 W
-e m/e449 transport-belt 80,-340 W
-e m/e450 transport-belt 79,-340 W
-e m/e451 transport-belt 78,-340 W
-e m/e452 transport-belt 77,-340 W
-e m/e453 transport-belt 76,-340 W
-e m/e454 transport-belt 75,-340 W
-e m/e455 transport-belt 74,-340 W
-e m/e456 transport-belt 73,-340 W
-e m/e457 transport-belt 72,-340 W
-e m/e458 transport-belt 71,-340 W
-e m/e459 transport-belt 70,-340 W
-e m/e460 transport-belt 69,-340 W
-e m/e461 transport-belt 68,-340 W
-e m/e462 transport-belt 67,-340 W
-e m/e463 transport-belt 66,-340 W
-e m/e464 transport-belt 65,-340 W
-e m/e465 transport-belt 64,-340 W
-e m/e466 transport-belt 63,-340 W
-e m/e467 transport-belt 62,-340 W
-e m/e468 transport-belt 61,-340 W
-e m/e469 transport-belt 60,-340 W
-e m/e470 transport-belt 59,-340 W
-e m/e471 transport-belt 58,-340 W
-e m/e472 transport-belt 57,-340 W
-e m/e473 transport-belt 56,-340 W
-e m/e474 transport-belt 55,-340 W
-e m/e475 transport-belt 54,-340 W
-e m/e476 transport-belt 53,-340 W
-e m/e477 transport-belt 52,-340 W
-e m/e478 transport-belt 51,-340 W
-e m/e479 transport-belt 50,-340 W
-e m/e480 transport-belt 49,-340 W
-e m/e481 transport-belt 48,-340 W
-e m/e482 transport-belt 47,-340 W
-e m/e483 transport-belt 46,-340 W
-e m/e484 transport-belt 45,-340 W
-e m/e485 transport-belt 44,-340 W
-e m/e486 transport-belt 43,-340 W
-e m/e487 transport-belt 42,-340 W
-e m/e488 transport-belt 41,-340 W
-e m/e489 transport-belt 40,-340 W
-e m/e490 transport-belt 39,-340 W
-e m/e491 transport-belt 38,-340 W
-e m/e492 transport-belt 37,-340 W
-e m/e493 transport-belt 36,-340 W
-e m/e494 transport-belt 35,-340 W
-e m/e495 transport-belt 34,-340 W
-e m/e496 transport-belt 33,-340 W
-e m/e497 transport-belt 32,-340 W
-e m/e498 transport-belt 31,-340 W
-e m/e499 transport-belt 30,-340 W
-e m/e500 transport-belt 29,-340 W
-e m/e501 transport-belt 28,-340 W
-e m/e502 transport-belt 27,-340 W
-e m/e503 transport-belt 26,-340 W
-e m/e504 transport-belt 25,-340 W
-e m/e505 transport-belt 24,-340 W
-e m/e506 transport-belt 23,-340 W
-e m/e507 transport-belt 22,-340 W
-e m/e508 transport-belt 21,-340 W
-e m/e509 transport-belt 20,-340 W
-e m/e510 transport-belt 19,-340 W
-e m/e511 transport-belt 18,-340 W
-e m/e512 transport-belt 17,-340 W
-e m/e513 transport-belt 16,-340 W
-e m/e514 transport-belt 15,-340 W
-e m/e515 transport-belt 14,-340 W
-e m/e516 transport-belt 13,-340 W
-e m/e517 transport-belt 12,-340 W
-e m/e518 transport-belt 11,-340 W
-e m/e519 transport-belt 10,-340 W
-e m/e520 transport-belt 9,-340 W
-e m/e521 transport-belt 8,-340 W
-e m/e522 transport-belt 7,-340 W
-e m/e523 transport-belt 6,-340 W
-e m/e524 transport-belt 5,-340 W
-e m/e525 transport-belt 4,-340 W
-e m/e526 transport-belt 3,-340 W
-e m/e527 transport-belt 2,-340 W
-e m/e528 transport-belt 1,-340 W
-e m/e529 transport-belt 0,-340 W
-e m/e530 transport-belt -1,-340 W
-e m/e531 splitter -2,-103 S filter='{"name":"stone","quality":"normal","comparator":"="}' output_priority=left
-e m/e532 transport-belt -2,-102 S
-e m/e533 transport-belt -2,-101 S
-e m/e534 transport-belt -2,-100 S
-e m/e535 transport-belt -2,-99 S
-e m/e536 transport-belt -2,-98 S
-e m/e537 transport-belt -2,-97 S
-e m/e538 transport-belt -2,-96 S
-e m/e539 transport-belt -2,-95 S
-e m/e540 transport-belt -2,-94 S
-e m/e541 transport-belt -2,-93 S
-e m/e542 transport-belt -2,-92 S
-e m/e543 transport-belt -2,-91 S
-e m/e544 transport-belt -2,-90 S
-e m/e545 transport-belt -2,-89 S
-e m/e546 transport-belt -2,-88 S
-e m/e547 transport-belt -2,-87 S
-e m/e548 transport-belt -2,-86 S
-e m/e549 transport-belt -2,-85 S
-e m/e550 transport-belt -2,-84 S
-e m/e551 transport-belt -2,-83 S
-e m/e552 transport-belt -2,-82 S
-e m/e553 transport-belt -2,-81 S
-e m/e554 transport-belt -2,-80 S
-e m/e555 transport-belt -2,-79 S
-e m/e556 transport-belt -2,-78 S
-e m/e557 transport-belt -2,-77 S
-e m/e558 transport-belt -2,-76 S
-e m/e559 transport-belt -2,-75 S
-e m/e560 transport-belt -2,-74 S
-e m/e561 transport-belt -2,-73 S
-e m/e562 transport-belt -2,-72 S
-e m/e563 transport-belt -2,-71 S
-e m/e564 transport-belt -2,-70 S
-e m/e565 transport-belt -2,-69 S
-e m/e566 transport-belt -2,-68 S
-e m/e567 transport-belt -2,-67 S
-e m/e568 transport-belt -2,-66 S
-e m/e569 transport-belt -2,-65 S
-e m/e570 transport-belt -2,-64 S
-e m/e571 transport-belt -2,-63 S
-e m/e572 transport-belt -2,-62 S
-e m/e573 transport-belt -2,-61 S
-e m/e574 transport-belt -2,-60 S
-e m/e575 transport-belt -2,-59 S
-e m/e576 transport-belt -2,-58 S
-e m/e577 transport-belt -2,-57 S
-e m/e578 transport-belt -2,-56 S
-e m/e579 transport-belt -2,-55 S
-e m/e580 transport-belt -2,-54 S
-e m/e581 transport-belt -2,-53 S
-e m/e582 transport-belt -2,-52 S
-e m/e583 transport-belt -2,-51 S
-e m/e584 transport-belt -2,-50 S
-e m/e585 transport-belt -2,-49 S
-e m/e586 transport-belt -2,-48 S
-e m/e587 transport-belt -2,-47 S
-e m/e588 transport-belt -2,-46 S
-e m/e589 transport-belt -2,-45 S
-e m/e590 transport-belt -2,-44 S
-e m/e591 transport-belt -1,-102 S
-e m/e592 transport-belt -1,-101 S
-e m/e593 transport-belt -1,-100 S
-e m/e594 transport-belt -1,-99 S
-e m/e595 transport-belt -1,-98 S
-e m/e596 transport-belt -1,-97 S
-e m/e597 transport-belt -1,-96 S
-e m/e598 transport-belt -1,-95 S
-e m/e599 transport-belt -1,-94 S
-e m/e600 transport-belt -1,-93 S
-e m/e601 transport-belt -1,-92 S
-e m/e602 transport-belt -1,-91 S
-e m/e603 transport-belt -1,-90 S
-e m/e604 transport-belt -1,-89 S
-e m/e605 transport-belt -1,-88 S
-e m/e606 transport-belt -1,-87 S
-e m/e607 transport-belt -1,-86 S
-e m/e608 transport-belt -1,-85 S
-e m/e609 transport-belt -1,-84 S
-e m/e610 transport-belt -1,-83 S
-e m/e611 transport-belt -1,-82 S
-e m/e612 transport-belt -1,-81 S
-e m/e613 transport-belt -1,-80 S
-e m/e614 transport-belt -1,-79 S
-e m/e615 transport-belt -1,-78 S
-e m/e616 transport-belt -1,-77 S
-e m/e617 transport-belt -1,-76 S
-e m/e618 transport-belt -1,-75 S
-e m/e619 transport-belt -1,-74 S
-e m/e620 transport-belt -1,-73 S
-e m/e621 transport-belt -1,-72 S
-e m/e622 transport-belt -1,-71 S
-e m/e623 transport-belt -1,-70 S
-e m/e624 transport-belt -1,-69 S
-e m/e625 transport-belt -1,-68 S
-e m/e626 transport-belt -1,-67 S
-e m/e627 transport-belt -1,-66 S
-e m/e628 transport-belt -1,-65 S
-e m/e629 transport-belt -1,-64 S
-e m/e630 transport-belt -1,-63 S
-e m/e631 transport-belt -1,-62 S
-e m/e632 transport-belt -1,-61 S
-e m/e633 transport-belt -1,-60 S
-e m/e634 transport-belt -1,-59 S
-e m/e635 transport-belt -1,-58 S
-e m/e636 transport-belt -1,-57 S
-e m/e637 transport-belt -1,-56 S
-e m/e638 transport-belt -1,-55 S
-e m/e639 transport-belt -1,-54 S
-e m/e640 transport-belt -1,-53 S
-e m/e641 transport-belt -1,-52 S
-e m/e642 transport-belt -1,-51 S
-e m/e643 transport-belt -1,-50 S
-e m/e644 transport-belt -1,-49 S
-e m/e645 transport-belt -1,-48 S
-e m/e646 transport-belt -1,-47 S
-e m/e647 transport-belt -1,-46 S
-e m/e648 transport-belt -1,-45 S
-e m/e649 transport-belt -1,-44 S
-e m/e650 small-electric-pole 1,-46
-e m/e651 small-electric-pole 1,-53
-e m/e652 small-electric-pole 1,-60
-e m/e653 small-electric-pole 1,-67
-e m/e654 small-electric-pole 1,-74
-e m/e655 small-electric-pole 1,-81
-e m/e656 small-electric-pole 1,-88
-e m/e657 small-electric-pole 1,-95
-e m/e658 small-electric-pole 1,-102
-e m/e659 small-electric-pole 1,-109
-e m/e660 small-electric-pole 1,-116
-e m/e661 small-electric-pole 1,-123
-e m/e662 small-electric-pole 1,-130
-e m/e663 small-electric-pole 1,-137
-e m/e664 small-electric-pole 1,-144
-e m/e665 small-electric-pole 1,-151
-e m/e666 small-electric-pole 1,-158
-e m/e667 small-electric-pole 1,-165
-e m/e668 small-electric-pole 1,-172
-e m/e669 small-electric-pole 1,-179
-e m/e670 small-electric-pole 1,-186
-e m/e671 small-electric-pole 1,-193
-e m/e672 small-electric-pole 1,-200
-e m/e673 small-electric-pole 1,-207
-e m/e674 small-electric-pole 1,-214
-e m/e675 small-electric-pole 1,-221
-e m/e676 small-electric-pole 1,-228
-e m/e677 small-electric-pole 1,-235
-e m/e678 small-electric-pole 1,-242
-e m/e679 small-electric-pole 1,-249
-e m/e680 small-electric-pole 1,-256
-e m/e681 small-electric-pole 1,-263
-e m/e682 small-electric-pole 1,-270
-e m/e683 small-electric-pole 1,-277
-e m/e684 small-electric-pole 1,-284
-e m/e685 small-electric-pole 1,-291
-e m/e686 small-electric-pole 1,-298
-e m/e687 small-electric-pole 1,-305
-e m/e688 small-electric-pole 1,-312
-e m/e689 small-electric-pole 1,-319
-e m/e690 small-electric-pole 1,-326
-e m/e691 small-electric-pole 1,-333
-e m/e692 small-electric-pole 1,-339
-e m/e693 small-electric-pole 1,-346
-e m/e694 small-electric-pole 1,-353
-e m/e695 small-electric-pole 1,-360
-e m/e696 small-electric-pole 1,-367
-e m/e697 small-electric-pole 1,-374
-e m/e698 small-electric-pole 1,-379
-e m/e699 small-electric-pole 8,-379
-e m/e700 small-electric-pole 15,-379
-e m/e701 small-electric-pole 22,-379
-e m/e702 small-electric-pole 29,-379
-e m/e703 small-electric-pole 36,-379
-e m/e704 small-electric-pole 39,-379
-e m/e705 small-electric-pole 39,-386
-e m/e706 small-electric-pole 39,-393
-e m/e707 small-electric-pole 39,-400
-e m/e708 small-electric-pole 39,-407
-e m/e709 small-electric-pole 39,-414
-e m/e710 small-electric-pole 39,-419
-e m/e711 small-electric-pole 8,-341
-e m/e712 small-electric-pole 15,-341
-e m/e713 small-electric-pole 22,-341
-e m/e714 small-electric-pole 29,-341
-e m/e715 small-electric-pole 36,-341
-e m/e716 small-electric-pole 43,-341
-e m/e717 small-electric-pole 50,-341
-e m/e718 small-electric-pole 57,-341
-e m/e719 small-electric-pole 64,-341
-e m/e720 small-electric-pole 71,-341
-e m/e721 small-electric-pole 78,-341
-e m/e722 small-electric-pole 85,-341
-e m/e723 small-electric-pole 92,-341
-e m/e724 small-electric-pole 99,-341
-e m/e725 small-electric-pole 106,-341
-e m/e726 small-electric-pole 113,-341
-e m/e727 medium-electric-pole 5,-40
-w 0 copper m/e651 m/e650
+e m/e398 small-electric-pole 132,-341
+e m/e399 transport-belt 131,-340 W
+e m/e400 transport-belt 130,-340 W
+e m/e401 transport-belt 129,-340 W
+e m/e402 transport-belt 128,-340 W
+e m/e403 transport-belt 127,-340 W
+e m/e404 transport-belt 126,-340 W
+e m/e405 transport-belt 125,-340 W
+e m/e406 transport-belt 124,-340 W
+e m/e407 transport-belt 123,-340 W
+e m/e408 transport-belt 122,-340 W
+e m/e409 transport-belt 121,-340 W
+e m/e410 transport-belt 120,-340 W
+e m/e411 transport-belt 119,-340 W
+e m/e412 transport-belt 118,-340 W
+e m/e413 transport-belt 117,-340 W
+e m/e414 transport-belt 116,-340 W
+e m/e415 transport-belt 115,-340 W
+e m/e416 transport-belt 114,-340 W
+e m/e417 transport-belt 113,-340 W
+e m/e418 transport-belt 112,-340 W
+e m/e419 transport-belt 111,-340 W
+e m/e420 transport-belt 110,-340 W
+e m/e421 transport-belt 109,-340 W
+e m/e422 transport-belt 108,-340 W
+e m/e423 transport-belt 107,-340 W
+e m/e424 transport-belt 106,-340 W
+e m/e425 transport-belt 105,-340 W
+e m/e426 transport-belt 104,-340 W
+e m/e427 transport-belt 103,-340 W
+e m/e428 transport-belt 102,-340 W
+e m/e429 transport-belt 101,-340 W
+e m/e430 transport-belt 100,-340 W
+e m/e431 transport-belt 99,-340 W
+e m/e432 transport-belt 98,-340 W
+e m/e433 transport-belt 97,-340 W
+e m/e434 transport-belt 96,-340 W
+e m/e435 transport-belt 95,-340 W
+e m/e436 transport-belt 94,-340 W
+e m/e437 transport-belt 93,-340 W
+e m/e438 transport-belt 92,-340 W
+e m/e439 transport-belt 91,-340 W
+e m/e440 transport-belt 90,-340 W
+e m/e441 transport-belt 89,-340 W
+e m/e442 transport-belt 88,-340 W
+e m/e443 transport-belt 87,-340 W
+e m/e444 transport-belt 86,-340 W
+e m/e445 transport-belt 85,-340 W
+e m/e446 transport-belt 84,-340 W
+e m/e447 transport-belt 83,-340 W
+e m/e448 transport-belt 82,-340 W
+e m/e449 transport-belt 81,-340 W
+e m/e450 transport-belt 80,-340 W
+e m/e451 transport-belt 79,-340 W
+e m/e452 transport-belt 78,-340 W
+e m/e453 transport-belt 77,-340 W
+e m/e454 transport-belt 76,-340 W
+e m/e455 transport-belt 75,-340 W
+e m/e456 transport-belt 74,-340 W
+e m/e457 transport-belt 73,-340 W
+e m/e458 transport-belt 72,-340 W
+e m/e459 transport-belt 71,-340 W
+e m/e460 transport-belt 70,-340 W
+e m/e461 transport-belt 69,-340 W
+e m/e462 transport-belt 68,-340 W
+e m/e463 transport-belt 67,-340 W
+e m/e464 transport-belt 66,-340 W
+e m/e465 transport-belt 65,-340 W
+e m/e466 transport-belt 64,-340 W
+e m/e467 transport-belt 63,-340 W
+e m/e468 transport-belt 62,-340 W
+e m/e469 transport-belt 61,-340 W
+e m/e470 transport-belt 60,-340 W
+e m/e471 transport-belt 59,-340 W
+e m/e472 transport-belt 58,-340 W
+e m/e473 transport-belt 57,-340 W
+e m/e474 transport-belt 56,-340 W
+e m/e475 transport-belt 55,-340 W
+e m/e476 transport-belt 54,-340 W
+e m/e477 transport-belt 53,-340 W
+e m/e478 transport-belt 52,-340 W
+e m/e479 transport-belt 51,-340 W
+e m/e480 transport-belt 50,-340 W
+e m/e481 transport-belt 49,-340 W
+e m/e482 transport-belt 48,-340 W
+e m/e483 transport-belt 47,-340 W
+e m/e484 transport-belt 46,-340 W
+e m/e485 transport-belt 45,-340 W
+e m/e486 transport-belt 44,-340 W
+e m/e487 transport-belt 43,-340 W
+e m/e488 transport-belt 42,-340 W
+e m/e489 transport-belt 41,-340 W
+e m/e490 transport-belt 40,-340 W
+e m/e491 transport-belt 39,-340 W
+e m/e492 transport-belt 38,-340 W
+e m/e493 transport-belt 37,-340 W
+e m/e494 transport-belt 36,-340 W
+e m/e495 transport-belt 35,-340 W
+e m/e496 transport-belt 34,-340 W
+e m/e497 transport-belt 33,-340 W
+e m/e498 transport-belt 32,-340 W
+e m/e499 transport-belt 31,-340 W
+e m/e500 transport-belt 30,-340 W
+e m/e501 transport-belt 29,-340 W
+e m/e502 transport-belt 28,-340 W
+e m/e503 transport-belt 27,-340 W
+e m/e504 transport-belt 26,-340 W
+e m/e505 transport-belt 25,-340 W
+e m/e506 transport-belt 24,-340 W
+e m/e507 transport-belt 23,-340 W
+e m/e508 transport-belt 22,-340 W
+e m/e509 transport-belt 21,-340 W
+e m/e510 transport-belt 20,-340 W
+e m/e511 transport-belt 19,-340 W
+e m/e512 transport-belt 18,-340 W
+e m/e513 transport-belt 17,-340 W
+e m/e514 transport-belt 16,-340 W
+e m/e515 transport-belt 15,-340 W
+e m/e516 transport-belt 14,-340 W
+e m/e517 transport-belt 13,-340 W
+e m/e518 transport-belt 12,-340 W
+e m/e519 transport-belt 11,-340 W
+e m/e520 transport-belt 10,-340 W
+e m/e521 transport-belt 9,-340 W
+e m/e522 transport-belt 8,-340 W
+e m/e523 transport-belt 7,-340 W
+e m/e524 transport-belt 6,-340 W
+e m/e525 transport-belt 5,-340 W
+e m/e526 transport-belt 4,-340 W
+e m/e527 transport-belt 3,-340 W
+e m/e528 transport-belt 2,-340 W
+e m/e529 transport-belt 1,-340 W
+e m/e530 transport-belt 0,-340 W
+e m/e531 transport-belt -1,-340 W
+e m/e532 splitter -2,-103 S filter='{"name":"stone","quality":"normal","comparator":"="}' output_priority=left
+e m/e533 transport-belt -2,-102 S
+e m/e534 transport-belt -2,-101 S
+e m/e535 transport-belt -2,-100 S
+e m/e536 transport-belt -2,-99 S
+e m/e537 transport-belt -2,-98 S
+e m/e538 transport-belt -2,-97 S
+e m/e539 transport-belt -2,-96 S
+e m/e540 transport-belt -2,-95 S
+e m/e541 transport-belt -2,-94 S
+e m/e542 transport-belt -2,-93 S
+e m/e543 transport-belt -2,-92 S
+e m/e544 transport-belt -2,-91 S
+e m/e545 transport-belt -2,-90 S
+e m/e546 transport-belt -2,-89 S
+e m/e547 transport-belt -2,-88 S
+e m/e548 transport-belt -2,-87 S
+e m/e549 transport-belt -2,-86 S
+e m/e550 transport-belt -2,-85 S
+e m/e551 transport-belt -2,-84 S
+e m/e552 transport-belt -2,-83 S
+e m/e553 transport-belt -2,-82 S
+e m/e554 transport-belt -2,-81 S
+e m/e555 transport-belt -2,-80 S
+e m/e556 transport-belt -2,-79 S
+e m/e557 transport-belt -2,-78 S
+e m/e558 transport-belt -2,-77 S
+e m/e559 transport-belt -2,-76 S
+e m/e560 transport-belt -2,-75 S
+e m/e561 transport-belt -2,-74 S
+e m/e562 transport-belt -2,-73 S
+e m/e563 transport-belt -2,-72 S
+e m/e564 transport-belt -2,-71 S
+e m/e565 transport-belt -2,-70 S
+e m/e566 transport-belt -2,-69 S
+e m/e567 transport-belt -2,-68 S
+e m/e568 transport-belt -2,-67 S
+e m/e569 transport-belt -2,-66 S
+e m/e570 transport-belt -2,-65 S
+e m/e571 transport-belt -2,-64 S
+e m/e572 transport-belt -2,-63 S
+e m/e573 transport-belt -2,-62 S
+e m/e574 transport-belt -2,-61 S
+e m/e575 transport-belt -2,-60 S
+e m/e576 transport-belt -2,-59 S
+e m/e577 transport-belt -2,-58 S
+e m/e578 transport-belt -2,-57 S
+e m/e579 transport-belt -2,-56 S
+e m/e580 transport-belt -2,-55 S
+e m/e581 transport-belt -2,-54 S
+e m/e582 transport-belt -2,-53 S
+e m/e583 transport-belt -2,-52 S
+e m/e584 transport-belt -2,-51 S
+e m/e585 transport-belt -2,-50 S
+e m/e586 transport-belt -2,-49 S
+e m/e587 transport-belt -2,-48 S
+e m/e588 transport-belt -2,-47 S
+e m/e589 transport-belt -2,-46 S
+e m/e590 transport-belt -2,-45 S
+e m/e591 transport-belt -2,-44 S
+e m/e592 transport-belt -1,-102 S
+e m/e593 transport-belt -1,-101 S
+e m/e594 transport-belt -1,-100 S
+e m/e595 transport-belt -1,-99 S
+e m/e596 transport-belt -1,-98 S
+e m/e597 transport-belt -1,-97 S
+e m/e598 transport-belt -1,-96 S
+e m/e599 transport-belt -1,-95 S
+e m/e600 transport-belt -1,-94 S
+e m/e601 transport-belt -1,-93 S
+e m/e602 transport-belt -1,-92 S
+e m/e603 transport-belt -1,-91 S
+e m/e604 transport-belt -1,-90 S
+e m/e605 transport-belt -1,-89 S
+e m/e606 transport-belt -1,-88 S
+e m/e607 transport-belt -1,-87 S
+e m/e608 transport-belt -1,-86 S
+e m/e609 transport-belt -1,-85 S
+e m/e610 transport-belt -1,-84 S
+e m/e611 transport-belt -1,-83 S
+e m/e612 transport-belt -1,-82 S
+e m/e613 transport-belt -1,-81 S
+e m/e614 transport-belt -1,-80 S
+e m/e615 transport-belt -1,-79 S
+e m/e616 transport-belt -1,-78 S
+e m/e617 transport-belt -1,-77 S
+e m/e618 transport-belt -1,-76 S
+e m/e619 transport-belt -1,-75 S
+e m/e620 transport-belt -1,-74 S
+e m/e621 transport-belt -1,-73 S
+e m/e622 transport-belt -1,-72 S
+e m/e623 transport-belt -1,-71 S
+e m/e624 transport-belt -1,-70 S
+e m/e625 transport-belt -1,-69 S
+e m/e626 transport-belt -1,-68 S
+e m/e627 transport-belt -1,-67 S
+e m/e628 transport-belt -1,-66 S
+e m/e629 transport-belt -1,-65 S
+e m/e630 transport-belt -1,-64 S
+e m/e631 transport-belt -1,-63 S
+e m/e632 transport-belt -1,-62 S
+e m/e633 transport-belt -1,-61 S
+e m/e634 transport-belt -1,-60 S
+e m/e635 transport-belt -1,-59 S
+e m/e636 transport-belt -1,-58 S
+e m/e637 transport-belt -1,-57 S
+e m/e638 transport-belt -1,-56 S
+e m/e639 transport-belt -1,-55 S
+e m/e640 transport-belt -1,-54 S
+e m/e641 transport-belt -1,-53 S
+e m/e642 transport-belt -1,-52 S
+e m/e643 transport-belt -1,-51 S
+e m/e644 transport-belt -1,-50 S
+e m/e645 transport-belt -1,-49 S
+e m/e646 transport-belt -1,-48 S
+e m/e647 transport-belt -1,-47 S
+e m/e648 transport-belt -1,-46 S
+e m/e649 transport-belt -1,-45 S
+e m/e650 transport-belt -1,-44 S
+e m/e651 small-electric-pole 1,-46
+e m/e652 small-electric-pole 1,-53
+e m/e653 small-electric-pole 1,-60
+e m/e654 small-electric-pole 1,-67
+e m/e655 small-electric-pole 1,-74
+e m/e656 small-electric-pole 1,-81
+e m/e657 small-electric-pole 1,-88
+e m/e658 small-electric-pole 1,-95
+e m/e659 small-electric-pole 1,-102
+e m/e660 small-electric-pole 1,-109
+e m/e661 small-electric-pole 1,-116
+e m/e662 small-electric-pole 1,-123
+e m/e663 small-electric-pole 1,-130
+e m/e664 small-electric-pole 1,-137
+e m/e665 small-electric-pole 1,-144
+e m/e666 small-electric-pole 1,-151
+e m/e667 small-electric-pole 1,-158
+e m/e668 small-electric-pole 1,-165
+e m/e669 small-electric-pole 1,-172
+e m/e670 small-electric-pole 1,-179
+e m/e671 small-electric-pole 1,-186
+e m/e672 small-electric-pole 1,-193
+e m/e673 small-electric-pole 1,-200
+e m/e674 small-electric-pole 1,-207
+e m/e675 small-electric-pole 1,-214
+e m/e676 small-electric-pole 1,-221
+e m/e677 small-electric-pole 1,-228
+e m/e678 small-electric-pole 1,-235
+e m/e679 small-electric-pole 1,-242
+e m/e680 small-electric-pole 1,-249
+e m/e681 small-electric-pole 1,-256
+e m/e682 small-electric-pole 1,-263
+e m/e683 small-electric-pole 1,-270
+e m/e684 small-electric-pole 1,-277
+e m/e685 small-electric-pole 1,-284
+e m/e686 small-electric-pole 1,-291
+e m/e687 small-electric-pole 1,-298
+e m/e688 small-electric-pole 1,-305
+e m/e689 small-electric-pole 1,-312
+e m/e690 small-electric-pole 1,-319
+e m/e691 small-electric-pole 1,-326
+e m/e692 small-electric-pole 1,-333
+e m/e693 small-electric-pole 1,-339
+e m/e694 small-electric-pole 1,-346
+e m/e695 small-electric-pole 1,-353
+e m/e696 small-electric-pole 1,-360
+e m/e697 small-electric-pole 1,-367
+e m/e698 small-electric-pole 1,-374
+e m/e699 small-electric-pole 1,-379
+e m/e700 small-electric-pole 8,-379
+e m/e701 small-electric-pole 15,-379
+e m/e702 small-electric-pole 22,-379
+e m/e703 small-electric-pole 29,-379
+e m/e704 small-electric-pole 36,-379
+e m/e705 small-electric-pole 39,-379
+e m/e706 small-electric-pole 39,-386
+e m/e707 small-electric-pole 39,-393
+e m/e708 small-electric-pole 39,-400
+e m/e709 small-electric-pole 39,-407
+e m/e710 small-electric-pole 39,-414
+e m/e711 small-electric-pole 39,-419
+e m/e712 small-electric-pole 8,-341
+e m/e713 small-electric-pole 15,-341
+e m/e714 small-electric-pole 22,-341
+e m/e715 small-electric-pole 29,-341
+e m/e716 small-electric-pole 36,-341
+e m/e717 small-electric-pole 43,-341
+e m/e718 small-electric-pole 50,-341
+e m/e719 small-electric-pole 57,-341
+e m/e720 small-electric-pole 64,-341
+e m/e721 small-electric-pole 71,-341
+e m/e722 small-electric-pole 78,-341
+e m/e723 small-electric-pole 85,-341
+e m/e724 small-electric-pole 92,-341
+e m/e725 small-electric-pole 99,-341
+e m/e726 small-electric-pole 106,-341
+e m/e727 small-electric-pole 113,-341
+e m/e728 medium-electric-pole 5,-40
 w 0 copper m/e652 m/e651
 w 0 copper m/e653 m/e652
 w 0 copper m/e654 m/e653
@@ -787,11 +787,11 @@ w 0 copper m/e707 m/e706
 w 0 copper m/e708 m/e707
 w 0 copper m/e709 m/e708
 w 0 copper m/e710 m/e709
-w 0 copper m/e7 m/e710
+w 0 copper m/e711 m/e710
+w 0 copper m/e7 m/e711
 w 0 copper m/e4 m/e7
 w 0 copper m/e1 m/e4
-w 0 copper m/e711 m/e692
-w 0 copper m/e712 m/e711
+w 0 copper m/e712 m/e693
 w 0 copper m/e713 m/e712
 w 0 copper m/e714 m/e713
 w 0 copper m/e715 m/e714
@@ -806,6 +806,8 @@ w 0 copper m/e723 m/e722
 w 0 copper m/e724 m/e723
 w 0 copper m/e725 m/e724
 w 0 copper m/e726 m/e725
-w 0 copper m/e388 m/e726
+w 0 copper m/e727 m/e726
+w 0 copper m/e388 m/e727
 w 0 copper m/e393 m/e388
-w 0 copper m/e727 m/e650
+w 0 copper m/e398 m/e393
+w 0 copper m/e728 m/e651

@@ -38,7 +38,7 @@ def mall_w():
 def taps():
     L = Lay("taps")                                                # ore, coal and stone for the pits, taken off the lines' ends
     for x, s in ((-4, "W"), (-6, "E")): L.ins(x, -46, s, kind="fast-inserter"); L.put("passive-provider-chest", x + (1 if s == "W" else -1), -46)
-    L.save(pole=MED, stand=[(MED, 5, -40)], off=cells_of("line_iron", "port2", "smelt_i0"))
+    L.save(pole=MED, stand=[(MED, 5, -40)], off=cells_of("line_iron", "port2", "smelt_i0") | {(x, y) for x in range(-9, 0) for y in range(-60, -45)})
     C = Lay("taps_coal"); C.ins(-3, -44, "E"); C.put("storage-chest", -4, -44); C.ins(0, -44, "W"); C.put("storage-chest", 1, -44)
     C.save(pole=[SML], stand=[(MED, 5, -40)], off=cells_of("line_iron", "port2", "smelt_i0", "taps", "line_north"))
 def line_north():
@@ -54,6 +54,7 @@ def line_north():
     for i in range(4):
         if i % 2 == 0: L.put(SML, x, -341); sp.append((x, -341)); x += 1
         L.put("electric-mining-drill", x, -343, "S"); L.put("electric-mining-drill", x, -339, "N"); x += 3
+    L.put(SML, x, -341); sp.append((x, -341))
     L.belt((x - 1, -340), (XC + 1, -340))
     L.put("splitter", XC, -103, "S", filter={"name": "stone", "quality": "normal", "comparator": "="}, output_priority="left")
     L.belt((XC, -102), (XC, -44)); L.belt((XC + 1, -102), (XC + 1, -44))
@@ -69,7 +70,7 @@ def line_north():
     pts.append((x0 - 1, -419))
     for p in pts:
         if p not in L.at: L.put(SML, *p)
-    st = [(x_, -341) for x_ in range(1 + 7, 118, 7)]
+    st = [(x_, -341) for x_ in range(1 + 7, 118, 7)] + [p for p in sp if p not in L.at]
     for p in st: L.put(SML, *p)
     allp = {(e[1], e[2]): k for k, e in L.e.items() if e[0] == SML}
     # a tree over them: each joins its nearest that is joined already

@@ -1,5 +1,5 @@
 fkp 3 smelt_i0
-inst m literal origin -43,-55 rot 0 box 0,0,40,39
+inst m literal origin -43,-55 rot 0 box 0,0,48,45
 e m/e1 transport-belt -8,-50 W
 e m/e2 transport-belt -9,-50 W
 e m/e3 transport-belt -10,-50 W
@@ -231,3 +231,41 @@ e m/e228 transport-belt -43,-19 S
 e m/e229 transport-belt -43,-18 S
 e m/e230 transport-belt -43,-17 S
 e m/e231 transport-belt -43,-16 S
+e m/e232 transport-belt -43,-15 S
+e m/e233 transport-belt -43,-14 S
+e m/e234 transport-belt -43,-13 S
+e m/e235 transport-belt -43,-12 S
+e m/e236 transport-belt -43,-11 E
+e m/e237 transport-belt -42,-11 E
+e m/e238 transport-belt -41,-11 E
+e m/e239 transport-belt -40,-11 E
+e m/e240 transport-belt -39,-11 E
+e m/e241 transport-belt -38,-11 E
+e m/e242 transport-belt -37,-11 E
+e m/e243 transport-belt -36,-11 S
+e m/e244 transport-belt -36,-10 S
+e m/e245 medium-electric-pole -6,-45
+e m/e246 medium-electric-pole 2,-48
+e m/e247 medium-electric-pole 5,-40
+w 0 copper m/e140 m/e180
+w 0 copper m/e142 m/e182
+w 0 copper m/e144 m/e184
+w 0 copper m/e146 m/e186
+w 0 copper m/e148 m/e188
+w 0 copper m/e140 m/e141
+w 0 copper m/e142 m/e143
+w 0 copper m/e144 m/e145
+w 0 copper m/e146 m/e147
+w 0 copper m/e148 m/e149
+w 0 copper m/e180 m/e181
+w 0 copper m/e182 m/e183
+w 0 copper m/e184 m/e185
+w 0 copper m/e186 m/e187
+w 0 copper m/e188 m/e189
+w 0 copper m/e142 m/e144
+w 0 copper m/e146 m/e148
+w 0 copper m/e181 m/e245
+w 0 copper m/e140 m/e142
+w 0 copper m/e144 m/e146
+w 0 copper m/e245 m/e246
+w 0 copper m/e246 m/e247

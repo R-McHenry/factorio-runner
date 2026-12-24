@@ -73,6 +73,25 @@ class Lay:
         f = [{"index": i + 1, "name": n, "quality": "normal", "comparator": "=", "count": c} for i, (n, c) in enumerate(items.items())]
         return self.put(kind, x, y, request_filters={"sections": [{"index": 1, "filters": f}]})
     def wire(self, a, b, colour="red"): self.w.append((colour, a, b))
+    def wire_poles(self, stand=()):
+        """copper wires that make one net of the drawing's poles and the standing ones `stand` ([(kind, x, y)]), shortest first"""
+        for n, x, y in stand:
+            if (x, y) not in self.at: self.put(n, x - size(n)[0] // 2, y - size(n)[1] // 2)
+        P = {k: (e[1], e[2], REACH[e[0]]) for k, e in self.e.items() if e[0] in REACH}; top = {k: k for k in P}
+        def root(k):
+            while top[k] != k: k = top[k]
+            return k
+        ks = list(P); E = []
+        for i, a in enumerate(ks):
+            for b in ks[i + 1:]:
+                d = ((P[a][0] - P[b][0]) ** 2 + (P[a][1] - P[b][1]) ** 2) ** .5
+                if d <= min(P[a][2], P[b][2]): E.append((d, a, b))
+        for d, a, b in sorted(E):
+            if root(a) != root(b): top[root(a)] = root(b); self.w.append(("copper", a, b))
+        isl = {}
+        for k in ks: isl.setdefault(root(k), []).append(P[k][:2])
+        if len(isl) > 1: print("   ISLANDS of poles in", self.name, [(len(v), v[0]) for v in isl.values()])
+        return self
     def text(self):
         xs, ys = [c[0] for c in self.at] or [0], [c[1] for c in self.at] or [0]
         out = [f"fkp 3 {self.name}", f"inst m literal origin {min(xs)},{min(ys)} rot 0 box 0,0,{max(xs) - min(xs)},{max(ys) - min(ys)}"]
