@@ -5,6 +5,7 @@ from v3
   paste ../out/v_drillmaker.fkp @0,0 ghosts on vulcanus
   at +10m
   decon -101,-233,-99,-231 on vulcanus
+  decon -98,-232,-97,-232 on vulcanus
   when research tungsten-steel
   paste ../out/v_drill1.fkp @0,0 ghosts on vulcanus
   at +15m

@@ -1,13 +1,20 @@
-# bench: the robots again, then the chain
-from v4
+# bench: v4 went on by hand from its first drill
+from v4s
 [
-  game --file clearproxy.lua
-  at +10s
-  carry construction-robot 16 in @-60,-246 --name roboport on vulcanus
-  game --file spider.lua go -72,-236 unit=vspider
-  at +2m
-  game --file ../lua/ports.lua surface=vulcanus
-  at +8m
-  game --file ../lua/vst.lua surface=vulcanus
+  decon -98,-232,-97,-232 on vulcanus
+  when research tungsten-steel
+  paste ../out/v_drill1.fkp @0,0 ghosts on vulcanus
+  at +15m
+  paste ../out/v_drill2.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_foundrymaker.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_f2.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_pack.fkp @0,0 ghosts on vulcanus
+  at +20m
+  paste ../out/v_f3.fkp @0,0 ghosts on vulcanus
+  when research metallurgic-science-pack
+  paste ../out/v_f4.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_drill3.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_drill4.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_drill5.fkp @0,0 ghosts on vulcanus
 ]
-end +30m
+end +180m
