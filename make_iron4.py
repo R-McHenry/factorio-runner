@@ -9,3 +9,7 @@ for x in range(-37, -53, -1): dr.put("iron4", "transport-belt", x, 38, "W")
 for y in range(33, 38): dr.put("iron4", "transport-belt", -52, y, "S")
 for x in (-48, -41): dr.put("iron4", "medium-electric-pole", x, 34)
 finish("iron4", W, dr.layout(), {"iron4": lambda k: k.startswith("m_")}, keep=hubs_ground())
+# the ore turned from the steel line into the plate line: across the first mine's old belt, east and up to the first row of furnaces
+t = Draw("t_"); t.put("ore_turn", "transport-belt", -53, 42, "E")
+for x in range(-52, -39): t.put("ore_turn", "transport-belt", x, 42, "E")
+save(t.layout(), "ore_turn")

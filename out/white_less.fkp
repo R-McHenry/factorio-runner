@@ -1,0 +1,4 @@
+fkp 3 flat
+cover w
+e +w/f_white_less_0 inserter -4,4 circuit_condition='{"first_signal":{"type":"item","name":"space-science-pack"},"comparator":"<","constant":100}' circuit_enabled=true
+e +w/f_white_less_1 inserter -1,4 circuit_condition='{"first_signal":{"type":"item","name":"space-science-pack"},"comparator":"<","constant":100}' circuit_enabled=true

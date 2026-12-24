@@ -7,6 +7,11 @@ from sails_up
   paste out/iron4.fkp @0,0 ghosts
   paste out/iron4_poles.fkp @0,0 ghosts
 ]
+[ when have steel-plate >= 900      # enough: the last ore goes to plates, and rests in the ground when their chest is full
+  paste out/ore_turn.fkp @0,0 ghosts force
+]
+paste out/pad2.fkp @0,0 ghosts force      # the white packs come down: they held eight of the hub's slots, no iron came in, and the press stopped at 644 rounds
+paste out/white_less.fkp @0,0 ghosts force on platform-1
 request @26,13 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 pipe=40 stone-brick=20 steel-chest=5 advanced-circuit=5 assembling-machine-1=4
 [ request @-34,-21 requester-chest electronic-circuit=100 advanced-circuit=10 engine-unit=10 stone-brick=40 iron-ore=10 solid-fuel=40 concrete=80 iron-stick=40 steel-plate=10 barrel=2
   paste out/h6rc.fkp @0,0 ghosts force
@@ -40,7 +45,7 @@ request @26,13 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 e
   when have pumpjack >= 1 and have pipe-to-ground >= 36 and have pipe >= 70 and have assembling-machine-2 >= 3 and have chemical-plant >= 1 and have electric-mining-drill >= 2 and have inserter >= 11 and have medium-electric-pole >= 26 and have offshore-pump >= 1 and have solar-panel >= 6 and have steam-turbine >= 3 and have steel-chest >= 5 and have storage-chest >= 2 and have transport-belt >= 20 and have steel-plate >= 150 and have electronic-circuit >= 70 and have refined-concrete >= 40 and have lubricant-barrel >= 2 and have roboport >= 1
   asked: game --file lua/ask.lua hub=raft least=1 pumpjack=1 pipe-to-ground=36 pipe=70 assembling-machine-2=3 chemical-plant=1 electric-mining-drill=2 inserter=11 medium-electric-pole=26 offshore-pump=1 solar-panel=6 steam-turbine=3 steel-chest=5 storage-chest=2 transport-belt=20 steel-plate=150 electronic-circuit=70 refined-concrete=40 lubricant-barrel=2 roboport=1 construction-robot=10
   at +20m
-  game --file lua/route.lua name=raft nauvis:spidertron>0,firearm-magazine>1700 vulcanus:quiet>36000
+  game --file lua/route.lua name=raft nauvis:spidertron>0,firearm-magazine>1300 vulcanus:quiet>36000
 ]
 on boards repeat 1m when done asked and stands spidertron >= 1 do game --file lua/spider.lua board x=-70 y=-34 ship=raft aboard=pumpjack:1,pipe-to-ground:36,pipe:70,assembling-machine-2:3,chemical-plant:1,electric-mining-drill:2,inserter:11,medium-electric-pole:26,offshore-pump:1,solar-panel:6,steam-turbine:3,steel-chest:5,storage-chest:2,transport-belt:20,steel-plate:150,electronic-circuit:70,refined-concrete:40,lubricant-barrel:2,roboport:1,construction-robot:10
 on rides repeat 1m when done asked and stands spidertron < 1 do game --file lua/spider.lua launch x=-70 y=-34 platform=raft with=spidertron
