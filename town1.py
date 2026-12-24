@@ -56,6 +56,13 @@ def smelter(S):
     S.tile(MP, 190, 37); tie(S, (191.5, 31.5), (190.5, 37.5), (188.5, 44.5))
     S.belt((204, 48), (154, 48), (154, 27)); S.tile("fast-underground-belt", 154, 26, 0, type="input"); S.tile("fast-underground-belt", 154, 19, 0, type="output")
     S.belt((154, 18), (154, 5), (194, 5), (194, 12), (192, 12)); return S
+def block(ore, plate, dx=0):
+    """The smelter block with its two stations, dx tiles east of the first one: Drop ore south of the line, Load plate north of it."""
+    S = Sheet2()
+    station(S, N["drop_ore"][0], ore, "drop", keep=3); station(S, N["load_plate"][0], plate, "load", belt_dir=0); smelter(S)
+    if not dx: return S
+    M = Sheet2(); mv = lambda k: (k[0], k[1] + dx, k[2], k[3])
+    M.e = {mv(k): dict(v) for k, v in S.e.items()}; M.wires = [(mv(a), c, mv(b), d) for a, c, b, d in S.wires]; return M
 def whole():
     S, e = stations(); s, _ = net1.draw(); S.merge(s); power(S); mine_e(S); coal_e(S); smelter(S); fuel(S); return S
 if __name__ == "__main__":
