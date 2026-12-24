@@ -1,20 +1,4 @@
 fkp 3 chests
-cover power
-e w/assembling2878 assembling-machine-2 77,33 recipe=steel-chest connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"steel-chest","type":"item"}}'
-e w/assembling2882 assembling-machine-2 77,27 recipe=passive-provider-chest connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
-e w/assembling2887 assembling-machine-2 83,33 recipe=steel-chest connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"steel-chest","type":"item"}}'
-e w/assembling2891 assembling-machine-2 83,27 recipe=storage-chest connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"storage-chest","type":"item"}}'
-e w/inserter2879 inserter 77,35 S
-e w/inserter2880 inserter 77,31 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"steel-chest","type":"item"}}'
-e w/inserter2883 inserter 77,25
-e w/inserter2884 inserter 78,29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
-e w/inserter2886 inserter 77,29 S
-e w/inserter2888 inserter 83,35 S
-e w/inserter2889 inserter 83,31 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"steel-chest","type":"item"}}'
-e w/inserter2892 inserter 83,25
-e w/inserter2893 inserter 84,29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"storage-chest","type":"item"}}'
-e w/inserter2895 inserter 83,29 S
-e w/storage2881 storage-chest 77,30
-e w/storage2885 storage-chest 78,30
-e w/storage2890 storage-chest 83,30
-e w/storage2894 storage-chest 84,30
+e w/a storage-chest 25,32
+e w/b storage-chest 1,32
+e w/c passive-provider-chest 35,56

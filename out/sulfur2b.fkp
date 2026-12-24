@@ -1,0 +1,15 @@
+fkp 3 sulfur2b
+cover power
+w 0 copper w/medium6486 w/medium3677
+w 1 copper w/medium6487 w/medium6486
+w 2 copper w/medium6488 w/medium6487
+w 3 copper w/medium6489 w/medium6488
+e w/inserter6483 inserter 94,0 E connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":100,"first_signal":{"name":"sulfur","type":"item"}}'
+e w/inserter6485 inserter 94,3 E connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":100,"first_signal":{"name":"sulfur","type":"item"}}'
+e w/medium3677 medium-electric-pole 65,-11
+e w/medium6486 medium-electric-pole 73,-7
+e w/medium6487 medium-electric-pole 82,-7
+e w/medium6488 medium-electric-pole 90,-3
+e w/medium6489 medium-electric-pole 92,0
+e w/requester6482 requester-chest 95,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"sulfur","quality":"normal"}],"index":1}]}'
+e w/requester6484 requester-chest 95,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"sulfur","quality":"normal"}],"index":1}]}'

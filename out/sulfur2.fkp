@@ -1,0 +1,23 @@
+fkp 3 sulfur2
+cover power
+w 0 copper w/medium6480 w/medium6422
+w 1 red w/medium6480 w/medium6422
+w 2 red w/chemical6362 w/chemical6477
+w 3 red w/chemical6477 w/inserter6478
+e w/chemical6362 chemical-plant 137,20 W recipe=solid-fuel-from-petroleum-gas circuit_enabled=true circuit_condition='{"comparator":">","constant":3000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/chemical6477 chemical-plant 137,28 W recipe=sulfur circuit_enabled=true circuit_condition='{"comparator":">","constant":2500,"first_signal":{"name":"petroleum-gas","type":"fluid"}}' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"sulfur","type":"item"}}'
+e w/inserter6478 inserter 139,28 W circuit_enabled=true circuit_condition='{"comparator":">","constant":2500,"first_signal":{"name":"petroleum-gas","type":"fluid"}}' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"sulfur","type":"item"}}'
+e w/medium6422 medium-electric-pole 139,18
+e w/medium6480 medium-electric-pole 139,26
+e w/passive6479 passive-provider-chest 140,28
+e w/pipe6467 pipe 133,29
+e w/pipe6468 pipe-to-ground 133,28 S
+e w/pipe6469 pipe-to-ground 133,20
+e w/pipe6470 pipe 133,19
+e w/pipe6471 pipe-to-ground 132,19 E
+e w/pipe6472 pipe-to-ground 127,19 W
+e w/pipe6473 pipe 134,29
+e w/pipe6474 pipe 135,29
+e w/pipe6475 pipe 135,26
+e w/pipe6476 pipe 135,27
+e w/roboport6481 roboport 144,30
