@@ -16,6 +16,10 @@ from smelting
   when made assembling-machine-1 >= 38 and have small-electric-pole >= 40
   game --file ../lua/decon.lua 38,1,50,8
   game --file ../lua/decon.lua 20,-17,32,-5
+  game --file ../lua/decon.lua 26,-4,26,1
+  game --file ../lua/decon.lua 27,2,32,2
+  game --file ../lua/decon.lua 26,3,26,8
+  game --file ../lua/decon.lua 45,40,49,45
   when research steel-processing and built st
   ms: paste ../layouts/mall1s.fkp @0,0 ghosts
   when built ml

@@ -17,3 +17,11 @@ for k in range(NRG):
     if k + 1 < NRG: R.hand("t", k, to_right=k % 2 == 0)
 for k in range(8): R.cell("b", k, "automation-science-pack", far=True, chest=None)
 # packs go east: green along the top at y 46, red along the bottom at y 60, round the end and back west to the labs
+
+def gone(*boxes):
+    """cells the plan has cleared: the board forgets what stood there (poles stay)"""
+    for x0, y0, x1, y1 in boxes:
+        for c in [c for c, v in W.occ.items() if x0 <= c[0] <= x1 and y0 <= c[1] <= y1 and v[0] not in POLE]:
+            v = W.occ[c]
+            for q in foot(v[0], *v[1:4]) if v[0] != "bench" else [c]: W.occ.pop(q, None)
+gone((38, 1, 50, 8), (20, -17, 32, -5), (26, -4, 26, 1), (27, 2, 32, 2), (26, 3, 26, 8), (45, 40, 49, 45), (-12, 65, -3, 79), (-5, 9, -5, 19), (-10, 14, -6, 14))
