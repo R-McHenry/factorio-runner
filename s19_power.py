@@ -37,6 +37,11 @@ def rest(r):
     nobody asks for anything it rests on the fuel track, with the coal train behind it (47:56)."""
     r.say("after Fuel to a Depot", r.lua("""local d=0 for _,t in pairs(game.train_manager.get_trains{}) do if t.group=='Cargo' and d==0 then local s=t.get_schedule() local I=s.get_interrupts() for _,i in pairs(I) do if i.name=='Refuel' and #i.targets==1 then i.targets[2]={station='Depot',wait_conditions={{type='inactivity',compare_type='or',ticks=120}}} d=d+1 end end s.set_interrupts(I) end end
 for _,t in pairs(game.train_manager.get_trains{}) do if t.state==defines.train_state.destination_full and t.station and t.station.backer_name~='Depot' then local s=t.get_schedule() for i,q in pairs(s.get_records()) do if q.station=='Depot' then s.go_to_station(i) end end end end rcon.print(d)"""))
+def turn_main(r):
+    """The coal main is turned round on the spot: lifted and laid the other way."""
+    r.decon(62, 57, 120, 57, ["transport-belt"]); r.decon(62, 51, 62, 57, ["transport-belt"]); r.decon(46, 51, 62, 51, ["transport-belt"])
+    r.wait(lambda: r.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{force='player',area={{45,50},{122,58}},to_be_deconstructed=true}) do n=n+1 end rcon.print(n)") == "0", "the coal main lifted", every=3 * SEC, limit=10 * MIN)
+    r.lay(coal_main(), "the coal main, turned"); r.wait(lambda: not bill_of_ghosts(r, 45, 50, 125, 58), "it runs", every=5 * SEC, limit=10 * MIN)
 def shop(r, w):
     """Two more quads. Requester chests cannot be made yet: one comes from the reactor that has had no cells for days, one from the line of blue packs that stands full."""
     import s11_rocket; from parts import quad
@@ -86,7 +91,11 @@ def coal_drop():
     S.belt((107, 38), (106, 38), (106, 41), (121, 41), (121, 54)); S.splitter(120, 55, 8); S._one("transport-belt", 120, 56, 8); S._one("transport-belt", 121, 56, 8); S.merge(coal_main()); return S
 def coal_main():
     """Row 57 runs both ways from x 121; the western half gathers the home seam on its way to the boilers."""
-    S = Sheet2(); S.belt((121, 57), (124, 57)); S.belt((120, 57), (62, 57), (62, 51), (34, 51)); return S
+    S = Sheet2()
+    if WEST: S.belt((121, 57), (124, 57)); S.belt((120, 57), (62, 57), (62, 51), (34, 51))
+    else: S.belt((46, 51), (62, 51), (62, 57), (124, 57)); S.belt((45, 51), (34, 51))
+    return S
+WEST = False                                                 # True while the northern coal arrives and the boilers want it; since 52:00 they burn solid fuel and the home seam feeds the smelters
 if __name__ == "__main__":
     r, sp, w, g = begin17(sys.argv[1])
     if sys.argv[2] == "split": coal_now(r)

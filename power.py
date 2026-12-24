@@ -77,3 +77,12 @@ def solid(r, n=4):
     S.chain(MP, [(33, 9), (33, 15)])
     S.belt((34, 0), (34, 44)); S.tile("transport-belt", 34, 45, 12); S.tile("transport-belt", 33, 45, 8); S.tile("transport-belt", 33, 46, 8)
     return S
+def solid_gas(r, n=3, y0=17):
+    """Petroleum is burnt as well: when the plastic chests are full the refineries stop on it, and light oil stops with them. Same belt as the light oil's plants;
+    a splitter at y 39 sends half of it to the smelters' coal main."""
+    S = Sheet2(); no = taken(r, -5, -50, 75, 62); deep(S, no, (27, -25), (42, -25), (42, 28), (29, 28))
+    for y in range(y0 + 2, 28): S.tile("pipe", 29, y)
+    for i in range(n): S.tile("chemical-plant", 30, y0 + 3 * i, 12, recipe="solid-fuel-from-petroleum-gas"); S.tile("fast-inserter", 33, y0 + 3 * i + 1, 12)
+    a = S.put(MP, 33.5, 15.5); b = S.tile(MP, 33, 20); c = S.tile(MP, 33, 26); S.wire(a, b); S.wire(b, c); return S
+def solid_branch():
+    S = Sheet2(); S.splitter(34, 39, 8); S.belt((35, 40), (35, 46), (63, 46), (63, 50)); S._one("transport-belt", 63, 51, 12); return S

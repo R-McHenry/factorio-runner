@@ -1,5 +1,10 @@
-from s19_power import *
-r=Run(log=False)
-for n in ("s19f","s20a"):
-    r.load(n); print(n, r.clock(), {k:r.stock(k) for k in ("iron-plate","copper-plate","steel-plate","electronic-circuit","advanced-circuit","rocket","piercing-rounds-magazine","laser-turret","gun-turret","low-density-structure","processing-unit","requester-chest","construction-robot","repair-pack","engine-unit")}); sp=Spider(r); print(sp.at(), sp.hp(), dict(sp.trunk())); 
-    print(r.lua("local S=game.surfaces.nauvis local function c(n,a) return S.count_entities_filtered{name=n,force='player',area=a} end local A={{240,-80},{330,-30}} rcon.print('mine drills '..c('electric-mining-drill',A)..' guns '..c('gun-turret',A)..' lasers '..c('laser-turret')..' allguns '..c('gun-turret')..' foes near mine '..S.count_entities_filtered{type='unit',force='enemy',position={285,-55},radius=90})")); print(r.lua(open("lab/_h.lua").read()))
+from s21_fire import *
+r=Run(log=False); no=power.taken(r,-5,-50,75,62); from run import Sheet2
+import io, contextlib
+def ok(*p):
+    try: power.deep(Sheet2(),no,*p); return True
+    except SystemExit: return False
+for a,b in (((27,-25),(36,-25)),((27,-26),(36,-26)),((27,-24),(36,-24)),((27,-27),(36,-27))): print(a, a in no, ok(a,b))
+for x in range(35,50): 
+    for y in (-25,-26,-24): 
+        if ok((x,y),(x,28)) : print("col",x,y, ok((x,28),(29,28)), [t for t in (-24,-25,-26,-27) if ok((27,t),(x,t))])

@@ -83,6 +83,7 @@ def whole(r, sp, w, g, limit=90):
     [r.lay(patch(f(), lost(r, f())), n) for n, f in g.sheets.items() if n in ("town 1", "town 2")]
     def ok(): w.first = left(); return not w.first
     w.until(ok, "town and mine are whole", limit=limit * MIN, hook=post(r, sp, w, g)); w.first = {}; w.later = (); r.say("left", left()); r.save("s21d")
+PORTS_N = [(300, -78), (330, -108), (352, -128), (384, -160)]
 def tower(r):
     """Green circuits off the two plate belts beside the benches: a cable machine over a circuit machine, sixty a minute and not one plate carried by air."""
     S = Sheet2(); A = "assembling-machine-2"; S.tile(A, 104, 6, 0, recipe="copper-cable"); S.tile(A, 104, 10, 0, recipe="electronic-circuit")
