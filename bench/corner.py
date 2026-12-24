@@ -1,0 +1,6 @@
+"""BENCH: a corner of the standing ship as a picture. python corner.py BENCH x0 x1 y0 y1"""
+import sys; from works import *
+b, x0, x1, y0, y1 = sys.argv[1], *map(int, sys.argv[2:6])
+print(lua(b, r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="ship" then p=q end end if not (p and p.hub) then rcon.print("LOST") return end local s=p.surface local hy=p.hub.position.y rcon.print("d "..tostring(p.distance).." v "..math.floor(p.speed*60).." tick "..game.tick)
+for y=%d,%d do local r="" for x=%d,%d do local t=s.get_tile(x,y+hy) local c=t.name=="space-platform-foundation" and "." or " " for _,q in pairs(s.find_entities_filtered{area={{x+.1,y+hy+.1},{x+.9,y+hy+.9}}}) do if q.type=="entity-ghost" then c="g" elseif q.type=="tile-ghost" then if c~="g" then c="t" end elseif q.type=="asteroid" then if c==" " then c="*" end else c=string.upper(string.sub(q.name,1,1)) end end r=r..c end rcon.print(string.format("%%4d ",y)..r) end
+for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) do local d="" if e.type=="tile-ghost" then d=s.get_tile(e.position).name end rcon.print(e.ghost_name.."@"..math.floor(e.position.x)..","..math.floor(e.position.y-hy).." on "..d) end''' % (y0, y1, x0, x1), "c"))
