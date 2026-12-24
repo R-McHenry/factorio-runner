@@ -14,16 +14,16 @@ w 0 copper +power/p6 +power/p10
 w 0 copper +power/p8 +power/p12
 w 0 copper +power/p8 +power/p14
 w 0 copper +power/p9 +power/p14
-w 0 copper +power/p9 +power/p18
+w 0 copper +power/p9 +power/p19
 w 0 copper +power/p10 +power/p11
 w 0 copper +power/p11 +power/p13
 w 0 copper +power/p12 +power/p15
 w 0 copper +power/p17 +power/p18
-w 0 copper +power/p17 m/e560
+w 0 copper +power/p17 m/e559
+w 0 copper +power/p18 +power/p19
 w 0 copper m/e556 m/e557
 w 0 copper m/e557 m/e558
 w 0 copper m/e558 m/e559
-w 0 copper m/e559 m/e560
 e +power/p0 medium-electric-pole -91,40 power=0
 e +power/p1 medium-electric-pole -82,40 power=0
 e +power/p2 medium-electric-pole -100,40 power=0
@@ -41,8 +41,9 @@ e +power/p13 medium-electric-pole -102,46 power=0
 e +power/p14 medium-electric-pole -93,24 power=0
 e +power/p15 medium-electric-pole -81,17 power=0
 e +power/p16 medium-electric-pole -87,34 power=0
-e +power/p17 medium-electric-pole -112,13 power=0
-e +power/p18 medium-electric-pole -104,17 power=0
+e +power/p17 medium-electric-pole -111,11 power=0
+e +power/p18 medium-electric-pole -106,18 power=0
+e +power/p19 medium-electric-pole -99,15 power=0
 e m/e1 splitter -71,15 S
 e m/e2 transport-belt -71,16 W
 e m/e3 transport-belt -72,16 W
@@ -598,8 +599,7 @@ e m/e552 transport-belt -115,0 E
 e m/e553 transport-belt -114,0 E
 e m/e554 transport-belt -113,0 E
 e m/e555 transport-belt -112,0 E
-e m/e556 medium-electric-pole -133,5
-e m/e557 medium-electric-pole -131,5
-e m/e558 medium-electric-pole -124,5
-e m/e559 medium-electric-pole -122,5
-e m/e560 medium-electric-pole -116,5
+e m/e556 small-electric-pole -133,5
+e m/e557 small-electric-pole -127,5
+e m/e558 small-electric-pole -121,5
+e m/e559 small-electric-pole -115,5

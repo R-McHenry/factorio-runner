@@ -1,0 +1,22 @@
+fkp 3 power2
+inst m literal origin 26,12 rot 0 box 0,0,16,15
+e m/e1 heat-pipe 33,15
+e m/e2 heat-pipe 34,15
+e m/e3 heat-pipe 35,15
+e m/e4 heat-pipe 36,15
+e m/e5 heat-pipe 37,15
+e m/e6 heat-pipe 38,15
+e m/e7 heat-pipe 39,15
+e m/e8 heat-exchanger 36,16 S
+e m/e9 steam-turbine 36,20 S
+e m/e10 steam-turbine 36,25 S
+e m/e11 heat-exchanger 39,16 S
+e m/e12 steam-turbine 39,20 S
+e m/e13 steam-turbine 39,25 S
+e m/e14 inserter 27,12 E
+e m/e15 iron-chest 26,12
+e m/e16 medium-electric-pole 34,20
+e m/e17 medium-electric-pole 42,20
+e m/e18 medium-electric-pole 30,20
+w 0 copper m/e16 m/e18
+w 0 copper m/e16 m/e17

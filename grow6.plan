@@ -1,5 +1,5 @@
 # Growth, part six: oil. The wells and their pipeline, the chemistry, then the blue science block.
-from rg
+from circ
 on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
 on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
 on keep repeat 20s when alert no-research do research automation-2 engine fluid-handling oil-gathering oil-processing plastics advanced-circuit sulfur-processing advanced-material-processing flammables battery concrete chemical-science-pack logistics-2 stone-wall military

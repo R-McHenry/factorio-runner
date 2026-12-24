@@ -35,9 +35,9 @@ def concrete():
     L = Lay("concrete"); L.put(AM2, 19, 62, "S", recipe="concrete"); L.pipe((20, 65), (20, 65)); L.ask(20, 60, {"iron-ore": 10, "stone-brick": 60}); L.ins(20, 61, "N"); L.ins(22, 63, "W"); L.put("passive-provider-chest", 23, 63); return L
 def silo(x=8, y=30):
     """the silo's bench and the silo with a hand from a chest that asks for its parts"""
-    B = Lay("silo_bench"); B.ask(14, 40, {"steel-plate": 1000, "concrete": 1000, "processing-unit": 200, "electric-engine-unit": 200, "pipe": 100})
+    B = Lay("silo_bench"); B.ask(14, 46, {"steel-plate": 1000, "concrete": 1000, "processing-unit": 200, "electric-engine-unit": 200, "pipe": 100}); B.ins(15, 46, "W"); B.put(AM2, 16, 45, recipe="rocket-silo"); B.ins(19, 46, "W"); B.put("passive-provider-chest", 20, 46)
     S = Lay("silo"); S.put("rocket-silo", 2, 30, recipe="rocket-part"); S.ask(12, 34, {"processing-unit": 10, "low-density-structure": 10, "rocket-fuel": 10}); S.ins(11, 34, "E", kind=FI)
-    return S
+    return S, B
 if __name__ == "__main__":
     W = works(); F = lanes(); F.drop(*[c for c in F.at if c in W.at])
     A = lay_ = None
@@ -50,7 +50,7 @@ if __name__ == "__main__":
     F.save()
     K.save(pole=MED, stand=[(MED, 15, 29)], off=off | W.at.keys())
     C.save(pole=MED, stand=[p for p in poles_of("chem_all") if p[1] > 10 and p[2] < 66], off=off)
-    S = silo(); S.save(pole=MED, stand=[(MED, 15, 29)], off=off | K.at.keys())
+    S, B = silo(); S.save(pole=MED, stand=[(MED, 15, 29)], off=off | K.at.keys()); B.save(pole=MED, stand=[(MED, 11, 26), (MED, -8, 44)], off=off | K.at.keys() | S.at.keys())
     a = {n: cells_of(n) for n in ("works", "bus3", "kiln", "concrete", "silo", "bus2", "chem_all", "port3", "port6", "wells", "blue", "bus1", "boot_frame")}; N = list(a)
     for i, n in enumerate(N):
         for m in N[i + 1:]:

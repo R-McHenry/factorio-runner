@@ -1,0 +1,20 @@
+# Growth, part seven: the rest of the chemistry, processing units, low-density structure, bricks and concrete.
+from blue
+on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
+on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
+on adv when research advanced-oil-processing do game --file lua/recipe.lua oil-refinery basic-oil-processing advanced-oil-processing
+on keep repeat 20s when alert no-research do research chemical-science-pack advanced-oil-processing concrete lubricant electric-engine advanced-material-processing low-density-structure processing-unit rocket-fuel robotics logistic-robotics advanced-material-processing-2 rocket-silo worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1
+[ game --file lua/research.lua advanced-oil-processing concrete lubricant electric-engine advanced-material-processing low-density-structure processing-unit
+  decon -6,-12,-2,-12
+  decon 3,-12,7,-12
+  decon 12,-12,16,-12
+  at +1m
+  paste out/bus3.fkp @0,0 ghosts
+  paste out/works.fkp @0,0 ghosts
+  paste out/chem2.fkp @0,0 ghosts
+  paste out/kiln.fkp @0,0 ghosts
+  paste out/concrete.fkp @0,0 ghosts
+  when ghosts <= 0
+  save works
+]
+end +120m
