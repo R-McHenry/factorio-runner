@@ -1,0 +1,8 @@
+fkp 3 joins
+inst m literal origin -69,-20 rot 0 box 0,0,25,1
+e m/e1 splitter -46,-20 S
+e m/e2 transport-belt -45,-19 E
+e m/e3 transport-belt -44,-19 E
+e m/e4 splitter -68,-20 S
+e m/e5 transport-belt -68,-19 W
+e m/e6 transport-belt -69,-19 W

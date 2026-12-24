@@ -22,7 +22,7 @@ if __name__ == "__main__":
     M.wire_poles([p for p in poles_of("smelt_i0") if p[2] < c0]).save()
     M, f, belt = smelter("smelt_c1", c, mirror=MX); M.belt((-77, c), (-67, c), (-67, 4))
     M.belt((MX - XO, c0 + 2), (MX - XO, c + 4)); M.put("splitter", MX - XO, c + 3, "N"); M.put("splitter", MX - XC, c - 3, "S")
-    M.wire_poles([p for p in poles_of("smelt_c0") if p[2] < c0]).save()
+    M.drop((-67, -20)); M.wire_poles([p for p in poles_of("smelt_c0") if p[2] < c0]).save()
     s = -35; M, f, belt = smelter("steel", s, mirror=MX)
     M.belt((-77, s), (-72, s)); join_from_w(M, "steel", s, -71); M.belt((-52, s + 1), (-52, -3)); M.belt((-52, -1), (-52, 4)); M.belt((-46, -29), (-46, 4))
     x = tap_w(M, "iron2", -30); M.belt((x, -29), (-107, -29), (-107, s + 3))

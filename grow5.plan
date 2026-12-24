@@ -3,16 +3,16 @@ from rg
 on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
 on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
 on keep repeat 20s when alert no-research do research logistic-science-pack electric-energy-distribution-1 automation-2 engine fluid-handling oil-gathering oil-processing plastics advanced-circuit sulfur-processing advanced-material-processing flammables battery concrete chemical-science-pack logistics-2 stone-wall military
-[ remove 35,16,40,16
+[ recipe @-14,-12 assembling-machine-1 iron-chest
+  paste out/joins.fkp @0,0 ghosts
+  remove 35,16,40,16
   at +10s
   paste out/power2.fkp @0,0 ghosts
   paste out/mine_copper2.fkp @0,0 ghosts
   paste out/smelt_c1.fkp @0,0 ghosts
   paste out/ends.fkp @0,0 ghosts
-  when have splitter <= 19
-  recipe @-20,-5 assembling-machine-1 iron-chest
   when made iron-chest >= 14
-  recipe @-20,-5 assembling-machine-1 splitter
+  recipe @-14,-12 assembling-machine-1 pipe
   paste out/bench.fkp @0,0 ghosts
   when have assembling-machine-2 >= 1 and ghosts <= 200
   at +1m
