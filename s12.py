@@ -95,7 +95,7 @@ on f2 repeat 1m when done nb do game --file lua/flag.lua on=gleba need=biochambe
 on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5'''
 if __name__=="__main__":
     AB=",".join(w.replace("=",":") for w in CAMP.split())+",spidertron:1"
-    GOODS=add(CAMP,CAMPB,CAMPC,CAMPD,LATER)
+    GOODS=add(CAMP,CAMPB,CAMPC,CAMPD,LATER,"iron-plate=900")      # the ship turns iron into rounds on the way
     made="\n  ".join(mk(n,k,hand="fast-inserter",**x) for n,k,x in (("roboport",4,{}),("steam-engine",4,{}),("boiler",2,{}),("burner-inserter",4,{}),("offshore-pump",2,{}),("cargo-landing-pad",1,{}),("iron-stick",260,{}),
         ("medium-electric-pole",70,{"copper_cable":40}),("big-electric-pole",5,{}),("landfill",650,{}),("logistic-robot",40,{}),("construction-robot",70,{}),("requester-chest",18,{}),("passive-provider-chest",10,{}),("fast-inserter",30,{}),
         ("repair-pack",100,{}),("gun-turret",46,{}),("firearm-magazine",2000,{}),("assembling-machine-1",3,{}),("assembling-machine-2",3,{})))
