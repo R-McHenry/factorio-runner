@@ -29,3 +29,7 @@ def high_pod(cx, cy):
     """three machines for yellow science and one for purple round one requester chest"""
     p = fast_pod(cx, cy, {"N": ("utility-science-pack", 300), "E": ("utility-science-pack", 300), "S": ("utility-science-pack", 300), "W": ("production-science-pack", 300)},
                  {"processing-unit": 12, "low-density-structure": 18, "flying-robot-frame": 6, "rail": 90, "electric-furnace": 3, "productivity-module": 3}); p.name = f"high science {cx},{cy}"; return p
+PL_ = [(407, -139), (409, -146), (409, -152), (409, -157), (397, -137), (386, -137), (374, -140), (371, -149), (411, -164), (411, -170)]
+def plant_south():
+    """lasers round the plant's own coal mine and belt, cut at minute ~2340"""
+    ok = [q for q in PL_ if not standing(laser_posts([q], "t"))]; p = laser_posts(ok, "plant south"); p.place(); return ok
