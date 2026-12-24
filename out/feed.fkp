@@ -1,0 +1,66 @@
+fkp 3 feed
+e a0 splitter 0,10 E
+e a1 transport-belt 1,9
+e a2 transport-belt 1,8
+e a3 transport-belt 1,7
+e a4 transport-belt 1,6
+e a5 transport-belt 1,5
+e a6 transport-belt 1,4
+e a7 transport-belt 1,3
+e a8 transport-belt 1,2
+e a9 transport-belt 1,1 E
+e a10 transport-belt 2,1
+e a11 transport-belt 2,0
+e a12 transport-belt 2,-1
+e a13 transport-belt 2,-2
+e a14 transport-belt 2,-3
+e a15 transport-belt 2,-4
+e a16 transport-belt 2,-5
+e a17 transport-belt 2,-6
+e a18 transport-belt 2,-7
+e a19 transport-belt 2,-8
+e a20 transport-belt 2,-9
+e a21 transport-belt 2,-10
+e a22 transport-belt 2,-11 W
+e a23 transport-belt 1,-11
+e a24 transport-belt 1,-12
+e a25 splitter 9,23
+e a26 transport-belt 8,22 W
+e a27 transport-belt 7,22 W
+e a28 transport-belt 6,22 W
+e a29 transport-belt 5,22
+e a30 transport-belt 5,21
+e a31 transport-belt 5,20
+e a32 transport-belt 5,19
+e a33 transport-belt 5,18
+e a34 transport-belt 5,17
+e a35 transport-belt 5,16
+e a36 transport-belt 5,15
+e a37 transport-belt 5,14
+e a38 transport-belt 5,13
+e a39 transport-belt 5,12
+e a40 underground-belt 5,11 ug=in
+e a41 underground-belt 5,9 ug=out
+e a42 transport-belt 5,8
+e a43 transport-belt 5,7
+e a44 transport-belt 5,6
+e a45 transport-belt 5,5
+e a46 transport-belt 5,4
+e a47 transport-belt 5,3
+e a48 transport-belt 5,2
+e a49 transport-belt 5,1
+e a50 transport-belt 5,0 W
+e a51 transport-belt 4,0 W
+e a52 transport-belt 3,0
+e a53 transport-belt 3,-1
+e a54 transport-belt 3,-2
+e a55 transport-belt 3,-3
+e a56 transport-belt 3,-4
+e a57 transport-belt 3,-5
+e a58 transport-belt 3,-6
+e a59 transport-belt 3,-7
+e a60 transport-belt 3,-8
+e a61 transport-belt 3,-9
+e a62 transport-belt 3,-10
+e a63 transport-belt 3,-11
+e a64 transport-belt 3,-12

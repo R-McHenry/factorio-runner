@@ -18,3 +18,5 @@ c = place_poles(r.layout, pole="medium-electric-pole", keep_off=frozenset(off));
 write_layout(lay, OUT + "/blue.fkp"); b = {}
 for e in lay.entities.values(): b[e.name] = b.get(e.name, 0) + 1
 print(b)
+# first standing: the small assemblers do every solid recipe; the bigger ones take their places later
+open(OUT + "/blue1.fkp", "w").write(open(OUT + "/blue.fkp").read().replace("assembling-machine-2", "assembling-machine-1"))

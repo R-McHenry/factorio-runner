@@ -1,4 +1,4 @@
-fkp 3 blue_t6
+fkp 3 blue
 area box -46,-64,62,0
 inst a1 module origin 14,-43 rot 0 box -1,-1,1,1
 inst a1/m literal origin 14,-43 rot 0
@@ -130,29 +130,29 @@ e +power/p21 medium-electric-pole 7,-29 power=0
 e +power/p22 medium-electric-pole 2,-40 power=0
 e +power/p23 medium-electric-pole 27,-14 power=0
 e +power/p24 medium-electric-pole 22,-36 power=0
-e a1/m/m assembling-machine-2 14,-43 recipe=advanced-circuit
-e a2/m/m assembling-machine-2 19,-43 recipe=advanced-circuit
-e a3/m/m assembling-machine-2 24,-43 recipe=advanced-circuit
-e a4/m/m assembling-machine-2 29,-43 recipe=advanced-circuit
-e a5/m/m assembling-machine-2 34,-43 recipe=advanced-circuit
-e b1/m/m assembling-machine-2 10,-52 recipe=chemical-science-pack
-e b2/m/m assembling-machine-2 15,-52 recipe=chemical-science-pack
-e b3/m/m assembling-machine-2 20,-52 recipe=chemical-science-pack
-e b4/m/m assembling-machine-2 25,-52 recipe=chemical-science-pack
-e b5/m/m assembling-machine-2 30,-52 recipe=chemical-science-pack
-e b6/m/m assembling-machine-2 35,-52 recipe=chemical-science-pack
-e c1/m/m assembling-machine-2 8,-35 recipe=copper-cable
-e c2/m/m assembling-machine-2 8,-40 recipe=copper-cable
+e a1/m/m assembling-machine-1 14,-43 recipe=advanced-circuit
+e a2/m/m assembling-machine-1 19,-43 recipe=advanced-circuit
+e a3/m/m assembling-machine-1 24,-43 recipe=advanced-circuit
+e a4/m/m assembling-machine-1 29,-43 recipe=advanced-circuit
+e a5/m/m assembling-machine-1 34,-43 recipe=advanced-circuit
+e b1/m/m assembling-machine-1 10,-52 recipe=chemical-science-pack
+e b2/m/m assembling-machine-1 15,-52 recipe=chemical-science-pack
+e b3/m/m assembling-machine-1 20,-52 recipe=chemical-science-pack
+e b4/m/m assembling-machine-1 25,-52 recipe=chemical-science-pack
+e b5/m/m assembling-machine-1 30,-52 recipe=chemical-science-pack
+e b6/m/m assembling-machine-1 35,-52 recipe=chemical-science-pack
+e c1/m/m assembling-machine-1 8,-35 recipe=copper-cable
+e c2/m/m assembling-machine-1 8,-40 recipe=copper-cable
 e coal/m/m requester-chest 45,-36 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
-e e1/m/m assembling-machine-2 10,-26 recipe=engine-unit
-e e2/m/m assembling-machine-2 15,-26 recipe=engine-unit
-e e3/m/m assembling-machine-2 20,-26 recipe=engine-unit
-e e4/m/m assembling-machine-2 25,-26 recipe=engine-unit
-e e5/m/m assembling-machine-2 30,-26 recipe=engine-unit
-e g1/m/m assembling-machine-2 14,-35 recipe=electronic-circuit
-e gear/m/m assembling-machine-2 8,-18 recipe=iron-gear-wheel
+e e1/m/m assembling-machine-1 10,-26 recipe=engine-unit
+e e2/m/m assembling-machine-1 15,-26 recipe=engine-unit
+e e3/m/m assembling-machine-1 20,-26 recipe=engine-unit
+e e4/m/m assembling-machine-1 25,-26 recipe=engine-unit
+e e5/m/m assembling-machine-1 30,-26 recipe=engine-unit
+e g1/m/m assembling-machine-1 14,-35 recipe=electronic-circuit
+e gear/m/m assembling-machine-1 8,-18 recipe=iron-gear-wheel
 e out/m/m passive-provider-chest 42,-52
-e pipe/m/m assembling-machine-2 14,-18 recipe=pipe
+e pipe/m/m assembling-machine-1 14,-18 recipe=pipe
 e pla/m/m chemical-plant 40,-36 recipe=plastic-bar
 e r1/m/m oil-refinery 24,-9 recipe=basic-oil-processing
 e r2/m/m oil-refinery 32,-9 recipe=basic-oil-processing

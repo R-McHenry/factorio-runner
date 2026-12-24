@@ -10,18 +10,18 @@ inst a4 module origin 29,-43 rot 0 box -1,-1,1,1
 inst a4/m literal origin 29,-43 rot 0
 inst a5 module origin 34,-43 rot 0 box -1,-1,1,1
 inst a5/m literal origin 34,-43 rot 0
-inst b1 module origin 10,-54 rot 0 box -1,-1,1,1
-inst b1/m literal origin 10,-54 rot 0
-inst b2 module origin 15,-54 rot 0 box -1,-1,1,1
-inst b2/m literal origin 15,-54 rot 0
-inst b3 module origin 20,-54 rot 0 box -1,-1,1,1
-inst b3/m literal origin 20,-54 rot 0
-inst b4 module origin 25,-54 rot 0 box -1,-1,1,1
-inst b4/m literal origin 25,-54 rot 0
-inst b5 module origin 30,-54 rot 0 box -1,-1,1,1
-inst b5/m literal origin 30,-54 rot 0
-inst b6 module origin 35,-54 rot 0 box -1,-1,1,1
-inst b6/m literal origin 35,-54 rot 0
+inst b1 module origin 10,-52 rot 0 box -1,-1,1,1
+inst b1/m literal origin 10,-52 rot 0
+inst b2 module origin 15,-52 rot 0 box -1,-1,1,1
+inst b2/m literal origin 15,-52 rot 0
+inst b3 module origin 20,-52 rot 0 box -1,-1,1,1
+inst b3/m literal origin 20,-52 rot 0
+inst b4 module origin 25,-52 rot 0 box -1,-1,1,1
+inst b4/m literal origin 25,-52 rot 0
+inst b5 module origin 30,-52 rot 0 box -1,-1,1,1
+inst b5/m literal origin 30,-52 rot 0
+inst b6 module origin 35,-52 rot 0 box -1,-1,1,1
+inst b6/m literal origin 35,-52 rot 0
 inst c1 module origin 8,-35 rot 0 box -1,-1,1,1
 inst c1/m literal origin 8,-35 rot 0
 inst c2 module origin 8,-40 rot 0 box -1,-1,1,1
@@ -42,8 +42,8 @@ inst g1 module origin 14,-35 rot 0 box -1,-1,1,1
 inst g1/m literal origin 14,-35 rot 0
 inst gear module origin 8,-18 rot 0 box -1,-1,1,1
 inst gear/m literal origin 8,-18 rot 0
-inst out module origin 42,-54 rot 0 box 0,0,0,0
-inst out/m literal origin 42,-54 rot 0
+inst out module origin 42,-52 rot 0 box 0,0,0,0
+inst out/m literal origin 42,-52 rot 0
 inst pipe module origin 14,-18 rot 0 box -1,-1,1,1
 inst pipe/m literal origin 14,-18 rot 0
 inst pla module origin 40,-36 rot 0 box -1,-1,1,1
@@ -56,8 +56,8 @@ inst sea module origin -14,-46 rot 0 box 0,0,0,0
 inst sea/m literal origin -14,-46 rot 0
 inst steel module origin 4,-26 rot 0 box 0,0,0,0
 inst steel/m literal origin 4,-26 rot 0
-inst sul module origin -4,-52 rot 0 box -1,-1,1,1
-inst sul/m literal origin -4,-52 rot 0
+inst sul module origin -2,-44 rot 0 box -1,-1,1,1
+inst sul/m literal origin -2,-44 rot 0
 inst w1 module origin 6,-10 rot 0 box -1,-1,1,1
 inst w1/m literal origin 6,-10 rot 0
 inst w2 module origin 11,-10 rot 0 box -1,-1,1,1
@@ -81,74 +81,66 @@ net steel
 net sulfur
 net water
 cover power
-w 0 copper +power/p0 +power/p13
-w 0 copper +power/p0 +power/p19
+w 0 copper +power/p0 +power/p7
+w 0 copper +power/p0 +power/p15
 w 0 copper +power/p1 +power/p12
 w 0 copper +power/p1 +power/p21
-w 0 copper +power/p2 +power/p9
+w 0 copper +power/p2 +power/p7
 w 0 copper +power/p2 +power/p21
+w 0 copper +power/p3 +power/p8
 w 0 copper +power/p3 +power/p10
-w 0 copper +power/p3 +power/p27
 w 0 copper +power/p4 +power/p11
-w 0 copper +power/p4 +power/p15
-w 0 copper +power/p5 +power/p13
-w 0 copper +power/p5 +power/p14
-w 0 copper +power/p5 +power/p15
-w 0 copper +power/p6 +power/p20
-w 0 copper +power/p6 +power/p26
-w 0 copper +power/p7 +power/p22
-w 0 copper +power/p8 +power/p18
-w 0 copper +power/p8 +power/p28
-w 0 copper +power/p9 +power/p19
-w 0 copper +power/p11 +power/p23
-w 0 copper +power/p12 +power/p17
-w 0 copper +power/p13 +power/p20
-w 0 copper +power/p14 +power/p27
-w 0 copper +power/p15 +power/p22
-w 0 copper +power/p16 +power/p17
-w 0 copper +power/p16 +power/p25
-w 0 copper +power/p22 +power/p28
-w 0 copper +power/p24 +power/p26
+w 0 copper +power/p4 +power/p24
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p6 +power/p17
+w 0 copper +power/p7 +power/p16
+w 0 copper +power/p8 +power/p9
+w 0 copper +power/p8 +power/p13
+w 0 copper +power/p9 +power/p17
+w 0 copper +power/p9 +power/p20
+w 0 copper +power/p10 +power/p14
+w 0 copper +power/p10 +power/p15
+w 0 copper +power/p12 +power/p19
+w 0 copper +power/p14 +power/p24
+w 0 copper +power/p16 +power/p22
+w 0 copper +power/p18 +power/p19
+w 0 copper +power/p18 +power/p23
 e +power/p0 medium-electric-pole 13,-39 power=0
 e +power/p1 medium-electric-pole 12,-22 power=0
 e +power/p2 medium-electric-pole 12,-31 power=0
-e +power/p3 medium-electric-pole 22,-27 power=0
-e +power/p4 medium-electric-pole 31,-44 power=0
-e +power/p5 medium-electric-pole 22,-41 power=0
-e +power/p6 medium-electric-pole 13,-53 power=0
-e +power/p7 medium-electric-pole 22,-54 power=0
-e +power/p8 medium-electric-pole 32,-53 power=0
-e +power/p9 medium-electric-pole 8,-37 power=0
-e +power/p10 medium-electric-pole 27,-27 power=0
-e +power/p11 medium-electric-pole 36,-40 power=0
+e +power/p3 medium-electric-pole 26,-42 power=0
+e +power/p4 medium-electric-pole 22,-27 power=0
+e +power/p5 medium-electric-pole 13,-52 power=0
+e +power/p6 medium-electric-pole 22,-52 power=0
+e +power/p7 medium-electric-pole 8,-37 power=0
+e +power/p8 medium-electric-pole 32,-42 power=0
+e +power/p9 medium-electric-pole 31,-50 power=0
+e +power/p10 medium-electric-pole 19,-41 power=0
+e +power/p11 medium-electric-pole 27,-27 power=0
 e +power/p12 medium-electric-pole 9,-20 power=0
-e +power/p13 medium-electric-pole 17,-43 power=0
+e +power/p13 medium-electric-pole 40,-38 power=0
 e +power/p14 medium-electric-pole 19,-37 power=0
-e +power/p15 medium-electric-pole 24,-46 power=0
-e +power/p16 medium-electric-pole 19,-14 power=0
-e +power/p17 medium-electric-pole 10,-14 power=0
-e +power/p18 medium-electric-pole 39,-53 power=0
-e +power/p19 medium-electric-pole 8,-38 power=0
-e +power/p20 medium-electric-pole 10,-48 power=0
+e +power/p15 medium-electric-pole 17,-43 power=0
+e +power/p16 medium-electric-pole 4,-42 power=0
+e +power/p17 medium-electric-pole 28,-51 power=0
+e +power/p18 medium-electric-pole 19,-14 power=0
+e +power/p19 medium-electric-pole 10,-14 power=0
+e +power/p20 medium-electric-pole 39,-51 power=0
 e +power/p21 medium-electric-pole 7,-29 power=0
-e +power/p22 medium-electric-pole 23,-54 power=0
-e +power/p23 medium-electric-pole 40,-38 power=0
-e +power/p24 medium-electric-pole 0,-48 power=0
-e +power/p25 medium-electric-pole 27,-14 power=0
-e +power/p26 medium-electric-pole 5,-55 power=0
-e +power/p27 medium-electric-pole 22,-36 power=0
-e +power/p28 medium-electric-pole 28,-61 power=0
+e +power/p22 medium-electric-pole 2,-40 power=0
+e +power/p23 medium-electric-pole 27,-14 power=0
+e +power/p24 medium-electric-pole 22,-36 power=0
 e a1/m/m assembling-machine-2 14,-43 recipe=advanced-circuit
 e a2/m/m assembling-machine-2 19,-43 recipe=advanced-circuit
 e a3/m/m assembling-machine-2 24,-43 recipe=advanced-circuit
 e a4/m/m assembling-machine-2 29,-43 recipe=advanced-circuit
 e a5/m/m assembling-machine-2 34,-43 recipe=advanced-circuit
-e b1/m/m assembling-machine-2 10,-54 recipe=chemical-science-pack
-e b2/m/m assembling-machine-2 15,-54 recipe=chemical-science-pack
-e b3/m/m assembling-machine-2 20,-54 recipe=chemical-science-pack
-e b4/m/m assembling-machine-2 25,-54 recipe=chemical-science-pack
-e b5/m/m assembling-machine-2 30,-54 recipe=chemical-science-pack
-e b6/m/m assembling-machine-2 35,-54 recipe=chemical-science-pack
+e b1/m/m assembling-machine-2 10,-52 recipe=chemical-science-pack
+e b2/m/m assembling-machine-2 15,-52 recipe=chemical-science-pack
+e b3/m/m assembling-machine-2 20,-52 recipe=chemical-science-pack
+e b4/m/m assembling-machine-2 25,-52 recipe=chemical-science-pack
+e b5/m/m assembling-machine-2 30,-52 recipe=chemical-science-pack
+e b6/m/m assembling-machine-2 35,-52 recipe=chemical-science-pack
 e c1/m/m assembling-machine-2 8,-35 recipe=copper-cable
 e c2/m/m assembling-machine-2 8,-40 recipe=copper-cable
 e coal/m/m requester-chest 45,-36 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
@@ -159,57 +151,57 @@ e e4/m/m assembling-machine-2 25,-26 recipe=engine-unit
 e e5/m/m assembling-machine-2 30,-26 recipe=engine-unit
 e g1/m/m assembling-machine-2 14,-35 recipe=electronic-circuit
 e gear/m/m assembling-machine-2 8,-18 recipe=iron-gear-wheel
-e out/m/m passive-provider-chest 42,-54
+e out/m/m passive-provider-chest 42,-52
 e pipe/m/m assembling-machine-2 14,-18 recipe=pipe
 e pla/m/m chemical-plant 40,-36 recipe=plastic-bar
 e r1/m/m oil-refinery 24,-9 recipe=basic-oil-processing
 e r2/m/m oil-refinery 32,-9 recipe=basic-oil-processing
 e sea/m/m offshore-pump -14,-46
 e steel/m/m requester-chest 4,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
-e sul/m/m chemical-plant -4,-52 recipe=sulfur
+e sul/m/m chemical-plant -2,-44 recipe=sulfur
 e w1/m/m pumpjack 6,-10
 e w2/m/m pumpjack 11,-10
 e w3/m/m pumpjack 16,-10
-e ~blue/b0 transport-belt 11,-57 E net=blue
-e ~blue/b1 transport-belt 12,-57 E net=blue
-e ~blue/b2 transport-belt 13,-57 E net=blue
-e ~blue/b3 transport-belt 14,-57 E net=blue
-e ~blue/b4 transport-belt 15,-57 E net=blue
-e ~blue/b5 transport-belt 16,-57 E net=blue
-e ~blue/b6 transport-belt 17,-57 E net=blue
-e ~blue/b7 transport-belt 18,-57 E net=blue
-e ~blue/b8 transport-belt 19,-57 E net=blue
-e ~blue/b9 transport-belt 20,-57 E net=blue
-e ~blue/b10 transport-belt 21,-57 E net=blue
-e ~blue/b11 transport-belt 22,-57 E net=blue
-e ~blue/b12 transport-belt 23,-57 E net=blue
-e ~blue/b13 transport-belt 24,-57 E net=blue
-e ~blue/b14 transport-belt 25,-57 E net=blue
-e ~blue/b15 transport-belt 26,-57 E net=blue
-e ~blue/b16 transport-belt 27,-57 E net=blue
-e ~blue/b17 transport-belt 28,-57 E net=blue
-e ~blue/b18 transport-belt 29,-57 E net=blue
-e ~blue/b19 transport-belt 30,-57 E net=blue
-e ~blue/b20 transport-belt 31,-57 E net=blue
-e ~blue/b21 transport-belt 32,-57 E net=blue
-e ~blue/b22 transport-belt 33,-57 E net=blue
-e ~blue/b23 transport-belt 34,-57 E net=blue
-e ~blue/b24 transport-belt 35,-57 E net=blue
-e ~blue/b25 transport-belt 36,-57 E net=blue
-e ~blue/b26 transport-belt 37,-57 E net=blue
-e ~blue/b27 transport-belt 38,-57 E net=blue
-e ~blue/b28 transport-belt 39,-57 E net=blue
-e ~blue/b29 transport-belt 40,-57 E net=blue
-e ~blue/b30 transport-belt 41,-57 E net=blue
-e ~blue/b31 transport-belt 42,-57 S net=blue
-e ~blue/b32 transport-belt 42,-56 S net=blue
-e ~blue/i0 inserter 42,-55 net=blue
-e ~blue/i1 inserter 11,-56 S net=blue
-e ~blue/i2 inserter 16,-56 S net=blue
-e ~blue/i3 inserter 21,-56 S net=blue
-e ~blue/i4 inserter 26,-56 S net=blue
-e ~blue/i5 inserter 31,-56 S net=blue
-e ~blue/i6 inserter 36,-56 S net=blue
+e ~blue/b0 transport-belt 11,-55 E net=blue
+e ~blue/b1 transport-belt 12,-55 E net=blue
+e ~blue/b2 transport-belt 13,-55 E net=blue
+e ~blue/b3 transport-belt 14,-55 E net=blue
+e ~blue/b4 transport-belt 15,-55 E net=blue
+e ~blue/b5 transport-belt 16,-55 E net=blue
+e ~blue/b6 transport-belt 17,-55 E net=blue
+e ~blue/b7 transport-belt 18,-55 E net=blue
+e ~blue/b8 transport-belt 19,-55 E net=blue
+e ~blue/b9 transport-belt 20,-55 E net=blue
+e ~blue/b10 transport-belt 21,-55 E net=blue
+e ~blue/b11 transport-belt 22,-55 E net=blue
+e ~blue/b12 transport-belt 23,-55 E net=blue
+e ~blue/b13 transport-belt 24,-55 E net=blue
+e ~blue/b14 transport-belt 25,-55 E net=blue
+e ~blue/b15 transport-belt 26,-55 E net=blue
+e ~blue/b16 transport-belt 27,-55 E net=blue
+e ~blue/b17 transport-belt 28,-55 E net=blue
+e ~blue/b18 transport-belt 29,-55 E net=blue
+e ~blue/b19 transport-belt 30,-55 E net=blue
+e ~blue/b20 transport-belt 31,-55 E net=blue
+e ~blue/b21 transport-belt 32,-55 E net=blue
+e ~blue/b22 transport-belt 33,-55 E net=blue
+e ~blue/b23 transport-belt 34,-55 E net=blue
+e ~blue/b24 transport-belt 35,-55 E net=blue
+e ~blue/b25 transport-belt 36,-55 E net=blue
+e ~blue/b26 transport-belt 37,-55 E net=blue
+e ~blue/b27 transport-belt 38,-55 E net=blue
+e ~blue/b28 transport-belt 39,-55 E net=blue
+e ~blue/b29 transport-belt 40,-55 E net=blue
+e ~blue/b30 transport-belt 41,-55 E net=blue
+e ~blue/b31 transport-belt 42,-55 S net=blue
+e ~blue/b32 transport-belt 42,-54 S net=blue
+e ~blue/i0 inserter 42,-53 net=blue
+e ~blue/i1 inserter 11,-54 S net=blue
+e ~blue/i2 inserter 16,-54 S net=blue
+e ~blue/i3 inserter 21,-54 S net=blue
+e ~blue/i4 inserter 26,-54 S net=blue
+e ~blue/i5 inserter 31,-54 S net=blue
+e ~blue/i6 inserter 36,-54 S net=blue
 e ~cable/b0 transport-belt 12,-41 S net=cable
 e ~cable/b1 transport-belt 12,-40 S net=cable
 e ~cable/b2 transport-belt 12,-39 S net=cable
@@ -235,25 +227,27 @@ e ~cable/b21 transport-belt 21,-42 net=cable
 e ~cable/b22 transport-belt 21,-43 E net=cable
 e ~cable/b23 transport-belt 22,-43 net=cable
 e ~cable/b24 transport-belt 22,-44 net=cable
-e ~cable/b25 transport-belt 22,-45 E net=cable
-e ~cable/b26 transport-belt 23,-45 E net=cable
-e ~cable/b27 transport-belt 24,-45 E net=cable
-e ~cable/b28 transport-belt 25,-45 E net=cable
-e ~cable/b29 transport-belt 26,-45 S net=cable
-e ~cable/b30 transport-belt 26,-44 S net=cable
-e ~cable/b31 transport-belt 26,-43 E net=cable
-e ~cable/b32 transport-belt 9,-44 net=cable
-e ~cable/b33 transport-belt 9,-45 net=cable
-e ~cable/b34 transport-belt 9,-46 E net=cable
-e ~cable/b35 transport-belt 13,-46 S net=cable
-e ~cable/b36 transport-belt 13,-45 W net=cable
-e ~cable/b37 transport-belt 12,-45 S net=cable
-e ~cable/b38 transport-belt 12,-44 S net=cable
-e ~cable/b39 transport-belt 12,-43 S net=cable
-e ~cable/b40 transport-belt 12,-42 S net=cable
-e ~cable/b41 transport-belt 12,-36 net=cable
-e ~cable/b42 transport-belt 12,-37 net=cable
-e ~cable/b43 transport-belt 12,-35 net=cable
+e ~cable/b25 transport-belt 22,-45 net=cable
+e ~cable/b26 transport-belt 22,-46 E net=cable
+e ~cable/b27 transport-belt 23,-46 E net=cable
+e ~cable/b28 transport-belt 24,-46 E net=cable
+e ~cable/b29 transport-belt 25,-46 E net=cable
+e ~cable/b30 transport-belt 26,-46 S net=cable
+e ~cable/b31 transport-belt 26,-45 S net=cable
+e ~cable/b32 transport-belt 26,-44 S net=cable
+e ~cable/b33 transport-belt 26,-43 E net=cable
+e ~cable/b34 transport-belt 9,-44 net=cable
+e ~cable/b35 transport-belt 9,-45 net=cable
+e ~cable/b36 transport-belt 9,-46 E net=cable
+e ~cable/b37 transport-belt 13,-46 S net=cable
+e ~cable/b38 transport-belt 13,-45 W net=cable
+e ~cable/b39 transport-belt 12,-45 S net=cable
+e ~cable/b40 transport-belt 12,-44 S net=cable
+e ~cable/b41 transport-belt 12,-43 S net=cable
+e ~cable/b42 transport-belt 12,-42 S net=cable
+e ~cable/b43 transport-belt 12,-36 net=cable
+e ~cable/b44 transport-belt 12,-37 net=cable
+e ~cable/b45 transport-belt 12,-35 net=cable
 e ~cable/i0 inserter 13,-37 net=cable
 e ~cable/i1 inserter 15,-33 S net=cable
 e ~cable/i2 inserter 14,-33 S net=cable
@@ -368,48 +362,47 @@ e ~engines/b30 transport-belt 11,-41 net=engines
 e ~engines/b31 transport-belt 11,-42 net=engines
 e ~engines/b32 transport-belt 11,-43 net=engines
 e ~engines/b33 transport-belt 11,-44 net=engines
-e ~engines/b34 transport-belt 11,-45 net=engines
-e ~engines/b35 transport-belt 11,-46 net=engines
-e ~engines/b36 transport-belt 11,-47 net=engines
-e ~engines/b37 transport-belt 11,-49 net=engines
-e ~engines/b38 transport-belt 11,-50 E net=engines
-e ~engines/b39 transport-belt 12,-50 net=engines
-e ~engines/b40 transport-belt 12,-51 E net=engines
-e ~engines/b41 transport-belt 19,-51 E net=engines
-e ~engines/b42 transport-belt 20,-51 E net=engines
-e ~engines/b43 transport-belt 21,-51 E net=engines
-e ~engines/b44 transport-belt 23,-51 E net=engines
-e ~engines/b45 transport-belt 24,-51 E net=engines
-e ~engines/b46 transport-belt 25,-51 E net=engines
-e ~engines/b47 transport-belt 26,-51 E net=engines
-e ~engines/b48 transport-belt 27,-51 E net=engines
-e ~engines/b49 transport-belt 28,-51 E net=engines
-e ~engines/b50 transport-belt 29,-51 E net=engines
-e ~engines/b51 transport-belt 30,-51 E net=engines
-e ~engines/b52 transport-belt 31,-51 E net=engines
-e ~engines/b53 transport-belt 32,-51 E net=engines
-e ~engines/b54 transport-belt 33,-51 E net=engines
-e ~engines/b55 transport-belt 34,-51 E net=engines
-e ~engines/b56 transport-belt 23,-52 net=engines
-e ~engines/b57 transport-belt 23,-53 net=engines
-e ~engines/b58 transport-belt 12,-49 E net=engines
-e ~engines/b59 transport-belt 13,-49 E net=engines
-e ~engines/b60 transport-belt 14,-49 S net=engines
-e ~engines/i0 long-handed-inserter 11,-51 S net=engines
-e ~engines/i1 inserter 24,-52 S net=engines
-e ~engines/i2 inserter 29,-52 S net=engines
-e ~engines/i3 inserter 34,-52 S net=engines
-e ~engines/i4 inserter 22,-53 E net=engines
-e ~engines/i5 long-handed-inserter 14,-51 S net=engines
+e ~engines/b34 transport-belt 11,-45 net=sulfur|engines
+e ~engines/b35 transport-belt 11,-46 net=sulfur|engines
+e ~engines/b36 transport-belt 11,-47 net=sulfur|engines
+e ~engines/b37 transport-belt 11,-48 E net=sulfur|engines
+e ~engines/b38 transport-belt 12,-48 E net=sulfur|engines
+e ~engines/b39 transport-belt 14,-48 S net=sulfur|engines
+e ~engines/b40 transport-belt 14,-47 S net=sulfur|engines
+e ~engines/b41 transport-belt 14,-46 S net=sulfur|engines
+e ~engines/b42 transport-belt 14,-45 E net=sulfur|engines
+e ~engines/b43 transport-belt 31,-45 E net=sulfur|engines
+e ~engines/b44 transport-belt 32,-45 net=sulfur|engines
+e ~engines/b45 transport-belt 32,-52 E net=sulfur|engines
+e ~engines/b46 transport-belt 33,-52 net=sulfur|engines
+e ~engines/b47 transport-belt 33,-53 net=sulfur|engines
+e ~engines/b48 transport-belt 20,-49 E net=sulfur|engines
+e ~engines/b49 transport-belt 21,-49 E net=sulfur|engines
+e ~engines/b50 transport-belt 22,-49 net=sulfur|engines
+e ~engines/b51 transport-belt 22,-50 net=sulfur|engines
+e ~engines/b52 transport-belt 22,-51 net=sulfur|engines
+e ~engines/i0 long-handed-inserter 11,-50 S net=engines+sulfur
+e ~engines/i1 long-handed-inserter 14,-50 S net=engines+sulfur
+e ~engines/i2 inserter 20,-50 S net=engines+sulfur
+e ~engines/i3 inserter 23,-51 W net=engines+sulfur
+e ~engines/i4 inserter 33,-51 W net=engines+sulfur
+e ~engines/i5 inserter 32,-53 E net=engines+sulfur
 e ~engines/i6 long-handed-inserter 11,-28 S net=engines
 e ~engines/i7 long-handed-inserter 15,-28 S net=engines
 e ~engines/i8 long-handed-inserter 20,-28 S net=engines
 e ~engines/i9 long-handed-inserter 25,-28 S net=engines
 e ~engines/i10 long-handed-inserter 30,-28 S net=engines
-e ~engines/s0 splitter 12,-48 net=engines
-e ~engines/s1 splitter 22,-51 E net=engines
-e ~engines/u0 underground-belt 13,-51 E net=engines ug=in
-e ~engines/u1 underground-belt 18,-51 E net=engines ug=out
+e ~engines/s0 splitter 13,-48 E net=sulfur|engines
+e ~engines/u0 underground-belt 15,-45 E net=sulfur|engines ug=in
+e ~engines/u1 underground-belt 20,-45 E net=sulfur|engines ug=out
+e ~engines/u2 underground-belt 21,-45 E net=sulfur|engines ug=in
+e ~engines/u3 underground-belt 24,-45 E net=sulfur|engines ug=out
+e ~engines/u4 underground-belt 25,-45 E net=sulfur|engines ug=in
+e ~engines/u5 underground-belt 30,-45 E net=sulfur|engines ug=out
+e ~engines/u6 underground-belt 32,-46 net=sulfur|engines ug=in
+e ~engines/u7 underground-belt 32,-51 net=sulfur|engines ug=out
+e ~engines/u8 underground-belt 14,-49 E net=sulfur|engines ug=in
+e ~engines/u9 underground-belt 19,-49 E net=sulfur|engines ug=out
 e ~fe/b0 transport-belt 1,-13 E net=fe
 e ~fe/b1 transport-belt 2,-13 net=fe
 e ~fe/b2 transport-belt 2,-14 net=fe
@@ -450,16 +443,16 @@ e ~gas/g2 pipe-to-ground 36,-38 net=gas
 e ~gas/g3 pipe-to-ground 36,-28 S net=gas
 e ~gas/g4 pipe-to-ground 36,-27 net=gas
 e ~gas/g5 pipe-to-ground 36,-17 S net=gas
-e ~gas/g6 pipe-to-ground -2,-54 W net=gas
-e ~gas/g7 pipe-to-ground 7,-54 E net=gas
-e ~gas/g8 pipe-to-ground 8,-54 W net=gas
-e ~gas/g9 pipe-to-ground 17,-54 E net=gas
-e ~gas/g10 pipe-to-ground 18,-54 W net=gas
-e ~gas/g11 pipe-to-ground 27,-54 E net=gas
-e ~gas/g12 pipe-to-ground 28,-54 W net=gas
-e ~gas/g13 pipe-to-ground 37,-54 E net=gas
-e ~gas/g14 pipe-to-ground 38,-53 net=gas
-e ~gas/g15 pipe-to-ground 38,-43 S net=gas
+e ~gas/g6 pipe-to-ground 0,-46 W net=gas
+e ~gas/g7 pipe-to-ground 7,-46 E net=gas
+e ~gas/g8 pipe-to-ground 8,-46 W net=gas
+e ~gas/g9 pipe-to-ground 18,-46 E net=gas
+e ~gas/g10 pipe-to-ground 19,-46 W net=gas
+e ~gas/g11 pipe-to-ground 29,-46 E net=gas
+e ~gas/g12 pipe-to-ground 30,-46 W net=gas
+e ~gas/g13 pipe-to-ground 35,-46 E net=gas
+e ~gas/g14 pipe-to-ground 36,-45 net=gas
+e ~gas/g15 pipe-to-ground 36,-40 S net=gas
 e ~gas/p0 pipe 34,-12 E net=gas
 e ~gas/p1 pipe 26,-12 E net=gas
 e ~gas/p2 pipe 39,-38 E net=gas
@@ -473,11 +466,8 @@ e ~gas/p9 pipe 35,-15 E net=gas
 e ~gas/p10 pipe 34,-15 E net=gas
 e ~gas/p11 pipe 34,-14 E net=gas
 e ~gas/p12 pipe 34,-13 E net=gas
-e ~gas/p13 pipe -3,-54 E net=gas
-e ~gas/p14 pipe 38,-54 E net=gas
-e ~gas/p15 pipe 38,-42 E net=gas
-e ~gas/p16 pipe 38,-41 E net=gas
-e ~gas/p17 pipe 38,-40 E net=gas
+e ~gas/p13 pipe -1,-46 E net=gas
+e ~gas/p14 pipe 36,-46 E net=gas
 e ~gears/b0 transport-belt 9,-23 E net=gears host=pipes
 e ~gears/b1 transport-belt 10,-23 E net=gears host=pipes
 e ~gears/b2 transport-belt 11,-23 E net=gears host=pipes
@@ -571,66 +561,61 @@ e ~plastic/i3 long-handed-inserter 20,-41 S net=plastic
 e ~plastic/i4 long-handed-inserter 15,-41 S net=plastic
 e ~plastic/i5 long-handed-inserter 37,-37 E net=plastic
 e ~plastic/i6 long-handed-inserter 38,-37 E net=plastic
-e ~reds/b0 transport-belt 33,-48 W net=reds
-e ~reds/b1 transport-belt 32,-48 W net=reds
-e ~reds/b2 transport-belt 31,-48 W net=reds
-e ~reds/b3 transport-belt 30,-48 W net=reds
-e ~reds/b4 transport-belt 29,-48 W net=reds
-e ~reds/b5 transport-belt 28,-48 W net=reds
-e ~reds/b6 transport-belt 27,-48 W net=reds
-e ~reds/b7 transport-belt 26,-48 W net=reds
-e ~reds/b8 transport-belt 25,-48 W net=reds
-e ~reds/b9 transport-belt 24,-48 W net=reds
-e ~reds/b10 transport-belt 23,-48 W net=reds
-e ~reds/b11 transport-belt 16,-49 W net=reds
-e ~reds/b12 transport-belt 15,-49 net=reds
-e ~reds/b13 transport-belt 15,-50 E net=reds
-e ~reds/b14 transport-belt 16,-50 E net=reds
-e ~reds/b15 transport-belt 18,-50 E net=reds
-e ~reds/b16 transport-belt 19,-50 E net=reds
-e ~reds/b17 transport-belt 20,-50 E net=reds
-e ~reds/b18 transport-belt 21,-50 E net=reds
-e ~reds/b19 transport-belt 22,-50 E net=reds
-e ~reds/b20 transport-belt 23,-50 E net=reds
-e ~reds/b21 transport-belt 24,-50 E net=reds
-e ~reds/b22 transport-belt 25,-50 E net=reds
-e ~reds/b23 transport-belt 26,-50 E net=reds
-e ~reds/b24 transport-belt 27,-50 E net=reds
-e ~reds/b25 transport-belt 28,-50 E net=reds
-e ~reds/b26 transport-belt 29,-50 E net=reds
-e ~reds/b27 transport-belt 30,-50 E net=reds
-e ~reds/b28 transport-belt 31,-50 E net=reds
-e ~reds/b29 transport-belt 32,-50 E net=reds
-e ~reds/b30 transport-belt 33,-50 E net=reds
-e ~reds/b31 transport-belt 34,-50 E net=reds
-e ~reds/b32 transport-belt 35,-50 E net=reds
-e ~reds/b33 transport-belt 18,-49 S net=reds
-e ~reds/b34 transport-belt 18,-48 S net=reds
-e ~reds/b35 transport-belt 18,-47 W net=reds
-e ~reds/b36 transport-belt 17,-47 W net=reds
-e ~reds/b37 transport-belt 16,-47 W net=reds
-e ~reds/b38 transport-belt 9,-47 net=reds
-e ~reds/b39 transport-belt 9,-48 net=reds
-e ~reds/b40 transport-belt 9,-49 net=reds
-e ~reds/b41 transport-belt 15,-48 net=reds
-e ~reds/i0 long-handed-inserter 15,-51 S net=reds
-e ~reds/i1 long-handed-inserter 19,-52 S net=reds
-e ~reds/i2 long-handed-inserter 25,-52 S net=reds
-e ~reds/i3 long-handed-inserter 30,-52 S net=reds
-e ~reds/i4 long-handed-inserter 35,-52 S net=reds
-e ~reds/i5 long-handed-inserter 9,-51 S net=reds
+e ~reds/b0 transport-belt 15,-48 E net=reds
+e ~reds/b1 transport-belt 16,-48 E net=reds
+e ~reds/b2 transport-belt 18,-48 E net=reds
+e ~reds/b3 transport-belt 19,-48 E net=reds
+e ~reds/b4 transport-belt 20,-48 E net=reds
+e ~reds/b5 transport-belt 21,-48 E net=reds
+e ~reds/b6 transport-belt 22,-48 E net=reds
+e ~reds/b7 transport-belt 23,-48 E net=reds
+e ~reds/b8 transport-belt 24,-48 E net=reds
+e ~reds/b9 transport-belt 25,-48 E net=reds
+e ~reds/b10 transport-belt 26,-48 E net=reds
+e ~reds/b11 transport-belt 27,-48 E net=reds
+e ~reds/b12 transport-belt 28,-48 E net=reds
+e ~reds/b13 transport-belt 29,-48 E net=reds
+e ~reds/b14 transport-belt 30,-48 E net=reds
+e ~reds/b15 transport-belt 31,-48 E net=reds
+e ~reds/b16 transport-belt 32,-48 E net=reds
+e ~reds/b17 transport-belt 33,-48 E net=reds
+e ~reds/b18 transport-belt 34,-48 E net=reds
+e ~reds/b19 transport-belt 18,-49 net=reds
+e ~reds/b20 transport-belt 18,-50 net=reds
+e ~reds/b21 transport-belt 18,-51 W net=reds
+e ~reds/b22 transport-belt 33,-47 W net=reds
+e ~reds/b23 transport-belt 32,-47 W net=reds
+e ~reds/b24 transport-belt 31,-47 W net=reds
+e ~reds/b25 transport-belt 30,-47 W net=reds
+e ~reds/b26 transport-belt 29,-47 W net=reds
+e ~reds/b27 transport-belt 28,-47 W net=reds
+e ~reds/b28 transport-belt 27,-47 W net=reds
+e ~reds/b29 transport-belt 26,-47 W net=reds
+e ~reds/b30 transport-belt 25,-47 W net=reds
+e ~reds/b31 transport-belt 24,-47 W net=reds
+e ~reds/b32 transport-belt 23,-47 W net=reds
+e ~reds/b33 transport-belt 22,-47 W net=reds
+e ~reds/b34 transport-belt 21,-47 W net=reds
+e ~reds/b35 transport-belt 20,-47 W net=reds
+e ~reds/b36 transport-belt 19,-47 W net=reds
+e ~reds/b37 transport-belt 18,-47 W net=reds
+e ~reds/b38 transport-belt 17,-47 W net=reds
+e ~reds/b39 transport-belt 16,-47 W net=reds
+e ~reds/b40 transport-belt 15,-47 net=reds
+e ~reds/i0 long-handed-inserter 15,-50 S net=reds
+e ~reds/i1 long-handed-inserter 19,-50 S net=reds
+e ~reds/i2 long-handed-inserter 24,-50 S net=reds
+e ~reds/i3 long-handed-inserter 29,-50 S net=reds
+e ~reds/i4 long-handed-inserter 34,-50 S net=reds
+e ~reds/i5 inserter 12,-51 E net=reds
 e ~reds/i6 long-handed-inserter 15,-46 S net=reds
-e ~reds/i7 inserter 17,-44 E net=reds
-e ~reds/i8 long-handed-inserter 23,-46 S net=reds
-e ~reds/i9 long-handed-inserter 28,-46 S net=reds
-e ~reds/i10 long-handed-inserter 33,-46 S net=reds
-e ~reds/s0 splitter 17,-49 E net=reds
-e ~reds/u0 underground-belt 22,-48 W net=reds ug=in
-e ~reds/u1 underground-belt 17,-48 W net=reds ug=out
-e ~reds/u2 underground-belt 16,-48 net=reds ug=out
-e ~reds/u3 underground-belt 15,-47 W net=reds ug=in
-e ~reds/u4 underground-belt 10,-47 W net=reds ug=out
-e ~reds/u5 underground-belt 16,-44 net=reds ug=in
+e ~reds/i7 long-handed-inserter 18,-45 S net=reds
+e ~reds/i8 long-handed-inserter 23,-45 S net=reds
+e ~reds/i9 long-handed-inserter 28,-45 S net=reds
+e ~reds/i10 long-handed-inserter 33,-45 S net=reds
+e ~reds/s0 splitter 17,-48 E net=reds
+e ~reds/u0 underground-belt 17,-51 W net=reds ug=in
+e ~reds/u1 underground-belt 13,-51 W net=reds ug=out
 e ~steel/b0 transport-belt 8,-26 net=steel
 e ~steel/b1 transport-belt 8,-27 net=steel
 e ~steel/b2 transport-belt 8,-28 net=steel
@@ -662,11 +647,14 @@ e ~steel/i2 inserter 14,-28 net=steel
 e ~steel/i3 inserter 19,-28 net=steel
 e ~steel/i4 inserter 29,-28 net=steel
 e ~steel/i5 long-handed-inserter 6,-26 W net=steel
-e ~water/g0 pipe-to-ground -6,-53 net=water
-e ~water/g1 pipe-to-ground -6,-46 S net=water
-e ~water/g2 pipe-to-ground -7,-45 E net=water
-e ~water/g3 pipe-to-ground -13,-45 W net=water
-e ~water/p0 pipe -5,-54 E net=water
-e ~water/p1 pipe -6,-54 E net=water
-e ~water/p2 pipe -6,-45 E net=water
+e ~sulfur/b0 transport-belt 3,-45 E net=sulfur host=engines
+e ~sulfur/b1 transport-belt 4,-45 E net=sulfur host=engines
+e ~sulfur/i0 long-handed-inserter 1,-45 W net=sulfur host=engines
+e ~sulfur/u0 underground-belt 5,-45 E net=sulfur ug=in host=engines
+e ~sulfur/u1 underground-belt 10,-45 E net=sulfur ug=out host=engines
+e ~water/g0 pipe-to-ground -4,-46 E net=water
+e ~water/g1 pipe-to-ground -12,-46 W net=water
+e ~water/p0 pipe -3,-46 E net=water
+e ~water/p1 pipe -13,-46 E net=water
+e ~water/p2 pipe -13,-45 E net=water
 e ~water/p3 pipe -14,-45 E net=water

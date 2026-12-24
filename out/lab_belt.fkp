@@ -1,0 +1,72 @@
+fkp 3 lab_belt
+e a0 requester-chest 62,22 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"chemical-science-pack","quality":"normal"}],"index":1}]}'
+e a1 inserter 63,22 W
+e a2 transport-belt 64,22 E
+e a3 transport-belt 65,22 E
+e a4 transport-belt 66,22 E
+e a5 transport-belt 67,22 E
+e a6 transport-belt 68,22 E
+e a7 transport-belt 69,22 E
+e a8 transport-belt 70,22 E
+e a9 transport-belt 71,22 E
+e a10 transport-belt 72,22 E
+e a11 transport-belt 73,22 E
+e a12 transport-belt 74,22 E
+e a13 transport-belt 75,22 E
+e a14 transport-belt 76,22 E
+e a15 transport-belt 77,22 E
+e a16 transport-belt 78,22 E
+e a17 transport-belt 79,22 E
+e a18 transport-belt 80,22 E
+e a19 transport-belt 81,22 E
+e a20 transport-belt 82,22 E
+e a21 transport-belt 83,22 E
+e a22 transport-belt 84,22 S
+e a23 transport-belt 84,23 S
+e a24 transport-belt 84,24 S
+e a25 transport-belt 84,25 S
+e a26 transport-belt 84,26 S
+e a27 transport-belt 84,27 S
+e a28 transport-belt 84,28 S
+e a29 transport-belt 84,29 S
+e a30 transport-belt 84,30 S
+e a31 transport-belt 84,31 S
+e a32 transport-belt 84,32 S
+e a33 transport-belt 84,33 S
+e a34 transport-belt 84,34 W
+e a35 transport-belt 83,34 W
+e a36 transport-belt 82,34 W
+e a37 transport-belt 81,34 W
+e a38 transport-belt 80,34 W
+e a39 transport-belt 79,34 W
+e a40 transport-belt 78,34 W
+e a41 transport-belt 77,34 W
+e a42 transport-belt 76,34 W
+e a43 transport-belt 75,34 W
+e a44 transport-belt 74,34 W
+e a45 transport-belt 73,34 W
+e a46 transport-belt 72,34 W
+e a47 transport-belt 71,34 W
+e a48 transport-belt 70,34 W
+e a49 transport-belt 69,34 W
+e a50 transport-belt 68,34 W
+e a51 transport-belt 67,34 W
+e a52 transport-belt 66,34 W
+e a53 transport-belt 65,34 W
+e a54 inserter 66,23
+e a55 inserter 66,33 S
+e a56 inserter 69,23
+e a57 inserter 69,33 S
+e a58 inserter 72,23
+e a59 inserter 72,33 S
+e a60 inserter 75,23
+e a61 inserter 75,33 S
+e a62 inserter 78,23
+e a63 inserter 78,33 S
+e a64 inserter 81,23
+e a65 inserter 81,33 S
+e a66 medium-electric-pole 69,35
+e a67 medium-electric-pole 78,35
+e a68 medium-electric-pole 69,21
+e a69 medium-electric-pole 78,21
+e a70 medium-electric-pole 66,21

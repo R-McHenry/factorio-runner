@@ -1,0 +1,54 @@
+# Oil and blue science: two shops on the old science hubs' places, circuits off the belts, then the routed works in the north
+from h145
+[ decon 17,27,17,27                      # the red hub becomes a shop (its two poles carry the block: they stay)
+  decon 16,28,16,28
+  decon 15,27,15,27
+  decon 16,26,16,26
+  decon 19,27,19,30
+  decon 18,30,18,30
+  decon 16,30,16,30
+  decon 13,24,14,27
+  decon 16,24,16,24
+  decon 52,4,52,4                        # and so does the green one
+  decon 51,5,51,5
+  decon 50,4,50,4
+  decon 51,3,51,3
+  decon 54,4,54,7
+  decon 53,7,53,7
+  decon 51,7,51,7
+  decon 48,1,49,1
+  decon 48,2,48,4
+  decon 51,1,51,1
+  decon 3,9,3,9
+  paste out/feed.fkp @0,0 ghosts
+  at +25s
+  paste out/mall1.fkp @0,0 ghosts
+  paste out/mall2.fkp @0,0 ghosts
+  request @16,27 requester-chest iron-plate=60 steel-plate=20 iron-gear-wheel=40 electronic-circuit=30 transport-belt=20 pipe=30
+  request @51,4 requester-chest steel-plate=30 iron-gear-wheel=30 electronic-circuit=20 pipe=30 stone-brick=20 stone=30 coal=10 iron-plate=40 inserter=10
+  paste out/circ.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  save shops
+  when have assembling-machine-1 >= 21 and have underground-belt >= 44 and have pipe-to-ground >= 22 and have long-handed-inserter >= 39 and have medium-electric-pole >= 26 and have pipe >= 40 and have inserter >= 49
+  save ready
+  paste out/blue_port.fkp @0,0 ghosts
+  at +20s
+  paste out/blue1.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  when have gun-turret >= 16 and have firearm-magazine >= 300
+  game --file lua/stand.lua at=20,-62 n=8 rounds=12
+  game --file lua/stand.lua at=50,-50 n=8 rounds=12
+  save laid
+]
+[ when have pipe >= 150
+  recipe @51,7 assembling-machine-1 pumpjack
+]
+on keep repeat 20s when alert no-research do research oil-processing sulfur-processing plastics advanced-circuit chemical-science-pack physical-projectile-damage-2 weapon-shooting-speed-2
+on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=7 to=13
+on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
+on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
+on keer repeat 20s when alert no-research and research chemical-science-pack do research military-science-pack flamethrower advanced-material-processing logistics-2 research-speed-1 battery land-mine
+[ at 2h15m
+  save h215
+]
+end 2h15m10s
