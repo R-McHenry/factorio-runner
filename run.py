@@ -184,7 +184,7 @@ local on={_=0} for n,x in pairs(game.forces.player.recipes) do if x.enabled then
     def step(s, benches=None):
         need = s.needs(); benches = list(benches if benches is not None else s.benches); R = s.r
         work = {i: n * R.recipe(i)[0] / R.recipe(i)[1] for i, n in need.items() if i in s.on}
-        def ready(i): return all(s.st.get(a, 0) >= min(b * 2, 200) for a, b in R.recipe(i)[2].items())
+        def ready(i): k = min(2, -(-need[i] // R.recipe(i)[1])); return all(s.st.get(a, 0) >= min(b * k, 200) for a, b in R.recipe(i)[2].items())
         cand = {i: w for i, w in work.items() if ready(i)}
         if not cand: return need
         # benches per item: one each, then by the work left per bench

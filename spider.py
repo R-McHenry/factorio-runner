@@ -13,7 +13,7 @@ class Spider:
         s.r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] v.autopilot_destination=nil " + " ".join(f"v.add_autopilot_destination{{{x},{y}}}" for x, y in pts) + " rcon.print(1)")
         if wait:
             x, y = pts[-1]
-            def there(): p = s.at(); return abs(p["x"] - x) + abs(p["y"] - y) < 6
+            def there(): return s.r.lua("rcon.print(#game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1].autopilot_destinations)") == "0"
             s.r.wait(there, "", every=3 * SEC, limit=5 * MIN) or s.r.say("spider stands at", s.at(), "wanted", (x, y))
     def load(s, bill, home=(14, 4), limit=15 * MIN):
         s.walk(home); s.r.say("spider:", s.ask(bill)); 
