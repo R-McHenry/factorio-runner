@@ -2,7 +2,7 @@ fkp 3 skip
 e skip1 assembling-machine-2 0,-7 recipe=firearm-magazine
 e skip2 inserter -1,-5 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"firearm-magazine","type":"item"}}' filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e skip3 inserter 1,-5
-e skip4 inserter -3,-5 S filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e skip4 inserter -3,-5 S filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","index":2,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
 e skip5 transport-belt -3,-6 W
 e skip6 transport-belt -4,-6 W
 e skip7 transport-belt -5,-6 W
@@ -29,7 +29,7 @@ e skip27 inserter -11,-2 E
 e skip28 gun-turret -12,-2
 e skip29 medium-electric-pole -7,-5
 e skip30 medium-electric-pole -11,-3
-e skip31 inserter 2,-5 S filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e skip31 inserter 2,-5 S filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","index":2,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
 e skip32 transport-belt 2,-6 E
 e skip33 transport-belt 3,-6 E
 e skip34 transport-belt 4,-6 E

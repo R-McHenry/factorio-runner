@@ -2,6 +2,7 @@
 Bow: a press for magazines and eight guns on two ammunition belts, two more guns on each flank. Flanks: a crusher and a collector each (ice east, iron ore west).
 Stern: hands hand ice, carbon and iron ore to three chemical plants (water, fuel, oxidizer), a tank for each, two thrusters side by side.
 Carbon and iron plates come up from the ground. `python challenge/skip.py` writes out/skip.fkp and out/skip_floor.lua, and the first stage (guns) as skip1"""
+import sys
 import station as T
 from b import *
 from collections import Counter
@@ -14,7 +15,7 @@ s.add("assembling-machine-2", 0, -7, recipe="firearm-magazine"); hand(-1, -5, "S
 for m in (-1, 1):
     X = lambda x: x if m > 0 else -1 - x           # mirrored about the hub's middle line
     side = E if m > 0 else W
-    hand(X(2), -5, "S", only="firearm-magazine"); s.belt([(X(2), -6), (X(9), -6), (X(9), -2)])
+    hand(X(2), -5, "S", only=["piercing-rounds-magazine", "firearm-magazine"]); s.belt([(X(2), -6), (X(9), -6), (X(9), -2)])
     for x in (3, 5, 7, 9): hand(X(x), -7, "S"); s.add("gun-turret", X(x) + (0 if m > 0 else 1), -8)
     for y in (-4, -2): hand(X(10), y, "W" if m > 0 else "E"); s.add("gun-turret", X(12) + (0 if m > 0 else 1), y)
     s.pole(X(6), -5); s.pole(X(10), -3)
@@ -31,7 +32,9 @@ s.add("chemical-plant", -3, 6, "S", recipe="thruster-fuel"); s.add("chemical-pla
 s.line("pipe", -2, 8, 4, 8)
 s.add("pipe", -2, 4); s.add("pipe-to-ground", -3, 4, "E"); s.add("pipe-to-ground", -5, 4, "W"); s.line("pipe", -6, 4, -6, 8); s.add("storage-tank", -5, 10); s.line("pipe", -4, 12, -5, 12); s.line("pipe", -5, 13, -5, 14)
 s.line("pipe", 4, 4, 6, 4); s.line("pipe", 6, 5, 6, 8); s.add("storage-tank", 7, 10); s.line("pipe", 8, 12, 8, 14)
-Y = 16; s.add("thruster", -2, Y); s.add("thruster", 6, Y)
+ONE = "one" in sys.argv          # `one`: only the west thruster
+Y = 16; s.add("thruster", -2, Y)
+if not ONE: s.add("thruster", 6, Y)
 s.add("pipe", 0, Y - 2); s.add("pipe-to-ground", 0, Y - 1, "N"); s.add("pipe-to-ground", 0, Y + 1, "S"); s.line("pipe", 0, Y + 2, 3, Y + 2); s.line("pipe", 3, Y + 1, 3, Y)                      # oxidizer from the second to the first, under the fuel
 for x, y in ((0, Y), (1, Y), (1, Y - 1), (2, Y - 1), (2, Y - 2), (3, Y - 2)): s.add("pipe", x, y)
 for x, y in [(-2, 10), (1, 10), (4, 10)] + [(x, y) for x in (-8, -12, 8 + 4) for y in (6, 9, 12, 15)] + [(8, 6)]: s.add("solar-panel", x, y)

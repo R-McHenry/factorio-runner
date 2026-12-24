@@ -47,3 +47,5 @@ s = Site(); f = s.layer("boot")
 f.quad(-2, 18, {"N": ("assembling-machine-1", 8), "E": ("repair-pack", 80), "S": ("assembling-machine-2", 10), "W": ("steel-chest", 8)},
        {"iron-plate": 100, "steel-plate": 90, "iron-gear-wheel": 90, "electronic-circuit": 80, "assembling-machine-1": 6}, asm="assembling-machine-1", chest=("passive-provider-chest", "storage-chest"))
 f.write()
+# providers: the pole bench's west machine makes provider chests. `recipe @-17,-2 assembling-machine-2 passive-provider-chest`
+s = Site(); f = s.layer("providers"); f.add("inserter", -17, -4, "S", **below("passive-provider-chest", 12)); f.write()
