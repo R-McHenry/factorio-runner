@@ -1,6 +1,6 @@
 # Growth, part eleven: home's ring closed, the yards lit, robots, the freighter's parts.
 from mid3          # grow10 as it stood at 15h18 (its yards built and dark, biters in the second copper smelter)
-on beat repeat 20s when ghosts >= 0 do game --file lua/beat.lua
+on beat repeat 30s when ghosts >= 0 do game --file lua/beat.lua
 on look repeat 12m when ghosts >= 0 do game --file lua/state.lua
 on sky repeat 12m when ghosts >= 0 do game --file lua/space.lua
 on keep repeat 1m when alert no-research do research speed-module planet-discovery-vulcanus military-3 physical-projectile-damage-4 weapon-shooting-speed-4 automation-3 worker-robots-speed-3 electric-energy-distribution-2 circuit-network mining-productivity-3 research-speed-1 research-speed-2
@@ -8,17 +8,37 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   paste out/guard4.fkp @0,0 ghosts
   game --file lua/research.lua planet-discovery-fulgora physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 planet-discovery-vulcanus
 ]
-[ recipe @17,46 assembling-machine-2 passive-provider-chest
-  carry steel-chest 8 in @14,45 --name iron-chest
-  carry electronic-circuit 24 in @14,46 --name iron-chest
-  carry advanced-circuit 8 in @14,47 --name iron-chest
-  at +5m
+[ # the first bench: furnaces for what the biters broke, then chests, then ports for the highways to the two metal mines
+  recipe @17,46 assembling-machine-2 stone-furnace
+  carry stone 400 in @14,45 --name iron-chest
+  at +4m
+  recipe @17,46 assembling-machine-2 small-electric-pole
+  carry wood 20 in @14,45 --name iron-chest
+  carry copper-cable 40 in @14,46 --name iron-chest
+  at +2m
+  recipe @17,46 assembling-machine-2 passive-provider-chest
+  carry steel-chest 24 in @14,45 --name iron-chest
+  carry electronic-circuit 72 in @14,46 --name iron-chest
+  carry advanced-circuit 24 in @14,47 --name iron-chest
+  at +3m
   recipe @17,46 assembling-machine-2 roboport
-  carry steel-plate 180 in @14,45 --name iron-chest
-  carry iron-gear-wheel 180 in @14,46 --name iron-chest
-  carry advanced-circuit 180 in @14,47 --name iron-chest
+  carry steel-plate 360 in @14,45 --name iron-chest
+  carry iron-gear-wheel 360 in @14,46 --name iron-chest
+  carry advanced-circuit 360 in @14,47 --name iron-chest
+  when have advanced-circuit >= 390 and made roboport >= 8
+  carry advanced-circuit 360 in @20,45 --name iron-chest
+  carry steel-plate 400 in @14,45 --name iron-chest
+  carry iron-gear-wheel 400 in @14,46 --name iron-chest
 ]
-[ when have copper-cable >= 40
+[ # a launch every four minutes
+  paste out/fuel8.fkp @0,0 ghosts
+  paste out/lds5.fkp @0,0 ghosts
+]
+[ paste out/way_iron.fkp @0,0 ghosts
+  when made roboport >= 18
+  paste out/way_copper.fkp @0,0 ghosts
+]
+[ when have copper-cable >= 100
   carry copper-cable 40 in @14,52 --name iron-chest
   when made substation >= 1
   recipe @17,53 assembling-machine-2 thruster
@@ -27,8 +47,23 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   carry steel-plate 60 in @14,54 --name iron-chest
   carry processing-unit 60 in @14,53 --name iron-chest
 ]
-[ when made logistic-robot >= 60
+[ # robots into the ports as the yard makes them
+  when have logistic-robot >= 36
+  carry logistic-robot 36 in @4,49 --name roboport
+  when have construction-robot >= 26
+  carry construction-robot 26 in @4,49 --name roboport
+  at +3m
+  when have logistic-robot >= 36
+  carry logistic-robot 36 in @-34,55 --name roboport
+  when have construction-robot >= 26
+  carry construction-robot 26 in @-34,55 --name roboport
   save lit
+  at +3m
+  when have logistic-robot >= 36
+  carry logistic-robot 36 in @8,8 --name roboport
+  at +3m
+  when have logistic-robot >= 36
+  carry logistic-robot 36 in @2,96 --name roboport
   when made utility-science-pack >= 3 and made production-science-pack >= 3 and made military-science-pack >= 100
   save yard2
 ]

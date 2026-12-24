@@ -1,0 +1,30 @@
+fkp 3 way_copper
+inst m literal origin -425,-31 rot 0 box 0,0,298,6
+e m/e1 medium-electric-pole -131,-27
+e m/e2 roboport -128,-28
+e m/e3 small-electric-pole -131,-25
+e m/e4 medium-electric-pole -180,-27
+e m/e5 roboport -177,-28
+e m/e6 small-electric-pole -180,-25
+e m/e7 medium-electric-pole -229,-27
+e m/e8 roboport -226,-28
+e m/e9 small-electric-pole -229,-25
+e m/e10 medium-electric-pole -278,-27
+e m/e11 roboport -275,-28
+e m/e12 small-electric-pole -278,-25
+e m/e13 medium-electric-pole -327,-27
+e m/e14 roboport -324,-28
+e m/e15 small-electric-pole -327,-25
+e m/e16 medium-electric-pole -376,-27
+e m/e17 roboport -373,-28
+e m/e18 small-electric-pole -376,-25
+e m/e19 roboport -421,-29
+e m/e20 medium-electric-pole -424,-28
+e m/e21 small-electric-pole -425,-25
+w 0 copper m/e1 m/e3
+w 0 copper m/e4 m/e6
+w 0 copper m/e7 m/e9
+w 0 copper m/e10 m/e12
+w 0 copper m/e13 m/e15
+w 0 copper m/e16 m/e18
+w 0 copper m/e20 m/e21

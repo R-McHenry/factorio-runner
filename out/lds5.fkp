@@ -1,0 +1,93 @@
+fkp 3 lds5
+inst m literal origin -35,38 rot 0 box 0,0,27,14
+cover power
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p1 +power/p4
+w 0 copper +power/p2 m/e71
+w 0 copper +power/p2 m/e72
+w 0 copper +power/p3 m/e73
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p4 m/e74
+w 0 copper m/e70 m/e72
+w 0 copper m/e72 m/e73
+e +power/p0 medium-electric-pole -25,42 power=0
+e +power/p1 medium-electric-pole -17,42 power=0
+e +power/p2 medium-electric-pole -29,43 power=0
+e +power/p3 medium-electric-pole -21,47 power=0
+e +power/p4 medium-electric-pole -13,42 power=0
+e +power/p5 medium-electric-pole -14,47 power=0
+e m/e1 transport-belt -21,44 E
+e m/e2 transport-belt -20,44 E
+e m/e3 transport-belt -19,44 E
+e m/e4 transport-belt -18,44 E
+e m/e5 transport-belt -17,44 E
+e m/e6 transport-belt -16,44 E
+e m/e7 transport-belt -15,44 E
+e m/e8 transport-belt -14,44 E
+e m/e9 transport-belt -13,44 E
+e m/e10 transport-belt -12,44 E
+e m/e11 transport-belt -11,44 E
+e m/e12 transport-belt -10,44 E
+e m/e13 transport-belt -21,45 E
+e m/e14 transport-belt -20,45 E
+e m/e15 transport-belt -19,45 E
+e m/e16 transport-belt -18,45 E
+e m/e17 transport-belt -17,45 E
+e m/e18 transport-belt -16,45 E
+e m/e19 transport-belt -15,45 E
+e m/e20 transport-belt -14,45 E
+e m/e21 transport-belt -13,45 E
+e m/e22 transport-belt -12,45 E
+e m/e23 transport-belt -11,45 E
+e m/e24 transport-belt -10,45 E
+e m/e25 inserter -20,46
+e m/e26 long-handed-inserter -19,46
+e m/e27 long-handed-inserter -18,46
+e m/e28 assembling-machine-2 -19,48 recipe=low-density-structure
+e m/e29 inserter -19,50 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":400}'
+e m/e30 passive-provider-chest -19,51
+e m/e31 inserter -12,46
+e m/e32 long-handed-inserter -11,46
+e m/e33 long-handed-inserter -10,46
+e m/e34 assembling-machine-2 -11,48 recipe=low-density-structure
+e m/e35 inserter -11,50 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":400}'
+e m/e36 passive-provider-chest -11,51
+e m/e37 assembling-machine-2 -31,41 recipe=space-platform-foundation
+e m/e38 long-handed-inserter -32,43 S
+e m/e39 long-handed-inserter -30,43 S
+e m/e40 inserter -31,39 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"space-platform-foundation"},"comparator":"<","constant":1000}'
+e m/e41 passive-provider-chest -31,38
+e m/e42 assembling-machine-2 -23,41 recipe=space-platform-foundation
+e m/e43 long-handed-inserter -24,43 S
+e m/e44 long-handed-inserter -22,43 S
+e m/e45 inserter -23,39 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"space-platform-foundation"},"comparator":"<","constant":1000}'
+e m/e46 passive-provider-chest -23,38
+e m/e47 assembling-machine-2 -27,41 recipe=copper-cable
+e m/e48 fast-inserter -28,43 S
+e m/e49 fast-inserter -26,43 S
+e m/e50 fast-inserter -29,41 E
+e m/e51 fast-inserter -25,41 W
+e m/e52 inserter -20,43 S
+e m/e53 long-handed-inserter -19,43 S
+e m/e54 long-handed-inserter -18,43 S
+e m/e55 assembling-machine-2 -19,41 recipe=low-density-structure
+e m/e56 inserter -19,39 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":400}'
+e m/e57 passive-provider-chest -19,38
+e m/e58 inserter -16,43 S
+e m/e59 long-handed-inserter -15,43 S
+e m/e60 long-handed-inserter -14,43 S
+e m/e61 assembling-machine-2 -15,41 recipe=low-density-structure
+e m/e62 inserter -16,39 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":400}'
+e m/e63 passive-provider-chest -16,38
+e m/e64 inserter -12,43 S
+e m/e65 long-handed-inserter -11,43 S
+e m/e66 long-handed-inserter -10,43 S
+e m/e67 assembling-machine-2 -11,41 recipe=low-density-structure
+e m/e68 inserter -11,39 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":400}'
+e m/e69 passive-provider-chest -11,38
+e m/e70 medium-electric-pole -35,52
+e m/e71 medium-electric-pole -29,38
+e m/e72 medium-electric-pole -29,47
+e m/e73 medium-electric-pole -25,47
+e m/e74 medium-electric-pole -8,44

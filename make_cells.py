@@ -56,5 +56,5 @@ if __name__ == "__main__":
     from collections import Counter
     lab_side(); battery(); yard2()
     J = Lay("yardjoin")          # the yards' poles joined to the base's
-    for p in ((8, 79), (4, 86), (0, 92), (-34, 113), (-35, 114)): J.put("medium-electric-pole", *p)
+    for p in ((8, 79), (6, 86), (0, 92), (-34, 113), (-35, 114)): J.put("medium-electric-pole", *p)
     J.wire_poles(); J.save()

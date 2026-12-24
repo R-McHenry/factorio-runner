@@ -1,0 +1,38 @@
+fkp 3 way_iron
+inst m literal origin 52,-32 rot 0 box 0,0,367,7
+e m/e1 medium-electric-pole 52,-27
+e m/e2 roboport 55,-28
+e m/e3 medium-electric-pole 52,-25
+e m/e4 medium-electric-pole 97,-27
+e m/e5 roboport 100,-28
+e m/e6 medium-electric-pole 97,-25
+e m/e7 medium-electric-pole 142,-27
+e m/e8 roboport 145,-28
+e m/e9 medium-electric-pole 142,-25
+e m/e10 medium-electric-pole 187,-27
+e m/e11 roboport 190,-28
+e m/e12 medium-electric-pole 187,-25
+e m/e13 medium-electric-pole 232,-27
+e m/e14 roboport 235,-28
+e m/e15 medium-electric-pole 232,-25
+e m/e16 medium-electric-pole 277,-27
+e m/e17 roboport 280,-28
+e m/e18 medium-electric-pole 277,-25
+e m/e19 medium-electric-pole 322,-27
+e m/e20 roboport 325,-28
+e m/e21 medium-electric-pole 322,-25
+e m/e22 medium-electric-pole 367,-27
+e m/e23 roboport 370,-28
+e m/e24 medium-electric-pole 367,-25
+e m/e25 roboport 418,-30
+e m/e26 medium-electric-pole 415,-28
+e m/e27 medium-electric-pole 417,-25
+w 0 copper m/e1 m/e3
+w 0 copper m/e4 m/e6
+w 0 copper m/e7 m/e9
+w 0 copper m/e10 m/e12
+w 0 copper m/e13 m/e15
+w 0 copper m/e16 m/e18
+w 0 copper m/e19 m/e21
+w 0 copper m/e22 m/e24
+w 0 copper m/e26 m/e27

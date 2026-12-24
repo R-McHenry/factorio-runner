@@ -29,6 +29,7 @@ while True:                                            # the spot farthest from 
     d, x, y = max((min((math.hypot(a - x, b - y) for a, b in stands), default=99), x, y) for x, y in cells_free)
     if d < 21: break
     stands.append((x, y)); new.append((x + X0, y + Y0))
+new = [p for p in new if p not in ((28, 69), (0, 86))]          # the fuel works and the yards' poles stand there
 L = Lay("guard4")
 for x, y in new:
     for a, b in ((0, 0), (3, 0), (0, 3), (3, 3)): L.put("gun-turret", x + a, y + b)
