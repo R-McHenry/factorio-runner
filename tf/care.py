@@ -37,3 +37,12 @@ def join_nets(x0, y0, x1, y1, step=7):
                 if c not in q.cells and ground.at(*c) == 0 and lua(f"P(S.can_place_entity{{name='medium-electric-pole',position={{{c[0]}+.5,{c[1]}+.5}},force=F}} and S.count_entities_filtered{{name='entity-ghost',position={{{c[0]}+.5,{c[1]}+.5}}}}==0)") == "true": q.add("medium-electric-pole", *c); done += 1; break
         have += N[n]
     q.place(); return done
+def first(*ts):
+    """puts these techs at the head of the research queue"""
+    lua("local q={} local s={} for _,n in pairs{" + ",".join(f"'{t}'" for t in ts) + "} do if not F.technologies[n].researched then q[#q+1]=n s[n]=true end end for _,t in pairs(F.research_queue) do if not s[t.name] and #q<7 then q[#q+1]=t.name end end F.research_queue=q")
+def feed_labs(item, each, box=(170, -50, 200, -20)):
+    """robots carry packs into the labs themselves (an item request on each lab), topping up to `each`"""
+    return lua(f"""local n=0 local slot for i,x in pairs(prototypes.entity.lab.lab_inputs) do if x=='{item}' then slot=i-1 end end
+      for _,e in pairs(S.find_entities_filtered{{name='lab',force=F,area={{{{{box[0]},{box[1]}}},{{{box[2]},{box[3]}}}}}}}) do local c=e.get_inventory(defines.inventory.lab_input).get_item_count('{item}')
+      for _,q in pairs(S.find_entities_filtered{{name='item-request-proxy',position=e.position,radius=1}}) do q.destroy() end
+      if c<{each}/2 then S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{{id={{name='{item}'}},items={{in_inventory={{{{inventory=defines.inventory.lab_input,stack=slot,count={each}-c}}}}}}}}}}}} n=n+1 end end P('labs asking',n)""")

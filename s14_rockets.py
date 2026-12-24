@@ -11,7 +11,18 @@ def brickworks(n=6):
     for i in range(n):
         x = 74+4*i
         p.ins(x+1, 4, S); p.add("electric-furnace", x, 5); p.ins(x+1, 8, S); p.chest(x+1, 9, "passive-provider-chest")
-    poles(p, [(73, -19), (73, -13), (73, -7), (73, -1), (73, 4)]+[(77+4*i, 8) for i in range(0, n, 2)]+[(73, 10)]); return p
+    poles(p, [(73, -19), (73, -13), (73, -7), (73, -1), (73, 4)]+[(77+4*i, 8) for i in range(0, n, 2)]+[(73, 10), (77, 4), (85, 4), (93, 4), (65, -19), (65, -14)]); return p
+def pod_chests():
+    p = Plan("pod chests"); p.chest(69, 9, "passive-provider-chest"); p.chest(63, 15, "passive-provider-chest"); return p
+def explosives():
+    """one plant beside the sulfur belt; the coal belt is led on to it under the plastic belt, water comes over the top"""
+    p = Plan("explosives")
+    p.belt([(118, -1), (123, -1)]); p.ug(124, -1, 129, -1); p.belt([(130, -1), (134, -1)])
+    p.add("chemical-plant", 131, 1, 8, recipe="explosives")
+    p.ins(131, 0, S, "fast-inserter"); p.ins(132, 0, S, LH); p.ins(130, 2, W); p.chest(129, 2, "passive-provider-chest")
+    for x, y in ((126, -8), (126, -9), (134, -9), (134, 2), (134, 3), (134, 4), (133, 4)): p.add("pipe", x, y)
+    p.add("pipe-to-ground", 127, -9, 12); p.add("pipe-to-ground", 133, -9, 4); p.add("pipe-to-ground", 134, -8, 0); p.add("pipe-to-ground", 134, 1, 8)
+    poles(p, [(130, 0), (130, 4)]); return p
 def lab_port():
     p = Plan("lab port"); p.add("roboport", 152, -12); poles(p, [(157, -10), (157, -2)]); return p
 if __name__ == "__main__":
