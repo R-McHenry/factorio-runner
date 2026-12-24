@@ -1,5 +1,4 @@
-import sys
 from s17_order import *
-r=Run(log=False)
-for n in sys.argv[1:]:
-    r.load(n); print(n, r.clock(), r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] rcon.print(v and (v.position.x..','..v.position.y..' hp '..v.health) or 'none')"), "spidertron stock", r.stock("spidertron"), r.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name='pumpjack',force='player'}) do n=n+1 end rcon.print('jacks '..n)"), "ghosts", dict(r.ghosts()))
+r=Run(log=False); r.load("s18d"); power.seam_split.__doc__
+for i in range(14):
+    print(r.clock(), r.lua("""local S=game.surfaces.nauvis local v=S.find_entities_filtered{type='spider-vehicle',force='player'}[1] local o=v and (math.floor(v.position.x)..','..math.floor(v.position.y)..' hp '..math.floor(v.health)..' rk '..v.get_inventory(defines.inventory.spider_ammo).get_item_count('rocket')..' trunk '..v.get_inventory(defines.inventory.spider_trunk).get_item_count('rocket')..' dest '..(v.autopilot_destination and (v.autopilot_destination.x..','..v.autopilot_destination.y) or '-')) or 'none' local n=S.count_entities_filtered{type='unit',force='enemy',position={12,4},radius=60} rcon.print(o..' foes60 '..n..' lasers '..S.count_entities_filtered{name='laser-turret'}..' guns '..S.count_entities_filtered{name='gun-turret'})""")); r.go(45*SEC)

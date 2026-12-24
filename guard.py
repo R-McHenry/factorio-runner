@@ -31,12 +31,12 @@ def mine_posts():
 class Guard:
     def __init__(s, r, w, sp, sites=SITES + HOMES, reach=100, every=6 * MIN): s.r, s.w, s.sp, s.sites, s.reach, s.every = r, w, sp, sites, reach, every; s.last = 0; s.busy = False; s.sheets = dict(SHEETS); s.road = ROAD + HOME_ROAD; s.pause = {}
     coal = False
-    most = 20                                                      # more spawners and worms than this and the biters soak up every rocket: 25 cost two spiders (37:36, 38:25)
+    most = 14                                                      # more spawners and worms than this and the biters soak up every rocket: 25 cost two spiders (37:36, 38:25)
     def foes(s):
         at = ",".join(f"{{{x},{y}}}" for x, y in s.sites)
         return [tuple(p) for p in s.r.js(f"""local seen,o={{}},{{}} for _,p in pairs{{{at}}} do for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{type='unit-spawner',force='enemy',position=p,radius={s.reach}}}) do if not seen[e.unit_number] then seen[e.unit_number]=true o[#o+1]={{math.floor(e.position.x),math.floor(e.position.y)}} end end end return {{o=o}}""")["o"] or []]
     def around(s, x, y, rad=40): return [tuple(p) for p in s.r.js(f"local o={{}} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{type={{'unit-spawner','turret'}},force='enemy',position={{{x},{y}}},radius={rad}}}) do o[#o+1]={{math.floor(e.position.x),math.floor(e.position.y)}} end return {{o=o}}")["o"] or []]
-    def rockets(s): return int(s.r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] rcon.print(v.get_inventory(defines.inventory.spider_ammo).get_item_count('rocket')+v.get_inventory(defines.inventory.spider_trunk).get_item_count('rocket'))"))
+    def rockets(s): return int(s.r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] rcon.print(not v and 0 or v.get_inventory(defines.inventory.spider_ammo).get_item_count('rocket')+v.get_inventory(defines.inventory.spider_trunk).get_item_count('rocket'))"))
     def shots(s): return s.rockets() + s.r.stock("rocket")
     def tubes(s):
         """Rockets from the trunk into the four tubes, as a player drags them over in the spider's window."""
@@ -50,14 +50,14 @@ class Guard:
         t = sp.trunk()
         if s.rockets() < want or any(t.get(k, 0) < n for k, n in KIT.items()):
             crew(r, sp); sp.load({**{k: 2 * n for k, n in KIT.items() if r.stock(k) >= 2 * n}, "rocket": max(0, min(want + 200, 1000, r.stock("rocket") + s.rockets()) - s.rockets() + t.get("rocket", 0))}, limit=4 * MIN); s.tubes()
-        if s.rockets() < 100: r.say("no rockets for", nest); s.pause[nest] = r.tick + 15 * MIN; return False
+        if s.rockets() < min(1000, 12 * len(al) + 100) or sp.hp() < 2400: r.say("not enough for", nest, len(al), "rockets", s.rockets(), "health", int(sp.hp())); s.pause[nest] = r.tick + 15 * MIN; return False
         r.say("strike at", nest, len(al), "spawners and worms, rockets", s.rockets(), "health", int(sp.hp())); sp.crew_in(); t0 = r.tick; stand = None; n0 = len(al)
         def near():
             p = sp.at(); c = min(al, key=lambda q: (q[0] - p["x"]) ** 2 + (q[1] - p["y"]) ** 2); D = max(1, ((c[0] - p["x"]) ** 2 + (c[1] - p["y"]) ** 2) ** .5); return p, c, D
         to = lambda p, c, D, k: r.lua(f"local v=game.surfaces.nauvis.find_entities_filtered{{type='spider-vehicle',force='player'}}[1] v.autopilot_destination=nil v.add_autopilot_destination{{{c[0] + (p['x'] - c[0]) / D * k},{c[1] + (p['y'] - c[1]) / D * k}}} rcon.print(1)")
         while r.tick - t0 < 15 * MIN:
             al = s.around(*nest); hp = sp.hp()
-            if not al or hp < 1200 or s.rockets() < 20: break
+            if not al or hp < 1700 or s.rockets() < 20: break
             p, c, D = near(); s.tubes()
             if big and not stand and D <= 48:
                 x, y = round(p["x"]), round(p["y"]); r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] v.autopilot_destination=nil rcon.print(1)")
