@@ -20,7 +20,7 @@ gear1 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(2, 44)
 cab1 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(-18, 33)
 cab2 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(-14, 29)
 ec1 = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(-14, 33)
-{knot("ka", 0, 36, n=("transport-belt", 300), e=("inserter", 100), s=("assembling-machine-1", 12), w=("electric-mining-drill", 12))}
+{knot("ka", 0, 36, n=("transport-belt", 300), e=("inserter", 100), s=("assembling-machine-1", 30), w=("electric-mining-drill", 12))}
 red1 = Assembler<entity=assembling-machine-1, recipe=automation-science-pack> @(3, 25)
 red2 = Assembler<entity=assembling-machine-1, recipe=automation-science-pack> @(8, 27)
 net cable: cab1.take, cab2.take -> ec1.feed
