@@ -112,39 +112,6 @@ w 0 copper stands/medium-electric-pole@-12,1 stands/medium-electric-pole@-16,-7
 w 0 copper stands/medium-electric-pole@-12,1 stands/medium-electric-pole@-4,5
 w 0 copper stands/medium-electric-pole@4,3 stands/medium-electric-pole@8,11
 w 0 copper core.frame/medium-electric-pole@-43,75 core.frame/medium-electric-pole@-34,75
-w 0 copper line/medium-electric-pole@31,37 pad/medium-electric-pole@28,42
-w 0 copper pad/medium-electric-pole@22,41 pad/medium-electric-pole@28,42
-w 0 copper line/medium-electric-pole@34,44 pad/medium-electric-pole@28,42
-w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
-w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
-w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
-w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
-w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
-w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
-w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
-w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
-w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
-w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@57,62
-w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
-w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
-w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
-w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
-w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
-w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
 w 0 red core.frame/medium-electric-pole@-25,17 core.frame/medium-electric-pole@-25,13
 w 0 red core.frame/medium-electric-pole@-29,13 core.frame/medium-electric-pole@-25,13
 w 0 red core.frame/medium-electric-pole@-29,13 core.frame/medium-electric-pole@-33,13
@@ -249,14 +216,41 @@ w 0 red core.frame/medium-electric-pole@-13,75 core.smelt/inserter@-16,73
 w 0 red core.frame/medium-electric-pole@-13,75 core.smelt/inserter@-14,73
 w 0 red core.frame/medium-electric-pole@-13,75 core.smelt/inserter@-11,73
 w 0 red core.frame/medium-electric-pole@-6,75 core.smelt/inserter@-9,73
-w 0 red core.frame/medium-electric-pole@-31,47 core.far/fast-inserter@-33,47
-w 0 red core.frame/medium-electric-pole@-31,54 core.far/fast-inserter@-33,54
-w 0 red core.frame/medium-electric-pole@-31,61 core.far/fast-inserter@-33,61
 w 0 red core.frame/medium-electric-pole@-34,75 core.decider-combinator.h/inserter@-31,73
 w 0 red core.frame/medium-electric-pole@-27,75 core.constant-combinator.h/inserter@-28,73
 w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,74
 w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,76
 w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,77
+w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
+w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
+w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
+w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
+w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
+w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
+w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
+w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
+w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
+w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@57,62
+w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
+w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
+w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
+w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
+w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
+w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
 w 0 green core.drills/electric-mining-drill@-42,28 core.belt/transport-belt@-40,28
 w 0 green core.drills/electric-mining-drill@-42,31 core.belt/transport-belt@-40,29
 w 0 green core.drills/electric-mining-drill@-42,35 core.belt/transport-belt@-40,35
@@ -316,9 +310,6 @@ w 0 green core.smelt/inserter@-16,73 core.belt/transport-belt@-16,72
 w 0 green core.smelt/inserter@-14,73 core.belt/transport-belt@-14,72
 w 0 green core.smelt/inserter@-11,73 core.belt/transport-belt@-11,72
 w 0 green core.smelt/inserter@-9,73 core.belt/transport-belt@-9,72
-w 0 green core.far/fast-inserter@-33,47 core.belt/transport-belt@-34,47
-w 0 green core.far/fast-inserter@-33,54 core.belt/transport-belt@-34,54
-w 0 green core.far/fast-inserter@-33,61 core.belt/transport-belt@-34,61
 w 0 green core.decider-combinator.h/inserter@-31,73 core.belt/transport-belt@-31,72
 w 0 green core.constant-combinator.h/inserter@-28,73 core.belt/transport-belt@-28,72
 w 0 green core.link/fast-inserter@-6,74 core.belt/transport-belt@-7,75
@@ -1146,12 +1137,6 @@ e core.electronic-circuit.h/inserter@-35,30 inserter -35,30 E use_filters=true f
 e core.electronic-circuit.h/inserter@-35,31 inserter -35,31 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-cable","quality":"normal","comparator":"="}]'
 e core.electronic-circuit.h/inserter@-35,32 inserter -35,32 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"electronic-circuit","type":"item"},"comparator":"<","constant":2}'
 e core.electronic-circuit/assembling-machine-1@-37,31 assembling-machine-1 -37,31 recipe=electronic-circuit
-e core.far/fast-inserter@-33,47 fast-inserter -33,47 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"space-science-pack","type":"item"},"comparator":"<","constant":1}'
-e core.far/fast-inserter@-33,54 fast-inserter -33,54 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"production-science-pack","type":"item"},"comparator":"<","constant":1}'
-e core.far/fast-inserter@-33,61 fast-inserter -33,61 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"utility-science-pack","type":"item"},"comparator":"<","constant":1}'
-e core.far/requester-chest@-32,47 requester-chest -32,47 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"space-science-pack","quality":"normal","comparator":"=","count":20}]}]}'
-e core.far/requester-chest@-32,54 requester-chest -32,54 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"production-science-pack","quality":"normal","comparator":"=","count":20}]}]}'
-e core.far/requester-chest@-32,61 requester-chest -32,61 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"utility-science-pack","quality":"normal","comparator":"=","count":20}]}]}'
 e core.fast-inserter.h/inserter@-29,39 inserter -29,39 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"fast-inserter","type":"item"},"comparator":"<","constant":60}'
 e core.fast-inserter.h/inserter@-33,37 inserter -33,37 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":3,"name":"inserter","quality":"normal","comparator":"="}]'
 e core.fast-inserter.h/inserter@-33,38 inserter -33,38 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":3,"name":"inserter","quality":"normal","comparator":"="}]'
@@ -1291,26 +1276,6 @@ e core.medium-electric-pole.h/inserter@-29,43 inserter -29,43 W connect_to_logis
 e core.medium-electric-pole.h/inserter@-33,41 inserter -33,41 W use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-stick","quality":"normal","comparator":"="},{"index":3,"name":"copper-cable","quality":"normal","comparator":"="}]'
 e core.medium-electric-pole.h/inserter@-33,42 inserter -33,42 W use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-stick","quality":"normal","comparator":"="},{"index":3,"name":"copper-cable","quality":"normal","comparator":"="}]'
 e core.medium-electric-pole/assembling-machine-1@-31,42 assembling-machine-1 -31,42 recipe=medium-electric-pole
-e core.more/inserter@-25,11 inserter -25,11 W
-e core.more/inserter@-25,15 inserter -25,15 W
-e core.more/inserter@-25,19 inserter -25,19 W
-e core.more/inserter@-29,11 inserter -29,11 W
-e core.more/inserter@-29,15 inserter -29,15 W
-e core.more/inserter@-29,19 inserter -29,19 W
-e core.more/inserter@-33,11 inserter -33,11 W
-e core.more/inserter@-33,15 inserter -33,15 W
-e core.more/inserter@-33,19 inserter -33,19 W
-e core.more/inserter@-34,21 inserter -34,21 S use_filters=true filters='[{"index":1,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"metallurgic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="}]'
-e core.more/inserter@-40,21 inserter -40,21 S use_filters=true filters='[{"index":1,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"metallurgic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="}]'
-e core.more/lab@-23,11 lab -23,11
-e core.more/lab@-23,15 lab -23,15
-e core.more/lab@-23,19 lab -23,19
-e core.more/lab@-27,11 lab -27,11
-e core.more/lab@-27,15 lab -27,15
-e core.more/lab@-27,19 lab -27,19
-e core.more/lab@-31,11 lab -31,11
-e core.more/lab@-31,15 lab -31,15
-e core.more/lab@-31,19 lab -31,19
 e core.red2.h/inserter@-35,48 inserter -35,48 E use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="}]'
 e core.red2.h/inserter@-35,50 inserter -35,50 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"automation-science-pack","type":"item"},"comparator":"<","constant":1}'
 e core.red2/assembling-machine-1@-37,49 assembling-machine-1 -37,49 recipe=automation-science-pack
@@ -1418,11 +1383,6 @@ e line/medium-electric-pole@46,47 medium-electric-pole 46,47
 e line/medium-electric-pole@46,52 medium-electric-pole 46,52
 e line/medium-electric-pole@46,58 medium-electric-pole 46,58
 e line/medium-electric-pole@52,48 medium-electric-pole 52,48
-e pad/cargo-landing-pad@18,42 cargo-landing-pad 18,42 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"space-science-pack","quality":"normal","comparator":"=","count":200}]}]}'
-e pad/fast-inserter@22,42 fast-inserter 22,42 W
-e pad/medium-electric-pole@22,41 medium-electric-pole 22,41
-e pad/medium-electric-pole@28,42 medium-electric-pole 28,42
-e pad/passive-provider-chest@23,42 passive-provider-chest 23,42
 e port1/roboport@-23,54 roboport -23,54
 e port2/roboport@33,47 roboport 33,47
 e stands/medium-electric-pole@-12,-11 medium-electric-pole -12,-11

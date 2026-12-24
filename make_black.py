@@ -17,4 +17,4 @@ R.hand(-6, 74, "E", "fast-inserter", items=["coal"], limit=("coal", 80), tag="li
 if __name__ == "__main__":
     from fk.api import read_terrain
     g = read_terrain(HERE + "/ground.txt"); L.wire_up(); [L.even(r) for r in (R, K)]; L.powered(); L.check(g.blocking())
-    print(dict(L.write("black")))
+    print(dict(L.write("black", lambda k, e: not k.startswith(("pad", "core.far", "core.more")))))

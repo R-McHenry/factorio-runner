@@ -1,11 +1,13 @@
-# O6: the blue ring closes, its mall makes the oil works
-from o5
-[ at +8m
-  paste out/base.fkp @0,0 ghosts
-  at +17m
+# O6: the first rockets and the station: one sushi ring in orbit
+from o5b
+game --file platform.lua create name=station
+[ when used space-platform-starter-pack >= 1
+  at +2m
+  s: paste out/station.fkp @0,0 ghosts on platform-1
+  when made space-science-pack >= 50
   save o6
   stop
 ]
-on keep repeat 1m when alert no-research do research engine fluid-handling oil-gathering gun-turret military stone-wall
-on keep2 repeat 1m when alert no-research do research military-2 research-speed-1 military-science-pack physical-projectile-damage-1 weapon-shooting-speed-1
-end +40m
+on tour repeat 20m do game --file lua/arm.lua x firearm-magazine=10 below=5
+on keep repeat 1m when alert no-research do research solar-energy research-speed-2 utility-science-pack production-science-pack robotics logistic-robotics mining-productivity-1 mining-productivity-2 space-platform-thruster planet-discovery-vulcanus logistic-system
+end +600m
