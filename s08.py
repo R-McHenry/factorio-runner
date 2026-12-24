@@ -24,7 +24,7 @@ if __name__=="__main__":
     plan("s08",'''# Stage 8: the silo, the first platform and white packs.
 from s07f
 on keep repeat 1m when alert no-research do research worker-robots-speed-2 rocket-silo electric-energy-accumulators solar-energy modules quality-module research-speed-1 research-speed-2 advanced-material-processing-2
-on arm repeat 3m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=40
+on arm repeat 3m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
 on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
@@ -44,6 +44,8 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   at +1m
   {{mk('logistic-robot',25)}}
   carry logistic-robot 25 in @18,48
+  {{mk('construction-robot',20,hand='fast-inserter')}}
+  carry construction-robot 20 in @54,-36 --name steel-chest
   when research rocket-silo
   {{mk('rocket-silo',1,hand='fast-inserter')}}
   a: paste out/silo.fkp @0,0 ghosts force

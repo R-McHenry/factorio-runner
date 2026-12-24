@@ -1,7 +1,7 @@
 # Stage 8: the silo, the first platform and white packs.
 from s07f
 on keep repeat 1m when alert no-research do research worker-robots-speed-2 rocket-silo electric-energy-accumulators solar-energy modules quality-module research-speed-1 research-speed-2 advanced-material-processing-2
-on arm repeat 3m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=40
+on arm repeat 3m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
 on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
@@ -37,6 +37,16 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste out/mk_logistic-robot_25.fkp @0,0 ghosts
   when have logistic-robot >= 25
   carry logistic-robot 25 in @18,48
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=10 flying-robot-frame=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 construction-robot
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_construction-robot_20.fkp @0,0 ghosts
+  when have construction-robot >= 20
+  carry construction-robot 20 in @54,-36 --name steel-chest
   when research rocket-silo
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=400 processing-unit=200 electric-engine-unit=200 pipe=200 concrete=400
   decon 18,29,18,29

@@ -1,13 +1,13 @@
 # Stage 7f: turrets round home.
 from s07e
-on arm repeat 3m when free firearm-magazine >= 1 do game --file lua/fort.lua n=80 low=40
-on keep repeat 1m when alert no-research do research repair-pack quality-module rocket-silo electric-energy-accumulators solar-energy research-speed-1 research-speed-2 advanced-material-processing-2 modules
+on arm repeat 3m when free firearm-magazine >= 1 do game --file lua/fort.lua n=80 low=15
+on keep repeat 1m when alert no-research do research construction-robotics repair-pack quality-module rocket-silo electric-energy-accumulators solar-energy research-speed-1 research-speed-2 advanced-material-processing-2 modules
 on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
-on arm2 repeat 1m when done h1 do game --file lua/arm.lua n=15 low=6
+on arm2 repeat 1m when done h1 do game --file lua/fort.lua n=80 low=15
 [
-  research repair-pack
+  research repair-pack construction-robotics
   request @18,28 requester-chest copper-plate=40 iron-plate=80 iron-gear-wheel=40
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 gun-turret
@@ -28,16 +28,19 @@ on arm2 repeat 1m when done h1 do game --file lua/arm.lua n=15 low=6
   paste out/mk_gun-turret_33.fkp @0,0 ghosts
   when have gun-turret >= 33
   h2: paste out/homeguard2.fkp @0,0 ghosts force
-  request @18,28 requester-chest copper-plate=40 iron-plate=80 iron-gear-wheel=40
+  when research construction-robotics
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=10 flying-robot-frame=10
   decon 18,29,18,29
-  recipe @19,31 assembling-machine-2 gun-turret
+  recipe @19,31 assembling-machine-2 construction-robot
   at +8s
   paste fast-inserter @18,29 N ghosts
   at +1m
   paste fast-inserter @18,29 N ghosts
-  paste out/mk_gun-turret_20.fkp @0,0 ghosts
-  when have gun-turret >= 20
-  h3: paste out/homeguard3.fkp @0,0 ghosts force
+  paste out/mk_construction-robot_20.fkp @0,0 ghosts
+  when have construction-robot >= 20
+  paste out/robotin.fkp @0,0 ghosts
+  at +2m
+  carry construction-robot 20 in @54,-36 --name steel-chest
   request @18,28 requester-chest copper-plate=40 iron-plate=60
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 firearm-magazine
@@ -65,7 +68,7 @@ on arm2 repeat 1m when done h1 do game --file lua/arm.lua n=15 low=6
   paste fast-inserter @18,29 N ghosts
   paste out/mk_firearm-magazine_902.fkp @0,0 ghosts
   when have firearm-magazine >= 902
-  when built h1 and built h2 and built h3
+  when built h1 and built h2
   at +10m
   save s07f
   stop

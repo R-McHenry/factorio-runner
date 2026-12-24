@@ -8,7 +8,7 @@ on f1 repeat 1m when done w do game --file lua/flag.lua on=gleba need=agricultur
 on f2 repeat 1m when done nb do game --file lua/flag.lua on=gleba need=biochamber:4 from=g-clear label=g-chambers
 on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5
 [
-  game --file lua/gbland.lua construction-robot=70 cargo-landing-pad=1 roboport=4 storage-chest=4 burner-inserter=4 offshore-pump=2 landfill=600 medium-electric-pole=62 solid-fuel=400 boiler=2 steam-engine=4 pipe=30 requester-chest=18 fast-inserter=27 big-electric-pole=5 logistic-robot=40 gun-turret=46 firearm-magazine=1600 repair-pack=100 assembling-machine-2=2 passive-provider-chest=10 iron-plate=300 electronic-circuit=100 steel-plate=100
+  game --file lua/gbland.lua construction-robot=70 cargo-landing-pad=1 roboport=4 storage-chest=4 burner-inserter=4 offshore-pump=2 landfill=600 medium-electric-pole=62 solid-fuel=400 boiler=2 steam-engine=4 pipe=30 requester-chest=18 fast-inserter=27 big-electric-pole=5 logistic-robot=40 gun-turret=46 firearm-magazine=1600 repair-pack=100 assembling-machine-2=2 passive-provider-chest=10 iron-plate=1000 electronic-circuit=100 steel-plate=100
   when arrived scout
   game --file lua/spider.lua drop platform=swift over=gleba x=-31 y=-306 spiders=0 boiler=2 steam-engine=4 pipe=30 requester-chest=5 fast-inserter=1 big-electric-pole=5 logistic-robot=40 solid-fuel=150
   game --file lua/spider.lua drop platform=swift over=gleba x=-40 y=-306 spiders=0 gun-turret=16 firearm-magazine=400 landfill=300 repair-pack=50
@@ -36,7 +36,7 @@ on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5
   at +3m
   game --file spider.lua requests construction-robot=30 unit=g-1
   game --file spider.lua trash unrequested=yes unit=g-1
-  game --file lua/cargo.lua pad=gleba list=1 gun-turret=30 firearm-magazine=1200 assembling-machine-2=2 fast-inserter=26 passive-provider-chest=10 requester-chest=13 medium-electric-pole=30 iron-plate=300 electronic-circuit=100 steel-plate=100 landfill=200 solid-fuel=200 repair-pack=50 construction-robot=20
+  game --file lua/cargo.lua pad=gleba list=1 gun-turret=30 firearm-magazine=1200 assembling-machine-2=2 fast-inserter=26 passive-provider-chest=10 requester-chest=13 medium-electric-pole=30 iron-plate=1000 electronic-circuit=100 steel-plate=100 landfill=200 solid-fuel=200 repair-pack=50 construction-robot=20
   f: paste out/gleba_far.fkp @0,0 ghosts force on gleba
   at +2m
   g: paste out/gleba_guard.fkp @0,0 ghosts force on gleba
@@ -45,13 +45,16 @@ on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5
   game --file lua/clear.lua on=gleba box=-84,-392,-62,-373
   game --file lua/clear.lua on=gleba box=-8,-296,-3,-290
   game --file lua/clear.lua on=gleba box=-18,-252,0,-228
+  game --file lua/clear.lua on=gleba box=-115,-345,30,-215
   at +10m
   game --file lua/mined.lua on=gleba tech=agriculture entity=iron-stromatolite x=-6 y=-293 r=4
   game --file lua/mined.lua on=gleba tech=yumako entity=yumako-tree x=-71 y=-375 r=4
   game --file lua/mined.lua on=gleba tech=jellynut entity=jellystem x=-4 y=-230 r=3
   t: paste out/gleba_towers.fkp @0,0 ghosts force on gleba
   w: paste out/gleba_works.fkp @0,0 ghosts force on gleba
-  at +1m
+  at +30s
+  request @-34,-310 requester-chest stone=1 on gleba
+  at +30s
   request @-34,-305 requester-chest steel-plate=20 electronic-circuit=6 spoilage=40 landfill=2 on gleba
   recipe @-37,-304 assembling-machine-2 agricultural-tower on gleba
   when arrived g-towers
@@ -64,12 +67,13 @@ on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5
   at +5m
   game --file spider.lua requests construction-robot=30 gun-turret=14 firearm-magazine=300 landfill=60 repair-pack=20 unit=g-towers
   at +3m
+  request @-34,-310 requester-chest spoilage=100 on gleba
   nb: game --file spider.lua state unit=g-towers
   when arrived g-clear
+  game --file spider.lua go -18,-318 unit=g-clear
   game --file lua/clear.lua on=gleba box=-115,-372,-86,-342
-  at +6m
   when arrived g-chambers
-  at +6m
+  at +3m
   g2: paste out/gleba_guard2.fkp @0,0 ghosts force on gleba
   e: paste out/gleba_eggs.fkp @0,0 ghosts force on gleba
   save gland2
