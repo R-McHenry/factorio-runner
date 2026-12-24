@@ -143,6 +143,8 @@ def stage9(hours):
         "  when have electric-engine-unit >= 230 and have processing-unit >= 200 and have concrete >= 1000 and have steel-plate >= 1050 and have iron-gear-wheel >= 150"],
         mk("rocket-silo", 1, steel_plate=1000, processing_unit=200, electric_engine_unit=200, pipe=100, concrete=1000), GEARS(), paste("silo", "si"), ["  when built si", "  save s9"]),
     ]
+def stage9b(hours):      # goes on from t3: everything stands but the silo
+    a = stage9(hours); b = a[-1]; j = next(k for k, x in enumerate(b) if x.strip().startswith("when have electric-engine-unit")); return a[:2] + a[3:-1] + [[b[0]] + b[j:]]
 H9 = float(os.environ.get("H9", "7"))
 plan("s9", "s8", stage9(H9), f"{int(H9 * 60)}m")
 
@@ -153,7 +155,9 @@ def orbit(minutes):
     for i in range(minutes): o += ["  at +30s", G("supply.lua"), "  at +30s", G("supply.lua"), G("wireup.lua surface=platform-1"), G("collect.lua -3=carbonic+oxide 2=metallic")]
     return o + ["]"]
 PASTE = [f"  o{n}: paste out/orb{n}.fkp @0,0 ghosts on platform-1" for n in "gabc"]
-bench = ["from s9b", "game --file lua/unlock_bench.lua", "game --file lua/orbit_bench.lua"] + orbit(95) + ["[", "  at +12m"] + PASTE
+bench = ["from s9b", "game --file lua/unlock_bench.lua", "game --file lua/orbit_bench.lua"] + orbit(95) + ["[", "  at +5m"] + PASTE
 for i in range(8): bench += ["  at +10m", G("orbit.lua" + (" map" if i % 3 == 0 else "")), "  save p%d" % i]
 bench += ["]", "["] + ["  at +1m", G("orbs.lua")] * 95
 open(os.path.join(HERE, "p1.plan"), "w").write("\n".join(bench + ["]", "end +95m", ""]))
+
+open(os.path.join(HERE, "s9b.plan"), "w").write("\n".join(["from t3"] + sum(stage9b(6), []) + ["end +360m", ""]))

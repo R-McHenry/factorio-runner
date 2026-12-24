@@ -224,9 +224,9 @@ l = Lay("labrq"); l.put(RQ, 58, 76, over=True, **ask(automation_science_pack=20,
 # ---- in orbit: the starter pack's hub on ten by ten tiles (hub -4..3); everything hands in and out of the hub. Keep this last, it clears the map
 for q in (WORLD, WET, CLIFF, POLES, CONS): q.clear()
 MP, EF = "medium-electric-pole", "electric-furnace"
-def side(l, kind, c, din, dout, hin, hout, *goods, d=None, **a):
+def side(l, kind, c, din, dout, hin, hout, *goods, d=None, hk=IN, **a):
     """A machine beside the hub with a hand in (only its goods) and a hand out."""
-    l.put(kind, *c, d, **a); l.put(IN, *hin, din, **filt(*goods)); l.put(IN, *hout, dout)
+    l.put(kind, *c, d, **a); l.put(hk, *hin, din, **filt(*goods)); l.put(IN, *hout, dout)
 POLES = lambda *P: [l.put(MP, *q) for q in P]
 ring = {(q, r) for q in range(-5, 5) for r in range(-5, 5) if not (-4 <= q <= 3 and -4 <= r <= 3)}
 STG, seen = [], set(ring)
@@ -234,7 +234,7 @@ def stage(first=()):
     """The cells a platform stage adds; the collectors' front row stays open space."""
     C = (set(WORLD) | set(first)) - seen - {(q, -8) for q in (-4, -3, -2, 1, 2, 3)}; seen.update(C); STG.append(sorted(C, key=lambda c: abs(c[0]) + abs(c[1])))
 l = Lay("orbg")      # guns first: magazines made beside the hub, four guns fed out of it
-side(l, A2, (-7, 1), "E", "W", (-5, 0), (-5, 1), "iron-plate", recipe="firearm-magazine")
+side(l, A2, (-7, 1), "E", "W", (-5, 0), (-5, 1), "iron-plate", hk=FI, recipe="firearm-magazine")
 for q, h, s in (((6, 4), (4, 3), "W"), ((-6, 4), (-5, 3), "E"), ((0, -6), (0, -5), "S"), ((1, 6), (1, 4), "N")): l.put("gun-turret", *q); l.put(IN, *h, s, **filt("firearm-magazine"))
 l.put("solar-panel", -6, 7); POLES((-5, 2), (-2, 4), (4, 4), (-1, -5), (-5, -1)); l.save(); stage(ring); STG[0] = sorted(ring, key=lambda c: abs(c[0]) + abs(c[1])) + STG[0]
 l = Lay("orba")      # science: one collector, a crusher for coal and one for ice, the pack assembler

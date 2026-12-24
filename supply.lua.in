@@ -1,7 +1,7 @@
 -- (written by make.py: the cells above are the platform's stages)  The platform's supply, called every half minute: floor ordered where it is missing, stage by stage;
 -- what the platform still needs is counted (its ghosts, its floor, its stock), robots lay it into the ready rocket, and the full rocket flies.
 local KEEP={{["iron-plate"]=250},{["iron-plate"]=300},{["iron-plate"]=300,["space-platform-foundation"]=6},{["space-platform-foundation"]=15}}
-local SPARE={{"iron-plate",900},{"space-platform-foundation",20},{"asteroid-collector",1},{"crusher",1},{"inserter",3},{"medium-electric-pole",2},{"gun-turret",1},{"assembling-machine-2",1},{"solar-panel",1},{"electric-furnace",1}}
+local SPARE={{"iron-plate",900},{"space-platform-foundation",20},{"asteroid-collector",1},{"crusher",1},{"inserter",2},{"fast-inserter",1},{"medium-electric-pole",2},{"gun-turret",1},{"assembling-machine-2",1},{"solar-panel",1},{"electric-furnace",1}}
 local g=game.surfaces.gleba local F=game.forces.player local e=g.find_entities_filtered{name="rocket-silo"}[1] local p for _,q in pairs(F.platforms) do p=q end
 local I=defines.inventory.rocket_silo_attached_cargo_unit
 local out={} local function say(x) out[#out+1]=x end local function done() rcon.print(table.concat(out," ")) end
@@ -29,6 +29,6 @@ if vw>0 then
  say("| launched "..tostring(e.launch_rocket{type=defines.cargo_destination.station,station=hub}).." "..vw.."kg"..r) return done() end
 for _,s in pairs{g,hub and p.surface} do local n=0 for _,q in pairs(s.find_entities_filtered{type="cargo-pod"}) do if s~=g or (q.position.x-e.position.x)^2+(q.position.y-e.position.y)^2>64 then n=n+1 end end if n>0 then say("| "..n.." pod under way") return done() end end
 if p and not hub then say("| the hub is on its way") return done() end
-if w<(hub and tonumber(ARGS.kv.least or 600) or 1) then say("| too little to fly: "..w.."kg; ground lacks "..table.concat(lack," ")) return done() end
+if w<(hub and 600 or 1) then say("| too little to fly: "..w.."kg; ground lacks "..table.concat(lack," ")) return done() end
 local slot,plan,n=0,{},0 for k,c in pairs(load) do local z=prototypes.item[k].stack_size local L={} while c>0 and slot<#v do local a=math.min(z,c) L[#L+1]={inventory=I,stack=slot,count=a} c=c-a slot=slot+1 end if #L>0 then plan[#plan+1]={id={name=k},items={in_inventory=L}} n=n+1 end end
 g.create_entity{name="item-request-proxy",position=e.position,force=e.force,target=e,modules=plan} local q="" for k,c in pairs(load) do q=q.." "..k.."="..c end say("| ordered "..w.."kg"..q..(#lack>0 and " ground lacks "..table.concat(lack," ") or "")) done()

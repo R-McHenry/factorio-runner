@@ -1,6 +1,6 @@
 fkp 3 orbg
 e orbg0 assembling-machine-2 -7,1 recipe=firearm-magazine
-e orbg1 inserter -5,0 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
+e orbg1 fast-inserter -5,0 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
 e orbg2 inserter -5,1 W
 e orbg3 gun-turret 6,4
 e orbg4 inserter 4,3 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'

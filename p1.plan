@@ -574,7 +574,7 @@ game --file lua/orbit_bench.lua
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
 ]
 [
-  at +12m
+  at +5m
   og: paste out/orbg.fkp @0,0 ghosts on platform-1
   oa: paste out/orba.fkp @0,0 ghosts on platform-1
   ob: paste out/orbb.fkp @0,0 ghosts on platform-1
