@@ -66,7 +66,7 @@ def brd(x, y, top, m=AM1):
 w.begin("ec")
 [cab(x, -62, 0, AM2) for x in (8, 16, 24, 28, 31, 34)]; [brd(x, -62, 0, AM2) for x in (12, 20)]
 [w.hand(x + i, -59, N, LONG) for x in (28, 31, 34) for i in (0, 2)]
-w.run([(8, -58), (44, -58)]); w.run([(44, -57), (16, -57)])
+w.run([(8, -58), (44, -58)]); w.run([(44, -57), (16, -57)]); tap(44, -59, S, C_, 60)      # circuits for the mall too
 w.begin("plastic")
 for x in (9, 13): w.mid("chemical-plant", x, -55, W if x == 9 else W, recipe="plastic-bar"); w.hand(x, -57, S, FAST); w.hand(x, -53, S)
 w.begin("sulfur"); w.mid("chemical-plant", 10, -48, W, recipe="sulfur"); w.hand(10, -50, S)

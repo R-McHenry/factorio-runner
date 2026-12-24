@@ -118,7 +118,7 @@ w.req(32, 11, wood=10, copper_cable=20, iron_stick=16); w.hand(33, 11, W); w.add
 w.begin("mall3")
 w.add(AM1, 54, 5, 0, recipe="stone-furnace"); w.req(54, 9, stone=50); w.hand(54, 8, S); out("stone-furnace", 55, False, "storage-chest")
 w.begin("mall4")
-w.hand(49, -1, W); top(50, "assembling-machine-2", 0, 2, nk=FAST); w.req(50, -4, steel_plate=20); w.hand(50, -3, N); out("assembling-machine-2", 51, True, "storage-chest")
+w.hand(49, -1, W); top(50, "assembling-machine-2", 0, 2, nk=FAST); w.req(50, -4, steel_plate=20, electronic_circuit=30); w.hand(50, -3, N); out("assembling-machine-2", 51, True, "storage-chest")
 top(53, "pipe", 1, 0); out("pipe", 54, True, "storage-chest"); w.hand(56, -1, W); top(57, "pipe-to-ground"); w.hand(58, -3, S); w.add("storage-chest", 58, -4);      # the bench: the plan changes its recipe
 w.req(57, -4, steel_plate=30, stone_brick=20, pipe=20, advanced_circuit=15, electronic_circuit=15); w.hand(57, -3, N)
 bot(57, "iron-stick", 0, 1); out("iron-stick", 58, False, "storage-chest", n=100)

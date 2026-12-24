@@ -1,7 +1,6 @@
 # written by oil.py from oil.in
 from rg
 [ # iron for steel, the trunks north, coal
-  l2: paste out/labs2.fkp @0,0 ghosts
   i4: paste out/iron4.fkp @0,0 ghosts
   i4d: paste out/iron4d.fkp @0,0 ghosts
   pl4: paste out/plate4.fkp @0,0 ghosts
@@ -14,6 +13,7 @@ from rg
   when built p4
   st: paste out/steel.fkp @0,0 ghosts
   t0: paste out/taps0.fkp @0,0 ghosts
+  l2: paste out/labs2.fkp @0,0 ghosts
   when built st
   cu1: paste out/copper1.fkp @0,0 ghosts
   pc1: paste out/platecu1.fkp @0,0 ghosts
@@ -76,6 +76,10 @@ from rg
   recipe @58,-1 assembling-machine-1 oil-refinery
   game --file queue.lua gun-turret engine plastics advanced-circuit sulfur-processing chemical-science-pack flammables
   r: paste out/refine.fkp @0,0 ghosts
+  when made oil-refinery >= 1
+  recipe @58,-1 assembling-machine-1 chemical-plant
+  when made chemical-plant >= 4
+  recipe @58,-1 assembling-machine-1 oil-refinery
   when made oil-refinery >= 2
   recipe @58,-1 assembling-machine-1 chemical-plant
   when made chemical-plant >= 9
