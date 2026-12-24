@@ -138,6 +138,8 @@ RED, GREEN = {"red": True, "green": False}, {"red": False, "green": True}
 WANT = dict(decider_conditions={"conditions": [{"first_signal": EACH, "comparator": ">", "second_signal": EACH, "first_signal_networks": RED, "second_signal_networks": GREEN}],
                                 "outputs": [{"signal": EACH, "copy_count_from_input": False}]})
 HELD = dict(decider_conditions={"conditions": [{"first_signal": EACH, "comparator": ">", "constant": 0, "first_signal_networks": GREEN}], "outputs": [{"signal": EACH, "copy_count_from_input": False}]})
+TOOMUCH = dict(decider_conditions={"conditions": [{"first_signal": EACH, "comparator": ">", "second_signal": EACH, "first_signal_networks": GREEN, "second_signal_networks": RED}, {"first_signal": EACH, "comparator": ">", "constant": 0, "first_signal_networks": RED, "compare_type": "and"}],
+                                   "outputs": [{"signal": EACH, "copy_count_from_input": False}]})
 TIMES = dict(arithmetic_conditions={"first_signal": EACH, "second_signal": EACH, "operation": "*", "output_signal": EACH, "first_signal_networks": RED, "second_signal_networks": GREEN})
 
 
@@ -205,7 +207,7 @@ NBILL = {"iron-plate": 160, "copper-plate": 80, "steel-plate": 20, "iron-gear-wh
 MORE = {"assembling-machine-1": 1, "electric-furnace": 1, "productivity-module": 2, "rail": 12, "flying-robot-frame": 1, "stone-wall": 2, "grenade": 1, "firearm-magazine": 4, "piercing-rounds-magazine": 1, "fast-inserter": 1}
 SBILL = {"iron-ore": 90, "copper-ore": 45, "iron-plate": 60}
 CHUNK = {"metallic-asteroid-chunk": 18, "carbonic-asteroid-chunk": 16, "oxide-asteroid-chunk": 10}
-OVER = {"carbon": 500, "ice": 300, "iron-ore": 250, "iron-plate": 500, "sulfur": 150, "copper-ore": 100, "calcite": 150}
+OVER = {"iron-ore": 300, "copper-ore": 150, "iron-plate": 600, "copper-plate": 400, "carbon": 500, "sulfur": 200, "ice": 300, "calcite": 150}
 # what the free builder keeps in the hub, by stage; it makes the first of these (in the game's order) that is short
 BUILD1 = {"lab": 4}
 BUILD2 = {"inserter": 30, "transport-belt": 40, "assembling-machine-1": 4, "pipe": 60}
@@ -222,7 +224,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     B = Spine(s, "S", STOP, {**SBILL, **({"carbon": 30, "ice": 16} if fly else {})}, rhand="bulk-inserter", south=True)
     def furnace(key, side, c, recipe):
         src = {"iron-plate": "iron-ore", "copper-plate": "copper-ore", "steel-plate": "iron-plate"}[recipe]
-        B.cell(side, c, key, "electric-furnace", (recipe, {"iron-plate": 600, "copper-plate": 400, "steel-plate": 300}[recipe]), infilter=[src])
+        B.cell(side, c, key, "electric-furnace", (recipe, {"iron-plate": 500, "copper-plate": 400, "steel-plate": 300}[recipe]), infilter=[src])
     def crusher(key, side, c, recipe, lim, outs):
         chunk = recipe.replace("advanced-", "").replace("-crushing", "-chunk")
         k = B.cell(side, c, key, "crusher", lim, mx=-3 if side == W else 4, pole=False, infilter=[chunk], outfilter=outs, recipe=recipe)
@@ -236,9 +238,9 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     M, C, O = ["iron-ore", "copper-ore"], ["carbon", "sulfur"], ["ice", "calcite"]
     crusher("cm1", W, Y[1], "advanced-metallic-asteroid-crushing", ("copper-plate", 250), M)
     crusher("cm2", E, Y[1], "advanced-metallic-asteroid-crushing", ("copper-plate", 250), M)
-    crusher("cc1", W, Y[3], "carbonic-asteroid-crushing", ("carbon", 700), C)
+    crusher("cc1", W, Y[3], "carbonic-asteroid-crushing", ("carbon", 450), C)
     crusher("cc2", E, Y[3], "advanced-carbonic-asteroid-crushing", ("sulfur", 200), C)
-    crusher("co1", W, Y[5], "oxide-asteroid-crushing", ("ice", 500), O)
+    crusher("co1", W, Y[5], "oxide-asteroid-crushing", ("ice", 300), O)
     crusher("co2", E, Y[5], "advanced-oxide-asteroid-crushing", ("calcite", 100), O)
     crusher("cm3", W, Y[7], "metallic-asteroid-crushing", ("iron-ore", 200), M)
     # chunk feeders along both edges, joining the ring by its far end
@@ -336,9 +338,9 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
         else: ps.append(A.pole(-7, -7))
         s.net("red", [D3 + ".out", f"u{i + 1}"] + ps)
     if not early:      # overboard: when the hold has too much of a thing, a hand throws it off the ship. Without this the hold fills, the return belts stop and so does everything
-        for x, (item, k) in zip((-12, -11, -10, -8, -7, -6, -5), OVER.items()):
-            s.add(f"over_{item}", "inserter", x, 4, N, **{**flt(item), **cond(item, ">", k)}); B.hubnet.append(f"over_{item}")
-        s.add("over_pole", POLE, -9, 4); B.poles.append("over_pole")
+        ov = [B.add(f"over{i}", "long-handed-inserter", x, -9, W if x > 0 else E, use_filters=True, circuit_set_filters=True) for i, x in enumerate((2, -2))]      # (a cargo bay gives a hand nothing, so they take from the return belt just before the hub)
+        K3 = B.add("OVK", "constant-combinator", -7, -7, N, **const(OVER)); D4 = B.add("OVD", "decider-combinator", -6, -7, N, **TOOMUCH)
+        s.net("red", [K3, D4 + ".in"]); s.net("red", [D4 + ".out"] + ov); B.hubnet.append(D4 + ".in")
     # ---- wires: copper, and the hub's stock on green, over every pole
     poles = [k for k, v in s.e.items() if v[0] == POLE]
     for sp in (A, B): s.net("copper", sp.poles)
