@@ -61,13 +61,18 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   when built a
   p: paste out/pad.fkp @0,0 ghosts force
   save s08a
-  game --file lua/autosilo.lua
   game --file platform.lua create name=station
   carry low-density-structure 50 in @44,10
   carry processing-unit 50 in @44,12
   carry rocket-fuel 50 in @44,14
   when used space-platform-starter-pack >= 1
   save s08b
+  # a rebuild says `game --file lua/autosilo.lua` before `create`: the first run did it by hand, and only then did the silo take the starter pack
+  game --file lua/autosilo.lua
+  {{mk('space-platform-foundation',70,hand='fast-inserter')}}
+  {{mk('assembling-machine-2',4,hand='fast-inserter')}}
+  {{mk('medium-electric-pole',12,hand='fast-inserter',copper_cable=40)}}
+  research efficiency-module stone-wall productivity-module logistics-2 utility-science-pack research-speed-3 speed-module
   when research space-platform
   {{mk('asteroid-collector',2)}}
   {{mk('crusher',2)}}

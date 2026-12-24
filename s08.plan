@@ -102,13 +102,42 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   when built a
   p: paste out/pad.fkp @0,0 ghosts force
   save s08a
-  game --file lua/autosilo.lua
   game --file platform.lua create name=station
   carry low-density-structure 50 in @44,10
   carry processing-unit 50 in @44,12
   carry rocket-fuel 50 in @44,14
   when used space-platform-starter-pack >= 1
   save s08b
+  # a rebuild says `game --file lua/autosilo.lua` before `create`: the first run did it by hand, and only then did the silo take the starter pack
+  game --file lua/autosilo.lua
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=80 copper-cable=80
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 space-platform-foundation
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_space-platform-foundation_70.fkp @0,0 ghosts
+  when have space-platform-foundation >= 70
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=10 iron-gear-wheel=20 electronic-circuit=12 assembling-machine-1=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 assembling-machine-2
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_assembling-machine-2_4.fkp @0,0 ghosts
+  when have assembling-machine-2 >= 4
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=10 iron-stick=16 copper-cable=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 medium-electric-pole
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_medium-electric-pole_12.fkp @0,0 ghosts
+  when have medium-electric-pole >= 12
+  research efficiency-module stone-wall productivity-module logistics-2 utility-science-pack research-speed-3 speed-module
   when research space-platform
   request @18,28 requester-chest copper-plate=40 iron-plate=60 processing-unit=20 electric-engine-unit=32 low-density-structure=80
   decon 18,29,18,29
