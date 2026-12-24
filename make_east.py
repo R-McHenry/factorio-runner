@@ -9,6 +9,11 @@ for p in (275, 282, 289, 296):
 def ebelts(cells, d):
     for x, y in cells: L.put("transport-belt", x, y, d, tag="east.belt")
 ebelts([(x, EY) for x in range(302, EX, -1)], "W"); ebelts([(EX, y) for y in range(EY, ED)], "S"); ebelts([(x, ED) for x in range(EX, -9, -1)], "W"); ebelts([(-9, 95), (-9, 94), (-9, 93)], "N")
+# a second row north of it (hour 43: all sixteen ran and it was not enough); it flows east and into the head of the first
+for p in (275, 282, 289, 296):
+    L.pole(p, EY - 9, tag="east.line")
+    for x in (p + 2, p + 5): L.put("electric-mining-drill", x, EY - 10, "S", tag="east.drills"); L.put("electric-mining-drill", x, EY - 6, "N", tag="east.drills")
+ebelts([(x, EY - 8) for x in range(276, 304)], "E"); ebelts([(304, y) for y in range(EY - 8, EY)], "S"); ebelts([(304, EY), (303, EY)], "W")
 EPORTS = ((81, 45), (129, 0), (177, -25), (225, -45), (270, -48))
 for x, y in EPORTS: L.put("roboport", x, y, tag="east.port")
 way = [(62, 45), (78, 47), (127, 3), (175, -22), (223, -42), (267, -46), (275, -53)]
