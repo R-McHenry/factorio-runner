@@ -31,9 +31,9 @@ if __name__=="__main__":
     for x,d in ((38,"W"),(42,"E"),(46,"W"),(50,"E")): l.hand(x,-37,d); l.pole(x,-39)
     pipes(l,(30,-25),(31,-25),(31,-23)); l.add(CH,32,-21,"N",recipe="solid-fuel-from-petroleum-gas"); l.hand(32,-19,"N"); l.add(P,32,-18); l.pole(30,-19); l.pole(36,-33)
     l.save()
-    l=L("crack")      # light oil is cracked only when there is rocket fuel enough
+    l=L("crack2"); l.add("roboport",4,-28); l.pole(8,-29)      # light oil is cracked only when there is rocket fuel enough
     for x in (17,21): l.add(CH,x,-29,"N",recipe="light-oil-cracking",connect_to_logistic_network="true",logistic_condition=cond("rocket-fuel",">",200))
-    l.raw()
+    l.save()
     plan("s07c",'''# Stage 7c: copper from the far west field, taps on the trunks, rocket fuel.
 from s07b
 on keep repeat 1m when alert no-research do research worker-robots-speed-2 modules quality-module rocket-silo electric-energy-accumulators solar-energy research-speed-1 research-speed-2 advanced-material-processing-2
@@ -54,7 +54,7 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   f: paste out/fuel2.fkp @0,0 ghosts force
   paste out/taps.fkp @0,0 ghosts force
   when built f
-  paste out/crack.fkp @0,0 ghosts
+  paste out/crack2.fkp @0,0 ghosts
   {{mk('iron-stick',200)}}
   {{mk('big-electric-pole',23)}}
   {{mk("roboport",13)}}

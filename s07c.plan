@@ -90,7 +90,7 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   f: paste out/fuel2.fkp @0,0 ghosts force
   paste out/taps.fkp @0,0 ghosts force
   when built f
-  paste out/crack.fkp @0,0 ghosts
+  paste out/crack2.fkp @0,0 ghosts
   request @18,28 requester-chest copper-plate=40 iron-plate=60
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 iron-stick

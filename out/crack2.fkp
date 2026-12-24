@@ -1,0 +1,7 @@
+fkp 3 crack2
+e crack2/1 roboport 4,-28
+e crack2/2 medium-electric-pole 8,-29
+e crack2/3 chemical-plant 17,-29 N recipe=light-oil-cracking connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":200,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e crack2/4 chemical-plant 21,-29 N recipe=light-oil-cracking connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":200,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e crack2/5 medium-electric-pole 15,-29
+w 0 copper crack2/2 crack2/5
