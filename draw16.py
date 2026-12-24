@@ -45,3 +45,5 @@ fc = Layer(W, "fastcells")              # later the same two cells make fast bel
 for x in (118, 122):
     fc.put("assembling-machine-1", x, 5, recipe="fast-transport-belt", force=True); fc.put("inserter", x, 3, "S", force=True, **below("fast-transport-belt", 500)); fc.put("requester-chest", x + 1, 2, force=True, **want(transport_belt=60))
 fc.write()
+s2 = W.layer("steamfeed2")              # the northern coal row stood while a dozen boilers were cold: half of it round the patch into the boilers' belt
+swap(s2, "splitter", 34, 50, "W"); wander(s2, (33, 51), (61, 64), last="E", box=(20, 46, 70, 78)); s2.write()
