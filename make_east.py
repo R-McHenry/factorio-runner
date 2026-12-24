@@ -26,7 +26,7 @@ if __name__ == "__main__":
     F.drop(*(set(R.at) | set(C.at) | set(T.at))); F.save()
     P = Lay("port5"); P.put("roboport", -90, 6); P.save()
     a = {(x, y) for x in LANES for y in range(-30, 20)} | {(x + 1, y) for x in LANES for y in range(-30, 20)}
-    R.save(pole=[MED], stand=[p for p in poles_of("line_copper") if -80 < p[1] < -60], off=a | set(P.at) | cells_of("line_copper"), file="rg")
+    R.save(pole=[MED], stand=[p for p in poles_of("line_copper") if -80 < p[1] < -60], off=a | {(x, 0) for x in range(-140, -110)} | set(P.at) | cells_of("line_copper"), file="rg")
     # the science block in two halves: what red needs, and the rest
     names = ["mall_e", "mall_tap", "circuits", "rg", "bus1", "port5", "line_copper", "port3", "mall_w", "line_iron", "smelt_i0", "smelt_c0", "tap_cu", "port4", "port2"]
     c = {n: cells_of(n) for n in names}

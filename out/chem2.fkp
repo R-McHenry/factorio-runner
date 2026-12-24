@@ -1,0 +1,24 @@
+fkp 3 chem2
+inst m literal origin -18,54 rot 0 box 0,0,34,9
+e m/e1 inserter -18,62 W
+e m/e2 chemical-plant -16,62 S recipe=sulfuric-acid
+e m/e3 inserter -16,60
+e m/e4 requester-chest -16,59 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":10}]}]}'
+e m/e5 chemical-plant -11,62 S recipe=lubricant
+e m/e6 assembling-machine-2 -12,57 S recipe=electric-engine-unit
+e m/e7 inserter -12,55 S
+e m/e8 passive-provider-chest -12,54
+e m/e9 assembling-machine-2 -6,57 S recipe=electric-engine-unit
+e m/e10 inserter -6,55 S
+e m/e11 passive-provider-chest -6,54
+e m/e12 inserter -10,57 E
+e m/e13 requester-chest -9,57 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"engine-unit","quality":"normal","comparator":"=","count":6},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"=","count":12}]}]}'
+e m/e14 inserter -8,57 W
+e m/e15 chemical-plant -6,62 S recipe=heavy-oil-cracking
+e m/e16 chemical-plant 1,62 S recipe=light-oil-cracking
+e m/e17 chemical-plant 6,62 S recipe=light-oil-cracking
+e m/e18 chemical-plant 9,62 S recipe=solid-fuel-from-light-oil
+e m/e19 inserter 11,62 W
+e m/e20 assembling-machine-2 13,62 S recipe=rocket-fuel
+e m/e21 inserter 15,62 W
+e m/e22 passive-provider-chest 16,62

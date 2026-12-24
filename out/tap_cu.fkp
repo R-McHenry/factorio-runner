@@ -1,7 +1,9 @@
 fkp 3 tap_cu
-inst m literal origin -74,-32 rot 0 box 0,0,4,2
+inst m literal origin -75,-32 rot 0 box 0,0,5,7
 e m/e1 fast-inserter -71,-31 E
 e m/e2 storage-chest -72,-31
 e m/e3 transport-belt -70,-31 S
 e m/e4 transport-belt -70,-30 S
 e m/e5 medium-electric-pole -74,-32
+e m/e6 small-electric-pole -75,-25
+w 0 copper m/e5 m/e6

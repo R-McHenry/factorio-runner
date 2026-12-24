@@ -1,0 +1,370 @@
+fkp 3 chem
+inst m literal origin -39,28 rot 0 box 0,0,88,55
+cover power
+w 0 copper +power/p0 +power/p5
+w 0 copper +power/p0 m/e360
+w 0 copper +power/p1 +power/p9
+w 0 copper +power/p2 +power/p9
+w 0 copper +power/p2 +power/p11
+w 0 copper +power/p3 +power/p7
+w 0 copper +power/p3 +power/p8
+w 0 copper +power/p3 +power/p10
+w 0 copper +power/p4 +power/p6
+w 0 copper +power/p4 +power/p9
+w 0 copper +power/p5 +power/p10
+w 0 copper +power/p8 m/e361
+w 0 copper +power/p11 m/e360
+w 0 copper m/e357 m/e358
+w 0 copper m/e358 m/e359
+w 0 copper m/e359 m/e360
+e +power/p0 medium-electric-pole -10,58 power=0
+e +power/p1 medium-electric-pole -28,62 power=0
+e +power/p2 medium-electric-pole -19,60 power=0
+e +power/p3 medium-electric-pole 9,64 power=0
+e +power/p4 medium-electric-pole -19,72 power=0
+e +power/p5 medium-electric-pole -3,62 power=0
+e +power/p6 medium-electric-pole -28,72 power=0
+e +power/p7 medium-electric-pole 12,64 power=0
+e +power/p8 medium-electric-pole 5,71 power=0
+e +power/p9 medium-electric-pole -23,64 power=0
+e +power/p10 medium-electric-pole 4,57 power=0
+e +power/p11 medium-electric-pole -17,52 power=0
+e m/e1 oil-refinery -32,77 recipe=basic-oil-processing
+e m/e2 pipe -30,74
+e m/e3 pipe -30,73
+e m/e4 pipe-to-ground -32,74 S
+e m/e5 pipe-to-ground -32,71
+e m/e6 pipe-to-ground -34,74 S
+e m/e7 pipe-to-ground -34,69
+e m/e8 pipe -31,80
+e m/e9 pipe -31,81
+e m/e10 pipe-to-ground -33,80
+e m/e11 pipe-to-ground -33,82 S
+e m/e12 oil-refinery -24,77 recipe=basic-oil-processing
+e m/e13 pipe -22,74
+e m/e14 pipe -22,73
+e m/e15 pipe-to-ground -24,74 S
+e m/e16 pipe-to-ground -24,71
+e m/e17 pipe-to-ground -26,74 S
+e m/e18 pipe-to-ground -26,69
+e m/e19 pipe -23,80
+e m/e20 pipe -23,81
+e m/e21 pipe-to-ground -25,80
+e m/e22 pipe-to-ground -25,82 S
+e m/e23 oil-refinery -16,77 recipe=basic-oil-processing
+e m/e24 pipe -14,74
+e m/e25 pipe -14,73
+e m/e26 pipe-to-ground -16,74 S
+e m/e27 pipe-to-ground -16,71
+e m/e28 pipe-to-ground -18,74 S
+e m/e29 pipe-to-ground -18,69
+e m/e30 pipe -15,80
+e m/e31 pipe -15,81
+e m/e32 pipe-to-ground -17,80
+e m/e33 pipe-to-ground -17,82 S
+e m/e34 pipe -30,81
+e m/e35 pipe -29,81
+e m/e36 pipe -28,81
+e m/e37 pipe -27,81
+e m/e38 pipe -26,81
+e m/e39 pipe -25,81
+e m/e40 pipe -24,81
+e m/e41 pipe -22,81
+e m/e42 pipe -21,81
+e m/e43 pipe -20,81
+e m/e44 pipe -19,81
+e m/e45 pipe -18,81
+e m/e46 pipe -17,81
+e m/e47 pipe -16,81
+e m/e48 pipe -33,83
+e m/e49 pipe -32,83
+e m/e50 pipe -31,83
+e m/e51 pipe -30,83
+e m/e52 pipe -29,83
+e m/e53 pipe -28,83
+e m/e54 pipe -27,83
+e m/e55 pipe -26,83
+e m/e56 pipe -25,83
+e m/e57 pipe -24,83
+e m/e58 pipe -23,83
+e m/e59 pipe -22,83
+e m/e60 pipe -21,83
+e m/e61 pipe -20,83
+e m/e62 pipe -19,83
+e m/e63 pipe -18,83
+e m/e64 pipe -17,83
+e m/e65 chemical-plant -30,62 S recipe=plastic-bar
+e m/e66 pipe-to-ground -31,64
+e m/e67 pipe-to-ground -31,72 S
+e m/e68 inserter -31,60
+e m/e69 long-handed-inserter -30,60 S
+e m/e70 chemical-plant -26,62 S recipe=plastic-bar
+e m/e71 pipe-to-ground -27,64
+e m/e72 pipe-to-ground -27,72 S
+e m/e73 inserter -27,60
+e m/e74 long-handed-inserter -26,60 S
+e m/e75 transport-belt -39,59 E
+e m/e76 transport-belt -38,59 E
+e m/e77 transport-belt -37,59 E
+e m/e78 transport-belt -36,59 E
+e m/e79 transport-belt -35,59 E
+e m/e80 transport-belt -34,59 E
+e m/e81 transport-belt -33,59 E
+e m/e82 transport-belt -32,59 E
+e m/e83 transport-belt -31,59 E
+e m/e84 transport-belt -30,59 E
+e m/e85 transport-belt -29,59 E
+e m/e86 transport-belt -28,59 E
+e m/e87 transport-belt -27,59 E
+e m/e88 transport-belt -26,59 E
+e m/e89 transport-belt -26,58 W
+e m/e90 transport-belt -27,58 W
+e m/e91 transport-belt -28,58 W
+e m/e92 transport-belt -29,58 W
+e m/e93 transport-belt -30,58 W
+e m/e94 transport-belt -31,58 W
+e m/e95 transport-belt -32,58 W
+e m/e96 transport-belt -33,58 W
+e m/e97 transport-belt -34,58 W
+e m/e98 transport-belt -35,58 W
+e m/e99 transport-belt -36,58 W
+e m/e100 transport-belt -37,58 W
+e m/e101 transport-belt -38,58 W
+e m/e102 chemical-plant -20,62 S recipe=sulfur
+e m/e103 pipe -19,64
+e m/e104 pipe -19,65
+e m/e105 pipe -19,66
+e m/e106 pipe-to-ground -21,64
+e m/e107 pipe-to-ground -21,72 S
+e m/e108 inserter -22,62 E
+e m/e109 transport-belt -23,62
+e m/e110 transport-belt -23,61
+e m/e111 transport-belt -23,60
+e m/e112 transport-belt -23,59
+e m/e113 transport-belt -23,58
+e m/e114 transport-belt -23,57 W
+e m/e115 transport-belt -24,57 W
+e m/e116 transport-belt -25,57 W
+e m/e117 transport-belt -26,57 W
+e m/e118 transport-belt -27,57 W
+e m/e119 transport-belt -28,57 W
+e m/e120 transport-belt -29,57 W
+e m/e121 transport-belt -30,57 W
+e m/e122 transport-belt -31,57 W
+e m/e123 transport-belt -32,57 W
+e m/e124 transport-belt -33,57 W
+e m/e125 transport-belt -34,57 W
+e m/e126 transport-belt -35,57 W
+e m/e127 transport-belt -36,57 W
+e m/e130 pipe -15,64
+e m/e131 pipe -15,65
+e m/e132 pipe -15,66
+e m/e135 pipe -15,60
+e m/e136 pipe -15,59
+e m/e138 pipe-to-ground -12,64
+e m/e139 pipe-to-ground -12,67 S
+e m/e140 pipe -12,60
+e m/e141 pipe -12,59
+e m/e142 pipe -11,59
+e m/e143 pipe -10,59
+e m/e144 pipe -9,59
+e m/e145 pipe -8,59
+e m/e146 pipe -7,59
+e m/e147 pipe -6,59
+e m/e158 pipe -5,64
+e m/e159 pipe -5,65
+e m/e160 pipe -5,66
+e m/e161 pipe-to-ground -7,64
+e m/e162 pipe-to-ground -7,67 S
+e m/e163 pipe -5,60
+e m/e164 pipe -4,60
+e m/e165 pipe-to-ground -4,61
+e m/e166 pipe-to-ground -4,69 S
+e m/e168 pipe 2,64
+e m/e169 pipe 2,65
+e m/e170 pipe 2,66
+e m/e171 pipe-to-ground 0,64
+e m/e172 pipe-to-ground 0,69 S
+e m/e173 pipe 0,60
+e m/e174 pipe -1,60
+e m/e175 pipe-to-ground -1,61
+e m/e176 pipe-to-ground -1,71 S
+e m/e177 pipe -1,72
+e m/e178 pipe -1,73
+e m/e180 pipe 7,64
+e m/e181 pipe 7,65
+e m/e182 pipe 7,66
+e m/e183 pipe-to-ground 5,64
+e m/e184 pipe-to-ground 5,69 S
+e m/e185 pipe 5,60
+e m/e186 pipe 4,60
+e m/e187 pipe-to-ground 4,61
+e m/e188 pipe-to-ground 4,71 S
+e m/e189 pipe 4,72
+e m/e190 pipe 4,73
+e m/e192 pipe-to-ground 8,64
+e m/e193 pipe-to-ground 8,69 S
+e m/e196 pipe-to-ground 13,64
+e m/e197 pipe-to-ground 13,69 S
+e m/e200 pipe -29,73
+e m/e201 pipe -28,73
+e m/e202 pipe -27,73
+e m/e203 pipe -26,73
+e m/e204 pipe -25,73
+e m/e205 pipe -24,73
+e m/e206 pipe -23,73
+e m/e207 pipe -21,73
+e m/e208 pipe -20,73
+e m/e209 pipe -19,73
+e m/e210 pipe -18,73
+e m/e211 pipe -17,73
+e m/e212 pipe -16,73
+e m/e213 pipe -15,73
+e m/e214 pipe -13,73
+e m/e215 pipe -12,73
+e m/e216 pipe -11,73
+e m/e217 pipe -10,73
+e m/e218 pipe -9,73
+e m/e219 pipe -8,73
+e m/e220 pipe -7,73
+e m/e221 pipe -6,73
+e m/e222 pipe -5,73
+e m/e223 pipe -4,73
+e m/e224 pipe -3,73
+e m/e225 pipe -2,73
+e m/e226 pipe 0,73
+e m/e227 pipe 1,73
+e m/e228 pipe 2,73
+e m/e229 pipe 3,73
+e m/e230 pipe -31,73
+e m/e231 pipe -32,70
+e m/e232 pipe -31,70
+e m/e233 pipe -30,70
+e m/e234 pipe -29,70
+e m/e235 pipe -28,70
+e m/e236 pipe -27,70
+e m/e237 pipe -26,70
+e m/e238 pipe -25,70
+e m/e239 pipe -24,70
+e m/e240 pipe -23,70
+e m/e241 pipe -22,70
+e m/e242 pipe -21,70
+e m/e243 pipe -20,70
+e m/e244 pipe -19,70
+e m/e245 pipe -18,70
+e m/e246 pipe -17,70
+e m/e247 pipe -16,70
+e m/e248 pipe -15,70
+e m/e249 pipe -14,70
+e m/e250 pipe -13,70
+e m/e251 pipe -12,70
+e m/e252 pipe -11,70
+e m/e253 pipe -10,70
+e m/e254 pipe -9,70
+e m/e255 pipe -8,70
+e m/e256 pipe -7,70
+e m/e257 pipe -6,70
+e m/e258 pipe -5,70
+e m/e259 pipe -4,70
+e m/e260 pipe -3,70
+e m/e261 pipe -2,70
+e m/e262 pipe -1,70
+e m/e263 pipe 0,70
+e m/e264 pipe 1,70
+e m/e265 pipe 2,70
+e m/e266 pipe 3,70
+e m/e267 pipe 4,70
+e m/e268 pipe 5,70
+e m/e269 pipe 6,70
+e m/e270 pipe 7,70
+e m/e271 pipe 8,70
+e m/e272 pipe 9,70
+e m/e273 pipe 10,70
+e m/e274 pipe 11,70
+e m/e275 pipe 12,70
+e m/e276 pipe 13,70
+e m/e277 pipe -34,68
+e m/e278 pipe -33,68
+e m/e279 pipe -32,68
+e m/e280 pipe -31,68
+e m/e281 pipe -30,68
+e m/e282 pipe -29,68
+e m/e283 pipe -28,68
+e m/e284 pipe -27,68
+e m/e285 pipe -26,68
+e m/e286 pipe -25,68
+e m/e287 pipe -24,68
+e m/e288 pipe -23,68
+e m/e289 pipe -22,68
+e m/e290 pipe -21,68
+e m/e291 pipe -20,68
+e m/e292 pipe -19,68
+e m/e293 pipe -18,68
+e m/e294 pipe -17,68
+e m/e295 pipe -16,68
+e m/e296 pipe -15,68
+e m/e297 pipe -14,68
+e m/e298 pipe -13,68
+e m/e299 pipe -12,68
+e m/e300 pipe -11,68
+e m/e301 pipe -10,68
+e m/e302 pipe -9,68
+e m/e303 pipe -8,68
+e m/e304 pipe -7,68
+e m/e305 pipe -18,66
+e m/e306 pipe -17,66
+e m/e307 pipe -16,66
+e m/e308 pipe -14,66
+e m/e309 pipe -13,66
+e m/e310 pipe -12,66
+e m/e311 pipe -11,66
+e m/e312 pipe -10,66
+e m/e313 pipe -9,66
+e m/e314 pipe -8,66
+e m/e315 pipe -7,66
+e m/e316 pipe -6,66
+e m/e317 pipe -4,66
+e m/e318 pipe -3,66
+e m/e319 pipe -2,66
+e m/e320 pipe -1,66
+e m/e321 pipe 0,66
+e m/e322 pipe 1,66
+e m/e323 pipe 3,66
+e m/e324 pipe 4,66
+e m/e325 pipe 5,66
+e m/e326 pipe 6,66
+e m/e327 offshore-pump 49,57 E
+e m/e328 pipe 48,57
+e m/e329 pipe 48,58
+e m/e330 pipe-to-ground 48,59
+e m/e331 pipe-to-ground 48,65 S
+e m/e332 pipe 48,66
+e m/e333 pipe 47,66
+e m/e334 pipe-to-ground 46,66 E
+e m/e335 pipe-to-ground 36,66 W
+e m/e336 pipe-to-ground 35,66 E
+e m/e337 pipe-to-ground 25,66 W
+e m/e338 pipe-to-ground 24,66 E
+e m/e339 pipe-to-ground 14,66 W
+e m/e340 pipe-to-ground 13,66 E
+e m/e341 pipe-to-ground 9,66 W
+e m/e342 pipe 8,66
+e m/e343 pipe -16,83
+e m/e344 pipe-to-ground -15,83 W
+e m/e345 pipe-to-ground -5,83 E
+e m/e346 pipe-to-ground -4,83 W
+e m/e347 pipe-to-ground 6,83 E
+e m/e348 pipe-to-ground 7,83 W
+e m/e349 pipe-to-ground 17,83 E
+e m/e350 pipe 18,83
+e m/e351 pipe 18,82
+e m/e352 pipe-to-ground 18,81 S
+e m/e353 pipe-to-ground 18,71
+e m/e354 pipe-to-ground 18,70 S
+e m/e355 pipe-to-ground 18,68
+e m/e356 pipe 18,67
+e m/e357 medium-electric-pole -8,28
+e m/e358 medium-electric-pole -8,36
+e m/e359 medium-electric-pole -8,44
+e m/e360 medium-electric-pole -8,52
+e m/e361 medium-electric-pole 8,79

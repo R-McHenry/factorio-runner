@@ -90,4 +90,4 @@ if __name__ == "__main__":
     M.save(pole=[SML, MED], stand=[(MED, -31, 5)] + [p for p in poles_of("line_copper") if p[1] > -39], off={(x, y) for x in range(-40, -6) for y in (3, 4, 5)} | cells_of("smelt_i0", "port3", "line_copper") | cells_of("pit2") | {(-34, y) for y in range(-8, 0)} | {(-8, y) for y in range(-9, 3)})
     line_north(); taps()
     T = Lay("tap_cu"); T.ins(-71, -31, "E", kind="fast-inserter"); T.put("storage-chest", -72, -31); T.belt((-70, -31), (-70, -30))
-    T.put(MED, -74, -32); T.wire_poles([p for p in poles_of('line_copper') if p[1:] == (-76, -25)]).save()
+    T.put(MED, -74, -32); T.wire_poles([p for p in poles_of('line_copper') if p[1:] == (-75, -25)]).save()

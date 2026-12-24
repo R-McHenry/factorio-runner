@@ -84,6 +84,7 @@ class Lay:
         return P
     def wire_poles(self, stand=()):
         """copper wires that make one net of the drawing's poles and the standing ones `stand` ([(kind, x, y)]), shortest first"""
+        assert stand != [], self.name + ": no pole to join"
         for n, x, y in stand:
             if (x, y) not in self.at: self.put(n, x - size(n)[0] // 2, y - size(n)[1] // 2)
         P = {k: (e[1], e[2], REACH[e[0]]) for k, e in self.e.items() if e[0] in REACH}; top = {k: k for k in P}
@@ -170,3 +171,11 @@ def show(L, x0=None, y0=None, x1=None, y1=None):
             if not k: r += "p" if (x, y) in pol else "."; continue
             n, _, _, d, kw, _ = L.e[k]; g = G.get(n, "p" if n in REACH else n[0].upper()); r += g[d] if isinstance(g, dict) else g
         print(f"{y:5} {r}")
+
+def dark(L, stand=()):
+    """says which electric pieces of a drawing no pole of it (or of `stand`) covers"""
+    R = {"small-electric-pole": 2, "medium-electric-pole": 3, "substation": 9, "big-electric-pole": 2}
+    P = [(e[1], e[2], R[e[0]]) for e in L.e.values() if e[0] in REACH] + [(x, y, R[n]) for n, x, y in stand]
+    bad = [(e[0], e[1], e[2]) for e in L.e.values() if CAT.is_electric(e[0]) and not any(abs(c[0] - x) <= r and abs(c[1] - y) <= r for c in e[5] for x, y, r in P)]
+    if bad: print("   DARK in", L.name, bad[:12])
+    return bad

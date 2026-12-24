@@ -1,0 +1,605 @@
+fkp 3 blue
+inst m literal origin -139,0 rot 0 box 0,0,97,52
+cover power
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p0 +power/p16
+w 0 copper +power/p1 +power/p16
+w 0 copper +power/p2 +power/p13
+w 0 copper +power/p3 +power/p5
+w 0 copper +power/p3 +power/p12
+w 0 copper +power/p4 +power/p7
+w 0 copper +power/p4 +power/p16
+w 0 copper +power/p5 +power/p16
+w 0 copper +power/p6 +power/p10
+w 0 copper +power/p8 +power/p12
+w 0 copper +power/p8 +power/p14
+w 0 copper +power/p9 +power/p14
+w 0 copper +power/p9 +power/p18
+w 0 copper +power/p10 +power/p11
+w 0 copper +power/p11 +power/p13
+w 0 copper +power/p12 +power/p15
+w 0 copper +power/p17 +power/p18
+w 0 copper +power/p17 m/e560
+w 0 copper m/e556 m/e557
+w 0 copper m/e557 m/e558
+w 0 copper m/e558 m/e559
+w 0 copper m/e559 m/e560
+e +power/p0 medium-electric-pole -91,40 power=0
+e +power/p1 medium-electric-pole -82,40 power=0
+e +power/p2 medium-electric-pole -100,40 power=0
+e +power/p3 medium-electric-pole -81,24 power=0
+e +power/p4 medium-electric-pole -91,31 power=0
+e +power/p5 medium-electric-pole -82,31 power=0
+e +power/p6 medium-electric-pole -82,49 power=0
+e +power/p7 medium-electric-pole -98,31 power=0
+e +power/p8 medium-electric-pole -90,24 power=0
+e +power/p9 medium-electric-pole -99,24 power=0
+e +power/p10 medium-electric-pole -89,49 power=0
+e +power/p11 medium-electric-pole -97,49 power=0
+e +power/p12 medium-electric-pole -84,21 power=0
+e +power/p13 medium-electric-pole -102,46 power=0
+e +power/p14 medium-electric-pole -93,24 power=0
+e +power/p15 medium-electric-pole -81,17 power=0
+e +power/p16 medium-electric-pole -87,34 power=0
+e +power/p17 medium-electric-pole -112,13 power=0
+e +power/p18 medium-electric-pole -104,17 power=0
+e m/e1 splitter -71,15 S
+e m/e2 transport-belt -71,16 W
+e m/e3 transport-belt -72,16 W
+e m/e4 transport-belt -73,16 W
+e m/e5 transport-belt -74,16 W
+e m/e6 transport-belt -75,16 W
+e m/e7 transport-belt -76,16 W
+e m/e8 transport-belt -77,16 W
+e m/e9 transport-belt -78,16 W
+e m/e10 transport-belt -79,16 W
+e m/e11 transport-belt -80,16 W
+e m/e12 transport-belt -81,16 W
+e m/e13 transport-belt -82,16 W
+e m/e14 transport-belt -83,16 W
+e m/e15 splitter -50,20 S
+e m/e16 transport-belt -50,21 W
+e m/e17 underground-belt -51,21 W ug=in
+e m/e18 underground-belt -56,21 W ug=out
+e m/e19 underground-belt -57,21 W ug=in
+e m/e20 underground-belt -62,21 W ug=out
+e m/e21 underground-belt -63,21 W ug=in
+e m/e22 underground-belt -68,21 W ug=out
+e m/e23 underground-belt -69,21 W ug=in
+e m/e24 underground-belt -71,21 W ug=out
+e m/e25 transport-belt -72,21 W
+e m/e26 transport-belt -73,21 W
+e m/e27 transport-belt -74,21 W
+e m/e28 transport-belt -75,21 W
+e m/e29 transport-belt -76,21 W
+e m/e30 transport-belt -77,21 W
+e m/e31 transport-belt -78,21 S
+e m/e32 transport-belt -78,22 S
+e m/e33 underground-belt -42,25 W ug=in
+e m/e34 underground-belt -47,25 W ug=out
+e m/e35 underground-belt -48,25 W ug=in
+e m/e36 underground-belt -53,25 W ug=out
+e m/e37 underground-belt -54,25 W ug=in
+e m/e38 underground-belt -59,25 W ug=out
+e m/e39 underground-belt -60,25 W ug=in
+e m/e40 underground-belt -65,25 W ug=out
+e m/e41 underground-belt -66,25 W ug=in
+e m/e42 underground-belt -71,25 W ug=out
+e m/e43 transport-belt -72,25 W
+e m/e44 transport-belt -73,25 W
+e m/e45 transport-belt -74,25 W
+e m/e46 transport-belt -75,25 W
+e m/e47 transport-belt -76,25 W
+e m/e48 transport-belt -77,25 W
+e m/e49 transport-belt -78,25
+e m/e50 transport-belt -78,24
+e m/e51 transport-belt -78,23 W
+e m/e52 transport-belt -79,23 W
+e m/e53 transport-belt -80,23 W
+e m/e54 transport-belt -81,23 W
+e m/e55 transport-belt -82,23 W
+e m/e56 transport-belt -83,23 W
+e m/e57 transport-belt -84,23 W
+e m/e58 transport-belt -85,23 W
+e m/e59 transport-belt -86,23 W
+e m/e60 transport-belt -87,23 W
+e m/e61 transport-belt -88,23 W
+e m/e62 transport-belt -89,23 W
+e m/e63 transport-belt -90,23 W
+e m/e64 transport-belt -91,23 W
+e m/e65 transport-belt -92,23 W
+e m/e66 transport-belt -93,23 W
+e m/e67 transport-belt -94,23 W
+e m/e68 transport-belt -95,23 W
+e m/e69 transport-belt -96,23 W
+e m/e70 transport-belt -97,23 W
+e m/e71 transport-belt -98,23 W
+e m/e72 transport-belt -99,23 W
+e m/e73 transport-belt -100,23 W
+e m/e74 transport-belt -101,23 W
+e m/e75 transport-belt -102,23 W
+e m/e76 transport-belt -79,22 W
+e m/e77 transport-belt -80,22 W
+e m/e78 transport-belt -81,22 W
+e m/e79 transport-belt -82,22 W
+e m/e80 transport-belt -83,22 W
+e m/e81 transport-belt -84,22 W
+e m/e82 transport-belt -85,22 W
+e m/e83 transport-belt -86,22 W
+e m/e84 transport-belt -87,22 W
+e m/e85 transport-belt -88,22 W
+e m/e86 transport-belt -89,22 W
+e m/e87 transport-belt -90,22 W
+e m/e88 transport-belt -91,22 W
+e m/e89 transport-belt -92,22 W
+e m/e90 transport-belt -93,22 W
+e m/e91 transport-belt -94,22 W
+e m/e92 transport-belt -95,22 W
+e m/e93 transport-belt -96,22 W
+e m/e94 transport-belt -97,22 W
+e m/e95 transport-belt -98,22 W
+e m/e96 transport-belt -99,22 W
+e m/e97 transport-belt -100,22 W
+e m/e98 transport-belt -101,22 W
+e m/e99 transport-belt -102,22 W
+e m/e100 fast-inserter -79,17
+e m/e101 assembling-machine-2 -80,19 recipe=copper-cable
+e m/e102 fast-inserter -79,21
+e m/e103 fast-inserter -80,21
+e m/e104 fast-inserter -82,17
+e m/e105 assembling-machine-2 -83,19 recipe=copper-cable
+e m/e106 fast-inserter -82,21
+e m/e107 fast-inserter -83,21
+e m/e108 inserter -79,24
+e m/e109 long-handed-inserter -80,24
+e m/e110 assembling-machine-2 -80,26 recipe=advanced-circuit
+e m/e111 inserter -79,28
+e m/e112 inserter -82,24
+e m/e113 long-handed-inserter -83,24
+e m/e114 assembling-machine-2 -83,26 recipe=advanced-circuit
+e m/e115 inserter -82,28
+e m/e116 inserter -85,24
+e m/e117 long-handed-inserter -86,24
+e m/e118 assembling-machine-2 -86,26 recipe=advanced-circuit
+e m/e119 inserter -85,28
+e m/e120 inserter -88,24
+e m/e121 long-handed-inserter -89,24
+e m/e122 assembling-machine-2 -89,26 recipe=advanced-circuit
+e m/e123 inserter -88,28
+e m/e124 inserter -91,24
+e m/e125 long-handed-inserter -92,24
+e m/e126 assembling-machine-2 -92,26 recipe=advanced-circuit
+e m/e127 inserter -91,28
+e m/e128 inserter -94,24
+e m/e129 long-handed-inserter -95,24
+e m/e130 assembling-machine-2 -95,26 recipe=advanced-circuit
+e m/e131 inserter -94,28
+e m/e132 inserter -97,24
+e m/e133 long-handed-inserter -98,24
+e m/e134 assembling-machine-2 -98,26 recipe=advanced-circuit
+e m/e135 inserter -97,28
+e m/e136 inserter -100,24
+e m/e137 long-handed-inserter -101,24
+e m/e138 assembling-machine-2 -101,26 recipe=advanced-circuit
+e m/e139 inserter -100,28
+e m/e140 transport-belt -102,29 E
+e m/e141 transport-belt -101,29 E
+e m/e142 transport-belt -100,29 E
+e m/e143 transport-belt -99,29 E
+e m/e144 transport-belt -98,29 E
+e m/e145 transport-belt -97,29 E
+e m/e146 transport-belt -96,29 E
+e m/e147 transport-belt -95,29 E
+e m/e148 transport-belt -94,29 E
+e m/e149 transport-belt -93,29 E
+e m/e150 transport-belt -92,29 E
+e m/e151 transport-belt -91,29 E
+e m/e152 transport-belt -90,29 E
+e m/e153 transport-belt -89,29 E
+e m/e154 transport-belt -88,29 E
+e m/e155 transport-belt -87,29 E
+e m/e156 transport-belt -86,29 E
+e m/e157 transport-belt -85,29 E
+e m/e158 transport-belt -84,29 E
+e m/e159 transport-belt -83,29 E
+e m/e160 transport-belt -82,29 E
+e m/e161 transport-belt -81,29 E
+e m/e162 transport-belt -80,29 E
+e m/e163 transport-belt -79,29 E
+e m/e164 transport-belt -78,29 S
+e m/e165 transport-belt -78,30 S
+e m/e166 transport-belt -78,31 S
+e m/e167 underground-belt -42,32 W ug=in
+e m/e168 underground-belt -47,32 W ug=out
+e m/e169 underground-belt -48,32 W ug=in
+e m/e170 underground-belt -53,32 W ug=out
+e m/e171 underground-belt -54,32 W ug=in
+e m/e172 underground-belt -59,32 W ug=out
+e m/e173 underground-belt -60,32 W ug=in
+e m/e174 underground-belt -65,32 W ug=out
+e m/e175 underground-belt -66,32 W ug=in
+e m/e176 underground-belt -71,32 W ug=out
+e m/e177 transport-belt -72,32 W
+e m/e178 transport-belt -73,32 W
+e m/e179 transport-belt -74,32 W
+e m/e180 transport-belt -75,32 W
+e m/e181 transport-belt -76,32 W
+e m/e182 transport-belt -77,32 W
+e m/e183 transport-belt -78,32 W
+e m/e184 transport-belt -79,32 W
+e m/e185 transport-belt -80,32 W
+e m/e186 transport-belt -81,32 W
+e m/e187 transport-belt -82,32 W
+e m/e188 transport-belt -83,32 W
+e m/e189 transport-belt -84,32 W
+e m/e190 transport-belt -85,32 W
+e m/e191 transport-belt -86,32 W
+e m/e192 transport-belt -87,32 W
+e m/e193 transport-belt -88,32 W
+e m/e194 transport-belt -89,32 W
+e m/e195 transport-belt -90,32 W
+e m/e196 transport-belt -91,32 W
+e m/e197 transport-belt -92,32 W
+e m/e198 transport-belt -93,32 W
+e m/e199 transport-belt -94,32 W
+e m/e200 transport-belt -95,32 W
+e m/e201 transport-belt -96,32 W
+e m/e202 transport-belt -97,32 W
+e m/e203 transport-belt -98,32 W
+e m/e204 transport-belt -99,32 W
+e m/e205 transport-belt -100,32 W
+e m/e206 transport-belt -101,32 W
+e m/e207 transport-belt -102,32 W
+e m/e208 inserter -79,34
+e m/e209 long-handed-inserter -80,34
+e m/e210 assembling-machine-2 -80,36 recipe=chemical-science-pack
+e m/e211 inserter -79,38
+e m/e212 inserter -82,34
+e m/e213 long-handed-inserter -83,34
+e m/e214 assembling-machine-2 -83,36 recipe=chemical-science-pack
+e m/e215 inserter -82,38
+e m/e216 inserter -85,34
+e m/e217 long-handed-inserter -86,34
+e m/e218 assembling-machine-2 -86,36 recipe=chemical-science-pack
+e m/e219 inserter -85,38
+e m/e220 inserter -88,34
+e m/e221 long-handed-inserter -89,34
+e m/e222 assembling-machine-2 -89,36 recipe=chemical-science-pack
+e m/e223 inserter -88,38
+e m/e224 inserter -91,34
+e m/e225 long-handed-inserter -92,34
+e m/e226 assembling-machine-2 -92,36 recipe=chemical-science-pack
+e m/e227 inserter -91,38
+e m/e228 inserter -94,34
+e m/e229 long-handed-inserter -95,34
+e m/e230 assembling-machine-2 -95,36 recipe=chemical-science-pack
+e m/e231 inserter -94,38
+e m/e232 inserter -97,34
+e m/e233 long-handed-inserter -98,34
+e m/e234 assembling-machine-2 -98,36 recipe=chemical-science-pack
+e m/e235 inserter -97,38
+e m/e236 inserter -100,34
+e m/e237 long-handed-inserter -101,34
+e m/e238 assembling-machine-2 -101,36 recipe=chemical-science-pack
+e m/e239 inserter -100,38
+e m/e240 splitter -53,45 S
+e m/e241 transport-belt -53,46 W
+e m/e242 underground-belt -54,46 W ug=in
+e m/e243 underground-belt -59,46 W ug=out
+e m/e244 underground-belt -60,46 W ug=in
+e m/e245 underground-belt -65,46 W ug=out
+e m/e246 underground-belt -66,46 W ug=in
+e m/e247 underground-belt -71,46 W ug=out
+e m/e248 transport-belt -72,46 W
+e m/e249 transport-belt -73,46 W
+e m/e250 transport-belt -74,46 W
+e m/e251 transport-belt -75,46 W
+e m/e252 transport-belt -76,46 W
+e m/e253 transport-belt -77,46 W
+e m/e254 transport-belt -78,46 S
+e m/e255 transport-belt -78,47 S
+e m/e256 splitter -47,49 S
+e m/e257 transport-belt -47,50 W
+e m/e258 underground-belt -48,50 W ug=in
+e m/e259 underground-belt -53,50 W ug=out
+e m/e260 underground-belt -54,50 W ug=in
+e m/e261 underground-belt -59,50 W ug=out
+e m/e262 underground-belt -60,50 W ug=in
+e m/e263 underground-belt -65,50 W ug=out
+e m/e264 underground-belt -66,50 W ug=in
+e m/e265 underground-belt -71,50 W ug=out
+e m/e266 transport-belt -72,50 W
+e m/e267 transport-belt -73,50 W
+e m/e268 transport-belt -74,50 W
+e m/e269 transport-belt -75,50 W
+e m/e270 transport-belt -76,50 W
+e m/e271 transport-belt -77,50 W
+e m/e272 transport-belt -78,50
+e m/e273 transport-belt -78,49
+e m/e274 transport-belt -78,48 W
+e m/e275 transport-belt -79,48 W
+e m/e276 transport-belt -80,48 W
+e m/e277 transport-belt -81,48 W
+e m/e278 transport-belt -82,48 W
+e m/e279 transport-belt -83,48 W
+e m/e280 transport-belt -84,48 W
+e m/e281 transport-belt -85,48 W
+e m/e282 transport-belt -86,48 W
+e m/e283 transport-belt -87,48 W
+e m/e284 transport-belt -88,48 W
+e m/e285 transport-belt -89,48 W
+e m/e286 transport-belt -90,48 W
+e m/e287 transport-belt -91,48 W
+e m/e288 transport-belt -92,48 W
+e m/e289 transport-belt -93,48 W
+e m/e290 transport-belt -94,48 W
+e m/e291 transport-belt -95,48 W
+e m/e292 transport-belt -96,48 W
+e m/e293 transport-belt -97,48 W
+e m/e294 transport-belt -98,48 W
+e m/e295 transport-belt -99,48 W
+e m/e296 transport-belt -100,48 W
+e m/e297 transport-belt -101,48 W
+e m/e298 transport-belt -102,48 W
+e m/e299 transport-belt -103,48 W
+e m/e300 transport-belt -104,48 W
+e m/e301 transport-belt -105,48 W
+e m/e302 transport-belt -79,47 W
+e m/e303 transport-belt -80,47 W
+e m/e304 transport-belt -81,47 W
+e m/e305 transport-belt -82,47 W
+e m/e306 transport-belt -83,47 W
+e m/e307 transport-belt -84,47 W
+e m/e308 transport-belt -85,47 W
+e m/e309 transport-belt -86,47 W
+e m/e310 transport-belt -87,47 W
+e m/e311 transport-belt -88,47 W
+e m/e312 transport-belt -89,47 W
+e m/e313 transport-belt -90,47 W
+e m/e314 transport-belt -91,47 W
+e m/e315 transport-belt -92,47 W
+e m/e316 transport-belt -93,47 W
+e m/e317 transport-belt -94,47 W
+e m/e318 transport-belt -95,47 W
+e m/e319 transport-belt -96,47 W
+e m/e320 transport-belt -97,47 W
+e m/e321 transport-belt -98,47 W
+e m/e322 transport-belt -99,47 W
+e m/e323 transport-belt -100,47 W
+e m/e324 transport-belt -101,47 W
+e m/e325 transport-belt -102,47 W
+e m/e326 transport-belt -103,47 W
+e m/e327 transport-belt -104,47 W
+e m/e328 transport-belt -105,47 W
+e m/e329 assembling-machine-2 -80,44 recipe=pipe
+e m/e330 long-handed-inserter -79,46 S
+e m/e331 fast-inserter -80,46
+e m/e332 assembling-machine-2 -80,51 recipe=iron-gear-wheel
+e m/e333 fast-inserter -79,49
+e m/e334 long-handed-inserter -80,49 S
+e m/e335 inserter -82,46 S
+e m/e336 long-handed-inserter -83,46 S
+e m/e337 assembling-machine-2 -83,44 recipe=engine-unit
+e m/e338 inserter -82,42 S
+e m/e339 inserter -85,46 S
+e m/e340 long-handed-inserter -86,46 S
+e m/e341 assembling-machine-2 -86,44 recipe=engine-unit
+e m/e342 inserter -85,42 S
+e m/e343 inserter -88,46 S
+e m/e344 long-handed-inserter -89,46 S
+e m/e345 assembling-machine-2 -89,44 recipe=engine-unit
+e m/e346 inserter -88,42 S
+e m/e347 inserter -91,46 S
+e m/e348 long-handed-inserter -92,46 S
+e m/e349 assembling-machine-2 -92,44 recipe=engine-unit
+e m/e350 inserter -91,42 S
+e m/e351 inserter -94,46 S
+e m/e352 long-handed-inserter -95,46 S
+e m/e353 assembling-machine-2 -95,44 recipe=engine-unit
+e m/e354 inserter -94,42 S
+e m/e355 inserter -97,46 S
+e m/e356 long-handed-inserter -98,46 S
+e m/e357 assembling-machine-2 -98,44 recipe=engine-unit
+e m/e358 inserter -97,42 S
+e m/e359 inserter -100,46 S
+e m/e360 long-handed-inserter -101,46 S
+e m/e361 assembling-machine-2 -101,44 recipe=engine-unit
+e m/e362 inserter -100,42 S
+e m/e363 inserter -103,46 S
+e m/e364 long-handed-inserter -104,46 S
+e m/e365 assembling-machine-2 -104,44 recipe=engine-unit
+e m/e366 inserter -103,42 S
+e m/e367 transport-belt -105,41 E
+e m/e368 transport-belt -104,41 E
+e m/e369 transport-belt -103,41 E
+e m/e370 transport-belt -102,41 E
+e m/e371 transport-belt -101,41 E
+e m/e372 transport-belt -100,41 E
+e m/e373 transport-belt -99,41 E
+e m/e374 transport-belt -98,41 E
+e m/e375 transport-belt -97,41 E
+e m/e376 transport-belt -96,41 E
+e m/e377 transport-belt -95,41 E
+e m/e378 transport-belt -94,41 E
+e m/e379 transport-belt -93,41 E
+e m/e380 transport-belt -92,41 E
+e m/e381 transport-belt -91,41 E
+e m/e382 transport-belt -90,41 E
+e m/e383 transport-belt -89,41 E
+e m/e384 transport-belt -88,41 E
+e m/e385 transport-belt -87,41 E
+e m/e386 transport-belt -86,41 E
+e m/e387 transport-belt -85,41 E
+e m/e388 transport-belt -84,41 E
+e m/e389 transport-belt -83,41 E
+e m/e390 transport-belt -82,41 E
+e m/e391 transport-belt -81,41 E
+e m/e392 transport-belt -80,41 E
+e m/e393 transport-belt -79,41 E
+e m/e394 transport-belt -78,41 E
+e m/e395 transport-belt -77,41
+e m/e396 transport-belt -77,40
+e m/e397 transport-belt -77,39
+e m/e398 transport-belt -77,38
+e m/e399 transport-belt -77,37
+e m/e400 transport-belt -77,36
+e m/e401 transport-belt -77,35
+e m/e402 transport-belt -77,34
+e m/e403 transport-belt -77,33 W
+e m/e404 transport-belt -78,33 W
+e m/e405 transport-belt -79,33 W
+e m/e406 transport-belt -80,33 W
+e m/e407 transport-belt -81,33 W
+e m/e408 transport-belt -82,33 W
+e m/e409 transport-belt -83,33 W
+e m/e410 transport-belt -84,33 W
+e m/e411 transport-belt -85,33 W
+e m/e412 transport-belt -86,33 W
+e m/e413 transport-belt -87,33 W
+e m/e414 transport-belt -88,33 W
+e m/e415 transport-belt -89,33 W
+e m/e416 transport-belt -90,33 W
+e m/e417 transport-belt -91,33 W
+e m/e418 transport-belt -92,33 W
+e m/e419 transport-belt -93,33 W
+e m/e420 transport-belt -94,33 W
+e m/e421 transport-belt -95,33 W
+e m/e422 transport-belt -96,33 W
+e m/e423 transport-belt -97,33 W
+e m/e424 transport-belt -98,33 W
+e m/e425 transport-belt -99,33 W
+e m/e426 transport-belt -100,33 W
+e m/e427 transport-belt -101,33 W
+e m/e428 transport-belt -102,33 W
+e m/e429 transport-belt -79,39 W
+e m/e430 transport-belt -80,39 W
+e m/e431 transport-belt -81,39 W
+e m/e432 transport-belt -82,39 W
+e m/e433 transport-belt -83,39 W
+e m/e434 transport-belt -84,39 W
+e m/e435 transport-belt -85,39 W
+e m/e436 transport-belt -86,39 W
+e m/e437 transport-belt -87,39 W
+e m/e438 transport-belt -88,39 W
+e m/e439 transport-belt -89,39 W
+e m/e440 transport-belt -90,39 W
+e m/e441 transport-belt -91,39 W
+e m/e442 transport-belt -92,39 W
+e m/e443 transport-belt -93,39 W
+e m/e444 transport-belt -94,39 W
+e m/e445 transport-belt -95,39 W
+e m/e446 transport-belt -96,39 W
+e m/e447 transport-belt -97,39 W
+e m/e448 transport-belt -98,39 W
+e m/e449 transport-belt -99,39 W
+e m/e450 transport-belt -100,39 W
+e m/e451 transport-belt -101,39 W
+e m/e452 transport-belt -102,39 W
+e m/e453 transport-belt -103,39 W
+e m/e454 transport-belt -104,39 W
+e m/e455 transport-belt -105,39 W
+e m/e456 transport-belt -106,39 W
+e m/e457 transport-belt -107,39 W
+e m/e458 transport-belt -108,39 W
+e m/e459 transport-belt -109,39 W
+e m/e460 transport-belt -110,39 W
+e m/e461 transport-belt -111,39 W
+e m/e462 transport-belt -112,39 W
+e m/e463 transport-belt -113,39 W
+e m/e464 transport-belt -114,39 W
+e m/e465 transport-belt -115,39 W
+e m/e466 transport-belt -116,39 W
+e m/e467 transport-belt -117,39 W
+e m/e468 transport-belt -118,39 W
+e m/e469 transport-belt -119,39 W
+e m/e470 transport-belt -120,39 W
+e m/e471 transport-belt -121,39 W
+e m/e472 transport-belt -122,39 W
+e m/e473 transport-belt -123,39 W
+e m/e474 transport-belt -124,39 W
+e m/e475 transport-belt -125,39 W
+e m/e476 transport-belt -126,39 W
+e m/e477 transport-belt -127,39 W
+e m/e478 transport-belt -128,39 W
+e m/e479 transport-belt -129,39 W
+e m/e480 transport-belt -130,39 W
+e m/e481 transport-belt -131,39 W
+e m/e482 transport-belt -132,39 W
+e m/e483 transport-belt -133,39 W
+e m/e484 transport-belt -134,39 W
+e m/e485 transport-belt -135,39 W
+e m/e486 transport-belt -136,39 W
+e m/e487 transport-belt -137,39 W
+e m/e488 transport-belt -138,39 W
+e m/e489 transport-belt -139,39
+e m/e490 transport-belt -139,38
+e m/e491 transport-belt -139,37
+e m/e492 transport-belt -139,36
+e m/e493 transport-belt -139,35
+e m/e494 transport-belt -139,34
+e m/e495 transport-belt -139,33
+e m/e496 transport-belt -139,32
+e m/e497 transport-belt -139,31
+e m/e498 transport-belt -139,30
+e m/e499 transport-belt -139,29
+e m/e500 transport-belt -139,28
+e m/e501 transport-belt -139,27
+e m/e502 transport-belt -139,26
+e m/e503 transport-belt -139,25
+e m/e504 transport-belt -139,24
+e m/e505 transport-belt -139,23
+e m/e506 transport-belt -139,22
+e m/e507 transport-belt -139,21
+e m/e508 transport-belt -139,20
+e m/e509 transport-belt -139,19
+e m/e510 transport-belt -139,18
+e m/e511 transport-belt -139,17
+e m/e512 transport-belt -139,16
+e m/e513 transport-belt -139,15
+e m/e514 transport-belt -139,14
+e m/e515 transport-belt -139,13
+e m/e516 transport-belt -139,12
+e m/e517 transport-belt -139,11
+e m/e518 transport-belt -139,10
+e m/e519 transport-belt -139,9
+e m/e520 transport-belt -139,8
+e m/e521 transport-belt -139,7
+e m/e522 transport-belt -139,6
+e m/e523 transport-belt -139,5
+e m/e524 transport-belt -139,4
+e m/e525 transport-belt -139,3
+e m/e526 transport-belt -139,2
+e m/e527 transport-belt -139,1
+e m/e528 transport-belt -139,0 E
+e m/e529 transport-belt -138,0 E
+e m/e530 transport-belt -137,0 E
+e m/e531 transport-belt -136,0 E
+e m/e532 transport-belt -135,0 E
+e m/e533 transport-belt -134,0 E
+e m/e534 transport-belt -133,0 E
+e m/e535 transport-belt -132,0 E
+e m/e536 transport-belt -131,0 E
+e m/e537 transport-belt -130,0 E
+e m/e538 transport-belt -129,0 E
+e m/e539 transport-belt -128,0 E
+e m/e540 transport-belt -127,0 E
+e m/e541 transport-belt -126,0 E
+e m/e542 transport-belt -125,0 E
+e m/e543 transport-belt -124,0 E
+e m/e544 transport-belt -123,0 E
+e m/e545 transport-belt -122,0 E
+e m/e546 transport-belt -121,0 E
+e m/e547 transport-belt -120,0 E
+e m/e548 transport-belt -119,0 E
+e m/e549 transport-belt -118,0 E
+e m/e550 transport-belt -117,0 E
+e m/e551 transport-belt -116,0 E
+e m/e552 transport-belt -115,0 E
+e m/e553 transport-belt -114,0 E
+e m/e554 transport-belt -113,0 E
+e m/e555 transport-belt -112,0 E
+e m/e556 medium-electric-pole -133,5
+e m/e557 medium-electric-pole -131,5
+e m/e558 medium-electric-pole -124,5
+e m/e559 medium-electric-pole -122,5
+e m/e560 medium-electric-pole -116,5

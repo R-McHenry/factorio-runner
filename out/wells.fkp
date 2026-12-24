@@ -1,0 +1,266 @@
+fkp 3 wells
+inst m literal origin -14,79 rot 0 box 0,0,72,360
+e m/e1 pumpjack 46,420 E
+e m/e2 pipe 48,421
+e m/e3 pipe 49,421
+e m/e4 pipe 50,421
+e m/e5 pumpjack 48,429 E
+e m/e6 pipe 50,430
+e m/e7 pumpjack 46,438 E
+e m/e8 pipe 48,439
+e m/e9 pipe 49,439
+e m/e10 pipe 50,439
+e m/e11 pumpjack 55,420 W
+e m/e12 pipe 53,419
+e m/e13 pipe 52,419
+e m/e14 pumpjack 57,429 W
+e m/e15 pipe 55,428
+e m/e16 pipe 54,428
+e m/e17 pipe 53,428
+e m/e18 pipe 52,428
+e m/e19 pumpjack 55,438 W
+e m/e20 pipe 53,437
+e m/e21 pipe 52,437
+e m/e22 pipe 51,439
+e m/e23 pipe 51,438
+e m/e24 pipe 51,437
+e m/e25 pipe 51,436
+e m/e26 pipe-to-ground 51,435 S
+e m/e27 pipe-to-ground 51,432
+e m/e28 pipe 51,431
+e m/e29 pipe 51,430
+e m/e30 pipe 51,429
+e m/e31 pipe 51,428
+e m/e32 pipe 51,427
+e m/e33 pipe-to-ground 51,426 S
+e m/e34 pipe-to-ground 51,423
+e m/e35 pipe 51,422
+e m/e36 pipe 51,421
+e m/e37 pipe 51,420
+e m/e38 pipe 51,419
+e m/e39 pipe 51,418
+e m/e40 pipe-to-ground 51,417 S
+e m/e41 pipe-to-ground 51,407
+e m/e42 pipe-to-ground 51,406 S
+e m/e43 pipe-to-ground 51,396
+e m/e44 pipe-to-ground 51,395 S
+e m/e45 pipe-to-ground 51,385
+e m/e46 pipe-to-ground 51,384 S
+e m/e47 pipe-to-ground 51,374
+e m/e48 pipe-to-ground 51,373 S
+e m/e49 pipe-to-ground 51,363
+e m/e50 pipe-to-ground 51,362 S
+e m/e51 pipe-to-ground 51,352
+e m/e52 pipe-to-ground 51,351 S
+e m/e53 pipe-to-ground 51,341
+e m/e54 pipe-to-ground 51,340 S
+e m/e55 pipe-to-ground 51,330
+e m/e56 pipe-to-ground 51,329 S
+e m/e57 pipe-to-ground 51,319
+e m/e58 pipe-to-ground 51,318 S
+e m/e59 pipe-to-ground 51,308
+e m/e60 pipe-to-ground 51,307 S
+e m/e61 pipe-to-ground 51,297
+e m/e62 pipe-to-ground 51,296 S
+e m/e63 pipe-to-ground 51,286
+e m/e64 pipe-to-ground 51,285 S
+e m/e65 pipe-to-ground 51,275
+e m/e66 pipe-to-ground 51,274 S
+e m/e67 pipe-to-ground 51,264
+e m/e68 pipe 51,263
+e m/e69 pipe 51,262
+e m/e70 pump 51,261
+e m/e71 pipe 51,259
+e m/e72 pipe-to-ground 51,258 S
+e m/e73 pipe-to-ground 51,248
+e m/e74 pipe-to-ground 51,247 S
+e m/e75 pipe-to-ground 51,237
+e m/e76 pipe-to-ground 51,236 S
+e m/e77 pipe-to-ground 51,226
+e m/e78 pipe-to-ground 51,225 S
+e m/e79 pipe-to-ground 51,215
+e m/e80 pipe-to-ground 51,214 S
+e m/e81 pipe-to-ground 51,204
+e m/e82 pipe-to-ground 51,203 S
+e m/e83 pipe-to-ground 51,193
+e m/e84 pipe-to-ground 51,192 S
+e m/e85 pipe-to-ground 51,182
+e m/e86 pipe-to-ground 51,181 S
+e m/e87 pipe-to-ground 51,171
+e m/e88 pipe-to-ground 51,170 S
+e m/e89 pipe-to-ground 51,160
+e m/e90 pipe-to-ground 51,159 S
+e m/e91 pipe-to-ground 51,149
+e m/e92 pipe-to-ground 51,148 S
+e m/e93 pipe-to-ground 51,138
+e m/e94 pipe-to-ground 51,137 S
+e m/e95 pipe-to-ground 51,127
+e m/e96 pipe-to-ground 51,126 S
+e m/e97 pipe-to-ground 51,116
+e m/e98 pipe-to-ground 51,115 S
+e m/e99 pipe-to-ground 51,105
+e m/e100 pipe-to-ground 51,104 S
+e m/e101 pipe-to-ground 51,94
+e m/e102 pipe-to-ground 51,93 S
+e m/e103 pipe-to-ground 51,83
+e m/e104 pipe 51,82
+e m/e105 pipe 51,81
+e m/e106 pipe 50,81
+e m/e107 pipe-to-ground 49,81 E
+e m/e108 pipe-to-ground 39,81 W
+e m/e109 pipe-to-ground 38,81 E
+e m/e110 pipe-to-ground 28,81 W
+e m/e111 pipe-to-ground 27,81 E
+e m/e112 pipe-to-ground 17,81 W
+e m/e113 pipe-to-ground 16,81 E
+e m/e114 pipe-to-ground 6,81 W
+e m/e115 pipe-to-ground 5,81 E
+e m/e116 pipe-to-ground -5,81 W
+e m/e117 pipe-to-ground -6,81 E
+e m/e118 pipe-to-ground -13,81 W
+e m/e119 pipe -14,81
+e m/e120 medium-electric-pole 8,79
+e m/e121 medium-electric-pole 17,79
+e m/e122 medium-electric-pole 26,79
+e m/e123 medium-electric-pole 35,79
+e m/e124 medium-electric-pole 44,79
+e m/e125 medium-electric-pole 53,79
+e m/e126 medium-electric-pole 53,84
+e m/e127 medium-electric-pole 53,93
+e m/e128 medium-electric-pole 53,102
+e m/e129 medium-electric-pole 53,111
+e m/e130 medium-electric-pole 53,120
+e m/e131 medium-electric-pole 53,129
+e m/e132 medium-electric-pole 53,138
+e m/e133 medium-electric-pole 53,147
+e m/e134 medium-electric-pole 53,156
+e m/e135 medium-electric-pole 53,165
+e m/e136 medium-electric-pole 53,174
+e m/e137 medium-electric-pole 53,183
+e m/e138 medium-electric-pole 53,192
+e m/e139 medium-electric-pole 53,201
+e m/e140 medium-electric-pole 53,210
+e m/e141 medium-electric-pole 53,219
+e m/e142 medium-electric-pole 53,228
+e m/e143 medium-electric-pole 53,237
+e m/e144 medium-electric-pole 53,246
+e m/e145 medium-electric-pole 53,255
+e m/e146 medium-electric-pole 53,261
+e m/e147 medium-electric-pole 53,270
+e m/e148 medium-electric-pole 53,279
+e m/e149 medium-electric-pole 53,288
+e m/e150 medium-electric-pole 53,297
+e m/e151 medium-electric-pole 53,306
+e m/e152 medium-electric-pole 53,315
+e m/e153 medium-electric-pole 53,324
+e m/e154 medium-electric-pole 53,333
+e m/e155 medium-electric-pole 53,342
+e m/e156 medium-electric-pole 53,351
+e m/e157 medium-electric-pole 53,360
+e m/e158 medium-electric-pole 53,369
+e m/e159 medium-electric-pole 53,378
+e m/e160 medium-electric-pole 53,387
+e m/e161 medium-electric-pole 53,396
+e m/e162 medium-electric-pole 53,405
+e m/e163 medium-electric-pole 53,414
+e m/e164 medium-electric-pole 53,415
+e m/e165 medium-electric-pole 49,422
+e m/e166 medium-electric-pole 53,424
+e m/e167 medium-electric-pole 53,432
+e m/e168 medium-electric-pole 50,432
+e m/e169 medium-electric-pole 49,435
+e m/e170 medium-electric-pole 53,435
+w 0 copper m/e120 m/e121
+w 0 copper m/e121 m/e122
+w 0 copper m/e122 m/e123
+w 0 copper m/e123 m/e124
+w 0 copper m/e124 m/e125
+w 0 copper m/e125 m/e126
+w 0 copper m/e126 m/e127
+w 0 copper m/e127 m/e128
+w 0 copper m/e128 m/e129
+w 0 copper m/e129 m/e130
+w 0 copper m/e130 m/e131
+w 0 copper m/e131 m/e132
+w 0 copper m/e132 m/e133
+w 0 copper m/e133 m/e134
+w 0 copper m/e134 m/e135
+w 0 copper m/e135 m/e136
+w 0 copper m/e136 m/e137
+w 0 copper m/e137 m/e138
+w 0 copper m/e138 m/e139
+w 0 copper m/e139 m/e140
+w 0 copper m/e140 m/e141
+w 0 copper m/e141 m/e142
+w 0 copper m/e142 m/e143
+w 0 copper m/e143 m/e144
+w 0 copper m/e144 m/e145
+w 0 copper m/e145 m/e146
+w 0 copper m/e146 m/e147
+w 0 copper m/e147 m/e148
+w 0 copper m/e148 m/e149
+w 0 copper m/e149 m/e150
+w 0 copper m/e150 m/e151
+w 0 copper m/e151 m/e152
+w 0 copper m/e152 m/e153
+w 0 copper m/e153 m/e154
+w 0 copper m/e154 m/e155
+w 0 copper m/e155 m/e156
+w 0 copper m/e156 m/e157
+w 0 copper m/e157 m/e158
+w 0 copper m/e158 m/e159
+w 0 copper m/e159 m/e160
+w 0 copper m/e160 m/e161
+w 0 copper m/e161 m/e162
+w 0 copper m/e162 m/e163
+w 0 copper m/e163 m/e164
+w 0 copper m/e163 m/e164
+w 0 copper m/e167 m/e168
+w 0 copper m/e167 m/e170
+w 0 copper m/e168 m/e169
+w 0 copper m/e165 m/e166
+w 0 copper m/e125 m/e126
+w 0 copper m/e145 m/e146
+w 0 copper m/e166 m/e167
+w 0 copper m/e164 m/e165
+w 0 copper m/e120 m/e121
+w 0 copper m/e121 m/e122
+w 0 copper m/e122 m/e123
+w 0 copper m/e123 m/e124
+w 0 copper m/e124 m/e125
+w 0 copper m/e126 m/e127
+w 0 copper m/e127 m/e128
+w 0 copper m/e128 m/e129
+w 0 copper m/e129 m/e130
+w 0 copper m/e130 m/e131
+w 0 copper m/e131 m/e132
+w 0 copper m/e132 m/e133
+w 0 copper m/e133 m/e134
+w 0 copper m/e134 m/e135
+w 0 copper m/e135 m/e136
+w 0 copper m/e136 m/e137
+w 0 copper m/e137 m/e138
+w 0 copper m/e138 m/e139
+w 0 copper m/e139 m/e140
+w 0 copper m/e140 m/e141
+w 0 copper m/e141 m/e142
+w 0 copper m/e142 m/e143
+w 0 copper m/e143 m/e144
+w 0 copper m/e144 m/e145
+w 0 copper m/e146 m/e147
+w 0 copper m/e147 m/e148
+w 0 copper m/e148 m/e149
+w 0 copper m/e149 m/e150
+w 0 copper m/e150 m/e151
+w 0 copper m/e151 m/e152
+w 0 copper m/e152 m/e153
+w 0 copper m/e153 m/e154
+w 0 copper m/e154 m/e155
+w 0 copper m/e155 m/e156
+w 0 copper m/e156 m/e157
+w 0 copper m/e157 m/e158
+w 0 copper m/e158 m/e159
+w 0 copper m/e159 m/e160
+w 0 copper m/e160 m/e161
+w 0 copper m/e161 m/e162
+w 0 copper m/e162 m/e163
