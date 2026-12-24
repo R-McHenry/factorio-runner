@@ -483,6 +483,7 @@ from rg
   when have firearm-magazine >= 160
 {GUNS2}
 {GUNS3}
+  recipe @35,11 assembling-machine-1 small-electric-pole      # spares, against raids
 ]
 [ # more rounds at once, then the hands and pipes of the last benches: the arm lets go of the copper it holds, then iron alone
   when made gun-turret >= 32
