@@ -1,12 +1,11 @@
 # written by plans.py
 from s3
-[ # jellynut first: the ring has little left
-  paste out/s_open.fkp @0,0 ghosts
-  game --file lua/spider.lua go 301,-190
+[ # yumako close by, then iron and stone from the far stromatolites (a lake lies between: round by the jellynut hills)
+  game --file lua/spider.lua go 180,125
   at +25s
-  game --file lua/spider.lua go 301,-190
+  game --file lua/spider.lua go 180,125
   at +6s
-  game --file lua/pick.lua jellystem
+  game --file lua/pick.lua yumako-tree
   at +4m
   game --file lua/spi.lua
   game --file lua/spider.lua go 84,119
@@ -18,7 +17,7 @@ from s3
   game --file lua/spider.lua go 84,119
   at +6s
   game --file lua/unload.lua
-  at +2m
+  at +3m
   game --file lua/spider.lua go 301,-190
   at +25s
   game --file lua/spider.lua go 301,-190
@@ -46,43 +45,53 @@ from s3
   at +6s
   game --file lua/unload.lua
 ]
-[ # three more chambers
-  request @50,95 requester-chest iron-plate=100 electronic-circuit=20 landfill=3 nutrients=10 spoilage=170
+[ # six more chambers, then the breeding ends: the last eggs go into packs
+  paste out/nbloop.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  paste out/s_open.fkp @0,0 ghosts
+  request @50,95 requester-chest iron-plate=100 electronic-circuit=20 landfill=3 nutrients=10 spoilage=100
   game --file lua/putin.lua item=pentapod-egg n=3 at=51,99
-  at +1m
-  carry firearm-magazine 10 in @34,76
-  carry firearm-magazine 10 in @13,76
   ag: paste out/agri.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   i1: paste out/iron1.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   il: paste out/ironline.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
+  carry jellynut 60 in @20,94
+  when built ag
+  when built i1
+  decon 18,69,18,69
+  decon 26,69,26,69
+  game --file lua/putin.lua item=pentapod-egg n=3 at=51,99
+  at +10s
+  pu: paste out/pulp.fkp @0,0 ghosts
+  when built pu
   c1: paste out/copper1.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   cl: paste out/copperline.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
-  carry jellynut 60 in @20,94
   carry yumako 60 in @4,94
-  when built ag
-  when built i1
   when built c1
-  request @50,95 requester-chest iron-plate=100 electronic-circuit=20 landfill=3 stone=40
+  decon 19,75,19,75
+  decon 22,75,22,75
+  request @50,95 requester-chest iron-plate=50 electronic-circuit=20 landfill=3 steel-plate=20 spoilage=40
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   h9: paste fast-inserter @49,95 E ghosts
   when built h9
-  recipe @47,95 assembling-machine-1 stone-furnace
-  when made stone-furnace >= 18
-  request @50,95 requester-chest iron-plate=50 electronic-circuit=20 landfill=3 steel-plate=20 spoilage=40
+  recipe @47,95 assembling-machine-1 agricultural-tower
+  when made agricultural-tower >= 2
+  request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   h10: paste fast-inserter @49,95 E ghosts
   when built h10
-  recipe @47,95 assembling-machine-1 agricultural-tower
-  when made agricultural-tower >= 2
+  recipe @47,95 assembling-machine-1 iron-gear-wheel
+  paste out/w_gear.fkp @0,0 ghosts
+  recipe @51,99 assembling-machine-1 electronic-circuit
+  paste out/s_circ.fkp @0,0 ghosts
   at +1m
   save s4
 ]
@@ -91,67 +100,50 @@ from s3
   request @67,115 requester-chest iron-plate=100 spoilage=100
 ]
 research automation-2 engine advanced-material-processing fluid-handling oil-gathering plastics electric-energy-distribution-1
-gu: paste out/guard.fkp @0,0 ghosts
 [
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
-  at +60s
-  game --file lua/eggs.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
+  at +120s
+  game --file lua/pulse.lua
 ]
 end +45m

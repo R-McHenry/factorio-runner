@@ -61,9 +61,9 @@ plan("s3", "s2", [
 ], "22m")
 chamber = lambda n: [PUT("pentapod-egg", n, 51, 99)]
 plan("s4", "s3", [
-    block("iron and stone from the far stromatolites (a lake lies between: round by the jellynut hills)", go(301, -190), fetch(221, -199, "iron-stromatolite", 5, 1), go(301, -190), home(), unload(5)),
-    block("three more chambers", ["  paste out/s_open.fkp @0,0 ghosts"], ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, nutrients=10, spoilage=100), chamber(3), paste("agri", "ag"), paste("iron1", "i1"), paste("ironline", "il"), paste("copper1", "c1"), paste("copperline", "cl"),
-        ["  carry jellynut 60 in @20,94", "  carry yumako 60 in @4,94", "  when built ag", "  when built i1", "  when built c1"],
+    block("yumako close by, then iron and stone from the far stromatolites (a lake lies between: round by the jellynut hills)", fetch(180, 125, "yumako-tree", 4), home(), unload(3), go(301, -190), fetch(221, -199, "iron-stromatolite", 5, 1), go(301, -190), home(), unload(5)),
+    block("six more chambers, then the breeding ends: the last eggs go into packs", paste("nbloop"), ["  paste out/s_open.fkp @0,0 ghosts"], ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, nutrients=10, spoilage=100), chamber(3), paste("agri", "ag"), paste("iron1", "i1"), paste("ironline", "il"),
+        ["  carry jellynut 60 in @20,94", "  when built ag", "  when built i1", "  decon 18,69,18,69", "  decon 26,69,26,69"], chamber(3), ["  at +10s", "  pu: paste out/pulp.fkp @0,0 ghosts", "  when built pu"], paste("copper1", "c1"), paste("copperline", "cl"), ["  carry yumako 60 in @4,94"], ["  when built c1", "  decon 19,75,19,75", "  decon 22,75,22,75"],
         ask(50, 95, iron_plate=50, electronic_circuit=20, landfill=3, steel_plate=20, spoilage=40), rehand(49, 95, "E"), job(47, 95, "agricultural-tower", 2), ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 iron-gear-wheel", "  paste out/w_gear.fkp @0,0 ghosts", "  recipe @51,99 assembling-machine-1 electronic-circuit", "  paste out/s_circ.fkp @0,0 ghosts", "  at +1m", "  save s4"]),
     block("steel in the second smelter, spoilage as fuel", ask(67, 82, iron_ore=100, spoilage=100, wood=20), ask(67, 115, iron_plate=100, spoilage=100)),
     ["research automation-2 engine advanced-material-processing fluid-handling oil-gathering plastics electric-energy-distribution-1"],

@@ -123,3 +123,5 @@ for i, x in enumerate((22, 26)): l = Lay(f"iron{i + 1}"); ore_chamber(l, x, R, "
 for i, x in enumerate((6, 10, 14)): l = Lay(f"copper{i + 1}"); ore_chamber(l, x, R, "copper"); l.poles(); l.save()
 l = Lay("guard"); l.put("gun-turret", 34, 76); l.put("gun-turret", 13, 76); l.save()      # eggs that are left lying hatch
 l = Lay("tap"); l.put(IN, 31, 77, "S", **filt("nutrients"), **when("nutrients", "<", 25)); l.put(SC, 31, 76, **ask(nutrients=1)); l.poles(); l.save()      # a few nutrients off the ring for the bench that makes chambers
+l = Lay("nbloop"); l.put(FI, 10, 74, "W", **filt("nutrients")); l.belt((11, 74), (11, 76)); l.put(FI, 10, 75, "E", **filt("nutrients")); l.put(IN, 11, 77, "N", **filt("spoilage")); l.poles(); l.save()      # the nutrient chamber feeds itself first
+l = Lay("pulp"); l.put(BC, 18, 69, over=True, recipe="yumako-processing"); l.put(BC, 26, 69, over=True, recipe="jellynut-processing"); l.save()      # half again as much out of every fruit, seeds too

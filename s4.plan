@@ -1,6 +1,23 @@
 # written by plans.py
 from s3
-[ # iron and stone from the far stromatolites (a lake lies between: round by the jellynut hills)
+[ # yumako close by, then iron and stone from the far stromatolites (a lake lies between: round by the jellynut hills)
+  game --file lua/spider.lua go 180,125
+  at +25s
+  game --file lua/spider.lua go 180,125
+  at +6s
+  game --file lua/pick.lua yumako-tree
+  at +4m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +3m
   game --file lua/spider.lua go 301,-190
   at +25s
   game --file lua/spider.lua go 301,-190
@@ -28,7 +45,9 @@ from s3
   at +6s
   game --file lua/unload.lua
 ]
-[ # three more chambers
+[ # six more chambers, then the breeding ends: the last eggs go into packs
+  paste out/nbloop.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
   paste out/s_open.fkp @0,0 ghosts
   request @50,95 requester-chest iron-plate=100 electronic-circuit=20 landfill=3 nutrients=10 spoilage=100
   game --file lua/putin.lua item=pentapod-egg n=3 at=51,99
@@ -38,15 +57,23 @@ from s3
   game --file lua/wireup.lua surface=gleba
   il: paste out/ironline.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
+  carry jellynut 60 in @20,94
+  when built ag
+  when built i1
+  decon 18,69,18,69
+  decon 26,69,26,69
+  game --file lua/putin.lua item=pentapod-egg n=3 at=51,99
+  at +10s
+  pu: paste out/pulp.fkp @0,0 ghosts
+  when built pu
   c1: paste out/copper1.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   cl: paste out/copperline.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
-  carry jellynut 60 in @20,94
   carry yumako 60 in @4,94
-  when built ag
-  when built i1
   when built c1
+  decon 19,75,19,75
+  decon 22,75,22,75
   request @50,95 requester-chest iron-plate=50 electronic-circuit=20 landfill=3 steel-plate=20 spoilage=40
   when robots construction idle >= 15
   decon 49,95,49,95
