@@ -1,0 +1,3 @@
+-- labs.lua: what the labs hold in all, and how many labs have none of a pack; packs in the network
+local s=game.surfaces.nauvis local L=s.find_entities_filtered{name="lab",force="player"} local o={} for _,p in pairs{"automation","logistic","chemical","military","production","utility","space"} do local n=p.."-science-pack" local t,z=0,0 for _,l in pairs(L) do local c=l.get_item_count(n) t=t+c if c==0 then z=z+1 end end local st=0 for _,k in pairs(game.forces.player.logistic_networks.nauvis or {}) do st=st+k.get_item_count(n) end o[#o+1]=p.." "..t.." (none in "..z..") net "..st end rcon.print(#L.." labs: "..table.concat(o," | "))
+local q={} for _,t in pairs(game.forces.player.research_queue) do q[#q+1]=t.name end rcon.print("queue "..table.concat(q," "))
