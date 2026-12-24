@@ -135,7 +135,7 @@ if __name__ == "__main__":
     print("genome", len(s), "characters")
     if len(sys.argv) < 2:
         raise SystemExit
-    minutes, R = int(sys.argv[1]), 3
+    minutes, R = int(sys.argv[1]), 4
     g = G("rep", fresh=True)
     fields = " ".join(f"o('{n}',{x},{y},{w},{h})" for n, v in ORE.items() for x, y, w, h in sorted(set(v)))
     g.lua(f"""local F=game.forces.player F.research_all_technologies() game.map_settings.pollution.enabled=false
@@ -147,7 +147,7 @@ if __name__ == "__main__":
     print(g.lua(f"""local S=game.surfaces.tiled local i=game.create_inventory(1) i[1].import_stack(table.concat(_G.T))
       local m=i[1].build_blueprint{{surface=S,force='player',position={{.5,.5}},build_mode=defines.build_mode.forced,raise_built=true}}
       for pass=1,3 do for _,q in pairs(m) do if q.valid then q.silent_revive{{raise_revive=true}} end end end
-      local w=0 for _,t in pairs(S.find_tiles_filtered{{area={{{{-170,-170}},{{170,170}}}},collision_mask='water_tile'}}) do w=w+1 end
+      local w=0 for _,t in pairs(S.find_tiles_filtered{{area={{{{-220,-220}},{{220,220}}}},collision_mask='water_tile'}}) do w=w+1 end
       S.create_entity{{name='electric-energy-interface',position={{-2,-11}},force='player'}}
       local r=S.find_entities_filtered{{name='roboport'}}[1] r.insert{{name='construction-robot',count=150}} r.insert{{name='logistic-robot',count=350}}
       F=game.forces.player F.worker_robots_speed_modifier=2 F.worker_robots_storage_bonus=3

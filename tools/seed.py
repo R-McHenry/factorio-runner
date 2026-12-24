@@ -67,11 +67,11 @@ BENCHES = [  # want, need, first recipe, slots of the chest. All recipes of one 
     ({}, {"copper-plate": 50}, "copper-cable", 1),                                                          # 1 until the cable works stands
     ({}, {"iron-plate": 30, "copper-cable": 90}, "electronic-circuit", 1),                                  # 2
     ({"assembling-machine-1": 9, "electric-mining-drill": 8, "inserter": 30, "blueprint-deployer": 3},
-     {"iron-plate": 60, "iron-gear-wheel": 40, "electronic-circuit": 30}, "assembling-machine-1", 12),      # 3
+     {"iron-plate": 60, "iron-gear-wheel": 40, "electronic-circuit": 30}, "assembling-machine-1", 24),      # 3
     ({}, {"iron-plate": 30, "iron-gear-wheel": 30}, "transport-belt", 2),                                   # 4
     ({}, {"copper-plate": 20, "iron-gear-wheel": 20}, "automation-science-pack", 1),                        # 5 until the packs organ runs
     ({"constant-combinator": 4, "decider-combinator": 4, "area-scanner": 4, "arithmetic-combinator": 1},
-     {"electronic-circuit": 20, "copper-cable": 30}, "arithmetic-combinator", 12),                          # 6
+     {"electronic-circuit": 20, "copper-cable": 30}, "arithmetic-combinator", 24),                          # 6
     ({}, {"iron-plate": 10, "iron-gear-wheel": 10, "inserter": 10}, "long-handed-inserter", 1),             # 7
     ({}, {"stone": 50}, "stone-furnace", 1),                                                                # 8 until the kiln at the quarry stands
     ({}, {"iron-gear-wheel": 20, "electronic-circuit": 20, "transport-belt": 8}, "lab", 1),                 # 9
@@ -218,7 +218,7 @@ def parts():
     mk.poles((8, 56), start=(4, 51))
     for n, (x, rec) in enumerate(((5, "iron-gear-wheel"), (9, "iron-stick"))):
         mk.add(f"m{n}", "assembling-machine-1", x, 55, recipe=rec)
-        mk.add(f"i{n}", "fast-inserter", x + 1, 54, N), mk.add(f"o{n}", "inserter", x + 1, 58, N)
+        mk.add(f"i{n}", "fast-inserter", x + 1, 54, N), mk.add(f"o{n}", "inserter", x + 1, 58, N, **stock_below(rec, 200))
         chest(mk, f"c{n}", x + 1, 59, rec, 2)
     cw = part("cablemaker")
     cw.add("b0", M, 0, 23, again=True), cw.add("p", M, 4, 26), cw.copper("b0", "p")
@@ -247,7 +247,7 @@ def parts():
     wf.add("tp", M, 11, 33, again=True), wf.copper("tp", "w_pa")
     wf.run("head", [(12, 36), (13, 36)])
     wf.run("out", [(13, 37), (13, 38)])
-    wf.add("ci", "fast-inserter", 13, 39, N), chest(wf, "cc", 13, 40, "electronic-circuit", 4)
+    wf.add("ci", "fast-inserter", 13, 39, N, **stock_below("electronic-circuit", 500)), chest(wf, "cc", 13, 40, "electronic-circuit", 4)
     f = part("packs")
     c, o, _ = flower(6, linked=False)
     f.merge(c, 22, 36, "f_")
