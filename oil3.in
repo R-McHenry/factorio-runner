@@ -69,13 +69,46 @@ from rg
   at +10s
   paste out/t51.fkp @0,0 force
 ]
-[ # basic oil is short of gas: sulfur stops at what the first packs want, circuits get the rest until the cracking runs
-  when made sulfur >= 140
+[ # gas is short until the pumps have their modules: sulfur comes in portions, fifty for a hundred packs, and circuits get the rest
+  when made sulfur >= 130
   remove 10,-50,10,-50
-  when research advanced-oil-processing
-  paste out/rctap.fkp @0,0 ghosts
-  at +90s
+  when made chemical-science-pack >= 80
   paste out/sulhand.fkp @0,0 ghosts
+  when made sulfur >= 180
+  remove 10,-50,10,-50
+  when made chemical-science-pack >= 180
+  paste out/sulhand.fkp @0,0 ghosts
+  when made sulfur >= 230
+  remove 10,-50,10,-50
+  when made chemical-science-pack >= 280
+  paste out/sulhand.fkp @0,0 ghosts
+  when made sulfur >= 280
+  remove 10,-50,10,-50
+  when made chemical-science-pack >= 380
+  paste out/sulhand.fkp @0,0 ghosts
+  when made sulfur >= 330
+  remove 10,-50,10,-50
+  when made chemical-science-pack >= 480
+  paste out/sulhand.fkp @0,0 ghosts
+  when made sulfur >= 380
+  remove 10,-50,10,-50
+  when made chemical-science-pack >= 580
+  paste out/sulhand.fkp @0,0 ghosts
+  when made sulfur >= 430
+  remove 10,-50,10,-50
+  when made chemical-science-pack >= 680
+  paste out/sulhand.fkp @0,0 ghosts
+  when made sulfur >= 480
+  remove 10,-50,10,-50
+  when made chemical-science-pack >= 780
+  paste out/sulhand.fkp @0,0 ghosts
+  when made sulfur >= 530
+  remove 10,-50,10,-50
+  when made chemical-science-pack >= 880
+  paste out/sulhand.fkp @0,0 ghosts
+]
+[ when research advanced-oil-processing
+  paste out/rctap.fkp @0,0 ghosts
 ]
 [ # poles enough
   when made small-electric-pole >= 300
