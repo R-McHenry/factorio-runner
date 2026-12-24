@@ -318,7 +318,7 @@ def copper2():
     mine(39,pitch(-49,4),E,-49,-36,'copper-ore'); w.b(-35,39,N,7)
     w.ins(157,12,S); w.put('iron-chest',157,13); PULL.append((157,13,'advanced-circuit'))
 NORTH=[(10,-44),(34,-44),(58,-40),(-14,-40),(82,-40),(106,-40),(130,-40),(154,-40),(178,-40)]
-RING2=[(194,-22),(194,4),(194,32),(-44,-6),(-46,12),(-44,50),(170,42),(146,42),(124,60),(-28,93),(-4,93),(20,90),(44,90),(68,90),(92,88),(112,80)]
+RING2=[(194,-22),(194,32),(-44,-6),(-46,12),(-44,50),(170,42),(146,42),(124,60),(-28,93),(-4,93),(20,90),(44,90),(68,90),(92,88),(112,80)]
 GUNS=[]
 def stands(name,places):
     '''four gun turrets a stand, on the free ground nearest to each place'''
@@ -333,26 +333,55 @@ def taps2():
     """more plates for the workshop: fast hands off the second iron lane"""
     w.begin('taps2')
     for x in (32,34,36): w.ins(x,BUS['fe2']-1,N,'fast-inserter'); w.put('passive-provider-chest',x,BUS['fe2']-2,bar=21)
-WET={}
+def ports9():
+    """new roboports from the workshop: the iron rows again, the south-east, the rocket works"""
+    w.begin('ports9')
+    for x,y in PORTS9: w.reserved-=box(x,y,x+3,y+3); w.put("roboport",x,y)
+PORTS9=[(-16,48),(170,12),(186,38),(146,48),(232,20)]
+S9=[lambda:(ports9(),w.poles(SP)),lambda:(taps2(),w.poles(SP))]
+PRE.append(S9)
+WETP={}                                             # recipe -> machine corners of the wet workshop
 def advoil():
-    """advanced processing: water in, heavy and light out, cracking, lubricant, solid fuel and rocket fuel"""
+    """advanced processing: heavy and light cracked by overflow, solid fuel and rocket fuel, and the wet workshop (concrete, electric engines) fed by hand"""
     w.begin('advoil')
-    w.pipe([(28,-1),(x_:=OX[0]-1,OY+3)],'water')
-    w.pipe([(x-1,OY+3) for x in OX],'water')
-    Y=-38
-    C=[('heavy-oil-cracking',10),('light-oil-cracking',20),('light-oil-cracking',25),('light-oil-cracking',30)]
-    for r,x in C:
-        w.put('chemical-plant',x,Y,N,recipe=r); a,b=('heavy','light') if r[0]=='h' else ('light','gas')
-        w.fport(x,Y-1,'water'); w.fport(x+2,Y-1,a); w.fport(x,Y+3,b); w.fport(x+2,Y+3,b)
-    w.put('chemical-plant',15,Y,N,recipe='lubricant'); w.fport(15,Y-1,'heavy'); w.fport(17,Y-1,'heavy'); w.fport(15,Y+3,'lube'); w.fport(17,Y+3,'lube')
-    for i,x in enumerate((36,41,46)):
-        f='light' if i<2 else 'gas'
-        w.put('chemical-plant',x,Y,N,recipe='solid-fuel-from-light-oil' if i<2 else 'solid-fuel-from-petroleum-gas'); w.fport(x,Y-1,f); w.fport(x+2,Y-1,f+'x'); w.ins(x+1,Y+3,S)
-    for x in (52,56,60,64):
-        asm(x,-32,'rocket-fuel','assembling-machine-2',d=S); w.ins(x,-33,S); w.fport(x+1,-29,'light'); w.ins(x+2,-29,S,'long-handed-inserter')
-    w.b(36,-34,E,31); w.b(52,-27,E,15)
-    # two tanks, light and heavy
-    w.put('storage-tank',4,-34,N); w.put('storage-tank',30,-32,N)
+    for x in OX: w.occ[(x,OY)]['recipe']='advanced-oil-processing'
+    Y=-36
+    P=[('heavy-oil-cracking',14,'water','heavy','light'),('light-oil-cracking',22,'water','light','gas'),('light-oil-cracking',29,'water','light','gas')]
+    for r,x,a,b,c in P:
+        w.put('chemical-plant',x,Y,N,recipe=r); w.fport(x,Y-1,a); w.fport(x+2,Y-1,b); w.fport(x,Y+3,c); w.fport(x+2,Y+3,'no'+str(x))
+    Z=-33
+    for i,x in enumerate((40,44)):
+        w.put('chemical-plant',x,Z,N,recipe='solid-fuel-from-light-oil'); w.fport(x,Z-1,'light'); w.fport(x+2,Z-1,'nol'+str(x)); w.ins(x+1,Z+3,S)
+    # rocket fuel: solid fuel on a belt under the plants, the fuel on the belt under that
+    w.b(40,Z+4,E,19)
+    for x in (48,52,56): asm(x,Z,'rocket-fuel','assembling-machine-2'); w.fport(x+1,Z-1,'light'); w.ins(x,Z+3,N); w.ins(x+2,Z+3,S,'long-handed-inserter')
+    w.b(48,Z+5,E,12)
+    # the wet workshop
+    for x,r,f in ((-2,'electric-engine-unit','lube'),(3,'electric-engine-unit','lube'),(-2,'concrete','water')):
+        y=-36 if f=='lube' else -26
+        asm(x,y,r,'assembling-machine-2'); w.fport(x+1,y-1,f); w.ins(x+1,y+3,S); w.put('passive-provider-chest',x+1,y+4,bar=11); WETP.setdefault(r,[]).append((x,y))
+    w.put('chemical-plant',8,Y,N,recipe='lubricant'); w.fport(8,Y-1,'heavy'); w.fport(10,Y-1,'nolu'); w.fport(8,Y+3,'lube'); w.fport(10,Y+3,'nolv')
+def advoil_nets():
+    w.reserved|={(41,OY-4),(42,OY-4)}
     w.pipe([(x-2,OY-3) for x in OX],'heavy'); w.pipe([(x,OY-3) for x in OX],'light')
-    w.pipe([(14,OY-3),(12,Y-1),(15,Y-1)],'heavy')
-    w.pipe([(16,OY-3),(10,Y+3)],'light')
+    w.pipe([(14,OY-3),(16,-37),(8,-37)],'heavy')
+    w.pipe([(16,OY-3),(14,-33)],'light'); w.pipe([(24,OY-3),(24,-37),(31,-37)],'light'); w.pipe([(31,-37),(40,-34),(44,-34),(49,-34),(53,-34),(57,-34)],'light')
+    w.pipe([(26,OY-3),(22,-33),(29,-33)],'gas')
+    w.pipe([(28,-1),(15,OY+3)],'water'); w.pipe([(x-1,OY+3) for x in OX],'water')
+    w.pipe([(15,OY+3),(14,-37),(22,-37),(29,-37)],'water')
+    w.pipe([(8,-33),(4,-37),(-1,-37)],'lube'); w.pipe([(8,-8),(-1,-27)],'water')
+    w.reserved-={(41,OY-4),(42,OY-4)}
+def works():
+    """structures over processing units, one belt of parts between them to the silo's hands; acid at the end of the sulfur"""
+    w.begin('works'); w.reserved={c for c in w.reserved if c[0]<196}
+    X=204
+    w.b(196,5,E,40)                                            # plastic | sulfur, far belt
+    w.b(X,6,E,17); 
+    for i in range(4):
+        x=X+4*i; asm(x,8,'low-density-structure','assembling-machine-2'); w.ins(x,7,S); w.ins(x+1,7,S,'long-handed-inserter'); w.ins(x+1,11,S)
+    w.b(X,12,E,17)
+    for i in range(3):
+        x=X+4*i; asm(x,14,'processing-unit','assembling-machine-2',d=S); w.ins(x+1,13,N); w.ins(x,17,N,'fast-inserter'); w.ins(x+2,17,N,'long-handed-inserter'); w.fport(x+1,17,'acid')
+    w.b(X,18,E,11); w.b(X,19,E,11)                             # circuits near, red circuits far
+    # acid plant
+    w.put('chemical-plant',231,7,N,recipe='sulfuric-acid')
