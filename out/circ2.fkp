@@ -1,0 +1,126 @@
+fkp 3 circ2
+e circ21 foundry -43,-74 S recipe=casting-iron
+e circ22 pipe -44,-77
+e circ23 pipe -43,-77
+e circ24 pipe -42,-77
+e circ25 fast-inserter -46,-74 E
+e circ26 fast-inserter -46,-73 E
+e circ27 transport-belt -47,-75 S
+e circ28 transport-belt -47,-74 S
+e circ29 transport-belt -47,-73 S
+e circ210 transport-belt -47,-72 S
+e circ211 transport-belt -47,-71 S
+e circ212 transport-belt -47,-70 S
+e circ213 transport-belt -47,-69 S
+e circ214 transport-belt -47,-68 S
+e circ215 transport-belt -47,-67 S
+e circ216 transport-belt -47,-66 S
+e circ217 transport-belt -47,-65 S
+e circ218 transport-belt -47,-64 W
+e circ219 transport-belt -48,-64 W
+e circ220 transport-belt -49,-64 W
+e circ221 transport-belt -50,-64 W
+e circ222 transport-belt -51,-64 W
+e circ223 transport-belt -52,-64 W
+e circ224 transport-belt -53,-64 W
+e circ225 transport-belt -54,-64 W
+e circ226 transport-belt -55,-64 W
+e circ227 transport-belt -56,-64 W
+e circ228 transport-belt -57,-64 W
+e circ229 transport-belt -58,-64 W
+e circ230 transport-belt -59,-64 W
+e circ231 transport-belt -60,-64 W
+e circ232 transport-belt -61,-64 W
+e circ233 transport-belt -62,-64 W
+e circ234 transport-belt -63,-64
+e circ235 transport-belt -63,-65
+e circ236 transport-belt -63,-66
+e circ237 transport-belt -63,-67
+e circ238 transport-belt -63,-68
+e circ239 transport-belt -63,-69
+e circ240 transport-belt -63,-70
+e circ241 transport-belt -63,-71
+e circ242 transport-belt -63,-72
+e circ243 transport-belt -63,-73
+e circ244 foundry -55,-72 S recipe=casting-copper-cable
+e circ245 pipe -56,-75
+e circ246 pipe -55,-75
+e circ247 pipe -54,-75
+e circ248 assembling-machine-2 -50,-72 recipe=electronic-circuit
+e circ249 assembling-machine-2 -60,-72 recipe=electronic-circuit
+e circ250 assembling-machine-2 -55,-67 recipe=electronic-circuit
+e circ251 fast-inserter -52,-73 W
+e circ252 fast-inserter -52,-71 W
+e circ253 fast-inserter -58,-73 E
+e circ254 fast-inserter -58,-71 E
+e circ255 fast-inserter -54,-69
+e circ256 fast-inserter -56,-69
+e circ257 fast-inserter -48,-72 E
+e circ258 fast-inserter -62,-72 W
+e circ259 fast-inserter -55,-65 S
+e circ260 fast-inserter -50,-70 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e circ261 passive-provider-chest -50,-69
+e circ262 fast-inserter -60,-70 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e circ263 passive-provider-chest -60,-69
+e circ264 fast-inserter -53,-67 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e circ265 passive-provider-chest -52,-67
+e circ266 medium-electric-pole -46,-71
+e circ267 medium-electric-pole -48,-74
+e circ268 medium-electric-pole -52,-72
+e circ269 medium-electric-pole -52,-69
+e circ270 medium-electric-pole -58,-72
+e circ271 medium-electric-pole -62,-70
+e circ272 medium-electric-pole -57,-66
+e circ273 pipe -50,-43
+e circ274 pipe -50,-44
+e circ275 pipe -50,-45
+e circ276 pipe-to-ground -50,-46 S
+e circ277 pipe-to-ground -50,-56
+e circ278 pipe-to-ground -50,-57 S
+e circ279 pipe-to-ground -50,-67
+e circ280 pipe-to-ground -50,-68 S
+e circ281 pipe-to-ground -50,-78
+e circ282 pipe -50,-79
+e circ283 pipe -49,-79
+e circ284 pipe -48,-79
+e circ285 pipe -47,-79
+e circ286 pipe -46,-79
+e circ287 pipe -45,-79
+e circ288 pipe -44,-79
+e circ289 pipe -43,-79
+e circ290 pipe -43,-78
+e circ291 pipe -56,-43
+e circ292 pipe -55,-43
+e circ293 pipe -54,-43
+e circ294 pipe -53,-43
+e circ295 pipe-to-ground -53,-44 S
+e circ296 pipe-to-ground -53,-54
+e circ297 pipe-to-ground -53,-55 S
+e circ298 pipe-to-ground -53,-65
+e circ299 pipe-to-ground -53,-66 S
+e circ2100 pipe-to-ground -53,-76
+e circ2101 pipe -53,-77
+e circ2102 pipe -54,-77
+e circ2103 pipe -55,-77
+e circ2104 pipe -55,-76
+e circ2105 medium-electric-pole -62,-55
+e circ2106 medium-electric-pole -62,-63
+e ports5 medium-electric-pole -56,-60
+e ports6 medium-electric-pole -59,-60
+e metal2148 medium-electric-pole -38,-69
+e metal2152 medium-electric-pole -55,-51
+w 0 copper circ269 circ268
+w 0 copper circ267 circ266
+w 0 copper circ2106 ports6
+w 0 copper circ268 circ267
+w 0 copper circ271 circ270
+w 0 copper circ272 circ269
+w 0 copper circ2105 ports6
+w 0 copper circ2106 circ272
+w 0 copper circ270 circ268
+w 0 copper circ272 ports5
+w 0 copper circ269 circ266
+w 0 copper circ2106 ports5
+w 0 copper circ2105 ports5
+w 0 copper circ2105 metal2152
+w 0 copper circ266 metal2148

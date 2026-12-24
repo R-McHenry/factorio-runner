@@ -312,3 +312,14 @@ def hopway(site, a, b, keep=(), bend=6, box=(-129, -249, 199, 129), first=None, 
 def hoproad(L, R):
     for ent, x, y, d, ug in R: L.add(ent, x, y, d, **({"ug": ug} if ug else {}))
     return len(R)
+def pipehop(L, a, b, **k):
+    """a pipe from a to b that dives under what is in the way and stays off other pipes (they would join). a and b are free cells beside what they are to join"""
+    site = L.site; D = [(1, 0), (0, 1), (-1, 0), (0, -1)]; near = set()
+    for (x, y), e in site.cells.items():
+        if str(e).startswith(("pipe@", "pipe-to-ground@", "foundry@", "chemical-plant@", "pumpjack@", "steam-turbine@", "oil-refinery@", "storage-tank@")) : near |= {(x + u, y + v) for u, v in D}
+    near -= {a, b}; R = hopway(site, a, b, keep=near, reach=10, fee=3, bend=2, **k)
+    F = {E: W, W: E, N: S, S: N}
+    for ent, x, y, d, ug in R:
+        if ug: L.add("pipe-to-ground", x, y, F[d] if ug == "in" else d)
+        else: L.add("pipe", x, y)
+    return len(R)

@@ -543,6 +543,21 @@ hub(h, x, y, {"electronic-circuit": 200, "advanced-circuit": 40, "plastic-bar": 
 h.pipe(x, y - 5, x, y - 5); p = way(site, (x - 5, y), (x - 1, y - 5), fluid=True); main(h, p)
 tube(h, (x + 1, y - 5), (51, -35))          # off the acid main
 polechain(h, (43, -22), (x - 2, y - 2)) if 0 else None; h.write()
+# -- 34g: the circuit works once more, mirrored, north of the second metal works
+def circuits2(C, DY):
+    h = site.layer("circ2"); F = {"E": "W", "W": "E", "N": "N", "S": "S"}; V = lambda *c: [(C - x, y + DY) for x, y in c]
+    def add(e, x, y, d="N", **k): h.add(e, C - x, y + DY, F[d], **k)
+    add("foundry", 4, -46, "S", recipe="casting-iron"); h.line("pipe", C - 5, -49 + DY, C - 3, -49 + DY)
+    add("fast-inserter", 7, -46, "W"); add("fast-inserter", 7, -45, "W"); h.belt(V((8, -47), (8, -36), (24, -36), (24, -45)))
+    add("foundry", 16, -44, "S", recipe="casting-copper-cable"); h.line("pipe", C - 17, -47 + DY, C - 15, -47 + DY)
+    for x, y in ((11, -44), (21, -44), (16, -39)): add("assembling-machine-2", x, y, recipe="electronic-circuit")
+    for x, y, d in ((13, -45, "E"), (13, -43, "E"), (19, -45, "W"), (19, -43, "W"), (15, -41, "N"), (17, -41, "N"), (9, -44, "W"), (23, -44, "E"), (16, -37, "S")): add("fast-inserter", x, y, d)
+    for x, y, d, cx, cy in ((11, -42, "N", 11, -41), (21, -42, "N", 21, -41), (14, -39, "E", 13, -39)): add("fast-inserter", x, y, d, **below("electronic-circuit", 4000)); add("passive-provider-chest", cx, cy)
+    for x, y in ((7, -43), (9, -46), (13, -44), (13, -41), (19, -44), (23, -42), (18, -38)): h.pole(C - x, y + DY)
+    print("    circ2 iron", pipehop(h, (-50, -43), (C - 4, -50 + DY)), "copper", pipehop(h, (-56, -43), (C - 16, -48 + DY)))
+    polechain(h, (-62, -46), (C - 23, -42 + DY)); h.write()
+circuits2(-39, -28)
+# (played by hand: the belts at -34,80 and -33,79 taken up. The south road entered -33,80 from the side and filled one lane; without its dead neighbours it is a curve and fills both)
 # -- 34d: and a second row on the calcite, where it is rich
 c = site.layer("calc3")
 for k in range(7): c.add("electric-mining-drill", 161 + 3 * k, 80, "S"); c.add("electric-mining-drill", 161 + 3 * k, 84, "N")
