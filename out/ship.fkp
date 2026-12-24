@@ -1,17 +1,17 @@
 fkp 3 ship
-w 0 copper e0 e104
-w 0 copper e104 e105
-w 0 copper e103 e106
-w 0 copper e106 e107
-w 0 copper e104 e108
-w 0 copper e105 e108
-w 0 copper e104 e109
-w 0 copper e0 e110
-w 0 copper e104 e111
-w 0 copper e105 e111
-w 0 copper e108 e111
-w 0 copper e103 e112
-w 0 copper e110 e112
+w 0 copper e0 e112
+w 0 copper e112 e113
+w 0 copper e112 e114
+w 0 copper e113 e115
+w 0 copper e115 e116
+w 0 copper e0 e117
+w 0 copper e111 e117
+w 0 copper e115 e117
+w 0 copper e113 e118
+w 0 copper e112 e119
+w 0 copper e115 e120
+w 0 copper e116 e120
+w 0 copper e117 e120
 e e0 medium-electric-pole -2,-5
 e e1 inserter -3,-5 S
 e e2 gun-turret -3,-6
@@ -22,106 +22,114 @@ e e6 gun-turret 1,-6
 e e7 inserter 3,-5 S
 e e8 gun-turret 3,-6
 e e9 inserter -3,4
-e e10 gun-turret -3,6 S
+e e10 gun-turret -3,6
 e e11 inserter -1,4
-e e12 gun-turret -1,6 S
+e e12 gun-turret -1,6
 e e13 inserter 1,4
-e e14 gun-turret 1,6 S
+e e14 gun-turret 1,6
 e e15 inserter 3,4
-e e16 gun-turret 3,6 S
+e e16 gun-turret 3,6
 e e17 inserter -5,-3 E
 e e18 gun-turret -6,-3 W
 e e19 inserter 4,-3 W
 e e20 gun-turret 5,-3 E
 e e21 cargo-bay -6,2
-e e22 cargo-bay 6,2
-e e23 solar-panel -13,-4
-e e24 solar-panel -13,-1
-e e25 solar-panel -13,2
-e e26 solar-panel -10,-4
-e e27 solar-panel -10,-1
-e e28 solar-panel -10,2
-e e29 solar-panel 9,-4
-e e30 solar-panel 9,-1
-e e31 solar-panel 9,2
-e e32 solar-panel 12,-4
-e e33 solar-panel 12,-1
-e e34 solar-panel 12,2
-e e35 asteroid-collector -11,9 W chunk-filter='[{"index":1,"name":"metallic-asteroid-chunk"}]'
-e e36 inserter -9,9 W
-e e37 crusher -7,9 E recipe=metallic-asteroid-crushing
-e e38 inserter -5,9 W
-e e39 inserter -7,7 S filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e e40 asteroid-collector 11,9 E chunk-filter='[{"index":1,"name":"carbonic-asteroid-chunk"}]'
-e e41 inserter 9,9 E
-e e42 crusher 7,9 E recipe=carbonic-asteroid-crushing
-e e43 inserter 5,9 E
-e e44 inserter 7,7 S filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e e45 asteroid-collector -11,14 W chunk-filter='[{"index":1,"name":"oxide-asteroid-chunk"}]'
-e e46 inserter -9,14 W
-e e47 crusher -7,14 E recipe=oxide-asteroid-crushing
-e e48 inserter -5,14 W
-e e49 inserter -7,15 filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
-e e50 chemical-plant -3,9 E recipe=thruster-oxidizer
-e e51 chemical-plant 3,9 W recipe=thruster-fuel
-e e52 chemical-plant -3,14 W recipe=ice-melting
-e e53 pipe -1,8
-e e54 pipe 0,8
-e e55 pipe 1,8
-e e56 pipe 0,9
-e e57 pipe 0,10
-e e58 pipe 0,11
-e e59 pipe 0,12
-e e60 pipe 0,13
-e e61 pipe -1,13
-e e62 thruster -5,20
-e e63 thruster 7,20
-e e64 storage-tank 8,14
-e e65 storage-tank 2,15 E
-e e66 pipe 5,10
-e e67 pipe 6,10
-e e68 pipe 7,10
-e e69 pipe 7,11
-e e70 pipe 7,12
-e e71 pipe 9,16
-e e72 pipe 9,17
-e e73 pipe 10,17
-e e74 pipe 10,18
-e e75 pipe 10,19
-e e76 pipe 10,20
-e e77 pipe 9,20
-e e78 pipe -5,10
-e e79 pipe-to-ground -5,11
-e e80 pipe-to-ground -5,16 S
-e e81 pipe -5,17
-e e82 pipe -4,17
-e e83 pipe -3,17
-e e84 pipe -2,17
-e e85 pipe -1,17
-e e86 pipe 0,17
-e e87 pipe 1,17
-e e88 pipe 4,18
-e e89 pipe 3,18
-e e90 pipe 2,18
-e e91 pipe 2,19
-e e92 pipe 2,20
-e e93 pipe 1,20
-e e94 pipe 0,20
-e e95 pipe -1,20
-e e96 pipe -2,20
-e e97 pipe -3,20
-e e98 pipe -3,18
-e e99 pipe 4,14
-e e100 pipe-to-ground 4,15
-e e101 pipe-to-ground 4,19 S
-e e102 pipe 4,20
-e e103 medium-electric-pole -15,-1
-e e104 medium-electric-pole 5,-2
-e e105 medium-electric-pole 6,6
-e e106 medium-electric-pole -10,6
-e e107 medium-electric-pole -7,12
-e e108 medium-electric-pole 0,5
-e e109 medium-electric-pole 14,-2
-e e110 medium-electric-pole -6,-5
-e e111 medium-electric-pole 7,5
-e e112 medium-electric-pole -14,-6
+e e22 inserter 4,1 E
+e e23 assembling-machine-2 6,1 recipe=firearm-magazine
+e e24 inserter 8,1 E
+e e25 electric-furnace 10,1
+e e26 inserter 12,1 E
+e e27 crusher 14,1 recipe=metallic-asteroid-crushing
+e e28 inserter 15,1 E
+e e29 asteroid-collector 17,1 E chunk-filter='[{"index":1,"name":"metallic-asteroid-chunk"}]'
+e e30 inserter 13,-1 S filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e e31 solar-panel -13,-4
+e e32 solar-panel -13,-1
+e e33 solar-panel -13,2
+e e34 solar-panel -10,-4
+e e35 solar-panel -10,-1
+e e36 solar-panel -10,2
+e e37 solar-panel 9,-4
+e e38 solar-panel 12,-4
+e e39 solar-panel 9,-7
+e e40 solar-panel 12,-7
+e e41 solar-panel 10,5
+e e42 solar-panel 13,5
+e e43 asteroid-collector -11,9 W chunk-filter='[{"index":1,"name":"metallic-asteroid-chunk"}]'
+e e44 inserter -9,9 W
+e e45 crusher -7,9 E recipe=metallic-asteroid-crushing
+e e46 inserter -5,9 W
+e e47 inserter -7,7 S filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e e48 asteroid-collector 11,9 E chunk-filter='[{"index":1,"name":"carbonic-asteroid-chunk"}]'
+e e49 inserter 9,9 E
+e e50 crusher 7,9 E recipe=carbonic-asteroid-crushing
+e e51 inserter 5,9 E
+e e52 inserter 7,7 S filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e e53 asteroid-collector -11,14 W chunk-filter='[{"index":1,"name":"oxide-asteroid-chunk"}]'
+e e54 inserter -9,14 W
+e e55 crusher -7,14 E recipe=oxide-asteroid-crushing
+e e56 inserter -5,14 W
+e e57 inserter -7,15 filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
+e e58 chemical-plant -3,9 E recipe=thruster-oxidizer
+e e59 chemical-plant 3,9 W recipe=thruster-fuel
+e e60 chemical-plant -3,14 W recipe=ice-melting
+e e61 pipe -1,8
+e e62 pipe 0,8
+e e63 pipe 1,8
+e e64 pipe 0,9
+e e65 pipe 0,10
+e e66 pipe 0,11
+e e67 pipe 0,12
+e e68 pipe 0,13
+e e69 pipe -1,13
+e e70 thruster -5,20
+e e71 thruster 7,20
+e e72 storage-tank 8,14
+e e73 storage-tank 2,15 E
+e e74 pipe 5,10
+e e75 pipe 6,10
+e e76 pipe 7,10
+e e77 pipe 7,11
+e e78 pipe 7,12
+e e79 pipe 9,16
+e e80 pipe 9,17
+e e81 pipe 10,17
+e e82 pipe 10,18
+e e83 pipe 10,19
+e e84 pipe 10,20
+e e85 pipe 9,20
+e e86 pipe -5,10
+e e87 pipe-to-ground -5,11
+e e88 pipe-to-ground -5,16 S
+e e89 pipe -5,17
+e e90 pipe -4,17
+e e91 pipe -3,17
+e e92 pipe -2,17
+e e93 pipe -1,17
+e e94 pipe 0,17
+e e95 pipe 1,17
+e e96 pipe 4,18
+e e97 pipe 3,18
+e e98 pipe 2,18
+e e99 pipe 2,19
+e e100 pipe 2,20
+e e101 pipe 1,20
+e e102 pipe 0,20
+e e103 pipe -1,20
+e e104 pipe -2,20
+e e105 pipe -3,20
+e e106 pipe -3,18
+e e107 pipe 4,14
+e e108 pipe-to-ground 4,15
+e e109 pipe-to-ground 4,19 S
+e e110 pipe 4,20
+e e111 medium-electric-pole -15,-1
+e e112 medium-electric-pole 6,-2
+e e113 medium-electric-pole 6,6
+e e114 medium-electric-pole 14,-1
+e e115 medium-electric-pole -2,7
+e e116 medium-electric-pole -7,12
+e e117 medium-electric-pole -6,-1
+e e118 medium-electric-pole 9,7
+e e119 medium-electric-pole 8,-9
+e e120 medium-electric-pole -4,7

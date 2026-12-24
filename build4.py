@@ -3,7 +3,7 @@ job('job_floor', R1, 'N', 'space-platform-foundation', 300, mach=A2, inn='fast-i
 job('job_coll', R4, 'E', 'asteroid-collector', 4, mach=A2); job('job_crush', R4, 'E', 'crusher', 3, mach=A2); job('job_efurn', R4, 'E', 'electric-furnace', 2, mach=A2)
 job('job_solar', R4, 'W', 'solar-panel', 10, mach=A2); job('job_pack', R4, 'S', 'space-platform-starter-pack', 1, mach=A2); job('job_pad', R4, 'S', 'cargo-landing-pad', 1, mach=A2)
 
-def space_file(name, ents, wires=()):
+def space_file(name, ents, extra=()):
     """a layout for a platform, hub at -4..3: entity lines, poles joined to every pole in reach; and the floor under it"""
     keys = {}; occ = {}; L = [f'fkp 3 {name}']; body = []; poles = []
     for i, (n, x, y, d, a) in enumerate(ents):
@@ -26,7 +26,7 @@ def space_file(name, ents, wires=()):
     for n, x, y, d, a in ents:
         if n == 'asteroid-collector': dx, dy = dict(N=(0, -1), E=(1, 0), S=(0, 1), W=(-1, 0))[d]; mouth |= {(x + dx * i + dy * j, y + dy * i + dx * j) for i in (1, 2, 3, 4) for j in (-1, 0, 1)}
     if any(c in occ and c in mouth and (occ[c] != 'asteroid-collector') for c in occ): print(name, 'MOUTH BLOCKED')
-    floor = set(occ) - mouth | {(a, b) for a in range(-5, 5) for b in range(-5, 5)}
+    floor = set(occ) - mouth | set(extra) | {(a, b) for a in range(-5, 5) for b in range(-5, 5)}
     while True:
         main = {(0, 0)}; st = [(0, 0)]
         while st:

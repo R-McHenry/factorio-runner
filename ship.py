@@ -1,15 +1,18 @@
 # ---- the ship: hold, guns fed by hands from the hold, two bays, three direct chains (chunk -> crusher -> chemical plant), two thrusters
-S = World('space.txt'); S.block |= {(x, y) for x in range(-60, 61) for y in range(-60, 61) if not (-15 <= x <= 14 and -9 <= y <= 24)}
+S = World('space.txt'); S.block |= {(x, y) for x in range(-60, 61) for y in range(-60, 61) if not (-15 <= x <= 21 and -9 <= y <= 24)}
 for x in range(-4, 4):
     for y in range(-4, 4): S.block.add((x, y))
 SA = lambda *a, **k: S.add('s', *a, **k)
 SA('medium-electric-pole', -2, -5)
 for x in (-3, -1, 1, 3): SA('inserter', x, -5, 'S'); SA('gun-turret', x, -6)                       # bow
-for x in (-3, -1, 1, 3): SA('inserter', x, 4, 'N'); SA('gun-turret', x, 6, 'S')
+for x in (-3, -1, 1, 3): SA('inserter', x, 4, 'N'); SA('gun-turret', x, 6)
 SA('inserter', -5, -3, 'E'); SA('gun-turret', -6, -3, 'W'); SA('inserter', 4, -3, 'W'); SA('gun-turret', 5, -3, 'E')
-SA('cargo-bay', -6, 2); SA('cargo-bay', 6, 2)
-for x in (-13, -10, 9, 12):
-    for y in (-4, -1, 2): SA('solar-panel', x, y)
+SA('cargo-bay', -6, 2)
+# magazines out of asteroids: east line straight into the hold
+SA('inserter', 4, 1, 'E'); SA(A2, 6, 1, recipe='firearm-magazine'); SA('inserter', 8, 1, 'E'); SA('electric-furnace', 10, 1); SA('inserter', 12, 1, 'E')
+SA('crusher', 14, 1, recipe='metallic-asteroid-crushing'); SA('inserter', 15, 1, 'E'); SA('asteroid-collector', 17, 1, 'E', **chunk('metallic')); SA('inserter', 13, -1, 'S', **filt('metallic-asteroid-chunk'))
+S.block |= {(13, -2), (14, -2), (15, -2)} | {(x, y) for x in (19, 20, 21) for y in (0, 1, 2)}
+for x, y in [(x, y) for x in (-13, -10) for y in (-4, -1, 2)] + [(9, -4), (12, -4), (9, -7), (12, -7), (10, 5), (13, 5)]: SA('solar-panel', x, y)
 def chain(y, sx, kind, recipe, up):
     """collector outside, crusher, plant towards the middle; sx = -1 west, 1 east; the crusher's returned chunk goes overboard"""
     o, i = ('W', 'E') if sx < 0 else ('E', 'W'); X = lambda k: k if sx > 0 else -k
@@ -36,6 +39,6 @@ SA('pipe', 4, 14); SA('pipe-to-ground', 4, 15, 'N'); SA('pipe-to-ground', 4, 19,
 SA('medium-electric-pole', -15, -1); S.autopole('s')
 print('ship poles', len(S.poles), 'unpowered', S.unpowered('s')); S.draw(-16, -9, 16, 24)
 SHIP = [(e['name'], e['x'], e['y'], e['d'], e['a']) for e in S.ents.values()]
-space_file('ship', SHIP)
+space_file('ship', SHIP, [(-5, y) for y in range(12, 16)] + [(4, y) for y in range(16, 19)])     # an underground needs floor above its whole way
 from collections import Counter
 print(Counter(e[0] for e in SHIP))

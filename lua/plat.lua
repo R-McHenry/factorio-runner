@@ -1,0 +1,6 @@
+-- every platform: state, place, schedule, fluids, hold
+local st={} for k,v in pairs(defines.space_platform_state) do st[v]=k end
+for _,p in pairs(game.forces.player.platforms) do local o={p.name,p.surface and p.surface.name or "-",st[p.state],"at "..(p.space_location and p.space_location.name or "space "..(p.distance and string.format("%.2f",p.distance) or "")),"v "..string.format("%.2f",p.speed),"w "..p.weight,"paused "..tostring(p.paused),"sched "..serpent.line(p.schedule and p.schedule.records and #p.schedule.records or 0)}
+if p.hub then o[#o+1]="hub "..math.floor(p.hub.health) for _,i in pairs(p.hub.get_inventory(defines.inventory.hub_main).get_contents()) do o[#o+1]=i.name.."="..i.count end
+local fl={} for _,e in pairs(p.surface.find_entities_filtered{type={"storage-tank","thruster"}}) do local t={} for n,a in pairs(e.get_fluid_contents()) do t[#t+1]=n:sub(10,13)..math.floor(a) end fl[#fl+1]=e.name:sub(1,3)..":"..table.concat(t,"/") end o[#o+1]=table.concat(fl," ")
+local n=0 for _,e in pairs(p.surface.find_entities_filtered{type="ammo-turret"}) do n=n+e.get_inventory(1).get_item_count() end o[#o+1]="rounds "..n.." guns "..p.surface.count_entities_filtered{type="ammo-turret"} end rcon.print(table.concat(o," ")) end

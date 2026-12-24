@@ -7,7 +7,7 @@
   game --file ../lua/ship_floor.lua surface=platform-1
   at +12m
   game --file ../lua/ship.lua surface=platform-1
-  at +40m
+  at +30m
   game --file platform.lua go name=ship to=vulcanus
 ]
-end +80m
+end +75m
