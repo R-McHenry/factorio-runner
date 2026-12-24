@@ -90,6 +90,11 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   {{mk('space-platform-foundation',90,hand='fast-inserter')}}
   {{mk('assembling-machine-2',4,hand='fast-inserter')}}
   {{mk('medium-electric-pole',12,hand='fast-inserter',copper_cable=40)}}
+  {{mk('construction-robot',20,hand='fast-inserter')}}
+  carry construction-robot 20 in @54,-36 --name steel-chest
+  at +1m
+  {{mk('construction-robot',20,hand='fast-inserter')}}
+  carry construction-robot 20 in @54,-36 --name steel-chest
   research efficiency-module stone-wall productivity-module logistics-2 utility-science-pack research-speed-3 speed-module
   when research space-platform
   {{mk('asteroid-collector',2)}}

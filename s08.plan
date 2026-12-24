@@ -164,6 +164,27 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste fast-inserter @18,29 N ghosts
   paste out/mk_medium-electric-pole_12.fkp @0,0 ghosts
   when have medium-electric-pole >= 12
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=10 flying-robot-frame=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 construction-robot
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_construction-robot_20.fkp @0,0 ghosts
+  when have construction-robot >= 20
+  carry construction-robot 20 in @54,-36 --name steel-chest
+  at +1m
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=10 flying-robot-frame=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 construction-robot
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_construction-robot_20.fkp @0,0 ghosts
+  when have construction-robot >= 20
+  carry construction-robot 20 in @54,-36 --name steel-chest
   research efficiency-module stone-wall productivity-module logistics-2 utility-science-pack research-speed-3 speed-module
   when research space-platform
   request @18,28 requester-chest copper-plate=40 iron-plate=60 processing-unit=20 electric-engine-unit=32 low-density-structure=80
