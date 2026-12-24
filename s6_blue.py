@@ -33,8 +33,7 @@ def ore_times(sec=100, load=240):
 def quick_load(st, wests=(True,)):
     """the hands from chest to wagon become fast ones"""
     for w in wests:
-        q = Plat(st, w)
-        for t in W1+W2: x, y = q.at(1, t); fk("upgrade", f"@{x},{y}", "inserter", "fast-inserter")
+        q = Plat(st, w); upgrade([q.at(1, t) for t in W1+W2])
 def blue_belt():
     """blue packs to the labs' second belt"""
     p = Plan("blue packs"); p.belt([(195, -47), (186, -47), (186, -45)]); return p

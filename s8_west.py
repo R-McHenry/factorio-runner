@@ -48,8 +48,7 @@ def cu_east():
     return p
 def quick_unload(st, wests=(True,)):
     for w in wests:
-        q = Plat(st, w)
-        for t in W1+W2: x, y = q.at(1, t); fk("upgrade", f"@{x},{y}", "inserter", "fast-inserter")
+        q = Plat(st, w); upgrade([q.at(1, t) for t in W1+W2])
 def trains8():
     p = Plan("trains 8")
     train(p, CU_FAR, "copper-ore", "Cu mine", "Cu smelter", cond=cond_load(0), group="Copper ore")

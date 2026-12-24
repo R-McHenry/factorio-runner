@@ -251,3 +251,7 @@ def take_plan(p, keep=()):
     """orders out exactly what a plan laid (same piece, place and heading), ghosts at once"""
     L = "{" + ",".join("{'%s',%g,%g,%d}" % (e["name"], e["position"]["x"], e["position"]["y"], e.get("direction", 0)) for e in p.ents if e["name"] not in keep) + "}"
     return lua(f"local k=0 for _,q in pairs({L}) do for _,e in pairs(S.find_entities_filtered{{area={{{{q[2]-.4,q[3]-.4}},{{q[2]+.4,q[3]+.4}}}},force=F}}) do if e.name=='entity-ghost' and e.ghost_name==q[1] then e.destroy() k=k+1 elseif e.name==q[1] and e.direction==q[4] and e.order_deconstruction(F) then k=k+1 end end end P(k)")
+def upgrade(pts, to="fast-inserter"):
+    """orders the hands on these tiles up to a better kind (the upgrade planner's order)"""
+    L = "{" + ",".join(f"{{{x}+.5,{y}+.5}}" for x, y in pts) + "}"
+    return lua(f"local n=0 for _,q in pairs({L}) do for _,e in pairs(S.find_entities_filtered{{position=q,type='inserter',force=F}}) do if e.name~='{to}' and e.order_upgrade{{target='{to}',force=F}} then n=n+1 end end end P('up',n)")
