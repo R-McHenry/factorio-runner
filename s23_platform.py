@@ -15,7 +15,7 @@ def pods():
 def ac_tap(n=600):
     p = Plan("advanced circuit tap"); p.ins(202, -33, W, "fast-inserter", **{**fl("advanced-circuit"), **K("advanced-circuit", n)}); p.chest(201, -33, "passive-provider-chest"); poles(p, [(202, -34)]); return p
 PL = "local pl for _,q in pairs(F.platforms) do pl=q end local s=pl.surface "
-KEEL_TILES = [(-5,-9,4,-6), (5,-5,7,6), (-8,-2,-6,3), (-5,5,4,7)]          # added to the hub's own 10x10
+KEEL_TILES = [(-5,-7,4,-6), (5,-5,7,6), (-8,-2,-6,3), (-5,5,4,7)]          # added to the hub's own 10x10
 KEEL = [  # name, top-left tile, way (0 N 4 E 8 S 12 W; hands: the raw way, that is where they take from), recipe
     ("asteroid-collector",-4,-8,0,None), ("asteroid-collector",1,-8,0,None), ("inserter",-3,-5,0,None), ("inserter",2,-5,0,None),
     ("assembling-machine-2",5,-5,0,"space-science-pack"), ("inserter",4,-4,12,None), ("inserter",4,-3,4,None),

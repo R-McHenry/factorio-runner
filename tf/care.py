@@ -65,7 +65,7 @@ def staff(x, y, items):
     """robots carry new robots into the roboport at x,y: {robot: how many more}"""
     m = ",".join(f"{{id={{name='{k}'}},items={{in_inventory={{{{inventory=defines.inventory.roboport_robot,stack={i+3},count={n}}}}}}}}}" for i, (k, n) in enumerate(items.items()))
     return lua(f"local e=S.find_entities_filtered{{name='roboport',position={{{x},{y}}},radius=3}}[1] if not e then P('no port') return end S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{m}}}}} P('asked')")
-FILT = {"Steel": ["steel-plate"], "West plates": ["copper-plate"], "Iron to steel": ["iron-plate"], "Plates to blue": ["iron-plate", "copper-plate"], "Plates to red-green": ["copper-plate"],
+FILT = {"Steel": ["steel-plate"], "West plates": ["iron-plate", "copper-plate"], "Iron to steel": ["iron-plate"], "Plates to blue": ["iron-plate", "copper-plate"], "Plates to red-green": ["iron-plate"],
         "Oil goods": ["plastic-bar", "sulfur"], "Iron ore": ["iron-ore"], "Copper ore": ["copper-ore"]}
 def wagon_filters():
     """each wagon's slots take only the train's own goods, so a stop for fuel does not fill it with coal"""
