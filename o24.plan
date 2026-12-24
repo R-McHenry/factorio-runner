@@ -1,0 +1,20 @@
+# O24: from 42h01: a raid of thirty came over the scattered north-west stands (o23's end is thrown away); one dense block there now, twenty rounds each
+from o23now
+game --file lua/ask.lua name=ship firearm-magazine:1000 space-platform-foundation:0 electric-furnace:0 copper-cable:400
+game --file lua/down.lua name=ship space-platform-foundation:78 electric-furnace:2
+paste out/guard2.fkp @0,0 ghosts
+game --file lua/only.lua -122,-60,150,60
+game --file lua/arm.lua x firearm-magazine=10 below=5
+[ at +2m
+  game --file lua/arm.lua x firearm-magazine=10 below=5
+  at +3m
+  game --file lua/arm.lua x firearm-magazine=10 below=5
+  at +5m
+  save o24a
+]
+on again repeat 15m when time > 10m do paste out/full1.fkp @0,0 ghosts
+on guard repeat 15m when time > 10m do paste out/guard2.fkp @0,0 ghosts
+on box repeat 15m when time > 10m do game --file lua/only.lua -122,-60,150,120
+on saver repeat 15m when time > 5m do save o24now
+on tour repeat 5m when time > 10m do game --file lua/arm.lua x firearm-magazine=10 below=5
+end +2400m

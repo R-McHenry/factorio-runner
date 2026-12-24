@@ -1,0 +1,28 @@
+# TEST BENCH: from f65a (rods and port stand): the vault, then the ring with its voiders first
+from f65a
+[ at +2s
+  game --file spider.lua go -150,-62 -128,-70 -100,-70 -62,-70 -46,-78 -45,-90 unit=spider-f
+  at +50s
+  game --file lua/vault.lua -45,-95 mark
+  at +60s
+  game --file lua/vault.lua -45,-95
+  game --file spider.lua go -46,-78 -62,-70 -100,-70 -128,-70 -150,-62 -175,-41 unit=spider-f
+  at +2m
+  paste out/fulgora_c0.fkp @-204,-110 ghosts on fulgora
+  at +15m
+  save f7b
+  paste out/fulgora_c0.fkp @-204,-110 ghosts on fulgora
+  at +15m
+  save f7c
+  paste out/fulgora_c.fkp @-204,-110 ghosts on fulgora
+  at +45m
+  save f7d
+  paste out/fulgora_c.fkp @-204,-110 ghosts on fulgora
+  at +60m
+  save f7e
+  paste out/fulgora.fkp @-204,-110 ghosts on fulgora
+  at +180m
+  save f7f
+  stop
+]
+end +600m
