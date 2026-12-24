@@ -1,46 +1,53 @@
 fkp 3 mall4
 inst s module origin 0,0 rot 0 box -300,-300,300,300
 w 0 copper s/m0 s/m1
+w 0 copper s/m0 s/m579
 w 0 copper s/m1 s/m2
 w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
-w 0 copper s/m2 s/m492
+w 0 copper s/m2 s/m576
 w 0 copper s/m3 s/m5
 w 0 copper s/m5 s/m6
-w 0 copper s/m5 s/m501
-w 0 copper s/m6 s/m497
-w 0 copper s/m10 s/m490
-w 0 copper s/m70 s/m75
-w 0 copper s/m70 s/m493
-w 0 copper s/m75 s/m80
-w 0 copper s/m141 s/m142
-w 0 copper s/m141 s/m493
-w 0 copper s/m142 s/m161
-w 0 copper s/m161 s/m180
-w 0 copper s/m180 s/m199
-w 0 copper s/m199 s/m218
-w 0 copper s/m218 s/m491
-w 0 copper s/m490 s/m494
-w 0 copper s/m491 s/m492
-w 0 copper s/m494 s/m495
-w 0 copper s/m495 s/m496
-w 0 copper s/m496 s/m497
-w 0 copper s/m498 s/m499
-w 0 copper s/m498 s/m500
-w 0 copper s/m498 s/m501
-w 0 copper s/m500 s/m508
-w 0 copper s/m502 s/m503
-w 0 copper s/m502 s/m505
-w 0 copper s/m503 s/m506
-w 0 copper s/m503 s/m510
-w 0 copper s/m504 s/m509
-w 0 copper s/m504 s/m510
-w 0 copper s/m504 s/m511
-w 0 copper s/m505 s/m508
-w 0 copper s/m507 s/m510
-w 0 copper s/m507 s/m512
-w 0 copper s/m511 s/m513
-w 0 copper s/m513 s/m514
+w 0 copper s/m5 s/m592
+w 0 copper s/m6 s/m583
+w 0 copper s/m94 s/m588
+w 0 copper s/m154 s/m159
+w 0 copper s/m154 s/m577
+w 0 copper s/m159 s/m164
+w 0 copper s/m225 s/m226
+w 0 copper s/m225 s/m577
+w 0 copper s/m226 s/m245
+w 0 copper s/m245 s/m264
+w 0 copper s/m264 s/m283
+w 0 copper s/m283 s/m302
+w 0 copper s/m302 s/m575
+w 0 copper s/m574 s/m578
+w 0 copper s/m574 s/m587
+w 0 copper s/m575 s/m576
+w 0 copper s/m578 s/m579
+w 0 copper s/m580 s/m581
+w 0 copper s/m580 s/m588
+w 0 copper s/m581 s/m582
+w 0 copper s/m582 s/m583
+w 0 copper s/m584 s/m585
+w 0 copper s/m585 s/m586
+w 0 copper s/m586 s/m587
+w 0 copper s/m589 s/m590
+w 0 copper s/m589 s/m591
+w 0 copper s/m589 s/m592
+w 0 copper s/m591 s/m599
+w 0 copper s/m593 s/m594
+w 0 copper s/m593 s/m596
+w 0 copper s/m594 s/m597
+w 0 copper s/m594 s/m601
+w 0 copper s/m595 s/m600
+w 0 copper s/m595 s/m601
+w 0 copper s/m595 s/m602
+w 0 copper s/m596 s/m599
+w 0 copper s/m598 s/m601
+w 0 copper s/m598 s/m603
+w 0 copper s/m602 s/m604
+w 0 copper s/m604 s/m605
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -48,63 +55,70 @@ e s/m3 medium-electric-pole 14,14
 e s/m4 medium-electric-pole 14,18
 e s/m5 medium-electric-pole 21,13
 e s/m6 medium-electric-pole 21,17
-e s/m10 medium-electric-pole 40,57
-e s/m70 medium-electric-pole -13,72
-e s/m75 medium-electric-pole -13,79
-e s/m80 medium-electric-pole -13,86
-e s/m141 medium-electric-pole -10,60
-e s/m142 medium-electric-pole -5,59
-e s/m161 medium-electric-pole -8,52
-e s/m180 medium-electric-pole -8,45
-e s/m199 medium-electric-pole -8,38
-e s/m218 medium-electric-pole -8,31
-e s/m464 inserter 49,-1 W
-e s/m465 assembling-machine-1 51,-1 recipe=assembling-machine-2
-e s/m466 long-handed-inserter 50,1 S
-e s/m467 long-handed-inserter 51,1 S
-e s/m468 requester-chest 50,-4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
-e s/m469 inserter 50,-3
-e s/m470 inserter 51,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
-e s/m471 storage-chest 51,-4
-e s/m472 assembling-machine-1 54,-1 recipe=pipe
-e s/m473 inserter 53,1 S
-e s/m474 inserter 54,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"pipe","type":"item"}}'
-e s/m475 storage-chest 54,-4
-e s/m476 inserter 56,-1 W
-e s/m477 assembling-machine-1 58,-1 recipe=pipe-to-ground
-e s/m478 inserter 57,1 S
-e s/m479 long-handed-inserter 58,1 S
-e s/m480 inserter 58,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
-e s/m481 storage-chest 58,-4
-e s/m482 requester-chest 57,-4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"pipe","quality":"normal"}],"index":1}]}'
-e s/m483 inserter 57,-3
-e s/m484 assembling-machine-1 58,6 recipe=automation-science-pack
-e s/m485 inserter 57,4
-e s/m486 long-handed-inserter 58,4
-e s/m487 inserter 58,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"automation-science-pack","type":"item"}}'
-e s/m488 storage-chest 58,9
-e s/m490 medium-electric-pole 39,54
-e s/m491 medium-electric-pole 0,27
-e s/m492 medium-electric-pole 6,21
-e s/m493 medium-electric-pole -10,64
-e s/m494 medium-electric-pole 35,46
-e s/m495 medium-electric-pole 31,38
-e s/m496 medium-electric-pole 27,30
-e s/m497 medium-electric-pole 23,22
-e s/m498 medium-electric-pole 24,4
-e s/m499 medium-electric-pole 29,7
-e s/m500 medium-electric-pole 24,1
-e s/m501 medium-electric-pole 21,12
-e s/m502 medium-electric-pole 36,4
-e s/m503 medium-electric-pole 43,4
-e s/m504 medium-electric-pole 49,1
-e s/m505 medium-electric-pole 34,0
-e s/m506 medium-electric-pole 41,-3
-e s/m507 medium-electric-pole 49,10
-e s/m508 medium-electric-pole 27,1
-e s/m509 medium-electric-pole 49,0
-e s/m510 medium-electric-pole 44,5
-e s/m511 medium-electric-pole 52,1
-e s/m512 medium-electric-pole 52,10
-e s/m513 medium-electric-pole 56,0
-e s/m514 medium-electric-pole 60,5
+e s/m94 medium-electric-pole 40,57
+e s/m154 medium-electric-pole -13,72
+e s/m159 medium-electric-pole -13,79
+e s/m164 medium-electric-pole -13,86
+e s/m225 medium-electric-pole -10,60
+e s/m226 medium-electric-pole -5,59
+e s/m245 medium-electric-pole -8,52
+e s/m264 medium-electric-pole -8,45
+e s/m283 medium-electric-pole -8,38
+e s/m302 medium-electric-pole -8,31
+e s/m548 inserter 49,-1 W
+e s/m549 assembling-machine-1 51,-1 recipe=assembling-machine-2
+e s/m550 long-handed-inserter 50,1 S
+e s/m551 long-handed-inserter 51,1 S
+e s/m552 requester-chest 50,-4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+e s/m553 inserter 50,-3
+e s/m554 inserter 51,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+e s/m555 storage-chest 51,-4
+e s/m556 assembling-machine-1 54,-1 recipe=pipe
+e s/m557 inserter 53,1 S
+e s/m558 inserter 54,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"pipe","type":"item"}}'
+e s/m559 storage-chest 54,-4
+e s/m560 inserter 56,-1 W
+e s/m561 assembling-machine-1 58,-1 recipe=pipe-to-ground
+e s/m562 inserter 57,1 S
+e s/m563 long-handed-inserter 58,1 S
+e s/m564 inserter 58,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
+e s/m565 storage-chest 58,-4
+e s/m566 requester-chest 57,-4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"pipe","quality":"normal"}],"index":1}]}'
+e s/m567 inserter 57,-3
+e s/m568 assembling-machine-1 58,6 recipe=automation-science-pack
+e s/m569 inserter 57,4
+e s/m570 long-handed-inserter 58,4
+e s/m571 inserter 58,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e s/m572 storage-chest 58,9
+e s/m574 medium-electric-pole -12,1
+e s/m575 medium-electric-pole 0,27
+e s/m576 medium-electric-pole 6,21
+e s/m577 medium-electric-pole -10,64
+e s/m578 medium-electric-pole -4,5
+e s/m579 medium-electric-pole 3,10
+e s/m580 medium-electric-pole 36,49
+e s/m581 medium-electric-pole 32,41
+e s/m582 medium-electric-pole 28,33
+e s/m583 medium-electric-pole 24,25
+e s/m584 medium-electric-pole -12,-24
+e s/m585 medium-electric-pole -15,-16
+e s/m586 medium-electric-pole -16,-8
+e s/m587 medium-electric-pole -12,0
+e s/m588 medium-electric-pole 36,52
+e s/m589 medium-electric-pole 24,4
+e s/m590 medium-electric-pole 29,7
+e s/m591 medium-electric-pole 24,1
+e s/m592 medium-electric-pole 21,12
+e s/m593 medium-electric-pole 36,4
+e s/m594 medium-electric-pole 43,4
+e s/m595 medium-electric-pole 49,1
+e s/m596 medium-electric-pole 34,0
+e s/m597 medium-electric-pole 41,-3
+e s/m598 medium-electric-pole 49,10
+e s/m599 medium-electric-pole 27,1
+e s/m600 medium-electric-pole 49,0
+e s/m601 medium-electric-pole 44,5
+e s/m602 medium-electric-pole 52,1
+e s/m603 medium-electric-pole 52,10
+e s/m604 medium-electric-pole 56,0
+e s/m605 medium-electric-pole 60,5

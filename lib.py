@@ -38,6 +38,19 @@ class World:
         w, h = size(name)
         if d in (E, W): w, h = h, w
         return s.add(name, cx - w // 2, cy - h // 2, d, **a)
+    def anc(s, name, ax, ay, d=0, **a):
+        """As add, by the toolkit's anchor cell (what a plan's @x,y names)."""
+        w, h = size(name); cs = [(i - w // 2, j - h // 2) for i in range(w) for j in range(h)]
+        for _ in range(d): cs = [(-q, p) for p, q in cs]
+        return s.add(name, ax + min(p for p, _ in cs), ay + min(q for _, q in cs), d, **a)
+    def pipe(s, pts):
+        """Plain pipes along pts."""
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            n = max(abs(x1 - x0), abs(y1 - y0))
+            for i in range(n + 1):
+                c = (x0 + (x1 - x0) * i // max(n, 1), y0 + (y1 - y0) * i // max(n, 1))
+                if c in s.grid and s.grid[c].name == "pipe": continue
+                s.add("pipe", *c)
     def drop(s, e): s.ents.remove(e); [s.grid.pop(c) for c in e.cells()]
     def free(s, c): return c not in s.grid and c not in s.blocked
     def hand(s, x, y, frm, kind="inserter", filt=None, cond=None, **a):

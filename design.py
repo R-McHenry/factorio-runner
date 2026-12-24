@@ -54,6 +54,17 @@ def iron(xm, xb, top, units, trunk=61):
     smelter(N, xb, trunk - 3, 4)
     return n
 
+# ---------------------------------------------------------------- the kit's reactor: two exchangers and four turbines on each side of it
+RX, RY = -12, -14
+def half(sg):
+    d = S if sg > 0 else N
+    for x, y in ((-2, 3), (-2, 4), (-2, 5), (-1, 5), (0, 5), (1, 5), (2, 3), (2, 4), (2, 5)): w.add("heat-pipe", RX + sg * x, RY + sg * y)
+    w.add("pipe", RX, RY + sg * 6)
+    for x in (-2, 2):
+        w.anc("heat-exchanger", RX + sg * x, RY + sg * 6, d); w.anc("steam-turbine", RX + sg * x, RY + sg * 10, d); w.anc("steam-turbine", RX + sg * x, RY + sg * 15, d)
+w.begin("power1"); w.anc("nuclear-reactor", RX, RY); half(1); w.add("offshore-pump", -14, -46, N)
+w.pipe([(-14, -45), (-6, -45), (-6, -8), (-8, -8)])
+w.begin("power2"); half(-1); w.pipe([(-7, -20), (-8, -20)])
 # ---------------------------------------------------------------- coal
 w.begin("coal1"); drills("coal", 58, 34, 1, vertical=False)
 w.begin("trunk1"); w.run([(39, 58), (33, 58), (33, 61), (-12, 61)])

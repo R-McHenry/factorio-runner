@@ -1,29 +1,36 @@
 fkp 3 iron2
 inst s module origin 0,0 rot 0 box -300,-300,300,300
 w 0 copper s/m0 s/m1
+w 0 copper s/m0 s/m579
 w 0 copper s/m1 s/m2
 w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
-w 0 copper s/m2 s/m492
+w 0 copper s/m2 s/m576
 w 0 copper s/m3 s/m5
 w 0 copper s/m5 s/m6
-w 0 copper s/m6 s/m497
-w 0 copper s/m10 s/m490
-w 0 copper s/m70 s/m75
-w 0 copper s/m70 s/m493
-w 0 copper s/m75 s/m80
-w 0 copper s/m141 s/m142
-w 0 copper s/m141 s/m493
-w 0 copper s/m142 s/m161
-w 0 copper s/m161 s/m180
-w 0 copper s/m180 s/m199
-w 0 copper s/m199 s/m218
-w 0 copper s/m218 s/m491
-w 0 copper s/m490 s/m494
-w 0 copper s/m491 s/m492
-w 0 copper s/m494 s/m495
-w 0 copper s/m495 s/m496
-w 0 copper s/m496 s/m497
+w 0 copper s/m6 s/m583
+w 0 copper s/m94 s/m588
+w 0 copper s/m154 s/m159
+w 0 copper s/m154 s/m577
+w 0 copper s/m159 s/m164
+w 0 copper s/m225 s/m226
+w 0 copper s/m225 s/m577
+w 0 copper s/m226 s/m245
+w 0 copper s/m245 s/m264
+w 0 copper s/m264 s/m283
+w 0 copper s/m283 s/m302
+w 0 copper s/m302 s/m575
+w 0 copper s/m574 s/m578
+w 0 copper s/m574 s/m587
+w 0 copper s/m575 s/m576
+w 0 copper s/m578 s/m579
+w 0 copper s/m580 s/m581
+w 0 copper s/m580 s/m588
+w 0 copper s/m581 s/m582
+w 0 copper s/m582 s/m583
+w 0 copper s/m584 s/m585
+w 0 copper s/m585 s/m586
+w 0 copper s/m586 s/m587
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -31,165 +38,172 @@ e s/m3 medium-electric-pole 14,14
 e s/m4 medium-electric-pole 14,18
 e s/m5 medium-electric-pole 21,13
 e s/m6 medium-electric-pole 21,17
-e s/m10 medium-electric-pole 40,57
-e s/m66 electric-mining-drill -14,67 E
-e s/m67 electric-mining-drill -10,67 W
-e s/m68 electric-mining-drill -14,70 E
-e s/m69 electric-mining-drill -10,70 W
-e s/m70 medium-electric-pole -13,72
-e s/m71 electric-mining-drill -14,74 E
-e s/m72 electric-mining-drill -10,74 W
-e s/m73 electric-mining-drill -14,77 E
-e s/m74 electric-mining-drill -10,77 W
-e s/m75 medium-electric-pole -13,79
-e s/m76 electric-mining-drill -14,81 E
-e s/m77 electric-mining-drill -10,81 W
-e s/m78 electric-mining-drill -14,84 E
-e s/m79 electric-mining-drill -10,84 W
-e s/m80 medium-electric-pole -13,86
-e s/m81 transport-belt -12,85
-e s/m82 transport-belt -12,84
-e s/m83 transport-belt -12,83
-e s/m84 transport-belt -12,82
-e s/m85 transport-belt -12,81
-e s/m86 transport-belt -12,80
-e s/m87 transport-belt -12,79
-e s/m88 transport-belt -12,78
-e s/m89 transport-belt -12,77
-e s/m90 transport-belt -12,76
-e s/m91 transport-belt -12,75
-e s/m92 transport-belt -12,74
-e s/m93 transport-belt -12,73
-e s/m94 transport-belt -12,72
-e s/m95 transport-belt -12,71
-e s/m96 transport-belt -12,70
-e s/m97 transport-belt -12,69
-e s/m98 transport-belt -12,68
-e s/m99 transport-belt -12,67
-e s/m100 transport-belt -12,66
-e s/m101 transport-belt -12,65
-e s/m102 transport-belt -12,64
-e s/m103 transport-belt -12,63
-e s/m104 underground-belt -12,62 ug=in
-e s/m105 underground-belt -12,60 ug=out
-e s/m106 transport-belt -13,59 E
-e s/m107 transport-belt -12,59 E
-e s/m108 transport-belt -11,59 E
-e s/m109 transport-belt -10,59 E
-e s/m110 transport-belt -9,59 E
-e s/m111 transport-belt -8,59 E
-e s/m112 transport-belt -7,59
-e s/m113 transport-belt -7,58
-e s/m114 transport-belt -7,57
-e s/m115 transport-belt -7,56
-e s/m116 transport-belt -7,55
-e s/m117 transport-belt -7,54
-e s/m118 transport-belt -7,53
-e s/m119 transport-belt -7,52
-e s/m120 transport-belt -7,51
-e s/m121 transport-belt -7,50
-e s/m122 transport-belt -7,49
-e s/m123 transport-belt -7,48
-e s/m124 transport-belt -7,47
-e s/m125 transport-belt -7,46
-e s/m126 transport-belt -7,45
-e s/m127 transport-belt -7,44
-e s/m128 transport-belt -7,43
-e s/m129 transport-belt -7,42
-e s/m130 transport-belt -7,41
-e s/m131 transport-belt -7,40
-e s/m132 transport-belt -7,39
-e s/m133 transport-belt -7,38
-e s/m134 transport-belt -7,37
-e s/m135 transport-belt -7,36
-e s/m136 transport-belt -7,35
-e s/m137 transport-belt -7,34
-e s/m138 transport-belt -7,33
-e s/m139 transport-belt -7,32
-e s/m140 inserter -11,60 S
-e s/m141 medium-electric-pole -10,60
-e s/m142 medium-electric-pole -5,59
-e s/m143 stone-furnace -9,58
-e s/m144 stone-furnace -3,58
-e s/m145 inserter -8,58 E
-e s/m146 long-handed-inserter -8,57 W
-e s/m147 long-handed-inserter -5,58 W
-e s/m148 inserter -5,57 E
-e s/m149 stone-furnace -9,56
-e s/m150 stone-furnace -3,56
-e s/m151 inserter -8,56 E
-e s/m152 long-handed-inserter -8,55 W
-e s/m153 long-handed-inserter -5,56 W
-e s/m154 inserter -5,55 E
-e s/m155 stone-furnace -9,54
-e s/m156 stone-furnace -3,54
-e s/m157 inserter -8,54 E
-e s/m158 long-handed-inserter -8,53 W
-e s/m159 long-handed-inserter -5,54 W
-e s/m160 inserter -5,53 E
-e s/m161 medium-electric-pole -8,52
-e s/m162 stone-furnace -9,51
-e s/m163 stone-furnace -3,51
-e s/m164 inserter -8,51 E
-e s/m165 long-handed-inserter -8,50 W
-e s/m166 long-handed-inserter -5,51 W
-e s/m167 inserter -5,50 E
-e s/m168 stone-furnace -9,49
-e s/m169 stone-furnace -3,49
-e s/m170 inserter -8,49 E
-e s/m171 long-handed-inserter -8,48 W
-e s/m172 long-handed-inserter -5,49 W
-e s/m173 inserter -5,48 E
-e s/m174 stone-furnace -9,47
-e s/m175 stone-furnace -3,47
-e s/m176 inserter -8,47 E
-e s/m177 long-handed-inserter -8,46 W
-e s/m178 long-handed-inserter -5,47 W
-e s/m179 inserter -5,46 E
-e s/m180 medium-electric-pole -8,45
-e s/m181 stone-furnace -9,44
-e s/m182 stone-furnace -3,44
-e s/m183 inserter -8,44 E
-e s/m184 long-handed-inserter -8,43 W
-e s/m185 long-handed-inserter -5,44 W
-e s/m186 inserter -5,43 E
-e s/m187 stone-furnace -9,42
-e s/m188 stone-furnace -3,42
-e s/m189 inserter -8,42 E
-e s/m190 long-handed-inserter -8,41 W
-e s/m191 long-handed-inserter -5,42 W
-e s/m192 inserter -5,41 E
-e s/m193 stone-furnace -9,40
-e s/m194 stone-furnace -3,40
-e s/m195 inserter -8,40 E
-e s/m196 long-handed-inserter -8,39 W
-e s/m197 long-handed-inserter -5,40 W
-e s/m198 inserter -5,39 E
-e s/m199 medium-electric-pole -8,38
-e s/m200 stone-furnace -9,37
-e s/m201 stone-furnace -3,37
-e s/m202 inserter -8,37 E
-e s/m203 long-handed-inserter -8,36 W
-e s/m204 long-handed-inserter -5,37 W
-e s/m205 inserter -5,36 E
-e s/m206 stone-furnace -9,35
-e s/m207 stone-furnace -3,35
-e s/m208 inserter -8,35 E
-e s/m209 long-handed-inserter -8,34 W
-e s/m210 long-handed-inserter -5,35 W
-e s/m211 inserter -5,34 E
-e s/m212 stone-furnace -9,33
-e s/m213 stone-furnace -3,33
-e s/m214 inserter -8,33 E
-e s/m215 long-handed-inserter -8,32 W
-e s/m216 long-handed-inserter -5,33 W
-e s/m217 inserter -5,32 E
-e s/m218 medium-electric-pole -8,31
-e s/m490 medium-electric-pole 39,54
-e s/m491 medium-electric-pole 0,27
-e s/m492 medium-electric-pole 6,21
-e s/m493 medium-electric-pole -10,64
-e s/m494 medium-electric-pole 35,46
-e s/m495 medium-electric-pole 31,38
-e s/m496 medium-electric-pole 27,30
-e s/m497 medium-electric-pole 23,22
+e s/m94 medium-electric-pole 40,57
+e s/m150 electric-mining-drill -14,67 E
+e s/m151 electric-mining-drill -10,67 W
+e s/m152 electric-mining-drill -14,70 E
+e s/m153 electric-mining-drill -10,70 W
+e s/m154 medium-electric-pole -13,72
+e s/m155 electric-mining-drill -14,74 E
+e s/m156 electric-mining-drill -10,74 W
+e s/m157 electric-mining-drill -14,77 E
+e s/m158 electric-mining-drill -10,77 W
+e s/m159 medium-electric-pole -13,79
+e s/m160 electric-mining-drill -14,81 E
+e s/m161 electric-mining-drill -10,81 W
+e s/m162 electric-mining-drill -14,84 E
+e s/m163 electric-mining-drill -10,84 W
+e s/m164 medium-electric-pole -13,86
+e s/m165 transport-belt -12,85
+e s/m166 transport-belt -12,84
+e s/m167 transport-belt -12,83
+e s/m168 transport-belt -12,82
+e s/m169 transport-belt -12,81
+e s/m170 transport-belt -12,80
+e s/m171 transport-belt -12,79
+e s/m172 transport-belt -12,78
+e s/m173 transport-belt -12,77
+e s/m174 transport-belt -12,76
+e s/m175 transport-belt -12,75
+e s/m176 transport-belt -12,74
+e s/m177 transport-belt -12,73
+e s/m178 transport-belt -12,72
+e s/m179 transport-belt -12,71
+e s/m180 transport-belt -12,70
+e s/m181 transport-belt -12,69
+e s/m182 transport-belt -12,68
+e s/m183 transport-belt -12,67
+e s/m184 transport-belt -12,66
+e s/m185 transport-belt -12,65
+e s/m186 transport-belt -12,64
+e s/m187 transport-belt -12,63
+e s/m188 underground-belt -12,62 ug=in
+e s/m189 underground-belt -12,60 ug=out
+e s/m190 transport-belt -13,59 E
+e s/m191 transport-belt -12,59 E
+e s/m192 transport-belt -11,59 E
+e s/m193 transport-belt -10,59 E
+e s/m194 transport-belt -9,59 E
+e s/m195 transport-belt -8,59 E
+e s/m196 transport-belt -7,59
+e s/m197 transport-belt -7,58
+e s/m198 transport-belt -7,57
+e s/m199 transport-belt -7,56
+e s/m200 transport-belt -7,55
+e s/m201 transport-belt -7,54
+e s/m202 transport-belt -7,53
+e s/m203 transport-belt -7,52
+e s/m204 transport-belt -7,51
+e s/m205 transport-belt -7,50
+e s/m206 transport-belt -7,49
+e s/m207 transport-belt -7,48
+e s/m208 transport-belt -7,47
+e s/m209 transport-belt -7,46
+e s/m210 transport-belt -7,45
+e s/m211 transport-belt -7,44
+e s/m212 transport-belt -7,43
+e s/m213 transport-belt -7,42
+e s/m214 transport-belt -7,41
+e s/m215 transport-belt -7,40
+e s/m216 transport-belt -7,39
+e s/m217 transport-belt -7,38
+e s/m218 transport-belt -7,37
+e s/m219 transport-belt -7,36
+e s/m220 transport-belt -7,35
+e s/m221 transport-belt -7,34
+e s/m222 transport-belt -7,33
+e s/m223 transport-belt -7,32
+e s/m224 inserter -11,60 S
+e s/m225 medium-electric-pole -10,60
+e s/m226 medium-electric-pole -5,59
+e s/m227 stone-furnace -9,58
+e s/m228 stone-furnace -3,58
+e s/m229 inserter -8,58 E
+e s/m230 long-handed-inserter -8,57 W
+e s/m231 long-handed-inserter -5,58 W
+e s/m232 inserter -5,57 E
+e s/m233 stone-furnace -9,56
+e s/m234 stone-furnace -3,56
+e s/m235 inserter -8,56 E
+e s/m236 long-handed-inserter -8,55 W
+e s/m237 long-handed-inserter -5,56 W
+e s/m238 inserter -5,55 E
+e s/m239 stone-furnace -9,54
+e s/m240 stone-furnace -3,54
+e s/m241 inserter -8,54 E
+e s/m242 long-handed-inserter -8,53 W
+e s/m243 long-handed-inserter -5,54 W
+e s/m244 inserter -5,53 E
+e s/m245 medium-electric-pole -8,52
+e s/m246 stone-furnace -9,51
+e s/m247 stone-furnace -3,51
+e s/m248 inserter -8,51 E
+e s/m249 long-handed-inserter -8,50 W
+e s/m250 long-handed-inserter -5,51 W
+e s/m251 inserter -5,50 E
+e s/m252 stone-furnace -9,49
+e s/m253 stone-furnace -3,49
+e s/m254 inserter -8,49 E
+e s/m255 long-handed-inserter -8,48 W
+e s/m256 long-handed-inserter -5,49 W
+e s/m257 inserter -5,48 E
+e s/m258 stone-furnace -9,47
+e s/m259 stone-furnace -3,47
+e s/m260 inserter -8,47 E
+e s/m261 long-handed-inserter -8,46 W
+e s/m262 long-handed-inserter -5,47 W
+e s/m263 inserter -5,46 E
+e s/m264 medium-electric-pole -8,45
+e s/m265 stone-furnace -9,44
+e s/m266 stone-furnace -3,44
+e s/m267 inserter -8,44 E
+e s/m268 long-handed-inserter -8,43 W
+e s/m269 long-handed-inserter -5,44 W
+e s/m270 inserter -5,43 E
+e s/m271 stone-furnace -9,42
+e s/m272 stone-furnace -3,42
+e s/m273 inserter -8,42 E
+e s/m274 long-handed-inserter -8,41 W
+e s/m275 long-handed-inserter -5,42 W
+e s/m276 inserter -5,41 E
+e s/m277 stone-furnace -9,40
+e s/m278 stone-furnace -3,40
+e s/m279 inserter -8,40 E
+e s/m280 long-handed-inserter -8,39 W
+e s/m281 long-handed-inserter -5,40 W
+e s/m282 inserter -5,39 E
+e s/m283 medium-electric-pole -8,38
+e s/m284 stone-furnace -9,37
+e s/m285 stone-furnace -3,37
+e s/m286 inserter -8,37 E
+e s/m287 long-handed-inserter -8,36 W
+e s/m288 long-handed-inserter -5,37 W
+e s/m289 inserter -5,36 E
+e s/m290 stone-furnace -9,35
+e s/m291 stone-furnace -3,35
+e s/m292 inserter -8,35 E
+e s/m293 long-handed-inserter -8,34 W
+e s/m294 long-handed-inserter -5,35 W
+e s/m295 inserter -5,34 E
+e s/m296 stone-furnace -9,33
+e s/m297 stone-furnace -3,33
+e s/m298 inserter -8,33 E
+e s/m299 long-handed-inserter -8,32 W
+e s/m300 long-handed-inserter -5,33 W
+e s/m301 inserter -5,32 E
+e s/m302 medium-electric-pole -8,31
+e s/m574 medium-electric-pole -12,1
+e s/m575 medium-electric-pole 0,27
+e s/m576 medium-electric-pole 6,21
+e s/m577 medium-electric-pole -10,64
+e s/m578 medium-electric-pole -4,5
+e s/m579 medium-electric-pole 3,10
+e s/m580 medium-electric-pole 36,49
+e s/m581 medium-electric-pole 32,41
+e s/m582 medium-electric-pole 28,33
+e s/m583 medium-electric-pole 24,25
+e s/m584 medium-electric-pole -12,-24
+e s/m585 medium-electric-pole -15,-16
+e s/m586 medium-electric-pole -16,-8
+e s/m587 medium-electric-pole -12,0
+e s/m588 medium-electric-pole 36,52
