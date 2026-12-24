@@ -1,5 +1,7 @@
 # Run 20: base game, no Space Age
 
+**First rocket launched at about 17h40 game time (real game, tick ~3,815,000, 23:34 UTC), satellite aboard; 1000 space science packs came down to the pad at (145,88).**
+
 Branch `run/20-base-game`. Started 24 December 2026, 19:57 UTC. Goal: 100 rocket parts and a launch, then space science, then growth.
 
 ## How the start was made base-game
