@@ -31,7 +31,8 @@ Started 2026-12-24 19:57 UTC. **BENCH** = private test game with free items. **R
 - **REAL attempt 12** (`.game/real12`, `log/real12.txt`): empty map, sixth round assembler and its own cable foundry, research as before (explosives and physical 16). Last leg from tick ~223,000 (62 min). **Lost at 46.2 %** (tick ~680,000): **the spare asteroid collectors were used up** (24 of them), the five at the west edge died one after another, the works starved.
 - **REAL attempt 13** (`.game/real13`, `log/real13.txt`, `log/real13b.txt`): the same ship, but **the start was changed once more: explosives and physical damage 25 instead of 16** (`start/know25.json`). Flying.
 - **REAL attempt 14** (`.game/real14`): as 13, faster profile; stopped by me at 7 % to go again with more collectors.
-- **REAL attempt 15** (`.game/real15`, `log/real15.txt`): as 14 with 120 spare collectors and 2200 walls. Full throttle to 50 %, then 300, 270 from 70 %, 250 from 80 %. Flying.
+- **REAL attempts 15 and 16**: the same with 120 and 100 spare collectors; the hub was full to the last slot (191 barrels left over, 800 sulfur), no iron aboard, drifted. Stopped.
+- **REAL attempt 17** (`.game/real17`, `log/real17.txt`): the same with the load put right. Left at tick ~147,000 (41 min), inner legs without a stall. Full throttle to 50 %, then 300, 270 from 70 %, 250 from 80 %. Flying.
 - Speed of both is steered by hand (by script, every 30 s of game time) through the pumps' circuit limit, `real.py fly`.
 
 ## The plan

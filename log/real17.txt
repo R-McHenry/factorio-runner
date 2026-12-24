@@ -45,3 +45,11 @@ changed 6
 route set; 2
 tick 148345 on_the_path at nil on nauvis-gleba d 0.5008 v 252 tiles 3583 lost 0+0 hub 5000 rounds 352 rockets 928 mags 864 Fe 644 C 656 Cu 32 floor 3400 walls 1498 coll 104 rails 218 S 116 free 7 repair 3300 dry {}
 tick 150145 on_the_path at nil on gleba-aquilo d 0.0019 v 248 tiles 3583 lost 0+0 hub 5000 rounds 352 rockets 672 mags 864 Fe 628 C 800 Cu 32 floor 3400 walls 1498 coll 104 rails 218 S 164 free 8 repair 3300 dry {}
+tick 151945 on_the_path at nil on gleba-aquilo d 0.2528 v 249 tiles 3583 lost 0+0 hub 5000 rounds 344 rockets 528 mags 864 Fe 600 C 868 Cu 32 floor 3400 walls 1498 coll 104 rails 218 S 212 free 10 repair 3300 dry {}
+tick 153745 on_the_path at nil on gleba-aquilo d 0.5037 v 257 tiles 3583 lost 0+0 hub 5000 rounds 312 rockets 336 mags 864 Fe 580 C 912 Cu 32 floor 3400 walls 1498 coll 104 rails 218 S 244 free 14 repair 3300 dry {}
+tick 155545 on_the_path at nil on gleba-aquilo d 0.7553 v 248 tiles 3583 lost 0+0 hub 5000 rounds 338 rockets 0 mags 864 Fe 404 C 888 Cu 0 floor 3400 walls 1498 coll 104 rails 218 S 196 free 17 repair 3300 dry {}
+tick 157345 on_the_path at nil on aquilo-solar-system-edge d 0.0019 v 251 tiles 3583 lost 0+0 hub 5000 rounds 336 rockets 0 mags 864 Fe 552 C 896 Cu 0 floor 3400 walls 1498 coll 104 rails 218 S 196 free 15 repair 3300 dry {}
+tick 159145 on_the_path at nil on aquilo-solar-system-edge d 0.0772 v 252 tiles 3583 lost 0+0 hub 5000 rounds 304 rockets 0 mags 864 Fe 524 C 932 Cu 0 floor 3400 walls 1498 coll 104 rails 218 S 228 free 17 repair 3300 dry {}
+tick 160945 on_the_path at nil on aquilo-solar-system-edge d 0.1525 v 249 tiles 3583 lost 0+0 hub 5000 rounds 384 rockets 0 mags 864 Fe 496 C 940 Cu 96 floor 3400 walls 1498 coll 104 rails 218 S 212 free 9 repair 3300 dry {["rocket-turret"] = 4}
+tick 162745 on_the_path at nil on aquilo-solar-system-edge d 0.2277 v 250 tiles 3583 lost 0+0 hub 5000 rounds 352 rockets 0 mags 864 Fe 480 C 924 Cu 96 floor 3400 walls 1498 coll 104 rails 218 S 212 free 13 repair 3300 dry {["rocket-turret"] = 17}
+tick 164545 on_the_path at nil on aquilo-solar-system-edge d 0.3030 v 252 tiles 3583 lost 0+0 hub 5000 rounds 352 rockets 0 mags 848 Fe 220 C 856 Cu 112 floor 3400 walls 1498 coll 104 rails 218 S 180 free 21 repair 3300 dry {["rocket-turret"] = 19}
