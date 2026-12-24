@@ -97,7 +97,7 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   cu2: paste out/copper2b.fkp @0,0 ghosts
   p2: paste out/power2.fkp @0,0 ghosts
   when built c2 and built cu2
-  decon 20,0,21,1                       # the smelters feed the mall now
+  decon 21,0,21,1                       # the smelters feed the mall now
   decon 21,3,21,4
   decon 22,10,28,12
   paste out/coaltap.fkp @0,0 ghosts

@@ -1,6 +1,8 @@
+# written by oil.py from oil.in
 from rg
 [ # iron for steel, the trunks north, coal
   l2: paste out/labs2.fkp @0,0 ghosts
+  when made steel-plate >= 60
   i3: paste out/iron3.fkp @0,0 ghosts
   i3d: paste out/iron3d.fkp @0,0 ghosts
   p4: paste out/port4.fkp @0,0 ghosts
@@ -22,6 +24,36 @@ from rg
   pl4: paste out/plate4.fkp @0,0 ghosts
   when built i4
   l3: paste out/labs3.fkp @0,0 ghosts
+]
+[ # medium poles as soon as they are known
+  when research electric-energy-distribution-1
+  recipe @35,11 assembling-machine-1 medium-electric-pole
+]
+[ # red and green faster: the second assembler
+  when research automation-2 and made assembling-machine-2 >= 8
+  upgrade @22,34 assembling-machine-1 assembling-machine-2
+  upgrade @19,34 assembling-machine-1 assembling-machine-2
+  upgrade @16,34 assembling-machine-1 assembling-machine-2
+  upgrade @13,34 assembling-machine-1 assembling-machine-2
+  upgrade @10,34 assembling-machine-1 assembling-machine-2
+  upgrade @7,34 assembling-machine-1 assembling-machine-2
+  when made assembling-machine-2 >= 20
+  upgrade @25,34 assembling-machine-1 assembling-machine-2
+  upgrade @27,41 assembling-machine-1 assembling-machine-2
+  upgrade @20,41 assembling-machine-1 assembling-machine-2
+  upgrade @17,41 assembling-machine-1 assembling-machine-2
+  upgrade @16,49 assembling-machine-1 assembling-machine-2
+  upgrade @16,56 assembling-machine-1 assembling-machine-2
+  upgrade @19,49 assembling-machine-1 assembling-machine-2
+  upgrade @19,56 assembling-machine-1 assembling-machine-2
+  upgrade @22,49 assembling-machine-1 assembling-machine-2
+  upgrade @22,56 assembling-machine-1 assembling-machine-2
+  upgrade @25,49 assembling-machine-1 assembling-machine-2
+  upgrade @25,56 assembling-machine-1 assembling-machine-2
+  upgrade @28,49 assembling-machine-1 assembling-machine-2
+  upgrade @28,56 assembling-machine-1 assembling-machine-2
+  upgrade @31,49 assembling-machine-1 assembling-machine-2
+  upgrade @31,56 assembling-machine-1 assembling-machine-2
 ]
 [ # oil and what stands on it
   when made pipe-to-ground >= 60 and research oil-gathering
