@@ -34,7 +34,24 @@ def _whole(w):
             if x!=b[0]: x+=1 if b[0]>x else -1
             else: y+=1 if b[1]>y else -1
             w.floor.add((x,y))
-Deck.whole=_whole
+def _solid(w):
+    '''a platform will not take the tile that closes a ring round empty space: fill the holes'''
+    X=[c[0] for c in w.floor]; Y=[c[1] for c in w.floor]; x0,x1,y0,y1=min(X)-1,max(X)+1,min(Y)-1,max(Y)+1; q=[(x0,y0)]; out={(x0,y0)}
+    while q:
+        x,y=q.pop()
+        for v in V.values():
+            n=(x+v[0],y+v[1])
+            if x0<=n[0]<=x1 and y0<=n[1]<=y1 and n not in out and n not in w.floor: out.add(n); q.append(n)
+    a={(x,y) for x in range(x0,x1+1) for y in range(y0,y1+1)}-out-w.floor; w.floor|=a; return len(a)
+def _spans(w):
+    '''nothing runs under empty space: floor over every underground pair'''
+    P={e['t']:e['d'] for e in w.ents if e['n'] in ('pipe-to-ground','underground-belt')}
+    for (x,y),d in P.items():
+        v=V[(d+8)%16]
+        for k in range(1,11):
+            q=(x+v[0]*k,y+v[1]*k)
+            if P.get(q)==(d+8)%16: w.floor|={(x+v[0]*i,y+v[1]*i) for i in range(k)}; break
+Deck.whole=_whole; Deck.solid=_solid; Deck.roof=_spans
 def station():
     """white science over Nauvis: three collectors, three crushers, one furnace and one assembler, all round the hub, which is the only store"""
     w=Deck(); CH=lambda k:f'{k}-asteroid-chunk'
@@ -47,7 +64,7 @@ def station():
     for x,y in ((-5,4),(0,4),(4,0),(0,-5),(-5,-2),(0,8),(0,12),(7,12)): w.put(MPO,x,y)
     for x in (-3,0,3,6):
         for y in (9,13): w.put('solar-panel',x,y)
-    w.floor|=box(-5,-5,4,4)|box(-1,5,0,8)|box(-1,12,1,12)|box(7,12,8,12)
+    w.floor|=box(-5,-5,4,4)|box(-1,5,0,8)|box(-1,12,1,12)|box(7,12,8,12); w.solid()
     return w
 def ship():
     """flies to the next planet: guns all round the hub with a hand each, chunks in by two short belts, fuel, oxidizer and rounds made aboard"""
@@ -85,7 +102,7 @@ def ship():
     w.pipe([(5,0),(5,1)],'water'); w.pipe([(5,1),(5,7)],'water',box=B)
     w.pipe([(5,11),(6,13)],'ox',box=B); w.pipe([(5,11),(-2,13)],'ox',box=B); w.pipe([(5,5),(1,13)],'fuel',box=B); w.pipe([(1,13),(-2,15)],'fuel',box=B)
     need=[e for e in w.ents if SIZE[e['n']][2] in ELECTRIC|{'asteroid-collector','solar-panel','furnace'}]
-    w.reserved|=box(-13,-13,-6,-10)|box(5,-13,9,-10); w.poles(MPO,targets=need); w.whole(); return w
+    w.reserved|=box(-13,-13,-6,-10)|box(5,-13,9,-10); w.poles(MPO,targets=need); w.roof(); w.whole(); print('holes',w.solid(),'floor',len(w.floor)); return w
 def bill(w,have=()):
     from collections import Counter
     c=Counter(SIZE[e['n']][3] for e in w.ents); c['space-platform-foundation']=len(w.floor-set(have)); return c
