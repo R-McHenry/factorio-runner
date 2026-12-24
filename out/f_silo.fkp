@@ -1,0 +1,22 @@
+fkp 3 f_silo
+inst m literal origin -170,-94 rot 0 box 0,0,30,22
+cover power
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 m/e8
+w 0 copper +power/p3 m/e7
+w 0 copper m/e5 m/e7
+w 0 copper m/e6 m/e7
+e +power/p0 medium-electric-pole -161,-91 power=0
+e +power/p1 medium-electric-pole -161,-87 power=0
+e +power/p2 medium-electric-pole -148,-76 power=0
+e +power/p3 medium-electric-pole -156,-80 power=0
+e m/e1 rocket-silo -166,-90 recipe=rocket-part use_transitional_requests=true
+e m/e2 requester-chest -160,-90 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":20},{"index":2,"name":"low-density-structure","quality":"normal","comparator":"=","count":20},{"index":3,"name":"rocket-fuel","quality":"normal","comparator":"=","count":20}]}]}'
+e m/e3 fast-inserter -161,-90 E
+e m/e4 lightning-rod -160,-94
+e m/e5 medium-electric-pole -169,-83
+e m/e6 medium-electric-pole -169,-74
+e m/e7 medium-electric-pole -164,-78
+e m/e8 medium-electric-pole -140,-72

@@ -1,6 +1,6 @@
 # Growth, part eleven: home's ring closed, the yards lit, robots, the freighter's parts.
 from mid3          # grow10 as it stood at 15h18 (its yards built and dark, biters in the second copper smelter)
-on beat repeat 30s when ghosts >= 0 do game --file lua/beat.lua
+on beat repeat 1m when ghosts >= 0 do game --file lua/beat.lua
 on look repeat 12m when ghosts >= 0 do game --file lua/state.lua
 on sky repeat 12m when ghosts >= 0 do game --file lua/space.lua
 on keep repeat 1m when alert no-research do research speed-module planet-discovery-vulcanus military-3 physical-projectile-damage-4 weapon-shooting-speed-4 automation-3 worker-robots-speed-3 electric-energy-distribution-2 circuit-network mining-productivity-3 research-speed-1 research-speed-2
@@ -147,7 +147,25 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   carry logistic-robot 50 in @-159,-76 --name roboport on fulgora
   at +2m
   carry logistic-robot 50 in @-188,-62 --name roboport on fulgora
+  carry construction-robot 25 in @-159,-76 --name roboport on fulgora
   save camp
+  fworks: paste out/f_works.fkp @0,0 ghosts on fulgora
+  fscrap: paste out/f_scrap.fkp @0,0 ghosts on fulgora
+  fscrap2: paste out/f_scrap2.fkp @0,0 ghosts on fulgora
+  fmake: paste out/f_makers.fkp @0,0 ghosts on fulgora
+  fsteam: paste out/f_steam.fkp @0,0 ghosts on fulgora
+  game --file out/cargo_fulgora.lua pad=-172,-64 trip=2
+  game --file out/cargo_fulgora.lua hub=swallow trip=2
+  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 fulgora:quiet>60
+  game --file lua/spider.lua go -120,-90 -80,-95 -50,-100 unit=spider-f
+  at +4m
+  game --file lua/ruins.lua fulgora -50 -110 -30 -90 vault
+  when research recycling
+  at +5m
+  game --file lua/spider.lua go -80,-95 -120,-90 -178,-66 unit=spider-f
+  when made recycler >= 16
+  game --file out/cargo_fulgora.lua pad=-172,-64 trip=3
+  game --file out/cargo_fulgora.lua hub=swallow trip=3
 ]
 on boardf repeat 5m when done foldf and stands spidertron >= 1 do game --file lua/spider.lua board x=6 y=34 ship=swallow aboard=cargo-landing-pad:1,roboport:3,lightning-rod:14,accumulator:48,storage-chest:40,medium-electric-pole:58,construction-robot:50,logistic-robot:100
 on upf repeat 10m when done foldf and stands burner-mining-drill < 1 do game --file lua/spider.lua launch x=6 y=34 platform=swallow with=spidertron

@@ -1,7 +1,8 @@
 local PLANET = "fulgora"
 local TRIPS = {["1"] = {["accumulator"] = 48, ["cargo-landing-pad"] = 1, ["construction-robot"] = 50, ["lightning-rod"] = 14, ["logistic-robot"] = 100, ["medium-electric-pole"] = 58, ["roboport"] = 3, ["storage-chest"] = 40},
   ["2"] = {["active-provider-chest"] = 16, ["assembling-machine-2"] = 6, ["boiler"] = 2, ["chemical-plant"] = 4, ["construction-robot"] = 50, ["electric-mining-drill"] = 25, ["fast-inserter"] = 29, ["medium-electric-pole"] = 63, ["offshore-pump"] = 1, ["passive-provider-chest"] = 9, ["pipe"] = 91, ["pipe-to-ground"] = 2, ["requester-chest"] = 18, ["steam-engine"] = 4},
-  ["3"] = {["recycler"] = 16, ["repair-pack"] = 50}}
+  ["3"] = {["recycler"] = 16, ["repair-pack"] = 50},
+  ["4"] = {["fast-inserter"] = 1, ["lightning-rod"] = 1, ["medium-electric-pole"] = 8, ["requester-chest"] = 1, ["rocket-fuel"] = 200, ["rocket-silo"] = 1}}
 local FROM = {["electromagnetic-science-pack"] = "fulgora"}
 -- One list, as the hub's and the landing pad's own request screens set it (out/cargo_PLANET.lua has PLANET, TRIPS and FROM above this).
 --   hub=PLATFORM trip=N      the platform asks the planets that make them for the trip's items: Nauvis, or what FROM names

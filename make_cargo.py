@@ -17,12 +17,13 @@ T2 = ALL - YARD
 for k in ("electromagnetic-plant", "recycler"): T2.pop(k, 0)
 T2 += Counter({"medium-electric-pole": 5, "fast-inserter": 2, "pipe": 0, "construction-robot": 50, "electric-mining-drill": 1})
 T3 = Counter({"recycler": ALL["recycler"], "repair-pack": 50})
+T4 = items("f_silo") + Counter({"rocket-fuel": 200})
 def lua():
     q = lambda C: "{" + ", ".join(f'["{k}"] = {v}' for k, v in sorted(C.items())) + "}"
-    head = 'local PLANET = "fulgora"\nlocal TRIPS = {' + ",\n  ".join(f'["{i}"] = {q(T)}' for i, T in (("1", T1), ("2", T2), ("3", T3))) + '}\nlocal FROM = {["electromagnetic-science-pack"] = "fulgora"}\n'
+    head = 'local PLANET = "fulgora"\nlocal TRIPS = {' + ",\n  ".join(f'["{i}"] = {q(T)}' for i, T in (("1", T1), ("2", T2), ("3", T3), ("4", T4))) + '}\nlocal FROM = {["electromagnetic-science-pack"] = "fulgora"}\n'
     open("out/cargo_fulgora.lua", "w").write(head + open("lua/cargo.lua").read())
     head = 'local PLANET = "nauvis"\nlocal TRIPS = {["all"] = {["space-science-pack"] = 4000, ["electromagnetic-science-pack"] = 2000}, ["em"] = {["electromagnetic-science-pack"] = 2000}}\nlocal FROM = {["electromagnetic-science-pack"] = "fulgora"}\n'
     open("out/cargo_nauvis.lua", "w").write(head + open("lua/cargo.lua").read())
 if __name__ == "__main__":
-    for i, T in enumerate((T1, T2, T3)): print(i + 1, dict(T))
+    for i, T in enumerate((T1, T2, T3, T4)): print(i + 1, dict(T))
     lua(); print("swallow", dict(items("swallow")))
