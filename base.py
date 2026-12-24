@@ -532,3 +532,7 @@ def ports_far():
     w.begin('ports_far'); w.put('roboport',250,-80); w.put('roboport',313,-58)
 S24=[lambda:(ports_far(),w.poles(SP))]
 PRE.append(S24)
+PAD=(34,-60)
+RING6=[(276,-78),(296,-78),(316,-66),(316,-48),(262,-62),(76,96),(56,96),(100,92),(34,96),(-70,24)]
+S25=[lambda:stands('guns6',RING6)]
+PRE.append(S25)

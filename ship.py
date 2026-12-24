@@ -23,10 +23,10 @@ def station():
         w.put('crusher',x,5,N,recipe=f'{k}-asteroid-crushing'); w.hand(x,4,S,(o,'<',200)); w.hand(x+1,4,N)
     w.put('electric-furnace',5,1); w.hand(4,1,E,('iron-plate','<',200),only='iron-ore'); w.hand(4,2,W)
     w.put('assembling-machine-2',-8,-4,recipe='space-science-pack'); w.hand(-5,-4,W); w.hand(-5,-3,E)
-    for x,y in ((-5,4),(0,4),(4,0),(0,-5),(-5,-2),(0,8),(0,12),(9,12)): w.put(MPO,x,y)
-    for x in (-3,0,3,6,9,12):
+    for x,y in ((-5,4),(0,4),(4,0),(0,-5),(-5,-2),(0,8),(0,12),(7,12)): w.put(MPO,x,y)
+    for x in (-3,0,3,6):
         for y in (9,13): w.put('solar-panel',x,y)
-    w.floor|=box(-5,-5,4,4)|box(-4,5,2,8)|box(-3,12,14,12)
+    w.floor|=box(-5,-5,4,4)|box(-1,5,0,8)|box(-1,12,1,12)|box(7,12,8,12)
     return w
 def bill(w,have=()):
     from collections import Counter

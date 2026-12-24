@@ -181,7 +181,7 @@ class Watch:
             if st<least-n: break
             g.carry('firearm-magazine',least-n,x,y); st-=least-n
         s.empty=len(a)
-SPARES={'small-electric-pole':20,'medium-electric-pole':6}
+SPARES={'repair-pack':200,'small-electric-pole':20,'medium-electric-pole':6}
 def labpacks(g,item,n):
     """robots carry packs to the labs, the same to each"""
     L=[l.split() for l in g.lua("for _,e in pairs(s.find_entities_filtered{name='lab',force=f}) do rcon.print(math.floor(e.position.x)..' '..math.floor(e.position.y)) end").split('\n')]
