@@ -43,7 +43,7 @@ def furnaces(ore, out, limit, units=6):
 def mall(want):
     c = Cell()
     w = lambda n: want.get(n, 1)
-    jobs = [({I: 40}, G_, 200), ({I: 40}, G_, 200), ({C_: 40}, K, 300), ({I: 20, K: 60}, X, 300), ({I: 20, K: 60}, X, 300), ({I: 20, K: 60}, X, 300),
+    jobs = [({I: 40}, G_, 200), ({I: 40}, G_, 200), *[({C_: 40}, K, 500)] * 5, ({I: 20, K: 60}, X, 300), ({I: 20, K: 60}, X, 300), ({I: 20, K: 60}, X, 300),
             ({"stone": 30}, "stone-furnace", w("stone-furnace")), ({I: 20}, T, 100), ({ST: 10, T: 20, K: 10}, M, w(M)),
             ({I: 20, G_: 20, X: 20}, "inserter", w("inserter")), ({I: 30, G_: 20, X: 10}, "assembling-machine-1", w("assembling-machine-1")),
             ({I: 30, G_: 20, X: 10}, "electric-mining-drill", w("electric-mining-drill")), ({I: 20, G_: 10, X: 20}, "blueprint-deployer", w("blueprint-deployer")),
@@ -168,7 +168,7 @@ if __name__ == "__main__":
             kit[n] = kit.get(n, 0) + v * m
     for n, m in flood.BILL.items():
         kit[n] = kit.get(n, 0) + 4 * m
-    kit.update({I: 2000, C_: 1000, "coal": 2000, "stone": 500, "iron-ore": 500, "copper-ore": 500})
+    kit.update({I: 2000, C_: 2500, X: 400, "coal": 2000, "stone": 500, "iron-ore": 500, "copper-ore": 500})
     vit = {"roboport": 200, "logistic-robot": 4000, "requester-chest": 2000, "passive-provider-chest": 4000}
     kit.update(vit)
     print(g.lua(f"""local S=game.surfaces.nauvis local x,y={x0},{y0} S.create_entity{{name='electric-energy-interface',position={{x-10,y-3}},force='player'}}

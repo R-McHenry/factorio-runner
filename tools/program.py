@@ -145,8 +145,10 @@ def steps():
         ("packs II", Cell().merge(flower2(territory.PACKS2, linked=False)[0], 22, 36, "ii_"), {}, None, {"assembling-machine-2": 24}),
         ("blue packs", all_of(P["blue"]), {5: BLUE, 7: BLUE, 4: ("advanced-circuit", REDS, 100), 0: ENGINE}, None,
          {"advanced-circuit": 6, "engine-unit": 4, "sulfur": 2}),
-        # packs lie about when the labs have nothing left to do with them: then there is a tech for roboports, or never
-        ("roboports", Cell(), {7: ("roboport", {"steel-plate": 45, "iron-gear-wheel": 45, "advanced-circuit": 45}, 2), 0: T[11]}, None, {"chemical-science-pack": 10}),
+        # both stocks full: one maker of each is enough, and the other bench is free. The recipe works once
+        # construction-robotics is known
+        ("rest", Cell(), {}, None, {"advanced-circuit": 95, "engine-unit": 48}),
+        ("roboports", Cell(), {4: ("roboport", {"steel-plate": 45, "iron-gear-wheel": 45, "advanced-circuit": 45}, 2), 0: T[11]}),
         ("territory", all_of(P["territory"]), {}, None, {"decider-combinator": 9, "constant-combinator": 9, "area-scanner": 10}),
     ]
     return P, body, out

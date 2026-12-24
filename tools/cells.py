@@ -38,6 +38,7 @@ def section(i, values, active=True):
 class Cell:
     def __init__(self):
         self.ents, self.wires, self.taken = {}, [], {}
+        self.floor = {}      # tiles to lay: (x, y) -> name
 
     def add(self, key, name, x, y, d=0, ghost_ok=False, **kw):
         w, h = size(name, d)
@@ -99,7 +100,8 @@ class Cell:
                 o["direction"] = e["d"]
             o.update(e["kw"])
             ents.append(o)
-        return {"blueprint": {"item": "blueprint", "label": label, "version": VERSION,
+        more = {"tiles": [{"position": {"x": x - origin[0], "y": y - origin[1]}, "name": n} for (x, y), n in self.floor.items()]} if self.floor else {}
+        return {"blueprint": {**more, "item": "blueprint", "label": label, "version": VERSION,
                               "icons": [{"index": 1, "signal": {"name": "blueprint-deployer"}}],
                               "snap-to-grid": {"x": 1, "y": 1}, "absolute-snapping": True,
                               "entities": ents,

@@ -52,6 +52,7 @@ end
 local F = {{filter = "name", name = "blueprint-deployer"}, {filter = "name", name = "area-scanner"}}
 script.on_event(defines.events.on_built_entity, born, F)
 script.on_event(defines.events.on_robot_built_entity, born, F)
+script.on_event(defines.events.on_space_platform_built_entity, born, F)
 script.on_event(defines.events.script_raised_built, born, F)
 script.on_event(defines.events.script_raised_revive, born, F)
 script.on_event(defines.events.on_entity_cloned, born, F)
