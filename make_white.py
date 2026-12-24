@@ -11,7 +11,7 @@ W.pole(-94, -29)
 for p in (-121, -114, -107, -100, -93, -86, -79, -72, -65, -58): W.pole(p, -19); W.pole(p, -25)
 W.pole(-54, -19); W.pole(-49, -23); L.pole(-44, -18, tag="line")
 AM2 = "assembling-machine-2"
-HOLD = {"copper-plate": 100, "copper-cable": 15, "electronic-circuit": 80, "sulfur": 15, "steel-plate": 50, "engine-unit": 10, "iron-gear-wheel": 12, "iron-plate": 20, "advanced-circuit": 20, "stone": 14, "pipe": 8, "plastic-bar": 40, "iron-ore": 6, "stone-brick": 20}
+HOLD = {"copper-plate": 160, "copper-cable": 15, "electronic-circuit": 80, "sulfur": 15, "steel-plate": 50, "engine-unit": 10, "iron-gear-wheel": 12, "iron-plate": 20, "advanced-circuit": 20, "stone": 14, "pipe": 8, "plastic-bar": 40, "iron-ore": 6, "stone-brick": 20}
 W.limits.update(HOLD)
 def wet(u, rec, lim, tag):            # the machine stands in oil.fk; its hands here
     W.hand(*W.place(wn, u - 1, 1), "S", "fast-inserter", items=eats(rec), tag=tag)
@@ -32,7 +32,7 @@ W.tap(ws, -86, "production-science-pack", 40); W.tap(ws, -79, "utility-science-p
 L.put("rocket-silo", -95, -34, tag="white.silo", recipe="rocket-part")
 for u, it in ((-96, "processing-unit"), (-95, "low-density-structure"), (-92, "rocket-fuel")): W.hand(u, -29, "S", "fast-inserter", items=[it], tag="silo.h")
 # from the blue ring: hands told by wire what to take
-take = [("copper-plate", "copper-cable", "iron-gear-wheel"), ("electronic-circuit", "sulfur"), ("steel-plate", "engine-unit"), ("iron-plate", "advanced-circuit", "stone", "pipe"), ("plastic-bar", "iron-ore", "stone-brick")]
+take = [("copper-plate",), ("electronic-circuit", "sulfur"), ("steel-plate", "engine-unit"), ("iron-plate", "advanced-circuit", "stone", "pipe"), ("plastic-bar", "iron-ore", "stone-brick"), ("copper-cable", "iron-gear-wheel", "copper-plate")]
 eye = L.at[WE, -25]; L.e[eye]["wired"] = True; L.e[eye]["a"].update(circuit_read_hand_contents=True, circuit_contents_read_mode=2)
 neg = L.put("arithmetic-combinator", -49, -25, tag="white.need", arithmetic_conditions={"first_signal": {"type": "virtual", "name": "signal-each"}, "second_constant": -1, "operation": "*", "output_signal": {"type": "virtual", "name": "signal-each"}})
 L.w.append(f"w 0 green {eye} {neg}#in")
@@ -41,14 +41,17 @@ near = neg + "#in"
 for x, y, d in [(x, -20, "W") for x in range(-51, -58, -1)] + [(-58, -20, "N"), (-58, -21, "N")]:
     b = L.put("transport-belt", x, y, d, tag="white.feed", circuit_read_hand_contents=True, circuit_contents_read_mode=1); L.w.append(f"w 0 green {near} {b}"); near = b
 last = neg + "#out"
-for x, items, c in zip((-51, -52, -53, -55, -56), take, ((-52, -16), (-52, -17), (-53, -17), (-55, -17), (-56, -17))):
+for x, items, c in zip((-51, -52, -53, -55, -56, -57), take, ((-52, -16), (-52, -17), (-53, -17), (-55, -17), (-56, -17), (-58, -17))):
     h = L.put("fast-inserter", x, -19, "S", tag="white.link", circuit_set_filters=True, use_filters=True)
     k = L.put("constant-combinator", *c, tag="white.need", sections={"sections": [{"index": 1, "filters": [dict(f, type="item", count=HOLD[f["name"]]) for f in filt(items)]}]})
     L.w += [f"w 0 green {last} {h}", f"w 0 red {k} {h}"]; last = h
 W.guard(-119, -25)
 # relief: what the guard counts as over goes into chests (their filters are the guard's own wire)
-for u in (-113, -112, -111):
+for u in (-119, -118, -117):
     L.put("fast-inserter", *W.place(ws, u, 1), W.dirs(ws)[1], tag="white.relief", ring="white", wired=True, circuit_set_filters=True, use_filters=True); L.put("steel-chest", *W.place(ws, u, 2), tag="white.relief")
+# three chests filled that way in the ring's bad hours: what the rockets want of it goes back
+for u, it, n in ((-113, "electronic-circuit", 90), (-112, "copper-plate", 100), (-111, "steel-plate", 50)):
+    W.hand(*W.place(ws, u, 1), W.dirs(ws)[0], "fast-inserter", items=[it], limit=(it, n), tag="back"); L.put("steel-chest", *W.place(ws, u, 2), tag="white.relief")
 L.put("roboport", -80, -8, tag="white.port4"); L.line((-79, -19), (-77, -9), tag="white.line")
 if __name__ == "__main__":
     from fk.api import read_terrain

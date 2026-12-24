@@ -1,6 +1,6 @@
 # O5c: o5b was saved by hand at about 6h18m; the white ring gets a guard that is really wired to it, and chests for what lay over
 from o5b
-[ decon -110,-22,-98,-21          # the white ring stands still when a lane is quite full: a dozen belts lifted out, with what lies on them
+[ decon -113,-21,-110,-20          # the relief hands there are to be turned round; the three chests are full
   at +1m
   paste out/full.fkp @0,0 ghosts
   when research low-density-structure and research processing-unit and research electric-engine and research rocket-fuel and research concrete and research logistic-robotics

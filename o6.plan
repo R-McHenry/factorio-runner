@@ -1,5 +1,7 @@
 # O6: the first rockets and the station: one sushi ring in orbit; then the freighter's pack and floor
 from o5c
+game --file lua/keep.lua x -114,-22,-109,-19
+paste out/full1.fkp @0,0 ghosts
 game --file platform.lua create name=station
 [ when used space-platform-starter-pack >= 1
   at +2m

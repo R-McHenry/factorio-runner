@@ -12,7 +12,7 @@ B.pole(BW - 3, 84); B.pole(BW + 3, 88)
 for x in (-48, -41, -34, -27, -20, -13): B.pole(x, 88)
 for x in (-34, -27, -20, -13): B.pole(x, BU - 2)
 B.pole(-6, 88)
-FE, CU, OF, OC = 200, 140, 200, 100      # one lane takes what the outside puts down: keep it under three quarters full
+FE, CU, OF, OC = 200, 250, 200, 160      # one lane takes what the outside puts down: keep it under three quarters full
 blo = ((0, BL), E, S)
 for x in (-48, -41, -34, -27, -20, -13): B.pole(x, BL + 3)
 for a in (-34, -27, -20, -13):
@@ -56,11 +56,11 @@ for gx, ys, d in ((BE + 6, range(-3, 22), 1), (BW - 6, range(-13, 24), -1)):
 B.pole(BW - 7, 20)
 # what robots bring, on the pole rows
 B.ask(beo, 14, "assembling-machine-1", 5, 5); B.ask(beo, 7, "transport-belt", 50, 14)
-# the core ring's spare plates come over just above the circuit makers: three hands there while the core is rich in them, two here
+# the core ring's spare copper plates come over just above the circuit makers (iron plates did, until the rust ring stood)
 for x, y, d in [(-42, y, "N") for y in (74, 73, 72)] + [(x, 71, "W") for x in (-42, -43, -44, -45)] + [(-46, y, "N") for y in range(71, 44, -1)] + [(x, 44, "W") for x in (-46, -47, -48)] + [(-49, 44, "N"), (-49, 43, "N"), (-49, 42, "N")] + [(-47, y, "S") for y in range(24, 44)]:
     L.put("transport-belt", x, y, d, tag="core.link")
-for y in (72, 73, 74): R.hand(-41, y, "E", "fast-inserter", items=["iron-plate"], over=("iron-plate", 150), tag="link")
-B.hand(-50, 44, "E", "fast-inserter", items=["iron-plate"], limit=("iron-plate", FE), tag="core.link")
+for y in (72, 73, 74): R.hand(-41, y, "E", "fast-inserter", items=["copper-plate"], over=("copper-plate", 50), tag="link")
+B.hand(-50, 44, "E", "fast-inserter", items=["iron-plate", "copper-plate"], limit=("copper-plate", CU), tag="core.link")
 # six more copper drills put their ore on the same belt's other lane
 for y in (25, 28, 31, 34, 37, 40): L.put("electric-mining-drill", -45, y, "W", tag="core.link")
 for y in (42, 43): B.hand(-50, y, "E", "fast-inserter", items=["copper-ore"], limit=("copper-ore", OC), tag="core.link")
