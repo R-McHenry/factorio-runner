@@ -14,3 +14,22 @@
 - Storage chests at makers need a filter, or robots fill them with junk and the maker stands still.
 - Lightning: 22 rods give 1 to 1.5 MW on average with 20 accumulators; the accumulators are the limit (300 kW each while a rod holds a charge).
 - `carry`: only one at a time into one chest. A changed recipe leaves a stranger in a hand: bring exact amounts.
+- The reactor needs its red wire laid by a plan line; with it one fuel cell lasts 40 minutes and more at 4 MW, without it 200 seconds. A hand takes the spent cells out (a reactor with fifty in it stops).
+- A layout pasted again lists every pole: one that still named the pole under the silo ordered the silo down.
+- A landing pad stands on even places only (centre x and y even).
+- `made X` counts from the start of the run: with six panels of the kit in store the maker stops at its limit before `made 11`. Use `have`.
+- Give robots two minutes between a `decon` and a paste on the same ground.
+- **Over Fulgora middling asteroids drift into a platform that stands still.** A half built station without guns is eaten faster than it grows (first launch: 388 of 460 floor tiles missing after an hour). On a free bench four turrets held for about an hour on 1,000 piercing magazines; carbon was plentiful (213 chunks in 75 minutes for four collectors, enough for 10,000 packs).
+
+## Stages (game time at the save, all played in the real game unless said otherwise)
+| plan | what | save at |
+|---|---|---|
+| p01-p04 | power, ring, drills, labs, red and green science | 1h |
+| p05-p08 | oil, sulfur, reactor on melted ice, ring gate, first 20 blue packs | 3h52 |
+| p09 | second blue pair, robots' research | 4h37 |
+| p10 | steel chests, passive chests, chemical plants, oil block, electric engines, stock off the ring | 4h58 |
+| p11 | rocket silo made and built, first rocket's fifty parts | 10h23 |
+| p12 | shops on the ring, panels, guns, magazines, floor, landing pad, the station Ember | in work |
+
+## Drawn only, not yet played
+- `s15_em` (em.fk): electromagnetic works, routed by the toolkit without findings. `s16a_refined`: refined concrete.

@@ -1,0 +1,1 @@
+for _,e in pairs(game.surfaces.fulgora.find_entities_filtered{name="rocket-silo"}) do for i=1,12 do local v=e.get_inventory(i) if v then local c={} for _,k in pairs(v.get_contents()) do c[#c+1]=k.name..' '..k.count end rcon.print(i..' '..table.concat(c,',')) end end end

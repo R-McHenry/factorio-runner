@@ -19,7 +19,6 @@ game --file ../fk/library/platform.lua create name=ember planet=fulgora
   decon -61,-102,-59,-97
   decon -41,-102,-39,-97
   at +2m
-  paste out/_shop_floor.fkp @0,0 ghosts
   when research space-platform
   paste out/_shop_collector.fkp @0,0 ghosts
   when made asteroid-collector >= 4
@@ -37,6 +36,9 @@ game --file ../fk/library/platform.lua create name=ember planet=fulgora
   paste out/_shop_pad.fkp @0,0 ghosts
   when made cargo-landing-pad >= 1
   paste out/s13b_pad.fkp @0,0 ghosts
+  decon -57,-102,-55,-97
+  at +2m
+  paste out/_shop_floor.fkp @0,0 ghosts
 ]
 [ decon -53,-102,-51,-97
   at +2m
@@ -45,11 +47,13 @@ game --file ../fk/library/platform.lua create name=ember planet=fulgora
 [ decon -37,-102,-35,-97
   when research gun-turret
   paste out/_shop_turret.fkp @0,0 ghosts
-  when made gun-turret >= 6 and made firearm-magazine >= 1000 and have solar-panel >= 12 and have space-platform-foundation >= 260 and have rocket-fuel >= 700 and have low-density-structure >= 800
+  when made gun-turret >= 6 and made firearm-magazine >= 1000 and have solar-panel >= 12 and have space-platform-foundation >= 320 and have rocket-fuel >= 700 and have low-density-structure >= 800
   save p12a
   decon -37,-102,-35,-97
   at +2m
-  paste out/_shop_pack.fkp @0,0 ghosts
+  p: paste out/_shop_pack.fkp @0,0 ghosts
+  when built p
+  carry space-platform-foundation 60 in @-35,-102 --name passive-provider-chest
   when used space-platform-starter-pack >= 1
   at +2m
   game --file lua/ember_floor1.lua surface=platform-1
