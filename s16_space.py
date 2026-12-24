@@ -34,10 +34,47 @@ def alarm(r, sp, w, g):
     sp.unload(); g.last = 0; g.small(); r.say("guns ask", rounds(r, low=7, n=12, area=defence.HOME)); w.B.set(0, "firearm-magazine", 500, secs=90); w.B.set(101, "repair-pack", 60, secs=60); busy(r, w, lambda: r.stock("repair-pack") >= 30, "repair packs", 20 * MIN, g.small)
     w.B.set(101, "piercing-rounds-magazine", 700, secs=60); busy(r, w, lambda: r.stock("piercing-rounds-magazine") >= 250, "rounds in store", 40 * MIN, g.small); g.heal(); g.hunt(60)
     busy(r, w, lambda: r.stock("piercing-rounds-magazine") >= 500, "more rounds", 40 * MIN, g.small); r.save("s16b3a")
-def lasers(r, sp, w, g, n=150):
-    """Grey packs on the quad, laser turrets learnt: guns that need no carrier."""
-    r.agenda = ["laser-turret"] + [t for t in r.agenda if t != "laser-turret"]; w.want = {"grenade": n // 2, "stone-wall": n, "construction-robot": 40}; w.until(lambda: r.stock("grenade") >= n // 2 and r.stock("stone-wall") >= n, "grenades and walls", limit=60 * MIN, hook=g.small)
-    w.B.set(101, "military-science-pack", n + 10, secs=60); w.benches = [0]; w.want = {"construction-robot": 40, "logistic-robot": 30, "rocket": 300}; w.until(lambda: r.stock("military-science-pack") + r.in_labs("military-science-pack") >= n, "grey packs", limit=90 * MIN, hook=g.small); w.benches = [0, 101]; r.save("s16b3b")
+def again(r, sp, w, g):
+    """From 36:59 once more, guns and nests first. (Three tries that went for orbit first ended with empty guns in the north and a lost smelter.)"""
+    short_exit(r); r.lay(plastic_drop(), "Drop plastic"); go_to(r, 21, "Drop [item=plastic-bar]"); r.go(60 * SEC); limits(r)
+    r.agenda = ["laser-turret", "physical-projectile-damage-4"] + [t for t in r.agenda if t != "laser-turret"]; g.last = 0; g.small(); r.say("guns ask", rounds(r, low=7, n=12, area=defence.HOME))
+    w.B.set(101, "grenade", 80, secs=90); w.B.set(0, "stone-wall", 170, secs=60); sentry(r, sp, g)
+    busy(r, w, lambda: r.stock("grenade") >= 78 and r.stock("stone-wall") >= 155, "grenades and walls", 30 * MIN, lambda: small(r, sp, g)); w.B.set(101, "military-science-pack", 160, secs=60); w.B.set(0, "repair-pack", 60, secs=60)
+    busy(r, w, lambda: r.stock("military-science-pack") + r.in_labs("military-science-pack") >= 150, "150 grey packs", 40 * MIN, lambda: small(r, sp, g)); r.save("s16n0")
+SENTRY = (100, -92)
+def sentry(r, sp, g, n=650):
+    """The spider as a guard: behind the northern post, in reach of the house's robots, its tubes fire at whatever comes within 36 tiles."""
+    sp.walk((14, 4)); have = g.rockets(); sp.load({"rocket": max(0, min(n, r.stock("rocket") + have) - have + sp.trunk().get("rocket", 0))}, limit=6 * MIN); g.tubes(); sp.walk((60, -40), SENTRY); r.say("the spider stands guard, rockets", g.rockets())
+def small(r, sp, g):
+    """The household round with the guard: fresh tubes, home to load when they run low."""
+    g.small(); g.tubes()
+    if g.rockets() < 120 and r.stock("rocket") > 200 or sp.hp() < 900: sentry(r, sp, g)
+LASERS = [(100, -100), (80, -98), (128, -100), (160, 66), (190, 66), (18, -56), (60, -84), (12, 64), (36, 70), (-30, 64), (-52, 44), (-54, 4), (-30, -14), (240, 66), (176, -62)]          # the north first
+def laser_post(r, x, y, n=6):
+    """Six laser turrets in two rows with a pole between, joined to the nearest pole by a chain of medium ones."""
+    no = power.taken(r, x - 40, y - 40, x + 40, y + 40); q = defence.near(no, x, y, w=8, h=6)
+    if not q: return r.say("no ground for lasers at", x, y)
+    cx, cy = q; S = Sheet2()
+    for i in range(n // 2): S.tile("laser-turret", cx - 3 + 2 * i, cy - 3); S.tile("laser-turret", cx - 3 + 2 * i, cy)
+    for k in [c for e in S.e for c in tiles(*e)]: no.add(k)
+    poles = r.js(f"local o={{}} for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{{type='electric-pole',force='player',position={{{cx},{cy}}},radius=60}}) do if p.electric_network_id==game.surfaces.nauvis.find_entities_filtered{{type='roboport',position={{8,8}},radius=2}}[1].electric_network_id then o[#o+1]={{p.position.x,p.position.y,p.name}} end end return o")
+    if not poles: return r.say("no pole near", x, y)
+    px, py, pn = min(poles, key=lambda p: (p[0] - cx) ** 2 + (p[1] - cy) ** 2); at = (cx - 1, cy - 1); first_ = S.tile(MP, *at); no.add(at); last = first_; tx, ty = at
+    while (tx + .5 - px) ** 2 + (ty + .5 - py) ** 2 > 81:
+        c = [(a, b) for a in range(tx - 8, tx + 9) for b in range(ty - 8, ty + 9) if (a - tx) ** 2 + (b - ty) ** 2 <= 72 and (a, b) not in no]; a = min(c, key=lambda p: (p[0] + .5 - px) ** 2 + (p[1] + .5 - py) ** 2)
+        if a == (tx, ty) or len(S.e) > 40: return r.say("no way for poles to", x, y)
+        k = S.tile(MP, *a); S.wire(last, k); last = k; tx, ty = a; no.add(a)
+    P = S.put(pn, px, py); S.wire(last, P); r.lay(S, f"lasers at {cx},{cy}"); return S
+def lasers(r, sp, w, g, n=90):
+    """Laser turrets as fast as the batteries come: six a post, the northern ones first. They need no carrier, and laser goes through a big biter's hide."""
+    w.want = {"laser-turret": 12, "medium-electric-pole": 20, "piercing-rounds-magazine": 0}; busy(r, w, lambda: r.known("laser-turret"), "laser turrets learnt", 40 * MIN, lambda: (small(r, sp, g), w.step())); battery(r)
+    todo = list(LASERS); t0 = r.tick
+    while todo and r.tick - t0 < 240 * MIN:
+        small(r, sp, g); w.step(); r.study()
+        if r.stock("laser-turret") >= 6: S = laser_post(r, *todo.pop(0)); r.save("s16n1") if len(todo) % 4 == 0 else None
+        if len(todo) == len(LASERS) - 4 and "construction-robot" not in w.want: w.want.update({"construction-robot": 6, "logistic-robot": 4})
+        r.go(30 * SEC)
+    r.save("s16n1")
 def health(r, sp, w, g):
     """Repair packs before anything else, then the nests, then the four depots on the southern stub."""
     w.want = {"repair-pack": 60}; w.until(lambda: r.stock("repair-pack") >= 30, "repair packs", limit=60 * MIN, hook=g.small); g.hunt(90); r.save("s16b3"); parking(r, sp, w, g)
@@ -102,8 +139,9 @@ def first(r, sp, w, g):
 if __name__ == "__main__":
     a = sys.argv[1] if len(sys.argv) > 1 else "s15c"; r, sp, w, g = begin16(a)
     if a == "s15c": first(r, sp, w, g); a = "s16a"
+    if a == "s15c1": again(r, sp, w, g); a = "s16n0"
+    if a == "s16n0": lasers(r, sp, w, g); a = "s16n1"
     if a == "s16b2": go_to(r, 33, "Fuel", "inactivity") if len(sys.argv) > 2 else None; alarm(r, sp, w, g); a = "s16b3a"
-    if a == "s16b3a": lasers(r, sp, w, g); a = "s16b3b"
     if a == "s16b3b": health(r, sp, w, g); a = "s16b4"
     if a == "s16b3": parking(r, sp, w, g); a = "s16b4"
     if a in ("s16b4", "s16c0", "s16c1"): g.sheets["depots"] = depot_yard; g.road = g.road + ROAD_D; g.sites += [(375, 100), (375, 160)]; orbit(r, sp, w, g, {"s16c0": 1, "s16c1": 2}.get(a, 0))

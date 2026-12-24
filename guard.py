@@ -31,6 +31,7 @@ def mine_posts():
 class Guard:
     def __init__(s, r, w, sp, sites=SITES + HOMES, reach=100, every=6 * MIN): s.r, s.w, s.sp, s.sites, s.reach, s.every = r, w, sp, sites, reach, every; s.last = 0; s.busy = False; s.sheets = dict(SHEETS); s.road = ROAD + HOME_ROAD; s.pause = {}
     coal = False
+    most = 14                                                      # more spawners and worms than this and the biters soak up every rocket: 25 cost two spiders (37:36, 38:25)
     def foes(s):
         at = ",".join(f"{{{x},{y}}}" for x, y in s.sites)
         return [tuple(p) for p in s.r.js(f"""local seen,o={{}},{{}} for _,p in pairs{{{at}}} do for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{type='unit-spawner',force='enemy',position=p,radius={s.reach}}}) do if not seen[e.unit_number] then seen[e.unit_number]=true o[#o+1]={{math.floor(e.position.x),math.floor(e.position.y)}} end end end return {{o=o}}""")["o"] or []]
@@ -43,10 +44,12 @@ class Guard:
     def strike(s, nest):
         """The spider walks to 33 tiles from the nearest spawner or worm, out of their reach, and lets its rockets fly: a free bench cleared 22 with 250.
         Against a big nest it first sets up sixteen guns seven tiles behind itself: they take the biters, the rockets the nest."""
-        r, sp = s.r, s.sp; al = s.around(*nest); want = min(1000, 14 * len(al) + 100); s.tubes(); big = len(al) > 6; KIT = {"gun-turret": 16, "piercing-rounds-magazine": 160} if big else {}
+        r, sp = s.r, s.sp; al = s.around(*nest)
+        if len(al) > s.most: r.say("too big for the spider:", nest, len(al)); s.pause[nest] = r.tick + 10 * 60 * MIN; return False
+        want = min(1000, 14 * len(al) + 100); s.tubes(); big = len(al) > 6; KIT = {"gun-turret": 16, "piercing-rounds-magazine": 160} if big else {}
         t = sp.trunk()
         if s.rockets() < want or any(t.get(k, 0) < n for k, n in KIT.items()):
-            crew(r, sp); sp.load({**{k: 2 * n for k, n in KIT.items() if r.stock(k) >= 2 * n}, "rocket": min(want + 200, 1000, r.stock("rocket") + t.get("rocket", 0))}, limit=10 * MIN); s.tubes()
+            crew(r, sp); sp.load({**{k: 2 * n for k, n in KIT.items() if r.stock(k) >= 2 * n}, "rocket": max(0, min(want + 200, 1000, r.stock("rocket") + s.rockets()) - s.rockets() + t.get("rocket", 0))}, limit=10 * MIN); s.tubes()
         if s.rockets() < 100: r.say("no rockets for", nest); s.pause[nest] = r.tick + 15 * MIN; return False
         r.say("strike at", nest, len(al), "spawners and worms, rockets", s.rockets(), "health", int(sp.hp())); sp.crew_in(); t0 = r.tick; stand = None; n0 = len(al)
         def near():
@@ -64,7 +67,7 @@ class Guard:
         n1 = len(s.around(*nest)); ok = n1 == 0; r.say("struck" if ok else f"the nest stands, {n0} -> {n1}", nest, "rockets", s.rockets(), "health", int(sp.hp()), "in", (r.tick - t0) // SEC, "s"); s.pause[nest] = r.tick + (0 if ok else 20 * MIN)
         if stand:
             x, y = stand; r.lua(f"for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{type={{'entity-ghost','item-request-proxy'}},position={{{x},{y}}},radius=12}}) do e.destroy() end rcon.print(1)")
-            if sp.hp() >= 1000: r.decon(x - 6, y - 6, x + 6, y + 8, ["gun-turret"]); sp.walk((x, y)); r.go(20 * SEC); sp.crew_in()
+            if sp.hp() >= 1500: r.decon(x - 6, y - 6, x + 6, y + 8, ["gun-turret"]); sp.walk((x, y)); r.go(20 * SEC); sp.crew_in()
         if sp.hp() < 1200: sp.flee(); sp.fled = False
         return ok
     def heal(s, full=2800, limit=8 * MIN):
