@@ -57,10 +57,10 @@ w 0 copper P_-12_60 P_-36_46
 w 0 copper P_-30_16 P_-36_46
 w 0 copper P_55_38 P_55_7
 e k1 assembling-machine-2 -44,-27 E recipe=concrete
-e k2 inserter -46,-28 W
-e k3 requester-chest -47,-28 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-ore","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"stone-brick","quality":"normal"}],"index":1}]}'
-e k4 inserter -46,-26 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"concrete"},"constant":1000,"comparator":"<"}'
-e k5 passive-provider-chest -47,-26
+e k2 inserter -45,-25 S
+e k3 requester-chest -45,-24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-ore","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"stone-brick","quality":"normal"}],"index":1}]}'
+e k4 inserter -43,-25 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"concrete"},"constant":1000,"comparator":"<"}'
+e k5 passive-provider-chest -43,-24
 e P_-46_-27 medium-electric-pole -46,-27
 e P_7_45 big-electric-pole 7,45
 e P_7_41 medium-electric-pole 7,41

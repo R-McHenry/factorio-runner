@@ -98,13 +98,4 @@ on way repeat 1m when time < 300h do game --file lua/where.lua
   ready: warn "the seat on Vulcanus is in stock"
   save p20a
 ]
-[
-  when done ready and have space-science-pack >= 900
-  game --file lua/pause.lua research=on
-  game --file lua/first.lua planet-discovery-vulcanus
-  when research planet-discovery-vulcanus
-  save p20b
-]
-on wrens repeat 1m when done ready do game --file lua/shuttle.lua name=wren a=nauvis b=fulgora full=2950 low=1300 unless=roboport
-on robins repeat 1m when done ready do game --file lua/shuttle.lua name=robin a=nauvis b=fulgora full=2950 low=1300 unless=lab space-science-pack=500
 end +2400m

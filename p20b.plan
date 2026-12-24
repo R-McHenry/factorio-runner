@@ -1,0 +1,23 @@
+# Robin first, then Wren: space packs down to the labs of Fulgora, the seat on Vulcanus up; ice before anything else, for its water is the fuel
+from p20a
+on helm1 repeat 5m when time < 300h do game --file lua/helm.lua name=wren -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+on helm2 repeat 5m when time < 300h do game --file lua/helm.lua name=robin -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+on way repeat 1m when time < 300h do game --file lua/where.lua
+game --file lua/ask.lua hub=wren cargo-landing-pad=1:1 big-electric-pole=5:5 roboport=3:3 storage-chest=4:4 medium-electric-pole=30:30 solar-panel=26:26 inserter=24:24 requester-chest=12:12 passive-provider-chest=9:9 pipe=25:25 accumulator=6:6 construction-robot=20:20 logistic-robot=40:40
+game --file lua/ask.lua hub=robin pumpjack=1:1 assembling-machine-2=6:6 electric-mining-drill=2:2 offshore-pump=1:1 steel-chest=1:1 lab=5:5 efficiency-module=24:24 steel-plate=200:200 electronic-circuit=150:150 refined-concrete=80:80 lubricant-barrel=2:2 low-density-structure=60:60 rocket-fuel=60:60
+[
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_eff.fkp @0,0 ghosts
+  when have efficiency-module >= 24
+  ready: warn "efficiency modules are in stock"
+]
+on robins repeat 1m when done ready do game --file lua/shuttle.lua name=robin a=nauvis b=fulgora full=2950 low=1200 unless=lab space-science-pack=500
+on wrens repeat 1m when done ready do game --file lua/shuttle.lua name=wren a=nauvis b=fulgora full=2950 low=1200 unless=roboport after=robin:lab
+[
+  when have space-science-pack >= 900
+  game --file lua/pause.lua research=on
+  game --file lua/first.lua planet-discovery-vulcanus
+]
+request @22,45 cargo-landing-pad space-science-pack=1000 on nauvis      # played: only after Wren came home, and the pad had taken chests and robots out of her hold
+end +2400m

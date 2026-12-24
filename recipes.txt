@@ -12,6 +12,7 @@ cargo-landing-pad: steel-plate 25, processing-unit 10, concrete 200 -> 1 in 30 s
 chemical-plant: steel-plate 5, iron-gear-wheel 5, electronic-circuit 5, pipe 5 -> 1 in 5 s
 construction-robot: electronic-circuit 2, flying-robot-frame 1 -> 1 in 0.5 s
 crusher: steel-plate 10, electric-engine-unit 10, low-density-structure 20 -> 1 in 10 s
+efficiency-module: electronic-circuit 5, advanced-circuit 5 -> 1 in 15 s
 electric-furnace: steel-plate 10, advanced-circuit 5, stone-brick 10 -> 1 in 5 s
 electric-mining-drill: iron-plate 10, iron-gear-wheel 5, electronic-circuit 3 -> 1 in 2 s
 electromagnetic-plant: steel-plate 50, processing-unit 50, holmium-plate 150, refined-concrete 50 -> 1 in 10 s
