@@ -1,0 +1,4 @@
+local S=game.surfaces.nauvis local o={} local A={{X0,Y0},{X1,Y1}}
+for _,m in pairs(S.find_entities_filtered{area=A,type={'assembling-machine','chemical-plant','oil-refinery','furnace','rocket-silo'}}) do local r=m.get_recipe() local t='' if r then for _,i in pairs(r.ingredients) do local h=i.type=='fluid' and m.get_fluid_count(i.name) or m.get_item_count(i.name) if h<i.amount then t=t..' lacks '..i.name end end end local s='?' for k,v in pairs(defines.entity_status) do if v==m.status then s=k end end o[#o+1]=(r and r.name or m.name)..' '..math.floor(m.position.x)..','..math.floor(m.position.y)..' '..s..t end
+for _,c in pairs(S.find_entities_filtered{area=A,type='logistic-container'}) do o[#o+1]=c.name..' '..math.floor(c.position.x)..','..math.floor(c.position.y)..' '..serpent.line(c.get_inventory(1).get_contents()) end
+rcon.print(table.concat(o,'\n'))

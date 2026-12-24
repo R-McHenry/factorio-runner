@@ -39,3 +39,16 @@ module GreenCell box (-1, -7) (1, 4) {
   net fe: fe_in -> fe_out, m.feed
   net p: p_in, m.take -> p_out
 }
+# One requester chest for several things; the hands round it take only what their machine lacks. Its list is set in the game.
+module Req2<a, b> box (0, 0) (0, 0) {
+  m = Literal<file="ents/requester.ent", item=$a, count=60> @(0, 0)
+  port pa: out $a @cells (0, 0)
+  port pb: out $b @cells (0, 0)
+}
+module Req4<a, b, c, d> box (0, 0) (0, 0) {
+  m = Literal<file="ents/requester.ent", item=$a, count=60> @(0, 0)
+  port pa: out $a @cells (0, 0)
+  port pb: out $b @cells (0, 0)
+  port pc: out $c @cells (0, 0)
+  port pd: out $d @cells (0, 0)
+}

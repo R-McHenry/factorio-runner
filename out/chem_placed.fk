@@ -1,0 +1,52 @@
+# The home chemistry: three wells through two advanced refineries; heavy cracked to light, light to solid and rocket fuel, gas to
+# plastic and sulfur, sulfur to acid; electric engines and concrete for the silo.
+import ChemPlant, Refinery, Pumpjack, Provider from "machines.fk"
+import OffshorePump, Tank from "power.fk"
+import AsmF, Req4 from "../cells.fk"
+w1 = Pumpjack @(6, -10)
+w2 = Pumpjack @(11, -10)
+w3 = Pumpjack @(16, -10)
+sea = OffshorePump @(-14, -46, rot 0)
+r1 = Refinery<recipe=advanced-oil-processing> @(6, -20)
+r2 = Refinery<recipe=advanced-oil-processing> @(15, -20)
+plastic = ChemPlant<recipe=plastic-bar> @(25, -14)
+sulfur = ChemPlant<recipe=sulfur> @(25, -23)
+stuff = Req4<a=coal, b=iron-plate> @(29, -14)
+pout = Provider @(21, -13)
+sout = Provider @(29, -17)
+acid = ChemPlant<recipe=sulfuric-acid> @(33, -19)
+crack = ChemPlant<recipe=heavy-oil-cracking> @(3, -32)
+lub = ChemPlant<recipe=lubricant> @(11, -32)
+sf1 = ChemPlant<recipe=solid-fuel-from-light-oil> @(18, -40)
+sf2 = ChemPlant<recipe=solid-fuel-from-light-oil> @(18, -46)
+rf1 = AsmF<recipe=rocket-fuel> @(28, -40)
+rf2 = AsmF<recipe=rocket-fuel> @(34, -40)
+rf3 = AsmF<recipe=rocket-fuel> @(40, -40)
+rf4 = AsmF<recipe=rocket-fuel> @(46, -40)
+parts = Req4<a=engine-unit, b=electronic-circuit, c=stone-brick, d=iron-ore> @(24, -31)
+ee = AsmF<recipe=electric-engine-unit> @(20, -31)
+con = AsmF<recipe=concrete> @(28, -31)
+eout = Provider @(20, -34)
+cout = Provider @(32, -31)
+light = Tank<fluid=light-oil> @(10, -40)
+port vit: out sulfuric-acid @(56, -26, e) rate=1.5/s
+port fuel: out rocket-fuel @(56, -44, e) rate=0.2/s
+net crude: w1.out, w2.out, w3.out -> r1.in2, r2.in2
+net gas: r1.out3, r2.out3 -> plastic.in1, sulfur.in2
+net hv: r1.out1, r2.out1 -> crack.in2, lub.in1
+net li: r1.out2, r2.out2, crack.out1 -> light.fill, sf1.in1, sf2.in1, rf1.in1, rf2.in1, rf3.in1, rf4.in1
+net water: sea.out -> sulfur.in1, r1.in1, r2.in1, crack.in1, acid.in1, con.in1
+net lb: lub.out1 -> ee.in1
+net ac: acid.out1 -> vit
+net c: stuff.pa rate=1/s -> plastic.feed
+net fe: stuff.pb -> acid.feed
+net p: plastic.take -> pout.fill
+net s: sulfur.take -> sout.fill, acid.feed
+net solid: sf1.take, sf2.take -> rf1.feed, rf2.feed, rf3.feed, rf4.feed
+net rf: rf1.take, rf2.take, rf3.take, rf4.take -> fuel
+net e1: parts.pa -> ee.feed
+net e2: parts.pb -> ee.feed
+net c1: parts.pc -> con.feed
+net c2: parts.pd -> con.feed
+net eo: ee.take -> eout.fill
+net co: con.take -> cout.fill
