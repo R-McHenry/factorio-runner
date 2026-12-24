@@ -30,6 +30,32 @@ def lights(r, sp, w, g, stop=0):
             laser_post(r, *todo.pop(0)); r.save("s17d")
         r.go(30 * SEC)
     r.say("ok: posts lit, left", todo)
+SHELF = {"laser-turret": 6, "medium-electric-pole": 12, "construction-robot": 4, "logistic-robot": 4, "repair-pack": 40}
+def minder(r, sp, w, g):
+    """What goes on beside every stage: the guard's rounds, and a new laser post whenever six are in store."""
+    def hook():
+        g.look()
+        if r.stock("laser-turret") >= 6:
+            for p in LASERS:
+                if r.lua(f"rcon.print(game.surfaces.nauvis.count_entities_filtered{{name='laser-turret',position={{{p[0]},{p[1]}}},radius=16}}+game.surfaces.nauvis.count_entities_filtered{{name='entity-ghost',ghost_name='laser-turret',position={{{p[0]},{p[1]}}},radius=16}})") == "0": laser_post(r, *p); break
+    return hook
+def rocket_site(r, sp, w, g):
+    """The silo on the single bench, then the pad and the starter pack."""
+    import rocket; hook = minder(r, sp, w, g)
+    w.benches = [101]; w.want = {**SHELF, "pipe": 110}; w.until(lambda: r.stock("steel-plate") >= 1300 and r.stock("processing-unit") >= 200 and r.stock("pipe") >= 100, "what the silo needs", limit=200 * MIN, hook=hook)
+    w.B.set(0, "rocket-silo", 1, secs=1); w.until(lambda: r.stock("rocket-silo") > 0, "a rocket silo", limit=180 * MIN, hook=hook); r.lay(rocket.silo(), "the rocket silo"); w.benches = [0, 101]; frames(r); r.save("s17f")
+def starter(r, sp, w, g):
+    hook = minder(r, sp, w, g); w.want = {"space-platform-starter-pack": 1, "cargo-landing-pad": 1, **SHELF}
+    w.until(lambda: r.stock("cargo-landing-pad") > 0 and r.stock("space-platform-starter-pack") > 0, "pad and starter pack", limit=300 * MIN, hook=hook); pad(r); w.until(lambda: crafted(r), "the first rocket", limit=300 * MIN, hook=hook); found(r); r.go(60 * SEC); r.save("s17g")
+def ship(r, sp, w, g, start=0):
+    hook = minder(r, sp, w, g)
+    if start == 0: ring(r)
+    for i, load in list(enumerate(LOADS))[start:]:
+        need = Counter()
+        for l in LOADS[i:]: need.update({k: n for k, n in l.items() if k != "iron-plate"})
+        def ok():
+            have = r.js("local o={_=1} for n,x in pairs(game.forces.player.recipes) do if x.enabled then o[n]=1 end end return o"); w.want = {**{k: n for k, n in need.items() if k in have}, **SHELF}; return crafted(r) and all(r.stock(k) >= n for k, n in load.items())
+        w.until(ok, f"load {i + 1} and its rocket", limit=400 * MIN, hook=hook); send(r, load); r.go(90 * SEC); rules(r); r.say("hub", hub(r)); r.save(f"s17h{i}")
 if __name__ == "__main__":
     a = sys.argv[1] if len(sys.argv) > 1 else "s15a"; r, sp, w, g = begin17(a)
     if a == "live": a = sys.argv[2]
@@ -37,4 +63,7 @@ if __name__ == "__main__":
     if a == "s17a": yard(r, sp, w, g); a = "s17b"
     if a == "s17b": grey(r, sp, w, g); a = "s17c"
     if a == "loop": loop_end(r, sp, w, g); a = "s17d"
-    if a in ("s17c", "s17d"): lights(r, sp, w, g, 10)
+    if a in ("s17c", "s17d"): lights(r, sp, w, g, 10); a = "s17e"
+    if a == "s17e": fleet(r, g, 7); rocket_site(r, sp, w, g); a = "s17f"
+    if a == "s17f": starter(r, sp, w, g); a = "s17g"
+    if a.startswith("s17g") or a.startswith("s17h"): ship(r, sp, w, g, int(a[4:]) + 1 if a[3] == "h" else 0)
