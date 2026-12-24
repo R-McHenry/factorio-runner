@@ -43,6 +43,13 @@ def filters(r):
     r.say("filters", r.lua("""local S=game.surfaces.nauvis local n=0 for _,p in pairs{{31.5,-13.5,'iron-plate'},{27.5,-13.5,'coal'}} do local e=S.find_entities_filtered{type='inserter',position={p[1],p[2]},radius=0.4}[1] if e then e.use_filters=true e.inserter_filter_mode='whitelist' e.set_filter(1,p[3]) n=n+1 end end rcon.print(n)"""))
     r.decon(33, -15, 33, -14, ["transport-belt"]); r.decon(31, -14, 31, -14, ["long-handed-inserter"]); r.go(20 * SEC); S = Sheet2(); S._one("transport-belt", 33, -14, 0); S._one("transport-belt", 33, -15, 0)
     S.tile("long-handed-inserter", 31, -14, 12, use_filters=True, filters=[{"index": 1, "name": "iron-plate", "quality": "normal", "comparator": "="}]); r.lay(S, "a hand that takes only iron")
+def cracker(no):
+    """Light oil to gas. Without it the light oil tank fills, both refineries stop, and with them plastic, sulfur and acid."""
+    from power import deep
+    S = Sheet2(); S.tile("chemical-plant", 14, -37, 0, recipe="light-oil-cracking")
+    deep(S, no, (3, -45), (14, -45)); S.tile("pipe-to-ground", 14, -44, 0); S.tile("pipe-to-ground", 14, -38, 8)          # water
+    for p in [(15, y) for y in range(-43, -38)] + [(16, -39), (16, -38)]: S.tile("pipe", *p)                             # light oil
+    deep(S, no, (14, -34), (14, -27), (17, -27)); S.chain(MP, [(22, -32), (17, -34)]); return S                          # gas
 def explosives():
     """A plant beside the chemistry's requester chest (coal, sulfur): explosives for the spider's rockets."""
     S = Sheet2(); S.tile("inserter", 29, -13, 0); S.tile("chemical-plant", 28, -12, 8, recipe="explosives");

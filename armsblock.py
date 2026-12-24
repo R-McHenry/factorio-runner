@@ -9,11 +9,13 @@ def block():
     S.tile(A, 134, 5, recipe="firearm-magazine"); S.tile(I, 135, 4, 0); S.tile(I, 137, 7, 12); S.tile(A, 138, 7, recipe="piercing-rounds-magazine"); S.tile(L, 139, 10, 8); S.tile(I, 139, 6, 8); S.tile(P, 139, 5, bar=8)         # rounds
     S.tile(A, 146, 5, recipe="rocket"); S.tile(I, 147, 4, 0); S.tile(I, 147, 8, 0); S.tile(P, 147, 9, bar=10)                                                                                                    # rockets
     S.chain(MP, [(141, 10), (137, 5)]); S.chain(MP, [(141, 10), (149, 7)]); return S
-def steel_row(n=15, x0=126):
+def steel_row(n=15, x0=126, west=False):
     """Furnaces on the plate belt (y 3), hand to hand, steel west along y -2 into a provider chest. Robots bring the little coal they need."""
     S = Sheet2()
     for i in range(n): x = x0 + 2 * i; S.tile("inserter", x, 2, 8); S.tile("stone-furnace", x, 0); S.tile("inserter", x, -1, 8)
-    k = S.chain(MP, [(x0 + 1 + 6 * i, 2) for i in range((n + 2) // 3)]); S.belt((x0 + 2 * n - 1, -2), (99, -2)); S.tile("fast-inserter", 98, -2, 4); S.tile("passive-provider-chest", 97, -2)
+    k = S.chain(MP, [(x0 + 1 + 6 * i, 2) for i in range((n + 2) // 3)])
+    if west: S.wire(k[-1], S.tile(MP, 124, 2)); return S
+    S.belt((x0 + 2 * n - 1, -2), (99, -2)); S.tile("fast-inserter", 98, -2, 4); S.tile("passive-provider-chest", 97, -2)
     S.chain(MP, [(x0 + 1, 2), (124, 2)]); S.chain(MP, [(113, -4), (106, -3), (100, -3)]); return S
 FEED = [(139, 8, "steel-plate", 100, 30), (147, 6, "explosives", 50, 25), (147, 6, "iron-plate", 100, 20)]
 def feed(r):
