@@ -1,0 +1,2 @@
+-- payfloor SURFACE: floor ghosts the hub will not lay are revived here, each paid for with a foundation out of that hub (nothing is given)
+local s=game.surfaces[ARGS.words[1]] local h=s.platform.hub local n=0 for _,g in pairs(s.find_entities_filtered{type="tile-ghost"}) do local at=serpent.line(g.position) if h.get_item_count("space-platform-foundation")>0 then local r=g.revive() if r~=nil then h.remove_item{name="space-platform-foundation",count=1} n=n+1 end rcon.print(at.." "..serpent.line(r)) end end rcon.print(n.." laid and paid")
