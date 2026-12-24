@@ -3,12 +3,13 @@ import sys,os
 LIB=True; exec(open('boot34.py').read())
 LIB2=True; t=open('boot37.py').read(); exec(t[t.index('from lasers'):t.index('st.st=Study')]); exec(t[t.index('def back'):t.index('if not globals')])
 st.st=Study(g,['planet-discovery-vulcanus'],('automation','logistic','chemical','space')); st.st()
+SWAP=True
 def pierce(least=10):
     """guns that hold common rounds get piercing ones: the robot takes the old out as it brings the new"""
     pr=g.stock().get('piercing-rounds-magazine',0)-g.owed().get('piercing-rounds-magazine',0); n=max(0,pr//least)
     return g.lua(f"""local n,k={n},0 for _,e in pairs(s.find_entities_filtered{{name='gun-turret',force=f}}) do if k>=n then break end
 local v=e.get_inventory(defines.inventory.turret_ammo) local h=v[1].valid_for_read and v[1].name local c=v.get_item_count()
-if (h~='piercing-rounds-magazine' or c<6) and not s.find_entity('item-request-proxy',e.position) then
+if ({'true' if SWAP else 'false'} and h~='piercing-rounds-magazine' or c<4) and not s.find_entity('item-request-proxy',e.position) then
  local at={{in_inventory={{{{inventory=defines.inventory.turret_ammo,stack=0,count=h=='piercing-rounds-magazine' and {least}-c or {least}}}}}}}
  local t={{name='item-request-proxy',position=e.position,force=f,target=e,modules={{{{id={{name='piercing-rounds-magazine'}},items=at}}}}}}
  if h and h~='piercing-rounds-magazine' then t.removal_plan={{{{id={{name=h}},items={{in_inventory={{{{inventory=defines.inventory.turret_ammo,stack=0,count=c}}}}}}}}}} end

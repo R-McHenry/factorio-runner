@@ -1,6 +1,6 @@
 # from b47: everything at once. The silo loads and launches by itself beside the workshop; the base's repairs share the benches; white packs to the labs
 LIB4=True; exec(open('boot48.py').read()); DROP=lambda e:e['y']<-104 and e['n']!='small-electric-pole'
-EXTRA={'iron-plate':2000,'firearm-magazine':200}; ORDER=[FL,'thruster','asteroid-collector','crusher','chemical-plant']; sent=Counter()
+EXTRA={'iron-plate':2000,'firearm-magazine':200}; ORDER=[FL,'thruster','asteroid-collector','crusher','chemical-plant']; sent=Counter(); SV=globals().get('SV','b49')
 def wants():
     n=need(); 
     for i,m in EXTRA.items():
@@ -27,7 +27,7 @@ class Auto:
                 g.say('launch',r,a); s.k+=1
                 for i,m in a.items():
                     if i in EXTRA: sent[i]+=m
-                s.c=None; s.t=now+75; o.tiles(W); o.build(W); o.wire(W); g.save('b49'+'abcdefgh'[s.k%8])
+                s.c=None; s.t=now+75; o.tiles(W); o.build(W); o.wire(W); g.save(SV+'abcdefgh'[s.k%8])
 def missing(): return [e for e in miss() if e['n']!='chemical-plant' and not (e['x']<2 and e['y']>63) and not (e['x']<-34 and 18<e['y']<46) and not DROP(e)]
 FIRST=('offshore-pump','pipe','pipe-to-ground','boiler','steam-engine','roboport','rocket-silo','medium-electric-pole','small-electric-pole','assembling-machine-2','passive-provider-chest','inserter')
 def fix():

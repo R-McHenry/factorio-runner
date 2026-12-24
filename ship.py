@@ -81,7 +81,7 @@ def ship(wings=(9,13,-16,-12)):
     w.put('asteroid-collector',6,-9,N,**COL('oxide')); w.hand(7,-6,S,(CH('oxide'),'<',4)); w.b(7,-5,W,2); w.b(5,-5,S,2); w.hand(4,-4,W)
     # port side: plates, rounds
     w.put('electric-furnace',-8,-3); w.hand(-5,-3,W,('iron-plate','<',400),only='iron-ore'); w.hand(-5,-2,E)
-    w.put('assembling-machine-2',-8,0,recipe=MAG); w.hand(-5,0,W,(MAG,'<',1500)); w.hand(-5,1,E)
+    w.put('assembling-machine-2',-8,0,recipe=MAG); w.hand(-5,0,W,(MAG,'<',1500),n='fast-inserter'); w.hand(-5,1,E)
     # stern
     for x,k,o,n in ((-4,'metallic','iron-ore',400),(-2,'carbonic','carbon',200),(1,'oxide','ice',200)):
         w.put('crusher',x,5,N,recipe=f'{k}-asteroid-crushing'); w.hand(x,4,S,(o,'<',n)); w.hand(x+1,4,N)
