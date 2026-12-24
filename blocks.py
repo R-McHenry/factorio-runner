@@ -201,4 +201,6 @@ def yellow(bi, bj):
     x = b.lane('flying-robot-frame'); b.at('requester-chest', x, 16, request_filters=dict(sections=[dict(index=1, filters=[dict(index=1, name='flying-robot-frame', quality='normal', comparator='=', count=20)])])); b.at('fast-inserter', x, 17, d=N)
     b.row('low-density-structure', 14, ['steel-plate', 'plastic-bar', 'copper-plate'], inserter='fast-inserter')
     b.row('utility-science-pack', 8, ['low-density-structure', 'processing-unit', 'flying-robot-frame'], inserter='fast-inserter')
-    return b.build(['utility-science-pack'])
+    b.build(['utility-science-pack'])
+    X = b.h + 1 + 3*14; b.at('fast-inserter', X, 27, d=W); b.at('passive-provider-chest', X+1, 27, bar=3)      # the last machine's light structures are the robots' (for the rocket)
+    return b
