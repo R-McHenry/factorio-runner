@@ -143,3 +143,14 @@ l = Lay("labs3")      # two more at the west end of the row
 for q in (49, 45): l.put("inserter", q, 76, "E"); l.put("lab", q - 2, 76)
 l.poles(); l.save()
 l = Lay("oil"); l.put("pumpjack", 30, 120, "N"); l.poles(); l.save()
+# ---- fruit by belt, rocket fuel, more smelting
+import lay as _lay
+_lay.FILL |= {(x, 128) for x in range(143, 147)}
+l = Lay("ybelt")      # yumako from the tower's south side to the fruit belt; the side entry at 41,66 puts it all on the south lane, jelly keeps the north one
+l.put(FI, 147, 122, "N"); l.belt((147, 123), (147, 128), (136, 128), (136, 131), (101, 131), (101, 125), (41, 125), (41, 74)); l.put("underground-belt", 41, 73, "N", ug="in"); l.put("underground-belt", 41, 71, "N", ug="out"); l.belt((41, 70), (41, 67)); l.belt((42, 66), (31, 66)); l.poles(); l.save()
+l = Lay("rf")      # rocket fuel from jelly beside the pulper: 100 MJ apiece for the furnaces
+l.put(BC, 30, 69, recipe="rocket-fuel-from-jelly"); l.put(FI, 28, 69, "W", **filt("jelly")); l.put(IN, 30, 71, "S", **filt("bioflux", "nutrients"), **when("bioflux", ">", 20)); l.put(IN, 32, 69, "W", **filt("rocket-fuel", "spoilage"), **when("rocket-fuel", "<", 100)); l.put(SC, 33, 69, **ask(rocket_fuel=1))
+l.put("pipe-to-ground", 31, 63, "N"); l.put("pipe-to-ground", 31, 67, "S"); l.poles(); l.save()
+l = Lay("icf"); l.put(IC, 2, 66, over=True); l.save()
+l = Lay("s1c"); l.belt((56, 84), (50, 84)); smelter_cols(l, 84, (57, 55, 53, 51)); l.poles(); l.save()
+l = Lay("twice"); [l.put(IN, x, R + 5, "N", **filt("iron-bacteria", "iron-ore", "spoilage")) for x in (22, 26)]; l.save()      # a second hand out of each iron chamber

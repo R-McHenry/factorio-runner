@@ -4,6 +4,7 @@ on seedi repeat 5m when have jellynut >= 40 do carry jellynut 15 in @20,94
 on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
 on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,121
 [ # the jellynut round
+  request @60,105 requester-chest inserter=20 transport-belt=20
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -135,8 +136,81 @@ on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,1
   game --file lua/spider.lua go 84,119
   at +6s
   game --file lua/unload.lua
+  at +1m
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +1m
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +1m
+  save s6
 ]
+[ # yumako by belt, so that the robots are free
+  game --file lua/fill.lua box=143,128,146,128
+  at +1m
+  yb: paste out/ybelt.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  when built yb
+  at +3m
+  request @30,64 requester-chest jellynut=60
+]
+[ # rocket fuel for the furnaces, eight more of them
+  decon 2,66,2,66
+  decon 26,75,26,75
+  at +40s
+  paste out/icf.fkp @0,0 ghosts
+  rf: paste out/rf.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  paste out/twice.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  paste out/s1c.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  when built rf
+  when have rocket-fuel >= 5
+  request @67,82 requester-chest iron-ore=100 spoilage=100 rocket-fuel=10
+  request @67,115 requester-chest iron-plate=100 spoilage=100 rocket-fuel=10
+]
+request @67,115 requester-chest iron-plate=100 spoilage=100
 [ # oil: one well, to open its processing
+  when research oil-gathering
   request @50,95 requester-chest iron-plate=100 copper-plate=60 steel-plate=5 iron-gear-wheel=10 electronic-circuit=5 pipe=10
   when robots construction idle >= 15
   decon 49,95,49,95
@@ -160,5 +234,5 @@ on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,1
   game --file lua/wireup.lua surface=gleba
 ]
 on keep repeat 1m when alert no-research do research plastics sulfur-processing advanced-circuit chemical-science-pack solar-energy
-research plastics
-end +50m
+research fluid-handling oil-gathering plastics
+end +70m

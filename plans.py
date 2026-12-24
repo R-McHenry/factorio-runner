@@ -88,8 +88,11 @@ def courier(n, seeds=40):
     return o
 FEED = SEED + ["on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94", "on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,121"]
 plan("s6", "s5", [FEED,
-    block("the jellynut round", courier(6)),
-    block("oil: one well, to open its processing", ask(50, 95, iron_plate=100, copper_plate=60, steel_plate=5, iron_gear_wheel=10, electronic_circuit=5, pipe=10), rehand(49, 95, "E"), job(47, 95, "pumpjack", 1), ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 iron-gear-wheel", "  op: paste out/oil.fkp @0,0 ghosts", G("wireup.lua surface=gleba")]),
+    block("the jellynut round", ask(60, 105, inserter=20, transport_belt=20), courier(8), ["  save s6"]),
+    block("yumako by belt, so that the robots are free", [G("fill.lua box=143,128,146,128"), "  at +1m"], paste("ybelt", "yb"), ["  when built yb", "  at +3m"], ask(30, 64, jellynut=60)),
+    block("rocket fuel for the furnaces, eight more of them", ["  decon 2,66,2,66", "  decon 26,75,26,75", "  at +40s", "  paste out/icf.fkp @0,0 ghosts"], paste("rf", "rf"), paste("twice"), paste("s1c"), ["  when built rf", "  when have rocket-fuel >= 5"], ask(67, 82, iron_ore=100, spoilage=100, rocket_fuel=10), ask(67, 115, iron_plate=100, spoilage=100, rocket_fuel=10)),
+    ["request @67,115 requester-chest iron-plate=100 spoilage=100"],
+    block("oil: one well, to open its processing", ["  when research oil-gathering"], ask(50, 95, iron_plate=100, copper_plate=60, steel_plate=5, iron_gear_wheel=10, electronic_circuit=5, pipe=10), rehand(49, 95, "E"), job(47, 95, "pumpjack", 1), ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 iron-gear-wheel", "  op: paste out/oil.fkp @0,0 ghosts", G("wireup.lua surface=gleba")]),
     block("labs", paste("labs3")),
-    ["on keep repeat 1m when alert no-research do research plastics sulfur-processing advanced-circuit chemical-science-pack solar-energy", "research plastics"],
-], "50m")
+    ["on keep repeat 1m when alert no-research do research plastics sulfur-processing advanced-circuit chemical-science-pack solar-energy", "research fluid-handling oil-gathering plastics"],
+], "70m")
