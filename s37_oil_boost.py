@@ -1,6 +1,7 @@
 """Stage 37: crude is the tight supply (7 southern wells give about 33/s, 3 at home 6/s, a refinery wants 20/s).
 Beacons with speed modules at the wells, productivity modules in refineries, crackers, plastic and the circuits after them."""
 from s36_robot_road import *
+from s28_more_trains import new_train, go_group
 def boost_shop():
     """home pods: beacons at (60.5,3.5) and productivity modules at (48.5,9.5)"""
     print(also(57, 3, copper_cable=40, advanced_circuit=40), want(48, 12, advanced_circuit=30))
@@ -22,3 +23,12 @@ def beacon_spots(n=3, box=(162, 228, 198, 250)):
         for w in W:
             if abs(w[0]-b[0]) <= 6 and abs(w[1]-b[1]) <= 6: hits[w] += 1
     return got, hits
+def coal_first():
+    """coal trains get into a full smelter before the ore trains: both iron smelters stood dark for ~40 minutes, their platforms always taken by ore"""
+    return lua("local n=0 for _,t in pairs(game.train_manager.get_trains{}) do local s=t.get_schedule() if s.group=='Coal' or s.group=='Coal 2' then s.priority=100 n=n+1 end end P(n)")
+def iron_coal():
+    """a coal train of its own for the two iron smelters"""
+    p = new_train("Coal 3", "coal", "Coal mine", "Fe smelter 2", c=-145); return p
+def iron_coal_go():
+    print(go_group("Coal 3", "coal"))
+    return calls("Coal 3", [("Coal mine", "full", 120), ("Fe smelter 2", "empty", 60), ("Fe smelter", "empty", 60)], "Coal mine")
