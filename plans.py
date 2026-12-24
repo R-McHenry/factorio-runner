@@ -23,6 +23,12 @@ def block(title, *parts):
     L = [l for p in parts for l in p]
     while L[-1].strip().startswith(("at ", "when ")): L.pop()
     return ["[ # " + title] + L + ["]"]
+def load(**kv):
+    """Into the spider, two kinds at a time: an order of many kinds arrives in part."""
+    k = [f"{a.replace('_', '-')}={n}" for a, n in kv.items()]; o = []
+    for i in range(0, len(k), 2): o += [G("load.lua " + " ".join(k[i:i + 2])), "  at +50s"]
+    for i in range(0, len(k), 4): o += [G("load.lua " + " ".join(k[i:i + 4])), "  at +40s"]      # what did not arrive the first time
+    return o + [G("spi.lua")]
 SEED = ["on seedi repeat 5m when have jellynut >= 40 do carry jellynut 15 in @20,94"]      # a bacteria culture dies when its belt stands still for a minute
 def plan(name, start, blocks, end, save=None):
     t = [f"# written by plans.py"] + ([f"from {start}"] if start else []) + [l for b in blocks for l in b] + [f"end +{end}", ""]
@@ -71,6 +77,6 @@ plan("s4", "s3", [SEED,
 ], "45m")
 JN = 20
 plan("s5", "s4", [SEED + ["on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94"],
-    block("the jellynut farm: panels off the base (the reactor carries it), tower, seeds, four guns; the spider waits for the first crop", [G("pick_base.lua solar-panel 69,105,80,113")] + [f"  decon {c},{c}" for c in ("17,73", "17,77", "19,75", "18,77", "24,76", "28,75", "26,73")] + ["  when have solar-panel >= 6 and have inserter >= 2 and have fast-inserter >= 2", "  when robots construction idle >= 15", G(f"load.lua solar-panel=6 agricultural-tower=1 inserter=2 fast-inserter=1 iron-chest=3 medium-electric-pole=5 jellynut-seed={JN} gun-turret=4 firearm-magazine=40"), "  at +4m", G("spi.lua")], go(268, -108), ["  fj: paste out/farmj.fkp @0,0 ghosts", G("guns.lua rounds=10 276,-112 284,-104 262,-94 280,-94"), "  at +1m", G("putinto.lua item=jellynut-seed n=20 at=273,-103"), "  at +9m", G("take.lua item=jellynut box=266,-104,268,-101"), "  at +30s", G("spi.lua")], home(), unload(3), [G("spi.lua")]),
+    block("the jellynut farm: panels off the base (the reactor carries it), tower, seeds, four guns; the spider waits for the first crop; green packs wait, they eat every inserter", ask(60, 105, transport_belt=20), [G("pick_base.lua solar-panel 69,105,80,113")] + [f"  decon {c},{c}" for c in ("17,73", "17,77", "19,75", "18,77", "24,76", "28,75", "26,73")] + ["  when have solar-panel >= 6 and have inserter >= 2 and have fast-inserter >= 2", "  when robots construction idle >= 15"], load(solar_panel=6, agricultural_tower=1, inserter=2, fast_inserter=1, iron_chest=3, medium_electric_pole=5, jellynut_seed=JN, gun_turret=4, firearm_magazine=40), go(268, -108), ["  fj: paste out/farmj.fkp @0,0 ghosts", G("guns.lua rounds=10 262,-111 259,-111 270,-112 256,-111"), "  at +1m", G("wireup.lua surface=gleba"), G("putinto.lua item=jellynut-seed n=20 at=273,-103"), "  at +9m", G("take.lua item=jellynut box=266,-104,268,-101"), "  at +30s", G("spi.lua")], home(), unload(3), [G("spi.lua")], ask(60, 105, inserter=20, transport_belt=20)),
     block("the yumako farm, in robots' reach", ["  at +2m", "  decon 29,75,29,75", "  at +30s", "  fy: paste out/farmy.fkp @0,0 ghosts", G("wireup.lua surface=gleba"), "  when built fy", "  carry yumako-seed 40 in @144,121", "  when have inserter >= 8"], paste("iron2", "i2"), ["  when built i2", "  when have inserter >= 10"], paste("copper1", "c1"), paste("copperline", "cl"), ["  carry yumako 60 in @4,94", "  when built c1", "  save s5"]),
 ], "60m")
