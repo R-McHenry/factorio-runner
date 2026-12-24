@@ -142,78 +142,87 @@ e oil3140 inserter 46,102 E
 e oil3141 requester-chest 47,102 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
 e oil3142 fast-inserter 42,102 E
 e oil3143 passive-provider-chest 41,102
-e oil3144 chemical-plant 56,90 recipe=steam-condensation
-e oil3145 pipe-to-ground 50,94 W
-e oil3146 pipe-to-ground 52,94 E
-e oil3147 pipe 53,94
-e oil3148 pipe 53,93
-e oil3149 pipe 53,92
-e oil3150 pipe 54,92
-e oil3151 pipe 55,92
-e oil3152 medium-electric-pole 47,90
-e oil3153 medium-electric-pole 47,96
-e oil3154 medium-electric-pole 46,100
-e oil3155 medium-electric-pole 53,90
-e oil3156 pipe 55,88
-e oil3157 pipe 56,88
-e oil3158 pipe 57,88
-e oil3159 pipe 58,88
-e oil3160 pipe 59,88
-e oil3161 pipe 35,53
-e oil3162 pipe 36,53
-e oil3163 pipe 37,53
-e oil3164 pipe 38,53
-e oil3165 pipe 39,53
-e oil3166 pipe 39,54
-e oil3167 pipe 39,55
-e oil3168 pipe 39,56
-e oil3169 pipe 39,57
-e oil3170 pipe 39,58
-e oil3171 pipe 39,59
-e oil3172 pipe 40,59
-e oil3173 pipe 41,59
-e oil3174 pipe 42,59
-e oil3175 pipe 43,59
-e oil3176 pipe 44,59
-e oil3177 pipe 45,59
-e oil3178 pipe 46,59
-e oil3179 pipe 47,59
-e oil3180 pipe 48,59
-e oil3181 pipe 49,59
-e oil3182 pipe 50,59
-e oil3183 pipe 51,59
-e oil3184 pipe 52,59
-e oil3185 pipe 53,59
-e oil3186 pipe 54,59
-e oil3187 pipe 55,59
-e oil3188 pipe 56,59
-e oil3189 pipe 57,59
-e oil3190 pipe 58,59
-e oil3191 pipe 59,59
-e oil3192 pipe 60,59
-e oil3193 pipe 61,59
-e oil3194 pipe 61,60
-e oil3195 pipe-to-ground 61,61
-e oil3196 pipe-to-ground 61,71 S
-e oil3197 pipe 61,72
-e oil3198 pipe 61,73
-e oil3199 pipe 61,74
-e oil3200 pipe 61,75
-e oil3201 pipe 61,76
-e oil3202 pipe-to-ground 61,77
-e oil3203 pipe-to-ground 61,87 S
-e oil3204 pipe 61,88
-e oil3205 pipe 60,88
-e oil3206 medium-electric-pole 41,83
+e oil3144 chemical-plant 50,102 recipe=plastic-bar
+e oil3145 pipe 49,100
+e oil3146 inserter 48,102 W
+e oil3147 fast-inserter 52,102 W
+e oil3148 passive-provider-chest 53,102
+e oil3149 medium-electric-pole 52,100
+e oil3150 chemical-plant 56,90 recipe=steam-condensation
+e oil3151 pipe-to-ground 50,94 W
+e oil3152 pipe-to-ground 52,94 E
+e oil3153 pipe 53,94
+e oil3154 pipe 53,93
+e oil3155 pipe 53,92
+e oil3156 pipe 54,92
+e oil3157 pipe 55,92
+e oil3158 medium-electric-pole 47,90
+e oil3159 medium-electric-pole 47,96
+e oil3160 medium-electric-pole 46,100
+e oil3161 medium-electric-pole 53,90
+e oil3162 medium-electric-pole 41,104
+e oil3163 pipe 55,88
+e oil3164 pipe 56,88
+e oil3165 pipe 57,88
+e oil3166 pipe 58,88
+e oil3167 pipe 59,88
+e oil3168 pipe 35,53
+e oil3169 pipe 36,53
+e oil3170 pipe 37,53
+e oil3171 pipe 38,53
+e oil3172 pipe 39,53
+e oil3173 pipe 39,54
+e oil3174 pipe 39,55
+e oil3175 pipe 39,56
+e oil3176 pipe 39,57
+e oil3177 pipe 39,58
+e oil3178 pipe 39,59
+e oil3179 pipe 40,59
+e oil3180 pipe 41,59
+e oil3181 pipe 42,59
+e oil3182 pipe 43,59
+e oil3183 pipe 44,59
+e oil3184 pipe 45,59
+e oil3185 pipe 46,59
+e oil3186 pipe 47,59
+e oil3187 pipe 48,59
+e oil3188 pipe 49,59
+e oil3189 pipe 50,59
+e oil3190 pipe 51,59
+e oil3191 pipe 52,59
+e oil3192 pipe 53,59
+e oil3193 pipe 54,59
+e oil3194 pipe 55,59
+e oil3195 pipe 56,59
+e oil3196 pipe 57,59
+e oil3197 pipe 58,59
+e oil3198 pipe 59,59
+e oil3199 pipe 60,59
+e oil3200 pipe 61,59
+e oil3201 pipe 61,60
+e oil3202 pipe-to-ground 61,61
+e oil3203 pipe-to-ground 61,71 S
+e oil3204 pipe 61,72
+e oil3205 pipe 61,73
+e oil3206 pipe 61,74
+e oil3207 pipe 61,75
+e oil3208 pipe 61,76
+e oil3209 pipe-to-ground 61,77
+e oil3210 pipe-to-ground 61,87 S
+e oil3211 pipe 61,88
+e oil3212 pipe 60,88
+e oil3213 medium-electric-pole 41,83
 e oil269 medium-electric-pole 33,83
-w 0 copper oil3154 oil3153
-w 0 copper oil3206 oil332
-w 0 copper oil3153 oil3152
-w 0 copper oil3155 oil3152
-w 0 copper oil3152 oil32
-w 0 copper oil3206 oil32
+w 0 copper oil3160 oil3159
+w 0 copper oil3213 oil332
+w 0 copper oil3159 oil3158
+w 0 copper oil3160 oil3149
+w 0 copper oil3161 oil3158
+w 0 copper oil3159 oil3149
+w 0 copper oil3162 oil3160
+w 0 copper oil3158 oil32
+w 0 copper oil3213 oil32
 w 0 copper oil340 oil332
 w 0 copper oil348 oil340
-w 0 copper oil3155 oil340
-w 0 copper oil3206 oil269
-w 0 copper oil3155 oil3153
+w 0 copper oil3161 oil340
+w 0 copper oil3213 oil269

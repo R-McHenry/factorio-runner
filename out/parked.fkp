@@ -1,0 +1,3 @@
+fkp 3 parked
+e parked1 inserter 2,-5 S filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e parked2 inserter -3,-5 S filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true

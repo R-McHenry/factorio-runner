@@ -1,0 +1,73 @@
+fkp 3 acid3
+e acid31 roboport 88,-22
+e acid32 medium-electric-pole 85,-24
+e acid33 pumpjack 96,-49 S
+e acid34 pumpjack 102,-49 S
+e acid35 pumpjack 113,-49 S
+e acid36 pumpjack 106,-53 S
+e acid37 pumpjack 104,-41
+e acid38 pumpjack 108,-44
+e acid39 pumpjack 112,-42
+e acid310 pipe 95,-43
+e acid311 pipe 95,-44
+e acid312 pipe 95,-45
+e acid313 pipe 95,-46
+e acid314 pipe 95,-47
+e acid315 pipe 96,-47
+e acid316 pipe 97,-47
+e acid317 pipe 98,-47
+e acid318 pipe 99,-47
+e acid319 pipe 100,-47
+e acid320 pipe 101,-47
+e acid321 pipe 102,-47
+e acid322 pipe 103,-47
+e acid323 pipe 104,-47
+e acid324 pipe 105,-47
+e acid325 pipe 106,-47
+e acid326 pipe 107,-47
+e acid327 pipe 108,-47
+e acid328 pipe 109,-47
+e acid329 pipe 110,-47
+e acid330 pipe 111,-47
+e acid331 pipe 112,-47
+e acid332 pipe 113,-47
+e acid333 pipe 105,-51
+e acid334 pipe 105,-50
+e acid335 pipe 105,-49
+e acid336 pipe 105,-48
+e acid337 pipe 105,-46
+e acid338 pipe 105,-45
+e acid339 pipe 105,-44
+e acid340 pipe 105,-43
+e acid341 pipe 109,-46
+e acid342 pipe 113,-46
+e acid343 pipe 113,-45
+e acid344 pipe 113,-44
+e acid345 medium-electric-pole 99,-48
+e acid346 medium-electric-pole 104,-51
+e acid347 medium-electric-pole 107,-46
+e acid348 medium-electric-pole 107,-41
+e acid349 medium-electric-pole 110,-41
+e acid350 medium-electric-pole 110,-48
+e acid351 medium-electric-pole 97,-44
+e acid352 medium-electric-pole 97,-40
+e calc7 medium-electric-pole 79,-26
+e calc8 medium-electric-pole 85,-25
+e calc9 medium-electric-pole 87,-19
+e acid224 medium-electric-pole 90,-40
+e acid225 medium-electric-pole 92,-36
+w 0 copper acid32 calc8
+w 0 copper acid349 acid348
+w 0 copper acid350 acid347
+w 0 copper acid352 acid351
+w 0 copper acid351 acid345
+w 0 copper acid348 acid347
+w 0 copper acid32 calc9
+w 0 copper acid346 acid345
+w 0 copper acid347 acid346
+w 0 copper acid32 calc7
+w 0 copper acid352 acid225
+w 0 copper acid350 acid346
+w 0 copper acid350 acid349
+w 0 copper acid352 acid224
+w 0 copper acid351 acid224

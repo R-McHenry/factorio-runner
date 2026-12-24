@@ -6,9 +6,9 @@ e yard24 inserter 5,12 E connect_to_logistic_network=true logistic_condition='{"
 e yard25 assembling-machine-2 10,15 recipe=chemical-plant
 e yard26 inserter 8,15 W
 e yard27 inserter 10,17 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"chemical-plant","type":"item"}}'
-e yard28 assembling-machine-2 7,18 recipe=oil-refinery
+e yard28 assembling-machine-2 7,18 recipe=pumpjack
 e yard29 inserter 7,16
-e yard210 inserter 9,18 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"oil-refinery","type":"item"}}'
+e yard210 inserter 9,18 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"pumpjack","type":"item"}}'
 e yard211 assembling-machine-2 4,15 recipe=inserter
 e yard212 inserter 6,15 E
 e yard213 inserter 4,13 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"inserter","type":"item"}}'

@@ -59,3 +59,8 @@ for name, rows in (("skip1", first), ("skip", s.rows)):
     fl = set(T.cells_of(rows)) | T.start
     grown = T.solid(fl); fl = grown - mouth
     fl = sorted(fl, key=lambda c: (max(abs(c[0]), abs(c[1])), c)); T.floor(name, fl)
+# two settings of the belts' hands: parked, plain rounds from the press (piercing is saved in the hold); under way, piercing only
+for n, it in (("parked", "firearm-magazine"), ("underway", "piercing-rounds-magazine")):
+    q = Site().layer(n)
+    for x in (2, -3): q.add("inserter", x, -5, "S", **filters([it]))
+    q.write()
