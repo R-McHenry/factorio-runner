@@ -1,0 +1,103 @@
+# written by plans.py
+from s4
+on seedi repeat 5m when have jellynut >= 40 do carry jellynut 15 in @20,94
+on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
+[ # the jellynut farm: panels off the base (the reactor carries it), tower, seeds, four guns; the spider waits for the first crop
+  game --file lua/pick_base.lua solar-panel 69,105,80,113
+  when have solar-panel >= 6 and have inserter >= 2
+  when robots construction idle >= 15
+  game --file lua/load.lua solar-panel=6 agricultural-tower=1 inserter=2 fast-inserter=1 iron-chest=3 medium-electric-pole=5 jellynut-seed=20 gun-turret=4 firearm-magazine=40
+  at +2m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  fj: paste out/farmj.fkp @0,0 ghosts
+  game --file lua/guns.lua rounds=10 276,-112 284,-104 262,-94 280,-94
+  at +1m
+  game --file lua/putinto.lua item=jellynut-seed n=20 at=273,-103
+  at +9m
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +30s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +3m
+  game --file lua/spi.lua
+]
+[ # the yumako farm, in robots' reach
+  when have inserter >= 3
+  decon 64,100,64,100
+  at +30s
+  fy: paste out/farmy.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  when built fy
+  carry yumako-seed 40 in @144,121
+  when have inserter >= 8
+  i2: paste out/iron2.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  when built i2
+  when have inserter >= 10
+  c1: paste out/copper1.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  cl: paste out/copperline.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  carry yumako 60 in @4,94
+  when built c1
+  save s5
+]
+[
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+  at +150s
+  game --file lua/pulse.lua
+]
+end +60m

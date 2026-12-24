@@ -23,6 +23,7 @@ def block(title, *parts):
     L = [l for p in parts for l in p]
     while L[-1].strip().startswith(("at ", "when ")): L.pop()
     return ["[ # " + title] + L + ["]"]
+SEED = ["on seedi repeat 5m when have jellynut >= 40 do carry jellynut 15 in @20,94"]      # a bacteria culture dies when its belt stands still for a minute
 def plan(name, start, blocks, end, save=None):
     t = [f"# written by plans.py"] + ([f"from {start}"] if start else []) + [l for b in blocks for l in b] + [f"end +{end}", ""]
     open(os.path.join(HERE, name + ".plan"), "w").write("\n".join(t))
@@ -60,11 +61,16 @@ plan("s3", "s2", [
     block("guns by the eggs, a nutrient tap", ["  decon 66,100,66,101", "  gu: paste out/guard.fkp @0,0 ghosts", "  when built gu", "  carry firearm-magazine 10 in @34,76", "  carry firearm-magazine 10 in @13,76", "  when robots construction idle >= 15"], paste("tap")),
 ], "22m")
 chamber = lambda n: [PUT("pentapod-egg", n, 51, 99)]
-plan("s4", "s3", [
+plan("s4", "s3", [SEED,
     block("yumako close by (a trip to the iron at 221,-199 brought something home that wrecked the base)", fetch(180, 125, "yumako-tree", 4), home(), unload(3)),
     block("six more chambers, then the breeding ends: the last eggs go into packs", paste("nbloop"), paste("reserve"), ["  paste out/s_open.fkp @0,0 ghosts"], ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, nutrients=10, spoilage=100), chamber(3), ["  when have biochamber >= 2", "  paste out/gates.fkp @0,0 ghosts", "  decon 18,69,18,69", "  decon 26,69,26,69", "  at +10s", "  pu: paste out/pulp.fkp @0,0 ghosts", "  when built pu", "  carry nutrients 5 in @18,69", "  carry nutrients 5 in @26,69"],
         chamber(1), paste("iron1", "i1"), paste("ironline", "il"), ["  carry jellynut 60 in @20,94", "  when built i1"], chamber(2), paste("agri", "ag"), ["  when built ag", "  when made biochamber >= 9", "  decon 22,75,22,75", "  decon 19,76,19,76", "  at +20s", PUT("pentapod-egg", 3, 26, 75), "  at +40s", PUT("pentapod-egg", 4, 26, 75)],
-        ask(67, 115, iron_plate=100, spoilage=100), ask(50, 95, iron_plate=50, electronic_circuit=20, landfill=3, steel_plate=20, spoilage=40), rehand(49, 95, "E"), job(47, 95, "agricultural-tower", 2), ask(67, 115, copper_ore=100, spoilage=100), ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 iron-gear-wheel", "  paste out/w_gear.fkp @0,0 ghosts", "  recipe @51,99 assembling-machine-1 electronic-circuit", "  paste out/s_circ.fkp @0,0 ghosts", "  at +1m"], paste("iron2", "i2"), ["  carry jellynut 30 in @20,94", "  when built i2"], paste("copper1", "c1"), paste("copperline", "cl"), ["  carry yumako 60 in @4,94", "  when built c1", "  save s4"]),
+        ask(67, 115, iron_plate=100, spoilage=100), ask(50, 95, iron_plate=50, electronic_circuit=20, landfill=3, steel_plate=20, spoilage=40), rehand(49, 95, "E"), job(47, 95, "agricultural-tower", 2), ask(67, 115, copper_ore=100, spoilage=100), ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 iron-gear-wheel", "  paste out/w_gear.fkp @0,0 ghosts", "  recipe @51,99 assembling-machine-1 electronic-circuit", "  paste out/s_circ.fkp @0,0 ghosts", "  at +1m"], ["  carry jellynut 30 in @20,94", "  save s4"]),
     block("spoilage and bioflux as fuel", ["  decon 65,101,65,101", "  decon 2,75,2,76", "  at +40s", "  paste out/open.fkp @0,0 ghosts"], ask(67, 82, iron_ore=100, spoilage=100, wood=20)),
     ["research automation-2 engine advanced-material-processing fluid-handling oil-gathering plastics electric-energy-distribution-1"],
 ], "45m")
+JN = 20
+plan("s5", "s4", [SEED + ["on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94"],
+    block("the jellynut farm: panels off the base (the reactor carries it), tower, seeds, four guns; the spider waits for the first crop", [G("pick_base.lua solar-panel 69,105,80,113"), "  when have solar-panel >= 6 and have inserter >= 2", "  when robots construction idle >= 15", G(f"load.lua solar-panel=6 agricultural-tower=1 inserter=2 fast-inserter=1 iron-chest=3 medium-electric-pole=5 jellynut-seed={JN} gun-turret=4 firearm-magazine=40"), "  at +2m", G("spi.lua")], go(268, -108), ["  fj: paste out/farmj.fkp @0,0 ghosts", G("guns.lua rounds=10 276,-112 284,-104 262,-94 280,-94"), "  at +1m", G("putinto.lua item=jellynut-seed n=20 at=273,-103"), "  at +9m", G("take.lua item=jellynut box=266,-104,268,-101"), "  at +30s", G("spi.lua")], home(), unload(3), [G("spi.lua")]),
+    block("the yumako farm, in robots' reach", ["  when have inserter >= 3"], ["  decon 64,100,64,100", "  at +30s", "  fy: paste out/farmy.fkp @0,0 ghosts", G("wireup.lua surface=gleba"), "  when built fy", "  carry yumako-seed 40 in @144,121", "  when have inserter >= 8"], paste("iron2", "i2"), ["  when built i2", "  when have inserter >= 10"], paste("copper1", "c1"), paste("copperline", "cl"), ["  carry yumako 60 in @4,94", "  when built c1", "  save s5"]),
+], "60m")

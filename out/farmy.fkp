@@ -1,0 +1,17 @@
+fkp 3 farmy
+e farmy0 roboport 120,125
+e farmy1 medium-electric-pole 85,117
+e farmy2 medium-electric-pole 93,118
+e farmy3 medium-electric-pole 101,120
+e farmy4 medium-electric-pole 109,122
+e farmy5 medium-electric-pole 115,126
+e farmy6 medium-electric-pole 122,125
+e farmy7 medium-electric-pole 127,128
+e farmy8 medium-electric-pole 135,128
+e farmy9 medium-electric-pole 141,122
+e farmy10 medium-electric-pole 145,119
+e farmy11 agricultural-tower 147,120
+e farmy12 fast-inserter 145,120 E
+e farmy13 storage-chest 144,120 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"yumako","quality":"normal","comparator":"=","count":1}]}]}'
+e farmy14 inserter 145,121 W
+e farmy15 iron-chest 144,121

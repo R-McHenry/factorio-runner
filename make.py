@@ -78,8 +78,8 @@ def fruit_works(l, x, F, pulp="biochamber"):
     for i in (5, 6): l.put(FI, x + i, F + 5, "N", **filt("bioflux"))
 def ore_chamber(l, x, R, metal):
     """Bacteria on bioflux: x the chamber's middle, R the ring's row above it; the ore belt runs east at R+6."""
-    l.put(BC, x, R + 3, recipe=f"{metal}-bacteria-cultivation"); l.put(IN, x - 1, R + 1, "N", **filt("bioflux", "nutrients"), **when("bioflux", ">", 20)); l.put(IN, x + 1, R + 1, "S", **filt("spoilage"))
-    l.put(IN, x - 1, R + 5, "N", **filt(f"{metal}-bacteria", f"{metal}-ore")); l.put(IN, x + 1, R + 5, "S", **filt(f"{metal}-bacteria"))
+    l.put(BC, x, R + 3, recipe=f"{metal}-bacteria-cultivation"); l.put(IN, x - 1, R + 1, "N", **filt("bioflux", "nutrients"), **when("bioflux", ">", 20))
+    l.put(IN, x - 1, R + 5, "N", **filt(f"{metal}-bacteria", f"{metal}-ore", "spoilage")); l.put(IN, x + 1, R + 5, "S", **filt(f"{metal}-bacteria"))
 def smelter_v(l, x, y0, rows, first=0, kind="stone-furnace", belts=True):
     """A smelter running south: ore and fuel come down column x, plates go up the columns x-5 and x+5 into a chest each. Rows `first`..`rows` are drawn."""
     for i in range(first, rows):
@@ -113,8 +113,8 @@ l = Lay("eggs")      # breeder at 17,75: its eggs go round a short belt back to 
 l.put(BC, 17, 75, recipe="pentapod-egg"); l.put(FI, 17, 73, "N", **filt("nutrients")); l.put(FI, 17, 77, "S", **filt("nutrients")); l.put(IN, 18, 77, "N", **filt("spoilage"))
 l.put(FI, 19, 75, "W", **filt("pentapod-egg")); l.put(IN, 19, 76, "E", **filt("pentapod-egg")); l.belt((20, 75), (20, 76), (23, 76))
 l.put(IN, 22, 75, "S", **filt("pentapod-egg"), **when("pentapod-egg", "<", 3)); l.put(SC, 22, 74, **ask(pentapod_egg=1)); l.poles(); l.save()
-l = Lay("agri"); l.put(BC, 26, 75, recipe="agricultural-science-pack"); l.put(IN, 24, 76, "W", **filt("pentapod-egg")); l.put(FI, 26, 73, "N", **filt("bioflux", "nutrients"), **when("bioflux", ">", 40)); l.put(IN, 27, 77, "N", **filt("spoilage"))
-l.put(IN, 28, 75, "W", **filt("agricultural-science-pack")); l.put(SC, 29, 75); l.poles(); l.save()
+l = Lay("agri"); l.put(BC, 26, 75, recipe="agricultural-science-pack"); l.put(IN, 24, 76, "W", **filt("pentapod-egg")); l.put(FI, 26, 73, "N", **filt("bioflux", "nutrients"), **when("bioflux", ">", 40))
+l.put(IN, 28, 75, "W", **filt("agricultural-science-pack", "spoilage")); l.put(SC, 29, 75); l.poles(); l.save()
 l = Lay("ironline")      # ore and bacteria east, north past the labs and into the first smelter's head
 l.belt((20, 84), (39, 84), (39, 72), (70, 72), (70, 86), (66, 86), (66, 85)); seeder(l, 20, 84, 1, "jellynut", "jelly", "iron"); l.poles(); l.save()
 l = Lay("copperline")      # copper leaves by robots: one chest that gives everything away
@@ -128,3 +128,14 @@ l = Lay("pulp"); l.put(BC, 18, 69, over=True, recipe="yumako-processing"); l.put
 l = Lay("reserve"); l.put(FI, 10, 71, "S", **filt("bioflux"), **when("bioflux", "<", 100)); l.put(SC, 10, 70, **ask(bioflux=1)); l.poles(); l.save()      # just behind the nutrient chamber's own hand: what lies here says that it has enough, and everything that only spends looks at it
 l = Lay("gates"); [l.put(FI, 17, y, d, over=True, **filt("nutrients"), **when("nutrients", ">", 12)) for y, d in ((73, "N"), (77, "S"))]; l.save()      # the breeder gets nutrients once the makers of bioflux have theirs
 l = Lay("open"); l.put(SC, 2, 75, over=True, **ask(spoilage=1)); l.put(IN, 2, 76, "N", over=True, **when("nutrients", "<", 5)); l.save()      # the ring's rejects are fuel for the smelters; the machine that makes nutrients of them only restarts a dead ring
+# ---- the farms
+AT = "agricultural-tower"
+l = Lay("farmy")      # yumako at 147,120: a port half way, a chest its robots empty, a chest for seeds
+l.put("roboport", 120, 125)
+for q in ((85, 117), (93, 118), (101, 120), (109, 122), (115, 126), (122, 125), (127, 128), (135, 128), (141, 122), (145, 119)): l.put("medium-electric-pole", *q)
+l.put(AT, 147, 120); l.put(FI, 145, 120, "E"); l.put(SC, 144, 120, **ask(yumako=1)); l.put(IN, 145, 121, "W"); l.put(IC, 144, 121); l.save()
+l = Lay("farmj")      # jellynut at 270,-103, on six panels of its own; the spider brings seeds and fetches fruit
+l.put(AT, 270, -103); l.put(FI, 268, -103, "E"); l.put(IC, 267, -103); l.put(IN, 268, -102, "E"); l.put(IC, 267, -102); l.put(IN, 272, -103, "E"); l.put(IC, 273, -103)
+for q in ((268, -104), (265, -108), (265, -113), (258, -115), (271, -101)): l.put("medium-electric-pole", *q)
+for q in ((256, -117), (256, -114), (260, -117), (260, -114), (263, -114), (267, -112)): l.put("solar-panel", *q)
+l.save()

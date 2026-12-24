@@ -1,5 +1,6 @@
 # written by plans.py
 from s3
+on seedi repeat 5m when have jellynut >= 40 do carry jellynut 15 in @20,94
 [ # yumako close by (a trip to the iron at 221,-199 brought something home that wrecked the base)
   game --file lua/spider.lua go 180,125
   at +25s
@@ -74,16 +75,7 @@ from s3
   recipe @51,99 assembling-machine-1 electronic-circuit
   paste out/s_circ.fkp @0,0 ghosts
   at +1m
-  i2: paste out/iron2.fkp @0,0 ghosts
-  game --file lua/wireup.lua surface=gleba
   carry jellynut 30 in @20,94
-  when built i2
-  c1: paste out/copper1.fkp @0,0 ghosts
-  game --file lua/wireup.lua surface=gleba
-  cl: paste out/copperline.fkp @0,0 ghosts
-  game --file lua/wireup.lua surface=gleba
-  carry yumako 60 in @4,94
-  when built c1
   save s4
 ]
 [ # spoilage and bioflux as fuel
