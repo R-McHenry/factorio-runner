@@ -46,12 +46,12 @@ on keep2 repeat 1m when alert no-research and research concrete do research rese
   decon 0,69,0,70                          # the mines' own chests are filled no more; what they hold is still used
   decon -32,35,-31,35
   paste out/trunks.fkp @0,0 ghosts force
-  {{mk('pumpjack',3,steel_plate=20,pipe=20)}}
+  {{mk('pumpjack',3)}}
   w: paste out/wells.fkp @0,0 ghosts force
-  {{mk('pipe-to-ground',10,pipe=40)}}
+  {{mk('pipe-to-ground',10)}}
   when research oil-processing
-  {{mk('oil-refinery',2,steel_plate=30,pipe=20,stone_brick=20)}}
-  {{mk('chemical-plant',6,steel_plate=20,pipe=20)}}
+  {{mk('oil-refinery',2)}}
+  {{mk('chemical-plant',6)}}
   r: paste out/refine.fkp @0,0 ghosts force
   when research advanced-circuit
   c: paste out/c1.fkp @0,0 ghosts force
@@ -61,6 +61,7 @@ on keep2 repeat 1m when alert no-research and research concrete do research rese
   save s05a
   when made chemical-science-pack >= 6
   save s05
+  stop
 ]
 end +200m
 ''')

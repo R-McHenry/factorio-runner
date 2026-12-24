@@ -57,6 +57,7 @@ on keep repeat 1m when alert no-research do research automation-2 logistics engi
   upgrade @19,31 assembling-machine-1 assembling-machine-2
   when research oil-gathering
   save s04
+  stop
 ]
 end +100m
 ''',A=lambda r:swap(18,28,"S",A1,r))

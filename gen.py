@@ -126,11 +126,25 @@ def under(l,a,b):
     o={"W":"E","E":"W","N":"S","S":"N"}[d]
     l.add("pipe-to-ground",x,y,d); l.add("pipe-to-ground",X,Y,o)
 BASE={"copper-plate":40,"iron-plate":60,"iron-gear-wheel":20,"electronic-circuit":20}
+_CAT=None
+def ingredients(item):
+    """what a recipe takes, from the game's own data"""
+    global _CAT
+    if _CAT is None:
+        import sys
+        sys.path.insert(0,os.path.dirname(H))
+        from fk.api import Catalog
+        _CAT=Catalog.load()
+    return {i["name"]:i["amount"] for i in _CAT.recipe(item)["ingredients"] if i["type"]=="item"}
+def asks(item,**extra):
+    r={"copper-plate":40,"iron-plate":60}
+    for n,a in ingredients(item).items(): r[n]=max(r.get(n,0),min(max(10,a*4),max(200,min(a,400))))
+    r.update({k.replace("_","-"):v for k,v in extra.items()})
+    return r
 def mk(item,n,machine="assembling-machine-2",stop=None,hand="inserter",**extra):
     """plan lines: the mall's free arm (M1 S) makes an item until n are in store; its output hand stops there too"""
-    r=dict(BASE); r.update({k.replace("_","-"):v for k,v in extra.items()})
     l=L("mk_"+item); l.hand(21,30,"W",limit=(item,stop or n)); l.raw()
-    return "request @18,28 requester-chest "+" ".join(f"{k}={v}" for k,v in r.items())+"\n  "+swap(18,28,"S",machine,item,kind=hand)+f"\n  paste out/mk_{item}.fkp @0,0 ghosts\n  when have {item} >= {n}"
+    return "request @18,28 requester-chest "+" ".join(f"{k}={v}" for k,v in asks(item,**extra).items())+"\n  "+swap(18,28,"S",machine,item,kind=hand)+f"\n  paste out/mk_{item}.fkp @0,0 ghosts\n  when have {item} >= {n}"
 # each stage starts from the registers the stage before it left, so a script may be run again
 import sys,atexit,glob,re as _re,shutil
 STAGE=_re.match(r"(s\d+[a-z]?)",os.path.basename(sys.argv[0] or ""))

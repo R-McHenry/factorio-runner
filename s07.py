@@ -54,9 +54,9 @@ on keep repeat 1m when alert no-research do research low-density-structure proce
 [
   paste out/brick.fkp @0,0 ghosts
   {{mk('long-handed-inserter',20)}}
-  {{mk('steel-furnace',6,steel_plate=40,stone_brick=60)}}
+  {{mk('steel-furnace',6)}}
   s: paste out/steel6.fkp @0,0 ghosts force
-  {{mk('fast-inserter',30,inserter=20)}}
+  {{mk('fast-inserter',30)}}
   a: paste out/steam.fkp @0,0 ghosts force
   b: paste out/oil2.fkp @0,0 ghosts force
   g: paste out/gc.fkp @0,0 ghosts force

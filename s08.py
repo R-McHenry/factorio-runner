@@ -24,14 +24,43 @@ if __name__=="__main__":
 from s07
 on keep repeat 1m when alert no-research do research rocket-silo electric-energy-accumulators solar-energy modules quality-module research-speed-1 research-speed-2 advanced-material-processing-2
 on acid repeat 1h when alert no-material chemical-plant do carry sulfur 200 in @42,-28
+[ when used space-platform-starter-pack >= 1
+  on l1 repeat 5m when free low-density-structure >= 50 do carry low-density-structure 50 in @44,10
+]
+[ when used space-platform-starter-pack >= 1
+  on l2 repeat 5m when free processing-unit >= 50 do carry processing-unit 50 in @44,12
+]
+[ when used space-platform-starter-pack >= 1
+  on l3 repeat 5m when free rocket-fuel >= 50 do carry rocket-fuel 50 in @44,14
+]
 [
   when research rocket-silo
-  {{mk('rocket-silo',1,hand='fast-inserter',steel_plate=200,concrete=200,processing_unit=50,electric_engine_unit=50,pipe=100)}}
+  {{mk('rocket-silo',1,hand='fast-inserter')}}
   a: paste out/silo.fkp @0,0 ghosts force
-  {{mk('space-platform-foundation',170,hand='fast-inserter',steel_plate=200,copper_cable=100)}}
-  {{mk('space-platform-starter-pack',1,hand='fast-inserter',steel_plate=20,processing_unit=20,space_platform_foundation=60)}}
+  {{mk('space-platform-foundation',170,hand='fast-inserter')}}
+  {{mk('space-platform-starter-pack',1,hand='fast-inserter')}}
+  {{mk('asteroid-collector',2)}}
+  {{mk('crusher',2)}}
+  {{mk('cargo-landing-pad',1)}}
   when built a
+  p: paste out/pad.fkp @0,0 ghosts force
   save s08a
+  game --file platform.lua create name=station
+  carry low-density-structure 50 in @44,10
+  carry processing-unit 50 in @44,12
+  carry rocket-fuel 50 in @44,14
+  when used space-platform-starter-pack >= 1
+  save s08b
+  at +3m
+  decon 8,14,11,16
+  decon 8,18,16,20
+  paste out/station.fkp @0,0 ghosts on platform-1
+  request @0,0 space-platform-hub iron-plate=300 on platform-1
+  request @20,2 cargo-landing-pad space-science-pack=1000
+  request @28,8 requester-chest automation-science-pack=12 logistic-science-pack=12 chemical-science-pack=12 space-science-pack=12
+  when made space-science-pack >= 5
+  save s08
+  stop
 ]
 end +600m
 ''')

@@ -1,0 +1,2 @@
+fkp 3 cable
+e cable/1 inserter 15,26 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"copper-cable","type":"item"}}'
