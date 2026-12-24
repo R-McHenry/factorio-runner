@@ -63,7 +63,8 @@ paste ../layouts/hubs.fkp @0,0 ghosts
   save ironed
   u1: paste ../layouts/copper1.fkp @0,0 ghosts
   when built u1
-  decon -11,8,1,20
+  decon -5,9,-5,19
+  decon -10,14,-6,14
   save smelting
 ]
 on r0 repeat 150s when time >= 9m do carry coal 6 in @-11,66 --name burner-mining-drill
@@ -80,4 +81,4 @@ on r10 repeat 150s when time >= 9m do carry coal 6 in @-6,74 --name burner-minin
 on r11 repeat 260s when time >= 10m do carry coal 6 in @-5,77 --name stone-furnace
 on r12 repeat 150s when time >= 9m do carry coal 6 in @46,40 --name burner-mining-drill
 on r13 repeat 150s when time >= 9m do carry coal 6 in @49,41 --name burner-mining-drill
-end 60m
+end 42m

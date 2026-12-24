@@ -1,0 +1,23 @@
+fkp 3 mall1s
+inst b literal origin 0,0 rot 0
+e b/1 underground-belt 92,35 ug=in
+e b/2 underground-belt 92,32 ug=out
+e b/3 transport-belt 92,31
+e b/4 underground-belt 92,30 ug=in
+e b/5 underground-belt 92,28 ug=out
+e b/6 transport-belt 92,27
+e b/7 underground-belt 92,26 ug=in
+e b/8 underground-belt 92,24 ug=out
+e b/9 transport-belt 92,23
+e b/10 transport-belt 92,22
+e b/11 transport-belt 92,21
+e b/12 transport-belt 92,20
+e b/13 transport-belt 92,19
+e b/14 transport-belt 92,18
+e b/15 transport-belt 92,17
+e b/16 transport-belt 92,16
+e b/17 transport-belt 92,15
+e b/18 transport-belt 92,14
+e b/19 transport-belt 92,13
+e b/20 transport-belt 92,12
+e b/21 transport-belt 92,11 W

@@ -1,0 +1,7 @@
+fkp 3 hubs2
+inst b literal origin 0,0 rot 0
+e b/1 inserter 21,2 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-furnace"},"comparator":"<","constant":40}'
+e b/2 inserter 26,-6 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-1"},"comparator":"<","constant":20}'
+e b/3 inserter 49,7 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"inserter"},"comparator":"<","constant":100}'
+e b/4 inserter 26,7 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-gear-wheel"},"comparator":"<","constant":80}'
+e b/5 inserter 31,2 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":80}'

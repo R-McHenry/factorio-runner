@@ -1,0 +1,21 @@
+# the bus's first stretch, green circuits, the mall on belts, steel
+from smelting
+[ paste ../layouts/hubs2.fkp @0,0 ghosts
+  p2: paste ../layouts/port2.fkp @0,0 ghosts
+  decon -12,65,-3,79
+  b2: paste ../layouts/bus2.fkp @0,0 ghosts
+  g1: paste ../layouts/gc1.fkp @0,0 ghosts
+  when built g1 and built b2
+  save greens
+  ml: paste ../layouts/mall1.fkp @0,0 ghosts
+  st: paste ../layouts/steel1.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 36
+  decon 38,1,50,8
+  decon 26,-9,26,-5
+  decon 25,-13,32,-8
+  when research steel-processing and built st
+  ms: paste ../layouts/mall1s.fkp @0,0 ghosts
+  when built ml
+  save mall
+]
+end 100m

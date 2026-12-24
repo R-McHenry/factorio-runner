@@ -35,6 +35,7 @@ class Layer:
     def __init__(self, w, name): self.w, self.name, self.e, self.n, self.wires, self.pin = w, name, {}, 0, [], {}
     def put(self, n, x, y, d="N", key=None, force=False, **a):
         for c in foot(n, x, y, d):
+            if c in self.w.occ and self.w.occ[c][0] in ("transport-belt",) and n in ("splitter",) and self.w.occ[c][3] == d and c == foot(n, x, y, d)[-1 if False else 0] and False: continue
             if c in self.w.occ and not force: raise SystemExit(f"{self.name}: {n} at {x},{y} {d}: {c} is {self.w.occ[c]}")
         self.n += 1; key = key or f"{self.name}/{self.n}"
         for c in foot(n, x, y, d): self.w.occ[c] = (n, x, y, d, self.name)
@@ -165,6 +166,17 @@ class Layer:
         for n, *_ in self.e.values(): cnt[n] += 1
         print(f"{self.name}: " + ", ".join(f"{n} {c}" for n, c in sorted(cnt.items(), key=lambda t: -t[1])))
         return cnt
+def tap(l, lane, x, up=None, belt="transport-belt", side=None, prio=False):
+    """a splitter on the east-running bus lane at column x; its spare output leaves on the free row beside the lane, at x+1. -> (x+1, free row).
+    What stands of the lane at x is swapped: call before the lane is drawn there, or it is taken over"""
+    side = side if side is not None else SPARE[lane]; y = lane + side; an = max(lane, y)
+    for c in ((x, lane),):
+        if c in W.occ: raise SystemExit(f"{l.name}: tap at {c}: {W.occ[c]}")
+    a = {"output_priority": "left" if side < 0 else "right"} if prio else {}
+    l.put(UG[belt][1], x, an, "E", **a); return x + 1, y
+# the bus: lane rows, and the free row a tap leaves by
+CU1, CU2, FE1, FE2, GC, ST, PL, RC = 25, 26, 29, 30, 33, 34, 37, 38
+SPARE = {25: -1, 26: 1, 29: -1, 30: 1, 33: -1, 34: 1, 37: -1, 38: 1}
 # -- helpers for attributes -------------------------------------------------------------------------
 def want(**items):
     return {"request_filters": {"sections": [{"index": 1, "filters": [{"index": i + 1, "name": k.replace("_", "-"), "quality": "normal", "comparator": "=", "count": v} for i, (k, v) in enumerate(items.items())]}]}}

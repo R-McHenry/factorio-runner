@@ -84,6 +84,10 @@ for c in ((29, 14), (37, 14), (45, 14), (51, 15), (25, 27), (31, 27), (38, 32), 
 ports.cover(); ports.write()
 
 hub4.cover(); hub4.write()
+more = Layer(W, "hubs2")         # the same hands with higher limits, once the arrays run
+for o, d, item, n in ((H1, "W", "stone-furnace", 40), (H2, "S", "assembling-machine-1", 20), (H4, "E", "inserter", 100), (H1, "S", "iron-gear-wheel", 80), (H1, "E", "electronic-circuit", 80)):
+    more.put("inserter", *side(o, d, 5), OPP[d], force=True, **below(item, n))
+more.write()
 # ---- pits: burner drills over furnaces, on ground the mine takes last
 pits = W.layer("pits"); FUEL = []
 def pitpair(x, y):
@@ -143,8 +147,8 @@ for p in [p for p, v in W.poles.items() if v[2] == "pits" and p[1] > 50]: W.occ.
 fe1 = W.layer("iron1")
 array(fe1, X0, YI, N, "n")
 n, a, b, g, u = mine(fe1, "iron-ore", "v", -20, 66, 90, "N"); mine_poles(fe1, "v", -20, g, u); print("iron col -20", n)
-FE1 = [(-20, a), (-20, 60), (-27, 60), (-27, 47), (-25, 47), (-25, 45)]
-fe1.path(FE1)
+P1 = [(-20, a), (-20, 60), (-27, 60), (-27, 47), (-25, 47), (-25, 45)]
+fe1.path(P1)
 # coal comes with it: the trunk west along y 39, two splitters, four ways
 co = W.layer("coal1")
 n, a, b, g, u = mine(co, "coal", "h", 50, 36, 60, "W"); mine_poles(co, "h", 50, g, u); print("coal row 50", n)

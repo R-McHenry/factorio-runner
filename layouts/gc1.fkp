@@ -1,0 +1,161 @@
+fkp 3 gc1
+inst b literal origin 0,0 rot 0
+w 0 copper b/8 b/9
+w 0 copper b/8 b/10
+w 0 copper b/8 b/148
+w 0 copper b/10 b/27
+w 0 copper b/25 b/26
+w 0 copper b/25 b/27
+w 0 copper b/27 b/44
+w 0 copper b/42 b/43
+w 0 copper b/42 b/44
+w 0 copper b/148 b/149
+e b/1 inserter 63,11
+e b/2 assembling-machine-1 63,13 recipe=copper-cable
+e b/3 inserter 62,15
+e b/4 inserter 63,15
+e b/5 assembling-machine-1 63,17 recipe=electronic-circuit
+e b/6 inserter 62,19
+e b/7 long-handed-inserter 63,19 S
+e b/8 medium-electric-pole 64,15
+e b/9 medium-electric-pole 64,19
+e b/10 medium-electric-pole 64,11
+e b/11 inserter 66,11
+e b/12 assembling-machine-1 66,13 recipe=copper-cable
+e b/13 inserter 65,15
+e b/14 inserter 66,15
+e b/15 assembling-machine-1 66,17 recipe=electronic-circuit
+e b/16 inserter 65,19
+e b/17 long-handed-inserter 66,19 S
+e b/18 inserter 69,11
+e b/19 assembling-machine-1 69,13 recipe=copper-cable
+e b/20 inserter 68,15
+e b/21 inserter 69,15
+e b/22 assembling-machine-1 69,17 recipe=electronic-circuit
+e b/23 inserter 68,19
+e b/24 long-handed-inserter 69,19 S
+e b/25 medium-electric-pole 70,15
+e b/26 medium-electric-pole 70,19
+e b/27 medium-electric-pole 70,11
+e b/28 inserter 72,11
+e b/29 assembling-machine-1 72,13 recipe=copper-cable
+e b/30 inserter 71,15
+e b/31 inserter 72,15
+e b/32 assembling-machine-1 72,17 recipe=electronic-circuit
+e b/33 inserter 71,19
+e b/34 long-handed-inserter 72,19 S
+e b/35 inserter 75,11
+e b/36 assembling-machine-1 75,13 recipe=copper-cable
+e b/37 inserter 74,15
+e b/38 inserter 75,15
+e b/39 assembling-machine-1 75,17 recipe=electronic-circuit
+e b/40 inserter 74,19
+e b/41 long-handed-inserter 75,19 S
+e b/42 medium-electric-pole 76,15
+e b/43 medium-electric-pole 76,19
+e b/44 medium-electric-pole 76,11
+e b/45 inserter 78,11
+e b/46 assembling-machine-1 78,13 recipe=copper-cable
+e b/47 inserter 77,15
+e b/48 inserter 78,15
+e b/49 assembling-machine-1 78,17 recipe=electronic-circuit
+e b/50 inserter 77,19
+e b/51 long-handed-inserter 78,19 S
+e b/52 transport-belt 61,10 E
+e b/53 transport-belt 62,10 E
+e b/54 transport-belt 63,10 E
+e b/55 transport-belt 64,10 E
+e b/56 transport-belt 65,10 E
+e b/57 transport-belt 66,10 E
+e b/58 transport-belt 67,10 E
+e b/59 transport-belt 68,10 E
+e b/60 transport-belt 69,10 E
+e b/61 transport-belt 70,10 E
+e b/62 transport-belt 71,10 E
+e b/63 transport-belt 72,10 E
+e b/64 transport-belt 73,10 E
+e b/65 transport-belt 74,10 E
+e b/66 transport-belt 75,10 E
+e b/67 transport-belt 76,10 E
+e b/68 transport-belt 77,10 E
+e b/69 transport-belt 78,10 E
+e b/70 transport-belt 79,10 E
+e b/71 transport-belt 62,20 E
+e b/72 transport-belt 63,20 E
+e b/73 transport-belt 64,20 E
+e b/74 transport-belt 65,20 E
+e b/75 transport-belt 66,20 E
+e b/76 transport-belt 67,20 E
+e b/77 transport-belt 68,20 E
+e b/78 transport-belt 69,20 E
+e b/79 transport-belt 70,20 E
+e b/80 transport-belt 71,20 E
+e b/81 transport-belt 72,20 E
+e b/82 transport-belt 73,20 E
+e b/83 transport-belt 74,20 E
+e b/84 transport-belt 75,20 E
+e b/85 transport-belt 76,20 E
+e b/86 transport-belt 77,20 E
+e b/87 transport-belt 78,20 E
+e b/88 transport-belt 79,20 E
+e b/89 transport-belt 61,21 E
+e b/90 transport-belt 62,21 E
+e b/91 transport-belt 63,21 E
+e b/92 transport-belt 64,21 E
+e b/93 transport-belt 65,21 E
+e b/94 transport-belt 66,21 E
+e b/95 transport-belt 67,21 E
+e b/96 transport-belt 68,21 E
+e b/97 transport-belt 69,21 E
+e b/98 transport-belt 70,21 E
+e b/99 transport-belt 71,21 E
+e b/100 transport-belt 72,21 E
+e b/101 transport-belt 73,21 E
+e b/102 transport-belt 74,21 E
+e b/103 transport-belt 75,21 E
+e b/104 transport-belt 76,21 E
+e b/105 transport-belt 77,21 E
+e b/106 transport-belt 78,21 E
+e b/107 transport-belt 79,21 E
+e b/108 transport-belt 59,28
+e b/109 transport-belt 59,27
+e b/110 underground-belt 59,26 ug=in
+e b/111 underground-belt 59,24 ug=out
+e b/112 transport-belt 59,23
+e b/113 transport-belt 59,22
+e b/114 transport-belt 59,21 E
+e b/115 transport-belt 60,21 E
+e b/116 transport-belt 57,24
+e b/117 transport-belt 57,23
+e b/118 transport-belt 57,22
+e b/119 transport-belt 57,21
+e b/120 transport-belt 57,20
+e b/121 transport-belt 57,19
+e b/122 transport-belt 57,18
+e b/123 transport-belt 57,17
+e b/124 transport-belt 57,16
+e b/125 transport-belt 57,15
+e b/126 transport-belt 57,14
+e b/127 transport-belt 57,13
+e b/128 transport-belt 57,12
+e b/129 transport-belt 57,11
+e b/130 transport-belt 57,10 E
+e b/131 transport-belt 58,10 E
+e b/132 transport-belt 59,10 E
+e b/133 transport-belt 60,10 E
+e b/134 transport-belt 80,20 E
+e b/135 transport-belt 81,20 E
+e b/136 transport-belt 82,20 E
+e b/137 transport-belt 83,20 S
+e b/138 transport-belt 83,21 S
+e b/139 transport-belt 83,22 S
+e b/140 transport-belt 83,23 S
+e b/141 underground-belt 83,24 S ug=in
+e b/142 underground-belt 83,26 S ug=out
+e b/143 transport-belt 83,27 S
+e b/144 underground-belt 83,28 S ug=in
+e b/145 underground-belt 83,30 S ug=out
+e b/146 transport-belt 83,31 S
+e b/147 transport-belt 83,32 S
+e b/148 medium-electric-pole 60,15
+e b/149 medium-electric-pole 51,15
