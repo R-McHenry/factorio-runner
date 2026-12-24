@@ -88,6 +88,14 @@ def chest(p, key, x, y, item, bar, kind="storage-chest"):
     p.add(key, kind, x, y, **kw)
 
 
+def bench_part(i, rec, limit):
+    """bench i as a player leaves it after choosing a recipe and a stock limit by hand"""
+    want, need, _, bar = BENCHES[i]
+    b = bench(want, need, rec, hand=True, bar=bar, limit=(rec, limit))
+    del b.ents["pole"]
+    return Cell().merge(b, *bench_at(i))
+
+
 def parts():
     Part.everything = {}
     P = {}
@@ -178,6 +186,8 @@ def parts():
     c5.poles((20, 48), (26, 48), (33, 49), start=(13, 48))
     c5.copper("pole33,49", "m_pole")
     c5.run("a", [(33, 50), (12, 50)])
+    c5.add("ci", "inserter", 21, 51, N)   # a little coal for the robots' stock
+    chest(c5, "cc", 21, 52, "coal", 4)
     c5.add("split", "splitter", 11, 49, W)
     c5.run("b", [(10, 50), (1, 50), (1, 51)])
     n5 = part("coalnorth")
@@ -254,7 +264,7 @@ def parts():
     y = part("yolk")
     y.poles((-15, 67), (-15, 75), (-7, 75), start=(-16, 60))
     for n, x in enumerate((-17, -14, -11, -8, -5)):
-        y.add(f"c{n}", "passive-provider-chest", x, 76)
+        chest(y, f"c{n}", x, 76, "iron-plate", 10)
         y.add(f"i{n}", "inserter", x, 77, S), y.add(f"f{n}", "stone-furnace", x, 78), y.add(f"d{n}", "burner-mining-drill", x, 80, N)
     return P
 

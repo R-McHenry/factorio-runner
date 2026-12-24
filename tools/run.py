@@ -23,6 +23,7 @@ class Run:
         self.laid = set()
         self.keep = []        # (condition, action) looked at every step
         self.t0 = time.time()
+        self.told = self.next
 
     def say(self, *a):
         print(f"[{self.g.g.tick()/3600:6.1f}m]", *a, flush=True)
@@ -44,13 +45,12 @@ class Run:
     def carry(self, x, y, item, n, name=None):
         fw.carry(self.g.g, (x, y), item, n, "in", name=name)
 
-    def recipe(self, i, rec):
-        x, y = seed.bench_at(i)
-        self.g.lua(f"local S=game.surfaces.nauvis local a=S.find_entity('assembling-machine-1',{{{x}+3.5,{y}+1.5}}) if a then a.set_recipe('{rec}') end "
-                   f"local q=S.find_entities_filtered{{ghost_name='assembling-machine-1',position={{{x}+3.5,{y}+1.5}}}}[1] if q then q.set_recipe('{rec}') end rcon.print(1)")
-        self.say("bench", i, "makes", rec)
+    def recipe(self, i, rec, limit):
+        self.g.lay(encode(seed.bench_part(i, rec, limit).page("bench")), 0, 0)
+        self.say("bench", i, "makes", rec, "to", limit)
 
     def decon(self, n):
+        self.laid.discard(n)
         c = self.P[n]
         for e in c.ents.values():
             self.g.lua(f"for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{position={{{e['x']}+.5,{e['y']}+.5}},force='player'}}) do if e.name=='{e['name']}' or e.name=='entity-ghost' then e.order_deconstruction('player') end end rcon.print(1)")
@@ -58,6 +58,13 @@ class Run:
 
     def warm(self):
         return float(self.g.lua("local r=game.surfaces.nauvis.find_entities_filtered{name='nuclear-reactor'}[1] rcon.print(r and r.temperature or 0)")) > 520
+
+    def every(self, minutes, act):
+        t = self.g.g.tick() + minutes * 3600
+        self.keep.append((lambda: self.g.g.tick() >= t, lambda: (act(), self.every(minutes, act))))
+
+    def stands(self, name, x, y):
+        return self.g.lua(f"rcon.print(game.surfaces.nauvis.find_entity('{name}',{{{x}+.5,{y}+.5}}) and 1 or 0)") == "1"
 
     def made(self, item):
         return int(self.g.lua(f"rcon.print(math.floor(game.forces.player.get_item_production_statistics('nauvis').get_input_count('{item}')))"))
@@ -120,19 +127,10 @@ class Run:
 ROOT_OF = {"iron": [(-7, 50), (-8, 68)], "coal": [(40, 48)], "copper": [(-7, 12)], "copperore": [(-40, 29)], "packs": [(28, 37)], "labs": [(1, 34)]}
 
 
-def play(folder, minutes):
+def opening(folder):
     r = Run(folder)
     g = r.g
-    gen = encode(genome())
     made, have, when = r.made, r.have, r.keep.append
-
-    def root(n):
-        """lay a root, and put the genome into its deployer(s) as soon as they stand"""
-        r.lay(n)
-        for x, y in ROOT_OF.get(n, ()):
-            def there(x=x, y=y):
-                return g.lua(f"rcon.print(game.surfaces.nauvis.find_entity('blueprint-deployer',{{{x}.5,{y}.5}}) and 1 or 0)".replace(f"{{{x}.5,{y}.5}}", f"{{{x}+.5,{y}+.5}}")) == "1"
-            when((there, lambda x=x, y=y: r.say("genome into", n, (x, y), g.genome(x, y, gen))))
 
     r.fkp("plant.fkp")
     # the spider's own ten robots would carry what is taken down into its trunk: it walks clear
@@ -155,7 +153,7 @@ def play(folder, minutes):
     t1 = g.g.tick()
     r.lay("trunk", "west", "yolk")
     when((lambda: r.ghosts("yolk") == 0, fuel))
-    when((lambda: g.g.tick() > t1 + 6 * 3600, lambda: fuel(5)))
+    r.every(3, lambda: fuel(7) if "yolk" in r.laid and have("coal") > 20 else None)
     when((lambda: g.g.tick() > t1 + 3 * 3600, again))
     r.until("furnaces", lambda: made("stone-furnace") >= 26)
     r.decon("bench8"), r.lay("bench0")
@@ -167,22 +165,59 @@ def play(folder, minutes):
     r.until("two labs", lambda: made("lab") >= 2)
     r.decon("bench9"), r.lay("bench3")
     r.until("automation", lambda: r.known("automation"))
+    r.decon("hearth")
     r.until("machines", lambda: made("assembling-machine-1") >= 2)
     r.lay("bench2", "bench1")
     r.until("machines", lambda: made("assembling-machine-1") >= 3)
     r.lay("bench4")
-    when((lambda: r.known("electric-mining-drill"), lambda: (r.recipe(3, "electric-mining-drill"), root("iron"), root("coal"), r.lay("stone", "coalnorth"), root("copper"), root("copperore"))))
+    when((lambda: r.known("electric-mining-drill"), lambda: (r.recipe(3, "electric-mining-drill", 4), r.lay("coal"), r.lay("iron"), r.lay("stone", "coalnorth"), r.lay("copper"), r.lay("copperore"))))
     when((lambda: r.known("electric-mining-drill"), lambda: r.lay("bench7")))
-    when((lambda: r.known("recursive-blueprints"), lambda: (r.lay("bench6"),)))
-    def show(until):
-        while g.g.tick() < until * 3600:
-            r.step(1)
-            if int(g.g.tick() / 3600) % 3 == 0:
-                r.glance()
-    show(minutes)
-    r.say("ghosts", r.short())
+    r.until("recursion", lambda: r.known("recursive-blueprints"), 14)
+    r.glance()
+    r.g.g.save("opening")
+    r.say("saved: opening")
     return r
 
 
+def growth(r, minutes):
+    """from the save `opening` on: brains into the roots, then the wires decide. What the player still does is said here."""
+    g, made, have, known, when = r.g, r.made, r.have, r.known, r.keep.append
+    gen = encode(genome())
+
+    def root(n, lay=True):
+        """lay a root, and put the genome into its deployer(s) as soon as they stand"""
+        if lay:
+            r.lay(n)
+        for x, y in ROOT_OF[n]:
+            when((lambda x=x, y=y: r.stands("blueprint-deployer", x, y), lambda x=x, y=y: r.say("genome into", n, (x, y), g.genome(x, y, gen))))
+    for n in ("coal", "iron", "copper", "copperore", "labs"):
+        root(n, False)
+    when((lambda: r.ghosts("yolk") < 0 or have("iron-plate") > 150, lambda: r.decon("yolk")))
+    r.lay("bench6")
+    r.research("electric-energy-distribution-1", "research-speed-1", "automation-2")
+    when((lambda: made("arithmetic-combinator") >= 1, lambda: r.recipe(6, "constant-combinator", 2)))
+    when((lambda: made("constant-combinator") >= 3, lambda: r.lay("stock", "auto3", "auto6")))
+    when((lambda: r.ghosts("yolk") > 20, lambda: r.lay("makers", "cablemaker", "kiln")))
+    when((lambda: "makers" in r.laid and r.ghosts("makers") == 0, lambda: r.decon("bench0")))
+    when((lambda: "cablemaker" in r.laid and r.ghosts("cablemaker") == 0, lambda: r.decon("bench1")))
+    when((lambda: known("steel-processing"), lambda: r.lay("steel")))
+    when((lambda: known("logistic-science-pack"), lambda: (root("packs"), r.lay("bench9", "bench10"))))
+    when((lambda: known("electric-energy-distribution-1"), lambda: r.lay("bench11")))
+    while g.g.tick() < minutes * 3600:
+        r.step(.5)
+        if g.g.tick() >= r.told:
+            r.glance()
+            r.told += 5 * 3600
+    r.say("ghosts", r.short())
+
+
 if __name__ == "__main__":
-    play(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 30)
+    folder, minutes = sys.argv[1], float(sys.argv[2])
+    if "from" in sys.argv:
+        r = Run(folder, save=sys.argv[sys.argv.index("from") + 1])
+        r.laid = set(json.load(open(os.path.join(r.g.folder, "laid.json"))))
+    else:
+        r = opening(folder)
+        json.dump(sorted(r.laid), open(os.path.join(r.g.folder, "laid.json"), "w"))
+        r.keep.clear()
+    growth(r, minutes)
