@@ -10,6 +10,7 @@ if __name__=="__main__":
 from s10
 on arm repeat 10m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
 on keep repeat 10m when alert no-research do research {{KEEP}}
+on auto repeat 30m do game --file lua/autosilo.lua
 on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on west repeat 2h when free firearm-magazine >= 300 do carry firearm-magazine 200 in @-105,139 --name steel-chest
 on west2 repeat 4h when free gun-turret >= 6 do carry gun-turret 5 in @-105,139 --name steel-chest

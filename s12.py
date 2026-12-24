@@ -82,20 +82,21 @@ when arrived g-clear
 game --file spider.lua go -18,-318 unit=g-clear
 game --file lua/clear.lua on=gleba box=-115,-372,-86,-342
 when arrived g-chambers
-g2: paste out/gleba_guard2.fkp @0,0 ghosts force on gleba
-at +8m
 e: paste out/gleba_eggs.fkp @0,0 ghosts force on gleba
-game --file spider.lua requests construction-robot=30 gun-turret=16 firearm-magazine=300 landfill=60 repair-pack=20 unit=g-chambers
+g2: paste out/gleba_guard2.fkp @0,0 ghosts force on gleba
+at +7m
+request @-54,-306 requester-chest jellynut=5 pentapod-egg=50 on gleba
+request @-54,-309 requester-chest jellynut=5 pentapod-egg=50 on gleba
+at +4m
+request @-54,-306 requester-chest jellynut=20 solid-fuel=50 on gleba
+request @-54,-309 requester-chest jellynut=20 solid-fuel=50 on gleba
 at +2m
-nc: game --file spider.lua state unit=g-chambers
-at +18m
 pk: paste out/gleba_packs.fkp @0,0 ghosts force on gleba
 at +20m
 request @-54,-306 requester-chest jellynut=5 jelly=50 yumako-mash=50 on gleba
 request @-54,-309 requester-chest jellynut=5 jelly=50 yumako-mash=50 on gleba'''.split("\n"))
 ON='''on hunt1 repeat 10s when done k2 do game --file lua/hunt.lua on=gleba unit=UNIT home=-44,-304 at=-45,-300 r=74 free=34 n=14 done=g-1
 on hunt2 repeat 10s when done nb do game --file lua/hunt.lua on=gleba unit=g-towers home=-44,-304 at=-100,-358 r=25 free=34 n=14 done=g-clear
-on hunt3 repeat 10s when done nc do game --file lua/hunt.lua on=gleba unit=g-chambers home=-44,-304 at=-45,-300 r=190 free=34 n=14
 on f1 repeat 1m when done w do game --file lua/flag.lua on=gleba need=agricultural-tower:2 from=g-1 label=g-towers
 on f2 repeat 20s when done nb do game --file lua/flag.lua on=gleba need=biochamber:4 from=g-clear label=g-chambers
 on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5'''

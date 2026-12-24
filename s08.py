@@ -61,6 +61,7 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   when built a
   p: paste out/pad.fkp @0,0 ghosts force
   save s08a
+  game --file lua/autosilo.lua
   game --file platform.lua create name=station
   carry low-density-structure 50 in @44,10
   carry processing-unit 50 in @44,12

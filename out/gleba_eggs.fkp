@@ -2,7 +2,7 @@ fkp 3 gleba_eggs
 e gleba_eggs/1 biochamber -56,-318 N recipe=pentapod-egg
 e gleba_eggs/2 requester-chest -57,-315 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"nutrients","quality":"normal"},{"comparator":"=","count":2,"index":2,"name":"pentapod-egg","quality":"normal"}],"index":1}],"trash_not_requested":true}'
 e gleba_eggs/3 fast-inserter -57,-316 S
-e gleba_eggs/4 fast-inserter -55,-316 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"pentapod-egg","type":"item"}}'
+e gleba_eggs/4 fast-inserter -55,-316 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"pentapod-egg","type":"item"}}'
 e gleba_eggs/5 passive-provider-chest -55,-315
 e gleba_eggs/6 medium-electric-pole -54,-316
 e gleba_eggs/7 fast-inserter -56,-315 E filters='[{"index":1,"name":"pentapod-egg"}]' use_filters=true

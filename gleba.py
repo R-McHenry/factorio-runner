@@ -40,7 +40,7 @@ def towers():
 def works():
     """gleba_works: what makes nutrients out of fruit; gleba_eggs: the breeder and the pack maker, laid only when bioflux flows (they would eat the first nutrients)"""
     l=G("gleba_works"); lw=l; le=G("gleba_eggs"); lp=G("gleba_packs")
-    rows=[("pentapod-egg",{"nutrients":40,"pentapod-egg":2},("pentapod-egg",30)),("agricultural-science-pack",{"bioflux":4,"pentapod-egg":3,"nutrients":10},("agricultural-science-pack",2000)),
+    rows=[("pentapod-egg",{"nutrients":40,"pentapod-egg":2},("pentapod-egg",6)),("agricultural-science-pack",{"bioflux":4,"pentapod-egg":3,"nutrients":10},("agricultural-science-pack",2000)),
           ("nutrients-from-bioflux",{"bioflux":15,"nutrients":10},("nutrients",150)),("bioflux",{"yumako-mash":45,"jelly":36,"nutrients":10},("bioflux",150)),
           ("yumako-processing",{"yumako":60,"nutrients":10},("yumako-mash",400)),("jellynut-processing",{"jellynut":60,"nutrients":10},("jelly",400))]
     for i,(r,it,lim) in enumerate(rows):
