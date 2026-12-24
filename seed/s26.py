@@ -13,7 +13,7 @@ def pipe(L, pts):
         L.at('pipe',*b)
 if __name__ == '__main__':
     g=main(); L=Layout()
-    L.at('offshore-pump',89,-17,d=W); pipe(L,[(90,-17),(124,-17),(124,-48),(151,-48)])
+    L.at('offshore-pump',89,-17,d=W); pipe(L,[(90,-17),(124,-17),(124,-48)])  # and s31.py goes on to (151,-48)
     P=[(54,-34),(78,-33),(96,-31),(125,-36),(139,-39)]; ids=[L.add('big-electric-pole',x,y,0,2,2)['entity_number'] for x,y in P[:4]]
     for a,b in zip(ids,ids[1:]): L.wires.append([a,5,b,5])
     L.at('roboport',97,-32,4,4); print(L.clash,L.bill()); print(L.paste(g)); run(g,4); print(autowire(g)); print(ghosts(g)); print(stock(g))

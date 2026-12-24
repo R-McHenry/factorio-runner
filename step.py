@@ -34,6 +34,8 @@ def trains(g, *plan):
 def line(it):
     """there and back: L it, U it; two things 'a+b': front wagon a, rear wagon b, each loaded where it is made"""
     from trains import FULL, EMPTY, loaded
+    if it == 'coal power': return [('L coal', FULL), ('U coal power', EMPTY)]
+    if it == 'iron store': return [('L iron-plate', FULL), ('U iron-plate+copper-plate', EMPTY)]
     p = it.split('+')
     if len(p) == 1 or ('L '+it) in ONE: return [('L '+it, FULL), ('U '+it, EMPTY)]
     return [('L '+p[0], loaded(p[0], MIX.get(p[0], 4000))), ('L '+p[1], loaded(p[1], MIX.get(p[1], 4000))), ('U '+it, EMPTY)]
@@ -53,3 +55,11 @@ if __name__ == '__main__':
     elif c == 'ghosted': print(ghosted(g))
     elif c == 'go':        # go GROUP i j SIDE ...: one more train of a line of LINES, set down at that platform
         for k in range(0, len(a), 4): trains(g, ((int(a[k+1]), int(a[k+2])), a[k+3], line(a[k]), a[k]))
+    elif c == 'railcheck':       # what of the yard's rails and signals does not stand
+        import json
+        Y, B = make(PHASE, box_segs(0, 0, 2, 2)); L = Y.out()
+        S = set(g.lua("local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type={'straight-rail','curved-rail-a','curved-rail-b','half-diagonal-rail','rail-signal','rail-chain-signal','train-stop'}}) do o[#o+1]=e.name..' '..e.position.x..' '..e.position.y end rcon.print(table.concat(o,'\\n'))").split('\n'))
+        S2 = {(n, float(x), float(y)) for n, x, y in (l.split() for l in S if l)}
+        M = [(e['name'], e['position']['x'], e['position']['y']) for e in L.ents if 'pole' not in e['name']]
+        near = lambda m: any((m[0], m[1]+a, m[2]+b) in S2 for a in (-1, -.5, 0, .5, 1) for b in (-1, -.5, 0, .5, 1))
+        print('stand', len(S2), 'drawn', len(M), 'missing', [m for m in M if not near(m)][:20])

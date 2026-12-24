@@ -33,6 +33,7 @@ def stations(b):
             if clean(q) not in its: its.append(clean(q))
         r.append((side, 'Fuel' if k == 'F' else ('L ' if k == 'L' else 'U ') + '+'.join(its)))
     return r
+OWN = {('steam', 'U coal'): 'U coal power'}      # the power stations' coal has trains of its own
 def make(cells, streets=None):
     """the yard (rails, stops, street poles) round `cells` and the blocks themselves"""
     B = {c: PLAN[c][1](*c) for c in cells if c in PLAN}
@@ -40,7 +41,7 @@ def make(cells, streets=None):
     for s in streets or [s for c in cells for s in box_segs(*c, *c)]: Y.seg(*s)
     Y.streets()
     for c, b in B.items():
-        for side, name in stations(b): Y.station(*b.sides[side], name)
+        for side, name in stations(b): Y.station(*b.sides[side], OWN.get((PLAN[c][0], name), name))
     return Y, B
 if __name__ == '__main__':
     cells = [(i, j) for i in range(3) for j in range(3)]
