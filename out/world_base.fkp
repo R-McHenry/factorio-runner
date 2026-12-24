@@ -1,211 +1,251 @@
 fkp 3 flat
 cover w
+w 0 copper +w/a_polesx_0 +w/a_polesx_2
+w 0 copper +w/a_polesx_0 +w/a_polesx_3
+w 0 copper +w/a_polesx_1 +w/a_polesx_3
+w 0 copper +w/a_polesx_1 +w/base__power_p6
+w 0 copper +w/a_polesx_2 +w/polesx_0
 w 0 copper +w/base__power_p0 +w/base__power_p1
 w 0 copper +w/base__power_p0 +w/base__power_p18
 w 0 copper +w/base__power_p1 +w/base__power_p19
 w 0 copper +w/base__power_p2 +w/base__power_p14
 w 0 copper +w/base__power_p2 +w/base__power_p16
 w 0 copper +w/base__power_p3 +w/base__power_p5
-w 0 copper +w/base__power_p3 +w/base__power_p28
+w 0 copper +w/base__power_p3 +w/base__power_p30
 w 0 copper +w/base__power_p4 +w/base__power_p14
 w 0 copper +w/base__power_p4 +w/base__power_p21
 w 0 copper +w/base__power_p5 +w/base__power_p6
 w 0 copper +w/base__power_p6 +w/base__power_p7
-w 0 copper +w/base__power_p6 +w/base_polesx_1
-w 0 copper +w/base__power_p6 +w/polesx_1
+w 0 copper +w/base__power_p6 +w/base_a_polesx_1
 w 0 copper +w/base__power_p7 +w/base__power_p9
 w 0 copper +w/base__power_p8 +w/base__power_p13
-w 0 copper +w/base__power_p8 +w/base__power_p30
+w 0 copper +w/base__power_p8 +w/base__power_p32
 w 0 copper +w/base__power_p9 +w/base__power_p27
-w 0 copper +w/base__power_p10 +w/base__power_p37
-w 0 copper +w/base__power_p10 +w/base__power_p39
+w 0 copper +w/base__power_p10 +w/base__power_p38
+w 0 copper +w/base__power_p10 +w/base__power_p40
 w 0 copper +w/base__power_p11 +w/base__power_p12
-w 0 copper +w/base__power_p11 +w/base__power_p37
-w 0 copper +w/base__power_p13 +w/base__power_p32
+w 0 copper +w/base__power_p11 +w/base__power_p38
+w 0 copper +w/base__power_p13 +w/base__power_p35
 w 0 copper +w/base__power_p14 +w/base__power_p20
-w 0 copper +w/base__power_p14 +w/base__power_p31
-w 0 copper +w/base__power_p15 +w/base__power_p29
+w 0 copper +w/base__power_p14 +w/base__power_p34
+w 0 copper +w/base__power_p15 +w/base__power_p31
 w 0 copper +w/base__power_p15 +w/base_kit__stands_p4
 w 0 copper +w/base__power_p15 +w/kit__stands_p4
-w 0 copper +w/base__power_p17 +w/base__power_p31
-w 0 copper +w/base__power_p17 +w/base__power_p32
-w 0 copper +w/base__power_p18 +w/base_open__power_p4
-w 0 copper +w/base__power_p18 +w/open__power_p4
+w 0 copper +w/base__power_p17 +w/base__power_p34
+w 0 copper +w/base__power_p17 +w/base__power_p35
+w 0 copper +w/base__power_p18 +w/base_open__power_p3
+w 0 copper +w/base__power_p18 +w/open__power_p3
 w 0 copper +w/base__power_p22 +w/base__power_p25
-w 0 copper +w/base__power_p22 +w/base_open__power_p19
-w 0 copper +w/base__power_p22 +w/open__power_p19
-w 0 copper +w/base__power_p23 +w/base__power_p35
-w 0 copper +w/base__power_p23 +w/base__power_p38
-w 0 copper +w/base__power_p24 +w/base_open__power_p1
-w 0 copper +w/base__power_p24 +w/open__power_p1
-w 0 copper +w/base__power_p26 +w/base_open__power_p2
-w 0 copper +w/base__power_p26 +w/open__power_p2
-w 0 copper +w/base__power_p29 +w/base__power_p30
-w 0 copper +w/base__power_p33 +w/base_open__power_p23
-w 0 copper +w/base__power_p33 +w/open__power_p23
-w 0 copper +w/base__power_p34 +w/base__power_p37
-w 0 copper +w/base__power_p36 +w/base__power_p38
-w 0 copper +w/base__power_p36 +w/base_open__power_p3
-w 0 copper +w/base__power_p36 +w/open__power_p3
-w 0 copper +w/base__power_p38 +w/base__power_p39
+w 0 copper +w/base__power_p22 +w/base_open__power_p18
+w 0 copper +w/base__power_p22 +w/open__power_p18
+w 0 copper +w/base__power_p23 +w/base__power_p36
+w 0 copper +w/base__power_p23 +w/base__power_p39
+w 0 copper +w/base__power_p24 +w/base_open__power_p0
+w 0 copper +w/base__power_p24 +w/open__power_p0
+w 0 copper +w/base__power_p26 +w/base_open__power_p1
+w 0 copper +w/base__power_p26 +w/open__power_p1
+w 0 copper +w/base__power_p28 +w/base__power_p38
+w 0 copper +w/base__power_p29 +w/base_open__power_p23
+w 0 copper +w/base__power_p29 +w/open__power_p23
+w 0 copper +w/base__power_p31 +w/base__power_p32
+w 0 copper +w/base__power_p33 +w/base_open__power_p15
+w 0 copper +w/base__power_p33 +w/open__power_p15
+w 0 copper +w/base__power_p37 +w/base__power_p39
+w 0 copper +w/base__power_p37 +w/base_open__power_p2
+w 0 copper +w/base__power_p37 +w/open__power_p2
+w 0 copper +w/base__power_p39 +w/base__power_p40
 w 0 copper +w/kit__stands_p0 +w/kit__stands_p2
-w 0 copper +w/kit__stands_p0 +w/open__power_p7
+w 0 copper +w/kit__stands_p0 +w/open__power_p5
 w 0 copper +w/kit__stands_p1 +w/kit__stands_p3
 w 0 copper +w/kit__stands_p1 +w/kit__stands_p4
-w 0 copper +w/kit__stands_p1 +w/open__power_p22
+w 0 copper +w/kit__stands_p1 +w/open__power_p21
 w 0 copper +w/kit__stands_p2 +w/kit__stands_p3
 w 0 copper +w/kit__stands_p2 +w/kit__stands_p5
 w 0 copper +w/kit__stands_p3 +w/kit__stands_p6
 w 0 copper +w/kit__stands_p4 +w/kit__stands_p6
 w 0 copper +w/kit__stands_p5 +w/kit__stands_p6
-w 0 copper +w/open__power_p0 +w/open__power_p5
-w 0 copper +w/open__power_p0 +w/open__power_p7
-w 0 copper +w/open__power_p0 +w/polesx_2
-w 0 copper +w/open__power_p1 +w/open__power_p2
-w 0 copper +w/open__power_p1 +w/open__power_p18
+w 0 copper +w/open__power_p0 +w/open__power_p1
+w 0 copper +w/open__power_p0 +w/open__power_p17
+w 0 copper +w/open__power_p2 +w/open__power_p10
 w 0 copper +w/open__power_p3 +w/open__power_p12
-w 0 copper +w/open__power_p4 +w/open__power_p15
-w 0 copper +w/open__power_p5 +w/open__power_p16
-w 0 copper +w/open__power_p6 +w/open__power_p16
-w 0 copper +w/open__power_p6 +w/open__power_p17
-w 0 copper +w/open__power_p7 +w/open_kit__stands_p0
-w 0 copper +w/open__power_p8 +w/open__power_p10
-w 0 copper +w/open__power_p9 +w/open__power_p17
-w 0 copper +w/open__power_p9 +w/open__power_p20
-w 0 copper +w/open__power_p10 +w/open__power_p14
-w 0 copper +w/open__power_p10 +w/open__power_p23
-w 0 copper +w/open__power_p11 +w/open__power_p15
-w 0 copper +w/open__power_p12 +w/open__power_p13
-w 0 copper +w/open__power_p13 +w/open__power_p14
-w 0 copper +w/open__power_p15 +w/open__power_p21
-w 0 copper +w/open__power_p16 +w/open__power_p24
+w 0 copper +w/open__power_p4 +w/open__power_p13
+w 0 copper +w/open__power_p4 +w/open__power_p16
+w 0 copper +w/open__power_p5 +w/open_kit__stands_p0
+w 0 copper +w/open__power_p5 +w/open_polesx_0
+w 0 copper +w/open__power_p5 +w/polesx_0
+w 0 copper +w/open__power_p6 +w/open__power_p14
+w 0 copper +w/open__power_p7 +w/open__power_p16
+w 0 copper +w/open__power_p7 +w/open__power_p19
+w 0 copper +w/open__power_p8 +w/open__power_p11
+w 0 copper +w/open__power_p8 +w/open__power_p22
+w 0 copper +w/open__power_p9 +w/open__power_p12
+w 0 copper +w/open__power_p10 +w/open__power_p11
+w 0 copper +w/open__power_p12 +w/open__power_p20
+w 0 copper +w/open__power_p13 +w/open__power_p15
+w 0 copper +w/open__power_p13 +w/open_polesx_1
+w 0 copper +w/open__power_p13 +w/polesx_1
+w 0 copper +w/open__power_p14 +w/open__power_p15
+w 0 copper +w/open__power_p15 +w/open__power_p23
+w 0 copper +w/open__power_p17 +w/open__power_p18
 w 0 copper +w/open__power_p18 +w/open__power_p19
-w 0 copper +w/open__power_p19 +w/open__power_p20
-w 0 copper +w/open__power_p21 +w/open__power_p22
-w 0 copper +w/open__power_p22 +w/open_kit__stands_p1
-w 0 copper +w/open__power_p23 +w/open__power_p24
-w 0 copper +w/polesx_0 +w/polesx_2
-w 0 copper +w/polesx_0 +w/polesx_3
-w 0 copper +w/polesx_1 +w/polesx_3
+w 0 copper +w/open__power_p20 +w/open__power_p21
+w 0 copper +w/open__power_p21 +w/open_kit__stands_p1
+w 0 copper +w/open__power_p22 +w/open__power_p23
+w 0 copper +w/polesx_0 +w/polesx_1
 w plant/temp red +w/op_plant_c_feed +w/op_plant_reactor_m_m
-e +w/b__coal_b0 transport-belt -17,32 W
-e +w/b__coal_b1 transport-belt -18,32 W
-e +w/b__coal_b2 transport-belt -19,32 W
-e +w/b__coal_b3 transport-belt -20,32 W
-e +w/b__coal_b4 transport-belt -21,32 W
-e +w/b__coal_b5 transport-belt -22,32 W
-e +w/b__coal_b6 transport-belt -23,32 W
-e +w/b__coal_b7 transport-belt -24,32 W
-e +w/b__coal_b8 transport-belt -25,32 W
-e +w/b__coal_b9 transport-belt -26,32 W
-e +w/b__coal_b10 transport-belt -27,32 W
-e +w/b__coal_b11 transport-belt -28,32 W
-e +w/b__coal_b12 transport-belt -29,32 S
-e +w/b__coal_b13 transport-belt -29,33 S
-e +w/b__coal_b14 transport-belt -29,34 E
-e +w/b__coal_b15 transport-belt -28,34 E
-e +w/b__coal_b16 transport-belt -19,-9 E
-e +w/b__coal_b17 transport-belt -17,-9 E
-e +w/b__coal_b18 transport-belt -16,-9 E
-e +w/b__coal_b19 transport-belt -15,-9 E
-e +w/b__coal_b20 transport-belt -14,-9 E
-e +w/b__coal_b21 transport-belt -13,-9 E
-e +w/b__coal_b22 transport-belt -12,-9 E
-e +w/b__coal_b23 transport-belt -11,-9 E
-e +w/b__coal_b24 transport-belt -10,-9 E
-e +w/b__coal_b25 transport-belt -9,-9 E
-e +w/b__coal_b26 transport-belt -8,-9 E
-e +w/b__coal_b27 transport-belt -7,-9 E
-e +w/b__coal_b28 transport-belt -6,-9 E
-e +w/b__coal_b29 transport-belt -5,-9 E
-e +w/b__coal_b30 transport-belt -4,-9 E
-e +w/b__coal_b31 transport-belt -3,-9 E
-e +w/b__coal_b32 transport-belt -2,-9 E
-e +w/b__coal_b33 transport-belt -1,-9 E
-e +w/b__coal_b34 transport-belt 0,-9 E
-e +w/b__coal_b35 transport-belt 1,-9 E
-e +w/b__coal_b36 transport-belt 2,-9 E
-e +w/b__coal_b37 transport-belt 3,-9 E
-e +w/b__coal_b38 transport-belt 4,-9
-e +w/b__coal_b39 transport-belt 4,-10
-e +w/b__coal_b40 transport-belt 4,-11
-e +w/b__coal_b41 transport-belt 4,-12
-e +w/b__coal_b42 transport-belt 4,-13
-e +w/b__coal_b43 transport-belt 4,-14
-e +w/b__coal_b44 transport-belt 4,-15
-e +w/b__coal_b45 transport-belt 4,-16
-e +w/b__coal_b46 transport-belt 4,-17
-e +w/b__coal_b47 transport-belt 4,-18
-e +w/b__coal_b48 transport-belt 4,-19
-e +w/b__coal_b49 transport-belt 4,-20
-e +w/b__coal_b50 transport-belt 4,-21
-e +w/b__coal_b51 transport-belt 4,-22
-e +w/b__coal_b52 transport-belt 4,-23
-e +w/b__coal_b53 transport-belt 4,-24
-e +w/b__coal_b54 transport-belt 4,-25
-e +w/b__coal_b55 transport-belt 4,-26
-e +w/b__coal_b56 transport-belt 4,-27
-e +w/b__coal_b57 transport-belt 4,-28
-e +w/b__coal_b58 transport-belt 4,-29
-e +w/b__coal_b59 transport-belt 4,-30
-e +w/b__coal_b60 transport-belt 4,-31
-e +w/b__coal_b61 transport-belt 4,-32
-e +w/b__coal_b62 transport-belt 4,-33
-e +w/b__coal_b63 transport-belt 4,-34
-e +w/b__coal_b64 transport-belt 4,-35
-e +w/b__coal_b65 transport-belt 4,-36
-e +w/b__coal_b66 transport-belt 4,-37
-e +w/b__coal_b67 transport-belt 4,-38
-e +w/b__coal_b68 transport-belt 4,-39 E
-e +w/b__coal_b69 transport-belt -17,-8 S
-e +w/b__coal_b70 transport-belt -17,-7 S
-e +w/b__coal_b71 transport-belt -17,-6 S
-e +w/b__coal_b72 transport-belt -17,-5 S
-e +w/b__coal_b73 transport-belt -17,-4 S
-e +w/b__coal_b74 transport-belt -17,-3 S
-e +w/b__coal_b75 transport-belt -17,-2 S
-e +w/b__coal_b76 transport-belt -17,-1 S
-e +w/b__coal_b77 transport-belt -17,0 S
-e +w/b__coal_b78 transport-belt -17,1 S
-e +w/b__coal_b79 transport-belt -17,2 S
-e +w/b__coal_b80 transport-belt -17,3 S
-e +w/b__coal_b81 transport-belt -17,4 S
-e +w/b__coal_b82 transport-belt -17,5 S
-e +w/b__coal_b83 transport-belt -17,6 S
-e +w/b__coal_b84 transport-belt -17,7 S
-e +w/b__coal_b85 transport-belt -17,8 S
-e +w/b__coal_b86 transport-belt -17,9 S
-e +w/b__coal_b87 transport-belt -17,10 S
-e +w/b__coal_b88 transport-belt -17,11 S
-e +w/b__coal_b89 transport-belt -17,12 S
-e +w/b__coal_b90 transport-belt -17,13 S
-e +w/b__coal_b91 transport-belt -17,14 S
-e +w/b__coal_b92 transport-belt -17,15 S
-e +w/b__coal_b93 transport-belt -17,16 S
-e +w/b__coal_b94 transport-belt -17,17 S
-e +w/b__coal_b95 transport-belt -17,18 S
-e +w/b__coal_b96 transport-belt -17,19 S
-e +w/b__coal_b97 transport-belt -17,20 S
-e +w/b__coal_b98 transport-belt -17,21 S
-e +w/b__coal_b99 transport-belt -17,22 S
-e +w/b__coal_b100 transport-belt -17,23 S
-e +w/b__coal_b101 transport-belt -17,24 S
-e +w/b__coal_b102 transport-belt -17,25 S
-e +w/b__coal_b103 transport-belt -17,26 S
-e +w/b__coal_b104 transport-belt -17,27 S
-e +w/b__coal_b105 transport-belt -17,28 S
-e +w/b__coal_b106 transport-belt -17,29 S
-e +w/b__coal_b107 transport-belt -17,30 S
-e +w/b__coal_b108 transport-belt -17,31 S
-e +w/b__coal_s0 splitter -18,-8 E
-e +w/b__coal_z0 transport-belt -16,32 W
-e +w/b__coal_z1 transport-belt 3,-39 E
-e +w/b__cuo_b0 transport-belt -1,-40 E host=coal
-e +w/b__cuo_b1 transport-belt 0,-40 E host=coal
-e +w/b__cuo_b2 transport-belt 1,-40 E host=coal
-e +w/b__cuo_b3 transport-belt 2,-40 E host=coal
-e +w/b__cuo_b4 transport-belt 3,-40 E host=coal
-e +w/b__cuo_b5 transport-belt 4,-40 S host=coal
+e +w/a_h2_0 requester-chest -7,17 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":100},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":60},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":40},{"index":4,"name":"stone","quality":"normal","comparator":"=","count":50}]}]}'
+e +w/a_h2_1 passive-provider-chest -4,20
+e +w/a_h2_2 passive-provider-chest -10,14
+e +w/a_h2e_0 inserter -6,17 W
+e +w/a_h2e_1 assembling-machine-1 -4,17 recipe=transport-belt
+e +w/a_h2e_2 inserter -4,19 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"transport-belt"},"comparator":"<","constant":300}'
+e +w/a_h2n_0 inserter -7,16 S
+e +w/a_h2n_1 assembling-machine-1 -7,14 recipe=stone-furnace
+e +w/a_h2n_2 inserter -9,14 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-furnace"},"comparator":"<","constant":20}'
+e +w/a_h2s_0 inserter -7,18
+e +w/a_h2s_1 assembling-machine-1 -7,20 recipe=inserter
+e +w/a_h2s_2 inserter -5,20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"inserter"},"comparator":"<","constant":100}'
+e +w/a_h2w_0 inserter -8,17 E
+e +w/a_h2w_1 assembling-machine-1 -10,17 recipe=electric-mining-drill
+e +w/a_h2w_2 inserter -10,15 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-mining-drill"},"comparator":"<","constant":10}'
+e +w/a_h3_0 requester-chest -7,27 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":100},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":60},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":40},{"index":4,"name":"transport-belt","quality":"normal","comparator":"=","count":40},{"index":5,"name":"inserter","quality":"normal","comparator":"=","count":20}]}]}'
+e +w/a_h3_1 passive-provider-chest -4,30
+e +w/a_h3_2 passive-provider-chest -10,24
+e +w/a_h3e_0 inserter -6,27 W
+e +w/a_h3e_1 assembling-machine-1 -4,27 recipe=underground-belt
+e +w/a_h3e_2 inserter -4,29 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"underground-belt"},"comparator":"<","constant":40}'
+e +w/a_h3n_0 inserter -7,26 S
+e +w/a_h3n_1 assembling-machine-1 -7,24 recipe=lab
+e +w/a_h3n_2 inserter -9,24 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lab"},"comparator":"<","constant":4}'
+e +w/a_h3s_0 inserter -7,28
+e +w/a_h3s_1 assembling-machine-1 -7,30 recipe=splitter
+e +w/a_h3s_2 inserter -5,30 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"splitter"},"comparator":"<","constant":10}'
+e +w/a_h3w_0 inserter -8,27 E
+e +w/a_h3w_1 assembling-machine-1 -10,27 recipe=long-handed-inserter
+e +w/a_h3w_2 inserter -10,25 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"long-handed-inserter"},"comparator":"<","constant":30}'
+e +w/a_polesx_0 medium-electric-pole -5,19
+e +w/a_polesx_1 medium-electric-pole -5,29
+e +w/a_polesx_2 medium-electric-pole -9,15
+e +w/a_polesx_3 medium-electric-pole -9,25
+e +w/a_ports2_0 roboport 22,-24
+e +w/b__coal_b0 transport-belt -17,-7 W host=cuo
+e +w/b__coal_b1 transport-belt -18,-7 W host=cuo
+e +w/b__coal_b2 transport-belt -19,-7 S host=cuo
+e +w/b__coal_b3 transport-belt -19,-6 S host=cuo
+e +w/b__coal_b4 transport-belt -19,-5 S host=cuo
+e +w/b__coal_b5 transport-belt -19,-4 S host=cuo
+e +w/b__coal_b6 transport-belt -19,-3 S host=cuo
+e +w/b__coal_b7 transport-belt -19,-2 S host=cuo
+e +w/b__coal_b8 transport-belt -19,-1 S host=cuo
+e +w/b__coal_b9 transport-belt -19,0 S host=cuo
+e +w/b__coal_b10 transport-belt -19,1 S host=cuo
+e +w/b__coal_b11 transport-belt -19,2 S host=cuo
+e +w/b__coal_b12 transport-belt -19,3 S host=cuo
+e +w/b__coal_b13 transport-belt -19,4 S host=cuo
+e +w/b__coal_b14 transport-belt -19,5 S host=cuo
+e +w/b__coal_b15 transport-belt -19,6 S host=cuo
+e +w/b__coal_b16 transport-belt -19,7 S host=cuo
+e +w/b__coal_b17 transport-belt -19,8 S host=cuo
+e +w/b__coal_b18 transport-belt -19,9 S host=cuo
+e +w/b__coal_b19 transport-belt -19,10 S host=cuo
+e +w/b__coal_b20 transport-belt -19,11 S host=cuo
+e +w/b__coal_b21 transport-belt -19,12 S host=cuo
+e +w/b__coal_b22 transport-belt -19,13 S host=cuo
+e +w/b__coal_b23 transport-belt -19,14 S host=cuo
+e +w/b__coal_b24 transport-belt -19,15 S host=cuo
+e +w/b__coal_b25 transport-belt -19,16 S host=cuo
+e +w/b__coal_b26 transport-belt -19,17 S host=cuo
+e +w/b__coal_b27 transport-belt -19,18 S host=cuo
+e +w/b__coal_b28 transport-belt -19,19 S host=cuo
+e +w/b__coal_b29 transport-belt -19,20 S host=cuo
+e +w/b__coal_b30 transport-belt -19,21 S host=cuo
+e +w/b__coal_b31 transport-belt -19,22 S host=cuo
+e +w/b__coal_b32 transport-belt -19,23 S host=cuo
+e +w/b__coal_b33 transport-belt -19,24 S host=cuo
+e +w/b__coal_b34 transport-belt -19,25 S host=cuo
+e +w/b__coal_b35 transport-belt -19,26 S host=cuo
+e +w/b__coal_b36 transport-belt -19,27 S host=cuo
+e +w/b__coal_b37 transport-belt -19,28 S host=cuo
+e +w/b__coal_b38 transport-belt -19,29 S host=cuo
+e +w/b__coal_b39 transport-belt -19,30 S host=cuo
+e +w/b__coal_b40 transport-belt -19,31 W host=cuo
+e +w/b__coal_b41 transport-belt -20,31 W host=cuo
+e +w/b__coal_b42 transport-belt -21,31 W host=cuo
+e +w/b__coal_b43 transport-belt -22,31 W host=cuo
+e +w/b__coal_b44 transport-belt -23,31 W host=cuo
+e +w/b__coal_b45 transport-belt -24,31 W host=cuo
+e +w/b__coal_b46 transport-belt -25,31 W host=cuo
+e +w/b__coal_b47 transport-belt -26,31 W host=cuo
+e +w/b__coal_b48 transport-belt -27,31 W host=cuo
+e +w/b__coal_b49 transport-belt -28,31 W host=cuo
+e +w/b__coal_b50 transport-belt -29,31 S host=cuo
+e +w/b__coal_b51 transport-belt -29,32 S host=cuo
+e +w/b__coal_b52 transport-belt -29,33 S host=cuo
+e +w/b__coal_b53 transport-belt -29,34 E host=cuo
+e +w/b__coal_b54 transport-belt -28,34 E host=cuo
+e +w/b__coal_b55 transport-belt -19,-9 E host=cuo
+e +w/b__coal_b56 transport-belt -17,-9 E host=cuo
+e +w/b__coal_b57 transport-belt -16,-9 E host=cuo
+e +w/b__coal_b58 transport-belt -15,-9 E host=cuo
+e +w/b__coal_b59 transport-belt -14,-9 E host=cuo
+e +w/b__coal_b60 transport-belt -13,-9 E host=cuo
+e +w/b__coal_b61 transport-belt -12,-9 E host=cuo
+e +w/b__coal_b62 transport-belt -11,-9 E host=cuo
+e +w/b__coal_b63 transport-belt -10,-9 E host=cuo
+e +w/b__coal_b64 transport-belt -9,-9 E host=cuo
+e +w/b__coal_b65 transport-belt -8,-9 E host=cuo
+e +w/b__coal_b66 transport-belt -7,-9 E host=cuo
+e +w/b__coal_b67 transport-belt -6,-9 E host=cuo
+e +w/b__coal_b68 transport-belt -5,-9 E host=cuo
+e +w/b__coal_b69 transport-belt -4,-9 E host=cuo
+e +w/b__coal_b70 transport-belt -3,-9 E host=cuo
+e +w/b__coal_b71 transport-belt -2,-9 E host=cuo
+e +w/b__coal_b72 transport-belt -1,-9 E host=cuo
+e +w/b__coal_b73 transport-belt 0,-9 E host=cuo
+e +w/b__coal_b74 transport-belt 1,-9 E host=cuo
+e +w/b__coal_b75 transport-belt 2,-9 E host=cuo
+e +w/b__coal_b76 transport-belt 3,-9 E host=cuo
+e +w/b__coal_b77 transport-belt 4,-9 host=cuo
+e +w/b__coal_b78 transport-belt 4,-10 host=cuo
+e +w/b__coal_b79 transport-belt 4,-11 host=cuo
+e +w/b__coal_b80 transport-belt 4,-12 host=cuo
+e +w/b__coal_b81 transport-belt 4,-13 host=cuo
+e +w/b__coal_b82 transport-belt 4,-14 host=cuo
+e +w/b__coal_b83 transport-belt 4,-15 host=cuo
+e +w/b__coal_b84 transport-belt 4,-16 host=cuo
+e +w/b__coal_b85 transport-belt 4,-17 host=cuo
+e +w/b__coal_b86 transport-belt 4,-18 host=cuo
+e +w/b__coal_b87 transport-belt 4,-19 host=cuo
+e +w/b__coal_b88 transport-belt 4,-20 host=cuo
+e +w/b__coal_b89 transport-belt 4,-21 host=cuo
+e +w/b__coal_b90 transport-belt 4,-22 host=cuo
+e +w/b__coal_b91 transport-belt 4,-23 host=cuo
+e +w/b__coal_b92 transport-belt 4,-24 host=cuo
+e +w/b__coal_b93 transport-belt 4,-25 host=cuo
+e +w/b__coal_b94 transport-belt 4,-26 host=cuo
+e +w/b__coal_b95 transport-belt 4,-27 host=cuo
+e +w/b__coal_b96 transport-belt 4,-28 host=cuo
+e +w/b__coal_b97 transport-belt 4,-29 host=cuo
+e +w/b__coal_b98 transport-belt 4,-30 host=cuo
+e +w/b__coal_b99 transport-belt 4,-31 host=cuo
+e +w/b__coal_b100 transport-belt 4,-32 host=cuo
+e +w/b__coal_b101 transport-belt 4,-33 host=cuo
+e +w/b__coal_b102 transport-belt 4,-34 host=cuo
+e +w/b__coal_b103 transport-belt 4,-35 host=cuo
+e +w/b__coal_b104 transport-belt 4,-36 host=cuo
+e +w/b__coal_b105 transport-belt 4,-37 host=cuo
+e +w/b__coal_b106 transport-belt 4,-38 host=cuo
+e +w/b__coal_b107 transport-belt -17,-8 S host=cuo
+e +w/b__coal_s0 splitter -18,-8 E host=cuo
+e +w/b__coal_z0 transport-belt -16,-7 W host=cuo
+e +w/b__cuo_b0 transport-belt 4,-39 E
+e +w/b__cuo_b1 transport-belt -1,-40 E
+e +w/b__cuo_b2 transport-belt 0,-40 E
+e +w/b__cuo_b3 transport-belt 1,-40 E
+e +w/b__cuo_b4 transport-belt 2,-40 E
+e +w/b__cuo_b5 transport-belt 3,-40 E
+e +w/b__cuo_b6 transport-belt 4,-40 S
+e +w/b__cuo_z0 transport-belt 3,-39 E
 e +w/b__feo_b0 transport-belt -31,42 host=coal
 e +w/b__feo_b1 transport-belt -31,41 host=coal
 e +w/b__feo_b2 transport-belt -31,40 host=coal
@@ -215,10 +255,11 @@ e +w/b__feo_b5 transport-belt -31,37 host=coal
 e +w/b__feo_b6 transport-belt -31,36 host=coal
 e +w/b__feo_b7 transport-belt -31,35 host=coal
 e +w/b__feo_b8 transport-belt -31,34 host=coal
-e +w/b__feo_b9 transport-belt -31,33 E host=coal
-e +w/b__feo_b10 transport-belt -27,33 host=coal
-e +w/b__feo_u0 underground-belt -30,33 E ug=in host=coal
-e +w/b__feo_u1 underground-belt -28,33 E ug=out host=coal
+e +w/b__feo_b9 transport-belt -31,33 host=coal
+e +w/b__feo_b10 transport-belt -31,32 E host=coal
+e +w/b__feo_b11 transport-belt -27,32 host=coal
+e +w/b__feo_u0 underground-belt -30,32 E ug=in host=coal
+e +w/b__feo_u1 underground-belt -28,32 E ug=out host=coal
 e +w/b__fep_b0 transport-belt 17,39 E host=g2
 e +w/b__fep_b1 transport-belt 19,39 E host=g2
 e +w/b__fep_b2 transport-belt 20,39 E host=g2
@@ -1035,24 +1076,25 @@ e +w/base__power_p24 medium-electric-pole -38,46 power=0
 e +w/base__power_p25 medium-electric-pole -47,36 power=0
 e +w/base__power_p26 medium-electric-pole -47,46 power=0
 e +w/base__power_p27 medium-electric-pole -22,35 power=0
-e +w/base__power_p28 medium-electric-pole 11,28 power=0
-e +w/base__power_p29 medium-electric-pole 31,18 power=0
-e +w/base__power_p30 medium-electric-pole 34,22 power=0
-e +w/base__power_p31 medium-electric-pole 41,29 power=0
-e +w/base__power_p32 medium-electric-pole 46,27 power=0
-e +w/base__power_p33 medium-electric-pole -20,-13 power=0
-e +w/base__power_p34 medium-electric-pole 18,-25 power=0
-e +w/base__power_p35 medium-electric-pole -8,-34 power=0
-e +w/base__power_p36 medium-electric-pole -8,-44 power=0
-e +w/base__power_p37 medium-electric-pole 14,-33 power=0
-e +w/base__power_p38 medium-electric-pole -1,-42 power=0
-e +w/base__power_p39 medium-electric-pole 4,-43 power=0
-e +w/coal_0 burner-mining-drill -34,-15 S
-e +w/coal_1 storage-chest -33,-13
-e +w/coal_2 inserter -32,-13 W
-e +w/coal_3 burner-mining-drill -30,-12
-e +w/coal_4 storage-chest -31,-14
-e +w/coal_5 inserter -32,-14 E
+e +w/base__power_p28 medium-electric-pole 18,-25 power=0
+e +w/base__power_p29 medium-electric-pole -23,-13 power=0
+e +w/base__power_p30 medium-electric-pole 11,28 power=0
+e +w/base__power_p31 medium-electric-pole 31,18 power=0
+e +w/base__power_p32 medium-electric-pole 34,22 power=0
+e +w/base__power_p33 medium-electric-pole -20,-3 power=0
+e +w/base__power_p34 medium-electric-pole 41,29 power=0
+e +w/base__power_p35 medium-electric-pole 46,27 power=0
+e +w/base__power_p36 medium-electric-pole -8,-34 power=0
+e +w/base__power_p37 medium-electric-pole -8,-44 power=0
+e +w/base__power_p38 medium-electric-pole 14,-33 power=0
+e +w/base__power_p39 medium-electric-pole -1,-42 power=0
+e +w/base__power_p40 medium-electric-pole 4,-43 power=0
+e +w/coal_0 burner-mining-drill -36,-9 S
+e +w/coal_1 storage-chest -35,-7
+e +w/coal_2 inserter -34,-7 W
+e +w/coal_3 burner-mining-drill -32,-6
+e +w/coal_4 storage-chest -33,-8
+e +w/coal_5 inserter -34,-8 E
 e +w/cu1_0 requester-chest -14,-51 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
 e +w/cu1_1 inserter -15,-51 E
 e +w/cu1_2 inserter -13,-51 W
@@ -1110,36 +1152,6 @@ e +w/h1s_2 inserter -5,10 W connect_to_logistic_network=true logistic_condition=
 e +w/h1w_0 inserter -8,7 E
 e +w/h1w_1 assembling-machine-1 -10,7 recipe=electronic-circuit
 e +w/h1w_2 inserter -10,5 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":60}'
-e +w/h2_0 requester-chest -7,17 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":100},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":60},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":40},{"index":4,"name":"stone","quality":"normal","comparator":"=","count":50}]}]}'
-e +w/h2_1 passive-provider-chest -4,20
-e +w/h2_2 passive-provider-chest -10,14
-e +w/h2e_0 inserter -6,17 W
-e +w/h2e_1 assembling-machine-1 -4,17 recipe=transport-belt
-e +w/h2e_2 inserter -4,19 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"transport-belt"},"comparator":"<","constant":300}'
-e +w/h2n_0 inserter -7,16 S
-e +w/h2n_1 assembling-machine-1 -7,14 recipe=stone-furnace
-e +w/h2n_2 inserter -9,14 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-furnace"},"comparator":"<","constant":20}'
-e +w/h2s_0 inserter -7,18
-e +w/h2s_1 assembling-machine-1 -7,20 recipe=inserter
-e +w/h2s_2 inserter -5,20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"inserter"},"comparator":"<","constant":100}'
-e +w/h2w_0 inserter -8,17 E
-e +w/h2w_1 assembling-machine-1 -10,17 recipe=electric-mining-drill
-e +w/h2w_2 inserter -10,15 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-mining-drill"},"comparator":"<","constant":10}'
-e +w/h3_0 requester-chest -7,27 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":100},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":60},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":40},{"index":4,"name":"transport-belt","quality":"normal","comparator":"=","count":40},{"index":5,"name":"inserter","quality":"normal","comparator":"=","count":20}]}]}'
-e +w/h3_1 passive-provider-chest -4,30
-e +w/h3_2 passive-provider-chest -10,24
-e +w/h3e_0 inserter -6,27 W
-e +w/h3e_1 assembling-machine-1 -4,27 recipe=underground-belt
-e +w/h3e_2 inserter -4,29 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"underground-belt"},"comparator":"<","constant":40}'
-e +w/h3n_0 inserter -7,26 S
-e +w/h3n_1 assembling-machine-1 -7,24 recipe=lab
-e +w/h3n_2 inserter -9,24 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lab"},"comparator":"<","constant":4}'
-e +w/h3s_0 inserter -7,28
-e +w/h3s_1 assembling-machine-1 -7,30 recipe=splitter
-e +w/h3s_2 inserter -5,30 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"splitter"},"comparator":"<","constant":10}'
-e +w/h3w_0 inserter -8,27 E
-e +w/h3w_1 assembling-machine-1 -10,27 recipe=long-handed-inserter
-e +w/h3w_2 inserter -10,25 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"long-handed-inserter"},"comparator":"<","constant":30}'
 e +w/kit__stands_p0 medium-electric-pole 8,11
 e +w/kit__stands_p1 medium-electric-pole 21,13
 e +w/kit__stands_p2 medium-electric-pole 10,14
@@ -1198,37 +1210,34 @@ e +w/op_plant_w1_m_m steam-turbine 34,-6 S
 e +w/op_plant_w2_m_m steam-turbine 34,-1 S
 e +w/op_plant_west_m_m heat-exchanger 34,-10 S
 e +w/op_pump_m_m offshore-pump 51,-12 E
-e +w/open__power_p0 medium-electric-pole -5,9 power=0
-e +w/open__power_p1 medium-electric-pole -38,49 power=0
-e +w/open__power_p2 medium-electric-pole -46,49 power=0
-e +w/open__power_p3 medium-electric-pole -13,-48 power=0
-e +w/open__power_p4 medium-electric-pole 36,-1 power=0
-e +w/open__power_p5 medium-electric-pole -12,8 power=0
-e +w/open__power_p6 medium-electric-pole -21,14 power=0
-e +w/open__power_p7 medium-electric-pole 0,7 power=0
-e +w/open__power_p8 medium-electric-pole -30,-11 power=0
-e +w/open__power_p9 medium-electric-pole -24,24 power=0
-e +w/open__power_p10 medium-electric-pole -24,-17 power=0
-e +w/open__power_p11 medium-electric-pole 30,-13 power=0
-e +w/open__power_p12 medium-electric-pole -18,-41 power=0
-e +w/open__power_p13 medium-electric-pole -18,-32 power=0
-e +w/open__power_p14 medium-electric-pole -24,-26 power=0
-e +w/open__power_p15 medium-electric-pole 32,-9 power=0
-e +w/open__power_p16 medium-electric-pole -20,6 power=0
-e +w/open__power_p17 medium-electric-pole -24,15 power=0
-e +w/open__power_p18 medium-electric-pole -30,45 power=0
-e +w/open__power_p19 medium-electric-pole -30,36 power=0
-e +w/open__power_p20 medium-electric-pole -32,28 power=0
-e +w/open__power_p21 medium-electric-pole 25,-4 power=0
-e +w/open__power_p22 medium-electric-pole 21,4 power=0
-e +w/open__power_p23 medium-electric-pole -18,-11 power=0
-e +w/open__power_p24 medium-electric-pole -20,-3 power=0
-e +w/polesx_0 medium-electric-pole -5,19
-e +w/polesx_1 medium-electric-pole -5,29
-e +w/polesx_2 medium-electric-pole -9,15
-e +w/polesx_3 medium-electric-pole -9,25
+e +w/open__power_p0 medium-electric-pole -38,49 power=0
+e +w/open__power_p1 medium-electric-pole -46,49 power=0
+e +w/open__power_p2 medium-electric-pole -13,-48 power=0
+e +w/open__power_p3 medium-electric-pole 36,-1 power=0
+e +w/open__power_p4 medium-electric-pole -21,14 power=0
+e +w/open__power_p5 medium-electric-pole 0,7 power=0
+e +w/open__power_p6 medium-electric-pole -31,-5 power=0
+e +w/open__power_p7 medium-electric-pole -24,24 power=0
+e +w/open__power_p8 medium-electric-pole -19,-24 power=0
+e +w/open__power_p9 medium-electric-pole 30,-13 power=0
+e +w/open__power_p10 medium-electric-pole -18,-41 power=0
+e +w/open__power_p11 medium-electric-pole -19,-33 power=0
+e +w/open__power_p12 medium-electric-pole 32,-9 power=0
+e +w/open__power_p13 medium-electric-pole -17,6 power=0
+e +w/open__power_p14 medium-electric-pole -23,-1 power=0
+e +w/open__power_p15 medium-electric-pole -17,-3 power=0
+e +w/open__power_p16 medium-electric-pole -24,15 power=0
+e +w/open__power_p17 medium-electric-pole -30,45 power=0
+e +w/open__power_p18 medium-electric-pole -30,36 power=0
+e +w/open__power_p19 medium-electric-pole -32,28 power=0
+e +w/open__power_p20 medium-electric-pole 25,-4 power=0
+e +w/open__power_p21 medium-electric-pole 21,4 power=0
+e +w/open__power_p22 medium-electric-pole -15,-16 power=0
+e +w/open__power_p23 medium-electric-pole -17,-12 power=0
+e +w/polesx_0 medium-electric-pole -5,9
+e +w/polesx_1 medium-electric-pole -9,5
 e +w/ports_0 roboport -28,29
-e +w/ports_1 roboport -28,-21
+e +w/ports_1 roboport -23,-28
 e +w/stone_0 requester-chest -23,17 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":5}]}]}'
 e +w/stone_1 inserter -24,17 E
 e +w/stone_2 burner-mining-drill -26,17 S

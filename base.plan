@@ -3,6 +3,7 @@ from opening
 [ paste out/base_poles.fkp @0,0 ghosts
   paste out/h2.fkp @0,0 ghosts
   paste out/h3.fkp @0,0 ghosts
+  paste out/ports2.fkp @0,0 ghosts
   a: paste out/h2e.fkp @0,0 ghosts
   b: paste out/h2s.fkp @0,0 ghosts
   c: paste out/h2w.fkp @0,0 ghosts

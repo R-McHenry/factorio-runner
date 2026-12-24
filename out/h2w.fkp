@@ -1,5 +1,5 @@
 fkp 3 flat
 cover w
-e +w/h2w_0 inserter -8,17 E
-e +w/h2w_1 assembling-machine-1 -10,17 recipe=electric-mining-drill
-e +w/h2w_2 inserter -10,15 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-mining-drill"},"comparator":"<","constant":10}'
+e +w/a_h2w_0 inserter -8,17 E
+e +w/a_h2w_1 assembling-machine-1 -10,17 recipe=electric-mining-drill
+e +w/a_h2w_2 inserter -10,15 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-mining-drill"},"comparator":"<","constant":10}'

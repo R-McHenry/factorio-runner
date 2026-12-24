@@ -1,11 +1,13 @@
 fkp 3 flat
 cover w
-e +w/b__cuo_b0 transport-belt -1,-40 E host=coal
-e +w/b__cuo_b1 transport-belt 0,-40 E host=coal
-e +w/b__cuo_b2 transport-belt 1,-40 E host=coal
-e +w/b__cuo_b3 transport-belt 2,-40 E host=coal
-e +w/b__cuo_b4 transport-belt 3,-40 E host=coal
-e +w/b__cuo_b5 transport-belt 4,-40 S host=coal
+e +w/b__cuo_b0 transport-belt 4,-39 E
+e +w/b__cuo_b1 transport-belt -1,-40 E
+e +w/b__cuo_b2 transport-belt 0,-40 E
+e +w/b__cuo_b3 transport-belt 1,-40 E
+e +w/b__cuo_b4 transport-belt 2,-40 E
+e +w/b__cuo_b5 transport-belt 3,-40 E
+e +w/b__cuo_b6 transport-belt 4,-40 S
+e +w/b__cuo_z0 transport-belt 3,-39 E
 e +w/b_cu_0_c_3 transport-belt 5,-39 E
 e +w/b_cu_0_c_4 transport-belt 6,-39 E
 e +w/b_cu_0_c_5 transport-belt 5,-34 E

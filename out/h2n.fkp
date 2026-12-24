@@ -1,5 +1,5 @@
 fkp 3 flat
 cover w
-e +w/h2n_0 inserter -7,16 S
-e +w/h2n_1 assembling-machine-1 -7,14 recipe=stone-furnace
-e +w/h2n_2 inserter -9,14 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-furnace"},"comparator":"<","constant":20}'
+e +w/a_h2n_0 inserter -7,16 S
+e +w/a_h2n_1 assembling-machine-1 -7,14 recipe=stone-furnace
+e +w/a_h2n_2 inserter -9,14 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-furnace"},"comparator":"<","constant":20}'

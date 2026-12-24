@@ -1,5 +1,5 @@
 fkp 3 flat
 cover w
-e +w/h2e_0 inserter -6,17 W
-e +w/h2e_1 assembling-machine-1 -4,17 recipe=transport-belt
-e +w/h2e_2 inserter -4,19 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"transport-belt"},"comparator":"<","constant":300}'
+e +w/a_h2e_0 inserter -6,17 W
+e +w/a_h2e_1 assembling-machine-1 -4,17 recipe=transport-belt
+e +w/a_h2e_2 inserter -4,19 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"transport-belt"},"comparator":"<","constant":300}'

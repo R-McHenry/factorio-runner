@@ -1,5 +1,5 @@
 fkp 3 flat
 cover w
-e +w/h2s_0 inserter -7,18
-e +w/h2s_1 assembling-machine-1 -7,20 recipe=inserter
-e +w/h2s_2 inserter -5,20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"inserter"},"comparator":"<","constant":100}'
+e +w/a_h2s_0 inserter -7,18
+e +w/a_h2s_1 assembling-machine-1 -7,20 recipe=inserter
+e +w/a_h2s_2 inserter -5,20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"inserter"},"comparator":"<","constant":100}'

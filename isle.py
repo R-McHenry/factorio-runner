@@ -20,9 +20,9 @@ def limit_attr(item, n): return "connect_to_logistic_network=true logistic_condi
 
 class Draw:
     """Entities drawn by hand, each in a named part."""
-    def __init__(self): self.parts = {}
+    def __init__(self, pre=""): self.parts = {}; self.pre = pre
     def put(self, part, name, x, y, d=None, attrs=""):
-        p = self.parts.setdefault(part, []); key = f"{part}_{len(p)}"
+        p = self.parts.setdefault(part, []); key = f"{self.pre}{part}_{len(p)}"
         p.append(f"e +w/{key} {name} {x},{y}" + (f" {d}" if d else "") + (f" {attrs}" if attrs else ""))
     def text(self, *parts): return "fkp 3 draw\ncover w\n" + "\n".join(l for p in (parts or self.parts) for l in self.parts[p]) + "\n"
     def layout(self, *parts): return flat(layout_loads(self.text(*parts)))
