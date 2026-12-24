@@ -22,6 +22,7 @@ from h145
   decon 3,9,3,9
   decon 2,9,2,9
   decon 4,8,4,8
+  decon 37,7,37,7                        # H3 makes no more hands: H1 does
   paste out/feed.fkp @0,0 ghosts
   request @22,4 requester-chest iron-plate=80 iron-gear-wheel=40 copper-plate=30 copper-cable=20 steel-plate=10 iron-stick=20 electronic-circuit=30
   at +25s
@@ -33,7 +34,7 @@ from h145
   request @51,4 requester-chest steel-plate=30 iron-gear-wheel=30 electronic-circuit=20 pipe=30 stone-brick=20 stone=30 coal=10 iron-plate=40 inserter=10
   paste out/circ.fkp @0,0 ghosts
   at +15s
-  when have splitter >= 12
+  when have splitter >= 14
   recipe @16,24 assembling-machine-1 chemical-plant
   decon 16,26,16,26
   decon 14,24,14,24
@@ -86,7 +87,7 @@ on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=
 on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
 on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
 on keer repeat 20s when alert no-research and research chemical-science-pack do research flamethrower battery military-3 low-density-structure
-[ at 2h15m
-  save h215
+[ at 2h45m
+  save h245
 ]
-end 2h15m10s
+end 2h45m10s
