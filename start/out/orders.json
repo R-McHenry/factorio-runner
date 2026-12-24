@@ -63,13 +63,13 @@
 {
 "name": "pipe",
 "quality": "normal",
-"count": 46,
+"count": 42,
 "per": 200
 },
 {
 "name": "pipe-to-ground",
 "quality": "normal",
-"count": 12,
+"count": 22,
 "per": 50
 },
 {
@@ -81,7 +81,7 @@
 {
 "name": "space-platform-foundation",
 "quality": "normal",
-"count": 3551,
+"count": 3683,
 "per": 50
 },
 {
@@ -93,7 +93,7 @@
 {
 "name": "substation",
 "quality": "legendary",
-"count": 11,
+"count": 12,
 "per": 50
 }
 ],
@@ -101,7 +101,7 @@
 {
 "name": "assembling-machine-3",
 "quality": "legendary",
-"count": 63,
+"count": 64,
 "per": 25
 },
 {
@@ -113,7 +113,7 @@
 {
 "name": "beacon",
 "quality": "legendary",
-"count": 83,
+"count": 93,
 "per": 20
 },
 {
@@ -155,7 +155,7 @@
 {
 "name": "foundry",
 "quality": "legendary",
-"count": 35,
+"count": 36,
 "per": 5
 },
 {
@@ -185,25 +185,25 @@
 {
 "name": "long-handed-inserter",
 "quality": "legendary",
-"count": 12,
+"count": 13,
 "per": 50
 },
 {
 "name": "pipe",
 "quality": "normal",
-"count": 573,
+"count": 581,
 "per": 200
 },
 {
 "name": "pipe-to-ground",
 "quality": "normal",
-"count": 194,
+"count": 196,
 "per": 50
 },
 {
 "name": "productivity-module-3",
 "quality": "legendary",
-"count": 148,
+"count": 150,
 "per": 50
 },
 {
@@ -233,7 +233,7 @@
 {
 "name": "solar-panel",
 "quality": "legendary",
-"count": 4,
+"count": 6,
 "per": 4
 },
 {
@@ -245,13 +245,13 @@
 {
 "name": "speed-module-3",
 "quality": "legendary",
-"count": 288,
+"count": 294,
 "per": 50
 },
 {
 "name": "stack-inserter",
 "quality": "legendary",
-"count": 144,
+"count": 149,
 "per": 50
 },
 {
@@ -281,7 +281,7 @@
 {
 "name": "turbo-transport-belt",
 "quality": "normal",
-"count": 938,
+"count": 944,
 "per": 50
 },
 {
@@ -357,5 +357,5 @@
 "per": 500
 }
 ],
-"rockets": 733
+"rockets": 737
 }

@@ -25,9 +25,9 @@ local ROBOTS = {{'construction-robot', 100}, {'logistic-robot', 250}}
 local OIL = {{6.5, -9.5}, {11.5, -9.5}, {16.5, -9.5}}
 local OIL_AMOUNT = 300000
 local CHESTS = {{1.5, 4.5}, {2.5, 4.5}, {3.5, 4.5}, {4.5, 4.5}, {1.5, 5.5}, {2.5, 5.5}, {3.5, 5.5}, {4.5, 5.5}, {1.5, 6.5}, {2.5, 6.5}, {3.5, 6.5}, {4.5, 6.5}, {1.5, 7.5}, {2.5, 7.5}, {3.5, 7.5}, {4.5, 7.5}, {1.5, 8.5}, {2.5, 8.5}, {3.5, 8.5}, {4.5, 8.5}, {1.5, 9.5}, {2.5, 9.5}, {3.5, 9.5}, {4.5, 9.5}, {1.5, 10.5}, {2.5, 10.5}, {3.5, 10.5}, {4.5, 10.5}, {1.5, 13.5}, {2.5, 13.5}, {3.5, 13.5}, {4.5, 13.5}, {1.5, 14.5}, {2.5, 14.5}, {3.5, 14.5}, {4.5, 14.5}, {1.5, 15.5}, {2.5, 15.5}, {3.5, 15.5}, {4.5, 15.5}, {1.5, 16.5}, {2.5, 16.5}, {3.5, 16.5}, {4.5, 16.5}, {1.5, 17.5}, {2.5, 17.5}, {3.5, 17.5}, {4.5, 17.5}, {1.5, 18.5}, {2.5, 18.5}, {3.5, 18.5}, {4.5, 18.5}, {1.5, 19.5}, {2.5, 19.5}, {3.5, 19.5}, {4.5, 19.5}}
-local KIT = {{'assembling-machine-3', 71, 'legendary'},
+local KIT = {{'assembling-machine-3', 72, 'legendary'},
   {'asteroid-collector', 39, 'legendary'},
-  {'beacon', 91, 'legendary'},
+  {'beacon', 102, 'legendary'},
   {'bulk-inserter', 267, 'legendary'},
   {'calcite', 3050, 'normal'},
   {'carbon', 24050, 'normal'},
@@ -40,39 +40,39 @@ local KIT = {{'assembling-machine-3', 71, 'legendary'},
   {'fast-inserter', 77, 'legendary'},
   {'firearm-magazine', 850, 'normal'},
   {'fluoroketone-cold-barrel', 451, 'normal'},
-  {'foundry', 38, 'legendary'},
+  {'foundry', 39, 'legendary'},
   {'fusion-generator', 29, 'legendary'},
   {'fusion-power-cell', 187, 'normal'},
   {'fusion-reactor', 9, 'legendary'},
   {'gun-turret', 66, 'legendary'},
   {'ice', 9050, 'normal'},
   {'iron-ore', 14050, 'normal'},
-  {'long-handed-inserter', 14, 'legendary'},
-  {'low-density-structure', 37950, 'normal'},
-  {'pipe', 690, 'normal'},
-  {'pipe-to-ground', 235, 'normal'},
-  {'processing-unit', 37950, 'normal'},
-  {'productivity-module-3', 162, 'legendary'},
+  {'long-handed-inserter', 15, 'legendary'},
+  {'low-density-structure', 38150, 'normal'},
+  {'pipe', 694, 'normal'},
+  {'pipe-to-ground', 248, 'normal'},
+  {'processing-unit', 38150, 'normal'},
+  {'productivity-module-3', 165, 'legendary'},
   {'pump', 14, 'legendary'},
   {'railgun-turret', 239, 'legendary'},
   {'repair-pack', 3650, 'normal'},
   {'requester-chest', 36, 'normal'},
   {'roboport', 7, 'normal'},
-  {'rocket-fuel', 37900, 'normal'},
+  {'rocket-fuel', 38100, 'normal'},
   {'rocket-silo', 16, 'legendary'},
   {'rocket-turret', 110, 'legendary'},
-  {'solar-panel', 10, 'legendary'},
-  {'space-platform-foundation', 7001, 'normal'},
+  {'solar-panel', 12, 'legendary'},
+  {'space-platform-foundation', 7133, 'normal'},
   {'space-platform-starter-pack', 3, 'normal'},
-  {'speed-module-3', 398, 'legendary'},
-  {'stack-inserter', 160, 'legendary'},
+  {'speed-module-3', 404, 'legendary'},
+  {'stack-inserter', 166, 'legendary'},
   {'stone-wall', 1652, 'legendary'},
   {'storage-chest', 7, 'normal'},
-  {'substation', 83, 'legendary'},
+  {'substation', 84, 'legendary'},
   {'sulfur', 5050, 'normal'},
   {'thruster', 53, 'legendary'},
   {'turbo-splitter', 16, 'normal'},
-  {'turbo-transport-belt', 988, 'normal'},
+  {'turbo-transport-belt', 994, 'normal'},
   {'turbo-underground-belt', 26, 'normal'}}
 local ON = {'worker-robots-speed-1', 'worker-robots-storage-1', 'steam-power', 'electronics'}
 local OFF = {'worker-robots-speed-2', 'worker-robots-speed-3', 'worker-robots-speed-4',
@@ -148,7 +148,7 @@ end
 
 -- run 26: the research is given, once, at the start
 F.research_all_technologies()
-for n, l in pairs(helpers.json_to_table('{"railgun-damage-1": 1, "railgun-shooting-speed-1": 8, "physical-projectile-damage-7": 16, "laser-weapons-damage-7": 13, "stronger-explosives-7": 16}')) do F.technologies[n].level = l + 1 end
+for n, l in pairs(helpers.json_to_table('{"railgun-damage-1": 1, "railgun-shooting-speed-1": 8, "physical-projectile-damage-7": 25, "laser-weapons-damage-7": 13, "stronger-explosives-7": 25}')) do F.technologies[n].level = l + 1 end
 F.reset_technology_effects()
 out.robot_speed_bonus = F.worker_robots_speed_modifier
 out.robot_cargo_bonus = F.worker_robots_storage_bonus
