@@ -2,7 +2,7 @@
 from city import *; from g import *
 PARKING = 1      # 1 once the depots are built and every train can reach one
 FAR = [(2, 2), (2, 0), (0, 0), (4, 4), (4, 3)]      # blocks whose far quarter needs a fourth port
-PHASE = [c for c in phase() if __import__("os").environ.get("NORTH") or c[1] >= 0]; CITY_SEGS = segs() if __import__("os").environ.get("NORTH") else box_segs(0, 0, *BOX)
+PHASE = [c for c in phase() if __import__("os").environ.get("SOUTH_ONLY") is None or c[1] >= 0]; CITY_SEGS = segs() if __import__("os").environ.get("SOUTH_ONLY") is None else box_segs(0, 0, *BOX)
 def yard(g, cells=PHASE, streets=None):
     Y, B = make(cells, streets or CITY_SEGS); L = Y.out(); print('yard', L.clash[:4], L.bill()); print(L.paste(g)); return L
 def ports(g, cells=PHASE):
