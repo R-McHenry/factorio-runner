@@ -1,0 +1,103 @@
+# all on the ground first: power that does not run out, a field of accumulators, the goods of the outpost, and the parts of twenty rockets by the silo; the ship is built last,
+# because over Fulgora her guns eat 1,800 magazines an hour (p14d)
+from p14c
+decon -55,-102,-55,-102                            # the floor shop stops: 570 are enough, and it eats all the steel
+paste out/s26_silochest.fkp @0,0 ghosts
+carry uranium-fuel-cell 8 in @-31,-115 --name passive-provider-chest
+[ # unit 4
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_pipe.fkp @0,0 ghosts
+  when have pipe >= 60
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_turret3.fkp @0,0 ghosts
+  when have gun-turret >= 25
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_rchest.fkp @0,0 ghosts
+  when have requester-chest >= 25
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_pchest.fkp @0,0 ghosts
+  when have passive-provider-chest >= 33
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_stchest.fkp @0,0 ghosts
+  when have storage-chest >= 4
+  when done n_f
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_crobot.fkp @0,0 ghosts
+  when have construction-robot >= 32
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_am2.fkp @0,0 ghosts
+  when have assembling-machine-2 >= 11
+  n_b: warn "turrets, chests, robots are in stock"
+]
+[ # unit 3
+  when have pipe >= 40
+  paste out/s24_solidfuel.fkp @0,0 ghosts
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_boiler.fkp @0,0 ghosts
+  when have boiler >= 5
+  when have solid-fuel >= 20
+  decon -30,-110,-28,-108
+  decon -26,-110,-24,-108
+  decon -28,-110,-27,-110
+  decon -29,-112,-29,-111
+  decon -25,-112,-25,-111
+  at +20s
+  paste out/_s22_boilers.fkp @0,0 ghosts
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_big.fkp @0,0 ghosts
+  when have big-electric-pole >= 8
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_engine.fkp @0,0 ghosts
+  when have steam-engine >= 6
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_solar3.fkp @0,0 ghosts
+  when have solar-panel >= 21
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_pole2.fkp @0,0 ghosts
+  when have medium-electric-pole >= 75
+  n_a: warn "the outpost's power is in stock"
+]
+[ # unit 2
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_schest3.fkp @0,0 ghosts
+  when have steel-chest >= 40
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_accu.fkp @0,0 ghosts
+  when have accumulator >= 20
+  paste out/s25_accus.fkp @0,0 ghosts
+  when have accumulator >= 6
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_schest3.fkp @0,0 ghosts
+  when have steel-chest >= 45
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_pad.fkp @0,0 ghosts
+  when have cargo-landing-pad >= 1
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_frame.fkp @0,0 ghosts
+  when have flying-robot-frame >= 12
+  n_f: warn "accumulators, pad and frames"
+]
+[ when done n_a and done n_b and done n_f
+  save p14d1
+  at +90m
+  save p14e
+]
+on study repeat 5m when alert no-research do game --file lua/auto.lua automation logistic chemical space production utility electromagnetic
+end +2400m
