@@ -1,0 +1,193 @@
+"""world.py: the drawing board of run 20. One World holds every cell taken by every layer; a layer is
+written as one .fkp. Poles are wired here (a pasted pole gets exactly the wires its file lists), and a
+layer carries the standing poles it hooks on to."""
+import json, os, math, shlex
+from collections import defaultdict
+H = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(H, "layouts"); os.makedirs(OUT, exist_ok=True)
+os.environ.setdefault("FK_PACK", "base-game")
+CAT = {e["name"]: e for e in json.load(open(H + "/pack/catalog.json"))["entities"]}
+D = {"N": (0, -1), "E": (1, 0), "S": (0, 1), "W": (-1, 0)}
+OPP = {"N": "S", "S": "N", "E": "W", "W": "E"}
+POLE = {"small-electric-pole": (2, 7.5), "medium-electric-pole": (3, 9), "big-electric-pole": (1, 30), "substation": (8, 18)}
+UG = {"transport-belt": ("underground-belt", "splitter", 5), "fast-transport-belt": ("fast-underground-belt", "fast-splitter", 7)}
+def size(n, d="N"):
+    e = CAT[n]; w, h = e["tile_width"], e["tile_height"]
+    return (h, w) if d in ("E", "W") else (w, h)
+def foot(n, x, y, d="N"):
+    """cells of n at origin cell x,y: odd sizes centre on it, even ones have it as their higher cell (turned by d)"""
+    e = CAT[n]; w, h = e["tile_width"], e["tile_height"]
+    xs = range(-(w // 2), w - w // 2); ys = range(-(h // 2), h - h // 2)
+    out = []
+    for a in xs:
+        for b in ys:
+            q = {"N": (a, b), "E": (-b, a), "S": (-a, -b), "W": (b, -a)}[d or "N"]
+            out.append((x + q[0], y + q[1]))
+    return out
+def electric(n):
+    s = (CAT[n].get("energy") or {}).get("source"); return s == "electric" and n not in POLE
+class World:
+    def __init__(self):
+        self.occ = {}; self.poles = {}; self.layers = {}; self.soft = set()
+    def layer(self, name): l = Layer(self, name); self.layers[name] = l; return l
+    def free(self, c): return c not in self.occ
+W = World()
+class Layer:
+    def __init__(self, w, name): self.w, self.name, self.e, self.n, self.wires, self.pin = w, name, {}, 0, [], {}
+    def put(self, n, x, y, d="N", key=None, force=False, **a):
+        for c in foot(n, x, y, d):
+            if c in self.w.occ and not force: raise SystemExit(f"{self.name}: {n} at {x},{y} {d}: {c} is {self.w.occ[c]}")
+        self.n += 1; key = key or f"{self.name}/{self.n}"
+        for c in foot(n, x, y, d): self.w.occ[c] = (n, x, y, d, self.name)
+        self.e[key] = (n, x, y, d, a)
+        if n in POLE: self.w.poles[(x, y)] = (n, key, self.name)
+        return key
+    # -- belts ---------------------------------------------------------------------------------
+    def path(self, pts, belt="transport-belt", last=None, skip_first=False, hop=True):
+        """belts along the corners pts, hopping underground over what is in the way; last: the last cell's direction"""
+        cells = []
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            dx, dy = (x1 > x0) - (x1 < x0), (y1 > y0) - (y1 < y0)
+            if dx and dy: raise SystemExit(f"{self.name}: a slanted path {x0,y0} {x1,y1}")
+            x, y = x0, y0
+            while (x, y) != (x1, y1): cells.append((x, y)); x += dx; y += dy
+        cells.append(tuple(pts[-1]))
+        if len(cells) == 1: dirs = [last]
+        else:
+            inv = {v: k for k, v in D.items()}
+            dirs = [inv[(b[0] - a[0], b[1] - a[1])] for a, b in zip(cells, cells[1:])]; dirs.append(last or dirs[-1])
+        ug, _, reach = UG[belt]; i = 1 if skip_first else 0; n = len(cells)
+        while i < n:
+            c = cells[i]
+            if not self.w.free(c): raise SystemExit(f"{self.name}: belt at {c} meets {self.w.occ[c]}")
+            j = i + 1
+            if j < n and not self.w.free(cells[j]):
+                if not hop: raise SystemExit(f"{self.name}: belt at {cells[j]} meets {self.w.occ[cells[j]]}")
+                while j < n and not self.w.free(cells[j]): j += 1
+                if j >= n or j - i > reach or len(set(dirs[i:j])) > 1 or dirs[i] != dirs[j - 1]:
+                    raise SystemExit(f"{self.name}: no hop from {c} to {cells[min(j,n-1)]} over {self.w.occ.get(cells[i+1])}")
+                self.put(ug, *c, dirs[i], ug="in"); self.put(ug, *cells[j], dirs[i], ug="out")
+                if dirs[j] != dirs[i]: raise SystemExit(f"{self.name}: a corner right after the hop at {cells[j]}")
+                i = j + 1; continue
+            self.put(belt, *c, dirs[i]); i += 1
+    # -- poles ---------------------------------------------------------------------------------
+    def uncovered(self):
+        out = []
+        for k, (n, x, y, d, a) in self.e.items():
+            if electric(n) and not any(self._sup(p, v[0], n, x, y, d) for p, v in self.w.poles.items() if abs(p[0] - x) < 14 and abs(p[1] - y) < 14): out.append(k)
+        return out
+    @staticmethod
+    def _sup(p, kind, n, x, y, d):
+        r = POLE[kind][0]
+        if kind == "substation": return any(p[0] - 9 <= c[0] <= p[0] + 8 and p[1] - 9 <= c[1] <= p[1] + 8 for c in foot(n, x, y, d))
+        return any(abs(c[0] - p[0]) <= r and abs(c[1] - p[1]) <= r for c in foot(n, x, y, d))
+    def cover(self, kind="medium-electric-pole", keep=()):
+        """greedy poles for what no pole reaches, then a chain so that all hang together"""
+        r = POLE[kind][0]; keep = set(keep); want = {}
+        for k in self.uncovered():
+            n, x, y, d, a = self.e[k]; s = set()
+            for cx, cy in foot(n, x, y, d):
+                for i in range(-r, r + 1):
+                    for j in range(-r, r + 1): s.add((cx + i, cy + j))
+            want[k] = {c for c in s if self.w.free(c) and c not in keep and c not in HARD and c not in self.w.soft}
+            if not want[k]: print(f"  {self.name}: NO SPOT for a pole near {n} {x},{y}"); 
+        score = defaultdict(set)
+        for k, s in want.items():
+            for c in s: score[c].add(k)
+        while any(score.values()):
+            near = list(self.w.poles)
+            def val(c):
+                m = min((math.dist(c, p) for p in near if abs(p[0] - c[0]) < 40), default=99)
+                return (len(score[c]), -abs(m - POLE[kind][1] + .5) if m <= POLE[kind][1] else -m)
+            b = max(score, key=val); got = set(score[b]); self.put(kind, *b)
+            for c in list(score):
+                score[c] -= got
+                if not score[c]: del score[c]
+        self.link(kind)
+    def link(self, kind="medium-electric-pole"):
+        """wire every pole of this layer into one net with what stands, laying poles across gaps"""
+        P = self.w.poles; mine = [p for p, v in P.items() if v[2] == self.name]; top = {}
+        others = [p for p, v in P.items() if v[2] != self.name]
+        def root(p):
+            while top.setdefault(p, p) != p: p = top[p]
+            return p
+        for a, b in zip(others, others[1:]): top[root(a)] = root(b)
+        def reach(a, b): return min(POLE[P[a][0]][1], POLE[P[b][0]][1])
+        def join(a, b): self.wires.append((a, b)); top[root(a)] = root(b)
+        E = sorted((math.dist(a, b), a, b) for i, a in enumerate(mine) for b in mine[i + 1:] + others if abs(a[0] - b[0]) < 31 and abs(a[1] - b[1]) < 31)
+        for dd, a, b in E:
+            if dd <= reach(a, b) + 1e-9 and root(a) != root(b): join(a, b)
+        guard = 0
+        while mine and len({root(p) for p in mine + others}) > 1 and guard < 200:
+            guard += 1; allp = mine + others; main = root(others[0]) if others else root(mine[0]); best = None
+            for a in allp:
+                if root(a) == main: continue
+                for b in allp:
+                    if root(b) == main:
+                        d = math.dist(a, b)
+                        if best is None or d < best[0]: best = (d, a, b)
+            d, a, b = best; R = POLE[kind][1]
+            if d <= reach(a, b) + 1e-9: join(a, b); continue
+            # one step from b towards a
+            c = None
+            for x in range(int(b[0] - R) - 1, int(b[0] + R) + 2):
+                for y in range(int(b[1] - R) - 1, int(b[1] + R) + 2):
+                    if not self.w.free((x, y)) or (x, y) in HARD or (x, y) in self.w.soft or math.dist((x, y), b) > min(R, POLE[P[b][0]][1]): continue
+                    v = math.dist((x, y), a)
+                    if c is None or v < c[0]: c = (v, (x, y))
+            if c is None or c[0] >= d: print(f"  {self.name}: cannot chain {b} to {a}"); break
+            self.put(kind, *c[1]); mine.append(c[1]); join(c[1], b)
+            if math.dist(c[1], a) <= reach(c[1], a): join(c[1], a)
+        # a few loops: any two of mine or a standing one well within reach keep a second wire
+        if others and mine and guard >= 200: print(f"  {self.name}: poles not joined")
+    def write(self, name=None):
+        self.link()
+        P = self.w.poles; ents = dict(self.e); own = {}
+        for a, b in self.wires:
+            for p in (a, b):
+                if P[p][1] not in ents: ents[P[p][1]] = (P[p][0], *p, "N", {}); 
+        ks = {k: f"b/{i+1}" for i, k in enumerate(ents)}
+        L = [f"fkp 3 {name or self.name}", "inst b literal origin 0,0 rot 0"]
+        def key(p): return ks[P[p][1]]
+        nat = lambda s: int(s.split("/")[1])
+        ws = sorted({tuple(sorted((key(a), key(b)), key=nat)) for a, b in self.wires}, key=lambda t: (nat(t[0]), nat(t[1])))
+        L += [f"w 0 copper {a} {b}" for a, b in ws]
+        L += [f"w {i+1} {col} {ks[a]} {ks[b]}" for i, (a, b, col) in enumerate(self.__dict__.get("sig", []))]
+        for k, (n, x, y, d, a) in ents.items():
+            s = f"e {ks[k]} {n} {x},{y}" + ("" if d == "N" else f" {d}")
+            for q in sorted(a):
+                v = a[q]; v = v if isinstance(v, str) else json.dumps(v, separators=(",", ":"))
+                s += f" {q}=" + (shlex.quote(v) if any(ch in v for ch in " \"'\\#{}[]") else v)
+            L.append(s)
+        p = os.path.join(OUT, (name or self.name) + ".fkp"); open(p, "w").write("\n".join(L) + "\n")
+        un = self.uncovered()
+        if un: print(f"  {self.name}: {len(un)} without power, e.g.", [self.e[k][:3] for k in un[:4]])
+        cnt = defaultdict(int)
+        for n, *_ in self.e.values(): cnt[n] += 1
+        print(f"{self.name}: " + ", ".join(f"{n} {c}" for n, c in sorted(cnt.items(), key=lambda t: -t[1])))
+        return cnt
+# -- helpers for attributes -------------------------------------------------------------------------
+def want(**items):
+    return {"request_filters": {"sections": [{"index": 1, "filters": [{"index": i + 1, "name": k.replace("_", "-"), "quality": "normal", "comparator": "=", "count": v} for i, (k, v) in enumerate(items.items())]}]}}
+def below(item, n):
+    """a hand that works while the robots' stock of item is under n"""
+    return {"connect_to_logistic_network": True, "logistic_condition": {"first_signal": {"type": "item", "name": item}, "comparator": "<", "constant": n}}
+def filt(*items): return {"use_filters": True, "filters": [{"index": i + 1, "name": k, "quality": "normal", "comparator": "="} for i, k in enumerate(items)]}
+# -- the ground -------------------------------------------------------------------------------------
+import sys
+sys.path.insert(0, os.path.dirname(H))
+from fk.api import read_terrain
+GROUND = read_terrain(H + "/ground.txt")
+HARD = set(GROUND.blocking()) | set(GROUND.cliffs)
+ORE = GROUND.resources
+WELLS = [(6, -10), (11, -10), (16, -10)]
+def kit():
+    k = W.layer("kit")
+    k.put("roboport", 8, 8)
+    for x, y in ((8, 15), (12, 15), (16, 15), (8, 19), (12, 19), (16, 19)): k.put("solar-panel", x, y)
+    for x, y in ((21, 15), (21, 19)): k.put("accumulator", x, y)
+    for x, y in ((8, 11), (10, 14), (14, 14), (10, 18), (14, 18), (21, 13), (21, 17)): k.put("medium-electric-pole", x, y)
+    for x, y in ((2, 8), (3, 8), (4, 8), (2, 9), (3, 9), (4, 9)): k.put("storage-chest", x, y)
+    for wx, wy in WELLS:
+        for a in (-1, 0, 1):
+            for b in (-1, 0, 1): W.soft.add((wx + a, wy + b))
+    return k

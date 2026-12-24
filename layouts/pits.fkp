@@ -1,0 +1,46 @@
+fkp 3 pits
+inst b literal origin 0,0 rot 0
+w 0 copper b/32 b/36
+w 0 copper b/32 b/37
+w 0 copper b/33 b/37
+w 0 copper b/34 b/35
+w 0 copper b/34 b/38
+w 0 copper b/35 b/36
+e b/1 burner-mining-drill -37,75 S
+e b/2 stone-furnace -36,78
+e b/3 burner-mining-drill -32,75 S
+e b/4 stone-furnace -31,78
+e b/5 inserter -35,77 W
+e b/6 storage-chest -34,77
+e b/7 inserter -33,77 E
+e b/8 burner-mining-drill -37,81 S
+e b/9 stone-furnace -36,84
+e b/10 burner-mining-drill -32,81 S
+e b/11 stone-furnace -31,84
+e b/12 inserter -35,83 W
+e b/13 storage-chest -34,83
+e b/14 inserter -33,83 E
+e b/15 burner-mining-drill -29,70 S
+e b/16 stone-furnace -28,73
+e b/17 burner-mining-drill -24,70 S
+e b/18 stone-furnace -23,73
+e b/19 inserter -27,72 W
+e b/20 storage-chest -26,72
+e b/21 inserter -25,72 E
+e b/22 burner-mining-drill -29,76 S
+e b/23 stone-furnace -28,79
+e b/24 burner-mining-drill -24,76 S
+e b/25 stone-furnace -23,79
+e b/26 inserter -27,78 W
+e b/27 storage-chest -26,78
+e b/28 inserter -25,78 E
+e b/29 burner-mining-drill 46,46 S
+e b/30 storage-chest 47,48
+e b/31 burner-mining-drill 48,50
+e b/32 medium-electric-pole -24,75
+e b/33 medium-electric-pole -32,80
+e b/34 medium-electric-pole -6,57
+e b/35 medium-electric-pole -12,63
+e b/36 medium-electric-pole -18,69
+e b/37 medium-electric-pole -32,79
+e b/38 medium-electric-pole 2,53

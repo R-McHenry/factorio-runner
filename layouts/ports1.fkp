@@ -1,0 +1,32 @@
+fkp 3 ports1
+inst b literal origin 0,0 rot 0
+w 0 copper b/4 b/8
+w 0 copper b/5 b/11
+w 0 copper b/6 b/15
+w 0 copper b/7 b/8
+w 0 copper b/7 b/16
+w 0 copper b/9 b/10
+w 0 copper b/9 b/17
+w 0 copper b/10 b/11
+w 0 copper b/12 b/13
+w 0 copper b/12 b/18
+w 0 copper b/13 b/14
+w 0 copper b/14 b/15
+e b/1 roboport -2,58
+e b/2 roboport 54,18
+e b/3 roboport -40,14
+e b/4 medium-electric-pole 49,13
+e b/5 medium-electric-pole -36,17
+e b/6 medium-electric-pole 2,53
+e b/7 medium-electric-pole 37,3
+e b/8 medium-electric-pole 44,8
+e b/9 medium-electric-pole -17,17
+e b/10 medium-electric-pole -26,17
+e b/11 medium-electric-pole -35,17
+e b/12 medium-electric-pole 10,27
+e b/13 medium-electric-pole 6,35
+e b/14 medium-electric-pole 6,44
+e b/15 medium-electric-pole 2,52
+e b/16 medium-electric-pole 29,-1
+e b/17 medium-electric-pole -8,17
+e b/18 medium-electric-pole 10,18
