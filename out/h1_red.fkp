@@ -1,5 +1,5 @@
 fkp 3 h1_red
 e a0 fast-inserter 22,5
 e a1 assembling-machine-1 22,7 recipe=automation-science-pack
-e a2 fast-inserter 20,7 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e a2 fast-inserter 20,7 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"automation-science-pack","type":"item"}}'
 e a3 passive-provider-chest 19,7

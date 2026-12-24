@@ -1,0 +1,19 @@
+fkp 3 h3
+e a0 requester-chest 40,4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":80,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"inserter","quality":"normal"},{"comparator":"=","count":20,"index":5,"name":"transport-belt","quality":"normal"}],"index":1}]}'
+e a1 medium-electric-pole 41,5
+e a2 inserter 41,4 W
+e a3 assembling-machine-1 43,4 recipe=transport-belt
+e a4 inserter 43,6 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"transport-belt","type":"item"}}'
+e a5 passive-provider-chest 43,7
+e a6 inserter 40,5
+e a7 assembling-machine-1 40,7 recipe=inserter
+e a8 inserter 38,7 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"inserter","type":"item"}}'
+e a9 passive-provider-chest 37,7
+e a10 inserter 39,4 E
+e a11 assembling-machine-1 37,4 recipe=long-handed-inserter
+e a12 inserter 38,2 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e a13 passive-provider-chest 38,1
+e a14 inserter 40,3 S
+e a15 assembling-machine-1 40,1 recipe=underground-belt
+e a16 inserter 42,2 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"underground-belt","type":"item"}}'
+e a17 passive-provider-chest 43,2
