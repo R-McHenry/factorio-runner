@@ -1,0 +1,4 @@
+fkp 3 s8a
+e s8a0 iron-chest 23,65
+e s8a1 inserter 6,83 use_filters=true filters='[{"index":1,"name":"copper-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"copper-ore","quality":"normal","comparator":"="},{"index":3,"name":"spoilage","quality":"normal","comparator":"="}]'
+e s8a2 fast-inserter 52,97

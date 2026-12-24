@@ -40,7 +40,7 @@ class Lay:
         if name.endswith("electric-pole") or name == "substation": POLES.append((x, y, name))
         elif name in POWERED: CONS.append((frozenset(cells(name, x, y, d)), name))
         return k
-    def belt(self, *pts, kind="transport-belt", last=None):
+    def belt(self, *pts, kind="transport-belt", last=None, over=False):
         """A belt through corner points; its last tile faces `last` (default: on as it came)."""
         path = [pts[0]]
         for a, b in zip(pts, pts[1:]):
@@ -50,14 +50,16 @@ class Lay:
         for i, p in enumerate(path):
             q = path[i + 1] if i + 1 < len(path) else None
             d = D[(q[0] - p[0], q[1] - p[1])] if q else (last or D[(p[0] - path[i - 1][0], p[1] - path[i - 1][1])])
-            self.put(kind, *p, d)
+            self.put(kind, *p, d, over=over)
     def poles(self, kind="medium-electric-pole", near=None, off=()):
         """Poles for everything unpowered so far, each within a wire of one that stands (lua/wireup.lua pulls the wires)."""
         f = os.path.join(HERE, "built", self.name + ".fkp")      # what already stands in a save keeps the poles it was built with
         if os.path.exists(f):
             for q in open(f):
                 w = q.split()
-                if q.startswith("e ") and w[2].endswith("electric-pole"): self.put(w[2], *map(int, w[3].split(",")))
+                if q.startswith("e ") and w[2].endswith("electric-pole"):
+                    c = tuple(map(int, w[3].split(",")))
+                    if WORLD.get(c) != (self.name, w[2], *c): self.put(w[2], *c)
             return 0
         if DRY: return 0
         R, W = {"medium-electric-pole": (3, 9), "small-electric-pole": (2, 7.5)}[kind]

@@ -110,3 +110,18 @@ plan("s7", "s6", [FEED,
     CHEM, ["on keep repeat 1m when alert no-research do research advanced-oil-processing battery lubricant electric-engine low-density-structure concrete robotics processing-unit logistic-robotics advanced-material-processing-2"],
     ["[ # the save", "  at +99m", "  save s7", "]"],
 ], "100m")
+
+def stage8(hours):
+    up = "game --file lua/upgrade.lua to=assembling-machine-2 "
+    return [FEED, CHEM,
+    [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)],
+    ["on keep repeat 1m when alert no-research do research flammables rocket-fuel rocket-silo research-speed-1 research-speed-2", "research flammables rocket-fuel"],
+    block("the jellynut round", courier(int(hours * 60 / 6.9))),
+    block("copper alone in its smelter; steel beside the iron", ["  request @67,115 requester-chest copper-ore=100 rocket-fuel=10", "  decon 56,114,63,115", "  decon 56,119,63,120", "  decon 57,117,66,117", "  at +1m", "  paste out/s2r.fkp @0,0 ghosts", "  decon 23,65,23,65"], paste("steel", "st"), ["  when built st"] + [f"  carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)] + ["  paste out/s8a.fkp @0,0 ghosts", "  decon 53,99,54,99", "  at +40s"], paste("s8b")),
+    block("a second circuit bench on the reactor's chest: fifty cells go in at once", ["  carry uranium-fuel-cell 45 in @80,77", "  decon 76,77,77,77", "  decon 31,76,31,77", "  at +2m"], paste("c2", "c2")),
+    block("better machines for blue packs, advanced circuits, engines", ["  when built c2", "  at +5m", "  when have iron-gear-wheel >= 190 and have electronic-circuit >= 150"], ask(50, 95, iron_plate=100, copper_plate=100, iron_gear_wheel=30, electronic_circuit=20), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 assembling-machine-1", "  when have assembling-machine-1 >= 8"], rehand(49, 95, "E"),
+        ask(50, 95, iron_plate=100, copper_plate=100, iron_gear_wheel=30, electronic_circuit=20, steel_plate=20, assembling_machine_1=5), ["  recipe @47,95 assembling-machine-1 assembling-machine-2", "  when have assembling-machine-2 >= 7"], ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 iron-gear-wheel", "  recipe @72,119 assembling-machine-1 chemical-science-pack", "  paste out/f2b.fkp @0,0 ghosts", "  " + up + "78,119 75,122 72,119 47,105 50,102 63,95 60,92"], ask(75, 119, iron_plate=30, engine_unit=12, advanced_circuit=18, sulfur=8)),
+    [f"[ # the save", f"  at +{int(hours * 60) - 1}m", "  save s8", "]"]]
+import sys
+H8 = float(os.environ.get("H8", "5"))
+plan("s8", "s7", stage8(H8), f"{int(H8 * 60)}m")

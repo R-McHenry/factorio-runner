@@ -1,0 +1,13 @@
+fkp 3 steel
+e steel0 stone-furnace 49,92
+e steel1 inserter 49,90 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel2 inserter 48,90 S
+e steel3 stone-furnace 51,92
+e steel4 inserter 51,90 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel5 inserter 50,90 S
+e steel6 stone-furnace 53,92
+e steel7 inserter 53,90 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel8 inserter 52,90 S
+e steel9 stone-furnace 55,92
+e steel10 inserter 55,90 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel11 inserter 54,90 S

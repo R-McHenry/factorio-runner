@@ -169,3 +169,18 @@ l = Lay("rfs"); l.put(IN, 32, 69, "W", over=True, **filt("rocket-fuel"), **when(
 l = Lay("f12")      # the first two benches turned to engines, pipe and blue packs: their hands look at other goods now
 for x, y, s, n, k in ((63, 97, "N", "engine-unit", 60), (58, 92, "E", "engine-unit", 60), (78, 121, "N", "chemical-science-pack", 100), (77, 122, "W", "chemical-science-pack", 100), (73, 116, "E", "pipe", 100), (72, 117, "S", "landfill", 20), (47, 103, "S", "advanced-circuit", 200), (48, 102, "E", "advanced-circuit", 200), (57, 103, "S", "copper-cable", 400)): l.put(IN, x, y, s, over=True, **when(n, "<", k))
 l.save()
+
+# ---- stage 8: circuits on a second bench, steel beside the iron plates, a second hand at the copper chamber
+l = Lay("c2"); x, y = 33, 101      # like the first bench, with both cable makers feeding a circuit maker each
+l.put(RQ, x, y, **ask(iron_plate=100, copper_plate=200)); l.put(FI, x - 1, y, "E", **filt("copper-plate")); l.put(FI, x + 1, y, "W", **filt("copper-plate"))
+l.put(A1, x - 3, y, recipe="copper-cable"); l.put(A1, x + 3, y, recipe="copper-cable"); l.put(FI, x + 2, y + 2, "N"); l.put(FI, x - 2, y - 2, "S")
+l.put(LI, x, y + 2, "N", **filt("iron-plate")); l.put(LI, x, y - 2, "S", **filt("iron-plate")); l.put(A1, x + 1, y + 4, recipe="electronic-circuit"); l.put(A1, x - 1, y - 4, recipe="electronic-circuit")
+l.put(IN, x + 3, y + 4, "W", **when("electronic-circuit", "<", 1000)); l.put(SC, x + 4, y + 4, **ask(electronic_circuit=1)); l.put(IN, x - 3, y - 4, "E", **when("electronic-circuit", "<", 1000)); l.put(SC, x - 4, y - 4, **ask(electronic_circuit=1)); l.poles(); l.save()
+l = Lay("steel")      # iron plates off the belt to the chest, steel back onto it; fuel is carried in (a rocket fuel lasts eighteen minutes)
+for q in (49, 51, 53, 55): l.put("stone-furnace", q, 92); l.put(IN, q, 90, "N", **filt("iron-plate"), **when("steel-plate", "<", 1500)); l.put(IN, q - 1, 90, "S")
+l.poles(); l.save()
+l = Lay("s8a"); l.put(IC, 23, 65, over=True); l.put(IN, 6, 83, "N", **filt("copper-bacteria", "copper-ore", "spoilage")); l.put(FI, 52, 97, "N", over=True); l.save()
+l = Lay("s2r"); [l.put("stone-furnace", q, r, over=True) for q in (63, 61, 59, 57) for r in (115, 120)]; l.belt((66, 117), (57, 117), over=True); l.save()      # the copper smelter again, free of the iron the steel left in it
+l = Lay("f2b"); l.put(IN, 72, 117, "S", over=True, **when("chemical-science-pack", "<", 200)); l.save()
+l = Lay("s8b"); l.put(FI, 2, 76, "N", over=True, **when("spoilage", ">", 800)); l.put(FI, 48, 79, "E", over=True, **filt("iron-plate"), **when("iron-plate", "<", 4000)); l.put(FI, 48, 89, "E", over=True, **filt("iron-plate"), **when("iron-plate", "<", 4000))
+l.put(FI, 49, 88, "S", **filt("steel-plate")); l.put(PP, 49, 87); l.poles(); l.save()      # iron rides the south lane, steel the north one: each has its own hand at the end, so a store full of iron does not stop the steel
