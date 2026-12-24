@@ -1,0 +1,32 @@
+# Fulgora's science: heavy oil from the east shore, light oil cracked out of it, electrolyte, superconductor, supercapacitor, the pack.
+import ChemPlant from "machines.fk"
+module Wet<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=$recipe> @(0, 0)
+  port fin: in @m.fluid1
+}
+module Plant<recipe> box (-2, -2) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=electromagnetic-plant, recipe=$recipe> @(0, 0)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+}
+module Sea<fluid> box (0, 0) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=offshore-pump> @(0, 0)
+  port out: out $fluid @m.fluid1
+}
+sea = Sea<fluid=heavy-oil> @(-22, -125, rot 1)
+crack = ChemPlant<recipe=heavy-oil-cracking> @(-28, -122)
+lyte = Plant<recipe=electrolyte> @(-36, -121)
+super = Plant<recipe=superconductor> @(-29, -114)
+cap = Plant<recipe=supercapacitor> @(-38, -114)
+pack = Plant<recipe=electromagnetic-science-pack> @(-36, -107)
+ref = Wet<recipe=refined-concrete> @(-49, -84)
+port water: in water @(-42, -100, s) rate=5/s
+port water2: in water @(-45, -88, e) rate=5/s
+port sol: in holmium-solution @(-42, -105, s) rate=5/s
+net heavy: sea.out -> crack.in2, lyte.in1
+net w: water -> crack.in1
+net w2: water2 -> ref.fin
+net light: crack.out1 -> super.in1
+net s: sol -> lyte.in2, pack.in2
+net ly: lyte.out1 -> cap.in1, pack.in1

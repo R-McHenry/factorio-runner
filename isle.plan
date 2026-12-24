@@ -1,11 +1,11 @@
 # Stage 17 (written by make_land2.py): Fulgora. The spider lands, then the pad's pod; the pad takes the rest from the raft.
 from overhead
 on cast repeat 2m when stands lab >= 0 do game --file lua/caster.lua on=vulcanus x=131.5 y=23.5 a=copper-plate b=copper-cable ra=casting-copper rb=casting-copper-cable low=1500
-[ game --file lua/first_ground.lua planet=fulgora x=-50 y=-95 r=5
-  at +5s
-  game --file spider.lua drop platform=raft x=-58 y=-80 construction-robot=10
-  at +40s
-  game --file spider.lua deploy surface=fulgora x=-58 y=-80 radius=8 label=isle-spider
+on legs repeat 1m when stands lab >= 0 do game --file lua/legs.lua platform=raft sx=108 sy=26 nauvis:firearm-magazine>2900,@cargo-landing-pad>1,@roboport>2,@logistic-robot>15,@construction-robot>10,@concrete>200,@steel-plate>200,@iron-gear-wheel>150,@processing-unit>36,@gun-turret>1,@substation>7,@inserter>32,@passive-provider-chest>18,@rocket-fuel>100,@low-density-structure>150:vulcanus vulcanus:cargo-landing-pad>1,roboport>2,logistic-robot>15,construction-robot>10,concrete>60,steel-plate>60,iron-gear-wheel>150,processing-unit>36,gun-turret>1,substation>7,inserter>32,passive-provider-chest>18:nauvis nauvis:firearm-magazine>2900,@big-mining-drill>3,@requester-chest>6,@storage-chest>2,@transport-belt>42,@chemical-plant>2,@assembling-machine-2>4,@boiler>1,@steam-engine>2,@pipe>25,@pipe-to-ground>8,@solar-panel>4,@rocket-fuel>150,@lightning-rod>6,@accumulator>24,@low-density-structure>180:vulcanus vulcanus:big-mining-drill>3,requester-chest>6,storage-chest>2,transport-belt>42,chemical-plant>2,assembling-machine-2>4,boiler>1,steam-engine>2,pipe>25,pipe-to-ground>8,solar-panel>4,rocket-fuel>10,lightning-rod>6,accumulator>24,spidertron>1:nauvis nauvis:firearm-magazine>2900:fulgora
+game --file lua/first_ground.lua planet=fulgora x=-50 y=-95 r=5
+on drops repeat 1m when stands lab >= 0 do game --file lua/spider.lua drop platform=raft over=fulgora x=-58 y=-80 construction-robot=10
+on lands repeat 1m when stands lab >= 0 do game --file spider.lua deploy surface=fulgora x=-58 y=-80 radius=8 label=isle-spider
+[ when arrived isle-spider
   at +2s
   game --file spider.lua empty unit=isle-spider x=-58 y=-80 radius=8
   at +20s
