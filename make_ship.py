@@ -214,7 +214,7 @@ CHUNK = {"metallic-asteroid-chunk": 18, "carbonic-asteroid-chunk": 16, "oxide-as
 OVER = {"iron-ore": 300, "copper-ore": 150, "iron-plate": 600, "copper-plate": 400, "carbon": 500, "sulfur": 200, "ice": 300, "calcite": 150}
 # what the free builder keeps in the hub, by stage; it makes the first of these (in the game's order) that is short
 BUILD1 = {"pipe": 60, "stone-wall": 20, "grenade": 10, "firearm-magazine": 20, "piercing-rounds-magazine": 10}
-BUILD2 = {"inserter": 30, "transport-belt": 40, "fast-inserter": 2, "medium-electric-pole": 5, "iron-stick": 10}
+BUILD2 = {"inserter": 30, "transport-belt": 40, "pipe": 80, "fast-inserter": 2, "medium-electric-pole": 5, "iron-stick": 10}
 
 
 ROWS = {W: [16, 6, -4, -14, -24, -34], E: [36, 26, 16, 6, -4, -14, -24, -34]}
