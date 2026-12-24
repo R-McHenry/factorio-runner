@@ -1,7 +1,7 @@
 from rg
 [ # iron for steel, the trunks north, coal
   l2: paste out/labs2.fkp @0,0 ghosts
-  when made steel-plate >= 60
+  when made steel-plate >= 20
   i3: paste out/iron3.fkp @0,0 ghosts
   i3d: paste out/iron3d.fkp @0,0 ghosts
   p4: paste out/port4.fkp @0,0 ghosts
@@ -21,6 +21,7 @@ from rg
   i4: paste out/iron4.fkp @0,0 ghosts
   i4d: paste out/iron4d.fkp @0,0 ghosts
   pl4: paste out/plate4.fkp @0,0 ghosts
+  i4e: paste out/iron4e.fkp @0,0 ghosts
   when built i4
   l3: paste out/labs3.fkp @0,0 ghosts
 ]
@@ -42,6 +43,7 @@ from rg
   g: paste out/gas.fkp @0,0 ghosts
   wa: paste out/water.fkp @0,0 ghosts
   when made pumpjack >= 3
+  recipe @58,-1 assembling-machine-1 pipe-to-ground
   when research oil-processing
   recipe @58,-1 assembling-machine-1 oil-refinery
   research plastics advanced-circuit sulfur-processing chemical-science-pack flammables battery

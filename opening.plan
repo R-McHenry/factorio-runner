@@ -89,6 +89,8 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   decon 3,9,4,9                         # the kit's empty chests: every chest that robots reach is needed elsewhere
   decon 4,8,4,8
   when built cu
+  paste out/op_r28.fkp @0,0 ghosts       # copper again: one bench of red packs for the first techs
+  research logistics logistic-science-pack steel-processing
   i2b: paste out/iron2b.fkp @0,0 ghosts
   recipe @32,-1 assembling-machine-1 assembling-machine-1
   when made assembling-machine-1 >= 18
@@ -99,7 +101,6 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   q: paste out/quarry.fkp @0,0 ghosts
   mb: paste out/mall2b.fkp @0,0 ghosts
   when built mb
-  decon 29,-4,29,-3
   mc: paste out/mall2c.fkp @0,0 ghosts
   m3: paste out/mall3.fkp @0,0 ghosts
   when built i2b
@@ -118,9 +119,9 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   when built s0
   red: paste out/red.fkp @0,0 ghosts
   l1: paste out/labs1.fkp @0,0 ghosts
-  decon 22,-12,31,-6
   when built red
-  research logistic-science-pack steel-processing electric-energy-distribution-1 automation-2 fluid-handling oil-gathering logistics
+  decon 22,-12,31,-6
+  research logistics logistic-science-pack steel-processing electric-energy-distribution-1 automation-2 fluid-handling oil-gathering
   gr: paste out/green.fkp @0,0 ghosts
   s0t: paste out/st0.fkp @0,0 ghosts
   gb: paste out/gearbox.fkp @0,0 ghosts

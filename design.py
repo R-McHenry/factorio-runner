@@ -108,7 +108,7 @@ w.begin("mall2d"); bot(48, "electric-mining-drill", 1, 2); out("electric-mining-
 w.begin("mall2b"); top(46, "assembling-machine-1", 2, 1); out("assembling-machine-1", 47, True, "storage-chest")
 [w.hand(33, y, W) for y in (5, 6)]; board(34); [w.hand(37, y, E) for y in (5, 6)]; cable(38)
 bot(51, "electric-mining-drill", 1, 2); out("electric-mining-drill", 52, False, "storage-chest")
-w.begin("mall2c"); gear(28); w.hand(34, -1, W); top(35, "lab", 0, 2); out("lab", 36, True, "storage-chest"); w.hand(38, -1, E); top(39, "transport-belt", nk=FAST); out("transport-belt", 40, True, "storage-chest", kind=FAST)
+w.begin("mall2c"); w.hand(34, -1, W); top(35, "lab", 0, 2); out("lab", 36, True, "storage-chest"); w.hand(38, -1, E); top(39, "transport-belt", nk=FAST); out("transport-belt", 40, True, "storage-chest", kind=FAST)
 w.hand(42, -1, W); top(43, "underground-belt"); out("underground-belt", 44, True, "storage-chest")
 w.begin("sticks"); w.hand(31, 8, N, cond=("copper-cable", 60)); w.add("passive-provider-chest", 31, 9)       # small poles from felled trees
 w.req(32, 11, wood=10, copper_cable=20, iron_stick=16, steel_plate=8, copper_plate=8); w.hand(33, 11, W); w.add(AM1, 34, 10, 0, recipe="small-electric-pole"); w.hand(37, 11, W); w.add("passive-provider-chest", 38, 11)
@@ -123,7 +123,7 @@ w.begin("st0"); w.run([(60, 2), (71, 2)])                       # the first stee
 for x in range(60, 72, 2): w.add("stone-furnace", x, -1); w.hand(x, 1, S, filt=F_); w.hand(x, -2, S)
 w.run([(71, -3), (61, -3)]); w.hand(60, -3, E); w.add("storage-chest", 59, -3)
 w.begin("coaltap"); w.hand(-8, 62, N, cond=("coal", 200)); w.add("storage-chest", -8, 63)
-w.begin("gearbox"); w.hand(29, -3, S, cond=("iron-gear-wheel", 80)); w.add("storage-chest", 29, -4)
+w.begin("gearbox"); gear(28); w.hand(29, -3, S, cond=("iron-gear-wheel", 80)); w.add("storage-chest", 29, -4)
 w.begin("quarry")
 for y in (-10,): w.mid("electric-mining-drill", 62, y, E); w.add("passive-provider-chest", 64, y); w.mid("electric-mining-drill", 66, y, W)
 w.begin("port3"); w.add("roboport", 40, 12)
@@ -171,13 +171,14 @@ w.begin("labs2"); [labs(k) for k in range(4, 8)]
 w.begin("labs3"); [labs(k) for k in range(8, 12)]
 # ---------------------------------------------------------------- iron 3 and 4
 iron(-26, -23, 67, 3, "iron4"); w.begin("plate4"); w.run([(-22, 58), (-22, 27), (3, 27), (3, -12)])
-iron(-19, -15, 67, 3, "iron3"); w.begin("plate3"); w.run([(-14, 58), (-14, 28), (4, 28), (4, -12)])
+iron(-19, -15, 67, 3, "iron3"); w.begin("plate3"); w.run([(-14, 58), (-14, 28), (1, 28)]); w.add("splitter", 2, 28, E); w.run([(3, 28), (4, 28), (4, -12)]); w.add("transport-belt", 3, 29, S)      # half of it helps the science line, whose own ore is thin, while that has room
+w.begin("iron4e"); drills("iron-ore", -33, 70, 2); w.run([(-33, 82), (-33, 64), (-27, 64)])
 
 exec(open(os.path.join(HERE, "north.py")).read().split("import design as D\n")[1])
 # the order the stages are built in: each one's poles stand on those of the stages before it
-ORDER = "kit boil power1 port1 mall1 trunk1 iron2 plate2 mall0 mall2a mall2l mall2d coal1 iron2d iron2e port3 trunk2 copper2 platecu2 copper2d iron2b coaltap coal2 sticks quarry mall2b mall2c mall3 copper2b power2 mall4 iron1 iron1d plate1 sci0 red green labs0 labs1 labs2 labs3 st0 gearbox copper1 platecu1 iron4 iron4d plate4 iron3 iron3d plate3".split() + NORTH
+ORDER = "kit boil power1 port1 mall1 trunk1 iron2 plate2 mall0 mall2a mall2l mall2d coal1 iron2d iron2e port3 trunk2 copper2 platecu2 copper2d iron2b coaltap coal2 sticks quarry mall2b mall2c mall3 copper2b power2 mall4 iron1 iron1d plate1 sci0 red green labs0 labs1 labs2 labs3 st0 gearbox iron3 iron3d plate3 port4 trunks coal3 steel taps0 copper1 platecu1 iron4 iron4d plate4 iron4e".split(); ORDER += [s for s in NORTH if s not in ORDER]
 w.stages = ORDER + [s for s in w.stages if s not in ORDER]
-SMALL = "quarry mall2b mall2c mall3 mall4 st0 gearbox power2 sci0 labs0 red green labs1 labs2 labs3 iron4d".split() + [s for s in NORTH if s not in ("wells", "port4", "steel")]      # wired with small poles: the kit has 93 medium ones
+SMALL = "quarry mall2b mall2c mall3 mall4 st0 gearbox power2 sci0 labs0 red green labs1 labs2 labs3 iron4d iron4e".split() + [s for s in NORTH if s not in ("wells", "port4", "steel")]      # wired with small poles: the kit has 93 medium ones
 def finish():
     for st in w.stages[1:]: w.begin(st); w.poles(SP if st in SMALL else MP)
 if __name__ == "__main__":
