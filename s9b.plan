@@ -1976,7 +1976,7 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   recipe @30,69 biochamber rocket-fuel-from-jelly
   game --file lua/turn.lua at=30,69 dir=0
   game --file lua/cap.lua at=31,64 item=jellynut n=300 above=1
-  game --file lua/cap.lua at=28,69 item=jellynut n=120 above=1
+  game --file lua/cap.lua at=28,69 item=jellynut n=60 above=1
   game --file lua/cap.lua at=51,49 item=space-platform-foundation n=100
   game --file lua/take.lua item=steel-plate box=52,49,52,49
   when have electric-engine-unit >= 230 and have processing-unit >= 200 and have concrete >= 1000 and have steel-plate >= 1050 and have iron-gear-wheel >= 150
@@ -1992,15 +1992,15 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h95: paste fast-inserter @49,95 E ghosts
-  when built h95
+  h110: paste fast-inserter @49,95 E ghosts
+  when built h110
   when have rocket-silo >= 1
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h96: paste fast-inserter @49,95 E ghosts
-  when built h96
+  h111: paste fast-inserter @49,95 E ghosts
+  when built h111
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   si: paste out/silo.fkp @0,0 ghosts

@@ -1,84 +1,9 @@
 from ul
 [
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
-  at +6s
-  game --file lua/ammo.lua
+  game --file lua/probe.lua z=1
+  at +1m
+  game --file lua/probe.lua d=1
+  at +1m
+  game --file lua/probe.lua z=1
 ]
-end +5m
+end +3m

@@ -1,0 +1,5 @@
+for _,p in pairs(game.forces.player.platforms) do local s=p.surface rcon.print(serpent.line(p.damaged_tiles)) local h=p.hub rcon.print("slots free "..h.get_inventory(defines.inventory.hub_main).count_empty_stacks().." of "..#h.get_inventory(defines.inventory.hub_main))
+for _,q in pairs{{-2,7},{-4,9},{-4,10}} do rcon.print(q[1]..","..q[2].." hidden "..tostring(s.get_hidden_tile(q)).." dbl "..tostring(s.get_double_hidden_tile and s.get_double_hidden_tile(q)).." place "..tostring(s.can_place_entity{name="medium-electric-pole",position={q[1]+.5,q[2]+.5},force="player"})) end
+for _,g in pairs(s.find_entities_filtered{name="tile-ghost"}) do rcon.print(g.position.x..","..g.position.y.." unit "..tostring(g.unit_number).." "..tostring(g.is_registered_for_construction and g.is_registered_for_construction())) end
+for _,g in pairs(s.find_entities_filtered{name="entity-ghost"}) do rcon.print(g.ghost_name.." "..tostring(g.is_registered_for_construction())) end
+if ARGS.kv.d then for _,t in pairs(p.damaged_tiles) do p.repair_tile(t.position) end end end

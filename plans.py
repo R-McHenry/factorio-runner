@@ -133,7 +133,7 @@ H8 = float(os.environ.get("H8", "5"))
 plan("s8", "s7", stage8(H8), f"{int(H8 * 60)}m")
 
 ROT = ["on rot repeat 5m when time >= 1m do game --file lua/rot.lua n=250"]
-FUELUP = ["  recipe @30,69 biochamber rocket-fuel-from-jelly", G("turn.lua at=30,69 dir=0"), G("cap.lua at=31,64 item=jellynut n=300 above=1"), G("cap.lua at=28,69 item=jellynut n=120 above=1")]
+FUELUP = ["  recipe @30,69 biochamber rocket-fuel-from-jelly", G("turn.lua at=30,69 dir=0"), G("cap.lua at=31,64 item=jellynut n=300 above=1"), G("cap.lua at=28,69 item=jellynut n=60 above=1")]
 STEELUP = paste("steel2") + [G("cap.lua at=20,98 item=stone-brick n=100"), G("cap.lua at=20,100 item=stone-brick n=100"), "  carry stone 50 in @19,98", "  carry stone 50 in @19,100", "  when have stone-brick >= 45", "  carry stone 50 in @19,98", "  carry stone 50 in @19,100", "  when have stone-brick >= 70"] + mk("steel-furnace", 4, steel_plate=30, stone_brick=40) + GEARS() + [G("upgrade.lua to=steel-furnace 49,92 51,92 53,92 55,92")]
 def mkx(item, n, wait, **per):
     """N of an item out of exactly N times its goods: laid in the chest while no hand stands, then the asking ends, then the hand. (With a standing order the machine loads two more crafts, and the next recipe destroys them.)"""
@@ -156,7 +156,7 @@ def stage9b(hours):      # goes on from t3: everything stands but the silo
 def stage10(hours):      # real: the platform's goods, the flights, the pad, the packs down, the labs
     return [FEED, CHEM, ROT, [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)] + ["on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65"],
     block("the jellynut round", courier(int(hours * 60 / 6.9))),
-    [G("cap.lua at=55,46 item=space-platform-foundation n=300").strip(), G("cap.lua at=51,49 item=space-platform-foundation n=300").strip(), G("cap.lua at=28,69 item=jellynut n=120 above=1").strip()],
+    [G("cap.lua at=55,46 item=space-platform-foundation n=300").strip(), G("cap.lua at=51,49 item=space-platform-foundation n=300").strip(), G("cap.lua at=28,69 item=jellynut n=60 above=1").strip()],
     [G("bar.lua at=52,49 slots=1").strip(), G("take.lua item=steel-plate box=52,49,52,49").strip(), "request @60,105 requester-chest copper-plate=100"],
     [G(f"cap.lua at={a} item={i} n={n}").strip() for a, i, n in (("62,52", "processing-unit", 800), ("67,57", "processing-unit", 800), ("66,59", "low-density-structure", 800), ("32,69", "rocket-fuel", 700))],
     block("panels need a technology: packs laid into the labs", [G("front.lua solar-energy"), G("labs.lua automation-science-pack=252 logistic-science-pack=252"), "  at +12m", G("labs.lua automation-science-pack=90 logistic-science-pack=90")]),
@@ -166,6 +166,7 @@ def stage10(hours):      # real: the platform's goods, the flights, the pad, the
         mkx("space-platform-starter-pack", 1, 4, steel_plate=20, processing_unit=20, space_platform_foundation=60), ["  when research solar-energy"], mkx("solar-panel", 8, 8, copper_plate=5, steel_plate=5, electronic_circuit=15), GEARS(), ["  request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20"],
         ["  when research space-platform"], mkx("asteroid-collector", 3, 4, processing_unit=5, electric_engine_unit=8, low_density_structure=20), mkx("crusher", 4, 4, steel_plate=10, electric_engine_unit=10, low_density_structure=20), GEARS()),
     ["on sup repeat 30s when made space-platform-starter-pack >= 1 do " + G("supply.lua").strip(), "on wir repeat 1m when research space-platform do " + G("wireup.lua surface=platform-1").strip(), "on col repeat 30s when research space-platform do " + G("collect.lua -3=carbonic+oxide 2=metallic").strip()],
+    [f"on re{n} repeat 2m when made asteroid-collector >= 1 do paste out/orb{n}.fkp @0,0 ghosts on platform-1" for n in "gabc"],      # a machine whose floor is shot away leaves no ghost
     block("the platform's layouts", ["  when research space-platform", "  at +1m"], PASTE),
     block("packs down, labs", ["  when built pa", "  request @38,46 cargo-landing-pad space-science-pack=504", "  when have space-science-pack >= 50", "  save s10", "  when have space-science-pack >= 504", G("front.lua logistic-system space-platform-thruster"), G("labs.lua automation-science-pack=504 logistic-science-pack=504 chemical-science-pack=504 space-science-pack=504"), "  when research logistic-system", "  save s11"]),
     ]
@@ -178,10 +179,19 @@ def stage10b(hours, mark, save):      # picks stage 10 up from a save, from the 
         if "packs down" in s: b = [x for x in b if "built pa" not in x]
         o += b
     return o + [f"end +{int(hours * 60)}m", ""]
+def stage10c(hours, save):      # the platform flies: only its rules, the packs and the labs
+    o = ["from " + save]
+    for b in stage10(hours):
+        s = str(b)
+        if any(k in s for k in ("panels need", "goods for the platform", "platform's layouts")): continue
+        if "packs down" in s: b = [x for x in b if "built pa" not in x and "save s10" not in x and ">= 50" not in x]
+        o += b
+    return o + [f"end +{int(hours * 60)}m", ""]
 PASTE = [f"  o{n}: paste out/orb{n}.fkp @0,0 ghosts on platform-1" for n in "gabc"]
 H10 = float(os.environ.get("H10", "14"))
 B10 = os.environ.get("B10", "iron-gear-wheel >= 120,q3").split(",")
 open(os.path.join(HERE, "s10b.plan"), "w").write("\n".join(stage10b(H10, *B10)))
+open(os.path.join(HERE, "s10c.plan"), "w").write("\n".join(stage10c(H10, "r3")))
 open(os.path.join(HERE, "s10.plan"), "w").write("\n".join(["from s9"] + sum(stage10(H10), []) + [f"end +{int(H10 * 60)}m", ""]))
 H9 = float(os.environ.get("H9", "7"))
 plan("s9", "s8", stage9(H9), f"{int(H9 * 60)}m")
