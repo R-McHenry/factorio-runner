@@ -73,8 +73,8 @@ def crusher(h, x, y, up, kind, gives, dump=()):
     X, d, a, b, e = (x + 3, N, y + 2, y, y - 6) if up else (x + 3, S, y, y + 2, y + 8)
     h.belt((X, a), (X, b)); h.dive(X, b + (-1 if up else 1), d, 5); h.hand(X - 1, e, W, name="bulk-inserter")   # onto the outlet; it lies open beside the hull between hands that throw everything off
     if x > -16:
-        far = -30 if up else -28; h.dive(X - 2, e, W, 4); h.belt((X - 7, e), (far, e))
-        for k, t in [(k, q) for k in range(far, -25) for q in (N, S)] + ([] if up else [(k, S) for k in range(-25, -22)]):
+        far = -32 if up else -28; h.dive(X - 2, e, W, 4); h.belt((X - 7, e), (far, e))
+        for k, t in [(k, q) for k in range(far, -25) for q in ((N,) if up else (N, S))] + ([] if up else [(k, S) for k in range(-25, -22)])                # nothing may stand before a collector's mouth:
             f = e + (1 if t == S else -1); h.hand(k, f, t, name="bulk-inserter"); h.hole.add((k, f + (1 if t == S else -1)))
     h.hand(x + 2, y + 1, E, f"{kind}-asteroid-chunk")
     for i, g in enumerate(dump): h.hand(x + 2, y + 2 * i, E, g, (g, ">", LIMIT[g]))
