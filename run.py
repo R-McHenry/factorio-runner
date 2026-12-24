@@ -204,20 +204,22 @@ local on={_=0} for n,x in pairs(game.forces.player.recipes) do if x.enabled then
         work = {i: n * R.recipe(i)[0] / R.recipe(i)[1] for i, n in need.items() if i in s.on}
         def ready(i): k = min(2, -(-need[i] // R.recipe(i)[1])); return all(s.st.get(a, 0) >= min(b * k, 200) for a, b in R.recipe(i)[2].items())
         cand = {i: w for i, w in work.items() if ready(i)}
-        if not cand: return need
-        # benches per item: one each, then by the work left per bench
-        give = {}
-        order = sorted(cand, key=lambda i: -cand[i])
-        for _ in benches:
-            i = max(order, key=lambda i: cand[i] / (give.get(i, 0) + 1) + (1e6 if give.get(i, 0) == 0 else 0)); give[i] = give.get(i, 0) + 1
-        free = []
-        for b in benches:
-            j = s.B.job.get(b, (None,))[0]
-            if give.get(j, 0) > 0: give[j] -= 1; s.limit(b, j, need)
-            else: free.append(b)
-        for i, n in give.items():
-            for _ in range(n):
-                if free: s.limit(free.pop(), i, need, True)
+        crafts = lambda i: min([need[i] / R.recipe(i)[1]] + [s.st.get(a, 0) / b for a, b in R.recipe(i)[2].items()])
+        since = s.__dict__.setdefault("since", {}); now = R.tick
+        # patience: a bench keeps what it makes for four minutes while it is still wanted; robots need that long to bring the parts
+        keep = {b: s.B.job[b][0] for b in benches if s.B.job.get(b, (None,))[0] in need and now - since.get(b, -10**9) < 4 * MIN}
+        for b, i in keep.items(): s.limit(b, i, need)
+        free = [b for b in benches if b not in keep]
+        if not cand or not free: return need
+        # the most work left per bench first; an item gets no more benches than its parts in stock can feed
+        give = {i: list(keep.values()).count(i) for i in cand}; most = {i: max(1, int(crafts(i) // (2 if R.recipe(i)[0] >= 5 else 10))) for i in cand}
+        for b in sorted(free, key=lambda b: -(b >= 100)):
+            open_ = [i for i in cand if give[i] < most[i]]
+            if not open_: break
+            i = max(open_, key=lambda i: cand[i] / (give[i] + 1) + (1e6 if give[i] == 0 else 0)); give[i] += 1
+            if s.B.job.get(b, (None,))[0] == i: s.limit(b, i, need)
+            else: s.limit(b, i, need, True)
+            since[b] = now
         return need
     def limit(s, b, item, need, new=False):
         t = int(max(1, s.st.get(item, 0)) + need[item] + 2)

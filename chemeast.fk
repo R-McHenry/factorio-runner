@@ -1,1 +1,27 @@
-# The refinery by the lake: crude comes by tank train, coal by cargo train, water by pipe; plastic and sulfur leave by cargo train.
+# The refinery by the lake: crude comes by tank train, coal by cargo train, water by pipe; plastic leaves by cargo train, 4 a second.
+# Everything is cracked down to gas, so nothing but full plastic chests can stop it.
+import ChemPlant, Refinery from "machines.fk"
+import Tank from "power.fk"
+box (316, 84) (366, 180)
+port coal: in coal @(366, 84, e) rate=2/s
+port crude: in crude-oil @(366, 170, e)
+port water: in water @(366, 174, e)
+port plastic: out plastic-bar @(366, 130, e) rate=4/s
+r1 = Refinery<recipe=advanced-oil-processing> @(330, 158)
+r2 = Refinery<recipe=advanced-oil-processing> @(342, 158)
+r3 = Refinery<recipe=advanced-oil-processing> @(354, 158)
+h1 = ChemPlant<recipe=heavy-oil-cracking> @(326, 140)
+l1 = ChemPlant<recipe=light-oil-cracking> @(336, 140)
+l2 = ChemPlant<recipe=light-oil-cracking> @(344, 140)
+l3 = ChemPlant<recipe=light-oil-cracking> @(352, 140)
+p1 = ChemPlant<recipe=plastic-bar> @(338, 110)
+p2 = ChemPlant<recipe=plastic-bar> @(346, 110)
+p3 = ChemPlant<recipe=plastic-bar> @(354, 110)
+gas = Tank<fluid=petroleum-gas> @(330, 122)
+net cr: crude -> r1.in2, r2.in2, r3.in2
+net wa: water -> r1.in1, r2.in1, r3.in1, h1.in1, l1.in1, l2.in1, l3.in1
+net hv: r1.out1, r2.out1, r3.out1 -> h1.in2
+net li: r1.out2, r2.out2, r3.out2, h1.out1 -> l1.in2, l2.in2, l3.in2
+net ga: r1.out3, r2.out3, r3.out3, l1.out1, l2.out1, l3.out1 -> gas.fill, p1.in1, p2.in1, p3.in1
+net co: coal -> p1.feed, p2.feed, p3.feed
+net pl: p1.take, p2.take, p3.take -> plastic

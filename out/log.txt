@@ -5651,3 +5651,90 @@
 17:39:21  quad 1: 4 machines -> roboport, up to 5
 17:39:21  quad 0: 4 machines -> roboport, up to 5
 17:39:21  bench 0: electronic-circuit -> roboport, up to 5
+17:40:41  quad 1: 4 machines -> copper-cable, up to 629
+17:40:41  quad 0: 4 machines -> copper-cable, up to 629
+17:40:41  bench 0: roboport -> copper-cable, up to 629
+17:41:21  quad 1: 4 machines -> roboport, up to 5
+17:41:21  quad 0: 4 machines -> roboport, up to 5
+17:41:21  bench 0: copper-cable -> roboport, up to 5
+17:42:41  quad 1: 4 machines -> advanced-circuit, up to 93
+17:42:41  quad 0: 4 machines -> copper-cable, up to 629
+17:42:41  bench 0: roboport -> electronic-circuit, up to 382
+17:43:21  quad 1: 4 machines -> roboport, up to 5
+17:43:21  quad 0: 4 machines -> roboport, up to 5
+17:43:21  bench 0: electronic-circuit -> roboport, up to 5
+17:44:01  quad 1: 4 machines -> advanced-circuit, up to 93
+17:44:01  quad 0: 4 machines -> copper-cable, up to 590
+17:44:01  bench 0: roboport -> electronic-circuit, up to 382
+17:44:41  quad 1: 4 machines -> roboport, up to 5
+17:44:41  quad 0: 4 machines -> roboport, up to 5
+17:44:41  bench 0: electronic-circuit -> roboport, up to 5
+15:08:01  ok: three chests lifted
+15:08:01  lay chests at the iron taps import 0 entities 3 ghosts 3 revived 0 bad 0
+15:09:01  {'_': 1, 'passive-provider-chest': 1}
+15:09:01  robots carry 288
+15:10:41  ok: the old yard lifted
+15:10:41  lay the new yard import 0 entities 42 ghosts 39 revived 0 bad 0
+15:10:41  quad 0 is not there
+15:11:21  quad 1 is not there
+15:13:21  quad 1 is not there
+15:20:01  ok: the new yard
+15:20:01  {'_': 0} ['fast-inserter -18,12', 'inserter 90,-12', 'inserter 90,-4']
+15:20:01  lay taps with power import 0 entities 2 ghosts 1 revived 0 bad 0
+15:20:01  lay nine more labs import 0 entities 23 ghosts 23 revived 0 bad 0
+15:20:01  bench 0: nothing -> iron-gear-wheel, up to 94
+15:20:41  quad 0: 4 machines -> iron-gear-wheel, up to 93
+15:20:41  quad 1: 4 machines -> iron-gear-wheel, up to 93
+15:21:21  quad 0: 4 machines -> transport-belt, up to 30
+15:21:21  quad 1: 4 machines -> inserter, up to 12
+15:22:01  quad 0: 4 machines -> iron-gear-wheel, up to 80
+15:24:01  quad 0: 4 machines -> lab, up to 10
+15:24:41  quad 1: 4 machines -> iron-gear-wheel, up to 87
+15:26:41  quad 1: 4 machines -> transport-belt, up to 31
+15:28:01  quad 0: 4 machines -> iron-gear-wheel, up to 73
+15:28:01  quad 1: 4 machines -> iron-gear-wheel, up to 73
+15:28:41  quad 0: 4 machines -> lab, up to 10
+15:32:01  ok: labs
+15:32:01  quad 0: 4 machines -> automation-science-pack, up to 400
+15:32:01  quad 1: 4 machines -> logistic-science-pack, up to 400
+15:32:01  bench 0: iron-gear-wheel -> iron-gear-wheel, up to 383
+15:32:41  bench 0: iron-gear-wheel -> inserter, up to 123
+15:36:41  bench 0: inserter -> electronic-circuit, up to 123
+15:40:01  bench 0: electronic-circuit -> inserter, up to 123
+15:44:01  bench 0: inserter -> electronic-circuit, up to 123
+15:48:01  bench 0: electronic-circuit -> inserter, up to 123
+15:52:01  bench 0: inserter -> electronic-circuit, up to 123
+15:56:01  bench 0: electronic-circuit -> inserter, up to 123
+15:57:21  ok: construction robots known
+15:57:21  quad 0: 4 machines -> roboport, up to 5
+15:57:21  quad 1: 4 machines -> copper-cable, up to 30
+15:58:01  quad 1: 4 machines -> copper-cable, up to 479
+15:58:01  bench 0: inserter -> electronic-circuit, up to 102
+16:01:21  bench 0: electronic-circuit -> electronic-circuit, up to 197
+16:01:21  quad 0: 4 machines -> advanced-circuit, up to 96
+16:02:01  quad 0: 4 machines -> roboport, up to 5
+16:02:01  quad 1: 4 machines -> passive-provider-chest, up to 6
+16:02:41  bench 0: electronic-circuit -> copper-cable, up to 959
+16:04:01  quad 1: 4 machines -> electronic-circuit, up to 183
+16:04:41  quad 1: 4 machines -> advanced-circuit, up to 93
+16:06:01  quad 0: 4 machines -> iron-gear-wheel, up to 93
+16:06:41  quad 0: 4 machines -> roboport, up to 5
+16:08:41  ok: roboports
+16:08:41  lay robots further out import 0 entities 30 ghosts 26 revived 0 bad 0
+16:08:41  quad 0: 4 machines -> electronic-circuit, up to 202
+16:08:41  quad 1: 4 machines -> iron-gear-wheel, up to 202
+16:09:21  quad 1: 4 machines -> roboport, up to 4
+16:10:01  ok: robots further out
+16:10:01  saved s11a
+16:14:01  town 1 lacks 91 {'electric-mining-drill': 16, 'medium-electric-pole': 5, 'splitter': 1, 'transport-belt': 69}
+16:14:01  lay town 1 import 0 entities 92 ghosts 90 revived 0 bad 0
+16:14:01    REFUSED by the ground: 1 [('splitter', 250.0, -44.5, 8)]
+16:14:01  turrets ask for rounds: 0
+16:14:01  to bring {'electric-mining-drill': 16, 'transport-belt': 69, 'medium-electric-pole': 5, 'piercing-rounds-magazine': 96}
+16:14:01  quad 0: 4 machines -> transport-belt, up to 71
+16:14:01  quad 1: 4 machines -> transport-belt, up to 71
+16:14:01  bench 0: copper-cable -> transport-belt, up to 71
+16:14:41  ok: parts to mend
+16:14:44  spider: asked 1
+16:15:54  ok: spider loaded
+16:15:54  no road to [(266.5, -58.5), (267.5, -58.5), (268.5, -58.5), (269.5, -58.5), (270.5, -58.5), (271.5, -58.5), (272.5, -58.5), (273.5, -58.5)]
