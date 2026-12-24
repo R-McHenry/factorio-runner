@@ -6077,3 +6077,71 @@
 24:21:18  bench 0: electric-mining-drill -> piercing-rounds-magazine, up to 854
 24:21:58  quad 0: 4 machines -> gun-turret, up to 46
 24:21:58  quad 1: 4 machines -> piercing-rounds-magazine, up to 854
+24:29:18  bench 0: piercing-rounds-magazine -> firearm-magazine, up to 402
+24:29:58  quad 0: 4 machines -> piercing-rounds-magazine, up to 854
+24:29:58  quad 1: 4 machines -> gun-turret, up to 42
+24:30:38  bench 0: firearm-magazine -> piercing-rounds-magazine, up to 854
+24:33:58  quad 0: 4 machines -> gun-turret, up to 42
+24:33:58  quad 1: 4 machines -> firearm-magazine, up to 321
+24:34:38  quad 1: 4 machines -> piercing-rounds-magazine, up to 874
+24:34:38  bench 0: piercing-rounds-magazine -> electric-mining-drill, up to 18
+24:35:58  bench 0: electric-mining-drill -> firearm-magazine, up to 392
+24:37:58  bench 0: firearm-magazine -> piercing-rounds-magazine, up to 854
+24:38:38  quad 1: 4 machines -> electric-mining-drill, up to 20
+24:40:38  quad 1: 4 machines -> firearm-magazine, up to 452
+24:41:18  quad 1: 4 machines -> piercing-rounds-magazine, up to 854
+24:41:58  bench 0: piercing-rounds-magazine -> firearm-magazine, up to 484
+24:42:38  GAVE UP posts round home needs {'gun-turret': 23, 'piercing-rounds-magazine': 450, 'firearm-magazine': 23} ghosts {'_': 66, 'gun-turret': 3, 'big-electric-pole': 1, 'transport-belt': 42, 'electric-mining-drill': 16, 'medium-electric-pole': 4, 'piercing-rounds-magazine': 52}
+24:42:38  saved s13g
+24:42:38  the districts want {'locomotive': 5, 'cargo-wagon': 6, 'fluid-wagon': 4, 'gun-turret': 80, 'piercing-rounds-magazine': 1400, 'rail-chain-signal': 33, 'rail': 1163, 'rail-signal': 46, 'fast-inserter': 63, 'inserter': 36, 'steel-chest': 36, 'medium-electric-pole': 63, 'transport-belt': 433, 'train-stop': 10, 'arithmetic-combinator': 21, 'decider-combinator': 6, 'radar': 7, 'electric-mining-drill': 16, 'underground-belt': 4, 'big-electric-pole': 36, 'constant-combinator': 4, 'pump': 4, 'pipe': 197, 'storage-tank': 13, 'pipe-to-ground': 124, 'offshore-pump': 1, 'chemical-plant': 7, 'long-handed-inserter': 3, 'oil-refinery': 3, 'pumpjack': 7, 'passive-provider-chest': 24, 'roboport': 2}
+24:45:58  bench 0: firearm-magazine -> firearm-magazine, up to 1046
+24:53:58  bench 0: firearm-magazine -> pipe, up to 905
+24:57:58  bench 0: pipe -> firearm-magazine, up to 983
+25:01:58  bench 0: firearm-magazine -> pipe, up to 905
+25:05:58  bench 0: pipe -> firearm-magazine, up to 938
+25:09:18  quad 0: 4 machines -> gun-turret, up to 82
+25:09:58  bench 0: firearm-magazine -> rail, up to 1165
+25:21:58  bench 0: rail -> pipe, up to 905
+25:25:58  quad 0: 4 machines -> rail, up to 1165
+25:25:58  bench 0: pipe -> transport-belt, up to 477
+25:29:58  bench 0: transport-belt -> electric-mining-drill, up to 34
+25:33:58  quad 1: 4 machines -> piercing-rounds-magazine, up to 1482
+25:33:58  bench 0: electric-mining-drill -> gun-turret, up to 82
+25:37:58  bench 0: gun-turret -> storage-tank, up to 19
+25:45:58  quad 0: 4 machines -> iron-stick, up to 330
+25:45:58  bench 0: storage-tank -> pipe-to-ground, up to 126
+25:46:38  quad 0: 4 machines -> pipe, up to 845
+25:49:58  bench 0: pipe-to-ground -> medium-electric-pole, up to 69
+25:50:38  quad 0: 4 machines -> pumpjack, up to 9
+25:53:58  bench 0: medium-electric-pole -> iron-gear-wheel, up to 323
+25:54:38  quad 0: 4 machines -> medium-electric-pole, up to 70
+25:55:18  bench 0: iron-gear-wheel -> electric-mining-drill, up to 36
+25:57:18  bench 0: electric-mining-drill -> iron-stick, up to 283
+25:58:38  quad 0: 4 machines -> pumpjack, up to 9
+25:59:18  bench 0: iron-stick -> gun-turret, up to 82
+26:02:38  quad 0: 4 machines -> iron-gear-wheel, up to 242
+26:02:38  bench 0: gun-turret -> pumpjack, up to 9
+26:03:18  quad 0: 4 machines -> oil-refinery, up to 6
+26:06:38  bench 0: pumpjack -> iron-gear-wheel, up to 202
+26:07:58  lay a port for the chemistry import 0 entities 3 ghosts 2 revived 0 bad 0
+26:07:58  bench 0: iron-gear-wheel -> steel-chest, up to 49
+26:07:58  labs lifted 19
+26:09:32  ok: labs in store
+26:09:32  CLASH in labs by the pack works [((173, -46), ('medium-electric-pole', 173.5, -45.5, 0), ('lab', 174.5, -45.5, 0))]
+26:09:32  lay labs by the pack works import 0 entities 49 ghosts 48 revived 0 bad 0
+26:10:52  quad 0: 4 machines -> iron-gear-wheel, up to 292
+26:11:32  quad 0: 4 machines -> medium-electric-pole, up to 80
+26:12:12  bench 0: steel-chest -> iron-stick, up to 326
+26:15:32  bench 0: iron-stick -> inserter, up to 81
+26:19:32  bench 0: inserter -> fast-inserter, up to 65
+26:23:32  quad 0: 4 machines -> inserter, up to 70
+26:23:32  bench 0: fast-inserter -> medium-electric-pole, up to 69
+26:27:32  quad 0: 4 machines -> medium-electric-pole, up to 69
+26:27:32  bench 0: medium-electric-pole -> steel-chest, up to 49
+26:31:32  quad 0: 4 machines -> firearm-magazine, up to 1350
+26:31:32  bench 0: steel-chest -> iron-gear-wheel, up to 1650
+26:32:12  LIGHTS LOW {'mw': 0.1, 'low': True, 'heat': 504, 'cells': 0}
+26:33:32  quad 1: 4 machines -> advanced-circuit, up to 104
+26:38:12  LIGHTS LOW {'mw': 0.3, 'low': True, 'heat': 504, 'cells': 0}
+26:44:12  LIGHTS LOW {'mw': 0.4, 'low': True, 'heat': 504, 'cells': 0}
+26:46:12  saved s13h

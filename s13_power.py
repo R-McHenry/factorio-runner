@@ -20,12 +20,12 @@ def second_quad(r, w):
     r.lua("local q=game.surfaces.nauvis.find_entities_filtered{name='requester-chest',position={-15.5,-13.5},radius=0.4}[1] local p=q.get_requester_point() while p.sections_count>0 do p.remove_section(1) end rcon.print(1)"); r.say("the last cells are kept for a dark day"); g_coal()
 def flush(r):
     """Water of the old plumbing sat in the heavy oil pipes and stopped both refineries: the flush button of the pipe's window."""
-    r.say("flushed", r.lua("local n=0 for _,p in pairs{{4,-25},{13,-25},{13,-24},{4,-26},{5,-26},{5,-25},{12,-25},{5,-27},{5,-33},{4,-34},{5,-34},{6,-34},{7,-34},{8,-34},{9,-34},{10,-34}} do for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{position={p[1]+.5,p[2]+.5},type={'pipe','pipe-to-ground'},force='player'}) do local f=e.get_fluid(1) if f and f.name=='water' then e.set_fluid(1,nil) n=n+1 end end end rcon.print(n)"))
+    r.say("flushed", r.lua("local n=0 for _,p in pairs{{4,-25},{13,-25},{13,-24},{4,-26},{5,-26},{5,-25},{12,-25},{5,-27},{5,-33},{4,-34},{5,-34},{6,-34},{7,-34},{8,-34},{9,-34},{10,-34}} do for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{position={p[1]+.5,p[2]+.5},type={'pipe','pipe-to-ground'},force='player'}) do local f=e.get_fluid(1) if f and f.name=='water' then e.clear_fluid_inside() n=n+1 end end end rcon.print(n)"))
 def g_coal(): Guard.coal = True
 if __name__ == "__main__":
     a = sys.argv[1] if len(sys.argv) > 1 else "s12p"; r, sp, w, g = begin(a, {})
     r.agenda = list(LEARN)
     if a == "s12p": coal(r, sp, w, g); a = "s13p"
     if a == "s13p": second_quad(r, w); flush(r); guard_home(r, w, g); a = "s13g"
-    if a == "s13g" and len(sys.argv) > 1 and sys.argv[1] == "s13g": g_coal(); w.benches = [0, 100, 101]
-    if a == "s13g": parts(r, sp, w, g)
+    if a == "s13g": import labs; r.lay(labs.north_port(), "a port for the chemistry"); labs.move(r); r.go(2 * MIN); r.save("s13h"); a = "s13h"
+    if a == "s13h": g_coal(); w.benches = [0, 100, 101]; parts(r, sp, w, g)

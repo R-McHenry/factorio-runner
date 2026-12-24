@@ -4,8 +4,11 @@ from mend import *
 import power, defence
 SITES = [(x, 23) for x in range(100, 310, 30)] + [(231, -10), (237, -40), (290, -48), (180, 50), (275, 50), (335, 40), (380, 47), (420, 47), (470, 40), (475, 0), (482, -45), (475, -90), (495, -130), (540, -143)]
 KIT = {"gun-turret": 48, "piercing-rounds-magazine": 700}
+def mine_posts():
+    """Guns on the northern side of the iron mine: raids from the coal country took its eastern half three times."""
+    S = Sheet2(); [S.merge(turrets(cluster(x, y, 6, 3))) for x, y in ((272, -72), (292, -72), (304, -44))]; return S
 class Guard:
-    def __init__(s, r, w, sp, sites=SITES, reach=62, every=6 * MIN): s.r, s.w, s.sp, s.sites, s.reach, s.every = r, w, sp, sites, reach, every; s.last = 0; s.busy = False; s.sheets = SHEETS; s.road = ROAD; s.pause = {}
+    def __init__(s, r, w, sp, sites=SITES, reach=62, every=6 * MIN): s.r, s.w, s.sp, s.sites, s.reach, s.every = r, w, sp, sites, reach, every; s.last = 0; s.busy = False; s.sheets = dict(SHEETS); s.road = ROAD; s.pause = {}
     coal = False
     def foes(s):
         at = ",".join(f"{{{x},{y}}}" for x, y in s.sites)
@@ -49,7 +52,7 @@ class Guard:
                 f = [n for n in s.foes() if s.pause.get(n, 0) < s.r.tick]
                 if not f: break
                 s.strike(f[0])
-            n = sum(len(lost(s.r, S)) for S in s.drawn()); low = rounds(s.r)
+            n = sum(len(lost(s.r, S)) for S in s.drawn()) + len(asked(s.r)[1]) // 4; low = rounds(s.r)
             if n > 3 or low >= 6: mend(s.r, s.w, s.sp, s.sheets, s.road, limit=30 * MIN)
         finally: s.busy = False; s.last = s.r.tick
     def drawn(s):
