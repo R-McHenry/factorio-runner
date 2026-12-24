@@ -1,0 +1,21 @@
+fkp 3 b1
+e b1/1 requester-chest 28,38 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":12,"index":4,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":8,"index":5,"name":"sulfur","quality":"normal"}],"index":1}]}'
+e b1/2 assembling-machine-2 27,35 recipe=pipe
+e b1/3 inserter 28,37 S
+e b1/4 assembling-machine-2 31,37 recipe=engine-unit
+e b1/5 inserter 29,38 W
+e b1/6 assembling-machine-2 25,39 recipe=engine-unit
+e b1/7 inserter 27,38 E
+e b1/8 assembling-machine-2 29,41 recipe=chemical-science-pack
+e b1/9 inserter 28,39 N
+e b1/10 inserter 29,36 W
+e b1/11 inserter 26,37 N
+e b1/12 inserter 30,39 N
+e b1/13 inserter 27,40 W
+e b1/14 inserter 31,40 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e b1/15 passive-provider-chest 32,40
+e b1/16 medium-electric-pole 29,39
+e b1/17 medium-electric-pole 27,37
+e b1/18 medium-electric-pole 29,29
+w 0 copper b1/17 b1/18
+w 0 copper b1/16 b1/17

@@ -1,0 +1,25 @@
+fkp 3 wells
+e wells/1 pumpjack 6,-10 N
+e wells/2 pumpjack 11,-10 N
+e wells/3 pumpjack 16,-10 N
+e wells/4 pipe 7,-12
+e wells/5 pipe 8,-12
+e wells/6 pipe 9,-12
+e wells/7 pipe 10,-12
+e wells/8 pipe 11,-12
+e wells/9 pipe 12,-12
+e wells/10 pipe 13,-12
+e wells/11 pipe 14,-12
+e wells/12 pipe 15,-12
+e wells/13 pipe 16,-12
+e wells/14 pipe 17,-12
+e wells/15 pipe 18,-12
+e wells/16 medium-electric-pole 8,-4
+e wells/17 medium-electric-pole 8,-9
+e wells/18 medium-electric-pole 13,-9
+e wells/19 medium-electric-pole 13,-17
+e wells/20 medium-electric-pole 4,3
+w 0 copper wells/16 wells/20
+w 0 copper wells/17 wells/16
+w 0 copper wells/18 wells/17
+w 0 copper wells/19 wells/18

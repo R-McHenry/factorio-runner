@@ -1,0 +1,90 @@
+fkp 3 refine
+e refine/1 oil-refinery 9,-17 N recipe=basic-oil-processing
+e refine/2 oil-refinery 17,-17 N recipe=basic-oil-processing
+e refine/3 pipe 10,-14
+e refine/4 pipe 10,-13
+e refine/5 pipe 18,-14
+e refine/6 pipe 18,-13
+e refine/7 pipe -7,-14
+e refine/8 pipe -6,-14
+e refine/9 pipe -5,-14
+e refine/10 pipe -4,-14
+e refine/11 pipe -3,-14
+e refine/12 pipe -2,-14
+e refine/13 pipe -1,-14
+e refine/14 pipe 0,-14
+e refine/15 pipe 1,-14
+e refine/16 pipe 2,-14
+e refine/17 pipe 3,-14
+e refine/18 pipe 4,-14
+e refine/19 pipe 5,-14
+e refine/20 pipe 6,-14
+e refine/21 pipe 7,-14
+e refine/22 pipe 8,-14
+e refine/23 pipe-to-ground 9,-14 W
+e refine/24 pipe-to-ground 15,-14 E
+e refine/25 pipe 16,-14
+e refine/26 pipe-to-ground 17,-14 W
+e refine/27 pipe-to-ground 20,-14 E
+e refine/28 pipe 21,-14
+e refine/29 pipe 21,-15
+e refine/30 pipe 21,-16
+e refine/31 pipe 21,-17
+e refine/32 pipe 21,-18
+e refine/33 pipe-to-ground 22,-18 W
+e refine/34 pipe-to-ground 24,-18 E
+e refine/35 pipe 25,-18
+e refine/36 pipe 25,-19
+e refine/37 pipe 25,-20
+e refine/38 pipe 25,-21
+e refine/39 pipe 25,-22
+e refine/40 pipe 25,-23
+e refine/41 pipe 26,-23
+e refine/42 pipe 27,-23
+e refine/43 pipe 11,-20
+e refine/44 pipe 11,-21
+e refine/45 pipe 12,-21
+e refine/46 pipe 13,-21
+e refine/47 pipe 14,-21
+e refine/48 pipe 15,-21
+e refine/49 pipe 16,-21
+e refine/50 pipe 17,-21
+e refine/51 pipe 18,-21
+e refine/52 pipe 19,-21
+e refine/53 pipe 20,-21
+e refine/54 pipe 21,-21
+e refine/55 pipe 22,-21
+e refine/56 pipe 23,-21
+e refine/57 pipe 19,-20
+e refine/58 pipe 23,-20
+e refine/59 pipe 23,-19
+e refine/60 pipe 23,-18
+e refine/61 pipe 23,-17
+e refine/62 pipe 23,-16
+e refine/63 pipe 24,-16
+e refine/64 pipe 25,-16
+e refine/65 pipe 26,-16
+e refine/66 pipe 27,-16
+e refine/67 pipe 28,-16
+e refine/68 pipe 23,-22
+e refine/69 pipe 23,-23
+e refine/70 pipe 23,-24
+e refine/71 pipe 23,-25
+e refine/72 pipe 24,-25
+e refine/73 pipe 25,-25
+e refine/74 pipe 26,-25
+e refine/75 pipe 27,-25
+e refine/76 pipe 28,-25
+e refine/77 pipe 29,-25
+e refine/78 pipe 29,-24
+e refine/79 pipe 29,-23
+e refine/80 chemical-plant 28,-21 N recipe=sulfur
+e refine/81 inserter 28,-19 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"sulfur","type":"item"}}'
+e refine/82 passive-provider-chest 28,-18
+e refine/83 medium-electric-pole 20,-12
+e refine/84 medium-electric-pole 26,-19
+e refine/85 medium-electric-pole 24,-14
+e refine/86 medium-electric-pole 13,-9
+w 0 copper refine/83 refine/86
+w 0 copper refine/85 refine/83
+w 0 copper refine/84 refine/85

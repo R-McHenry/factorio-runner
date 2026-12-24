@@ -109,3 +109,34 @@ def plan(name,src,**k):
     """a .plan from its text with {swap(...)} filled in"""
     import re
     open(f"{H}/{name}.plan","w").write(re.sub(r"\{\{(.+?)\}\}",lambda m:str(eval(m.group(1),globals(),k)),src))
+DIRS={"N":(0,-1),"S":(0,1),"E":(1,0),"W":(-1,0)}
+def pipes(l,*pts):
+    """a run of pipe through the points, each cell laid once"""
+    for (x,y),(X,Y) in zip(pts,pts[1:]):
+        dx=(X>x)-(X<x);dy=(Y>y)-(Y<y)
+        while True:
+            if (x,y) not in l.occ: l.occ[(x,y)]="pipe"; l.add("pipe",x,y)
+            if (x,y)==(X,Y): break
+            x+=dx;y+=dy
+def under(l,a,b):
+    """a pair of pipe-to-ground, mouths away from each other"""
+    (x,y),(X,Y)=a,b
+    d="W" if X>x else "E" if X<x else "N" if Y>y else "S"
+    o={"W":"E","E":"W","N":"S","S":"N"}[d]
+    l.add("pipe-to-ground",x,y,d); l.add("pipe-to-ground",X,Y,o)
+BASE={"copper-plate":40,"iron-plate":60,"iron-gear-wheel":20,"electronic-circuit":20}
+def mk(item,n,machine="assembling-machine-2",cum=False,**extra):
+    """plan lines: the mall's free arm (M1 S) makes an item until n are in store"""
+    r=dict(BASE); r.update({k.replace("_","-"):v for k,v in extra.items()})
+    return "request @18,28 requester-chest "+" ".join(f"{k}={v}" for k,v in r.items())+"\n  "+swap(18,28,"S",machine,item)+f"\n  when have {item} >= {n}"
+# each stage starts from the registers the stage before it left, so a script may be run again
+import sys,atexit,glob,re as _re,shutil
+STAGE=_re.match(r"(s\d+[a-z]?)",os.path.basename(sys.argv[0] or ""))
+if STAGE:
+    STAGE=STAGE.group(1)
+    before=sorted(p for p in glob.glob(H+"/out/after_*_poles.json") if os.path.basename(p)[6:-11]<STAGE)
+    if before:
+        shutil.copy(before[-1],PF); shutil.copy(before[-1].replace("poles","wires"),WF)
+    @atexit.register
+    def _keep():
+        shutil.copy(PF,f"{H}/out/after_{STAGE}_poles.json"); shutil.copy(WF,f"{H}/out/after_{STAGE}_wires.json")
