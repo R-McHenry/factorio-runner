@@ -41,6 +41,10 @@ def light(r, w, g):
     """More coal, and the reactor behind it: cells are asked for again, they last fifteen hours at half load."""
     r.say(ask_for(r, -16, -14, {"uranium-fuel-cell": 3})); S = power.more_coal(); r.lay(S, "thirteen drills on the coal"); w.want = {}
     w.until(lambda: r.ghosts().get("electric-mining-drill", 0) == 0, "more coal", limit=30 * MIN, hook=g.small); r.go(3 * MIN); r.say(power.state(r)); r.save("s13x")
+def sorties(r, w, g):
+    """Repair packs, then the nests within a hundred tiles, one after another."""
+    w.B.set(0, "repair-pack", 60, secs=90); [w.B.set(q, "rocket", 900, secs=90) for q in (100, 101)]; r.wait(lambda: r.stock("repair-pack") >= 20, "repair packs", every=20 * SEC, limit=15 * MIN)
+    g.hunt(120); r.say(r.lua(open("lab/nests.lua").read())); r.save("s13y")
 def second_quad(r, w):
     """The kit's last requester chest brings the second quad back."""
     if r.stock("requester-chest") > 0: S = Sheet2(); k = quad(S, *NEWQUAD[1], machine="assembling-machine-2"); S.wire(k[0], S.tile(MP, 97, 9)); r.lay(S, "the second quad"); w.benches = [0, 100, 101]
@@ -57,4 +61,5 @@ if __name__ == "__main__":
     armsblock.on_belts(); w.benches = [0, 100, 101]; g_coal()
     if a == "s13r": war(r, w, g); a = "s13w"
     if a == "s13w": light(r, w, g); a = "s13x"
-    if a == "s13x": parts(r, sp, w, g)
+    if a == "s13x": sorties(r, w, g); a = "s13y"
+    if a == "s13y": parts(r, sp, w, g)

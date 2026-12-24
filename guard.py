@@ -39,13 +39,26 @@ class Guard:
         r.say("strike at", nest, len(al), "spawners and worms, rockets", s.rockets(), "health", int(sp.hp())); sp.crew_in(); t0 = r.tick
         while r.tick - t0 < 12 * MIN:
             al = s.around(*nest); hp = sp.hp()
-            if not al or hp < 1000 or s.rockets() < 20: break
+            if not al or hp < 1200 or s.rockets() < 20: break
             p = sp.at(); c = min(al, key=lambda q: (q[0] - p["x"]) ** 2 + (q[1] - p["y"]) ** 2); D = max(1, ((c[0] - p["x"]) ** 2 + (c[1] - p["y"]) ** 2) ** .5)
             if D > 34.5: sp.r.lua(f"local v=game.surfaces.nauvis.find_entities_filtered{{type='spider-vehicle',force='player'}}[1] v.autopilot_destination=nil v.add_autopilot_destination{{{c[0] + (p['x'] - c[0]) / D * 32.5},{c[1] + (p['y'] - c[1]) / D * 32.5}}} rcon.print(1)")
             s.tubes(); r.go(3 * SEC)
         ok = not s.around(*nest); r.say("struck" if ok else "the nest STANDS", nest, "rockets", s.rockets(), "health", int(sp.hp()), "in", (r.tick - t0) // SEC, "s"); s.pause[nest] = r.tick + (0 if ok else 20 * MIN)
-        if sp.hp() < 1000: sp.flee(); sp.fled = False
+        if sp.hp() < 1200: sp.flee(); sp.fled = False
         return ok
+    def heal(s, full=2800, limit=8 * MIN):
+        """At home the house's robots mend the spider with repair packs."""
+        if s.sp.hp() >= full: return True
+        s.sp.crew_in(); s.sp.walk((14, 4)); s.r.wait(lambda: s.sp.hp() >= full, "", every=5 * SEC, limit=limit); return s.sp.hp() >= 2000
+    def hunt(s, minutes=60):
+        """Sortie after sortie, the nest nearest to our things first, home between them to heal and to load, until none is left in reach."""
+        t0 = s.r.tick; s.busy = True; n = 0
+        while s.r.tick - t0 < minutes * MIN and s.shots() > 120:
+            s.small(); f = [q for q in s.foes() if s.pause.get(q, 0) < s.r.tick]
+            if not f or not s.heal(): break
+            q = min(f, key=lambda q: min((q[0] - x) ** 2 + (q[1] - y) ** 2 for x, y in s.sites)); n += s.strike(q)
+            if s.pause.get(q, 0) > s.r.tick: s.pause[q] = s.r.tick + 3 * MIN
+        s.sp.crew_in(); s.sp.walk((14, 4)); s.busy = False; s.r.say("hunt over:", n, "nests struck,", len(s.foes()), "spawners left in reach, rockets", s.shots()); return n
     posts = None
     def home(s):
         """The posts round home: what fell is laid again, and the robots build it."""
@@ -62,12 +75,7 @@ class Guard:
         s.busy = True; s.last = s.r.tick; p = power.state(s.r); defence.fill(s.r); s.home(); pits(s.r); arms(s.r); armsblock.feed(s.r)
         if p["low"] or p["heat"] < 510 and not s.coal: s.r.say("LIGHTS LOW", p)
         try:
-            done = False
-            for _ in range(8):
-                f = [n for n in s.foes() if s.pause.get(n, 0) < s.r.tick]
-                if s.sp.hp() < 1500 or s.rockets() + s.r.stock("rocket") < 150: break
-                s.strike(min(f, key=lambda n: (n[0] - 60) ** 2 + (n[1] - 10) ** 2)); done = True
-            if done: s.sp.walk((14, 4))
+            if s.foes() and s.shots() > 200: s.hunt(40); s.busy = True
             n = sum(len(lost(s.r, S)) for S in s.drawn()) + len(asked(s.r)[1]) // 4; low = rounds(s.r)
             if n > 3 or low >= 6: mend(s.r, s.w, s.sp, s.sheets, s.road, limit=30 * MIN)
         finally: s.busy = False; s.last = s.r.tick
