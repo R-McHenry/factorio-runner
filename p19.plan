@@ -1,8 +1,8 @@
 # Robin is built in one go and flies; at home the third freighter, Swift, gets her parts and the seat on Vulcanus; on Nauvis the silo's works
 from p18
 game --file lua/ask.lua hub=robin ice=50:50
-game --file lua/freighter_floor.lua name=robin
-paste out/freighter.fkp @0,0 ghosts on platform-2
+game --file lua/wren_floor.lua name=robin
+paste out/wren.fkp @0,0 ghosts on platform-2
 on helm repeat 2m when time < 200h do game --file lua/helm.lua name=robin -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
 on way repeat 1m when time < 200h do game --file lua/where.lua
 on leave repeat 1m when time < 200h do game --file lua/depart.lua name=robin to=nauvis firearm-magazine=600 ice=20 ghosts=0
