@@ -15,13 +15,18 @@ on keep repeat 30s when alert no-research do research TECHS
     paste out/job_asm2.fkp @0,0 ghosts
     paste out/job_jack.fkp @0,0 ghosts
     paste out/job_refinery.fkp @0,0 ghosts
-    when made pumpjack >= 3
+    when made pumpjack >= 3 and made oil-refinery >= 2
     paste out/crude.fkp @0,0 ghosts
     paste out/gas.fkp @0,0 ghosts
     paste out/redc.fkp @0,0 ghosts
     paste out/blue1.fkp @0,0 ghosts
     swap R4 E job_tank
-    when made assembling-machine-2 >= 12
+    swap R4 S job_ptg
+    when made assembling-machine-2 >= 14
+    upgrade @39,11 assembling-machine-1 assembling-machine-2
+    upgrade @42,14 assembling-machine-1 assembling-machine-2
+    upgrade @39,17 assembling-machine-1 assembling-machine-2
+    upgrade @36,14 assembling-machine-1 assembling-machine-2
     when research oil-processing
     swap R4 W job_chem
     paste out/sulfur.fkp @0,0 ghosts

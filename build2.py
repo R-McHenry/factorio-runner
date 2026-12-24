@@ -217,7 +217,7 @@ for q_ in ('crude', 'sulfur', 'plastic'): W.autopole(q_)
 RC, B1 = (45, 20), (45, 8)
 g = 'redc'
 frame(g, RC, copper_cable=120, electronic_circuit=60, plastic_bar=60)
-for d in 'WNES': site(g, *RC, d, 'advanced-circuit', 300, mach='assembling-machine-2', inn='fast-inserter', out='passive-provider-chest')
+for d in 'WNES': site(g, *RC, d, 'advanced-circuit', 300, mach='assembling-machine-2', inn='fast-inserter', out='active-provider-chest' if d == 'E' else 'passive-provider-chest')
 g = 'blue1'
 frame(g, B1, sulfur=20, advanced_circuit=60, engine_unit=30, steel_plate=30, iron_gear_wheel=30, pipe=40)
 for d, r in (('W', 'engine-unit'), ('N', 'chemical-science-pack'), ('S', 'chemical-science-pack'), ('E', 'engine-unit')): site(g, *B1, d, r, 60, mach='assembling-machine-2')
@@ -225,10 +225,10 @@ W.autopole('redc'); W.autopole('blue1')
 
 
 import re
-TECHS = '''logistic-science-pack fast-inserter steel-processing automation-2 electric-energy-distribution-1 logistics fluid-handling engine oil-gathering
- oil-processing plastics advanced-circuit sulfur-processing chemical-science-pack advanced-material-processing research-speed-1 concrete flammables battery research-speed-2
- modules advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics advanced-material-processing-2 low-density-structure processing-unit rocket-fuel
- worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 mining-productivity-1 research-speed-3 rocket-silo'''.split()
+TECHS = '''logistic-science-pack fast-inserter steel-processing automation-2 logistics electric-energy-distribution-1 fluid-handling engine oil-gathering
+ oil-processing plastics advanced-circuit sulfur-processing chemical-science-pack advanced-material-processing concrete flammables battery
+ advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel advanced-material-processing-2
+ rocket-silo research-speed-1 worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 research-speed-2 mining-productivity-1 research-speed-3 modules'''.split()
 def expand(text):
     """plan shorthand: `swap R1 W job` = order out that side's hands and machine and paste the new one"""
     out = []
