@@ -36,8 +36,12 @@ def ring21(r):
 def fire(r, sp, w, g):
     tidy(r); w.want = {"military-science-pack": 60, "storage-chest": 8, "pipe-to-ground": 20}; w.until(lambda: r.known("flamethrower"), "flamethrower turrets known", limit=150 * MIN, hook=HOOK(g)); r.save("s21a")
 def lay21(r, sp, w, g):
-    S = ring21(r); need = Counter(bill(S)); r.say("the ring of fire wants", dict(need)); w.want = {**need, "military-science-pack": 60, "laser-turret": 6}
-    r.lay(S, "the ring of fire"); w.until(lambda: not {k: v for k, v in bill_of_ghosts(r, -75, -60, 215, 100).items() if k in need}, "the ring burns", limit=150 * MIN, hook=HOOK(g)); r.save("s21b")
+    """The pipe first, whole: a turret that has no crude is a wall that bites nobody."""
+    S = ring21(r) if r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name=\"flamethrower-turret\"})") == "0" else None
+    if S: r.say("the ring of fire wants", dict(bill(S))); r.lay(S, "the ring of fire")
+    left = lambda: {k: v for k, v in bill_of_ghosts(r, -75, -60, 215, 100).items() if k in ("pipe", "pipe-to-ground", "flamethrower-turret")}
+    w.want = {k: v for k, v in left().items() if k != "flamethrower-turret"}; w.until(lambda: not any(k[:4] == "pipe" for k in left()), "the pipe is whole", limit=60 * MIN, hook=HOOK(g))
+    w.want = {**left(), "military-science-pack": 60, "laser-turret": 6}; w.until(lambda: not left(), "the ring burns", limit=100 * MIN, hook=HOOK(g)); r.save("s21b")
 if __name__ == "__main__":
     r, sp, w, g = begin21(sys.argv[1]); a = sys.argv[2]
     if a == "fire": fire(r, sp, w, g); a = "ring"
