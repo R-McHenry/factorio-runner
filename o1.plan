@@ -41,8 +41,6 @@ from start
   paste out/m_stone-furnace.fkp @0,0 ghosts
   when made assembling-machine-1 >= 7
   paste out/m_red2.fkp @0,0 ghosts
-  when made assembling-machine-1 >= 8
-  paste out/m_splitter.fkp @0,0 ghosts
   save o1
   at +5m
   save o1b

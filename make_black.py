@@ -1,0 +1,19 @@
+"""Ring 3, "black": stone field, coal field, and west to the ends of the other rings, where hands lift coal and stone across."""
+from make_core import *
+K = Ring(L, "black")
+KW, KE, KT, KU, KL, KX = 54, 60, -23, 73, 88, -5
+K.run([(KW, KT), (KE, KT), (KE, KL), (KX, KL), (KX, KU), (KW, KU)], reader=(KW, 20))
+kwo = ((KW, 0), S, W); kwi = ((KW, 0), S, E); keo = ((KE, 0), S, E); kei = ((KE, 0), S, W)
+for y in range(-22, 63, 7): K.pole(KW + 3 if y > -4 else KE + 1, y)
+K.l.line((46, 47), (57, 48), "black", tag="line")
+for p in (-22, -15, -8):
+    for u in (p + 2, p + 5): 
+        if u < -5: K.drill(kei, u, "stone", 260); K.drill(keo, u, "stone", 260)
+for p in (41, 48, 55):
+    for u in (p + 2, p + 5): K.drill(kwi, u, "coal", 620)
+# across to the core: hands counted by the core's own ring
+R.hand(-6, 74, "E", "fast-inserter", items=["coal"], limit=("coal", 100), tag="link"); R.hand(-6, 76, "E", "fast-inserter", items=["coal"], limit=("coal", 100), tag="link"); R.hand(-6, 77, "E", "fast-inserter", items=["stone"], limit=("stone", 40), tag="link")
+if __name__ == "__main__":
+    from fk.api import read_terrain
+    g = read_terrain(HERE + "/ground.txt"); L.wire_up(); L.powered(); L.check(g.blocking()); R.report(); K.report()
+    print(dict(L.write("black")))

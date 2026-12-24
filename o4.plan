@@ -1,0 +1,9 @@
+# O4: the black ring: coal and stone by belt
+from o3
+[ paste out/black.fkp @0,0 ghosts
+  at +20m
+  save o4
+  stop
+]
+on keep repeat 1m when alert no-research do research logistics-2 engine fluid-handling military military-2 oil-gathering steel-axe
+end +40m

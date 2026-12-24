@@ -7,7 +7,6 @@ from o1b
   at +2m
   paste out/m_green1.fkp @0,0 ghosts
   paste out/m_green2.fkp @0,0 ghosts
-  paste out/m_underground-belt.fkp @0,0 ghosts
   paste out/m_lab.fkp @0,0 ghosts
   paste out/m_red3.fkp @0,0 ghosts
   paste out/m_green3.fkp @0,0 ghosts
@@ -18,5 +17,5 @@ from o1b
   stop
 ]
 research logistic-science-pack steel-processing fast-inserter gun-turret stone-wall
-on keep repeat 1m when alert no-research do research logistic-science-pack steel-processing fast-inserter automation-2 advanced-material-processing electric-energy-distribution-1 military
+on keep repeat 1m when alert no-research do research logistics-2 engine fluid-handling logistic-science-pack steel-processing fast-inserter automation-2 advanced-material-processing electric-energy-distribution-1 military
 end +40m

@@ -1,0 +1,15 @@
+# O3: steel, medium poles and fast inserters on the core ring
+from o2
+[ decon -26,73,-16,74
+  decon -15,73,-15,74
+  at +20s
+  paste out/core_b.fkp @0,0 ghosts
+  paste out/m_iron-stick.fkp @0,0 ghosts
+  paste out/m_medium-electric-pole.fkp @0,0 ghosts
+  paste out/m_fast-inserter.fkp @0,0 ghosts
+  at +15m
+  save o3
+  stop
+]
+on keep repeat 1m when alert no-research do research logistics-2 engine fluid-handling military military-2 oil-gathering
+end +40m
