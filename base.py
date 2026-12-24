@@ -311,3 +311,11 @@ S7=[port_moved,lambda:(redcirc(),w.poles(SP)),lambda:(blue(),w.poles(SP))]
 S6=[lambda:(oil(),w.poles(SP))]
 S5=[lambda:(port6(),w.poles(SP),bricks2(),w.poles(SP)),lambda:(steel(),w.poles(SP))]
 PRE=[S4,S5,S6,S7]
+def copper2():
+    """two more lines on the copper field, one onto each lane of the ore belt"""
+    w.begin('copper2')
+    mine(25,pitch(-58,6),E,-58,-39,'copper-ore'); w.b(-38,25,S,7)
+    mine(39,pitch(-49,4),E,-49,-36,'copper-ore'); w.b(-35,39,N,7)
+    w.ins(157,12,S); w.put('iron-chest',157,13); PULL.append((157,13,'advanced-circuit'))
+S8=[lambda:(copper2(),w.poles(SP))]
+PRE.append(S8)
