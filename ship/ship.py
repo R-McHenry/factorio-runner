@@ -96,7 +96,8 @@ def works(h):
     P["ox"] = made(h, "chemical-plant", -9, -4, "advanced-thruster-oxidizer", [(P3, 3)]); h.hand(-8, -1, N, ("iron-ore", "calcite"), name="bulk-inserter")
     P["fu"] = made(h, "chemical-plant", -9, 2, "advanced-thruster-fuel", [(P3, 3)]); h.hand(-8, 1, S, ("carbon", "calcite"), name="bulk-inserter")
     for y, a in ((-3, "iron-ore"), (3, "carbon")): h.hand(-5, y, W, (a, "calcite"), name="long-handed-inserter")      # both also straight from the store
-    h.put("cargo-bay", -6, -8); h.put("cargo-bay", -10, -10)          # bays lie on a grid of two
+    h.put("cargo-bay", -6, -8); h.put("cargo-bay", -10, -10); [h.put("cargo-bay", x, y) for x, y in ((-6, -12), (-6, -16), (-10, -16))]      # spares decide how long it lives
+            # bays lie on a grid of two
     # ---- water, coal, explosives (east). Seven beacons round the explosives plant; it gives south, onto a belt that swaps lanes at y 7
     P["ice"] = made(h, "chemical-plant", 2, -8, "ice-melting", [(P3, 3)]); h.hand(3, -5, N, "ice"); beacon(h, 6, -7); beacon(h, 9, -7); beacon(h, 12, -7)
     P["exp"] = made(h, "cryogenic-plant", 5, -4, "explosives", [(P3, 8)], E); h.hand(4, -1, E, "sulfur")
@@ -159,7 +160,7 @@ def lines(h, P, y0, n, order):
                 cold=lambda: (h.join("cold", P["cool"]["cold"], *P["cold"], box=(-24, 25, 27, y0 - 1)), h.join("cold", P["barrel"], box=(-24, 25, 27, y0 - 1))), hot=lambda: h.join("hot", *P["hot"], P["cool"]["hot"], box=(-24, 23, 27, y0 - 1)))
     for k in order: todo[k]()
 def build(n, y0, order):
-    h = Hull("Dart"); bow(h, -25, 24, -27); P = works(h)
+    h = Hull("Dart"); bow(h, -25, 24, -31); P = works(h)
     for f in ("fuel", "ox"):                             # the chemical plants' side of the pumps is a net of its own
         for q in P["fu" if f == "fuel" else "ox"][f]: h.port[q] = f + "0"
     lines(h, P, y0, n, order); h.put("substation", 0, 10); h.power(); h.bridge(); h.fill(); return h
