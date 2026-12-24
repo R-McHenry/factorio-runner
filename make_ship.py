@@ -208,13 +208,13 @@ class Spine:
 NBILL = {"iron-plate": 160, "copper-plate": 80, "steel-plate": 20, "iron-gear-wheel": 40, "copper-cable": 40, "electronic-circuit": 40, "advanced-circuit": 14, "pipe": 8, "iron-stick": 6, "plastic-bar": 20, "coal": 40, "sulfur": 30,
          "carbon": 110, "ice": 40, "calcite": 10, "stone-brick": 5, "stone": 3, "battery": 4, "processing-unit": 6, "engine-unit": 4, "electric-engine-unit": 4, "low-density-structure": 6, "inserter": 14, "transport-belt": 14,
          "automation-science-pack": 8, "logistic-science-pack": 8, "chemical-science-pack": 8, "space-science-pack": 8, "production-science-pack": 8, "utility-science-pack": 8, "military-science-pack": 8}
-MORE = {"assembling-machine-1": 1, "electric-furnace": 1, "productivity-module": 2, "rail": 12, "flying-robot-frame": 1, "stone-wall": 2, "grenade": 1, "firearm-magazine": 4, "piercing-rounds-magazine": 1, "fast-inserter": 1}
+MORE = {"assembling-machine-1": 1, "electric-furnace": 1, "productivity-module": 2, "rail": 12, "flying-robot-frame": 1, "stone-wall": 2, "grenade": 1, "firearm-magazine": 4, "piercing-rounds-magazine": 1, "fast-inserter": 1, "underground-belt": 2}
 SBILL = {"iron-ore": 90, "copper-ore": 45, "iron-plate": 60}
 CHUNK = {"metallic-asteroid-chunk": 18, "carbonic-asteroid-chunk": 16, "oxide-asteroid-chunk": 10}
 OVER = {"iron-ore": 300, "copper-ore": 150, "iron-plate": 600, "copper-plate": 400, "carbon": 500, "sulfur": 200, "ice": 300, "calcite": 150}
 # what the free builder keeps in the hub, by stage; it makes the first of these (in the game's order) that is short
-BUILD1 = {"lab": 4}
-BUILD2 = {"inserter": 30, "transport-belt": 40, "assembling-machine-1": 4, "pipe": 60}
+BUILD1 = {"lab": 4, "pipe": 60, "bulk-inserter": 4}
+BUILD2 = {"inserter": 30, "transport-belt": 40, "assembling-machine-1": 4}
 
 
 ROWS = {W: [16, 6, -4, -14, -24, -34], E: [36, 26, 16, 6, -4, -14, -24, -34]}
