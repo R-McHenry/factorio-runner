@@ -2198,7 +2198,7 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   recipe @30,69 biochamber rocket-fuel-from-jelly
   game --file lua/turn.lua at=30,69 dir=0
   game --file lua/cap.lua at=31,64 item=jellynut n=300 above=1
-  game --file lua/cap.lua at=28,69 item=jellynut n=60 above=1
+  game --file lua/cap.lua at=28,69 item=bioflux n=30 above=1
   paste out/steel2.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   game --file lua/cap.lua at=20,98 item=stone-brick n=100
@@ -2228,6 +2228,7 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   game --file lua/upgrade.lua to=steel-furnace 49,92 51,92 53,92 55,92
   when have electric-engine-unit >= 230 and have processing-unit >= 200 and have concrete >= 1000 and have steel-plate >= 1050 and have iron-gear-wheel >= 150
+  when have steel-plate >= 1000 and have processing-unit >= 200 and have electric-engine-unit >= 200 and have pipe >= 100 and have concrete >= 1000
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s

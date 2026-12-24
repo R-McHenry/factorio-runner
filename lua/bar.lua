@@ -1,0 +1,2 @@
+-- at=X,Y slots=N: the chest on that cell takes goods in its first N slots only (the red bar of its window)
+local x,y=ARGS.kv.at:match("(-?%d+),(-?%d+)") for _,e in pairs(game.surfaces.gleba.find_entities_filtered{type={"container","logistic-container"},position={x+0.5,y+0.5},radius=0.4}) do e.get_inventory(1).set_bar(tonumber(ARGS.kv.slots)+1) rcon.print(e.name.." limited to "..ARGS.kv.slots) end

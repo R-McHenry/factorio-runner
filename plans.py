@@ -133,11 +133,11 @@ H8 = float(os.environ.get("H8", "5"))
 plan("s8", "s7", stage8(H8), f"{int(H8 * 60)}m")
 
 ROT = ["on rot repeat 5m when time >= 1m do game --file lua/rot.lua n=250"]
-FUELUP = ["  recipe @30,69 biochamber rocket-fuel-from-jelly", G("turn.lua at=30,69 dir=0"), G("cap.lua at=31,64 item=jellynut n=300 above=1"), G("cap.lua at=28,69 item=jellynut n=60 above=1")]
+FUELUP = ["  recipe @30,69 biochamber rocket-fuel-from-jelly", G("turn.lua at=30,69 dir=0"), G("cap.lua at=31,64 item=jellynut n=300 above=1"), G("cap.lua at=28,69 item=bioflux n=30 above=1")]
 STEELUP = paste("steel2") + [G("cap.lua at=20,98 item=stone-brick n=100"), G("cap.lua at=20,100 item=stone-brick n=100"), "  carry stone 50 in @19,98", "  carry stone 50 in @19,100", "  when have stone-brick >= 45", "  carry stone 50 in @19,98", "  carry stone 50 in @19,100", "  when have stone-brick >= 70"] + mk("steel-furnace", 4, steel_plate=30, stone_brick=40) + GEARS() + [G("upgrade.lua to=steel-furnace 49,92 51,92 53,92 55,92")]
 def mkx(item, n, wait, **per):
     """N of an item out of exactly N times its goods: laid in the chest while no hand stands, then the asking ends, then the hand. (With a standing order the machine loads two more crafts, and the next recipe destroys them.)"""
-    return ["  when robots construction idle >= 15", "  decon 49,95,49,95", "  at +30s"] + ask(50, 95, **{k: v * n for k, v in per.items()}) + [f"  at +{wait}m"] + ask(50, 95, stone=1) + [f"  recipe @47,95 assembling-machine-1 {item}", G(f"cap.lua at=47,97 item={item} n=999")] + rehand(49, 95, "E") + [f"  when have {item} >= {n}"]
+    return ["  when " + " and ".join(f"have {k.replace('_', '-')} >= {v * n}" for k, v in per.items()), "  when robots construction idle >= 15", "  decon 49,95,49,95", "  at +30s"] + ask(50, 95, **{k: v * n for k, v in per.items()}) + [f"  at +{wait}m"] + ask(50, 95, stone=1) + [f"  recipe @47,95 assembling-machine-1 {item}", G(f"cap.lua at=47,97 item={item} n=999")] + rehand(49, 95, "E") + [f"  when have {item} >= {n}"]
 def stage9(hours):
     return [FEED, CHEM, ROT, ["request @60,95 requester-chest iron-plate=50 iron-gear-wheel=30 electronic-circuit=30 transport-belt=8 steel-plate=10 pipe=20"],
     block("packs laid by", ["  when built sm", "  decon 58,76,58,76", "  paste out/packs.fkp @0,0 ghosts"]), [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)],
@@ -156,13 +156,13 @@ def stage9b(hours):      # goes on from t3: everything stands but the silo
 def stage10(hours):      # real: the platform's goods, the flights, the pad, the packs down, the labs
     return [FEED, CHEM, ROT, [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)] + ["on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65"],
     block("the jellynut round", courier(int(hours * 60 / 6.9))),
-    [G("cap.lua at=55,46 item=space-platform-foundation n=300").strip(), G("cap.lua at=51,49 item=space-platform-foundation n=300").strip()],
-    ["request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20"],
+    [G("cap.lua at=55,46 item=space-platform-foundation n=300").strip(), G("cap.lua at=51,49 item=space-platform-foundation n=300").strip(), G("cap.lua at=28,69 item=bioflux n=30 above=1").strip()],
+    [G("bar.lua at=52,49 slots=1").strip(), G("take.lua item=steel-plate box=52,49,52,49").strip(), "request @60,105 requester-chest copper-plate=100"],
     block("panels need a technology: packs laid into the labs", [G("front.lua solar-energy"), G("labs.lua automation-science-pack=252 logistic-science-pack=252"), "  at +12m", G("labs.lua automation-science-pack=90 logistic-science-pack=90")]),
     block("goods for the platform", [G("cap.lua at=20,98 item=stone-brick n=60"), "  carry stone 50 in @19,98"], mkx("cargo-landing-pad", 1, 5, steel_plate=25, processing_unit=10, concrete=200), paste("pad", "pa"),
         mkx("assembling-machine-1", 3, 3, iron_plate=9, iron_gear_wheel=5, electronic_circuit=3), mkx("assembling-machine-2", 3, 3, assembling_machine_1=1, iron_gear_wheel=5, electronic_circuit=3, steel_plate=2),
         mkx("iron-stick", 48, 1, iron_plate=1), mkx("medium-electric-pole", 12, 3, iron_stick=4, steel_plate=2, copper_cable=2), mkx("gun-turret", 6, 3, iron_gear_wheel=10, copper_plate=10, iron_plate=20), GEARS(), ["  when have stone-brick >= 20"], mkx("electric-furnace", 2, 3, steel_plate=10, advanced_circuit=5, stone_brick=10),
-        mkx("space-platform-starter-pack", 1, 4, steel_plate=20, processing_unit=20, space_platform_foundation=60), ["  when research solar-energy"], mkx("solar-panel", 8, 5, copper_plate=5, steel_plate=5, electronic_circuit=15), GEARS(),
+        mkx("space-platform-starter-pack", 1, 4, steel_plate=20, processing_unit=20, space_platform_foundation=60), ["  when research solar-energy"], mkx("solar-panel", 8, 5, copper_plate=5, steel_plate=5, electronic_circuit=15), GEARS(), ["  request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20"],
         ["  when research space-platform"], mkx("asteroid-collector", 3, 4, processing_unit=5, electric_engine_unit=8, low_density_structure=20), mkx("crusher", 4, 4, steel_plate=10, electric_engine_unit=10, low_density_structure=20), GEARS()),
     ["on sup repeat 30s when made space-platform-starter-pack >= 1 do " + G("supply.lua").strip(), "on wir repeat 1m when research space-platform do " + G("wireup.lua surface=platform-1").strip(), "on col repeat 1m when research space-platform do " + G("collect.lua -3=carbonic+oxide 2=metallic").strip()],
     block("the platform's layouts", ["  when research space-platform", "  at +1m"], PASTE),
