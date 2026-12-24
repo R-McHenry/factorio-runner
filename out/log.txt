@@ -3509,3 +3509,170 @@
 10:36:34  bench 0: electronic-circuit -> iron-gear-wheel, up to 152
 10:38:34  bench 1: iron-gear-wheel -> electronic-circuit, up to 202
 10:38:34  bench 0: iron-gear-wheel -> electronic-circuit, up to 202
+11:33:54  GAVE UP the works needs {} ghosts {'_': 1, 'requester-chest': 1, 'piercing-rounds-magazine': 20}
+11:33:54  {'_': 1, 'requester-chest': 1}
+11:33:54  wire medium-electric-pole{x = 130.5, y = 14.5} big-electric-pole{x = 137, y = 23} false
+11:33:54  wire no pole
+11:33:54  saved s10a
+10:20:33  bench 5: copper-cable -> advanced-circuit, up to 103
+10:20:33  bench 3: copper-cable -> engine-unit, up to 82
+10:20:33  bench 2: electronic-circuit -> copper-cable, up to 1373
+10:20:33  bench 1: electronic-circuit -> electronic-circuit, up to 471
+10:20:33  bench 0: train-stop -> gun-turret, up to 62
+10:20:33  strike at (320, 68) 9 foes from (312, 48)
+10:28:34  spider: asked 1
+10:31:04  ok: spider loaded
+10:31:31  lay stand 0 at 310,43 import 0 entities 12 ghosts 12 revived 0 bad 0
+10:32:16    left 9 health 1947
+10:32:19  lay stand 1 at 314,54 import 0 entities 12 ghosts 12 revived 0 bad 0
+10:33:05    left 6 health 1947
+10:33:08  lay stand 2 at 321,64 import 0 entities 12 ghosts 12 revived 0 bad 0
+10:33:49    left 4 health 1893
+10:33:52  lay stand 3 at 324,69 import 0 entities 12 ghosts 12 revived 0 bad 0
+10:35:09  struck (320, 68)
+10:35:09  strike at (497, -201) 7 foes from (510, -147)
+10:37:56  spider: asked 1
+10:41:26  ok: spider loaded
+10:42:11  lay stand 0 at 509,-159 import 0 entities 12 ghosts 8 revived 0 bad 0
+10:42:11    REFUSED by the ground: 4 [('gun-turret', 504, -157, 0), ('gun-turret', 506, -157, 0), ('gun-turret', 508, -157, 0), ('gun-turret', 510, -157, 0)]
+10:42:46    left 7 health 1828
+10:42:49  lay stand 1 at 508,-171 import 0 entities 12 ghosts 12 revived 0 bad 0
+10:43:39  GAVE UP waiting: 
+10:44:04    left 3 health 1256
+10:44:07  lay stand 2 at 508,-176 import 0 entities 12 ghosts 12 revived 0 bad 0
+10:44:57  GAVE UP waiting: 
+10:45:22    left 3 health 846
+10:45:25  lay stand 3 at 508,-176 import 0 entities 12 ghosts 0 revived 0 bad 0
+10:46:15  GAVE UP waiting: 
+10:46:40    left 3 health 478
+10:46:43  lay stand 4 at 508,-176 import 0 entities 12 ghosts 0 revived 0 bad 0
+10:47:33  GAVE UP waiting: 
+10:47:58    left 3 health 46
+10:48:01  lay stand 5 at 508,-176 import 0 entities 12 ghosts 0 revived 0 bad 0
+10:48:51  GAVE UP waiting: 
+10:49:16    left 3 health GONE
+10:20:33  bench 5: copper-cable -> advanced-circuit, up to 103
+10:20:33  bench 3: copper-cable -> engine-unit, up to 82
+10:20:33  bench 2: electronic-circuit -> copper-cable, up to 1373
+10:20:33  bench 1: electronic-circuit -> electronic-circuit, up to 471
+10:20:33  bench 0: train-stop -> gun-turret, up to 62
+10:20:33  strike at (320, 68) 9 foes from (312, 48)
+10:28:34  spider: asked 1
+10:31:04  ok: spider loaded
+10:31:31  lay stand 0 at 310,43 import 0 entities 12 ghosts 12 revived 0 bad 0
+10:32:16    left 9 health 1947
+10:32:19  lay stand 1 at 314,54 import 0 entities 12 ghosts 12 revived 0 bad 0
+10:33:05    left 6 health 1947
+10:33:08  lay stand 2 at 321,64 import 0 entities 12 ghosts 12 revived 0 bad 0
+10:33:49    left 4 health 1893
+10:33:52  lay stand 3 at 324,69 import 0 entities 12 ghosts 12 revived 0 bad 0
+10:35:09  struck (320, 68)
+10:35:09  town 1 lacks 1 {'transport-belt': 1}
+10:35:09  lay town 1 import 0 entities 1477 ghosts 0 revived 0 bad 0
+10:35:09    REFUSED by the ground: 1 [('transport-belt', 200.5, 57.5, 4)]
+10:35:09  turrets ask for rounds: 0
+10:35:09  to bring {'piercing-rounds-magazine': 108}
+10:35:09  ok: parts to mend
+10:35:33  spider: asked 1
+10:35:33  ok: spider loaded
+10:37:59  after mending {}
+10:38:39  bench 5: advanced-circuit -> piercing-rounds-magazine, up to 902
+10:38:39  bench 3: engine-unit -> piercing-rounds-magazine, up to 902
+10:38:39  bench 2: copper-cable -> chemical-science-pack, up to 43
+10:38:39  bench 1: electronic-circuit -> iron-gear-wheel, up to 396
+10:38:39  bench 0: gun-turret -> underground-belt, up to 42
+10:39:19  bench 5: piercing-rounds-magazine -> gun-turret, up to 62
+10:39:19  bench 0: underground-belt -> advanced-circuit, up to 102
+10:39:59  bench 5: gun-turret -> engine-unit, up to 82
+10:40:39  bench 0: advanced-circuit -> gun-turret, up to 62
+10:41:59  bench 5: engine-unit -> advanced-circuit, up to 102
+10:42:39  bench 0: gun-turret -> engine-unit, up to 82
+10:44:39  bench 1: iron-gear-wheel -> gun-turret, up to 62
+10:45:19  bench 1: gun-turret -> iron-gear-wheel, up to 345
+10:45:59  bench 1: iron-gear-wheel -> gun-turret, up to 62
+10:46:39  bench 1: gun-turret -> iron-gear-wheel, up to 333
+10:47:19  bench 1: iron-gear-wheel -> gun-turret, up to 62
+10:47:59  bench 1: gun-turret -> iron-gear-wheel, up to 323
+10:48:39  bench 1: iron-gear-wheel -> gun-turret, up to 62
+10:49:19  bench 5: advanced-circuit -> iron-gear-wheel, up to 311
+10:49:59  bench 1: gun-turret -> advanced-circuit, up to 99
+10:50:39  bench 5: iron-gear-wheel -> assembling-machine-2, up to 21
+10:51:19  bench 5: assembling-machine-2 -> piercing-rounds-magazine, up to 917
+10:51:19  bench 1: advanced-circuit -> iron-gear-wheel, up to 291
+10:51:19  bench 0: engine-unit -> electronic-circuit, up to 274
+10:51:59  bench 5: piercing-rounds-magazine -> gun-turret, up to 62
+10:51:59  bench 1: iron-gear-wheel -> assembling-machine-1, up to 14
+10:51:59  bench 0: electronic-circuit -> long-handed-inserter, up to 26
+10:52:39  bench 5: gun-turret -> iron-gear-wheel, up to 217
+10:52:39  bench 1: assembling-machine-1 -> electronic-circuit, up to 241
+10:52:39  bench 0: long-handed-inserter -> assembling-machine-2, up to 20
+10:53:19  bench 0: assembling-machine-2 -> assembling-machine-1, up to 15
+10:53:59  bench 0: assembling-machine-1 -> piercing-rounds-magazine, up to 917
+10:54:39  bench 5: iron-gear-wheel -> assembling-machine-2, up to 20
+10:54:39  bench 1: electronic-circuit -> assembling-machine-1, up to 14
+10:55:19  bench 5: assembling-machine-2 -> iron-gear-wheel, up to 232
+10:55:59  bench 1: assembling-machine-1 -> electronic-circuit, up to 226
+10:56:39  bench 5: iron-gear-wheel -> piercing-rounds-magazine, up to 941
+10:56:39  bench 1: electronic-circuit -> assembling-machine-2, up to 20
+10:57:19  bench 5: piercing-rounds-magazine -> iron-gear-wheel, up to 202
+10:57:19  bench 3: piercing-rounds-magazine -> electronic-circuit, up to 232
+10:57:19  bench 1: assembling-machine-2 -> assembling-machine-1, up to 8
+10:57:59  bench 1: assembling-machine-1 -> copper-cable, up to 430
+10:58:39  bench 5: iron-gear-wheel -> piercing-rounds-magazine, up to 941
+10:58:39  bench 3: electronic-circuit -> piercing-rounds-magazine, up to 941
+10:58:39  bench 1: copper-cable -> assembling-machine-2, up to 20
+10:59:19  bench 5: piercing-rounds-magazine -> iron-gear-wheel, up to 193
+10:59:19  bench 1: assembling-machine-2 -> electronic-circuit, up to 226
+10:59:59  bench 5: iron-gear-wheel -> piercing-rounds-magazine, up to 941
+10:59:59  bench 1: electronic-circuit -> assembling-machine-2, up to 20
+11:00:39  bench 5: piercing-rounds-magazine -> iron-gear-wheel, up to 174
+11:00:39  bench 2: chemical-science-pack -> electronic-circuit, up to 216
+11:00:39  bench 1: assembling-machine-2 -> advanced-circuit, up to 42
+11:01:19  bench 0: piercing-rounds-magazine -> piercing-rounds-magazine, up to 941
+11:01:19  bench 5: iron-gear-wheel -> piercing-rounds-magazine, up to 941
+11:01:19  bench 2: electronic-circuit -> piercing-rounds-magazine, up to 941
+11:01:19  bench 1: advanced-circuit -> assembling-machine-2, up to 20
+11:01:59  bench 5: piercing-rounds-magazine -> iron-gear-wheel, up to 162
+11:01:59  bench 3: piercing-rounds-magazine -> iron-gear-wheel, up to 162
+11:01:59  bench 2: piercing-rounds-magazine -> electronic-circuit, up to 208
+11:01:59  bench 1: assembling-machine-2 -> electronic-circuit, up to 208
+11:01:59  bench 0: piercing-rounds-magazine -> assembling-machine-1, up to 4
+11:02:39  bench 2: electronic-circuit -> piercing-rounds-magazine, up to 946
+11:02:39  bench 0: assembling-machine-1 -> assembling-machine-2, up to 20
+11:03:19  ok: parts for the works
+11:04:42  ok: a depot lifted
+11:05:22  paste out/blue.fkp
+11:05:22  lay the works on the line import 0 entities 84 ghosts 83 revived 0 bad 0
+11:08:30  GAVE UP waiting: 
+11:08:30  lay 1 splitters import 0 entities 1 ghosts 1 revived 0 bad 0
+11:08:30  bench 1: electronic-circuit -> copper-cable, up to 387
+11:08:30  bench 0: assembling-machine-2 -> medium-electric-pole, up to 34
+11:08:30  town 1 lacks 1 {'transport-belt': 1}
+11:08:30  lay town 1 import 0 entities 1477 ghosts 0 revived 0 bad 0
+11:08:30    REFUSED by the ground: 1 [('transport-belt', 200.5, 57.5, 4)]
+11:08:30  town 2 lacks 29 {'big-electric-pole': 1, 'electric-mining-drill': 5, 'medium-electric-pole': 1, 'splitter': 1, 'transport-belt': 21}
+11:08:30  lay town 2 import 0 entities 1596 ghosts 29 revived 0 bad 0
+11:08:30  turrets ask for rounds: 0
+11:08:30  to bring {'big-electric-pole': 1, 'electric-mining-drill': 5, 'transport-belt': 21, 'medium-electric-pole': 1, 'splitter': 1, 'piercing-rounds-magazine': 531}
+11:08:30  ok: parts to mend
+11:08:33  spider: asked 1
+11:10:53  ok: spider loaded
+11:15:15  after mending {}
+11:21:15  town 1 lacks 2 {'transport-belt': 2}
+11:21:15  lay town 1 import 0 entities 1477 ghosts 0 revived 0 bad 0
+11:21:15    REFUSED by the ground: 2 [('transport-belt', 154.5, 8.5, 0), ('transport-belt', 200.5, 57.5, 4)]
+11:21:15  town 2 lacks 38 {'electric-mining-drill': 10, 'medium-electric-pole': 3, 'transport-belt': 25}
+11:21:15  lay town 2 import 0 entities 1596 ghosts 38 revived 0 bad 0
+11:21:15  turrets ask for rounds: 0
+11:21:15  to bring {'electric-mining-drill': 10, 'transport-belt': 25, 'medium-electric-pole': 3, 'piercing-rounds-magazine': 525}
+11:21:15  bench 1: copper-cable -> piercing-rounds-magazine, up to 527
+11:21:15  bench 0: medium-electric-pole -> piercing-rounds-magazine, up to 527
+11:25:15  ok: parts to mend
+11:25:18  spider: asked 1
+11:26:58  ok: spider loaded
+11:31:07  after mending {}
+11:37:47  ok: the works
+11:37:47  {'_': 0}
+11:37:47  wire medium-electric-pole{x = 130.5, y = 14.5} big-electric-pole{x = 137, y = 23} false
+11:37:47  wire no pole
+11:37:47  saved s10a
