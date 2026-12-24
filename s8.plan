@@ -2398,6 +2398,7 @@ research flammables rocket-fuel
   h15: paste fast-inserter @49,95 E ghosts
   when built h15
   recipe @47,95 assembling-machine-1 fast-inserter
+  game --file lua/cap.lua at=47,97 item=fast-inserter n=5
   at +5m
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
@@ -2406,6 +2407,7 @@ research flammables rocket-fuel
   h16: paste fast-inserter @49,95 E ghosts
   when built h16
   recipe @47,95 assembling-machine-1 iron-gear-wheel
+  game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   request @60,105 requester-chest inserter=20 transport-belt=20 copper-plate=20
   paste out/ytap.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba

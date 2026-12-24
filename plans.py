@@ -115,8 +115,8 @@ FEED2 = [q.replace("repeat 5m when have jellynut >= 40", "repeat 15m when have j
 def mk(item, n, asm="assembling-machine-1", **kv):
     """The first bench's west machine makes an item until the base holds N of it."""
     base = dict(iron_plate=100, copper_plate=100); base.update(kv)
-    return ask(50, 95, **base) + rehand(49, 95, "E") + [f"  recipe @47,95 {asm} {item}", f"  when have {item} >= {n}"]
-GEARS = lambda: ask(50, 95, iron_plate=100, copper_plate=100) + rehand(49, 95, "E") + ["  recipe @47,95 assembling-machine-1 iron-gear-wheel"]
+    return ask(50, 95, **base) + rehand(49, 95, "E") + [f"  recipe @47,95 {asm} {item}", G(f"cap.lua at=47,97 item={item} n={n + 5}"), f"  when have {item} >= {n}"]
+GEARS = lambda: ask(50, 95, iron_plate=100, copper_plate=100) + rehand(49, 95, "E") + ["  recipe @47,95 assembling-machine-1 iron-gear-wheel", G("cap.lua at=47,97 item=iron-gear-wheel n=300")]
 def stage8(hours):
     up = "game --file lua/upgrade.lua to=assembling-machine-2 "
     return [FEED, CHEM,
@@ -132,8 +132,9 @@ import sys
 H8 = float(os.environ.get("H8", "5"))
 plan("s8", "s7", stage8(H8), f"{int(H8 * 60)}m")
 
+ROT = ["on rot repeat 5m when time >= 1m do game --file lua/rot.lua n=250"]
 def stage9(hours):
-    return [FEED, CHEM, ["request @60,95 requester-chest iron-plate=50 iron-gear-wheel=30 electronic-circuit=30 transport-belt=8 steel-plate=10 pipe=20"],
+    return [FEED, CHEM, ROT, ["request @60,95 requester-chest iron-plate=50 iron-gear-wheel=30 electronic-circuit=30 transport-belt=8 steel-plate=10 pipe=20"],
     block("packs laid by", ["  when built sm", "  decon 58,76,58,76", "  paste out/packs.fkp @0,0 ghosts"]), [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)],
     ["on keep repeat 1m when alert no-research do research worker-robots-speed-2 research-speed-1 research-speed-2 worker-robots-speed-2 worker-robots-storage-2 mining-productivity-1", "on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65"],
     block("the jellynut round", courier(int(hours * 60 / 6.9))),
@@ -146,13 +147,13 @@ def stage9(hours):
         mk("rocket-silo", 1, steel_plate=1000, processing_unit=200, electric_engine_unit=200, pipe=100, concrete=1000), GEARS(), paste("silo", "si"), ["  when built si", "  save s9"]),
     ]
 def stage9b(hours):      # goes on from t3: everything stands but the silo
-    a = stage9(hours); b = a[-1]; j = next(k for k, x in enumerate(b) if x.strip().startswith("when have electric-engine-unit >= 299")); return [x for x in a[:-1] if "packs laid" not in str(x)] + [[b[0]] + paste("cabrq") + mk("pipe", 500) + GEARS() + b[j:]]
+    a = stage9(hours); b = a[-1]; j = next(k for k, x in enumerate(b) if x.strip().startswith("when have electric-engine-unit >= 230")); return [x for x in a[:-1] if "packs laid" not in str(x)] + [[b[0]] + mk("assembling-machine-1", 1, iron_gear_wheel=30, electronic_circuit=20) + mk("assembling-machine-2", 1, iron_gear_wheel=30, electronic_circuit=20, steel_plate=20, assembling_machine_1=5) + mk("steel-chest", 3, steel_plate=60) + mk("storage-chest", 3, steel_chest=3, electronic_circuit=15, advanced_circuit=3) + GEARS() + b[j:]]
 def stage10(hours):      # real: the platform's goods, the flights, the pad, the packs down, the labs
-    M = "assembling-machine-1"
-    return [FEED, CHEM, [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)] + ["on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65"],
+    return [FEED, CHEM, ROT, [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)] + ["on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65"],
     block("the jellynut round", courier(int(hours * 60 / 6.9))),
+    ["recipe @30,69 biochamber rocket-fuel-from-jelly", G("cap.lua at=31,64 item=jellynut n=300 above=1").strip(), G("cap.lua at=28,69 item=jellynut n=60 above=1").strip()],
     block("goods for the platform", mk("assembling-machine-1", 5, iron_gear_wheel=30, electronic_circuit=20), mk("assembling-machine-2", 5, iron_gear_wheel=30, electronic_circuit=20, steel_plate=20, assembling_machine_1=5), mk("fast-inserter", 4, inserter=8, electronic_circuit=20),
-        ["  when have electric-engine-unit >= 80", "  recipe @30,69 biochamber rocket-fuel-from-jelly"],
+        
         mk("cargo-landing-pad", 1, steel_plate=50, processing_unit=10, concrete=200), paste("pad", "pa"),
         mk("asteroid-collector", 3, processing_unit=10, electric_engine_unit=16, low_density_structure=40), mk("crusher", 4, steel_plate=20, electric_engine_unit=20, low_density_structure=40), mk("solar-panel", 8, steel_plate=20, electronic_circuit=60), mk("electric-furnace", 2, steel_plate=20, advanced_circuit=10, stone_brick=20),
         mk("gun-turret", 5, iron_gear_wheel=30), mk("iron-stick", 40), mk("medium-electric-pole", 12, iron_stick=20, steel_plate=20), GEARS(), ["  when have iron-gear-wheel >= 100", "  when have space-platform-foundation >= 60"], mk("space-platform-starter-pack", 1, steel_plate=40, processing_unit=20, space_platform_foundation=60), GEARS()),
@@ -178,4 +179,4 @@ for i in range(8): bench += ["  at +10m", G("orbit.lua" + (" map" if i % 3 == 0 
 bench += ["]", "["] + ["  at +1m", G("orbs.lua")] * 95
 open(os.path.join(HERE, "p1.plan"), "w").write("\n".join(bench + ["]", "end +95m", ""]))
 
-open(os.path.join(HERE, "s9b.plan"), "w").write("\n".join(["from u3"] + sum(stage9b(9), []) + ["end +540m", ""]))
+open(os.path.join(HERE, "s9b.plan"), "w").write("\n".join(["from v2"] + sum(stage9b(9), []) + ["end +540m", ""]))
