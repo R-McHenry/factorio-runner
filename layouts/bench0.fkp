@@ -1,0 +1,10 @@
+fkp 3 bench0
+inst b literal origin 0,0 rot 0
+w 0 copper b/6 b/7
+e b/1 assembling-machine-2 131,-7 recipe=construction-robot
+e b/2 fast-inserter 130,-5 S
+e b/3 requester-chest 130,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"flying-robot-frame","quality":"normal","comparator":"=","count":2},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"=","count":4}]}]}'
+e b/4 fast-inserter 132,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"construction-robot"},"comparator":"<","constant":60}'
+e b/5 passive-provider-chest 132,-4 bar=5
+e b/6 medium-electric-pole 130,-3
+e b/7 medium-electric-pole 129,-2

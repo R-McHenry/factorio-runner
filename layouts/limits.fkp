@@ -9,3 +9,5 @@ e b/6 inserter 98,14 connect_to_logistic_network=true logistic_condition='{"firs
 e b/7 inserter 102,14 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"fast-inserter"},"comparator":"<","constant":150}'
 e b/8 inserter 110,14 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-2"},"comparator":"<","constant":80}'
 e b/9 inserter 118,14 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"medium-electric-pole"},"comparator":"<","constant":150}'
+e b/10 inserter 114,3 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1500}'
+e b/11 inserter 118,3 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"gun-turret"},"comparator":"<","constant":80}'

@@ -19,3 +19,7 @@ jf = W.layer("jpole")                    # port j hung on iron3's poles, which o
 c = min((c for c in ((x, y) for x in range(273, 276) for y in range(-34, -28)) if W.free(c)), key=lambda c: math.dist(c, (278, -23)))
 jf.put(MP, *c); jf.wires.append((c, (278, -23))); jf.write()
 pk = W.layer("port_k"); pk.put("roboport", 204, -33); pk.cover(MP); pk.write()      # the steel rows' western end lay out of every port's reach
+# ---- home's ore is nearly gone: half the eastern steel's plates go west to the head of the bus
+hi_ = W.layer("homeiron")
+t = tapw(hi_, 243, -63); hi_.path([t, (193, -62), (193, -27), (48, -27), (48, 28), (49, 28)])
+swap(hi_, "splitter", 50, 29, "E"); hi_.write()

@@ -78,7 +78,7 @@ jo.cover(MP); jo.write()
 # ---- higher limits in the mall for what this takes
 lm = Layer(W, "limits")
 for row, k, item, n in (("t", 0, "splitter", 60), ("t", 1, "transport-belt", 1600), ("t", 2, "underground-belt", 200), ("t", 4, "pipe-to-ground", 150), ("b", 0, "long-handed-inserter", 120), ("b", 1, "inserter", 200),
-                        ("b", 2, "fast-inserter", 150), ("b", 4, "assembling-machine-2", 80), ("b", 6, "medium-electric-pole", 150)):
+                        ("b", 2, "fast-inserter", 150), ("b", 4, "assembling-machine-2", 80), ("b", 6, "medium-electric-pole", 150), ("t", 5, "firearm-magazine", 1500), ("t", 6, "gun-turret", 80)):
     e, s = (MY, -1) if row == "t" else (MY + 1, 1)
     lm.put("inserter", MX + 4 * k, e + 5 * s, "S" if row == "t" else "N", force=True, **below(item, n))
 lm.write()

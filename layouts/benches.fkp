@@ -1,74 +1,67 @@
 fkp 3 benches
 inst b literal origin 0,0 rot 0
-w 0 copper b/56 b/60
-w 0 copper b/56 b/61
-w 0 copper b/57 b/61
-w 0 copper b/57 b/62
-w 0 copper b/58 b/60
-w 0 copper b/58 b/63
-w 0 copper b/59 b/64
-w 0 copper b/62 b/64
-e b/1 assembling-machine-2 131,-7 recipe=construction-robot
-e b/2 fast-inserter 130,-5 S
-e b/3 requester-chest 130,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"flying-robot-frame","quality":"normal","comparator":"=","count":2},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"=","count":4}]}]}'
-e b/4 fast-inserter 132,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"construction-robot"},"comparator":"<","constant":60}'
-e b/5 passive-provider-chest 132,-4 bar=5
-e b/6 assembling-machine-2 135,-7 recipe=logistic-robot
-e b/7 fast-inserter 134,-5 S
-e b/8 requester-chest 134,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"flying-robot-frame","quality":"normal","comparator":"=","count":2},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":4}]}]}'
-e b/9 fast-inserter 136,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"logistic-robot"},"comparator":"<","constant":60}'
-e b/10 passive-provider-chest 136,-4 bar=5
-e b/11 assembling-machine-2 139,-7 recipe=accumulator
-e b/12 fast-inserter 138,-5 S
-e b/13 requester-chest 138,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":8},{"index":2,"name":"battery","quality":"normal","comparator":"=","count":20}]}]}'
-e b/14 fast-inserter 140,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"accumulator"},"comparator":"<","constant":120}'
-e b/15 passive-provider-chest 140,-4 bar=5
-e b/16 assembling-machine-2 143,-7 recipe=solar-panel
-e b/17 fast-inserter 142,-5 S
-e b/18 requester-chest 142,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":20},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":20},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":60}]}]}'
-e b/19 fast-inserter 144,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solar-panel"},"comparator":"<","constant":120}'
-e b/20 passive-provider-chest 144,-4 bar=5
-e b/21 assembling-machine-2 147,-7 recipe=big-electric-pole
-e b/22 fast-inserter 146,-5 S
-e b/23 requester-chest 146,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-stick","quality":"normal","comparator":"=","count":16},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":10},{"index":3,"name":"copper-cable","quality":"normal","comparator":"=","count":20}]}]}'
-e b/24 fast-inserter 148,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"big-electric-pole"},"comparator":"<","constant":40}'
-e b/25 passive-provider-chest 148,-4 bar=5
-e b/26 assembling-machine-2 151,-7 recipe=substation
-e b/27 fast-inserter 150,-5 S
-e b/28 requester-chest 150,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":20},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":10},{"index":3,"name":"copper-cable","quality":"normal","comparator":"=","count":12}]}]}'
-e b/29 fast-inserter 152,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"substation"},"comparator":"<","constant":40}'
-e b/30 passive-provider-chest 152,-4 bar=5
-e b/31 assembling-machine-2 155,-7 recipe=iron-stick
-e b/32 fast-inserter 154,-5 S
-e b/33 requester-chest 154,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":10}]}]}'
-e b/34 fast-inserter 156,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-stick"},"comparator":"<","constant":200}'
-e b/35 passive-provider-chest 156,-4 bar=5
-e b/36 assembling-machine-2 159,-7 recipe=copper-cable
-e b/37 fast-inserter 158,-5 S
-e b/38 requester-chest 158,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":20}]}]}'
-e b/39 fast-inserter 160,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-cable"},"comparator":"<","constant":400}'
-e b/40 passive-provider-chest 160,-4 bar=5
-e b/41 assembling-machine-2 163,-7 recipe=fast-transport-belt
-e b/42 fast-inserter 162,-5 S
-e b/43 requester-chest 162,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":20},{"index":2,"name":"transport-belt","quality":"normal","comparator":"=","count":8}]}]}'
-e b/44 fast-inserter 164,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"fast-transport-belt"},"comparator":"<","constant":400}'
-e b/45 passive-provider-chest 164,-4 bar=5
-e b/46 assembling-machine-2 178,-7 recipe=iron-gear-wheel
-e b/47 fast-inserter 177,-5 S
-e b/48 requester-chest 177,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":40}]}]}'
-e b/49 fast-inserter 179,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-gear-wheel"},"comparator":"<","constant":400}'
-e b/50 passive-provider-chest 179,-4 bar=5
-e b/51 assembling-machine-2 182,-7 recipe=speed-module
-e b/52 fast-inserter 181,-5 S
-e b/53 requester-chest 181,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"=","count":10},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"=","count":10}]}]}'
-e b/54 fast-inserter 183,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"speed-module"},"comparator":"<","constant":40}'
-e b/55 passive-provider-chest 183,-4 bar=5
-e b/56 medium-electric-pole 147,-4
-e b/57 medium-electric-pole 159,-3
-e b/58 medium-electric-pole 135,-4
-e b/59 medium-electric-pole 181,-3
-e b/60 medium-electric-pole 141,-8
-e b/61 medium-electric-pole 153,-8
-e b/62 medium-electric-pole 167,-6
-e b/63 medium-electric-pole 128,-8
-e b/64 medium-electric-pole 175,-8
+w 0 copper b/51 b/55
+w 0 copper b/51 b/58
+w 0 copper b/52 b/55
+w 0 copper b/52 b/56
+w 0 copper b/53 b/58
+w 0 copper b/54 b/57
+w 0 copper b/56 b/57
+e b/1 assembling-machine-2 135,-7 recipe=logistic-robot
+e b/2 fast-inserter 134,-5 S
+e b/3 requester-chest 134,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"flying-robot-frame","quality":"normal","comparator":"=","count":2},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":4}]}]}'
+e b/4 fast-inserter 136,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"logistic-robot"},"comparator":"<","constant":60}'
+e b/5 passive-provider-chest 136,-4 bar=5
+e b/6 assembling-machine-2 139,-7 recipe=accumulator
+e b/7 fast-inserter 138,-5 S
+e b/8 requester-chest 138,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":8},{"index":2,"name":"battery","quality":"normal","comparator":"=","count":20}]}]}'
+e b/9 fast-inserter 140,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"accumulator"},"comparator":"<","constant":120}'
+e b/10 passive-provider-chest 140,-4 bar=5
+e b/11 assembling-machine-2 143,-7 recipe=solar-panel
+e b/12 fast-inserter 142,-5 S
+e b/13 requester-chest 142,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":20},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":20},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":60}]}]}'
+e b/14 fast-inserter 144,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solar-panel"},"comparator":"<","constant":120}'
+e b/15 passive-provider-chest 144,-4 bar=5
+e b/16 assembling-machine-2 147,-7 recipe=big-electric-pole
+e b/17 fast-inserter 146,-5 S
+e b/18 requester-chest 146,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-stick","quality":"normal","comparator":"=","count":16},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":10},{"index":3,"name":"copper-cable","quality":"normal","comparator":"=","count":20}]}]}'
+e b/19 fast-inserter 148,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"big-electric-pole"},"comparator":"<","constant":40}'
+e b/20 passive-provider-chest 148,-4 bar=5
+e b/21 assembling-machine-2 151,-7 recipe=substation
+e b/22 fast-inserter 150,-5 S
+e b/23 requester-chest 150,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":20},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":10},{"index":3,"name":"copper-cable","quality":"normal","comparator":"=","count":12}]}]}'
+e b/24 fast-inserter 152,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"substation"},"comparator":"<","constant":40}'
+e b/25 passive-provider-chest 152,-4 bar=5
+e b/26 assembling-machine-2 155,-7 recipe=iron-stick
+e b/27 fast-inserter 154,-5 S
+e b/28 requester-chest 154,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":10}]}]}'
+e b/29 fast-inserter 156,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-stick"},"comparator":"<","constant":200}'
+e b/30 passive-provider-chest 156,-4 bar=5
+e b/31 assembling-machine-2 159,-7 recipe=copper-cable
+e b/32 fast-inserter 158,-5 S
+e b/33 requester-chest 158,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":20}]}]}'
+e b/34 fast-inserter 160,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-cable"},"comparator":"<","constant":400}'
+e b/35 passive-provider-chest 160,-4 bar=5
+e b/36 assembling-machine-2 163,-7 recipe=fast-transport-belt
+e b/37 fast-inserter 162,-5 S
+e b/38 requester-chest 162,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":20},{"index":2,"name":"transport-belt","quality":"normal","comparator":"=","count":8}]}]}'
+e b/39 fast-inserter 164,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"fast-transport-belt"},"comparator":"<","constant":400}'
+e b/40 passive-provider-chest 164,-4 bar=5
+e b/41 assembling-machine-2 178,-7 recipe=iron-gear-wheel
+e b/42 fast-inserter 177,-5 S
+e b/43 requester-chest 177,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":40}]}]}'
+e b/44 fast-inserter 179,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-gear-wheel"},"comparator":"<","constant":400}'
+e b/45 passive-provider-chest 179,-4 bar=5
+e b/46 assembling-machine-2 182,-7 recipe=speed-module
+e b/47 fast-inserter 181,-5 S
+e b/48 requester-chest 181,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"=","count":10},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"=","count":10}]}]}'
+e b/49 fast-inserter 183,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"speed-module"},"comparator":"<","constant":40}'
+e b/50 passive-provider-chest 183,-4 bar=5
+e b/51 medium-electric-pole 147,-4
+e b/52 medium-electric-pole 159,-3
+e b/53 medium-electric-pole 137,-8
+e b/54 medium-electric-pole 181,-3
+e b/55 medium-electric-pole 153,-8
+e b/56 medium-electric-pole 167,-6
+e b/57 medium-electric-pole 175,-8
+e b/58 medium-electric-pole 140,-2

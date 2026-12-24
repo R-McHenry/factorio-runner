@@ -2,6 +2,8 @@
 from ironx
 [ jf: paste ../layouts/jpole.fkp @0,0 ghosts
   game --file ../lua/hook.lua 275,-30:278,-23 275,-30:282,-31
+  pk: paste ../layouts/port_k.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 210,-41:218,-45
   at +1m
   game --file ../lua/hook.lua 262,9:258,17
   game --file ../lua/hook.lua 270,-49:278,-48
@@ -36,7 +38,7 @@ from ironx
   carry firearm-magazine 20 in @-62,30 --name gun-turret
   carry firearm-magazine 20 in @-50,5 --name gun-turret
   carry firearm-magazine 20 in @-46,5 --name gun-turret
-  at +40m
+  when built pk and time >= 8h45m
   game --file ../lua/hook.lua 262,9:258,17
   game --file ../lua/hook.lua 270,-49:278,-48
   save iron3

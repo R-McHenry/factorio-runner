@@ -1,0 +1,45 @@
+# more robots; iron for the head of the bus from the east; the western copper
+from iron3
+[ decon 26,2,26,2
+  at +10s
+  put bs busshelf
+  put b0 bench0
+  put g2b gc2
+  put hi homeiron
+  put bn benches
+  when have construction-robot >= 25
+  carry construction-robot 25 in @150,20 --name roboport
+  when have construction-robot >= 25
+  carry construction-robot 25 in @166,60 --name roboport
+]
+[ at 9h10m
+  put w0 wport0
+  when built w0
+  put w1 wport1
+  when built w1
+  put w2 wport2
+  when built w2
+  put w3 wport3
+  when built w3
+  put w4 wport4
+  when built w4
+  put w5 wport5
+  when built w5
+  put w6 wport6
+  when built w6
+  put w7 wport7
+  when built w7
+  put w8 wport8
+  when built w8
+  put w9 wport9
+  save westports
+  put cw copperw
+  put gw guardw
+  when built gw
+  include guardw.inc
+  when built cw
+  save west
+  stop
+]
+on keep repeat 1m when alert no-research do research logistic-system productivity-module-3 speed-module-3 rocket-silo mining-productivity-1 mining-productivity-2 stronger-explosives-1 research-speed-1 research-speed-2 research-speed-3 research-speed-4 worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 worker-robots-storage-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2 laser radar
+end 5000m

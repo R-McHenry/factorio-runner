@@ -25,8 +25,16 @@ B = [("construction-robot", 60, dict(flying_robot_frame=2, electronic_circuit=4)
      ("big-electric-pole", 40, dict(iron_stick=16, steel_plate=10, copper_cable=20)), ("substation", 40, dict(steel_plate=20, advanced_circuit=10, copper_cable=12)),
      ("iron-stick", 200, dict(iron_plate=10)), ("copper-cable", 400, dict(copper_plate=20)),
      ("fast-transport-belt", 400, dict(iron_gear_wheel=20, transport_belt=8)), ("iron-gear-wheel", 400, dict(iron_plate=40)), ("speed-module", 40, dict(advanced_circuit=10, electronic_circuit=10))]
-for k, (r, n, a) in enumerate(B): bench(bn, 131 + 4 * k if k < 9 else 178 + 4 * (k - 9), -7, r, n, a, bar=5)
+b0 = W.layer("bench0"); bench(b0, 131, -7, *B[0], bar=5); b0.cover(MP); b0.write()      # the first asking chest there is makes construction robots
+for k, (r, n, a) in enumerate(B):
+    if k: bench(bn, 131 + 4 * k if k < 9 else 178 + 4 * (k - 9), -7, r, n, a, bar=5)
 bn.cover(MP); bn.write()
+# ---- the bus's goods for the robots
+bs = W.layer("busshelf")
+for x, row, s, item, n in ((126, GC, -1, "electronic-circuit", 1000), (124, PL, 1, "advanced-circuit", 600), (122, ST, 1, "steel-plate", 1500), (120, FE1, 1, "iron-plate", 1500), (118, CU1, 1, "copper-plate", 1500)):
+    while any((x, row + q * s) in W.occ for q in (1, 2)): x -= 1
+    bs.put("fast-inserter", x, row + s, "S" if s < 0 else "N", **below(item, n)); bs.put("passive-provider-chest", x, row + 2 * s)
+bs.cover(MP); bs.write()
 # ---- concrete by the water column
 cc = W.layer("concrete")
 for x in range(160, 168): cc.put("pipe", x, 111)
@@ -43,10 +51,11 @@ for dx in (-3, 0, 3):
 sl.cover(MP); sl.write()
 # ---- gun turrets on the north side, where the nests are; robots carry the rounds
 gd = W.layer("guard"); GUNS = []
-for x, y in ((-20, -40), (8, -52), (30, -52), (58, -46), (110, -33), (150, -33), (190, -30), (205, -72), (228, -72), (252, -72), (275, -76), (300, -76), (318, -60), (-66, 30), (-50, 5)):
-    for dx in (0, 4):
-        X, Y = x + dx, y
+for x, y, n in ((-20, -40, 2), (8, -52, 2), (40, -50, 3), (110, -33, 2), (150, -33, 2), (186, -60, 4), (212, -70, 4), (240, -70, 4), (266, -74, 4), (296, -75, 5), (314, -62, 4), (314, -44, 4)):
+    for q in range(n):
+        X, Y = x + 3 * (q % 2), y - 3 * (q // 2)
         while any(c in W.occ or c in HARD for c in foot("gun-turret", X, Y)): Y -= 1
         gd.put("gun-turret", X, Y); GUNS.append((X, Y))
 gd.write()
+open(H + "/plans/refill.inc", "w").write("".join(f"on g{i} repeat {25 + i % 7}m when time >= 8h{i % 60:02d}m do carry firearm-magazine 10 in @{x},{y} --name gun-turret\n" for i, (x, y) in enumerate(GUNS)))
 open(H + "/plans/guard.inc", "w").write("".join(f"  carry firearm-magazine 20 in @{x},{y} --name gun-turret\n" for x, y in GUNS))

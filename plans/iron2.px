@@ -1,12 +1,13 @@
 # iron stood still: port j hung on poles only it could construct. Saved by hand as ironx at 7h37 (fk sim stop; fk sim save ironx)
 from ironx
 [ put jf jpole
+  put pk port_k
   at +1m
   hook ore3
   hook iron3
   when built jf
   include guard.inc
-  at +40m
+  when built pk and time >= 8h45m
   hook ore3
   hook iron3
   save iron3
