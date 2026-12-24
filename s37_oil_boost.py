@@ -82,3 +82,16 @@ def west_rows(rows=(8, 9, 10, 11)):
     for r in rows:
         y = -202+3*r; p.ins(401, y+1, W, "fast-inserter"); p.add("boiler", 399, y, W); p.add("steam-engine", 394, y, W); p.add("steam-engine", 389, y, W)
     poles(p, [(401, -178), (401, -173), (401, -170), (388, -174), (388, -170)]); return p
+def reask(x, y, **items):
+    """the requester chest on tile x,y asks for exactly these items from now on"""
+    t = "{"+",".join(f"['{k.replace('_', '-')}']={v}" for k, v in items.items())+"}"
+    return lua(f"local T={t} local e=S.find_entities_filtered{{name='requester-chest',position={{{x+.5},{y+.5}}},radius=.6}}[1] local c=e.get_logistic_sections().get_section(1) for i=c.filters_count,1,-1 do c.clear_slot(i) end local i=0 for n,k in pairs(T) do i=i+1 c.set_slot(i,{{value={{type='item',name=n,quality='normal',comparator='='}},min=k}}) end P('asks',c.filters_count)")
+def frame_pod_to_circuits():
+    """the four frame makers at (214,66) stood still for want of electric engines: two make cable now, two circuits, about 120 a minute for the robots"""
+    print(reask(214, 66, copper_plate=200, iron_plate=100, copper_cable=300))
+    H = {(214.5, 63.5): "copper-cable", (211.5, 66.5): "copper-cable", (214.5, 69.5): "electronic-circuit", (217.5, 66.5): "electronic-circuit"}
+    out = []
+    for (x, y), r in H.items():
+        h = [q for q in hands_of(x, y) if abs(q[2]-x) <= 1.5 and abs(q[3]-y) <= 1.5 and max(abs(q[4]-x), abs(q[5]-y)) > 1.6]
+        out.append((r, h)); recipe(x, y, r, h[0][0], h[0][1], 600)
+    return out
