@@ -6,13 +6,16 @@ from rg
   pl4: paste out/plate4.fkp @0,0 ghosts
   i4e: paste out/iron4e.fkp @0,0 ghosts
   when built i4
+  p4: paste out/port4.fkp @0,0 ghosts
   br: paste out/brick.fkp @0,0 ghosts
   tr: paste out/trunks.fkp @0,0 ghosts
   c3: paste out/coal3.fkp @0,0 ghosts
+  when built p4
   st: paste out/steel.fkp @0,0 ghosts
   t0: paste out/taps0.fkp @0,0 ghosts
   l2: paste out/labs2.fkp @0,0 ghosts
-  when built st
+  at +15s
+  when robots construction idle >= 13
   cu1: paste out/copper1.fkp @0,0 ghosts
   pc1: paste out/platecu1.fkp @0,0 ghosts
 ]
@@ -75,15 +78,21 @@ from rg
   recipe @58,-1 assembling-machine-1 wooden-chest      # the bench rests: nothing brings it wood
 ]
 [ # circuits, engines, blue packs
-  when built st
+  when built p4
+  at +25s
+  at +15s
+  when robots construction idle >= 13
   ec: paste out/ec.fkp @0,0 ghosts
-  when built ec
-  en: paste out/engines.fkp @0,0 ghosts
-  when built en
+  at +15s
+  when robots construction idle >= 13
   pl: paste out/plastic.fkp @0,0 ghosts
   su: paste out/sulfur.fkp @0,0 ghosts
   rc: paste out/rc.fkp @0,0 ghosts
-  when built rc
+  at +15s
+  when robots construction idle >= 13
+  en: paste out/engines.fkp @0,0 ghosts
+  at +15s
+  when robots construction idle >= 13
   bl: paste out/blue.fkp @0,0 ghosts
 ]
 [ when built bl
@@ -158,7 +167,7 @@ from rg
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
-  when made speed-module >= 64
+  when made speed-module >= 32
   recipe @58,-1 assembling-machine-2 wooden-chest
 ]
 [ # the rocket's goods
@@ -363,26 +372,25 @@ from rg
   upgrade @32,-1 assembling-machine-1 assembling-machine-2
   at +25s
   recipe @32,-1 assembling-machine-2 gun-turret
-  when built bl
-  p4: paste out/port4.fkp @0,0 ghosts
+  when built en
   p5: paste out/port5.fkp @0,0 ghosts
   when built p5
   when built bl
   gu: paste out/guard.fkp @0,0 ghosts
-  when built gu and have firearm-magazine >= 160
-{GUNS}
+  when built gu and have firearm-magazine >= 80
+{GUNS:5}
 ]
 [ # the guards of the north-west (the water) and of the west (the mines)
   when built gu
   g3: paste out/guard3.fkp @0,0 ghosts
   g2: paste out/guard2.fkp @0,0 ghosts
-  when built g3 and have firearm-magazine >= 80
-{GUNS3}
+  when built g3 and have firearm-magazine >= 40
+{GUNS3:5}
   when built g2
   at +20s
-  when have firearm-magazine >= 80
-{GUNS2}
-  at +15m
+  when have firearm-magazine >= 40
+{GUNS2:5}
+  at +10m
   when have firearm-magazine >= 160
 {GUNS2}
 {GUNS3}
