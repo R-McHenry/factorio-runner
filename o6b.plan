@@ -1,8 +1,5 @@
 # O6b: o6 went on by hand (saves o6now); more copper to the white ring
 from o6now
-decon -26,73,-20,78        # the core's inner furnaces go: drills for the last ore take their place
-decon -19,73,-13,78
-decon -12,73,-7,78
 [ at +2m
   paste out/full1.fkp @0,0 ghosts
 ]
