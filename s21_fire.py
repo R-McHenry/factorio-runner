@@ -66,6 +66,17 @@ def post(r, sp, w, g, at=(284, -55)):
         g.small(); defence.staff(r); g.tubes()
         if sp.hp() < 1500: sp.bold = 90; sp.crew_in(); sp.walk((237, -20), (224, 40), (120, 24)); g.heal(2800); sp.walk((120, 24), (224, 40), (237, -20), at)
     return hook
+PORTS = [(190, 56), (238, 58), (286, 62), (236, 12), (228, -32), (268, -44)]
+def ports(r, sp, w, g):
+    """Roboports in steps of 48 tiles to the copper smelter and the iron mine. What stands under a port is mended by the house; everything beyond waited for the spider, and he waited for parts."""
+    w.later = {"laser-turret", "gun-turret", "electric-mining-drill"}
+    have = lambda x, y: r.lua(f"rcon.print(game.surfaces.nauvis.count_entities_filtered{{name='roboport',force='player',position={{{x},{y}}},radius=14}})") != "0"
+    for i, (x, y) in enumerate(PORTS):
+        if have(x, y): continue
+        w.first = {"roboport": len(PORTS) - i, "medium-electric-pole": 12}; w.want = {"repair-pack": 40}
+        w.until(lambda: r.stock("roboport") > 0 and r.stock("medium-electric-pole") >= 8, f"a roboport for {x},{y}", limit=60 * MIN, hook=post(r, sp, w, g)); laser_post(r, x, y, port=True)
+        w.until(lambda: have(x, y), "it stands", limit=10 * MIN, hook=post(r, sp, w, g))
+    w.first = {}; w.later = (); r.save("s21c")
 def tower(r):
     """Green circuits off the two plate belts beside the benches: a cable machine over a circuit machine, sixty a minute and not one plate carried by air."""
     S = Sheet2(); A = "assembling-machine-2"; S.tile(A, 104, 6, 0, recipe="copper-cable"); S.tile(A, 104, 10, 0, recipe="electronic-circuit")
@@ -96,6 +107,7 @@ def lay21(r, sp, w, g):
 if __name__ == "__main__":
     r, sp, w, g = begin21(sys.argv[1]); a = sys.argv[2]
     if a == "east": east21(r, sp, w, g); a = "ship"
+    if a == "ports": ports(r, sp, w, g); a = "ship"
     if a == "all": fuel_fix(r); tidy(r); shop(r, w); hold(r, sp, w, g); a = "fire"
     if a == "s21a": bay_fix(r); a = "ring"
     if a == "hold": hold(r, sp, w, g); a = "fire"
