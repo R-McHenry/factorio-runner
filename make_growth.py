@@ -28,7 +28,7 @@ def land(when_):
     """The pods come down, the pad is set and takes the raft's goods, the town builds itself and the odd things go into its chests."""
     out = ["on unloads repeat 1m %sdo game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=%d y=%d first=%s goods=%s" % (when_, *PIT, ",".join(f"{k}:{v}" for k, v in FIRST.items()), ",".join(k for k in G2)),
      "on empties repeat 1m %sdo game --file spider.lua empty x=%d y=%d radius=10      # its robots reach 21 tiles and the order is refused past that" % (when_, *PIT),
-     "[ when built padded", "  at +5m"] + lifts + [f"  upgrade @{x},{y} steel-chest passive-provider-chest on vulcanus" for x, y in ((159, 62), (172, 58))]
+     "[ when built padded", "  at +5m"] + lifts + ["  at +40s", "  paste out/town.fkp @0,0 ghosts on vulcanus      # the taps on the acid main: the camp's old pieces stood in their places the first time"] + [f"  upgrade @{x},{y} steel-chest passive-provider-chest on vulcanus" for x, y in ((159, 62), (172, 58))]
     out += ["  at +10m"] + tour([(150, 48)], 5) + \
      WELL + tour([(146, 24), (102, 14), (104, -28)], 5) + ["  at +90s"] + tour([(102, 14), (146, 24), (150, 48)], 5) + \
      [f"  carry tungsten-ore 50 in @153,45 --name steel-chest --slot {k} on vulcanus" for k in range(1, 9)] + [f"  carry carbon 50 in @153,45 --name steel-chest --slot {k} on vulcanus" for k in range(20, 24)] + \

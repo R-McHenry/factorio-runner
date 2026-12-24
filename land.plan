@@ -7,6 +7,8 @@ on empties repeat 1m when done padded do game --file spider.lua empty x=150 y=21
   at +5m
   decon 115,33,115,33 on vulcanus
   decon 137,33,137,33 on vulcanus
+  at +40s
+  paste out/town.fkp @0,0 ghosts on vulcanus      # the taps on the acid main: the camp's old pieces stood in their places the first time
   upgrade @159,62 steel-chest passive-provider-chest on vulcanus
   upgrade @172,58 steel-chest passive-provider-chest on vulcanus
   at +10m
