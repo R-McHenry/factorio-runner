@@ -87,7 +87,7 @@ NEED = {"transport-belt": (G_, F_), "lab": (G_, C_), "underground-belt": (F_,), 
 def filt(recipe, *lanes):
     """What a hand of this recipe may take off the belt it reaches: without it a hand that stands before its machine picks up what the machine has no use for, and holds it for ever."""
     f = [i for i in NEED[recipe] if i in lanes]; return f or None
-LIM = {"transport-belt": 120, "inserter": 40, "long-handed-inserter": 30, "electric-mining-drill": 20, "stone-furnace": 60, "assembling-machine-1": 20, "assembling-machine-2": 20, "lab": 12, "pipe": 200,
+LIM = {"transport-belt": 120, "inserter": 40, "long-handed-inserter": 30, "electric-mining-drill": 20, "stone-furnace": 60, "assembling-machine-1": 35, "assembling-machine-2": 20, "lab": 12, "pipe": 200,
        "underground-belt": 40, "splitter": 10, "electronic-circuit": 20, "pipe-to-ground": 50, "fast-inserter": 30}
 def out(item, x, top, chest="passive-provider-chest", kind="inserter", n=None):
     if top: w.hand(x, -3, S, kind, cond=(item, n or LIM[item])); w.add(chest, x, -4)
@@ -176,7 +176,7 @@ w.begin("labs3"); [labs(k) for k in range(8, 12)]
 SMALLP[0] = True; iron(-26, -23, 67, 3, "iron4"); SMALLP[0] = False; w.begin("plate4"); w.run([(-22, 58), (-22, 27), (3, 27), (3, -12)])
 SMALLP[0] = True; iron(-19, -15, 67, 3, "iron3"); SMALLP[0] = False; w.begin("plate3"); w.run([(-14, 58), (-14, 28), (1, 28)]); w.add("splitter", 2, 28, E); w.run([(3, 28), (4, 28), (4, -4)]); w.run([(4, -6), (4, -12)]); w.add("transport-belt", 3, 29, S)      # half of it helps the science line, whose own ore is thin, while that has room
 w.begin("gearfeed"); w.add("splitter", 4, -5, N); w.run([(5, -6), (16, -6)]); w.add("splitter", 17, -7, E); w.run([(18, -6), (19, -6), (19, -4), (27, -4)]); [w.hand(x, -3, N, FAST) for x in (23, 26)]      # the first two gear machines get iron of their own, and the mall's belt keeps its iron
-w.begin("mallfeed"); w.run([(18, -7), (20, -7), (20, -5), (60, -5)]); [w.hand(x, -3, N, LONG, filt=F_) for x in (31, 39, 43, 46, 53, 59)]      # a second iron belt behind the mall, for the machines at its thin end
+w.begin("mallfeed"); w.run([(18, -7), (20, -7), (20, -5), (55, -5)]); [w.hand(x, -3, N, LONG, filt=F_) for x in (31, 39, 43, 46, 53)]      # a second iron belt behind the mall, for the machines at its thin end
 w.begin("iron4e"); drills("iron-ore", -33, 70, 2); w.run([(-33, 82), (-33, 64), (-27, 64)])
 
 exec(open(os.path.join(HERE, "north.py")).read().split("import design as D\n")[1])

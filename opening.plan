@@ -134,6 +134,7 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   s0t: paste out/st0.fkp @0,0 ghosts
   gb: paste out/gearbox.fkp @0,0 ghosts
   m4: paste out/mall4.fkp @0,0 ghosts
+  paste out/mallfeed.fkp @0,0 ghosts
   when built gr
   l2: paste out/labs2.fkp @0,0 ghosts
 ]
