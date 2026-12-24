@@ -80,7 +80,16 @@ for x, y in ((25, 77), (25, 75)): L.put("storage-chest", x, y, tag="yard.port")
 # the first power, before a rod stands
 for x, y in ((30, 62), (30, 68), (34, 62), (34, 68)): L.pole(x, y, tag="yard.sun")
 for x in (28, 32, 36):
-    for y in (61, 64, 67, 70): L.put("solar-panel", x, y, tag="yard.sun")
+    for y in (62, 65, 68, 71): L.put("solar-panel", x, y, tag="yard.sun")
+for p, ys in ((-21, (111, 114)), (-14, (111, 114)), (-7, (111, 114)), (0, (111, 114, 117)), (7, (111, 114, 117)), (14, (111, 114))):      # free ground south of the ring: the sun gives a fifth here, two ports idle at 100 kW
+    L.pole(p, 113, tag="yard.sun")
+    for x in (p - 2, p + 2):
+        for y in ys: L.put("solar-panel", x, y, tag="yard.sun")
+for p in (15, 22):
+    L.pole(p, 60, tag="yard.sun")
+    for x in (p - 2, p + 2):
+        for y in (59, 62): L.put("solar-panel", x, y, tag="yard.sun")
+L.line((-5, 105), (-7, 113), tag="yard.sun"); L.line((22, 60), (30, 62), tag="yard.sun")
 L.line((34, 68), (33, 77), tag="yard.sun"); L.line((33, 77), (26, 78), tag="yard.sun")
 def rods():
     """Lightning rods over all of it, each on a free cell that a pole feeds."""
@@ -110,4 +119,4 @@ if __name__ == "__main__":
     L.w += [f"w 0 red {rd} {total}#in", f"w 0 red {rd} {neg}#in", f"w 0 red {total}#out {L.at[38, 89]}"]
     from fk.api import read_terrain
     L.check(read_terrain(HERE + "/fulgora_ground.txt").blocking())
-    n = L.write("fulgora"); L.write("fulgora0", lambda k, e: e["tag"].startswith("yard") or any(t in k for t in ("gold.belt", "electric-pole", "combinator"))); print(dict(n)); G.report()
+    L.write("fulgora_a", lambda k, e: e["tag"] in ("yard.sun", "yard.port", "yard.pad", "yard.line") or "electric-pole" in k); n = L.write("fulgora"); L.write("fulgora0", lambda k, e: e["tag"].startswith("yard") or any(t in k for t in ("gold.belt", "electric-pole", "combinator"))); print(dict(n)); G.report()

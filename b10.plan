@@ -1,7 +1,8 @@
 # TEST BENCH, free: the landing on Fulgora: a pad with cargo and two ports; everything else is built there by robots
 from b6
 game --file lua/bench.lua name=x techs=all
-game --file lua/land.lua x transport-belt:150 inserter:26 fast-inserter:40 assembling-machine-2:12 chemical-plant:5 offshore-pump:1 pipe-to-ground:44 pipe:100 electric-mining-drill:15 medium-electric-pole:70 arithmetic-combinator:2 constant-combinator:4 decider-combinator:1 passive-provider-chest:8 storage-chest:3 solar-panel:12 accumulator:32 steel-plate:400 iron-gear-wheel:300 processing-unit:60 concrete:160 copper-cable:300 stone-brick:120
+paste out/fulgora_a.fkp @0,0 on fulgora
+game --file lua/land.lua x transport-belt:200 inserter:26 fast-inserter:40 assembling-machine-2:12 chemical-plant:5 offshore-pump:1 pipe-to-ground:44 pipe:100 electric-mining-drill:15 medium-electric-pole:70 arithmetic-combinator:2 constant-combinator:4 decider-combinator:1 passive-provider-chest:8 storage-chest:3 solar-panel:0 accumulator:32 steel-plate:400 iron-gear-wheel:300 processing-unit:60 concrete:160 copper-cable:300 stone-brick:120
 [ at +5s
   paste out/fulgora.fkp @0,0 ghosts on fulgora
   at +30m

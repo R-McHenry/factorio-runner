@@ -18,12 +18,17 @@ belts([(-17, N1), (-17, N1 + 1)], "S"); belts([(-17, N2), (-18, N2)], "W")
 L.put("splitter", -19, N2, "W", tag="north.belt")
 belts([(x, N2) for x in range(-20, -24, -1)], "W"); dive(-24, N2, "W", (-1, 0)); belts([(x, N2) for x in range(-27, -50, -1)], "W")
 belts([(-20, y) for y in range(N2 + 1, 22)], "S"); belts([(x, 22) for x in range(-20, -33, -1)], "W"); belts([(-33, 22)], "S")
-GATES = [(L.put("transport-belt", -50, N2, "W", tag="north.gate", circuit_enabled=True, circuit_condition=cond("copper-ore", "<", 14)), (-51, N2 + 1)),
-         (L.put("transport-belt", -33, 23, "W", tag="north.gate", circuit_enabled=True, circuit_condition=cond("copper-ore", "<", 8)), (-34, 24))]
+GATES = [(L.put("transport-belt", -50, N2, "W", tag="north.gate", circuit_enabled=True, circuit_condition=cond("copper-ore", "<", 12)), (-51, N2 + 1)),
+         (L.put("transport-belt", -33, 23, "W", tag="north.gate", circuit_enabled=True, circuit_condition=cond("copper-ore", "<", 5)), (-34, 24))]
 def gates():
-    """After the stretches are wired: each gate reads the stretch it joins."""
-    for g, c in GATES:
-        L.e[L.at[c]]["a"].update(circuit_read_hand_contents=True, circuit_contents_read_mode=1); L.w.append(f"w 0 green {g} {L.at[c]}")
+    """After the stretches are wired: each gate reads seven belts of the ring from where it joins (one belt never holds as many as it waits for)."""
+    for (g, c), ring in zip(GATES, (B, R)):
+        path = [p for p, _ in ring.path]; i = path.index(c); run = [L.at[path[(i + k) % len(path)]] for k in range(-1, 7)]
+        for k in run: L.e[k]["a"].update(circuit_read_hand_contents=True, circuit_contents_read_mode=L.e[k]["a"].get("circuit_contents_read_mode", 1))
+        have = set(L.w)
+        for a, b in zip(run, run[1:]):
+            if f"w 0 green {a} {b}" not in have and f"w 0 green {b} {a}" not in have: L.w.append(f"w 0 green {a} {b}")
+        L.w.append(f"w 0 green {g} {L.at[c]}")
 for x in (16, 23, 30): L.pole(x, NY - 1, tag="north.line")
 L.line((9, -7), (6, -20), tag="north.line"); L.line((6, -20), (6, -205), tag="north.line"); L.line((6, -205), (16, -212), tag="north.line")
 for y in (-42, -90, -138, -185): L.put("roboport", 9, y, tag="north.port")

@@ -62,11 +62,11 @@ B.ask(beo, 14, "assembling-machine-1", 5, 5); B.ask(beo, 7, "transport-belt", 50
 # the core ring's spare plates come over just above the circuit makers
 for x, y, d in [(-42, y, "N") for y in (74, 73, 72)] + [(x, 71, "W") for x in (-42, -43, -44, -45)] + [(-46, y, "N") for y in range(71, 44, -1)] + [(x, 44, "W") for x in (-46, -47, -48)] + [(-49, 44, "N"), (-49, 43, "N"), (-49, 42, "N")] + [(-47, y, "S") for y in range(24, 44)]:
     L.put("transport-belt", x, y, d, tag="core.link")
-for y, it, n in ((72, "iron-plate", 150), (73, "iron-plate", 150), (74, "copper-plate", 50)): R.hand(-41, y, "E", "fast-inserter", items=[it], over=(it, n), tag="link")
-B.hand(-50, 44, "E", "fast-inserter", items=["iron-plate", "copper-plate"], limit=("iron-plate", FE), tag="core.link")
+for y, it, n in ((72, "iron-plate", 150), (73, "iron-plate", 150), (74, "iron-plate", 150)): R.hand(-41, y, "E", "fast-inserter", items=[it], over=(it, n), tag="link")
+B.hand(-50, 44, "E", "fast-inserter", items=["iron-plate"], limit=("iron-plate", FE), tag="core.link")
 # six more copper drills put their ore on the same belt's other lane
 for y in (25, 28, 31, 34, 37, 40): L.put("electric-mining-drill", -45, y, "W", tag="core.link")
-B.hand(-50, 43, "E", "fast-inserter", items=["iron-plate", "copper-plate"], limit=("iron-plate", FE), tag="core.link")
+B.hand(-50, 43, "E", "fast-inserter", items=["copper-plate"], limit=("copper-plate", CU), tag="core.link")
 B.hand(-50, 42, "E", "fast-inserter", items=["copper-ore"], limit=("copper-ore", OC), tag="core.link")
 for x in TURN:
     k = L.at[x, 80]; assert "drill" in k; del L.e[k]
@@ -74,6 +74,8 @@ for x in TURN:
     k = L.put("electric-mining-drill", x, 80, "S", tag="blue.turned", circuit_enabled=True, circuit_read_resources=False, circuit_condition=cond("iron-ore", "<", 15))
     for y in (82, 83, 84): L.put("transport-belt", x, y, "S", tag="blue.turned")
     p = min((k for k in L.poles if L.e[k]["y"] == 83 and L.e[k]["x"] < 0), key=lambda q: abs(L.e[q]["x"] - x)); L.w += [f"w 0 green {k} {L.at[x, 85]}", f"w 0 red {k} {p}"]
+# relief: copper ore beyond the furnaces' need goes off the ring (a jam of 800 once pressed the iron ore out)
+for y in (78, 79, 80): B.hand(-56, y, "W", "fast-inserter", items=["copper-ore"], over=("copper-ore", 280), tag="relief"); B.l.put("steel-chest", -55, y, tag="blue.relief")
 if GUARD: B.guard(-56, 22); B.dense.update({"iron-ore": 8, "iron-plate": 14, "copper-ore": 16, "copper-plate": 12, "copper-cable": 14, "electronic-circuit": 12, "iron-gear-wheel": 7, "plastic-bar": 5, "pipe": 8, "engine-unit": 4, "steel-plate": 6, "stone-brick": 3, "stone": 4, "coal": 8})
 # coal and stone from the black ring; blue packs over to the core's labs
 for y in (85, 86): B.hand(-6, y, "E", "fast-inserter", items=["coal"], limit=("coal", 170), tag="link")

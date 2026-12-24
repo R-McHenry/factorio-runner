@@ -1,8 +1,9 @@
 # O7b: o7 went on by hand (o7now); the station's collectors once more, on a whole floor; the freighter's hull
 from o7now
-decon -82,-20,-79,-17        # collectors, furnaces: enough of them; robots for Fulgora are made there next
-decon -99,-20,-96,-17
-[ at +1m
+decon -57,-10,-56,80        # blue and core stood still, full of copper ore: long stretches of belt lifted out with what lies on them
+decon -51,-12,-50,42
+decon -40,26,-39,70
+[ at +4m
   paste out/full1.fkp @0,0 ghosts
 ]
 [ game --file out/ship_floor.lua name=ship
