@@ -6,6 +6,7 @@ def fuel(cells, n): return "".join(f"  carry coal {n} in @{x},{y} --name burner-
 COAL = [(30, -399), (34, -400), (30, -395), (34, -396)]; IRON = [c for k in range(3) for c in ((404, -1 + 4 * k), (408, -2 + 4 * k))]
 P = f"""# The opening. The kit's three assemblers move from bench to bench; the spider sets burner drills at coal and iron, then lays the iron line.
 from start
+on crawl repeat 5s when made electric-mining-drill >= 4 do game --file lua/crawl.lua
 on keep repeat 20s when alert no-research do research automation electric-mining-drill logistics logistic-science-pack steel-processing
 [ paste out/boot_frame.fkp @0,0 ghosts
   paste out/plant.fkp @0,0 ghosts
@@ -23,10 +24,10 @@ on keep repeat 20s when alert no-research do research automation electric-mining
   when made lab >= 2
   {dc('lab')}
   paste out/a_circuit.fkp @0,0 ghosts
-  when made copper-cable >= 200
+  when made copper-cable >= 210
   {dc('cable')}
   paste out/a_red.fkp @0,0 ghosts
-  when made electronic-circuit >= 66
+  when made electronic-circuit >= 60
   {dc('circuit')}
   paste out/a_belts.fkp @0,0 ghosts
 ]
@@ -74,12 +75,14 @@ on keep repeat 20s when alert no-research do research automation electric-mining
   {go((200, -40), (14, 4))}
   when arrived kit-spider
   {SP} requests clear construction-robot=10 trash=yes
-  request @-6,-4 requester-chest iron-ore=20 copper-ore=10 coal=10
+  request @-4,-4 requester-chest iron-ore=20 copper-ore=10 coal=10
   when have transport-belt >= 445 and have electric-mining-drill >= 4
   paste out/line_iron.fkp @0,0 ghosts
   decon 400,-6,412,10
-  on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
+  when ghosts <= 0
+  at +20s
+  save iron
 ]
-end 24m
+end 34m
 """
 open("open.plan", "w").write(P)

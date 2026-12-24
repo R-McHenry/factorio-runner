@@ -1,0 +1,12 @@
+fkp 3 taps_coal
+inst m literal origin -4,-44 rot 0 box 0,0,9,4
+cover power
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 m/e5
+e +power/p0 small-electric-pole -2,-44 power=0
+e +power/p1 small-electric-pole 3,-47 power=0
+e m/e1 inserter -3,-44 E
+e m/e2 storage-chest -4,-44
+e m/e3 inserter 0,-44 W
+e m/e4 storage-chest 1,-44
+e m/e5 medium-electric-pole 5,-40

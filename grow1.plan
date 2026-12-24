@@ -1,0 +1,17 @@
+# Growth, part one: the pits live off the iron line; the mall's west half; the line north for coal and stone.
+from iron
+on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
+on keep repeat 20s when alert no-research do research automation electric-mining-drill logistics logistic-science-pack steel-processing
+[ paste out/taps.fkp @0,0 ghosts
+  paste out/burn_coal.fkp @0,0 ghosts
+  carry coal 14 in @30,-399 --name burner-mining-drill
+  carry coal 14 in @34,-400 --name burner-mining-drill
+  carry coal 14 in @30,-395 --name burner-mining-drill
+  carry coal 14 in @34,-396 --name burner-mining-drill
+  decon -7,13,-5,18
+  paste out/a_circuit.fkp @0,0 ghosts
+  paste out/a_cable.fkp @0,0 ghosts
+  paste out/port3.fkp @0,0 ghosts
+  game --file lua/trees.lua 105,-20,160,70
+]
+end +12m

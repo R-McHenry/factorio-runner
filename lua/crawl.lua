@@ -64,12 +64,12 @@ if st.mode == 'out' then
   end
   for _, g in pairs(out) do local d = d2(e.position, g[1]) if math.abs(e.position.x - g[1].x) < 19 and math.abs(e.position.y - g[1].y) < 19 then here = here + 1 end if d < bd then bd, best = d, g[1] end end
   local moving = #e.autopilot_destinations > 0
-  if not best then if own and own.available_construction_robots >= own.all_construction_robots - 1 or waited > 60 and here == 0 then set('home') st.bad = nil go(hx, hy) end
-  elseif not moving then
+  if not best then st.idle = st.idle or game.tick if own and own.available_construction_robots >= own.all_construction_robots or game.tick - st.idle > 3600 then st.idle = nil set('home') st.bad = nil go(hx, hy) end
+  elseif not moving then st.idle = nil
     if st.here ~= here then st.here, st.when = here, game.tick end
     if here > 0 and (game.tick - (st.when or 0)) < 60 * 40 then -- it works here
     elseif here > 0 then st.bad = bad bad[math.floor(best.x / 16) .. ',' .. math.floor(best.y / 16)] = true st.when = game.tick
-    elseif own and own.available_construction_robots < own.all_construction_robots * 0.6 and (game.tick - (st.when or 0)) < 60 * 25 then -- its robots come back
+    elseif own and own.available_construction_robots < own.all_construction_robots * 0.85 and (game.tick - (st.when or 0)) < 60 * 25 then -- its robots come back
     else local dx, dy = best.x - e.position.x, best.y - e.position.y local d = math.sqrt(dx * dx + dy * dy) local k = (d + 9) / d if d < 1 then k = 1 end go(e.position.x + dx * k, e.position.y + dy * k) st.when = game.tick end
   end
 elseif st.mode == 'home' then

@@ -1,0 +1,14 @@
+fkp 3 port3
+inst m literal origin -40,3 rot 0 box 0,0,32,7
+e m/e1 roboport -38,8
+e m/e2 medium-electric-pole -8,10
+e m/e3 medium-electric-pole -8,3
+e m/e4 medium-electric-pole -15,5
+e m/e5 medium-electric-pole -23,5
+e m/e6 medium-electric-pole -31,5
+e m/e7 medium-electric-pole -36,5
+w 0 copper m/e2 m/e3
+w 0 copper m/e3 m/e4
+w 0 copper m/e4 m/e5
+w 0 copper m/e5 m/e6
+w 0 copper m/e6 m/e7
