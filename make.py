@@ -235,5 +235,5 @@ for q, h, s in (((6, 4), (4, 3), "W"), ((-6, 4), (-5, 3), "E"), ((0, -6), (0, -5
 l.put("solar-panel", 6, 6); l.put(MP, 4, 4); l.put(MP, -5, 2); l.save()
 ring = {(q, r) for q in range(-5, 5) for r in range(-5, 5) if not (-4 <= q <= 3 and -4 <= r <= 3)}
 for nm, C in (("floora", CA | ring), ("floorb", set(WORLD) | ring)):
-    cs = sorted(C, key=lambda c: abs(c[0]) + abs(c[1]))
+    cs = sorted(C - {(q, -8) for q in (-4, -3, -2, 1, 2, 3)}, key=lambda c: abs(c[0]) + abs(c[1]))
     open(os.path.join(HERE, "lua", nm + ".lua"), "w").write("-- written by make.py: floor ordered again wherever a rock broke it, nearest the hub first; and what was broken off it is ordered by its own ghost\nlocal C={" + ",".join("{%d,%d}" % c for c in cs) + "}\nfor _,p in pairs(game.forces.player.platforms) do if p.hub then local s,n=p.surface,0 for _,c in pairs(C) do local q={c[1]+0.5,c[2]+0.5} if s.get_tile(c[1],c[2]).name~=\"space-platform-foundation\" and s.count_entities_filtered{name=\"tile-ghost\",position=q}==0 then s.create_entity{name=\"tile-ghost\",inner_name=\"space-platform-foundation\",position=q,force=\"player\"} n=n+1 end end rcon.print(n..\" floor ordered of \"..#C) end end\n")

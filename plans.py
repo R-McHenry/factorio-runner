@@ -151,7 +151,7 @@ def orbit():
     up = lambda n, tag: [f"  {tag}: paste out/{n}.fkp @0,0 ghosts on platform-1"]; W = ["  at +1m30s", G("wireup.lua surface=platform-1")]
     return ["  at +7m", G("siloload.lua space-platform-starter-pack=1"), "  at +50s", "  game --file platform.lua create name=lantern planet=gleba", "  game --file platform.lua launch name=lantern x=70 y=42", "  at +15s", "  oa: paste out/orba.fkp @0,0 ghosts on platform-1"]  + \
         flight("20s", space_platform_foundation=37, inserter=7, medium_electric_pole=5, solar_panel=1) + ["  at +40s", G("wireup.lua surface=platform-1")] + flight("1m", asteroid_collector=1, crusher=2, assembling_machine_2=1, solar_panel=1, medium_electric_pole=1, space_platform_foundation=12, iron_plate=400) + W + ["  obb: paste out/orbb.fkp @0,0 ghosts on platform-1"] + \
-        flight("1m", space_platform_foundation=50) + flight("1m30s", asteroid_collector=1, crusher=1, electric_furnace=1, assembling_machine_2=1, inserter=11, medium_electric_pole=2, solar_panel=1, gun_turret=4, space_platform_foundation=21) + W + flight("1m", space_platform_foundation=20, iron_plate=600) + W
+        flight("1m", space_platform_foundation=50) + flight("1m30s", asteroid_collector=1, crusher=1, electric_furnace=1, assembling_machine_2=1, inserter=11, medium_electric_pole=2, solar_panel=1, gun_turret=4, space_platform_foundation=20) + W + flight("1m", space_platform_foundation=50) + W + flight("1m", space_platform_foundation=20, iron_plate=600) + W
 def tend(first, n, b_from):
     """Every minute: broken floor ordered again, wires pulled, the collectors told what to gather."""
     o = ["[ # tending the platform", f"  at +{first}"]

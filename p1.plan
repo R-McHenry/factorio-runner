@@ -346,7 +346,25 @@ game --file lua/orbit_bench.lua
   at +25s
   game --file lua/rocket.lua name=lantern
   at +1m30s
-  game --file lua/siloload.lua asteroid-collector=1 crusher=1 electric-furnace=1 assembling-machine-2=1 inserter=11 medium-electric-pole=2 solar-panel=1 gun-turret=4 space-platform-foundation=21
+  game --file lua/siloload.lua asteroid-collector=1 crusher=1 electric-furnace=1 assembling-machine-2=1 inserter=11 medium-electric-pole=2 solar-panel=1 gun-turret=4 space-platform-foundation=20
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +1m30s
+  game --file lua/wireup.lua surface=platform-1
+  at +1m
+  game --file lua/siloload.lua space-platform-foundation=50
   at +25s
   game --file lua/rocket.lua name=lantern
   at +25s
