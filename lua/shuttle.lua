@@ -1,0 +1,7 @@
+-- one ship to and fro: ARGS name=N a=SAFE b=FAR full=ROUNDS low=ROUNDS until=UNIX? ITEM=LEAST... ; at a it leaves with FULL rounds (and what ARGS ask), at b when its asks are all aboard or its rounds fall to LOW. trips=N: only so many visits to b
+local kv=ARGS.kv for _,p in pairs(game.forces.player.platforms) do if p.name==kv.name and p.hub then local at=p.space_location and p.space_location.name local h=p.hub.get_inventory(defines.inventory.hub_main) local m=h.get_item_count('firearm-magazine')
+ local function go(to) p.schedule={current=1,records={{station=to}}} p.paused=false rcon.print(kv.name..' leaves '..at..' for '..to..' with '..m) end
+ if at==kv.a then local miss={} if m<tonumber(kv.full) then miss[1]='rounds '..m end for k,v in pairs(kv) do if prototypes.item[k] and h.get_item_count(k)<tonumber(v) then miss[#miss+1]=k..' '..h.get_item_count(k) end end
+  if kv.unless and h.get_item_count(kv.unless)>0 then miss[#miss+1]='has been' end if #miss==0 then go(kv.b) else rcon.print(table.concat(miss,', ')) end
+ elseif at==kv.b then local miss={} for _,sec in pairs(p.hub.get_logistic_sections().sections) do for _,f in pairs(sec.filters) do if f.value and h.get_item_count(f.value.name)<f.min then miss[#miss+1]=f.value.name end end end
+  if #miss==0 or m<tonumber(kv.low) then go(kv.a) end rcon.print('rounds '..m..' lacks '..table.concat(miss,' ')) else rcon.print('under way, rounds '..m) end end end

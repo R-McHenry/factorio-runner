@@ -1,11 +1,106 @@
-# Swift: everything into the bare hub
-from p19
-game --file ../fk/library/platform.lua create name=swift planet=fulgora
+# Wren and Robin as shuttles: space packs down to Fulgora's labs, the seat on Vulcanus up into their holds; they gather 3,000 rounds over Nauvis first
+from p19b
+decon -55,-102,-55,-102                          # no more floor
+paste out/wren_rounds.fkp @0,0 ghosts on platform-1
+paste out/wren_rounds.fkp @0,0 ghosts on platform-2
+request @-64,-100 cargo-landing-pad space-science-pack=3000
+game --file lua/pause.lua research=off
+on helm1 repeat 5m when time < 300h do game --file lua/helm.lua name=wren -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+on helm2 repeat 5m when time < 300h do game --file lua/helm.lua name=robin -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+on way repeat 1m when time < 300h do game --file lua/where.lua
 [
-  when used space-platform-starter-pack >= 4
-  game --file lua/ask.lua hub=swift space-platform-foundation=500:50 gun-turret=12:12 transport-belt=24:24 splitter=1:1 underground-belt=2:2 inserter=48:48 fast-inserter=4:4 long-handed-inserter=3:3 medium-electric-pole=46:46 solar-panel=34:34 accumulator=9:9 crusher=2:2 asteroid-collector=3:3 assembling-machine-2=6:6 electric-furnace=3:3 chemical-plant=3:3 pump=1:1 thruster=1:1 pipe=38:38 repair-pack=50:50 cargo-landing-pad=1:1 big-electric-pole=5:5 roboport=3:3 storage-chest=4:4 pumpjack=1:1 requester-chest=11:11 passive-provider-chest=8:8 electric-mining-drill=2:2 offshore-pump=1:1 steel-chest=1:1 lab=5:5 efficiency-module=24:24 steel-plate=200:200 electronic-circuit=120:120 refined-concrete=80:80 lubricant-barrel=2:2 logistic-robot=40:40 construction-robot=20:20 automation-science-pack=200:200 logistic-science-pack=200:200 chemical-science-pack=200:200 firearm-magazine=1300:100
-  asked: warn "the hub is asked for everything"
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_schest3.fkp @0,0 ghosts
+  when have steel-chest >= 30
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_pad.fkp @0,0 ghosts
+  when have cargo-landing-pad >= 1
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_sbar.fkp @0,0 ghosts
+  when have barrel >= 2
+  decon -48,-128,-48,-128
+  at +1m
+  paste out/_s23_barrel.fkp @0,0 ghosts
+  when have lubricant-barrel >= 2
+  paste out/_s23_back.fkp @0,0 ghosts
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_frame.fkp @0,0 ghosts
+  when have flying-robot-frame >= 20
+  w1: warn "chests, pad, lubricant"
 ]
-on held repeat 5m when done asked do game --file lua/held.lua name=swift
-on helm repeat 2m when time < 300h do game --file lua/helm.lua name=robin -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+[
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_big.fkp @0,0 ghosts
+  when have big-electric-pole >= 5
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_port.fkp @0,0 ghosts
+  when have roboport >= 3
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_drill.fkp @0,0 ghosts
+  when have electric-mining-drill >= 2
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_solar3.fkp @0,0 ghosts
+  when have solar-panel >= 26
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_am1.fkp @0,0 ghosts
+  when have assembling-machine-1 >= 4
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_pole2.fkp @0,0 ghosts
+  when have medium-electric-pole >= 40
+  w2: warn "panels, poles, ports"
+]
+[
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_am2.fkp @0,0 ghosts
+  when have assembling-machine-2 >= 6
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_rchest.fkp @0,0 ghosts
+  when have requester-chest >= 12
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_pchest.fkp @0,0 ghosts
+  when have passive-provider-chest >= 9
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_stchest.fkp @0,0 ghosts
+  when have storage-chest >= 4
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_pipe.fkp @0,0 ghosts
+  when have pipe >= 40
+  when done w1
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_crobot.fkp @0,0 ghosts
+  when have construction-robot >= 20
+  w3: warn "chests, robots"
+]
+[
+  when done w1 and done w2 and done w3
+  game --file lua/ask.lua hub=wren cargo-landing-pad=1:1 big-electric-pole=5:5 roboport=3:3 storage-chest=4:4 medium-electric-pole=30:30 solar-panel=26:26 inserter=24:24 requester-chest=12:12 passive-provider-chest=9:9 pipe=25:25 accumulator=6:6 construction-robot=20:20 logistic-robot=40:40
+  game --file lua/ask.lua hub=robin pumpjack=1:1 assembling-machine-2=6:6 electric-mining-drill=2:2 offshore-pump=1:1 steel-chest=1:1 lab=5:5 efficiency-module=24:24 steel-plate=200:200 electronic-circuit=150:150 refined-concrete=80:80 lubricant-barrel=2:2 automation-science-pack=300:300 logistic-science-pack=300:300 chemical-science-pack=300:300 low-density-structure=60:60 rocket-fuel=60:60
+  ready: warn "the seat on Vulcanus is in stock"
+  save p20a
+]
+[
+  when done ready and have space-science-pack >= 900
+  game --file lua/pause.lua research=on
+  game --file lua/first.lua planet-discovery-vulcanus
+  when research planet-discovery-vulcanus
+  save p20b
+]
+on wrens repeat 1m when done ready do game --file lua/shuttle.lua name=wren a=nauvis b=fulgora full=2950 low=1300 unless=roboport space-science-pack=500
+on robins repeat 1m when done ready do game --file lua/shuttle.lua name=robin a=nauvis b=fulgora full=2950 low=1300 unless=lab space-science-pack=500
 end +2400m

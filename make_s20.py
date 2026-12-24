@@ -42,6 +42,8 @@ if __name__ == "__main__":
     L.ents = [e for e in whole_ents if e[0] in tur or (e[1] in (INS, "fast-inserter") and (e[2], e[3]) in at) or (e[1] in (BELT, "splitter", "underground-belt") and e[2] > 0) or e[1:4] == ("solar-panel", 6, -7) or (e[1] == POLE and (e[2], e[3]) in ((2, -5), (4, 0), (-5, -1), (-5, -5), (7, -5), (5, -10), (9, -10)))]
     first = {c for e in L.ents for c in L.cells(e[1], e[2], e[3], e[4])}
     print("guns:", [e[1:4] for e in L.ents]); L.wires = []; G2 = {k for k, *_ in L.ents}; gone = {k: v for k, v in lib.POLES.items() if k not in G2}; [lib.POLES.pop(k) for k in gone]; L.name = "wren_guns"; L.write(); lib.POLES.update(gone); L.name = "wren"; L.ents = whole_ents
+    # in the quiet orbit of Nauvis she presses for a whole round trip
+    lib.POLES.clear(); R = Lay("wren_rounds"); R.ins(-4, -5, "S", kind="fast-inserter", only="iron-plate", **when(M, 3200)); R.write()
     lib.POLES.clear(); lib.POLES.update(keep); json.dump(keep, open(lib.REG, "w"))
     pack = {(x, y) for x in range(-5, 5) for y in range(-5, 5)}; whole = set(L.used) | pack
     out, st = set(), [(-20, -20)]

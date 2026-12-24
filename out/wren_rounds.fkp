@@ -1,0 +1,2 @@
+fkp 3 wren_rounds
+e k1 fast-inserter -4,-5 S circuit_condition='{"first_signal":{"name":"firearm-magazine"},"comparator":"<","constant":3200}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
