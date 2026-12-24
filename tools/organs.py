@@ -40,7 +40,7 @@ def miner(page, ore, tip=-1, flow=None, least=4000, linked=True, belt_full=7):
     X = (lambda x: x) if s < 0 else (lambda x: -x)
     order = [X(6 - i) for i in range(7)] if s < 0 else [X(6 - i) for i in range(7)]
     for i in range(7):
-        c.add(f"b{i}", "transport-belt", X(i), 0, d, **(READ if i == 0 else {}))
+        c.add(f"b{i}", "transport-belt", X(i), 0, d, **(READ if i == 3 else {}))
     for i, a in enumerate((1, 4)):
         x = a if s < 0 else -a - 2
         c.add(f"n{i}", "electric-mining-drill", x, -3, S)
@@ -48,7 +48,8 @@ def miner(page, ore, tip=-1, flow=None, least=4000, linked=True, belt_full=7):
     c.add("pole", "medium-electric-pole", 0, -1)
     box = (-L, -4, L, 8) if s < 0 else (1, -4, L, 8)
     brain(c, dict(dep=(0, -2), say=(0, -3), **{"if": (0, 1)}, eye=(0, 3)), page, (s * L, 0),
-          [(ore, ">", least), ("G", "=", 0)], scan=None)
+          [(ore, ">", least, "green"), ("G", "=", 0), (ore, "<", belt_full, "red")], scan=None)
+    c.red("if", "b3")   # the ore on the belt comes in on the decider's red side, the ore in the ground on its green
     # the eye stands at 0,3: the box it looks at is the next cell's ground; its own ghosts are watched too
     c.add("eye", "area-scanner", 0, 3, **scanner(-L if s < 0 else 1, -6, L, 7))
     c.green("if", "eye")
@@ -66,7 +67,7 @@ def smelter(page, ore, plate, fuel="coal", tip=-1, linked=True, furnace="stone-f
     out, home = (W, E) if s < 0 else (E, W)
     for i in range(7):
         c.add(f"f{i}", "transport-belt", X(i), 0, out, **(READ if i == 0 else {}))
-        c.add(f"p{i}", "transport-belt", X(i), 1, home, **(READ if i == 1 else {}))
+        c.add(f"p{i}", "transport-belt", X(i), 1, home, **(READ if i == 6 else {}))
     for i, a in enumerate((1, 3, 5)):
         x = a if s < 0 else -a - 1
         c.add(f"fn{i}", furnace, x, -3)
@@ -78,7 +79,7 @@ def smelter(page, ore, plate, fuel="coal", tip=-1, linked=True, furnace="stone-f
         c.add(f"is{i}", "long-handed-inserter", x + 1, 2, N)    # feed -> south furnace
     c.add("pole", "medium-electric-pole", 0, -1)
     brain(c, dict(dep=(0, -2), say=(0, -3), **{"if": (0, 2)}), page, (s * L, 0),
-          [(ore, ">=", pile), (fuel, ">=", pile), (plate, "<", 7)], reads=("f0", "p1"))
+          [(ore, ">=", pile), (fuel, ">=", pile), (plate, "<", 6)], reads=("f0", "p6"))
     if linked:
         link(c, "pole", -s * L, 0)
     return c, (0, -2), (s * L, 0)

@@ -174,7 +174,7 @@ def opening(folder):
     r.lay("bench2", "bench1")
     r.until("machines", lambda: made("assembling-machine-1") >= 3)
     r.lay("bench4")
-    when((lambda: r.known("electric-mining-drill"), lambda: (r.recipe(3, "electric-mining-drill", 4), r.lay("coal"))))
+    when((lambda: r.known("electric-mining-drill"), lambda: (r.recipe(3, "electric-mining-drill", 4), r.lay("coal", "coaltap"))))
     when((lambda: "coal" in r.laid and r.ghosts("coal") <= 4, lambda: (r.lay("iron"), r.lay("coalnorth"), r.lay("copper"), r.lay("copperore"), r.lay("stone"))))
     when((lambda: r.known("electric-mining-drill"), lambda: r.lay("bench7")))
     r.until("recursion", lambda: r.known("recursive-blueprints"), 14)
@@ -198,22 +198,32 @@ def growth(r, minutes):
     r.told = g.g.tick()
     for n in ("coal", "iron", "copper", "copperore", "labs"):
         root(n, False)
-    when((lambda: r.ghosts("yolk") < 0 or have("iron-plate") > 150, lambda: r.decon("yolk")))
-    r.recipe(3, "inserter", 30)
+    pages = genome()["blueprint_book"]["blueprints"]
+    for p, x, y in ((1, -8 - 7, 68), (2, -7 - 7, 50)):     # the first copy of each iron root by hand: the drills lie there
+        r.say("page", p, "by hand at", (x, y), g.lay(encode({"blueprint": pages[p - 1]["blueprint"]}), x, y))
+    # first what makes circuits, gears and furnaces by the belt, then the brains: a brain costs twenty circuits
+    r.decon("yolk"), r.decon("coaltap")
+    r.lay("wafer", "makers", "kiln", "cablemaker")
     r.recipe(2, "electronic-circuit", 150), r.recipe(4, "transport-belt", 150)
-    r.lay("bench6")
-    r.research("electric-energy-distribution-1", "research-speed-1", "automation-2")
-    when((lambda: made("arithmetic-combinator") >= 1, lambda: r.recipe(6, "constant-combinator", 2)))
-    when((lambda: made("constant-combinator") >= 8, lambda: r.lay("stock", "auto3", "auto6")))
-    when((lambda: r.ghosts("yolk") > 20, lambda: r.lay("makers", "cablemaker", "kiln")))
+    r.recipe(3, "inserter", 30)
+    when((lambda: have("inserter") >= 18, lambda: r.recipe(3, "assembling-machine-1", 3)))
     when((lambda: "makers" in r.laid and r.ghosts("makers") == 0, lambda: r.decon("bench0")))
     when((lambda: "cablemaker" in r.laid and r.ghosts("cablemaker") == 0, lambda: r.decon("bench1")))
-    when((lambda: made("blueprint-deployer") >= 9, lambda: r.lay("wafer")))
+    def brains():
+        r.lay("bench6", "bench9")
+        when((lambda: made("arithmetic-combinator") >= 1, lambda: r.recipe(6, "constant-combinator", 2)))
+        when((lambda: made("constant-combinator") >= 8, lambda: r.lay("stock", "auto3", "auto6")))
+    when((lambda: r.ghosts("wafer") + r.ghosts("makers") + r.ghosts("kiln") <= 1, brains))
+    r.research("electric-energy-distribution-1", "research-speed-1", "automation-2")
     when((lambda: known("steel-processing"), lambda: r.lay("steel")))
-    when((lambda: known("logistic-science-pack"), lambda: (root("packs"), r.lay("bench9", "bench10"))))
+    when((lambda: known("logistic-science-pack"), lambda: (root("packs"), r.lay("bench10"))))
     when((lambda: known("electric-energy-distribution-1"), lambda: r.lay("bench11")))
     while g.g.tick() < minutes * 3600:
         r.step(.5)
+        if not r.keep and "steady" not in g.g.saves():
+            g.g.save("steady")
+            json.dump(sorted(r.laid), open(os.path.join(g.folder, "laid2.json"), "w"))
+            r.say("saved: steady (nothing left for the player)")
         if g.g.tick() >= r.told:
             r.glance()
             r.told += 5 * 3600

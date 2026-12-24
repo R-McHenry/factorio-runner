@@ -129,6 +129,8 @@ def decider(conds, out="construction-robot", n=1):
         if q[0] == "or":
             kind, q = "or", q[1:]
         o = {"first_signal": sig(q[0]), "comparator": q[1], "compare_type": kind}
+        if len(q) > 3:   # look at one wire only
+            o["first_signal_networks"] = {"red": q[3] == "red", "green": q[3] == "green"}
         if isinstance(q[2], str):
             o["second_signal"] = sig(q[2])
         else:

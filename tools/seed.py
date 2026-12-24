@@ -168,7 +168,7 @@ def parts():
     i.run("ore", [(-1, 70), (1, 70), (1, 53)])
     for n, y in enumerate((43, 45)):
         i.add(f"ci{n}", "fast-inserter", 13, y, W)
-        chest(i, f"cc{n}", 14, y, "iron-plate", 6)
+        chest(i, f"cc{n}", 14, y, "iron-plate", 3)
     i.poles((2, 58), (2, 66), (-1, 69), start=(0, 51))
     c, o, _ = miner(1, "iron-ore", linked=False)
     i.merge(c, -8, 70, "m_")
@@ -186,8 +186,9 @@ def parts():
     c5.poles((20, 48), (26, 48), (33, 49), start=(13, 48))
     c5.copper("pole33,49", "m_pole")
     c5.run("a", [(33, 50), (12, 50)])
-    c5.add("ci", "inserter", 21, 51, N)   # a little coal for the robots' stock
-    chest(c5, "cc", 21, 52, "coal", 4)
+    ct = part("coaltap")   # a little coal for the robots' stock while the burners stand
+    ct.add("ci", "inserter", 21, 51, N)
+    chest(ct, "cc", 21, 52, "coal", 4)
     c5.add("split", "splitter", 11, 49, W)
     c5.run("b", [(10, 50), (1, 50), (1, 51)])
     n5 = part("coalnorth")
