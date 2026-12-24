@@ -213,7 +213,7 @@ SBILL = {"iron-ore": 90, "copper-ore": 70, "iron-plate": 60}
 CHUNK = {"metallic-asteroid-chunk": 18, "carbonic-asteroid-chunk": 16, "oxide-asteroid-chunk": 10}
 OVER = {"iron-ore": 300, "copper-ore": 150, "iron-plate": 600, "copper-plate": 400, "carbon": 500, "sulfur": 200, "ice": 300, "calcite": 150}
 # what the free builder keeps in the hub, by stage; it makes the first of these (in the game's order) that is short
-BUILD1 = {"pipe": 60, "stone-wall": 20, "grenade": 10, "firearm-magazine": 20, "piercing-rounds-magazine": 10}
+BUILD1 = {"pipe": 60, "stone-wall": 20, "grenade": 10, "piercing-rounds-magazine": 10}
 BUILD2 = {"inserter": 30, "transport-belt": 40, "pipe": 80, "fast-inserter": 2, "medium-electric-pole": 5, "iron-stick": 10}
 
 
@@ -222,7 +222,7 @@ ROWS0 = {W: [16, 6, -4, -14, -24, -34], E: [36, 26, 16, 6, -4, -14, -24, -34]}
 
 def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=True):
     s = Ship(); early = stage < 2; ROWS = {k: v + [-44] for k, v in ROWS0.items()} if stage == 13 else ROWS0
-    if stage == 13: build1 = {"pipe": 60, "lab": 1}; build2 = {**build2, "gun-turret": 6, "firearm-magazine": 400}
+    if stage == 13: build2 = {**build2, "gun-turret": 6, "firearm-magazine": 400}
     if early: am = "assembling-machine-1"
     # ---- south: crushers and furnaces
     fly = stage in (10, 13); STOP = -56 if fly else -41; FY = -53 if fly else -38
@@ -340,6 +340,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
         g = {"type": "virtual", "name": "signal-C"}
         gate = A.add("coalgate", "decider-combinator", -7, -9, N, decider_conditions={"conditions": [{"first_signal": sig("coal"), "comparator": "<", "constant": 30}, {"first_signal": sig("sulfur"), "comparator": ">", "constant": 15, "compare_type": "and"}], "outputs": [{"signal": g, "copy_count_from_input": False}]})
         A.hubnet.append(gate + ".in"); s.net("red", [gate + ".out", "c1", "c2"])
+        s.e["r1"][4].update(cond("coal", ">", 8)); A.hubnet.append("r1")      # and the refinery leaves some coal for plastic and grenades, which come after it on the ring
         for k in ("c1", "c2"): s.e[k][4].update(circuit_enabled=True, circuit_condition={"first_signal": g, "comparator": ">", "constant": 0})
     if stage == 13:      # rounds are made by u1; from the ring's tip a hand a side lays them on the belts that run round the ship
         for side, x0 in ((W, -1), (E, 1)): A.add(f"mag{side}", "bulk-inserter", 2 * x0, -61, W if x0 > 0 else E, **flt("firearm-magazine")); A.pole(2 * x0, -60)
