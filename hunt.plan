@@ -28,11 +28,11 @@ recipe @131,30 foundry casting-iron on vulcanus      # steel lies in heaps; the 
   paste out/vjob_113e_piercing-rounds-magazine.fkp @0,0 ghosts on vulcanus
   paste out/town_poles_b.fkp @0,0 ghosts on vulcanus      # a pole stood in the box the old arm was ordered out of
 ]
-[ at +4h      # by then the guns and rounds lie in the town's chests
+[ at +5h      # by then the guns and rounds lie in the town's chests
   save armed
   game --file spider.lua trash stone iron-ore copper-ore sulfur
   at +2m
-  game --file spider.lua requests gun-turret=209 piercing-rounds-magazine=1672
+  game --file spider.lua requests gun-turret=226 piercing-rounds-magazine=1808
   at +10m
   game --file spider.lua list
   game --file spider.lua go 146,24
@@ -59,11 +59,11 @@ recipe @131,30 foundry casting-iron on vulcanus      # steel lies in heaps; the 
   at +5s
   when arrived kit-spider
   at +5s
-  game --file spider.lua go 52,-150
+  game --file spider.lua go 51,-166
   at +5s
   when arrived kit-spider
   at +5s
-  paste out/hunt_block.fkp @0,0 ghosts on vulcanus
+  paste out/hunt_block.fkp @0,0 ghosts force on vulcanus
   carry piercing-rounds-magazine 8 in @33,-185 --name gun-turret on vulcanus
   carry piercing-rounds-magazine 8 in @33,-183 --name gun-turret on vulcanus
   carry piercing-rounds-magazine 8 in @33,-181 --name gun-turret on vulcanus
@@ -266,6 +266,38 @@ recipe @131,30 foundry casting-iron on vulcanus      # steel lies in heaps; the 
   carry piercing-rounds-magazine 8 in @67,-159 --name gun-turret on vulcanus
   carry piercing-rounds-magazine 8 in @67,-157 --name gun-turret on vulcanus
   carry piercing-rounds-magazine 8 in @67,-155 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-185 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-167 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-157 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-155 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-185 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-167 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-157 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-155 --name gun-turret on vulcanus
   at +12m
   game --file lua/hunt.lua
   save block_stands
@@ -273,7 +305,7 @@ recipe @131,30 foundry casting-iron on vulcanus      # steel lies in heaps; the 
   at +5s
   when arrived kit-spider
   at +5s
-  paste out/hunt_decoys.fkp @0,0 ghosts on vulcanus
+  paste out/hunt_decoys.fkp @0,0 ghosts force on vulcanus
   carry piercing-rounds-magazine 8 in @21,-171 --name gun-turret on vulcanus
   carry piercing-rounds-magazine 8 in @11,-169 --name gun-turret on vulcanus
   carry piercing-rounds-magazine 8 in @1,-169 --name gun-turret on vulcanus
@@ -290,7 +322,17 @@ recipe @131,30 foundry casting-iron on vulcanus      # steel lies in heaps; the 
   at +5s
   when arrived kit-spider
   at +5s
-  at +2m
+  at +10m
+  game --file lua/hunt.lua
+  at +10m
+  game --file lua/hunt.lua
+  at +10m
+  game --file lua/hunt.lua
+  at +10m
+  game --file lua/hunt.lua
+  at +10m
+  game --file lua/hunt.lua
+  at +10m
   game --file lua/hunt.lua
   save hunted
   stop

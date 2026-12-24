@@ -1,6 +1,6 @@
-# BENCH: the ground round the tungsten field
+# BENCH: the ground between the town and the coal field
 from start
-[ game --file lua/bench_ground.lua -76 -252 -24 -218
+[ game --file lua/bench_ground.lua -30 50 118 128 coal
   stop
 ]
 end 1h

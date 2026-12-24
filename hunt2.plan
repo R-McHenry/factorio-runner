@@ -1,0 +1,311 @@
+# hunt.plan's second half, from the save armed: the first try left the spider ten tiles short of the block's back rows.
+from armed
+[ at +80m      # 920 rounds were not enough for them all
+  game --file spider.lua trash stone iron-ore copper-ore sulfur
+  at +2m
+  game --file spider.lua requests gun-turret=226 piercing-rounds-magazine=1808
+  at +10m
+  game --file spider.lua list
+  game --file spider.lua go 146,24
+  at +5s
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 51,-166
+  at +5s
+  when arrived kit-spider
+  at +5s
+  paste out/hunt_block.fkp @0,0 ghosts force on vulcanus
+  carry piercing-rounds-magazine 8 in @33,-185 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @33,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @33,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @33,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @33,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @33,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @33,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @35,-185 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @35,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @35,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @35,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @35,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @35,-167 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @35,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @35,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @35,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @37,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @37,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @37,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @37,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @37,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @37,-167 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @37,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @37,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @37,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @39,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @39,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @39,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @39,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @39,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @39,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @39,-167 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @39,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @39,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @39,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @41,-185 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @41,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @41,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @41,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @41,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @41,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @41,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @41,-167 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @41,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @43,-185 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @43,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @43,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @43,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @43,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @43,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @43,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @43,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @43,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @43,-167 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @43,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @45,-185 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @45,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @45,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @45,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @45,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @45,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @45,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @45,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @45,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @45,-167 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @45,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @47,-185 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @47,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @47,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @47,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @47,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @47,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @47,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @47,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @47,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @47,-167 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @47,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @47,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @47,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @49,-185 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @49,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @49,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @49,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @49,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @49,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @49,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @49,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @49,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @49,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @49,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @51,-185 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @51,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @51,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @51,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @51,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @51,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @51,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @51,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @51,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @53,-185 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @53,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @53,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @53,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @53,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @53,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @53,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @53,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @53,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @55,-185 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @55,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @55,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @55,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @55,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @55,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @55,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @57,-185 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @57,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @57,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @57,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @57,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @57,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @57,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @57,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @57,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @57,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @59,-185 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @59,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @59,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @59,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @59,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @59,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @59,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @59,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @59,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @61,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @61,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @61,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @61,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @61,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @61,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @61,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @63,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @63,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @63,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @63,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @63,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @63,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @63,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @63,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @33,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @33,-157 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @33,-155 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @35,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @35,-157 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @35,-155 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @37,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @37,-157 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @37,-155 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @39,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @39,-157 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @39,-155 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @41,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @41,-157 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @41,-155 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @43,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @43,-157 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @43,-155 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @45,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @47,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @47,-155 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @49,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @51,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @55,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @61,-157 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @61,-155 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @63,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @63,-157 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @63,-155 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @65,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @65,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @65,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @65,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @65,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @65,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @65,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @65,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @67,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @67,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @67,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @67,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @67,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @67,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @67,-167 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @67,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @67,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @67,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @65,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @65,-157 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @65,-155 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @67,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @67,-157 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @67,-155 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-185 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-167 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-157 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @69,-155 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-185 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-183 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-181 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-179 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-177 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-175 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-173 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-167 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-163 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-161 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-159 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-157 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @71,-155 --name gun-turret on vulcanus
+  at +12m
+  game --file lua/hunt.lua
+  save block_stands
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +5s
+  paste out/hunt_decoys.fkp @0,0 ghosts force on vulcanus
+  carry piercing-rounds-magazine 8 in @21,-171 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @11,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @1,-169 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @-12,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @-15,-165 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @-12,-168 --name gun-turret on vulcanus
+  carry piercing-rounds-magazine 8 in @-15,-168 --name gun-turret on vulcanus
+  at +25s
+  game --file spider.lua go 20,-120
+  at +5s
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +5s
+  at +10m
+  game --file lua/hunt.lua
+  at +10m
+  game --file lua/hunt.lua
+  at +10m
+  game --file lua/hunt.lua
+  at +10m
+  game --file lua/hunt.lua
+  at +10m
+  game --file lua/hunt.lua
+  at +10m
+  game --file lua/hunt.lua
+  save hunted
+  stop
+]
+end 3000m

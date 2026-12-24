@@ -19,6 +19,7 @@ if __name__ == "__main__":
      "upgrade @153,45 steel-chest requester-chest on vulcanus", "upgrade @147,45 steel-chest passive-provider-chest on vulcanus", "[ at +2m", "  request @153,45 requester-chest tungsten-ore=200 carbon=100 on vulcanus", "]",
      "request @117,20 requester-chest iron-plate=100 copper-cable=200 on vulcanus", "request @119,18 requester-chest iron-plate=100 copper-cable=200 on vulcanus",
      "[ when finished_metallurgic", "]",
+     "[ at +5s"] + vjob("E", "advanced-circuit", 400, {"plastic-bar": 100, "copper-cable": 100, "electronic-circuit": 100}) + POLE + ["]",
      "[ at +5s"] + tour(BACK_[4:], 1) + ["  game --file spider.lua trash gun-turret piercing-rounds-magazine", "  game --file spider.lua requests big-mining-drill=3 solar-panel=6 medium-electric-pole=6 steel-chest=4", "  at +8m", "  game --file spider.lua list"] + \
      tour(IN_ + OUT_, 1) + ["  outpost: paste out/outpost.fkp @0,0 ghosts on vulcanus", "  when built outpost", "  save outpost_stands"] + fetch(15) + ["  save first_ore"] + fetch(20) + ["  save second_ore"] + fetch(30) + \
      ["  save third_ore", "  stop", "]", "end 3000m", ""]
