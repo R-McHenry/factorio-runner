@@ -1,0 +1,29 @@
+"""Stage 11: science on Vulcanus. Two hubs make red, green and blue packs from the town's plates and the island's plastic and sulfur; eight labs stand round two chests."""
+from make_silo import *
+import make_vulcan as V
+from make_vulcan import on_vulcanus, hard, rock
+W3 = read_layout(os.path.join(OUT, "world_town.fkp")); on_vulcanus(); isle.ROCKS = frozenset()
+B, C, L1, L2, R5 = (142, 64), (118, 69), (118, 60), (127, 60), (127, 67)
+RB = {"iron-plate": 60, "copper-plate": 40, "iron-gear-wheel": 60, "electronic-circuit": 30, "inserter": 20, "transport-belt": 20}
+RC_ = {"steel-plate": 40, "iron-gear-wheel": 40, "pipe": 60, "engine-unit": 40, "advanced-circuit": 40, "sulfur": 20}
+RL = {k: 40 for k in ("automation-science-pack", "logistic-science-pack", "chemical-science-pack", "space-science-pack", "metallurgic-science-pack")}
+p = Draw("p_")
+hub(p, "c", *B, RB); hub(p, "c", *C, RC_)
+for s, r, n in (("E", "automation-science-pack", 400), ("S", "transport-belt", 100), ("W", "inserter", 100), ("N", "logistic-science-pack", 400)): arm(p, "c", *B, s, r, n, machine="assembling-machine-2")
+for s, r, n in (("E", "chemical-science-pack", 400), ("S", "engine-unit", 100), ("W", "chemical-science-pack", 400), ("N", "engine-unit", 100)): arm(p, "c", *C, s, r, n, machine="assembling-machine-2")
+for c in (L1, L2):
+    p.put("c", RQ_ if (RQ_ := "requester-chest") else "", *c, attrs=asks_attr(RL))
+    for s in "ESWN":
+        x, y = TURN[s](1, 0); f = {"E": "W", "S": "N", "W": "E", "N": "S"}[s]; p.put("c", "inserter", c[0] + x, c[1] + y, f); x, y = TURN[s](3, 0); p.put("c", "lab", c[0] + x, c[1] + y)
+p.put("c", "roboport", *R5)
+if __name__ == "__main__":
+    lay = p.layout()
+    if c := cells(lay) & cells(W3): print("CLASH", sorted(c)[:9])
+    if c := cells(lay) & hard: print("IN CLIFF", sorted(c)[:9])
+    if f := list(invariant_clash(lay)): print("CLASH inside", f[:5])
+    camp_poles = {k for k in W3.entities if k.startswith("+w/vc_") or k.startswith("+w/wq_")}; base = merge(only(W3, camp_poles), lay)
+    c = place_poles(base, pole="medium-electric-pole", standing=sorted(camp_poles), keep_off=frozenset(hard | cells(W3)))
+    for f in c.findings: print("   ", "warn" if f.warning else "POLE", f.code, f.where, f.msg[:200])
+    w = merge(base, flat(c.layout, "wp_")); save(only(w, {k for k, e in w.entities.items() if is_pole(e)}), "packs_poles"); save(lay, "packs")
+    write_layout(merge(only(W3, set(W3.entities) - camp_poles), w), os.path.join(OUT, "world_packs.fkp")); print("rocks", len(cells(lay) & rock))
+    print(bill(only(w, set(w.entities) - camp_poles)))

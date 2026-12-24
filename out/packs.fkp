@@ -1,0 +1,51 @@
+fkp 3 flat
+cover w
+e +w/p_c_0 requester-chest 142,64 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":60},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":40},{"index":3,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":60},{"index":4,"name":"electronic-circuit","quality":"normal","comparator":"=","count":30},{"index":5,"name":"inserter","quality":"normal","comparator":"=","count":20},{"index":6,"name":"transport-belt","quality":"normal","comparator":"=","count":20}]}]}'
+e +w/p_c_1 passive-provider-chest 145,67
+e +w/p_c_2 passive-provider-chest 139,61
+e +w/p_c_3 requester-chest 118,69 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":40},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":40},{"index":3,"name":"pipe","quality":"normal","comparator":"=","count":60},{"index":4,"name":"engine-unit","quality":"normal","comparator":"=","count":40},{"index":5,"name":"advanced-circuit","quality":"normal","comparator":"=","count":40},{"index":6,"name":"sulfur","quality":"normal","comparator":"=","count":20}]}]}'
+e +w/p_c_4 passive-provider-chest 121,72
+e +w/p_c_5 passive-provider-chest 115,66
+e +w/p_c_6 inserter 143,64 W
+e +w/p_c_7 assembling-machine-2 145,64 recipe=automation-science-pack
+e +w/p_c_8 inserter 145,66 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"automation-science-pack"},"comparator":"<","constant":400}'
+e +w/p_c_9 inserter 142,65
+e +w/p_c_10 assembling-machine-2 142,67 recipe=transport-belt
+e +w/p_c_11 inserter 144,67 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"transport-belt"},"comparator":"<","constant":100}'
+e +w/p_c_12 inserter 141,64 E
+e +w/p_c_13 assembling-machine-2 139,64 recipe=inserter
+e +w/p_c_14 inserter 139,62 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"inserter"},"comparator":"<","constant":100}'
+e +w/p_c_15 inserter 142,63 S
+e +w/p_c_16 assembling-machine-2 142,61 recipe=logistic-science-pack
+e +w/p_c_17 inserter 140,61 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"logistic-science-pack"},"comparator":"<","constant":400}'
+e +w/p_c_18 inserter 119,69 W
+e +w/p_c_19 assembling-machine-2 121,69 recipe=chemical-science-pack
+e +w/p_c_20 inserter 121,71 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"chemical-science-pack"},"comparator":"<","constant":400}'
+e +w/p_c_21 inserter 118,70
+e +w/p_c_22 assembling-machine-2 118,72 recipe=engine-unit
+e +w/p_c_23 inserter 120,72 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"engine-unit"},"comparator":"<","constant":100}'
+e +w/p_c_24 inserter 117,69 E
+e +w/p_c_25 assembling-machine-2 115,69 recipe=chemical-science-pack
+e +w/p_c_26 inserter 115,67 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"chemical-science-pack"},"comparator":"<","constant":400}'
+e +w/p_c_27 inserter 118,68 S
+e +w/p_c_28 assembling-machine-2 118,66 recipe=engine-unit
+e +w/p_c_29 inserter 116,66 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"engine-unit"},"comparator":"<","constant":100}'
+e +w/p_c_30 requester-chest 118,60 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","count":40},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"=","count":40},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"=","count":40},{"index":4,"name":"space-science-pack","quality":"normal","comparator":"=","count":40},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":40}]}]}'
+e +w/p_c_31 inserter 119,60 W
+e +w/p_c_32 lab 121,60
+e +w/p_c_33 inserter 118,61
+e +w/p_c_34 lab 118,63
+e +w/p_c_35 inserter 117,60 E
+e +w/p_c_36 lab 115,60
+e +w/p_c_37 inserter 118,59 S
+e +w/p_c_38 lab 118,57
+e +w/p_c_39 requester-chest 127,60 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","count":40},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"=","count":40},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"=","count":40},{"index":4,"name":"space-science-pack","quality":"normal","comparator":"=","count":40},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":40}]}]}'
+e +w/p_c_40 inserter 128,60 W
+e +w/p_c_41 lab 130,60
+e +w/p_c_42 inserter 127,61
+e +w/p_c_43 lab 127,63
+e +w/p_c_44 inserter 126,60 E
+e +w/p_c_45 lab 124,60
+e +w/p_c_46 inserter 127,59 S
+e +w/p_c_47 lab 127,57
+e +w/p_c_48 roboport 127,67
