@@ -1,7 +1,7 @@
 # Stage 5 (written by make_raft.py): the raft over Nauvis, white packs down to the labs.
 from pack_made
 on study repeat 1m when alert no-research do research mining-productivity-1 research-speed-2 worker-robots-speed-2 worker-robots-storage-1 mining-productivity-2 physical-projectile-damage-2 weapon-shooting-speed-2
-on white repeat 1m when alert no-research and research space-science-pack do research logistic-system space-platform-thruster planet-discovery-vulcanus
+on white repeat 1m when alert no-research and research space-science-pack do research space-platform-thruster
 [ paste out/raft_poles.fkp @0,0 ghosts
   paste out/pad.fkp @0,0 ghosts
   paste out/mine_turn.fkp @0,0 ghosts force
@@ -20,7 +20,23 @@ on white repeat 1m when alert no-research and research space-science-pack do res
   paste out/hull.fkp @0,0 ghosts on platform-1
   game --file ../spine/lua/meter.lua surface=platform-1
 ]
-[ when used space-platform-starter-pack >= 1
+[ at +2m      # copper is what the works lack: twice the smelting on the same ground
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 stone-brick=60
+  paste out/job_h7w_steel-furnace.fkp @0,0 ghosts
+  when made steel-furnace >= 8
+  upgrade @6,-36 stone-furnace steel-furnace
+  upgrade @8,-36 stone-furnace steel-furnace
+  upgrade @10,-36 stone-furnace steel-furnace
+  upgrade @12,-36 stone-furnace steel-furnace
+  upgrade @14,-36 stone-furnace steel-furnace
+  upgrade @16,-36 stone-furnace steel-furnace
+  upgrade @18,-36 stone-furnace steel-furnace
+  upgrade @20,-36 stone-furnace steel-furnace
+  done1: game --file lua/state.lua
+]
+[ when done done1 and used space-platform-starter-pack >= 1
   decon -54,-37,-51,-35
   at +40s
   request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 processing-unit=20 electric-engine-unit=32 low-density-structure=60
@@ -42,5 +58,9 @@ on white repeat 1m when alert no-research and research space-science-pack do res
   paste out/job_h7w_electric-furnace.fkp @0,0 ghosts
   when made electric-furnace >= 1
   save raft_parts
+]
+[ when research space-platform-thruster
+  save thrust_known
+  stop
 ]
 end 3000m

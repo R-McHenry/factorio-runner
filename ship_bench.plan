@@ -10,7 +10,11 @@ from start
   paste out/sails_pipes.fkp @0,0 ghosts on platform-1
   paste out/sails.fkp @0,0 ghosts on platform-1
   game --file ../spine/lua/meter.lua surface=platform-1
-  at +90m
-  game --file /tmp/keystone/lua/route.lua name=raft nauvis:firearm-magazine>700 vulcanus:firearm-magazine>500
+  at +20m
+  game --file lua/bench_ship.lua rounds n=2000
+  at +2m
+  game --file lua/route.lua name=raft nauvis:firearm-magazine>700 vulcanus:firearm-magazine>500
+  save ready
 ]
+on look repeat 2m when time > 38m do game --file lua/voyage.lua
 end 40h

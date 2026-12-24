@@ -80,7 +80,8 @@ land = isle.HARD, isle.ROCKS, isle.RESERVED; isle.HARD, isle.ROCKS, isle.RESERVE
 both = flat(layout_loads("fkp 3 draw\ncover w\n" + "\n".join(h.dr.parts["a"] + s.dr.parts["a"]) + "\n"))
 if c_ := invariant_clash(both): print("  CLASH", c_[:10])
 pipes = isle.routed("sails.fk", "p_", both, window=(-11, -8, 7, 28), hands=("inserter",), keep=rect(-4, -4, 3, 3), reserve=False)
-S_ = merge(flat(layout_loads("fkp 3 draw\ncover w\n" + "\n".join(s.dr.parts["a"]) + "\n")), pipes); FS = floor_of(merge(H, S_), FH, rect(4, 17, 5, 20)); write_floor(FS, "sails")
+S_ = merge(flat(layout_loads("fkp 3 draw\ncover w\n" + "\n".join(s.dr.parts["a"]) + "\n")), pipes); FS = floor_of(merge(H, S_), FH, rect(-6, 17, 5, 20) | rect(-2, 21, 1, 24))      # an underground pipe does not join across open space: deck over its whole span
+land_ = 0; write_floor(FS, "sails")
 body = [l for l in open(os.path.join(OUT, "sails.fkp")).read().splitlines()] if 0 else None
 save(pipes, "sails_pipes"); open(os.path.join(OUT, "sails.fkp"), "w").write("fkp 3 draw\ncover w\n" + "\n".join([l for l in h.dr.parts["a"] if "medium-electric-pole" in l] + s.dr.parts["a"]) + "\n" + s.wires(h.posts))
 print("hull:", bill(H)); print("sails:", bill(S_))
@@ -98,13 +99,22 @@ dn.put("lds2", "assembling-machine-2", 23, -31, attrs="recipe=low-density-struct
 dn.put("lds2", "requester-chest", 20, -31, attrs=asks_attr({"steel-plate": 40, "plastic-bar": 100})); dn.put("lds2", "fast-inserter", 21, -31, "W")
 dn.put("lds2", "inserter", 23, -29, "N", limit_attr("low-density-structure", 200)); dn.put("lds2", "storage-chest", 23, -28)
 W2 = finish("raft", drop(world("rocket"), {(-7, 27), (-7, 17)}), dn.layout(), {"pad": lambda k: k.startswith("d_pad"), "whitein": lambda k: k.startswith("d_white"), "lds2": lambda k: k.startswith("d_lds2")}, keep=hubs_ground())
+CU = sorted({int(e.xy[0]) if 0 else W2.xy(e)[0] for e in W2.entities.values() if e.name == 'stone-furnace' and W2.xy(e)[1] == -36})
 plan = ["# Stage 5 (written by make_raft.py): the raft over Nauvis, white packs down to the labs.", "from pack_made",
  "on study repeat 1m when alert no-research do research mining-productivity-1 research-speed-2 worker-robots-speed-2 worker-robots-storage-1 mining-productivity-2 physical-projectile-damage-2 weapon-shooting-speed-2",
- "on white repeat 1m when alert no-research and research space-science-pack do research logistic-system space-platform-thruster planet-discovery-vulcanus",
+ "on white repeat 1m when alert no-research and research space-science-pack do research space-platform-thruster",
  "[ paste out/raft_poles.fkp @0,0 ghosts", "  paste out/pad.fkp @0,0 ghosts", "  paste out/mine_turn.fkp @0,0 ghosts force",
  "  decon -7,17,-7,17      # hub 2 too: its requester goes to the new maker of low density structure", "  decon -7,27,-7,27      # hub 3 has done its work: its requester hands the labs their white packs", "  at +1m", "  paste out/whitein.fkp @0,0 ghosts", "  paste out/lds2.fkp @0,0 ghosts",
  "  game --file platform.lua create name=raft", "  when used space-platform-starter-pack >= 1", "  at +2m", "  save raft_begun",
  "  game --file out/hull_floor.lua surface=platform-1", "  when made space-platform-foundation >= 250", "  at +25m      # floor first: a collector that stands while floor is laid round it can jam", "  paste out/hull.fkp @0,0 ghosts on platform-1", "  game --file ../spine/lua/meter.lua surface=platform-1", "]",
- "[ when used space-platform-starter-pack >= 1"] + works.job("asteroid-collector", 3, {"processing-unit": 20, "electric-engine-unit": 32, "low-density-structure": 60}) + \
- works.job("crusher", 3, {"electric-engine-unit": 30, "low-density-structure": 60}) + works.job("solar-panel", 12, {"electronic-circuit": 90}) + works.job("electric-furnace", 1, {"advanced-circuit": 5, "stone-brick": 10}) + ["  save raft_parts", "]", "end 3000m", ""]
+ "[ at +2m      # copper is what the works lack: twice the smelting on the same ground"] + works.job("steel-furnace", 8, {"stone-brick": 60}) + [f"  upgrade @{x},-36 stone-furnace steel-furnace" for x in CU[:8]] + ["  done1: game --file lua/state.lua", "]",
+ "[ when done done1 and used space-platform-starter-pack >= 1"] + works.job("asteroid-collector", 3, {"processing-unit": 20, "electric-engine-unit": 32, "low-density-structure": 60}) + \
+ works.job("crusher", 3, {"electric-engine-unit": 30, "low-density-structure": 60}) + works.job("solar-panel", 12, {"electronic-circuit": 90}) + works.job("electric-furnace", 1, {"advanced-circuit": 5, "stone-brick": 10}) + ["  save raft_parts", "]", "[ when research space-platform-thruster", "  save thrust_known", "  stop", "]", "end 3000m", ""]
 open(os.path.join(HERE, "raft.plan"), "w").write("\n".join(plan))
+# ---- sails.plan
+plan = ["# Stage 6 (written by make_raft.py): the raft gets engines and guns, and goes to look at Vulcanus.", "from thrust_known",
+ "on study repeat 1m when alert no-research do research gun-turret physical-projectile-damage-2 weapon-shooting-speed-2 planet-discovery-vulcanus logistic-system",
+ "[ game --file out/sails_floor.lua surface=platform-1", "  when done parts and made space-platform-foundation >= %d" % (250 + len(FS)), "  at +25m", "  paste out/sails_pipes.fkp @0,0 ghosts on platform-1", "  paste out/sails.fkp @0,0 ghosts on platform-1", "  at +30m", "  save sails_up", "  when research planet-discovery-vulcanus",
+ "  sent: game --file lua/route.lua name=raft nauvis:firearm-magazine>700 vulcanus:firearm-magazine>500", "  at +60m", "  game --file lua/voyage.lua", "  save voyage", "  stop", "]",
+ "[ when research gun-turret"] + works.job("thruster", 2, {"processing-unit": 20, "electric-engine-unit": 10}) + works.job("gun-turret", 9, {"iron-plate": 60, "iron-gear-wheel": 40}) + works.job("solar-panel", 16, {"electronic-circuit": 90}) + ["  parts: game --file lua/state.lua", "]", "end 3000m", ""]
+open(os.path.join(HERE, "sails.plan"), "w").write("\n".join(plan))

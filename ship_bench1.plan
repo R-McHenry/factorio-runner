@@ -1,0 +1,21 @@
+# BENCH, free materials: the raft with sails, to Vulcanus and back
+from start
+[ game --file lua/bench_ship.lua make
+  at +10s
+  game --file lua/bench_ship.lua fill
+  game --file out/hull_floor.lua surface=platform-1
+  game --file out/sails_floor.lua surface=platform-1
+  at +15m
+  paste out/hull.fkp @0,0 ghosts on platform-1
+  paste out/sails_pipes.fkp @0,0 ghosts on platform-1
+  paste out/sails.fkp @0,0 ghosts on platform-1
+  game --file ../spine/lua/meter.lua surface=platform-1
+  at +20m
+  game --file lua/bench_ship.lua rounds n=2000
+  at +2m
+  game --file lua/route.lua name=raft nauvis:firearm-magazine>700 vulcanus:firearm-magazine>500
+  game --file lua/bench_ship.lua one
+  save ready
+]
+on look repeat 1m when time > 37m do game --file lua/voyage.lua
+end 40h

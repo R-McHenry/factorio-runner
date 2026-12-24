@@ -1,0 +1,36 @@
+# Stage 6 (written by make_raft.py): the raft gets engines and guns, and goes to look at Vulcanus.
+from thrust_known
+on study repeat 1m when alert no-research do research gun-turret physical-projectile-damage-2 weapon-shooting-speed-2 planet-discovery-vulcanus logistic-system
+[ game --file out/sails_floor.lua surface=platform-1
+  when done parts and made space-platform-foundation >= 602
+  at +25m
+  paste out/sails_pipes.fkp @0,0 ghosts on platform-1
+  paste out/sails.fkp @0,0 ghosts on platform-1
+  at +30m
+  save sails_up
+  when research planet-discovery-vulcanus
+  sent: game --file lua/route.lua name=raft nauvis:firearm-magazine>700 vulcanus:firearm-magazine>500
+  at +60m
+  game --file lua/voyage.lua
+  save voyage
+  stop
+]
+[ when research gun-turret
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 processing-unit=20 electric-engine-unit=10
+  paste out/job_h7w_thruster.fkp @0,0 ghosts
+  when made thruster >= 2
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 iron-plate=60 iron-gear-wheel=40
+  paste out/job_h7w_gun-turret.fkp @0,0 ghosts
+  when made gun-turret >= 9
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 electronic-circuit=90
+  paste out/job_h7w_solar-panel.fkp @0,0 ghosts
+  when made solar-panel >= 16
+  parts: game --file lua/state.lua
+]
+end 3000m
