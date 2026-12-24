@@ -1,47 +1,50 @@
 from s9b
 game --file lua/unlock_bench.lua
 game --file lua/orbit_bench.lua
+on flo repeat 1m when time >= 1m do game --file lua/floor.lua
 [
-  at +4m20s
+  at +7m
   game --file lua/siloload.lua space-platform-starter-pack=1
   at +50s
   game --file platform.lua create name=lantern planet=gleba
   game --file platform.lua launch name=lantern x=70 y=42
-  at +20s
-  og: paste out/orbguns.fkp @0,0 ghosts on platform-1
-  at +4m
-  game --file lua/siloload.lua gun-turret=4 inserter=4 medium-electric-pole=4 solar-panel=1 firearm-magazine=20 space-platform-foundation=15 iron-plate=240
-  at +50s
-  game --file lua/rocket.lua name=lantern
-  at +1m
-  oa: paste out/orbammo.fkp @0,0 ghosts on platform-1
-  game --file lua/wireup.lua surface=platform-1
-  at +3m20s
-  game --file lua/siloload.lua assembling-machine-2=1 inserter=2 medium-electric-pole=1 solar-panel=1 space-platform-foundation=18 iron-plate=540
-  at +50s
-  game --file lua/rocket.lua name=lantern
-  at +1m30s
+  at +15s
   om: paste out/orbmine.fkp @0,0 ghosts on platform-1
-  game --file lua/wireup.lua surface=platform-1
-  at +2m50s
+  oa: paste out/orbammo.fkp @0,0 ghosts on platform-1
+  os: paste out/orbsci.fkp @0,0 ghosts on platform-1
+  og: paste out/orbguns.fkp @0,0 ghosts on platform-1
+  at +40s
   game --file lua/siloload.lua space-platform-foundation=50
   at +50s
   game --file lua/rocket.lua name=lantern
-  at +4m20s
-  game --file lua/siloload.lua space-platform-foundation=50
-  at +50s
-  game --file lua/rocket.lua name=lantern
-  at +4m20s
+  at +2m30s
   game --file lua/siloload.lua asteroid-collector=2 crusher=4 electric-furnace=1 inserter=10 medium-electric-pole=5 solar-panel=3
   at +50s
   game --file lua/rocket.lua name=lantern
-  at +2m
+  at +1m30s
   game --file lua/wireup.lua surface=platform-1
-  os: paste out/orbsci.fkp @0,0 ghosts on platform-1
-  at +2m20s
-  game --file lua/siloload.lua assembling-machine-2=1 inserter=2 iron-plate=940
+  at +1m40s
+  game --file lua/siloload.lua space-platform-foundation=50
   at +50s
   game --file lua/rocket.lua name=lantern
+  at +3m10s
+  game --file lua/siloload.lua assembling-machine-2=2 inserter=8 medium-electric-pole=5 solar-panel=2 gun-turret=4 space-platform-foundation=28
+  at +50s
+  game --file lua/rocket.lua name=lantern
+  at +1m30s
+  game --file lua/wireup.lua surface=platform-1
+  at +1m40s
+  game --file lua/siloload.lua space-platform-foundation=30 iron-plate=400
+  at +50s
+  game --file lua/rocket.lua name=lantern
+  at +1m30s
+  game --file lua/wireup.lua surface=platform-1
+  at +1m40s
+  game --file lua/siloload.lua space-platform-foundation=20 iron-plate=600
+  at +50s
+  game --file lua/rocket.lua name=lantern
+  at +1m30s
+  game --file lua/wireup.lua surface=platform-1
   at +5m
   game --file lua/orbit.lua map
   save p0
@@ -66,5 +69,127 @@ game --file lua/orbit_bench.lua
   at +5m
   game --file lua/orbit.lua
   save p7
+]
+[
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
 ]
 end +90m

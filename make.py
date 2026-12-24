@@ -210,11 +210,14 @@ l.put("rocket-silo", x, y, recipe="rocket-part"); l.put(RQ, x - 6, y, **ask(proc
 l = Lay("cells"); l.put(IC, 76, 77, over=True); l.save()      # the reactor's hand (it feeds one cell when the core is under 650 degrees) takes from a plain chest; the request chest is wanted elsewhere
 l = Lay("s8c"); l.put(FI, 17, 84, "W", over=True, **when("copper-ore", "<", 500)); [l.put(FI, 48, q, "E", over=True, **when("copper-plate", "<", 3000)) for q in (112, 122)]; l.save()      # an ordinary hand here held all copper to 0.8 a second
 
+l = Lay("s8d"); l.put(IN, 50, 84, "E", over=True, **filt("spoilage")); l.put(IC, 49, 84); l.put(IN, 18, 87, "E", **filt("spoilage")); l.put(IC, 17, 87)      # what rots on the ore belt goes at its end (rocket fuel in the furnaces, so nobody burns it there); a second chest for the seeder's rot
+l.put(IN, 32, 69, "W", over=True, **filt("rocket-fuel"), **when("rocket-fuel", "<", 450)); l.poles(); l.save()
+
 # ---- in orbit: the starter pack's hub on ten by ten tiles (hub -4..3); everything hands in and out of the hub. Keep this last, it clears the map
 for q in (WORLD, WET, CLIFF, POLES, CONS): q.clear()
 MP, EF = "medium-electric-pole", "electric-furnace"
 l = Lay("orbguns")      # first of all: Gleba's orbit throws medium asteroids. Four guns fed out of the hub, two panels for the hands
-for q, r, h, s in ((6, -2, 4, "W"), (6, 3, 4, "W"), (-6, -3, -5, "E"), (-6, 4, -5, "E")): l.put("gun-turret", q, r, "N", items=[dict(id=dict(name="firearm-magazine"), items=dict(in_inventory=[dict(inventory=1, stack=0, count=5)]))]); l.put(IN, h, r - 1, s, **filt("firearm-magazine"))
+for q, r, h, s in ((6, -2, 4, "W"), (6, 3, 4, "W"), (-6, -3, -5, "E"), (-6, 4, -5, "E")): l.put("gun-turret", q, r, "N", items=[dict(id=dict(name="firearm-magazine"), items=dict(in_inventory=[dict(inventory=1, stack=0, count=10)]))]); l.put(IN, h, r - 1, s, **filt("firearm-magazine"))
 for q in (0,): l.put("solar-panel", 6, q)
 for q in ((4, -4), (4, 1), (-5, -1), (-5, 2)): l.put(MP, *q)
 l.save()
@@ -228,3 +231,6 @@ for q in ((-2, -9), (1, -9), (-2, -5), (1, -5), (-3, 4)): l.put(MP, *q)
 for q in ((-3, 9), (0, 9), (3, 9)): l.put("solar-panel", *q)
 l.save()
 l = Lay("orbsci"); l.put(IN, -5, 0, "E", **filt("ice", "carbon", "iron-plate")); l.put(A2, -7, 0, recipe="space-science-pack"); l.put(IN, -5, 1, "W"); l.save()
+cs = sorted(set(WORLD) | {(q, r) for q in range(-5, 5) for r in range(-5, 5) if not (-4 <= q <= 3 and -4 <= r <= 3)} | {(q, -9) for q in range(-3, 4)})
+open(os.path.join(HERE, "lua", "floor.lua"), "w").write("-- written by make.py: floor ordered again wherever a rock broke it, nearest the hub first\nlocal C={" + ",".join("{%d,%d}" % c for c in sorted(cs, key=lambda c: abs(c[0]) + abs(c[1]))) + "}\nfor _,p in pairs(game.forces.player.platforms) do if p.hub then local s,n=p.surface,0 for _,c in pairs(C) do local q={c[1]+0.5,c[2]+0.5} if s.get_tile(c[1],c[2]).name~=\"space-platform-foundation\" and s.count_entities_filtered{name=\"tile-ghost\",position=q}==0 then s.create_entity{name=\"tile-ghost\",inner_name=\"space-platform-foundation\",position=q,force=\"player\"} n=n+1 end end rcon.print(n..\" floor ordered\") end end\n")
+

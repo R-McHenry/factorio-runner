@@ -1,8 +1,8 @@
 # written by plans.py
 from s8
-on seedi repeat 5m when have jellynut >= 40 do carry jellynut 30 in @20,94
+on seedi repeat 15m when have jellynut >= 40 do carry jellynut 30 in @20,94
 on unjam repeat 45s when time >= 1m do game --file lua/unjam.lua
-on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
+on seedc repeat 20m when have yumako >= 40 do carry yumako 15 in @4,94
 on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,121
 on plas repeat 4m when have plastic-bar < 150 do recipe @14,69 biochamber bioplastic
 on sulf repeat 5m when have sulfur < 60 and have plastic-bar >= 150 do recipe @14,69 biochamber biosulfur

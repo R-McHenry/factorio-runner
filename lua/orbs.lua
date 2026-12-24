@@ -1,0 +1,4 @@
+-- one line about the platform: tiles, hub health, guns with their rounds, what the hub holds
+for _,p in pairs(game.forces.player.platforms) do if p.hub then local s=p.surface local r="tiles "..s.count_tiles_filtered{name="space-platform-foundation"}.." hub "..math.floor(p.hub.health) for _,e in pairs(s.find_entities_filtered{name="gun-turret"}) do r=r.." gun"..e.get_inventory(1).get_item_count().."/"..math.floor(e.health) end
+local c={} for _,e in pairs(s.find_entities_filtered{force="player"}) do if e.name~="entity-ghost" then c[e.name]=(c[e.name] or 0)+1 end end for k,v in pairs(c) do if k~="gun-turret" and k~="space-platform-hub" then r=r.." "..k:sub(1,8)..v end end
+r=r.." |" for _,i in pairs(p.hub.get_inventory(defines.inventory.hub_main).get_contents()) do r=r.." "..i.name:sub(1,14).."="..i.count end r=r.." | rocks "..#s.find_entities_filtered{type="asteroid"} rcon.print(r) end end

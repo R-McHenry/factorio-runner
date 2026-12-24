@@ -111,17 +111,18 @@ plan("s7", "s6", [FEED,
     ["[ # the save", "  at +99m", "  save s7", "]"],
 ], "100m")
 
+FEED2 = [q.replace("repeat 5m when have jellynut >= 40", "repeat 15m when have jellynut >= 40").replace("repeat 7m when have yumako", "repeat 20m when have yumako") for q in FEED]
 def stage8(hours):
     up = "game --file lua/upgrade.lua to=assembling-machine-2 "
-    return [FEED, CHEM,
+    return [FEED2, CHEM,
     [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)],
-    ["on keep repeat 1m when alert no-research do research flammables rocket-fuel rocket-silo research-speed-1 research-speed-2", "research flammables rocket-fuel"],
+    ["on keep repeat 1m when alert no-research do research flammables rocket-fuel military physical-projectile-damage-1 military-2 physical-projectile-damage-2 rocket-silo", "on kee2 repeat 1m when alert no-research do research weapon-shooting-speed-1 weapon-shooting-speed-2 solar-energy research-speed-1 worker-robots-speed-2", "research flammables rocket-fuel"],
     block("the jellynut round", courier(int(hours * 60 / 6.9))),
-    block("copper alone in its smelter; steel beside the iron", ["  request @67,115 requester-chest copper-ore=100 rocket-fuel=10", "  decon 56,114,63,115", "  decon 56,119,63,120", "  decon 57,117,66,117", "  at +1m", "  paste out/s2r.fkp @0,0 ghosts", "  decon 23,65,23,65", "  paste out/s8c.fkp @0,0 ghosts"], paste("steel", "st"), ["  when built st"] + [f"  carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)] + ["  paste out/s8a.fkp @0,0 ghosts", "  decon 53,99,54,99", "  at +40s"], paste("s8b")),
+    block("copper alone in its smelter; steel beside the iron", ["  request @67,115 requester-chest copper-ore=100 rocket-fuel=10", "  decon 56,114,63,115", "  decon 56,119,63,120", "  decon 57,117,66,117", "  at +1m", "  paste out/s2r.fkp @0,0 ghosts", "  decon 23,65,23,65", "  paste out/s8c.fkp @0,0 ghosts", "  decon 50,84,50,84", "  at +20s", "  paste out/s8d.fkp @0,0 ghosts", G("wireup.lua surface=gleba"), "  request @67,82 requester-chest rocket-fuel=10"], paste("steel", "st"), ["  when built st"] + [f"  carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)] + ["  paste out/s8a.fkp @0,0 ghosts", "  decon 53,99,54,99", "  at +40s"], paste("s8b")),
     block("a second circuit bench on the reactor's chest: the cells wait in a plain chest", ["  decon 76,77,76,77", "  decon 31,76,31,77", "  at +1m", "  ce: paste out/cells.fkp @0,0 ghosts", "  when built ce", "  game --file lua/putinto.lua item=uranium-fuel-cell n=85 at=76,77", "  at +1m"], paste("c2", "c2")),
     block("better machines for blue packs, advanced circuits, engines", ["  when built c2", "  at +5m", "  when have iron-gear-wheel >= 190 and have electronic-circuit >= 150"], ask(50, 95, iron_plate=100, copper_plate=100, iron_gear_wheel=30, electronic_circuit=20), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 assembling-machine-1", "  when have assembling-machine-1 >= 8"], rehand(49, 95, "E"),
         ask(50, 95, iron_plate=100, copper_plate=100, iron_gear_wheel=30, electronic_circuit=20, steel_plate=20, assembling_machine_1=5), ["  recipe @47,95 assembling-machine-1 assembling-machine-2", "  when have assembling-machine-2 >= 7"], ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 iron-gear-wheel", "  recipe @72,119 assembling-machine-1 chemical-science-pack", "  paste out/f2b.fkp @0,0 ghosts", "  " + up + "78,119 75,122 72,119 47,105 50,102 63,95 60,92"], ask(75, 119, iron_plate=30, engine_unit=12, advanced_circuit=18, sulfur=8)),
-    [f"[ # the save", f"  at +{int(hours * 60) - 1}m", "  save s8", "]"]]
+    [f"[ # the save", "  when research rocket-silo", "  save s8", "]"]]
 import sys
 H8 = float(os.environ.get("H8", "5"))
 plan("s8", "s7", stage8(H8), f"{int(H8 * 60)}m")
@@ -132,7 +133,7 @@ def mk(item, n, asm="assembling-machine-1", **kv):
     return ask(50, 95, **base) + rehand(49, 95, "E") + [f"  recipe @47,95 {asm} {item}", f"  when have {item} >= {n}"]
 GEARS = lambda: ask(50, 95, iron_plate=100, copper_plate=100) + rehand(49, 95, "E") + ["  recipe @47,95 assembling-machine-1 iron-gear-wheel"]
 def stage9(hours):
-    return [FEED, CHEM, [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)],
+    return [FEED2, CHEM, [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)],
     ["on keep repeat 1m when alert no-research do research research-speed-1 research-speed-2 worker-robots-speed-2 worker-robots-storage-2 mining-productivity-1", "on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65"],
     block("the jellynut round", courier(int(hours * 60 / 6.9))),
     block("parts for the workshops, one after the other", ["  when have iron-gear-wheel >= 150"], mk("assembling-machine-1", 7, iron_gear_wheel=30, electronic_circuit=20), mk("assembling-machine-2", 6, iron_gear_wheel=30, electronic_circuit=20, steel_plate=20, assembling_machine_1=7), GEARS(), ["  when have iron-gear-wheel >= 100"],
@@ -147,12 +148,12 @@ plan("s9", "s8", stage9(H9), f"{int(H9 * 60)}m")
 # ---- stage 10: the platform. Each rocket is loaded by robots (lua/siloload.lua) and sent by hand (lua/rocket.lua: at most 1,000 kg)
 def flight(ready="4m20s", **kv): return [f"  at +{ready}", G("siloload.lua " + " ".join(f"{k.replace('_', '-')}={v}" for k, v in kv.items())), "  at +50s", G("rocket.lua name=lantern")]
 def orbit():
-    up = lambda n, tag: [f"  {tag}: paste out/{n}.fkp @0,0 ghosts on platform-1"]
-    return ["  at +4m20s", G("siloload.lua space-platform-starter-pack=1"), "  at +50s", "  game --file platform.lua create name=lantern planet=gleba", "  game --file platform.lua launch name=lantern x=70 y=42", "  at +20s"] + up("orbguns", "og") + \
-        flight("4m", gun_turret=4, inserter=4, medium_electric_pole=4, solar_panel=1, firearm_magazine=20, space_platform_foundation=15, iron_plate=240) + ["  at +1m"] + up("orbammo", "oa") + [G("wireup.lua surface=platform-1")] + \
-        flight("3m20s", assembling_machine_2=1, inserter=2, medium_electric_pole=1, solar_panel=1, space_platform_foundation=18, iron_plate=540) + ["  at +1m30s"] + up("orbmine", "om") + [G("wireup.lua surface=platform-1")] + \
-        flight("2m50s", space_platform_foundation=50) + flight(space_platform_foundation=50) + flight(asteroid_collector=2, crusher=4, electric_furnace=1, inserter=10, medium_electric_pole=5, solar_panel=3) + ["  at +2m", G("wireup.lua surface=platform-1")] + up("orbsci", "os") + \
-        flight("2m20s", assembling_machine_2=1, inserter=2, iron_plate=940)
-bench = ["from s9b", "game --file lua/unlock_bench.lua", "game --file lua/orbit_bench.lua", "["] + orbit()
+    up = lambda n, tag: [f"  {tag}: paste out/{n}.fkp @0,0 ghosts on platform-1"]; W = ["  at +1m30s", G("wireup.lua surface=platform-1")]
+    return ["  at +7m", G("siloload.lua space-platform-starter-pack=1"), "  at +50s", "  game --file platform.lua create name=lantern planet=gleba", "  game --file platform.lua launch name=lantern x=70 y=42", "  at +15s"] + up("orbmine", "om") + up("orbammo", "oa") + up("orbsci", "os") + up("orbguns", "og") + \
+        flight("40s", space_platform_foundation=50) + flight("2m30s", asteroid_collector=2, crusher=4, electric_furnace=1, inserter=10, medium_electric_pole=5, solar_panel=3) + W + flight("1m40s", space_platform_foundation=50) + \
+        flight("3m10s", assembling_machine_2=2, inserter=8, medium_electric_pole=5, solar_panel=2, gun_turret=4, space_platform_foundation=28) + W + flight("1m40s", space_platform_foundation=30, iron_plate=400) + W + flight("1m40s", space_platform_foundation=20, iron_plate=600) + W
+FLOOR = ["on flo repeat 1m when time >= 1m do game --file lua/floor.lua"]
+bench = ["from s9b", "game --file lua/unlock_bench.lua", "game --file lua/orbit_bench.lua"] + FLOOR + ["["] + orbit()
 for i in range(8): bench += ["  at +5m", G("orbit.lua" + (" map" if i % 3 == 0 else "")), "  save p%d" % i]
+bench += ["]", "["] + ["  at +1m", G("orbs.lua")] * 60
 open(os.path.join(HERE, "p1.plan"), "w").write("\n".join(bench + ["]", "end +90m", ""]))
