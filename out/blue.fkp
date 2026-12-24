@@ -324,6 +324,36 @@ w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,74
 w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,76
 w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,77
 w 0 red core.frame/medium-electric-pole@-42,21 core.link/inserter@-41,22
+w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
+w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
+w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
+w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
+w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
+w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
+w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
+w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
+w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
+w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@57,62
+w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
+w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
+w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
+w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
+w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
+w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
 w 0 red blue.frame/medium-electric-pole@-60,21 blue.frame/medium-electric-pole@-64,20
 w 0 red blue.frame/medium-electric-pole@-13,88 blue.frame/medium-electric-pole@-13,83
 w 0 red blue.frame/medium-electric-pole@-20,88 blue.frame/medium-electric-pole@-20,83
@@ -431,6 +461,11 @@ w 0 red blue.frame/medium-electric-pole@-60,77 blue.smelt/inserter@-58,79
 w 0 red blue.frame/medium-electric-pole@-60,84 blue.smelt/inserter@-58,81
 w 0 red blue.frame/medium-electric-pole@-60,70 blue.smelt/inserter@-58,72
 w 0 red blue.frame/medium-electric-pole@-60,77 blue.smelt/inserter@-58,74
+w 0 red blue.frame/medium-electric-pole@-54,88 blue.smelt/inserter@-52,90
+w 0 red blue.frame/medium-electric-pole@-48,88 blue.smelt/inserter@-50,90
+w 0 red blue.frame/medium-electric-pole@-48,88 blue.smelt/inserter@-46,90
+w 0 red blue.frame/medium-electric-pole@-41,88 blue.smelt/inserter@-44,90
+w 0 red blue.frame/medium-electric-pole@-41,88 blue.smelt/inserter@-42,90
 w 0 red blue.frame/medium-electric-pole@-48,49 blue.smelt/inserter@-50,48
 w 0 red blue.frame/medium-electric-pole@-48,49 blue.smelt/inserter@-50,51
 w 0 red blue.frame/medium-electric-pole@-48,56 blue.smelt/inserter@-50,53
@@ -477,36 +512,6 @@ w 0 red blue.frame/medium-electric-pole@-6,88 blue.link/fast-inserter@-6,87
 w 0 red blue.frame/medium-electric-pole@-48,-14 blue.chem/inserter@-50,-11
 w 0 red blue.frame/medium-electric-pole@-48,-7 blue.chem/inserter@-50,-8
 w 0 red blue.frame/medium-electric-pole@-48,-7 blue.chem/inserter@-50,-4
-w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
-w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
-w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
-w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
-w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
-w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
-w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
-w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
-w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
-w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@57,62
-w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
-w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
-w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
-w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
-w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
-w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
 w 0 green core.drills/electric-mining-drill@-42,28 core.belt/transport-belt@-40,28
 w 0 green core.drills/electric-mining-drill@-42,31 core.belt/transport-belt@-40,29
 w 0 green core.drills/electric-mining-drill@-42,35 core.belt/transport-belt@-40,35
@@ -825,6 +830,11 @@ w 0 green blue.smelt/inserter@-58,79 blue.belt/transport-belt@-57,79
 w 0 green blue.smelt/inserter@-58,81 blue.belt/transport-belt@-57,80
 w 0 green blue.smelt/inserter@-58,72 blue.belt/transport-belt@-57,72
 w 0 green blue.smelt/inserter@-58,74 blue.belt/transport-belt@-57,73
+w 0 green blue.smelt/inserter@-52,90 blue.belt/transport-belt@-53,91
+w 0 green blue.smelt/inserter@-50,90 blue.belt/transport-belt@-50,91
+w 0 green blue.smelt/inserter@-46,90 blue.belt/transport-belt@-46,91
+w 0 green blue.smelt/inserter@-44,90 blue.belt/transport-belt@-46,91
+w 0 green blue.smelt/inserter@-42,90 blue.belt/transport-belt@-42,91
 w 0 green blue.smelt/inserter@-50,48 blue.belt/transport-belt@-51,48
 w 0 green blue.smelt/inserter@-50,51 blue.belt/transport-belt@-51,51
 w 0 green blue.smelt/inserter@-50,53 blue.belt/transport-belt@-51,54
@@ -1018,6 +1028,12 @@ w 0 green blue.belt/transport-belt@-48,91 blue.belt/transport-belt@-49,91
 w 0 green blue.belt/transport-belt@-49,91 blue.belt/transport-belt@-50,91
 w 0 green blue.belt/transport-belt@-50,91 blue.belt/transport-belt@-51,91
 w 0 green blue.belt/transport-belt@-51,91 blue.belt/transport-belt@-52,91
+w 0 green blue.belt/transport-belt@-53,91 blue.belt/transport-belt@-54,91
+w 0 green blue.belt/transport-belt@-54,91 blue.belt/transport-belt@-55,91
+w 0 green blue.belt/transport-belt@-55,91 blue.belt/transport-belt@-56,91
+w 0 green blue.belt/transport-belt@-56,91 blue.belt/transport-belt@-57,91
+w 0 green blue.belt/transport-belt@-57,91 blue.belt/transport-belt@-57,90
+w 0 green blue.belt/transport-belt@-57,90 blue.belt/transport-belt@-57,89
 w 0 green blue.belt/transport-belt@-57,80 blue.belt/transport-belt@-57,79
 w 0 green blue.belt/transport-belt@-57,79 blue.belt/transport-belt@-57,78
 w 0 green blue.belt/transport-belt@-57,78 blue.belt/transport-belt@-57,77
@@ -1674,13 +1690,13 @@ e blue.belt/transport-belt@-51,91 transport-belt -51,91 W circuit_read_hand_cont
 e blue.belt/transport-belt@-52,-18 transport-belt -52,-18 E
 e blue.belt/transport-belt@-52,91 transport-belt -52,91 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e blue.belt/transport-belt@-53,-18 transport-belt -53,-18 E
-e blue.belt/transport-belt@-53,91 transport-belt -53,91 W
+e blue.belt/transport-belt@-53,91 transport-belt -53,91 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e blue.belt/transport-belt@-54,-18 transport-belt -54,-18 E
-e blue.belt/transport-belt@-54,91 transport-belt -54,91 W
+e blue.belt/transport-belt@-54,91 transport-belt -54,91 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e blue.belt/transport-belt@-55,-18 transport-belt -55,-18 E
-e blue.belt/transport-belt@-55,91 transport-belt -55,91 W
+e blue.belt/transport-belt@-55,91 transport-belt -55,91 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e blue.belt/transport-belt@-56,-18 transport-belt -56,-18 E
-e blue.belt/transport-belt@-56,91 transport-belt -56,91 W
+e blue.belt/transport-belt@-56,91 transport-belt -56,91 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e blue.belt/transport-belt@-57,-1 transport-belt -57,-1
 e blue.belt/transport-belt@-57,-10 transport-belt -57,-10
 e blue.belt/transport-belt@-57,-11 transport-belt -57,-11
@@ -1787,10 +1803,10 @@ e blue.belt/transport-belt@-57,85 transport-belt -57,85
 e blue.belt/transport-belt@-57,86 transport-belt -57,86
 e blue.belt/transport-belt@-57,87 transport-belt -57,87
 e blue.belt/transport-belt@-57,88 transport-belt -57,88
-e blue.belt/transport-belt@-57,89 transport-belt -57,89
+e blue.belt/transport-belt@-57,89 transport-belt -57,89 circuit_read_hand_contents=true circuit_contents_read_mode=1
 e blue.belt/transport-belt@-57,9 transport-belt -57,9 circuit_read_hand_contents=true circuit_contents_read_mode=1
-e blue.belt/transport-belt@-57,90 transport-belt -57,90
-e blue.belt/transport-belt@-57,91 transport-belt -57,91
+e blue.belt/transport-belt@-57,90 transport-belt -57,90 circuit_read_hand_contents=true circuit_contents_read_mode=1
+e blue.belt/transport-belt@-57,91 transport-belt -57,91 circuit_read_hand_contents=true circuit_contents_read_mode=1
 e blue.belt/transport-belt@-7,85 transport-belt -7,85 S circuit_read_hand_contents=true circuit_contents_read_mode=1
 e blue.belt/transport-belt@-7,86 transport-belt -7,86 S circuit_read_hand_contents=true circuit_contents_read_mode=1
 e blue.belt/transport-belt@-7,87 transport-belt -7,87 S circuit_read_hand_contents=true circuit_contents_read_mode=1
@@ -2118,6 +2134,11 @@ e blue.radar.h/inserter@-46,6 inserter -46,6 W connect_to_logistic_network=true 
 e blue.radar.h/inserter@-50,4 inserter -50,4 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
 e blue.radar.h/inserter@-50,5 inserter -50,5 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
 e blue.radar/assembling-machine-1@-48,5 assembling-machine-1 -48,5 recipe=radar
+e blue.smelt/fast-inserter@-43,90 fast-inserter -43,90 S use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
+e blue.smelt/fast-inserter@-45,90 fast-inserter -45,90 S use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
+e blue.smelt/fast-inserter@-47,90 fast-inserter -47,90 S use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
+e blue.smelt/fast-inserter@-51,90 fast-inserter -51,90 S use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
+e blue.smelt/fast-inserter@-53,90 fast-inserter -53,90 S use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
 e blue.smelt/fast-inserter@-58,71 fast-inserter -58,71 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
 e blue.smelt/fast-inserter@-58,73 fast-inserter -58,73 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
 e blue.smelt/fast-inserter@-58,75 fast-inserter -58,75 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
@@ -2149,10 +2170,13 @@ e blue.smelt/inserter@-37,92 inserter -37,92 S circuit_enabled=true circuit_cond
 e blue.smelt/inserter@-38,92 inserter -38,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
 e blue.smelt/inserter@-39,92 inserter -39,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-40,92 inserter -40,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
+e blue.smelt/inserter@-42,90 inserter -42,90 circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":3}'
 e blue.smelt/inserter@-42,92 inserter -42,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-43,92 inserter -43,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
+e blue.smelt/inserter@-44,90 inserter -44,90 circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":3}'
 e blue.smelt/inserter@-44,92 inserter -44,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-45,92 inserter -45,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
+e blue.smelt/inserter@-46,90 inserter -46,90 circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":3}'
 e blue.smelt/inserter@-46,92 inserter -46,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-47,92 inserter -47,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
 e blue.smelt/inserter@-49,92 inserter -49,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
@@ -2176,12 +2200,33 @@ e blue.smelt/inserter@-50,64 inserter -50,64 W use_filters=true filters='[{"inde
 e blue.smelt/inserter@-50,65 inserter -50,65 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":5}'
 e blue.smelt/inserter@-50,66 inserter -50,66 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
 e blue.smelt/inserter@-50,67 inserter -50,67 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":5}'
+e blue.smelt/inserter@-50,90 inserter -50,90 circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":3}'
 e blue.smelt/inserter@-50,92 inserter -50,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-58,72 inserter -58,72 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":2}'
-e blue.smelt/inserter@-58,74 inserter -58,74 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":2}'
-e blue.smelt/inserter@-58,76 inserter -58,76 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":2}'
-e blue.smelt/inserter@-58,79 inserter -58,79 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":2}'
-e blue.smelt/inserter@-58,81 inserter -58,81 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":2}'
+e blue.smelt/inserter@-52,90 inserter -52,90 circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":3}'
+e blue.smelt/inserter@-58,72 inserter -58,72 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":3}'
+e blue.smelt/inserter@-58,74 inserter -58,74 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":3}'
+e blue.smelt/inserter@-58,76 inserter -58,76 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":3}'
+e blue.smelt/inserter@-58,79 inserter -58,79 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":3}'
+e blue.smelt/inserter@-58,81 inserter -58,81 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":3}'
+e blue.smelt/steel-furnace@-11,94 steel-furnace -11,94
+e blue.smelt/steel-furnace@-14,94 steel-furnace -14,94
+e blue.smelt/steel-furnace@-16,94 steel-furnace -16,94
+e blue.smelt/steel-furnace@-18,94 steel-furnace -18,94
+e blue.smelt/steel-furnace@-21,94 steel-furnace -21,94
+e blue.smelt/steel-furnace@-23,94 steel-furnace -23,94
+e blue.smelt/steel-furnace@-25,94 steel-furnace -25,94
+e blue.smelt/steel-furnace@-28,94 steel-furnace -28,94
+e blue.smelt/steel-furnace@-30,94 steel-furnace -30,94
+e blue.smelt/steel-furnace@-32,94 steel-furnace -32,94
+e blue.smelt/steel-furnace@-35,94 steel-furnace -35,94
+e blue.smelt/steel-furnace@-37,94 steel-furnace -37,94
+e blue.smelt/steel-furnace@-39,94 steel-furnace -39,94
+e blue.smelt/steel-furnace@-42,89 steel-furnace -42,89
+e blue.smelt/steel-furnace@-42,94 steel-furnace -42,94
+e blue.smelt/steel-furnace@-44,89 steel-furnace -44,89
+e blue.smelt/steel-furnace@-44,94 steel-furnace -44,94
+e blue.smelt/steel-furnace@-46,89 steel-furnace -46,89
+e blue.smelt/steel-furnace@-46,94 steel-furnace -46,94
 e blue.smelt/steel-furnace@-48,46 steel-furnace -48,46
 e blue.smelt/steel-furnace@-48,48 steel-furnace -48,48
 e blue.smelt/steel-furnace@-48,51 steel-furnace -48,51
@@ -2192,28 +2237,14 @@ e blue.smelt/steel-furnace@-48,60 steel-furnace -48,60
 e blue.smelt/steel-furnace@-48,62 steel-furnace -48,62
 e blue.smelt/steel-furnace@-48,65 steel-furnace -48,65
 e blue.smelt/steel-furnace@-48,67 steel-furnace -48,67
+e blue.smelt/steel-furnace@-49,94 steel-furnace -49,94
+e blue.smelt/steel-furnace@-50,89 steel-furnace -50,89
+e blue.smelt/steel-furnace@-52,89 steel-furnace -52,89
 e blue.smelt/steel-furnace@-59,72 steel-furnace -59,72
 e blue.smelt/steel-furnace@-59,74 steel-furnace -59,74
 e blue.smelt/steel-furnace@-59,76 steel-furnace -59,76
 e blue.smelt/steel-furnace@-59,79 steel-furnace -59,79
 e blue.smelt/steel-furnace@-59,81 steel-furnace -59,81
-e blue.smelt/stone-furnace@-11,94 stone-furnace -11,94
-e blue.smelt/stone-furnace@-14,94 stone-furnace -14,94
-e blue.smelt/stone-furnace@-16,94 stone-furnace -16,94
-e blue.smelt/stone-furnace@-18,94 stone-furnace -18,94
-e blue.smelt/stone-furnace@-21,94 stone-furnace -21,94
-e blue.smelt/stone-furnace@-23,94 stone-furnace -23,94
-e blue.smelt/stone-furnace@-25,94 stone-furnace -25,94
-e blue.smelt/stone-furnace@-28,94 stone-furnace -28,94
-e blue.smelt/stone-furnace@-30,94 stone-furnace -30,94
-e blue.smelt/stone-furnace@-32,94 stone-furnace -32,94
-e blue.smelt/stone-furnace@-35,94 stone-furnace -35,94
-e blue.smelt/stone-furnace@-37,94 stone-furnace -37,94
-e blue.smelt/stone-furnace@-39,94 stone-furnace -39,94
-e blue.smelt/stone-furnace@-42,94 stone-furnace -42,94
-e blue.smelt/stone-furnace@-44,94 stone-furnace -44,94
-e blue.smelt/stone-furnace@-46,94 stone-furnace -46,94
-e blue.smelt/stone-furnace@-49,94 stone-furnace -49,94
 e blue.splitter.h/inserter@-46,17 inserter -46,17 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"splitter","type":"item"},"comparator":"<","constant":10}'
 e blue.splitter.h/inserter@-50,15 inserter -50,15 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":3,"name":"transport-belt","quality":"normal","comparator":"="}]'
 e blue.splitter.h/inserter@-50,16 inserter -50,16 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":3,"name":"transport-belt","quality":"normal","comparator":"="}]'
@@ -2222,8 +2253,8 @@ e blue.steel-chest.h/inserter@-46,13 inserter -46,13 W connect_to_logistic_netwo
 e blue.steel-chest.h/inserter@-50,11 inserter -50,11 W use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]'
 e blue.steel-chest.h/inserter@-50,12 inserter -50,12 W use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]'
 e blue.steel-chest/assembling-machine-1@-48,12 assembling-machine-1 -48,12 recipe=steel-chest
-e blue.steel-furnace.h/inserter@-58,-2 inserter -58,-2 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"stone-brick","quality":"normal","comparator":"="}]'
-e blue.steel-furnace.h/inserter@-58,-3 inserter -58,-3 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"stone-brick","quality":"normal","comparator":"="}]'
+e blue.steel-furnace.h/fast-inserter@-58,-2 fast-inserter -58,-2 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"stone-brick","quality":"normal","comparator":"="}]'
+e blue.steel-furnace.h/fast-inserter@-58,-3 fast-inserter -58,-3 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"stone-brick","quality":"normal","comparator":"="}]'
 e blue.steel-furnace.h/inserter@-62,-1 inserter -62,-1 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"steel-furnace","type":"item"},"comparator":"<","constant":30}'
 e blue.steel-furnace/assembling-machine-1@-60,-2 assembling-machine-1 -60,-2 recipe=steel-furnace
 e blue.stone-wall.h/inserter@-58,18 inserter -58,18 E use_filters=true filters='[{"index":1,"name":"stone-brick","quality":"normal","comparator":"="}]'

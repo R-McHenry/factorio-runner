@@ -5,24 +5,25 @@ from sushi import *
 SIZE.update({"crusher": (2, 3), "asteroid-collector": (3, 3), "electric-furnace": (3, 3)})
 L = Lay(); O = Ring(L, "orb")
 X0, X1, YT, YL = -11, 10, 5, 11
-O.run([(X0, YT), (X1, YT), (X1, YL), (X0, YL)], reader=None)
+O.run([(X0, YT), (X1, YT), (X1, YL), (X0, YL)], reader=(X1, 8))
 top = ((0, YT), (1, 0), (0, 1)); low = ((0, YL), (1, 0), (0, 1))
 CH = ["metallic-asteroid-chunk", "carbonic-asteroid-chunk", "oxide-asteroid-chunk"]
 for x in (-6, 0, 6):
     L.put("asteroid-collector", x, YL + 3, "S", tag="orb.catch")
-    for d, c in zip((-1, 0, 1), CH): O.hand(x + d, YL + 1, "S", items=[c], limit=(c, 40), tag="catch")
+    for d, c in zip((-1, 0, 1), CH): O.hand(x + d, YL + 1, "S", items=[c], limit=(c, 30), tag="catch")
 for x in (-4, 3, 8): O.pole(x, YL + 1)
-for x0, c, prod, n in ((-9, 0, "iron-ore", 60), (-6, 1, "carbon", 30), (-3, 2, "ice", 25)):
+for x0, c, prod, n in ((-9, 0, "iron-ore", 40), (-6, 1, "carbon", 16), (-3, 2, "ice", 24)):
     kind = CH[c].replace("-chunk", "-crushing")
     L.put("crusher", x0 + 1, YT + 3, tag="orb.crush", recipe=kind)
     O.hand(x0, YT + 1, "N", items=[CH[c]], tag="crush"); O.hand(x0 + 1, YT + 1, "S", limit=(prod, n), tag="crush")
-L.put("electric-furnace", 1, YT + 3, tag="orb.melt"); O.hand(0, YT + 1, "N", items=["iron-ore"], tag="melt"); O.hand(1, YT + 1, "S", limit=("iron-plate", 40), tag="melt")
+L.put("electric-furnace", 1, YT + 3, tag="orb.melt"); O.hand(0, YT + 1, "N", items=["iron-ore"], tag="melt"); O.hand(1, YT + 1, "S", limit=("iron-plate", 24), tag="melt")
 L.put("assembling-machine-2", 5, YT + 3, tag="orb.white", recipe="space-science-pack"); O.hand(4, YT + 1, "N", items=["iron-plate", "ice", "carbon"], tag="white"); O.hand(5, YT + 1, "N", items=["iron-plate", "ice", "carbon"], tag="white"); O.hand(6, YT + 1, "S", limit=("space-science-pack", 20), tag="white")
 for x in (-7, -4, 3): O.pole(x, YT + 3)
 O.pole(-1, YT + 3)
-for y, c in zip((7, 8, 9), CH): O.hand(X0 - 1, y, "E", items=[c], over=(c, 25), tag="over")
+for y, c in zip((7, 8, 9), CH): O.hand(X0 - 1, y, "E", items=[c], over=(c, 24), tag="over")
 O.pole(X0 - 1, 6); O.pole(X0 - 1, 10)
 O.hand(0, YT - 1, "S", items=["space-science-pack"], tag="hub"); O.hand(1, YT - 1, "S", items=["space-science-pack"], tag="hub"); O.pole(-1, YT - 1)
+O.guard(8, YT + 3)
 for s, xs, p in ((-1, (-6, -10), -8), (1, (5, 9), 7)):
     for x in xs:
         for y in (-7, -4, -1): L.put("solar-panel", x, y, tag="orb.sun")

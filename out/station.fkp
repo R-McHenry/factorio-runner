@@ -64,6 +64,9 @@ w 0 green orb.white/inserter@6,6 orb.belt/transport-belt@6,5
 w 0 green orb.over/inserter@-12,7 orb.belt/transport-belt@-11,5
 w 0 green orb.over/inserter@-12,8 orb.belt/transport-belt@-11,8
 w 0 green orb.over/inserter@-12,9 orb.belt/transport-belt@-11,9
+w 0 red orb.belt/transport-belt@10,8 orb.guard/decider-combinator@8,8.in
+w 0 red orb.guard/constant-combinator@8,9 orb.guard/decider-combinator@8,8.in
+w 0 red orb.guard/decider-combinator@8,8.out orb.frame/medium-electric-pole@7,4
 w 0 green orb.belt/transport-belt@-11,5 orb.belt/transport-belt@-10,5
 w 0 green orb.belt/transport-belt@-10,5 orb.belt/transport-belt@-9,5
 w 0 green orb.belt/transport-belt@-9,5 orb.belt/transport-belt@-8,5
@@ -141,7 +144,7 @@ e orb.belt/transport-belt@10,11 transport-belt 10,11 W circuit_read_hand_content
 e orb.belt/transport-belt@10,5 transport-belt 10,5 S
 e orb.belt/transport-belt@10,6 transport-belt 10,6 S
 e orb.belt/transport-belt@10,7 transport-belt 10,7 S
-e orb.belt/transport-belt@10,8 transport-belt 10,8 S
+e orb.belt/transport-belt@10,8 transport-belt 10,8 S circuit_read_hand_contents=true circuit_contents_read_mode=2
 e orb.belt/transport-belt@10,9 transport-belt 10,9 S
 e orb.belt/transport-belt@2,11 transport-belt 2,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e orb.belt/transport-belt@2,5 transport-belt 2,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
@@ -162,23 +165,23 @@ e orb.belt/transport-belt@9,5 transport-belt 9,5 E circuit_read_hand_contents=tr
 e orb.catch/asteroid-collector@-6,14 asteroid-collector -6,14 S
 e orb.catch/asteroid-collector@0,14 asteroid-collector 0,14 S
 e orb.catch/asteroid-collector@6,14 asteroid-collector 6,14 S
-e orb.catch/inserter@-1,12 inserter -1,12 S use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"metallic-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
-e orb.catch/inserter@-5,12 inserter -5,12 S use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"oxide-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
-e orb.catch/inserter@-6,12 inserter -6,12 S use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
-e orb.catch/inserter@-7,12 inserter -7,12 S use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"metallic-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
-e orb.catch/inserter@0,12 inserter 0,12 S use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
-e orb.catch/inserter@1,12 inserter 1,12 S use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"oxide-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
-e orb.catch/inserter@5,12 inserter 5,12 S use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"metallic-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
-e orb.catch/inserter@6,12 inserter 6,12 S use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
-e orb.catch/inserter@7,12 inserter 7,12 S use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"oxide-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
+e orb.catch/inserter@-1,12 inserter -1,12 S use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"metallic-asteroid-chunk","type":"item"},"comparator":"<","constant":4}'
+e orb.catch/inserter@-5,12 inserter -5,12 S use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"oxide-asteroid-chunk","type":"item"},"comparator":"<","constant":4}'
+e orb.catch/inserter@-6,12 inserter -6,12 S use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"},"comparator":"<","constant":4}'
+e orb.catch/inserter@-7,12 inserter -7,12 S use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"metallic-asteroid-chunk","type":"item"},"comparator":"<","constant":4}'
+e orb.catch/inserter@0,12 inserter 0,12 S use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"},"comparator":"<","constant":4}'
+e orb.catch/inserter@1,12 inserter 1,12 S use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"oxide-asteroid-chunk","type":"item"},"comparator":"<","constant":4}'
+e orb.catch/inserter@5,12 inserter 5,12 S use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"metallic-asteroid-chunk","type":"item"},"comparator":"<","constant":4}'
+e orb.catch/inserter@6,12 inserter 6,12 S use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"},"comparator":"<","constant":4}'
+e orb.catch/inserter@7,12 inserter 7,12 S use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"oxide-asteroid-chunk","type":"item"},"comparator":"<","constant":4}'
 e orb.crush/crusher@-2,8 crusher -2,8 recipe=oxide-asteroid-crushing
 e orb.crush/crusher@-5,8 crusher -5,8 recipe=carbonic-asteroid-crushing
 e orb.crush/crusher@-8,8 crusher -8,8 recipe=metallic-asteroid-crushing
 e orb.crush/inserter@-2,6 inserter -2,6 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"ice","type":"item"},"comparator":"<","constant":3}'
 e orb.crush/inserter@-3,6 inserter -3,6 use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]'
-e orb.crush/inserter@-5,6 inserter -5,6 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"carbon","type":"item"},"comparator":"<","constant":4}'
+e orb.crush/inserter@-5,6 inserter -5,6 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"carbon","type":"item"},"comparator":"<","constant":2}'
 e orb.crush/inserter@-6,6 inserter -6,6 use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]'
-e orb.crush/inserter@-8,6 inserter -8,6 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":8}'
+e orb.crush/inserter@-8,6 inserter -8,6 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":5}'
 e orb.crush/inserter@-9,6 inserter -9,6 use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]'
 e orb.frame/medium-electric-pole@-1,4 medium-electric-pole -1,4
 e orb.frame/medium-electric-pole@-1,8 medium-electric-pole -1,8
@@ -194,11 +197,13 @@ e orb.frame/medium-electric-pole@3,8 medium-electric-pole 3,8
 e orb.frame/medium-electric-pole@7,-4 medium-electric-pole 7,-4
 e orb.frame/medium-electric-pole@7,4 medium-electric-pole 7,4
 e orb.frame/medium-electric-pole@8,12 medium-electric-pole 8,12
+e orb.guard/constant-combinator@8,9 constant-combinator 8,9 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"carbon","quality":"normal","comparator":"=","type":"item","count":-16},{"index":2,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"=","type":"item","count":-30},{"index":3,"name":"ice","quality":"normal","comparator":"=","type":"item","count":-24},{"index":4,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-40},{"index":5,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-24},{"index":6,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"=","type":"item","count":-30},{"index":7,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"=","type":"item","count":-30},{"index":8,"name":"space-science-pack","quality":"normal","comparator":"=","type":"item","count":-20}]}]}'
+e orb.guard/decider-combinator@8,8 decider-combinator 8,8 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","constant":0}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":true}]}'
 e orb.hub/inserter@0,4 inserter 0,4 S use_filters=true filters='[{"index":1,"name":"space-science-pack","quality":"normal","comparator":"="}]'
 e orb.hub/inserter@1,4 inserter 1,4 S use_filters=true filters='[{"index":1,"name":"space-science-pack","quality":"normal","comparator":"="}]'
 e orb.melt/electric-furnace@1,8 electric-furnace 1,8
 e orb.melt/inserter@0,6 inserter 0,6 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]'
-e orb.melt/inserter@1,6 inserter 1,6 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":5}'
+e orb.melt/inserter@1,6 inserter 1,6 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":3}'
 e orb.over/inserter@-12,7 inserter -12,7 E use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"metallic-asteroid-chunk","type":"item"},"comparator":">","constant":3}'
 e orb.over/inserter@-12,8 inserter -12,8 E use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"},"comparator":">","constant":3}'
 e orb.over/inserter@-12,9 inserter -12,9 E use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"oxide-asteroid-chunk","type":"item"},"comparator":">","constant":3}'

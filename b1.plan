@@ -1,6 +1,6 @@
 # TEST BENCH, free: the station from out/station.fkp with its goods given, to see whether the ring in orbit runs
 from start
-game --file lua/bench.lua name=bench techs=all space-platform-foundation:600 transport-belt:60 inserter:40 crusher:3 asteroid-collector:3 solar-panel:14 medium-electric-pole:20 assembling-machine-2:2 electric-furnace:2
+game --file lua/bench.lua name=bench techs=all space-platform-foundation:600 transport-belt:60 inserter:40 crusher:3 asteroid-collector:3 solar-panel:14 medium-electric-pole:20 assembling-machine-2:2 electric-furnace:2 decider-combinator:1 constant-combinator:1
 [ at +5s
   game --file out/station_floor.lua name=bench
   at +8m
