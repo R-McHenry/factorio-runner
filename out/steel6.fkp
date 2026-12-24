@@ -2,35 +2,35 @@ fkp 3 steel6
 e steel6/1 steel-furnace -1,59
 e steel6/2 inserter 0,58 E
 e steel6/3 long-handed-inserter 0,59 E
-e steel6/4 inserter -3,58 E
+e steel6/4 inserter -3,58 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2500,"first_signal":{"name":"steel-plate","type":"item"}}'
 e steel6/5 passive-provider-chest -4,58
 e steel6/6 medium-electric-pole 0,60
 e steel6/7 steel-furnace -1,62
 e steel6/8 inserter 0,61 E
 e steel6/9 long-handed-inserter 0,62 E
-e steel6/10 inserter -3,61 E
+e steel6/10 inserter -3,61 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2500,"first_signal":{"name":"steel-plate","type":"item"}}'
 e steel6/11 passive-provider-chest -4,61
 e steel6/12 medium-electric-pole 0,63
 e steel6/13 steel-furnace -1,65
 e steel6/14 inserter 0,64 E
 e steel6/15 long-handed-inserter 0,65 E
-e steel6/16 inserter -3,64 E
+e steel6/16 inserter -3,64 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2500,"first_signal":{"name":"steel-plate","type":"item"}}'
 e steel6/17 passive-provider-chest -4,64
 e steel6/18 medium-electric-pole 0,66
 e steel6/19 steel-furnace 5,59
 e steel6/20 inserter 3,58 W
 e steel6/21 long-handed-inserter 3,59 W
-e steel6/22 inserter 6,58 W
+e steel6/22 inserter 6,58 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2500,"first_signal":{"name":"steel-plate","type":"item"}}'
 e steel6/23 passive-provider-chest 7,58
 e steel6/24 steel-furnace 5,62
 e steel6/25 inserter 3,61 W
 e steel6/26 long-handed-inserter 3,62 W
-e steel6/27 inserter 6,61 W
+e steel6/27 inserter 6,61 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2500,"first_signal":{"name":"steel-plate","type":"item"}}'
 e steel6/28 passive-provider-chest 7,61
 e steel6/29 steel-furnace 5,66
 e steel6/30 inserter 3,65 W
 e steel6/31 long-handed-inserter 3,66 W
-e steel6/32 inserter 6,65 W
+e steel6/32 inserter 6,65 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2500,"first_signal":{"name":"steel-plate","type":"item"}}'
 e steel6/33 passive-provider-chest 7,65
 e steel6/34 electric-mining-drill -6,68 E
 e steel6/35 passive-provider-chest -4,68

@@ -1,16 +1,16 @@
 """Stage 2: a lab, the first forty red packs, electric drills, then the two smelting mines (iron, copper) and coal."""
 from gen import *
-def unit(l,x,D,south=False,ore=True):
+def unit(l,x,D,south=False,furnace="stone-furnace"):
     """a drill dropping into a furnace; coal in from y=D+5, plates out onto y=D+6 (north row) / the same belts from the south row"""
     if not south:
-        l.add("electric-mining-drill",x,D,"S"); l.add("stone-furnace",x,D+3)
+        l.add("electric-mining-drill",x,D,"S"); l.add(furnace,x,D+3)
         l.hand(x-1,D+4,"S"); l.hand(x,D+4,"N",kind="long-handed-inserter")
     else:
-        l.add("electric-mining-drill",x,D+11,"N"); l.add("stone-furnace",x,D+9)
+        l.add("electric-mining-drill",x,D+11,"N"); l.add(furnace,x,D+9)
         l.hand(x-1,D+7,"N",kind="long-handed-inserter"); l.hand(x,D+7,"S")
-def row(name,xs,D,poles=True,south=False):
+def row(name,xs,D,poles=True,south=False,furnace="stone-furnace"):
     l=L(name)
-    for x in xs: unit(l,x,D,south)
+    for x in xs: unit(l,x,D,south,furnace)
     if poles:
         for x in xs[::2]: l.pole(x+1,D+(8 if south else 3))
     return l

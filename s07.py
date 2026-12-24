@@ -2,6 +2,7 @@
 a circuit block on the plate belts, and steam tanks that keep the reactor's heat."""
 from gen import *
 from s04 import A2
+from s02 import row
 P="passive-provider-chest"; F="fast-inserter"; LG="long-handed-inserter"; CH="chemical-plant"
 if __name__=="__main__":
     l=L("steam")
@@ -43,11 +44,13 @@ if __name__=="__main__":
     # steel, straight off the iron trunk (x=1) with coal from the belt beside it (x=2)
     l=L("steel6")
     for y in (58,61,64):
-        l.add("steel-furnace",-1,y+1); l.hand(0,y,"E"); l.hand(0,y+1,"E",kind=LG); l.hand(-3,y,"E"); l.add(P,-4,y); l.pole(0,y+2)
+        l.add("steel-furnace",-1,y+1); l.hand(0,y,"E"); l.hand(0,y+1,"E",kind=LG); l.hand(-3,y,"E",limit=("steel-plate",2500)); l.add(P,-4,y); l.pole(0,y+2)
     for y in (58,61,65):
-        l.add("steel-furnace",5,y+1); l.hand(3,y,"W"); l.hand(3,y+1,"W",kind=LG); l.hand(6,y,"W"); l.add(P,7,y)
+        l.add("steel-furnace",5,y+1); l.hand(3,y,"W"); l.hand(3,y+1,"W",kind=LG); l.hand(6,y,"W",limit=("steel-plate",2500)); l.add(P,7,y)
     l.add("electric-mining-drill",-6,68,"E"); l.add(P,-4,68); l.save()
     # the furnace wheel keeps its brick arm; the other three become two blue makers and a red circuit
+    IR=[-5-3*i for i in range(11)]
+    l=row("iron3",IR,74,south=True,furnace="steel-furnace"); l.save()
     l=L("k"); wheel(l,8,28,{"stone":20,"coal":10,"engine-unit":12,"advanced-circuit":18,"sulfur":8,"copper-cable":24,"plastic-bar":12,"electronic-circuit":12},
         {"E":(A2,"chemical-science-pack"),"S":(A2,"chemical-science-pack"),"N":(A2,"advanced-circuit")},
         out={"Ea":("chemical-science-pack",150),"Sa":("chemical-science-pack",150),"Nc":("advanced-circuit",300)},chest=P); l.save()
@@ -73,6 +76,26 @@ on keep repeat 1m when alert no-research do research fast-inserter advanced-mate
   decon 6,26,6,26
   at +40s
   k: paste out/k.fkp @0,0 ghosts force
+  {{mk('electric-mining-drill',11)}}
+  {{mk('steel-furnace',28)}}
+  paste out/iron3.fkp @0,0 ghosts force
+  upgrade @-5,77 stone-furnace steel-furnace
+  upgrade @-8,77 stone-furnace steel-furnace
+  upgrade @-11,77 stone-furnace steel-furnace
+  upgrade @-14,77 stone-furnace steel-furnace
+  upgrade @-17,77 stone-furnace steel-furnace
+  upgrade @-20,77 stone-furnace steel-furnace
+  upgrade @-23,77 stone-furnace steel-furnace
+  upgrade @-26,77 stone-furnace steel-furnace
+  upgrade @-29,77 stone-furnace steel-furnace
+  upgrade @-32,77 stone-furnace steel-furnace
+  upgrade @-35,77 stone-furnace steel-furnace
+  upgrade @-40,31 stone-furnace steel-furnace
+  upgrade @-43,31 stone-furnace steel-furnace
+  upgrade @-46,31 stone-furnace steel-furnace
+  upgrade @-49,31 stone-furnace steel-furnace
+  upgrade @-52,31 stone-furnace steel-furnace
+  upgrade @-55,31 stone-furnace steel-furnace
   {{mk('steel-chest',16)}}
   a: paste out/steam.fkp @0,0 ghosts force
   b: paste out/oil2.fkp @0,0 ghosts force
