@@ -228,7 +228,7 @@ def growth(r, minutes):
     when((lambda: known("electric-energy-distribution-1"), lambda: (r.decon("bench5"), r.decon("labfeed"), r.lay("bench11"))))
     while g.g.tick() < minutes * 3600:
         r.step(.5)
-        if not r.keep and "steady" not in g.g.saves():
+        if not r.keep and False:
             g.g.save("steady")
             json.dump(sorted(r.laid), open(os.path.join(g.folder, "laid2.json"), "w"))
             r.say("saved: steady (nothing left for the player)")

@@ -67,7 +67,7 @@ def smelter(page, ore, plate, fuel="coal", tip=-1, linked=True, furnace="stone-f
     out, home = (W, E) if s < 0 else (E, W)
     for i in range(7):
         c.add(f"f{i}", "transport-belt", X(i), 0, out, **(READ if i == 0 else {}))
-        c.add(f"p{i}", "transport-belt", X(i), 1, home, **(READ if i in (0, 6) else {}))
+        c.add(f"p{i}", "transport-belt", X(i), 1, home, **(READ if i in (1, 6) else {}))
     for i, a in enumerate((1, 3, 5)):
         x = a if s < 0 else -a - 1
         c.add(f"fn{i}", furnace, x, -3)
@@ -79,10 +79,10 @@ def smelter(page, ore, plate, fuel="coal", tip=-1, linked=True, furnace="stone-f
         c.add(f"is{i}", "long-handed-inserter", x + 1, 2, N)    # feed -> south furnace
     c.add("pole", "medium-electric-pole", 0, -1)
     brain(c, dict(dep=(0, -2), say=(0, -3), eye=(0, 4), **{"if": (0, 2)}), page, (s * L, 0),
-          [("G", "=", 0), (ore, ">=", pile), (fuel, ">=", pile), (plate, "<", 7)], reads=("f0", "p6"), scan=(0 if s < 0 else -6, -7, 7, 8, 1))
+          [("G", "=", 0), (ore, ">=", pile), (fuel, ">=", pile), (plate, "<", 4)], reads=("f0", "p6"), scan=(0 if s < 0 else -6, -7, 7, 8, 1))
     if linked:
         # the parent's plates: where they stand still, a new cell's own empty belt must not say "more"
-        c.add("theirs", "transport-belt", -s * L, 1, home, **READ)
+        c.add("theirs", "transport-belt", X(1) - s * L, 1, home, **READ)
         c.green("if", "theirs")
         link(c, "pole", -s * L, 0)
     return c, (0, -2), (s * L, 0)
