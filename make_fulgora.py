@@ -82,15 +82,15 @@ for x, y in ((25, 77), (25, 75)): L.put("storage-chest", x, y, tag="yard.port")
 for x, y in ((30, 62), (30, 68), (34, 62), (34, 68)): L.pole(x, y, tag="yard.sun")
 for x in (28, 32, 36):
     for y in (62, 65, 68, 71): L.put("solar-panel", x, y, tag="yard.sun")
-for p, ys in ((-21, (111, 114)), (-14, (111, 114)), (-7, (111, 114)), (0, (111, 114, 117)), (7, (111, 114, 117)), (14, (111, 114))):      # free ground south of the ring: the sun gives a fifth here, two ports idle at 100 kW
-    L.pole(p, 113, tag="yard.sun")
+for p, ys in ((5, (107, 110, 113)), (12, (107, 110, 113)), (20, (107, 110, 113)), (27, (107, 110, 113)), (34, (107, 110))):      # free ground south of the ring: the sun gives a fifth here, two ports idle at 100 kW
+    L.pole(p, 110, tag="yard.sun")
     for x in (p - 2, p + 2):
         for y in ys: L.put("solar-panel", x, y, tag="yard.sun")
 for p in (15, 22):
     L.pole(p, 60, tag="yard.sun")
     for x in (p - 2, p + 2):
         for y in (59, 62): L.put("solar-panel", x, y, tag="yard.sun")
-L.line((-5, 105), (-7, 113), tag="yard.sun"); L.line((22, 60), (30, 62), tag="yard.sun")
+L.line((-5, 105), (5, 110), tag="yard.sun"); L.line((22, 60), (30, 62), tag="yard.sun")
 L.pole(38, 72, tag="yard.sun")
 # the first loop: sixteen belts beside the pad that carry steel, cable and brick to one rod maker. Lightning takes down whatever stands without rods,
 # and rods can be made nowhere else; so this loop, the pad, a port and the sun come first (fulgora_a, fulgora_b), the ring after them
@@ -138,7 +138,7 @@ if __name__ == "__main__":
         t = q.split()
         if t[2] == "copper": near[t[3]].add(t[4]); near[t[4]].add(t[3])
     north = {k for k in L.poles if k.startswith("spark") or L.e[k]["tag"] == "yard.sun" and L.e[k]["y"] < 100}
-    a, z = L.at[-7, 113], L.at[26, 77]; back = {a: None}; todo = [a]
+    a, z = L.at[5, 110], L.at[26, 77]; back = {a: None}; todo = [a]
     while todo:
         k = todo.pop(0)
         for o in near[k]:

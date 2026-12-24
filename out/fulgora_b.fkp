@@ -5,23 +5,23 @@ w 0 copper yard.sun/medium-electric-pole@30,68 yard.sun/medium-electric-pole@34,
 w 0 copper yard.line/medium-electric-pole@26,77 yard.line/medium-electric-pole@22,78
 w 0 copper gold.frame/medium-electric-pole@-1,99 gold.frame/medium-electric-pole@-3,95
 w 0 copper gold.frame/medium-electric-pole@-3,95 gold.frame/medium-electric-pole@0,91
+w 0 copper yard.sun/medium-electric-pole@5,110 yard.sun/medium-electric-pole@0,108
 w 0 copper yard.sun/medium-electric-pole@34,68 yard.sun/medium-electric-pole@38,72
+w 0 copper yard.line/medium-electric-pole@-5,105 yard.sun/medium-electric-pole@0,108
 w 0 copper yard.sun/medium-electric-pole@30,62 yard.sun/medium-electric-pole@30,68
 w 0 copper yard.sun/medium-electric-pole@34,62 yard.sun/medium-electric-pole@34,68
 w 0 copper spark.frame/medium-electric-pole@38,81 spark.frame/medium-electric-pole@32,83
 w 0 copper gold.frame/medium-electric-pole@0,91 gold.frame/medium-electric-pole@7,91
-w 0 copper yard.sun/medium-electric-pole@-14,113 yard.sun/medium-electric-pole@-7,113
-w 0 copper yard.sun/medium-electric-pole@-21,113 yard.sun/medium-electric-pole@-14,113
-w 0 copper yard.sun/medium-electric-pole@-7,113 yard.sun/medium-electric-pole@0,113
-w 0 copper yard.sun/medium-electric-pole@0,113 yard.sun/medium-electric-pole@7,113
 w 0 copper yard.sun/medium-electric-pole@15,60 yard.sun/medium-electric-pole@22,60
-w 0 copper yard.sun/medium-electric-pole@7,113 yard.sun/medium-electric-pole@14,113
+w 0 copper yard.sun/medium-electric-pole@20,110 yard.sun/medium-electric-pole@27,110
+w 0 copper yard.sun/medium-electric-pole@27,110 yard.sun/medium-electric-pole@34,110
+w 0 copper yard.sun/medium-electric-pole@5,110 yard.sun/medium-electric-pole@12,110
 w 0 copper gold.frame/medium-electric-pole@-1,99 yard.line/medium-electric-pole@-5,105
 w 0 copper yard.sun/medium-electric-pole@30,68 yard.sun/medium-electric-pole@34,62
 w 0 copper gold.frame/medium-electric-pole@7,83 gold.frame/medium-electric-pole@15,83
 w 0 copper gold.frame/medium-electric-pole@7,83 gold.frame/medium-electric-pole@7,91
+w 0 copper yard.sun/medium-electric-pole@12,110 yard.sun/medium-electric-pole@20,110
 w 0 copper yard.line/medium-electric-pole@22,78 yard.line/medium-electric-pole@15,82
-w 0 copper yard.line/medium-electric-pole@-5,105 yard.sun/medium-electric-pole@-7,113
 w 0 copper yard.sun/medium-electric-pole@30,62 yard.sun/medium-electric-pole@22,60
 w 0 red gold.frame/medium-electric-pole@-1,99 gold.frame/medium-electric-pole@-3,95
 w 0 red gold.frame/medium-electric-pole@-3,95 gold.frame/medium-electric-pole@0,91
@@ -92,78 +92,78 @@ e yard.port/storage-chest@25,75 storage-chest 25,75
 e yard.port/storage-chest@25,77 storage-chest 25,77
 e yard.rod/lightning-rod@-13,104 lightning-rod -13,104
 e yard.rod/lightning-rod@-3,102 lightning-rod -3,102
+e yard.rod/lightning-rod@20,107 lightning-rod 20,107
 e yard.rod/lightning-rod@21,81 lightning-rod 21,81
 e yard.rod/lightning-rod@21,93 lightning-rod 21,93
-e yard.rod/lightning-rod@23,97 lightning-rod 23,97
 e yard.rod/lightning-rod@32,93 lightning-rod 32,93
 e yard.rod/lightning-rod@33,84 lightning-rod 33,84
+e yard.rod/lightning-rod@34,107 lightning-rod 34,107
 e yard.rod/lightning-rod@34,64 lightning-rod 34,64
 e yard.rod/lightning-rod@35,74 lightning-rod 35,74
-e yard.rod/lightning-rod@36,98 lightning-rod 36,98
 e yard.rod/lightning-rod@41,69 lightning-rod 41,69
 e yard.rod/lightning-rod@41,74 lightning-rod 41,74
 e yard.rod/lightning-rod@45,84 lightning-rod 45,84
 e yard.rod/lightning-rod@45,94 lightning-rod 45,94
 e yard.rod/lightning-rod@45,98 lightning-rod 45,98
 e yard.rod/lightning-rod@9,102 lightning-rod 9,102
-e yard.sun/medium-electric-pole@-14,113 medium-electric-pole -14,113
-e yard.sun/medium-electric-pole@-21,113 medium-electric-pole -21,113
-e yard.sun/medium-electric-pole@-7,113 medium-electric-pole -7,113
-e yard.sun/medium-electric-pole@0,113 medium-electric-pole 0,113
-e yard.sun/medium-electric-pole@14,113 medium-electric-pole 14,113
+e yard.sun/medium-electric-pole@0,108 medium-electric-pole 0,108
+e yard.sun/medium-electric-pole@12,110 medium-electric-pole 12,110
 e yard.sun/medium-electric-pole@15,60 medium-electric-pole 15,60
+e yard.sun/medium-electric-pole@20,110 medium-electric-pole 20,110
 e yard.sun/medium-electric-pole@22,60 medium-electric-pole 22,60
+e yard.sun/medium-electric-pole@27,110 medium-electric-pole 27,110
 e yard.sun/medium-electric-pole@30,62 medium-electric-pole 30,62
 e yard.sun/medium-electric-pole@30,68 medium-electric-pole 30,68
+e yard.sun/medium-electric-pole@34,110 medium-electric-pole 34,110
 e yard.sun/medium-electric-pole@34,62 medium-electric-pole 34,62
 e yard.sun/medium-electric-pole@34,68 medium-electric-pole 34,68
 e yard.sun/medium-electric-pole@38,72 medium-electric-pole 38,72
-e yard.sun/medium-electric-pole@7,113 medium-electric-pole 7,113
-e yard.sun/solar-panel@-12,111 solar-panel -12,111
-e yard.sun/solar-panel@-12,114 solar-panel -12,114
-e yard.sun/solar-panel@-16,111 solar-panel -16,111
-e yard.sun/solar-panel@-16,114 solar-panel -16,114
-e yard.sun/solar-panel@-19,111 solar-panel -19,111
-e yard.sun/solar-panel@-19,114 solar-panel -19,114
-e yard.sun/solar-panel@-2,111 solar-panel -2,111
-e yard.sun/solar-panel@-2,114 solar-panel -2,114
-e yard.sun/solar-panel@-2,117 solar-panel -2,117
-e yard.sun/solar-panel@-23,111 solar-panel -23,111
-e yard.sun/solar-panel@-23,114 solar-panel -23,114
-e yard.sun/solar-panel@-5,111 solar-panel -5,111
-e yard.sun/solar-panel@-5,114 solar-panel -5,114
-e yard.sun/solar-panel@-9,111 solar-panel -9,111
-e yard.sun/solar-panel@-9,114 solar-panel -9,114
-e yard.sun/solar-panel@12,111 solar-panel 12,111
-e yard.sun/solar-panel@12,114 solar-panel 12,114
+e yard.sun/medium-electric-pole@5,110 medium-electric-pole 5,110
+e yard.sun/solar-panel@10,107 solar-panel 10,107
+e yard.sun/solar-panel@10,110 solar-panel 10,110
+e yard.sun/solar-panel@10,113 solar-panel 10,113
 e yard.sun/solar-panel@13,59 solar-panel 13,59
 e yard.sun/solar-panel@13,62 solar-panel 13,62
-e yard.sun/solar-panel@16,111 solar-panel 16,111
-e yard.sun/solar-panel@16,114 solar-panel 16,114
+e yard.sun/solar-panel@14,107 solar-panel 14,107
+e yard.sun/solar-panel@14,110 solar-panel 14,110
+e yard.sun/solar-panel@14,113 solar-panel 14,113
 e yard.sun/solar-panel@17,59 solar-panel 17,59
 e yard.sun/solar-panel@17,62 solar-panel 17,62
-e yard.sun/solar-panel@2,111 solar-panel 2,111
-e yard.sun/solar-panel@2,114 solar-panel 2,114
-e yard.sun/solar-panel@2,117 solar-panel 2,117
+e yard.sun/solar-panel@18,107 solar-panel 18,107
+e yard.sun/solar-panel@18,110 solar-panel 18,110
+e yard.sun/solar-panel@18,113 solar-panel 18,113
 e yard.sun/solar-panel@20,59 solar-panel 20,59
 e yard.sun/solar-panel@20,62 solar-panel 20,62
+e yard.sun/solar-panel@22,107 solar-panel 22,107
+e yard.sun/solar-panel@22,110 solar-panel 22,110
+e yard.sun/solar-panel@22,113 solar-panel 22,113
 e yard.sun/solar-panel@24,59 solar-panel 24,59
 e yard.sun/solar-panel@24,62 solar-panel 24,62
+e yard.sun/solar-panel@25,107 solar-panel 25,107
+e yard.sun/solar-panel@25,110 solar-panel 25,110
+e yard.sun/solar-panel@25,113 solar-panel 25,113
 e yard.sun/solar-panel@28,62 solar-panel 28,62
 e yard.sun/solar-panel@28,65 solar-panel 28,65
 e yard.sun/solar-panel@28,68 solar-panel 28,68
 e yard.sun/solar-panel@28,71 solar-panel 28,71
+e yard.sun/solar-panel@29,107 solar-panel 29,107
+e yard.sun/solar-panel@29,110 solar-panel 29,110
+e yard.sun/solar-panel@29,113 solar-panel 29,113
+e yard.sun/solar-panel@3,107 solar-panel 3,107
+e yard.sun/solar-panel@3,110 solar-panel 3,110
+e yard.sun/solar-panel@3,113 solar-panel 3,113
+e yard.sun/solar-panel@32,107 solar-panel 32,107
+e yard.sun/solar-panel@32,110 solar-panel 32,110
 e yard.sun/solar-panel@32,62 solar-panel 32,62
 e yard.sun/solar-panel@32,65 solar-panel 32,65
 e yard.sun/solar-panel@32,68 solar-panel 32,68
 e yard.sun/solar-panel@32,71 solar-panel 32,71
+e yard.sun/solar-panel@36,107 solar-panel 36,107
+e yard.sun/solar-panel@36,110 solar-panel 36,110
 e yard.sun/solar-panel@36,62 solar-panel 36,62
 e yard.sun/solar-panel@36,65 solar-panel 36,65
 e yard.sun/solar-panel@36,68 solar-panel 36,68
 e yard.sun/solar-panel@36,71 solar-panel 36,71
-e yard.sun/solar-panel@5,111 solar-panel 5,111
-e yard.sun/solar-panel@5,114 solar-panel 5,114
-e yard.sun/solar-panel@5,117 solar-panel 5,117
-e yard.sun/solar-panel@9,111 solar-panel 9,111
-e yard.sun/solar-panel@9,114 solar-panel 9,114
-e yard.sun/solar-panel@9,117 solar-panel 9,117
+e yard.sun/solar-panel@7,107 solar-panel 7,107
+e yard.sun/solar-panel@7,110 solar-panel 7,110
+e yard.sun/solar-panel@7,113 solar-panel 7,113

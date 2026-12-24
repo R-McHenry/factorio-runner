@@ -39,9 +39,11 @@ w 0 copper gold.frame/medium-electric-pole@-8,95 gold.frame/medium-electric-pole
 w 0 copper gold.frame/medium-electric-pole@17,95 gold.frame/medium-electric-pole@14,91
 w 0 copper gold.frame/medium-electric-pole@28,91 gold.frame/medium-electric-pole@27,86
 w 0 copper yard.acc/medium-electric-pole@20,73 yard.line/medium-electric-pole@22,78
+w 0 copper yard.sun/medium-electric-pole@5,110 yard.sun/medium-electric-pole@0,108
 w 0 copper gold.frame/medium-electric-pole@17,95 gold.frame/medium-electric-pole@21,91
 w 0 copper yard.sun/medium-electric-pole@34,68 yard.sun/medium-electric-pole@38,72
 w 0 copper gold.frame/medium-electric-pole@27,86 spark.frame/medium-electric-pole@32,83
+w 0 copper yard.line/medium-electric-pole@-5,105 yard.sun/medium-electric-pole@0,108
 w 0 copper gold.frame/medium-electric-pole@27,86 gold.frame/medium-electric-pole@33,86
 w 0 copper yard.acc/medium-electric-pole@11,67 yard.acc/medium-electric-pole@11,73
 w 0 copper yard.acc/medium-electric-pole@2,67 yard.acc/medium-electric-pole@2,73
@@ -57,12 +59,10 @@ w 0 copper gold.frame/medium-electric-pole@-7,91 gold.frame/medium-electric-pole
 w 0 copper gold.frame/medium-electric-pole@0,91 gold.frame/medium-electric-pole@7,91
 w 0 copper gold.frame/medium-electric-pole@14,91 gold.frame/medium-electric-pole@21,91
 w 0 copper gold.frame/medium-electric-pole@7,91 gold.frame/medium-electric-pole@14,91
-w 0 copper yard.sun/medium-electric-pole@-14,113 yard.sun/medium-electric-pole@-7,113
-w 0 copper yard.sun/medium-electric-pole@-21,113 yard.sun/medium-electric-pole@-14,113
-w 0 copper yard.sun/medium-electric-pole@-7,113 yard.sun/medium-electric-pole@0,113
-w 0 copper yard.sun/medium-electric-pole@0,113 yard.sun/medium-electric-pole@7,113
 w 0 copper yard.sun/medium-electric-pole@15,60 yard.sun/medium-electric-pole@22,60
-w 0 copper yard.sun/medium-electric-pole@7,113 yard.sun/medium-electric-pole@14,113
+w 0 copper yard.sun/medium-electric-pole@20,110 yard.sun/medium-electric-pole@27,110
+w 0 copper yard.sun/medium-electric-pole@27,110 yard.sun/medium-electric-pole@34,110
+w 0 copper yard.sun/medium-electric-pole@5,110 yard.sun/medium-electric-pole@12,110
 w 0 copper gold.frame/medium-electric-pole@-1,99 yard.line/medium-electric-pole@-5,105
 w 0 copper gold.frame/medium-electric-pole@34,95 gold.frame/medium-electric-pole@28,91
 w 0 copper gold.frame/medium-electric-pole@42,87 spark.frame/medium-electric-pole@38,81
@@ -75,9 +75,9 @@ w 0 copper gold.frame/medium-electric-pole@-16,87 gold.frame/medium-electric-pol
 w 0 copper gold.frame/medium-electric-pole@26,95 gold.frame/medium-electric-pole@34,95
 w 0 copper gold.frame/medium-electric-pole@7,83 gold.frame/medium-electric-pole@15,83
 w 0 copper gold.frame/medium-electric-pole@7,83 gold.frame/medium-electric-pole@7,91
+w 0 copper yard.sun/medium-electric-pole@12,110 yard.sun/medium-electric-pole@20,110
 w 0 copper yard.acc/medium-electric-pole@11,67 yard.sun/medium-electric-pole@15,60
 w 0 copper yard.line/medium-electric-pole@22,78 yard.line/medium-electric-pole@15,82
-w 0 copper yard.line/medium-electric-pole@-5,105 yard.sun/medium-electric-pole@-7,113
 w 0 copper yard.sun/medium-electric-pole@30,62 yard.sun/medium-electric-pole@22,60
 w 0 copper gold.frame/medium-electric-pole@-16,95 gold.line/medium-electric-pole@-10,101
 w 0 copper yard.acc/medium-electric-pole@20,67 yard.sun/medium-electric-pole@15,60
@@ -235,44 +235,47 @@ e gfluid/electromagnetic-plant@18,98 electromagnetic-plant 18,98 recipe=electrol
 e gfluid/electromagnetic-plant@26,98 electromagnetic-plant 26,98 recipe=superconductor
 e gfluid/electromagnetic-plant@34,98 electromagnetic-plant 34,98 recipe=supercapacitor
 e gfluid/electromagnetic-plant@42,98 electromagnetic-plant 42,98 recipe=electromagnetic-science-pack
-e gfluid/offshore-pump@19,114 offshore-pump 19,114 S
-e gfluid/pipe-to-ground@-12,100 pipe-to-ground -12,100 S
-e gfluid/pipe-to-ground@-12,86 pipe-to-ground -12,86
-e gfluid/pipe-to-ground@-12,96 pipe-to-ground -12,96 S
-e gfluid/pipe-to-ground@-12,97 pipe-to-ground -12,97
+e gfluid/offshore-pump@16,115 offshore-pump 16,115 S
+e gfluid/pipe-to-ground@-12,100 pipe-to-ground -12,100 E
 e gfluid/pipe-to-ground@-13,99 pipe-to-ground -13,99 W
-e gfluid/pipe-to-ground@-3,100 pipe-to-ground -3,100 W
+e gfluid/pipe-to-ground@-16,100 pipe-to-ground -16,100 W
+e gfluid/pipe-to-ground@-16,98 pipe-to-ground -16,98 W
+e gfluid/pipe-to-ground@-17,87 pipe-to-ground -17,87
+e gfluid/pipe-to-ground@-17,97 pipe-to-ground -17,97 S
+e gfluid/pipe-to-ground@-3,99 pipe-to-ground -3,99 W
 e gfluid/pipe-to-ground@-5,99 pipe-to-ground -5,99 E
 e gfluid/pipe-to-ground@-6,104 pipe-to-ground -6,104 W
+e gfluid/pipe-to-ground@-7,100 pipe-to-ground -7,100 W
 e gfluid/pipe-to-ground@-7,103 pipe-to-ground -7,103 S
 e gfluid/pipe-to-ground@-7,83 pipe-to-ground -7,83
 e gfluid/pipe-to-ground@-7,92 pipe-to-ground -7,92 S
 e gfluid/pipe-to-ground@-7,93 pipe-to-ground -7,93
-e gfluid/pipe-to-ground@-8,102 pipe-to-ground -8,102 W
+e gfluid/pipe-to-ground@-8,98 pipe-to-ground -8,98 E
 e gfluid/pipe-to-ground@1,104 pipe-to-ground 1,104 E
 e gfluid/pipe-to-ground@11,104 pipe-to-ground 11,104 E
 e gfluid/pipe-to-ground@12,104 pipe-to-ground 12,104 W
-e gfluid/pipe-to-ground@13,102 pipe-to-ground 13,102 E
-e gfluid/pipe-to-ground@15,108 pipe-to-ground 15,108 S
-e gfluid/pipe-to-ground@15,99 pipe-to-ground 15,99
-e gfluid/pipe-to-ground@19,103 pipe-to-ground 19,103 E
-e gfluid/pipe-to-ground@2,102 pipe-to-ground 2,102 E
+e gfluid/pipe-to-ground@12,99 pipe-to-ground 12,99 E
+e gfluid/pipe-to-ground@14,100 pipe-to-ground 14,100 E
+e gfluid/pipe-to-ground@14,96 pipe-to-ground 14,96 W
+e gfluid/pipe-to-ground@16,101 pipe-to-ground 16,101
+e gfluid/pipe-to-ground@16,111 pipe-to-ground 16,111 S
 e gfluid/pipe-to-ground@2,104 pipe-to-ground 2,104 W
 e gfluid/pipe-to-ground@20,100 pipe-to-ground 20,100 W
-e gfluid/pipe-to-ground@20,102 pipe-to-ground 20,102 S
-e gfluid/pipe-to-ground@20,98 pipe-to-ground 20,98
-e gfluid/pipe-to-ground@21,103 pipe-to-ground 21,103 W
+e gfluid/pipe-to-ground@20,96 pipe-to-ground 20,96 E
 e gfluid/pipe-to-ground@22,104 pipe-to-ground 22,104 E
-e gfluid/pipe-to-ground@3,102 pipe-to-ground 3,102 W
+e gfluid/pipe-to-ground@22,96 pipe-to-ground 22,96 W
+e gfluid/pipe-to-ground@29,96 pipe-to-ground 29,96 E
+e gfluid/pipe-to-ground@3,100 pipe-to-ground 3,100 E
 e gfluid/pipe-to-ground@30,100 pipe-to-ground 30,100 E
-e gfluid/pipe-to-ground@31,103 pipe-to-ground 31,103 E
+e gfluid/pipe-to-ground@30,96 pipe-to-ground 30,96 W
 e gfluid/pipe-to-ground@32,100 pipe-to-ground 32,100 W
-e gfluid/pipe-to-ground@33,103 pipe-to-ground 33,103 W
+e gfluid/pipe-to-ground@36,96 pipe-to-ground 36,96 E
+e gfluid/pipe-to-ground@37,96 pipe-to-ground 37,96 W
 e gfluid/pipe-to-ground@38,100 pipe-to-ground 38,100 E
-e gfluid/pipe-to-ground@43,103 pipe-to-ground 43,103 E
-e gfluid/pipe-to-ground@6,100 pipe-to-ground 6,100 E
-e gfluid/pipe-to-ground@9,103 pipe-to-ground 9,103 W
-e gfluid/pipe@-10,100 pipe -10,100
+e gfluid/pipe-to-ground@4,100 pipe-to-ground 4,100 W
+e gfluid/pipe-to-ground@44,96 pipe-to-ground 44,96 E
+e gfluid/pipe-to-ground@5,99 pipe-to-ground 5,99 E
+e gfluid/pipe-to-ground@6,99 pipe-to-ground 6,99 W
 e gfluid/pipe@-10,107 pipe -10,107
 e gfluid/pipe@-10,82 pipe -10,82
 e gfluid/pipe@-10,99 pipe -10,99
@@ -282,15 +285,22 @@ e gfluid/pipe@-11,102 pipe -11,102
 e gfluid/pipe@-11,106 pipe -11,106
 e gfluid/pipe@-11,107 pipe -11,107
 e gfluid/pipe@-11,82 pipe -11,82
-e gfluid/pipe@-12,101 pipe -12,101
+e gfluid/pipe@-11,99 pipe -11,99
 e gfluid/pipe@-12,82 pipe -12,82
-e gfluid/pipe@-12,83 pipe -12,83
-e gfluid/pipe@-12,84 pipe -12,84
-e gfluid/pipe@-12,85 pipe -12,85
 e gfluid/pipe@-13,82 pipe -13,82
 e gfluid/pipe@-13,83 pipe -13,83
+e gfluid/pipe@-14,82 pipe -14,82
 e gfluid/pipe@-14,99 pipe -14,99
-e gfluid/pipe@-4,100 pipe -4,100
+e gfluid/pipe@-15,82 pipe -15,82
+e gfluid/pipe@-16,82 pipe -16,82
+e gfluid/pipe@-17,100 pipe -17,100
+e gfluid/pipe@-17,82 pipe -17,82
+e gfluid/pipe@-17,83 pipe -17,83
+e gfluid/pipe@-17,84 pipe -17,84
+e gfluid/pipe@-17,85 pipe -17,85
+e gfluid/pipe@-17,86 pipe -17,86
+e gfluid/pipe@-17,98 pipe -17,98
+e gfluid/pipe@-17,99 pipe -17,99
 e gfluid/pipe@-4,98 pipe -4,98
 e gfluid/pipe@-4,99 pipe -4,99
 e gfluid/pipe@-6,82 pipe -6,82
@@ -302,32 +312,28 @@ e gfluid/pipe@-7,107 pipe -7,107
 e gfluid/pipe@-7,82 pipe -7,82
 e gfluid/pipe@-8,100 pipe -8,100
 e gfluid/pipe@-8,107 pipe -8,107
-e gfluid/pipe@-8,98 pipe -8,98
-e gfluid/pipe@-8,99 pipe -8,99
 e gfluid/pipe@-9,100 pipe -9,100
+e gfluid/pipe@-9,101 pipe -9,101
 e gfluid/pipe@-9,102 pipe -9,102
 e gfluid/pipe@-9,107 pipe -9,107
 e gfluid/pipe@-9,82 pipe -9,82
 e gfluid/pipe@-9,83 pipe -9,83
-e gfluid/pipe@14,100 pipe 14,100
-e gfluid/pipe@14,101 pipe 14,101
-e gfluid/pipe@14,102 pipe 14,102
-e gfluid/pipe@14,98 pipe 14,98
-e gfluid/pipe@14,99 pipe 14,99
-e gfluid/pipe@15,109 pipe 15,109
+e gfluid/pipe@13,96 pipe 13,96
+e gfluid/pipe@13,97 pipe 13,97
+e gfluid/pipe@13,98 pipe 13,98
+e gfluid/pipe@13,99 pipe 13,99
+e gfluid/pipe@15,100 pipe 15,100
 e gfluid/pipe@15,98 pipe 15,98
-e gfluid/pipe@16,109 pipe 16,109
-e gfluid/pipe@17,109 pipe 17,109
+e gfluid/pipe@15,99 pipe 15,99
+e gfluid/pipe@16,100 pipe 16,100
+e gfluid/pipe@16,112 pipe 16,112
+e gfluid/pipe@16,113 pipe 16,113
+e gfluid/pipe@16,114 pipe 16,114
 e gfluid/pipe@18,100 pipe 18,100
-e gfluid/pipe@18,109 pipe 18,109
-e gfluid/pipe@18,110 pipe 18,110
-e gfluid/pipe@18,111 pipe 18,111
-e gfluid/pipe@18,112 pipe 18,112
-e gfluid/pipe@18,113 pipe 18,113
 e gfluid/pipe@19,100 pipe 19,100
-e gfluid/pipe@19,113 pipe 19,113
-e gfluid/pipe@20,103 pipe 20,103
 e gfluid/pipe@20,97 pipe 20,97
+e gfluid/pipe@21,96 pipe 21,96
+e gfluid/pipe@21,97 pipe 21,97
 e gfluid/pipe@23,100 pipe 23,100
 e gfluid/pipe@23,101 pipe 23,101
 e gfluid/pipe@23,102 pipe 23,102
@@ -338,22 +344,12 @@ e gfluid/pipe@23,99 pipe 23,99
 e gfluid/pipe@31,100 pipe 31,100
 e gfluid/pipe@31,98 pipe 31,98
 e gfluid/pipe@31,99 pipe 31,99
-e gfluid/pipe@32,103 pipe 32,103
 e gfluid/pipe@39,100 pipe 39,100
 e gfluid/pipe@39,98 pipe 39,98
 e gfluid/pipe@39,99 pipe 39,99
-e gfluid/pipe@44,100 pipe 44,100
-e gfluid/pipe@44,101 pipe 44,101
-e gfluid/pipe@44,102 pipe 44,102
-e gfluid/pipe@44,103 pipe 44,103
 e gfluid/pipe@44,97 pipe 44,97
-e gfluid/pipe@44,98 pipe 44,98
-e gfluid/pipe@44,99 pipe 44,99
-e gfluid/pipe@7,100 pipe 7,100
-e gfluid/pipe@7,101 pipe 7,101
-e gfluid/pipe@7,102 pipe 7,102
-e gfluid/pipe@7,103 pipe 7,103
-e gfluid/pipe@8,103 pipe 8,103
+e gfluid/pipe@45,96 pipe 45,96
+e gfluid/pipe@45,97 pipe 45,97
 e gold.belt/transport-belt@-1,88 transport-belt -1,88 E circuit_read_hand_contents=true circuit_contents_read_mode=1
 e gold.belt/transport-belt@-1,94 transport-belt -1,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e gold.belt/transport-belt@-10,88 transport-belt -10,88 E
@@ -725,16 +721,16 @@ e yard.rod/lightning-rod@-3,93 lightning-rod -3,93
 e yard.rod/lightning-rod@-4,84 lightning-rod -4,84
 e yard.rod/lightning-rod@11,64 lightning-rod 11,64
 e yard.rod/lightning-rod@2,64 lightning-rod 2,64
+e yard.rod/lightning-rod@20,107 lightning-rod 20,107
 e yard.rod/lightning-rod@20,64 lightning-rod 20,64
 e yard.rod/lightning-rod@20,74 lightning-rod 20,74
 e yard.rod/lightning-rod@21,81 lightning-rod 21,81
 e yard.rod/lightning-rod@21,93 lightning-rod 21,93
-e yard.rod/lightning-rod@23,97 lightning-rod 23,97
 e yard.rod/lightning-rod@32,93 lightning-rod 32,93
 e yard.rod/lightning-rod@33,84 lightning-rod 33,84
+e yard.rod/lightning-rod@34,107 lightning-rod 34,107
 e yard.rod/lightning-rod@34,64 lightning-rod 34,64
 e yard.rod/lightning-rod@35,74 lightning-rod 35,74
-e yard.rod/lightning-rod@36,98 lightning-rod 36,98
 e yard.rod/lightning-rod@41,69 lightning-rod 41,69
 e yard.rod/lightning-rod@41,74 lightning-rod 41,74
 e yard.rod/lightning-rod@45,84 lightning-rod 45,84
@@ -744,64 +740,64 @@ e yard.rod/lightning-rod@7,82 lightning-rod 7,82
 e yard.rod/lightning-rod@7,93 lightning-rod 7,93
 e yard.rod/lightning-rod@9,102 lightning-rod 9,102
 e yard.rod/lightning-rod@9,76 lightning-rod 9,76
-e yard.sun/medium-electric-pole@-14,113 medium-electric-pole -14,113
-e yard.sun/medium-electric-pole@-21,113 medium-electric-pole -21,113
-e yard.sun/medium-electric-pole@-7,113 medium-electric-pole -7,113
-e yard.sun/medium-electric-pole@0,113 medium-electric-pole 0,113
-e yard.sun/medium-electric-pole@14,113 medium-electric-pole 14,113
+e yard.sun/medium-electric-pole@0,108 medium-electric-pole 0,108
+e yard.sun/medium-electric-pole@12,110 medium-electric-pole 12,110
 e yard.sun/medium-electric-pole@15,60 medium-electric-pole 15,60
+e yard.sun/medium-electric-pole@20,110 medium-electric-pole 20,110
 e yard.sun/medium-electric-pole@22,60 medium-electric-pole 22,60
+e yard.sun/medium-electric-pole@27,110 medium-electric-pole 27,110
 e yard.sun/medium-electric-pole@30,62 medium-electric-pole 30,62
 e yard.sun/medium-electric-pole@30,68 medium-electric-pole 30,68
+e yard.sun/medium-electric-pole@34,110 medium-electric-pole 34,110
 e yard.sun/medium-electric-pole@34,62 medium-electric-pole 34,62
 e yard.sun/medium-electric-pole@34,68 medium-electric-pole 34,68
 e yard.sun/medium-electric-pole@38,72 medium-electric-pole 38,72
-e yard.sun/medium-electric-pole@7,113 medium-electric-pole 7,113
-e yard.sun/solar-panel@-12,111 solar-panel -12,111
-e yard.sun/solar-panel@-12,114 solar-panel -12,114
-e yard.sun/solar-panel@-16,111 solar-panel -16,111
-e yard.sun/solar-panel@-16,114 solar-panel -16,114
-e yard.sun/solar-panel@-19,111 solar-panel -19,111
-e yard.sun/solar-panel@-19,114 solar-panel -19,114
-e yard.sun/solar-panel@-2,111 solar-panel -2,111
-e yard.sun/solar-panel@-2,114 solar-panel -2,114
-e yard.sun/solar-panel@-2,117 solar-panel -2,117
-e yard.sun/solar-panel@-23,111 solar-panel -23,111
-e yard.sun/solar-panel@-23,114 solar-panel -23,114
-e yard.sun/solar-panel@-5,111 solar-panel -5,111
-e yard.sun/solar-panel@-5,114 solar-panel -5,114
-e yard.sun/solar-panel@-9,111 solar-panel -9,111
-e yard.sun/solar-panel@-9,114 solar-panel -9,114
-e yard.sun/solar-panel@12,111 solar-panel 12,111
-e yard.sun/solar-panel@12,114 solar-panel 12,114
+e yard.sun/medium-electric-pole@5,110 medium-electric-pole 5,110
+e yard.sun/solar-panel@10,107 solar-panel 10,107
+e yard.sun/solar-panel@10,110 solar-panel 10,110
+e yard.sun/solar-panel@10,113 solar-panel 10,113
 e yard.sun/solar-panel@13,59 solar-panel 13,59
 e yard.sun/solar-panel@13,62 solar-panel 13,62
-e yard.sun/solar-panel@16,111 solar-panel 16,111
-e yard.sun/solar-panel@16,114 solar-panel 16,114
+e yard.sun/solar-panel@14,107 solar-panel 14,107
+e yard.sun/solar-panel@14,110 solar-panel 14,110
+e yard.sun/solar-panel@14,113 solar-panel 14,113
 e yard.sun/solar-panel@17,59 solar-panel 17,59
 e yard.sun/solar-panel@17,62 solar-panel 17,62
-e yard.sun/solar-panel@2,111 solar-panel 2,111
-e yard.sun/solar-panel@2,114 solar-panel 2,114
-e yard.sun/solar-panel@2,117 solar-panel 2,117
+e yard.sun/solar-panel@18,107 solar-panel 18,107
+e yard.sun/solar-panel@18,110 solar-panel 18,110
+e yard.sun/solar-panel@18,113 solar-panel 18,113
 e yard.sun/solar-panel@20,59 solar-panel 20,59
 e yard.sun/solar-panel@20,62 solar-panel 20,62
+e yard.sun/solar-panel@22,107 solar-panel 22,107
+e yard.sun/solar-panel@22,110 solar-panel 22,110
+e yard.sun/solar-panel@22,113 solar-panel 22,113
 e yard.sun/solar-panel@24,59 solar-panel 24,59
 e yard.sun/solar-panel@24,62 solar-panel 24,62
+e yard.sun/solar-panel@25,107 solar-panel 25,107
+e yard.sun/solar-panel@25,110 solar-panel 25,110
+e yard.sun/solar-panel@25,113 solar-panel 25,113
 e yard.sun/solar-panel@28,62 solar-panel 28,62
 e yard.sun/solar-panel@28,65 solar-panel 28,65
 e yard.sun/solar-panel@28,68 solar-panel 28,68
 e yard.sun/solar-panel@28,71 solar-panel 28,71
+e yard.sun/solar-panel@29,107 solar-panel 29,107
+e yard.sun/solar-panel@29,110 solar-panel 29,110
+e yard.sun/solar-panel@29,113 solar-panel 29,113
+e yard.sun/solar-panel@3,107 solar-panel 3,107
+e yard.sun/solar-panel@3,110 solar-panel 3,110
+e yard.sun/solar-panel@3,113 solar-panel 3,113
+e yard.sun/solar-panel@32,107 solar-panel 32,107
+e yard.sun/solar-panel@32,110 solar-panel 32,110
 e yard.sun/solar-panel@32,62 solar-panel 32,62
 e yard.sun/solar-panel@32,65 solar-panel 32,65
 e yard.sun/solar-panel@32,68 solar-panel 32,68
 e yard.sun/solar-panel@32,71 solar-panel 32,71
+e yard.sun/solar-panel@36,107 solar-panel 36,107
+e yard.sun/solar-panel@36,110 solar-panel 36,110
 e yard.sun/solar-panel@36,62 solar-panel 36,62
 e yard.sun/solar-panel@36,65 solar-panel 36,65
 e yard.sun/solar-panel@36,68 solar-panel 36,68
 e yard.sun/solar-panel@36,71 solar-panel 36,71
-e yard.sun/solar-panel@5,111 solar-panel 5,111
-e yard.sun/solar-panel@5,114 solar-panel 5,114
-e yard.sun/solar-panel@5,117 solar-panel 5,117
-e yard.sun/solar-panel@9,111 solar-panel 9,111
-e yard.sun/solar-panel@9,114 solar-panel 9,114
-e yard.sun/solar-panel@9,117 solar-panel 9,117
+e yard.sun/solar-panel@7,107 solar-panel 7,107
+e yard.sun/solar-panel@7,110 solar-panel 7,110
+e yard.sun/solar-panel@7,113 solar-panel 7,113

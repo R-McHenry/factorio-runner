@@ -1,0 +1,5 @@
+-- a planet's ground, coarse, from the chunks that exist; asks for more around. ARGS SURFACE x0,y0,x1,y1 STEP [gen]
+local w = ARGS.words local s = game.surfaces[w[1]] local a, b, c, d = w[2]:match("(-?%d+),(-?%d+),(-?%d+),(-?%d+)") a, b, c, d = tonumber(a), tonumber(b), tonumber(c), tonumber(d) local st = tonumber(w[3])
+if w[4] == "gen" then for x = a, c, 64 do for y = b, d, 64 do s.request_to_generate_chunks({x, y}, 1) end end s.force_generate_chunk_requests() end
+for y = b, d, st do local r = "" for x = a, c, st do local ch = "." if not s.is_chunk_generated{math.floor(x / 32), math.floor(y / 32)} then ch = " " else local t = s.get_tile(x, y) if t.collides_with("water_tile") then ch = t.name:find("deep") and "#" or "~" end
+  local o = s.find_entities_filtered{type = "resource", area = {{x, y}, {x + st, y + st}}, limit = 1}[1] if o then ch = "s" end if s.count_entities_filtered{name = "fulgoran-ruin-vault", area = {{x, y}, {x + st, y + st}}} > 0 then ch = "V" end end r = r .. ch end rcon.print(string.format("%5d ", y) .. r) end

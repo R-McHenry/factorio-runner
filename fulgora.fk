@@ -11,7 +11,7 @@ module Emp<recipe> box (-2, -2) (1, 1) {
   port in2: in @m.fluid2
   port out1: out @m.fluid3
 }
-sea = OffshorePump @(19, 114, rot 2)      # west of the ring a cliff stands in the way
+sea = OffshorePump @(16, 115, rot 2)      # the shore south of the ring
 ice1 = ChemPlant<recipe=ice-melting> @(-14, 85, rot 2)
 ice2 = ChemPlant<recipe=ice-melting> @(-10, 85, rot 2)
 sol = ChemPlant<recipe=holmium-solution> @(-6, 97, rot 3)
