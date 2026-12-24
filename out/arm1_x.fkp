@@ -1,0 +1,2 @@
+fkp 3 arm1_x
+e a0 inserter -8,33 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"firearm-magazine","type":"item"}}'

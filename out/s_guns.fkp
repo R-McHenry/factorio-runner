@@ -6,7 +6,7 @@ e a3 fast-inserter -2,20 W
 e a4 assembling-machine-1 0,20 recipe=gun-turret
 e a5 inserter 2,20 E
 e a6 requester-chest 3,20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
-e a7 inserter 0,18 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"gun-turret","type":"item"}}'
+e a7 inserter 0,18 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"gun-turret","type":"item"}}'
 e a8 passive-provider-chest 0,17
 e a9 medium-electric-pole -1,22
 e a10 medium-electric-pole -2,21

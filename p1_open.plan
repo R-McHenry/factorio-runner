@@ -78,9 +78,9 @@ paste out/op_frame.fkp @0,0 ghosts
   when made assembling-machine-1 >= 4
   paste out/arm1.fkp @0,0 ghosts
   when made assembling-machine-1 >= 6
-  paste out/s_circ.fkp @0,0 ghosts
-  when made assembling-machine-1 >= 8
   paste out/s_drill.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 8
+  paste out/s_circ.fkp @0,0 ghosts
   game --file lua/poles.lua
   save machines
   when have electric-mining-drill >= 4
@@ -88,14 +88,38 @@ paste out/op_frame.fkp @0,0 ghosts
   at +30s
   when have electric-mining-drill >= 4
   paste out/fe1_d3.fkp @0,0 ghosts
+  paste out/s_guns_x.fkp @0,0 ghosts
+  paste out/arm1_x.fkp @0,0 ghosts
   save drills16
+  when have electric-mining-drill >= 4 and have transport-belt >= 63
+  paste out/coal_line.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  when have assembling-machine-1 >= 3
+  decon 2,8,3,8                          # two of the kit's six chests: every chest of the ten in stock is spoken for
+  paste out/h3a.fkp @0,0 ghosts
+  paste out/h3b.fkp @0,0 ghosts
+  paste out/h3c.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  save coal
+  when have long-handed-inserter >= 18 and have inserter >= 18 and have transport-belt >= 130 and have electric-mining-drill >= 6 and have stone-furnace >= 18      # its belt takes the place of the chest the robots empty: all of it or none
+  paste out/coalfeed2.fkp @0,0 ghosts
+  paste out/cu1.fkp @0,0 ghosts
+  paste out/cu1_d0.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  save copper
+  when have electric-mining-drill >= 4
+  paste out/coal_more.fkp @0,0 ghosts
+  when have electric-mining-drill >= 5
+  paste out/cu1_d1.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  save copper2
 ]
 [ when research automation
   decon 22,5,22,5                        # the hand may hold what the new work never wants
   at +3s
   paste out/h1_mags.fkp @0,0 ghosts
 ]
-# the rush: everything the belt gives goes into guns and rounds, and the nest beside the iron goes before its waves are many
+# the guards
 [ when have gun-turret >= 4 and have firearm-magazine >= 20      # a first raid of forty may come at 18
   game --file lua/stand.lua at=-20,63 n=4 rounds=5
   when have gun-turret >= 4 and have firearm-magazine >= 40
@@ -104,12 +128,17 @@ paste out/op_frame.fkp @0,0 ghosts
   when have gun-turret >= 4 and have firearm-magazine >= 40
   game --file lua/stand.lua at=-34,42 n=4 rounds=9       # the copper field's own
   save guns12
-  when have gun-turret >= 16 and have firearm-magazine >= 200
-  save rush
-  game --file spider.lua go -46,60 -46,84
-  at +12s
-  game --file lua/stand.lua at=-40,88 n=16 rounds=12
-  save rush1
+  when have gun-turret >= 4 and have firearm-magazine >= 48
+  game --file lua/stand.lua at=57,59 n=4 rounds=10       # the coal field
+  when have gun-turret >= 6 and have firearm-magazine >= 72
+  game --file lua/stand.lua at=-34,-4 n=6 rounds=10      # the pipes and the plant: the western nests come this way
+  when have gun-turret >= 8 and have firearm-magazine >= 96
+  game --file lua/stand.lua at=-20,63 n=8 rounds=12
+  save guns30
+  when have gun-turret >= 8 and have firearm-magazine >= 96
+  game --file lua/stand.lua at=-34,42 n=4 rounds=12
+  game --file lua/stand.lua at=-34,-4 n=4 rounds=12
+  save guns38
 ]
 [ when made electronic-circuit >= 78
   request @26,13 requester-chest automation-science-pack=10      # its chest is full of the labs' parts: no second load
@@ -127,4 +156,4 @@ on refill repeat 10s when made gun-turret >= 5 do game --file lua/refill.lua min
 on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
 on look repeat 20s when made gun-turret >= 1 do game --file lua/spid.lua
 on mach repeat 60s when made electric-mining-drill >= 1 do game --file lua/mach.lua
-end 28m
+end 50m
