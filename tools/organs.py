@@ -150,20 +150,24 @@ def labs(page, linked=True, fast=False):
     return c, (0, -2), (-L, 0)
 
 
-def bench(want, need, recipe=None, am="assembling-machine-1"):
+def bench(want, need, recipe=None, am="assembling-machine-1", hand=False, bar=12):
     """A mall bench, 5 by 3, vanilla: the assembler takes its recipe off the wires: `want` (green, its own constant)
     less what the network holds (red, from pole to pole). It holds on to a recipe until that is met."""
     c = Cell()
     c.add("rq", "requester-chest", 0, 0, request_filters={"sections": [{"index": 1, "filters": [
         {"index": i + 1, "name": n, "quality": "normal", "comparator": "=", "count": k} for i, (n, k) in enumerate(need.items())]}]})
     c.add("in", "inserter", 1, 0, W)
-    c.add("am", am, 2, 0, control_behavior={"set_recipe": True}, **({"recipe": recipe} if recipe else {}))
+    if hand:   # before there are combinators: the recipe is set by hand
+        c.add("am", am, 2, 0, recipe=recipe)
+    else:
+        c.add("am", am, 2, 0, control_behavior={"set_recipe": True})
     c.add("out", "inserter", 1, 2, E)
-    c.add("pr", "passive-provider-chest", 0, 2)
+    c.add("pr", "passive-provider-chest", 0, 2, bar=bar)
     c.add("pole", "medium-electric-pole", 1, 1)
-    c.add("want", "constant-combinator", 0, 1, **constant(want))
-    c.green("want", "am")
-    c.red("pole", "am")
+    if not hand:
+        c.add("want", "constant-combinator", 0, 1, **constant(want))
+        c.green("want", "am")
+        c.red("pole", "am")
     return c
 
 

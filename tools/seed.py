@@ -60,7 +60,7 @@ BENCHES = [  # want, need, first recipe
     ({"iron-gear-wheel": 150, "stone-furnace": 14, "iron-stick": 10}, {"iron-plate": 60, "stone": 20}, "iron-gear-wheel"),
     ({"copper-cable": 200}, {"copper-plate": 50}, "copper-cable"),
     ({"electronic-circuit": 120}, {"iron-plate": 30, "copper-cable": 90}, "electronic-circuit"),
-    ({"assembling-machine-1": 7, "electric-mining-drill": 6, "lab": 4}, {"iron-plate": 40, "iron-gear-wheel": 40, "electronic-circuit": 40, "transport-belt": 8}, "assembling-machine-1"),
+    ({"assembling-machine-1": 7, "electric-mining-drill": 6, "lab": 4}, {"iron-plate": 40, "iron-gear-wheel": 40, "electronic-circuit": 40, "transport-belt": 8, "stone": 20}, "assembling-machine-1"),
     ({"transport-belt": 100, "inserter": 30}, {"iron-plate": 40, "iron-gear-wheel": 40, "electronic-circuit": 20}, "inserter"),
     ({"automation-science-pack": 30}, {"copper-plate": 20, "iron-gear-wheel": 20}, "automation-science-pack"),
     ({"blueprint-deployer": 3, "constant-combinator": 3, "decider-combinator": 3, "area-scanner": 2, "arithmetic-combinator": 1},
@@ -69,6 +69,9 @@ BENCHES = [  # want, need, first recipe
      {"iron-plate": 40, "iron-gear-wheel": 30, "inserter": 10, "transport-belt": 20, "electronic-circuit": 20}, "long-handed-inserter"),
     ({"electronic-circuit": 120}, {"iron-plate": 30, "copper-cable": 90}, "electronic-circuit"),
 ]
+
+
+BARS = {0: 4, 1: 1, 2: 1, 5: 1, 8: 1}
 
 
 def bench_at(i):
@@ -100,18 +103,29 @@ def parts():
     k.add("ac", "accumulator", 20, 14), k.add("ad", "accumulator", 20, 18)
     # -- the mall
     grid = {}
+    m = part("grid")
+    m.poles((6, 20), start=(10, 18))
+    for i in range(len(BENCHES)):
+        x, y = bench_at(i)
+        k = m.add(f"b{i}", M, x + 1, y + 1)
+        grid[(x, y)] = k
+        for dx, dy in ((5, 0), (0, -3)):
+            o = grid.get((x + dx, y + dy))
+            if o:
+                m.copper(k, o), m.red(k, o)
+        if i == 0:
+            m.copper("pole6,20", k)
     for i, (want, need, rec) in enumerate(BENCHES):
         x, y = bench_at(i)
         c = part(f"bench{i}")
-        c.merge(bench(want, need, rec), x, y)
-        grid[(x, y)] = i
-        for dx, dy in ((5, 0), (0, -3)):
-            if (x + dx, y + dy) in grid:
-                c.add("near" + str(dx), M, x + dx + 1, y + dy + 1, again=True)
-                c.copper("pole", "near" + str(dx)), c.red("pole", "near" + str(dx))
-        if i == 0:
-            c.poles((6, 20), start=(10, 18))
-            c.copper("pole6,20", "pole")
+        b = bench(want, need, rec, hand=True, bar=BARS.get(i, 12))
+        del b.ents["pole"]
+        c.merge(b, x, y)
+    P["auto"] = Cell()   # the same benches with their wires and constants, laid over them once combinators are known
+    for i, (want, need, rec) in enumerate(BENCHES):
+        x, y = bench_at(i)
+        c = bench(want, need, rec, bar=BARS.get(i, 12))
+        P[f"auto{i}"] = Cell().merge(c, x, y)
     st = part("stock")   # what the network holds, times -1, on the mall's red wire
     st.add("port", "roboport", 6, 6, again=True, control_behavior={"read_items_mode": 1})
     st.add("neg", "arithmetic-combinator", 6, 12, E, control_behavior={"arithmetic_conditions": {
@@ -200,16 +214,23 @@ def parts():
     f.merge(c, 14, 36, "f_")
     f.add("tp", M, 11, 33, again=True), f.copper("tp", "f_p1")
     f.run("head", [(12, 36), (13, 36)])
-    f.under("g", 13, 26, 9, 26, W), f.under("r", 13, 42, 9, 42, W)
-    f.run("gb", [(8, 26), (8, 35)]), f.run("rb", [(8, 42), (8, 37)])
+    f.under("g", 13, 26, 9, 26, W)
+    f.run("gb", [(8, 26), (8, 35)])
     b = part("labs")
     c, o, _ = labs(7, linked=False)
     b.merge(c, 1, 36, "l_")
     b.add("tp", M, 9, 35, again=True), b.copper("tp", "l_pole")
     b.run("head", [(8, 36)] * 1 + [(8, 36)], last=W)
+    b.under("r", 13, 42, 9, 42, W), b.run("rb", [(8, 42), (8, 37)])
     b.add("rq", "requester-chest", 9, 44, request_filters={"sections": [{"index": 1, "filters": [
         {"index": 1, "name": "automation-science-pack", "quality": "normal", "comparator": "=", "count": 20}]}]})
     b.add("ri", "inserter", 9, 43, S)
+    h = part("hearth")   # smelts the kit's ore, robots bring ore and coal
+    h.poles((25, 21), (33, 21), start=(21, 17))
+    for n, (x, yy) in enumerate(((22, 22), (30, 22), (22, 19), (30, 19))):
+        h.add(f"a{n}", "stone-furnace", x, yy), h.add(f"b{n}", "stone-furnace", x + 5, yy)
+        h.add(f"i{n}", "inserter", x + 2, yy, W), h.add(f"j{n}", "inserter", x + 4, yy, E)
+        h.add(f"c{n}", "storage-chest", x + 3, yy)
     # -- the yolk: burner drills that drop into furnaces, taken away again
     y = part("yolk")
     y.poles((-15, 67), (-15, 75), (-7, 75), start=(-16, 60))
@@ -224,7 +245,7 @@ ROOTS = dict(iron=[(-7, 50), (-8, 68)], coal=[(40, 48)], copper=[(-7, 12)], copp
 if __name__ == "__main__":
     tot = {}
     for n, c in parts().items():
-        if n == "kit":
+        if n == "kit" or n.startswith("auto"):
             continue
         for a, b in c.bill().items():
             tot[a] = tot.get(a, 0) + b
