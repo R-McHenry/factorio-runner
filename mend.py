@@ -49,6 +49,7 @@ def crew(r, sp, n=10):
         for q, x, y in ports:
             if left > 0 and q > 0: t = min(q, left); left -= t; [r.say("crew", f.msg) for f in W.carry(r.g, (x, y), "construction-robot", t, "out", name="roboport").findings]
         if k: r.wait(lambda: r.stock("construction-robot") >= k, "", every=5 * SEC, limit=90 * SEC)
+        elif not k: r.wait(lambda: r.stock("construction-robot") > 0, "", every=10 * SEC, limit=4 * MIN)          # none idle: the next ones off the bench
     m = min(n, r.stock("construction-robot"))
     if m: sp.load({"construction-robot": m}, limit=3 * MIN)
     hand(True); r.say("spider's crew:", have(), "of", home, "at home")

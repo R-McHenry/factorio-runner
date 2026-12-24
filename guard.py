@@ -31,7 +31,7 @@ def mine_posts():
 class Guard:
     def __init__(s, r, w, sp, sites=SITES + HOMES, reach=100, every=6 * MIN): s.r, s.w, s.sp, s.sites, s.reach, s.every = r, w, sp, sites, reach, every; s.last = 0; s.busy = False; s.sheets = dict(SHEETS); s.road = ROAD + HOME_ROAD; s.pause = {}
     coal = False
-    most = 14                                                      # more spawners and worms than this and the biters soak up every rocket: 25 cost two spiders (37:36, 38:25)
+    most = 20                                                      # more spawners and worms than this and the biters soak up every rocket: 25 cost two spiders (37:36, 38:25)
     def foes(s):
         at = ",".join(f"{{{x},{y}}}" for x, y in s.sites)
         return [tuple(p) for p in s.r.js(f"""local seen,o={{}},{{}} for _,p in pairs{{{at}}} do for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{type='unit-spawner',force='enemy',position=p,radius={s.reach}}}) do if not seen[e.unit_number] then seen[e.unit_number]=true o[#o+1]={{math.floor(e.position.x),math.floor(e.position.y)}} end end end return {{o=o}}""")["o"] or []]

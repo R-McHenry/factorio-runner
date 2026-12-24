@@ -112,7 +112,9 @@ class Run(G):
     def decon(s, x0, y0, x1, y1, names=None):
         f = f",name={{{','.join(repr(n) for n in names)}}}" if names else ",force='player'"
         return s.lua(f"local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{area={{{{{x0},{y0}}},{{{x1 + 1},{y1 + 1}}}}}{f}}}) do if e.type~='character' and e.type~='spider-vehicle' and e.type~='spider-leg' and e.type~='construction-robot' and e.type~='logistic-robot' and e.type~='resource' then if e.name=='entity-ghost' then e.destroy() elseif e.order_deconstruction('player') then n=n+1 end end end rcon.print(n)")
-    def load(s, name): s.g.load(name); s.tended = 0
+    def load(s, name):
+        if name != "live": s.g.load(name)          # live: the game goes on as it stands
+        s.tended = 0
     def save(s, name): s.g.save(name); s.say("saved", name)
     def recipe(s, item):
         return _recipes()[item]

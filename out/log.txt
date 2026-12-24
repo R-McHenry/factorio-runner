@@ -7733,3 +7733,216 @@
 37:39:38  GAVE UP grenades and walls
 37:39:38  quad 1 is not there
 37:39:38  bench 0: stone-wall -> repair-pack, up to 60
+33:02:02  spider: asked 1
+33:02:42  ok: spider loaded
+33:02:42  lay a hangar for the builders import 0 entities 2 ghosts 2 revived 0 bad 0
+33:03:07  hangar [LuaEntity: storage-chest at [gps=7.5,11.5]]
+33:11:55  builders at home 21 of 19
+33:11:55  lay a hangar for the carriers import 0 entities 2 ghosts 2 revived 0 bad 0
+33:12:55  nil
+33:13:25  lay a battery plant import 0 entities 13 ghosts 13 revived 0 bad 0
+33:13:25  parts chest asks for plates
+33:13:25  bar 2400
+33:13:25  signals to turn into chain [('rail-chain-signal', 216.5, 19.5, 4)]
+33:14:05  lay chain signals import 0 entities 1 ghosts 1 revived 0 bad 0
+33:14:25  lay Drop steel in the home bay import 0 entities 36 ghosts 34 revived 0 bad 0
+33:14:25  ok: chests for the bay
+33:14:25  chests upgraded 12
+33:16:15  ok: the plate bay cleared
+33:16:15  lay Drop plastic import 0 entities 37 ghosts 19 revived 0 bad 0
+33:16:15  open bars 12
+33:16:15  depots limited 2
+33:16:15  lay posts south of the smelter import 0 entities 30 ghosts 30 revived 0 bad 0
+33:16:15  saved s17a
+33:16:15  lay four more depots import 0 entities 282 ghosts 282 revived 0 bad 0
+33:16:15  ok: parts for the depots
+33:17:45  GAVE UP waiting: 
+33:17:45  spider's crew: 0 of 12 at home
+33:17:48  spider: asked 1
+33:19:08  ok: spider loaded
+33:20:49  spider leaves 25 orders at (375, 66)
+33:21:57  spider leaves 51 orders at (375, 80)
+33:23:05  spider leaves 78 orders at (375, 96)
+33:24:13  spider leaves 88 orders at (375, 112)
+33:25:21  spider leaves 91 orders at (375, 128)
+33:26:29  spider leaves 70 orders at (375, 144)
+33:27:37  spider leaves 44 orders at (375, 160)
+33:28:45  spider leaves 23 orders at (375, 176)
+33:28:45  spider keeps away from (375, 192) 1 foes
+33:28:45  spider keeps away from (375, 205) 2 foes
+33:28:45  lacking []
+33:28:45  saved s16b4
+33:28:45  depots limited 2
+33:28:45  saved s17b
+33:28:45  quad 1: 4 machines -> grenade, up to 83
+33:28:45  bench 0: engine-unit -> stone-wall, up to 162
+33:28:45  lay a train at (130, 29, 4) import 0 entities 3 ghosts 3 revived 0 bad 0
+33:28:45  a new train for the fleet
+33:30:15  GAVE UP waiting: 
+33:30:15  spider's crew: 0 of 21 at home
+33:30:48  spider: asked 1
+33:40:48  GAVE UP waiting: spider loaded
+33:40:48  spider lacks {'rocket': 400}
+33:40:48  strike at (474, 74) 13 spawners and worms, rockets 482 health 3000
+33:41:22  lay a stand at 427,86 import 0 entities 16 ghosts 16 revived 0 bad 0
+33:41:52  GAVE UP waiting: 
+33:42:06  the nest stands, 13 -> 19 (474, 74) rockets 347 health 1092 in 78 s
+33:42:06  the spider is hurt and goes home 1092.0828857422 {'x': 439.109375, 'y': 88.53125}
+33:43:35  strike at (348, -150) 9 spawners and worms, rockets 327 health 3000
+33:43:59  lay a stand at 301,-123 import 0 entities 16 ghosts 16 revived 0 bad 0
+33:44:29  GAVE UP waiting: 
+33:44:51  struck (348, -150) rockets 228 health 2765 in 76 s
+33:45:53  too big for the spider: (469, 95) 23
+33:45:53  too big for the spider: (474, 74) 19
+33:45:53  strike at (331, 203) 4 spawners and worms, rockets 228 health 2911
+33:46:53  struck (331, 203) rockets 111 health 1484 in 60 s
+33:48:08  too big for the spider: (622, -130) 15
+33:48:11  hunt over: 2 nests struck, 16 spawners left in reach, rockets 338
+33:48:11  town 1 lacks 17 {'inserter': 12, 'transport-belt': 5}
+33:48:11  lay town 1 import 0 entities 17 ghosts 0 revived 0 bad 0
+33:48:11    REFUSED by the ground: 17 [('inserter', 240.5, -38.5, 4), ('inserter', 240.5, -37.5, 4), ('inserter', 240.5, -36.5, 4), ('inserter', 240.5, -35.5, 4), ('inserter', 240.5, -34.5, 4), ('inserter', 240.5, -33.5, 4), ('inserter', 240.5, -31.5, 4), ('inserter', 240.5, -30.5, 4)]
+33:48:11  north lacks 1 {'electric-mining-drill': 1}
+33:48:11  lay north import 0 entities 1 ghosts 0 revived 0 bad 0
+33:48:11    REFUSED by the ground: 1 [('electric-mining-drill', 521.5, -76.5, 8)]
+33:48:11  turrets ask for rounds: 0
+33:48:39  spider: asked 1
+33:49:09  ok: spider loaded
+33:49:09  spider's crew: 10 of 21 at home
+33:49:09  to bring {'electric-mining-drill': 23, 'medium-electric-pole': 17, 'gun-turret': 6, 'big-electric-pole': 1, 'transport-belt': 81, 'inserter': 6, 'electric-furnace': 12, 'fast-inserter': 12, 'stone-furnace': 1, 'piercing-rounds-magazine': 113, 'rail-chain-signal': 6, 'rail': 333, 'rail-signal': 7, 'train-stop': 4}
+33:49:09  quad 1: 4 machines -> electric-mining-drill, up to 48
+33:49:09  bench 0: stone-wall -> transport-belt, up to 164
+33:51:09  bench 0: transport-belt -> advanced-circuit, up to 115
+33:51:49  quad 1: 4 machines -> medium-electric-pole, up to 44
+33:55:49  quad 1: 4 machines -> electric-furnace, up to 26
+33:59:49  quad 1: 4 machines -> inserter, up to 38
+34:00:29  quad 1: 4 machines -> electric-furnace, up to 26
+34:04:29  quad 1: 4 machines -> fast-inserter, up to 26
+34:07:09  quad 1: 4 machines -> advanced-circuit, up to 60
+34:07:09  bench 0: advanced-circuit -> electric-furnace, up to 26
+34:07:49  ok: parts to mend
+34:07:52  spider: asked 1
+34:09:52  ok: spider loaded
+34:09:52  no road to [(391, 191), (393, 195), (393, 209), (395, 200), (395, 204)]
+34:12:17  quad 1: 4 machines -> military-science-pack, up to 163
+34:12:17  bench 0: electric-furnace -> grenade, up to 82
+34:12:17  too big for the spider: (375, 181) 19
+34:12:17  too big for the spider: (474, 74) 19
+34:12:17  too big for the spider: (477, 115) 22
+34:12:17  too big for the spider: (622, -130) 15
+34:13:41  hunt over: 0 nests struck, 23 spawners left in reach, rockets 371
+34:13:41  town 1 lacks 3 {'transport-belt': 3}
+34:13:41  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+34:13:41    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+34:13:41  north lacks 1 {'electric-mining-drill': 1}
+34:13:41  lay north import 0 entities 1 ghosts 0 revived 0 bad 0
+34:13:41    REFUSED by the ground: 1 [('electric-mining-drill', 521.5, -76.5, 8)]
+34:13:41  depots lacks 4 {'curved-rail-a': 1, 'half-diagonal-rail': 3}
+34:13:41  lay depots import 0 entities 4 ghosts 0 revived 0 bad 0
+34:13:41    REFUSED by the ground: 4 [('curved-rail-a', 367, 200, 2), ('half-diagonal-rail', 369, 195, 2), ('half-diagonal-rail', 375, 183, 2), ('half-diagonal-rail', 377, 179, 2)]
+34:13:41  turrets ask for rounds: 0
+34:13:41  to bring {'electric-mining-drill': 10, 'transport-belt': 17, 'medium-electric-pole': 3, 'rail-chain-signal': 6, 'rail': 314, 'rail-signal': 7, 'train-stop': 4, 'piercing-rounds-magazine': 15}
+34:13:41  ok: parts to mend
+34:13:44  spider: asked 1
+34:13:44  ok: spider loaded
+34:13:44  no road to [(391, 191), (393, 195), (393, 209), (395, 200), (395, 204)]
+34:17:40  spider keeps away from (375, 144) 8 foes
+34:17:40  spider keeps away from (375, 160) 33 foes
+34:17:40  spider keeps away from (375, 176) 51 foes
+34:17:40  spider keeps away from (375, 205) 52 foes
+34:18:13  after mending {'rail': 87, 'rail-signal': 2}
+34:18:53  ok: learnt laser-turret
+34:18:53  saved s17c
+34:18:53  posts to light [(100, -100), (80, -98), (128, -100), (160, 66), (190, 66), (18, -56), (60, -84), (12, 64), (36, 70), (-30, 64), (-52, 44), (-54, 4), (-30, -14), (240, 66), (176, -62)]
+34:18:53  quad 1: 4 machines -> rocket, up to 602
+34:18:53  bench 0: grenade -> medium-electric-pole, up to 22
+34:19:23  bench 0: medium-electric-pole -> advanced-circuit, up to 11
+34:20:23  bench 0: advanced-circuit -> pipe, up to 7
+34:20:53  bench 0: pipe -> passive-provider-chest, up to 5
+34:21:23  bench 0: passive-provider-chest -> flying-robot-frame, up to 6
+34:23:23  bench 0: flying-robot-frame -> rocket, up to 602
+34:24:53  quad 1: 4 machines -> laser-turret, up to 15
+34:24:53  bench 0: rocket -> laser-turret, up to 15
+34:28:23  too big for the spider: (375, 181) 19
+34:28:23  too big for the spider: (474, 74) 19
+34:28:23  too big for the spider: (144, -168) 17
+34:28:23  too big for the spider: (477, 115) 22
+34:28:23  too big for the spider: (622, -130) 15
+34:28:26  hunt over: 0 nests struck, 31 spawners left in reach, rockets 672
+34:28:26  town 1 lacks 3 {'transport-belt': 3}
+34:28:26  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+34:28:26    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+34:28:26  north lacks 1 {'electric-mining-drill': 1}
+34:28:26  lay north import 0 entities 1 ghosts 0 revived 0 bad 0
+34:28:26    REFUSED by the ground: 1 [('electric-mining-drill', 521.5, -76.5, 8)]
+34:28:26  depots lacks 4 {'curved-rail-a': 1, 'half-diagonal-rail': 3}
+34:28:26  lay depots import 0 entities 4 ghosts 0 revived 0 bad 0
+34:28:26    REFUSED by the ground: 4 [('curved-rail-a', 367, 200, 2), ('half-diagonal-rail', 369, 195, 2), ('half-diagonal-rail', 375, 183, 2), ('half-diagonal-rail', 377, 179, 2)]
+34:28:26  turrets ask for rounds: 0
+34:28:26  to bring {'rail': 87, 'rail-signal': 2}
+34:28:26  ok: parts to mend
+34:28:29  spider: asked 1
+34:28:29  ok: spider loaded
+34:28:29  no road to [(391, 191), (393, 195), (393, 209), (395, 200), (395, 204)]
+34:28:29  spider keeps away from (375, 160) 35 foes
+34:28:29  spider keeps away from (375, 176) 53 foes
+34:28:29  spider keeps away from (375, 205) 51 foes
+34:28:32  after mending {'rail': 87, 'rail-signal': 2}
+34:28:32  lay lasers at 100,-98 import 0 entities 10 ghosts 9 revived 0 bad 0
+34:28:32  saved s17d
+34:29:32  quad 1: 4 machines -> advanced-circuit, up to 10
+34:29:32  bench 0: laser-turret -> medium-electric-pole, up to 24
+34:30:02  bench 0: medium-electric-pole -> laser-turret, up to 15
+34:31:02  quad 1: 4 machines -> logistic-robot, up to 8
+34:33:02  lay lasers at 80,-98 import 0 entities 10 ghosts 9 revived 0 bad 0
+34:33:02  saved s17d
+34:36:32  lay lasers at 128,-100 import 0 entities 10 ghosts 9 revived 0 bad 0
+34:36:32  saved s17d
+34:37:02  quad 1: 4 machines -> medium-electric-pole, up to 24
+34:37:32  quad 1: 4 machines -> logistic-robot, up to 8
+34:37:32  bench 0: laser-turret -> storage-chest, up to 4
+34:38:02  bench 0: storage-chest -> flying-robot-frame, up to 5
+34:38:32  too big for the spider: (375, 181) 19
+34:38:32  too big for the spider: (474, 74) 19
+34:38:32  too big for the spider: (152, -158) 22
+34:38:32  too big for the spider: (477, 115) 22
+34:38:32  too big for the spider: (622, -130) 15
+34:38:35  hunt over: 0 nests struck, 34 spawners left in reach, rockets 722
+34:38:35  town 1 lacks 3 {'transport-belt': 3}
+34:38:35  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+34:38:35    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+34:38:35  north lacks 1 {'electric-mining-drill': 1}
+34:38:35  lay north import 0 entities 1 ghosts 0 revived 0 bad 0
+34:38:35    REFUSED by the ground: 1 [('electric-mining-drill', 521.5, -76.5, 8)]
+34:38:35  depots lacks 4 {'curved-rail-a': 1, 'half-diagonal-rail': 3}
+34:38:35  lay depots import 0 entities 4 ghosts 0 revived 0 bad 0
+34:38:35    REFUSED by the ground: 4 [('curved-rail-a', 367, 200, 2), ('half-diagonal-rail', 369, 195, 2), ('half-diagonal-rail', 375, 183, 2), ('half-diagonal-rail', 377, 179, 2)]
+34:38:35  turrets ask for rounds: 0
+34:38:35  to bring {'rail': 87, 'rail-signal': 2}
+34:38:35  ok: parts to mend
+34:38:38  spider: asked 1
+34:38:38  ok: spider loaded
+34:38:38  no road to [(391, 191), (393, 195), (393, 209), (395, 200), (395, 204)]
+34:38:38  spider keeps away from (375, 160) 39 foes
+34:38:38  spider keeps away from (375, 176) 57 foes
+34:38:38  spider keeps away from (375, 205) 51 foes
+34:38:41  after mending {'rail': 87, 'rail-signal': 2}
+34:41:41  quad 1: 4 machines -> laser-turret, up to 14
+34:42:11  bench 0: flying-robot-frame -> advanced-circuit, up to 4
+34:43:11  bench 0: advanced-circuit -> logistic-robot, up to 8
+34:45:41  lay lasers at 159,66 import 0 entities 9 ghosts 8 revived 0 bad 0
+34:45:41  saved s17d
+34:46:11  lay lasers at 191,66 import 0 entities 9 ghosts 8 revived 0 bad 0
+34:46:14  spider: asked 1
+34:56:14  GAVE UP waiting: spider loaded
+34:56:14  spider lacks {'rocket': 502}
+34:56:14  strike at (365, 179) 19 spawners and worms, rockets 393 health 2928
+34:56:40  lay a stand at 310,166 import 0 entities 16 ghosts 16 revived 0 bad 0
+34:58:06  struck (365, 179) rockets 147 health 2252 in 112 s
+34:58:32  lay the loop import 0 entities 4 ghosts 4 revived 0 bad 0
+34:58:32  to lay {'rail': 88, 'rail-signal': 2}
+34:58:59  spider: asked 1
+34:58:59  ok: spider loaded
+35:01:24  ghosts left {}
+35:01:24  saved s17e
+35:01:24  posts to light [(18, -56), (60, -84), (12, 64), (36, 70), (-30, 64), (-52, 44), (-54, 4), (-30, -14), (240, 66), (176, -62)]
+35:01:24  ok: posts lit, left [(18, -56), (60, -84), (12, 64), (36, 70), (-30, 64), (-52, 44), (-54, 4), (-30, -14), (240, 66), (176, -62)]

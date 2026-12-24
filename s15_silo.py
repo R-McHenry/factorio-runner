@@ -34,7 +34,7 @@ def plastic_drop():
 def town1_now():
     """Town 1 as it is meant to stand today. The drawings are what the guard mends by: when a bay changes its trade and the drawing does not, the guard puts
     the old station back over the new one (36:59: that shut the main line for an hour)."""
-    S = town1.whole(); P = Sheet2(); station(P, town1.N["load_plate"][0], "iron-plate", "load", belt_dir=0); x, y, _ = town1.N["depot"][0]
+    S = works.town_now(); P = Sheet2(); station(P, town1.N["load_plate"][0], "iron-plate", "load", belt_dir=0); x, y, _ = town1.N["depot"][0]
     gone = set(P.e) | {k for k in S.e if k[0] == "train-stop" and abs(k[1] - x) < 3 and abs(k[2] - y - 2) < 1.5}
     for k in gone: S.e.pop(k, None)
     S.wires = [w for w in S.wires if w[0] not in gone and w[2] not in gone]; S.merge(plastic_drop()); S.merge(bay()); return S
