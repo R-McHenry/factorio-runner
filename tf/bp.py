@@ -216,7 +216,9 @@ def hand_limit(x, y, item, n):
     return lua(f"""local e=S.find_entities_filtered{{position={{{x+.5},{y+.5}}},type='inserter'}}[1] if not e then P('no hand') return end
       local b=e.get_or_create_control_behavior() b.connect_to_logistic_network=true b.logistic_condition={{first_signal={{type='item',name='{item}'}},constant={n},comparator='<'}} P('ok')""")
 RQ = """automation-2 fluid-handling oil-gathering advanced-material-processing fluid-wagon military stone-wall gun-turret fast-inserter oil-processing plastics sulfur-processing
-advanced-circuit chemical-science-pack military-2 research-speed-1 research-speed-2 modules landfill concrete solar-energy bulk-inserter flammables battery steel-axe""".split()
+advanced-circuit chemical-science-pack military-2 research-speed-1 research-speed-2 modules landfill concrete solar-energy bulk-inserter flammables battery steel-axe logistics-2 productivity-module electric-energy-accumulators speed-module
+advanced-oil-processing lubricant electric-engine robotics low-density-structure rocket-fuel processing-unit construction-robotics logistic-robotics advanced-material-processing-2
+rocket-silo production-science-pack utility-science-pack logistic-system worker-robots-speed-1 worker-robots-speed-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2 mining-productivity-1 mining-productivity-2""".split()
 def rq(lst=RQ):
     """fills the research queue from the list, in order"""
     lua("for _,n in pairs{" + ",".join(f"'{t}'" for t in lst) + "} do local t=F.technologies[n] if t and not t.researched and #F.research_queue<7 then F.add_research(n) end end")
@@ -245,3 +247,7 @@ def run(ticks):
     return r
 run.last = 0
 def mins(m): return run(m*3600)
+def take_plan(p, keep=()):
+    """orders out exactly what a plan laid (same piece, place and heading), ghosts at once"""
+    L = "{" + ",".join("{'%s',%g,%g,%d}" % (e["name"], e["position"]["x"], e["position"]["y"], e.get("direction", 0)) for e in p.ents if e["name"] not in keep) + "}"
+    return lua(f"local k=0 for _,q in pairs({L}) do for _,e in pairs(S.find_entities_filtered{{area={{{{q[2]-.4,q[3]-.4}},{{q[2]+.4,q[3]+.4}}}},force=F}}) do if e.name=='entity-ghost' and e.ghost_name==q[1] then e.destroy() k=k+1 elseif e.name==q[1] and e.direction==q[4] and e.order_deconstruction(F) then k=k+1 end end end P(k)")
