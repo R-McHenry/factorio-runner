@@ -1,0 +1,39 @@
+kickoff: ok; {"ok": true, "failed": [], "nature_cleared": 0, "built": 16, "robots": 350, "oil_wells": 3, "chests": 28, "short": ["rocket-fuel:5110", "rocket-silo:16", "rocket-turret:88", "solar-panel:16", "space-platform-foundation:7501", "space-platform-starter-pack:3", "speed-module-3:398", "stack-inserter:160", "stone-wall:4152", "storage-chest:7", "substation:83", "sulfur:5050", "thruster:53",
+planner started in /home/runner/factorio-toolkit/.game/real4/planner at tick 25 (pid 164108); `fk sim stop` stops it
+pasted 44 ghosts, moved -17,4
+tick 18025 left 9 {requests = 2, ["stack-inserter"] = 2, ["storage-chest"] = 1, substation = 4} | {["fusion-generator no_input_fluid"] = 4, ["fusion-reactor no_power"] = 1} launched 0
+tick 18025 left 9 {requests = 2, ["stack-inserter"] = 2, ["storage-chest"] = 1, substation = 4} | {["fusion-generator no_input_fluid"] = 4, ["fusion-reactor no_power"] = 1} launched 0
+pasted 91 ghosts, moved -6,34
+tick 39625 left 32 {requests = 2, ["rocket-silo"] = 16, ["stack-inserter"] = 2, ["storage-chest"] = 1, substation = 11} | {["fusion-generator no_input_fluid"] = 4, ["fusion-reactor no_power"] = 1} launched 0
+tick 39625 left 32 {requests = 2, ["rocket-silo"] = 16, ["stack-inserter"] = 2, ["storage-chest"] = 1, substation = 11} | {["fusion-generator no_input_fluid"] = 4, ["fusion-reactor no_power"] = 1} launched 0
+asked for
+tick 43225 left 32 {requests = 2, ["rocket-silo"] = 16, ["stack-inserter"] = 2, ["storage-chest"] = 1, substation = 11} | {["fusion-generator no_input_fluid"] = 4, ["fusion-reactor no_power"] = 1} launched 0
+Cannot execute command. Error: [string "local ARGS = helpers.json_to_table('{"words":..."]:1: attempt to index local 's' (a nil value)
+Traceback (most recent call last):
+  File "/home/runner/factorio-toolkit/challenge/start/real.py", line 95, in <module>
+    if __name__ == "__main__": STEPS[sys.argv[2]]()
+                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/factorio-toolkit/challenge/start/real.py", line 44, in hull
+    if first: open(keep, "w").write(a.split("moved ")[1].split()[0])
+                                    ~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+no hub yet
+tick 187225 left 32 {requests = 2, ["rocket-silo"] = 16, ["stack-inserter"] = 2, ["storage-chest"] = 1, substation = 11} | {["fusion-generator no_input_fluid"] = 4, ["fusion-reactor no_power"] = 1} launched 0
+no hub yet
+tick 192625 left 32 {requests = 2, ["rocket-silo"] = 16, ["stack-inserter"] = 2, ["storage-chest"] = 1, substation = 11} | {["fusion-generator no_input_fluid"] = 4, ["fusion-reactor no_power"] = 1} launched 0
+no hub yet
+no hub yet
+no hub yet
+Cannot execute command. Error: [string "local ARGS = helpers.json_to_table('{"words":..."]:1: attempt to index local 's' (a nil value)
+no hub yet
+tick 412945 left 32 {requests = 2, ["rocket-silo"] = 16, ["stack-inserter"] = 2, ["storage-chest"] = 1, substation = 11} | {["fusion-generator no_input_fluid"] = 4, ["fusion-reactor no_power"] = 1} launched 0
+Cannot execute command. Error: [string "local ARGS = helpers.json_to_table('{"words":..."]:1: attempt to index field 'hub' (a nil value)
+no hub yet
+no hub yet
+no hub yet
+no hub yet
+no hub yet
+no hub yet
+no hub yet
+no hub yet
+no hub yet

@@ -1,0 +1,3 @@
+local p for _,q in pairs(game.forces.player.platforms) do p=q end local s=p.surface local n=0 local i=p.hub.get_inventory(1)
+for _,e in pairs(s.find_entities_filtered{type="inserter"}) do local c=e.get_control_behavior() if c and c.connect_to_logistic_network then local q=c.logistic_condition if q.first_signal and (q.first_signal.name=="sulfur" and q.comparator=="<") then q.constant=2500 c.logistic_condition=q n=n+1 end end end
+rcon.print("changed "..n.." S "..i.get_item_count("sulfur").." ice "..i.get_item_count("ice").." ca "..i.get_item_count("calcite").." free "..i.count_empty_stacks().."")

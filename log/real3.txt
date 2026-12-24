@@ -1,0 +1,75 @@
+kickoff: ok; {"ok": true, "failed": [], "nature_cleared": 0, "built": 16, "robots": 350, "oil_wells": 3, "chests": 28, "short": [], "robot_speed_bonus": 3.6999999999999997, "robot_cargo_bonus": 3, "spider": {"x": 14, "y": 4, "robots": 10}, "tick": 25}
+planner started in /home/runner/factorio-toolkit/.game/real3/planner at tick 25 (pid 162169); `fk sim stop` stops it
+pasted 44 ghosts, moved -17,4
+tick 3625 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1} launched 0
+tick 3625 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1} launched 0
+pasted 91 ghosts, moved -6,34
+tick 7225 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor working"] = 1, ["rocket-silo item_ingredient_shortage"] = 4, ["rocket-silo preparing_rocket_for_launch"] = 1, ["rocket-silo waiting_to_launch_rocket"] = 11} launched 0
+tick 7225 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor working"] = 1, ["rocket-silo item_ingredient_shortage"] = 4, ["rocket-silo preparing_rocket_for_launch"] = 1, ["rocket-silo waiting_to_launch_rocket"] = 11} launched 0
+asked for
+tick 10825 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["rocket-silo waiting_to_launch_rocket"] = 16} launched 1
+pasted 3442 ghosts, moved -0,10
+tick 32425 at nauvis tiles 3451 left 0 {}
+  {["assembling-machine-3 item_ingredient_shortage"] = 1, ["cryogenic-plant fluid_ingredient_shortage"] = 1, ["fusion-generator no_input_fluid"] = 8, ["fusion-reactor no_input_fluid"] = 2, ["solar-panel working"] = 4}
+  hub free 307: pipe2 fusion-power-cell43
+tick 32425 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["rocket-silo waiting_to_launch_rocket"] = 16} launched 76
+asked for 2 things
+tick 37825 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["rocket-silo waiting_to_launch_rocket"] = 16} launched 86
+ten barrels asked for
+tick 42145 at nauvis tiles 3451 left 0 {}
+  {["assembling-machine-3 full_output"] = 1, ["cryogenic-plant fluid_ingredient_shortage"] = 1, ["fusion-generator no_input_fluid"] = 4, ["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["fusion-reactor no_input_fluid"] = 1, ["solar-panel working"] = 4}
+  hub free 281: pipe2 fluoroketone-cold-barrel180 fusion-power-cell43 firearm-magazine800
+asked for 34 things
+pasted over: 1046 ghosts
+tick 81745 at nauvis tiles 3451 left 0 {}
+  {["assembling-machine-3 full_output"] = 1, ["assembling-machine-3 item_ingredient_shortage"] = 13, ["cryogenic-plant fluid_ingredient_shortage"] = 1, ["cryogenic-plant item_ingredient_shortage"] = 1, ["fusion-generator working"] = 8, ["fusion-reactor full_output"] = 1, ["fusion-reactor low_input_fluid"] = 1, ["solar-panel working"] = 4}
+  hub free 179: turbo-transport-belt462 turbo-underground-belt12 turbo-splitter12 long-handed-inserter12 fast-inserter30 bulk-inserter140 stack-inserter56 substation50 pipe429 pipe-to-ground106 pump12 solar-panel10 fusion-reactor4 fusion-generator15 foundry65 assembling-machine-337 chemical-plant6 cryogenic-plant9 beacon37 speed-module-3162 efficiency-module-312 productivity-module-3102 fluoroketone-cold-barrel191 fusion-power-cell68 space-platform-foundation2900 asteroid-collector24 crusher16 thruster41 stone-wall798 gun-turret80 rocket-turret40 railgun-turret45
+tick 81745 left 0 {} | {["fusion-generator full_output"] = 1, ["fusion-generator working"] = 3, ["fusion-reactor working"] = 1, ["rocket-silo launching_rocket"] = 3, ["rocket-silo waiting_to_launch_rocket"] = 13} launched 318
+changed 2 S 0 ice 0 ca 0 free 179
+speed limit 1000, wires that did not reach: 1
+asked for 40 things
+route set; 4
+tick 83545 on_the_path at nil on nauvis-gleba d 0.0002 v 31 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 0 C 0 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 85345 on_the_path at nil on nauvis-gleba d 0.3092 v 41 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 0 C 0 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 87145 on_the_path at nil on nauvis-gleba d 0.3291 v -8 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 0 C 0 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 88945 on_the_path at nil on nauvis-gleba d 0.3093 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 0 C 0 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 90745 on_the_path at nil on nauvis-gleba d 0.2893 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 0 C 0 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 92545 on_the_path at nil on nauvis-gleba d 0.3696 v 169 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 0 C 0 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 94345 on_the_path at nil on nauvis-gleba d 0.7282 v 194 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 40 C 36 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 96145 on_the_path at nil on nauvis-gleba d 0.9104 v 32 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 200 C 196 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 97945 on_the_path at nil on nauvis-gleba d 0.9449 v 10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 264 C 260 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 99745 on_the_path at nil on nauvis-gleba d 0.9649 v 10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 264 C 260 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 101545 on_the_path at nil on nauvis-gleba d 0.9849 v 10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 264 C 260 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 103345 on_the_path at nil on gleba-aquilo d 0.0700 v 97 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 260 C 244 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 105145 on_the_path at nil on gleba-aquilo d 0.1010 v -1 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 260 C 244 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 106945 on_the_path at nil on gleba-aquilo d 0.0928 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 260 C 244 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 108745 on_the_path at nil on gleba-aquilo d 0.0828 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 260 C 244 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 110545 on_the_path at nil on gleba-aquilo d 0.0728 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 260 C 276 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 112345 on_the_path at nil on gleba-aquilo d 0.0628 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 268 C 276 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 114145 on_the_path at nil on gleba-aquilo d 0.0528 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 268 C 276 Cu 0 floor 2900 repair 300 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 115945 on_the_path at nil on gleba-aquilo d 0.0428 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 268 C 276 Cu 0 floor 2897 repair 296 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 117745 on_the_path at nil on gleba-aquilo d 0.0328 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 268 C 276 Cu 0 floor 2897 repair 290 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 119545 on_the_path at nil on gleba-aquilo d 0.0228 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 268 C 276 Cu 0 floor 2897 repair 284 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 121345 on_the_path at nil on gleba-aquilo d 0.0128 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 268 C 276 Cu 0 floor 2897 repair 278 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 123145 on_the_path at nil on gleba-aquilo d 0.0028 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 268 C 276 Cu 0 floor 2897 repair 277 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 124945 waiting_for_departure at gleba on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 268 C 276 Cu 0 floor 2897 repair 277 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 126745 waiting_for_departure at gleba on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 268 C 276 Cu 0 floor 2897 repair 277 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 128545 waiting_for_departure at gleba on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 292 C 276 Cu 0 floor 2897 repair 277 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 130345 waiting_for_departure at gleba on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 388 C 276 Cu 0 floor 2897 repair 277 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 132145 waiting_for_departure at gleba on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 388 C 340 Cu 0 floor 2897 repair 276 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 133945 waiting_for_departure at gleba on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 388 C 340 Cu 0 floor 2897 repair 276 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 135745 waiting_for_departure at gleba on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 388 C 372 Cu 0 floor 2897 repair 276 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 137545 waiting_for_departure at gleba on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 388 C 372 Cu 0 floor 2897 repair 276 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 139345 waiting_for_departure at gleba on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 388 C 404 Cu 0 floor 2897 repair 276 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 141145 on_the_path at nil on gleba-aquilo d 0.1209 v 37 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 384 C 412 Cu 0 floor 2888 repair 276 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 142945 on_the_path at nil on gleba-aquilo d 0.1294 v -9 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 416 C 412 Cu 32 floor 2888 repair 276 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 144745 on_the_path at nil on gleba-aquilo d 0.1194 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 416 C 412 Cu 32 floor 2888 repair 276 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 146545 on_the_path at nil on gleba-aquilo d 0.1094 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 416 C 412 Cu 32 floor 2888 repair 276 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 148345 on_the_path at nil on gleba-aquilo d 0.0994 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 416 C 412 Cu 32 floor 2888 repair 276 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 150145 on_the_path at nil on gleba-aquilo d 0.0894 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 416 C 412 Cu 32 floor 2888 repair 276 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 151945 on_the_path at nil on gleba-aquilo d 0.0794 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 416 C 412 Cu 32 floor 2888 repair 276 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 153745 on_the_path at nil on gleba-aquilo d 0.0694 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 416 C 412 Cu 32 floor 2888 repair 276 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 155545 on_the_path at nil on gleba-aquilo d 0.0594 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 416 C 412 Cu 32 floor 2888 repair 276 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 157345 on_the_path at nil on gleba-aquilo d 0.0494 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 416 C 412 Cu 32 floor 2888 repair 276 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+tick 159145 on_the_path at nil on gleba-aquilo d 0.0394 v -10 tiles 3451 lost 0+0 hub 5000 rounds 0 rockets 0 mags 0 Fe 416 C 412 Cu 32 floor 2888 repair 276 dry {["railgun-turret"] = 18, ["rocket-turret"] = 20}
+Terminated                 $R fly 30s 900 20 leg
