@@ -10,7 +10,10 @@ from p5b
   mn: paste out/mend.fkp @0,0 ghosts
   c: paste out/qchip.fkp @0,0 ghosts
   f: paste out/qfuel.fkp @0,0 ghosts
-  when research solar-energy and research advanced-material-processing-2
+  decon -26,4,-18,12
+  at +45s
+  k: paste out/fqb.fkp @0,0 ghosts
+  when have stone-brick >= 900 and research solar-energy and research advanced-material-processing-2
   decon -26,4,-18,12
   at +45s
   m: paste out/mall4.fkp @0,0 ghosts
@@ -33,7 +36,7 @@ from p5b
   save silo
   stop
 ]
-[ on kee1 repeat 1m when alert no-research do research electric-energy-distribution-1 plastics advanced-circuit sulfur-processing solar-energy research-speed-1
+[ on kee1 repeat 1m when alert no-research do research repair-pack electric-energy-distribution-1 plastics advanced-circuit sulfur-processing solar-energy research-speed-1
   on kee2 repeat 1m when alert no-research do research chemical-science-pack advanced-oil-processing concrete lubricant electric-engine
   on kee3 repeat 1m when alert no-research do research advanced-material-processing battery robotics advanced-material-processing-2 logistic-robotics construction-robotics
   on kee4 repeat 1m when alert no-research do research processing-unit low-density-structure flammables rocket-fuel rocket-silo

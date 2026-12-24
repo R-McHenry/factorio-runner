@@ -340,6 +340,10 @@ site.free(-38, 19, -22, 35); site.free(-6, 4, 2, 12); site.free(-36, 4, -28, 12)
 mend("mend", -40, -34, 24, 40)
 # -- 17b: bricks: an electric furnace that picks stone off the belt to the lava
 site.free(-26, 4, -18, 12)
+f = site.layer("fqb")        # a thousand bricks first, out of stone furnaces: concrete for the silo, and ten for the electric furnace
+f.furnaces(-22, 8, {z: ("stone", "stone-brick", 1200) for z in "NESW"}, {"stone": 100, "coal": 20}, ("stone-brick", "stone-brick"), chest="passive-provider-chest")
+f.write()
+site.free(-26, 4, -18, 12)
 f = site.layer("mall4")
 f.quad(-22, 8, {"N": ("electric-furnace", 2), "E": ("logistic-robot", 60), "S": ("solar-panel", 60), "W": ("construction-robot", 30)},
        {"steel-plate": 60, "advanced-circuit": 40, "stone-brick": 20, "flying-robot-frame": 10, "electronic-circuit": 60, "copper-plate": 40}, asm="assembling-machine-2")

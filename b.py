@@ -87,7 +87,7 @@ class Layer:
         if E in m or S in m: s.add(se, x + 3, y + 3)
         if N in m or W in m: s.add(nw, x - 3, y - 3)
         if poles: s.pole(x - 2, y - 2); s.pole(x + 2, y + 2)
-    def furnaces(s, x, y, m, ask, out, fuel="coal", ent="stone-furnace"):
+    def furnaces(s, x, y, m, ask, out, fuel="coal", ent="stone-furnace", chest="storage-chest"):
         """the same with four 2x2 furnaces. m: {side: (ore, product, limit)}; out: the two chests' items (NW, SE)"""
         A = {E: (3, 0), S: (0, 3), W: (-2, 1), N: (1, -2)}
         I = {N: (0, -1, S), E: (1, 0, W), S: (0, 1, N), W: (-1, 0, E)}
@@ -98,7 +98,7 @@ class Layer:
             i = I[k]; s.add("inserter", x + i[0], y + i[1], i[2], **filters([ore, fuel]), **below(made, lim))   # a furnace fills its own slot: stop what feeds it
             i = O[k]; s.add("inserter", x + i[0], y + i[1], i[2], **below(made, lim))
         for (cx, cy), it in zip(((-2, -2), (2, 2)), out):
-            s.add("storage-chest", x + cx, y + cy, **requests({it: 1}))
+            s.add(chest, x + cx, y + cy, **(requests({it: 1}) if chest == "storage-chest" else {}))
         s.pole(x + 1, y + 1); s.pole(x - 3, y - 3)
     def write(s):
         def pos(p): return (p[1] + (0.5 if p[4] % 2 else 0), p[2] + (0.5 if p[4] % 2 else 0))
