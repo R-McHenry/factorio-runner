@@ -7,46 +7,50 @@ e gleba_camp/5 storage-chest -50,-295
 e gleba_camp/6 storage-chest -49,-295
 e gleba_camp/7 boiler -52,-306 E
 e gleba_camp/8 burner-inserter -53,-306 W
-e gleba_camp/9 requester-chest -54,-306 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"jellynut","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"spoilage","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"solid-fuel","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e gleba_camp/10 steam-engine -48,-306 E
-e gleba_camp/11 steam-engine -43,-306 E
-e gleba_camp/12 boiler -52,-309 E
-e gleba_camp/13 burner-inserter -53,-309 W
-e gleba_camp/14 requester-chest -54,-309 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"jellynut","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"spoilage","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"solid-fuel","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e gleba_camp/15 steam-engine -48,-309 E
-e gleba_camp/16 steam-engine -43,-309 E
-e gleba_camp/17 offshore-pump -61,-306 W
-e gleba_camp/18 pipe -60,-306
-e gleba_camp/19 pipe -60,-305
-e gleba_camp/20 pipe -60,-304
-e gleba_camp/21 pipe -59,-304
-e gleba_camp/22 pipe -58,-304
-e gleba_camp/23 pipe -57,-304
-e gleba_camp/24 pipe -56,-304
-e gleba_camp/25 pipe -55,-304
-e gleba_camp/26 pipe -54,-304
-e gleba_camp/27 pipe -53,-304
-e gleba_camp/28 pipe -52,-304
-e gleba_camp/29 requester-chest -59,-298 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"construction-robot","quality":"normal"}],"index":1}]}'
-e gleba_camp/30 fast-inserter -58,-298 W
-e gleba_camp/31 medium-electric-pole -53,-307
-e gleba_camp/32 medium-electric-pole -58,-300
-e gleba_camp/33 medium-electric-pole -53,-300
-e gleba_camp/34 medium-electric-pole -49,-303
-e gleba_camp/35 medium-electric-pole -42,-303
-e gleba_camp/36 medium-electric-pole -52,-293
-e gleba_camp/37 medium-electric-pole -58,-292
-e gleba_camp/38 medium-electric-pole -59,-285
-e gleba_camp/39 medium-electric-pole -61,-303
-e gleba_camp/40 medium-electric-pole -57,-311
-e gleba_camp/41 medium-electric-pole -55,-315
-w 0 copper gleba_camp/34 gleba_camp/31
-w 0 copper gleba_camp/33 gleba_camp/34
-w 0 copper gleba_camp/32 gleba_camp/33
-w 0 copper gleba_camp/39 gleba_camp/32
-w 0 copper gleba_camp/40 gleba_camp/31
+e gleba_camp/9 requester-chest -54,-306 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"jelly","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"yumako-mash","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"solid-fuel","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e gleba_camp/10 requester-chest -54,-305 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"spoilage","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e gleba_camp/11 burner-inserter -53,-305 W connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":800,"first_signal":{"name":"spoilage","type":"item"}}'
+e gleba_camp/12 steam-engine -48,-306 E
+e gleba_camp/13 steam-engine -43,-306 E
+e gleba_camp/14 boiler -52,-309 E
+e gleba_camp/15 burner-inserter -53,-309 W
+e gleba_camp/16 requester-chest -54,-309 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"jelly","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"yumako-mash","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"solid-fuel","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e gleba_camp/17 requester-chest -54,-308 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"spoilage","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e gleba_camp/18 burner-inserter -53,-308 W connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":800,"first_signal":{"name":"spoilage","type":"item"}}'
+e gleba_camp/19 steam-engine -48,-309 E
+e gleba_camp/20 steam-engine -43,-309 E
+e gleba_camp/21 offshore-pump -61,-306 W
+e gleba_camp/22 pipe -60,-306
+e gleba_camp/23 pipe -60,-305
+e gleba_camp/24 pipe -60,-304
+e gleba_camp/25 pipe -59,-304
+e gleba_camp/26 pipe -58,-304
+e gleba_camp/27 pipe -57,-304
+e gleba_camp/28 pipe -56,-304
+e gleba_camp/29 pipe -55,-304
+e gleba_camp/30 pipe -54,-304
+e gleba_camp/31 pipe -53,-304
+e gleba_camp/32 pipe -52,-304
+e gleba_camp/33 requester-chest -59,-298 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"construction-robot","quality":"normal"}],"index":1}]}'
+e gleba_camp/34 fast-inserter -58,-298 W
+e gleba_camp/35 medium-electric-pole -53,-307
+e gleba_camp/36 medium-electric-pole -58,-300
+e gleba_camp/37 medium-electric-pole -53,-300
+e gleba_camp/38 medium-electric-pole -49,-303
+e gleba_camp/39 medium-electric-pole -42,-303
+e gleba_camp/40 medium-electric-pole -52,-293
+e gleba_camp/41 medium-electric-pole -58,-292
+e gleba_camp/42 medium-electric-pole -59,-285
+e gleba_camp/43 medium-electric-pole -61,-303
+e gleba_camp/44 medium-electric-pole -57,-311
+e gleba_camp/45 medium-electric-pole -55,-315
+w 0 copper gleba_camp/38 gleba_camp/35
+w 0 copper gleba_camp/37 gleba_camp/38
+w 0 copper gleba_camp/36 gleba_camp/37
+w 0 copper gleba_camp/43 gleba_camp/36
+w 0 copper gleba_camp/44 gleba_camp/35
+w 0 copper gleba_camp/45 gleba_camp/44
+w 0 copper gleba_camp/39 gleba_camp/38
+w 0 copper gleba_camp/40 gleba_camp/37
 w 0 copper gleba_camp/41 gleba_camp/40
-w 0 copper gleba_camp/35 gleba_camp/34
-w 0 copper gleba_camp/36 gleba_camp/33
-w 0 copper gleba_camp/37 gleba_camp/36
-w 0 copper gleba_camp/38 gleba_camp/37
+w 0 copper gleba_camp/42 gleba_camp/41
