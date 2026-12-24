@@ -314,7 +314,7 @@ e s/m28 medium-electric-pole 18,-45
 e s/m29 medium-electric-pole 25,-45
 e s/m30 medium-electric-pole 32,-45
 e s/m31 medium-electric-pole 39,-45
-e s/m32 inserter 45,-52 S connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"advanced-circuit","type":"item"}}' use_filters=true
+e s/m32 inserter 45,-52 S connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":25,"first_signal":{"name":"advanced-circuit","type":"item"}}' use_filters=true
 e s/m33 passive-provider-chest 45,-53
 e s/m34 medium-electric-pole -8,-34
 e s/m35 medium-electric-pole -4,-26

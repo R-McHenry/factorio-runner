@@ -108,8 +108,43 @@ from rg
   paste out/sulhand.fkp @0,0 ghosts
 ]
 [ when research advanced-oil-processing
-  paste out/rctap.fkp @0,0 ghosts
   paste out/feshare.fkp @0,0 ghosts
+]
+[ # the lab bench has made its labs: the first speed modules, for the pumps
+  when built l3 and research speed-module
+  paste out/rctap.fkp @0,0 ghosts
+  when have assembling-machine-2 >= 1
+  upgrade @36,-1 assembling-machine-1 assembling-machine-2
+  remove 36,-3,36,-3
+  remove 35,1,36,1
+  at +20s
+  recipe @36,-1 assembling-machine-2 speed-module
+  paste out/t35.fkp @0,0 force
+  when have advanced-circuit >= 10
+  carry advanced-circuit 10 in @36,-1
+  at +35s
+  when have advanced-circuit >= 10
+  carry advanced-circuit 10 in @36,-1
+  at +35s
+  when have advanced-circuit >= 10
+  carry advanced-circuit 10 in @36,-1
+  at +35s
+  when have advanced-circuit >= 10
+  carry advanced-circuit 10 in @36,-1
+  at +35s
+  when have advanced-circuit >= 10
+  carry advanced-circuit 10 in @36,-1
+  at +35s
+  when have advanced-circuit >= 10
+  carry advanced-circuit 10 in @36,-1
+  at +35s
+  when have advanced-circuit >= 10
+  carry advanced-circuit 10 in @36,-1
+  at +35s
+  when have advanced-circuit >= 10
+  carry advanced-circuit 10 in @36,-1
+  at +60s
+  recipe @36,-1 assembling-machine-2 lab
 ]
 [ # poles enough
   when made small-electric-pole >= 300

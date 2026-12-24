@@ -72,7 +72,7 @@ for x in (9, 13): w.mid("chemical-plant", x, -55, W if x == 9 else W, recipe="pl
 w.begin("sulfur"); w.mid("chemical-plant", 10, -48, W, recipe="sulfur"); w.hand(10, -50, S)
 w.begin("rc"); w.run([(10, -51), (91, -51)])
 for k in range(9): x = 16 + 3 * k; w.add(AM1, x, -55, 0, recipe=RC); w.hand(x, -56, N); w.hand(x + 1, -56, N, LONG, filt=(C_, PL)); w.hand(x + 1, -52, N)
-w.begin("rctap"); tap(45, -52, S, RC, 40)       # for modules and processing units, once the first blue study is paid
+w.begin("rctap"); tap(45, -52, S, RC, 25)       # for modules and processing units, once the first blue study is paid
 w.begin("blue"); w.run([(46, -57), (96, -57), (96, 34), (38, 34)])
 for k in range(15): x = 46 + 3 * k; w.add(AM1, x, -55, 0, recipe="chemical-science-pack"); w.hand(x, -52, S, filt=(RC, SU)); w.hand(x + 1, -52, S, LONG); w.hand(x + 1, -56, S)
 w.begin("port5"); w.add("roboport", 50, -70)

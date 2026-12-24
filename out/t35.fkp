@@ -1,0 +1,5 @@
+fkp 3 t35
+inst s module origin 0,0 rot 0 box -300,-300,300,300
+e s/m0 inserter 36,-3 S
+e s/m1 long-handed-inserter 35,1 S use_filters=true filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"}]'
+e s/m2 long-handed-inserter 36,1 S use_filters=true filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"}]'
