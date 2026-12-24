@@ -11,10 +11,10 @@ e c19 storage-chest -27,62 request_filters='{"sections":[{"filters":[{"comparato
 e c110 electric-mining-drill -27,60 S
 e c111 electric-mining-drill -27,64
 e qa1 medium-electric-pole -9,14
-e labs25 medium-electric-pole -16,18
+e labs13 medium-electric-pole -16,19
 e qd16 medium-electric-pole -4,16
+w 0 copper c12 labs13
 w 0 copper c18 c17
-w 0 copper c12 labs25
 w 0 copper c12 qd16
 w 0 copper c17 c16
 w 0 copper c12 qa1

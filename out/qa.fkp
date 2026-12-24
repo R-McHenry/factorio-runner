@@ -3,7 +3,7 @@ e qa1 medium-electric-pole -9,14
 e qa2 requester-chest -12,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":10,"index":5,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":40,"index":6,"name":"stone","quality":"normal"},{"comparator":"=","count":8,"index":7,"name":"transport-belt","quality":"normal"}],"index":1}]}'
 e qa3 assembling-machine-1 -12,5 recipe=iron-gear-wheel
 e qa4 inserter -12,7 S
-e qa5 inserter -14,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e qa5 inserter -14,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
 e qa6 assembling-machine-1 -9,8 recipe=copper-cable
 e qa7 inserter -11,8 W
 e qa8 inserter -9,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"copper-cable","type":"item"}}'

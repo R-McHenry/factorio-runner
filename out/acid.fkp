@@ -1,0 +1,113 @@
+fkp 3 acid
+e acid1 pumpjack 85,-40 W
+e acid2 pumpjack 88,-38
+e acid3 pipe 83,-41
+e acid4 pipe 89,-40
+e acid5 pipe 89,-41
+e acid6 pipe 89,-42
+e acid7 pipe 88,-42
+e acid8 pipe 87,-42
+e acid9 pipe 86,-42
+e acid10 pipe 85,-42
+e acid11 pipe 84,-42
+e acid12 pipe 83,-42
+e acid13 pipe 82,-42
+e acid14 pipe 81,-42
+e acid15 pipe 80,-42
+e acid16 pipe 79,-42
+e acid17 pipe 78,-42
+e acid18 pipe 77,-42
+e acid19 pipe 76,-42
+e acid20 pipe 75,-42
+e acid21 pipe 74,-42
+e acid22 pipe 73,-42
+e acid23 pipe 72,-42
+e acid24 pipe 71,-42
+e acid25 pipe 70,-42
+e acid26 pipe 69,-42
+e acid27 pipe 68,-42
+e acid28 pipe 68,-43
+e acid29 pipe 68,-44
+e acid30 pipe 68,-45
+e acid31 pipe 68,-46
+e acid32 pipe 68,-47
+e acid33 pipe 68,-48
+e acid34 pipe 68,-49
+e acid35 pipe 68,-50
+e acid36 pipe 68,-51
+e acid37 pipe 68,-52
+e acid38 pipe 68,-53
+e acid39 pipe 68,-54
+e acid40 pipe 68,-55
+e acid41 pipe 68,-56
+e acid42 pipe 68,-57
+e acid43 pipe 68,-58
+e acid44 pipe 63,-48
+e acid45 pipe 64,-48
+e acid46 pipe 65,-48
+e acid47 pipe 66,-48
+e acid48 pipe 67,-48
+e acid49 requester-chest 62,-52 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"calcite","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"coal","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"tungsten-ore","quality":"normal"}],"index":1}]}'
+e acid50 inserter 62,-51
+e acid51 chemical-plant 61,-49 E recipe=acid-neutralisation
+e acid52 pipe 45,-50
+e acid53 pipe 46,-50
+e acid54 pipe 47,-50
+e acid55 pipe 48,-50
+e acid56 pipe 49,-50
+e acid57 pipe 50,-50
+e acid58 pipe 51,-50
+e acid59 pipe 52,-50
+e acid60 pipe 53,-50
+e acid61 pipe 54,-50
+e acid62 pipe 55,-50
+e acid63 pipe 56,-50
+e acid64 pipe 57,-50
+e acid65 pipe 58,-50
+e acid66 pipe 59,-50
+e acid67 steam-turbine 45,-53
+e acid68 steam-turbine 45,-47
+e acid69 steam-turbine 48,-53
+e acid70 steam-turbine 48,-47
+e acid71 steam-turbine 51,-53
+e acid72 steam-turbine 51,-47
+e acid73 steam-turbine 54,-53
+e acid74 steam-turbine 54,-47
+e acid75 steam-turbine 57,-53
+e acid76 steam-turbine 57,-47
+e acid77 medium-electric-pole 42,-30
+e acid78 medium-electric-pole 45,-37
+e acid79 medium-electric-pole 43,-43
+e acid80 medium-electric-pole 50,-43
+e acid81 medium-electric-pole 56,-43
+e acid82 medium-electric-pole 64,-46
+e acid83 medium-electric-pole 60,-52
+e acid84 medium-electric-pole 66,-51
+e acid85 medium-electric-pole 43,-57
+e acid86 medium-electric-pole 50,-57
+e acid87 medium-electric-pole 57,-57
+e acid88 medium-electric-pole 64,-50
+e acid89 medium-electric-pole 70,-40
+e acid90 medium-electric-pole 77,-40
+e acid91 medium-electric-pole 83,-37
+e p35 medium-electric-pole 36,-25
+e e12 medium-electric-pole 45,-25
+w 0 copper acid88 acid84
+w 0 copper acid88 acid82
+w 0 copper acid88 acid83
+w 0 copper acid84 acid82
+w 0 copper acid77 e12
+w 0 copper acid87 acid83
+w 0 copper acid81 acid80
+w 0 copper acid84 acid83
+w 0 copper acid79 acid78
+w 0 copper acid91 acid90
+w 0 copper acid80 acid79
+w 0 copper acid86 acid85
+w 0 copper acid87 acid86
+w 0 copper acid90 acid89
+w 0 copper acid78 acid77
+w 0 copper acid77 p35
+w 0 copper acid80 acid78
+w 0 copper acid89 acid82
+w 0 copper acid82 acid81

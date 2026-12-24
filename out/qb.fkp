@@ -2,13 +2,13 @@ fkp 3 qb
 e qb1 requester-chest -22,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":8,"index":4,"name":"transport-belt","quality":"normal"},{"comparator":"=","count":4,"index":5,"name":"inserter","quality":"normal"}],"index":1}]}'
 e qb2 assembling-machine-1 -22,5 recipe=assembling-machine-1
 e qb3 inserter -22,7 S
-e qb4 inserter -24,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e qb4 inserter -24,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
 e qb5 assembling-machine-1 -19,8 recipe=inserter
 e qb6 inserter -21,8 W
-e qb7 inserter -19,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"inserter","type":"item"}}'
+e qb7 inserter -19,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"inserter","type":"item"}}'
 e qb8 assembling-machine-1 -22,11 recipe=lab
 e qb9 inserter -22,9
-e qb10 inserter -20,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"lab","type":"item"}}'
+e qb10 inserter -20,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"lab","type":"item"}}'
 e qb11 assembling-machine-1 -25,8 recipe=electric-mining-drill
 e qb12 inserter -23,8 E
 e qb13 inserter -25,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
@@ -18,8 +18,6 @@ e qb16 medium-electric-pole -24,6
 e qb17 medium-electric-pole -20,10
 e fq116 medium-electric-pole -21,-1
 e qa14 medium-electric-pole -14,6
-e labs25 medium-electric-pole -16,18
 w 0 copper qb17 qb16
 w 0 copper qb17 qa14
 w 0 copper qb16 fq116
-w 0 copper qb17 labs25

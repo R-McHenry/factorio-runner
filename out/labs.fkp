@@ -2,37 +2,18 @@ fkp 3 labs
 e labs1 requester-chest -30,27 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"logistic-science-pack","quality":"normal"}],"index":1}]}'
 e labs2 inserter -30,26 S
 e labs3 lab -30,24
-e labs4 inserter -30,22 S
-e labs5 lab -30,20
-e labs6 inserter -29,27 W
-e labs7 lab -27,27
-e labs8 inserter -25,27 W
-e labs9 lab -23,27
-e labs10 inserter -30,28
-e labs11 lab -30,30
-e labs12 inserter -30,32
-e labs13 lab -30,34
-e labs14 inserter -31,27 E
-e labs15 lab -33,27
-e labs16 inserter -35,27 E
-e labs17 lab -37,27
-e labs18 medium-electric-pole -32,25
-e labs19 medium-electric-pole -28,29
-e labs20 medium-electric-pole -28,22
-e labs21 medium-electric-pole -25,29
-e labs22 medium-electric-pole -32,32
-e labs23 medium-electric-pole -35,25
-e labs24 medium-electric-pole -22,20
-e labs25 medium-electric-pole -16,18
+e labs4 inserter -29,27 W
+e labs5 lab -27,27
+e labs6 inserter -30,28
+e labs7 lab -30,30
+e labs8 inserter -31,27 E
+e labs9 lab -33,27
+e labs10 medium-electric-pole -32,25
+e labs11 medium-electric-pole -28,29
+e labs12 medium-electric-pole -22,24
+e labs13 medium-electric-pole -16,19
 e qa1 medium-electric-pole -9,14
-w 0 copper labs21 labs19
-w 0 copper labs23 labs18
-w 0 copper labs20 labs18
-w 0 copper labs22 labs19
-w 0 copper labs19 labs18
-w 0 copper labs24 labs20
-w 0 copper labs25 labs24
-w 0 copper labs21 labs20
-w 0 copper labs22 labs21
-w 0 copper labs23 labs22
-w 0 copper labs25 qa1
+w 0 copper labs11 labs10
+w 0 copper labs12 labs11
+w 0 copper labs13 labs12
+w 0 copper labs13 qa1
