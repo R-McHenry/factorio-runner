@@ -1,0 +1,18 @@
+fkp 3 creep1
+inst b literal origin 0,0 rot 0
+w 0 copper b/10 b/11
+w 0 copper b/10 b/13
+w 0 copper b/12 b/13
+e b/1 laser-turret -353,194
+e b/2 laser-turret -356,191
+e b/3 laser-turret -356,194
+e b/4 laser-turret -356,197
+e b/5 laser-turret -353,191
+e b/6 laser-turret -353,197
+e b/7 laser-turret -350,191
+e b/8 laser-turret -350,194
+e b/9 laser-turret -350,197
+e b/10 medium-electric-pole -355,194
+e b/11 medium-electric-pole -347,193
+e b/12 medium-electric-pole -369,196
+e b/13 medium-electric-pole -360,196

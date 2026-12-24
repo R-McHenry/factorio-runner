@@ -1,0 +1,672 @@
+fkp 3 westall
+inst b literal origin 0,0 rot 0
+e b/1 roboport -366,96
+e b/2 roboport -380,142
+e b/3 roboport -380,186
+e b/4 electric-mining-drill -408,198 E
+e b/5 electric-mining-drill -404,198 W
+e b/6 electric-mining-drill -408,202 E
+e b/7 electric-mining-drill -404,202 W
+e b/8 electric-mining-drill -408,205 E
+e b/9 electric-mining-drill -404,205 W
+e b/10 electric-mining-drill -408,209 E
+e b/11 electric-mining-drill -404,209 W
+e b/12 electric-mining-drill -408,212 E
+e b/13 electric-mining-drill -404,212 W
+e b/14 electric-mining-drill -408,216 E
+e b/15 electric-mining-drill -404,216 W
+e b/16 electric-mining-drill -408,219 E
+e b/17 electric-mining-drill -404,219 W
+e b/18 electric-mining-drill -408,223 E
+e b/19 electric-mining-drill -404,223 W
+e b/20 electric-mining-drill -401,198 E
+e b/21 electric-mining-drill -397,198 W
+e b/22 electric-mining-drill -401,202 E
+e b/23 electric-mining-drill -397,202 W
+e b/24 electric-mining-drill -401,205 E
+e b/25 electric-mining-drill -397,205 W
+e b/26 electric-mining-drill -401,209 E
+e b/27 electric-mining-drill -397,209 W
+e b/28 electric-mining-drill -401,212 E
+e b/29 electric-mining-drill -397,212 W
+e b/30 electric-mining-drill -401,216 E
+e b/31 electric-mining-drill -397,216 W
+e b/32 electric-mining-drill -401,219 E
+e b/33 electric-mining-drill -397,219 W
+e b/34 electric-mining-drill -401,223 E
+e b/35 electric-mining-drill -397,223 W
+e b/36 electric-mining-drill -394,198 E
+e b/37 electric-mining-drill -394,202 E
+e b/38 electric-mining-drill -394,205 E
+e b/39 electric-mining-drill -390,205 W
+e b/40 electric-mining-drill -394,209 E
+e b/41 electric-mining-drill -390,209 W
+e b/42 electric-mining-drill -394,212 E
+e b/43 electric-mining-drill -390,212 W
+e b/44 electric-mining-drill -394,216 E
+e b/45 electric-mining-drill -390,216 W
+e b/46 electric-mining-drill -394,219 E
+e b/47 electric-mining-drill -390,219 W
+e b/48 electric-mining-drill -394,223 E
+e b/49 electric-mining-drill -390,223 W
+e b/50 transport-belt -406,224
+e b/51 transport-belt -406,223
+e b/52 transport-belt -406,222
+e b/53 transport-belt -406,221
+e b/54 transport-belt -406,220
+e b/55 transport-belt -406,219
+e b/56 transport-belt -406,218
+e b/57 transport-belt -406,217
+e b/58 transport-belt -406,216
+e b/59 transport-belt -406,215
+e b/60 transport-belt -406,214
+e b/61 transport-belt -406,213
+e b/62 transport-belt -406,212
+e b/63 transport-belt -406,211
+e b/64 transport-belt -406,210
+e b/65 transport-belt -406,209
+e b/66 transport-belt -406,208
+e b/67 transport-belt -406,207
+e b/68 transport-belt -406,206
+e b/69 transport-belt -406,205
+e b/70 transport-belt -406,204
+e b/71 transport-belt -406,203
+e b/72 transport-belt -406,202
+e b/73 transport-belt -406,201
+e b/74 transport-belt -406,200
+e b/75 transport-belt -406,199
+e b/76 transport-belt -406,198
+e b/77 transport-belt -406,197
+e b/78 transport-belt -406,196
+e b/79 transport-belt -406,195 E
+e b/80 transport-belt -405,195 E
+e b/81 transport-belt -404,195 E
+e b/82 transport-belt -403,195 E
+e b/83 transport-belt -402,195 E
+e b/84 transport-belt -401,195 E
+e b/85 transport-belt -400,195 E
+e b/86 transport-belt -399,195 E
+e b/87 transport-belt -398,195 E
+e b/88 transport-belt -397,195 E
+e b/89 transport-belt -396,195 E
+e b/90 transport-belt -395,195 E
+e b/91 transport-belt -394,195 E
+e b/92 transport-belt -393,195 E
+e b/93 transport-belt -392,195 E
+e b/94 transport-belt -391,195 E
+e b/95 transport-belt -390,195 E
+e b/96 transport-belt -389,195 E
+e b/97 transport-belt -388,195 E
+e b/98 transport-belt -387,195 E
+e b/99 transport-belt -386,195 E
+e b/100 transport-belt -385,195 E
+e b/101 transport-belt -384,195 E
+e b/102 transport-belt -383,195 E
+e b/103 transport-belt -382,195 E
+e b/104 transport-belt -381,195 E
+e b/105 transport-belt -380,195 E
+e b/106 transport-belt -379,195 E
+e b/107 transport-belt -378,195 E
+e b/108 transport-belt -377,195 E
+e b/109 transport-belt -376,195
+e b/110 transport-belt -376,194
+e b/111 transport-belt -376,193
+e b/112 transport-belt -376,192
+e b/113 transport-belt -376,191
+e b/114 transport-belt -376,190
+e b/115 transport-belt -376,189
+e b/116 transport-belt -376,188
+e b/117 transport-belt -376,187
+e b/118 transport-belt -376,186
+e b/119 transport-belt -376,185
+e b/120 transport-belt -376,184
+e b/121 transport-belt -376,183
+e b/122 underground-belt -376,182 ug=in
+e b/123 underground-belt -376,180 ug=out
+e b/124 transport-belt -376,179
+e b/125 transport-belt -376,178
+e b/126 transport-belt -376,177
+e b/127 transport-belt -376,176
+e b/128 transport-belt -376,175
+e b/129 underground-belt -376,174 ug=in
+e b/130 underground-belt -376,172 ug=out
+e b/131 transport-belt -376,171
+e b/132 transport-belt -376,170
+e b/133 transport-belt -376,169
+e b/134 transport-belt -376,168
+e b/135 transport-belt -376,167
+e b/136 transport-belt -376,166
+e b/137 underground-belt -376,165 ug=in
+e b/138 underground-belt -376,163 ug=out
+e b/139 transport-belt -376,162
+e b/140 transport-belt -376,161
+e b/141 transport-belt -376,160
+e b/142 transport-belt -376,159
+e b/143 transport-belt -376,158
+e b/144 transport-belt -376,157
+e b/145 underground-belt -376,156 ug=in
+e b/146 underground-belt -376,154 ug=out
+e b/147 transport-belt -376,153
+e b/148 transport-belt -376,152
+e b/149 transport-belt -376,151
+e b/150 transport-belt -376,150
+e b/151 transport-belt -376,149
+e b/152 transport-belt -376,148
+e b/153 underground-belt -376,147 ug=in
+e b/154 underground-belt -376,145 ug=out
+e b/155 transport-belt -376,144
+e b/156 transport-belt -376,143
+e b/157 transport-belt -376,142
+e b/158 transport-belt -376,141
+e b/159 transport-belt -376,140
+e b/160 transport-belt -376,139
+e b/161 underground-belt -376,138 ug=in
+e b/162 underground-belt -376,134 ug=out
+e b/163 transport-belt -376,133
+e b/164 transport-belt -376,132
+e b/165 transport-belt -376,131
+e b/166 transport-belt -376,130
+e b/167 transport-belt -376,129
+e b/168 transport-belt -376,128
+e b/169 transport-belt -376,127
+e b/170 transport-belt -376,126
+e b/171 transport-belt -376,125
+e b/172 transport-belt -376,124
+e b/173 transport-belt -376,123
+e b/174 transport-belt -376,122
+e b/175 transport-belt -376,121
+e b/176 transport-belt -376,120
+e b/177 transport-belt -376,119
+e b/178 transport-belt -376,118
+e b/179 transport-belt -376,117
+e b/180 transport-belt -376,116
+e b/181 transport-belt -376,115
+e b/182 transport-belt -376,114
+e b/183 transport-belt -376,113
+e b/184 transport-belt -376,112
+e b/185 transport-belt -376,111
+e b/186 transport-belt -376,110
+e b/187 transport-belt -376,109
+e b/188 transport-belt -376,108
+e b/189 transport-belt -376,107
+e b/190 transport-belt -376,106
+e b/191 transport-belt -376,105
+e b/192 transport-belt -376,104
+e b/193 transport-belt -376,103
+e b/194 transport-belt -376,102
+e b/195 transport-belt -376,101 E
+e b/196 transport-belt -375,101 E
+e b/197 transport-belt -374,101 E
+e b/198 transport-belt -373,101 E
+e b/199 transport-belt -372,101 E
+e b/200 transport-belt -371,101 E
+e b/201 transport-belt -370,101 E
+e b/202 transport-belt -369,101 E
+e b/203 transport-belt -368,101 E
+e b/204 transport-belt -367,101 E
+e b/205 transport-belt -366,101 E
+e b/206 transport-belt -365,101 E
+e b/207 transport-belt -364,101 E
+e b/208 transport-belt -363,101 E
+e b/209 transport-belt -362,101 E
+e b/210 transport-belt -361,101 E
+e b/211 transport-belt -360,101 E
+e b/212 transport-belt -359,101 E
+e b/213 transport-belt -358,101 E
+e b/214 transport-belt -357,101 E
+e b/215 transport-belt -356,101 E
+e b/216 transport-belt -355,101 E
+e b/217 transport-belt -354,101 E
+e b/218 transport-belt -353,101 E
+e b/219 transport-belt -352,101 E
+e b/220 transport-belt -351,101 E
+e b/221 transport-belt -350,101 E
+e b/222 transport-belt -349,101 E
+e b/223 transport-belt -348,101 E
+e b/224 transport-belt -347,101 E
+e b/225 transport-belt -346,101 E
+e b/226 transport-belt -345,101 E
+e b/227 transport-belt -344,101 E
+e b/228 transport-belt -343,101 E
+e b/229 transport-belt -342,101 E
+e b/230 transport-belt -341,101 E
+e b/231 transport-belt -340,101 E
+e b/232 transport-belt -339,101 E
+e b/233 transport-belt -338,101 E
+e b/234 transport-belt -337,101 E
+e b/235 transport-belt -336,101 E
+e b/236 transport-belt -335,101 E
+e b/237 transport-belt -334,101 E
+e b/238 transport-belt -333,101 E
+e b/239 transport-belt -332,101 E
+e b/240 transport-belt -331,101 E
+e b/241 transport-belt -399,224
+e b/242 transport-belt -399,223
+e b/243 transport-belt -399,222
+e b/244 transport-belt -399,221
+e b/245 transport-belt -399,220
+e b/246 transport-belt -399,219
+e b/247 transport-belt -399,218
+e b/248 transport-belt -399,217
+e b/249 transport-belt -399,216
+e b/250 transport-belt -399,215
+e b/251 transport-belt -399,214
+e b/252 transport-belt -399,213
+e b/253 transport-belt -399,212
+e b/254 transport-belt -399,211
+e b/255 transport-belt -399,210
+e b/256 transport-belt -399,209
+e b/257 transport-belt -399,208
+e b/258 transport-belt -399,207
+e b/259 transport-belt -399,206
+e b/260 transport-belt -399,205
+e b/261 transport-belt -399,204
+e b/262 transport-belt -399,203
+e b/263 transport-belt -399,202
+e b/264 transport-belt -399,201
+e b/265 transport-belt -399,200
+e b/266 transport-belt -399,199
+e b/267 transport-belt -399,198
+e b/268 transport-belt -399,197
+e b/269 transport-belt -399,196
+e b/270 transport-belt -392,224
+e b/271 transport-belt -392,223
+e b/272 transport-belt -392,222
+e b/273 transport-belt -392,221
+e b/274 transport-belt -392,220
+e b/275 transport-belt -392,219
+e b/276 transport-belt -392,218
+e b/277 transport-belt -392,217
+e b/278 transport-belt -392,216
+e b/279 transport-belt -392,215
+e b/280 transport-belt -392,214
+e b/281 transport-belt -392,213
+e b/282 transport-belt -392,212
+e b/283 transport-belt -392,211
+e b/284 transport-belt -392,210
+e b/285 transport-belt -392,209
+e b/286 transport-belt -392,208
+e b/287 transport-belt -392,207
+e b/288 transport-belt -392,206
+e b/289 transport-belt -392,205
+e b/290 transport-belt -392,204
+e b/291 transport-belt -392,203
+e b/292 transport-belt -392,202
+e b/293 transport-belt -392,201
+e b/294 transport-belt -392,200
+e b/295 transport-belt -392,199
+e b/296 transport-belt -392,198
+e b/297 transport-belt -392,197
+e b/298 gun-turret -412,236
+e b/299 gun-turret -408,236
+e b/300 gun-turret -396,240
+e b/301 gun-turret -392,240
+e b/302 gun-turret -416,214
+e b/303 gun-turret -412,214
+e b/304 gun-turret -416,200
+e b/305 gun-turret -412,200
+e b/306 gun-turret -380,232
+e b/307 gun-turret -376,232
+e b/308 laser-turret -416,229
+e b/309 laser-turret -419,226
+e b/310 laser-turret -419,229
+e b/311 laser-turret -419,232
+e b/312 laser-turret -416,226
+e b/313 laser-turret -416,218
+e b/314 laser-turret -419,215
+e b/315 laser-turret -419,218
+e b/316 laser-turret -419,221
+e b/317 laser-turret -416,204
+e b/318 laser-turret -419,201
+e b/319 laser-turret -419,204
+e b/320 laser-turret -419,207
+e b/321 laser-turret -416,207
+e b/322 laser-turret -402,234
+e b/323 laser-turret -405,231
+e b/324 laser-turret -405,234
+e b/325 laser-turret -405,237
+e b/326 laser-turret -386,230
+e b/327 laser-turret -389,227
+e b/328 laser-turret -389,230
+e b/329 laser-turret -389,233
+e b/330 laser-turret -382,214
+e b/331 laser-turret -385,211
+e b/332 laser-turret -385,214
+e b/333 laser-turret -385,217
+e b/334 laser-turret -396,188
+e b/335 laser-turret -399,185
+e b/336 laser-turret -399,188
+e b/337 laser-turret -399,191
+e b/338 electric-mining-drill -418,195 W
+e b/339 electric-mining-drill -422,202 E
+e b/340 electric-mining-drill -422,205 E
+e b/341 electric-mining-drill -422,209 E
+e b/342 electric-mining-drill -418,209 W
+e b/343 electric-mining-drill -422,212 E
+e b/344 electric-mining-drill -422,216 E
+e b/345 electric-mining-drill -422,219 E
+e b/346 electric-mining-drill -422,223 E
+e b/347 electric-mining-drill -418,223 W
+e b/348 electric-mining-drill -422,226 E
+e b/349 electric-mining-drill -422,230 E
+e b/350 electric-mining-drill -415,195 E
+e b/351 electric-mining-drill -411,195 W
+e b/352 electric-mining-drill -411,202 W
+e b/353 electric-mining-drill -411,205 W
+e b/354 electric-mining-drill -415,209 E
+e b/355 electric-mining-drill -411,209 W
+e b/356 electric-mining-drill -411,216 W
+e b/357 electric-mining-drill -411,219 W
+e b/358 electric-mining-drill -415,223 E
+e b/359 electric-mining-drill -411,223 W
+e b/360 electric-mining-drill -411,226 W
+e b/361 electric-mining-drill -411,230 W
+e b/362 electric-mining-drill -415,233 E
+e b/363 electric-mining-drill -411,233 W
+e b/364 electric-mining-drill -387,205 E
+e b/365 electric-mining-drill -383,209 W
+e b/366 electric-mining-drill -383,216 W
+e b/367 electric-mining-drill -387,219 E
+e b/368 electric-mining-drill -383,219 W
+e b/369 electric-mining-drill -387,223 E
+e b/370 electric-mining-drill -387,226 E
+e b/371 electric-mining-drill -387,233 E
+e b/372 transport-belt -420,194
+e b/373 transport-belt -420,193
+e b/374 transport-belt -420,192 E
+e b/375 transport-belt -413,194
+e b/376 transport-belt -413,193
+e b/377 transport-belt -385,204
+e b/378 transport-belt -385,203
+e b/379 transport-belt -385,202
+e b/380 transport-belt -385,201
+e b/381 transport-belt -385,200
+e b/382 transport-belt -385,199
+e b/383 transport-belt -385,198
+e b/384 transport-belt -385,197
+e b/385 underground-belt -385,196 ug=in
+e b/386 underground-belt -385,194 ug=out
+e b/387 transport-belt -385,193
+e b/388 transport-belt -419,192 E
+e b/389 transport-belt -418,192 E
+e b/390 transport-belt -417,192 E
+e b/391 transport-belt -416,192 E
+e b/392 transport-belt -415,192 E
+e b/393 transport-belt -414,192 E
+e b/394 transport-belt -413,192 E
+e b/395 transport-belt -412,192 E
+e b/396 transport-belt -411,192 E
+e b/397 transport-belt -410,192 E
+e b/398 transport-belt -409,192 E
+e b/399 transport-belt -408,192 E
+e b/400 transport-belt -407,192 E
+e b/401 transport-belt -406,192 E
+e b/402 transport-belt -405,192 E
+e b/403 transport-belt -404,192 E
+e b/404 transport-belt -403,192 E
+e b/405 transport-belt -402,192 E
+e b/406 transport-belt -401,192 E
+e b/407 transport-belt -400,192 E
+e b/408 underground-belt -399,192 E ug=in
+e b/409 underground-belt -397,192 E ug=out
+e b/410 transport-belt -396,192 E
+e b/411 transport-belt -395,192 E
+e b/412 transport-belt -394,192 E
+e b/413 transport-belt -393,192 E
+e b/414 transport-belt -392,192 E
+e b/415 transport-belt -391,192 E
+e b/416 transport-belt -390,192 E
+e b/417 transport-belt -389,192 E
+e b/418 transport-belt -388,192 E
+e b/419 transport-belt -387,192 E
+e b/420 transport-belt -386,192 E
+e b/421 transport-belt -385,192 E
+e b/422 transport-belt -384,192 E
+e b/423 transport-belt -383,192 E
+e b/424 transport-belt -382,192 E
+e b/425 transport-belt -381,192 E
+e b/426 transport-belt -380,192 E
+e b/427 transport-belt -379,192 E
+e b/428 transport-belt -378,192 E
+e b/429 underground-belt -377,192 E ug=in
+e b/430 underground-belt -375,192 E ug=out
+e b/431 transport-belt -374,192 E
+e b/432 transport-belt -373,192
+e b/433 transport-belt -373,191
+e b/434 transport-belt -373,190
+e b/435 transport-belt -373,189
+e b/436 transport-belt -373,188
+e b/437 transport-belt -373,187
+e b/438 transport-belt -373,186
+e b/439 transport-belt -373,185
+e b/440 transport-belt -373,184
+e b/441 transport-belt -373,183
+e b/442 transport-belt -373,182
+e b/443 transport-belt -373,181
+e b/444 transport-belt -373,180
+e b/445 transport-belt -373,179
+e b/446 transport-belt -373,178
+e b/447 transport-belt -373,177
+e b/448 transport-belt -373,176
+e b/449 transport-belt -373,175
+e b/450 transport-belt -373,174
+e b/451 transport-belt -373,173
+e b/452 transport-belt -373,172
+e b/453 transport-belt -373,171
+e b/454 transport-belt -373,170
+e b/455 transport-belt -373,169
+e b/456 transport-belt -373,168
+e b/457 transport-belt -373,167
+e b/458 transport-belt -373,166
+e b/459 transport-belt -373,165
+e b/460 transport-belt -373,164
+e b/461 transport-belt -373,163
+e b/462 transport-belt -373,162
+e b/463 transport-belt -373,161
+e b/464 transport-belt -373,160
+e b/465 transport-belt -373,159
+e b/466 transport-belt -373,158
+e b/467 transport-belt -373,157
+e b/468 transport-belt -373,156
+e b/469 transport-belt -373,155
+e b/470 transport-belt -373,154
+e b/471 transport-belt -373,153
+e b/472 transport-belt -373,152
+e b/473 transport-belt -373,151
+e b/474 transport-belt -373,150
+e b/475 transport-belt -373,149
+e b/476 transport-belt -373,148
+e b/477 transport-belt -373,147
+e b/478 transport-belt -373,146
+e b/479 transport-belt -373,145
+e b/480 transport-belt -373,144
+e b/481 transport-belt -373,143
+e b/482 transport-belt -373,142
+e b/483 transport-belt -373,141
+e b/484 transport-belt -373,140
+e b/485 transport-belt -373,139
+e b/486 transport-belt -373,138
+e b/487 transport-belt -373,137
+e b/488 transport-belt -373,136
+e b/489 transport-belt -373,135
+e b/490 transport-belt -373,134
+e b/491 transport-belt -373,133
+e b/492 transport-belt -373,132
+e b/493 transport-belt -373,131
+e b/494 transport-belt -373,130
+e b/495 transport-belt -373,129
+e b/496 transport-belt -373,128
+e b/497 transport-belt -373,127
+e b/498 transport-belt -373,126
+e b/499 transport-belt -373,125
+e b/500 transport-belt -373,124
+e b/501 transport-belt -373,123
+e b/502 transport-belt -373,122
+e b/503 transport-belt -373,121
+e b/504 transport-belt -373,120
+e b/505 transport-belt -373,119
+e b/506 transport-belt -373,118
+e b/507 transport-belt -373,117
+e b/508 transport-belt -373,116
+e b/509 transport-belt -373,115
+e b/510 transport-belt -373,114
+e b/511 transport-belt -373,113
+e b/512 transport-belt -373,112
+e b/513 transport-belt -373,111
+e b/514 transport-belt -373,110
+e b/515 transport-belt -373,109
+e b/516 transport-belt -373,108
+e b/517 transport-belt -373,107
+e b/518 transport-belt -373,106
+e b/519 transport-belt -373,105
+e b/520 transport-belt -373,104
+e b/521 transport-belt -373,103
+e b/522 transport-belt -373,102 E
+e b/523 transport-belt -372,102 E
+e b/524 transport-belt -371,102 E
+e b/525 transport-belt -370,102 E
+e b/526 transport-belt -369,102 E
+e b/527 transport-belt -368,102 E
+e b/528 transport-belt -367,102 E
+e b/529 transport-belt -366,102 E
+e b/530 transport-belt -365,102 E
+e b/531 transport-belt -364,102 E
+e b/532 transport-belt -363,102 E
+e b/533 transport-belt -362,102 E
+e b/534 transport-belt -361,102 E
+e b/535 transport-belt -360,102 E
+e b/536 transport-belt -359,102 E
+e b/537 transport-belt -358,102 E
+e b/538 transport-belt -357,102 E
+e b/539 transport-belt -356,102 E
+e b/540 transport-belt -355,102 E
+e b/541 transport-belt -354,102 E
+e b/542 transport-belt -353,102 E
+e b/543 transport-belt -352,102 E
+e b/544 transport-belt -351,102 E
+e b/545 transport-belt -350,102 E
+e b/546 transport-belt -349,102 E
+e b/547 transport-belt -348,102 E
+e b/548 transport-belt -347,102 E
+e b/549 transport-belt -346,102 E
+e b/550 transport-belt -345,102 E
+e b/551 transport-belt -344,102 E
+e b/552 transport-belt -343,102 E
+e b/553 transport-belt -342,102 E
+e b/554 transport-belt -341,102 E
+e b/555 transport-belt -340,102 E
+e b/556 transport-belt -339,102 E
+e b/557 transport-belt -338,102 E
+e b/558 transport-belt -337,102 E
+e b/559 transport-belt -336,102 E
+e b/560 transport-belt -335,102 E
+e b/561 transport-belt -334,102 E
+e b/562 transport-belt -333,102 E
+e b/563 transport-belt -332,102 E
+e b/564 transport-belt -331,102 E
+e b/565 transport-belt -413,234
+e b/566 transport-belt -413,233
+e b/567 transport-belt -413,232
+e b/568 transport-belt -413,231
+e b/569 transport-belt -413,230
+e b/570 transport-belt -413,229
+e b/571 transport-belt -413,228
+e b/572 transport-belt -413,227
+e b/573 transport-belt -413,226
+e b/574 transport-belt -413,225
+e b/575 transport-belt -413,224
+e b/576 transport-belt -413,223
+e b/577 transport-belt -413,222
+e b/578 transport-belt -413,221
+e b/579 transport-belt -413,220
+e b/580 transport-belt -413,219
+e b/581 transport-belt -413,218
+e b/582 transport-belt -413,217
+e b/583 transport-belt -413,216
+e b/584 underground-belt -413,215 ug=in
+e b/585 underground-belt -413,212 ug=out
+e b/586 transport-belt -413,211
+e b/587 transport-belt -413,210
+e b/588 transport-belt -413,209
+e b/589 transport-belt -413,208
+e b/590 transport-belt -413,207
+e b/591 transport-belt -413,206
+e b/592 transport-belt -413,205
+e b/593 transport-belt -413,204
+e b/594 transport-belt -413,203
+e b/595 transport-belt -413,202
+e b/596 underground-belt -413,201 ug=in
+e b/597 underground-belt -413,198 ug=out
+e b/598 transport-belt -413,197
+e b/599 transport-belt -413,196
+e b/600 transport-belt -413,195
+e b/601 transport-belt -385,209
+e b/602 transport-belt -385,208
+e b/603 transport-belt -385,207
+e b/604 transport-belt -385,206
+e b/605 transport-belt -385,205
+e b/606 underground-belt -392,196 ug=in
+e b/607 underground-belt -392,194 ug=out
+e b/608 transport-belt -392,193
+e b/609 laser-turret -360,90
+e b/610 laser-turret -363,87
+e b/611 laser-turret -426,212
+e b/612 laser-turret -429,209
+e b/613 laser-turret -429,212
+e b/614 laser-turret -429,215
+e b/615 laser-turret -426,209
+e b/616 laser-turret -426,215
+e b/617 laser-turret -424,236
+e b/618 laser-turret -427,233
+e b/619 laser-turret -427,236
+e b/620 laser-turret -418,186
+e b/621 laser-turret -421,183
+e b/622 laser-turret -421,186
+e b/623 laser-turret -421,189
+e b/624 laser-turret -404,184
+e b/625 laser-turret -407,181
+e b/626 laser-turret -407,184
+e b/627 laser-turret -407,187
+e b/628 laser-turret -386,184
+e b/629 laser-turret -389,181
+e b/630 laser-turret -389,184
+e b/631 laser-turret -389,187
+e b/632 laser-turret -376,200
+e b/633 laser-turret -379,197
+e b/634 laser-turret -379,200
+e b/635 laser-turret -376,222
+e b/636 laser-turret -379,219
+e b/637 laser-turret -379,222
+e b/638 laser-turret -404,240
+e b/639 laser-turret -407,240
+e b/640 laser-turret -407,243
+e b/641 laser-turret -404,243
+e b/642 laser-turret -426,226
+e b/643 laser-turret -429,223
+e b/644 laser-turret -429,226
+e b/645 laser-turret -429,229
+e b/646 gun-turret -392,176
+e b/647 gun-turret -395,173
+e b/648 gun-turret -395,176
+e b/649 gun-turret -395,179
+e b/650 gun-turret -392,173
+e b/651 gun-turret -374,176
+e b/652 gun-turret -377,173
+e b/653 gun-turret -377,176
+e b/654 gun-turret -377,179
+e b/655 gun-turret -368,188
+e b/656 gun-turret -371,185
+e b/657 gun-turret -371,188
+e b/658 gun-turret -371,191
+e b/659 gun-turret -396,190
+e b/660 gun-turret -393,187
+e b/661 gun-turret -393,190
+e b/662 gun-turret -402,184
+e b/663 gun-turret -412,176
+e b/664 gun-turret -415,173
+e b/665 gun-turret -415,176
+e b/666 gun-turret -415,179
+e b/667 gun-turret -426,188
+e b/668 gun-turret -429,185
+e b/669 gun-turret -429,188
+e b/670 gun-turret -429,191

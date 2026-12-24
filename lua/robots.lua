@@ -1,0 +1,3 @@
+-- robots.lua: construction robots by 48-tile square, with the health lost and the enemy units (not at a nest) in the same square
+local s=game.surfaces.nauvis local g={} for _,e in pairs(s.find_entities_filtered{type="construction-robot",force="player"}) do local k=math.floor(e.position.x/48)*48 ..","..math.floor(e.position.y/48)*48 g[k]=g[k] or {n=0,hurt=0} g[k].n=g[k].n+1 if e.health<e.max_health then g[k].hurt=g[k].hurt+1 end g[k].e=s.count_entities_filtered{force="enemy",type="unit",area={{math.floor(e.position.x/48)*48,math.floor(e.position.y/48)*48},{math.floor(e.position.x/48)*48+48,math.floor(e.position.y/48)*48+48}}} end
+local o="" for k,v in pairs(g) do o=o..k.." n"..v.n.." hurt"..v.hurt.." e"..v.e.." | " end rcon.print(o)

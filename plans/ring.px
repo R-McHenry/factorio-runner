@@ -3,19 +3,11 @@
 # go went on from a hand save at 16h28 (h1630): the silo stands, rocket parts wait for processing units.
 # By hand into go: lasers5, engines, cumerge, steelfix, frames, rails, sunport, sunlink, silobench, orbit, landing, lasers6 (not taken: chunks), arms1, fastcells, fast.sh boxes, steamfeed2, coalnorth no,
 # sun8..22 (challenge/sunloop.sh), silobench's rocket-silo bench taken out again (it began a second silo with 1400 steel and 170 processing units).
-from h1630
-# first try: the second coal feed ended one tile short, night fell on thirteen cold boilers, and the grid went out altogether at 16h35
-[ put sf steamfeed2
-  put fc fastcells
-  game --file ../lua/boilercoal.lua 25
-  at +2m
-  game --file ../lua/boilercoal.lua 25
-]
+from r17h
+# ring went from h1630 to 18h15 once: rocket launched at 17h40, then every construction robot had died in the western raid; again from 17h30 with a watch that keeps them out (suploop.sh, lua/danger.lua)
 on cold repeat 4m when time >= 8h40m do game --file ../lua/boilercoal.lua 15
 [ when made rocket-part >= 1
   save parts
-  when have satellite >= 1
-  save satellite
   when made space-science-pack >= 1
   save launched
   when made space-science-pack >= 2000
@@ -24,9 +16,7 @@ on cold repeat 4m when time >= 8h40m do game --file ../lua/boilercoal.lua 15
   save launched5
 ]
 on fix9 repeat 10m when time >= 8h40m do paste ../layouts/lasers9.fkp @0,0 ghosts
-on fix10 repeat 15m when time >= 8h40m do paste ../layouts/lasers10.fkp @0,0 ghosts
 on fix8 repeat 15m when time >= 8h40m do paste ../layouts/lasers8.fkp @0,0 ghosts
-on fixw repeat 15m when time >= 8h40m do paste ../layouts/lasersw.fkp @0,0 ghosts
 on fix repeat 15m when time >= 8h40m do paste ../layouts/guard.fkp @0,0 ghosts
 on fixl repeat 15m when time >= 8h40m do paste ../layouts/lasers1.fkp @0,0 ghosts
 on fix4 repeat 15m when time >= 8h40m do paste ../layouts/lasers4.fkp @0,0 ghosts

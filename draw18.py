@@ -31,10 +31,10 @@ ac = W.layer("acidhands")               # one long hand of sulfur held all acid,
 W.occ.pop((192, 96), None)
 for y in (96, 97): ac.put("transport-belt", 192, y, "S", force=True)
 ac.put("long-handed-inserter", 190, 97, "E"); ac.cover(MP); ac.write()
-wa = W.layer("westall")                 # all that stands in the west, as the last word on each tile: laid again when a raid has passed
+wa = Layer(W, "westall")                # all that stands in the west but the poles (a pasted pole loses wires): laid again when a raid has passed
 for l in list(W.layers.values()):
-    if l.name == "westall": continue
     for k, (n, x, y, d, a) in list(l.e.items()):
-        if x < -330 and W.occ.get((x, y), [0] * 5)[4] == l.name or (x < -330 and any(W.occ.get(c, [0] * 5)[4] == l.name for c in foot(n, x, y, d))): wa.e[k] = (n, x, y, d, a)
-    wa.wires += [w for w in l.wires if w[0][0] < -330 and w[1][0] < -330]
+        if x < -330 and "pole" not in n and any(W.occ.get(c, [0] * 5)[4] == l.name for c in foot(n, x, y, d)): wa.e[k] = (n, x, y, d, a)
 wa.write()
+c1 = W.layer("creep1")                  # nine spawners stand 40 tiles east of the western copper: lasers within reach of the first four
+guns_at(c1, [(-353, 194, 9)]); c1.cover(MP); c1.write()
