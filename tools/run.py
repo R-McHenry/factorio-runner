@@ -281,9 +281,10 @@ def zygote(r, minutes):
     g.g.save("end")
 
 
-LATER = ["electric-energy-distribution-1", "research-speed-1", "automation-2", "fast-inserter", "logistics-2", "advanced-material-processing", "engine", "fluid-handling", "oil-gathering",
-         "stone-wall", "gun-turret", "military", "physical-projectile-damage-1", "weapon-shooting-speed-1", "military-2", "research-speed-2", "toolbelt", "solar-energy",
-         "physical-projectile-damage-2", "weapon-shooting-speed-2", "circuit-network", "railway", "landfill", "concrete"]
+LATER = ["electric-energy-distribution-1", "automation-2", "research-speed-1", "engine", "fluid-handling", "oil-gathering", "oil-processing", "plastics", "advanced-circuit",
+         "sulfur-processing", "chemical-science-pack", "battery", "advanced-oil-processing", "lubricant", "electric-engine", "robotics", "construction-robotics",
+         "fast-inserter", "logistics-2", "advanced-material-processing", "stone-wall", "gun-turret", "military", "research-speed-2", "toolbelt", "solar-energy",
+         "physical-projectile-damage-1", "weapon-shooting-speed-1", "military-2", "physical-projectile-damage-2", "weapon-shooting-speed-2", "circuit-network", "railway", "landfill", "concrete"]
 
 if __name__ == "__main__":
     folder, minutes = sys.argv[1], float(sys.argv[2])

@@ -151,8 +151,11 @@ script.on_nth_tick(15, function(ev)
         if d.on ~= page and deploy(d, n) then d.on = page end
       else d.on = false end
       local w = e.get_signal(WRECK, R, G) > 0
-      if w and not d.off then wreck(d) end
-      d.off = w
+      if w then   -- another box is another order
+        local box = table.concat({e.get_signal(V.X, R, G), e.get_signal(V.Y, R, G), e.get_signal(V.W, R, G), e.get_signal(V.H, R, G)}, ",")
+        if d.off ~= box then wreck(d) end
+        d.off = box
+      else d.off = false end
     end
   end
 end)

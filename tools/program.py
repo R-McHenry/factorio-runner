@@ -46,8 +46,9 @@ def at(page, x, y):
     return Cell().merge(c, x - o[0], y - o[1], f"p{page}_")
 
 
-def stem(page=0, bill=None):
-    """the meristem as it stands while it waits for `bill` to lay `page`"""
+def stem(page=0, bill=None, cut=None):
+    """the meristem as it stands while it waits for `bill` to lay `page`; `cut` is a box x, y, w, h (both sizes odd) its
+    second deployer, the knife, orders out"""
     c = Cell()
     x, y = STEM
     c.add("s_dep", "blueprint-deployer", x, y)
@@ -59,6 +60,10 @@ def stem(page=0, bill=None):
         o["networks"] = {"red": True, "green": False}
     c.add("s_if", "decider-combinator", x + 2, y, E, **d)
     c.add("s_eye", "area-scanner", x, y + 2, **scanner(-46, -2, 71, 60))
+    c.add("s_knife", "blueprint-deployer", x, y + 3)
+    order = dict(X=cut[0] + cut[2] // 2 - x, Y=cut[1] + cut[3] // 2 - y - 3, W=cut[2], H=cut[3]) if cut else {}
+    c.add("s_cut", "constant-combinator", x + 1, y + 3, **constant({**order, "deconstruction-planner": 1} if cut else {}))
+    c.green("s_knife", "s_cut")
     c.add("s_pole", M, x + 1, y + 1)
     c.add("s_near", M, 8, 11)
     c.add("s_port", "roboport", 6, 6, control_behavior={"read_items_mode": 1})
@@ -116,6 +121,10 @@ def steps():
         ("packs", all_of(body["packs"], mind["packs"]), {}),
         ("minds of the labs", all_of(mind["labs"]), {5: T[9], 0: T[11]}),
         ("port east", all_of(P["east"]), {}),
+        ("port west, pipes", all_of(P["westport"], P["pipes"]), {}),
+        ("coal B", all_of(P["bcoal"]), {}, (-20, 58, 5, 5)),      # the old western port goes
+        ("iron B", all_of(P["biron"]), {}),
+        ("steel", all_of(P["bsteel"]), {}),
     ]
     return P, body, out
 
@@ -132,14 +141,14 @@ def bills():
             for e in c.ents.values():
                 stands[e["x"], e["y"]] = e["name"]
     out = []
-    for name, c, trades in S:
+    for name, c, trades, *cut in S:
         b = {}
         for e in c.ents.values():
             k = (e["x"], e["y"])
             if stands.get(k) != e["name"]:
                 b[e["name"]] = b.get(e["name"], 0) + 1
                 stands[k] = e["name"]
-        out.append((name, c, trades, b))
+        out.append((name, c, trades, b, cut[0] if cut else None))
     return out
 
 
@@ -168,13 +177,13 @@ def program():
     B = bills()
     trade = {i: (b[2], b[1]) for i, b in enumerate(BENCHES) if i in (0, 1, 2, 4, 5, 7)}
     pages = []
-    for k, (name, c, trades, _) in enumerate(B):
+    for k, (name, c, trades, _, cut) in enumerate(B):
         nxt = B[k + 1][3] if k + 1 < len(B) else {}
         p = Cell()
         p.merge(c, pre="o_")
         trade.update(trades)
         benches(p, trade, nxt, trades)
-        q = stem(FIRST + k + 1 if nxt else 0, nxt)
+        q = stem(FIRST + k + 1 if nxt else 0, nxt, cut)
         for key, e in q.ents.items():           # the brain is drawn again whole
             same = p.taken.get((e["x"], e["y"]))
             assert same is None or p.ents[same]["name"] == e["name"], (name, key, same)
@@ -186,7 +195,7 @@ def program():
 if __name__ == "__main__":
     B = bills()
     made = {n for v in MAKES.values() for n in v} | {b[2] for b in BENCHES}
-    for i, (n, c, t, b) in enumerate(B):
+    for i, (n, c, t, b, _) in enumerate(B):
         print(FIRST + i, n, len(c.ents), b, "| trades", {k: v[0] for k, v in t.items()}, "| NOT MADE" if set(b) - made - KIT else "", set(b) - made - KIT)
     pages, first = program()
     print("genome", len(encode(genome(pages))), "characters")
