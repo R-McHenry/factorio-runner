@@ -1,0 +1,8 @@
+"""the construction robots: how many are free, what the ghosts lack, how many ghosts stand out of every port's reach"""
+from g import *
+def rob(g): return g.lua("""local s=game.surfaces.nauvis for _,n in pairs(game.forces.player.logistic_networks.nauvis) do rcon.print('cells '..#n.cells..' con '..n.available_construction_robots..'/'..n.all_construction_robots) end
+local R=s.find_entities_filtered{name='roboport',force='player'} local out,lack={},{} local n=game.forces.player.logistic_networks.nauvis[1] for _,m in pairs(game.forces.player.logistic_networks.nauvis) do if #m.cells>#n.cells then n=m end end local C={}
+local tot=0 for _,e in pairs(s.find_entities_filtered{name='entity-ghost'}) do tot=tot+1 local ok=false for _,r in pairs(R) do if math.abs(r.position.x-e.position.x)<=55 and math.abs(r.position.y-e.position.y)<=55 then ok=true break end end if not ok then local k=math.floor((e.position.x-137)/96)..','..math.floor((e.position.y+95)/96) out[k]=(out[k] or 0)+1 else C[e.ghost_name]=(C[e.ghost_name] or 0)+1 end end
+rcon.print('ghosts '..tot..' out of reach '..serpent.line(out)) local t='' for k,v in pairs(C) do t=t..k..' '..v..' (have '..n.get_item_count(prototypes.entity[k].items_to_place_this[1].name)..'); ' end rcon.print('in reach '..t)
+local q,c=0,0 for _,r in pairs(R) do c=c+r.logistic_cell.charging_robot_count q=q+r.logistic_cell.to_charge_robot_count end rcon.print('charging '..c..' waiting '..q..' speed +'..game.forces.player.worker_robots_speed_modifier..' carry '..game.forces.player.worker_robots_storage_bonus)""").strip()
+if __name__=='__main__': print(rob(main()))

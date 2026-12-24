@@ -41,7 +41,7 @@ def mall(g, want, minutes, step=3, hook=None):
         if g.tick() >= end: break
         if hook: hook()
         run(g, step)
-    S = contents(g); print('short:', {k: f'{S.get(k, 0)}/{v}' for k, v in want.items() if S.get(k, 0) < v}); print({k: S.get(k, 0) for k in ('iron-plate', 'copper-plate', 'steel-plate', 'iron-gear-wheel', 'copper-cable', 'iron-stick', 'electronic-circuit', 'advanced-circuit', 'engine-unit', 'stone', 'stone-brick')})
+    guard(g); S = contents(g); print('short:', {k: f'{S.get(k, 0)}/{v}' for k, v in want.items() if S.get(k, 0) < v}); print({k: S.get(k, 0) for k in ('iron-plate', 'copper-plate', 'steel-plate', 'iron-gear-wheel', 'copper-cable', 'iron-stick', 'electronic-circuit', 'advanced-circuit', 'engine-unit', 'stone', 'stone-brick')})
 if __name__ == '__main__':
     g = main(); W = json.load(open(F)) if os.path.exists(F) else {}
     for a in sys.argv[2:]: k, n = a.split('='); W[k] = int(n)

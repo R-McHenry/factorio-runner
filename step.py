@@ -1,5 +1,6 @@
 """City building steps in the real game.  python challenge/step.py yard | ports | block i j | trains | check"""
 from city import *; from g import *
+PARKING = 0      # 1 once the depots are built and every train can reach one
 FAR = [(2, 2), (2, 0), (0, 0)]      # blocks whose far quarter needs a fourth port
 PHASE = [(i, j) for i in range(BOX[0]+1) for j in range(BOX[1]+1)]
 def yard(g, cells=PHASE, segs=None):
@@ -39,9 +40,11 @@ def regroup(g, old, new):
     import json
     rec = [dict(station=s, wait_conditions=w) for s, w in line(new)]
     from trains import FUEL, PARK
-    return g.lua(f"""local n=0 for _,t in pairs(game.train_manager.get_trains{{surface='nauvis'}}) do if t.group=='{old}' then local s=t.get_schedule() s.group='{new}' if #(s.get_records() or {{}})==0 or n==0 then s.set_records(helpers.json_to_table([==[{json.dumps(rec)}]==])) s.set_interrupts(helpers.json_to_table([==[{json.dumps([FUEL, PARK])}]==])) end n=n+1 end end for _,t in pairs(game.train_manager.get_trains{{surface='nauvis'}}) do if t.group=='{new}' then t.manual_mode=true t.manual_mode=false end end rcon.print('regrouped '..n)""").strip()
+    return g.lua(f"""local n=0 for _,t in pairs(game.train_manager.get_trains{{surface='nauvis'}}) do if t.group=='{old}' then local s=t.get_schedule() s.group='{new}' if #(s.get_records() or {{}})==0 or n==0 then s.set_records(helpers.json_to_table([==[{json.dumps(rec)}]==])) s.set_interrupts(helpers.json_to_table([==[{json.dumps([FUEL] + [PARK]*PARKING)}]==])) end n=n+1 end end for _,t in pairs(game.train_manager.get_trains{{surface='nauvis'}}) do if t.group=='{new}' then t.manual_mode=true t.manual_mode=false end end rcon.print('regrouped '..n)""").strip()
 def settle(g, rounds=3, m=3):
-    for i in range(rounds): run(g, m); print(bridge(g), '|', light(g), '|', ghosts(g))
+    for i in range(rounds):
+        run(g, m); n = ghosts(g)
+        print(f'{n} ghosts still', len(dark(g)), 'dark') if n > 80 else print(bridge(g), '|', light(g), '|', ghosts(g))      # poles are only added once nearly all stands
 def trains(g, *plan):
     """plan: (stand cell, side, stops, group, filters): a train set on the rails at that block side's platform"""
     from trains import train
@@ -74,7 +77,7 @@ if __name__ == '__main__':
     elif c == 'reline': reline(g)
     elif c == 'regroup': print(regroup(g, *a))
     elif c == 'settle': settle(g, int(a[0]), float(a[1]))
-    elif c == "tstat": drive(g); print(unjam(g)); print(tstat(g))
+    elif c == "tstat": guard(g); drive(g); print(unjam(g)); print(tstat(g))
     elif c == 'ghosted': print(ghosted(g))
     elif c == 'go':        # go GROUP i j SIDE ...: one more train of a line of LINES, set down at that platform
         for k in range(0, len(a), 4): trains(g, ((int(a[k+1]), int(a[k+2])), a[k+3], line(a[k]), a[k], a[k].split('+') if '+' in a[k] else None))

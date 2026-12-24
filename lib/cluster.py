@@ -172,3 +172,9 @@ def prune(g, kind='medium-electric-pole'):
 def requeue(g):
     """the list from its head again"""
     g.lua("local F=game.forces.player while F.current_research do F.cancel_current_research() end"); return queue(g)
+
+def guard(g):
+    """the power station's coal: a word when it runs low (it feeds everything, its own hands too)"""
+    n = int(g.lua("local n=0 for _,c in pairs(game.surfaces.nauvis.find_entities_filtered{name='iron-chest',area={{137,-95},{233,-75}}}) do n=n+c.get_inventory(1).get_item_count('coal') end rcon.print(n)"))
+    if n < 6000: print(f'!!! STEAM COAL LOW {n}', flush=True)
+    return n

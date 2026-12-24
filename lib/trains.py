@@ -18,5 +18,5 @@ def train(g_seg, side, stops, group, filters=None, coal=100):
         elif filters: kw=dict(inventory=dict(filters=[dict(index=i+1,name=filters[k-1],quality='normal',comparator='=') for i in range(40)]))
         n.append(L.add(name,x,y,0,w=0,orientation=o,**kw)['entity_number'])
     xt=dict(stock_connections=[dict(stock=n[0],back=n[1]),dict(stock=n[1],front=n[0],back=n[2]),dict(stock=n[2],front=n[1])],
-        schedules=[dict(locomotives=[n[0]],schedule=dict(records=[dict(station=s,wait_conditions=w) for s,w in stops],group=group,interrupts=[FUEL,PARK]))])
+        schedules=[dict(locomotives=[n[0]],schedule=dict(records=[dict(station=s,wait_conditions=w) for s,w in stops],group=group,interrupts=[FUEL]))])
     return L,xt
