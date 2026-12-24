@@ -1,0 +1,15 @@
+fkp 3 arms1
+inst b literal origin 0,0 rot 0
+w 0 copper b/11 b/12
+e b/1 assembling-machine-2 151,122 recipe=piercing-rounds-magazine
+e b/2 fast-inserter 150,124 S
+e b/3 requester-chest 150,125 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":20},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":10},{"index":3,"name":"firearm-magazine","quality":"normal","comparator":"=","count":20}]}]}'
+e b/4 fast-inserter 152,124 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"piercing-rounds-magazine"},"comparator":"<","constant":600}'
+e b/5 passive-provider-chest 152,125 bar=9
+e b/6 assembling-machine-2 163,122 recipe=repair-pack
+e b/7 fast-inserter 162,124 S
+e b/8 requester-chest 162,125 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":8},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":8}]}]}'
+e b/9 fast-inserter 164,124 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"repair-pack"},"comparator":"<","constant":100}'
+e b/10 passive-provider-chest 164,125 bar=9
+e b/11 medium-electric-pole 153,122
+e b/12 medium-electric-pole 161,125

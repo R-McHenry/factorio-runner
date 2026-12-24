@@ -25,5 +25,5 @@ e b/22 fast-inserter 158,133 S
 e b/23 requester-chest 158,134 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"=","count":10},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"=","count":10}]}]}'
 e b/24 fast-inserter 160,133 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"productivity-module"},"comparator":"<","constant":80}'
 e b/25 passive-provider-chest 160,134 bar=9
-e b/26 medium-electric-pole 157,134
+e b/26 medium-electric-pole 157,132
 e b/27 medium-electric-pole 141,135

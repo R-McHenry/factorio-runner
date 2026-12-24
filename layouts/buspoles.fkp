@@ -1,0 +1,6 @@
+fkp 3 buspoles
+inst b literal origin 0,0 rot 0
+w 0 copper b/2 b/3
+e b/1 medium-electric-pole 121,27
+e b/2 medium-electric-pole 127,31
+e b/3 medium-electric-pole 123,36

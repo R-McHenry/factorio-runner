@@ -1,0 +1,39 @@
+# west went on from a hand save at 9h08 (fk sim stop; fk sim save westx) with poles for the bus's shelves
+from westx
+[ put bp buspoles
+  when have construction-robot >= 25
+  carry construction-robot 25 in @150,20 --name roboport
+  when have construction-robot >= 25
+  carry construction-robot 25 in @166,60 --name roboport
+]
+[ put w0 wport0
+  when built w0
+  put w1 wport1
+  when built w1
+  put w2 wport2
+  when built w2
+  put w3 wport3
+  when built w3
+  put w4 wport4
+  when built w4
+  put w5 wport5
+  when built w5
+  put w6 wport6
+  when built w6
+  put w7 wport7
+  when built w7
+  put w8 wport8
+  when built w8
+  put w9 wport9
+  save westports
+  put cw copperw
+  put gw guardw
+  when built gw
+  include guardw.inc
+  when built cw
+  save west
+  stop
+]
+on keep repeat 1m when alert no-research do research physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 logistic-system productivity-module-3 speed-module-3 rocket-silo mining-productivity-1 mining-productivity-2 stronger-explosives-1 research-speed-1 research-speed-2 research-speed-3 research-speed-4 worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 worker-robots-storage-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2 laser radar
+include refill.inc
+end 5000m
