@@ -5,11 +5,19 @@ from silo
   pd: paste out/pad.fkp @0,0 ghosts
   when built pd
   request @-67,15 cargo-landing-pad space-science-pack=600
-  when have space-platform-foundation >= 200
-  cr: game --file ../fk/library/platform.lua create name=spark planet=vulcanus
+  when have space-platform-foundation >= 150
+  decon -26,4,-18,12
+  at +60s
+  ch: paste out/mall5.fkp @0,0 ghosts
+  when have passive-provider-chest >= 6 and have storage-chest >= 6
+  paste out/silo.fkp @0,0 ghosts
+  paste out/brick.fkp @0,0 ghosts
   decon -26,4,-18,12
   at +60s
   q: paste out/qspace.fkp @0,0 ghosts
+  when have gun-turret >= 5 and have repair-pack >= 50 and have low-density-structure >= 100 and have space-platform-foundation >= 180
+  when research physical-projectile-damage-2 and research weapon-shooting-speed-2
+  cr: game --file ../fk/library/platform.lua create name=spark planet=vulcanus
   when used space-platform-starter-pack >= 1
   at +1m
   save pack

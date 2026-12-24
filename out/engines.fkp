@@ -1,0 +1,3 @@
+fkp 3 engines
+e engines1 inserter -2,19
+e engines2 inserter 0,21 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"engine-unit","type":"item"}}'

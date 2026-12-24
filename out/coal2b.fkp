@@ -1,0 +1,74 @@
+fkp 3 coal2b
+e coal2b1 electric-mining-drill -58,82 S
+e coal2b2 electric-mining-drill -58,86
+e coal2b3 electric-mining-drill -55,82 S
+e coal2b4 electric-mining-drill -55,86
+e coal2b5 electric-mining-drill -52,82 S
+e coal2b6 electric-mining-drill -52,86
+e coal2b7 electric-mining-drill -49,82 S
+e coal2b8 electric-mining-drill -49,86
+e coal2b9 electric-mining-drill -46,82 S
+e coal2b10 electric-mining-drill -46,86
+e coal2b11 electric-mining-drill -43,82 S
+e coal2b12 electric-mining-drill -43,86
+e coal2b13 electric-mining-drill -40,82 S
+e coal2b14 electric-mining-drill -40,86
+e coal2b15 electric-mining-drill -37,82 S
+e coal2b16 electric-mining-drill -37,86
+e coal2b17 medium-electric-pole -57,80
+e coal2b18 medium-electric-pole -57,88
+e coal2b19 medium-electric-pole -51,80
+e coal2b20 medium-electric-pole -51,88
+e coal2b21 medium-electric-pole -45,80
+e coal2b22 medium-electric-pole -45,88
+e coal2b23 medium-electric-pole -39,80
+e coal2b24 medium-electric-pole -39,88
+e coal2b25 transport-belt -59,84 E
+e coal2b26 transport-belt -58,84 E
+e coal2b27 transport-belt -57,84 E
+e coal2b28 transport-belt -56,84 E
+e coal2b29 transport-belt -55,84 E
+e coal2b30 transport-belt -54,84 E
+e coal2b31 transport-belt -53,84 E
+e coal2b32 transport-belt -52,84 E
+e coal2b33 transport-belt -51,84 E
+e coal2b34 transport-belt -50,84 E
+e coal2b35 transport-belt -49,84 E
+e coal2b36 transport-belt -48,84 E
+e coal2b37 transport-belt -47,84 E
+e coal2b38 transport-belt -46,84 E
+e coal2b39 transport-belt -45,84 E
+e coal2b40 transport-belt -44,84 E
+e coal2b41 transport-belt -43,84 E
+e coal2b42 transport-belt -42,84 E
+e coal2b43 transport-belt -41,84 E
+e coal2b44 transport-belt -40,84 E
+e coal2b45 transport-belt -39,84 E
+e coal2b46 transport-belt -38,84 E
+e coal2b47 transport-belt -37,84 E
+e coal2b48 transport-belt -36,84 E
+e coal2b49 transport-belt -35,84 E
+e coal2b50 transport-belt -34,84 E
+e coal2b51 transport-belt -33,84
+e coal2b52 transport-belt -33,83
+e coal2b53 transport-belt -33,82
+e coal2b54 transport-belt -33,81
+e feed112 medium-electric-pole -32,84
+e coal2a18 medium-electric-pole -55,77
+e coal2a20 medium-electric-pole -49,77
+e coal2a22 medium-electric-pole -43,77
+e coal2a24 medium-electric-pole -37,77
+w 0 copper coal2b17 coal2a18
+w 0 copper coal2b19 coal2a20
+w 0 copper coal2b21 coal2a22
+w 0 copper coal2b23 coal2a24
+w 0 copper coal2b19 coal2a18
+w 0 copper coal2b21 coal2a20
+w 0 copper coal2b23 coal2a22
+w 0 copper coal2b19 coal2b17
+w 0 copper coal2b20 coal2b18
+w 0 copper coal2b22 coal2b20
+w 0 copper coal2b23 coal2b21
+w 0 copper coal2b24 coal2b22
+w 0 copper coal2b18 coal2b17
+w 0 copper coal2b24 feed112

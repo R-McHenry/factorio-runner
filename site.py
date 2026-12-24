@@ -322,6 +322,31 @@ r = site.layer("road2")
 r.add("splitter", 46, 62, "W")     # it stands on 62 and 63
 p = way(site, (45, 63), (-72, -53), first=2, keep=KEEP + GAP + [(8, 63)]); print("  calcite to metal2", road(r, p[:-1] + [(-72, -54)]), p); r.add("transport-belt", -72, -53, "S")
 r.write()
+# -- 14d: circuits by the thousand: one foundry casts plates, one casts cable straight into three machines
+def circuits(DX=4, DY=-12):
+    h = site.layer("circ"); V = lambda *c: [(x + DX, y + DY) for x, y in c]
+    def add(e, x, y, d="N", **k): h.add(e, x + DX, y + DY, d, **k)
+    add("foundry", 4, -46, "S", recipe="casting-iron"); h.line("pipe", 3 + DX, -49 + DY, 5 + DX, -49 + DY)
+    add("fast-inserter", 7, -46, "W"); add("fast-inserter", 7, -45, "W")
+    h.belt(V((8, -47), (8, -36), (24, -36), (24, -45)))
+    add("foundry", 16, -44, "S", recipe="casting-copper-cable"); h.line("pipe", 15 + DX, -47 + DY, 17 + DX, -47 + DY)
+    A = "assembling-machine-2"
+    for x, y in ((11, -44), (21, -44), (16, -39)): add(A, x, y, recipe="electronic-circuit")
+    for x, y, d in ((13, -45, "E"), (13, -43, "E"), (19, -45, "W"), (19, -43, "W"), (15, -41, "N"), (17, -41, "N"), (9, -44, "W"), (23, -44, "E"), (16, -37, "S")): add("fast-inserter", x, y, d)
+    for x, y, d, cx, cy in ((11, -42, "N", 11, -41), (21, -42, "N", 21, -41), (14, -39, "E", 13, -39)):
+        add("fast-inserter", x, y, d, **below("electronic-circuit", 4000)); add("passive-provider-chest", cx, cy)
+    for x, y in ((7, -43), (9, -46), (13, -44), (13, -41), (19, -44), (23, -42), (18, -38)): h.pole(x + DX, y + DY)
+    h.add("pipe-to-ground", -4, -43, "W"); h.add("pipe-to-ground", -1, -43, "E")       # iron, under the copper
+    tube(h, (0, -43), (3 + DX, -50 + DY)); tube(h, (-2, -41), (17 + DX, -48 + DY))
+    polechain(h, (-1, -50), (9 + DX, -46 + DY))
+    h.write()
+circuits()
+# -- 14e: the first coal strip lasts thirteen hours; two longer rows west of it feed the same belt
+def coal2():
+    for y0, y1 in ((77, 79), (81, 83)): site.free(-34, y0, -32, y1)
+    c = site.layer("coal2a"); drills(c, -56, 8, 73, 0); c.belt([(-57, 73), (-33, 73), (-33, 79)]); c.write()
+    c = site.layer("coal2b"); drills(c, -58, 8, 84, 0); c.belt([(-59, 84), (-33, 84), (-33, 81)]); c.write()
+coal2()
 # -- 17 (p6): the hand-fed benches of the start go: their chests carry chips, fuel and the silo. What poles they held up is wired again
 def mend(name, x0, y0, x1, y1):
     """wires between every standing pole of a box and its neighbours, for when poles between them were taken"""
