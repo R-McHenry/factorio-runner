@@ -1,0 +1,2 @@
+-- fluidmap.lua FLUID X0 Y0 X1 Y1: pipes that hold the fluid
+local w=ARGS.words local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{area={{tonumber(w[2]),tonumber(w[3])},{tonumber(w[4]),tonumber(w[5])}},type={"pipe","pipe-to-ground"}}) do if e.get_fluid_count(w[1])>0 then o[#o+1]=(e.type=="pipe" and "" or "u"..e.direction..":")..math.floor(e.position.x)..","..math.floor(e.position.y) end end table.sort(o) rcon.print(table.concat(o," "))

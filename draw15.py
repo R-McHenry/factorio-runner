@@ -25,3 +25,10 @@ for x in range(60, 79):
     try: wander(ce, (62, 49), (x, -2), last="N", first="N", box=(36, -2, 100, 60)); break
     except SystemExit as e: print(e)
 ce.write()
+rr = W.layer("rcrobots")                # blue packs stood for red circuits (home's plastic is thin) while rc2 stood full: robots carry them over
+for x in (166, 169): rr.put("fast-inserter", x, 38, "N", **below("advanced-circuit", 1500)); rr.put("passive-provider-chest", x, 39)
+ys = [y for y in range(96, 108) if all((x, y) not in W.occ for x in (102, 103)) and W.occ.get((104, y), "?")[0] == "transport-belt"][:2]
+for y in ys: rr.put("fast-inserter", 103, y, "W"); rr.put("requester-chest", 102, y, **want(advanced_circuit=150))
+c = min((c for c in ((x, y) for x in range(80, 125) for y in range(84, 112)) if all(q not in W.occ and q not in HARD for q in foot("roboport", *c))), key=lambda c: math.dist(c, (102, 97)))
+rr.put("roboport", *c)
+print("rcrobots", ys, c); rr.cover(MP); rr.write()

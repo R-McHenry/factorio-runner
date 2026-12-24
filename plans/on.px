@@ -17,6 +17,9 @@ from h12
   put sm sunmake
   save botfed
 ]
+[ when research logistic-system
+  put rr rcrobots
+]
 [ when research rocket-silo
   put sb silobench
   put ob orbit

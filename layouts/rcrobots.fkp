@@ -1,0 +1,16 @@
+fkp 3 rcrobots
+inst b literal origin 0,0 rot 0
+w 0 copper b/11 b/13
+e b/1 fast-inserter 166,38 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":1500}'
+e b/2 passive-provider-chest 166,39
+e b/3 fast-inserter 169,38 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":1500}'
+e b/4 passive-provider-chest 169,39
+e b/5 fast-inserter 103,106 W
+e b/6 requester-chest 102,106 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"=","count":150}]}]}'
+e b/7 fast-inserter 103,107 W
+e b/8 requester-chest 102,107 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"=","count":150}]}]}'
+e b/9 roboport 94,95
+e b/10 medium-electric-pole 100,109
+e b/11 medium-electric-pole 166,41
+e b/12 medium-electric-pole 91,99
+e b/13 medium-electric-pole 164,43
