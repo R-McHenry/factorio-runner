@@ -1,0 +1,91 @@
+0:00:00  paste out/plant.fkp
+0:00:00  lay bench poles import 0 entities 10 ghosts 9 revived 0 bad 0
+0:00:00  lay bench 0 import 0 entities 5 ghosts 5 revived 0 bad 0
+0:00:00  lay bench 1 import 0 entities 5 ghosts 5 revived 0 bad 0
+0:00:00  lay bench 2 import 0 entities 5 ghosts 5 revived 0 bad 0
+0:00:35  ok: built plant and benches
+0:00:36  bench 0: nothing -> iron-gear-wheel, up to 60
+0:00:36  bench 1: nothing -> iron-gear-wheel, up to 60
+0:00:36  bench 2: nothing -> copper-cable, up to 60
+0:00:36  bench 1: iron-gear-wheel -> electronic-circuit, up to 30
+0:05:36  power nuclear-reactor 608C 0MJ, roboport 0C 100MJ
+0:05:36  lay three ports import 0 entities 17 ghosts 14 revived 0 bad 0
+0:05:51  ok: built three ports
+0:05:51  lay pits import 0 entities 41 ghosts 39 revived 0 bad 0
+0:15:51  GAVE UP waiting: built pits
+0:15:51    still ghosts: {'_': 7, 'stone-furnace': 7}
+0:00:00  paste out/plant.fkp
+0:00:00  lay bench poles import 0 entities 10 ghosts 9 revived 0 bad 0
+0:00:00  lay bench 0 import 0 entities 5 ghosts 5 revived 0 bad 0
+0:00:00  lay bench 1 import 0 entities 5 ghosts 5 revived 0 bad 0
+0:00:00  lay bench 2 import 0 entities 5 ghosts 5 revived 0 bad 0
+0:00:35  ok: built plant and benches
+0:00:36  bench 0: nothing -> stone-furnace, up to 9
+0:00:36  bench 1: nothing -> iron-gear-wheel, up to 40
+0:00:36  bench 2: nothing -> copper-cable, up to 60
+0:05:56  ok: gears
+0:05:56  bench 1: iron-gear-wheel -> electronic-circuit, up to 30
+0:10:26  power nuclear-reactor 999C 0MJ, roboport 0C 100MJ
+0:10:26  lay three ports import 0 entities 17 ghosts 14 revived 0 bad 0
+0:10:41  ok: built three ports
+0:10:41  lay pits import 0 entities 41 ghosts 39 revived 0 bad 0
+0:11:16  ok: built pits
+0:11:16  bench 0: stone-furnace -> transport-belt, up to 220
+0:11:16  bench 2: copper-cable -> iron-gear-wheel, up to 20
+0:11:16  ok: circuits
+0:11:16  bench 0: transport-belt -> lab, up to 1
+0:12:36  ok: first lab
+0:12:36  lay lab 1 import 0 entities 3 ghosts 3 revived 0 bad 0
+0:12:36  bench 0: lab -> automation-science-pack, up to 40
+0:12:37  research 5 queued, now 5
+0:17:37  {'construction-robot': 10, 'iron-chest': 1, 'transport-belt': 196, 'underground-belt': 20, 'splitter': 10, 'inserter': 35, 'long-handed-inserter': 20, 'fast-inserter': 20, 'medium-electric-pole': 61, 'pipe': 149, 'active-provider-chest': 1, 'passive-provider-chest': 7, 'storage-chest': 1, 'requester-chest': 5, 'roboport': 2, 'heat-pipe': 21, 'heat-exchanger': 6, 'steam-turbine': 6, 'burner-mining-drill': 1, 'offshore-pump': 3, 'stone-furnace': 11, 'wood': 8, 'coal': 193, 'stone': 130, 'iron-ore': 400, 'copper-ore': 400, 'copper-plate': 59, 'iron-gear-wheel': 21, 'electronic-circuit': 44, 'uranium-fuel-cell': 92, 'automation-science-pack': 16, '_': 0}
+0:00:00  paste out/plant.fkp
+0:00:00  lay bench poles import 0 entities 10 ghosts 9 revived 0 bad 0
+0:00:00  lay bench 0 import 0 entities 5 ghosts 5 revived 0 bad 0
+0:00:00  lay bench 1 import 0 entities 5 ghosts 5 revived 0 bad 0
+0:00:00  lay bench 2 import 0 entities 5 ghosts 5 revived 0 bad 0
+0:00:35  ok: built plant and benches
+0:00:36  bench 0: nothing -> stone-furnace, up to 9
+0:00:36  bench 1: nothing -> iron-gear-wheel, up to 40
+0:00:36  bench 2: nothing -> copper-cable, up to 60
+0:05:56  ok: gears
+0:05:56  bench 1: iron-gear-wheel -> electronic-circuit, up to 30
+0:10:26  power nuclear-reactor 999C 0MJ, roboport 0C 100MJ
+0:10:26  lay three ports import 0 entities 17 ghosts 14 revived 0 bad 0
+0:10:41  ok: built three ports
+0:10:41  lay pits import 0 entities 42 ghosts 40 revived 0 bad 0
+0:11:21  ok: built pits
+0:11:21  bench 0: stone-furnace -> transport-belt, up to 220
+0:11:21  bench 2: copper-cable -> iron-gear-wheel, up to 20
+0:11:21  ok: circuits
+0:11:21  bench 0: transport-belt -> lab, up to 1
+0:12:41  ok: first lab
+0:12:41  lay lab 1 import 0 entities 3 ghosts 3 revived 0 bad 0
+0:12:41  lay lab poles import 0 entities 5 ghosts 4 revived 0 bad 0
+0:12:41  bench 0: lab -> automation-science-pack, up to 10
+0:13:11  research 5 queued, now 5
+0:15:11  ok: automation
+0:15:11  bench 1: electronic-circuit -> electronic-circuit, up to 40
+0:15:11  bench 2: iron-gear-wheel -> iron-gear-wheel, up to 40
+0:15:11  bench 0: automation-science-pack -> assembling-machine-1, up to 1
+0:16:11  ok: machine 3
+0:16:11  lay bench 3 import 0 entities 5 ghosts 5 revived 0 bad 0
+0:16:26  ok: built bench 3
+0:16:26  bench 3: nothing -> copper-cable, up to 60
+0:16:26  bench 0: assembling-machine-1 -> assembling-machine-1, up to 1
+0:16:26  ok: machine 4
+0:16:26  lay bench 4 import 0 entities 5 ghosts 5 revived 0 bad 0
+0:16:41  ok: built bench 4
+0:16:41  bench 4: nothing -> automation-science-pack, up to 20
+0:16:41  bench 0: assembling-machine-1 -> assembling-machine-1, up to 1
+0:16:41  ok: machine 5
+0:16:41  lay bench 5 import 0 entities 5 ghosts 5 revived 0 bad 0
+0:16:41  bench 0: assembling-machine-1 -> assembling-machine-1, up to 1
+0:16:41  ok: machine 6
+0:16:41  lay bench 6 import 0 entities 5 ghosts 5 revived 0 bad 0
+0:16:41  bench 0: assembling-machine-1 -> assembling-machine-1, up to 1
+0:16:41  ok: machine 7
+0:16:41  lay bench 7 import 0 entities 5 ghosts 5 revived 0 bad 0
+0:17:41  ok: built benches
+0:17:41  saved s0
+0:17:41  {'construction-robot': 10, 'iron-chest': 1, 'transport-belt': 196, 'underground-belt': 20, 'splitter': 10, 'inserter': 25, 'long-handed-inserter': 20, 'fast-inserter': 20, 'medium-electric-pole': 56, 'pipe': 149, 'active-provider-chest': 1, 'passive-provider-chest': 2, 'storage-chest': 1, 'roboport': 2, 'heat-pipe': 21, 'heat-exchanger': 6, 'steam-turbine': 6, 'burner-mining-drill': 1, 'offshore-pump': 3, 'stone-furnace': 11, 'coal': 95, 'stone': 150, 'iron-ore': 400, 'copper-ore': 400, 'iron-plate': -1, 'copper-plate': 56, 'iron-gear-wheel': -1, 'electronic-circuit': -1, 'uranium-fuel-cell': 92, 'automation-science-pack': -1, '_': 0}

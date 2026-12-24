@@ -1,0 +1,123 @@
+"""run: the hand that plays the fair run. Ghosts, orders to robots, recipes, research and waiting; it creates no items.
+
+What it may do is what a player at the map screen may do: lay blueprints, order things taken away, ask robots to bring fuel or
+goods to a machine, set recipes, requests and limits, queue research, send the spider, wait."""
+import os, sys, json, time, functools
+from gm import G, lay_lua, snapped
+from railkit import Sheet, sig
+from checks import _cat, clashes, tiles
+from fk.api import read_layout
+from fk.game import write as W
+H = os.path.dirname(os.path.abspath(__file__))
+SEC = 60; MIN = 3600
+
+class Sheet2(Sheet):
+    """A Sheet that also takes tiles: put a piece by the tile of its upper left corner."""
+    def tile(s, name, tx, ty, d=0, **kw):
+        w, h = _cat.size(name)
+        if d in (4, 12): w, h = h, w
+        return s.put(name, tx + w / 2, ty + h / 2, d, **kw)
+    def belt(s, *pts, name="transport-belt"):
+        """A belt through corner tiles; the last tile keeps the direction of its leg."""
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            dx = (x1 > x0) - (x1 < x0); dy = (y1 > y0) - (y1 < y0); d = {(0, -1): 0, (1, 0): 4, (0, 1): 8, (-1, 0): 12}[dx, dy]
+            x, y = x0, y0
+            while (x, y) != (x1, y1):
+                s._one(name, x, y, d); x += dx; y += dy
+        s._one(name, x1, y1, d)
+    def _one(s, name, x, y, d):
+        for q in (0, 4, 8, 12): s.e.pop((name, x + .5, y + .5, q), None)
+        s.tile(name, x, y, d)
+    def wire(s, a, b, c=5): s.wires.append((a, c, b, c))
+    def chain(s, name, pts, link=None):
+        """Poles at tiles, each wired to the one before."""
+        k = [s.tile(name, *p) for p in pts]
+        for a, b in zip(k, k[1:]): s.wire(a, b)
+        return k
+
+class Run(G):
+    def __init__(s, folder=".game/main", log=True):
+        super().__init__(folder); s.logf = open(os.path.join(H, "out", "log.txt"), "a") if log else None
+    @property
+    def tick(s): return s.g.tick()
+    def clock(s): t = s.tick; return f"{t // 216000}:{t // 3600 % 60:02d}:{t // 60 % 60:02d}"
+    def say(s, *a):
+        m = s.clock() + "  " + " ".join(map(str, a)); print(m, flush=True)
+        if s.logf: s.logf.write(m + "\n"); s.logf.flush()
+    def go(s, ticks): s.g.run_to(s.tick + int(ticks)); return s
+    def wait(s, cond, why="", every=20 * SEC, limit=60 * MIN):
+        """Lets the game run until cond() is true. True, or False with a line when it took too long."""
+        t0 = s.tick
+        while not cond():
+            if s.tick - t0 >= limit: s.say("GAVE UP waiting:", why); return False
+            s.go(every)
+        s.say("ok:", why) if why else None; return True
+    def js(s, code): return json.loads(s.lua("rcon.print(helpers.table_to_json((function() " + code + " end)()))"))
+    # ---- what there is
+    def stock(s, item=None):
+        c = s.js("local o={} for _,n in pairs(game.forces.player.logistic_networks.nauvis or {}) do for _,i in pairs(n.get_contents()) do o[i.name]=(o[i.name] or 0)+i.count end end o._=0 return o")
+        return c if item is None else c.get(item, 0)
+    def made(s, item): return int(s.lua(f"rcon.print(game.forces.player.get_item_production_statistics('nauvis').get_input_count('{item}'))"))
+    def ghosts(s): return s.js("local o={_=0} for _,g in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost'}) do o[g.ghost_name]=(o[g.ghost_name] or 0)+1 o._=o._+1 end return o")
+    def known(s, tech): return s.lua(f"rcon.print(tostring(game.forces.player.technologies['{tech}'].researched))") == "true"
+    # ---- what a player does
+    def paste(s, fkp, name=""):
+        r = W.paste(s.g, read_layout(os.path.join(H, fkp)), ghosts=True, name=name or os.path.basename(fkp))
+        bad = [f.msg for f in r.findings if not f.warning]
+        s.say("paste", fkp, *(bad[:3])); return r
+    def lay(s, sheet, what="", check=True):
+        c = clashes(sheet) if check else []
+        if c: s.say("CLASH in", what, c[:4])
+        r = super().lay(sheet); s.say("lay", what, r); return r
+    def built(s, what="", limit=30 * MIN, leave=0, area=None):
+        a = f",area={{{{{area[0]},{area[1]}}},{{{area[2]},{area[3]}}}}}" if area else ""
+        n = lambda: int(s.lua(f"rcon.print(game.surfaces.nauvis.count_entities_filtered{{name='entity-ghost'{a}}})"))
+        ok = s.wait(lambda: n() <= leave, "built " + what, every=5 * SEC, limit=limit)
+        if not ok: s.say("  still ghosts:", s.ghosts())
+        return ok
+    def research(s, *t): s.say("research", s.lua(f"local f=game.forces.player local n=0 for _,t in pairs({{{','.join(repr(x) for x in t)}}}) do if not f.technologies[t].researched and f.add_research(t) then n=n+1 end end rcon.print(n..' queued, now '..#f.research_queue)"))
+    def carry(s, x, y, item, n, name=None):
+        """Robots bring n of an item to the entity standing on tile x, y."""
+        r = W.carry(s.g, (x, y), item, n, "in", name=name)
+        for f in r.findings:
+            if not f.warning: s.say("carry", item, x, y, f.msg)
+    def decon(s, x0, y0, x1, y1, names=None):
+        f = f",name={{{','.join(repr(n) for n in names)}}}" if names else ",force='player'"
+        return s.lua(f"local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{area={{{{{x0},{y0}}},{{{x1 + 1},{y1 + 1}}}}}{f}}}) do if e.type~='character' and e.type~='spider-vehicle' and e.type~='spider-leg' and e.type~='construction-robot' and e.type~='logistic-robot' and e.type~='resource' then if e.name=='entity-ghost' then e.destroy() elseif e.order_deconstruction('player') then n=n+1 end end end rcon.print(n)")
+    def save(s, name): s.g.save(name); s.say("saved", name)
+    def recipe(s, item):
+        return _recipes()[item]
+
+@functools.lru_cache(None)
+def _recipes():
+    """Item -> (seconds, made, {ingredient: n}) of the plain recipes, read once from a game."""
+    return json.load(open(os.path.join(H, "recipes.json")))
+
+# ---- benches: an assembler between a requester and a provider chest; the plan sets its recipe
+class Benches:
+    """Bench i stands at a 7 by 3 plot. Its out-hand works only while the network holds less than the target."""
+    def __init__(s, r, plots): s.r, s.plots = r, plots; s.job = {}
+    def sheet(s, i, machine="assembling-machine-1"):
+        x, y = s.plots[i]; S = Sheet2()
+        S.tile("requester-chest", x, y + 1); S.tile("inserter", x + 1, y + 1, 12); S.tile(machine, x + 2, y)
+        S.tile("inserter", x + 5, y + 1, 12); S.tile("passive-provider-chest", x + 6, y + 1)
+        return S
+    def set(s, i, item, target, secs=60, cap=100000):
+        """Bench i makes item until the network holds target. The chest asks for what secs of work take."""
+        r = s.r; t, out, ing = r.recipe(item); x, y = s.plots[i]
+        speed = {"assembling-machine-1": .5, "assembling-machine-2": .75, "assembling-machine-3": 1.25}
+        code = f"""local S=game.surfaces.nauvis local function at(n,x,y) return S.find_entities_filtered{{type=n,area={{{{x,y}},{{x+1,y+1}}}}}}[1] end
+local m=at('assembling-machine',{x + 3},{y + 1}) local q=at('logistic-container',{x},{y + 1}) local h=at('inserter',{x + 1},{y + 1}) local o=at('inserter',{x + 5},{y + 1}) local pv=at('logistic-container',{x + 6},{y + 1})
+if not (m and q and h and o and pv) then rcon.print('bench {i} is not whole') return end
+local old=m.get_recipe() and m.get_recipe().name
+if old~='{item}' then
+ for _,i in pairs(m.set_recipe('{item}') or {{}}) do pv.insert(i) end
+ if old then h.order_deconstruction('player') S.create_entity{{name='entity-ghost',inner_name='inserter',position=h.position,direction=12,force='player'}} end
+end
+local sp=m.crafting_speed local p=q.get_requester_point() p.trash_not_requested=true
+while p.sections_count>0 do p.remove_section(1) end local sec=p.add_section()
+local n=math.min({cap},math.max(1,math.ceil({secs}*sp/{t})))
+{''.join(f"sec.set_slot({k + 1},{{value={{type='item',name='{a}',quality='normal',comparator='='}},min=math.min({b}*n,2000)}}) " for k, (a, b) in enumerate(ing.items()))}
+local c=o.get_or_create_control_behavior() c.connect_to_logistic_network=true c.logistic_condition={{first_signal={{type='item',name='{item}'}},comparator='<',constant={target}}}
+rcon.print('bench {i}: '..(old or 'nothing')..' -> {item}, up to {target}')"""
+        s.job[i] = (item, target); r.say(r.lua(code))
