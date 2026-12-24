@@ -1,6 +1,8 @@
 # the lattices: processing units, low density structure, robots; concrete
 from s05
 KEEP
+decon 1,35,1,35      # the first steel line gives its iron back to the circuits: the second field makes enough
+carry iron-plate 300 in @21,-41 --name steel-chest
 on robs repeat 1m when have logistic-robot >= 5 do carry logistic-robot 5 in @29,-21 --name roboport
 ( [ when made passive-provider-chest >= 14 and made assembling-machine-2 >= 28
     swap R4 W job_engW
@@ -21,6 +23,7 @@ on robs repeat 1m when have logistic-robot >= 5 do carry logistic-robot 5 in @29
     paste out/concrete.fkp @0,0 ghosts
     when made assembling-machine-2 >= 30
     carry stone-brick 550 in @48,-40 --name steel-chest
+    at +3m
     carry iron-ore 110 in @48,-40 --name steel-chest
     when made logistic-robot >= 16
     paste out/parts.fkp @0,0 ghosts
