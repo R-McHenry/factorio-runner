@@ -1,15 +1,22 @@
 # Stage 8 (written by make_voyage.py): the camp on Vulcanus. The spider unloads the raft's pods, clears rocks for their tungsten, builds the camp and its long acid pipe, and feeds the carbide plant.
 from landed
-paste out/ore_turn.fkp @0,0 ghosts force      # the last ore goes to plates
-[ game --file spider.lua drop platform=raft x=144 y=62 spiders=0 pumpjack=1 pipe=70 chemical-plant=1 inserter=11 offshore-pump=1 steam-turbine=3 storage-chest=2 steel-plate=150 refined-concrete=40 roboport=1
+[ decon -53,41,-53,49      # laid over it, the turned belt became a crossing and the old column dived under
   at +40s
+  paste out/ore_turn.fkp @0,0 ghosts force      # the last ore goes to plates
+]
+[ game --file spider.lua drop platform=raft x=144 y=62 spiders=0 pumpjack=1 assembling-machine-2=3 inserter=11 solar-panel=6 storage-chest=2 electronic-circuit=70 roboport=1
+  at +35s
   game --file spider.lua empty x=144 y=62 radius=10
-  at +20s
-  game --file spider.lua drop platform=raft x=144 y=62 spiders=0 pipe-to-ground=36 assembling-machine-2=3 electric-mining-drill=2 medium-electric-pole=26 solar-panel=6 steel-chest=5 transport-belt=20 electronic-circuit=70 lubricant-barrel=2 carbon=150
+  at +10s
+  game --file spider.lua drop platform=raft x=144 y=62 spiders=0 pipe-to-ground=36 chemical-plant=1 medium-electric-pole=26 steam-turbine=3 transport-belt=20 refined-concrete=40 carbon=150
+  at +35s
+  game --file spider.lua empty x=144 y=62 radius=10
+  at +10s
+  game --file spider.lua drop platform=raft x=144 y=62 spiders=0 pipe=70 electric-mining-drill=2 offshore-pump=1 steel-chest=5 steel-plate=150 lubricant-barrel=2
   at +10s
   game --file lua/ask.lua hub=raft
   game --file lua/route.lua name=raft nauvis:quiet>36000      # at once: over Vulcanus she fires 38 rounds a minute and makes 19
-  at +30s
+  at +25s
   game --file spider.lua empty x=144 y=62 radius=10
   at +1m
   game --file spider.lua go 144,62
@@ -122,11 +129,18 @@ paste out/ore_turn.fkp @0,0 ghosts force      # the last ore goes to plates
   at +60s
   save camp_laid
   carry construction-robot 5 in @136,37 --name roboport on vulcanus
-  carry tungsten-ore 200 in @153,45 --name steel-chest on vulcanus
-  carry carbon 100 in @153,45 --name steel-chest on vulcanus
-  carry steel-plate 100 in @147,45 --name steel-chest on vulcanus
-  carry electronic-circuit 60 in @147,45 --name steel-chest on vulcanus
-  carry refined-concrete 40 in @147,45 --name steel-chest on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 1 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 2 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 3 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 4 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 5 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 6 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 11 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 12 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 13 on vulcanus
+  carry steel-plate 100 in @147,45 --name steel-chest --slot 5 on vulcanus
+  carry electronic-circuit 60 in @147,45 --name steel-chest --slot 6 on vulcanus
+  carry refined-concrete 40 in @147,45 --name steel-chest --slot 7 on vulcanus
   carry lubricant-barrel 2 in @135,45 --name steel-chest on vulcanus
   when made foundry >= 2
   at +20m
