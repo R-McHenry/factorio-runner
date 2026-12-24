@@ -12,34 +12,34 @@ w 0 copper b/52 b/54
 e b/1 requester-chest 26,2 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":30},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":20},{"index":3,"name":"copper-cable","quality":"normal","comparator":"=","count":30},{"index":4,"name":"stone","quality":"normal","comparator":"=","count":15}]}]}'
 e b/2 inserter 26,1 S filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="}]' use_filters=true
 e b/3 inserter 26,-3 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-cable"},"comparator":"<","constant":60}'
-e b/4 storage-chest 26,-4
+e b/4 passive-provider-chest 26,-4
 e b/5 inserter 27,2 W filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-cable","quality":"normal","comparator":"="}]' use_filters=true
 e b/6 inserter 31,2 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":40}'
-e b/7 storage-chest 32,2
+e b/7 passive-provider-chest 32,2
 e b/8 inserter 26,3 filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
 e b/9 inserter 26,7 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-gear-wheel"},"comparator":"<","constant":40}'
-e b/10 storage-chest 26,8
+e b/10 passive-provider-chest 26,8
 e b/11 inserter 25,2 E filters='[{"index":1,"name":"stone","quality":"normal","comparator":"="}]' use_filters=true
 e b/12 inserter 21,2 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-furnace"},"comparator":"<","constant":16}'
-e b/13 storage-chest 20,2
+e b/13 passive-provider-chest 20,2
 e b/14 requester-chest 26,-12 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":30},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":10},{"index":3,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":20},{"index":4,"name":"electronic-circuit","quality":"normal","comparator":"=","count":20},{"index":5,"name":"transport-belt","quality":"normal","comparator":"=","count":8},{"index":6,"name":"automation-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
 e b/15 inserter 26,-13 S filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"transport-belt","quality":"normal","comparator":"="},{"index":4,"name":"automation-science-pack","quality":"normal","comparator":"="}]' use_filters=true
 e b/16 inserter 26,-17 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lab"},"comparator":"<","constant":1}'
-e b/17 storage-chest 26,-18
+e b/17 passive-provider-chest 26,-18
 e b/18 inserter 27,-12 W filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="}]' use_filters=true
 e b/19 inserter 31,-12 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"automation-science-pack"},"comparator":"<","constant":12}'
-e b/20 storage-chest 32,-12
+e b/20 passive-provider-chest 32,-12
 e b/21 inserter 26,-11 filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
 e b/22 inserter 26,-7 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-1"},"comparator":"<","constant":4}'
-e b/23 storage-chest 26,-6
+e b/23 passive-provider-chest 26,-6
 e b/24 inserter 25,-12 E filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
 e b/25 inserter 21,-12 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-mining-drill"},"comparator":"<","constant":12}'
-e b/26 storage-chest 20,-12
+e b/26 passive-provider-chest 20,-12
 e b/27 requester-chest -5,14 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-ore","quality":"normal","comparator":"=","count":40},{"index":2,"name":"copper-ore","quality":"normal","comparator":"=","count":20},{"index":3,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
 e b/28 inserter -5,13 S filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]' use_filters=true
 e b/29 stone-furnace -5,12
 e b/30 inserter -5,10 S
-e b/31 passive-provider-chest -5,9
+e b/31 storage-chest -5,9
 e b/32 inserter -4,14 W filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]' use_filters=true
 e b/33 stone-furnace -2,14
 e b/34 inserter -1,14 W

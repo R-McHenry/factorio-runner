@@ -1,0 +1,167 @@
+fkp 3 coal1
+inst b literal origin 0,0 rot 0
+w 0 copper b/14 b/15
+w 0 copper b/14 b/159
+w 0 copper b/15 b/16
+w 0 copper b/158 b/159
+w 0 copper b/158 b/160
+e b/1 electric-mining-drill 37,48 S
+e b/2 electric-mining-drill 37,52
+e b/3 electric-mining-drill 40,48 S
+e b/4 electric-mining-drill 40,52
+e b/5 electric-mining-drill 44,48 S
+e b/6 electric-mining-drill 44,52
+e b/7 electric-mining-drill 47,52
+e b/8 electric-mining-drill 51,48 S
+e b/9 electric-mining-drill 51,52
+e b/10 electric-mining-drill 54,48 S
+e b/11 electric-mining-drill 54,52
+e b/12 electric-mining-drill 58,48 S
+e b/13 electric-mining-drill 58,52
+e b/14 medium-electric-pole 42,49
+e b/15 medium-electric-pole 49,49
+e b/16 medium-electric-pole 56,49
+e b/17 splitter -23,39 W
+e b/18 splitter -24,38 W
+e b/19 splitter -24,40 W
+e b/20 transport-belt 59,50 W
+e b/21 transport-belt 58,50 W
+e b/22 transport-belt 57,50 W
+e b/23 transport-belt 56,50 W
+e b/24 transport-belt 55,50 W
+e b/25 transport-belt 54,50 W
+e b/26 transport-belt 53,50 W
+e b/27 transport-belt 52,50 W
+e b/28 transport-belt 51,50 W
+e b/29 transport-belt 50,50 W
+e b/30 underground-belt 49,50 W ug=in
+e b/31 underground-belt 46,50 W ug=out
+e b/32 transport-belt 45,50 W
+e b/33 transport-belt 44,50 W
+e b/34 transport-belt 43,50 W
+e b/35 transport-belt 42,50 W
+e b/36 transport-belt 41,50 W
+e b/37 transport-belt 40,50 W
+e b/38 transport-belt 39,50 W
+e b/39 transport-belt 38,50 W
+e b/40 transport-belt 37,50 W
+e b/41 transport-belt 36,50 W
+e b/42 transport-belt 35,50 W
+e b/43 transport-belt 34,50 W
+e b/44 transport-belt 33,50 W
+e b/45 transport-belt 32,50 W
+e b/46 transport-belt 31,50
+e b/47 transport-belt 31,49
+e b/48 transport-belt 31,48
+e b/49 transport-belt 31,47
+e b/50 transport-belt 31,46
+e b/51 transport-belt 31,45
+e b/52 transport-belt 31,44
+e b/53 transport-belt 31,43
+e b/54 transport-belt 31,42
+e b/55 transport-belt 31,41
+e b/56 transport-belt 31,40
+e b/57 transport-belt 31,39 W
+e b/58 transport-belt 30,39 W
+e b/59 transport-belt 29,39 W
+e b/60 transport-belt 28,39 W
+e b/61 transport-belt 27,39 W
+e b/62 transport-belt 26,39 W
+e b/63 transport-belt 25,39 W
+e b/64 transport-belt 24,39 W
+e b/65 transport-belt 23,39 W
+e b/66 transport-belt 22,39 W
+e b/67 transport-belt 21,39 W
+e b/68 transport-belt 20,39 W
+e b/69 transport-belt 19,39 W
+e b/70 transport-belt 18,39 W
+e b/71 transport-belt 17,39 W
+e b/72 transport-belt 16,39 W
+e b/73 transport-belt 15,39 W
+e b/74 transport-belt 14,39 W
+e b/75 transport-belt 13,39 W
+e b/76 transport-belt 12,39 W
+e b/77 transport-belt 11,39 W
+e b/78 transport-belt 10,39 W
+e b/79 transport-belt 9,39 W
+e b/80 transport-belt 8,39 W
+e b/81 transport-belt 7,39 W
+e b/82 transport-belt 6,39 W
+e b/83 transport-belt 5,39 W
+e b/84 transport-belt 4,39 W
+e b/85 transport-belt 3,39 W
+e b/86 transport-belt 2,39 W
+e b/87 transport-belt 1,39 W
+e b/88 transport-belt 0,39 W
+e b/89 transport-belt -1,39 W
+e b/90 transport-belt -2,39 W
+e b/91 transport-belt -3,39 W
+e b/92 transport-belt -4,39 W
+e b/93 transport-belt -5,39 W
+e b/94 transport-belt -6,39 W
+e b/95 transport-belt -7,39 W
+e b/96 transport-belt -8,39 W
+e b/97 transport-belt -9,39 W
+e b/98 transport-belt -10,39 W
+e b/99 transport-belt -11,39 W
+e b/100 transport-belt -12,39 W
+e b/101 transport-belt -13,39 W
+e b/102 transport-belt -14,39 W
+e b/103 transport-belt -15,39 W
+e b/104 transport-belt -16,39 W
+e b/105 transport-belt -17,39 W
+e b/106 transport-belt -18,39 W
+e b/107 transport-belt -19,39 W
+e b/108 transport-belt -20,39 W
+e b/109 transport-belt -21,39 W
+e b/110 transport-belt -22,39 W
+e b/111 transport-belt -25,41 S
+e b/112 transport-belt -25,42 S
+e b/113 transport-belt -25,43 S
+e b/114 transport-belt -25,38
+e b/115 transport-belt -25,37
+e b/116 transport-belt -25,36
+e b/117 transport-belt -25,35
+e b/118 transport-belt -25,39 W
+e b/119 transport-belt -26,39 W
+e b/120 transport-belt -27,39
+e b/121 transport-belt -27,38
+e b/122 transport-belt -27,37
+e b/123 transport-belt -27,36
+e b/124 transport-belt -27,35
+e b/125 transport-belt -27,34
+e b/126 transport-belt -27,33
+e b/127 transport-belt -27,32
+e b/128 transport-belt -27,31
+e b/129 transport-belt -27,30
+e b/130 transport-belt -27,29
+e b/131 transport-belt -27,28
+e b/132 transport-belt -27,27
+e b/133 transport-belt -27,26 E
+e b/134 transport-belt -26,26 E
+e b/135 transport-belt -25,26
+e b/136 transport-belt -25,25
+e b/137 transport-belt -25,40 W
+e b/138 transport-belt -26,40 W
+e b/139 transport-belt -27,40 W
+e b/140 transport-belt -28,40 W
+e b/141 transport-belt -29,40 S
+e b/142 transport-belt -29,41 S
+e b/143 transport-belt -29,42 S
+e b/144 transport-belt -29,43 S
+e b/145 transport-belt -29,44 S
+e b/146 transport-belt -29,45 S
+e b/147 transport-belt -29,46 S
+e b/148 transport-belt -29,47 S
+e b/149 transport-belt -29,48 S
+e b/150 transport-belt -29,49 S
+e b/151 transport-belt -29,50 S
+e b/152 transport-belt -29,51 S
+e b/153 transport-belt -29,52 E
+e b/154 underground-belt -28,52 E ug=in
+e b/155 underground-belt -26,52 E ug=out
+e b/156 transport-belt -25,52 S
+e b/157 transport-belt -25,53 S
+e b/158 medium-electric-pole 28,48
+e b/159 medium-electric-pole 36,46
+e b/160 medium-electric-pole 19,48

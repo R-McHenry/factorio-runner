@@ -19,7 +19,7 @@ def side(o, d, dist): dx, dy = D[d]; return o[0] + dx * dist, o[1] + dy * dist
 def bench_frame(l, o, d, item, limit, eats):
     l.put("inserter", *side(o, d, 1), OPP[d], **filt(*eats))
     l.put("inserter", *side(o, d, 5), OPP[d], **below(item, limit))
-    if side(o, d, 6) not in W.occ: l.put("storage-chest", *side(o, d, 6))
+    if side(o, d, 6) not in W.occ: l.put("passive-provider-chest", *side(o, d, 6))
 def machine(name, o, d, recipe, n="assembling-machine-1"):
     l = Layer(W, name); x, y = side(o, d, 3); l.put(n, x, y, force=True, **({"recipe": recipe} if recipe else {})); l.write()
 H1, H2, H3 = (26, 2), (26, -12), (-5, 14)
@@ -41,7 +41,7 @@ for d in "NESW":
     frame.put("inserter", *side(H3, d, 1), OPP[d], **filt(ore, "coal"))
     fx, fy = {"N": (0, -2), "E": (3, 0), "S": (0, 3), "W": (-2, 0)}[d]
     frame.put("stone-furnace", H3[0] + fx, H3[1] + fy)
-    frame.put("inserter", *side(H3, d, 4), OPP[d]); frame.put("storage-chest" if d != "N" else "passive-provider-chest", *side(H3, d, 5))
+    frame.put("inserter", *side(H3, d, 4), OPP[d]); frame.put("storage-chest", *side(H3, d, 5))
 for o in (H1, H2):          # the machines' cells are held for them
     for d in "NESW":
         x, y = side(o, d, 3)
@@ -122,3 +122,20 @@ n, a, b, g, u = mine(co, "coal", "h", 50, 36, 60, "W"); mine_poles(co, "h", 50, 
 co.put("splitter", -23, 39, "W"); co.put("splitter", -24, 38, "W"); co.put("splitter", -24, 40, "W")
 co.path([(a, 50), (31, 50), (31, 39), (-22, 39)])
 co.path([(-25, 41), (-25, 43)])
+co.path([(-25, 38), (-25, 35)])                                  # to copper's southern in-belt
+co.path([(-25, 39), (-27, 39), (-27, 26), (-25, 26), (-25, 25)])   # and its northern one
+co.path([(-25, 40), (-29, 40), (-29, 52), (-25, 52), (-25, 53)])   # iron's southern one
+co.write()
+fe1.path([(25, 49), (28, 49), (28, 29), (36, 29)])
+fe1.put("fast-inserter", 32, 28, "S", **below("iron-plate", 400)); fe1.put("storage-chest", 32, 27)
+fe1.cover(); fe1.write()
+st = W.layer("stone1")
+st.put("electric-mining-drill", 64, -9, "S"); st.put("electric-mining-drill", 64, -5, "N"); st.put("storage-chest", 64, -7); st.cover(); st.write()
+cu1 = W.layer("copper1")
+array(cu1, X0, YC, N, "n")
+n, a, b, g, u = mine(cu1, "copper-ore", "h", 25, -56, -36, "E"); mine_poles(cu1, "h", 25, g, u); print("copper row 25", n, a, b)
+cu1.path([(a, 25), (-33, 25), (-33, 22), (-25, 22), (-25, 23)])
+cu1.path([(25, 29), (26, 29), (26, 25), (36, 25)])
+cu1.put("fast-inserter", 32, 24, "S", **below("copper-plate", 400)); cu1.put("storage-chest", 32, 23)
+cu1.cover(); cu1.write()
+json.dump([[n, x, y] for n, x, y in FUEL], open(H + "/fuel.json", "w"))
