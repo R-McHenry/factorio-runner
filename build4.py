@@ -20,6 +20,34 @@ def space_file(name, ents, wires=()):
     cov = {(cx, cy) for _, n, x, y in poles for cx in range(math.floor(x - SUP[n]), math.ceil(x + SUP[n])) for cy in range(math.floor(y - SUP[n]), math.ceil(y + SUP[n]))}
     for n, x, y, d, a in ents:
         if any(w in n for w in POWERED + ('collector',)) and not any(tuple(c) in cov for c in CAT.cells(n, (x, y), IDX[d])): print(name, 'NO POWER', n, x, y)
+    # a platform builds floor only next to floor: join islands to the hub's floor by the shortest straight walk
+    # a collector's front row hangs over space, with three free rows ahead of it
+    mouth = set()
+    for n, x, y, d, a in ents:
+        if n == 'asteroid-collector': dx, dy = dict(N=(0, -1), E=(1, 0), S=(0, 1), W=(-1, 0))[d]; mouth |= {(x + dx * i + dy * j, y + dy * i + dx * j) for i in (1, 2, 3, 4) for j in (-1, 0, 1)}
+    if any(c in occ and c in mouth and (occ[c] != 'asteroid-collector') for c in occ): print(name, 'MOUTH BLOCKED')
+    floor = set(occ) - mouth | {(a, b) for a in range(-5, 5) for b in range(-5, 5)}
+    while True:
+        main = {(0, 0)}; st = [(0, 0)]
+        while st:
+            a, b = st.pop()
+            for c in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                if c in floor and c not in main: main.add(c); st.append(c)
+        rest = floor - main
+        if not rest: break
+        a, b = min(((a, b) for a in rest for b in main), key=lambda t: (abs(t[0][0] - t[1][0]) + abs(t[0][1] - t[1][1]), t))
+        while a != b:
+            a = (a[0] + (b[0] > a[0]) - (b[0] < a[0]), a[1]) if a[0] != b[0] else (a[0], a[1] + (b[1] > a[1]) - (b[1] < a[1]))
+            floor.add(a)
+    # and refuses a tile that would close a hole: fill every hole (diagonal gaps count as closed)
+    X0, X1 = min(a for a, _ in floor) - 1, max(a for a, _ in floor) + 1; Y0, Y1 = min(b for _, b in floor) - 1, max(b for _, b in floor) + 1
+    out = {(X0, Y0)}; st = [(X0, Y0)]
+    while st:
+        a, b = st.pop()
+        for c in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+            if X0 <= c[0] <= X1 and Y0 <= c[1] <= Y1 and c not in floor and c not in out: out.add(c); st.append(c)
+    floor = {(a, b) for a in range(X0, X1 + 1) for b in range(Y0, Y1 + 1)} - out
+    occ = {c: 1 for c in floor if not (-5 <= c[0] <= 4 and -5 <= c[1] <= 4)}
     print(name, len(ents), 'lone poles', [p[0] for p in poles if p[0] not in seen], 'floor', len(occ))
     open(os.path.join(HERE, 'out', name + '.fkp'), 'w').write('\n'.join(L + body) + '\n')
     rows = {}

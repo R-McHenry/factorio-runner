@@ -1,0 +1,11 @@
+# bench (free): the station alone, over nauvis
+[
+  game --file free.lua name=station
+  at +1s
+  game --file hub.lua surface=platform-1
+  at +10s
+  game --file ../lua/station_floor.lua surface=platform-1
+  at +6m
+  paste ../out/station.fkp @0,0 ghosts on platform-1
+]
+end +40m
