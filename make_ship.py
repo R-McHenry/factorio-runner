@@ -1,0 +1,337 @@
+"""The ship: writes out/STAGE.fkp and out/STAGE_bom.json.   python make_ship.py STAGE
+North spine (assembly and fluids) and south spine (crushing and smelting) are each three belts: ring up, return, ring down.
+Machines stand on both sides; a hand takes from the ring, a long hand puts on the return belt, which ends at the hub.
+Coordinates are cells; the hub is -4..3. The south spine is the north one mirrored (y -> -1-y)."""
+import json, os, sys, math
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(H), H]
+N, E, S, W = "N", "E", "S", "W"
+FLIP = {N: S, S: N, E: E, W: W}
+SIZE = {"assembling-machine-1": (3, 3), "assembling-machine-2": (3, 3), "assembling-machine-3": (3, 3), "chemical-plant": (3, 3), "electric-furnace": (3, 3), "lab": (3, 3),
+        "solar-panel": (3, 3), "asteroid-collector": (3, 3), "oil-refinery": (5, 5), "cargo-bay": (4, 4), "crusher": (2, 3), "decider-combinator": (1, 2), "arithmetic-combinator": (1, 2),
+        "gun-turret": (2, 2), "rocket-turret": (3, 3), "thruster": (4, 5), "storage-tank": (3, 3)}
+POLE = "medium-electric-pole"
+
+
+def sig(n, t="item"):
+    return {"type": t, "name": n}
+
+
+class Ship:
+    def __init__(self):
+        self.e, self.w, self.cell, self.floor = {}, [], {}, set()
+
+    def cells(self, name, x, y, d=N):
+        w, h = SIZE.get(name, (1, 1))
+        if d in (E, W): w, h = h, w
+        x0, y0 = x - w // 2, y - h // 2
+        return [(i, j) for i in range(x0, x0 + w) for j in range(y0, y0 + h)]
+
+    def add(self, key, name, x, y, d=N, **kv):
+        for c in self.cells(name, x, y, d):
+            if c in self.cell: raise SystemExit(f"{key} {name} at {x},{y} lies on {self.cell[c]} at {c}")
+            self.cell[c] = key
+        assert key not in self.e, key
+        self.e[key] = (name, x, y, d, kv)
+        return key
+
+    def centre(self, k):
+        n, x, y, d, _ = self.e[k]; c = self.cells(n, x, y, d)
+        return sum(a for a, b in c) / len(c) + .5, sum(b for a, b in c) / len(c) + .5
+
+    def dist(self, a, b):
+        (x, y), (u, v) = self.centre(a.split(".")[0]), self.centre(b.split(".")[0]); return math.hypot(x - u, y - v)
+
+    def net(self, color, ends, reach=8.9, islands=False):
+        """the shortest tree of wires over these ends"""
+        ends = list(dict.fromkeys(ends)); 
+        if not ends: return
+        done, left = [ends[0]], ends[1:]
+        near = {b: (self.dist(ends[0], b), ends[0]) for b in left}
+        while left:
+            b = min(left, key=lambda k: near[k][0]); r, a = near[b]
+            if r > reach:
+                if not islands: raise SystemExit(f"{color} net: {b} is {r:.1f} from {a}")
+            else: self.w.append((color, a, b))
+            left.remove(b)
+            for k in left:
+                q = self.dist(b, k)
+                if q < near[k][0]: near[k] = (q, b)
+
+    def write(self, name):
+        q = lambda v: "'" + json.dumps(v, separators=(",", ":")) + "'" if isinstance(v, (dict, list)) else ("true" if v is True else "false" if v is False else str(v))
+        L = [f"fkp 3 {name}", "inst ship literal origin 0,0 rot 0"]
+        for k, (n, x, y, d, kv) in self.e.items(): L.append(f"e ship/{k} {n} {x},{y} {d} " + " ".join(f"{a}={q(v)}" for a, v in kv.items()))
+        for i, (c, a, b) in enumerate(self.w): L.append(f"w {i} {c} ship/{a} ship/{b}")
+        from fk.api import layout_loads, write_layout
+        write_layout(layout_loads("\n".join(L) + "\n", name), f"{H}/out/{name}.fkp")
+
+    def lay_floor(self, name):
+        """the floor: every cell something stands on but a collector's mouth and a thruster's flame, and the shortest strips that join what would be an island"""
+        want, never = set(), set()
+        for k, (n, x, y, d, kv) in self.e.items():
+            c = self.cells(n, x, y, d)
+            if n == "asteroid-collector":
+                f = {N: (0, -1), S: (0, 1), E: (1, 0), W: (-1, 0)}[d]; front = {(a + f[0], b + f[1]) for a, b in self.cells("lab", x, y)} - {(a, b) for a, b in c}
+                front = {(a - f[0], b - f[1]) for a, b in front}; c = [q for q in c if q not in front]
+                never |= {(a + f[0] * i, b + f[1] * i) for a, b in front for i in range(5)}
+            if n == "thruster": never |= {(a, b) for a in range(x - 2, x + 2) for b in range(y + 3, y + 90)}
+            want |= set(c)
+        want |= {(a, b) for a in range(-4, 4) for b in range(-4, 4)}
+        while True:
+            seen, q = {(0, 0)}, [(0, 0)]
+            for a, b in q:
+                for c in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                    if c in want and c not in seen: seen.add(c); q.append(c)
+            if len(seen) == len(want): break
+            back, q, hit = {c: None for c in seen}, list(seen), None
+            for c in q:
+                for m in ((c[0] + 1, c[1]), (c[0] - 1, c[1]), (c[0], c[1] + 1), (c[0], c[1] - 1)):
+                    if m in back or m in never: continue
+                    back[m] = c; q.append(m)
+                    if m in want: hit = m; break
+                if hit or len(q) > 60000: break
+            if not hit: raise SystemExit("an island cannot be joined")
+            while hit: want.add(hit); hit = back[hit]
+        runs = []
+        for b in sorted({b for a, b in want}):
+            xs = sorted(a for a, c in want if c == b); i = 0
+            while i < len(xs):
+                j = i
+                while j + 1 < len(xs) and xs[j + 1] == xs[j] + 1: j += 1
+                runs.append(f"{b},{xs[i]},{xs[j]}"); i = j + 1
+        open(f"{H}/out/{name}_floor.txt", "w").write(" ".join(runs)); self.nfloor = len(want)
+        open(f"{H}/out/{name}_floor.lua", "w").write("""-- The floor of stage %s as tile ghosts for the hub to build. ARGS surface=platform-N [tidy=1: take back ghosts of floor outside it (a collector's mouth)]
+local s,n,want=game.surfaces[ARGS.kv.surface],0,{}
+for b,x0,x1 in ("%s"):gmatch("(%%-?%%d+),(%%-?%%d+),(%%-?%%d+)") do for x=x0,x1 do want[x..","..b]=true
+ if not ARGS.kv.tidy and s.get_tile(x,b).name=="empty-space" and s.count_entities_filtered{type="tile-ghost",position={x+.5,b+.5}}==0 then s.create_entity{name="tile-ghost",inner_name="space-platform-foundation",position={x,b},force="player"} n=n+1 end end end
+if ARGS.kv.tidy then for _,g in pairs(s.find_entities_filtered{type="tile-ghost"}) do if not want[math.floor(g.position.x)..","..math.floor(g.position.y)] then g.destroy() n=n+1 end end end
+rcon.print((ARGS.kv.tidy and "taken back " or "floor ghosts ")..n)
+""" % (name, " ".join(runs)))
+
+    def bom(self):
+        b = {}
+        for n, *_ in self.e.values(): b[n] = b.get(n, 0) + 1
+        return b
+
+
+def cond(item, op, k, t="item"):
+    return dict(circuit_enabled=True, circuit_condition={"first_signal": sig(item, t), "comparator": op, "constant": k})
+
+
+def flt(*items):
+    return dict(use_filters=True, filters=[{"index": i + 1, "name": n, "quality": "normal", "comparator": "="} for i, n in enumerate(items)])
+
+
+def const(bill):
+    return dict(sections={"sections": [{"index": 1, "filters": [{"index": i + 1, "type": "item", "name": n, "quality": "normal", "comparator": "=", "count": c} for i, (n, c) in enumerate(bill.items())]}]})
+
+
+EACH = {"type": "virtual", "name": "signal-each"}
+RED, GREEN = {"red": True, "green": False}, {"red": False, "green": True}
+WANT = dict(decider_conditions={"conditions": [{"first_signal": EACH, "comparator": ">", "second_signal": EACH, "first_signal_networks": RED, "second_signal_networks": GREEN}],
+                                "outputs": [{"signal": EACH, "copy_count_from_input": False}]})
+HELD = dict(decider_conditions={"conditions": [{"first_signal": EACH, "comparator": ">", "constant": 0, "first_signal_networks": GREEN}], "outputs": [{"signal": EACH, "copy_count_from_input": False}]})
+TIMES = dict(arithmetic_conditions={"first_signal": EACH, "second_signal": EACH, "operation": "*", "output_signal": EACH, "first_signal_networks": RED, "second_signal_networks": GREEN})
+
+
+class Spine:
+    """one ring with its return belt; top is the ring's far row, in north coordinates"""
+
+    def __init__(self, sh, tag, top, bill, belt="transport-belt", hand="fast-inserter", rhand="fast-inserter", south=False):
+        self.s, self.t, self.south, self.poles = sh, tag, south, []
+        self.machines, self.top = [], top
+        b, k = belt, 0
+        def run(cells):
+            nonlocal k
+            for x, y, d in cells:
+                k += 1; self.add(f"{tag}ring{k}", b, x, y, d)
+        ug = b.replace("transport", "underground")
+        run([(1, y, S) for y in range(top, -8)] + [(1, -8, E), (2, -8, E), (3, -8, E), (4, -8, S), (4, -7, S), (4, -6, W), (3, -6, W), (2, -6, N), (2, -7, W)])
+        self.add(f"{tag}ringu1", ug, 1, -7, W, ug="in"); self.add(f"{tag}ringu2", ug, -1, -7, W, ug="out")
+        run([(-2, -7, S), (-2, -6, W), (-3, -6, W), (-4, -6, N), (-4, -7, N), (-4, -8, E), (-3, -8, E), (-2, -8, E)])
+        run([(-1, y, N) for y in range(-8, top, -1)] + [(-1, top, E), (0, top, E)])
+        self.readbelt = f"{tag}ringread"
+        n, x, y, d, kv = sh.e.pop(self.key_at(3, -6)); sh.e[self.readbelt] = (n, x, y, d, dict(circuit_read_hand_contents=True, circuit_contents_read_mode=2)); sh.cell[x, y] = self.readbelt
+        for i, y in enumerate(range(top + 1, -6)): self.add(f"{tag}ret{i}", b, 0, y, S)
+        self.add(f"{tag}retA", b, 0, -6, E); self.add(f"{tag}retB", b, 1, -6, E)
+        self.src = [self.add(f"{tag}src{i}", hand, x, -5, S, use_filters=True, circuit_set_filters=True) for i, x in enumerate((-4, -3, -2, 2, 3))]
+        for i, x in enumerate((0, 1)): self.add(f"{tag}back{i}", rhand, x, -5, N)
+        # what the ring lacks and the hub holds
+        K = self.add(f"{tag}K", "constant-combinator", 6, -7, N, **const(bill))
+        D1 = self.add(f"{tag}D1", "decider-combinator", 7, -7, N, **HELD); A1 = self.add(f"{tag}A1", "arithmetic-combinator", 8, -7, N, **TIMES); D2 = self.add(f"{tag}D2", "decider-combinator", 9, -7, N, **WANT)
+        self.post = self.pole(10, -7)
+        sh.net("red", [D1 + ".out", A1 + ".in"]); sh.net("green", [K, A1 + ".in"]); sh.net("red", [A1 + ".out", D2 + ".in"]); sh.net("green", [D2 + ".in", self.readbelt])
+        sh.net("red", [D2 + ".out"] + self.src)
+        self.hubnet = [D1 + ".in"]
+
+    def key_at(self, x, y):
+        return self.s.cell[x, -1 - y if self.south else y]
+
+    def add(self, key, name, x, y, d=N, **kv):
+        if self.south:
+            c = self.s.cells(name, x, y, d); w, h = SIZE.get(name, (1, 1)); h = w if d in (E, W) else h
+            y0 = min(j for _, j in c); y = (-1 - (y0 + h - 1)) + h // 2; d = FLIP[d] if name not in ("crusher", "decider-combinator", "arithmetic-combinator") else N
+        return self.s.add(key, name, x, y, d, **kv)
+
+    def pole(self, x, y):
+        k = self.add(f"{self.t}pole{x}_{y}".replace("-", "m"), POLE, x, y); self.poles.append(k); return k
+
+    def cell(self, side, c, key, entity, limit=None, d=N, pole=True, inp=True, out=True, infilter=None, outfilter=None, gated=True, hand="inserter", mx=None, in2=False, extra=None, **kv):
+        """a machine beside the spine: side W or E, c its middle row; limit (item, n): it works while the hub holds fewer"""
+        s = -1 if side == W else 1; hx = 2 * s; mx = mx if mx is not None else 4 * s
+        lim = dict(cond(limit[0], "<", limit[1])) if limit else {}
+        k = self.add(key, entity, mx, c, d, **{**lim, **kv, **(extra or {})})
+        toring = W if side == E else E; toside = E if side == E else W
+        if inp: self.add(f"{key}_in", hand, hx, c - 1, toring, **(flt(*infilter) if infilter else {}))
+        if out: self.add(f"{key}_out", "long-handed-inserter", hx, c, toside, **(flt(*outfilter) if outfilter else {}))
+        if pole: self.pole(hx, c + 1)
+        elif in2: self.add(f"{key}_in2", hand, hx, c + 1, toring, **(flt(*infilter) if infilter else {}))
+        if limit: self.hubnet.append(k)
+        return k
+
+NBILL = {"iron-plate": 70, "copper-plate": 50, "steel-plate": 16, "iron-gear-wheel": 16, "copper-cable": 24, "electronic-circuit": 24, "advanced-circuit": 8, "pipe": 8, "iron-stick": 6, "plastic-bar": 8, "coal": 16, "sulfur": 10,
+         "carbon": 20, "ice": 16, "calcite": 4, "stone-brick": 5, "stone": 3, "battery": 4, "processing-unit": 6, "engine-unit": 4, "electric-engine-unit": 4, "low-density-structure": 6, "inserter": 4, "transport-belt": 4,
+         "automation-science-pack": 8, "logistic-science-pack": 8, "chemical-science-pack": 8, "space-science-pack": 8, "production-science-pack": 8, "utility-science-pack": 8, "military-science-pack": 8}
+MORE = {"assembling-machine-1": 1, "electric-furnace": 1, "productivity-module": 2, "rail": 12, "flying-robot-frame": 1, "stone-wall": 2, "grenade": 1, "firearm-magazine": 4, "piercing-rounds-magazine": 1, "fast-inserter": 1}
+SBILL = {"iron-ore": 90, "copper-ore": 45, "iron-plate": 60}
+CHUNK = {"metallic-asteroid-chunk": 10, "carbonic-asteroid-chunk": 8, "oxide-asteroid-chunk": 8}
+# what the free builder keeps in the hub, by stage; it makes the first of these (in the game's order) that is short
+BUILD1 = {"lab": 1}
+BUILD2 = {"inserter": 20, "transport-belt": 40}
+FY = -38
+
+
+def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=True, collectors=6):
+    s = Ship(); early = stage < 2
+    if early: am = "assembling-machine-1"
+    # ---- south: crushers and furnaces
+    B = Spine(s, "S", -41, SBILL, rhand="bulk-inserter", south=True)
+    def furnace(key, side, c, recipe):
+        src = {"iron-plate": "iron-ore", "copper-plate": "copper-ore", "steel-plate": "iron-plate"}[recipe]
+        B.cell(side, c, key, "electric-furnace", (recipe, {"iron-plate": 1200, "copper-plate": 800, "steel-plate": 400}[recipe]), infilter=[src])
+    def crusher(key, side, c, recipe, lim, outs):
+        chunk = recipe.replace("advanced-", "").replace("-crushing", "-chunk")
+        k = B.cell(side, c, key, "crusher", lim, mx=-3 if side == W else 4, pole=False, infilter=[chunk], outfilter=outs, recipe=recipe)
+        B.add(f"{key}_back", "inserter", -2 if side == W else 2, c + 1, W if side == W else E, **flt(chunk))
+        B.machines.append(k)
+    Y = [-11 - 3 * k for k in range(9)]
+    for i, c in enumerate(Y):
+        if i % 2 == 0:
+            furnace(f"fw{i}", W, c, ["iron-plate", None, "iron-plate", None, "copper-plate", None, "iron-plate", None, "steel-plate"][i])
+            furnace(f"fe{i}", E, c, ["iron-plate", None, "copper-plate", None, "steel-plate", None, "iron-plate", None, "steel-plate"][i])
+    M, C, O = ["iron-ore", "copper-ore"], ["carbon", "sulfur"], ["ice", "calcite"]
+    crusher("cm1", W, Y[1], "advanced-metallic-asteroid-crushing", ("copper-ore", 600), M)
+    crusher("cm2", E, Y[1], "advanced-metallic-asteroid-crushing", ("copper-ore", 600), M)
+    crusher("cc1", W, Y[3], "carbonic-asteroid-crushing", ("carbon", 600), C)
+    crusher("cc2", E, Y[3], "advanced-carbonic-asteroid-crushing", ("sulfur", 300), C)
+    crusher("co1", W, Y[5], "oxide-asteroid-crushing", ("ice", 600), O)
+    crusher("co2", E, Y[5], "advanced-oxide-asteroid-crushing", ("calcite", 200), O)
+    crusher("cm3", W, Y[7], "metallic-asteroid-crushing", ("iron-ore", 600), M)
+    # chunk feeders along both edges, joining the ring by its far end
+    rows = [-14, -24, -34][:collectors // 2]
+    for side, x0 in ((W, -1), (E, 1)):
+        y1 = rows[0]
+        X = 15 * x0; n = 0
+        for y in range(y1, FY, -1): B.add(f"feed{side}{n}", "transport-belt", X, y, N); n += 1
+        for x in range(X, 2 * x0 - x0, -x0):
+            B.add(f"feed{side}{n}", "transport-belt", x, FY, E if side == W else W, **(dict(circuit_read_hand_contents=True, circuit_contents_read_mode=2) if x == 3 * x0 else {}))
+            if x == 3 * x0: rd = f"feed{side}{n}"; setattr(B, "rd" + side, rd)
+            n += 1
+        for i, y in enumerate(rows):
+            B.add(f"col{side}{i}", "asteroid-collector", 18 * x0, y, side)
+            B.add(f"hand{side}{i}", "inserter", 16 * x0, y, W if side == W else E, use_filters=True, circuit_set_filters=True)
+            B.pole(16 * x0, y - 1)
+        for g in range(4):
+            b = -10 - 7 * g
+            for r in (b - 1, b - 4):
+                for k, x in enumerate((13, 10, 7)): B.add(f"sun{side}{g}_{-r}_{k}", "solar-panel", x * x0, r)
+            for x in (12, 7): B.pole(x * x0, b - 6)
+    n, x, y, d, kv = s.e.pop("Sring%d" % 0) if "Sring0" in s.e else (None,) * 5
+    far = B.key_at(-1, -39); n, x, y, d, kv = s.e.pop(far); s.e["Sfar"] = (n, x, y, d, dict(circuit_read_hand_contents=True, circuit_contents_read_mode=2)); s.cell[x, y] = "Sfar"
+    K = B.add("chunkK", "constant-combinator", -5, -40, N, **const(CHUNK)); D = B.add("chunkD", "decider-combinator", -4, -40, N, **WANT)
+    s.net("red", [K, D + ".in"]); s.net("green", [D + ".in", "Sfar", B.rdW, B.rdE])
+    s.net("red", [D + ".out"] + B.poles_near(-4, -40) + [f"hand{q}{i}" for q in (W, E) for i in range(len(rows))])
+    # ---- north: assembly and fluids
+    A = Spine(s, "N", -61, {**NBILL, **(MORE if more else {})})
+    def asm(key, side, c, recipe, lim, item=None, entity=None, **kw):
+        A.cell(side, c, key, entity or am, (item or recipe, lim), recipe=recipe, **kw)
+    asm("gear", E, -11, "iron-gear-wheel", 100)
+    asm("cable", E, -14, "copper-cable", 200)
+    asm("ec", E, -18, "electronic-circuit", 400)
+    A.add("cable_ec1", "inserter", 3, -16, S); A.add("cable_ec2", "inserter", 4, -16, S)
+    asm("red", E, -21, "automation-science-pack", 200)
+    asm("green", E, -24, "logistic-science-pack", 200)
+    asm("eng", E, -30, "engine-unit", 50)
+    A.cell(E, -36, "u1", am, set_recipe=True); A.cell(W, -49, "u2", am, set_recipe=True)
+    if early:
+        for y in (-26, -32, -38, -41, -44, -56): A.pole(2, y)
+        for y in (-10, -16, -22, -28, -34, -40, -45, -51): A.pole(-2, y)
+    if not early:
+        asm("blue", E, -27, "chemical-science-pack", 200)
+        asm("adv", E, -33, "advanced-circuit", 200)
+        asm("adv2", E, -39, "advanced-circuit", 200)
+        asm("lds", E, -42, "low-density-structure", 100)
+        asm("white", E, -45, "space-science-pack", 200)
+        asm("purple", W, -52, "production-science-pack", 200)
+        asm("yellow", W, -55, "utility-science-pack", 200)
+        asm("mil", W, -58, "military-science-pack", 200)
+        asm("frame", E, -57, "flying-robot-frame", 20)
+    for i, c in enumerate((-48, -51, -54)):
+        A.cell(E, c, f"lab{i}", "lab", out=False)
+        if i < (2 if early else 3) and not early or i < 2:
+            A.add(f"lab{i}_h", "inserter", 6, c, W); A.add(f"lab{i}b", "lab", 8, c); 
+            if not early: A.add(f"lab{i}_h2", "inserter", 10, c, W); A.add(f"lab{i}c", "lab", 12, c)
+            A.pole(6, c + 1)
+            if not early: A.pole(10, c + 1)
+    # fluids: the pipes as routed, the machines gated
+    chem = {"w1": (-11, None, False), "w2": (-20, None, False), "c1": (-14, ("coal", 500), True), "c2": (-17, ("coal", 500), True), "s1": (-24, None, False), "r1": (-31, None, False), "pu": (-37, ("processing-unit", 100), True),
+            "b1": (-40, ("battery", 100), True), "p1": (-43, ("plastic-bar", 500), True), "ee": (-46, ("electric-engine-unit", 50), True)}
+    if not early:
+        for l in open(H + "/out/fluids.fkp"):
+            p = l.split()
+            if p[0] != "e": continue
+            x, y = map(int, p[3].split(",")); d = p[4] if p[4] in "NESW" else N; kv = dict(a.split("=") for a in p[4:] if "=" in a and not a.startswith("net="))
+            k = p[1].split("/")[0]
+            if k in chem:
+                c, lim, out = chem[k]; A.cell(W, c, k, p[2], lim, d, out=out, mx=x, pole=k != "r1", **kv)
+                if k == "r1": A.pole(-2, -30)
+            else: s.add(p[1].replace("~", "f_").replace("/", "_"), p[2], x, y, d, **kv)
+        for x, y in ((-10, -26), (-10, -35), (-10, -43)): A.pole(x, y)
+    # the free builders' recipes: u1 on the east poles' red wire, u2 on the west poles'
+    for i, (bill, ux, side) in enumerate(((build1, 13, E), (build2, -9, W))):
+        K2 = A.add(f"UK{i}", "constant-combinator", ux - (1 if i == 0 else -1), -7, N, **const(bill)); D3 = A.add(f"UD{i}", "decider-combinator", ux, -7, N, **WANT)
+        s.net("red", [K2, D3 + ".in"]); A.hubnet.append(D3 + ".in")
+        ps = [p for p in A.poles if s.e[p][1] == (2 if side == E else -2)]
+        if i == 0: ps.append(A.post)
+        else: ps.append(A.pole(-7, -7))
+        s.net("red", [D3 + ".out", f"u{i + 1}"] + ps)
+    # ---- wires: copper, and the hub's stock on green, over every pole
+    poles = [k for k, v in s.e.items() if v[0] == POLE]
+    for sp in (A, B): s.net("copper", sp.poles)
+    s.bridge(A, B)
+    for sp in (A, B): s.net("green", [sp.post] + sp.hubnet + [p for p in sp.poles if p != sp.post])
+    for i, (x, y) in enumerate(((-6, -2), (-6, 2), (6, -2), (6, 2), (-10, -2), (-10, 2))): s.add(f"bay{i}", "cargo-bay", x, y)
+    return s
+
+
+def near(self, x, y, r=8.5):
+    y = -1 - y if self.south else y
+    return list(self.poles)
+
+
+Spine.poles_near = near
+
+
+def bridge(self, A, B):
+    """the two spines' poles are joined past the hub by one pole beside the bays"""
+    k = self.add("mid", POLE, 8, 0); self.w += [("copper", k, a.post) if self.dist(k, a.post) < 9 else exec("raise SystemExit('bridge')") for a in (A, B)]
+    self.net("green", [k, A.post]); self.net("green", [k, B.post])
+
+
+Ship.bridge = bridge
+
+if __name__ == "__main__":
+    st = sys.argv[1] if len(sys.argv) > 1 else "s9"
+    s = ship(int(st[1:])); s.write(st); s.lay_floor(st)
+    b = s.bom(); json.dump(b, open(f"{H}/out/{st}_bom.json", "w"), indent=1)
+    print(st, len(s.e), "pieces", len(s.w), "wires", s.nfloor, "floor"); print(dict(sorted(b.items(), key=lambda t: -t[1])))
