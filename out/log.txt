@@ -9115,3 +9115,56 @@
 48:21:37  bench 0: electronic-circuit -> copper-cable, up to 2210
 48:26:17  quad 1: 4 machines -> electronic-circuit, up to 739
 48:27:37  bench 0: copper-cable -> laser-turret, up to 21
+48:28:57  quad 0: 4 machines -> copper-cable, up to 2210
+48:33:37  bench 0: laser-turret -> electronic-circuit, up to 739
+48:34:57  quad 0: 4 machines -> laser-turret, up to 21
+48:37:37  quad 2: 4 machines -> copper-cable, up to 2210
+48:38:17  quad 1: 4 machines -> repair-pack, up to 43
+48:38:57  quad 2: 4 machines -> electronic-circuit, up to 739
+48:39:37  bench 0: electronic-circuit -> copper-cable, up to 2210
+48:40:57  quad 0: 4 machines -> electronic-circuit, up to 739
+48:42:57  quad 1: 4 machines -> electronic-circuit, up to 659
+48:44:57  quad 2: 4 machines -> laser-turret, up to 21
+48:46:17  bench 0: copper-cable -> electronic-circuit, up to 659
+48:46:57  quad 0: 4 machines -> copper-cable, up to 1970
+48:47:37  quad 0: 4 machines -> copper-cable, up to 1994
+48:48:17  the iron mine wants {'medium-electric-pole': 20, 'laser-turret': 18, 'electric-mining-drill': 32, 'transport-belt': 62}
+48:48:17  quad 0: 4 machines -> electronic-circuit, up to 483
+48:48:17  quad 1: 4 machines -> electronic-circuit, up to 483
+48:48:17  quad 2: 4 machines -> electronic-circuit, up to 483
+48:48:17  bench 0: electronic-circuit -> electronic-circuit, up to 483
+48:58:57  bench 0: electronic-circuit -> electronic-circuit, up to 532
+48:58:57  quad 0: 4 machines -> electronic-circuit, up to 532
+48:58:57  quad 1: 4 machines -> electronic-circuit, up to 532
+48:58:57  quad 2: 4 machines -> electronic-circuit, up to 532
+49:00:17  quad 0: 4 machines -> laser-turret, up to 21
+49:00:17  quad 1: 4 machines -> electric-mining-drill, up to 35
+49:00:17  quad 2: 4 machines -> repair-pack, up to 42
+49:00:17  bench 0: electronic-circuit -> storage-chest, up to 11
+49:01:37  quad 2: 4 machines -> electronic-circuit, up to 449
+49:01:37  bench 0: storage-chest -> medium-electric-pole, up to 22
+49:02:17  bench 0: medium-electric-pole -> laser-turret, up to 21
+49:12:17  quad 0: 4 machines -> iron-gear-wheel, up to 210
+49:12:17  quad 1: 4 machines -> transport-belt, up to 64
+49:12:57  quad 1: 4 machines -> electric-mining-drill, up to 34
+49:14:17  bench 0: laser-turret -> transport-belt, up to 64
+49:16:17  bench 0: transport-belt -> repair-pack, up to 43
+49:22:57  bench 0: repair-pack -> medium-electric-pole, up to 22
+49:23:37  bench 0: medium-electric-pole -> electronic-circuit, up to 389
+49:25:37  quad 2: 4 machines -> laser-turret, up to 21
+49:26:17  quad 0: 4 machines -> electronic-circuit, up to 378
+49:31:37  quad 1: 4 machines -> electronic-circuit, up to 363
+49:35:37  bench 0: electronic-circuit -> transport-belt, up to 64
+49:36:17  bench 0: transport-belt -> electronic-circuit, up to 389
+49:37:37  quad 2: 4 machines -> electronic-circuit, up to 415
+49:38:17  quad 0: 4 machines -> laser-turret, up to 21
+49:43:37  quad 1: 4 machines -> transport-belt, up to 64
+49:44:17  quad 1: 4 machines -> iron-gear-wheel, up to 82
+49:44:57  quad 1: 4 machines -> medium-electric-pole, up to 22
+49:44:57  robots to the ports {'construction-robot': 40}
+49:45:37  robots to the ports {'construction-robot': 40}
+49:46:17  quad 1: 4 machines -> electronic-circuit, up to 443
+49:46:17  robots to the ports {'construction-robot': 22}
+49:48:17  bench 0: electronic-circuit -> iron-gear-wheel, up to 274
+49:48:17  robots to the ports {'construction-robot': 33}
+49:49:37  quad 2: 4 machines -> firearm-magazine, up to 202

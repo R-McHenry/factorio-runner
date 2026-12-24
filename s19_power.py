@@ -39,7 +39,7 @@ def shop(r, w):
     for x, y, p in ((80, 9, None), (70, 0, (75.5, -7.5))):
         k = quad(S, x, y, machine="assembling-machine-2")
         if p: q = S.chain(MP, [(72, -2), (75, -8)])
-    r.lay(S, "two quads"); w.want = {"assembling-machine-2": 7, "fast-inserter": 10, "inserter": 14, "storage-chest": 2, "medium-electric-pole": 4}; w.only = True
+    r.lay(S, "two quads"); w.want = {"assembling-machine-2": 7, "fast-inserter": 10, "inserter": 14, "storage-chest": 10, "medium-electric-pole": 4}; w.only = True
     w.until(lambda: not bill_of_ghosts(r, 64, -9, 88, 15), "two more quads", limit=40 * MIN); quads(w); r.save("s20b")
 def quads(w):
     w.B.Q.plots = [(80, 9), (91, 10), (70, 0)]; w.benches = [0, 100, 101, 102]
@@ -48,8 +48,8 @@ def iron(r, sp, w, g):
     """The eastern iron mine again, and lasers with it: guns alone fell three times. Everything else waits, for without it no plate is made."""
     w.only = True; w.want = {"laser-turret": 18}; g.guns_off = True
     S = Sheet2()
-    for q in ((290, -66), (308, -50), (270, -64)): L = laser_post(r, *q)
-    left = bill_of_ghosts(r, 205, -90, 330, 0); left.pop("_", None); left.pop("gun-turret", 0); w.want = {"electronic-circuit": 200, **left, "repair-pack": 40, "firearm-magazine": 200}; r.say("the iron mine wants", left)
+    if not bill_of_ghosts(r, 205, -90, 330, 0).get("laser-turret"): [laser_post(r, *q) for q in ((290, -66), (308, -50), (270, -64))]
+    left = bill_of_ghosts(r, 205, -90, 330, 0); left.pop("_", None); left.pop("gun-turret", 0); w.want = {"storage-chest": 8, **left, "repair-pack": 40, "firearm-magazine": 200}; r.say("the iron mine wants", left)
     ok = lambda: all(r.stock(k) + sp.trunk().get(k, 0) >= v for k, v in left.items())
     w.until(ok, "parts for the iron mine", limit=150 * MIN, hook=HOOK(g)); g.heal(2700)
     n = sp.trunk().get("gun-turret", 0); crew(r, sp); t = sp.trunk(); sp.load({**left, "gun-turret": n, "firearm-magazine": min(200, r.stock("firearm-magazine")), "rocket": min(600, r.stock("rocket") + t.get("rocket", 0))}, limit=8 * MIN); g.tubes(); sp.bold = 40; r.say("off to the iron mine, rockets", g.rockets(), "health", int(sp.hp()))

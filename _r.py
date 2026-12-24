@@ -1,3 +1,7 @@
 from s19_power import *
-r=Run(log=False); print(r.clock(), hub(r)); print(r.stock("rocket"), {k:r.stock(k) for k in("iron-gear-wheel","copper-cable","electric-mining-drill","laser-turret","military-science-pack","piercing-rounds-magazine","firearm-magazine","space-platform-foundation")}); sp=Spider(r); print(sp.at(), sp.hp(), sp.trunk())
-print(r.lua("local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type={'unit-spawner'},force='enemy',position={285,-60},radius=130}) do o[#o+1]=math.floor(e.position.x)..','..math.floor(e.position.y) end rcon.print(table.concat(o,' ')..' units '..game.surfaces.nauvis.count_entities_filtered{type='unit',force='enemy',position={285,-60},radius=60})"))
+r=Run(log=False); no=power.taken(r,60,-20,110,20)
+S=Sheet2(); n=0
+for x,y in [(86,y) for y in range(8,15)]+[(76,y) for y in range(-6,6)]+[(65,y) for y in range(-5,5)]:
+    if (x,y) not in no and n<8: S.tile("storage-chest",x,y); n+=1
+print(r.stock("storage-chest"), n); r.lay(S,"storage by the benches")
+print(r.lua("local c=game.surfaces.nauvis.find_entities_filtered{name='storage-chest',position={9.5,11.5},radius=.6}[1] c.storage_filter='logistic-robot' rcon.print(serpent.line(c.get_inventory(1).get_contents()))")[:600])

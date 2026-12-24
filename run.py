@@ -212,7 +212,7 @@ local on={_=0} for n,x in pairs(game.forces.player.recipes) do if x.enabled then
         crafts = lambda i: min([need[i] / R.recipe(i)[1]] + [s.st.get(a, 0) / b for a, b in R.recipe(i)[2].items()])
         since = s.__dict__.setdefault("since", {}); now = R.tick
         # patience: a bench keeps what it makes for four minutes while it is still wanted; robots need that long to bring the parts
-        keep = {b: s.B.job[b][0] for b in benches if s.B.job.get(b, (None,))[0] in need and now - since.get(b, -10**9) < 6 * MIN}
+        keep = {b: s.B.job[b][0] for b in benches if s.B.job.get(b, (None,))[0] in need and now - since.get(b, -10**9) < 12 * MIN}
         for b, i in keep.items(): s.limit(b, i, need)
         free = [b for b in benches if b not in keep]
         if not cand or not free: return need
