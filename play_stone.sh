@@ -6,7 +6,7 @@ d() { python challenge/drive.py $f "$@" research=challenge/research_all.txt | ta
 B="pipe=60"; have() { python -m fk game --sim --folder .game/$f --file challenge/lua/have.lua go $1; }
 say bricks; g bill.lua u=1 $B productivity-module=8 productivity-module-2=6; d 30 20m until=productivity-module-2:4
 g smelt.lua go n=2 bricks=9999 modules=productivity-module-2; g bill.lua ring=S stone=30; g bill.lua u=1 $B
-for k in $(seq 60); do d 0.17 10m >/dev/null; [ "$(have stone)" -le 780 ] && break; done; g smelt.lua go steel=1 n=2; g bill.lua ring=S stone=0; have stone; have stone-brick
+for k in $(seq 60); do d 0.17 10m >/dev/null; [ "$(have stone)" -le 780 ] && break; done; g bill.lua ring=S stone=0; d 0.17 10m; g smelt.lua go steel=1 n=2; have stone; have stone-brick
 say "packs of stone"; g bill.lua u=1 $B stone-wall=20 grenade=10 piercing-rounds-magazine=10 iron-stick=60; g bill.lua u=2 rail=20 electric-furnace=1 productivity-module=4 transport-belt=30 inserter=20 firearm-magazine=20
 g bill.lua ring=N stone=24 iron-stick=24 rail=30 stone-brick=18 stone-wall=8 grenade=8 >/dev/null; g limit.lua go military-science-pack=1000 production-science-pack=1000 >/dev/null
 # walls stop when the bricks left are what the purple packs' furnaces want
