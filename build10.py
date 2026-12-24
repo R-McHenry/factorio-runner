@@ -85,3 +85,6 @@ g = 'mil'      # military packs, for the damage studies: the ship's guns spend a
 cell(g, 106, -57, 'piercing-rounds-magazine', 'piercing-rounds-magazine', 400, firearm_magazine=100, steel_plate=50, copper_plate=50); cell(g, 114, -57, 'grenade', 'grenade', 100, coal=100, iron_plate=100)
 cell(g, 106, -62, 'stone-wall', 'stone-wall', 200, stone_brick=100); cell(g, 114, -62, 'military-science-pack', 'military-science-pack', 1000, piercing_rounds_magazine=20, grenade=20, stone_wall=40)
 W.autopole(g); W.connect(g); trim(g)
+g = 'pipes2'
+cell(g, 96, -56, 'pipe', 'pipe', 1000, hnd='inserter', iron_plate=200)
+W.autopole(g); W.connect(g); trim(g)

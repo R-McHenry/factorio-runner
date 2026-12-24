@@ -1,0 +1,11 @@
+fkp 3 pipes2
+w 0 copper iron2/3976 pipes2/5086
+w 0 copper iron2/3978 pipes2/5086
+e iron2/3976 medium-electric-pole 105,-53
+e iron2/3978 medium-electric-pole 97,-51
+e pipes2/5081 requester-chest 96,-56 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e pipes2/5082 inserter 97,-56 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e pipes2/5083 assembling-machine-2 99,-56 recipe=pipe
+e pipes2/5084 inserter 101,-56 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"pipe","type":"item"}}'
+e pipes2/5085 passive-provider-chest 102,-56
+e pipes2/5086 medium-electric-pole 98,-53
