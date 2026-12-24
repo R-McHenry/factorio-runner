@@ -576,3 +576,7 @@ def cu_home():
 RING7=[(6,-222),(44,-224),(48,-200),(8,-196),(21,-180),(21,-150),(28,-118),(-4,-150),(26,-92)]
 S28=[lambda:(north(1)(),w.poles(SP)),lambda:(north(2)(),w.poles(SP)),lambda:(north(3)(),w.poles(SP)),lambda:(cu_mine(),w.poles(SP)),cu_home,lambda:stands('guns7',RING7)]
 PRE.append(S28)
+def cu_last():
+    w.begin('cu_last'); w.put('electric-mining-drill',-38,35,E)
+S29=[lambda:(cu_last(),w.poles(SP))]
+PRE.append(S29)
