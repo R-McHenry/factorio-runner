@@ -351,6 +351,12 @@ f.write()
 f = site.layer("brick")
 f.add("inserter", -11, -51, "W"); f.add("electric-furnace", -9, -51); f.add("inserter", -9, -53, "S", **below("stone-brick", 1000)); f.add("passive-provider-chest", -9, -54); f.pole(-11, -53)
 f.write()
+# -- 17c: chests of our own
+site.free(-26, 4, -18, 12)
+f = site.layer("mall5")
+f.quad(-22, 8, {"N": ("passive-provider-chest", 20), "E": ("steel-chest", 10), "S": ("solar-panel", 60), "W": ("storage-chest", 12)},
+       {"steel-plate": 60, "advanced-circuit": 20, "steel-chest": 10, "electronic-circuit": 60, "copper-plate": 40}, asm="assembling-machine-2")
+f.write()
 # -- 18: the bench that makes the silo, the pad and the platform
 site.free(-26, 4, -18, 12)
 f = site.layer("qsilo")
