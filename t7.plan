@@ -24,7 +24,7 @@ on keep repeat 20s when alert no-research do research chemical-science-pack adva
   paste out/works.fkp @0,0 ghosts
   paste out/chem2.fkp @0,0 ghosts
   paste out/concrete.fkp @0,0 ghosts
-  when made stone-furnace >= 215
+  when made stone-furnace >= 225
   recipe @17,46 assembling-machine-2 steel-chest
   carry steel-plate 160 in @14,46 --name iron-chest
   when made steel-chest >= 20
@@ -36,6 +36,10 @@ on keep repeat 20s when alert no-research do research chemical-science-pack adva
   carry advanced-circuit 20 in @14,47 --name iron-chest
   when made passive-provider-chest >= 20
   paste passive-provider-chest @19,40
+  when made passive-provider-chest >= 20 and have wood >= 40
+  recipe @17,46 assembling-machine-2 small-electric-pole
+  carry wood 40 in @14,45 --name iron-chest
+  carry copper-cable 40 in @14,46 --name iron-chest
   when ghosts <= 0
   save works
   stop
