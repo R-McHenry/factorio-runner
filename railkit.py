@@ -22,6 +22,8 @@ class Sheet:
     def __init__(s): s.e = {}; s.wires = []; s.trains = []
     def put(s, name, x, y, d=0, **kw):
         k = (name, x, y, d % 16)
+        if name == "rail-signal" and ("rail-chain-signal", x, y, d % 16) in s.e: return k      # where two modules meet the chain signal stays
+        if name == "rail-chain-signal": s.e.pop(("rail-signal", x, y, d % 16), None)
         s.e.setdefault(k, {}).update(kw); return k
     def merge(s, o):
         for k, v in o.e.items(): s.e.setdefault(k, {}).update(v)
@@ -99,9 +101,9 @@ def layby(t, k=1, side=1, length=TRAIN + 1, names=(), stop_kw=None):
         b = t.copy(); shift(b, side, i + 1)
         off = ramp - (6 + 8 * (i + 1))
         b.fwd(off + 2); b.signal(); b.fwd(plat - 4)
-        b.signal(chain=True); noses.append((b.x, b.y, b.h))
+        noses.append((b.x, b.y, b.h))
         if i < len(names) and names[i]: b.stop(names[i], **(stop_kw or {}))
-        b.fwd(off + 2); shift(b, -side, i + 1)
+        b.fwd(2); b.signal(chain=True); b.fwd(off); shift(b, -side, i + 1)
     main.fwd(ramp + 2); main.signal(); main.fwd(plat - 4); main.signal(chain=True); main.fwd(ramp + 2); main.signal()
     t.x, t.y = main.x, main.y
     return noses
@@ -111,3 +113,118 @@ def back(t, other):
     dx, dy = unit(t.h); n = (other[0] - t.x) * dx + (other[1] - t.y) * dy
     assert n >= 0 and abs((other[0] - t.x) * dy) + abs((other[1] - t.y) * dx) < .01, (t, other)
     return t.fwd(int(n))
+
+def loop(out, n_after=0):
+    """Turns the outgoing lane round to the left and brings it back 4 tiles to its left. Returns the turtle on the incoming lane."""
+    t = out.copy(); shift(t, 1, 3); t.left(4); t.fwd(2); t.left(4); shift(t, -1, 3)
+    return t
+
+def tee(s, x, y, h=4):
+    """Junction on a main line running along h whose outgoing lane enters at (x, y); the branch leaves to the right.
+    Returns dict of turtles: 'on' (main outgoing leaves), 'back' (main incoming leaves, at the near end),
+    'branch' (branch outgoing leaves) and points where the other lanes must arrive: 'in_far', 'in_branch' (x, y, h)."""
+    f, r = unit(h), unit(h + 4)
+    P = lambda a, b: (x + f[0] * a + r[0] * b, y + f[1] * a + r[1] * b)
+    def T(a, b, hh): return Turtle(s, *P(a, b), (h + hh) % 16)
+    on = T(0, 0, 0).signal(chain=True); on.fwd(30); on.signal()
+    west = T(30, -4, 8).signal(chain=True); west.fwd(30); west.signal()
+    b = T(0, 0, 0); b.right(4); b.signal()
+    T(26, -4, 8).left(4).fwd(4)
+    n = T(17, 13, -4).signal(chain=True); n.copy().right(4)
+    n.copy().fwd(4).left(4)
+    return dict(on=on, back=west, branch=b, in_far=(*P(30, -4), (h + 8) % 16), in_branch=(*P(17, 13), (h - 4) % 16))
+
+# ---- stations: everything stands on the outer (right-hand) side of an outermost stopping track
+LOAD, DEPOT = "Load", "Depot"
+def drop_name(item): return f"Drop [item={item}]"
+STACK = {"iron-ore": 50, "copper-ore": 50, "coal": 50, "stone": 50, "iron-plate": 100, "copper-plate": 100, "steel-plate": 100}
+def trainload(item): return STACK.get(item, 100) * 40 * (CARS - 1)
+
+class Frame:
+    """Local places beside a nose: a tiles back from the nose, b tiles to the right of the track's middle (tile centres)."""
+    def __init__(s, sheet, nose): s.s = sheet; s.x, s.y, s.h = nose; s.f = unit(s.h); s.r = unit(s.h + 4)
+    def at(s, a, b): return s.x - s.f[0] * a + s.r[0] * b, s.y - s.f[1] * a + s.r[1] * b
+    def put(s, name, a, b, d=0, **kw): return s.s.put(name, *s.at(a, b), (s.h + d) % 16, **kw)
+
+RED, GREEN, OUT_RED, OUT_GREEN, COPPER = 1, 2, 3, 4, 5
+def sig(n): return {"type": "virtual", "name": n} if n.startswith("signal-") else {"type": "item", "name": n}
+def arith(a, op, b, out, a_nets=None, b_nets=None):
+    c = {"operation": op, "output_signal": sig(out)}
+    c["first_signal" if isinstance(a, str) else "first_constant"] = sig(a) if isinstance(a, str) else a
+    c["second_signal" if isinstance(b, str) else "second_constant"] = sig(b) if isinstance(b, str) else b
+    if a_nets: c["first_signal_networks"] = {"red": "r" in a_nets, "green": "g" in a_nets}
+    if b_nets: c["second_signal_networks"] = {"red": "r" in b_nets, "green": "g" in b_nets}
+    return {"control_behavior": {"arithmetic_conditions": c}}
+def decide(sign, take):
+    """L on red compared with L on green; passes on the L of one wire."""
+    L = sig("signal-L"); one = lambda r: {"red": r, "green": not r}
+    return {"control_behavior": {"decider_conditions": {"conditions": [{"first_signal": L, "second_signal": L, "comparator": sign, "first_signal_networks": one(True), "second_signal_networks": one(False)}],
+            "outputs": [{"signal": L, "copy_count_from_input": True, "networks": one(take == "r")}]}}}
+def const(**items):
+    return {"control_behavior": {"sections": {"sections": [{"index": 1, "filters": [{"index": i + 1, "type": "item" if not k.startswith("signal") else "virtual", "name": k, "quality": "normal", "comparator": "=", "count": n} for i, (k, n) in enumerate(items.items())]}]}}}
+
+def station(s, nose, item, kind, hand="fast-inserter", chest="steel-chest", belt="transport-belt", belt_dir=0, pole="medium-electric-pole", keep=1, limit=None, radar=True):
+    """kind 'load': belt -> hands -> chests -> hands -> wagons, open when a full train waits here AND somebody wants one.
+    kind 'drop': the way back, and tells the radars how many trains it can still take.
+    belt_dir 0: the belt runs the way the train faces; 8: against it. Rows: 1.5 hand, 2.5 chest, 3.5 hand, 4.5 belt.
+    Returns the belt's two ends (first, last) as game positions."""
+    F = Frame(s, nose); TL = trainload(item)
+    inward, outward = (12, 4) if kind == "load" else (4, 12)      # an inserter's direction is the side it picks from
+    chests = []
+    for w in range(CARS - 1):
+        for c in range(6):
+            a = 7.5 + 7 * w + c
+            # the direction names where the hand picks: load picks from the right (4), drop from the left (12)
+            F.put(hand, a, 1.5, 4 if kind == "load" else 12); F.put(hand, a, 3.5, 4 if kind == "load" else 12)
+            chests.append(F.put(chest, a, 2.5) if chest else None)
+    s_chests = []
+    for k in chests:                                              # chests have no direction
+        v = s.e.pop(k); s_chests.append(s.put(k[0], k[1], k[2], 0, **v))
+    poles = [F.put(pole, 6.5 + 7 * i, 2.5) for i in range(CARS)]
+    poles = [s.put(p[0], p[1], p[2], 0, **s.e.pop(p)) for p in poles]
+    for a, b in zip(poles, poles[1:]): s.wires.append((a, COPPER, b, COPPER))
+    ends = []
+    cells = [7.5 + i for i in range(7 * (CARS - 1) - 1)]
+    for a in (reversed(cells) if belt_dir == 0 else cells): F.put(belt, a, 4.5, belt_dir); ends.append(F.at(a, 4.5))
+    W = s.wires
+    for a, b in zip(s_chests, s_chests[1:]): W.append((a, GREEN, b, GREEN))
+    # the cabinet beside the locomotive: combinators in a row at 4..5 to the right, the radar behind them
+    st = Turtle(s, *nose).stop(LOAD if kind == "load" else drop_name(item), control_behavior={"set_trains_limit": True, "trains_limit_signal": sig("signal-L"), "read_trains_count": True, "trains_count_signal": sig("signal-T")}, manual_trains_limit=1)
+    def comb(i, name, **kw): return F.put(name, .5 + i, 5, 4, **kw)      # input on the track's side
+    cab = F.put(pole, 5.5, 3.5); cab = s.put(cab[0], cab[1], cab[2], 0, **s.e.pop(cab)); W.append((cab, COPPER, poles[0], COPPER))
+    A, D = "arithmetic-combinator", "decider-combinator"
+    count = comb(0, A, **arith("signal-T", "*", -1, item))              # trains bound for here are no longer wanted elsewhere
+    W.append((st, GREEN, count, GREEN))
+    if kind == "drop":
+        K = keep * TL
+        k = F.put("constant-combinator", 4.5, 3.5, 0, **const(**{item: -K})); W.append((s_chests[0], GREEN, k, GREEN))
+        want = comb(1, A, **arith(item, "/", -TL, item)); lim = comb(2, A, **arith(item, "/", -TL, "signal-L"))
+        W += [(k, GREEN, lim, GREEN), (lim, GREEN, want, GREEN), (want, OUT_RED, count, OUT_RED), (lim, OUT_GREEN, st, GREEN)]
+    else:
+        have = comb(4, A, **arith(item, "/", TL, "signal-L"))
+        wish = comb(1, A, **arith(item, "+", "signal-T", "signal-L", "r", "g"))
+        d1 = comb(2, D, **decide("<", "r")); d2 = comb(3, D, **decide("≥", "g"))
+        W += [(s_chests[0], GREEN, have, GREEN), (count, GREEN, wish, GREEN), (count, OUT_RED, wish, RED),
+              (wish, OUT_RED, d1, RED), (d1, RED, d2, RED), (have, OUT_GREEN, d2, GREEN), (d2, GREEN, d1, GREEN), (d1, OUT_GREEN, d2, OUT_GREEN), (d1, OUT_GREEN, st, GREEN)]
+    if radar:
+        r = F.put("radar", 1.5, 8.5); r = s.put("radar", r[1], r[2], 0, **s.e.pop(r)); W.append((r, RED, count, OUT_RED))
+    return ends[0], ends[-1]
+
+# ---- the one schedule every cargo train has
+PARAM = "signal-item-parameter"
+def cargo_schedule(group="Cargo"):
+    return {"group": group, "records": [
+        {"station": LOAD, "wait_conditions": [{"compare_type": "or", "type": "full"}]},
+        {"station": DEPOT, "wait_conditions": [{"compare_type": "or", "type": "inactivity", "ticks": 120}]}],
+        "interrupts": [{"name": "Deliver", "conditions": [{"compare_type": "or", "type": "item_count", "condition": {"first_signal": sig(PARAM), "comparator": ">", "constant": 0}}],
+                        "targets": [{"station": f"Drop [virtual-signal={PARAM}]", "wait_conditions": [{"compare_type": "or", "type": "empty"}]}], "inside_interrupt": False}]}
+
+def train(s, nose, schedule=None, fuel="coal", fuel_n=20):
+    """A train standing with its nose at the rail end, given as (x, y, h). Rolling stock centres are 7 apart."""
+    x, y, h = nose; f = unit(h); ids = []
+    for i in range(CARS):
+        a = 3 + 7 * i; name = "locomotive" if i == 0 else "cargo-wagon"
+        kw = {"orientation": h / 16}
+        if i == 0: kw["items"] = [{"id": {"name": fuel}, "items": {"in_inventory": [{"inventory": 1, "stack": 0, "count": fuel_n}]}}]
+        ids.append(s.put(name, x - f[0] * a, y - f[1] * a, 0, **kw))
+    s.trains.append(([ids[0]], schedule or cargo_schedule())); return ids
