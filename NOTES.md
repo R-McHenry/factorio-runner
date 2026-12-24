@@ -46,13 +46,21 @@ recipes and research. No item is made by script. No bench game has given the run
 | 22:46 | the south was broken into (24 furnaces, 6 labs, 21 guns, the poles of two ports); mended in five minutes of game |
 | 22:46 | the kit's 50 logistic robots taken out of the first port: none was ever used, none is in a port now |
 
-The run went back to a save four times where a play had gone wrong (b14 after the first raids, b18 when the iron stopped, b20/b21 around the ore belt): the clock is that of
-the line that was kept.
+| 27:43 | northern copper field: ore home over 200 cells; for a while the north was a robot network of its own, fed over one long hand |
+| 29:49 | first laser turrets: the nests by the copper, which 200 guns had not dented, gone in one minute by 12 lasers |
+| 30:25 | the southern nests (11) swept by lasers in two and a half minutes |
+| 30:35 | cargo landing pad; **1,600 white packs down from Alder** (4,800 lay aboard) |
+| ~30:55 | **thrusters researched** (500 of each pack, white among them) |
+| 31:01 | **second platform, "Magpie", founded**: it becomes the ship |
+| 32:25 | steam plant on surplus gas (chemical plant, solid fuel, belt, 7 boilers, 14 engines, 12.6 MW): the reactor's cells were nearly gone |
+| 33:58 | first rocket of floor up to Magpie, eight more to come |
+
+The run goes back to a save whenever a play fails (about a dozen times by now, mostly around the copper field and its nests): the clock is that of the line that was kept.
 
 ## Drawn or tried only, not in the real run
-- `ship.py ship()`: a ship of 508 floor tiles, 9 guns, 2 thrusters, its fuel and rounds made aboard. On the free bench (items by script there) it flew Nauvis to Vulcanus
-  in 140 s with nothing hurt, on 300 magazines, at this run's own gun bonuses. The real one needs about 15 rockets.
-- The landing pad (white packs down to the labs) was tried on the bench and works.
+- `ship.py ship()`: 508 floor tiles, 9 guns, 2 thrusters, fuel and rounds made aboard. On the free bench (items by script there) it flew Nauvis to Vulcanus in 140 s unhurt,
+  526 magazines of 1,000 spent. It cannot stay: the orbit of Vulcanus costs 30 magazines a minute and it makes 9. Two bench ships that waited there were torn apart on
+  the way home. So: a full hold, there and straight back. A rocket of 1,000 iron plates is worth 250 magazines aboard, a rocket of magazines only 100.
 
 ## What went wrong, and what it was
 - A platform refuses the floor tile that would close a ring round empty space, for ever and without a word: `Deck.solid` fills the holes.
@@ -70,3 +78,9 @@ the line that was kept.
 - Red circuits drained into a chest and blue science starved for an hour: chests on a belt need a bar.
 - A chest outside every port's 25 cells of logistic range does not exist for the robots, though they built it: 60 electric engines lay unseen for an hour.
 - Home's iron ore is nearly gone at hour 11 (53,000 left of 279,000).
+- Firearm rounds against medium biters do next to nothing (armour takes 4 of each hit). Evolution 0.45 was the moment to change to lasers (`lasers.py`: four round a small
+  pole, the wire laid and checked before the turrets). 12 copper and 20 circuits each, no rounds to carry.
+- **Robots fly straight.** A chest in the east and a site in the north meant every trip crossed the nests: some 240 robots died before that was understood. A separate network
+  behind the danger, fed by one inserter across the border, cured it.
+- Robots with felled wood and no storage chest in their network hang in the air for ever.
+- A small pole takes five wires. A line begun at a full pole joins nothing and says nothing.
