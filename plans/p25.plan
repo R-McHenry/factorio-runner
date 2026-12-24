@@ -1,11 +1,46 @@
-# (goes on from p24, the ship over Vulcanus, saved as s24a) the landing as the bench tried it: calcite post, rocks, the works at the tungsten field, the foundry chain
-from s24a
+# (goes on from s24x, before the first departure at 43h24m, which cost the ship its panels and half its guns: that hour is played again with a pump that caps the ship at 60 km/s)
+# the landing as the bench tried it: calcite post, rocks, the works at the tungsten field, the foundry chain
+from s24x
 on keepc repeat 30s when alert no-research do research worker-robots-speed-3 worker-robots-speed-4 toolbelt laser
 on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
 on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48,-40 --name steel-chest
 [
-  game --file spider.lua drop platform=ship x=152 y=94 construction-robot=10 electric-mining-drill=4 solar-panel=6 medium-electric-pole=5 steel-chest=3 inserter=0
+  request @33,-4 requester-chest iron-plate=60 iron-gear-wheel=60 electronic-circuit=100 steel-plate=100 pipe=60 iron-stick=60 copper-cable=60 copper-plate=40 advanced-circuit=60 stone-brick=20 assembling-machine-1=4 flying-robot-frame=6 steel-chest=4 inserter=10 processing-unit=10 battery=10 electric-engine-unit=10 low-density-structure=10 engine-unit=4
+  swap R4 S job_pump
+  paste out/padstore.fkp @0,0 ghosts
+  game --file lua/padmags.lua x=1
+  at +2m
+  game --file lua/shipclear.lua step=1
+  at +5m
+  game --file lua/shipclear.lua step=2
+  when have pump >= 1
+  game --file lua/shipmags.lua keep=1600
+  game --file lua/ask.lua hub=ship pump=1 electric-mining-drill=13
+  at +10m
+  game --file lua/shippump.lua step=1
+  at +3m
+  game --file lua/shippump.lua step=2
+  at +3m
+  game --file lua/shippump.lua step=3 max=60
+  game --file lua/ask.lua hub=ship
+  at +50m
+  game --file lua/shipwatch.lua x=1
+  save s25go
+  game --file platform.lua go name=ship to=vulcanus
+  at +5m
+  game --file lua/shipwatch.lua x=1
+  save s25arr
+  game --file spider.lua drop platform=ship x=152 y=94 construction-robot=10 electric-mining-drill=4 solar-panel=6 medium-electric-pole=5 steel-chest=3
+  game --file spider.lua drop platform=ship x=-88 y=-226 spiders=0 cargo-landing-pad=1 roboport=2 storage-chest=4 medium-electric-pole=35 requester-chest=1 inserter=1 construction-robot=20 logistic-robot=30
+  game --file spider.lua drop platform=ship x=-86 y=-229 spiders=0 solar-panel=43 offshore-pump=1 pipe=50
+  game --file spider.lua drop platform=ship x=-92 y=-226 spiders=0 steel-plate=300 electronic-circuit=200 refined-concrete=120 advanced-circuit=70 electric-engine-unit=70 lubricant-barrel=4
+  game --file spider.lua drop platform=ship x=-96 y=-226 spiders=0 sulfuric-acid-barrel=60 requester-chest=8 passive-provider-chest=14 pipe-to-ground=2 underground-belt=2
+  game --file spider.lua drop platform=ship x=-100 y=-226 spiders=0 carbon=500
+  game --file spider.lua drop platform=ship x=-92 y=-229 spiders=0 carbon=300 inserter=35 fast-inserter=4 transport-belt=30
+  game --file spider.lua drop platform=ship x=-96 y=-229 spiders=0 assembling-machine-2=6 electric-mining-drill=9
+  game --file lua/hub.lua surface=platform-2
   at +1m
+  game --file platform.lua go name=ship to=nauvis
   game --file spider.lua deploy surface=vulcanus x=152 y=94 radius=6 label=vspider
   at +5s
   at +20s
@@ -30,13 +65,11 @@ on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48
   paste out/v_calcite.fkp @0,0 ghosts on vulcanus
   at +1m
   game --file lua/spider.lua
-  game --file spider.lua drop platform=ship x=-88 y=-226 spiders=0 cargo-landing-pad=1 roboport=2 storage-chest=4 medium-electric-pole=35 requester-chest=1 inserter=1 construction-robot=20 logistic-robot=30
-  game --file spider.lua drop platform=ship x=-86 y=-229 spiders=0 solar-panel=43 offshore-pump=1 pipe=50
   game --file spider.lua go 153,93 -25,-115 -25,-149 -29,-181 -88,-230 unit=vspider
   at +3m
   game --file lua/spider.lua
   when arrived vspider
-  game --file spider.lua empty x=-88 y=-226 radius=9 unit=vspider
+  game --file spider.lua empty x=-92 y=-227 radius=14 unit=vspider
   at +1m
   paste out/v_base.fkp @0,0 ghosts on vulcanus
   paste out/v_solar.fkp @0,0 ghosts on vulcanus
@@ -51,9 +84,8 @@ on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48
   game --file spider.lua go -92,-222 unit=vspider
   at +2m
   game --file lua/vst.lua surface=vulcanus
-  request @-96,-246 cargo-landing-pad steel-plate=300 electronic-circuit=200 refined-concrete=120 advanced-circuit=70 electric-engine-unit=70 lubricant-barrel=4 sulfuric-acid-barrel=60 carbon=900 requester-chest=8 passive-provider-chest=14 inserter=30 fast-inserter=4 transport-belt=12 underground-belt=2 pipe-to-ground=2 assembling-machine-2=6 electric-mining-drill=4 medium-electric-pole=12 on vulcanus
   game --file spider.lua requests construction-robot=10 trash=yes unit=vspider
-  at +1m
+  at +4m
   paste out/v_lava.fkp @0,0 ghosts on vulcanus
   paste out/v_melt.fkp @0,0 ghosts on vulcanus
   paste out/v_carbide.fkp @0,0 ghosts on vulcanus

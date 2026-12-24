@@ -80,3 +80,5 @@ W.autopole(g); W.connect(g); W.flush()
 p = os.path.join(HERE, 'out', 'utility.fkp'); L = [l for l in open(p) if 'oil2/' not in l]; open(p, 'w').writelines(L)
 W.variants['padstore'] = ['fkp 3 padstore'] + [f'e ps{i} storage-chest {x},{y}' for i, (x, y) in enumerate(((50, -73), (50, -72), (51, -73), (51, -72)))]
 W.flush()
+job('job_pump', R4, 'S', 'pump', 2, mach=A2)
+W.flush()

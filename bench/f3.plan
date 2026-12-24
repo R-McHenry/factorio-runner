@@ -1,0 +1,50 @@
+# bench: the real ship's flight with a pump that caps its speed at 60
+from s24x
+[ paste ../out/padstore.fkp @0,0 ghosts
+  game --file ../lua/padmags.lua x=1
+  at +2m
+  game --file ../lua/shipclear.lua step=1
+  at +5m
+  game --file ../lua/shipclear.lua step=2
+  game --file pumpin.lua
+  game --file ../lua/shippump.lua step=1
+  at +2m
+  game --file ../lua/shippump.lua step=2
+  at +2m
+  game --file ../lua/shippump.lua step=3 max=60
+  at +6m
+  game --file platform.lua go name=ship to=vulcanus
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+  at +1m
+  game --file ../lua/shipwatch.lua x=1
+]
+end +35m
