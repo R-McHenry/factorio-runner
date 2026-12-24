@@ -113,280 +113,283 @@ w 109 red ship/Nsrc3 ship/Nsrc4
 w 110 red ship/Nsrc2 ship/Nsrc3
 w 111 red ship/Nsrc1 ship/Nsrc2
 w 112 red ship/Nsrc0 ship/Nsrc1
-w 113 red ship/UD0.in ship/UK0
-w 114 red ship/Npole10_m7 ship/UD0.out
-w 115 red ship/Npole2_m10 ship/Npole10_m7
-w 116 red ship/Npole2_m10 ship/Npole2_m13
-w 117 red ship/Npole2_m13 ship/Npole2_m17
-w 118 red ship/Npole2_m17 ship/Npole2_m20
-w 119 red ship/Npole2_m20 ship/Npole2_m23
-w 120 red ship/Npole2_m23 ship/Npole2_m26
-w 121 red ship/Npole2_m26 ship/Npole2_m29
-w 122 red ship/Npole2_m29 ship/Npole2_m32
-w 123 red ship/Npole2_m32 ship/Npole2_m35
-w 124 red ship/Npole2_m35 ship/u1
-w 125 red ship/Npole2_m38 ship/u1
-w 126 red ship/Npole2_m38 ship/Npole2_m41
-w 127 red ship/Npole2_m41 ship/Npole2_m44
-w 128 red ship/Npole2_m44 ship/Npole2_m47
-w 129 red ship/Npole2_m47 ship/Npole2_m50
-w 130 red ship/Npole2_m50 ship/Npole2_m53
-w 131 red ship/Npole2_m53 ship/Npole2_m56
-w 132 red ship/UD1.in ship/UK1
-w 133 red ship/Npolem7_m7 ship/UD1.out
-w 134 red ship/Npolem2_m10 ship/Npolem7_m7
-w 135 red ship/Npolem2_m10 ship/Npolem2_m13
-w 136 red ship/Npolem2_m13 ship/Npolem2_m16
-w 137 red ship/Npolem2_m16 ship/Npolem2_m19
-w 138 red ship/Npolem2_m19 ship/Npolem2_m23
-w 139 red ship/Npolem2_m23 ship/Npolem2_m30
-w 140 red ship/Npolem2_m30 ship/Npolem2_m36
-w 141 red ship/Npolem2_m36 ship/Npolem2_m39
-w 142 red ship/Npolem2_m39 ship/Npolem2_m42
-w 143 red ship/Npolem2_m42 ship/Npolem2_m45
-w 144 red ship/Npolem2_m45 ship/Npolem2_m48
-w 145 red ship/Npolem2_m48 ship/u2
-w 146 red ship/Npolem2_m51 ship/u2
-w 147 red ship/Npolem2_m51 ship/Npolem2_m54
-w 148 red ship/Npolem2_m54 ship/Npolem2_m57
-w 149 red ship/OVD.in ship/OVK
-w 150 red ship/OVD.out ship/over1
-w 151 red ship/over0 ship/over1
-w 152 copper ship/Npole2_m10 ship/Npole10_m7
-w 153 copper ship/Npole2_m10 ship/Npole2_m13
-w 154 copper ship/Npole2_m13 ship/Npole2_m17
-w 155 copper ship/Npole2_m17 ship/Npole2_m20
-w 156 copper ship/Npole2_m20 ship/Npole2_m23
-w 157 copper ship/Npole2_m23 ship/Npole2_m26
-w 158 copper ship/Npole2_m26 ship/Npole2_m29
-w 159 copper ship/Npole2_m29 ship/Npole2_m32
-w 160 copper ship/Npole2_m32 ship/Npole2_m35
-w 161 copper ship/Npole2_m35 ship/Npole2_m38
-w 162 copper ship/Npole2_m38 ship/Npole2_m41
-w 163 copper ship/Npole2_m41 ship/Npole2_m44
-w 164 copper ship/Npole2_m44 ship/Npole2_m47
-w 165 copper ship/Npole2_m47 ship/Npole2_m50
-w 166 copper ship/Npole2_m50 ship/Npole2_m53
-w 167 copper ship/Npole2_m53 ship/Npole2_m56
-w 168 copper ship/Npole2_m47 ship/Npole6_m47
-w 169 copper ship/Npole6_m47 ship/Npole6_m50
-w 170 copper ship/Npole6_m50 ship/Npole6_m53
-w 171 copper ship/Npole6_m47 ship/Npole10_m47
-w 172 copper ship/Npole10_m47 ship/Npole10_m50
-w 173 copper ship/Npole10_m50 ship/Npole10_m53
-w 174 copper ship/Npole2_m13 ship/Npolem2_m13
-w 175 copper ship/Npolem2_m13 ship/Npolem2_m16
-w 176 copper ship/Npolem2_m10 ship/Npolem2_m13
-w 177 copper ship/Npolem2_m16 ship/Npolem2_m19
-w 178 copper ship/Npole2_m23 ship/Npolem2_m23
-w 179 copper ship/Npole2_m47 ship/Npolem2_m48
-w 180 copper ship/Npolem2_m48 ship/Npolem2_m51
-w 181 copper ship/Npolem2_m51 ship/Npolem2_m54
-w 182 copper ship/Npolem2_m54 ship/Npolem2_m57
-w 183 copper ship/Npolem2_m45 ship/Npolem2_m48
-w 184 copper ship/Npolem2_m42 ship/Npolem2_m45
-w 185 copper ship/Npolem2_m39 ship/Npolem2_m42
-w 186 copper ship/Npolem2_m36 ship/Npolem2_m39
-w 187 copper ship/Npole2_m29 ship/Npolem2_m30
-w 188 copper ship/Npolem2_m10 ship/Npolem7_m7
-w 189 copper ship/Npolem2_m36 ship/Npolem10_m35
-w 190 copper ship/Npolem10_m35 ship/Npolem10_m43
-w 191 copper ship/Npolem2_m23 ship/Npolem10_m26
-w 192 copper ship/Spole10_m7 ship/Spole16_m5
-w 193 copper ship/Spole16_0 ship/Spole16_m5
-w 194 copper ship/Spole16_0 ship/Spole16_5
-w 195 copper ship/Spole16_5 ship/Spole16_10
-w 196 copper ship/Spole16_10 ship/Spole16_15
-w 197 copper ship/Spole16_15 ship/Spole16_20
-w 198 copper ship/Spole16_20 ship/Spole16_25
-w 199 copper ship/Spole16_25 ship/Spole16_30
-w 200 copper ship/Spole16_30 ship/Spole16_35
-w 201 copper ship/Spole16_m5 ship/Spole16_m10
-w 202 copper ship/Spole16_m10 ship/Spole16_m15
-w 203 copper ship/Spole12_m16 ship/Spole16_m15
-w 204 copper ship/Spole7_m16 ship/Spole12_m16
-w 205 copper ship/Spole2_m16 ship/Spole7_m16
-w 206 copper ship/Spole2_m16 ship/Spolem2_m16
-w 207 copper ship/Spolem2_m16 ship/Spolem7_m16
-w 208 copper ship/Spolem7_m16 ship/Spolem12_m16
-w 209 copper ship/Spolem12_m16 ship/Spolem16_m15
-w 210 copper ship/Spolem16_m10 ship/Spolem16_m15
-w 211 copper ship/Spolem16_m5 ship/Spolem16_m10
-w 212 copper ship/Spolem16_0 ship/Spolem16_m5
-w 213 copper ship/Spolem16_0 ship/Spolem16_5
-w 214 copper ship/Spolem16_5 ship/Spolem16_10
-w 215 copper ship/Spolem16_10 ship/Spolem16_15
-w 216 copper ship/Spolem2_m10 ship/Spolem2_m16
-w 217 copper ship/Spole2_m10 ship/Spolem2_m10
-w 218 copper ship/Spolem2_m16 ship/Spolem2_m22
-w 219 copper ship/Spole2_m22 ship/Spolem2_m22
-w 220 copper ship/Spolem2_m22 ship/Spolem7_m23
-w 221 copper ship/Spolem7_m23 ship/Spolem12_m23
-w 222 copper ship/Spolem12_m23 ship/Spolem16_m25
-w 223 copper ship/Spole2_m22 ship/Spole7_m23
-w 224 copper ship/Spole7_m23 ship/Spole12_m23
-w 225 copper ship/Spole12_m23 ship/Spole16_m25
-w 226 copper ship/Spolem2_m22 ship/Spolem2_m28
-w 227 copper ship/Spole2_m28 ship/Spolem2_m28
-w 228 copper ship/Spolem2_m28 ship/Spolem7_m30
-w 229 copper ship/Spolem7_m30 ship/Spolem12_m30
-w 230 copper ship/Spole2_m28 ship/Spole7_m30
-w 231 copper ship/Spole7_m30 ship/Spole12_m30
-w 232 copper ship/Spolem2_m28 ship/Spolem2_m34
-w 233 copper ship/Spole2_m34 ship/Spolem2_m34
-w 234 copper ship/Spolem2_m34 ship/Spolem7_m37
-w 235 copper ship/Spolem7_m37 ship/Spolem12_m37
-w 236 copper ship/Spolem12_m37 ship/Spolem16_m35
-w 237 copper ship/Spole2_m34 ship/Spole7_m37
-w 238 copper ship/Spole7_m37 ship/Spole12_m37
-w 239 copper ship/Spole12_m37 ship/Spole16_m35
-w 240 copper ship/Spolem7_m37 ship/Spolem8_m44
-w 241 copper ship/Spolem8_m44 ship/Spolem15_m44
-w 242 copper ship/Spole7_m37 ship/Spole8_m44
-w 243 copper ship/Spole8_m44 ship/Spole15_m44
-w 244 copper ship/Npole10_m7 ship/mid
-w 245 copper ship/Spole10_m7 ship/mid
-w 246 green ship/Npole10_m7 ship/mid
-w 247 green ship/Spole10_m7 ship/mid
-w 248 green ship/ND1.in ship/Npole10_m7
-w 249 green ship/Npole10_m7 ship/UD0.in
-w 250 green ship/ND1.in ship/gear
-w 251 green ship/Npole2_m10 ship/gear
-w 252 green ship/Npole2_m13 ship/gear
-w 253 green ship/Npole2_m13 ship/cable
-w 254 green ship/Npole2_m17 ship/cable
-w 255 green ship/Npole2_m17 ship/ec
-w 256 green ship/Npole2_m20 ship/ec
-w 257 green ship/Npole2_m20 ship/red
-w 258 green ship/Npole2_m23 ship/red
-w 259 green ship/Npole2_m23 ship/green
-w 260 green ship/Npole2_m26 ship/green
-w 261 green ship/Npole2_m26 ship/blue
-w 262 green ship/Npole2_m29 ship/blue
-w 263 green ship/Npole2_m29 ship/eng
-w 264 green ship/Npole2_m32 ship/eng
-w 265 green ship/Npole2_m32 ship/adv
-w 266 green ship/Npole2_m35 ship/adv
-w 267 green ship/Npole2_m35 ship/Npole2_m38
-w 268 green ship/Npole2_m38 ship/adv2
-w 269 green ship/Npole2_m41 ship/adv2
-w 270 green ship/Npole2_m41 ship/lds
-w 271 green ship/Npole2_m44 ship/lds
-w 272 green ship/Npole2_m44 ship/white
-w 273 green ship/Npole2_m47 ship/white
-w 274 green ship/Npole6_m47 ship/white
-w 275 green ship/Npole2_m47 ship/Npole2_m50
-w 276 green ship/Npole6_m47 ship/Npole6_m50
-w 277 green ship/Npole2_m50 ship/Npole2_m53
-w 278 green ship/Npole2_m53 ship/Npole2_m56
-w 279 green ship/Npole2_m56 ship/frame
-w 280 green ship/Npole6_m50 ship/Npole6_m53
-w 281 green ship/Npole6_m47 ship/Npole10_m47
-w 282 green ship/Npole10_m47 ship/Npole10_m50
-w 283 green ship/Npole10_m50 ship/Npole10_m53
-w 284 green ship/Npole2_m13 ship/Npolem2_m13
-w 285 green ship/Npolem2_m13 ship/c1
-w 286 green ship/Npolem2_m16 ship/c1
-w 287 green ship/Npolem2_m16 ship/c2
-w 288 green ship/Npolem2_m19 ship/c2
-w 289 green ship/Npolem2_m10 ship/Npolem2_m13
-w 290 green ship/Npole2_m23 ship/Npolem2_m23
-w 291 green ship/Npole2_m47 ship/Npolem2_m48
-w 292 green ship/Npolem2_m48 ship/ee
-w 293 green ship/Npolem2_m45 ship/ee
-w 294 green ship/Npolem2_m45 ship/p1
-w 295 green ship/Npolem2_m42 ship/p1
-w 296 green ship/Npolem2_m42 ship/b1
-w 297 green ship/Npolem2_m39 ship/b1
-w 298 green ship/Npolem2_m39 ship/pu
-w 299 green ship/Npolem2_m36 ship/pu
-w 300 green ship/Npolem2_m48 ship/Npolem2_m51
-w 301 green ship/Npolem2_m51 ship/purple
-w 302 green ship/Npolem2_m54 ship/purple
-w 303 green ship/Npolem2_m54 ship/yellow
-w 304 green ship/Npolem2_m57 ship/yellow
-w 305 green ship/Npolem2_m57 ship/mil
-w 306 green ship/Npole2_m29 ship/Npolem2_m30
-w 307 green ship/Npolem2_m10 ship/Npolem7_m7
-w 308 green ship/Npolem7_m7 ship/UD1.in
-w 309 green ship/Npolem10_m43 ship/p1
-w 310 green ship/Npolem10_m35 ship/pu
-w 311 green ship/Npolem2_m23 ship/Npolem10_m26
-w 312 green ship/SD1.in ship/Spole10_m7
-w 313 green ship/SD1.in ship/fe0
-w 314 green ship/Spole2_m10 ship/fe0
-w 315 green ship/cm2 ship/fe0
-w 316 green ship/Spole2_m16 ship/cm2
-w 317 green ship/Spole2_m16 ship/fe2
-w 318 green ship/cc2 ship/fe2
-w 319 green ship/Spole2_m22 ship/cc2
-w 320 green ship/Spole2_m22 ship/fe4
-w 321 green ship/Spole7_m23 ship/fe4
-w 322 green ship/co2 ship/fe4
-w 323 green ship/Spole2_m28 ship/co2
-w 324 green ship/Spole2_m28 ship/fe6
-w 325 green ship/Spole7_m16 ship/fe2
-w 326 green ship/Spole7_m30 ship/fe6
-w 327 green ship/Spole2_m10 ship/Spolem2_m10
-w 328 green ship/Spolem2_m10 ship/fw0
-w 329 green ship/cm1 ship/fw0
-w 330 green ship/Spolem2_m16 ship/cm1
-w 331 green ship/Spolem2_m16 ship/fw2
-w 332 green ship/cc1 ship/fw2
-w 333 green ship/Spolem2_m22 ship/cc1
-w 334 green ship/Spolem2_m22 ship/fw4
-w 335 green ship/Spolem7_m23 ship/fw4
-w 336 green ship/co1 ship/fw4
-w 337 green ship/Spolem2_m28 ship/co1
-w 338 green ship/Spolem2_m28 ship/fw6
-w 339 green ship/cm3 ship/fw6
-w 340 green ship/Spolem2_m34 ship/cm3
-w 341 green ship/Spolem2_m34 ship/fw8
-w 342 green ship/Spolem7_m16 ship/fw2
-w 343 green ship/Spolem7_m30 ship/fw6
-w 344 green ship/Spolem7_m37 ship/fw8
-w 345 green ship/Spole2_m34 ship/Spolem2_m34
-w 346 green ship/Spole2_m34 ship/fe8
-w 347 green ship/Spole7_m37 ship/fe8
-w 348 green ship/OVD.in ship/fw0
-w 349 green ship/Spolem7_m16 ship/Spolem12_m16
-w 350 green ship/Spolem12_m16 ship/Spolem16_m15
-w 351 green ship/Spolem16_m10 ship/Spolem16_m15
-w 352 green ship/Spolem16_m5 ship/Spolem16_m10
-w 353 green ship/Spolem16_0 ship/Spolem16_m5
-w 354 green ship/Spolem16_0 ship/Spolem16_5
-w 355 green ship/Spolem16_5 ship/Spolem16_10
-w 356 green ship/Spolem16_10 ship/Spolem16_15
-w 357 green ship/Spolem7_m23 ship/Spolem12_m23
-w 358 green ship/Spolem12_m23 ship/Spolem16_m25
-w 359 green ship/Spolem7_m30 ship/Spolem12_m30
-w 360 green ship/Spolem7_m37 ship/Spolem12_m37
-w 361 green ship/Spolem12_m37 ship/Spolem16_m35
-w 362 green ship/Spole7_m16 ship/Spole12_m16
-w 363 green ship/Spole12_m16 ship/Spole16_m15
-w 364 green ship/Spole16_m10 ship/Spole16_m15
-w 365 green ship/Spole16_m5 ship/Spole16_m10
-w 366 green ship/Spole16_0 ship/Spole16_m5
-w 367 green ship/Spole16_0 ship/Spole16_5
-w 368 green ship/Spole16_5 ship/Spole16_10
-w 369 green ship/Spole16_10 ship/Spole16_15
-w 370 green ship/Spole16_15 ship/Spole16_20
-w 371 green ship/Spole16_20 ship/Spole16_25
-w 372 green ship/Spole16_25 ship/Spole16_30
-w 373 green ship/Spole16_30 ship/Spole16_35
-w 374 green ship/Spole7_m23 ship/Spole12_m23
-w 375 green ship/Spole12_m23 ship/Spole16_m25
-w 376 green ship/Spole7_m30 ship/Spole12_m30
-w 377 green ship/Spole7_m37 ship/Spole12_m37
-w 378 green ship/Spole12_m37 ship/Spole16_m35
-w 379 green ship/Spolem7_m37 ship/Spolem8_m44
-w 380 green ship/Spolem8_m44 ship/Spolem15_m44
-w 381 green ship/Spole7_m37 ship/Spole8_m44
-w 382 green ship/Spole8_m44 ship/Spole15_m44
+w 113 red ship/c1 ship/coalgate.out
+w 114 red ship/c1 ship/c2
+w 115 red ship/UD0.in ship/UK0
+w 116 red ship/Npole10_m7 ship/UD0.out
+w 117 red ship/Npole2_m10 ship/Npole10_m7
+w 118 red ship/Npole2_m10 ship/Npole2_m13
+w 119 red ship/Npole2_m13 ship/Npole2_m17
+w 120 red ship/Npole2_m17 ship/Npole2_m20
+w 121 red ship/Npole2_m20 ship/Npole2_m23
+w 122 red ship/Npole2_m23 ship/Npole2_m26
+w 123 red ship/Npole2_m26 ship/Npole2_m29
+w 124 red ship/Npole2_m29 ship/Npole2_m32
+w 125 red ship/Npole2_m32 ship/Npole2_m35
+w 126 red ship/Npole2_m35 ship/u1
+w 127 red ship/Npole2_m38 ship/u1
+w 128 red ship/Npole2_m38 ship/Npole2_m41
+w 129 red ship/Npole2_m41 ship/Npole2_m44
+w 130 red ship/Npole2_m44 ship/Npole2_m47
+w 131 red ship/Npole2_m47 ship/Npole2_m50
+w 132 red ship/Npole2_m50 ship/Npole2_m53
+w 133 red ship/Npole2_m53 ship/Npole2_m56
+w 134 red ship/UD1.in ship/UK1
+w 135 red ship/Npolem7_m7 ship/UD1.out
+w 136 red ship/Npolem2_m10 ship/Npolem7_m7
+w 137 red ship/Npolem2_m10 ship/Npolem2_m13
+w 138 red ship/Npolem2_m13 ship/Npolem2_m16
+w 139 red ship/Npolem2_m16 ship/Npolem2_m19
+w 140 red ship/Npolem2_m19 ship/Npolem2_m23
+w 141 red ship/Npolem2_m23 ship/Npolem2_m30
+w 142 red ship/Npolem2_m30 ship/Npolem2_m36
+w 143 red ship/Npolem2_m36 ship/Npolem2_m39
+w 144 red ship/Npolem2_m39 ship/Npolem2_m42
+w 145 red ship/Npolem2_m42 ship/Npolem2_m45
+w 146 red ship/Npolem2_m45 ship/Npolem2_m48
+w 147 red ship/Npolem2_m48 ship/u2
+w 148 red ship/Npolem2_m51 ship/u2
+w 149 red ship/Npolem2_m51 ship/Npolem2_m54
+w 150 red ship/Npolem2_m54 ship/Npolem2_m57
+w 151 red ship/OVD.in ship/OVK
+w 152 red ship/OVD.out ship/over1
+w 153 red ship/over0 ship/over1
+w 154 copper ship/Npole2_m10 ship/Npole10_m7
+w 155 copper ship/Npole2_m10 ship/Npole2_m13
+w 156 copper ship/Npole2_m13 ship/Npole2_m17
+w 157 copper ship/Npole2_m17 ship/Npole2_m20
+w 158 copper ship/Npole2_m20 ship/Npole2_m23
+w 159 copper ship/Npole2_m23 ship/Npole2_m26
+w 160 copper ship/Npole2_m26 ship/Npole2_m29
+w 161 copper ship/Npole2_m29 ship/Npole2_m32
+w 162 copper ship/Npole2_m32 ship/Npole2_m35
+w 163 copper ship/Npole2_m35 ship/Npole2_m38
+w 164 copper ship/Npole2_m38 ship/Npole2_m41
+w 165 copper ship/Npole2_m41 ship/Npole2_m44
+w 166 copper ship/Npole2_m44 ship/Npole2_m47
+w 167 copper ship/Npole2_m47 ship/Npole2_m50
+w 168 copper ship/Npole2_m50 ship/Npole2_m53
+w 169 copper ship/Npole2_m53 ship/Npole2_m56
+w 170 copper ship/Npole2_m47 ship/Npole6_m47
+w 171 copper ship/Npole6_m47 ship/Npole6_m50
+w 172 copper ship/Npole6_m50 ship/Npole6_m53
+w 173 copper ship/Npole6_m47 ship/Npole10_m47
+w 174 copper ship/Npole10_m47 ship/Npole10_m50
+w 175 copper ship/Npole10_m50 ship/Npole10_m53
+w 176 copper ship/Npole2_m13 ship/Npolem2_m13
+w 177 copper ship/Npolem2_m13 ship/Npolem2_m16
+w 178 copper ship/Npolem2_m10 ship/Npolem2_m13
+w 179 copper ship/Npolem2_m16 ship/Npolem2_m19
+w 180 copper ship/Npole2_m23 ship/Npolem2_m23
+w 181 copper ship/Npole2_m47 ship/Npolem2_m48
+w 182 copper ship/Npolem2_m48 ship/Npolem2_m51
+w 183 copper ship/Npolem2_m51 ship/Npolem2_m54
+w 184 copper ship/Npolem2_m54 ship/Npolem2_m57
+w 185 copper ship/Npolem2_m45 ship/Npolem2_m48
+w 186 copper ship/Npolem2_m42 ship/Npolem2_m45
+w 187 copper ship/Npolem2_m39 ship/Npolem2_m42
+w 188 copper ship/Npolem2_m36 ship/Npolem2_m39
+w 189 copper ship/Npole2_m29 ship/Npolem2_m30
+w 190 copper ship/Npolem2_m10 ship/Npolem7_m7
+w 191 copper ship/Npolem2_m36 ship/Npolem10_m35
+w 192 copper ship/Npolem10_m35 ship/Npolem10_m43
+w 193 copper ship/Npolem2_m23 ship/Npolem10_m26
+w 194 copper ship/Spole10_m7 ship/Spole16_m5
+w 195 copper ship/Spole16_0 ship/Spole16_m5
+w 196 copper ship/Spole16_0 ship/Spole16_5
+w 197 copper ship/Spole16_5 ship/Spole16_10
+w 198 copper ship/Spole16_10 ship/Spole16_15
+w 199 copper ship/Spole16_15 ship/Spole16_20
+w 200 copper ship/Spole16_20 ship/Spole16_25
+w 201 copper ship/Spole16_25 ship/Spole16_30
+w 202 copper ship/Spole16_30 ship/Spole16_35
+w 203 copper ship/Spole16_m5 ship/Spole16_m10
+w 204 copper ship/Spole16_m10 ship/Spole16_m15
+w 205 copper ship/Spole12_m16 ship/Spole16_m15
+w 206 copper ship/Spole7_m16 ship/Spole12_m16
+w 207 copper ship/Spole2_m16 ship/Spole7_m16
+w 208 copper ship/Spole2_m16 ship/Spolem2_m16
+w 209 copper ship/Spolem2_m16 ship/Spolem7_m16
+w 210 copper ship/Spolem7_m16 ship/Spolem12_m16
+w 211 copper ship/Spolem12_m16 ship/Spolem16_m15
+w 212 copper ship/Spolem16_m10 ship/Spolem16_m15
+w 213 copper ship/Spolem16_m5 ship/Spolem16_m10
+w 214 copper ship/Spolem16_0 ship/Spolem16_m5
+w 215 copper ship/Spolem16_0 ship/Spolem16_5
+w 216 copper ship/Spolem16_5 ship/Spolem16_10
+w 217 copper ship/Spolem16_10 ship/Spolem16_15
+w 218 copper ship/Spolem2_m10 ship/Spolem2_m16
+w 219 copper ship/Spole2_m10 ship/Spolem2_m10
+w 220 copper ship/Spolem2_m16 ship/Spolem2_m22
+w 221 copper ship/Spole2_m22 ship/Spolem2_m22
+w 222 copper ship/Spolem2_m22 ship/Spolem7_m23
+w 223 copper ship/Spolem7_m23 ship/Spolem12_m23
+w 224 copper ship/Spolem12_m23 ship/Spolem16_m25
+w 225 copper ship/Spole2_m22 ship/Spole7_m23
+w 226 copper ship/Spole7_m23 ship/Spole12_m23
+w 227 copper ship/Spole12_m23 ship/Spole16_m25
+w 228 copper ship/Spolem2_m22 ship/Spolem2_m28
+w 229 copper ship/Spole2_m28 ship/Spolem2_m28
+w 230 copper ship/Spolem2_m28 ship/Spolem7_m30
+w 231 copper ship/Spolem7_m30 ship/Spolem12_m30
+w 232 copper ship/Spole2_m28 ship/Spole7_m30
+w 233 copper ship/Spole7_m30 ship/Spole12_m30
+w 234 copper ship/Spolem2_m28 ship/Spolem2_m34
+w 235 copper ship/Spole2_m34 ship/Spolem2_m34
+w 236 copper ship/Spolem2_m34 ship/Spolem7_m37
+w 237 copper ship/Spolem7_m37 ship/Spolem12_m37
+w 238 copper ship/Spolem12_m37 ship/Spolem16_m35
+w 239 copper ship/Spole2_m34 ship/Spole7_m37
+w 240 copper ship/Spole7_m37 ship/Spole12_m37
+w 241 copper ship/Spole12_m37 ship/Spole16_m35
+w 242 copper ship/Spolem7_m37 ship/Spolem8_m44
+w 243 copper ship/Spolem8_m44 ship/Spolem15_m44
+w 244 copper ship/Spole7_m37 ship/Spole8_m44
+w 245 copper ship/Spole8_m44 ship/Spole15_m44
+w 246 copper ship/Npole10_m7 ship/mid
+w 247 copper ship/Spole10_m7 ship/mid
+w 248 green ship/Npole10_m7 ship/mid
+w 249 green ship/Spole10_m7 ship/mid
+w 250 green ship/ND1.in ship/Npole10_m7
+w 251 green ship/Npole10_m7 ship/UD0.in
+w 252 green ship/ND1.in ship/gear
+w 253 green ship/Npole2_m10 ship/gear
+w 254 green ship/Npole2_m13 ship/gear
+w 255 green ship/Npole2_m13 ship/cable
+w 256 green ship/Npole2_m17 ship/cable
+w 257 green ship/Npole2_m17 ship/ec
+w 258 green ship/Npole2_m20 ship/ec
+w 259 green ship/Npole2_m20 ship/red
+w 260 green ship/Npole2_m23 ship/red
+w 261 green ship/Npole2_m23 ship/green
+w 262 green ship/Npole2_m26 ship/green
+w 263 green ship/Npole2_m26 ship/blue
+w 264 green ship/Npole2_m29 ship/blue
+w 265 green ship/Npole2_m29 ship/eng
+w 266 green ship/Npole2_m32 ship/eng
+w 267 green ship/Npole2_m32 ship/adv
+w 268 green ship/Npole2_m35 ship/adv
+w 269 green ship/Npole2_m35 ship/Npole2_m38
+w 270 green ship/Npole2_m38 ship/adv2
+w 271 green ship/Npole2_m41 ship/adv2
+w 272 green ship/Npole2_m41 ship/lds
+w 273 green ship/Npole2_m44 ship/lds
+w 274 green ship/Npole2_m44 ship/white
+w 275 green ship/Npole2_m47 ship/white
+w 276 green ship/Npole6_m47 ship/white
+w 277 green ship/Npole2_m47 ship/Npole2_m50
+w 278 green ship/Npole6_m47 ship/Npole6_m50
+w 279 green ship/Npole2_m50 ship/Npole2_m53
+w 280 green ship/Npole2_m53 ship/Npole2_m56
+w 281 green ship/Npole2_m56 ship/frame
+w 282 green ship/Npole6_m50 ship/Npole6_m53
+w 283 green ship/Npole6_m47 ship/Npole10_m47
+w 284 green ship/Npole10_m47 ship/Npole10_m50
+w 285 green ship/Npole10_m50 ship/Npole10_m53
+w 286 green ship/Npole2_m13 ship/Npolem2_m13
+w 287 green ship/Npolem2_m13 ship/c1
+w 288 green ship/Npolem2_m16 ship/c1
+w 289 green ship/Npolem2_m16 ship/c2
+w 290 green ship/Npolem2_m19 ship/c2
+w 291 green ship/Npolem2_m10 ship/Npolem2_m13
+w 292 green ship/Npole2_m23 ship/Npolem2_m23
+w 293 green ship/Npole2_m47 ship/Npolem2_m48
+w 294 green ship/Npolem2_m48 ship/ee
+w 295 green ship/Npolem2_m45 ship/ee
+w 296 green ship/Npolem2_m45 ship/p1
+w 297 green ship/Npolem2_m42 ship/p1
+w 298 green ship/Npolem2_m42 ship/b1
+w 299 green ship/Npolem2_m39 ship/b1
+w 300 green ship/Npolem2_m39 ship/pu
+w 301 green ship/Npolem2_m36 ship/pu
+w 302 green ship/Npolem2_m48 ship/Npolem2_m51
+w 303 green ship/Npolem2_m51 ship/purple
+w 304 green ship/Npolem2_m54 ship/purple
+w 305 green ship/Npolem2_m54 ship/yellow
+w 306 green ship/Npolem2_m57 ship/yellow
+w 307 green ship/Npolem2_m57 ship/mil
+w 308 green ship/Npole2_m29 ship/Npolem2_m30
+w 309 green ship/Npolem2_m10 ship/coalgate.in
+w 310 green ship/Npolem7_m7 ship/coalgate.in
+w 311 green ship/Npolem7_m7 ship/UD1.in
+w 312 green ship/Npolem10_m43 ship/p1
+w 313 green ship/Npolem10_m35 ship/pu
+w 314 green ship/Npolem2_m23 ship/Npolem10_m26
+w 315 green ship/SD1.in ship/Spole10_m7
+w 316 green ship/SD1.in ship/fe0
+w 317 green ship/Spole2_m10 ship/fe0
+w 318 green ship/cm2 ship/fe0
+w 319 green ship/Spole2_m16 ship/cm2
+w 320 green ship/Spole2_m16 ship/fe2
+w 321 green ship/cc2 ship/fe2
+w 322 green ship/Spole2_m22 ship/cc2
+w 323 green ship/Spole2_m22 ship/fe4
+w 324 green ship/Spole7_m23 ship/fe4
+w 325 green ship/co2 ship/fe4
+w 326 green ship/Spole2_m28 ship/co2
+w 327 green ship/Spole2_m28 ship/fe6
+w 328 green ship/Spole7_m16 ship/fe2
+w 329 green ship/Spole7_m30 ship/fe6
+w 330 green ship/Spole2_m10 ship/Spolem2_m10
+w 331 green ship/Spolem2_m10 ship/fw0
+w 332 green ship/cm1 ship/fw0
+w 333 green ship/Spolem2_m16 ship/cm1
+w 334 green ship/Spolem2_m16 ship/fw2
+w 335 green ship/cc1 ship/fw2
+w 336 green ship/Spolem2_m22 ship/cc1
+w 337 green ship/Spolem2_m22 ship/fw4
+w 338 green ship/Spolem7_m23 ship/fw4
+w 339 green ship/co1 ship/fw4
+w 340 green ship/Spolem2_m28 ship/co1
+w 341 green ship/Spolem2_m28 ship/fw6
+w 342 green ship/cm3 ship/fw6
+w 343 green ship/Spolem2_m34 ship/cm3
+w 344 green ship/Spolem2_m34 ship/fw8
+w 345 green ship/Spolem7_m16 ship/fw2
+w 346 green ship/Spolem7_m30 ship/fw6
+w 347 green ship/Spolem7_m37 ship/fw8
+w 348 green ship/Spole2_m34 ship/Spolem2_m34
+w 349 green ship/Spole2_m34 ship/fe8
+w 350 green ship/Spole7_m37 ship/fe8
+w 351 green ship/OVD.in ship/fw0
+w 352 green ship/Spolem7_m16 ship/Spolem12_m16
+w 353 green ship/Spolem12_m16 ship/Spolem16_m15
+w 354 green ship/Spolem16_m10 ship/Spolem16_m15
+w 355 green ship/Spolem16_m5 ship/Spolem16_m10
+w 356 green ship/Spolem16_0 ship/Spolem16_m5
+w 357 green ship/Spolem16_0 ship/Spolem16_5
+w 358 green ship/Spolem16_5 ship/Spolem16_10
+w 359 green ship/Spolem16_10 ship/Spolem16_15
+w 360 green ship/Spolem7_m23 ship/Spolem12_m23
+w 361 green ship/Spolem12_m23 ship/Spolem16_m25
+w 362 green ship/Spolem7_m30 ship/Spolem12_m30
+w 363 green ship/Spolem7_m37 ship/Spolem12_m37
+w 364 green ship/Spolem12_m37 ship/Spolem16_m35
+w 365 green ship/Spole7_m16 ship/Spole12_m16
+w 366 green ship/Spole12_m16 ship/Spole16_m15
+w 367 green ship/Spole16_m10 ship/Spole16_m15
+w 368 green ship/Spole16_m5 ship/Spole16_m10
+w 369 green ship/Spole16_0 ship/Spole16_m5
+w 370 green ship/Spole16_0 ship/Spole16_5
+w 371 green ship/Spole16_5 ship/Spole16_10
+w 372 green ship/Spole16_10 ship/Spole16_15
+w 373 green ship/Spole16_15 ship/Spole16_20
+w 374 green ship/Spole16_20 ship/Spole16_25
+w 375 green ship/Spole16_25 ship/Spole16_30
+w 376 green ship/Spole16_30 ship/Spole16_35
+w 377 green ship/Spole7_m23 ship/Spole12_m23
+w 378 green ship/Spole12_m23 ship/Spole16_m25
+w 379 green ship/Spole7_m30 ship/Spole12_m30
+w 380 green ship/Spole7_m37 ship/Spole12_m37
+w 381 green ship/Spole12_m37 ship/Spole16_m35
+w 382 green ship/Spolem7_m37 ship/Spolem8_m44
+w 383 green ship/Spolem8_m44 ship/Spolem15_m44
+w 384 green ship/Spole7_m37 ship/Spole8_m44
+w 385 green ship/Spole8_m44 ship/Spole15_m44
 e ship/NA1 arithmetic-combinator 8,-7 arithmetic_conditions='{"first_signal":{"type":"virtual","name":"signal-each"},"second_signal":{"type":"virtual","name":"signal-each"},"operation":"*","output_signal":{"type":"virtual","name":"signal-each"},"first_signal_networks":{"red":true,"green":false},"second_signal_networks":{"red":false,"green":true}}'
 e ship/ND1 decider-combinator 7,-7 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","constant":0,"first_signal_networks":{"red":false,"green":true}}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":false}]}'
 e ship/ND2 decider-combinator 9,-7 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","second_signal":{"type":"virtual","name":"signal-each"},"first_signal_networks":{"red":true,"green":false},"second_signal_networks":{"red":false,"green":true}}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":false}]}'
-e ship/NK constant-combinator 6,-7 sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"iron-plate","quality":"normal","comparator":"=","count":160},{"index":2,"type":"item","name":"copper-plate","quality":"normal","comparator":"=","count":80},{"index":3,"type":"item","name":"steel-plate","quality":"normal","comparator":"=","count":20},{"index":4,"type":"item","name":"iron-gear-wheel","quality":"normal","comparator":"=","count":40},{"index":5,"type":"item","name":"copper-cable","quality":"normal","comparator":"=","count":40},{"index":6,"type":"item","name":"electronic-circuit","quality":"normal","comparator":"=","count":40},{"index":7,"type":"item","name":"advanced-circuit","quality":"normal","comparator":"=","count":14},{"index":8,"type":"item","name":"pipe","quality":"normal","comparator":"=","count":8},{"index":9,"type":"item","name":"iron-stick","quality":"normal","comparator":"=","count":6},{"index":10,"type":"item","name":"plastic-bar","quality":"normal","comparator":"=","count":20},{"index":11,"type":"item","name":"coal","quality":"normal","comparator":"=","count":40},{"index":12,"type":"item","name":"sulfur","quality":"normal","comparator":"=","count":30},{"index":13,"type":"item","name":"carbon","quality":"normal","comparator":"=","count":110},{"index":14,"type":"item","name":"ice","quality":"normal","comparator":"=","count":40},{"index":15,"type":"item","name":"calcite","quality":"normal","comparator":"=","count":10},{"index":16,"type":"item","name":"stone-brick","quality":"normal","comparator":"=","count":5},{"index":17,"type":"item","name":"stone","quality":"normal","comparator":"=","count":3},{"index":18,"type":"item","name":"battery","quality":"normal","comparator":"=","count":4},{"index":19,"type":"item","name":"processing-unit","quality":"normal","comparator":"=","count":6},{"index":20,"type":"item","name":"engine-unit","quality":"normal","comparator":"=","count":4},{"index":21,"type":"item","name":"electric-engine-unit","quality":"normal","comparator":"=","count":4},{"index":22,"type":"item","name":"low-density-structure","quality":"normal","comparator":"=","count":6},{"index":23,"type":"item","name":"inserter","quality":"normal","comparator":"=","count":14},{"index":24,"type":"item","name":"transport-belt","quality":"normal","comparator":"=","count":14},{"index":25,"type":"item","name":"automation-science-pack","quality":"normal","comparator":"=","count":8},{"index":26,"type":"item","name":"logistic-science-pack","quality":"normal","comparator":"=","count":8},{"index":27,"type":"item","name":"chemical-science-pack","quality":"normal","comparator":"=","count":8},{"index":28,"type":"item","name":"space-science-pack","quality":"normal","comparator":"=","count":8},{"index":29,"type":"item","name":"production-science-pack","quality":"normal","comparator":"=","count":8},{"index":30,"type":"item","name":"utility-science-pack","quality":"normal","comparator":"=","count":8},{"index":31,"type":"item","name":"military-science-pack","quality":"normal","comparator":"=","count":8},{"index":32,"type":"item","name":"assembling-machine-1","quality":"normal","comparator":"=","count":1},{"index":33,"type":"item","name":"electric-furnace","quality":"normal","comparator":"=","count":1},{"index":34,"type":"item","name":"productivity-module","quality":"normal","comparator":"=","count":2},{"index":35,"type":"item","name":"rail","quality":"normal","comparator":"=","count":12},{"index":36,"type":"item","name":"flying-robot-frame","quality":"normal","comparator":"=","count":1},{"index":37,"type":"item","name":"stone-wall","quality":"normal","comparator":"=","count":2},{"index":38,"type":"item","name":"grenade","quality":"normal","comparator":"=","count":1},{"index":39,"type":"item","name":"firearm-magazine","quality":"normal","comparator":"=","count":4},{"index":40,"type":"item","name":"piercing-rounds-magazine","quality":"normal","comparator":"=","count":1},{"index":41,"type":"item","name":"fast-inserter","quality":"normal","comparator":"=","count":1}]}]}'
+e ship/NK constant-combinator 6,-7 sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"iron-plate","quality":"normal","comparator":"=","count":160},{"index":2,"type":"item","name":"copper-plate","quality":"normal","comparator":"=","count":80},{"index":3,"type":"item","name":"steel-plate","quality":"normal","comparator":"=","count":20},{"index":4,"type":"item","name":"iron-gear-wheel","quality":"normal","comparator":"=","count":40},{"index":5,"type":"item","name":"copper-cable","quality":"normal","comparator":"=","count":40},{"index":6,"type":"item","name":"electronic-circuit","quality":"normal","comparator":"=","count":40},{"index":7,"type":"item","name":"advanced-circuit","quality":"normal","comparator":"=","count":14},{"index":8,"type":"item","name":"pipe","quality":"normal","comparator":"=","count":8},{"index":9,"type":"item","name":"iron-stick","quality":"normal","comparator":"=","count":6},{"index":10,"type":"item","name":"plastic-bar","quality":"normal","comparator":"=","count":20},{"index":11,"type":"item","name":"coal","quality":"normal","comparator":"=","count":40},{"index":12,"type":"item","name":"sulfur","quality":"normal","comparator":"=","count":30},{"index":13,"type":"item","name":"carbon","quality":"normal","comparator":"=","count":110},{"index":14,"type":"item","name":"ice","quality":"normal","comparator":"=","count":40},{"index":15,"type":"item","name":"calcite","quality":"normal","comparator":"=","count":10},{"index":16,"type":"item","name":"stone-brick","quality":"normal","comparator":"=","count":15},{"index":17,"type":"item","name":"stone","quality":"normal","comparator":"=","count":3},{"index":18,"type":"item","name":"battery","quality":"normal","comparator":"=","count":4},{"index":19,"type":"item","name":"processing-unit","quality":"normal","comparator":"=","count":8},{"index":20,"type":"item","name":"engine-unit","quality":"normal","comparator":"=","count":4},{"index":21,"type":"item","name":"electric-engine-unit","quality":"normal","comparator":"=","count":8},{"index":22,"type":"item","name":"low-density-structure","quality":"normal","comparator":"=","count":12},{"index":23,"type":"item","name":"inserter","quality":"normal","comparator":"=","count":14},{"index":24,"type":"item","name":"transport-belt","quality":"normal","comparator":"=","count":14},{"index":25,"type":"item","name":"automation-science-pack","quality":"normal","comparator":"=","count":8},{"index":26,"type":"item","name":"logistic-science-pack","quality":"normal","comparator":"=","count":8},{"index":27,"type":"item","name":"chemical-science-pack","quality":"normal","comparator":"=","count":8},{"index":28,"type":"item","name":"space-science-pack","quality":"normal","comparator":"=","count":8},{"index":29,"type":"item","name":"production-science-pack","quality":"normal","comparator":"=","count":8},{"index":30,"type":"item","name":"utility-science-pack","quality":"normal","comparator":"=","count":8},{"index":31,"type":"item","name":"military-science-pack","quality":"normal","comparator":"=","count":8},{"index":32,"type":"item","name":"assembling-machine-1","quality":"normal","comparator":"=","count":1},{"index":33,"type":"item","name":"electric-furnace","quality":"normal","comparator":"=","count":1},{"index":34,"type":"item","name":"productivity-module","quality":"normal","comparator":"=","count":6},{"index":35,"type":"item","name":"rail","quality":"normal","comparator":"=","count":12},{"index":36,"type":"item","name":"flying-robot-frame","quality":"normal","comparator":"=","count":1},{"index":37,"type":"item","name":"stone-wall","quality":"normal","comparator":"=","count":8},{"index":38,"type":"item","name":"grenade","quality":"normal","comparator":"=","count":4},{"index":39,"type":"item","name":"firearm-magazine","quality":"normal","comparator":"=","count":6},{"index":40,"type":"item","name":"piercing-rounds-magazine","quality":"normal","comparator":"=","count":4},{"index":41,"type":"item","name":"fast-inserter","quality":"normal","comparator":"=","count":1},{"index":42,"type":"item","name":"underground-belt","quality":"normal","comparator":"=","count":2}]}]}'
 e ship/Nback0 fast-inserter 0,-5
 e ship/Nback1 fast-inserter 1,-5
 e ship/Npole2_m10 medium-electric-pole 2,-10
@@ -622,7 +625,7 @@ e ship/OVK constant-combinator -7,6 S sections='{"sections":[{"index":1,"filters
 e ship/SA1 arithmetic-combinator 8,7 arithmetic_conditions='{"first_signal":{"type":"virtual","name":"signal-each"},"second_signal":{"type":"virtual","name":"signal-each"},"operation":"*","output_signal":{"type":"virtual","name":"signal-each"},"first_signal_networks":{"red":true,"green":false},"second_signal_networks":{"red":false,"green":true}}'
 e ship/SD1 decider-combinator 7,7 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","constant":0,"first_signal_networks":{"red":false,"green":true}}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":false}]}'
 e ship/SD2 decider-combinator 9,7 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","second_signal":{"type":"virtual","name":"signal-each"},"first_signal_networks":{"red":true,"green":false},"second_signal_networks":{"red":false,"green":true}}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":false}]}'
-e ship/SK constant-combinator 6,6 S sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"iron-ore","quality":"normal","comparator":"=","count":90},{"index":2,"type":"item","name":"copper-ore","quality":"normal","comparator":"=","count":45},{"index":3,"type":"item","name":"iron-plate","quality":"normal","comparator":"=","count":60}]}]}'
+e ship/SK constant-combinator 6,6 S sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"iron-ore","quality":"normal","comparator":"=","count":90},{"index":2,"type":"item","name":"copper-ore","quality":"normal","comparator":"=","count":70},{"index":3,"type":"item","name":"iron-plate","quality":"normal","comparator":"=","count":60}]}]}'
 e ship/Sback0 bulk-inserter 0,4 S
 e ship/Sback1 bulk-inserter 1,4 S
 e ship/Sfar transport-belt -1,38 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
@@ -807,10 +810,10 @@ e ship/Ssrc3 fast-inserter 2,4 circuit_set_filters=true use_filters=true
 e ship/Ssrc4 fast-inserter 3,4 circuit_set_filters=true use_filters=true
 e ship/UD0 decider-combinator 13,-7 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","second_signal":{"type":"virtual","name":"signal-each"},"first_signal_networks":{"red":true,"green":false},"second_signal_networks":{"red":false,"green":true}}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":false}]}'
 e ship/UD1 decider-combinator -9,-7 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","second_signal":{"type":"virtual","name":"signal-each"},"first_signal_networks":{"red":true,"green":false},"second_signal_networks":{"red":false,"green":true}}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":false}]}'
-e ship/UK0 constant-combinator 12,-7 sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"lab","quality":"normal","comparator":"=","count":4}]}]}'
-e ship/UK1 constant-combinator -8,-7 sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"inserter","quality":"normal","comparator":"=","count":30},{"index":2,"type":"item","name":"transport-belt","quality":"normal","comparator":"=","count":40},{"index":3,"type":"item","name":"assembling-machine-1","quality":"normal","comparator":"=","count":4},{"index":4,"type":"item","name":"pipe","quality":"normal","comparator":"=","count":60}]}]}'
-e ship/adv assembling-machine-2 4,-33 recipe=advanced-circuit circuit_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":200}' circuit_enabled=true
-e ship/adv2 assembling-machine-2 4,-39 recipe=advanced-circuit circuit_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/UK0 constant-combinator 12,-7 sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"pipe","quality":"normal","comparator":"=","count":60},{"index":2,"type":"item","name":"stone-wall","quality":"normal","comparator":"=","count":20},{"index":3,"type":"item","name":"grenade","quality":"normal","comparator":"=","count":10},{"index":4,"type":"item","name":"firearm-magazine","quality":"normal","comparator":"=","count":20},{"index":5,"type":"item","name":"piercing-rounds-magazine","quality":"normal","comparator":"=","count":10}]}]}'
+e ship/UK1 constant-combinator -8,-7 sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"inserter","quality":"normal","comparator":"=","count":30},{"index":2,"type":"item","name":"transport-belt","quality":"normal","comparator":"=","count":40},{"index":3,"type":"item","name":"fast-inserter","quality":"normal","comparator":"=","count":2},{"index":4,"type":"item","name":"medium-electric-pole","quality":"normal","comparator":"=","count":5},{"index":5,"type":"item","name":"iron-stick","quality":"normal","comparator":"=","count":10}]}]}'
+e ship/adv assembling-machine-2 4,-33 recipe=advanced-circuit circuit_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":100}' circuit_enabled=true
+e ship/adv2 assembling-machine-2 4,-39 recipe=advanced-circuit circuit_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":100}' circuit_enabled=true
 e ship/adv2_in inserter 2,-40 W
 e ship/adv2_out long-handed-inserter 2,-39 E
 e ship/adv_in inserter 2,-34 W
@@ -824,13 +827,13 @@ e ship/bay2 cargo-bay 6,-2
 e ship/bay3 cargo-bay 6,2
 e ship/bay4 cargo-bay -10,-2
 e ship/bay5 cargo-bay -10,2
-e ship/blue assembling-machine-2 4,-27 recipe=chemical-science-pack circuit_condition='{"first_signal":{"type":"item","name":"chemical-science-pack"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/blue assembling-machine-2 4,-27 recipe=chemical-science-pack circuit_condition='{"first_signal":{"type":"item","name":"chemical-science-pack"},"comparator":"<","constant":2000}' circuit_enabled=true
 e ship/blue_in inserter 2,-28 W
 e ship/blue_out long-handed-inserter 2,-27 E
-e ship/c1 chemical-plant -4,-14 W recipe=coal-synthesis circuit_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/c1 chemical-plant -4,-14 W recipe=coal-synthesis circuit_condition='{"first_signal":{"type":"virtual","name":"signal-C"},"comparator":">","constant":0}' circuit_enabled=true
 e ship/c1_in inserter -2,-15 E
 e ship/c1_out long-handed-inserter -2,-14 W
-e ship/c2 chemical-plant -4,-17 W recipe=coal-synthesis circuit_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/c2 chemical-plant -4,-17 W recipe=coal-synthesis circuit_condition='{"first_signal":{"type":"virtual","name":"signal-C"},"comparator":">","constant":0}' circuit_enabled=true
 e ship/c2_in inserter -2,-18 E
 e ship/c2_out long-handed-inserter -2,-17 W
 e ship/cable assembling-machine-2 4,-14 recipe=copper-cable circuit_condition='{"first_signal":{"type":"item","name":"copper-cable"},"comparator":"<","constant":200}' circuit_enabled=true
@@ -838,7 +841,7 @@ e ship/cable_ec1 inserter 3,-16 S
 e ship/cable_ec2 inserter 4,-16 S
 e ship/cable_in fast-inserter 2,-15 W
 e ship/cable_out long-handed-inserter 2,-14 E
-e ship/cc1 crusher -3,19 recipe=carbonic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":450}' circuit_enabled=true
+e ship/cc1 crusher -3,19 recipe=carbonic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":150}' circuit_enabled=true
 e ship/cc1_back inserter -2,18 W filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/cc1_in inserter -2,20 E filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/cc1_out long-handed-inserter -2,19 W filters='[{"index":1,"name":"carbon","quality":"normal","comparator":"="},{"index":2,"name":"sulfur","quality":"normal","comparator":"="}]' use_filters=true
@@ -856,7 +859,7 @@ e ship/cm2 crusher 4,13 recipe=advanced-metallic-asteroid-crushing circuit_condi
 e ship/cm2_back inserter 2,12 E filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/cm2_in fast-inserter 2,14 W filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/cm2_out long-handed-inserter 2,13 E filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"copper-ore","quality":"normal","comparator":"="}]' use_filters=true
-e ship/cm3 crusher -3,31 recipe=metallic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/cm3 crusher -3,31 recipe=metallic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":60}' circuit_enabled=true
 e ship/cm3_back inserter -2,30 W filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/cm3_in fast-inserter -2,32 E filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/cm3_out long-handed-inserter -2,31 W filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"copper-ore","quality":"normal","comparator":"="}]' use_filters=true
@@ -868,6 +871,7 @@ e ship/co2 crusher 4,25 recipe=advanced-oxide-asteroid-crushing circuit_conditio
 e ship/co2_back inserter 2,24 E filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/co2_in inserter 2,26 W filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/co2_out long-handed-inserter 2,25 E filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="},{"index":2,"name":"calcite","quality":"normal","comparator":"="}]' use_filters=true
+e ship/coalgate decider-combinator -7,-9 decider_conditions='{"conditions":[{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":30},{"first_signal":{"type":"item","name":"sulfur"},"comparator":">","constant":15,"compare_type":"and"}],"outputs":[{"signal":{"type":"virtual","name":"signal-C"},"copy_count_from_input":false}]}'
 e ship/colE0 asteroid-collector 18,-37 E circuit_set_filters=true
 e ship/colE1 asteroid-collector 18,-27 E circuit_set_filters=true
 e ship/colE2 asteroid-collector 18,-17 E circuit_set_filters=true
@@ -994,7 +998,7 @@ e ship/f_water_p21 pipe -19,-36 E
 e ship/f_water_p22 pipe -19,-29 E
 e ship/f_water_p23 pipe -18,-29 E
 e ship/fe0 electric-furnace 4,10 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":500}' circuit_enabled=true
-e ship/fe0_in inserter 2,11 W filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
+e ship/fe0_in long-handed-inserter 2,11 W filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
 e ship/fe0_out long-handed-inserter 2,10 E
 e ship/fe2 electric-furnace 4,16 S circuit_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":400}' circuit_enabled=true
 e ship/fe2_in inserter 2,17 W filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="}]' use_filters=true
@@ -1168,7 +1172,7 @@ e ship/frame assembling-machine-2 4,-57 recipe=flying-robot-frame circuit_condit
 e ship/frame_in inserter 2,-58 W
 e ship/frame_out long-handed-inserter 2,-57 E
 e ship/fw0 electric-furnace -4,10 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":500}' circuit_enabled=true
-e ship/fw0_in inserter -2,11 E filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
+e ship/fw0_in long-handed-inserter -2,11 E filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
 e ship/fw0_out long-handed-inserter -2,10 W
 e ship/fw2 electric-furnace -4,16 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":500}' circuit_enabled=true
 e ship/fw2_in inserter -2,17 E filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
@@ -1186,7 +1190,7 @@ e ship/g1_m_m chemical-plant -14,-34 recipe=light-oil-cracking
 e ship/gear assembling-machine-2 4,-11 recipe=iron-gear-wheel circuit_condition='{"first_signal":{"type":"item","name":"iron-gear-wheel"},"comparator":"<","constant":100}' circuit_enabled=true
 e ship/gear_in fast-inserter 2,-12 W
 e ship/gear_out long-handed-inserter 2,-11 E
-e ship/green assembling-machine-2 4,-24 recipe=logistic-science-pack circuit_condition='{"first_signal":{"type":"item","name":"logistic-science-pack"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/green assembling-machine-2 4,-24 recipe=logistic-science-pack circuit_condition='{"first_signal":{"type":"item","name":"logistic-science-pack"},"comparator":"<","constant":600}' circuit_enabled=true
 e ship/green_in inserter 2,-25 W
 e ship/green_out long-handed-inserter 2,-24 E
 e ship/h1_m_m chemical-plant -14,-26 recipe=heavy-oil-cracking
@@ -1226,20 +1230,20 @@ e ship/lab2_h2 inserter 10,-54 W
 e ship/lab2_in inserter 2,-55 W
 e ship/lab2b lab 8,-54
 e ship/lab2c lab 12,-54
-e ship/lds assembling-machine-2 4,-42 recipe=low-density-structure circuit_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":100}' circuit_enabled=true
+e ship/lds assembling-machine-2 4,-42 recipe=low-density-structure circuit_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":60}' circuit_enabled=true
 e ship/lds_in inserter 2,-43 W
 e ship/lds_out long-handed-inserter 2,-42 E
 e ship/lu_m_m chemical-plant -14,-42 recipe=lubricant
 e ship/mid medium-electric-pole 8,0
-e ship/mil assembling-machine-2 -4,-58 recipe=military-science-pack circuit_condition='{"first_signal":{"type":"item","name":"military-science-pack"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/mil assembling-machine-2 -4,-58 recipe=military-science-pack circuit_condition='{"first_signal":{"type":"item","name":"military-science-pack"},"comparator":"<","constant":150}' circuit_enabled=true
 e ship/mil_in inserter -2,-59 E
 e ship/mil_out long-handed-inserter -2,-58 W
 e ship/over0 long-handed-inserter 2,8 W circuit_set_filters=true use_filters=true
 e ship/over1 long-handed-inserter -2,8 E circuit_set_filters=true use_filters=true
-e ship/p1 chemical-plant -4,-43 W recipe=plastic-bar circuit_condition='{"first_signal":{"type":"item","name":"plastic-bar"},"comparator":"<","constant":300}' circuit_enabled=true
+e ship/p1 chemical-plant -4,-43 W recipe=plastic-bar circuit_condition='{"first_signal":{"type":"item","name":"plastic-bar"},"comparator":"<","constant":100}' circuit_enabled=true
 e ship/p1_in inserter -2,-44 E
 e ship/p1_out long-handed-inserter -2,-43 W
-e ship/pu assembling-machine-2 -4,-37 W recipe=processing-unit circuit_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":100}' circuit_enabled=true
+e ship/pu assembling-machine-2 -4,-37 W recipe=processing-unit circuit_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":30}' circuit_enabled=true
 e ship/pu_in inserter -2,-38 E
 e ship/pu_out long-handed-inserter -2,-37 W
 e ship/purple assembling-machine-2 -4,-52 recipe=production-science-pack circuit_condition='{"first_signal":{"type":"item","name":"production-science-pack"},"comparator":"<","constant":200}' circuit_enabled=true
@@ -1247,7 +1251,7 @@ e ship/purple_in inserter -2,-53 E
 e ship/purple_out long-handed-inserter -2,-52 W
 e ship/r1 oil-refinery -5,-31 recipe=simple-coal-liquefaction
 e ship/r1_in inserter -2,-32 E
-e ship/red assembling-machine-2 4,-21 recipe=automation-science-pack circuit_condition='{"first_signal":{"type":"item","name":"automation-science-pack"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/red assembling-machine-2 4,-21 recipe=automation-science-pack circuit_condition='{"first_signal":{"type":"item","name":"automation-science-pack"},"comparator":"<","constant":600}' circuit_enabled=true
 e ship/red_in inserter 2,-22 W
 e ship/red_out long-handed-inserter 2,-21 E
 e ship/s1 chemical-plant -4,-24 S recipe=sulfuric-acid
@@ -1342,7 +1346,7 @@ e ship/w1 chemical-plant -4,-11 E recipe=ice-melting
 e ship/w1_in inserter -2,-12 E
 e ship/w2 chemical-plant -4,-20 E recipe=ice-melting
 e ship/w2_in inserter -2,-21 E
-e ship/white assembling-machine-2 4,-45 recipe=space-science-pack circuit_condition='{"first_signal":{"type":"item","name":"space-science-pack"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/white assembling-machine-2 4,-45 recipe=space-science-pack circuit_condition='{"first_signal":{"type":"item","name":"space-science-pack"},"comparator":"<","constant":600}' circuit_enabled=true
 e ship/white_in inserter 2,-46 W
 e ship/white_out long-handed-inserter 2,-45 E
 e ship/yellow assembling-machine-2 -4,-55 recipe=utility-science-pack circuit_condition='{"first_signal":{"type":"item","name":"utility-science-pack"},"comparator":"<","constant":200}' circuit_enabled=true

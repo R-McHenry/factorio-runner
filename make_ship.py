@@ -222,6 +222,7 @@ ROWS = {W: [16, 6, -4, -14, -24, -34], E: [36, 26, 16, 6, -4, -14, -24, -34]}
 
 def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=True):
     s = Ship(); early = stage < 2
+    if stage == 13: build1 = {"pipe": 60, "lab": 1}; build2 = {**build2, "gun-turret": 6, "firearm-magazine": 3000}
     if early: am = "assembling-machine-1"
     # ---- south: crushers and furnaces
     fly = stage in (10, 13); STOP = -56 if fly else -41; FY = -53 if fly else -38

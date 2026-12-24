@@ -24,4 +24,32 @@ Start: 2,700 stone + 3,550 bricks + 10 electric furnaces = 10,000. `python chall
 - Chunks: collectors and their hands are told by a decider which kinds the ring is short of, so no kind clogs the others.
 
 ## Rebuild
-`challenge/play1.sh FOLDER` plays the first three game hours from nothing in about five minutes; then `drive.py` with `research.txt`.
+`challenge/play_all.sh FOLDER` plays the whole run from nothing with no hand on it. `play1.sh` is the first three hours alone. `drive.py` runs on and keeps the research queue; `sync.py FOLDER STAGE` brings a ship to a drawing.
+Drawings: `python make_ship.py s1|s9|s11|s12|s13` (in `challenge/`), written to `out/`.
+
+## What a real game did (game `main`, second start; no items by script, no player)
+| game hour | what |
+|---|---|
+| 0–2 | first ship (`s1`), red and green packs; then the full ship `s9` with the oil chain |
+| ~3 | 28 productivity modules in the oil chain and circuits, 18 more in the labs by hour 5 |
+| 7–11 | **stood still for four hours**: the hold was full, so the return belts stopped. Cause: crushers make iron ore as long as copper is short, and nothing took it. Cure: two hands that throw overboard whatever is over its cap |
+| 12–12.5 | 1,880 stone smelted to 940 bricks (54 slots of stone was a third of the hold, and military packs want bricks) |
+| 16 | quick north ring and big hands (`s11`): plastic from 2.2 to 4.4 a minute |
+| 23–25 | low density structure, ten more collectors round the bow (`s12`): carbon from 56 to 88 a minute |
+| 33–50 | 40-odd productivity-2 modules, labs first |
+| 50–55 | first military packs: seven stone technologies begun |
+| 60 | rocket-silo (its use here is that floor can be made aboard: 160 made since) |
+| 63 | engines and 34 guns on the real ship (`s13`) |
+
+## What was learnt (measured in the game)
+- **A mixed ring hands things out in bunches.** 40 of one thing pass in five seconds, then none for a minute, so an ordinary hand takes a few and the machine starves beside a full hold. Big hands on what comes in bulk doubled the oil chain.
+- **Carbon is the currency.** 11 carbonic chunks a minute is all that drifts past over Nauvis; that is 85–90 carbon, 18–20 coal, 6 plastic, about 3 blue packs a minute.
+- **Sulfur has to be kept back for the blue packs** (they need one in two packs, coal eats the rest): coal is made only while the hold has more than 15.
+- **The south's two hands into the hub are the next limit** (about 360 things a minute). When floor or guns are being made, plates jam that belt and carbon with it. The two furnaces nearest the hub now take ore off the return belt itself.
+- A paste resets settings: limits belong in `make_ship.py`.
+
+## Flight, on the bench (BENCH: free items, all technologies given except weapon levels above 2)
+- `s10`, rounds made at the tip and laid by two hands: torn apart before Gleba (19 of 30 guns, 660 floor lost).
+- 3,000 magazines in the hold, carried by the north ring to its tip and laid from there on the belt round the ship: reached Gleba with 28 of 30 guns, came home with 24.
+- `s13`, 34 guns between 23 collectors: **Nauvis to Gleba in about 7 minutes with nothing lost**, about 1,450 magazines used.
+- Lying at Gleba costs 57 magazines a minute and the ship makes 24: it cannot stay there.
