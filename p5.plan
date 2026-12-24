@@ -8,6 +8,7 @@ from p4
   decon -14,-1,-14,-1
   decon -6,-6,2,2
   at +15s
+  research fast-inserter battery robotics advanced-material-processing-2 logistic-robotics worker-robots-speed-2 processing-unit
   m: paste out/mall3.fkp @0,0 ghosts
   when have roboport >= 2
   pt: paste out/ports.fkp @0,0 ghosts

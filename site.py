@@ -237,7 +237,7 @@ mall3()
 # -- 16b: two ports of our own making, northwest and southwest: nothing reached past x -66
 h = site.layer("ports")
 h.add("roboport", -62, -60); h.add("roboport", -62, 39)
-polechain(h, (-29, -60), (-59, -60)); polechain(h, (-24, 62), (-59, 40))
+polechain(h, (-29, -60), (-59, -60)); h.pole(-59, -60); polechain(h, (-24, 62), (-59, 40)); h.pole(-59, 40)
 h.write()
 # -- 12: the second metal works, west along the same lava pipe: calcite comes and stone goes on one belt, a lane each
 g = site.layer("metal2")
