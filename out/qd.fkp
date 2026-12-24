@@ -1,0 +1,23 @@
+fkp 3 qd
+e qd1 requester-chest -2,18 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":5,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":20,"index":6,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":20,"index":7,"name":"iron-stick","quality":"normal"}],"index":1}]}'
+e qd2 assembling-machine-1 -2,15 recipe=pipe
+e qd3 inserter -2,17 S
+e qd4 inserter -4,15 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"pipe","type":"item"}}'
+e qd5 assembling-machine-1 1,18 recipe=medium-electric-pole
+e qd6 inserter -1,18 W
+e qd7 inserter 1,20 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
+e qd8 assembling-machine-1 -2,21 recipe=electric-mining-drill
+e qd9 inserter -2,19
+e qd10 inserter 0,21 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e qd11 assembling-machine-1 -5,18 recipe=copper-cable
+e qd12 inserter -3,18 E
+e qd13 inserter -5,16 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"copper-cable","type":"item"}}'
+e qd14 passive-provider-chest 1,21
+e qd15 passive-provider-chest -5,15
+e qd16 medium-electric-pole -4,16
+e qd17 medium-electric-pole 0,20
+e s155 medium-electric-pole -9,14
+e qred17 medium-electric-pole 0,10
+w 0 copper qd16 s155
+w 0 copper qd17 qd16
+w 0 copper qd16 qred17

@@ -1,0 +1,4 @@
+fkp 3 s1w
+e s1w1 assembling-machine-1 -15,8 recipe=transport-belt
+e s1w2 inserter -13,8 E
+e s1w3 inserter -15,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"transport-belt","type":"item"}}'

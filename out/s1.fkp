@@ -1,0 +1,87 @@
+fkp 3 s1
+e s11 solar-panel 6,-27
+e s12 solar-panel 10,-27
+e s13 solar-panel 6,-24
+e s14 solar-panel 10,-24
+e s15 solar-panel 6,-21
+e s16 solar-panel 10,-21
+e s17 solar-panel 6,-18
+e s18 solar-panel 10,-18
+e s19 solar-panel 6,-15
+e s110 solar-panel 10,-15
+e s111 solar-panel 6,-12
+e s112 solar-panel 10,-12
+e s113 solar-panel 6,-9
+e s114 solar-panel 10,-9
+e s115 medium-electric-pole 8,-26
+e s116 medium-electric-pole 8,-20
+e s117 medium-electric-pole 8,-14
+e s118 medium-electric-pole 8,-9
+e s119 roboport -12,17
+e s120 medium-electric-pole -10,-8
+e s121 requester-chest -22,-2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-ore","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"coal","quality":"normal"}],"index":1}]}'
+e s122 stone-furnace -21,-4
+e s123 inserter -22,-3 S filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true
+e s124 inserter -23,-4 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e s125 stone-furnace -19,-2
+e s126 inserter -21,-2 W filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true
+e s127 inserter -20,-1 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e s128 stone-furnace -22,1
+e s129 inserter -22,-1 filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true
+e s130 inserter -21,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e s131 stone-furnace -24,-1
+e s132 inserter -23,-2 E filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true
+e s133 inserter -24,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e s134 storage-chest -24,-4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e s135 storage-chest -20,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e s136 medium-electric-pole -21,-1
+e s137 medium-electric-pole -25,-5
+e s138 requester-chest -12,-2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-ore","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"copper-ore","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"coal","quality":"normal"}],"index":1}]}'
+e s139 stone-furnace -11,-4
+e s140 inserter -12,-3 S filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true
+e s141 inserter -13,-4 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e s142 stone-furnace -14,-1
+e s143 inserter -13,-2 E filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true
+e s144 inserter -14,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e s145 stone-furnace -9,-2
+e s146 inserter -11,-2 W filters='[{"comparator":"=","index":1,"name":"copper-ore","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true
+e s147 inserter -10,-1 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"copper-plate","type":"item"}}'
+e s148 stone-furnace -12,1
+e s149 inserter -12,-1 filters='[{"comparator":"=","index":1,"name":"copper-ore","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true
+e s150 inserter -11,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"copper-plate","type":"item"}}'
+e s151 storage-chest -14,-4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e s152 storage-chest -10,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e s153 medium-electric-pole -11,-1
+e s154 medium-electric-pole -15,-5
+e s155 medium-electric-pole -9,14
+e s156 requester-chest -12,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":10,"index":5,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":40,"index":6,"name":"stone","quality":"normal"},{"comparator":"=","count":8,"index":7,"name":"transport-belt","quality":"normal"}],"index":1}]}'
+e s157 assembling-machine-1 -12,5 recipe=iron-gear-wheel
+e s158 inserter -12,7 S
+e s159 inserter -14,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e s160 assembling-machine-1 -9,8 recipe=copper-cable
+e s161 inserter -11,8 W
+e s162 inserter -9,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"copper-cable","type":"item"}}'
+e s163 assembling-machine-1 -12,11 recipe=electronic-circuit
+e s164 inserter -12,9
+e s165 inserter -10,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e s166 passive-provider-chest -9,11
+e s167 passive-provider-chest -15,5
+e s168 medium-electric-pole -14,6
+e s169 medium-electric-pole -10,10
+e kit13 medium-electric-pole -10,-14
+e kit15 medium-electric-pole 1,-19
+e kit16 medium-electric-pole 1,-15
+w 0 copper s169 s155
+w 0 copper s118 s117
+w 0 copper s137 s136
+w 0 copper s154 s153
+w 0 copper s169 s168
+w 0 copper s154 s120
+w 0 copper s116 s115
+w 0 copper s117 s116
+w 0 copper s120 kit13
+w 0 copper s116 kit15
+w 0 copper s117 kit16
+w 0 copper s153 s120
+w 0 copper s154 s136
+w 0 copper s168 s153

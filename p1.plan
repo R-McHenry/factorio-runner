@@ -1,0 +1,32 @@
+# the rocks age: from the kit to red science, all iron and copper out of volcanic rocks
+from start
+(
+[ x1: game --file lua/rocks.lua -64 -78 42 -26
+  x2: game --file lua/rocks.lua -64 -26 42 71
+]
+[ a: paste out/s1.fkp @0,0 ghosts
+  recipe @-12,11 assembling-machine-1 stone-furnace
+  when made stone-furnace >= 12
+  recipe @-12,11 assembling-machine-1 electronic-circuit
+  when made electronic-circuit >= 21
+  recipe @-12,11 assembling-machine-1 lab
+  when made lab >= 2
+  l: paste out/labs.fkp @0,0 ghosts
+  recipe @-12,11 assembling-machine-1 automation-science-pack
+  when made automation-science-pack >= 10
+  research automation logistic-science-pack electric-mining-drill steel-processing logistics
+  recipe @-12,11 assembling-machine-1 electronic-circuit
+  when research automation
+  when made electronic-circuit >= 60
+  w: paste out/s1w.fkp @0,0 ghosts
+  b: paste out/qb.fkp @0,0 ghosts
+  recipe @-12,11 assembling-machine-1 assembling-machine-1
+  when made assembling-machine-1 >= 4
+  recipe @-12,11 assembling-machine-1 electronic-circuit
+  r: paste out/qred.fkp @0,0 ghosts
+  f: paste out/fq3.fkp @0,0 ghosts
+  when built b
+  when built r
+  save p1
+] )
+end +60m
