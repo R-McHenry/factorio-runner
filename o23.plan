@@ -1,0 +1,21 @@
+# O23: played again from 40h01 (o22b): the first try lost the kit's spidertron and the silo to a raid. Robots back from the ship, repair packs,
+# piercing rounds, six more stands in the north-west; the ship is not pasted again (friction.md)
+from o22b
+game --file lua/queue.lua x repair-pack physical-projectile-damage-6 weapon-shooting-speed-6 worker-robots-speed-3 research-speed-3 mining-productivity-3
+game --file lua/down.lua name=ship construction-robot:34 logistic-robot:8
+game --file lua/ask.lua name=ship construction-robot:12 logistic-robot:7
+game --file spider.lua trash unrequested=no
+game --file spider.lua requests repair-pack=10
+paste out/full1.fkp @0,0 ghosts
+paste out/guard2.fkp @0,0 ghosts
+game --file lua/arm.lua x firearm-magazine=10 below=5
+[ at +5m
+  paste out/full1.fkp @0,0 ghosts
+  paste out/guard2.fkp @0,0 ghosts
+  game --file lua/arm.lua x firearm-magazine=10 below=5
+]
+on again repeat 20m when time > 10m do paste out/full1.fkp @0,0 ghosts
+on guard repeat 20m when time > 10m do paste out/guard2.fkp @0,0 ghosts
+on saver repeat 30m when time > 10m do save o23now
+on tour repeat 10m when time > 10m do game --file lua/arm.lua x firearm-magazine=10 below=5
+end +2400m
