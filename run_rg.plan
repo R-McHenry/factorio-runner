@@ -1,0 +1,8 @@
+# research while the next stage is drawn (a rehearsal)
+from base_runs
+[ research logistic-science-pack steel-processing automation-2 fast-inserter electric-energy-distribution-1 advanced-material-processing engine
+  when research automation-2
+  save rg1
+  stop
+]
+end 200m

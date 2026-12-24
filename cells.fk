@@ -1,5 +1,5 @@
 # The island's own row cells.
-import Drill, Lab from "machines.fk"
+import Drill, Lab, Assembler from "machines.fk"
 # Two electric drills, north and south of one belt that runs east.
 module MinePair<item> box (-1, -3) (1, 3) {
   c = Literal<file="ents/minepair.ent"> @(0, 0)
@@ -21,4 +21,19 @@ module LabCell4<use = 0.0167> box (-1, -3) (1, 3) {
   net b: b_i -> b_o, m.feed
   net c_: c_i -> c_o, m.feed
   net d: d_i -> d_o, m.feed
+}
+# A maker of three things: `a` and `b` share the near belt, a lane each; `far` has the belt behind it.
+module Cell3<entity = assembling-machine-1, recipe, a, b, far, out> box (-1, -4) (1, 3) {
+  c = Literal<file="ents/cell3.ent"> @(0, 0)
+  m = Assembler<entity=$entity, recipe=$recipe> @(0, 0)
+  port a_in, b_in: in $a | $b @(-1, -3, w)
+  port a_out, b_out: out $a | $b @(1, -3, e)
+  port f_in: in $far @(-1, -4, w)
+  port f_out: out $far @(1, -4, e)
+  port p_in: in $out @(-1, 3, w)
+  port p_out: out $out @(1, 3, e)
+  net na: a_in -> a_out, m.feed
+  net nb: b_in -> b_out, m.feed
+  net nf: f_in -> f_out, m.feed
+  net np: p_in, m.take -> p_out
 }

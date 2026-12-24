@@ -9,9 +9,9 @@ arm(dr, "h3e", *HUBS[3], "E", "underground-belt", 40); arm(dr, "h3s", *HUBS[3], 
 arm(dr, "h3w", *HUBS[3], "W", "long-handed-inserter", 30); arm(dr, "h3n", *HUBS[3], "N", "lab", 4)
 for c in ((2, 2), (-2, -2)):
     for h in (2, 3): dr.put("polesx", "medium-electric-pole", HUBS[h][0] + c[0], HUBS[h][1] + c[1])
-dr.put("ports2", "roboport", 22, -24)
+dr.put("ports2", "roboport", 35, -24)
 base = routed("base.fk", "b_", W, window=(-58, -56, 54, 46))
 pre = lambda *ns: (lambda k: any(k.startswith("b_" + n) for n in ns))
 hubs = {h: (lambda k, h=h: k.startswith("a_" + h)) for h in ("h2e", "h2s", "h2w", "h2n", "h3e", "h3s", "h3w", "h3n", "h2", "h3")}
 finish("base", W, merge(base, dr.layout()), {**hubs, "ports2": lambda k: k.startswith("a_ports2"), "fe": pre("femine", "fe_", "comine", "_feo", "_coal", "fetap", "_fep"),
-    "cu": pre("cumine", "cu_", "_cuo", "cutap", "_cup"), "labs": pre("labs", "_rp", "_gp"), "rg": lambda k: k.startswith("b_")}, keep=hubs_ground())
+    "cu": pre("cumine", "cu_", "_cuo", "cutap", "_cup"), "labs": pre("labs", "_rp", "_gp", "_bl", "_wh"), "rg": lambda k: k.startswith("b_")}, keep=hubs_ground() | stands_on("iron2.fk", 1))

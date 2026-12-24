@@ -1,0 +1,603 @@
+fkp 3 flat
+cover w
+e +w/i__coal_b0 transport-belt -21,13 W
+e +w/i__coal_b1 transport-belt -22,13 W
+e +w/i__coal_b2 transport-belt -23,13 W
+e +w/i__coal_b3 transport-belt -24,13 W
+e +w/i__coal_b4 transport-belt -25,13 W
+e +w/i__coal_b5 transport-belt -26,13 W
+e +w/i__coal_b6 transport-belt -27,13 W
+e +w/i__coal_b7 transport-belt -28,13 W
+e +w/i__coal_b8 transport-belt -29,13 W
+e +w/i__coal_b9 transport-belt -30,13 W
+e +w/i__coal_b10 transport-belt -31,13 W
+e +w/i__coal_b11 transport-belt -32,13 S
+e +w/i__coal_b12 transport-belt -32,14 S
+e +w/i__coal_b13 transport-belt -32,15 S
+e +w/i__coal_b14 transport-belt -32,16 S
+e +w/i__coal_b15 transport-belt -32,17 S
+e +w/i__coal_b16 transport-belt -32,18 S
+e +w/i__coal_b17 transport-belt -32,19 S
+e +w/i__coal_b18 transport-belt -32,20 S
+e +w/i__coal_b19 transport-belt -32,21 S
+e +w/i__coal_b20 transport-belt -32,22 S
+e +w/i__coal_b21 transport-belt -32,23 S
+e +w/i__coal_b22 transport-belt -32,24 S
+e +w/i__coal_b23 transport-belt -32,25 S
+e +w/i__coal_b24 transport-belt -32,26 S
+e +w/i__coal_b25 transport-belt -32,33 S
+e +w/i__coal_b26 transport-belt -32,34 S
+e +w/i__coal_b27 transport-belt -32,35 S
+e +w/i__coal_b28 transport-belt -32,36 S
+e +w/i__coal_b29 transport-belt -32,37 S
+e +w/i__coal_b30 transport-belt -32,45 E
+e +w/i__coal_b31 transport-belt -26,45
+e +w/i__coal_b32 transport-belt -26,44 E
+e +w/i__coal_b33 transport-belt -33,45 S
+e +w/i__coal_b34 transport-belt -33,46 S
+e +w/i__coal_b35 transport-belt -33,47 S
+e +w/i__coal_b36 transport-belt -33,48 S
+e +w/i__coal_b37 transport-belt -33,49 S
+e +w/i__coal_b38 transport-belt -33,50 S
+e +w/i__coal_b39 transport-belt -33,51 S
+e +w/i__coal_b40 transport-belt -33,52 S
+e +w/i__coal_b41 transport-belt -33,53 S
+e +w/i__coal_b42 transport-belt -33,54 E
+e +w/i__coal_b43 transport-belt -32,54 E
+e +w/i__coal_b44 transport-belt -31,54 E
+e +w/i__coal_b45 transport-belt -30,54 E
+e +w/i__coal_b46 transport-belt -21,-2 S
+e +w/i__coal_b47 transport-belt -21,-1 S
+e +w/i__coal_b48 transport-belt -21,0 S
+e +w/i__coal_b49 transport-belt -21,1 S
+e +w/i__coal_b50 transport-belt -21,2 S
+e +w/i__coal_b51 transport-belt -21,3 S
+e +w/i__coal_b52 transport-belt -21,4 S
+e +w/i__coal_b53 transport-belt -21,5 S
+e +w/i__coal_b54 transport-belt -21,6 S
+e +w/i__coal_b55 transport-belt -21,7 S
+e +w/i__coal_b56 transport-belt -21,8 S
+e +w/i__coal_b57 transport-belt -21,9 S
+e +w/i__coal_b58 transport-belt -21,10 S
+e +w/i__coal_b59 transport-belt -21,11 S
+e +w/i__coal_b60 transport-belt -21,12 S
+e +w/i__coal_s0 splitter -33,44 S
+e +w/i__coal_u0 underground-belt -32,27 S ug=in
+e +w/i__coal_u1 underground-belt -32,32 S ug=out
+e +w/i__coal_u2 underground-belt -32,38 S ug=in
+e +w/i__coal_u3 underground-belt -32,43 S ug=out
+e +w/i__coal_u4 underground-belt -31,45 E ug=in
+e +w/i__coal_u5 underground-belt -27,45 E ug=out
+e +w/i__coal_u6 underground-belt -29,54 E ug=in
+e +w/i__coal_u7 underground-belt -24,54 E ug=out
+e +w/i__coal_z0 transport-belt -20,13 W
+e +w/i__feo_b0 transport-belt -30,44 W host=coal
+e +w/i__feo_b1 transport-belt -31,44 S host=coal
+e +w/i__feo_b2 transport-belt -38,49 E host=coal
+e +w/i__feo_b3 transport-belt -37,49 host=coal
+e +w/i__feo_b4 transport-belt -37,48 host=coal
+e +w/i__feo_b5 transport-belt -37,47 host=coal
+e +w/i__feo_b6 transport-belt -37,46 host=coal
+e +w/i__feo_b7 transport-belt -37,45 host=coal
+e +w/i__feo_b8 transport-belt -37,44 host=coal
+e +w/i__feo_b9 transport-belt -37,43 E host=coal
+e +w/i__feo_b10 transport-belt -30,43 S host=coal
+e +w/i__feo_u0 underground-belt -36,43 E ug=in host=coal
+e +w/i__feo_u1 underground-belt -31,43 E ug=out host=coal
+e +w/i__feo_z0 transport-belt -29,44 W host=coal
+e +w/i__fep_b0 transport-belt 7,49 E host=coal
+e +w/i__fep_b1 transport-belt 8,49 host=coal
+e +w/i__fep_b2 transport-belt 8,48 host=coal
+e +w/i__fep_b3 transport-belt 8,47 host=coal
+e +w/i__fep_b4 transport-belt 8,46 host=coal
+e +w/i__fep_b5 transport-belt 8,45 host=coal
+e +w/i__fep_b6 transport-belt 8,43 W host=coal
+e +w/i__fep_b7 transport-belt 7,43 W host=coal
+e +w/i__fep_b8 transport-belt 6,43 W host=coal
+e +w/i__fep_b9 transport-belt 5,43 W host=coal
+e +w/i__fep_b10 transport-belt 4,43 W host=coal
+e +w/i__fep_b11 transport-belt 3,43 W host=coal
+e +w/i__fep_b12 transport-belt 2,43 W host=coal
+e +w/i__fep_b13 transport-belt 1,43 W host=coal
+e +w/i__fep_b14 transport-belt 0,43 W host=coal
+e +w/i__fep_b15 transport-belt -1,43 W host=coal
+e +w/i__fep_b16 transport-belt -2,43 W host=coal
+e +w/i__fep_b17 transport-belt -3,43 W host=coal
+e +w/i__fep_b18 transport-belt -4,43 W host=coal
+e +w/i__fep_b19 transport-belt -5,43 W host=coal
+e +w/i__fep_b20 transport-belt -6,43 W host=coal
+e +w/i__fep_b21 transport-belt -7,43 W host=coal
+e +w/i__fep_b22 transport-belt -8,43 W host=coal
+e +w/i__fep_b23 transport-belt -9,43 W host=coal
+e +w/i__fep_b24 transport-belt -10,43 W host=coal
+e +w/i__fep_b25 transport-belt -11,43 W host=coal
+e +w/i__fep_b26 transport-belt -12,43 W host=coal
+e +w/i__fep_b27 transport-belt -13,43 W host=coal
+e +w/i__fep_b28 transport-belt -14,43 W host=coal
+e +w/i__fep_b29 transport-belt -15,43 W host=coal
+e +w/i__fep_b30 transport-belt -16,43 W host=coal
+e +w/i__fep_b31 transport-belt -17,43 W host=coal
+e +w/i__fep_b32 transport-belt -18,43 W host=coal
+e +w/i__fep_b33 transport-belt -19,43 W host=coal
+e +w/i__fep_b34 transport-belt -20,43 W host=coal
+e +w/i__fep_b35 transport-belt -21,43 W host=coal
+e +w/i__fep_b36 transport-belt -22,43 W host=coal
+e +w/i__fep_b37 transport-belt -23,43 W host=coal
+e +w/i__fep_b38 transport-belt -24,43 W host=coal
+e +w/i__fep_b39 transport-belt -25,43 W host=coal
+e +w/i__fep_b40 transport-belt -26,43 W host=coal
+e +w/i__fep_b41 transport-belt -27,43 W host=coal
+e +w/i__fep_b42 transport-belt -28,43 S host=coal
+e +w/i__fep_b43 transport-belt -28,44 S host=coal
+e +w/i__fep_b44 transport-belt -28,45 S host=coal
+e +w/i__fep_b45 transport-belt -28,46 W host=coal
+e +w/i__fep_b46 transport-belt -29,46 W host=coal
+e +w/i__fep_b47 transport-belt -30,46 W host=coal
+e +w/i__fep_b48 transport-belt -31,46 W host=coal
+e +w/i__fep_b49 transport-belt -32,46 W host=coal
+e +w/i__fep_b50 transport-belt 9,43 host=coal
+e +w/i__fep_b51 transport-belt 9,42 E host=coal
+e +w/i__fep_b52 transport-belt 10,42 E host=coal
+e +w/i__fep_b53 transport-belt 11,42 E host=coal
+e +w/i__fep_b54 transport-belt 12,42 E host=coal
+e +w/i__fep_b55 transport-belt 13,42 E host=coal
+e +w/i__fep_b56 transport-belt 14,42 E host=coal
+e +w/i__fep_b57 transport-belt 21,42 host=coal
+e +w/i__fep_b58 transport-belt 21,35 host=coal
+e +w/i__fep_b59 transport-belt 21,34 host=coal
+e +w/i__fep_b60 transport-belt 21,33 host=coal
+e +w/i__fep_b61 transport-belt 21,32 host=coal
+e +w/i__fep_b62 transport-belt 21,31 host=coal
+e +w/i__fep_b63 transport-belt 21,30 host=coal
+e +w/i__fep_b64 transport-belt 21,29 host=coal
+e +w/i__fep_b65 transport-belt 21,28 host=coal
+e +w/i__fep_b66 transport-belt 21,27 host=coal
+e +w/i__fep_b67 transport-belt 21,26 host=coal
+e +w/i__fep_b68 transport-belt 21,25 host=coal
+e +w/i__fep_b69 transport-belt 21,24 host=coal
+e +w/i__fep_b70 transport-belt 21,23 host=coal
+e +w/i__fep_b71 transport-belt 21,22 host=coal
+e +w/i__fep_b72 transport-belt 21,21 host=coal
+e +w/i__fep_b73 transport-belt 21,20 W host=coal
+e +w/i__fep_b74 transport-belt 20,20 W host=coal
+e +w/i__fep_b75 transport-belt 19,20 host=coal
+e +w/i__fep_b76 transport-belt 19,19 host=coal
+e +w/i__fep_b77 transport-belt 19,18 host=coal
+e +w/i__fep_b78 transport-belt 19,17 host=coal
+e +w/i__fep_b79 transport-belt 19,16 host=coal
+e +w/i__fep_b80 transport-belt 19,15 host=coal
+e +w/i__fep_b81 transport-belt 19,14 host=coal
+e +w/i__fep_b82 transport-belt 19,13 host=coal
+e +w/i__fep_b83 transport-belt 19,12 host=coal
+e +w/i__fep_b84 transport-belt 19,11 host=coal
+e +w/i__fep_b85 transport-belt 19,10 host=coal
+e +w/i__fep_b86 transport-belt 19,9 host=coal
+e +w/i__fep_b87 transport-belt 19,8 host=coal
+e +w/i__fep_b88 transport-belt 19,7 host=coal
+e +w/i__fep_b89 transport-belt 19,6 host=coal
+e +w/i__fep_b90 transport-belt 19,5 host=coal
+e +w/i__fep_b91 transport-belt 19,4 host=coal
+e +w/i__fep_b92 transport-belt 19,3 host=coal
+e +w/i__fep_b93 transport-belt 19,2 host=coal
+e +w/i__fep_b94 transport-belt 19,1 host=coal
+e +w/i__fep_b95 transport-belt 19,0 host=coal
+e +w/i__fep_b96 transport-belt 19,-1 host=coal
+e +w/i__fep_b97 transport-belt 19,-2 host=coal
+e +w/i__fep_b98 transport-belt 19,-3 host=coal
+e +w/i__fep_b99 transport-belt 19,-4 host=coal
+e +w/i__fep_b100 transport-belt 19,-5 host=coal
+e +w/i__fep_b101 transport-belt 19,-6 host=coal
+e +w/i__fep_b102 transport-belt 19,-7 host=coal
+e +w/i__fep_b103 transport-belt 19,-8 host=coal
+e +w/i__fep_b104 transport-belt 19,-9 host=coal
+e +w/i__fep_b105 transport-belt 19,-10 host=coal
+e +w/i__fep_b106 transport-belt 19,-11 host=coal
+e +w/i__fep_b107 transport-belt 19,-12 host=coal
+e +w/i__fep_b108 transport-belt 19,-13 host=coal
+e +w/i__fep_b109 transport-belt 19,-14 host=coal
+e +w/i__fep_b110 transport-belt 19,-15 host=coal
+e +w/i__fep_b111 transport-belt 19,-16 host=coal
+e +w/i__fep_b112 transport-belt 19,-17 host=coal
+e +w/i__fep_b113 transport-belt 19,-24 W host=coal
+e +w/i__fep_b114 transport-belt 18,-24 S host=coal
+e +w/i__fep_b115 transport-belt 18,-23 S host=coal
+e +w/i__fep_s0 splitter 9,44 host=coal
+e +w/i__fep_u0 underground-belt 15,42 E ug=in host=coal
+e +w/i__fep_u1 underground-belt 20,42 E ug=out host=coal
+e +w/i__fep_u2 underground-belt 21,41 ug=in host=coal
+e +w/i__fep_u3 underground-belt 21,36 ug=out host=coal
+e +w/i__fep_u4 underground-belt 19,-18 ug=in host=coal
+e +w/i__fep_u5 underground-belt 19,-23 ug=out host=coal
+e +w/i__st_b0 transport-belt 18,21
+e +w/i__st_b1 transport-belt 18,20
+e +w/i__st_b2 transport-belt 18,19
+e +w/i__st_b3 transport-belt 18,18
+e +w/i__st_b4 transport-belt 18,17
+e +w/i__st_b5 transport-belt 18,16
+e +w/i__st_b6 transport-belt 18,15
+e +w/i__st_b7 transport-belt 18,14
+e +w/i__st_b8 transport-belt 18,13
+e +w/i__st_b9 transport-belt 18,12
+e +w/i__st_b10 transport-belt 18,11
+e +w/i__st_b11 transport-belt 18,10
+e +w/i__st_b12 transport-belt 18,9
+e +w/i__st_b13 transport-belt 18,8
+e +w/i__st_b14 transport-belt 18,7
+e +w/i__st_b15 transport-belt 18,6
+e +w/i__st_b16 transport-belt 18,5
+e +w/i__st_b17 transport-belt 18,4
+e +w/i__st_b18 transport-belt 18,3
+e +w/i__st_b19 transport-belt 18,2
+e +w/i__st_b20 transport-belt 18,1
+e +w/i__st_b21 transport-belt 18,0
+e +w/i__st_b22 transport-belt 18,-1
+e +w/i__st_b23 transport-belt 18,-2
+e +w/i__st_b24 transport-belt 18,-3
+e +w/i__st_b25 transport-belt 18,-4
+e +w/i__st_b26 transport-belt 18,-5
+e +w/i__st_b27 transport-belt 18,-6
+e +w/i__st_b28 transport-belt 18,-7
+e +w/i__st_b29 transport-belt 18,-8
+e +w/i__st_b30 transport-belt 18,-9
+e +w/i__st_b31 transport-belt 18,-10
+e +w/i__st_b32 transport-belt 18,-11
+e +w/i__st_b33 transport-belt 18,-12
+e +w/i__st_b34 transport-belt 18,-13
+e +w/i__st_b35 transport-belt 18,-14
+e +w/i__st_b36 transport-belt 18,-15
+e +w/i__st_b37 transport-belt 18,-16
+e +w/i__st_b38 transport-belt 18,-17
+e +w/i__st_b39 transport-belt 18,-18
+e +w/i__st_b40 transport-belt 18,-19
+e +w/i__st_b41 transport-belt 18,-20
+e +w/i__st_b42 transport-belt 18,-21
+e +w/i__st_b43 transport-belt 18,-22 E
+e +w/i__st_b44 transport-belt 19,-22 E
+e +w/i__st_b45 transport-belt 20,-22 E
+e +w/i__st_b46 transport-belt 21,-22 E
+e +w/i__st_b47 transport-belt 22,-22 E
+e +w/i__st_b48 transport-belt 23,-22 E
+e +w/i__st_b49 transport-belt 24,-22 E
+e +w/i__st_b50 transport-belt 25,-22 E
+e +w/i__st_b51 transport-belt 26,-22 E
+e +w/i__st_b52 transport-belt 27,-22 E
+e +w/i__st_b53 transport-belt 34,-22 E
+e +w/i__st_b54 transport-belt 35,-22 E
+e +w/i__st_b55 transport-belt 36,-22 E
+e +w/i__st_b56 transport-belt 37,-22 E
+e +w/i__st_b57 transport-belt 38,-22 E
+e +w/i__st_b58 transport-belt 39,-22 E
+e +w/i__st_b59 transport-belt 40,-22 E
+e +w/i__st_b60 transport-belt 41,-22 E
+e +w/i__st_b61 transport-belt 42,-22 E
+e +w/i__st_b62 transport-belt 43,-22 E
+e +w/i__st_b63 transport-belt 44,-22 E
+e +w/i__st_b64 transport-belt 45,-22 E
+e +w/i__st_b65 transport-belt 46,-22 E
+e +w/i__st_b66 transport-belt 47,-22 E
+e +w/i__st_b67 transport-belt 48,-22 E
+e +w/i__st_b68 transport-belt 49,-22 E
+e +w/i__st_b69 transport-belt 50,-22 E
+e +w/i__st_b70 transport-belt 51,-22 E
+e +w/i__st_b71 transport-belt 52,-22 E
+e +w/i__st_b72 transport-belt 53,-22 E
+e +w/i__st_b73 transport-belt 54,-22 E
+e +w/i__st_b74 transport-belt 55,-22 E
+e +w/i__st_b75 transport-belt 56,-22
+e +w/i__st_b76 transport-belt 56,-23
+e +w/i__st_b77 transport-belt 56,-24
+e +w/i__st_b78 transport-belt 56,-25
+e +w/i__st_b79 transport-belt 56,-26 E
+e +w/i__st_b80 transport-belt -3,59
+e +w/i__st_b81 transport-belt -3,52 W
+e +w/i__st_b82 transport-belt -4,52
+e +w/i__st_b83 transport-belt -4,51 W
+e +w/i__st_b84 transport-belt -5,51 W
+e +w/i__st_b85 transport-belt -6,51 W
+e +w/i__st_b86 transport-belt -7,51 W
+e +w/i__st_b87 transport-belt -8,51 W
+e +w/i__st_b88 transport-belt -9,51 W
+e +w/i__st_b89 transport-belt -10,51 W
+e +w/i__st_b90 transport-belt -11,51 W
+e +w/i__st_b91 transport-belt -12,51 W
+e +w/i__st_b92 transport-belt -13,51 W
+e +w/i__st_b93 transport-belt -14,51 W
+e +w/i__st_b94 transport-belt -15,51 W
+e +w/i__st_b95 transport-belt -16,51 W
+e +w/i__st_b96 transport-belt -17,51 W
+e +w/i__st_b97 transport-belt -18,51 W
+e +w/i__st_b98 transport-belt -19,51 W
+e +w/i__st_b99 transport-belt -20,51 W
+e +w/i__st_b100 transport-belt -21,51 W
+e +w/i__st_b101 transport-belt -22,51 W
+e +w/i__st_b102 transport-belt -23,51 W
+e +w/i__st_b103 transport-belt -24,51 W
+e +w/i__st_b104 transport-belt -25,51 W
+e +w/i__st_b105 transport-belt -26,51
+e +w/i__st_b106 transport-belt -26,50
+e +w/i__st_b107 transport-belt -26,49
+e +w/i__st_b108 transport-belt -26,48
+e +w/i__st_b109 transport-belt -26,41 E
+e +w/i__st_b110 transport-belt -25,41 E
+e +w/i__st_b111 transport-belt -24,41 E
+e +w/i__st_b112 transport-belt -23,41 E
+e +w/i__st_b113 transport-belt -22,41 E
+e +w/i__st_b114 transport-belt -21,41 E
+e +w/i__st_b115 transport-belt -20,41 E
+e +w/i__st_b116 transport-belt -19,41 E
+e +w/i__st_b117 transport-belt -18,41 E
+e +w/i__st_b118 transport-belt -17,41 E
+e +w/i__st_b119 transport-belt -16,41 E
+e +w/i__st_b120 transport-belt -15,41 E
+e +w/i__st_b121 transport-belt -14,41 E
+e +w/i__st_b122 transport-belt -13,41 E
+e +w/i__st_b123 transport-belt -12,41 E
+e +w/i__st_b124 transport-belt -11,41 E
+e +w/i__st_b125 transport-belt -10,41 E
+e +w/i__st_b126 transport-belt -9,41 E
+e +w/i__st_b127 transport-belt -8,41 E
+e +w/i__st_b128 transport-belt -7,41 E
+e +w/i__st_b129 transport-belt -6,41 E
+e +w/i__st_b130 transport-belt -5,41 E
+e +w/i__st_b131 transport-belt -4,41 E
+e +w/i__st_b132 transport-belt -3,41 E
+e +w/i__st_b133 transport-belt -2,41 E
+e +w/i__st_b134 transport-belt -1,41 E
+e +w/i__st_b135 transport-belt 0,41 E
+e +w/i__st_b136 transport-belt 1,41 E
+e +w/i__st_b137 transport-belt 2,41 E
+e +w/i__st_b138 transport-belt 3,41 E
+e +w/i__st_b139 transport-belt 4,41 E
+e +w/i__st_b140 transport-belt 5,41 E
+e +w/i__st_b141 transport-belt 6,41 E
+e +w/i__st_b142 transport-belt 7,41 E
+e +w/i__st_b143 transport-belt 8,41 E
+e +w/i__st_b144 transport-belt 9,41 E
+e +w/i__st_b145 transport-belt 10,41 E
+e +w/i__st_b146 transport-belt 11,41 E
+e +w/i__st_b147 transport-belt 12,41 E
+e +w/i__st_b148 transport-belt 13,41 E
+e +w/i__st_b149 transport-belt 14,41 E
+e +w/i__st_b150 transport-belt 15,41 E
+e +w/i__st_b151 transport-belt 16,41 E
+e +w/i__st_b152 transport-belt 17,41
+e +w/i__st_b153 transport-belt 17,34
+e +w/i__st_b154 transport-belt 17,27
+e +w/i__st_b155 transport-belt 17,26
+e +w/i__st_b156 transport-belt 17,25
+e +w/i__st_b157 transport-belt 17,24
+e +w/i__st_b158 transport-belt 17,23
+e +w/i__st_b159 transport-belt 17,22
+e +w/i__st_b160 transport-belt 17,21 E
+e +w/i__st_i0 inserter -5,52 E
+e +w/i__st_u0 underground-belt 28,-22 E ug=in
+e +w/i__st_u1 underground-belt 33,-22 E ug=out
+e +w/i__st_u2 underground-belt -3,58 ug=in
+e +w/i__st_u3 underground-belt -3,53 ug=out
+e +w/i__st_u4 underground-belt -26,47 ug=in
+e +w/i__st_u5 underground-belt -26,42 ug=out
+e +w/i__st_u6 underground-belt 17,40 ug=in
+e +w/i__st_u7 underground-belt 17,35 ug=out
+e +w/i__st_u8 underground-belt 17,33 ug=in
+e +w/i__st_u9 underground-belt 17,28 ug=out
+e +w/i__st_z0 transport-belt 18,22
+e +w/i__st_z1 transport-belt 17,-22 E
+e +w/i__st_z2 transport-belt -3,51 W
+e +w/i_comine2_0_c_1 transport-belt -27,-2 E
+e +w/i_comine2_0_c_2 transport-belt -26,-2 E
+e +w/i_comine2_0_c_3 transport-belt -25,-2 E
+e +w/i_comine2_0_n_m_m electric-mining-drill -26,-4 S resource=coal
+e +w/i_comine2_0_s_m_m electric-mining-drill -26,0 resource=coal
+e +w/i_comine2_1_c_1 transport-belt -24,-2 E
+e +w/i_comine2_1_c_2 transport-belt -23,-2 E
+e +w/i_comine2_1_c_3 transport-belt -22,-2 E
+e +w/i_comine2_1_n_m_m electric-mining-drill -23,-4 S resource=coal
+e +w/i_comine2_1_s_m_m electric-mining-drill -23,0 resource=coal
+e +w/i_fe2_0_c_3 transport-belt -25,44 E
+e +w/i_fe2_0_c_4 transport-belt -24,44 E
+e +w/i_fe2_0_c_5 transport-belt -25,49 E
+e +w/i_fe2_0_c_6 transport-belt -24,49 E
+e +w/i_fe2_0_c_feed inserter -25,45
+e +w/i_fe2_0_c_take inserter -25,48
+e +w/i_fe2_0_m_m_m stone-furnace -24,47 recipe=iron-plate fuel=coal
+e +w/i_fe2_1_c_3 transport-belt -23,44 E
+e +w/i_fe2_1_c_4 transport-belt -22,44 E
+e +w/i_fe2_1_c_5 transport-belt -23,49 E
+e +w/i_fe2_1_c_6 transport-belt -22,49 E
+e +w/i_fe2_1_c_feed inserter -23,45
+e +w/i_fe2_1_c_take inserter -23,48
+e +w/i_fe2_1_m_m_m stone-furnace -22,47 recipe=iron-plate fuel=coal
+e +w/i_fe2_2_c_3 transport-belt -21,44 E
+e +w/i_fe2_2_c_4 transport-belt -20,44 E
+e +w/i_fe2_2_c_5 transport-belt -21,49 E
+e +w/i_fe2_2_c_6 transport-belt -20,49 E
+e +w/i_fe2_2_c_feed inserter -21,45
+e +w/i_fe2_2_c_take inserter -21,48
+e +w/i_fe2_2_m_m_m stone-furnace -20,47 recipe=iron-plate fuel=coal
+e +w/i_fe2_3_c_3 transport-belt -19,44 E
+e +w/i_fe2_3_c_4 transport-belt -18,44 E
+e +w/i_fe2_3_c_5 transport-belt -19,49 E
+e +w/i_fe2_3_c_6 transport-belt -18,49 E
+e +w/i_fe2_3_c_feed inserter -19,45
+e +w/i_fe2_3_c_take inserter -19,48
+e +w/i_fe2_3_m_m_m stone-furnace -18,47 recipe=iron-plate fuel=coal
+e +w/i_fe2_4_c_3 transport-belt -17,44 E
+e +w/i_fe2_4_c_4 transport-belt -16,44 E
+e +w/i_fe2_4_c_5 transport-belt -17,49 E
+e +w/i_fe2_4_c_6 transport-belt -16,49 E
+e +w/i_fe2_4_c_feed inserter -17,45
+e +w/i_fe2_4_c_take inserter -17,48
+e +w/i_fe2_4_m_m_m stone-furnace -16,47 recipe=iron-plate fuel=coal
+e +w/i_fe2_5_c_3 transport-belt -15,44 E
+e +w/i_fe2_5_c_4 transport-belt -14,44 E
+e +w/i_fe2_5_c_5 transport-belt -15,49 E
+e +w/i_fe2_5_c_6 transport-belt -14,49 E
+e +w/i_fe2_5_c_feed inserter -15,45
+e +w/i_fe2_5_c_take inserter -15,48
+e +w/i_fe2_5_m_m_m stone-furnace -14,47 recipe=iron-plate fuel=coal
+e +w/i_fe2_6_c_3 transport-belt -13,44 E
+e +w/i_fe2_6_c_4 transport-belt -12,44 E
+e +w/i_fe2_6_c_5 transport-belt -13,49 E
+e +w/i_fe2_6_c_6 transport-belt -12,49 E
+e +w/i_fe2_6_c_feed inserter -13,45
+e +w/i_fe2_6_c_take inserter -13,48
+e +w/i_fe2_6_m_m_m stone-furnace -12,47 recipe=iron-plate fuel=coal
+e +w/i_fe2_7_c_3 transport-belt -11,44 E
+e +w/i_fe2_7_c_4 transport-belt -10,44 E
+e +w/i_fe2_7_c_5 transport-belt -11,49 E
+e +w/i_fe2_7_c_6 transport-belt -10,49 E
+e +w/i_fe2_7_c_feed inserter -11,45
+e +w/i_fe2_7_c_take inserter -11,48
+e +w/i_fe2_7_m_m_m stone-furnace -10,47 recipe=iron-plate fuel=coal
+e +w/i_fe2_8_c_3 transport-belt -9,44 E
+e +w/i_fe2_8_c_4 transport-belt -8,44 E
+e +w/i_fe2_8_c_5 transport-belt -9,49 E
+e +w/i_fe2_8_c_6 transport-belt -8,49 E
+e +w/i_fe2_8_c_feed inserter -9,45
+e +w/i_fe2_8_c_take inserter -9,48
+e +w/i_fe2_8_m_m_m stone-furnace -8,47 recipe=iron-plate fuel=coal
+e +w/i_fe2_9_c_3 transport-belt -7,44 E
+e +w/i_fe2_9_c_4 transport-belt -6,44 E
+e +w/i_fe2_9_c_5 transport-belt -7,49 E
+e +w/i_fe2_9_c_6 transport-belt -6,49 E
+e +w/i_fe2_9_c_feed inserter -7,45
+e +w/i_fe2_9_c_take inserter -7,48
+e +w/i_fe2_9_m_m_m stone-furnace -6,47 recipe=iron-plate fuel=coal
+e +w/i_fe2_10_c_3 transport-belt -5,44 E
+e +w/i_fe2_10_c_4 transport-belt -4,44 E
+e +w/i_fe2_10_c_5 transport-belt -5,49 E
+e +w/i_fe2_10_c_6 transport-belt -4,49 E
+e +w/i_fe2_10_c_feed inserter -5,45
+e +w/i_fe2_10_c_take inserter -5,48
+e +w/i_fe2_10_m_m_m stone-furnace -4,47 recipe=iron-plate fuel=coal
+e +w/i_fe2_11_c_3 transport-belt -3,44 E
+e +w/i_fe2_11_c_4 transport-belt -2,44 E
+e +w/i_fe2_11_c_5 transport-belt -3,49 E
+e +w/i_fe2_11_c_6 transport-belt -2,49 E
+e +w/i_fe2_11_c_feed inserter -3,45
+e +w/i_fe2_11_c_take inserter -3,48
+e +w/i_fe2_11_m_m_m stone-furnace -2,47 recipe=iron-plate fuel=coal
+e +w/i_fe2_12_c_3 transport-belt -1,44 E
+e +w/i_fe2_12_c_4 transport-belt 0,44 E
+e +w/i_fe2_12_c_5 transport-belt -1,49 E
+e +w/i_fe2_12_c_6 transport-belt 0,49 E
+e +w/i_fe2_12_c_feed inserter -1,45
+e +w/i_fe2_12_c_take inserter -1,48
+e +w/i_fe2_12_m_m_m stone-furnace 0,47 recipe=iron-plate fuel=coal
+e +w/i_fe2_13_c_3 transport-belt 1,44 E
+e +w/i_fe2_13_c_4 transport-belt 2,44 E
+e +w/i_fe2_13_c_5 transport-belt 1,49 E
+e +w/i_fe2_13_c_6 transport-belt 2,49 E
+e +w/i_fe2_13_c_feed inserter 1,45
+e +w/i_fe2_13_c_take inserter 1,48
+e +w/i_fe2_13_m_m_m stone-furnace 2,47 recipe=iron-plate fuel=coal
+e +w/i_fe2_14_c_3 transport-belt 3,44 E
+e +w/i_fe2_14_c_4 transport-belt 4,44 E
+e +w/i_fe2_14_c_5 transport-belt 3,49 E
+e +w/i_fe2_14_c_6 transport-belt 4,49 E
+e +w/i_fe2_14_c_feed inserter 3,45
+e +w/i_fe2_14_c_take inserter 3,48
+e +w/i_fe2_14_m_m_m stone-furnace 4,47 recipe=iron-plate fuel=coal
+e +w/i_fe2_15_c_3 transport-belt 5,44 E
+e +w/i_fe2_15_c_4 transport-belt 6,44 E
+e +w/i_fe2_15_c_5 transport-belt 5,49 E
+e +w/i_fe2_15_c_6 transport-belt 6,49 E
+e +w/i_fe2_15_c_feed inserter 5,45
+e +w/i_fe2_15_c_take inserter 5,48
+e +w/i_fe2_15_m_m_m stone-furnace 6,47 recipe=iron-plate fuel=coal
+e +w/i_femine2_0_c_1 transport-belt -53,49 E
+e +w/i_femine2_0_c_2 transport-belt -52,49 E
+e +w/i_femine2_0_c_3 transport-belt -51,49 E
+e +w/i_femine2_0_n_m_m electric-mining-drill -52,47 S resource=iron-ore
+e +w/i_femine2_0_s_m_m electric-mining-drill -52,51 resource=iron-ore
+e +w/i_femine2_1_c_1 transport-belt -50,49 E
+e +w/i_femine2_1_c_2 transport-belt -49,49 E
+e +w/i_femine2_1_c_3 transport-belt -48,49 E
+e +w/i_femine2_1_n_m_m electric-mining-drill -49,47 S resource=iron-ore
+e +w/i_femine2_1_s_m_m electric-mining-drill -49,51 resource=iron-ore
+e +w/i_femine2_2_c_1 transport-belt -47,49 E
+e +w/i_femine2_2_c_2 transport-belt -46,49 E
+e +w/i_femine2_2_c_3 transport-belt -45,49 E
+e +w/i_femine2_2_n_m_m electric-mining-drill -46,47 S resource=iron-ore
+e +w/i_femine2_2_s_m_m electric-mining-drill -46,51 resource=iron-ore
+e +w/i_femine2_3_c_1 transport-belt -44,49 E
+e +w/i_femine2_3_c_2 transport-belt -43,49 E
+e +w/i_femine2_3_c_3 transport-belt -42,49 E
+e +w/i_femine2_3_n_m_m electric-mining-drill -43,47 S resource=iron-ore
+e +w/i_femine2_3_s_m_m electric-mining-drill -43,51 resource=iron-ore
+e +w/i_femine2_4_c_1 transport-belt -41,49 E
+e +w/i_femine2_4_c_2 transport-belt -40,49 E
+e +w/i_femine2_4_c_3 transport-belt -39,49 E
+e +w/i_femine2_4_n_m_m electric-mining-drill -40,47 S resource=iron-ore
+e +w/i_femine2_4_s_m_m electric-mining-drill -40,51 resource=iron-ore
+e +w/i_steel_0_c_3 transport-belt -23,54 E
+e +w/i_steel_0_c_4 transport-belt -22,54 E
+e +w/i_steel_0_c_5 transport-belt -23,59 E
+e +w/i_steel_0_c_6 transport-belt -22,59 E
+e +w/i_steel_0_c_feed inserter -23,55
+e +w/i_steel_0_c_take inserter -23,58
+e +w/i_steel_0_m_m_m stone-furnace -22,57 recipe=steel-plate fuel=coal
+e +w/i_steel_1_c_3 transport-belt -21,54 E
+e +w/i_steel_1_c_4 transport-belt -20,54 E
+e +w/i_steel_1_c_5 transport-belt -21,59 E
+e +w/i_steel_1_c_6 transport-belt -20,59 E
+e +w/i_steel_1_c_feed inserter -21,55
+e +w/i_steel_1_c_take inserter -21,58
+e +w/i_steel_1_m_m_m stone-furnace -20,57 recipe=steel-plate fuel=coal
+e +w/i_steel_2_c_3 transport-belt -19,54 E
+e +w/i_steel_2_c_4 transport-belt -18,54 E
+e +w/i_steel_2_c_5 transport-belt -19,59 E
+e +w/i_steel_2_c_6 transport-belt -18,59 E
+e +w/i_steel_2_c_feed inserter -19,55
+e +w/i_steel_2_c_take inserter -19,58
+e +w/i_steel_2_m_m_m stone-furnace -18,57 recipe=steel-plate fuel=coal
+e +w/i_steel_3_c_3 transport-belt -17,54 E
+e +w/i_steel_3_c_4 transport-belt -16,54 E
+e +w/i_steel_3_c_5 transport-belt -17,59 E
+e +w/i_steel_3_c_6 transport-belt -16,59 E
+e +w/i_steel_3_c_feed inserter -17,55
+e +w/i_steel_3_c_take inserter -17,58
+e +w/i_steel_3_m_m_m stone-furnace -16,57 recipe=steel-plate fuel=coal
+e +w/i_steel_4_c_3 transport-belt -15,54 E
+e +w/i_steel_4_c_4 transport-belt -14,54 E
+e +w/i_steel_4_c_5 transport-belt -15,59 E
+e +w/i_steel_4_c_6 transport-belt -14,59 E
+e +w/i_steel_4_c_feed inserter -15,55
+e +w/i_steel_4_c_take inserter -15,58
+e +w/i_steel_4_m_m_m stone-furnace -14,57 recipe=steel-plate fuel=coal
+e +w/i_steel_5_c_3 transport-belt -13,54 E
+e +w/i_steel_5_c_4 transport-belt -12,54 E
+e +w/i_steel_5_c_5 transport-belt -13,59 E
+e +w/i_steel_5_c_6 transport-belt -12,59 E
+e +w/i_steel_5_c_feed inserter -13,55
+e +w/i_steel_5_c_take inserter -13,58
+e +w/i_steel_5_m_m_m stone-furnace -12,57 recipe=steel-plate fuel=coal
+e +w/i_steel_6_c_3 transport-belt -11,54 E
+e +w/i_steel_6_c_4 transport-belt -10,54 E
+e +w/i_steel_6_c_5 transport-belt -11,59 E
+e +w/i_steel_6_c_6 transport-belt -10,59 E
+e +w/i_steel_6_c_feed inserter -11,55
+e +w/i_steel_6_c_take inserter -11,58
+e +w/i_steel_6_m_m_m stone-furnace -10,57 recipe=steel-plate fuel=coal
+e +w/i_steel_7_c_3 transport-belt -9,54 E
+e +w/i_steel_7_c_4 transport-belt -8,54 E
+e +w/i_steel_7_c_5 transport-belt -9,59 E
+e +w/i_steel_7_c_6 transport-belt -8,59 E
+e +w/i_steel_7_c_feed inserter -9,55
+e +w/i_steel_7_c_take inserter -9,58
+e +w/i_steel_7_m_m_m stone-furnace -8,57 recipe=steel-plate fuel=coal
+e +w/i_steel_8_c_3 transport-belt -7,54 E
+e +w/i_steel_8_c_4 transport-belt -6,54 E
+e +w/i_steel_8_c_5 transport-belt -7,59 E
+e +w/i_steel_8_c_6 transport-belt -6,59 E
+e +w/i_steel_8_c_feed inserter -7,55
+e +w/i_steel_8_c_take inserter -7,58
+e +w/i_steel_8_m_m_m stone-furnace -6,57 recipe=steel-plate fuel=coal
+e +w/i_steel_9_c_3 transport-belt -5,54 E
+e +w/i_steel_9_c_4 transport-belt -4,54 E
+e +w/i_steel_9_c_5 transport-belt -5,59 E
+e +w/i_steel_9_c_6 transport-belt -4,59 E
+e +w/i_steel_9_c_feed inserter -5,55
+e +w/i_steel_9_c_take inserter -5,58
+e +w/i_steel_9_m_m_m stone-furnace -4,57 recipe=steel-plate fuel=coal
+e +w/i_sttap_m_m storage-chest -6,52

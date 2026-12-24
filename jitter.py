@@ -26,6 +26,7 @@ if __name__ == "__main__":
         n, v = a.split("=")
         if n == "tries": tries = int(v)
         elif n == "clear": clear.append(tuple(map(int, v.split(","))))
+        elif n == "clearpit": clear += [(-52,45,-32,54), (-18,-54,-8,-44)]
         elif n == "research": kw["research"] = v
         elif n == "hands": kw["hands"] = tuple(v.split(","))
         else: span[n] = tuple(map(int, v.split(",")))

@@ -41,7 +41,7 @@ def arm(dr, part, cx, cy, side, recipe, limit, machine="assembling-machine-1", i
     dr.put(part, "inserter", cx + x, cy + y, f, limit_attr(item or recipe, limit))
 def hub_poles(cx, cy): return [(cx + 2, cy + 2), (cx - 2, cy - 2)]
 
-HUBS = {1: (-7, 7), 2: (-7, 17), 3: (-7, 27), 4: (27, 4), 5: (27, 13)}
+HUBS = {1: (-7, 7), 2: (-7, 17), 3: (-7, 27), 4: (26, 4), 5: (26, 13)}
 RESERVED = set().union(*(rect(x - 4, y - 4, x + 4, y + 4) for x, y in HUBS.values()))
 def hubs_ground(): return RESERVED - {(x + 2 * s, y + 2 * s) for x, y in HUBS.values() for s in (1, -1)}
 def is_pole(e): return e.name.endswith("electric-pole") or e.name == "substation"
@@ -74,10 +74,18 @@ def drop(lay, area):
 def save(lay, file):
     write_layout(lay, os.path.join(OUT, file + ".fkp")); print(f"  {file}: {len(lay.entities)} | {bill(lay)[:400]}")
 
+def invariant_clash(lay):
+    seen, bad = {}, []
+    for k, e in lay.entities.items():
+        for c in lay.cells(CAT, e):
+            if tuple(c) in seen: bad.append((tuple(c), k, seen[tuple(c)]))
+            seen[tuple(c)] = k
+    return bad
 def finish(stage, before, new, parts, keep=(), pole="medium-electric-pole", wires=True):
     """before: the world; new: this stage's layout (hand poles included); parts: {file: predicate or layout keys}."""
     clash = cells(before) & cells(new)
     if clash: print("  CLASH with the world", sorted(clash)[:15])
+    if wrong := [f for f in invariant_clash(new)]: print("  CLASH inside", wrong[:8])
     wet = cells(new) & HARD
     if wet: print("  IN WATER", sorted(wet)[:10])
     w = merge(before, new); stand = [k for k, e in w.entities.items() if is_pole(e)]

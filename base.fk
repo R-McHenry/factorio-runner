@@ -8,7 +8,7 @@ comine = Stack<cell=MinePair, item=coal, n=3> @(-27, -9)
 fe = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=22> @(-26, 37)
 cu = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=12> @(6, -36)
 fetap = Chest<entity=passive-provider-chest> @(14, 32)
-cutap = Chest<entity=passive-provider-chest> @(19, -28)
+cutap = Chest<entity=passive-provider-chest> @(26, -31)
 net feo: femine[-1].p_out -> fe[0].ore_in
 net cuo: cumine[-1].p_out -> cu[0].ore_in
 net coal: comine[-1].p_out -> fe[0].fuel_in, cu[0].fuel_in
@@ -16,12 +16,12 @@ net fep: fe[-1].p_out -> fetap.fill rate=1.6/s, ge1.feed, ge2.feed, cir.feed, in
 net cup: cu[-1].p_out -> cutap.fill rate=0.8/s, cab.feed, reds[0].r_in
 reds = Stack<cell=AsmCellLR, entity=assembling-machine-1, recipe=automation-science-pack, l=iron-gear-wheel, r=copper-plate, out=automation-science-pack, n=5> @(37, 23)
 greens = Stack<cell=AsmCellLR, entity=assembling-machine-1, recipe=logistic-science-pack, l=inserter, r=transport-belt, out=logistic-science-pack, n=6> @(34, 40)
-ge1 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(28, 24)
-ge2 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(26, 34)
-cab = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(29, 35)
-cir = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(37, 35)
-ins = Assembler<entity=assembling-machine-1, recipe=inserter> @(45, 30)
-blt = Assembler<entity=assembling-machine-1, recipe=transport-belt> @(51, 34)
+ge1 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(30, 25)
+ge2 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(26, 36)
+cab = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(30, 35)
+cir = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(39, 33)
+ins = Assembler<entity=assembling-machine-1, recipe=inserter> @(43, 32)
+blt = Assembler<entity=assembling-machine-1, recipe=transport-belt> @(52, 33)
 labs1 = Stack<cell=LabCell4, n=6> @(35, 6)
 labs2 = Stack<cell=LabCell4, n=6> @(35, 14)
 net kb: cab.take -> cir.feed
@@ -32,3 +32,6 @@ net i: ins.take -> greens[0].l_in
 net b: blt.take -> greens[0].r_in
 net rp: reds[-1].p_out -> labs1[0].a_i, labs2[0].a_i
 net gp: greens[-1].p_out -> labs1[0].b_i, labs2[0].b_i
+port blue, white: in chemical-science-pack | space-science-pack @(31, -30, n)
+net bl: blue -> labs1[0].c_i, labs2[0].c_i
+net wh: white -> labs1[0].d_i, labs2[0].d_i
