@@ -5,3 +5,8 @@
 - `fk sim play` on a folder whose planner already ran starts at the old clock unless the plan says `from start`; `--fresh` does not do that.
 - `made X >= N` counts from the play's start, `have X >= N` is the store: with a chain of plans from saves only `have` says what is meant.
 - Drills carry `circuit_read_resources` on by default: the ore under the drill joins the wire and a gate `iron-ore < 150` reads 29,488.
+- **Growing a pipe layout beside standing pipes mixes fluids.** The grown layout (`oil2`) is right when it stands, but robots build it a piece at a time: for a moment an underground end pairs with the
+  wrong partner, water runs into the light oil's line and both stay locked. `compare` finds nothing wrong (every entity is as drawn). Cured by `lua/flush.lua`, which asks each pipe what it holds and flushes what is not its net's.
+  Expected: a check of what the pipes hold against the nets they were routed for, or a paste that builds a net's pipes before its machines are joined.
+- `carry` refuses the spidertron's trunk ("has no inventory for ..."); its own robots do build ghosts out of it, so walking it to the site served.
+- `research A B` adds behind what is queued; a technology of a pack nobody makes at the head of the queue (`physical-projectile-damage-3` wants the military one) stops all labs with no alert: `no-research` counts only an empty queue.

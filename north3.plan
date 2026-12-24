@@ -1,6 +1,9 @@
 # The oil works as the router grew them, ring 4's makers, the silo; the reactor's other half.
 from chests
-on keep repeat 1m when alert no-research do research lubricant battery low-density-structure rocket-fuel electric-engine robotics advanced-material-processing-2 concrete rocket-silo research-speed-1 research-speed-2 electric-energy-distribution-2 worker-robots-speed-2 mining-productivity-1 solar-energy electric-energy-accumulators space-platform mining-productivity-2 research-speed-3 research-speed-4 productivity-module speed-module efficiency-module bulk-inserter advanced-combinators worker-robots-storage-2 low-density-structure-productivity
+on keep repeat 1m when alert no-research do game --file lua/study.lua red green blue only=lubricant,battery,low-density-structure,rocket-fuel,electric-engine,robotics,advanced-material-processing-2,concrete,rocket-silo,research-speed-1,research-speed-2,electric-energy-distribution-2,worker-robots-speed-2,mining-productivity-1,mining-productivity-2,solar-energy,electric-energy-accumulators
+game --file lua/study.lua red green blue only=lubricant,battery,low-density-structure,rocket-fuel,electric-engine,robotics,concrete,rocket-silo
+paste out/steel2.fkp @0,0 ghosts
+paste out/steelup.fkp @0,0 ghosts
 paste out/board12.fkp @0,0 ghosts
 [ decon 3,-18,3,-18
   decon 3,-13,3,-13
@@ -70,7 +73,11 @@ paste out/board12.fkp @0,0 ghosts
   decon 15,-29,15,-29
   decon 9,-34,9,-34
   at +40s
-  paste out/oil2.fkp @0,0 ghosts
+  o: paste out/oil2.fkp @0,0 ghosts
+  when built o
+  game --file lua/flush.lua       # pipes built one by one paired wrongly for a moment: water stood in the light oil's line
+  at +10s
+  game --file lua/flush.lua
 ]
 [ when research processing-unit and research battery
   paste out/ring4_b.fkp @0,0 ghosts
@@ -79,6 +86,8 @@ paste out/board12.fkp @0,0 ghosts
   save north3
   when have rocket-silo >= 1
   s: paste out/silo.fkp @0,0 ghosts
+  at +20s
+  paste out/padmaker.fkp @0,0 ghosts
   paste out/ring4_d.fkp @0,0 ghosts
   when built s
   save silo

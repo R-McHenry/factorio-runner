@@ -104,7 +104,7 @@ def tops(w):
     # the silo, and who makes it
     with w.stage("silo"):
         w.put("rocket-silo", 53, -16, recipe="rocket-part", on=("processing-unit", ">", 1), wire="red:ring4")
-        for x, i in ((51, "low-density-structure"), (53, "processing-unit"), (55, "rocket-fuel")): w.put("fast-inserter", x, -21, "N", on=(i, ">", 2), wire="red:ring4")
+        for x, i in ((51, "low-density-structure"), (53, "processing-unit"), (55, "rocket-fuel")): w.put("fast-inserter", x, -21, "N", use_filters=True, filters=[{"index": 1, "name": i, "quality": "normal", "comparator": "="}], on=(i, ">", 2), wire="red:ring4")
     P = dict(chest="passive-provider-chest", **A)
     r.inner("U", 0, "rocket-silo", 1, st, **P)
     with w.stage(st):
@@ -133,6 +133,10 @@ def boards(w):
     """Bricks go from the first loop to the second too, for electric furnaces."""
     k = w.at[42, 37]; k.attrs["sections"] = board({"steel-plate": 40, PACKS[0]: 25, PACKS[1]: 25, "stone-brick": 12}); g = w.at[43, 26]; g.attrs["circuit_condition"] = cond(("copper-plate", "<", 120)); w.retune("board12", [k, g])
 
+def padmaker(w):
+    """Once the silo stands its maker makes the landing pad: the same chest of concrete serves both."""
+    g = cond(("cargo-landing-pad", "<", 1)); m, h = w.at[45, -31], w.at[45, -29]; m.attrs.update(recipe="cargo-landing-pad", logistic_condition=g); h.attrs.update(logistic_condition=g); w.retune("padmaker", [m, h])
+
 def ports2(w):
     """Ports for the two eastern rings: their stores were out of the robots' reach."""
     for st, x, y in (("port_n", 77, -27), ("port_e", 80, 31)):
@@ -151,5 +155,5 @@ if __name__ == "__main__":
     print(len(lines), "pipes dropped"); open("drop.inc", "w").write("\n".join(lines) + "\n")
     es = [e for e in w.ents.values() if e.name == "oil-refinery"]
     for e in es: e.attrs["recipe"] = "advanced-oil-processing"
-    w.retune("advanced", es)
+    w.retune("advanced", es); padmaker(w)
     for s in w.stages[w.stages.index("hands"):]: print(s, w.bill(s))

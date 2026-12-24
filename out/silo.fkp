@@ -5,9 +5,9 @@ w 1 red w/medium3027 w/fast3542
 w 2 red w/medium3027 w/fast3543
 w 3 red w/medium3028 w/fast3544
 w 4 copper w/medium3027 w/medium3028
-e w/fast3542 fast-inserter 51,-21 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"low-density-structure","type":"item"}}'
-e w/fast3543 fast-inserter 53,-21 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"processing-unit","type":"item"}}'
-e w/fast3544 fast-inserter 55,-21 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e w/fast3542 fast-inserter 51,-21 use_filters=true filters='[{"comparator":"=","index":1,"name":"low-density-structure","quality":"normal"}]' circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/fast3543 fast-inserter 53,-21 use_filters=true filters='[{"comparator":"=","index":1,"name":"processing-unit","quality":"normal"}]' circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"processing-unit","type":"item"}}'
+e w/fast3544 fast-inserter 55,-21 use_filters=true filters='[{"comparator":"=","index":1,"name":"rocket-fuel","quality":"normal"}]' circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"rocket-fuel","type":"item"}}'
 e w/medium3027 medium-electric-pole 50,-23
 e w/medium3028 medium-electric-pole 56,-23
 e w/rocket3541 rocket-silo 53,-16 recipe=rocket-part circuit_enabled=true circuit_condition='{"comparator":">","constant":1,"first_signal":{"name":"processing-unit","type":"item"}}'

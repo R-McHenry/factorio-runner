@@ -1,0 +1,24 @@
+fkp 3 steel2
+cover power
+w 0 copper w/medium3613 w/medium246
+w 1 copper w/medium856 w/medium3613
+w 2 red w/medium3613 w/medium856
+w 3 green w/medium3613 w/medium856
+w 4 red w/medium856 w/electric3621
+w 5 red w/medium856 w/electric3622
+w 6 red w/medium3613 w/electric3623
+w 7 red w/medium3613 w/electric3624
+e w/electric3621 electric-mining-drill -18,83 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":84,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3622 electric-mining-drill -22,83 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":84,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3623 electric-mining-drill -18,86 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":84,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3624 electric-mining-drill -22,86 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":84,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/medium246 medium-electric-pole -26,88
+e w/medium3613 medium-electric-pole -19,88
+e w/medium856 medium-electric-pole -19,81
+e w/transport3614 transport-belt -20,81 N
+e w/transport3615 transport-belt -20,82 N
+e w/transport3616 transport-belt -20,83 N
+e w/transport3617 transport-belt -20,84 N
+e w/transport3618 transport-belt -20,85 N
+e w/transport3619 transport-belt -20,86 N
+e w/transport3620 transport-belt -20,87 N

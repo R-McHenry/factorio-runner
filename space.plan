@@ -1,0 +1,15 @@
+# The first rocket: a platform over Nauvis for white packs.
+from silo
+on keep repeat 1m when alert no-research do game --file lua/study.lua red green blue only=research-speed-3,research-speed-4,mining-productivity-2,electric-energy-distribution-2,worker-robots-speed-2
+[ when have space-platform-starter-pack >= 1
+  game --file platform.lua create name=ledger
+  when used space-platform-starter-pack >= 1
+  at +2m
+  save orbit
+  game --file lua/station_floor.lua surface=platform-1
+  o: paste out/station.fkp @0,0 ghosts on platform-1
+  wire @-2,-5 medium-electric-pole @0,0 space-platform-hub red on platform-1
+  at +60m
+  save station
+]
+end +600m

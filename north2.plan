@@ -1,6 +1,6 @@
 # Chests, oil grown, ring 4's machines, the silo.
 from north1
-on keep repeat 1m when alert no-research do research construction-robotics logistic-robotics research-speed-1 research-speed-2 advanced-oil-processing flammables rocket-fuel processing-unit low-density-structure battery electric-engine robotics advanced-material-processing-2 concrete rocket-silo electric-energy-distribution-2 worker-robots-speed-2 mining-productivity-1 solar-energy electric-energy-accumulators space-platform mining-productivity-2 research-speed-3 research-speed-4 productivity-module speed-module efficiency-module bulk-inserter advanced-combinators worker-robots-storage-2 low-density-structure-productivity
+on keep repeat 1m when alert no-research do game --file lua/study.lua red green blue only=construction-robotics,logistic-robotics,research-speed-1,research-speed-2,advanced-oil-processing,processing-unit,battery,low-density-structure,electric-engine,robotics,rocket-silo
 research construction-robotics advanced-oil-processing logistic-robotics
 [ game --file lua/go.lua 35 48        # the spidertron's trunk holds the first four logistic chests; its own robots place them
   a: paste out/hands.fkp @0,0 ghosts
