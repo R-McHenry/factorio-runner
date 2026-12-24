@@ -22,13 +22,15 @@ c.link(near=["plant", "op_frame", "ports1", "coal_line", "fe1", "kit", "smelt0"]
 fac.STANDING.append("cu1"); IDXOK = {(14, 56)}
 c.save()
 cu = GROUND.resources["copper-ore"]
-d = Lay("cu1_drills")
-for x in (-56, -53, -49, -46, -42, -39):
-    for y, f in ((29, "S"), (33, "N")):
-        k = sum(1 for a in range(-2, 3) for b in range(-2, 3) if (x + a, y + b) in cu)
-        if k > 8: d.add("electric-mining-drill", x, y, f)
-for x in (-51, -44, -37): d.pole(x, 30)
-d.link(near=["ports1", "cu1"]); d.save(); fac.STANDING.append("cu1_drills")
+prev = []
+for nm, xs, ps in (("cu1_d0", (-49, -46, -42), (-44, -37)), ("cu1_d1", (-56, -53, -39), (-51,))):       # the first six carry the belt's first plates, the rest come after
+    d = Lay(nm)
+    for x in xs:
+        for y, f in ((29, "S"), (33, "N")):
+            k = sum(1 for a in range(-2, 3) for b in range(-2, 3) if (x + a, y + b) in cu)
+            if k > 8: d.add("electric-mining-drill", x, y, f)
+    for x in ps: d.pole(x, 30)
+    d.cover(near=["ports1", "cu1"] + prev); d.link(near=["ports1", "cu1"] + prev); d.save(); fac.STANDING.append(nm); prev.append(nm)
 s = Lay("stone1"); s.add("electric-mining-drill", 60, -15, "S"); s.add("storage-chest", 60, -13); s.add("electric-mining-drill", 60, -11, "N"); s.cover(near=["port_ne"]); s.link(near=["port_ne"]); s.save(); fac.STANDING.append("stone1")
 a = Lay("cu0"); pinwheel(a, -42, 37, 12); a.save(); b = Lay("stone0"); pinwheel(b, 60, -12, 12); b.save()
 

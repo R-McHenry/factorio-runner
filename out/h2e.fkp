@@ -1,5 +1,5 @@
 fkp 3 h2e
 e a0 inserter 32,4 W
 e a1 assembling-machine-1 34,4 recipe=gun-turret
-e a2 inserter 34,6 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"gun-turret","type":"item"}}'
+e a2 inserter 34,6 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":14,"first_signal":{"name":"gun-turret","type":"item"}}'
 e a3 passive-provider-chest 34,7

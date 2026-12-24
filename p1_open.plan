@@ -86,20 +86,42 @@ paste out/op_frame.fkp @0,0 ghosts
   paste out/handW.fkp @0,0 ghosts
   save machines
   paste out/fe1_d2.fkp @0,0 ghosts
-  when made electric-mining-drill >= 18
+  when have electric-mining-drill >= 4 and have transport-belt >= 64
   paste out/coal_line.fkp @0,0 ghosts
   game --file lua/poles.lua
-  when have long-handed-inserter >= 18 and have inserter >= 18 and have transport-belt >= 130 and have electric-mining-drill >= 4      # its belt takes the place of the chest the robots empty: all of it or none
+  when have stone-furnace >= 18
+  request @22,4 requester-chest copper-plate=20 iron-plate=60 iron-gear-wheel=30 copper-cable=60 electronic-circuit=9
+  recipe @19,4 assembling-machine-1 electric-mining-drill
+  decon 21,4,21,4
+  at +4s
+  paste out/handW.fkp @0,0 ghosts
+  when have long-handed-inserter >= 18 and have inserter >= 18 and have transport-belt >= 130 and have electric-mining-drill >= 6      # its belt takes the place of the chest the robots empty: all of it or none
   paste out/coalfeed2.fkp @0,0 ghosts
   paste out/cu1.fkp @0,0 ghosts
-  paste out/cu1_drills.fkp @0,0 ghosts
+  paste out/cu1_d0.fkp @0,0 ghosts
   game --file lua/poles.lua
+  save copper
+  paste out/fe1_d3.fkp @0,0 ghosts
+  when have electric-mining-drill >= 4
+  paste out/arm1e.fkp @0,0 ghosts
+  paste out/coal_more.fkp @0,0 ghosts
+  when have electric-mining-drill >= 5
+  paste out/cu1_d1.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  save copper2
 ]
 [ when have gun-turret >= 8 and have firearm-magazine >= 72      # none stands before eight can: a turret within sight of the nest starts the war
   game --file lua/stand.lua at=-34,69 n=8 rounds=9
   save guns8
-  when have gun-turret >= 8 and have firearm-magazine >= 150
-  save ready
+  at 25m30s                               # till now the iron went to drills; the first great waves come at 30
+  when have gun-turret >= 12 and have firearm-magazine >= 72
+  game --file lua/stand.lua at=57,59 n=4 rounds=10
+  game --file lua/stand.lua at=-30,-26 n=8 rounds=12       # the pump: the western nests come this way
+  when have gun-turret >= 8 and have firearm-magazine >= 72
+  game --file lua/stand.lua at=-34,69 n=8 rounds=10
+  when have gun-turret >= 6 and have firearm-magazine >= 48
+  game --file lua/stand.lua at=-30,-26 n=6 rounds=12
+  save guns34
 ]
 [ when made electronic-circuit >= 72
   request @26,13 requester-chest automation-science-pack=10      # its chest is full of the labs' parts: no second load
@@ -113,5 +135,6 @@ paste out/op_frame.fkp @0,0 ghosts
   paste out/h1_red.fkp @0,0 ghosts
   research electric-mining-drill gun-turret automation
 ]
-on refill repeat 30s when made gun-turret >= 5 do game --file lua/refill.lua min=5 to=10
-end 24m
+on refill repeat 30s when made gun-turret >= 5 do game --file lua/refill.lua min=6 to=12
+on watch repeat 30s when made gun-turret >= 1 do game --file lua/watch.lua
+end 36m

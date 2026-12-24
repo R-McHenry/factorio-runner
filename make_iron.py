@@ -15,8 +15,11 @@ def smelter(l, fx, y0, y1, only=None, recipe=None):
     return n
 c = Lay("coal_line")
 MX = (39, 42, 46, 49)
-for x in MX: c.add("electric-mining-drill", x, 54, "S"); c.add("electric-mining-drill", x, 58, "N")
+for x in MX[:2]: c.add("electric-mining-drill", x, 54, "S"); c.add("electric-mining-drill", x, 58, "N")
 c.belt((50, 56), (2, 56), (2, 64), (-3, 64)); c.cover(near=["ports1", "coal0"]); c.link(near=["ports1", "coal0"]); c.save()
+c2 = Lay("coal_more", over=["coal_line"])
+for x in MX[2:]: c2.add("electric-mining-drill", x, 54, "S"); c2.add("electric-mining-drill", x, 58, "N")
+c2.cover(near=["ports1", "coal0", "coal_line"]); c2.link(near=["ports1", "coal0", "coal_line"]); c2.save()
 print(sum(1 for e in c.e if e[0] == "transport-belt"), "coal belts")
 fac.STANDING.append("coal_line")
 cf = Lay("coalfeed", over=["coal_line"]); cf.belt((-3, 64), (-3, 64)) if 0 else cf.add("transport-belt", -3, 64, "W"); cf.ins(-2, 64, "W"); cf.add("requester-chest", -1, 64, request_filters=req(coal=30)); cf.save()      # robots bring the coal until the line stands
@@ -32,9 +35,12 @@ for i, xs in enumerate(((-18, -14), (-11, -21), (-25, -7), (-28, -32))):
     if i == 3: d.pole(-34, 74)
     d.save(); fac.STANDING.append(d.name)
 # rounds and gears straight off the plate belt: no robot carries their iron
-m = Lay("arm1")
-for sx, y, r, k in ((1, 33, "firearm-magazine", 900), (-1, 33, "firearm-magazine", 900), (1, 28, "iron-gear-wheel", 80)):
-    m.ins(-3 + sx, y, "E" if sx > 0 else "W", "fast-inserter"); m.add("assembling-machine-1", -3 + 3 * sx, y, recipe=r)
-    if (sx, y) == (1, 33): m.ins(1, 31, "N", **upto(r, k)); m.add("storage-chest", 1, 30)        # its chest one cell inside the first port's reach
-    else: m.ins(-3 + 5 * sx, y, "E" if sx > 0 else "W", **upto(r, k)); m.add("storage-chest", -3 + 6 * sx, y)
-m.pole(-2, 30); m.pole(-5, 31); m.cover(near=["fe1", "plant"]); m.link(near=["fe1"]); done(m)
+def arms(name, rows):
+    m = Lay(name)
+    for sx, y, r, k in rows:
+        m.ins(-3 + sx, y, "E" if sx > 0 else "W", "fast-inserter"); m.add("assembling-machine-1", -3 + 3 * sx, y, recipe=r)
+        if (sx, y) == (1, 33): m.ins(1, 31, "N", **upto(r, k)); m.add("storage-chest", 1, 30)        # its chest one cell inside the first port's reach
+        else: m.ins(-3 + 5 * sx, y, "E" if sx > 0 else "W", **upto(r, k)); m.add("storage-chest", -3 + 6 * sx, y)
+    return m
+m = arms("arm1", ((-1, 33, "firearm-magazine", 150), (1, 28, "iron-gear-wheel", 80))); m.pole(-2, 30); m.pole(-5, 31); m.cover(near=["fe1", "plant"]); m.link(near=["fe1"]); done(m)
+done(arms("arm1e", ((1, 33, "firearm-magazine", 900),)))      # the second: only when twelve drills feed the belt, or it eats all the iron

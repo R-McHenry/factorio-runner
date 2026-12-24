@@ -2,20 +2,20 @@
 from ready
 [ game --file lua/stand.lua at=57,59 n=8 rounds=8
   save guard_coal
-  when have gun-turret >= 12 and have firearm-magazine >= 110
-  game --file lua/stand.lua at=-43,83 n=12 rounds=9
+  when have gun-turret >= 16 and have firearm-magazine >= 250
+  game --file lua/stand.lua at=-43,83 n=16 rounds=12
   at +50s
   save strike1
-  when have gun-turret >= 8 and have firearm-magazine >= 90
-  game --file lua/stand.lua at=-49,91 n=8 rounds=10
+  when have gun-turret >= 8 and have firearm-magazine >= 200
+  game --file lua/stand.lua at=-49,91 n=8 rounds=15
   at +45s
   save strike2
-  when have gun-turret >= 8 and have firearm-magazine >= 90
-  game --file lua/stand.lua at=-55,98 n=8 rounds=10
+  when have gun-turret >= 8 and have firearm-magazine >= 200
+  game --file lua/stand.lua at=-55,98 n=8 rounds=15
   at +45s
   save strike3
-  when have gun-turret >= 8 and have firearm-magazine >= 90
-  game --file lua/stand.lua at=-64,104 n=8 rounds=10
+  when have gun-turret >= 8 and have firearm-magazine >= 200
+  game --file lua/stand.lua at=-64,104 n=8 rounds=15
   at +45s
   save strike4
 ]
@@ -26,5 +26,6 @@ from ready
   game --file lua/poles.lua
   save copper
 ]
-on refill repeat 15s when made gun-turret >= 5 do game --file lua/refill.lua min=6 to=10
-end +20m
+on refill repeat 15s when made gun-turret >= 5 do game --file lua/refill.lua min=7 to=15
+on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
+end +10m
