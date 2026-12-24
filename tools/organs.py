@@ -82,3 +82,94 @@ def smelter(page, ore, plate, fuel="coal", tip=-1, linked=True, furnace="stone-f
     if linked:
         link(c, "pole", -s * L, 0)
     return c, (0, -2), (s * L, 0)
+
+
+def filt(*items):
+    return {"use_filters": True, "filters": [{"index": i + 1, "name": n, "quality": "normal", "comparator": "="} for i, n in enumerate(items)]}
+
+
+def flower(page, linked=True, am="assembling-machine-1", length=15):
+    """Red and green packs from one belt of iron | copper, seven machines handing on by arms. Grows to +x.
+    Feed y=0 (east), green packs go home on y=-10, red on y=6. Six red, five green a minute with assembler 1."""
+    c = Cell()
+    P = "iron-plate"
+    for i in range(length):
+        if i == 9:
+            c.add("u9", "underground-belt", 9, 0, E, type="input")
+        elif i == 13:
+            c.add("u13", "underground-belt", 13, 0, E, type="output")
+        elif not 9 < i < 13:
+            c.add(f"f{i}", "transport-belt", i, 0, E, **(READ if i == length - 1 else {}))
+        c.add(f"go{i}", "transport-belt", i, -10, W, **(READ if i == 10 else {}))
+        c.add(f"ro{i}", "transport-belt", i, 6, W, **(READ if i == 5 else {}))
+    for k, r, x, y in (("W", "copper-cable", 0, -4), ("C", "electronic-circuit", 4, -4), ("I", "inserter", 8, -4),
+                       ("B", "transport-belt", 12, -4), ("S", "logistic-science-pack", 10, -8),
+                       ("G", "iron-gear-wheel", 10, 2), ("R", "automation-science-pack", 5, 2)):
+        c.add(k, am, x, y, recipe=r)
+    for k, x, y, d in (("w1", 1, -1, S), ("w2", 3, -3, W), ("c1", 5, -1, S), ("c2", 7, -3, W), ("i1", 8, -1, S),
+                       ("b1", 14, -1, S), ("s1", 10, -5, S), ("s2", 12, -5, S), ("s3", 11, -9, S),
+                       ("r1", 6, 1, N), ("r3", 6, 5, N), ("g2", 9, 3, W)):
+        c.add(k, "inserter", x, y, d)
+    c.add("g1", "inserter", 8, 1, N, **filt(P))
+    c.add("t0", "transport-belt", 8, 2, S)
+    c.add("t1", "transport-belt", 8, 3, S)
+    for k, x, y, d in (("gi", 10, 0, S), ("gb", 12, 0, S), ("gr", 8, 4, E)):
+        c.add(k, "long-handed-inserter", x, y, d)
+    M = "medium-electric-pole"
+    c.add("p1", M, 4, -1), c.add("pole", M, 11, -1), c.add("p3", M, 9, -6), c.add("p4", M, 9, 5)
+    c.copper("p1", "pole", "p3"), c.copper("pole", "p4")
+    A = [("iron-plate", ">=", 4), ("copper-plate", ">=", 4)]
+    brain(c, dict(dep=(14, 1), say=(14, 2), **{"if": (13, 1)}), page, (length, 0),
+          A + [("logistic-science-pack", "<", 4)] + [("or",) + A[0], A[1], ("automation-science-pack", "<", 4)],
+          reads=(f"f{length-1}",))
+    c.green("if", "pole", "p3", "go10")
+    c.green("pole", "p4", "ro5")
+    if linked:
+        e = c.ents["pole"]
+        c.add("before", M, e["x"] - length, e["y"])
+        c.red("pole", "before")
+        c.copper("p1", "before")
+    return c, (14, 1), (length, 0)
+
+
+def labs(page, linked=True, fast=False):
+    """Four labs a cell on a belt of red | green (y=0, west), growing to -x while packs pile up at the tip."""
+    c = Cell()
+    for i in range(7):
+        c.add(f"f{i}", "transport-belt", i, 0, W, **(READ if i == 0 else {}))
+    for i, x in enumerate((1, 4)):
+        c.add(f"ln{i}", "lab", x, -4)
+        c.add(f"ls{i}", "lab", x, 2)
+        c.add(f"in{i}", "inserter", x + 1, -1, S)
+        c.add(f"is{i}", "inserter", x + 1, 1, N)
+    c.add("pole", "medium-electric-pole", 0, -1)
+    brain(c, dict(dep=(0, -2), say=(0, -3), **{"if": (0, 1)}), page, (-L, 0),
+          [("automation-science-pack", ">=", 4), ("logistic-science-pack", ">=", 4)], reads=("f0",))
+    if linked:
+        link(c, "pole", L, 0)
+    return c, (0, -2), (-L, 0)
+
+
+def bench(want, need, recipe=None, am="assembling-machine-1"):
+    """A mall bench, 5 by 3, vanilla: the assembler takes its recipe off the wires: `want` (green, its own constant)
+    less what the network holds (red, from pole to pole). It holds on to a recipe until that is met."""
+    c = Cell()
+    c.add("rq", "requester-chest", 0, 0, request_filters={"sections": [{"index": 1, "filters": [
+        {"index": i + 1, "name": n, "quality": "normal", "comparator": "=", "count": k} for i, (n, k) in enumerate(need.items())]}]})
+    c.add("in", "inserter", 1, 0, W)
+    c.add("am", am, 2, 0, control_behavior={"set_recipe": True}, **({"recipe": recipe} if recipe else {}))
+    c.add("out", "inserter", 1, 2, E)
+    c.add("pr", "passive-provider-chest", 0, 2)
+    c.add("pole", "medium-electric-pole", 1, 1)
+    c.add("want", "constant-combinator", 0, 1, **constant(want))
+    c.green("want", "am")
+    c.red("pole", "am")
+    return c
+
+
+def genome():
+    """the book: every cell carries all of it, its constant says which page it lays"""
+    pages = [miner(1, "iron-ore"), smelter(2, "iron-ore", "iron-plate"), miner(3, "copper-ore"),
+             smelter(4, "copper-ore", "copper-plate"), miner(5, "coal", tip=1), flower(6), labs(7)]
+    names = ["iron row", "iron smelter", "copper row", "copper smelter", "coal row", "packs", "labs"]
+    return book([c.page(n, o) for n, (c, o, _) in zip(names, pages)])
