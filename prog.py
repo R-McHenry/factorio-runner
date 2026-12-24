@@ -28,7 +28,8 @@ def standing():
     """the rules every play carries: coal for the burner drills, the study list, rounds for the guns, spent cells, concrete's goods"""
     from common import ONS, KEEP
     import os
-    g2 = [f"on gw{i} repeat 40m when time >= 10h do carry firearm-magazine 10 in @{l.strip()} --name gun-turret" for i, l in enumerate(open("guns2.txt"))] if os.path.exists("guns2.txt") else []
+    g2 = [l.strip() for x in ("guns2.txt", "guns3.txt", "guns4.txt") if os.path.exists(x) for l in open(x)]
+    g2 = [f"on gw{i} repeat 40m when time >= 10h do carry firearm-magazine 10 in @{c} --name gun-turret" for i, c in enumerate(g2)]
     return ONS + KEEP + "\n".join(GUNS + g2) + """
 on spent repeat 60m when time >= 5h do carry depleted-uranium-fuel-cell 40 out @-12,-14 --name nuclear-reactor
 on conc1 repeat 6m when time >= 7h55m do carry iron-ore 20 in @-4,-68 --name assembling-machine-2

@@ -7,7 +7,7 @@ def hop(b, recipe, **ask):
     req = " ".join(f"{k.replace('_', '-')}={v}" for k, v in ask.items())
     return f"""  decon {x+dx},{y+dy},{x+dx},{y+dy}
   recipe @{x+3*dx},{y+3*dy} assembling-machine-1 {recipe}
-  at +30s
+  at +90s
   {h}: paste inserter @{x+dx},{y+dy} {HAND[r]} ghosts
   when built {h}
   request @{x},{y} requester-chest {req}

@@ -1,0 +1,23 @@
+# the copper mine in the north, drawn by draw/12.py
+import Drill from "machines.fk"
+module North box (16, -219) (32, -110) {
+  c = Literal<file="ents/north.ent"> @(0, 0)
+  cu_na0 = Drill<item=copper-ore> @(18, -217, rot 2)
+  cu_na1 = Drill<item=copper-ore> @(18, -213)
+  cu_na2 = Drill<item=copper-ore> @(21, -217, rot 2)
+  cu_na3 = Drill<item=copper-ore> @(21, -213)
+  cu_na4 = Drill<item=copper-ore> @(24, -217, rot 2)
+  cu_na5 = Drill<item=copper-ore> @(24, -213)
+  cu_na6 = Drill<item=copper-ore> @(27, -217, rot 2)
+  cu_na7 = Drill<item=copper-ore> @(27, -213)
+  cu_nb0 = Drill<item=copper-ore> @(20, -210, rot 2)
+  cu_nb1 = Drill<item=copper-ore> @(20, -206)
+  cu_nb2 = Drill<item=copper-ore> @(23, -210, rot 2)
+  cu_nb3 = Drill<item=copper-ore> @(23, -206)
+  cu_nb4 = Drill<item=copper-ore> @(26, -210, rot 2)
+  cu_nb5 = Drill<item=copper-ore> @(26, -206)
+  cu_nb6 = Drill<item=copper-ore> @(29, -210, rot 2)
+  cu_nb7 = Drill<item=copper-ore> @(29, -206)
+  port z: out copper-ore @(32, -110, s)
+  net t: cu_na0.out, cu_na1.out, cu_na2.out, cu_na3.out, cu_na4.out, cu_na5.out, cu_na6.out, cu_na7.out, cu_nb0.out, cu_nb1.out, cu_nb2.out, cu_nb3.out, cu_nb4.out, cu_nb5.out, cu_nb6.out, cu_nb7.out -> z
+}

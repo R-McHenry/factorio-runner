@@ -11,6 +11,7 @@ import Tank from "power.fk"
 import GunTurret from "defence.fk"
 import Silo, Pad from "lib.fk"
 import East1, East2 from "east.fk"
+import North from "north.fk"
 
 # --- day 1: the kit
 plant = StarterPlant @(-12, -14)
@@ -373,6 +374,22 @@ east2 = East2 @(0, 0)
 
 steel3 = Stack<cell=SmeltCell, entity=steel-furnace, recipe=steel-plate, ore=iron-plate, fuel=coal, out=steel-plate, n=6> @(104, 22, rot 2)
 
+# --- day 13: copper from the north; circuits, red circuits; the home copper is nearly dug out
+rp_n1 = Port @(36, -106)
+rp_n2 = Port @(36, -154)
+rp_n3 = Port @(36, -200)
+gunn0 = GunTurret @(38, -222)
+gunn1 = GunTurret @(44, -216)
+gunn2 = GunTurret @(44, -206)
+gunn3 = GunTurret @(38, -196)
+gunn4 = GunTurret @(24, -224)
+gunn5 = GunTurret @(10, -222)
+gunn6 = GunTurret @(10, -204)
+gunn7 = GunTurret @(42, -150)
+cs5 = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=13> @(52, -100)
+cs6 = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=13> @(52, -92)
+north = North @(0, 0)
+
 
 # the long nets
 net water: pump.out -> plant.water
@@ -402,7 +419,7 @@ net green: green1.take, green2.take, green3.take, green4.take, green5.take, gree
 net red_up: red3.take, red4.take, red5.take -> labs[0].i1
 net feore4: fe_g0.out, fe_g1.out, fe_g2.out, fe_g3.out, fe_g4.out, fe_g5.out, fe_g6.out, fe_g7.out -> fs4[0].ore_in
 net coal4: co_g0.out, co_g1.out -> fs4[0].fuel_in
-net coal5: co_h0.out, co_h1.out -> brick[0].fuel_in
+net coal5: co_h0.out, co_h1.out -> brick[0].fuel_in, cs5[0].fuel_in, cs6[0].fuel_in
 net stone5: stone_g0.out, stone_g1.out, stone_g2.out, stone_g3.out -> brick[0].ore_in
 net brick: brick[-1].p_out -> brick0.fill, ke_n.feed rate=0.1/s, ke_w.feed rate=0.2/s
 net feplate4: fs4[-1].p_out, fs7[-1].p_out -> gear3.feed, stick.feed rate=0.2/s, kc_n.feed rate=0.5/s, kc_e.feed rate=0.1/s, kc_w.feed rate=0.1/s, kd_n.feed rate=0.2/s, kd_e.feed rate=0.4/s, ke_s.feed rate=0.1/s, gear4.feed rate=0.4/s, geng1.feed, peng1.feed, ec2_1.feed
@@ -418,7 +435,7 @@ net water2: pump2.out -> sulf.in1
 net cuore6: cu_g0.out, cu_g1.out, cu_h0.out, cu_h1.out, cu_i0.out, cu_i1.out -> cs3[0].ore_in
 net coal6: co_k0.out, co_k1.out -> cs3[0].fuel_in
 net coalp: co_p0.out, co_p1.out -> plas.feed
-net cuplate6: cs3[-1].p_out -> cab3_1.feed, cab3_2.feed, crc1.feed, cab7_1.feed, cab7_2.feed, cab7_3.feed
+net cuplate6: cs3[-1].p_out, cs6[-1].p_out -> cab3_1.feed, cab3_2.feed, crc1.feed, cab7_1.feed, cab7_2.feed, cab7_3.feed
 net cable6: cab3_1.take, cab3_2.take -> ec2_1.feed
 net cable7: crc1.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed
 net circuit6: ec2_1.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed
@@ -451,7 +468,7 @@ net feplate9: fs6[-1].p_out -> steel2[0].ore_in
 net steel9: steel2[-1].p_out, steel3[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed, steel0.fill
 net cuore9: cu_r0_0.out, cu_r0_1.out, cu_r1_0.out, cu_r1_1.out, cu_r2_0.out, cu_r2_1.out -> cs4[0].ore_in
 net coal10: co_t0_0.out, co_t0_1.out -> cs4[0].fuel_in
-net cuplate9: cs4[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed, cab11_1.feed, cab11_2.feed, cab11_3.feed
+net cuplate9: cs4[-1].p_out, cs5[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed, cab11_1.feed, cab11_2.feed, cab11_3.feed
 net solid: solid.take -> rfu1.feed, rfu2.feed
 net rocketstuff: lds1.take, lds2.take, lds3.take, lds4.take -> rocket.fill, silo.feed
 net rfuel: rfu1.take, rfu2.take -> rocket.fill, silo.feed
@@ -470,3 +487,4 @@ net feore14: east1.z -> fs9[0].ore_in, fs10[0].ore_in
 net feore15: east2.z -> fs11[0].ore_in
 net coal12: co_v00.out, co_v01.out -> fs9[0].fuel_in, fs10[0].fuel_in, fs11[0].fuel_in, steel3[0].fuel_in
 net feplate13: fs11[-1].p_out -> steel3[0].ore_in
+net cuore13: north.z -> cs5[0].ore_in, cs6[0].ore_in

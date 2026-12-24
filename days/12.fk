@@ -1,0 +1,21 @@
+# --- day 13: copper from the north; circuits, red circuits; the home copper is nearly dug out
+rp_n1 = Port @(36, -106)
+rp_n2 = Port @(36, -154)
+rp_n3 = Port @(36, -200)
+gunn0 = GunTurret @(38, -222)
+gunn1 = GunTurret @(44, -216)
+gunn2 = GunTurret @(44, -206)
+gunn3 = GunTurret @(38, -196)
+gunn4 = GunTurret @(24, -224)
+gunn5 = GunTurret @(10, -222)
+gunn6 = GunTurret @(10, -204)
+gunn7 = GunTurret @(42, -150)
+cs5 = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=13> @(52, -100)
+cs6 = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=13> @(52, -92)
+import North from "north.fk"
+north = North @(0, 0)
+more cuore13: north.z -> cs5[0].ore_in, cs6[0].ore_in
+more coal5: -> cs5[0].fuel_in, cs6[0].fuel_in
+more cuplate9: cs5[-1].p_out ->
+more cuplate6: cs6[-1].p_out ->
+

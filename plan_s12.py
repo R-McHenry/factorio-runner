@@ -8,7 +8,7 @@ from silo
   {hop('b2', 'roboport', steel_plate=45, iron_gear_wheel=45, advanced_circuit=45).strip()}
   {B('b2', 'roboport', 6)}
   when have roboport >= 5
-  paste out/s12port.fkp @0,0 ghosts
+  paste out/s12port.fkp @0,0 ghosts force
   warn "ports go out"
   {track('b2', PROG['b2'])[1:].strip()[:-1].strip()}
 ]
@@ -16,7 +16,7 @@ from silo
   warn "the parts are there"
 {open('out/s12.decon').read()}
   at +110s
-  paste out/s12a.fkp @0,0 ghosts
+  paste out/s12a.fkp @0,0 ghosts force
   at +15m
   {LIM.strip()}
   {SHELF.strip()}
