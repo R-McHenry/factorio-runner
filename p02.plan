@@ -1,17 +1,21 @@
-# ring, loot through the first recyclers, bricks, more rods
+# ring, loot through the first recyclers, bricks, more rods, the first lab. `carry` brings exact amounts, so no hand is left holding a stranger;
+# only one carry at a time into one chest (the second takes the place of the first)
 from p01
 [
-  r: paste out/s1_ring.fkp @0,0 ghosts
-  at +5m
-  recipe @-60,-99 assembling-machine-1 stone-furnace
-  request @-59,-102 requester-chest stone=20
-  recipe @-56,-99 assembling-machine-1 inserter
-  recipe @-52,-99 assembling-machine-1 iron-gear-wheel
-  when made stone-furnace >= 2
-  request @-36,-88 requester-chest coal=10 stone=100
-  request @-59,-102 requester-chest steel-plate=16 copper-cable=24 stone-brick=8
-  recipe @-60,-99 assembling-machine-1 lightning-rod
-  when made lightning-rod >= 6
+  paste out/s1_ring.fkp @0,0 ghosts
+  paste out/s2a_lab.fkp @0,0 ghosts
+  at +2m
+  carry stone 5 in @-59,-102 --name requester-chest
+  request @-55,-102 requester-chest steel-plate=16 copper-cable=24 stone-brick=8
+  when made stone-furnace >= 1 and have scrap < 100
+  carry processing-unit 8 in @-72,-95 --name requester-chest
+  request @-51,-102 requester-chest iron-gear-wheel=10 electronic-circuit=10 transport-belt=4
+  when made lightning-rod >= 14
+  request @-55,-102 requester-chest
+  when made lab >= 1
+  recipe @-60,-99 assembling-machine-1 automation-science-pack
+  request @-59,-102 requester-chest copper-plate=20 iron-gear-wheel=20
+  research automation electric-mining-drill steel-processing logistic-science-pack
   save p02
 ]
-end +60m
+end +90m

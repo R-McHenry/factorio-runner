@@ -1,0 +1,8 @@
+# red science from the loot; automation, drills
+from p02
+[
+  when research automation
+  when research electric-mining-drill
+  save p03
+]
+end +60m

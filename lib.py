@@ -9,7 +9,8 @@ POLE, BIG, INS, FAST, LONG, BELT, PIPE = "medium-electric-pole", "big-electric-p
 STORE, PASS, REQ = "storage-chest", "passive-provider-chest", "requester-chest"
 
 def flt(*names): return json.dumps([{"comparator": "=", "index": i + 1, "name": n, "quality": "normal"} for i, n in enumerate(names)], separators=(",", ":"))
-def reqs(**kw): return dict(request_filters=json.dumps({"sections": [{"filters": [{"comparator": "=", "count": c, "index": i + 1, "name": n.replace("_", "-"), "quality": "normal"} for i, (n, c) in enumerate(kw.items())], "index": 1}]}, separators=(",", ":")))
+def reqs(**kw):
+    return dict(request_filters=json.dumps({"sections": [{"filters": [{"comparator": "=", "count": c, "index": i + 1, "name": n.replace("_", "-"), "quality": "normal"} for i, (n, c) in enumerate(kw.items())], "index": 1}]}, separators=(",", ":")))
 OPP = dict(N="S", S="N", E="W", W="E"); STEP = dict(N=(0, -1), S=(0, 1), E=(1, 0), W=(-1, 0))
 
 REG = os.path.join(OUT, "poles.json")
