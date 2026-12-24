@@ -28,7 +28,13 @@ Branch `run/20-base-game`. Started 24 December 2026, 19:57 UTC. Goal: 100 rocket
 | ported / advx | 5h09 / 6h45 | roboport maker, 9 more roboports down the east side, bus east, purple and yellow blocks, southern oil (7 wells, 4 refineries) |
 | adv | 7h23 | first 21 purple and 33 yellow packs |
 
-Order of plans: open, mall, science, blue, grow, adv (stopped by hand at 6h45 and saved: `fk sim stop`, `fk sim save advx`), adv2, iron, bots, copper.
+Order of plans: open, mall, science, blue, grow, adv (stopped by hand at 6h45 and saved: `fk sim stop`, `fk sim save advx`), adv2,
+iron (stopped by hand at 7h37, `fk sim save ironx`), hold, bots. `iron2`, `west`, `west2`, `west3` are a first try that was lost and given up (below).
+
+### The try that was lost (played, 7h37 to 10h20)
+The eastern mine ran, its smoke reached nests at (384,-128), (192,-288) and (480,-64), and biters broke it twice (550 entities). Behind it:
+home's two iron columns ran out at about 8h20, so the mall made no rounds, no guns, no drills; and the first paste of guns had been refused because the map there was not made yet.
+`hold` starts again from 7h37: iron to the head of the bus, rounds and 55 guns first.
 
 Where things stand: bus rows 25 copper, 29 iron, 33 circuits, 34 steel, 37 red circuits, x 37 to 171. Purple/yellow block (172..262, 16..110), southern oil (172..262, 112..160),
 its wells (168..192, 234..244), eastern iron ore (276..303, -68..-42) with smelting at (196..270, -65..-20), labs (115..157, 66..80).
@@ -48,5 +54,8 @@ its wells (168..192, 234..244), eastern iron ore (276..303, -68..-42) with smelt
 - The research queue holds seven: an `on ... repeat 1m when alert no-research` line fills it again.
 - `end` in a plan is a time on the game's clock, not from the plan's start.
 - With advanced oil and all light oil cracked, a full gas line stops the refineries and starves rocket fuel; three of the four light crackers were taken out.
+- `fk paste` over chunks the map has not made is refused whole, and `built` of it is then true at once: run `lua/chunks.lua` first.
+- `research` only adds to the end of the queue; `lua/research.lua` sets the queue in order of want.
+- The home iron patch (279k) lasts about eight hours at 15 a second with only two mining columns on it; watch it by 6h.
 - The toolkit's router does a block of 700 pieces in 5 s; everything since blue is routed, only the bus is drawn by hand.
 - The kit's spidertron takes chests' content into its trunk; it is sent away at 30,-50 at second 5.

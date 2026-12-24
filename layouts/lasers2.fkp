@@ -1,0 +1,80 @@
+fkp 3 lasers2
+inst b literal origin 0,0 rot 0
+w 0 copper b/45 b/57
+w 0 copper b/46 b/58
+w 0 copper b/47 b/60
+w 0 copper b/51 b/59
+w 0 copper b/52 b/61
+w 0 copper b/53 b/62
+w 0 copper b/54 b/63
+w 0 copper b/55 b/65
+w 0 copper b/56 b/67
+w 0 copper b/64 b/65
+w 0 copper b/66 b/67
+e b/1 laser-turret -20,-36
+e b/2 laser-turret -23,-36
+e b/3 laser-turret -23,-33
+e b/4 laser-turret 10,-42
+e b/5 laser-turret 7,-42
+e b/6 laser-turret 7,-39
+e b/7 laser-turret 46,-40
+e b/8 laser-turret 43,-43
+e b/9 laser-turret 43,-37
+e b/10 laser-turret 46,-43
+e b/11 laser-turret 80,-30
+e b/12 laser-turret 77,-33
+e b/13 laser-turret 77,-30
+e b/14 laser-turret 111,-29
+e b/15 laser-turret 108,-32
+e b/16 laser-turret 108,-29
+e b/17 laser-turret 150,-28
+e b/18 laser-turret 147,-31
+e b/19 laser-turret 147,-28
+e b/20 laser-turret 320,-20
+e b/21 laser-turret 317,-23
+e b/22 laser-turret 317,-20
+e b/23 laser-turret 272,62
+e b/24 laser-turret 269,62
+e b/25 laser-turret 269,65
+e b/26 laser-turret 272,110
+e b/27 laser-turret 269,110
+e b/28 laser-turret 269,113
+e b/29 laser-turret -411,232
+e b/30 laser-turret -414,229
+e b/31 laser-turret -414,232
+e b/32 laser-turret -414,235
+e b/33 laser-turret -411,210
+e b/34 laser-turret -414,207
+e b/35 laser-turret -414,210
+e b/36 laser-turret -414,213
+e b/37 laser-turret -385,232
+e b/38 laser-turret -388,229
+e b/39 laser-turret -388,232
+e b/40 laser-turret -388,235
+e b/41 laser-turret -396,188
+e b/42 laser-turret -399,185
+e b/43 laser-turret -399,188
+e b/44 medium-electric-pole -413,210
+e b/45 medium-electric-pole -413,231
+e b/46 medium-electric-pole -387,231
+e b/47 medium-electric-pole 42,-40
+e b/48 medium-electric-pole -20,-34
+e b/49 medium-electric-pole 272,64
+e b/50 medium-electric-pole 272,113
+e b/51 medium-electric-pole -396,186
+e b/52 medium-electric-pole 78,-30
+e b/53 medium-electric-pole 10,-39
+e b/54 medium-electric-pole 318,-24
+e b/55 medium-electric-pole 109,-29
+e b/56 medium-electric-pole 148,-28
+e b/57 medium-electric-pole -411,229
+e b/58 medium-electric-pole -390,229
+e b/59 medium-electric-pole -394,189
+e b/60 medium-electric-pole 39,-35
+e b/61 medium-electric-pole 75,-25
+e b/62 medium-electric-pole 14,-34
+e b/63 medium-electric-pole 314,-29
+e b/64 medium-electric-pole 112,-19
+e b/65 medium-electric-pole 109,-26
+e b/66 medium-electric-pole 149,-16
+e b/67 medium-electric-pole 149,-25
