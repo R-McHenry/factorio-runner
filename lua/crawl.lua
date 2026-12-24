@@ -33,7 +33,17 @@ local net = s.find_logistic_network_by_position({hx, hy}, f)
 local cell = e.logistic_cell local own = cell and cell.logistic_network
 local function set(mode) if st.mode ~= mode then st.mode, st.since = mode, game.tick end end
 local function d2(a, b) return (a.x - b.x) ^ 2 + (a.y - b.y) ^ 2 end
-local function go(x, y) e.autopilot_destination = nil e.add_autopilot_destination{x, y} end
+-- the lake east of home holds a spider fast (no ground for its legs): a way that crosses it goes round by its corners
+local B, C = {34, -4, 100, 70}, {{26, -14}, {110, -14}, {110, 80}, {26, 80}}
+local function wet(ax, ay, bx, by) local n = math.ceil(math.sqrt((ax - bx) ^ 2 + (ay - by) ^ 2) / 4) + 1
+  for i = 0, n do local px, py = ax + (bx - ax) * i / n, ay + (by - ay) * i / n if px > B[1] and px < B[3] and py > B[2] and py < B[4] then return true end end return false end
+local function near(x, y) local k, b = 1, 1e18 for i, c in pairs(C) do local d = (c[1] - x) ^ 2 + (c[2] - y) ^ 2 if d < b then k, b = i, d end end return k end
+local function go(x, y)
+  e.autopilot_destination = nil local p = e.position
+  if wet(p.x, p.y, x, y) then local i, j = near(p.x, p.y), near(x, y) local turn = (j - i) % 4
+    if turn == 3 then e.add_autopilot_destination(C[i]) else for k = 0, turn - 1 do e.add_autopilot_destination(C[(i + k - 1) % 4 + 1]) end end
+    if i ~= j or wet(C[j][1], C[j][2], p.x, p.y) then e.add_autopilot_destination(C[j]) end end
+  e.add_autopilot_destination{x, y} end
 local function ask(items)
   local p = e.get_logistic_point(defines.logistic_member_index.spidertron_requester)
   local sec for _, q in pairs(p.sections) do if q.is_manual then sec = q break end end sec = sec or p.add_section()
@@ -42,6 +52,9 @@ local function ask(items)
   p.trash_not_requested = true
 end
 local waited = (game.tick - st.since) / 60
+if #e.autopilot_destinations > 0 then -- it is to walk: if it has not moved for half a minute, it goes to the nearest corner first
+  local p = e.position if st.px and d2(p, {x = st.px, y = st.py}) < 4 then if game.tick - st.pt > 1800 then local c = C[near(p.x, p.y)] local d = e.autopilot_destinations local z = d[#d] e.autopilot_destination = nil e.add_autopilot_destination(c) e.add_autopilot_destination{z.x or z[1], z.y or z[2]} st.pt = game.tick rcon.print('freed') end
+  else st.px, st.py, st.pt = p.x, p.y, game.tick end else st.px = nil end
 local home = d2(e.position, {x = hx, y = hy}) < 25
 if st.mode == 'load' then
   if not home then if #e.autopilot_destinations == 0 then go(hx, hy) end

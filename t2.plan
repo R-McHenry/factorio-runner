@@ -1,0 +1,4 @@
+from stuck
+on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
+on sp repeat 30s when ghosts >= 0 do game --file lua/sp.lua
+end +6m

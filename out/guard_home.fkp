@@ -1,5 +1,5 @@
 fkp 3 guard_home
-inst m literal origin -135,-112 rot 0 box 0,0,205,248
+inst m literal origin -135,-112 rot 0 box 0,0,251,248
 e m/e1 gun-turret -134,-15
 e m/e2 gun-turret -131,-15
 e m/e3 gun-turret -134,-12
@@ -25,14 +25,14 @@ e m/e22 gun-turret 45,-39
 e m/e23 gun-turret 48,-39
 e m/e24 gun-turret 45,-36
 e m/e25 gun-turret 48,-36
-e m/e26 gun-turret 67,1
-e m/e27 gun-turret 70,1
-e m/e28 gun-turret 67,4
-e m/e29 gun-turret 70,4
-e m/e30 gun-turret 67,41
-e m/e31 gun-turret 70,41
-e m/e32 gun-turret 67,44
-e m/e33 gun-turret 70,44
+e m/e26 gun-turret 67,-17
+e m/e27 gun-turret 70,-17
+e m/e28 gun-turret 67,-14
+e m/e29 gun-turret 70,-14
+e m/e30 gun-turret 113,31
+e m/e31 gun-turret 116,31
+e m/e32 gun-turret 113,34
+e m/e33 gun-turret 116,34
 e m/e34 gun-turret 63,93
 e m/e35 gun-turret 66,93
 e m/e36 gun-turret 63,96

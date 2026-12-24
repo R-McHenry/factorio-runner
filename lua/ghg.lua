@@ -1,0 +1,1 @@
+local c={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost'}) do local k=e.ghost_name..' @'..math.floor(e.position.x/50)*50 ..','..math.floor(e.position.y/50)*50 c[k]=(c[k] or 0)+1 end for k,v in pairs(c) do rcon.print(v..' '..k) end
