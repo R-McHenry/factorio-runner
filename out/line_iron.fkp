@@ -1,5 +1,5 @@
 fkp 3 line_iron
-inst m literal origin -5,-46 rot 0 box 0,0,421,25
+inst m literal origin -5,-46 rot 0 box 0,0,422,25
 e m/e1 medium-electric-pole 403,-25
 e m/e2 electric-mining-drill 405,-26 S
 e m/e3 electric-mining-drill 405,-22
@@ -10,494 +10,496 @@ e m/e7 electric-mining-drill 412,-26 S
 e m/e8 electric-mining-drill 412,-22
 e m/e9 electric-mining-drill 415,-26 S
 e m/e10 electric-mining-drill 415,-22
-e m/e11 transport-belt 416,-24 W
-e m/e12 transport-belt 415,-24 W
-e m/e13 transport-belt 414,-24 W
-e m/e14 transport-belt 413,-24 W
-e m/e15 transport-belt 412,-24 W
-e m/e16 transport-belt 411,-24 W
-e m/e17 transport-belt 410,-24 W
-e m/e18 transport-belt 409,-24 W
-e m/e19 transport-belt 408,-24 W
-e m/e20 transport-belt 407,-24 W
-e m/e21 transport-belt 406,-24 W
-e m/e22 transport-belt 405,-24 W
-e m/e23 transport-belt 404,-24 W
-e m/e24 transport-belt 403,-24 W
-e m/e25 transport-belt 402,-24 W
-e m/e26 transport-belt 401,-24 W
-e m/e27 transport-belt 400,-24 W
-e m/e28 transport-belt 399,-24 W
-e m/e29 transport-belt 398,-24 W
-e m/e30 transport-belt 397,-24 W
-e m/e31 transport-belt 396,-24 W
-e m/e32 transport-belt 395,-24 W
-e m/e33 transport-belt 394,-24 W
-e m/e34 transport-belt 393,-24 W
-e m/e35 transport-belt 392,-24 W
-e m/e36 transport-belt 391,-24 W
-e m/e37 transport-belt 390,-24 W
-e m/e38 transport-belt 389,-24 W
-e m/e39 transport-belt 388,-24 W
-e m/e40 transport-belt 387,-24 W
-e m/e41 transport-belt 386,-24 W
-e m/e42 transport-belt 385,-24 W
-e m/e43 transport-belt 384,-24 W
-e m/e44 transport-belt 383,-24 W
-e m/e45 transport-belt 382,-24 W
-e m/e46 transport-belt 381,-24 W
-e m/e47 transport-belt 380,-24 W
-e m/e48 transport-belt 379,-24 W
-e m/e49 transport-belt 378,-24 W
-e m/e50 transport-belt 377,-24 W
-e m/e51 transport-belt 376,-24 W
-e m/e52 transport-belt 375,-24 W
-e m/e53 transport-belt 374,-24 W
-e m/e54 transport-belt 373,-24 W
-e m/e55 transport-belt 372,-24 W
-e m/e56 transport-belt 371,-24 W
-e m/e57 transport-belt 370,-24 W
-e m/e58 transport-belt 369,-24 W
-e m/e59 transport-belt 368,-24 W
-e m/e60 transport-belt 367,-24 W
-e m/e61 transport-belt 366,-24 W
-e m/e62 transport-belt 365,-24 W
-e m/e63 transport-belt 364,-24 W
-e m/e64 transport-belt 363,-24 W
-e m/e65 transport-belt 362,-24 W
-e m/e66 transport-belt 361,-24 W
-e m/e67 transport-belt 360,-24 W
-e m/e68 transport-belt 359,-24 W
-e m/e69 transport-belt 358,-24 W
-e m/e70 transport-belt 357,-24 W
-e m/e71 transport-belt 356,-24 W
-e m/e72 transport-belt 355,-24 W
-e m/e73 transport-belt 354,-24 W
-e m/e74 transport-belt 353,-24 W
-e m/e75 transport-belt 352,-24 W
-e m/e76 transport-belt 351,-24 W
-e m/e77 transport-belt 350,-24 W
-e m/e78 transport-belt 349,-24 W
-e m/e79 transport-belt 348,-24 W
-e m/e80 transport-belt 347,-24 W
-e m/e81 transport-belt 346,-24 W
-e m/e82 transport-belt 345,-24 W
-e m/e83 transport-belt 344,-24 W
-e m/e84 transport-belt 343,-24 W
-e m/e85 transport-belt 342,-24 W
-e m/e86 transport-belt 341,-24 W
-e m/e87 transport-belt 340,-24 W
-e m/e88 transport-belt 339,-24 W
-e m/e89 transport-belt 338,-24 W
-e m/e90 transport-belt 337,-24 W
-e m/e91 transport-belt 336,-24 W
-e m/e92 transport-belt 335,-24 W
-e m/e93 transport-belt 334,-24 W
-e m/e94 transport-belt 333,-24 W
-e m/e95 transport-belt 332,-24 W
-e m/e96 transport-belt 331,-24 W
-e m/e97 transport-belt 330,-24 W
-e m/e98 transport-belt 329,-24 W
-e m/e99 transport-belt 328,-24 W
-e m/e100 transport-belt 327,-24 W
-e m/e101 transport-belt 326,-24 W
-e m/e102 transport-belt 325,-24 W
-e m/e103 transport-belt 324,-24 W
-e m/e104 transport-belt 323,-24 W
-e m/e105 transport-belt 322,-24 W
-e m/e106 transport-belt 321,-24 W
-e m/e107 transport-belt 320,-24 W
-e m/e108 transport-belt 319,-24 W
-e m/e109 transport-belt 318,-24 W
-e m/e110 transport-belt 317,-24 W
-e m/e111 transport-belt 316,-24 W
-e m/e112 transport-belt 315,-24 W
-e m/e113 transport-belt 314,-24 W
-e m/e114 transport-belt 313,-24 W
-e m/e115 transport-belt 312,-24 W
-e m/e116 transport-belt 311,-24 W
-e m/e117 transport-belt 310,-24 W
-e m/e118 transport-belt 309,-24 W
-e m/e119 transport-belt 308,-24 W
-e m/e120 transport-belt 307,-24 W
-e m/e121 transport-belt 306,-24 W
-e m/e122 transport-belt 305,-24 W
-e m/e123 transport-belt 304,-24 W
-e m/e124 transport-belt 303,-24 W
-e m/e125 transport-belt 302,-24 W
-e m/e126 transport-belt 301,-24 W
-e m/e127 transport-belt 300,-24 W
-e m/e128 transport-belt 299,-24 W
-e m/e129 transport-belt 298,-24 W
-e m/e130 transport-belt 297,-24 W
-e m/e131 transport-belt 296,-24 W
-e m/e132 transport-belt 295,-24 W
-e m/e133 transport-belt 294,-24 W
-e m/e134 transport-belt 293,-24 W
-e m/e135 transport-belt 292,-24 W
-e m/e136 transport-belt 291,-24 W
-e m/e137 transport-belt 290,-24 W
-e m/e138 transport-belt 289,-24 W
-e m/e139 transport-belt 288,-24 W
-e m/e140 transport-belt 287,-24 W
-e m/e141 transport-belt 286,-24 W
-e m/e142 transport-belt 285,-24 W
-e m/e143 transport-belt 284,-24 W
-e m/e144 transport-belt 283,-24 W
-e m/e145 transport-belt 282,-24 W
-e m/e146 transport-belt 281,-24 W
-e m/e147 transport-belt 280,-24 W
-e m/e148 transport-belt 279,-24 W
-e m/e149 transport-belt 278,-24 W
-e m/e150 transport-belt 277,-24 W
-e m/e151 transport-belt 276,-24 W
-e m/e152 transport-belt 275,-24 W
-e m/e153 transport-belt 274,-24 W
-e m/e154 transport-belt 273,-24 W
-e m/e155 transport-belt 272,-24 W
-e m/e156 transport-belt 271,-24 W
-e m/e157 transport-belt 270,-24 W
-e m/e158 transport-belt 269,-24 W
-e m/e159 transport-belt 268,-24 W
-e m/e160 transport-belt 267,-24 W
-e m/e161 transport-belt 266,-24 W
-e m/e162 transport-belt 265,-24 W
-e m/e163 transport-belt 264,-24 W
-e m/e164 transport-belt 263,-24 W
-e m/e165 transport-belt 262,-24 W
-e m/e166 transport-belt 261,-24 W
-e m/e167 transport-belt 260,-24 W
-e m/e168 transport-belt 259,-24 W
-e m/e169 transport-belt 258,-24 W
-e m/e170 transport-belt 257,-24 W
-e m/e171 transport-belt 256,-24 W
-e m/e172 transport-belt 255,-24 W
-e m/e173 transport-belt 254,-24 W
-e m/e174 transport-belt 253,-24 W
-e m/e175 transport-belt 252,-24 W
-e m/e176 transport-belt 251,-24 W
-e m/e177 transport-belt 250,-24 W
-e m/e178 transport-belt 249,-24 W
-e m/e179 transport-belt 248,-24 W
-e m/e180 transport-belt 247,-24 W
-e m/e181 transport-belt 246,-24 W
-e m/e182 transport-belt 245,-24 W
-e m/e183 transport-belt 244,-24 W
-e m/e184 transport-belt 243,-24 W
-e m/e185 transport-belt 242,-24 W
-e m/e186 transport-belt 241,-24 W
-e m/e187 transport-belt 240,-24 W
-e m/e188 transport-belt 239,-24 W
-e m/e189 transport-belt 238,-24 W
-e m/e190 transport-belt 237,-24 W
-e m/e191 transport-belt 236,-24 W
-e m/e192 transport-belt 235,-24 W
-e m/e193 transport-belt 234,-24 W
-e m/e194 transport-belt 233,-24 W
-e m/e195 transport-belt 232,-24 W
-e m/e196 transport-belt 231,-24 W
-e m/e197 transport-belt 230,-24 W
-e m/e198 transport-belt 229,-24 W
-e m/e199 transport-belt 228,-24 W
-e m/e200 transport-belt 227,-24 W
-e m/e201 transport-belt 226,-24 W
-e m/e202 transport-belt 225,-24 W
-e m/e203 transport-belt 224,-24 W
-e m/e204 transport-belt 223,-24 W
-e m/e205 transport-belt 222,-24 W
-e m/e206 transport-belt 221,-24 W
-e m/e207 transport-belt 220,-24 W
-e m/e208 transport-belt 219,-24 W
-e m/e209 transport-belt 218,-24 W
-e m/e210 transport-belt 217,-24 W
-e m/e211 transport-belt 216,-24 W
-e m/e212 transport-belt 215,-24 W
-e m/e213 transport-belt 214,-24 W
-e m/e214 transport-belt 213,-24 W
-e m/e215 transport-belt 212,-24 W
-e m/e216 transport-belt 211,-24 W
-e m/e217 transport-belt 210,-24 W
-e m/e218 transport-belt 209,-24 W
-e m/e219 transport-belt 208,-24 W
-e m/e220 transport-belt 207,-24 W
-e m/e221 transport-belt 206,-24 W
-e m/e222 transport-belt 205,-24 W
-e m/e223 transport-belt 204,-24 W
-e m/e224 transport-belt 203,-24 W
-e m/e225 transport-belt 202,-24 W
-e m/e226 transport-belt 201,-24 W
-e m/e227 transport-belt 200,-24 W
-e m/e228 transport-belt 199,-24 W
-e m/e229 transport-belt 198,-24 W
-e m/e230 transport-belt 197,-24 W
-e m/e231 transport-belt 196,-24 W
-e m/e232 transport-belt 195,-24 W
-e m/e233 transport-belt 194,-24 W
-e m/e234 transport-belt 193,-24 W
-e m/e235 transport-belt 192,-24 W
-e m/e236 transport-belt 191,-24 W
-e m/e237 transport-belt 190,-24 W
-e m/e238 transport-belt 189,-24 W
-e m/e239 transport-belt 188,-24 W
-e m/e240 transport-belt 187,-24 W
-e m/e241 transport-belt 186,-24 W
-e m/e242 transport-belt 185,-24 W
-e m/e243 transport-belt 184,-24 W
-e m/e244 transport-belt 183,-24 W
-e m/e245 transport-belt 182,-24 W
-e m/e246 transport-belt 181,-24 W
-e m/e247 transport-belt 180,-24 W
-e m/e248 transport-belt 179,-24 W
-e m/e249 transport-belt 178,-24 W
-e m/e250 transport-belt 177,-24 W
-e m/e251 transport-belt 176,-24 W
-e m/e252 transport-belt 175,-24 W
-e m/e253 transport-belt 174,-24 W
-e m/e254 transport-belt 173,-24 W
-e m/e255 transport-belt 172,-24 W
-e m/e256 transport-belt 171,-24 W
-e m/e257 transport-belt 170,-24 W
-e m/e258 transport-belt 169,-24 W
-e m/e259 transport-belt 168,-24 W
-e m/e260 transport-belt 167,-24 W
-e m/e261 transport-belt 166,-24 W
-e m/e262 transport-belt 165,-24 W
-e m/e263 transport-belt 164,-24 W
-e m/e264 transport-belt 163,-24 W
-e m/e265 transport-belt 162,-24 W
-e m/e266 transport-belt 161,-24 W
-e m/e267 transport-belt 160,-24 W
-e m/e268 transport-belt 159,-24 W
-e m/e269 transport-belt 158,-24 W
-e m/e270 transport-belt 157,-24 W
-e m/e271 transport-belt 156,-24 W
-e m/e272 transport-belt 155,-24 W
-e m/e273 transport-belt 154,-24 W
-e m/e274 transport-belt 153,-24 W
-e m/e275 transport-belt 152,-24 W
-e m/e276 transport-belt 151,-24 W
-e m/e277 transport-belt 150,-24 W
-e m/e278 transport-belt 149,-24 W
-e m/e279 transport-belt 148,-24 W
-e m/e280 transport-belt 147,-24 W
-e m/e281 transport-belt 146,-24 W
-e m/e282 transport-belt 145,-24 W
-e m/e283 transport-belt 144,-24 W
-e m/e284 transport-belt 143,-24 W
-e m/e285 transport-belt 142,-24 W
-e m/e286 transport-belt 141,-24 W
-e m/e287 transport-belt 140,-24 W
-e m/e288 transport-belt 139,-24 W
-e m/e289 transport-belt 138,-24 W
-e m/e290 transport-belt 137,-24 W
-e m/e291 transport-belt 136,-24 W
-e m/e292 transport-belt 135,-24 W
-e m/e293 transport-belt 134,-24 W
-e m/e294 transport-belt 133,-24 W
-e m/e295 transport-belt 132,-24 W
-e m/e296 transport-belt 131,-24 W
-e m/e297 transport-belt 130,-24 W
-e m/e298 transport-belt 129,-24 W
-e m/e299 transport-belt 128,-24 W
-e m/e300 transport-belt 127,-24 W
-e m/e301 transport-belt 126,-24 W
-e m/e302 transport-belt 125,-24 W
-e m/e303 transport-belt 124,-24 W
-e m/e304 transport-belt 123,-24 W
-e m/e305 transport-belt 122,-24 W
-e m/e306 transport-belt 121,-24 W
-e m/e307 transport-belt 120,-24 W
-e m/e308 transport-belt 119,-24 W
-e m/e309 transport-belt 118,-24 W
-e m/e310 transport-belt 117,-24 W
-e m/e311 transport-belt 116,-24 W
-e m/e312 transport-belt 115,-24 W
-e m/e313 transport-belt 114,-24 W
-e m/e314 transport-belt 113,-24 W
-e m/e315 transport-belt 112,-24 W
-e m/e316 transport-belt 111,-24 W
-e m/e317 transport-belt 110,-24 W
-e m/e318 transport-belt 109,-24 W
-e m/e319 transport-belt 108,-24 W
-e m/e320 transport-belt 107,-24 W
-e m/e321 transport-belt 106,-24 W
-e m/e322 transport-belt 105,-24 W
-e m/e323 transport-belt 104,-24 W
-e m/e324 transport-belt 103,-24 W
-e m/e325 transport-belt 102,-24 W
-e m/e326 transport-belt 101,-24 W
-e m/e327 transport-belt 100,-24 W
-e m/e328 transport-belt 99,-24 W
-e m/e329 transport-belt 98,-24 W
-e m/e330 transport-belt 97,-24 W
-e m/e331 transport-belt 96,-24 W
-e m/e332 transport-belt 95,-24 W
-e m/e333 transport-belt 94,-24 W
-e m/e334 transport-belt 93,-24 W
-e m/e335 transport-belt 92,-24 W
-e m/e336 transport-belt 91,-24 W
-e m/e337 transport-belt 90,-24 W
-e m/e338 transport-belt 89,-24 W
-e m/e339 transport-belt 88,-24 W
-e m/e340 transport-belt 87,-24 W
-e m/e341 transport-belt 86,-24 W
-e m/e342 transport-belt 85,-24 W
-e m/e343 transport-belt 84,-24 W
-e m/e344 transport-belt 83,-24 W
-e m/e345 transport-belt 82,-24 W
-e m/e346 transport-belt 81,-24 W
-e m/e347 transport-belt 80,-24 W
-e m/e348 transport-belt 79,-24 W
-e m/e349 transport-belt 78,-24 W
-e m/e350 transport-belt 77,-24 W
-e m/e351 transport-belt 76,-24 W
-e m/e352 transport-belt 75,-24 W
-e m/e353 transport-belt 74,-24 W
-e m/e354 transport-belt 73,-24 W
-e m/e355 transport-belt 72,-24 W
-e m/e356 transport-belt 71,-24 W
-e m/e357 transport-belt 70,-24 W
-e m/e358 transport-belt 69,-24 W
-e m/e359 transport-belt 68,-24 W
-e m/e360 transport-belt 67,-24 W
-e m/e361 transport-belt 66,-24 W
-e m/e362 transport-belt 65,-24 W
-e m/e363 transport-belt 64,-24 W
-e m/e364 transport-belt 63,-24 W
-e m/e365 transport-belt 62,-24 W
-e m/e366 transport-belt 61,-24 W
-e m/e367 transport-belt 60,-24 W
-e m/e368 transport-belt 59,-24 W
-e m/e369 transport-belt 58,-24 W
-e m/e370 transport-belt 57,-24 W
-e m/e371 transport-belt 56,-24 W
-e m/e372 transport-belt 55,-24 W
-e m/e373 transport-belt 54,-24 W
-e m/e374 transport-belt 53,-24 W
-e m/e375 transport-belt 52,-24 W
-e m/e376 transport-belt 51,-24 W
-e m/e377 transport-belt 50,-24 W
-e m/e378 transport-belt 49,-24 W
-e m/e379 transport-belt 48,-24 W
-e m/e380 transport-belt 47,-24 W
-e m/e381 transport-belt 46,-24 W
-e m/e382 transport-belt 45,-24 W
-e m/e383 transport-belt 44,-24 W
-e m/e384 transport-belt 43,-24 W
-e m/e385 transport-belt 42,-24 W
-e m/e386 transport-belt 41,-24 W
-e m/e387 transport-belt 40,-24 W
-e m/e388 transport-belt 39,-24 W
-e m/e389 transport-belt 38,-24 W
-e m/e390 transport-belt 37,-24 W
-e m/e391 transport-belt 36,-24 W
-e m/e392 transport-belt 35,-24 W
-e m/e393 transport-belt 34,-24 W
-e m/e394 transport-belt 33,-24 W
-e m/e395 transport-belt 32,-24 W
-e m/e396 transport-belt 31,-24 W
-e m/e397 transport-belt 30,-24 W
-e m/e398 transport-belt 29,-24 W
-e m/e399 transport-belt 28,-24 W
-e m/e400 transport-belt 27,-24 W
-e m/e401 transport-belt 26,-24 W
-e m/e402 transport-belt 25,-24 W
-e m/e403 transport-belt 24,-24 W
-e m/e404 transport-belt 23,-24 W
-e m/e405 transport-belt 22,-24 W
-e m/e406 transport-belt 21,-24 W
-e m/e407 transport-belt 20,-24 W
-e m/e408 transport-belt 19,-24 W
-e m/e409 transport-belt 18,-24 W
-e m/e410 transport-belt 17,-24 W
-e m/e411 transport-belt 16,-24 W
-e m/e412 transport-belt 15,-24 W
-e m/e413 transport-belt 14,-24 W
-e m/e414 transport-belt 13,-24 W
-e m/e415 transport-belt 12,-24 W
-e m/e416 transport-belt 11,-24 W
-e m/e417 transport-belt 10,-24 W
-e m/e418 transport-belt 9,-24 W
-e m/e419 transport-belt 8,-24 W
-e m/e420 transport-belt 7,-24 W
-e m/e421 transport-belt 6,-24 W
-e m/e422 transport-belt 5,-24 W
-e m/e423 transport-belt 4,-24 W
-e m/e424 transport-belt 3,-24 W
-e m/e425 transport-belt 2,-24 W
-e m/e426 transport-belt 1,-24 W
-e m/e427 transport-belt 0,-24 W
-e m/e428 transport-belt -1,-24 W
-e m/e429 transport-belt -2,-24 W
-e m/e430 transport-belt -3,-24 W
-e m/e431 transport-belt -4,-24 W
-e m/e432 transport-belt -5,-24
-e m/e433 transport-belt -5,-25
-e m/e434 transport-belt -5,-26
-e m/e435 transport-belt -5,-27
-e m/e436 transport-belt -5,-28
-e m/e437 transport-belt -5,-29
-e m/e438 transport-belt -5,-30
-e m/e439 transport-belt -5,-31
-e m/e440 transport-belt -5,-32
-e m/e441 transport-belt -5,-33
-e m/e442 transport-belt -5,-34
-e m/e443 transport-belt -5,-35
-e m/e444 transport-belt -5,-36
-e m/e445 transport-belt -5,-37
-e m/e446 transport-belt -5,-38
-e m/e447 transport-belt -5,-39
-e m/e448 transport-belt -5,-40
-e m/e449 transport-belt -5,-41
-e m/e450 transport-belt -5,-42
-e m/e451 transport-belt -5,-43
-e m/e452 transport-belt -5,-44
-e m/e453 transport-belt -5,-45
-e m/e454 transport-belt -5,-46
-e m/e455 medium-electric-pole 394,-25
-e m/e456 medium-electric-pole 385,-25
-e m/e457 medium-electric-pole 376,-25
-e m/e458 medium-electric-pole 367,-25
-e m/e459 medium-electric-pole 358,-25
-e m/e460 medium-electric-pole 349,-25
-e m/e461 medium-electric-pole 340,-25
-e m/e462 medium-electric-pole 331,-25
-e m/e463 medium-electric-pole 322,-25
-e m/e464 medium-electric-pole 313,-25
-e m/e465 medium-electric-pole 304,-25
-e m/e466 medium-electric-pole 295,-25
-e m/e467 medium-electric-pole 286,-25
-e m/e468 medium-electric-pole 277,-25
-e m/e469 medium-electric-pole 268,-25
-e m/e470 medium-electric-pole 259,-25
-e m/e471 medium-electric-pole 250,-25
-e m/e472 medium-electric-pole 241,-25
-e m/e473 medium-electric-pole 232,-25
-e m/e474 medium-electric-pole 223,-25
-e m/e475 medium-electric-pole 214,-25
-e m/e476 medium-electric-pole 205,-25
-e m/e477 medium-electric-pole 196,-25
-e m/e478 medium-electric-pole 187,-25
-e m/e479 medium-electric-pole 178,-25
-e m/e480 medium-electric-pole 169,-25
-e m/e481 medium-electric-pole 160,-25
-e m/e482 medium-electric-pole 151,-25
-e m/e483 medium-electric-pole 142,-25
-e m/e484 medium-electric-pole 133,-25
-e m/e485 medium-electric-pole 124,-25
-e m/e486 medium-electric-pole 115,-25
-e m/e487 medium-electric-pole 106,-25
-e m/e488 medium-electric-pole 97,-25
-e m/e489 medium-electric-pole 88,-25
-e m/e490 medium-electric-pole 79,-25
-e m/e491 medium-electric-pole 70,-25
-e m/e492 medium-electric-pole 61,-25
-e m/e493 medium-electric-pole 52,-25
-e m/e494 medium-electric-pole 43,-25
-e m/e495 medium-electric-pole 34,-25
-e m/e496 medium-electric-pole 25,-25
-e m/e497 medium-electric-pole 16,-25
-e m/e498 medium-electric-pole 12,-26
+e m/e11 medium-electric-pole 417,-25
+e m/e12 transport-belt 416,-24 W
+e m/e13 transport-belt 415,-24 W
+e m/e14 transport-belt 414,-24 W
+e m/e15 transport-belt 413,-24 W
+e m/e16 transport-belt 412,-24 W
+e m/e17 transport-belt 411,-24 W
+e m/e18 transport-belt 410,-24 W
+e m/e19 transport-belt 409,-24 W
+e m/e20 transport-belt 408,-24 W
+e m/e21 transport-belt 407,-24 W
+e m/e22 transport-belt 406,-24 W
+e m/e23 transport-belt 405,-24 W
+e m/e24 transport-belt 404,-24 W
+e m/e25 transport-belt 403,-24 W
+e m/e26 transport-belt 402,-24 W
+e m/e27 transport-belt 401,-24 W
+e m/e28 transport-belt 400,-24 W
+e m/e29 transport-belt 399,-24 W
+e m/e30 transport-belt 398,-24 W
+e m/e31 transport-belt 397,-24 W
+e m/e32 transport-belt 396,-24 W
+e m/e33 transport-belt 395,-24 W
+e m/e34 transport-belt 394,-24 W
+e m/e35 transport-belt 393,-24 W
+e m/e36 transport-belt 392,-24 W
+e m/e37 transport-belt 391,-24 W
+e m/e38 transport-belt 390,-24 W
+e m/e39 transport-belt 389,-24 W
+e m/e40 transport-belt 388,-24 W
+e m/e41 transport-belt 387,-24 W
+e m/e42 transport-belt 386,-24 W
+e m/e43 transport-belt 385,-24 W
+e m/e44 transport-belt 384,-24 W
+e m/e45 transport-belt 383,-24 W
+e m/e46 transport-belt 382,-24 W
+e m/e47 transport-belt 381,-24 W
+e m/e48 transport-belt 380,-24 W
+e m/e49 transport-belt 379,-24 W
+e m/e50 transport-belt 378,-24 W
+e m/e51 transport-belt 377,-24 W
+e m/e52 transport-belt 376,-24 W
+e m/e53 transport-belt 375,-24 W
+e m/e54 transport-belt 374,-24 W
+e m/e55 transport-belt 373,-24 W
+e m/e56 transport-belt 372,-24 W
+e m/e57 transport-belt 371,-24 W
+e m/e58 transport-belt 370,-24 W
+e m/e59 transport-belt 369,-24 W
+e m/e60 transport-belt 368,-24 W
+e m/e61 transport-belt 367,-24 W
+e m/e62 transport-belt 366,-24 W
+e m/e63 transport-belt 365,-24 W
+e m/e64 transport-belt 364,-24 W
+e m/e65 transport-belt 363,-24 W
+e m/e66 transport-belt 362,-24 W
+e m/e67 transport-belt 361,-24 W
+e m/e68 transport-belt 360,-24 W
+e m/e69 transport-belt 359,-24 W
+e m/e70 transport-belt 358,-24 W
+e m/e71 transport-belt 357,-24 W
+e m/e72 transport-belt 356,-24 W
+e m/e73 transport-belt 355,-24 W
+e m/e74 transport-belt 354,-24 W
+e m/e75 transport-belt 353,-24 W
+e m/e76 transport-belt 352,-24 W
+e m/e77 transport-belt 351,-24 W
+e m/e78 transport-belt 350,-24 W
+e m/e79 transport-belt 349,-24 W
+e m/e80 transport-belt 348,-24 W
+e m/e81 transport-belt 347,-24 W
+e m/e82 transport-belt 346,-24 W
+e m/e83 transport-belt 345,-24 W
+e m/e84 transport-belt 344,-24 W
+e m/e85 transport-belt 343,-24 W
+e m/e86 transport-belt 342,-24 W
+e m/e87 transport-belt 341,-24 W
+e m/e88 transport-belt 340,-24 W
+e m/e89 transport-belt 339,-24 W
+e m/e90 transport-belt 338,-24 W
+e m/e91 transport-belt 337,-24 W
+e m/e92 transport-belt 336,-24 W
+e m/e93 transport-belt 335,-24 W
+e m/e94 transport-belt 334,-24 W
+e m/e95 transport-belt 333,-24 W
+e m/e96 transport-belt 332,-24 W
+e m/e97 transport-belt 331,-24 W
+e m/e98 transport-belt 330,-24 W
+e m/e99 transport-belt 329,-24 W
+e m/e100 transport-belt 328,-24 W
+e m/e101 transport-belt 327,-24 W
+e m/e102 transport-belt 326,-24 W
+e m/e103 transport-belt 325,-24 W
+e m/e104 transport-belt 324,-24 W
+e m/e105 transport-belt 323,-24 W
+e m/e106 transport-belt 322,-24 W
+e m/e107 transport-belt 321,-24 W
+e m/e108 transport-belt 320,-24 W
+e m/e109 transport-belt 319,-24 W
+e m/e110 transport-belt 318,-24 W
+e m/e111 transport-belt 317,-24 W
+e m/e112 transport-belt 316,-24 W
+e m/e113 transport-belt 315,-24 W
+e m/e114 transport-belt 314,-24 W
+e m/e115 transport-belt 313,-24 W
+e m/e116 transport-belt 312,-24 W
+e m/e117 transport-belt 311,-24 W
+e m/e118 transport-belt 310,-24 W
+e m/e119 transport-belt 309,-24 W
+e m/e120 transport-belt 308,-24 W
+e m/e121 transport-belt 307,-24 W
+e m/e122 transport-belt 306,-24 W
+e m/e123 transport-belt 305,-24 W
+e m/e124 transport-belt 304,-24 W
+e m/e125 transport-belt 303,-24 W
+e m/e126 transport-belt 302,-24 W
+e m/e127 transport-belt 301,-24 W
+e m/e128 transport-belt 300,-24 W
+e m/e129 transport-belt 299,-24 W
+e m/e130 transport-belt 298,-24 W
+e m/e131 transport-belt 297,-24 W
+e m/e132 transport-belt 296,-24 W
+e m/e133 transport-belt 295,-24 W
+e m/e134 transport-belt 294,-24 W
+e m/e135 transport-belt 293,-24 W
+e m/e136 transport-belt 292,-24 W
+e m/e137 transport-belt 291,-24 W
+e m/e138 transport-belt 290,-24 W
+e m/e139 transport-belt 289,-24 W
+e m/e140 transport-belt 288,-24 W
+e m/e141 transport-belt 287,-24 W
+e m/e142 transport-belt 286,-24 W
+e m/e143 transport-belt 285,-24 W
+e m/e144 transport-belt 284,-24 W
+e m/e145 transport-belt 283,-24 W
+e m/e146 transport-belt 282,-24 W
+e m/e147 transport-belt 281,-24 W
+e m/e148 transport-belt 280,-24 W
+e m/e149 transport-belt 279,-24 W
+e m/e150 transport-belt 278,-24 W
+e m/e151 transport-belt 277,-24 W
+e m/e152 transport-belt 276,-24 W
+e m/e153 transport-belt 275,-24 W
+e m/e154 transport-belt 274,-24 W
+e m/e155 transport-belt 273,-24 W
+e m/e156 transport-belt 272,-24 W
+e m/e157 transport-belt 271,-24 W
+e m/e158 transport-belt 270,-24 W
+e m/e159 transport-belt 269,-24 W
+e m/e160 transport-belt 268,-24 W
+e m/e161 transport-belt 267,-24 W
+e m/e162 transport-belt 266,-24 W
+e m/e163 transport-belt 265,-24 W
+e m/e164 transport-belt 264,-24 W
+e m/e165 transport-belt 263,-24 W
+e m/e166 transport-belt 262,-24 W
+e m/e167 transport-belt 261,-24 W
+e m/e168 transport-belt 260,-24 W
+e m/e169 transport-belt 259,-24 W
+e m/e170 transport-belt 258,-24 W
+e m/e171 transport-belt 257,-24 W
+e m/e172 transport-belt 256,-24 W
+e m/e173 transport-belt 255,-24 W
+e m/e174 transport-belt 254,-24 W
+e m/e175 transport-belt 253,-24 W
+e m/e176 transport-belt 252,-24 W
+e m/e177 transport-belt 251,-24 W
+e m/e178 transport-belt 250,-24 W
+e m/e179 transport-belt 249,-24 W
+e m/e180 transport-belt 248,-24 W
+e m/e181 transport-belt 247,-24 W
+e m/e182 transport-belt 246,-24 W
+e m/e183 transport-belt 245,-24 W
+e m/e184 transport-belt 244,-24 W
+e m/e185 transport-belt 243,-24 W
+e m/e186 transport-belt 242,-24 W
+e m/e187 transport-belt 241,-24 W
+e m/e188 transport-belt 240,-24 W
+e m/e189 transport-belt 239,-24 W
+e m/e190 transport-belt 238,-24 W
+e m/e191 transport-belt 237,-24 W
+e m/e192 transport-belt 236,-24 W
+e m/e193 transport-belt 235,-24 W
+e m/e194 transport-belt 234,-24 W
+e m/e195 transport-belt 233,-24 W
+e m/e196 transport-belt 232,-24 W
+e m/e197 transport-belt 231,-24 W
+e m/e198 transport-belt 230,-24 W
+e m/e199 transport-belt 229,-24 W
+e m/e200 transport-belt 228,-24 W
+e m/e201 transport-belt 227,-24 W
+e m/e202 transport-belt 226,-24 W
+e m/e203 transport-belt 225,-24 W
+e m/e204 transport-belt 224,-24 W
+e m/e205 transport-belt 223,-24 W
+e m/e206 transport-belt 222,-24 W
+e m/e207 transport-belt 221,-24 W
+e m/e208 transport-belt 220,-24 W
+e m/e209 transport-belt 219,-24 W
+e m/e210 transport-belt 218,-24 W
+e m/e211 transport-belt 217,-24 W
+e m/e212 transport-belt 216,-24 W
+e m/e213 transport-belt 215,-24 W
+e m/e214 transport-belt 214,-24 W
+e m/e215 transport-belt 213,-24 W
+e m/e216 transport-belt 212,-24 W
+e m/e217 transport-belt 211,-24 W
+e m/e218 transport-belt 210,-24 W
+e m/e219 transport-belt 209,-24 W
+e m/e220 transport-belt 208,-24 W
+e m/e221 transport-belt 207,-24 W
+e m/e222 transport-belt 206,-24 W
+e m/e223 transport-belt 205,-24 W
+e m/e224 transport-belt 204,-24 W
+e m/e225 transport-belt 203,-24 W
+e m/e226 transport-belt 202,-24 W
+e m/e227 transport-belt 201,-24 W
+e m/e228 transport-belt 200,-24 W
+e m/e229 transport-belt 199,-24 W
+e m/e230 transport-belt 198,-24 W
+e m/e231 transport-belt 197,-24 W
+e m/e232 transport-belt 196,-24 W
+e m/e233 transport-belt 195,-24 W
+e m/e234 transport-belt 194,-24 W
+e m/e235 transport-belt 193,-24 W
+e m/e236 transport-belt 192,-24 W
+e m/e237 transport-belt 191,-24 W
+e m/e238 transport-belt 190,-24 W
+e m/e239 transport-belt 189,-24 W
+e m/e240 transport-belt 188,-24 W
+e m/e241 transport-belt 187,-24 W
+e m/e242 transport-belt 186,-24 W
+e m/e243 transport-belt 185,-24 W
+e m/e244 transport-belt 184,-24 W
+e m/e245 transport-belt 183,-24 W
+e m/e246 transport-belt 182,-24 W
+e m/e247 transport-belt 181,-24 W
+e m/e248 transport-belt 180,-24 W
+e m/e249 transport-belt 179,-24 W
+e m/e250 transport-belt 178,-24 W
+e m/e251 transport-belt 177,-24 W
+e m/e252 transport-belt 176,-24 W
+e m/e253 transport-belt 175,-24 W
+e m/e254 transport-belt 174,-24 W
+e m/e255 transport-belt 173,-24 W
+e m/e256 transport-belt 172,-24 W
+e m/e257 transport-belt 171,-24 W
+e m/e258 transport-belt 170,-24 W
+e m/e259 transport-belt 169,-24 W
+e m/e260 transport-belt 168,-24 W
+e m/e261 transport-belt 167,-24 W
+e m/e262 transport-belt 166,-24 W
+e m/e263 transport-belt 165,-24 W
+e m/e264 transport-belt 164,-24 W
+e m/e265 transport-belt 163,-24 W
+e m/e266 transport-belt 162,-24 W
+e m/e267 transport-belt 161,-24 W
+e m/e268 transport-belt 160,-24 W
+e m/e269 transport-belt 159,-24 W
+e m/e270 transport-belt 158,-24 W
+e m/e271 transport-belt 157,-24 W
+e m/e272 transport-belt 156,-24 W
+e m/e273 transport-belt 155,-24 W
+e m/e274 transport-belt 154,-24 W
+e m/e275 transport-belt 153,-24 W
+e m/e276 transport-belt 152,-24 W
+e m/e277 transport-belt 151,-24 W
+e m/e278 transport-belt 150,-24 W
+e m/e279 transport-belt 149,-24 W
+e m/e280 transport-belt 148,-24 W
+e m/e281 transport-belt 147,-24 W
+e m/e282 transport-belt 146,-24 W
+e m/e283 transport-belt 145,-24 W
+e m/e284 transport-belt 144,-24 W
+e m/e285 transport-belt 143,-24 W
+e m/e286 transport-belt 142,-24 W
+e m/e287 transport-belt 141,-24 W
+e m/e288 transport-belt 140,-24 W
+e m/e289 transport-belt 139,-24 W
+e m/e290 transport-belt 138,-24 W
+e m/e291 transport-belt 137,-24 W
+e m/e292 transport-belt 136,-24 W
+e m/e293 transport-belt 135,-24 W
+e m/e294 transport-belt 134,-24 W
+e m/e295 transport-belt 133,-24 W
+e m/e296 transport-belt 132,-24 W
+e m/e297 transport-belt 131,-24 W
+e m/e298 transport-belt 130,-24 W
+e m/e299 transport-belt 129,-24 W
+e m/e300 transport-belt 128,-24 W
+e m/e301 transport-belt 127,-24 W
+e m/e302 transport-belt 126,-24 W
+e m/e303 transport-belt 125,-24 W
+e m/e304 transport-belt 124,-24 W
+e m/e305 transport-belt 123,-24 W
+e m/e306 transport-belt 122,-24 W
+e m/e307 transport-belt 121,-24 W
+e m/e308 transport-belt 120,-24 W
+e m/e309 transport-belt 119,-24 W
+e m/e310 transport-belt 118,-24 W
+e m/e311 transport-belt 117,-24 W
+e m/e312 transport-belt 116,-24 W
+e m/e313 transport-belt 115,-24 W
+e m/e314 transport-belt 114,-24 W
+e m/e315 transport-belt 113,-24 W
+e m/e316 transport-belt 112,-24 W
+e m/e317 transport-belt 111,-24 W
+e m/e318 transport-belt 110,-24 W
+e m/e319 transport-belt 109,-24 W
+e m/e320 transport-belt 108,-24 W
+e m/e321 transport-belt 107,-24 W
+e m/e322 transport-belt 106,-24 W
+e m/e323 transport-belt 105,-24 W
+e m/e324 transport-belt 104,-24 W
+e m/e325 transport-belt 103,-24 W
+e m/e326 transport-belt 102,-24 W
+e m/e327 transport-belt 101,-24 W
+e m/e328 transport-belt 100,-24 W
+e m/e329 transport-belt 99,-24 W
+e m/e330 transport-belt 98,-24 W
+e m/e331 transport-belt 97,-24 W
+e m/e332 transport-belt 96,-24 W
+e m/e333 transport-belt 95,-24 W
+e m/e334 transport-belt 94,-24 W
+e m/e335 transport-belt 93,-24 W
+e m/e336 transport-belt 92,-24 W
+e m/e337 transport-belt 91,-24 W
+e m/e338 transport-belt 90,-24 W
+e m/e339 transport-belt 89,-24 W
+e m/e340 transport-belt 88,-24 W
+e m/e341 transport-belt 87,-24 W
+e m/e342 transport-belt 86,-24 W
+e m/e343 transport-belt 85,-24 W
+e m/e344 transport-belt 84,-24 W
+e m/e345 transport-belt 83,-24 W
+e m/e346 transport-belt 82,-24 W
+e m/e347 transport-belt 81,-24 W
+e m/e348 transport-belt 80,-24 W
+e m/e349 transport-belt 79,-24 W
+e m/e350 transport-belt 78,-24 W
+e m/e351 transport-belt 77,-24 W
+e m/e352 transport-belt 76,-24 W
+e m/e353 transport-belt 75,-24 W
+e m/e354 transport-belt 74,-24 W
+e m/e355 transport-belt 73,-24 W
+e m/e356 transport-belt 72,-24 W
+e m/e357 transport-belt 71,-24 W
+e m/e358 transport-belt 70,-24 W
+e m/e359 transport-belt 69,-24 W
+e m/e360 transport-belt 68,-24 W
+e m/e361 transport-belt 67,-24 W
+e m/e362 transport-belt 66,-24 W
+e m/e363 transport-belt 65,-24 W
+e m/e364 transport-belt 64,-24 W
+e m/e365 transport-belt 63,-24 W
+e m/e366 transport-belt 62,-24 W
+e m/e367 transport-belt 61,-24 W
+e m/e368 transport-belt 60,-24 W
+e m/e369 transport-belt 59,-24 W
+e m/e370 transport-belt 58,-24 W
+e m/e371 transport-belt 57,-24 W
+e m/e372 transport-belt 56,-24 W
+e m/e373 transport-belt 55,-24 W
+e m/e374 transport-belt 54,-24 W
+e m/e375 transport-belt 53,-24 W
+e m/e376 transport-belt 52,-24 W
+e m/e377 transport-belt 51,-24 W
+e m/e378 transport-belt 50,-24 W
+e m/e379 transport-belt 49,-24 W
+e m/e380 transport-belt 48,-24 W
+e m/e381 transport-belt 47,-24 W
+e m/e382 transport-belt 46,-24 W
+e m/e383 transport-belt 45,-24 W
+e m/e384 transport-belt 44,-24 W
+e m/e385 transport-belt 43,-24 W
+e m/e386 transport-belt 42,-24 W
+e m/e387 transport-belt 41,-24 W
+e m/e388 transport-belt 40,-24 W
+e m/e389 transport-belt 39,-24 W
+e m/e390 transport-belt 38,-24 W
+e m/e391 transport-belt 37,-24 W
+e m/e392 transport-belt 36,-24 W
+e m/e393 transport-belt 35,-24 W
+e m/e394 transport-belt 34,-24 W
+e m/e395 transport-belt 33,-24 W
+e m/e396 transport-belt 32,-24 W
+e m/e397 transport-belt 31,-24 W
+e m/e398 transport-belt 30,-24 W
+e m/e399 transport-belt 29,-24 W
+e m/e400 transport-belt 28,-24 W
+e m/e401 transport-belt 27,-24 W
+e m/e402 transport-belt 26,-24 W
+e m/e403 transport-belt 25,-24 W
+e m/e404 transport-belt 24,-24 W
+e m/e405 transport-belt 23,-24 W
+e m/e406 transport-belt 22,-24 W
+e m/e407 transport-belt 21,-24 W
+e m/e408 transport-belt 20,-24 W
+e m/e409 transport-belt 19,-24 W
+e m/e410 transport-belt 18,-24 W
+e m/e411 transport-belt 17,-24 W
+e m/e412 transport-belt 16,-24 W
+e m/e413 transport-belt 15,-24 W
+e m/e414 transport-belt 14,-24 W
+e m/e415 transport-belt 13,-24 W
+e m/e416 transport-belt 12,-24 W
+e m/e417 transport-belt 11,-24 W
+e m/e418 transport-belt 10,-24 W
+e m/e419 transport-belt 9,-24 W
+e m/e420 transport-belt 8,-24 W
+e m/e421 transport-belt 7,-24 W
+e m/e422 transport-belt 6,-24 W
+e m/e423 transport-belt 5,-24 W
+e m/e424 transport-belt 4,-24 W
+e m/e425 transport-belt 3,-24 W
+e m/e426 transport-belt 2,-24 W
+e m/e427 transport-belt 1,-24 W
+e m/e428 transport-belt 0,-24 W
+e m/e429 transport-belt -1,-24 W
+e m/e430 transport-belt -2,-24 W
+e m/e431 transport-belt -3,-24 W
+e m/e432 transport-belt -4,-24 W
+e m/e433 transport-belt -5,-24
+e m/e434 transport-belt -5,-25
+e m/e435 transport-belt -5,-26
+e m/e436 transport-belt -5,-27
+e m/e437 transport-belt -5,-28
+e m/e438 transport-belt -5,-29
+e m/e439 transport-belt -5,-30
+e m/e440 transport-belt -5,-31
+e m/e441 transport-belt -5,-32
+e m/e442 transport-belt -5,-33
+e m/e443 transport-belt -5,-34
+e m/e444 transport-belt -5,-35
+e m/e445 transport-belt -5,-36
+e m/e446 transport-belt -5,-37
+e m/e447 transport-belt -5,-38
+e m/e448 transport-belt -5,-39
+e m/e449 transport-belt -5,-40
+e m/e450 transport-belt -5,-41
+e m/e451 transport-belt -5,-42
+e m/e452 transport-belt -5,-43
+e m/e453 transport-belt -5,-44
+e m/e454 transport-belt -5,-45
+e m/e455 transport-belt -5,-46
+e m/e456 medium-electric-pole 394,-25
+e m/e457 medium-electric-pole 385,-25
+e m/e458 medium-electric-pole 376,-25
+e m/e459 medium-electric-pole 367,-25
+e m/e460 medium-electric-pole 358,-25
+e m/e461 medium-electric-pole 349,-25
+e m/e462 medium-electric-pole 340,-25
+e m/e463 medium-electric-pole 331,-25
+e m/e464 medium-electric-pole 322,-25
+e m/e465 medium-electric-pole 313,-25
+e m/e466 medium-electric-pole 304,-25
+e m/e467 medium-electric-pole 295,-25
+e m/e468 medium-electric-pole 286,-25
+e m/e469 medium-electric-pole 277,-25
+e m/e470 medium-electric-pole 268,-25
+e m/e471 medium-electric-pole 259,-25
+e m/e472 medium-electric-pole 250,-25
+e m/e473 medium-electric-pole 241,-25
+e m/e474 medium-electric-pole 232,-25
+e m/e475 medium-electric-pole 223,-25
+e m/e476 medium-electric-pole 214,-25
+e m/e477 medium-electric-pole 205,-25
+e m/e478 medium-electric-pole 196,-25
+e m/e479 medium-electric-pole 187,-25
+e m/e480 medium-electric-pole 178,-25
+e m/e481 medium-electric-pole 169,-25
+e m/e482 medium-electric-pole 160,-25
+e m/e483 medium-electric-pole 151,-25
+e m/e484 medium-electric-pole 142,-25
+e m/e485 medium-electric-pole 133,-25
+e m/e486 medium-electric-pole 124,-25
+e m/e487 medium-electric-pole 115,-25
+e m/e488 medium-electric-pole 106,-25
+e m/e489 medium-electric-pole 97,-25
+e m/e490 medium-electric-pole 88,-25
+e m/e491 medium-electric-pole 79,-25
+e m/e492 medium-electric-pole 70,-25
+e m/e493 medium-electric-pole 61,-25
+e m/e494 medium-electric-pole 52,-25
+e m/e495 medium-electric-pole 43,-25
+e m/e496 medium-electric-pole 34,-25
+e m/e497 medium-electric-pole 25,-25
+e m/e498 medium-electric-pole 16,-25
+e m/e499 medium-electric-pole 12,-26
+w 0 copper m/e498 m/e497
 w 0 copper m/e497 m/e496
 w 0 copper m/e496 m/e495
 w 0 copper m/e495 m/e494
@@ -539,7 +541,7 @@ w 0 copper m/e460 m/e459
 w 0 copper m/e459 m/e458
 w 0 copper m/e458 m/e457
 w 0 copper m/e457 m/e456
-w 0 copper m/e456 m/e455
-w 0 copper m/e455 m/e1
+w 0 copper m/e456 m/e1
 w 0 copper m/e1 m/e6
-w 0 copper m/e498 m/e497
+w 0 copper m/e6 m/e11
+w 0 copper m/e499 m/e498

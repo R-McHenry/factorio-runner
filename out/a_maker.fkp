@@ -2,5 +2,5 @@ fkp 3 a_maker
 inst m literal origin -7,20 rot 0 box 0,0,2,5
 e m/e1 inserter -6,25 S
 e m/e2 assembling-machine-1 -6,23 recipe=assembling-machine-1
-e m/e3 inserter -6,21 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-1"},"comparator":"<","constant":3}'
+e m/e3 inserter -6,21 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-1"},"comparator":"<","constant":14}'
 e m/e4 passive-provider-chest -6,20

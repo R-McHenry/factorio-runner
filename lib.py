@@ -111,3 +111,34 @@ def join(a, b):
 
 def chain(lay, keys):
     for a, b in zip(keys, keys[1:]): lay.w.append(("copper", a, b))
+
+def cells_of(*names, gone=()):
+    """the cells other drawings take (out/NAME.fkp); `gone`: names of pieces that do not count"""
+    out = set()
+    for n in names:
+        l = read_layout(os.path.join(OUT, n + ".fkp"))
+        for e in l.entities.values():
+            if e.name not in gone: out |= {tuple(c) for c in l.cells(CAT, e)}
+    return out
+
+def poles_of(*names):
+    """[(kind, x, y)] of the poles in other drawings"""
+    out = set()
+    for n in names:
+        l = read_layout(os.path.join(OUT, n + ".fkp"))
+        out |= {(e.name, *l.xy(e)) for e in l.entities.values() if e.name in REACH}
+    return sorted(out)
+
+def show(L, x0=None, y0=None, x1=None, y1=None):
+    """the drawing as text"""
+    G = {"transport-belt": {"N": "^", "S": "v", "E": ">", "W": "<"}, "underground-belt": "u", "splitter": "Y", "inserter": "i", "fast-inserter": "f", "long-handed-inserter": "l", "requester-chest": "R",
+         "passive-provider-chest": "P", "storage-chest": "P", "pipe": "=", "pipe-to-ground": "g", "straight-rail": "#"}
+    xs = [c[0] for c in L.at]; ys = [c[1] for c in L.at]; ents = L.lay.entities.values() if hasattr(L, "lay") else []
+    pol = {tuple(L.lay.xy(e)) for e in ents if e.name in REACH and "big" not in e.name}
+    for y in range(y0 if y0 is not None else min(ys), (y1 if y1 is not None else max(ys)) + 1):
+        r = ""
+        for x in range(x0 if x0 is not None else min(xs), (x1 if x1 is not None else max(xs)) + 1):
+            k = L.at.get((x, y))
+            if not k: r += "p" if (x, y) in pol else "."; continue
+            n, _, _, d, kw, _ = L.e[k]; g = G.get(n, "p" if n in REACH else n[0].upper()); r += g[d] if isinstance(g, dict) else g
+        print(f"{y:5} {r}")

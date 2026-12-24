@@ -19,15 +19,15 @@ def arm(L, hx, hy, side, recipe, n, kind="assembling-machine-1", w=3, hand="inse
     L.ins(*at(2 + w), BACK[side], **limit(recipe, n)); L.put("storage-chest" if kind == "stone-furnace" else "passive-provider-chest", *at(3 + w))
 H1, H2, H3, H4, H5 = (-6, 12), (-6, 26), (14, 28), (4, 28), (-4, -4)
 ARMS = {"gear": (H1, "W", "iron-gear-wheel", 60), "cable": (H1, "E", "copper-cable", 90), "circuit": (H1, "N", "electronic-circuit", 60), "kiln": (H1, "S", "stone-furnace", 30),
-        "belts": (H1, "S", "transport-belt", 455),
-        "lab": (H2, "W", "lab", 2), "red": (H2, "E", "automation-science-pack", 30), "maker": (H2, "N", "assembling-machine-1", 3), "poles": (H2, "W", "small-electric-pole", 90), "drill": (H2, "S", "electric-mining-drill", 9)}
+        "belts": (H1, "S", "transport-belt", 700),
+        "lab": (H2, "W", "lab", 2), "red": (H2, "E", "automation-science-pack", 30), "maker": (H2, "N", "assembling-machine-1", 14), "hands": (H2, "E", "inserter", 60), "poles": (H2, "W", "small-electric-pole", 90), "drill": (H2, "S", "electric-mining-drill", 24)}
 box = {}
 def build():
     allarms = Lay("arms")
     for nm, (h, s, r, n) in ARMS.items():
         L = Lay("a_" + nm); arm(L, *h, s, r, n, hand="fast-inserter" if nm in ("circuit", "red") else "inserter"); L.save()
         xs = [c[0] for c in L.at]; ys = [c[1] for c in L.at]; box[nm] = (min(xs), min(ys), max(xs), max(ys))
-        if nm not in ("belts", "poles"):
+        if nm not in ("belts", "poles", "hands"):
             for (e, ax, ay, d, kw, cs) in L.e.values(): allarms.put(e, cs[0][0], cs[0][1], d)
     F = Lay("hubs")
     F.ask(*H1, {"iron-plate": 60, "copper-plate": 40, "copper-cable": 60, "stone": 20, "iron-gear-wheel": 20})
@@ -67,6 +67,7 @@ def mine_w(L, x0, y, cols, first=True):
     for i in range(cols):
         if i % 2 == 0: ks.append((x, y - 1)); L.put(MED, x, y - 1); x += 1
         L.put("electric-mining-drill", x, y - 3, "S"); L.put("electric-mining-drill", x, y + 1, "N"); x += 3
+    L.put(MED, x, y - 1)
     return x - 1, ks
 def line():
     L = Lay("line_iron")

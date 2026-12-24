@@ -38,9 +38,9 @@ def mall_w():
 def taps():
     L = Lay("taps")                                                # ore, coal and stone for the pits, taken off the lines' ends
     for x, s in ((-4, "W"), (-6, "E")): L.ins(x, -46, s, kind="fast-inserter"); L.put("passive-provider-chest", x + (1 if s == "W" else -1), -46)
-    L.save(pole=MED, stand=[(MED, 5, -40)])
+    L.save(pole=MED, stand=[(MED, 5, -40)], off=cells_of("line_iron", "port2", "smelt_i0"))
     C = Lay("taps_coal"); C.ins(-3, -44, "E"); C.put("storage-chest", -4, -44); C.ins(0, -44, "W"); C.put("storage-chest", 1, -44)
-    C.save(pole=[SML], stand=[(MED, 5, -40)])
+    C.save(pole=[SML], stand=[(MED, 5, -40)], off=cells_of("line_iron", "port2", "smelt_i0", "taps", "line_north"))
 def line_north():
     L = Lay("line_north"); x0, y0 = 40, -440
     y = y0; poles = []
@@ -86,4 +86,4 @@ if __name__ == "__main__":
     ks = [k for k, e in P.e.items() if e[0] == MED]; chain(P, ks); P.save()
     M = mall_w()
     M.save(pole=[SML, MED], stand=[(MED, -31, 5)], off={(x, y) for x in range(-40, -6) for y in (3, 4, 5)})
-    taps(); line_north()
+    line_north(); taps()
