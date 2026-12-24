@@ -24,9 +24,11 @@ for i in range(5):
                 if a or b: L.put("solar-panel", x + a, y + b, tag="sun")
 EG = (L.put("transport-belt", -9, 92, "N", tag="east.gate", circuit_enabled=True, circuit_condition=cond("iron-ore", "<", 18)), (-9, 91))
 def gates_all():
-    GATES.append(EG); gates()
+    GATES.append(EG); more = globals().get("CGATE") or getattr(sys.modules.get("make_field") or sys.modules["__main__"], "CG", None)
+    if more: GATES.append(more)
+    gates()
     # the last belts of both lines hear the blue ring's guard too: with the ring at its limit no ore gets on
-    for g, p in ((GATES[0][0], (-48, -14)), (EG[0], (-13, 94))): L.w.append(f"w 0 red {g} {L.at[p]}")
+    for g, p in ((GATES[0][0], (-48, -14)), (EG[0], (-13, 94))) + (((more[0], (53, 62)),) if more else ()): L.w.append(f"w 0 red {g} {L.at[p]}")
 if __name__ == "__main__":
     from fk.api import read_terrain
     b = set().union(*(read_terrain(HERE + f"/ground{k}.txt").blocking() for k in ("", "_north", "_east")))

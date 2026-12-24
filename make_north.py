@@ -22,7 +22,7 @@ GATES = [(L.put("transport-belt", -50, N2, "W", tag="north.gate", circuit_enable
          (L.put("transport-belt", -33, 23, "W", tag="north.gate", circuit_enabled=True, circuit_condition=cond("copper-ore", "<", 5)), (-34, 24))]
 def gates():
     """After the stretches are wired: each gate reads seven belts of the ring from where it joins (one belt never holds as many as it waits for)."""
-    for (g, c), ring in zip(GATES, (B, R, B)):
+    for (g, c), ring in zip(GATES, (B, R, B, K)):
         path = [p for p, _ in ring.path]; i = path.index(c); run = [L.at[path[(i + k) % len(path)]] for k in range(-1, 7)]
         for k in run: L.e[k]["a"].update(circuit_read_hand_contents=True, circuit_contents_read_mode=L.e[k]["a"].get("circuit_contents_read_mode", 1))
         have = set(L.w)
