@@ -2,6 +2,7 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hull import *
 AIM = {"front": ("huge", "big"), "launch": ("medium", "small"), "gun": ("medium", "small"), "flank": ("big", "huge"), "corner": ("big", "medium", "small")}      # who shoots at what
+SKIP = tuple(int(x) for x in os.environ.get("SKIP", "").split(",") if x)      # launcher columns left empty: the works feed 16 launchers, and the four at the corners stand last on the belt
 BARE = tuple(int(x) for x in os.environ.get("BARE", "2").split(",") if x)      # front columns (from the middle) with no rail: rounds are made at 13 a second, a rail fires 0.7
 ROCK = ("metallic", "carbonic", "oxide", "promethium")
 def aim(*sizes): return {"priority-list": [dict(index=i + 1, name=f"{z}-{k}-asteroid") for i, (z, k) in enumerate((z, k) for z in sizes for k in ROCK)], "ignore-unprioritised": True}
@@ -162,7 +163,7 @@ def lines(h, P, y0, n, order):
                 cold=lambda: (h.join("cold", P["cool"]["cold"], *P["cold"], box=(-24, 25, 27, y0 - 1)), h.join("cold", P["barrel"], box=(-24, 25, 27, y0 - 1))), hot=lambda: h.join("hot", *P["hot"], P["cool"]["hot"], box=(-24, 23, 27, y0 - 1)))
     for k in order: todo[k]()
 def build(n, y0, order):
-    h = Hull("Dart"); bow(h, -25, 24, -31); P = works(h)
+    h = Hull("Dart"); bow(h, -25, 24, -31, skip=SKIP); P = works(h)
     for f in ("fuel", "ox"):                             # the chemical plants' side of the pumps is a net of its own
         for q in P["fu" if f == "fuel" else "ox"][f]: h.port[q] = f + "0"
     lines(h, P, y0, n, order); h.put("substation", 0, 10); h.power(); h.bridge(); h.fill(); return h

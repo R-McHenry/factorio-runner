@@ -4,7 +4,7 @@ import sys, os; sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__f
 from fit import *; import ship as S
 from concurrent.futures import ThreadPoolExecutor as TP
 STOCK = {"iron-ore": 400, "copper-ore": 150, "carbon": 400, "sulfur": 400, "ice": 300, "calcite": 200, "railgun-ammo": 300, "explosive-rocket": 2000, "firearm-magazine": 800,
-         "space-platform-foundation": 3400, "repair-pack": 3000, "turbo-transport-belt": 600, "pipe": 400, "pipe-to-ground": 100, "turbo-underground-belt": 10, "turbo-splitter": 10}
+         "space-platform-foundation": 3500, "repair-pack": 3000, "turbo-transport-belt": 600, "pipe": 400, "pipe-to-ground": 100, "turbo-underground-belt": 10, "turbo-splitter": 10}
 SPARE = {"thruster": 40, "railgun-turret": 130, "rocket-turret": 40, "gun-turret": 100, "bulk-inserter": 150, "fast-inserter": 50, "stack-inserter": 50, "asteroid-collector": 30, "beacon": 40, "speed-module-3": 150, "productivity-module-3": 100, "efficiency-module-3": 10, "fusion-generator": 15, "fusion-reactor": 4,
          "assembling-machine-3": 50, "crusher": 20, "foundry": 60, "stone-wall": 4000, "substation": 50, "pump": 10, "long-handed-inserter": 10, "chemical-plant": 10, "cryogenic-plant": 10, "solar-panel": 10}
 STOCK |= {"fluoroketone-cold-barrel": 200, "fusion-power-cell": 50}
