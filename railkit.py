@@ -218,7 +218,7 @@ def station(s, nose, item, kind, hand="fast-inserter", belt_hand="inserter", che
     count = comb(0, A, **arith("signal-T", "*", -1, item))              # trains bound for here are no longer wanted elsewhere
     W.append((st, GREEN, count, GREEN))
     if kind == "drop":
-        K = keep * TL
+        K = int(keep * TL)
         k = F.put("constant-combinator", *((5.5, -1.5) if cab_left else (cab_a[1], 3.5)), 0, **const(**{item: -K})); W.append((s_chests[0], GREEN, k, GREEN))
         want = comb(1, A, **arith(item, "/", -TL, item)); lim = comb(2, A, **arith(item, "/", -TL, "signal-L"))
         W += [(k, GREEN, lim, GREEN), (lim, GREEN, want, GREEN), (want, OUT_RED, count, OUT_RED), (lim, OUT_GREEN, st, GREEN)]

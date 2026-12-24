@@ -7,7 +7,7 @@ LEARN21 = ["flamethrower", "refined-flammables-1", "laser-shooting-speed-1", "re
 def begin21(name):
     r, sp, w, g = begin17(name); COAL.append(over); g.sheets["town 1"] = town1_now; g.sheets["depots"] = depot_yard; fleet(r, g, 7); w.only = False; w.farx = 330                    # what lies in ghosts beyond the iron mine waits for a walk of its own
     if name != "s19f": quads(w)
-    r.agenda = list(LEARN21); r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study(); rest(r); return r, sp, w, g
+    r.agenda = list(LEARN21); r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study(); rest(r); g.look = post(r, sp, w, g); return r, sp, w, g
 def tidy(r, n=8):
     """Storage beside the benches. What a bench no longer needs went to one chest ninety tiles off, and for hours the carriers did nothing else (48:40)."""
     r.lua("local c=game.surfaces.nauvis.find_entities_filtered{name='storage-chest',position={9.5,11.5},radius=.6}[1] if c then c.storage_filter='logistic-robot' end rcon.print(1)")
@@ -46,7 +46,7 @@ def fuel_fix(r):
     r.lay(S, "the fuel's own chest"); r.wait(lambda: not lost(r, S) and not bill_of_ghosts(r, 105, 33, 130, 42), "the chest stands", every=3 * SEC, limit=5 * MIN); r.carry(120, 35, "coal", 200, name="steel-chest")
 def bay_fix(r):
     """What the coal bay in an older save lacks: the higher target, the gate on Fuel, coal for the locomotives' chest, the Depot after Fuel."""
-    r.lua("local e=game.surfaces.nauvis.find_entities_filtered{name='constant-combinator',position={127.5,36.5},radius=.6}[1] e.get_control_behavior().get_section(1).set_slot(1,{value={type='item',name='coal',quality='normal',comparator='='},min=-6400}) local s=game.surfaces.nauvis.find_entities_filtered{name='train-stop',position={127,35},radius=.6}[1] local c=s.get_or_create_control_behavior() c.set_trains_limit=true c.trains_limit_signal={type='virtual',name='signal-L'} rcon.print(1)")
+    r.lua("local e=game.surfaces.nauvis.find_entities_filtered{name='constant-combinator',position={127.5,36.5},radius=.6}[1] e.get_control_behavior().get_section(1).set_slot(1,{value={type='item',name='coal',quality='normal',comparator='='},min=-10400}) local s=game.surfaces.nauvis.find_entities_filtered{name='train-stop',position={127,35},radius=.6}[1] local c=s.get_or_create_control_behavior() c.set_trains_limit=true c.trains_limit_signal={type='virtual',name='signal-L'} rcon.print(1)")
     S = coal_drop(); r.lay(patch(S, lost(r, S)), "Fuel opens when there is coal"); r.carry(120, 35, "coal", 300, name="steel-chest"); rest(r)
 MINE = [(290, -66), (308, -50), (270, -64)]
 def hold(r, sp, w, g):
@@ -77,6 +77,12 @@ def ports(r, sp, w, g):
         w.until(lambda: r.stock("roboport") > 0 and r.stock("medium-electric-pole") >= 8, f"a roboport for {x},{y}", limit=60 * MIN, hook=post(r, sp, w, g)); laser_post(r, x, y, port=True)
         w.until(lambda: have(x, y), "it stands", limit=10 * MIN, hook=post(r, sp, w, g))
     w.first = {}; w.later = (); r.save("s21c")
+def whole(r, sp, w, g, limit=90):
+    """The town and the mine as drawn: every ghost west of x 330 but the turrets', the drills and belts before all else."""
+    left = lambda: {k: v for k, v in bill_of_ghosts(r, -75, -125, 330, 125).items() if "turret" not in k and k != "_" and k != "pumpjack"}; w.want = {"repair-pack": 40}; w.later = {"laser-turret", "gun-turret", "flamethrower-turret"}
+    [r.lay(patch(f(), lost(r, f())), n) for n, f in g.sheets.items() if n in ("town 1", "town 2")]
+    def ok(): w.first = left(); return not w.first
+    w.until(ok, "town and mine are whole", limit=limit * MIN, hook=post(r, sp, w, g)); w.first = {}; w.later = (); r.say("left", left()); r.save("s21d")
 def tower(r):
     """Green circuits off the two plate belts beside the benches: a cable machine over a circuit machine, sixty a minute and not one plate carried by air."""
     S = Sheet2(); A = "assembling-machine-2"; S.tile(A, 104, 6, 0, recipe="copper-cable"); S.tile(A, 104, 10, 0, recipe="electronic-circuit")
@@ -107,9 +113,12 @@ def lay21(r, sp, w, g):
 if __name__ == "__main__":
     r, sp, w, g = begin21(sys.argv[1]); a = sys.argv[2]
     if a == "east": east21(r, sp, w, g); a = "ship"
-    if a == "ports": ports(r, sp, w, g); a = "ship"
+    if a == "ports": ports(r, sp, w, g); a = "whole"
+    if a == "whole": whole(r, sp, w, g); a = "ship"
     if a == "all": fuel_fix(r); tidy(r); shop(r, w); hold(r, sp, w, g); a = "fire"
     if a == "s21a": bay_fix(r); a = "ring"
     if a == "hold": hold(r, sp, w, g); a = "fire"
     if a == "fire": fire(r, sp, w, g); a = "ring"
     if a == "ring": lay21(r, sp, w, g); a = "ship"
+    if a == "ship": starter(r, sp, w, g); a = "ship0"
+    if a[:4] == "ship": ship(r, sp, w, g, int(a[4:]))

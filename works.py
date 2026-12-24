@@ -1,7 +1,7 @@
 """The blue works (blue.fk) hangs on the line: the northern depot track becomes its copper Drop, the smelter's plate belt feeds its iron."""
 from town1 import *
 def hook():
-    S = Sheet2(); station(S, N["depot"][1], "copper-plate", "drop", keep=1)
+    S = Sheet2(); station(S, N["depot"][1], "copper-plate", "drop", keep=1.75)
     S.belt((132, 11), (133, 11), (133, 7)); S.belt((153, 7), (153, 3)); S._one("transport-belt", 153, 3, 12)
     for y in (-4, -12): S.tile("inserter", 90, y, 4); S.tile("passive-provider-chest", 89, y, bar=9)      # gears and pipes for the robots
     S.chain(MP, [(94, -10), (90, -7)])

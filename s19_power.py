@@ -79,7 +79,7 @@ def coal_drop():
     S.e = {k: v for k, v in S.e.items() if k[:3] not in off}; S.wires = [w for w in S.wires if w[0][:3] not in off and w[2][:3] not in off]; own = next(k for k in S.e if k[:3] == ("steel-chest", 120.5, 35.5))
     S.wires.append((own, GREEN, next(k for k in S.e if k[0] == "constant-combinator"), GREEN)); F.put("fast-inserter", 8.5, 2.5, 8); F.put("transport-belt", 7.5, 2.5, 0); F.put("transport-belt", 6.5, 2.5, 0)
     from railkit import const                      # the chest of the locomotives never empties, so a target of one trainload was never a whole trainload short: 38 coal kept both smelters dark for hours (46:50). The target is a trainload over that chest's fill
-    S.e[next(k for k in S.e if k[0] == "constant-combinator")].update(const(coal=-6400))
+    S.e[next(k for k in S.e if k[0] == "constant-combinator")].update(const(coal=-10400))
     gate = S.put("decider-combinator", 122, 36.5, 12, control_behavior={"decider_conditions": {"conditions": [{"first_signal": sig("coal"), "comparator": "≥", "constant": 200}], "outputs": [{"signal": sig("signal-L"), "copy_count_from_input": False}]}})          # Fuel opens only while that chest holds a filling: an empty locomotive on this track keeps out the coal it waits for
     S.wires += [(own, RED, gate, RED), (gate, OUT_GREEN, fuel, GREEN)]
     R = S.put("radar", 125.5, 37.5); S.wires.append((count, OUT_RED, R, RED)); f = S.put(MP, 124.5, 34.5); tie(S, (124.5, 34.5), (123.5, 36.5))
