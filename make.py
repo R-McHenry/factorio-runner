@@ -51,6 +51,7 @@ l.put("fast-inserter", x + 1, y, "W"); l.put(A1, x + 3, y, recipe="copper-cable"
 l.put("long-handed-inserter", x, y + 2, "N"); l.put(A1, x + 1, y + 4, recipe="electronic-circuit"); l.put("inserter", x + 3, y + 4, "W", **when("electronic-circuit", "<", 200)); l.put(PP, x + 4, y + 4)
 l.poles(); l.save()
 for n, a in (("w_open", {}), ("w_gear", when("iron-gear-wheel", "<", 200))): l = Lay(n); l.put("inserter", 47, 97, "N", over=True, **a); l.save()
+for n, a in (("s_open", {}), ("s_circ", when("electronic-circuit", "<", 200))): l = Lay(n); l.put("inserter", 53, 99, "W", over=True, **a); l.save()
 # ---- labs: one requester, the packs handed from lab to lab
 l = Lay("labs1"); x, y = 58, 76
 l.put(RQ, x, y, **ask(automation_science_pack=10, logistic_science_pack=10)); l.put("inserter", x + 1, y, "W"); l.put("lab", x + 3, y); l.put("inserter", x - 1, y, "E"); l.put("lab", x - 3, y); l.poles(); l.save()

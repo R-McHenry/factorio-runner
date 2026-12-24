@@ -53,8 +53,7 @@ plan("s2", "s1", [
 ], "170m")
 plan("s3", "s2", [
     block("the eggs home", [G("unload.lua only=pentapod-egg"), "  at +1m", G("unload.lua")]),
-    block("the first three chambers", ["  when have nutrients >= 20", "  carry spoilage 400 in @2,75"],
-        ask(50, 95, iron_plate=100, copper_plate=50, nutrients=20, electronic_circuit=15, landfill=3, pentapod_egg=3), rehand(49, 95, "E"), job(47, 95, "biochamber", 2), paste("eggs"), ask(50, 95, iron_plate=100, copper_plate=50, spoilage=170), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 nutrients-from-spoilage", "  at +70s"],
-        ask(50, 95, iron_plate=100, copper_plate=50, nutrients=20, electronic_circuit=15, landfill=3, pentapod_egg=3), rehand(49, 95, "E"), job(47, 95, "biochamber", 1), ["  carry pentapod-egg 1 in @17,75"],
-        ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), job(47, 95, "iron-gear-wheel", 1, wait=False), ["  paste out/w_gear.fkp @0,0 ghosts", "  at +5m", "  save s3"]),
+    block("three chambers out of the circuit machine while its neighbour makes nutrients of spoilage", paste("eggs"), ["  paste out/s_open.fkp @0,0 ghosts"], ask(50, 95, iron_plate=100, spoilage=170, nutrients=10, electronic_circuit=20, landfill=3, pentapod_egg=3), job(51, 99, "biochamber", 3),
+        ["  when built bio", "  carry nutrients 5 in @22,69", "  carry nutrients 10 in @17,75", "  carry pentapod-egg 1 in @17,75", "  carry spoilage 400 in @2,75", "  at +1m", "  carry nutrients 5 in @22,69", "  carry nutrients 10 in @17,75", "  at +4m", "  save s3"]),
+    ["bio: paste out/bio1.fkp @0,0 ghosts"],
 ], "25m")

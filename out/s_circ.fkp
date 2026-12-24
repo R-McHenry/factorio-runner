@@ -1,0 +1,2 @@
+fkp 3 s_circ
+e s_circ0 inserter 53,99 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"electronic-circuit","type":"item"}}'
