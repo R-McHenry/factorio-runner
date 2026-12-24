@@ -37,6 +37,7 @@ go = lambda x, y, m, then=(): [f"  game --file spider.lua go {x},{y}", "  at +5s
 rocks = ["  game --file lua/rocks.lua r=20"]
 plan = ["# Stage 8 (written by make_voyage.py): the camp on Vulcanus. The spider unloads the raft's pods, clears rocks for their tungsten, builds the camp and its long acid pipe, and feeds the carbide plant.", "from landed",
  "[ game --file spider.lua drop platform=raft %s spiders=0 %s" % (LX, half(0)), "  at +40s", "  game --file spider.lua empty %s radius=10" % LX, "  at +20s", "  game --file spider.lua drop platform=raft %s spiders=0 %s" % (LX, half(1)), "  at +40s", "  game --file spider.lua empty %s radius=10" % LX, "  at +1m"]
+plan += ["  game --file lua/ask.lua hub=raft", "  game --file lua/route.lua name=raft vulcanus:firearm-magazine>1100 nauvis:quiet>36000"]
 for p in ((144, 62), (130, 72), (120, 55), (124, 36), (150, 34), (163, 38), (172, 50), (150, 76)): plan += go(*p, 90, rocks)
 plan += ["  game --file lua/rocks.lua r=1", "  save rocks_cleared", "  c: paste out/camp.fkp @0,0 ghosts on vulcanus"]
 for p in ((165, 60), (158, 48), (143, 42), (148, 34), (126, 32), (106, 30), (106, 10), (106, -10), (106, -30), (106, -12), (106, 10), (106, 30), (126, 32), (143, 42), (165, 60), (150, 48)): plan += go(*p, 60)

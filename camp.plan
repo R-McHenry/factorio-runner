@@ -8,6 +8,8 @@ from landed
   at +40s
   game --file spider.lua empty x=144 y=62 radius=10
   at +1m
+  game --file lua/ask.lua hub=raft
+  game --file lua/route.lua name=raft vulcanus:firearm-magazine>1100 nauvis:quiet>36000
   game --file spider.lua go 144,62
   at +5s
   when arrived kit-spider
