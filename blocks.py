@@ -179,3 +179,26 @@ def steam(bi, bj, cols=18, water='W'):
     under((tx-1, 47), (tx+2, 47), W, E)
     for q in range(tx+3, x): b.at('pipe', q, 47)
     b.inlet = b.c(tx-2, 47); return b
+
+def chem(bi, bj, n=8, rows=2):
+    """processing units: sulfuric acid made here from iron, sulfur and water (which comes in from the west on local row 15), then the units"""
+    b = Block(bi, bj); b.station_in('W', ['iron-plate', 'sulfur']); b.station_in('N', ['electronic-circuit']); b.station_in('E', ['advanced-circuit'])
+    b.acid(); R = [b.row('processing-unit', n, ['electronic-circuit', 'advanced-circuit'], inserter='fast-inserter', fluid=True) for _ in range(rows)]
+    b.build(['processing-unit'])
+    a = b.rows[0]; wx, wy = a['water']; ax, ay = a['acid'][1]; xe = max(r['pipe_end'][0] for r in R) + 1; yl = max(r['pipe_end'][1] for r in R)
+    p = lambda x, y: b.at('pipe', x, y); u = lambda x, y, d: b.at('pipe-to-ground', x, y, d=d)
+    # water: under the port and the station's belts, under the lanes, down to the plant
+    u(6, 15, W); u(14, 15, E); u(15, 15, W); u(23, 15, E); u(24, 15, W); u(wx-1, 15, E)
+    for y in range(15, wy): p(wx, y)
+    b.inlet = b.c(5, 15); p(5, 15)
+    # acid: along the row's foot and down the rows' ends
+    for x in range(ax+1, xe+1): p(x, ay)
+    for y in range(ay+1, yl+1): p(xe, y)
+    return b
+def yellow(bi, bj):
+    """light structures and utility packs; the robot frames come by robot into requester chests beside their lane"""
+    b = Block(bi, bj); b.station_in('W', ['copper-plate']); b.station_in('N', ['steel-plate', 'plastic-bar']); b.station_in('E', ['processing-unit'])
+    x = b.lane('flying-robot-frame'); b.at('requester-chest', x, 16, request_filters=dict(sections=[dict(index=1, filters=[dict(index=1, name='flying-robot-frame', quality='normal', comparator='=', count=20)])])); b.at('fast-inserter', x, 17, d=N)
+    b.row('low-density-structure', 14, ['steel-plate', 'plastic-bar', 'copper-plate'], inserter='fast-inserter')
+    b.row('utility-science-pack', 8, ['low-density-structure', 'processing-unit', 'flying-robot-frame'], inserter='fast-inserter')
+    return b.build(['utility-science-pack'])

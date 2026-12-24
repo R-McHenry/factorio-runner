@@ -88,11 +88,11 @@ class Block:
             x = s.lane(item, tier); s.lanes[item]['y'] = y; s.lanes[item]['start'] = 'turn'
         x = s.lanes[item]['x']
         s.pend.append((item, y, x_from, new))
-    def row(s, recipe, n, ins, out=None, machine=None, x=None, out_tier=None, hands=2, w=3, inserter='inserter', outhand=None, gap=None, limit_note=None):
+    def row(s, recipe, n, ins, out=None, machine=None, x=None, out_tier=None, hands=2, w=3, inserter='inserter', outhand=None, gap=None, limit_note=None, fluid=False):
         """ins: up to four items; one or two on the belt above the machines, the rest on the belt below"""
         s.rows.append(dict(recipe=recipe, n=n, ins=list(ins), out=out or recipe, machine=machine or s.am, y=s.y, hands=hands, inserter=inserter, outhand=outhand, x=x, out_tier=out_tier))
         k = len(ins); r = s.rows[-1]
-        r['h'] = {1: 8, 2: 9, 3: 10, 4: 11}[k]; s.y += r['h']
+        r['h'] = {1: 8, 2: 9, 3: 10, 4: 11}[k] + (1 if fluid else 0); r['fluid'] = fluid; s.y += r['h']
         return r
     def furnaces(s, item_ore, fuel, out, n=24, furnace='steel-furnace'):
         """two rows of furnaces round one belt that takes from both"""
@@ -100,13 +100,15 @@ class Block:
     def circuits(s, n, out='electronic-circuit', out_tier=None):
         """cable machines handing straight to circuit machines, a pair makes one circuit a second"""
         s.rows.append(dict(kind='c', recipe='electronic-circuit', n=n, ins=['copper-plate', 'iron-plate'], out=out, out_tier=out_tier, y=s.y, h=13)); s.y += 13
+    def acid(s, iron='iron-plate', sulfur='sulfur'):
+        s.rows.append(dict(kind='acid', recipe='sulfuric-acid', n=1, ins=[iron, sulfur], out=None, y=s.y, h=8)); s.y += 8
     def build(s, outs, x_row=None):
         """outs: one item or two for the S station (front wagon first)"""
         L = s.L; s.pend = []
         # the lanes' places: inputs stand, products follow in the order they are first made
         prod = []
         for r in s.rows:
-            if r['out'] not in prod and r['out'] not in s.lanes: prod.append(r['out'])
+            if r['out'] and r['out'] not in prod and r['out'] not in s.lanes: prod.append(r['out'])
         nl = len(s.order) + len(prod); xe = s.x0 + 3*nl - 1               # first free column after the bus
         h = x_row or xe + 1                                               # the rows' heads
         for r in s.rows:
@@ -124,6 +126,14 @@ class Block:
                         s.at(r['furnace'], fx, fy, 2, 2)
                         s.at(s.fh, fx, q(2), d=N if up else S); s.at(s.fh, fx, q(5), d=N if up else S)
                 s.path([(X+2*n-1, y+6), (h, y+6)], last=W); s.out_to(r['out'], y+6, h-1, T)
+                continue
+            if r.get('kind') == 'acid':
+                a, c = r['ins']; X = h+1
+                s.tap(a, y); s.heads(h, y, a); s.path([(h, y), (h, y)], last=S); s.tap(c, y+2); s.heads(h, y+2, c); s.path([(h, y+2), (h, y+2)], last=N)
+                s.path([(h, y+1), (X+1, y+1)]); s.at('fast-inserter', X+1, y+2, d=N)
+                s.at('chemical-plant', X, y+3, 3, 3, recipe='sulfuric-acid', mirror=True)
+                r['water'] = (X+2, y+2); r['acid'] = [(X, y+6), (X+2, y+6)]; s.at('pipe', X+2, y+2)
+                for q in range(3): s.at('pipe', X+q, y+6)
                 continue
             if r.get('kind') == 'c':
                 cu, fe = r['ins']; n = r['n']; X = h+1; last = X+3*n-1
@@ -147,9 +157,15 @@ class Block:
                 s.path([(h, y+1), (last, y+1)]); yh, ym, yo, yb = y+2, y+3, y+6, y+7
             for i in range(n):
                 x = X+3*i
-                s.at(m, x, ym, 3, 3, recipe=r['recipe'])
+                s.at(m, x, ym, 3, 3, recipe=r['recipe'], **(dict(d=S) if r.get('fluid') else {}))
                 for q in range(r['hands']): s.at(r['inserter'], x+q, yh, d=N)
-            if k <= 2:
+            if k == 2 and r.get('fluid'):
+                # the fluid comes in at the machines' south side: a pipe line behind the hands, the product's belt behind that
+                for i in range(n): s.at('long-handed-inserter', X+3*i, yo, d=N); s.at('pipe', X+3*i+1, yo)
+                for q in range(X+1, last+2): s.at('pipe', q, yb)
+                r['pipe_end'] = (last+1, yb); yb += 1
+                s.path([(last, yb), (h, yb)], last=W, tier=r['out_tier']); s.out_to(r['out'], yb, h-1, r['out_tier'])
+            elif k <= 2:
                 for i in range(n): s.at(oh, X+3*i+1, yo, d=N)
                 s.path([(last, yb), (h, yb)], last=W, tier=r['out_tier']); s.out_to(r['out'], yb, h-1, r['out_tier'])
             else:

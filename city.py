@@ -11,19 +11,16 @@ def field(ore):
             n, x, y = ln.split(); FIELD.setdefault(n, set()).add((int(x), int(y)))
     return FIELD[ore]
 def coalmine(i, j):
-    b = mine(i, j, 'coal', field('coal'), ss=(69, 77), y0=33, y1=82, tier=RED); fuel(b, 87, field('coal'), 'N', 14, 48); return b
-def west_coal(b, c=62, y0=33, y1=82, port=(56, 60, 63, 66)):
-    """a second loading place, on the west side, with a shaft of its own (what the first gives was less than is burnt)"""
-    F = field('coal'); w, inn = b.cells('W'); dx, dy = VEC[inn]; b.st.append(('W', 'L', ['coal'])); ys = []; ok = []
-    for cs in w:
-        for x, y in cs: b.at(b.hand, x, y, d=inn); b.at(b.chest, x+dx, y+dy); b.at(b.hand, x+2*dx, y+2*dy, d=inn); ok.append((x+3*dx, y+3*dy))
-    for y in range(y0, y1-1, 3):
+    b = mine(i, j, 'coal', field('coal'), ss=(69, 77), y0=33, y1=82, tier=RED); fuel(b, 87, field('coal'), 'N', 14, 25); third_shaft(b); return b
+def third_shaft(b, c=87, y0=26, y1=68, yb=87, to=78):
+    """the lower half of the fuel shaft and more drills under it run south, into the second shaft's turn"""
+    F = field('coal'); ys = []
+    for y in range(y0, y1, 3):
         for sx, d in ((-3, E), (1, W)):
             X, Y = b.c(c+sx, y)
             if sum((X+i, Y+j) in F for i in range(-1, 4) for j in range(-1, 4)) < 8 or any(q in b.L.occ for q in [(X+i, Y+j) for i in range(3) for j in range(3)]): continue
-            if sx < 0 and y+2 >= port[1] and y <= port[3]: continue      # the fourth port stands there
             b.L.at('electric-mining-drill', X, Y, 3, 3, d); ys.append(y); b.drills += 1
-    cx = ok[0][0]; b.path([(c, max(ys)+2), (c, y0-2), (cx, y0-2), (cx, max(y for _, y in ok))], tier=RED)
+    b.path([(c, min(ys)), (c, yb), (to, yb)], tier=RED)
 def copper0(i, j):
     b = mine(i, j, 'copper-ore', field('copper-ore'), ns=(36, 44), y0=11, y1=34); store(b, 'W', ['iron-plate', 'copper-plate'], 25)
     store(b, 'S', ['steel-plate']); store(b, 'E', ['electronic-circuit', 'advanced-circuit']); return b
@@ -62,8 +59,12 @@ PLAN.update({      # phase D: iron was the limit
     (2, 4): ('red circuits 3', redcircuits),
     (4, 4): ('iron smelter 4', lambda i, j: smelter(i, j, 'iron-ore', 'iron-plate', pairs=2, **S_)),
 })
+NORTH = [(0, -1), (0, -2)]      # phase E: north of the steam plant, one column: (0,-1) processing units, (0,-2) yellow packs
+PLAN.update({(0, -1): ('processing units', chem), (0, -2): ('yellow', yellow)})
 BOX = json.load(open('challenge/box.json')) if __import__('os').path.exists('challenge/box.json') else [2, 2]
 DEPOTS = 60
+def segs(): return box_segs(0, 0, *BOX) + [q for q in box_segs(0, -2, 0, -1) if q not in box_segs(0, 0, *BOX)]
+def phase(): return [(i, j) for i in range(BOX[0]+1) for j in range(BOX[1]+1)] + NORTH
 def clean(it): return it.split('#')[0]
 def stations(b):
     r = []
@@ -121,8 +122,8 @@ def make(cells, streets=None):
     Y.depots = n
     return Y, B
 if __name__ == '__main__':
-    bx = list(map(int, sys.argv[1:3])) or BOX; cells = [(i, j) for i in range(bx[0]+1) for j in range(bx[1]+1)]
-    Y, B = make(cells, box_segs(0, 0, *bx)); L = Y.out(); T = dict(L.bill())
+    bx = list(map(int, sys.argv[1:3])) or BOX; cells = phase()
+    Y, B = make(cells, segs()); L = Y.out(); T = dict(L.bill())
     print('yard', L.clash[:3], 'depots', Y.depots, L.bill())
     for c, b in B.items():
         poles(b.L); print(c, PLAN[c][0], 'clash', b.L.clash[:4], 'dark', b.L.unpowered[:3], 'parts', b.L.pole_parts, b.notes, 'drills', getattr(b, 'drills', ''), stations(b))

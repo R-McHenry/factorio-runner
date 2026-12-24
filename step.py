@@ -2,13 +2,13 @@
 from city import *; from g import *
 PARKING = 1      # 1 once the depots are built and every train can reach one
 FAR = [(2, 2), (2, 0), (0, 0), (4, 4), (4, 3)]      # blocks whose far quarter needs a fourth port
-PHASE = [(i, j) for i in range(BOX[0]+1) for j in range(BOX[1]+1)]
-def yard(g, cells=PHASE, segs=None):
-    Y, B = make(cells, segs or box_segs(0, 0, *BOX)); L = Y.out(); print('yard', L.clash[:4], L.bill()); print(L.paste(g)); return L
+PHASE = phase(); CITY_SEGS = segs()
+def yard(g, cells=PHASE, streets=None):
+    Y, B = make(cells, streets or CITY_SEGS); L = Y.out(); print('yard', L.clash[:4], L.bill()); print(L.paste(g)); return L
 def ports(g, cells=PHASE):
     """a roboport on (or by) every pad of the blocks; those that stand stay"""
     L = Layout(); P, C = stands(g); have_ = [tuple(map(float, l.split(','))) for l in g.lua("for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{force='player'}) do if e.name=='roboport' or e.name=='entity-ghost' and e.ghost_name=='roboport' then rcon.print(e.position.x..','..e.position.y) end end").split() if l]
-    import math; ROAD = make(PHASE, box_segs(0, 0, *BOX))[0].out().occ      # no port on a street, built or not
+    import math; ROAD = make(PHASE, CITY_SEGS)[0].out().occ      # no port on a street, built or not
     for c in cells:
         b = PLAN[c][1](*c) if c in PLAN else Block(*c)
         for px, py in PADS + [(58, 61)]*(c in FAR):
@@ -91,7 +91,7 @@ if __name__ == '__main__':
         for k in range(0, len(a), 4): trains(g, ((int(a[k+1]), int(a[k+2])), a[k+3], line(a[k]), a[k], a[k].split('+') if '+' in a[k] else None))
     elif c == 'railcheck':       # what of the yard's rails and signals does not stand
         import json
-        Y, B = make(PHASE, box_segs(0, 0, *BOX)); L = Y.out()
+        Y, B = make(PHASE, CITY_SEGS); L = Y.out()
         S = set(g.lua("local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type={'straight-rail','curved-rail-a','curved-rail-b','half-diagonal-rail','rail-signal','rail-chain-signal','train-stop'}}) do o[#o+1]=e.name..' '..e.position.x..' '..e.position.y end rcon.print(table.concat(o,'\\n'))").split('\n'))
         S2 = {(n, float(x), float(y)) for n, x, y in (l.split() for l in S if l)}
         M = [(e['name'], e['position']['x'], e['position']['y']) for e in L.ents if 'pole' not in e['name']]
