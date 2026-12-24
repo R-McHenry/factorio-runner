@@ -1,4 +1,5 @@
 fkp 3 mini
+inst coalhand literal origin 58,51 rot 0
 inst gg0 module origin 38,-222 rot 0 box -1,-1,0,0
 inst gg0/m literal origin 38,-222 rot 0
 inst gg1 module origin 44,-216 rot 0 box -1,-1,0,0
@@ -131,6 +132,7 @@ inst sh_pi module origin 58,16 rot 0 box -1,-1,1,1
 inst sh_pi/m literal origin 58,16 rot 0
 inst sh_wa module origin 62,5 rot 0 box -1,-1,1,1
 inst sh_wa/m literal origin 62,5 rot 0
+e coalhand/1 fast-inserter 58,51 E
 e gg0/m/m gun-turret 38,-222
 e gg1/m/m gun-turret 44,-216
 e gg2/m/m gun-turret 44,-206

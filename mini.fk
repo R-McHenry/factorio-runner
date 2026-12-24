@@ -67,3 +67,5 @@ gh15 = GunTurret @(240, -52)
 gh16 = GunTurret @(244, -52)
 gh17 = GunTurret @(67, -70)
 gh18 = GunTurret @(64, -66)
+# the plastic's two coal drills are dug out: a hand lifts coal from the belt beside them onto their dead strand
+coalhand = Literal<file="ents/coalhand.ent"> @(58, 51)

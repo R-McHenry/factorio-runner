@@ -1,0 +1,4 @@
+local x0,y0,x1,y1=ARGS.words[2]:gsub('_','-'):match('(-?%d+),(-?%d+),(-?%d+),(-?%d+)') x0,y0,x1,y1=tonumber(x0),tonumber(y0),tonumber(x1),tonumber(y1)
+local s=game.surfaces.nauvis local m={} for _,r in pairs(s.find_entities_filtered{name=ARGS.words[1],area={{x0,y0},{x1+1,y1+1}}}) do m[math.floor(r.position.x)..','..math.floor(r.position.y)]=r.amount end
+local b={} for _,e in pairs(s.find_entities_filtered{area={{x0,y0},{x1+1,y1+1}},force='player'}) do local bb=e.bounding_box for x=math.floor(bb.left_top.x+.1),math.floor(bb.right_bottom.x-.1) do for y=math.floor(bb.left_top.y+.1),math.floor(bb.right_bottom.y-.1) do b[x..','..y]=(e.type=='mining-drill') and 'D' or '#' end end end
+for y=y0,y1 do local l='' for x=x0,x1 do local k=x..','..y local a=m[k] l=l..(b[k] or (a and (a>600 and '9' or tostring(math.floor(a/70)))) or '.') end rcon.print(string.format('%4d ',y)..l) end

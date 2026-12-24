@@ -30,13 +30,25 @@ Every row was played by a headless game, each step from the save of the one befo
 | s11a | 8h51 | the west field: 16 drills, two iron rows of 12, three ports out to it; two more makers of blue circuits |
 | silo | 10h17 | the rocket silo, made by a bench out of what robots brought; the pad stands |
 | s12a | 10h36 | the far east mine, ordered (32 drills, three furnace rows, a steel row); robots still at it at 11h |
+| s12x | 11h20 | the east mine runs, 50 furnaces fed; first rocket up, the platform "tangle" stands over Nauvis |
+| s15m | 12h41 | copper from the north, coal by its own road to the east, three ports north; iron 860 a minute after an hour at 2 |
+| s16b | 13h28 | ten electric furnaces for steel (110 a minute), nineteen guns round the north furnaces |
+| s17a | 14h28 | the station works: white science, 740 packs in the hold; the workshop without belts (`shop.py`) |
+| s18 | 16h31 | space-platform-thruster known (white packs from the pad), the military packs come by robot |
+| s19 | 18h17 | planet-discovery-vulcanus known at 16h45; the ship's hub ("meatball") stands, its machines on it, a third of its floor missing |
 
 The makers of `s09`/`s10` hung for 40 minutes of game time on four faults of mine (see Learned: reach, shore, crude, strays).
 Day 12 was played twice: the first paste was refused whole (the ground out there was not generated) after 425 pieces had been taken up.
 
+## Plays taken back
+A play that went wrong was left and the game taken up again from an earlier save of the same run (nothing was created):
+- 12h55 back to 12h41: a raid took 478 pieces of the unguarded north. Guns first, then the same day again.
+- 14h44 back to 14h28: blackout. The reactor's slot for spent cells was full (see Learned), no power, no robots to empty it.
+- 20h04 back to 18h17: raids from the north-west, where not one gun stood: 1,488 pieces lost, the pad and a port among them. A ring first.
+
 ## Drawn only
-- `station.fk` (`make_station.py`): the space science station, 45 pieces on 271 tiles. Compiles clean, not flown.
-- `days/12.fk`, `days/13.fk`: copper from the north (16 drills, 26 furnaces); batteries, four more rocket fuel makers. Judged whole, not played.
+- `ship.fk` (`make_ship.py`): the meatball, one engine, 186 pieces on 651 tiles. Compiles clean; going up by rocket, not flown yet.
+- `days/16.fk`: a plant for explosives, a plate store by the workshop.
 
 ## Borrowed
 - The ground beyond my own chunks (`ground12.txt`) comes from keystone's survey of the same map. The station's cells (crusher, maker, collector round a hub) are the toolkit's
@@ -57,3 +69,10 @@ Day 12 was played twice: the first paste was refused whole (the ground out there
 - Long straight belts are drawn by hand as a module (`east.fk`, `north.fk`); the router gets the tangled ends.
 - Paste with `force` where no one has been.
 - Steel lying on a belt is steel: four hundred plates lifted off a full belt broke a lock in which every bench wanted fifty.
+- `carry ... out` of a reactor takes from the fuel slot unless told `--inventory burnt_result`. Ten hours of "carried out" cells never left.
+- Look at every side of the base before the hour the nests reach it: all raids came where no gun stood, first north (12h50), then the east mine, then north-west (18h20).
+- A turret set without rounds is a turret lost: thirteen of nineteen fell while robots flew. `spine/lua/arm.lua` orders the rounds with the ghost.
+- Everything backs up behind one plant: two dug-out coal drills starved the only plastic maker, its gas filled the tank, the tank stopped three refineries, and rocket fuel, lubricant
+  and red circuits with them. `lua/fluids.lua` and `lua/need.lua` show such a chain in a minute.
+- Robots are a belt with a limit: fifty carriers with orders for fifty thousand plates bring nobody anything. Rules of the workshop ask only when the store has plates to spare.
+- `paste NAME @x,y` is refused where a tree stands; a paste of a file with `force` orders the tree out (`mini.fk` is such a file).
