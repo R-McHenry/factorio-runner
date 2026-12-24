@@ -1,5 +1,5 @@
 -- Copper wire pulled by hand from the map: every pole (or ghost of one) that no wire joins to the rest is joined to its nearest neighbours in reach.
-local s=game.surfaces[ARGS.kv.surface or "gleba"] local P={}
+local ARGS=ARGS or {kv={},words={}} local s=game.surfaces[ARGS.kv.surface or "gleba"] local P={}
 for _,e in pairs(s.find_entities_filtered{type="electric-pole",force="player"}) do P[#P+1]=e end
 for _,e in pairs(s.find_entities_filtered{name="entity-ghost",ghost_type="electric-pole",force="player"}) do P[#P+1]=e end
 local W=defines.wire_connector_id.pole_copper

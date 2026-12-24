@@ -1,0 +1,14 @@
+fkp 3 int
+e int0 requester-chest 50,95 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":100},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":60},{"index":3,"name":"stone","quality":"normal","comparator":"=","count":50}]}]}'
+e int1 fast-inserter 49,95 E
+e int2 assembling-machine-1 47,95 recipe=stone-furnace
+e int3 inserter 47,97 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e int4 passive-provider-chest 47,98
+e int5 fast-inserter 51,95 W
+e int6 assembling-machine-1 53,95 recipe=copper-cable
+e int7 inserter 52,97
+e int8 long-handed-inserter 50,97
+e int9 assembling-machine-1 51,99 recipe=electronic-circuit
+e int10 inserter 53,99 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e int11 passive-provider-chest 54,99
+e int12 medium-electric-pole 50,96

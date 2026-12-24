@@ -18,19 +18,20 @@ adopt(os.path.join(OUT, "plant.fkp"), "plant")
 p = Lay("plantpoles"); p.poles(); p.save()
 
 PP, SC, RQ = "passive-provider-chest", "storage-chest", "requester-chest"
-def flower(l, x, y, ins="inserter", asm=A1, sides="ESWN", chest=RQ, out=PP, recipes={}, **req):
+def flower(l, x, y, ins="inserter", asm=A1, sides="ESWN", chest=RQ, out=PP, recipes={}, limits={}, **req):
     """One requester in the middle, an assembler on each side, their goods in two provider chests at opposite corners."""
     l.put(chest, x, y, **ask(**req)) if req else l.put(chest, x, y)
     R = lambda s: dict(recipe=recipes[s]) if s in recipes else {}
-    if "E" in sides: l.put(ins, x + 1, y, "W"); l.put(asm, x + 3, y, **R("E")); l.put("inserter", x + 3, y + 2, "N")
-    if "S" in sides: l.put(ins, x, y + 1, "N"); l.put(asm, x, y + 3, **R("S")); l.put("inserter", x + 2, y + 3, "W")
-    if "W" in sides: l.put(ins, x - 1, y, "E"); l.put(asm, x - 3, y, **R("W")); l.put("inserter", x - 3, y - 2, "S")
-    if "N" in sides: l.put(ins, x, y - 1, "S"); l.put(asm, x, y - 3, **R("N")); l.put("inserter", x - 2, y - 3, "E")
+    W = lambda s: when(recipes[s], "<", limits[s]) if s in limits else {}
+    if "E" in sides: l.put(ins, x + 1, y, "W"); l.put(asm, x + 3, y, **R("E")); l.put("inserter", x + 3, y + 2, "N", **W("E"))
+    if "S" in sides: l.put(ins, x, y + 1, "N"); l.put(asm, x, y + 3, **R("S")); l.put("inserter", x + 2, y + 3, "W", **W("S"))
+    if "W" in sides: l.put(ins, x - 1, y, "E"); l.put(asm, x - 3, y, **R("W")); l.put("inserter", x - 3, y - 2, "S", **W("W"))
+    if "N" in sides: l.put(ins, x, y - 1, "S"); l.put(asm, x, y - 3, **R("N")); l.put("inserter", x - 2, y - 3, "E", **W("N"))
     if out and set(sides) & set("ES"): l.put(out, x + 3, y + 3)
     if out and set(sides) & set("WN"): l.put(out, x - 3, y - 3)
 def smelter_head(l, y0, ore):
     """Ore on the far lane, fuel on the near one, both out of one requester; belts for seven columns."""
-    l.put(RQ, 67, y0 - 2, **ask(**{ore: 100, "coal": 30})); l.put("fast-inserter", 67, y0 - 1, "N", **filt(ore)); l.put("inserter", 66, y0 - 2, "E", **notfilt(ore))
+    l.put(RQ, 67, y0 - 2, **ask(**{ore: 100, "coal": 30, "wood": 40})); l.put("fast-inserter", 67, y0 - 1, "N", **filt(ore)); l.put("inserter", 66, y0 - 2, "E", **notfilt(ore))
     l.belt((67, y0), (51, y0)); l.belt((65, y0 - 2), (65, y0 - 1), last="S")
     for y in (y0 - 5, y0 + 5): l.belt((63, y), (49, y)); l.put("fast-inserter", 48, y, "E"); l.put(SC, 47, y)
 def smelter_cols(l, y0, xs, kind="stone-furnace"):
@@ -41,22 +42,18 @@ def smelter_cols(l, y0, xs, kind="stone-furnace"):
 # ---- stage 1a: smelters, the gear and circuit bench
 l = Lay("s1a")
 smelter_head(l, 84, "iron-ore"); smelter_cols(l, 84, (63, 61, 59)); smelter_head(l, 117, "copper-ore"); smelter_cols(l, 117, (63, 61))
-x, y = 50, 95
-l.put(RQ, x, y, **ask(iron_plate=100, copper_plate=100))
-l.put("fast-inserter", x - 1, y, "E"); l.put(A1, x - 3, y, recipe="iron-gear-wheel"); l.put("inserter", x - 3, y + 2, "N"); l.put(PP, x - 3, y + 3)
+l.poles(); l.save()
+l = Lay("int"); x, y = 50, 95      # the one bench everything else lives on: gears, cable into circuits
+l.put(RQ, x, y, **ask(iron_plate=100, copper_plate=60, stone=50))
+l.put("fast-inserter", x - 1, y, "E"); l.put(A1, x - 3, y, recipe="stone-furnace"); l.put("inserter", x - 3, y + 2, "N", **when("iron-gear-wheel", "<", 200)); l.put(PP, x - 3, y + 3)
 l.put("fast-inserter", x + 1, y, "W"); l.put(A1, x + 3, y, recipe="copper-cable"); l.put("inserter", x + 2, y + 2, "N")
-l.put("long-handed-inserter", x, y + 2, "N"); l.put(A1, x + 1, y + 4, recipe="electronic-circuit"); l.put("inserter", x + 3, y + 4, "W"); l.put(PP, x + 4, y + 4)
+l.put("long-handed-inserter", x, y + 2, "N"); l.put(A1, x + 1, y + 4, recipe="electronic-circuit"); l.put("inserter", x + 3, y + 4, "W", **when("electronic-circuit", "<", 200)); l.put(PP, x + 4, y + 4)
 l.poles(); l.save()
 # ---- labs: one requester, the packs handed from lab to lab
 l = Lay("labs1"); x, y = 58, 76
 l.put(RQ, x, y, **ask(automation_science_pack=10)); l.put("inserter", x + 1, y, "W"); l.put("lab", x + 3, y); l.put("inserter", x - 1, y, "E"); l.put("lab", x - 3, y); l.poles(); l.save()
 l = Lay("labs2"); l.put("inserter", x + 5, y, "W"); l.put("lab", x + 7, y); l.put("inserter", x - 5, y, "E"); l.put("lab", x - 7, y); l.poles(); l.save()
-# ---- the dock: the spider stands at 84,119 between long hands
-l = Lay("dock")
-for i in (118, 119, 120): l.put("long-handed-inserter", 82, i, "E", **notfilt("construction-robot")); l.put(SC, 80, i)
-for i in (83, 84, 85): l.put("long-handed-inserter", i, 121, "N", **notfilt("construction-robot")); l.put(SC, i, 123)
-l.poles(); l.save()
 # ---- benches
-l = Lay("f1"); flower(l, 60, 95); l.poles(); l.save()
+l = Lay("f1"); flower(l, 60, 95, recipes=dict(E="assembling-machine-1", S="inserter", W="transport-belt", N="stone-furnace"), limits=dict(E=6, S=40, W=150, N=10), iron_plate=50, iron_gear_wheel=30, electronic_circuit=20, stone=20); l.poles(); l.save()
 l = Lay("red"); flower(l, 50, 105, recipes={s: "automation-science-pack" for s in "ESWN"}, copper_plate=20, iron_gear_wheel=20); l.poles(); l.save()
 l = Lay("green"); flower(l, 60, 105, recipes={s: "logistic-science-pack" for s in "ESWN"}, inserter=20, transport_belt=20); l.poles(); l.save()

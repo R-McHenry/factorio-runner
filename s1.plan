@@ -6,29 +6,69 @@
   when built pl
   carry uranium-fuel-cell 2 in @80,77
   at +4m
-  a: paste out/s1a.fkp @0,0 ghosts
+  i: paste out/int.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   lb: paste out/labs1.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
-  dk: paste out/dock.fkp @0,0 ghosts
-  game --file lua/wireup.lua surface=gleba
   game --file lua/pick_base.lua copper-stromatolite 56,116,84,144
-  request @50,95 requester-chest iron-plate=100 copper-plate=60 stone=50
+  when built i
   recipe @47,95 assembling-machine-1 stone-furnace
-  when finished @47,95 >= 10
+  when made stone-furnace >= 10
+  request @50,95 requester-chest iron-plate=100 copper-plate=60
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h49_95_110: paste fast-inserter @49,95 E ghosts
+  when built h49_95_110
   recipe @47,95 assembling-machine-1 iron-gear-wheel
-  when finished @47,95 >= 46
+  when made iron-gear-wheel >= 90
   request @50,95 requester-chest iron-plate=50 copper-plate=50 electronic-circuit=20 iron-gear-wheel=20 transport-belt=8
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h49_95_2100: paste fast-inserter @49,95 E ghosts
+  when built h49_95_2100
   recipe @47,95 assembling-machine-1 lab
-  when finished @47,95 >= 48
-  research automation logistics logistic-science-pack gun-turret steel-processing
+  when made lab >= 2
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h49_95_3102: paste fast-inserter @49,95 E ghosts
+  when built h49_95_3102
+  research automation logistic-science-pack gun-turret steel-processing logistics
   recipe @47,95 assembling-machine-1 automation-science-pack
-  when finished @47,95 >= 58
+  when made automation-science-pack >= 10
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h49_95_4112: paste fast-inserter @49,95 E ghosts
+  when built h49_95_4112
   when research automation
-  request @50,95 requester-chest iron-plate=100 copper-plate=100
+  request @50,95 requester-chest iron-plate=100 copper-plate=100 electronic-circuit=20 iron-gear-wheel=20
+  recipe @47,95 assembling-machine-1 assembling-machine-1
+  when made assembling-machine-1 >= 8
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h49_95_5120: paste fast-inserter @49,95 E ghosts
+  when built h49_95_5120
   recipe @47,95 assembling-machine-1 iron-gear-wheel
-  when finished @47,95 >= 103
+  paste out/f1.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  r: paste out/red.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  when built r
+  paste out/labs2.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  when research logistic-science-pack
   save s1
+]
+[ # smelters as soon as there is power; fuel for them is the wood of the plateau
+  at +5m
+  a: paste out/s1a.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  at +2m
+  game --file lua/pick_base.lua trees 24,70,125,135
 ]
 [ # the spider and the first iron
   game --file lua/spider.lua go 132,-70
@@ -36,9 +76,9 @@
   game --file lua/spider.lua go 132,-70
   at +6s
   game --file lua/pick.lua iron-stromatolite
-  at +6m
+  at +5m
   game --file lua/pick.lua iron-stromatolite
-  at +6m
+  at +5m
   game --file lua/spi.lua
   game --file lua/spider.lua go 84,119
   at +25s
@@ -48,14 +88,16 @@
   at +25s
   game --file lua/spider.lua go 84,119
   at +6s
-  at +4m
-  game --file lua/spi.lua
-  game --file lua/spider.lua go 132,-70
-  at +25s
-  game --file lua/spider.lua go 132,-70
-  at +6s
-  game --file lua/pick.lua iron-stromatolite
+  game --file lua/unload.lua
   at +3m
+  game --file lua/spider.lua go 216,-38
+  at +25s
+  game --file lua/spider.lua go 216,-38
+  at +6s
+  game --file lua/pick.lua iron-stromatolite
+  at +6m
+  game --file lua/pick.lua iron-stromatolite
+  at +6m
   game --file lua/spi.lua
   game --file lua/spider.lua go 84,119
   at +25s
@@ -64,5 +106,26 @@
   game --file lua/spider.lua go 84,119
   at +25s
   game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +4m
+  game --file lua/spider.lua go 216,-38
+  at +25s
+  game --file lua/spider.lua go 216,-38
+  at +6s
+  game --file lua/pick.lua iron-stromatolite
+  at +6m
+  game --file lua/pick.lua iron-stromatolite
+  at +6m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
 ]
-end +35m
+end +60m
