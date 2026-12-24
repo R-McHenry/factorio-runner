@@ -76,7 +76,7 @@ paste out/op_frame.fkp @0,0 ghosts
   paste out/cuA.fkp @0,0 ghosts
   game --file lua/poles.lua
   when made assembling-machine-1 >= 10
-  paste out/h4.fkp @0,0 ghosts
+  paste out/h3c.fkp @0,0 ghosts
   paste out/h3b.fkp @0,0 ghosts
   request @22,4 requester-chest copper-plate=20 iron-plate=60 iron-gear-wheel=30 copper-cable=60 stone=45
   recipe @19,4 assembling-machine-1 stone-furnace
@@ -84,23 +84,20 @@ paste out/op_frame.fkp @0,0 ghosts
   at +4s
   paste out/handW.fkp @0,0 ghosts
   save machines
-  paste out/h3c.fkp @0,0 ghosts
+  paste out/fe1_d2.fkp @0,0 ghosts
+  when made electric-mining-drill >= 18
+  paste out/coal_line.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  when have long-handed-inserter >= 18 and have inserter >= 18 and have transport-belt >= 130 and have electric-mining-drill >= 4      # its belt takes the place of the chest the robots empty: all of it or none
   paste out/coalfeed2.fkp @0,0 ghosts
   paste out/cu1.fkp @0,0 ghosts
   paste out/cu1_drills.fkp @0,0 ghosts
-  game --file lua/poles.lua
-  when have iron-plate >= 600
-  paste out/coal_line.fkp @0,0 ghosts
   game --file lua/poles.lua
 ]
 [ when have gun-turret >= 8 and have firearm-magazine >= 72      # none stands before eight can: a turret within sight of the nest starts the war
   game --file lua/stand.lua at=-34,69 n=8 rounds=9
   save guns8
-  when have gun-turret >= 8 and have firearm-magazine >= 80
-  game --file lua/stand.lua at=-34,69 n=4 rounds=10
-  game --file lua/stand.lua at=-22,88 n=4 rounds=10
-  save guns16
-  when have gun-turret >= 10 and have firearm-magazine >= 120
+  when have gun-turret >= 8 and have firearm-magazine >= 150
   save ready
 ]
 [ when made electronic-circuit >= 72
@@ -116,4 +113,4 @@ paste out/op_frame.fkp @0,0 ghosts
   research electric-mining-drill gun-turret automation
 ]
 on refill repeat 30s when made gun-turret >= 5 do game --file lua/refill.lua min=5 to=10
-end 28m
+end 24m

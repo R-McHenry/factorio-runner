@@ -1,5 +1,5 @@
 fkp 3 h3b
 e a0 inserter 40,3 S
 e a1 assembling-machine-1 40,1 recipe=transport-belt
-e a2 inserter 42,2 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"transport-belt","type":"item"}}'
+e a2 inserter 42,2 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"transport-belt","type":"item"}}'
 e a3 active-provider-chest 43,2

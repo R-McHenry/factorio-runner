@@ -2,4 +2,4 @@ fkp 3 h3c
 e a0 inserter 39,4 E
 e a1 assembling-machine-1 37,4 recipe=long-handed-inserter
 e a2 inserter 38,2 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
-e a3 storage-chest 38,1
+e a3 passive-provider-chest 38,1

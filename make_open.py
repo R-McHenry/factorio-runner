@@ -49,7 +49,7 @@ hub("h2a", H2, ASK2, ["op_frame", "kit"], W=("assembling-machine-1", 2))
 for n, s, r, k in (("h2b", "N", "electric-mining-drill", 8), ("h2c", "E", "gun-turret", 2), ("h2d", "S", "firearm-magazine", 60)): side(n, H2, s, r, k)
 ASK3 = dict(iron_plate=80, iron_gear_wheel=20, electronic_circuit=8, inserter=6)
 hub("h3a", H3, ASK3, ["h2a"], S=("inserter", 26))
-side("h3b", H3, "N", "transport-belt", 100, chest="active-provider-chest"); side("h3c", H3, "W", "long-handed-inserter", 24, chest="storage-chest"); side("h3d", H3, "E", "transport-belt", 100)
+side("h3b", H3, "N", "transport-belt", 150, chest="active-provider-chest"); side("h3c", H3, "W", "long-handed-inserter", 24); side("h3d", H3, "E", "transport-belt", 100)
 H4 = (22, -6)
 fac.STANDING.remove("h2c")
 l = Lay("h4"); hub_core(l, *H4, iron_plate=60, iron_gear_wheel=60, copper_plate=60)
@@ -59,7 +59,7 @@ side("h2e", H2, "E", "gun-turret", 40)
 
 fac.STANDING.append("h2e")
 q = Lay("cuA")          # two pairs of electric drills on copper, chests where the belt will run; robots haul to the kit's smelting hub
-for x, ch in ((-46, "storage-chest"), (-42, "passive-provider-chest")):
+for x, ch in ((-46, "storage-chest"),):
     q.add("electric-mining-drill", x, 29, "S"); q.add("electric-mining-drill", x, 33, "N"); q.add(ch, x, 31)
 q.pole(-44, 30); fac.LATER.append("cu1_drills"); q.link(near=["ports1"]); q.save()
 

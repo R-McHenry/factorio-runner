@@ -1,15 +1,15 @@
 fkp 3 arm1
 e a0 fast-inserter -2,33 W
 e a1 assembling-machine-1 0,33 recipe=firearm-magazine
-e a2 inserter 2,33 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e a2 inserter 2,33 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"firearm-magazine","type":"item"}}'
 e a3 storage-chest 3,33
 e a4 fast-inserter -4,33 E
 e a5 assembling-machine-1 -6,33 recipe=firearm-magazine
-e a6 inserter -8,33 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e a6 inserter -8,33 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"firearm-magazine","type":"item"}}'
 e a7 storage-chest -9,33
 e a8 fast-inserter -2,28 W
 e a9 assembling-machine-1 0,28 recipe=iron-gear-wheel
-e a10 inserter 2,28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e a10 inserter 2,28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
 e a11 storage-chest 3,28
 e a12 medium-electric-pole -2,30
 e a13 medium-electric-pole -5,31
