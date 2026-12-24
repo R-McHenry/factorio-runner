@@ -30,13 +30,37 @@ from rg
   carry coal 20 in @69,0
   carry coal 20 in @71,0
   at +8m
-  when have coal >= 125
-  carry coal 20 in @61,0
-  carry coal 20 in @63,0
-  carry coal 20 in @65,0
-  carry coal 20 in @67,0
-  carry coal 20 in @69,0
-  carry coal 20 in @71,0
+  when have coal >= 135
+  carry coal 45 in @61,0
+  carry coal 45 in @63,0
+  carry coal 45 in @65,0
+  at +60s
+  when have coal >= 135
+  carry coal 45 in @67,0
+  carry coal 45 in @69,0
+  carry coal 45 in @71,0
+  at +60s
+  at +22m
+  when have coal >= 135
+  carry coal 45 in @61,0
+  carry coal 45 in @63,0
+  carry coal 45 in @65,0
+  at +60s
+  when have coal >= 135
+  carry coal 45 in @67,0
+  carry coal 45 in @69,0
+  carry coal 45 in @71,0
+  at +60s
+  at +25m
+  when have coal >= 135
+  carry coal 45 in @61,0
+  carry coal 45 in @63,0
+  carry coal 45 in @65,0
+  at +60s
+  when have coal >= 135
+  carry coal 45 in @67,0
+  carry coal 45 in @69,0
+  carry coal 45 in @71,0
 ]
 [ # poles enough
   when made small-electric-pole >= 300
@@ -108,9 +132,9 @@ from rg
   when research lubricant and research speed-module
   research electric-engine robotics logistic-robotics      # the chests robots take from come before what goes into them
   when research robotics and research concrete
-  research processing-unit flammables research-speed-1 research-speed-2 low-density-structure
+  research processing-unit flammables research-speed-1 rocket-fuel research-speed-2
   when research processing-unit
-  research rocket-fuel advanced-material-processing-2 rocket-silo
+  research low-density-structure advanced-material-processing-2 rocket-silo
 ]
 [ # the second half of the oil
   when built bl and made chemical-plant >= 3
@@ -167,7 +191,7 @@ from rg
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
-  when made speed-module >= 32
+  when made speed-module >= 42
   recipe @58,-1 assembling-machine-2 wooden-chest
 ]
 [ # the rocket's goods

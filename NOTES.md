@@ -30,6 +30,11 @@
 - Blue rate: 12 assemblers make 45/min; red circuits were short because two first-tier board machines fed them. Three wells with advanced oil and cracking carry ~46/min.
 - A stage's paste must never cut standing copper wires: files list a grow-only tree of wires.
 - **An upgrade ordered on a ghost does nothing**, and lists of upgrades go stale: 20 assemblers and 45 modules lay idle for ten minutes. `up.lua` (every 20 s) gives out second-tier assemblers and speed modules by priority from what the networks hold.
+- **Three nests, three sides.** North (100,-160) from 1:04; north-west (-240,-150) cut the water pump at 1:24 (blackout); west at 1:50. Sixteen guns north, eight at the water, eight at the mines, and rounds again within ten minutes: at three shots a biter the middle guns of the north row empty 5 magazines by 1:19.
+- A belt that ends facing another belt feeds it: the engines' iron trunk spilled plates onto the engine return belt and halved it.
+- Red circuits before engines: the oil runs from ~0:46, and circuits made before blue starts are blue later. `robots construction idle >= 13` as the gate for the next stage, instead of `when built`, takes out the idle tail of each stage.
+- Opening variants tried and dropped: iron2b before the copper mine (deadlocks on the kit's copper), a third gear bench instead of the red bench (builds a minute sooner, studies a minute later), no northern port so that robots load the spider (slower).
+- Budget of red circuits: 2,650 blue packs 3,975; 270 processing units 540; ~40 modules 200. Nine benches with modules make 94 a minute, so the last study cannot end earlier than ~50 minutes after circuits start.
 - **Copper is the ceiling after blue starts**: the north line had 10 drills (300 plates/min); red circuits at 95/min want 480, processing units as much again.
 - Studies without blue (concrete, battery, research speed) go where blue is not flowing yet.
 - Wells and refineries waited for steel, and the first six furnaces for iron: the belt behind the mall now ends at them.

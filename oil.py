@@ -17,7 +17,7 @@ t = t.replace("{UP}", up)
 import hashlib, re
 t = re.sub(r'(  at \+20s\n)+(?=\])', '', t)      # a wait nothing waits on is refused
 op = open("opening.plan").read(); h = hashlib.md5(op.encode())
-for f in re.findall(r"out/\w+\.fkp", op): h.update(open(f, "rb").read())
+for f in re.findall(r"out/(?!boil|power1)\w+\.fkp", op): h.update(open(f, "rb").read())
 h.update(open("sp.lua", "rb").read())
 t = t.replace("from rg\n", f'from rg\nwarn "opening {h.hexdigest()[:12]}"\n', 1)      # a checkpoint of another opening must not be taken for this one's
 open(OIL + ".plan", "w").write("# written by oil.py from oil.in\n" + t)
