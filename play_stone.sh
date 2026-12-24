@@ -8,10 +8,11 @@ say bricks; g bill.lua u=1 $B productivity-module=8 productivity-module-2=6; d 3
 g smelt.lua go n=2 bricks=9999 modules=productivity-module-2; g bill.lua ring=S stone=30; g bill.lua u=1 $B
 for k in $(seq 60); do d 0.17 10m >/dev/null; [ "$(have stone)" -le 780 ] && break; done; g smelt.lua go steel=1 n=2; g bill.lua ring=S stone=0; have stone; have stone-brick
 say "packs of stone"; g bill.lua u=1 $B stone-wall=20 grenade=10 piercing-rounds-magazine=10 iron-stick=60; g bill.lua u=2 rail=20 electric-furnace=1 productivity-module=4 transport-belt=30 inserter=20 firearm-magazine=20
-g bill.lua ring=N stone=24 iron-stick=24 rail=30 stone-brick=18 stone-wall=8 grenade=8 >/dev/null; g limit.lua go military-science-pack=150 >/dev/null
+g bill.lua ring=N stone=24 iron-stick=24 rail=30 stone-brick=18 stone-wall=8 grenade=8 >/dev/null; g limit.lua go military-science-pack=1000 production-science-pack=1000 >/dev/null
 # walls stop when the bricks left are what the purple packs' furnaces want
 for k in $(seq 900); do d 0.17 10m >/dev/null; b=$(have stone-brick); p=$(have made:production-science-pack); [ $((k % 30)) = 0 ] && echo "bricks $b purple $p military $(have made:military-science-pack)"
- [ "$b" -le $(( (158 - p) * 10 / 3 + 20 )) ] && [ -z "$w" ] && { w=1; say "walls end"; g bill.lua u=1 $B iron-stick=60; }
+ m=$(have made:military-science-pack); [ "$p" -ge 100 ] && [ -z "$u" ] && { u=1; say "five furnaces go into the packs too"; for y in "-3 34" "4 34" "4 22" "-3 28" "4 28"; do set -- $y; g take.lua go name=electric-furnace x0=$(($1-1)) x1=$(($1+1)) y0=$(($2-1)) y1=$(($2+1)); done; }
+ { [ "$m" -ge 936 ] || [ "$b" -le $(( (158 - p) * 10 / 3 - (u ? 50 : 0) + 10 )) ]; } && [ -z "$w" ] && { w=1; say "walls end"; g bill.lua u=1 $B iron-stick=60; }
  [ "$p" -ge 156 ] && [ -z "$r" ] && { r=1; say "rails end"; g bill.lua u=2 transport-belt=30 inserter=20; }
  [ -n "$w" ] && [ -n "$r" ] && break; done
 python challenge/stone.py $f
