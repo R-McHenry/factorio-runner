@@ -9,6 +9,7 @@ b.ins(-43, -116, "W"); b.add("lab", -41, -116); b.ins(-39, -116, "W"); b.add("la
 for y, ry in ((-119, -117), (-113, -115)):
     b.ins(-44, ry, "S" if y < -116 else "N"); b.add("lab", -44, y)
     b.ins(-46, y, "E"); b.add("lab", -48, y); b.ins(-50, y, "E"); b.add("lab", -52, y)
-    b.ins(-42, y, "W"); b.add("lab", -40, y); b.ins(-38, y, "W"); b.add("lab", -36, y)
+    b.ins(-42, y, "W"); b.add("lab", -40, y); b.ins(-38, y, "W")
+    if y == -119: b.add("lab", -36, y)      # the other's place is the sulfur works' pipe
 b.pole((-42, -118), (-50, -118), (-38, -118), (-50, -114), (-42, -114), (-38, -114))
 b.write()

@@ -1,0 +1,140 @@
+fkp 3 s6b_oil
+w 0 copper P_-27_-118 P_-30_-118
+w 0 copper P_-42_-111 P_-42_-114
+w 0 copper P_-35_-123 P_-38_-122
+w 0 copper P_-50_-114 P_-51_-111
+w 0 copper P_-36_-111 P_-38_-114
+w 0 copper P_-38_-114 P_-38_-118
+w 0 copper P_-38_-114 P_-42_-114
+w 0 copper P_-38_-118 P_-38_-122
+w 0 copper P_-38_-118 P_-42_-118
+w 0 copper P_-42_-114 P_-46_-114
+w 0 copper P_-42_-118 P_-46_-118
+w 0 copper P_-46_-114 P_-50_-114
+w 0 copper P_-46_-118 P_-50_-118
+w 0 copper P_-51_-111 P_-55_-111
+w 0 copper P_-57_-81 P_-57_-85
+w 0 copper P_-35_-123 P_-37_-127
+w 0 copper P_-27_-102 P_-27_-107
+w 0 copper P_-30_-113 P_-30_-118
+w 0 copper P_-34_-80 P_-34_-85
+w 0 copper P_-42_-80 P_-42_-85
+w 0 copper P_-47_-103 P_-47_-108
+w 0 copper P_-47_-108 P_-51_-111
+w 0 copper P_-50_-80 P_-50_-85
+w 0 copper P_-32_-90 P_-34_-85
+w 0 copper P_-55_-90 P_-57_-85
+w 0 copper P_-39_-103 P_-42_-98
+w 0 copper P_-39_-90 P_-42_-85
+w 0 copper P_-47_-103 P_-50_-98
+w 0 copper P_-47_-90 P_-50_-85
+w 0 copper P_-55_-103 P_-58_-98
+w 0 copper P_-58_-98 P_-63_-101
+w 0 copper P_-63_-109 P_-63_-115
+w 0 copper P_-69_-88 P_-69_-94
+w 0 copper P_-63_-93 P_-69_-94
+w 0 copper P_-30_-113 P_-36_-111
+w 0 copper P_-27_-107 P_-30_-113
+w 0 copper P_-57_-118 P_-63_-115
+w 0 copper P_-32_-90 P_-39_-90
+w 0 copper P_-50_-118 P_-57_-118
+w 0 copper P_-50_-85 P_-57_-85
+w 0 copper P_-34_-98 P_-39_-103
+w 0 copper P_-42_-85 P_-47_-90
+w 0 copper P_-42_-98 P_-47_-103
+w 0 copper P_-50_-98 P_-55_-103
+w 0 copper P_-58_-98 P_-63_-93
+w 0 copper P_-32_-90 P_-34_-98
+e k1 pumpjack -29,-121
+e k2 pumpjack -25,-120
+e k3 pipe -32,-124
+e k4 pipe -32,-123
+e k5 pipe -31,-123
+e k6 pipe -30,-123
+e k7 pipe -29,-123
+e k8 pipe -28,-123
+e k9 pipe -27,-123
+e k10 pipe -26,-123
+e k11 pipe -25,-123
+e k12 pipe -24,-123
+e k13 pipe -24,-122
+e k14 oil-refinery -33,-127 recipe=basic-oil-processing
+e k15 pipe -31,-130
+e k16 pipe -31,-131
+e k17 pipe -32,-131
+e k18 pipe -33,-131
+e k19 pipe -34,-131
+e k20 pipe -35,-131
+e k21 pipe -36,-131
+e k22 pipe -36,-130
+e k23 pipe -36,-129
+e k24 pipe -36,-128
+e k25 pipe -36,-127
+e k26 pipe -36,-126
+e k27 pipe -36,-125
+e k28 pipe -36,-124
+e k29 pipe -36,-123
+e k30 pipe -36,-122
+e k31 pipe -35,-122
+e k32 pipe-to-ground -35,-121
+e k33 pipe-to-ground -35,-117 S
+e k34 pipe -35,-116
+e k35 pipe -35,-115
+e k36 pipe -35,-114
+e k37 pipe -35,-113
+e k38 pipe -34,-113
+e k39 chemical-plant -33,-115 S recipe=sulfur
+e k40 pipe -31,-110
+e k41 pipe -31,-111
+e k42 pipe -31,-112
+e k43 pipe -31,-113
+e k44 pipe -32,-113
+e k45 inserter -33,-117 S
+e k46 storage-chest -33,-118 bar=3
+e P_-37_-127 medium-electric-pole -37,-127
+e P_-27_-118 medium-electric-pole -27,-118
+e P_-57_-118 medium-electric-pole -57,-118
+e P_-63_-115 medium-electric-pole -63,-115
+e P_-63_-109 medium-electric-pole -63,-109
+e P_-63_-101 medium-electric-pole -63,-101
+e P_-63_-93 medium-electric-pole -63,-93
+e P_-55_-90 medium-electric-pole -55,-90
+e P_-47_-90 medium-electric-pole -47,-90
+e P_-39_-90 medium-electric-pole -39,-90
+e P_-55_-111 medium-electric-pole -55,-111
+e P_-69_-94 medium-electric-pole -69,-94
+e P_-58_-98 medium-electric-pole -58,-98
+e P_-50_-98 medium-electric-pole -50,-98
+e P_-32_-90 medium-electric-pole -32,-90
+e P_-55_-103 medium-electric-pole -55,-103
+e P_-47_-103 medium-electric-pole -47,-103
+e P_-47_-108 medium-electric-pole -47,-108
+e P_-46_-114 medium-electric-pole -46,-114
+e P_-46_-118 medium-electric-pole -46,-118
+e P_-42_-118 medium-electric-pole -42,-118
+e P_-50_-118 medium-electric-pole -50,-118
+e P_-38_-118 medium-electric-pole -38,-118
+e P_-50_-114 medium-electric-pole -50,-114
+e P_-42_-114 medium-electric-pole -42,-114
+e P_-38_-114 medium-electric-pole -38,-114
+e P_-51_-111 medium-electric-pole -51,-111
+e P_-39_-103 medium-electric-pole -39,-103
+e P_-42_-111 medium-electric-pole -42,-111
+e P_-36_-111 medium-electric-pole -36,-111
+e P_-57_-85 medium-electric-pole -57,-85
+e P_-57_-81 medium-electric-pole -57,-81
+e P_-50_-80 medium-electric-pole -50,-80
+e P_-42_-80 medium-electric-pole -42,-80
+e P_-34_-80 medium-electric-pole -34,-80
+e P_-42_-98 medium-electric-pole -42,-98
+e P_-34_-98 medium-electric-pole -34,-98
+e P_-50_-85 medium-electric-pole -50,-85
+e P_-42_-85 medium-electric-pole -42,-85
+e P_-34_-85 medium-electric-pole -34,-85
+e P_-69_-88 medium-electric-pole -69,-88
+e P_-30_-113 medium-electric-pole -30,-113
+e P_-27_-107 medium-electric-pole -27,-107
+e P_-27_-102 medium-electric-pole -27,-102
+e P_-38_-122 medium-electric-pole -38,-122
+e P_-30_-118 medium-electric-pole -30,-118
+e P_-35_-123 medium-electric-pole -35,-123

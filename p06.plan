@@ -9,9 +9,11 @@ from p05
   paste lab @-40,-119 N ghosts
   when have electronic-circuit >= 150
   m: paste out/s4d_mall.fkp @0,0 ghosts
+  when have recycler >= 2
+  paste out/s5a_scrap.fkp @0,0 ghosts
   when built l
   when research oil-gathering
   read
   save p06
 ]
-end +70m
+end +100m
