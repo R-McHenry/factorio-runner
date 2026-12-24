@@ -103,5 +103,5 @@ carry uranium-fuel-cell 8 in @-31,-115 --name passive-provider-chest
   at +90m
   save p14e
 ]
-on study repeat 5m when alert no-research do game --file lua/auto.lua automation logistic chemical space production utility electromagnetic
+game --file lua/pause.lua research=off                 # science eats every electronic circuit; the workshops need them now
 end +2400m

@@ -18,5 +18,5 @@ P = ["# all on the ground first: power that does not run out, a field of accumul
  track("unit 2", "-23,-118", [("schest3", have("steel-chest", 40)), ("accu", have("accumulator", 20)), ("!paste out/s25_accus.fkp @0,0 ghosts", have("accumulator", 6)), ("schest3", have("steel-chest", 45)), ("pad", have("cargo-landing-pad", 1)), ("frame", have("flying-robot-frame", 12))],
    last='  n_f: warn "accumulators, pad and frames"'),
  "[ when done n_a and done n_b and done n_f\n  save p14d1\n  at +90m\n  save p14e\n]",
- "on study repeat 5m when alert no-research do game --file lua/auto.lua automation logistic chemical space production utility electromagnetic\nend +2400m"]
+ "game --file lua/pause.lua research=off                 # science eats every electronic circuit; the workshops need them now\nend +2400m"]
 open("p14e.plan", "w").write("\n".join(P) + "\n")
