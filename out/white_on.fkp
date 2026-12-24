@@ -1,0 +1,4 @@
+fkp 3 flat
+cover w
+e +w/wh_m_0 assembling-machine-2 6,3 recipe=space-science-pack
+e +w/wh_m_1 inserter 4,3 W circuit_condition='{"first_signal":{"type":"item","name":"space-science-pack"},"comparator":"<","constant":700}' circuit_enabled=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"carbon","quality":"normal","comparator":"="},{"index":3,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true

@@ -1,0 +1,4 @@
+fkp 3 flat
+cover w
+e +w/wh_m_0 assembling-machine-2 6,3 recipe=firearm-magazine
+e +w/wh_m_1 inserter 4,3 W circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1800}' circuit_enabled=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
