@@ -152,6 +152,7 @@ carry construction-robot 6 out @-58,-22 --name roboport
   at +5s
   when arrived kit-spider
   at +10s
+  game --file spider.lua trash stone iron-ore copper-ore      # the rocks filled the trunk, and its robots could take nothing more
   paste out/town_poles_a.fkp @0,0 ghosts on vulcanus
   paste out/town_poles_b.fkp @0,0 ghosts on vulcanus
   paste out/town.fkp @0,0 ghosts on vulcanus
@@ -160,7 +161,7 @@ carry construction-robot 6 out @-58,-22 --name roboport
   save toured
 ]
 on unloads repeat 1m when done loaded do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=cargo-landing-pad:1,roboport:1,inserter:1,medium-electric-pole:8 goods=assembling-machine-2,chemical-plant,electric-furnace,fast-inserter,offshore-pump,passive-provider-chest,pipe,pipe-to-ground,pumpjack,requester-chest,solar-panel,steam-turbine,storage-chest,roboport,inserter,medium-electric-pole,refined-concrete,lubricant-barrel,steel-plate,electronic-circuit,logistic-robot,construction-robot,cargo-landing-pad
-on empties repeat 1m when done loaded do game --file spider.lua empty x=150 y=21 radius=30
+on empties repeat 1m when done loaded do game --file spider.lua empty x=150 y=21 radius=10      # its robots reach 21 tiles and the order is refused past that
 [ when built padded
   at +5m
   decon 115,33,115,33 on vulcanus
@@ -180,16 +181,10 @@ on empties repeat 1m when done loaded do game --file spider.lua empty x=150 y=21
   carry tungsten-ore 50 in @153,45 --name steel-chest --slot 6 on vulcanus
   carry tungsten-ore 50 in @153,45 --name steel-chest --slot 7 on vulcanus
   carry tungsten-ore 50 in @153,45 --name steel-chest --slot 8 on vulcanus
-  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 9 on vulcanus
-  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 10 on vulcanus
-  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 11 on vulcanus
-  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 12 on vulcanus
   carry carbon 50 in @153,45 --name steel-chest --slot 20 on vulcanus
   carry carbon 50 in @153,45 --name steel-chest --slot 21 on vulcanus
   carry carbon 50 in @153,45 --name steel-chest --slot 22 on vulcanus
   carry carbon 50 in @153,45 --name steel-chest --slot 23 on vulcanus
-  carry carbon 50 in @153,45 --name steel-chest --slot 24 on vulcanus
-  carry carbon 50 in @153,45 --name steel-chest --slot 25 on vulcanus
   carry steel-plate 100 in @147,45 --name steel-chest --slot 11 on vulcanus
   carry electronic-circuit 150 in @147,45 --name steel-chest --slot 14 on vulcanus
   carry refined-concrete 100 in @147,45 --name steel-chest --slot 15 on vulcanus

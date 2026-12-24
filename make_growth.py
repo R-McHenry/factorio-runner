@@ -23,6 +23,16 @@ PARK, PIT = (146, 24), (150, 21)
 lifts = [f"  decon {x},{y},{x},{y} on vulcanus" for x, y in sorted(min(tuple(c) for c in CAMP.cells(CAT, CAMP.entities[k])) for k in LIFT)]
 TOWN = ("town_poles_a", "town_poles_b", "town", "town_well", "town_pad")
 haves = " and ".join(f"have {k} >= {v}" for k, v in G2.items() if k not in ("logistic-robot", "construction-robot"))
+def land(when_):
+    """The pods come down, the pad is set and takes the raft's goods, the town builds itself and the odd things go into its chests."""
+    out = ["on unloads repeat 1m %sdo game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=%d y=%d first=%s goods=%s" % (when_, *PIT, ",".join(f"{k}:{v}" for k, v in FIRST.items()), ",".join(k for k in G2)),
+     "on empties repeat 1m %sdo game --file spider.lua empty x=%d y=%d radius=10      # its robots reach 21 tiles and the order is refused past that" % (when_, *PIT),
+     "[ when built padded", "  at +5m"] + lifts + [f"  upgrade @{x},{y} steel-chest passive-provider-chest on vulcanus" for x, y in ((159, 62), (172, 58))]
+    out += ["  at +10m"] + tour([(150, 48)], 5) + \
+     [f"  carry tungsten-ore 50 in @153,45 --name steel-chest --slot {k} on vulcanus" for k in range(1, 9)] + [f"  carry carbon 50 in @153,45 --name steel-chest --slot {k} on vulcanus" for k in range(20, 24)] + \
+     ["  carry steel-plate 100 in @147,45 --name steel-chest --slot 11 on vulcanus", "  carry electronic-circuit 150 in @147,45 --name steel-chest --slot 14 on vulcanus", "  carry refined-concrete 100 in @147,45 --name steel-chest --slot 15 on vulcanus", "  carry lubricant-barrel 2 in @135,45 --name steel-chest on vulcanus",
+      "  save town_laid", "  at +60m", "  game --file lua/camp_state.lua", "  save town_stands", "  stop", "]", "end 3000m", ""]
+    return out
 plan = (["# Stage 9 (written by make_growth.py): a wide tour for tungsten, the raft's second trip, the town on Vulcanus.", "from metal",
  "paste out/raft_carbon.fkp @0,0 ghosts force on platform-1", "game --file lua/ask.lua hub=raft",
  "research repair-pack military-2", "paste out/pad3.fkp @0,0 ghosts force",
@@ -36,13 +46,9 @@ plan = (["# Stage 9 (written by make_growth.py): a wide tour for tungsten, the r
  *[f"carry logistic-robot 14 out @{x},{y} --name roboport" for x, y in ((-28, 29), (8, 8), (-58, -22))], *[f"carry construction-robot 6 out @{x},{y} --name roboport" for x, y in ((-28, 29), (8, 8), (-58, -22))],
  "[ when " + haves, "  loaded: game --file lua/ask.lua hub=raft least=1 " + kv({**G2, "carbon": 0} if 0 else G2), "  game --file lua/route.lua name=raft nauvis:" + ABOARD(G2) + ",firearm-magazine>1750 vulcanus:quiet>36000", "]",
  "# the spider: rocks for tungsten first, then the town's ghosts, then it waits where the pods come down",
- "[ at +10s"] + tour([(102, 14), (102, -42), (74, -22), (74, -58), (114, -54), (158, -50), (170, -26), (128, 24), (112, 32), (118, 38), (140, 28), (160, 28)], 110, True) + tour([PARK], 10) +
+ "[ at +10s"] + tour([(102, 14), (102, -42), (74, -22), (74, -58), (114, -54), (158, -50), (170, -26), (128, 24), (112, 32), (118, 38), (140, 28), (160, 28)], 110, True) + tour([PARK], 10) + ["  game --file spider.lua trash stone iron-ore copper-ore      # the rocks filled the trunk, and its robots could take nothing more"] +
  [f"  {'padded: ' if f == 'town_pad' else ''}paste out/{f}.fkp @0,0 ghosts on vulcanus" for f in TOWN] + ["  save toured", "]",
- "on unloads repeat 1m when done loaded do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=%d y=%d first=%s goods=%s" % (*PIT, ",".join(f"{k}:{v}" for k, v in FIRST.items()), ",".join(k for k in G2)),
- "on empties repeat 1m when done loaded do game --file spider.lua empty x=%d y=%d radius=30" % PIT,
- "[ when built padded", "  at +5m"] + lifts + [f"  upgrade @{x},{y} steel-chest passive-provider-chest on vulcanus" for x, y in ((159, 62), (172, 58))])
-plan += ["  at +10m"] + tour([(150, 48)], 5) + \
- [f"  carry tungsten-ore 50 in @153,45 --name steel-chest --slot {k} on vulcanus" for k in range(1, 13)] + [f"  carry carbon 50 in @153,45 --name steel-chest --slot {k} on vulcanus" for k in range(20, 26)] + \
- [f"  carry steel-plate 100 in @147,45 --name steel-chest --slot {k} on vulcanus" for k in (11,)] + ["  carry electronic-circuit 150 in @147,45 --name steel-chest --slot 14 on vulcanus", "  carry refined-concrete 100 in @147,45 --name steel-chest --slot 15 on vulcanus", "  carry lubricant-barrel 2 in @135,45 --name steel-chest on vulcanus"] + \
- ["  save town_laid", "  at +60m", "  game --file lua/camp_state.lua", "  save town_stands", "  stop", "]", "end 3000m", ""]
+ ] + land("when done loaded "))
 open(os.path.join(HERE, "town.plan"), "w").write("\n".join(plan))
+
+open(os.path.join(HERE, "land.plan"), "w").write("\n".join(["# The town's landing alone, from a raft that already hangs over Vulcanus (save hung).", "from hung", "padded: paste out/town_pad.fkp @0,0 ghosts on vulcanus"] + land("when done padded ")))
