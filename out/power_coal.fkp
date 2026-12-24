@@ -1,0 +1,222 @@
+fkp 3 power_coal
+cover power
+w 0 copper w/medium5642 w/medium49
+w 1 copper w/medium5640 w/medium971
+w 2 copper w/medium5641 w/medium5640
+w 3 copper w/medium5643 w/medium49
+w 4 copper w/medium49 w/medium5640
+w 5 copper w/medium63 w/medium5640
+w 6 copper w/medium63 w/medium5641
+w 7 copper w/medium63 w/medium5642
+w 8 copper w/medium970 w/medium5640
+w 9 copper w/medium970 w/medium5641
+w 10 copper w/medium971 w/medium5641
+w 11 copper w/medium971 w/medium5642
+w 12 copper w/medium2116 w/medium5643
+w 13 copper w/medium972 w/medium5641
+w 14 copper w/medium2108 w/medium5643
+w 15 copper w/medium5640 w/medium5642
+w 16 copper w/medium5642 w/medium5643
+w 17 red w/medium5641 w/medium5640
+w 18 red w/medium5642 w/medium5640
+w 19 red w/medium5643 w/medium5642
+w 20 red w/medium5640 w/electric5634
+w 21 red w/medium5640 w/electric5635
+w 22 red w/medium5642 w/electric5636
+w 23 red w/medium5641 w/electric5637
+w 24 red w/medium5641 w/electric5638
+w 25 red w/medium5641 w/electric5639
+w 26 red w/medium5642 w/electric5654
+w 27 red w/medium5643 w/electric5655
+w 28 red w/medium5643 w/electric5656
+w 29 red w/medium5640 w/transport5687
+w 30 copper w/medium63 w/medium49
+w 31 copper w/medium971 w/medium49
+w 32 copper w/medium970 w/medium971
+w 33 copper w/medium2108 w/medium2116
+w 34 copper w/medium49 w/medium2116
+e w/electric5634 electric-mining-drill 36,48 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":900,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/electric5635 electric-mining-drill 40,48 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":900,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/electric5636 electric-mining-drill 43,48 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":900,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/electric5637 electric-mining-drill 36,52 circuit_enabled=true circuit_condition='{"comparator":"<","constant":900,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/electric5638 electric-mining-drill 40,52 circuit_enabled=true circuit_condition='{"comparator":"<","constant":900,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/electric5639 electric-mining-drill 43,52 circuit_enabled=true circuit_condition='{"comparator":"<","constant":900,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/electric5654 electric-mining-drill 44,44 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":900,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/electric5655 electric-mining-drill 47,44 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":900,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/electric5656 electric-mining-drill 50,44 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":900,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/medium2108 medium-electric-pole 46,35
+e w/medium2116 medium-electric-pole 43,38
+e w/medium49 medium-electric-pole 42,44
+e w/medium5640 medium-electric-pole 38,48
+e w/medium5641 medium-electric-pole 38,52
+e w/medium5642 medium-electric-pole 41,45
+e w/medium5643 medium-electric-pole 47,42
+e w/medium63 medium-electric-pole 44,50
+e w/medium970 medium-electric-pole 33,48
+e w/medium971 medium-electric-pole 38,46
+e w/medium972 medium-electric-pole 36,58
+e w/transport5644 transport-belt 43,50 W
+e w/transport5645 transport-belt 42,50 W
+e w/transport5646 transport-belt 41,50 W
+e w/transport5647 transport-belt 40,50 W
+e w/transport5648 transport-belt 39,50 W
+e w/transport5649 transport-belt 38,50 W
+e w/transport5650 transport-belt 37,50 W
+e w/transport5651 transport-belt 36,50 W
+e w/transport5652 transport-belt 35,50 W
+e w/transport5653 transport-belt 34,50 W
+e w/transport5657 transport-belt 51,46 W
+e w/transport5658 transport-belt 50,46 W
+e w/transport5659 transport-belt 49,46 W
+e w/transport5660 transport-belt 48,46 W
+e w/transport5661 transport-belt 47,46 W
+e w/transport5662 transport-belt 46,46 W
+e w/transport5663 transport-belt 45,46 W
+e w/transport5664 transport-belt 44,46 W
+e w/transport5665 transport-belt 43,46 W
+e w/transport5666 transport-belt 42,46 W
+e w/transport5667 transport-belt 41,46 W
+e w/transport5668 transport-belt 40,46 W
+e w/transport5669 transport-belt 39,46 N
+e w/transport5670 transport-belt 39,45 W
+e w/transport5671 transport-belt 38,45 W
+e w/transport5672 transport-belt 37,45 W
+e w/transport5673 transport-belt 36,45 W
+e w/transport5674 transport-belt 35,45 W
+e w/transport5675 transport-belt 34,45 S
+e w/transport5676 transport-belt 34,46 S
+e w/transport5677 transport-belt 34,47 S
+e w/transport5678 transport-belt 34,48 S
+e w/transport5679 transport-belt 34,49 W
+e w/transport5680 transport-belt 33,49 S
+e w/transport5681 transport-belt 33,50 S
+e w/transport5682 transport-belt 33,51 W
+e w/transport5683 transport-belt 32,51 N
+e w/transport5684 transport-belt 32,50 N
+e w/transport5685 transport-belt 32,49 N
+e w/transport5686 transport-belt 32,48 N
+e w/transport5687 transport-belt 32,47 N circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport5688 transport-belt 32,46 E
+e w/transport5689 transport-belt 33,46 N
+e w/transport5692 transport-belt 33,42 N
+e w/transport5693 transport-belt 33,41 E
+e w/transport5694 transport-belt 34,41 E
+e w/transport5695 transport-belt 35,41 E
+e w/transport5696 transport-belt 36,41 E
+e w/transport5697 transport-belt 37,41 E
+e w/transport5698 transport-belt 38,41 E
+e w/transport5701 transport-belt 44,41 E
+e w/transport5702 transport-belt 45,41 E
+e w/transport5703 transport-belt 46,41 E
+e w/transport5704 transport-belt 47,41 E
+e w/transport5705 transport-belt 48,41 E
+e w/transport5706 transport-belt 49,41 E
+e w/transport5707 transport-belt 50,41 E
+e w/transport5708 transport-belt 51,41 E
+e w/transport5709 transport-belt 52,41 E
+e w/transport5710 transport-belt 53,41 E
+e w/transport5711 transport-belt 54,41 E
+e w/transport5712 transport-belt 55,41 E
+e w/transport5713 transport-belt 56,41 E
+e w/transport5714 transport-belt 57,41 E
+e w/transport5715 transport-belt 58,41 E
+e w/transport5716 transport-belt 59,41 E
+e w/transport5717 transport-belt 60,41 E
+e w/transport5718 transport-belt 61,41 E
+e w/transport5719 transport-belt 62,41 E
+e w/transport5720 transport-belt 63,41 E
+e w/transport5721 transport-belt 64,41 E
+e w/transport5722 transport-belt 65,41 E
+e w/transport5723 transport-belt 66,41 E
+e w/transport5724 transport-belt 67,41 E
+e w/transport5725 transport-belt 68,41 E
+e w/transport5726 transport-belt 69,41 E
+e w/transport5727 transport-belt 70,41 E
+e w/transport5728 transport-belt 71,41 E
+e w/transport5729 transport-belt 72,41 E
+e w/transport5730 transport-belt 73,41 E
+e w/transport5731 transport-belt 74,41 E
+e w/transport5732 transport-belt 75,41 E
+e w/transport5733 transport-belt 76,41 E
+e w/transport5734 transport-belt 77,41 E
+e w/transport5735 transport-belt 78,41 E
+e w/transport5736 transport-belt 79,41 E
+e w/transport5737 transport-belt 80,41 E
+e w/transport5738 transport-belt 81,41 E
+e w/transport5739 transport-belt 82,41 N
+e w/transport5740 transport-belt 82,40 N
+e w/transport5741 transport-belt 82,39 N
+e w/transport5742 transport-belt 82,38 N
+e w/transport5745 transport-belt 82,33 E
+e w/transport5746 transport-belt 83,33 E
+e w/transport5747 transport-belt 84,33 E
+e w/transport5748 transport-belt 85,33 E
+e w/transport5749 transport-belt 86,33 E
+e w/transport5750 transport-belt 87,33 E
+e w/transport5753 transport-belt 93,33 E
+e w/transport5754 transport-belt 94,33 E
+e w/transport5755 transport-belt 95,33 E
+e w/transport5756 transport-belt 96,33 E
+e w/transport5757 transport-belt 97,33 E
+e w/transport5758 transport-belt 98,33 E
+e w/transport5759 transport-belt 99,33 E
+e w/transport5760 transport-belt 100,33 E
+e w/transport5763 transport-belt 106,33 N
+e w/transport5764 transport-belt 106,32 W
+e w/transport5765 transport-belt 105,32 N
+e w/transport5766 transport-belt 105,31 N
+e w/transport5767 transport-belt 105,30 N
+e w/transport5768 transport-belt 105,29 N
+e w/transport5769 transport-belt 105,28 N
+e w/transport5770 transport-belt 105,27 N
+e w/transport5771 transport-belt 105,26 N
+e w/transport5772 transport-belt 105,25 N
+e w/transport5773 transport-belt 105,24 N
+e w/transport5774 transport-belt 105,23 N
+e w/transport5775 transport-belt 105,22 N
+e w/transport5776 transport-belt 105,21 N
+e w/transport5777 transport-belt 105,20 N
+e w/transport5778 transport-belt 105,19 N
+e w/transport5779 transport-belt 105,18 N
+e w/transport5780 transport-belt 105,17 N
+e w/transport5781 transport-belt 105,16 N
+e w/transport5782 transport-belt 105,15 N
+e w/transport5783 transport-belt 105,14 N
+e w/transport5784 transport-belt 105,13 N
+e w/transport5785 transport-belt 105,12 N
+e w/transport5786 transport-belt 105,11 N
+e w/transport5787 transport-belt 105,10 N
+e w/transport5788 transport-belt 105,9 N
+e w/transport5789 transport-belt 105,8 N
+e w/transport5790 transport-belt 105,7 N
+e w/transport5791 transport-belt 105,6 N
+e w/transport5792 transport-belt 105,5 N
+e w/transport5793 transport-belt 105,4 N
+e w/transport5794 transport-belt 105,3 N
+e w/transport5795 transport-belt 105,2 N
+e w/transport5796 transport-belt 105,1 N
+e w/transport5797 transport-belt 105,0 N
+e w/transport5798 transport-belt 105,-1 N
+e w/transport5799 transport-belt 105,-2 N
+e w/transport5800 transport-belt 105,-3 N
+e w/transport5801 transport-belt 105,-4 N
+e w/transport5802 transport-belt 105,-5 N
+e w/transport5803 transport-belt 105,-6 N
+e w/transport5804 transport-belt 105,-7 N
+e w/transport5805 transport-belt 105,-8 N
+e w/transport5806 transport-belt 105,-9 N
+e w/transport5807 transport-belt 105,-10 N
+e w/transport5808 transport-belt 105,-11 N
+e w/transport5809 transport-belt 105,-12 N
+e w/transport5810 transport-belt 105,-13 N
+e w/transport5811 transport-belt 105,-14 E
+e w/underground5690 underground-belt 33,45 N ug=in
+e w/underground5691 underground-belt 33,43 N ug=out
+e w/underground5699 underground-belt 39,41 E ug=in
+e w/underground5700 underground-belt 43,41 E ug=out
+e w/underground5743 underground-belt 82,37 N ug=in
+e w/underground5744 underground-belt 82,34 N ug=out
+e w/underground5751 underground-belt 88,33 E ug=in
+e w/underground5752 underground-belt 92,33 E ug=out
+e w/underground5761 underground-belt 101,33 E ug=in
+e w/underground5762 underground-belt 105,33 E ug=out

@@ -1,0 +1,18 @@
+fkp 3 power_makers
+cover power
+w 0 green w/medium557 w/assembling5468
+w 1 green w/medium548 w/inserter5470
+w 2 copper w/medium557 w/medium548
+w 3 red w/medium557 w/medium548
+w 4 green w/medium557 w/medium548
+e w/assembling5468 assembling-machine-1 -11,35 recipe=boiler circuit_enabled=true circuit_condition='{"comparator":"<","constant":16,"first_signal":{"name":"boiler","type":"item"}}'
+e w/assembling5473 assembling-machine-2 59,33 recipe=steam-engine connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"steam-engine","type":"item"}}'
+e w/fast5474 fast-inserter 59,35 S
+e w/inserter5469 inserter -11,37 S
+e w/inserter5470 inserter -10,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":16,"first_signal":{"name":"boiler","type":"item"}}'
+e w/inserter5472 inserter -11,33
+e w/inserter5475 inserter 59,31 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"steam-engine","type":"item"}}'
+e w/medium548 medium-electric-pole -12,32
+e w/medium557 medium-electric-pole -12,37
+e w/passive5476 passive-provider-chest 59,30
+e w/storage5471 storage-chest -10,32

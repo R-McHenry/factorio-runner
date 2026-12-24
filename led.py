@@ -28,7 +28,7 @@ def cond(c):
     return {"first_signal": sig(a), "comparator": op, **({"constant": b} if isinstance(b, int) else {"second_signal": sig(b)})}
 REACH = {"small-electric-pole": 7.5, "medium-electric-pole": 9, "big-electric-pole": 32, "substation": 18}
 SUPPLY = {"small-electric-pole": 2.5, "medium-electric-pole": 3.5, "big-electric-pole": 2, "substation": 9}
-GATED = {"assembling-machine-1", "assembling-machine-2", "assembling-machine-3", "stone-furnace", "steel-furnace", "electric-furnace", "electric-mining-drill", "burner-mining-drill", "chemical-plant", "oil-refinery", "pumpjack", "boiler", "pump", "crusher", "asteroid-collector", "rocket-silo"}
+GATED = {"assembling-machine-1", "assembling-machine-2", "assembling-machine-3", "stone-furnace", "steel-furnace", "electric-furnace", "electric-mining-drill", "burner-mining-drill", "chemical-plant", "oil-refinery", "pumpjack", "pump", "crusher", "asteroid-collector", "rocket-silo"}
 
 class E:
     def __init__(s, key, name, x, y, d, attrs, stage): s.key, s.name, s.x, s.y, s.d, s.attrs, s.stage = key, name, x, y, d, attrs, stage

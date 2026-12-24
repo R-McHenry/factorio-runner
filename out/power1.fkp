@@ -1,0 +1,208 @@
+fkp 3 power1
+cover power
+w 0 copper w/medium5632 w/big4083
+w 1 copper w/medium5633 w/medium5632
+w 2 copper w/medium5549 w/medium5633
+w 3 copper w/medium5550 w/medium5549
+w 4 copper w/medium5551 w/medium5550
+w 5 copper w/medium5552 w/medium5551
+w 6 copper w/medium5565 w/medium5552
+w 7 copper w/medium5566 w/medium5565
+w 8 copper w/medium5569 w/medium5566
+w 9 copper w/medium5544 w/medium5569
+w 10 copper w/medium5548 w/medium5544
+w 11 copper w/medium5567 w/medium5569
+w 12 copper w/medium5568 w/medium5567
+w 13 copper w/medium5570 w/medium5569
+w 14 copper w/medium5543 w/medium5544
+w 15 copper w/medium5547 w/medium5543
+w 16 copper w/medium5542 w/medium5543
+w 17 copper w/medium5546 w/medium5542
+w 18 copper w/medium5541 w/medium5542
+w 19 copper w/medium5545 w/medium5541
+w 20 copper w/medium5556 w/medium5568
+w 21 copper w/medium5555 w/medium5556
+w 22 copper w/medium5554 w/medium5555
+w 23 copper w/medium5553 w/medium5554
+w 24 copper w/medium5541 w/medium5546
+w 25 copper w/medium5542 w/medium5545
+w 26 copper w/medium5542 w/medium5547
+w 27 copper w/medium5543 w/medium5546
+w 28 copper w/medium5543 w/medium5548
+w 29 copper w/medium5544 w/medium5547
+w 30 copper w/medium5544 w/medium5566
+w 31 copper w/medium5545 w/medium5546
+w 32 copper w/medium5546 w/medium5547
+w 33 copper w/medium5547 w/medium5548
+w 34 copper w/medium5548 w/medium5567
+w 35 copper w/medium5548 w/medium5569
+w 36 copper w/medium5566 w/medium5570
+w 37 copper w/medium5567 w/medium5570
+w 38 red w/medium5545 w/medium5541
+w 39 red w/medium5542 w/medium5541
+w 40 red w/medium5546 w/medium5542
+w 41 red w/medium5543 w/medium5542
+w 42 red w/medium5547 w/medium5543
+w 43 red w/medium5544 w/medium5543
+w 44 red w/medium5548 w/medium5544
+w 45 red w/medium5569 w/medium5544
+w 46 red w/medium5566 w/medium5569
+w 47 red w/medium5565 w/medium5566
+w 48 red w/medium5567 w/medium5569
+w 49 red w/medium5568 w/medium5567
+w 50 red w/medium5570 w/medium5569
+w 51 red w/medium5552 w/medium5565
+w 52 red w/medium5551 w/medium5552
+w 53 red w/medium5550 w/medium5551
+w 54 red w/medium5549 w/medium5550
+w 55 red w/medium5556 w/medium5568
+w 56 red w/medium5555 w/medium5556
+w 57 red w/medium5554 w/medium5555
+w 58 red w/medium5553 w/medium5554
+w 59 red w/medium5633 w/medium5549
+w 60 red w/medium5632 w/medium5633
+w 61 red w/medium5541 w/inserter5478
+w 62 red w/medium5545 w/inserter5482
+w 63 red w/medium5541 w/inserter5486
+w 64 red w/medium5545 w/inserter5490
+w 65 red w/medium5542 w/inserter5494
+w 66 red w/medium5546 w/inserter5498
+w 67 red w/medium5542 w/inserter5502
+w 68 red w/medium5546 w/inserter5506
+w 69 red w/medium5543 w/inserter5510
+w 70 red w/medium5547 w/inserter5514
+w 71 red w/medium5543 w/inserter5518
+w 72 red w/medium5547 w/inserter5522
+w 73 red w/medium5544 w/inserter5526
+w 74 red w/medium5548 w/inserter5530
+w 75 red w/medium5544 w/inserter5534
+w 76 red w/medium5548 w/inserter5538
+w 77 red w/medium5566 w/accumulator5561
+w 78 red w/medium5567 w/accumulator5562
+w 79 red w/medium5566 w/accumulator5563
+w 80 red w/medium5567 w/accumulator5564
+w 81 red w/medium5541 w/transport5573
+e w/accumulator5561 accumulator 134,-17 output_signal='{"name":"signal-A","type":"virtual"}'
+e w/accumulator5562 accumulator 134,-11 output_signal='{"name":"signal-A","type":"virtual"}'
+e w/accumulator5563 accumulator 136,-17 output_signal='{"name":"signal-A","type":"virtual"}'
+e w/accumulator5564 accumulator 136,-11 output_signal='{"name":"signal-A","type":"virtual"}'
+e w/big4083 big-electric-pole 97,-36
+e w/boiler5477 boiler 109,-16
+e w/boiler5481 boiler 109,-11 S
+e w/boiler5485 boiler 112,-16
+e w/boiler5489 boiler 112,-11 S
+e w/boiler5493 boiler 115,-16
+e w/boiler5497 boiler 115,-11 S
+e w/boiler5501 boiler 118,-16
+e w/boiler5505 boiler 118,-11 S
+e w/boiler5509 boiler 121,-16
+e w/boiler5513 boiler 121,-11 S
+e w/boiler5517 boiler 124,-16
+e w/boiler5521 boiler 124,-11 S
+e w/boiler5525 boiler 127,-16
+e w/boiler5529 boiler 127,-11 S
+e w/boiler5533 boiler 130,-16
+e w/boiler5537 boiler 130,-11 S
+e w/inserter5478 inserter 109,-15 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":98,"first_signal":{"name":"signal-A","type":"virtual"}}'
+e w/inserter5482 inserter 109,-13 circuit_enabled=true circuit_condition='{"comparator":"<","constant":98,"first_signal":{"name":"signal-A","type":"virtual"}}'
+e w/inserter5486 inserter 112,-15 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":98,"first_signal":{"name":"signal-A","type":"virtual"}}'
+e w/inserter5490 inserter 112,-13 circuit_enabled=true circuit_condition='{"comparator":"<","constant":98,"first_signal":{"name":"signal-A","type":"virtual"}}'
+e w/inserter5494 inserter 115,-15 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":98,"first_signal":{"name":"signal-A","type":"virtual"}}'
+e w/inserter5498 inserter 115,-13 circuit_enabled=true circuit_condition='{"comparator":"<","constant":98,"first_signal":{"name":"signal-A","type":"virtual"}}'
+e w/inserter5502 inserter 118,-15 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":98,"first_signal":{"name":"signal-A","type":"virtual"}}'
+e w/inserter5506 inserter 118,-13 circuit_enabled=true circuit_condition='{"comparator":"<","constant":98,"first_signal":{"name":"signal-A","type":"virtual"}}'
+e w/inserter5510 inserter 121,-15 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":98,"first_signal":{"name":"signal-A","type":"virtual"}}'
+e w/inserter5514 inserter 121,-13 circuit_enabled=true circuit_condition='{"comparator":"<","constant":98,"first_signal":{"name":"signal-A","type":"virtual"}}'
+e w/inserter5518 inserter 124,-15 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":98,"first_signal":{"name":"signal-A","type":"virtual"}}'
+e w/inserter5522 inserter 124,-13 circuit_enabled=true circuit_condition='{"comparator":"<","constant":98,"first_signal":{"name":"signal-A","type":"virtual"}}'
+e w/inserter5526 inserter 127,-15 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":98,"first_signal":{"name":"signal-A","type":"virtual"}}'
+e w/inserter5530 inserter 127,-13 circuit_enabled=true circuit_condition='{"comparator":"<","constant":98,"first_signal":{"name":"signal-A","type":"virtual"}}'
+e w/inserter5534 inserter 130,-15 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":98,"first_signal":{"name":"signal-A","type":"virtual"}}'
+e w/inserter5538 inserter 130,-13 circuit_enabled=true circuit_condition='{"comparator":"<","constant":98,"first_signal":{"name":"signal-A","type":"virtual"}}'
+e w/medium5541 medium-electric-pole 111,-15
+e w/medium5542 medium-electric-pole 117,-15
+e w/medium5543 medium-electric-pole 123,-15
+e w/medium5544 medium-electric-pole 129,-15
+e w/medium5545 medium-electric-pole 111,-13
+e w/medium5546 medium-electric-pole 117,-13
+e w/medium5547 medium-electric-pole 123,-13
+e w/medium5548 medium-electric-pole 129,-13
+e w/medium5549 medium-electric-pole 111,-28
+e w/medium5550 medium-electric-pole 117,-28
+e w/medium5551 medium-electric-pole 123,-28
+e w/medium5552 medium-electric-pole 129,-28
+e w/medium5553 medium-electric-pole 111,0
+e w/medium5554 medium-electric-pole 117,0
+e w/medium5555 medium-electric-pole 123,0
+e w/medium5556 medium-electric-pole 129,0
+e w/medium5565 medium-electric-pole 133,-23
+e w/medium5566 medium-electric-pole 133,-19
+e w/medium5567 medium-electric-pole 133,-9
+e w/medium5568 medium-electric-pole 133,-5
+e w/medium5569 medium-electric-pole 133,-14
+e w/medium5570 medium-electric-pole 138,-14
+e w/medium5632 medium-electric-pole 98,-33
+e w/medium5633 medium-electric-pole 106,-33
+e w/pipe5557 pipe 107,-16
+e w/pipe5558 pipe-to-ground 107,-15
+e w/pipe5559 pipe-to-ground 107,-13 S
+e w/pipe5560 pipe 107,-12
+e w/steam5479 steam-engine 109,-20
+e w/steam5480 steam-engine 109,-25
+e w/steam5483 steam-engine 109,-8
+e w/steam5484 steam-engine 109,-3
+e w/steam5487 steam-engine 112,-20
+e w/steam5488 steam-engine 112,-25
+e w/steam5491 steam-engine 112,-8
+e w/steam5492 steam-engine 112,-3
+e w/steam5495 steam-engine 115,-20
+e w/steam5496 steam-engine 115,-25
+e w/steam5499 steam-engine 115,-8
+e w/steam5500 steam-engine 115,-3
+e w/steam5503 steam-engine 118,-20
+e w/steam5504 steam-engine 118,-25
+e w/steam5507 steam-engine 118,-8
+e w/steam5508 steam-engine 118,-3
+e w/steam5511 steam-engine 121,-20
+e w/steam5512 steam-engine 121,-25
+e w/steam5515 steam-engine 121,-8
+e w/steam5516 steam-engine 121,-3
+e w/steam5519 steam-engine 124,-20
+e w/steam5520 steam-engine 124,-25
+e w/steam5523 steam-engine 124,-8
+e w/steam5524 steam-engine 124,-3
+e w/steam5527 steam-engine 127,-20
+e w/steam5528 steam-engine 127,-25
+e w/steam5531 steam-engine 127,-8
+e w/steam5532 steam-engine 127,-3
+e w/steam5535 steam-engine 130,-20
+e w/steam5536 steam-engine 130,-25
+e w/steam5539 steam-engine 130,-8
+e w/steam5540 steam-engine 130,-3
+e w/transport5571 transport-belt 106,-14 E
+e w/transport5572 transport-belt 107,-14 E
+e w/transport5573 transport-belt 108,-14 E circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport5574 transport-belt 109,-14 E
+e w/transport5575 transport-belt 110,-14 E
+e w/transport5576 transport-belt 111,-14 E
+e w/transport5577 transport-belt 112,-14 E
+e w/transport5578 transport-belt 113,-14 E
+e w/transport5579 transport-belt 114,-14 E
+e w/transport5580 transport-belt 115,-14 E
+e w/transport5581 transport-belt 116,-14 E
+e w/transport5582 transport-belt 117,-14 E
+e w/transport5583 transport-belt 118,-14 E
+e w/transport5584 transport-belt 119,-14 E
+e w/transport5585 transport-belt 120,-14 E
+e w/transport5586 transport-belt 121,-14 E
+e w/transport5587 transport-belt 122,-14 E
+e w/transport5588 transport-belt 123,-14 E
+e w/transport5589 transport-belt 124,-14 E
+e w/transport5590 transport-belt 125,-14 E
+e w/transport5591 transport-belt 126,-14 E
+e w/transport5592 transport-belt 127,-14 E
+e w/transport5593 transport-belt 128,-14 E
+e w/transport5594 transport-belt 129,-14 E
+e w/transport5595 transport-belt 130,-14 E
+e w/transport5596 transport-belt 131,-14 E
+e w/transport5597 transport-belt 132,-14 E
