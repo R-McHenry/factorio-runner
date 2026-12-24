@@ -5993,3 +5993,22 @@
 22:31:20  quad 0: 4 machines -> copper-cable, up to 3959
 22:31:20  quad 1 is not there
 22:31:20  bench 0: iron-gear-wheel -> copper-cable, up to 3959
+23:50:00  power is out: the reactor is choked by its own spent cells
+23:50:12  ok: parts
+23:50:15  saved dark
+23:50:15  lay a hand for the spent cells import 0 entities 2 ghosts 2 revived 0 bad 0
+23:53:18  saved s12p
+23:53:18  lay six boilers import 0 entities 46 ghosts 44 revived 0 bad 0
+23:53:18  quad 0: 4 machines -> pipe, up to 138
+23:53:18  bench 0: copper-cable -> steam-engine, up to 18
+23:56:38  bench 0: steam-engine -> pipe, up to 59
+23:57:18  quad 0: 4 machines -> boiler, up to 17
+23:58:38  ok: six boilers
+23:58:38  {'mw': 10.9, 'low': False, 'heat': 999, 'cells': 3}
+23:58:38  ok: engines
+23:58:38  lay eight boilers more import 0 entities 45 ghosts 40 revived 0 bad 0
+23:58:38    REFUSED by the ground: 1 [('steam-engine', 25.5, 41.5, 0)]
+23:59:18  quad 0: 4 machines -> pipe, up to 54
+23:59:58  ok: eight boilers
+24:01:58  {'mw': 10.4, 'low': False, 'heat': 999, 'cells': 2} ['inserter 90,-12']
+24:01:58  saved s13p

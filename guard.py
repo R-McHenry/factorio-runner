@@ -1,10 +1,12 @@
 """guard: every few minutes a look over the line, as a player would at the map. A nest that has settled near it is struck with
 turret stands the spider sets up; then what was lost is laid again."""
 from mend import *
+import power
 SITES = [(x, 23) for x in range(100, 310, 30)] + [(231, -10), (237, -40), (290, -48), (180, 50), (275, 50), (335, 40), (380, 47), (420, 47), (470, 40), (475, 0), (482, -45), (475, -90), (495, -130), (540, -143)]
 KIT = {"gun-turret": 48, "piercing-rounds-magazine": 700}
 class Guard:
     def __init__(s, r, w, sp, sites=SITES, reach=62, every=6 * MIN): s.r, s.w, s.sp, s.sites, s.reach, s.every = r, w, sp, sites, reach, every; s.last = 0; s.busy = False; s.sheets = SHEETS; s.road = ROAD; s.pause = {}
+    coal = False
     def foes(s):
         at = ",".join(f"{{{x},{y}}}" for x, y in s.sites)
         return [tuple(p) for p in s.r.js(f"""local seen,o={{}},{{}} for _,p in pairs{{{at}}} do for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{type='unit-spawner',force='enemy',position=p,radius={s.reach}}}) do if not seen[e.unit_number] then seen[e.unit_number]=true o[#o+1]={{math.floor(e.position.x),math.floor(e.position.y)}} end end end return {{o=o}}""")["o"] or []]
@@ -34,7 +36,8 @@ class Guard:
         sp.crew_in(); sp.walk((px, py)); ok = not s.around(*nest); r.say("struck" if ok else "the nest STANDS", nest); s.pause[nest] = r.tick + (0 if ok else 40 * MIN); return ok
     def look(s, force=False):
         if s.busy or not force and s.r.tick - s.last < s.every: return
-        s.busy = True; s.last = s.r.tick
+        s.busy = True; s.last = s.r.tick; p = power.state(s.r)
+        if p["low"] or p["heat"] < 510 and not s.coal: s.r.say("LIGHTS LOW", p)
         try:
             for _ in range(4):
                 f = [n for n in s.foes() if s.pause.get(n, 0) < s.r.tick]
