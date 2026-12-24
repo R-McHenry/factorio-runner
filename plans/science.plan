@@ -13,6 +13,7 @@ from mall
   u2: paste ../layouts/copper2.fkp @0,0 ghosts
   when built f2 and built u2 and built l1 and built r1
   save science
+  stop
 ]
 on keep repeat 1m when alert no-research do research engine fluid-handling oil-gathering oil-processing advanced-material-processing logistics-2 plastics sulfur-processing advanced-circuit chemical-science-pack
-end 120m
+end 170m

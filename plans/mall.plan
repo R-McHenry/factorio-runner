@@ -1,6 +1,7 @@
 # the bus's first stretch, green circuits, the mall on belts, steel
 from smelting
-[ paste ../layouts/hubs2.fkp @0,0 ghosts
+[ game --file ../../fk/library/spider.lua go 30,-50
+  paste ../layouts/hubs2.fkp @0,0 ghosts
   p2: paste ../layouts/port2.fkp @0,0 ghosts
   game --file ../lua/decon.lua -12,65,-3,79
   b2: paste ../layouts/bus2.fkp @0,0 ghosts

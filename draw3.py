@@ -41,7 +41,7 @@ for k in range(NL):
         lb.put("lab", x, cy); lb.put("long-handed-inserter", *far)
     if k % 2 == 0:
         for y in (68, 72, 78): lb.put(SP_, x + 2, y)
-port3 = W.layer("port3"); port3.put("roboport", 107, 63); port3.cover(SP_); port3.write()
+port3 = W.layer("port3"); port3.put("roboport", 112, 63); port3.cover(SP_); port3.write()
 lb.cover(SP_); lb.write()
 
 # ---- the arrays' southern halves

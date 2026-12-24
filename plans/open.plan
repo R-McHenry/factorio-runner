@@ -1,6 +1,8 @@
 # from the kit to the first iron and copper arrays. Three assemblers move from bench to bench.
 from start
-game --file ../../fk/library/spider.lua go 30,-50
+[ at 5s
+  game --file ../../fk/library/spider.lua go 30,-50
+]
 paste ../layouts/hubs.fkp @0,0 ghosts
 [ paste ../layouts/plantpoles.fkp @0,0 ghosts
   heat: paste ../layouts/plant.fkp @0,0 ghosts
