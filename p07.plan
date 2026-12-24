@@ -5,6 +5,7 @@ from p06
   decon -36,-88,-31,-87                 # the brick furnace has done its work: its chest goes to the pipes
   paste out/_slot_pj.fkp @0,0 ghosts
   paste out/s6a_wells.fkp @0,0 ghosts
+  research circuit-network
   when research oil-processing
   research sulfur-processing battery electric-energy-accumulators plastics advanced-circuit modules
   when made pumpjack >= 3
@@ -16,8 +17,9 @@ from p06
   paste out/s6b_oil.fkp @0,0 ghosts
   when made oil-refinery >= 1
   paste out/_slot_pipe.fkp @0,0 ghosts
-  when built p
-  at +10m
+  when built p and research circuit-network
+  paste out/_slot_arith.fkp @0,0 ghosts
+  when made arithmetic-combinator >= 1
   read -32,-118,-22,-96
   save p07
 ]

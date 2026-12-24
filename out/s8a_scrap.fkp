@@ -49,19 +49,21 @@ w 0 copper P_-50_-80 P_-54_-74
 w 0 copper P_-38_-74 P_-46_-73
 w 0 copper P_-32_-90 P_-34_-98
 e k1 recycler -67,-86 E
-e k2 fast-inserter -69,-95 W
-e k3 fast-inserter -69,-93 W
-e k4 fast-inserter -69,-92 W
-e k5 fast-inserter -69,-91 W
-e k6 fast-inserter -69,-90 W
-e k7 fast-inserter -69,-89 W
-e k8 fast-inserter -69,-87 W
-e k9 fast-inserter -69,-86 W
-e k10 fast-inserter -59,-88 E
-e k11 fast-inserter -59,-86 E
-e k12 fast-inserter -59,-84 E
-e k13 fast-inserter -59,-82 E
-e k14 fast-inserter -59,-80 E
+e tap transport-belt -64,-91 circuit_contents_read_mode=2 circuit_read_hand_contents=true
+e sum arithmetic-combinator -71,-90 arithmetic_conditions='{"first_signal":{"type":"virtual","name":"signal-each"},"second_constant":1,"operation":"*","output_signal":{"type":"virtual","name":"signal-T"}}'
+e k4 fast-inserter -69,-91 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":850}' circuit_enabled=true
+e k5 fast-inserter -69,-90 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":850}' circuit_enabled=true
+e k6 fast-inserter -69,-89 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":850}' circuit_enabled=true
+e k7 fast-inserter -69,-87 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":850}' circuit_enabled=true
+e k8 fast-inserter -69,-86 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":850}' circuit_enabled=true
+e k9 fast-inserter -69,-92 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":850}' circuit_enabled=true
+e k10 fast-inserter -69,-93 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":850}' circuit_enabled=true
+e k11 fast-inserter -69,-95 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":850}' circuit_enabled=true
+e k12 fast-inserter -59,-88 E
+e k13 fast-inserter -59,-86 E
+e k14 fast-inserter -59,-84 E
+e k15 fast-inserter -59,-82 E
+e k16 fast-inserter -59,-80 E
 e P_-57_-118 medium-electric-pole -57,-118
 e P_-63_-115 medium-electric-pole -63,-115
 e P_-63_-109 medium-electric-pole -63,-109

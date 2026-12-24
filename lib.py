@@ -14,6 +14,11 @@ def reqs(**kw):
 def only(item):
     """a storage chest's filter: robots put nothing else there"""
     return reqs(**{item.replace('-', '_'): 0}) if item else {}
+def when(sig, n, cmp="<"):
+    """settings of a hand that works only while the wire reads so"""
+    v = {"type": "virtual", "name": sig} if sig.startswith("signal-") else {"name": sig}
+    return dict(circuit_enabled="true", circuit_condition=json.dumps({"first_signal": v, "comparator": cmp, "constant": n}, separators=(",", ":")))
+SUM = json.dumps({"first_signal": {"type": "virtual", "name": "signal-each"}, "second_constant": 1, "operation": "*", "output_signal": {"type": "virtual", "name": "signal-T"}}, separators=(",", ":"))
 def limit(item, n):
     """settings of a hand that works only while the robots' network holds fewer than n of the item"""
     return dict(connect_to_logistic_network="true", logistic_condition=json.dumps({"first_signal": {"name": item}, "constant": n, "comparator": "<"}, separators=(",", ":")))
@@ -24,7 +29,7 @@ KITPOLES = [(-57, -118), (-63, -115), (-63, -109), (-63, -101), (-63, -93), (-55
 POLES = json.load(open(REG)) if os.path.exists(REG) else {f"P_{x}_{y}": [x, y, POLE] for x, y in KITPOLES}
 
 class Lay:
-    def __init__(s, name): s.name, s.ents, s.used, s.n, s.wires = name, [], {}, 0, []
+    def __init__(s, name): s.name, s.ents, s.used, s.n, s.wires, s.red = name, [], {}, 0, [], []
     def cells(s, name, x, y, d):
         """the toolkit's convention: the piece turned about its origin cell"""
         w, h = CAT.size(name); c = [(-(w // 2) + i, -(h // 2) + j) for i in range(w) for j in range(h)]
@@ -81,6 +86,6 @@ class Lay:
         q = lambda v: "'" + v + "'" if any(c in v for c in " \"\\#{[") else v
         p = os.path.join(OUT, s.name + ".fkp")
         with open(p, "w") as f:
-            f.write(f"fkp 3 {s.name}\n" + "".join(f"w 0 copper {a} {b}\n" for a, b in s.wires))
+            f.write(f"fkp 3 {s.name}\n" + ("net gate\n" if s.red else "") + "".join(f"w gate red {a} {b}\n" for a, b in s.red) + "".join(f"w 0 copper {a} {b}\n" for a, b in s.wires))
             for k, n, x, y, d, at in s.ents: f.write(f"e {k} {n} {x},{y}{'' if d == 'N' else ' ' + d}" + "".join(f" {a}={q(str(v))}" for a, v in sorted(at.items())) + "\n")
         return p

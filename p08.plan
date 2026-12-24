@@ -1,7 +1,18 @@
 # more scrap, blue science, assembling machines 2
 from p07
 [
-  paste out/s8a_scrap.fkp @0,0 ghosts
+  g: paste out/s8a_scrap.fkp @0,0 ghosts
+  when built g
+  at +20s
+  wire @-64,-91 transport-belt @-71,-90 arithmetic-combinator.in red
+  wire @-71,-90 arithmetic-combinator.out @-69,-91 fast-inserter red
+  wire @-69,-91 fast-inserter @-69,-90 fast-inserter red
+  wire @-69,-90 fast-inserter @-69,-89 fast-inserter red
+  wire @-69,-89 fast-inserter @-69,-87 fast-inserter red
+  wire @-69,-87 fast-inserter @-69,-86 fast-inserter red
+  wire @-71,-90 arithmetic-combinator.out @-69,-92 fast-inserter red
+  wire @-69,-92 fast-inserter @-69,-93 fast-inserter red
+  wire @-69,-93 fast-inserter @-69,-95 fast-inserter red
   paste out/s3b_drills.fkp @0,0 ghosts
   decon -49,-102,-47,-101
   decon -45,-102,-43,-101
@@ -18,4 +29,4 @@ from p07
   when made chemical-science-pack >= 20
   save p08
 ]
-end +120m
+end +70m
