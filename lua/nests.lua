@@ -1,0 +1,1 @@
+local s=game.planets[ARGS.words[1]].surface local o={} for _,e in pairs(s.find_entities_filtered{force='enemy',type={'unit-spawner','turret'}}) do local k=math.floor(e.position.x/32)*32 ..','..math.floor(e.position.y/32)*32 o[k]=(o[k] or 0)+1 end local t={} for k,v in pairs(o) do t[#t+1]=k..'x'..v end rcon.print(table.concat(t,' ')..' seed '..s.map_gen_settings.seed)

@@ -1,0 +1,1 @@
+local s=game.surfaces.nauvis rcon.print((s and s.map_gen_settings.seed or 'none')..' chunks '..(s and #(function() local t={} for c in s.get_chunks() do t[#t+1]=1 end return t end)() or 0)..' fulgora '..game.surfaces.fulgora.map_gen_settings.seed)

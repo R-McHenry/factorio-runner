@@ -1,0 +1,4 @@
+local s=game.planets[ARGS.words[1]].surface local x0,y0,x1,y1,c=tonumber(ARGS.words[2]),tonumber(ARGS.words[3]),tonumber(ARGS.words[4]),tonumber(ARGS.words[5]),tonumber(ARGS.words[6] or 4)
+local R={['iron-ore']='i',['copper-ore']='c',coal='k',stone='s',['crude-oil']='O',['uranium-ore']='u'}
+for y=y0,y1,c do local r='' for x=x0,x1,c do local a={{x,y},{x+c,y+c}} local ch='.' local n=s.count_tiles_filtered{area=a,collision_mask='water_tile'} if n>c*c/2 then ch='~' elseif n>0 then ch='-' end
+ local e=s.find_entities_filtered{area=a,type='resource',limit=1}[1] if e then ch=R[e.name] elseif ch=='.' then local k=s.count_entities_filtered{area=a,type='tree'} if k>2 then ch='T' elseif k>0 then ch='t' elseif s.count_entities_filtered{area=a,type='cliff'}>0 then ch='%' elseif s.count_entities_filtered{area=a,type='simple-entity'}>0 then ch='o' end end r=r..ch end rcon.print(string.format('%5d ',y)..r) end
