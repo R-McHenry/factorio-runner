@@ -70,16 +70,14 @@ def crusher(h, x, y, up, kind, gives, dump=()):
     h.hand(x, inn, S if up else N, f"{kind}-asteroid-chunk")
     for i, g in enumerate(gives): h.hand(x + i, out, S if up else N, g, (g, "<", LIMIT[g]))
     # the waste runs in a column of its own, dives under the chunk belt and the beacons and goes overboard at the hull's edge (no holes inside the hull: Hull.fill tells why)
-    X = x + 3; h.belt((X, y), (X, y + 2))
-    if up: h.dive(X, y + 3, S, 2)                                                                        # under the product belt, onto the lower crusher's column
-    else:
-        h.dive(X, y + 3, S, 5); e = y + 8; h.hand(X - 1, e, W, name="bulk-inserter")                    # onto the outlet; it lies open beside the hull between hands that throw everything off
-        if x > -16:
-            h.dive(X - 2, e, W, 4); h.belt((X - 7, e), (-28, e))
-            for k, d in [(k, S) for k in range(-28, -22)] + [(k, N) for k in range(-28, -25)]:
-                t = e + (1 if d == S else -1); h.hand(k, t, d, name="bulk-inserter"); h.hole.add((k, t + (1 if d == S else -1)))
+    X, d, a, b, e = (x + 3, N, y + 2, y, y - 6) if up else (x + 3, S, y, y + 2, y + 8)
+    h.belt((X, a), (X, b)); h.dive(X, b + (-1 if up else 1), d, 5); h.hand(X - 1, e, W, name="bulk-inserter")   # onto the outlet; it lies open beside the hull between hands that throw everything off
+    if x > -16:
+        far = -30 if up else -28; h.dive(X - 2, e, W, 4); h.belt((X - 7, e), (far, e))
+        for k, t in [(k, q) for k in range(far, -25) for q in (N, S)] + ([] if up else [(k, S) for k in range(-25, -22)]):
+            f = e + (1 if t == S else -1); h.hand(k, f, t, name="bulk-inserter"); h.hole.add((k, f + (1 if t == S else -1)))
     h.hand(x + 2, y + 1, E, f"{kind}-asteroid-chunk")
-    for i, g in enumerate(dump): h.hand(x + 2, y + 2 * i, E, g, (g, ">", LIMIT[g] - 100))
+    for i, g in enumerate(dump): h.hand(x + 2, y + 2 * i, E, g, (g, ">", LIMIT[g]))
 def works(h):
     # ---- catching: collectors in the pocket west of the works, mouths west. chunk belts: carbon above (y -6), metal and oxide a lane each below (y 6)
     for y, k in ((-9, "carbonic"), (-6, "carbonic"), (-3, "carbonic"), (0, "metallic"), (3, "metallic"), (6, "oxide")):
@@ -155,13 +153,13 @@ def lines(h, P, y0, n, order):
                 cold=lambda: h.join("cold", P["cool"]["cold"], *P["cold"], box=(-24, 25, 27, y0 - 1)), hot=lambda: h.join("hot", *P["hot"], P["cool"]["hot"], box=(-24, 23, 27, y0 - 1)))
     for k in order: todo[k]()
 def build(n, y0, order):
-    h = Hull("Dart"); bow(h, -25, 24, -25); P = works(h)
+    h = Hull("Dart"); bow(h, -25, 24, -26); P = works(h)
     for f in ("fuel", "ox"):                             # the chemical plants' side of the pumps is a net of its own
         for q in P["fu" if f == "fuel" else "ox"][f]: h.port[q] = f + "0"
     lines(h, P, y0, n, order); h.put("substation", 0, 10); h.power(); h.bridge(); h.fill(); return h
 def ship(n=9, y0=41, tries=30):
     """the lightest of many orders of laying the pipes; the order found is kept beside the script"""
-    import random; memo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "order.txt"); R = random.Random(1)
+    import random; memo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "order.txt"); R = random.Random(int(os.environ.get("SEED", 1)))
     if os.path.exists(memo):
         try: return build(n, y0, open(memo).read().split())
         except SystemExit as e: print("the kept order fails:", e)
