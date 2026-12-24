@@ -1,0 +1,87 @@
+fkp 3 scrap
+cover power
+w 0 copper w/medium173 w/medium111
+w 1 copper w/medium175 w/medium173
+w 2 copper w/medium174 w/medium173
+w 3 copper w/medium176 w/medium174
+w 4 red w/medium173 w/medium111
+w 5 red w/medium175 w/medium173
+w 6 red w/medium174 w/medium173
+w 7 red w/medium176 w/medium174
+w 8 green w/medium173 w/medium111
+w 9 green w/medium175 w/medium173
+w 10 green w/medium174 w/medium173
+w 11 green w/medium176 w/medium174
+w 12 green w/medium176 w/electric129
+w 13 green w/medium176 w/recycler130
+w 14 green w/medium174 w/electric131
+w 15 green w/medium174 w/recycler132
+w 16 green w/medium176 w/electric133
+w 17 green w/medium176 w/recycler134
+w 18 green w/medium174 w/electric135
+w 19 green w/medium174 w/recycler136
+w 20 green w/medium176 w/electric137
+w 21 green w/medium173 w/recycler138
+w 22 green w/medium175 w/electric139
+w 23 green w/medium174 w/recycler140
+w 24 green w/medium173 w/electric141
+w 25 green w/medium173 w/recycler142
+w 26 green w/medium175 w/electric143
+w 27 green w/medium175 w/recycler144
+w 28 green w/medium173 w/electric145
+w 29 green w/medium173 w/recycler146
+w 30 green w/medium175 w/electric147
+w 31 green w/medium175 w/recycler148
+w 32 green w/medium111 w/electric149
+w 33 green w/medium111 w/recycler150
+w 34 green w/medium91 w/transport172
+e w/electric129 electric-mining-drill -49,-127 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_read_resources=false
+e w/electric131 electric-mining-drill -61,-124 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_read_resources=false
+e w/electric133 electric-mining-drill -49,-124 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_read_resources=false
+e w/electric135 electric-mining-drill -61,-121 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_read_resources=false
+e w/electric137 electric-mining-drill -49,-121 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_read_resources=false
+e w/electric139 electric-mining-drill -61,-118 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_read_resources=false
+e w/electric141 electric-mining-drill -49,-118 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_read_resources=false
+e w/electric143 electric-mining-drill -61,-115 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_read_resources=false
+e w/electric145 electric-mining-drill -49,-115 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_read_resources=false
+e w/electric147 electric-mining-drill -61,-112 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_read_resources=false
+e w/electric149 electric-mining-drill -49,-112 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_read_resources=false
+e w/medium111 medium-electric-pole -50,-108
+e w/medium173 medium-electric-pole -53,-116
+e w/medium174 medium-electric-pole -57,-123
+e w/medium175 medium-electric-pole -58,-114
+e w/medium176 medium-electric-pole -53,-125
+e w/medium91 medium-electric-pole -58,-105
+e w/recycler130 recycler -52,-127 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e w/recycler132 recycler -58,-124 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e w/recycler134 recycler -52,-124 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e w/recycler136 recycler -58,-121 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e w/recycler138 recycler -52,-121 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e w/recycler140 recycler -58,-118 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e w/recycler142 recycler -52,-118 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e w/recycler144 recycler -58,-115 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e w/recycler146 recycler -52,-115 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e w/recycler148 recycler -58,-112 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e w/recycler150 recycler -52,-112 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e w/transport151 transport-belt -55,-128 S
+e w/transport152 transport-belt -55,-127 S
+e w/transport153 transport-belt -55,-126 S
+e w/transport154 transport-belt -55,-125 S
+e w/transport155 transport-belt -55,-124 S
+e w/transport156 transport-belt -55,-123 S
+e w/transport157 transport-belt -55,-122 S
+e w/transport158 transport-belt -55,-121 S
+e w/transport159 transport-belt -55,-120 S
+e w/transport160 transport-belt -55,-119 S
+e w/transport161 transport-belt -55,-118 S
+e w/transport162 transport-belt -55,-117 S
+e w/transport163 transport-belt -55,-116 S
+e w/transport164 transport-belt -55,-115 S
+e w/transport165 transport-belt -55,-114 S
+e w/transport166 transport-belt -55,-113 S
+e w/transport167 transport-belt -55,-112 S
+e w/transport168 transport-belt -55,-111 S
+e w/transport169 transport-belt -55,-110 S
+e w/transport170 transport-belt -55,-109 S
+e w/transport171 transport-belt -55,-108 S
+e w/transport172 transport-belt -55,-107 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"signal-T","type":"virtual"}}'

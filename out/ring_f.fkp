@@ -1,0 +1,238 @@
+fkp 3 ring_f
+cover power
+w 0 copper w/medium97 w/medium91
+w 1 copper w/medium103 w/medium97
+w 2 copper w/medium115 w/medium103
+w 3 copper w/medium104 w/medium115
+w 4 copper w/medium98 w/medium104
+w 5 copper w/medium92 w/medium98
+w 6 copper w/medium111 w/medium92
+w 7 copper w/medium93 w/medium111
+w 8 copper w/medium110 w/medium93
+w 9 copper w/medium94 w/medium110
+w 10 copper w/medium99 w/medium93
+w 11 copper w/medium100 w/medium94
+w 12 copper w/medium105 w/medium99
+w 13 copper w/medium120 w/medium105
+w 14 copper w/medium106 w/medium100
+w 15 copper w/medium124 w/medium106
+w 16 copper w/medium128 w/medium106
+w 17 copper w/medium107 w/medium128
+w 18 copper w/medium101 w/medium107
+w 19 copper w/medium95 w/medium101
+w 20 copper w/medium96 w/medium95
+w 21 copper w/medium102 w/medium96
+w 22 copper w/medium108 w/medium102
+w 23 copper w/medium91 w/medium92
+w 24 copper w/medium92 w/medium93
+w 25 copper w/medium93 w/medium94
+w 26 copper w/medium94 w/medium95
+w 27 copper w/medium97 w/medium98
+w 28 copper w/medium98 w/medium99
+w 29 copper w/medium98 w/medium115
+w 30 copper w/medium99 w/medium100
+w 31 copper w/medium99 w/medium120
+w 32 copper w/medium100 w/medium101
+w 33 copper w/medium100 w/medium124
+w 34 copper w/medium101 w/medium102
+w 35 copper w/medium101 w/medium128
+w 36 copper w/medium103 w/medium104
+w 37 copper w/medium104 w/medium105
+w 38 copper w/medium104 w/medium120
+w 39 copper w/medium105 w/medium106
+w 40 copper w/medium105 w/medium124
+w 41 copper w/medium106 w/medium107
+w 42 copper w/medium107 w/medium108
+w 43 copper w/medium110 w/medium111
+w 44 copper w/medium115 w/medium120
+w 45 copper w/medium120 w/medium124
+w 46 copper w/medium124 w/medium128
+w 47 red w/medium97 w/medium91
+w 48 red w/medium103 w/medium97
+w 49 red w/medium115 w/medium103
+w 50 red w/medium104 w/medium115
+w 51 red w/medium98 w/medium104
+w 52 red w/medium92 w/medium98
+w 53 red w/medium111 w/medium92
+w 54 red w/medium93 w/medium111
+w 55 red w/medium110 w/medium93
+w 56 red w/medium94 w/medium110
+w 57 red w/medium99 w/medium93
+w 58 red w/medium100 w/medium94
+w 59 red w/medium105 w/medium99
+w 60 red w/medium120 w/medium105
+w 61 red w/medium106 w/medium100
+w 62 red w/medium124 w/medium106
+w 63 red w/medium128 w/medium106
+w 64 red w/medium107 w/medium128
+w 65 red w/medium101 w/medium107
+w 66 red w/medium95 w/medium101
+w 67 red w/medium96 w/medium95
+w 68 red w/medium102 w/medium96
+w 69 red w/medium108 w/medium102
+w 70 green w/medium97 w/medium91
+w 71 green w/medium103 w/medium97
+w 72 green w/medium115 w/medium103
+w 73 green w/medium104 w/medium115
+w 74 green w/medium98 w/medium104
+w 75 green w/medium92 w/medium98
+w 76 green w/medium111 w/medium92
+w 77 green w/medium93 w/medium111
+w 78 green w/medium110 w/medium93
+w 79 green w/medium94 w/medium110
+w 80 green w/medium99 w/medium93
+w 81 green w/medium100 w/medium94
+w 82 green w/medium105 w/medium99
+w 83 green w/medium120 w/medium105
+w 84 green w/medium106 w/medium100
+w 85 green w/medium124 w/medium106
+w 86 green w/medium128 w/medium106
+w 87 green w/medium107 w/medium128
+w 88 green w/medium101 w/medium107
+w 89 green w/medium95 w/medium101
+w 90 green w/medium96 w/medium95
+w 91 green w/medium102 w/medium96
+w 92 green w/medium108 w/medium102
+w 93 red w/medium91 w/transport3
+w 94 red w/medium110 w/arithmetic109.in
+w 95 green w/medium110 w/arithmetic109.out
+w 96 red w/medium115 w/fast112
+w 97 green w/medium115 w/recycler113
+w 98 red w/medium120 w/fast117
+w 99 green w/medium120 w/recycler118
+w 100 red w/medium124 w/fast121
+w 101 green w/medium124 w/recycler122
+w 102 red w/medium128 w/fast125
+w 103 green w/medium128 w/recycler126
+w 104 green w/constant116 w/fast112
+w 105 green w/fast112 w/fast117
+w 106 green w/fast117 w/fast121
+w 107 green w/fast121 w/fast125
+e w/arithmetic109 arithmetic-combinator -45,-108 arithmetic_conditions='{"first_signal":{"name":"signal-each","type":"virtual"},"operation":"+","output_signal":{"name":"signal-T","type":"virtual"},"second_constant":0}'
+e w/constant116 constant-combinator -53,-92 sections='{"sections":[{"filters":[{"comparator":"=","count":-24,"index":1,"name":"iron-gear-wheel","quality":"normal","type":"item"},{"comparator":"=","count":-16,"index":2,"name":"solid-fuel","quality":"normal","type":"item"},{"comparator":"=","count":-16,"index":3,"name":"concrete","quality":"normal","type":"item"},{"comparator":"=","count":-24,"index":4,"name":"ice","quality":"normal","type":"item"},{"comparator":"=","count":-24,"index":5,"name":"steel-plate","quality":"normal","type":"item"},{"comparator":"=","count":-20,"index":6,"name":"battery","quality":"normal","type":"item"},{"comparator":"=","count":-16,"index":7,"name":"stone","quality":"normal","type":"item"},{"comparator":"=","count":-16,"index":8,"name":"advanced-circuit","quality":"normal","type":"item"},{"comparator":"=","count":-20,"index":9,"name":"copper-cable","quality":"normal","type":"item"},{"comparator":"=","count":-16,"index":10,"name":"processing-unit","quality":"normal","type":"item"},{"comparator":"=","count":-10,"index":11,"name":"low-density-structure","quality":"normal","type":"item"},{"comparator":"=","count":-40,"index":12,"name":"holmium-ore","quality":"normal","type":"item"},{"comparator":"=","count":-12,"index":13,"name":"copper-plate","quality":"normal","type":"item"},{"comparator":"=","count":-12,"index":14,"name":"iron-plate","quality":"normal","type":"item"},{"comparator":"=","count":-16,"index":15,"name":"electronic-circuit","quality":"normal","type":"item"},{"comparator":"=","count":-12,"index":16,"name":"plastic-bar","quality":"normal","type":"item"},{"comparator":"=","count":-20,"index":17,"name":"holmium-plate","quality":"normal","type":"item"}],"index":1}]}'
+e w/fast112 fast-inserter -54,-93 circuit_set_filters=true use_filters=true circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"signal-anything","type":"virtual"}}'
+e w/fast117 fast-inserter -48,-93 circuit_set_filters=true use_filters=true circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"signal-anything","type":"virtual"}}'
+e w/fast121 fast-inserter -42,-93 circuit_set_filters=true use_filters=true circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"signal-anything","type":"virtual"}}'
+e w/fast125 fast-inserter -36,-93 circuit_set_filters=true use_filters=true circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"signal-anything","type":"virtual"}}'
+e w/medium100 medium-electric-pole -40,-100
+e w/medium101 medium-electric-pole -34,-100
+e w/medium102 medium-electric-pole -28,-100
+e w/medium103 medium-electric-pole -58,-95
+e w/medium104 medium-electric-pole -52,-95
+e w/medium105 medium-electric-pole -46,-95
+e w/medium106 medium-electric-pole -40,-95
+e w/medium107 medium-electric-pole -34,-95
+e w/medium108 medium-electric-pole -28,-95
+e w/medium110 medium-electric-pole -44,-108
+e w/medium111 medium-electric-pole -50,-108
+e w/medium115 medium-electric-pole -53,-93
+e w/medium120 medium-electric-pole -47,-93
+e w/medium124 medium-electric-pole -41,-93
+e w/medium128 medium-electric-pole -35,-93
+e w/medium91 medium-electric-pole -58,-105
+e w/medium92 medium-electric-pole -52,-105
+e w/medium93 medium-electric-pole -46,-105
+e w/medium94 medium-electric-pole -40,-105
+e w/medium95 medium-electric-pole -34,-105
+e w/medium96 medium-electric-pole -28,-105
+e w/medium97 medium-electric-pole -58,-100
+e w/medium98 medium-electric-pole -52,-100
+e w/medium99 medium-electric-pole -46,-100
+e w/recycler113 recycler -54,-90 circuit_enabled=true circuit_condition='{"comparator":">","constant":60,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e w/recycler118 recycler -48,-90 circuit_enabled=true circuit_condition='{"comparator":">","constant":60,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e w/recycler122 recycler -42,-90 circuit_enabled=true circuit_condition='{"comparator":">","constant":60,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e w/recycler126 recycler -36,-90 circuit_enabled=true circuit_condition='{"comparator":">","constant":60,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e w/transport1 transport-belt -60,-106 E
+e w/transport10 transport-belt -51,-106 E
+e w/transport11 transport-belt -50,-106 E
+e w/transport114 transport-belt -55,-93 N
+e w/transport119 transport-belt -49,-93 N
+e w/transport12 transport-belt -49,-106 E
+e w/transport123 transport-belt -43,-93 N
+e w/transport127 transport-belt -37,-93 N
+e w/transport13 transport-belt -48,-106 E
+e w/transport14 transport-belt -47,-106 E
+e w/transport15 transport-belt -46,-106 E
+e w/transport16 transport-belt -45,-106 E
+e w/transport17 transport-belt -44,-106 E
+e w/transport18 transport-belt -43,-106 E
+e w/transport19 transport-belt -42,-106 E
+e w/transport2 transport-belt -59,-106 E
+e w/transport20 transport-belt -41,-106 E
+e w/transport21 transport-belt -40,-106 E
+e w/transport22 transport-belt -39,-106 E
+e w/transport23 transport-belt -38,-106 E
+e w/transport24 transport-belt -37,-106 E
+e w/transport25 transport-belt -36,-106 E
+e w/transport26 transport-belt -35,-106 E
+e w/transport27 transport-belt -34,-106 E
+e w/transport28 transport-belt -33,-106 E
+e w/transport29 transport-belt -32,-106 E
+e w/transport3 transport-belt -58,-106 E circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport30 transport-belt -31,-106 E
+e w/transport31 transport-belt -30,-106 E
+e w/transport32 transport-belt -29,-106 E
+e w/transport33 transport-belt -28,-106 E
+e w/transport34 transport-belt -27,-106 S
+e w/transport35 transport-belt -27,-105 S
+e w/transport36 transport-belt -27,-104 S
+e w/transport37 transport-belt -27,-103 S
+e w/transport38 transport-belt -27,-102 S
+e w/transport39 transport-belt -27,-101 S
+e w/transport4 transport-belt -57,-106 E
+e w/transport40 transport-belt -27,-100 S
+e w/transport41 transport-belt -27,-99 S
+e w/transport42 transport-belt -27,-98 S
+e w/transport43 transport-belt -27,-97 S
+e w/transport44 transport-belt -27,-96 S
+e w/transport45 transport-belt -27,-95 S
+e w/transport46 transport-belt -27,-94 W
+e w/transport47 transport-belt -28,-94 W
+e w/transport48 transport-belt -29,-94 W
+e w/transport49 transport-belt -30,-94 W
+e w/transport5 transport-belt -56,-106 E
+e w/transport50 transport-belt -31,-94 W
+e w/transport51 transport-belt -32,-94 W
+e w/transport52 transport-belt -33,-94 W
+e w/transport53 transport-belt -34,-94 W
+e w/transport54 transport-belt -35,-94 W
+e w/transport55 transport-belt -36,-94 W
+e w/transport56 transport-belt -37,-94 W
+e w/transport57 transport-belt -38,-94 W
+e w/transport58 transport-belt -39,-94 W
+e w/transport59 transport-belt -40,-94 W
+e w/transport6 transport-belt -55,-106 E
+e w/transport60 transport-belt -41,-94 W
+e w/transport61 transport-belt -42,-94 W
+e w/transport62 transport-belt -43,-94 W
+e w/transport63 transport-belt -44,-94 W
+e w/transport64 transport-belt -45,-94 W
+e w/transport65 transport-belt -46,-94 W
+e w/transport66 transport-belt -47,-94 W
+e w/transport67 transport-belt -48,-94 W
+e w/transport68 transport-belt -49,-94 W
+e w/transport69 transport-belt -50,-94 W
+e w/transport7 transport-belt -54,-106 E
+e w/transport70 transport-belt -51,-94 W
+e w/transport71 transport-belt -52,-94 W
+e w/transport72 transport-belt -53,-94 W
+e w/transport73 transport-belt -54,-94 W
+e w/transport74 transport-belt -55,-94 W
+e w/transport75 transport-belt -56,-94 W
+e w/transport76 transport-belt -57,-94 W
+e w/transport77 transport-belt -58,-94 W
+e w/transport78 transport-belt -59,-94 W
+e w/transport79 transport-belt -60,-94 N
+e w/transport8 transport-belt -53,-106 E
+e w/transport80 transport-belt -60,-95 N
+e w/transport81 transport-belt -60,-96 N
+e w/transport82 transport-belt -60,-97 N
+e w/transport83 transport-belt -60,-98 N
+e w/transport84 transport-belt -60,-99 N
+e w/transport85 transport-belt -60,-100 N
+e w/transport86 transport-belt -60,-101 N
+e w/transport87 transport-belt -60,-102 N
+e w/transport88 transport-belt -60,-103 N
+e w/transport89 transport-belt -60,-104 N
+e w/transport9 transport-belt -52,-106 E
+e w/transport90 transport-belt -60,-105 N

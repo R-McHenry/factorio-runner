@@ -1,0 +1,231 @@
+fkp 3 yard_f
+cover power
+w 0 copper w/medium302 w/medium115
+w 1 copper w/medium301 w/medium102
+w 2 copper w/medium303 w/medium108
+w 3 copper w/medium297 w/medium110
+w 4 copper w/medium300 w/medium96
+w 5 copper w/medium296 w/medium124
+w 6 copper w/medium305 w/medium174
+w 7 copper w/medium299 w/medium97
+w 8 copper w/medium298 w/medium299
+w 9 copper w/medium304 w/medium103
+w 10 copper w/medium306 w/medium304
+w 11 copper w/substation201 w/medium306
+w 12 copper w/medium307 w/substation201
+w 13 copper w/medium309 w/medium296
+w 14 copper w/medium310 w/medium176
+w 15 copper w/medium311 w/medium310
+w 16 copper w/medium312 w/medium311
+w 17 copper w/medium313 w/medium312
+w 18 copper w/medium94 w/medium297
+w 19 copper w/medium96 w/medium301
+w 20 copper w/medium104 w/medium302
+w 21 copper w/medium106 w/medium296
+w 22 copper w/medium120 w/medium302
+w 23 copper w/medium128 w/medium296
+w 24 copper w/substation247 w/medium308
+w 25 red w/medium302 w/medium115
+w 26 red w/medium301 w/medium102
+w 27 red w/medium303 w/medium108
+w 28 red w/medium297 w/medium110
+w 29 red w/medium300 w/medium96
+w 30 red w/medium296 w/medium124
+w 31 red w/medium305 w/medium174
+w 32 red w/medium299 w/medium97
+w 33 red w/medium298 w/medium299
+w 34 red w/medium304 w/medium103
+w 35 red w/medium306 w/medium304
+w 36 red w/substation201 w/medium306
+w 37 red w/medium307 w/substation201
+w 38 red w/medium309 w/medium296
+w 39 red w/medium310 w/medium176
+w 40 red w/medium311 w/medium310
+w 41 red w/medium312 w/medium311
+w 42 red w/medium313 w/medium312
+w 43 green w/medium302 w/medium115
+w 44 green w/medium301 w/medium102
+w 45 green w/medium303 w/medium108
+w 46 green w/medium297 w/medium110
+w 47 green w/medium300 w/medium96
+w 48 green w/medium296 w/medium124
+w 49 green w/medium305 w/medium174
+w 50 green w/medium299 w/medium97
+w 51 green w/medium298 w/medium299
+w 52 green w/medium304 w/medium103
+w 53 green w/medium306 w/medium304
+w 54 green w/substation201 w/medium306
+w 55 green w/medium307 w/substation201
+w 56 green w/medium309 w/medium296
+w 57 green w/medium310 w/medium176
+w 58 green w/medium311 w/medium310
+w 59 green w/medium312 w/medium311
+w 60 green w/medium313 w/medium312
+w 61 copper w/medium103 w/medium97
+w 62 copper w/medium115 w/medium103
+w 63 copper w/medium104 w/medium115
+w 64 copper w/medium94 w/medium110
+w 65 copper w/medium124 w/medium106
+w 66 copper w/medium128 w/medium106
+w 67 copper w/medium102 w/medium96
+w 68 copper w/medium108 w/medium102
+w 69 copper w/medium176 w/medium174
+w 70 copper w/medium103 w/medium104
+w 71 copper w/medium104 w/medium120
+w 72 copper w/medium115 w/medium120
+w 73 copper w/medium120 w/medium124
+w 74 copper w/medium124 w/medium128
+w 75 red w/medium103 w/medium97
+w 76 red w/medium115 w/medium103
+w 77 red w/medium104 w/medium115
+w 78 red w/medium94 w/medium110
+w 79 red w/medium124 w/medium106
+w 80 red w/medium128 w/medium106
+w 81 red w/medium102 w/medium96
+w 82 red w/medium108 w/medium102
+w 83 red w/medium176 w/medium174
+w 84 green w/medium103 w/medium97
+w 85 green w/medium115 w/medium103
+w 86 green w/medium104 w/medium115
+w 87 green w/medium94 w/medium110
+w 88 green w/medium124 w/medium106
+w 89 green w/medium128 w/medium106
+w 90 green w/medium102 w/medium96
+w 91 green w/medium108 w/medium102
+w 92 green w/medium176 w/medium174
+e w/accumulator202 accumulator -64,-86
+e w/accumulator203 accumulator -64,-84
+e w/accumulator204 accumulator -64,-82
+e w/accumulator205 accumulator -62,-86
+e w/accumulator206 accumulator -62,-84
+e w/accumulator207 accumulator -62,-82
+e w/accumulator208 accumulator -62,-78
+e w/accumulator209 accumulator -60,-86
+e w/accumulator210 accumulator -60,-84
+e w/accumulator211 accumulator -60,-82
+e w/accumulator212 accumulator -60,-78
+e w/accumulator213 accumulator -60,-76
+e w/accumulator214 accumulator -58,-86
+e w/accumulator215 accumulator -58,-84
+e w/accumulator216 accumulator -58,-82
+e w/accumulator217 accumulator -58,-78
+e w/accumulator218 accumulator -58,-76
+e w/accumulator219 accumulator -58,-74
+e w/accumulator220 accumulator -56,-86
+e w/accumulator221 accumulator -56,-84
+e w/accumulator222 accumulator -56,-82
+e w/accumulator223 accumulator -56,-78
+e w/accumulator224 accumulator -56,-76
+e w/accumulator225 accumulator -56,-74
+e w/accumulator226 accumulator -54,-86
+e w/accumulator227 accumulator -54,-84
+e w/accumulator228 accumulator -54,-82
+e w/accumulator229 accumulator -54,-78
+e w/accumulator230 accumulator -54,-76
+e w/accumulator231 accumulator -54,-74
+e w/accumulator232 accumulator -52,-86
+e w/accumulator233 accumulator -52,-84
+e w/accumulator234 accumulator -52,-82
+e w/accumulator235 accumulator -52,-78
+e w/accumulator236 accumulator -52,-76
+e w/accumulator237 accumulator -52,-74
+e w/accumulator238 accumulator -50,-86
+e w/accumulator239 accumulator -50,-84
+e w/accumulator240 accumulator -50,-82
+e w/accumulator241 accumulator -50,-78
+e w/accumulator242 accumulator -50,-76
+e w/accumulator243 accumulator -50,-74
+e w/accumulator244 accumulator -48,-78
+e w/accumulator245 accumulator -48,-76
+e w/accumulator246 accumulator -48,-74
+e w/accumulator248 accumulator -36,-78
+e w/accumulator249 accumulator -36,-76
+e w/accumulator250 accumulator -36,-74
+e w/accumulator251 accumulator -34,-86
+e w/accumulator252 accumulator -34,-78
+e w/accumulator253 accumulator -34,-76
+e w/accumulator254 accumulator -34,-74
+e w/accumulator255 accumulator -32,-86
+e w/accumulator256 accumulator -32,-84
+e w/accumulator257 accumulator -32,-82
+e w/accumulator258 accumulator -32,-78
+e w/accumulator259 accumulator -32,-76
+e w/accumulator260 accumulator -32,-74
+e w/accumulator261 accumulator -30,-86
+e w/accumulator262 accumulator -30,-84
+e w/accumulator263 accumulator -30,-82
+e w/accumulator264 accumulator -30,-78
+e w/accumulator265 accumulator -30,-76
+e w/accumulator266 accumulator -28,-86
+e w/accumulator267 accumulator -28,-84
+e w/accumulator268 accumulator -28,-82
+e w/accumulator269 accumulator -28,-78
+e w/accumulator270 accumulator -26,-86
+e w/accumulator271 accumulator -26,-84
+e w/accumulator272 accumulator -26,-82
+e w/accumulator273 accumulator -24,-86
+e w/accumulator274 accumulator -24,-84
+e w/accumulator275 accumulator -24,-82
+e w/cargo193 cargo-landing-pad -44,-84
+e w/inserter197 inserter -36,-85 E
+e w/lightning276 lightning-rod -63,-125
+e w/lightning277 lightning-rod -52,-128
+e w/lightning278 lightning-rod -38,-128
+e w/lightning279 lightning-rod -25,-128
+e w/lightning280 lightning-rod -66,-112
+e w/lightning281 lightning-rod -53,-113
+e w/lightning282 lightning-rod -38,-112
+e w/lightning283 lightning-rod -24,-112
+e w/lightning284 lightning-rod -66,-99
+e w/lightning285 lightning-rod -52,-99
+e w/lightning286 lightning-rod -38,-99
+e w/lightning287 lightning-rod -24,-99
+e w/lightning288 lightning-rod -66,-87
+e w/lightning289 lightning-rod -53,-88
+e w/lightning290 lightning-rod -38,-87
+e w/lightning291 lightning-rod -25,-88
+e w/lightning292 lightning-rod -64,-78
+e w/lightning293 lightning-rod -55,-73
+e w/lightning294 lightning-rod -38,-76
+e w/lightning295 lightning-rod -27,-79
+e w/medium102 medium-electric-pole -28,-100
+e w/medium103 medium-electric-pole -58,-95
+e w/medium104 medium-electric-pole -52,-95
+e w/medium106 medium-electric-pole -40,-95
+e w/medium108 medium-electric-pole -28,-95
+e w/medium110 medium-electric-pole -44,-108
+e w/medium115 medium-electric-pole -53,-93
+e w/medium120 medium-electric-pole -47,-93
+e w/medium124 medium-electric-pole -41,-93
+e w/medium128 medium-electric-pole -35,-93
+e w/medium174 medium-electric-pole -57,-123
+e w/medium176 medium-electric-pole -53,-125
+e w/medium296 medium-electric-pole -39,-88
+e w/medium297 medium-electric-pole -41,-112
+e w/medium298 medium-electric-pole -66,-109
+e w/medium299 medium-electric-pole -66,-102
+e w/medium300 medium-electric-pole -27,-110
+e w/medium301 medium-electric-pole -26,-102
+e w/medium302 medium-electric-pole -52,-91
+e w/medium303 medium-electric-pole -28,-91
+e w/medium304 medium-electric-pole -65,-90
+e w/medium305 medium-electric-pole -65,-123
+e w/medium306 medium-electric-pole -65,-81
+e w/medium307 medium-electric-pole -58,-73
+e w/medium308 medium-electric-pole -30,-81
+e w/medium309 medium-electric-pole -39,-79
+e w/medium310 medium-electric-pole -44,-125
+e w/medium311 medium-electric-pole -41,-131
+e w/medium312 medium-electric-pole -32,-131
+e w/medium313 medium-electric-pole -28,-130
+e w/medium94 medium-electric-pole -40,-105
+e w/medium96 medium-electric-pole -28,-105
+e w/medium97 medium-electric-pole -58,-100
+e w/requester196 requester-chest -35,-85 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"construction-robot","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"logistic-robot","quality":"normal"}],"index":1}]}'
+e w/roboport194 roboport -38,-84
+e w/roboport195 roboport -40,-115
+e w/storage198 storage-chest -35,-84
+e w/storage199 storage-chest -35,-83
+e w/storage200 storage-chest -35,-82
+e w/substation201 substation -56,-80
+e w/substation247 substation -28,-80

@@ -37,7 +37,9 @@ class E:
     def box(s):
         if s.name.endswith("splitter") and s.d == "S": return s.x, s.y, s.x + 1, s.y       # a splitter's anchor turns with it
         if s.name.endswith("splitter") and s.d == "W": return s.x, s.y, s.x, s.y + 1
-        if s.name in ("boiler", "heat-exchanger") and s.d == "S": return s.x - 1, s.y, s.x + 1, s.y + 1     # so does a boiler's: facing south it takes the row below its anchor
+        if s.name in ("boiler", "heat-exchanger", "recycler") and s.d != "N":        # an even side turns about its anchor's cell
+            w, h = size(s.name); c = [{"E": (-b, a), "S": (-a, -b), "W": (b, -a)}[s.d] for a in (-(w // 2), w - 1 - w // 2) for b in (-(h // 2), h - 1 - h // 2)]
+            return s.x + min(a for a, _ in c), s.y + min(b for _, b in c), s.x + max(a for a, _ in c), s.y + max(b for _, b in c)
         w, h = s.wh(); return s.x - w // 2, s.y - h // 2, s.x - w // 2 + w - 1, s.y - h // 2 + h - 1
     def cells(s):
         x0, y0, x1, y1 = s.box(); return [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]

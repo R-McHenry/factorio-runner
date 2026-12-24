@@ -1,0 +1,18 @@
+fkp 3 keep_f
+cover power
+e w/inserter177 inserter -54,-95 S use_filters=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/inserter179 inserter -51,-95 S use_filters=true filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e w/inserter181 inserter -48,-95 S use_filters=true filters='[{"comparator":"=","index":1,"name":"concrete","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"concrete","type":"item"}}'
+e w/inserter183 inserter -45,-95 S use_filters=true filters='[{"comparator":"=","index":1,"name":"processing-unit","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"processing-unit","type":"item"}}'
+e w/inserter185 inserter -42,-95 S use_filters=true filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/inserter187 inserter -39,-95 S use_filters=true filters='[{"comparator":"=","index":1,"name":"low-density-structure","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/inserter189 inserter -36,-95 S use_filters=true filters='[{"comparator":"=","index":1,"name":"battery","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"battery","type":"item"}}'
+e w/inserter191 inserter -33,-95 S use_filters=true filters='[{"comparator":"=","index":1,"name":"holmium-ore","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"holmium-ore","type":"item"}}'
+e w/passive178 passive-provider-chest -54,-96
+e w/passive180 passive-provider-chest -51,-96
+e w/passive182 passive-provider-chest -48,-96
+e w/passive184 passive-provider-chest -45,-96
+e w/passive186 passive-provider-chest -42,-96
+e w/passive188 passive-provider-chest -39,-96
+e w/passive190 passive-provider-chest -36,-96
+e w/passive192 passive-provider-chest -33,-96
