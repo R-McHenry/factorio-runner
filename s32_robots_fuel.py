@@ -120,3 +120,6 @@ def west_iron(iron=26):
     """the west had 32,000 copper and no iron at all: every machine there stood still. Its train takes mostly iron now"""
     print(calls("West plates", [("Iron", {"iron-plate": 3000}, 60), ("Copper", {"copper-plate": 500}, 20), ("West metals", "empty", 45)], "Iron"))
     return lua(f"local n=0 for _,t in pairs(game.train_manager.get_trains{{}}) do if t.get_schedule().group=='West plates' then for _,c in pairs(t.cargo_wagons) do local i=c.get_inventory(defines.inventory.cargo_wagon) for k=1,#i do local cur=i[k].valid_for_read and i[k].name if not cur or cur=='coal' then if i.set_filter(k,k<={iron} and 'iron-plate' or 'copper-plate') then n=n+1 end end end end end end P('slots',n)")
+def pod48():
+    """the chest of the pod at (48,12) had been taken down for its contents; it feeds speed modules, big poles and engines now"""
+    p = Plan("pod 48"); p.chest(48, 12, "requester-chest", req={"advanced-circuit": 10, "electronic-circuit": 30, "steel-plate": 60, "copper-plate": 20, "iron-stick": 30, "engine-unit": 40}); return p
