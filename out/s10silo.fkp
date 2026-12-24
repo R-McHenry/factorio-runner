@@ -832,8 +832,8 @@ inst lds4 module origin 49,-45 rot 0 box -1,-1,1,1
 inst lds4/m literal origin 49,-45 rot 0
 inst lub module origin -9,-36 rot 0 box -1,-1,1,1
 inst lub/m literal origin -9,-36 rot 0
-inst pad module origin 63,-1 rot 0 box -4,-4,3,3
-inst pad/m literal origin 63,-1 rot 0
+inst pad module origin 4,-80 rot 0 box -4,-4,3,3
+inst pad/m literal origin 4,-80 rot 0
 inst peng1 module origin -45,-6 rot 0 box -1,-1,1,1
 inst peng1/m literal origin -45,-6 rot 0
 inst pj1 module origin 6,-10 rot 2 box -1,-1,1,1
@@ -884,6 +884,8 @@ inst rc4 module origin 41,-38 rot 0 box -1,-1,1,1
 inst rc4/m literal origin 41,-38 rot 0
 inst rc5 module origin 41,-33 rot 0 box -1,-1,1,1
 inst rc5/m literal origin 41,-33 rot 0
+inst rcbox module origin 33,-52 rot 0 box 0,0,0,0
+inst rcbox/m literal origin 33,-52 rot 0
 inst red1 module origin 3,25 rot 0 box -1,-1,1,1
 inst red1/m literal origin 3,25 rot 0
 inst red2 module origin 8,27 rot 0 box -1,-1,1,1
@@ -914,6 +916,8 @@ inst rp_iron module origin -4,48 rot 0 box -2,-2,1,1
 inst rp_iron/m literal origin -4,48 rot 0
 inst rp_north module origin 24,-58 rot 0 box -2,-2,1,1
 inst rp_north/m literal origin 24,-58 rot 0
+inst rp_se module origin 38,87 rot 0 box -2,-2,1,1
+inst rp_se/m literal origin 38,87 rot 0
 inst rp_stone module origin 49,-9 rot 0 box -2,-2,1,1
 inst rp_stone/m literal origin 49,-9 rot 0
 inst silo module origin 40,-81 rot 0 box -4,-4,4,4
@@ -1789,6 +1793,7 @@ net labs/mate7.5
 net labs/mate7.6
 net light
 net lube
+net metal
 net mil2
 net pipe6
 net pipes
@@ -1894,7 +1899,6 @@ net water2
 net water3
 net water9
 net white
-net white2
 cover ds04
 cover ds05
 cover ds06

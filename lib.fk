@@ -52,7 +52,8 @@ module Silo box (-4, -4) (4, 4) {
   m = Literal<file="ents/silo.ent"> @(0, 0)
   port feed: in processing-unit, low-density-structure, rocket-fuel @cells box (-4, -4) (4, 4)
 }
-module Pad<item> box (-4, -4) (3, 3) {
+module Pad<item, item2> box (-4, -4) (3, 3) {
   m = Literal<file="ents/pad.ent"> @(0, 0)
   port take: out $item @cells box (-4, -4) (3, 3)
+  port take2: out $item2 @cells box (-4, -4) (3, 3)
 }

@@ -1,7 +1,7 @@
 # --- day 10: the silo among the pipes, and a pad by the labs
 import Silo, Pad from "lib.fk"
 silo = Silo @(40, -81)
-pad = Pad<item=space-science-pack> @(4, -80)
+pad = Pad<item=space-science-pack, item2=metallurgic-science-pack> @(4, -80)
 rp_se = Port @(38, 87)
 rcbox = Chest<entity=storage-chest> @(33, -52)
 
@@ -9,5 +9,6 @@ more rocketstuff: -> silo.feed
 more rfuel: -> silo.feed
 more pu: -> silo.feed
 more white: pad.take -> labs2[0].i7
+more metal: pad.take2 -> labs2[0].i8
 more rcirc: -> rcbox.fill rate=0.1/s
 

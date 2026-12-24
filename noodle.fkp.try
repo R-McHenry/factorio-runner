@@ -1793,6 +1793,7 @@ net labs/mate7.5
 net labs/mate7.6
 net light
 net lube
+net metal
 net mil2
 net pipe6
 net pipes
@@ -9017,3 +9018,25 @@ e ~water/p46 pipe -30,-32 S net=water
 e ~water/p47 pipe -31,-32 S net=water
 e ~water/p48 pipe -32,-32 S net=water
 e ~water/p49 pipe -33,-32 S net=water
+e ~white|metal/b0 transport-belt 2,-72 E net=white|metal
+e ~white|metal/b1 transport-belt 3,-72 S net=white|metal
+e ~white|metal/b2 transport-belt 3,-53 S net=white|metal
+e ~white|metal/b3 transport-belt 3,-52 S net=white|metal
+e ~white|metal/b4 transport-belt 3,-51 S net=white|metal
+e ~white|metal/b5 transport-belt 3,-50 S net=white|metal
+e ~white|metal/b6 transport-belt 3,-49 S net=white|metal
+e ~white|metal/b7 transport-belt 3,-48 S net=white|metal
+e ~white|metal/b8 transport-belt 3,-47 E net=white|metal
+e ~white|metal/lb0 transport-belt 2,-73 S net=white
+e ~white|metal/li0 long-handed-inserter 2,-75 net=white
+e ~white|metal/rb0 transport-belt 1,-73 S net=metal
+e ~white|metal/ri0 long-handed-inserter 1,-75 net=metal
+e ~white|metal/u0 underground-belt 3,-71 S net=white|metal ug=in
+e ~white|metal/u1 underground-belt 3,-66 S net=white|metal ug=out
+e ~white|metal/u2 underground-belt 3,-65 S net=white|metal ug=in
+e ~white|metal/u3 underground-belt 3,-60 S net=white|metal ug=out
+e ~white|metal/u4 underground-belt 3,-59 S net=white|metal ug=in
+e ~white|metal/u5 underground-belt 3,-54 S net=white|metal ug=out
+e ~white|metal/u6 underground-belt 4,-47 E net=white|metal ug=in
+e ~white|metal/u7 underground-belt 6,-47 E net=white|metal ug=out
+e ~white|metal/z0 transport-belt 1,-72 E net=white|metal
