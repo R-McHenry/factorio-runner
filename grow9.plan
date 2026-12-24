@@ -31,6 +31,15 @@ on keep repeat 20s when alert no-research do research space-platform space-scien
   game --file lua/station_floor.lua surface=platform-1
   st: paste out/station.fkp @0,0 ghosts on platform-1
   game --file lua/meter.lua surface=platform-1
+  recipe @17,53 assembling-machine-2 copper-cable          # the floor is 20 cables a tile
+  carry copper-plate 950 in @14,52 --name iron-chest
+  at +4m
+  when have copper-plate >= 950
+  carry copper-plate 950 in @14,53 --name iron-chest
+  at +4m
+  when have copper-plate >= 950
+  carry copper-plate 900 in @14,54 --name iron-chest
+  at +30m
   recipe @17,53 assembling-machine-2 crusher
   when have electric-engine-unit >= 62 and have low-density-structure >= 60
   carry electric-engine-unit 62 in @20,53 --name iron-chest
@@ -64,12 +73,37 @@ on keep repeat 20s when alert no-research do research space-platform space-scien
   stop
 ]
 [ when used space-platform-starter-pack >= 1
-  when have steel-plate >= 1700
-  carry steel-plate 1600 in @14,45 --name iron-chest
-  when have steel-plate >= 1700
-  at +2m
-  carry steel-plate 1500 in @14,45 --name iron-chest
-  carry copper-cable 1500 in @14,46 --name iron-chest
+  paste out/gasfuel.fkp @0,0 ghosts
+  carry iron-plate 200 in @-16,59 --name iron-chest
+  carry engine-unit 100 in @-9,57 --name iron-chest
+  at +4m
+  carry electronic-circuit 200 in @-9,57 --name iron-chest
+]
+[ when used space-platform-starter-pack >= 1
+  when have steel-plate >= 1400
+  carry steel-plate 1350 in @14,45 --name iron-chest
+  when have copper-cable >= 1400
+  carry copper-cable 1350 in @14,46 --name iron-chest
+  at +6m
+  when have steel-plate >= 1400
+  carry steel-plate 1350 in @14,45 --name iron-chest
+  when have copper-cable >= 1400
+  carry copper-cable 1350 in @14,46 --name iron-chest
+  at +6m
+  when have steel-plate >= 1400
+  carry steel-plate 1350 in @14,45 --name iron-chest
+  when have copper-cable >= 1400
+  carry copper-cable 1350 in @14,46 --name iron-chest
+  at +6m
+  when have steel-plate >= 1400
+  carry steel-plate 1350 in @14,45 --name iron-chest
+  when have copper-cable >= 1400
+  carry copper-cable 1350 in @14,46 --name iron-chest
+  at +6m
+  when have steel-plate >= 1400
+  carry steel-plate 1350 in @14,45 --name iron-chest
+  when have copper-cable >= 1400
+  carry copper-cable 1350 in @14,46 --name iron-chest
 ]
 [ # stone for the pad's concrete
   when have stone >= 700

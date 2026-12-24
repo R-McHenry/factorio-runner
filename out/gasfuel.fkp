@@ -1,0 +1,48 @@
+fkp 3 gasfuel
+inst m literal origin 4,51 rot 0 box 0,0,13,28
+cover power
+w 0 copper +power/p0 m/e35
+w 0 copper m/e31 m/e34
+w 0 copper m/e31 m/e36
+w 0 copper m/e32 m/e33
+w 0 copper m/e32 m/e34
+w 0 copper m/e34 m/e35
+w 0 copper m/e36 m/e37
+e +power/p0 medium-electric-pole 15,61 power=0
+e m/e1 chemical-plant 13,58 S recipe=solid-fuel-from-petroleum-gas
+e m/e2 inserter 13,60
+e m/e3 chemical-plant 14,66 S recipe=solid-fuel-from-petroleum-gas
+e m/e4 inserter 14,64 S
+e m/e5 pipe 5,73
+e m/e6 pipe 6,73
+e m/e7 pipe 7,73
+e m/e8 pipe 8,73
+e m/e9 pipe 9,73
+e m/e10 pipe 10,73
+e m/e11 pipe 11,73
+e m/e12 pipe 12,73
+e m/e13 pipe 13,73
+e m/e14 pipe 14,73
+e m/e15 pipe 15,73
+e m/e16 pipe 16,73
+e m/e17 pipe 17,73
+e m/e18 pipe 15,72
+e m/e19 pipe 15,71
+e m/e20 pipe 15,70
+e m/e21 pipe 15,69
+e m/e22 pipe 15,68
+e m/e23 pipe-to-ground 17,72 S
+e m/e24 pipe-to-ground 17,62
+e m/e25 pipe 17,61
+e m/e26 pipe 17,60
+e m/e27 pipe 16,60
+e m/e28 pipe 15,60
+e m/e29 pipe 14,60
+e m/e30 inserter 15,62 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":250}'
+e m/e31 medium-electric-pole 4,57
+e m/e32 medium-electric-pole 5,71
+e m/e33 medium-electric-pole 8,79
+e m/e34 medium-electric-pole 9,64
+e m/e35 medium-electric-pole 12,64
+e m/e36 medium-electric-pole 8,51
+e m/e37 medium-electric-pole 17,51
