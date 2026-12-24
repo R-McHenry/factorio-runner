@@ -227,19 +227,26 @@ MP, EF = "medium-electric-pole", "electric-furnace"
 def side(l, kind, c, din, dout, hin, hout, *goods, d=None, **a):
     """A machine beside the hub with a hand in (only its goods) and a hand out."""
     l.put(kind, *c, d, **a); l.put(IN, *hin, din, **filt(*goods)); l.put(IN, *hout, dout)
-l = Lay("orba")      # science first: one collector, a crusher for coal and one for ice, the pack assembler, two panels
+POLES = lambda *P: [l.put(MP, *q) for q in P]
+ring = {(q, r) for q in range(-5, 5) for r in range(-5, 5) if not (-4 <= q <= 3 and -4 <= r <= 3)}
+STG, seen = [], set(ring)
+def stage(first=()):
+    """The cells a platform stage adds; the collectors' front row stays open space."""
+    C = (set(WORLD) | set(first)) - seen - {(q, -8) for q in (-4, -3, -2, 1, 2, 3)}; seen.update(C); STG.append(sorted(C, key=lambda c: abs(c[0]) + abs(c[1])))
+l = Lay("orbg")      # guns first: magazines made beside the hub, four guns fed out of it
+side(l, A2, (-7, 1), "E", "W", (-5, 0), (-5, 1), "iron-plate", recipe="firearm-magazine")
+for q, h, s in (((6, 4), (4, 3), "W"), ((-6, 4), (-5, 3), "E"), ((0, -6), (0, -5), "S"), ((1, 6), (1, 4), "N")): l.put("gun-turret", *q); l.put(IN, *h, s, **filt("firearm-magazine"))
+l.put("solar-panel", -6, 7); POLES((-5, 2), (-2, 4), (4, 4), (-1, -5), (-5, -1)); l.save(); stage(ring); STG[0] = sorted(ring, key=lambda c: abs(c[0]) + abs(c[1])) + STG[0]
+l = Lay("orba")      # science: one collector, a crusher for coal and one for ice, the pack assembler
 l.put("asteroid-collector", -3, -7, "N"); l.put(IN, -3, -5, "N")
 side(l, "crusher", (6, -3), "W", "E", (4, -4), (4, -3), "carbonic-asteroid-chunk", d="E", recipe="carbonic-asteroid-crushing"); side(l, "crusher", (6, -1), "W", "E", (4, -2), (4, -1), "oxide-asteroid-chunk", d="E", recipe="oxide-asteroid-crushing")
 side(l, A2, (-7, -3), "E", "W", (-5, -3), (-5, -2), "ice", "carbon", "iron-plate", recipe="space-science-pack")
-for q in (3, -6): l.put("solar-panel", q, 6)
-for q in ((-1, -5), (4, 0), (-5, -1), (-2, 4), (3, 4), (4, -5)): l.put(MP, *q)
-l.save(); CA = set(WORLD)
-l = Lay("orbb")      # then what keeps it alive: metal to plates to magazines, four guns fed out of the hub
+l.put("solar-panel", 3, 6); POLES((4, 0), (4, -5)); l.save(); stage()
+l = Lay("orbb")      # metal to plates
 l.put("asteroid-collector", 2, -7, "N"); l.put(IN, 2, -5, "N"); side(l, "crusher", (6, 2), "W", "E", (4, 1), (4, 2), "metallic-asteroid-chunk", d="E", recipe="metallic-asteroid-crushing")
-side(l, EF, (-3, 6), "N", "S", (-4, 4), (-3, 4), "iron-ore"); side(l, A2, (-7, 1), "E", "W", (-5, 0), (-5, 1), "iron-plate", recipe="firearm-magazine")
-for q, h, s in (((6, 4), (4, 3), "W"), ((-6, 4), (-5, 3), "E"), ((0, -6), (0, -5), "S"), ((1, 6), (1, 4), "N")): l.put("gun-turret", *q); l.put(IN, *h, s, **filt("firearm-magazine"))
-l.put("solar-panel", 6, 6); l.put(MP, 4, 4); l.put(MP, -5, 2); l.save()
-ring = {(q, r) for q in range(-5, 5) for r in range(-5, 5) if not (-4 <= q <= 3 and -4 <= r <= 3)}
-for nm, C in (("floora", CA | ring), ("floorb", set(WORLD) | ring)):
-    cs = sorted(C - {(q, -8) for q in (-4, -3, -2, 1, 2, 3)}, key=lambda c: abs(c[0]) + abs(c[1]))
-    open(os.path.join(HERE, "lua", nm + ".lua"), "w").write("-- written by make.py: floor ordered again wherever a rock broke it, nearest the hub first; and what was broken off it is ordered by its own ghost\nlocal C={" + ",".join("{%d,%d}" % c for c in cs) + "}\nfor _,p in pairs(game.forces.player.platforms) do if p.hub then local s,n=p.surface,0 for _,c in pairs(C) do local q={c[1]+0.5,c[2]+0.5} if s.get_tile(c[1],c[2]).name~=\"space-platform-foundation\" and s.count_entities_filtered{name=\"tile-ghost\",position=q}==0 then s.create_entity{name=\"tile-ghost\",inner_name=\"space-platform-foundation\",position=q,force=\"player\"} n=n+1 end end rcon.print(n..\" floor ordered of \"..#C) end end\n")
+side(l, EF, (-3, 6), "N", "S", (-4, 4), (-3, 4), "iron-ore"); l.put("solar-panel", 6, 7); l.save(); stage()
+l = Lay("orbc")      # power for all of it
+for q in (-4, 0, 3, 7): l.put("solar-panel", q, 10 if q in (-4, 7) else 9)
+POLES((-2, 9), (5, 9)); l.save(); stage()
+L = "local STG={" + ",".join("{" + ",".join("{%d,%d}" % c for c in C) + "}" for C in STG) + "}\n"
+s = open(os.path.join(HERE, "supply.lua.in")).read(); open(os.path.join(HERE, "lua", "supply.lua"), "w").write(L + s)
