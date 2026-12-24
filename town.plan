@@ -3,6 +3,7 @@ from metal
 paste out/raft_carbon.fkp @0,0 ghosts force on platform-1
 game --file lua/ask.lua hub=raft
 research repair-pack military-2
+paste out/pad3.fkp @0,0 ghosts force
 decon -8,-27,-6,-25      # the light oil's cracker: gas is what there is too much of
 [ decon 19,-27,21,-25      # full of gas, it stopped the refineries, and with them the light oil and the rockets' fuel: taken down and set again it is empty
   at +40s

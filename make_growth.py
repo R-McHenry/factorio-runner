@@ -10,6 +10,7 @@ for x, chunk, product, n in ((-3, "metallic-asteroid-chunk", "iron-ore", 60), (0
 f7.put("c", "inserter", 4, 3, "W", only_("iron-plate") + " " + when("firearm-magazine", "<", 1800))
 for x in (-4, -1, 2): f7.put("c", "inserter", x, 4, None, only_("iron-ore") + " " + when("iron-plate", "<", 60))
 save(f7.layout(), "raft_carbon")
+p3 = Draw("d_"); p3.put("pad3", "cargo-landing-pad", 40, -38, attrs=asks_attr({"space-science-pack": 4000, "iron-ore": 200, "ice": 230, "iron-plate": 140, "space-platform-foundation": 8, "refined-concrete": 51})); save(p3.layout(), "pad3")      # the pad takes the ore and ice that hold the hub's slots
 R_ = world("raft"); TANK = {k for k, e in R_.entities.items() if e.name == "storage-tank" and (20, -26) in {tuple(c) for c in R_.cells(CAT, e)}}; assert len(TANK) == 1; save(only(R_, TANK), "gas_tank")
 base5 = {"iron-plate": 60, "steel-plate": 60, "iron-gear-wheel": 40, "electronic-circuit": 40, "pipe": 40, "stone-brick": 20, "steel-chest": 10, "advanced-circuit": 10, "assembling-machine-1": 4}
 def job(h, side, item, n, asks, base, machine="assembling-machine-2"):
@@ -24,7 +25,7 @@ TOWN = ("town_poles_a", "town_poles_b", "town", "town_well", "town_pad")
 haves = " and ".join(f"have {k} >= {v}" for k, v in G2.items() if k not in ("logistic-robot", "construction-robot"))
 plan = (["# Stage 9 (written by make_growth.py): a wide tour for tungsten, the raft's second trip, the town on Vulcanus.", "from metal",
  "paste out/raft_carbon.fkp @0,0 ghosts force on platform-1", "game --file lua/ask.lua hub=raft",
- "research repair-pack military-2",
+ "research repair-pack military-2", "paste out/pad3.fkp @0,0 ghosts force",
  "decon -8,-27,-6,-25      # the light oil's cracker: gas is what there is too much of",
  "[ decon 19,-27,21,-25      # full of gas, it stopped the refineries, and with them the light oil and the rockets' fuel: taken down and set again it is empty", "  at +40s", "  paste out/gas_tank.fkp @0,0 ghosts", "]",
  "[ at +5s"] + job(7, "W", "electric-furnace", 2, {"advanced-circuit": 10, "stone-brick": 20}, A7) + job(7, "W", "cargo-landing-pad", 1, {"processing-unit": 10, "concrete": 200}, A7) + \
