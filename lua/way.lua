@@ -1,0 +1,3 @@
+-- what the ships' hubs wait for: wished, held, on the way. ARGS name=SHIP
+for _, p in pairs(game.forces.player.platforms) do if p.name == ARGS.kv.name then for _, pt in pairs(p.hub.get_logistic_point()) do rcon.print("mode " .. pt.mode .. " coming " .. serpent.line(pt.targeted_items_deliver) .. " leaving " .. serpent.line(pt.targeted_items_pickup)) for _, f in pairs(pt.filters or {}) do if f.name:find("engine") or f.name:find("maga") then rcon.print(serpent.line(f)) end end end end end
+for _, e in pairs(game.surfaces.nauvis.find_entities_filtered{name = "rocket-silo"}) do rcon.print("rocket " .. tostring(e.rocket) .. " trans " .. tostring(e.use_transitional_requests) .. " auto " .. tostring(e.send_to_orbit_automated_mode)) end
