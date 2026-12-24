@@ -572,7 +572,7 @@ for x in (42, 50, 58):
     o.add("pipe-to-ground", x - 1, 74, "N"); o.add("pipe-to-ground", x - 1, 77, "S")                 # steam, under the heavy oil
     o.line("pipe", x, 83, x, 84); o.add("pipe", x - 2, 83)
 o.pole(39, 82)
-o.line("pipe", 41, 73, 64, 73)                                                                       # steam off the column at 65
+o.line("pipe", 41, 73, 51, 73); o.add("pipe-to-ground", 52, 73, "W"); o.add("pipe-to-ground", 56, 73, "E"); o.line("pipe", 57, 73, 64, 73)                                                                     # steam off the column at 65
 o.line("pipe", 43, 76, 59, 76); o.add("pipe-to-ground", 60, 76, "W"); o.add("pipe-to-ground", 62, 76, "E"); o.line("pipe", 63, 76, 63, 86); o.line("pipe", 61, 86, 62, 86)      # heavy oil round to the top
 for a, z in ((55, 49), (47, 41)): o.add("pipe-to-ground", a, 83, "E"); o.add("pipe-to-ground", z, 83, "W")      # gas along y 83
 o.add("pipe", 39, 83); o.add("pipe-to-ground", 39, 84, "N"); o.add("pipe-to-ground", 39, 88, "S"); o.line("pipe", 39, 89, 41, 89); o.add("pipe-to-ground", 41, 90, "N"); o.add("pipe-to-ground", 41, 98, "S"); o.line("pipe", 41, 99, 42, 99)
@@ -661,3 +661,13 @@ site.free(144, 74, 158, 89); c = site.layer("calc6")      # the rich core of the
 for y in (76, 81, 86): c.add("big-mining-drill", 156, y, "E")
 for y in (81, 86): c.add("big-mining-drill", 146, y, "W")
 c.pole(151, 78); c.pole(151, 84); c.pole(152, 89); c.write()
+site.free(-32, 57, -18, 79); site.free(-49, 74, -34, 79); site.free(-16, 81, -12, 85); c = site.layer("coal6")      # what is left of the coal: between the old column at -33 and the crackers, under the first row, and beside the road
+for y in (59, 64, 69, 74): c.add("big-mining-drill", -30, y, "W")
+for y in (64, 69, 74): c.add("big-mining-drill", -21, y, "W")
+c.belt([(-33, 58), (-33, 65)]); c.belt([(-24, 62), (-24, 79)])
+for x in (-46, -41, -36): c.add("big-mining-drill", x, 76, "N")
+c.add("big-mining-drill", -14, 83, "N")
+for y in (61, 67, 72, 77): c.pole(-26, y)
+c.pole(-18, 61); c.write()
+c = site.layer("coal6p"); c.pole(-34, 67); c.pole(-17, 86); c.write()
+c = site.layer("lightlink"); print("    light", pipehop(c, (42, 92), (29, 64))); c.write()      # the new block's light oil to the fuel plants of the old one

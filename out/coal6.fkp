@@ -1,0 +1,49 @@
+fkp 3 coal6
+e coal61 big-mining-drill -30,59 W
+e coal62 big-mining-drill -30,64 W
+e coal63 big-mining-drill -30,69 W
+e coal64 big-mining-drill -30,74 W
+e coal65 big-mining-drill -21,64 W
+e coal66 big-mining-drill -21,69 W
+e coal67 big-mining-drill -21,74 W
+e coal68 transport-belt -33,58 S
+e coal69 transport-belt -33,59 S
+e coal610 transport-belt -33,60 S
+e coal611 transport-belt -33,61 S
+e coal612 transport-belt -33,62 S
+e coal613 transport-belt -33,63 S
+e coal614 transport-belt -33,64 S
+e coal615 transport-belt -33,65 S
+e coal616 transport-belt -24,62 S
+e coal617 transport-belt -24,63 S
+e coal618 transport-belt -24,64 S
+e coal619 transport-belt -24,65 S
+e coal620 transport-belt -24,66 S
+e coal621 transport-belt -24,67 S
+e coal622 transport-belt -24,68 S
+e coal623 transport-belt -24,69 S
+e coal624 transport-belt -24,70 S
+e coal625 transport-belt -24,71 S
+e coal626 transport-belt -24,72 S
+e coal627 transport-belt -24,73 S
+e coal628 transport-belt -24,74 S
+e coal629 transport-belt -24,75 S
+e coal630 transport-belt -24,76 S
+e coal631 transport-belt -24,77 S
+e coal632 transport-belt -24,78 S
+e coal633 transport-belt -24,79 S
+e coal634 big-mining-drill -46,76
+e coal635 big-mining-drill -41,76
+e coal636 big-mining-drill -36,76
+e coal637 big-mining-drill -14,83
+e coal638 medium-electric-pole -26,61
+e coal639 medium-electric-pole -26,67
+e coal640 medium-electric-pole -26,72
+e coal641 medium-electric-pole -26,77
+e coal642 medium-electric-pole -18,61
+e c17 medium-electric-pole -16,64
+w 0 copper coal642 c17
+w 0 copper coal640 coal639
+w 0 copper coal641 coal640
+w 0 copper coal639 coal638
+w 0 copper coal642 coal638

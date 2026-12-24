@@ -1,0 +1,15 @@
+fkp 3 coal6p
+e coal6p1 medium-electric-pole -34,67
+e coal6p2 medium-electric-pole -17,86
+e qchip27 medium-electric-pole -11,84
+e coal384 medium-electric-pole -19,91
+e coal451 medium-electric-pole -40,72
+e coal452 medium-electric-pole -35,63
+e coal453 medium-electric-pole -35,70
+e coal55 medium-electric-pole -20,86
+w 0 copper coal6p2 coal55
+w 0 copper coal6p1 coal453
+w 0 copper coal6p1 coal452
+w 0 copper coal6p2 coal384
+w 0 copper coal6p2 qchip27
+w 0 copper coal6p1 coal451
