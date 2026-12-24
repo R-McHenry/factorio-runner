@@ -83,11 +83,11 @@ class Game:
         nm=',name={'+','.join(f"'{n}'" for n in names)+'}' if names else ''
         return g.lua(f"local n=0 for _,e in pairs(s.find_entities_filtered{{area={{{{{x0},{y0}}},{{{x1+1},{y1+1}}}}},force=f{nm}}}) do if e.type=='entity-ghost' then e.destroy() else if e.order_deconstruction(f) then n=n+1 end end end rcon.print(n)")
     def recipe(g,x,y,r): return g.lua(f"local e=s.find_entities_filtered{{position={{{x}+0.5,{y}+0.5}},type={{'assembling-machine','furnace'}}}}[1] e.set_recipe('{r}') rcon.print(e.name)")
-    def carry(g,item,n,x,y,way='in',inv=None):
+    def carry(g,item,n,x,y,way='in',inv=None,slot=None):
         """a robot brings items into what stands on the tile, or takes them out: the game's own item request"""
         code=open(ROOT+'/fk/game/lua/carry.lua').read(); code='\n'.join(l for l in code.split('\n') if not l.strip().startswith('--'))
         q=lambda v:'nil' if v is None else f"'{v}'" if isinstance(v,str) else str(v)
-        for k,v in dict(SURFACE='nauvis',FORCE='player',ITEM=item,N=n,WAY=way,X=x,Y=y,NAME=None,INV=inv,SLOT=None).items(): code=code.replace(f'@{k}@',q(v))
+        for k,v in dict(SURFACE='nauvis',FORCE='player',ITEM=item,N=n,WAY=way,X=x,Y=y,NAME=None,INV=inv,SLOT=slot).items(): code=code.replace(f'@{k}@',q(v))
         return json.loads(g.lua(code))
     def research(g,*t): g.lua("".join(f"f.add_research('{x}') " for x in t))
     def queue(g): return g.js("local q={} for _,t in pairs(f.research_queue) do q[#q+1]=t.name end rcon.print(helpers.table_to_json({q=q,p=f.research_progress}))")

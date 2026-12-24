@@ -1,7 +1,7 @@
 """The workshop: a few assemblers fed by hand (item requests carried by construction robots), each with a hand into a provider chest."""
 from game import *
 class Shop:
-    def __init__(s,g,places): s.g=g; s.p=list(places); s.job={}; s.pull=[]
+    def __init__(s,g,places): s.g=g; s.p=list(places); s.job={}; s.pull=[]; s.fix={}; s.raws=RAWS   # fix: recipe -> the machines (numbers in p) that alone can make it
     def state(s):
         t=';'.join(f'{x+1.5},{y+1.5}' for x,y in s.p)
         return s.g.js(f"local o={{}} for x,y in ('{t};'):gmatch('([^,;]+),([^,;]+);') do local e=s.find_entities_filtered{{position={{tonumber(x),tonumber(y)}},type='assembling-machine',force=f}}[1] "
@@ -24,9 +24,10 @@ class Shop:
             k=min(have.get(i,0),n); have[i]=have.get(i,0)-k; n-=k
             if n<=0: return
             r=REC.get(i)
-            if not r or i in RAWS: lack[i]=lack.get(i,0)+n; return
+            if not r or i in s.raws: lack[i]=lack.get(i,0)+n; return
             y=sum(o[1] for o in r['o'] if o[0]==i); c=int(-(-n//y))
-            for a,m,_ in r['i']: need(a,m*c,depth+1)
+            for a,m,z in r['i']:
+                if z=='item': need(a,m*c,depth+1)
             jobs[i]=jobs.get(i,0)+c
             if i in order: order.remove(i)
             order.append(i)
@@ -41,13 +42,13 @@ class Shop:
         off=set(g.lua("local o='' for _,n in pairs{"+','.join("'"+r+"'" for r,_ in jobs)+"} do if f.recipes[n] and not f.recipes[n].enabled then o=o..n..' ' end end rcon.print(o)").split()) if jobs else set()
         if off: g.say('  not known yet:',off)
         no|=off
-        def dead(r): return r in no or any(dead(a) for a,_,_ in REC[r]['i'] if a in dict(jobs) or a in no)
+        def dead(r): return r in no or any(dead(a) for a,_,z in REC[r]['i'] if z=='item' and (a in dict(jobs) or a in no))
         gone=[r for r,_ in jobs if dead(r)]
         if lack or gone: g.say('  shop lacks',lack,'so not made: '+str(gone) if gone else 'waits for it')
         jobs=[j for j in jobs if j[0] not in gone]
         todo=[]
         for r,c in jobs:
-            m=min([200]+[STACK.get(a,50)//k for a,k,_ in REC[r]['i']]+[max(1,STACK.get(r,50)//int(REC[r]['o'][0][1]))]); m=max(1,min(m,max(5,-(-c//max(1,len(s.p)//2)))))
+            m=min([200]+[STACK.get(a,50)//k for a,k,z in REC[r]['i'] if z=='item']+[max(1,STACK.get(r,50)//int(REC[r]['o'][0][1]))]); m=max(1,min(m,max(5,-(-c//max(1,len(s.p)//2)))))
             while c>0: todo.append((r,min(c,m))); c-=m
         run={}
         while todo or run:
@@ -59,17 +60,18 @@ class Shop:
             for k in range(len(s.p)):
                 if k in run or not S[k] or S[k]['o'] or S[k]['c'] or S[k]['i'] or S[k]['p']: continue
                 for j,(r,c) in enumerate(todo):
-                    if all(st.get(a,0)>=m*c for a,m,_ in REC[r]['i']):
+                    if (k in s.fix[r] if r in s.fix else not any(k in v for v in s.fix.values())) and all(st.get(a,0)>=m*c for a,m,z in REC[r]['i'] if z=='item'):
                         x,y=s.p[k]
                         if S[k]['r']!=r: g.recipe(x+1,y+1,r)
-                        for a,m,_ in REC[r]['i']:
+                        for a,m,z in REC[r]['i']:
+                            if z!='item': continue
                             z=g.carry(a,int(m*c),x+1,y+1); st[a]=st.get(a,0)-m*c
                             if not z.get('ok') or z['asked']<m*c: g.say('  carry',r,a,m*c,z)
                         run[k]=(r,c,S[k]['f']); todo.pop(j); break
             g.run(tick); t+=tick
             if idle: idle()
             if t>limit:
-                g.say('  shop out of time; left',todo[:8],run,{a:st.get(a,0) for r,c in todo[:3] for a,_,_ in REC[r]['i']}); return False
+                g.say('  shop out of time; left',todo[:8],run,{a:st.get(a,0) for r,c in todo[:3] for a,_,z in REC[r]['i'] if z=='item'}); return False
         g.run(4); return True
 MINED={'iron-plate','copper-plate','stone','coal'}
 RAWS={'iron-plate','copper-plate','stone','coal','steel-plate','stone-brick','iron-ore','copper-ore','wood','plastic-bar','sulfur','advanced-circuit','battery','electric-engine-unit','processing-unit'}
@@ -117,7 +119,7 @@ class Study:
         t=';'.join(n for n in s.names if all(u.split('-science')[0] in s.packs for u in TECH[n]['u']))
         s.g.lua(f"local q=#f.research_queue for n in ('{t};'):gmatch('([^;]+);') do if q>=7 then break end local t=f.technologies[n] if t and not t.researched then local dup=false for _,k in pairs(f.research_queue) do if k.name==n then dup=true end end if not dup and f.add_research(n) then q=#f.research_queue end end end")
 BLUE="advanced-oil-processing lubricant electric-engine robotics construction-robotics processing-unit low-density-structure advanced-material-processing-2 rocket-fuel logistic-robotics worker-robots-speed-2 rocket-silo".split()
-PATH="logistic-science-pack fast-inserter steel-processing logistics military gun-turret stone-wall automation-2 electric-energy-distribution-1 engine advanced-material-processing fluid-handling oil-gathering military-2 oil-processing sulfur-processing plastics advanced-circuit chemical-science-pack research-speed-1 military-science-pack battery physical-projectile-damage-1 weapon-shooting-speed-1 flammables logistics-2 concrete modules research-speed-2 laser processing-unit advanced-oil-processing low-density-structure advanced-material-processing-2 lubricant laser-turret rocket-fuel electric-engine robotics construction-robotics worker-robots-speed-2 logistic-robotics rocket-silo repair-pack radar solar-energy electric-energy-accumulators physical-projectile-damage-2 weapon-shooting-speed-2 efficiency-module mining-productivity-1".split()
+PATH="military-3 physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 logistic-science-pack fast-inserter steel-processing logistics military gun-turret stone-wall automation-2 electric-energy-distribution-1 engine advanced-material-processing fluid-handling oil-gathering military-2 oil-processing sulfur-processing plastics advanced-circuit chemical-science-pack research-speed-1 military-science-pack battery physical-projectile-damage-1 weapon-shooting-speed-1 flammables logistics-2 concrete modules research-speed-2 laser processing-unit advanced-oil-processing low-density-structure advanced-material-processing-2 lubricant laser-turret rocket-fuel electric-engine robotics construction-robotics worker-robots-speed-2 logistic-robotics rocket-silo repair-pack radar solar-energy electric-energy-accumulators physical-projectile-damage-2 weapon-shooting-speed-2 efficiency-module mining-productivity-1 research-speed-3 mining-productivity-2 electric-energy-distribution-2 research-speed-4 landfill uranium-mining nuclear-power".split()
 
 def ammo(g,shop,guns,least=10,item='firearm-magazine',idle=None):
     """robots fill every turret that holds fewer than `least` magazines; the workshop makes what is missing"""
@@ -131,3 +133,24 @@ def ammo(g,shop,guns,least=10,item='firearm-magazine',idle=None):
     return len(low)
 def losses(g):
     return int(g.lua("local n=0 for k,v in pairs(f.get_kill_count_statistics('nauvis').output_counts) do n=n+v end rcon.print(n)"))
+
+def wet(shop,WETP):
+    """the wet workshop joins the benches: its machines stand by a pipe and keep their recipes"""
+    shop.raws=RAWS-{'electric-engine-unit'}
+    for r,ps in WETP.items():
+        shop.fix[r]=[]
+        for p in ps: shop.p.append(p); shop.fix[r].append(len(shop.p)-1)
+    shop.raws=shop.raws|{'engine-unit','low-density-structure'}
+    return shop
+def load(g,x,y,items,idle=None,wait=900):
+    """fill a chest with a load, each kind in slots of its own; waits until it lies there"""
+    k=0
+    for i,n in items.items():
+        while n>0:
+            m=min(n,STACK[i]); g.carry(i,m,x,y,slot=k); k+=1; n-=m
+    t=0
+    while t<wait:
+        g.run(5); t+=5; idle and idle()
+        a=g.js(f"local e=s.find_entities_filtered{{position={{{x}+0.5,{y}+0.5}},type={{'container','logistic-container'}}}}[1] local o={{}} for _,q in pairs(e.get_inventory(1).get_contents()) do o[q.name]=q.count end rcon.print(helpers.table_to_json({{c=o}}))")['c'] or {}
+        if g.lua(f"rcon.print(#s.find_entities_filtered{{type='item-request-proxy',position={{{x}+0.5,{y}+0.5}}}})")=='0': return True
+    return False

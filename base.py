@@ -420,3 +420,16 @@ def orechest():
     w.begin('orechest'); w.ins(8,76,N); w.put('iron-chest',8,75,bar=3); PULL.append((8,75,'iron-ore'))
 S11=[lambda:(orechest(),w.poles(SP)),lambda:stands('guns3',RING3)]
 PRE.append(S11)
+
+BIG=[(48,-16),(48,-12)]
+def bigs():
+    """two assemblers fed from a chest, for the pieces no hand request can hold: a silo, a starter pack"""
+    w.begin('bigs')
+    for x,y in BIG:
+        w.put('assembling-machine-2',x,y); w.ins(x-1,y+1,E,'fast-inserter'); w.put('iron-chest',x-2,y+1); w.ins(x+3,y+1,E); w.put('passive-provider-chest',x+4,y+1)
+def fix1():
+    '''two poles that join what stood dark: the acid plant's corner and the first lab'''
+    w.begin('fix1'); w.put(SP,224,18); w.put(SP,*LABPOLE)
+LABPOLE=(52,46)
+S12=[lambda:(bigs(),w.poles(SP)),fix1]
+PRE.append(S12)
