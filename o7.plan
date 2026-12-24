@@ -1,6 +1,6 @@
 # O7: the guards, and oil
 from o6
-[ cut @-40,60 transport-belt @-43,61 medium-electric-pole red      # the tile that counts a whole ring now speaks to its guard only
+[ cut @-40,60 transport-belt @-37,61 medium-electric-pole red      # the tile that counts a whole ring now speaks to its guard only
   cut @54,20 transport-belt @57,20 medium-electric-pole red
   cut @-57,21 transport-belt @-60,21 medium-electric-pole red
   cut @-57,21 transport-belt @-54,21 medium-electric-pole red

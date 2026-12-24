@@ -12,7 +12,7 @@ B.pole(BW - 3, 84); B.pole(BW + 3, 88)
 for x in (-48, -41, -34, -27, -20, -13): B.pole(x, 88)
 for x in (-34, -27, -20, -13): B.pole(x, BU - 2)
 B.pole(-6, 88)
-FE, CU, OF, OC = 380, 200, 210, 100
+FE, CU, OF, OC = 440, 200, 290, 100
 blo = ((0, BL), E, S)
 for x in (-48, -41, -34, -27, -20, -13): B.pole(x, BL + 3)
 for a in (-34, -27, -20, -13):
@@ -28,15 +28,15 @@ for p in (-48, -41, -34, -27, -20, -13): f3(blo, p, "iron-ore", "iron-plate", FE
 f3(bwo, 77, "iron-plate", "steel-plate", 100); [B.furnace(bwo, u, "iron-plate", "steel-plate", 100, kind="fast-inserter") for u in (71, 73)]
 for p in (49, 56, 63): f3(beo, p, "copper-ore", "copper-plate", CU)
 B.furnace(beo, 45, "stone", "stone-brick", 50)
-CABLE, CIRC, GEAR = 170, 110, 110
+CABLE, CIRC, GEAR = 150, 100, 100
 def outer(u, rec, lim, n, fast=False, **k): B.asm(bwo, u, rec, limit=lim, tag=f"{rec}{n}", second=True, kind="fast-inserter" if fast else "inserter", **k)
-outer(68, "iron-gear-wheel", GEAR, 1, True); outer(65, "pipe", 90, 1, True); outer(61, "iron-gear-wheel", GEAR, 2, True); outer(58, "iron-gear-wheel", GEAR, 3, True)
-for i, u in enumerate((54, 51, 47, 44, 40, 37)): outer(u, "engine-unit", 80, i + 1)
+outer(68, "iron-gear-wheel", GEAR, 1, True); outer(65, "pipe", 70, 1, True); outer(61, "iron-gear-wheel", GEAR, 2, True); outer(58, "iron-gear-wheel", GEAR, 3, True)
+for i, u in enumerate((54, 51, 47, 44, 40, 37)): outer(u, "engine-unit", 60, i + 1)
 # inside: circuits below the copper furnaces, on the way south; red circuits in the north
 def inner(u, rec, lim, n, fast=False, **k): B.asm(bei, u, rec, limit=lim, tag=f"{rec}{n}", second=True, kind="fast-inserter" if fast else "inserter", **k)
 for i, (c, e) in enumerate(((51, 54), (58, 61), (65, 68), (72, 75))): inner(c, "copper-cable", CABLE, i + 1, True); inner(e, "electronic-circuit", CIRC, i + 1, True)
 inner(-12, "copper-cable", CABLE, 5, True)
-for i, u in enumerate((-9, -5, -2, 2, 5)): inner(u, "advanced-circuit", 90, i + 1)
+for i, u in enumerate((-9, -5, -2, 2, 5)): inner(u, "advanced-circuit", 70, i + 1)
 for i, u in enumerate((33, 30, 26, 23)): B.asm(bwo, u, "chemical-science-pack", limit=16, tag=f"blue{i+1}", second=True)
 inner(19, "chemical-science-pack", 16, 5)
 # the second mall, both sides of the north
@@ -44,7 +44,7 @@ def mallw(u, rec, stock, ring=None, **k): B.asm(bwo, u, rec, limit=ring, stock=s
 def malle(u, rec, stock, ring=None, **k): B.asm(beo, u, rec, limit=ring, stock=stock, second=True, **k)
 mallw(-12, "chemical-plant", 4); mallw(-9, "pumpjack", 3); mallw(-5, "oil-refinery", 2); mallw(-2, "steel-furnace", 30); mallw(2, "assembling-machine-2", 20); mallw(5, "gun-turret", 40)
 mallw(9, "firearm-magazine", 400, ring=16); mallw(12, "fast-transport-belt", 200, kind="fast-inserter"); mallw(16, "storage-tank", 4); mallw(19, "stone-wall", 100)
-malle(-2, "pipe-to-ground", 40); malle(2, "pipe", 200, tag="pipes"); malle(5, "radar", 3); malle(9, "decider-combinator", 4); malle(12, "steel-chest", 20); malle(16, "constant-combinator", 4); malle(19, "big-electric-pole", 20)
+malle(-2, "pipe-to-ground", 40); malle(2, "pipe", 200, tag="pipes"); malle(5, "radar", 3); malle(9, "underground-belt", 20); malle(12, "steel-chest", 20); malle(16, "splitter", 10); malle(19, "big-electric-pole", 20)
 for gx, ys, d in ((BE + 6, range(-3, 22), 1), (BW - 6, range(-13, 24), -1)):
     for y in ys: L.put("transport-belt", gx, y, "S", tag="blue.goods")
     for y in list(ys)[-3:]:
@@ -52,7 +52,7 @@ for gx, ys, d in ((BE + 6, range(-3, 22), 1), (BW - 6, range(-13, 24), -1)):
 B.pole(BW - 7, 20)
 # what robots bring, on the pole rows
 B.ask(beo, 14, "assembling-machine-1", 5, 5); B.ask(beo, 7, "transport-belt", 50, 24)
-B.guard(-56, 22)
+if GUARD: B.guard(-56, 22); B.dense.update({"iron-ore": 17, "iron-plate": 14, "copper-ore": 6, "copper-plate": 6, "copper-cable": 6, "electronic-circuit": 4, "iron-gear-wheel": 4})
 # coal and stone from the black ring; blue packs over to the core's labs
 for y in (85, 86): B.hand(-6, y, "E", "fast-inserter", items=["coal"], limit=("coal", 110), tag="link")
 B.hand(-6, 87, "E", "fast-inserter", items=["stone"], limit=("stone", 60), tag="link")

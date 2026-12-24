@@ -118,7 +118,7 @@ class Lay:
             if seg((i + 2) % n) != seg(i):                 # near a stretch's end it would never see what it puts down: it reads the next one
                 g = seg((i + 2) % n); i = next(j % n for j in range(i, i + K) if seg(j % n) == g)
             if tile(i): i = i - 1 if seg(i - 1) == seg(i) else i + 1
-            cc = dict(e["a"]["circuit_condition"]); item = cc["first_signal"]["name"]; cc["constant"] = max(1, round(cc["constant"] * K / n)); dens[item] = max(dens[item], cc["constant"])
+            cc = dict(e["a"]["circuit_condition"]); item = cc["first_signal"]["name"]; cc["constant"] = ring.dense.get(item) or max(1, round(cc["constant"] * K / n)); dens[item] = max(dens[item], cc["constant"])
             e["a"]["circuit_condition"] = cc; used.add(seg(i)); s.w.append(f"w 0 green {k} {key[i]}")
         if getattr(ring, "dec", None):
             s.e[ring.con]["a"]["sections"] = {"sections": [{"index": 1, "filters": [dict(f, type="item", count=-ring.limits[f["name"]]) for f in filt(sorted(ring.limits))]}]}
@@ -153,7 +153,7 @@ class Lay:
         return collections.Counter(s.e[k]["name"] for k in keep)
 
 class Ring:
-    def __init__(s, lay, name, belt="transport-belt"): s.l, s.name, s.belt, s.n, s.limits = lay, name, belt, 0, {}; s.path = []
+    def __init__(s, lay, name, belt="transport-belt"): s.l, s.name, s.belt, s.n, s.limits, s.dense = lay, name, belt, 0, {}, {}; s.path = []
     def run(s, pts, reader=None, tag="belt", close=True):
         """Belts through the corner points, back to the first."""
         cells = []; q = pts + ([pts[0]] if close else [])
@@ -197,6 +197,9 @@ class Ring:
     def ask(s, side, u, item, count, limit, tag="ask", kind="fast-inserter", chest="requester-chest"):
         out, inn = s.dirs(side); s.l.put(chest, *s.place(side, u, 2), tag=f"{s.name}.{tag}", request_filters={"sections": [{"index": 1, "filters": [dict(f, count=count) for f in filt([item])]}]})
         s.hand(*s.place(side, u, 1), out, kind, limit=(item, limit), tag=tag)
+    def tap(s, side, u, item, stock, tag="tap", chest="passive-provider-chest", over=None):
+        """Off the ring into the robots' stock while that holds fewer than `stock`: a hand and a chest, for a pole row."""
+        out, inn = s.dirs(side); s.l.put(chest, *s.place(side, u, 2), tag=f"{s.name}.{tag}"); s.hand(*s.place(side, u, 1), inn, "inserter", items=[item], stock=(item, stock), tag=tag)
     def labs(s, side, u, n=3, tag="labs", kind="inserter"):
         out, inn = s.dirs(side)
         for i in range(n):

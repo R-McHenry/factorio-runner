@@ -7,4 +7,4 @@ if __name__ == "__main__":
     from fk.api import read_terrain
     g = read_terrain(HERE + "/ground.txt"); L.wire_up(); [L.even(r) for r in (R, K, B)]; L.powered(); L.check(g.blocking());
     L.write("base_noask", lambda k, e: not k.startswith("blue.ask"))
-    print(dict(L.write(sys.argv[1] if len(sys.argv) > 1 else "base")))
+    print(dict(L.write("base")))

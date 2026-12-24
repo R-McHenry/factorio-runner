@@ -1,7 +1,6 @@
-# O3: steel, medium poles and fast inserters on the core ring
+# O3: steel, poles, fast inserters and the first guard on the core ring
 from o2
 [ decon -26,73,-16,74
-  decon -15,73,-15,74
   decon -31,73,-28,74
   decon -33,76,-33,77
   at +20s
@@ -9,9 +8,17 @@ from o2
   paste out/m_iron-stick.fkp @0,0 ghosts
   paste out/m_medium-electric-pole.fkp @0,0 ghosts
   paste out/m_fast-inserter.fkp @0,0 ghosts
-  at +8m
+  when research circuit-network
+  paste out/m_decider-combinator.fkp @0,0 ghosts
+  paste out/m_constant-combinator.fkp @0,0 ghosts
+  when have decider-combinator >= 1 and have constant-combinator >= 1
+  g: paste out/core_g.fkp @0,0 ghosts
+  when research advanced-material-processing
+  decon -32,58,-30,60
+  at +10s
+  paste out/m_steel-furnace.fkp @0,0 ghosts
   save o3
   stop
 ]
-on keep repeat 1m when alert no-research do research electric-energy-distribution-1 advanced-material-processing automation-2 logistics-2 engine fluid-handling military military-2 oil-gathering
-end +40m
+on keep repeat 1m when alert no-research do research electric-energy-distribution-1 circuit-network advanced-material-processing automation-2 logistics-2
+end +45m
