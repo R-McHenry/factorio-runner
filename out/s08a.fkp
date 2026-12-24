@@ -2756,8 +2756,8 @@ e kb_n/m/m assembling-machine-1 24,39 recipe=splitter
 e kb_s/m/m assembling-machine-1 24,45 recipe=underground-belt
 e kb_w/m/m assembling-machine-1 21,42 recipe=stone-furnace
 e kc/h/box storage-chest -24,3
-e kc/h/he inserter -23,3 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
-e kc/h/hn inserter -24,2 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"pipe","type":"item"}}'
+e kc/h/he inserter -23,3 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
+e kc/h/hn inserter -24,2 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"pipe","type":"item"}}'
 e kc/h/hs inserter -24,4 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
 e kc/h/hw inserter -25,3 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
 e kc_e/m/m assembling-machine-1 -21,3 recipe=pipe-to-ground
@@ -2767,10 +2767,10 @@ e kc_w/m/m assembling-machine-1 -27,3 recipe=long-handed-inserter
 e kd1/m/m burner-mining-drill 43,46 S fuel=coal resource=coal
 e kd2/m/m burner-mining-drill 45,50 fuel=coal resource=coal
 e kd/h/box storage-chest -26,-10
-e kd/h/he inserter -25,-10 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"firearm-magazine","type":"item"}}'
-e kd/h/hn inserter -26,-11 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"gun-turret","type":"item"}}'
+e kd/h/he inserter -25,-10 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e kd/h/hn inserter -26,-11 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"gun-turret","type":"item"}}'
 e kd/h/hs inserter -26,-9 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
-e kd/h/hw inserter -27,-10 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"chemical-plant","type":"item"}}'
+e kd/h/hw inserter -27,-10 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"chemical-plant","type":"item"}}'
 e kd_e/m/m assembling-machine-1 -23,-10 recipe=firearm-magazine
 e kd_n/m/m assembling-machine-1 -26,-13 recipe=gun-turret
 e kd_s/m/m assembling-machine-1 -26,-7 recipe=assembling-machine-2

@@ -1,0 +1,149 @@
+# day 8: heavy and light oil, acid, blue circuits, electric engines, the first guns
+from s07x
+on f0 repeat 5m when time >= 6m do carry coal 11 in @43,46 --name burner-mining-drill
+on f1 repeat 5m when time >= 6m do carry coal 11 in @45,50 --name burner-mining-drill
+on f2 repeat 5m when time >= 6m do carry coal 11 in @-13,72 --name burner-mining-drill
+on f3 repeat 5m when time >= 6m do carry coal 11 in @-10,72 --name burner-mining-drill
+on f4 repeat 5m when time >= 6m do carry coal 11 in @-7,72 --name burner-mining-drill
+on f5 repeat 5m when time >= 6m do carry coal 11 in @-9,68 --name burner-mining-drill
+on f6 repeat 5m when time >= 6m do carry coal 11 in @-6,68 --name burner-mining-drill
+on f7 repeat 5m when time >= 6m do carry coal 11 in @-41,32 --name burner-mining-drill
+on f8 repeat 5m when time >= 6m do carry coal 11 in @-44,32 --name burner-mining-drill
+on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining-drill
+on study repeat 1m when alert no-research do research logistics logistic-science-pack steel-processing automation-2 electric-energy-distribution-1 engine fluid-handling oil-gathering advanced-material-processing gun-turret plastics sulfur-processing advanced-circuit chemical-science-pack stone-wall military fast-inserter flammables battery concrete research-speed-1 advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel rocket-silo
+on g0 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @28,-66 --name gun-turret
+on g1 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @31,-66 --name gun-turret
+on g2 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @28,-62 --name gun-turret
+on g3 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @31,-62 --name gun-turret
+on g4 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @62,-51 --name gun-turret
+on g5 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @66,-52 --name gun-turret
+on g6 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @62,-48 --name gun-turret
+on g7 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @66,-48 --name gun-turret
+on g8 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-58,-26 --name gun-turret
+on g9 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-54,-26 --name gun-turret
+on g10 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-58,-22 --name gun-turret
+on g11 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-54,-22 --name gun-turret
+on g12 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-76,22 --name gun-turret
+on g13 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-72,22 --name gun-turret
+on g14 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-76,26 --name gun-turret
+on g15 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-72,26 --name gun-turret
+on g16 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @82,-14 --name gun-turret
+on g17 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @86,-14 --name gun-turret
+on g18 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @82,-10 --name gun-turret
+on g19 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @86,-10 --name gun-turret
+on g20 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @74,58 --name gun-turret
+on g21 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @78,58 --name gun-turret
+on g22 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @74,62 --name gun-turret
+on g23 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @78,62 --name gun-turret
+on g24 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-76,66 --name gun-turret
+on g25 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-72,66 --name gun-turret
+on g26 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-78,66 --name gun-turret
+on g27 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-72,64 --name gun-turret
+on g28 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-12,98 --name gun-turret
+on g29 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-8,98 --name gun-turret
+on g30 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-12,100 --name gun-turret
+on g31 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-7,100 --name gun-turret
+game --file lua/limit.lua -24 2 pipe 250
+game --file lua/limit.lua -23 3 pipe-to-ground 100
+game --file lua/limit.lua -26 -11 gun-turret 40
+game --file lua/limit.lua -25 -10 firearm-magazine 600
+[ when have assembling-machine-2 >= 4 and have chemical-plant >= 4 and have gun-turret >= 32 and have inserter >= 2 and have offshore-pump >= 1 and have pipe-to-ground >= 72 and have small-electric-pole >= 19 and have splitter >= 4 and have storage-tank >= 3 and have transport-belt >= 175 and have underground-belt >= 62
+  warn "the parts are there"
+  decon 30,-46,31,-46
+  decon 5,-40,5,-40
+  decon 8,-39,8,-39
+  decon 10,-39,24,-39
+  decon 29,-39,29,-39
+  decon 46,-39,48,-39
+  decon 51,-39,51,-39
+  decon 6,-38,6,-37
+  decon -4,-37,-2,-37
+  decon 0,-37,2,-37
+  decon 4,-37,4,-37
+  decon 23,-37,23,-37
+  decon 57,-37,57,-36
+  decon 1,-36,3,-36
+  decon 40,-36,40,-36
+  decon 55,-36,55,-36
+  decon 58,-36,59,-36
+  decon 23,-35,24,-35
+  decon 29,-35,29,-35
+  decon 54,-34,54,-33
+  decon 57,-34,57,-34
+  decon 59,-34,59,-34
+  decon 51,-33,51,-33
+  decon 53,-33,53,-33
+  decon -2,-32,-1,-31
+  decon 5,-32,6,-32
+  decon 57,-32,58,-32
+  decon -5,-31,-5,-31
+  decon 6,-31,6,-30
+  decon 1,-30,1,-30
+  decon 4,-30,5,-30
+  decon 13,-30,13,-30
+  decon 58,-30,58,-30
+  decon -7,-29,-7,-21
+  decon 42,-29,42,-29
+  decon -5,-28,-5,-28
+  decon 43,-28,43,-27
+  decon 55,-28,55,-28
+  decon 59,-28,59,-28
+  decon 45,-27,45,-27
+  decon 54,-27,54,-27
+  decon 56,-27,56,-27
+  decon 58,-27,58,-27
+  decon -5,-26,-5,-25
+  decon -5,-22,-5,-22
+  decon -20,-21,-11,-21
+  decon -9,-21,-9,-21
+  decon 36,-21,36,-21
+  decon -2,-20,-2,-19
+  decon -20,-19,-20,-19
+  decon -27,-17,-24,-17
+  decon -22,-17,-22,-17
+  decon -20,-17,-20,-17
+  decon 36,-16,36,-15
+  decon -5,-15,-5,-14
+  decon 36,-13,36,-13
+  decon -5,-12,-5,-12
+  decon 36,-11,36,-6
+  decon -5,-10,-5,-10
+  decon -2,-9,-2,-8
+  decon -1,-8,-1,-8
+  decon 4,-8,4,-8
+  decon 32,-6,35,-6
+  decon 37,-6,37,-6
+  decon 32,-4,32,-4
+  decon 37,-4,37,-4
+  decon 27,-2,27,-2
+  decon 29,-2,31,-2
+  decon 2,-1,2,-1
+  decon -5,1,-5,1
+  decon 2,4,2,5
+  decon -13,5,-6,5
+  decon -4,5,-4,5
+  decon -2,5,-2,5
+  decon 0,5,0,5
+  decon -13,6,-13,6
+  decon -5,6,-5,6
+  decon -5,9,-5,9
+  decon -13,11,-13,12
+  decon -6,11,-5,11
+  decon -6,12,-6,12
+  decon -13,14,-13,14
+  decon -6,14,-6,14
+  decon -8,15,-7,15
+  decon -13,16,-12,16
+  decon -7,16,-6,16
+  decon -12,17,-12,21
+  decon -16,20,-16,20
+  decon -14,20,-13,20
+  decon 7,24,7,24
+  at +100s
+  paste out/s08a.fkp @0,0 ghosts
+  at +5m
+  save s08a
+]
+[ at 299m
+  save s08x ]
+end 300m
