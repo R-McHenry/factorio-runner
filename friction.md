@@ -10,3 +10,5 @@
 - An underlying net grown from one end drops its paired net on the same belt without a finding until the whole is judged (coal beside plates in a furnace row).
 - The router took over five minutes for one ore strand of 230 cells and none at all for the same strand from sixteen drills; hand-drawn trunks (a module with straight belts) cut it to seconds.
 - `hop` race: an entity ordered out and pasted again before a robot has come is "built" at once, and then the robot takes it away.
+- A strand with `no route` says neither which cells shut it in nor that a pole does: coal for three rows failed for twenty minutes until its poles were left out of `keep_off`. A finding that names the wall ("closed by small-electric-pole at 58,51") would have ended it at once.
+- A net whose sources drop on both lanes of a drawn belt cannot enter a furnace row (coal on one lane), and the router says only "no carrier joins them".
