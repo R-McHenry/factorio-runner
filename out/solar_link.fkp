@@ -1,0 +1,6 @@
+fkp 3 solar_link
+w 0 copper s/a s/b
+w 1 copper s/b s/p
+e s/a substation 105,76
+e s/b substation 123,76
+e s/p big-electric-pole 131,75

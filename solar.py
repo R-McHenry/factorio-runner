@@ -1,5 +1,5 @@
 """solar.py: sun for a base whose coal ran out (48 h). Blocks of 18 x 18 about a substation: 32 panels and 8 accumulators each (`P`), or 80 accumulators (`A`); laid by hand inside the southern turret line, x 96..150, y 67..103.
-One power switch ties the field to the base; an accumulator of each block shows its charge, so the field is measured where it joins (signal-C). out/solar_K.fkp, one file a block, so that few builders get a whole block at a time."""
+`out/solar_link.fkp` (by hand) ties the first two substations to the base's big pole at (131,75): ghosts of poles string nothing by themselves, and for an hour the field charged only itself. out/solar_K.fkp, one file a block, so that few builders get a whole block at a time."""
 import json, sys
 def block(cx, cy, kind):
     "cx, cy: the cell right-below the centre"
