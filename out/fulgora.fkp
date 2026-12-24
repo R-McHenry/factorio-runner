@@ -605,12 +605,14 @@ e gold.tap/inserter@34,87 inserter 34,87 S use_filters=true filters='[{"index":1
 e gold.tap/inserter@35,87 inserter 35,87 S use_filters=true filters='[{"index":1,"name":"accumulator","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"accumulator","type":"item"},"comparator":"<","constant":200}'
 e gold.tap/inserter@37,87 inserter 37,87 S use_filters=true filters='[{"index":1,"name":"lightning-rod","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"lightning-rod","type":"item"},"comparator":"<","constant":30}'
 e gold.tap/inserter@38,87 inserter 38,87 S use_filters=true filters='[{"index":1,"name":"rocket-silo","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"rocket-silo","type":"item"},"comparator":"<","constant":1}'
+e gold.tap/inserter@39,87 inserter 39,87 S use_filters=true filters='[{"index":1,"name":"holmium-plate","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"holmium-plate","type":"item"},"comparator":"<","constant":100}'
 e gold.tap/inserter@40,87 inserter 40,87 S use_filters=true filters='[{"index":1,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"electromagnetic-science-pack","type":"item"},"comparator":"<","constant":2000}'
 e gold.tap/inserter@41,87 inserter 41,87 S use_filters=true filters='[{"index":1,"name":"electromagnetic-plant","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"electromagnetic-plant","type":"item"},"comparator":"<","constant":5}'
 e gold.tap/passive-provider-chest@34,86 passive-provider-chest 34,86
 e gold.tap/passive-provider-chest@35,86 passive-provider-chest 35,86
 e gold.tap/passive-provider-chest@37,86 passive-provider-chest 37,86
 e gold.tap/passive-provider-chest@38,86 passive-provider-chest 38,86
+e gold.tap/passive-provider-chest@39,86 passive-provider-chest 39,86
 e gold.tap/passive-provider-chest@40,86 passive-provider-chest 40,86
 e gold.tap/passive-provider-chest@41,86 passive-provider-chest 41,86
 e gold.void/fast-inserter@22,93 fast-inserter 22,93 S circuit_set_filters=true use_filters=true

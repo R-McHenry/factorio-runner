@@ -1,0 +1,5 @@
+-- iron furnaces: place, status, what they hold; and the hands that feed them. ARGS x
+local s = game.surfaces.nauvis local n = {} for k, v in pairs(defines.entity_status) do n[v] = k end
+for _, e in pairs(s.find_entities_filtered{type = "furnace", force = "player"}) do local r = e.get_recipe() or e.previous_recipe r = r and (type(r) == "string" and r or type(r.name) == "string" and r.name or r.name and r.name.name) or "-"
+ if r == "iron-plate" and n[e.status] ~= "working" then local h = {} for _, i in pairs(s.find_entities_filtered{type = "inserter", area = {{e.position.x - 2.6, e.position.y - 2.6}, {e.position.x + 2.6, e.position.y + 2.6}}}) do if i.drop_target == e then local f = i.get_filter(1) h[#h + 1] = math.floor(i.position.x) .. "," .. math.floor(i.position.y) .. " " .. n[i.status] .. " " .. (f and (f.name.name or f.name) or "-") end end
+ rcon.print(e.position.x .. "," .. e.position.y .. " " .. n[e.status] .. " fuel " .. e.get_inventory(1).get_item_count() .. " | " .. table.concat(h, "; ")) end end

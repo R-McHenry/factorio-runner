@@ -56,7 +56,7 @@ total = L.put("arithmetic-combinator", 40, 91, tag="gold.guard", arithmetic_cond
 G.pole(38, 89)
 # out of the ring, into the robots' stock
 k0 = 0
-for u, it, n in ((40, "electromagnetic-science-pack", 2000), (41, "electromagnetic-plant", 5), (34, "recycler", 4), (35, "accumulator", 200), (37, "lightning-rod", 30), (38, "rocket-silo", 1)): G.tap(no, u, it, n)
+for u, it, n in ((40, "electromagnetic-science-pack", 2000), (41, "electromagnetic-plant", 5), (34, "recycler", 4), (35, "accumulator", 200), (37, "lightning-rod", 30), (38, "rocket-silo", 1), (39, "holmium-plate", 100)): G.tap(no, u, it, n)
 G.pole(36, YT - 1); G.pole(42, YT - 1)
 # the yard north of the ring: accumulators, twelve to a pole; ports, the landing pad
 for i, x in enumerate((2, 11, 20)):

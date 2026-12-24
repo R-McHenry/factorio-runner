@@ -46,6 +46,12 @@ def hop(x, y, d, dx, dy): L.put("underground-belt", x, y, d, tag="east.belt", ug
 belts2([(-3, y) for y in range(94, 89, -1)], "N"); hop(-3, 89, "N", 0, -1); belts2([(-3, y) for y in range(86, 74, -1)], "N"); hop(-3, 74, "N", 0, -1)
 belts2([(-3, 71), (-4, 71), (-5, 71)], "W"); belts2([(-6, 71), (-6, 72)], "S")
 IG = (L.put("transport-belt", -6, 73, "W", tag="east.gate", circuit_enabled=True, circuit_condition=cond("iron-ore", "<", 7)), (-7, 73))
+# the rust ring's field is dug out too (hour 43: sixteen furnaces without ore): a third branch of the eastern line runs west into its lower side
+RX = -62
+for x in (-5,): L.e.pop(L.at[x, 95]); L.at.pop((x, 95))
+L.put("splitter", -5, 95, "W", tag="east.belt")
+belts2([(x, 96) for x in range(-6, RX, -1)], "W"); belts2([(RX, y) for y in range(96, 92, -1)], "N")
+UG = (L.put("transport-belt", RX, 92, "N", tag="east.gate", circuit_enabled=True, circuit_condition=cond("iron-ore", "<", 18)), (RX, 91))
 # two ports for the turrets that no port reached (alerts: out-of-reach)
 for x, y in ((36, 92), (50, -42)):
     L.put("roboport", x, y, tag="field.port"); near = min(((e["x"], e["y"]) for k, e in L.e.items() if k in L.poles), key=lambda q: math.dist(q, (x, y - 3 if y > 0 else y + 3)))

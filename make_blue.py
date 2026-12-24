@@ -1,7 +1,7 @@
 """Ring 2, "blue": the south of the iron field, the west of the copper field, and thirty machines to the north. Steel, engines,
 circuits, blue science, and the second mall. oil.fk brings it gas and water."""
 from make_black import *
-B = Ring(L, "blue", belt="fast-transport-belt"); B.quick = ("advanced-circuit", "electronic-circuit", "engine-unit", "chemical-science-pack", "copper-cable")
+B = Ring(L, "blue", belt="fast-transport-belt"); B.quick = ("advanced-circuit", "electronic-circuit", "engine-unit", "chemical-science-pack", "copper-cable", "firearm-magazine", "piercing-rounds-magazine")
 BW, BE, BT, BU, BL, BX = -57, -51, -18, 85, 91, -7
 B.run([(BW, BT), (BE, BT), (BE, BU), (BX, BU), (BX, BL), (BW, BL)], reader=(BW, 21))
 bwo = ((BW, 0), S, W); bwi = ((BW, 0), S, E); beo = ((BE, 0), S, E); bei = ((BE, 0), S, W)
@@ -13,7 +13,7 @@ for x in (-48, -41, -34, -27, -20, -13): B.pole(x, 88)
 for x in (-34, -27, -20, -13): B.pole(x, BU - 2)
 B.pole(-6, 88)
 TURN = (-29, -25, -22, -18, -15)      # here blue's own ore is dug out and the core's drills next door stand idle: those five turn round and feed blue
-FE, CU, OF, OC = 330, 260, 170, 250 # one lane takes what the outside puts down: keep it under three quarters full
+FE, CU, OF, OC = 330, 260, 360, 140 # one lane takes what the outside puts down: keep it under three quarters full
 blo = ((0, BL), E, S)
 for x in (-48, -41, -34, -27, -20, -13): B.pole(x, BL + 3)
 for a in (-34, -27, -20, -13):
@@ -50,8 +50,8 @@ MALL = ("iron-plate", 110)       # the mall stands before the circuits: it takes
 def mallw(u, rec, stock, ring=None, **k): B.asm(bwo, u, rec, limit=ring, stock=stock, second=True, over=MALL, **k)
 def malle(u, rec, stock, ring=None, **k): B.asm(beo, u, rec, limit=ring, stock=stock, second=True, over=MALL, **k)
 mallw(-12, "chemical-plant", 8); mallw(-9, "pumpjack", 3); mallw(-5, "oil-refinery", 2); mallw(-2, "steel-furnace", 30, kind="fast-inserter"); mallw(2, "assembling-machine-2", 20); mallw(5, "gun-turret", 130)
-mallw(9, "firearm-magazine", 500, ring=16); mallw(12, "fast-transport-belt", 400, kind="fast-inserter"); mallw(16, "passive-provider-chest", 20); mallw(19, "stone-wall", 100, ring=8)
-malle(-2, "pipe-to-ground", 90, kind="fast-inserter"); malle(2, "pipe", 200, tag="pipes"); malle(5, "requester-chest", 10); malle(9, "underground-belt", 20); malle(12, "piercing-rounds-magazine", 400); malle(16, "repair-pack", 60); malle(19, "piercing-rounds-magazine", 400)
+mallw(9, "firearm-magazine", 800, ring=16); mallw(12, "fast-transport-belt", 400, kind="fast-inserter"); mallw(16, "passive-provider-chest", 20); mallw(19, "stone-wall", 100, ring=8)
+malle(-2, "pipe-to-ground", 90, kind="fast-inserter"); malle(2, "pipe", 200, tag="pipes"); malle(5, "requester-chest", 10); malle(9, "underground-belt", 20); malle(12, "piercing-rounds-magazine", 400); malle(16, "repair-pack", 60); malle(19, "firearm-magazine", 800)
 for gx, ys, d in ((BE + 6, range(-3, 22), 1), (BW - 6, range(-13, 24), -1)):
     for y in ys: L.put("transport-belt", gx, y, "S", tag="blue.goods")
     for y in list(ys)[-3:]:
