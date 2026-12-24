@@ -59,3 +59,26 @@ def beacons(n=2):
     build((180, 243), stay=6)
     lua("for _,e in pairs(S.find_entities_filtered{name='beacon'}) do local i=e.get_module_inventory() if i.is_empty() then S.create_entity{name='item-request-proxy',position=e.position,force=F,target=e,modules={{id={name='speed-module'},items={in_inventory={{inventory=i.index,stack=0,count=1},{inventory=i.index,stack=1,count=1}}}}}} end end P(1)"); run(600)
     return jl("R={} for _,e in pairs(S.find_entities_filtered{name={'beacon','pumpjack'}}) do R[#R+1]={e.name,e.position.x,e.position.y,e.status,e.get_module_inventory().get_item_count(),e.type=='mining-drill' and e.speed_bonus or 0} end")
+def circuit_rows(x, y, n=6):
+    """n pairs of machines on 11x3 tiles each: copper chest > cable > circuits > provider chest, iron from a second requester; about 60 circuits a minute a pair"""
+    p = Plan(f"circuits {x},{y}")
+    for i in range(n):
+        q = y+3*i
+        p.chest(x, q, "requester-chest", req={"copper-plate": 100}); p.ins(x+1, q, E, "fast-inserter")
+        p.add("assembling-machine-2", x+2, q, recipe="copper-cable"); p.ins(x+5, q, E, "fast-inserter"); p.ins(x+5, q+2, E, "fast-inserter")
+        p.add("assembling-machine-2", x+6, q, recipe="electronic-circuit")
+        p.chest(x+10, q, "requester-chest", req={"iron-plate": 100}); p.ins(x+9, q, W, "fast-inserter")
+        p.ins(x+9, q+2, E, "fast-inserter", **K("electronic-circuit", 1500)); p.chest(x+10, q+2, "passive-provider-chest")
+        poles(p, [(x+1, q+1), (x+5, q+1), (x+9, q+1)] if i % 2 == 0 else [])
+    return p
+def free_box(w, h, x0, y0, x1, y1, near, step=2):
+    """places for a w x h block with nothing on it (trees do not count): nearest first"""
+    L = jl(f"R={{}} for x={x0},{x1},{step} do for y={y0},{y1},{step} do local a={{{{x,y}},{{x+{w},y+{h}}}}} if S.count_entities_filtered{{area=a,force=F}}==0 and S.count_entities_filtered{{area=a,type={{'cliff'}}}}==0 and S.count_tiles_filtered{{area=a,collision_mask='water_tile'}}==0 then R[#R+1]={{x,y}} end end end")
+    return sorted([tuple(v) for v in L], key=lambda q: math.hypot(q[0]-near[0], q[1]-near[1]))[:8]
+def west_rows(rows=(8, 9, 10, 11)):
+    """four more boilers on the west side of the coal belt (7.2 MW): the lasers, guns and poles there move aside first"""
+    lua("for _,e in pairs(S.find_entities_filtered{force=F,area={{389,-178},{402,-166.1}},type={'electric-turret','ammo-turret','electric-pole'}}) do if e.position.x>390 and e.position.x<402 and not (e.position.x<392 and e.position.y<-175.9) then e.order_deconstruction(F) end end P(1)")
+    p = Plan("west rows")
+    for r in rows:
+        y = -202+3*r; p.ins(401, y+1, W, "fast-inserter"); p.add("boiler", 399, y, W); p.add("steam-engine", 394, y, W); p.add("steam-engine", 389, y, W)
+    poles(p, [(401, -178), (401, -173), (401, -170), (388, -174), (388, -170)]); return p

@@ -26,9 +26,9 @@ def cycle(minutes=1.2, nests_=True, reach=150, need=400):
     if nests_ and arms_left()[1]+max(0, stock("explosive-rocket")["explosive-rocket"]) > need: patrol(1, reach)
     guard(minutes, idle=round34)
     print(f"{tick()/3600:.0f} min, {watts()} MW, guns low {low}", rates(), arms_left()[:2], stock("explosive-rocket", "piercing-rounds-magazine", "utility-science-pack", "production-science-pack", "space-science-pack", "laser-turret", "electric-mining-drill"))
-def kick(n=25):
+def kick(n=25, item='coal'):
     """a dead plant: the spider's robots put n coal into every boiler, so that drills and hands move again"""
-    lua(f"for _,e in pairs(S.find_entities_filtered{{name='boiler',area={{{{370,-230}},{{425,-140}}}}}}) do local i=e.get_fuel_inventory() if i.get_item_count()<{n} then for _,q in pairs(S.find_entities_filtered{{name='item-request-proxy',position=e.position,radius=1}}) do q.destroy() end S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{{id={{name='coal'}},items={{in_inventory={{{{inventory=defines.inventory.fuel,stack=0,count={n}}}}}}}}}}}}} end end P(1)")
+    lua(f"for _,e in pairs(S.find_entities_filtered{{name='boiler',area={{{{370,-230}},{{425,-140}}}}}}) do local i=e.get_fuel_inventory() if i.is_empty() then for _,q in pairs(S.find_entities_filtered{{name='item-request-proxy',position=e.position,radius=1}}) do q.destroy() end S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{{id={{name='{item}'}},items={{in_inventory={{{{inventory=defines.inventory.fuel,stack=0,count={n}}}}}}}}}}}}} end end P(1)")
 def coal_from_chests(n=2):
     """coal without robots: the spider takes down n full wooden chests of the fuel stop and draws them again"""
     go((66, 74)); q = jl(f"R={{}} for _,e in pairs(S.find_entities_filtered{{name='wooden-chest',area={{{{50,60}},{{90,100}}}}}}) do local k=e.get_inventory(1).get_item_count('coal') if k>300 and #R<{n} then R[#R+1]={{math.floor(e.position.x),math.floor(e.position.y)}} e.order_deconstruction(F) end end")
