@@ -1,0 +1,3 @@
+local s=game.planets[ARGS.words[1]].surface local C=32 local own={} for i,z in pairs(s.get_territories()) do for _,c in pairs(z.get_chunks()) do own[c.x..','..c.y]=string.char(64+i) end end
+local res={} for _,e in pairs(s.find_entities_filtered{type='resource'}) do res[math.floor(e.position.x/32)..','..math.floor(e.position.y/32)]=({['tungsten-ore']='t',calcite='c',coal='k',['sulfuric-acid-geyser']='s'})[e.name] end
+for y=-12,11 do local r='' for x=-11,11 do local k=x..','..y local lava=0 if s.is_chunk_generated({x,y}) then lava=s.count_tiles_filtered{area={{x*32,y*32},{x*32+32,y*32+32}},name={'lava','lava-hot'}} end r=r..(own[k] or '.')..(res[k] or (lava>600 and '#') or (lava>50 and '+') or '.')..' ' end rcon.print(string.format('%4d ',y*32)..r) end
