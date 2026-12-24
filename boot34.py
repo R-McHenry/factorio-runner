@@ -4,7 +4,7 @@ from launch import *
 import bench as _b; sbill=bill; bill=_b.bill
 def patch():
     """what biters broke, both networks"""
-    m=[e for e in miss() if e['n']!='gun-turret' and not (e['x']<2 and e['y']>63) and not (e['x']<-34 and 18<e['y']<46)]; k={i:c for i,c in bill(m).items() if g.stock().get(i,0)<c}
+    m=[e for e in miss() if e['n']!='chemical-plant' and not (e['x']<2 and e['y']>63) and not (e['x']<-34 and 18<e['y']<46)]; k={i:c for i,c in bill(m).items() if g.stock().get(i,0)<c}
     if k: shop.make(k,idle=st,limit=600)
     if m: g.lua("for _,e in pairs(s.find_entities_filtered{type='entity-ghost',force=f}) do if e.ghost_name~='spidertron' then e.destroy() end end"); g.build(m)
     info('patched',bill(m))
