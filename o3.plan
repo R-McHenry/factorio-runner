@@ -8,13 +8,14 @@ from o2
   paste out/m_iron-stick.fkp @0,0 ghosts
   paste out/m_medium-electric-pole.fkp @0,0 ghosts
   paste out/m_fast-inserter.fkp @0,0 ghosts
-  decon -33,58,-30,60                      # stone furnaces enough: steel ones next, with hands of its own
   at +2m
   k: paste out/black.fkp @0,0 ghosts
   when stands transport-belt >= 555
   at +4m
   decon -37,76,-36,77                    # the robots' coal and stone, now that the belt brings them
   decon -33,36,-32,36
+  decon -33,58,-30,60                      # stone furnaces enough: steel ones next, with hands of its own
+  at +10s
   paste out/base_noask.fkp @0,0 ghosts    # the blue ring; nothing may be asked onto it before it is closed
   when stands transport-belt >= 948
   paste out/base.fkp @0,0 ghosts

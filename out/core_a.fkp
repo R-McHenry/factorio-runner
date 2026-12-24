@@ -684,7 +684,7 @@ e core.smelt/stone-furnace@-42,63 stone-furnace -42,63
 e core.smelt/stone-furnace@-42,65 stone-furnace -42,65
 e core.smelt/stone-furnace@-42,67 stone-furnace -42,67
 e core.smelt/stone-furnace@-42,70 stone-furnace -42,70
-e core.stone-furnace.h/inserter@-29,60 inserter -29,60 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"stone-furnace","type":"item"},"comparator":"<","constant":40}'
+e core.stone-furnace.h/inserter@-29,60 inserter -29,60 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"stone-furnace","type":"item"},"comparator":"<","constant":90}'
 e core.stone-furnace.h/inserter@-33,58 inserter -33,58 W use_filters=true filters='[{"index":1,"name":"stone","quality":"normal","comparator":"="}]'
 e core.transport-belt.h/fast-inserter@-33,51 fast-inserter -33,51 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="}]'
 e core.transport-belt.h/fast-inserter@-33,52 fast-inserter -33,52 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="}]'

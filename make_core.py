@@ -35,7 +35,7 @@ inside(45, "automation-science-pack", 24); inside(49, "automation-science-pack",
 inside(56, "logistic-science-pack", 24, tag="green1"); inside(59, "logistic-science-pack", 24, tag="green2"); inside(63, "logistic-science-pack", 24, tag="green3"); inside(66, "logistic-science-pack", 24, tag="green4"); inside(24, "iron-gear-wheel", 80, tag="gear2", kind="fast-inserter", second=True)
 # outside, east: the first mall, its goods on a mixed belt to two chests
 def mall(u, rec, stock, ring=None, **k): R.asm(eo, u, rec, limit=ring, stock=stock, **k)
-mall(63, "lab", 6, second=True); mall(59, "stone-furnace", 40) if "--opening" in sys.argv else mall(59, "steel-furnace", 40, second=True); mall(56, "assembling-machine-1", 12, second=True); mall(52, "transport-belt", 200, ring=14, second=True, kind="fast-inserter")
+mall(63, "lab", 6, second=True); mall(59, "stone-furnace", 90) if "--opening" in sys.argv else mall(59, "steel-furnace", 40, second=True); mall(56, "assembling-machine-1", 12, second=True); mall(52, "transport-belt", 200, ring=14, second=True, kind="fast-inserter")
 mall(49, "inserter", 60, ring=14, second=True); mall(45, "electric-mining-drill", 12, second=True); mall(42, "medium-electric-pole", 100, second=True); mall(38, "fast-inserter", 60, second=True)
 GX = XE + 6
 R.asm(wo, 43, "iron-stick", limit=24)
