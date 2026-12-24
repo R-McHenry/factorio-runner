@@ -20,12 +20,36 @@ from s2
   carry nutrients 5 in @17,75
   game --file lua/putin.lua item=nutrients n=30 at=17,75
   request @50,95 requester-chest iron-plate=100 electronic-circuit=20 landfill=3 spoilage=170
-  when made pentapod-egg >= 2
-  at +2m
+]
+[ # the spider for jellynut at once
+  at +1m30s
+  game --file lua/spider.lua go 301,-190
+  at +25s
+  game --file lua/spider.lua go 301,-190
+  at +6s
+  game --file lua/pick.lua jellystem
+  at +4m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +3m
   save s3
 ]
-[
-  at +4m
-  game --file lua/unload.lua
+[ # guns by the eggs, a nutrient tap
+  decon 66,100,66,101
+  gu: paste out/guard.fkp @0,0 ghosts
+  when built gu
+  carry firearm-magazine 10 in @34,76
+  carry firearm-magazine 10 in @13,76
+  when robots construction idle >= 15
+  paste out/tap.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
 ]
 end +22m

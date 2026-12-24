@@ -1,0 +1,17 @@
+fkp 3 f1
+e f10 requester-chest 60,95 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":50},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":30},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":30},{"index":4,"name":"transport-belt","quality":"normal","comparator":"=","count":8}]}]}'
+e f11 inserter 61,95 W
+e f12 assembling-machine-1 63,95 recipe=assembling-machine-1
+e f13 inserter 63,97 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e f14 inserter 60,96
+e f15 assembling-machine-1 60,98 recipe=inserter
+e f16 inserter 62,98 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"inserter","type":"item"}}'
+e f17 inserter 59,95 E
+e f18 assembling-machine-1 57,95 recipe=transport-belt
+e f19 inserter 57,93 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"transport-belt","type":"item"}}'
+e f110 inserter 60,94 S
+e f111 assembling-machine-1 60,92 recipe=lab
+e f112 inserter 58,92 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"lab","type":"item"}}'
+e f113 passive-provider-chest 63,98
+e f114 passive-provider-chest 57,92
+e f115 medium-electric-pole 62,97

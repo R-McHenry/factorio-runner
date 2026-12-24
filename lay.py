@@ -53,6 +53,12 @@ class Lay:
             self.put(kind, *p, d)
     def poles(self, kind="medium-electric-pole", near=None, off=()):
         """Poles for everything unpowered so far, each within a wire of one that stands (lua/wireup.lua pulls the wires)."""
+        f = os.path.join(HERE, "built", self.name + ".fkp")      # what already stands in a save keeps the poles it was built with
+        if os.path.exists(f):
+            for q in open(f):
+                w = q.split()
+                if q.startswith("e ") and w[2].endswith("electric-pole"): self.put(w[2], *map(int, w[3].split(",")))
+            return 0
         if DRY: return 0
         R, W = {"medium-electric-pole": (3, 9), "small-electric-pole": (2, 7.5)}[kind]
         reach = {"medium-electric-pole": (3, 9), "small-electric-pole": (2, 7.5), "big-electric-pole": (1, 30), "substation": (8, 18)}

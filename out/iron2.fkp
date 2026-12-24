@@ -1,6 +1,6 @@
 fkp 3 iron2
-e iron20 biochamber 10,81 recipe=iron-bacteria-cultivation
-e iron21 inserter 9,79 use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]'
-e iron22 inserter 11,79 S use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
-e iron23 fast-inserter 9,83 use_filters=true filters='[{"index":1,"name":"iron-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"iron-ore","quality":"normal","comparator":"="}]'
-e iron24 inserter 11,83 S use_filters=true filters='[{"index":1,"name":"iron-bacteria","quality":"normal","comparator":"="}]'
+e iron20 biochamber 26,81 recipe=iron-bacteria-cultivation
+e iron21 inserter 25,79 use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]'
+e iron22 inserter 27,79 S use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e iron23 fast-inserter 25,83 use_filters=true filters='[{"index":1,"name":"iron-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"iron-ore","quality":"normal","comparator":"="}]'
+e iron24 inserter 27,83 S use_filters=true filters='[{"index":1,"name":"iron-bacteria","quality":"normal","comparator":"="}]'

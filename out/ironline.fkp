@@ -1,113 +1,90 @@
 fkp 3 ironline
-e ironline0 transport-belt 4,84 E
-e ironline1 transport-belt 5,84 E
-e ironline2 transport-belt 6,84 E
-e ironline3 transport-belt 7,84 E
-e ironline4 transport-belt 8,84 E
-e ironline5 transport-belt 9,84 E
-e ironline6 transport-belt 10,84 E
-e ironline7 transport-belt 11,84 E
-e ironline8 transport-belt 12,84 E
-e ironline9 transport-belt 13,84 E
-e ironline10 transport-belt 14,84 E
-e ironline11 transport-belt 15,84 E
-e ironline12 transport-belt 16,84 E
-e ironline13 transport-belt 17,84 S
-e ironline14 transport-belt 17,85 S
-e ironline15 transport-belt 17,86 S
-e ironline16 transport-belt 17,87 S
-e ironline17 transport-belt 17,88 S
-e ironline18 transport-belt 17,89 S
-e ironline19 transport-belt 17,90 S
-e ironline20 transport-belt 17,91 S
-e ironline21 transport-belt 17,92 S
-e ironline22 transport-belt 17,93 S
-e ironline23 transport-belt 17,94 S
-e ironline24 transport-belt 17,95 S
-e ironline25 transport-belt 17,96 S
-e ironline26 transport-belt 17,97 S
-e ironline27 transport-belt 17,98 S
-e ironline28 transport-belt 17,99 S
-e ironline29 transport-belt 17,100 S
-e ironline30 transport-belt 17,101 S
-e ironline31 transport-belt 17,102 S
-e ironline32 transport-belt 17,103 S
-e ironline33 transport-belt 17,104 S
-e ironline34 transport-belt 17,105 S
-e ironline35 transport-belt 17,106 S
-e ironline36 transport-belt 17,107 S
-e ironline37 inserter 4,85 S use_filters=true filters='[{"index":1,"name":"iron-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"iron-ore","quality":"normal","comparator":"="}]'
-e ironline38 assembling-machine-1 4,87 recipe=iron-bacteria
-e ironline39 inserter 4,89 S use_filters=true filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="}]'
-e ironline40 assembling-machine-1 4,91 recipe=jellynut-processing
-e ironline41 inserter 4,93 S use_filters=true filters='[{"index":1,"name":"jellynut","quality":"normal","comparator":"="}]'
-e ironline42 iron-chest 4,94
-e ironline43 inserter 2,87 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
-e ironline44 iron-chest 1,87
-e ironline45 inserter 2,91 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="},{"index":2,"name":"jellynut-seed","quality":"normal","comparator":"="}]'
-e ironline46 iron-chest 1,91
-e ironline47 inserter 16,98 E
-e ironline48 stone-furnace 15,99
-e ironline49 inserter 13,98 E
-e ironline50 inserter 18,98 W
-e ironline51 stone-furnace 20,99
-e ironline52 inserter 21,98 W
-e ironline53 inserter 16,100 E
-e ironline54 stone-furnace 15,101
-e ironline55 inserter 13,100 E
-e ironline56 inserter 18,100 W
-e ironline57 stone-furnace 20,101
-e ironline58 inserter 21,100 W
-e ironline59 inserter 16,102 E
-e ironline60 stone-furnace 15,103
-e ironline61 inserter 13,102 E
-e ironline62 inserter 18,102 W
-e ironline63 stone-furnace 20,103
-e ironline64 inserter 21,102 W
-e ironline65 inserter 16,104 E
-e ironline66 stone-furnace 15,105
-e ironline67 inserter 13,104 E
-e ironline68 inserter 18,104 W
-e ironline69 stone-furnace 20,105
-e ironline70 inserter 21,104 W
-e ironline71 inserter 16,106 E
-e ironline72 stone-furnace 15,107
-e ironline73 inserter 13,106 E
-e ironline74 inserter 18,106 W
-e ironline75 stone-furnace 20,107
-e ironline76 inserter 21,106 W
-e ironline77 fast-inserter 12,96 S
-e ironline78 storage-chest 12,95
-e ironline79 fast-inserter 22,96 S
-e ironline80 storage-chest 22,95
-e ironline81 transport-belt 12,107
-e ironline82 transport-belt 12,106
-e ironline83 transport-belt 12,105
-e ironline84 transport-belt 12,104
-e ironline85 transport-belt 12,103
-e ironline86 transport-belt 12,102
-e ironline87 transport-belt 12,101
-e ironline88 transport-belt 12,100
-e ironline89 transport-belt 12,99
-e ironline90 transport-belt 12,98
-e ironline91 transport-belt 12,97
-e ironline92 transport-belt 22,107
-e ironline93 transport-belt 22,106
-e ironline94 transport-belt 22,105
-e ironline95 transport-belt 22,104
-e ironline96 transport-belt 22,103
-e ironline97 transport-belt 22,102
-e ironline98 transport-belt 22,101
-e ironline99 transport-belt 22,100
-e ironline100 transport-belt 22,99
-e ironline101 transport-belt 22,98
-e ironline102 transport-belt 22,97
-e ironline103 iron-chest 12,86
-e ironline104 inserter 12,85 S
-e ironline105 medium-electric-pole 3,84
-e ironline106 medium-electric-pole 1,92
-e ironline107 medium-electric-pole 11,88
-e ironline108 medium-electric-pole 15,96
-e ironline109 medium-electric-pole 18,103
-e ironline110 medium-electric-pole 10,103
-e ironline111 medium-electric-pole 24,96
+e ironline0 transport-belt 20,84 E
+e ironline1 transport-belt 21,84 E
+e ironline2 transport-belt 22,84 E
+e ironline3 transport-belt 23,84 E
+e ironline4 transport-belt 24,84 E
+e ironline5 transport-belt 25,84 E
+e ironline6 transport-belt 26,84 E
+e ironline7 transport-belt 27,84 E
+e ironline8 transport-belt 28,84 E
+e ironline9 transport-belt 29,84 E
+e ironline10 transport-belt 30,84 E
+e ironline11 transport-belt 31,84 E
+e ironline12 transport-belt 32,84 E
+e ironline13 transport-belt 33,84 E
+e ironline14 transport-belt 34,84 E
+e ironline15 transport-belt 35,84 E
+e ironline16 transport-belt 36,84 E
+e ironline17 transport-belt 37,84 E
+e ironline18 transport-belt 38,84 E
+e ironline19 transport-belt 39,84
+e ironline20 transport-belt 39,83
+e ironline21 transport-belt 39,82
+e ironline22 transport-belt 39,81
+e ironline23 transport-belt 39,80
+e ironline24 transport-belt 39,79
+e ironline25 transport-belt 39,78
+e ironline26 transport-belt 39,77
+e ironline27 transport-belt 39,76
+e ironline28 transport-belt 39,75
+e ironline29 transport-belt 39,74
+e ironline30 transport-belt 39,73
+e ironline31 transport-belt 39,72 E
+e ironline32 transport-belt 40,72 E
+e ironline33 transport-belt 41,72 E
+e ironline34 transport-belt 42,72 E
+e ironline35 transport-belt 43,72 E
+e ironline36 transport-belt 44,72 E
+e ironline37 transport-belt 45,72 E
+e ironline38 transport-belt 46,72 E
+e ironline39 transport-belt 47,72 E
+e ironline40 transport-belt 48,72 E
+e ironline41 transport-belt 49,72 E
+e ironline42 transport-belt 50,72 E
+e ironline43 transport-belt 51,72 E
+e ironline44 transport-belt 52,72 E
+e ironline45 transport-belt 53,72 E
+e ironline46 transport-belt 54,72 E
+e ironline47 transport-belt 55,72 E
+e ironline48 transport-belt 56,72 E
+e ironline49 transport-belt 57,72 E
+e ironline50 transport-belt 58,72 E
+e ironline51 transport-belt 59,72 E
+e ironline52 transport-belt 60,72 E
+e ironline53 transport-belt 61,72 E
+e ironline54 transport-belt 62,72 E
+e ironline55 transport-belt 63,72 E
+e ironline56 transport-belt 64,72 E
+e ironline57 transport-belt 65,72 E
+e ironline58 transport-belt 66,72 E
+e ironline59 transport-belt 67,72 E
+e ironline60 transport-belt 68,72 E
+e ironline61 transport-belt 69,72 E
+e ironline62 transport-belt 70,72 S
+e ironline63 transport-belt 70,73 S
+e ironline64 transport-belt 70,74 S
+e ironline65 transport-belt 70,75 S
+e ironline66 transport-belt 70,76 S
+e ironline67 transport-belt 70,77 S
+e ironline68 transport-belt 70,78 S
+e ironline69 transport-belt 70,79 S
+e ironline70 transport-belt 70,80 S
+e ironline71 transport-belt 70,81 S
+e ironline72 transport-belt 70,82 S
+e ironline73 transport-belt 70,83 S
+e ironline74 transport-belt 70,84 W
+e ironline75 transport-belt 69,84 W
+e ironline76 transport-belt 68,84 W
+e ironline77 inserter 20,85 S use_filters=true filters='[{"index":1,"name":"iron-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"iron-ore","quality":"normal","comparator":"="}]'
+e ironline78 assembling-machine-1 20,87 recipe=iron-bacteria
+e ironline79 inserter 20,89 S use_filters=true filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="}]'
+e ironline80 assembling-machine-1 20,91 recipe=jellynut-processing
+e ironline81 inserter 20,93 S use_filters=true filters='[{"index":1,"name":"jellynut","quality":"normal","comparator":"="}]'
+e ironline82 iron-chest 20,94
+e ironline83 inserter 22,87 W use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e ironline84 iron-chest 23,87
+e ironline85 inserter 22,91 W use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="},{"index":2,"name":"jellynut-seed","quality":"normal","comparator":"="}]'
+e ironline86 iron-chest 23,91
+e ironline87 medium-electric-pole 23,90
+e ironline88 medium-electric-pole 17,85

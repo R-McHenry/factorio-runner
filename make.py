@@ -115,10 +115,11 @@ l.put(FI, 19, 75, "W", **filt("pentapod-egg")); l.put(IN, 19, 76, "E", **filt("p
 l.put(IN, 22, 75, "S", **filt("pentapod-egg"), **when("pentapod-egg", "<", 3)); l.put(SC, 22, 74, **ask(pentapod_egg=1)); l.poles(); l.save()
 l = Lay("agri"); l.put(BC, 26, 75, recipe="agricultural-science-pack"); l.put(IN, 24, 76, "W", **filt("pentapod-egg")); l.put(FI, 26, 73, "N", **filt("bioflux", "nutrients")); l.put(IN, 27, 77, "N", **filt("spoilage"))
 l.put(IN, 28, 75, "W", **filt("agricultural-science-pack")); l.put(SC, 29, 75); l.poles(); l.save()
-l = Lay("ironline")
-l.belt((4, 84), (17, 84), (17, 107)); seeder(l, 4, 84, -1, "jellynut", "jelly", "iron"); smelter_v(l, 17, 98, 5); l.put(IC, 12, 86); l.put(IN, 12, 85, "S"); l.poles(); l.save()
-l = Lay("copperline")
-l.belt((20, 84), (36, 84), (36, 97)); seeder(l, 20, 84, 1, "yumako", "yumako-mash", "copper"); smelter_v(l, 36, 90, 4); l.put(IC, 30, 86); l.put(IN, 30, 85, "S"); l.poles(); l.save()
-for i, x in enumerate((6, 10, 14)): l = Lay(f"iron{i + 1}"); ore_chamber(l, x, R, "iron"); l.poles(); l.save()
-for i, x in enumerate((22, 26)): l = Lay(f"copper{i + 1}"); ore_chamber(l, x, R, "copper"); l.poles(); l.save()
-l = Lay("guard"); l.put("gun-turret", 25, 82); l.put("gun-turret", 32, 73) ; l.save()      # eggs that are left lying hatch
+l = Lay("ironline")      # ore and bacteria east, north past the labs and into the first smelter's head
+l.belt((20, 84), (39, 84), (39, 72), (70, 72), (70, 84), (68, 84)); seeder(l, 20, 84, 1, "jellynut", "jelly", "iron"); l.poles(); l.save()
+l = Lay("copperline")      # copper leaves by robots: one chest that gives everything away
+l.belt((4, 84), (16, 84)); l.put(IN, 17, 84, "W"); l.put("active-provider-chest", 18, 84); seeder(l, 4, 84, -1, "yumako", "yumako-mash", "copper"); l.poles(); l.save()
+for i, x in enumerate((22, 26)): l = Lay(f"iron{i + 1}"); ore_chamber(l, x, R, "iron"); l.poles(); l.save()
+for i, x in enumerate((6, 10, 14)): l = Lay(f"copper{i + 1}"); ore_chamber(l, x, R, "copper"); l.poles(); l.save()
+l = Lay("guard"); l.put("gun-turret", 34, 76); l.put("gun-turret", 13, 76); l.save()      # eggs that are left lying hatch
+l = Lay("tap"); l.put(IN, 31, 77, "S", **filt("nutrients"), **when("nutrients", "<", 25)); l.put(SC, 31, 76, **ask(nutrients=1)); l.poles(); l.save()      # a few nutrients off the ring for the bench that makes chambers

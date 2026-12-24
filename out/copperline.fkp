@@ -1,94 +1,28 @@
 fkp 3 copperline
-e copperline0 transport-belt 20,84 E
-e copperline1 transport-belt 21,84 E
-e copperline2 transport-belt 22,84 E
-e copperline3 transport-belt 23,84 E
-e copperline4 transport-belt 24,84 E
-e copperline5 transport-belt 25,84 E
-e copperline6 transport-belt 26,84 E
-e copperline7 transport-belt 27,84 E
-e copperline8 transport-belt 28,84 E
-e copperline9 transport-belt 29,84 E
-e copperline10 transport-belt 30,84 E
-e copperline11 transport-belt 31,84 E
-e copperline12 transport-belt 32,84 E
-e copperline13 transport-belt 33,84 E
-e copperline14 transport-belt 34,84 E
-e copperline15 transport-belt 35,84 E
-e copperline16 transport-belt 36,84 S
-e copperline17 transport-belt 36,85 S
-e copperline18 transport-belt 36,86 S
-e copperline19 transport-belt 36,87 S
-e copperline20 transport-belt 36,88 S
-e copperline21 transport-belt 36,89 S
-e copperline22 transport-belt 36,90 S
-e copperline23 transport-belt 36,91 S
-e copperline24 transport-belt 36,92 S
-e copperline25 transport-belt 36,93 S
-e copperline26 transport-belt 36,94 S
-e copperline27 transport-belt 36,95 S
-e copperline28 transport-belt 36,96 S
-e copperline29 transport-belt 36,97 S
-e copperline30 inserter 20,85 S use_filters=true filters='[{"index":1,"name":"copper-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"copper-ore","quality":"normal","comparator":"="}]'
-e copperline31 assembling-machine-1 20,87 recipe=copper-bacteria
-e copperline32 inserter 20,89 S use_filters=true filters='[{"index":1,"name":"yumako-mash","quality":"normal","comparator":"="}]'
-e copperline33 assembling-machine-1 20,91 recipe=yumako-processing
-e copperline34 inserter 20,93 S use_filters=true filters='[{"index":1,"name":"yumako","quality":"normal","comparator":"="}]'
-e copperline35 iron-chest 20,94
-e copperline36 inserter 22,87 W use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
-e copperline37 iron-chest 23,87
-e copperline38 inserter 22,91 W use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="},{"index":2,"name":"yumako-seed","quality":"normal","comparator":"="}]'
-e copperline39 iron-chest 23,91
-e copperline40 inserter 35,90 E
-e copperline41 stone-furnace 34,91
-e copperline42 inserter 32,90 E
-e copperline43 inserter 37,90 W
-e copperline44 stone-furnace 39,91
-e copperline45 inserter 40,90 W
-e copperline46 inserter 35,92 E
-e copperline47 stone-furnace 34,93
-e copperline48 inserter 32,92 E
-e copperline49 inserter 37,92 W
-e copperline50 stone-furnace 39,93
-e copperline51 inserter 40,92 W
-e copperline52 inserter 35,94 E
-e copperline53 stone-furnace 34,95
-e copperline54 inserter 32,94 E
-e copperline55 inserter 37,94 W
-e copperline56 stone-furnace 39,95
-e copperline57 inserter 40,94 W
-e copperline58 inserter 35,96 E
-e copperline59 stone-furnace 34,97
-e copperline60 inserter 32,96 E
-e copperline61 inserter 37,96 W
-e copperline62 stone-furnace 39,97
-e copperline63 inserter 40,96 W
-e copperline64 fast-inserter 31,88 S
-e copperline65 storage-chest 31,87
-e copperline66 fast-inserter 41,88 S
-e copperline67 storage-chest 41,87
-e copperline68 transport-belt 31,97
-e copperline69 transport-belt 31,96
-e copperline70 transport-belt 31,95
-e copperline71 transport-belt 31,94
-e copperline72 transport-belt 31,93
-e copperline73 transport-belt 31,92
-e copperline74 transport-belt 31,91
-e copperline75 transport-belt 31,90
-e copperline76 transport-belt 31,89
-e copperline77 transport-belt 41,97
-e copperline78 transport-belt 41,96
-e copperline79 transport-belt 41,95
-e copperline80 transport-belt 41,94
-e copperline81 transport-belt 41,93
-e copperline82 transport-belt 41,92
-e copperline83 transport-belt 41,91
-e copperline84 transport-belt 41,90
-e copperline85 transport-belt 41,89
-e copperline86 iron-chest 30,86
-e copperline87 inserter 30,85 S
-e copperline88 medium-electric-pole 35,93
-e copperline89 medium-electric-pole 22,88
-e copperline90 medium-electric-pole 42,93
-e copperline91 medium-electric-pole 42,87
-e copperline92 medium-electric-pole 19,93
+e copperline0 transport-belt 4,84 E
+e copperline1 transport-belt 5,84 E
+e copperline2 transport-belt 6,84 E
+e copperline3 transport-belt 7,84 E
+e copperline4 transport-belt 8,84 E
+e copperline5 transport-belt 9,84 E
+e copperline6 transport-belt 10,84 E
+e copperline7 transport-belt 11,84 E
+e copperline8 transport-belt 12,84 E
+e copperline9 transport-belt 13,84 E
+e copperline10 transport-belt 14,84 E
+e copperline11 transport-belt 15,84 E
+e copperline12 transport-belt 16,84 E
+e copperline13 inserter 17,84 W
+e copperline14 active-provider-chest 18,84
+e copperline15 inserter 4,85 S use_filters=true filters='[{"index":1,"name":"copper-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"copper-ore","quality":"normal","comparator":"="}]'
+e copperline16 assembling-machine-1 4,87 recipe=copper-bacteria
+e copperline17 inserter 4,89 S use_filters=true filters='[{"index":1,"name":"yumako-mash","quality":"normal","comparator":"="}]'
+e copperline18 assembling-machine-1 4,91 recipe=yumako-processing
+e copperline19 inserter 4,93 S use_filters=true filters='[{"index":1,"name":"yumako","quality":"normal","comparator":"="}]'
+e copperline20 iron-chest 4,94
+e copperline21 inserter 2,87 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e copperline22 iron-chest 1,87
+e copperline23 inserter 2,91 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="},{"index":2,"name":"yumako-seed","quality":"normal","comparator":"="}]'
+e copperline24 iron-chest 1,91
+e copperline25 medium-electric-pole 3,84
+e copperline26 medium-electric-pole 1,92

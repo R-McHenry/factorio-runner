@@ -55,16 +55,16 @@ plan("s2", "s1", [
 PUT = lambda item, n, x, y: G(f"putin.lua item={item} n={n} at={x},{y}")
 plan("s3", "s2", [
     block("the eggs home; three into the machine that makes chambers, the fourth waits for the breeder", [G("unload.lua only=pentapod-egg"), "  bf: paste out/bf.fkp @0,0 ghosts", "  nb: paste out/nb.fkp @0,0 ghosts"], paste("eggs", "eg"), ["  paste out/s_open.fkp @0,0 ghosts"], ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, nutrients=10, spoilage=170), job(51, 99, "biochamber", 3, wait=False), [PUT("pentapod-egg", 3, 51, 99)],
-        ["  when built bf", "  carry nutrients 6 in @22,69", "  carry spoilage 100 in @2,75", "  when built nb", "  carry nutrients 5 in @8,75", "  when built eg", PUT("pentapod-egg", 1, 17, 75), "  carry nutrients 5 in @17,75", PUT("nutrients", 30, 17, 75)], ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, spoilage=170), ["  when made pentapod-egg >= 2", "  at +2m", "  save s3"]),
-    ["[", "  at +4m", G("unload.lua"), "]"],
+        ["  when built bf", "  carry nutrients 6 in @22,69", "  carry spoilage 100 in @2,75", "  when built nb", "  carry nutrients 5 in @8,75", "  when built eg", PUT("pentapod-egg", 1, 17, 75), "  carry nutrients 5 in @17,75", PUT("nutrients", 30, 17, 75)], ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, spoilage=170), ["  when made pentapod-egg >= 2"]),
+    block("the spider for jellynut at once", ["  at +1m30s"], fetch(301, -190, "jellystem", 4), home(), unload(3), ["  save s3"]),
+    block("guns by the eggs, a nutrient tap", ["  decon 66,100,66,101", "  gu: paste out/guard.fkp @0,0 ghosts", "  when built gu", "  carry firearm-magazine 10 in @34,76", "  carry firearm-magazine 10 in @13,76", "  when robots construction idle >= 15"], paste("tap")),
 ], "22m")
 chamber = lambda n: [PUT("pentapod-egg", n, 51, 99)]
 plan("s4", "s3", [
-    block("jellynut first: the ring has little left", ["  paste out/s_open.fkp @0,0 ghosts"], fetch(301, -190, "jellystem", 4), fetch(221, -199, "iron-stromatolite", 5, 1), home(), unload(5)),
-    block("three more chambers", ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, nutrients=10, spoilage=170), chamber(3), ["  at +1m"], paste("agri", "ag"), paste("iron1", "i1"), paste("ironline", "il"), paste("copper1", "c1"), paste("copperline", "cl"),
-        ["  carry jellynut 60 in @4,94", "  carry yumako 60 in @20,94", "  carry spoilage 200 in @12,86", "  carry spoilage 200 in @30,86", "  when built ag", "  when built i1", "  when built c1"],
-        ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, stone=40), rehand(49, 95, "E"), job(47, 95, "stone-furnace", 8), ask(50, 95, iron_plate=50, electronic_circuit=20, landfill=3, steel_plate=20, spoilage=40), rehand(49, 95, "E"), job(47, 95, "agricultural-tower", 2), ["  at +1m", "  save s4"]),
+    block("iron and stone from the far stromatolites (a lake lies between: round by the jellynut hills)", go(301, -190), fetch(221, -199, "iron-stromatolite", 5, 1), go(301, -190), home(), unload(5)),
+    block("three more chambers", ["  paste out/s_open.fkp @0,0 ghosts"], ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, nutrients=10, spoilage=100), chamber(3), paste("agri", "ag"), paste("iron1", "i1"), paste("ironline", "il"), paste("copper1", "c1"), paste("copperline", "cl"),
+        ["  carry jellynut 60 in @20,94", "  carry yumako 60 in @4,94", "  when built ag", "  when built i1", "  when built c1"],
+        ask(50, 95, iron_plate=50, electronic_circuit=20, landfill=3, steel_plate=20, spoilage=40), rehand(49, 95, "E"), job(47, 95, "agricultural-tower", 2), ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 iron-gear-wheel", "  paste out/w_gear.fkp @0,0 ghosts", "  recipe @51,99 assembling-machine-1 electronic-circuit", "  paste out/s_circ.fkp @0,0 ghosts", "  at +1m", "  save s4"]),
     block("steel in the second smelter, spoilage as fuel", ask(67, 82, iron_ore=100, spoilage=100, wood=20), ask(67, 115, iron_plate=100, spoilage=100)),
     ["research automation-2 engine advanced-material-processing fluid-handling oil-gathering plastics electric-energy-distribution-1"],
-    ["gu: paste out/guard.fkp @0,0 ghosts"],
 ], "45m")

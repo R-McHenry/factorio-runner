@@ -4,4 +4,3 @@ e iron31 inserter 13,79 use_filters=true filters='[{"index":1,"name":"bioflux","
 e iron32 inserter 15,79 S use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
 e iron33 fast-inserter 13,83 use_filters=true filters='[{"index":1,"name":"iron-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"iron-ore","quality":"normal","comparator":"="}]'
 e iron34 inserter 15,83 S use_filters=true filters='[{"index":1,"name":"iron-bacteria","quality":"normal","comparator":"="}]'
-e iron35 medium-electric-pole 16,83
