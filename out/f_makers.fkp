@@ -1,0 +1,90 @@
+fkp 3 f_makers
+inst m literal origin -191,-85 rot 0 box 0,0,42,46
+cover power
+w 0 copper m/e1 m/e2
+w 0 copper m/e1 m/e13
+w 0 copper m/e13 m/e14
+w 0 copper m/e13 m/e25
+w 0 copper m/e13 m/e51
+w 0 copper m/e25 m/e55
+w 0 copper m/e25 m/e56
+w 0 copper m/e26 m/e46
+w 0 copper m/e26 m/e55
+w 0 copper m/e31 m/e36
+w 0 copper m/e36 m/e41
+w 0 copper m/e41 m/e46
+w 0 copper m/e47 m/e48
+w 0 copper m/e48 m/e49
+w 0 copper m/e49 m/e50
+w 0 copper m/e49 m/e54
+w 0 copper m/e50 m/e51
+w 0 copper m/e52 m/e53
+w 0 copper m/e53 m/e54
+w 0 copper m/e53 m/e57
+w 0 copper m/e56 m/e60
+w 0 copper m/e57 m/e58
+w 0 copper m/e58 m/e59
+w 0 copper m/e58 m/e61
+w 0 copper m/e61 m/e62
+e m/e1 medium-electric-pole -190,-55
+e m/e2 medium-electric-pole -190,-51
+e m/e3 assembling-machine-2 -188,-53 recipe=accumulator
+e m/e4 fast-inserter -188,-55 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"accumulator"},"comparator":"<","constant":20}'
+e m/e5 passive-provider-chest -188,-56
+e m/e6 fast-inserter -188,-51 S
+e m/e7 requester-chest -188,-50 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":4},{"index":2,"name":"battery","quality":"normal","comparator":"=","count":10}]}]}'
+e m/e8 assembling-machine-2 -185,-53 recipe=iron-stick
+e m/e9 fast-inserter -185,-55 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-stick"},"comparator":"<","constant":100}'
+e m/e10 passive-provider-chest -185,-56
+e m/e11 fast-inserter -185,-51 S
+e m/e12 requester-chest -185,-50 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":20}]}]}'
+e m/e13 medium-electric-pole -183,-55
+e m/e14 medium-electric-pole -183,-51
+e m/e15 assembling-machine-2 -181,-53 recipe=electromagnetic-plant
+e m/e16 fast-inserter -181,-55 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electromagnetic-plant"},"comparator":"<","constant":2}'
+e m/e17 passive-provider-chest -181,-56
+e m/e18 fast-inserter -181,-51 S
+e m/e19 requester-chest -181,-50 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":50},{"index":2,"name":"processing-unit","quality":"normal","comparator":"=","count":50},{"index":3,"name":"holmium-plate","quality":"normal","comparator":"=","count":150},{"index":4,"name":"refined-concrete","quality":"normal","comparator":"=","count":50}]}]}'
+e m/e20 assembling-machine-2 -178,-53 recipe=recycler
+e m/e21 fast-inserter -178,-55 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"recycler"},"comparator":"<","constant":4}'
+e m/e22 passive-provider-chest -178,-56
+e m/e23 fast-inserter -178,-51 S
+e m/e24 requester-chest -178,-50 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":20},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":40},{"index":3,"name":"processing-unit","quality":"normal","comparator":"=","count":6},{"index":4,"name":"concrete","quality":"normal","comparator":"=","count":20}]}]}'
+e m/e25 medium-electric-pole -176,-55
+e m/e26 medium-electric-pole -176,-51
+e m/e27 requester-chest -190,-45 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":20}]}]}'
+e m/e28 fast-inserter -190,-44 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":400}'
+e m/e29 recycler -190,-42 S
+e m/e30 active-provider-chest -189,-39
+e m/e31 medium-electric-pole -188,-44
+e m/e32 requester-chest -186,-45 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"=","count":20}]}]}'
+e m/e33 fast-inserter -186,-44 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"plastic-bar"},"comparator":"<","constant":200}'
+e m/e34 recycler -186,-42 S
+e m/e35 active-provider-chest -185,-39
+e m/e36 medium-electric-pole -184,-44
+e m/e37 requester-chest -182,-45 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"=","count":20}]}]}'
+e m/e38 fast-inserter -182,-44 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":200}'
+e m/e39 recycler -182,-42 S
+e m/e40 active-provider-chest -181,-39
+e m/e41 medium-electric-pole -180,-44
+e m/e42 requester-chest -178,-45 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":20}]}]}'
+e m/e43 fast-inserter -178,-44 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":200}'
+e m/e44 recycler -178,-42 S
+e m/e45 active-provider-chest -177,-39
+e m/e46 medium-electric-pole -176,-44
+e m/e47 medium-electric-pole -191,-77
+e m/e48 medium-electric-pole -186,-80
+e m/e49 medium-electric-pole -183,-72
+e m/e50 medium-electric-pole -183,-63
+e m/e51 medium-electric-pole -180,-61
+e m/e52 medium-electric-pole -179,-85
+e m/e53 medium-electric-pole -177,-80
+e m/e54 medium-electric-pole -177,-77
+e m/e55 medium-electric-pole -176,-53
+e m/e56 medium-electric-pole -171,-55
+e m/e57 medium-electric-pole -169,-81
+e m/e58 medium-electric-pole -164,-82
+e m/e59 medium-electric-pole -164,-73
+e m/e60 medium-electric-pole -163,-53
+e m/e61 medium-electric-pole -156,-82
+e m/e62 medium-electric-pole -149,-77

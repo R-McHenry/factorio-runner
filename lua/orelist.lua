@@ -1,0 +1,1 @@
+local w=ARGS.words local s=game.surfaces[w[1]] local r={} for _,e in pairs(s.find_entities_filtered{type='resource',name=w[6],area={{tonumber(w[2]),tonumber(w[3])},{tonumber(w[4]),tonumber(w[5])}}}) do r[#r+1]=math.floor(e.position.x)..' '..math.floor(e.position.y)..' '..e.amount end rcon.print(table.concat(r,'\n'))

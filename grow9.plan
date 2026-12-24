@@ -60,6 +60,9 @@ on keep repeat 20s when alert no-research do research space-platform space-scien
   carry advanced-circuit 5 in @20,52 --name iron-chest
   carry stone-brick 10 in @20,53 --name iron-chest
   when made electric-furnace >= 1
+  recipe @17,53 assembling-machine-2 copper-cable
+  at +25m
+  carry copper-cable 2800 in @14,46 --name iron-chest
   recipe @17,53 assembling-machine-2 cargo-landing-pad
   when have concrete >= 200 and have processing-unit >= 10
   carry concrete 200 in @14,53 --name iron-chest
@@ -104,6 +107,16 @@ on keep repeat 20s when alert no-research do research space-platform space-scien
   carry steel-plate 1350 in @14,45 --name iron-chest
   when have copper-cable >= 1400
   carry copper-cable 1350 in @14,46 --name iron-chest
+  at +10m
+  when have steel-plate >= 1400
+  carry steel-plate 1400 in @14,45 --name iron-chest
+  at +10m
+  when have steel-plate >= 1400
+  carry steel-plate 1400 in @14,45 --name iron-chest
+]
+[ when made solar-panel >= 3                       # panels want steel of their own; then the bench turns copper to cable again for the last of the floor
+  carry steel-plate 80 in @20,52 --name iron-chest
+  carry electronic-circuit 180 in @20,53 --name iron-chest
 ]
 [ # stone for the pad's concrete
   when have stone >= 700
