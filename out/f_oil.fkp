@@ -1,56 +1,56 @@
 fkp 3 f_oil
-w 0 copper f_mall/1 f_mall/391
-w 0 copper f_mall/391 f_polemaker/403
-w 0 copper f_mall/391 f_rec5/406
-w 0 copper f_boot/392 f_boot/393
-w 0 copper f_boot/392 f_mall/391
-w 0 copper f_boot/392 f_rec5/406
-w 0 copper f_boot/392 f_mall/1
-w 0 copper f_boot/393 f_boot/394
-w 0 copper f_boot/394 f_boot/395
-w 0 copper f_boot/394 f_boot/396
-w 0 copper f_boot/394 f_boot/397
-w 0 copper f_boot/395 f_boot/396
-w 0 copper f_boot/396 f_boot/397
-w 0 copper f_base/398 f_boot/395
-w 0 copper f_base/398 f_boot/396
-w 0 copper f_base/398 f_base/399
-w 0 copper f_base/398 f_rec4/405
-w 0 copper f_base/398 f_rec3/404
-w 0 copper f_base/399 f_base/400
-w 0 copper f_base/399 f_rec3/404
-w 0 copper f_base/399 f_sol/409
-w 0 copper f_base/400 f_sol/410
-w 0 copper f_base/400 f_base/401
-w 0 copper f_base/401 f_base/402
-w 0 copper f_base/402 f_rplas/407
-w 0 copper f_base/402 f_oil/411
-w 0 copper f_rec3/404 f_rec4/405
-w 0 copper f_rec3/404 f_sol/409
-w 0 copper f_rgear/408 f_rplas/407
-w 0 copper f_sol/409 f_sol/410
-w 0 copper f_oil/411 f_oil/412
+w 0 copper f_mall/1 f_mall/411
+w 0 copper f_mall/411 f_rec5/426
+w 0 copper f_mall/411 f_polemaker/423
+w 0 copper f_boot/412 f_mall/411
+w 0 copper f_boot/412 f_rec5/426
+w 0 copper f_boot/412 f_boot/413
+w 0 copper f_boot/412 f_mall/1
+w 0 copper f_boot/413 f_boot/414
+w 0 copper f_boot/414 f_boot/417
+w 0 copper f_boot/414 f_boot/415
+w 0 copper f_boot/414 f_boot/416
+w 0 copper f_boot/415 f_boot/416
+w 0 copper f_boot/416 f_boot/417
+w 0 copper f_base/418 f_base/419
+w 0 copper f_base/418 f_rec3/424
+w 0 copper f_base/418 f_rec4/425
+w 0 copper f_base/418 f_boot/416
+w 0 copper f_base/418 f_boot/415
+w 0 copper f_base/419 f_rec3/424
+w 0 copper f_base/419 f_base/420
+w 0 copper f_base/419 f_sol/429
+w 0 copper f_base/420 f_base/421
+w 0 copper f_base/420 f_sol/430
+w 0 copper f_base/421 f_base/422
+w 0 copper f_base/422 f_rplas/427
+w 0 copper f_base/422 f_oil/431
+w 0 copper f_rec3/424 f_rec4/425
+w 0 copper f_rec3/424 f_sol/429
+w 0 copper f_rgear/428 f_rplas/427
+w 0 copper f_sol/429 f_sol/430
+w 0 copper f_oil/431 f_oil/432
 e f_mall/1 medium-electric-pole -26,-120
-e f_mall/391 medium-electric-pole -30,-116
-e f_boot/392 medium-electric-pole -33,-123
-e f_boot/393 medium-electric-pole -33,-132
-e f_boot/394 medium-electric-pole -42,-132
-e f_boot/395 medium-electric-pole -42,-125
-e f_boot/396 medium-electric-pole -45,-125
-e f_boot/397 medium-electric-pole -45,-132
-e f_base/398 medium-electric-pole -46,-117
-e f_base/399 medium-electric-pole -46,-115
-e f_base/400 medium-electric-pole -47,-107
-e f_base/401 medium-electric-pole -47,-99
-e f_base/402 medium-electric-pole -47,-93
-e f_polemaker/403 medium-electric-pole -29,-109
-e f_rec3/404 medium-electric-pole -45,-115
-e f_rec4/405 medium-electric-pole -42,-116
-e f_rec5/406 medium-electric-pole -33,-121
-e f_rplas/407 medium-electric-pole -40,-93
-e f_rgear/408 medium-electric-pole -36,-93
-e f_sol/409 medium-electric-pole -48,-115
-e f_sol/410 medium-electric-pole -48,-107
+e f_mall/411 medium-electric-pole -30,-116
+e f_boot/412 medium-electric-pole -33,-123
+e f_boot/413 medium-electric-pole -33,-132
+e f_boot/414 medium-electric-pole -42,-132
+e f_boot/415 medium-electric-pole -42,-125
+e f_boot/416 medium-electric-pole -45,-125
+e f_boot/417 medium-electric-pole -45,-132
+e f_base/418 medium-electric-pole -46,-117
+e f_base/419 medium-electric-pole -46,-115
+e f_base/420 medium-electric-pole -47,-107
+e f_base/421 medium-electric-pole -47,-99
+e f_base/422 medium-electric-pole -47,-93
+e f_polemaker/423 medium-electric-pole -29,-109
+e f_rec3/424 medium-electric-pole -45,-115
+e f_rec4/425 medium-electric-pole -42,-116
+e f_rec5/426 medium-electric-pole -33,-121
+e f_rplas/427 medium-electric-pole -40,-93
+e f_rgear/428 medium-electric-pole -36,-93
+e f_sol/429 medium-electric-pole -48,-115
+e f_sol/430 medium-electric-pole -48,-107
 e f_oil/112 offshore-pump -73,-104 W
 e f_oil/113 pipe -72,-104
 e f_oil/114 pipe -71,-104
@@ -132,5 +132,5 @@ e f_oil/189 pipe -61,-80
 e f_oil/190 pipe -60,-80
 e f_oil/191 pipe -59,-80
 e f_oil/192 pipe -58,-80
-e f_oil/411 medium-electric-pole -55,-91
-e f_oil/412 medium-electric-pole -59,-88
+e f_oil/431 medium-electric-pole -55,-91
+e f_oil/432 medium-electric-pole -59,-88

@@ -1,0 +1,110 @@
+fkp 3 sci2
+w 0 copper oil2/3320 sci2/5230
+w 0 copper iron2p/3641 sci2/5233
+w 0 copper iron2p/3642 sci2/5237
+w 0 copper iron2p/3643 sci2/5231
+w 0 copper iron2p/3650 sci2/5237
+w 0 copper iron2p/3650 sci2/5232
+w 0 copper sci2/5231 sci2/5238
+w 0 copper sci2/5231 sci2/5236
+w 0 copper sci2/5232 sci2/5234
+w 0 copper sci2/5233 sci2/5241
+w 0 copper sci2/5233 sci2/5235
+w 0 copper sci2/5235 sci2/5241
+w 0 copper sci2/5236 sci2/5238
+w 0 copper sci2/5236 sci2/5239
+w 0 copper sci2/5236 sci2/5240
+w 0 copper sci2/5238 sci2/5240
+w 0 copper sci2/5238 sci2/5239
+e oil2/3320 big-electric-pole 154,-21
+e iron2p/3641 big-electric-pole 133,-38
+e iron2p/3642 big-electric-pole 155,-38
+e iron2p/3643 big-electric-pole 182,-38
+e iron2p/3650 medium-electric-pole 156,-38
+e sci2/5155 requester-chest 137,-35 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e sci2/5156 fast-inserter 138,-35 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":3,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e sci2/5157 assembling-machine-2 140,-35 recipe=inserter
+e sci2/5158 fast-inserter 142,-35 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"inserter","type":"item"}}'
+e sci2/5159 passive-provider-chest 143,-35
+e sci2/5160 requester-chest 146,-35 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e sci2/5161 fast-inserter 147,-35 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
+e sci2/5162 assembling-machine-2 149,-35 recipe=transport-belt
+e sci2/5163 fast-inserter 151,-35 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":700,"first_signal":{"name":"transport-belt","type":"item"}}'
+e sci2/5164 passive-provider-chest 152,-35
+e sci2/5165 requester-chest 155,-35 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"inserter","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"transport-belt","quality":"normal"}],"index":1}]}'
+e sci2/5166 fast-inserter 156,-35 W filters='[{"comparator":"=","index":1,"name":"transport-belt","quality":"normal"},{"comparator":"=","index":2,"name":"inserter","quality":"normal"}]' use_filters=true
+e sci2/5167 assembling-machine-2 158,-35 recipe=logistic-science-pack
+e sci2/5168 fast-inserter 160,-35 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e sci2/5169 passive-provider-chest 161,-35
+e sci2/5170 requester-chest 164,-35 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"inserter","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"transport-belt","quality":"normal"}],"index":1}]}'
+e sci2/5171 fast-inserter 165,-35 W filters='[{"comparator":"=","index":1,"name":"transport-belt","quality":"normal"},{"comparator":"=","index":2,"name":"inserter","quality":"normal"}]' use_filters=true
+e sci2/5172 assembling-machine-2 167,-35 recipe=logistic-science-pack
+e sci2/5173 fast-inserter 169,-35 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e sci2/5174 passive-provider-chest 170,-35
+e sci2/5175 requester-chest 173,-35 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"inserter","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"transport-belt","quality":"normal"}],"index":1}]}'
+e sci2/5176 fast-inserter 174,-35 W filters='[{"comparator":"=","index":1,"name":"transport-belt","quality":"normal"},{"comparator":"=","index":2,"name":"inserter","quality":"normal"}]' use_filters=true
+e sci2/5177 assembling-machine-2 176,-35 recipe=logistic-science-pack
+e sci2/5178 fast-inserter 178,-35 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e sci2/5179 passive-provider-chest 179,-35
+e sci2/5180 requester-chest 137,-31 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"inserter","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"transport-belt","quality":"normal"}],"index":1}]}'
+e sci2/5181 fast-inserter 138,-31 W filters='[{"comparator":"=","index":1,"name":"transport-belt","quality":"normal"},{"comparator":"=","index":2,"name":"inserter","quality":"normal"}]' use_filters=true
+e sci2/5182 assembling-machine-2 140,-31 recipe=logistic-science-pack
+e sci2/5183 fast-inserter 142,-31 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e sci2/5184 passive-provider-chest 143,-31
+e sci2/5185 requester-chest 146,-31 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
+e sci2/5186 fast-inserter 147,-31 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
+e sci2/5187 assembling-machine-2 149,-31 recipe=automation-science-pack
+e sci2/5188 fast-inserter 151,-31 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e sci2/5189 passive-provider-chest 152,-31
+e sci2/5190 requester-chest 155,-31 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
+e sci2/5191 fast-inserter 156,-31 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
+e sci2/5192 assembling-machine-2 158,-31 recipe=automation-science-pack
+e sci2/5193 fast-inserter 160,-31 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e sci2/5194 passive-provider-chest 161,-31
+e sci2/5195 requester-chest 164,-31 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"grenade","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"stone-wall","quality":"normal"}],"index":1}]}'
+e sci2/5196 fast-inserter 165,-31 W filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","index":2,"name":"grenade","quality":"normal"},{"comparator":"=","index":3,"name":"stone-wall","quality":"normal"}]' use_filters=true
+e sci2/5197 assembling-machine-2 167,-31 recipe=military-science-pack
+e sci2/5198 fast-inserter 169,-31 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"military-science-pack","type":"item"}}'
+e sci2/5199 passive-provider-chest 170,-31
+e sci2/5200 requester-chest 173,-31 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"grenade","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"stone-wall","quality":"normal"}],"index":1}]}'
+e sci2/5201 fast-inserter 174,-31 W filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","index":2,"name":"grenade","quality":"normal"},{"comparator":"=","index":3,"name":"stone-wall","quality":"normal"}]' use_filters=true
+e sci2/5202 assembling-machine-2 176,-31 recipe=military-science-pack
+e sci2/5203 fast-inserter 178,-31 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"military-science-pack","type":"item"}}'
+e sci2/5204 passive-provider-chest 179,-31
+e sci2/5205 requester-chest 137,-27 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"coal","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e sci2/5206 fast-inserter 138,-27 W filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"},{"comparator":"=","index":2,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e sci2/5207 assembling-machine-2 140,-27 recipe=grenade
+e sci2/5208 fast-inserter 142,-27 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"grenade","type":"item"}}'
+e sci2/5209 passive-provider-chest 143,-27
+e sci2/5210 requester-chest 146,-27 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"stone-brick","quality":"normal"}],"index":1}]}'
+e sci2/5211 fast-inserter 147,-27 W filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","index":3,"name":"stone-brick","quality":"normal"}]' use_filters=true
+e sci2/5212 assembling-machine-2 149,-27 recipe=electric-furnace
+e sci2/5213 fast-inserter 151,-27 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"electric-furnace","type":"item"}}'
+e sci2/5214 passive-provider-chest 152,-27
+e sci2/5215 requester-chest 155,-27 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e sci2/5216 fast-inserter 156,-27 W filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"}]' use_filters=true
+e sci2/5217 assembling-machine-2 158,-27 recipe=productivity-module
+e sci2/5218 fast-inserter 160,-27 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"productivity-module","type":"item"}}'
+e sci2/5219 passive-provider-chest 161,-27
+e sci2/5220 requester-chest 164,-27 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"rail","quality":"normal"},{"comparator":"=","count":4,"index":2,"name":"electric-furnace","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"productivity-module","quality":"normal"}],"index":1}]}'
+e sci2/5221 fast-inserter 165,-27 W filters='[{"comparator":"=","index":1,"name":"rail","quality":"normal"},{"comparator":"=","index":2,"name":"electric-furnace","quality":"normal"},{"comparator":"=","index":3,"name":"productivity-module","quality":"normal"}]' use_filters=true
+e sci2/5222 assembling-machine-2 167,-27 recipe=production-science-pack
+e sci2/5223 fast-inserter 169,-27 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"production-science-pack","type":"item"}}'
+e sci2/5224 passive-provider-chest 170,-27
+e sci2/5225 requester-chest 173,-27 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"rail","quality":"normal"},{"comparator":"=","count":4,"index":2,"name":"electric-furnace","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"productivity-module","quality":"normal"}],"index":1}]}'
+e sci2/5226 fast-inserter 174,-27 W filters='[{"comparator":"=","index":1,"name":"rail","quality":"normal"},{"comparator":"=","index":2,"name":"electric-furnace","quality":"normal"},{"comparator":"=","index":3,"name":"productivity-module","quality":"normal"}]' use_filters=true
+e sci2/5227 assembling-machine-2 176,-27 recipe=production-science-pack
+e sci2/5228 fast-inserter 178,-27 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"production-science-pack","type":"item"}}'
+e sci2/5229 passive-provider-chest 179,-27
+e sci2/5230 medium-electric-pole 153,-28
+e sci2/5231 medium-electric-pole 177,-33
+e sci2/5232 medium-electric-pole 163,-34
+e sci2/5233 medium-electric-pole 139,-33
+e sci2/5234 medium-electric-pole 162,-30
+e sci2/5235 medium-electric-pole 144,-30
+e sci2/5236 medium-electric-pole 172,-30
+e sci2/5237 medium-electric-pole 150,-38
+e sci2/5238 medium-electric-pole 171,-30
+e sci2/5239 medium-electric-pole 171,-32
+e sci2/5240 medium-electric-pole 175,-29
+e sci2/5241 medium-electric-pole 141,-29

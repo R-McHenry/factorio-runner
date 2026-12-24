@@ -108,3 +108,11 @@ for x in (70, 73): W.add(g, 'electric-mining-drill', x, -11, 'N')
 for x in (56, 60, 64, 68):
     W.add(g, 'requester-chest', x, -5, **reqs(stone=100)); hand(g, x, -4, 'N'); W.add(g, 'electric-furnace', x, -2); hand(g, x, 0, 'N', **limit('stone-brick', 1500)); W.add(g, 'passive-provider-chest', x, 1)
 W.autopole(g); W.connect(g); trim(g)
+g = 'sci2'      # more of the packs that lag, all from robots' chests round the port at 159,-39
+_c = [('inserter', 400, dict(electronic_circuit=50, iron_gear_wheel=50, iron_plate=50)), ('transport-belt', 700, dict(iron_gear_wheel=50, iron_plate=50))] \
+   + [('logistic-science-pack', 1000, dict(inserter=30, transport_belt=30))] * 4 + [('automation-science-pack', 1000, dict(copper_plate=50, iron_gear_wheel=50))] * 2 \
+   + [('military-science-pack', 1000, dict(piercing_rounds_magazine=20, grenade=20, stone_wall=40))] * 2 + [('grenade', 200, dict(coal=100, iron_plate=50))] \
+   + [('electric-furnace', 40, dict(steel_plate=40, advanced_circuit=20, stone_brick=40)), ('productivity-module', 40, dict(advanced_circuit=40, electronic_circuit=40))] \
+   + [('production-science-pack', 1000, dict(rail=200, electric_furnace=4, productivity_module=4))] * 2
+for i, (rc, n, r) in enumerate(_c): cell(g, 137 + 9 * (i % 5), -35 + 4 * (i // 5), rc, rc, n, **r)
+W.autopole(g); W.connect(g); trim(g)

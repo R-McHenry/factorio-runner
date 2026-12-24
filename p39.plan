@@ -1,0 +1,9 @@
+# (goes on from p38 stopped at 91h20 and saved as s39a) an open-ended keeper: research from what is in stock, efficiency modules; the works are led by hand while it plays
+from s39a
+on fillq repeat 5m when have iron-plate >= 1 do game --file lua/fillq.lua first=physical-projectile-damage-5,weapon-shooting-speed-5,worker-robots-speed-5,scrap-recycling-productivity,mining-productivity-3,research-speed-6,worker-robots-storage-3
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 900 do carry iron-ore 50 in @48,-40 --name steel-chest
+on mods repeat 10m when have efficiency-module >= 6 do game --file lua/mods.lua item=efficiency-module of=electric-furnace,electric-mining-drill
+[ at +1m
+  save s39b
+]
+end +9000m
