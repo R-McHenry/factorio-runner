@@ -936,49 +936,49 @@ warn "opening 18d3c04d3e81"
   when built p5
   when built bl
   gu: paste out/guard.fkp @0,0 ghosts
-  when built gu and have firearm-magazine >= 160
-  carry firearm-magazine 10 in @39,-89
-  carry firearm-magazine 10 in @41,-89
-  carry firearm-magazine 10 in @47,-89
-  carry firearm-magazine 10 in @49,-89
-  carry firearm-magazine 10 in @55,-89
-  carry firearm-magazine 10 in @57,-89
-  carry firearm-magazine 10 in @63,-89
-  carry firearm-magazine 10 in @65,-89
-  carry firearm-magazine 10 in @71,-89
-  carry firearm-magazine 10 in @73,-89
-  carry firearm-magazine 10 in @79,-89
-  carry firearm-magazine 10 in @81,-89
-  carry firearm-magazine 10 in @87,-89
-  carry firearm-magazine 10 in @89,-89
-  carry firearm-magazine 10 in @95,-89
-  carry firearm-magazine 10 in @97,-89
+  when built gu and have firearm-magazine >= 80
+  carry firearm-magazine 5 in @39,-89
+  carry firearm-magazine 5 in @41,-89
+  carry firearm-magazine 5 in @47,-89
+  carry firearm-magazine 5 in @49,-89
+  carry firearm-magazine 5 in @55,-89
+  carry firearm-magazine 5 in @57,-89
+  carry firearm-magazine 5 in @63,-89
+  carry firearm-magazine 5 in @65,-89
+  carry firearm-magazine 5 in @71,-89
+  carry firearm-magazine 5 in @73,-89
+  carry firearm-magazine 5 in @79,-89
+  carry firearm-magazine 5 in @81,-89
+  carry firearm-magazine 5 in @87,-89
+  carry firearm-magazine 5 in @89,-89
+  carry firearm-magazine 5 in @95,-89
+  carry firearm-magazine 5 in @97,-89
 ]
 [ # the guards of the north-west (the water) and of the west (the mines)
   when built gu
   g3: paste out/guard3.fkp @0,0 ghosts
   g2: paste out/guard2.fkp @0,0 ghosts
-  when built g3 and have firearm-magazine >= 80
-  carry firearm-magazine 10 in @-23,-36
-  carry firearm-magazine 10 in @-21,-42
-  carry firearm-magazine 10 in @-18,-43
-  carry firearm-magazine 10 in @-18,-40
-  carry firearm-magazine 10 in @-31,-27
-  carry firearm-magazine 10 in @-31,-24
-  carry firearm-magazine 10 in @-31,-7
-  carry firearm-magazine 10 in @-31,-4
+  when built g3 and have firearm-magazine >= 40
+  carry firearm-magazine 5 in @-23,-36
+  carry firearm-magazine 5 in @-21,-42
+  carry firearm-magazine 5 in @-18,-43
+  carry firearm-magazine 5 in @-18,-40
+  carry firearm-magazine 5 in @-31,-27
+  carry firearm-magazine 5 in @-31,-24
+  carry firearm-magazine 5 in @-31,-7
+  carry firearm-magazine 5 in @-31,-4
   when built g2
   at +20s
-  when have firearm-magazine >= 80
-  carry firearm-magazine 10 in @-63,23
-  carry firearm-magazine 10 in @-63,25
-  carry firearm-magazine 10 in @-63,39
-  carry firearm-magazine 10 in @-63,41
-  carry firearm-magazine 10 in @-45,67
-  carry firearm-magazine 10 in @-45,69
-  carry firearm-magazine 10 in @-45,85
-  carry firearm-magazine 10 in @-45,87
-  at +15m
+  when have firearm-magazine >= 40
+  carry firearm-magazine 5 in @-63,23
+  carry firearm-magazine 5 in @-63,25
+  carry firearm-magazine 5 in @-63,39
+  carry firearm-magazine 5 in @-63,41
+  carry firearm-magazine 5 in @-45,67
+  carry firearm-magazine 5 in @-45,69
+  carry firearm-magazine 5 in @-45,85
+  carry firearm-magazine 5 in @-45,87
+  at +10m
   when have firearm-magazine >= 160
   carry firearm-magazine 10 in @-63,23
   carry firearm-magazine 10 in @-63,25

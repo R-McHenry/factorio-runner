@@ -5,7 +5,7 @@
 local s, f = game.surfaces.nauvis, game.forces.player
 local kv = ARGS and ARGS.kv or {} local keep = tonumber(kv.keep or 0)
 local UP = {["iron-gear-wheel"]=1, ["advanced-circuit"]=2, ["chemical-science-pack"]=3, ["assembling-machine-1"]=1.5, ["assembling-machine-2"]=1.6, ["engine-unit"]=5, ["electronic-circuit"]=5.5, ["copper-cable"]=5.6, ["automation-science-pack"]=4, ["logistic-science-pack"]=4.5, ["inserter"]=1.2}
-local MO = {["crude"]=1, ["advanced-circuit"]=2, ["chemical-science-pack"]=3, ["processing-unit"]=2.5, ["rocket-silo"]=2.4, ["rocket-part"]=0.5, ["electric-engine-unit"]=4, ["low-density-structure"]=4.5, ["space-platform-foundation"]=4.6, ["space-platform-starter-pack"]=0.6, ["rocket-fuel"]=5, ["concrete"]=4.7, ["automation-science-pack"]=6, ["engine-unit"]=7, ["electronic-circuit"]=6.5, ["lab"]=8, ["sulfuric-acid"]=9, ["plastic-bar"]=3.5}
+local MO = {["crude"]=2.2, ["advanced-circuit"]=2, ["chemical-science-pack"]=3, ["processing-unit"]=2.5, ["rocket-silo"]=2.4, ["rocket-part"]=0.5, ["electric-engine-unit"]=4, ["low-density-structure"]=4.5, ["space-platform-foundation"]=4.6, ["space-platform-starter-pack"]=0.6, ["rocket-fuel"]=5, ["concrete"]=4.7, ["automation-science-pack"]=6, ["engine-unit"]=7, ["electronic-circuit"]=6.5, ["lab"]=8, ["sulfuric-acid"]=9, ["plastic-bar"]=3.5}
 local function stock(n) local t = 0 for _, net in pairs(f.logistic_networks.nauvis or {}) do t = t + net.get_item_count(n) end return t end
 local gh = {} for _, g in pairs(s.find_entities_filtered{type = "entity-ghost", force = f}) do gh[g.ghost_name] = (gh[g.ghost_name] or 0) + 1 end
 local free = stock("assembling-machine-2") - (gh["assembling-machine-2"] or 0) - keep

@@ -160,7 +160,7 @@ from rg
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
-  when made speed-module >= 64
+  when made speed-module >= 40
   recipe @58,-1 assembling-machine-2 wooden-chest
 ]
 [ # the rocket's goods
@@ -370,20 +370,20 @@ from rg
   when built p5
   when built bl
   gu: paste out/guard.fkp @0,0 ghosts
-  when built gu and have firearm-magazine >= 160
-{GUNS}
+  when built gu and have firearm-magazine >= 80
+{GUNS:5}
 ]
 [ # the guards of the north-west (the water) and of the west (the mines)
   when built gu
   g3: paste out/guard3.fkp @0,0 ghosts
   g2: paste out/guard2.fkp @0,0 ghosts
-  when built g3 and have firearm-magazine >= 80
-{GUNS3}
+  when built g3 and have firearm-magazine >= 40
+{GUNS3:5}
   when built g2
   at +20s
-  when have firearm-magazine >= 80
-{GUNS2}
-  at +15m
+  when have firearm-magazine >= 40
+{GUNS2:5}
+  at +10m
   when have firearm-magazine >= 160
 {GUNS2}
 {GUNS3}
