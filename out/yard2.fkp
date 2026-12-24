@@ -1,14 +1,14 @@
 fkp 3 yard2
-e yard21 requester-chest 7,15 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":60,"index":4,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":60,"index":5,"name":"pipe","quality":"normal"},{"comparator":"=","count":40,"index":6,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":4,"index":7,"name":"assembling-machine-1","quality":"normal"}],"index":1}]}'
+e yard21 requester-chest 7,15 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":60,"index":4,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":200,"index":5,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":100,"index":6,"name":"pipe","quality":"normal"},{"comparator":"=","count":40,"index":7,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":4,"index":8,"name":"assembling-machine-1","quality":"normal"}],"index":1}]}'
 e yard22 assembling-machine-2 7,12 recipe=engine-unit
 e yard23 inserter 7,14 S
 e yard24 inserter 5,12 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"engine-unit","type":"item"}}'
 e yard25 assembling-machine-2 10,15 recipe=chemical-plant
 e yard26 inserter 8,15 W
 e yard27 inserter 10,17 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"chemical-plant","type":"item"}}'
-e yard28 assembling-machine-2 7,18 recipe=pumpjack
+e yard28 assembling-machine-2 7,18 recipe=steam-engine
 e yard29 inserter 7,16
-e yard210 inserter 9,18 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"pumpjack","type":"item"}}'
+e yard210 inserter 9,18 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"steam-engine","type":"item"}}'
 e yard211 assembling-machine-2 4,15 recipe=inserter
 e yard212 inserter 6,15 E
 e yard213 inserter 4,13 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"inserter","type":"item"}}'

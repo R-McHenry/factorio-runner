@@ -102,7 +102,7 @@ v.add("pumpjack", 85, -40, "W"); v.add("pumpjack", 88, -38, "N")
 v.line("pipe", 83, -41, 83, -41); v.line("pipe", 89, -40, 89, -41)
 v.line("pipe", 89, -42, 68, -42); v.line("pipe", 68, -43, 68, -58)
 v.line("pipe", 63, -48, 67, -48)                       # acid to the steam plant
-v.add("requester-chest", 62, -52, **requests({"calcite": 30, "coal": 20, "tungsten-ore": 20}))
+v.add("requester-chest", 62, -52, **requests({"calcite": 300, "coal": 20}))
 v.add("fast-inserter", 62, -51, "N"); v.add("chemical-plant", 61, -49, "E", recipe="acid-neutralisation")
 v.line("pipe", 45, -50, 59, -50)                       # the steam header
 for x in (45, 48, 51, 54, 57): v.add("steam-turbine", x, -53); v.add("steam-turbine", x, -47)
@@ -417,7 +417,7 @@ def fuel2(X, Y):
     return h
 h = fuel2(-10, 67); h.line("pipe", -7, 51, -6, 51); h.line("pipe", -8, 50, -7, 50); h.add("pipe-to-ground", -8, 51, "N"); h.add("pipe-to-ground", -8, 53, "S"); main(h, way(site, (-12, 67), (-8, 54), fluid=True)); polechain(h, (-9, 59), (-8, 63)); polechain(h, (-8, 63), (-8, 71)); h.pole(-3, 63); h.pole(-3, 71); h.write()
 # -- 23: calcite for the robots (the steam plant eats it), off the belt to the second metal works: the far chest at 151,79 ran dry and the turbines stopped
-h = site.layer("caltap"); h.add("inserter", -78, 36, "W", **filters(["calcite"]), **below("calcite", 400)); h.add("passive-provider-chest", -77, 36); h.add("fast-inserter", -78, 34, "W", **filters(["calcite"]), **below("calcite", 400)); h.add("passive-provider-chest", -77, 34)
+h = site.layer("caltap"); h.add("inserter", -78, 36, "W", **filters(["calcite"]), **below("calcite", 1000)); h.add("passive-provider-chest", -77, 36); h.add("fast-inserter", -78, 34, "W", **filters(["calcite"]), **below("calcite", 1000)); h.add("passive-provider-chest", -77, 34)
 h.pole(-77, 35); polechain(h, (-59, 40), (-77, 35)); h.write()
 # -- 24: calcite in earnest: the first drills stood on the edge of the field and dug it out in thirty hours
 c = site.layer("calc2"); drills(c, 161, 7, 90, 0); c.belt([(181, 90), (159, 90)]); c.write()
@@ -586,6 +586,18 @@ for x, y, d in ((96, -49, "S"), (102, -49, "S"), (113, -49, "S"), (106, -53, "S"
 v.line("pipe", 95, -43, 95, -46); v.line("pipe", 95, -47, 113, -47); v.line("pipe", 105, -51, 105, -48); v.line("pipe", 105, -46, 105, -43); v.add("pipe", 109, -46); v.line("pipe", 113, -46, 113, -44)
 for q in ((99, -48), (104, -51), (107, -46), (107, -41), (110, -41), (110, -48), (97, -44), (97, -40)): v.pole(*q)
 v.write()
+# -- 34j: forty steam engines and a steam plant of their own (lava lies between them and the first), on the open ground north of the wells: 36 MW beside the ten turbines' 58. A turbine more wants nuclear power, an engine nothing
+t = site.layer("eng"); H0 = -66
+for c in range(77, 106, 7):
+    for x in (c - 2, c + 2):
+        for dy in (-8, -3, 3, 8): t.add("steam-engine", x, H0 + dy)
+    t.pole(c, H0 - 5); t.pole(c, H0 + 5)
+t.line("pipe", 72, H0, 107, H0); t.add("pipe", 72, H0 + 1); t.add("chemical-plant", 71, H0 + 3, "S", recipe="acid-neutralisation")
+t.line("pipe", 72, H0 + 5, 72, -58); t.line("pipe", 71, -58, 69, -58)
+t.add("fast-inserter", 69, H0 + 3, "W"); t.add("requester-chest", 68, H0 + 3, **requests({"calcite": 300})); t.add("roboport", 70, H0 - 4); t.pole(70, H0)
+for q in ((66, -51), (67, -57), (67, -60)): t.pole(*q)          # the pumps' grid
+for q in ((62, -60), (70, -60)): t.pole(*q)                          # the base's
+t.write()      # after pasting: `python challenge/island.py`
 # -- 34d: and a second row on the calcite, where it is rich
 c = site.layer("calc3")
 for k in range(7): c.add("electric-mining-drill", 161 + 3 * k, 80, "S"); c.add("electric-mining-drill", 161 + 3 * k, 84, "N")
@@ -593,6 +605,6 @@ for x in range(162, 184, 6): c.pole(x, 78)
 c.belt([(181, 82), (159, 82), (159, 89)]); c.pole(160, 78); c.pole(159, 81); c.write()
 # -- 34c: the shipyard: what the ship and the station are mended with
 bench("yard", {"N": ("thruster", 2), "E": ("storage-tank", 2), "S": ("assembling-machine-1", 6), "W": ("solar-panel", 20)}, {"steel-plate": 60, "processing-unit": 20, "electric-engine-unit": 10, "iron-plate": 60, "iron-gear-wheel": 20, "electronic-circuit": 60, "copper-plate": 80})
-bench("yard2", {"N": ("engine-unit", 200), "E": ("chemical-plant", 4), "S": ("pumpjack", 4), "W": ("inserter", 80)}, {"stone-brick": 20, "steel-plate": 60, "iron-gear-wheel": 60, "iron-plate": 60, "pipe": 60, "electronic-circuit": 40, "assembling-machine-1": 4})
+bench("yard2", {"N": ("engine-unit", 200), "E": ("chemical-plant", 4), "S": ("steam-engine", 10), "W": ("inserter", 80)}, {"stone-brick": 20, "steel-plate": 60, "iron-gear-wheel": 200, "iron-plate": 60, "copper-plate": 200, "pipe": 100, "electronic-circuit": 40, "assembling-machine-1": 4})
 # -- 35: a battery against the demolisher whose strip lies along our west side (number 4): guns at the border, each laid with its rounds. A hundred at damage 4 kill one in seven seconds (bench_guns.py)
 battery("battle4", flat(-88, -88, 140, (-94, -94, -70, -56)))

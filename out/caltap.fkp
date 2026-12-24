@@ -1,7 +1,7 @@
 fkp 3 caltap
-e caltap1 inserter -78,36 W filters='[{"comparator":"=","index":1,"name":"calcite","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"calcite","type":"item"}}'
+e caltap1 inserter -78,36 W filters='[{"comparator":"=","index":1,"name":"calcite","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"calcite","type":"item"}}'
 e caltap2 passive-provider-chest -77,36
-e caltap3 fast-inserter -78,34 W filters='[{"comparator":"=","index":1,"name":"calcite","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"calcite","type":"item"}}'
+e caltap3 fast-inserter -78,34 W filters='[{"comparator":"=","index":1,"name":"calcite","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"calcite","type":"item"}}'
 e caltap4 passive-provider-chest -77,34
 e caltap5 medium-electric-pole -77,35
 e caltap6 medium-electric-pole -67,36

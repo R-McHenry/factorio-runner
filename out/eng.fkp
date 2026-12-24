@@ -1,0 +1,127 @@
+fkp 3 eng
+e eng1 steam-engine 75,-74
+e eng2 steam-engine 75,-69
+e eng3 steam-engine 75,-63
+e eng4 steam-engine 75,-58
+e eng5 steam-engine 79,-74
+e eng6 steam-engine 79,-69
+e eng7 steam-engine 79,-63
+e eng8 steam-engine 79,-58
+e eng9 medium-electric-pole 77,-71
+e eng10 medium-electric-pole 77,-61
+e eng11 steam-engine 82,-74
+e eng12 steam-engine 82,-69
+e eng13 steam-engine 82,-63
+e eng14 steam-engine 82,-58
+e eng15 steam-engine 86,-74
+e eng16 steam-engine 86,-69
+e eng17 steam-engine 86,-63
+e eng18 steam-engine 86,-58
+e eng19 medium-electric-pole 84,-71
+e eng20 medium-electric-pole 84,-61
+e eng21 steam-engine 89,-74
+e eng22 steam-engine 89,-69
+e eng23 steam-engine 89,-63
+e eng24 steam-engine 89,-58
+e eng25 steam-engine 93,-74
+e eng26 steam-engine 93,-69
+e eng27 steam-engine 93,-63
+e eng28 steam-engine 93,-58
+e eng29 medium-electric-pole 91,-71
+e eng30 medium-electric-pole 91,-61
+e eng31 steam-engine 96,-74
+e eng32 steam-engine 96,-69
+e eng33 steam-engine 96,-63
+e eng34 steam-engine 96,-58
+e eng35 steam-engine 100,-74
+e eng36 steam-engine 100,-69
+e eng37 steam-engine 100,-63
+e eng38 steam-engine 100,-58
+e eng39 medium-electric-pole 98,-71
+e eng40 medium-electric-pole 98,-61
+e eng41 steam-engine 103,-74
+e eng42 steam-engine 103,-69
+e eng43 steam-engine 103,-63
+e eng44 steam-engine 103,-58
+e eng45 steam-engine 107,-74
+e eng46 steam-engine 107,-69
+e eng47 steam-engine 107,-63
+e eng48 steam-engine 107,-58
+e eng49 medium-electric-pole 105,-71
+e eng50 medium-electric-pole 105,-61
+e eng51 pipe 72,-66
+e eng52 pipe 73,-66
+e eng53 pipe 74,-66
+e eng54 pipe 75,-66
+e eng55 pipe 76,-66
+e eng56 pipe 77,-66
+e eng57 pipe 78,-66
+e eng58 pipe 79,-66
+e eng59 pipe 80,-66
+e eng60 pipe 81,-66
+e eng61 pipe 82,-66
+e eng62 pipe 83,-66
+e eng63 pipe 84,-66
+e eng64 pipe 85,-66
+e eng65 pipe 86,-66
+e eng66 pipe 87,-66
+e eng67 pipe 88,-66
+e eng68 pipe 89,-66
+e eng69 pipe 90,-66
+e eng70 pipe 91,-66
+e eng71 pipe 92,-66
+e eng72 pipe 93,-66
+e eng73 pipe 94,-66
+e eng74 pipe 95,-66
+e eng75 pipe 96,-66
+e eng76 pipe 97,-66
+e eng77 pipe 98,-66
+e eng78 pipe 99,-66
+e eng79 pipe 100,-66
+e eng80 pipe 101,-66
+e eng81 pipe 102,-66
+e eng82 pipe 103,-66
+e eng83 pipe 104,-66
+e eng84 pipe 105,-66
+e eng85 pipe 106,-66
+e eng86 pipe 107,-66
+e eng87 pipe 72,-65
+e eng88 chemical-plant 71,-63 S recipe=acid-neutralisation
+e eng89 pipe 72,-61
+e eng90 pipe 72,-60
+e eng91 pipe 72,-59
+e eng92 pipe 72,-58
+e eng93 pipe 71,-58
+e eng94 pipe 70,-58
+e eng95 pipe 69,-58
+e eng96 fast-inserter 69,-63 W
+e eng97 requester-chest 68,-63 request_filters='{"sections":[{"filters":[{"comparator":"=","count":300,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
+e eng98 roboport 70,-70
+e eng99 medium-electric-pole 70,-66
+e eng100 medium-electric-pole 73,-64
+e eng101 medium-electric-pole 69,-57
+e eng102 medium-electric-pole 69,-66
+e eng103 medium-electric-pole 66,-57
+e eng104 medium-electric-pole 73,-61
+e acid83 medium-electric-pole 66,-51
+e carb18 medium-electric-pole 63,-56
+w 0 copper eng102 eng99
+w 0 copper eng103 eng101
+w 0 copper eng104 eng100
+w 0 copper eng103 carb18
+w 0 copper eng100 eng99
+w 0 copper eng104 eng10
+w 0 copper eng102 eng100
+w 0 copper eng104 eng101
+w 0 copper eng103 acid83
+w 0 copper eng101 carb18
+w 0 copper eng19 eng9
+w 0 copper eng20 eng10
+w 0 copper eng29 eng19
+w 0 copper eng30 eng20
+w 0 copper eng39 eng29
+w 0 copper eng40 eng30
+w 0 copper eng49 eng39
+w 0 copper eng50 eng40
+w 0 copper eng100 eng9
+w 0 copper eng99 eng9
