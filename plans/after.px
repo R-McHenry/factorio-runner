@@ -1,0 +1,56 @@
+# war went on from a hand save at 10h12 (warx): one western laser stood out of reach and the western poles hang on the mine's. Then all the way to the rocket.
+from warx
+[ carry construction-robot 20 in @248,12 --name roboport
+  carry construction-robot 20 in @-380,186 --name roboport
+  carry construction-robot 15 in @-366,96 --name roboport
+  put cw copperw
+  put zw lasersw
+  game --file ../lua/spent.lua
+  when built cw
+  hook lasersw
+  save west
+]
+[ when research logistic-system
+  put ck chests
+  put cs coalshelf
+  put bn benches
+  put cc concrete
+  put be better
+  put b2 bat2
+  put sm sunmake
+  save botfed
+]
+[ when research rocket-silo
+  put sb silobench
+  save siloed
+  when have rocket-silo >= 1
+  put sl silo
+  when built sl
+  save silo
+  when made space-science-pack >= 1
+  save launched
+  stop
+]
+[ when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s0 sun0
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s1 sun1
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s2 sun2
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s3 sun3
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s4 sun4
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s5 sun5
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s6 sun6
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s7 sun7
+]
+on fix repeat 15m when time >= 8h40m do paste ../layouts/guard.fkp @0,0 ghosts
+on fixl repeat 15m when time >= 8h40m do paste ../layouts/lasers1.fkp @0,0 ghosts
+include research.inc
+include refill.inc
+include milrep.inc
+end 5000m

@@ -1,18 +1,17 @@
 fkp 3 lasersw
 inst b literal origin 0,0 rot 0
-w 0 copper b/31 b/38
+w 0 copper b/31 b/39
 w 0 copper b/32 b/41
-w 0 copper b/32 b/42
-w 0 copper b/34 b/39
-w 0 copper b/34 b/41
+w 0 copper b/34 b/38
 w 0 copper b/35 b/40
+w 0 copper b/35 b/41
 w 0 copper b/36 b/42
 w 0 copper b/37 b/43
-e b/1 laser-turret -416,232
-e b/2 laser-turret -419,229
-e b/3 laser-turret -419,232
-e b/4 laser-turret -419,235
-e b/5 laser-turret -416,229
+e b/1 laser-turret -416,229
+e b/2 laser-turret -419,226
+e b/3 laser-turret -419,229
+e b/4 laser-turret -419,232
+e b/5 laser-turret -416,226
 e b/6 laser-turret -416,218
 e b/7 laser-turret -419,215
 e b/8 laser-turret -419,218
@@ -22,14 +21,14 @@ e b/11 laser-turret -419,201
 e b/12 laser-turret -419,204
 e b/13 laser-turret -419,207
 e b/14 laser-turret -416,207
-e b/15 laser-turret -404,240
-e b/16 laser-turret -407,240
-e b/17 laser-turret -407,243
-e b/18 laser-turret -404,237
-e b/19 laser-turret -386,236
-e b/20 laser-turret -389,233
-e b/21 laser-turret -389,236
-e b/22 laser-turret -389,239
+e b/15 laser-turret -402,234
+e b/16 laser-turret -405,231
+e b/17 laser-turret -405,234
+e b/18 laser-turret -405,237
+e b/19 laser-turret -386,230
+e b/20 laser-turret -389,227
+e b/21 laser-turret -389,230
+e b/22 laser-turret -389,233
 e b/23 laser-turret -382,214
 e b/24 laser-turret -385,211
 e b/25 laser-turret -385,214
@@ -39,15 +38,15 @@ e b/28 laser-turret -399,185
 e b/29 laser-turret -399,188
 e b/30 laser-turret -399,191
 e b/31 medium-electric-pole -418,203
-e b/32 medium-electric-pole -418,231
+e b/32 medium-electric-pole -418,228
 e b/33 medium-electric-pole -384,214
-e b/34 medium-electric-pole -418,218
-e b/35 medium-electric-pole -398,188
-e b/36 medium-electric-pole -406,239
-e b/37 medium-electric-pole -388,235
-e b/38 medium-electric-pole -415,203
-e b/39 medium-electric-pole -415,218
-e b/40 medium-electric-pole -398,192
+e b/34 medium-electric-pole -388,229
+e b/35 medium-electric-pole -418,218
+e b/36 medium-electric-pole -398,188
+e b/37 medium-electric-pole -404,233
+e b/38 medium-electric-pole -388,228
+e b/39 medium-electric-pole -415,203
+e b/40 medium-electric-pole -415,218
 e b/41 medium-electric-pole -418,227
-e b/42 medium-electric-pole -410,235
-e b/43 medium-electric-pole -389,229
+e b/42 medium-electric-pole -398,192
+e b/43 medium-electric-pole -404,229
