@@ -130,3 +130,9 @@ g.write()
 f = S("wcu2_depot")         # inside the reach of standing poles; fill once, then switch the asks off, or the depots trade rounds among themselves
 for x in (-352, -359): f.e("requester-chest", x + 1, 230, Q(firearm_magazine=400, gun_turret=24, piercing_rounds_magazine=80)); f.e("fast-inserter", x, 230, "E"); f.e("storage-chest", x - 1, 230)
 f.write()
+g = S("wcu2_strike2")
+for y in (202, 199, 196): [g.e("gun-turret", x, y) for x in range(-405, -384, 3)]
+g.write()
+g = S("wcu2_strike3")
+for y in (189, 186, 183): [g.e("gun-turret", x, y) for x in range(-405, -384, 3)]
+g.write()
