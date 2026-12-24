@@ -34,3 +34,7 @@ s = Site(); f = s.layer("carriers")
 f.quad(-22, 8, {"N": ("asteroid-collector", 3), "E": ("space-platform-foundation", 600), "S": ("crusher", 2), "W": ("logistic-robot", 60)},
        {"steel-plate": 100, "processing-unit": 20, "electric-engine-unit": 20, "copper-cable": 100, "low-density-structure": 40, "electronic-circuit": 40, "flying-robot-frame": 20, "iron-plate": 60, "advanced-circuit": 40}, asm="assembling-machine-2")
 f.add("inserter", -25, 4, "S", **filters(["logistic-robot"])); f.write()
+# arms: the space bench's west machine back to gun turrets, many. `recipe @-25,8 assembling-machine-2 gun-turret`
+s = Site(); f = s.layer("arms")
+f.quad(-22, 8, {"N": ("asteroid-collector", 4), "E": ("space-platform-foundation", 900), "S": ("crusher", 3), "W": ("gun-turret", 150)},
+       {"steel-plate": 100, "processing-unit": 20, "electric-engine-unit": 20, "copper-cable": 100, "low-density-structure": 40, "iron-plate": 200, "copper-plate": 100, "iron-gear-wheel": 100}, asm="assembling-machine-2"); f.write()

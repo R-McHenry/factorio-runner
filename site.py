@@ -492,7 +492,7 @@ c.add("inserter", -57, 35, "N", **filters(["chemical-science-pack"]), **below("c
 c.add("inserter", -56, 35, "N", **filters(["automation-science-pack"]), **below("automation-science-pack", 200)); c.add("passive-provider-chest", -56, 36)
 c.add("inserter", -55, 34, "W", **filters(["logistic-science-pack"]), **below("logistic-science-pack", 200)); c.add("passive-provider-chest", -54, 34)
 c.pole(-55, 35); c.write()
-bench("mil1", {"N": ("firearm-magazine", 60), "E": ("piercing-rounds-magazine", 60), "S": ("grenade", 60), "W": ("grenade", 60)}, {"iron-plate": 100, "copper-plate": 40, "steel-plate": 20, "coal": 80, "firearm-magazine": 20})
+bench("mil1", {"N": ("firearm-magazine", 100), "E": ("piercing-rounds-magazine", 1400), "S": ("grenade", 60), "W": ("grenade", 60)}, {"iron-plate": 100, "copper-plate": 40, "steel-plate": 20, "coal": 80, "firearm-magazine": 20})
 bench("mil2", {"N": ("military-science-pack", 500), "E": ("military-science-pack", 500), "S": ("military-science-pack", 500), "W": ("stone-wall", 100)}, {"piercing-rounds-magazine": 10, "grenade": 10, "stone-wall": 20, "stone-brick": 50})
 bench("prod", {"N": ("rail", 300), "E": ("electric-furnace", 10), "S": ("productivity-module", 10), "W": ("production-science-pack", 200)}, {"stone": 50, "steel-plate": 60, "iron-stick": 50, "advanced-circuit": 40, "stone-brick": 40, "electronic-circuit": 40, "rail": 60, "electric-furnace": 4, "productivity-module": 4})
 bench("util", {k: ("utility-science-pack", 200) for k in "NESW"}, {"processing-unit": 16, "flying-robot-frame": 8, "low-density-structure": 24})
@@ -512,3 +512,7 @@ for x, y in ((90, -40), (92, -36), (83, -31)): v.pole(x, y)
 v.write()
 # -- 33: bricks for walls and furnaces, out of the net's stone
 x, y = slot((-10, 27)); b = site.layer("brick2"); b.furnaces(x, y, {z: ("stone", "stone-brick", 1200) for z in "NESW"}, {"stone": 100, "coal": 20}, ("stone-brick", "stone-brick"), chest="passive-provider-chest"); b.write(); print("    brick2", x, y)
+# -- 34: stone off the two belts that run to the lava, for bricks
+h = site.layer("stonetap")
+for x in (-14, -40): h.add("fast-inserter", x, -53, "S", **filters(["stone"]), **below("stone", 3000)); h.add("passive-provider-chest", x, -54)
+h.write()

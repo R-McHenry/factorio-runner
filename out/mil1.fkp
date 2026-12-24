@@ -2,10 +2,10 @@ fkp 3 mil1
 e mil11 requester-chest -5,2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":80,"index":4,"name":"coal","quality":"normal"},{"comparator":"=","count":20,"index":5,"name":"firearm-magazine","quality":"normal"}],"index":1}]}'
 e mil12 assembling-machine-2 -5,-1 recipe=firearm-magazine
 e mil13 inserter -5,1 S
-e mil14 inserter -7,-1 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e mil14 inserter -7,-1 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"firearm-magazine","type":"item"}}'
 e mil15 assembling-machine-2 -2,2 recipe=piercing-rounds-magazine
 e mil16 inserter -4,2 W
-e mil17 inserter -2,4 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e mil17 inserter -2,4 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1400,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
 e mil18 assembling-machine-2 -5,5 recipe=grenade
 e mil19 inserter -5,3
 e mil110 inserter -3,5 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"grenade","type":"item"}}'

@@ -1,19 +1,19 @@
 fkp 3 labs
-e labs1 requester-chest -30,27 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"logistic-science-pack","quality":"normal"}],"index":1}]}'
-e labs2 inserter -30,26 S
-e labs3 lab -30,24
-e labs4 inserter -29,27 W
-e labs5 lab -27,27
-e labs6 inserter -30,28
-e labs7 lab -30,30
-e labs8 inserter -31,27 E
-e labs9 lab -33,27
-e labs10 medium-electric-pole -32,25
-e labs11 medium-electric-pole -28,29
-e labs12 medium-electric-pole -22,24
-e labs13 medium-electric-pole -16,19
-e qa1 medium-electric-pole -9,14
-w 0 copper labs11 labs10
-w 0 copper labs12 labs11
-w 0 copper labs13 labs12
-w 0 copper labs13 qa1
+e labs1 requester-chest -2,18 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":90,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":90,"index":3,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":50,"index":4,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":90,"index":5,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":30,"index":6,"name":"pipe","quality":"normal"},{"comparator":"=","count":6,"index":7,"name":"assembling-machine-1","quality":"normal"},{"comparator":"=","count":20,"index":8,"name":"transport-belt","quality":"normal"}],"index":1}]}'
+e labs2 assembling-machine-1 -2,15 recipe=pipe
+e labs3 inserter -2,17 S
+e labs4 inserter -4,15 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"pipe","type":"item"}}'
+e labs5 assembling-machine-1 1,18 recipe=lab
+e labs6 inserter -1,18 W
+e labs7 inserter 1,20 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":14,"first_signal":{"name":"lab","type":"item"}}'
+e labs8 assembling-machine-1 -2,21 recipe=assembling-machine-2
+e labs9 inserter -2,19
+e labs10 inserter 0,21 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+e labs11 assembling-machine-1 -5,18 recipe=roboport
+e labs12 inserter -3,18 E
+e labs13 inserter -5,16 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"roboport","type":"item"}}'
+e labs14 passive-provider-chest 1,21
+e labs15 storage-chest -5,15
+e labs16 medium-electric-pole -4,16
+e labs17 medium-electric-pole 0,20
+w 0 copper labs17 labs16
