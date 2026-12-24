@@ -1,7 +1,7 @@
 """Ring 4, "white": what a rocket is made of. It stands on the blue ring's north end and takes what it lacks from there with
 five hands whose filters are set by wire: what the ring should hold, less what it holds. oil.fk brings acid, lubricant, light oil, gas and water."""
 from make_blue import *
-W = Ring(L, "white")
+W = Ring(L, "white", belt="fast-transport-belt")
 WX, WE, WT, WU = -123, -51, -28, -22
 W.run([(WX, WT), (WE, WT), (WE, WU), (WX, WU)], reader=(WX, -25))
 wn = ((0, WT), E, N); ws = ((0, WU), E, S); wni = ((0, WT), E, S); wsi = ((0, WU), E, N)
@@ -35,7 +35,7 @@ L.put("rocket-silo", -95, -34, tag="white.silo", recipe="rocket-part", use_trans
 L.put("roboport", -102, -33, tag="white.port7")      # the silo stands half a tile outside the other port's reach
 for u, it in ((-96, "processing-unit"), (-95, "low-density-structure"), (-92, "rocket-fuel")): W.hand(u, -29, "S", "fast-inserter", items=[it], tag="silo.h")
 # from the blue ring: hands told by wire what to take
-take = [("copper-plate", "stone", "pipe"), ("electronic-circuit", "sulfur"), ("steel-plate", "engine-unit", "iron-plate"), ("advanced-circuit",), ("plastic-bar", "iron-ore", "stone-brick"), ("copper-cable", "iron-gear-wheel", "copper-plate")]
+take = [("copper-plate", "stone", "pipe"), ("electronic-circuit", "sulfur"), ("steel-plate", "engine-unit", "iron-plate"), ("advanced-circuit",), ("plastic-bar", "iron-ore", "stone-brick"), ("copper-cable", "iron-gear-wheel", "copper-plate", "electronic-circuit")]
 eye = L.at[WE, -25]; L.e[eye]["wired"] = True; L.e[eye]["a"].update(circuit_read_hand_contents=True, circuit_contents_read_mode=2)
 neg = L.put("arithmetic-combinator", -49, -25, tag="white.need", arithmetic_conditions={"first_signal": {"type": "virtual", "name": "signal-each"}, "second_constant": -1, "operation": "*", "output_signal": {"type": "virtual", "name": "signal-each"}})
 L.w.append(f"w 0 green {eye} {neg}#in")

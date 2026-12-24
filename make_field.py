@@ -25,7 +25,9 @@ L.line((180, 20), (180, 232), tag="field.line"); L.line((169, 44), (180, 45), ta
 CX, CY = 41, 65
 for p in (42, 49, 56):
     L.pole(CX - 1, p, tag="coal.line")
-    for y in (p + 2, p + 5): L.put("electric-mining-drill", CX - 2, y, "E", tag="coal.drills"); L.put("electric-mining-drill", CX + 2, y, "W", tag="coal.drills")
+    for y in (p + 2, p + 5):
+        if y != 47: L.put("electric-mining-drill", CX - 2, y, "E", tag="coal.drills")      # an old pole stands there
+        L.put("electric-mining-drill", CX + 2, y, "W", tag="coal.drills")
 for y in range(42, CY): L.put("transport-belt", CX, y, "S", tag="coal.belt")
 for x in range(CX, 53): L.put("transport-belt", x, CY, "E", tag="coal.belt")
 CG = (L.put("transport-belt", 53, CY, "E", tag="coal.gate", circuit_enabled=True, circuit_condition=cond("coal", "<", 14)), (54, CY))

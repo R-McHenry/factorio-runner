@@ -10,7 +10,7 @@ w 0 green blue.turned/electric-mining-drill@-18,80 blue.belt/fast-transport-belt
 w 0 red blue.turned/electric-mining-drill@-18,80 blue.frame/medium-electric-pole@-20,83
 w 0 green blue.turned/electric-mining-drill@-15,80 blue.belt/fast-transport-belt@-15,85
 w 0 red blue.turned/electric-mining-drill@-15,80 blue.frame/medium-electric-pole@-13,83
-w 0 green white.belt/transport-belt@-51,-25 white.need/arithmetic-combinator@-49,-25.in
+w 0 green white.belt/fast-transport-belt@-51,-25 white.need/arithmetic-combinator@-49,-25.in
 w 0 green white.need/arithmetic-combinator@-49,-25.in white.feed/transport-belt@-51,-20
 w 0 green white.feed/transport-belt@-51,-20 white.feed/transport-belt@-52,-20
 w 0 green white.feed/transport-belt@-52,-20 white.feed/transport-belt@-53,-20
@@ -576,138 +576,6 @@ w 0 copper white.frame/medium-electric-pole@-51,-31 white.frame/medium-electric-
 w 0 copper white.frame/medium-electric-pole@-72,-31 white.line/medium-electric-pole@-70,-39
 w 0 copper white.frame/medium-electric-pole@-86,-31 white.frame/medium-electric-pole@-94,-29
 w 0 copper rust.frame/medium-electric-pole@-144,79 rust.frame/medium-electric-pole@-136,82
-w 0 red black.frame/medium-electric-pole@57,62 black.frame/medium-electric-pole@53,62
-w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@53,56
-w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
-w 0 red black.frame/medium-electric-pole@53,56 black.frame/medium-electric-pole@53,62
-w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@51,41
-w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
-w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
-w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
-w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
-w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
-w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
-w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
-w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
-w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
-w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
-w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
-w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
-w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
-w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
-w 0 red black.frame/medium-electric-pole@51,41 black.drills2/electric-mining-drill@52,43
-w 0 red line/medium-electric-pole@52,48 black.drills2/electric-mining-drill@52,46
-w 0 red black.frame/medium-electric-pole@53,56 black.drills2/electric-mining-drill@52,54
-w 0 red black.frame/medium-electric-pole@53,62 black.drills2/electric-mining-drill@52,60
-w 0 red rust.frame/medium-electric-pole@-101,82 rust.frame/medium-electric-pole@-101,88
-w 0 red rust.frame/medium-electric-pole@-101,88 rust.frame/medium-electric-pole@-101,94
-w 0 red rust.frame/medium-electric-pole@-108,82 rust.frame/medium-electric-pole@-108,88
-w 0 red rust.frame/medium-electric-pole@-108,88 rust.frame/medium-electric-pole@-108,94
-w 0 red rust.frame/medium-electric-pole@-115,82 rust.frame/medium-electric-pole@-115,88
-w 0 red rust.frame/medium-electric-pole@-115,88 rust.frame/medium-electric-pole@-115,94
-w 0 red rust.frame/medium-electric-pole@-122,82 rust.frame/medium-electric-pole@-122,88
-w 0 red rust.frame/medium-electric-pole@-122,88 rust.frame/medium-electric-pole@-122,94
-w 0 red rust.frame/medium-electric-pole@-129,82 rust.frame/medium-electric-pole@-129,88
-w 0 red rust.frame/medium-electric-pole@-129,88 rust.frame/medium-electric-pole@-129,94
-w 0 red rust.frame/medium-electric-pole@-136,82 rust.frame/medium-electric-pole@-136,88
-w 0 red rust.frame/medium-electric-pole@-136,88 rust.frame/medium-electric-pole@-136,94
-w 0 red rust.frame/medium-electric-pole@-150,72 rust.frame/medium-electric-pole@-144,72
-w 0 red rust.frame/medium-electric-pole@-150,79 rust.frame/medium-electric-pole@-144,79
-w 0 red rust.frame/medium-electric-pole@-156,72 rust.frame/medium-electric-pole@-150,72
-w 0 red rust.frame/medium-electric-pole@-156,79 rust.frame/medium-electric-pole@-150,79
-w 0 red rust.frame/medium-electric-pole@-156,86 rust.frame/medium-electric-pole@-150,86
-w 0 red rust.frame/medium-electric-pole@-66,82 rust.frame/medium-electric-pole@-66,88
-w 0 red rust.frame/medium-electric-pole@-66,88 rust.frame/medium-electric-pole@-66,94
-w 0 red rust.frame/medium-electric-pole@-73,82 rust.frame/medium-electric-pole@-73,88
-w 0 red rust.frame/medium-electric-pole@-73,88 rust.frame/medium-electric-pole@-73,94
-w 0 red rust.frame/medium-electric-pole@-80,82 rust.frame/medium-electric-pole@-80,88
-w 0 red rust.frame/medium-electric-pole@-80,88 rust.frame/medium-electric-pole@-80,94
-w 0 red rust.frame/medium-electric-pole@-87,82 rust.frame/medium-electric-pole@-87,88
-w 0 red rust.frame/medium-electric-pole@-87,88 rust.frame/medium-electric-pole@-87,94
-w 0 red rust.frame/medium-electric-pole@-94,82 rust.frame/medium-electric-pole@-94,88
-w 0 red rust.frame/medium-electric-pole@-94,88 rust.frame/medium-electric-pole@-94,94
-w 0 red rust.frame/medium-electric-pole@-101,82 rust.frame/medium-electric-pole@-94,82
-w 0 red rust.frame/medium-electric-pole@-108,82 rust.frame/medium-electric-pole@-101,82
-w 0 red rust.frame/medium-electric-pole@-115,82 rust.frame/medium-electric-pole@-108,82
-w 0 red rust.frame/medium-electric-pole@-122,82 rust.frame/medium-electric-pole@-115,82
-w 0 red rust.frame/medium-electric-pole@-129,82 rust.frame/medium-electric-pole@-122,82
-w 0 red rust.frame/medium-electric-pole@-136,82 rust.frame/medium-electric-pole@-129,82
-w 0 red rust.frame/medium-electric-pole@-144,72 rust.frame/medium-electric-pole@-144,79
-w 0 red rust.frame/medium-electric-pole@-150,79 rust.frame/medium-electric-pole@-150,86
-w 0 red rust.frame/medium-electric-pole@-73,82 rust.frame/medium-electric-pole@-66,82
-w 0 red rust.frame/medium-electric-pole@-80,82 rust.frame/medium-electric-pole@-73,82
-w 0 red rust.frame/medium-electric-pole@-87,82 rust.frame/medium-electric-pole@-80,82
-w 0 red rust.frame/medium-electric-pole@-94,82 rust.frame/medium-electric-pole@-87,82
-w 0 red rust.frame/medium-electric-pole@-144,79 rust.frame/medium-electric-pole@-136,82
-w 0 red white.frame/medium-electric-pole@-58,-19 white.frame/medium-electric-pole@-54,-19
-w 0 red white.frame/medium-electric-pole@-94,-29 white.frame/medium-electric-pole@-93,-25
-w 0 red white.frame/medium-electric-pole@-100,-19 white.frame/medium-electric-pole@-100,-25
-w 0 red white.frame/medium-electric-pole@-100,-31 white.frame/medium-electric-pole@-100,-25
-w 0 red white.frame/medium-electric-pole@-107,-19 white.frame/medium-electric-pole@-107,-25
-w 0 red white.frame/medium-electric-pole@-107,-31 white.frame/medium-electric-pole@-107,-25
-w 0 red white.frame/medium-electric-pole@-114,-19 white.frame/medium-electric-pole@-114,-25
-w 0 red white.frame/medium-electric-pole@-114,-31 white.frame/medium-electric-pole@-114,-25
-w 0 red white.frame/medium-electric-pole@-121,-19 white.frame/medium-electric-pole@-121,-25
-w 0 red white.frame/medium-electric-pole@-121,-31 white.frame/medium-electric-pole@-121,-25
-w 0 red white.frame/medium-electric-pole@-58,-19 white.frame/medium-electric-pole@-58,-25
-w 0 red white.frame/medium-electric-pole@-58,-31 white.frame/medium-electric-pole@-58,-25
-w 0 red white.frame/medium-electric-pole@-65,-19 white.frame/medium-electric-pole@-65,-25
-w 0 red white.frame/medium-electric-pole@-65,-31 white.frame/medium-electric-pole@-65,-25
-w 0 red white.frame/medium-electric-pole@-72,-19 white.frame/medium-electric-pole@-72,-25
-w 0 red white.frame/medium-electric-pole@-72,-31 white.frame/medium-electric-pole@-72,-25
-w 0 red white.frame/medium-electric-pole@-79,-19 white.frame/medium-electric-pole@-79,-25
-w 0 red white.frame/medium-electric-pole@-79,-31 white.frame/medium-electric-pole@-79,-25
-w 0 red white.frame/medium-electric-pole@-86,-19 white.frame/medium-electric-pole@-86,-25
-w 0 red white.frame/medium-electric-pole@-86,-31 white.frame/medium-electric-pole@-86,-25
-w 0 red white.frame/medium-electric-pole@-93,-19 white.frame/medium-electric-pole@-93,-25
-w 0 red white.frame/medium-electric-pole@-100,-31 white.frame/medium-electric-pole@-94,-29
-w 0 red white.frame/medium-electric-pole@-54,-19 white.frame/medium-electric-pole@-49,-23
-w 0 red white.frame/medium-electric-pole@-107,-19 white.frame/medium-electric-pole@-100,-19
-w 0 red white.frame/medium-electric-pole@-114,-19 white.frame/medium-electric-pole@-107,-19
-w 0 red white.frame/medium-electric-pole@-121,-19 white.frame/medium-electric-pole@-114,-19
-w 0 red white.frame/medium-electric-pole@-58,-31 white.frame/medium-electric-pole@-51,-31
-w 0 red white.frame/medium-electric-pole@-65,-19 white.frame/medium-electric-pole@-58,-19
-w 0 red white.frame/medium-electric-pole@-72,-19 white.frame/medium-electric-pole@-65,-19
-w 0 red white.frame/medium-electric-pole@-79,-19 white.frame/medium-electric-pole@-72,-19
-w 0 red white.frame/medium-electric-pole@-86,-19 white.frame/medium-electric-pole@-79,-19
-w 0 red white.frame/medium-electric-pole@-93,-19 white.frame/medium-electric-pole@-86,-19
-w 0 red white.frame/medium-electric-pole@-58,-31 white.pu/inserter@-55,-29
-w 0 red white.frame/medium-electric-pole@-51,-31 white.pu/inserter@-52,-29
-w 0 red white.frame/medium-electric-pole@-72,-31 white.battery/inserter@-69,-29
-w 0 red white.frame/medium-electric-pole@-65,-31 white.ee/inserter@-66,-29
-w 0 red white.frame/medium-electric-pole@-72,-31 white.solid/inserter@-73,-29
-w 0 red white.frame/medium-electric-pole@-79,-31 white.rfuel/inserter@-76,-29
-w 0 red white.frame/medium-electric-pole@-79,-31 white.rfuel/inserter@-80,-29
-w 0 red white.frame/medium-electric-pole@-86,-31 white.concrete/inserter@-83,-29
-w 0 red white.frame/medium-electric-pole@-65,-19 white.lds0.h/inserter@-62,-21
-w 0 red white.frame/medium-electric-pole@-58,-19 white.lds1.h/inserter@-59,-21
-w 0 red white.frame/medium-electric-pole@-72,-19 white.lds2.h/inserter@-69,-21
-w 0 red white.frame/medium-electric-pole@-79,-19 white.ask/fast-inserter@-77,-21
-w 0 red white.frame/medium-electric-pole@-114,-19 white.ask/fast-inserter@-115,-21
-w 0 red white.frame/medium-electric-pole@-114,-19 white.ask/fast-inserter@-116,-21
-w 0 red white.frame/medium-electric-pole@-72,-19 white.space-platform-foundation.h/inserter@-73,-21
-w 0 red white.frame/medium-electric-pole@-100,-25 white.in.iron-stick.h/inserter@-97,-23
-w 0 red white.frame/medium-electric-pole@-93,-25 white.in.rail.h/inserter@-94,-23
-w 0 red white.frame/medium-electric-pole@-93,-25 white.in.productivity-module.h/inserter@-90,-23
-w 0 red white.frame/medium-electric-pole@-86,-25 white.in.electric-furnace.h/inserter@-87,-23
-w 0 red white.frame/medium-electric-pole@-86,-25 white.in.production-science-pack.h/inserter@-83,-23
-w 0 red white.frame/medium-electric-pole@-79,-25 white.in.flying-robot-frame.h/inserter@-76,-23
-w 0 red white.frame/medium-electric-pole@-100,-25 white.in.utility-science-pack.h/inserter@-101,-23
-w 0 red white.frame/medium-electric-pole@-107,-25 white.in.copper-cable.h/fast-inserter@-104,-23
 w 0 red core.frame/medium-electric-pole@-25,17 core.frame/medium-electric-pole@-25,13
 w 0 red core.frame/medium-electric-pole@-29,13 core.frame/medium-electric-pole@-25,13
 w 0 red core.frame/medium-electric-pole@-29,13 core.frame/medium-electric-pole@-33,13
@@ -1033,6 +901,138 @@ w 0 red blue.frame/medium-electric-pole@-6,88 blue.link/fast-inserter@-6,87
 w 0 red blue.frame/medium-electric-pole@-48,-14 blue.chem/inserter@-50,-11
 w 0 red blue.frame/medium-electric-pole@-48,-7 blue.chem/inserter@-50,-8
 w 0 red blue.frame/medium-electric-pole@-48,-7 blue.chem/inserter@-50,-4
+w 0 red rust.frame/medium-electric-pole@-101,82 rust.frame/medium-electric-pole@-101,88
+w 0 red rust.frame/medium-electric-pole@-101,88 rust.frame/medium-electric-pole@-101,94
+w 0 red rust.frame/medium-electric-pole@-108,82 rust.frame/medium-electric-pole@-108,88
+w 0 red rust.frame/medium-electric-pole@-108,88 rust.frame/medium-electric-pole@-108,94
+w 0 red rust.frame/medium-electric-pole@-115,82 rust.frame/medium-electric-pole@-115,88
+w 0 red rust.frame/medium-electric-pole@-115,88 rust.frame/medium-electric-pole@-115,94
+w 0 red rust.frame/medium-electric-pole@-122,82 rust.frame/medium-electric-pole@-122,88
+w 0 red rust.frame/medium-electric-pole@-122,88 rust.frame/medium-electric-pole@-122,94
+w 0 red rust.frame/medium-electric-pole@-129,82 rust.frame/medium-electric-pole@-129,88
+w 0 red rust.frame/medium-electric-pole@-129,88 rust.frame/medium-electric-pole@-129,94
+w 0 red rust.frame/medium-electric-pole@-136,82 rust.frame/medium-electric-pole@-136,88
+w 0 red rust.frame/medium-electric-pole@-136,88 rust.frame/medium-electric-pole@-136,94
+w 0 red rust.frame/medium-electric-pole@-150,72 rust.frame/medium-electric-pole@-144,72
+w 0 red rust.frame/medium-electric-pole@-150,79 rust.frame/medium-electric-pole@-144,79
+w 0 red rust.frame/medium-electric-pole@-156,72 rust.frame/medium-electric-pole@-150,72
+w 0 red rust.frame/medium-electric-pole@-156,79 rust.frame/medium-electric-pole@-150,79
+w 0 red rust.frame/medium-electric-pole@-156,86 rust.frame/medium-electric-pole@-150,86
+w 0 red rust.frame/medium-electric-pole@-66,82 rust.frame/medium-electric-pole@-66,88
+w 0 red rust.frame/medium-electric-pole@-66,88 rust.frame/medium-electric-pole@-66,94
+w 0 red rust.frame/medium-electric-pole@-73,82 rust.frame/medium-electric-pole@-73,88
+w 0 red rust.frame/medium-electric-pole@-73,88 rust.frame/medium-electric-pole@-73,94
+w 0 red rust.frame/medium-electric-pole@-80,82 rust.frame/medium-electric-pole@-80,88
+w 0 red rust.frame/medium-electric-pole@-80,88 rust.frame/medium-electric-pole@-80,94
+w 0 red rust.frame/medium-electric-pole@-87,82 rust.frame/medium-electric-pole@-87,88
+w 0 red rust.frame/medium-electric-pole@-87,88 rust.frame/medium-electric-pole@-87,94
+w 0 red rust.frame/medium-electric-pole@-94,82 rust.frame/medium-electric-pole@-94,88
+w 0 red rust.frame/medium-electric-pole@-94,88 rust.frame/medium-electric-pole@-94,94
+w 0 red rust.frame/medium-electric-pole@-101,82 rust.frame/medium-electric-pole@-94,82
+w 0 red rust.frame/medium-electric-pole@-108,82 rust.frame/medium-electric-pole@-101,82
+w 0 red rust.frame/medium-electric-pole@-115,82 rust.frame/medium-electric-pole@-108,82
+w 0 red rust.frame/medium-electric-pole@-122,82 rust.frame/medium-electric-pole@-115,82
+w 0 red rust.frame/medium-electric-pole@-129,82 rust.frame/medium-electric-pole@-122,82
+w 0 red rust.frame/medium-electric-pole@-136,82 rust.frame/medium-electric-pole@-129,82
+w 0 red rust.frame/medium-electric-pole@-144,72 rust.frame/medium-electric-pole@-144,79
+w 0 red rust.frame/medium-electric-pole@-150,79 rust.frame/medium-electric-pole@-150,86
+w 0 red rust.frame/medium-electric-pole@-73,82 rust.frame/medium-electric-pole@-66,82
+w 0 red rust.frame/medium-electric-pole@-80,82 rust.frame/medium-electric-pole@-73,82
+w 0 red rust.frame/medium-electric-pole@-87,82 rust.frame/medium-electric-pole@-80,82
+w 0 red rust.frame/medium-electric-pole@-94,82 rust.frame/medium-electric-pole@-87,82
+w 0 red rust.frame/medium-electric-pole@-144,79 rust.frame/medium-electric-pole@-136,82
+w 0 red white.frame/medium-electric-pole@-58,-19 white.frame/medium-electric-pole@-54,-19
+w 0 red white.frame/medium-electric-pole@-94,-29 white.frame/medium-electric-pole@-93,-25
+w 0 red white.frame/medium-electric-pole@-100,-19 white.frame/medium-electric-pole@-100,-25
+w 0 red white.frame/medium-electric-pole@-100,-31 white.frame/medium-electric-pole@-100,-25
+w 0 red white.frame/medium-electric-pole@-107,-19 white.frame/medium-electric-pole@-107,-25
+w 0 red white.frame/medium-electric-pole@-107,-31 white.frame/medium-electric-pole@-107,-25
+w 0 red white.frame/medium-electric-pole@-114,-19 white.frame/medium-electric-pole@-114,-25
+w 0 red white.frame/medium-electric-pole@-114,-31 white.frame/medium-electric-pole@-114,-25
+w 0 red white.frame/medium-electric-pole@-121,-19 white.frame/medium-electric-pole@-121,-25
+w 0 red white.frame/medium-electric-pole@-121,-31 white.frame/medium-electric-pole@-121,-25
+w 0 red white.frame/medium-electric-pole@-58,-19 white.frame/medium-electric-pole@-58,-25
+w 0 red white.frame/medium-electric-pole@-58,-31 white.frame/medium-electric-pole@-58,-25
+w 0 red white.frame/medium-electric-pole@-65,-19 white.frame/medium-electric-pole@-65,-25
+w 0 red white.frame/medium-electric-pole@-65,-31 white.frame/medium-electric-pole@-65,-25
+w 0 red white.frame/medium-electric-pole@-72,-19 white.frame/medium-electric-pole@-72,-25
+w 0 red white.frame/medium-electric-pole@-72,-31 white.frame/medium-electric-pole@-72,-25
+w 0 red white.frame/medium-electric-pole@-79,-19 white.frame/medium-electric-pole@-79,-25
+w 0 red white.frame/medium-electric-pole@-79,-31 white.frame/medium-electric-pole@-79,-25
+w 0 red white.frame/medium-electric-pole@-86,-19 white.frame/medium-electric-pole@-86,-25
+w 0 red white.frame/medium-electric-pole@-86,-31 white.frame/medium-electric-pole@-86,-25
+w 0 red white.frame/medium-electric-pole@-93,-19 white.frame/medium-electric-pole@-93,-25
+w 0 red white.frame/medium-electric-pole@-100,-31 white.frame/medium-electric-pole@-94,-29
+w 0 red white.frame/medium-electric-pole@-54,-19 white.frame/medium-electric-pole@-49,-23
+w 0 red white.frame/medium-electric-pole@-107,-19 white.frame/medium-electric-pole@-100,-19
+w 0 red white.frame/medium-electric-pole@-114,-19 white.frame/medium-electric-pole@-107,-19
+w 0 red white.frame/medium-electric-pole@-121,-19 white.frame/medium-electric-pole@-114,-19
+w 0 red white.frame/medium-electric-pole@-58,-31 white.frame/medium-electric-pole@-51,-31
+w 0 red white.frame/medium-electric-pole@-65,-19 white.frame/medium-electric-pole@-58,-19
+w 0 red white.frame/medium-electric-pole@-72,-19 white.frame/medium-electric-pole@-65,-19
+w 0 red white.frame/medium-electric-pole@-79,-19 white.frame/medium-electric-pole@-72,-19
+w 0 red white.frame/medium-electric-pole@-86,-19 white.frame/medium-electric-pole@-79,-19
+w 0 red white.frame/medium-electric-pole@-93,-19 white.frame/medium-electric-pole@-86,-19
+w 0 red white.frame/medium-electric-pole@-58,-31 white.pu/inserter@-55,-29
+w 0 red white.frame/medium-electric-pole@-51,-31 white.pu/inserter@-52,-29
+w 0 red white.frame/medium-electric-pole@-72,-31 white.battery/inserter@-69,-29
+w 0 red white.frame/medium-electric-pole@-65,-31 white.ee/inserter@-66,-29
+w 0 red white.frame/medium-electric-pole@-72,-31 white.solid/inserter@-73,-29
+w 0 red white.frame/medium-electric-pole@-79,-31 white.rfuel/inserter@-76,-29
+w 0 red white.frame/medium-electric-pole@-79,-31 white.rfuel/inserter@-80,-29
+w 0 red white.frame/medium-electric-pole@-86,-31 white.concrete/inserter@-83,-29
+w 0 red white.frame/medium-electric-pole@-65,-19 white.lds0.h/inserter@-62,-21
+w 0 red white.frame/medium-electric-pole@-58,-19 white.lds1.h/inserter@-59,-21
+w 0 red white.frame/medium-electric-pole@-72,-19 white.lds2.h/inserter@-69,-21
+w 0 red white.frame/medium-electric-pole@-79,-19 white.ask/fast-inserter@-77,-21
+w 0 red white.frame/medium-electric-pole@-114,-19 white.ask/fast-inserter@-115,-21
+w 0 red white.frame/medium-electric-pole@-114,-19 white.ask/fast-inserter@-116,-21
+w 0 red white.frame/medium-electric-pole@-72,-19 white.space-platform-foundation.h/inserter@-73,-21
+w 0 red white.frame/medium-electric-pole@-100,-25 white.in.iron-stick.h/inserter@-97,-23
+w 0 red white.frame/medium-electric-pole@-93,-25 white.in.rail.h/inserter@-94,-23
+w 0 red white.frame/medium-electric-pole@-93,-25 white.in.productivity-module.h/inserter@-90,-23
+w 0 red white.frame/medium-electric-pole@-86,-25 white.in.electric-furnace.h/inserter@-87,-23
+w 0 red white.frame/medium-electric-pole@-86,-25 white.in.production-science-pack.h/inserter@-83,-23
+w 0 red white.frame/medium-electric-pole@-79,-25 white.in.flying-robot-frame.h/inserter@-76,-23
+w 0 red white.frame/medium-electric-pole@-100,-25 white.in.utility-science-pack.h/inserter@-101,-23
+w 0 red white.frame/medium-electric-pole@-107,-25 white.in.copper-cable.h/fast-inserter@-104,-23
+w 0 red black.frame/medium-electric-pole@57,62 black.frame/medium-electric-pole@53,62
+w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@53,56
+w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
+w 0 red black.frame/medium-electric-pole@53,56 black.frame/medium-electric-pole@53,62
+w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@51,41
+w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
+w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
+w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
+w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
+w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
+w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
+w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
+w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
+w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
+w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
+w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
+w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
+w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
+w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
+w 0 red black.frame/medium-electric-pole@51,41 black.drills2/electric-mining-drill@52,43
+w 0 red line/medium-electric-pole@52,48 black.drills2/electric-mining-drill@52,46
+w 0 red black.frame/medium-electric-pole@53,56 black.drills2/electric-mining-drill@52,54
+w 0 red black.frame/medium-electric-pole@53,62 black.drills2/electric-mining-drill@52,60
 w 0 green core.drills/electric-mining-drill@-42,28 core.belt/transport-belt@-40,28
 w 0 green core.drills/electric-mining-drill@-42,31 core.belt/transport-belt@-40,29
 w 0 green core.drills/electric-mining-drill@-42,35 core.belt/transport-belt@-40,35
@@ -1695,115 +1695,115 @@ w 0 green blue.belt/fast-transport-belt@-57,-13 blue.belt/fast-transport-belt@-5
 w 0 green blue.belt/fast-transport-belt@-57,-14 blue.belt/fast-transport-belt@-57,-15
 w 0 green blue.belt/fast-transport-belt@-57,-15 blue.belt/fast-transport-belt@-57,-16
 w 0 green blue.belt/fast-transport-belt@-57,-16 blue.belt/fast-transport-belt@-57,-17
-w 0 green white.pu/inserter@-55,-29 white.belt/transport-belt@-55,-28
-w 0 green white.pu/inserter@-52,-29 white.belt/transport-belt@-52,-28
-w 0 green white.battery/inserter@-69,-29 white.belt/transport-belt@-69,-28
-w 0 green white.ee/inserter@-66,-29 white.belt/transport-belt@-66,-28
-w 0 green white.solid/inserter@-73,-29 white.belt/transport-belt@-73,-28
-w 0 green white.rfuel/inserter@-76,-29 white.belt/transport-belt@-76,-28
-w 0 green white.rfuel/inserter@-80,-29 white.belt/transport-belt@-80,-28
-w 0 green white.concrete/inserter@-83,-29 white.belt/transport-belt@-83,-28
-w 0 green white.lds0.h/inserter@-62,-21 white.belt/transport-belt@-62,-22
-w 0 green white.lds1.h/inserter@-59,-21 white.belt/transport-belt@-59,-22
-w 0 green white.lds2.h/inserter@-69,-21 white.belt/transport-belt@-69,-22
-w 0 green white.ask/fast-inserter@-77,-21 white.belt/transport-belt@-77,-22
-w 0 green white.ask/fast-inserter@-115,-21 white.belt/transport-belt@-115,-22
-w 0 green white.ask/fast-inserter@-116,-21 white.belt/transport-belt@-116,-22
-w 0 green white.space-platform-foundation.h/inserter@-73,-21 white.belt/transport-belt@-73,-22
-w 0 green white.in.iron-stick.h/inserter@-97,-23 white.belt/transport-belt@-97,-22
-w 0 green white.in.rail.h/inserter@-94,-23 white.belt/transport-belt@-94,-22
-w 0 green white.in.productivity-module.h/inserter@-90,-23 white.belt/transport-belt@-90,-22
-w 0 green white.in.electric-furnace.h/inserter@-87,-23 white.belt/transport-belt@-87,-22
-w 0 green white.in.production-science-pack.h/inserter@-83,-23 white.belt/transport-belt@-83,-22
-w 0 green white.in.flying-robot-frame.h/inserter@-76,-23 white.belt/transport-belt@-76,-22
-w 0 green white.in.utility-science-pack.h/inserter@-101,-23 white.belt/transport-belt@-101,-22
-w 0 green white.in.copper-cable.h/fast-inserter@-104,-23 white.belt/transport-belt@-104,-22
-w 0 red white.belt/transport-belt@-123,-25 white.guard/decider-combinator@-119,-25.in
+w 0 green white.pu/inserter@-55,-29 white.belt/fast-transport-belt@-55,-28
+w 0 green white.pu/inserter@-52,-29 white.belt/fast-transport-belt@-52,-28
+w 0 green white.battery/inserter@-69,-29 white.belt/fast-transport-belt@-69,-28
+w 0 green white.ee/inserter@-66,-29 white.belt/fast-transport-belt@-66,-28
+w 0 green white.solid/inserter@-73,-29 white.belt/fast-transport-belt@-73,-28
+w 0 green white.rfuel/inserter@-76,-29 white.belt/fast-transport-belt@-76,-28
+w 0 green white.rfuel/inserter@-80,-29 white.belt/fast-transport-belt@-80,-28
+w 0 green white.concrete/inserter@-83,-29 white.belt/fast-transport-belt@-83,-28
+w 0 green white.lds0.h/inserter@-62,-21 white.belt/fast-transport-belt@-62,-22
+w 0 green white.lds1.h/inserter@-59,-21 white.belt/fast-transport-belt@-59,-22
+w 0 green white.lds2.h/inserter@-69,-21 white.belt/fast-transport-belt@-69,-22
+w 0 green white.ask/fast-inserter@-77,-21 white.belt/fast-transport-belt@-77,-22
+w 0 green white.ask/fast-inserter@-115,-21 white.belt/fast-transport-belt@-115,-22
+w 0 green white.ask/fast-inserter@-116,-21 white.belt/fast-transport-belt@-116,-22
+w 0 green white.space-platform-foundation.h/inserter@-73,-21 white.belt/fast-transport-belt@-73,-22
+w 0 green white.in.iron-stick.h/inserter@-97,-23 white.belt/fast-transport-belt@-97,-22
+w 0 green white.in.rail.h/inserter@-94,-23 white.belt/fast-transport-belt@-94,-22
+w 0 green white.in.productivity-module.h/inserter@-90,-23 white.belt/fast-transport-belt@-90,-22
+w 0 green white.in.electric-furnace.h/inserter@-87,-23 white.belt/fast-transport-belt@-87,-22
+w 0 green white.in.production-science-pack.h/inserter@-83,-23 white.belt/fast-transport-belt@-83,-22
+w 0 green white.in.flying-robot-frame.h/inserter@-76,-23 white.belt/fast-transport-belt@-76,-22
+w 0 green white.in.utility-science-pack.h/inserter@-101,-23 white.belt/fast-transport-belt@-101,-22
+w 0 green white.in.copper-cable.h/fast-inserter@-104,-23 white.belt/fast-transport-belt@-104,-22
+w 0 red white.belt/fast-transport-belt@-123,-25 white.guard/decider-combinator@-119,-25.in
 w 0 red white.guard/constant-combinator@-119,-24 white.guard/decider-combinator@-119,-25.in
 w 0 red white.guard/decider-combinator@-119,-25.out white.frame/medium-electric-pole@-121,-25
-w 0 green white.belt/transport-belt@-87,-28 white.belt/transport-belt@-86,-28
-w 0 green white.belt/transport-belt@-86,-28 white.belt/transport-belt@-85,-28
-w 0 green white.belt/transport-belt@-85,-28 white.belt/transport-belt@-84,-28
-w 0 green white.belt/transport-belt@-84,-28 white.belt/transport-belt@-83,-28
-w 0 green white.belt/transport-belt@-83,-28 white.belt/transport-belt@-82,-28
-w 0 green white.belt/transport-belt@-82,-28 white.belt/transport-belt@-81,-28
-w 0 green white.belt/transport-belt@-80,-28 white.belt/transport-belt@-79,-28
-w 0 green white.belt/transport-belt@-79,-28 white.belt/transport-belt@-78,-28
-w 0 green white.belt/transport-belt@-78,-28 white.belt/transport-belt@-77,-28
-w 0 green white.belt/transport-belt@-77,-28 white.belt/transport-belt@-76,-28
-w 0 green white.belt/transport-belt@-76,-28 white.belt/transport-belt@-75,-28
-w 0 green white.belt/transport-belt@-75,-28 white.belt/transport-belt@-74,-28
-w 0 green white.belt/transport-belt@-73,-28 white.belt/transport-belt@-72,-28
-w 0 green white.belt/transport-belt@-72,-28 white.belt/transport-belt@-71,-28
-w 0 green white.belt/transport-belt@-71,-28 white.belt/transport-belt@-70,-28
-w 0 green white.belt/transport-belt@-70,-28 white.belt/transport-belt@-69,-28
-w 0 green white.belt/transport-belt@-69,-28 white.belt/transport-belt@-68,-28
-w 0 green white.belt/transport-belt@-68,-28 white.belt/transport-belt@-67,-28
-w 0 green white.belt/transport-belt@-66,-28 white.belt/transport-belt@-65,-28
-w 0 green white.belt/transport-belt@-65,-28 white.belt/transport-belt@-64,-28
-w 0 green white.belt/transport-belt@-64,-28 white.belt/transport-belt@-63,-28
-w 0 green white.belt/transport-belt@-63,-28 white.belt/transport-belt@-62,-28
-w 0 green white.belt/transport-belt@-62,-28 white.belt/transport-belt@-61,-28
-w 0 green white.belt/transport-belt@-61,-28 white.belt/transport-belt@-60,-28
-w 0 green white.belt/transport-belt@-59,-28 white.belt/transport-belt@-58,-28
-w 0 green white.belt/transport-belt@-58,-28 white.belt/transport-belt@-57,-28
-w 0 green white.belt/transport-belt@-57,-28 white.belt/transport-belt@-56,-28
-w 0 green white.belt/transport-belt@-56,-28 white.belt/transport-belt@-55,-28
-w 0 green white.belt/transport-belt@-55,-28 white.belt/transport-belt@-54,-28
-w 0 green white.belt/transport-belt@-54,-28 white.belt/transport-belt@-53,-28
-w 0 green white.belt/transport-belt@-52,-28 white.belt/transport-belt@-51,-28
-w 0 green white.belt/transport-belt@-51,-28 white.belt/transport-belt@-51,-27
-w 0 green white.belt/transport-belt@-51,-27 white.belt/transport-belt@-51,-26
-w 0 green white.belt/transport-belt@-51,-26 white.belt/transport-belt@-51,-24
-w 0 green white.belt/transport-belt@-51,-24 white.belt/transport-belt@-51,-23
-w 0 green white.belt/transport-belt@-59,-22 white.belt/transport-belt@-60,-22
-w 0 green white.belt/transport-belt@-60,-22 white.belt/transport-belt@-61,-22
-w 0 green white.belt/transport-belt@-61,-22 white.belt/transport-belt@-62,-22
-w 0 green white.belt/transport-belt@-62,-22 white.belt/transport-belt@-63,-22
-w 0 green white.belt/transport-belt@-63,-22 white.belt/transport-belt@-64,-22
-w 0 green white.belt/transport-belt@-64,-22 white.belt/transport-belt@-65,-22
-w 0 green white.belt/transport-belt@-66,-22 white.belt/transport-belt@-67,-22
-w 0 green white.belt/transport-belt@-67,-22 white.belt/transport-belt@-68,-22
-w 0 green white.belt/transport-belt@-68,-22 white.belt/transport-belt@-69,-22
-w 0 green white.belt/transport-belt@-69,-22 white.belt/transport-belt@-70,-22
-w 0 green white.belt/transport-belt@-70,-22 white.belt/transport-belt@-71,-22
-w 0 green white.belt/transport-belt@-71,-22 white.belt/transport-belt@-72,-22
-w 0 green white.belt/transport-belt@-73,-22 white.belt/transport-belt@-74,-22
-w 0 green white.belt/transport-belt@-74,-22 white.belt/transport-belt@-75,-22
-w 0 green white.belt/transport-belt@-75,-22 white.belt/transport-belt@-76,-22
-w 0 green white.belt/transport-belt@-76,-22 white.belt/transport-belt@-77,-22
-w 0 green white.belt/transport-belt@-77,-22 white.belt/transport-belt@-78,-22
-w 0 green white.belt/transport-belt@-78,-22 white.belt/transport-belt@-79,-22
-w 0 green white.belt/transport-belt@-80,-22 white.belt/transport-belt@-81,-22
-w 0 green white.belt/transport-belt@-81,-22 white.belt/transport-belt@-82,-22
-w 0 green white.belt/transport-belt@-82,-22 white.belt/transport-belt@-83,-22
-w 0 green white.belt/transport-belt@-83,-22 white.belt/transport-belt@-84,-22
-w 0 green white.belt/transport-belt@-84,-22 white.belt/transport-belt@-85,-22
-w 0 green white.belt/transport-belt@-85,-22 white.belt/transport-belt@-86,-22
-w 0 green white.belt/transport-belt@-87,-22 white.belt/transport-belt@-88,-22
-w 0 green white.belt/transport-belt@-88,-22 white.belt/transport-belt@-89,-22
-w 0 green white.belt/transport-belt@-89,-22 white.belt/transport-belt@-90,-22
-w 0 green white.belt/transport-belt@-90,-22 white.belt/transport-belt@-91,-22
-w 0 green white.belt/transport-belt@-91,-22 white.belt/transport-belt@-92,-22
-w 0 green white.belt/transport-belt@-92,-22 white.belt/transport-belt@-93,-22
-w 0 green white.belt/transport-belt@-94,-22 white.belt/transport-belt@-95,-22
-w 0 green white.belt/transport-belt@-95,-22 white.belt/transport-belt@-96,-22
-w 0 green white.belt/transport-belt@-96,-22 white.belt/transport-belt@-97,-22
-w 0 green white.belt/transport-belt@-97,-22 white.belt/transport-belt@-98,-22
-w 0 green white.belt/transport-belt@-98,-22 white.belt/transport-belt@-99,-22
-w 0 green white.belt/transport-belt@-99,-22 white.belt/transport-belt@-100,-22
-w 0 green white.belt/transport-belt@-101,-22 white.belt/transport-belt@-102,-22
-w 0 green white.belt/transport-belt@-102,-22 white.belt/transport-belt@-103,-22
-w 0 green white.belt/transport-belt@-103,-22 white.belt/transport-belt@-104,-22
-w 0 green white.belt/transport-belt@-104,-22 white.belt/transport-belt@-105,-22
-w 0 green white.belt/transport-belt@-105,-22 white.belt/transport-belt@-106,-22
-w 0 green white.belt/transport-belt@-106,-22 white.belt/transport-belt@-107,-22
-w 0 green white.belt/transport-belt@-115,-22 white.belt/transport-belt@-116,-22
-w 0 green white.belt/transport-belt@-116,-22 white.belt/transport-belt@-117,-22
-w 0 green white.belt/transport-belt@-117,-22 white.belt/transport-belt@-118,-22
-w 0 green white.belt/transport-belt@-118,-22 white.belt/transport-belt@-119,-22
-w 0 green white.belt/transport-belt@-119,-22 white.belt/transport-belt@-120,-22
-w 0 green white.belt/transport-belt@-120,-22 white.belt/transport-belt@-121,-22
+w 0 green white.belt/fast-transport-belt@-87,-28 white.belt/fast-transport-belt@-86,-28
+w 0 green white.belt/fast-transport-belt@-86,-28 white.belt/fast-transport-belt@-85,-28
+w 0 green white.belt/fast-transport-belt@-85,-28 white.belt/fast-transport-belt@-84,-28
+w 0 green white.belt/fast-transport-belt@-84,-28 white.belt/fast-transport-belt@-83,-28
+w 0 green white.belt/fast-transport-belt@-83,-28 white.belt/fast-transport-belt@-82,-28
+w 0 green white.belt/fast-transport-belt@-82,-28 white.belt/fast-transport-belt@-81,-28
+w 0 green white.belt/fast-transport-belt@-80,-28 white.belt/fast-transport-belt@-79,-28
+w 0 green white.belt/fast-transport-belt@-79,-28 white.belt/fast-transport-belt@-78,-28
+w 0 green white.belt/fast-transport-belt@-78,-28 white.belt/fast-transport-belt@-77,-28
+w 0 green white.belt/fast-transport-belt@-77,-28 white.belt/fast-transport-belt@-76,-28
+w 0 green white.belt/fast-transport-belt@-76,-28 white.belt/fast-transport-belt@-75,-28
+w 0 green white.belt/fast-transport-belt@-75,-28 white.belt/fast-transport-belt@-74,-28
+w 0 green white.belt/fast-transport-belt@-73,-28 white.belt/fast-transport-belt@-72,-28
+w 0 green white.belt/fast-transport-belt@-72,-28 white.belt/fast-transport-belt@-71,-28
+w 0 green white.belt/fast-transport-belt@-71,-28 white.belt/fast-transport-belt@-70,-28
+w 0 green white.belt/fast-transport-belt@-70,-28 white.belt/fast-transport-belt@-69,-28
+w 0 green white.belt/fast-transport-belt@-69,-28 white.belt/fast-transport-belt@-68,-28
+w 0 green white.belt/fast-transport-belt@-68,-28 white.belt/fast-transport-belt@-67,-28
+w 0 green white.belt/fast-transport-belt@-66,-28 white.belt/fast-transport-belt@-65,-28
+w 0 green white.belt/fast-transport-belt@-65,-28 white.belt/fast-transport-belt@-64,-28
+w 0 green white.belt/fast-transport-belt@-64,-28 white.belt/fast-transport-belt@-63,-28
+w 0 green white.belt/fast-transport-belt@-63,-28 white.belt/fast-transport-belt@-62,-28
+w 0 green white.belt/fast-transport-belt@-62,-28 white.belt/fast-transport-belt@-61,-28
+w 0 green white.belt/fast-transport-belt@-61,-28 white.belt/fast-transport-belt@-60,-28
+w 0 green white.belt/fast-transport-belt@-59,-28 white.belt/fast-transport-belt@-58,-28
+w 0 green white.belt/fast-transport-belt@-58,-28 white.belt/fast-transport-belt@-57,-28
+w 0 green white.belt/fast-transport-belt@-57,-28 white.belt/fast-transport-belt@-56,-28
+w 0 green white.belt/fast-transport-belt@-56,-28 white.belt/fast-transport-belt@-55,-28
+w 0 green white.belt/fast-transport-belt@-55,-28 white.belt/fast-transport-belt@-54,-28
+w 0 green white.belt/fast-transport-belt@-54,-28 white.belt/fast-transport-belt@-53,-28
+w 0 green white.belt/fast-transport-belt@-52,-28 white.belt/fast-transport-belt@-51,-28
+w 0 green white.belt/fast-transport-belt@-51,-28 white.belt/fast-transport-belt@-51,-27
+w 0 green white.belt/fast-transport-belt@-51,-27 white.belt/fast-transport-belt@-51,-26
+w 0 green white.belt/fast-transport-belt@-51,-26 white.belt/fast-transport-belt@-51,-24
+w 0 green white.belt/fast-transport-belt@-51,-24 white.belt/fast-transport-belt@-51,-23
+w 0 green white.belt/fast-transport-belt@-59,-22 white.belt/fast-transport-belt@-60,-22
+w 0 green white.belt/fast-transport-belt@-60,-22 white.belt/fast-transport-belt@-61,-22
+w 0 green white.belt/fast-transport-belt@-61,-22 white.belt/fast-transport-belt@-62,-22
+w 0 green white.belt/fast-transport-belt@-62,-22 white.belt/fast-transport-belt@-63,-22
+w 0 green white.belt/fast-transport-belt@-63,-22 white.belt/fast-transport-belt@-64,-22
+w 0 green white.belt/fast-transport-belt@-64,-22 white.belt/fast-transport-belt@-65,-22
+w 0 green white.belt/fast-transport-belt@-66,-22 white.belt/fast-transport-belt@-67,-22
+w 0 green white.belt/fast-transport-belt@-67,-22 white.belt/fast-transport-belt@-68,-22
+w 0 green white.belt/fast-transport-belt@-68,-22 white.belt/fast-transport-belt@-69,-22
+w 0 green white.belt/fast-transport-belt@-69,-22 white.belt/fast-transport-belt@-70,-22
+w 0 green white.belt/fast-transport-belt@-70,-22 white.belt/fast-transport-belt@-71,-22
+w 0 green white.belt/fast-transport-belt@-71,-22 white.belt/fast-transport-belt@-72,-22
+w 0 green white.belt/fast-transport-belt@-73,-22 white.belt/fast-transport-belt@-74,-22
+w 0 green white.belt/fast-transport-belt@-74,-22 white.belt/fast-transport-belt@-75,-22
+w 0 green white.belt/fast-transport-belt@-75,-22 white.belt/fast-transport-belt@-76,-22
+w 0 green white.belt/fast-transport-belt@-76,-22 white.belt/fast-transport-belt@-77,-22
+w 0 green white.belt/fast-transport-belt@-77,-22 white.belt/fast-transport-belt@-78,-22
+w 0 green white.belt/fast-transport-belt@-78,-22 white.belt/fast-transport-belt@-79,-22
+w 0 green white.belt/fast-transport-belt@-80,-22 white.belt/fast-transport-belt@-81,-22
+w 0 green white.belt/fast-transport-belt@-81,-22 white.belt/fast-transport-belt@-82,-22
+w 0 green white.belt/fast-transport-belt@-82,-22 white.belt/fast-transport-belt@-83,-22
+w 0 green white.belt/fast-transport-belt@-83,-22 white.belt/fast-transport-belt@-84,-22
+w 0 green white.belt/fast-transport-belt@-84,-22 white.belt/fast-transport-belt@-85,-22
+w 0 green white.belt/fast-transport-belt@-85,-22 white.belt/fast-transport-belt@-86,-22
+w 0 green white.belt/fast-transport-belt@-87,-22 white.belt/fast-transport-belt@-88,-22
+w 0 green white.belt/fast-transport-belt@-88,-22 white.belt/fast-transport-belt@-89,-22
+w 0 green white.belt/fast-transport-belt@-89,-22 white.belt/fast-transport-belt@-90,-22
+w 0 green white.belt/fast-transport-belt@-90,-22 white.belt/fast-transport-belt@-91,-22
+w 0 green white.belt/fast-transport-belt@-91,-22 white.belt/fast-transport-belt@-92,-22
+w 0 green white.belt/fast-transport-belt@-92,-22 white.belt/fast-transport-belt@-93,-22
+w 0 green white.belt/fast-transport-belt@-94,-22 white.belt/fast-transport-belt@-95,-22
+w 0 green white.belt/fast-transport-belt@-95,-22 white.belt/fast-transport-belt@-96,-22
+w 0 green white.belt/fast-transport-belt@-96,-22 white.belt/fast-transport-belt@-97,-22
+w 0 green white.belt/fast-transport-belt@-97,-22 white.belt/fast-transport-belt@-98,-22
+w 0 green white.belt/fast-transport-belt@-98,-22 white.belt/fast-transport-belt@-99,-22
+w 0 green white.belt/fast-transport-belt@-99,-22 white.belt/fast-transport-belt@-100,-22
+w 0 green white.belt/fast-transport-belt@-101,-22 white.belt/fast-transport-belt@-102,-22
+w 0 green white.belt/fast-transport-belt@-102,-22 white.belt/fast-transport-belt@-103,-22
+w 0 green white.belt/fast-transport-belt@-103,-22 white.belt/fast-transport-belt@-104,-22
+w 0 green white.belt/fast-transport-belt@-104,-22 white.belt/fast-transport-belt@-105,-22
+w 0 green white.belt/fast-transport-belt@-105,-22 white.belt/fast-transport-belt@-106,-22
+w 0 green white.belt/fast-transport-belt@-106,-22 white.belt/fast-transport-belt@-107,-22
+w 0 green white.belt/fast-transport-belt@-115,-22 white.belt/fast-transport-belt@-116,-22
+w 0 green white.belt/fast-transport-belt@-116,-22 white.belt/fast-transport-belt@-117,-22
+w 0 green white.belt/fast-transport-belt@-117,-22 white.belt/fast-transport-belt@-118,-22
+w 0 green white.belt/fast-transport-belt@-118,-22 white.belt/fast-transport-belt@-119,-22
+w 0 green white.belt/fast-transport-belt@-119,-22 white.belt/fast-transport-belt@-120,-22
+w 0 green white.belt/fast-transport-belt@-120,-22 white.belt/fast-transport-belt@-121,-22
 w 0 red rust.belt/transport-belt@-100,85 rust.guard/decider-combinator@-104,87.in
 w 0 red rust.guard/constant-combinator@-104,88 rust.guard/decider-combinator@-104,87.in
 w 0 red rust.guard/decider-combinator@-104,87.out rust.frame/medium-electric-pole@-108,88
@@ -3208,7 +3208,6 @@ e coal.belt/transport-belt@50,65 transport-belt 50,65 E
 e coal.belt/transport-belt@51,65 transport-belt 51,65 E
 e coal.belt/transport-belt@52,65 transport-belt 52,65 E
 e coal.drills/electric-mining-drill@39,44 electric-mining-drill 39,44 E
-e coal.drills/electric-mining-drill@39,47 electric-mining-drill 39,47 E
 e coal.drills/electric-mining-drill@39,51 electric-mining-drill 39,51 E
 e coal.drills/electric-mining-drill@39,54 electric-mining-drill 39,54 E
 e coal.drills/electric-mining-drill@39,58 electric-mining-drill 39,58 E
@@ -5340,162 +5339,162 @@ e white.ask/requester-chest@-116,-20 requester-chest -116,-20 request_filters='{
 e white.ask/requester-chest@-77,-20 requester-chest -77,-20 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"=","count":100}]}]}'
 e white.battery/fast-inserter@-71,-29 fast-inserter -71,-29 S use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-plate","quality":"normal","comparator":"="}]'
 e white.battery/inserter@-69,-29 inserter -69,-29 circuit_enabled=true circuit_condition='{"first_signal":{"name":"battery","type":"item"},"comparator":"<","constant":1}'
-e white.belt/transport-belt@-100,-22 transport-belt -100,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-100,-28 transport-belt -100,-28 E
-e white.belt/transport-belt@-101,-22 transport-belt -101,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-101,-28 transport-belt -101,-28 E
-e white.belt/transport-belt@-102,-22 transport-belt -102,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-102,-28 transport-belt -102,-28 E
-e white.belt/transport-belt@-103,-22 transport-belt -103,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-103,-28 transport-belt -103,-28 E
-e white.belt/transport-belt@-104,-22 transport-belt -104,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-104,-28 transport-belt -104,-28 E
-e white.belt/transport-belt@-105,-22 transport-belt -105,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-105,-28 transport-belt -105,-28 E
-e white.belt/transport-belt@-106,-22 transport-belt -106,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-106,-28 transport-belt -106,-28 E
-e white.belt/transport-belt@-107,-22 transport-belt -107,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-107,-28 transport-belt -107,-28 E
-e white.belt/transport-belt@-108,-22 transport-belt -108,-22 W
-e white.belt/transport-belt@-108,-28 transport-belt -108,-28 E
-e white.belt/transport-belt@-109,-22 transport-belt -109,-22 W
-e white.belt/transport-belt@-109,-28 transport-belt -109,-28 E
-e white.belt/transport-belt@-110,-22 transport-belt -110,-22 W
-e white.belt/transport-belt@-110,-28 transport-belt -110,-28 E
-e white.belt/transport-belt@-111,-22 transport-belt -111,-22 W
-e white.belt/transport-belt@-111,-28 transport-belt -111,-28 E
-e white.belt/transport-belt@-112,-22 transport-belt -112,-22 W
-e white.belt/transport-belt@-112,-28 transport-belt -112,-28 E
-e white.belt/transport-belt@-113,-22 transport-belt -113,-22 W
-e white.belt/transport-belt@-113,-28 transport-belt -113,-28 E
-e white.belt/transport-belt@-114,-22 transport-belt -114,-22 W
-e white.belt/transport-belt@-114,-28 transport-belt -114,-28 E
-e white.belt/transport-belt@-115,-22 transport-belt -115,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-115,-28 transport-belt -115,-28 E
-e white.belt/transport-belt@-116,-22 transport-belt -116,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-116,-28 transport-belt -116,-28 E
-e white.belt/transport-belt@-117,-22 transport-belt -117,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-117,-28 transport-belt -117,-28 E
-e white.belt/transport-belt@-118,-22 transport-belt -118,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-118,-28 transport-belt -118,-28 E
-e white.belt/transport-belt@-119,-22 transport-belt -119,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-119,-28 transport-belt -119,-28 E
-e white.belt/transport-belt@-120,-22 transport-belt -120,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-120,-28 transport-belt -120,-28 E
-e white.belt/transport-belt@-121,-22 transport-belt -121,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-121,-28 transport-belt -121,-28 E
-e white.belt/transport-belt@-122,-22 transport-belt -122,-22 W
-e white.belt/transport-belt@-122,-28 transport-belt -122,-28 E
-e white.belt/transport-belt@-123,-22 transport-belt -123,-22
-e white.belt/transport-belt@-123,-23 transport-belt -123,-23
-e white.belt/transport-belt@-123,-24 transport-belt -123,-24
-e white.belt/transport-belt@-123,-25 transport-belt -123,-25 circuit_read_hand_contents=true circuit_contents_read_mode=2
-e white.belt/transport-belt@-123,-26 transport-belt -123,-26
-e white.belt/transport-belt@-123,-27 transport-belt -123,-27
-e white.belt/transport-belt@-123,-28 transport-belt -123,-28 E
-e white.belt/transport-belt@-51,-22 transport-belt -51,-22 W
-e white.belt/transport-belt@-51,-23 transport-belt -51,-23 S circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-51,-24 transport-belt -51,-24 S circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-51,-25 transport-belt -51,-25 S circuit_read_hand_contents=true circuit_contents_read_mode=2
-e white.belt/transport-belt@-51,-26 transport-belt -51,-26 S circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-51,-27 transport-belt -51,-27 S circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-51,-28 transport-belt -51,-28 S circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-52,-22 transport-belt -52,-22 W
-e white.belt/transport-belt@-52,-28 transport-belt -52,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-53,-22 transport-belt -53,-22 W
-e white.belt/transport-belt@-53,-28 transport-belt -53,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-54,-22 transport-belt -54,-22 W
-e white.belt/transport-belt@-54,-28 transport-belt -54,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-55,-22 transport-belt -55,-22 W
-e white.belt/transport-belt@-55,-28 transport-belt -55,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-56,-22 transport-belt -56,-22 W
-e white.belt/transport-belt@-56,-28 transport-belt -56,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-57,-22 transport-belt -57,-22 W
-e white.belt/transport-belt@-57,-28 transport-belt -57,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-58,-22 transport-belt -58,-22 W
-e white.belt/transport-belt@-58,-28 transport-belt -58,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-59,-22 transport-belt -59,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-59,-28 transport-belt -59,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-60,-22 transport-belt -60,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-60,-28 transport-belt -60,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-61,-22 transport-belt -61,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-61,-28 transport-belt -61,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-62,-22 transport-belt -62,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-62,-28 transport-belt -62,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-63,-22 transport-belt -63,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-63,-28 transport-belt -63,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-64,-22 transport-belt -64,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-64,-28 transport-belt -64,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-65,-22 transport-belt -65,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-65,-28 transport-belt -65,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-66,-22 transport-belt -66,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-66,-28 transport-belt -66,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-67,-22 transport-belt -67,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-67,-28 transport-belt -67,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-68,-22 transport-belt -68,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-68,-28 transport-belt -68,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-69,-22 transport-belt -69,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-69,-28 transport-belt -69,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-70,-22 transport-belt -70,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-70,-28 transport-belt -70,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-71,-22 transport-belt -71,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-71,-28 transport-belt -71,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-72,-22 transport-belt -72,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-72,-28 transport-belt -72,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-73,-22 transport-belt -73,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-73,-28 transport-belt -73,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-74,-22 transport-belt -74,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-74,-28 transport-belt -74,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-75,-22 transport-belt -75,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-75,-28 transport-belt -75,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-76,-22 transport-belt -76,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-76,-28 transport-belt -76,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-77,-22 transport-belt -77,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-77,-28 transport-belt -77,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-78,-22 transport-belt -78,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-78,-28 transport-belt -78,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-79,-22 transport-belt -79,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-79,-28 transport-belt -79,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-80,-22 transport-belt -80,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-80,-28 transport-belt -80,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-81,-22 transport-belt -81,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-81,-28 transport-belt -81,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-82,-22 transport-belt -82,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-82,-28 transport-belt -82,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-83,-22 transport-belt -83,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-83,-28 transport-belt -83,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-84,-22 transport-belt -84,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-84,-28 transport-belt -84,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-85,-22 transport-belt -85,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-85,-28 transport-belt -85,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-86,-22 transport-belt -86,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-86,-28 transport-belt -86,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-87,-22 transport-belt -87,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-87,-28 transport-belt -87,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-88,-22 transport-belt -88,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-88,-28 transport-belt -88,-28 E
-e white.belt/transport-belt@-89,-22 transport-belt -89,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-89,-28 transport-belt -89,-28 E
-e white.belt/transport-belt@-90,-22 transport-belt -90,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-90,-28 transport-belt -90,-28 E
-e white.belt/transport-belt@-91,-22 transport-belt -91,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-91,-28 transport-belt -91,-28 E
-e white.belt/transport-belt@-92,-22 transport-belt -92,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-92,-28 transport-belt -92,-28 E
-e white.belt/transport-belt@-93,-22 transport-belt -93,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-93,-28 transport-belt -93,-28 E
-e white.belt/transport-belt@-94,-22 transport-belt -94,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-94,-28 transport-belt -94,-28 E
-e white.belt/transport-belt@-95,-22 transport-belt -95,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-95,-28 transport-belt -95,-28 E
-e white.belt/transport-belt@-96,-22 transport-belt -96,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-96,-28 transport-belt -96,-28 E
-e white.belt/transport-belt@-97,-22 transport-belt -97,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-97,-28 transport-belt -97,-28 E
-e white.belt/transport-belt@-98,-22 transport-belt -98,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-98,-28 transport-belt -98,-28 E
-e white.belt/transport-belt@-99,-22 transport-belt -99,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-99,-28 transport-belt -99,-28 E
+e white.belt/fast-transport-belt@-100,-22 fast-transport-belt -100,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-100,-28 fast-transport-belt -100,-28 E
+e white.belt/fast-transport-belt@-101,-22 fast-transport-belt -101,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-101,-28 fast-transport-belt -101,-28 E
+e white.belt/fast-transport-belt@-102,-22 fast-transport-belt -102,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-102,-28 fast-transport-belt -102,-28 E
+e white.belt/fast-transport-belt@-103,-22 fast-transport-belt -103,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-103,-28 fast-transport-belt -103,-28 E
+e white.belt/fast-transport-belt@-104,-22 fast-transport-belt -104,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-104,-28 fast-transport-belt -104,-28 E
+e white.belt/fast-transport-belt@-105,-22 fast-transport-belt -105,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-105,-28 fast-transport-belt -105,-28 E
+e white.belt/fast-transport-belt@-106,-22 fast-transport-belt -106,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-106,-28 fast-transport-belt -106,-28 E
+e white.belt/fast-transport-belt@-107,-22 fast-transport-belt -107,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-107,-28 fast-transport-belt -107,-28 E
+e white.belt/fast-transport-belt@-108,-22 fast-transport-belt -108,-22 W
+e white.belt/fast-transport-belt@-108,-28 fast-transport-belt -108,-28 E
+e white.belt/fast-transport-belt@-109,-22 fast-transport-belt -109,-22 W
+e white.belt/fast-transport-belt@-109,-28 fast-transport-belt -109,-28 E
+e white.belt/fast-transport-belt@-110,-22 fast-transport-belt -110,-22 W
+e white.belt/fast-transport-belt@-110,-28 fast-transport-belt -110,-28 E
+e white.belt/fast-transport-belt@-111,-22 fast-transport-belt -111,-22 W
+e white.belt/fast-transport-belt@-111,-28 fast-transport-belt -111,-28 E
+e white.belt/fast-transport-belt@-112,-22 fast-transport-belt -112,-22 W
+e white.belt/fast-transport-belt@-112,-28 fast-transport-belt -112,-28 E
+e white.belt/fast-transport-belt@-113,-22 fast-transport-belt -113,-22 W
+e white.belt/fast-transport-belt@-113,-28 fast-transport-belt -113,-28 E
+e white.belt/fast-transport-belt@-114,-22 fast-transport-belt -114,-22 W
+e white.belt/fast-transport-belt@-114,-28 fast-transport-belt -114,-28 E
+e white.belt/fast-transport-belt@-115,-22 fast-transport-belt -115,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-115,-28 fast-transport-belt -115,-28 E
+e white.belt/fast-transport-belt@-116,-22 fast-transport-belt -116,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-116,-28 fast-transport-belt -116,-28 E
+e white.belt/fast-transport-belt@-117,-22 fast-transport-belt -117,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-117,-28 fast-transport-belt -117,-28 E
+e white.belt/fast-transport-belt@-118,-22 fast-transport-belt -118,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-118,-28 fast-transport-belt -118,-28 E
+e white.belt/fast-transport-belt@-119,-22 fast-transport-belt -119,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-119,-28 fast-transport-belt -119,-28 E
+e white.belt/fast-transport-belt@-120,-22 fast-transport-belt -120,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-120,-28 fast-transport-belt -120,-28 E
+e white.belt/fast-transport-belt@-121,-22 fast-transport-belt -121,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-121,-28 fast-transport-belt -121,-28 E
+e white.belt/fast-transport-belt@-122,-22 fast-transport-belt -122,-22 W
+e white.belt/fast-transport-belt@-122,-28 fast-transport-belt -122,-28 E
+e white.belt/fast-transport-belt@-123,-22 fast-transport-belt -123,-22
+e white.belt/fast-transport-belt@-123,-23 fast-transport-belt -123,-23
+e white.belt/fast-transport-belt@-123,-24 fast-transport-belt -123,-24
+e white.belt/fast-transport-belt@-123,-25 fast-transport-belt -123,-25 circuit_read_hand_contents=true circuit_contents_read_mode=2
+e white.belt/fast-transport-belt@-123,-26 fast-transport-belt -123,-26
+e white.belt/fast-transport-belt@-123,-27 fast-transport-belt -123,-27
+e white.belt/fast-transport-belt@-123,-28 fast-transport-belt -123,-28 E
+e white.belt/fast-transport-belt@-51,-22 fast-transport-belt -51,-22 W
+e white.belt/fast-transport-belt@-51,-23 fast-transport-belt -51,-23 S circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-51,-24 fast-transport-belt -51,-24 S circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-51,-25 fast-transport-belt -51,-25 S circuit_read_hand_contents=true circuit_contents_read_mode=2
+e white.belt/fast-transport-belt@-51,-26 fast-transport-belt -51,-26 S circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-51,-27 fast-transport-belt -51,-27 S circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-51,-28 fast-transport-belt -51,-28 S circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-52,-22 fast-transport-belt -52,-22 W
+e white.belt/fast-transport-belt@-52,-28 fast-transport-belt -52,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-53,-22 fast-transport-belt -53,-22 W
+e white.belt/fast-transport-belt@-53,-28 fast-transport-belt -53,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-54,-22 fast-transport-belt -54,-22 W
+e white.belt/fast-transport-belt@-54,-28 fast-transport-belt -54,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-55,-22 fast-transport-belt -55,-22 W
+e white.belt/fast-transport-belt@-55,-28 fast-transport-belt -55,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-56,-22 fast-transport-belt -56,-22 W
+e white.belt/fast-transport-belt@-56,-28 fast-transport-belt -56,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-57,-22 fast-transport-belt -57,-22 W
+e white.belt/fast-transport-belt@-57,-28 fast-transport-belt -57,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-58,-22 fast-transport-belt -58,-22 W
+e white.belt/fast-transport-belt@-58,-28 fast-transport-belt -58,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-59,-22 fast-transport-belt -59,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-59,-28 fast-transport-belt -59,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-60,-22 fast-transport-belt -60,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-60,-28 fast-transport-belt -60,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-61,-22 fast-transport-belt -61,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-61,-28 fast-transport-belt -61,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-62,-22 fast-transport-belt -62,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-62,-28 fast-transport-belt -62,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-63,-22 fast-transport-belt -63,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-63,-28 fast-transport-belt -63,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-64,-22 fast-transport-belt -64,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-64,-28 fast-transport-belt -64,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-65,-22 fast-transport-belt -65,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-65,-28 fast-transport-belt -65,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-66,-22 fast-transport-belt -66,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-66,-28 fast-transport-belt -66,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-67,-22 fast-transport-belt -67,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-67,-28 fast-transport-belt -67,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-68,-22 fast-transport-belt -68,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-68,-28 fast-transport-belt -68,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-69,-22 fast-transport-belt -69,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-69,-28 fast-transport-belt -69,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-70,-22 fast-transport-belt -70,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-70,-28 fast-transport-belt -70,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-71,-22 fast-transport-belt -71,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-71,-28 fast-transport-belt -71,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-72,-22 fast-transport-belt -72,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-72,-28 fast-transport-belt -72,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-73,-22 fast-transport-belt -73,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-73,-28 fast-transport-belt -73,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-74,-22 fast-transport-belt -74,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-74,-28 fast-transport-belt -74,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-75,-22 fast-transport-belt -75,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-75,-28 fast-transport-belt -75,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-76,-22 fast-transport-belt -76,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-76,-28 fast-transport-belt -76,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-77,-22 fast-transport-belt -77,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-77,-28 fast-transport-belt -77,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-78,-22 fast-transport-belt -78,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-78,-28 fast-transport-belt -78,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-79,-22 fast-transport-belt -79,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-79,-28 fast-transport-belt -79,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-80,-22 fast-transport-belt -80,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-80,-28 fast-transport-belt -80,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-81,-22 fast-transport-belt -81,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-81,-28 fast-transport-belt -81,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-82,-22 fast-transport-belt -82,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-82,-28 fast-transport-belt -82,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-83,-22 fast-transport-belt -83,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-83,-28 fast-transport-belt -83,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-84,-22 fast-transport-belt -84,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-84,-28 fast-transport-belt -84,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-85,-22 fast-transport-belt -85,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-85,-28 fast-transport-belt -85,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-86,-22 fast-transport-belt -86,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-86,-28 fast-transport-belt -86,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-87,-22 fast-transport-belt -87,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-87,-28 fast-transport-belt -87,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-88,-22 fast-transport-belt -88,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-88,-28 fast-transport-belt -88,-28 E
+e white.belt/fast-transport-belt@-89,-22 fast-transport-belt -89,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-89,-28 fast-transport-belt -89,-28 E
+e white.belt/fast-transport-belt@-90,-22 fast-transport-belt -90,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-90,-28 fast-transport-belt -90,-28 E
+e white.belt/fast-transport-belt@-91,-22 fast-transport-belt -91,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-91,-28 fast-transport-belt -91,-28 E
+e white.belt/fast-transport-belt@-92,-22 fast-transport-belt -92,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-92,-28 fast-transport-belt -92,-28 E
+e white.belt/fast-transport-belt@-93,-22 fast-transport-belt -93,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-93,-28 fast-transport-belt -93,-28 E
+e white.belt/fast-transport-belt@-94,-22 fast-transport-belt -94,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-94,-28 fast-transport-belt -94,-28 E
+e white.belt/fast-transport-belt@-95,-22 fast-transport-belt -95,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-95,-28 fast-transport-belt -95,-28 E
+e white.belt/fast-transport-belt@-96,-22 fast-transport-belt -96,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-96,-28 fast-transport-belt -96,-28 E
+e white.belt/fast-transport-belt@-97,-22 fast-transport-belt -97,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-97,-28 fast-transport-belt -97,-28 E
+e white.belt/fast-transport-belt@-98,-22 fast-transport-belt -98,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-98,-28 fast-transport-belt -98,-28 E
+e white.belt/fast-transport-belt@-99,-22 fast-transport-belt -99,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/fast-transport-belt@-99,-28 fast-transport-belt -99,-28 E
 e white.cargo-landing-pad.h/fast-inserter@-88,-21 fast-inserter -88,-21 use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"processing-unit","quality":"normal","comparator":"="},{"index":3,"name":"concrete","quality":"normal","comparator":"="}]'
 e white.cargo-landing-pad.h/fast-inserter@-89,-21 fast-inserter -89,-21 use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"processing-unit","quality":"normal","comparator":"="},{"index":3,"name":"concrete","quality":"normal","comparator":"="}]'
 e white.cargo-landing-pad.h/inserter@-87,-17 inserter -87,-17 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"cargo-landing-pad","type":"item"},"comparator":"<","constant":1}'
@@ -5633,7 +5632,7 @@ e white.need/constant-combinator@-52,-17 constant-combinator -52,-17 sections='{
 e white.need/constant-combinator@-53,-17 constant-combinator -53,-17 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":40},{"index":2,"name":"engine-unit","quality":"normal","comparator":"=","type":"item","count":6},{"index":3,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":20}]}]}'
 e white.need/constant-combinator@-55,-17 constant-combinator -55,-17 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"=","type":"item","count":32}]}]}'
 e white.need/constant-combinator@-56,-17 constant-combinator -56,-17 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"plastic-bar","quality":"normal","comparator":"=","type":"item","count":40},{"index":2,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":6},{"index":3,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":20}]}]}'
-e white.need/constant-combinator@-58,-17 constant-combinator -58,-17 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":70},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":12},{"index":3,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":60}]}]}'
+e white.need/constant-combinator@-58,-17 constant-combinator -58,-17 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":70},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":12},{"index":3,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":60},{"index":4,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":170}]}]}'
 e white.port4/roboport@-80,-8 roboport -80,-8
 e white.port7/roboport@-102,-33 roboport -102,-33
 e white.pu/fast-inserter@-54,-29 fast-inserter -54,-29 S use_filters=true filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"="}]'
