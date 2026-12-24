@@ -1,0 +1,79 @@
+fkp 3 draw
+cover w
+e +w/f_raft_0 inserter -4,-5 S use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":120}'
+e +w/f_raft_1 inserter -3,-5
+e +w/f_raft_2 crusher -3,-7 recipe=metallic-asteroid-crushing
+e +w/f_raft_3 inserter -1,-5 S use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":120}'
+e +w/f_raft_4 inserter 0,-5
+e +w/f_raft_5 crusher 0,-7 recipe=carbonic-asteroid-crushing
+e +w/f_raft_6 inserter 2,-5 S use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":120}'
+e +w/f_raft_7 inserter 3,-5
+e +w/f_raft_8 crusher 3,-7 recipe=oxide-asteroid-crushing
+e +w/f_raft_9 inserter -4,4 circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"space-science-pack"},"comparator":"<","constant":1500}'
+e +w/f_raft_10 inserter -3,4 S
+e +w/f_raft_11 assembling-machine-2 -3,6 recipe=space-science-pack
+e +w/f_raft_12 inserter -1,4 circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"space-science-pack"},"comparator":"<","constant":1500}'
+e +w/f_raft_13 inserter 0,4 S
+e +w/f_raft_14 assembling-machine-2 0,6 recipe=space-science-pack
+e +w/f_raft_15 inserter 2,4 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":100}'
+e +w/f_raft_16 inserter 3,4 S
+e +w/f_raft_17 electric-furnace 3,6
+e +w/f_raft_18 inserter 4,-3 E use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"metallic-asteroid-chunk"},"comparator":"<","constant":4}'
+e +w/f_raft_19 asteroid-collector 6,-3 E chunk-filter='["metallic-asteroid-chunk"]'
+e +w/f_raft_20 inserter 4,2 E use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbonic-asteroid-chunk"},"comparator":"<","constant":6}'
+e +w/f_raft_21 asteroid-collector 6,2 E chunk-filter='["carbonic-asteroid-chunk"]'
+e +w/f_raft_22 inserter -5,-3 W use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"oxide-asteroid-chunk"},"comparator":"<","constant":6}'
+e +w/f_raft_23 asteroid-collector -7,-3 W chunk-filter='["oxide-asteroid-chunk"]'
+e +w/f_raft_24 inserter -5,2 W use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"metallic-asteroid-chunk"},"comparator":"<","constant":4}'
+e +w/f_raft_25 asteroid-collector -7,2 W chunk-filter='["metallic-asteroid-chunk"]'
+e +w/f_raft_26 solar-panel -6,-7
+e +w/f_raft_27 solar-panel 6,-7
+e +w/f_raft_28 solar-panel -9,-7
+e +w/f_raft_29 solar-panel 9,-7
+e +w/f_raft_30 solar-panel -6,6
+e +w/f_raft_31 solar-panel 6,6
+e +w/f_raft_32 solar-panel -9,6
+e +w/f_raft_33 solar-panel 9,6
+e +w/f_raft_34 solar-panel -3,9
+e +w/f_raft_35 solar-panel 0,9
+e +w/f_raft_36 solar-panel 3,9
+e +w/f_raft_37 solar-panel -6,9
+e +w/f_raft_38 solar-panel 6,9
+e +w/f_raft_39 medium-electric-pole -2,-5
+e +w/f_raft_40 medium-electric-pole 1,-5
+e +w/f_raft_41 medium-electric-pole -5,-5
+e +w/f_raft_42 medium-electric-pole 4,-5
+e +w/f_raft_43 medium-electric-pole 4,0
+e +w/f_raft_44 medium-electric-pole -5,-1
+e +w/f_raft_45 medium-electric-pole -2,4
+e +w/f_raft_46 medium-electric-pole 1,4
+e +w/f_raft_47 medium-electric-pole 4,4
+e +w/f_raft_48 medium-electric-pole -5,4
+w stock red +w/f_raft_39 +w/f_raft_40
+w 0 copper +w/f_raft_39 +w/f_raft_40
+w stock red +w/f_raft_39 +w/f_raft_41
+w 0 copper +w/f_raft_39 +w/f_raft_41
+w stock red +w/f_raft_40 +w/f_raft_42
+w 0 copper +w/f_raft_40 +w/f_raft_42
+w stock red +w/f_raft_41 +w/f_raft_44
+w 0 copper +w/f_raft_41 +w/f_raft_44
+w stock red +w/f_raft_42 +w/f_raft_43
+w 0 copper +w/f_raft_42 +w/f_raft_43
+w stock red +w/f_raft_43 +w/f_raft_47
+w 0 copper +w/f_raft_43 +w/f_raft_47
+w stock red +w/f_raft_47 +w/f_raft_46
+w 0 copper +w/f_raft_47 +w/f_raft_46
+w stock red +w/f_raft_46 +w/f_raft_45
+w 0 copper +w/f_raft_46 +w/f_raft_45
+w stock red +w/f_raft_45 +w/f_raft_48
+w 0 copper +w/f_raft_45 +w/f_raft_48
+w stock red +w/f_raft_0 +w/f_raft_41
+w stock red +w/f_raft_3 +w/f_raft_39
+w stock red +w/f_raft_6 +w/f_raft_40
+w stock red +w/f_raft_9 +w/f_raft_48
+w stock red +w/f_raft_12 +w/f_raft_45
+w stock red +w/f_raft_15 +w/f_raft_46
+w stock red +w/f_raft_18 +w/f_raft_42
+w stock red +w/f_raft_20 +w/f_raft_43
+w stock red +w/f_raft_22 +w/f_raft_41
+w stock red +w/f_raft_24 +w/f_raft_48
