@@ -2,6 +2,7 @@
 from p13
 paste out/s21_poles.fkp @0,0 ghosts
 [
+  paste out/_m_pipe.fkp @0,0 ghosts
   paste out/_m_boiler.fkp @0,0 ghosts
   when have boiler >= 2
   decon -30,-110,-28,-108

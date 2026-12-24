@@ -70,4 +70,4 @@ e k1 assembling-machine-2 -22,-111 recipe=medium-electric-pole
 e k2 inserter -23,-113
 e k3 requester-chest -23,-114 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"iron-stick","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"copper-cable","quality":"normal"}],"index":1}]}'
 e k4 inserter -21,-113 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"medium-electric-pole"},"constant":60,"comparator":"<"}'
-e k5 passive-provider-chest -21,-114 bar=4
+e k5 passive-provider-chest -21,-114 bar=20

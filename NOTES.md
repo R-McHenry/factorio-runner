@@ -29,7 +29,31 @@
 | p09 | second blue pair, robots' research | 4h37 |
 | p10 | steel chests, passive chests, chemical plants, oil block, electric engines, stock off the ring | 4h58 |
 | p11 | rocket silo made and built, first rocket's fifty parts | 10h23 |
-| p12 | shops on the ring, panels, guns, magazines, floor, landing pad, the station Ember | in work |
+| p12 | shops on the ring, panels, landing pad; plays on from p11, save `p12a` | 15h02 |
+| p12c | 24 gun turrets and 1,200 magazines first (from p12a) | 15h59 |
+| p12b | **Ember** launched (from p12c): 1,465 space packs in 50 minutes, 1,078 on the ground at the save `p12e`; then given up | 16h52 |
+| p13 | request chests; yellow, purple and electromagnetic science; Ember scuttled. **All seven sciences of Fulgora made in the real game** | 20h47 |
+| p14 | three workshops fed by robots alone; floor, guns and parts for the second ship; save `p14a` | 28h41 |
+| p14b | Wren, the second ship, goes up; goods for the outpost on Nauvis; save `p14` | in work |
 
-## Drawn only, not yet played
-- `s15_em` (em.fk): electromagnetic works, routed by the toolkit without findings. `s16a_refined`: refined concrete.
+Rebuild order: p01 .. p11, p12, p12c, p12b, p13, p14, p14b, p15, p16.
+
+## The second ship, Wren (make_s20.py)
+- Ember burned 25 rounds a minute over Fulgora and the base lifts about 13 (low density structure, 6.5 a minute out of the scrap, is the limit). So Wren catches **metallic** chunks as well, smelts the ore in two electric furnaces and presses her own magazines. On the bench (free goods) she stood 28 minutes over Fulgora without a scratch and made 400 packs.
+- Flying is another matter. Benches, free goods, Fulgora to Nauvis: five guns, 1,800 magazines: lost. Eight guns on an ammunition belt across the bow and three behind, 1,200 to 1,800 magazines, speed held near 35: arrived whole. With 1,200 piercing magazines she went on to Vulcanus and stood there.
+- Her valve on the fuel reads her speed from the hub (signal S), wired by `lua/helm.lua` every two minutes while she grows.
+
+## What did not work, and what was done
+- A changed recipe in a workshop leaves the old item in its hand for ever: the plans take the hand up (`decon`) a minute before each change.
+- Every shop chest needs room (bar 20): repair packs filled one and the pipes after them could not get out.
+- Purple was first drawn over yellow's assemblers; the paste took them down without a word in the log.
+- The router called three nets of em.fk routed though it laid nothing (a tap without a rate): `_s15b_pipes` lays them by hand. The offshore pump's place came from ground.txt.
+- Passive chests, request chests and steel chests eat each other's stock: steel, passive, steel, requester is the order that works.
+- The surface of a new platform takes the first free number: after Ember was scuttled Wren stands on platform-1 again.
+
+## Power
+The kit's 100 cells: 25 left at 25h, with efficiency modules in drills and recyclers about 1.2 an hour. `_s22_boilers`: two boilers on rocket fuel (1,900 in stock, more is made than burned) in the places of the two heat exchangers. Benched on a copy of the run's own save: 2.1 MW, everything running.
+
+## Drawn and benched, not yet played for real
+- `make_n1.py`: an outpost on Nauvis (coal, iron, copper, stone by drills into chests, the rest by robots; steam by the lake at -42,-29; military science, six labs). Bench with free goods over Nauvis: the spidertron dropped, pad and port out of its trunk, everything built, power up, packs start. `p15` loads the ship and boards the spidertron, `p16` lands.
+- `lua/handover.lua` moves robots from the spidertron's trunk into the first roboport by script, as a hand would: nothing is made, but it is not a robot's work.

@@ -70,4 +70,4 @@ e k1 assembling-machine-2 -22,-116 recipe=space-platform-starter-pack
 e k2 inserter -23,-118
 e k3 requester-chest -23,-119 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"space-platform-foundation","quality":"normal"}],"index":1}]}'
 e k4 inserter -21,-118 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"space-platform-starter-pack"},"constant":1,"comparator":"<"}'
-e k5 passive-provider-chest -21,-119 bar=4
+e k5 passive-provider-chest -21,-119 bar=20

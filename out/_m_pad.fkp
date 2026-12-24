@@ -70,4 +70,4 @@ e k1 assembling-machine-2 -22,-116 recipe=cargo-landing-pad
 e k2 inserter -23,-118
 e k3 requester-chest -23,-119 request_filters='{"sections":[{"filters":[{"comparator":"=","count":25,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"concrete","quality":"normal"}],"index":1}]}'
 e k4 inserter -21,-118 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"cargo-landing-pad"},"constant":1,"comparator":"<"}'
-e k5 passive-provider-chest -21,-119 bar=4
+e k5 passive-provider-chest -21,-119 bar=20

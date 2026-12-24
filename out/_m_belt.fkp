@@ -70,4 +70,4 @@ e k1 assembling-machine-2 -22,-106 recipe=transport-belt
 e k2 inserter -23,-108
 e k3 requester-chest -23,-109 request_filters='{"sections":[{"filters":[{"comparator":"=","count":2,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":2,"index":2,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
 e k4 inserter -21,-108 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"transport-belt"},"constant":100,"comparator":"<"}'
-e k5 passive-provider-chest -21,-109 bar=4
+e k5 passive-provider-chest -21,-109 bar=20

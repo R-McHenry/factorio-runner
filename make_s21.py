@@ -6,7 +6,7 @@ R = {l.split(": ")[0]: l for l in open(os.path.join(HERE, "recipes.txt")).read()
 def need(item):
     body = R[item].split(": ", 1)[1].split(" -> ")[0]
     return {p.rsplit(" ", 1)[0]: int(p.rsplit(" ", 1)[1]) for p in body.split(", ")}
-def shop(name, unit, item, stock, times=2, bar=4):
+def shop(name, unit, item, stock, times=2, bar=20):
     cx, cy = UNITS[unit]; s = Lay("_m_" + name)
     s.add(A2, cx, cy, recipe=item)
     s.ins(cx - 1, cy - 2, "N"); s.add(REQ, cx - 1, cy - 3, **reqs(**{k.replace("-", "_"): v * times for k, v in need(item).items()}))

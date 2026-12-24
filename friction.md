@@ -10,3 +10,10 @@
 - `game --file` lines in a plan do not print what the script printed.
 - This machine does not let the planner read the game's memory, so it is read through Lua, which is slower.
 - On 2.1.28 `entity.fluidbox` and `recipe.category` are gone from Lua; `Catalog.fluid_boxes` answers the first.
+- **A net whose only driver is a lone standing pipe is called `routed` with nothing laid** ("every driver reaches a consumer and the judge finds the net complete"). Three nets of em.fk; no warning.
+- `made X` counts the home surface only: space packs made on a platform do not count, nor does `stands X` see another surface. `have` and `arrived NAME` work.
+- A platform hub that is full stops all launches to it, silently.
+- `carry` puts into the first place of a roboport only: builders after carriers never arrive, the request stays open.
+- `request ... roboport construction-robot=N` is written, but on 2.1.28 no robot answered it on a bench.
+- `sim load` does not say whether the planner keeps running after a play; a play that started the planner itself stops it at its end.
+
