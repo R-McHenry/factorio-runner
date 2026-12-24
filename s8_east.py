@@ -37,12 +37,13 @@ def main(r):
     r.say("rounds left", sp.trunk()); r.save("s8a")
     return w, sp
 def lay_line(r, w, sp):
-    S, M = town2.whole2(); sp.walk((530, -140), (556, -145), (477, -130), (465, -150), (477, -60), (477, 20), (440, 50), (300, 45), (280, 5), (14, 4)); r.lay(S, "town 2"); r.splice((200, 57, 4))
+    S, M = town2.whole2(); r.decon(476, -45, 496, 4, ['gun-turret']); sp.walk((486, 2), (486, -12), (486, -24)); r.go(40 * SEC); sp.walk((530, -140), (556, -145), (477, -100), (465, -100), (477, -60), (477, 20), (440, 50), (300, 45), (280, 5), (14, 4)); r.lay(S, "town 2"); r.splice((200, 57, 4))
+    w.want.update({"gun-turret": 40, "piercing-rounds-magazine": 400})
     w.until(lambda: not {k for k in w.needs() if k in w.g and k in w.on}, "parts for the far line", limit=120 * MIN); r.save("s8b")
 FAR2 = (240, -260, 600, 90)
-ROUTE = [(x, y) for x in range(252, 312, 16) for y in (6, 23)] + [(x, 48) for x in range(312, 196, -16)] + [(208, 58)] + [(x, 35) for x in range(318, 350, 14)] + [(x, 48) for x in range(362, 470, 16)] + [(475, y) for y in range(34, -160, -16)] + [(490, -88), (492, -104), (492, -120), (494, -136), (497, -147), (510, -147)] + [(x, -144) for x in range(524, 562, 14)]
+ROUTE = [(x, y) for x in range(252, 312, 16) for y in (6, 23)] + [(x, 48) for x in range(312, 196, -16)] + [(208, 58)] + [(x, 35) for x in range(318, 350, 14)] + [(x, 48) for x in range(362, 470, 16)] + [(475, y) for y in range(34, -118, -16)] + [(494, y) for y in range(-40, -150, -14)] + [(510, -147)] + [(x, -144) for x in range(524, 566, 14)] + [(500, -34), (500, -12), (404, 60), (306, 50), (262, 66), (214, 62), (290, 0), (252, -60), (312, -56)]
 def main2(r, w, sp):
     b = bill_of_ghosts(r, 190, -260, 600, 90); r.say("far bill", b); sp.load(b); sp.build(ROUTE); r.say("left", r.ghosts()); r.save("s8c")
 AGENDA3 = "military military-2 physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 oil-processing plastics sulfur-processing advanced-circuit chemical-science-pack battery flammables modules speed-module productivity-module bulk-inserter inserter-capacity-bonus-1 explosives military-science-pack military-3".split()
 if __name__ == "__main__":
-    r = Run(); r.load("s7a"); w, sp = main(r); lay_line(r, w, sp); main2(r, w, sp)
+    r = Run(); r.load("s8a"); Q = Quads(r, QUAD); w = Workshop(r, benches(r), {**WANT, "gun-turret": 40, "piercing-rounds-magazine": 400}); w.benches.remove(6); sp = Spider(r); lay_line(r, w, sp); main2(r, w, sp)

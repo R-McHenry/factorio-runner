@@ -2,7 +2,7 @@
 from railkit import *
 import net1
 E2, W2, XN, XS = 49, 45, 477, 473
-def draw(top=-50):
+def draw(top=-8):
     s = Sheet(); N = {}
     t = Turtle(s, 246, 25, 4); t.fwd(4); N["drop"] = layby(t); assert t.x == 308
     t.signal(); shift(t, 1, 6); t.signal(); t.fwd(4)

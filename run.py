@@ -74,7 +74,16 @@ class Run(G):
     def lay(s, sheet, what="", check=True):
         c = clashes(sheet) if check else []
         if c: s.say("CLASH in", what, c[:4])
-        r = super().lay(sheet); s.say("lay", what, r); return r
+        for a, _, b, _ in sheet.wires:                          # a wire longer than the poles' reach is dropped by the game without a word
+            R = {"big-electric-pole": 30, "medium-electric-pole": 9}
+            if a[0] in R and b[0] in R and ((a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2) ** .5 > min(R[a[0]], R[b[0]]): s.say("WIRE too long in", what, a, b)
+        r = super().lay(sheet); s.say("lay", what, r); no = s.refused(sheet)
+        if no: s.say("  REFUSED by the ground:", len(no), no[:8])
+        return r
+    def refused(s, sheet):
+        """What of a drawing stands neither built nor as a ghost: cliffs, water, unseen ground, or something else in its place."""
+        have = {(a, b, c) for a, b, c in s.js("local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{force='player'}) do o[#o+1]={e.type=='entity-ghost' and e.ghost_name or e.name,e.position.x,e.position.y} end return o")}
+        return sorted(k for k in sheet.e if k[:3] not in have and k[0] not in ("locomotive", "cargo-wagon"))
     def splice(s, *spl, name="splitter"):
         """Splitters into running belts, each (x, y, d) by its upper left tile: robots lift the belt first, or the game refuses the ghost."""
         S = Sheet2(); n = 0
