@@ -15,8 +15,8 @@ for dx in (-3, 0, 3):
     s2_.put("fast-inserter", SX + dx, SY - 5, "N"); s2_.put("requester-chest", SX + dx, SY - 6, **want(processing_unit=60, low_density_structure=60, rocket_fuel=60))
 s2_.put("fast-inserter", SX + 1, SY - 5, "N"); s2_.put("requester-chest", SX + 1, SY - 6, **want(satellite=1))
 s2_.cover(MP); s2_.write()
-sb = W.layer("silobench2")
-bench(sb, 254, 24, "rocket-silo", 1, dict(steel_plate=1000, concrete=1000, processing_unit=200, electric_engine_unit=200, pipe=100), bar=2)
+sb = W.layer("padbench")               # the first one's asking chest stood a tile outside every port's reach
+bench(sb, 254, 24, "cargo-landing-pad", 1, dict(concrete=200, steel_plate=25, processing_unit=10), bar=1)
 sb.cover(MP); sb.write()
 em = W.layer("enginetap")               # blue science's engines stand full on their belt; the one maker of electric engines waited for engines
 for y in (104, 106): em.put("fast-inserter", 138, y, "W", **below("engine-unit", 200)); em.put("passive-provider-chest", 139, y)
