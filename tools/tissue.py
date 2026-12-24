@@ -2,7 +2,7 @@
 
 A cell (step 48) is a roboport, its arms of poles and a head of brains; three plots of 21 by 16 lie open in it. What a plot
 becomes is not written down: four deciders look at the stock and name what is short (page 2 iron furnaces, 3 copper furnaces,
-4 steel, 5 another mall), and a plot without ore and without water takes it. Beside each arm an eye looks for ore and
+4 steel, 5 another mall, 18 laboratories when nothing is short), and a plot without ore and without water takes it. Beside each arm an eye looks for ore and
 plants the first mining tile, which floods the patch (flood.py). Long red wire, pole to pole: the genome, the stock (put
 there by the first port alone) and signal-L, "somebody is building". Vitamins as in replicator.py.
 """
@@ -43,14 +43,40 @@ def furnaces(ore, out, limit, units=6):
 def mall(want):
     c = Cell()
     w = lambda n: want.get(n, 1)
-    jobs = [({I: 40}, G_, 200), ({I: 40}, G_, 200), *[({C_: 40}, K, 500)] * 5, ({I: 20, K: 60}, X, 300), ({I: 20, K: 60}, X, 300), ({I: 20, K: 60}, X, 300),
-            ({"stone": 30}, "stone-furnace", w("stone-furnace")), ({I: 20}, T, 100), ({ST: 10, T: 20, K: 10}, M, w(M)),
+    jobs = [({I: 40}, G_, 200), ({I: 20, G_: 20}, "transport-belt", 100), *[({C_: 40}, K, 500)] * 4, ({I: 20, K: 60}, X, 300), ({I: 20, K: 60}, X, 300), ({I: 20, K: 60}, X, 300),
+            ({G_: 20, X: 20, "transport-belt": 8}, "lab", w("lab")), ({"stone": 30}, "stone-furnace", w("stone-furnace")), ({I: 20}, T, 100), ({ST: 10, T: 20, K: 10}, M, w(M)),
             ({I: 20, G_: 20, X: 20}, "inserter", w("inserter")), ({I: 30, G_: 20, X: 10}, "assembling-machine-1", w("assembling-machine-1")),
             ({I: 30, G_: 20, X: 10}, "electric-mining-drill", w("electric-mining-drill")), ({I: 20, G_: 10, X: 20}, "blueprint-deployer", w("blueprint-deployer")),
             ({X: 20, K: 20}, "constant-combinator", w("constant-combinator")), ({X: 20, K: 20}, "decider-combinator", w("decider-combinator")),
             ({X: 20, K: 20}, "area-scanner", w("area-scanner"))]
     for i, (need, rec, lim) in enumerate(jobs):
         c.merge(bench({}, need, rec, hand=True, bar=4, limit=(rec, lim)), 5 * (i % 4), 3 * (i // 4), f"m{i}_")
+    for e in c.ents.values():
+        if e["name"] == "fast-inserter":
+            e["name"] = "inserter"
+    c.add("before", M, *SOCKET)
+    join(c, ["before"])
+    return c
+
+
+RED_, GREEN_ = "automation-science-pack", "logistic-science-pack"
+
+
+def science():
+    """twelve labs, each with its own requester, and the benches that make their packs"""
+    c = Cell()
+    jobs = [({I: 40}, G_, 200), ({I: 40}, G_, 200)] + [({C_: 10, G_: 10}, RED_, 100)] * 3 + [({"inserter": 6, "transport-belt": 6}, GREEN_, 100)] * 3
+    for i in range(20):
+        x, y = 5 * (i % 4), 3 * (i // 4)
+        if i < len(jobs):
+            need, rec, lim = jobs[i]
+            b = bench({}, need, rec, hand=True, bar=4, limit=(rec, lim))
+        else:
+            b = Cell()
+            b.add("rq", "requester-chest", 0, 0, request_filters={"sections": [{"index": 1, "filters": [
+                {"index": k + 1, "name": n, "quality": "normal", "comparator": "=", "count": 6} for k, n in enumerate((RED_, GREEN_))]}]})
+            b.add("in", "inserter", 1, 0, W), b.add("lab", "lab", 2, 0), b.add("pole", M, 1, 1)
+        c.merge(b, x, y, f"m{i}_")
     for e in c.ents.values():
         if e["name"] == "fast-inserter":
             e["name"] = "inserter"
@@ -111,10 +137,11 @@ def port(bills):
     need = dict(iron=(2, short("iron") + [("iron-ore", ">=", 600, "red"), ("coal", ">=", 100, "red")]),
                 copper=(3, enough("iron") + short("copper") + [("copper-ore", ">=", 300, "red"), ("coal", ">=", 100, "red")]),
                 steel=(4, [(C_, ">=", 500, "red")] + short("steel") + [(I, ">=", 1600, "red"), ("coal", ">=", 100, "red")]),
-                mall=(5, enough("iron", "copper", "steel") + [(I, ">=", 2500, "red"), (C_, ">=", 1500, "red"), (X, "<", 100, "red")]))
+                mall=(5, enough("iron", "copper", "steel") + [(I, ">=", 2500, "red"), (C_, ">=", 1500, "red"), (X, "<", 100, "red")]),
+                science=(18, enough("iron", "copper", "steel") + [(I, ">=", 2500, "red"), (C_, ">=", 1500, "red"), (X, ">=", 200, "red")]))
     last = None
     for i, (k, (page, conds)) in enumerate(need.items()):
-        f = c.add("need_" + k, "decider-combinator", -4, -13 - i, E, **decider(conds + pay(bills[k]), out="P", n=page))
+        f = c.add("need_" + k, "decider-combinator", -4, -13 - i if i < 4 else -22, E, **decider(conds + pay(bills[k]), out="P", n=page))
         c.wire(f, RED, "k_h2", RED)
         c.wire(f, ORED, last or "One" + "if", ORED if last else RED)
         last = f
@@ -131,19 +158,19 @@ def port(bills):
 
 def genome():
     """bills go into brains and wants into the mall, so it is drawn until nothing changes"""
-    bills = {"port": {}, "iron": {}, "copper": {}, "steel": {}, "mall": {}}
+    bills = {"port": {}, "iron": {}, "copper": {}, "steel": {}, "mall": {}, "science": {}}
     for _ in range(3):
         want = {}
         for b in list(bills.values()) + [flood.BILL]:
             for n, v in b.items():
                 want[n] = max(want.get(n, 0), v)
-        cells = dict(port=port(bills), iron=furnaces("iron-ore", I, 4000), copper=furnaces("copper-ore", C_, 3000), steel=furnaces(I, ST, 200, 3), mall=mall(want))
+        cells = dict(port=port(bills), iron=furnaces("iron-ore", I, 4000), copper=furnaces("copper-ore", C_, 3000), steel=furnaces(I, ST, 200, 3), mall=mall(want), science=science())
         bills = {k: c.bill() for k, c in cells.items()}
         for k in cells:
             if k != "port":
                 bills[k][M] -= 1
     tiles = [flood.tile(i, base=6, needs=NEEDS) for i in range(4)] + [flood.tile(base=6, needs=NEEDS, before=(p[0] - x, p[1] - y)) for x, y, p in SITES.values()]
-    return book([c.page(n) for n, c in zip(PAGES, list(cells.values()) + tiles)], "tissue"), cells, bills
+    return book([c.page(n) for n, c in zip(PAGES + ["science"], [cells[k] for k in PAGES[:5]] + tiles + [cells["science"]])], "tissue"), cells, bills
 
 
 if __name__ == "__main__":
@@ -179,14 +206,17 @@ if __name__ == "__main__":
       local i=0 for n,c in pairs(helpers.json_to_table('{json.dumps(kit)}')) do while c>0 do local b=S.create_entity{{name='passive-provider-chest',position={{x+14.5+i%8,y-13.5+math.floor(i/8)}},force='player'}} c=c-b.insert{{name=n,count=c}} i=i+1 end end
       rcon.print(i..' chests, ghosts '..S.count_entities_filtered{{type='entity-ghost'}})"""))
     print("genome in:", g.genome(x0 - 1, y0 - 1, s))
+    print("to learn:", g.lua("""local F=game.forces.player storage_t={} for n,t in pairs(F.technologies) do local ok=#t.research_unit_ingredients==2 and t.research_unit_count>=100 and t.enabled for _,i in pairs(t.research_unit_ingredients) do ok=ok and (i.name=='automation-science-pack' or i.name=='logistic-science-pack') end if ok then storage_t[#storage_t+1]=n t.researched=false end end
+      F.worker_robots_speed_modifier=2 F.worker_robots_storage_bonus=3 for _,n in pairs(storage_t) do F.add_research(n) end rcon.print(#storage_t)"""))      # red and green techs are forgotten again, that the labs have something to do
     rows = []
     for m in range(0, minutes, 3):
         g.run(3)
         r = g.j("""(function() local S,F=game.surfaces.nauvis,game.forces.player local h={} for _,w in pairs(F.logistic_networks.nauvis or {}) do for _,n in pairs{'iron-plate','copper-plate','steel-plate','coal','stone','iron-ore','copper-ore','electronic-circuit','medium-electric-pole','electric-mining-drill','inserter','decider-combinator','blueprint-deployer'} do h[n]=(h[n] or 0)+w.get_item_count(n) end end
           local o={t=game.tick/3600,have=h,ghosts=S.count_entities_filtered{type='entity-ghost'},pages={},on={}}
-          for _,n in pairs{'roboport','electric-mining-drill','stone-furnace','assembling-machine-1'} do o[n]=S.count_entities_filtered{name=n} end
-          for _,l in pairs(remote.call('seed','log')) do if l.k=='deploy' and l.n>0 then o.pages[l.l]=(o.pages[l.l] or 0)+1 end end return o end)()""")
+          for _,n in pairs{'roboport','electric-mining-drill','stone-furnace','assembling-machine-1','lab'} do o[n]=S.count_entities_filtered{name=n} end
+          for _,l in pairs(remote.call('seed','log')) do if l.k=='deploy' and l.n>0 then o.pages[l.l]=(o.pages[l.l] or 0)+1 end end o.red=F.get_item_production_statistics(S).get_input_count('automation-science-pack') o.green=F.get_item_production_statistics(S).get_input_count('logistic-science-pack')
+          if not F.current_research then for _,n in pairs(storage_t or {}) do F.add_research(n) end end local k=0 for _,n in pairs(storage_t or {}) do if F.technologies[n].researched then k=k+1 end end o.techs=k return o end)()""")
         rows.append(r)
-        print(m + 3, "ports", r["roboport"], "drills", r["electric-mining-drill"], "furn", r["stone-furnace"], "am", r["assembling-machine-1"], "ghosts", r["ghosts"], r["pages"], " ".join(f"{k[:8]}{v}" for k, v in r["have"].items()), flush=True)
+        print(m + 3, "ports", r["roboport"], "drills", r["electric-mining-drill"], "furn", r["stone-furnace"], "am", r["assembling-machine-1"], "labs", r["lab"], "red", r["red"], "green", r["green"], "techs", r["techs"], "ghosts", r["ghosts"], r["pages"], " ".join(f"{k[:8]}{v}" for k, v in r["have"].items()), flush=True)
         json.dump(rows, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out", "tissue.json"), "w"))
     g.g.save("end")
