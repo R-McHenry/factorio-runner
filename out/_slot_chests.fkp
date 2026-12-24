@@ -63,6 +63,6 @@ w 0 copper P_-32_-90 P_-34_-98
 e k1 assembling-machine-1 -52,-99 recipe=passive-provider-chest
 e k2 inserter -52,-97 S
 e k3 inserter -53,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"passive-provider-chest"},"constant":30,"comparator":"<"}'
-e k4 storage-chest -53,-102 bar=3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":0,"index":1,"name":"passive-provider-chest","quality":"normal"}],"index":1}]}'
+e k4 storage-chest -53,-102 bar=9 request_filters='{"sections":[{"filters":[{"comparator":"=","count":0,"index":1,"name":"passive-provider-chest","quality":"normal"}],"index":1}]}'
 e k5 inserter -51,-101
 e k6 requester-chest -51,-102 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"steel-chest","quality":"normal"}],"index":1}]}'

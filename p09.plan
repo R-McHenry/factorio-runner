@@ -6,18 +6,6 @@ from p08
   at +20s
   paste out/s10_blue.fkp @0,0 ghosts
   when research construction-robotics
-  paste out/_slot_steel.fkp @0,0 ghosts
-  decon -51,-101,-51,-101
-  at +10s
-  paste out/_slot_chests.fkp @0,0 ghosts
-  decon -72,-95,-71,-95                      # the loot is used: its request chest, and the pipe slot's
-  decon -35,-102,-35,-101
-  when have passive-provider-chest >= 5
-  paste out/s9_oil.fkp @0,0 ghosts
-  research concrete advanced-material-processing low-density-structure processing-unit rocket-fuel advanced-material-processing-2 rocket-silo
-  when made electric-engine-unit >= 5
-  read -68,-134,-34,-119
   save p09
 ]
-on keep repeat 1m when alert no-research do research logistic-robotics flammables concrete advanced-material-processing low-density-structure processing-unit rocket-fuel advanced-material-processing-2 rocket-silo
-end +180m
+end +100m
