@@ -38,6 +38,14 @@ pipe([(-81, y) for y in (-34, -35, -36)]); under(-82, -36, -1, 0, 8); under(-90,
 for x in (-110, -113, -116, -119): pipe([(x, y) for y in (-35, -34, -33)])
 for x in (-109, -112): L.put("chemical-plant", x, -31, tag="field.solid", recipe="solid-fuel-from-light-oil"); W.hand(x, -29, "N", "fast-inserter", limit=("solid-fuel", 60), tag="solid")
 for u in (-116, -119): L.put("assembling-machine-2", u, -31, tag="field.rfuel", recipe="rocket-fuel"); wet(u, "rocket-fuel", 24, "rfuel")
+# the core's own iron is gone too (hour 37: no gears, no red or green packs): half the eastern ore goes north under the black ring into its corner
+for k in [L.at[-2, 95]]: L.e.pop(k); L.at.pop((-2, 95))
+L.put("splitter", -2, 94, "W", tag="east.belt")
+belts2 = lambda cs, d: [L.put("transport-belt", x, y, d, tag="east.belt") for x, y in cs]
+def hop(x, y, d, dx, dy): L.put("underground-belt", x, y, d, tag="east.belt", ug="in"); L.put("underground-belt", x + 2 * dx, y + 2 * dy, d, tag="east.belt", ug="out")
+belts2([(-3, y) for y in range(94, 89, -1)], "N"); hop(-3, 89, "N", 0, -1); belts2([(-3, y) for y in range(86, 74, -1)], "N"); hop(-3, 74, "N", 0, -1)
+belts2([(-3, 71), (-4, 71), (-5, 71)], "W"); belts2([(-6, 71), (-6, 72)], "S")
+IG = (L.put("transport-belt", -6, 73, "W", tag="east.gate", circuit_enabled=True, circuit_condition=cond("iron-ore", "<", 7)), (-7, 73))
 # two ports for the turrets that no port reached (alerts: out-of-reach)
 for x, y in ((36, 92), (50, -42)):
     L.put("roboport", x, y, tag="field.port"); near = min(((e["x"], e["y"]) for k, e in L.e.items() if k in L.poles), key=lambda q: math.dist(q, (x, y - 3 if y > 0 else y + 3)))

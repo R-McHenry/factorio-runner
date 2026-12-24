@@ -24,11 +24,13 @@ for i in range(5):
                 if a or b: L.put("solar-panel", x + a, y + b, tag="sun")
 EG = (L.put("transport-belt", -9, 92, "N", tag="east.gate", circuit_enabled=True, circuit_condition=cond("iron-ore", "<", 23)), (-9, 91))
 def gates_all():
-    GATES.append(EG); more = globals().get("CGATE") or getattr(sys.modules.get("make_field") or sys.modules["__main__"], "CG", None)
-    if more: GATES.append(more)
-    gates()
-    # the last belts of both lines hear the blue ring's guard too: with the ring at its limit no ore gets on
-    for g, p in ((GATES[0][0], (-48, -14)), (EG[0], (-13, 94))) + (((more[0], (53, 62)),) if more else ()): L.w.append(f"w 0 red {g} {L.at[p]}")
+    m = sys.modules.get("make_field") or sys.modules["__main__"]; extra = [(getattr(m, n), r) for n, r in (("CG", K), ("IG", R)) if hasattr(m, n)]
+    rings = [B, R, B] + [r for _, r in extra]; GATES.append(EG); GATES.extend(g for g, _ in extra); gates(rings)
+    # the last belts hear their ring's guard too: with the ring at its limit no ore gets on
+    for (g, c), ring in zip(GATES, rings):
+        x, y = L.e[g]["x"], L.e[g]["y"]; near = min((k for k, r in L.poles.items() if r == ring.name), key=lambda k: math.dist((L.e[k]["x"], L.e[k]["y"]), (x, y)))
+        if math.dist((L.e[near]["x"], L.e[near]["y"]), (x, y)) < 9: L.w.append(f"w 0 red {g} {near}")
+        else: print("  no guard near", g)
 if __name__ == "__main__":
     from fk.api import read_terrain
     b = set().union(*(read_terrain(HERE + f"/ground{k}.txt").blocking() for k in ("", "_north", "_east")))
