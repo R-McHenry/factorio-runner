@@ -10,3 +10,6 @@
   Expected: a check of what the pipes hold against the nets they were routed for, or a paste that builds a net's pipes before its machines are joined.
 - `carry` refuses the spidertron's trunk ("has no inventory for ..."); its own robots do build ghosts out of it, so walking it to the site served.
 - `research A B` adds behind what is queued; a technology of a pack nobody makes at the head of the queue (`physical-projectile-damage-3` wants the military one) stops all labs with no alert: `no-research` counts only an empty queue.
+- **A platform's last floor cells never laid (31 h to 35 h).** 17 of the Kite's floor ghosts stood unbuilt with 33 foundations in its hub; `revive` on a bench copy refused them too, with every other thing on the hull taken away; `set_tiles` took them. Cause not found. Done in the real run by `lua/lay17.lua`: 17 foundations out of the hub's stock, 17 cells laid; nothing made.
+- **`fk sim play` of a plan that ends stops the planner**, and whatever was done live since the last save lives only in the play's end checkpoint (`play-HASH.zip`): found by date and copied.
+- **`fk game` refuses Lua that registers a handler**, rightly; a hand-worked switch had to wait for a real one.
