@@ -483,3 +483,18 @@ def ore_home():
 IRON2=(21,66)
 S17=[lambda:(mine_ne(),mine_ne_out(),w.poles(SP)),lambda:stands('guns5',RING5),ore_home]
 PRE.append(S17)
+def tanks():
+    """room for gas and light oil, so that heavy oil keeps coming when nobody burns the rest"""
+    w.begin('tanks'); w.strict=True
+    for x,net,to in ((20,'gas',(22,-33)),(27,'light',(24,-30))):
+        w.put('storage-tank',x,-45,N); w.fport(x+2,-42,net); w.pipe([to,(x+2,-42)],net); w.fport(x,-46,net); w.fport(x-1,-45,net); w.fport(x+3,-43,net)
+        w.put('storage-tank',x,-48,N) if 0 else None
+    w.strict=False
+S18=[tanks]
+PRE.insert(PRE.index(S17),S18)
+def flare():
+    """surplus gas into solid fuel, a chest of it (the robots stoke the brick kilns with it)"""
+    w.begin('flare'); w.strict=True
+    w.put('chemical-plant',24,-50,N,recipe='solid-fuel-from-petroleum-gas'); w.fport(24,-51,'gas'); w.fport(26,-51,'nof'); w.pipe([(20,-46),(24,-51)],'gas'); w.ins(25,-47,S); w.put('iron-chest',25,-46); w.strict=False
+S19=[lambda:(flare(),w.poles(SP))]
+PRE.insert(PRE.index(S17),S19)
