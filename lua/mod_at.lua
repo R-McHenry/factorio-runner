@@ -1,0 +1,5 @@
+-- Orders modules into one machine. ARGS x= y= module=NAME n=2 quality=normal   (what is in the way goes back to the hold)
+local k=ARGS.kv local s=game.surfaces["platform-1"] local e=s.find_entities_filtered{type={"assembling-machine","lab"},position={k.x,k.y}}[1] if not e then rcon.print("nothing there") return end
+local inv=e.get_module_inventory() local id=e.type=="lab" and defines.inventory.lab_modules or defines.inventory.crafter_modules local at,out={},{} local q=k.quality or "normal"
+for i=1,math.min(#inv,tonumber(k.n or 2)) do local c=inv[i] if not (c.valid_for_read and c.name==k.module and c.quality.name==q) then at[#at+1]={inventory=id,stack=i-1} if c.valid_for_read then out[#out+1]={id={name=c.name,quality=c.quality.name},items={in_inventory={{inventory=id,stack=i-1}}}} end end end
+if #at>0 then s.create_entity{name="item-request-proxy",target=e,position=e.position,force="player",modules={{id={name=k.module,quality=q},items={in_inventory=at}}},removal_plan=#out>0 and out or nil} end rcon.print(e.name.." "..#at.." ordered")
