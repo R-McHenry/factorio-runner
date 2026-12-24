@@ -4,6 +4,6 @@ local a if ARGS.words[1] then local x0, y0, x1, y1 = ARGS.words[1]:match('(-?%d+
 for _, e in pairs(game.surfaces.nauvis.find_entities_filtered{force = 'player', type = {'assembling-machine', 'rocket-silo'}, area = a}) do
   local r = e.get_recipe() local s = names[e.status]
   if s ~= 'working' then local c = {} local i = e.get_inventory(defines.inventory.crafter_input or defines.inventory.assembling_machine_input) for _, it in pairs(i and i.get_contents() or {}) do c[#c + 1] = it.name .. ' ' .. it.count end
-    for k = 1, #e.fluidbox do local f = e.fluidbox[k] if f then c[#c + 1] = f.name .. ' ' .. math.floor(f.amount) end end
+    local ok, fl = pcall(function() return e.get_fluid_contents() end) if ok and fl then for n, q in pairs(fl) do c[#c + 1] = n .. " " .. math.floor(q) end end
     rcon.print(e.name:sub(1, 12) .. ' ' .. math.floor(e.position.x) .. ',' .. math.floor(e.position.y) .. ' ' .. (r and r.name or '-') .. ' ' .. s .. ' | ' .. table.concat(c, ', ')) end
 end

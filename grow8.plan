@@ -1,0 +1,42 @@
+# Growth, part eight: the silo's thousand of everything, the silo, and the first rocket.
+from works
+on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
+on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
+on adv when research advanced-oil-processing do game --file lua/recipe.lua oil-refinery basic-oil-processing advanced-oil-processing
+on keep repeat 20s when alert no-research do research chemical-science-pack advanced-oil-processing concrete lubricant electric-engine low-density-structure processing-unit rocket-fuel rocket-silo robotics logistic-robotics worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 advanced-material-processing-2 mining-productivity-1 mining-productivity-2
+[ carry coal 100 in @14,40 --name iron-chest
+  when have stone >= 1000
+  carry stone 1200 in @14,40 --name iron-chest
+  when have stone-brick >= 520 and research concrete and have iron-ore >= 100
+  carry stone-brick 510 in @20,60 --name iron-chest
+  carry iron-ore 102 in @20,60 --name iron-chest
+]
+[ when research processing-unit
+  carry iron-plate 50 in @-16,59 --name iron-chest
+]
+[ when research electric-engine and research lubricant and have engine-unit >= 100 and have electronic-circuit >= 250
+  carry engine-unit 100 in @-9,57 --name iron-chest
+  carry electronic-circuit 200 in @-9,57 --name iron-chest
+  when have engine-unit >= 105 and have electronic-circuit >= 250
+  carry engine-unit 105 in @-9,57 --name iron-chest
+  carry electronic-circuit 210 in @-9,57 --name iron-chest
+]
+[ when research rocket-silo and have concrete >= 1000 and have steel-plate >= 1000 and have processing-unit >= 200 and have electric-engine-unit >= 200
+  recipe @17,46 assembling-machine-2 rocket-silo
+  carry steel-plate 1000 in @14,45 --name iron-chest
+  carry concrete 1000 in @14,46 --name iron-chest
+  carry processing-unit 200 in @14,47 --name iron-chest
+  carry electric-engine-unit 200 in @20,45 --name iron-chest
+  carry pipe 100 in @20,46 --name iron-chest
+  when made rocket-silo >= 1
+  paste out/silo.fkp @0,0 ghosts
+  when ghosts <= 0
+  save silo
+  when have processing-unit >= 50 and have low-density-structure >= 50 and have rocket-fuel >= 50
+  carry processing-unit 50 in @12,34 --name iron-chest
+  carry low-density-structure 50 in @12,34 --name iron-chest
+  carry rocket-fuel 50 in @12,34 --name iron-chest
+  when made rocket-part >= 50
+  save rocket
+]
+end +240m

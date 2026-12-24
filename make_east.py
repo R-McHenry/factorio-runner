@@ -29,7 +29,7 @@ if __name__ == "__main__":
     C = RG.circuits(); C.save(pole=[MED], stand=[p for p in poles_of("smelt_i0", "taps") if p[2] >= -47 and p[1] < 0], off=cells_of("line_iron", "smelt_i0", "port2", "line_copper"))
     R = Lay("rg"); M, e = RG.spine_rg(R); u1 = RG.labs(M, e)
     F = Lay("bus1")
-    F.belt((-43, -10), (-43, 4)); F.belt((-70, -29), (-70, 4)); F.belt((-49, -31 + 1), (-49, 4))
+    F.belt((-43, -10), (-43, 4)); F.belt((-70, -29), (-70, 4)); F.belt((-49, -31), (-49, 4))
     F.drop(*(set(R.at) | set(C.at) | set(T.at))); F.save()
     P = Lay("port5"); P.put("roboport", -90, 6); P.save()
     a = {(x, y) for x in LANES for y in range(-30, 20)} | {(x + 1, y) for x in LANES for y in range(-30, 20)}

@@ -23,6 +23,7 @@ on keep repeat 20s when alert no-research do research steel-processing fast-inse
   game --file lua/takeup.lua -13,22,9,33
   when have fast-inserter >= 32
   paste out/circuits.fkp @0,0 ghosts
+  paste out/bus1.fkp @0,0 ghosts
   when ghosts <= 0 and made logistic-science-pack >= 20
   save rg
 ]
