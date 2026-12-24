@@ -78,7 +78,7 @@ def siege(nx, ny, sx, sy, r=30, keep_off=33, low=2000, maxmin=3, spare=6):
         if not N: return True
         if h < low or a <= spare: print(f"  falls back at health {h}, rockets {a}"); retreat(); return False
         d, bx, by = min((math.hypot(b-x, c-y), b, c) for _, b, c in N)
-        if U > 10 or h < 2700:
+        if U > 10 and d < 95:
             L = math.hypot(sx-nx, sy-ny) or 1; lua(SP+f"s.autopilot_destination={{{x+(sx-nx)/L*14:.0f},{y+(sy-ny)/L*14:.0f}}}")
         elif d > keep_off+2 or d < keep_off-5:
             L = math.hypot(x-bx, y-by) or 1; lua(SP+f"s.autopilot_destination={{{bx+(x-bx)/L*keep_off:.0f},{by+(y-by)/L*keep_off:.0f}}}")
@@ -98,3 +98,15 @@ def steam_north(rows=5):
         p.ins(X+1, y+1, E); p.add("boiler", X+2, y, E); p.add("steam-engine", X+4, y, E); p.add("steam-engine", X+9, y, E)
         if r % 2 == 0: poles(p, [(X+1, y+2), (X+14, y+2)])
     return p
+G31 = [(566, -80), (566, -70), (566, -58), (548, -85), (534, -85), (548, -52), (534, -52), (334, 128), (372, 128)]
+L31 = [(561, -81), (561, -70), (561, -55), (543, -82), (543, -55)]
+def guard31():
+    """guns and lasers round the new mine; the smelter's south side gets two guns"""
+    a = post(G31, 10, "guns 31", ammo="piercing-rounds-magazine"); b = laser_posts(L31, "lasers 31"); b.place(); return count(a), count(b)
+import s25_high_science
+s25_high_science.packs.__defaults__ = (30,)      # the labs are fed by robots only when my rounds call them: 8 packs a lab last a quarter of a minute's work
+def mendbox(b, *pts, extra={}, stay=14, maxmin=.8):
+    W=wants(b); print("wants",W)
+    if not W: return
+    stockup({**{k:v+3 for k,v in W.items()},**extra,"explosive-rocket":600,"repair-pack":50,"construction-robot":20},maxmin=maxmin)
+    build(*pts,stay=stay); print("left",wants(b),f"{tick()/3600:.1f}",arms_left(),raiders())
