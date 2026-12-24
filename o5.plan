@@ -1,10 +1,10 @@
-# O5: the blue ring, all but its oil
+# O5: the blue ring and its oil
 from o4
-[ paste out/blue.fkp @0,0 ghosts
-  at +25m
+[ paste out/base_noask.fkp @0,0 ghosts    # nothing may be asked onto a ring before it is closed
+  at +22m
   save o5
   stop
 ]
-research military military-2 radar stone-wall
-on keep repeat 1m when alert no-research do research oil-gathering military-2 steel-axe weapon-shooting-speed-1 physical-projectile-damage-1 research-speed-1 military-science-pack
+on keep repeat 1m when alert no-research do research logistics-2 engine fluid-handling oil-gathering military stone-wall gun-turret
+on keep2 repeat 1m when alert no-research do research military-2 research-speed-1 military-science-pack physical-projectile-damage-1 weapon-shooting-speed-1
 end +40m

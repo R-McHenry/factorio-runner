@@ -1,20 +1,11 @@
-# O6: oil. The opening's request chests go home; the blue ring gets gas
+# O6: the blue ring closes, its mall makes the oil works
 from o5
-[ decon -37,76,-35,77
-  decon -32,36,-32,36
-  decon -33,36,-33,36
-  decon -31,73,-28,74
-  decon -33,76,-33,77
-  decon -50,14,-49,14                  # a ring that is not closed counts only a piece of itself: nothing may be asked onto it yet
-  decon -50,7,-49,7
-  at +10s
-  b: paste out/base_noask.fkp @0,0 ghosts
-  at +12m
+[ at +8m
   paste out/base.fkp @0,0 ghosts
-  at +8m
+  at +17m
   save o6
   stop
 ]
-on keep repeat 1m when alert no-research do research oil-gathering oil-processing sulfur-processing plastics advanced-circuit battery chemical-science-pack
-on keep2 repeat 1m when alert no-research do research research-speed-1 military-science-pack physical-projectile-damage-2 weapon-shooting-speed-2 research-speed-2 flammables
+on keep repeat 1m when alert no-research do research engine fluid-handling oil-gathering gun-turret military stone-wall
+on keep2 repeat 1m when alert no-research do research military-2 research-speed-1 military-science-pack physical-projectile-damage-1 weapon-shooting-speed-1
 end +40m
