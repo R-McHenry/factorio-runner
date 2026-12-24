@@ -9,7 +9,7 @@ post = "P_-2_-5"; wired = []
 def hand(x, y, frm, sig=None, n=0, **at):
     k = L.ins(x, y, frm, **({**at, **when(sig, n)} if sig else at))
     if sig: wired.append(k)
-L.add("crusher", 0, -7, recipe="carbonic-asteroid-crushing"); hand(-1, -5, "S", "carbon", 400, only=C); hand(0, -5, "N")
+L.add("crusher", 0, -7, recipe="carbonic-asteroid-crushing"); hand(-1, -5, "S", "carbon", 200, only=C); hand(0, -5, "N")
 for x, y, hx, d in ((6, -3, 4, "E"), (6, 2, 4, "E"), (-7, -3, -5, "W"), (-7, 2, -5, "W")):
     L.tl("asteroid-collector", x - 1, y - 1, d, **{"chunk-filter": json.dumps([C])}); hand(hx, y, d, C, 5, only=C)
 for x in (-3, 0, 3): L.add(A2, x, 6, recipe=P); hand(x - 1, 4, "N", P, 2000); hand(x, 4, "S")

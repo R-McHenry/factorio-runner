@@ -1,0 +1,8 @@
+# more turrets and magazines than the first launch will use up
+from p12a
+paste out/_shop_turret.fkp @0,0 ghosts
+paste out/_shop_mag.fkp @0,0 ghosts
+[ when made gun-turret >= 24 and made firearm-magazine >= 1200
+  save p12c
+]
+end +200m

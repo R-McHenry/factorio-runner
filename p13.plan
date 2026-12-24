@@ -1,12 +1,46 @@
 # request chests of our own; yellow and purple science; the electromagnetic works
-from p12
-research logistic-system
-[
+from p12e
+research space-platform-thruster logistic-system planet-discovery-vulcanus efficiency-module
+[ # engines for Ember: she cannot stay, the asteroids eat more rounds than rockets carry up
   decon -41,-102,-39,-97
+  at +2m
+  paste out/_shop_pump.fkp @0,0 ghosts
+  when have pump >= 1
+  decon -41,-102,-39,-97
+  at +2m
+  paste out/_shop_chem40.fkp @0,0 ghosts
+  when have chemical-plant >= 3 and research space-platform-thruster
+  decon -41,-102,-39,-97
+  at +2m
+  paste out/_shop_thruster.fkp @0,0 ghosts
+  when made thruster >= 1
+  save p13t
+  decon -5,1,-5,3 on platform-1
+  decon -9,1,-6,3 on platform-1
+  decon 4,1,4,3 on platform-1
+  decon 5,1,8,3 on platform-1
+  decon -4,4,4,4 on platform-1
+  decon -4,5,4,7 on platform-1
+  decon -4,9,-2,11 on platform-1
+  decon 2,9,4,11 on platform-1
+  at +20s
+  game --file lua/ship_floor.lua surface=platform-1
+  paste out/ember_ship.fkp @0,0 ghosts on platform-1
+  game --file lua/ask.lua hub=ember firearm-magazine=1100:100 iron-plate=600:200 ice=200:200 iron-ore=150:150
+  at +3m
+  game --file lua/helm.lua surface=platform-1 -3,10 -1,-5 -5,-3 4,-3
+  at +4m
+  game --file lua/helm.lua surface=platform-1 -3,10 -1,-5 -5,-3 4,-3
+  ship: warn "her engines are in"
+]
+on leave repeat 1m when done ship do game --file lua/depart.lua name=ember to=nauvis firearm-magazine=850 iron-ore=60
+[
   decon -37,-102,-35,-97
   at +2m
-  paste out/_shop_steelchest.fkp @0,0 ghosts
+  paste out/_shop_steel36.fkp @0,0 ghosts
   when research logistic-system
+  decon -37,-102,-35,-97
+  at +2m
   paste out/_shop_requester.fkp @0,0 ghosts
   when made requester-chest >= 5
   y: paste out/s17a_yellow.fkp @0,0 ghosts
@@ -22,8 +56,9 @@ research logistic-system
   decon -43,-117,-36,-112
   when made requester-chest >= 14
   save p13a
-  paste out/s15_em.fkp @0,0 ghosts
+  s15: paste out/s15_em.fkp @0,0 ghosts
   paste out/s17b_purple.fkp @0,0 ghosts
+  when done ship
   decon -41,-102,-39,-97
   at +2m
   paste out/_shop_efurnace.fkp @0,0 ghosts
@@ -46,10 +81,24 @@ research logistic-system
   at +2m
   paste out/_shop_prod36.fkp @0,0 ghosts
 ]
+[ # efficiency modules: the uranium that came with the kit has to last
+  when research efficiency-module
+  decon -57,-102,-55,-97
+  at +2m
+  paste out/_shop_eff.fkp @0,0 ghosts
+  when have efficiency-module >= 90
+  paste out/_s19a_drills.fkp @0,0 ghosts
+  paste out/_s19b_rec.fkp @0,0 ghosts
+  when done s15 and have efficiency-module >= 60
+  when built s15
+  paste out/_s19c_emp.fkp @0,0 ghosts
+  paste out/_s19d_am.fkp @0,0 ghosts
+]
 [ when made electromagnetic-science-pack >= 5 and made production-science-pack >= 5 and made utility-science-pack >= 5
   request @-44,-116 requester-chest automation-science-pack=20 logistic-science-pack=20 chemical-science-pack=20 space-science-pack=20 production-science-pack=20 utility-science-pack=20 electromagnetic-science-pack=20
   save p13
 ]
-on keep repeat 1m when alert no-research do research logistic-system production-science-pack utility-science-pack efficiency-module space-platform-thruster electric-energy-distribution-1 electric-energy-distribution-2
-on keep2 repeat 1m when alert no-research do research electric-energy-accumulators research-speed-3 research-speed-4 mining-productivity-1 mining-productivity-2 worker-robots-speed-2 planet-discovery-vulcanus
+on keep repeat 1m when alert no-research do research space-platform-thruster logistic-system planet-discovery-vulcanus efficiency-module electric-energy-distribution-1 electric-energy-distribution-2
+on keep2 repeat 1m when alert no-research do research electric-energy-accumulators research-speed-3 research-speed-4 mining-productivity-1 mining-productivity-2 worker-robots-speed-2 quality-module
+on helm repeat 2m when time < 19h do game --file lua/helm.lua surface=platform-1 -1,-5 4,-3 4,2 -5,-3 -5,2 -4,4 -1,4 2,4
 end +900m

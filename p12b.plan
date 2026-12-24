@@ -1,0 +1,31 @@
+# the launch of Ember: guns first, then the rest in one go
+from p12c
+[
+  decon -37,-102,-35,-97
+  at +2m
+  p: paste out/_shop_pack.fkp @0,0 ghosts
+  when built p
+  carry space-platform-foundation 60 in @-35,-102 --name passive-provider-chest
+  when used space-platform-starter-pack >= 1
+  at +1m
+  game --file lua/ember_floor1.lua surface=platform-1
+  paste out/ember_guns.fkp @0,0 ghosts on platform-1
+  game --file lua/ask.lua hub=ember firearm-magazine=300:100
+  paste out/_shop_collector.fkp @0,0 ghosts
+  at +6m
+  game --file lua/ember_floor.lua surface=platform-1
+  e: paste out/ember.fkp @0,0 ghosts on platform-1
+  when made asteroid-collector >= 4
+  decon -41,-101,-39,-97
+  at +2m
+  paste out/_shop_crusher.fkp @0,0 ghosts
+  game --file lua/ask.lua hub=ember firearm-magazine=800:100 iron-plate=600:200 ice=200:200
+  request @-44,-116 requester-chest automation-science-pack=20 logistic-science-pack=20 chemical-science-pack=20 space-science-pack=20
+  request @-64,-100 cargo-landing-pad space-science-pack=2000
+  when made space-science-pack >= 1000
+  save p12e
+]
+on helm repeat 2m when used space-platform-starter-pack >= 1 and time < 40h do game --file lua/helm.lua surface=platform-1 -1,-5 4,-3 4,2 -5,-3 -5,2 -4,4 -1,4 2,4
+on keep repeat 1m when alert no-research do research research-speed-3 research-speed-4 mining-productivity-1 mining-productivity-2 worker-robots-speed-2 inserter-capacity-bonus-3 electric-energy-distribution-1
+on keep2 repeat 1m when alert no-research do research efficiency-module electric-energy-distribution-2 advanced-combinators quality-module speed-module braking-force-1 laser
+end +300m
