@@ -88,10 +88,10 @@ def second_water():
     p = Plan("second water"); p.add("offshore-pump", 396, -221, N); dive(p, 396, -220, 396, -210); dive(p, 396, -209, 396, -204)
     for x in range(396, 400): p.add("pipe", x, -203)
     return p
-KINDS = {"space-science-pack": ["speed-module-2", "productivity-module-2", "planet-discovery-gleba"],
-         "military-science-pack": ["laser-shooting-speed-2", "laser-weapons-damage-2", "weapon-shooting-speed-5"],
-         "production-science-pack": ["braking-force-3", "effect-transmission", "steel-plate-productivity", "automation-3", "logistics-3"],
-         "utility-science-pack": ["worker-robots-speed-4"]}
+KINDS = {"space-science-pack": ["speed-module-2", "productivity-module-2", "planet-discovery-gleba", "landing-pad-unloading-bay"],
+         "military-science-pack": ["laser-weapons-damage-3", "laser-shooting-speed-3"],
+         "production-science-pack": ["inserter-capacity-bonus-5", "logistics-3", "steel-plate-productivity", "automation-3", "braking-force-4"],
+         "utility-science-pack": ["military-4", "physical-projectile-damage-6", "weapon-shooting-speed-6", "stronger-explosives-4"]}
 def juggle():
     """red, green and blue are plentiful, the other packs are not: research goes to whichever of those has piled up most"""
     q = "{"+",".join(f"'{k}'" for k in KINDS)+"}"
