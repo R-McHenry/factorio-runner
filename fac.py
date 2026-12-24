@@ -111,6 +111,13 @@ class World:
         while s: chain.append(s); s=prev[s]
         chain.reverse()
         if dry: return best[end]
+        cells=[]
+        for i,(p,d,u) in enumerate(chain):
+            if u==2: continue
+            if u: p0=chain[i-1][0]; cells.append((p0[0]+V[d][0],p0[1]+V[d][1]))
+            cells.append(p)
+        dup=[c for c in cells if cells.count(c)>1]
+        if dup: return w.route(src,sd,dst,dd,k,avoid|{dup[0]} if dup[0] not in(src,dst) else avoid|{next(c for c in cells if c not in(src,dst))},box,ugc,dry,lim)
         for i,(p,d,u) in enumerate(chain):
             if u==2: continue
             if u:

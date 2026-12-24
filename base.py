@@ -1,7 +1,7 @@
 """The base as drawn, stage by stage. Each function draws one stage into the world; play.py builds them in the game."""
 from fac import *
 w=World()
-MP='medium-electric-pole'
+MP='medium-electric-pole'; SP='small-electric-pole'
 def kit():
     w.begin('kit')
     w.put('roboport',6,6)
@@ -104,7 +104,7 @@ def iron1():
     w.route((19,62),N,(16,63),N)
     w.route((20,62),N,(16,51),S)
     w.route((18,58),W,(16,61),S); w.route((18,57),W,(16,53),N)
-BUS={'brick':16,'gc':19,'fe1':22,'fe2':25,'cu1':28,'cu2':31,'steel':34,'chem':37}
+BUS={'brick':16,'gc':19,'fe1':22,'fe2':25,'cu1':28,'cu2':31,'steel':34,'chem':13}
 BX=30
 def chest(x,y,item=None,kind=None,bar=None):
     k=kind or ('storage-chest' if item else 'passive-provider-chest'); kw={}
@@ -137,4 +137,77 @@ def pits_out2():
     w.begin('pits_out2')
     for y in (36,39): w.take(-38,y); w.take(-36,y); w.take(-34,y); w.take(-33,y)
     w.take(38,52); w.take(41,51); w.take(40,52)
-S2=[lambda:benches(3,7),lambda:(coal1(),w.poles(),iron1(),w.poles()),lambda:(fe_out(),w.poles()),pits_out,lambda:(stone1(),w.poles()),lambda:(cu1(),w.poles()),pits_out2]
+def kilns_out():
+    w.begin('kilns_out')
+    for k in KILN: w.take(*k)
+S2=[lambda:(kilns_out(),benches(3,7)),lambda:(coal1(),w.poles(),iron1(),w.poles()),lambda:(fe_out(),w.poles()),pits_out,lambda:(stone1(),w.poles()),lambda:(cu1(),w.poles()),pits_out2]
+# ---- the bus and what hangs on it
+END={}
+def lane(name,x0,x1,k='yellow'):
+    w.b(x0,BUS[name],E,x1-x0+1,k); END[name]=x1
+def tap(name,x,side='N',k='yellow'):
+    """a splitter in the lane; returns the first free cell of the branch (its feeder faces east)"""
+    y=BUS[name]; w.take(x,y); w.split(x,y-1 if side=='N' else y,E,k); return (x+1,y-1 if side=='N' else y+1)
+def lanes(x,y,d,L=None,R=None,k='yellow',**kw):
+    """first tile of a belt with an item a lane: L=(cell,dir it is fed from) comes in on the left lane, R on the right"""
+    w.b(x,y,d,1,k); l,r=V[left(d)],V[right(d)]
+    for s,v,dd in ((L,l,right(d)),(R,r,left(d))):
+        if s: w.reserved.add((x+v[0],y+v[1]))
+    for s,v,dd in ((L,l,right(d)),(R,r,left(d))):
+        if s: w.reserved.discard((x+v[0],y+v[1])); w.route(s[0],s[1],(x+v[0],y+v[1]),dd,k,**kw)
+def asm(x,y,r,am='assembling-machine-1',**kw): return w.put(am,x,y,recipe=r,**kw)
+def gcblock(X=42,Y=0,n=8):
+    """copper belt, cable makers handing straight down to circuit makers, iron belt, circuit belt"""
+    w.begin('gc'); w.b(X,Y,E,3*n); w.b(X,Y+10,E,3*n); w.b(X,Y+11,E,3*n)
+    for i in range(n):
+        x=X+3*i
+        w.ins(x,Y+1,S); w.ins(x+1,Y+1,S); asm(x,Y+2,'copper-cable')
+        for j in range(2): w.ins(x+j,Y+5,S,'fast-inserter')
+        asm(x,Y+6,'electronic-circuit'); w.ins(x,Y+9,N); w.ins(x+1,Y+9,S,'long-handed-inserter')
+    w.ins(66,12,S); w.put('passive-provider-chest',66,13,bar=11)
+    a=tap('fe1',37); w.route(a,E,(X-1,Y+10),E)
+    a=tap('cu1',36); w.route(a,E,(X-1,Y),E)
+    lane('gc',69,125); w.route((X+3*n,Y+11),E,(68,BUS['gc']),E)
+def science1(X=70,n=8):
+    """green over red, one belt of packs between; gears, belts and inserters made to their east"""
+    w.begin('sci1'); w.put('roboport',90,-16)
+    w.b(X,0,W,0); w.b(X+3*n-1,0,W,3*n); w.b(X+3*n-1,12,W,3*n); w.b(X+3*n-1,6,W,3*n)
+    for i in range(n):
+        x=X+3*i
+        w.ins(x,1,S); w.ins(x+1,1,S); asm(x,2,'logistic-science-pack'); w.ins(x+1,5,S)
+        w.ins(x,11,N); w.ins(x+1,11,N); asm(x,8,'automation-science-pack'); w.ins(x+1,7,N)
+    # gears
+    J=X+3*n+6  # 100
+    w.b(J-1,12,E,12)
+    for i in range(4): asm(J+3*i,8,'iron-gear-wheel'); w.ins(J+3*i,11,N); w.ins(J+3*i+1,11,N); w.ins(J+3*i+1,7,N)
+    w.b(J+11,6,W,12)                                       # gears west to x 98
+    a=tap('fe1',J-6); w.route(a,E,(J-2,12),E)
+    # the small mall: [gear|iron] near, circuits far
+    M=['transport-belt','inserter','assembling-machine-1','electric-mining-drill']
+    w.b(J,-9,E,17); w.b(J,-10,E,17)
+    for i,r in enumerate(M):
+        x=J+4*i; w.ins(x,-8,S); w.ins(x+2,-8,S)
+        if i: w.ins(x+1,-8,S,'long-handed-inserter')
+        asm(x,-7,r)
+        w.ins(x+2,-4,S); w.put('passive-provider-chest',x+2,-3,bar=(9,7,2,3)[i])
+    w.ins(J,-4,S); w.ins(J+4,-4,S); 
+    w.b(J,-3,W,1); w.b(J+4,-3,S,1)
+    lanes(X+3*n,0,W,L=((J+4,-2),S),R=((J-1,-3),W))
+def sci1_nets(X=70,n=8):
+    J=X+3*n+6
+    # gears: a splitter for red, the rest to the mall
+    w.split(J-1,5,W)                                       # 97, rows 5 and 6
+    c=tap('cu1',J-10)
+    lanes(X+3*n,12,W,L=((J-2,6),W),R=(c,E))
+    f=tap('fe1',J+4); w.b(J-2,-9,E,2); lanes(J-3,-9,E,L=((J-2,5),W),R=(f,E))
+    g=tap('gc',J+9); w.route(g,E,(J-1,-10),E)
+LAB=[(66+3*i,y) for i in range(10) for y in (41,48)]
+def labs1():
+    w.begin('labs1'); w.b(66,45,E,30); w.b(66,46,E,30)
+    for i in range(10):
+        x=66+3*i
+        w.put('lab',x,41); w.ins(x,44,N); w.ins(x+1,44,N,'long-handed-inserter'); w.put('lab',x,48); w.ins(x,47,S); w.ins(x+1,47,S,'long-handed-inserter')
+    w.route((69,6),W,(65,45),E)
+def halves():
+    w.begin('halves'); smelt(-32,52,24,W,sides=(1,),belts=False); smelt(-27,24,24,E,sides=(1,),belts=False)
+S3=[lambda:(halves(),w.poles()),lambda:(gcblock(),w.poles()),lambda:(lane('fe1',46,125),lane('cu1',46,125),science1(),sci1_nets(),w.poles(SP)),lambda:(labs1(),w.poles(SP))]

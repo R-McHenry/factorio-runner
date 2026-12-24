@@ -25,7 +25,11 @@ class Shop:
     def make(s,want,limit=3600,tick=2,idle=None,quiet=True):
         """make these over and above the stock (want = numbers wished for in stock when done)"""
         g=s.g; st=g.stock(); jobs,lack=s.plan(want,st); t=0
-        if lack: g.say('  shop lacks',lack,'waits for it')
+        no={i for i in lack if i not in MINED}
+        def dead(r): return r in no or any(dead(a) for a,_,_ in REC[r]['i'] if a in dict(jobs) or a in no)
+        gone=[r for r,_ in jobs if dead(r)]
+        if lack: g.say('  shop lacks',lack,'so not made: '+str(gone) if gone else 'waits for it')
+        jobs=[j for j in jobs if j[0] not in gone]
         todo=[]
         for r,c in jobs:
             m=min([200]+[STACK.get(a,50)//k for a,k,_ in REC[r]['i']]+[max(1,STACK.get(r,50)//int(REC[r]['o'][0][1]))]); m=max(1,min(m,max(5,-(-c//max(1,len(s.p)//2)))))
@@ -51,6 +55,7 @@ class Shop:
             if t>limit:
                 g.say('  shop out of time; left',todo[:8],run,{a:st.get(a,0) for r,c in todo[:3] for a,_,_ in REC[r]['i']}); return False
         g.run(4); return True
+MINED={'iron-plate','copper-plate','stone','coal'}
 RAWS={'iron-plate','copper-plate','stone','coal','steel-plate','stone-brick','iron-ore','copper-ore','wood','plastic-bar','sulfur','advanced-circuit','battery','electric-engine-unit','processing-unit'}
 from collections import Counter
 def bill(ents): 
