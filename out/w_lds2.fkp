@@ -1,0 +1,21 @@
+fkp 3 w_lds2
+e w_lds2/1 requester-chest 78,40 request_filters='{"sections":[{"filters":[{"comparator":"=","count":160,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"plastic-bar","quality":"normal"}],"index":1}]}'
+e w_lds2/2 assembling-machine-2 77,37 recipe=low-density-structure
+e w_lds2/3 fast-inserter 78,39 S
+e w_lds2/4 assembling-machine-2 81,39 recipe=low-density-structure
+e w_lds2/5 fast-inserter 79,40 W
+e w_lds2/6 assembling-machine-2 79,43 recipe=low-density-structure
+e w_lds2/7 fast-inserter 78,41 N
+e w_lds2/8 assembling-machine-2 75,41 recipe=low-density-structure
+e w_lds2/9 fast-inserter 77,40 E
+e w_lds2/10 inserter 82,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w_lds2/11 passive-provider-chest 82,42
+e w_lds2/12 inserter 81,42 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w_lds2/13 inserter 74,39 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w_lds2/14 passive-provider-chest 74,38
+e w_lds2/15 inserter 75,38 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w_lds2/16 medium-electric-pole 79,41
+e w_lds2/17 medium-electric-pole 77,39
+e w_lds2/18 medium-electric-pole 73,33
+w 0 copper w_lds2/17 w_lds2/18
+w 0 copper w_lds2/16 w_lds2/17

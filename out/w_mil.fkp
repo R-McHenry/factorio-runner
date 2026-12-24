@@ -1,0 +1,22 @@
+fkp 3 w_mil
+e w_mil/1 requester-chest 48,26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":4,"name":"coal","quality":"normal"},{"comparator":"=","count":20,"index":5,"name":"stone-wall","quality":"normal"}],"index":1}]}'
+e w_mil/2 assembling-machine-2 47,23 recipe=firearm-magazine
+e w_mil/3 fast-inserter 48,25 S
+e w_mil/4 assembling-machine-2 51,25 recipe=piercing-rounds-magazine
+e w_mil/5 fast-inserter 49,26 W
+e w_mil/6 assembling-machine-2 49,29 recipe=military-science-pack
+e w_mil/7 fast-inserter 48,27 N
+e w_mil/8 assembling-machine-2 45,27 recipe=grenade
+e w_mil/9 fast-inserter 47,26 E
+e w_mil/10 inserter 49,24 W
+e w_mil/11 inserter 50,27 N
+e w_mil/12 inserter 47,28 W
+e w_mil/13 inserter 51,28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"military-science-pack","type":"item"}}'
+e w_mil/14 passive-provider-chest 52,28
+e w_mil/15 inserter 45,24 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e w_mil/16 passive-provider-chest 44,24
+e w_mil/17 medium-electric-pole 49,27
+e w_mil/18 medium-electric-pole 47,25
+e w_mil/19 medium-electric-pole 53,30
+w 0 copper w_mil/17 w_mil/19
+w 0 copper w_mil/18 w_mil/17

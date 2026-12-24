@@ -1,0 +1,22 @@
+fkp 3 w_rc2
+e w_rc2/1 requester-chest 68,40 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"plastic-bar","quality":"normal"}],"index":1}]}'
+e w_rc2/2 assembling-machine-2 67,37 recipe=copper-cable
+e w_rc2/3 fast-inserter 68,39 S
+e w_rc2/4 assembling-machine-2 71,39 recipe=advanced-circuit
+e w_rc2/5 fast-inserter 69,40 W
+e w_rc2/6 assembling-machine-2 69,43 recipe=advanced-circuit
+e w_rc2/7 fast-inserter 68,41 N
+e w_rc2/8 assembling-machine-2 65,41 recipe=advanced-circuit
+e w_rc2/9 fast-inserter 67,40 E
+e w_rc2/10 inserter 69,38 W
+e w_rc2/11 inserter 66,39 N
+e w_rc2/12 inserter 72,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w_rc2/13 passive-provider-chest 72,42
+e w_rc2/14 inserter 71,42 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w_rc2/15 inserter 64,39 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w_rc2/16 passive-provider-chest 64,38
+e w_rc2/17 medium-electric-pole 69,41
+e w_rc2/18 medium-electric-pole 67,39
+e w_rc2/19 medium-electric-pole 66,33
+w 0 copper w_rc2/18 w_rc2/19
+w 0 copper w_rc2/17 w_rc2/18

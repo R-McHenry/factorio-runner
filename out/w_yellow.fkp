@@ -1,0 +1,19 @@
+fkp 3 w_yellow
+e w_yellow/1 requester-chest 68,26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":5,"name":"battery","quality":"normal"},{"comparator":"=","count":6,"index":6,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":40,"index":7,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":4,"index":8,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+e w_yellow/2 assembling-machine-2 71,25 recipe=flying-robot-frame
+e w_yellow/3 fast-inserter 69,26 W
+e w_yellow/4 assembling-machine-2 69,29 recipe=utility-science-pack
+e w_yellow/5 fast-inserter 68,27 N
+e w_yellow/6 assembling-machine-2 67,23 recipe=stone-wall
+e w_yellow/7 fast-inserter 68,25 S
+e w_yellow/8 inserter 70,27 N
+e w_yellow/9 inserter 71,28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e w_yellow/10 passive-provider-chest 72,28
+e w_yellow/11 inserter 65,24 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"stone-wall","type":"item"}}'
+e w_yellow/12 passive-provider-chest 64,24
+e w_yellow/13 inserter 72,27 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+e w_yellow/14 medium-electric-pole 69,27
+e w_yellow/15 medium-electric-pole 67,25
+e w_yellow/16 medium-electric-pole 66,33
+w 0 copper w_yellow/14 w_yellow/16
+w 0 copper w_yellow/15 w_yellow/14

@@ -1,0 +1,21 @@
+fkp 3 w_b3
+e w_b3/1 requester-chest 58,40 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":12,"index":4,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":8,"index":5,"name":"sulfur","quality":"normal"}],"index":1}]}'
+e w_b3/2 assembling-machine-2 57,37 recipe=pipe
+e w_b3/3 fast-inserter 58,39 S
+e w_b3/4 assembling-machine-2 61,39 recipe=engine-unit
+e w_b3/5 fast-inserter 59,40 W
+e w_b3/6 assembling-machine-2 55,41 recipe=engine-unit
+e w_b3/7 fast-inserter 57,40 E
+e w_b3/8 assembling-machine-2 59,43 recipe=chemical-science-pack
+e w_b3/9 fast-inserter 58,41 N
+e w_b3/10 inserter 59,38 W
+e w_b3/11 inserter 56,39 N
+e w_b3/12 inserter 60,41 N
+e w_b3/13 inserter 57,42 W
+e w_b3/14 inserter 61,42 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w_b3/15 passive-provider-chest 62,42
+e w_b3/16 medium-electric-pole 59,41
+e w_b3/17 medium-electric-pole 57,39
+e w_b3/18 medium-electric-pole 53,37
+w 0 copper w_b3/17 w_b3/18
+w 0 copper w_b3/16 w_b3/17

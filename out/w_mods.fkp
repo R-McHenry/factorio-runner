@@ -1,0 +1,21 @@
+fkp 3 w_mods
+e w_mods/1 requester-chest 78,26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+e w_mods/2 assembling-machine-2 77,23 recipe=speed-module
+e w_mods/3 fast-inserter 78,25 S
+e w_mods/4 assembling-machine-2 81,25 recipe=productivity-module
+e w_mods/5 fast-inserter 79,26 W
+e w_mods/6 assembling-machine-2 79,29 recipe=quality-module
+e w_mods/7 fast-inserter 78,27 N
+e w_mods/8 assembling-machine-2 75,27 recipe=efficiency-module
+e w_mods/9 fast-inserter 77,26 E
+e w_mods/10 inserter 75,24 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"speed-module","type":"item"}}'
+e w_mods/11 passive-provider-chest 74,24
+e w_mods/12 inserter 82,27 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"productivity-module","type":"item"}}'
+e w_mods/13 passive-provider-chest 82,28
+e w_mods/14 inserter 81,28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"quality-module","type":"item"}}'
+e w_mods/15 inserter 74,25 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"efficiency-module","type":"item"}}'
+e w_mods/16 medium-electric-pole 79,27
+e w_mods/17 medium-electric-pole 77,25
+e w_mods/18 medium-electric-pole 83,33
+w 0 copper w_mods/16 w_mods/18
+w 0 copper w_mods/17 w_mods/16
