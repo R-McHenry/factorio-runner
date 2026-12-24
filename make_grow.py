@@ -4,25 +4,25 @@ from make_boot import limit
 def out_chest(L, x, yh, yc, item, n, frm, chest="passive-provider-chest"):
     L.ins(x, yh, frm, **limit(item, n)); L.put(chest, x, yc)
 YA, YB = -9, -8                 # the mall's two belts, running E: A iron | gears, B circuits | steel
-def up(L, x, recipe, n, far=False, kind="assembling-machine-1", hand="inserter", out=True, col=1):
+def up(L, x, recipe, n, far=False, kind="assembling-machine-1", hand="inserter", out=True, col=1, chest="passive-provider-chest"):
     """a machine above the belts: near hand from A, `far`: a long hand from B"""
     L.put(kind, x, YA - 4, recipe=recipe); L.ins(x, YA - 1, "S", kind=hand)
     if far: L.ins(x + 1, YA - 1, "S", kind="long-handed-inserter")
-    if out: out_chest(L, x + col, YA - 5, YA - 6, recipe, n, "S")
-def low(L, x, recipe, n, near=True, kind="assembling-machine-1", far=True, out=True, col=1):
+    if out: out_chest(L, x + col, YA - 5, YA - 6, recipe, n, "S", chest)
+def low(L, x, recipe, n, near=True, kind="assembling-machine-1", far=True, out=True, col=1, chest="passive-provider-chest"):
     """a machine below the belts: near hand from B, a long hand from A"""
     L.put(kind, x, YB + 2, recipe=recipe)
     if far: L.ins(x + 1, YB + 1, "N", kind="long-handed-inserter")
     if near: L.ins(x, YB + 1, "N")
-    if out: out_chest(L, x + col, YB + 5, YB + 6, recipe, n, "N")
-def pair(L, x, r1, n1, r2, n2, aux, near1=False, near2=True):
+    if out: out_chest(L, x + col, YB + 5, YB + 6, recipe, n, "N", chest)
+def pair(L, x, r1, n1, r2, n2, aux, near1=False, near2=True, chest="storage-chest"):
     """two machines and the requester chest between them, whose items neither belt carries"""
-    low(L, x, r1, n1, near=near1); low(L, x + 6, r2, n2, near=near2)
+    low(L, x, r1, n1, near=near1, chest=chest); low(L, x + 6, r2, n2, near=near2, chest=chest)
     L.ask(x + 4, YB + 3, aux); L.ins(x + 3, YB + 3, "E"); L.ins(x + 5, YB + 3, "W")
 def mall_w():
     L = Lay("mall_w")
     L.belt((-38, YA), (-10, YA)); L.belt((-33, YB), (-10, YB))
-    L.ask(-37, YA + 2, {"iron-plate": 200}); L.ins(-37, YA + 1, "S", kind="fast-inserter")
+    L.ins(-9, YA, "W", kind="fast-inserter"); L.put("passive-provider-chest", -8, YA)      # what the mall leaves of the iron goes to the network
     for x in (-33, -30):                                          # gears onto A's south lane
         L.put("assembling-machine-1", x, YA - 4, recipe="iron-gear-wheel"); L.ins(x, YA - 1, "S", kind="fast-inserter"); L.ins(x + 2, YA - 1, "N")
     for x, r, n, far in ((-27, "transport-belt", 500, 0), (-24, "inserter", 100, 1), (-21, "assembling-machine-1", 12, 1), (-18, "electric-mining-drill", 16, 1), (-15, "pipe", 100, 0)): up(L, x, r, n, far)
@@ -87,5 +87,7 @@ if __name__ == "__main__":
     for x, y in ((-8, 10), (-8, 3), (-15, 5), (-23, 5), (-31, 5), (-36, 5)): P.put(MED, x, y)
     ks = [k for k, e in P.e.items() if e[0] == MED]; chain(P, ks); P.save()
     M = mall_w()
-    M.save(pole=[SML, MED], stand=[(MED, -31, 5)], off={(x, y) for x in range(-40, -6) for y in (3, 4, 5)})
+    M.save(pole=[SML, MED], stand=[(MED, -31, 5)] + [p for p in poles_of("line_copper") if p[1] > -39], off={(x, y) for x in range(-40, -6) for y in (3, 4, 5)} | cells_of("smelt_i0", "port3", "line_copper") | cells_of("pit2") | {(-34, y) for y in range(-8, 0)} | {(-8, y) for y in range(-9, 3)})
     line_north(); taps()
+    T = Lay("tap_cu"); T.ins(-71, -31, "E", kind="fast-inserter"); T.put("passive-provider-chest", -72, -31); T.belt((-70, -30), (-70, -31))
+    T.save(pole=SML, stand=[p for p in poles_of("line_copper") if -80 < p[1] < -60])

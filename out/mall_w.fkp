@@ -1,37 +1,43 @@
 fkp 3 mall_w
-inst m literal origin -38,-15 rot 0 box 0,0,28,20
+inst m literal origin -38,-25 rot 0 box 0,0,30,30
 cover power
-w 0 copper +power/p0 +power/p5
+w 0 copper +power/p0 +power/p4
 w 0 copper +power/p0 +power/p15
-w 0 copper +power/p1 +power/p5
-w 0 copper +power/p1 +power/p13
-w 0 copper +power/p2 +power/p6
-w 0 copper +power/p2 +power/p8
-w 0 copper +power/p2 +power/p13
-w 0 copper +power/p3 +power/p4
-w 0 copper +power/p3 +power/p6
-w 0 copper +power/p3 +power/p14
+w 0 copper +power/p0 m/e131
+w 0 copper +power/p1 +power/p11
+w 0 copper +power/p1 +power/p12
+w 0 copper +power/p2 +power/p5
+w 0 copper +power/p2 +power/p7
+w 0 copper +power/p2 +power/p11
+w 0 copper +power/p3 +power/p5
+w 0 copper +power/p3 +power/p13
 w 0 copper +power/p4 +power/p12
-w 0 copper +power/p5 +power/p11
-w 0 copper +power/p6 +power/p7
-w 0 copper +power/p9 +power/p15
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p6 +power/p14
+w 0 copper +power/p8 +power/p15
+w 0 copper +power/p9 +power/p13
 w 0 copper +power/p10 +power/p14
 w 0 copper +power/p15 m/e125
+w 0 copper m/e125 m/e126
+w 0 copper m/e127 m/e128
+w 0 copper m/e128 m/e129
+w 0 copper m/e129 m/e130
+w 0 copper m/e130 m/e131
 e +power/p0 small-electric-pole -31,-3 power=0
 e +power/p1 small-electric-pole -29,-10 power=0
 e +power/p2 small-electric-pole -22,-10 power=0
 e +power/p3 small-electric-pole -16,-10 power=0
-e +power/p4 small-electric-pole -14,-7 power=0
-e +power/p5 small-electric-pole -31,-7 power=0
-e +power/p6 small-electric-pole -19,-7 power=0
-e +power/p7 small-electric-pole -19,-3 power=0
-e +power/p8 small-electric-pole -24,-14 power=0
-e +power/p9 small-electric-pole -27,-1 power=0
-e +power/p10 small-electric-pole -19,-14 power=0
-e +power/p11 small-electric-pole -35,-8 power=0
-e +power/p12 small-electric-pole -9,-5 power=0
-e +power/p13 small-electric-pole -24,-7 power=0
-e +power/p14 small-electric-pole -16,-14 power=0
+e +power/p4 small-electric-pole -31,-7 power=0
+e +power/p5 small-electric-pole -19,-7 power=0
+e +power/p6 small-electric-pole -19,-3 power=0
+e +power/p7 small-electric-pole -24,-14 power=0
+e +power/p8 small-electric-pole -27,-1 power=0
+e +power/p9 small-electric-pole -19,-14 power=0
+e +power/p10 small-electric-pole -10,-7 power=0
+e +power/p11 small-electric-pole -24,-7 power=0
+e +power/p12 small-electric-pole -32,-10 power=0
+e +power/p13 small-electric-pole -16,-14 power=0
+e +power/p14 small-electric-pole -13,-4 power=0
 e +power/p15 small-electric-pole -30,1 power=0
 e m/e1 transport-belt -38,-9 E
 e m/e2 transport-belt -37,-9 E
@@ -86,8 +92,8 @@ e m/e50 transport-belt -13,-8 E
 e m/e51 transport-belt -12,-8 E
 e m/e52 transport-belt -11,-8 E
 e m/e53 transport-belt -10,-8 E
-e m/e54 requester-chest -37,-7 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":200}]}]}'
-e m/e55 fast-inserter -37,-8 S
+e m/e54 fast-inserter -9,-9 W
+e m/e55 passive-provider-chest -8,-9
 e m/e56 assembling-machine-1 -32,-12 recipe=iron-gear-wheel
 e m/e57 fast-inserter -33,-10 S
 e m/e58 inserter -31,-10
@@ -136,25 +142,31 @@ e m/e100 requester-chest -29,2 request_filters='{"sections":[{"index":1,"filters
 e m/e101 assembling-machine-1 -26,-5 recipe=underground-belt
 e m/e102 long-handed-inserter -26,-7
 e m/e103 inserter -26,-3 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"underground-belt"},"comparator":"<","constant":40}'
-e m/e104 passive-provider-chest -26,-2
+e m/e104 storage-chest -26,-2
 e m/e105 assembling-machine-1 -20,-5 recipe=splitter
 e m/e106 long-handed-inserter -20,-7
 e m/e107 inserter -21,-7
 e m/e108 inserter -20,-3 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"splitter"},"comparator":"<","constant":20}'
-e m/e109 passive-provider-chest -20,-2
+e m/e109 storage-chest -20,-2
 e m/e110 requester-chest -23,-5 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"transport-belt","quality":"normal","comparator":"=","count":40}]}]}'
 e m/e111 inserter -24,-5 E
 e m/e112 inserter -22,-5 W
 e m/e113 assembling-machine-1 -17,-5 recipe=long-handed-inserter
 e m/e114 long-handed-inserter -17,-7
 e m/e115 inserter -17,-3 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"long-handed-inserter"},"comparator":"<","constant":30}'
-e m/e116 passive-provider-chest -17,-2
+e m/e116 storage-chest -17,-2
 e m/e117 assembling-machine-1 -11,-5 recipe=fast-inserter
 e m/e118 long-handed-inserter -11,-7
 e m/e119 inserter -12,-7
 e m/e120 inserter -11,-3 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"fast-inserter"},"comparator":"<","constant":40}'
-e m/e121 passive-provider-chest -11,-2
+e m/e121 storage-chest -11,-2
 e m/e122 requester-chest -14,-5 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"inserter","quality":"normal","comparator":"=","count":20}]}]}'
 e m/e123 inserter -15,-5 E
 e m/e124 inserter -13,-5 W
 e m/e125 medium-electric-pole -31,5
+e m/e126 medium-electric-pole -36,5
+e m/e127 small-electric-pole -38,-25
+e m/e128 small-electric-pole -38,-20
+e m/e129 small-electric-pole -38,-14
+e m/e130 small-electric-pole -38,-7
+e m/e131 small-electric-pole -36,-2

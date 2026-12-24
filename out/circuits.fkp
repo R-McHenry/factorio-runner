@@ -1,0 +1,199 @@
+fkp 3 circuits
+inst m literal origin -70,-45 rot 0 box 0,0,63,13
+cover power
+w 0 copper +power/p0 +power/p7
+w 0 copper +power/p0 +power/p8
+w 0 copper +power/p0 +power/p9
+w 0 copper +power/p1 +power/p6
+w 0 copper +power/p1 +power/p7
+w 0 copper +power/p1 +power/p11
+w 0 copper +power/p2 +power/p4
+w 0 copper +power/p2 +power/p5
+w 0 copper +power/p2 +power/p9
+w 0 copper +power/p2 +power/p10
+w 0 copper +power/p3 +power/p6
+w 0 copper +power/p11 +power/p12
+w 0 copper +power/p12 +power/p13
+w 0 copper +power/p13 m/e168
+e +power/p0 small-electric-pole -23,-38 power=0
+e +power/p1 small-electric-pole -17,-38 power=0
+e +power/p2 small-electric-pole -29,-38 power=0
+e +power/p3 small-electric-pole -14,-34 power=0
+e +power/p4 small-electric-pole -32,-34 power=0
+e +power/p5 small-electric-pole -35,-40 power=0
+e +power/p6 small-electric-pole -14,-38 power=0
+e +power/p7 small-electric-pole -20,-34 power=0
+e +power/p8 small-electric-pole -23,-42 power=0
+e +power/p9 small-electric-pole -26,-34 power=0
+e +power/p10 small-electric-pole -28,-42 power=0
+e +power/p11 small-electric-pole -17,-42 power=0
+e +power/p12 small-electric-pole -14,-42 power=0
+e +power/p13 small-electric-pole -10,-48 power=0
+e m/e1 splitter -70,-44 S
+e m/e2 transport-belt -69,-43 E
+e m/e3 underground-belt -68,-43 E ug=in
+e m/e4 underground-belt -63,-43 E ug=out
+e m/e5 underground-belt -62,-43 E ug=in
+e m/e6 underground-belt -57,-43 E ug=out
+e m/e7 underground-belt -56,-43 E ug=in
+e m/e8 underground-belt -51,-43 E ug=out
+e m/e9 underground-belt -50,-43 E ug=in
+e m/e10 underground-belt -45,-43 E ug=out
+e m/e11 underground-belt -44,-43 E ug=in
+e m/e12 underground-belt -42,-43 E ug=out
+e m/e13 transport-belt -41,-43 E
+e m/e14 transport-belt -40,-43 E
+e m/e15 transport-belt -39,-43 E
+e m/e16 transport-belt -38,-43 E
+e m/e17 transport-belt -37,-43 E
+e m/e18 transport-belt -36,-43 E
+e m/e19 transport-belt -35,-43 E
+e m/e20 transport-belt -34,-43 E
+e m/e21 transport-belt -33,-43 E
+e m/e22 transport-belt -32,-43 E
+e m/e23 transport-belt -31,-43 E
+e m/e24 transport-belt -30,-43 E
+e m/e25 transport-belt -29,-43 E
+e m/e26 transport-belt -28,-43 E
+e m/e27 transport-belt -27,-43 E
+e m/e28 transport-belt -26,-43 E
+e m/e29 transport-belt -25,-43 E
+e m/e30 transport-belt -24,-43 E
+e m/e31 transport-belt -23,-43 E
+e m/e32 transport-belt -22,-43 E
+e m/e33 transport-belt -21,-43 E
+e m/e34 transport-belt -20,-43 E
+e m/e35 transport-belt -19,-43 E
+e m/e36 transport-belt -18,-43 E
+e m/e37 transport-belt -17,-43 E
+e m/e38 transport-belt -16,-43 E
+e m/e39 transport-belt -15,-43 E
+e m/e40 transport-belt -14,-43 E
+e m/e41 transport-belt -13,-43 E
+e m/e42 transport-belt -12,-43 E
+e m/e43 transport-belt -11,-43 E
+e m/e44 fast-inserter -33,-42
+e m/e45 assembling-machine-1 -33,-40 recipe=copper-cable
+e m/e46 fast-inserter -34,-38
+e m/e47 fast-inserter -33,-38
+e m/e48 assembling-machine-1 -33,-36 recipe=electronic-circuit
+e m/e49 fast-inserter -34,-34 S
+e m/e50 long-handed-inserter -33,-34
+e m/e51 fast-inserter -30,-42
+e m/e52 assembling-machine-1 -30,-40 recipe=copper-cable
+e m/e53 fast-inserter -31,-38
+e m/e54 fast-inserter -30,-38
+e m/e55 assembling-machine-1 -30,-36 recipe=electronic-circuit
+e m/e56 fast-inserter -31,-34 S
+e m/e57 long-handed-inserter -30,-34
+e m/e58 fast-inserter -27,-42
+e m/e59 assembling-machine-1 -27,-40 recipe=copper-cable
+e m/e60 fast-inserter -28,-38
+e m/e61 fast-inserter -27,-38
+e m/e62 assembling-machine-1 -27,-36 recipe=electronic-circuit
+e m/e63 fast-inserter -28,-34 S
+e m/e64 long-handed-inserter -27,-34
+e m/e65 fast-inserter -24,-42
+e m/e66 assembling-machine-1 -24,-40 recipe=copper-cable
+e m/e67 fast-inserter -25,-38
+e m/e68 fast-inserter -24,-38
+e m/e69 assembling-machine-1 -24,-36 recipe=electronic-circuit
+e m/e70 fast-inserter -25,-34 S
+e m/e71 long-handed-inserter -24,-34
+e m/e72 fast-inserter -21,-42
+e m/e73 assembling-machine-1 -21,-40 recipe=copper-cable
+e m/e74 fast-inserter -22,-38
+e m/e75 fast-inserter -21,-38
+e m/e76 assembling-machine-1 -21,-36 recipe=electronic-circuit
+e m/e77 fast-inserter -22,-34 S
+e m/e78 long-handed-inserter -21,-34
+e m/e79 fast-inserter -18,-42
+e m/e80 assembling-machine-1 -18,-40 recipe=copper-cable
+e m/e81 fast-inserter -19,-38
+e m/e82 fast-inserter -18,-38
+e m/e83 assembling-machine-1 -18,-36 recipe=electronic-circuit
+e m/e84 fast-inserter -19,-34 S
+e m/e85 long-handed-inserter -18,-34
+e m/e86 fast-inserter -15,-42
+e m/e87 assembling-machine-1 -15,-40 recipe=copper-cable
+e m/e88 fast-inserter -16,-38
+e m/e89 fast-inserter -15,-38
+e m/e90 assembling-machine-1 -15,-36 recipe=electronic-circuit
+e m/e91 fast-inserter -16,-34 S
+e m/e92 long-handed-inserter -15,-34
+e m/e93 fast-inserter -12,-42
+e m/e94 assembling-machine-1 -12,-40 recipe=copper-cable
+e m/e95 fast-inserter -13,-38
+e m/e96 fast-inserter -12,-38
+e m/e97 assembling-machine-1 -12,-36 recipe=electronic-circuit
+e m/e98 fast-inserter -13,-34 S
+e m/e99 long-handed-inserter -12,-34
+e m/e100 splitter -43,-34 S
+e m/e101 transport-belt -42,-33 E
+e m/e102 transport-belt -41,-33 E
+e m/e103 transport-belt -40,-33 E
+e m/e104 transport-belt -39,-33 E
+e m/e105 transport-belt -38,-33 E
+e m/e106 transport-belt -37,-33 E
+e m/e107 transport-belt -36,-33 E
+e m/e108 transport-belt -35,-33 E
+e m/e109 transport-belt -34,-33 E
+e m/e110 transport-belt -33,-33 E
+e m/e111 transport-belt -32,-33 E
+e m/e112 transport-belt -31,-33 E
+e m/e113 transport-belt -30,-33 E
+e m/e114 transport-belt -29,-33 E
+e m/e115 transport-belt -28,-33 E
+e m/e116 transport-belt -27,-33 E
+e m/e117 transport-belt -26,-33 E
+e m/e118 transport-belt -25,-33 E
+e m/e119 transport-belt -24,-33 E
+e m/e120 transport-belt -23,-33 E
+e m/e121 transport-belt -22,-33 E
+e m/e122 transport-belt -21,-33 E
+e m/e123 transport-belt -20,-33 E
+e m/e124 transport-belt -19,-33 E
+e m/e125 transport-belt -18,-33 E
+e m/e126 transport-belt -17,-33 E
+e m/e127 transport-belt -16,-33 E
+e m/e128 transport-belt -15,-33 E
+e m/e129 transport-belt -14,-33 E
+e m/e130 transport-belt -13,-33 E
+e m/e131 transport-belt -12,-33 E
+e m/e132 transport-belt -11,-33 E
+e m/e133 transport-belt -11,-32 W
+e m/e134 transport-belt -12,-32 W
+e m/e135 transport-belt -13,-32 W
+e m/e136 transport-belt -14,-32 W
+e m/e137 transport-belt -15,-32 W
+e m/e138 transport-belt -16,-32 W
+e m/e139 transport-belt -17,-32 W
+e m/e140 transport-belt -18,-32 W
+e m/e141 transport-belt -19,-32 W
+e m/e142 transport-belt -20,-32 W
+e m/e143 transport-belt -21,-32 W
+e m/e144 transport-belt -22,-32 W
+e m/e145 transport-belt -23,-32 W
+e m/e146 transport-belt -24,-32 W
+e m/e147 transport-belt -25,-32 W
+e m/e148 transport-belt -26,-32 W
+e m/e149 transport-belt -27,-32 W
+e m/e150 transport-belt -28,-32 W
+e m/e151 transport-belt -29,-32 W
+e m/e152 transport-belt -30,-32 W
+e m/e153 transport-belt -31,-32 W
+e m/e154 transport-belt -32,-32 W
+e m/e155 transport-belt -33,-32 W
+e m/e156 transport-belt -34,-32 W
+e m/e157 transport-belt -35,-32 W
+e m/e158 transport-belt -36,-32 W
+e m/e159 transport-belt -37,-32 W
+e m/e160 transport-belt -38,-32 W
+e m/e161 transport-belt -39,-32 W
+e m/e162 transport-belt -40,-32 W
+e m/e163 transport-belt -41,-32 W
+e m/e164 underground-belt -42,-32 W ug=in
+e m/e165 underground-belt -47,-32 W ug=out
+e m/e166 transport-belt -48,-32 W
+e m/e167 transport-belt -49,-32 S
+e m/e168 medium-electric-pole -7,-45
