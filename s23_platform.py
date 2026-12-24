@@ -56,5 +56,21 @@ def war_pods():
 def plain_pods():
     """what the pods with plain chests get, asked anew"""
     feed(30,12,{"explosives":200,"iron-plate":500,"steel-plate":50,"firearm-magazine":100,"copper-plate":100,"electronic-circuit":10}); feed(39,12,{"steel-plate":20,"processing-unit":10,"electric-engine-unit":16,"low-density-structure":20,"explosives":120,"rocket":60})
+def rocket_with(items):
+    """the spider's robots load the ready rocket {item: count} (a slot for every stack) and it goes up"""
+    L, slot = [], 0
+    go((-104, 170)); T = trunk(); mods = []
+    for k, n in items.items():
+        n = min(n, T.get(k, 0)); z = int(lua(f"P(prototypes.item['{k}'].stack_size)")); at = []
+        while n > 0: at.append(f"{{inventory=defines.inventory.rocket_silo_rocket,stack={slot},count={min(n, z)}}}"); n -= z; slot += 1
+        if at: mods.append(f"{{id={{name='{k}'}},items={{in_inventory={{{','.join(at)}}}}}}}")
+    lua("local e=S.find_entities_filtered{name='rocket-silo'}[1] S.create_entity{name='item-request-proxy',position=e.position,force=F,target=e,modules={" + ",".join(mods) + "}}")
+    for i in range(6):
+        run(600)
+        if int(lua("local e=S.find_entities_filtered{name='rocket-silo'}[1] P(S.count_entities_filtered{name='item-request-proxy',position=e.position,radius=2})")) == 0: break
+    q = silo(); r = launch(); print("  rocket", q["cargo"], q["parts"], r); return r
+def space_labs(each=8):
+    """called as time goes by: space packs to the labs"""
+    return feed_labs("space-science-pack", each)
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)
