@@ -1,0 +1,92 @@
+"""Fulgora: the works on the vault island. python challenge/fulgora.py writes out/f_*.fkp"""
+from lib import *
+import sys
+from collections import Counter
+F = World('fulgora.txt'); A2 = 'assembling-machine-2'; ORE = dict(F.ore); F.ore = {}
+OX, OY = -55, -104
+def hand(g, x, y, d, name='inserter', **a): return F.add(g, name, x, y, d, **a)
+def ing(r): return filt(*[i['name'] for i in CAT.recipe(r)['ingredients'] if i['type'] == 'item'][:5])
+def ask(g, x, y, **r): F.add(g, 'requester-chest', x, y, **reqs(**r))
+def give(g, x, y): F.add(g, 'passive-provider-chest', x, y)
+def pipe(g, *cs):
+    for a, b in zip(cs, cs[1:]):
+        (x0, y0), (x1, y1) = a, b
+        for x in range(min(x0, x1), max(x0, x1) + 1):
+            for y in range(min(y0, y1), max(y0, y1) + 1):
+                if F.at(OX + x, OY + y) is None: F.add(g, 'pipe', OX + x, OY + y)
+def ug(g, x0, y0, x1, y1, a, b): F.add(g, 'pipe-to-ground', OX + x0, OY + y0, a); F.add(g, 'pipe-to-ground', OX + x1, OY + y1, b)
+F.poles_first = True
+# ---- ports, pad, stores
+g = 'f_base'; F.add(g, 'medium-electric-pole', -42, -101)
+F.add(g, 'roboport', -46, -112); F.add(g, 'roboport', -46, -88); F.add(g, 'cargo-landing-pad', -36, -104)
+for k in range(5): F.add(g, 'storage-chest', -48 + k, -99); F.add(g, 'storage-chest', -48 + k, -98)
+ask(g, -43, -112, construction_robot=20); hand(g, -44, -112, 'E')
+# ---- the maker's corner: rods, recyclers, accumulators, EM plants round one chest
+g = 'f_mall'; MX, MY = -28, -118
+ask(g, MX, MY, steel_plate=100, iron_gear_wheel=80, processing_unit=60, concrete=40, refined_concrete=60, copper_cable=60, stone_brick=20, holmium_plate=160, battery=20, iron_plate=20)
+for d, r, n in (('W', 'lightning-rod', 24), ('E', 'accumulator', 100), ('S', 'recycler', 2)):
+    dx, dy = D[d]; hand(g, MX + dx, MY + dy, OPP[d], **ing(r)); F.add(g, A2, MX + 3 * dx, MY + 3 * dy, recipe=r)
+    hand(g, MX + 5 * dx, MY + 5 * dy, OPP[d], **limit(r, n)); give(g, MX + 6 * dx, MY + 6 * dy)
+g = 'f_empmaker'; hand(g, MX, MY - 1, 'S', **ing('electromagnetic-plant')); F.add(g, A2, MX, MY - 3, recipe='electromagnetic-plant'); hand(g, MX, MY - 5, 'S', **limit('electromagnetic-plant', 1)); give(g, MX, MY - 6)
+# ---- recyclers: robots bring scrap, what comes out goes to the stores
+def rec(i, x, y): g = f'f_rec{i}'; F.add(g, 'recycler', x, y, 'N'); ask(g, x - 1, y + 3, scrap=300); hand(g, x - 1, y + 2, 'S', 'fast-inserter'); F.add(g, 'active-provider-chest', x - 1, y - 3); return g
+RECS = [rec(i + 1, -47 + 3 * i, -120) for i in range(5)]
+# ---- the fluids: heavy oil at the row OY, solution down x+2, electrolyte down x-3, water down x-9
+g = 'f_sol'
+F.add(g, 'chemical-plant', OX + 3, OY - 14, 'N', recipe='ice-melting'); ask(g, OX + 6, OY - 14, ice=50); hand(g, OX + 5, OY - 14, 'E')
+F.add(g, 'chemical-plant', OX + 3, OY - 6, 'N', recipe='holmium-solution'); ask(g, OX + 6, OY - 6, holmium_ore=50, stone=30); hand(g, OX + 5, OY - 6, 'E')
+pipe(g, (2, -12), (2, -8)); pipe(g, (2, -4), (2, 7)); pipe(g, (2, 1), (7, 1))
+F.add(g, A2, OX + 7, OY + 3, recipe='holmium-plate'); hand(g, OX + 9, OY + 3, 'W', **limit('holmium-plate', 600)); give(g, OX + 10, OY + 3)
+g = 'f_oil'
+PX = max(x for x in range(-90, -60) if all((q, OY) in F.block for q in range(-90, x + 1)))      # the last cell of oil on the row
+F.add(g, 'offshore-pump', PX + 1, OY, 'W')
+pipe(g, (PX + 2 - OX, 0), (-12, 0)); ug(g, -11, 0, -8, 0, 'W', 'E'); pipe(g, (-7, 0), (-3, 0)); pipe(g, (-7, 0), (-7, 18))
+pipe(g, (2, -10), (-9, -10), (-9, 18))
+F.add(g, 'chemical-plant', OX - 8, OY + 20, 'N', recipe='heavy-oil-cracking'); pipe(g, (-9, 22), (-9, 24), (-3, 24))
+g = 'f_el'; EL = F.add(g, 'electromagnetic-plant', OX, OY, recipe='electrolyte'); hand(g, OX, OY - 3, 'N'); ask(g, OX, OY - 4, stone=30)
+pipe(g, (0, 2), (0, 3), (-3, 3), (-3, 16))
+def two(g, cy, r, n, **rq):
+    F.add(g, 'electromagnetic-plant', OX, OY + cy, recipe=r); ask(g, OX - 1, OY + cy + 3, **rq); hand(g, OX - 1, OY + cy + 2, 'S', 'fast-inserter', **ing(r)); hand(g, OX + 1, OY + cy + 2, 'N', 'fast-inserter', **limit(r, n)); give(g, OX + 1, OY + cy + 3)
+two('f_pk', 8, 'electromagnetic-science-pack', 3000, supercapacitor=20, accumulator=20)
+two('f_sp', 16, 'supercapacitor', 100, battery=20, electronic_circuit=80, holmium_plate=40, superconductor=40)
+two('f_sc', 24, 'superconductor', 200, copper_plate=40, plastic_bar=40, holmium_plate=40)
+# ---- power: accumulators, rods, a few panels to start with
+g = 'f_acc'; n = 0
+for y in range(-96, -78, 2):
+    for x in (-39, -37, -34, -32, -29, -27):
+        if n < 100:
+            try: F.add(g, 'accumulator', x, y); n += 1
+            except Clash: pass
+print('accumulators', n)
+g = 'f_rods'; n = 0
+for x, y in ((-68, -112), (-52, -128), (-40, -128), (-28, -126), (-26, -110), (-26, -98), (-26, -78), (-41, -79), (-52, -76), (-64, -84), (-69, -96), (-50, -104), (-44, -106), (-62, -118), (-42, -92), (-36, -114)):
+    for q in ((0, 0), (1, 0), (0, 1), (1, 1), (-1, 0), (2, 2)):
+        try: F.add(g, 'lightning-rod', x + q[0], y + q[1]); n += 1; break
+        except Clash: pass
+print('rods', n)
+g = 'f_sun'; n = 0
+for y in (-77, -74):
+    for x in range(-54, -30, 3):
+        try: F.add(g, 'solar-panel', x, y); n += 1
+        except Clash: pass
+print('panels', n)
+# ---- drills where the most scrap lies under them
+best = []
+for x in range(-70, -26):
+    for y in range(-133, -74):
+        a = sum(1 for i in range(-2, 3) for j in range(-2, 3) if ORE.get((x + i, y + j)) == 'scrap'); best.append((-a, x, y))
+best.sort(); k = 0; F.poles_first = False
+for a, x, y in best:
+    if k >= 12 or a > -4: break
+    for d in 'SNEW':
+        dx, dy = D[d]; c = (x + 2 * dx, y + 2 * dy)
+        if c in F.occ or c in F.block: continue
+        try: F.add(f'f_drill{k + 1}', 'electric-mining-drill', x, y, d)
+        except Clash: break
+        give(f'f_drill{k + 1}', *c); k += 1; print('drill', x, y, d, -a); break
+GR = ['f_base', 'f_mall', 'f_empmaker'] + RECS + ['f_sol', 'f_oil', 'f_el', 'f_pk', 'f_sp', 'f_sc', 'f_acc', 'f_rods', 'f_sun'] + [f'f_drill{i + 1}' for i in range(k)]
+for g in GR: F.autopole(g); 
+for g in GR: F.connect(g)
+for g in GR: F.write(g); u = F.unpowered(g); print(g, dict(Counter(F.ents[e]['name'] for e in F.groups[g])), 'UNPOWERED ' + str(u) if u else '')
+print('nets', [len(v) for v in F.nets().values()])
+if len(sys.argv) > 1: F.draw(*map(int, sys.argv[1].split(',')))

@@ -1,0 +1,28 @@
+fkp 3 f_rec4
+w 0 copper f_base/1 f_base/310
+w 0 copper f_base/1 f_base/311
+w 0 copper f_base/310 f_mall/312
+w 0 copper f_base/310 f_rec1/317
+w 0 copper f_mall/312 f_mall/314
+w 0 copper f_mall/312 f_mall/313
+w 0 copper f_mall/312 f_rec1/317
+w 0 copper f_mall/312 f_rec4/318
+w 0 copper f_mall/313 f_mall/314
+w 0 copper f_mall/313 f_rec4/318
+w 0 copper f_mall/314 f_mall/315
+w 0 copper f_empmaker/316 f_mall/314
+w 0 copper f_empmaker/316 f_mall/315
+e f_base/1 medium-electric-pole -42,-101
+e f_base/310 medium-electric-pole -44,-109
+e f_base/311 medium-electric-pole -42,-93
+e f_mall/312 medium-electric-pole -37,-114
+e f_mall/313 medium-electric-pole -36,-115
+e f_mall/314 medium-electric-pole -30,-115
+e f_mall/315 medium-electric-pole -26,-115
+e f_empmaker/316 medium-electric-pole -26,-120
+e f_rec1/317 medium-electric-pole -45,-116
+e f_rec4/46 recycler -38,-120
+e f_rec4/47 requester-chest -39,-117 request_filters='{"sections":[{"filters":[{"comparator":"=","count":300,"index":1,"name":"scrap","quality":"normal"}],"index":1}]}'
+e f_rec4/48 fast-inserter -39,-118 S
+e f_rec4/49 active-provider-chest -39,-123
+e f_rec4/318 medium-electric-pole -36,-116

@@ -1,0 +1,5 @@
+fkp 3 f_rec2
+e f_rec2/38 recycler -44,-120
+e f_rec2/39 requester-chest -45,-117 request_filters='{"sections":[{"filters":[{"comparator":"=","count":300,"index":1,"name":"scrap","quality":"normal"}],"index":1}]}'
+e f_rec2/40 fast-inserter -45,-118 S
+e f_rec2/41 active-provider-chest -45,-123

@@ -1,0 +1,56 @@
+fkp 3 f_sc
+w 0 copper f_base/1 f_base/310
+w 0 copper f_base/1 f_sol/319
+w 0 copper f_base/1 f_base/311
+w 0 copper f_base/310 f_sol/320
+w 0 copper f_base/310 f_mall/312
+w 0 copper f_base/310 f_sol/319
+w 0 copper f_base/310 f_rec1/317
+w 0 copper f_base/311 f_oil/322
+w 0 copper f_mall/312 f_mall/314
+w 0 copper f_mall/312 f_mall/313
+w 0 copper f_mall/312 f_rec1/317
+w 0 copper f_mall/312 f_rec4/318
+w 0 copper f_mall/313 f_mall/314
+w 0 copper f_mall/313 f_rec4/318
+w 0 copper f_mall/314 f_mall/315
+w 0 copper f_empmaker/316 f_mall/314
+w 0 copper f_empmaker/316 f_mall/315
+w 0 copper f_rec1/317 f_sol/320
+w 0 copper f_rec1/317 f_sol/321
+w 0 copper f_sol/320 f_sol/321
+w 0 copper f_oil/322 f_sp/327
+w 0 copper f_oil/322 f_pk/326
+w 0 copper f_oil/322 f_oil/323
+w 0 copper f_oil/323 f_sc/328
+w 0 copper f_oil/323 f_oil/324
+w 0 copper f_oil/323 f_pk/326
+w 0 copper f_el/325 f_sol/320
+w 0 copper f_el/325 f_sol/321
+w 0 copper f_pk/326 f_sp/327
+w 0 copper f_sc/328 f_sp/327
+e f_base/1 medium-electric-pole -42,-101
+e f_base/310 medium-electric-pole -44,-109
+e f_base/311 medium-electric-pole -42,-93
+e f_mall/312 medium-electric-pole -37,-114
+e f_mall/313 medium-electric-pole -36,-115
+e f_mall/314 medium-electric-pole -30,-115
+e f_mall/315 medium-electric-pole -26,-115
+e f_empmaker/316 medium-electric-pole -26,-120
+e f_rec1/317 medium-electric-pole -45,-116
+e f_rec4/318 medium-electric-pole -36,-116
+e f_sol/319 medium-electric-pole -44,-101
+e f_sol/320 medium-electric-pole -48,-116
+e f_sol/321 medium-electric-pole -49,-113
+e f_oil/322 medium-electric-pole -50,-90
+e f_oil/323 medium-electric-pole -58,-87
+e f_oil/324 medium-electric-pole -59,-88
+e f_el/325 medium-electric-pole -52,-108
+e f_pk/326 medium-electric-pole -53,-92
+e f_sp/327 medium-electric-pole -51,-89
+e f_sc/197 electromagnetic-plant -55,-80 recipe=superconductor
+e f_sc/198 requester-chest -56,-77 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"holmium-plate","quality":"normal"}],"index":1}]}'
+e f_sc/199 fast-inserter -56,-78 S filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","index":2,"name":"plastic-bar","quality":"normal"},{"comparator":"=","index":3,"name":"holmium-plate","quality":"normal"}]' use_filters=true
+e f_sc/200 fast-inserter -54,-78 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"superconductor","type":"item"}}'
+e f_sc/201 passive-provider-chest -54,-77
+e f_sc/328 medium-electric-pole -53,-81

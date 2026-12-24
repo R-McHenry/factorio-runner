@@ -1,0 +1,121 @@
+fkp 3 f_acc
+w 0 copper f_base/1 f_base/310
+w 0 copper f_base/1 f_sol/319
+w 0 copper f_base/1 f_base/311
+w 0 copper f_base/310 f_sol/320
+w 0 copper f_base/310 f_mall/312
+w 0 copper f_base/310 f_sol/319
+w 0 copper f_base/310 f_rec1/317
+w 0 copper f_base/311 f_oil/322
+w 0 copper f_mall/312 f_mall/314
+w 0 copper f_mall/312 f_mall/313
+w 0 copper f_mall/312 f_rec1/317
+w 0 copper f_mall/312 f_rec4/318
+w 0 copper f_mall/313 f_mall/314
+w 0 copper f_mall/313 f_rec4/318
+w 0 copper f_mall/314 f_mall/315
+w 0 copper f_empmaker/316 f_mall/314
+w 0 copper f_empmaker/316 f_mall/315
+w 0 copper f_rec1/317 f_sol/320
+w 0 copper f_rec1/317 f_sol/321
+w 0 copper f_sol/320 f_sol/321
+w 0 copper f_oil/322 f_sp/327
+w 0 copper f_oil/322 f_pk/326
+w 0 copper f_oil/322 f_oil/323
+w 0 copper f_oil/323 f_sc/328
+w 0 copper f_oil/323 f_oil/324
+w 0 copper f_oil/323 f_pk/326
+w 0 copper f_el/325 f_sol/320
+w 0 copper f_el/325 f_sol/321
+w 0 copper f_pk/326 f_sp/327
+w 0 copper f_sc/328 f_sp/327
+w 0 copper f_acc/329 f_acc/331
+w 0 copper f_acc/329 f_acc/330
+w 0 copper f_acc/329 f_base/311
+w 0 copper f_acc/329 f_acc/332
+w 0 copper f_acc/329 f_acc/333
+w 0 copper f_acc/330 f_acc/331
+w 0 copper f_acc/331 f_acc/334
+w 0 copper f_acc/331 f_acc/332
+w 0 copper f_acc/332 f_acc/334
+w 0 copper f_acc/333 f_base/311
+e f_base/1 medium-electric-pole -42,-101
+e f_base/310 medium-electric-pole -44,-109
+e f_base/311 medium-electric-pole -42,-93
+e f_mall/312 medium-electric-pole -37,-114
+e f_mall/313 medium-electric-pole -36,-115
+e f_mall/314 medium-electric-pole -30,-115
+e f_mall/315 medium-electric-pole -26,-115
+e f_empmaker/316 medium-electric-pole -26,-120
+e f_rec1/317 medium-electric-pole -45,-116
+e f_rec4/318 medium-electric-pole -36,-116
+e f_sol/319 medium-electric-pole -44,-101
+e f_sol/320 medium-electric-pole -48,-116
+e f_sol/321 medium-electric-pole -49,-113
+e f_oil/322 medium-electric-pole -50,-90
+e f_oil/323 medium-electric-pole -58,-87
+e f_oil/324 medium-electric-pole -59,-88
+e f_el/325 medium-electric-pole -52,-108
+e f_pk/326 medium-electric-pole -53,-92
+e f_sp/327 medium-electric-pole -51,-89
+e f_sc/328 medium-electric-pole -53,-81
+e f_acc/202 accumulator -39,-96
+e f_acc/203 accumulator -37,-96
+e f_acc/204 accumulator -34,-96
+e f_acc/205 accumulator -32,-96
+e f_acc/206 accumulator -29,-96
+e f_acc/207 accumulator -27,-96
+e f_acc/208 accumulator -39,-94
+e f_acc/209 accumulator -37,-94
+e f_acc/210 accumulator -34,-94
+e f_acc/211 accumulator -32,-94
+e f_acc/212 accumulator -29,-94
+e f_acc/213 accumulator -27,-94
+e f_acc/214 accumulator -39,-92
+e f_acc/215 accumulator -37,-92
+e f_acc/216 accumulator -34,-92
+e f_acc/217 accumulator -32,-92
+e f_acc/218 accumulator -29,-92
+e f_acc/219 accumulator -27,-92
+e f_acc/220 accumulator -39,-90
+e f_acc/221 accumulator -37,-90
+e f_acc/222 accumulator -34,-90
+e f_acc/223 accumulator -32,-90
+e f_acc/224 accumulator -29,-90
+e f_acc/225 accumulator -27,-90
+e f_acc/226 accumulator -39,-88
+e f_acc/227 accumulator -37,-88
+e f_acc/228 accumulator -34,-88
+e f_acc/229 accumulator -32,-88
+e f_acc/230 accumulator -29,-88
+e f_acc/231 accumulator -27,-88
+e f_acc/232 accumulator -39,-86
+e f_acc/233 accumulator -37,-86
+e f_acc/234 accumulator -34,-86
+e f_acc/235 accumulator -32,-86
+e f_acc/236 accumulator -29,-86
+e f_acc/237 accumulator -27,-86
+e f_acc/238 accumulator -39,-84
+e f_acc/239 accumulator -37,-84
+e f_acc/240 accumulator -34,-84
+e f_acc/241 accumulator -32,-84
+e f_acc/242 accumulator -29,-84
+e f_acc/243 accumulator -27,-84
+e f_acc/244 accumulator -39,-82
+e f_acc/245 accumulator -37,-82
+e f_acc/246 accumulator -34,-82
+e f_acc/247 accumulator -32,-82
+e f_acc/248 accumulator -29,-82
+e f_acc/249 accumulator -27,-82
+e f_acc/250 accumulator -39,-80
+e f_acc/251 accumulator -37,-80
+e f_acc/252 accumulator -34,-80
+e f_acc/253 accumulator -32,-80
+e f_acc/254 accumulator -29,-80
+e f_acc/255 accumulator -27,-80
+e f_acc/329 medium-electric-pole -36,-88
+e f_acc/330 medium-electric-pole -31,-93
+e f_acc/331 medium-electric-pole -31,-84
+e f_acc/332 medium-electric-pole -36,-84
+e f_acc/333 medium-electric-pole -41,-93
+e f_acc/334 medium-electric-pole -31,-85

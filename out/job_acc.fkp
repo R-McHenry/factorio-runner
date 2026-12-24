@@ -1,0 +1,4 @@
+fkp 3 job_acc
+e j1 inserter 34,-4 W use_filters=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","index":2,"name":"battery","quality":"normal"}]'
+e j3 assembling-machine-2 36,-4 recipe=accumulator
+e j5 inserter 38,-4 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"accumulator","type":"item"}}'

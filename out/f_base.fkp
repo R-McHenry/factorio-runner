@@ -1,0 +1,21 @@
+fkp 3 f_base
+w 0 copper f_base/1 f_base/310
+w 0 copper f_base/1 f_base/311
+e f_base/1 medium-electric-pole -42,-101
+e f_base/2 roboport -46,-112
+e f_base/3 roboport -46,-88
+e f_base/4 cargo-landing-pad -36,-104
+e f_base/5 storage-chest -48,-99
+e f_base/6 storage-chest -48,-98
+e f_base/7 storage-chest -47,-99
+e f_base/8 storage-chest -47,-98
+e f_base/9 storage-chest -46,-99
+e f_base/10 storage-chest -46,-98
+e f_base/11 storage-chest -45,-99
+e f_base/12 storage-chest -45,-98
+e f_base/13 storage-chest -44,-99
+e f_base/14 storage-chest -44,-98
+e f_base/15 requester-chest -43,-112 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"construction-robot","quality":"normal"}],"index":1}]}'
+e f_base/16 inserter -44,-112 E
+e f_base/310 medium-electric-pole -44,-109
+e f_base/311 medium-electric-pole -42,-93

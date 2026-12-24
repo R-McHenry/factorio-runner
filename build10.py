@@ -88,3 +88,5 @@ W.autopole(g); W.connect(g); trim(g)
 g = 'pipes2'
 cell(g, 96, -56, 'pipe', 'pipe', 1000, hnd='inserter', iron_plate=200)
 W.autopole(g); W.connect(g); trim(g)
+job('job_acc', R4, 'E', 'accumulator', 120, mach=A2); W.flush()
+job('job_act', R4, 'W', 'active-provider-chest', 10); W.flush()

@@ -1,0 +1,64 @@
+fkp 3 f_sol
+w 0 copper f_base/1 f_base/310
+w 0 copper f_base/1 f_sol/319
+w 0 copper f_base/1 f_base/311
+w 0 copper f_base/310 f_sol/320
+w 0 copper f_base/310 f_mall/312
+w 0 copper f_base/310 f_sol/319
+w 0 copper f_base/310 f_rec1/317
+w 0 copper f_mall/312 f_mall/314
+w 0 copper f_mall/312 f_mall/313
+w 0 copper f_mall/312 f_rec1/317
+w 0 copper f_mall/312 f_rec4/318
+w 0 copper f_mall/313 f_mall/314
+w 0 copper f_mall/313 f_rec4/318
+w 0 copper f_mall/314 f_mall/315
+w 0 copper f_empmaker/316 f_mall/314
+w 0 copper f_empmaker/316 f_mall/315
+w 0 copper f_rec1/317 f_sol/320
+w 0 copper f_rec1/317 f_sol/321
+w 0 copper f_sol/320 f_sol/321
+e f_base/1 medium-electric-pole -42,-101
+e f_base/310 medium-electric-pole -44,-109
+e f_base/311 medium-electric-pole -42,-93
+e f_mall/312 medium-electric-pole -37,-114
+e f_mall/313 medium-electric-pole -36,-115
+e f_mall/314 medium-electric-pole -30,-115
+e f_mall/315 medium-electric-pole -26,-115
+e f_empmaker/316 medium-electric-pole -26,-120
+e f_rec1/317 medium-electric-pole -45,-116
+e f_rec4/318 medium-electric-pole -36,-116
+e f_sol/54 chemical-plant -52,-118 recipe=ice-melting
+e f_sol/55 requester-chest -49,-118 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"ice","quality":"normal"}],"index":1}]}'
+e f_sol/56 inserter -50,-118 E
+e f_sol/57 chemical-plant -52,-110 recipe=holmium-solution
+e f_sol/58 requester-chest -49,-110 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"holmium-ore","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"stone","quality":"normal"}],"index":1}]}'
+e f_sol/59 inserter -50,-110 E
+e f_sol/60 pipe -53,-116
+e f_sol/61 pipe -53,-115
+e f_sol/62 pipe -53,-114
+e f_sol/63 pipe -53,-113
+e f_sol/64 pipe -53,-112
+e f_sol/65 pipe -53,-108
+e f_sol/66 pipe -53,-107
+e f_sol/67 pipe -53,-106
+e f_sol/68 pipe -53,-105
+e f_sol/69 pipe -53,-104
+e f_sol/70 pipe -53,-103
+e f_sol/71 pipe -53,-102
+e f_sol/72 pipe -53,-101
+e f_sol/73 pipe -53,-100
+e f_sol/74 pipe -53,-99
+e f_sol/75 pipe -53,-98
+e f_sol/76 pipe -53,-97
+e f_sol/77 pipe -52,-103
+e f_sol/78 pipe -51,-103
+e f_sol/79 pipe -50,-103
+e f_sol/80 pipe -49,-103
+e f_sol/81 pipe -48,-103
+e f_sol/82 assembling-machine-2 -48,-101 recipe=holmium-plate
+e f_sol/83 inserter -46,-101 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"holmium-plate","type":"item"}}'
+e f_sol/84 passive-provider-chest -45,-101
+e f_sol/319 medium-electric-pole -44,-101
+e f_sol/320 medium-electric-pole -48,-116
+e f_sol/321 medium-electric-pole -49,-113

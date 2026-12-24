@@ -1,0 +1,4 @@
+-- ground of Fulgora as text: a=X0,Y0,X1,Y1 ; # deep oil, ~ shallow, s scrap, R ruin, / cliff
+local s=game.surfaces.fulgora local x0,y0,x1,y1=ARGS.kv.a:match('(-?%d+),(-?%d+),(-?%d+),(-?%d+)') local M={}
+for _,e in pairs(s.find_entities_filtered{area={{x0,y0},{x1+1,y1+1}}}) do local c=e.type=='resource' and 's' or e.type=='cliff' and '/' or e.name:find('vault') and 'V' or (e.name:find('ruin') or e.name:find('rock')) and 'R' if c then local b=e.bounding_box for x=math.floor(b.left_top.x+.1),math.ceil(b.right_bottom.x-.1)-1 do for y=math.floor(b.left_top.y+.1),math.ceil(b.right_bottom.y-.1)-1 do local k=x..','..y if c~='s' or not M[k] then M[k]=c end end end end end
+for y=y0,y1 do local r='' for x=x0,x1 do local t=s.get_tile(x,y).name r=r..(M[x..','..y] or (t:find('deep') and '#' or t:find('oil') and '~' or '.')) end rcon.print(string.format('%5d ',y)..r) end
