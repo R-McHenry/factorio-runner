@@ -1,0 +1,5 @@
+-- ore patches near home: 32-cell squares with how much is there
+local s=game.surfaces.nauvis local o={} for _,n in pairs{"iron-ore","copper-ore","coal","stone","uranium-ore"} do local g={} for _,e in pairs(s.find_entities_filtered{name=n,area={{-260,-200},{260,260}}}) do local k=math.floor(e.position.x/32)*32 ..","..math.floor(e.position.y/32)*32 g[k]=(g[k] or 0)+e.amount end local t={} for k,v in pairs(g) do if v>5000 then t[#t+1]=k.."="..math.floor(v/1000).."k" end end table.sort(t) o[#o+1]=n..": "..table.concat(t," ") end
+local w={} for _,e in pairs(s.find_entities_filtered{name="crude-oil"}) do w[#w+1]=math.floor(e.position.x)..","..math.floor(e.position.y).."="..math.floor(e.amount/3000).."%" end o[#o+1]="oil "..table.concat(w," ")
+local d={} for _,e in pairs(s.find_entities_filtered{name="electric-mining-drill"}) do local n=0 for _,r in pairs(s.find_entities_filtered{type="resource",area=e.mining_area}) do n=n+r.amount end d[#d+1]=math.floor(e.position.x)..","..math.floor(e.position.y).."="..math.floor(n/100)/10 .."k" end o[#o+1]="drills "..table.concat(d," ")
+rcon.print(table.concat(o,"\n"))

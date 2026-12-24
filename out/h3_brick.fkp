@@ -1,0 +1,5 @@
+fkp 3 h3_brick
+e a0 inserter 40,5 use_filters=true filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]'
+e a1 stone-furnace 40,7
+e a2 inserter 38,7 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"stone-brick","type":"item"}}'
+e a3 storage-chest 37,7

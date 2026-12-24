@@ -2,6 +2,7 @@
 local kv,F,s=ARGS.kv,game.forces.player,game.surfaces.nauvis local lo,to=tonumber(kv.min or 5),tonumber(kv.to or 10) local n=0 local item=kv.round or "firearm-magazine"
 local have=0 for _,w in pairs(F.logistic_networks.nauvis or {}) do have=have+w.get_item_count(item) end
 for _,e in pairs(s.find_entities_filtered{name="gun-turret",force=F}) do local i=e.get_inventory(1) local c=i.get_item_count()
-  if c<lo and have>0 and not e.item_request_proxy and not e.to_be_deconstructed() and (c==0 or i[1].name==item) then have=have-(to-c)
+  local item=c>0 and i[1].name or item
+  if c<lo and have>0 and not e.item_request_proxy and not e.to_be_deconstructed() then have=have-(to-c)
     s.create_entity{name="item-request-proxy",position=e.position,force=F,target=e,modules={{id={name=item},items={in_inventory={{inventory=1,stack=0,count=to-c}}}}}} n=n+1 end end
 rcon.print(n.." turrets ask for rounds; "..have.." left")

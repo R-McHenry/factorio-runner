@@ -1,0 +1,19 @@
+fkp 3 mil
+e a0 requester-chest 58,13 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"coal","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","count":10,"index":5,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":6,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":6,"index":7,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":6,"index":8,"name":"grenade","quality":"normal"},{"comparator":"=","count":12,"index":9,"name":"stone-wall","quality":"normal"}],"index":1}]}'
+e a1 medium-electric-pole 59,14
+e a2 inserter 59,13 W
+e a3 assembling-machine-1 61,13 recipe=military-science-pack
+e a4 inserter 63,13 W
+e a5 inserter 58,14
+e a6 assembling-machine-1 58,16 recipe=piercing-rounds-magazine
+e a7 inserter 60,16 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e a8 storage-chest 61,16
+e a9 inserter 57,13 E
+e a10 assembling-machine-1 55,13 recipe=grenade
+e a11 inserter 55,11 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"grenade","type":"item"}}'
+e a12 passive-provider-chest 55,10
+e a13 inserter 58,12 S
+e a14 assembling-machine-1 58,10 recipe=stone-wall
+e a15 inserter 56,10 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"stone-wall","type":"item"}}'
+e a16 medium-electric-pole 57,12
+e a17 medium-electric-pole 60,15

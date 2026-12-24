@@ -1,0 +1,5 @@
+fkp 3 coal_tap
+e a0 medium-electric-pole 51,56
+e a1 inserter 35,55 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"coal","type":"item"}}'
+e a2 storage-chest 35,54
+e a3 medium-electric-pole 38,52
