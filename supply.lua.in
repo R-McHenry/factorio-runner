@@ -15,19 +15,19 @@ if hub then local s=p.surface local left={} for _,i in pairs(hub.get_inventory(d
   for _,c in pairs(C) do local q={c[1]+0.5,c[2]+0.5} if s.get_tile(c[1],c[2]).name~="space-platform-foundation" then n=n+1 if open and s.count_entities_filtered{name="tile-ghost",position=q}==0 then s.create_entity{name="tile-ghost",inner_name="space-platform-foundation",position=q,force=F} end end
    for _,h in pairs(s.find_entities_filtered{name="entity-ghost",position=q}) do if not seen[h.unit_number or h.position.x..","..h.position.y] then seen[h.unit_number or h.position.x..","..h.position.y]=1 local it=h.ghost_prototype.items_to_place_this[1].name need[it]=(need[it] or 0)+1 end end end
   need["space-platform-foundation"]=(need["space-platform-foundation"] or 0)+n for i,c in pairs(KEEP[k] or {}) do need[i]=(need[i] or 0)+c end
-  local short="" local order={} for i in pairs(need) do order[#order+1]=i end table.sort(order,function(a,b) local fa,fb=a=="iron-plate" and 2 or a=="space-platform-foundation" and 1 or 0, b=="iron-plate" and 2 or b=="space-platform-foundation" and 1 or 0 if fa~=fb then return fa<fb end return a<b end)
-  for _,i in ipairs(order) do local c=need[i] local u=math.min(c,left[i] or 0) left[i]=(left[i] or 0)-u if c>u then short=short.." "..i:sub(1,12)..":"..(c-u) want(i,c-u) end end
-  if short~="" then say("stage"..k.." lacks"..short) if k<=#STG and i~="iron-plate" then open=false end end end
+  local short,blk="",false local order={} for i in pairs(need) do order[#order+1]=i end table.sort(order,function(a,b) local fa,fb=a=="iron-plate" and 2 or a=="space-platform-foundation" and 1 or 0, b=="iron-plate" and 2 or b=="space-platform-foundation" and 1 or 0 if fa~=fb then return fa<fb end return a<b end)
+  for _,i in ipairs(order) do local c=need[i] local u=math.min(c,left[i] or 0) left[i]=(left[i] or 0)-u if c>u then short=short.." "..i:sub(1,12)..":"..(c-u) if i~="iron-plate" then blk=true end want(i,c-u) end end
+  if short~="" then say("stage"..k.." lacks"..short) if blk then open=false end end end
  for _,q in ipairs(SPARE) do want(q[1],q[2]-(left[q[1]] or 0)) end
 else want("space-platform-starter-pack",1) end
 if e.rocket_silo_status~=defines.rocket_silo_status.rocket_ready then say("| rocket not ready, parts "..e.rocket_parts) return done() end
 for _,q in pairs(g.find_entities_filtered{name="item-request-proxy",position=e.position,radius=5}) do if q.proxy_target==e then say("| loading") return done() end end
 local v=e.get_inventory(I) local r,vw="",0 for _,c in pairs(v.get_contents()) do vw=vw+wt(c.name)*c.count r=r.." "..c.name.."="..c.count end
 if vw>0 then
- if not p then p=F.create_space_platform{name="lantern",planet="gleba",starter_pack="space-platform-starter-pack"} say("| platform created, launched "..tostring(e.launch_rocket{type=defines.cargo_destination.space_platform or defines.cargo_destination.station,space_platform=p,station=p.hub})) return done() end
+ if not p then local q=F.create_space_platform{name="lantern",planet="gleba",starter_pack="space-platform-starter-pack"} local ok=e.launch_rocket() if ok then q.apply_starter_pack() else q.destroy(1) end say("| starter pack launched "..tostring(ok)) return done() end
  if not hub then say("| the hub is on its way") return done() end
  say("| launched "..tostring(e.launch_rocket{type=defines.cargo_destination.station,station=hub}).." "..vw.."kg"..r) return done() end
-for _,s in pairs{g,hub and p.surface} do local n=s.count_entities_filtered{type="cargo-pod"} if n>0 then say("| "..n.." pod under way") return done() end end
+for _,s in pairs{g,hub and p.surface} do local n=0 for _,q in pairs(s.find_entities_filtered{type="cargo-pod"}) do if s~=g or (q.position.x-e.position.x)^2+(q.position.y-e.position.y)^2>64 then n=n+1 end end if n>0 then say("| "..n.." pod under way") return done() end end
 if p and not hub then say("| the hub is on its way") return done() end
 if w<(hub and tonumber(ARGS.kv.least or 600) or 1) then say("| too little to fly: "..w.."kg; ground lacks "..table.concat(lack," ")) return done() end
 local slot,plan,n=0,{},0 for k,c in pairs(load) do local z=prototypes.item[k].stack_size local L={} while c>0 and slot<#v do local a=math.min(z,c) L[#L+1]={inventory=I,stack=slot,count=a} c=c-a slot=slot+1 end if #L>0 then plan[#plan+1]={id={name=k},items={in_inventory=L}} n=n+1 end end

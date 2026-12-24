@@ -1,426 +1,606 @@
 from s9b
 game --file lua/unlock_bench.lua
 game --file lua/orbit_bench.lua
-[ # tending the platform
-  at +8m
-  at +1m
-  game --file lua/floora.lua
+[ # the platform's supply
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floora.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floora.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floora.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floora.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floora.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floora.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floora.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-  at +1m
-  game --file lua/floorb.lua
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+  at +30s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
   game --file lua/wireup.lua surface=platform-1
   game --file lua/collect.lua -3=carbonic+oxide 2=metallic
 ]
 [
-  at +7m
-  game --file lua/siloload.lua space-platform-starter-pack=1
-  at +50s
-  game --file platform.lua create name=lantern planet=gleba
-  game --file platform.lua launch name=lantern x=70 y=42
-  at +15s
+  at +12m
+  og: paste out/orbg.fkp @0,0 ghosts on platform-1
   oa: paste out/orba.fkp @0,0 ghosts on platform-1
-  at +20s
-  game --file lua/siloload.lua space-platform-foundation=37 inserter=7 medium-electric-pole=5 solar-panel=1
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +40s
-  game --file lua/wireup.lua surface=platform-1
-  at +1m
-  game --file lua/siloload.lua asteroid-collector=1 crusher=2 assembling-machine-2=1 solar-panel=1 medium-electric-pole=1 space-platform-foundation=12 iron-plate=400
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +1m30s
-  game --file lua/wireup.lua surface=platform-1
-  obb: paste out/orbb.fkp @0,0 ghosts on platform-1
-  at +1m
-  game --file lua/siloload.lua space-platform-foundation=50
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +1m30s
-  game --file lua/siloload.lua asteroid-collector=1 crusher=1 electric-furnace=1 assembling-machine-2=1 inserter=11 medium-electric-pole=2 solar-panel=1 gun-turret=4 space-platform-foundation=20
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +1m30s
-  game --file lua/wireup.lua surface=platform-1
-  at +1m
-  game --file lua/siloload.lua space-platform-foundation=50
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +1m30s
-  game --file lua/wireup.lua surface=platform-1
-  at +1m
-  game --file lua/siloload.lua space-platform-foundation=20 iron-plate=600
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +25s
-  game --file lua/rocket.lua name=lantern
-  at +1m30s
-  game --file lua/wireup.lua surface=platform-1
-  at +5m
+  ob: paste out/orbb.fkp @0,0 ghosts on platform-1
+  oc: paste out/orbc.fkp @0,0 ghosts on platform-1
+  at +10m
   game --file lua/orbit.lua map
   save p0
-  at +5m
+  at +10m
   game --file lua/orbit.lua
   save p1
-  at +5m
+  at +10m
   game --file lua/orbit.lua
   save p2
-  at +5m
+  at +10m
   game --file lua/orbit.lua map
   save p3
-  at +5m
+  at +10m
   game --file lua/orbit.lua
   save p4
-  at +5m
+  at +10m
   game --file lua/orbit.lua
   save p5
-  at +5m
+  at +10m
   game --file lua/orbit.lua map
   save p6
-  at +5m
+  at +10m
   game --file lua/orbit.lua
   save p7
 ]
@@ -545,5 +725,75 @@ game --file lua/orbit_bench.lua
   game --file lua/orbs.lua
   at +1m
   game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
+  at +1m
+  game --file lua/orbs.lua
 ]
-end +90m
+end +95m

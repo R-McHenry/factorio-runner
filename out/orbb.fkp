@@ -7,17 +7,4 @@ e orbb4 inserter 4,2 E
 e orbb5 electric-furnace -3,6
 e orbb6 inserter -4,4 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]'
 e orbb7 inserter -3,4 S
-e orbb8 assembling-machine-2 -7,1 recipe=firearm-magazine
-e orbb9 inserter -5,0 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
-e orbb10 inserter -5,1 W
-e orbb11 gun-turret 6,4
-e orbb12 inserter 4,3 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
-e orbb13 gun-turret -6,4
-e orbb14 inserter -5,3 E use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
-e orbb15 gun-turret 0,-6
-e orbb16 inserter 0,-5 S use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
-e orbb17 gun-turret 1,6
-e orbb18 inserter 1,4 use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
-e orbb19 solar-panel 6,6
-e orbb20 medium-electric-pole 4,4
-e orbb21 medium-electric-pole -5,2
+e orbb8 solar-panel 6,7

@@ -1,0 +1,18 @@
+fkp 3 orbg
+e orbg0 assembling-machine-2 -7,1 recipe=firearm-magazine
+e orbg1 inserter -5,0 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
+e orbg2 inserter -5,1 W
+e orbg3 gun-turret 6,4
+e orbg4 inserter 4,3 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
+e orbg5 gun-turret -6,4
+e orbg6 inserter -5,3 E use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
+e orbg7 gun-turret 0,-6
+e orbg8 inserter 0,-5 S use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
+e orbg9 gun-turret 1,6
+e orbg10 inserter 1,4 use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
+e orbg11 solar-panel -6,7
+e orbg12 medium-electric-pole -5,2
+e orbg13 medium-electric-pole -2,4
+e orbg14 medium-electric-pole 4,4
+e orbg15 medium-electric-pole -1,-5
+e orbg16 medium-electric-pole -5,-1

@@ -1903,4 +1903,12 @@ on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
   at +1200s
   game --file lua/pulse.lua
 ]
-end +480m
+[
+  at +130m
+  save t1
+  at +50m
+  save t2
+  at +50m
+  save t3
+]
+end +240m

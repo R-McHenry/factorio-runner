@@ -11,10 +11,5 @@ e orba8 assembling-machine-2 -7,-3 recipe=space-science-pack
 e orba9 inserter -5,-3 E use_filters=true filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="},{"index":2,"name":"carbon","quality":"normal","comparator":"="},{"index":3,"name":"iron-plate","quality":"normal","comparator":"="}]'
 e orba10 inserter -5,-2 W
 e orba11 solar-panel 3,6
-e orba12 solar-panel -6,6
-e orba13 medium-electric-pole -1,-5
-e orba14 medium-electric-pole 4,0
-e orba15 medium-electric-pole -5,-1
-e orba16 medium-electric-pole -2,4
-e orba17 medium-electric-pole 3,4
-e orba18 medium-electric-pole 4,-5
+e orba12 medium-electric-pole 4,0
+e orba13 medium-electric-pole 4,-5
