@@ -8,3 +8,9 @@
 - On a platform the hub never lays a floor cell that would close off a hole, and says nothing: the ghosts just stay. The floor has to be solid; `sushi.floor_lua` fills the holes. SPEC K26 says a paste puts foundation under what it occupies; it does not mention holes.
 - `fk game --file` with a first word that is a negative number (`-40,60`) loses it; a dummy word first helps.
 - A new planner folder plays for the force `lab`: a platform of the player's force never builds what is pasted. Copying `planner/world.json` from the run's folder puts it right.
+
+- **`when alert ...` in a repeat costs real time.** `repeat 1m when alert no-research` reads the whole base through Lua every game minute (the
+  play says "read through Lua, not from its memory"). With 9,000 entities that took about eight seconds each, and the game ran at 6x instead of
+  19x. A plan cannot see this; `game.tick` measured over ten seconds showed it, exactly one game minute each time. I use `when time > 1m` and longer repeats.
+- A platform's or planet's ghost over a cliff stays "none stand" in `fk alerts`: five pieces on Fulgora never got built and no alert said why.
+- `cargo-landing-pad` snaps to an even grid. A layout with an odd centre is accepted by the paste and lands one cell off, on top of its neighbour.
