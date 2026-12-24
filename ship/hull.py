@@ -5,10 +5,13 @@ N, E, S, W = 0, 4, 8, 12; NE, SE, SW, NW = 2, 6, 10, 14
 STEP = {N: (0, -1), E: (1, 0), S: (0, 1), W: (-1, 0)}; BACK = {N: S, S: N, E: W, W: E}
 SIZE = {"railgun-turret": (3, 5), "rocket-turret": (3, 3), "gun-turret": (2, 2), "laser-turret": (2, 2), "substation": (2, 2), "medium-electric-pole": (1, 1), "thruster": (4, 5), "cargo-bay": (4, 4), "beacon": (3, 3),
         "foundry": (5, 5), "cryogenic-plant": (5, 5), "chemical-plant": (3, 3), "assembling-machine-3": (3, 3), "crusher": (2, 3), "asteroid-collector": (3, 3), "fusion-reactor": (6, 6), "fusion-generator": (3, 5),
-        "storage-tank": (3, 3), "turbo-splitter": (2, 1), "pump": (1, 2), "electromagnetic-plant": (4, 4), "accumulator": (2, 2), "solar-panel": (3, 3), "nuclear-reactor": (5, 5)}
+        "storage-tank": (3, 3), "turbo-splitter": (2, 1), "pump": (1, 2), "electromagnetic-plant": (4, 4), "accumulator": (2, 2), "solar-panel": (3, 3), "nuclear-reactor": (5, 5), "rocket-silo": (9, 9), "roboport": (4, 4)}
 MODS = {"beacon": 1}
 class Hull:
-    def __init__(s, name): s.name, s.ents, s.cell, s.tiles, s.hole = name, [], {}, set(), set(); s.block(-4, -4, 8, 8, "hub"); s.net = {}; s.open = {}; s.port = {}; s.spans = {}; s.legs = {}
+    def __init__(s, name, hub=True):
+        s.name, s.ents, s.cell, s.tiles, s.hole = name, [], {}, set(), set()
+        if hub: s.block(-4, -4, 8, 8, "hub")
+        s.net = {}; s.open = {}; s.port = {}; s.spans = {}; s.legs = {}
     def block(s, x, y, w, h, what, floor=True):
         for i in range(x, x + w):
             for j in range(y, y + h):
@@ -16,7 +19,7 @@ class Hull:
                 if (i, j) in s.hole: raise SystemExit(f"{s.name}: {what} at {x},{y} on the hole {i},{j}")
                 s.cell[i, j] = what
                 if floor: s.tiles.add((i, j))
-    def put(s, name, x, y, d=N, q="legendary", mods=None, **k):
+    def put(s, name, x, y, d=N, q="legendary", mods=None, fuel=None, **k):
         """name at its top left cell; the size turns with d. k: blueprint fields as they are"""
         w, h = SIZE.get(name, (1, 1)); w, h = (h, w) if d in (E, W) else (w, h)
         if name == "asteroid-collector":            # its mouth row stands over nothing
@@ -31,6 +34,7 @@ class Hull:
             inv = MODS.get(name, 4); n = 0; items = []
             for m, c in mods: items.append(dict(id=dict(name=m, quality="legendary"), items=dict(in_inventory=[dict(inventory=inv, stack=n + i) for i in range(c)]))); n += c
             e["items"] = items
+        if fuel: e["items"] = [dict(id=dict(name=fuel[0]), items=dict(in_inventory=[dict(inventory=1, stack=0, count=fuel[1])]))]
         e.update(k); s.ents.append(e); return e
     def hand(s, x, y, d, want=None, cond=None, q="legendary", name="stack-inserter", keep=None):
         """a hand on cell x,y that carries towards d. want: item or items it takes; cond: (item, '<', n) read from the hub's store"""
@@ -137,7 +141,7 @@ class Hull:
         want = {}
         for i, e in enumerate(s.ents):
             nme = e["name"]
-            if any(k in nme for k in ("inserter", "beacon", "foundry", "plant", "assembling", "crusher", "collector", "turret", "reactor", "generator", "pump", "solar")) and nme not in ("gun-turret", "rocket-turret"): want[i] = (e["position"]["x"], e["position"]["y"])
+            if any(k in nme for k in ("inserter", "beacon", "foundry", "plant", "assembling", "crusher", "collector", "turret", "reactor", "generator", "pump", "solar", "silo", "roboport")) and nme not in ("gun-turret", "rocket-turret"): want[i] = (e["position"]["x"], e["position"]["y"])
         subs = [(e["position"]["x"], e["position"]["y"]) for e in s.ents if e["name"] == "substation"]
         cover = lambda c, p: abs(c[0] - p[0]) < reach and abs(c[1] - p[1]) < reach
         left = {i for i, p in want.items() if not any(cover(c, p) for c in subs)}
@@ -203,6 +207,14 @@ class Hull:
     def blueprint(s, tiles=True, label=None):
         for i, e in enumerate(s.ents): e["entity_number"] = i + 1
         b = dict(item="blueprint", label=label or s.name, icons=[dict(signal=dict(name="thruster"), index=1)], entities=s.ents, version=562954250223620)
+        # copper wires between the substations, nearest first, so that they stand as one net whoever builds them
+        subs = [e for e in s.ents if e["name"] == "substation"]; done, todo, wires = subs[:1], subs[1:], []
+        while todo:
+            d, i, j = min(((p["position"]["x"] - q["position"]["x"]) ** 2 + (p["position"]["y"] - q["position"]["y"]) ** 2, i, j) for i, p in enumerate(done) for j, q in enumerate(todo))
+            if d <= 27.5 ** 2: wires.append([done[i]["entity_number"], 5, todo[j]["entity_number"], 5])
+            else: print("substations too far apart:", done[i]["position"], todo[j]["position"], round(d ** .5, 1))
+            done.append(todo.pop(j))
+        if wires: b["wires"] = wires
         if tiles: b["tiles"] = [dict(position=dict(x=x, y=y), name="space-platform-foundation") for x, y in sorted(s.tiles)]
         return b
     def string(s, **k): return "0" + base64.b64encode(zlib.compress(json.dumps(dict(blueprint=s.blueprint(**k)), separators=(",", ":")).encode(), 9)).decode()

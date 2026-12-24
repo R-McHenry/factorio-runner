@@ -2,6 +2,7 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hull import *
 AIM = {"front": ("huge", "big"), "launch": ("medium", "small"), "gun": ("medium", "small"), "flank": ("big", "huge"), "corner": ("big", "medium", "small")}      # who shoots at what
+BARE = tuple(int(x) for x in os.environ.get("BARE", "2").split(",") if x)      # front columns (from the middle) with no rail: rounds are made at 13 a second, a rail fires 0.7
 ROCK = ("metallic", "carbonic", "oxide", "promethium")
 def aim(*sizes): return {"priority-list": [dict(index=i + 1, name=f"{z}-{k}-asteroid") for i, (z, k) in enumerate((z, k) for z in sizes for k in ROCK)], "ignore-unprioritised": True}
 def bow(h, x0, x1, top, mag="firearm-magazine", skip=(), side=True):
@@ -9,7 +10,7 @@ def bow(h, x0, x1, top, mag="firearm-magazine", skip=(), side=True):
     for side in (-1, 1):
         cols = [(-1 - 3 * (i + 1)) if side < 0 else (1 + 3 * i) for i in range(((-1 - x0) if side < 0 else (x1)) // 3)]
         for c in cols:
-            h.put("railgun-turret", c, top, **aim(*AIM["front"])); h.hand(c + 1, top + 5, N, name="bulk-inserter")
+            if cols.index(c) not in BARE: h.put("railgun-turret", c, top, **aim(*AIM["front"])); h.hand(c + 1, top + 5, N, name="bulk-inserter")
             if (cols.index(c) * side) in skip or cols.index(c) in skip: continue
             h.put("rocket-turret", c, top + 8, **aim(*AIM["launch"])); h.hand(c + 1, top + 7, S, name="bulk-inserter")
         two = [(-1 - 2 * (i + 1)) if side < 0 else (1 + 2 * i) for i in range(((-1 - x0) if side < 0 else (x1)) // 2)]
@@ -113,6 +114,7 @@ def works(h):
     h.belt((11, 21), (7, 21), (7, 16), (0, 16)); h.belt((12, 21), (12, 22), (-22, 22))         # rounds go home; Z: explosives on its south lane, plates on its north lane
     # ---- rockets and magazines: Z below, O (what is done) above, beacons on both sides
     made(h, "assembling-machine-3", -22, 18, MAG, [(S3, 4)]); h.hand(-22, 21, N, "iron-plate"); h.hand(-21, 21, N, "iron-plate"); h.hand(-21, 17, N, MAG, (MAG, "<", LIMIT[MAG]))
+    made(h, "assembling-machine-3", 4, 18, MAG, [(S3, 4)]); h.hand(4, 21, N, "iron-plate"); h.hand(5, 21, N, "iron-plate"); h.hand(4, 17, N, MAG, (MAG, "<", LIMIT[MAG]))
     for x in (-19, -8):
         made(h, "assembling-machine-3", x, 18, RKT, [(S3, 4)]); made(h, "assembling-machine-3", x + 4, 18, "rocket", [(S3, 4)]); made(h, "assembling-machine-3", x + 8, 18, RKT, [(S3, 4)])
         h.hand(x + 3, 19, W, "rocket"); h.hand(x + 7, 19, E, "rocket"); h.hand(x + 4, 21, N, "iron-plate"); h.hand(x + 5, 21, N, "explosives")
@@ -130,12 +132,12 @@ def works(h):
     beacon(h, 11, 24)
     P["cable"] = made(h, "foundry", 20, 16, "casting-copper-cable", F4, E); h.hand(21, 21, S, "copper-cable"); h.hand(23, 21, S, "copper-cable")
     for y in (16, 18): h.hand(19, y, W, "copper-cable")                    # a lane carries 120 a second and five assemblers want 150: more cable where the first ones have emptied it
-    P["steel"] = made(h, "foundry", 20, 24, "casting-steel", F4, E); h.hand(21, 23, N, "steel-plate"); h.hand(23, 23, N, "steel-plate"); beacon(h, 15, 24); beacon(h, 15, 27)
+    P["steel"] = made(h, "foundry", 20, 24, "casting-steel", F4, E); h.hand(21, 23, N, "steel-plate"); h.hand(23, 23, N, "steel-plate"); beacon(h, 14, 24); beacon(h, 17, 24); beacon(h, 15, 27); beacon(h, 15, 4); beacon(h, 18, 4)
     h.belt((23, 22), (18, 22), (18, 7)); beacon(h, 15, 21) if False else None
     # ---- power: two fusion sets lying west to east, one plant cools for both
     P["cool"] = made(h, "cryogenic-plant", -4, 27, "fluoroketone-cooling", [(S3, 4), (E3, 4)], S); P["hot"] = []; P["cold"] = []
     for X, Y in ((-22, 27), (7, 31)):
-        h.put("fusion-reactor", X + 5, Y + 1, E)
+        h.put("fusion-reactor", X + 5, Y + 1, E, fuel=("fusion-power-cell", 50))
         for i in (0, 1): h.put("fusion-generator", X, Y + 3 * i, W); h.put("fusion-generator", X + 11, Y + 3 * i, E)
         P["hot"] += [h.ports(x, Y + 3 * i, 5, 3, d, "hot", [(-1, -3), (1, -3)]) for x, d in ((X, W), (X + 11, E)) for i in (0, 1)]
         P["cold"] += [h.ports(X + 5, Y + 1, 6, 6, E, "cold", [(-3.5, 1.5), (3.5, 1.5), (-3.5, -1.5), (3.5, -1.5)])]

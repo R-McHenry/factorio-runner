@@ -28,6 +28,7 @@ for _,e in pairs(s.find_entities_filtered{name="crusher"}) do local i=e.get_inve
 local bl={} for _,e in pairs(s.find_entities_filtered{type="transport-belt",area={{-22,-10},{-13,11}}}) do for _,l in pairs(e.get_transport_line(1).get_contents()) do bl[l.name]=(bl[l.name] or 0)+l.count end for _,l in pairs(e.get_transport_line(2).get_contents()) do bl[l.name]=(bl[l.name] or 0)+l.count end end rcon.print("on west belts "..serpent.line(bl))
 for _,e in pairs(s.find_entities_filtered{name={"thruster"}}) do local c=e.get_fluid_contents() rcon.print("thruster "..serpent.line(c)) break end
 rcon.print("v "..math.floor(p.speed*60).." d "..p.distance.." damaged "..#p.damaged_tiles)'''
+COOLANT = r'''for _,p in pairs(game.forces.player.platforms) do if p.name=='ship' then local n=0 for _,e in pairs(p.surface.find_entities_filtered{name='fusion-reactor'}) do n=n+e.insert_fluid{name='fluoroketone-cold',amount=1000} end rcon.print('coolant '..n) end end'''
 MW = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="ship" then p=q end end if not (p and p.hub) then return end local n=0 local lo=1 local b
 for _,e in pairs(p.surface.find_entities_filtered{name="substation"}) do b=b or e end for k,v in pairs(b.electric_network_statistics.output_counts) do n=n+v end
 for _,e in pairs(p.surface.find_entities_filtered{type={"beacon","assembling-machine"}}) do if e.electric_buffer_size>0 then lo=math.min(lo,e.energy/e.electric_buffer_size) end end rcon.print(string.format("%.0f %.3f",n,lo))'''
@@ -39,7 +40,7 @@ def fly(bench, string, at, limit, step, count, stat=0, hurt=os.environ.get('HURT
     class Out(list):
         def append(s, x): list.append(s, x); log.write(x + "\n")
     out = Out(); out.append(f"== {bench} from {at} limit {limit}: " + launch(bench, string, STOCK, know, 0)); out.append(lua(bench, START % (json.dumps(SPARE), limit, "27,-14", "5e6" if os.environ.get("TOP") else "0"), "st"))
-    for i in range(6): topup(bench, STOCK); go(bench, "10s")                  # loading in orbit: belts, guns and tanks fill before it leaves
+    for i in range(6): topup(bench, STOCK); go(bench, "10s"); lua(bench, COOLANT, "cool")                  # loading in orbit: belts, guns and tanks fill before it leaves
     topup(bench, STOCK); depart(bench, at); old = look(bench)[0]; pw = float((lua(bench, MW, "mw").split() or [0])[0])
     for i in range(count):
         if os.environ.get("TOP"): topup(bench, STOCK)                              # ammunition and power lent: only the hull is on trial
@@ -72,5 +73,5 @@ def many(jobs, step, count, stat=0):
     with TP(4) as ex:
         for o in ex.map(one, jobs): print(o, flush=True)
 if __name__ == "__main__":
-    ats = [float(a) for a in sys.argv[1].split(",")]; lim = [int(a) for a in (sys.argv[4].split(",") if len(sys.argv) > 4 else ["1000"])]; st = S.ship().string()
-    many([(a, lim[i % len(lim)], st) for i, a in enumerate(ats)], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[5]) if len(sys.argv) > 5 else 0)
+    ats = [float(a) for a in sys.argv[1].split(",")]; lim = [int(a) for a in (sys.argv[4].split(",") if len(sys.argv) > 4 else ["1000"])]; sts = [open(f).read().strip() for f in os.environ["SHIPS"].split(",")] if os.environ.get("SHIPS") else [S.ship().string()]
+    many([(a, lim[i % len(lim)], sts[i % len(sts)]) for i, a in enumerate(ats)], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[5]) if len(sys.argv) > 5 else 0)
