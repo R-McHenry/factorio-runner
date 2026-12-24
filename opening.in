@@ -1,5 +1,5 @@
 from start
-game --file spider.lua go 60,-40
+game --file spider.lua go 14,4
 cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until the boilers burn, the benches have the solar panels to themselves
 [ k: paste out/op0.fkp @0,0 ghosts          # first of all: the kit's two spare turbines on two boilers
   bo: paste out/boil.fkp @0,0 ghosts
@@ -133,7 +133,6 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   paste out/op1.fkp @0,0 ghosts
   port1: paste out/port1.fkp @0,0 ghosts
   when built port1
-  carry construction-robot 10 in @-29,54      # the kit's spare ten
   paste out/burn.fkp @0,0 ghosts
 {BURN}
   paste out/trunk1.fkp @0,0 ghosts
@@ -167,4 +166,5 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
 [ at 32m
   save rg
 ]
+{SPIDER}
 end 32m10s

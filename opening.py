@@ -54,10 +54,19 @@ PORT = lambda e: (e.x, e.y) == (8, 11) or e.stage in ("boil", "power1")      # u
 def one_off(name, x, y, recipe):
     """A single machine as a paste of its own, on the poles there are."""
     with open(os.path.join(OUT, name + ".fkp"), "w") as f: f.write(f"fkp 3 {name}\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/x {AM} {x + 1},{y + 1} recipe={recipe}\n")
+def spider_track(phases, step):
+    """The spider's turns: sp.lua every STEP seconds from minute a to minute b, with what it loads when nothing is left to build."""
+    out = []
+    for a, b, load in phases:
+        t = int(a * 60)
+        while t < b * 60: out.append(f"[ at {t // 60}m{t % 60:02d}s, game --file sp.lua {load} ]"); t += step
+    return "\n".join(out)
 if __name__ == "__main__":
     for st in o.stages[4:]: print(st, o.write(st, split=PORT if st in ("op0", "op1") else None), dict(o.count([st])))
     for st in w.stages[1:]: w.write(st, split=PORT if st in ("boil", "power1") else None)
     [one_off(n, *q) for n, q in SINGLE.items()]
     o.show(14, -5, 45, 26); print(MELT)
     melt = "\n".join(f"  carry coal {5 if y < 6 else 8} in @{x},{y}" for x, y in MELT)
-    open(os.path.join(HERE, "opening.plan"), "w").write("# written by opening.py from opening.in\n" + open(os.path.join(HERE, "opening.in")).read().replace("{MELT}", melt).replace("{REFUEL}", "\n".join(f"  carry coal 5 in @{x},{y} --name burner-mining-drill" for x, y in BURN)).replace("{BURN}", "\n".join(f"  carry coal 8 in @{x},{y} --name burner-mining-drill" for x, y in BURN)))
+    PH = [(4.6, 9, "transport-belt=60 inserter=20 small-electric-pole=10"), (9, 16, "transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=12"), (16, 32.1, "transport-belt=200 inserter=60 long-handed-inserter=40 stone-furnace=24 small-electric-pole=30 underground-belt=10 splitter=4")]
+    spider = spider_track(PH, 10)
+    open(os.path.join(HERE, "opening.plan"), "w").write("# written by opening.py from opening.in\n" + open(os.path.join(HERE, "opening.in")).read().replace("{SPIDER}", spider).replace("{MELT}", melt).replace("{REFUEL}", "\n".join(f"  carry coal 5 in @{x},{y} --name burner-mining-drill" for x, y in BURN)).replace("{BURN}", "\n".join(f"  carry coal 8 in @{x},{y} --name burner-mining-drill" for x, y in BURN)))

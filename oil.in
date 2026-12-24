@@ -1,6 +1,10 @@
 from rg
 [ # iron for steel, the trunks north, coal
   l2: paste out/labs2.fkp @0,0 ghosts
+  i4: paste out/iron4.fkp @0,0 ghosts
+  i4d: paste out/iron4d.fkp @0,0 ghosts
+  pl4: paste out/plate4.fkp @0,0 ghosts
+  i4e: paste out/iron4e.fkp @0,0 ghosts
   when made steel-plate >= 20
   p4: paste out/port4.fkp @0,0 ghosts
   br: paste out/brick.fkp @0,0 ghosts
@@ -70,19 +74,17 @@ from rg
   when built rc
   bl: paste out/blue.fkp @0,0 ghosts
 ]
-[ # more iron, once the blue chain stands
-  when built bl
-  i4: paste out/iron4.fkp @0,0 ghosts
-  i4d: paste out/iron4d.fkp @0,0 ghosts
-  pl4: paste out/plate4.fkp @0,0 ghosts
-  i4e: paste out/iron4e.fkp @0,0 ghosts
-  when built i4
+[ when built bl
   l3: paste out/labs3.fkp @0,0 ghosts
 ]
 [ # blue studies
   when research chemical-science-pack
-  research advanced-material-processing concrete advanced-oil-processing modules speed-module lubricant electric-engine processing-unit battery robotics logistic-robotics low-density-structure
-  when research robotics
+  research advanced-material-processing concrete advanced-oil-processing modules speed-module lubricant electric-engine
+  when research speed-module
+  research processing-unit robotics logistic-robotics
+  when research processing-unit
+  research low-density-structure battery
+  when research logistic-robotics
   research advanced-material-processing-2 rocket-fuel rocket-silo
 ]
 [ # the second half of the oil
@@ -316,19 +318,17 @@ from rg
 [ # guns to the north
   when built st and research gun-turret
   when made fast-inserter >= 28
+  recipe @32,-1 assembling-machine-1 firearm-magazine      # iron only, before the arm ever holds copper
+  when made firearm-magazine >= 200
+  recipe @32,-1 assembling-machine-1 iron-chest
+  when made iron-chest >= 14
   recipe @32,-1 assembling-machine-1 gun-turret
-  when made gun-turret >= 16
-  recipe @32,-1 assembling-machine-1 firearm-magazine
   when built en
   p5: paste out/port5.fkp @0,0 ghosts
   when built p5
   gu: paste out/guard.fkp @0,0 ghosts
-  when built gu and made firearm-magazine >= 160
+  when built gu and have firearm-magazine >= 160
 {GUNS}
-  when made firearm-magazine >= 320
-{GUNS}
-  recipe @32,-1 assembling-machine-1 iron-chest
-  when made iron-chest >= 14
-  recipe @32,-1 assembling-machine-1 transport-belt
 ]
+{SPIDER}
 end 2h30m
