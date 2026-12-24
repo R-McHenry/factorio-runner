@@ -16,7 +16,7 @@ def size(n):
 REACH = {"small-electric-pole": 7.5, "medium-electric-pole": 9, "big-electric-pole": 30}
 SUPPLY = {"small-electric-pole": 2, "medium-electric-pole": 3}
 NOPOWER = {"transport-belt", "underground-belt", "splitter", "pipe", "pipe-to-ground", "stone-furnace", "steel-furnace", "burner-mining-drill", "wooden-chest", "iron-chest", "steel-chest",
-           "storage-chest", "requester-chest", "passive-provider-chest", "active-provider-chest", "storage-tank", "offshore-pump", "nuclear-reactor", "heat-exchanger", "heat-pipe", "steam-turbine",
+           "storage-chest", "requester-chest", "passive-provider-chest", "active-provider-chest", "storage-tank", "offshore-pump", "nuclear-reactor", "boiler", "heat-exchanger", "heat-pipe", "steam-turbine",
            "small-electric-pole", "medium-electric-pole", "gun-turret", "fast-transport-belt", "burner-inserter", "stone-wall", "solar-panel", "accumulator"}
 class Ent:
     __slots__ = "id name x y w h d attrs stage".split()
@@ -158,13 +158,13 @@ class World:
         w, h = size(e.name); cs = [(i - w // 2, j - h // 2) for i in range(w) for j in range(h)]
         for _ in range(e.d): cs = [(-b, a) for a, b in cs]
         return (e.x - min(a for a, _ in cs), e.y - min(b for _, b in cs))
-    def write(s, name, stages=None, skip=()):
+    def write(s, name, stages=None, skip=(), nopoles=()):
         stages = [stages] if isinstance(stages, str) else (stages or [name]); before = s.stages[:max(s.stages.index(q) for q in stages) + 1]
         lines = []; ids = {}
         for e in s.ents:
             mine = e.stage in stages
             if not mine and not (e.name in SUPPLY and e.stage in before): continue
-            if e.name in skip: continue
+            if e.name in skip or (not mine and (e.x, e.y) in nopoles): continue
             x, y = s.anchor(e); ids[e.id] = f"s/m{e.id}"
             t = f"e s/m{e.id} {e.name} {x},{y}" + (f" {DN[e.d]}" if e.d else "") + "".join(f" {k}='{v}'" if '"' in str(v) else f" {k}={v}" for k, v in e.attrs.items())
             lines.append(t)

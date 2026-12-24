@@ -64,6 +64,8 @@ def half(sg):
         w.anc("heat-exchanger", RX + sg * x, RY + sg * 3, d); w.anc("steam-turbine", RX + sg * x, RY + sg * 7, d); w.anc("steam-turbine", RX + sg * x, RY + sg * 12, d)
 w.begin("power1"); w.anc("nuclear-reactor", RX, RY); half(1); w.add("offshore-pump", -14, -46, N)
 w.pipe([(-14, -45), (-6, -45), (-6, -11), (-8, -11)])
+# two boilers on the kit's coal turn two of its turbines from the first minute, until the reactor is warm
+w.begin("boil"); w.pipe([(-14, -44), (-14, -43)]); w.add("boiler", -13, -43, S); w.pipe([(-10, -43)]); w.add("boiler", -9, -43, S); w.add("steam-turbine", -13, -41, S); w.add("steam-turbine", -9, -41, S)
 w.begin("power2"); half(-1); w.pipe([(-7, -17), (-8, -17)])
 # ---------------------------------------------------------------- coal
 w.begin("coal1"); drills("coal", 58, 34, 1, vertical=False)

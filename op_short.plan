@@ -1,0 +1,82 @@
+# written by opening.py
+from start
+game --file spider.lua go 60,-40
+[ pw: paste out/power1.fkp @0,0 ghosts
+  carry uranium-fuel-cell 50 in @-12,-14
+]
+[ op: paste out/op1.fkp @0,0 ghosts
+  when built op and built pw
+  # until the reactor is warm the benches have the solar panels to themselves; the port lives on what it holds
+  cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper
+  at 3m
+  wire @8,11 medium-electric-pole @10,14 medium-electric-pole copper
+]
+[ when made stone-furnace >= 6
+  paste out/op_melt.fkp @0,0 ghosts
+  carry iron-ore 50 in @23,16
+  carry coal 4 in @23,16
+  carry iron-ore 50 in @28,16
+  carry coal 4 in @28,16
+  carry iron-ore 50 in @30,16
+  carry coal 4 in @30,16
+  carry iron-ore 50 in @35,16
+  carry coal 4 in @35,16
+  carry iron-ore 50 in @23,19
+  carry coal 4 in @23,19
+  carry iron-ore 50 in @28,19
+  carry coal 4 in @28,19
+  carry iron-ore 50 in @30,19
+  carry coal 4 in @30,19
+  carry iron-ore 50 in @35,19
+  carry coal 4 in @35,19
+  carry copper-ore 50 in @23,22
+  carry coal 4 in @23,22
+  carry copper-ore 50 in @28,22
+  carry coal 4 in @28,22
+  carry copper-ore 50 in @30,22
+  carry coal 4 in @30,22
+  carry copper-ore 50 in @35,22
+  carry coal 4 in @35,22
+]
+[ when made stone-furnace >= 12
+  decon 24,10,26,12
+  paste out/op_ec.fkp @0,0 ghosts
+  when made electronic-circuit >= 30 and made iron-gear-wheel >= 45
+  decon 22,-2,24,0                      # the gears' machine goes to the bench that builds; the lane holds what red packs need
+  l: paste out/op_lab.fkp @0,0 ghosts
+  paste out/op_labs.fkp @0,0 ghosts
+  when built l
+  carry transport-belt 12 in @32,-1
+  when made lab >= 1 and made electronic-circuit >= 42
+  decon 22,5,24,7
+  decon 26,5,28,7
+  paste out/op_r28.fkp @0,0 ghosts
+  paste out/op_r25.fkp @0,0 ghosts
+  when made lab >= 3
+  decon 31,-2,33,0
+  paste out/op_gear.fkp @0,0 ghosts
+  research automation electric-mining-drill logistics
+  when research automation
+  decon 25,-2,27,0
+  paste out/op_am.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 1
+  paste out/op_cable.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 2
+  paste out/op_ec.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 3
+  paste out/op_r25.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 4
+  paste out/op_kiln.fkp @0,0 ghosts
+  when research electric-mining-drill
+  recipe @32,-1 assembling-machine-1 electric-mining-drill
+]
+[ at 3m
+  at +20s
+  port1: paste out/port1.fkp @0,0 ghosts
+  paste out/trunk1.fkp @0,0 ghosts
+  when built port1
+  paste out/iron2.fkp @0,0 ghosts
+  paste out/coal1.fkp @0,0 ghosts
+  paste out/plate2.fkp @0,0 ghosts
+]
+end 2m30s
