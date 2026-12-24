@@ -12,3 +12,8 @@
 - `hop` race: an entity ordered out and pasted again before a robot has come is "built" at once, and then the robot takes it away.
 - A strand with `no route` says neither which cells shut it in nor that a pole does: coal for three rows failed for twenty minutes until its poles were left out of `keep_off`. A finding that names the wall ("closed by small-electric-pole at 58,51") would have ended it at once.
 - A net whose sources drop on both lanes of a drawn belt cannot enter a furnace row (coal on one lane), and the router says only "no carrier joins them".
+- `carry depleted-uranium-fuel-cell 40 out @reactor` looks in the fuel slot, finds 0 and says so only as a warning in a play's log: for ten hours of plans the spent cells
+  were "carried out" and stayed. At fifty the reactor stopped and the base with it. It wants `--inventory burnt_result`. A default that picks the spent slot when the item is a
+  burnt result, or a louder line for a carry of nothing, would have saved a blackout.
+- A play looks at its conditions every 10 game seconds; on ten thousand pieces the look takes 0.3 s, as long as the ten seconds themselves. `play(look=)` exists, the command line has
+  no word for it (`fast/sitecustomize.py` sets it from outside): 60 s looks made plays three to five times faster.

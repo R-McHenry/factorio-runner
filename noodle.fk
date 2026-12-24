@@ -413,9 +413,11 @@ gun16_15 = GunTurret @(28, -140)
 gun16_16 = GunTurret @(30, -160)
 gun16_17 = GunTurret @(46, -124)
 gun16_18 = GunTurret @(28, -120)
+# --- day 17: a plant for explosives; robots bring its coal and sulfur and fetch what it makes
+boom = ChemPlant<recipe=explosives> @(29, -95)
 
 # the long nets
-net water: pump.out -> plant.water
+net water: pump.out -> plant.water, boom.in1
 net red0: lab1in.take rate=0.2/s -> lab1.feed
 net fecoal: fcoal.take rate=0.8/s -> fs[0].fuel_in
 net cucoal: ccoal.take rate=0.8/s -> cs[0].fuel_in

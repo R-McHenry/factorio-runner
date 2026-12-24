@@ -1,0 +1,3 @@
+# --- day 17: a plant for explosives; robots bring its coal and sulfur and fetch what it makes
+boom = ChemPlant<recipe=explosives> @(29, -95)
+more water: -> boom.in1
