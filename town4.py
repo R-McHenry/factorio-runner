@@ -34,8 +34,8 @@ def district(r=None, cliffs=()):
     mine(S, 520, -75, 4); S.belt((547, -75), (514, -75)); steel_rows(S, 496, -75, 6); S.belt((495, -85), (494, -85), (494, -66)); S._one("transport-belt", 494, -65, 12); S._one("transport-belt", 495, -65, 12)
     sx, sy = int(N["steel"][0][0]) + 4, int(N["steel"][0][1]) + 20
     hop(S, no, (493, -65), (493, -62), (461, -62), (461, sy), (sx, sy)); S._one("transport-belt", sx, sy, 0); N["steel_in"] = (sx, sy)
-    # coal
-    mine(S, 378, -147, 4); cx, cy = int(N["coal"][0][0]) - 5, int(N["coal"][0][1]) - 26
+    # coal; the belt between the drills was missing from this drawing until 43:05: ten hours of a Load without coal, and nobody asked
+    mine(S, 378, -147, 4); S.belt((378, -147), (404, -147)); cx, cy = int(N["coal"][0][0]) - 5, int(N["coal"][0][1]) - 26
     hop(S, no, (405, -147), (425, -147), (425, -100), (434, -100), (434, -78), (428, -78), (428, -36), (cx, -36), (cx, cy + 5)); N["coal_in"] = (cx, cy + 5)
     # power
     big(S, [(424, 47), (450, 53), (462, 53), (475, 31)]); big(S, [(424, 47), (427, 18), (430, -10), (430, -33), (425, -58), (436, -76), (437, -102), (423, -106), (423, -134), (408, -143)]); tie(S, (408, -143), (405.5, -147.5)); tie(S, (430, -10), (436.5, -6.5))

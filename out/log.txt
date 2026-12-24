@@ -8863,3 +8863,44 @@
 44:16:08  hunt over: 0 nests struck, 78 spawners left in reach, rockets 826
 44:16:16  GAVE UP waiting: 
 44:18:16  quad 1: 4 machines -> rocket, up to 402
+43:05:06  quad 1: 4 machines -> flying-robot-frame, up to 67
+43:05:06  bench 0: firearm-magazine -> transport-belt, up to 139
+43:05:46  robots to the ports {'construction-robot': 11}
+43:06:26  robots to the ports {'construction-robot': 11}
+43:07:06  bench 0: transport-belt -> laser-turret, up to 10
+43:07:46  robots to the ports {'construction-robot': 22}
+43:08:26  robots to the ports {'construction-robot': 22}
+43:11:06  quad 1: 4 machines -> construction-robot, up to 102
+43:11:06  robots to the ports {'construction-robot': 11}
+43:13:06  robots to the ports {'construction-robot': 33}
+43:13:46  robots to the ports {'construction-robot': 11}
+43:17:06  quad 1: 4 machines -> steel-chest, up to 14
+43:17:46  quad 1: 4 machines -> medium-electric-pole, up to 11
+43:18:26  quad 1: 4 machines -> inserter, up to 14
+43:18:26  bench 0: laser-turret -> assembling-machine-2, up to 5
+43:19:06  ok: parts for the coal bay
+43:21:12  ok: the old coal line lifted
+43:21:12  lay Drop coal at home import 0 entities 211 ghosts 196 revived 0 bad 0
+43:22:22  ok: the coal bay stands
+43:24:22  {'mw': 11.8, 'low': False, 'heat': 504, 'cells': 0} lacks [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+43:24:22  saved s19g
+43:24:22  lay guns at the pole import 0 entities 8 ghosts 8 revived 0 bad 0
+43:24:22  wanted for the wells' line {'big-electric-pole': 1, 'gun-turret': 8, 'piercing-rounds-magazine': 80}
+43:24:22  ok: parts for the wells' line
+43:24:25  spider: asked 1
+43:30:25  GAVE UP waiting: spider loaded
+43:30:25  spider lacks {'rocket': 506}
+43:30:25  off to the wells' line rockets 594 health 3000
+43:32:04  still missing {'gun-turret': 1}
+43:32:04  saved s19e
+43:32:04  lay what the north lacks import 0 entities 28 ghosts 27 revived 0 bad 0
+43:32:04    REFUSED by the ground: 1 [('electric-mining-drill', 521.5, -76.5, 8)]
+43:32:04  lay guns at the coal import 0 entities 8 ghosts 8 revived 0 bad 0
+43:32:04  wanted for the northern coal {'gun-turret': 8, 'transport-belt': 27, 'piercing-rounds-magazine': 80}
+43:32:04  ok: parts for the northern coal
+43:32:07  spider: asked 1
+43:38:07  GAVE UP waiting: spider loaded
+43:38:07  spider lacks {'rocket': 400}
+43:38:07  off to the northern coal rockets 700 health 3000
+43:40:33  still missing {}
+43:40:33  saved s19f

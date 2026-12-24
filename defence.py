@@ -27,6 +27,7 @@ def hangar(r, sp):
     r.say("hangar", r.lua("local c=game.surfaces.nauvis.find_entities_filtered{name='storage-chest',position={7.5,11.5},radius=.4}[1] if c then c.storage_filter='construction-robot' end rcon.print(tostring(c))"))
     t = sp.trunk().get("construction-robot", 0); sp.unload(keep=()); r.go(60 * SEC); r.say("builders at home", r.lua("rcon.print(game.surfaces.nauvis.find_entities_filtered{type='roboport',position={8,8},radius=2}[1].logistic_network.all_construction_robots)"), "of", t)
 
+CROWD = {"construction-robot": 60, "logistic-robot": 160}          # as many as fly at home; the rest stay in store and the bench stops
 def staff(r, keep=0):
     """Robots fresh off the bench lie in its chest until somebody asks: they are carried into the ports of the house, the emptiest first, and the hangar's hand is set going again.
     (42:29: 17 builders in chests, one in the air, and thirteen pipes missing for an hour.)"""
@@ -35,7 +36,7 @@ def staff(r, keep=0):
     out = {}
     for item in ("construction-robot", "logistic-robot"):
         n = r.stock(item) - keep
-        if n < 2: continue
+        if n < 2 or int(r.lua(f"local n=0 for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{{name='roboport',force='player',position={{8,8}},radius=3}}) do n=p.logistic_network.all_{item.replace('-', '_')}s end rcon.print(n)")) >= CROWD[item]: continue
         ports = [p for p in r.js(f"local o={{}} for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{{type='roboport',force='player'}}) do local c=p.logistic_network if c and c.all_construction_robots+c.all_logistic_robots>20 and game.surfaces.nauvis.count_entities_filtered{{type='item-request-proxy',position=p.position,radius=1}}==0 then o[#o+1]={{math.floor(p.position.x),math.floor(p.position.y),p.get_item_count('{item}')}} end end return o")]
         ports.sort(key=lambda p: (p[2], abs(p[0] - 30) + abs(p[1])))
         for x, y, _ in ports[:4]:

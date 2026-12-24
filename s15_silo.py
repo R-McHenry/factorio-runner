@@ -37,7 +37,10 @@ def town1_now():
     S = works.town_now(); P = Sheet2(); station(P, town1.N["load_plate"][0], "iron-plate", "load", belt_dir=0); x, y, _ = town1.N["depot"][0]
     gone = set(P.e) | {k for k in S.e if k[0] == "train-stop" and abs(k[1] - x) < 3 and abs(k[2] - y - 2) < 1.5}
     for k in gone: S.e.pop(k, None)
-    S.wires = [w for w in S.wires if w[0] not in gone and w[2] not in gone]; S.merge(plastic_drop()); S.merge(bay()); return S
+    S.wires = [w for w in S.wires if w[0] not in gone and w[2] not in gone]; S.merge(plastic_drop()); S.merge(bay())
+    if COAL: S = COAL[0](S)
+    return S
+COAL = []                                                    # stage 19 puts its change of the drawing here
 def plastic_bay(r):
     """The plate bay becomes Drop plastic. Its steel chests are upgraded where they stand, so the plates in them become the robots' own; the hands are turned."""
     nose = town1.N["load_plate"][0]; S = Sheet2(); station(S, nose, "plastic-bar", "drop", keep=1, chest="passive-provider-chest", unload=False)

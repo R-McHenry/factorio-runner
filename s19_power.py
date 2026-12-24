@@ -1,10 +1,37 @@
 """Stage 19: power that lasts. The home seam is shared out, and coal comes from the north by train."""
 from s17_order import *
+from s15_silo import COAL
 def coal_now(r):
     power.seam_split(r); r.go(90 * SEC); r.say(power.state(r)); r.save("s19a")
 def solid_now(r):
     """The pole that stands in the pipe's column moves one tile: the pipe goes under it instead."""
     r.lay(power.solid(r), "solid fuel for the boilers"); r.wait(lambda: not r.ghosts().get("chemical-plant"), "the fuel plants stand", every=10 * SEC, limit=15 * MIN); r.go(3 * MIN); r.say(power.state(r)); r.save("s19b")
+def over(S):
+    """Town 1's drawing with the coal bay put over it: whatever stood on the same tiles goes, and the stretch of the old fuel belt."""
+    N = coal_drop(); new = {c for k in N.e for c in tiles(*k)}; gone = {k for k in S.e if k not in N.e and set(tiles(*k)) & new or k[0] == "transport-belt" and k[1] == 121.5 and 35 < k[2] < 42}
+    for k in gone: S.e.pop(k)
+    S.wires = [w for w in S.wires if w[0] not in gone and w[2] not in gone]; S.merge(N); return S
+HOOK = lambda g: (lambda: (g.small(), defence.staff(g.r)))
+def trip(r, sp, w, g, area, road, back, name, extra={}):
+    """One walk of the spider for what is missing in an area: whole, with full tubes, along proven ground."""
+    left = {**bill_of_ghosts(r, *area), **extra}; left.pop("_", None); r.say("wanted for", name, left); w.want = {**left, "repair-pack": 40}
+    w.until(lambda: g.shots() >= 330 and all(r.stock(k) + sp.trunk().get(k, 0) >= v for k, v in left.items()), "parts for " + name, limit=60 * MIN, hook=HOOK(g)); g.heal(2700)
+    crew(r, sp); t = sp.trunk(); sp.load({**left, "rocket": min(700, r.stock("rocket") + t.get("rocket", 0))}, limit=6 * MIN); g.tubes(); sp.bold = 60; sp.back = back; r.say("off to", name, "rockets", g.rockets(), "health", int(sp.hp()))
+    sp.build(road); sp.crew_in(); sp.walk(*back, (14, 4)); sp.bold = 0; sp.back = []; r.say("still missing", bill_of_ghosts(r, *area))
+def poles(r, sp, w, g):
+    """A pole on the way to the wells fell: seven pumpjacks without power. It gets eight guns beside it."""
+    G = Sheet2(); G.merge(turrets(cluster(194, 140, 8, 4))); r.lay(G, "guns at the pole"); trip(r, sp, w, g, (180, 62, 215, 260), [(187, 64), (187, 82), (187, 100), (187, 118), (187, 134)], [(187, 100), (196, 62), (204, 30), (120, 24)], "the wells' line", {"piercing-rounds-magazine": 80}); r.save("s19e")
+NORTH = [(440, 40), (447, 0), (447, -60), (430, -100), (425, -132), (410, -146), (394, -148)]
+def north_coal(r, sp, w, g):
+    S = town4.district()[0]; k = lost(r, S); r.lay(patch(S, k), "what the north lacks"); G = Sheet2(); G.merge(turrets(cluster(384, -156, 8, 4))); r.lay(G, "guns at the coal")
+    trip(r, sp, w, g, (365, -170, 460, 40), NORTH, NORTH[::-1][1:] + [(120, 24)], "the northern coal", {"piercing-rounds-magazine": 80}); r.save("s19f")
+def coal_home(r, sp, w, g):
+    need = Counter(bill(coal_drop())); need["transport-belt"] = 90; w.want = {k: n for k, n in need.items()}; w.until(lambda: all(r.stock(k) >= n for k, n in need.items()), "parts for the coal bay", limit=60 * MIN, hook=HOOK(g))
+    r.decon(121, 35, 121, 56, ["transport-belt"]); r.decon(121, 35, 126, 35, ["transport-belt"]); r.decon(126, 34, 126, 34, ["fast-inserter"]); r.decon(120, 56, 120, 57, ["splitter"]); r.decon(128, 34, 129, 35, ["train-stop"])
+    r.decon(62, 57, 124, 57, ["transport-belt"]); r.decon(62, 51, 62, 57, ["transport-belt"]); r.decon(46, 51, 62, 51, ["transport-belt"])
+    r.wait(lambda: r.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{force='player',area={{45,30},{135,58}},to_be_deconstructed=true}) do n=n+1 end rcon.print(n)") == "0", "the old coal line lifted", every=3 * SEC, limit=10 * MIN)
+    S = coal_drop(); r.lay(S, "Drop coal at home"); COAL.append(over); g.sheets["town 1"] = town1_now; g.__dict__.pop("_d", None)
+    r.wait(lambda: not lost(r, S) and not {k: v for k, v in bill_of_ghosts(r, 60, 30, 135, 60).items() if "turret" not in k}, "the coal bay stands", every=10 * SEC, limit=20 * MIN); r.go(2 * MIN); r.say(power.state(r), "lacks", lost(r, town1_now())[:5]); r.save("s19g")
 def staff_now(r, sp, w, g):
     """Builders first: with one robot in the air nothing that is drawn gets built."""
     defence.staff(r); w.want = {"construction-robot": 40, "pipe-to-ground": 30, "pipe": 40, "medium-electric-pole": 20, "laser-turret": 6}; t0 = r.tick
@@ -12,6 +39,18 @@ def staff_now(r, sp, w, g):
         l = {k: v for k, v in bill_of_ghosts(r, -50, -60, 215, 75).items() if "turret" not in k}; r.say("ghosts", l, power.state(r)); return not l or r.tick - t0 > 40 * MIN
     def hook(): g.small(); defence.staff(r)
     w.until(ok, "house ghosts built", limit=45 * MIN, hook=hook); r.save("s19c")
+def coal_drop():
+    """Drop coal and Fuel on one track. The Drop stands at the nose, the Fuel stop two tiles behind it, so a locomotive reaches the fuel hand at either.
+    The first chest fills the fuel belt. The rest goes down x 121 to the coal main, which it splits: east to the smelters, west to the boilers."""
+    from railkit import OUT_RED, RED, Turtle, Frame
+    S = Sheet2(); nose = town1.N["fuel"][0]; F = Frame(S, nose); x, y, h = nose
+    a, b = station(S, nose, "coal", "drop", keep=1, radar=False, cab_a=(1.5, 2.5), pole_b=3.5); count = next(k for k in S.e if k[0] == "arithmetic-combinator" and k[1] == x - .5)
+    Turtle(S, x - 2, y, h).stop("Fuel", manual_trains_limit=1); F.put("fast-inserter", 4.5, 1.5, 4); F.put("fast-inserter", 6.5, 2.5, 8); F.put("transport-belt", 5.5, 2.5, 0); F.put("transport-belt", 4.5, 2.5, 0)
+    R = S.put("radar", 125.5, 37.5); S.wires.append((count, OUT_RED, R, RED)); f = S.put(MP, 124.5, 34.5); tie(S, (124.5, 34.5), (123.5, 36.5))
+    S.belt((107, 38), (106, 38), (106, 41), (121, 41), (121, 54)); S.splitter(120, 55, 8); S._one("transport-belt", 120, 56, 8); S._one("transport-belt", 121, 56, 8); S.merge(coal_main()); return S
+def coal_main():
+    """Row 57 runs both ways from x 121; the western half gathers the home seam on its way to the boilers."""
+    S = Sheet2(); S.belt((121, 57), (124, 57)); S.belt((120, 57), (62, 57), (62, 51), (34, 51)); return S
 if __name__ == "__main__":
     r, sp, w, g = begin17(sys.argv[1])
     if sys.argv[2] == "split": coal_now(r)
@@ -20,3 +59,7 @@ if __name__ == "__main__":
     if sys.argv[2] == "parts":
         sp.unload(keep=("rocket", "piercing-rounds-magazine", "construction-robot")); r.go(60 * SEC); r.say(sp.trunk()); staff_now(r, sp, w, g)
     if sys.argv[2] == "east": power.seam_back(r); r.go(2 * MIN); r.say(power.state(r)); r.save("s19d")
+    if sys.argv[2] == "coal":
+        coal_home(r, sp, w, g); poles(r, sp, w, g); north_coal(r, sp, w, g)
+    if sys.argv[2] == "poles": COAL.append(over); poles(r, sp, w, g); north_coal(r, sp, w, g)
+    if sys.argv[2] == "north": COAL.append(over); north_coal(r, sp, w, g)
