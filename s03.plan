@@ -1,0 +1,43 @@
+# day 3: electric drills, a second furnace row, the first knot of makers
+from s02
+on f0 repeat 5m when time >= 6m do carry coal 11 in @43,46 --name burner-mining-drill
+on f1 repeat 5m when time >= 6m do carry coal 11 in @45,50 --name burner-mining-drill
+on f2 repeat 5m when time >= 6m do carry coal 11 in @-13,72 --name burner-mining-drill
+on f3 repeat 5m when time >= 6m do carry coal 11 in @-10,72 --name burner-mining-drill
+on f4 repeat 5m when time >= 6m do carry coal 11 in @-7,72 --name burner-mining-drill
+on f5 repeat 5m when time >= 6m do carry coal 11 in @-9,68 --name burner-mining-drill
+on f6 repeat 5m when time >= 6m do carry coal 11 in @-6,68 --name burner-mining-drill
+on f7 repeat 5m when time >= 6m do carry coal 11 in @-41,32 --name burner-mining-drill
+on f8 repeat 5m when time >= 6m do carry coal 11 in @-44,32 --name burner-mining-drill
+on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining-drill
+[ decon 29,31,29,31
+  recipe @27,31 assembling-machine-1 transport-belt
+  at +30s
+  h1: paste inserter @29,31 E ghosts
+  when built h1
+  request @30,31 requester-chest iron-plate=10 iron-gear-wheel=10
+  game --file lua/limit.lua 25 31 transport-belt 200
+  m: paste out/s03a.fkp @0,0 ghosts
+  when made transport-belt >= 340
+  decon 29,31,29,31
+  recipe @27,31 assembling-machine-1 underground-belt
+  at +30s
+  h2: paste inserter @29,31 E ghosts
+  when built h2
+  request @30,31 requester-chest iron-plate=20 transport-belt=10
+
+  game --file lua/limit.lua 25 31 underground-belt 20
+  when made underground-belt >= 12
+  decon 29,31,29,31
+  recipe @27,31 assembling-machine-1 transport-belt
+  at +30s
+  h3: paste inserter @29,31 E ghosts
+  when built h3
+  request @30,31 requester-chest iron-plate=10 iron-gear-wheel=10
+
+  game --file lua/limit.lua 25 31 transport-belt 200
+  when built m
+  save s03
+  stop
+]
+end 55m

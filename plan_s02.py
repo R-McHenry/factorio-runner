@@ -10,13 +10,13 @@ from s01
   when made assembling-machine-1 >= 2
 {hop('b1','iron-gear-wheel',iron_plate=30)}
   game --file lua/limit.lua 29 3 iron-gear-wheel 200
-  b45: paste out/b45.fkp @0,0 ghosts
+  b45: paste out/s02a.fkp @0,0 ghosts
   when built b45
   recipe @27,26 assembling-machine-1 assembling-machine-1
   request @24,26 requester-chest iron-plate=18 iron-gear-wheel=10 electronic-circuit=6
   recipe @27,31 assembling-machine-1 automation-science-pack
   request @30,31 requester-chest copper-plate=5 iron-gear-wheel=5
-  research logistics
+  research electric-mining-drill logistics logistic-science-pack steel-processing
   when made assembling-machine-1 >= 16
 {hop('b4','electric-mining-drill',iron_plate=20,iron_gear_wheel=10,electronic_circuit=6)}
   game --file lua/limit.lua 29 26 electric-mining-drill 20
@@ -33,5 +33,5 @@ from s01
   save s02
   stop
 ]
-end 100m
+end 60m
 """)

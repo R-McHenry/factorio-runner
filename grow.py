@@ -5,6 +5,7 @@ import os, sys, time, json, dataclasses
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(HERE), HERE]
 from fk.api import *
 from scripts.bill import bill_of
+from write import write
 os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
 CAT = Catalog.load()
 P = lambda f: os.path.join(HERE, f)
@@ -24,8 +25,8 @@ def without(lay, name, pick):
     s = lay.with_entities(remove=ks); s = dataclasses.replace(s, wires=tuple(w for w in lay.wires if w.a not in ks and w.b not in ks))
     print("  ", name, write_layout(s, P(f"out/{name}.fkp")).entities)
 
-def main(step, research="none", tier="transport-belt", hands=("inserter", "long-handed-inserter"), pole="medium-electric-pole", fresh=False, src="noodle.fk", state="noodle.fkp", stands="kit.json", extra=(), work=None, surface=("water",)):
-    t0 = time.time(); force(research=research)
+def main(step, day, research="none", tier="transport-belt", hands=("inserter", "long-handed-inserter"), pole="medium-electric-pole", fresh=False, src="noodle.fk", state="noodle.fkp", stands="kit.json", extra=(), work=None, surface=("water",)):
+    t0 = time.time(); force(research=research); write(day)
     d = elaborate(P(src)); g = read_terrain(P("ground.txt"))
     for f in d.findings:
         if not f.warning: print("  design:", f.code, f.where, f.msg[:200])
@@ -63,7 +64,9 @@ def main(step, research="none", tier="transport-belt", hands=("inserter", "long-
     write_layout(lay, P(state)); n = write_layout(lay, P(f"out/{step}.fkp")).entities
     print(f"{step}: {n} pieces, route {t1-t0:.0f}s judge {t2-t1:.0f}s all {time.time()-t0:.0f}s verdict {j.verdict.complete if hasattr(j.verdict,'complete') else j.verdict}")
     print("  ", ", ".join(f"{l.item} {l.count:g}" for l in bill_of(lay).lines))
-    for f in say[:40]: print("  ", f.code, f.where, f.msg[:230])
+    dead = {f.where for f in say if f.code == "unrouted"}
+    say = [f for f in say if not (f.code in ("short", "no-route") and (f.where in dead or any(f"net {n} " in f.msg for n in dead)))]
+    for f in say[:18]: print("  ", f.code, f.where, f.msg[:230])
     return d, lay, j
 if __name__ == "__main__":
     import argparse

@@ -14,7 +14,7 @@ on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining
   when made automation-science-pack >= 36
   decon 30,20,30,20
   recipe @28,20 assembling-machine-1 electronic-circuit
-  at +8s
+  at +30s
   h1: paste inserter @30,20 E ghosts
   when built h1
   request @31,20 requester-chest iron-plate=10 copper-cable=30
@@ -22,7 +22,7 @@ on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining
   when have electronic-circuit >= 20 and have iron-gear-wheel >= 60
   decon 25,3,25,3
   recipe @27,3 assembling-machine-1 assembling-machine-1
-  at +8s
+  at +30s
   h2: paste inserter @25,3 W ghosts
   when built h2
   request @24,3 requester-chest iron-plate=18 iron-gear-wheel=10 electronic-circuit=6
@@ -31,23 +31,23 @@ on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining
   when made assembling-machine-1 >= 2
   decon 25,3,25,3
   recipe @27,3 assembling-machine-1 iron-gear-wheel
-  at +8s
+  at +30s
   h3: paste inserter @25,3 W ghosts
   when built h3
   request @24,3 requester-chest iron-plate=30
 
   game --file lua/limit.lua 29 3 iron-gear-wheel 200
-  b45: paste out/b45.fkp @0,0 ghosts
+  b45: paste out/s02a.fkp @0,0 ghosts
   when built b45
   recipe @27,26 assembling-machine-1 assembling-machine-1
   request @24,26 requester-chest iron-plate=18 iron-gear-wheel=10 electronic-circuit=6
   recipe @27,31 assembling-machine-1 automation-science-pack
   request @30,31 requester-chest copper-plate=5 iron-gear-wheel=5
-  research logistics
+  research electric-mining-drill logistics logistic-science-pack steel-processing
   when made assembling-machine-1 >= 16
   decon 25,26,25,26
   recipe @27,26 assembling-machine-1 electric-mining-drill
-  at +8s
+  at +30s
   h4: paste inserter @25,26 W ghosts
   when built h4
   request @24,26 requester-chest iron-plate=20 iron-gear-wheel=10 electronic-circuit=6
@@ -56,7 +56,7 @@ on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining
   when made automation-science-pack >= 58
   decon 29,31,29,31
   recipe @27,31 assembling-machine-1 transport-belt
-  at +8s
+  at +30s
   h5: paste inserter @29,31 E ghosts
   when built h5
   request @30,31 requester-chest iron-plate=10 iron-gear-wheel=10
@@ -65,7 +65,7 @@ on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining
   when made electric-mining-drill >= 12
   decon 25,26,25,26
   recipe @27,26 assembling-machine-1 inserter
-  at +8s
+  at +30s
   h6: paste inserter @25,26 W ghosts
   when built h6
   request @24,26 requester-chest iron-plate=10 iron-gear-wheel=10 electronic-circuit=10
@@ -74,7 +74,7 @@ on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining
   when have transport-belt >= 290
   decon 29,31,29,31
   recipe @27,31 assembling-machine-1 stone-furnace
-  at +8s
+  at +30s
   h7: paste inserter @29,31 E ghosts
   when built h7
   request @30,31 requester-chest stone=20
@@ -84,4 +84,4 @@ on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining
   save s02
   stop
 ]
-end 100m
+end 60m

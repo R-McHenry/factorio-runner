@@ -8,3 +8,16 @@ module Bench<recipe, sig, limit> box (0, -1) (6, 1) {
   set out: logistic_condition = {first_signal: {type: item, name: $sig}, comparator: "<", constant: $limit}
   m = Assembler<entity=assembling-machine-1, recipe=$recipe> @(3, 0)
 }
+# a knot: one chest, four hands that drop into it, one from each side; a machine may stand at (0,-3) (3,0) (0,3) (-3,0). Each hand
+# stops when the network holds enough of its item.
+module Knot<n = iron-gear-wheel, nn = 0, e = iron-gear-wheel, ne = 0, s = iron-gear-wheel, ns = 0, w = iron-gear-wheel, nw = 0, chest = storage-chest> box (-1, -1) (1, 1) {
+  h = Literal<file="ents/hub.ent", chest=$chest> @(0, 0)
+  set hn: connect_to_logistic_network = true
+  set hn: logistic_condition = {first_signal: {type: item, name: $n}, comparator: "<", constant: $nn}
+  set he: connect_to_logistic_network = true
+  set he: logistic_condition = {first_signal: {type: item, name: $e}, comparator: "<", constant: $ne}
+  set hs: connect_to_logistic_network = true
+  set hs: logistic_condition = {first_signal: {type: item, name: $s}, comparator: "<", constant: $ns}
+  set hw: connect_to_logistic_network = true
+  set hw: logistic_condition = {first_signal: {type: item, name: $w}, comparator: "<", constant: $nw}
+}

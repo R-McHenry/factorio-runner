@@ -3,6 +3,7 @@ import StarterPlant, OffshorePump from "power.fk"
 import Assembler, BurnerDrill, Drill, Furnace, Lab, Requester, Provider, Chest from "machines.fk"
 import SmeltCell from "rows.fk"
 import Port, Bench from "lib.fk"
+import Knot from "lib.fk"
 
 # --- day 1: the kit
 plant = StarterPlant @(-12, -14)
@@ -32,9 +33,7 @@ fd5 = BurnerDrill<item=iron-ore, fuel=coal> @(-6, 68, rot 2)
 fs = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=5> @(-8, 60)
 fcoal = Requester<item=coal, count=40> @(-13, 60)
 feout = Provider @(6, 62)
-net feore: fd1.out, fd2.out, fd3.out, fd4.out, fd5.out -> fs[0].ore_in
 net fecoal: fcoal.take rate=0.8/s -> fs[0].fuel_in
-net feplate: fs[-1].p_out -> feout.fill
 
 # copper: three more
 cd1 = BurnerDrill<item=copper-ore, fuel=coal> @(-41, 32)
@@ -43,10 +42,48 @@ cd3 = BurnerDrill<item=copper-ore, fuel=coal> @(-43, 28, rot 2)
 cs = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=3> @(-31, 25)
 ccoal = Requester<item=coal, count=40> @(-34, 18)
 cuout = Provider @(-20, 26)
-net cuore: cd1.out, cd2.out, cd3.out -> cs[0].ore_in
 net cucoal: ccoal.take rate=0.8/s -> cs[0].fuel_in
-net cuplate: cs[-1].p_out -> cuout.fill
 
 # --- day 2: two more benches, beside the lab
 b4 = Bench<recipe=inserter, sig=assembling-machine-1, limit=60> @(24, 26)
 b5 = Bench<recipe=transport-belt, sig=stone-furnace, limit=60> @(30, 31, rot 2)
+
+# --- day 3: electric drills, a second furnace row where the trees end, and the first knots
+fe_d1 = Drill<item=iron-ore> @(-16, 72)
+fe_d2 = Drill<item=iron-ore> @(-19, 73)
+fe_d3 = Drill<item=iron-ore> @(-17, 68, rot 2)
+fe_d4 = Drill<item=iron-ore> @(-20, 69, rot 2)
+fe_d5 = Drill<item=iron-ore> @(-3, 72)
+fe_d6 = Drill<item=iron-ore> @(-23, 73)
+cu_d1 = Drill<item=copper-ore> @(-47, 32)
+cu_d2 = Drill<item=copper-ore> @(-47, 28, rot 2)
+cu_d3 = Drill<item=copper-ore> @(-50, 32)
+co_d1 = Drill<item=coal> @(48, 52, rot 3)
+co_d2 = Drill<item=coal> @(48, 55, rot 3)
+fs2 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=8> @(14, 58, rot 3)
+cs2 = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=4> @(-31, 34)
+net coal: co_d1.out, co_d2.out -> fs2[0].fuel_in, cs2[0].fuel_in
+gear1 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(2, 44)
+cab1 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(-18, 33)
+cab2 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(-14, 29)
+ec1 = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(-14, 33)
+ka = Knot<n=transport-belt, nn=300, e=inserter, ne=100, s=assembling-machine-1, ns=12, w=electric-mining-drill, nw=12, chest=storage-chest> @(0, 36)
+ka_n = Assembler<entity=assembling-machine-1, recipe=transport-belt> @(0, 33)
+ka_e = Assembler<entity=assembling-machine-1, recipe=inserter> @(3, 36)
+ka_s = Assembler<entity=assembling-machine-1, recipe=assembling-machine-1> @(0, 39)
+ka_w = Assembler<entity=assembling-machine-1, recipe=electric-mining-drill> @(-3, 36)
+red1 = Assembler<entity=assembling-machine-1, recipe=automation-science-pack> @(3, 25)
+red2 = Assembler<entity=assembling-machine-1, recipe=automation-science-pack> @(8, 27)
+net cable: cab1.take, cab2.take -> ec1.feed
+net gear: gear1.take -> ka_n.feed rate=0.2/s, ka_e.feed rate=0.1/s, ka_s.feed rate=0.1/s, ka_w.feed rate=0.1/s, red1.feed, red2.feed
+net circuit: ec1.take -> ka_e.feed rate=0.1/s, ka_s.feed rate=0.1/s, ka_w.feed rate=0.1/s
+net red: red1.take, red2.take -> lab1.feed
+
+
+# the long nets
+net feore: fd1.out, fd2.out, fd3.out, fd4.out, fd5.out -> fs[0].ore_in
+net feplate: fs[-1].p_out, fs2[-1].p_out -> feout.fill, gear1.feed, ec1.feed, ka_n.feed rate=0.2/s, ka_e.feed rate=0.1/s, ka_s.feed rate=0.2/s, ka_w.feed rate=0.2/s
+net cuore: cd1.out, cd2.out, cd3.out -> cs[0].ore_in
+net cuplate: cs[-1].p_out, cs2[-1].p_out -> cuout.fill, cab1.feed, cab2.feed, red1.feed, red2.feed
+net feore2: fe_d1.out, fe_d2.out, fe_d3.out, fe_d4.out, fe_d5.out, fe_d6.out -> fs2[0].ore_in
+net cuore2: cu_d1.out, cu_d2.out, cu_d3.out -> cs2[0].ore_in
