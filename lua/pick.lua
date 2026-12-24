@@ -1,0 +1,2 @@
+-- Takes up the belts of a ring that carry ITEM: belt and load go into the hold (then paste the drawing to lay them again). ARGS item=NAME
+local s=game.surfaces["platform-1"] local n,c=0,0 for _,b in pairs(s.find_entities_filtered{name={"transport-belt","fast-transport-belt"}}) do local k=0 for l=1,2 do k=k+b.get_transport_line(l).get_item_count(ARGS.kv.item) end if k>0 then c=c+k n=n+1 b.order_deconstruction("player") end end rcon.print(n.." belts, "..c.." "..ARGS.kv.item)
