@@ -88,7 +88,7 @@ w.req(38, -74, advanced_circuit=12); w.hand(37, -74, E); w.hand(39, -74, W)
 w.hand(33, -74, E); w.add(STORE, 32, -74); w.hand(43, -74, W); w.add(STORE, 44, -74)
 pp((35, -76), *[(x, -77) for x in range(35, 42)], (41, -76))
 w.mid("chemical-plant", 30, -77, W, recipe="sulfuric-acid"); pp((32, -76), (33, -76), (34, -76)); w.hand(30, -75, S); w.add("iron-chest", 30, -74)
-w.anc("offshore-pump", -6, -62, W); pp((-5, -62)); ptg(-5, -63, -5, -72); ptg(-5, -73, -5, -75); pp((-5, -76)); ptg(-4, -76, 6, -76); ptg(7, -76, 17, -76); ptg(18, -76, 28, -76)
+w.anc("offshore-pump", -10, -57, W); pp((-9, -57)); ptg(-8, -57, -6, -57); pp((-5, -57)); ptg(-5, -58, -5, -62); ptg(-5, -63, -5, -72); ptg(-5, -73, -5, -75); pp((-5, -76)); ptg(-4, -76, 6, -76); ptg(7, -76, 17, -76); ptg(18, -76, 28, -76)
 # ---------------------------------------------------------------- what the robots may take
 w.begin("taps0"); w.run([(42, SY + 1), (46, SY + 1)]); tap(45, -42, N, ST, 400)
 w.begin("taps")
