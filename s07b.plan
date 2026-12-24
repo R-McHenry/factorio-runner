@@ -48,6 +48,20 @@ on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
   paste out/mk_transport-belt.fkp @0,0 ghosts
   when have transport-belt >= 450
   b: paste out/eastbelt.fkp @0,0 ghosts force
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=180 iron-gear-wheel=180 advanced-circuit=180
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 roboport
+  at +8s
+  paste inserter @18,29 N ghosts
+  paste out/mk_roboport.fkp @0,0 ghosts
+  when have roboport >= 2
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=10 inserter=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 fast-inserter
+  at +8s
+  paste inserter @18,29 N ghosts
+  paste out/mk_fast-inserter.fkp @0,0 ghosts
+  when have fast-inserter >= 30
   when built p
   m: paste out/eastmine.fkp @0,0 ghosts force
   when built m and built b
