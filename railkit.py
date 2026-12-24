@@ -250,7 +250,8 @@ def cargo_schedule(group="Cargo"):
         "interrupts": [{"name": "Deliver fluid" if group == "Tank" else "Deliver", "conditions": [{"compare_type": "or", "type": "fluid_count" if group == "Tank" else "item_count", "condition": {"first_signal": sig(PARAM), "comparator": ">", "constant": 0}}],
                         "targets": [{"station": f"Drop [virtual-signal={PARAM}]", "wait_conditions": [{"compare_type": "or", "type": "empty"}]}], "inside_interrupt": False},
                        {"name": "Refuel", "conditions": [{"compare_type": "or", "type": "fuel_item_count_any", "condition": {"first_signal": sig("coal"), "comparator": "<", "constant": 25}}],
-                        "targets": [{"station": FUEL, "wait_conditions": [{"compare_type": "or", "type": "fuel_item_count_all", "condition": {"first_signal": sig("coal"), "comparator": ">", "constant": 80}}]}], "inside_interrupt": False}]}
+                        "targets": [{"station": FUEL, "wait_conditions": [{"compare_type": "or", "type": "fuel_item_count_all", "condition": {"first_signal": sig("coal"), "comparator": ">", "constant": 80}}]},
+                                    {"station": DEPOT, "wait_conditions": [{"compare_type": "or", "type": "inactivity", "ticks": 120}]}], "inside_interrupt": False}]}
 
 def train(s, nose, schedule=None, fuel="coal", fuel_n=20, wagon="cargo-wagon"):
     """A train standing with its nose at the rail end, given as (x, y, h). Rolling stock centres are 7 apart."""

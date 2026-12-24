@@ -1,0 +1,1 @@
+local o={} for _,t in pairs(game.train_manager.get_trains{}) do if t.id==50 or t.id==43 then local s=t.get_schedule() o[#o+1]=t.id..' cur '..s.current..' '..serpent.line(s.get_records()) o[#o+1]=serpent.line(s.get_interrupts()):sub(1,1500) end end rcon.print(table.concat(o,'\n'))

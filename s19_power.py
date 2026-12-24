@@ -32,6 +32,11 @@ def coal_home(r, sp, w, g):
     r.wait(lambda: r.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{force='player',area={{45,30},{135,58}},to_be_deconstructed=true}) do n=n+1 end rcon.print(n)") == "0", "the old coal line lifted", every=3 * SEC, limit=10 * MIN)
     S = coal_drop(); r.lay(S, "Drop coal at home"); COAL.append(over); g.sheets["town 1"] = town1_now; g.__dict__.pop("_d", None)
     r.wait(lambda: not lost(r, S) and not {k: v for k, v in bill_of_ghosts(r, 60, 30, 135, 60).items() if "turret" not in k}, "the coal bay stands", every=10 * SEC, limit=20 * MIN); r.go(2 * MIN); r.say(power.state(r), "lacks", lost(r, town1_now())[:5]); r.save("s19g")
+def rest(r):
+    """The shared timetable, changed once for every train of the group: after Fuel a train goes to a Depot. Without that line its next stop is Load, and when
+    nobody asks for anything it rests on the fuel track, with the coal train behind it (47:56)."""
+    r.say("after Fuel to a Depot", r.lua("""local d=0 for _,t in pairs(game.train_manager.get_trains{}) do if t.group=='Cargo' and d==0 then local s=t.get_schedule() local I=s.get_interrupts() for _,i in pairs(I) do if i.name=='Refuel' and #i.targets==1 then i.targets[2]={station='Depot',wait_conditions={{type='inactivity',compare_type='or',ticks=120}}} d=d+1 end end s.set_interrupts(I) end end
+for _,t in pairs(game.train_manager.get_trains{}) do if t.state==defines.train_state.destination_full and t.station and t.station.backer_name~='Depot' then local s=t.get_schedule() for i,q in pairs(s.get_records()) do if q.station=='Depot' then s.go_to_station(i) end end end end rcon.print(d)"""))
 def shop(r, w):
     """Two more quads. Requester chests cannot be made yet: one comes from the reactor that has had no cells for days, one from the line of blue packs that stands full."""
     import s11_rocket; from parts import quad

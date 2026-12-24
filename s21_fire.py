@@ -7,7 +7,7 @@ LEARN21 = ["flamethrower", "refined-flammables-1", "laser-shooting-speed-1", "re
 def begin21(name):
     r, sp, w, g = begin17(name); COAL.append(over); g.sheets["town 1"] = town1_now; g.sheets["depots"] = depot_yard; fleet(r, g, 7); w.only = False; w.farx = 330                    # what lies in ghosts beyond the iron mine waits for a walk of its own
     if name != "s19f": quads(w)
-    r.agenda = list(LEARN21); r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study(); return r, sp, w, g
+    r.agenda = list(LEARN21); r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study(); rest(r); return r, sp, w, g
 def tidy(r, n=8):
     """Storage beside the benches. What a bench no longer needs went to one chest ninety tiles off, and for hours the carriers did nothing else (48:40)."""
     r.lua("local c=game.surfaces.nauvis.find_entities_filtered{name='storage-chest',position={9.5,11.5},radius=.6}[1] if c then c.storage_filter='logistic-robot' end rcon.print(1)")
