@@ -156,7 +156,7 @@ class Ring:
         s.hand(*s.place(side, u + 1, 1), out, "inserter", limit=(product, limit), tag=tag)
     def drill(s, side, u, ore, limit, tag="drills"):
         out, inn = s.dirs(side); s.limits[ore] = max(s.limits.get(ore, 0), limit)
-        s.l.put("electric-mining-drill", *s.place(side, u, 2), inn, tag=f"{s.name}.{tag}", ring=s.name, wired=True, circuit_enabled=True, circuit_condition=cond(ore, "<", limit))
+        s.l.put("electric-mining-drill", *s.place(side, u, 2), inn, tag=f"{s.name}.{tag}", ring=s.name, wired=True, circuit_enabled=True, circuit_read_resources=False, circuit_condition=cond(ore, "<", limit))
     def ask(s, side, u, item, count, limit, tag="ask", kind="fast-inserter", chest="requester-chest"):
         out, inn = s.dirs(side); s.l.put(chest, *s.place(side, u, 2), tag=f"{s.name}.{tag}", request_filters={"sections": [{"index": 1, "filters": [dict(f, count=count) for f in filt([item])]}]})
         s.hand(*s.place(side, u, 1), out, kind, limit=(item, limit), tag=tag)
