@@ -1,0 +1,13 @@
+# Stage 3, the wait: everything the silo needs, learned on what stands. Advanced oil as soon as it is known.
+from blue_runs
+on r1 repeat 1m when alert no-research do research research-speed-1 battery flammables concrete advanced-oil-processing lubricant low-density-structure
+on r2 repeat 1m when alert no-research and research lubricant do research electric-engine robotics processing-unit rocket-fuel advanced-material-processing-2 logistic-robotics rocket-silo
+[ when research advanced-oil-processing
+  recipe @11,-18 oil-refinery advanced-oil-processing
+  recipe @20,-18 oil-refinery advanced-oil-processing
+]
+[ when research rocket-silo
+  save silo_known
+  stop
+]
+end 2400m

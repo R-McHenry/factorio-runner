@@ -36,7 +36,7 @@ on study3 repeat 1m when alert no-research and research chemical-science-pack do
   when research oil-gathering
   o: paste out/oil_basic.fkp @0,0 ghosts
   when made pumpjack >= 3
-  decon 21,12,24,14                        # the pumpjacks' machine goes on to tanks
+  decon 22,12,25,14                        # the pumpjacks' machine goes on to tanks
   at +30s
   request @26,13 requester-chest iron-plate=60 steel-plate=40 iron-gear-wheel=40 electronic-circuit=40 pipe=40 stone-brick=20 assembling-machine-1=4
   paste out/h5w_tank.fkp @0,0 ghosts
