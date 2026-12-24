@@ -1,10 +1,12 @@
 """Stage 21: fire. At 49:55 a wave of ninety from the northwest walked through guns and lasers, cut the water and put the lights out for good.
 Fifty packs teach the flamethrower turret, and since stage 18 crude runs through the house: a pipe of its own goes round the west and the south,
-and the turrets stand in it like beads, each passing the crude to the next. Runs from s17h0 (46:55)."""
+and the turrets stand in it like beads, each passing the crude to the next. Runs from s19f (43:40), when the iron mine still stood: the platform came first once (46:51), and the house fell round it."""
 from s19_power import *
+from fk.game import write as W
 LEARN21 = ["flamethrower", "refined-flammables-1", "laser-shooting-speed-1", "refined-flammables-2", "laser-weapons-damage-2", "laser-shooting-speed-2", "stronger-explosives-3", "logistic-system", "braking-force-1"]
 def begin21(name):
-    r, sp, w, g = begin17(name); COAL.append(over); g.sheets["town 1"] = town1_now; g.sheets["depots"] = depot_yard; fleet(r, g, 7); quads(w); w.only = True
+    r, sp, w, g = begin17(name); COAL.append(over); g.sheets["town 1"] = town1_now; g.sheets["depots"] = depot_yard; fleet(r, g, 7); w.only = False; w.farx = 330                    # what lies in ghosts beyond the iron mine waits for a walk of its own
+    if name != "s19f": quads(w)
     r.agenda = list(LEARN21); r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study(); return r, sp, w, g
 def tidy(r, n=8):
     """Storage beside the benches. What a bench no longer needs went to one chest ninety tiles off, and for hours the carriers did nothing else (48:40)."""
@@ -33,17 +35,41 @@ def beads(S, no, start, run, groups, n=2):
 def ring21(r):
     no = power.taken(r, -75, -60, 215, 100); S = Sheet2()
     beads(S, no, (62, 60), [(62, 75), (-46, 75), (-46, -34)], {1: [36, 4, -30], 2: [44, 18, -4, -30]}); beads(S, no, (63, 75), [(192, 75)], {0: [80, 108, 136, 164, 186]}); return S
+def fuel_fix(r):
+    """The bay as it is drawn now: s19f still has the one whose hands empty the locomotives."""
+    S = coal_drop(); r.decon(121, 34, 122, 36, ["fast-inserter", "inserter", "steel-chest"]); r.decon(120, 36, 120, 36, ["inserter"]); r.decon(123, 35, 123, 35, ["fast-inserter"])
+    r.wait(lambda: r.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{force='player',area={{119,33},{127,38}},to_be_deconstructed=true}) do n=n+1 end rcon.print(n)") == "0", "cleared", every=2 * SEC, limit=5 * MIN)
+    r.lay(S, "the fuel's own chest"); r.wait(lambda: not lost(r, S) and not bill_of_ghosts(r, 105, 33, 130, 42), "the chest stands", every=3 * SEC, limit=5 * MIN); r.carry(120, 35, "coal", 200, name="steel-chest")
+MINE = [(290, -66), (308, -50), (270, -64)]
+def hold(r, sp, w, g):
+    """Fifty biters stand by the iron mine and six guns between them and it. Eighteen lasers and forty guns go there in one walk, and the spider stays."""
+    if not r.stock("spidertron") and bill_of_ghosts(r, 240, -90, 330, -20).get("laser-turret", 0) < 6: [laser_post(r, *q) for q in MINE]
+    S = Sheet2(); [S.merge(turrets(cluster(x, y, n, 6))) for x, y, n in ((284, -74, 18), (316, -60, 12), (262, -70, 10))]; r.lay(S, "guns at the iron mine")
+    left = bill_of_ghosts(r, 240, -90, 330, -20); left.pop("_", None); left["gun-turret"] = min(60, left.get("gun-turret", 0)); left["firearm-magazine"] = 400; r.say("the mine wants", left); w.want = dict(left)
+    w.until(lambda: all(r.stock(k) + sp.trunk().get(k, 0) >= v for k, v in left.items()), "lasers, guns and rounds for the mine", limit=60 * MIN, hook=HOOK(g))
+    crew(r, sp); t = sp.trunk(); sp.load({**left, "rocket": min(700, r.stock("rocket") + t.get("rocket", 0))}, limit=8 * MIN); g.tubes(); sp.bold = 90; sp.back = [(237, -20), (224, 40), (120, 24)]; r.say("off to the mine, rockets", g.rockets(), "health", int(sp.hp()))
+    sp.build([(208, 30), (224, 40), (237, -20), (237, -44), (252, -52), (268, -54), (284, -54), (300, -54), (306, -56), (284, -62), (268, -60)]); r.say("rounds", plain(r), rounds(r, low=7, n=10, area=(240, -90, 330, -20), kind="firearm-magazine")); sp.build([(284, -56), (304, -54), (268, -58), (284, -56)]); r.say("left", bill_of_ghosts(r, 240, -90, 330, -20), "health", int(sp.hp())); r.save("s21m")
+def plain(r):
+    """The new guns ask for piercing rounds and there are none: the plain ones will do."""
+    return r.lua("local n=0 for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{type='item-request-proxy',area={{240,-90},{330,-20}}}) do p.destroy() n=n+1 end rcon.print(n)")
+def post(r, sp, w, g, at=(284, -55)):
+    """The guard's round without its hunts; the spider stands at the mine and goes home only to be mended."""
+    def hook():
+        g.small(); defence.staff(r); g.tubes()
+        if sp.hp() < 1500: sp.bold = 90; sp.crew_in(); sp.walk((237, -20), (224, 40), (120, 24)); g.heal(2800); sp.walk((120, 24), (224, 40), (237, -20), at)
+    return hook
 def fire(r, sp, w, g):
-    tidy(r); w.want = {"military-science-pack": 60, "storage-chest": 8, "pipe-to-ground": 20}; w.until(lambda: r.known("flamethrower"), "flamethrower turrets known", limit=150 * MIN, hook=HOOK(g)); r.save("s21a")
+    tidy(r); w.want = {"military-science-pack": 60, "storage-chest": 8, "pipe-to-ground": 20}; w.until(lambda: r.known("flamethrower"), "flamethrower turrets known", limit=150 * MIN, hook=post(r, sp, w, g)); r.save("s21a")
 def lay21(r, sp, w, g):
     """The pipe first, whole: a turret that has no crude is a wall that bites nobody."""
     S = ring21(r) if r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name=\"flamethrower-turret\"})") == "0" else None
     if S: r.say("the ring of fire wants", dict(bill(S))); r.lay(S, "the ring of fire")
     left = lambda: {k: v for k, v in bill_of_ghosts(r, -75, -60, 215, 100).items() if k in ("pipe", "pipe-to-ground", "flamethrower-turret")}
-    w.want = {k: v for k, v in left().items() if k != "flamethrower-turret"}; w.until(lambda: not any(k[:4] == "pipe" for k in left()), "the pipe is whole", limit=60 * MIN, hook=HOOK(g))
-    w.want = {**left(), "military-science-pack": 60, "laser-turret": 6}; w.until(lambda: not left(), "the ring burns", limit=100 * MIN, hook=HOOK(g)); r.save("s21b")
+    w.want = {k: v for k, v in left().items() if k != "flamethrower-turret"}; w.until(lambda: not any(k[:4] == "pipe" for k in left()), "the pipe is whole", limit=60 * MIN, hook=post(r, sp, w, g))
+    w.want = {**left(), "military-science-pack": 60, "laser-turret": 6}; w.until(lambda: not left(), "the ring burns", limit=100 * MIN, hook=post(r, sp, w, g)); r.save("s21b")
 if __name__ == "__main__":
     r, sp, w, g = begin21(sys.argv[1]); a = sys.argv[2]
+    if a == "all": fuel_fix(r); tidy(r); shop(r, w); hold(r, sp, w, g); a = "fire"
+    if a == "hold": hold(r, sp, w, g); a = "fire"
     if a == "fire": fire(r, sp, w, g); a = "ring"
-    if a == "ring": lay21(r, sp, w, g); a = "iron"
-    if a == "iron": iron(r, sp, w, g)
+    if a == "ring": lay21(r, sp, w, g); a = "ship"

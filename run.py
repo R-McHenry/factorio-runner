@@ -188,10 +188,10 @@ class Workshop:
     RAW = {"iron-plate", "copper-plate", "steel-plate", "stone", "coal", "stone-brick", "plastic-bar", "sulfur", "battery", "wood", "uranium-fuel-cell", "iron-ore", "copper-ore"}
     def __init__(s, r, B, want=None): s.r, s.B = r, B; s.want = dict(want or {}); s.benches = [i for i in range(len(B.plots)) if i not in (4, 7, 8, 9)]; B.quiet = True
     def lacks(s):
-        d = s.r.js("""local g={_=0} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost'}) do local i=e.ghost_prototype.items_to_place_this[1] g[i.name]=(g[i.name] or 0)+i.count g._=g._+1 end
+        d = s.r.js("""local g={_=0} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost'}) do local p=e.position local i=e.ghost_prototype.items_to_place_this[1] if (p.x<FARX and p.y>-125 and p.y<125) then g[i.name]=(g[i.name] or 0)+i.count g._=g._+1 end end
 for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{type='item-request-proxy'}) do for _,q in pairs(p.item_requests) do g[q.name]=(g[q.name] or 0)+q.count end end
 local s={_=0} for _,n in pairs(game.forces.player.logistic_networks.nauvis or {}) do for _,i in pairs(n.get_contents()) do s[i.name]=(s[i.name] or 0)+i.count end end
-local on={_=0} for n,x in pairs(game.forces.player.recipes) do if x.enabled then on[n]=1 end end return {g=g,s=s,on=on}""")
+local on={_=0} for n,x in pairs(game.forces.player.recipes) do if x.enabled then on[n]=1 end end return {g=g,s=s,on=on}""".replace("FARX", str(getattr(s, "farx", 1e9))).replace("p.y>-125 and p.y<125", "p.y>-125 and p.y<125" if hasattr(s, "farx") else "true"))
         return d["g"], d["s"], d["on"]
     def needs(s):
         g, st, on = s.lacks(); s.st = st; s.on = on; left = dict(st); need = {}

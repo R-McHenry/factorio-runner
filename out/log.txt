@@ -9219,3 +9219,103 @@
 48:33:20  quad 1: 4 machines -> pipe-to-ground, up to 29
 48:33:20  quad 2: 4 machines -> pipe, up to 140
 48:33:20  bench 0: pipe -> pipe, up to 140
+49:33:24  GAVE UP the pipe is whole needs {} ghosts {'_': 417, 'laser-turret': 28, 'medium-electric-pole': 21, 'flamethrower-turret': 20, 'gun-turret': 100, 'electric-mining-drill': 51, 'transport-belt': 158, 'pipe-to-ground': 16, 'pipe': 8, 'stone-furnace': 15, 'piercing-rounds-magazine': 674, 'construction-robot': 11}
+49:33:24  quad 0: 4 machines -> engine-unit, up to 103
+49:33:24  quad 1: 4 machines -> iron-gear-wheel, up to 402
+49:33:24  quad 2: 4 machines -> pipe, up to 410
+49:33:24  bench 0: pipe -> laser-turret, up to 9
+49:34:04  quad 2: 4 machines -> electronic-circuit, up to 123
+43:40:41  ok: cleared
+43:40:41  lay the fuel's own chest import 0 entities 206 ghosts 3 revived 0 bad 0
+43:41:11  ok: the chest stands
+43:41:11  lay storage by the benches import 0 entities 8 ghosts 8 revived 0 bad 0
+43:41:11  lay two quads import 0 entities 35 ghosts 22 revived 0 bad 0
+43:41:11    REFUSED by the ground: 4 [('inserter', 79.5, 9.5, 4), ('inserter', 80.5, 8.5, 8), ('inserter', 80.5, 10.5, 0), ('inserter', 81.5, 9.5, 12)]
+43:41:11  quad 1: 4 machines -> storage-chest, up to 12
+43:41:11  bench 0: assembling-machine-2 -> assembling-machine-1, up to 4
+43:41:51  bench 0: assembling-machine-1 -> advanced-circuit, up to 13
+43:43:11  ok: two more quads
+43:43:11  saved s20b
+43:43:11  lay lasers at 290,-66 import 0 entities 8 ghosts 7 revived 0 bad 0
+43:43:11  lay lasers at 309,-50 import 0 entities 8 ghosts 7 revived 0 bad 0
+43:43:11  lay lasers at 270,-64 import 0 entities 8 ghosts 7 revived 0 bad 0
+43:43:11  lay guns at the iron mine import 0 entities 40 ghosts 34 revived 0 bad 0
+43:43:11    REFUSED by the ground: 6 [('gun-turret', 289, -72, 0), ('gun-turret', 289, -70, 0), ('gun-turret', 311, -58, 0), ('gun-turret', 313, -58, 0), ('gun-turret', 315, -58, 0), ('gun-turret', 317, -58, 0)]
+43:43:11  the mine wants {'gun-turret': 56, 'medium-electric-pole': 3, 'laser-turret': 18, 'firearm-magazine': 400}
+43:43:11  quad 0: 4 machines -> laser-turret, up to 21
+43:43:11  quad 1: 4 machines -> firearm-magazine, up to 402
+43:43:11  quad 2: 4 machines -> laser-turret, up to 21
+43:43:11  bench 0: advanced-circuit -> firearm-magazine, up to 402
+43:55:11  quad 0: 4 machines -> firearm-magazine, up to 402
+43:55:11  quad 1: 4 machines -> laser-turret, up to 20
+43:55:11  quad 2: 4 machines -> firearm-magazine, up to 402
+43:56:31  quad 1: 4 machines -> firearm-magazine, up to 402
+43:58:31  quad 0: 4 machines -> laser-turret, up to 20
+43:58:31  quad 1: 4 machines -> medium-electric-pole, up to 5
+43:58:31  quad 2: 4 machines -> laser-turret, up to 20
+43:58:31  bench 0: firearm-magazine -> laser-turret, up to 20
+43:59:11  quad 1: 4 machines -> laser-turret, up to 20
+43:59:51  trains: set to automatic 0 cars of broken ones taken away 2
+44:04:31  quad 0: 4 machines -> medium-electric-pole, up to 5
+44:05:11  quad 0: 4 machines -> laser-turret, up to 21
+44:13:44  lay guns at the iron mine import 0 entities 40 ghosts 0 revived 0 bad 0
+44:13:44    REFUSED by the ground: 6 [('gun-turret', 289, -72, 0), ('gun-turret', 289, -70, 0), ('gun-turret', 311, -58, 0), ('gun-turret', 313, -58, 0), ('gun-turret', 315, -58, 0), ('gun-turret', 317, -58, 0)]
+44:13:45  the mine wants {'gun-turret': 60, 'medium-electric-pole': 11, 'laser-turret': 18, 'electric-mining-drill': 31, 'transport-belt': 54, 'firearm-magazine': 400}
+44:13:47  quad 0: 4 machines -> laser-turret, up to 20
+44:13:48  quad 1: 4 machines -> electric-mining-drill, up to 34
+44:13:48  quad 2: 4 machines -> transport-belt, up to 57
+44:13:48  bench 0: laser-turret -> laser-turret, up to 20
+44:13:50  lay a train at (130, 29, 4) import 0 entities 3 ghosts 3 revived 0 bad 0
+44:13:51  a new train for the fleet
+44:16:31  quad 2: 4 machines -> electric-mining-drill, up to 33
+44:21:51  ok: lasers, guns and rounds for the mine
+44:21:54  spider: asked 1
+44:29:54  GAVE UP waiting: spider loaded
+44:29:54  spider lacks {'rocket': 400}
+44:29:54  off to the mine, rockets 700 health 3000
+44:32:22  spider leaves 4 orders at (268, -54)
+44:33:56  spider leaves 2 orders at (300, -54)
+44:35:04  spider leaves 6 orders at (306, -56)
+44:36:12  spider leaves 16 orders at (284, -62)
+44:37:20  spider leaves 16 orders at (268, -60)
+44:37:20  rounds 32 60
+44:39:43  spider leaves 6 orders at (304, -54)
+44:40:51  spider leaves 10 orders at (268, -58)
+44:40:54  left {'gun-turret': 8, 'medium-electric-pole': 1, 'laser-turret': 1} health 3000
+44:40:54  saved s21m
+44:40:54  lay storage by the benches import 0 entities 8 ghosts 8 revived 0 bad 0
+44:40:54  quad 0: 4 machines -> piercing-rounds-magazine, up to 33
+44:40:54  quad 1: 4 machines -> stone-wall, up to 63
+44:40:54  quad 2: 4 machines -> electronic-circuit, up to 28
+44:40:54  bench 0: laser-turret -> firearm-magazine, up to 32
+44:41:34  quad 2: 4 machines -> advanced-circuit, up to 11
+44:42:54  quad 2: 4 machines -> storage-chest, up to 11
+44:43:34  quad 1: 4 machines -> advanced-circuit, up to 8
+44:43:34  bench 0: firearm-magazine -> steel-chest, up to 8
+44:44:14  quad 1: 4 machines -> piercing-rounds-magazine, up to 33
+44:44:14  quad 2: 4 machines -> piercing-rounds-magazine, up to 33
+44:44:14  bench 0: steel-chest -> piercing-rounds-magazine, up to 33
+44:46:54  quad 0: 4 machines -> firearm-magazine, up to 33
+44:50:14  quad 1: 4 machines -> firearm-magazine, up to 33
+44:50:14  quad 2: 4 machines -> firearm-magazine, up to 33
+44:50:54  quad 0: 4 machines -> piercing-rounds-magazine, up to 33
+44:50:54  quad 1: 4 machines -> piercing-rounds-magazine, up to 33
+44:50:54  quad 2: 4 machines -> piercing-rounds-magazine, up to 33
+44:52:14  lay storage by the benches import 0 entities 8 ghosts 8 revived 0 bad 0
+44:52:14  quad 0: 4 machines -> firearm-magazine, up to 1124
+44:52:14  quad 1: 4 machines -> laser-turret, up to 18
+44:52:14  quad 2: 4 machines -> advanced-circuit, up to 54
+44:52:14  bench 0: piercing-rounds-magazine -> electronic-circuit, up to 369
+44:54:54  quad 2: 4 machines -> piercing-rounds-magazine, up to 909
+44:58:14  quad 1: 4 machines -> electronic-circuit, up to 208
+44:58:14  bench 0: electronic-circuit -> transport-belt, up to 60
+44:59:34  bench 0: transport-belt -> laser-turret, up to 19
+45:02:14  quad 1: 4 machines -> stone-furnace, up to 15
+45:03:34  quad 1: 4 machines -> splitter, up to 9
+45:04:54  quad 1: 4 machines -> electronic-circuit, up to 158
+45:05:34  bench 0: laser-turret -> transport-belt, up to 36
+45:06:14  bench 0: transport-belt -> laser-turret, up to 20
+45:10:54  quad 1: 4 machines -> electronic-circuit, up to 217
+45:12:14  quad 1: 4 machines -> laser-turret, up to 18
+45:12:14  bench 0: laser-turret -> underground-belt, up to 13
+45:12:54  bench 0: underground-belt -> electronic-circuit, up to 177

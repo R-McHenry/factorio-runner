@@ -13,11 +13,11 @@ def patch(S, k):
     P = Sheet2(); miss = set(k); P.wires = [w for w in S.wires if w[0] in miss or w[2] in miss]
     for q in miss | {a for w in P.wires for a in (w[0], w[2])}: P.e[q] = S.e[q]
     return P
-def rounds(r, low=6, n=10, area=FAR):
+def rounds(r, low=6, n=10, area=FAR, kind="piercing-rounds-magazine"):
     """Turrets short of rounds ask for more, as a player's click on their ammunition slot does."""
     return int(r.lua(f"""local S=game.surfaces.nauvis local n=0 for _,t in pairs(S.find_entities_filtered{{name='gun-turret',force='player',area={{{{{area[0]},{area[1]}}},{{{area[2]},{area[3]}}}}}}}) do
 local inv=t.get_inventory(defines.inventory.turret_ammo) local c=inv.get_item_count() local wait=S.count_entities_filtered{{type='item-request-proxy',position=t.position,radius=0.8}}
-if c<{low} and wait==0 then local kind=c>0 and inv[1].name or 'piercing-rounds-magazine'
+if c<{low} and wait==0 then local kind=c>0 and inv[1].name or '{kind}'
 S.create_entity{{name='item-request-proxy',position=t.position,force='player',target=t,modules={{{{id={{name=kind}},items={{in_inventory={{{{inventory=defines.inventory.turret_ammo,stack=0,count={n}-c}}}}}}}}}}}} n=n+1 end end rcon.print(n)"""))
 def asked(r, area=FAR):
     """What the ghosts and the requests of an area want, and where: ({item: n}, [(x, y)])."""
