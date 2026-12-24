@@ -132,3 +132,38 @@ def queue(g):
     return g.lua("""local F=game.forces.player local o={} for _,n in ipairs{%s} do if #F.research_queue>=7 then break end local t=F.technologies[n]
  if not t then rcon.print('no '..n) elseif not t.researched and t.enabled then local q=false for _,x in pairs(F.research_queue) do if x==t then q=true end end
  if not q and not t.prototype.research_trigger and F.add_research(n) then o[#o+1]=n end end end rcon.print(table.concat(o,' '))""" % ','.join(f"'{t}'" for t in ORDER)).strip()
+
+def prune(g, kind='medium-electric-pole'):
+    """poles that light nothing alone and that no net hangs on, ordered out"""
+    import json, math
+    t = json.loads(g.lua("""local o,q={},{} for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{type='electric-pole',force='player'}) do o[#o+1]={p.position.x,p.position.y,p.name} end
+ for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{force='player'}) do local n=e.name=='entity-ghost' and e.ghost_name or e.name if prototypes.entity[n].electric_energy_source_prototype then local b=e.bounding_box q[#q+1]={(b.left_top.x+b.right_bottom.x)/2,(b.left_top.y+b.right_bottom.y)/2,(b.right_bottom.x-b.left_top.x)/2,(b.right_bottom.y-b.left_top.y)/2} end end
+ rcon.print(helpers.table_to_json{o=o,q=q})"""))
+    P = t['o']; Q = t['q']; sup = [[] for _ in Q]
+    cell = {}
+    for i, q in enumerate(Q): cell.setdefault((int(q[0])//16, int(q[1])//16), []).append(i)
+    serves = []
+    for k, p in enumerate(P):
+        a = POLE[p[2]][0]; s = []
+        for cx in range(int(p[0])//16-1, int(p[0])//16+2):
+            for cy in range(int(p[1])//16-1, int(p[1])//16+2):
+                for i in cell.get((cx, cy), ()):
+                    q = Q[i]
+                    if abs(p[0]-q[0]) < a+q[2]-.05 and abs(p[1]-q[1]) < a+q[3]-.05: s.append(i); sup[i].append(k)
+        serves.append(s)
+    adj = [[j for j, q in enumerate(P) if j != k and math.dist(p[:2], q[:2]) <= min(POLE[p[2]][1], POLE[q[2]][1])] for k, p in enumerate(P)]
+    alive = [True]*len(P); out = []
+    def linked(k):
+        n = [j for j in adj[k] if alive[j]]
+        if not n: return False
+        seen = {n[0]}; st = [n[0]]; want = set(n) - {n[0]}
+        while st and want:
+            a = st.pop()
+            for b in adj[a]:
+                if alive[b] and b != k and b not in seen: seen.add(b); want.discard(b); st.append(b)
+        return not want
+    for k in sorted(range(len(P)), key=lambda k: len(serves[k])):
+        if P[k][2] != kind: continue
+        if all(sum(alive[j] for j in sup[i]) > 1 for i in serves[k]) and linked(k): alive[k] = False; out.append(P[k])
+    for x, y, _ in out: g.lua(f"game.surfaces.nauvis.find_entities_filtered{{name='{kind}',position={{{x},{y}}}}}[1].order_deconstruction('player')")
+    return len(out)

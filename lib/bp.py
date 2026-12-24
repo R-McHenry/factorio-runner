@@ -103,6 +103,7 @@ def poles(L, kind='medium-electric-pole', off=(), standing=(), box=None, spare=0
     def sup(px, py, n, a): return abs(px-n[0]) < a + n[2] - .01 and abs(py-n[1]) < a + n[3] - .01
     left = {i for i, n in enumerate(need) if not any(sup(p[0], p[1], n, POLE[p[2]][0]) for p in P)}
     cand = {}
+    if box is None and not L.occ: box = (min(int(n[0]) for n in need)-8, min(int(n[1]) for n in need)-8, max(int(n[0]) for n in need)+9, max(int(n[1]) for n in need)+9)
     if box is None:
         xs = [c[0] for c in L.occ]; ys = [c[1] for c in L.occ]; box = (min(xs)-1, min(ys)-1, max(xs)+2, max(ys)+2)
         if P and P[0:len(standing)]:
@@ -150,7 +151,8 @@ def poles(L, kind='medium-electric-pole', off=(), standing=(), box=None, spare=0
         main = c[0]
         a, b = min(((i, j) for i in range(len(P)) for j in range(len(P)) if c[i] == main and c[j] != main), key=lambda ij: dist(P[ij[0]], P[ij[1]]))
         A, B = P[a], P[b]
-        ok = [k for k in cand if dist((k[0]+off_c, k[1]+off_c), A) <= min(reach, POLE[A[2]][1])]
+        rr = min(reach, POLE[A[2]][1]); ir = int(rr)+1
+        ok = [(int(A[0])+i, int(A[1])+j) for i in range(-ir, ir+1) for j in range(-ir, ir+1) if dist((int(A[0])+i+off_c, int(A[1])+j+off_c), A) <= rr and free(int(A[0])+i, int(A[1])+j)]
         if not ok: break
         k = min(ok, key=lambda k: dist((k[0]+off_c, k[1]+off_c), B))
         if dist((k[0]+off_c, k[1]+off_c), B) >= dist(A, B): break

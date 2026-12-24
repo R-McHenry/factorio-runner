@@ -35,6 +35,10 @@ for _,h in pairs(s.find_entities_filtered{{area={{{{e.position.x-3,e.position.y-
  if h.drop_target==e and h.held_stack.valid_for_read and not want[h.held_stack.name] then local n=h.pickup_target and h.pickup_target.insert{{name=h.held_stack.name,count=h.held_stack.count}} or 0
   if n==h.held_stack.count then h.held_stack.clear() end end end   -- a wrong item in the hand goes back where it came from (a player takes the hand up and puts it down again)
 rcon.print('{rec} at {x},{y}')""").strip()
+def flows(g, *items, minutes=10):
+    """made and used a minute, over the last ten minutes"""
+    t = ','.join(f"'{i}'" for i in items)
+    return g.lua("local f=game.forces.player.get_item_production_statistics('nauvis') local o={} for _,i in ipairs{%s} do local a=f.get_flow_count{name=i,category='input',precision_index=defines.flow_precision_index.ten_minutes,count=false} local b=f.get_flow_count{name=i,category='output',precision_index=defines.flow_precision_index.ten_minutes,count=false} o[#o+1]=string.format('%%s +%%.0f -%%.0f',i,a,b) end rcon.print(table.concat(o,' | '))" % t).strip()
 def decon(g, x0, y0, x1, y1, names=None):
     """what stands in the cells x0..x1, y0..y1 ordered out (names: only these)"""
     f = ",name={%s}" % ','.join(f"'{n}'" for n in names) if names else ''
