@@ -282,14 +282,15 @@ def tape(r, pages, minutes, seen=0, laid=0):
     """the game goes on by itself; here it is only watched, and research chosen"""
     g = r.g
     r.every(1, lambda: r.study() if g.lua("rcon.print(#game.forces.player.research_queue)") == "0" else None)
-    last, left = g.g.tick(), len(pages) - laid
+    tape = len(program.steps()[2])        # behind it the lap, and the territory's pages
+    last, left = g.g.tick(), tape - laid
     while g.g.tick() < minutes * 3600:
         r.step(1)
         for l in g.j(f"remote.call('seed','log',{seen + 1})") or []:
             seen += 1
-            if l["k"] == "deploy" and l["p"] >= program.FIRST:
-                last, left = l["t"], len(pages) - 1 - (l["p"] - program.FIRST)
-                if l["p"] % 2 == 0:
+            if l["k"] == "deploy" and (l["x"], l["y"]) == program.STEM:
+                last, left = l["t"], max(0, tape - 1 - (l["p"] - program.FIRST))
+                if l["p"] % 2 == 0 and left:
                     g.g.save(f"p{l['p']}")
                 r.say("THE MERISTEM LAYS", l["p"], pages[l["p"] - program.FIRST]["blueprint"]["label"], "things", l["n"])
         if g.g.tick() >= r.told:
@@ -304,7 +305,7 @@ def tape(r, pages, minutes, seen=0, laid=0):
 
 def stuck(r, pages, left):
     """what the waiting page asks for and the stock does not hold"""
-    k = len(pages) - left
+    k = len(program.steps()[2]) - left
     bill = program.bills()[k][3]
     return pages[k]["blueprint"]["label"], {n: (r.have(n), v) for n, v in bill.items() if r.have(n) < v}
 

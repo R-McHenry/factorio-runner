@@ -11,13 +11,13 @@ import seed
 from seed import BENCHES, LIMIT, AUTO, M, Part, bench_at
 
 ON = True                # False plays the older way: the player lays the organs (run.growth)
-import lattice
-STANDING = lattice.BILL    # what the mall goes on making when the tape has run out: the next cell of the territory
+import territory
+STANDING = territory.STANDING    # what the mall goes on making when the tape has run out: the next cell of the territory
 FIRST = 10               # pages 1 to 9 are cells
 STEM = (10, 9)           # the meristem's deployer
 WAIT = 600               # ticks the stock must hold the bill
 BRAIN = ("dep", "say", "if", "eye", "theirs")
-MAKES = {3: ("assembling-machine-1", "electric-mining-drill", "inserter", "blueprint-deployer"),
+MAKES = {3: ("assembling-machine-1", "electric-mining-drill", "inserter", "blueprint-deployer", "firearm-magazine"),
          6: ("constant-combinator", "decider-combinator", "area-scanner", "arithmetic-combinator")}
 KEEP = {"assembling-machine-1": 2, "electric-mining-drill": 4, "inserter": 20, "blueprint-deployer": 1,
         "constant-combinator": 1, "decider-combinator": 1, "area-scanner": 1}
@@ -48,16 +48,19 @@ def at(page, x, y):
     return Cell().merge(c, x - o[0], y - o[1], f"p{page}_")
 
 
-def stem(page=0, bill=None, cut=None):
+def stem(page=0, bill=None, cut=None, low=None):
     """the meristem as it stands while it waits for `bill` to lay `page`; `cut` is a box x, y, w, h (both sizes odd) its
-    second deployer, the knife, orders out"""
+    second deployer, the knife, orders out; `low`: it waits until the stock of any of these has sunk under a number"""
     c = Cell()
     x, y = STEM
     c.add("s_dep", "blueprint-deployer", x, y)
     c.add("s_say", "constant-combinator", x + 1, y, **constant(dict(P=page, D=WAIT)))
     # each condition looks at the stock's green wire; the count comes back on the red one
     conds = [(i, ">=", n, "green") for i, n in sorted((bill or {}).items())] or ([("G", ">", 100000, "green")] if bill is None else [])
-    d = decider(conds + [("G", "<", 60, "green")], count=True)
+    calm = [("G", "<", 60, "green")]
+    if low:
+        conds = [q for j, (i, n) in enumerate(low.items()) for q in ([("or",) * (j > 0) + (i, "<", n, "green")] + calm)][:-1]
+    d = decider(conds + calm, count=True)
     for o in d["control_behavior"]["decider_conditions"]["outputs"][:1]:
         o["networks"] = {"red": True, "green": False}
     c.add("s_if", "decider-combinator", x + 2, y, E, **d)
@@ -142,7 +145,7 @@ def steps():
          {"advanced-circuit": 6, "engine-unit": 4, "sulfur": 2}),
         # packs lie about when the labs have nothing left to do with them: then there is a tech for roboports, or never
         ("roboports", Cell(), {7: ("roboport", {"steel-plate": 45, "iron-gear-wheel": 45, "advanced-circuit": 45}, 2), 0: T[11]}, None, {"chemical-science-pack": 10}),
-        ("territory", all_of(P["territory"]), {}),
+        ("territory", all_of(P["territory"]), {}, None, {"decider-combinator": 9, "constant-combinator": 9, "area-scanner": 10}),
     ]
     return P, body, out
 
@@ -196,25 +199,46 @@ def benches(c, trade, bill, changed=(), rest=()):
             c.add(f"out{i}", "inserter", x + 1, y + 2, E, **stock_below(rec, n))
 
 
+# After the tape the meristem goes round: four trades for one bench, turn by turn, a rest after each so that no hand is
+# caught. (name, {bench: trade}, what must lie in stock before the next page)
+LAP = [("steel chests", {1: ("steel-chest", {"steel-plate": 40}, 20)}, {"steel-chest": 16}),
+       ("rest", {}, {}),
+       ("provider chests", {1: ("passive-provider-chest", {"steel-chest": 10, "electronic-circuit": 15, "advanced-circuit": 5}, 16)}, {"passive-provider-chest": 12}),
+       ("rest", {}, {}),
+       ("turrets", {1: ("gun-turret", {"iron-plate": 40, "copper-plate": 20, "iron-gear-wheel": 20}, 12)}, {"gun-turret": 8}),
+       ("rest", {}, {}),
+       ("engines", {1: ENGINE}, {"engine-unit": 40}),
+       ("rest", {}, {})]
+LOW = {"passive-provider-chest": 6, "gun-turret": 5, "engine-unit": 6}
+
+
 def program():
     """the pages FIRST, FIRST+1, ... and the first bill"""
     B = bills()
     trade = {i: (b[2], b[1]) for i, b in enumerate(BENCHES) if i in (0, 1, 2, 4, 5, 7)}
     pages = []
-    for k, (name, c, trades, _, cut) in enumerate(B):
+    loop = FIRST + len(B)
+    assert loop == territory.LOOP, loop
+    turns = [(f"loop: {n}", Cell(), t, w, None) for n, t, w in LAP]
+    for k, (name, c, trades, _, cut) in enumerate(B + turns):
         nxt = B[k + 1][3] if k + 1 < len(B) else STANDING
         p = Cell()
         p.merge(c, pre="o_")
         trade.update(trades)
-        benches(p, trade, nxt, trades, [i for b in B[k + 1:k + 3] for i in b[2]])
-        more = k + 1 < len(B)
-        q = stem(FIRST + k + 1 if more else 0, nxt if more else None, cut)
+        coming = (B + turns + turns)[k + 1:k + 3] if k < len(B) else (B + turns)[k + 1:k + 3]
+        benches(p, trade, nxt, trades, [i for b in coming for i in b[2]])
+        if k < len(B):      # the last page of the tape waits for nothing but the territory's first cell
+            q = stem(FIRST + k + 1, nxt if k + 1 < len(B) else {}, cut)
+        elif k + 1 < len(B) + len(turns):
+            q = stem(FIRST + k + 1, turns[k - len(B)][3])
+        else:               # and the last of the lap names the first again, once something runs short
+            q = stem(loop, low=LOW)
         for key, e in q.ents.items():           # the brain is drawn again whole
             same = p.taken.get((e["x"], e["y"]))
             assert same is None or p.ents[same]["name"] == e["name"], (name, key, same)
         p.merge(q)
         pages.append(p.page(f"{FIRST+k} {name}", STEM))
-    return pages, B[0][3]
+    return pages + territory.pages(), B[0][3]
 
 
 if __name__ == "__main__":

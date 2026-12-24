@@ -2,7 +2,7 @@
 parts() -> {name: Cell}; they never share a tile (asserted), and wires stay inside a part or name a pole laid twice."""
 from organs import *
 from oil import oil
-import lattice
+import territory
 
 M = "medium-electric-pole"
 
@@ -291,12 +291,15 @@ def parts():
     bl.poles((-20, 29), (-27, 29), start=(-15, 29))
     te = part("territory")   # the first cell of the roboport lattice, east of the quarry
     te.poles((63, -3), (71, 1), start=(58, -9))
-    te.merge(lattice.cell(9), 95, 1, "t_")
+    te.merge(territory.cell(first=True), 95, 1, "t_")
     te.poles((71, 1), start=None)
     way = [(11, 10), (14, 14), (21, 13), (29, 11), (37, 8), (44, 4), (50, -2), (54, -6), (58, -9)]
     for a in way[:-1]:
         te.add("w%d,%d" % a, M, *a, again=True)
-    te.red(*["w%d,%d" % a for a in way[:-1]], "pole58,-9", "pole63,-3", "pole71,1")
+    te.red(*["w%d,%d" % a for a in way[:-1]], "pole58,-9", "pole63,-3")
+    # the territory has its own red wire, for the stock lies on it: two deployers hand the genome over the gap
+    te.add("ra", "blueprint-deployer", 66, -3), te.add("rc", "constant-combinator", 67, -3, **constant(dict(C=1))), te.add("rb", "blueprint-deployer", 68, -3)
+    te.red("pole63,-3", "ra"), te.green("ra", "rc", "rb"), te.red("rb", "pole71,1")
     # -- the yolk: burner drills that drop into furnaces, taken away again
     y = part("yolk")
     y.poles((-15, 67), (-15, 75), (-7, 75), start=(-16, 60))

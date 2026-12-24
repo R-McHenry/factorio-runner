@@ -16,7 +16,7 @@
 --   a box W by H whose north-west tile is X,Y tiles from the scanner). Once a second it puts out:
 --   each ore's amount in the box, signal-G ghosts (in the box and signal-M tiles round it), signal-B tiles that cannot be built on (water, cliffs),
 --   signal-A 1 when something of ours stands on the probe tile U,V (an organ's telomere: long enough, no more)
---   signal-E enemy nests and worms, signal-N things of ours that stand there
+--   signal-E enemy nests and worms (signal-E in its order: it looks for these alone), signal-N things of ours that stand there
 local R, G = defines.wire_connector_id.circuit_red, defines.wire_connector_id.circuit_green
 local V = {}
 for _, l in ipairs{"X", "Y", "R", "P", "C", "W", "H", "D", "S"} do V[l] = {type = "virtual", name = "signal-" .. l} end
@@ -118,7 +118,7 @@ local function scan(e)
   if not cb then return end
   local a = cb.get_section(1)
   if not a then return end
-  local p = {X = 0, Y = 0, W = 0, H = 0, M = 0, U = 0, V = 0}
+  local p = {X = 0, Y = 0, W = 0, H = 0, M = 0, U = 0, V = 0, E = 0}
   for _, f in pairs(a.filters) do
     if f.value and f.value.name then
       local l = f.value.name:match("^signal%-(%u)$")
@@ -129,6 +129,12 @@ local function scan(e)
   local x, y = math.floor(e.position.x) + p.X, math.floor(e.position.y) + p.Y
   local area = {{x, y}, {x + p.W, y + p.H}}
   local s, sum = e.surface, {}
+  if p.E > 0 then   -- a wide watch: nests only
+    local n = s.count_entities_filtered{type = {"unit-spawner", "turret"}, force = "enemy", area = area}
+    local b = cb.get_section(2) or cb.add_section()
+    b.filters = n > 0 and {{value = {type = "virtual", name = "signal-E", quality = "normal"}, min = n}} or {}
+    return
+  end
   for _, o in pairs(s.find_entities_filtered{type = "resource", area = area}) do
     sum[o.name] = (sum[o.name] or 0) + o.amount
   end

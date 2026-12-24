@@ -117,8 +117,9 @@ def constant(values):
     return {"control_behavior": {"sections": {"sections": [section(1, values)]}}}
 
 
-def scanner(x, y, w, h, m=0, probe=None):
-    return {"control_behavior": {"sections": {"sections": [section(1, dict(X=x, Y=y, W=w, H=h, **({'M': m} if m else {}), **(dict(U=probe[0], V=probe[1]) if probe else {})), active=False)]}}}
+def scanner(x, y, w, h, m=0, probe=None, nests=False):
+    """nests: look for nests only, for a box too wide to count tiles in"""
+    return {"control_behavior": {"sections": {"sections": [section(1, dict(X=x, Y=y, W=w, H=h, **({'M': m} if m else {}), **({'E': 1} if nests else {}), **(dict(U=probe[0], V=probe[1]) if probe else {})), active=False)]}}}
 
 
 def decider(conds, out="construction-robot", n=1, count=False):

@@ -9,12 +9,30 @@ M = "medium-electric-pole"
 SITES = dict(e=(13, 1, (16, 0)), s=(1, 13, (0, 16)), w=(-19, 1, (-16, 0)), n=(1, -19, (0, -16)))   # tile's corner, the arm's pole
 
 
-def cell():
-    c = lattice.cell(1)
+NEAR = 72                  # a nest within so many tiles calls for a post
+POST = {"gun-turret": 4, "firearm-magazine": 40}
+
+
+def post():
+    """four turrets by the port, each with ten magazines the robots bring"""
+    c = Cell()
+    for x in (0, 2):
+        for y in (0, 2):
+            c.add(f"t{x}{y}", "gun-turret", x, y, items=[{"id": {"name": "firearm-magazine"}, "items": {"in_inventory": [{"inventory": 1, "stack": 0, "count": 10}]}}])
+    return c
+
+
+def cell(page=1, find=6, guard=None, first=True):
+    """page: its own; find: the first of the four pages that plant a mine; guard: the page of the post, or none.
+    first: only one port may put the stock on the long red wire, for the wire adds up what many put there"""
+    n = 9 if guard else 8
+    c = lattice.cell(page, bill={"roboport": 1, M: 14, "blueprint-deployer": n, "constant-combinator": n, "decider-combinator": n, "area-scanner": n + bool(guard)})
+    c.add("p2", M, 0, -7), c.copper("mid", "p2"), c.red("mid", "p2")
+    last = "nif"               # the stock goes on from brain to brain: the port itself is out of a wire's reach
     for i, (k, (x, y, _)) in enumerate(SITES.items()):
         r = -6 - i
         d, a, e, f = k + "Pdep", k + "Psay", k + "Peye", k + "Pif"
-        c.add(d, "blueprint-deployer", 1, r), c.add(a, "constant-combinator", 2, r, **constant(dict(X=x - 1, Y=y - r, P=6 + i, C=1, D=300)))
+        c.add(d, "blueprint-deployer", 1, r), c.add(a, "constant-combinator", 2, r, **constant(dict(X=x - 1, Y=y - r, P=find + i, C=1, D=300)))
         c.add(e, "area-scanner", 5, r, **scanner(x - 5, y - r, flood.TW, flood.TH))
         conds = []
         for j, o in enumerate(flood.ORES):
@@ -23,14 +41,23 @@ def cell():
         c.add(f, "decider-combinator", 3, r, E, **decider(conds, count=True))
         c.ents[f]["kw"]["control_behavior"]["decider_conditions"]["outputs"][0]["networks"] = {"red": False, "green": True}
         c.wire(f, GREEN, e, GREEN), c.wire(f, OGREEN, f, GREEN), c.wire(f, OGREEN, d, GREEN), c.green(d, a)
-        c.wire(f, RED, "port", RED), c.red(d, "mid")
-    c.red("port", "mid")       # the tiles read the stock off the same wire that hands down the genome
-    c.add("p2", M, 0, -7), c.copper("mid", "p2")
+        c.wire(f, RED, last, RED), c.red(d, "p2")
+        last = f
+    if first:
+        c.red("port", "mid")   # the tiles read the stock off the same wire that hands down the genome
+    if guard:                  # turrets where a nest is near; again when one is lost
+        d, a, f = c.add("Gdep", "blueprint-deployer", 1, -10), c.add("Gsay", "constant-combinator", 2, -10, **constant(dict(X=8, Y=4, P=guard, C=1, D=300))), "Gif"
+        c.add("Geye", "area-scanner", 5, -10, **scanner(4, 4, 4, 4)), c.add("Gfar", "area-scanner", 6, -10, **scanner(-6 - NEAR, 10 - NEAR, 2 * NEAR, 2 * NEAR, nests=True))
+        c.add(f, "decider-combinator", 3, -10, E, **decider([("E", ">", 0, "green"), ("N", "<", 4, "green"), ("G", "=", 0, "green"), ("B", "=", 0, "green")]
+                                                            + [(n, ">=", v, "red") for n, v in POST.items()], count=True))
+        c.ents[f]["kw"]["control_behavior"]["decider_conditions"]["outputs"][0]["networks"] = {"red": False, "green": True}
+        c.wire(f, GREEN, "Geye", GREEN), c.green("Geye", "Gfar"), c.wire(f, OGREEN, f, GREEN), c.wire(f, OGREEN, d, GREEN), c.green(d, a)
+        c.wire(f, RED, last, RED), c.red(d, "p2")
     return c
 
 
 def genome():
-    return book([cell().page("territory")] + [flood.tile(i, base=2).page("ore " + flood.SIDES[i][0]) for i in range(4)]
+    return book([cell(first=False).page("territory")] + [flood.tile(i, base=2).page("ore " + flood.SIDES[i][0]) for i in range(4)]
                 + [flood.tile(base=2, before=(p[0] - x, p[1] - y)).page("find " + k) for k, (x, y, p) in SITES.items()], "prospector")
 
 

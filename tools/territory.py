@@ -1,0 +1,21 @@
+"""The territory of the main run: the cell of prospect.py (four brains for its neighbours, four for mines, one for guns)
+with the page numbers it has in the main genome. Behind the tape (pages 10 to 28) and the lap (29 to 36) stand the pages
+of the mining tile, for its four sides and for the four places where a cell plants the first, and the guard post.
+"""
+import flood, prospect
+CELL, LOOP, TILE = 9, 29, 37        # pages: the cell, the first of the lap, the first mining tile
+NEEDS = {"iron-ore": 5000, "copper-ore": 5000, "coal": 3000, "stone": 2000}     # an ore is dug while less than this lies in stock
+
+
+def cell(first=False):
+    return prospect.cell(CELL, TILE + 4, TILE + 8, first)
+
+
+BILL = cell().bill()                # what a cell waits for
+STANDING = {n: max(BILL.get(n, 0), flood.BILL.get(n, 0) * 2, prospect.POST.get(n, 0) * 2) for n in {**BILL, **flood.BILL, **prospect.POST}}
+
+
+def pages():
+    return [flood.tile(i, base=TILE, needs=NEEDS).page("ore " + flood.SIDES[i][0]) for i in range(4)] \
+        + [flood.tile(base=TILE, needs=NEEDS, before=(p[0] - x, p[1] - y)).page("find " + k) for k, (x, y, p) in prospect.SITES.items()] \
+        + [prospect.post().page("guns")]

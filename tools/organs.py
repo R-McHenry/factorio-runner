@@ -210,5 +210,5 @@ def genome(program=()):
     pages = [miner(1, "iron-ore"), smelter(2, "iron-ore", "iron-plate"), miner(3, "copper-ore"),
              smelter(4, "copper-ore", "copper-plate"), miner(5, "coal", tip=1), flower(6), labs(7), smelter(8, "iron-plate", "steel-plate", tip=1)]
     names = ["iron row", "iron smelter", "copper row", "copper smelter", "coal row", "packs", "labs", "steel"]
-    import lattice
-    return book([c.page(n, o) for n, (c, o, _) in zip(names, pages)] + [lattice.cell(9).page("territory")] + list(program))
+    import territory
+    return book([c.page(n, o) for n, (c, o, _) in zip(names, pages)] + [territory.cell().page("territory")] + list(program))
