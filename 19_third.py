@@ -9,7 +9,7 @@ old = s9.whole
 def whole():
     b = old(); B = Brain(b); m = B.crafter(15, AM3, 3, T3, "assembling-machine-3", dwell_s=30, hand="bulk-inserter")
     at = lambda x, y: next(e["entity_number"] for e in b.ents if e["position"] == dict(x=x+.5, y=y+.5))
-    for k in (1, 5): b.wire(at(-14, 10), k, m["pole"], k); b.wire(at(-14, 20), k, m["pole"], k)
+    for k in (1, 5): b.wire(at(-15, 10), k, m["pole"], k); b.wire(at(-15, 20), k, m["pole"], k)
     b.ents.append(dict(s18.importlib.import_module("17_beacon").beacon().ents[0], entity_number=len(b.ents)+1)); return b
 s9.whole = whole
 if __name__ == "__main__":

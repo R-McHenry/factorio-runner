@@ -36,7 +36,9 @@ class Brain:
         la = s.dec(ox-15, c-2, [cond("signal-C", "=", 1, G)], [out("signal-P", nets=R)])      # green shows the clock a tick after red does,
         lb = s.dec(ox-16, c-2, [cond("signal-C", "!=", 2, R)], [out("signal-P", nets=G)])     # so 1 there and 2 here are the same tick: no gap
         b.wire(R1[0], 3, la, 1); b.wire(la, 4, lb, 4); b.wire(lb, 4, lb, 2); b.wire(lb, 4, R2[0], 2)
-        ps = [E(b, "medium-electric-pole", x, c) for x in range(ox-15, min(ox-17-n-2, ox-30 if any(RECIPES[x[0] if isinstance(x, tuple) else x]['fl'] for x in recipes) else 0), -7)]
+        end = min(ox-17-n+1, ox-27 if any(RECIPES[x[0] if isinstance(x, tuple) else x]['fl'] for x in recipes) else 0); at = [ox-15]      # poles till the last column lies within three tiles of one
+        while at[-1]-3 > end: at.append(at[-1]-7)
+        ps = [E(b, "medium-electric-pole", x, c) for x in at]
         for p, q in zip(ps, ps[1:]): b.wire(p, 5, q, 5)
         # its own clock (signal-C, 1..dwell) and targets, in the pole row
         one = E(b, "constant-combinator", ox-16, c, control_behavior=constant([("signal-C", 1)])); tgt = E(b, "constant-combinator", ox-17, c, control_behavior=constant([(RECIPES.get(k, {}).get("out", k), v) for k, v in targets.items()]))
@@ -65,7 +67,7 @@ class Brain:
         m = s.row(c, recipes, speed, targets, dwell_s=dwell_s, hold=True)
         a = E(s.b, name, -11, c-1, kw.pop("direction", 0), w=3, h=3, control_behavior=dict(set_recipe=True, **(dict(read_contents=True, include_in_crafting=False, read_ingredients=True, **WORK) if reads else WORK)), **kw)
         q = E(s.b, chest, REQ_X, c, **req(circuit=True)); s.b.wire(m["recipe"], 4, a, 2); s.b.wire(m["parts"], 4, q, 2); m.update(machine=a, chest=q)
-        E(s.b, hand, INS_X, c, 12); E(s.b, hand, OUT_X, c+out_y, 12); E(s.b, "passive-provider-chest", PRV_X, c+out_y); return m
+        E(s.b, hand, INS_X, c, 12); E(s.b, hand, OUT_X, c+out_y, 12); E(s.b, "active-provider-chest", PRV_X, c+out_y); return m      # active: leftovers and surplus must never fill the machine's only way out
     def valve(s, pump_xy, d, fluid, dec_xy, below, early=110):
         """a pump that lets its fluid to a shared port one pulse (a tick, 20 units) at a time. The machine writes what its recipe takes and what
         it holds on one wire (red): the sum is 0 while it has another recipe, else one run's worth + its box. Open below `below`, shut near a

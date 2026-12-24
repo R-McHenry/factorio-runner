@@ -1,7 +1,7 @@
 """Step 18 (60h31): all storage chests full of solid fuel, the plant stopped with them. Assembler 1 learns chests and bulk inserters; a field of storage chests in the east."""
 import sys; sys.path.insert(0, 'challenge/lib'); sys.path.insert(0, 'challenge')
 import importlib; s15 = importlib.import_module("15_mines"); s9 = s15.s9; s7 = s9.s7; from brain import *
-i = s7.AM1.index("engine-unit"); s7.AM1[i:i] = ["steel-chest", "storage-chest", "requester-chest", "passive-provider-chest", "bulk-inserter", "fast-inserter"]
+i = s7.AM1.index("engine-unit"); s7.AM1[i:i] = ["steel-chest", "storage-chest", "requester-chest", "active-provider-chest", "bulk-inserter", "fast-inserter"]
 s7.T1.update({"steel-chest": 0, "fast-inserter": 0})
 def field(n):
     b = BP()
