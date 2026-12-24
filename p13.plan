@@ -40,6 +40,7 @@ game --file lua/first.lua logistic-system space-platform-thruster efficiency-mod
   when made requester-chest >= 14
   save p13a
   s15: paste out/s15_em.fkp @0,0 ghosts
+  paste out/_s15b_pipes.fkp @0,0 ghosts
   paste out/s17b_purple.fkp @0,0 ghosts
   when done ship
   decon -41,-102,-39,-97

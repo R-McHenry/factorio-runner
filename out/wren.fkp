@@ -1,0 +1,98 @@
+fkp 3 wren
+w 0 copper P_-2_-5 P_-5_-5
+w 0 copper P_-2_-5 P_1_-5
+w 0 copper P_-5_-5 P_-8_-5
+w 0 copper P_1_-5 P_4_-5
+w 0 copper P_4_-5 P_7_-5
+w 0 copper P_-5_-5 P_-6_-8
+w 0 copper P_-5_-1 P_-5_-5
+w 0 copper P_-5_-1 P_-9_0
+w 0 copper P_-4_11 P_-7_8
+w 0 copper P_4_11 P_7_8
+w 0 copper P_-5_4 P_-7_8
+w 0 copper P_-5_-1 P_-5_4
+w 0 copper P_4_-5 P_4_0
+w 0 copper P_4_0 P_8_3
+w 0 copper P_-5_4 P_0_5
+w 0 copper P_7_8 P_8_3
+e k1 crusher 0,-7 recipe=carbonic-asteroid-crushing
+e k2 inserter -1,-5 S circuit_condition='{"first_signal":{"name":"carbon"},"comparator":"<","constant":200}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e k3 inserter 0,-5
+e k4 assembling-machine-2 -4,-7 recipe=firearm-magazine
+e k5 inserter -4,-5 S circuit_condition='{"first_signal":{"name":"firearm-magazine"},"comparator":"<","constant":900}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e k6 inserter -3,-5
+e k7 gun-turret -7,-7
+e k8 inserter -6,-7 E
+e k9 gun-turret -4,-10
+e k10 inserter -4,-9 S
+e k11 asteroid-collector 6,-3 E chunk-filter='["carbonic-asteroid-chunk"]'
+e k12 inserter 4,-3 E circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk"},"comparator":"<","constant":5}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e k13 asteroid-collector -7,-3 W chunk-filter='["carbonic-asteroid-chunk"]'
+e k14 inserter -5,-3 W circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk"},"comparator":"<","constant":5}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e k15 gun-turret 4,-6
+e k16 inserter 3,-5 S filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e k17 gun-turret 6,0
+e k18 inserter 4,-1 W filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e k19 gun-turret -6,0
+e k20 inserter -5,0 E filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e k21 chemical-plant 6,2 recipe=ice-melting
+e k22 inserter 4,2 W filters='[{"comparator":"=","index":1,"name":"ice","quality":"normal"}]' use_filters=true
+e k23 assembling-machine-2 -7,2 recipe=space-science-pack
+e k24 inserter -5,1 E circuit_condition='{"first_signal":{"name":"space-science-pack"},"comparator":"<","constant":2000}' circuit_enabled=true
+e k25 inserter -5,3 W
+e k26 pipe 5,4
+e k27 pipe 4,4
+e k28 pipe 3,4
+e k29 pipe 2,4
+e k30 pipe 1,4
+e k31 pipe 0,4
+e k32 pipe -1,4
+e k33 pipe -2,4
+e k34 pipe -3,4
+e k35 pipe -3,5
+e k36 pipe 3,5
+e k37 chemical-plant -2,7 recipe=thruster-fuel
+e k38 long-handed-inserter -2,5 filters='[{"comparator":"=","index":1,"name":"carbon","quality":"normal"}]' use_filters=true
+e k39 chemical-plant 2,7 recipe=thruster-oxidizer
+e k40 long-handed-inserter 2,5 filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e k41 thruster 0,14
+e k42 pipe -3,9
+e k43 pipe -3,12
+e valve pump -3,10 S circuit_condition='{"first_signal":{"type":"virtual","name":"signal-S"},"comparator":"<","constant":35}' circuit_enabled=true
+e k45 pipe 3,9
+e k46 pipe 3,10
+e k47 pipe 3,11
+e k48 pipe 3,12
+e k49 pipe 2,12
+e k50 solar-panel -9,6
+e k51 solar-panel -6,6
+e k52 solar-panel 6,6
+e k53 solar-panel 9,6
+e k54 solar-panel -9,10
+e k55 solar-panel -6,10
+e k56 solar-panel 6,10
+e k57 solar-panel 9,10
+e k58 solar-panel -6,13
+e k59 solar-panel 6,13
+e k60 solar-panel -10,-5
+e k61 solar-panel 9,-6
+e k62 solar-panel 9,0
+e k63 solar-panel 10,3
+e k64 solar-panel -10,2
+e P_-2_-5 medium-electric-pole -2,-5
+e P_1_-5 medium-electric-pole 1,-5
+e P_-5_-5 medium-electric-pole -5,-5
+e P_4_-5 medium-electric-pole 4,-5
+e P_-5_-1 medium-electric-pole -5,-1
+e P_4_0 medium-electric-pole 4,0
+e P_-5_4 medium-electric-pole -5,4
+e P_-7_8 medium-electric-pole -7,8
+e P_7_8 medium-electric-pole 7,8
+e P_0_5 medium-electric-pole 0,5
+e P_-6_-8 medium-electric-pole -6,-8
+e P_7_-5 medium-electric-pole 7,-5
+e P_-4_11 medium-electric-pole -4,11
+e P_4_11 medium-electric-pole 4,11
+e P_8_3 medium-electric-pole 8,3
+e P_-8_-5 medium-electric-pole -8,-5
+e P_-9_0 medium-electric-pole -9,0

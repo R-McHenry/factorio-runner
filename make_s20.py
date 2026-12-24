@@ -1,0 +1,51 @@
+"""s20: Wren, the ship for space science: Ember's plan with her engines in it from the first, a magazine press fed with iron plates (a rocket lifts 1,000 plates,
+which is 250 magazines, against 100 magazines made on the ground), six turrets, spare parts in the hub. She presses, makes packs and flies."""
+import json, lib
+from lib import *
+P, C, M = "space-science-pack", "carbonic-asteroid-chunk", "firearm-magazine"
+if __name__ == "__main__":
+    keep = dict(lib.POLES); lib.POLES.clear()
+    L = Lay("wren"); wired = []
+    def hand(x, y, frm, sig=None, n=0, **at):
+        k = L.ins(x, y, frm, **({**at, **when(sig, n)} if sig else at))
+        if sig: wired.append(k)
+    L.add("crusher", 0, -7, recipe="carbonic-asteroid-crushing"); hand(-1, -5, "S", "carbon", 200, only=C); hand(0, -5, "N")
+    L.add(A2, -4, -7, recipe=M); hand(-4, -5, "S", M, 900, only="iron-plate"); hand(-3, -5, "N")
+    L.tl("gun-turret", -8, -8); hand(-6, -7, "E"); L.tl("gun-turret", -5, -11); hand(-4, -9, "S")
+    for x, y, hx, d in ((6, -3, 4, "E"), (-7, -3, -5, "W")):
+        L.tl("asteroid-collector", x - 1, y - 1, d, **{"chunk-filter": json.dumps([C])}); hand(hx, y, d, C, 5, only=C)
+    for x, y, hx, hy, d in ((3, -7, 3, -5, "S"), (5, -1, 4, -1, "W"), (-7, -1, -5, 0, "E")): L.tl("gun-turret", x, y); hand(hx, hy, d, only=M)
+    L.add(CHEM, 6, 2, recipe="ice-melting"); L.ins(4, 2, "W", only="ice")
+    L.add(A2, -7, 2, recipe=P); hand(-5, 1, "E", P, 2000); L.ins(-5, 3, "W")
+    L.pipe((5, 4), (-3, 4)); L.pipe((-3, 5), (-3, 5)); L.pipe((3, 5), (3, 5))
+    L.add(CHEM, -2, 7, recipe="thruster-fuel"); L.add(LONG, -2, 5, "N", use_filters="true", filters=flt("carbon"))
+    L.add(CHEM, 2, 7, recipe="thruster-oxidizer"); L.add(LONG, 2, 5, "N", use_filters="true", filters=flt("iron-ore"))
+    L.add("thruster", 0, 14); L.pipe((-3, 9), (-3, 9)); L.pipe((-3, 12), (-3, 12)); L.tl("pump", -3, 10, "S", key="valve", **when("signal-S", 35)); wired.append("valve")
+    L.pipe((3, 9), (3, 12)); L.pipe((2, 12), (2, 12))
+    for x in (-9, -6, 6, 9): L.add("solar-panel", x, 6)
+    for x in (-9, -6, 6, 9): L.add("solar-panel", x, 10)
+    for x in (-6, 6): L.add("solar-panel", x, 13)
+    for x, y in ((-10, -5), (9, -6), (9, 0), (10, 3), (-10, 2)): L.add("solar-panel", x, y)
+    L.pole((-2, -5), (1, -5), (-5, -5), (4, -5), (-5, -1), (4, 0), (-5, 4), (-7, 8), (7, 8), (0, 5), (-6, -8), (7, -5), (-4, 11), (4, 11), (8, 3), (-8, -5), (-9, 0))
+    at = {k: (x, y) for k, n, x, y, *_ in L.ents}; at["valve"] = (-3, 10)
+    print("wire joins:", " ".join("%d,%d" % at[k] for k in wired))
+    L.write()
+    lib.POLES.clear(); lib.POLES.update(keep); json.dump(keep, open(lib.REG, "w"))
+    pack = {(x, y) for x in range(-5, 5) for y in range(-5, 5)}; whole = set(L.used) | pack
+    out, st = set(), [(-20, -20)]
+    while st:
+        c = st.pop()
+        if c in out or c in whole or max(map(abs, c)) > 20: continue
+        out.add(c); st += [(c[0] + 1, c[1]), (c[0] - 1, c[1]), (c[0], c[1] + 1), (c[0], c[1] - 1)]
+    whole = {(x, y) for x in range(-20, 21) for y in range(-20, 21)} - out
+    # nothing may stand behind the thruster
+    need = sorted(whole - pack); print("wren: floor", len(need), "cells x", min(x for x, _ in whole), max(x for x, _ in whole), "y", min(y for _, y in whole), max(y for _, y in whole))
+    # one piece: every cell reached from the hub
+    seen, st = set(), [(0, 0)]
+    while st:
+        c = st.pop()
+        if c in seen or c not in whole: continue
+        seen.add(c); st += [(c[0] + 1, c[1]), (c[0] - 1, c[1]), (c[0], c[1] + 1), (c[0], c[1] - 1)]
+    print("loose floor:", sorted(whole - seen)[:20])
+    for y in range(-14, 18): print("%4d " % y + "".join("H" if (-4 <= x < 4 and -4 <= y < 4) else "#" if (x, y) in set(L.used) else "." if (x, y) in whole else " " for x in range(-14, 14)))
+    open(os.path.join(HERE, "lua", "wren_floor.lua"), "w").write("-- the floor of Wren (written by make_s20.py): ARGS surface=platform-N\nlocal s, n = game.surfaces[ARGS.kv.surface], 0\nfor _, c in ipairs{" + ",".join("{%d,%d}" % c for c in need) + "} do if s.get_tile(c[1], c[2]).name == 'empty-space' then s.create_entity{name='tile-ghost', inner_name='space-platform-foundation', position={c[1]+0.5, c[2]+0.5}, force='player'} n = n + 1 end end\nrcon.print(n .. ' floor ghosts')\n")

@@ -39,3 +39,7 @@ if __name__ == "__main__":
         off = set(occ) | near
         for y in range(-134, -108): print(f"{y:5d} " + "".join((L.used[(x, y)][:4] == "pipe" and ("u" if "ground" in L.used[(x, y)] else "+") or L.used[(x, y)][0].upper()) if (x, y) in L.used else "#" if (x, y) in occ else "~" if (x, y) in set(G.blocking()) else "," if (x, y) in near else "." for x in range(-58, -20)))
     L.pole(*P15); L.write()
+    # the router called heavy, light and water routed though it had laid nothing (a tap that drives no rate passes as complete): these pipes are by hand
+    keep = dict(POLES); M = Lay("_s15b_pipes")
+    M.add("offshore-pump", -30, -132); M.pipe((-30, -131), (-29, -131)); M.pipe((-46, -131), (-46, -129))
+    M.add("pipe-to-ground", -32, -111, "E"); M.add("pipe-to-ground", -37, -111, "W"); M.pipe((-38, -111), (-38, -111)); M.write()
