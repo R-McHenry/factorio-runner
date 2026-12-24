@@ -89,7 +89,7 @@ if __name__ == "__main__":
     net(mouth(b["W"], "out1"), mouth(a["E"], "in"), mouth(b["E"], "in1"))
     fac.STANDING[:] = []; FREE0 = Lay.free
     Lay.free = lambda s, n, x, y, d=None, extra=(): all(c not in T and c not in MINE for c in s.cells(n, x, y, d)) and FREE0(s, n, x, y, d, extra)
-    S.cover(near=["blue", "blue_port", "port_ne"]); S.link(near=["blue", "blue_port", "port_ne", "stone1"]); S.save()
+    S.cover(near=["blue", "blue_port", "port_ne"]); S.link(near=["blue", "blue_port", "port_ne", "stone1"]); print("silo_works: ok"); "-n" in sys.argv and sys.exit(); S.save()
     print("decon", *[f"{x},{y}" for x, y in OLD])
     t = Lay("taps"); t.ins(36, -43, "E", **upto("advanced-circuit", 200)); t.add("storage-chest", 37, -43); t.ins(40, -34, "S", **upto("plastic-bar", 200)); t.add("storage-chest", 40, -33)
     t.ins(-1, -42, "S", **upto("sulfur", 200)); t.add(P, -1, -41)

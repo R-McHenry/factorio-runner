@@ -29,6 +29,7 @@ def path(src, sport, dst, dport, ok_touch=()):
     while H:
         f, g, c, d, _, prev = heapq.heappop(H)
         if (c, d) in came: continue
+        if len(came) > 30000: break
         came[c, d] = prev
         if c == END:
             out = []; k = (c, d)
