@@ -21,32 +21,34 @@ def mine_v(g, X, rows, belt_from, belt_to, ore, ys=None):
         for dx, d in ((-2, 'E'), (2, 'W')): W.add(g, 'electric-mining-drill', X + dx, y, d)
 # iron: mine column x=-10, trunk x=-9
 smelter('fe1', -9, 58, [0], 'iron-plate')
-W.belt('fe_belt', [(-10, 87), (-10, 58)], 'E')
+W.belt('fe_belt', [(-10, 82), (-10, 58)], 'E'); W.belt('fe_belt2', [(-10, 87), (-10, 83)])
 smelt_out('fe_belt', -9, 58, 3, 30)
-P('fe_main', (-9, 29), 'N', (0, 36), 'E', avoid=[(-9, 27), (-9, 26)])
-W.belt('fe_main', [(1, 36), (30, 36)])
-for i, x in enumerate((18, 21, 24)):
-    hand('fe_main', x, 37, 'N', **limit('iron-plate', 400)); W.add('fe_main', 'passive-provider-chest', x, 38)
+W.belt('fe_m1', [(-9, 29), (0, 29), (0, 33)])
+hand('fe_m1', 1, 31, 'W', 'fast-inserter', **limit('iron-plate', 300)); W.add('fe_m1', 'passive-provider-chest', 2, 31)
+W.belt('fe_main', [(0, 34), (0, 36), (30, 36)])
+for x in (18, 24):
+    hand('fe_main', x, 37, 'N', 'fast-inserter', **limit('iron-plate', 400)); W.add('fe_main', 'passive-provider-chest', x, 38)
 # coal: mine row y=54
-W.belt('co_belt', [(59, 54), (33, 54)])
+W.belt('co_belt', [(41, 54), (33, 54)]); W.belt('co_belt2', [(59, 54), (42, 54)])
 for x in (36, 39):
-    for y, d in ((52, 'S'), (56, 'N')): W.add('co1', 'electric-mining-drill', x, y, d)
+    for y, d in ((52, 'S'), (56, 'N')): W.add('co1' if x == 36 else 'co2', 'electric-mining-drill', x, y, d)
 COALSPLIT = (2, 60)
 P('co_belt', (32, 54), 'W', (3, 60), 'W', avoid=[(x, y) for x in range(5, 13) for y in range(40, 50)])
 W.add('co_belt', 'splitter', 2, 59, 'W')      # cells 2,59 and 2,60
 P('co_belt', (1, 59), 'W', (-8, 58), 'W', avoid=[(1, 60), (0, 60)])
-W.autopole('co1')
+W.autopole('co1'); W.autopole('co2')
 for y in (67, 70, 73): 
     for dx, d in ((-2, 'E'), (2, 'W')): W.add('fe_mine1', 'electric-mining-drill', -10 + dx, y, d)
 for y in (76, 78, 80, 82): W.add('burners', 'burner-mining-drill', -12, y, 'E'); W.add('burners', 'burner-mining-drill', -8, y - 1, 'W')
-W.autopole('fe1'); W.autopole('fe_mine1'); W.autopole('fe_main')
+W.autopole('fe_m1'); W.autopole('fe1'); W.autopole('fe_mine1'); W.autopole('fe_main')
 # ---- mall, second chest: belts, inserters, green packs
 g = 'mall_b'
 frame(g, R3, iron_plate=20, iron_gear_wheel=20, electronic_circuit=10, transport_belt=10, inserter=10)
 for n in ('transport-belt', 'inserter', 'logistic-science-pack'):
-    R, d, st = SITES[n]; site(g, *R, d, n, st, build=False)
+    R, d, st = SITES[n]; site(g, *R, d, n, st, build=False, out='passive-provider-chest')
 W.autopole(g)
 mk('m_belt', *R3, 'N', 'transport-belt'); mk('m_ins', *R3, 'E', 'inserter'); mk('m_green', *R3, 'S', 'logistic-science-pack')
+for q_ in [k for k in W.groups if k.startswith('m_')]: W.autopole(q_)
 # ---- copper: mine row y=32, trunk x=-24
 def mine_h(g, y, xs):
     for x in xs:
@@ -55,14 +57,14 @@ W.belt('cu_belt', [(-57, 32), (-35, 32), (-35, 58), (-25, 58)])
 smelter('cu1', -24, 58, [0], 'copper-plate')
 smelt_out('cu_belt', -24, 58, 3, 30)
 W.belt('cu_main', [(-24, 29), (-24, 26), (30, 26)])
-for x in (18, 21, 24):
-    hand('cu_main', x, 25, 'S', **limit('copper-plate', 400)); W.add('cu_main', 'passive-provider-chest', x, 24)
+for x in (18, 24):
+    hand('cu_main', x, 25, 'S', 'fast-inserter', **limit('copper-plate', 400)); W.add('cu_main', 'passive-provider-chest', x, 24)
 P('co_cu', (1, 60), 'W', (-23, 58), 'W', avoid=[(x, 59) for x in range(-22, 2)])
 mine_h('cu_mine1', 32, (-38, -41, -44))
 for q_ in ('cu1', 'cu_mine1', 'cu_main'): W.autopole(q_)
 # ---- stone: drills into a chest
 for x, d in ((62, 'E'), (66, 'W')): W.add('stone', 'electric-mining-drill', x, -9, d)
-W.add('stone', 'storage-chest', 64, -9); W.autopole('stone')
+W.add('stone', 'passive-provider-chest', 64, -9); W.autopole('stone')
 # ---- more labs, hand to hand from the first
 def labarm(g, dx, dy, ks):
     f = {(1, 0): 'W', (-1, 0): 'E', (0, 1): 'N', (0, -1): 'S'}[(dx, dy)]

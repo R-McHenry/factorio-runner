@@ -1,12 +1,12 @@
 fkp 3 cu_mine1
-w 0 copper kit/10 kit/12
-w 0 copper kit/10 plant/87
 w 0 copper kit/10 kit/11
-w 0 copper kit/11 kit/12
+w 0 copper kit/10 plant/87
+w 0 copper kit/10 kit/12
 w 0 copper kit/11 kit/13
+w 0 copper kit/11 kit/12
 w 0 copper kit/12 kit/15
-w 0 copper kit/12 kit/13
 w 0 copper kit/12 kit/14
+w 0 copper kit/12 kit/13
 w 0 copper kit/13 ports/157
 w 0 copper kit/13 kit/14
 w 0 copper kit/14 kit/15
@@ -20,52 +20,54 @@ w 0 copper plant/89 plant/90
 w 0 copper plant/90 plant/91
 w 0 copper mall_a/117 mall_a/120
 w 0 copper mall_a/117 mall_a/118
-w 0 copper mall_a/118 mall_a/119
 w 0 copper mall_a/118 mall_a/120
+w 0 copper mall_a/118 mall_a/119
 w 0 copper mall_a/119 ports/155
 w 0 copper kiln/137 mall_a/120
 w 0 copper kiln/137 kiln/138
 w 0 copper kiln/137 lab1/152
-w 0 copper lab1/152 lab1/154
 w 0 copper lab1/152 lab1/153
-w 0 copper lab1/153 mall_b/460
+w 0 copper lab1/152 lab1/154
 w 0 copper lab1/153 lab1/154
+w 0 copper lab1/153 mall_b/460
+w 0 copper lab1/154 m_belt/464
 w 0 copper lab1/154 mall_b/460
 w 0 copper ports/155 ports/156
 w 0 copper ports/157 ports/158
 w 0 copper ports/158 ports/159
 w 0 copper fe1/170 fe1/171
 w 0 copper fe1/170 fe_mine1/445
-w 0 copper co1/423 ports/159
 w 0 copper co1/423 co1/424
+w 0 copper co1/423 ports/159
 w 0 copper co1/423 fe_main/449
-w 0 copper co1/424 co1/425
 w 0 copper co1/424 fe_main/449
+w 0 copper co1/424 co1/425
 w 0 copper co1/425 co1/426
-w 0 copper co1/425 co1/427
-w 0 copper co1/426 co1/427
+w 0 copper co1/426 co2/429
+w 0 copper co1/427 ports/159
 w 0 copper co1/427 co1/428
-w 0 copper co1/429 ports/159
-w 0 copper co1/429 co1/430
-w 0 copper co1/430 fe1/171
-w 0 copper co1/430 fe1/170
+w 0 copper co1/428 fe1/171
+w 0 copper co1/428 fe1/170
+w 0 copper fe_m1/444 ports/159
+w 0 copper fe_m1/444 ports/158
 w 0 copper fe_mine1/445 fe_mine1/447
 w 0 copper fe_mine1/445 fe_mine1/446
 w 0 copper fe_mine1/446 fe_mine1/447
 w 0 copper fe_mine1/446 fe_mine1/448
 w 0 copper fe_mine1/447 fe_mine1/448
-w 0 copper mall_b/459 ports/156
 w 0 copper mall_b/459 ports/155
-w 0 copper cu1/533 cu1/534
-w 0 copper cu1/533 cu1/717
-w 0 copper cu1/533 cu_mine1/718
-w 0 copper cu1/534 cu1/717
-w 0 copper cu1/717 fe1/170
+w 0 copper mall_b/459 ports/156
+w 0 copper m_belt/464 mall_b/460
+w 0 copper cu1/534 cu1/716
+w 0 copper cu1/534 cu1/535
+w 0 copper cu1/534 cu_mine1/717
+w 0 copper cu1/535 cu1/716
+w 0 copper cu1/716 fe1/170
+w 0 copper cu_mine1/717 cu_mine1/718
 w 0 copper cu_mine1/718 cu_mine1/719
+w 0 copper cu_mine1/718 cu_mine1/720
 w 0 copper cu_mine1/719 cu_mine1/720
-w 0 copper cu_mine1/719 cu_mine1/721
 w 0 copper cu_mine1/720 cu_mine1/721
-w 0 copper cu_mine1/721 cu_mine1/722
 e kit/10 medium-electric-pole 8,11
 e kit/11 medium-electric-pole 10,14
 e kit/12 medium-electric-pole 14,14
@@ -97,11 +99,11 @@ e fe1/171 medium-electric-pole -6,53
 e co1/423 medium-electric-pole 18,42
 e co1/424 medium-electric-pole 26,45
 e co1/425 medium-electric-pole 32,48
-e co1/426 medium-electric-pole 35,48
-e co1/427 medium-electric-pole 32,52
-e co1/428 medium-electric-pole 35,58
-e co1/429 medium-electric-pole 3,44
-e co1/430 medium-electric-pole -3,50
+e co1/426 medium-electric-pole 32,52
+e co1/427 medium-electric-pole 3,44
+e co1/428 medium-electric-pole -3,50
+e co2/429 medium-electric-pole 41,52
+e fe_m1/444 medium-electric-pole 4,33
 e fe_mine1/445 medium-electric-pole -11,61
 e fe_mine1/446 medium-electric-pole -11,63
 e fe_mine1/447 medium-electric-pole -14,69
@@ -109,17 +111,18 @@ e fe_mine1/448 medium-electric-pole -6,69
 e fe_main/449 medium-electric-pole 21,40
 e mall_b/459 medium-electric-pole 42,4
 e mall_b/460 medium-electric-pole 41,-6
-e cu1/533 medium-electric-pole -26,53
-e cu1/534 medium-electric-pole -21,53
-e cu1/717 medium-electric-pole -18,53
-e cu_mine1/711 electric-mining-drill -38,30 S
-e cu_mine1/712 electric-mining-drill -38,34
-e cu_mine1/713 electric-mining-drill -41,30 S
-e cu_mine1/714 electric-mining-drill -41,34
-e cu_mine1/715 electric-mining-drill -44,30 S
-e cu_mine1/716 electric-mining-drill -44,34
-e cu_mine1/718 medium-electric-pole -31,46
-e cu_mine1/719 medium-electric-pole -34,38
-e cu_mine1/720 medium-electric-pole -40,38
-e cu_mine1/721 medium-electric-pole -34,34
-e cu_mine1/722 medium-electric-pole -40,28
+e m_belt/464 medium-electric-pole 41,-5
+e cu1/534 medium-electric-pole -26,53
+e cu1/535 medium-electric-pole -21,53
+e cu1/716 medium-electric-pole -18,53
+e cu_mine1/710 electric-mining-drill -38,30 S
+e cu_mine1/711 electric-mining-drill -38,34
+e cu_mine1/712 electric-mining-drill -41,30 S
+e cu_mine1/713 electric-mining-drill -41,34
+e cu_mine1/714 electric-mining-drill -44,30 S
+e cu_mine1/715 electric-mining-drill -44,34
+e cu_mine1/717 medium-electric-pole -31,46
+e cu_mine1/718 medium-electric-pole -34,38
+e cu_mine1/719 medium-electric-pole -40,38
+e cu_mine1/720 medium-electric-pole -34,34
+e cu_mine1/721 medium-electric-pole -40,28

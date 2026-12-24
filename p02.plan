@@ -31,6 +31,8 @@ from s01
   paste out/fe1.fkp @0,0 ghosts
   co: paste out/co1.fkp @0,0 ghosts
   cob: paste out/co_belt.fkp @0,0 ghosts
+  paste out/fe_m1.fkp @0,0 ghosts
+  when built cob
   fem: paste out/fe_main.fkp @0,0 ghosts
   when built fem and built co and built cob
   save s02a
