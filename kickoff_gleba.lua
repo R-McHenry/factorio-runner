@@ -1,4 +1,4 @@
--- Run 29: the kit set up on Gleba instead of Nauvis (copy of fk/library/kit/kickoff.lua).
+-- Run 29: the kit on Gleba; written by make_kit.py from fk/library/kit/kickoff.lua
 -- The kit kickoff: Rory's starting kit set up on a fresh nauvis, in one generic Lua call (X14).
 -- Carried from v5's kickoff_setup (4.0.39) as data: the bootstrap built directly (there are no
 -- robots before the roboport stands) with 50 construction and 50 logistic robots, three crude-oil
@@ -11,7 +11,15 @@
 -- A copy of this file is the way to change the kit. `fk.planner.game.start(kickoff=...)` runs it
 -- on a new map and saves the result as save state `start`; a plan may run it itself with
 -- `game --file` on a game started from save state `bare`.
-local S = game.planets.gleba.surface or game.planets.gleba.create_surface()
+local OX, OY = 62, 92   -- the landing site: every kit position is shifted by this
+
+local S = game.surfaces.gleba
+if not S then
+  local m = game.planets.gleba.prototype.map_gen_settings
+  m.seed = 88
+  S = game.create_surface('gleba', m)
+  game.planets.gleba.associate_surface(S)
+end
 local F = game.forces['player']
 local BOOT = {{'roboport', 8, 8},
   {'solar-panel', 8.5, 15.5}, {'solar-panel', 12.5, 15.5}, {'solar-panel', 16.5, 15.5},
@@ -22,7 +30,7 @@ local BOOT = {{'roboport', 8, 8},
   {'medium-electric-pole', 14.5, 18.5}, {'medium-electric-pole', 21.5, 13.5},
   {'medium-electric-pole', 21.5, 17.5}}
 local ROBOTS = {{'construction-robot', 50}, {'logistic-robot', 50}}
-local OIL = {}  -- Gleba start: no oil wells
+local OIL = {{-31.5, 28.5}}  -- one well, only to open oil-processing (its trigger is mining crude oil)
 local OIL_AMOUNT = 300000
 local CHESTS = {{2.5, 8.5}, {3.5, 8.5}, {4.5, 8.5}, {2.5, 9.5}, {3.5, 9.5}, {4.5, 9.5}}
 local KIT = {{'roboport', 5}, {'assembling-machine-1', 3}, {'medium-electric-pole', 93},
@@ -37,19 +45,23 @@ local ON = {'worker-robots-speed-1', 'worker-robots-storage-1', 'steam-power', '
 local OFF = {'worker-robots-speed-2', 'worker-robots-speed-3', 'worker-robots-speed-4',
   'worker-robots-speed-5', 'worker-robots-speed-6', 'worker-robots-speed-7',
   'worker-robots-storage-2', 'worker-robots-storage-3'}
-local SPIDER = {14, 4}
+local SPIDER = {76, 96}
 local SPIDER_ROBOTS = 10
 local EQUIP = {'fission-reactor-equipment', 'personal-roboport-equipment', 'personal-roboport-equipment'}
 
 local out = {ok = true, failed = {}}
-if S.find_entity('roboport', {8, 8}) then
+if S.find_entity('roboport', {8 + OX, 8 + OY}) then
   rcon.print(helpers.table_to_json({ok = false, why = 'the kit stands here already: a roboport at 8,8'}))
   return
 end
-for cx = -3, 2 do
-  for cy = -3, 2 do S.request_to_generate_chunks({cx * 32 + 16, cy * 32 + 16}, 0) end
+for cx = -3, 7 do
+  for cy = -3, 6 do S.request_to_generate_chunks({cx * 32 + 16, cy * 32 + 16}, 0) end
 end
 S.force_generate_chunk_requests()
+F.set_spawn_position({OX + 8, OY}, S)
+F.chart(S, {{-32, -32}, {224, 192}})
+for _, l in ipairs{BOOT, OIL} do for _, b in ipairs(l) do local n = #b b[n - 1] = b[n - 1] + OX b[n] = b[n] + OY end end
+for _, c in ipairs(CHESTS) do c[1] = c[1] + OX c[2] = c[2] + OY end
 
 local function clear(x, y, r)
   local n = 0
@@ -73,7 +85,7 @@ for _, b in ipairs(BOOT) do
     out.failed[#out.failed + 1] = b[1] .. ' at ' .. b[2] .. ',' .. b[3]
   end
 end
-local port = S.find_entity('roboport', {8, 8})
+local port = S.find_entity('roboport', {8 + OX, 8 + OY})
 out.robots = 0
 if port then
   local inv = port.get_inventory(defines.inventory.roboport_robot)

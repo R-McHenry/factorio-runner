@@ -1,0 +1,4 @@
+-- what the spider holds and where it is
+for _,s in pairs(game.surfaces) do for _,e in pairs(s.find_entities_filtered{name="spidertron"}) do local t={} for _,i in pairs(e.get_inventory(defines.inventory.spider_trunk).get_contents()) do t[#t+1]=i.name.."="..i.count end
+local a={} for _,i in pairs(e.get_inventory(defines.inventory.spider_ammo).get_contents()) do a[#a+1]=i.name.."="..i.count end
+local r=e.logistic_cell and e.logistic_cell.logistic_network rcon.print((e.entity_label or "?").." "..s.name.." "..math.floor(e.position.x)..","..math.floor(e.position.y).." hp "..math.floor(e.health).." robots free "..(r and r.available_construction_robots or 0).."/"..(r and r.all_construction_robots or 0).." left "..s.count_entities_filtered{to_be_deconstructed=true,position=e.position,radius=40}.." | "..table.concat(t," ").." | ammo "..table.concat(a," ")) end end
