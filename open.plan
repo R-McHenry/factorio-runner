@@ -1,0 +1,17 @@
+# From the kit: the plant, three benches, two kilns, a lab.
+heat: paste out/plant.fkp @0,0 ghosts
+paste out/open.fkp @0,0 ghosts
+paste out/b1.fkp @0,0 ghosts
+[ when made stone-furnace >= 4
+  paste out/b2.fkp @0,0 ghosts
+  when made electronic-circuit >= 10 and made iron-gear-wheel >= 45
+  at +15s                              # the gate has closed and the hand is empty: only then may a recipe change
+  paste out/b3.fkp @0,0 ghosts
+  when made lab >= 1
+  at +15s
+  paste out/b4.fkp @0,0 ghosts
+  research automation electric-mining-drill
+  when research electric-mining-drill
+  save open
+]
+end 30m

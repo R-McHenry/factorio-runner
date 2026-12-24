@@ -1,0 +1,165 @@
+"""led.py: the Ledger's builder. One world, stages of it, and the wires that gate and measure it.
+
+  w = World()                         everything the base holds, by cell
+  with w.stage("ring"):               what a paste holds
+      p = w.pole(x, y, net="ring")    a pole; poles of one `net` share a red and a green wire, all share copper
+      m = w.put("assembling-machine-1", x, y, recipe=..., on=("iron-plate", "<", 200), wire="red:ring")
+  w.write()                           out/STAGE.fkp for every stage
+
+A stage's file lists its own entities, and the older poles (and machines) its wires end on, so that a paste joins them.
+`audit()` counts the machines with no gate: the brief of this run is that there are none."""
+import json, os, sys, math, contextlib
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path[:0] = [ROOT]
+from fk.api import Catalog, read_terrain, read_layout
+CAT = Catalog.load(); OUT = os.path.join(HERE, "out")
+SIZE = {}
+def size(n):
+    if n not in SIZE: SIZE[n] = tuple(CAT.size(n))
+    return SIZE[n]
+D = {"N": 0, "E": 4, "S": 8, "W": 12}; V = {"N": (0, -1), "E": (1, 0), "S": (0, 1), "W": (-1, 0)}; OPP = {"N": "S", "S": "N", "E": "W", "W": "E"}
+VIRTUAL = ("signal-",)
+def sig(n):
+    if n.startswith("signal-"): return {"type": "virtual", "name": n}
+    if n in ("water", "crude-oil", "petroleum-gas", "light-oil", "heavy-oil", "steam", "sulfuric-acid", "lubricant"): return {"type": "fluid", "name": n}
+    return {"type": "item", "name": n}
+def cond(c):
+    a, op, b = c
+    return {"first_signal": sig(a), "comparator": op, **({"constant": b} if isinstance(b, int) else {"second_signal": sig(b)})}
+REACH = {"small-electric-pole": 7.5, "medium-electric-pole": 9, "big-electric-pole": 32, "substation": 18}
+SUPPLY = {"small-electric-pole": 2.5, "medium-electric-pole": 3.5, "big-electric-pole": 2, "substation": 9}
+GATED = {"assembling-machine-1", "assembling-machine-2", "assembling-machine-3", "stone-furnace", "steel-furnace", "electric-furnace", "electric-mining-drill", "burner-mining-drill", "chemical-plant", "oil-refinery", "pumpjack", "boiler", "pump"}
+
+class E:
+    def __init__(s, key, name, x, y, d, attrs, stage): s.key, s.name, s.x, s.y, s.d, s.attrs, s.stage = key, name, x, y, d, attrs, stage
+    def wh(s):
+        w, h = size(s.name); return (h, w) if s.d in ("E", "W") else (w, h)
+    def box(s):
+        w, h = s.wh(); return s.x - w // 2, s.y - h // 2, s.x - w // 2 + w - 1, s.y - h // 2 + h - 1
+    def cells(s):
+        x0, y0, x1, y1 = s.box(); return [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]
+    def mid(s):
+        x0, y0, x1, y1 = s.box(); return (x0 + x1 + 1) / 2, (y0 + y1 + 1) / 2
+
+class World:
+    def __init__(s, grounds=()):
+        s.at, s.ents, s.wires, s.cur, s.n, s.stages, s.todo, s.nets = {}, {}, [], None, 0, [], [], {}
+        s.hard = set(); s.res = {}
+        for g in grounds:
+            g = read_terrain(os.path.join(HERE, g)); s.hard |= set(g.blocking()) | {(x + a, y + b) for x, y in g.cliffs for a in (0, 1) for b in (0, 1)}
+            for k, v in g.resources.items(): s.res.setdefault(k, {}).update(v)
+    @contextlib.contextmanager
+    def stage(s, name):
+        old, s.cur = s.cur, name
+        if name not in s.stages: s.stages.append(name)
+        yield; s.cur = old
+    def put(s, name, x, y, d="N", key=None, on=None, wire=None, cb=None, logi=None, **attrs):
+        """`on`: the gate, (signal, op, constant). `wire`: "red:NET green:NET", the pole nets it hangs on. `logi`: a gate read from the robots' network with no wire."""
+        s.n += 1; key = key or f"{name.split('-')[0]}{s.n}"; a = dict(attrs)
+        if on: a["circuit_enabled"] = True; a["circuit_condition"] = cond(on)
+        if logi: a["connect_to_logistic_network"] = True; a["logistic_condition"] = cond(logi)
+        if cb: a.update(cb)
+        e = E(key, name, x, y, d, a, s.cur)
+        for c in e.cells():
+            if c in s.at: raise SystemExit(f"{name} at {x},{y}: cell {c} holds {s.at[c].name} {s.at[c].key} of {s.at[c].stage}")
+            if c in s.hard and name != "offshore-pump": raise SystemExit(f"{name} at {x},{y}: cell {c} is blocked ground")
+        for c in e.cells(): s.at[c] = e
+        s.ents[key] = e
+        for w in (wire or "").split(): s.todo.append((e, *w.split(":")))
+        return e
+    def pole(s, x, y, net="main", name="medium-electric-pole"):
+        e = s.put(name, x, y); e.net = net; s.nets.setdefault(net, []).append(e); return e
+    def link(s, a, b, colour, ca="", cb=""): s.wires.append((colour, a.key + ("." + ca if ca else ""), b.key + ("." + cb if cb else ""), a, b))
+    def hang(s, e, colour, net, c=""): s.todo.append((e, colour, net, c))
+    def belt(s, pts, name="transport-belt", **kw):
+        """A belt through the corner cells of pts; the last cell keeps the last direction."""
+        out = []
+        for i, ((x0, y0), (x1, y1)) in enumerate(zip(pts, pts[1:])):
+            d = "E" if x1 > x0 else "W" if x1 < x0 else "S" if y1 > y0 else "N"; dx, dy = V[d]; n = abs(x1 - x0) + abs(y1 - y0)
+            for k in range(n): out.append((x0 + dx * k, y0 + dy * k, d))
+        out.append((*pts[-1], d)); return [s.put(name, x, y, d, **kw) for x, y, d in out]
+    def ug(s, x, y, d, n, name="underground-belt"):
+        dx, dy = V[d]; return s.put(name, x, y, d, ug="in"), s.put(name, x + dx * n, y + dy * n, d, ug="out")
+
+    # -- wires -------------------------------------------------------------------------------------
+    def _dist(s, a, b): (p, q), (u, v) = a.mid(), b.mid(); return math.hypot(p - u, q - v)
+    def _tree(s, poles, same=None):
+        """The shortest tree over poles, in the order they were placed (an older pole never waits on a newer)."""
+        out, inn = [], poles[:1]
+        for p in poles[1:]:
+            pass
+        left = list(poles[1:]); order = {st: i for i, st in enumerate(s.stages)}
+        while left:
+            best = None
+            for p in left:
+                for q in inn:
+                    d = s._dist(p, q)
+                    if d <= min(REACH[p.name], REACH[q.name]) + 0.001:
+                        k = (max(order[p.stage], order[q.stage]), d)
+                        if best is None or k < best[0]: best = (k, p, q)
+            if best is None: return out, left
+            _, p, q = best; out.append((p, q)); inn.append(p); left.remove(p)
+        return out, left
+    def finish(s):
+        s.done = []
+        poles = [p for v in s.nets.values() for p in v]
+        tree, left = s._tree(poles)
+        if left: print("  COPPER ISLAND:", [(p.x, p.y) for p in left][:10])
+        have = {frozenset((a.key, b.key)) for a, b in tree}; s.done += [("copper", a.key, b.key, a, b) for a, b in tree]
+        for i, a in enumerate(poles):            # loops: a lost pole must not cut the base in two
+            for b in poles[i + 1:]:
+                if s._dist(a, b) <= min(REACH[a.name], REACH[b.name], 9) - .01 and frozenset((a.key, b.key)) not in have:
+                    if s._dist(a, b) <= 7.1: s.done.append(("copper", a.key, b.key, a, b))
+        used = {}
+        for e, colour, net, *_ in s.todo: used.setdefault(net, set()).add(colour)
+        for net, ps in s.nets.items():
+            cs = used.get(net, ())
+            if not cs: continue
+            tree, left = s._tree(ps)
+            if left: print(f"  SIGNAL ISLAND in {net}:", [(p.x, p.y) for p in left][:10])
+            for c in cs: s.done += [(c, a.key, b.key, a, b) for a, b in tree]
+        order = {st: i for i, st in enumerate(s.stages)}
+        for e, colour, net, *c in s.todo:
+            c = c[0] if c else ""; ps = [p for p in s.nets.get(net, []) if order[p.stage] <= order[e.stage]]
+            p = min(ps, key=lambda p: s._dist(p, e), default=None)
+            if p is None or s._dist(p, e) > min(9, REACH[p.name]): print(f"  NO POLE of {net} for {e.name} {e.x},{e.y}", p and s._dist(p, e)); continue
+            s.done.append((colour, p.key, e.key + ("." + c if c else ""), p, e))
+        for colour, a, b, ea, eb in s.wires:
+            if s._dist(ea, eb) > 9: print("  LONG WIRE", a, b, s._dist(ea, eb))
+            s.done.append((colour, a, b, ea, eb))
+        # power: every machine that draws
+        for e in s.ents.values():
+            if e.name in REACH or e.name in NOPOWER: continue
+            x0, y0, x1, y1 = e.box()
+            if not any(p.mid()[0] - SUPPLY[p.name] < x1 + 1 and p.mid()[0] + SUPPLY[p.name] > x0 and p.mid()[1] - SUPPLY[p.name] < y1 + 1 and p.mid()[1] + SUPPLY[p.name] > y0 and order[p.stage] <= order[e.stage] for p in poles): print(f"  DARK {e.name} {e.x},{e.y} ({e.stage})")
+    def write(s, only=None):
+        s.finish(); os.makedirs(OUT, exist_ok=True); order = {st: i for i, st in enumerate(s.stages)}
+        for st in s.stages:
+            if st.startswith("="): continue
+            ws = [w for w in s.done if max(order[w[3].stage], order[w[4].stage]) == order[st]]
+            keys = {k for k, e in s.ents.items() if e.stage == st}; keys |= {e.key for w in ws for e in w[3:5]}
+            ends = {e.key for w in ws for e in w[3:5]}
+            ws += [w for w in s.done if w not in ws and w[3].key in keys and w[4].key in keys and order[w[3].stage] <= order[st] and order[w[4].stage] <= order[st]]
+            L = ["fkp 3 " + st, "cover power"] + [f"w {i} {c} {a} {b}" for i, (c, a, b, *_) in enumerate(ws)]
+            for k in sorted(keys):
+                e = s.ents[k]; at = " ".join(f"{p}={q(v)}" for p, v in e.attrs.items())
+                L.append(f"e {k} {e.name} {e.x},{e.y}" + (f" {e.d}" if e.d != "N" or size(e.name) == (1, 1) and "belt" in e.name else "") + (" " + at if at else ""))
+            f = os.path.join(OUT, st + ".fkp"); open(f, "w").write("\n".join(L) + "\n")
+            if only is None or st in only:
+                try: read_layout(f)
+                except Exception as x: print("  BAD", st, str(x)[:300])
+        s.audit()
+    def audit(s):
+        bad = [e for e in s.ents.values() if e.name in GATED and not e.attrs.get("circuit_enabled") and not e.attrs.get("connect_to_logistic_network")]
+        n = sum(e.name in GATED for e in s.ents.values()); print(f"audit: {n - len(bad)} of {n} machines gated" + (f"; NOT: {[(e.name, e.x, e.y) for e in bad][:8]}" if bad else ""))
+    def bill(s, st):
+        c = {}
+        for e in s.ents.values():
+            if e.stage == st: c[e.name] = c.get(e.name, 0) + 1
+        return dict(sorted(c.items(), key=lambda t: -t[1]))
+def q(v):
+    if v is True: return "true"
+    if v is False: return "false"
+    if isinstance(v, (dict, list)): return "'" + json.dumps(v, separators=(",", ":"), sort_keys=True) + "'"
+    return str(v)
+NOPOWER = {"transport-belt", "fast-transport-belt", "underground-belt", "splitter", "fast-underground-belt", "fast-splitter", "pipe", "pipe-to-ground", "stone-furnace", "steel-furnace", "burner-mining-drill", "burner-inserter", "requester-chest", "storage-chest", "passive-provider-chest", "iron-chest", "active-provider-chest", "buffer-chest", "offshore-pump", "heat-pipe", "heat-exchanger", "nuclear-reactor", "steam-turbine", "boiler", "steam-engine", "gun-turret", "constant-combinator", "storage-tank", "stone-wall", "solar-panel", "accumulator", "steel-chest", "display-panel"}
+def request(**items): return {"sections": [{"index": 1, "filters": [{"index": i + 1, "name": k.replace("_", "-"), "quality": "normal", "comparator": "=", "count": v} for i, (k, v) in enumerate(items.items())]}]}

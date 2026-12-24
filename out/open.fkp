@@ -1,0 +1,38 @@
+fkp 3 open
+cover power
+w 0 copper medium29 medium2
+w 1 copper medium27 medium29
+w 2 copper medium28 medium27
+w 3 copper medium30 medium28
+w 4 copper medium31 medium24
+w 5 copper medium32 medium31
+w 6 copper medium23 medium31
+w 7 copper medium29 medium30
+w 8 copper medium23 medium24
+e inserter34 inserter -7,6 E
+e inserter35 inserter -5,6 W
+e inserter37 inserter -8,8
+e inserter39 inserter -4,8
+e inserter41 inserter -7,12 E
+e inserter42 inserter -5,12 W
+e inserter44 inserter -8,10 S
+e inserter46 inserter -4,10 S
+e inserter49 inserter 31,10 W
+e lab50 lab 33,10
+e medium2 medium-electric-pole 21,13
+e medium23 medium-electric-pole -3,-1
+e medium24 medium-electric-pole 4,3
+e medium27 medium-electric-pole 25,4
+e medium28 medium-electric-pole 31,4
+e medium29 medium-electric-pole 25,8
+e medium30 medium-electric-pole 31,8
+e medium31 medium-electric-pole -2,6
+e medium32 medium-electric-pole -6,9
+e passive47 passive-provider-chest -8,9
+e passive48 passive-provider-chest -4,9
+e requester33 requester-chest -6,6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-ore","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"coal","quality":"normal"}],"index":1}]}'
+e requester40 requester-chest -6,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"copper-ore","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"coal","quality":"normal"}],"index":1}]}'
+e stone36 stone-furnace -8,7 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone38 stone-furnace -3,7 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone43 stone-furnace -8,12 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone45 stone-furnace -3,12 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"copper-plate","type":"item"}}'

@@ -1,0 +1,7 @@
+fkp 3 b5
+cover power
+e assembling29 assembling-machine-1 27,6 recipe=copper-cable connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-cable","type":"item"}}'
+e inserter28 inserter 25,6 W
+e inserter30 inserter 29,6 W
+e passive31 passive-provider-chest 30,6
+e requester27 requester-chest 24,6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
