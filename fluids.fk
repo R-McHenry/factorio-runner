@@ -1,0 +1,24 @@
+# The ship's fluid machines, on the west side of the north spine (machine columns x -5..-3, hands at x -2).
+# Only the pipes are nets here; solids go by hands from the ring, drawn in make_ship.py.
+# Coal is made from carbon, sulfur and water; with calcite and acid it becomes heavy oil, which is cracked down to gas.
+import ChemPlant, Refinery from "machines.fk"
+box (-24, -62) (-2, -8)
+w1 = ChemPlant<recipe=ice-melting> @(-4, -11, rot 1)
+c1 = ChemPlant<recipe=coal-synthesis> @(-4, -14, rot 3)
+c2 = ChemPlant<recipe=coal-synthesis> @(-4, -17, rot 3)
+w2 = ChemPlant<recipe=ice-melting> @(-4, -20, rot 1)
+s1 = ChemPlant<recipe=sulfuric-acid> @(-4, -24, rot 2)
+r1 = Refinery<recipe=simple-coal-liquefaction> @(-5, -31)
+pu = ChemPlant<entity=assembling-machine-2, recipe=processing-unit> @(-4, -37, rot 3)
+b1 = ChemPlant<recipe=battery> @(-4, -40, rot 3)
+p1 = ChemPlant<recipe=plastic-bar> @(-4, -43, rot 3)
+ee = ChemPlant<entity=assembling-machine-2, recipe=electric-engine-unit> @(-4, -46, rot 3)
+h1 = ChemPlant<recipe=heavy-oil-cracking> @(-14, -26)
+g1 = ChemPlant<recipe=light-oil-cracking> @(-14, -34)
+lu = ChemPlant<recipe=lubricant> @(-14, -42)
+net water: w1.out1, w2.out1 -> c1.in1, c2.in1, s1.in1, h1.in1, g1.in1
+net acid: s1.out1 -> r1.in1, pu.in1, b1.in1
+net heavy: r1.out1 -> h1.in2, lu.in1
+net light: h1.out1 -> g1.in2
+net gas: g1.out1 -> p1.in1
+net lube: lu.out1 -> ee.in1
