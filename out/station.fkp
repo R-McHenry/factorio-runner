@@ -1,11 +1,11 @@
 fkp 3 station
 e station1 inserter -4,4 circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"firearm-magazine","type":"item"}}' filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e station2 asteroid-collector -3,-7 chunk-filter='["oxide-asteroid-chunk"]'
-e station3 inserter -3,-5 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}'
+e station3 inserter -3,-5 circuit_enabled=true circuit_condition='{"comparator":"<","constant":8,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}'
 e station4 asteroid-collector 1,-7 chunk-filter='["oxide-asteroid-chunk"]'
-e station5 inserter 1,-5 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}'
+e station5 inserter 1,-5 circuit_enabled=true circuit_condition='{"comparator":"<","constant":8,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}'
 e station6 asteroid-collector -7,-1 W chunk-filter='["metallic-asteroid-chunk"]'
-e station7 inserter -5,-1 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"metallic-asteroid-chunk","type":"item"}}'
+e station7 inserter -5,-1 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":8,"first_signal":{"name":"metallic-asteroid-chunk","type":"item"}}'
 e station8 crusher 6,-2 recipe=oxide-asteroid-crushing
 e station9 inserter 4,-3 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"ice","type":"item"}}' filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
 e station10 inserter 4,-1 E

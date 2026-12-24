@@ -1,0 +1,175 @@
+fkp 3 skip
+e skip1 assembling-machine-2 0,-7 recipe=firearm-magazine
+e skip2 inserter -1,-5 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"firearm-magazine","type":"item"}}' filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e skip3 inserter 1,-5
+e skip4 inserter -3,-5 S filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e skip5 transport-belt -3,-6 W
+e skip6 transport-belt -4,-6 W
+e skip7 transport-belt -5,-6 W
+e skip8 transport-belt -6,-6 W
+e skip9 transport-belt -7,-6 W
+e skip10 transport-belt -8,-6 W
+e skip11 transport-belt -9,-6 W
+e skip12 transport-belt -10,-6 S
+e skip13 transport-belt -10,-5 S
+e skip14 transport-belt -10,-4 S
+e skip15 transport-belt -10,-3 S
+e skip16 transport-belt -10,-2 S
+e skip17 inserter -4,-7 S
+e skip18 gun-turret -3,-8
+e skip19 inserter -6,-7 S
+e skip20 gun-turret -5,-8
+e skip21 inserter -8,-7 S
+e skip22 gun-turret -7,-8
+e skip23 inserter -10,-7 S
+e skip24 gun-turret -9,-8
+e skip25 inserter -11,-4 E
+e skip26 gun-turret -12,-4
+e skip27 inserter -11,-2 E
+e skip28 gun-turret -12,-2
+e skip29 medium-electric-pole -7,-5
+e skip30 medium-electric-pole -11,-3
+e skip31 inserter 2,-5 S filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e skip32 transport-belt 2,-6 E
+e skip33 transport-belt 3,-6 E
+e skip34 transport-belt 4,-6 E
+e skip35 transport-belt 5,-6 E
+e skip36 transport-belt 6,-6 E
+e skip37 transport-belt 7,-6 E
+e skip38 transport-belt 8,-6 E
+e skip39 transport-belt 9,-6 S
+e skip40 transport-belt 9,-5 S
+e skip41 transport-belt 9,-4 S
+e skip42 transport-belt 9,-3 S
+e skip43 transport-belt 9,-2 S
+e skip44 inserter 3,-7 S
+e skip45 gun-turret 3,-8
+e skip46 inserter 5,-7 S
+e skip47 gun-turret 5,-8
+e skip48 inserter 7,-7 S
+e skip49 gun-turret 7,-8
+e skip50 inserter 9,-7 S
+e skip51 gun-turret 9,-8
+e skip52 inserter 10,-4 W
+e skip53 gun-turret 12,-4
+e skip54 inserter 10,-2 W
+e skip55 gun-turret 12,-2
+e skip56 medium-electric-pole 6,-5
+e skip57 medium-electric-pole 10,-3
+e skip58 medium-electric-pole 0,-5
+e skip59 crusher 6,-2 recipe=oxide-asteroid-crushing
+e skip60 inserter 4,-3 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"ice","type":"item"}}' filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
+e skip61 inserter 4,-1 E
+e skip62 medium-electric-pole 4,0
+e skip63 asteroid-collector 6,2 E chunk-filter='["oxide-asteroid-chunk"]'
+e skip64 inserter 4,2 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":8,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}'
+e skip65 crusher -6,-2 recipe=metallic-asteroid-crushing
+e skip66 inserter -5,-3 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-ore","type":"item"}}' filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e skip67 inserter -5,-1 W
+e skip68 medium-electric-pole -5,0
+e skip69 asteroid-collector -7,2 W chunk-filter='["metallic-asteroid-chunk"]'
+e skip70 inserter -5,2 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":8,"first_signal":{"name":"metallic-asteroid-chunk","type":"item"}}'
+e skip71 inserter -4,4 filters='[{"comparator":"=","index":1,"name":"carbon","quality":"normal"}]' use_filters=true
+e skip72 inserter 0,4 filters='[{"comparator":"=","index":1,"name":"ice","quality":"normal"}]' use_filters=true
+e skip73 inserter 3,4 filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e skip74 medium-electric-pole -1,4
+e skip75 medium-electric-pole 1,4
+e skip76 chemical-plant -3,6 S recipe=thruster-fuel
+e skip77 chemical-plant 0,6 recipe=ice-melting
+e skip78 chemical-plant 3,6 S recipe=thruster-oxidizer
+e skip79 pipe -2,8
+e skip80 pipe -1,8
+e skip81 pipe 0,8
+e skip82 pipe 1,8
+e skip83 pipe 2,8
+e skip84 pipe 3,8
+e skip85 pipe 4,8
+e skip86 pipe -2,4
+e skip87 pipe-to-ground -3,4 E
+e skip88 pipe-to-ground -5,4 W
+e skip89 pipe -6,4
+e skip90 pipe -6,5
+e skip91 pipe -6,6
+e skip92 pipe -6,7
+e skip93 pipe -6,8
+e skip94 storage-tank -5,10
+e skip95 pipe -4,12
+e skip96 pipe -5,12
+e skip97 pipe -5,13
+e skip98 pipe -5,14
+e skip99 pipe 4,4
+e skip100 pipe 5,4
+e skip101 pipe 6,4
+e skip102 pipe 6,5
+e skip103 pipe 6,6
+e skip104 pipe 6,7
+e skip105 pipe 6,8
+e skip106 storage-tank 7,10
+e skip107 pipe 8,12
+e skip108 pipe 8,13
+e skip109 pipe 8,14
+e skip110 thruster -2,16
+e skip111 thruster 6,16
+e skip112 pipe 0,14
+e skip113 pipe-to-ground 0,15
+e skip114 pipe-to-ground 0,17 S
+e skip115 pipe 0,18
+e skip116 pipe 1,18
+e skip117 pipe 2,18
+e skip118 pipe 3,18
+e skip119 pipe 3,17
+e skip120 pipe 3,16
+e skip121 pipe 0,16
+e skip122 pipe 1,16
+e skip123 pipe 1,15
+e skip124 pipe 2,15
+e skip125 pipe 2,14
+e skip126 pipe 3,14
+e skip127 solar-panel -2,10
+e skip128 solar-panel 1,10
+e skip129 solar-panel 4,10
+e skip130 solar-panel -8,6
+e skip131 solar-panel -8,9
+e skip132 solar-panel -8,12
+e skip133 solar-panel -8,15
+e skip134 solar-panel -12,6
+e skip135 solar-panel -12,9
+e skip136 solar-panel -12,12
+e skip137 solar-panel -12,15
+e skip138 solar-panel 12,6
+e skip139 solar-panel 12,9
+e skip140 solar-panel 12,12
+e skip141 solar-panel 12,15
+e skip142 solar-panel 8,6
+e skip143 medium-electric-pole 0,12
+e skip144 medium-electric-pole -10,5
+e skip145 medium-electric-pole -10,10
+e skip146 medium-electric-pole -10,15
+e skip147 medium-electric-pole 10,5
+e skip148 medium-electric-pole 10,10
+e skip149 medium-electric-pole 10,15
+w 0 copper skip75 skip74
+w 0 copper skip30 skip29
+w 0 copper skip57 skip56
+w 0 copper skip75 skip62
+w 0 copper skip145 skip144
+w 0 copper skip146 skip145
+w 0 copper skip148 skip147
+w 0 copper skip149 skip148
+w 0 copper skip62 skip56
+w 0 copper skip68 skip29
+w 0 copper skip74 skip68
+w 0 copper skip58 skip56
+w 0 copper skip62 skip58
+w 0 copper skip68 skip30
+w 0 copper skip58 skip29
+w 0 copper skip144 skip68
+w 0 copper skip147 skip62
+w 0 copper skip147 skip57
+w 0 copper skip143 skip74
+w 0 copper skip143 skip75
+w 0 copper skip144 skip30
+w 1 red skip2 skip66
+w 2 red skip66 skip70
+w 3 red skip2 skip60
+w 4 red skip60 skip64
