@@ -15,12 +15,11 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   game --file lua/cancel.lua 14,45 14,46 14,47 20,45 20,46 14,52 14,53 14,54 20,52 20,53          # two thousand cables for a floor long laid kept every carrier busy for twenty minutes
   recipe @17,46 assembling-machine-2 roboport          # ports first: two that light the first yard's west half, seven for the iron line
   carry steel-plate 360 in @14,45 --name iron-chest
-  carry iron-gear-wheel 360 in @14,46 --name iron-chest
+  carry iron-gear-wheel 560 in @14,46 --name iron-chest
   carry advanced-circuit 360 in @20,45 --name iron-chest
   carry electronic-circuit 200 in @20,46 --name iron-chest
   when made roboport >= 12
   recipe @17,46 assembling-machine-2 repair-pack          # nobody mended the mines' guns: the builders of a port do, given packs
-  carry iron-gear-wheel 200 in @14,46 --name iron-chest
   when made repair-pack >= 95
   recipe @17,46 assembling-machine-2 gun-turret          # then guns: the iron mine lost 26 of its 28 between 15h35 and 15h57 with none in store
   carry iron-plate 800 in @14,45 --name iron-chest
@@ -273,6 +272,11 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
 ]
 [ when made logistic-robot >= 90
   game --file lua/asks.lua on -22,96 -18,96 -15,96 -11,96 -18,105 -15,105 -11,105 -8,105 -29,123 -25,123 -22,123 -15,123 -8,123 -33,132,-6,132
+]
+[ # rounds made at the iron mine itself; the furnace from the first yard, plates to run the turret line
+  when time >= 924m
+  game --file lua/asks.lua on -22,96
+  mr: paste out/mine_rounds.fkp @0,0 ghosts
 ]
 on boardf repeat 5m when done foldf and stands spidertron >= 1 do game --file lua/spider.lua board x=6 y=34 ship=swallow aboard=cargo-landing-pad:1,roboport:3,lightning-rod:14,accumulator:48,storage-chest:40,medium-electric-pole:58,construction-robot:50,logistic-robot:100
 on upf repeat 10m when done foldf and stands burner-mining-drill < 1 do game --file lua/spider.lua launch x=6 y=34 platform=swallow with=spidertron

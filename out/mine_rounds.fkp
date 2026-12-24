@@ -1,0 +1,14 @@
+fkp 3 mine_rounds
+inst m literal origin 403,-17 rot 0 box 0,0,11,8
+cover power
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 m/e7
+e +power/p0 medium-electric-pole 408,-12 power=0
+e +power/p1 medium-electric-pole 410,-12 power=0
+e m/e1 electric-mining-drill 404,-10 E
+e m/e2 electric-furnace 407,-10
+e m/e3 fast-inserter 409,-10 W
+e m/e4 assembling-machine-2 411,-10 recipe=firearm-magazine
+e m/e5 inserter 413,-10 W
+e m/e6 passive-provider-chest 414,-10 bar=4
+e m/e7 medium-electric-pole 410,-17

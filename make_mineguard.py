@@ -6,3 +6,8 @@ for n, P in (("guard_iron", I), ("guard_copper", C)):
     L = Lay(n)
     for x, y in P: L.put("gun-turret", x - 1, y - 1)
     L.save()
+# magazines made on the spot: a drill into an electric furnace into a maker (home's builders flew two at a time, 400 tiles, and did nothing else)
+L = Lay("mine_rounds")
+L.put("electric-mining-drill", 403, -11, "E"); L.put("electric-furnace", 406, -11); L.ins(409, -10, "W", kind="fast-inserter")
+L.put("assembling-machine-2", 410, -11, recipe="firearm-magazine"); L.ins(413, -10, "W"); L.put("passive-provider-chest", 414, -10, bar=4)
+L.save(pole="medium-electric-pole", stand=[("medium-electric-pole", 410, -17)], off={(x, y) for x in range(395, 473) for y in range(-34, -12)} | {(x, y) for x in range(395, 473) for y in range(-8, 1)})

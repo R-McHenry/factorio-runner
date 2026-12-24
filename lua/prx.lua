@@ -1,0 +1,2 @@
+-- item request proxies near the benches: what they wait for and what is on its way
+local s=game.surfaces.nauvis for _,e in pairs(s.find_entities_filtered{name='item-request-proxy',area={{0,30},{40,70}}}) do local t={} for _,p in pairs(e.insert_plan) do for _,i in pairs(p.items.in_inventory or {}) do t[#t+1]=(type(p.id.name)=='string' and p.id.name or p.id.name.name)..' '..(i.count or 1) end end rcon.print(e.position.x..','..e.position.y..' '..table.concat(t,'|',1,math.min(3,#t))..' n'..#t) end
