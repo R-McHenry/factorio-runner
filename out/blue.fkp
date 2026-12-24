@@ -19,11 +19,11 @@ w 0 copper +power/p10 +power/p11
 w 0 copper +power/p11 +power/p13
 w 0 copper +power/p12 +power/p15
 w 0 copper +power/p17 +power/p18
-w 0 copper +power/p17 m/e559
+w 0 copper +power/p17 m/e558
 w 0 copper +power/p18 +power/p19
+w 0 copper m/e555 m/e556
 w 0 copper m/e556 m/e557
 w 0 copper m/e557 m/e558
-w 0 copper m/e558 m/e559
 e +power/p0 medium-electric-pole -91,40 power=0
 e +power/p1 medium-electric-pole -82,40 power=0
 e +power/p2 medium-electric-pole -100,40 power=0
@@ -598,8 +598,7 @@ e m/e551 transport-belt -116,0 E
 e m/e552 transport-belt -115,0 E
 e m/e553 transport-belt -114,0 E
 e m/e554 transport-belt -113,0 E
-e m/e555 transport-belt -112,0 E
-e m/e556 small-electric-pole -133,5
-e m/e557 small-electric-pole -127,5
-e m/e558 small-electric-pole -121,5
-e m/e559 small-electric-pole -115,5
+e m/e555 small-electric-pole -133,5
+e m/e556 small-electric-pole -127,5
+e m/e557 small-electric-pole -121,5
+e m/e558 small-electric-pole -115,5

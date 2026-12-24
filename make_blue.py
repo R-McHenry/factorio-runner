@@ -34,7 +34,7 @@ def blue():
         u = 4 + 3 * i; M.ins(u, 24, "S"); M.ins(u + 1, 24, "S", kind=LI); M.put(AM2, u, 21, recipe="engine-unit"); M.ins(u, 20, "S")
     M.belt((E - 1, 19), (-1, 19), (-1, 11), (U - 1, 11))
     # --- the packs go round the labs' W end and in on their second belt
-    M.belt((1, 17), (61, 17), (61, -22), (34, -22))
+    M.belt((1, 17), (61, 17), (61, -22), (35, -22))                  # it ends one cell short: its head would push blue packs on to the red lane
     return L
 def feeds():
     """plastic and sulfur from the chemistry up to the rows; coal down the bus to it; the lanes' lower ends"""

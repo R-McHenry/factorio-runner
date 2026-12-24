@@ -1,0 +1,4 @@
+local s=game.surfaces.nauvis local n={} for k,v in pairs(defines.entity_status) do n[v]=k end
+for _,l in pairs(s.find_entities_filtered{type='lab'}) do local t={} for _,i in pairs(l.get_inventory(defines.inventory.lab_input).get_contents()) do t[#t+1]=i.name:sub(1,3)..i.count end rcon.print(math.floor(l.position.x)..','..math.floor(l.position.y)..' '..n[l.status]..' '..table.concat(t,' ')) end
+local b={} for _,e in pairs(s.find_entities_filtered{type={'transport-belt','underground-belt','splitter'},area={{-140,-30},{-76,60}}}) do for i=1,2 do for _,c in pairs(e.get_transport_line(i).get_contents()) do if c.name:find('science') then local k=e.name:sub(1,4)..math.floor(e.position.y)..' L'..i..' '..c.name:sub(1,4) b[k]=(b[k] or 0)+c.count end end end end
+local o={} for k,v in pairs(b) do o[#o+1]=k..' '..v end table.sort(o) rcon.print(table.concat(o,'\n'))
