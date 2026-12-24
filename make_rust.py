@@ -13,7 +13,7 @@ for y in (74, 77, 81): U.drill(ueo, y, "iron-ore", ORE)
 cols = [-136 + 7 * i for i in range(11)]
 for p in cols: U.pole(p, UB - 3); U.pole(p, UB + 3); U.pole(p, UL + 3)
 def melt(side, p, *a):
-    for u in (p - 2, p + 1, p + 3): U.furnace(side, u, *a, name="steel-furnace", kind="fast-inserter" if a[0] == "iron-plate" else "inserter")
+    for u in (p - 2, p + 1, p + 3): U.furnace(side, u, *a, name="steel-furnace", kind="fast-inserter" if a[0] == "iron-plate" else "inserter", over=100 if a[0] == "iron-plate" else None)
 for p in cols[1:7]: melt(uto, p, "iron-ore", "iron-plate", PLATE)          # eighteen for iron on the way east
 for p in cols[7:10]: melt(uto, p, "iron-plate", "steel-plate", STEEL)      # nine and nine for steel
 for p in cols[4:7]: melt(ulo, p, "iron-plate", "steel-plate", STEEL)

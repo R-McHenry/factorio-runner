@@ -10,16 +10,8 @@ from o4
   paste out/white1.fkp @0,0 ghosts
   when research advanced-oil-processing
   paste out/full.fkp @0,0 ghosts         # the refineries change over; crackers and lubricant come in
-  when research low-density-structure and research processing-unit and research electric-engine and research rocket-fuel and research concrete
-  at +10s
-  paste out/full.fkp @0,0 ghosts         # recipes that were locked when the machines were set
-  at +60m
+  at +36m                                # played by hand up to 4h56m20s, where steel had left the circuits no plates; o5b goes on
   save o5
-  when research rocket-silo
-  at +10s
-  paste out/full.fkp @0,0 ghosts
-  at +5m
-  save o5b
   stop
 ]
 [ when have gun-turret >= 120

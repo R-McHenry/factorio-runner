@@ -1,0 +1,10 @@
+from b6
+game --file lua/bench.lua name=x techs=all
+game --file lua/rods.lua put
+[ at +4m
+  save b7a
+  at +10m
+  save b7b
+  stop
+]
+end +16m

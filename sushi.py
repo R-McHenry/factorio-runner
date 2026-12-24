@@ -143,7 +143,9 @@ class Lay:
             if seg((i + 2) % n) != seg(i):                 # near a stretch's end it would never see what it puts down: it reads the next one
                 g = seg((i + 2) % n); i = next(j % n for j in range(i, i + K) if seg(j % n) == g)
             if tile(i): i = i - 1 if seg(i - 1) == seg(i) else i + 1
-            cc = dict(e["a"]["circuit_condition"]); item = cc["first_signal"]["name"]; cc["constant"] = ring.dense.get(item) or max(1, round(cc["constant"] * K / n)); dens[item] = max(dens[item], cc["constant"])
+            cc = dict(e["a"]["circuit_condition"]); item = cc["first_signal"]["name"]; more = cc["comparator"] == ">"
+            cc["constant"] = (0 if more else ring.dense.get(item)) or max(1, round(cc["constant"] * K / n))
+            if not more: dens[item] = max(dens[item], cc["constant"])
             e["a"]["circuit_condition"] = cc; used.add(seg(i)); s.w.append(f"w 0 green {k} {key[i]}")
         if getattr(ring, "dec", None):
             s.e[ring.con]["a"]["sections"] = {"sections": [{"index": 1, "filters": [dict(f, type="item", count=-ring.limits[f["name"]]) for f in filt(sorted(ring.limits))]}]}
@@ -212,10 +214,11 @@ class Ring:
         if second: s.hand(*s.place(side, u, 1), inn, kind, items=eats(recipe), tag=tag + ".h")
         if limit: s.hand(*s.place(side, u + 1, 1), out, outkind, limit=(recipe, limit), tag=tag + ".h")
         if stock: s.hand(*s.place(side, u + 1, 5), inn, outkind, stock=(recipe, stock), tag=tag + ".h")
-    def furnace(s, side, u, ore, product, limit, name="stone-furnace", fuel="coal", kind="inserter"):
+    def furnace(s, side, u, ore, product, limit, name="stone-furnace", fuel="coal", kind="inserter", over=None):
+        """over: it takes its ore only while the ring holds more than so many: steel leaves the plates to the circuits when there are few."""
         out, inn = s.dirs(side); tag = "smelt"
         s.l.put(name, *s.sq(side, u, 2), tag=f"{s.name}.{tag}")
-        s.hand(*s.place(side, u, 1), inn, kind, items=[ore] + ([fuel] if fuel else []), tag=tag)
+        s.hand(*s.place(side, u, 1), inn, kind, items=[ore] + ([fuel] if fuel else []), over=(ore, over) if over else None, tag=tag)
         s.hand(*s.place(side, u + 1, 1), out, "inserter", limit=(product, limit), tag=tag)
     def drill(s, side, u, ore, limit, tag="drills"):
         out, inn = s.dirs(side); s.limits[ore] = max(s.limits.get(ore, 0), limit)

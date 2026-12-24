@@ -22,11 +22,12 @@ for a in (-34, -27, -20, -13):
 for u in (26, 30, 33, 37, 40): B.drill(beo, u, "copper-ore", OC)
 for u in (30, 33, 37, 40): B.drill(bei, u, "copper-ore", OC)
 def f3(side, p, ore, out, lim, n=3):
-    for u in (p - 2, p + 1, p + 3)[:n]: B.furnace(side, u, ore, out, lim, name="steel-furnace", kind="fast-inserter" if ore == "iron-plate" else "inserter")
+    over = 150 if ore == "iron-plate" else None
+    for u in (p - 2, p + 1, p + 3)[:n]: B.furnace(side, u, ore, out, lim, name="steel-furnace", kind="fast-inserter" if ore == "iron-plate" else "inserter", over=over)
 # iron melts under the bottom run, right after the drills; steel and what is made of iron stand on the way north
 for p in (-48, -41, -34, -27, -20, -13): f3(blo, p, "iron-ore", "iron-plate", FE, 3 if p < -13 else 2)
-f3(bwo, 77, "iron-plate", "steel-plate", 80); [B.furnace(bwo, u, "iron-plate", "steel-plate", 80, name="steel-furnace", kind="fast-inserter") for u in (71, 73)]
-for u in (-53, -51, -47, -45, -43): B.furnace(((0, BL), E, N), u, "iron-plate", "steel-plate", 80, name="steel-furnace", kind="fast-inserter")      # five more on the inside of the bottom run
+f3(bwo, 77, "iron-plate", "steel-plate", 80); [B.furnace(bwo, u, "iron-plate", "steel-plate", 80, name="steel-furnace", kind="fast-inserter", over=150) for u in (71, 73)]
+for u in (-53, -51, -47, -45, -43): B.furnace(((0, BL), E, N), u, "iron-plate", "steel-plate", 80, name="steel-furnace", kind="fast-inserter", over=150)      # five more on the inside of the bottom run
 for p in (49, 56, 63): f3(beo, p, "copper-ore", "copper-plate", CU)
 B.furnace(beo, 45, "stone", "stone-brick", 50, name="steel-furnace")
 CABLE, CIRC, GEAR = 150, 100, 70
