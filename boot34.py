@@ -4,11 +4,8 @@ from launch import *
 import bench as _b; sbill=bill; bill=_b.bill
 def patch():
     """what biters broke, both networks"""
-    m=miss(); so=[e for e in m if e['y']>-104]; n=[e for e in m if e['y']<=-104]
-    if so: shop.make({i:c for i,c in bill(so).items() if g.stock().get(i,0)<c},idle=st,limit=600)
-    if n:
-        have=N_.all(); c={i:v-have.get(i,0) for i,v in bill(n).items() if v>have.get(i,0)}
-        if c: shop.make({i:v for i,v in c.items() if g.stock().get(i,0)<v},idle=st,limit=600); N_.send({i:min(v,g.stock().get(i,0)) for i,v in c.items()})
+    m=miss(); k={i:c for i,c in bill(m).items() if g.stock().get(i,0)<c}
+    if k: shop.make(k,idle=st,limit=600)
     if m: g.lua("for _,e in pairs(s.find_entities_filtered{type='entity-ghost',force=f}) do if e.ghost_name~='spidertron' then e.destroy() end end"); g.build(m)
     info('patched',bill(m))
 def big(item,parts,k=0):
