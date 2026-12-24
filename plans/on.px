@@ -1,5 +1,11 @@
+# its first run lost 680 entities to raids from the south at 13h: lasers4 covers wells, refineries and home's south.
 # after2 went on from a hand save at 12h03 (h12): the hundred `on ... carry` rules became one rule (lua/supply.lua)
 from h12
+[ put z4 lasers4
+]
+[ when time >= 12h40m
+  save h1240
+]
 [ when research logistic-system
   put ck chests
   put bn benches
@@ -42,6 +48,7 @@ from h12
 ]
 on fix repeat 15m when time >= 8h40m do paste ../layouts/guard.fkp @0,0 ghosts
 on fixl repeat 15m when time >= 8h40m do paste ../layouts/lasers1.fkp @0,0 ghosts
+on fix4 repeat 15m when time >= 8h40m do paste ../layouts/lasers4.fkp @0,0 ghosts
 on fix3 repeat 15m when time >= 8h40m do paste ../layouts/lasers3.fkp @0,0 ghosts
 include research.inc
 on sup repeat 3m when time >= 8h40m do game --file ../lua/supply.lua

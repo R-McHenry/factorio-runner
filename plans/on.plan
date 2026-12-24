@@ -1,5 +1,12 @@
+# its first run lost 680 entities to raids from the south at 13h: lasers4 covers wells, refineries and home's south.
 # after2 went on from a hand save at 12h03 (h12): the hundred `on ... carry` rules became one rule (lua/supply.lua)
 from h12
+[ z4: paste ../layouts/lasers4.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 105,102:99,102 150,151:158,148 178,248:181,240 196,239:188,238 -61,55:-62,47 160,233:169,233 -21,95:-21,86 -66,99:-62,91 197,156:197,147 230,138:226,130
+]
+[ when time >= 12h40m
+  save h1240
+]
 [ when research logistic-system
   ck: paste ../layouts/chests.fkp @0,0 ghosts
   game --file ../lua/hook.lua 140,8:140,15 155,7:154,15
@@ -59,6 +66,7 @@ from h12
 ]
 on fix repeat 15m when time >= 8h40m do paste ../layouts/guard.fkp @0,0 ghosts
 on fixl repeat 15m when time >= 8h40m do paste ../layouts/lasers1.fkp @0,0 ghosts
+on fix4 repeat 15m when time >= 8h40m do paste ../layouts/lasers4.fkp @0,0 ghosts
 on fix3 repeat 15m when time >= 8h40m do paste ../layouts/lasers3.fkp @0,0 ghosts
 on keep repeat 2m when time >= 1m do game --file ../lua/research.lua construction-robotics physical-projectile-damage*2 weapon-shooting-speed*2 worker-robots-speed*2 repair-pack laser laser-turret laser-weapons-damage*3 laser-shooting-speed*3 physical-projectile-damage*4 logistic-system worker-robots-storage-1 production-science-pack rocket-silo research-speed*4 mining-productivity*2 stronger-explosives-1 inserter-capacity-bonus*3 worker-robots-speed*4 worker-robots-storage-2 advanced-material-processing-2 automation-3 effect-transmission uranium-processing nuclear-power flammables radar space-science-pack mining-productivity-3
 on sup repeat 3m when time >= 8h40m do game --file ../lua/supply.lua

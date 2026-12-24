@@ -1,17 +1,19 @@
 fkp 3 lasers4
 inst b literal origin 0,0 rot 0
-w 0 copper b/37 b/46
-w 0 copper b/38 b/47
-w 0 copper b/39 b/48
-w 0 copper b/40 b/50
-w 0 copper b/41 b/53
-w 0 copper b/42 b/56
-w 0 copper b/44 b/49
-w 0 copper b/51 b/52
-w 0 copper b/52 b/53
-w 0 copper b/53 b/54
-w 0 copper b/54 b/55
-w 0 copper b/55 b/56
+w 0 copper b/45 b/56
+w 0 copper b/46 b/57
+w 0 copper b/47 b/59
+w 0 copper b/48 b/60
+w 0 copper b/49 b/61
+w 0 copper b/50 b/62
+w 0 copper b/51 b/65
+w 0 copper b/52 b/68
+w 0 copper b/54 b/58
+w 0 copper b/63 b/64
+w 0 copper b/64 b/65
+w 0 copper b/65 b/66
+w 0 copper b/66 b/67
+w 0 copper b/67 b/68
 e b/1 laser-turret 180,250
 e b/2 laser-turret 177,247
 e b/3 laser-turret 177,250
@@ -41,30 +43,42 @@ e b/26 laser-turret 265,153
 e b/27 laser-turret -64,108
 e b/28 laser-turret -67,105
 e b/29 laser-turret -67,108
-e b/30 laser-turret 106,101
-e b/31 laser-turret 106,104
-e b/32 laser-turret 103,95
-e b/33 laser-turret 150,150
-e b/34 laser-turret 147,147
-e b/35 laser-turret 147,150
-e b/36 laser-turret 147,153
-e b/37 medium-electric-pole 178,249
-e b/38 medium-electric-pole 198,238
-e b/39 medium-electric-pole 158,235
-e b/40 medium-electric-pole 198,164
-e b/41 medium-electric-pole 238,158
-e b/42 medium-electric-pole 266,150
-e b/43 medium-electric-pole 150,151
-e b/44 medium-electric-pole -64,104
-e b/45 medium-electric-pole 105,102
-e b/46 medium-electric-pole 178,248
-e b/47 medium-electric-pole 196,239
-e b/48 medium-electric-pole 160,233
-e b/49 medium-electric-pole -64,99
-e b/50 medium-electric-pole 197,156
-e b/51 medium-electric-pole 230,138
-e b/52 medium-electric-pole 234,146
-e b/53 medium-electric-pole 238,154
-e b/54 medium-electric-pole 247,154
-e b/55 medium-electric-pole 256,154
-e b/56 medium-electric-pole 264,151
+e b/30 laser-turret -67,111
+e b/31 laser-turret -60,62
+e b/32 laser-turret -63,59
+e b/33 laser-turret -63,62
+e b/34 laser-turret -20,100
+e b/35 laser-turret -23,97
+e b/36 laser-turret -23,100
+e b/37 laser-turret -23,103
+e b/38 laser-turret 106,101
+e b/39 laser-turret 106,104
+e b/40 laser-turret 103,95
+e b/41 laser-turret 150,150
+e b/42 laser-turret 147,147
+e b/43 laser-turret 147,150
+e b/44 laser-turret 147,153
+e b/45 medium-electric-pole 178,249
+e b/46 medium-electric-pole 198,238
+e b/47 medium-electric-pole 158,235
+e b/48 medium-electric-pole -22,99
+e b/49 medium-electric-pole -66,107
+e b/50 medium-electric-pole 198,164
+e b/51 medium-electric-pole 238,158
+e b/52 medium-electric-pole 266,150
+e b/53 medium-electric-pole 150,151
+e b/54 medium-electric-pole -61,58
+e b/55 medium-electric-pole 105,102
+e b/56 medium-electric-pole 178,248
+e b/57 medium-electric-pole 196,239
+e b/58 medium-electric-pole -61,55
+e b/59 medium-electric-pole 160,233
+e b/60 medium-electric-pole -21,95
+e b/61 medium-electric-pole -66,99
+e b/62 medium-electric-pole 197,156
+e b/63 medium-electric-pole 230,138
+e b/64 medium-electric-pole 234,146
+e b/65 medium-electric-pole 238,154
+e b/66 medium-electric-pole 247,154
+e b/67 medium-electric-pole 256,154
+e b/68 medium-electric-pole 264,151
