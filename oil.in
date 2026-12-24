@@ -41,7 +41,10 @@ from rg
   recipe @35,11 assembling-machine-1 roboport
 ]
 [ # red and green faster: the second assembler
-  when research automation-2 and made assembling-machine-2 >= 8
+  when research automation-2 and made assembling-machine-2 >= 3
+  upgrade @23,-1 assembling-machine-1 assembling-machine-2      # the mall's gears first: everything waits on them
+  upgrade @26,-1 assembling-machine-1 assembling-machine-2
+  upgrade @29,-1 assembling-machine-1 assembling-machine-2
 {RED2}
 ]
 [ # blue packs and engines on the second assembler as they come

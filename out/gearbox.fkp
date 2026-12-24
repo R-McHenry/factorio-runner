@@ -194,7 +194,7 @@ e s/m312 medium-electric-pole -13,72
 e s/m632 assembling-machine-1 29,-1 recipe=iron-gear-wheel
 e s/m633 fast-inserter 28,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e s/m634 long-handed-inserter 29,1
-e s/m635 inserter 29,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e s/m635 inserter 29,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
 e s/m636 storage-chest 29,-4
 e s/m694 medium-electric-pole -49,36
 e s/m699 medium-electric-pole -42,36

@@ -15,4 +15,9 @@ t = t.replace("{MODULES}", "\n".join(g))
 from opening import spider_track
 L = "transport-belt=150 inserter=40 long-handed-inserter=30 stone-furnace=12 small-electric-pole=20 underground-belt=6 splitter=2 pipe-to-ground=10"
 t = t.replace("{SPIDER}", spider_track([(32.1, 80, L)], 10) + "\n" + spider_track([(80, 150, L)], 30))
+import hashlib, re
+op = open("opening.plan").read(); h = hashlib.md5(op.encode())
+for f in re.findall(r"out/\w+\.fkp", op): h.update(open(f, "rb").read())
+h.update(open("sp.lua", "rb").read())
+t = t.replace("from rg\n", f'from rg\nwarn "opening {h.hexdigest()[:12]}"\n', 1)      # a checkpoint of another opening must not be taken for this one's
 open("oil.plan", "w").write("# written by oil.py from oil.in\n" + t)

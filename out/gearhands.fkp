@@ -1,0 +1,4 @@
+fkp 3 gearhands
+inst s module origin 0,0 rot 0 box -300,-300,300,300
+e s/m0 fast-inserter 22,1 S use_filters=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]'
+e s/m1 fast-inserter 25,1 S use_filters=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]'

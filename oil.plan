@@ -1,5 +1,6 @@
 # written by oil.py from oil.in
 from rg
+warn "opening d235b824e059"
 [ # iron for steel, the trunks north, coal
   i4: paste out/iron4.fkp @0,0 ghosts
   i4d: paste out/iron4d.fkp @0,0 ghosts
@@ -42,7 +43,10 @@ from rg
   recipe @35,11 assembling-machine-1 roboport
 ]
 [ # red and green faster: the second assembler
-  when research automation-2 and made assembling-machine-2 >= 8
+  when research automation-2 and made assembling-machine-2 >= 3
+  upgrade @23,-1 assembling-machine-1 assembling-machine-2      # the mall's gears first: everything waits on them
+  upgrade @26,-1 assembling-machine-1 assembling-machine-2
+  upgrade @29,-1 assembling-machine-1 assembling-machine-2
   upgrade @22,34 assembling-machine-1 assembling-machine-2
   upgrade @19,34 assembling-machine-1 assembling-machine-2
   upgrade @16,34 assembling-machine-1 assembling-machine-2

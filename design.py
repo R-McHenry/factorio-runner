@@ -87,7 +87,7 @@ NEED = {"transport-belt": (G_, F_), "lab": (G_, C_), "underground-belt": (F_,), 
 def filt(recipe, *lanes):
     """What a hand of this recipe may take off the belt it reaches: without it a hand that stands before its machine picks up what the machine has no use for, and holds it for ever."""
     f = [i for i in NEED[recipe] if i in lanes]; return f or None
-LIM = {"transport-belt": 120, "inserter": 40, "long-handed-inserter": 30, "electric-mining-drill": 20, "stone-furnace": 60, "assembling-machine-1": 35, "assembling-machine-2": 20, "lab": 12, "pipe": 200,
+LIM = {"transport-belt": 120, "inserter": 40, "long-handed-inserter": 30, "electric-mining-drill": 20, "stone-furnace": 60, "assembling-machine-1": 20, "assembling-machine-2": 20, "lab": 12, "pipe": 200,
        "underground-belt": 40, "splitter": 10, "electronic-circuit": 20, "pipe-to-ground": 50, "fast-inserter": 30}
 def out(item, x, top, chest="passive-provider-chest", kind="inserter", n=None):
     if top: w.hand(x, -3, S, kind, cond=(item, n or LIM[item])); w.add(chest, x, -4)
@@ -118,15 +118,15 @@ w.req(32, 11, wood=10, copper_cable=20, iron_stick=16); w.hand(33, 11, W); w.add
 w.begin("mall3")
 w.add(AM1, 54, 5, 0, recipe="stone-furnace"); w.req(54, 9, stone=50); w.hand(54, 8, S); out("stone-furnace", 55, False, "storage-chest")
 w.begin("mall4")
-w.hand(49, -1, W); top(50, "assembling-machine-2", 0, 2, nk=FAST); w.req(50, -4, steel_plate=20, electronic_circuit=20, iron_gear_wheel=40, assembling_machine_1=4); w.hand(50, -3, N, FAST); out("assembling-machine-2", 51, True, "storage-chest")
+w.hand(49, -1, W); top(50, "assembling-machine-2", 0, 2, nk=FAST); w.req(50, -4, steel_plate=20, electronic_circuit=10, iron_gear_wheel=10, assembling_machine_1=2); w.hand(50, -3, N, FAST); out("assembling-machine-2", 51, True, "storage-chest")
 top(53, "pipe", 1, 0); out("pipe", 54, True, "storage-chest"); w.hand(56, -1, W); top(57, "pipe-to-ground"); w.hand(58, -3, S); w.add("storage-chest", 58, -4);      # the bench: the plan changes its recipe
-w.req(57, -4, steel_plate=30, pipe=20, iron_gear_wheel=20, advanced_circuit=15, electronic_circuit=20); w.hand(57, -3, N, FAST)
+w.req(57, -4, steel_plate=30, pipe=20, iron_gear_wheel=10, advanced_circuit=15, electronic_circuit=10); w.hand(57, -3, N, FAST)
 bot(57, "iron-stick", 0, 1); out("iron-stick", 58, False, "storage-chest", n=100)
 w.begin("st0"); w.run([(60, 2), (71, 2)])                       # the first steel: six furnaces at the end of the mall's iron
 for x in range(60, 72, 2): w.add("stone-furnace", x, -1); w.hand(x, 1, S, filt=F_); w.hand(x, -2, S)
 w.run([(71, -3), (61, -3)]); w.hand(60, -3, E); w.add("storage-chest", 59, -3)
 w.begin("coaltap"); w.hand(-8, 62, N, cond=("coal", 200)); w.add("storage-chest", -8, 63)
-w.begin("gearbox"); gear(28); w.hand(29, -3, S, cond=("iron-gear-wheel", 80)); w.add("storage-chest", 29, -4)
+w.begin("gearbox"); gear(28); w.hand(29, -3, S, cond=("iron-gear-wheel", 20)); w.add("storage-chest", 29, -4)
 w.begin("quarry")
 for y in (-10,): w.mid("electric-mining-drill", 62, y, E); w.add("passive-provider-chest", 64, y); w.mid("electric-mining-drill", 66, y, W)
 w.begin("port3"); w.add("roboport", 40, 12)
@@ -192,6 +192,7 @@ if __name__ == "__main__":
     print("drills", n2)
     open(os.path.join(HERE, "out", "t31b.fkp"), "w").write("fkp 3 t31b\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 31,1 S use_filters=true filters='" + _q((F_,)) + "'\n")      # iron alone, once the turrets are made
     open(os.path.join(HERE, "out", "t58.fkp"), "w").write("fkp 3 t58\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 57,-3 N\n")      # the plant bench's arm, set anew so that it holds nothing
+    open(os.path.join(HERE, "out", "gearhands.fkp"), "w").write("fkp 3 gearhands\ninst s module origin 0,0 rot 0 box -300,-300,300,300\n" + "".join(f"e s/m{i} fast-inserter {x},1 S use_filters=true filters='{_q((F_,))}'\n" for i, x in enumerate((22, 25))))      # the first gear machines' arms again, once the belt is full of iron
     open(os.path.join(HERE, "out", "cable.fkp"), "w").write("fkp 3 cable\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 31,8 N connect_to_logistic_network=true logistic_condition='" + json.dumps({"comparator": "<", "constant": 400, "first_signal": {"name": "copper-cable", "type": "item"}}, separators=(",", ":")) + "'\n")      # cable for the platform's floor
     finish()
     for st in w.stages[1:]: print(st, w.write(st), dict(w.count([st])))
