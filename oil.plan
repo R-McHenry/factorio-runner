@@ -7,6 +7,7 @@ decon 2,9,2,9
 decon -20,41,-19,41                    # the iron bank and the steel kiln have done their work; their chests go on
 decon -20,22,-19,22
 decon -9,10,-3,13
+decon -5,6,-3,9
 [ paste out/purge.fkp @0,0 ghosts
   at +20s
   paste out/feed1.fkp @0,0 ghosts

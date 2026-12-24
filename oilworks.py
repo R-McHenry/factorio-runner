@@ -21,7 +21,7 @@ def oil(w):
     with w.stage("wells"): w.put("roboport", 35, -26)
     with w.stage("oil"):
         w.put("requester-chest", 18, -37, request_filters=request(coal=100)); w.put("inserter", 19, -37, "W")
-        w.put("inserter", 23, -37, "W", logi=("plastic-bar", "<", 300)); w.put("storage-chest", 24, -37); w.put("inserter", 25, -37, "E", logi=("sulfur", "<", 200))
+        w.put("inserter", 23, -37, "W", logi=("plastic-bar", "<", 300)); w.put("passive-provider-chest", 24, -37); w.put("inserter", 25, -37, "E", logi=("sulfur", "<", 200))
     st = [p for v in w.nets.values() for p in v if p.x > 20 and p.y < 14 or p.y < 5]
     w.autopoles("wells", "oil", [e for e in w.ents.values() if e.stage == "wells"], start=[p for p in w.nets["main"] if (p.x, p.y) == (4, 3)])
     w.autopoles("oil", "oil", [e for e in w.ents.values() if e.stage in ("oil", "crack")])
