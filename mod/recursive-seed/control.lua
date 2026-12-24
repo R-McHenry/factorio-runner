@@ -152,7 +152,7 @@ local function scan(e)
   put("G", s.count_entities_filtered{type = "entity-ghost", force = e.force, area = wide})
   put("B", s.count_tiles_filtered{collision_mask = "water_tile", area = area} + s.count_entities_filtered{type = "cliff", area = area})
   put("E", s.count_entities_filtered{type = {"unit-spawner", "turret"}, force = "enemy", area = area})
-  put("N", s.count_entities_filtered{force = e.force, area = area}
+  put("N", s.count_entities_filtered{force = e.force, area = area} - s.count_entities_filtered{type = {"construction-robot", "logistic-robot"}, force = e.force, area = area}   -- a robot passing over is not a thing that stands there
     - s.count_entities_filtered{type = "entity-ghost", force = e.force, area = area})
   if p.U ~= 0 or p.V ~= 0 then   -- the probe: one tile, U,V from the scanner
     local t = {math.floor(e.position.x) + p.U + 0.5, math.floor(e.position.y) + p.V + 0.5}

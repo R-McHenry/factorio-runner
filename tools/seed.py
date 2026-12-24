@@ -283,9 +283,10 @@ def parts():
     br.add("o", "inserter", 60, -7, N), br.add("c", "passive-provider-chest", 60, -6, bar=1)
     oil(part("wells"), "wells"), oil(part("oil"), "works")
     bl = part("blue")   # from the bench's own chest along the north labs
-    bl.add("take", "inserter", -6, 28, N)
+    bl.add("take", "inserter", -6, 28, N, **filt("chemical-science-pack"))
     bl.run("lane", [(-6, 29), (-6, 30), (-29, 30)])
-    bl.add("take2", "inserter", -16, 28, N), bl.add("side", "transport-belt", -16, 29, S)
+    bl.add("take2", "inserter", -16, 28, N, **filt("chemical-science-pack"))   # the bench's leftovers stay in its chest
+    bl.add("side", "transport-belt", -16, 29, S)
     for x in (-8, -11, -15, -18, -22, -25, -29):
         bl.add(f"in{x}", "inserter", x, 31, N)
     bl.poles((-20, 29), (-27, 29), start=(-15, 29))

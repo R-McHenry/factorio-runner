@@ -67,7 +67,7 @@ def count_from(kw, green=True):
 def port(bills):
     c = Cell()
     c.add("mid", M, 0, 0)
-    c.add("port", "roboport", 1, 1)
+    c.add("port", "roboport", 1, 1, items=[{"id": {"name": "logistic-robot"}, "items": {"in_inventory": [{"inventory": 1, "stack": 6, "count": 50}]}}])   # its own carriers
     for k, (sx, sy) in SIDES.items():
         last = "mid"
         for r in (8, 16, 24):
@@ -169,14 +169,14 @@ if __name__ == "__main__":
     for n, m in flood.BILL.items():
         kit[n] = kit.get(n, 0) + 4 * m
     kit.update({I: 2000, C_: 1000, "coal": 2000, "stone": 500, "iron-ore": 500, "copper-ore": 500})
-    vit = {"roboport": 200, "requester-chest": 2000, "passive-provider-chest": 4000}
+    vit = {"roboport": 200, "logistic-robot": 4000, "requester-chest": 2000, "passive-provider-chest": 4000}
     kit.update(vit)
     print(g.lua(f"""local S=game.surfaces.nauvis local x,y={x0},{y0} S.create_entity{{name='electric-energy-interface',position={{x-10,y-3}},force='player'}}
-      local p=S.find_entities_filtered{{name='roboport',position={{x+3,y+3}}}}[1] p.insert{{name='construction-robot',count=300}} p.insert{{name='logistic-robot',count=350}}
+      local p=S.find_entities_filtered{{name='roboport',position={{x+3,y+3}}}}[1] p.insert{{name='construction-robot',count=150}} p.insert{{name='logistic-robot',count=200}}
       p.get_or_create_control_behavior().read_items_mode=defines.control_behavior.roboport.read_items_mode.logistics
       local W=defines.wire_connector_id local m=S.find_entity('medium-electric-pole',{{x+.5,y+.5}})
       p.get_wire_connector(W.circuit_red,true).connect_to(m.get_wire_connector(W.circuit_red,true),false)
-      local i=0 for n,c in pairs(helpers.json_to_table('{json.dumps(kit)}')) do while c>0 do local b=S.create_entity{{name='passive-provider-chest',position={{x-20.5+i%8,y-13.5-math.floor(i/8)}},force='player'}} c=c-b.insert{{name=n,count=c}} i=i+1 end end
+      local i=0 for n,c in pairs(helpers.json_to_table('{json.dumps(kit)}')) do while c>0 do local b=S.create_entity{{name='passive-provider-chest',position={{x+14.5+i%8,y-13.5+math.floor(i/8)}},force='player'}} c=c-b.insert{{name=n,count=c}} i=i+1 end end
       rcon.print(i..' chests, ghosts '..S.count_entities_filtered{{type='entity-ghost'}})"""))
     print("genome in:", g.genome(x0 - 1, y0 - 1, s))
     rows = []

@@ -323,6 +323,8 @@ if __name__ == "__main__":
         r.told = r.g.g.tick()
         pages, _ = program.program()
         r.say("genome", r.g.genome(*program.STEM, encode(genome(pages))))
+        # cells keep the copy they were born with; in a run from the kit it is this same book
+        r.say("copies", r.g.lua(f"local S=game.surfaces.nauvis local s=S.find_entity('blueprint-deployer',{{{program.STEM[0]}.5,{program.STEM[1]}.5}}).get_inventory(1)[1] local n=0 for _,d in pairs(S.find_entities_filtered{{name='blueprint-deployer'}}) do local q=d.get_inventory(1)[1] if q.valid_for_read and q.is_blueprint_book then q.set_stack(s) n=n+1 end end rcon.print(n)"))
         n = r.g.g.lua("rcon.print(remote.call('seed','count'))")
         k = [l["p"] for l in r.g.j("remote.call('seed','log')") if l["k"] == "deploy"]
         k = max(k) + 1 - program.FIRST
