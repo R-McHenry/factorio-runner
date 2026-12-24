@@ -28,7 +28,7 @@ def bench(g, blocks, minutes=8, pole='medium-electric-pole', warm=4):
         for side, ud, items in b.st:
             w, inn = b.cells(side); dx, dy = VEC[inn]
             for k, cs in enumerate(w):
-                it = items[k if len(items) > 1 else 0]
+                it = items[k if len(items) > 1 else 0].split('#')[0]
                 for cx, cy in cs: X, Y = b.c(cx+dx, cy+dy); feed[f'{X},{Y}'] = [ud, it, X+.5, Y+.5]
         b.feed = list(feed.values())
     allf = [f for b in blocks for f in b.feed]

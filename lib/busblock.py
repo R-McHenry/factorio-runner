@@ -35,28 +35,41 @@ class Block:
             for x, y in cs:
                 s.at(s.hand, x, y, d=(inn+8) % 16); s.at(s.chest, x+dx, y+dy); s.at(s.hand, x+2*dx, y+2*dy, d=(inn+8) % 16)
         belt = [[(x+3*dx, y+3*dy) for x, y in cs] for cs in w]
-        if len(items) == 1: groups = [(items[0], belt[0]+belt[1])]
+        one = len(items) == 1                 # one item: a belt from each wagon, and the two fill a lane each of the bus lane
+        if one: groups = [(items[0], belt[0]), (items[0], belt[1])]
         else: groups = [(items[0], belt[0]), (items[1], belt[1])]
         if side == 'N':
             groups.sort(key=lambda q: min(q[1])[0])                  # the wagon nearest the bus first, on the outer row
+            if one:
+                x = s.lane(items[0], t); A, B = (sorted(c[0] for c in q[1]) for q in groups); y = groups[0][1][0][1]; l = A[-1]+1
+                s.path([(A[-1], y), (x-1, y), (x-1, y+2)], last=E, tier=t); s.path([(B[-1], y), (l, y), (l, y+1), (x+1, y+1), (x+1, y+2)], last=W, tier=t)
+                s.path([(x, y+2), (x, 17)], tier=t); return
             for k, (it, cs) in enumerate(groups):
-                x = s.lane(it); xs = sorted(c[0] for c in cs); y = cs[0][1]
+                x = s.lane(it, t); xs = sorted(c[0] for c in cs); y = cs[0][1]
                 if k == 0: s.path([(xs[-1], y), (x, y), (x, 17)], tier=t)
                 else:
                     l = max(c[0] for c in groups[0][1]) + 1
                     s.path([(xs[-1], y), (l, y), (l, y+1), (x, y+1), (x, 17)], tier=t)
         elif side == 'E':
             groups.sort(key=lambda q: min(c[1] for c in q[1]))
+            if one:
+                x = s.lane(items[0], t); A, B = (sorted(c[1] for c in q[1]) for q in groups); cx = groups[0][1][0][0]; l = A[-1]+1
+                s.path([(cx, A[-1]), (cx, 10), (x-1, 10), (x-1, 12)], last=E, tier=t)
+                s.path([(cx, B[-1]), (cx, l), (cx-1, l), (cx-1, 11), (x+1, 11), (x+1, 12)], last=W, tier=t); s.path([(x, 12), (x, 17)], tier=t); return
             for k, (it, cs) in enumerate(groups):
-                x = s.lane(it); ys = sorted(c[1] for c in cs); cx = cs[0][0]
+                x = s.lane(it, t); ys = sorted(c[1] for c in cs); cx = cs[0][0]
                 if k == 0: s.path([(cx, ys[-1]), (cx, 10), (x, 10), (x, 17)], tier=t)
                 else:
                     l = max(c[1] for c in groups[0][1]) + 1
                     s.path([(cx, ys[-1]), (cx, l), (cx-1, l), (cx-1, 11), (x, 11), (x, 17)], tier=t)
         elif side == 'W':
             groups.sort(key=lambda q: min(c[1] for c in q[1]))
+            if one:
+                x = s.lane(items[0], t); A, B = (sorted(c[1] for c in q[1]) for q in groups); cx = groups[0][1][0][0]; l = A[-1]+1
+                s.path([(cx, A[-1]), (cx, 11), (x+1, 11), (x+1, 13)], last=W, tier=t)
+                s.path([(cx, B[-1]), (cx, l), (cx+1, l), (cx+1, 12), (x-1, 12), (x-1, 13)], last=E, tier=t); s.path([(x, 13), (x, 17)], tier=t); return
             xs = {}
-            for it, _ in reversed(groups): xs[it] = s.lane(it)       # the lower wagon's lane is the inner (left) one
+            for it, _ in reversed(groups): xs[it] = s.lane(it, t)       # the lower wagon's lane is the inner (left) one
             for k, (it, cs) in enumerate(groups):
                 x = xs[it]; ys = sorted(c[1] for c in cs); cx = cs[0][0]
                 if k == 0: s.path([(cx, ys[-1]), (cx, 11), (x, 11), (x, 17)], tier=t)
@@ -84,9 +97,9 @@ class Block:
     def furnaces(s, item_ore, fuel, out, n=24, furnace='steel-furnace'):
         """two rows of furnaces round one belt that takes from both"""
         s.rows.append(dict(kind='f', recipe=out, n=n, ins=[item_ore, fuel], out=out, furnace=furnace, y=s.y)); s.rows[-1]['h'] = 15; s.y += 15
-    def circuits(s, n):
+    def circuits(s, n, out='electronic-circuit', out_tier=None):
         """cable machines handing straight to circuit machines, a pair makes one circuit a second"""
-        s.rows.append(dict(kind='c', recipe='electronic-circuit', n=n, ins=['copper-plate', 'iron-plate'], out='electronic-circuit', y=s.y, h=13)); s.y += 13
+        s.rows.append(dict(kind='c', recipe='electronic-circuit', n=n, ins=['copper-plate', 'iron-plate'], out=out, out_tier=out_tier, y=s.y, h=13)); s.y += 13
     def build(s, outs, x_row=None):
         """outs: one item or two for the S station (front wagon first)"""
         L = s.L; s.pend = []
@@ -122,7 +135,7 @@ class Block:
                     s.at('fast-inserter', x, y+1, d=N)
                     for q in (0, 1): s.at('fast-inserter', x+q, y+5, d=N)
                     s.at('fast-inserter', x, y+9, d=S); s.at('long-handed-inserter', x+1, y+9, d=N)
-                s.path([(last, y+11), (h, y+11)], last=W); s.out_to(r['out'], y+11, h-1); continue
+                s.path([(last, y+11), (h, y+11)], last=W, tier=r['out_tier']); s.out_to(r['out'], y+11, h-1, r['out_tier']); continue
             n, k, ins = r['n'], len(r['ins']), r['ins']; X = r['x'] or h+1; m = r['machine']; last = X+3*n-1
             oh = r['outhand'] or ('long-handed-inserter' if k > 2 else r['inserter'])
             if k == 1:
