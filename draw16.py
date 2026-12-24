@@ -25,3 +25,9 @@ for x in (118, 122):
 en_.put("assembling-machine-1", 110, -1, recipe="boiler", force=True); en_.put("inserter", 110, 1, "N", force=True, **below("boiler", 20)); en_.put("requester-chest", 111, 2, force=True, **want(pipe=24, stone_furnace=6))
 en_.write()
 z5 = W.layer("lasers5"); guns_at(z5, [(-34, 28, 4), (-46, 46, 3), (-66, 20, 3), (-116, 90, 2), (-166, 90, 2), (-216, 90, 2), (-266, 90, 2), (-316, 90, 2), (-360, 90, 2)]); z5.cover(MP); z5.write()
+cm = W.layer("cumerge"); swap(cm, "splitter", 152, 26, "E"); cm.write()      # the second copper belt meets the first BEFORE gc2's tap at 160 as well: gc2 stood dry while the array behind it was full
+fx = Layer(W, "steelfix")               # home's arrays go over to steel furnaces: twice the plates for the same coal (lua/upgrade.lua -25,24,25,56 stone-furnace steel-furnace)
+for l in ("copper1", "copper2", "iron1", "iron2"):
+    for k, (n, x, y, d, a) in W.layers[l].e.items():
+        if n == "stone-furnace": fx.put("steel-furnace", x, y, d, force=True)
+fx.write()
