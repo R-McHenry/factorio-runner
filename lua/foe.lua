@@ -1,0 +1,4 @@
+-- enemies near what stands: units by 32-cell tile within the base's box, and turrets dry. ARGS x
+local s = game.surfaces.nauvis local c = {} for _, u in pairs(s.find_entities_filtered{force = "enemy", type = "unit", area = {{-220, -260}, {340, 300}}}) do if s.count_entities_filtered{force = "player", position = u.position, radius = 40, limit = 1} > 0 then local k = math.floor(u.position.x / 32) * 32 .. "," .. math.floor(u.position.y / 32) * 32 c[k] = c[k] or {} c[k][u.name] = (c[k][u.name] or 0) + 1 end end
+for k, v in pairs(c) do rcon.print(k .. " " .. serpent.line(v)) end
+local d = {} for _, t in pairs(s.find_entities_filtered{name = "gun-turret", force = "player"}) do if t.get_inventory(defines.inventory.turret_ammo).is_empty() then d[#d + 1] = math.floor(t.position.x) .. "," .. math.floor(t.position.y) end end rcon.print("dry " .. table.concat(d, " "))

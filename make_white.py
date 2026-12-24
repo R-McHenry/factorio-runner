@@ -25,7 +25,7 @@ for i, u in enumerate((-63, -60, -70, -81, -88)): dry(u, "low-density-structure"
 W.ask(ws, -77, "low-density-structure", 100, 30, tag="ask")        # a silo's maker stood here
 for u, it, n in ((-115, "steel-plate", 50), (-116, "copper-plate", 130)): W.ask(ws, u, it, 100, n, tag="ask")
 dry(-74, "space-platform-foundation", 24, stock=100); dry(-84, "space-platform-foundation", stock=100, tag="floor2")
-for u, rec, n in ((-67, "solar-panel", 40), (-91, "crusher", 6), (-98, "logistic-robot", 30), (-95, "thruster", 3), (-105, "accumulator", 40), (-102, "roboport", 4)): dry(u, rec, stock=n)
+for u, rec, n in ((-67, "solar-panel", 40), (-91, "crusher", 6), (-98, "construction-robot", 40), (-95, "thruster", 3), (-105, "accumulator", 40), (-102, "roboport", 4)): dry(u, rec, stock=n)
 # inside: what the purple and yellow packs are made of, and the packs; robots carry those to the core ring
 for u, rec, lim in ((-98, "iron-stick", 7), (-95, "rail", 8), (-91, "productivity-module", 4), (-88, "electric-furnace", 4), (-84, "production-science-pack", 8), (-77, "flying-robot-frame", 6), (-102, "utility-science-pack", 8), (-105, "copper-cable", 35)):
     W.asm(wsi, u, rec, limit=lim, machine=AM2, second=True, kind="fast-inserter", tag="in." + rec)
@@ -60,9 +60,9 @@ for u in (-108, -109, -110):
 # for the landing on Fulgora: what the first recyclers and rods there are made of
 for u, it, n in ((-119, "iron-gear-wheel", 300), (-118, "processing-unit", 130), (-117, "steel-plate", 400), (-113, "stone-brick", 120), (-112, "concrete", 160), (-111, "copper-cable", 300)): W.tap(ws, u, it, n)
 # construction robots went from their chest into the port below by themselves (hour 31-33); the maker makes structures now
-L.put("inserter", -80, -15, "N", tag="white.toport", connect_to_logistic_network=True, logistic_condition=cond("construction-robot", ">", 100)); [L.put("transport-belt", -80, y, "S", tag="white.toport") for y in (-14, -13, -12)]; L.put("inserter", -80, -11, "N", tag="white.toport")
+L.put("inserter", -80, -15, "N", tag="white.toport"); L.put("inserter", -81, -13, "W", tag="white.toport", circuit_enabled=True, circuit_condition=cond("signal-T", "<", 60, "virtual")); L.put("requester-chest", -82, -13, tag="white.toport", request_filters={"sections": [{"index": 1, "filters": [dict(f, count=c) for f, c in zip(filt(["logistic-robot", "construction-robot"]), (4, 10))]}]}); [L.put("transport-belt", -80, y, "S", tag="white.toport") for y in (-14, -13, -12)]; L.put("inserter", -80, -11, "N", tag="white.toport")
 # what the first relief chests had swallowed went to the robots' stock; three requester chests bring it back (above)
-L.put("roboport", -80, -8, tag="white.port4"); L.line((-79, -19), (-77, -9), tag="white.line")
+L.put("roboport", -80, -8, tag="white.port4", read_items_mode=0, read_robot_stats=True, total_construction_output_signal={"type": "virtual", "name": "signal-T"}); L.w.append(f"w 0 green {L.at[-80, -8]} {L.at[-81, -13]}"); L.line((-79, -19), (-77, -9), tag="white.line")
 if __name__ == "__main__":
     from fk.api import read_terrain
     g = read_terrain(HERE + "/ground.txt"); L.wire_up(); [L.even(r) for r in (R, K, B, W)]; L.powered(); L.check(g.blocking())

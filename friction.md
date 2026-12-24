@@ -14,3 +14,6 @@
   19x. A plan cannot see this; `game.tick` measured over ten seconds showed it, exactly one game minute each time. I use `when time > 1m` and longer repeats.
 - A platform's or planet's ghost over a cliff stays "none stand" in `fk alerts`: five pieces on Fulgora never got built and no alert said why.
 - `cargo-landing-pad` snaps to an even grid. A layout with an odd centre is accepted by the paste and lands one cell off, on top of its neighbour.
+- Pasting a ship's design again over the standing ship orders foundation under the asteroid collectors' own front cells (`foundation under 9 cells`).
+  The ghosts can never be laid, and as long as they lie there the collectors say `no_path` and catch nothing: the ship flew with empty tanks and fell
+  back to Nauvis (test bench f2). `lua/nofloor.lua` takes them back. The paste should leave cells free that a placed collector needs as open space.

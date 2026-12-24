@@ -1,0 +1,2 @@
+-- where an item lies in chests, ports, hands, pads. ARGS x ITEM
+local it = ARGS.words[2] for _, s in pairs(game.surfaces) do for _, e in pairs(s.find_entities_filtered{force = "player"}) do local n = 0 for i = 1, 8 do local v = e.get_inventory(i) if v then n = n + v.get_item_count(it) end end if n > 0 then rcon.print(s.name .. " " .. e.name .. " " .. e.position.x .. "," .. e.position.y .. " " .. n) end end end

@@ -1,0 +1,3 @@
+-- pipes and plants that hold a fluid on the ship. ARGS SURFACE FLUID
+local s = game.surfaces[ARGS.words[1]] for _, e in pairs(s.find_entities_filtered{}) do if e.valid and e.fluids_count and e.fluids_count > 0 then local o = {} for i = 1, e.fluids_count do local f = e.get_fluid(i) o[#o + 1] = f and f.name .. "=" .. math.floor(f.amount) or "-" end rcon.print(e.name .. " " .. e.position.x .. "," .. e.position.y .. " " .. e.direction .. " " .. table.concat(o, " ")) end end
+for _, e in pairs(s.find_entities_filtered{type = "assembling-machine"}) do local r = e.get_recipe() if r and r.name:find("thruster") then rcon.print(r.name .. " " .. e.status) end end
