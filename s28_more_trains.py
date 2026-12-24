@@ -56,6 +56,7 @@ CU_PLATES = [(159, 125, 197, 126), (196, 76, 197, 126)]          # the copper sm
 CU_ORE = [(164, 76, 165, 124), (173, 76, 174, 98), (173, 98, 175, 124)]     # its two ore belts
 HOME_L = [(32, 27), (36, 30), (40, 30), (22, 23), (26, 23), (50, 23), (30, -4), (40, -4), (50, -5), (60, -4)]
 COAL_L2 = [(368, -158), (360, -160), (360, -157), (366, -166), (352, -160), (352, -157), (376, -138), (383, -138), (408, -148), (408, -152)]
+IRON_L2 = [(278, -62), (278, -74), (286, -76), (290, -44), (284, -50), (120, -36), (100, -36), (84, -36)]
 NORTH_L = [(200, -48), (206, -48), (232, -48), (238, -44), (188, -52), (180, -52)]
 def laser_posts(pts, name="laser posts"):
     """lasers, each with its own medium pole beside it"""
@@ -67,6 +68,20 @@ def west_to_blue():
 def quick_hands(x0, y0, x1, y1, to="fast-inserter"):
     """plain hands in a box go up to fast ones; their filters stay"""
     return lua(f"local k=0 for _,e in pairs(S.find_entities_filtered{{name='inserter',force=F,area={{{{{x0},{y0}}},{{{x1},{y1}}}}}}}) do if e.order_upgrade{{target='{to}',force=F}} then k=k+1 end end P(k)")
+def new_train(group, item, load, unload, c=-17):
+    """a further train from the empty depot at c; stays by hand until all four pieces stand (else it splits)"""
+    p = Plan("train "+group); train(p, dict(c=c, side="s", end=98), item, load, unload, group=group); return p
+def go_group(group, item):
+    """gives it the interrupts of the copper trains, sets its wagon slots, lets it go"""
+    return lua(f"""local src,t for _,q in pairs(game.train_manager.get_trains{{}}) do local g=q.get_schedule().group if g=='Copper ore' then src=q elseif g=='{group}' then t=q end end if not t then P('no train') return end
+      local s=t.get_schedule() if s.interrupt_count==0 then s.set_interrupts(src.get_schedule().get_interrupts()) end for _,c in pairs(t.cargo_wagons) do local i=c.get_inventory(defines.inventory.cargo_wagon) for k=1,#i do i.set_filter(k,'{item}') end end P(#t.carriages,s.interrupt_count,t.state)""")
+def plastic_heavy(n=3500):
+    """the oil goods train takes n plastic a trip and gives sulfur only four slots a wagon"""
+    print(calls("Oil goods", [("Oil goods", {"plastic-bar": n}, 100), ("Blue works goods", "empty", 100)]))
+    return lua("for _,t in pairs(game.train_manager.get_trains{}) do if t.get_schedule().group=='Oil goods' then for _,c in pairs(t.cargo_wagons) do local i=c.get_inventory(defines.inventory.cargo_wagon) for k=1,#i do i.set_filter(k,k<=36 and 'plastic-bar' or 'sulfur') end end end end P('ok')")
+def steel_round():
+    """steel goes to the blue works again; the west holds 11,000"""
+    return calls("Steel", [("Steel", {"steel-plate": 3000}, 120), ("Blue works goods", "empty", 60), ("Oil works", "empty", 40)], "Blue works goods")
 def more_steam(rows=range(8, 12), side="E"):
     """further boiler rows on the steam plant's own belt, south of the first eight; each half row is 1.8 MW"""
     from s22_steam import BX, Y0
