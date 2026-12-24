@@ -52,8 +52,11 @@ for x in (-420, -413, -385):
 ends.sort(); top = Y - 3
 cb = W.layer("copperw2b")
 for x, a, b in ends[1:]:            # the lasers of lasersw stand in the westernmost column
-    b = next(y for y in range(b, a, -1) if all((x, q) not in W.occ for q in (y, y - 1, y - 2)))
-    wander(cb, (x, b), (x, a + 1), last="N", first="N", box=(x, a + 1, x, b))
+    for q in range(b, a + 3, -1):       # as far south as what stands there lets a belt through
+        if any((x, q - d) in W.occ or (x, q - d) in HARD for d in (0, 1, 2)): continue
+        try: wander(cb, (x, q), (x, a + 1), last="N", first="N", box=(x, a + 1, x, q)); break
+        except SystemExit: pass
+W.occ.pop((-392, Y + 1)); cb.put("underground-belt", -392, Y + 1, "N", ug="in"); cb.put("underground-belt", -392, Y - 1, "N", ug="out"); cb.put("transport-belt", -392, Y - 2, "N")   # the first belt had one column too many
 cb.write()
 for i, (x, a, b) in enumerate(ends):
     wander(c2, (x, a), (x, top + (1 if i else 0)), last="N" if i else "E", first="N")

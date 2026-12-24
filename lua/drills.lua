@@ -1,0 +1,2 @@
+local N={} for k,v in pairs(defines.entity_status) do N[v]=k end local o={}
+for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name="electric-mining-drill",force="player"}) do local t=e.mining_target if t and t.name==ARGS.words[1] and (not ARGS.words[2] or math.abs(e.position.x-tonumber(ARGS.words[2]))<60) then o[#o+1]=string.format("%d,%d:%s",e.position.x,e.position.y,N[e.status]:sub(1,7)) end end rcon.print(table.concat(o," "))
