@@ -67,13 +67,15 @@ def arms_left(): return jl(SP + "R={math.floor(s.health),s.get_inventory(defines
 def siege(nx, ny, sx, sy, r=30, keep_off=32, low=1300, maxmin=8, spare=6):
     """the spider shells a nest with rockets from beyond the worms' reach: it stands `keep_off` tiles from the nearest building of the nest,
     coming from the side of (sx,sy), moves on as they fall, and walks home when its health or its rockets run low. True when the nest is gone"""
-    q = f"nests({nx-r},{ny-r},{nx+r},{ny+r})"; last = None
+    q = f"nests({nx-r},{ny-r},{nx+r},{ny+r})"; last, stuck = None, 0
     for k in range(maxmin*12):
         N = nests(nx-r, ny-r, nx+r, ny+r); h, a, x, y = arms_left()
         if (k % 6 == 0) or not N: print(f"  [{tick()/3600:.1f}m] siege {nx},{ny}: buildings {len(N)} health {h} rockets {a} at {x},{y} biters", len(units(nx-50, ny-50, nx+50, ny+50)))
         if not N: return True
         if h < low or a <= spare: print("  falls back"); go((sx, sy)); go((36, 26)); return False
         d, bx, by = min((math.hypot(b-x, c-y), b, c) for _, b, c in N)
+        stuck = stuck+1 if last == (x, y) and d > keep_off+3 else 0; last = (x, y)
+        if stuck > 4: print(f'  stuck at {x},{y}, {d:.0f} from the nest'); return False
         if d > keep_off+2 or d < keep_off-5:
             L = math.hypot(x-bx, y-by) or 1; t = (round(bx+(x-bx)/L*keep_off), round(by+(y-by)/L*keep_off))
             lua(SP + f"s.autopilot_destination={{{t[0]},{t[1]}}}")
@@ -85,7 +87,9 @@ def campaign(targets, load=600, need=200, tries=3):
     for t in targets:
         for k in range(tries):
             if arms_left()[1] < need or arms_left()[0] < 2000: stockup({"rocket": load, "repair-pack": 30}, maxmin=5)
-            if siege(*t, maxmin=6): done.append(t); break
+            r = siege(*t, maxmin=6)
+            if r: done.append(t); break
+            if arms_left()[1] >= need and arms_left()[0] > 2500: break
     print("  nests gone:", done); return done
 def clusters(reach=130):
     """nests grouped, those within `reach` tiles of our own machines first; [(x, y, how many, distance to ours, our nearest place)]"""

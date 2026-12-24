@@ -10,12 +10,14 @@ def pos(): return jl(SP + "R={s.position.x,s.position.y,#s.autopilot_destination
 def go(*pts, maxmin=4):
     wait_robots(20)
     for i, (x, y) in enumerate(pts): lua(SP + (f"s.autopilot_destination={{{x},{y}}}" if i == 0 else f"s.add_autopilot_destination({{{x},{y}}})"))
-    t = 0
+    t = 0; q = None; still = 0
     while t < maxmin*60:
         run(60); t += 1
         p = pos()
         if p[2] == 0: return p
-    print("  spider still walking", p); return p
+        still = still+1 if q and abs(p[0]-q[0])+abs(p[1]-q[1]) < .5 else 0; q = p
+        if still > 8: break
+    print("  spider stuck or still walking", p); return p
 def near(r=20): return int(lua(SP + f"P(S.count_entities_filtered{{name='entity-ghost',position=s.position,radius={r}}}+S.count_entities_filtered{{to_be_deconstructed=true,position=s.position,radius={r}}})"))
 def wait_robots(maxsec=30):
     """the spider does not walk off while its robots are in the air"""
