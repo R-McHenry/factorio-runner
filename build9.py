@@ -70,3 +70,11 @@ for R in ((75, -54), (75, -36)):
     for d in 'SEW': site(g, *R, d, 'advanced-circuit', 2000, mach=A2, inn='fast-inserter', out='passive-provider-chest')
 W.autopole(g); W.connect(g); W.flush()
 p = os.path.join(HERE, 'out', 'reds2.fkp'); L = [l for l in open(p) if 'oil2/' not in l]; open(p, 'w').writelines(L)
+# ==== p24: utility packs: two frame makers and two pack makers round one asking chest
+W.flush()
+g = 'utility'; R12 = (57, -54)
+frame(g, R12, steel_plate=20, battery=20, electronic_circuit=30, electric_engine_unit=20, flying_robot_frame=20, processing_unit=30, low_density_structure=40)
+for d in 'WE': site(g, *R12, d, 'flying-robot-frame', 60, mach=A2, out='passive-provider-chest')
+for d in 'NS': site(g, *R12, d, 'utility-science-pack', 1000, mach=A2, out='passive-provider-chest')
+W.autopole(g); W.connect(g); W.flush()
+p = os.path.join(HERE, 'out', 'utility.fkp'); L = [l for l in open(p) if 'oil2/' not in l]; open(p, 'w').writelines(L)

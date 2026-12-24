@@ -1,0 +1,29 @@
+# (goes on from p23 stopped and saved as s23a) utility packs; the spider empties itself, boards, and the ship leaves for Vulcanus
+from s23a
+on keepc repeat 30s when alert no-research do research worker-robots-speed-3 worker-robots-speed-4 inserter-capacity-bonus-3 research-speed-4 speed-module-2 electric-energy-distribution-2 toolbelt
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
+on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48,-40 --name steel-chest
+( [ paste out/utility.fkp @0,0 ghosts
+    request @62,-80 requester-chest automation-science-pack=30 logistic-science-pack=30 chemical-science-pack=30 space-science-pack=30 utility-science-pack=30 production-science-pack=30
+    request @45,-10 requester-chest automation-science-pack=20 logistic-science-pack=20 chemical-science-pack=20 space-science-pack=20 utility-science-pack=20 production-science-pack=20
+  ]
+  [ game --file spider.lua requests clear trash=yes
+    at +3m
+    game --file lua/spider.lua
+    game --file spider.lua go 40,-62 18,-60
+    game --file lua/noenemies.lua planet=vulcanus radius=10
+    game --file lua/ask.lua hub=ship construction-robot=30 logistic-robot=30 carbon=0
+    at +15m
+    game --file lua/spider.lua
+    game --file lua/ask.lua hub=ship
+    at +5m
+    game --file spider.lua go 14,-62
+    at +1m
+    game --file spider.lua board x=8 y=-69
+    at +30s
+    game --file spider.lua launch x=8 y=-69 platform=ship
+    at +2m
+    game --file lua/hub.lua surface=platform-2
+  ]
+)
+end +700m

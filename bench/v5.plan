@@ -1,20 +1,10 @@
-# bench: v4 went on by hand from its first drill
-from v4s
+# bench: more carbon, then the last foundries and the packs
+from v4
 [
-  decon -98,-232,-97,-232 on vulcanus
-  when research tungsten-steel
-  paste ../out/v_drill1.fkp @0,0 ghosts on vulcanus
-  at +15m
-  paste ../out/v_drill2.fkp @0,0 ghosts on vulcanus
-  paste ../out/v_foundrymaker.fkp @0,0 ghosts on vulcanus
-  paste ../out/v_f2.fkp @0,0 ghosts on vulcanus
-  paste ../out/v_pack.fkp @0,0 ghosts on vulcanus
-  at +20m
-  paste ../out/v_f3.fkp @0,0 ghosts on vulcanus
+  game --file vmore.lua
+  request @-96,-246 cargo-landing-pad steel-plate=300 electronic-circuit=200 refined-concrete=120 advanced-circuit=70 electric-engine-unit=70 lubricant-barrel=4 sulfuric-acid-barrel=60 carbon=900 electric-mining-drill=4 on vulcanus
+  at +40m
   when research metallurgic-science-pack
   paste ../out/v_f4.fkp @0,0 ghosts on vulcanus
-  paste ../out/v_drill3.fkp @0,0 ghosts on vulcanus
-  paste ../out/v_drill4.fkp @0,0 ghosts on vulcanus
-  paste ../out/v_drill5.fkp @0,0 ghosts on vulcanus
 ]
-end +180m
+end +120m
