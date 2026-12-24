@@ -2,4 +2,4 @@ fkp 3 flat
 cover w
 e +w/wS_medium_electric_pole_0 inserter 113,39
 e +w/wS_medium_electric_pole_1 assembling-machine-2 113,41 recipe=medium-electric-pole
-e +w/wS_medium_electric_pole_2 inserter 115,41 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"medium-electric-pole"},"comparator":"<","constant":10}'
+e +w/wS_medium_electric_pole_2 inserter 115,41 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"medium-electric-pole"},"comparator":"<","constant":40}'

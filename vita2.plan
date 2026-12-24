@@ -22,11 +22,18 @@ decon 116,22,118,24 on vulcanus      # one of the two circuit makers: 17,000 cir
 [ at +16m
   decon 112,39,114,42 on vulcanus
   at +40s
-  request @113,38 requester-chest iron-plate=100 copper-plate=100 steel-plate=60 electronic-circuit=100 copper-cable=160 plastic-bar=100 stone-brick=20 iron-gear-wheel=60 advanced-circuit=60 pipe=40 on vulcanus
+  request @113,38 requester-chest iron-plate=100 copper-plate=100 steel-plate=60 electronic-circuit=100 copper-cable=160 plastic-bar=100 stone-brick=20 iron-gear-wheel=60 advanced-circuit=60 pipe=40 assembling-machine-1=20 on vulcanus
   paste out/vjob_113s_assembling-machine-2.fkp @0,0 ghosts on vulcanus
   paste out/town_poles_b.fkp @0,0 ghosts on vulcanus      # a pole stood in the box the old arm was ordered out of
 ]
 [ at +24m
+  decon 112,39,114,42 on vulcanus
+  at +40s
+  request @113,38 requester-chest iron-plate=100 copper-plate=100 steel-plate=60 electronic-circuit=100 copper-cable=160 plastic-bar=100 stone-brick=20 iron-gear-wheel=60 advanced-circuit=60 pipe=40 steel-chest=10 on vulcanus
+  paste out/vjob_113s_requester-chest.fkp @0,0 ghosts on vulcanus
+  paste out/town_poles_b.fkp @0,0 ghosts on vulcanus      # a pole stood in the box the old arm was ordered out of
+]
+[ at +28m
   decon 112,39,114,42 on vulcanus
   at +40s
   request @113,38 requester-chest iron-plate=100 copper-plate=100 steel-plate=60 electronic-circuit=100 copper-cable=160 plastic-bar=100 stone-brick=20 iron-gear-wheel=60 advanced-circuit=60 pipe=40 on vulcanus

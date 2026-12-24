@@ -1,5 +1,5 @@
 fkp 3 flat
 cover w
-e +w/wS_requester_chest_0 inserter 113,39
-e +w/wS_requester_chest_1 assembling-machine-2 113,41 recipe=requester-chest
-e +w/wS_requester_chest_2 inserter 115,41 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"requester-chest"},"comparator":"<","constant":6}'
+e +w/vS_requester_chest_0 inserter 113,39
+e +w/vS_requester_chest_1 assembling-machine-1 113,41 recipe=requester-chest
+e +w/vS_requester_chest_2 inserter 115,41 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"requester-chest"},"comparator":"<","constant":6}'

@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/wE_low_density_structure_0 inserter 114,38 W
+e +w/wE_low_density_structure_1 assembling-machine-2 116,38 recipe=low-density-structure
+e +w/wE_low_density_structure_2 inserter 116,40 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":200}'

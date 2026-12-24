@@ -44,3 +44,7 @@ if __name__ == "__main__":
      "[ at +36m", "  paste out/works2_poles.fkp @0,0 ghosts force on vulcanus", "  works2: paste out/works2.fkp @0,0 ghosts force on vulcanus", "  paste out/grow_poles.fkp @0,0 ghosts force on vulcanus", "  grown: paste out/grow.fkp @0,0 ghosts force on vulcanus", "  when built grown", "  when built works2", "  save grown", "]"] + \
      ["[ at +3h"] + vjob("W", "rocket-silo", 1, big, base=V5) + plan[plan.index("  silo: paste out/town_silo.fkp @0,0 ghosts on vulcanus"):]
     open(os.path.join(HERE, "vita2.plan"), "w").write("\n".join(plan2))
+    plan3 = ["# vita2.plan goes on from the save vita_late (about 50:00; the arms were ordered live by vj.py: requester chests, rocket-silo, iron sticks, poles).", "from vita_late",
+     "[ at +5s", "  silo: paste out/town_silo.fkp @0,0 ghosts on vulcanus", "  when built silo", "  save second_silo", "]",
+     "[ at +5s"] + [l for _ in range(8) for l in fetch(45)] + ["  save vita_ends", "  stop", "]", "end 9000m", ""]
+    open(os.path.join(HERE, "vita3.plan"), "w").write("\n".join(plan3))

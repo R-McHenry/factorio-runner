@@ -1,0 +1,836 @@
+# vita2.plan goes on from the save vita_late (about 50:00; the arms were ordered live by vj.py: requester chests, rocket-silo, iron sticks, poles).
+from vita_late
+[ at +5s
+  silo: paste out/town_silo.fkp @0,0 ghosts on vulcanus
+  when built silo
+  save second_silo
+]
+[ at +5s
+  at +45m
+  decon -53,-236,-53,-236 on vulcanus
+  decon -41,-236,-41,-236 on vulcanus
+  at +3m
+  paste out/outpost_chests.fkp @0,0 ghosts on vulcanus
+  at +20s
+  game --file spider.lua go -34,-230
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 146,24
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua trash tungsten-ore
+  at +15m
+  game --file spider.lua list
+  game --file spider.lua requests tungsten-ore=0
+  at +5s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -34,-230
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -48,-228
+  at +5s
+  when arrived kit-spider
+  at +1s
+  at +45m
+  decon -53,-236,-53,-236 on vulcanus
+  decon -41,-236,-41,-236 on vulcanus
+  at +3m
+  paste out/outpost_chests.fkp @0,0 ghosts on vulcanus
+  at +20s
+  game --file spider.lua go -34,-230
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 146,24
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua trash tungsten-ore
+  at +15m
+  game --file spider.lua list
+  game --file spider.lua requests tungsten-ore=0
+  at +5s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -34,-230
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -48,-228
+  at +5s
+  when arrived kit-spider
+  at +1s
+  at +45m
+  decon -53,-236,-53,-236 on vulcanus
+  decon -41,-236,-41,-236 on vulcanus
+  at +3m
+  paste out/outpost_chests.fkp @0,0 ghosts on vulcanus
+  at +20s
+  game --file spider.lua go -34,-230
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 146,24
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua trash tungsten-ore
+  at +15m
+  game --file spider.lua list
+  game --file spider.lua requests tungsten-ore=0
+  at +5s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -34,-230
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -48,-228
+  at +5s
+  when arrived kit-spider
+  at +1s
+  at +45m
+  decon -53,-236,-53,-236 on vulcanus
+  decon -41,-236,-41,-236 on vulcanus
+  at +3m
+  paste out/outpost_chests.fkp @0,0 ghosts on vulcanus
+  at +20s
+  game --file spider.lua go -34,-230
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 146,24
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua trash tungsten-ore
+  at +15m
+  game --file spider.lua list
+  game --file spider.lua requests tungsten-ore=0
+  at +5s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -34,-230
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -48,-228
+  at +5s
+  when arrived kit-spider
+  at +1s
+  at +45m
+  decon -53,-236,-53,-236 on vulcanus
+  decon -41,-236,-41,-236 on vulcanus
+  at +3m
+  paste out/outpost_chests.fkp @0,0 ghosts on vulcanus
+  at +20s
+  game --file spider.lua go -34,-230
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 146,24
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua trash tungsten-ore
+  at +15m
+  game --file spider.lua list
+  game --file spider.lua requests tungsten-ore=0
+  at +5s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -34,-230
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -48,-228
+  at +5s
+  when arrived kit-spider
+  at +1s
+  at +45m
+  decon -53,-236,-53,-236 on vulcanus
+  decon -41,-236,-41,-236 on vulcanus
+  at +3m
+  paste out/outpost_chests.fkp @0,0 ghosts on vulcanus
+  at +20s
+  game --file spider.lua go -34,-230
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 146,24
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua trash tungsten-ore
+  at +15m
+  game --file spider.lua list
+  game --file spider.lua requests tungsten-ore=0
+  at +5s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -34,-230
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -48,-228
+  at +5s
+  when arrived kit-spider
+  at +1s
+  at +45m
+  decon -53,-236,-53,-236 on vulcanus
+  decon -41,-236,-41,-236 on vulcanus
+  at +3m
+  paste out/outpost_chests.fkp @0,0 ghosts on vulcanus
+  at +20s
+  game --file spider.lua go -34,-230
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 146,24
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua trash tungsten-ore
+  at +15m
+  game --file spider.lua list
+  game --file spider.lua requests tungsten-ore=0
+  at +5s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -34,-230
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -48,-228
+  at +5s
+  when arrived kit-spider
+  at +1s
+  at +45m
+  decon -53,-236,-53,-236 on vulcanus
+  decon -41,-236,-41,-236 on vulcanus
+  at +3m
+  paste out/outpost_chests.fkp @0,0 ghosts on vulcanus
+  at +20s
+  game --file spider.lua go -34,-230
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 146,24
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua trash tungsten-ore
+  at +15m
+  game --file spider.lua list
+  game --file spider.lua requests tungsten-ore=0
+  at +5s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go 10,-148
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-166
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -20,-214
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -34,-230
+  at +5s
+  when arrived kit-spider
+  at +1s
+  game --file spider.lua go -48,-228
+  at +5s
+  when arrived kit-spider
+  at +1s
+  save vita_ends
+  stop
+]
+end 9000m
