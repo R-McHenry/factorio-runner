@@ -15,7 +15,8 @@ def track(b, steps, skip=()):
 S = dict
 PROG = {
     "b1": [("rocket-silo", 1, S(steel_plate=1000, concrete=1000, pipe=100, processing_unit=200, electric_engine_unit=200)), ("solar-panel", 14, S(copper_plate=50, steel_plate=50, electronic_circuit=150)),
-           ("electric-furnace", 2, S(steel_plate=20, advanced_circuit=10, stone_brick=20)), ("crusher", 4, S(steel_plate=30, electric_engine_unit=30, low_density_structure=60))],
+           ("electric-furnace", 2, S(steel_plate=20, advanced_circuit=10, stone_brick=20)), ("crusher", 4, S(steel_plate=30, electric_engine_unit=30, low_density_structure=60)),
+           ("flying-robot-frame", 60, S(steel_plate=10, battery=20, electronic_circuit=30, electric_engine_unit=10)), ("construction-robot", 60, S(flying_robot_frame=20, electronic_circuit=40))],
     "b2": [("space-platform-foundation", 400, S(steel_plate=200, copper_cable=200))],
     "b3": [("cargo-landing-pad", 1, S(steel_plate=25, concrete=200, processing_unit=10)), ("space-platform-starter-pack", 1, S(space_platform_foundation=60, steel_plate=20, processing_unit=20)),
            ("asteroid-collector", 5, S(processing_unit=10, electric_engine_unit=16, low_density_structure=40))],
@@ -32,6 +33,7 @@ def standing():
     g2 = [f"on gw{i} repeat 40m when time >= 10h do carry firearm-magazine 10 in @{c} --name gun-turret" for i, c in enumerate(g2)]
     return ONS + KEEP + "\n".join(GUNS + g2) + """
 on spent repeat 60m when time >= 5h do carry depleted-uranium-fuel-cell 40 out @-12,-14 --name nuclear-reactor
+on crew repeat 5m when have construction-robot >= 5 do carry construction-robot 5 in @8,8 --name roboport
 on conc1 repeat 6m when time >= 7h55m do carry iron-ore 20 in @-4,-68 --name assembling-machine-2
 on conc2 repeat 6m when time >= 7h55m do carry stone-brick 100 in @-4,-68 --name assembling-machine-2
 """

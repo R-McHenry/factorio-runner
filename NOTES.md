@@ -26,11 +26,21 @@ Every row was played by a headless game, each step from the save of the one befo
 | s09a | 7h06 | sixth iron row, second steel row, fourth copper row, structures, rocket fuel, concrete |
 | s10a | 7h53 | rocket silo known at 7h56, landing pad pasted at 8h08 |
 
+| s10d | 8h41 | the pipes cleared of crude, structures and rocket fuel in store |
+| s11a | 8h51 | the west field: 16 drills, two iron rows of 12, three ports out to it; two more makers of blue circuits |
+| silo | 10h17 | the rocket silo, made by a bench out of what robots brought; the pad stands |
+| s12a | 10h36 | the far east mine, ordered (32 drills, three furnace rows, a steel row); robots still at it at 11h |
+
 The makers of `s09`/`s10` hung for 40 minutes of game time on four faults of mine (see Learned: reach, shore, crude, strays).
+Day 12 was played twice: the first paste was refused whole (the ground out there was not generated) after 425 pieces had been taken up.
 
 ## Drawn only
 - `station.fk` (`make_station.py`): the space science station, 45 pieces on 271 tiles. Compiles clean, not flown.
-- `days/10.fk`: iron from the west field, more circuits and blue circuits.
+- `days/12.fk`, `days/13.fk`: copper from the north (16 drills, 26 furnaces); batteries, four more rocket fuel makers. Judged whole, not played.
+
+## Borrowed
+- The ground beyond my own chunks (`ground12.txt`) comes from keystone's survey of the same map. The station's cells (crusher, maker, collector round a hub) are the toolkit's
+  `spine/lantern.fk`; where they stand is mine.
 
 ## Learned
 - Ask nothing of an old strand that a new one can do: new ore to new furnaces is a net of its own.
@@ -43,3 +53,7 @@ The makers of `s09`/`s10` hung for 40 minutes of game time on four faults of min
 - A pump one cell out in the lake is refused without a ghost and without a word.
 - `when built X` with one piece that can never stand makes the play crawl: it looks again every tick.
 - Two compiles at once write the same files. One at a time.
+- The home iron (280k) was gone at 9 hours: look at `lua/ore.lua` before the rows starve, not after.
+- Long straight belts are drawn by hand as a module (`east.fk`, `north.fk`); the router gets the tangled ends.
+- Paste with `force` where no one has been.
+- Steel lying on a belt is steel: four hundred plates lifted off a full belt broke a lock in which every bench wanted fifty.

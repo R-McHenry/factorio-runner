@@ -1,4 +1,4 @@
-# day 13: copper from the north
+# days 13 and 14 in one: copper from the north; batteries, robots, rocket fuel
 from s12x
 on f0 repeat 5m when time >= 6m do carry coal 11 in @43,46 --name burner-mining-drill
 on f1 repeat 5m when time >= 6m do carry coal 11 in @45,50 --name burner-mining-drill
@@ -10,7 +10,7 @@ on f6 repeat 5m when time >= 6m do carry coal 11 in @-6,68 --name burner-mining-
 on f7 repeat 5m when time >= 6m do carry coal 11 in @-41,32 --name burner-mining-drill
 on f8 repeat 5m when time >= 6m do carry coal 11 in @-44,32 --name burner-mining-drill
 on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining-drill
-on study repeat 15m when time >= 6m do research logistics logistic-science-pack steel-processing automation-2 electric-energy-distribution-1 engine fluid-handling oil-gathering advanced-material-processing gun-turret plastics sulfur-processing advanced-circuit chemical-science-pack stone-wall military fast-inserter flammables battery concrete research-speed-1 advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel advanced-material-processing-2 rocket-silo research-speed-2 mining-productivity-1 logistics-2 solar-energy bulk-inserter electric-energy-accumulators utility-science-pack uranium-mining military-science-pack modules productivity-module worker-robots-speed-2 research-speed-3 speed-module mining-productivity-2 landfill
+on study repeat 15m when time >= 6m do research logistics logistic-science-pack steel-processing automation-2 electric-energy-distribution-1 engine fluid-handling oil-gathering advanced-material-processing gun-turret plastics sulfur-processing advanced-circuit chemical-science-pack stone-wall military fast-inserter flammables battery concrete research-speed-1 advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel advanced-material-processing-2 rocket-silo research-speed-2 mining-productivity-1 solar-energy space-platform-thruster planet-discovery-vulcanus logistic-system modules speed-module worker-robots-speed-2 military-2 military-science-pack logistics-2 bulk-inserter physical-projectile-damage-1 physical-projectile-damage-2 physical-projectile-damage-3 weapon-shooting-speed-1 weapon-shooting-speed-2 weapon-shooting-speed-3 research-speed-3 productivity-module mining-productivity-2 electric-energy-accumulators uranium-mining utility-science-pack landfill
 on g0 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @28,-66 --name gun-turret
 on g1 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @31,-66 --name gun-turret
 on g2 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @28,-62 --name gun-turret
@@ -62,6 +62,7 @@ on gw15 repeat 40m when time >= 10h do carry firearm-magazine 10 in @10,-222 --n
 on gw16 repeat 40m when time >= 10h do carry firearm-magazine 10 in @10,-204 --name gun-turret
 on gw17 repeat 40m when time >= 10h do carry firearm-magazine 10 in @42,-150 --name gun-turret
 on spent repeat 60m when time >= 5h do carry depleted-uranium-fuel-cell 40 out @-12,-14 --name nuclear-reactor
+on crew repeat 5m when have construction-robot >= 5 do carry construction-robot 5 in @8,8 --name roboport
 on conc1 repeat 6m when time >= 7h55m do carry iron-ore 20 in @-4,-68 --name assembling-machine-2
 on conc2 repeat 6m when time >= 7h55m do carry stone-brick 100 in @-4,-68 --name assembling-machine-2
 game --file lua/limit.lua 0 35 transport-belt 2000
@@ -75,7 +76,9 @@ game --file lua/limit.lua 0 37 assembling-machine-1 40
 game --file lua/limit.lua -1 36 electric-mining-drill 40
 game --file lua/limit.lua 23 42 stone-furnace 48
 game --file lua/limit.lua -26 -9 assembling-machine-2 50
-game --file lua/limit.lua 17 -69 processing-unit 60
+on bat1 repeat 3m when time >= 10h do carry iron-plate 20 in @-10,-73 --name chemical-plant
+on bat2 repeat 3m when time >= 10h do carry copper-plate 20 in @-10,-73 --name chemical-plant
+on bat3 repeat 3m when time >= 10h do carry battery 20 out @-10,-73 --name chemical-plant
 [ decon 26,9,26,9
   recipe @26,11 assembling-machine-1 roboport
   at +90s
@@ -96,7 +99,7 @@ game --file lua/limit.lua 17 -69 processing-unit 60
   when made space-platform-foundation >= 400
   warn "b2: 400 space-platform-foundation"
 ]
-[ when have electric-mining-drill >= 16 and have gun-turret >= 8 and have inserter >= 52 and have small-electric-pole >= 51 and have splitter >= 4 and have stone-furnace >= 26 and have transport-belt >= 540 and have underground-belt >= 42
+[ when have assembling-machine-2 >= 4 and have chemical-plant >= 2 and have electric-mining-drill >= 16 and have gun-turret >= 8 and have inserter >= 55 and have long-handed-inserter >= 7 and have pipe-to-ground >= 8 and have small-electric-pole >= 58 and have splitter >= 3 and have stone-furnace >= 26 and have transport-belt >= 575 and have underground-belt >= 56
   warn "the parts are there"
   decon 33,-79,33,-78
   decon 33,-73,33,-72
@@ -154,9 +157,18 @@ game --file lua/limit.lua 17 -69 processing-unit 60
   decon -53,20,-53,21
   decon -57,21,-57,21
   decon -54,21,-54,21
-  at +150s
-  paste out/s13a.fkp @0,0 ghosts force
-  at +15m
+  decon 28,-74,28,-73
+  decon 29,-73,29,-65
+  decon 11,-72,11,-72
+  decon 13,-72,17,-72
+  decon 17,-71,17,-70
+  decon 17,-60,17,-58
+  decon 29,-60,29,-58
+  decon 28,-59,28,-58
+  decon 16,-58,16,-58
+  at +110s
+  paste out/s14a.fkp @0,0 ghosts force
+  at +10m
   game --file lua/limit.lua 0 35 transport-belt 2000
 game --file lua/limit.lua 24 43 underground-belt 300
 game --file lua/limit.lua 24 41 splitter 50
@@ -174,7 +186,7 @@ game --file lua/limit.lua 29 -58 rocket-fuel 200
 game --file lua/limit.lua 31 -58 low-density-structure 200
 game --file lua/limit.lua 0 -61 concrete 1500
 game --file lua/limit.lua 33 -51 advanced-circuit 300
-  save s13a
+  save s14a
 ]
 [ decon 25,3,25,3
   recipe @27,3 assembling-machine-1 crusher
@@ -185,12 +197,30 @@ game --file lua/limit.lua 33 -51 advanced-circuit 300
   game --file lua/limit.lua 29 3 crusher 4
   when made crusher >= 4
   warn "b1: 4 crusher"
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 flying-robot-frame
+  at +90s
+  h4: paste inserter @25,3 W ghosts
+  when built h4
+  request @24,3 requester-chest steel-plate=10 battery=20 electronic-circuit=30 electric-engine-unit=10
+  game --file lua/limit.lua 29 3 flying-robot-frame 60
+  when made flying-robot-frame >= 60
+  warn "b1: 60 flying-robot-frame"
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 construction-robot
+  at +90s
+  h5: paste inserter @25,3 W ghosts
+  when built h5
+  request @24,3 requester-chest flying-robot-frame=20 electronic-circuit=40
+  game --file lua/limit.lua 29 3 construction-robot 60
+  when made construction-robot >= 60
+  warn "b1: 60 construction-robot"
 ]
 [ decon 30,20,30,20
   recipe @28,20 assembling-machine-1 asteroid-collector
   at +90s
-  h4: paste inserter @30,20 E ghosts
-  when built h4
+  h6: paste inserter @30,20 E ghosts
+  when built h6
   request @31,20 requester-chest processing-unit=10 electric-engine-unit=16 low-density-structure=40
   game --file lua/limit.lua 26 20 asteroid-collector 5
   when made asteroid-collector >= 5
@@ -199,8 +229,8 @@ game --file lua/limit.lua 33 -51 advanced-circuit 300
 [ decon 25,26,25,26
   recipe @27,26 assembling-machine-1 space-platform-foundation
   at +90s
-  h5: paste inserter @25,26 W ghosts
-  when built h5
+  h7: paste inserter @25,26 W ghosts
+  when built h7
   request @24,26 requester-chest steel-plate=200 copper-cable=200
   game --file lua/limit.lua 29 26 space-platform-foundation 400
   when made space-platform-foundation >= 400
@@ -209,8 +239,8 @@ game --file lua/limit.lua 33 -51 advanced-circuit 300
 [ decon 29,31,29,31
   recipe @27,31 assembling-machine-1 copper-cable
   at +90s
-  h6: paste inserter @29,31 E ghosts
-  when built h6
+  h8: paste inserter @29,31 E ghosts
+  when built h8
   request @30,31 requester-chest copper-plate=200
   game --file lua/limit.lua 25 31 copper-cable 9999999
   when made copper-cable >= 9999999
@@ -229,5 +259,5 @@ game --file lua/limit.lua 33 -51 advanced-circuit 300
   request @4,-80 cargo-landing-pad space-science-pack=2000
 ]
 [ at +239m
-  save s13x ]
+  save s14x ]
 end +240m

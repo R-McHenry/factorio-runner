@@ -23,6 +23,8 @@ inst b5 module origin 30,31 rot 2 box 0,-1,6,1
 inst b5/h literal origin 30,31 rot 2
 inst b5/m module origin 27,31 rot 2 box -1,-1,1,1
 inst b5/m/m literal origin 27,31 rot 2
+inst batt module origin -10,-73 rot 0 box -1,-1,1,1
+inst batt/m literal origin -10,-73 rot 0
 inst blue1 module origin 55,-30 rot 0 box -1,-1,1,1
 inst blue1/m literal origin 55,-30 rot 0
 inst blue2 module origin 49,-29 rot 0 box -1,-1,1,1
@@ -1481,6 +1483,14 @@ inst rfu1 module origin 6,-73 rot 0 box -1,-1,1,1
 inst rfu1/m literal origin 6,-73 rot 0
 inst rfu2 module origin 12,-70 rot 0 box -1,-1,1,1
 inst rfu2/m literal origin 12,-70 rot 0
+inst rfu3 module origin 6,-92 rot 0 box -1,-1,1,1
+inst rfu3/m literal origin 6,-92 rot 0
+inst rfu4 module origin 10,-92 rot 0 box -1,-1,1,1
+inst rfu4/m literal origin 10,-92 rot 0
+inst rfu5 module origin 18,-93 rot 0 box -1,-1,1,1
+inst rfu5/m literal origin 18,-93 rot 0
+inst rfu6 module origin 22,-93 rot 0 box -1,-1,1,1
+inst rfu6/m literal origin 22,-93 rot 0
 inst rocket module origin 30,-58 rot 0 box 0,0,0,0
 inst rocket/m literal origin 30,-58 rot 0
 inst rp_coal module origin 38,38 rot 0 box -2,-2,1,1
@@ -1520,6 +1530,8 @@ inst rp_w3/m literal origin -140,92 rot 0
 inst silo module origin 40,-81 rot 0 box -4,-4,4,4
 inst silo/m literal origin 40,-81 rot 0
 inst solid module origin 5,-68 rot 0 box -1,-1,1,1
+inst solid2 module origin 14,-92 rot 0 box -1,-1,1,1
+inst solid2/m literal origin 14,-92 rot 0
 inst solid/m literal origin 5,-68 rot 0
 inst steel stack origin -30,43 rot 0
 inst steel0 module origin -10,47 rot 0 box 0,0,0,0
@@ -2987,6 +2999,7 @@ net red_up
 net rfuel
 net rocketstuff
 net solid
+net solid2
 net steel
 net steel2/0/fuel
 net steel2/0/ore
@@ -3120,6 +3133,7 @@ cover ds10
 cover ds11
 cover ds12
 cover ds13
+cover ds14
 cover power
 cover stands
 w 0 copper +ds04/p0 +ds04/p13
@@ -3458,6 +3472,7 @@ w 0 copper +ds09/p60 +ds10/p1
 w 0 copper +ds10/p0 +ds10/p10
 w 0 copper +ds10/p0 +ds10/p15
 w 0 copper +ds10/p0 +ds11/p39
+w 0 copper +ds10/p1 +ds14/p2
 w 0 copper +ds10/p4 +ds10/p11
 w 0 copper +ds10/p5 +ds10/p12
 w 0 copper +ds10/p6 +ds10/p7
@@ -3639,6 +3654,7 @@ w 0 copper +ds13/p29 +ds13/p40
 w 0 copper +ds13/p29 +ds13/p43
 w 0 copper +ds13/p30 +ds13/p40
 w 0 copper +ds13/p32 +ds13/p33
+w 0 copper +ds13/p33 +ds14/p5
 w 0 copper +ds13/p34 +ds13/p35
 w 0 copper +ds13/p35 +ds13/p36
 w 0 copper +ds13/p36 +ds13/p37
@@ -3650,6 +3666,11 @@ w 0 copper +ds13/p45 +ds13/p46
 w 0 copper +ds13/p46 +ds13/p47
 w 0 copper +ds13/p47 +ds13/p48
 w 0 copper +ds13/p49 +ds13/p50
+w 0 copper +ds14/p0 +ds14/p3
+w 0 copper +ds14/p0 +ds14/p4
+w 0 copper +ds14/p1 +ds14/p3
+w 0 copper +ds14/p1 +ds14/p5
+w 0 copper +ds14/p3 +ds14/p6
 w 0 copper +power/p0 +power/p16
 w 0 copper +power/p0 +power/p19
 w 0 copper +power/p0 +power/p20
@@ -4231,6 +4252,13 @@ e +ds13/p47 small-electric-pole 24,-162 power=0
 e +ds13/p48 small-electric-pole 29,-157 power=0
 e +ds13/p49 small-electric-pole 50,-84 power=0
 e +ds13/p50 small-electric-pole 47,-79 power=0
+e +ds14/p0 small-electric-pole 8,-90 power=0
+e +ds14/p1 small-electric-pole 19,-90 power=0
+e +ds14/p2 small-electric-pole -7,-71 power=0
+e +ds14/p3 small-electric-pole 14,-90 power=0
+e +ds14/p4 small-electric-pole 8,-93 power=0
+e +ds14/p5 small-electric-pole 24,-93 power=0
+e +ds14/p6 small-electric-pole 16,-94 power=0
 e +power/p0 medium-electric-pole -1,35 power=0
 e +power/p1 medium-electric-pole -16,31 power=0
 e +power/p2 medium-electric-pole 12,48 power=0
@@ -4316,6 +4344,7 @@ e b5/h/in inserter 29,31 E
 e b5/h/out inserter 25,31 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"stone-furnace","type":"item"}}'
 e b5/h/req requester-chest 30,31 S
 e b5/m/m/m assembling-machine-1 27,31 S recipe=transport-belt
+e batt/m/m chemical-plant -10,-73 recipe=battery
 e blue1/m/m assembling-machine-2 55,-30 recipe=chemical-science-pack
 e blue2/m/m assembling-machine-2 49,-29 recipe=chemical-science-pack
 e blue3/m/m assembling-machine-2 52,-35 recipe=chemical-science-pack
@@ -6709,6 +6738,10 @@ e rf2/m/m oil-refinery 11,-33 recipe=advanced-oil-processing
 e rf3/m/m oil-refinery 20,-33 recipe=advanced-oil-processing
 e rfu1/m/m assembling-machine-2 6,-73 recipe=rocket-fuel
 e rfu2/m/m assembling-machine-2 12,-70 recipe=rocket-fuel
+e rfu3/m/m assembling-machine-2 6,-92 recipe=rocket-fuel
+e rfu4/m/m assembling-machine-2 10,-92 recipe=rocket-fuel
+e rfu5/m/m assembling-machine-2 18,-93 recipe=rocket-fuel
+e rfu6/m/m assembling-machine-2 22,-93 recipe=rocket-fuel
 e rocket/m/m storage-chest 30,-58
 e rp_coal/m/m roboport 38,38
 e rp_cu/m/m roboport -27,14
@@ -6728,6 +6761,7 @@ e rp_w1/m/m roboport -52,62
 e rp_w2/m/m roboport -100,74
 e rp_w3/m/m roboport -140,92
 e silo/m/m rocket-silo 40,-81 recipe=rocket-part use_transitional_requests=true
+e solid2/m/m chemical-plant 14,-92 recipe=solid-fuel-from-light-oil
 e solid/m/m chemical-plant 5,-68 recipe=solid-fuel-from-light-oil
 e steel0/m/m passive-provider-chest -10,47
 e steel2/0/c/3 transport-belt -30,96 E
@@ -6893,41 +6927,48 @@ e ~acid/g6 pipe-to-ground -7,-35 S net=acid
 e ~acid/g7 pipe-to-ground -7,-39 net=acid
 e ~acid/g8 pipe-to-ground -1,-70 net=acid
 e ~acid/g9 pipe-to-ground -1,-61 S net=acid
-e ~acid/g10 pipe-to-ground 13,-78 net=acid
-e ~acid/g11 pipe-to-ground 13,-68 S net=acid
-e ~acid/p0 pipe 9,-61 E net=acid
-e ~acid/p1 pipe -3,-61 E net=acid
-e ~acid/p2 pipe -4,-61 E net=acid
-e ~acid/p3 pipe -5,-61 E net=acid
-e ~acid/p4 pipe -6,-61 E net=acid
-e ~acid/p5 pipe -6,-49 E net=acid
-e ~acid/p6 pipe -6,-48 E net=acid
-e ~acid/p7 pipe -6,-47 E net=acid
-e ~acid/p8 pipe -6,-46 E net=acid
-e ~acid/p9 pipe -6,-34 E net=acid
-e ~acid/p10 pipe -7,-34 E net=acid
-e ~acid/p11 pipe 15,-66 E net=acid
-e ~acid/p12 pipe 14,-66 E net=acid
-e ~acid/p13 pipe 13,-66 E net=acid
-e ~acid/p14 pipe 12,-66 E net=acid
-e ~acid/p15 pipe 11,-66 E net=acid
-e ~acid/p16 pipe 10,-66 E net=acid
-e ~acid/p17 pipe 9,-66 E net=acid
-e ~acid/p18 pipe 9,-65 E net=acid
-e ~acid/p19 pipe 9,-64 E net=acid
-e ~acid/p20 pipe 9,-63 E net=acid
-e ~acid/p21 pipe 9,-62 E net=acid
-e ~acid/p22 pipe 0,-70 E net=acid
-e ~acid/p23 pipe 0,-71 E net=acid
-e ~acid/p24 pipe -1,-71 E net=acid
-e ~acid/p25 pipe -1,-60 E net=acid
-e ~acid/p26 pipe -2,-60 E net=acid
-e ~acid/p27 pipe -3,-60 E net=acid
-e ~acid/p28 pipe 15,-80 E net=acid
-e ~acid/p29 pipe 14,-80 E net=acid
-e ~acid/p30 pipe 13,-80 E net=acid
-e ~acid/p31 pipe 13,-79 E net=acid
-e ~acid/p32 pipe 13,-67 E net=acid
+e ~acid/g10 pipe-to-ground -10,-75 W net=acid
+e ~acid/g11 pipe-to-ground -2,-75 E net=acid
+e ~acid/g12 pipe-to-ground 13,-78 net=acid
+e ~acid/g13 pipe-to-ground 13,-68 S net=acid
+e ~acid/p0 pipe 9,-61 W net=acid
+e ~acid/p1 pipe -3,-61 W net=acid
+e ~acid/p2 pipe -4,-61 W net=acid
+e ~acid/p3 pipe -5,-61 W net=acid
+e ~acid/p4 pipe -6,-61 W net=acid
+e ~acid/p5 pipe -6,-49 W net=acid
+e ~acid/p6 pipe -6,-48 W net=acid
+e ~acid/p7 pipe -6,-47 W net=acid
+e ~acid/p8 pipe -6,-46 W net=acid
+e ~acid/p9 pipe -6,-34 W net=acid
+e ~acid/p10 pipe -7,-34 W net=acid
+e ~acid/p11 pipe 15,-66 W net=acid
+e ~acid/p12 pipe 14,-66 W net=acid
+e ~acid/p13 pipe 13,-66 W net=acid
+e ~acid/p14 pipe 12,-66 W net=acid
+e ~acid/p15 pipe 11,-66 W net=acid
+e ~acid/p16 pipe 10,-66 W net=acid
+e ~acid/p17 pipe 9,-66 W net=acid
+e ~acid/p18 pipe 9,-65 W net=acid
+e ~acid/p19 pipe 9,-64 W net=acid
+e ~acid/p20 pipe 9,-63 W net=acid
+e ~acid/p21 pipe 9,-62 W net=acid
+e ~acid/p22 pipe 0,-70 W net=acid
+e ~acid/p23 pipe 0,-71 W net=acid
+e ~acid/p24 pipe -1,-71 W net=acid
+e ~acid/p25 pipe -1,-60 W net=acid
+e ~acid/p26 pipe -2,-60 W net=acid
+e ~acid/p27 pipe -3,-60 W net=acid
+e ~acid/p28 pipe -11,-75 W net=acid
+e ~acid/p29 pipe -1,-75 W net=acid
+e ~acid/p30 pipe -1,-74 W net=acid
+e ~acid/p31 pipe -1,-73 W net=acid
+e ~acid/p32 pipe -1,-72 W net=acid
+e ~acid/p33 pipe 15,-80 W net=acid
+e ~acid/p34 pipe 14,-80 W net=acid
+e ~acid/p35 pipe 13,-80 W net=acid
+e ~acid/p36 pipe 13,-79 W net=acid
+e ~acid/p37 pipe 13,-67 W net=acid
 e ~am1/i0 inserter -26,-5 S net=am1
 e ~blue/b0 transport-belt 34,-12 net=|blue
 e ~blue/b1 transport-belt 34,-13 W net=|blue
@@ -12758,8 +12799,14 @@ e ~light/g18 pipe-to-ground 15,-39 S net=light
 e ~light/g19 pipe-to-ground 15,-45 net=light
 e ~light/g20 pipe-to-ground 15,-46 S net=light
 e ~light/g21 pipe-to-ground 15,-56 net=light
-e ~light/g22 pipe-to-ground 17,-70 net=light
-e ~light/g23 pipe-to-ground 17,-60 S net=light
+e ~light/g22 pipe-to-ground 11,-72 net=light
+e ~light/g23 pipe-to-ground 11,-62 S net=light
+e ~light/g24 pipe-to-ground 11,-61 net=light
+e ~light/g25 pipe-to-ground 11,-58 S net=light
+e ~light/g26 pipe-to-ground 3,-93 net=light
+e ~light/g27 pipe-to-ground 3,-86 S net=light
+e ~light/g28 pipe-to-ground 3,-85 net=light
+e ~light/g29 pipe-to-ground 3,-75 S net=light
 e ~light/p0 pipe 2,-48 W net=light
 e ~light/p1 pipe -10,-48 W net=light
 e ~light/p2 pipe -11,-48 W net=light
@@ -12793,31 +12840,44 @@ e ~light/p29 pipe 16,-39 W net=light
 e ~light/p30 pipe 16,-38 W net=light
 e ~light/p31 pipe 15,-38 W net=light
 e ~light/p32 pipe 12,-72 W net=light
-e ~light/p33 pipe 13,-72 W net=light
-e ~light/p34 pipe 14,-72 W net=light
-e ~light/p35 pipe 15,-72 W net=light
-e ~light/p36 pipe 16,-72 W net=light
-e ~light/p37 pipe 17,-72 W net=light
-e ~light/p38 pipe 17,-71 W net=light
-e ~light/p39 pipe 17,-59 W net=light
-e ~light/p40 pipe 17,-58 W net=light
-e ~light/p41 pipe 16,-58 W net=light
-e ~light/p42 pipe 6,-75 W net=light
-e ~light/p43 pipe 7,-75 W net=light
-e ~light/p44 pipe 8,-75 W net=light
-e ~light/p45 pipe 9,-75 W net=light
-e ~light/p46 pipe 10,-75 W net=light
-e ~light/p47 pipe 11,-75 W net=light
-e ~light/p48 pipe 11,-74 W net=light
-e ~light/p49 pipe 11,-73 W net=light
-e ~light/p50 pipe 11,-72 W net=light
-e ~light/p51 pipe 4,-70 W net=light
-e ~light/p52 pipe 4,-71 W net=light
-e ~light/p53 pipe 4,-72 W net=light
-e ~light/p54 pipe 4,-73 W net=light
-e ~light/p55 pipe 4,-74 W net=light
-e ~light/p56 pipe 4,-75 W net=light
-e ~light/p57 pipe 5,-75 W net=light
+e ~light/p33 pipe 12,-73 W net=light
+e ~light/p34 pipe 11,-73 W net=light
+e ~light/p35 pipe 6,-75 W net=light
+e ~light/p36 pipe 7,-75 W net=light
+e ~light/p37 pipe 8,-75 W net=light
+e ~light/p38 pipe 9,-75 W net=light
+e ~light/p39 pipe 10,-75 W net=light
+e ~light/p40 pipe 11,-75 W net=light
+e ~light/p41 pipe 11,-74 W net=light
+e ~light/p42 pipe 4,-70 W net=light
+e ~light/p43 pipe 4,-71 W net=light
+e ~light/p44 pipe 4,-72 W net=light
+e ~light/p45 pipe 4,-73 W net=light
+e ~light/p46 pipe 4,-74 W net=light
+e ~light/p47 pipe 4,-75 W net=light
+e ~light/p48 pipe 5,-75 W net=light
+e ~light/p49 pipe 6,-94 W net=light
+e ~light/p50 pipe 5,-94 W net=light
+e ~light/p51 pipe 4,-94 W net=light
+e ~light/p52 pipe 3,-94 W net=light
+e ~light/p53 pipe 3,-74 W net=light
+e ~light/p54 pipe 10,-94 W net=light
+e ~light/p55 pipe 9,-94 W net=light
+e ~light/p56 pipe 8,-94 W net=light
+e ~light/p57 pipe 7,-94 W net=light
+e ~light/p58 pipe 13,-94 W net=light
+e ~light/p59 pipe 12,-94 W net=light
+e ~light/p60 pipe 11,-94 W net=light
+e ~light/p61 pipe 18,-95 W net=light
+e ~light/p62 pipe 17,-95 W net=light
+e ~light/p63 pipe 16,-95 W net=light
+e ~light/p64 pipe 15,-95 W net=light
+e ~light/p65 pipe 14,-95 W net=light
+e ~light/p66 pipe 13,-95 W net=light
+e ~light/p67 pipe 22,-95 W net=light
+e ~light/p68 pipe 21,-95 W net=light
+e ~light/p69 pipe 20,-95 W net=light
+e ~light/p70 pipe 19,-95 W net=light
 e ~lube/g0 pipe-to-ground -21,-30 S net=lube
 e ~lube/g1 pipe-to-ground -21,-34 net=lube
 e ~lube/g2 pipe-to-ground -19,-34 W net=lube
@@ -13608,49 +13668,85 @@ e ~red/b13 transport-belt 10,25 E net=red
 e ~red/i0 inserter 18,26 W net=red
 e ~red/i1 inserter 5,25 W net=red
 e ~red/i2 inserter 10,26 W net=red
-e ~rfuel/b0 transport-belt 13,-75 E net=rfuel
-e ~rfuel/b1 transport-belt 14,-75 E net=rfuel
-e ~rfuel/b2 transport-belt 15,-75 S net=rfuel
-e ~rfuel/b3 transport-belt 16,-74 E net=rfuel
-e ~rfuel/b4 transport-belt 17,-74 E net=rfuel
-e ~rfuel/b5 transport-belt 18,-74 E net=rfuel
-e ~rfuel/b6 transport-belt 19,-74 E net=rfuel
-e ~rfuel/b7 transport-belt 20,-74 E net=rfuel
-e ~rfuel/b8 transport-belt 21,-74 E net=rfuel
-e ~rfuel/b9 transport-belt 22,-74 E net=rfuel
-e ~rfuel/b10 transport-belt 23,-74 E net=rfuel
-e ~rfuel/b11 transport-belt 24,-74 E net=rfuel
-e ~rfuel/b12 transport-belt 25,-74 E net=rfuel
-e ~rfuel/b13 transport-belt 26,-74 E net=rfuel
-e ~rfuel/b14 transport-belt 27,-74 E net=rfuel
-e ~rfuel/b15 transport-belt 29,-74 E net=rfuel
-e ~rfuel/b16 transport-belt 30,-74 E net=rfuel
-e ~rfuel/b17 transport-belt 31,-74 E net=rfuel
-e ~rfuel/b18 transport-belt 32,-74 E net=rfuel
-e ~rfuel/b19 transport-belt 33,-74 E net=rfuel
-e ~rfuel/b20 transport-belt 34,-74 E net=rfuel
-e ~rfuel/b21 transport-belt 35,-74 E net=rfuel
-e ~rfuel/b22 transport-belt 36,-74 E net=rfuel
-e ~rfuel/b23 transport-belt 29,-73 S net=rfuel
-e ~rfuel/b24 transport-belt 29,-72 S net=rfuel
-e ~rfuel/b25 transport-belt 29,-71 S net=rfuel
-e ~rfuel/b26 transport-belt 29,-70 S net=rfuel
-e ~rfuel/b27 transport-belt 29,-69 S net=rfuel
-e ~rfuel/b28 transport-belt 29,-68 S net=rfuel
-e ~rfuel/b29 transport-belt 29,-67 S net=rfuel
-e ~rfuel/b30 transport-belt 29,-66 S net=rfuel
-e ~rfuel/b31 transport-belt 29,-59 W net=rfuel
-e ~rfuel/b32 transport-belt 28,-59 S net=rfuel
-e ~rfuel/b33 transport-belt 28,-58 S net=rfuel
+e ~rfuel/b0 transport-belt 16,-74 E net=rfuel
+e ~rfuel/b1 transport-belt 17,-74 E net=rfuel
+e ~rfuel/b2 transport-belt 18,-74 E net=rfuel
+e ~rfuel/b3 transport-belt 19,-74 E net=rfuel
+e ~rfuel/b4 transport-belt 20,-74 E net=rfuel
+e ~rfuel/b5 transport-belt 21,-74 E net=rfuel
+e ~rfuel/b6 transport-belt 22,-74 E net=rfuel
+e ~rfuel/b7 transport-belt 23,-74 E net=rfuel
+e ~rfuel/b8 transport-belt 24,-74 E net=rfuel
+e ~rfuel/b9 transport-belt 25,-74 E net=rfuel
+e ~rfuel/b10 transport-belt 26,-74 E net=rfuel
+e ~rfuel/b11 transport-belt 27,-74 E net=rfuel
+e ~rfuel/b12 transport-belt 28,-74 E net=rfuel
+e ~rfuel/b13 transport-belt 29,-74 E net=rfuel
+e ~rfuel/b14 transport-belt 30,-74 E net=rfuel
+e ~rfuel/b15 transport-belt 31,-74 E net=rfuel
+e ~rfuel/b16 transport-belt 32,-74 E net=rfuel
+e ~rfuel/b17 transport-belt 33,-74 E net=rfuel
+e ~rfuel/b18 transport-belt 34,-74 E net=rfuel
+e ~rfuel/b19 transport-belt 35,-74 E net=rfuel
+e ~rfuel/b20 transport-belt 36,-74 E net=rfuel
+e ~rfuel/b21 transport-belt 37,-74 E net=rfuel
+e ~rfuel/b22 transport-belt 38,-74 net=rfuel
+e ~rfuel/b23 transport-belt 38,-75 E net=rfuel
+e ~rfuel/b24 transport-belt 39,-75 S net=rfuel
+e ~rfuel/b25 transport-belt 39,-62 W net=rfuel
+e ~rfuel/b26 transport-belt 38,-62 W net=rfuel
+e ~rfuel/b27 transport-belt 37,-62 S net=rfuel
+e ~rfuel/b28 transport-belt 37,-61 S net=rfuel
+e ~rfuel/b29 transport-belt 37,-60 W net=rfuel
+e ~rfuel/b30 transport-belt 30,-60 W net=rfuel
+e ~rfuel/b31 transport-belt 13,-75 E net=rfuel
+e ~rfuel/b32 transport-belt 14,-75 E net=rfuel
+e ~rfuel/b33 transport-belt 15,-75 S net=rfuel
+e ~rfuel/b34 transport-belt 7,-88 E net=rfuel
+e ~rfuel/b35 transport-belt 8,-88 E net=rfuel
+e ~rfuel/b36 transport-belt 9,-88 E net=rfuel
+e ~rfuel/b37 transport-belt 10,-88 E net=rfuel
+e ~rfuel/b38 transport-belt 11,-88 E net=rfuel
+e ~rfuel/b39 transport-belt 12,-88 E net=rfuel
+e ~rfuel/b40 transport-belt 13,-88 S net=rfuel
+e ~rfuel/b41 transport-belt 13,-76 E net=rfuel
+e ~rfuel/b42 transport-belt 14,-76 S net=rfuel
+e ~rfuel/b43 transport-belt 17,-83 W net=rfuel
+e ~rfuel/b44 transport-belt 16,-83 net=rfuel
+e ~rfuel/b45 transport-belt 16,-84 W net=rfuel
+e ~rfuel/b46 transport-belt 9,-84 net=rfuel
+e ~rfuel/b47 transport-belt 9,-85 net=rfuel
+e ~rfuel/b48 transport-belt 9,-86 net=rfuel
+e ~rfuel/b49 transport-belt 9,-87 net=rfuel
+e ~rfuel/b50 transport-belt 18,-89 net=rfuel
+e ~rfuel/b51 transport-belt 18,-90 W net=rfuel
+e ~rfuel/b52 transport-belt 17,-90 S net=rfuel
 e ~rfuel/i0 long-handed-inserter 36,-76 S net=rfuel
-e ~rfuel/i1 inserter 29,-58 W net=rfuel
+e ~rfuel/i1 inserter 30,-59 net=rfuel
 e ~rfuel/i2 long-handed-inserter 8,-74 W net=rfuel
 e ~rfuel/i3 long-handed-inserter 13,-73 S net=rfuel
-e ~rfuel/s0 splitter 28,-73 E net=rfuel
-e ~rfuel/u0 underground-belt 15,-74 E net=rfuel ug=out
-e ~rfuel/u1 underground-belt 29,-65 S net=rfuel ug=in
-e ~rfuel/u2 underground-belt 29,-60 S net=rfuel ug=out
-e ~rfuel/u3 underground-belt 10,-74 E net=rfuel ug=in
+e ~rfuel/i4 long-handed-inserter 7,-90 net=rfuel
+e ~rfuel/i5 long-handed-inserter 9,-90 net=rfuel
+e ~rfuel/i6 long-handed-inserter 17,-91 net=rfuel
+e ~rfuel/i7 long-handed-inserter 21,-91 net=rfuel
+e ~rfuel/u0 underground-belt 10,-74 E net=rfuel ug=in
+e ~rfuel/u1 underground-belt 15,-74 E net=rfuel ug=out
+e ~rfuel/u2 underground-belt 39,-74 S net=rfuel ug=in
+e ~rfuel/u3 underground-belt 39,-69 S net=rfuel ug=out
+e ~rfuel/u4 underground-belt 39,-68 S net=rfuel ug=in
+e ~rfuel/u5 underground-belt 39,-63 S net=rfuel ug=out
+e ~rfuel/u6 underground-belt 36,-60 W net=rfuel ug=in
+e ~rfuel/u7 underground-belt 31,-60 W net=rfuel ug=out
+e ~rfuel/u8 underground-belt 13,-87 S net=rfuel ug=in
+e ~rfuel/u9 underground-belt 13,-82 S net=rfuel ug=out
+e ~rfuel/u10 underground-belt 13,-81 S net=rfuel ug=in
+e ~rfuel/u11 underground-belt 13,-77 S net=rfuel ug=out
+e ~rfuel/u12 underground-belt 17,-89 S net=rfuel ug=in
+e ~rfuel/u13 underground-belt 17,-84 S net=rfuel ug=out
+e ~rfuel/u14 underground-belt 15,-84 W net=rfuel ug=in
+e ~rfuel/u15 underground-belt 10,-84 W net=rfuel ug=out
+e ~rfuel/u16 underground-belt 21,-89 W net=rfuel ug=in
+e ~rfuel/u17 underground-belt 19,-89 W net=rfuel ug=out
 e ~rocketstuff/b0 transport-belt 44,-62 net=rocketstuff
 e ~rocketstuff/b1 transport-belt 44,-63 net=rocketstuff
 e ~rocketstuff/b2 transport-belt 44,-64 net=rocketstuff
@@ -13750,6 +13846,28 @@ e ~rocketstuff/u0 underground-belt 60,-25 E net=rocketstuff ug=in
 e ~rocketstuff/u1 underground-belt 64,-25 E net=rocketstuff ug=out
 e ~rocketstuff/u2 underground-belt 59,-47 W net=rocketstuff ug=in
 e ~rocketstuff/u3 underground-belt 54,-47 W net=rocketstuff ug=out
+e ~solid2/b0 transport-belt 12,-96 net=solid2
+e ~solid2/b1 transport-belt 12,-97 W net=solid2
+e ~solid2/b2 transport-belt 11,-97 W net=solid2
+e ~solid2/b3 transport-belt 10,-97 W net=solid2
+e ~solid2/b4 transport-belt 9,-97 W net=solid2
+e ~solid2/b5 transport-belt 8,-97 W net=solid2
+e ~solid2/b6 transport-belt 7,-97 W net=solid2
+e ~solid2/b7 transport-belt 15,-96 E net=solid2
+e ~solid2/b8 transport-belt 16,-96 E net=solid2
+e ~solid2/b9 transport-belt 17,-96 E net=solid2
+e ~solid2/b10 transport-belt 18,-96 E net=solid2
+e ~solid2/b11 transport-belt 19,-96 E net=solid2
+e ~solid2/b12 transport-belt 20,-96 E net=solid2
+e ~solid2/b13 transport-belt 21,-96 E net=solid2
+e ~solid2/b14 transport-belt 22,-96 E net=solid2
+e ~solid2/b15 transport-belt 23,-96 E net=solid2
+e ~solid2/i0 inserter 23,-95 net=solid2
+e ~solid2/i1 long-handed-inserter 7,-95 net=solid2
+e ~solid2/i2 long-handed-inserter 15,-94 S net=solid2
+e ~solid2/i3 long-handed-inserter 14,-96 E net=solid2
+e ~solid2/i4 inserter 12,-91 E net=solid2
+e ~solid2/i5 inserter 16,-92 W net=solid2
 e ~solid/b0 transport-belt 8,-73 E net=solid
 e ~solid/b1 transport-belt 9,-73 S net=solid
 e ~solid/b2 transport-belt 9,-72 S net=solid
