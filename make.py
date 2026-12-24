@@ -212,10 +212,19 @@ l = Lay("s8c"); l.put(FI, 17, 84, "W", over=True, **when("copper-ore", "<", 500)
 
 # ---- in orbit: the starter pack's hub on ten by ten tiles (hub -4..3); everything hands in and out of the hub. Keep this last, it clears the map
 for q in (WORLD, WET, CLIFF, POLES, CONS): q.clear()
-l = Lay("orbit"); MP = "medium-electric-pole"
-l.put("asteroid-collector", 0, -11, "N", **{"chunk-filter": [dict(index=1, name="carbonic-asteroid-chunk"), dict(index=2, name="oxide-asteroid-chunk")]})
-for q, ch, rc in ((-1, "carbonic-asteroid-chunk", "carbonic-asteroid-crushing"), (1, "oxide-asteroid-chunk", "oxide-asteroid-crushing")): l.put("crusher", q, -7, "N", recipe=rc); l.put(IN, q, -9, "N", **filt(ch)); l.put(IN, q, -5, "N")
-l.put(IN, -5, 0, "E", **filt("ice", "carbon", "iron-plate")); l.put(A2, -7, 0, recipe="space-science-pack"); l.put(IN, -5, 1, "W")
-for q in (-4, -1, 2): l.put("solar-panel", q, 6)
-for q in ((0, -9), (0, -5), (-5, -1), (-3, 4), (3, 4)): l.put(MP, *q)
+MP, EF = "medium-electric-pole", "electric-furnace"
+l = Lay("orbguns")      # first of all: Gleba's orbit throws medium asteroids. Four guns fed out of the hub, two panels for the hands
+for q, r, h, s in ((6, -2, 4, "W"), (6, 3, 4, "W"), (-6, -3, -5, "E"), (-6, 4, -5, "E")): l.put("gun-turret", q, r, "N", items=[dict(id=dict(name="firearm-magazine"), items=dict(in_inventory=[dict(inventory=1, stack=0, count=5)]))]); l.put(IN, h, r - 1, s, **filt("firearm-magazine"))
+for q in (0,): l.put("solar-panel", 6, q)
+for q in ((4, -4), (4, 1), (-5, -1), (-5, 2)): l.put(MP, *q)
 l.save()
+l = Lay("orbammo")      # plates out of the hub, magazines back into it
+l.put(A2, 1, 6, recipe="firearm-magazine"); l.put(IN, 0, 4, "N", **filt("iron-plate")); l.put(IN, 2, 4, "S"); l.put(MP, 1, 4); l.put("solar-panel", 4, 6); l.save()
+l = Lay("orbmine")      # two collectors to the north, a crusher under each hand, all into the hub; ore to plates on the south side
+for q, two in ((-2, ("carbonic", "metallic")), (1, ("oxide", "metallic"))): l.put("asteroid-collector", q, -11, "N", **{"chunk-filter": [dict(index=i + 1, name=f"{k}-asteroid-chunk") for i, k in enumerate(two)]})
+for c, h, k in ((-3, -3, "carbonic"), (-1, -1, "metallic"), (1, 0, "oxide"), (3, 2, "metallic")): l.put("crusher", c, -7, "N", recipe=f"{k}-asteroid-crushing"); l.put(IN, h, -9, "N", **filt(f"{k}-asteroid-chunk")); l.put(IN, h, -5, "N")
+l.put(EF, -3, 6); l.put(IN, -4, 4, "N", **filt("iron-ore")); l.put(IN, -2, 4, "S")
+for q in ((-2, -9), (1, -9), (-2, -5), (1, -5), (-3, 4)): l.put(MP, *q)
+for q in ((-3, 9), (0, 9), (3, 9)): l.put("solar-panel", *q)
+l.save()
+l = Lay("orbsci"); l.put(IN, -5, 0, "E", **filt("ice", "carbon", "iron-plate")); l.put(A2, -7, 0, recipe="space-science-pack"); l.put(IN, -5, 1, "W"); l.save()

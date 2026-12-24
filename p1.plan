@@ -1,16 +1,70 @@
 from s9b
+game --file lua/unlock_bench.lua
 game --file lua/orbit_bench.lua
 [
-  at +4m30s
+  at +4m20s
   game --file lua/siloload.lua space-platform-starter-pack=1
-  at +1m
-  game --file lua/silo_trace.lua
+  at +50s
   game --file platform.lua create name=lantern planet=gleba
   game --file platform.lua launch name=lantern x=70 y=42
   at +20s
-  game --file lua/orbit.lua map
+  og: paste out/orbguns.fkp @0,0 ghosts on platform-1
+  at +4m
+  game --file lua/siloload.lua gun-turret=4 inserter=4 medium-electric-pole=4 solar-panel=1 firearm-magazine=20 space-platform-foundation=15 iron-plate=240
+  at +50s
+  game --file lua/rocket.lua name=lantern
   at +1m
-  game --file lua/silo_trace.lua
+  oa: paste out/orbammo.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +3m20s
+  game --file lua/siloload.lua assembling-machine-2=1 inserter=2 medium-electric-pole=1 solar-panel=1 space-platform-foundation=18 iron-plate=540
+  at +50s
+  game --file lua/rocket.lua name=lantern
+  at +1m30s
+  om: paste out/orbmine.fkp @0,0 ghosts on platform-1
+  game --file lua/wireup.lua surface=platform-1
+  at +2m50s
+  game --file lua/siloload.lua space-platform-foundation=50
+  at +50s
+  game --file lua/rocket.lua name=lantern
+  at +4m20s
+  game --file lua/siloload.lua space-platform-foundation=50
+  at +50s
+  game --file lua/rocket.lua name=lantern
+  at +4m20s
+  game --file lua/siloload.lua asteroid-collector=2 crusher=4 electric-furnace=1 inserter=10 medium-electric-pole=5 solar-panel=3
+  at +50s
+  game --file lua/rocket.lua name=lantern
+  at +2m
+  game --file lua/wireup.lua surface=platform-1
+  os: paste out/orbsci.fkp @0,0 ghosts on platform-1
+  at +2m20s
+  game --file lua/siloload.lua assembling-machine-2=1 inserter=2 iron-plate=940
+  at +50s
+  game --file lua/rocket.lua name=lantern
+  at +5m
+  game --file lua/orbit.lua map
+  save p0
+  at +5m
+  game --file lua/orbit.lua
   save p1
+  at +5m
+  game --file lua/orbit.lua
+  save p2
+  at +5m
+  game --file lua/orbit.lua map
+  save p3
+  at +5m
+  game --file lua/orbit.lua
+  save p4
+  at +5m
+  game --file lua/orbit.lua
+  save p5
+  at +5m
+  game --file lua/orbit.lua map
+  save p6
+  at +5m
+  game --file lua/orbit.lua
+  save p7
 ]
-end +8m
+end +90m

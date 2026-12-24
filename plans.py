@@ -143,3 +143,16 @@ def stage9(hours):
     ]
 H9 = float(os.environ.get("H9", "7"))
 plan("s9", "s8", stage9(H9), f"{int(H9 * 60)}m")
+
+# ---- stage 10: the platform. Each rocket is loaded by robots (lua/siloload.lua) and sent by hand (lua/rocket.lua: at most 1,000 kg)
+def flight(ready="4m20s", **kv): return [f"  at +{ready}", G("siloload.lua " + " ".join(f"{k.replace('_', '-')}={v}" for k, v in kv.items())), "  at +50s", G("rocket.lua name=lantern")]
+def orbit():
+    up = lambda n, tag: [f"  {tag}: paste out/{n}.fkp @0,0 ghosts on platform-1"]
+    return ["  at +4m20s", G("siloload.lua space-platform-starter-pack=1"), "  at +50s", "  game --file platform.lua create name=lantern planet=gleba", "  game --file platform.lua launch name=lantern x=70 y=42", "  at +20s"] + up("orbguns", "og") + \
+        flight("4m", gun_turret=4, inserter=4, medium_electric_pole=4, solar_panel=1, firearm_magazine=20, space_platform_foundation=15, iron_plate=240) + ["  at +1m"] + up("orbammo", "oa") + [G("wireup.lua surface=platform-1")] + \
+        flight("3m20s", assembling_machine_2=1, inserter=2, medium_electric_pole=1, solar_panel=1, space_platform_foundation=18, iron_plate=540) + ["  at +1m30s"] + up("orbmine", "om") + [G("wireup.lua surface=platform-1")] + \
+        flight("2m50s", space_platform_foundation=50) + flight(space_platform_foundation=50) + flight(asteroid_collector=2, crusher=4, electric_furnace=1, inserter=10, medium_electric_pole=5, solar_panel=3) + ["  at +2m", G("wireup.lua surface=platform-1")] + up("orbsci", "os") + \
+        flight("2m20s", assembling_machine_2=1, inserter=2, iron_plate=940)
+bench = ["from s9b", "game --file lua/unlock_bench.lua", "game --file lua/orbit_bench.lua", "["] + orbit()
+for i in range(8): bench += ["  at +5m", G("orbit.lua" + (" map" if i % 3 == 0 else "")), "  save p%d" % i]
+open(os.path.join(HERE, "p1.plan"), "w").write("\n".join(bench + ["]", "end +90m", ""]))
