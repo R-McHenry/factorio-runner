@@ -1,7 +1,7 @@
 # bench: the landing on Vulcanus, with the kit lent to a hub over it
 [
   game --file ../lua/noenemies.lua planet=vulcanus radius=10
-  game --file vfree.lua planet=vulcanus spidertron=1 construction-robot=30 logistic-robot=30 cargo-landing-pad=1 roboport=2 solar-panel=49 medium-electric-pole=40 storage-chest=4 requester-chest=8 passive-provider-chest=14 steel-chest=4 electric-mining-drill=9 offshore-pump=1 pipe=50 inserter=30 fast-inserter=4 transport-belt=12 underground-belt=2 assembling-machine-2=6 steel-plate=300 electronic-circuit=200 refined-concrete=120 advanced-circuit=70 electric-engine-unit=70 lubricant-barrel=4 sulfuric-acid-barrel=60 carbon=400
+  game --file vfree.lua planet=vulcanus spidertron=1 construction-robot=30 logistic-robot=30 cargo-landing-pad=1 roboport=2 solar-panel=49 medium-electric-pole=40 storage-chest=4 requester-chest=9 passive-provider-chest=14 steel-chest=4 electric-mining-drill=9 offshore-pump=1 pipe=50 inserter=32 fast-inserter=4 transport-belt=12 underground-belt=2 assembling-machine-2=6 steel-plate=300 electronic-circuit=200 refined-concrete=120 advanced-circuit=70 electric-engine-unit=70 lubricant-barrel=4 sulfuric-acid-barrel=60 carbon=400
   at +10s
   game --file spider.lua drop platform=ship x=152 y=94 construction-robot=10 electric-mining-drill=4 solar-panel=6 medium-electric-pole=5 steel-chest=4 inserter=0
   at +1m

@@ -2,9 +2,8 @@
 from v2
 [
   carry logistic-robot 30 in @-84,-244 --name roboport on vulcanus
-  at +20s
-  carry construction-robot 15 in @-84,-244 --name roboport on vulcanus
-  at +20s
+  at +1m
+  game --file spider.lua requests construction-robot=10 inserter=0 trash=no unit=vspider
   game --file spider.lua go -76,-226 unit=vspider
   at +3m
   game --file spider.lua go -92,-222 unit=vspider
@@ -20,7 +19,7 @@ from v2
   paste ../out/v_drillmaker.fkp @0,0 ghosts on vulcanus
   paste ../out/v_pack.fkp @0,0 ghosts on vulcanus
   paste ../out/v_f1.fkp @0,0 ghosts on vulcanus
-  at +6m
+  at +10m
   game --file ../lua/vst.lua surface=vulcanus
 ]
-end +16m
+end +25m

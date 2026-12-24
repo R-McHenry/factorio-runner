@@ -1,0 +1,53 @@
+# (goes on from p19 stopped and saved as s19a) copper cable for the big poles; research goes on to Fulgora
+from s19a
+on keepc repeat 30s when alert no-research do research planet-discovery-fulgora inserter-capacity-bonus-3 research-speed-4 landing-pad-unloading-bay productivity-module-2 speed-module-2 quality-module
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
+on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48,-40 --name steel-chest
+on robs repeat 1m when have logistic-robot >= 5 do carry logistic-robot 5 in @29,-21 --name roboport
+( [ request @33,-4 requester-chest iron-plate=60 iron-gear-wheel=60 electronic-circuit=60 steel-plate=100 pipe=60 iron-stick=100 copper-cable=60 copper-plate=40 advanced-circuit=50 stone-brick=20
+    when have big-electric-pole >= 14
+    at +20m
+    decon 32,-4,32,-4
+    decon 29,-5,31,-3
+    decon 28,-4,28,-4
+    paste out/job_solarc.fkp @0,0 ghosts
+  ]
+  [ game --file spider.lua go 70,14
+    when have big-electric-pole >= 12
+    game --file spider.lua requests clear pumpjack=8 pipe-to-ground=74 pipe=60 big-electric-pole=13 medium-electric-pole=10 construction-robot=10
+    at +5m
+    game --file lua/spider.lua
+    game --file spider.lua go 80,-13
+    at +2m
+    game --file spider.lua go 108,-13
+    at +2m
+    game --file spider.lua go 136,-13
+    at +2m
+    game --file spider.lua go 160,-13
+    at +2m
+    game --file spider.lua go 166,8
+    at +2m
+    game --file spider.lua go 166,36
+    at +2m
+    game --file spider.lua go 166,64
+    at +2m
+    game --file spider.lua go 166,92
+    at +2m
+    game --file spider.lua go 166,120
+    at +2m
+    game --file spider.lua go 166,148
+    at +2m
+    game --file spider.lua go 166,176
+    at +2m
+    game --file spider.lua go 166,204
+    at +2m
+    game --file spider.lua go 160,224
+    at +6m
+    game --file spider.lua go 182,232
+    at +5m
+    game --file spider.lua go 166,246
+    at +5m
+    game --file lua/ghosts.lua
+  ]
+)
+end +700m

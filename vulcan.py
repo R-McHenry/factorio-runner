@@ -20,6 +20,7 @@ V.poles_first = True
 g = 'v_base'; V.add(g, 'medium-electric-pole', -80, -240)
 V.add(g, 'roboport', -84, -244); V.add(g, 'roboport', -60, -246); V.add(g, 'cargo-landing-pad', -96, -246)
 for x in (-79, -78, -77, -76): V.add(g, 'storage-chest', x, -243)
+V.add(g, 'requester-chest', -81, -244, **reqs(construction_robot=20)); hand(g, -82, -244, 'E')      # robots into the port: a spider's robots do not carry their own kind
 g = 'v_lava'
 V.add(g, 'offshore-pump', -63, -225, 'E'); 
 for x in range(-79, -63): V.add(g, 'pipe', x, -226)

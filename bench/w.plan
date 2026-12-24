@@ -1,0 +1,13 @@
+# bench: only the robots
+from v2
+[
+  carry logistic-robot 30 in @-84,-244 --name roboport on vulcanus
+  at +20s
+  game --file ../lua/ports.lua surface=vulcanus
+  at +40s
+  game --file ../lua/ports.lua surface=vulcanus
+  game --file spider.lua go -76,-226 unit=vspider
+  at +2m
+  game --file ../lua/ports.lua surface=vulcanus
+]
+end +5m
