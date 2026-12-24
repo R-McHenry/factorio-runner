@@ -3,14 +3,19 @@ from base_runs
 on study repeat 1m when alert no-research do research steel-processing automation-2 engine fluid-handling electric-energy-distribution-1 oil-gathering
 on study2 repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack advanced-material-processing
 on study3 repeat 1m when alert no-research and research chemical-science-pack do research research-speed-1 battery flammables concrete advanced-oil-processing lubricant
-[ decon -50,46,-34,53
-  decon -17,-53,-9,-46
+[ paste out/iron2_poles.fkp @0,0 ghosts      # first the new poles, or the south-west port goes dark with the pits' own
+  at +1m
+  decon -50,47,-44,52
+  decon -42,47,-36,52
+  decon -17,-52,-11,-47
   decon 0,3,4,5
+  decon -26,17,-20,19
   at +2m
   paste out/iron2_poles.fkp @0,0 ghosts
   i: paste out/iron2.fkp @0,0 ghosts
   paste out/h4.fkp @0,0 ghosts
   paste out/h5.fkp @0,0 ghosts
+  paste out/rock.fkp @0,0 ghosts
   paste out/brick.fkp @0,0 ghosts
   paste out/h4e.fkp @0,0 ghosts
   paste out/h4s.fkp @0,0 ghosts
@@ -30,6 +35,11 @@ on study3 repeat 1m when alert no-research and research chemical-science-pack do
   save blue_stands
   when research oil-gathering
   o: paste out/oil_basic.fkp @0,0 ghosts
+  when made pumpjack >= 3
+  decon 21,12,24,14                        # the pumpjacks' machine goes on to tanks
+  at +30s
+  request @26,13 requester-chest iron-plate=60 steel-plate=40 iron-gear-wheel=40 electronic-circuit=40 pipe=40 stone-brick=20 assembling-machine-1=4
+  paste out/h5w_tank.fkp @0,0 ghosts
   when built o
   save oil_stands
   when made chemical-science-pack >= 30

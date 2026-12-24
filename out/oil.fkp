@@ -270,6 +270,8 @@ e +w/o__water_g16 pipe-to-ground -4,-28 E
 e +w/o__water_g17 pipe-to-ground -7,-28 W
 e +w/o__water_g18 pipe-to-ground -13,-21 S
 e +w/o__water_g19 pipe-to-ground -13,-31
+e +w/o__water_g20 pipe-to-ground -18,-28 W
+e +w/o__water_g21 pipe-to-ground -10,-28 E
 e +w/o__water_p0 pipe 19,-15 E
 e +w/o__water_p1 pipe 18,-15 E
 e +w/o__water_p2 pipe 17,-15 E
@@ -295,6 +297,7 @@ e +w/o__water_p21 pipe -10,-32 E
 e +w/o__water_p22 pipe -10,-31 E
 e +w/o__water_p23 pipe -10,-30 E
 e +w/o__water_p24 pipe -10,-29 E
+e +w/o__water_p25 pipe -19,-28 E
 e +w/o_ac_m_m chemical-plant -12,-19 recipe=sulfuric-acid
 e +w/o_feacid_m_m requester-chest -15,-17 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
 e +w/o_gas_m_m storage-tank 20,-26
