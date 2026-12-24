@@ -25,10 +25,17 @@ I can still take" on the radar wire, a Load opens only when a full load waits AN
 | 12, 13 | `s12_district.py`, `s13_power.py` | 25:50 | power (13 more coal drills, 14 boilers, the reactor's spent cells out by a hand), posts, arms block on the plate belts, the spider learns rockets |
 | 14 | `s14_north.py` | 32:47 | the northern district by train: Load steel and Load coal on one branch 460 tiles from home (854 pieces) |
 | 15 | `s15_silo.py` | 33:01 | the tee to the northern district joined (save `s15a`) |
-| 17 | `s17_order.py` | see below | from `s15a`: depot yard, laser posts, silo, platform (it calls the pieces in `s15_silo.py` and `s16_space.py`) |
+| 17 | `s17_order.py s15a` | 38:49 | depot yard, laser posts, big stands, the silo (`s17f`). It calls the pieces in `s15_silo.py` and `s16_space.py` |
+| 18 | `s18_oil.py s17f` | 41:29 | seven far wells (980%) piped 470 tiles home; both refineries now run flat out: 1,900 crude a minute instead of 430 |
+| 19 | `s19_power.py` (below) | 43:40 | builders back in their ports, solid fuel from light oil for the boilers, **coal by train** (`Drop coal` and `Fuel` on one track) |
+| 20 | `s20_ship.py live starter` | 46:51 | landing pad, starter pack, first rocket: the platform "Ring" is in orbit; 50 foundations followed (`s17h0`, about 47:00) |
+
+Stage 19 is a chain of small steps, each `python s19_power.py SAVE STEP`: `s18d split`, `s19a solid`, `s19b staff`, `live parts`, `s19c coal`
+(from there it goes back to the save `s19c`, on purpose), then `_r.py`'s one-off repair of the fuel chest (now in the drawing), save `s20a`, `live shop` (two more
+quads out of two requester chests that did nothing), `live iron`.
 
 Stages 15 and 16 were first played in another order (silo at 36:34, a platform's hub in orbit at 37:59, 50 foundations sent up at 38:22) and that
-branch was given up: the guns had run dry and home fell. The game that counts goes `s15a` -> `s17a` ... `s17h`.
+branch was given up: the guns had run dry and home fell. The game that counts goes `s15a` -> `s17a` ... `s17f` -> `s18a` ... `s18d` -> `s19a` ... `s19f` -> `s20a` -> `s17g`, `s17h0` ...
 
 ## Works on a free bench (scratch copy of the same map, `.game/scout`, items free)
 - `lab/bench.sh`: two items, two Loads, two Drops, three trains; both Drops filled to exactly two trainloads, then all trains went home.
@@ -48,6 +55,13 @@ branch was given up: the guns had run dry and home fell. The game that counts go
   stub: rails, signals and four names, no power, no guns. Rule: depots >= trains less one.
 - **A tee whose way out is shorter than a train** must end in a chain signal, not a rail signal (`tee(short_exit=True)`): a train that waited there
   stood across the junction and stopped both lanes for twenty minutes.
+- **One track, two stops: `Drop coal` and `Fuel`** (`coal_drop` in `s19_power.py`). The coal train feeds the fuel stop, the smelters and the boilers from one bay; it
+  took the place of the old fuel stop and needs no rail of its own. Three rules, each learnt from a standstill in the real game (44:08 to 45:00):
+  1. the locomotives need a chest of their own that no belt drains, or an empty one waits at `Fuel` for coal while the coal waits behind it;
+  2. no unloading hand may reach a locomotive at *either* stop: a hand that picks from the track takes the fuel out of a locomotive as gladly as coal out of a wagon;
+  3. seed that chest by robot before the first train comes.
+- **A Load nobody asks from is not proof that it works.** `Load coal` stood ten hours with its mine unconnected (27 belts missing between the drills); its `Load` only
+  stayed shut, which looks just like "nobody wants coal". Look into the chests when a station is opened.
 
 ## How to play it again
 `python -m fk sim start --kickoff --folder .game/main`, then in `challenge/`: `python make_plant.py`, then `s0` to `s6` in order (each
@@ -94,3 +108,12 @@ Nothing is created. Nothing is drawn on ground that has not been seen: the spide
 - The reactor stopped at 50 spent cells: they need a hand and a chest. Steam from coal dies in a spiral when the drills on the coal slow down.
 - Two goods in one requester chest need a filter on every hand that empties it (coal jammed the acid plant for ten hours).
 - Oil with advanced processing needs cracking for light oil too, or the refineries stop when its tank is full.
+
+### Hours 41 to 48
+- **Power went out three times for want of coal, not of boilers** (41:52, 42:29, 44:15). 13 MW of boilers stood on a seam with 9 of 23 drills left; lasers and radars take 6 MW
+  standing still. What helped: solid fuel on the other lane of the boilers' belt, then coal by train on both halves of the coal main.
+- **The house had one builder in the air** while 17 lay in the bench's chest and ten rode in the spider: nothing drawn was built for an hour. `defence.staff` now carries what comes
+  off the bench into the ports. A script that switches a hand off must switch it on again even when it is killed.
+- **What the spider carries counts as stock.** The network said 29 pipes, all in its trunk, so the bench made none and thirteen gaps stayed open.
+- The far wells hang on one line of big poles: one pole gone (189,138) stops seven jacks. Eight guns stand there now.
+- The eastern iron mine fell at about 45:10 with 1,300 rockets in store. An hour later there was not a plate made.

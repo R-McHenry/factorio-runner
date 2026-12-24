@@ -17,3 +17,6 @@
   gather, what was lost since the last look. I wrote `lab/*.lua` for these; they saved the run several times and would fit a `fk look --raid`.
 - `have()`-like counts include what robots are already carrying to somewhere else; a wait on "stock >= n" can pass while nothing can be delivered.
 
+
+- `W.carry(..., "in")` returns no finding when the item reaches the entity and is then taken out again by an inserter; that is right, but a line saying "delivered" on the next `see` would have saved half an hour.
+- `lay` refuses `inserter` where a `fast-inserter` stands (4 of a quad's hands) though the drawing would be met by either; an option "or better" would help when a workshop is laid over its remains.
