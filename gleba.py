@@ -55,17 +55,20 @@ def works():
     l.save(); le.save()
 def guard():
     l=L("gleba_guard")
-    for x,y in ((-66,-322),(-52,-326),(-36,-326),(-20,-312),(-16,-296),(-30,-284),(-66,-300),(-66,-284),(-50,-280),(-82,-392),(-66,-394),(-84,-376),(-82,-364),(-56,-388),(-54,-364),(-70,-350),(-72,-364),(-60,-367),(-72,-357),(-24,-250),(-2,-256),(2,-236),(-18,-230)): l.add("gun-turret",x,y,"N")
+    for x,y in ((-66,-322),(-52,-326),(-36,-326),(-20,-312),(-16,-296),(-30,-284),(-66,-300),(-66,-284),(-50,-280),(-70,-312),(-70,-306),(-70,-294),(-60,-326),(-44,-326)): l.add("gun-turret",x,y,"N")
+    l.raw()
+def guard2():
+    """laid when the nests are gone: round the towers and the far ports"""
+    l=L("gleba_guard2")
+    for x,y in ((-82,-392),(-66,-394),(-84,-376),(-82,-364),(-56,-388),(-54,-364),(-72,-357),(-24,-250),(-2,-256),(2,-236),(-18,-230),(-72,-340),(-52,-344)): l.add("gun-turret",x,y,"N")
     l.raw()
 def nest():
-    """the fort that takes the nest at (-102.5,-360.7),(-97,-354) for its eggs; iron chests, filled by lua/fort.lua before the turrets stand"""
-    a=L("gleba_nest_a"); b=L("gleba_nest_b")
-    for x,y in ((-66,-343),(-73,-347),(-79,-351)): a.pole(x,y)
-    for x,y in ((-85,-360),(-85,-351)):
-        a.add("iron-chest",x,y); a.pole(x+1,y+1)
-        for dx,dy,d in ((1,0,"W"),(-1,0,"E"),(0,1,"N"),(0,-1,"S")): a.hand(x+dx,y+dy,d)
-        for dx,dy in ((3,0),(-2,0),(0,-2),(0,3)): b.add("gun-turret",x+dx,y+dy,"N")
-    a.save(); b.raw()
+    """two strikes: fourteen turrets set by the spidertron's own robots some fifteen cells from a nest and loaded at once from its trunk; taken up again after"""
+    for n,xs,ys in (("gleba_strike2",(-101,-98),range(-274,-249,4)),("gleba_strike1",(-88,-85),range(-372,-347,4))):
+        l=L(n)
+        for x in xs:
+            for y in ys: l.add("gun-turret",x,y,"N")
+        l.raw()
 def silo():
     l=L("gleba_silo"); x,y=-25,-302; l.add("rocket-silo",x,y,"N",recipe="rocket-part")
     for i,(n,k) in enumerate((("processing-unit",50),("low-density-structure",50),("rocket-fuel",50))): req(l,x-1+i,y+6,{n:k}); hand(l,x-1+i,y+5,"S")
@@ -75,5 +78,5 @@ BX=262
 if __name__=="__main__":
     import shutil
     for f in (PF,WF): shutil.copy(f,f+".keep")
-    fresh(); camp(); far(); towers(); works(); guard(); nest(); silo()
+    fresh(); camp(); far(); towers(); works(); guard(); guard2(); nest(); silo()
     for f in (PF,WF): os.replace(f+".keep",f)

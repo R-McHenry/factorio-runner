@@ -1,0 +1,2 @@
+fkp 3 mk_landfill_650
+e mk_landfill_650/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":650,"first_signal":{"name":"landfill","type":"item"}}'
