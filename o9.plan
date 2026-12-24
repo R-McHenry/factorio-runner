@@ -1,0 +1,21 @@
+# O9: the eastern iron line (16 drills, 450 belts) and the sun field; ship hull goes on
+from o8now
+paste out/guard2.fkp @0,0 ghosts
+paste out/full1.fkp @0,0 ghosts
+[ game --file lua/arm.lua x firearm-magazine=10 below=5
+  at +1m
+  game --file lua/arm.lua x firearm-magazine=10 below=5
+  at +2m
+  game --file out/ship_floor.lua name=ship
+  paste out/ship1.fkp @0,0 ghosts on platform-2
+  game --file lua/ask.lua name=ship firearm-magazine:900 electric-furnace:2 transport-belt:30 inserter:20 medium-electric-pole:10 gun-turret:5 space-platform-foundation:60
+  at +30m
+  paste out/ship.fkp @0,0 ghosts on platform-2
+]
+on again repeat 30m when time > 1m do paste out/full1.fkp @0,0 ghosts
+on guard repeat 30m when time > 1m do paste out/guard2.fkp @0,0 ghosts
+on saver repeat 30m when time > 1m do save o9now
+on tour repeat 10m when time > 1m do game --file lua/arm.lua x firearm-magazine=10 below=5
+on keep repeat 1m when alert no-research do research planet-discovery-fulgora logistic-system physical-projectile-damage-5 weapon-shooting-speed-5
+on keep2 repeat 1m when alert no-research do research research-speed-1 research-speed-2 mining-productivity-2 railway productivity-module advanced-material-processing-2 production-science-pack utility-science-pack
+end +1200m

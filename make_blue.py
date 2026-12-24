@@ -13,7 +13,7 @@ for x in (-48, -41, -34, -27, -20, -13): B.pole(x, 88)
 for x in (-34, -27, -20, -13): B.pole(x, BU - 2)
 B.pole(-6, 88)
 TURN = (-29, -25, -22, -18, -15)      # here blue's own ore is dug out and the core's drills next door stand idle: those five turn round and feed blue
-FE, CU, OF, OC = 230, 170, 110, 120      # one lane takes what the outside puts down: keep it under three quarters full
+FE, CU, OF, OC = 230, 170, 180, 200 # one lane takes what the outside puts down: keep it under three quarters full
 blo = ((0, BL), E, S)
 for x in (-48, -41, -34, -27, -20, -13): B.pole(x, BL + 3)
 for a in (-34, -27, -20, -13):
@@ -33,7 +33,7 @@ f3(bwo, 77, "iron-plate", "steel-plate", 80); [B.furnace(bwo, u, "iron-plate", "
 for u in (-53, -51, -47, -45, -43): B.furnace(((0, BL), E, N), u, "iron-plate", "steel-plate", 80, name="steel-furnace", kind="fast-inserter", over=330)      # five more on the inside of the bottom run
 for p in (49, 56, 63): f3(beo, p, "copper-ore", "copper-plate", CU)
 B.furnace(beo, 45, "stone", "stone-brick", 36, name="steel-furnace")
-CABLE, CIRC, GEAR = 260, 230, 80
+CABLE, CIRC, GEAR = 210, 190, 80
 def outer(u, rec, lim, n, fast=False, **k): B.asm(bwo, u, rec, limit=lim, tag=f"{rec}{n}", second=True, kind="fast-inserter" if fast else "inserter", **k)
 outer(68, "iron-gear-wheel", GEAR, 1, True); outer(65, "pipe", 40, 1, True); outer(61, "iron-gear-wheel", GEAR, 2, True); outer(58, "iron-gear-wheel", GEAR, 3, True)
 for i, u in enumerate((54, 51, 47, 44, 40, 37)): outer(u, "engine-unit", 40, i + 1)

@@ -1,0 +1,5 @@
+-- fuel cells: in the reactor, on the way, in every chest and the robots' stock; and what the power is made of
+local s = game.surfaces.nauvis local n = 0
+for _, r in pairs(s.find_entities_filtered{name = "nuclear-reactor"}) do rcon.print("reactor " .. r.temperature .. " burning " .. tostring(r.burner.currently_burning and r.burner.currently_burning.name) .. " left " .. r.burner.remaining_burning_fuel / 8e9 .. " fuel " .. r.get_fuel_inventory().get_item_count() .. " spent " .. r.get_burnt_result_inventory().get_item_count()) end
+for _, e in pairs(s.find_entities_filtered{type = {"container", "logistic-container", "inserter", "construction-robot"}}) do local c = 0 if e.type == "inserter" then if e.held_stack.valid_for_read and e.held_stack.name == "uranium-fuel-cell" then c = e.held_stack.count end else c = e.get_item_count("uranium-fuel-cell") end if c > 0 then rcon.print(e.name .. " " .. e.position.x .. "," .. e.position.y .. ": " .. c) end end
+for _, e in pairs(s.find_entities_filtered{type = "inserter", position = {-12, -14}, radius = 9}) do rcon.print("hand " .. e.name .. " " .. e.position.x .. "," .. e.position.y .. " status " .. e.status) end
