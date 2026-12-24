@@ -8,12 +8,22 @@ def rules2(coal=5, rf=2, fuel="Coal mine"):
     return lua(f"""local k=0 for _,t in pairs(game.train_manager.get_trains{{}}) do local s=t.get_schedule() if s.group then for i=s.interrupt_count,1,-1 do s.remove_interrupt(i) end
       s.add_interrupt{{name='fuel',inside_interrupt=false,conditions={{{C('coal', coal)},{C('rocket-fuel', rf)}}},targets={{{{station='{fuel}',wait_conditions={{{{type='time',compare_type='or',ticks=1200}}}}}}}}}}
       s.add_interrupt{{name='wait',inside_interrupt=false,conditions={{{{type='destination_full_or_no_path',compare_type='or'}}}},targets={{{{station='Depot',wait_conditions={{{{type='time',compare_type='or',ticks=300}}}}}}}}}} k=k+1 end end P('rules on',k)""")
-def fuel_up(n=20, low=8):
-    """robots bring rocket fuel to every engine that stands still and holds fewer than `low`; call it now and then"""
-    return lua(f"""local k,z=0,0 for _,e in pairs(S.find_entities_filtered{{name='locomotive',force=F}}) do local i=e.get_fuel_inventory() local c=i.get_item_count('rocket-fuel') if c<{low} then z=z+1 end
-      for _,q in pairs(S.find_entities_filtered{{name='item-request-proxy',position=e.position,radius=3}}) do if q.proxy_target==e then q.destroy() end end
-      if c<{low} and e.train.speed==0 and S.find_logistic_network_by_position(e.position,F) then local slot for j=1,#i do if not slot and (not i[j].valid_for_read or i[j].name=='rocket-fuel') then slot=j-1 end end
-        if slot then S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{{id={{name='rocket-fuel'}},items={{in_inventory={{{{inventory=defines.inventory.fuel,stack=slot,count=math.min({n},10)-c}}}}}}}}}}}} k=k+1 end end end P('engines low',z,'asking',k)""")
+def fuel_up(item="rocket-fuel", n=10, low=5, everywhere=False):
+    """robots bring fuel to every engine that stands still in their reach and holds fewer than `low` pieces of it (any fuel counts when coal is brought); returns those out of reach"""
+    L = jl(f"""R={{}} for _,e in pairs(S.find_entities_filtered{{name='locomotive',force=F}}) do local i=e.get_fuel_inventory() local c=i.get_item_count('{item}') local all=i.get_item_count()
+      if c<{low} and ('{item}'~='coal' or all<{low}) then
+        if e.train.speed==0 then for _,q in pairs(S.find_entities_filtered{{name='item-request-proxy',position=e.position,radius=3}}) do if q.proxy_target==e then q.destroy() end end
+          local slot for j=1,#i do if not slot and (not i[j].valid_for_read or i[j].name=='{item}') then slot=j-1 end end
+          if slot then S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{{id={{name='{item}'}},items={{in_inventory={{{{inventory=defines.inventory.fuel,stack=slot,count={n}-c}}}}}}}}}}}} end end
+        R[#R+1]={{math.floor(e.position.x),math.floor(e.position.y),all,S.find_logistic_network_by_position(e.position,F)~=nil}} end end""") or []
+    print("  engines short of", item, len(L)); return [l for l in L if not l[3]]
+def norules():
+    """only the depot rule; fuel is brought by robots"""
+    return lua(f"""local k=0 for _,t in pairs(game.train_manager.get_trains{{}}) do local s=t.get_schedule() if s.group then for i=s.interrupt_count,1,-1 do s.remove_interrupt(i) end
+      s.add_interrupt{{name='wait',inside_interrupt=false,conditions={{{{type='destination_full_or_no_path',compare_type='or'}}}},targets={{{{station='Depot',wait_conditions={{{{type='time',compare_type='or',ticks=300}}}}}}}}}} k=k+1 end end P('rules on',k)""")
+def unjam(station="Coal mine"):
+    """sends trains off that sit at, or wait for, a stop an interrupt gave them: the extra record goes, the round goes on"""
+    return lua(f"local k=0 for _,t in pairs(game.train_manager.get_trains{{}}) do local s=t.get_schedule() local rs=s.get_records() local r=rs[s.current] if r and r.temporary and r.station=='{station}' then local i=s.current s.remove_record({{schedule_index=i}}) local n=#s.get_records() s.go_to_station(math.min(i,n)) k=k+1 end end P('sent on',k)")
 def crude_north():
     """pumps at the Oil works platform in place of four iron slots, and a pipe up to the crude line of the home refineries"""
     p = Plan("crude north")
