@@ -21,7 +21,7 @@ class S:
             for b in (0, 3): s.e("gun-turret", x + a, y + b)
     def write(s): open(f"out/{s.name}.fkp", "w").write("\n".join(s.L) + "\n"); print(s.name, s.n)
 b = S("wcu_bridge"); b.belt([(-59, 81), (-59, 68), (-60, 68), (-60, 59)]); b.e("underground-belt", -60, 59, "N ug=in"); b.e("underground-belt", -60, 57, "N ug=out")          # under the end of the old fuel line
-b.belt([(-60, 56), (-60, 29), (-56, 29)]); b.write()
+b.belt([(-60, 56), (-60, 29), (-50, 29)]); b.write()
 a = S("wcu_a"); a.belt([(-325, 130), (-175, 130), (-175, 82), (-162, 82)])
 for x, y in ((-172, 84), (-172, 104), (-178, 132), (-207, 133), (-236, 133), (-263, 133), (-291, 133), (-313, 133)):
     if not a.last: a.pole(-163, 83, "medium-electric-pole"); a.pole(-167, 84, "medium-electric-pole")          # the old line's last pole is 9.5 from the first big one

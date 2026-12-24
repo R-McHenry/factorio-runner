@@ -1,0 +1,12 @@
+fkp 3 wn_base
+e w/medi0 medium-electric-pole -50,30
+e w/big-1 big-electric-pole -53,27
+w 2 copper w/medi0 w/big-1
+e w/big-2 big-electric-pole -62,7
+w 3 copper w/big-1 w/big-2
+e w/medi3 medium-electric-pole -64,8
+w 4 copper w/big-2 w/medi3
+e w/robo4 roboport -64,4
+e w/requ5 requester-chest -62,10 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"firearm-magazine","count":400,"comparator":"=","quality":"normal"},{"index":2,"name":"gun-turret","count":24,"comparator":"=","quality":"normal"}]}]}'
+e w/fast6 fast-inserter -63,10 E
+e w/stor7 storage-chest -64,10
