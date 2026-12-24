@@ -1,0 +1,189 @@
+fkp 3 flat
+cover w
+w 0 copper +w/kit__stands_p0 +w/kit__stands_p2
+w 0 copper +w/kit__stands_p0 +w/open__power_p8
+w 0 copper +w/kit__stands_p1 +w/kit__stands_p3
+w 0 copper +w/kit__stands_p1 +w/kit__stands_p4
+w 0 copper +w/kit__stands_p1 +w/open__power_p21
+w 0 copper +w/kit__stands_p2 +w/kit__stands_p3
+w 0 copper +w/kit__stands_p2 +w/kit__stands_p5
+w 0 copper +w/kit__stands_p3 +w/kit__stands_p6
+w 0 copper +w/kit__stands_p4 +w/kit__stands_p6
+w 0 copper +w/kit__stands_p5 +w/kit__stands_p6
+w 0 copper +w/open__power_p0 +w/open__power_p5
+w 0 copper +w/open__power_p0 +w/open__power_p15
+w 0 copper +w/open__power_p1 +w/open__power_p2
+w 0 copper +w/open__power_p1 +w/open__power_p18
+w 0 copper +w/open__power_p3 +w/open__power_p12
+w 0 copper +w/open__power_p4 +w/open__power_p14
+w 0 copper +w/open__power_p5 +w/open__power_p8
+w 0 copper +w/open__power_p6 +w/open__power_p15
+w 0 copper +w/open__power_p6 +w/open__power_p17
+w 0 copper +w/open__power_p7 +w/open__power_p16
+w 0 copper +w/open__power_p7 +w/open__power_p22
+w 0 copper +w/open__power_p8 +w/open_kit__stands_p0
+w 0 copper +w/open__power_p9 +w/open__power_p17
+w 0 copper +w/open__power_p9 +w/open__power_p19
+w 0 copper +w/open__power_p10 +w/open__power_p13
+w 0 copper +w/open__power_p10 +w/open__power_p16
+w 0 copper +w/open__power_p11 +w/open__power_p14
+w 0 copper +w/open__power_p12 +w/open__power_p13
+w 0 copper +w/open__power_p14 +w/open__power_p20
+w 0 copper +w/open__power_p15 +w/open__power_p22
+w 0 copper +w/open__power_p18 +w/open__power_p19
+w 0 copper +w/open__power_p20 +w/open__power_p21
+w 0 copper +w/open__power_p21 +w/open_kit__stands_p1
+w plant/temp red +w/op_plant_c_feed +w/op_plant_reactor_m_m
+e +w/coal_0 burner-mining-drill -30,-12 S
+e +w/coal_1 storage-chest -29,-10
+e +w/coal_2 inserter -28,-10 W
+e +w/coal_3 burner-mining-drill -26,-9
+e +w/coal_4 storage-chest -27,-11
+e +w/coal_5 inserter -28,-11 E
+e +w/cu1_0 requester-chest -14,-43 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
+e +w/cu1_1 inserter -15,-43 E
+e +w/cu1_2 inserter -13,-43 W
+e +w/cu1_3 inserter -14,-42
+e +w/cu1_4 transport-belt -14,-41 S
+e +w/cu1_5 inserter -15,-41 E
+e +w/cu1_6 inserter -13,-41 W
+e +w/cu1_7 burner-mining-drill -17,-44 S
+e +w/cu1_8 stone-furnace -16,-41
+e +w/cu1_9 burner-mining-drill -12,-44 S
+e +w/cu1_10 stone-furnace -11,-41
+e +w/cu1_11 inserter -16,-40
+e +w/cu1_12 storage-chest -16,-39
+e +w/cu1_13 inserter -12,-40
+e +w/cu1_14 storage-chest -12,-39
+e +w/fe1_0 requester-chest -39,41 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
+e +w/fe1_1 inserter -40,41 E
+e +w/fe1_2 inserter -38,41 W
+e +w/fe1_3 inserter -39,42
+e +w/fe1_4 transport-belt -39,43 S
+e +w/fe1_5 inserter -40,43 E
+e +w/fe1_6 inserter -38,43 W
+e +w/fe1_7 burner-mining-drill -42,40 S
+e +w/fe1_8 stone-furnace -41,43
+e +w/fe1_9 burner-mining-drill -37,40 S
+e +w/fe1_10 stone-furnace -36,43
+e +w/fe1_11 inserter -41,44
+e +w/fe1_12 storage-chest -41,45
+e +w/fe1_13 inserter -37,44
+e +w/fe1_14 storage-chest -37,45
+e +w/fe2_0 requester-chest -39,48 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
+e +w/fe2_1 inserter -40,48 E
+e +w/fe2_2 inserter -38,48 W
+e +w/fe2_3 inserter -39,49
+e +w/fe2_4 transport-belt -39,50 S
+e +w/fe2_5 inserter -40,50 E
+e +w/fe2_6 inserter -38,50 W
+e +w/fe2_7 burner-mining-drill -42,47 S
+e +w/fe2_8 stone-furnace -41,50
+e +w/fe2_9 burner-mining-drill -37,47 S
+e +w/fe2_10 stone-furnace -36,50
+e +w/fe2_11 inserter -41,51
+e +w/fe2_12 storage-chest -41,52
+e +w/fe2_13 inserter -37,51
+e +w/fe2_14 storage-chest -37,52
+e +w/h1_0 requester-chest -7,7 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":60},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":40},{"index":3,"name":"copper-cable","quality":"normal","comparator":"=","count":60},{"index":4,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":30},{"index":5,"name":"electronic-circuit","quality":"normal","comparator":"=","count":30},{"index":6,"name":"transport-belt","quality":"normal","comparator":"=","count":4}]}]}'
+e +w/h1_1 passive-provider-chest -4,10
+e +w/h1_2 passive-provider-chest -10,4
+e +w/h1e_gear_0 inserter -6,7 W
+e +w/h1e_gear_1 assembling-machine-1 -4,7 recipe=iron-gear-wheel
+e +w/h1e_gear_2 inserter -4,9 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-gear-wheel"},"comparator":"<","constant":110}'
+e +w/h1s_0 inserter -7,8
+e +w/h1s_1 assembling-machine-1 -7,10 recipe=copper-cable
+e +w/h1s_2 inserter -5,10 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-cable"},"comparator":"<","constant":100}'
+e +w/h1w_0 inserter -8,7 E
+e +w/h1w_1 assembling-machine-1 -10,7 recipe=electronic-circuit
+e +w/h1w_2 inserter -10,5 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":60}'
+e +w/kit__stands_p0 medium-electric-pole 8,11
+e +w/kit__stands_p1 medium-electric-pole 21,13
+e +w/kit__stands_p2 medium-electric-pole 10,14
+e +w/kit__stands_p3 medium-electric-pole 14,14
+e +w/kit__stands_p4 medium-electric-pole 21,17
+e +w/kit__stands_p5 medium-electric-pole 10,18
+e +w/kit__stands_p6 medium-electric-pole 14,18
+e +w/kit__stands_r0 roboport 8,8
+e +w/kit__stands_s0 solar-panel 8,15
+e +w/kit__stands_s1 solar-panel 12,15
+e +w/kit__stands_s2 solar-panel 16,15
+e +w/kit__stands_s3 solar-panel 8,19
+e +w/kit__stands_s4 solar-panel 12,19
+e +w/kit__stands_s5 solar-panel 16,19
+e +w/kitb___2_8_storage_chest storage-chest 2,8 request_filters='{"sections":[{"index":1}]}'
+e +w/kitb___2_9_storage_chest storage-chest 2,9 request_filters='{"sections":[{"index":1}]}'
+e +w/kitb___3_8_storage_chest storage-chest 3,8 request_filters='{"sections":[{"index":1}]}'
+e +w/kitb___3_9_storage_chest storage-chest 3,9 request_filters='{"sections":[{"index":1}]}'
+e +w/kitb___4_8_storage_chest storage-chest 4,8 request_filters='{"sections":[{"index":1}]}'
+e +w/kitb___4_9_storage_chest storage-chest 4,9 request_filters='{"sections":[{"index":1}]}'
+e +w/kitb___21_15_accumulator accumulator 21,15
+e +w/kitb___21_19_accumulator accumulator 21,19
+e +w/lab1_0 requester-chest 4,4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e +w/lab1_1 inserter 3,4 E
+e +w/lab1_2 lab 1,4
+e +w/op__water_p0 pipe 40,-10
+e +w/op__water_p1 pipe 41,-10
+e +w/op__water_p2 pipe 42,-10
+e +w/op__water_p3 pipe 43,-10
+e +w/op__water_p4 pipe 44,-10
+e +w/op__water_p5 pipe 45,-10
+e +w/op__water_p6 pipe 46,-10
+e +w/op__water_p7 pipe 47,-10
+e +w/op__water_p8 pipe 48,-10
+e +w/op__water_p9 pipe 49,-10
+e +w/op__water_p10 pipe 49,-11
+e +w/op__water_p11 pipe 49,-12
+e +w/op__water_p12 pipe 50,-12
+e +w/op_plant_c_3 heat-pipe 34,-13
+e +w/op_plant_c_4 heat-pipe 34,-12
+e +w/op_plant_c_5 heat-pipe 34,-11
+e +w/op_plant_c_6 heat-pipe 35,-11
+e +w/op_plant_c_7 heat-pipe 36,-11
+e +w/op_plant_c_8 heat-pipe 37,-11
+e +w/op_plant_c_9 heat-pipe 38,-13
+e +w/op_plant_c_10 heat-pipe 38,-12
+e +w/op_plant_c_11 heat-pipe 38,-11
+e +w/op_plant_c_12 pipe 36,-10
+e +w/op_plant_c_feed inserter 33,-16 W circuit_condition='{"comparator":"<","constant":650,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true
+e +w/op_plant_c_req requester-chest 32,-16 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"uranium-fuel-cell","quality":"normal"}],"index":1}]}'
+e +w/op_plant_e1_m_m steam-turbine 38,-6 S
+e +w/op_plant_e2_m_m steam-turbine 38,-1 S
+e +w/op_plant_east_m_m heat-exchanger 38,-10 S
+e +w/op_plant_reactor_m_m nuclear-reactor 36,-16 fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
+e +w/op_plant_w1_m_m steam-turbine 34,-6 S
+e +w/op_plant_w2_m_m steam-turbine 34,-1 S
+e +w/op_plant_west_m_m heat-exchanger 34,-10 S
+e +w/op_pump_m_m offshore-pump 51,-12 E
+e +w/open__power_p0 medium-electric-pole -8,8 power=0
+e +w/open__power_p1 medium-electric-pole -38,42 power=0
+e +w/open__power_p2 medium-electric-pole -38,49 power=0
+e +w/open__power_p3 medium-electric-pole -13,-40 power=0
+e +w/open__power_p4 medium-electric-pole 36,-1 power=0
+e +w/open__power_p5 medium-electric-pole -2,8 power=0
+e +w/open__power_p6 medium-electric-pole -21,14 power=0
+e +w/open__power_p7 medium-electric-pole -25,-8 power=0
+e +w/open__power_p8 medium-electric-pole 0,7 power=0
+e +w/open__power_p9 medium-electric-pole -24,24 power=0
+e +w/open__power_p10 medium-electric-pole -24,-17 power=0
+e +w/open__power_p11 medium-electric-pole 30,-13 power=0
+e +w/open__power_p12 medium-electric-pole -15,-32 power=0
+e +w/open__power_p13 medium-electric-pole -20,-25 power=0
+e +w/open__power_p14 medium-electric-pole 32,-9 power=0
+e +w/open__power_p15 medium-electric-pole -16,7 power=0
+e +w/open__power_p16 medium-electric-pole -25,-17 power=0
+e +w/open__power_p17 medium-electric-pole -24,15 power=0
+e +w/open__power_p18 medium-electric-pole -34,34 power=0
+e +w/open__power_p19 medium-electric-pole -32,26 power=0
+e +w/open__power_p20 medium-electric-pole 25,-4 power=0
+e +w/open__power_p21 medium-electric-pole 21,4 power=0
+e +w/open__power_p22 medium-electric-pole -20,-1 power=0
+e +w/ports_0 roboport -28,29
+e +w/ports_1 roboport -28,-21
+e +w/stone_0 requester-chest -23,17 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":5}]}]}'
+e +w/stone_1 inserter -24,17 E
+e +w/stone_2 burner-mining-drill -26,17 S
+e +w/stone_3 storage-chest -25,19
+e +w/stone_4 inserter -22,17 W
+e +w/stone_5 burner-mining-drill -21,17 S
+e +w/stone_6 storage-chest -20,19

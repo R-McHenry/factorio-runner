@@ -1,0 +1,9 @@
+fkp 3 flat
+cover w
+e +w/stone_0 requester-chest -23,17 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":5}]}]}'
+e +w/stone_1 inserter -24,17 E
+e +w/stone_2 burner-mining-drill -26,17 S
+e +w/stone_3 storage-chest -25,19
+e +w/stone_4 inserter -22,17 W
+e +w/stone_5 burner-mining-drill -21,17 S
+e +w/stone_6 storage-chest -20,19

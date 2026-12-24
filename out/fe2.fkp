@@ -1,0 +1,17 @@
+fkp 3 flat
+cover w
+e +w/fe2_0 requester-chest -39,48 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
+e +w/fe2_1 inserter -40,48 E
+e +w/fe2_2 inserter -38,48 W
+e +w/fe2_3 inserter -39,49
+e +w/fe2_4 transport-belt -39,50 S
+e +w/fe2_5 inserter -40,50 E
+e +w/fe2_6 inserter -38,50 W
+e +w/fe2_7 burner-mining-drill -42,47 S
+e +w/fe2_8 stone-furnace -41,50
+e +w/fe2_9 burner-mining-drill -37,47 S
+e +w/fe2_10 stone-furnace -36,50
+e +w/fe2_11 inserter -41,51
+e +w/fe2_12 storage-chest -41,52
+e +w/fe2_13 inserter -37,51
+e +w/fe2_14 storage-chest -37,52

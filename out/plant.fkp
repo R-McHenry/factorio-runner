@@ -1,0 +1,36 @@
+fkp 3 flat
+cover w
+w plant/temp red +w/op_plant_c_feed +w/op_plant_reactor_m_m
+e +w/op__water_p0 pipe 40,-10
+e +w/op__water_p1 pipe 41,-10
+e +w/op__water_p2 pipe 42,-10
+e +w/op__water_p3 pipe 43,-10
+e +w/op__water_p4 pipe 44,-10
+e +w/op__water_p5 pipe 45,-10
+e +w/op__water_p6 pipe 46,-10
+e +w/op__water_p7 pipe 47,-10
+e +w/op__water_p8 pipe 48,-10
+e +w/op__water_p9 pipe 49,-10
+e +w/op__water_p10 pipe 49,-11
+e +w/op__water_p11 pipe 49,-12
+e +w/op__water_p12 pipe 50,-12
+e +w/op_plant_c_3 heat-pipe 34,-13
+e +w/op_plant_c_4 heat-pipe 34,-12
+e +w/op_plant_c_5 heat-pipe 34,-11
+e +w/op_plant_c_6 heat-pipe 35,-11
+e +w/op_plant_c_7 heat-pipe 36,-11
+e +w/op_plant_c_8 heat-pipe 37,-11
+e +w/op_plant_c_9 heat-pipe 38,-13
+e +w/op_plant_c_10 heat-pipe 38,-12
+e +w/op_plant_c_11 heat-pipe 38,-11
+e +w/op_plant_c_12 pipe 36,-10
+e +w/op_plant_c_feed inserter 33,-16 W circuit_condition='{"comparator":"<","constant":650,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true
+e +w/op_plant_c_req requester-chest 32,-16 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"uranium-fuel-cell","quality":"normal"}],"index":1}]}'
+e +w/op_plant_e1_m_m steam-turbine 38,-6 S
+e +w/op_plant_e2_m_m steam-turbine 38,-1 S
+e +w/op_plant_east_m_m heat-exchanger 38,-10 S
+e +w/op_plant_reactor_m_m nuclear-reactor 36,-16 fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
+e +w/op_plant_w1_m_m steam-turbine 34,-6 S
+e +w/op_plant_w2_m_m steam-turbine 34,-1 S
+e +w/op_plant_west_m_m heat-exchanger 34,-10 S
+e +w/op_pump_m_m offshore-pump 51,-12 E

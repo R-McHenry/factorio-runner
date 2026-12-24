@@ -1,0 +1,17 @@
+fkp 3 flat
+cover w
+e +w/cu1_0 requester-chest -14,-43 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
+e +w/cu1_1 inserter -15,-43 E
+e +w/cu1_2 inserter -13,-43 W
+e +w/cu1_3 inserter -14,-42
+e +w/cu1_4 transport-belt -14,-41 S
+e +w/cu1_5 inserter -15,-41 E
+e +w/cu1_6 inserter -13,-41 W
+e +w/cu1_7 burner-mining-drill -17,-44 S
+e +w/cu1_8 stone-furnace -16,-41
+e +w/cu1_9 burner-mining-drill -12,-44 S
+e +w/cu1_10 stone-furnace -11,-41
+e +w/cu1_11 inserter -16,-40
+e +w/cu1_12 storage-chest -16,-39
+e +w/cu1_13 inserter -12,-40
+e +w/cu1_14 storage-chest -12,-39

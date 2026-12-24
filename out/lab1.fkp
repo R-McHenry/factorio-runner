@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/lab1_0 requester-chest 4,4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e +w/lab1_1 inserter 3,4 E
+e +w/lab1_2 lab 1,4

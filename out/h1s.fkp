@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/h1s_0 inserter -7,8
+e +w/h1s_1 assembling-machine-1 -7,10 recipe=copper-cable
+e +w/h1s_2 inserter -5,10 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-cable"},"comparator":"<","constant":100}'

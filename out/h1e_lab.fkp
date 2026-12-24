@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/h1e_lab_0 inserter -6,7 W
+e +w/h1e_lab_1 assembling-machine-1 -4,7 recipe=lab
+e +w/h1e_lab_2 inserter -4,9 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lab"},"comparator":"<","constant":1}'

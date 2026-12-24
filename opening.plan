@@ -1,0 +1,40 @@
+# Stage 1. The kit alone: reactor, pits, one hub whose three machines change their work, the first lab.
+from start
+paste out/open_poles.fkp @0,0 ghosts
+[ heat: paste out/plant.fkp @0,0 ghosts
+  when built heat
+  at +5m                                   # warm: the six solar panels do not carry two more roboports
+  legs: paste out/ports.fkp @0,0 ghosts
+  when built legs
+  paste out/coal.fkp @0,0 ghosts
+  paste out/fe1.fkp @0,0 ghosts
+  paste out/fe2.fkp @0,0 ghosts
+  paste out/cu1.fkp @0,0 ghosts
+  paste out/stone.fkp @0,0 ghosts
+]
+[ c: paste out/coal.fkp @0,0 ghosts
+  when built c
+  carry coal 5 in @-30,-12 --name burner-mining-drill
+  carry coal 5 in @-26,-9 --name burner-mining-drill
+]
+[ paste out/h1.fkp @0,0 ghosts
+  paste out/h1e_gear.fkp @0,0 ghosts
+  paste out/h1s.fkp @0,0 ghosts
+  paste out/h1w.fkp @0,0 ghosts
+  when made iron-gear-wheel >= 60 and made electronic-circuit >= 20
+  paste out/h1e_lab.fkp @0,0 ghosts
+  recipe @-4,7 assembling-machine-1 lab
+  when made lab >= 1
+  paste out/lab1.fkp @0,0 ghosts
+  paste out/h1e_automation.fkp @0,0 ghosts
+  recipe @-4,7 assembling-machine-1 automation-science-pack
+  research automation electric-mining-drill logistics
+  when research automation
+  paste out/h1e_assembling.fkp @0,0 ghosts
+  recipe @-4,7 assembling-machine-1 assembling-machine-1
+  when made assembling-machine-1 >= 1
+  paste out/h1n.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 2
+  save opening
+]
+end 60m

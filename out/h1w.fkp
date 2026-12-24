@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/h1w_0 inserter -8,7 E
+e +w/h1w_1 assembling-machine-1 -10,7 recipe=electronic-circuit
+e +w/h1w_2 inserter -10,5 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":60}'

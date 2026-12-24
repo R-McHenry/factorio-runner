@@ -1,0 +1,5 @@
+# The kit's reactor plant on the east shore.
+import StarterPlant, OffshorePump from "power.fk"
+plant = StarterPlant @(36, -16)
+pump = OffshorePump @(51, -12, rot 1)
+net water: pump.out -> plant.water
