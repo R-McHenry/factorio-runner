@@ -1,0 +1,1 @@
+for _,p in pairs(game.forces.player.platforms) do if p.hub then for _,q in pairs(p.hub.get_logistic_point()) do rcon.print(p.name..' '..tostring(q.enabled)..' '..serpent.line(q.targeted_items_deliver)) end end end
