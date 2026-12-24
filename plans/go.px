@@ -1,0 +1,177 @@
+# on went on from a hand save at 14h20 (h14). By hand meanwhile, into the running game (challenge/lay.sh LAYER, in this order): unclog, crack, coaleast, copperout moved, rcrobots, plast2,
+# steamport, steamshop, steamwater, steamfeed, steam, engines.
+from h14
+[ when research rocket-silo
+  put sb silobench
+  put ob orbit
+  put lp landing
+  hook lasers3
+  save siloed
+  when have rocket-silo >= 1
+  put sl silo
+  when built sl
+  save silo
+  when made space-science-pack >= 1
+  save launched
+  stop
+]
+[ when research electric-energy-distribution-2
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s0 sun0
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s1 sun1
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s2 sun2
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s3 sun3
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s4 sun4
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s5 sun5
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s6 sun6
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s7 sun7
+]
+on fix repeat 15m when time >= 8h40m do paste ../layouts/guard.fkp @0,0 ghosts
+on fixl repeat 15m when time >= 8h40m do paste ../layouts/lasers1.fkp @0,0 ghosts
+on fix4 repeat 15m when time >= 8h40m do paste ../layouts/lasers4.fkp @0,0 ghosts
+on fix3 repeat 15m when time >= 8h40m do paste ../layouts/lasers3.fkp @0,0 ghosts
+include research.inc
+on sup repeat 3m when time >= 8h40m do game --file ../lua/supply.lua
+[ when time >= 15h
+  save g15
+]
+[ when time >= 16h
+  save g16
+]
+[ when time >= 17h
+  save g17
+]
+[ when time >= 18h
+  save g18
+]
+[ when time >= 19h
+  save g19
+]
+[ when time >= 20h
+  save g20
+]
+[ when time >= 21h
+  save g21
+]
+[ when time >= 22h
+  save g22
+]
+[ when time >= 23h
+  save g23
+]
+[ when time >= 24h
+  save g24
+]
+[ when time >= 25h
+  save g25
+]
+[ when time >= 26h
+  save g26
+]
+[ when time >= 27h
+  save g27
+]
+[ when time >= 28h
+  save g28
+]
+[ when time >= 29h
+  save g29
+]
+[ when time >= 30h
+  save g30
+]
+[ when time >= 31h
+  save g31
+]
+[ when time >= 32h
+  save g32
+]
+[ when time >= 33h
+  save g33
+]
+[ when time >= 34h
+  save g34
+]
+[ when time >= 35h
+  save g35
+]
+[ when time >= 36h
+  save g36
+]
+[ when time >= 37h
+  save g37
+]
+[ when time >= 38h
+  save g38
+]
+[ when time >= 39h
+  save g39
+]
+[ when time >= 40h
+  save g40
+]
+[ when time >= 41h
+  save g41
+]
+[ when time >= 42h
+  save g42
+]
+[ when time >= 43h
+  save g43
+]
+[ when time >= 44h
+  save g44
+]
+[ when time >= 45h
+  save g45
+]
+[ when time >= 46h
+  save g46
+]
+[ when time >= 47h
+  save g47
+]
+[ when time >= 48h
+  save g48
+]
+[ when time >= 49h
+  save g49
+]
+[ when time >= 50h
+  save g50
+]
+[ when time >= 51h
+  save g51
+]
+[ when time >= 52h
+  save g52
+]
+[ when time >= 53h
+  save g53
+]
+[ when time >= 54h
+  save g54
+]
+[ when time >= 55h
+  save g55
+]
+[ when time >= 56h
+  save g56
+]
+[ when time >= 57h
+  save g57
+]
+[ when time >= 58h
+  save g58
+]
+[ when time >= 59h
+  save g59
+]
+end 5000m

@@ -15,7 +15,12 @@ for x, y in ((17, B - 2), (16, B - 2), (16, B - 1), (16, B), (16, B + 1), (16, B
 for y in (B - 8, B - 1, B + 1, B + 8): sp.put(MP, 17 if abs(y - B) > 1 else 17, y); sp.put(MP, 52, y)
 sp.path([(53, B), (18, B)])
 sp.cover(MP); sp.write()
-pp = W.layer("steamport"); pp.put("roboport", 57, 100); pp.cover(MP); pp.write()
+pp = W.layer("steamport"); pp.put("roboport", 57, 100); pp.put("roboport", 60, 138); pp.cover(MP); pp.write()
 sf = W.layer("steamfeed")
 swap(sf, "splitter", 62, 54, "N"); wander(sf, (62, 53), (54, B), last="W", box=(36, 50, 100, 110)); sf.write()
 sw = W.layer("steamwater"); pipes(sw, [(168, 146), (168, 162), (16, 162), (16, B + 3)]); sw.write()
+en_ = Layer(W, "engines")               # three mall cells that have done their work make engines and boilers: the mall's belts bring plates and gears, robots only the pipes
+for x in (118, 122):
+    en_.put("assembling-machine-1", x, 5, recipe="steam-engine", force=True); en_.put("inserter", x, 3, "S", force=True, **below("steam-engine", 40)); en_.put("requester-chest", x + 1, 2, force=True, **want(pipe=30))
+en_.put("assembling-machine-1", 110, -1, recipe="boiler", force=True); en_.put("inserter", 110, 1, "N", force=True, **below("boiler", 20)); en_.put("requester-chest", 111, 2, force=True, **want(pipe=24, stone_furnace=6))
+en_.write()

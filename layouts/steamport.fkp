@@ -1,3 +1,11 @@
 fkp 3 steamport
 inst b literal origin 0,0 rot 0
+w 0 copper b/3 b/6
+w 0 copper b/4 b/5
+w 0 copper b/5 b/6
 e b/1 roboport 57,100
+e b/2 roboport 60,138
+e b/3 medium-electric-pole 55,133
+e b/4 medium-electric-pole 52,109
+e b/5 medium-electric-pole 52,118
+e b/6 medium-electric-pole 52,127

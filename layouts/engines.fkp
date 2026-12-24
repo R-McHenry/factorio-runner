@@ -1,0 +1,11 @@
+fkp 3 engines
+inst b literal origin 0,0 rot 0
+e b/1 assembling-machine-1 118,5 recipe=steam-engine
+e b/2 inserter 118,3 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steam-engine"},"comparator":"<","constant":40}'
+e b/3 requester-chest 119,2 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"pipe","quality":"normal","comparator":"=","count":30}]}]}'
+e b/4 assembling-machine-1 122,5 recipe=steam-engine
+e b/5 inserter 122,3 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steam-engine"},"comparator":"<","constant":40}'
+e b/6 requester-chest 123,2 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"pipe","quality":"normal","comparator":"=","count":30}]}]}'
+e b/7 assembling-machine-1 110,-1 recipe=boiler
+e b/8 inserter 110,1 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"boiler"},"comparator":"<","constant":20}'
+e b/9 requester-chest 111,2 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"pipe","quality":"normal","comparator":"=","count":24},{"index":2,"name":"stone-furnace","quality":"normal","comparator":"=","count":6}]}]}'
