@@ -33,6 +33,8 @@ def faroil(w):
                 while abs(x0 - 121) + abs(y0 - 46) > 6:
                     nx, ny = next((c for r in range(8, 1, -1) for c in sorted(((x0 + a, y0 + b) for a in range(-r, r + 1) for b in (r, r - 1)), key=lambda c: abs(c[0] - 121) + abs(c[1] - 46)) if c not in w.at and (c[0] - x0) ** 2 + (c[1] - y0) ** 2 <= 64 and c[1] < 45), None); w.pole(nx, ny, N3); x0, y0 = nx, ny
         w.autopoles(st, N3, [w.at[x, y]], start=[p for p in w.nets[N3] if p.name == "big-electric-pole"])
+    with w.stage("of_6"): b = w.pole(150, 50, N3, name="big-electric-pole"); w.put("roboport", 155, 54)          # the pipe's corner lies out of the others' reach
+    w.autopoles("of_6", N3, [w.at[155, 54]], start=[b])
     with w.stage("of_jacks"):
         gas = on("petroleum-gas", "<", 20000)
         for x, y, d in ((168, 239, "E"), (173, 244, "N"), (176, 236, "S"), (176, 241, "N"), (186, 234, "S"), (186, 240, "N"), (192, 238, "W")): w.put("pumpjack", x, y, d, **gas)

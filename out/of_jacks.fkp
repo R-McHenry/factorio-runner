@@ -1,58 +1,58 @@
 fkp 3 of_jacks
 cover power
-w 0 copper w/medium6135 w/big6095
-w 1 copper w/medium6134 w/medium6135
-w 2 copper w/medium6137 w/medium6135
-w 3 copper w/medium6136 w/medium6134
-w 4 red w/medium6135 w/big6095
-w 5 red w/medium6134 w/medium6135
-w 6 red w/medium6137 w/medium6135
-w 7 red w/medium6136 w/medium6134
-w 8 red w/medium6136 w/pumpjack6098
-w 9 red w/medium6136 w/pumpjack6099
-w 10 red w/medium6134 w/pumpjack6100
-w 11 red w/medium6134 w/pumpjack6101
-w 12 red w/medium6137 w/pumpjack6102
-w 13 red w/medium6135 w/pumpjack6103
-w 14 red w/medium6137 w/pumpjack6104
+w 0 copper w/medium6138 w/big6095
+w 1 copper w/medium6137 w/medium6138
+w 2 copper w/medium6140 w/medium6138
+w 3 copper w/medium6139 w/medium6137
+w 4 red w/medium6138 w/big6095
+w 5 red w/medium6137 w/medium6138
+w 6 red w/medium6140 w/medium6138
+w 7 red w/medium6139 w/medium6137
+w 8 red w/medium6139 w/pumpjack6101
+w 9 red w/medium6139 w/pumpjack6102
+w 10 red w/medium6137 w/pumpjack6103
+w 11 red w/medium6137 w/pumpjack6104
+w 12 red w/medium6140 w/pumpjack6105
+w 13 red w/medium6138 w/pumpjack6106
+w 14 red w/medium6140 w/pumpjack6107
 e w/big6095 big-electric-pole 181,230
-e w/medium6134 medium-electric-pole 178,237
-e w/medium6135 medium-electric-pole 182,236
-e w/medium6136 medium-electric-pole 170,240
-e w/medium6137 medium-electric-pole 188,234
-e w/pipe6105 pipe 170,238
-e w/pipe6106 pipe 171,238
-e w/pipe6107 pipe 172,238
-e w/pipe6108 pipe 173,238
-e w/pipe6109 pipe 174,238
-e w/pipe6110 pipe 175,238
-e w/pipe6111 pipe 176,238
-e w/pipe6112 pipe 177,238
-e w/pipe6113 pipe 178,238
-e w/pipe6114 pipe 179,238
-e w/pipe6115 pipe 180,238
-e w/pipe6116 pipe 181,238
-e w/pipe6117 pipe 182,238
-e w/pipe6118 pipe 183,238
-e w/pipe6119 pipe 184,238
-e w/pipe6120 pipe 185,238
-e w/pipe6121 pipe 186,238
-e w/pipe6122 pipe 187,238
-e w/pipe6123 pipe 188,238
-e w/pipe6124 pipe 189,238
-e w/pipe6125 pipe 190,238
-e w/pipe6126 pipe 174,239
-e w/pipe6127 pipe 174,240
-e w/pipe6128 pipe 174,241
-e w/pipe6129 pipe 174,242
-e w/pipe6130 pipe 177,239
-e w/pipe6131 pipe 185,236
-e w/pipe6132 pipe 185,237
-e w/pipe6133 pipe 190,239
-e w/pumpjack6098 pumpjack 168,239 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
-e w/pumpjack6099 pumpjack 173,244 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
-e w/pumpjack6100 pumpjack 176,236 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
-e w/pumpjack6101 pumpjack 176,241 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
-e w/pumpjack6102 pumpjack 186,234 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
-e w/pumpjack6103 pumpjack 186,240 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
-e w/pumpjack6104 pumpjack 192,238 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/medium6137 medium-electric-pole 178,237
+e w/medium6138 medium-electric-pole 182,236
+e w/medium6139 medium-electric-pole 170,240
+e w/medium6140 medium-electric-pole 188,234
+e w/pipe6108 pipe 170,238
+e w/pipe6109 pipe 171,238
+e w/pipe6110 pipe 172,238
+e w/pipe6111 pipe 173,238
+e w/pipe6112 pipe 174,238
+e w/pipe6113 pipe 175,238
+e w/pipe6114 pipe 176,238
+e w/pipe6115 pipe 177,238
+e w/pipe6116 pipe 178,238
+e w/pipe6117 pipe 179,238
+e w/pipe6118 pipe 180,238
+e w/pipe6119 pipe 181,238
+e w/pipe6120 pipe 182,238
+e w/pipe6121 pipe 183,238
+e w/pipe6122 pipe 184,238
+e w/pipe6123 pipe 185,238
+e w/pipe6124 pipe 186,238
+e w/pipe6125 pipe 187,238
+e w/pipe6126 pipe 188,238
+e w/pipe6127 pipe 189,238
+e w/pipe6128 pipe 190,238
+e w/pipe6129 pipe 174,239
+e w/pipe6130 pipe 174,240
+e w/pipe6131 pipe 174,241
+e w/pipe6132 pipe 174,242
+e w/pipe6133 pipe 177,239
+e w/pipe6134 pipe 185,236
+e w/pipe6135 pipe 185,237
+e w/pipe6136 pipe 190,239
+e w/pumpjack6101 pumpjack 168,239 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/pumpjack6102 pumpjack 173,244 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/pumpjack6103 pumpjack 176,236 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/pumpjack6104 pumpjack 176,241 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/pumpjack6105 pumpjack 186,234 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/pumpjack6106 pumpjack 186,240 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/pumpjack6107 pumpjack 192,238 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'

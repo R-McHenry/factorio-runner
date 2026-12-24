@@ -1,0 +1,378 @@
+fkp 3 ship
+cover power
+w 0 copper w/medium189 w/medium73
+w 1 copper w/medium83 w/medium73
+w 2 copper w/medium80 w/medium83
+w 3 copper w/medium84 w/medium83
+w 4 copper w/medium81 w/medium84
+w 5 copper w/medium82 w/medium189
+w 6 copper w/medium79 w/medium82
+w 7 copper w/medium286 w/medium81
+w 8 copper w/medium87 w/medium286
+w 9 copper w/medium85 w/medium87
+w 10 copper w/medium89 w/medium79
+w 11 copper w/medium86 w/medium89
+w 12 copper w/medium75 w/medium86
+w 13 copper w/medium74 w/medium73
+w 14 copper w/medium76 w/medium74
+w 15 copper w/medium78 w/medium76
+w 16 copper w/medium285 w/medium78
+w 17 copper w/medium284 w/medium285
+w 18 copper w/medium283 w/medium285
+w 19 copper w/medium91 w/medium283
+w 20 copper w/medium90 w/medium284
+w 21 copper w/medium73 w/medium80
+w 22 copper w/medium73 w/medium84
+w 23 copper w/medium74 w/medium85
+w 24 copper w/medium75 w/medium76
+w 25 copper w/medium75 w/medium189
+w 26 copper w/medium79 w/medium80
+w 27 copper w/medium80 w/medium81
+w 28 copper w/medium80 w/medium82
+w 29 copper w/medium80 w/medium84
+w 30 copper w/medium81 w/medium83
+w 31 copper w/medium81 w/medium87
+w 32 copper w/medium82 w/medium83
+w 33 copper w/medium82 w/medium86
+w 34 copper w/medium82 w/medium89
+w 35 copper w/medium83 w/medium189
+w 36 copper w/medium84 w/medium85
+w 37 copper w/medium84 w/medium87
+w 38 copper w/medium84 w/medium286
+w 39 copper w/medium86 w/medium189
+w 40 red w/medium189 w/medium73
+w 41 red w/medium83 w/medium73
+w 42 red w/medium80 w/medium83
+w 43 red w/medium84 w/medium83
+w 44 red w/medium81 w/medium84
+w 45 red w/medium82 w/medium189
+w 46 red w/medium79 w/medium82
+w 47 red w/medium286 w/medium81
+w 48 red w/medium87 w/medium286
+w 49 red w/medium85 w/medium87
+w 50 red w/medium89 w/medium79
+w 51 red w/medium86 w/medium89
+w 52 red w/medium75 w/medium86
+w 53 red w/medium74 w/medium73
+w 54 red w/medium76 w/medium74
+w 55 red w/medium78 w/medium76
+w 56 red w/medium285 w/medium78
+w 57 red w/medium284 w/medium285
+w 58 red w/medium283 w/medium285
+w 59 red w/medium91 w/medium283
+w 60 red w/medium90 w/medium284
+w 61 red w/medium83 w/inserter175
+w 62 red w/medium82 w/inserter176
+w 63 red w/medium83 w/inserter177
+w 64 red w/medium76 w/electric180
+w 65 red w/medium76 w/electric181
+w 66 red w/medium75 w/fast182
+w 67 red w/medium76 w/assembling183
+w 68 red w/medium76 w/inserter184
+w 69 red w/medium76 w/inserter185
+w 70 red w/medium76 w/inserter186
+w 71 red w/medium76 w/inserter187
+w 72 red w/medium75 w/fast188
+w 73 red w/medium80 w/asteroid190
+w 74 red w/medium81 w/asteroid191
+w 75 red w/medium81 w/asteroid192
+w 76 red w/medium189 w/inserter194
+w 77 red w/medium73 w/crusher195
+w 78 red w/medium74 w/inserter196
+w 79 red w/medium189 w/inserter197
+w 80 red w/medium74 w/chemical198
+w 81 red w/medium75 w/inserter199
+w 82 red w/medium73 w/inserter200
+w 83 red w/medium73 w/inserter218
+w 84 red w/medium73 w/crusher219
+w 85 red w/medium189 w/inserter221
+w 86 red w/medium82 w/crusher222
+w 87 red w/medium86 w/chemical223
+w 88 red w/medium75 w/chemical226
+w 89 red w/medium85 w/chemical227
+e w/assembling183 assembling-machine-2 -3,6 recipe=firearm-magazine circuit_enabled=true circuit_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e w/asteroid190 asteroid-collector 1,-14 chunk-filter='["metallic-asteroid-chunk","oxide-asteroid-chunk"]' circuit_enabled=true circuit_condition='{"comparator":"<","constant":500,"first_signal":{"name":"iron-ore","type":"item"}}'
+e w/asteroid191 asteroid-collector 4,-14 chunk-filter='["carbonic-asteroid-chunk","oxide-asteroid-chunk"]' circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"ice","type":"item"}}'
+e w/asteroid192 asteroid-collector 7,-14 chunk-filter='["metallic-asteroid-chunk","carbonic-asteroid-chunk"]' circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"carbon","type":"item"}}'
+e w/cargo50 cargo-bay -6,4
+e w/cargo51 cargo-bay -6,8
+e w/cargo52 cargo-bay -10,8
+e w/cargo53 cargo-bay -6,12
+e w/cargo54 cargo-bay -10,12
+e w/chemical198 chemical-plant 6,2 recipe=thruster-fuel circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"carbon","type":"item"}}'
+e w/chemical223 chemical-plant -7,-4 S recipe=thruster-oxidizer circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"iron-ore","type":"item"}}'
+e w/chemical226 chemical-plant -7,0 S recipe=ice-melting circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"ice","type":"item"}}'
+e w/chemical227 chemical-plant 6,-3 recipe=ice-melting circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"ice","type":"item"}}'
+e w/crusher195 crusher 0,-7 recipe=carbonic-asteroid-crushing circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"carbon","type":"item"}}'
+e w/crusher219 crusher 3,-7 recipe=oxide-asteroid-crushing circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"ice","type":"item"}}'
+e w/crusher222 crusher -3,-7 recipe=metallic-asteroid-crushing circuit_enabled=true circuit_condition='{"comparator":"<","constant":500,"first_signal":{"name":"iron-ore","type":"item"}}'
+e w/electric180 electric-furnace 3,6 circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}'
+e w/electric181 electric-furnace 0,6 circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}'
+e w/fast104 fast-inserter -10,-12 S
+e w/fast105 fast-inserter -8,-12 S
+e w/fast106 fast-inserter -6,-12 S
+e w/fast107 fast-inserter -4,-12 S
+e w/fast108 fast-inserter -2,-12 S
+e w/fast109 fast-inserter 10,-12 S
+e w/fast178 fast-inserter 4,-1 W filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e w/fast179 fast-inserter 4,0 W filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e w/fast182 fast-inserter -3,4 S circuit_condition='{"comparator":"<","constant":1700,"first_signal":{"name":"firearm-magazine","type":"item"}}' circuit_enabled=true
+e w/fast188 fast-inserter -4,4 circuit_condition='{"comparator":">","constant":250,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e w/fast42 fast-inserter 11,-5 W
+e w/fast43 fast-inserter -13,-5 E
+e w/fast44 fast-inserter 11,-8 W
+e w/fast45 fast-inserter -13,-8 E
+e w/fast47 fast-inserter 10,22
+e w/fast48 fast-inserter -10,22
+e w/gun201 gun-turret -10,-13
+e w/gun202 gun-turret 8,-6
+e w/gun203 gun-turret 13,-5
+e w/gun204 gun-turret -14,-5
+e w/gun205 gun-turret 13,-8
+e w/gun206 gun-turret -14,-8
+e w/gun207 gun-turret 10,24
+e w/gun208 gun-turret -10,24
+e w/gun209 gun-turret -8,-13
+e w/gun210 gun-turret -6,-13
+e w/gun211 gun-turret -4,-13
+e w/gun212 gun-turret -2,-13
+e w/gun213 gun-turret 10,-13
+e w/gun214 gun-turret -8,-7
+e w/gun215 gun-turret -6,-7
+e w/gun216 gun-turret 6,-6
+e w/inserter102 inserter -11,-3 E
+e w/inserter175 inserter 0,-9 circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"carbon","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e w/inserter176 inserter -3,-9 circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e w/inserter177 inserter 3,-9 circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"ice","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
+e w/inserter184 inserter 3,4 circuit_condition='{"comparator":">","constant":60,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e w/inserter185 inserter 0,4 circuit_condition='{"comparator":">","constant":60,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e w/inserter186 inserter 2,4 S circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true
+e w/inserter187 inserter -1,4 S circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true
+e w/inserter193 inserter 0,-5
+e w/inserter194 inserter -1,-5 S circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"carbon","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e w/inserter196 inserter 4,2 W circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"carbon","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbon","quality":"normal"}]' use_filters=true
+e w/inserter197 inserter -5,-3 E circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e w/inserter199 inserter -5,0 E circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"ice","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"ice","quality":"normal"}]' use_filters=true
+e w/inserter200 inserter 4,-3 W circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"ice","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"ice","quality":"normal"}]' use_filters=true
+e w/inserter217 inserter 3,-5
+e w/inserter218 inserter 2,-5 S circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"ice","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
+e w/inserter220 inserter -3,-5
+e w/inserter221 inserter -4,-5 S circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e w/long1 long-handed-inserter 1,-12
+e w/long103 long-handed-inserter 7,-12
+e w/long110 long-handed-inserter -8,-9
+e w/long112 long-handed-inserter -6,-9
+e w/long113 long-handed-inserter 6,-9
+e w/long114 long-handed-inserter 8,-9
+e w/long92 long-handed-inserter 4,-12
+e w/medium189 medium-electric-pole -2,-5
+e w/medium283 medium-electric-pole -6,15
+e w/medium284 medium-electric-pole 5,15
+e w/medium285 medium-electric-pole 0,12
+e w/medium286 medium-electric-pole 11,-12
+e w/medium73 medium-electric-pole 1,-5
+e w/medium74 medium-electric-pole 4,1
+e w/medium75 medium-electric-pole -5,1
+e w/medium76 medium-electric-pole 1,4
+e w/medium78 medium-electric-pole 1,8
+e w/medium79 medium-electric-pole -7,-12
+e w/medium80 medium-electric-pole 0,-12
+e w/medium81 medium-electric-pole 6,-12
+e w/medium82 medium-electric-pole -5,-9
+e w/medium83 medium-electric-pole 1,-9
+e w/medium84 medium-electric-pole 5,-9
+e w/medium85 medium-electric-pole 9,-4
+e w/medium86 medium-electric-pole -9,-4
+e w/medium87 medium-electric-pole 11,-7
+e w/medium89 medium-electric-pole -11,-8
+e w/medium90 medium-electric-pole 8,22
+e w/medium91 medium-electric-pole -8,22
+e w/pipe228 pipe-to-ground 6,23 E net=fu
+e w/pipe229 pipe-to-ground 0,23 W net=fu
+e w/pipe230 pipe-to-ground -1,22 S net=fu
+e w/pipe231 pipe-to-ground -1,12 net=fu
+e w/pipe232 pipe 7,4 W net=fu
+e w/pipe233 pipe 6,4 W net=fu
+e w/pipe234 pipe 0,9 W net=fu
+e w/pipe235 pipe 1,9 W net=fu
+e w/pipe236 pipe 2,9 W net=fu
+e w/pipe237 pipe 3,9 W net=fu
+e w/pipe238 pipe 4,9 W net=fu
+e w/pipe239 pipe 5,9 W net=fu
+e w/pipe240 pipe 5,8 W net=fu
+e w/pipe241 pipe 5,7 W net=fu
+e w/pipe242 pipe 5,6 W net=fu
+e w/pipe243 pipe 5,5 W net=fu
+e w/pipe244 pipe 5,4 W net=fu
+e w/pipe245 pipe -2,24 W net=fu
+e w/pipe246 pipe -1,24 W net=fu
+e w/pipe247 pipe 6,24 W net=fu
+e w/pipe248 pipe 7,24 W net=fu
+e w/pipe249 pipe 7,23 W net=fu
+e w/pipe250 pipe -1,23 W net=fu
+e w/pipe251 pipe -1,11 W net=fu
+e w/pipe252 pipe -1,10 W net=fu
+e w/pipe253 pipe -1,9 W net=fu
+e w/pipe254 pipe-to-ground -11,25 S net=ox
+e w/pipe255 pipe-to-ground -11,15 net=ox
+e w/pipe256 pipe-to-ground -11,14 S net=ox
+e w/pipe257 pipe-to-ground -11,4 net=ox
+e w/pipe258 pipe-to-ground -9,2 S net=ox
+e w/pipe259 pipe-to-ground -9,-5 net=ox
+e w/pipe260 pipe-to-ground 0,25 E net=ox
+e w/pipe261 pipe-to-ground -8,25 W net=ox
+e w/pipe262 pipe -8,-6 W net=ox
+e w/pipe263 pipe -7,-6 W net=ox
+e w/pipe264 pipe -11,3 W net=ox
+e w/pipe265 pipe -10,3 W net=ox
+e w/pipe266 pipe -9,3 W net=ox
+e w/pipe267 pipe -9,-6 W net=ox
+e w/pipe268 pipe 1,24 W net=ox
+e w/pipe269 pipe 1,25 W net=ox
+e w/pipe270 pipe -6,-6 W net=ox
+e w/pipe271 pipe -7,24 W net=ox
+e w/pipe272 pipe -8,24 W net=ox
+e w/pipe273 pipe -9,24 W net=ox
+e w/pipe274 pipe -9,25 W net=ox
+e w/pipe275 pipe -9,26 W net=ox
+e w/pipe276 pipe -10,26 W net=ox
+e w/pipe277 pipe -11,26 W net=ox
+e w/pipe278 pipe -6,-2 W net=wa
+e w/pipe279 pipe -8,-2 W net=wa
+e w/pipe280 pipe -7,-2 W net=wa
+e w/pipe281 pipe 7,0 W net=wb
+e w/pipe282 pipe 7,-1 W net=wb
+e w/solar55 solar-panel -3,12
+e w/solar56 solar-panel 2,12
+e w/solar57 solar-panel 5,12
+e w/solar58 solar-panel 8,12
+e w/solar60 solar-panel -9,15
+e w/solar61 solar-panel -3,15
+e w/solar62 solar-panel 2,15
+e w/solar63 solar-panel 8,15
+e w/solar64 solar-panel -9,18
+e w/solar65 solar-panel -6,18
+e w/solar66 solar-panel -3,18
+e w/solar67 solar-panel 2,18
+e w/solar69 solar-panel 5,18
+e w/solar70 solar-panel 8,18
+e w/solar71 solar-panel 8,6
+e w/solar72 solar-panel 8,9
+e w/thruster224 thruster -4,24
+e w/thruster225 thruster 4,24
+e w/transport10 transport-belt 10,14 S
+e w/transport100 transport-belt -10,-4 S
+e w/transport101 transport-belt -10,-3 S
+e w/transport11 transport-belt 10,15 S
+e w/transport111 transport-belt 7,-10 W
+e w/transport115 transport-belt 5,-1 E
+e w/transport118 transport-belt 9,-1 E
+e w/transport119 transport-belt 5,0 E
+e w/transport12 transport-belt 10,16 S
+e w/transport120 transport-belt 6,-10 W
+e w/transport123 transport-belt 9,0 E
+e w/transport124 transport-belt 10,-1 N
+e w/transport125 transport-belt 10,-2 N
+e w/transport126 transport-belt 10,-3 N
+e w/transport127 transport-belt 10,-4 N
+e w/transport128 transport-belt 10,-5 N
+e w/transport129 transport-belt 10,-6 N
+e w/transport13 transport-belt 0,-10 W
+e w/transport130 transport-belt 10,-7 N
+e w/transport131 transport-belt 5,-10 W
+e w/transport132 transport-belt 10,-8 N
+e w/transport133 transport-belt 10,-9 N
+e w/transport134 transport-belt 10,-10 N
+e w/transport135 transport-belt 10,-11 W
+e w/transport136 transport-belt 9,-11 W
+e w/transport137 transport-belt 8,-11 W
+e w/transport138 transport-belt 7,-11 W
+e w/transport139 transport-belt 6,-11 W
+e w/transport14 transport-belt 10,17 S
+e w/transport140 transport-belt 5,-11 W
+e w/transport141 transport-belt 4,-11 W
+e w/transport142 transport-belt 4,-10 W
+e w/transport143 transport-belt 3,-11 W
+e w/transport144 transport-belt 2,-11 W
+e w/transport145 transport-belt 1,-11 W
+e w/transport146 transport-belt 0,-11 W
+e w/transport147 transport-belt -1,-11 W
+e w/transport148 transport-belt -2,-11 W
+e w/transport149 transport-belt -3,-11 W
+e w/transport15 transport-belt 10,18 S
+e w/transport150 transport-belt -4,-11 W
+e w/transport151 transport-belt -5,-11 W
+e w/transport152 transport-belt -6,-11 W
+e w/transport153 transport-belt 3,-10 W
+e w/transport154 transport-belt -7,-11 W
+e w/transport155 transport-belt -8,-11 W
+e w/transport156 transport-belt -9,-11 W
+e w/transport157 transport-belt -10,-11 W
+e w/transport158 transport-belt -11,-11 W
+e w/transport159 transport-belt -12,-11 S
+e w/transport16 transport-belt 10,19 S
+e w/transport160 transport-belt -12,-10 S
+e w/transport161 transport-belt -12,-9 S
+e w/transport162 transport-belt -12,-8 S
+e w/transport163 transport-belt -12,-7 S
+e w/transport164 transport-belt 2,-10 W
+e w/transport165 transport-belt -12,-6 S
+e w/transport166 transport-belt -12,-5 S
+e w/transport167 transport-belt -12,-4 S
+e w/transport168 transport-belt 10,0 S
+e w/transport169 transport-belt 10,1 S
+e w/transport17 transport-belt 10,20 S
+e w/transport170 transport-belt 10,2 S
+e w/transport171 transport-belt 10,3 S
+e w/transport172 transport-belt 10,4 S
+e w/transport173 transport-belt 10,5 S
+e w/transport174 transport-belt 10,6 S
+e w/transport18 transport-belt 10,21 W
+e w/transport19 transport-belt 9,21 W
+e w/transport2 transport-belt 1,-10 W
+e w/transport20 transport-belt 8,21 W
+e w/transport21 transport-belt 7,21 W
+e w/transport22 transport-belt 6,21 W
+e w/transport23 transport-belt 5,21 W
+e w/transport24 transport-belt -1,-10 W
+e w/transport25 transport-belt 4,21 W
+e w/transport26 transport-belt 3,21 W
+e w/transport27 transport-belt 2,21 W
+e w/transport28 transport-belt 1,21 W
+e w/transport29 transport-belt 0,21 W
+e w/transport3 transport-belt 10,7 S
+e w/transport30 transport-belt -1,21 W
+e w/transport31 transport-belt -2,21 W
+e w/transport32 transport-belt -3,21 W
+e w/transport33 transport-belt -4,21 W
+e w/transport34 transport-belt -5,21 W
+e w/transport35 transport-belt -2,-10 W
+e w/transport36 transport-belt -6,21 W
+e w/transport37 transport-belt -7,21 W
+e w/transport38 transport-belt -8,21 W
+e w/transport39 transport-belt -9,21 W
+e w/transport4 transport-belt 10,8 S
+e w/transport40 transport-belt -10,21 W
+e w/transport41 transport-belt -11,21 W
+e w/transport46 transport-belt -3,-10 W
+e w/transport49 transport-belt -4,-10 W
+e w/transport5 transport-belt 10,9 S
+e w/transport59 transport-belt -5,-10 W
+e w/transport6 transport-belt 10,10 S
+e w/transport68 transport-belt -6,-10 W
+e w/transport7 transport-belt 10,11 S
+e w/transport77 transport-belt -7,-10 W
+e w/transport8 transport-belt 10,12 S
+e w/transport88 transport-belt -8,-10 W
+e w/transport9 transport-belt 10,13 S
+e w/transport93 transport-belt -9,-10 W
+e w/transport94 transport-belt -10,-10 S
+e w/transport95 transport-belt -10,-9 S
+e w/transport96 transport-belt -10,-8 S
+e w/transport97 transport-belt -10,-7 S
+e w/transport98 transport-belt -10,-6 S
+e w/transport99 transport-belt -10,-5 S
+e w/underground116 underground-belt 6,-1 E ug=in
+e w/underground117 underground-belt 8,-1 E ug=out
+e w/underground121 underground-belt 6,0 E ug=in
+e w/underground122 underground-belt 8,0 E ug=out

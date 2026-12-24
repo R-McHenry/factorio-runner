@@ -1,0 +1,3 @@
+fkp 3 requesters
+e w/assembling2891 assembling-machine-2 53,27 recipe=requester-chest connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"requester-chest","type":"item"}}'
+e w/inserter2893 inserter 54,29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"requester-chest","type":"item"}}'
