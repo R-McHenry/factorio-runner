@@ -223,7 +223,7 @@ l = Lay("packs")      # five hundred and more of each pack laid by for logistic-
 for x, y, s, n in ((53, 107, "N", "automation"), (52, 108, "W", "automation"), (63, 107, "N", "logistic"), (62, 108, "W", "logistic"), (58, 102, "E", "logistic"), (78, 121, "N", "chemical"), (77, 122, "W", "chemical"), (72, 117, "S", "chemical")): l.put(IN, x, y, s, over=True, **when(f"{n}-science-pack", "<", 540))
 l.save()
 l = Lay("smelt")      # copper melted beside its own chambers: the ore belt turns south past seven furnaces, robots fetch only plates, from a chest beside the circuit bench
-l.belt((16, 84), (16, 111), over=True); l.put(IN, 16, 112, "N", **filt("spoilage")); l.put(SC, 16, 113, **ask(spoilage=1)); l.belt((21, 97), (21, 112)); l.belt((21, 112), (32, 112), over=True)
+l.belt((16, 84), (16, 110), over=True); l.put(FI, 16, 111, "N", **filt("spoilage")); l.put(SC, 16, 112, **ask(spoilage=1)); l.belt((21, 97), (21, 112), (32, 112))      # ore and spoilage leave the belt at one tile: a tile past the last furnace would hold ore for ever
 l.put(FI, 33, 112, "W"); l.put(SC, 34, 112, **ask(copper_plate=1))
 for q in range(98, 111, 2): l.put("stone-furnace", 19, q); l.put(IN, 17, q, "W", **filt("copper-ore")); l.put(IN, 20, q, "W", **when("copper-plate", "<", 3000))
 l.poles(); l.save()

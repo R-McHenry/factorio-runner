@@ -152,7 +152,7 @@ def stage10(hours):      # real: the platform's goods, the flights, the pad, the
     return [FEED, CHEM, [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)] + ["on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65"],
     block("the jellynut round", courier(int(hours * 60 / 6.9))),
     block("goods for the platform", mk("assembling-machine-1", 5, iron_gear_wheel=30, electronic_circuit=20), mk("assembling-machine-2", 5, iron_gear_wheel=30, electronic_circuit=20, steel_plate=20, assembling_machine_1=5), mk("fast-inserter", 4, inserter=8, electronic_circuit=20),
-        ["  when have electric-engine-unit >= 80", "  recipe @30,69 biochamber rocket-fuel"],
+        ["  when have electric-engine-unit >= 80", "  recipe @30,69 biochamber rocket-fuel-from-jelly"],
         mk("cargo-landing-pad", 1, steel_plate=50, processing_unit=10, concrete=200), paste("pad", "pa"),
         mk("asteroid-collector", 3, processing_unit=10, electric_engine_unit=16, low_density_structure=40), mk("crusher", 4, steel_plate=20, electric_engine_unit=20, low_density_structure=40), mk("solar-panel", 8, steel_plate=20, electronic_circuit=60), mk("electric-furnace", 2, steel_plate=20, advanced_circuit=10, stone_brick=20),
         mk("gun-turret", 5, iron_gear_wheel=30), mk("iron-stick", 40), mk("medium-electric-pole", 12, iron_stick=20, steel_plate=20), GEARS(), ["  when have iron-gear-wheel >= 100", "  when have space-platform-foundation >= 60"], mk("space-platform-starter-pack", 1, steel_plate=40, processing_unit=20, space_platform_foundation=60), GEARS()),

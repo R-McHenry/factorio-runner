@@ -3062,7 +3062,7 @@ on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
   recipe @47,95 assembling-machine-1 fast-inserter
   when have fast-inserter >= 4
   when have electric-engine-unit >= 80
-  recipe @30,69 biochamber rocket-fuel
+  recipe @30,69 biochamber rocket-fuel-from-jelly
   request @50,95 requester-chest iron-plate=100 copper-plate=100 steel-plate=50 processing-unit=10 concrete=200
   when robots construction idle >= 15
   decon 49,95,49,95
