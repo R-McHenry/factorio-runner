@@ -14,7 +14,11 @@ game --file lua/first.lua logistic-system space-platform-thruster efficiency-mod
   decon -41,-102,-39,-97
   at +2m
   paste out/_shop_thruster.fkp @0,0 ghosts
-  when made thruster >= 1
+  when made thruster >= 2
+  decon -41,-102,-39,-97
+  at +2m
+  paste out/_shop_pipe40.fkp @0,0 ghosts
+  when have pipe >= 60
   ship: warn "an engine is in stock for the next ship"
 ]
 [

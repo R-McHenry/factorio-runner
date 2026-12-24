@@ -2,18 +2,21 @@
 which is 250 magazines, against 100 magazines made on the ground), six turrets, spare parts in the hub. She presses, makes packs and flies."""
 import json, lib
 from lib import *
-P, C, M = "space-science-pack", "carbonic-asteroid-chunk", "firearm-magazine"
+P, C, M, Q = "space-science-pack", "carbonic-asteroid-chunk", "firearm-magazine", "metallic-asteroid-chunk"
 if __name__ == "__main__":
     keep = dict(lib.POLES); lib.POLES.clear()
     L = Lay("wren"); wired = []
-    def hand(x, y, frm, sig=None, n=0, **at):
-        k = L.ins(x, y, frm, **({**at, **when(sig, n)} if sig else at))
+    def hand(x, y, frm, sig=None, n=0, cmp="<", **at):
+        k = L.ins(x, y, frm, **({**at, **when(sig, n, cmp)} if sig else at))
         if sig: wired.append(k)
-    L.add("crusher", 0, -7, recipe="carbonic-asteroid-crushing"); hand(-1, -5, "S", "carbon", 200, only=C); hand(0, -5, "N")
-    L.add(A2, -4, -7, recipe=M); hand(-4, -5, "S", M, 900, only="iron-plate"); hand(-3, -5, "N")
+    # the bow: two collectors feed their crushers straight, the crushers give to the hub; the press beside them
+    for x, hx, bx, chunk, rec, sig, n in ((-1, -2, -2, Q, "metallic-asteroid-crushing", "iron-ore", 800), (1, 1, 1, C, "carbonic-asteroid-crushing", "carbon", 200)):
+        L.add("crusher", x, -7, recipe=rec); L.add("asteroid-collector", bx, -11, **{"chunk-filter": json.dumps([chunk])})
+        hand(hx, -9, "N", sig, n, only=chunk); hand(hx, -5, "S", sig, n, only=chunk); hand(hx + (1 if x < 0 else -1), -5, "N", kind="fast-inserter" if x < 0 else INS)
+    L.add(A2, -4, -7, recipe=M); hand(-4, -5, "S", M, 2500, kind="fast-inserter", only="iron-plate"); hand(-3, -5, "N")
     L.tl("gun-turret", -8, -8); hand(-6, -7, "E"); L.tl("gun-turret", -5, -11); hand(-4, -9, "S")
-    for x, y, hx, d in ((6, -3, 4, "E"), (-7, -3, -5, "W")):
-        L.tl("asteroid-collector", x - 1, y - 1, d, **{"chunk-filter": json.dumps([C])}); hand(hx, y, d, C, 5, only=C)
+    L.add("electric-furnace", 6, -3); hand(4, -3, "W", "iron-ore", 150, cmp=">", only="iron-ore"); hand(4, -2, "E")
+    L.add("electric-furnace", -7, -3); hand(-5, -3, "E", "iron-ore", 150, cmp=">", only="iron-ore"); hand(-5, -2, "W")
     for x, y, hx, hy, d in ((3, -7, 3, -5, "S"), (5, -1, 4, -1, "W"), (-7, -1, -5, 0, "E")): L.tl("gun-turret", x, y); hand(hx, hy, d, only=M)
     L.add(CHEM, 6, 2, recipe="ice-melting"); L.ins(4, 2, "W", only="ice")
     L.add(A2, -7, 2, recipe=P); hand(-5, 1, "E", P, 2000); L.ins(-5, 3, "W")
@@ -25,8 +28,9 @@ if __name__ == "__main__":
     for x in (-9, -6, 6, 9): L.add("solar-panel", x, 6)
     for x in (-9, -6, 6, 9): L.add("solar-panel", x, 10)
     for x in (-6, 6): L.add("solar-panel", x, 13)
-    for x, y in ((-10, -5), (9, -6), (9, 0), (10, 3), (-10, 2)): L.add("solar-panel", x, y)
-    L.pole((-2, -5), (1, -5), (-5, -5), (4, -5), (-5, -1), (4, 0), (-5, 4), (-7, 8), (7, 8), (0, 5), (-6, -8), (7, -5), (-4, 11), (4, 11), (8, 3), (-8, -5), (-9, 0))
+    for x, y in ((-10, -5), (6, -7), (9, 0), (10, 3), (-10, 2)): L.add("solar-panel", x, y)
+    L.pole((-5, -5), (2, -5), (-3, -9), (2, -9), (-5, -1), (4, 0), (-5, 4), (-7, 8), (7, 8), (0, 5), (-6, -8), (7, -5), (-4, 11), (4, 11), (8, 3), (-8, -5), (-9, 0))
+    for x, y in ((8, -8), (8, -6), (8, -4), (-11, -1)): L.tl('accumulator', x, y)
     at = {k: (x, y) for k, n, x, y, *_ in L.ents}; at["valve"] = (-3, 10)
     print("wire joins:", " ".join("%d,%d" % at[k] for k in wired))
     L.write()

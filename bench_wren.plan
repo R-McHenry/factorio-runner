@@ -6,10 +6,10 @@ from start
   game --file lua/wren_floor.lua surface=platform-1
   paste out/wren.fkp @0,0 ghosts on platform-1
   at +3m
-  game --file lua/helm.lua surface=platform-1 -1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+  game --file lua/helm.lua surface=platform-1 -2,-9 -2,-5 1,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
   at +5m
   save w1
-  at +10m
+  at +20m
   save w2
 ]
-end +19m
+end +29m

@@ -9,4 +9,5 @@ if __name__ == "__main__":
     shop("steelchest", -40, "steel-chest", 40); shop("requester", -36, "requester-chest", 20, steel_chest=10); shop("stick", -56, "iron-stick", 300); shop("eff", -56, "efficiency-module", 100, bar=5)
     shop("prod", -56, "productivity-module", 60, bar=4); shop("accu", -36, "accumulator", 40); shop("passive", -36, "passive-provider-chest", 20, steel_chest=10)
     shop("emp", -40, "electromagnetic-plant", 4, holmium_plate=150, refined_concrete=50); shop("speed", -40, "speed-module", 60, bar=4)
-    shop("pump", -40, "pump", 2, engine_unit=5, pipe=10); shop("chem40", -40, "chemical-plant", 4, pipe=20); shop("thruster", -40, "thruster", 1, electric_engine_unit=10); shop("steel36", -36, "steel-chest", 40)
+    shop("pump", -40, "pump", 4, engine_unit=5, pipe=10); shop("chem40", -40, "chemical-plant", 8, pipe=20); shop("thruster", -40, "thruster", 4, electric_engine_unit=10); shop("steel36", -36, "steel-chest", 40)
+    shop("pipe40", -40, "pipe", 160, bar=3); shop("repair", -36, "repair-pack", 200, bar=3); shop("collector36", -36, "asteroid-collector", 5); shop("solar36", -36, "solar-panel", 24); shop("long", -36, "long-handed-inserter", 24); shop("turret36", -36, "gun-turret", 16); shop("floor36", -36, "space-platform-foundation", 600, bar=14, steel_plate=200)
