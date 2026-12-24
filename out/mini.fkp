@@ -77,6 +77,44 @@ inst gg37 module origin 54,-228 rot 0 box -1,-1,0,0
 inst gg37/m literal origin 54,-228 rot 0
 inst gg38 module origin 58,-228 rot 0 box -1,-1,0,0
 inst gg38/m literal origin 58,-228 rot 0
+inst gh0 module origin 84,-60 rot 0 box -1,-1,0,0
+inst gh0/m literal origin 84,-60 rot 0
+inst gh1 module origin 90,-60 rot 0 box -1,-1,0,0
+inst gh1/m literal origin 90,-60 rot 0
+inst gh2 module origin 96,-60 rot 0 box -1,-1,0,0
+inst gh2/m literal origin 96,-60 rot 0
+inst gh3 module origin 102,-60 rot 0 box -1,-1,0,0
+inst gh3/m literal origin 102,-60 rot 0
+inst gh4 module origin 108,-60 rot 0 box -1,-1,0,0
+inst gh4/m literal origin 108,-60 rot 0
+inst gh5 module origin 114,-58 rot 0 box -1,-1,0,0
+inst gh5/m literal origin 114,-58 rot 0
+inst gh6 module origin 114,-54 rot 0 box -1,-1,0,0
+inst gh6/m literal origin 114,-54 rot 0
+inst gh7 module origin 84,-57 rot 0 box -1,-1,0,0
+inst gh7/m literal origin 84,-57 rot 0
+inst gh8 module origin 120,-50 rot 0 box -1,-1,0,0
+inst gh8/m literal origin 120,-50 rot 0
+inst gh9 module origin 126,-49 rot 0 box -1,-1,0,0
+inst gh9/m literal origin 126,-49 rot 0
+inst gh10 module origin 130,-50 rot 0 box -1,-1,0,0
+inst gh10/m literal origin 130,-50 rot 0
+inst gh11 module origin 136,-49 rot 0 box -1,-1,0,0
+inst gh11/m literal origin 136,-49 rot 0
+inst gh12 module origin 200,-50 rot 0 box -1,-1,0,0
+inst gh12/m literal origin 200,-50 rot 0
+inst gh13 module origin 205,-51 rot 0 box -1,-1,0,0
+inst gh13/m literal origin 205,-51 rot 0
+inst gh14 module origin 200,-36 rot 0 box -1,-1,0,0
+inst gh14/m literal origin 200,-36 rot 0
+inst gh15 module origin 240,-52 rot 0 box -1,-1,0,0
+inst gh15/m literal origin 240,-52 rot 0
+inst gh16 module origin 244,-52 rot 0 box -1,-1,0,0
+inst gh16/m literal origin 244,-52 rot 0
+inst gh17 module origin 67,-70 rot 0 box -1,-1,0,0
+inst gh17/m literal origin 67,-70 rot 0
+inst gh18 module origin 64,-66 rot 0 box -1,-1,0,0
+inst gh18/m literal origin 64,-66 rot 0
 inst sh_f1 module origin 58,12 rot 0 box -1,-1,1,1
 inst sh_f1/m literal origin 58,12 rot 0
 inst sh_f2 module origin 62,12 rot 0 box -1,-1,1,1
@@ -132,6 +170,25 @@ e gg35/m/m gun-turret 60,-210
 e gg36/m/m gun-turret 50,-228
 e gg37/m/m gun-turret 54,-228
 e gg38/m/m gun-turret 58,-228
+e gh0/m/m gun-turret 84,-60
+e gh1/m/m gun-turret 90,-60
+e gh2/m/m gun-turret 96,-60
+e gh3/m/m gun-turret 102,-60
+e gh4/m/m gun-turret 108,-60
+e gh5/m/m gun-turret 114,-58
+e gh6/m/m gun-turret 114,-54
+e gh7/m/m gun-turret 84,-57
+e gh8/m/m gun-turret 120,-50
+e gh9/m/m gun-turret 126,-49
+e gh10/m/m gun-turret 130,-50
+e gh11/m/m gun-turret 136,-49
+e gh12/m/m gun-turret 200,-50
+e gh13/m/m gun-turret 205,-51
+e gh14/m/m gun-turret 200,-36
+e gh15/m/m gun-turret 240,-52
+e gh16/m/m gun-turret 244,-52
+e gh17/m/m gun-turret 67,-70
+e gh18/m/m gun-turret 64,-66
 e sh_f1/m/m assembling-machine-2 58,12 recipe=firearm-magazine
 e sh_f2/m/m assembling-machine-2 62,12 recipe=firearm-magazine
 e sh_f3/m/m assembling-machine-2 62,9 recipe=iron-gear-wheel

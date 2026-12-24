@@ -125,6 +125,8 @@ on arm0 repeat 10m when have firearm-magazine >= 100 do game --file ../spine/lua
 on arm1 repeat 10m when have firearm-magazine >= 100 do game --file ../spine/lua/arm.lua 26,-125,90,-70 firearm-magazine=30
 on arm2 repeat 10m when have firearm-magazine >= 100 do game --file ../spine/lua/arm.lua 262,-80,320,-28 firearm-magazine=30
 on arm3 repeat 10m when have firearm-magazine >= 100 do game --file ../spine/lua/arm.lua 145,-50,155,12 firearm-magazine=30
+on arm4 repeat 10m when have firearm-magazine >= 100 do game --file ../spine/lua/arm.lua 60,-76,140,-42 firearm-magazine=30
+on arm5 repeat 10m when have firearm-magazine >= 100 do game --file ../spine/lua/arm.lua 196,-55,250,-30 firearm-magazine=30
 game --file lua/limit.lua 0 35 transport-belt 2000
 game --file lua/limit.lua 24 43 underground-belt 300
 game --file lua/limit.lua 24 41 splitter 50
@@ -142,7 +144,6 @@ game --file lua/limit.lua 30 -59 rocket-fuel 200
 game --file lua/limit.lua 31 -58 low-density-structure 200
 game --file lua/limit.lua 0 -61 concrete 1500
 game --file lua/limit.lua 33 -51 advanced-circuit 300
-game --file lua/limit.lua 29 3 solar-panel 20
 
 [ when have cargo-bay >= 2 and have thruster >= 1 and research electric-energy-distribution-2
   decon 30,20,30,20
@@ -258,14 +259,28 @@ game --file lua/limit.lua 29 3 solar-panel 20
   warn "b4: 400000 space-platform-foundation"
 ]
 [ decon 29,31,29,31
-  recipe @27,31 assembling-machine-1 copper-cable
+  recipe @27,31 assembling-machine-1 small-electric-pole
   at +90s
   h13: paste inserter @29,31 E ghosts
   when built h13
+  request @30,31 requester-chest wood=40 copper-cable=40
+  game --file lua/limit.lua 25 31 small-electric-pole 860
+  when made small-electric-pole >= 860
+  warn "b5: 860 small-electric-pole"
+  decon 29,31,29,31
+  recipe @27,31 assembling-machine-1 copper-cable
+  at +90s
+  h14: paste inserter @29,31 E ghosts
+  when built h14
   request @30,31 requester-chest copper-plate=200
   game --file lua/limit.lua 25 31 copper-cable 9999999
   when made copper-cable >= 9999999
   warn "b5: 9999999 copper-cable"
+]
+[ at +1m
+  paste out/mini.fkp @0,0 ghosts force
+  at +30s
+  game --file lua/queue.lua planet-discovery-vulcanus electric-energy-distribution-2 physical-projectile-damage-3 weapon-shooting-speed-3 logistic-system
 ]
 
 [ when made space-platform-starter-pack >= 2 and have space-platform-starter-pack >= 1
