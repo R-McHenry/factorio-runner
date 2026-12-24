@@ -10,6 +10,10 @@ BIG = 1000000
 # made one at a time: parts for a single run are enough to choose it, and no more are fetched
 ONES = {"assembling-machine-2", "assembling-machine-3", "steel-furnace", "electric-furnace", "pump", "pumpjack", "oil-refinery", "chemical-plant", "storage-tank", "electric-mining-drill", "beacon", "rocket-silo", "cargo-landing-pad",
         "centrifuge", "asteroid-collector", "crusher", "thruster", "cargo-bay", "space-platform-starter-pack", "roboport", "gun-turret", "foundry", "electromagnetic-plant", "recycler", "big-mining-drill"}
+PHASES = 6
+def phase(a, b, dwell=1200):
+    """only in turns a..b-1 of every six: a recipe whose fluid may not come must not hold its machine for ever"""
+    return [cond("signal-G", ">", a*dwell, G), cond("signal-G", "<=", b*dwell, G)]
 class Brain:
     def __init__(s, b): s.b, s.rows = b, {}
     def dec(s, x, y, conds, outs): return s.b.add("decider-combinator", x+.5, y+1, 0, control_behavior=decider(conds, outs))
@@ -37,6 +41,9 @@ class Brain:
         one = E(b, "constant-combinator", ox-16, c, control_behavior=constant([("signal-C", 1)])); tgt = E(b, "constant-combinator", ox-17, c, control_behavior=constant([(RECIPES.get(k, {}).get("out", k), v) for k, v in targets.items()]))
         clk = b.add("decider-combinator", ox-18, c+.5, 4, control_behavior=decider([cond("signal-C", "<", dwell_s*60)], [out("signal-C")]))
         b.wire(one, 1, clk, 1); b.wire(clk, 3, clk, 1); b.wire(clk, 3, lb, 1); b.wire(clk, 4, la, 2); b.wire(tgt, 2, R1[0], 2)
+        if any("signal-G" in str(r[3]) for r in recipes if isinstance(r, tuple) and len(r) > 3):       # the slow clock: signal-G beside the targets
+            g1 = E(b, "constant-combinator", ox-23, c, control_behavior=constant([("signal-G", 1)])); g2 = b.add("decider-combinator", ox-24, c+.5, 4, control_behavior=decider([cond("signal-G", "<", PHASES*dwell_s*60)], [out("signal-G")]))
+            b.wire(g1, 1, g2, 1); b.wire(g2, 3, g2, 1); b.wire(g2, 4, tgt, 2)
         # the stock comes down the row of first poles on red
         b.wire(ps[0], 1, R1[0], 1)
         s.rows[c] = me = dict(R1=R1[0], la=la, lb=lb, pole=ps[0], K=R2[0], c=c)
@@ -90,9 +97,10 @@ o[n]={ing=i,fl=f,t=r.energy,out=(r.main_product and r.main_product.name) or (r.p
     RECIPES.update(d)
 def targets(g, c, **t):
     """edit the target combinator of row c, as its window lets a player do. Names with _ for -"""
+    x = -18.5 if c == 0 else -16.5               # the plant's block stands two tiles further west
     for n, v in t.items():
         n = n.replace("_", "-")
-        r = g.lua(f"local k=S.find_entity('constant-combinator',{{-16.5,{c+.5}}}) local s=k.get_or_create_control_behavior().get_section(1) local free for i=1,60 do local f=s.get_slot(i) if f.value and f.value.name=='{n}' then free=i break elseif not f.value and not free then free=i end end s.set_slot(free,{{value={{type='{sig(n).get('type','item')}',name='{n}',quality='normal'}},min={v}}}) rcon.print(free)")
+        r = g.lua(f"local k=S.find_entity('constant-combinator',{{{x},{c+.5}}}) local s=k.get_or_create_control_behavior().get_section(1) local free for i=1,60 do local f=s.get_slot(i) if f.value and f.value.name=='{n}' then free=i break elseif not f.value and not free then free=i end end s.set_slot(free,{{value={{type='{sig(n).get('type','item')}',name='{n}',quality='normal'}},min={v}}}) rcon.print(free)")
 def table(g, secs, keys, step=600):
     h = Hand(g)
     for _ in range(int(secs//step)):
