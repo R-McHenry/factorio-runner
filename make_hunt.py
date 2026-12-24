@@ -41,3 +41,11 @@ if __name__ == "__main__":
       "[ at +2s"] + tour(HOME, 1) + ["  game --file spider.lua requests gun-turret=30 piercing-rounds-magazine=1400", "  at +8m", "  game --file spider.lua list"] + tour(HOME[::-1][1:] + [(51, -166)], 1) + more + ["  at +12m", "  game --file lua/hunt.lua", "  save block_full"] +
       [l for l in LURE] )
       .replace("  paste out/hunt_decoys", "  lured: paste out/hunt_decoys"))
+    # the tungsten itself lies on the next one's land (territory A of lands.lua, x -256..31, y -512..-193): the same block, filled again, and decoys where that land comes nearest to it
+    D2 = [(x, y) for y in (-196, -202, -208) for x in (18, 22, 26, 30)]; dd = Draw("z_")
+    for x, y in D2: dd.put("z", "gun-turret", x, y, "E")
+    save(dd.layout(), "hunt_decoys2")
+    full = [f"  carry piercing-rounds-magazine 8 in @{x - 1},{y - 1} --name gun-turret on vulcanus" for x, y in GUNS]
+    open(os.path.join(HERE, "hunt4.plan"), "w").write("\n".join(["# The second demolisher, whose land the tungsten is on.", "from hunted", "on watch repeat 10s when done lured do game --file lua/hunt.lua",
+      "[ at +2s"] + tour(HOME, 1) + ["  at +60m      # guns and rounds enough", "  game --file spider.lua requests gun-turret=95 piercing-rounds-magazine=1900", "  at +12m", "  game --file spider.lua list"] + tour(HOME[::-1][1:] + [(51, -166)], 1) + ["  paste out/hunt_block.fkp @0,0 ghosts force on vulcanus"] + full + ["  at +14m", "  game --file lua/hunt.lua", "  save block_again"] +
+      tour([(40, -186)], 1) + ["  lured: paste out/hunt_decoys2.fkp @0,0 ghosts force on vulcanus"] + AMMO(D2) + ["  at +30s"] + tour([(62, -108)], 1) + [l for _ in range(12) for l in ("  at +10m", "  game --file lua/lands.lua -10 -14 8 0")] + ["  save hunted_two", "  stop", "]", "end 3000m", ""]))

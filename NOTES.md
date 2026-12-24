@@ -10,10 +10,11 @@ coal 285k, stone 129k, and then nothing. The island cannot pay for the whole tre
 ## How to rebuild
 ```
 python map/start.py ../.game/main
-for m in opening base north iron3 rocket raft vulcan iron4 voyage town town growth; do python make_$m.py; done     # town twice: the first writes the bill the second's pad asks for
-for p in opening base north blue_run rocket raft sails voyage camp town; do ./play.sh $p; done
+for m in opening base north iron3 rocket raft vulcan iron4 iron5 voyage town town growth packs hunt metal; do python make_$m.py; done     # town twice: the first writes the bill the second's pad asks for
+for p in opening base north blue_run rocket raft sails voyage camp town packs hunt metal; do ./play.sh $p; done
 ```
-Each play ends in the save the next starts from (`opening`, `base_runs`, `blue_runs`, `silo_known`, `pack_made`, `thrust_known`, `sails_up`, `landed`, `metal`, `town_stands`).
+Each play ends in the save the next starts from (`opening`, `base_runs`, `blue_runs`, `silo_known`, `pack_made`, `thrust_known`, `sails_up`, `landed`, `metal`, `town_stands`, `packs_stand`, `hunted`).
+What was really played from `metal` on, because plans were mended as they ran: `town` to the save `aboard`, `land` (town.plan's second half) to `town_stands`, `packs`, `hunt` to `armed`, `hunt2` to `block_stands`, `hunt3` to `hunted`, `hunt4`. The real game's folder from `metal` on was `.game/replay`; `.game/main` holds the scout game in which the raft was lost.
 `FRESH=" " ./play.sh PLAN` goes on from the last checkpoint whose lines did not change. `run_rg.plan` was a rehearsal and is not needed.
 `isle.py` holds what the scripts share, `jitter.py` finds places for loose machines that the router can serve, `showmap.py`, `shipmap.py` and `campmap.py` draw the island, the ship and Vulcanus.
 Looking in: `python -m fk game --sim --folder .game/main --file challenge/lua/X.lua` from the toolkit's root, X = `now` (clock, ore, stock), `stuck`, `power`, `flows`, `wants`, `voyage` (the ship), `raft_guns`, `vulc`, `camp_state`.
@@ -29,16 +30,21 @@ Looking in: `python -m fk game --sim --folder .game/main --file challenge/lua/X.
 | raft.plan | 10:53 | the raft over Nauvis, white science (about 5,000 packs), thruster known |
 | sails.plan | 15:24 | engine, nine guns, more deck; Vulcanus discovered, logistic system known. About 60 technologies |
 | voyage.plan | 17:35 | fourth iron cut; the raft loaded with a camp and the kit's spidertron, flown over with 2,000 rounds, **landed on Vulcanus** |
-| camp.plan | (going) | the camp stands: well, 175 tiles of acid pipe, three steam turbines, two calcite drills, tungsten carbide, the **first two foundries made there**; the raft went home and arrived with about 100 rounds, nine guns |
+| camp.plan | 18:48 | the camp stands: well, 175 tiles of acid pipe, three steam turbines, two calcite drills, tungsten carbide, the **first two foundries made there**; the raft home with nine guns |
+| town (+ land) | 24:17 | seven mixed rockets, the raft over and back (unloaded in five minutes), the **town on Vulcanus**: lava to iron, copper, steel, cable, concrete, circuits; four more foundries made there; home: the last 12.7k iron ore under five new drills |
+| packs.plan | 29:21 | third trip; the **science quarter on Vulcanus**: red, green, blue packs and eight labs. construction-robotics, research-speed-3, utility-science-pack, modules, toolbelt, railway, explosives, accumulators, automobilism researched there; three big mining drills, tungsten-steel known |
+| hunt (+ 2, 3) | 36:28 | 209 gun turrets and about 3,000 piercing rounds made in the town, set by the spider; a **small demolisher killed** (149 guns left) |
 
-The final files were edited after some of these plays; no fresh run of the whole chain has been made with them yet.
+The final files were edited after some of these plays; no fresh run of the whole chain has been made with them.
+Moved by script, not by hand: a platform's hold into its first pod, a rocket's launch with cargo (`lua/spider.lua`, `lua/unload.lua`). Nothing is created.
 
 ## Only drawn, or benched with free materials
 - Benched (free): the hull, the ship there and back, the camp (17 MW, iron plates), the **town** (`town_bench.plan`: in 46 minutes 4,800 steel, 4,800 concrete, 4,800 iron plates, circuits, processing units, low-density structure and a loaded rocket).
-- Drawn: `town.plan` (from `metal`): a wide rock tour for tungsten, the raft's second trip, the town built through a landing pad whose hand feeds a roboport.
+- Benched (free): gun turrets against the small demolisher (`worm_bench*.plan`): 34 to 125 guns fail, 202 with ten rounds each win in 16 seconds.
+- Drawn: `metal.plan` (an outpost of three big drills on the tungsten, the spider as a cart, tungsten plate, metallurgic packs); `silo.plan` (a silo on Vulcanus), not adapted to the way rockets are loaded now.
 
 ## Next
-Town up; third trip with electric engines, plastic and rocket fuel for a silo on Vulcanus; from there foundries and calcite home (50 ore + 1 calcite give about 112 plates, against 50), and metallurgic science.
+The second demolisher (`hunt4.plan`): the tungsten lies on its land, not the first one's. Then `metal.plan`, metallurgic science. Then oil from coal on Vulcanus (simple coal liquefaction is known), so that plastic and sulfur no longer come from the island, whose reactor has about a dozen cells left.
 
 ## Failed, and mended
 - The first blue_run froze at 90 % of rocket-silo (7:20). The second iron mine lay on the thin south edge of the ore and was dug out by about 5:40; no iron for gears, no engines, no blue,
@@ -50,6 +56,14 @@ Town up; third trip with electric engines, plastic and rocket fuel for a silo on
 - The raft was lost once waiting over Vulcanus: 38 rounds a minute fired, 19 made. She drops her pods and leaves in the same two minutes. A leg costs about 1,000 rounds.
 - The town's bench died twice of one loop: robots' charging pulled the grid down, so the calcite drills slowed, so the steam stopped. The well lives on panels of its own, and the town's grid is not joined to the camp's.
 - What looked like a lava pool on my map was cliffs drawn with the same sign.
+
+- Town, first try: the raft took 13 hours to load, because the silo's own loading sends only full tonnes of one item. `lua/topup.lua` asks robots for a mixed load on the standing rocket: 90 minutes.
+- Town, first try: the pod with the landing pad lay unopened an hour (the order to empty it reached one tile past the spider's robots and was refused each minute); the raft shot itself dry waiting.
+- The petroleum tank filled and stopped the refineries, and with them rocket fuel. The light oil's cracker went, the tank was set anew.
+- Two workshop chests ate the circuits and steel meant for the first foundries, a pack hub the inserters meant for its own arms. What is scarce must be asked for by one chest only until the makers stand.
+- An asteroid took two floor tiles from over the raft's buried fuel pipe; the thruster ran dry and she could not leave. She now carries twelve spare tiles.
+- The first gun block broke: 35 of 198 guns empty, the rest with six rounds. Ten in each won.
+- The outpost and the spider were lost at once: `lua/lands.lua` shows whose land a chunk is; it was not looked at first.
 
 ## Learned
 - The kit has no furnaces: the hub's first job is six of them. Hub = one requester chest, four machines, two shared output chests (provider chests need blue science, the kit has ten).
