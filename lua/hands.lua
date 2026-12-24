@@ -1,5 +1,5 @@
 -- the hands of a box: what each holds, from and to. ARGS x0,y0,x1,y1
-local a = {} for n in ARGS.words[1]:gmatch("-?%d+") do a[#a+1] = tonumber(n) end
+local a = {} for n in ARGS.words[1]:gsub("_", "-"):gmatch("-?%d+") do a[#a+1] = tonumber(n) end
 for _, e in pairs(game.surfaces.nauvis.find_entities_filtered{area={{a[1],a[2]},{a[3]+1,a[4]+1}}, type="inserter"}) do
  local p, d = e.pickup_position, e.drop_position local t = e.drop_target local s = e.pickup_target
  local st = "" for k, v in pairs(defines.entity_status) do if v == e.status then st = k end end

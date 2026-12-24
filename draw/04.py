@@ -14,7 +14,7 @@ gear3 = {A}iron-gear-wheel> @({g3[0]}, {g3[1]})
 gear4 = {A}iron-gear-wheel> @({g4[0]}, {g4[1]})
 stick = {A}iron-stick> @({sk[0]}, {sk[1]})
 {knot("kc", *kc, n=("pipe", 100), e=("pipe-to-ground", 40), s=("medium-electric-pole", 60), w=("long-handed-inserter", 50))}
-{knot("kd", *kd, n=("gun-turret", 20), e=("firearm-magazine", 200), s=("assembling-machine-2", 10), w=("chemical-plant", 6))}
+{knot("kd", *kd, n=("gun-turret", 20), e=("firearm-magazine", 200), s=("assembling-machine-2", 40), w=("chemical-plant", 6))}
 {knot("ke", *ke, n=("oil-refinery", 3), e=("pumpjack", 3), s=("storage-tank", 4), w=("steel-furnace", 20))}
 am1 = Requester<item=assembling-machine-1, count=4> @({a1[0]}, {a1[1]})
 more feore4: {fe} -> fs4[0].ore_in

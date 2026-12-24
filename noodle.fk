@@ -138,7 +138,7 @@ kc_n = Assembler<entity=assembling-machine-1, recipe=pipe> @(-24, 0)
 kc_e = Assembler<entity=assembling-machine-1, recipe=pipe-to-ground> @(-21, 3)
 kc_s = Assembler<entity=assembling-machine-1, recipe=medium-electric-pole> @(-24, 6)
 kc_w = Assembler<entity=assembling-machine-1, recipe=long-handed-inserter> @(-27, 3)
-kd = Knot<n=gun-turret, nn=20, e=firearm-magazine, ne=200, s=assembling-machine-2, ns=10, w=chemical-plant, nw=6, chest=storage-chest> @(-26, -10)
+kd = Knot<n=gun-turret, nn=20, e=firearm-magazine, ne=200, s=assembling-machine-2, ns=40, w=chemical-plant, nw=6, chest=storage-chest> @(-26, -10)
 kd_n = Assembler<entity=assembling-machine-1, recipe=gun-turret> @(-26, -13)
 kd_e = Assembler<entity=assembling-machine-1, recipe=firearm-magazine> @(-23, -10)
 kd_s = Assembler<entity=assembling-machine-1, recipe=assembling-machine-2> @(-26, -7)
@@ -196,6 +196,26 @@ stq = Requester<item=steel-plate, count=100> @(-37, -9)
 pump2 = OffshorePump @(-14, -46, rot 0)
 cs3 = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=8> @(-54, 8)
 
+# --- day 7: circuits were starving at 16 a minute. A fourth iron row, more copper, a second nest of circuits, better assemblers at the throats
+fe_k0 = Drill<item=iron-ore> @(-34, 75, rot 2)
+fe_k1 = Drill<item=iron-ore> @(-34, 79)
+fe_l0 = Drill<item=iron-ore> @(-28, 72, rot 2)
+fe_l1 = Drill<item=iron-ore> @(-28, 76)
+fe_m0 = Drill<item=iron-ore> @(-15, 85, rot 2)
+fe_m1 = Drill<item=iron-ore> @(-15, 89)
+fe_n0 = Drill<item=iron-ore> @(-12, 85, rot 2)
+fe_n1 = Drill<item=iron-ore> @(-12, 89)
+co_r0 = Drill<item=coal> @(41, 48, rot 2)
+co_r1 = Drill<item=coal> @(41, 52)
+ec3_1 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(-18, 21)
+ec3_2 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(-48, 19)
+cab7_1 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(13, 10)
+cab7_2 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(-53, 18)
+cab7_3 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(5, 0)
+gear7_1 = Assembler<entity=assembling-machine-2, recipe=iron-gear-wheel> @(47, 35)
+
+fs5 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(-66, 52)
+
 
 # the long nets
 net water: pump.out -> plant.water
@@ -241,7 +261,7 @@ net water2: pump2.out -> sulf.in1
 net cuore6: cu_g0.out, cu_g1.out, cu_h0.out, cu_h1.out, cu_i0.out, cu_i1.out -> cs3[0].ore_in
 net coal6: co_k0.out, co_k1.out -> cs3[0].fuel_in
 net coalp: co_p0.out, co_p1.out -> plas.feed
-net cuplate6: cs3[-1].p_out -> cab3_1.feed, cab3_2.feed, crc1.feed
+net cuplate6: cs3[-1].p_out -> cab3_1.feed, cab3_2.feed, crc1.feed, cab7_1.feed, cab7_2.feed, cab7_3.feed
 net cable6: cab3_1.take, cab3_2.take -> ec2_1.feed
 net cable7: crc1.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed
 net circuit6: ec2_1.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed
@@ -253,3 +273,9 @@ net steel6: stq.take rate=1/s -> eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng
 net engines: eng1.take, eng2.take, eng3.take, eng4.take, eng5.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed
 net sulfur: sulf.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed
 net blue: blue1.take, blue2.take, blue3.take, blue4.take, blue5.take, blue6.take -> labs[0].i4
+net feore7: fe_k0.out, fe_k1.out, fe_l0.out, fe_l1.out, fe_m0.out, fe_m1.out, fe_n0.out, fe_n1.out -> fs5[0].ore_in
+net coal7: co_r0.out, co_r1.out -> fs5[0].fuel_in
+net feplate7: fs5[-1].p_out -> ec3_1.feed, ec3_2.feed, gear7_1.feed, ec1.feed
+net cable8: cab7_1.take, cab7_2.take, cab7_3.take -> ec3_1.feed, ec3_2.feed
+net circuit7: ec3_1.take, ec3_2.take -> gi.feed, rc1.feed, rc2.feed, rc3.feed
+net gear7: gear7_1.take -> gi.feed, gb.feed

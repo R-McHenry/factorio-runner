@@ -112,6 +112,9 @@ def main(step, day, groups=(), research="none", tier="transport-belt", hands=("i
         if "mining-drill" in e.name:
             it = dict(e.attrs).get("item") or dict(e.attrs).get("resource"); n = {o: len(set(map(tuple, lay.cells(CAT, e))) & m) for o, m in ore.items()}
             if not any(n.values()): print("  DRILL ON NOTHING", k)
+    from better import BETTER
+    up = [dataclasses.replace(e, name=BETTER[k.split("/")[0]][1]) for k, e in lay.entities.items() if k.split("/")[0] in BETTER and BETTER[k.split("/")[0]][0] <= day and e.name == "assembling-machine-1"]
+    if up: lay = lay.with_entities(up)
     write_layout(lay, P(state)); n = write_layout(lay, P(f"out/{step}.fkp")).entities
     print(f"{step}: {n} pieces, route {t1-t0:.0f}s judge {t2-t1:.0f}s all {time.time()-t0:.0f}s verdict {j.verdict.complete if hasattr(j.verdict,'complete') else j.verdict}")
     print("  ", ", ".join(f"{l.item} {l.count:g}" for l in bill_of(lay).lines))

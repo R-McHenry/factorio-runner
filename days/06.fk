@@ -1,0 +1,27 @@
+# --- day 7: circuits were starving at 16 a minute. A fourth iron row, more copper, a second nest of circuits, better assemblers at the throats
+fe_k0 = Drill<item=iron-ore> @(-34, 75, rot 2)
+fe_k1 = Drill<item=iron-ore> @(-34, 79)
+fe_l0 = Drill<item=iron-ore> @(-28, 72, rot 2)
+fe_l1 = Drill<item=iron-ore> @(-28, 76)
+fe_m0 = Drill<item=iron-ore> @(-15, 85, rot 2)
+fe_m1 = Drill<item=iron-ore> @(-15, 89)
+fe_n0 = Drill<item=iron-ore> @(-12, 85, rot 2)
+fe_n1 = Drill<item=iron-ore> @(-12, 89)
+co_r0 = Drill<item=coal> @(41, 48, rot 2)
+co_r1 = Drill<item=coal> @(41, 52)
+ec3_1 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(-18, 21)
+ec3_2 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(-48, 19)
+cab7_1 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(13, 10)
+cab7_2 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(-53, 18)
+cab7_3 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(5, 0)
+gear7_1 = Assembler<entity=assembling-machine-2, recipe=iron-gear-wheel> @(47, 35)
+
+fs5 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(-66, 52)
+more feore7: fe_k0.out, fe_k1.out, fe_l0.out, fe_l1.out, fe_m0.out, fe_m1.out, fe_n0.out, fe_n1.out -> fs5[0].ore_in
+more coal7: co_r0.out, co_r1.out -> fs5[0].fuel_in
+more feplate7: fs5[-1].p_out -> ec3_1.feed, ec3_2.feed, gear7_1.feed, ec1.feed
+more cuplate6: -> cab7_1.feed, cab7_2.feed, cab7_3.feed
+more cable8: cab7_1.take, cab7_2.take, cab7_3.take -> ec3_1.feed, ec3_2.feed
+more circuit7: ec3_1.take, ec3_2.take -> gi.feed, rc1.feed, rc2.feed, rc3.feed
+more gear7: gear7_1.take -> gi.feed, gb.feed
+
