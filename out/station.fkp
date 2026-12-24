@@ -11,17 +11,43 @@ e station9 inserter 4,-1 E
 e station10 assembling-machine-2 6,2 recipe=space-science-pack
 e station11 inserter 4,1 W
 e station12 inserter 4,3 E
-e station13 solar-panel -4,6
-e station14 solar-panel -1,6
-e station15 solar-panel 2,6
-e station16 solar-panel 5,6
-e station17 solar-panel -4,9
-e station18 solar-panel -1,9
-e station19 medium-electric-pole -1,-5
-e station20 medium-electric-pole -5,2
-e station21 medium-electric-pole 0,4
-e station22 medium-electric-pole 4,0
-w 0 copper station21 station20
-w 0 copper station22 station21
-w 0 copper station22 station19
-w 0 copper station20 station19
+e station13 inserter 3,-5 S
+e station14 gun-turret 4,-6
+e station15 inserter -5,-3 E
+e station16 gun-turret -6,-3
+e station17 inserter -5,3 E
+e station18 gun-turret -6,4
+e station19 inserter 4,-4 W
+e station20 gun-turret 6,-4
+e station21 inserter 2,4
+e station22 gun-turret 3,6
+e station23 assembling-machine-2 -3,6 recipe=firearm-magazine
+e station24 inserter -2,4 S
+e station25 inserter -4,4 circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e station26 solar-panel 0,6
+e station27 solar-panel 5,6
+e station28 solar-panel -1,9
+e station29 solar-panel 2,9
+e station30 solar-panel 5,9
+e station31 solar-panel -1,13
+e station32 solar-panel 2,13
+e station33 solar-panel 5,13
+e station34 medium-electric-pole -1,-5
+e station35 medium-electric-pole 2,-5
+e station36 medium-electric-pole -5,-2
+e station37 medium-electric-pole -5,2
+e station38 medium-electric-pole 0,4
+e station39 medium-electric-pole 4,0
+e station40 medium-electric-pole 2,7
+e station41 medium-electric-pole 2,11
+w 0 copper station35 station34
+w 0 copper station40 station38
+w 0 copper station37 station36
+w 0 copper station41 station40
+w 0 copper station36 station34
+w 0 copper station38 station37
+w 0 copper station39 station35
+w 0 copper station39 station38
+w 0 copper station39 station34
+w 0 copper station36 station35
+w 0 copper station40 station37
