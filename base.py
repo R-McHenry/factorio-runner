@@ -623,7 +623,7 @@ PRE.append(S34)
 def coalplant():
     """thirteen boilers on coal, east of the smelters; burner hands, so that it starts again by itself after a blackout"""
     w.begin('coalplant'); w.reserved=set(); w.strict=False; need=[]
-    w.take(60,51); w.split(60,50,E); 
+    w.take(60,51); w.split(60,50,E,output_priority='left'); 
     for x,t in ((61,'input'),(65,'output'),(66,'input'),(69,'output')): w.put('fast-underground-belt',x,50,E,type=t)
     for x in range(100,125,4):
         w.put('boiler',x,48,N); w.ins(x+1,50,N,'burner-inserter'); need+=[w.put('steam-engine',x,y,N) for y in (43,38)]

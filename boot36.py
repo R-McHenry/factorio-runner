@@ -1,5 +1,6 @@
 LIB=True; exec(open('boot34.py').read())
 s=open('boot35.py').read(); exec(s[s.index("KEYS="):s.index("patch(); info")]); exec(s[s.index("def feed"):s.index("if g.lua(f\"local n=0")])
+g.lua("local e=s.find_entities_filtered{name='splitter',position={60.5,51}}[1] e.splitter_output_priority='left' rcon.print('coal first')")
 shop.fetch({'processing-unit':700,'low-density-structure':700})
 st.st=Study(g,['space-platform-thruster','planet-discovery-vulcanus'],('automation','logistic','chemical','space')); st.st()
 LIB2=True; t=open('boot37.py').read(); exec(t[t.index('from lasers'):t.index('st.st=Study')]); exec(t[t.index('def back'):t.index('if not globals')])
