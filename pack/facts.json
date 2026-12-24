@@ -1,0 +1,5082 @@
+{
+ "version": "2.1.28",
+ "mods": {
+  "base": "2.1.28"
+ },
+ "source": "read from the game over RCON in a private planner game (tools/read_facts.py, Factorio 2.1.28, mods base): prototypes.entity, .item, .fluid, .recipe, .virtual_signal, .quality; wire connectors and signals from entities created on the lab surface",
+ "notes": {
+  "energy_w": "W: energy_usage (or get_max_energy_usage) x 60 ticks",
+  "steam_per_s": "a boiler: energy_w / ((target - water's default temperature) x steam's heat capacity); an engine or turbine: fluid_usage_per_tick x 60",
+  "heat_w": "a reactor's energy use, and a heat-fed boiler's (heat exchanger)",
+  "signals": "what a constant combinator takes and puts on its wire, by signal type",
+  "never_transmit": "taken by a constant combinator, never on its wire",
+  "refused": "how many prototypes of each type a combinator would not take",
+  "spoils": "{item: {ticks, result}}: every item that spoils, its spoil time in ticks and what it becomes (null: it vanishes), read with get_spoil_ticks() and spoil_result",
+  "reach": "an inserter's reach in tiles: its pickup position's distance from its centre (1 for every inserter but the long-handed one, 2)",
+  "enable_condition": "a circuit condition can enable it: its control behavior takes circuit_enable_disable and it has a wire connector"
+ },
+ "entities": {
+  "accumulator": {
+   "type": "accumulator",
+   "energy_source": "electric",
+   "energy_w": 300000,
+   "drain_w": 0,
+   "priority": "managed-accumulator",
+   "buffer_j": 5000000
+  },
+  "active-provider-chest": {
+   "type": "logistic-container"
+  },
+  "arithmetic-combinator": {
+   "type": "arithmetic-combinator",
+   "energy_source": "electric",
+   "energy_w": 1000,
+   "drain_w": 0,
+   "priority": "primary-input"
+  },
+  "artillery-turret": {
+   "type": "artillery-turret",
+   "enable_condition": true
+  },
+  "artillery-wagon": {
+   "type": "artillery-wagon"
+  },
+  "assembling-machine-1": {
+   "type": "assembling-machine",
+   "energy_source": "electric",
+   "energy_w": 75000,
+   "drain_w": 2500,
+   "priority": "secondary-input",
+   "crafting_speed": 0.5,
+   "crafting_categories": [
+    "advanced-crafting",
+    "crafting",
+    "parameters"
+   ],
+   "enable_condition": true
+  },
+  "assembling-machine-2": {
+   "type": "assembling-machine",
+   "energy_source": "electric",
+   "energy_w": 150000,
+   "drain_w": 5000,
+   "priority": "secondary-input",
+   "crafting_speed": 0.75,
+   "crafting_categories": [
+    "advanced-crafting",
+    "crafting",
+    "crafting-with-fluid",
+    "parameters"
+   ],
+   "module_slots": 2,
+   "allowed_effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "enable_condition": true
+  },
+  "assembling-machine-3": {
+   "type": "assembling-machine",
+   "energy_source": "electric",
+   "energy_w": 375000,
+   "drain_w": 12500,
+   "priority": "secondary-input",
+   "crafting_speed": 1.25,
+   "crafting_categories": [
+    "advanced-crafting",
+    "crafting",
+    "crafting-with-fluid",
+    "parameters"
+   ],
+   "module_slots": 4,
+   "allowed_effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "enable_condition": true
+  },
+  "beacon": {
+   "type": "beacon",
+   "energy_source": "electric",
+   "energy_w": 480000,
+   "drain_w": 480000,
+   "priority": "secondary-input",
+   "module_slots": 2,
+   "allowed_effects": [
+    "consumption",
+    "pollution",
+    "speed"
+   ],
+   "distribution_effectivity": 1.5,
+   "supply_area_distance": 3
+  },
+  "big-electric-pole": {
+   "type": "electric-pole"
+  },
+  "boiler": {
+   "type": "boiler",
+   "energy_source": "burner",
+   "energy_w": 1800000,
+   "burner": true,
+   "fuel_categories": [
+    "chemical"
+   ],
+   "effectivity": 1,
+   "target_temperature": 165,
+   "enable_condition": true
+  },
+  "bottomless-chest": {
+   "type": "container"
+  },
+  "buffer-chest": {
+   "type": "logistic-container"
+  },
+  "bulk-inserter": {
+   "type": "inserter",
+   "energy_source": "electric",
+   "energy_w": 168000,
+   "drain_w": 1000,
+   "priority": "secondary-input",
+   "reach": 1,
+   "enable_condition": true
+  },
+  "burner-generator": {
+   "type": "burner-generator",
+   "energy_source": "burner",
+   "energy_w": 1000000,
+   "burner": true,
+   "fuel_categories": [
+    "chemical"
+   ],
+   "effectivity": 0.5,
+   "power_output_w": 1000000
+  },
+  "burner-inserter": {
+   "type": "inserter",
+   "energy_source": "burner",
+   "energy_w": 144000,
+   "burner": true,
+   "fuel_categories": [
+    "chemical"
+   ],
+   "effectivity": 1,
+   "reach": 1,
+   "enable_condition": true
+  },
+  "burner-mining-drill": {
+   "type": "mining-drill",
+   "energy_source": "burner",
+   "energy_w": 150000,
+   "burner": true,
+   "fuel_categories": [
+    "chemical"
+   ],
+   "effectivity": 1,
+   "mining_speed": 0.25,
+   "mining_drill_radius": 0.99,
+   "resource_categories": [
+    "basic-solid"
+   ],
+   "drop_vector": [
+    -0.35,
+    -1.3
+   ],
+   "enable_condition": true
+  },
+  "car": {
+   "type": "car",
+   "energy_source": "burner",
+   "energy_w": 150000,
+   "burner": true,
+   "fuel_categories": [
+    "chemical"
+   ],
+   "effectivity": 1
+  },
+  "cargo-landing-pad": {
+   "type": "cargo-landing-pad"
+  },
+  "cargo-wagon": {
+   "type": "cargo-wagon"
+  },
+  "centrifuge": {
+   "type": "assembling-machine",
+   "energy_source": "electric",
+   "energy_w": 350000,
+   "drain_w": 11666.667,
+   "priority": "secondary-input",
+   "crafting_speed": 1,
+   "crafting_categories": [
+    "centrifuging",
+    "parameters"
+   ],
+   "module_slots": 2,
+   "allowed_effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "enable_condition": true
+  },
+  "chemical-plant": {
+   "type": "assembling-machine",
+   "energy_source": "electric",
+   "energy_w": 210000,
+   "drain_w": 7000,
+   "priority": "secondary-input",
+   "crafting_speed": 1,
+   "crafting_categories": [
+    "chemistry",
+    "parameters"
+   ],
+   "module_slots": 3,
+   "allowed_effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "enable_condition": true
+  },
+  "constant-combinator": {
+   "type": "constant-combinator"
+  },
+  "construction-robot": {
+   "type": "construction-robot",
+   "energy_w": 21000
+  },
+  "curved-rail-a": {
+   "type": "curved-rail-a"
+  },
+  "curved-rail-b": {
+   "type": "curved-rail-b"
+  },
+  "decider-combinator": {
+   "type": "decider-combinator",
+   "energy_source": "electric",
+   "energy_w": 1000,
+   "drain_w": 0,
+   "priority": "primary-input"
+  },
+  "display-panel": {
+   "type": "display-panel"
+  },
+  "electric-energy-interface": {
+   "type": "electric-energy-interface",
+   "energy_source": "electric",
+   "energy_w": null,
+   "drain_w": 0,
+   "priority": "dynamic",
+   "buffer_j": 10000000000
+  },
+  "electric-furnace": {
+   "type": "furnace",
+   "energy_source": "electric",
+   "energy_w": 180000,
+   "drain_w": 6000,
+   "priority": "secondary-input",
+   "crafting_speed": 2,
+   "crafting_categories": [
+    "smelting"
+   ],
+   "module_slots": 2,
+   "allowed_effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "enable_condition": true
+  },
+  "electric-mining-drill": {
+   "type": "mining-drill",
+   "energy_source": "electric",
+   "energy_w": 90000,
+   "drain_w": 0,
+   "priority": "secondary-input",
+   "mining_speed": 0.5,
+   "mining_drill_radius": 2.49,
+   "resource_categories": [
+    "basic-solid"
+   ],
+   "module_slots": 3,
+   "allowed_effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "drop_vector": [
+    0,
+    -1.85
+   ],
+   "enable_condition": true
+  },
+  "express-loader": {
+   "type": "loader",
+   "energy_source": "void",
+   "enable_condition": true
+  },
+  "express-splitter": {
+   "type": "splitter"
+  },
+  "express-transport-belt": {
+   "type": "transport-belt",
+   "enable_condition": true
+  },
+  "express-underground-belt": {
+   "type": "underground-belt"
+  },
+  "fast-inserter": {
+   "type": "inserter",
+   "energy_source": "electric",
+   "energy_w": 58800,
+   "drain_w": 500,
+   "priority": "secondary-input",
+   "reach": 1,
+   "enable_condition": true
+  },
+  "fast-loader": {
+   "type": "loader",
+   "energy_source": "void",
+   "enable_condition": true
+  },
+  "fast-splitter": {
+   "type": "splitter"
+  },
+  "fast-transport-belt": {
+   "type": "transport-belt",
+   "enable_condition": true
+  },
+  "fast-underground-belt": {
+   "type": "underground-belt"
+  },
+  "flamethrower-turret": {
+   "type": "fluid-turret",
+   "enable_condition": true
+  },
+  "fluid-wagon": {
+   "type": "fluid-wagon"
+  },
+  "gate": {
+   "type": "gate"
+  },
+  "gun-turret": {
+   "type": "ammo-turret",
+   "enable_condition": true
+  },
+  "half-diagonal-rail": {
+   "type": "half-diagonal-rail"
+  },
+  "heat-exchanger": {
+   "type": "boiler",
+   "energy_source": "heat",
+   "energy_w": 10000000,
+   "target_temperature": 500,
+   "enable_condition": true
+  },
+  "heat-interface": {
+   "type": "heat-interface"
+  },
+  "heat-pipe": {
+   "type": "heat-pipe"
+  },
+  "infinity-cargo-wagon": {
+   "type": "infinity-cargo-wagon"
+  },
+  "infinity-chest": {
+   "type": "infinity-container"
+  },
+  "infinity-pipe": {
+   "type": "infinity-pipe"
+  },
+  "inserter": {
+   "type": "inserter",
+   "energy_source": "electric",
+   "energy_w": 14700,
+   "drain_w": 400,
+   "priority": "secondary-input",
+   "reach": 1,
+   "enable_condition": true
+  },
+  "iron-chest": {
+   "type": "container"
+  },
+  "lab": {
+   "type": "lab",
+   "energy_source": "electric",
+   "energy_w": 60000,
+   "drain_w": 0,
+   "priority": "secondary-input",
+   "module_slots": 2,
+   "allowed_effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "speed"
+   ]
+  },
+  "land-mine": {
+   "type": "land-mine",
+   "enable_condition": true
+  },
+  "lane-splitter": {
+   "type": "lane-splitter"
+  },
+  "laser-turret": {
+   "type": "electric-turret",
+   "energy_source": "electric",
+   "energy_w": 1200000,
+   "drain_w": 24000,
+   "priority": "primary-input",
+   "buffer_j": 801000,
+   "enable_condition": true
+  },
+  "legacy-curved-rail": {
+   "type": "legacy-curved-rail"
+  },
+  "legacy-straight-rail": {
+   "type": "legacy-straight-rail"
+  },
+  "linked-belt": {
+   "type": "linked-belt"
+  },
+  "linked-chest": {
+   "type": "linked-container"
+  },
+  "loader": {
+   "type": "loader",
+   "energy_source": "void",
+   "enable_condition": true
+  },
+  "locomotive": {
+   "type": "locomotive",
+   "energy_source": "burner",
+   "energy_w": 600000,
+   "burner": true,
+   "fuel_categories": [
+    "chemical"
+   ],
+   "effectivity": 1
+  },
+  "logistic-robot": {
+   "type": "logistic-robot",
+   "energy_w": 18000
+  },
+  "long-handed-inserter": {
+   "type": "inserter",
+   "energy_source": "electric",
+   "energy_w": 21000,
+   "drain_w": 400,
+   "priority": "secondary-input",
+   "reach": 2,
+   "enable_condition": true
+  },
+  "medium-electric-pole": {
+   "type": "electric-pole"
+  },
+  "nuclear-reactor": {
+   "type": "reactor",
+   "energy_source": "burner",
+   "energy_w": 40000000,
+   "burner": true,
+   "fuel_categories": [
+    "nuclear"
+   ],
+   "effectivity": 1,
+   "neighbour_bonus": 1
+  },
+  "offshore-pump": {
+   "type": "offshore-pump",
+   "energy_source": "void",
+   "energy_w": 60000,
+   "enable_condition": true
+  },
+  "oil-refinery": {
+   "type": "assembling-machine",
+   "energy_source": "electric",
+   "energy_w": 420000,
+   "drain_w": 14000,
+   "priority": "secondary-input",
+   "crafting_speed": 1,
+   "crafting_categories": [
+    "oil-processing",
+    "parameters"
+   ],
+   "module_slots": 3,
+   "allowed_effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "speed"
+   ],
+   "enable_condition": true
+  },
+  "one-way-valve": {
+   "type": "valve"
+  },
+  "overflow-valve": {
+   "type": "valve"
+  },
+  "passive-provider-chest": {
+   "type": "logistic-container"
+  },
+  "pipe": {
+   "type": "pipe"
+  },
+  "pipe-to-ground": {
+   "type": "pipe-to-ground"
+  },
+  "power-switch": {
+   "type": "power-switch",
+   "enable_condition": true
+  },
+  "programmable-speaker": {
+   "type": "programmable-speaker",
+   "energy_source": "electric",
+   "energy_w": 2000,
+   "drain_w": 0,
+   "priority": "secondary-input"
+  },
+  "proxy-container": {
+   "type": "proxy-container"
+  },
+  "pump": {
+   "type": "pump",
+   "energy_source": "electric",
+   "energy_w": 29000,
+   "drain_w": 1000,
+   "priority": "secondary-input",
+   "enable_condition": true
+  },
+  "pumpjack": {
+   "type": "mining-drill",
+   "energy_source": "electric",
+   "energy_w": 90000,
+   "drain_w": 0,
+   "priority": "secondary-input",
+   "mining_speed": 1,
+   "mining_drill_radius": 0.49,
+   "resource_categories": [
+    "basic-fluid"
+   ],
+   "module_slots": 2,
+   "allowed_effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "drop_vector": [
+    0,
+    0
+   ],
+   "enable_condition": true
+  },
+  "radar": {
+   "type": "radar",
+   "energy_source": "electric",
+   "energy_w": 300000,
+   "drain_w": 0,
+   "priority": "secondary-input"
+  },
+  "rail-chain-signal": {
+   "type": "rail-chain-signal"
+  },
+  "rail-signal": {
+   "type": "rail-signal"
+  },
+  "requester-chest": {
+   "type": "logistic-container"
+  },
+  "roboport": {
+   "type": "roboport",
+   "energy_source": "electric",
+   "energy_w": 50000,
+   "drain_w": 50000,
+   "priority": "secondary-input",
+   "buffer_j": 100000000
+  },
+  "rocket-silo": {
+   "type": "rocket-silo",
+   "energy_source": "electric",
+   "energy_w": 250000,
+   "drain_w": 8333.333,
+   "priority": "primary-input",
+   "crafting_speed": 1,
+   "crafting_categories": [
+    "parameters",
+    "rocket-building"
+   ],
+   "module_slots": 4,
+   "allowed_effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "speed"
+   ]
+  },
+  "selector-combinator": {
+   "type": "selector-combinator",
+   "energy_source": "electric",
+   "energy_w": 1000,
+   "drain_w": 0,
+   "priority": "primary-input"
+  },
+  "simple-entity-with-force": {
+   "type": "simple-entity-with-force"
+  },
+  "simple-entity-with-owner": {
+   "type": "simple-entity-with-owner"
+  },
+  "small-electric-pole": {
+   "type": "electric-pole"
+  },
+  "small-lamp": {
+   "type": "lamp",
+   "energy_source": "electric",
+   "energy_w": 5000,
+   "drain_w": 0,
+   "priority": "lamp",
+   "enable_condition": true
+  },
+  "solar-panel": {
+   "type": "solar-panel",
+   "energy_source": "electric",
+   "drain_w": 0,
+   "priority": "solar"
+  },
+  "spidertron": {
+   "type": "spider-vehicle",
+   "energy_source": "void",
+   "energy_w": 250000
+  },
+  "splitter": {
+   "type": "splitter"
+  },
+  "steam-engine": {
+   "type": "generator",
+   "energy_source": "electric",
+   "drain_w": 0,
+   "priority": "secondary-output",
+   "power_output_w": 900000,
+   "maximum_temperature": 165,
+   "fluid_per_s": 30
+  },
+  "steam-turbine": {
+   "type": "generator",
+   "energy_source": "electric",
+   "drain_w": 0,
+   "priority": "secondary-output",
+   "power_output_w": 5820000,
+   "maximum_temperature": 500,
+   "fluid_per_s": 60
+  },
+  "steel-chest": {
+   "type": "container"
+  },
+  "steel-furnace": {
+   "type": "furnace",
+   "energy_source": "burner",
+   "energy_w": 90000,
+   "burner": true,
+   "fuel_categories": [
+    "chemical"
+   ],
+   "effectivity": 1,
+   "crafting_speed": 2,
+   "crafting_categories": [
+    "smelting"
+   ],
+   "enable_condition": true
+  },
+  "stone-furnace": {
+   "type": "furnace",
+   "energy_source": "burner",
+   "energy_w": 90000,
+   "burner": true,
+   "fuel_categories": [
+    "chemical"
+   ],
+   "effectivity": 1,
+   "crafting_speed": 1,
+   "crafting_categories": [
+    "smelting"
+   ],
+   "enable_condition": true
+  },
+  "stone-wall": {
+   "type": "wall"
+  },
+  "storage-chest": {
+   "type": "logistic-container"
+  },
+  "storage-tank": {
+   "type": "storage-tank"
+  },
+  "straight-rail": {
+   "type": "straight-rail"
+  },
+  "substation": {
+   "type": "electric-pole"
+  },
+  "tank": {
+   "type": "car",
+   "energy_source": "burner",
+   "energy_w": 600000,
+   "burner": true,
+   "fuel_categories": [
+    "chemical"
+   ],
+   "effectivity": 1
+  },
+  "top-up-valve": {
+   "type": "valve"
+  },
+  "train-stop": {
+   "type": "train-stop",
+   "enable_condition": true
+  },
+  "transport-belt": {
+   "type": "transport-belt",
+   "enable_condition": true
+  },
+  "underground-belt": {
+   "type": "underground-belt"
+  },
+  "wooden-chest": {
+   "type": "container"
+  }
+ },
+ "resources": {
+  "crude-oil": {
+   "mining_time": 1,
+   "category": "basic-fluid",
+   "results": [
+    "crude-oil"
+   ],
+   "fluid_results": true,
+   "infinite": true
+  },
+  "coal": {
+   "mining_time": 1,
+   "category": "basic-solid",
+   "results": [
+    "coal"
+   ],
+   "fluid_results": false
+  },
+  "copper-ore": {
+   "mining_time": 1,
+   "category": "basic-solid",
+   "results": [
+    "copper-ore"
+   ],
+   "fluid_results": false
+  },
+  "iron-ore": {
+   "mining_time": 1,
+   "category": "basic-solid",
+   "results": [
+    "iron-ore"
+   ],
+   "fluid_results": false
+  },
+  "stone": {
+   "mining_time": 1,
+   "category": "basic-solid",
+   "results": [
+    "stone"
+   ],
+   "fluid_results": false
+  },
+  "uranium-ore": {
+   "mining_time": 2,
+   "category": "basic-solid",
+   "results": [
+    "uranium-ore"
+   ],
+   "fluid_results": false,
+   "required_fluid": "sulfuric-acid",
+   "fluid_amount": 10
+  }
+ },
+ "fuels": {
+  "coal": {
+   "fuel_value_j": 4000000,
+   "category": "chemical"
+  },
+  "nuclear-fuel": {
+   "fuel_value_j": 1210000000,
+   "category": "chemical"
+  },
+  "rocket-fuel": {
+   "fuel_value_j": 100000000,
+   "category": "chemical"
+  },
+  "solid-fuel": {
+   "fuel_value_j": 12000000,
+   "category": "chemical"
+  },
+  "uranium-fuel-cell": {
+   "fuel_value_j": 8000000000,
+   "category": "nuclear",
+   "burnt_result": "depleted-uranium-fuel-cell"
+  },
+  "wood": {
+   "fuel_value_j": 2000000,
+   "category": "chemical"
+  }
+ },
+ "modules": {
+  "speed-module": {
+   "category": "speed",
+   "tier": 1,
+   "effects": {
+    "consumption": 0.5,
+    "quality": -0.01,
+    "speed": 0.2
+   },
+   "effects_by_quality": {
+    "normal": {
+     "consumption": 0.5,
+     "quality": -0.01,
+     "speed": 0.2
+    }
+   }
+  },
+  "speed-module-2": {
+   "category": "speed",
+   "tier": 2,
+   "effects": {
+    "consumption": 0.6,
+    "quality": -0.015,
+    "speed": 0.3
+   },
+   "effects_by_quality": {
+    "normal": {
+     "consumption": 0.6,
+     "quality": -0.015,
+     "speed": 0.3
+    }
+   }
+  },
+  "speed-module-3": {
+   "category": "speed",
+   "tier": 3,
+   "effects": {
+    "consumption": 0.7,
+    "quality": -0.025,
+    "speed": 0.5
+   },
+   "effects_by_quality": {
+    "normal": {
+     "consumption": 0.7,
+     "quality": -0.025,
+     "speed": 0.5
+    }
+   }
+  },
+  "efficiency-module": {
+   "category": "efficiency",
+   "tier": 1,
+   "effects": {
+    "consumption": -0.3
+   },
+   "effects_by_quality": {
+    "normal": {
+     "consumption": -0.3
+    }
+   }
+  },
+  "efficiency-module-2": {
+   "category": "efficiency",
+   "tier": 2,
+   "effects": {
+    "consumption": -0.4
+   },
+   "effects_by_quality": {
+    "normal": {
+     "consumption": -0.4
+    }
+   }
+  },
+  "efficiency-module-3": {
+   "category": "efficiency",
+   "tier": 3,
+   "effects": {
+    "consumption": -0.5
+   },
+   "effects_by_quality": {
+    "normal": {
+     "consumption": -0.5
+    }
+   }
+  },
+  "productivity-module": {
+   "category": "productivity",
+   "tier": 1,
+   "effects": {
+    "consumption": 0.4,
+    "pollution": 0.05,
+    "productivity": 0.04,
+    "speed": -0.05
+   },
+   "effects_by_quality": {
+    "normal": {
+     "consumption": 0.4,
+     "pollution": 0.05,
+     "productivity": 0.04,
+     "speed": -0.05
+    }
+   }
+  },
+  "productivity-module-2": {
+   "category": "productivity",
+   "tier": 2,
+   "effects": {
+    "consumption": 0.6,
+    "pollution": 0.07,
+    "productivity": 0.06,
+    "speed": -0.1
+   },
+   "effects_by_quality": {
+    "normal": {
+     "consumption": 0.6,
+     "pollution": 0.07,
+     "productivity": 0.06,
+     "speed": -0.1
+    }
+   }
+  },
+  "productivity-module-3": {
+   "category": "productivity",
+   "tier": 3,
+   "effects": {
+    "consumption": 0.8,
+    "pollution": 0.1,
+    "productivity": 0.1,
+    "speed": -0.15
+   },
+   "effects_by_quality": {
+    "normal": {
+     "consumption": 0.8,
+     "pollution": 0.1,
+     "productivity": 0.1,
+     "speed": -0.15
+    }
+   }
+  }
+ },
+ "qualities": {
+  "normal": {
+   "level": 0,
+   "hidden": true,
+   "next_probability": 1,
+   "chain_probability": 0.1,
+   "previous_probability": 0,
+   "previous_chain_probability": 0,
+   "default_multiplier": 1,
+   "crafting_machine_speed_multiplier": 1,
+   "crafting_machine_energy_usage_multiplier": 1,
+   "crafting_machine_module_slots_bonus": 0,
+   "mining_drill_module_slots_bonus": 0,
+   "beacon_module_slots_bonus": 0,
+   "lab_module_slots_bonus": 0,
+   "lab_research_speed_multiplier": 1,
+   "inserter_speed_multiplier": 1,
+   "mining_drill_resource_drain_multiplier": 1,
+   "beacon_power_usage_multiplier": 1,
+   "science_pack_drain_multiplier": 1,
+   "module_speed_multiplier": 1,
+   "module_productivity_multiplier": 1,
+   "module_quality_multiplier": 1,
+   "module_consumption_multiplier": 1,
+   "module_pollution_multiplier": 1,
+   "rolls": [
+    {
+     "effect": 0.01,
+     "chances": {
+      "normal": 1
+     }
+    },
+    {
+     "effect": 0.1,
+     "chances": {
+      "normal": 1
+     }
+    },
+    {
+     "effect": 0.25,
+     "chances": {
+      "normal": 1
+     }
+    },
+    {
+     "effect": 1,
+     "chances": {
+      "normal": 1
+     }
+    }
+   ]
+  }
+ },
+ "fluids": {
+  "crude-oil": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 25,
+   "max_temperature": 25
+  },
+  "fluid-unknown": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 0,
+   "max_temperature": 0
+  },
+  "heavy-oil": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 25,
+   "max_temperature": 25
+  },
+  "light-oil": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 25,
+   "max_temperature": 25
+  },
+  "lubricant": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 25,
+   "max_temperature": 25
+  },
+  "parameter-0": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 25,
+   "max_temperature": 25
+  },
+  "parameter-1": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 25,
+   "max_temperature": 25
+  },
+  "parameter-2": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 25,
+   "max_temperature": 25
+  },
+  "parameter-3": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 25,
+   "max_temperature": 25
+  },
+  "parameter-4": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 25,
+   "max_temperature": 25
+  },
+  "parameter-5": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 25,
+   "max_temperature": 25
+  },
+  "parameter-6": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 25,
+   "max_temperature": 25
+  },
+  "parameter-7": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 25,
+   "max_temperature": 25
+  },
+  "parameter-8": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 25,
+   "max_temperature": 25
+  },
+  "parameter-9": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 25,
+   "max_temperature": 25
+  },
+  "petroleum-gas": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 25,
+   "max_temperature": 25
+  },
+  "steam": {
+   "heat_capacity_j": 200,
+   "default_temperature": 15,
+   "max_temperature": 500
+  },
+  "sulfuric-acid": {
+   "heat_capacity_j": 1000,
+   "default_temperature": 25,
+   "max_temperature": 25
+  },
+  "water": {
+   "heat_capacity_j": 2000,
+   "default_temperature": 15,
+   "max_temperature": 100
+  }
+ },
+ "recipes": {
+  "accumulator": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "active-provider-chest": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "advanced-circuit": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "advanced-oil-processing": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "oil-processing"
+   ],
+   "max_productivity": 3,
+   "can_set_quality": false
+  },
+  "arithmetic-combinator": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "artillery-shell": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "artillery-turret": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "artillery-wagon": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "assembling-machine-1": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "assembling-machine-2": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "assembling-machine-3": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "atomic-bomb": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "automation-science-pack": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "barrel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "basic-oil-processing": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "oil-processing"
+   ],
+   "max_productivity": 3,
+   "can_set_quality": false
+  },
+  "battery": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "chemistry"
+   ],
+   "max_productivity": 3
+  },
+  "battery-equipment": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "battery-mk2-equipment": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "beacon": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "belt-immunity-equipment": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "big-electric-pole": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "boiler": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "buffer-chest": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "bulk-inserter": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "burner-inserter": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "burner-mining-drill": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "cannon-shell": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "car": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "cargo-landing-pad": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "cargo-wagon": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "centrifuge": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "chemical-plant": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "chemical-science-pack": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "cliff-explosives": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "cluster-grenade": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "coal-liquefaction": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "oil-processing"
+   ],
+   "max_productivity": 3
+  },
+  "combat-shotgun": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "concrete": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "constant-combinator": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "construction-robot": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "copper-cable": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "copper-plate": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "smelting"
+   ],
+   "max_productivity": 3
+  },
+  "crude-oil-barrel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "decider-combinator": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "defender-capsule": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "destroyer-capsule": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "discharge-defense-equipment": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "display-panel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "distractor-capsule": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "efficiency-module": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "efficiency-module-2": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "efficiency-module-3": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "electric-engine-unit": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "electric-furnace": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "electric-mining-drill": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "electronic-circuit": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "empty-crude-oil-barrel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "empty-heavy-oil-barrel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "empty-light-oil-barrel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "empty-lubricant-barrel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "empty-petroleum-gas-barrel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "empty-sulfuric-acid-barrel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "empty-water-barrel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "energy-shield-equipment": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "energy-shield-mk2-equipment": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "engine-unit": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "advanced-crafting"
+   ],
+   "max_productivity": 3
+  },
+  "exoskeleton-equipment": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "explosive-cannon-shell": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "explosive-rocket": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "explosive-uranium-cannon-shell": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "explosives": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "chemistry"
+   ],
+   "max_productivity": 3
+  },
+  "express-loader": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "express-splitter": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "express-transport-belt": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "express-underground-belt": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "fast-inserter": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "fast-loader": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "fast-splitter": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "fast-transport-belt": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "fast-underground-belt": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "firearm-magazine": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "fission-reactor-equipment": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "flamethrower": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "flamethrower-ammo": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "chemistry"
+   ],
+   "max_productivity": 3
+  },
+  "flamethrower-turret": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "fluid-wagon": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "flying-robot-frame": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "gate": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "grenade": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "gun-turret": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "hazard-concrete": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "heat-exchanger": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "heat-pipe": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "heavy-armor": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "heavy-oil-barrel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "heavy-oil-cracking": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "chemistry"
+   ],
+   "max_productivity": 3,
+   "can_set_quality": false
+  },
+  "inserter": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "iron-chest": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "iron-gear-wheel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "iron-plate": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "smelting"
+   ],
+   "max_productivity": 3
+  },
+  "iron-stick": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "kovarex-enrichment-process": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "speed"
+   ],
+   "categories": [
+    "centrifuging"
+   ],
+   "max_productivity": 3
+  },
+  "lab": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "land-mine": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "landfill": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "laser-turret": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "light-armor": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "light-oil-barrel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "light-oil-cracking": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "chemistry"
+   ],
+   "max_productivity": 3,
+   "can_set_quality": false
+  },
+  "loader": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "locomotive": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "logistic-robot": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "logistic-science-pack": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "long-handed-inserter": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "low-density-structure": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "lubricant": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "chemistry"
+   ],
+   "max_productivity": 3,
+   "can_set_quality": false
+  },
+  "lubricant-barrel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "medium-electric-pole": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "military-science-pack": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "modular-armor": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "night-vision-equipment": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "nuclear-fuel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "centrifuging"
+   ],
+   "max_productivity": 3
+  },
+  "nuclear-fuel-reprocessing": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "centrifuging"
+   ],
+   "max_productivity": 3
+  },
+  "nuclear-reactor": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "offshore-pump": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "oil-refinery": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "parameter-0": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "parameters"
+   ],
+   "max_productivity": 3
+  },
+  "parameter-1": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "parameters"
+   ],
+   "max_productivity": 3
+  },
+  "parameter-2": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "parameters"
+   ],
+   "max_productivity": 3
+  },
+  "parameter-3": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "parameters"
+   ],
+   "max_productivity": 3
+  },
+  "parameter-4": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "parameters"
+   ],
+   "max_productivity": 3
+  },
+  "parameter-5": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "parameters"
+   ],
+   "max_productivity": 3
+  },
+  "parameter-6": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "parameters"
+   ],
+   "max_productivity": 3
+  },
+  "parameter-7": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "parameters"
+   ],
+   "max_productivity": 3
+  },
+  "parameter-8": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "parameters"
+   ],
+   "max_productivity": 3
+  },
+  "parameter-9": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "parameters"
+   ],
+   "max_productivity": 3
+  },
+  "passive-provider-chest": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "personal-laser-defense-equipment": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "personal-roboport-equipment": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "personal-roboport-mk2-equipment": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "petroleum-gas-barrel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "piercing-rounds-magazine": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "piercing-shotgun-shell": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "pipe": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "pipe-to-ground": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "pistol": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "plastic-bar": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "chemistry"
+   ],
+   "max_productivity": 3
+  },
+  "poison-capsule": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "power-armor": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "power-armor-mk2": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "power-switch": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "processing-unit": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "production-science-pack": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "productivity-module": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "productivity-module-2": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "productivity-module-3": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "programmable-speaker": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "pump": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "pumpjack": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "radar": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "rail": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "rail-chain-signal": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "rail-signal": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "recipe-unknown": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3,
+   "can_set_quality": false
+  },
+  "refined-concrete": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "refined-hazard-concrete": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "repair-pack": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "requester-chest": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "roboport": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "rocket": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "rocket-fuel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "rocket-launcher": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "rocket-part": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "rocket-building"
+   ],
+   "max_productivity": 3
+  },
+  "rocket-silo": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "satellite": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "selector-combinator": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "shotgun": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "shotgun-shell": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "slowdown-capsule": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "small-electric-pole": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "small-lamp": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "solar-panel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "solar-panel-equipment": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "solid-fuel-from-heavy-oil": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "chemistry"
+   ],
+   "max_productivity": 3,
+   "can_set_quality": false
+  },
+  "solid-fuel-from-light-oil": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "chemistry"
+   ],
+   "max_productivity": 3,
+   "can_set_quality": false
+  },
+  "solid-fuel-from-petroleum-gas": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "chemistry"
+   ],
+   "max_productivity": 3,
+   "can_set_quality": false
+  },
+  "speed-module": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "speed-module-2": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "speed-module-3": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "spidertron": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "splitter": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "steam-engine": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "steam-turbine": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "steel-chest": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "steel-furnace": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "steel-plate": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "smelting"
+   ],
+   "max_productivity": 3
+  },
+  "stone-brick": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "smelting"
+   ],
+   "max_productivity": 3
+  },
+  "stone-furnace": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "stone-wall": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "storage-chest": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "storage-tank": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "submachine-gun": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "substation": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "sulfur": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "chemistry"
+   ],
+   "max_productivity": 3,
+   "can_set_quality": false
+  },
+  "sulfuric-acid": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "chemistry"
+   ],
+   "max_productivity": 3
+  },
+  "sulfuric-acid-barrel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "tank": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "train-stop": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "transport-belt": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "underground-belt": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "uranium-cannon-shell": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "uranium-fuel-cell": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "uranium-processing": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "centrifuging"
+   ],
+   "max_productivity": 3
+  },
+  "uranium-rounds-magazine": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "utility-science-pack": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "productivity",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  },
+  "water-barrel": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "speed"
+   ],
+   "categories": [
+    "crafting-with-fluid"
+   ],
+   "max_productivity": 3
+  },
+  "wooden-chest": {
+   "effects": [
+    "consumption",
+    "pollution",
+    "quality",
+    "speed"
+   ],
+   "categories": [
+    "crafting"
+   ],
+   "max_productivity": 3
+  }
+ },
+ "steam_per_s": {
+  "boiler": 60.0,
+  "heat-exchanger": 103.09278350515464,
+  "steam-engine": 30,
+  "steam-turbine": 60
+ },
+ "heat_w": {
+  "heat-exchanger": 10000000,
+  "nuclear-reactor": 40000000
+ },
+ "circuit": {
+  "wire_reach": 9,
+  "wire_reach_counts": {
+   "7.5": 1,
+   "9": 71,
+   "10": 1,
+   "18": 1,
+   "32": 1
+  },
+  "connector_ids": {
+   "1": [
+    "circuit_red",
+    "combinator_input_red"
+   ],
+   "2": [
+    "circuit_green",
+    "combinator_input_green"
+   ],
+   "3": [
+    "combinator_output_red"
+   ],
+   "4": [
+    "combinator_output_green"
+   ],
+   "5": [
+    "pole_copper",
+    "power_switch_left_copper"
+   ],
+   "6": [
+    "power_switch_right_copper"
+   ]
+  }
+ },
+ "signals": {
+  "asteroid-chunk": [
+   "asteroid-chunk-unknown"
+  ],
+  "entity": [
+   "1x2-remnants",
+   "accumulator",
+   "accumulator-explosion",
+   "accumulator-remnants",
+   "acid-cloud",
+   "acid-cloud-visual-dummy",
+   "acid-splash-fire-spitter-behemoth",
+   "acid-splash-fire-spitter-big",
+   "acid-splash-fire-spitter-medium",
+   "acid-splash-fire-spitter-small",
+   "acid-splash-fire-worm-behemoth",
+   "acid-splash-fire-worm-big",
+   "acid-splash-fire-worm-medium",
+   "acid-splash-fire-worm-small",
+   "acid-sticker-behemoth",
+   "acid-sticker-big",
+   "acid-sticker-medium",
+   "acid-sticker-small",
+   "acid-stream-spitter-behemoth",
+   "acid-stream-spitter-big",
+   "acid-stream-spitter-medium",
+   "acid-stream-spitter-small",
+   "acid-stream-worm-behemoth",
+   "acid-stream-worm-big",
+   "acid-stream-worm-medium",
+   "acid-stream-worm-small",
+   "active-provider-chest",
+   "active-provider-chest-explosion",
+   "active-provider-chest-remnants",
+   "arithmetic-combinator",
+   "arithmetic-combinator-explosion",
+   "arithmetic-combinator-remnants",
+   "artillery-cannon-muzzle-flash",
+   "artillery-flare",
+   "artillery-projectile",
+   "artillery-turret",
+   "artillery-turret-explosion",
+   "artillery-turret-remnants",
+   "artillery-wagon",
+   "artillery-wagon-explosion",
+   "artillery-wagon-remnants",
+   "assembling-machine-1",
+   "assembling-machine-1-explosion",
+   "assembling-machine-1-remnants",
+   "assembling-machine-2",
+   "assembling-machine-2-explosion",
+   "assembling-machine-2-remnants",
+   "assembling-machine-3",
+   "assembling-machine-3-explosion",
+   "assembling-machine-3-remnants",
+   "atomic-bomb-ground-zero-projectile",
+   "atomic-bomb-wave",
+   "atomic-bomb-wave-spawns-cluster-nuke-explosion",
+   "atomic-bomb-wave-spawns-fire-smoke-explosion",
+   "atomic-bomb-wave-spawns-nuclear-smoke",
+   "atomic-bomb-wave-spawns-nuke-shockwave-explosion",
+   "atomic-fire-smoke",
+   "atomic-nuke-shockwave",
+   "atomic-rocket",
+   "beacon",
+   "beacon-explosion",
+   "beacon-remnants",
+   "behemoth-biter",
+   "behemoth-biter-corpse",
+   "behemoth-biter-die",
+   "behemoth-spitter",
+   "behemoth-spitter-corpse",
+   "behemoth-spitter-die",
+   "behemoth-worm-corpse",
+   "behemoth-worm-corpse-burrowed",
+   "behemoth-worm-die",
+   "behemoth-worm-turret",
+   "big-artillery-explosion",
+   "big-biter",
+   "big-biter-corpse",
+   "big-biter-die",
+   "big-electric-pole",
+   "big-electric-pole-explosion",
+   "big-electric-pole-remnants",
+   "big-explosion",
+   "big-remnants",
+   "big-rock",
+   "big-sand-rock",
+   "big-scorchmark",
+   "big-scorchmark-tintable",
+   "big-spitter",
+   "big-spitter-corpse",
+   "big-spitter-die",
+   "big-worm-corpse",
+   "big-worm-corpse-burrowed",
+   "big-worm-die",
+   "big-worm-turret",
+   "biter-spawner",
+   "biter-spawner-corpse",
+   "biter-spawner-die",
+   "blood-explosion-big",
+   "blood-explosion-huge",
+   "blood-explosion-small",
+   "blood-fountain",
+   "blood-fountain-big",
+   "blood-fountain-hit-spray",
+   "blue-chest",
+   "blue-laser",
+   "boiler",
+   "boiler-explosion",
+   "boiler-remnants",
+   "bottomless-chest",
+   "buffer-chest",
+   "buffer-chest-explosion",
+   "buffer-chest-remnants",
+   "bulk-inserter",
+   "bulk-inserter-explosion",
+   "bulk-inserter-remnants",
+   "burner-generator",
+   "burner-inserter",
+   "burner-inserter-explosion",
+   "burner-inserter-remnants",
+   "burner-mining-drill",
+   "burner-mining-drill-explosion",
+   "burner-mining-drill-remnants",
+   "cannon-projectile",
+   "car",
+   "car-explosion",
+   "car-remnants",
+   "cargo-landing-pad",
+   "cargo-landing-pad-remnants",
+   "cargo-pod",
+   "cargo-pod-container",
+   "cargo-pod-container-explosion",
+   "cargo-pod-container-remnants",
+   "cargo-pod-shadow",
+   "cargo-wagon",
+   "cargo-wagon-explosion",
+   "cargo-wagon-remnants",
+   "centrifuge",
+   "centrifuge-explosion",
+   "centrifuge-remnants",
+   "character",
+   "character-corpse",
+   "chemical-plant",
+   "chemical-plant-explosion",
+   "chemical-plant-remnants",
+   "cliff",
+   "cliff-explosives",
+   "cluster-grenade",
+   "cluster-nuke-explosion",
+   "coal",
+   "compi-speech-bubble",
+   "constant-combinator",
+   "constant-combinator-explosion",
+   "constant-combinator-remnants",
+   "construction-robot",
+   "construction-robot-explosion",
+   "construction-robot-remnants",
+   "copper-ore",
+   "crash-site-chest-1",
+   "crash-site-chest-2",
+   "crash-site-explosion-smoke",
+   "crash-site-fire-flame",
+   "crash-site-fire-smoke",
+   "crash-site-spaceship",
+   "crash-site-spaceship-wreck-big-1",
+   "crash-site-spaceship-wreck-big-2",
+   "crash-site-spaceship-wreck-medium-1",
+   "crash-site-spaceship-wreck-medium-2",
+   "crash-site-spaceship-wreck-medium-3",
+   "crash-site-spaceship-wreck-small-1",
+   "crash-site-spaceship-wreck-small-2",
+   "crash-site-spaceship-wreck-small-3",
+   "crash-site-spaceship-wreck-small-4",
+   "crash-site-spaceship-wreck-small-5",
+   "crash-site-spaceship-wreck-small-6",
+   "crude-oil",
+   "curved-rail-a",
+   "curved-rail-a-remnants",
+   "curved-rail-b",
+   "curved-rail-b-remnants",
+   "dead-dry-hairy-tree",
+   "dead-grey-trunk",
+   "dead-tree-desert",
+   "decider-combinator",
+   "decider-combinator-explosion",
+   "decider-combinator-remnants",
+   "deconstructible-tile-proxy",
+   "defender",
+   "defender-capsule",
+   "defender-remnants",
+   "defender-robot-explosion",
+   "depleted-mining-drill-proxy",
+   "destroyer",
+   "destroyer-capsule",
+   "destroyer-remnants",
+   "destroyer-robot-explosion",
+   "display-panel",
+   "display-panel-explosion",
+   "display-panel-remnants",
+   "distractor",
+   "distractor-capsule",
+   "distractor-remnants",
+   "distractor-robot-explosion",
+   "dry-hairy-tree",
+   "dry-tree",
+   "dummy-elevated-curved-rail-a",
+   "dummy-elevated-curved-rail-b",
+   "dummy-elevated-half-diagonal-rail",
+   "dummy-elevated-straight-rail",
+   "dummy-rail-ramp",
+   "dummy-rail-support",
+   "dummy-spider-unit",
+   "electric-beam",
+   "electric-beam-no-sound",
+   "electric-energy-interface",
+   "electric-furnace",
+   "electric-furnace-explosion",
+   "electric-furnace-remnants",
+   "electric-mini-stun",
+   "electric-mining-drill",
+   "electric-mining-drill-explosion",
+   "electric-mining-drill-remnants",
+   "enemy-damaged-explosion",
+   "entity-ghost",
+   "entity-unknown",
+   "explosion",
+   "explosion-gunshot",
+   "explosion-gunshot-small",
+   "explosion-hit",
+   "explosive-cannon-projectile",
+   "explosive-rocket",
+   "explosive-uranium-cannon-projectile",
+   "express-loader",
+   "express-splitter",
+   "express-splitter-explosion",
+   "express-splitter-remnants",
+   "express-transport-belt",
+   "express-transport-belt-explosion",
+   "express-transport-belt-explosion-base",
+   "express-transport-belt-remnants",
+   "express-underground-belt",
+   "express-underground-belt-explosion",
+   "express-underground-belt-explosion-base",
+   "express-underground-belt-remnants",
+   "factorio-logo-11tiles",
+   "factorio-logo-16tiles",
+   "factorio-logo-22tiles",
+   "fake-selection-box-2x2",
+   "fast-inserter",
+   "fast-inserter-explosion",
+   "fast-inserter-remnants",
+   "fast-loader",
+   "fast-splitter",
+   "fast-splitter-explosion",
+   "fast-splitter-remnants",
+   "fast-transport-belt",
+   "fast-transport-belt-explosion",
+   "fast-transport-belt-explosion-base",
+   "fast-transport-belt-remnants",
+   "fast-underground-belt",
+   "fast-underground-belt-explosion",
+   "fast-underground-belt-explosion-base",
+   "fast-underground-belt-remnants",
+   "fire-flame",
+   "fire-flame-on-tree",
+   "fire-sticker",
+   "fish",
+   "flamethrower-fire-stream",
+   "flamethrower-turret",
+   "flamethrower-turret-explosion",
+   "flamethrower-turret-remnants",
+   "fluid-wagon",
+   "fluid-wagon-explosion",
+   "fluid-wagon-remnants",
+   "flying-robot-damaged-explosion",
+   "gate",
+   "gate-explosion",
+   "gate-remnants",
+   "grenade",
+   "grenade-explosion",
+   "ground-explosion",
+   "gun-turret",
+   "gun-turret-explosion",
+   "gun-turret-remnants",
+   "half-diagonal-rail",
+   "half-diagonal-rail-remnants",
+   "handheld-flamethrower-fire-stream",
+   "heat-exchanger",
+   "heat-exchanger-explosion",
+   "heat-exchanger-remnants",
+   "heat-interface",
+   "heat-pipe",
+   "heat-pipe-explosion",
+   "heat-pipe-remnants",
+   "hidden-electric-energy-interface",
+   "highlight-box",
+   "huge-rock",
+   "huge-scorchmark",
+   "huge-scorchmark-tintable",
+   "infinity-cargo-wagon",
+   "infinity-chest",
+   "infinity-pipe",
+   "inserter",
+   "inserter-explosion",
+   "inserter-remnants",
+   "iron-chest",
+   "iron-chest-explosion",
+   "iron-chest-remnants",
+   "iron-ore",
+   "item-on-ground",
+   "item-request-proxy",
+   "lab",
+   "lab-explosion",
+   "lab-remnants",
+   "lamp-explosion",
+   "lamp-remnants",
+   "land-mine",
+   "land-mine-explosion",
+   "land-mine-remnants",
+   "lane-splitter",
+   "laser",
+   "laser-beam",
+   "laser-bubble",
+   "laser-turret",
+   "laser-turret-explosion",
+   "laser-turret-remnants",
+   "legacy-curved-rail",
+   "legacy-curved-rail-remnants",
+   "legacy-straight-rail",
+   "legacy-straight-rail-remnants",
+   "linked-belt",
+   "linked-chest",
+   "loader",
+   "loader-1x1",
+   "locomotive",
+   "locomotive-explosion",
+   "locomotive-remnants",
+   "logistic-robot",
+   "logistic-robot-explosion",
+   "logistic-robot-remnants",
+   "long-handed-inserter",
+   "long-handed-inserter-explosion",
+   "long-handed-inserter-remnants",
+   "market",
+   "massive-explosion",
+   "medium-biter",
+   "medium-biter-corpse",
+   "medium-biter-die",
+   "medium-electric-pole",
+   "medium-electric-pole-explosion",
+   "medium-electric-pole-remnants",
+   "medium-explosion",
+   "medium-remnants",
+   "medium-scorchmark",
+   "medium-scorchmark-tintable",
+   "medium-small-remnants",
+   "medium-spitter",
+   "medium-spitter-corpse",
+   "medium-spitter-die",
+   "medium-worm-corpse",
+   "medium-worm-corpse-burrowed",
+   "medium-worm-die",
+   "medium-worm-turret",
+   "nuclear-reactor",
+   "nuclear-reactor-explosion",
+   "nuclear-reactor-remnants",
+   "nuclear-smouldering-smoke-source",
+   "nuke-effects-nauvis",
+   "nuke-explosion",
+   "offshore-pump",
+   "offshore-pump-explosion",
+   "offshore-pump-remnants",
+   "oil-refinery",
+   "oil-refinery-explosion",
+   "oil-refinery-remnants",
+   "one-way-valve",
+   "orange-arrow-with-circle",
+   "overflow-valve",
+   "parameter-0",
+   "parameter-1",
+   "parameter-2",
+   "parameter-3",
+   "parameter-4",
+   "parameter-5",
+   "parameter-6",
+   "parameter-7",
+   "parameter-8",
+   "parameter-9",
+   "passive-provider-chest",
+   "passive-provider-chest-explosion",
+   "passive-provider-chest-remnants",
+   "piercing-shotgun-pellet",
+   "pipe",
+   "pipe-explosion",
+   "pipe-explosion-base",
+   "pipe-remnants",
+   "pipe-to-ground",
+   "pipe-to-ground-explosion",
+   "pipe-to-ground-explosion-base",
+   "pipe-to-ground-remnants",
+   "poison-capsule",
+   "poison-cloud",
+   "poison-cloud-visual-dummy",
+   "power-switch",
+   "power-switch-explosion",
+   "power-switch-remnants",
+   "programmable-speaker",
+   "programmable-speaker-explosion",
+   "programmable-speaker-remnants",
+   "proxy-container",
+   "pump",
+   "pump-explosion",
+   "pump-remnants",
+   "pumpjack",
+   "pumpjack-explosion",
+   "pumpjack-remnants",
+   "radar",
+   "radar-explosion",
+   "radar-remnants",
+   "rail-chain-signal",
+   "rail-chain-signal-explosion",
+   "rail-chain-signal-remnants",
+   "rail-ending-remnants",
+   "rail-explosion",
+   "rail-signal",
+   "rail-signal-explosion",
+   "rail-signal-remnants",
+   "red-chest",
+   "requester-chest",
+   "requester-chest-explosion",
+   "requester-chest-remnants",
+   "roboport",
+   "roboport-explosion",
+   "roboport-remnants",
+   "rock-damaged-explosion",
+   "rocket",
+   "rocket-silo",
+   "rocket-silo-explosion",
+   "rocket-silo-remnants",
+   "rocket-silo-rocket",
+   "rocket-silo-rocket-shadow",
+   "selector-combinator",
+   "selector-combinator-explosion",
+   "selector-combinator-remnants",
+   "shotgun-impact-sticker",
+   "shotgun-pellet",
+   "simple-entity-with-force",
+   "simple-entity-with-owner",
+   "slowdown-capsule",
+   "slowdown-capsule-explosion",
+   "slowdown-sticker",
+   "small-biter",
+   "small-biter-corpse",
+   "small-biter-die",
+   "small-electric-pole",
+   "small-electric-pole-explosion",
+   "small-electric-pole-remnants",
+   "small-explosion-hit",
+   "small-lamp",
+   "small-remnants",
+   "small-scorchmark",
+   "small-scorchmark-tintable",
+   "small-spitter",
+   "small-spitter-corpse",
+   "small-spitter-die",
+   "small-worm-corpse",
+   "small-worm-corpse-burrowed",
+   "small-worm-die",
+   "small-worm-turret",
+   "solar-panel",
+   "solar-panel-explosion",
+   "solar-panel-remnants",
+   "spark-explosion",
+   "spark-explosion-higher",
+   "spidertron",
+   "spidertron-explosion",
+   "spidertron-leg-1",
+   "spidertron-leg-2",
+   "spidertron-leg-3",
+   "spidertron-leg-4",
+   "spidertron-leg-5",
+   "spidertron-leg-6",
+   "spidertron-leg-7",
+   "spidertron-leg-8",
+   "spidertron-remnants",
+   "spitter-spawner",
+   "spitter-spawner-corpse",
+   "spitter-spawner-die",
+   "splitter",
+   "splitter-explosion",
+   "splitter-remnants",
+   "steam-engine",
+   "steam-engine-explosion",
+   "steam-engine-remnants",
+   "steam-turbine",
+   "steam-turbine-explosion",
+   "steam-turbine-remnants",
+   "steel-chest",
+   "steel-chest-explosion",
+   "steel-chest-remnants",
+   "steel-furnace",
+   "steel-furnace-explosion",
+   "steel-furnace-remnants",
+   "stone",
+   "stone-furnace",
+   "stone-furnace-explosion",
+   "stone-furnace-remnants",
+   "stone-wall",
+   "storage-chest",
+   "storage-chest-explosion",
+   "storage-chest-remnants",
+   "storage-tank",
+   "storage-tank-explosion",
+   "storage-tank-remnants",
+   "straight-rail",
+   "straight-rail-remnants",
+   "stun-sticker",
+   "substation",
+   "substation-explosion",
+   "substation-remnants",
+   "tank",
+   "tank-explosion",
+   "tank-flamethrower-fire-stream",
+   "tank-remnants",
+   "tile-ghost",
+   "tile-proxy",
+   "top-up-valve",
+   "train-stop",
+   "train-stop-explosion",
+   "train-stop-remnants",
+   "transport-belt",
+   "transport-belt-explosion",
+   "transport-belt-explosion-base",
+   "transport-belt-remnants",
+   "tree-01",
+   "tree-01-stump",
+   "tree-02",
+   "tree-02-red",
+   "tree-02-stump",
+   "tree-03",
+   "tree-03-stump",
+   "tree-04",
+   "tree-04-stump",
+   "tree-05",
+   "tree-05-stump",
+   "tree-06",
+   "tree-06-brown",
+   "tree-06-stump",
+   "tree-07",
+   "tree-07-stump",
+   "tree-08",
+   "tree-08-brown",
+   "tree-08-red",
+   "tree-08-stump",
+   "tree-09",
+   "tree-09-brown",
+   "tree-09-red",
+   "tree-09-stump",
+   "tree-dying-proxy",
+   "tree-proxy",
+   "underground-belt",
+   "underground-belt-explosion",
+   "underground-belt-explosion-base",
+   "underground-belt-remnants",
+   "uranium-cannon-explosion",
+   "uranium-cannon-projectile",
+   "uranium-cannon-shell-explosion",
+   "uranium-ore",
+   "wall-damaged-explosion",
+   "wall-explosion",
+   "wall-remnants",
+   "water-splash",
+   "wooden-chest",
+   "wooden-chest-explosion",
+   "wooden-chest-remnants"
+  ],
+  "fluid": [
+   "crude-oil",
+   "fluid-unknown",
+   "heavy-oil",
+   "light-oil",
+   "lubricant",
+   "parameter-0",
+   "parameter-1",
+   "parameter-2",
+   "parameter-3",
+   "parameter-4",
+   "parameter-5",
+   "parameter-6",
+   "parameter-7",
+   "parameter-8",
+   "parameter-9",
+   "petroleum-gas",
+   "steam",
+   "sulfuric-acid",
+   "water"
+  ],
+  "item": [
+   "accumulator",
+   "active-provider-chest",
+   "advanced-circuit",
+   "arithmetic-combinator",
+   "artillery-shell",
+   "artillery-targeting-remote",
+   "artillery-turret",
+   "artillery-wagon",
+   "artillery-wagon-cannon",
+   "assembling-machine-1",
+   "assembling-machine-2",
+   "assembling-machine-3",
+   "atomic-bomb",
+   "automation-science-pack",
+   "barrel",
+   "battery",
+   "battery-equipment",
+   "battery-mk2-equipment",
+   "beacon",
+   "belt-immunity-equipment",
+   "big-electric-pole",
+   "blueprint",
+   "blueprint-book",
+   "boiler",
+   "bottomless-chest",
+   "buffer-chest",
+   "bulk-inserter",
+   "burner-generator",
+   "burner-inserter",
+   "burner-mining-drill",
+   "cannon-shell",
+   "car",
+   "cargo-landing-pad",
+   "cargo-wagon",
+   "centrifuge",
+   "chemical-plant",
+   "chemical-science-pack",
+   "cliff-explosives",
+   "cluster-grenade",
+   "coal",
+   "coin",
+   "combat-shotgun",
+   "concrete",
+   "constant-combinator",
+   "construction-robot",
+   "copper-cable",
+   "copper-ore",
+   "copper-plate",
+   "copper-wire",
+   "copy-paste-tool",
+   "crude-oil-barrel",
+   "cut-paste-tool",
+   "decider-combinator",
+   "deconstruction-planner",
+   "defender-capsule",
+   "depleted-uranium-fuel-cell",
+   "destroyer-capsule",
+   "discharge-defense-equipment",
+   "discharge-defense-remote",
+   "display-panel",
+   "distractor-capsule",
+   "efficiency-module",
+   "efficiency-module-2",
+   "efficiency-module-3",
+   "electric-energy-interface",
+   "electric-energy-interface-equipment",
+   "electric-engine-unit",
+   "electric-furnace",
+   "electric-mining-drill",
+   "electronic-circuit",
+   "empty-module-slot",
+   "energy-shield-equipment",
+   "energy-shield-mk2-equipment",
+   "engine-unit",
+   "exoskeleton-equipment",
+   "explosive-cannon-shell",
+   "explosive-rocket",
+   "explosive-uranium-cannon-shell",
+   "explosives",
+   "express-loader",
+   "express-splitter",
+   "express-transport-belt",
+   "express-underground-belt",
+   "fast-inserter",
+   "fast-loader",
+   "fast-splitter",
+   "fast-transport-belt",
+   "fast-underground-belt",
+   "firearm-magazine",
+   "fission-reactor-equipment",
+   "flamethrower",
+   "flamethrower-ammo",
+   "flamethrower-turret",
+   "fluid-wagon",
+   "flying-robot-frame",
+   "gate",
+   "green-wire",
+   "grenade",
+   "gun-turret",
+   "hazard-concrete",
+   "heat-exchanger",
+   "heat-interface",
+   "heat-pipe",
+   "heavy-armor",
+   "heavy-oil-barrel",
+   "infinity-cargo-wagon",
+   "infinity-chest",
+   "infinity-pipe",
+   "inserter",
+   "iron-chest",
+   "iron-gear-wheel",
+   "iron-ore",
+   "iron-plate",
+   "iron-stick",
+   "item-unknown",
+   "lab",
+   "land-mine",
+   "landfill",
+   "lane-splitter",
+   "laser-turret",
+   "light-armor",
+   "light-oil-barrel",
+   "linked-belt",
+   "linked-chest",
+   "loader",
+   "locomotive",
+   "logistic-robot",
+   "logistic-science-pack",
+   "long-handed-inserter",
+   "low-density-structure",
+   "lubricant-barrel",
+   "medium-electric-pole",
+   "military-science-pack",
+   "modular-armor",
+   "night-vision-equipment",
+   "no-item",
+   "nuclear-fuel",
+   "nuclear-reactor",
+   "offshore-pump",
+   "oil-refinery",
+   "one-way-valve",
+   "overflow-valve",
+   "parameter-0",
+   "parameter-1",
+   "parameter-2",
+   "parameter-3",
+   "parameter-4",
+   "parameter-5",
+   "parameter-6",
+   "parameter-7",
+   "parameter-8",
+   "parameter-9",
+   "passive-provider-chest",
+   "personal-laser-defense-equipment",
+   "personal-roboport-equipment",
+   "personal-roboport-mk2-equipment",
+   "petroleum-gas-barrel",
+   "piercing-rounds-magazine",
+   "piercing-shotgun-shell",
+   "pipe",
+   "pipe-to-ground",
+   "pistol",
+   "plastic-bar",
+   "poison-capsule",
+   "power-armor",
+   "power-armor-mk2",
+   "power-switch",
+   "processing-unit",
+   "production-science-pack",
+   "productivity-module",
+   "productivity-module-2",
+   "productivity-module-3",
+   "programmable-speaker",
+   "proxy-container",
+   "pump",
+   "pumpjack",
+   "radar",
+   "rail",
+   "rail-chain-signal",
+   "rail-signal",
+   "raw-fish",
+   "red-wire",
+   "refined-concrete",
+   "refined-hazard-concrete",
+   "repair-pack",
+   "requester-chest",
+   "roboport",
+   "rocket",
+   "rocket-fuel",
+   "rocket-launcher",
+   "rocket-part",
+   "rocket-silo",
+   "satellite",
+   "science",
+   "selection-tool",
+   "selector-combinator",
+   "shotgun",
+   "shotgun-shell",
+   "simple-entity-with-force",
+   "simple-entity-with-owner",
+   "slowdown-capsule",
+   "small-electric-pole",
+   "small-lamp",
+   "solar-panel",
+   "solar-panel-equipment",
+   "solid-fuel",
+   "space-science-pack",
+   "speed-module",
+   "speed-module-2",
+   "speed-module-3",
+   "spidertron",
+   "spidertron-remote",
+   "spidertron-rocket-launcher-1",
+   "spidertron-rocket-launcher-2",
+   "spidertron-rocket-launcher-3",
+   "spidertron-rocket-launcher-4",
+   "splitter",
+   "steam-engine",
+   "steam-turbine",
+   "steel-chest",
+   "steel-furnace",
+   "steel-plate",
+   "stone",
+   "stone-brick",
+   "stone-furnace",
+   "stone-wall",
+   "storage-chest",
+   "storage-tank",
+   "submachine-gun",
+   "substation",
+   "sulfur",
+   "sulfuric-acid-barrel",
+   "tank",
+   "tank-cannon",
+   "tank-flamethrower",
+   "tank-machine-gun",
+   "top-up-valve",
+   "train-stop",
+   "transport-belt",
+   "underground-belt",
+   "upgrade-planner",
+   "uranium-235",
+   "uranium-238",
+   "uranium-cannon-shell",
+   "uranium-fuel-cell",
+   "uranium-ore",
+   "uranium-rounds-magazine",
+   "utility-science-pack",
+   "vehicle-machine-gun",
+   "water-barrel",
+   "wood",
+   "wooden-chest"
+  ],
+  "quality": [
+   "normal",
+   "quality-unknown"
+  ],
+  "recipe": [
+   "accumulator",
+   "active-provider-chest",
+   "advanced-circuit",
+   "advanced-oil-processing",
+   "arithmetic-combinator",
+   "artillery-shell",
+   "artillery-turret",
+   "artillery-wagon",
+   "assembling-machine-1",
+   "assembling-machine-2",
+   "assembling-machine-3",
+   "atomic-bomb",
+   "automation-science-pack",
+   "barrel",
+   "basic-oil-processing",
+   "battery",
+   "battery-equipment",
+   "battery-mk2-equipment",
+   "beacon",
+   "belt-immunity-equipment",
+   "big-electric-pole",
+   "boiler",
+   "buffer-chest",
+   "bulk-inserter",
+   "burner-inserter",
+   "burner-mining-drill",
+   "cannon-shell",
+   "car",
+   "cargo-landing-pad",
+   "cargo-wagon",
+   "centrifuge",
+   "chemical-plant",
+   "chemical-science-pack",
+   "cliff-explosives",
+   "cluster-grenade",
+   "coal-liquefaction",
+   "combat-shotgun",
+   "concrete",
+   "constant-combinator",
+   "construction-robot",
+   "copper-cable",
+   "copper-plate",
+   "crude-oil-barrel",
+   "decider-combinator",
+   "defender-capsule",
+   "destroyer-capsule",
+   "discharge-defense-equipment",
+   "display-panel",
+   "distractor-capsule",
+   "efficiency-module",
+   "efficiency-module-2",
+   "efficiency-module-3",
+   "electric-engine-unit",
+   "electric-furnace",
+   "electric-mining-drill",
+   "electronic-circuit",
+   "empty-crude-oil-barrel",
+   "empty-heavy-oil-barrel",
+   "empty-light-oil-barrel",
+   "empty-lubricant-barrel",
+   "empty-petroleum-gas-barrel",
+   "empty-sulfuric-acid-barrel",
+   "empty-water-barrel",
+   "energy-shield-equipment",
+   "energy-shield-mk2-equipment",
+   "engine-unit",
+   "exoskeleton-equipment",
+   "explosive-cannon-shell",
+   "explosive-rocket",
+   "explosive-uranium-cannon-shell",
+   "explosives",
+   "express-loader",
+   "express-splitter",
+   "express-transport-belt",
+   "express-underground-belt",
+   "fast-inserter",
+   "fast-loader",
+   "fast-splitter",
+   "fast-transport-belt",
+   "fast-underground-belt",
+   "firearm-magazine",
+   "fission-reactor-equipment",
+   "flamethrower",
+   "flamethrower-ammo",
+   "flamethrower-turret",
+   "fluid-wagon",
+   "flying-robot-frame",
+   "gate",
+   "grenade",
+   "gun-turret",
+   "hazard-concrete",
+   "heat-exchanger",
+   "heat-pipe",
+   "heavy-armor",
+   "heavy-oil-barrel",
+   "heavy-oil-cracking",
+   "inserter",
+   "iron-chest",
+   "iron-gear-wheel",
+   "iron-plate",
+   "iron-stick",
+   "kovarex-enrichment-process",
+   "lab",
+   "land-mine",
+   "landfill",
+   "laser-turret",
+   "light-armor",
+   "light-oil-barrel",
+   "light-oil-cracking",
+   "loader",
+   "locomotive",
+   "logistic-robot",
+   "logistic-science-pack",
+   "long-handed-inserter",
+   "low-density-structure",
+   "lubricant",
+   "lubricant-barrel",
+   "medium-electric-pole",
+   "military-science-pack",
+   "modular-armor",
+   "night-vision-equipment",
+   "nuclear-fuel",
+   "nuclear-fuel-reprocessing",
+   "nuclear-reactor",
+   "offshore-pump",
+   "oil-refinery",
+   "parameter-0",
+   "parameter-1",
+   "parameter-2",
+   "parameter-3",
+   "parameter-4",
+   "parameter-5",
+   "parameter-6",
+   "parameter-7",
+   "parameter-8",
+   "parameter-9",
+   "passive-provider-chest",
+   "personal-laser-defense-equipment",
+   "personal-roboport-equipment",
+   "personal-roboport-mk2-equipment",
+   "petroleum-gas-barrel",
+   "piercing-rounds-magazine",
+   "piercing-shotgun-shell",
+   "pipe",
+   "pipe-to-ground",
+   "pistol",
+   "plastic-bar",
+   "poison-capsule",
+   "power-armor",
+   "power-armor-mk2",
+   "power-switch",
+   "processing-unit",
+   "production-science-pack",
+   "productivity-module",
+   "productivity-module-2",
+   "productivity-module-3",
+   "programmable-speaker",
+   "pump",
+   "pumpjack",
+   "radar",
+   "rail",
+   "rail-chain-signal",
+   "rail-signal",
+   "recipe-unknown",
+   "refined-concrete",
+   "refined-hazard-concrete",
+   "repair-pack",
+   "requester-chest",
+   "roboport",
+   "rocket",
+   "rocket-fuel",
+   "rocket-launcher",
+   "rocket-part",
+   "rocket-silo",
+   "satellite",
+   "selector-combinator",
+   "shotgun",
+   "shotgun-shell",
+   "slowdown-capsule",
+   "small-electric-pole",
+   "small-lamp",
+   "solar-panel",
+   "solar-panel-equipment",
+   "solid-fuel-from-heavy-oil",
+   "solid-fuel-from-light-oil",
+   "solid-fuel-from-petroleum-gas",
+   "speed-module",
+   "speed-module-2",
+   "speed-module-3",
+   "spidertron",
+   "splitter",
+   "steam-engine",
+   "steam-turbine",
+   "steel-chest",
+   "steel-furnace",
+   "steel-plate",
+   "stone-brick",
+   "stone-furnace",
+   "stone-wall",
+   "storage-chest",
+   "storage-tank",
+   "submachine-gun",
+   "substation",
+   "sulfur",
+   "sulfuric-acid",
+   "sulfuric-acid-barrel",
+   "tank",
+   "train-stop",
+   "transport-belt",
+   "underground-belt",
+   "uranium-cannon-shell",
+   "uranium-fuel-cell",
+   "uranium-processing",
+   "uranium-rounds-magazine",
+   "utility-science-pack",
+   "water-barrel",
+   "wooden-chest"
+  ],
+  "space-location": [
+   "nauvis",
+   "space-location-unknown"
+  ],
+  "virtual": [
+   "down-arrow",
+   "down-left-arrow",
+   "down-right-arrow",
+   "left-arrow",
+   "right-arrow",
+   "shape-circle",
+   "shape-corner",
+   "shape-corner-2",
+   "shape-corner-3",
+   "shape-corner-4",
+   "shape-cross",
+   "shape-curve",
+   "shape-curve-2",
+   "shape-curve-3",
+   "shape-curve-4",
+   "shape-diagonal",
+   "shape-diagonal-2",
+   "shape-diagonal-cross",
+   "shape-horizontal",
+   "shape-t",
+   "shape-t-2",
+   "shape-t-3",
+   "shape-t-4",
+   "shape-vertical",
+   "signal-0",
+   "signal-1",
+   "signal-2",
+   "signal-3",
+   "signal-4",
+   "signal-5",
+   "signal-6",
+   "signal-7",
+   "signal-8",
+   "signal-9",
+   "signal-A",
+   "signal-B",
+   "signal-C",
+   "signal-D",
+   "signal-E",
+   "signal-F",
+   "signal-G",
+   "signal-H",
+   "signal-I",
+   "signal-J",
+   "signal-K",
+   "signal-L",
+   "signal-M",
+   "signal-N",
+   "signal-O",
+   "signal-P",
+   "signal-Q",
+   "signal-R",
+   "signal-S",
+   "signal-T",
+   "signal-U",
+   "signal-V",
+   "signal-W",
+   "signal-X",
+   "signal-Y",
+   "signal-Z",
+   "signal-alarm",
+   "signal-alert",
+   "signal-ampersand",
+   "signal-anticlockwise-circle-arrow",
+   "signal-apostrophe",
+   "signal-battery-full",
+   "signal-battery-low",
+   "signal-battery-mid-level",
+   "signal-black",
+   "signal-blue",
+   "signal-check",
+   "signal-circumflex-accent",
+   "signal-clock",
+   "signal-clockwise-circle-arrow",
+   "signal-colon",
+   "signal-comma",
+   "signal-cyan",
+   "signal-damage",
+   "signal-deny",
+   "signal-division",
+   "signal-dot",
+   "signal-equal",
+   "signal-exclamation-mark",
+   "signal-explosion",
+   "signal-fire",
+   "signal-fuel",
+   "signal-ghost",
+   "signal-greater-than",
+   "signal-greater-than-or-equal-to",
+   "signal-green",
+   "signal-grey",
+   "signal-heart",
+   "signal-hourglass",
+   "signal-info",
+   "signal-input",
+   "signal-left-parenthesis",
+   "signal-left-right-arrow",
+   "signal-left-square-bracket",
+   "signal-less-than",
+   "signal-less-than-or-equal-to",
+   "signal-letter-dot",
+   "signal-lightning",
+   "signal-liquid",
+   "signal-lock",
+   "signal-map-marker",
+   "signal-mining",
+   "signal-minus",
+   "signal-moon",
+   "signal-multiplication",
+   "signal-no-entry",
+   "signal-not-equal",
+   "signal-number-sign",
+   "signal-output",
+   "signal-percent",
+   "signal-pink",
+   "signal-plus",
+   "signal-question-mark",
+   "signal-quotation-mark",
+   "signal-radioactivity",
+   "signal-recycle",
+   "signal-red",
+   "signal-right-parenthesis",
+   "signal-right-square-bracket",
+   "signal-rightwards-leftwards-arrow",
+   "signal-science-pack",
+   "signal-shuffle",
+   "signal-skull",
+   "signal-slash",
+   "signal-snowflake",
+   "signal-speed",
+   "signal-stack-size",
+   "signal-star",
+   "signal-sun",
+   "signal-thermometer-blue",
+   "signal-thermometer-red",
+   "signal-trash-bin",
+   "signal-unlock",
+   "signal-up-down-arrow",
+   "signal-upwards-downwards-arrow",
+   "signal-weapon",
+   "signal-white",
+   "signal-white-flag",
+   "signal-yellow",
+   "up-arrow",
+   "up-left-arrow",
+   "up-right-arrow"
+  ]
+ },
+ "special_signals": [
+  "signal-anything",
+  "signal-each",
+  "signal-everything",
+  "signal-fluid-parameter",
+  "signal-fuel-parameter",
+  "signal-item-parameter",
+  "signal-signal-parameter",
+  "signal-unknown"
+ ],
+ "never_transmit": {
+  "virtual": [
+   "signal-anything",
+   "signal-each",
+   "signal-everything",
+   "signal-fluid-parameter",
+   "signal-fuel-parameter",
+   "signal-item-parameter",
+   "signal-signal-parameter",
+   "signal-unknown"
+  ]
+ },
+ "refused": {},
+ "spoils": {}
+}

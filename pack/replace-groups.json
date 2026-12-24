@@ -1,0 +1,661 @@
+{
+ "entities": {
+  "accumulator": [
+   "accumulator",
+   "-0.898,-0.898,0.898,0.898"
+  ],
+  "active-provider-chest": [
+   "container",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "arithmetic-combinator": [
+   "arithmetic-combinator",
+   "-0.348,-0.648,0.348,0.648"
+  ],
+  "artillery-turret": [
+   "artillery-turret",
+   "-1.199,-1.199,1.199,1.199"
+  ],
+  "artillery-wagon": [
+   "artillery-wagon",
+   "-0.598,-2.398,0.598,2.398"
+  ],
+  "assembling-machine-1": [
+   "assembling-machine",
+   "-1.199,-1.199,1.199,1.199"
+  ],
+  "assembling-machine-2": [
+   "assembling-machine",
+   "-1.199,-1.199,1.199,1.199"
+  ],
+  "assembling-machine-3": [
+   "assembling-machine",
+   "-1.199,-1.199,1.199,1.199"
+  ],
+  "beacon": [
+   "beacon",
+   "-1.199,-1.199,1.199,1.199"
+  ],
+  "behemoth-biter": [
+   "behemoth-biter",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "behemoth-spitter": [
+   "behemoth-spitter",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "behemoth-worm-turret": [
+   "behemoth-worm-turret",
+   "-1.398,-1.199,1.398,1.199"
+  ],
+  "big-biter": [
+   "big-biter",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "big-electric-pole": [
+   "big-electric-pole",
+   "-0.648,-0.648,0.648,0.648"
+  ],
+  "big-spitter": [
+   "big-spitter",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "big-worm-turret": [
+   "big-worm-turret",
+   "-1.398,-1.199,1.398,1.199"
+  ],
+  "biter-spawner": [
+   "biter-spawner",
+   "-2.199,-2.199,2.199,2.199"
+  ],
+  "blue-chest": [
+   "container",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "boiler": [
+   "boiler",
+   "-1.289,-0.789,1.289,0.789"
+  ],
+  "bottomless-chest": [
+   "container",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "buffer-chest": [
+   "container",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "bulk-inserter": [
+   "inserter",
+   "-0.148,-0.148,0.148,0.148"
+  ],
+  "burner-generator": [
+   "burner-generator",
+   "-1.348,-2.348,1.348,2.348"
+  ],
+  "burner-inserter": [
+   "inserter",
+   "-0.148,-0.148,0.148,0.148"
+  ],
+  "burner-mining-drill": [
+   "mining-drill",
+   "-0.699,-0.699,0.699,0.699"
+  ],
+  "car": [
+   "car",
+   "-0.699,-1.000,0.699,1.000"
+  ],
+  "cargo-landing-pad": [
+   "cargo-landing-pad",
+   "-3.898,-3.898,3.898,3.898"
+  ],
+  "cargo-pod": [
+   "cargo-pod",
+   "0.000,0.000,0.000,0.000"
+  ],
+  "cargo-pod-container": [
+   "container",
+   "-0.500,0.000,0.500,1.297"
+  ],
+  "cargo-wagon": [
+   "cargo-wagon",
+   "-0.598,-2.398,0.598,2.398"
+  ],
+  "centrifuge": [
+   "centrifuge",
+   "-1.199,-1.199,1.199,1.199"
+  ],
+  "character": [
+   "character",
+   "-0.199,-0.199,0.199,0.199"
+  ],
+  "chemical-plant": [
+   "chemical-plant",
+   "-1.199,-1.199,1.199,1.199"
+  ],
+  "constant-combinator": [
+   "constant-combinator",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "construction-robot": [
+   "construction-robot",
+   "0.000,0.000,0.000,0.000"
+  ],
+  "crash-site-chest-1": [
+   "container",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "crash-site-chest-2": [
+   "container",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "crash-site-spaceship": [
+   "crash-site-spaceship",
+   "-8.699,-3.297,6.898,4.500"
+  ],
+  "crash-site-spaceship-wreck-big-1": [
+   "crash-site-spaceship-wreck-big-1",
+   "-0.898,-0.098,1.398,1.199"
+  ],
+  "crash-site-spaceship-wreck-big-2": [
+   "crash-site-spaceship-wreck-big-2",
+   "-1.598,-1.598,1.297,1.297"
+  ],
+  "crash-site-spaceship-wreck-medium-1": [
+   "crash-site-spaceship-wreck-medium-1",
+   "-1.199,-1.000,1.199,0.699"
+  ],
+  "crash-site-spaceship-wreck-medium-2": [
+   "crash-site-spaceship-wreck-medium-2",
+   "-1.098,-0.598,1.000,1.000"
+  ],
+  "crash-site-spaceship-wreck-medium-3": [
+   "crash-site-spaceship-wreck-medium-3",
+   "-0.797,-1.398,0.699,1.398"
+  ],
+  "crash-site-spaceship-wreck-small-1": [
+   "crash-site-spaceship-wreck-small-1",
+   "-1.000,-1.000,0.797,0.797"
+  ],
+  "crash-site-spaceship-wreck-small-2": [
+   "crash-site-spaceship-wreck-small-2",
+   "-0.699,0.000,0.699,0.797"
+  ],
+  "crash-site-spaceship-wreck-small-3": [
+   "crash-site-spaceship-wreck-small-3",
+   "-0.699,-0.797,1.199,0.598"
+  ],
+  "crash-site-spaceship-wreck-small-4": [
+   "crash-site-spaceship-wreck-small-4",
+   "-0.898,-0.797,1.098,0.598"
+  ],
+  "crash-site-spaceship-wreck-small-5": [
+   "crash-site-spaceship-wreck-small-5",
+   "-0.797,-0.598,0.898,0.199"
+  ],
+  "crash-site-spaceship-wreck-small-6": [
+   "crash-site-spaceship-wreck-small-6",
+   "-0.398,-0.199,1.500,0.797"
+  ],
+  "curved-rail-a": [
+   "curved-rail-a",
+   "-0.699,-2.516,0.699,2.516"
+  ],
+  "curved-rail-b": [
+   "curved-rail-b",
+   "-0.699,-2.438,0.699,2.438"
+  ],
+  "decider-combinator": [
+   "decider-combinator",
+   "-0.348,-0.648,0.348,0.648"
+  ],
+  "defender": [
+   "defender",
+   "0.000,0.000,0.000,0.000"
+  ],
+  "destroyer": [
+   "destroyer",
+   "0.000,0.000,0.000,0.000"
+  ],
+  "display-panel": [
+   "display-panel",
+   "-0.289,-0.289,0.289,0.289"
+  ],
+  "distractor": [
+   "distractor",
+   "0.000,0.000,0.000,0.000"
+  ],
+  "dummy-elevated-curved-rail-a": [
+   "dummy-elevated-curved-rail-a",
+   "-0.699,-2.516,0.699,2.516"
+  ],
+  "dummy-elevated-curved-rail-b": [
+   "dummy-elevated-curved-rail-b",
+   "-0.699,-2.438,0.699,2.438"
+  ],
+  "dummy-elevated-half-diagonal-rail": [
+   "dummy-elevated-half-diagonal-rail",
+   "-0.750,-1.898,0.750,1.898"
+  ],
+  "dummy-elevated-straight-rail": [
+   "dummy-elevated-straight-rail",
+   "-0.699,-0.988,0.699,0.988"
+  ],
+  "dummy-rail-ramp": [
+   "dummy-rail-ramp",
+   "-1.598,-7.598,1.598,7.598"
+  ],
+  "dummy-rail-support": [
+   "dummy-rail-support",
+   "-1.797,-0.797,1.797,0.797"
+  ],
+  "dummy-spider-unit": [
+   "dummy-spider-unit",
+   "-1.000,-1.000,1.000,1.000"
+  ],
+  "electric-energy-interface": [
+   "electric-energy-interface",
+   "-0.898,-0.898,0.898,0.898"
+  ],
+  "electric-furnace": [
+   "furnace",
+   "-1.199,-1.199,1.199,1.199"
+  ],
+  "electric-mining-drill": [
+   "mining-drill",
+   "-1.348,-1.348,1.348,1.348"
+  ],
+  "express-loader": [
+   "loader",
+   "-0.398,-0.898,0.398,0.898"
+  ],
+  "express-splitter": [
+   "transport-belt",
+   "-0.898,-0.398,0.898,0.398"
+  ],
+  "express-transport-belt": [
+   "transport-belt",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "express-underground-belt": [
+   "transport-belt",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "factorio-logo-11tiles": [
+   "factorio-logo-11tiles",
+   "-5.348,-0.848,5.348,0.848"
+  ],
+  "factorio-logo-16tiles": [
+   "factorio-logo-16tiles",
+   "-7.848,-0.848,7.848,0.848"
+  ],
+  "factorio-logo-22tiles": [
+   "factorio-logo-22tiles",
+   "-10.848,-1.348,10.848,1.348"
+  ],
+  "fast-inserter": [
+   "inserter",
+   "-0.148,-0.148,0.148,0.148"
+  ],
+  "fast-loader": [
+   "loader",
+   "-0.398,-0.898,0.398,0.898"
+  ],
+  "fast-splitter": [
+   "transport-belt",
+   "-0.898,-0.398,0.898,0.398"
+  ],
+  "fast-transport-belt": [
+   "transport-belt",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "fast-underground-belt": [
+   "transport-belt",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "flamethrower-turret": [
+   "flamethrower-turret",
+   "-0.719,-1.199,0.719,1.199"
+  ],
+  "fluid-wagon": [
+   "fluid-wagon",
+   "-0.598,-2.398,0.598,2.398"
+  ],
+  "gate": [
+   "wall",
+   "-0.289,-0.289,0.289,0.289"
+  ],
+  "gun-turret": [
+   "ammo-turret",
+   "-0.699,-0.699,0.699,0.699"
+  ],
+  "half-diagonal-rail": [
+   "half-diagonal-rail",
+   "-0.750,-1.898,0.750,1.898"
+  ],
+  "heat-exchanger": [
+   "heat-exchanger",
+   "-1.289,-0.789,1.289,0.789"
+  ],
+  "heat-interface": [
+   "heat-interface",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "heat-pipe": [
+   "heat-pipe",
+   "-0.297,-0.297,0.297,0.297"
+  ],
+  "hidden-electric-energy-interface": [
+   "hidden-electric-energy-interface",
+   "0.000,0.000,0.000,0.000"
+  ],
+  "infinity-cargo-wagon": [
+   "infinity-cargo-wagon",
+   "-0.598,-2.398,0.598,2.398"
+  ],
+  "infinity-chest": [
+   "container",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "infinity-pipe": [
+   "pipe",
+   "-0.289,-0.289,0.289,0.289"
+  ],
+  "inserter": [
+   "inserter",
+   "-0.148,-0.148,0.148,0.148"
+  ],
+  "iron-chest": [
+   "container",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "lab": [
+   "lab",
+   "-1.199,-1.199,1.199,1.199"
+  ],
+  "land-mine": [
+   "land-mine",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "lane-splitter": [
+   "transport-belt",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "laser-turret": [
+   "laser-turret",
+   "-0.699,-0.699,0.699,0.699"
+  ],
+  "linked-belt": [
+   "linked-belts",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "linked-chest": [
+   "container",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "loader": [
+   "loader",
+   "-0.398,-0.898,0.398,0.898"
+  ],
+  "loader-1x1": [
+   "loader-1x1",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "locomotive": [
+   "locomotive",
+   "-0.598,-2.598,0.598,2.598"
+  ],
+  "logistic-robot": [
+   "logistic-robot",
+   "0.000,0.000,0.000,0.000"
+  ],
+  "long-handed-inserter": [
+   "long-handed-inserter",
+   "-0.148,-0.148,0.148,0.148"
+  ],
+  "market": [
+   "market",
+   "-1.398,-1.398,1.398,1.398"
+  ],
+  "medium-biter": [
+   "medium-biter",
+   "-0.297,-0.297,0.297,0.297"
+  ],
+  "medium-electric-pole": [
+   "electric-pole",
+   "-0.148,-0.148,0.148,0.148"
+  ],
+  "medium-spitter": [
+   "medium-spitter",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "medium-worm-turret": [
+   "medium-worm-turret",
+   "-1.098,-1.000,1.098,1.000"
+  ],
+  "nuclear-reactor": [
+   "reactor",
+   "-2.199,-2.199,2.199,2.199"
+  ],
+  "offshore-pump": [
+   "offshore-pump",
+   "-0.598,-1.047,0.598,0.297"
+  ],
+  "oil-refinery": [
+   "oil-refinery",
+   "-2.199,-2.199,2.199,2.199"
+  ],
+  "one-way-valve": [
+   "pipe",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "overflow-valve": [
+   "pipe",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "passive-provider-chest": [
+   "container",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "pipe": [
+   "pipe",
+   "-0.289,-0.289,0.289,0.289"
+  ],
+  "pipe-to-ground": [
+   "pipe",
+   "-0.289,-0.289,0.289,0.199"
+  ],
+  "power-switch": [
+   "power-switch",
+   "-0.699,-0.699,0.699,0.699"
+  ],
+  "programmable-speaker": [
+   "programmable-speaker",
+   "-0.297,-0.297,0.297,0.297"
+  ],
+  "proxy-container": [
+   "container",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "pump": [
+   "pipe",
+   "-0.289,-0.898,0.289,0.898"
+  ],
+  "pumpjack": [
+   "pumpjack",
+   "-1.199,-1.199,1.199,1.199"
+  ],
+  "radar": [
+   "radar",
+   "-1.199,-1.199,1.199,1.199"
+  ],
+  "rail-chain-signal": [
+   "rail-signal",
+   "-0.199,-0.199,0.199,0.199"
+  ],
+  "rail-signal": [
+   "rail-signal",
+   "-0.199,-0.199,0.199,0.199"
+  ],
+  "red-chest": [
+   "container",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "requester-chest": [
+   "container",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "roboport": [
+   "roboport",
+   "-1.699,-1.699,1.699,1.699"
+  ],
+  "rocket-silo": [
+   "rocket-silo",
+   "-4.199,-4.199,4.199,4.199"
+  ],
+  "selector-combinator": [
+   "selector-combinator",
+   "-0.348,-0.648,0.348,0.648"
+  ],
+  "simple-entity-with-force": [
+   "simple-entity-with-force",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "simple-entity-with-owner": [
+   "simple-entity-with-owner",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "small-biter": [
+   "small-biter",
+   "-0.199,-0.199,0.199,0.199"
+  ],
+  "small-electric-pole": [
+   "electric-pole",
+   "-0.148,-0.148,0.148,0.148"
+  ],
+  "small-lamp": [
+   "lamp",
+   "-0.148,-0.148,0.148,0.148"
+  ],
+  "small-spitter": [
+   "small-spitter",
+   "-0.297,-0.297,0.297,0.297"
+  ],
+  "small-worm-turret": [
+   "small-worm-turret",
+   "-0.898,-0.797,0.898,0.797"
+  ],
+  "solar-panel": [
+   "solar-panel",
+   "-1.348,-1.348,1.348,1.348"
+  ],
+  "spidertron": [
+   "spidertron",
+   "-1.000,-1.000,1.000,1.000"
+  ],
+  "spidertron-leg-1": [
+   "spidertron-leg-1",
+   "-0.047,-0.047,0.047,0.047"
+  ],
+  "spidertron-leg-2": [
+   "spidertron-leg-2",
+   "-0.047,-0.047,0.047,0.047"
+  ],
+  "spidertron-leg-3": [
+   "spidertron-leg-3",
+   "-0.047,-0.047,0.047,0.047"
+  ],
+  "spidertron-leg-4": [
+   "spidertron-leg-4",
+   "-0.047,-0.047,0.047,0.047"
+  ],
+  "spidertron-leg-5": [
+   "spidertron-leg-5",
+   "-0.047,-0.047,0.047,0.047"
+  ],
+  "spidertron-leg-6": [
+   "spidertron-leg-6",
+   "-0.047,-0.047,0.047,0.047"
+  ],
+  "spidertron-leg-7": [
+   "spidertron-leg-7",
+   "-0.047,-0.047,0.047,0.047"
+  ],
+  "spidertron-leg-8": [
+   "spidertron-leg-8",
+   "-0.047,-0.047,0.047,0.047"
+  ],
+  "spitter-spawner": [
+   "spitter-spawner",
+   "-2.199,-2.199,2.199,2.199"
+  ],
+  "splitter": [
+   "transport-belt",
+   "-0.898,-0.398,0.898,0.398"
+  ],
+  "steam-engine": [
+   "steam-engine",
+   "-1.250,-2.348,1.250,2.348"
+  ],
+  "steam-turbine": [
+   "steam-engine",
+   "-1.250,-2.348,1.250,2.348"
+  ],
+  "steel-chest": [
+   "container",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "steel-furnace": [
+   "furnace",
+   "-0.699,-0.699,0.699,0.699"
+  ],
+  "stone-furnace": [
+   "furnace",
+   "-0.699,-0.699,0.699,0.699"
+  ],
+  "stone-wall": [
+   "wall",
+   "-0.289,-0.289,0.289,0.289"
+  ],
+  "storage-chest": [
+   "container",
+   "-0.348,-0.348,0.348,0.348"
+  ],
+  "storage-tank": [
+   "storage-tank",
+   "-1.297,-1.297,1.297,1.297"
+  ],
+  "straight-rail": [
+   "straight-rail",
+   "-0.699,-0.988,0.699,0.988"
+  ],
+  "substation": [
+   "substation",
+   "-0.699,-0.699,0.699,0.699"
+  ],
+  "tank": [
+   "tank",
+   "-0.898,-1.297,0.898,1.297"
+  ],
+  "top-up-valve": [
+   "pipe",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "train-stop": [
+   "train-stop",
+   "-0.500,-0.500,0.500,0.500"
+  ],
+  "transport-belt": [
+   "transport-belt",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "underground-belt": [
+   "transport-belt",
+   "-0.398,-0.398,0.398,0.398"
+  ],
+  "wooden-chest": [
+   "container",
+   "-0.348,-0.348,0.348,0.348"
+  ]
+ },
+ "source": "prototypes.entity fast_replaceable_group and collision_box, Factorio 2.1.28 (private planner game, mods base), tools/read_facts.py"
+}
