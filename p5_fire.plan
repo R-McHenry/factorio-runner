@@ -12,6 +12,7 @@ from h245
   when have pipe-to-ground >= 114 and have pipe >= 40
   paste out/ring.fkp @0,0 ghosts
   save ring_laid
+  when have pipe-to-ground >= 60         # the silo works will want them
   decon 13,25,13,25
   decon 15,27,15,27
   at +8s

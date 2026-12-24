@@ -3,3 +3,14 @@ import fac; from parts import *
 fac.STANDING[:] = "kit plant op_frame port_ne stone1 mall1 block_belts block blue feed circ blue_port lab_belt".split(); fac.LATER[:] = []
 t = Lay("eng_tap"); t.ins(32, -26, "E", **upto("engine-unit", 100)); t.add("storage-chest", 33, -26); t.cover(near=["blue"]); t.link(near=["blue"]); t.save()
 v = Lay("mall1_fl", over=["mall1", "sc_red"]); v.ins(16, 26, "N"); v.ins(14, 24, "W", **upto("flamethrower-turret", 8)); v.save()
+# one side of the first shop turned to a new work: its two hands, the last one with the new limit (the old hand may hold the old goods)
+def turn(side, item, limit):
+    v = Lay(f"m1{side}_{item}", over=["mall1", "sc_red"])
+    if side == "n": v.ins(16, 26, "N"); v.ins(14, 24, "W", **upto(item, limit))
+    if side == "w": v.ins(15, 27, "W"); v.ins(13, 25, "N", **upto(item, limit))
+    if side == "e": v.ins(17, 27, "E"); v.ins(19, 29, "S", **upto(item, limit))
+    if side == "s": v.ins(16, 28, "S"); v.ins(18, 30, "E", **upto(item, limit))
+    v.save()
+for a in (("n", "passive-provider-chest", 14), ("n", "chemical-plant", 5), ("n", "gun-turret", 40), ("n", "rocket-silo", 1), ("n", "space-platform-foundation", 80), ("n", "space-platform-starter-pack", 1),
+          ("w", "flying-robot-frame", 20), ("w", "construction-robot", 40), ("e", "flamethrower-turret", 6), ("s", "piercing-rounds-magazine", 800)): turn(*a)
+v = Lay("h1n_steel-chest", over=["plant"]); v.ins(22, 3, "N"); v.ins(24, 2, "E", **upto("steel-chest", 14)); v.save()

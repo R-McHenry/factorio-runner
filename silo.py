@@ -87,6 +87,6 @@ if __name__ == "__main__":
     Lay.free = lambda s, n, x, y, d=None, extra=(): all(c not in T and c not in MINE for c in s.cells(n, x, y, d)) and FREE0(s, n, x, y, d, extra)
     S.cover(near=["blue", "blue_port", "port_ne"]); S.link(near=["blue", "blue_port", "port_ne", "stone1"]); S.save()
     print("decon", *[f"{x},{y}" for x, y in OLD])
-    t = Lay("taps"); t.ins(36, -43, "E", **upto("advanced-circuit", 200)); t.add(P, 37, -43); t.ins(40, -34, "S", **upto("plastic-bar", 200)); t.add(P, 40, -33)
+    t = Lay("taps"); t.ins(36, -43, "E", **upto("advanced-circuit", 200)); t.add("storage-chest", 37, -43); t.ins(40, -34, "S", **upto("plastic-bar", 200)); t.add("storage-chest", 40, -33)
     t.ins(-1, -42, "S", **upto("sulfur", 200)); t.add(P, -1, -41)
     t.ins(24, 34, "E", **{**filt("iron-ore"), **upto("iron-ore", 100)}); t.add(P, 25, 34); t.cover(near=["blue", "steel", "steel_b", "sc_red"]); t.link(near=["blue", "steel", "steel_b"]); t.save()
