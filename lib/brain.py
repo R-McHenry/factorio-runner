@@ -43,12 +43,12 @@ class Brain:
             f2 = s.dec(-16, c+1, [cond("signal-each", "<", BIG), cond("signal-each", ">", 0)], [out("signal-each")])
             b.wire(R2[0], 3, f2, 1); b.wire(f2, 1, f1, 1); me.update(recipe=f1, parts=f2)
         return me
-    def crafter(s, c, recipes, speed, targets, name, chest="requester-chest", **kw):
+    def crafter(s, c, recipes, speed, targets, name, chest="requester-chest", hand="fast-inserter", **kw):
         """a 3x3 crafter at column -10 with its request chest, wired to its block. kw: more entity fields"""
         m = s.row(c, recipes, speed, targets)
         a = E(s.b, name, -11, c-1, w=3, h=3, control_behavior=dict(set_recipe=True), **kw)
         q = E(s.b, chest, REQ_X, c, **req(circuit=True)); s.b.wire(m["recipe"], 4, a, 2); s.b.wire(m["parts"], 4, q, 2)
-        E(s.b, "inserter", INS_X, c, 12); E(s.b, "inserter", OUT_X, c, 12); E(s.b, "passive-provider-chest", PRV_X, c); return m
+        E(s.b, hand, INS_X, c, 12); E(s.b, hand, OUT_X, c, 12); E(s.b, "passive-provider-chest", PRV_X, c); return m
     def furnace(s, c, recipes, speed, targets, name, size=2, fuel=True):
         """a furnace: its hand's filter and its requests follow the choice. A run left half fed (steel takes 5 plates, brick 2 stone) is fed up first."""
         b = s.b; m = s.row(c, recipes, speed, targets, smelt=True); o = -9 if size == 2 else -8

@@ -69,7 +69,14 @@ class BP:
         if d: e["direction"] = d
         s.ents.append(e); return e["entity_number"]
     def wire(s, a, ca, b, cb): s.wires.append([a, ca, b, cb])
+    def check(s):
+        """a wire longer than nine tiles is dropped without a word when pasted: say so here"""
+        at = {e["entity_number"]: e for e in s.ents}
+        for a, _, b, _ in s.wires:
+            p, q = at[a]["position"], at[b]["position"]; d = ((p["x"]-q["x"])**2+(p["y"]-q["y"])**2)**.5
+            if d > 9.001 and "robo" not in at[a]["name"]: print(f"  !! wire too long {d:.1f}: {at[a]['name']} {p} - {at[b]['name']} {q}")
     def string(s):
+        s.check()
         # absolute snapping with an even grid keeps every entity on its written tile
         o = dict(blueprint=dict(item="blueprint", version=562954248388608, icons=[dict(signal=dict(name="pipe"), index=1)],
              entities=s.ents, wires=s.wires, **{"snap-to-grid": dict(x=2, y=2), "absolute-snapping": True}))
