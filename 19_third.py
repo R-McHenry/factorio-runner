@@ -18,8 +18,8 @@ if __name__ == "__main__":
         have = int(g.lua("rcon.print(S.count_entities_filtered{name='decider-combinator'})")); need = c["decider-combinator"]-have+2
         targets(g, 5, decider_combinator=need, constant_combinator=3); targets(g, 10, speed_module=4, assembling_machine_2=0)
         print("parts", need, bring(g, {"decider-combinator": need-2}, 14400), g.clock(), flush=True)
-        targets(g, 5, assembling_machine_2=2); print(bring(g, {"assembling-machine-2": 2, "speed-module": 4}, 14400), g.clock(), flush=True)
-        targets(g, 5, assembling_machine_2=0, decider_combinator=2, constant_combinator=1); targets(g, 10, assembling_machine_3=1); print(bring(g, {"assembling-machine-3": 1}, 7200), g.clock(), flush=True)
+        targets(g, 5, assembling_machine_1=2, assembling_machine_2=2); print(bring(g, {"assembling-machine-2": 2, "speed-module": 4}, 14400), g.clock(), flush=True)
+        targets(g, 5, assembling_machine_1=0, assembling_machine_2=0, decider_combinator=2, constant_combinator=1); targets(g, 10, assembling_machine_3=1); print(bring(g, {"assembling-machine-3": 1}, 7200), g.clock(), flush=True)
         targets(g, 10, assembling_machine_3=0, speed_module=4); relay(g, b, r10={"speed-module": 4}); g.paste(b.part(lambda x, y, n: 13 < y < 17 and x > -14)); built(g, 3600, "assembler 3")
         print(bring(g, {"speed-module": 4}, 7200)); s18.s15.s14.s11.modules(g, "assembling-machine-3", -9.5, 15.5, {"speed-module": [0, 1, 2, 3]}, 4); targets(g, 10, speed_module=0); g.run(120)
         print(g.lua("local e=S.find_entity('assembling-machine-3',{-9.5,15.5}) rcon.print(e.speed_bonus..' '..e.status)")); print(Hand(g).status()[:300]); g.save("s19")

@@ -90,7 +90,9 @@ def packs(h, tech, items=("automation-science-pack",), lot=10):
 def capped(item, n): return dict(control_behavior=dict(connect_to_logistic_network=True, logistic_condition=dict(first_signal=sig(item), comparator="<", constant=n)))
 def spid(g, *w): return g.fk("game", "--sim", "--file", "fk/library/spider.lua", *w)
 def aboard(items): return "(function() local s=S.find_entities_filtered{name='spidertron'}[1] return "+" and ".join(f"s.get_item_count('{n}')>={c}" for n, c in items.items())+" end)()"
+def home(g): spid(g, "go", "14,4"); spid(g, "requests", "clear", "construction-robot=10:10")
 def fetch(g, items, limit=300):
-    spid(g, "requests", "clear", *[f"{n}={c}:{c}" for n, c in items.items()]); ok = g.until(aboard(items), limit, 5, "aboard"); spid(g, "requests", "clear"); return ok
+    """load the spider by its requests; its ten robots stay asked for, all else it carries home goes back by logistics (else its robots hover with full hands)"""
+    spid(g, "requests", "clear", "construction-robot=10:10", *[f"{n}={c}:{c}" for n, c in items.items()]); ok = g.until(aboard(items), limit, 5, "aboard"); spid(g, "requests", "clear", "construction-robot=10:10", *[f"{n}={c}:{c}" for n, c in items.items()]); return ok
 def upgrade(g, x, y, old, new): return g.lua(f"local e=S.find_entity('{old}',{{{x+.5},{y+.5}}}) rcon.print(tostring(e and e.order_upgrade{{target='{new}',force=F}}))")
 def built(g, limit=900, what="all built"): ok = g.until("S.count_entities_filtered{name='entity-ghost'}==0 and #S.find_entities_filtered{to_be_upgraded=true,limit=1}==0", limit, 10, what); print(what, ok, g.clock(), flush=True); return ok

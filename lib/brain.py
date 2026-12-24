@@ -8,7 +8,7 @@ Behind stage 2 two filters part the recipe (to the machine) from the parts (to i
 from base import *
 BIG = 1000000
 # made one at a time: parts for a single run are enough to choose it, and no more are fetched
-ONES = {"assembling-machine-2", "assembling-machine-3", "steel-furnace", "electric-furnace", "pump", "pumpjack", "oil-refinery", "chemical-plant", "storage-tank", "electric-mining-drill", "beacon", "rocket-silo", "cargo-landing-pad",
+ONES = {"assembling-machine-1", "assembling-machine-2", "assembling-machine-3", "steel-furnace", "electric-furnace", "pump", "pumpjack", "oil-refinery", "chemical-plant", "storage-tank", "electric-mining-drill", "beacon", "rocket-silo", "cargo-landing-pad",
         "centrifuge", "asteroid-collector", "crusher", "thruster", "cargo-bay", "space-platform-starter-pack", "roboport", "gun-turret", "foundry", "electromagnetic-plant", "recycler", "big-mining-drill"}
 PHASES = 6
 WORK = dict(read_working=True, working_signal=dict(type="virtual", name="signal-W"))
