@@ -1,6 +1,6 @@
 # BENCH: a look round our own Vulcanus
 from start
-[ game --file lua/bench_survey.lua 13
+[ game --file lua/bench_survey.lua 16
   at +10s
   stop
 ]

@@ -3,6 +3,8 @@
 -- what the hub of P still lacks, once the stock can fill the tonne or holds all that is missing, and launches when they have brought it.
 local kv,p=ARGS.kv,nil for _,q in pairs(game.forces.player.platforms) do if q.name==kv.platform then p=q end end
 if not (p and p.hub and p.space_location and p.space_location.name=="nauvis") then return end
+-- the first load has the landing pad in it: once a pad stands down there that trip is over
+if kv["cargo-landing-pad"] then local v=game.surfaces.vulcanus if v and v.count_entities_filtered{name="cargo-landing-pad"}>0 then return end end
 local x,y=tonumber(kv.x),tonumber(kv.y) local s=game.surfaces.nauvis
 local silo=s.find_entities_filtered{position={x,y},radius=1,type="rocket-silo"}[1] if not silo then return end
 local inv=silo.get_inventory(defines.inventory.rocket_silo_attached_cargo_unit) if not inv then rcon.print("no rocket stands, parts "..silo.rocket_parts) return end

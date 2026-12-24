@@ -1,5 +1,7 @@
-# The town's landing alone, from a raft that already hangs over Vulcanus (save hung).
-from hung
+# town.plan's second half alone, from a save (aboard) made while the raft was loading: how the real run went on after the landing was rewritten.
+from aboard
+loaded: game --file lua/route.lua name=raft nauvis:assembling-machine-2>6,chemical-plant>1,electric-furnace>0,fast-inserter>5,offshore-pump>0,passive-provider-chest>14,pipe>48,pipe-to-ground>19,pumpjack>0,requester-chest>10,solar-panel>1,steam-turbine>2,storage-chest>1,roboport>2,inserter>25,medium-electric-pole>22,refined-concrete>99,lubricant-barrel>1,steel-plate>99,electronic-circuit>149,logistic-robot>29,construction-robot>2,cargo-landing-pad>0,firearm-magazine>1750 vulcanus:quiet>36000
+on topups repeat 1m when done loaded do game --file lua/topup.lua platform=raft x=-70 y=-34 assembling-machine-2=7 chemical-plant=2 electric-furnace=1 fast-inserter=6 offshore-pump=1 passive-provider-chest=15 pipe=49 pipe-to-ground=20 pumpjack=1 requester-chest=11 solar-panel=2 steam-turbine=3 storage-chest=2 roboport=3 inserter=26 medium-electric-pole=23 refined-concrete=100 lubricant-barrel=2 steel-plate=100 electronic-circuit=150 logistic-robot=30 construction-robot=3 cargo-landing-pad=1      # mixed rockets, filled by robots
 padded: paste out/town_pad.fkp @0,0 ghosts on vulcanus
 on unloads repeat 1m when done padded do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=cargo-landing-pad:1,roboport:1,inserter:1,medium-electric-pole:8 goods=assembling-machine-2,chemical-plant,electric-furnace,fast-inserter,offshore-pump,passive-provider-chest,pipe,pipe-to-ground,pumpjack,requester-chest,solar-panel,steam-turbine,storage-chest,roboport,inserter,medium-electric-pole,refined-concrete,lubricant-barrel,steel-plate,electronic-circuit,logistic-robot,construction-robot,cargo-landing-pad
 on empties repeat 1m when done padded do game --file spider.lua empty x=150 y=21 radius=10      # its robots reach 21 tiles and the order is refused past that
@@ -7,8 +9,22 @@ on empties repeat 1m when done padded do game --file spider.lua empty x=150 y=21
   at +5m
   decon 115,33,115,33 on vulcanus
   decon 137,33,137,33 on vulcanus
+  decon 120,21,124,25 on vulcanus
+  decon 120,28,124,32 on vulcanus
+  decon 129,21,133,25 on vulcanus
+  decon 129,28,133,32 on vulcanus
+  decon 137,21,141,25 on vulcanus
+  decon 138,28,142,32 on vulcanus
   at +40s
-  paste out/town.fkp @0,0 ghosts on vulcanus      # the taps on the acid main: the camp's old pieces stood in their places the first time
+  paste out/town_rest.fkp @0,0 ghosts on vulcanus      # the taps on the acid main: the camp's old pieces stood in their places the first time
+  f1: paste out/town_f1.fkp @0,0 ghosts on vulcanus
+  when built f1
+  f2: paste out/town_f2.fkp @0,0 ghosts on vulcanus
+  when built f2
+  paste out/town_f3.fkp @0,0 ghosts on vulcanus
+]
+[ when built padded
+  at +6m
   upgrade @159,62 steel-chest passive-provider-chest on vulcanus
   upgrade @172,58 steel-chest passive-provider-chest on vulcanus
   at +10m
@@ -18,31 +34,6 @@ on empties repeat 1m when done padded do game --file spider.lua empty x=150 y=21
   at +5s
   game --file spider.lua requests pumpjack=1 solar-panel=2 pipe=12 medium-electric-pole=2      # the wells stand outside every roboport
   at +60s
-  game --file spider.lua go 146,24
-  at +5s
-  when arrived kit-spider
-  at +5s
-  game --file spider.lua go 102,14
-  at +5s
-  when arrived kit-spider
-  at +5s
-  game --file spider.lua go 104,-28
-  at +5s
-  when arrived kit-spider
-  at +5s
-  at +90s
-  game --file spider.lua go 102,14
-  at +5s
-  when arrived kit-spider
-  at +5s
-  game --file spider.lua go 146,24
-  at +5s
-  when arrived kit-spider
-  at +5s
-  game --file spider.lua go 150,48
-  at +5s
-  when arrived kit-spider
-  at +5s
   carry tungsten-ore 50 in @153,45 --name steel-chest --slot 1 on vulcanus
   carry tungsten-ore 50 in @153,45 --name steel-chest --slot 2 on vulcanus
   carry tungsten-ore 50 in @153,45 --name steel-chest --slot 3 on vulcanus
@@ -56,11 +47,126 @@ on empties repeat 1m when done padded do game --file spider.lua empty x=150 y=21
   carry carbon 50 in @153,45 --name steel-chest --slot 22 on vulcanus
   carry carbon 50 in @153,45 --name steel-chest --slot 23 on vulcanus
   carry steel-plate 100 in @147,45 --name steel-chest --slot 11 on vulcanus
+  carry steel-plate 50 in @147,45 --name steel-chest --slot 12 on vulcanus
   carry electronic-circuit 150 in @147,45 --name steel-chest --slot 14 on vulcanus
   carry refined-concrete 100 in @147,45 --name steel-chest --slot 15 on vulcanus
   carry lubricant-barrel 2 in @135,45 --name steel-chest on vulcanus
   save town_laid
-  at +60m
+  at +60s
+  game --file spider.lua trash stone iron-ore copper-ore sulfur
+  game --file spider.lua go 146,24
+  at +5s
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 104,-28
+  at +5s
+  when arrived kit-spider
+  at +5s
+  at +90s
+  # round again for the tungsten of two foundries more and the first drills
+  game --file spider.lua go 146,24
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 74,-40
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 62,-84
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 62,-108
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 100,-100
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 140,-98
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 180,-100
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 220,-98
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 220,-62
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 258,-22
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 258,22
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 258,60
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 222,60
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 180,57
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 150,48
+  at +5s
+  when arrived kit-spider
+  at +5s
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 1 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 2 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 3 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 4 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 5 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 6 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 7 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 8 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 9 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 10 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 11 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 12 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 13 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 14 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 15 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 16 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 20 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 21 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 22 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 23 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 24 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 25 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 26 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 27 on vulcanus
+  at +20m
   game --file lua/camp_state.lua
   save town_stands
   stop

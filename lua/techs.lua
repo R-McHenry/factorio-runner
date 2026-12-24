@@ -1,0 +1,3 @@
+-- technologies that could be researched next: [all=1] name, units, packs, seconds
+local f=game.forces.player for _,t in pairs(f.technologies) do if t.enabled and not t.researched then local ok=true for _,q in pairs(t.prerequisites) do if not q.researched then ok=false end end
+ if ok or ARGS and ARGS.kv.all then local p={} for _,i in pairs(t.research_unit_ingredients) do p[#p+1]=i.name:gsub("-science%-pack","") end rcon.print(t.name.." x"..t.research_unit_count.." "..math.floor(t.research_unit_energy/60).."s "..table.concat(p,"+")..(t.prototype.research_trigger and " TRIGGER "..serpent.line(t.prototype.research_trigger) or "")) end end end
