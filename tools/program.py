@@ -50,17 +50,18 @@ def at(page, x, y):
 
 def stem(page=0, bill=None, cut=None, low=None, wait=WAIT, over=False):
     """the meristem as it stands while it waits for `bill` to lay `page`; `cut` is a box x, y, w, h (both sizes odd) its
-    second deployer, the knife, orders out (a fifth number: only the hands in it); `low`: it waits until the stock of any of these has sunk under a number"""
+    second deployer, the knife, orders out (a fifth number: only the hands in it); `low`: it also goes on when the stock of any of these has sunk under a number"""
     c = Cell()
     x, y = STEM
     c.add("s_dep", "blueprint-deployer", x, y)
     c.add("s_say", "constant-combinator", x + 1, y, **constant(dict(P=page, D=wait, **({"U": 1} if over else {}))))
     # each condition looks at the stock's green wire; the count comes back on the red one
-    conds = [(i, ">=", n, "green") for i, n in sorted((bill or {}).items())] or ([("G", ">", 100000, "green")] if bill is None else [])
     calm = [("G", "<", 60, "green")]
-    if low:
-        conds = [q for j, (i, n) in enumerate(low.items()) for q in ([("or",) * (j > 0) + (i, "<", n, "green")] + calm)][:-1]
-    d = decider(conds + calm, count=True)
+    ways = [[(i, ">=", n, "green") for i, n in sorted((bill or {}).items())]] if bill is not None else []
+    ways += [[(i, "<", n, "green")] for i, n in (low or {}).items()]
+    ways = ways or [[("G", ">", 100000, "green")]]                       # nothing to wait for: never
+    conds = [("or",) * (j > 0 and k == 0) + q for j, w in enumerate(ways) for k, q in enumerate(w + calm)]
+    d = decider(conds, count=True)
     for o in d["control_behavior"]["decider_conditions"]["outputs"][:1]:
         o["networks"] = {"red": True, "green": False}
     c.add("s_if", "decider-combinator", x + 2, y, E, **d)
@@ -109,7 +110,7 @@ ENGINE = ("engine-unit", {"steel-plate": 10, "iron-gear-wheel": 10, "pipe": 20},
 BLUE = ("chemical-science-pack", {"advanced-circuit": 12, "engine-unit": 8, "sulfur": 4}, 30)
 # the hands of the benches 0 and 4, that change their trade often: taken away before the change, laid anew with it
 HANDS, HANDS0, HANDS4 = (0, 22, 1, 5, 1), (0, 22, 1, 3, 1), (0, 25, 1, 3, 1)
-POLES = ("medium-electric-pole", {"steel-plate": 12, "iron-stick": 24, "copper-cable": 20}, 40)      # what the bench does between laps
+POLES = ("medium-electric-pole", {"steel-plate": 24, "iron-stick": 48, "copper-cable": 40}, 90)      # what the bench does between laps
 STEEL = ("steel-chest", {"steel-plate": 40}, 20)
 CHESTS = ("passive-provider-chest", {"steel-chest": 10, "electronic-circuit": 15, "advanced-circuit": 5}, 16)
 AM2 = {"assembling-machine-1": 4, "steel-plate": 10, "electronic-circuit": 15, "iron-gear-wheel": 25}
@@ -238,7 +239,7 @@ LAP = [("rest", {}, {}),
        ("rest", {}, {}),
        ("turrets", {0: ("gun-turret", {"iron-plate": 40, "copper-plate": 20, "iron-gear-wheel": 20}, 12)}, {"gun-turret": 8}),
        ("rest", {}, {}),
-       ("poles", {0: POLES}, {"medium-electric-pole": 20}),
+       ("poles", {0: POLES}, {"medium-electric-pole": 50}),
        ("rest", {}, {}),
        ("roboports", {0: (*ROBOPORT[:2], 4)}, {"roboport": 3}),
        ("rest", {}, {}),
@@ -246,8 +247,10 @@ LAP = [("rest", {}, {}),
        ("rest", {}, {}),
        ("robots", {0: ("logistic-robot", {"flying-robot-frame": 10, "advanced-circuit": 20}, 40)}, {"logistic-robot": 18}),
        ("rest", {}, {}),
-       ("poles", {0: POLES}, {"medium-electric-pole": 20}),
+       ("poles", {0: POLES}, {"medium-electric-pole": 50}),
        ("wait", {}, {})]
+# what the territory takes may keep a stock from ever reaching its number: these pages also end when the raw thing is spent
+SPENT = {"provider chests": {"steel-chest": 1}, "robots": {"flying-robot-frame": 1}}
 LOW = {"passive-provider-chest": 6, "gun-turret": 5, "logistic-robot": 10, "roboport": 1}
 
 
@@ -271,7 +274,7 @@ def program():
         elif k + 1 == len(B):   # the lap begins
             q = stem(loop, {}, cut)
         elif k + 1 < len(B) + len(turns):
-            q = stem(FIRST + k + 1, turns[k - len(B)][3], cut, wait=1800 if cut else WAIT)
+            q = stem(FIRST + k + 1, turns[k - len(B)][3], cut, low=SPENT.get(name[6:]), wait=1800 if cut or name[6:] in SPENT else WAIT)
         else:               # and the last of the lap names the first again, once something runs short
             q = stem(loop, low=LOW)
         for key, e in q.ents.items():           # the brain is drawn again whole
