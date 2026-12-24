@@ -26,7 +26,7 @@ def plan(name, start, blocks, end, save=None):
     t = [f"# written by plans.py"] + ([f"from {start}"] if start else []) + [l for b in blocks for l in b] + [f"end +{end}", ""]
     open(os.path.join(HERE, name + ".plan"), "w").write("\n".join(t))
 
-IRON1, IRON2, IRON3 = (132, -70), (216, -38), (250, -76)
+IRON1, IRON2, IRON3 = (143, -76), (204, -40), (243, -78)
 unload = lambda m=4, keep="": [G("unload.lua" + (f" keep={keep}" if keep else "")), f"  at +{m}m"]
 plan("s1", None, [
     block("the reactor first, two cells carried in by hand while the robots are full; six panels cannot feed a port's chargers", ["  pl: paste out/plant.fkp @0,0 ghosts"], paste("plantpoles"), ["  when built pl", "  carry uranium-fuel-cell 2 in @80,77",
@@ -35,7 +35,7 @@ plan("s1", None, [
         ["  research automation logistic-science-pack gun-turret steel-processing logistics"], job(47, 95, "automation-science-pack", 10), rehand(49, 95, "E"), ["  when research automation"],
         ask(50, 95, iron_plate=100, copper_plate=100, electronic_circuit=20, iron_gear_wheel=20), job(47, 95, "assembling-machine-1", 8), rehand(49, 95, "E"), job(47, 95, "iron-gear-wheel", 1, wait=False), paste("f1"), paste("red", "r"), ["  when built r"],
         paste("labs2")),
-    block("smelters as soon as there is power; fuel for them is the wood of the plateau", ["  at +5m"], paste("s1a", "a"), ["  at +2m", G("pick_base.lua trees 24,70,125,135")]),
+    block("smelters as soon as there is power; fuel for them is the wood of the plateau", ["  at +5m"], paste("s1a", "a"), ["  at +2m", G("pick_base.lua trees 15,46,124,154")]),
     block("the spider and the first iron", fetch(*IRON1, "iron-stromatolite", 5, 1), home(), unload(3), fetch(*IRON3, "iron-stromatolite", 15, 1), home(), unload(5), ["  when research logistic-science-pack", "  save s1"]),
 ], "80m")
 
@@ -43,8 +43,8 @@ GUNS = "140,218 142,218 144,218 146,217"
 carry = lambda item, n, x, y: [f"  carry {item} {n} in @{x},{y}"]
 plan("s2", "s1", [
     block("green packs, the second bench, more labs", paste("green"), paste("f2"), paste("labs2"), paste("s2b"), paste("portw", "pw"), ["  when built pw"], paste("water1"), paste("bio1"), paste("eggs")),
-    block("studies", ["  research landfill automation-2 fast-inserter advanced-material-processing engine"], ["  when research landfill"], ["  research electric-energy-distribution-1 fluid-handling"]),
-    block("the spider: more iron, then fruit off wild trees, then eggs", fetch(*IRON2, "iron-stromatolite", 6, 1), home(), unload(4),
+    block("studies", ["  research landfill"]),
+    block("the spider: more iron, then fruit off wild trees, then eggs", fetch(132, 44, "copper-stromatolite", 5, 1), fetch(204, -40, "iron-stromatolite", 5, 1), fetch(174, -34, "iron-stromatolite", 6), fetch(139, -151, "iron-stromatolite", 5, 1), home(), unload(4),
         ["  when made gun-turret >= 4 and made firearm-magazine >= 40 and research landfill and made landfill >= 6"], fetch(155, 106, "yumako-tree", 2), fetch(272, -96, "jellystem", 3), home(), unload(3),
         [G("load.lua gun-turret=4 firearm-magazine=40"), "  at +2m", G("spi.lua")], go(142, 200), ["  at +20s", G(f"guns.lua rounds=10 {GUNS}"), "  at +2m", G("loot.lua")], go(142, 219), [G("loot.lua"), "  at +1m", G("guns.lua back 138,213,148,220"), "  at +40s", G("spi.lua")], home(), unload(1), ["  save s2"]),
 ], "95m")

@@ -66,12 +66,12 @@
   a: paste out/s1a.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   at +2m
-  game --file lua/pick_base.lua trees 24,70,125,135
+  game --file lua/pick_base.lua trees 15,46,124,154
 ]
 [ # the spider and the first iron
-  game --file lua/spider.lua go 132,-70
+  game --file lua/spider.lua go 143,-76
   at +25s
-  game --file lua/spider.lua go 132,-70
+  game --file lua/spider.lua go 143,-76
   at +6s
   game --file lua/pick.lua iron-stromatolite
   at +5m
@@ -88,9 +88,9 @@
   at +6s
   game --file lua/unload.lua
   at +3m
-  game --file lua/spider.lua go 250,-76
+  game --file lua/spider.lua go 243,-78
   at +25s
-  game --file lua/spider.lua go 250,-76
+  game --file lua/spider.lua go 243,-78
   at +6s
   game --file lua/pick.lua iron-stromatolite
   at +15m

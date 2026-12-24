@@ -20,19 +20,42 @@ from s1
   game --file lua/wireup.lua surface=gleba
 ]
 [ # studies
-  research landfill automation-2 fast-inserter advanced-material-processing engine
-  when research landfill
-  research electric-energy-distribution-1 fluid-handling
+  research landfill
 ]
 [ # the spider: more iron, then fruit off wild trees, then eggs
-  game --file lua/spider.lua go 216,-38
+  game --file lua/spider.lua go 132,44
   at +25s
-  game --file lua/spider.lua go 216,-38
+  game --file lua/spider.lua go 132,44
+  at +6s
+  game --file lua/pick.lua copper-stromatolite
+  at +5m
+  game --file lua/pick.lua copper-stromatolite
+  at +5m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 204,-40
+  at +25s
+  game --file lua/spider.lua go 204,-40
+  at +6s
+  game --file lua/pick.lua iron-stromatolite
+  at +5m
+  game --file lua/pick.lua iron-stromatolite
+  at +5m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 174,-34
+  at +25s
+  game --file lua/spider.lua go 174,-34
   at +6s
   game --file lua/pick.lua iron-stromatolite
   at +6m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 139,-151
+  at +25s
+  game --file lua/spider.lua go 139,-151
+  at +6s
   game --file lua/pick.lua iron-stromatolite
-  at +6m
+  at +5m
+  game --file lua/pick.lua iron-stromatolite
+  at +5m
   game --file lua/spi.lua
   game --file lua/spider.lua go 84,119
   at +25s

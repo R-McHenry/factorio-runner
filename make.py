@@ -33,7 +33,7 @@ FUELS = ("coal", "wood", "spoilage", "carbon", "rocket-fuel")
 def smelter_head(l, y0, **req):
     """What is smelted on the far lane, fuel on the near one, both out of one requester; belts for seven columns."""
     l.put(RQ, 67, y0 - 2, **ask(**req)); l.put("fast-inserter", 67, y0 - 1, "N", **notfilt(*FUELS)); l.put("inserter", 66, y0 - 2, "E", **filt(*FUELS))
-    l.belt((67, y0), (51, y0)); l.belt((65, y0 - 2), (65, y0 - 1), last="S")
+    l.belt((67, y0), (57, y0)); l.belt((65, y0 - 2), (65, y0 - 1), last="S")
     for y in (y0 - 5, y0 + 5): l.belt((63, y), (49, y)); l.put("fast-inserter", 48, y, "E"); l.put(SC, 47, y)
 def smelter_cols(l, y0, xs, kind="stone-furnace"):
     for x in xs:
