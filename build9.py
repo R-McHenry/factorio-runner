@@ -137,3 +137,4 @@ for n_ in ('iron2p', 'iron2'):
 print({k: __import__('collections').Counter(W.ents[e]['name'] for e in W.groups[k]) for k in ('iron2p', 'iron2')})
 job('job_porte', R4, 'S', 'roboport', 4); job('job_efurn3', R4, 'E', 'electric-furnace', 20, mach=A2); job('job_pole2', R4, 'W', 'medium-electric-pole', 60)
 W.flush()
+job('job_pipe', R4, 'S', 'pipe', 160)
