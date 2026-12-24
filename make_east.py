@@ -9,9 +9,9 @@ def mall_e():
     L.belt((-9, YA), (18, YA)); L.belt((-9, YB), (18, YB))
     L.ins(19, YA, "W", kind="fast-inserter"); L.put("passive-provider-chest", 20, YA)
     up(L, -12, "iron-stick", 100, chest="active-provider-chest")
-    pair_up(L, -9, "chemical-plant", 12, "pumpjack", 6, {"pipe": 20}); pair_up(L, 0, "oil-refinery", 3, "assembling-machine-2", 30, {"pipe": 20, "stone-brick": 20, "assembling-machine-1": 4})
+    pair_up(L, -9, "chemical-plant", 12, "pumpjack", 6, {"pipe": 20}); pair_up(L, 0, "oil-refinery", 3, "assembling-machine-2", 40, {"pipe": 20, "stone-brick": 20, "assembling-machine-1": 4})
     pair_up(L, 9, "pump", 4, "storage-tank", 3, {"pipe": 10, "engine-unit": 4}, chest="passive-provider-chest")
-    pair(L, -9, "lab", 10, "pipe-to-ground", 50, {"transport-belt": 10, "pipe": 20}, near1=True, near2=False)
+    pair(L, -9, "lab", 10, "pipe-to-ground", 100, {"transport-belt": 10, "pipe": 20}, near1=True, near2=False)
     pair(L, 0, "medium-electric-pole", 80, "engine-unit", 20, {"copper-cable": 20, "iron-stick": 20, "pipe": 20}, near1=True)
     return L
 if __name__ == "__main__":

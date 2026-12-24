@@ -1,0 +1,12 @@
+# Growth, part five: red and green science with 32 labs, the circuit works, the second copper smelter.
+from east
+on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
+on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
+on keep repeat 20s when alert no-research do research logistic-science-pack fast-inserter automation-2 engine fluid-handling oil-gathering oil-processing plastics advanced-circuit sulfur-processing advanced-material-processing flammables battery concrete chemical-science-pack logistics-2 stone-wall military
+[ paste out/rg.fkp @0,0 ghosts
+  when have fast-inserter >= 30
+  paste out/circuits.fkp @0,0 ghosts
+  when made logistic-science-pack >= 30 and ghosts <= 0
+  save rg
+]
+end +90m
