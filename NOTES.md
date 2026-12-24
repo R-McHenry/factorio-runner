@@ -53,7 +53,7 @@ Each script holds its functions; the calls were given one at a time from the she
 - After the raids only 2 construction robots were left at home, and nothing said so: item requests just stood still. Count robots, not only requests.
 - An engine out of coal on the ring stops every train behind it (minutes ~2060 and ~2188). Trains go for coal at under 12 pieces now, not under 3.
 - `plant.power_ok()` said yes in a blackout: it asked whether machines are joined, not whether the engines turn. `watts()` reads what they gave.
-- Works starved for weeks because a train had been told to skip a good that was short at the time (copper for red science, iron for the west). Undo such orders.
+- Works starved for hours of play because a train had been told to skip a good that was short at the time (copper for red science, iron for the west). Undo such orders.
 - **My own rockets wrecked my workshops**: the spidertron fired explosive rockets at biters inside the base. Four requester chests, which cannot be made before
   the logistic system, and most builder robots were gone. `spider.fire(False)` keeps its launchers quiet at home.
 - The reactor ran dry twice: once jammed with spent cells, once for want of new ones. Steam replaced it.
