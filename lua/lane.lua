@@ -1,0 +1,4 @@
+-- lane X0 Y0 X1 Y1: every belt piece in the box: place, way, both lanes' items
+local w=ARGS.words local x0,y0,x1,y1=tonumber(w[1]),tonumber(w[2]),tonumber(w[3]),tonumber(w[4]) local s=game.surfaces.nauvis local D={[0]="N",[4]="E",[8]="S",[12]="W"}
+for _,e in pairs(s.find_entities_filtered{type={"transport-belt","underground-belt","splitter"},force="player",area={{x0,y0},{x1,y1}}}) do local o={} for i=1,e.get_max_transport_line_index() do local l=e.get_transport_line(i) local t={} for _,c in pairs(l.get_contents()) do t[#t+1]=c.name:sub(1,9).."x"..c.count end o[#o+1]=table.concat(t,"+") end
+ rcon.print(math.floor(e.position.x)..","..math.floor(e.position.y).." "..D[e.direction].." "..(e.type~="transport-belt" and e.type:sub(1,3)..(e.type=="underground-belt" and e.belt_to_ground_type or "").." " or "")..table.concat(o," | ")) end

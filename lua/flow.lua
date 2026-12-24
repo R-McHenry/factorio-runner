@@ -1,0 +1,8 @@
+-- flow ITEM: every hand near a chest/belt that handles ITEM by filter or gate (home): place, status, gate; every requester asking for it; makers short of it; robots' count
+local I=ARGS.words[1] or "steel-plate" local s=game.surfaces.nauvis local n={} for k,v in pairs(defines.entity_status) do n[v]=k end
+local net=s.find_logistic_network_by_position({40,20},"player") rcon.print("store "..net.get_item_count(I).." carriers "..net.available_logistic_robots.."/"..net.all_logistic_robots)
+for _,e in pairs(s.find_entities_filtered{type="inserter",force="player",area={{-120,-90},{160,120}}}) do local b=e.get_control_behavior() local hit=false for i=1,5 do local f=e.filter_slot_count>=i and e.get_filter(i) if f and (f.name==I) then hit=true end end
+ local function c(x) return x and x.first_signal and (x.first_signal.name..x.comparator..tostring(x.constant or (x.second_signal and x.second_signal.name))) or "" end
+ local a,l="","" if b then a=b.circuit_enable_disable and c(b.circuit_condition) or "" l=b.connect_to_logistic_network and c(b.logistic_condition) or "" end
+ if hit or a:find(I,1,true) or l:find(I,1,true) then rcon.print("hand "..e.position.x..","..e.position.y.." "..(n[e.status] or "?").." ["..a.."|"..l.."] "..(e.pickup_target and e.pickup_target.name or "-").." > "..(e.drop_target and e.drop_target.name or "-")..(e.held_stack.valid_for_read and " holds "..e.held_stack.name or "")) end end
+for _,e in pairs(s.find_entities_filtered{name={"requester-chest","buffer-chest"},force="player"}) do for _,f in pairs(e.get_logistic_point(defines.logistic_member_index.logistic_container).filters or {}) do if f.name==I then rcon.print("asks "..e.position.x..","..e.position.y.." "..f.count.." has "..e.get_item_count(I)) end end end

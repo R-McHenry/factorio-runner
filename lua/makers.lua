@@ -1,15 +1,6 @@
--- every assembler and chemical plant that has a recipe: how many, how many work, what holds the others up.
-local s=game.surfaces.nauvis
-local out={}
-local names={} for k,v in pairs(defines.entity_status) do names[v]=k end
-for _,e in pairs(s.find_entities_filtered{type={"assembling-machine","rocket-silo"}}) do
-  local r=e.get_recipe()
-  local n=r and r.name or "none"
-  out[n]=out[n] or {}
-  local st=names[e.status] or "?"
-  out[n][st]=(out[n][st] or 0)+1
-end
-local l={}
-for n,t in pairs(out) do local q={} for k,v in pairs(t) do q[#q+1]=k.."="..v end l[#l+1]=n..": "..table.concat(q," ") end
-table.sort(l)
-rcon.print(table.concat(l,"\n"))
+-- makers: every assembling machine/chemical plant at home that is not full or working: recipe, place, status, first missing thing; grouped
+local s=game.surfaces.nauvis local n={} for k,v in pairs(defines.entity_status) do n[v]=k end local g={}
+for _,m in pairs(s.find_entities_filtered{type={"assembling-machine"},force="player"}) do local r=m.get_recipe() if r then local miss="" if m.status==defines.entity_status.item_ingredient_shortage or m.status==defines.entity_status.fluid_ingredient_shortage then for _,i in pairs(r.ingredients) do if i.type=="item" and m.get_item_count(i.name)<i.amount then miss=miss.." "..i.name end if i.type=="fluid" and m.get_fluid_count(i.name)<i.amount then miss=miss.." "..i.name end end end
+ local b=m.get_control_behavior() local w="" if b and m.status==defines.entity_status.disabled_by_control_behavior then local c=b.circuit_condition if b.circuit_enable_disable and c and c.first_signal then w=" c:"..c.first_signal.name..c.comparator..tostring(c.constant) end c=b.logistic_condition if b.connect_to_logistic_network and c and c.first_signal then w=w.." l:"..c.first_signal.name..c.comparator..tostring(c.constant) end end
+ local k=r.name.." "..(n[m.status] or "?")..miss..w g[k]=(g[k] or "").." "..math.floor(m.position.x)..","..math.floor(m.position.y) end end
+local t={} for k,v in pairs(g) do t[#t+1]=k.." @"..v:sub(1,60) end table.sort(t) for _,l in pairs(t) do rcon.print(l) end
