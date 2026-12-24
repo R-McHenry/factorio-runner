@@ -46,6 +46,7 @@ def coal_drop():
     S = Sheet2(); nose = town1.N["fuel"][0]; F = Frame(S, nose); x, y, h = nose
     a, b = station(S, nose, "coal", "drop", keep=1, radar=False, cab_a=(1.5, 2.5), pole_b=3.5); count = next(k for k in S.e if k[0] == "arithmetic-combinator" and k[1] == x - .5)
     Turtle(S, x - 2, y, h).stop("Fuel", manual_trains_limit=1); F.put("fast-inserter", 4.5, 1.5, 4); F.put("fast-inserter", 6.5, 2.5, 8); F.put("transport-belt", 5.5, 2.5, 0); F.put("transport-belt", 4.5, 2.5, 0)
+    S.e = {k: v for k, v in S.e.items() if k[:3] != ("inserter", 122.5, 36.5)}          # the first chest is the locomotives' own: with a hand to the belt it ran empty, the one train at Fuel waited for coal, and the coal waited behind it (44:08)
     R = S.put("radar", 125.5, 37.5); S.wires.append((count, OUT_RED, R, RED)); f = S.put(MP, 124.5, 34.5); tie(S, (124.5, 34.5), (123.5, 36.5))
     S.belt((107, 38), (106, 38), (106, 41), (121, 41), (121, 54)); S.splitter(120, 55, 8); S._one("transport-belt", 120, 56, 8); S._one("transport-belt", 121, 56, 8); S.merge(coal_main()); return S
 def coal_main():
