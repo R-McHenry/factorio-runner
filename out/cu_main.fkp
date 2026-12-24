@@ -1,0 +1,186 @@
+fkp 3 cu_main
+w 0 copper kit/10 kit/12
+w 0 copper kit/10 plant/87
+w 0 copper kit/10 kit/11
+w 0 copper kit/11 kit/12
+w 0 copper kit/11 kit/13
+w 0 copper kit/12 kit/15
+w 0 copper kit/12 kit/13
+w 0 copper kit/12 kit/14
+w 0 copper kit/13 ports/157
+w 0 copper kit/13 kit/14
+w 0 copper kit/14 kit/15
+w 0 copper kit/14 ports/157
+w 0 copper kit/14 kit/16
+w 0 copper kit/15 mall_a/117
+w 0 copper kit/15 kit/16
+w 0 copper plant/87 plant/88
+w 0 copper plant/88 plant/89
+w 0 copper plant/89 plant/90
+w 0 copper plant/90 plant/91
+w 0 copper mall_a/117 mall_a/120
+w 0 copper mall_a/117 mall_a/118
+w 0 copper mall_a/118 mall_a/119
+w 0 copper mall_a/118 mall_a/120
+w 0 copper mall_a/119 ports/155
+w 0 copper kiln/137 mall_a/120
+w 0 copper kiln/137 kiln/138
+w 0 copper kiln/137 lab1/152
+w 0 copper lab1/152 lab1/154
+w 0 copper lab1/152 lab1/153
+w 0 copper lab1/153 mall_b/460
+w 0 copper lab1/153 lab1/154
+w 0 copper lab1/154 mall_b/460
+w 0 copper ports/155 ports/156
+w 0 copper ports/157 ports/158
+w 0 copper ports/158 ports/159
+w 0 copper fe1/170 fe1/171
+w 0 copper fe1/170 fe_mine1/445
+w 0 copper co1/423 ports/159
+w 0 copper co1/423 co1/424
+w 0 copper co1/423 fe_main/449
+w 0 copper co1/424 co1/425
+w 0 copper co1/424 fe_main/449
+w 0 copper co1/425 co1/426
+w 0 copper co1/425 co1/427
+w 0 copper co1/426 co1/427
+w 0 copper co1/427 co1/428
+w 0 copper co1/429 ports/159
+w 0 copper co1/429 co1/430
+w 0 copper co1/430 fe1/171
+w 0 copper co1/430 fe1/170
+w 0 copper fe_mine1/445 fe_mine1/447
+w 0 copper fe_mine1/445 fe_mine1/446
+w 0 copper fe_mine1/446 fe_mine1/447
+w 0 copper fe_mine1/446 fe_mine1/448
+w 0 copper fe_mine1/447 fe_mine1/448
+w 0 copper mall_b/459 ports/156
+w 0 copper mall_b/459 ports/155
+w 0 copper cu1/533 cu1/534
+w 0 copper cu1/533 cu1/717
+w 0 copper cu1/533 cu_mine1/718
+w 0 copper cu1/534 cu1/717
+w 0 copper cu1/717 fe1/170
+w 0 copper cu_mine1/718 cu_mine1/719
+w 0 copper cu_mine1/719 cu_mine1/720
+w 0 copper cu_mine1/719 cu_mine1/721
+w 0 copper cu_mine1/720 cu_mine1/721
+w 0 copper cu_mine1/721 cu_mine1/722
+w 0 copper cu_main/723 kit/15
+w 0 copper cu_main/723 kit/16
+e kit/10 medium-electric-pole 8,11
+e kit/11 medium-electric-pole 10,14
+e kit/12 medium-electric-pole 14,14
+e kit/13 medium-electric-pole 10,18
+e kit/14 medium-electric-pole 14,18
+e kit/15 medium-electric-pole 21,13
+e kit/16 medium-electric-pole 21,17
+e plant/87 medium-electric-pole 0,8
+e plant/88 medium-electric-pole -6,6
+e plant/89 medium-electric-pole -12,1
+e plant/90 medium-electric-pole -12,-7
+e plant/91 medium-electric-pole -12,-11
+e mall_a/117 medium-electric-pole 25,5
+e mall_a/118 medium-electric-pole 31,5
+e mall_a/119 medium-electric-pole 35,10
+e mall_a/120 medium-electric-pole 25,0
+e kiln/137 medium-electric-pole 25,-9
+e kiln/138 medium-electric-pole 22,-13
+e lab1/152 medium-electric-pole 33,-8
+e lab1/153 medium-electric-pole 38,-8
+e lab1/154 medium-electric-pole 41,-8
+e ports/155 medium-electric-pole 43,10
+e ports/156 medium-electric-pole 47,10
+e ports/157 medium-electric-pole 10,25
+e ports/158 medium-electric-pole 10,33
+e ports/159 medium-electric-pole 10,39
+e fe1/170 medium-electric-pole -11,53
+e fe1/171 medium-electric-pole -6,53
+e co1/423 medium-electric-pole 18,42
+e co1/424 medium-electric-pole 26,45
+e co1/425 medium-electric-pole 32,48
+e co1/426 medium-electric-pole 35,48
+e co1/427 medium-electric-pole 32,52
+e co1/428 medium-electric-pole 35,58
+e co1/429 medium-electric-pole 3,44
+e co1/430 medium-electric-pole -3,50
+e fe_mine1/445 medium-electric-pole -11,61
+e fe_mine1/446 medium-electric-pole -11,63
+e fe_mine1/447 medium-electric-pole -14,69
+e fe_mine1/448 medium-electric-pole -6,69
+e fe_main/449 medium-electric-pole 21,40
+e mall_b/459 medium-electric-pole 42,4
+e mall_b/460 medium-electric-pole 41,-6
+e cu1/533 medium-electric-pole -26,53
+e cu1/534 medium-electric-pole -21,53
+e cu1/717 medium-electric-pole -18,53
+e cu_mine1/718 medium-electric-pole -31,46
+e cu_mine1/719 medium-electric-pole -34,38
+e cu_mine1/720 medium-electric-pole -40,38
+e cu_mine1/721 medium-electric-pole -34,34
+e cu_mine1/722 medium-electric-pole -40,28
+e cu_main/624 transport-belt -24,29
+e cu_main/625 transport-belt -24,28
+e cu_main/626 transport-belt -24,27
+e cu_main/627 transport-belt -24,26 E
+e cu_main/628 transport-belt -23,26 E
+e cu_main/629 transport-belt -22,26 E
+e cu_main/630 transport-belt -21,26 E
+e cu_main/631 transport-belt -20,26 E
+e cu_main/632 transport-belt -19,26 E
+e cu_main/633 transport-belt -18,26 E
+e cu_main/634 transport-belt -17,26 E
+e cu_main/635 transport-belt -16,26 E
+e cu_main/636 transport-belt -15,26 E
+e cu_main/637 transport-belt -14,26 E
+e cu_main/638 transport-belt -13,26 E
+e cu_main/639 transport-belt -12,26 E
+e cu_main/640 transport-belt -11,26 E
+e cu_main/641 transport-belt -10,26 E
+e cu_main/642 transport-belt -9,26 E
+e cu_main/643 transport-belt -8,26 E
+e cu_main/644 transport-belt -7,26 E
+e cu_main/645 transport-belt -6,26 E
+e cu_main/646 transport-belt -5,26 E
+e cu_main/647 transport-belt -4,26 E
+e cu_main/648 transport-belt -3,26 E
+e cu_main/649 transport-belt -2,26 E
+e cu_main/650 transport-belt -1,26 E
+e cu_main/651 transport-belt 0,26 E
+e cu_main/652 transport-belt 1,26 E
+e cu_main/653 transport-belt 2,26 E
+e cu_main/654 transport-belt 3,26 E
+e cu_main/655 transport-belt 4,26 E
+e cu_main/656 transport-belt 5,26 E
+e cu_main/657 transport-belt 6,26 E
+e cu_main/658 transport-belt 7,26 E
+e cu_main/659 transport-belt 8,26 E
+e cu_main/660 transport-belt 9,26 E
+e cu_main/661 transport-belt 10,26 E
+e cu_main/662 transport-belt 11,26 E
+e cu_main/663 transport-belt 12,26 E
+e cu_main/664 transport-belt 13,26 E
+e cu_main/665 transport-belt 14,26 E
+e cu_main/666 transport-belt 15,26 E
+e cu_main/667 transport-belt 16,26 E
+e cu_main/668 transport-belt 17,26 E
+e cu_main/669 transport-belt 18,26 E
+e cu_main/670 transport-belt 19,26 E
+e cu_main/671 transport-belt 20,26 E
+e cu_main/672 transport-belt 21,26 E
+e cu_main/673 transport-belt 22,26 E
+e cu_main/674 transport-belt 23,26 E
+e cu_main/675 transport-belt 24,26 E
+e cu_main/676 transport-belt 25,26 E
+e cu_main/677 transport-belt 26,26 E
+e cu_main/678 transport-belt 27,26 E
+e cu_main/679 transport-belt 28,26 E
+e cu_main/680 transport-belt 29,26 E
+e cu_main/681 transport-belt 30,26 E
+e cu_main/682 inserter 18,25 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu_main/683 passive-provider-chest 18,24
+e cu_main/684 inserter 21,25 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu_main/685 passive-provider-chest 21,24
+e cu_main/686 inserter 24,25 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu_main/687 passive-provider-chest 24,24
+e cu_main/723 medium-electric-pole 21,22

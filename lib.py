@@ -24,7 +24,7 @@ class Clash(Exception): pass
 class World:
     def __init__(s, ground=None):
         s.occ = {}; s.ents = {}; s.wires = []; s.cw = {}; s.poles = []; s.reserve = {}
-        s.groups = {}; s.n = 0; s.removed = []
+        s.groups = {}; s.n = 0; s.variants = {}; s.removed = []
         g = _tl(os.path.join(HERE, ground or 'ground.txt')); s.g = g
         s.block = set(g.blocking()) | set(g.cliffs)
         s.trees = set(g.trees)
@@ -116,11 +116,23 @@ class World:
             if not best[0][0]:   # too far: bridge from the nearest pole
                 s.bridge(g, best[1]); 
             s.add(g, pole, *best[1]); n += 1
-        return n
-    def bridge(s, g, to, pole='medium-electric-pole', step=8.9):
+        s.connect(g); return n
+    def connect(s, g, pole='medium-electric-pole'):
+        """joins every net the group's poles left apart to the kit's net"""
+        while True:
+            main = s.root(s.poles[0]); far = [k for k in s.poles if s.root(k) != main]
+            if not far: return
+            M = [k for k in s.poles if s.root(k) == main]
+            dd, k = min((math.dist(s.center(s.ents[a]), s.center(s.ents[b])), a) for a in far for b in M)
+            e = s.ents[k]; s.bridge(g, (e['x'], e['y']), pole, near=M)
+            if s.root(k) != main:
+                m = min((p for p in s.poles if s.root(p) == s.root(s.poles[0])), key=lambda p: math.dist(s.center(s.ents[p]), s.center(e)))
+                assert math.dist(s.center(s.ents[m]), s.center(e)) <= min(REACH[e['name']], REACH[s.ents[m]['name']]) + 1e-6; s.join(m, k)
+    def bridge(s, g, to, pole='medium-electric-pole', step=8.9, near=None):
         x, y = to
         while True:
-            k = min(s.poles, key=lambda k: math.hypot(s.center(s.ents[k])[0] - x - .5, s.center(s.ents[k])[1] - y - .5))
+            root = s.root(s.poles[0])
+            k = min([p for p in s.poles if near is None or s.root(p) == root], key=lambda k: math.hypot(s.center(s.ents[k])[0] - x - .5, s.center(s.ents[k])[1] - y - .5))
             px, py = s.center(s.ents[k]); dd = math.hypot(px - x - .5, py - y - .5)
             if dd <= 9: return
             best = None
@@ -240,6 +252,15 @@ class World:
             L.append(f"e {k} {e['name']} {e['x']},{e['y']}" + (f" {e['d']}" if e['d'] != 'N' else '') + ''.join(f' {n}={q(v)}' for n, v in sorted(e['a'].items())))
         open(os.path.join(HERE, 'out', g + '.fkp'), 'w').write('\n'.join(L) + '\n')
         return len(s.groups[g])
+    def variant(s, g, new, change):
+        """the same pieces written again with other settings: change(entity) gives the attributes that differ, or None"""
+        L = [f'fkp 3 {new}']
+        for k in s.groups[g]:
+            e = s.ents[k]; c = change(e)
+            if c is None: continue
+            e['a'] = {**e['a'], **c}
+            L.append(f"e {k} {e['name']} {e['x']},{e['y']}" + (f" {e['d']}" if e['d'] != 'N' else '') + ''.join(f' {n}={q(v)}' for n, v in sorted(e['a'].items())))
+        s.variants[new] = L
     def bill(s, g):
         from collections import Counter
         return Counter({'splitter': 0, **{}}) + Counter(s.ents[k]['name'] for k in s.groups[g])

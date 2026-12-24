@@ -46,15 +46,15 @@ def site(g, rx, ry, d, recipe, stock, out='storage-chest', mach='assembling-mach
 def mk(g, rx, ry, d, recipe, mach='assembling-machine-1'): W.add(g, mach, rx + 3 * D[d][0], ry + 3 * D[d][1], recipe=recipe)
 R1, R2, R3 = (27, 2), (33, 8), (39, 2)
 SITES = {  # name: (chest, side, stock)
- 'stone-furnace': (R1, 'N', 20), 'copper-cable': (R1, 'E', 60), 'electronic-circuit': (R1, 'S', 60), 'iron-gear-wheel': (R1, 'W', 60),
- 'lab': (R2, 'W', 1), 'automation-science-pack': (R2, 'N', 40), 'electric-mining-drill': (R2, 'E', 8), 'assembling-machine-1': (R2, 'S', 5),
+ 'stone-furnace': (R1, 'N', 20), 'copper-cable': (R1, 'E', 30), 'electronic-circuit': (R1, 'S', 20), 'iron-gear-wheel': (R1, 'W', 20),
+ 'lab': (R2, 'W', 1), 'automation-science-pack': (R2, 'N', 5), 'electric-mining-drill': (R2, 'E', 8), 'assembling-machine-1': (R2, 'S', 1),
  'transport-belt': (R3, 'N', 200), 'inserter': (R3, 'E', 50), 'logistic-science-pack': (R3, 'S', 40)}
 def frame(g, R, **req):
     W.add(g, 'requester-chest', *R, **reqs(**req))
 def mall_a():
     g = 'mall_a'
-    frame(g, R1, iron_plate=60, copper_plate=60, copper_cable=60, stone=30)
-    frame(g, R2, iron_plate=60, copper_plate=40, iron_gear_wheel=40, electronic_circuit=30, transport_belt=8)
+    frame(g, R1, iron_plate=20, copper_plate=30, copper_cable=30, stone=20)
+    frame(g, R2, iron_plate=20, copper_plate=10, iron_gear_wheel=15, electronic_circuit=10, transport_belt=4)
     for n in ('stone-furnace', 'copper-cable', 'electronic-circuit', 'iron-gear-wheel', 'lab', 'automation-science-pack', 'electric-mining-drill', 'assembling-machine-1'):
         R, d, st = SITES[n]; site(g, *R, d, n, st, build=False)
     # the kit's ore: four furnaces round one chest
@@ -74,6 +74,11 @@ mk('m_gear', *R1, 'W', 'iron-gear-wheel'); mk('m_lab', *R2, 'W', 'lab'); mk('m_r
 mk('m_drill', *R2, 'E', 'electric-mining-drill'); mk('m_asm', *R2, 'S', 'assembling-machine-1')
 # labs
 LR = (45, -10)
+for k in range(0, 4):
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        for a in range(-1, 2):
+            for b in range(-1, 2): W.reserve[(LR[0] + dx * (3 + 4 * k) + a, LR[1] + dy * (3 + 4 * k) + b)] = 'labs'
+        W.reserve[(LR[0] + dx * (1 + 4 * k), LR[1] + dy * (1 + 4 * k))] = 'labs'
 W.add('lab1', 'requester-chest', *LR, **reqs(automation_science_pack=20))
 hand('lab1', LR[0] - 1, LR[1], 'E'); W.add('lab1', 'lab', LR[0] - 3, LR[1])
 W.add('ports', 'roboport', 52, 12); W.add('ports', 'roboport', 9, 44)
@@ -83,6 +88,8 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
     for g in W.groups:
         if g == 'kit': continue
+        if not W.groups[g]: continue
         n = W.write(g); u = W.unpowered(g)
         print(g, n, dict(W.bill(g)) if len(sys.argv) > 1 and sys.argv[1] in (g, 'all') else '', 'UNPOWERED ' + str(u) if u and not g.startswith('m_') else '')
     print('nets', [len(v) for v in W.nets().values()])
+    for n, L in W.variants.items(): open(os.path.join(HERE, 'out', n + '.fkp'), 'w').write('\n'.join(L) + '\n')

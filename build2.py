@@ -38,4 +38,42 @@ P('co_belt', (1, 59), 'W', (-8, 58), 'W', avoid=[(1, 60), (0, 60)])
 W.autopole('co1')
 for y in (67, 70, 73): 
     for dx, d in ((-2, 'E'), (2, 'W')): W.add('fe_mine1', 'electric-mining-drill', -10 + dx, y, d)
+for y in (76, 78, 80, 82): W.add('burners', 'burner-mining-drill', -12, y, 'E'); W.add('burners', 'burner-mining-drill', -8, y - 1, 'W')
 W.autopole('fe1'); W.autopole('fe_mine1'); W.autopole('fe_main')
+# ---- mall, second chest: belts, inserters, green packs
+g = 'mall_b'
+frame(g, R3, iron_plate=20, iron_gear_wheel=20, electronic_circuit=10, transport_belt=10, inserter=10)
+for n in ('transport-belt', 'inserter', 'logistic-science-pack'):
+    R, d, st = SITES[n]; site(g, *R, d, n, st, build=False)
+W.autopole(g)
+mk('m_belt', *R3, 'N', 'transport-belt'); mk('m_ins', *R3, 'E', 'inserter'); mk('m_green', *R3, 'S', 'logistic-science-pack')
+# ---- copper: mine row y=32, trunk x=-24
+def mine_h(g, y, xs):
+    for x in xs:
+        W.add(g, 'electric-mining-drill', x, y - 2, 'S'); W.add(g, 'electric-mining-drill', x, y + 2, 'N')
+W.belt('cu_belt', [(-57, 32), (-35, 32), (-35, 58), (-25, 58)])
+smelter('cu1', -24, 58, [0], 'copper-plate')
+smelt_out('cu_belt', -24, 58, 3, 30)
+W.belt('cu_main', [(-24, 29), (-24, 26), (30, 26)])
+for x in (18, 21, 24):
+    hand('cu_main', x, 25, 'S', **limit('copper-plate', 400)); W.add('cu_main', 'passive-provider-chest', x, 24)
+P('co_cu', (1, 60), 'W', (-23, 58), 'W', avoid=[(x, 59) for x in range(-22, 2)])
+mine_h('cu_mine1', 32, (-38, -41, -44))
+for q_ in ('cu1', 'cu_mine1', 'cu_main'): W.autopole(q_)
+# ---- stone: drills into a chest
+for x, d in ((62, 'E'), (66, 'W')): W.add('stone', 'electric-mining-drill', x, -9, d)
+W.add('stone', 'storage-chest', 64, -9); W.autopole('stone')
+# ---- more labs, hand to hand from the first
+def labarm(g, dx, dy, ks):
+    f = {(1, 0): 'W', (-1, 0): 'E', (0, 1): 'N', (0, -1): 'S'}[(dx, dy)]
+    for k in ks:
+        hand(g, LR[0] + dx * (1 + 4 * k), LR[1] + dy * (1 + 4 * k), f); W.add(g, 'lab', LR[0] + dx * (3 + 4 * k), LR[1] + dy * (3 + 4 * k))
+labarm('labs2', -1, 0, [1, 2]); labarm('labs2', 1, 0, [0, 1]); labarm('labs2', 0, -1, [0, 1]); labarm('labs2', 0, 1, [0])
+W.autopole('labs2')
+# ---- science: two more of red and green each
+S1 = (39, 14)
+def sci(g='sci1', m='assembling-machine-1'):
+    frame(g, S1, iron_gear_wheel=30, copper_plate=30, inserter=20, transport_belt=20)
+    for d, n in (('N', 'logistic-science-pack'), ('E', 'automation-science-pack'), ('S', 'logistic-science-pack'), ('W', 'automation-science-pack')): site(g, *S1, d, n, 40, mach=m, out='passive-provider-chest')
+    W.autopole(g)
+sci()
