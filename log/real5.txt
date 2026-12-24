@@ -53,3 +53,61 @@ waiting 182545 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050
 waiting 186145 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
 waiting 189745 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
 waiting 193345 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
+waiting 196945 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
+waiting 200545 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
+waiting 204145 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
+waiting 207745 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
+waiting 211345 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
+route set; 2
+tick 213145 on_the_path at nil on nauvis-gleba d 0.4615 v 99 tiles 3451 lost 0+0 hub 5000 rounds 278 rockets 1976 mags 800 Fe 0 C 1030 Cu 24 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 214945 on_the_path at nil on gleba-aquilo d 0.0577 v 336 tiles 3451 lost 0+0 hub 5000 rounds 352 rockets 2016 mags 800 Fe 0 C 414 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 216745 on_the_path at nil on gleba-aquilo d 0.3188 v 102 tiles 3451 lost 0+0 hub 5000 rounds 352 rockets 2112 mags 800 Fe 0 C 46 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 218545 on_the_path at nil on gleba-aquilo d 0.4796 v 52 tiles 3451 lost 0+0 hub 5000 rounds 336 rockets 2096 mags 800 Fe 0 C 66 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 220345 on_the_path at nil on gleba-aquilo d 0.4947 v 79 tiles 3451 lost 0+0 hub 5000 rounds 336 rockets 2032 mags 800 Fe 0 C 66 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 222145 on_the_path at nil on gleba-aquilo d 0.7366 v 119 tiles 3451 lost 0+0 hub 5000 rounds 368 rockets 1728 mags 800 Fe 0 C 42 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 223945 on_the_path at nil on gleba-aquilo d 0.7851 v 18 tiles 3451 lost 0+0 hub 5000 rounds 344 rockets 1568 mags 800 Fe 0 C 42 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 225745 on_the_path at nil on gleba-aquilo d 0.8385 v 347 tiles 3451 lost 0+0 hub 5000 rounds 336 rockets 1520 mags 800 Fe 0 C 50 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 227545 on_the_path at nil on gleba-aquilo d 0.9981 v 55 tiles 3451 lost 0+0 hub 5000 rounds 336 rockets 1216 mags 800 Fe 0 C 54 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 229345 on_the_path at nil on aquilo-solar-system-edge d 0.0472 v 42 tiles 3451 lost 0+0 hub 5000 rounds 328 rockets 1040 mags 800 Fe 0 C 46 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 231145 on_the_path at nil on aquilo-solar-system-edge d 0.0503 v -8 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 976 mags 800 Fe 0 C 46 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 232945 on_the_path at nil on aquilo-solar-system-edge d 0.0473 v -10 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 976 mags 800 Fe 0 C 62 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 234745 on_the_path at nil on aquilo-solar-system-edge d 0.0443 v -10 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 960 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 236545 on_the_path at nil on aquilo-solar-system-edge d 0.0413 v -10 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 960 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 238345 on_the_path at nil on aquilo-solar-system-edge d 0.0383 v -10 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 944 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 240145 on_the_path at nil on aquilo-solar-system-edge d 0.0353 v -10 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 944 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 241945 on_the_path at nil on aquilo-solar-system-edge d 0.0323 v -10 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 944 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 243745 on_the_path at nil on aquilo-solar-system-edge d 0.0293 v -10 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 944 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 245545 on_the_path at nil on aquilo-solar-system-edge d 0.0263 v -10 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 944 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 247345 on_the_path at nil on aquilo-solar-system-edge d 0.0233 v -10 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 928 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 249145 on_the_path at nil on aquilo-solar-system-edge d 0.0203 v -10 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 928 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 250945 on_the_path at nil on aquilo-solar-system-edge d 0.0173 v -10 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 928 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 252745 on_the_path at nil on aquilo-solar-system-edge d 0.0143 v -10 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 928 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 254545 on_the_path at nil on aquilo-solar-system-edge d 0.0113 v -10 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 928 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 256345 on_the_path at nil on aquilo-solar-system-edge d 0.0083 v -10 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 928 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 258145 on_the_path at nil on aquilo-solar-system-edge d 0.0053 v -10 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 928 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 259945 on_the_path at nil on aquilo-solar-system-edge d 0.0023 v -10 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 928 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 261745 waiting_for_departure at aquilo on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 928 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 263545 waiting_for_departure at aquilo on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 928 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 265345 waiting_for_departure at aquilo on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 928 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 267145 waiting_for_departure at aquilo on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 912 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 268945 waiting_for_departure at aquilo on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 896 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 270745 waiting_for_departure at aquilo on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 896 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 272545 waiting_for_departure at aquilo on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 880 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 274345 waiting_for_departure at aquilo on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 880 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 276145 waiting_for_departure at aquilo on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 880 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 277945 on_the_path at nil on aquilo-solar-system-edge d 0.0444 v 119 tiles 3451 lost 0+0 hub 5000 rounds 320 rockets 784 mags 800 Fe 0 C 22 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 279745 on_the_path at nil on aquilo-solar-system-edge d 0.0596 v 5 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 656 mags 800 Fe 0 C 14 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 281545 on_the_path at nil on aquilo-solar-system-edge d 0.0578 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 640 mags 800 Fe 0 C 14 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 283345 on_the_path at nil on aquilo-solar-system-edge d 0.0548 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 640 mags 800 Fe 0 C 14 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 285145 on_the_path at nil on aquilo-solar-system-edge d 0.0518 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 640 mags 800 Fe 0 C 14 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 286945 on_the_path at nil on aquilo-solar-system-edge d 0.0488 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 608 mags 800 Fe 0 C 14 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 288745 on_the_path at nil on aquilo-solar-system-edge d 0.0458 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 592 mags 800 Fe 0 C 14 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 290545 on_the_path at nil on aquilo-solar-system-edge d 0.0428 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 592 mags 800 Fe 0 C 14 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 292345 on_the_path at nil on aquilo-solar-system-edge d 0.0398 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 592 mags 800 Fe 0 C 14 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 294145 on_the_path at nil on aquilo-solar-system-edge d 0.0368 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 592 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 295945 on_the_path at nil on aquilo-solar-system-edge d 0.0338 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 592 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 297745 on_the_path at nil on aquilo-solar-system-edge d 0.0308 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 592 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 299545 on_the_path at nil on aquilo-solar-system-edge d 0.0278 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 592 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 301345 on_the_path at nil on aquilo-solar-system-edge d 0.0248 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 592 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+tick 303145 on_the_path at nil on aquilo-solar-system-edge d 0.0218 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 592 mags 800 Fe 0 C 30 Cu 232 floor 3900 walls 3998 rails 133 repair 3000 dry {}
+Terminated                 $R fly 30s 900 20 leg

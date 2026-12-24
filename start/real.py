@@ -70,10 +70,12 @@ rcon.print((n==0 and lo>0.8 and i.get_item_count("explosive-rocket")>=%d and "RE
 @step
 def ready():
     """FOLDER ready ROCKETS MINUTES: waits until the spares are aboard, the engines' tanks full and so many rockets made"""
-    want = [dict(name=n, quality=q, want=w) for n, q, w in (("space-platform-foundation", "normal", 3900), ("stone-wall", "legendary", 3900), ("railgun-turret", "legendary", 120), ("repair-pack", "normal", 3000), ("carbon", "normal", 2400), ("thruster", "legendary", 40))]
+    want = [dict(name=n, quality=q, want=w) for n, q, w in (("space-platform-foundation", "normal", 3900), ("stone-wall", "legendary", 3900), ("railgun-turret", "legendary", 120), ("repair-pack", "normal", 3000), ("carbon", "normal", 2850), ("thruster", "legendary", 40))]
     for i in range(int(sys.argv[4])):
         go("60s"); a = lua(READY % (json.dumps(want), int(sys.argv[3]))); print(a, flush=True)
         if a.startswith("READY"): break
+@step
+def rockets(): print(lua(open(HERE + '/rockets.lua').read() % int(sys.argv[3])))
 @step
 def sulfur(): print(lua(open(HERE + '/sulfur.lua').read()))      # carbon and sulfur come from one crusher: a full sulfur store must not stop the carbon
 @step
@@ -83,8 +85,10 @@ local st={} for k,v in pairs(defines.space_platform_state) do st[v]=k end rcon.p
 @step
 def fly():
     """FOLDER fly STEP COUNT: lets the game run and writes a line a step to log.txt"""
+    edge = False
     for i in range(int(sys.argv[4])):
         go(sys.argv[3]); lua(open(HERE + '/tend.lua').read()); a = lua(FLY.replace("%%", "%")); print(a, flush=True); open(f"/tmp/fly.{os.path.basename(F)}", "a").write(a + "\n")
+        if not edge and "on solar-system-edge-shattered-planet" in a: edge = True; print(lua(open(HERE + '/rockets.lua').read() % 2000), lua(WIRE % (1000, 1000)), flush=True)      # rocks enough from here on: make rockets again, full throttle
         if "no hub" in a or "at shattered" in a: break
         if len(sys.argv) > 5 and i % int(sys.argv[5]) == int(sys.argv[5]) - 1 and " lost 0+" in a: fk("sim", "save", sys.argv[6] + "abc"[i // int(sys.argv[5]) % 3], "--folder", F)      # a player's own saves, three in turn
 HUB = SHIP + r'''local s=p.surface local c={} local n=0 for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost","item-request-proxy"}}) do local k=e.type=="item-request-proxy" and "requests" or e.ghost_name c[k]=(c[k] or 0)+1 n=n+1 end
