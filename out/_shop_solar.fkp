@@ -67,5 +67,5 @@ w 0 copper P_-25_-93 P_-32_-90
 w 0 copper P_-46_-98 P_-47_-90
 e k1 assembling-machine-2 -56,-99 recipe=solar-panel
 e k2 inserter -56,-97 S
-e k3 inserter -57,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"solar-panel"},"constant":12,"comparator":"<"}'
+e k3 inserter -57,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"solar-panel"},"constant":14,"comparator":"<"}'
 e k4 passive-provider-chest -57,-102 bar=2

@@ -18,37 +18,37 @@ game --file ../fk/library/platform.lua create name=ember planet=fulgora
   decon -40,-133,-40,-133
   decon -61,-102,-59,-97
   decon -41,-102,-39,-97
-  at +30s
+  at +2m
   paste out/_shop_floor.fkp @0,0 ghosts
   when research space-platform
   paste out/_shop_collector.fkp @0,0 ghosts
   when made asteroid-collector >= 4
   decon -41,-101,-39,-97
-  at +30s
+  at +2m
   paste out/_shop_crusher.fkp @0,0 ghosts
 ]
 [ # panels, then the pad
   decon -57,-102,-55,-97
   when research solar-energy
   paste out/_shop_solar.fkp @0,0 ghosts
-  when have solar-panel >= 11
+  when have solar-panel >= 12
   decon -57,-102,-55,-97
-  at +30s
+  at +2m
   paste out/_shop_pad.fkp @0,0 ghosts
   when made cargo-landing-pad >= 1
   paste out/s13b_pad.fkp @0,0 ghosts
 ]
 [ decon -53,-102,-51,-97
-  at +30s
+  at +2m
   paste out/_shop_mag.fkp @0,0 ghosts
 ]
 [ decon -37,-102,-35,-97
   when research gun-turret
   paste out/_shop_turret.fkp @0,0 ghosts
-  when made gun-turret >= 6 and made firearm-magazine >= 1000 and have solar-panel >= 11 and have space-platform-foundation >= 260 and have rocket-fuel >= 700 and have low-density-structure >= 800
+  when made gun-turret >= 6 and made firearm-magazine >= 1000 and have solar-panel >= 12 and have space-platform-foundation >= 260 and have rocket-fuel >= 700 and have low-density-structure >= 800
   save p12a
   decon -37,-102,-35,-97
-  at +30s
+  at +2m
   paste out/_shop_pack.fkp @0,0 ghosts
   when used space-platform-starter-pack >= 1
   at +2m
@@ -65,5 +65,6 @@ game --file ../fk/library/platform.lua create name=ember planet=fulgora
   wire @0,0 space-platform-hub @-1,-5 inserter red on platform-1
   save p12
 ]
-on keep repeat 1m when alert no-research do research physical-projectile-damage-2 weapon-shooting-speed-2 electric-energy-accumulators railway productivity-module production-science-pack utility-science-pack research-speed-3 research-speed-4 mining-productivity-2
+on keep repeat 1m when alert no-research do research research-speed-1 research-speed-2 railway productivity-module production-science-pack utility-science-pack efficiency-module
+on keep2 repeat 1m when alert no-research do research electric-energy-accumulators research-speed-3 research-speed-4 mining-productivity-1 mining-productivity-2 worker-robots-speed-2 inserter-capacity-bonus-3
 end +700m

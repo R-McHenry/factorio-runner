@@ -3,7 +3,7 @@ from lib import *
 from make_s1 import slot
 def shop(name, x, recipe, stock, am=A2, bar=2, **rq):
     s = Lay("_shop_" + name); slot(s, x, recipe=recipe, stock=stock, bar=bar, out=PASS, am=am, req=bool(rq), **rq); s.write()
-shop("floor", -60, "space-platform-foundation", 500, bar=8); shop("solar", -56, "solar-panel", 12); shop("mag", -52, "firearm-magazine", 1200, bar=14)
+shop("floor", -60, "space-platform-foundation", 500, bar=8); shop("solar", -56, "solar-panel", 14); shop("mag", -52, "firearm-magazine", 1200, bar=14)
 shop("pad", -56, "cargo-landing-pad", 1); shop("turret", -36, "gun-turret", 6)
 shop("pack", -36, "space-platform-starter-pack", 1, space_platform_foundation=60)
 shop("collector", -40, "asteroid-collector", 4, electric_engine_unit=40, low_density_structure=60)

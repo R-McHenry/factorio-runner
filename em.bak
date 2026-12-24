@@ -1,0 +1,33 @@
+# the electromagnetic works: holmium solution, plates, electrolyte, superconductors, supercapacitors, the packs. Pipes only; hands and chests come from make_s15.py
+import OffshorePump from "power.fk"
+import ChemPlant from "machines.fk"
+module EMP<recipe> box (-2, -2) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=electromagnetic-plant, recipe=$recipe> @(0, 0)
+  port w: in @m.fluid1
+  port e: in @m.fluid2
+  port s: out @m.fluid3
+  port n: out @m.fluid4
+}
+module FluidAsm<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=$recipe> @(0, 0)
+  port in1: in @m.fluid1
+}
+sol = ChemPlant<recipe=holmium-solution> @(-37, -113, rot 2)
+plate = FluidAsm<recipe=holmium-plate> @(-41, -113, rot 1)
+ely = EMP<recipe=electrolyte> @(-43, -131)
+scon = EMP<recipe=superconductor> @(-38, -131)
+cap = EMP<recipe=supercapacitor> @(-29, -128, rot 1)
+sci = EMP<recipe=electromagnetic-science-pack> @(-40, -118, rot 1)
+# pipes that stand already: the works' water, heavy oil and light oil come off them
+module Tap<fluid> box (0, 0) (0, 0) {
+  p = Literal<file="ents/single.ent", entity=pipe> @(0, 0)
+  port o: out @p.fluid1
+}
+tw = Tap<fluid=water> @(-31, -112)
+th = OffshorePump @(-46, -132)
+tl = Tap<fluid=light-oil> @(-46, -128)
+net holm: sol.out1 -> plate.in1, ely.e, sci.e
+net elec: ely.s -> cap.w, sci.w
+net light: tl.o -> scon.w
+net water: tw.o -> sol.in2
+net heavy: th.out -> ely.w

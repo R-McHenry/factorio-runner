@@ -1,0 +1,210 @@
+fkp 3 s15_em
+w 0 copper P_-34_-80 P_-36_-78
+w 0 copper P_-55_-111 P_-57_-113
+w 0 copper P_-27_-118 P_-30_-118
+w 0 copper P_-51_-124 P_-54_-124
+w 0 copper P_-35_-123 P_-38_-122
+w 0 copper P_-43_-115 P_-46_-114
+w 0 copper P_-43_-74 P_-46_-73
+w 0 copper P_-50_-114 P_-51_-111
+w 0 copper P_-50_-127 P_-51_-124
+w 0 copper P_-62_-106 P_-63_-109
+w 0 copper P_-42_-98 P_-46_-98
+w 0 copper P_-45_-124 P_-45_-128
+w 0 copper P_-46_-114 P_-46_-118
+w 0 copper P_-46_-114 P_-50_-114
+w 0 copper P_-46_-118 P_-50_-118
+w 0 copper P_-46_-98 P_-50_-98
+w 0 copper P_-51_-111 P_-55_-111
+w 0 copper P_-57_-81 P_-57_-85
+w 0 copper P_-42_-111 P_-43_-115
+w 0 copper P_-35_-123 P_-37_-127
+w 0 copper P_-36_-78 P_-38_-74
+w 0 copper P_-42_-80 P_-46_-78
+w 0 copper P_-46_-78 P_-50_-80
+w 0 copper P_-27_-102 P_-27_-107
+w 0 copper P_-30_-113 P_-30_-118
+w 0 copper P_-34_-103 P_-34_-98
+w 0 copper P_-34_-103 P_-39_-103
+w 0 copper P_-34_-80 P_-34_-85
+w 0 copper P_-38_-74 P_-43_-74
+w 0 copper P_-42_-80 P_-42_-85
+w 0 copper P_-43_-74 P_-46_-78
+w 0 copper P_-47_-103 P_-47_-108
+w 0 copper P_-47_-108 P_-51_-111
+w 0 copper P_-50_-80 P_-50_-85
+w 0 copper P_-54_-124 P_-58_-127
+w 0 copper P_-57_-113 P_-57_-118
+w 0 copper P_-63_-109 P_-67_-112
+w 0 copper P_-64_-122 P_-67_-118
+w 0 copper P_-45_-128 P_-50_-127
+w 0 copper P_-46_-98 P_-47_-103
+w 0 copper P_-32_-90 P_-34_-85
+w 0 copper P_-55_-90 P_-57_-85
+w 0 copper P_-39_-103 P_-42_-98
+w 0 copper P_-39_-90 P_-42_-85
+w 0 copper P_-47_-90 P_-50_-85
+w 0 copper P_-55_-103 P_-58_-98
+w 0 copper P_-36_-111 P_-42_-111
+w 0 copper P_-67_-112 P_-67_-118
+w 0 copper P_-69_-88 P_-69_-94
+w 0 copper P_-45_-124 P_-46_-118
+w 0 copper P_-63_-93 P_-69_-94
+w 0 copper P_-29_-125 P_-35_-123
+w 0 copper P_-30_-113 P_-36_-111
+w 0 copper P_-27_-107 P_-30_-113
+w 0 copper P_-25_-86 P_-25_-93
+w 0 copper P_-50_-85 P_-57_-85
+w 0 copper P_-29_-125 P_-30_-118
+w 0 copper P_-50_-98 P_-55_-103
+w 0 copper P_-58_-98 P_-63_-93
+w 0 copper P_-50_-80 P_-54_-74
+w 0 copper P_-57_-113 P_-63_-109
+w 0 copper P_-25_-93 P_-32_-90
+w 0 copper P_-46_-98 P_-47_-90
+e k1 chemical-plant -37,-113 S recipe=holmium-solution
+e k2 assembling-machine-2 -41,-113 E recipe=holmium-plate
+e k3 electromagnetic-plant -43,-131 recipe=superconductor
+e k4 electromagnetic-plant -38,-131 recipe=supercapacitor
+e k5 electromagnetic-plant -29,-128 E recipe=electrolyte
+e k6 electromagnetic-plant -40,-118 E recipe=electromagnetic-science-pack
+e k7 pipe -31,-112
+e k8 offshore-pump -29,-131
+e k9 pipe -46,-128
+e k10 pipe-to-ground -34,-130
+e k11 pipe-to-ground -34,-120 S
+e k12 pipe-to-ground -37,-120 S
+e k13 pipe-to-ground -37,-124
+e k14 pipe-to-ground -36,-125 W
+e k15 pipe-to-ground -27,-125 E
+e k16 pipe -36,-132 E
+e k17 pipe -35,-132 E
+e k18 pipe -26,-126 E
+e k19 pipe -26,-127 E
+e k20 pipe -26,-128 E
+e k21 pipe -26,-129 E
+e k22 pipe -40,-121 E
+e k23 pipe -40,-122 E
+e k24 pipe -40,-123 E
+e k25 pipe -39,-123 E
+e k26 pipe -38,-123 E
+e k27 pipe -38,-124 E
+e k28 pipe -34,-132 E
+e k29 pipe -38,-125 E
+e k30 pipe -34,-131 E
+e k31 pipe -34,-119 E
+e k32 pipe -35,-119 E
+e k33 pipe -36,-119 E
+e k34 pipe -37,-119 E
+e k35 pipe -37,-125 E
+e k36 pipe -26,-125 E
+e k37 pipe-to-ground -28,-126
+e k38 pipe-to-ground -28,-119 S
+e k39 pipe-to-ground -32,-117 E
+e k40 pipe-to-ground -42,-117 W
+e k41 pipe-to-ground -42,-116 W
+e k42 pipe-to-ground -38,-116 E
+e k43 pipe -39,-116 E
+e k44 pipe -39,-115 E
+e k45 pipe -31,-118 E
+e k46 pipe -31,-117 E
+e k47 pipe -43,-117 E
+e k48 pipe -43,-116 E
+e k49 pipe -37,-116 E
+e k50 pipe -37,-115 E
+e k51 pipe -38,-115 E
+e k52 pipe -39,-113 E
+e k53 pipe -39,-114 E
+e k54 pipe -28,-118 E
+e k55 pipe -29,-118 E
+e k56 pipe -29,-119 E
+e k57 pipe -30,-119 E
+e k58 pipe -31,-119 E
+e k59 inserter -44,-129 S
+e k60 requester-chest -44,-128 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"holmium-plate","quality":"normal"}],"index":1}]}'
+e k61 inserter -43,-129 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"superconductor"},"constant":100,"comparator":"<"}'
+e k62 passive-provider-chest -43,-128 bar=4
+e k63 inserter -40,-129 S
+e k64 requester-chest -40,-128 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"battery","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"holmium-plate","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"superconductor","quality":"normal"}],"index":1}]}'
+e k65 inserter -39,-129 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"supercapacitor"},"constant":100,"comparator":"<"}'
+e k66 passive-provider-chest -39,-128 bar=4
+e k67 inserter -30,-126 S
+e k68 requester-chest -30,-125 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e k69 inserter -35,-112 E
+e k70 requester-chest -34,-112 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"holmium-ore","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"stone","quality":"normal"}],"index":1}]}'
+e k71 inserter -41,-115 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"holmium-plate"},"constant":800,"comparator":"<"}'
+e k72 passive-provider-chest -41,-116 bar=10
+e k73 inserter -40,-116 S
+e k74 requester-chest -40,-115 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"supercapacitor","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"accumulator","quality":"normal"}],"index":1}]}'
+e k75 inserter -39,-121 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"electromagnetic-science-pack"},"constant":1000,"comparator":"<"}'
+e k76 passive-provider-chest -39,-122 bar=8
+e k77 pipe -31,-130
+e k78 pipe-to-ground -32,-130 E
+e k79 pipe-to-ground -35,-130 W
+e k80 pipe -36,-130
+e k81 pipe-to-ground -36,-129
+e k82 pipe-to-ground -36,-123 S
+e P_-43_-115 medium-electric-pole -43,-115
+e P_-29_-125 medium-electric-pole -29,-125
+e P_-57_-118 medium-electric-pole -57,-118
+e P_-63_-109 medium-electric-pole -63,-109
+e P_-63_-93 medium-electric-pole -63,-93
+e P_-55_-90 medium-electric-pole -55,-90
+e P_-47_-90 medium-electric-pole -47,-90
+e P_-39_-90 medium-electric-pole -39,-90
+e P_-55_-111 medium-electric-pole -55,-111
+e P_-69_-94 medium-electric-pole -69,-94
+e P_-58_-98 medium-electric-pole -58,-98
+e P_-50_-98 medium-electric-pole -50,-98
+e P_-32_-90 medium-electric-pole -32,-90
+e P_-55_-103 medium-electric-pole -55,-103
+e P_-47_-103 medium-electric-pole -47,-103
+e P_-47_-108 medium-electric-pole -47,-108
+e P_-46_-114 medium-electric-pole -46,-114
+e P_-46_-118 medium-electric-pole -46,-118
+e P_-50_-118 medium-electric-pole -50,-118
+e P_-50_-114 medium-electric-pole -50,-114
+e P_-51_-111 medium-electric-pole -51,-111
+e P_-39_-103 medium-electric-pole -39,-103
+e P_-42_-111 medium-electric-pole -42,-111
+e P_-36_-111 medium-electric-pole -36,-111
+e P_-34_-103 medium-electric-pole -34,-103
+e P_-57_-85 medium-electric-pole -57,-85
+e P_-57_-81 medium-electric-pole -57,-81
+e P_-50_-80 medium-electric-pole -50,-80
+e P_-42_-80 medium-electric-pole -42,-80
+e P_-34_-80 medium-electric-pole -34,-80
+e P_-42_-98 medium-electric-pole -42,-98
+e P_-34_-98 medium-electric-pole -34,-98
+e P_-50_-85 medium-electric-pole -50,-85
+e P_-42_-85 medium-electric-pole -42,-85
+e P_-34_-85 medium-electric-pole -34,-85
+e P_-69_-88 medium-electric-pole -69,-88
+e P_-30_-113 medium-electric-pole -30,-113
+e P_-27_-107 medium-electric-pole -27,-107
+e P_-27_-102 medium-electric-pole -27,-102
+e P_-38_-122 medium-electric-pole -38,-122
+e P_-30_-118 medium-electric-pole -30,-118
+e P_-35_-123 medium-electric-pole -35,-123
+e P_-37_-127 medium-electric-pole -37,-127
+e P_-27_-118 medium-electric-pole -27,-118
+e P_-54_-74 medium-electric-pole -54,-74
+e P_-46_-73 medium-electric-pole -46,-73
+e P_-38_-74 medium-electric-pole -38,-74
+e P_-46_-78 medium-electric-pole -46,-78
+e P_-43_-74 medium-electric-pole -43,-74
+e P_-36_-78 medium-electric-pole -36,-78
+e P_-45_-128 medium-electric-pole -45,-128
+e P_-51_-124 medium-electric-pole -51,-124
+e P_-45_-124 medium-electric-pole -45,-124
+e P_-54_-124 medium-electric-pole -54,-124
+e P_-58_-127 medium-electric-pole -58,-127
+e P_-64_-122 medium-electric-pole -64,-122
+e P_-50_-127 medium-electric-pole -50,-127
+e P_-25_-93 medium-electric-pole -25,-93
+e P_-25_-86 medium-electric-pole -25,-86
+e P_-67_-112 medium-electric-pole -67,-112
+e P_-67_-118 medium-electric-pole -67,-118
+e P_-57_-113 medium-electric-pole -57,-113
+e P_-46_-98 medium-electric-pole -46,-98
+e P_-62_-106 medium-electric-pole -62,-106
