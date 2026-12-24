@@ -1,15 +1,16 @@
 fkp 3 pad
-e pad1 cargo-landing-pad -67,15
-e pad2 inserter -63,15 W filters='[{"comparator":"=","index":1,"name":"space-science-pack","quality":"normal"}]' use_filters=true
-e pad3 transport-belt -62,15 E
-e pad4 transport-belt -61,15 E
-e pad5 transport-belt -60,15 E
-e pad6 transport-belt -59,15 E
-e pad7 transport-belt -58,15 E
-e pad8 medium-electric-pole -63,16
+e pad1 cargo-landing-pad -68,16
+e pad2 inserter -64,15 W filters='[{"comparator":"=","index":1,"name":"space-science-pack","quality":"normal"}]' use_filters=true
+e pad3 transport-belt -63,15 E
+e pad4 transport-belt -62,15 E
+e pad5 transport-belt -61,15 E
+e pad6 transport-belt -60,15 E
+e pad7 transport-belt -59,15 E
+e pad8 transport-belt -58,15 E
+e pad9 medium-electric-pole -64,14
+e scipw2 medium-electric-pole -58,9
 e labrows77 medium-electric-pole -58,17
-e labrows78 medium-electric-pole -55,17
 e labrows79 medium-electric-pole -58,20
-w 0 copper pad8 labrows77
-w 0 copper pad8 labrows79
-w 0 copper pad8 labrows78
+w 0 copper pad9 labrows77
+w 0 copper pad9 scipw2
+w 0 copper pad9 labrows79

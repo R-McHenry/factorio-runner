@@ -4,7 +4,7 @@ from silo
 [ when have space-platform-starter-pack >= 1 and have cargo-landing-pad >= 1
   pd: paste out/pad.fkp @0,0 ghosts
   when built pd
-  request @-67,15 cargo-landing-pad space-science-pack=600
+  request @-68,16 cargo-landing-pad space-science-pack=600
   when have space-platform-foundation >= 150
   decon -26,4,-18,12
   at +60s
