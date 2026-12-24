@@ -725,6 +725,8 @@ inst pu2/m literal origin 15,-64 rot 0
 inst pump module origin -33,-33 rot 0 box 0,0,0,0
 inst pump2 module origin -14,-46 rot 0 box 0,0,0,0
 inst pump2/m literal origin -14,-46 rot 0
+inst pump3 module origin -11,-51 rot 3 box 0,0,0,0
+inst pump3/m literal origin -11,-51 rot 3
 inst pump/m literal origin -33,-33 rot 0
 inst rc1 module origin 36,-38 rot 0 box -1,-1,1,1
 inst rc1/m literal origin 36,-38 rot 0
@@ -1516,6 +1518,7 @@ net stone5
 net sulfur
 net water
 net water2
+net water3
 cover ds04
 cover ds05
 cover ds06
@@ -3111,6 +3114,7 @@ e plas/m/m chemical-plant 27,-38 S recipe=plastic-bar
 e pu1/m/m assembling-machine-2 9,-59 recipe=processing-unit
 e pu2/m/m assembling-machine-2 15,-64 recipe=processing-unit
 e pump2/m/m offshore-pump -14,-46
+e pump3/m/m offshore-pump -11,-51 W
 e pump/m/m offshore-pump -33,-33
 e rc1/m/m assembling-machine-1 36,-38 recipe=advanced-circuit
 e rc2/m/m assembling-machine-1 36,-43 recipe=advanced-circuit
