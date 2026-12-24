@@ -1,0 +1,13 @@
+# bench: the robots again, then the chain
+from v4
+[
+  game --file clearproxy.lua
+  at +10s
+  carry construction-robot 16 in @-60,-246 --name roboport on vulcanus
+  game --file spider.lua go -72,-236 unit=vspider
+  at +2m
+  game --file ../lua/ports.lua surface=vulcanus
+  at +8m
+  game --file ../lua/vst.lua surface=vulcanus
+]
+end +30m
