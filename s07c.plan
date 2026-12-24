@@ -1,7 +1,7 @@
 # Stage 7c: copper from the far west field, taps on the trunks, rocket fuel.
 from s07b
 on keep repeat 1m when alert no-research do research gun-turret physical-projectile-damage-1 weapon-shooting-speed-1 military-2 physical-projectile-damage-2 weapon-shooting-speed-2 worker-robots-speed-2 modules quality-module rocket-silo electric-energy-accumulators solar-energy research-speed-1 research-speed-2 advanced-material-processing-2
-on arm repeat 3m when free firearm-magazine >= 1 do game --file lua/fort.lua
+on arm repeat 3m when free firearm-magazine >= 1 do game --file lua/fort.lua n=80 low=40
 on hand repeat 5m when free inserter >= 1 do paste inserter @18,29 N ghosts
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
@@ -119,7 +119,7 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste inserter @18,29 N ghosts
   paste out/mk_roboport_13.fkp @0,0 ghosts
   when have roboport >= 13
-  p: paste out/westline.fkp @0,0 ghosts force
+  p: paste out/westline2.fkp @0,0 ghosts force
   request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=10
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 transport-belt
@@ -165,8 +165,8 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste inserter @18,29 N ghosts
   at +1m
   paste inserter @18,29 N ghosts
-  paste out/mk_firearm-magazine_800.fkp @0,0 ghosts
-  when have firearm-magazine >= 800
+  paste out/mk_firearm-magazine_900.fkp @0,0 ghosts
+  when have firearm-magazine >= 900
   request @18,28 requester-chest copper-plate=40 iron-plate=80 iron-gear-wheel=40
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 gun-turret
@@ -174,8 +174,8 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste inserter @18,29 N ghosts
   at +1m
   paste inserter @18,29 N ghosts
-  paste out/mk_gun-turret_32.fkp @0,0 ghosts
-  when have gun-turret >= 32
+  paste out/mk_gun-turret_40.fkp @0,0 ghosts
+  when have gun-turret >= 40
   request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=10 electronic-circuit=10
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 inserter
@@ -183,8 +183,8 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste inserter @18,29 N ghosts
   at +1m
   paste inserter @18,29 N ghosts
-  paste out/mk_inserter_68.fkp @0,0 ghosts
-  when have inserter >= 68
+  paste out/mk_inserter_56.fkp @0,0 ghosts
+  when have inserter >= 56
   request @18,28 requester-chest copper-plate=40 iron-plate=60
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 iron-chest
@@ -192,17 +192,8 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste inserter @18,29 N ghosts
   at +1m
   paste inserter @18,29 N ghosts
-  paste out/mk_iron-chest_17.fkp @0,0 ghosts
-  when have iron-chest >= 17
-  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=180 iron-gear-wheel=180 advanced-circuit=180
-  decon 18,29,18,29
-  recipe @19,31 assembling-machine-2 roboport
-  at +8s
-  paste inserter @18,29 N ghosts
-  at +1m
-  paste inserter @18,29 N ghosts
-  paste out/mk_roboport_2.fkp @0,0 ghosts
-  when have roboport >= 2
+  paste out/mk_iron-chest_10.fkp @0,0 ghosts
+  when have iron-chest >= 10
   request @18,28 requester-chest copper-plate=40 iron-plate=60
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 iron-stick
@@ -210,8 +201,8 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste inserter @18,29 N ghosts
   at +1m
   paste inserter @18,29 N ghosts
-  paste out/mk_iron-stick_240.fkp @0,0 ghosts
-  when have iron-stick >= 240
+  paste out/mk_iron-stick_140.fkp @0,0 ghosts
+  when have iron-stick >= 140
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=10 iron-stick=16 copper-cable=40
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 medium-electric-pole
@@ -219,23 +210,12 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste inserter @18,29 N ghosts
   at +1m
   paste inserter @18,29 N ghosts
-  paste out/mk_medium-electric-pole_58.fkp @0,0 ghosts
-  when have medium-electric-pole >= 58
+  paste out/mk_medium-electric-pole_34.fkp @0,0 ghosts
+  when have medium-electric-pole >= 34
   when built p
-  q: paste out/ports7d.fkp @0,0 ghosts force
-  g1: paste out/fortG_a.fkp @0,0 ghosts force
+  g1: paste out/fortH_a.fkp @0,0 ghosts force
   when built g1
-  at +35m
-  g2: paste out/fortG_b.fkp @0,0 ghosts force
-  request @18,28 requester-chest copper-plate=40 iron-plate=80 iron-gear-wheel=40
-  decon 18,29,18,29
-  recipe @19,31 assembling-machine-2 gun-turret
-  at +8s
-  paste inserter @18,29 N ghosts
-  at +1m
-  paste inserter @18,29 N ghosts
-  paste out/mk_gun-turret_12.fkp @0,0 ghosts
-  when have gun-turret >= 12
+  g2: paste out/fortH_b.fkp @0,0 ghosts force
   request @18,28 requester-chest copper-plate=40 iron-plate=60
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 firearm-magazine
@@ -243,41 +223,10 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste inserter @18,29 N ghosts
   at +1m
   paste inserter @18,29 N ghosts
-  paste out/mk_firearm-magazine_801.fkp @0,0 ghosts
-  when have firearm-magazine >= 801
+  paste out/mk_firearm-magazine_901.fkp @0,0 ghosts
+  when have firearm-magazine >= 901
   when built g2
-  save s07c0
-  a1: paste out/fortA_a.fkp @0,0 ghosts force
-  when built a1
-  at +15m
-  a2: paste out/fortA_b.fkp @0,0 ghosts force
-  request @18,28 requester-chest copper-plate=40 iron-plate=80 iron-gear-wheel=40
-  decon 18,29,18,29
-  recipe @19,31 assembling-machine-2 gun-turret
-  at +8s
-  paste inserter @18,29 N ghosts
-  at +1m
-  paste inserter @18,29 N ghosts
-  paste out/mk_gun-turret_13.fkp @0,0 ghosts
-  when have gun-turret >= 13
-  at +3m
-  b1: paste out/fortB_a.fkp @0,0 ghosts force
-  at +20m
-  b2: paste out/fortB_b.fkp @0,0 ghosts force
-  request @18,28 requester-chest copper-plate=40 iron-plate=80 iron-gear-wheel=40
-  decon 18,29,18,29
-  recipe @19,31 assembling-machine-2 gun-turret
-  at +8s
-  paste inserter @18,29 N ghosts
-  at +1m
-  paste inserter @18,29 N ghosts
-  paste out/mk_gun-turret_14.fkp @0,0 ghosts
-  when have gun-turret >= 14
-  at +3m
-  c1: paste out/fortC_a.fkp @0,0 ghosts force
-  at +20m
-  c2: paste out/fortC_b.fkp @0,0 ghosts force
-  at +5m
+  at +30m
   save s07c1
   m: paste out/westmine.fkp @0,0 ghosts force
   when built m and built b

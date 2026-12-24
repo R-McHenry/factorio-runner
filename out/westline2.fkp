@@ -1,0 +1,66 @@
+fkp 3 westline2
+e westline2/1 roboport -66,40
+e westline2/2 roboport -109,40
+e westline2/3 roboport -109,88
+e westline2/4 roboport -109,136
+e westline2/5 roboport -109,184
+e westline2/6 roboport -120,218
+e westline2/7 roboport -168,218
+e westline2/8 roboport -216,218
+e westline2/9 roboport -264,218
+e westline2/10 roboport -312,218
+e westline2/11 roboport -360,218
+e westline2/12 roboport -379,229
+e westline2/13 big-electric-pole -106,40
+e westline2/14 big-electric-pole -106,64
+e westline2/15 big-electric-pole -106,88
+e westline2/16 big-electric-pole -106,112
+e westline2/17 big-electric-pole -106,136
+e westline2/18 big-electric-pole -106,160
+e westline2/19 big-electric-pole -106,184
+e westline2/20 big-electric-pole -63,40
+e westline2/21 big-electric-pole -86,40
+e westline2/22 big-electric-pole -108,207
+e westline2/23 big-electric-pole -117,218
+e westline2/24 big-electric-pole -141,218
+e westline2/25 big-electric-pole -165,218
+e westline2/26 big-electric-pole -189,218
+e westline2/27 big-electric-pole -213,218
+e westline2/28 big-electric-pole -237,218
+e westline2/29 big-electric-pole -261,218
+e westline2/30 big-electric-pole -285,218
+e westline2/31 big-electric-pole -309,218
+e westline2/32 big-electric-pole -333,218
+e westline2/33 big-electric-pole -357,218
+e westline2/34 big-electric-pole -381,218
+e westline2/35 medium-electric-pole -382,223
+e westline2/36 medium-electric-pole -382,229
+e westline2/37 medium-electric-pole -59,31
+e westline2/38 medium-electric-pole -60,37
+e westline2/39 medium-electric-pole -54,31
+w 0 copper westline2/37 westline2/39
+w 0 copper westline2/38 westline2/37
+w 0 copper westline2/20 westline2/38
+w 0 copper westline2/21 westline2/20
+w 0 copper westline2/13 westline2/21
+w 0 copper westline2/14 westline2/13
+w 0 copper westline2/15 westline2/14
+w 0 copper westline2/16 westline2/15
+w 0 copper westline2/17 westline2/16
+w 0 copper westline2/18 westline2/17
+w 0 copper westline2/19 westline2/18
+w 0 copper westline2/22 westline2/19
+w 0 copper westline2/23 westline2/22
+w 0 copper westline2/24 westline2/23
+w 0 copper westline2/25 westline2/24
+w 0 copper westline2/26 westline2/25
+w 0 copper westline2/27 westline2/26
+w 0 copper westline2/28 westline2/27
+w 0 copper westline2/29 westline2/28
+w 0 copper westline2/30 westline2/29
+w 0 copper westline2/31 westline2/30
+w 0 copper westline2/32 westline2/31
+w 0 copper westline2/33 westline2/32
+w 0 copper westline2/34 westline2/33
+w 0 copper westline2/35 westline2/34
+w 0 copper westline2/36 westline2/35

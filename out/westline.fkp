@@ -10,7 +10,7 @@ e westline/8 roboport -216,218
 e westline/9 roboport -264,218
 e westline/10 roboport -312,218
 e westline/11 roboport -360,218
-e westline/12 roboport -404,226
+e westline/12 roboport -379,229
 e westline/13 big-electric-pole -106,40
 e westline/14 big-electric-pole -106,64
 e westline/15 big-electric-pole -106,88
@@ -33,13 +33,14 @@ e westline/31 big-electric-pole -309,218
 e westline/32 big-electric-pole -333,218
 e westline/33 big-electric-pole -357,218
 e westline/34 big-electric-pole -381,218
-e westline/35 big-electric-pole -401,226
-e westline/36 medium-electric-pole -59,31
-e westline/37 medium-electric-pole -60,37
-e westline/38 medium-electric-pole -54,31
-w 0 copper westline/36 westline/38
-w 0 copper westline/37 westline/36
-w 0 copper westline/20 westline/37
+e westline/35 medium-electric-pole -382,223
+e westline/36 medium-electric-pole -382,229
+e westline/37 medium-electric-pole -59,31
+e westline/38 medium-electric-pole -60,37
+e westline/39 medium-electric-pole -54,31
+w 0 copper westline/37 westline/39
+w 0 copper westline/38 westline/37
+w 0 copper westline/20 westline/38
 w 0 copper westline/21 westline/20
 w 0 copper westline/13 westline/21
 w 0 copper westline/14 westline/13
@@ -62,3 +63,4 @@ w 0 copper westline/32 westline/31
 w 0 copper westline/33 westline/32
 w 0 copper westline/34 westline/33
 w 0 copper westline/35 westline/34
+w 0 copper westline/36 westline/35

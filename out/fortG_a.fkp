@@ -1,101 +1,121 @@
 fkp 3 fortG_a
-e fortG_a/1 medium-electric-pole -422,191
-e fortG_a/2 medium-electric-pole -422,199
-e fortG_a/3 medium-electric-pole -423,207
-e fortG_a/4 medium-electric-pole -423,215
-e fortG_a/6 medium-electric-pole -407,188
-e fortG_a/7 medium-electric-pole -401,188
-e fortG_a/8 medium-electric-pole -395,189
-e fortG_a/9 medium-electric-pole -389,189
-e fortG_a/10 medium-electric-pole -384,194
-e fortG_a/11 medium-electric-pole -379,200
-e fortG_a/12 medium-electric-pole -377,206
-e fortG_a/13 medium-electric-pole -375,211
-e fortG_a/14 medium-electric-pole -375,218
-e fortG_a/15 medium-electric-pole -375,225
-e fortG_a/16 medium-electric-pole -423,235
-e fortG_a/17 medium-electric-pole -416,236
-e fortG_a/18 medium-electric-pole -408,236
-e fortG_a/19 medium-electric-pole -401,237
-e fortG_a/20 iron-chest -423,190
-e fortG_a/21 medium-electric-pole -422,191
-e fortG_a/22 inserter -422,190 W
-e fortG_a/23 inserter -424,190 E
-e fortG_a/24 inserter -423,191 N
-e fortG_a/25 inserter -423,189 S
-e fortG_a/26 iron-chest -402,188
-e fortG_a/27 medium-electric-pole -401,189
-e fortG_a/28 inserter -401,188 W
-e fortG_a/29 inserter -403,188 E
-e fortG_a/30 inserter -402,189 N
-e fortG_a/31 inserter -402,187 S
-e fortG_a/32 iron-chest -390,188
-e fortG_a/33 medium-electric-pole -389,189
-e fortG_a/34 inserter -389,188 W
-e fortG_a/35 inserter -391,188 E
-e fortG_a/36 inserter -390,189 N
-e fortG_a/37 inserter -390,187 S
-e fortG_a/38 iron-chest -424,216
-e fortG_a/39 medium-electric-pole -423,217
-e fortG_a/40 inserter -423,216 W
-e fortG_a/41 inserter -425,216 E
-e fortG_a/42 inserter -424,217 N
-e fortG_a/43 inserter -424,215 S
-e fortG_a/44 iron-chest -376,210
-e fortG_a/45 medium-electric-pole -375,211
-e fortG_a/46 inserter -375,210 W
-e fortG_a/47 inserter -377,210 E
-e fortG_a/48 inserter -376,211 N
-e fortG_a/49 inserter -376,209 S
-e fortG_a/50 iron-chest -376,224
-e fortG_a/51 medium-electric-pole -375,225
-e fortG_a/52 inserter -375,224 W
-e fortG_a/53 inserter -377,224 E
-e fortG_a/54 inserter -376,225 N
-e fortG_a/55 inserter -376,223 S
-e fortG_a/56 iron-chest -424,234
-e fortG_a/57 medium-electric-pole -423,235
-e fortG_a/58 inserter -423,234 W
-e fortG_a/59 inserter -425,234 E
-e fortG_a/60 inserter -424,235 N
-e fortG_a/61 inserter -424,233 S
-e fortG_a/62 iron-chest -402,236
-e fortG_a/63 medium-electric-pole -401,237
-e fortG_a/64 inserter -401,236 W
-e fortG_a/65 inserter -403,236 E
-e fortG_a/66 inserter -402,237 N
-e fortG_a/67 inserter -402,235 S
-e fortG_a/68 medium-electric-pole -427,231
-e fortG_a/69 big-electric-pole -381,218
-e fortG_a/70 medium-electric-pole -416,207
-e fortG_a/71 medium-electric-pole -416,215
-e fortG_a/72 medium-electric-pole -414,190
-e fortG_a/73 medium-electric-pole -415,202
-w 0 copper fortG_a/16 fortG_a/68
-w 0 copper fortG_a/57 fortG_a/16
-w 0 copper fortG_a/14 fortG_a/69
-w 0 copper fortG_a/3 fortG_a/70
-w 0 copper fortG_a/4 fortG_a/71
-w 0 copper fortG_a/39 fortG_a/4
-w 0 copper fortG_a/13 fortG_a/14
-w 0 copper fortG_a/45 fortG_a/13
-w 0 copper fortG_a/12 fortG_a/13
-w 0 copper fortG_a/11 fortG_a/12
-w 0 copper fortG_a/15 fortG_a/14
-w 0 copper fortG_a/51 fortG_a/15
-w 0 copper fortG_a/17 fortG_a/16
-w 0 copper fortG_a/6 fortG_a/72
+e fortG_a/1 medium-electric-pole -378,214
+e fortG_a/2 medium-electric-pole -374,211
+e fortG_a/3 medium-electric-pole -379,208
+e fortG_a/4 medium-electric-pole -385,206
+e fortG_a/5 medium-electric-pole -390,203
+e fortG_a/6 medium-electric-pole -395,203
+e fortG_a/7 medium-electric-pole -400,203
+e fortG_a/8 medium-electric-pole -405,203
+e fortG_a/9 medium-electric-pole -410,203
+e fortG_a/10 medium-electric-pole -415,204
+e fortG_a/11 medium-electric-pole -420,204
+e fortG_a/12 medium-electric-pole -422,210
+e fortG_a/13 medium-electric-pole -424,215
+e fortG_a/14 medium-electric-pole -424,220
+e fortG_a/15 medium-electric-pole -425,225
+e fortG_a/16 medium-electric-pole -374,218
+e fortG_a/17 medium-electric-pole -375,225
+e fortG_a/19 medium-electric-pole -382,234
+e fortG_a/20 medium-electric-pole -383,239
+e fortG_a/21 medium-electric-pole -391,241
+e fortG_a/22 medium-electric-pole -399,243
+e fortG_a/23 medium-electric-pole -405,243
+e fortG_a/24 medium-electric-pole -411,243
+e fortG_a/25 medium-electric-pole -417,243
+e fortG_a/26 iron-chest -421,203
+e fortG_a/27 medium-electric-pole -420,204
+e fortG_a/28 inserter -420,203 W
+e fortG_a/29 inserter -422,203 E
+e fortG_a/30 inserter -421,204 N
+e fortG_a/31 inserter -421,202 S
+e fortG_a/32 iron-chest -411,202
+e fortG_a/33 medium-electric-pole -410,203
+e fortG_a/34 inserter -410,202 W
+e fortG_a/35 inserter -412,202 E
+e fortG_a/36 inserter -411,203 N
+e fortG_a/37 inserter -411,201 S
+e fortG_a/38 iron-chest -401,202
+e fortG_a/39 medium-electric-pole -400,203
+e fortG_a/40 inserter -400,202 W
+e fortG_a/41 inserter -402,202 E
+e fortG_a/42 inserter -401,203 N
+e fortG_a/43 inserter -401,201 S
+e fortG_a/44 iron-chest -391,202
+e fortG_a/45 medium-electric-pole -390,203
+e fortG_a/46 inserter -390,202 W
+e fortG_a/47 inserter -392,202 E
+e fortG_a/48 inserter -391,203 N
+e fortG_a/49 inserter -391,201 S
+e fortG_a/50 iron-chest -425,214
+e fortG_a/51 medium-electric-pole -424,215
+e fortG_a/52 inserter -424,214 W
+e fortG_a/53 inserter -426,214 E
+e fortG_a/54 inserter -425,215 N
+e fortG_a/55 inserter -425,213 S
+e fortG_a/56 iron-chest -426,224
+e fortG_a/57 medium-electric-pole -425,225
+e fortG_a/58 inserter -425,224 W
+e fortG_a/59 inserter -427,224 E
+e fortG_a/60 inserter -426,225 N
+e fortG_a/61 inserter -426,223 S
+e fortG_a/62 iron-chest -418,242
+e fortG_a/63 medium-electric-pole -417,243
+e fortG_a/64 inserter -417,242 W
+e fortG_a/65 inserter -419,242 E
+e fortG_a/66 inserter -418,243 N
+e fortG_a/67 inserter -418,241 S
+e fortG_a/68 iron-chest -400,242
+e fortG_a/69 medium-electric-pole -399,243
+e fortG_a/70 inserter -399,242 W
+e fortG_a/71 inserter -401,242 E
+e fortG_a/72 inserter -400,243 N
+e fortG_a/73 inserter -400,241 S
+e fortG_a/74 iron-chest -375,210
+e fortG_a/75 medium-electric-pole -374,211
+e fortG_a/76 inserter -374,210 W
+e fortG_a/77 inserter -376,210 E
+e fortG_a/78 inserter -375,211 N
+e fortG_a/79 inserter -375,209 S
+e fortG_a/80 iron-chest -376,224
+e fortG_a/81 medium-electric-pole -375,225
+e fortG_a/82 inserter -375,224 W
+e fortG_a/83 inserter -377,224 E
+e fortG_a/84 inserter -376,225 N
+e fortG_a/85 inserter -376,223 S
+e fortG_a/86 big-electric-pole -381,218
+e fortG_a/87 medium-electric-pole -382,229
+w 0 copper fortG_a/1 fortG_a/86
+w 0 copper fortG_a/2 fortG_a/1
+w 0 copper fortG_a/75 fortG_a/2
+w 0 copper fortG_a/19 fortG_a/87
+w 0 copper fortG_a/20 fortG_a/19
+w 0 copper fortG_a/16 fortG_a/1
+w 0 copper fortG_a/3 fortG_a/2
+w 0 copper fortG_a/4 fortG_a/3
+w 0 copper fortG_a/5 fortG_a/4
+w 0 copper fortG_a/45 fortG_a/5
+w 0 copper fortG_a/6 fortG_a/5
 w 0 copper fortG_a/7 fortG_a/6
-w 0 copper fortG_a/27 fortG_a/7
-w 0 copper fortG_a/8 fortG_a/27
+w 0 copper fortG_a/39 fortG_a/7
+w 0 copper fortG_a/8 fortG_a/7
 w 0 copper fortG_a/9 fortG_a/8
 w 0 copper fortG_a/33 fortG_a/9
 w 0 copper fortG_a/10 fortG_a/9
-w 0 copper fortG_a/2 fortG_a/73
-w 0 copper fortG_a/1 fortG_a/2
-w 0 copper fortG_a/21 fortG_a/1
-w 0 copper fortG_a/18 fortG_a/17
-w 0 copper fortG_a/19 fortG_a/18
-w 0 copper fortG_a/63 fortG_a/19
-w 0 copper fortG_a/70 fortG_a/71
-w 0 copper fortG_a/73 fortG_a/70
+w 0 copper fortG_a/11 fortG_a/10
+w 0 copper fortG_a/27 fortG_a/11
+w 0 copper fortG_a/12 fortG_a/11
+w 0 copper fortG_a/13 fortG_a/12
+w 0 copper fortG_a/51 fortG_a/13
+w 0 copper fortG_a/14 fortG_a/13
+w 0 copper fortG_a/15 fortG_a/14
+w 0 copper fortG_a/57 fortG_a/15
+w 0 copper fortG_a/17 fortG_a/16
+w 0 copper fortG_a/81 fortG_a/17
+w 0 copper fortG_a/21 fortG_a/20
+w 0 copper fortG_a/22 fortG_a/21
+w 0 copper fortG_a/69 fortG_a/22
+w 0 copper fortG_a/23 fortG_a/22
+w 0 copper fortG_a/24 fortG_a/23
+w 0 copper fortG_a/25 fortG_a/24
+w 0 copper fortG_a/63 fortG_a/25
