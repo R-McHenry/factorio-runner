@@ -1,0 +1,19 @@
+# the station: guns, collectors, white packs down to the pad beside the labs
+from pack
+[ (
+[ h1: game --file lua/hub.lua hub=spark iron-plate=1000 repair-pack=50:50 gun-turret=5:5 space-platform-foundation=100:50 medium-electric-pole=9:9 inserter=18:18 assembling-machine-2=2:2 solar-panel=10:10
+  f1: game --file out/guns_floor.lua name=spark
+  gp: paste out/guns.fkp @0,0 ghosts on platform-1
+  wi: wire @-1,-1 space-platform-hub @-4,4 inserter red on platform-1
+  at +20m
+  h2: game --file lua/hub.lua hub=spark iron-plate=1000 repair-pack=100:50 gun-turret=3:3 space-platform-foundation=100:50 medium-electric-pole=3:3 inserter=12:6 assembling-machine-2=1:1 solar-panel=6:6 asteroid-collector=3:3 crusher=2:2 electric-furnace=1:1 carbon=300:100
+  f2: game --file out/station_floor.lua name=spark
+  st: paste out/station.fkp @0,0 ghosts on platform-1
+  at +60m
+  save station
+  h3: game --file lua/hub.lua hub=spark iron-plate=1000 repair-pack=100:50 gun-turret=3:3 space-platform-foundation=50:50 inserter=6:6 solar-panel=3:3 medium-electric-pole=3:3 asteroid-collector=1:1 crusher=1:1 electric-furnace=1:1 assembling-machine-2=1:1 carbon=300:100
+  stop
+]
+[ on kee1 repeat 1m when alert no-research do research gun-turret physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 electric-energy-accumulators modules productivity-module speed-module mining-productivity-3 logistic-system space-platform-thruster
+] ) ]
+end +6000m
