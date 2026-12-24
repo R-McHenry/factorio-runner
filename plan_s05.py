@@ -3,8 +3,8 @@ from stock import held
 from common import *
 open("s05.plan", "w").write(f"""# day 5: first the wrong items off the belts of day 4, then the third iron row, brick, and three knots
 from s04x
-{ONS}{KEEP}{limits(a=(0,35,'transport-belt',1100), b=(1,36,'inserter',200), c=(0,37,'assembling-machine-1',40), d=(-1,36,'electric-mining-drill',30), e=(24,43,'underground-belt',80), f=(24,41,'splitter',20), g=(25,42,'lab',14))}[ {clean('f04','s04a').strip()}
-  when built f04
+{ONS}{KEEP}[ {clean('f04','s04a').strip()}
+{limits(a=(0,35,'transport-belt',1100), b=(1,36,'inserter',200), c=(0,37,'assembling-machine-1',40), d=(-1,36,'electric-mining-drill',30), e=(24,43,'underground-belt',80), f=(24,41,'splitter',20), g=(25,42,'lab',14))}  when built f04 or time >= 1h50m
   save s05a
   when {held('s05', 's04')}
   warn "the parts are there"
@@ -20,6 +20,12 @@ from s04x
 ]
 [ {hop('b5','small-electric-pole',wood=20,copper_cable=20).strip()}
   game --file lua/limit.lua 25 31 small-electric-pole 80
+]
+[ {hop('b1','lab',electronic_circuit=10,iron_gear_wheel=10,transport_belt=8).strip()}
+  game --file lua/limit.lua 29 3 lab 8
+  when made lab >= 9
+{hop('b1','iron-gear-wheel',iron_plate=30)}
+  game --file lua/limit.lua 29 3 iron-gear-wheel 200
 ]
 [ at 149m
   save s05x ]

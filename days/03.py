@@ -5,7 +5,7 @@ print(f"""
 import LabCell4 from "lib.fk"
 rp_stone = Port @(49, -9)
 labs = Stack<cell=LabCell4, p1=automation-science-pack, p2=logistic-science-pack, p3=military-science-pack, p4=chemical-science-pack, p5=production-science-pack, p6=utility-science-pack, p7=space-science-pack, p8=metallurgic-science-pack, n=8> @(4, -21)
-{knot("kb", 24, 42, n=("splitter", 30), e=("lab", 4), s=("underground-belt", 40), w=("stone-furnace", 24))}
+{knot("kb", 24, 42, n=("splitter", 30), e=("lab", 14), s=("underground-belt", 100), w=("stone-furnace", 24))}
 stone_d1 = Drill<item=stone> @(60, -12)
 stone_d2 = Drill<item=stone> @(60, -16, rot 2)
 stone0 = Provider @(54, -4)

@@ -11,13 +11,6 @@ on f7 repeat 5m when time >= 6m do carry coal 11 in @-41,32 --name burner-mining
 on f8 repeat 5m when time >= 6m do carry coal 11 in @-44,32 --name burner-mining-drill
 on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining-drill
 on study repeat 1m when alert no-research do research logistics logistic-science-pack steel-processing automation-2 electric-energy-distribution-1 engine fluid-handling oil-gathering advanced-material-processing gun-turret plastics sulfur-processing advanced-circuit chemical-science-pack stone-wall military fast-inserter flammables battery concrete research-speed-1 advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel rocket-silo
-game --file lua/limit.lua 0 35 transport-belt 1100
-game --file lua/limit.lua 1 36 inserter 200
-game --file lua/limit.lua 0 37 assembling-machine-1 40
-game --file lua/limit.lua -1 36 electric-mining-drill 30
-game --file lua/limit.lua 24 43 underground-belt 80
-game --file lua/limit.lua 24 41 splitter 20
-game --file lua/limit.lua 25 42 lab 14
 [ decon 36,2,37,2
   decon 36,3,36,3
   decon 36,8,36,8
@@ -58,7 +51,14 @@ game --file lua/limit.lua 25 42 lab 14
   decon 5,64,5,64
   at +40s
   f04: paste out/s04a.fkp @0,0 ghosts
-  when built f04
+game --file lua/limit.lua 0 35 transport-belt 1100
+game --file lua/limit.lua 1 36 inserter 200
+game --file lua/limit.lua 0 37 assembling-machine-1 40
+game --file lua/limit.lua -1 36 electric-mining-drill 30
+game --file lua/limit.lua 24 43 underground-belt 80
+game --file lua/limit.lua 24 41 splitter 20
+game --file lua/limit.lua 25 42 lab 14
+  when built f04 or time >= 1h50m
   save s05a
   when have assembling-machine-1 >= 15 and have electric-mining-drill >= 16 and have inserter >= 58 and have long-handed-inserter >= 56 and have small-electric-pole >= 54 and have splitter >= 4 and have stone-furnace >= 12 and have transport-belt >= 783 and have underground-belt >= 58
   warn "the parts are there"
@@ -100,6 +100,23 @@ game --file lua/limit.lua 25 42 lab 14
   when built h2
   request @30,31 requester-chest wood=20 copper-cable=20
   game --file lua/limit.lua 25 31 small-electric-pole 80
+]
+[ decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 lab
+  at +30s
+  h3: paste inserter @25,3 W ghosts
+  when built h3
+  request @24,3 requester-chest electronic-circuit=10 iron-gear-wheel=10 transport-belt=8
+  game --file lua/limit.lua 29 3 lab 8
+  when made lab >= 9
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 iron-gear-wheel
+  at +30s
+  h4: paste inserter @25,3 W ghosts
+  when built h4
+  request @24,3 requester-chest iron-plate=30
+
+  game --file lua/limit.lua 29 3 iron-gear-wheel 200
 ]
 [ at 149m
   save s05x ]

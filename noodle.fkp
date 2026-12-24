@@ -1678,18 +1678,18 @@ e green4/m/m assembling-machine-1 44,12 recipe=logistic-science-pack
 e green5/m/m assembling-machine-1 39,16 recipe=logistic-science-pack
 e green6/m/m assembling-machine-1 45,18 recipe=logistic-science-pack
 e ka/h/box storage-chest 0,36
-e ka/h/he inserter 1,36 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"inserter","type":"item"}}'
-e ka/h/hn inserter 0,35 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"transport-belt","type":"item"}}'
-e ka/h/hs inserter 0,37 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
-e ka/h/hw inserter -1,36 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e ka/h/he inserter 1,36 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"inserter","type":"item"}}'
+e ka/h/hn inserter 0,35 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1100,"first_signal":{"name":"transport-belt","type":"item"}}'
+e ka/h/hs inserter 0,37 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e ka/h/hw inserter -1,36 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
 e ka_e/m/m assembling-machine-1 3,36 recipe=inserter
 e ka_n/m/m assembling-machine-1 0,33 recipe=transport-belt
 e ka_s/m/m assembling-machine-1 0,39 recipe=assembling-machine-1
 e ka_w/m/m assembling-machine-1 -3,36 recipe=electric-mining-drill
 e kb/h/box storage-chest 24,42
-e kb/h/he inserter 25,42 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"lab","type":"item"}}'
+e kb/h/he inserter 25,42 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":14,"first_signal":{"name":"lab","type":"item"}}'
 e kb/h/hn inserter 24,41 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"splitter","type":"item"}}'
-e kb/h/hs inserter 24,43 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"underground-belt","type":"item"}}'
+e kb/h/hs inserter 24,43 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"underground-belt","type":"item"}}'
 e kb/h/hw inserter 23,42 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"stone-furnace","type":"item"}}'
 e kb_e/m/m assembling-machine-1 27,42 recipe=lab
 e kb_n/m/m assembling-machine-1 24,39 recipe=splitter
