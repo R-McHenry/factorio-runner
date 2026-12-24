@@ -53,7 +53,7 @@ for y in (19, 15, 11):
     for x in (-31, -27, -23): R.hand(x - 2, y, "W", items=PACKS, tag="more"); L.put("lab", x, y, tag="core.more")
 for x in (-29, -25):
     for y in (17, 13): R.pole(x, y)
-R.pole(-33, 17)
+R.pole(-33, 17); R.pole(-33, 13)
 # what robots bring
 if '--opening' in sys.argv:
     for k, (it, n, lim) in enumerate([("coal", 100, 80), ("coal", 100, 80)]): R.ask(li, -37 + k, it, n, lim)
@@ -94,6 +94,6 @@ if __name__ == "__main__":
         if port is None and os.path.exists(f"{OUT}/m_{n}.fkp") and n not in ("steel-furnace", "decider-combinator", "constant-combinator"): continue
         c = L.write("m_" + n, lambda k, e: machine(e) and e["tag"] == "core." + n); assert sum(c.values()) == 1, (n, c)
     if port: L.write("lab1", lambda k, e: e["name"] == "lab" and e["y"] == 19 and e["x"] == -39)
-    L.write("labs", lambda k, e: e["name"] == "lab")
+    L.write("labs", lambda k, e: e["name"] == "lab" and e["tag"] == "core.labs")
     for k, e in L.e.items():
         if e["name"] == "burner-mining-drill": print(k)

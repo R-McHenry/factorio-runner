@@ -1,10 +1,25 @@
-# O5: the blue ring and its oil
+# O5: the white ring, the guard, nine more labs; studies up to the rocket silo
 from o4
-[ paste out/base_noask.fkp @0,0 ghosts    # nothing may be asked onto a ring before it is closed
-  at +22m
+[ paste out/white1.fkp @0,0 ghosts
+  when research advanced-oil-processing
+  paste out/full.fkp @0,0 ghosts         # the refineries change over; crackers and lubricant come in
+  when research low-density-structure and research processing-unit and research electric-engine and research rocket-fuel and research concrete
+  at +10s
+  paste out/full.fkp @0,0 ghosts         # recipes that were locked when the machines were set
+  at +60m
   save o5
+  when research rocket-silo
+  at +10s
+  paste out/full.fkp @0,0 ghosts
+  at +5m
+  save o5b
   stop
 ]
-on keep repeat 1m when alert no-research do research logistics-2 engine fluid-handling oil-gathering military stone-wall gun-turret
-on keep2 repeat 1m when alert no-research do research military-2 research-speed-1 military-science-pack physical-projectile-damage-1 weapon-shooting-speed-1
-end +40m
+[ when have gun-turret >= 60
+  paste out/guard.fkp @0,0 ghosts
+  game --file lua/arm.lua x firearm-magazine=10 below=1
+]
+on tour repeat 20m when time > 240m do game --file lua/arm.lua x firearm-magazine=10 below=5
+on keep repeat 1m when alert no-research do research advanced-oil-processing lubricant electric-engine processing-unit low-density-structure flammables rocket-fuel concrete battery modules advanced-material-processing-2 rocket-silo solar-energy research-speed-1 research-speed-2
+on keep2 repeat 1m when alert no-research do research railway stone-wall military military-2 steel-axe productivity-module mining-productivity-1 mining-productivity-2 physical-projectile-damage-1 weapon-shooting-speed-1 robotics logistic-robotics
+end +900m

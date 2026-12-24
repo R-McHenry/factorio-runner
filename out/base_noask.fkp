@@ -5,13 +5,22 @@ w 0 copper core.frame/medium-electric-pole@-20,80 blue.frame/medium-electric-pol
 w 0 copper core.frame/medium-electric-pole@-27,80 blue.frame/medium-electric-pole@-27,83
 w 0 copper core.frame/medium-electric-pole@-34,80 blue.frame/medium-electric-pole@-34,83
 w 0 copper stands/medium-electric-pole@8,11 stands/medium-electric-pole@10,14
+w 0 copper core.frame/medium-electric-pole@-25,17 core.frame/medium-electric-pole@-25,13
+w 0 copper core.frame/medium-electric-pole@-29,13 core.frame/medium-electric-pole@-25,13
+w 0 copper core.frame/medium-electric-pole@-29,13 core.frame/medium-electric-pole@-33,13
+w 0 copper core.frame/medium-electric-pole@-29,17 core.frame/medium-electric-pole@-25,17
+w 0 copper core.frame/medium-electric-pole@-29,17 core.frame/medium-electric-pole@-29,13
+w 0 copper core.frame/medium-electric-pole@-29,17 core.frame/medium-electric-pole@-33,17
+w 0 copper core.frame/medium-electric-pole@-33,17 core.frame/medium-electric-pole@-33,13
 w 0 copper stands/medium-electric-pole@10,14 stands/medium-electric-pole@10,18
 w 0 copper stands/medium-electric-pole@10,14 stands/medium-electric-pole@14,14
 w 0 copper stands/medium-electric-pole@10,18 stands/medium-electric-pole@14,18
 w 0 copper stands/medium-electric-pole@14,14 stands/medium-electric-pole@14,18
 w 0 copper stands/medium-electric-pole@21,13 stands/medium-electric-pole@21,17
 w 0 copper blue.frame/medium-electric-pole@-60,21 blue.frame/medium-electric-pole@-64,20
+w 0 copper core.frame/medium-electric-pole@-37,14 core.frame/medium-electric-pole@-33,13
 w 0 copper core.frame/medium-electric-pole@-31,68 core.frame/medium-electric-pole@-27,70
+w 0 copper core.frame/medium-electric-pole@-37,19 core.frame/medium-electric-pole@-33,17
 w 0 copper black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
 w 0 copper blue.frame/medium-electric-pole@-13,88 blue.frame/medium-electric-pole@-13,83
 w 0 copper blue.frame/medium-electric-pole@-20,88 blue.frame/medium-electric-pole@-20,83
@@ -176,10 +185,9 @@ w 0 copper core.frame/medium-electric-pole@-31,33 core.frame/medium-electric-pol
 w 0 copper core.frame/medium-electric-pole@-31,40 core.frame/medium-electric-pole@-31,47
 w 0 copper core.frame/medium-electric-pole@-31,47 core.frame/medium-electric-pole@-31,54
 w 0 copper core.frame/medium-electric-pole@-31,54 core.frame/medium-electric-pole@-31,61
-w 0 copper core.frame/medium-electric-pole@-37,26 core.frame/medium-electric-pole@-37,19
-w 0 copper core.frame/medium-electric-pole@-37,33 core.frame/medium-electric-pole@-37,40
-w 0 copper core.frame/medium-electric-pole@-37,47 core.frame/medium-electric-pole@-37,54
-w 0 copper core.frame/medium-electric-pole@-37,61 core.frame/medium-electric-pole@-37,68
+w 0 copper core.frame/medium-electric-pole@-37,26 core.frame/medium-electric-pole@-37,33
+w 0 copper core.frame/medium-electric-pole@-37,40 core.frame/medium-electric-pole@-37,47
+w 0 copper core.frame/medium-electric-pole@-37,54 core.frame/medium-electric-pole@-37,61
 w 0 copper core.frame/medium-electric-pole@-43,33 core.frame/medium-electric-pole@-43,40
 w 0 copper core.frame/medium-electric-pole@-43,47 core.frame/medium-electric-pole@-43,54
 w 0 copper core.frame/medium-electric-pole@-43,61 core.frame/medium-electric-pole@-43,68
@@ -195,11 +203,13 @@ w 0 copper line/medium-electric-pole@24,24 line/medium-electric-pole@28,30
 w 0 copper line/medium-electric-pole@-17,23 line/medium-electric-pole@-24,25
 w 0 copper line/medium-electric-pole@3,19 line/medium-electric-pole@-4,21
 w 0 copper core.frame/medium-electric-pole@-31,54 line/medium-electric-pole@-24,51
+w 0 copper core.frame/medium-electric-pole@-37,68 core.frame/medium-electric-pole@-34,75
 w 0 copper line/medium-electric-pole@28,30 line/medium-electric-pole@31,37
 w 0 copper line/medium-electric-pole@31,37 line/medium-electric-pole@34,44
 w 0 copper stands/medium-electric-pole@21,17 line/medium-electric-pole@24,24
 w 0 copper core.frame/medium-electric-pole@-6,80 blue.frame/medium-electric-pole@-6,88
 w 0 copper black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
+w 0 copper core.frame/medium-electric-pole@-25,17 line/medium-electric-pole@-24,25
 w 0 copper stands/medium-electric-pole@-4,5 stands/medium-electric-pole@4,3
 w 0 copper blue.frame/medium-electric-pole@-54,88 blue.frame/medium-electric-pole@-48,94
 w 0 copper line/medium-electric-pole@-34,-11 line/medium-electric-pole@-26,-14
@@ -362,37 +372,14 @@ w 0 red blue.frame/medium-electric-pole@-6,88 blue.link/fast-inserter@-6,87
 w 0 red blue.frame/medium-electric-pole@-48,-14 blue.chem/inserter@-50,-11
 w 0 red blue.frame/medium-electric-pole@-48,-7 blue.chem/inserter@-50,-8
 w 0 red blue.frame/medium-electric-pole@-48,-7 blue.chem/inserter@-50,-4
-w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
-w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
-w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
-w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
-w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
-w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
-w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
-w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
-w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
-w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@57,62
-w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
-w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
-w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
-w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
-w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
-w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
+w 0 red core.frame/medium-electric-pole@-25,17 core.frame/medium-electric-pole@-25,13
+w 0 red core.frame/medium-electric-pole@-29,13 core.frame/medium-electric-pole@-25,13
+w 0 red core.frame/medium-electric-pole@-29,13 core.frame/medium-electric-pole@-33,13
+w 0 red core.frame/medium-electric-pole@-29,17 core.frame/medium-electric-pole@-25,17
+w 0 red core.frame/medium-electric-pole@-29,17 core.frame/medium-electric-pole@-33,17
+w 0 red core.frame/medium-electric-pole@-37,14 core.frame/medium-electric-pole@-33,13
 w 0 red core.frame/medium-electric-pole@-31,68 core.frame/medium-electric-pole@-27,70
+w 0 red core.frame/medium-electric-pole@-37,19 core.frame/medium-electric-pole@-33,17
 w 0 red core.frame/medium-electric-pole@-13,75 core.frame/medium-electric-pole@-13,70
 w 0 red core.frame/medium-electric-pole@-13,75 core.frame/medium-electric-pole@-13,80
 w 0 red core.frame/medium-electric-pole@-20,75 core.frame/medium-electric-pole@-20,70
@@ -402,7 +389,6 @@ w 0 red core.frame/medium-electric-pole@-27,75 core.frame/medium-electric-pole@-
 w 0 red core.frame/medium-electric-pole@-31,61 core.frame/medium-electric-pole@-27,64
 w 0 red core.frame/medium-electric-pole@-34,75 core.frame/medium-electric-pole@-34,80
 w 0 red core.frame/medium-electric-pole@-37,14 core.frame/medium-electric-pole@-37,9
-w 0 red core.frame/medium-electric-pole@-37,19 core.frame/medium-electric-pole@-37,14
 w 0 red core.frame/medium-electric-pole@-6,75 core.frame/medium-electric-pole@-6,70
 w 0 red core.frame/medium-electric-pole@-6,75 core.frame/medium-electric-pole@-6,80
 w 0 red core.frame/medium-electric-pole@-43,26 core.frame/medium-electric-pole@-42,21
@@ -497,6 +483,36 @@ w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,74
 w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,76
 w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,77
 w 0 red core.frame/medium-electric-pole@-42,21 core.link/inserter@-41,22
+w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
+w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
+w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
+w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
+w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
+w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
+w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
+w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
+w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
+w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@57,62
+w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
+w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
+w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
+w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
+w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
+w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
 w 0 green core.drills/electric-mining-drill@-42,28 core.belt/transport-belt@-40,28
 w 0 green core.drills/electric-mining-drill@-42,31 core.belt/transport-belt@-40,29
 w 0 green core.drills/electric-mining-drill@-42,35 core.belt/transport-belt@-40,35
@@ -2477,10 +2493,14 @@ e core.frame/medium-electric-pole@-13,80 medium-electric-pole -13,80
 e core.frame/medium-electric-pole@-20,70 medium-electric-pole -20,70
 e core.frame/medium-electric-pole@-20,75 medium-electric-pole -20,75
 e core.frame/medium-electric-pole@-20,80 medium-electric-pole -20,80
+e core.frame/medium-electric-pole@-25,13 medium-electric-pole -25,13
+e core.frame/medium-electric-pole@-25,17 medium-electric-pole -25,17
 e core.frame/medium-electric-pole@-27,64 medium-electric-pole -27,64
 e core.frame/medium-electric-pole@-27,70 medium-electric-pole -27,70
 e core.frame/medium-electric-pole@-27,75 medium-electric-pole -27,75
 e core.frame/medium-electric-pole@-27,80 medium-electric-pole -27,80
+e core.frame/medium-electric-pole@-29,13 medium-electric-pole -29,13
+e core.frame/medium-electric-pole@-29,17 medium-electric-pole -29,17
 e core.frame/medium-electric-pole@-31,26 medium-electric-pole -31,26
 e core.frame/medium-electric-pole@-31,33 medium-electric-pole -31,33
 e core.frame/medium-electric-pole@-31,40 medium-electric-pole -31,40
@@ -2488,6 +2508,8 @@ e core.frame/medium-electric-pole@-31,47 medium-electric-pole -31,47
 e core.frame/medium-electric-pole@-31,54 medium-electric-pole -31,54
 e core.frame/medium-electric-pole@-31,61 medium-electric-pole -31,61
 e core.frame/medium-electric-pole@-31,68 medium-electric-pole -31,68
+e core.frame/medium-electric-pole@-33,13 medium-electric-pole -33,13
+e core.frame/medium-electric-pole@-33,17 medium-electric-pole -33,17
 e core.frame/medium-electric-pole@-34,75 medium-electric-pole -34,75
 e core.frame/medium-electric-pole@-34,80 medium-electric-pole -34,80
 e core.frame/medium-electric-pole@-37,14 medium-electric-pole -37,14
@@ -2578,16 +2600,16 @@ e core.iron-gear-wheel/assembling-machine-1@-37,35 assembling-machine-1 -37,35 r
 e core.iron-stick.h/inserter@-41,42 inserter -41,42 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
 e core.iron-stick.h/inserter@-41,44 inserter -41,44 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-stick","type":"item"},"comparator":"<","constant":1}'
 e core.iron-stick/assembling-machine-1@-43,43 assembling-machine-1 -43,43 recipe=iron-stick
-e core.lab.h/inserter@-29,64 inserter -29,64 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"lab","type":"item"},"comparator":"<","constant":6}'
+e core.lab.h/inserter@-29,64 inserter -29,64 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"lab","type":"item"},"comparator":"<","constant":10}'
 e core.lab.h/inserter@-33,62 inserter -33,62 W use_filters=true filters='[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":3,"name":"transport-belt","quality":"normal","comparator":"="}]'
 e core.lab.h/inserter@-33,63 inserter -33,63 W use_filters=true filters='[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":3,"name":"transport-belt","quality":"normal","comparator":"="}]'
 e core.lab/assembling-machine-1@-31,63 assembling-machine-1 -31,63 recipe=lab
-e core.labs/inserter@-35,13 inserter -35,13 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"production-science-pack","quality":"normal","comparator":"="}]'
-e core.labs/inserter@-35,17 inserter -35,17 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"production-science-pack","quality":"normal","comparator":"="}]'
-e core.labs/inserter@-35,21 inserter -35,21 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"production-science-pack","quality":"normal","comparator":"="}]'
-e core.labs/inserter@-39,13 inserter -39,13 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"production-science-pack","quality":"normal","comparator":"="}]'
-e core.labs/inserter@-39,17 inserter -39,17 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"production-science-pack","quality":"normal","comparator":"="}]'
-e core.labs/inserter@-39,21 inserter -39,21 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"production-science-pack","quality":"normal","comparator":"="}]'
+e core.labs/inserter@-35,13 inserter -35,13 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.labs/inserter@-35,17 inserter -35,17 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.labs/inserter@-35,21 inserter -35,21 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.labs/inserter@-39,13 inserter -39,13 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.labs/inserter@-39,17 inserter -39,17 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.labs/inserter@-39,21 inserter -39,21 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
 e core.labs/lab@-35,11 lab -35,11
 e core.labs/lab@-35,15 lab -35,15
 e core.labs/lab@-35,19 lab -35,19
@@ -2602,6 +2624,24 @@ e core.medium-electric-pole.h/inserter@-29,43 inserter -29,43 W connect_to_logis
 e core.medium-electric-pole.h/inserter@-33,41 inserter -33,41 W use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-stick","quality":"normal","comparator":"="},{"index":3,"name":"copper-cable","quality":"normal","comparator":"="}]'
 e core.medium-electric-pole.h/inserter@-33,42 inserter -33,42 W use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-stick","quality":"normal","comparator":"="},{"index":3,"name":"copper-cable","quality":"normal","comparator":"="}]'
 e core.medium-electric-pole/assembling-machine-1@-31,42 assembling-machine-1 -31,42 recipe=medium-electric-pole
+e core.more/inserter@-25,11 inserter -25,11 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.more/inserter@-25,15 inserter -25,15 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.more/inserter@-25,19 inserter -25,19 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.more/inserter@-29,11 inserter -29,11 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.more/inserter@-29,15 inserter -29,15 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.more/inserter@-29,19 inserter -29,19 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.more/inserter@-33,11 inserter -33,11 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.more/inserter@-33,15 inserter -33,15 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.more/inserter@-33,19 inserter -33,19 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.more/lab@-23,11 lab -23,11
+e core.more/lab@-23,15 lab -23,15
+e core.more/lab@-23,19 lab -23,19
+e core.more/lab@-27,11 lab -27,11
+e core.more/lab@-27,15 lab -27,15
+e core.more/lab@-27,19 lab -27,19
+e core.more/lab@-31,11 lab -31,11
+e core.more/lab@-31,15 lab -31,15
+e core.more/lab@-31,19 lab -31,19
 e core.red2.h/inserter@-35,48 inserter -35,48 E use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="}]'
 e core.red2.h/inserter@-35,50 inserter -35,50 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"automation-science-pack","type":"item"},"comparator":"<","constant":1}'
 e core.red2/assembling-machine-1@-37,49 assembling-machine-1 -37,49 recipe=automation-science-pack
