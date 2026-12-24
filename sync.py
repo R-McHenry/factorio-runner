@@ -10,7 +10,7 @@ for l in open(f"challenge/out/{st}.fkp"):
     p = l.split()
     if p[0] == "e": want[tuple(map(int, p[3].split(",")))] = (p[2], DIR.get(p[4], 0) if len(p) > 4 else 0)
 o = lua("""local s=game.surfaces["platform-1"] local t={} for _,e in pairs(s.find_entities_filtered{force="player"}) do if e.type~="entity-ghost" and e.type~="tile-ghost" and e.name~="space-platform-hub" then t[#t+1]=e.name..","..math.floor(e.position.x)..","..math.floor(e.position.y)..","..e.direction end end rcon.print(table.concat(t," "))""")
-FREE = ("solar-panel", "lab", "cargo-bay", "medium-electric-pole", "crusher", "electric-furnace", "constant-combinator", "pipe", "assembling-machine-2", "asteroid-collector")
+FREE = ("gun-turret", "solar-panel", "lab", "cargo-bay", "medium-electric-pole", "crusher", "electric-furnace", "constant-combinator", "pipe", "assembling-machine-2", "asteroid-collector")
 FAM = [("inserter", "fast-inserter", "bulk-inserter"), ("assembling-machine-1", "assembling-machine-2", "assembling-machine-3"), ("transport-belt", "fast-transport-belt"), ("underground-belt", "fast-underground-belt")]
 fam = lambda n: next((f for f in FAM if n in f), n)
 out = []

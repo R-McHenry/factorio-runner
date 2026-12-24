@@ -217,12 +217,12 @@ BUILD1 = {"pipe": 60, "stone-wall": 20, "grenade": 10, "firearm-magazine": 20, "
 BUILD2 = {"inserter": 30, "transport-belt": 40, "pipe": 80, "fast-inserter": 2, "medium-electric-pole": 5, "iron-stick": 10}
 
 
-ROWS = {W: [16, 6, -4, -14, -24, -34], E: [36, 26, 16, 6, -4, -14, -24, -34]}
+ROWS0 = {W: [16, 6, -4, -14, -24, -34], E: [36, 26, 16, 6, -4, -14, -24, -34]}
 
 
 def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=True):
-    s = Ship(); early = stage < 2
-    if stage == 13: build1 = {"pipe": 60, "lab": 1}; build2 = {**build2, "gun-turret": 6, "firearm-magazine": 3000}
+    s = Ship(); early = stage < 2; ROWS = {k: v + [-44] for k, v in ROWS0.items()} if stage == 13 else ROWS0
+    if stage == 13: build1 = {"pipe": 60, "lab": 1}; build2 = {**build2, "gun-turret": 6, "firearm-magazine": 400}
     if early: am = "assembling-machine-1"
     # ---- south: crushers and furnaces
     fly = stage in (10, 13); STOP = -56 if fly else -41; FY = -53 if fly else -38
@@ -274,7 +274,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
             B.add(f"col{side}{i}", "asteroid-collector", 18 * x0, y, side, circuit_set_filters=True)
             B.add(f"hand{side}{i}", "inserter", 16 * x0, y, W if side == W else E, use_filters=True, circuit_set_filters=True)
             B.pole(16 * x0, y - 1)
-            if y > -10: B.pole(16 * x0, y - 6)
+            if y > -10 or (stage == 13 and y == -34): B.pole(16 * x0, y - 6)
         for g in range(4):
             b = -10 - 7 * g
             for r in (b - 1, b - 4):
@@ -287,7 +287,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     chunky = [f"{h}{q}{i}" for q in (W, E) for i in range(len(ROWS[q])) for h in ("hand", "col")] + ([] if fly else [f"{h}{q}{i}" for q in (W, E) for i in (0, 1) for h in ("hands", "cols")])
     if fly: engines(s, B)
     if stage == 10: chunky += bow(s, B)
-    if stage in (12, 13): chunky += rim(s, B, stage == 13)
+    if stage in (12, 13): chunky += rim(s, B, stage == 13, ROWS)
     s.net("red", [D + ".out"] + B.poles + chunky)
     # ---- north: assembly and fluids
     quick = not early and stage != 9      # stage 11: s9 with quick belts and big hands in the north
@@ -368,7 +368,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     return s
 
 
-def bow(s, B):
+def bow(s, B, ROWS=ROWS0):
     """the front: a belt with rounds on one lane and chunks on the other runs from the bow round both sides; guns and collectors stand along it. Real cells here. Returns what hears which chunks are wanted"""
     def pole(x, y): k = s.add(f"bow{x}_{y}".replace("-", "m"), POLE, x, y); B.poles.append(k)
     def gun(k, x, y, hx, hy, d): s.add(f"gun{k}", "gun-turret", x, y); s.add(f"gun{k}_in", "inserter", hx, hy, d)
@@ -392,7 +392,7 @@ def bow(s, B):
     return hear
 
 
-def rim(s, B, armed=False):
+def rim(s, B, armed=False, ROWS=ROWS0):
     """a belt from the bow round both sides of the north half, with ten more collectors along it; armed: rounds on its other lane and guns between the collectors. Real cells. Returns what hears which chunks are wanted"""
     def pole(x, y): k = s.add(f"rim{x}_{y}".replace("-", "m"), POLE, x, y); B.poles.append(k)
     def gun(k, x, y, hx, hy, d): s.add(f"gun{k}".replace("-", "m"), "gun-turret", x, y); s.add(f"gun{k}_in".replace("-", "m"), "inserter", hx, hy, d)
