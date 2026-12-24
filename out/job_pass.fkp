@@ -1,0 +1,4 @@
+fkp 3 job_pass
+e j1 inserter 32,-4 E use_filters=true filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","index":3,"name":"steel-chest","quality":"normal"}]'
+e j3 assembling-machine-1 30,-4 recipe=passive-provider-chest
+e j5 inserter 28,-4 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":14,"first_signal":{"name":"passive-provider-chest","type":"item"}}'

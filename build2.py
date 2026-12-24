@@ -114,10 +114,10 @@ def offbelt(g, x, recipe, n, mach='assembling-machine-1', chest='passive-provide
 offbelt('gearbelt', 14, 'iron-gear-wheel', 300, chest='storage-chest'); offbelt('pipebelt', 28, 'pipe', 200, chest='storage-chest')
 W.autopole('gearbelt'); W.autopole('pipebelt')
 # ---- the job shop: one chest, four sides, each side gets one product after another
-def job(g, R, d, recipe, n, mach='assembling-machine-1', product=None):
+def job(g, R, d, recipe, n, mach='assembling-machine-1', product=None, inn='inserter'):
     """a side of an asking chest set to another product: hands and machine drawn, not kept in the world"""
     rx, ry = R; dx, dy = D[d]; f = OPP[d]; L = [f'fkp 3 {g}']
-    for nm, k, a in (('inserter', 1, ing(recipe)), (mach, 3, dict(recipe=recipe)), ('inserter', 5, limit(product or recipe, n))):
+    for nm, k, a in ((inn, 1, ing(recipe)), (mach, 3, dict(recipe=recipe)), ('inserter', 5, limit(product or recipe, n))):
         L.append(f"e j{k} {nm} {rx+k*dx},{ry+k*dy}" + (f' {f}' if k != 3 and f != 'N' else '') + ''.join(f' {a_}={q(v)}' for a_, v in a.items()))
     W.variants[g] = L
 def jobbox(R, d):
@@ -175,6 +175,12 @@ for dy, oy, od, y in ((-15, -14, 'N', -15), (-10, -12, 'S', -10)):
 W.add(g, 'storage-chest', 56, -13); W.autopole(g)
 W.add('port5', 'roboport', 29, -21); W.autopole('port5')
 # crude, refineries, the four pipes over them
+for x in range(-6, 48):
+    for y in (-34, -32, -30, -28, -20, -18): W.reserve[(x, y)] = 'pipes'
+for x in (0, 2, 4, 10, 12, 14):
+    for y in (-27, -29, -31): W.reserve[(x, y)] = 'pipes'
+for x in (1, 11):
+    for y in (-21, -19): W.reserve[(x, y)] = 'pipes'
 g = 'crude'
 for x in (6, 11, 16): 
     for a in range(-1, 2):
@@ -225,18 +231,22 @@ W.autopole('redc'); W.autopole('blue1')
 
 
 import re
-TECHS = '''logistic-science-pack fast-inserter steel-processing automation-2 logistics electric-energy-distribution-1 fluid-handling engine oil-gathering
- oil-processing plastics advanced-circuit sulfur-processing chemical-science-pack advanced-material-processing concrete flammables battery
- advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel advanced-material-processing-2
- rocket-silo research-speed-1 worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 research-speed-2 mining-productivity-1 research-speed-3 modules'''.split()
+RG = '''logistic-science-pack fast-inserter steel-processing automation-2 logistics electric-energy-distribution-1 fluid-handling engine oil-gathering
+ oil-processing plastics advanced-circuit sulfur-processing chemical-science-pack advanced-material-processing concrete flammables battery research-speed-1 research-speed-2
+ mining-productivity-1 modules logistics-2 productivity-module speed-module efficiency-module electric-energy-accumulators solar-energy landfill bulk-inserter inserter-capacity-bonus-1'''.split()
+RGB = '''advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel advanced-material-processing-2
+ rocket-silo worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 research-speed-3 mining-productivity-2 inserter-capacity-bonus-2 effect-transmission uranium-mining'''.split()
+KEEP = ('on keep repeat 30s when alert no-research do research ' + ' '.join(RG) + '\non keepb repeat 30s when alert no-research and have chemical-science-pack >= 1 do research ' + ' '.join(RGB))
+TECHS = []
 def expand(text):
     """plan shorthand: `swap R1 W job` = order out that side's hands and machine and paste the new one"""
     out = []
-    text = text.replace('TECHS', ' '.join(TECHS))
+    text = text.replace('KEEP', KEEP)
     for l in text.split('\n'):
         m = re.match(r'(\s*)swap (\w+) (\w) (\w+)', l)
         if m: out += [m[1] + z for z in swap(globals()[m[2]], m[3], m[4])]
         else: out.append(l)
     return '\n'.join(out)
+exec(open(os.path.join(HERE, "build3.py")).read())
 import glob
 for f in glob.glob(os.path.join(HERE, 'plans', '*.plan')): open(os.path.join(HERE, os.path.basename(f)), 'w').write(expand(open(f).read()))

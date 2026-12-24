@@ -1,0 +1,31 @@
+# advanced oil, acid, lubricant; the second iron field into steel; the lattices for parts and robots
+from s04
+on keep repeat 30s when alert no-research do research logistic-science-pack fast-inserter steel-processing automation-2 logistics electric-energy-distribution-1 fluid-handling engine oil-gathering oil-processing plastics advanced-circuit sulfur-processing chemical-science-pack advanced-material-processing concrete flammables battery research-speed-1 research-speed-2 mining-productivity-1 modules logistics-2 productivity-module speed-module efficiency-module electric-energy-accumulators solar-energy landfill bulk-inserter inserter-capacity-bonus-1
+on keepb repeat 30s when alert no-research and have chemical-science-pack >= 1 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel advanced-material-processing-2 rocket-silo worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 research-speed-3 mining-productivity-2 inserter-capacity-bonus-2 effect-transmission uranium-mining
+( [ paste out/job_steelf.fkp @0,0 ghosts
+    upgrade @35,8 inserter fast-inserter
+    paste out/co4.fkp @0,0 ghosts
+    paste out/st2_k.fkp @0,0 ghosts
+    paste out/st2_b.fkp @0,0 ghosts
+    paste out/st2_a.fkp @0,0 ghosts
+    paste out/st2_mine.fkp @0,0 ghosts
+    paste out/st2_d.fkp @0,0 ghosts
+    paste out/st2_c.fkp @0,0 ghosts
+    paste out/port6.fkp @0,0 ghosts
+  ]
+  [ when research advanced-oil-processing
+    adv: paste out/adv.fkp @0,0 ghosts
+    paste out/acid.fkp @0,0 ghosts
+    when built adv
+    recipe @2,-24 oil-refinery advanced-oil-processing
+    recipe @12,-24 oil-refinery advanced-oil-processing
+    carry iron-plate 200 in @21,-41 --name steel-chest
+    paste out/fuel.fkp @0,0 ghosts
+    paste out/fluids2.fkp @0,0 ghosts
+    save s05a
+    when research construction-robotics
+    save s05
+    stop
+  ]
+)
+end +120m

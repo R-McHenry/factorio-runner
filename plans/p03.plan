@@ -1,6 +1,6 @@
 # growth: 24 furnaces a metal, circuits, steel, eleven labs, red and green science
 from s02
-on keep repeat 30s when alert no-research do research TECHS
+KEEP
 paste out/mall_a2.fkp @0,0 ghosts
 paste out/m_furnace.fkp @0,0 ghosts
 paste out/m_lab.fkp @0,0 ghosts

@@ -1,0 +1,36 @@
+# advanced oil, acid, lubricant; the second iron field into steel; the lattices for parts and robots
+from s04
+KEEP
+( [ swap R4 E job_chest
+    upgrade @35,8 inserter fast-inserter
+    paste out/co4.fkp @0,0 ghosts
+    paste out/st2_k.fkp @0,0 ghosts
+    paste out/st2_b.fkp @0,0 ghosts
+    a: paste out/st2_a.fkp @0,0 ghosts
+    paste out/st2_mine.fkp @0,0 ghosts
+    paste out/st2_d.fkp @0,0 ghosts
+    c: paste out/st2_c.fkp @0,0 ghosts
+    paste out/port6.fkp @0,0 ghosts
+    paste out/oretap.fkp @0,0 ghosts
+    paste out/labs3.fkp @0,0 ghosts
+    when built a and built c
+    request @27,2 requester-chest iron-plate=60 copper-plate=60 copper-cable=60 steel-plate=40 iron-stick=40 iron-gear-wheel=20 pipe=20
+    swap R1 N job_engine
+    swap B1 W job_blueW
+  ]
+  [ when research advanced-oil-processing
+    adv: paste out/adv.fkp @0,0 ghosts
+    paste out/acid.fkp @0,0 ghosts
+    when built adv
+    recipe @2,-24 oil-refinery advanced-oil-processing
+    recipe @12,-24 oil-refinery advanced-oil-processing
+    carry iron-plate 200 in @21,-41 --name steel-chest
+    paste out/fuel.fkp @0,0 ghosts
+    paste out/fluids2.fkp @0,0 ghosts
+    save s05a
+    when research construction-robotics
+    save s05
+    stop
+  ]
+)
+end +120m
