@@ -121,7 +121,11 @@ class Run:
 
     def glance(self):
         r = self.row()
-        self.say("know", r["known"], r["tech"], f"{r['prog']:.0%}", r["n"], "have", {k: v for k, v in r["have"].items()}, "deploys", r["deploys"])
+        short = {"electric-mining-drill": "drill", "stone-furnace": "furn", "assembling-machine-1": "am", "blueprint-deployer": "depl", "entity-ghost": "ghosts", "iron-plate": "fe", "copper-plate": "cu",
+                 "steel-plate": "st", "electronic-circuit": "circ", "medium-electric-pole": "pole", "transport-belt": "belt", "automation-science-pack": "red", "logistic-science-pack": "green"}
+        n = " ".join(f"{short.get(k, k)}{v}" for k, v in r["n"].items() if v)
+        h = " ".join(f"{short.get(k, k)}{v}" for k, v in r["have"].items())
+        self.say(f"know {r['known']} {r['tech']} {r['prog']:.0%} | {n} | {h} | red {r['made']['automation-science-pack']} green {r['made']['logistic-science-pack']} | log {r['deploys']}")
 
 
 ROOT_OF = {"iron": [(-7, 50), (-8, 68)], "coal": [(40, 48)], "copper": [(-7, 12)], "copperore": [(-40, 29)], "packs": [(28, 37)], "labs": [(1, 34)]}
@@ -190,13 +194,15 @@ def growth(r, minutes):
             r.lay(n)
         for x, y in ROOT_OF[n]:
             when((lambda x=x, y=y: r.stands("blueprint-deployer", x, y), lambda x=x, y=y: r.say("genome into", n, (x, y), g.genome(x, y, gen))))
+    r.told = g.g.tick()
     for n in ("coal", "iron", "copper", "copperore", "labs"):
         root(n, False)
     when((lambda: r.ghosts("yolk") < 0 or have("iron-plate") > 150, lambda: r.decon("yolk")))
+    r.recipe(3, "inserter", 30)
     r.lay("bench6")
     r.research("electric-energy-distribution-1", "research-speed-1", "automation-2")
     when((lambda: made("arithmetic-combinator") >= 1, lambda: r.recipe(6, "constant-combinator", 2)))
-    when((lambda: made("constant-combinator") >= 3, lambda: r.lay("stock", "auto3", "auto6")))
+    when((lambda: made("constant-combinator") >= 8, lambda: r.lay("stock", "auto3", "auto6")))
     when((lambda: r.ghosts("yolk") > 20, lambda: r.lay("makers", "cablemaker", "kiln")))
     when((lambda: "makers" in r.laid and r.ghosts("makers") == 0, lambda: r.decon("bench0")))
     when((lambda: "cablemaker" in r.laid and r.ghosts("cablemaker") == 0, lambda: r.decon("bench1")))
