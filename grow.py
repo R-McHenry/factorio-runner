@@ -52,8 +52,8 @@ def gone(step, start, benches=()):
     a, b = read_layout(P(f"out/{start}.fkp")), read_layout(P(f"out/{step}.fkp"))
     new = {(e.name, tuple(b.xy(e))) for e in b.entities.values()}; keep = cells(b)
     dead = [e for k, e in a.entities.items() if (e.name, tuple(a.xy(e))) not in new and not any(k.startswith(x) for x in benches)]
-    net = {(e.name, tuple(b.xy(e))): dict(e.attrs).get("net") for e in b.entities.values()}      # a belt that changes its net goes too: it would keep the old net's items and stop the new one
-    dead += [e for k, e in a.entities.items() if "belt" in e.name and (e.name, tuple(a.xy(e))) in net and net[(e.name, tuple(a.xy(e)))] != dict(e.attrs).get("net") and not any(k.startswith(x) for x in benches)]
+    net = {(e.name, tuple(b.xy(e))): dict(e.attrs).get("net") for e in b.entities.values()}      # a belt or pipe that changes its net goes too: it would keep the old net's items and stop the new one
+    dead += [e for k, e in a.entities.items() if ("belt" in e.name or "pipe" in e.name) and (e.name, tuple(a.xy(e))) in net and net[(e.name, tuple(a.xy(e)))] != dict(e.attrs).get("net") and not any(k.startswith(x) for x in benches)]
     c = {tuple(q) for e in dead for q in a.cells(CAT, e)}; out = []
     while c:
         x0, y0 = min(c, key=lambda p: (p[1], p[0])); x1, y1 = x0, y0

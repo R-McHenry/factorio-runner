@@ -1,0 +1,3 @@
+-- pipes that hold nothing, and which way each one is joined
+local w = ARGS.words local a = {} for n in w[1]:gsub("_","-"):gmatch("-?%d+") do a[#a+1] = tonumber(n) end
+for _, e in pairs(game.surfaces.nauvis.find_entities_filtered{area={{a[1],a[2]},{a[3]+1,a[4]+1}}, type={"pipe","pipe-to-ground"}}) do local f = e.fluidbox[1] if (not f) == (w[2] ~= "full") then local t = {} for _, c in pairs(e.fluidbox.get_connections(1)) do t[#t+1] = c.owner.name:sub(1,8).."@"..math.floor(c.owner.position.x)..","..math.floor(c.owner.position.y) end rcon.print(e.name.." "..math.floor(e.position.x)..","..math.floor(e.position.y).." d"..e.direction.." "..(f and f.name or "-").." -> "..table.concat(t," ")) end end

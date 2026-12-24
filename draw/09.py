@@ -6,7 +6,7 @@ x, y = S.fit((-4, -4, 4, 4), (36, -66), 2, net=True); print(f"silo = Silo @({x},
 S.trees = set()      # the robots fell them
 x, y = S.fit((-4, -4, 3, 3), (4, -76), 1); print(f"pad = Pad<item=space-science-pack, item2=metallurgic-science-pack> @({x}, {y})")
 x, y = S.fit((-2, -2, 1, 1), (38, 85), 1); print(f"rp_se = Port @({x}, {y})")
-x, y = S.fit((0, 0, 0, 0), (34, -52), 1, net=True); print(f"rcbox = Chest<entity=storage-chest> @({x}, {y})")
+x, y = S.fit((0, 0, 0, 0), (34, -52), 1, net=True); print(f"rcbox = Chest<entity=active-provider-chest> @({x}, {y})")
 print("""
 more rocketstuff: -> silo.feed
 more rfuel: -> silo.feed

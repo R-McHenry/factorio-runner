@@ -40,7 +40,7 @@ more feplate4: fs7[-1].p_out ->
 more feplate11: fs8[-1].p_out -> ec11_1.feed, ec11_2.feed
 more cuplate9: -> cab11_1.feed, cab11_2.feed, cab11_3.feed
 more cable11: cab11_1.take, cab11_2.take, cab11_3.take -> ec11_1.feed, ec11_2.feed
-more circuit11: ec11_1.take, ec11_2.take -> pu3.feed, pu4.feed, pu1.feed, pu2.feed
+more circuit11: ec11_1.take, ec11_2.take -> pu3.feed, pu4.feed
 more rcirc: -> pu3.feed, pu4.feed
 more acid: -> pu3.fin, pu4.fin
 more pu: pu3.take, pu4.take ->

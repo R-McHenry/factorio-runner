@@ -310,7 +310,7 @@ pump4 = OffshorePump @(-10, -55, rot 3)
 silo = Silo @(40, -81)
 pad = Pad<item=space-science-pack, item2=metallurgic-science-pack> @(4, -80)
 rp_se = Port @(38, 87)
-rcbox = Chest<entity=storage-chest> @(33, -52)
+rcbox = Chest<entity=active-provider-chest> @(33, -52)
 
 
 # --- day 11: iron from the far west, for the home field is running dry; and more blue circuits
@@ -442,4 +442,4 @@ net feore11: fe_wa0.out, fe_wa1.out, fe_wa2.out, fe_wa3.out, fe_wa4.out, fe_wa5.
 net coal11: co_u0.out, co_u1.out -> fs7[0].fuel_in, fs8[0].fuel_in
 net feplate11: fs8[-1].p_out -> ec11_1.feed, ec11_2.feed
 net cable11: cab11_1.take, cab11_2.take, cab11_3.take -> ec11_1.feed, ec11_2.feed
-net circuit11: ec11_1.take, ec11_2.take -> pu3.feed, pu4.feed, pu1.feed, pu2.feed
+net circuit11: ec11_1.take, ec11_2.take -> pu3.feed, pu4.feed

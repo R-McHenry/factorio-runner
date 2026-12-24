@@ -25,7 +25,7 @@ more feplate4: fs7[-1].p_out ->
 more feplate11: fs8[-1].p_out -> {f(ec)}
 more cuplate9: -> {f(cb)}
 more cable11: {f(cb, "take")} -> {f(ec)}
-more circuit11: {f(ec, "take")} -> pu3.feed, pu4.feed, pu1.feed, pu2.feed
+more circuit11: {f(ec, "take")} -> pu3.feed, pu4.feed
 more rcirc: -> pu3.feed, pu4.feed
 more acid: -> pu3.fin, pu4.fin
 more pu: pu3.take, pu4.take ->

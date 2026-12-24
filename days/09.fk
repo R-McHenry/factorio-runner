@@ -3,7 +3,7 @@ import Silo, Pad from "lib.fk"
 silo = Silo @(40, -81)
 pad = Pad<item=space-science-pack, item2=metallurgic-science-pack> @(4, -80)
 rp_se = Port @(38, 87)
-rcbox = Chest<entity=storage-chest> @(33, -52)
+rcbox = Chest<entity=active-provider-chest> @(33, -52)
 
 more rocketstuff: -> silo.feed
 more rfuel: -> silo.feed
