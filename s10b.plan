@@ -10,6 +10,11 @@ on fu49 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @49,92
 on fu51 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @51,92
 on fu53 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @53,92
 on fu55 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @55,92
+on fs102 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @19,102
+on fs104 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @19,104
+on fs106 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @19,106
+on fs108 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @19,108
+on fs110 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @19,110
 on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
 [ # the jellynut round
   game --file lua/take.lua item=jellynut-seed box=23,91,23,91

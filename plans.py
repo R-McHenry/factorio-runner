@@ -154,7 +154,7 @@ def stage9(hours):
 def stage9b(hours):      # goes on from t3: everything stands but the silo
     a = stage9(hours); b = a[-1]; j = next(k for k, x in enumerate(b) if x.strip().startswith("when have electric-engine-unit >= 230")); return [x for x in a[:-1] if "packs laid" not in str(x)] + [[b[0]] + [G("cap.lua at=55,46 item=space-platform-foundation n=100")] + FUELUP + [G("cap.lua at=51,49 item=space-platform-foundation n=100"), G("take.lua item=steel-plate box=52,49,52,49")] + b[j:]]
 def stage10(hours):      # real: the platform's goods, the flights, the pad, the packs down, the labs
-    return [FEED, CHEM, ROT, [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)] + ["on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65"],
+    return [FEED, CHEM, ROT, [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)] + [f"on fs{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @19,{q}" for q in range(102, 111, 2)] + ["on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65"],
     block("the jellynut round", courier(int(hours * 60 / 6.9))),
     [G("cap.lua at=55,46 item=space-platform-foundation n=300").strip(), G("cap.lua at=51,49 item=space-platform-foundation n=300").strip(), G("cap.lua at=28,69 item=jellynut n=60 above=1").strip()],
     [G("bar.lua at=52,49 slots=1").strip(), G("take.lua item=steel-plate box=52,49,52,49").strip(), "request @60,105 requester-chest copper-plate=100"],
@@ -186,11 +186,21 @@ def stage10c(hours, save):      # the platform flies: only its rules, the packs 
         if "packs down" in s: b = [x for x in b if "built pa" not in x and "save s10" not in x and ">= 50" != x.strip()[-5:]]
         o += b
     return o + [f"end +{int(hours * 60)}m", ""]
+def stage12(hours, save, tech="space-platform-thruster"):      # requester chests can be made once logistic-system is in: the blue bench and the labs get theirs back; the platform keeps flying
+    o = ["from " + save]
+    for b in stage10(hours):
+        s = str(b)
+        if any(k in s for k in ("panels need", "goods for the platform", "platform's layouts")): continue
+        o += [x for x in b if "built pa" not in x] if "packs down" in s else b
+    o += ["request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20"]
+    o += block("chests", ["  when research logistic-system"], mkx("steel-chest", 4, 2, steel_plate=8), mkx("requester-chest", 4, 3, steel_chest=1, electronic_circuit=3, advanced_circuit=1), GEARS(), paste("rq2"), [G(f"front.lua {tech} worker-robots-speed-2 research-speed-1 research-speed-2"), "  save s12"])
+    return o + [f"on rp{n} repeat 2m when research space-platform do paste out/orb{n}.fkp @0,0 ghosts on platform-1" for n in "gabc"] + [f"end +{int(hours * 60)}m", ""]
 PASTE = [f"  o{n}: paste out/orb{n}.fkp @0,0 ghosts on platform-1" for n in "gabc"]
 H10 = float(os.environ.get("H10", "14"))
 B10 = os.environ.get("B10", "iron-gear-wheel >= 120,q3").split(",")
 open(os.path.join(HERE, "s10b.plan"), "w").write("\n".join(stage10b(H10, *B10)))
 open(os.path.join(HERE, "s10c.plan"), "w").write("\n".join(stage10c(H10, "r3")))
+open(os.path.join(HERE, "s12.plan"), "w").write("\n".join(stage12(H10, "r4")))
 open(os.path.join(HERE, "s10.plan"), "w").write("\n".join(["from s9"] + sum(stage10(H10), []) + [f"end +{int(H10 * 60)}m", ""]))
 H9 = float(os.environ.get("H9", "7"))
 plan("s9", "s8", stage9(H9), f"{int(H9 * 60)}m")

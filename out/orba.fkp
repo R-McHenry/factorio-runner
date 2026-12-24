@@ -1,5 +1,4 @@
 fkp 3 orba
-e orba0 asteroid-collector -3,-7
 e orba1 inserter -3,-5
 e orba2 crusher 6,-3 E recipe=carbonic-asteroid-crushing
 e orba3 inserter 4,-4 W use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]'

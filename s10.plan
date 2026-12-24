@@ -10,6 +10,11 @@ on fu49 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @49,92
 on fu51 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @51,92
 on fu53 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @53,92
 on fu55 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @55,92
+on fs102 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @19,102
+on fs104 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @19,104
+on fs106 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @19,106
+on fs108 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @19,108
+on fs110 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @19,110
 on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
 [ # the jellynut round
   game --file lua/take.lua item=jellynut-seed box=23,91,23,91
@@ -4368,8 +4373,8 @@ game --file lua/cap.lua at=32,69 item=rocket-fuel n=700
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h53: paste fast-inserter @49,95 E ghosts
-  when built h53
+  h71: paste fast-inserter @49,95 E ghosts
+  when built h71
   when have cargo-landing-pad >= 1
   pa: paste out/pad.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
@@ -4385,8 +4390,8 @@ game --file lua/cap.lua at=32,69 item=rocket-fuel n=700
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h54: paste fast-inserter @49,95 E ghosts
-  when built h54
+  h72: paste fast-inserter @49,95 E ghosts
+  when built h72
   when have assembling-machine-1 >= 3
   when have assembling-machine-1 >= 3 and have iron-gear-wheel >= 15 and have electronic-circuit >= 9 and have steel-plate >= 6
   when robots construction idle >= 15
@@ -4400,8 +4405,8 @@ game --file lua/cap.lua at=32,69 item=rocket-fuel n=700
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h55: paste fast-inserter @49,95 E ghosts
-  when built h55
+  h73: paste fast-inserter @49,95 E ghosts
+  when built h73
   when have assembling-machine-2 >= 3
   when have iron-plate >= 48
   when robots construction idle >= 15
@@ -4415,8 +4420,8 @@ game --file lua/cap.lua at=32,69 item=rocket-fuel n=700
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h56: paste fast-inserter @49,95 E ghosts
-  when built h56
+  h74: paste fast-inserter @49,95 E ghosts
+  when built h74
   when have iron-stick >= 48
   when have iron-stick >= 48 and have steel-plate >= 24 and have copper-cable >= 24
   when robots construction idle >= 15
@@ -4430,15 +4435,15 @@ game --file lua/cap.lua at=32,69 item=rocket-fuel n=700
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h57: paste fast-inserter @49,95 E ghosts
-  when built h57
+  h75: paste fast-inserter @49,95 E ghosts
+  when built h75
   when have medium-electric-pole >= 12
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h58: paste fast-inserter @49,95 E ghosts
-  when built h58
+  h76: paste fast-inserter @49,95 E ghosts
+  when built h76
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   when have iron-gear-wheel >= 120
@@ -4454,15 +4459,15 @@ game --file lua/cap.lua at=32,69 item=rocket-fuel n=700
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h59: paste fast-inserter @49,95 E ghosts
-  when built h59
+  h77: paste fast-inserter @49,95 E ghosts
+  when built h77
   when have gun-turret >= 6
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h60: paste fast-inserter @49,95 E ghosts
-  when built h60
+  h78: paste fast-inserter @49,95 E ghosts
+  when built h78
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   when have stone-brick >= 20
@@ -4478,8 +4483,8 @@ game --file lua/cap.lua at=32,69 item=rocket-fuel n=700
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h61: paste fast-inserter @49,95 E ghosts
-  when built h61
+  h79: paste fast-inserter @49,95 E ghosts
+  when built h79
   when have electric-furnace >= 2
   when have steel-plate >= 20 and have processing-unit >= 20 and have space-platform-foundation >= 60
   when robots construction idle >= 15
@@ -4493,8 +4498,8 @@ game --file lua/cap.lua at=32,69 item=rocket-fuel n=700
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h62: paste fast-inserter @49,95 E ghosts
-  when built h62
+  h80: paste fast-inserter @49,95 E ghosts
+  when built h80
   when have space-platform-starter-pack >= 1
   when research solar-energy
   when have copper-plate >= 50 and have steel-plate >= 50 and have electronic-circuit >= 150
@@ -4509,15 +4514,15 @@ game --file lua/cap.lua at=32,69 item=rocket-fuel n=700
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h63: paste fast-inserter @49,95 E ghosts
-  when built h63
+  h81: paste fast-inserter @49,95 E ghosts
+  when built h81
   when have solar-panel >= 10
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h64: paste fast-inserter @49,95 E ghosts
-  when built h64
+  h82: paste fast-inserter @49,95 E ghosts
+  when built h82
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20
@@ -4534,8 +4539,8 @@ game --file lua/cap.lua at=32,69 item=rocket-fuel n=700
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h65: paste fast-inserter @49,95 E ghosts
-  when built h65
+  h83: paste fast-inserter @49,95 E ghosts
+  when built h83
   when have asteroid-collector >= 4
   when have steel-plate >= 50 and have electric-engine-unit >= 50 and have low-density-structure >= 100
   when robots construction idle >= 15
@@ -4549,15 +4554,15 @@ game --file lua/cap.lua at=32,69 item=rocket-fuel n=700
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h66: paste fast-inserter @49,95 E ghosts
-  when built h66
+  h84: paste fast-inserter @49,95 E ghosts
+  when built h84
   when have crusher >= 5
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h67: paste fast-inserter @49,95 E ghosts
-  when built h67
+  h85: paste fast-inserter @49,95 E ghosts
+  when built h85
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
 ]

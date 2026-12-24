@@ -234,6 +234,7 @@ l = Lay("found")      # platform foundations: plates to cable to foundations, on
 l.put(RQ, 50, 49, **ask(copper_plate=100, steel_plate=100)); l.put(IN, 50, 48, "S", **filt("copper-plate")); l.put(A2, 49, 46, recipe="copper-cable"); l.put(FI, 51, 46, "W"); l.put(A2, 53, 46, recipe="space-platform-foundation")
 l.put(IN, 51, 49, "W", **filt("steel-plate"), **when("space-platform-foundation", "<", 300)); l.put(IC, 52, 49, bar=2); l.put(IN, 52, 48, "S"); l.put(IN, 55, 46, "W", **when("space-platform-foundation", "<", 300)); l.put(SC, 56, 46, **ask(space_platform_foundation=1)); l.poles(); l.save()
 l = Lay("pad"); l.put("cargo-landing-pad", 38, 46); l.save()
+l = Lay("rq2"); l.put(RQ, 75, 119, over=True, **ask(iron_plate=30, engine_unit=12, advanced_circuit=18, sulfur=8)); l.put(RQ, 58, 76, over=True, **ask(automation_science_pack=40, logistic_science_pack=40, chemical_science_pack=40, space_science_pack=40)); l.save()      # chests made after logistic-system
 l = Lay("labrq"); l.put(RQ, 58, 76, over=True, **ask(automation_science_pack=20, logistic_science_pack=20, chemical_science_pack=20, space_science_pack=20)); l.save()
 
 # ---- in orbit: the starter pack's hub on ten by ten tiles (hub -4..3); everything hands in and out of the hub. Keep this last, it clears the map
@@ -245,6 +246,7 @@ def side(l, kind, c, din, dout, hin, hout, *goods, d=None, hk=IN, **a):
 POLES = lambda *P: [l.put(MP, *q) for q in P]
 ring = {(q, r) for q in range(-5, 5) for r in range(-5, 5) if not (-4 <= q <= 3 and -4 <= r <= 3)}
 STG, seen = [], set(ring)
+def nocol(l): l.rows = [r for r in l.rows if " asteroid-collector " not in r]      # a paste would pave their open row; supply.lua orders the collectors itself
 def stage(first=()):
     """The cells a platform stage adds; the collectors' front row stays open space."""
     C = (set(WORLD) | set(first)) - seen - {(q, -8) for q in (-4, -3, -2, 1, 2, 3)}; seen.update(C); STG.append(sorted(C, key=lambda c: abs(c[0]) + abs(c[1])))
@@ -256,10 +258,10 @@ l = Lay("orba")      # science: one collector, a crusher for coal and one for ic
 l.put("asteroid-collector", -3, -7, "N"); l.put(IN, -3, -5, "N")
 side(l, "crusher", (6, -3), "W", "E", (4, -4), (4, -3), "carbonic-asteroid-chunk", d="E", recipe="carbonic-asteroid-crushing"); side(l, "crusher", (6, -1), "W", "E", (4, -2), (4, -1), "oxide-asteroid-chunk", d="E", recipe="oxide-asteroid-crushing")
 side(l, A2, (-7, -3), "E", "W", (-5, -3), (-5, -2), "ice", "carbon", "iron-plate", recipe="space-science-pack")
-l.put("solar-panel", 3, 6); POLES((4, 0), (4, -5)); l.save(); stage()
+l.put("solar-panel", 3, 6); POLES((4, 0), (4, -5)); nocol(l); l.save(); stage()
 l = Lay("orbb")      # metal to plates
 l.put("asteroid-collector", 2, -7, "N"); l.put(IN, 2, -5, "N"); side(l, "crusher", (6, 2), "W", "E", (4, 1), (4, 2), "metallic-asteroid-chunk", d="E", recipe="metallic-asteroid-crushing")
-side(l, EF, (-3, 6), "N", "S", (-4, 4), (-3, 4), "iron-ore"); l.put("solar-panel", 6, 7); l.save(); stage()
+side(l, EF, (-3, 6), "N", "S", (-4, 4), (-3, 4), "iron-ore"); l.put("solar-panel", 6, 7); nocol(l); l.save(); stage()
 l = Lay("orbc")      # power for all of it
 for q in (-4, 0, 3, 7): l.put("solar-panel", q, 10 if q in (-4, 7) else 9)
 POLES((-2, 9), (5, 9)); l.save(); stage()
