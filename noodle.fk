@@ -309,6 +309,8 @@ pump4 = OffshorePump @(-11, -55, rot 3)
 # --- day 10: the silo among the pipes, and a pad by the labs
 silo = Silo @(40, -81)
 pad = Pad<item=space-science-pack> @(4, -80)
+rp_se = Port @(38, 87)
+rcbox = Chest<entity=storage-chest> @(33, -52)
 
 
 
@@ -361,7 +363,7 @@ net cable6: cab3_1.take, cab3_2.take -> ec2_1.feed
 net cable7: crc1.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed
 net circuit6: ec2_1.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed
 net plastic: plas.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed, lds1.feed rate=0.13/s, lds2.feed rate=0.13/s, lds3.feed rate=0.13/s, lds4.feed rate=0.13/s
-net rcirc: rc1.take, rc2.take, rc3.take, rc4.take, rc5.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, pu1.feed, pu2.feed
+net rcirc: rc1.take, rc2.take, rc3.take, rc4.take, rc5.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, pu1.feed, pu2.feed, rcbox.fill rate=0.1/s
 net gear6: geng1.take -> eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng5.feed
 net pipe6: peng1.take -> eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng5.feed
 net steel6: stq.take rate=1/s -> eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng5.feed
@@ -398,4 +400,3 @@ net ee: ee1.take, ee2.take -> eebox.fill
 net water9: pump4.out -> conc.fin
 net conc: conc.take -> cbox.fill
 net white: pad.take -> labs2[0].i7
-net white2: labs2[-1].o7 -> labs[0].i7

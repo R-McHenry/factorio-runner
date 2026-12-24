@@ -1,0 +1,106 @@
+# day 9, second part
+from s09a
+on f0 repeat 5m when time >= 6m do carry coal 11 in @43,46 --name burner-mining-drill
+on f1 repeat 5m when time >= 6m do carry coal 11 in @45,50 --name burner-mining-drill
+on f2 repeat 5m when time >= 6m do carry coal 11 in @-13,72 --name burner-mining-drill
+on f3 repeat 5m when time >= 6m do carry coal 11 in @-10,72 --name burner-mining-drill
+on f4 repeat 5m when time >= 6m do carry coal 11 in @-7,72 --name burner-mining-drill
+on f5 repeat 5m when time >= 6m do carry coal 11 in @-9,68 --name burner-mining-drill
+on f6 repeat 5m when time >= 6m do carry coal 11 in @-6,68 --name burner-mining-drill
+on f7 repeat 5m when time >= 6m do carry coal 11 in @-41,32 --name burner-mining-drill
+on f8 repeat 5m when time >= 6m do carry coal 11 in @-44,32 --name burner-mining-drill
+on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining-drill
+on study repeat 1m when alert no-research do research logistics logistic-science-pack steel-processing automation-2 electric-energy-distribution-1 engine fluid-handling oil-gathering advanced-material-processing gun-turret plastics sulfur-processing advanced-circuit chemical-science-pack stone-wall military fast-inserter flammables battery concrete research-speed-1 advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel advanced-material-processing-2 rocket-silo research-speed-2 mining-productivity-1 logistics-2 solar-energy bulk-inserter electric-energy-accumulators utility-science-pack uranium-mining military-science-pack modules productivity-module worker-robots-speed-2 research-speed-3 speed-module mining-productivity-2 landfill
+on g0 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @28,-66 --name gun-turret
+on g1 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @31,-66 --name gun-turret
+on g2 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @28,-62 --name gun-turret
+on g3 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @31,-62 --name gun-turret
+on g4 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @62,-51 --name gun-turret
+on g5 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @66,-52 --name gun-turret
+on g6 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @62,-48 --name gun-turret
+on g7 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @66,-48 --name gun-turret
+on g8 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-58,-26 --name gun-turret
+on g9 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-54,-26 --name gun-turret
+on g10 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-58,-22 --name gun-turret
+on g11 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-54,-22 --name gun-turret
+on g12 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-76,22 --name gun-turret
+on g13 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-72,22 --name gun-turret
+on g14 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-76,26 --name gun-turret
+on g15 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-72,26 --name gun-turret
+on g16 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @82,-14 --name gun-turret
+on g17 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @86,-14 --name gun-turret
+on g18 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @82,-10 --name gun-turret
+on g19 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @86,-10 --name gun-turret
+on g20 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @74,58 --name gun-turret
+on g21 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @78,58 --name gun-turret
+on g22 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @74,62 --name gun-turret
+on g23 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @78,62 --name gun-turret
+on g24 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-76,66 --name gun-turret
+on g25 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-72,66 --name gun-turret
+on g26 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-78,66 --name gun-turret
+on g27 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-72,64 --name gun-turret
+on g28 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-12,98 --name gun-turret
+on g29 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-8,98 --name gun-turret
+on g30 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-12,100 --name gun-turret
+on g31 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-7,100 --name gun-turret
+on spent repeat 60m when time >= 5h do carry depleted-uranium-fuel-cell 40 out @-12,-14 --name nuclear-reactor
+on conc1 repeat 4m when time >= 7h do carry iron-ore 20 in @-4,-68 --name assembling-machine-2
+on conc2 repeat 4m when time >= 7h do carry stone-brick 100 in @-4,-68 --name assembling-machine-2
+game --file lua/limit.lua 0 35 transport-belt 2000
+game --file lua/limit.lua 24 43 underground-belt 300
+game --file lua/limit.lua 24 41 splitter 50
+game --file lua/limit.lua 1 36 inserter 300
+game --file lua/limit.lua -24 2 pipe 300
+game --file lua/limit.lua -23 3 pipe-to-ground 150
+game --file lua/limit.lua -25 3 long-handed-inserter 100
+game --file lua/limit.lua 0 37 assembling-machine-1 40
+game --file lua/limit.lua -1 36 electric-mining-drill 40
+game --file lua/limit.lua 23 42 stone-furnace 48
+game --file lua/limit.lua -26 -9 assembling-machine-2 50
+[ # ten belts of coal lie a column beyond every roboport: red circuits come off a belt, a bench makes two roboports of them
+  decon 24,-61,55,-61
+  at +100s
+  paste out/s09a.fkp @0,0 ghosts
+  decon 26,9,26,9
+  recipe @26,11 assembling-machine-1 roboport
+  at +30s
+  h1: paste inserter @26,9 N ghosts
+  when built h1
+  request @26,8 requester-chest steel-plate=90 iron-gear-wheel=90 advanced-circuit=90
+  when made roboport >= 1
+  paste out/s10port.fkp @0,0 ghosts
+  at +3m
+  game --file lua/limit.lua 0 35 transport-belt 2000
+game --file lua/limit.lua 24 43 underground-belt 300
+game --file lua/limit.lua 24 41 splitter 50
+game --file lua/limit.lua 1 36 inserter 300
+game --file lua/limit.lua -24 2 pipe 300
+game --file lua/limit.lua -23 3 pipe-to-ground 150
+game --file lua/limit.lua -25 3 long-handed-inserter 100
+game --file lua/limit.lua 0 37 assembling-machine-1 40
+game --file lua/limit.lua -1 36 electric-mining-drill 40
+game --file lua/limit.lua 23 42 stone-furnace 48
+game --file lua/limit.lua -26 -9 assembling-machine-2 50
+  game --file lua/limit.lua 17 -69 processing-unit 600
+game --file lua/limit.lua 16 -67 processing-unit 600
+game --file lua/limit.lua -48 -12 electric-engine-unit 400
+game --file lua/limit.lua 28 -58 rocket-fuel 300
+game --file lua/limit.lua 32 -58 low-density-structure 400
+game --file lua/limit.lua 0 -61 concrete 1500
+  save s09b
+]
+[ when research rocket-silo and time >= 7h30m
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 rocket-silo
+  at +30s
+  h2: paste inserter @25,3 W ghosts
+  when built h2
+  request @24,3 requester-chest steel-plate=1000 concrete=1000 pipe=100 processing-unit=200 electric-engine-unit=200
+  warn "the bench waits for a silo's parts"
+  when made rocket-silo >= 1
+  warn "a silo"
+  save silo
+]
+[ at 539m
+  save s09x ]
+end 540m

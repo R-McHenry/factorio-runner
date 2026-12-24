@@ -6,8 +6,8 @@ open("s09.plan", "w").write(f"""# day 9: what a rocket is made of
 from s08w
 {ONS}{KEEP}{chr(10).join(guns)}
 on spent repeat 60m when time >= 5h do carry depleted-uranium-fuel-cell 40 out @-12,-14 --name nuclear-reactor
-on conc1 repeat 4m when built s09a do carry iron-ore 20 in @-4,-68 --name assembling-machine-2
-on conc2 repeat 4m when built s09a do carry stone-brick 100 in @-4,-68 --name assembling-machine-2
+on conc1 repeat 4m when time >= 7h12m do carry iron-ore 20 in @-4,-68 --name assembling-machine-2
+on conc2 repeat 4m when time >= 7h12m do carry stone-brick 100 in @-4,-68 --name assembling-machine-2
 {LIM}[ when {held('s09', 's08')}
   warn "the parts are there"
 {open('out/s09.decon').read()}
@@ -25,7 +25,7 @@ on conc2 repeat 4m when built s09a do carry stone-brick 100 in @-4,-68 --name as
   warn "a silo"
   save silo
 ]
-[ at 599m
+[ at 427m
   save s09x ]
-end 600m
+end 428m
 """)

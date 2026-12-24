@@ -92,7 +92,7 @@ def main(step, day, groups=(), research="none", tier="transport-belt", hands=("i
             seen[tuple(c)] = k
     ports = [base.xy(e) for e in base.entities.values() if e.name == "roboport"] + [(8, 8)]
     far = rect(-140, -140, 160, 180) if day >= 9 else set()      # no robot builds beyond 55 cells of a port: ten belts there stood as ghosts for good
-    for px, py in ports: far -= rect(px - 54, py - 54, px + 53, py + 53)
+    for px, py in ports: far -= rect(px - 55, py - 55, px + 54, py + 54)
     off = frozenset((hard | polecells | far) - mine)
     t = asks(d)
     eff = Effort(lanes=True, ground=True, inserters=hands, tier=tier)
