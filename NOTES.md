@@ -22,7 +22,7 @@ Each play ends in the save the next starts from (`opening`, `base_runs`, `blue_r
 | opening.plan | 0:23 | the kit's reactor (20 MW), burner pits, one hub, one lab; automation, electric drills, logistics known |
 | base.plan | 1:31 | hubs 2 and 3; 14 iron, 10 copper, 6 coal drills; 22 + 12 furnaces; red and green science, 12 labs |
 | north.plan | 2:35 | second iron line and steel, three wells and two refineries, plastic, sulfur, acid, lube; blue science (its last part was resumed from a checkpoint) |
-| blue_run.plan | running | advanced oil at 2:57; blue about 15 a minute, all 12 labs busy |
+| blue_run.plan | 5:36 | advanced oil at 2:57; blue about 15 a minute, all 12 labs busy; rocket-silo known |
 
 ## Only drawn
 rocket.plan (robots' taps, wet hub 6, works hub 7, silo, landing pad, starter pack), raft.plan (the white-science station over Nauvis and the pad for its packs).
