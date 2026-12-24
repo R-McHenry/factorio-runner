@@ -86,7 +86,7 @@ def stations(b):
     return r
 STACK = {'iron-ore': 50, 'copper-ore': 50, 'coal': 50, 'stone': 50, 'sulfur': 50, 'electronic-circuit': 200, 'advanced-circuit': 200, 'processing-unit': 100, 'engine-unit': 50}
 ENOUGH = {'advanced-circuit+sulfur': ('advanced-circuit', 2000), 'electronic-circuit+advanced-circuit': ('advanced-circuit', 3000), 'copper-plate+electronic-circuit': ('copper-plate', 8000), 'steel-plate+iron-plate': ('steel-plate', 5000),
-    'iron-plate+steel-plate': ('iron-plate', 5000), 'copper-plate+plastic-bar': ('plastic-bar', 6000), 'stone+stone-brick': ('stone', 5000), 'iron-plate+sulfur': ('sulfur', 1500), 'steel-plate+plastic-bar': ('steel-plate', 3000)}      # two items to a stop: it is open while the scarce one is below this
+    'iron-plate+steel-plate': ('iron-plate', 5000), 'copper-plate+plastic-bar': ('plastic-bar', 6000), 'stone+stone-brick': ('stone', 5000), 'iron-plate+sulfur': ('sulfur', 1500), 'steel-plate+plastic-bar': ('plastic-bar', 3000)}      # two items to a stop: it is open while the scarce one is below this
 SCARCE = {'electronic-circuit': 15000, 'advanced-circuit': 2500, 'processing-unit': 600}      # one-item stops that would swallow what others wait for
 def stops(c, b):
     """the block's train stops.  A stop where one item is unloaded counts its chests and is open only while a whole train's load has room."""
