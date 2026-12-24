@@ -38,10 +38,10 @@ def site(adv=True):
         plant(x, "plastic-bar", (0, "petro")); A.ins(x, -15, "N"); A.ins(x + 1, -15, "S", kind=LI)
     A.belt((-5, -16), (8, -16)); A.belt((8, -17), (-4, -17))
     plant(13, "sulfur", (2, "water"), (0, "petro")); A.ins(12, -13, "E"); A.belt((11, -13), (11, -18), (-2, -18))
-    A.ins(16, -13, "W"); plant(17, "sulfuric-acid", (2, "water")); A.ins(18, -15, "N"); A.L.ask(X + 18, Y - 16, {"iron-plate": 10}); A.pipe((19, -15), (19, -16))
+    A.ins(16, -13, "W"); plant(17, "sulfuric-acid", (2, "water")); A.ins(18, -15, "N"); A.put("iron-chest", 18, -16); A.pipe((19, -15), (19, -16))
     plant(22, "lubricant", (0, "heavy")); A.pipe((22, -15), (22, -16), (28, -16))
     for x in (21, 27): A.put(AM2, x, -19, "S", recipe="electric-engine-unit"); A.ins(x + 1, -20, "S"); A.put("passive-provider-chest", x + 1, -21)
-    A.ins(24, -18, "E"); A.L.ask(X + 25, Y - 18, {"engine-unit": 6, "electronic-circuit": 12}); A.ins(26, -18, "W")
+    A.ins(24, -18, "E"); A.put("iron-chest", 25, -18); A.ins(26, -18, "W")
     plant(27, "heavy-oil-cracking", (2, "water"), (0, "heavy")); A.pipe((29, -15), (30, -15)); A.ug((30, -14), (30, -6))
     for x in (34, 39):
         plant(x, "light-oil-cracking", (2, "water"), (0, "light")); A.pipe((x, -15), (x - 1, -15)); A.ug((x - 1, -14), (x - 1, -4)); A.pipe((x - 1, -3), (x - 1, -2))

@@ -1,0 +1,18 @@
+fkp 3 ends
+inst m literal origin 8,-14 rot 0 box 0,0,12,8
+cover power
+w 0 copper +power/p0 m/e9
+w 0 copper m/e5 m/e6
+w 0 copper m/e6 m/e7
+w 0 copper m/e7 m/e8
+w 0 copper m/e7 m/e9
+e +power/p0 small-electric-pole 18,-7 power=0
+e m/e1 inserter 19,-8 W connect_to_logistic_network=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1500}' use_filters=true
+e m/e2 storage-chest 20,-8
+e m/e3 inserter 17,-7 connect_to_logistic_network=true filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":1000}' use_filters=true
+e m/e4 storage-chest 17,-6
+e m/e5 small-electric-pole 8,-14
+e m/e6 small-electric-pole 8,-10
+e m/e7 small-electric-pole 14,-10
+e m/e8 small-electric-pole 15,-14
+e m/e9 small-electric-pole 17,-10

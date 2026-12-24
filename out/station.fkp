@@ -1,0 +1,72 @@
+fkp 3 station
+inst m literal origin -11,-8 rot 0 box 0,0,22,18
+e m/e1 crusher -3,-7 recipe=carbonic-asteroid-crushing
+e m/e2 inserter -4,-5 S use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":100}'
+e m/e3 inserter -3,-5
+e m/e4 crusher 0,-7 recipe=metallic-asteroid-crushing
+e m/e5 inserter -1,-5 S use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":100}'
+e m/e6 inserter 0,-5
+e m/e7 crusher 3,-7 recipe=oxide-asteroid-crushing
+e m/e8 inserter 2,-5 S use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":100}'
+e m/e9 inserter 3,-5
+e m/e10 assembling-machine-2 -3,6 recipe=space-science-pack
+e m/e11 inserter -4,4 circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"space-science-pack"},"comparator":"<","constant":1000}'
+e m/e12 inserter -3,4 S
+e m/e13 assembling-machine-2 0,6 recipe=space-science-pack
+e m/e14 inserter -1,4 circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"space-science-pack"},"comparator":"<","constant":1000}'
+e m/e15 inserter 0,4 S
+e m/e16 electric-furnace 3,6
+e m/e17 inserter 2,4 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":100}'
+e m/e18 inserter 3,4 S
+e m/e19 asteroid-collector 6,-3 E chunk-filter='["oxide-asteroid-chunk"]'
+e m/e20 inserter 4,-3 E use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"oxide-asteroid-chunk"},"comparator":"<","constant":8}'
+e m/e21 asteroid-collector 6,2 E chunk-filter='["metallic-asteroid-chunk"]'
+e m/e22 inserter 4,2 E use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"metallic-asteroid-chunk"},"comparator":"<","constant":3}'
+e m/e23 asteroid-collector -7,-3 W chunk-filter='["carbonic-asteroid-chunk"]'
+e m/e24 inserter -5,-3 W use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbonic-asteroid-chunk"},"comparator":"<","constant":6}'
+e m/e25 asteroid-collector -7,2 W chunk-filter='["oxide-asteroid-chunk"]'
+e m/e26 inserter -5,2 W use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"oxide-asteroid-chunk"},"comparator":"<","constant":8}'
+e m/e27 solar-panel -10,-7
+e m/e28 solar-panel -7,-7
+e m/e29 solar-panel 6,-7
+e m/e30 solar-panel 9,-7
+e m/e31 solar-panel -9,6
+e m/e32 solar-panel -6,6
+e m/e33 solar-panel 7,6
+e m/e34 solar-panel 10,6
+e m/e35 solar-panel -3,9
+e m/e36 solar-panel 0,9
+e m/e37 solar-panel 3,9
+e m/e38 medium-electric-pole -2,-5
+e m/e39 medium-electric-pole 1,-5
+e m/e40 medium-electric-pole 4,-6
+e m/e41 medium-electric-pole -5,-6
+e m/e42 medium-electric-pole -2,4
+e m/e43 medium-electric-pole 1,4
+e m/e44 medium-electric-pole 4,0
+e m/e45 medium-electric-pole -5,-1
+e m/e46 medium-electric-pole 5,5
+e m/e47 medium-electric-pole -5,4
+e m/e48 medium-electric-pole -5,8
+e m/e49 medium-electric-pole 5,8
+w 0 red m/e38 m/e5
+w 0 red m/e38 m/e2
+w 0 red m/e2 m/e24
+w 0 red m/e5 m/e8
+w 0 red m/e8 m/e20
+w 0 red m/e24 m/e26
+w 0 red m/e26 m/e11
+w 0 red m/e11 m/e14
+w 0 red m/e14 m/e17
+w 0 red m/e17 m/e22
+w 0 copper m/e38 m/e39
+w 0 copper m/e42 m/e43
+w 0 copper m/e42 m/e47
+w 0 copper m/e46 m/e49
+w 0 copper m/e38 m/e41
+w 0 copper m/e39 m/e40
+w 0 copper m/e47 m/e48
+w 0 copper m/e43 m/e46
+w 0 copper m/e38 m/e45
+w 0 copper m/e43 m/e44
+w 0 copper m/e45 m/e47

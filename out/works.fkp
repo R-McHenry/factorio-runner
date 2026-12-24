@@ -1,21 +1,21 @@
 fkp 3 works
-inst m literal origin -78,5 rot 0 box 0,0,64,54
+inst m literal origin -78,5 rot 0 box 0,0,66,54
 cover power
 w 0 copper +power/p0 +power/p1
 w 0 copper +power/p1 +power/p5
-w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 +power/p4
 w 0 copper +power/p2 +power/p7
 w 0 copper +power/p2 +power/p8
 w 0 copper +power/p3 +power/p4
 w 0 copper +power/p5 +power/p6
 w 0 copper +power/p6 +power/p7
-w 0 copper +power/p8 m/e193
-w 0 copper m/e192 m/e193
+w 0 copper +power/p8 m/e195
+w 0 copper m/e194 m/e195
 e +power/p0 medium-electric-pole -25,47 power=0
 e +power/p1 medium-electric-pole -29,47 power=0
 e +power/p2 medium-electric-pole -28,19 power=0
-e +power/p3 medium-electric-pole -22,19 power=0
-e +power/p4 medium-electric-pole -18,19 power=0
+e +power/p3 medium-electric-pole -16,19 power=0
+e +power/p4 medium-electric-pole -24,19 power=0
 e +power/p5 medium-electric-pole -29,38 power=0
 e +power/p6 medium-electric-pole -29,29 power=0
 e +power/p7 medium-electric-pole -32,21 power=0
@@ -211,5 +211,7 @@ e m/e188 long-handed-inserter -22,46
 e m/e189 assembling-machine-2 -23,48 recipe=low-density-structure
 e m/e190 inserter -23,50
 e m/e191 passive-provider-chest -23,51
-e m/e192 medium-electric-pole -36,5
-e m/e193 medium-electric-pole -31,5
+e m/e192 inserter -13,20 W connect_to_logistic_network=true filters='[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":400}' use_filters=true
+e m/e193 storage-chest -12,20
+e m/e194 medium-electric-pole -36,5
+e m/e195 medium-electric-pole -31,5

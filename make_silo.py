@@ -1,6 +1,7 @@
 """East of the bus: processing units and low-density structure; the acid line; bricks and concrete; the silo with its hands."""
 from make_oil import *
 from make_blue import cross_w
+from make_boot import limit
 def cross_e(L, y, x=-71):
     for a in range(5): L.ug((x + 6 * a, y), (x + 6 * a + 5, y))
     return x + 30
@@ -21,22 +22,27 @@ def works():
     L.put("splitter", -39, 47, "N"); L.belt((-38, 46), (-35, 46), last="N"); L.belt((-35, 45), (-22, 45))
     for i in range(3):
         u = -32 + 4 * i; L.ins(u, 46, "N"); L.ins(u + 1, 46, "N", kind=LI); L.ins(u + 2, 46, "N", kind=LI); L.put(AM2, u, 47, recipe="low-density-structure"); L.ins(u + 1, 50, "N"); L.put("passive-provider-chest", u + 1, 51)
+    L.ins(-13, 20, "W", use_filters=True, filters=[{"index": 1, "name": "advanced-circuit", "quality": "normal", "comparator": "="}], **limit("advanced-circuit", 400)); L.put("storage-chest", -12, 20)
     return L
 def lanes():
     """the pieces of the lanes the works take, and the sulfur column's dive"""
     F = Lay("bus3"); F.belt((-67, 15), (-67, 42)); F.drop((-67, 40)); return F
 def kiln():
     L = Lay("kiln"); x, y = 14, 40
-    L.ask(x, y, {"stone": 60, "coal": 10})
+    L.put("iron-chest", x, y)
     for d, (dx, dy) in (("W", (-1, 0)), ("E", (1, 0))):
         L.ins(x + dx, y, BACK[d]); L.put("stone-furnace", x + 2 if dx > 0 else x - 3, y); L.ins(x + 4 * dx, y, BACK[d]); L.put("storage-chest", x + 5 * dx, y)
     return L
 def concrete():
-    L = Lay("concrete"); L.put(AM2, 19, 62, "S", recipe="concrete"); L.pipe((20, 65), (20, 65)); L.ask(20, 60, {"iron-ore": 10, "stone-brick": 60}); L.ins(20, 61, "N"); L.ins(22, 63, "W"); L.put("passive-provider-chest", 23, 63); return L
+    L = Lay("concrete"); L.put(AM2, 19, 62, "S", recipe="concrete"); L.pipe((20, 65), (20, 65)); L.put("iron-chest", 20, 60); L.ins(20, 61, "N"); L.ins(22, 63, "W"); L.put("passive-provider-chest", 23, 63); return L
 def silo(x=8, y=30):
     """the silo's bench and the silo with a hand from a chest that asks for its parts"""
-    B = Lay("silo_bench"); B.ask(14, 46, {"steel-plate": 1000, "concrete": 1000, "processing-unit": 200, "electric-engine-unit": 200, "pipe": 100}); B.ins(15, 46, "W"); B.put(AM2, 16, 45, recipe="rocket-silo"); B.ins(19, 46, "W"); B.put("passive-provider-chest", 20, 46)
-    S = Lay("silo"); S.put("rocket-silo", 2, 30, recipe="rocket-part"); S.ask(12, 34, {"processing-unit": 10, "low-density-structure": 10, "rocket-fuel": 10}); S.ins(11, 34, "E", kind=FI)
+    B = Lay("bench")                                             # the workbench: `recipe` sets what it makes, `carry` brings it; five plain chests in, one out
+    B.put(AM2, 16, 45, recipe="iron-chest")
+    for k in range(3): B.ins(15, 45 + k, "W"); B.put("iron-chest", 14, 45 + k)
+    for k in range(2): B.ins(19, 45 + k, "E"); B.put("iron-chest", 20, 45 + k)
+    B.ins(19, 47, "W"); B.put("storage-chest", 20, 47)
+    S = Lay("silo"); S.put("rocket-silo", 2, 30, recipe="rocket-part"); S.put("iron-chest", 12, 34); S.ins(11, 34, "E", kind=FI)
     return S, B
 if __name__ == "__main__":
     W = works(); F = lanes(); F.drop(*[c for c in F.at if c in W.at])

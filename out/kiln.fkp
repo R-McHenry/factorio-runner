@@ -7,7 +7,7 @@ w 0 copper +power/p2 m/e10
 e +power/p0 medium-electric-pole 13,39 power=0
 e +power/p1 medium-electric-pole 15,39 power=0
 e +power/p2 medium-electric-pole 13,30 power=0
-e m/e1 requester-chest 14,40 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":60},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
+e m/e1 iron-chest 14,40
 e m/e2 inserter 13,40 E
 e m/e3 stone-furnace 12,41
 e m/e4 inserter 10,40 E
