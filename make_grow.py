@@ -2,7 +2,8 @@
 from base import *
 from make_boot import limit
 def out_chest(L, x, yh, yc, item, n, frm, chest="passive-provider-chest"):
-    L.ins(x, yh, frm, **limit(item, n)); L.put(chest, x, yc)
+    L.ins(x, yh, frm, **limit(item, n))
+    if chest != "belt": L.put(chest, x, yc)
 YA, YB = -9, -8                 # the mall's two belts, running E: A iron | gears, B circuits | steel
 def up(L, x, recipe, n, far=False, kind="assembling-machine-1", hand="inserter", out=True, col=1, chest="passive-provider-chest"):
     """a machine above the belts: near hand from A, `far`: a long hand from B"""

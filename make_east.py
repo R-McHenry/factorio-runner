@@ -9,10 +9,12 @@ def mall_e():
     L.belt((-9, YA), (18, YA)); L.belt((-9, YB), (18, YB))
     L.ins(19, YA, "W", kind="fast-inserter"); L.put("passive-provider-chest", 20, YA)
     up(L, -12, "iron-stick", 100, chest="active-provider-chest")
-    pair_up(L, -9, "chemical-plant", 12, "pumpjack", 6, {"pipe": 20}); pair_up(L, 0, "oil-refinery", 3, "assembling-machine-2", 40, {"pipe": 20, "stone-brick": 20, "assembling-machine-1": 4})
-    pair_up(L, 9, "pump", 4, "storage-tank", 3, {"pipe": 10, "engine-unit": 4}, chest="passive-provider-chest")
-    pair(L, -9, "lab", 10, "pipe-to-ground", 100, {"transport-belt": 10, "pipe": 20}, near1=True, near2=False)
-    pair(L, 0, "medium-electric-pole", 80, "engine-unit", 20, {"copper-cable": 20, "iron-stick": 20, "pipe": 20}, near1=True)
+    pair_up(L, -9, "chemical-plant", 12, "pumpjack", 6, {"pipe": 20}, chest="belt"); pair_up(L, 0, "oil-refinery", 3, "assembling-machine-2", 40, {"pipe": 20, "stone-brick": 20, "assembling-machine-1": 4}, chest="belt")
+    pair_up(L, 9, "pump", 4, "storage-tank", 3, {"pipe": 10, "engine-unit": 4}, chest="belt")
+    pair(L, -9, "lab", 10, "pipe-to-ground", 100, {"transport-belt": 10, "pipe": 20}, near1=True, near2=False, chest="belt")
+    pair(L, 0, "medium-electric-pole", 80, "engine-unit", 20, {"copper-cable": 20, "iron-stick": 20, "pipe": 20}, near1=True, chest="belt")
+    for y, x1 in ((YA - 6, 16), (YB + 6, 7)):                    # one belt and one chest take what a whole row makes
+        L.belt((-8, y), (x1, y)); L.ins(x1 + 1, y, "W"); L.put("passive-provider-chest", x1 + 2, y)
     return L
 if __name__ == "__main__":
     kit = {(x, y) for x in range(2, 23) for y in range(2, 21)} | {(x, y) for x in range(24, 34) for y in range(-16, 28)}
@@ -27,6 +29,7 @@ if __name__ == "__main__":
     P = Lay("port5"); P.put("roboport", -90, 6); P.save()
     a = {(x, y) for x in LANES for y in range(-30, 20)} | {(x + 1, y) for x in LANES for y in range(-30, 20)}
     R.save(pole=[SML], stand=[p for p in poles_of("line_copper") if -80 < p[1] < -60], off=a | {(x, 0) for x in range(-140, -110)} | set(P.at) | cells_of("line_copper"), file="rg")
+    P5 = Lay("port5p"); P5.put("roboport", -90, 6); P5.save(pole=[SML], stand=[p for p in poles_of("rg") if -100 < p[1] < -78 and p[2] > -1], off=cells_of("rg") - {(p[1], p[2]) for p in poles_of("rg")})
     # the science block in two halves: what red needs, and the rest
     names = ["mall_e", "mall_tap", "circuits", "rg", "bus1", "port5", "line_copper", "port3", "mall_w", "line_iron", "smelt_i0", "smelt_c0", "tap_cu", "port4", "port2"]
     c = {n: cells_of(n) for n in names}

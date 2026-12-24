@@ -14,10 +14,10 @@ on keep repeat 20s when alert no-research do research steel-processing fast-inse
   paste out/mall_tap.fkp @0,0 ghosts
   paste out/bus1.fkp @0,0 ghosts
   paste out/mall_e.fkp @0,0 ghosts
-  paste out/port5.fkp @0,0 ghosts
   when made steel-plate >= 60
   save steel
   paste out/rg.fkp @0,0 ghosts
+  paste out/port5p.fkp @0,0 ghosts
   when made automation-science-pack >= 130 and ghosts <= 60
   game --file lua/takeup.lua -13,6,1,19
   game --file lua/takeup.lua -13,22,9,33

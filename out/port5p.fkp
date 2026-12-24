@@ -1,0 +1,11 @@
+fkp 3 port5p
+inst m literal origin -94,2 rot 0 box 0,0,12,7
+cover power
+w 0 copper +power/p0 m/e2
+w 0 copper +power/p0 m/e3
+w 0 copper m/e3 m/e4
+e +power/p0 small-electric-pole -89,5 power=0
+e m/e1 roboport -88,8
+e m/e2 small-electric-pole -94,2
+e m/e3 small-electric-pole -88,2
+e m/e4 small-electric-pole -82,2
