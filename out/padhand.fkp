@@ -1,0 +1,3 @@
+fkp 3 padhand
+inst m literal origin -118,41 rot 0 box 0,0,0,0
+e m/e1 long-handed-inserter -118,41 S use_filters=true filters='[{"index":1,"name":"space-science-pack","quality":"normal","comparator":"="}]'

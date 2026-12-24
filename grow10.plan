@@ -1,35 +1,33 @@
 # Growth, part ten: the second steel, robots served by chests that ask (after the logistic system), the yard for yellow, purple and military packs, and the freighter's parts.
-from white
+from mid2          # grow10's own first three hours (`white` on: second steel built, three roboports pressed), to where it stood waiting for ports it had no parts for
 on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
 on arm repeat 1m when ghosts >= 0 do game --file lua/arm.lua 25
 on bench repeat 10s when ghosts >= 0 do game --file lua/bench.lua
 on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
 on sky repeat 6m when ghosts >= 0 do game --file lua/space.lua
 on keep repeat 20s when alert no-research do research stone-wall military-2 modules productivity-module railway military-science-pack production-science-pack utility-science-pack planet-discovery-fulgora physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 circuit-network worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 speed-module electric-energy-distribution-2
-[ game --file lua/research.lua logistic-system stone-wall military-2 military-science-pack modules productivity-module electric-energy-distribution-2 space-platform-thruster
-  recipe @17,46 assembling-machine-2 stone-furnace
-  carry stone 100 in @14,45 --name iron-chest
-  when have stone-furnace >= 24
-  steel2: paste out/steel2.fkp @0,0 ghosts
-  recipe @17,46 assembling-machine-2 roboport
-  carry steel-plate 135 in @14,45 --name iron-chest
-  carry iron-gear-wheel 135 in @14,46 --name iron-chest
-  carry advanced-circuit 135 in @14,47 --name iron-chest
-  when made roboport >= 5
-  paste out/whiteway.fkp @0,0 ghosts
+[ decon -118,40,-118,40          # the pad's hand found nothing where the drawing had the pad: a long one instead
+  at +1m
+  hand: paste out/padhand.fkp @0,0 ghosts
+]
+[ carry electronic-circuit 200 in @-9,57 --name iron-chest
+  at +2m
+  carry engine-unit 60 in @-9,57 --name iron-chest
+]
+[ paste out/whiteway.fkp @0,0 ghosts
   recipe @17,46 assembling-machine-2 steel-chest
   carry steel-plate 520 in @14,45 --name iron-chest
-  when made steel-chest >= 82
+  when have steel-chest >= 62
   recipe @17,46 assembling-machine-2 passive-provider-chest
   carry steel-chest 20 in @14,45 --name iron-chest
   carry electronic-circuit 60 in @14,46 --name iron-chest
   carry advanced-circuit 20 in @14,47 --name iron-chest
-  when made passive-provider-chest >= 40 and research logistic-system
+  when have passive-provider-chest >= 15 and research logistic-system
   recipe @17,46 assembling-machine-2 requester-chest
   carry steel-chest 42 in @14,45 --name iron-chest
   carry electronic-circuit 126 in @14,46 --name iron-chest
   carry advanced-circuit 42 in @14,47 --name iron-chest
-  when made requester-chest >= 40
+  when have requester-chest >= 40
   decon -16,59,-16,59
   decon -9,57,-9,57
   decon -15,37,-15,37
@@ -38,24 +36,13 @@ on keep repeat 20s when alert no-research do research stone-wall military-2 modu
   yard: paste out/yard1.fkp @0,0 ghosts
   side: paste out/labs_side.fkp @0,0 ghosts
   save yard
-  when built yard and built side and built steel2
+  when built yard and built side
   save yard2
   when research space-platform-thruster and made utility-science-pack >= 3 and made production-science-pack >= 3
   save robots
   stop
 ]
 [ # the freighter's parts, one lot after another on the second bench
-  recipe @17,53 assembling-machine-2 solar-panel
-  carry steel-plate 90 in @14,54 --name iron-chest
-  carry electronic-circuit 270 in @14,53 --name iron-chest
-  carry copper-plate 90 in @14,52 --name iron-chest
-  when made solar-panel >= 29
-  recipe @17,53 assembling-machine-2 crusher
-  when have electric-engine-unit >= 30 and have low-density-structure >= 60
-  carry electric-engine-unit 30 in @20,53 --name iron-chest
-  carry low-density-structure 60 in @20,52 --name iron-chest
-  carry steel-plate 30 in @14,54 --name iron-chest
-  when made crusher >= 6
   recipe @17,53 assembling-machine-2 asteroid-collector
   when have electric-engine-unit >= 24 and have low-density-structure >= 60
   carry electric-engine-unit 24 in @20,53 --name iron-chest

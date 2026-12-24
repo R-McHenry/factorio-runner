@@ -1,63 +1,64 @@
 fkp 3 f_rods
-inst m literal origin -209,-88 rot 0 box 0,0,73,44
+inst m literal origin -203,-90 rot 0 box 0,0,66,54
 cover power
-w 0 copper +power/p0 +power/p2
 w 0 copper +power/p0 +power/p13
-w 0 copper +power/p0 +power/p23
-w 0 copper +power/p1 +power/p3
-w 0 copper +power/p1 +power/p23
-w 0 copper +power/p2 +power/p17
+w 0 copper +power/p1 +power/p14
+w 0 copper +power/p1 +power/p22
+w 0 copper +power/p2 +power/p21
+w 0 copper +power/p2 +power/p23
 w 0 copper +power/p3 +power/p14
-w 0 copper +power/p4 +power/p13
+w 0 copper +power/p4 +power/p14
 w 0 copper +power/p4 +power/p15
-w 0 copper +power/p5 +power/p14
-w 0 copper +power/p6 +power/p15
-w 0 copper +power/p6 +power/p16
-w 0 copper +power/p7 +power/p16
-w 0 copper +power/p7 +power/p19
-w 0 copper +power/p8 +power/p17
-w 0 copper +power/p9 +power/p18
-w 0 copper +power/p9 +power/p22
-w 0 copper +power/p10 +power/p19
-w 0 copper +power/p11 +power/p20
-w 0 copper +power/p12 +power/p21
-w 0 copper +power/p14 +power/p18
-w 0 copper +power/p15 +power/p20
-w 0 copper +power/p21 +power/p22
-e +power/p0 medium-electric-pole -168,-69 power=0
-e +power/p1 medium-electric-pole -168,-54 power=0
-e +power/p2 medium-electric-pole -177,-69 power=0
-e +power/p3 medium-electric-pole -172,-53 power=0
-e +power/p4 medium-electric-pole -156,-68 power=0
-e +power/p5 medium-electric-pole -184,-51 power=0
-e +power/p6 medium-electric-pole -147,-66 power=0
-e +power/p7 medium-electric-pole -146,-57 power=0
-e +power/p8 medium-electric-pole -180,-85 power=0
-e +power/p9 medium-electric-pole -194,-61 power=0
+w 0 copper +power/p4 +power/p19
+w 0 copper +power/p5 +power/p7
+w 0 copper +power/p5 +power/p20
+w 0 copper +power/p6 +power/p13
+w 0 copper +power/p6 +power/p22
+w 0 copper +power/p8 +power/p16
+w 0 copper +power/p8 +power/p23
+w 0 copper +power/p9 +power/p16
+w 0 copper +power/p9 +power/p17
+w 0 copper +power/p10 +power/p17
+w 0 copper +power/p11 +power/p18
+w 0 copper +power/p12 +power/p16
+w 0 copper +power/p15 +power/p23
+w 0 copper +power/p18 +power/p19
+w 0 copper +power/p20 +power/p21
+e +power/p0 medium-electric-pole -200,-65 power=0
+e +power/p1 medium-electric-pole -176,-60 power=0
+e +power/p2 medium-electric-pole -159,-61 power=0
+e +power/p3 medium-electric-pole -178,-69 power=0
+e +power/p4 medium-electric-pole -169,-74 power=0
+e +power/p5 medium-electric-pole -170,-41 power=0
+e +power/p6 medium-electric-pole -190,-53 power=0
+e +power/p7 medium-electric-pole -173,-39 power=0
+e +power/p8 medium-electric-pole -147,-66 power=0
+e +power/p9 medium-electric-pole -146,-57 power=0
 e +power/p10 medium-electric-pole -146,-44 power=0
-e +power/p11 medium-electric-pole -139,-74 power=0
-e +power/p12 medium-electric-pole -206,-76 power=0
-e +power/p13 medium-electric-pole -162,-74 power=0
-e +power/p14 medium-electric-pole -179,-58 power=0
-e +power/p15 medium-electric-pole -151,-74 power=0
+e +power/p11 medium-electric-pole -183,-87 power=0
+e +power/p12 medium-electric-pole -140,-72 power=0
+e +power/p13 medium-electric-pole -194,-61 power=0
+e +power/p14 medium-electric-pole -176,-69 power=0
+e +power/p15 medium-electric-pole -163,-69 power=0
 e +power/p16 medium-electric-pole -146,-66 power=0
-e +power/p17 medium-electric-pole -177,-78 power=0
-e +power/p18 medium-electric-pole -186,-63 power=0
-e +power/p19 medium-electric-pole -143,-52 power=0
-e +power/p20 medium-electric-pole -146,-79 power=0
-e +power/p21 medium-electric-pole -198,-72 power=0
-e +power/p22 medium-electric-pole -194,-70 power=0
-e +power/p23 medium-electric-pole -168,-63 power=0
+e +power/p17 medium-electric-pole -143,-52 power=0
+e +power/p18 medium-electric-pole -177,-81 power=0
+e +power/p19 medium-electric-pole -169,-83 power=0
+e +power/p20 medium-electric-pole -170,-50 power=0
+e +power/p21 medium-electric-pole -166,-58 power=0
+e +power/p22 medium-electric-pole -185,-60 power=0
+e +power/p23 medium-electric-pole -155,-68 power=0
 e m/e1 lightning-rod -143,-55
-e m/e2 lightning-rod -180,-72
-e m/e3 lightning-rod -175,-50
-e m/e4 lightning-rod -197,-61
-e m/e5 lightning-rod -144,-69
-e m/e6 lightning-rod -143,-44
-e m/e7 lightning-rod -167,-72
-e m/e8 lightning-rod -187,-49
-e m/e9 lightning-rod -183,-88
-e m/e10 lightning-rod -209,-79
-e m/e11 lightning-rod -168,-51
-e m/e12 lightning-rod -136,-71
-e m/e13 lightning-rod -153,-71
+e m/e2 lightning-rod -181,-72
+e m/e3 lightning-rod -203,-62
+e m/e4 lightning-rod -179,-59
+e m/e5 lightning-rod -176,-36
+e m/e6 lightning-rod -144,-69
+e m/e7 lightning-rod -143,-44
+e m/e8 lightning-rod -166,-77
+e m/e9 lightning-rod -186,-90
+e m/e10 lightning-rod -156,-58
+e m/e11 lightning-rod -193,-50
+e m/e12 lightning-rod -201,-68
+e m/e13 lightning-rod -137,-75
+e m/e14 lightning-rod -169,-38

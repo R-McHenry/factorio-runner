@@ -1,44 +1,46 @@
 fkp 3 f_works
-inst m literal origin -206,-85 rot 0 box 0,0,74,41
+inst m literal origin -200,-87 rot 0 box 0,0,68,48
 cover power
 w 0 copper +power/p0 m/e149
-w 0 copper +power/p1 m/e145
-w 0 copper +power/p1 m/e147
-w 0 copper +power/p1 m/e150
-w 0 copper +power/p2 m/e147
-w 0 copper m/e130 m/e131
-w 0 copper m/e131 m/e132
-w 0 copper m/e132 m/e133
+w 0 copper +power/p1 m/e143
+w 0 copper +power/p1 m/e144
+w 0 copper +power/p1 m/e146
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 m/e145
+w 0 copper +power/p2 m/e149
+w 0 copper m/e126 m/e127
+w 0 copper m/e127 m/e128
+w 0 copper m/e128 m/e129
+w 0 copper m/e129 m/e134
+w 0 copper m/e130 m/e132
+w 0 copper m/e130 m/e150
+w 0 copper m/e131 m/e133
+w 0 copper m/e131 m/e152
+w 0 copper m/e132 m/e138
+w 0 copper m/e132 m/e152
 w 0 copper m/e133 m/e134
-w 0 copper m/e134 m/e137
 w 0 copper m/e135 m/e137
+w 0 copper m/e136 m/e137
 w 0 copper m/e136 m/e154
-w 0 copper m/e136 m/e156
-w 0 copper m/e137 m/e140
-w 0 copper m/e138 m/e156
-w 0 copper m/e138 m/e157
+w 0 copper m/e138 m/e153
 w 0 copper m/e139 m/e141
-w 0 copper m/e139 m/e157
-w 0 copper m/e140 m/e143
-w 0 copper m/e141 m/e142
-w 0 copper m/e141 m/e144
+w 0 copper m/e139 m/e153
+w 0 copper m/e140 m/e142
+w 0 copper m/e140 m/e154
+w 0 copper m/e141 m/e143
 w 0 copper m/e142 m/e143
-w 0 copper m/e143 m/e158
 w 0 copper m/e144 m/e145
-w 0 copper m/e145 m/e146
 w 0 copper m/e146 m/e148
-w 0 copper m/e147 m/e149
-w 0 copper m/e148 m/e153
-w 0 copper m/e150 m/e152
-w 0 copper m/e151 m/e152
-w 0 copper m/e154 m/e155
-e +power/p0 medium-electric-pole -138,-65 power=0
+w 0 copper m/e147 m/e148
+w 0 copper m/e150 m/e151
+e +power/p0 medium-electric-pole -137,-65 power=0
 e +power/p1 medium-electric-pole -150,-65 power=0
-e +power/p2 medium-electric-pole -147,-67 power=0
+e +power/p2 medium-electric-pole -146,-71 power=0
+e +power/p3 medium-electric-pole -146,-74 power=0
 e m/e1 electromagnetic-plant -151,-60 recipe=electrolyte
 e m/e2 electromagnetic-plant -147,-61 S recipe=electromagnetic-science-pack
 e m/e3 electromagnetic-plant -141,-60 recipe=supercapacitor
-e m/e4 electromagnetic-plant -136,-60 recipe=superconductor
+e m/e4 electromagnetic-plant -135,-60 recipe=superconductor
 e m/e5 fast-inserter -153,-63
 e m/e6 requester-chest -153,-64 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":10}]}]}'
 e m/e7 fast-inserter -148,-63
@@ -49,10 +51,10 @@ e m/e11 fast-inserter -143,-63
 e m/e12 requester-chest -143,-64 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"battery","quality":"normal","comparator":"=","count":6},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"=","count":20},{"index":3,"name":"holmium-plate","quality":"normal","comparator":"=","count":10},{"index":4,"name":"superconductor","quality":"normal","comparator":"=","count":10}]}]}'
 e m/e13 fast-inserter -140,-63 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"supercapacitor"},"comparator":"<","constant":20}'
 e m/e14 passive-provider-chest -140,-64
-e m/e15 fast-inserter -138,-63
-e m/e16 requester-chest -138,-64 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":10},{"index":2,"name":"plastic-bar","quality":"normal","comparator":"=","count":10},{"index":3,"name":"holmium-plate","quality":"normal","comparator":"=","count":10}]}]}'
-e m/e17 fast-inserter -135,-63 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"superconductor"},"comparator":"<","constant":40}'
-e m/e18 passive-provider-chest -135,-64
+e m/e15 fast-inserter -137,-63
+e m/e16 requester-chest -137,-64 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":10},{"index":2,"name":"plastic-bar","quality":"normal","comparator":"=","count":10},{"index":3,"name":"holmium-plate","quality":"normal","comparator":"=","count":10}]}]}'
+e m/e17 fast-inserter -134,-63 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"superconductor"},"comparator":"<","constant":40}'
+e m/e18 passive-provider-chest -134,-64
 e m/e19 pipe -149,-68
 e m/e20 pipe -149,-67
 e m/e21 pipe -149,-66
@@ -75,121 +77,117 @@ e m/e37 pipe -144,-60
 e m/e38 pipe -144,-61
 e m/e39 pipe -139,-68
 e m/e40 pipe -138,-68
-e m/e41 pipe -137,-68
-e m/e42 pipe -137,-67
-e m/e43 pipe -137,-66
-e m/e44 pipe -137,-65
-e m/e45 pipe -137,-64
-e m/e46 pipe -137,-63
-e m/e47 pipe -154,-60
-e m/e48 pipe -154,-59
-e m/e49 pipe -154,-58
-e m/e50 pipe -154,-57
-e m/e51 pipe -154,-56
-e m/e52 pipe -153,-56
-e m/e53 pipe -152,-56
-e m/e54 pipe -151,-56
-e m/e55 pipe -150,-56
-e m/e56 pipe -149,-56
-e m/e57 pipe -148,-56
-e m/e58 pipe -147,-56
-e m/e59 pipe -146,-56
-e m/e60 pipe -145,-56
-e m/e61 pipe -144,-56
-e m/e62 pipe -143,-56
-e m/e63 pipe -142,-56
-e m/e64 pipe -141,-56
-e m/e65 pipe -140,-56
-e m/e66 pipe -139,-56
-e m/e67 pipe -138,-56
-e m/e68 pipe -137,-56
-e m/e69 pipe -136,-56
-e m/e70 pipe -135,-56
-e m/e71 pipe -134,-56
-e m/e72 pipe -133,-56
-e m/e73 pipe -133,-57
-e m/e74 pipe -133,-58
-e m/e75 pipe -133,-59
-e m/e76 pipe -133,-60
-e m/e77 pipe -133,-61
-e m/e78 pipe -133,-62
-e m/e79 pipe -133,-63
-e m/e80 pipe -133,-64
-e m/e81 pipe -133,-65
-e m/e82 pipe -133,-66
-e m/e83 pipe -133,-67
-e m/e84 pipe -133,-68
-e m/e85 pipe -133,-69
-e m/e86 pipe -133,-70
-e m/e87 pipe -133,-71
-e m/e88 pipe -133,-72
-e m/e89 pipe -134,-72
-e m/e90 pipe -135,-72
-e m/e91 pipe -136,-72
-e m/e92 pipe -137,-72
-e m/e93 chemical-plant -148,-70 recipe=holmium-solution
-e m/e94 fast-inserter -146,-70 E
-e m/e95 requester-chest -145,-70 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"holmium-ore","quality":"normal","comparator":"=","count":20},{"index":2,"name":"stone","quality":"normal","comparator":"=","count":10}]}]}'
-e m/e96 assembling-machine-2 -152,-66 E recipe=holmium-plate
-e m/e97 pipe -150,-66
-e m/e98 fast-inserter -152,-68 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"holmium-plate"},"comparator":"<","constant":160}'
-e m/e99 passive-provider-chest -152,-69
-e m/e100 chemical-plant -148,-75 recipe=ice-melting
-e m/e101 fast-inserter -148,-77
-e m/e102 requester-chest -148,-78 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"ice","quality":"normal","comparator":"=","count":40}]}]}'
-e m/e103 pipe -155,-72
-e m/e104 pipe -155,-73
-e m/e105 pipe -154,-73
-e m/e106 pipe -153,-73
-e m/e107 pipe -152,-73
-e m/e108 pipe -151,-73
-e m/e109 pipe -150,-73
-e m/e110 pipe -149,-73
-e m/e111 pipe -148,-73
-e m/e112 pipe -147,-73
-e m/e113 pipe -146,-73
-e m/e114 pipe -145,-73
-e m/e115 pipe -144,-73
-e m/e116 pipe -143,-73
-e m/e117 pipe -142,-73
-e m/e118 pipe -141,-73
-e m/e119 pipe -140,-73
-e m/e120 pipe -139,-73
-e m/e121 pipe -139,-72
-e m/e122 pipe -149,-72
-e m/e123 chemical-plant -138,-70 recipe=heavy-oil-cracking
-e m/e124 assembling-machine-2 -155,-70 recipe=refined-concrete
-e m/e125 fast-inserter -157,-71 W
-e m/e126 requester-chest -158,-71 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":5},{"index":2,"name":"iron-stick","quality":"normal","comparator":"=","count":40},{"index":3,"name":"concrete","quality":"normal","comparator":"=","count":100}]}]}'
-e m/e127 fast-inserter -157,-69 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"refined-concrete"},"comparator":"<","constant":100}'
-e m/e128 passive-provider-chest -158,-69
-e m/e129 offshore-pump -132,-68 E
-e m/e130 medium-electric-pole -206,-76
-e m/e131 medium-electric-pole -198,-72
-e m/e132 medium-electric-pole -194,-70
-e m/e133 medium-electric-pole -194,-61
-e m/e134 medium-electric-pole -186,-63
-e m/e135 medium-electric-pole -184,-51
-e m/e136 medium-electric-pole -180,-85
-e m/e137 medium-electric-pole -179,-58
-e m/e138 medium-electric-pole -177,-78
-e m/e139 medium-electric-pole -177,-69
-e m/e140 medium-electric-pole -172,-53
-e m/e141 medium-electric-pole -168,-69
-e m/e142 medium-electric-pole -168,-63
-e m/e143 medium-electric-pole -168,-54
-e m/e144 medium-electric-pole -162,-74
-e m/e145 medium-electric-pole -156,-68
-e m/e146 medium-electric-pole -151,-74
-e m/e147 medium-electric-pole -147,-66
-e m/e148 medium-electric-pole -146,-79
-e m/e149 medium-electric-pole -146,-66
-e m/e150 medium-electric-pole -146,-57
-e m/e151 medium-electric-pole -146,-44
-e m/e152 medium-electric-pole -143,-52
-e m/e153 medium-electric-pole -139,-74
-e m/e154 medium-electric-pole -186,-80
-e m/e155 medium-electric-pole -186,-77
-e m/e156 medium-electric-pole -177,-80
-e m/e157 medium-electric-pole -177,-77
-e m/e158 medium-electric-pole -163,-53
+e m/e41 pipe -138,-67
+e m/e42 pipe -138,-66
+e m/e43 pipe -138,-65
+e m/e44 pipe -138,-64
+e m/e45 pipe -138,-63
+e m/e46 pipe -138,-62
+e m/e47 pipe -138,-61
+e m/e48 pipe -138,-60
+e m/e49 pipe -154,-60
+e m/e50 pipe -154,-59
+e m/e51 pipe -154,-58
+e m/e52 pipe -154,-57
+e m/e53 pipe -154,-56
+e m/e54 pipe -153,-56
+e m/e55 pipe -152,-56
+e m/e56 pipe -151,-56
+e m/e57 pipe -150,-56
+e m/e58 pipe -149,-56
+e m/e59 pipe -148,-56
+e m/e60 pipe -147,-56
+e m/e61 pipe -146,-56
+e m/e62 pipe -145,-56
+e m/e63 pipe -144,-56
+e m/e64 pipe -143,-56
+e m/e65 pipe -142,-56
+e m/e66 pipe -141,-56
+e m/e67 pipe -140,-56
+e m/e68 pipe -139,-56
+e m/e69 pipe -138,-56
+e m/e70 pipe -137,-56
+e m/e71 pipe -136,-56
+e m/e72 pipe -135,-56
+e m/e73 pipe -134,-56
+e m/e74 pipe -133,-56
+e m/e75 pipe-to-ground -133,-64
+e m/e76 pipe-to-ground -133,-57 S
+e m/e77 pipe -133,-65
+e m/e78 pipe -133,-66
+e m/e79 pipe -133,-67
+e m/e80 pipe -133,-68
+e m/e81 pipe -133,-69
+e m/e82 pipe -133,-70
+e m/e83 pipe -133,-71
+e m/e84 pipe -133,-72
+e m/e85 pipe -134,-72
+e m/e86 pipe -135,-72
+e m/e87 pipe -136,-72
+e m/e88 pipe -137,-72
+e m/e89 chemical-plant -148,-70 recipe=holmium-solution
+e m/e90 fast-inserter -146,-70 E
+e m/e91 requester-chest -145,-70 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"holmium-ore","quality":"normal","comparator":"=","count":20},{"index":2,"name":"stone","quality":"normal","comparator":"=","count":10}]}]}'
+e m/e92 assembling-machine-2 -152,-66 E recipe=holmium-plate
+e m/e93 pipe -150,-66
+e m/e94 fast-inserter -152,-68 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"holmium-plate"},"comparator":"<","constant":160}'
+e m/e95 passive-provider-chest -152,-69
+e m/e96 chemical-plant -148,-75 recipe=ice-melting
+e m/e97 fast-inserter -148,-77
+e m/e98 requester-chest -148,-78 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"ice","quality":"normal","comparator":"=","count":40}]}]}'
+e m/e99 pipe -155,-72
+e m/e100 pipe -155,-73
+e m/e101 pipe -154,-73
+e m/e102 pipe -153,-73
+e m/e103 pipe -152,-73
+e m/e104 pipe -151,-73
+e m/e105 pipe -150,-73
+e m/e106 pipe -149,-73
+e m/e107 pipe -148,-73
+e m/e108 pipe -147,-73
+e m/e109 pipe -146,-73
+e m/e110 pipe -145,-73
+e m/e111 pipe -144,-73
+e m/e112 pipe -143,-73
+e m/e113 pipe -142,-73
+e m/e114 pipe -141,-73
+e m/e115 pipe -140,-73
+e m/e116 pipe -139,-73
+e m/e117 pipe -139,-72
+e m/e118 pipe -149,-72
+e m/e119 chemical-plant -138,-70 recipe=heavy-oil-cracking
+e m/e120 assembling-machine-2 -155,-70 recipe=refined-concrete
+e m/e121 fast-inserter -157,-71 W
+e m/e122 requester-chest -158,-71 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":5},{"index":2,"name":"iron-stick","quality":"normal","comparator":"=","count":40},{"index":3,"name":"concrete","quality":"normal","comparator":"=","count":100}]}]}'
+e m/e123 fast-inserter -157,-69 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"refined-concrete"},"comparator":"<","constant":100}'
+e m/e124 passive-provider-chest -158,-69
+e m/e125 offshore-pump -132,-68 E
+e m/e126 medium-electric-pole -200,-65
+e m/e127 medium-electric-pole -194,-61
+e m/e128 medium-electric-pole -190,-53
+e m/e129 medium-electric-pole -185,-60
+e m/e130 medium-electric-pole -183,-87
+e m/e131 medium-electric-pole -178,-69
+e m/e132 medium-electric-pole -177,-81
+e m/e133 medium-electric-pole -176,-69
+e m/e134 medium-electric-pole -176,-60
+e m/e135 medium-electric-pole -173,-39
+e m/e136 medium-electric-pole -170,-50
+e m/e137 medium-electric-pole -170,-41
+e m/e138 medium-electric-pole -169,-83
+e m/e139 medium-electric-pole -169,-74
+e m/e140 medium-electric-pole -166,-58
+e m/e141 medium-electric-pole -163,-69
+e m/e142 medium-electric-pole -159,-61
+e m/e143 medium-electric-pole -155,-68
+e m/e144 medium-electric-pole -147,-66
+e m/e145 medium-electric-pole -146,-66
+e m/e146 medium-electric-pole -146,-57
+e m/e147 medium-electric-pole -146,-44
+e m/e148 medium-electric-pole -143,-52
+e m/e149 medium-electric-pole -140,-72
+e m/e150 medium-electric-pole -186,-80
+e m/e151 medium-electric-pole -186,-77
+e m/e152 medium-electric-pole -177,-77
+e m/e153 medium-electric-pole -164,-78
+e m/e154 medium-electric-pole -163,-53

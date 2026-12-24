@@ -49,6 +49,8 @@ def silo(x=8, y=30):
     B2.save(pole=MED, stand=[(MED, -8, 52)], off=cells_of("chem_all", "wells") | B.at.keys() | {(x, y) for x in range(2, 6) for y in range(46, 52)})
     # the pad stands beside the blue packs' belt: one hand puts the white packs on its free lane, so they need no robot and no chest that asks
     PAD = Lay("pad"); PAD.put("cargo-landing-pad", -122, 41); PAD.ins(-118, 40, "S", kind="fast-inserter", use_filters=True, filters=[{"index": 1, "name": "space-science-pack", "quality": "normal", "comparator": "="}])
+    H = Lay("padhand"); H.ins(-118, 41, "S", kind="long-handed-inserter", use_filters=True, filters=[{"index": 1, "name": "space-science-pack", "quality": "normal", "comparator": "="}])          # the pad stands on even ground, a tile lower than drawn: a long hand reaches it
+    H.save()
     PAD.save(pole=MED, stand=[p for p in poles_of("blue") if p[1] < -100 and p[2] > 36], off=cells_of("blue", "bus2") | {(x, y) for x in range(-112, -108) for y in range(43, 47)})
     S = Lay("silo"); S.put("rocket-silo", 2, 30, recipe="rocket-part", use_transitional_requests=True); S.ask(12, 34, {"processing-unit": 20, "low-density-structure": 20, "rocket-fuel": 20}); S.ins(11, 34, "E", kind=FI)
     return S, B

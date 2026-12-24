@@ -12,13 +12,13 @@ def works():
     def O(hx, hy, side, cx, cy, item, n): out(L, X + hx, Y + hy, side, X + cx, Y + cy, item, n)
     # solution | electrolyte | pack | capacitor | superconductor, W to E, all four high at y 0..3
     L.put(EM, X + 1, Y, "N", recipe="electrolyte"); L.put(EM, X + 6, Y, "S", recipe="electromagnetic-science-pack")
-    L.put(EM, X + 11, Y, "N", recipe="supercapacitor"); L.put(EM, X + 16, Y, "N", recipe="superconductor")
+    L.put(EM, X + 11, Y, "N", recipe="supercapacitor"); L.put(EM, X + 17, Y, "N", recipe="superconductor")
     F(1, -1, "N", 1, -2, {"stone": 10})
     F(6, -1, "N", 6, -2, {"supercapacitor": 4, "accumulator": 4}); O(9, -1, "S", 9, -2, "electromagnetic-science-pack", 2000)
     F(11, -1, "N", 11, -2, {"battery": 6, "electronic-circuit": 20, "holmium-plate": 10, "superconductor": 10}); O(14, -1, "S", 14, -2, "supercapacitor", 20)
-    F(16, -1, "N", 16, -2, {"copper-plate": 10, "plastic-bar": 10, "holmium-plate": 10}); O(19, -1, "S", 19, -2, "superconductor", 40)
-    P((5, -6), (5, 2)); P((3, 4), (10, 4), (10, 1)); P((15, -6), (17, -6), (17, -1));          # light oil from above: the capacitor lets electrolyte out at its east side
-    P((0, 2), (0, 6), (21, 6), (21, -10), (17, -10))
+    F(17, -1, "N", 17, -2, {"copper-plate": 10, "plastic-bar": 10, "holmium-plate": 10}); O(20, -1, "S", 20, -2, "superconductor", 40)
+    P((5, -6), (5, 2)); P((3, 4), (10, 4), (10, 1)); P((15, -6), (16, -6), (16, 2))          # light oil in a column of its own: a plant with one fluid lets it out at the other side too
+    P((0, 2), (0, 6), (21, 6)); L.pipe_ug((X + 21, Y - 2), (X + 21, Y + 5)); P((21, -3), (21, -10), (17, -10))
     # holmium solution, plates of it, ice, light oil, refined concrete
     L.put(CP, X + 5, Y - 9, "N", recipe="holmium-solution"); F(8, -8, "E", 9, -8, {"holmium-ore": 20, "stone": 10})
     L.put(AM2, X + 1, Y - 5, "E", recipe="holmium-plate"); P((4, -4), (4, -4)); O(2, -6, "S", 2, -7, "holmium-plate", 160)
@@ -31,7 +31,7 @@ def works():
 def yard():
     """what comes first: the pad, two ports, rods and accumulators, forty chests to store what the scrap gives"""
     L = Lay("f_yard"); L.put("cargo-landing-pad", -176, -68)
-    for x, y in ((-161, -78), (-160, -50)): L.put("roboport", x, y)
+    for x, y in ((-161, -78), (-160, -50), (-190, -64)): L.put("roboport", x, y)
     for i in range(8):
         for j in range(6): L.put("accumulator", -190 + 2 * i + (i + 2) // 4, -84 + 2 * j)          # a column free for poles after every four
     for i in range(10):
@@ -86,7 +86,7 @@ def rods(all_, r=12):
         if not L.at.keys() & {(b[0] + i, b[1] + j) for i in (0, 1) for j in (0, 1)}: L.put("lightning-rod", *b)
     return L
 if __name__ == "__main__":
-    W = works(); Yd = yard(); S = scrap("f_scrap", sites(7, (-158, -56, -134, -32), W.at.keys() | Yd.at.keys())); S2 = scrap("f_scrap2", sites(10, (-212, -76, -190, -56), Yd.at.keys())); M = makers(); E = steam(-178, -50); A = [W, Yd, S, M, S2, E]
+    W = works(); Yd = yard(); S = scrap("f_scrap", sites(7, (-158, -56, -134, -32), W.at.keys() | Yd.at.keys())); S2 = scrap("f_scrap2", sites(10, (-212, -76, -190, -56), Yd.at.keys())); M = makers(); E = steam(-180, -36); A = [W, Yd, S, M, S2, E]
     for i, a in enumerate(A):
         for b in A[i + 1:]:
             if a.at.keys() & b.at.keys(): print("both", a.name, b.name, sorted(a.at.keys() & b.at.keys())[:5])
