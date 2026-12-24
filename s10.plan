@@ -238,6 +238,9 @@ on land repeat 1m when done sail do game --file spider.lua deploy surface=fulgor
   sail: game --file lua/route.lua name=swift nauvis:spidertron>0,loaded,firearm-magazine>1000 fulgora:spidertron<1,quiet>1800
   save s10a
   when arrived scout
+  at +1m
+  game --file spider.lua empty x=-34 y=-110 radius=12 unit=scout
+  at +1m
   game --file spider.lua empty x=-34 y=-110 radius=12 unit=scout
   at +1m
   c: paste out/fulgora_camp.fkp @0,0 ghosts force on fulgora

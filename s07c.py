@@ -1,4 +1,4 @@
-"""Stage 8b: copper from the west field (7.5 million at -416..-385, 195..239) the way of 7b, taps on both plate trunks, and rocket fuel in earnest."""
+"""Stage 7c: copper from the west field (7.5 million at -416..-385, 195..239) the way of 7b, taps on both plate trunks, and rocket fuel in earnest."""
 from gen import *
 from s04 import A2
 P="passive-provider-chest"; F="fast-inserter"; B="big-electric-pole"; CH="chemical-plant"
@@ -17,6 +17,10 @@ if __name__=="__main__":
             l.add("electric-mining-drill",x,Y+6,"N"); l.add("electric-furnace",x,Y+3); l.hand(x,Y+1,"S")
         l.pole(x0+6,Y-4); l.pole(x0+6,Y+4)
     l.pole(-414,Y-4); l.pole(-414,Y+4); l.save()
+    l=L("homecopper")      # the untouched south of the home field, a bridge until the west is dug
+    for x in (-50,-47,-44,-41): l.add("electric-mining-drill",x,40,"N"); l.add("electric-furnace",x,37); l.hand(x,35,"S")
+    for x in (-49,-43): l.pole(x,35); l.pole(x,42)
+    l.save()
     l=L("taps")
     for x in (-27,-26,-25,-23,-22,-21): l.hand(x,33,"S",kind=F,limit=("copper-plate",5000)); l.add(P,x,32)
     for x in (-12,-11,-10,-8,-7,-6): l.hand(x,41,"N",kind=F,limit=("iron-plate",8000)); l.add(P,x,42)
@@ -30,13 +34,16 @@ if __name__=="__main__":
     l=L("crack")      # light oil is cracked only when there is rocket fuel enough
     for x in (17,21): l.add(CH,x,-29,"N",recipe="light-oil-cracking",connect_to_logistic_network="true",logistic_condition=cond("rocket-fuel",">",200))
     l.raw()
-    plan("s08b",'''# Stage 8b: copper from the far west field, taps on the trunks, rocket fuel.
-from s08
-on keep repeat 1m when alert no-research do research quality-module logistic-system gun-turret efficiency-module military military-2 stone-wall military-science-pack productivity-module physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 space-platform-thruster planet-discovery-fulgora
-on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+    plan("s07c",'''# Stage 7c: copper from the far west field, taps on the trunks, rocket fuel.
+from s07b
+on keep repeat 1m when alert no-research do research worker-robots-speed-2 modules quality-module rocket-silo electric-energy-accumulators solar-energy research-speed-1 research-speed-2 advanced-material-processing-2
+on hand repeat 5m when free inserter >= 1 do paste inserter @18,29 N ghosts
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
 [
+  {{mk('electric-furnace',4)}}
+  {{mk('electric-mining-drill',4)}}
+  paste out/homecopper.fkp @0,0 ghosts force
   {{mk('fast-inserter',12)}}
   {{mk('passive-provider-chest',17)}}
   {{mk('chemical-plant',4)}}
@@ -59,7 +66,7 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   when built p
   m: paste out/westmine.fkp @0,0 ghosts force
   when built m and built b
-  save s08b
+  save s07c
   stop
 ]
 end +600m

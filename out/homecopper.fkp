@@ -1,0 +1,24 @@
+fkp 3 homecopper
+e homecopper/1 electric-mining-drill -50,40 N
+e homecopper/2 electric-furnace -50,37
+e homecopper/3 inserter -50,35 S
+e homecopper/4 electric-mining-drill -47,40 N
+e homecopper/5 electric-furnace -47,37
+e homecopper/6 inserter -47,35 S
+e homecopper/7 electric-mining-drill -44,40 N
+e homecopper/8 electric-furnace -44,37
+e homecopper/9 inserter -44,35 S
+e homecopper/10 electric-mining-drill -41,40 N
+e homecopper/11 electric-furnace -41,37
+e homecopper/12 inserter -41,35 S
+e homecopper/13 medium-electric-pole -49,35
+e homecopper/14 medium-electric-pole -49,42
+e homecopper/15 medium-electric-pole -43,35
+e homecopper/16 medium-electric-pole -43,42
+e homecopper/17 medium-electric-pole -48,31
+e homecopper/18 medium-electric-pole -45,31
+w 0 copper homecopper/13 homecopper/17
+w 0 copper homecopper/15 homecopper/18
+w 0 copper homecopper/14 homecopper/13
+w 0 copper homecopper/16 homecopper/14
+w 0 copper homecopper/17 homecopper/18

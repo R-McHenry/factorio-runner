@@ -1,0 +1,23 @@
+# bench: the landing alone
+from bland
+on down repeat 5m when stands radar < 2 do game --file lua/spider.lua drop platform=swift over=fulgora aboard=construction-robot:50,cargo-landing-pad:1,roboport:1,accumulator:39,lightning-rod:11,medium-electric-pole:50,logistic-robot:30,storage-chest:8,spidertron:1 x=-34 y=-110 construction-robot=50 cargo-landing-pad=1 roboport=1 accumulator=39 lightning-rod=11 medium-electric-pole=50 logistic-robot=30 storage-chest=8
+on land repeat 1m when stands radar < 2 do game --file spider.lua deploy surface=fulgora x=-34 y=-110 radius=6 label=scout
+[
+  when arrived scout
+  game --file lua/gridfill.lua
+  at +1m
+  game --file spider.lua empty x=-34 y=-110 radius=12 unit=scout
+  at +1m
+  game --file spider.lua empty x=-34 y=-110 radius=12 unit=scout
+  at +1m
+  c: paste out/fulgora_camp.fkp @0,0 ghosts force on fulgora
+  when built c
+  game --file lua/cargo.lua pad=fulgora list=1 roboport=1 construction-robot=20 medium-electric-pole=15 electric-mining-drill=14 transport-belt=75 fast-inserter=55 passive-provider-chest=26 requester-chest=15 assembling-machine-2=7 chemical-plant=3 pipe=200 offshore-pump=1 refined-concrete=200 electric-engine-unit=200
+  at +3m
+  carry construction-robot 20 in @-26,-100 --name roboport on fulgora
+  paste out/fulgora_scrap.fkp @0,0 ghosts force on fulgora
+  at +15m
+  save bland2
+  stop
+]
+end +120m
