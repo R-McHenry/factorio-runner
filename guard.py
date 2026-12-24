@@ -31,19 +31,30 @@ class Guard:
         """Rockets from the trunk into the four tubes, as a player drags them over in the spider's window."""
         s.r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] local a,t=v.get_inventory(defines.inventory.spider_ammo),v.get_inventory(defines.inventory.spider_trunk) for i=1,#a do local have=a[i].valid_for_read and a[i].count or 0 local n=math.min(100-have,t.get_item_count('rocket')) if n>0 and (have==0 or a[i].name=='rocket') then t.remove{name='rocket',count=n} if have==0 then a[i].set_stack{name='rocket',count=n} else a[i].count=have+n end end end rcon.print(1)")
     def strike(s, nest):
-        """The spider walks to 33 tiles from the nearest spawner or worm, out of their reach, and lets its rockets fly: a free bench cleared 22 with 250."""
-        r, sp = s.r, s.sp; al = s.around(*nest); want = min(1200, 14 * len(al) + 100); s.tubes()
-        if s.rockets() < want:
-            crew(r, sp); sp.load({"rocket": min(want + 200, 1200, r.stock("rocket") + sp.trunk().get("rocket", 0))}, limit=6 * MIN); s.tubes()
+        """The spider walks to 33 tiles from the nearest spawner or worm, out of their reach, and lets its rockets fly: a free bench cleared 22 with 250.
+        Against a big nest it first sets up sixteen guns seven tiles behind itself: they take the biters, the rockets the nest."""
+        r, sp = s.r, s.sp; al = s.around(*nest); want = min(1000, 14 * len(al) + 100); s.tubes(); big = len(al) > 6; KIT = {"gun-turret": 16, "piercing-rounds-magazine": 160} if big else {}
+        t = sp.trunk()
+        if s.rockets() < want or any(t.get(k, 0) < n for k, n in KIT.items()):
+            crew(r, sp); sp.load({**{k: 2 * n for k, n in KIT.items() if r.stock(k) >= 2 * n}, "rocket": min(want + 200, 1000, r.stock("rocket") + t.get("rocket", 0))}, limit=4 * MIN); s.tubes()
         if s.rockets() < 100: r.say("no rockets for", nest); s.pause[nest] = r.tick + 15 * MIN; return False
-        r.say("strike at", nest, len(al), "spawners and worms, rockets", s.rockets(), "health", int(sp.hp())); sp.crew_in(); t0 = r.tick
-        while r.tick - t0 < 12 * MIN:
+        r.say("strike at", nest, len(al), "spawners and worms, rockets", s.rockets(), "health", int(sp.hp())); sp.crew_in(); t0 = r.tick; stand = None; n0 = len(al)
+        def near():
+            p = sp.at(); c = min(al, key=lambda q: (q[0] - p["x"]) ** 2 + (q[1] - p["y"]) ** 2); D = max(1, ((c[0] - p["x"]) ** 2 + (c[1] - p["y"]) ** 2) ** .5); return p, c, D
+        to = lambda p, c, D, k: r.lua(f"local v=game.surfaces.nauvis.find_entities_filtered{{type='spider-vehicle',force='player'}}[1] v.autopilot_destination=nil v.add_autopilot_destination{{{c[0] + (p['x'] - c[0]) / D * k},{c[1] + (p['y'] - c[1]) / D * k}}} rcon.print(1)")
+        while r.tick - t0 < 15 * MIN:
             al = s.around(*nest); hp = sp.hp()
             if not al or hp < 1200 or s.rockets() < 20: break
-            p = sp.at(); c = min(al, key=lambda q: (q[0] - p["x"]) ** 2 + (q[1] - p["y"]) ** 2); D = max(1, ((c[0] - p["x"]) ** 2 + (c[1] - p["y"]) ** 2) ** .5)
-            if D > 34.5: sp.r.lua(f"local v=game.surfaces.nauvis.find_entities_filtered{{type='spider-vehicle',force='player'}}[1] v.autopilot_destination=nil v.add_autopilot_destination{{{c[0] + (p['x'] - c[0]) / D * 32.5},{c[1] + (p['y'] - c[1]) / D * 32.5}}} rcon.print(1)")
-            s.tubes(); r.go(3 * SEC)
-        ok = not s.around(*nest); r.say("struck" if ok else "the nest STANDS", nest, "rockets", s.rockets(), "health", int(sp.hp()), "in", (r.tick - t0) // SEC, "s"); s.pause[nest] = r.tick + (0 if ok else 20 * MIN)
+            p, c, D = near(); s.tubes()
+            if big and not stand and D <= 48:
+                x, y = round(p["x"]), round(p["y"]); r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] v.autopilot_destination=nil rcon.print(1)")
+                stand = (x, y); r.lay(turrets(cluster(x, y - 3, 16, 4)), f"a stand at {x},{y}", check=False); r.wait(lambda: orders(r, x, y, 12) == 0, "", every=2 * SEC, limit=30 * SEC); continue
+            if D > (46 if big and not stand else 34.5): to(p, c, D, 45 if big and not stand else 32.5)
+            r.go(2 * SEC)
+        n1 = len(s.around(*nest)); ok = n1 == 0; r.say("struck" if ok else f"the nest stands, {n0} -> {n1}", nest, "rockets", s.rockets(), "health", int(sp.hp()), "in", (r.tick - t0) // SEC, "s"); s.pause[nest] = r.tick + (0 if ok else 20 * MIN)
+        if stand:
+            x, y = stand; r.lua(f"for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{type={{'entity-ghost','item-request-proxy'}},position={{{x},{y}}},radius=12}}) do e.destroy() end rcon.print(1)")
+            if sp.hp() >= 1000: r.decon(x - 6, y - 6, x + 6, y + 8, ["gun-turret"]); sp.walk((x, y)); r.go(20 * SEC); sp.crew_in()
         if sp.hp() < 1200: sp.flee(); sp.fled = False
         return ok
     def heal(s, full=2800, limit=8 * MIN):
@@ -57,7 +68,7 @@ class Guard:
             s.small(); f = [q for q in s.foes() if s.pause.get(q, 0) < s.r.tick]
             if not f or not s.heal(): break
             q = min(f, key=lambda q: min((q[0] - x) ** 2 + (q[1] - y) ** 2 for x, y in s.sites)); n += s.strike(q)
-            if s.pause.get(q, 0) > s.r.tick: s.pause[q] = s.r.tick + 3 * MIN
+            if s.pause.get(q, 0) > s.r.tick: s.pause.update({b: s.r.tick + 3 * MIN for b in f if abs(b[0] - q[0]) < 40 and abs(b[1] - q[1]) < 40})
         s.sp.crew_in(); s.sp.walk((14, 4)); s.busy = False; s.r.say("hunt over:", n, "nests struck,", len(s.foes()), "spawners left in reach, rockets", s.shots()); return n
     posts = None
     def home(s):
