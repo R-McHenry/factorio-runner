@@ -97,8 +97,8 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste fast-inserter @18,29 N ghosts
   at +1m
   paste fast-inserter @18,29 N ghosts
-  paste out/mk_steel-chest_3.fkp @0,0 ghosts
-  when have steel-chest >= 3
+  paste out/mk_steel-chest_6.fkp @0,0 ghosts
+  at +3m
   when built a
   p: paste out/pad.fkp @0,0 ghosts force
   save s08a
