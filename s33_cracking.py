@@ -80,3 +80,25 @@ def jack_modules():
     n = lua("local n=0 for _,e in pairs(S.find_entities_filtered{name='pumpjack',area={{150,220},{210,260}}}) do local i=e.get_inventory(defines.inventory.mining_drill_modules) for k=1,#i do if not i[k].valid_for_read then S.create_entity{name='item-request-proxy',position=e.position,force=F,target=e,modules={{id={name='speed-module'},items={in_inventory={{inventory=defines.inventory.mining_drill_modules,stack=0,count=1},{inventory=defines.inventory.mining_drill_modules,stack=1,count=1}}}}}} n=n+1 break end end end P(n)")
     go((172, 236)); run(500); go((186, 234)); run(500)
     return n, jl("R={} for _,e in pairs(S.find_entities_filtered{name='pumpjack',area={{150,220},{210,260}}}) do R[#R+1]=e.get_inventory(defines.inventory.mining_drill_modules).get_item_count() end")
+def better(recipe_, n, box=(165, -60, 262, 25)):
+    """n of the plain machines on a recipe go up to assembling machine 2 (the upgrade planner's order)"""
+    return lua(f"local n=0 for _,e in pairs(S.find_entities_filtered{{name='assembling-machine-1',area={{{{{box[0]},{box[1]}}},{{{box[2]},{box[3]}}}}}}}) do local r=e.get_recipe() if n<{n} and r and r.name=='{recipe_}' and e.order_upgrade{{target='assembling-machine-2',force=F}} then n=n+1 end end P('up',n)")
+def second_water():
+    """a second offshore pump with its own pipe, nine tiles west of the first: either one alone feeds all boilers"""
+    p = Plan("second water"); p.add("offshore-pump", 396, -221, N); dive(p, 396, -220, 396, -210); dive(p, 396, -209, 396, -204)
+    for x in range(396, 400): p.add("pipe", x, -203)
+    return p
+KINDS = {"space-science-pack": ["speed-module-2", "productivity-module-2", "planet-discovery-gleba"],
+         "military-science-pack": ["laser-shooting-speed-2", "laser-weapons-damage-2", "weapon-shooting-speed-5"],
+         "production-science-pack": ["braking-force-3", "effect-transmission", "steel-plate-productivity", "automation-3", "logistics-3"],
+         "utility-science-pack": ["worker-robots-speed-4"]}
+def juggle():
+    """red, green and blue are plentiful, the other packs are not: research goes to whichever of those has piled up most"""
+    q = "{"+",".join(f"'{k}'" for k in KINDS)+"}"
+    have = jl(f"R={{}} for _,k in pairs({q}) do local n=0 for _,w in pairs(F.logistic_networks.nauvis) do n=n+math.max(0,w.get_item_count(k)) end for _,e in pairs(S.find_entities_filtered{{name='lab'}}) do n=n+e.get_inventory(2).get_item_count(k) end R[k]=n end R.now=F.current_research and F.current_research.name or ''")
+    now = have.pop("now"); cur = [k for k, v in KINDS.items() if now in v]
+    if cur and have[cur[0]] > 45: return
+    for k in sorted(have, key=lambda k: -have[k]):
+        r = lua("local q={} for _,n in pairs{"+",".join(f"'{t}'" for t in KINDS[k])+"} do if not F.technologies[n].researched then q[#q+1]=n end end if #q>0 then F.research_queue=q end P(#q>0 and q[1] or 'none')")
+        if r != "none": print("  research", r, have); return
+def round34(): round33(); juggle()
