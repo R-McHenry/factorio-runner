@@ -37,5 +37,23 @@ def power8():
 def links8():
     p = Plan("far west links"); big(p, [(-48, 52)])
     poles(p, [(-47, 45), (-48, 38), (-314, 167), (-320, 168), (-332, 185), (-332, 193), (-332, 201), (-332, 209), (-428, 217), (-428, 225)]); return p
+def cu_east():
+    """the east half of the copper smelter"""
+    p = smelt_pair(CU_IN, CU_OUT, "copper-ore", ("w", "e"), "copper smelter")
+    for e in p.ents:
+        if e["name"] == "wooden-chest": e["name"] = "iron-chest"
+    # what stands already is left out
+    H = jl("R={} for _,e in pairs(S.find_entities_filtered{area={{150,70},{205,130}},force=F}) do R[#R+1]=e.position.x..','..e.position.y end"); H = set(H)
+    p.ents = [e for e in p.ents if "%g,%g" % (e["position"]["x"], e["position"]["y"]) not in H]
+    return p
+def quick_unload(st, wests=(True,)):
+    for w in wests:
+        q = Plat(st, w)
+        for t in W1+W2: x, y = q.at(1, t); fk("upgrade", f"@{x},{y}", "inserter", "fast-inserter")
+def trains8():
+    p = Plan("trains 8")
+    train(p, CU_FAR, "copper-ore", "Cu mine", "Cu smelter", cond=cond_load(0), group="Copper ore")
+    for q in p.sched: q["schedule"]["records"][1]["wait_conditions"] = UN
+    return p
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)

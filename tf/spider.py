@@ -16,10 +16,15 @@ def go(*pts, maxmin=4):
         if p[2] == 0: return p
     print("  spider still walking", p); return p
 def near(r=20): return int(lua(SP + f"P(S.count_entities_filtered{{name='entity-ghost',position=s.position,radius={r}}}+S.count_entities_filtered{{to_be_deconstructed=true,position=s.position,radius={r}}})"))
+def wait_robots(maxsec=30):
+    """the spider does not walk off while its robots are in the air"""
+    for i in range(maxsec//2):
+        if int(lua(SP + "local r=0 for _,c in pairs(S.find_entities_filtered{name='construction-robot',position=s.position,radius=45}) do if c.logistic_network and c.logistic_network.cells[1] and c.logistic_network.cells[1].owner==s then r=r+1 end end P(r)")) == 0: break
+        run(120)
 def build(*pts, stay=90, r=19):
     """at each point stays until no ghost is left within r tiles, or `stay` seconds"""
     for pt in pts:
-        go(pt); t = 0; last = None
+        wait_robots(); go(pt); t = 0; last = None
         while t < stay:
             n = near(r)
             if n == 0: break
@@ -54,3 +59,12 @@ def job(box, pts, rounds=3, stay=60, home=(20, 3), maxmin=6):
         if lack and all(lack.get(k, 0) >= v for k, v in b.items()): print("  nothing to be had"); break
         build(*pts, stay=stay)
     left = wants(box); print(f"  [{tick()/3600:.1f}m] job {box}: left {left}"); return left
+
+def gather():
+    """robots left behind run flat and crawl after the spider: it walks to them and waits till they are aboard"""
+    q = "R={} for _,e in pairs(S.find_entities_filtered{name='construction-robot'}) do if e.energy<1000 then R[#R+1]={e.position.x,e.position.y} end end"
+    for k in range(4):
+        L = jl(q) or []
+        if not L: break
+        x, y = L[0]; go((x, y)); run(600)
+    print("  robots aboard:", trunk().get("construction-robot", 0))
