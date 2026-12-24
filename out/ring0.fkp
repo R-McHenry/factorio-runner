@@ -1,0 +1,91 @@
+fkp 3 ring0
+inst g0 module origin -22,-42 rot 0 box -1,-1,0,0
+inst g0/m literal origin -22,-42 rot 0
+inst g1 module origin 26,54 rot 0 box -1,-1,0,0
+inst g1/m literal origin 26,54 rot 0
+inst g2 module origin 62,62 rot 0 box -1,-1,0,0
+inst g2/m literal origin 62,62 rot 0
+inst g3 module origin -66,-14 rot 0 box -1,-1,0,0
+inst g3/m literal origin -66,-14 rot 0
+inst g4 module origin 66,38 rot 0 box -1,-1,0,0
+inst g4/m literal origin 66,38 rot 0
+inst g5 module origin -74,2 rot 0 box -1,-1,0,0
+inst g5/m literal origin -74,2 rot 0
+inst g6 module origin -66,74 rot 0 box -1,-1,0,0
+inst g6/m literal origin -66,74 rot 0
+inst g7 module origin 74,30 rot 0 box -1,-1,0,0
+inst g7/m literal origin 74,30 rot 0
+inst g8 module origin 74,46 rot 0 box -1,-1,0,0
+inst g8/m literal origin 74,46 rot 0
+inst g9 module origin -78,54 rot 0 box -1,-1,0,0
+inst g9/m literal origin -78,54 rot 0
+inst g10 module origin 58,-82 rot 0 box -1,-1,0,0
+inst g10/m literal origin 58,-82 rot 0
+inst g11 module origin -86,34 rot 0 box -1,-1,0,0
+inst g11/m literal origin -86,34 rot 0
+inst g12 module origin -86,46 rot 0 box -1,-1,0,0
+inst g12/m literal origin -86,46 rot 0
+inst g13 module origin -86,74 rot 0 box -1,-1,0,0
+inst g13/m literal origin -86,74 rot 0
+inst g14 module origin 62,86 rot 0 box -1,-1,0,0
+inst g14/m literal origin 62,86 rot 0
+inst g15 module origin 86,-34 rot 0 box -1,-1,0,0
+inst g15/m literal origin 86,-34 rot 0
+inst g16 module origin 86,2 rot 0 box -1,-1,0,0
+inst g16/m literal origin 86,2 rot 0
+inst g17 module origin 86,14 rot 0 box -1,-1,0,0
+inst g17/m literal origin 86,14 rot 0
+inst g18 module origin 86,30 rot 0 box -1,-1,0,0
+inst g18/m literal origin 86,30 rot 0
+inst g19 module origin 86,42 rot 0 box -1,-1,0,0
+inst g19/m literal origin 86,42 rot 0
+inst g20 module origin 14,90 rot 0 box -1,-1,0,0
+inst g20/m literal origin 14,90 rot 0
+inst g21 module origin 26,90 rot 0 box -1,-1,0,0
+inst g21/m literal origin 26,90 rot 0
+inst g22 module origin -94,62 rot 0 box -1,-1,0,0
+inst g22/m literal origin -94,62 rot 0
+inst g23 module origin 2,94 rot 0 box -1,-1,0,0
+inst g23/m literal origin 2,94 rot 0
+inst g24 module origin -102,102 rot 0 box -1,-1,0,0
+inst g24/m literal origin -102,102 rot 0
+inst g25 module origin -90,102 rot 0 box -1,-1,0,0
+inst g25/m literal origin -90,102 rot 0
+inst g26 module origin 22,-102 rot 0 box -1,-1,0,0
+inst g26/m literal origin 22,-102 rot 0
+inst g27 module origin -106,62 rot 0 box -1,-1,0,0
+inst g27/m literal origin -106,62 rot 0
+inst g28 module origin 106,-26 rot 0 box -1,-1,0,0
+inst g28/m literal origin 106,-26 rot 0
+inst g29 module origin -82,110 rot 0 box -1,-1,0,0
+inst g29/m literal origin -82,110 rot 0
+e g0/m/m gun-turret -22,-42
+e g1/m/m gun-turret 26,54
+e g2/m/m gun-turret 62,62
+e g3/m/m gun-turret -66,-14
+e g4/m/m gun-turret 66,38
+e g5/m/m gun-turret -74,2
+e g6/m/m gun-turret -66,74
+e g7/m/m gun-turret 74,30
+e g8/m/m gun-turret 74,46
+e g9/m/m gun-turret -78,54
+e g10/m/m gun-turret 58,-82
+e g11/m/m gun-turret -86,34
+e g12/m/m gun-turret -86,46
+e g13/m/m gun-turret -86,74
+e g14/m/m gun-turret 62,86
+e g15/m/m gun-turret 86,-34
+e g16/m/m gun-turret 86,2
+e g17/m/m gun-turret 86,14
+e g18/m/m gun-turret 86,30
+e g19/m/m gun-turret 86,42
+e g20/m/m gun-turret 14,90
+e g21/m/m gun-turret 26,90
+e g22/m/m gun-turret -94,62
+e g23/m/m gun-turret 2,94
+e g24/m/m gun-turret -102,102
+e g25/m/m gun-turret -90,102
+e g26/m/m gun-turret 22,-102
+e g27/m/m gun-turret -106,62
+e g28/m/m gun-turret 106,-26
+e g29/m/m gun-turret -82,110

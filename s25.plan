@@ -1,0 +1,207 @@
+# the crew first, the ring in thirds, the landing's load, and the ship away
+from s22r
+on f0 repeat 5m when time >= 6m do carry coal 11 in @43,46 --name burner-mining-drill
+on f1 repeat 5m when time >= 6m do carry coal 11 in @45,50 --name burner-mining-drill
+on f2 repeat 5m when time >= 6m do carry coal 11 in @-13,72 --name burner-mining-drill
+on f3 repeat 5m when time >= 6m do carry coal 11 in @-10,72 --name burner-mining-drill
+on f4 repeat 5m when time >= 6m do carry coal 11 in @-7,72 --name burner-mining-drill
+on f5 repeat 5m when time >= 6m do carry coal 11 in @-9,68 --name burner-mining-drill
+on f6 repeat 5m when time >= 6m do carry coal 11 in @-6,68 --name burner-mining-drill
+on f7 repeat 5m when time >= 6m do carry coal 11 in @-41,32 --name burner-mining-drill
+on f8 repeat 5m when time >= 6m do carry coal 11 in @-44,32 --name burner-mining-drill
+on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining-drill
+on study repeat 6m when time >= 6m do research logistics logistic-science-pack steel-processing automation-2 electric-energy-distribution-1 engine fluid-handling oil-gathering advanced-material-processing gun-turret plastics sulfur-processing advanced-circuit chemical-science-pack stone-wall military explosives space-platform-thruster planet-discovery-vulcanus logistic-system weapon-shooting-speed-1 weapon-shooting-speed-2 fast-inserter flammables battery concrete research-speed-1 advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel advanced-material-processing-2 rocket-silo research-speed-2 mining-productivity-1 solar-energy modules speed-module worker-robots-speed-2 military-2 military-science-pack logistics-2 bulk-inserter research-speed-3 productivity-module mining-productivity-2 electric-energy-accumulators uranium-mining utility-science-pack landfill inserter-capacity-bonus-1 electric-energy-distribution-2 radar laser
+
+on spent repeat 15m when time >= 5h do carry depleted-uranium-fuel-cell 50 out @-12,-14 --name nuclear-reactor --inventory burnt_result
+on crew repeat 5m when have construction-robot >= 5 do carry construction-robot 5 in @8,8 --name roboport
+on ironb repeat 6m when have iron-plate >= 300 do carry iron-plate 50 in @0,33 --name assembling-machine-1
+on ironc repeat 6m when have iron-plate >= 300 do carry iron-plate 50 in @3,36 --name assembling-machine-1
+on irond repeat 20m when have iron-plate >= 300 do carry iron-plate 50 in @0,39 --name assembling-machine-1
+on irone repeat 20m when have iron-plate >= 300 do carry iron-plate 50 in @-3,36 --name assembling-machine-1
+on white repeat 10m when have space-science-pack >= 20 do game --file lua/first.lua space-platform-thruster logistic-system planet-discovery-vulcanus
+on cabl0 repeat 1m when have copper-cable >= 2500 do carry copper-cable 200 in @-48,19 --name assembling-machine-2
+on cabl1 repeat 1m when have copper-cable >= 2500 do carry copper-cable 200 in @-39,2 --name assembling-machine-2
+on cabl2 repeat 1m when have copper-cable >= 2500 do carry copper-cable 200 in @-18,21 --name assembling-machine-2
+on cabl3 repeat 1m when have copper-cable >= 2500 do carry copper-cable 200 in @23,-70 --name assembling-machine-2
+on silo1 repeat 3m when have low-density-structure >= 150 do carry low-density-structure 60 in @40,-81 --name rocket-silo
+on silo2 repeat 3m when have processing-unit >= 120 do carry processing-unit 60 in @40,-81 --name rocket-silo
+on silo3 repeat 3m when have rocket-fuel >= 150 do carry rocket-fuel 60 in @40,-81 --name rocket-silo
+on bat1 repeat 3m when have iron-plate >= 200 do carry iron-plate 20 in @-10,-73 --name chemical-plant
+on bat2 repeat 3m when time >= 10h do carry copper-plate 20 in @-10,-73 --name chemical-plant
+on bat3 repeat 2m when time >= 10h do carry battery 20 out @-10,-73 --name chemical-plant
+on conc1 repeat 6m when time >= 7h55m do carry iron-ore 20 in @-4,-68 --name assembling-machine-2
+on conc2 repeat 6m when time >= 7h55m do carry stone-brick 100 in @-4,-68 --name assembling-machine-2
+on sh_f10 repeat 2m when have iron-plate >= 200 do carry iron-plate 66 in @58,12 --name assembling-machine-2
+on sh_f11 repeat 2m when time >= 11h do carry copper-cable 200 in @58,12 --name assembling-machine-2
+on sh_f1o repeat 2m when time >= 11h do carry electronic-circuit 100 out @58,12 --name assembling-machine-2
+on sh_f20 repeat 3m when time >= 11h do carry steel-plate 8 in @62,12 --name assembling-machine-2
+on sh_f21 repeat 3m when time >= 11h do carry battery 16 in @62,12 --name assembling-machine-2
+on sh_f22 repeat 3m when time >= 11h do carry electronic-circuit 24 in @62,12 --name assembling-machine-2
+on sh_f23 repeat 3m when time >= 11h do carry electric-engine-unit 8 in @62,12 --name assembling-machine-2
+on sh_f2o repeat 3m when time >= 11h do carry flying-robot-frame 8 out @62,12 --name assembling-machine-2
+on sh_f30 repeat 3m when time >= 11h do carry steel-plate 8 in @62,9 --name assembling-machine-2
+on sh_f31 repeat 3m when time >= 11h do carry battery 16 in @62,9 --name assembling-machine-2
+on sh_f32 repeat 3m when time >= 11h do carry electronic-circuit 24 in @62,9 --name assembling-machine-2
+on sh_f33 repeat 3m when time >= 11h do carry electric-engine-unit 8 in @62,9 --name assembling-machine-2
+on sh_f3o repeat 3m when time >= 11h do carry flying-robot-frame 8 out @62,9 --name assembling-machine-2
+on sh_g20 repeat 2m when time >= 11h do carry flying-robot-frame 8 in @58,5 --name assembling-machine-2
+on sh_g21 repeat 2m when time >= 11h do carry electronic-circuit 16 in @58,5 --name assembling-machine-2
+on sh_g2o repeat 2m when time >= 11h do carry construction-robot 8 out @58,5 --name assembling-machine-2
+on sh_pi0 repeat 3m when have iron-plate >= 800 do carry iron-plate 100 in @58,16 --name assembling-machine-2
+on sh_pio repeat 3m when time >= 11h do carry iron-gear-wheel 50 out @58,16 --name assembling-machine-2
+on sh_g10 repeat 3m when time >= 11h do carry coal 50 in @62,16 --name assembling-machine-2
+on sh_g11 repeat 3m when have iron-plate >= 800 do carry iron-plate 25 in @62,16 --name assembling-machine-2
+on sh_g1o repeat 3m when time >= 11h do carry grenade 10 out @62,16 --name assembling-machine-2
+on sh_m10 repeat 3m when time >= 11h do carry grenade 10 in @58,9 --name assembling-machine-2
+on sh_m11 repeat 3m when time >= 11h do carry stone-wall 20 in @58,9 --name assembling-machine-2
+on sh_m12 repeat 3m when time >= 11h do carry piercing-rounds-magazine 10 in @58,9 --name assembling-machine-2
+on sh_m1o repeat 3m when time >= 11h do carry military-science-pack 20 out @58,9 --name assembling-machine-2
+on lab0 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @8,-51 --name lab
+on lab1 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @11,-51 --name lab
+on lab2 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @14,-51 --name lab
+on lab3 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @17,-51 --name lab
+on lab4 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @20,-51 --name lab
+on lab5 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @23,-51 --name lab
+on lab6 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @26,-51 --name lab
+on lab7 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @29,-51 --name lab
+on lab8 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @4,-21 --name lab
+on lab9 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @7,-21 --name lab
+on lab10 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @10,-21 --name lab
+on lab11 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @13,-21 --name lab
+on lab12 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @16,-21 --name lab
+on lab13 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @19,-21 --name lab
+on lab14 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @22,-21 --name lab
+on lab15 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @25,-21 --name lab
+on arm0 repeat 25m when have piercing-rounds-magazine >= 200 do game --file ../spine/lua/arm.lua -110,-60,-1,112 piercing-rounds-magazine=30
+on arm1 repeat 25m when have piercing-rounds-magazine >= 200 do game --file ../spine/lua/arm.lua 0,-240,60,-60 piercing-rounds-magazine=30
+on arm2 repeat 25m when have piercing-rounds-magazine >= 200 do game --file ../spine/lua/arm.lua 0,40,150,115 piercing-rounds-magazine=30
+on arm3 repeat 25m when have piercing-rounds-magazine >= 200 do game --file ../spine/lua/arm.lua 60,-125,330,45 piercing-rounds-magazine=30
+on arm4 repeat 25m when have piercing-rounds-magazine >= 200 do game --file ../spine/lua/arm.lua -60,-112,-1,-61 piercing-rounds-magazine=30
+game --file lua/limit.lua 0 35 transport-belt 2000
+game --file lua/limit.lua 24 43 underground-belt 300
+game --file lua/limit.lua 24 41 splitter 50
+game --file lua/limit.lua 1 36 inserter 300
+game --file lua/limit.lua -24 2 pipe 300
+game --file lua/limit.lua -23 3 pipe-to-ground 150
+game --file lua/limit.lua -25 3 long-handed-inserter 100
+game --file lua/limit.lua 0 37 assembling-machine-1 40
+game --file lua/limit.lua -1 36 electric-mining-drill 40
+game --file lua/limit.lua 23 42 stone-furnace 48
+game --file lua/limit.lua -26 -9 assembling-machine-2 50
+game --file lua/limit.lua 17 -69 processing-unit 60
+game --file lua/limit.lua -48 -12 electric-engine-unit 400
+game --file lua/limit.lua 30 -59 rocket-fuel 200
+game --file lua/limit.lua 31 -58 low-density-structure 200
+game --file lua/limit.lua 0 -61 concrete 1500
+game --file lua/limit.lua 33 -51 advanced-circuit 300
+recipe @58,12 assembling-machine-2 electronic-circuit
+recipe @62,12 assembling-machine-2 flying-robot-frame
+recipe @58,16 assembling-machine-2 iron-gear-wheel
+recipe @62,16 assembling-machine-2 grenade
+recipe @58,5 assembling-machine-2 construction-robot
+recipe @62,5 assembling-machine-2 stone-wall
+recipe @58,9 assembling-machine-2 military-science-pack
+recipe @62,9 assembling-machine-2 flying-robot-frame
+[ at +1m
+  game --file lua/lists.lua name=meatball refined-concrete=20 roboport=2 construction-robot=15 lubricant-barrel=2 storage-chest=1 solar-panel=10
+  game --file lua/queue.lua physical-projectile-damage-4 weapon-shooting-speed-4 logistic-system military-3 production-science-pack
+]
+[ at +2m
+  recipe @62,9 assembling-machine-2 barrel
+  carry steel-plate 4 in @62,9 --name assembling-machine-2
+  at +2m
+  carry barrel 4 out @62,9 --name assembling-machine-2
+  when have barrel >= 2
+  recipe @62,9 assembling-machine-2 flying-robot-frame
+  recipe @-18,-28 assembling-machine-2 lubricant-barrel
+  carry barrel 4 in @-18,-28 --name assembling-machine-2
+  at +8m
+  recipe @-18,-28 assembling-machine-2 electric-engine-unit
+]
+[ decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 storage-chest
+  at +90s
+  h1: paste inserter @25,3 W ghosts
+  when built h1
+  request @24,3 requester-chest steel-chest=4 electronic-circuit=12 advanced-circuit=4
+  game --file lua/limit.lua 29 3 storage-chest 4
+  when made storage-chest >= 4
+  warn "b1: 4 storage-chest"
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 flying-robot-frame
+  at +90s
+  h2: paste inserter @25,3 W ghosts
+  when built h2
+  request @24,3 requester-chest steel-plate=10 battery=20 electronic-circuit=30 electric-engine-unit=10
+  game --file lua/limit.lua 29 3 flying-robot-frame 400
+  when made flying-robot-frame >= 400
+  warn "b1: 400 flying-robot-frame"
+]
+[ decon 26,9,26,9
+  recipe @26,11 assembling-machine-1 roboport
+  at +90s
+  h3: paste inserter @26,9 N ghosts
+  when built h3
+  request @26,8 requester-chest steel-plate=45 iron-gear-wheel=45 advanced-circuit=45
+  game --file lua/limit.lua 26 13 roboport 20
+  when made roboport >= 20
+  warn "b2: 20 roboport"
+  decon 26,9,26,9
+  recipe @26,11 assembling-machine-1 solar-panel
+  at +90s
+  h4: paste inserter @26,9 N ghosts
+  when built h4
+  request @26,8 requester-chest copper-plate=50 steel-plate=50 electronic-circuit=150
+  game --file lua/limit.lua 26 13 solar-panel 200
+  when made solar-panel >= 200
+  warn "b2: 200 solar-panel"
+]
+[ decon 30,20,30,20
+  recipe @28,20 assembling-machine-1 solar-panel
+  at +90s
+  h5: paste inserter @30,20 E ghosts
+  when built h5
+  request @31,20 requester-chest copper-plate=50 steel-plate=50 electronic-circuit=150
+  game --file lua/limit.lua 26 20 solar-panel 200
+  when made solar-panel >= 200
+  warn "b3: 200 solar-panel"
+]
+[ decon 25,26,25,26
+  recipe @27,26 assembling-machine-1 solar-panel
+  at +90s
+  h6: paste inserter @25,26 W ghosts
+  when built h6
+  request @24,26 requester-chest copper-plate=50 steel-plate=50 electronic-circuit=150
+  game --file lua/limit.lua 29 26 solar-panel 60
+  when made solar-panel >= 60
+  warn "b4: 60 solar-panel"
+]
+[ decon 29,31,29,31
+  recipe @27,31 assembling-machine-1 copper-cable
+  at +90s
+  h7: paste inserter @29,31 E ghosts
+  when built h7
+  request @30,31 requester-chest copper-plate=200
+  game --file lua/limit.lua 25 31 copper-cable 1500
+]
+[ carry speed-module 2 in @6,-10 --name pumpjack
+  carry speed-module 2 in @11,-10 --name pumpjack
+  carry speed-module 2 in @16,-10 --name pumpjack
+]
+[ at +15m
+  paste out/ring0.fkp @0,0 ghosts force
+  at +40m
+  paste out/ring1.fkp @0,0 ghosts force
+  at +40m
+  paste out/ring2.fkp @0,0 ghosts force
+]
+on robs repeat 5m when have logistic-robot >= 5 do carry logistic-robot 5 in @8,8 --name roboport
+[ at +30m
+  save s25a
+  at +30m
+  save s25b
+  at +60m
+  save s25c
+  at +60m
+  save s25d ]
+end +181m

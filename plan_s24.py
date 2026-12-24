@@ -7,7 +7,7 @@ FR = S(steel_plate=10, battery=20, electronic_circuit=30, electric_engine_unit=1
 if __name__ == "__main__": open("s24.plan", "w").write(f"""# the landing's load; more ports, robots and panels
 from s23y
 {standing()}{shop.rules()}{guns()}{LIM}{SHELF}[ at +1m
-  game --file lua/lists.lua name=meatball roboport=2 cargo-landing-pad=1 solar-panel=24 storage-chest=2 construction-robot=40 logistic-robot=20 refined-concrete=20 lubricant-barrel=2 steel-plate=200 electronic-circuit=100 advanced-circuit=20 electric-engine-unit=20 gun-turret=10 spidertron=1 medium-electric-pole=16 steel-chest=2 assembling-machine-2=4 pumpjack=1 pipe=60 pipe-to-ground=10 inserter=6 electric-mining-drill=2
+  game --file lua/lists.lua name=meatball roboport=2 cargo-landing-pad=1 solar-panel=20 storage-chest=2 construction-robot=25 logistic-robot=15 refined-concrete=20 lubricant-barrel=2 steel-plate=200 electronic-circuit=100 advanced-circuit=20 electric-engine-unit=20 gun-turret=10 spidertron=1 medium-electric-pole=16 steel-chest=2 assembling-machine-2=4 pumpjack=1 pipe=60 pipe-to-ground=10 inserter=6 electric-mining-drill=2
 ]
 recipe @62,12 assembling-machine-2 flying-robot-frame
 recipe @62,9 assembling-machine-2 flying-robot-frame
