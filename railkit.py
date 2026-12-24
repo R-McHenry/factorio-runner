@@ -135,7 +135,7 @@ def tee(s, x, y, h=4):
     return dict(on=on, back=west, branch=b, in_far=(*P(30, -4), (h + 8) % 16), in_branch=(*P(17, 13), (h - 4) % 16))
 
 # ---- stations: everything stands on the outer (right-hand) side of an outermost stopping track
-LOAD, DEPOT = "Load", "Depot"
+LOAD, DEPOT, FUEL = "Load", "Depot", "Fuel"
 def drop_name(item): return f"Drop [item={item}]"
 STACK = {"iron-ore": 50, "copper-ore": 50, "coal": 50, "stone": 50, "iron-plate": 100, "copper-plate": 100, "steel-plate": 100}
 def trainload(item): return STACK.get(item, 100) * 40 * (CARS - 1)
@@ -184,8 +184,17 @@ def station(s, nose, item, kind, hand="fast-inserter", belt_hand="inserter", che
     poles = [s.put(p[0], p[1], p[2], 0, **s.e.pop(p)) for p in poles]
     for a, b in zip(poles, poles[1:]): s.wires.append((a, COPPER, b, COPPER))
     ends = []
-    cells = [7.5 + i for i in range(7 * (CARS - 1) - 1)]
-    for a in (reversed(cells) if belt_dir == 0 else cells): F.put(belt, a, 4.5, belt_dir); ends.append(F.at(a, 4.5))
+    if kind == "drop" and CARS == 3:
+        # hands fill only the far lane, so each wagon has its own belt and the two meet head on from both sides: a full belt of two lanes
+        for a in range(6): F.put(belt, 7.5 + a, 4.5, 8); F.put(belt, 14.5 + a, 4.5, 8)
+        F.put(belt, 13.5, 4.5, 4)
+        for a in range(7): F.put(belt, 13.5 + a, 5.5, 8)
+        F.put(belt, 20.5, 5.5, 4); F.put(belt, 20.5, 6.5, 8); F.put(belt, 21.5, 6.5, 12)
+        F.put(belt, 20.5, 4.5, 8); F.put(belt, 21.5, 4.5, 4); F.put(belt, 21.5, 5.5, 8)
+        ends = [F.at(7.5, 4.5), F.at(21.5, 5.5)]
+    else:
+        cells = [7.5 + i for i in range(7 * (CARS - 1) - 1)]
+        for a in (reversed(cells) if belt_dir == 0 else cells): F.put(belt, a, 4.5, belt_dir); ends.append(F.at(a, 4.5))
     W = s.wires
     for a, b in zip(s_chests, s_chests[1:]): W.append((a, GREEN, b, GREEN))
     # the cabinet beside the locomotive: combinators in a row at 4..5 to the right, the radar behind them
@@ -211,6 +220,13 @@ def station(s, nose, item, kind, hand="fast-inserter", belt_hand="inserter", che
         r = F.put("radar", 1.5, 8.5); r = s.put("radar", r[1], r[2], 0, **s.e.pop(r)); W.append((r, RED, count, OUT_RED))
     return ends[0], ends[-1]
 
+def fuel_stop(s, nose, hand="fast-inserter", belt="transport-belt", pole="medium-electric-pole"):
+    """A stop with hands that put coal off a belt at 2.5 to the right into the locomotive. The belt comes from behind (a = 8) and ends at a = 3."""
+    F = Frame(s, nose); Turtle(s, *nose).stop(FUEL, manual_trains_limit=1)
+    F.put(hand, 4.5, 1.5, 4); F.put(hand, 3.5, 1.5, 4)
+    for a in range(5): F.put(belt, 7.5 - a, 2.5, 0)
+    p = F.put(pole, 5.5, 1.5); return s.put(p[0], p[1], p[2], 0, **s.e.pop(p)), F.at(7.5, 2.5)
+
 # ---- the one schedule every cargo train has
 PARAM = "signal-item-parameter"
 def cargo_schedule(group="Cargo"):
@@ -218,7 +234,9 @@ def cargo_schedule(group="Cargo"):
         {"station": LOAD, "wait_conditions": [{"compare_type": "or", "type": "full"}]},
         {"station": DEPOT, "wait_conditions": [{"compare_type": "or", "type": "inactivity", "ticks": 120}]}],
         "interrupts": [{"name": "Deliver", "conditions": [{"compare_type": "or", "type": "item_count", "condition": {"first_signal": sig(PARAM), "comparator": ">", "constant": 0}}],
-                        "targets": [{"station": f"Drop [virtual-signal={PARAM}]", "wait_conditions": [{"compare_type": "or", "type": "empty"}]}], "inside_interrupt": False}]}
+                        "targets": [{"station": f"Drop [virtual-signal={PARAM}]", "wait_conditions": [{"compare_type": "or", "type": "empty"}]}], "inside_interrupt": False},
+                       {"name": "Refuel", "conditions": [{"compare_type": "or", "type": "fuel_item_count_any", "condition": {"first_signal": sig("coal"), "comparator": "<", "constant": 25}}],
+                        "targets": [{"station": FUEL, "wait_conditions": [{"compare_type": "or", "type": "fuel_item_count_all", "condition": {"first_signal": sig("coal"), "comparator": ">", "constant": 80}}]}], "inside_interrupt": False}]}
 
 def train(s, nose, schedule=None, fuel="coal", fuel_n=20):
     """A train standing with its nose at the rail end, given as (x, y, h). Rolling stock centres are 7 apart."""

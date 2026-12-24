@@ -28,6 +28,11 @@ class Sheet2(Sheet):
     def _one(s, name, x, y, d):
         for q in (0, 4, 8, 12): s.e.pop((name, x + .5, y + .5, q), None)
         s.tile(name, x, y, d)
+    def splitter(s, x, y, d, name="splitter"):
+        """A splitter in place of whatever belts of this sheet lie under it."""
+        for q in ([(x, y), (x + 1, y)] if d in (0, 8) else [(x, y), (x, y + 1)]):
+            for w in (0, 4, 8, 12): s.e.pop(("transport-belt", q[0] + .5, q[1] + .5, w), None)
+        return s.tile(name, x, y, d)
     def wire(s, a, b, c=5): s.wires.append((a, c, b, c))
     def chain(s, name, pts, link=None):
         """Poles at tiles, each wired to the one before."""
@@ -108,7 +113,7 @@ def _recipes():
 # ---- benches: an assembler between a requester and a provider chest; the plan sets its recipe
 class Benches:
     """Bench i stands at a 7 by 3 plot. Its out-hand works only while the network holds less than the target."""
-    def __init__(s, r, plots): s.r, s.plots = r, plots; s.job = {}
+    def __init__(s, r, plots): s.r, s.plots = r, plots; s.job = {}; s.quiet = False
     def sheet(s, i, machine="assembling-machine-1"):
         x, y = s.plots[i]; S = Sheet2()
         S.tile("requester-chest", x, y + 1); S.tile("inserter", x + 1, y + 1, 12); S.tile(machine, x + 2, y)
@@ -124,7 +129,8 @@ if not (m and q and h and o and pv) then rcon.print('bench {i} is not whole') re
 local old=m.get_recipe() and m.get_recipe().name
 if old~='{item}' then
  for _,i in pairs(m.set_recipe('{item}') or {{}}) do pv.insert(i) end
- if old then h.order_deconstruction('player') S.create_entity{{name='entity-ghost',inner_name='inserter',position=h.position,direction=12,force='player'}} end
+ local bad=h.held_stack.valid_for_read and not ({{{','.join(f"['{a}']=1" for a in ing)}}})[h.held_stack.name]
+ if bad then h.order_deconstruction('player') S.create_entity{{name='entity-ghost',inner_name='fast-inserter',position=h.position,direction=12,force='player'}} end
 end
 local sp=m.crafting_speed local p=q.get_requester_point() p.trash_not_requested=true
 while p.sections_count>0 do p.remove_section(1) end local sec=p.add_section()
@@ -132,7 +138,9 @@ local n=math.min({cap},math.max(1,math.ceil({secs}*sp/{t})))
 {''.join(f"sec.set_slot({k + 1},{{value={{type='item',name='{a}',quality='normal',comparator='='}},min=math.min({b}*n,2000)}}) " for k, (a, b) in enumerate(ing.items()))}
 local c=o.get_or_create_control_behavior() c.connect_to_logistic_network=true c.logistic_condition={{first_signal={{type='item',name='{item}'}},comparator='<',constant={target}}}
 rcon.print('bench {i}: '..(old or 'nothing')..' -> {item}, up to {target}')"""
-        s.job[i] = (item, target); r.say(r.lua(code))
+        a = r.lua(code)
+        if 'not whole' in a: s.job.pop(i, None)                 # its new hand is still on the way: the next look tries again
+        else: s.job[i] = (item, target); r.say(a)
 
 class Quads(Benches):
     """Four machines round one requester (parts.quad), by its chest's tile. All four make one thing."""
@@ -143,10 +151,65 @@ local q=S.find_entities_filtered{{name='requester-chest',position={{{x}.5+0,{y}.
 local box=S.find_entities_filtered{{type='logistic-container',name={{'storage-chest','passive-provider-chest'}},area=A}}[1] local sw=false
 for _,m in pairs(ms) do local old=m.get_recipe() if not old or old.name~='{item}' then for _,k in pairs(m.set_recipe('{item}') or {{}}) do box.insert(k) end sw=sw or old~=nil end end
 for _,h in pairs(S.find_entities_filtered{{type='inserter',area=A}}) do if (h.pickup_target==q) then
- if sw then local p,d=h.position,h.direction h.order_deconstruction('player') S.create_entity{{name='entity-ghost',inner_name='inserter',position=p,direction=d,force='player'}} end
+ if sw and h.held_stack.valid_for_read then local p,d=h.position,h.direction h.order_deconstruction('player') S.create_entity{{name='entity-ghost',inner_name='fast-inserter',position=p,direction=d,force='player'}} end
 else local c=h.get_or_create_control_behavior() c.connect_to_logistic_network=true c.logistic_condition={{first_signal={{type='item',name='{item}'}},comparator='<',constant={target}}} end end
 local p=q.get_requester_point() p.trash_not_requested=true while p.sections_count>0 do p.remove_section(1) end local sec=p.add_section()
 local n=math.min({cap},math.max(1,math.ceil({secs}*#ms*ms[1].crafting_speed/{t})))
 {''.join(f"sec.set_slot({k + 1},{{value={{type='item',name='{a}',quality='normal',comparator='='}},min=math.min({b}*n,2000)}}) " for k, (a, b) in enumerate(ing.items()))}
 rcon.print('quad {i}: '..#ms..' machines -> {item}, up to {target}')"""
         s.job[i] = (item, target); r.say(r.lua(code))
+
+class Workshop:
+    """The benches as one workshop. What to make is read off the map: what the ghosts lack, plus a shelf stock (`want`), worked back to
+    parts. Each look gives every bench the most work left among the things whose parts are in stock: a player at the map does the same."""
+    RAW = {"iron-plate", "copper-plate", "steel-plate", "stone", "coal", "stone-brick", "plastic-bar", "sulfur", "battery", "wood", "uranium-fuel-cell", "iron-ore", "copper-ore"}
+    def __init__(s, r, B, want=None): s.r, s.B = r, B; s.want = dict(want or {}); s.benches = [i for i in range(len(B.plots)) if i not in (4, 7, 8, 9)]; B.quiet = True
+    def lacks(s):
+        d = s.r.js("""local g={_=0} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost'}) do local i=e.ghost_prototype.items_to_place_this[1] g[i.name]=(g[i.name] or 0)+i.count g._=g._+1 end
+for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{type='item-request-proxy'}) do for _,q in pairs(p.item_requests) do g[q.name]=(g[q.name] or 0)+q.count end end
+local s={_=0} for _,n in pairs(game.forces.player.logistic_networks.nauvis or {}) do for _,i in pairs(n.get_contents()) do s[i.name]=(s[i.name] or 0)+i.count end end
+local on={_=0} for n,x in pairs(game.forces.player.recipes) do if x.enabled then on[n]=1 end end return {g=g,s=s,on=on}""")
+        return d["g"], d["s"], d["on"]
+    def needs(s):
+        g, st, on = s.lacks(); s.st = st; s.on = on; left = dict(st); need = {}
+        def ask(item, n, depth=0):
+            if n <= 0 or depth > 8: return
+            have = max(0, left.get(item, 0)); use = min(have, n); left[item] = left.get(item, 0) - use; n -= use
+            if n <= 0 or item in s.RAW or item not in _recipes(): return
+            need[item] = need.get(item, 0) + n; t, out, ing = s.r.recipe(item)
+            for a, b in ing.items(): ask(a, b * n / out, depth + 1)
+        for i, n in list(g.items()) + list(s.want.items()):
+            if i != "_": ask(i, n)
+        s.g = g; return need
+    def step(s, benches=None):
+        need = s.needs(); benches = list(benches if benches is not None else s.benches); R = s.r
+        work = {i: n * R.recipe(i)[0] / R.recipe(i)[1] for i, n in need.items() if i in s.on}
+        def ready(i): return all(s.st.get(a, 0) >= min(b * 2, 200) for a, b in R.recipe(i)[2].items())
+        cand = {i: w for i, w in work.items() if ready(i)}
+        if not cand: return need
+        # benches per item: one each, then by the work left per bench
+        give = {}
+        order = sorted(cand, key=lambda i: -cand[i])
+        for _ in benches:
+            i = max(order, key=lambda i: cand[i] / (give.get(i, 0) + 1) + (1e6 if give.get(i, 0) == 0 else 0)); give[i] = give.get(i, 0) + 1
+        free = []
+        for b in benches:
+            j = s.B.job.get(b, (None,))[0]
+            if give.get(j, 0) > 0: give[j] -= 1; s.limit(b, j, need)
+            else: free.append(b)
+        for i, n in give.items():
+            for _ in range(n):
+                if free: s.limit(free.pop(), i, need, True)
+        return need
+    def limit(s, b, item, need, new=False):
+        t = int(max(1, s.st.get(item, 0)) + need[item] + 2)
+        if new or s.B.job.get(b, (0, 0))[1] < s.st.get(item, 0) + min(need[item], 1): s.B.set(b, item, t, secs=40)
+    def until(s, cond, why, every=40 * SEC, limit=120 * MIN, benches=None, hook=None):
+        t0 = s.r.tick
+        while not cond():
+            if s.r.tick - t0 > limit: s.r.say("GAVE UP", why, "needs", {k: round(v) for k, v in s.needs().items()}, "ghosts", s.g); return False
+            s.step(benches)
+            if s.r.agenda: s.r.study()
+            if hook: hook()
+            s.r.go(every)
+        s.r.say("ok:", why); return True

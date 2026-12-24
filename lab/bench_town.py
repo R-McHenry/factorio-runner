@@ -7,7 +7,7 @@ S = whole()
 xs = [k[1] for k in S.e]; ys = [k[2] for k in S.e]; A = f"{{{{{min(xs) - 5},{min(ys) - 5}}},{{{max(xs) + 5},{max(ys) + 5}}}}}"
 print(g.lua(f"""local s=game.surfaces.nauvis game.forces.player.chart(s,{A}) game.forces.player.research_all_technologies() for _,e in pairs(s.find_entities_filtered{{area={A}}}) do if e.valid and (e.type=='tree' or e.type=='simple-entity' or (e.force.name=='player' and e.type~='character')) then e.destroy() end end rcon.print('clear')"""))
 print(G.lay(g, S, "nauvis", True)); T = Sheet2()
-for n in N["depot"]: train(T, n)
+for n in N["depot"]: train(T, n, fuel_n=30)
 print(G.lay(g, T, "nauvis", True))
 print(g.lua("""local s=game.surfaces.nauvis s.create_entity{name='electric-energy-interface',position={62,8},force='player'} s.create_entity{name='substation',position={58,9},force='player'}
 for _,l in pairs(s.find_entities_filtered{name='locomotive'}) do l.train.manual_mode=false end
