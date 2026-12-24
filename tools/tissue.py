@@ -206,7 +206,7 @@ if __name__ == "__main__":
       local i=0 for n,c in pairs(helpers.json_to_table('{json.dumps(kit)}')) do while c>0 do local b=S.create_entity{{name='passive-provider-chest',position={{x+14.5+i%8,y-13.5+math.floor(i/8)}},force='player'}} c=c-b.insert{{name=n,count=c}} i=i+1 end end
       rcon.print(i..' chests, ghosts '..S.count_entities_filtered{{type='entity-ghost'}})"""))
     print("genome in:", g.genome(x0 - 1, y0 - 1, s))
-    print("to learn:", g.lua("""local F=game.forces.player storage_t={} for n,t in pairs(F.technologies) do local ok=#t.research_unit_ingredients==2 and t.research_unit_count>=100 and t.enabled for _,i in pairs(t.research_unit_ingredients) do ok=ok and (i.name=='automation-science-pack' or i.name=='logistic-science-pack') end if ok then storage_t[#storage_t+1]=n t.researched=false end end
+    print("to learn:", g.lua("""local F=game.forces.player storage_t={} for n,t in pairs(F.technologies) do local ok=#t.research_unit_ingredients==2 and t.research_unit_count>=100 and t.enabled for _,i in pairs(t.research_unit_ingredients) do ok=ok and (i.name=='automation-science-pack' or i.name=='logistic-science-pack') end for _,q in pairs(t.prototype.effects or {}) do ok=ok and q.type~='unlock-recipe' end if ok then storage_t[#storage_t+1]=n t.researched=false end end
       F.worker_robots_speed_modifier=2 F.worker_robots_storage_bonus=3 for _,n in pairs(storage_t) do F.add_research(n) end rcon.print(#storage_t)"""))      # red and green techs are forgotten again, that the labs have something to do
     rows = []
     for m in range(0, minutes, 3):
