@@ -10,3 +10,6 @@ pd = W.layer("landing")
 pd.put("cargo-landing-pad", 145, 88)
 pd.put("fast-inserter", 143, 92, "N"); pd.put("passive-provider-chest", 143, 93); pd.cover(MP); pd.write()
 open(H + "/plans/space.inc", "w").write("".join(f"on sp{k}{y} repeat 6m when have space-science-pack >= 168 do carry space-science-pack 6 in @{LX + 3 * k},{y} --name lab\n" for k in range(NL) for y in (70, 76)))
+fp = W.layer("fixpole")                 # lasers3's poles hang on the silo bench's, which comes hours later
+c = min((c for c in ((x, y) for x in range(266, 274) for y in range(40, 52)) if W.free(c) and math.dist(c, (264, 46)) < 8.5 and math.dist(c, (276, 46)) < 8.5), key=lambda c: abs(c[0] - 270) + abs(c[1] - 46))
+fp.put(MP, *c); fp.wires += [(c, (264, 46)), (c, (276, 46))]; fp.write()

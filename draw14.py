@@ -50,6 +50,11 @@ c2 = W.layer("copperw2"); ends = []
 for x in (-420, -413, -385):
     n, b, a, g, u = mine(c2, "copper-ore", "v", x, 194, 238, "N", least=2500); mine_poles(c2, "v", x, g, u); print("copper W2 col", x, n, a, b); ends.append((x, a, b))
 ends.sort(); top = Y - 3
+cb = W.layer("copperw2b")
+for x, a, b in ends:
+    b = next(y for y in range(b, a, -1) if all((x, q) not in W.occ for q in (y, y - 1, y - 2)))
+    wander(cb, (x, b), (x, a + 1), last="N", first="N", box=(x, a + 1, x, b))
+cb.write()
 for i, (x, a, b) in enumerate(ends):
     wander(c2, (x, a), (x, top + (1 if i else 0)), last="N" if i else "E", first="N")
     if i == 0: head = x
@@ -61,7 +66,8 @@ c2.put("splitter", -30, 57, "E"); c2.path([(-29, 57), (-28, 57)]); c2.path([(-29
 c2.cover(MP); c2.write()
 # the iron array's plates are copper from now on: its way to the bus's iron row is cut, a new one goes to the copper row's far end
 OUT_ = "28,29,28,48"
-for y in range(30, 49): W.occ.pop((28, y), None)
+for y in range(30, 49):
+    if y != 39: W.occ.pop((28, y), None)          # the coal trunk crosses at y 39
 W.occ.pop((28, 29), None); W.occ.pop((28, 49), None)
 cp = W.layer("copperout")
 swap(cp, "splitter", 163, 26, "E")
