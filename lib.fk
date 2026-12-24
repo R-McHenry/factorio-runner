@@ -57,3 +57,10 @@ module Pad<item, item2> box (-4, -4) (3, 3) {
   port take: out $item @cells box (-4, -4) (3, 3)
   port take2: out $item2 @cells box (-4, -4) (3, 3)
 }
+# a long straight belt, 131 cells, running west: the router lays the ends and not the middle
+module Trunk<item> box (-130, 0) (0, 0) {
+  b = Literal<file="ents/trunk.ent"> @(0, 0)
+  port a: in $item @(0, 0, e)
+  port z: out $item @(-130, 0, w)
+  net t: a -> z
+}

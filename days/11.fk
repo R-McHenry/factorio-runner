@@ -44,12 +44,17 @@ gun92 = GunTurret @(308, -38)
 gun93 = GunTurret @(270, -36)
 gun94 = GunTurret @(150, -46)
 gun95 = GunTurret @(150, 6)
-fs9 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=16> @(100, -40)
-fs10 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=16> @(100, -4)
-fs11 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(96, 12)
+fs9 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=16> @(126, -40, rot 2)
+fs10 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=16> @(126, -4, rot 2)
+fs11 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(122, 12, rot 2)
+import Trunk from "lib.fk"
 
-more feore12: fe_ea0.out, fe_ea1.out, fe_ea2.out, fe_ea3.out, fe_ea4.out, fe_ea5.out, fe_ea6.out, fe_ea7.out, fe_ea8.out, fe_ea9.out, fe_ea10.out, fe_ea11.out, fe_eb0.out, fe_eb1.out, fe_eb2.out, fe_eb3.out, fe_eb4.out, fe_eb5.out, fe_eb6.out, fe_eb7.out, fe_eb8.out, fe_eb9.out, fe_eb10.out, fe_eb11.out -> fs9[0].ore_in, fs10[0].ore_in
-more feore13: fe_ec0.out, fe_ec1.out, fe_ec2.out, fe_ec3.out, fe_ec4.out, fe_ec5.out, fe_ec6.out, fe_ec7.out -> fs11[0].ore_in
+trunk1 = Trunk<item=iron-ore> @(272, -44)
+trunk2 = Trunk<item=iron-ore> @(272, -42)
+more feore12: fe_ea0.out, fe_ea1.out, fe_ea2.out, fe_ea3.out, fe_ea4.out, fe_ea5.out, fe_ea6.out, fe_ea7.out, fe_ea8.out, fe_ea9.out, fe_ea10.out, fe_ea11.out, fe_eb0.out, fe_eb1.out, fe_eb2.out, fe_eb3.out, fe_eb4.out, fe_eb5.out, fe_eb6.out, fe_eb7.out, fe_eb8.out, fe_eb9.out, fe_eb10.out, fe_eb11.out -> trunk1.a
+more feore13: fe_ec0.out, fe_ec1.out, fe_ec2.out, fe_ec3.out, fe_ec4.out, fe_ec5.out, fe_ec6.out, fe_ec7.out -> trunk2.a
+more feore14: trunk1.z -> fs9[0].ore_in, fs10[0].ore_in
+more feore15: trunk2.z -> fs11[0].ore_in
 more coal12: co_v00.out, co_v01.out -> fs9[0].fuel_in, fs10[0].fuel_in, fs11[0].fuel_in
 more feplate7: fs9[-1].p_out ->
 more feplate3: fs10[-1].p_out ->
