@@ -32,8 +32,16 @@ def benches(a,b):
         w.put('assembling-machine-1',x,y); w.ins(x+1,y+3,S); w.put('passive-provider-chest',x+1,y+4)
     w.poles()
 def ports():
-    w.begin('ports'); w.put('roboport',-16,48); w.put('roboport',24,41); w.poles()
+    w.begin('ports'); w.reserved|=rows_to_be(); w.put('roboport',-16,48); w.put('roboport',24,41); w.poles()
 PIT=[]
+def rows_to_be():
+    """cells the smelter rows will want: poles set earlier may stand only in the free cells of their hand rows"""
+    r=set()
+    for x,y,n in ((-32,52,24),(-30,37,23),(-27,24,24)):
+        for i in range(-1,2*n+1):
+            for j in range(11):
+                if not(i%2 and j in(1,4,6,9) and 0<=i<2*n): r.add((x+i,y+j))
+    return r
 def burn(n0,n1,kind):
     """burner drills straight into stone furnaces, a hand and a chest behind each"""
     for i in range(n0,n1):
@@ -59,3 +67,63 @@ def drawn(upto=99):
     """everything drawn up to here, in the order it was built"""
     steps=[kit,plant,lambda:benches(0,3),ports,burners,kilns,labs0]
     for s in steps[:upto]: s()
+def mine(b,xs,flow,x0,x1,ore,sides=(0,1),least=3,skip=()):
+    """drills either side of a belt on row b; xs: left tiles of the drills; belt from x0 to x1"""
+    for x in xs:
+        for s in sides:
+            y=b-3 if s==0 else b+1
+            if (x,s) in skip or sum(w.res.get((x+i,y+j),('',))[0]==ore for i in range(-1,4) for j in range(-1,4))<least: continue
+            w.put('electric-mining-drill',x,y,S if s==0 else N)
+    if flow==E: w.b(x0,b,E,x1-x0+1)
+    else: w.b(x1,b,W,x1-x0+1)
+def smelt(x,y,n,fd,sides=(0,1),fur='stone-furnace',belts=True):
+    """two lines of n furnaces: an ore|coal belt outside each, plates on the belt between them, flowing east"""
+    w.reserved-={(i,j) for i in range(x-1,x+2*n+1) for j in range(y,y+11)}
+    if belts:
+        for q in (y,y+10):
+            if fd==E: w.b(x-1,q,E,2*n+1)
+            else: w.b(x+2*n,q,W,2*n+1)
+        w.b(x,y+5,E,2*n+1)
+    for i in range(n):
+        X=x+2*i
+        if 0 in sides: w.ins(X,y+1,S); w.put(fur,X,y+2); w.ins(X,y+4,S)
+        if 1 in sides: w.ins(X,y+9,N); w.put(fur,X,y+7); w.ins(X,y+6,N)
+def pitch(a,n,p=7):
+    return [a+p*(i//2)+3*(i%2) for i in range(n)]
+def coal1():
+    w.begin('coal1'); mine(58,pitch(36,4),W,24,42,'coal'); 
+    w.b(23,58,W,4)                               # to x 20
+    w.split(19,57,W); # outputs at 18,57 and 18,58
+def iron1():
+    """the first iron line and the upper half of its smelter row"""
+    w.begin('iron1'); mine(77,pitch(-37,10),E,-37,-1,'iron-ore')
+    smelt(-32,52,24,W,sides=(0,))
+    # ore: up the east side, a splitter, to the two starts of the row at 16,52 and 16,62
+    w.route((0,77),E,(19,64),N); w.split(19,63,N)          # 19,63 and 20,63
+    w.route((19,62),N,(16,63),N)
+    w.route((20,62),N,(16,51),S)
+    w.route((18,58),W,(16,61),S); w.route((18,57),W,(16,53),N)
+BUS={'brick':16,'gc':19,'fe1':22,'fe2':25,'cu1':28,'cu2':31,'steel':34,'chem':37}
+BX=30
+def chest(x,y,item=None,kind=None,bar=None):
+    k=kind or ('storage-chest' if item else 'passive-provider-chest'); kw={}
+    if bar: kw['bar']=bar
+    if k=='storage-chest' and item: kw['request_filters']={'sections':[{'index':1,'filters':[{'index':1,'name':item,'quality':'normal','comparator':'=','count':0}]}]}
+    return w.put(k,x,y,**kw)
+def tapchest(x,lane,item,bar=6,hand='inserter'):
+    """a hand off a bus lane into a chest the robots build from"""
+    w.ins(x,BUS[lane]-1,N,hand); chest(x,BUS[lane]-2,item,bar=bar)
+def fe_out():
+    w.begin('fe_out'); w.b(BX,BUS['fe1'],E,16); w.route((17,57),E,(23,40),N); w.route((23,39),N,(24,BUS['fe1']),E); w.b(25,BUS['fe1'],E,5)
+    for x in (32,34): tapchest(x,'fe1','iron-plate',bar=11)
+def cu1():
+    w.begin('cu1'); mine(32,pitch(-58,6),E,-58,-35,'copper-ore'); smelt(-27,24,24,E,sides=(0,))
+    w.split(-34,32,E)                                       # -34,32/33
+    w.split(-30,28,E)
+    w.route((-29,28),E,(-28,25),N); w.route((-29,29),E,(-28,33),S)
+    # coal: a splitter on iron's line, through the strip between the rows, round the west end
+    w.take(26,58); w.split(26,57,W); w.route((25,57),W,(-31,28),E,avoid=box(-30,20,24,36)|box(-35,20,-32,35))
+    w.route((-33,32),E,(-28,23),S); w.route((-33,33),E,(-28,35),N)
+    w.b(BX,BUS['cu1'],E,16); w.route((22,29),E,(BX-1,BUS['cu1']),E)
+    for x in (32,34): tapchest(x,'cu1','copper-plate',bar=11)
+S2=[lambda:benches(3,7),lambda:(coal1(),iron1(),w.poles()),lambda:(fe_out(),w.poles()),lambda:(cu1(),w.poles())]

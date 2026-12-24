@@ -84,9 +84,7 @@ class World:
         if not ok(dst): raise ValueError(f'route dst {dst} taken {w.occ.get(dst)}')
         h=lambda p:abs(p[0]-dst[0])+abs(p[1]-dst[1])
         q=[];best={};prev={}
-        for d in V:
-            if d!=opp(sd):
-                s=(src,d,0); best[s]=0 if d==sd else .5; heapq.heappush(q,(best[s]+h(src),s)); prev[s]=None
+        s=((src[0]-V[sd][0],src[1]-V[sd][1]),sd,2); best[s]=0; heapq.heappush(q,(h(s[0]),s)); prev[s]=None   # what feeds the first tile
         end=None;it=0
         while q:
             f,s=heapq.heappop(q); it+=1
@@ -95,7 +93,7 @@ class World:
             if f-h(p)>g+1e-6: continue
             if p==dst and d==dd: end=s;break
             v=V[d]; c=(p[0]+v[0],p[1]+v[1])
-            if okp(c):
+            if (ok(c) if u==2 else okp(c)):
                 for d2 in V:
                     if d2==opp(d): continue
                     t=(c,d2,0); ng=g+1+(0 if d2==d else .5)
@@ -115,6 +113,7 @@ class World:
         chain.reverse()
         if dry: return best[end]
         for i,(p,d,u) in enumerate(chain):
+            if u==2: continue
             if u:
                 p0,d0,_=chain[i-1]; c=(p0[0]+V[d][0],p0[1]+V[d][1])
                 w.ug(c[0],c[1],d,abs(p[0]-c[0])+abs(p[1]-c[1])-1,k)
@@ -239,3 +238,4 @@ def raw(item,n=1,out=None,stop=()):
     y=sum(o[1] for o in r['o'] if o[0]==item)
     for i,k,_ in r['i']: raw(i,k*n/y,out,stop)
     return out
+def box(x0,y0,x1,y1): return {(x,y) for x in range(x0,x1+1) for y in range(y0,y1+1)}

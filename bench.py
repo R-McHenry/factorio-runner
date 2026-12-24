@@ -52,3 +52,21 @@ class Shop:
                 g.say('  shop out of time; left',todo[:8],run,{a:st.get(a,0) for r,c in todo[:3] for a,_,_ in REC[r]['i']}); return False
         g.run(4); return True
 RAWS={'iron-plate','copper-plate','stone','coal','steel-plate','stone-brick','iron-ore','copper-ore','wood','plastic-bar','sulfur','advanced-circuit','battery','electric-engine-unit','processing-unit'}
+from collections import Counter
+def bill(ents): 
+    c=Counter()
+    for e in ents: c[SIZE[e['n']][3]]+=1
+    return dict(c)
+def lacking(g,ents):
+    """what storage lacks for these and for the ghosts that already wait"""
+    b=Counter(bill(ents)); 
+    for k,v in g.ghosts().items(): b[SIZE.get(k,[0,0,0,k])[3]]+=v
+    st=g.stock(); return {k:v for k,v in b.items() if st.get(k,0)<v},st
+def raise_stage(g,shop,name,W,idle=None,wait=900,parts=None):
+    """make what is missing in the workshop, then order the stage built and wait for it"""
+    es=parts if parts is not None else W.stages[name]; k,st=lacking(g,es)
+    if k: g.say(name,'to make',{a:(n,st.get(a,0)) for a,n in k.items()}); shop.make(k,idle=idle)
+    g.build(es); t=0
+    while t<wait and g.ghosts(): g.run(5); t+=5; idle and idle()
+    gh=g.ghosts(); g.say(name,'stands' if not gh else f'waits on {g.short() or gh}')
+    return not gh
