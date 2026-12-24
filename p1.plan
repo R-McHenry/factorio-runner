@@ -1,0 +1,16 @@
+from s9b
+game --file lua/orbit_bench.lua
+[
+  at +4m30s
+  game --file lua/siloload.lua space-platform-starter-pack=1
+  at +1m
+  game --file lua/silo_trace.lua
+  game --file platform.lua create name=lantern planet=gleba
+  game --file platform.lua launch name=lantern x=70 y=42
+  at +20s
+  game --file lua/orbit.lua map
+  at +1m
+  game --file lua/silo_trace.lua
+  save p1
+]
+end +8m

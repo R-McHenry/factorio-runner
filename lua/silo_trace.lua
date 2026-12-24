@@ -1,0 +1,5 @@
+-- the silo in one line: status, parts, rockets made, cargo; where the starter packs are
+local s=game.surfaces.gleba local e=s.find_entities_filtered{name="rocket-silo"}[1] local st for k,v in pairs(defines.rocket_silo_status) do if v==e.rocket_silo_status then st=k end end
+local r=st.." parts "..e.rocket_parts.." made "..e.products_finished.." idx "..tostring(defines.inventory.rocket_silo_attached_cargo_unit) local c=e.get_inventory(defines.inventory.rocket_silo_attached_cargo_unit) if c then r=r.." cargo("..#c..")" for _,i in pairs(c.get_contents()) do r=r.." "..i.name.."="..i.count end end
+for _,q in pairs(s.find_entities_filtered{type={"container","logistic-container","logistic-robot","inserter"},force="player"}) do local n=0 if q.type=="inserter" then if q.held_stack.valid_for_read and q.held_stack.name=="space-platform-starter-pack" then n=1 end else for i=1,2 do local v=q.get_inventory(i) if v then n=n+v.get_item_count("space-platform-starter-pack") end end end if n>0 then r=r.." | pack in "..q.name.." "..q.position.x..","..q.position.y end end
+for _,p in pairs(s.find_entities_filtered{type={"cargo-pod"}}) do r=r.." pod" end rcon.print(r)

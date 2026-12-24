@@ -183,7 +183,7 @@ l = Lay("s8a"); l.put(IC, 23, 65, over=True); l.put(IN, 6, 83, "N", **filt("copp
 l = Lay("s2r"); [l.put("stone-furnace", q, r, over=True) for q in (63, 61, 59, 57) for r in (115, 120)]; l.belt((66, 117), (57, 117), over=True); l.save()      # the copper smelter again, free of the iron the steel left in it
 l = Lay("f2b"); l.put(IN, 72, 117, "S", over=True, **when("chemical-science-pack", "<", 200)); l.save()
 l = Lay("s8b"); l.put(FI, 2, 76, "N", over=True, **when("spoilage", ">", 800)); l.put(FI, 48, 79, "E", over=True, **filt("iron-plate"), **when("iron-plate", "<", 4000)); l.put(FI, 48, 89, "E", over=True, **filt("iron-plate"), **when("iron-plate", "<", 4000))
-l.put(FI, 49, 88, "S", **filt("steel-plate")); l.put(PP, 49, 87); l.poles(); l.save()      # iron rides the south lane, steel the north one: each has its own hand at the end, so a store full of iron does not stop the steel
+l.put(IN, 49, 88, "S", **filt("steel-plate")); l.put(PP, 49, 87); l.poles(); l.save()      # iron rides the south lane, steel the north one: each has its own hand at the end, so a store full of iron does not stop the steel
 
 # ---- stage 9: what a rocket silo is made of
 A2, CP = "assembling-machine-2", "chemical-plant"
@@ -208,4 +208,14 @@ l.poles(); l.save()
 l = Lay("silo"); x, y = 70, 42
 l.put("rocket-silo", x, y, recipe="rocket-part"); l.put(RQ, x - 6, y, **ask(processing_unit=10, low_density_structure=10, rocket_fuel=10)); l.put(FI, x - 5, y, "W"); l.poles(); l.save()
 l = Lay("cells"); l.put(IC, 76, 77, over=True); l.save()      # the reactor's hand (it feeds one cell when the core is under 650 degrees) takes from a plain chest; the request chest is wanted elsewhere
-l = Lay("s8c"); l.put(FI, 17, 84, "W", over=True); l.save()      # an ordinary hand here held all copper to 0.8 a second
+l = Lay("s8c"); l.put(FI, 17, 84, "W", over=True, **when("copper-ore", "<", 500)); [l.put(FI, 48, q, "E", over=True, **when("copper-plate", "<", 3000)) for q in (112, 122)]; l.save()      # an ordinary hand here held all copper to 0.8 a second
+
+# ---- in orbit: the starter pack's hub on ten by ten tiles (hub -4..3); everything hands in and out of the hub. Keep this last, it clears the map
+for q in (WORLD, WET, CLIFF, POLES, CONS): q.clear()
+l = Lay("orbit"); MP = "medium-electric-pole"
+l.put("asteroid-collector", 0, -11, "N", **{"chunk-filter": [dict(index=1, name="carbonic-asteroid-chunk"), dict(index=2, name="oxide-asteroid-chunk")]})
+for q, ch, rc in ((-1, "carbonic-asteroid-chunk", "carbonic-asteroid-crushing"), (1, "oxide-asteroid-chunk", "oxide-asteroid-crushing")): l.put("crusher", q, -7, "N", recipe=rc); l.put(IN, q, -9, "N", **filt(ch)); l.put(IN, q, -5, "N")
+l.put(IN, -5, 0, "E", **filt("ice", "carbon", "iron-plate")); l.put(A2, -7, 0, recipe="space-science-pack"); l.put(IN, -5, 1, "W")
+for q in (-4, -1, 2): l.put("solar-panel", q, 6)
+for q in ((0, -9), (0, -5), (-5, -1), (-3, 4), (3, 4)): l.put(MP, *q)
+l.save()

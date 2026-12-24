@@ -1,0 +1,19 @@
+fkp 3 orbit
+e orbit0 asteroid-collector 0,-11 chunk-filter='[{"index":1,"name":"carbonic-asteroid-chunk"},{"index":2,"name":"oxide-asteroid-chunk"}]'
+e orbit1 crusher -1,-7 recipe=carbonic-asteroid-crushing
+e orbit2 inserter -1,-9 use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]'
+e orbit3 inserter -1,-5
+e orbit4 crusher 1,-7 recipe=oxide-asteroid-crushing
+e orbit5 inserter 1,-9 use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]'
+e orbit6 inserter 1,-5
+e orbit7 inserter -5,0 E use_filters=true filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="},{"index":2,"name":"carbon","quality":"normal","comparator":"="},{"index":3,"name":"iron-plate","quality":"normal","comparator":"="}]'
+e orbit8 assembling-machine-2 -7,0 recipe=space-science-pack
+e orbit9 inserter -5,1 W
+e orbit10 solar-panel -4,6
+e orbit11 solar-panel -1,6
+e orbit12 solar-panel 2,6
+e orbit13 medium-electric-pole 0,-9
+e orbit14 medium-electric-pole 0,-5
+e orbit15 medium-electric-pole -5,-1
+e orbit16 medium-electric-pole -3,4
+e orbit17 medium-electric-pole 3,4

@@ -1,0 +1,54 @@
+from s9b
+game --file lua/orbit_bench.lua
+[
+  request @64,42 requester-chest processing-unit=10 low-density-structure=10 rocket-fuel=10 space-platform-starter-pack=1
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+  at +20s
+  game --file lua/silo_trace.lua
+]
+end +9m
