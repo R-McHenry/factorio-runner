@@ -61,7 +61,27 @@ game --file lua/limit.lua 0 37 assembling-machine-1 40
 game --file lua/limit.lua -1 36 electric-mining-drill 40
 game --file lua/limit.lua 23 42 stone-furnace 48
 game --file lua/limit.lua -26 -9 assembling-machine-2 50
-[ decon 26,9,26,9
+[ # four hundred steel lay on a belt that nobody drew from, and the benches had none
+  decon 44,-49,47,-49
+  decon 51,-49,52,-49
+  decon 52,-48,52,-45
+  decon 53,-44,54,-44
+  decon 59,-44,59,-43
+  decon 59,-39,60,-39
+  decon 60,-35,60,-35
+  decon 64,-35,64,-27
+  decon 52,-20,63,-20
+  decon 52,-16,52,-7
+  decon 52,-3,52,21
+  decon 48,21,48,22
+  decon 11,22,18,22
+  decon 22,22,28,22
+  decon 32,22,32,22
+  decon 39,22,40,22
+  decon 45,22,47,22
+  decon 10,29,10,37
+  at +60s
+  decon 26,9,26,9
   recipe @26,11 assembling-machine-1 roboport
   at +30s
   h1: paste inserter @26,9 N ghosts
@@ -245,17 +265,25 @@ game --file lua/limit.lua 33 -51 advanced-circuit 300
   when made space-platform-foundation >= 400
   warn "b4: 400 space-platform-foundation"
 ]
+
 [ decon 29,31,29,31
-  recipe @27,31 assembling-machine-1 copper-cable
+  recipe @27,31 assembling-machine-1 small-electric-pole
   at +30s
   h9: paste inserter @29,31 E ghosts
   when built h9
+  request @30,31 requester-chest wood=40 copper-cable=40
+  game --file lua/limit.lua 25 31 small-electric-pole 260
+  when have small-electric-pole >= 160
+  decon 29,31,29,31
+  recipe @27,31 assembling-machine-1 copper-cable
+  at +30s
+  h10: paste inserter @29,31 E ghosts
+  when built h10
   request @30,31 requester-chest copper-plate=200
   game --file lua/limit.lua 25 31 copper-cable 9999999
   when made copper-cable >= 9999999
   warn "b5: 9999999 copper-cable"
 ]
-
 [ when made space-platform-starter-pack >= 1
   game --file platform.lua create name=tangle
   when used space-platform-starter-pack >= 1
