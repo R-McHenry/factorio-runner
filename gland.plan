@@ -5,7 +5,7 @@ on land repeat 1m when stands agricultural-tower < 1 do game --file spider.lua d
 on fort repeat 1m when done na do game --file lua/fort.lua on=gleba n=60 low=20
 on arm repeat 30s when done g do game --file lua/arm.lua on=gleba n=10 low=5
 [
-  game --file lua/gbland.lua construction-robot=70 cargo-landing-pad=1 roboport=4 storage-chest=4 burner-inserter=4 offshore-pump=2 landfill=400 medium-electric-pole=62 boiler=2 steam-engine=4 pipe=30 requester-chest=18 fast-inserter=27 big-electric-pole=5 logistic-robot=40 solid-fuel=350 gun-turret=28 firearm-magazine=600 iron-chest=2 inserter=8 assembling-machine-2=2 passive-provider-chest=10 iron-plate=300 electronic-circuit=100 steel-plate=100 repair-pack=50
+  game --file lua/gbland.lua construction-robot=70 cargo-landing-pad=1 roboport=4 storage-chest=4 burner-inserter=4 offshore-pump=2 landfill=400 medium-electric-pole=62 boiler=2 steam-engine=4 pipe=30 requester-chest=18 fast-inserter=27 big-electric-pole=5 logistic-robot=40 solid-fuel=350 gun-turret=36 firearm-magazine=1000 iron-chest=2 inserter=8 assembling-machine-2=2 passive-provider-chest=10 iron-plate=300 electronic-circuit=100 steel-plate=100 repair-pack=50
   when arrived scout
   game --file lua/spider.lua drop platform=swift over=gleba x=-31 y=-306 spiders=0 boiler=2 steam-engine=4 pipe=30 requester-chest=5 fast-inserter=1 big-electric-pole=5 logistic-robot=40 solid-fuel=150
   at +1m
@@ -28,7 +28,7 @@ on arm repeat 30s when done g do game --file lua/arm.lua on=gleba n=10 low=5
   at +3m
   game --file spider.lua requests construction-robot=30 unit=scout
   game --file spider.lua trash unrequested=yes unit=scout
-  game --file lua/cargo.lua pad=gleba list=1 gun-turret=28 firearm-magazine=600 iron-chest=2 inserter=8 assembling-machine-2=2 fast-inserter=26 passive-provider-chest=10 requester-chest=13 medium-electric-pole=30 iron-plate=300 electronic-circuit=100 steel-plate=100 landfill=200 solid-fuel=200 repair-pack=50 construction-robot=20
+  game --file lua/cargo.lua pad=gleba list=1 gun-turret=36 firearm-magazine=1000 iron-chest=2 inserter=8 assembling-machine-2=2 fast-inserter=26 passive-provider-chest=10 requester-chest=13 medium-electric-pole=30 iron-plate=300 electronic-circuit=100 steel-plate=100 landfill=200 solid-fuel=200 repair-pack=50 construction-robot=20
   f: paste out/gleba_far.fkp @0,0 ghosts force on gleba
   at +2m
   g: paste out/gleba_guard.fkp @0,0 ghosts force on gleba
@@ -47,11 +47,11 @@ on arm repeat 30s when done g do game --file lua/arm.lua on=gleba n=10 low=5
   at +1m
   request @-34,-305 requester-chest steel-plate=20 electronic-circuit=6 spoilage=40 landfill=2 on gleba
   recipe @-37,-304 assembling-machine-2 agricultural-tower on gleba
-  at +10m
   when stands agricultural-tower >= 2
   decon -35,-305,-35,-305 on gleba
   recipe @-37,-304 assembling-machine-2 biochamber on gleba
   at +10s
+  at +20s
   request @-34,-305 requester-chest iron-plate=120 electronic-circuit=30 nutrients=30 pentapod-egg=6 landfill=6 on gleba
   paste fast-inserter @-35,-305 E ghosts on gleba
   at +5m

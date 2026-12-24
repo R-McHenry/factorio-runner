@@ -1,0 +1,2 @@
+fkp 3 mk_iron-stick_132
+e mk_iron-stick_132/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":132,"first_signal":{"name":"iron-stick","type":"item"}}'

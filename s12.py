@@ -5,7 +5,7 @@ import re
 KEEP=re.search(r'KEEP="([^"]+)"',open(H+"/s10.py").read()).group(1)+" recycling electromagnetic-science-pack planet-discovery-gleba quality-module-2 epic-quality"
 CAMP="construction-robot=50 cargo-landing-pad=1 roboport=4 storage-chest=4 burner-inserter=4 offshore-pump=2 landfill=200 medium-electric-pole=32"
 CAMPB="boiler=2 steam-engine=4 pipe=30 requester-chest=5 fast-inserter=1 big-electric-pole=5 logistic-robot=40 solid-fuel=150"      # a pod holds ten stacks: two pods
-LATER="gun-turret=28 firearm-magazine=600 iron-chest=2 inserter=8 assembling-machine-2=2 fast-inserter=26 passive-provider-chest=10 requester-chest=13 medium-electric-pole=30 iron-plate=300 electronic-circuit=100 steel-plate=100 landfill=200 solid-fuel=200 repair-pack=50 construction-robot=20"
+LATER="gun-turret=36 firearm-magazine=1000 iron-chest=2 inserter=8 assembling-machine-2=2 fast-inserter=26 passive-provider-chest=10 requester-chest=13 medium-electric-pole=30 iron-plate=300 electronic-circuit=100 steel-plate=100 landfill=200 solid-fuel=200 repair-pack=50 construction-robot=20"
 def add(*a):
     d={}
     for w in " ".join(a).split(): k,v=w.split("="); d[k]=d.get(k,0)+int(v)
@@ -53,11 +53,11 @@ na: paste out/gleba_nest_a.fkp @0,0 ghosts force on gleba
 at +1m
 request @-34,-305 requester-chest steel-plate=20 electronic-circuit=6 spoilage=40 landfill=2 on gleba
 recipe @-37,-304 assembling-machine-2 agricultural-tower on gleba
-at +10m
 when stands agricultural-tower >= 2
 decon -35,-305,-35,-305 on gleba
 recipe @-37,-304 assembling-machine-2 biochamber on gleba
 at +10s
+at +20s
 request @-34,-305 requester-chest iron-plate=120 electronic-circuit=30 nutrients=30 pentapod-egg=6 landfill=6 on gleba
 paste fast-inserter @-35,-305 E ghosts on gleba
 at +5m

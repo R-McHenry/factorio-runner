@@ -1,0 +1,42 @@
+# Stage 7e: 240 solar panels.
+from s07d
+on arm repeat 3m when free firearm-magazine >= 1 do game --file lua/fort.lua n=80 low=40
+on keep repeat 1m when alert no-research do research quality-module rocket-silo electric-energy-accumulators solar-energy research-speed-1 research-speed-2 advanced-material-processing-2 modules
+on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
+on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
+[
+  when research solar-energy
+  request @18,28 requester-chest copper-plate=40 iron-plate=60
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 iron-stick
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_iron-stick_132.fkp @0,0 ghosts
+  when have iron-stick >= 132
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=10 iron-stick=16 copper-cable=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 medium-electric-pole
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_medium-electric-pole_32.fkp @0,0 ghosts
+  when have medium-electric-pole >= 32
+  paste out/solar.fkp @0,0 ghosts force
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=20 electronic-circuit=60
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 solar-panel
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_solar-panel_40.fkp @0,0 ghosts
+  when stands solar-panel >= 240
+  at +30m
+  save s07e
+  stop
+]
+end +600m
