@@ -36,6 +36,7 @@ Run `m4` is the same tape with shorter waits (resumed once from its own save): b
 | `replicator.py` | a cell that makes a cell: mines, smelts, assembles and lays its own copy | second cell after 14 min; first design 34 cells at 150 min; with its own robots in every cell 36 at 84 to 90 min, all the ground there was (`out/replicator.svg`) |
 | `tissue.py` | on the real map, one genome, cells that become what the stock is short of | mines, iron, copper, steel furnaces and malls by need; slow after an hour, copper is short |
 | `upgrade.py` | the second generation: a page laid *over* a cell with steel furnaces, red belts, fast arms, that then lays itself on the next cell | six smelter cells rebuilt in 45 s from one page on the first |
+| `regrow.py` | a block of nine territory cells destroyed whole, no ghosts left | the neighbours lay them again: 9 of 9 back after 7.5 min, while the edge went on growing |
 | `platform.py` | a space platform whose raft copies itself to every side, out of the hub's stock, no robots | 1 to 45 rafts in 6 min, every one paid for |
 | `sierpinski.py` | a rule in place of a plan: lay a child only if its other parent is missing (rule 90) | Sierpinski's triangle, 32 rows, 243 rafts, exact (`out/sierpinski.svg`) |
 | `t_robots.py` | the robot works on a save of the main run, given ready built | batteries, lubricant and 4 electric engines a minute |
@@ -63,6 +64,12 @@ Everything else is the game, Space Age on. `carpet.py` shows how far vanilla goe
 2. **The tape** (`program.py`, pages from 10): one organ a page. Every page also redraws the mall, so that it makes the bill of the *next*
    page, and the meristem's own brain, so that it waits for that bill. The program rewrites its reader.
 3. **The knife**: a second deployer orders out what has done its work, for the kit's 10 requester and 10 storage chests must be used again.
+4. **The second generation** (`organs.second`): the page "packs II" is laid over the first pack cell (signal-U: over what stands, better
+   machines become upgrade orders). Its brain says *if a cell stands behind me, lay my page on it*, so assemblers 2 run through the organ.
+5. **The lap** (`program.LAP`): when the tape has run out the meristem goes round. One bench makes chests, turrets, roboports, frames and robots
+   in turn, each page waiting for the last one's goods, and stands still until something runs short.
+6. **The territory** (`territory.py`): a roboport cell with nine brains: four for its neighbours, four that plant a mine where they see ore,
+   one that puts up four turrets where a nest is near. Each new cell brings ten robots.
 
 ## Lessons
 
@@ -74,6 +81,22 @@ Growth
 - *Growth moves the bottleneck to carrying.* 26 replicator cells shared 200 robots and none was ever free. Each cell must bring its own
   carriers, and heavy goods must go by hand: drill to furnace, cable to circuits.
 - *What reaches the stock can be a wrong picture.* Brains that all see one full stock all spend it: a lock (ghosts anywhere) or shyness.
+
+- *A cell must draw the bond to its neighbours from its own side.* The regrown cells first came up without genome and power, because the last pole
+  of the neighbour's arm had died too, and nobody drew that wire again.
+- *A child keeps the genome it was born with.* After a change of the book the old cells go on laying old pages, by number.
+- *An eye that has not looked yet says "nothing there".* A newborn must see itself before it may count.
+- *Things that pass are not things that stand.* The scanner first counted robots overhead, so busy ground never looked free.
+- *Research is growth too.* Fifty robots carried the whole base; a first list of techs asked for a blue pack before there was one and froze everything.
+
+What stops growth, in the order it was met
+
+| system | stopped by | then |
+|---|---|---|
+| lattice, flood | the stock, then construction robots | grows along its edge only |
+| replicator | logistic robots, all in the air | each cell brings 50: twice as fast |
+| tissue | circuits held by too many malls; robots; cable; stone | malls only when circuits are short |
+| main run | poles, then packs, then the kit's 50 robots | robot works |
 
 Order
 - *The mall must know the first bill, and the last.* The meristem waited for 8 drills while the mall stopped at 4. After the last page the
@@ -108,6 +131,5 @@ Traps
 ## Ideas not built
 
 - The whole base as a page of its own book: a daughter base where the scanners find four ores. `tissue.py` is the step before it.
-- Guard posts as a page of the territory, planted where a scanner sees a nest.
 - A tape written by the base: combinators that choose the order of the pages by what is short, as the tissue does with its plots.
-- Upgrades as pages: the same cell drawn with better machines over the old one.
+- A platform that eats asteroids to grow: one raft of 64 foundation takes some 6400 ore, 300 chunks and more. Far too slow with a few collectors.
