@@ -5,7 +5,7 @@ e qblue3 inserter -32,7 S
 e qblue4 inserter -34,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"engine-unit","type":"item"}}'
 e qblue5 assembling-machine-2 -29,8 recipe=advanced-circuit
 e qblue6 inserter -31,8 W
-e qblue7 inserter -29,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e qblue7 inserter -29,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"advanced-circuit","type":"item"}}'
 e qblue8 assembling-machine-2 -32,11 recipe=chemical-science-pack
 e qblue9 inserter -32,9
 e qblue10 inserter -30,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"chemical-science-pack","type":"item"}}'

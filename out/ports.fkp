@@ -1,0 +1,19 @@
+fkp 3 ports
+e ports1 roboport -62,-60
+e ports2 roboport -62,39
+e ports3 medium-electric-pole -38,-60
+e ports4 medium-electric-pole -47,-60
+e ports5 medium-electric-pole -56,-60
+e ports6 medium-electric-pole -32,58
+e ports7 medium-electric-pole -40,54
+e ports8 medium-electric-pole -48,50
+e ports9 medium-electric-pole -55,45
+e c18 medium-electric-pole -24,62
+e fnd1123 medium-electric-pole -29,-60
+w 0 copper ports9 ports8
+w 0 copper ports6 c18
+w 0 copper ports7 ports6
+w 0 copper ports8 ports7
+w 0 copper ports3 fnd1123
+w 0 copper ports4 ports3
+w 0 copper ports5 ports4

@@ -255,6 +255,8 @@ e metal2253 medium-electric-pole -61,-37
 e fnd1120 medium-electric-pole -28,-44
 e fnd1122 medium-electric-pole -29,-51
 e fnd1124 medium-electric-pole -29,-69
+e ports3 medium-electric-pole -38,-60
+w 0 copper metal2147 ports3
 w 0 copper metal2145 fnd1122
 w 0 copper metal2144 fnd1120
 w 0 copper metal2156 metal2150
@@ -268,6 +270,7 @@ w 0 copper metal2251 metal2250
 w 0 copper metal2155 metal2152
 w 0 copper metal2152 metal2151
 w 0 copper metal2145 metal2144
+w 0 copper metal2146 ports3
 w 0 copper metal2146 metal2145
 w 0 copper metal2147 metal2146
 w 0 copper metal2148 metal2147

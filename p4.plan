@@ -1,7 +1,8 @@
 # oil out of coal: feeds, refineries, the first blue packs, lubricant, concrete, the first foundry of our own
 from p3
 [ (
-[ decon -27,60,-27,64
+[ request @-30,27 requester-chest automation-science-pack=20 logistic-science-pack=20 chemical-science-pack=20
+  decon -27,60,-27,64
   f1: paste out/feed1.fkp @0,0 ghosts
   am: paste out/acidmain.fkp @0,0 ghosts
   o: paste out/oil.fkp @0,0 ghosts

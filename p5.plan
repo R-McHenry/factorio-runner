@@ -1,12 +1,16 @@
 # iron without end: more foundries of our own, the science block on belts, twelve labs
 from p4
 [ (
-[ decon -22,9,-22,9
+[ when research logistic-robotics
+  decon -22,9,-22,9
   decon -23,8,-23,8
   decon -3,18,-3,18
   decon -14,-1,-14,-1
   at +15s
   m: paste out/mall3.fkp @0,0 ghosts
+  when have roboport >= 2
+  pt: paste out/ports.fkp @0,0 ghosts
+  when built pt
   l: paste out/labrows.fkp @0,0 ghosts
   g: paste out/metal2.fkp @0,0 ghosts
   r2: paste out/road2.fkp @0,0 ghosts

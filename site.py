@@ -180,15 +180,16 @@ drills(c, -33, 5, 80, 0); c.belt([(-34, 80), (-19, 80)]); p = way(site, (-18, 80
 polechain(c, (-16, 64), (-20, 76))
 c.write()
 c = site.layer("acidmain")
-p = way(site, (68, -41), (39, 75), first=1); print("  acid", p); main(c, p); c.write()
+GAP = [(x, y) for x in range(43, 84) for y in range(65, 101)]        # no port reaches here
+p = way(site, (68, -41), (39, 75), first=1, keep=GAP + [(x, y) for x in range(36, 42) for y in range(58, 74)]); print("  acid", p); main(c, p); c.write()
 c = site.layer("feed2")
-drills(c, 151, 3, 90, 0); c.belt([(158, 90), (149, 90)]); p = way(site, (148, 90), (39, 66), first=2, keep=[(x, y) for x in range(39, 46) for y in range(71, 80)]); print("  calcite", road(c, p), p)
+drills(c, 151, 3, 90, 0); c.belt([(158, 90), (149, 90)]); p = way(site, (148, 90), (39, 66), first=2, keep=GAP + [(x, y) for x in range(39, 46) for y in range(71, 80)]); print("  calcite", road(c, p), p)
 polechain(c, (149, 78), (152, 86))
 c.write()
 
 # -- 10: the first blue packs, slowly, from one bench
 b = site.layer("qblue")
-b.quad(-32, 8, {"N": ("engine-unit", 40), "E": ("advanced-circuit", 60), "S": ("chemical-science-pack", 200), "W": ("chemical-science-pack", 200)},
+b.quad(-32, 8, {"N": ("engine-unit", 40), "E": ("advanced-circuit", 200), "S": ("chemical-science-pack", 200), "W": ("chemical-science-pack", 200)},
        {"steel-plate": 10, "iron-gear-wheel": 10, "pipe": 20, "plastic-bar": 20, "copper-cable": 40, "electronic-circuit": 20, "engine-unit": 10, "advanced-circuit": 10, "sulfur": 10}, asm="assembling-machine-2")
 b.write()
 # -- 11: what wants lubricant or water: foundries, electric engines, both concretes
@@ -211,6 +212,26 @@ z = site.layer("fnd3")
 z.line("pipe", -31, -43, -26, -43); z.add("foundry", -30, -40, "S", recipe="casting-steel")
 z.add("fast-inserter", -30, -37, "N", **below("steel-plate", 2400)); z.add("active-provider-chest", -30, -36); z.pole(-27, -36)
 z.write()
+# -- 16: the benches once more, on second-tier machines, for belts, hands and poles by the hundred
+def mall3():
+    site.free(-16, 4, -8, 12); site.free(-26, 4, -18, 12); site.free(-6, 14, 2, 22); site.free(-18, -6, -10, 2)
+    f = site.layer("mall3"); A = "assembling-machine-2"
+    f.quad(-12, 8, {"N": ("iron-gear-wheel", 300), "E": ("copper-cable", 400), "S": ("electronic-circuit", 400), "W": ("transport-belt", 900)},
+           {"iron-plate": 200, "copper-plate": 100, "copper-cable": 200, "iron-gear-wheel": 60}, asm=A)
+    f.quad(-22, 8, {"N": ("assembling-machine-1", 6), "E": ("inserter", 100), "S": ("fast-inserter", 60), "W": ("long-handed-inserter", 40)},
+           {"iron-plate": 100, "iron-gear-wheel": 50, "electronic-circuit": 60, "inserter": 20}, asm=A)
+    f.quad(-2, 18, {"N": ("pipe", 200), "E": ("chemical-plant", 6), "S": ("assembling-machine-2", 12), "W": ("roboport", 3)},
+           {"iron-plate": 100, "steel-plate": 90, "iron-gear-wheel": 90, "electronic-circuit": 50, "advanced-circuit": 90, "pipe": 30, "assembling-machine-1": 6}, asm=A)
+    f.quad(-14, -2, {"N": ("pipe-to-ground", 100), "E": ("medium-electric-pole", 80), "S": ("underground-belt", 60), "W": ("iron-stick", 200)},
+           {"iron-plate": 100, "copper-cable": 40, "steel-plate": 40, "pipe": 60, "iron-stick": 40, "transport-belt": 20}, asm=A, chest="storage-chest")
+    f.write()
+mall3()
+
+# -- 16b: two ports of our own making, northwest and southwest: nothing reached past x -66
+h = site.layer("ports")
+h.add("roboport", -62, -60); h.add("roboport", -62, 39)
+polechain(h, (-29, -60), (-59, -60)); polechain(h, (-24, 62), (-59, 40))
+h.write()
 # -- 12: the second metal works, west along the same lava pipe: calcite comes and stone goes on one belt, a lane each
 g = site.layer("metal2")
 A2 = [(-36, "molten-iron-from-lava"), (-58, "molten-copper-from-lava")]
@@ -286,29 +307,14 @@ h.pole(-7, -46); h.pole(-1, -50); h.write()
 # -- 15: calcite for the second metal works; plastic and sulfur for the science block
 r = site.layer("roads")
 KEEP = [(x, y) for x in range(-38, -12) for y in range(3, 35)] + [(x, y) for x in range(2, 16) for y in range(77, 90)]
-r.add("inserter", 4, 51, "E"); print("  sulfur", road(r, way(site, (3, 51), (-76, 15), keep=KEEP)))
-r.add("inserter", 4, 60, "E"); print("  plastic", road(r, way(site, (3, 60), (-74, 15), keep=KEEP)))
+r.add("inserter", 4, 51, "E"); print("  sulfur", road(r, way(site, (3, 51), (-76, 15), keep=KEEP + GAP)))
+r.add("inserter", 4, 60, "E"); print("  plastic", road(r, way(site, (3, 60), (-74, 15), keep=KEEP + GAP)))
 r.write()
-site.free(46, 72, 46, 72)
+site.free(46, 62, 46, 62)
 r = site.layer("road2")
-r.add("splitter", 46, 72, "N")
-p = way(site, (45, 71), (-72, -53), first=3, keep=KEEP); print("  calcite to metal2", road(r, p[:-1] + [(-72, -54)]), p); r.add("transport-belt", -72, -53, "S")
+r.add("splitter", 46, 63, "W")
+p = way(site, (45, 63), (-72, -53), first=2, keep=KEEP + GAP); print("  calcite to metal2", road(r, p[:-1] + [(-72, -54)]), p); r.add("transport-belt", -72, -53, "S")
 r.write()
-# -- 16: the benches once more, on second-tier machines, for belts, hands and poles by the hundred
-def mall3():
-    site.free(-16, 4, -8, 12); site.free(-26, 4, -18, 12); site.free(-6, 14, 2, 22); site.free(-18, -6, -10, 2)
-    f = site.layer("mall3"); A = "assembling-machine-2"
-    f.quad(-12, 8, {"N": ("iron-gear-wheel", 300), "E": ("copper-cable", 400), "S": ("electronic-circuit", 400), "W": ("transport-belt", 900)},
-           {"iron-plate": 200, "copper-plate": 100, "copper-cable": 200, "iron-gear-wheel": 60}, asm=A)
-    f.quad(-22, 8, {"N": ("assembling-machine-1", 6), "E": ("inserter", 100), "S": ("fast-inserter", 60), "W": ("long-handed-inserter", 40)},
-           {"iron-plate": 100, "iron-gear-wheel": 50, "electronic-circuit": 60, "inserter": 20}, asm=A)
-    f.quad(-2, 18, {"N": ("pipe", 200), "E": ("chemical-plant", 6), "S": ("assembling-machine-2", 12), "W": ("electric-mining-drill", 8)},
-           {"iron-plate": 100, "steel-plate": 40, "iron-gear-wheel": 50, "electronic-circuit": 50, "pipe": 30, "assembling-machine-1": 6}, asm=A)
-    f.quad(-14, -2, {"N": ("pipe-to-ground", 100), "E": ("medium-electric-pole", 80), "S": ("underground-belt", 60), "W": ("iron-stick", 200)},
-           {"iron-plate": 100, "copper-cable": 40, "steel-plate": 40, "pipe": 60, "iron-stick": 40, "transport-belt": 20}, asm=A, chest="storage-chest")
-    f.write()
-mall3()
-
 # -- 17 (p6): the hand-fed benches of the start go: their chests carry chips, fuel and the silo. What poles they held up is wired again
 def mend(name, x0, y0, x1, y1):
     """wires between every standing pole of a box and its neighbours, for when poles between them were taken"""
