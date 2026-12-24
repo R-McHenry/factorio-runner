@@ -1,8 +1,8 @@
 """The city's blocks, each a function of its place (column, row)."""
 from busblock import *
-def smelter(bi, bj, ore='iron-ore', out='iron-plate', n=24, furnace='steel-furnace', hand='fast-inserter', pairs=1):
+def smelter(bi, bj, ore='iron-ore', out='iron-plate', n=24, furnace='steel-furnace', hand='fast-inserter', pairs=1, tier=RED):
     """pairs=2: a second ore station in the east and a second pair of rows, each pair to a wagon of its own"""
-    b = Block(bi, bj, tier=RED, hand=hand)
+    b = Block(bi, bj, tier=tier, hand=hand)
     b.station_in('W', ['coal'], tier=YELLOW); b.station_in('N', [ore])
     if pairs == 2: b.station_in('E', [ore + '#2'])
     b.furnaces(ore, 'coal', out, n=n, furnace=furnace)
@@ -53,7 +53,7 @@ def purple(bi, bj):
     b.row('production-science-pack', 12, ['rail', 'electric-furnace', 'productivity-module'], inserter='fast-inserter')
     return b.build(['production-science-pack'])
 
-def mine(bi, bj, ore, field, ns=(), ss=(), y0=14, y1=82, hand='fast-inserter', tier=RED, drill='electric-mining-drill'):
+def mine(bi, bj, ore, field, ns=(), ss=(), y0=14, y1=82, hand='fast-inserter', tier=YELLOW, drill='electric-mining-drill'):
     """columns of drills on a field: ns two belt columns (local x) that feed the N station, ss two for the S station.
     field: the set of ore cells (world)"""
     b = Block(bi, bj, tier=tier, hand=hand); b.drills = 0

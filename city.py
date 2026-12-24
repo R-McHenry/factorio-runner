@@ -11,13 +11,13 @@ def field(ore):
             n, x, y = ln.split(); FIELD.setdefault(n, set()).add((int(x), int(y)))
     return FIELD[ore]
 def coalmine(i, j):
-    b = mine(i, j, 'coal', field('coal'), ss=(70, 77), y0=33, y1=82); fuel(b, 68, field('coal'), 'N', 14, 33); return b
+    b = mine(i, j, 'coal', field('coal'), ss=(69, 77), y0=33, y1=82); fuel(b, 87, field('coal'), 'N', 14, 48); return b
 PLAN = {      # (column, row): how the block is made
     (0, 0): ('steam', lambda i, j: steam(i, j)),
-    (2, 0): ('iron mine', lambda i, j: mine(i, j, 'iron-ore', field('iron-ore'), ns=(31, 57), ss=(50, 65))),
-    (0, 1): ('copper mine', lambda i, j: mine(i, j, 'copper-ore', field('copper-ore'), ns=(37, 44), y0=6, y1=34)),
-    (1, 1): ('iron smelter', lambda i, j: smelter(i, j, 'iron-ore', 'iron-plate', furnace='stone-furnace', pairs=2)),
-    (2, 1): ('copper smelter', lambda i, j: smelter(i, j, 'copper-ore', 'copper-plate', furnace='stone-furnace', pairs=1)),
+    (2, 0): ('iron mine', lambda i, j: mine(i, j, 'iron-ore', field('iron-ore'), ns=(31, 59), ss=(50, 68))),
+    (0, 1): ('copper mine', lambda i, j: mine(i, j, 'copper-ore', field('copper-ore'), ns=(36, 44), y0=11, y1=34)),
+    (1, 1): ('iron smelter', lambda i, j: smelter(i, j, 'iron-ore', 'iron-plate', furnace='stone-furnace', tier=YELLOW, pairs=2)),
+    (2, 1): ('copper smelter', lambda i, j: smelter(i, j, 'copper-ore', 'copper-plate', furnace='stone-furnace', tier=YELLOW, pairs=1)),
     (2, 2): ('coal mine', coalmine),
     (1, 2): ('circuits', lambda i, j: circuits(i, j)),
     (0, 2): ('red and green', lambda i, j: redgreen(i, j)),
