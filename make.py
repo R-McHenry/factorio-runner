@@ -116,7 +116,7 @@ l.put(IN, 22, 75, "S", **filt("pentapod-egg"), **when("pentapod-egg", "<", 3)); 
 l = Lay("agri"); l.put(BC, 26, 75, recipe="agricultural-science-pack"); l.put(IN, 24, 76, "W", **filt("pentapod-egg")); l.put(FI, 26, 73, "N", **filt("bioflux", "nutrients"), **when("bioflux", ">", 40)); l.put(IN, 27, 77, "N", **filt("spoilage"))
 l.put(IN, 28, 75, "W", **filt("agricultural-science-pack")); l.put(SC, 29, 75); l.poles(); l.save()
 l = Lay("ironline")      # ore and bacteria east, north past the labs and into the first smelter's head
-l.belt((20, 84), (39, 84), (39, 72), (70, 72), (70, 84), (68, 84)); seeder(l, 20, 84, 1, "jellynut", "jelly", "iron"); l.poles(); l.save()
+l.belt((20, 84), (39, 84), (39, 72), (70, 72), (70, 86), (66, 86), (66, 85)); seeder(l, 20, 84, 1, "jellynut", "jelly", "iron"); l.poles(); l.save()
 l = Lay("copperline")      # copper leaves by robots: one chest that gives everything away
 l.belt((4, 84), (16, 84)); l.put(IN, 17, 84, "W"); l.put("active-provider-chest", 18, 84); seeder(l, 4, 84, -1, "yumako", "yumako-mash", "copper"); l.poles(); l.save()
 for i, x in enumerate((22, 26)): l = Lay(f"iron{i + 1}"); ore_chamber(l, x, R, "iron"); l.poles(); l.save()
@@ -127,7 +127,4 @@ l = Lay("nbloop"); l.put(FI, 10, 74, "W", **filt("nutrients")); l.belt((11, 74),
 l = Lay("pulp"); l.put(BC, 18, 69, over=True, recipe="yumako-processing"); l.put(BC, 26, 69, over=True, recipe="jellynut-processing"); l.save()      # half again as much out of every fruit, seeds too
 l = Lay("reserve"); l.put(FI, 10, 71, "S", **filt("bioflux"), **when("bioflux", "<", 100)); l.put(SC, 10, 70, **ask(bioflux=1)); l.poles(); l.save()      # just behind the nutrient chamber's own hand: what lies here says that it has enough, and everything that only spends looks at it
 l = Lay("gates"); [l.put(FI, 17, y, d, over=True, **filt("nutrients"), **when("nutrients", ">", 12)) for y, d in ((73, "N"), (77, "S"))]; l.save()      # the breeder gets nutrients once the makers of bioflux have theirs
-F2 = ("coal", "wood", "spoilage", "carbon", "bioflux")
-l = Lay("fuelb")      # bioflux burns too (6 MJ): the smelters' fuel hands know it
-for y0 in (84, 117): l.put("fast-inserter", 67, y0 - 1, "N", over=True, **notfilt(*F2)); l.put("inserter", 66, y0 - 2, "E", over=True, **filt(*F2))
-l.save()
+l = Lay("open"); l.put(SC, 2, 75, over=True, **ask(spoilage=1)); l.put(IN, 2, 76, "N", over=True, **when("nutrients", "<", 5)); l.save()      # the ring's rejects are fuel for the smelters; the machine that makes nutrients of them only restarts a dead ring

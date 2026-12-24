@@ -73,18 +73,23 @@ e ironline70 transport-belt 70,80 S
 e ironline71 transport-belt 70,81 S
 e ironline72 transport-belt 70,82 S
 e ironline73 transport-belt 70,83 S
-e ironline74 transport-belt 70,84 W
-e ironline75 transport-belt 69,84 W
-e ironline76 transport-belt 68,84 W
-e ironline77 inserter 20,85 S use_filters=true filters='[{"index":1,"name":"iron-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"iron-ore","quality":"normal","comparator":"="}]'
-e ironline78 assembling-machine-1 20,87 recipe=iron-bacteria
-e ironline79 inserter 20,89 S use_filters=true filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="}]'
-e ironline80 assembling-machine-1 20,91 recipe=jellynut-processing
-e ironline81 inserter 20,93 S use_filters=true filters='[{"index":1,"name":"jellynut","quality":"normal","comparator":"="}]'
-e ironline82 iron-chest 20,94
-e ironline83 inserter 22,87 W use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
-e ironline84 iron-chest 23,87
-e ironline85 inserter 22,91 W use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="},{"index":2,"name":"jellynut-seed","quality":"normal","comparator":"="}]'
-e ironline86 iron-chest 23,91
-e ironline87 medium-electric-pole 23,90
-e ironline88 medium-electric-pole 17,85
+e ironline74 transport-belt 70,84 S
+e ironline75 transport-belt 70,85 S
+e ironline76 transport-belt 70,86 W
+e ironline77 transport-belt 69,86 W
+e ironline78 transport-belt 68,86 W
+e ironline79 transport-belt 67,86 W
+e ironline80 transport-belt 66,86
+e ironline81 transport-belt 66,85
+e ironline82 inserter 20,85 S use_filters=true filters='[{"index":1,"name":"iron-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"iron-ore","quality":"normal","comparator":"="}]'
+e ironline83 assembling-machine-1 20,87 recipe=iron-bacteria
+e ironline84 inserter 20,89 S use_filters=true filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="}]'
+e ironline85 assembling-machine-1 20,91 recipe=jellynut-processing
+e ironline86 inserter 20,93 S use_filters=true filters='[{"index":1,"name":"jellynut","quality":"normal","comparator":"="}]'
+e ironline87 iron-chest 20,94
+e ironline88 inserter 22,87 W use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e ironline89 iron-chest 23,87
+e ironline90 inserter 22,91 W use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="},{"index":2,"name":"jellynut-seed","quality":"normal","comparator":"="}]'
+e ironline91 iron-chest 23,91
+e ironline92 medium-electric-pole 23,90
+e ironline93 medium-electric-pole 17,85

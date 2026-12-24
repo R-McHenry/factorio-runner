@@ -53,13 +53,7 @@ from s3
   game --file lua/putin.lua item=pentapod-egg n=3 at=26,75
   at +40s
   game --file lua/putin.lua item=pentapod-egg n=4 at=26,75
-  c1: paste out/copper1.fkp @0,0 ghosts
-  game --file lua/wireup.lua surface=gleba
-  cl: paste out/copperline.fkp @0,0 ghosts
-  game --file lua/wireup.lua surface=gleba
-  carry yumako 60 in @4,94
-  when built c1
-  request @67,115 requester-chest iron-plate=100 spoilage=50 bioflux=5
+  request @67,115 requester-chest iron-plate=100 spoilage=100
   request @50,95 requester-chest iron-plate=50 electronic-circuit=20 landfill=3 steel-plate=20 spoilage=40
   when robots construction idle >= 15
   decon 49,95,49,95
@@ -79,11 +73,19 @@ from s3
   recipe @51,99 assembling-machine-1 electronic-circuit
   paste out/s_circ.fkp @0,0 ghosts
   at +1m
+  c1: paste out/copper1.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  cl: paste out/copperline.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  carry yumako 60 in @4,94
   save s4
 ]
 [ # spoilage and bioflux as fuel
-  paste out/fuelb.fkp @0,0 ghosts
-  request @67,82 requester-chest iron-ore=100 spoilage=50 bioflux=5
+  decon 65,101,65,101
+  decon 2,75,2,76
+  at +40s
+  paste out/open.fkp @0,0 ghosts
+  request @67,82 requester-chest iron-ore=100 spoilage=100 wood=20
 ]
 research automation-2 engine advanced-material-processing fluid-handling oil-gathering plastics electric-energy-distribution-1
 [
