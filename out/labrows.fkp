@@ -83,6 +83,7 @@ e labrows81 medium-electric-pole -58,26
 e labrows82 medium-electric-pole -55,26
 e labrows83 medium-electric-pole -58,32
 e labrows84 medium-electric-pole -55,32
+e scipw2 medium-electric-pole -58,9
 w 0 copper labrows78 labrows77
 w 0 copper labrows79 labrows77
 w 0 copper labrows80 labrows78
@@ -95,3 +96,4 @@ w 0 copper labrows81 labrows79
 w 0 copper labrows83 labrows81
 w 0 copper labrows84 labrows82
 w 0 copper labrows83 labrows82
+w 0 copper labrows77 scipw2

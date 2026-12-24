@@ -173,7 +173,7 @@ m.write()
 
 OILTECH = ["fluid-handling", "logistics", "automation-2", "fast-inserter", "plastics", "sulfur-processing", "advanced-oil-processing", "lubricant", "calcite-processing", "oil-processing", "logistic-science-pack", "steel-processing", "engine", "advanced-circuit"]
 oil = district(site, "oil", (0, 44, 40, 78), OILTECH)
-j = Layer(site, "oilpw"); polechain(j, (-9, 59), (10, 58)); site.poles += oil.newp; j.write()
+j = Layer(site, "oilpw"); polechain(j, (-9, 59), (10, 58)); j.newp += oil.newp; j.rows += [f"e {q[0]} {q[3]} {q[1]},{q[2]}" for q in oil.newp]; j.write()
 # -- 9: what the oil works eat: coal along y 80, calcite along y 90 and across the plain, acid down from the wells
 c = site.layer("feed1")
 drills(c, -33, 5, 80, 0); c.belt([(-34, 80), (-19, 80)]); p = way(site, (-18, 80), (1, 66), first=0); print("  coal", road(c, p))
@@ -215,7 +215,7 @@ for x, r in A2:
     g.add("long-handed-inserter", x, -50, "N", **filters(["calcite"]))
     for y in (-45, -47): g.add("fast-inserter", x - 3, y, "E")
     g.belt([(x - 4, -44), (x - 4, -47)]); g.add("underground-belt", x - 4, -48, "N", ug="in"); g.add("underground-belt", x - 4, -50, "N", ug="out"); g.add("transport-belt", x - 4, -51, "N")
-g.belt([(-74, -52), (-36, -52), (-36, -75), (-33 - 1, -75)])
+g.belt([(-73, -52), (-36, -52), (-36, -75), (-33 - 1, -75)])
 for x in (-36, -35, -34): g.add("fast-inserter", x, -76, "S", **filters(["stone"]))
 g.line("pipe", -49, -43, -35, -43); g.line("pipe", -65, -43, -57, -43)
 for x, r in ((-36, "casting-iron"), (-42, "casting-steel"), (-48, "casting-iron"), (-58, "casting-copper"), (-64, "casting-copper")): g.add("foundry", x, -40, "S", recipe=r)
@@ -230,7 +230,12 @@ g.write()
 SCITECH = ["fluid-handling", "logistics", "automation-2", "fast-inserter", "chemical-science-pack", "engine", "advanced-circuit"]
 import pickle; pickle.dump((site.cells, site.poles), open("/tmp/presci.pkl", "wb"))
 sci = district(site, "sci", (-76, -34, -37, 16), SCITECH)
-join(site, sci, "scipw")
+def near(a, b, stop=8.9):
+    """a free cell within reach of both a and b"""
+    c = [(math.dist((x, y), a) + math.dist((x, y), b), x, y) for x in range(min(a[0], b[0]) - 4, max(a[0], b[0]) + 5) for y in range(min(a[1], b[1]) - 4, max(a[1], b[1]) + 5)
+         if (x, y) not in site.cells and (x, y) not in ground() and math.dist((x, y), a) <= stop and math.dist((x, y), b) <= stop]
+    return min(c)[1:]
+join(site, sci, "scipw", [near((-53, -37), (-60, -28)), near((-58, 7), (-58, 17))])
 # -- 14: twelve labs along the two pack belts
 l = site.layer("labrows")
 l.belt([(-56, 15), (-56, 34)]); l.belt([(-57, 15), (-57, 34)])
@@ -246,4 +251,9 @@ r = site.layer("roads")
 KEEP = [(x, y) for x in range(-38, -12) for y in range(3, 35)]
 r.add("inserter", 4, 51, "E"); print("  sulfur", road(r, way(site, (3, 51), (-76, 15), keep=KEEP)))
 r.add("inserter", 4, 60, "E"); print("  plastic", road(r, way(site, (3, 60), (-74, 15), keep=KEEP)))
+r.write()
+site.free(46, 72, 46, 72)
+r = site.layer("road2")
+r.add("splitter", 46, 72, "N")
+p = way(site, (45, 71), (-72, -53), first=3, keep=KEEP); print("  calcite to metal2", road(r, p[:-1] + [(-72, -54)]), p); r.add("transport-belt", -72, -53, "S")
 r.write()

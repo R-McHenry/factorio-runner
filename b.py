@@ -233,8 +233,10 @@ def take(site, name):
 def join(site, L, name, extra=()):
     """a layer that wires a routed district's poles to the nearest standing ones, over extra poles if it needs them"""
     J2 = Layer(site, name)
+    J2.newp = list(L.newp)
+    for q in L.newp: J2.rows.append(f"e {q[0]} {q[3]} {q[1]},{q[2]}")
     for x, y in extra: J2.pole(x, y)
-    site.poles += L.newp; J2.write()
+    J2.write()
 def polechain(L, a, b, ent="medium-electric-pole", keep=()):
     """poles from the standing pole a to the pole b, as few as the ground allows"""
     R = REACH[ent]; r = int(R); bad = ground(); site = L.site; keep = set(keep)

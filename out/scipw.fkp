@@ -1,2 +1,52 @@
 fkp 3 scipw
-
+e sci:-57,-13 medium-electric-pole -57,-13
+e sci:-52,-1 medium-electric-pole -52,-1
+e sci:-60,-28 medium-electric-pole -60,-28
+e sci:-68,-13 medium-electric-pole -68,-13
+e sci:-67,-23 medium-electric-pole -67,-23
+e sci:-50,-16 medium-electric-pole -50,-16
+e sci:-61,-8 medium-electric-pole -61,-8
+e sci:-54,5 medium-electric-pole -54,5
+e sci:-64,-16 medium-electric-pole -64,-16
+e sci:-49,-23 medium-electric-pole -49,-23
+e sci:-60,-22 medium-electric-pole -60,-22
+e sci:-46,4 medium-electric-pole -46,4
+e sci:-59,-7 medium-electric-pole -59,-7
+e sci:-46,-24 medium-electric-pole -46,-24
+e sci:-53,-8 medium-electric-pole -53,-8
+e sci:-55,-24 medium-electric-pole -55,-24
+e sci:-66,-25 medium-electric-pole -66,-25
+e sci:-58,7 medium-electric-pole -58,7
+e scipw1 medium-electric-pole -55,-34
+e scipw2 medium-electric-pole -58,9
+e metal2252 medium-electric-pole -53,-37
+e metal2253 medium-electric-pole -61,-37
+w 0 copper scipw2 sci:-58,7
+w 0 copper sci:-59,-7 sci:-61,-8
+w 0 copper sci:-66,-25 sci:-67,-23
+w 0 copper sci:-46,-24 sci:-49,-23
+w 0 copper scipw1 metal2252
+w 0 copper sci:-58,7 sci:-54,5
+w 0 copper sci:-64,-16 sci:-68,-13
+w 0 copper sci:-55,-24 sci:-60,-22
+w 0 copper scipw2 sci:-54,5
+w 0 copper sci:-60,-22 sci:-60,-28
+w 0 copper sci:-53,-8 sci:-59,-7
+w 0 copper sci:-55,-24 sci:-49,-23
+w 0 copper sci:-54,5 sci:-52,-1
+w 0 copper sci:-59,-7 sci:-57,-13
+w 0 copper sci:-61,-8 sci:-57,-13
+w 0 copper sci:-53,-8 sci:-57,-13
+w 0 copper sci:-55,-24 sci:-60,-28
+w 0 copper sci:-66,-25 sci:-60,-28
+w 0 copper sci:-66,-25 sci:-60,-22
+w 0 copper scipw1 metal2253
+w 0 copper sci:-49,-23 sci:-50,-16
+w 0 copper sci:-53,-8 sci:-52,-1
+w 0 copper sci:-60,-22 sci:-64,-16
+w 0 copper sci:-50,-16 sci:-57,-13
+w 0 copper sci:-64,-16 sci:-67,-23
+w 0 copper sci:-46,4 sci:-52,-1
+w 0 copper scipw1 sci:-60,-28
+w 0 copper sci:-61,-8 sci:-68,-13
+w 0 copper sci:-46,-24 sci:-50,-16

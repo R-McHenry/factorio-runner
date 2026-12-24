@@ -3,6 +3,6 @@
 F=$1; shift
 for p in "$@"; do
   python -m fk sim play challenge/$p.plan --fresh --folder $F > /tmp/chain-$(basename $F).log 2>&1
-  tail -3 /tmp/chain-$(basename $F).log | grep -q "stopped by line" || { echo "$p ended badly"; tail -3 /tmp/chain-$(basename $F).log; exit 1; }
+  tail -5 /tmp/chain-$(basename $F).log | grep -qE "\] .* stop$" || { echo "$p ended badly"; tail -3 /tmp/chain-$(basename $F).log; exit 1; }
 done
 echo chain done
