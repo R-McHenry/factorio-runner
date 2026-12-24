@@ -6,6 +6,9 @@ on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
 on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,121
 [ # the jellynut round
   request @60,105 requester-chest inserter=20 transport-belt=20
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -28,6 +31,9 @@ on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,1
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -50,6 +56,9 @@ on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,1
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -72,6 +81,9 @@ on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,1
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -94,6 +106,9 @@ on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,1
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -116,6 +131,9 @@ on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,1
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -138,6 +156,9 @@ on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,1
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -160,6 +181,9 @@ on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,1
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40

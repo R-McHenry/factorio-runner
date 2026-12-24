@@ -162,7 +162,7 @@ for y in range(6, 60, 8): l.put("medium-electric-pole", 44, y)
 for q in ((45, -5), (49, 2), (41, -1), (49, -2), (41, 5)): l.put("medium-electric-pole", *q)
 l.put("roboport", 57, 58); l.poles(); l.save()
 l = Lay("chem1")      # one chamber beside the yumako pulper, turn about bioplastic and biosulfur (the plan changes its recipe by what is short)
-l.put("medium-electric-pole", 16, 71); l.put("medium-electric-pole", 16, 67)
+l.put("medium-electric-pole", 16, 71); l.put("medium-electric-pole", 16, 67); l.put("medium-electric-pole", 12, 70)
 l.put(BC, 14, 69, recipe="bioplastic"); l.put(FI, 16, 69, "E", **filt("yumako-mash"), **when("plastic-bar", "<", 600)); l.put(IN, 14, 71, "S", **filt("bioflux", "nutrients"), **when("bioflux", ">", 20)); l.put(IN, 15, 71, "S", **filt("spoilage"), **when("sulfur", "<", 300))
 l.put(IN, 12, 69, "E", **filt("plastic-bar", "sulfur", "spoilage")); l.put(SC, 11, 69, **ask(plastic_bar=1)); l.poles(); l.split("bp", BC, 14, 69); l.save()
 l = Lay("f12")      # the first two benches turned to engines, pipe and blue packs: their hands look at other goods now

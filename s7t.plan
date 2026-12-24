@@ -7,6 +7,9 @@ on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,1
 request @60,105 requester-chest inserter=20 transport-belt=20 copper-plate=20
 research advanced-oil-processing battery lubricant electric-engine low-density-structure concrete
 [ # the jellynut round
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -29,6 +32,9 @@ research advanced-oil-processing battery lubricant electric-engine low-density-s
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -51,6 +57,9 @@ research advanced-oil-processing battery lubricant electric-engine low-density-s
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -73,6 +82,9 @@ research advanced-oil-processing battery lubricant electric-engine low-density-s
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -95,6 +107,9 @@ research advanced-oil-processing battery lubricant electric-engine low-density-s
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -117,6 +132,9 @@ research advanced-oil-processing battery lubricant electric-engine low-density-s
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -139,6 +157,9 @@ research advanced-oil-processing battery lubricant electric-engine low-density-s
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -161,6 +182,9 @@ research advanced-oil-processing battery lubricant electric-engine low-density-s
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -183,6 +207,9 @@ research advanced-oil-processing battery lubricant electric-engine low-density-s
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -205,6 +232,9 @@ research advanced-oil-processing battery lubricant electric-engine low-density-s
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -227,6 +257,9 @@ research advanced-oil-processing battery lubricant electric-engine low-density-s
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -249,6 +282,9 @@ research advanced-oil-processing battery lubricant electric-engine low-density-s
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -271,6 +307,9 @@ research advanced-oil-processing battery lubricant electric-engine low-density-s
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -293,6 +332,9 @@ research advanced-oil-processing battery lubricant electric-engine low-density-s
   at +6s
   game --file lua/unload.lua
   at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -332,7 +374,7 @@ research advanced-oil-processing battery lubricant electric-engine low-density-s
   h14: paste fast-inserter @49,95 E ghosts
   when built h14
   recipe @47,95 assembling-machine-1 iron-gear-wheel
-  decon 144,120,145,120
+  decon 22,74,22,74
   at +40s
   mi: paste out/mine.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
@@ -355,9 +397,9 @@ research advanced-oil-processing battery lubricant electric-engine low-density-s
   request @50,105 requester-chest copper-plate=30 iron-gear-wheel=30 electronic-circuit=20 plastic-bar=20 copper-cable=40
   decon 64,101,64,101
 ]
-[ # steel again once copper has stock
-  request @67,115 requester-chest iron-plate=100 rocket-fuel=10
-]
+on stee repeat 3m when have steel-plate < 200 do request @67,115 requester-chest iron-plate=100 spoilage=100
+on stno repeat 3m when have steel-plate >= 300 do request @67,115 requester-chest copper-ore=100 spoilage=100
+request @67,82 requester-chest iron-ore=100 spoilage=100
 [ # the breeder's chamber turns to plastic and sulfur
   decon 14,70,14,70
   decon 17,75,17,75

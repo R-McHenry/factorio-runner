@@ -1,8 +1,9 @@
 fkp 3 chem1
 e chem10 medium-electric-pole 16,71
 e chem11 medium-electric-pole 16,67
-e chem13 fast-inserter 16,69 E use_filters=true filters='[{"index":1,"name":"yumako-mash","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"plastic-bar","type":"item"}}'
-e chem14 inserter 14,71 S use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":20,"first_signal":{"name":"bioflux","type":"item"}}'
-e chem15 inserter 15,71 S use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"sulfur","type":"item"}}'
-e chem16 inserter 12,69 E use_filters=true filters='[{"index":1,"name":"plastic-bar","quality":"normal","comparator":"="},{"index":2,"name":"sulfur","quality":"normal","comparator":"="},{"index":3,"name":"spoilage","quality":"normal","comparator":"="}]'
-e chem17 storage-chest 11,69 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"plastic-bar","quality":"normal","comparator":"=","count":1}]}]}'
+e chem12 medium-electric-pole 12,70
+e chem14 fast-inserter 16,69 E use_filters=true filters='[{"index":1,"name":"yumako-mash","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"plastic-bar","type":"item"}}'
+e chem15 inserter 14,71 S use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":20,"first_signal":{"name":"bioflux","type":"item"}}'
+e chem16 inserter 15,71 S use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"sulfur","type":"item"}}'
+e chem17 inserter 12,69 E use_filters=true filters='[{"index":1,"name":"plastic-bar","quality":"normal","comparator":"="},{"index":2,"name":"sulfur","quality":"normal","comparator":"="},{"index":3,"name":"spoilage","quality":"normal","comparator":"="}]'
+e chem18 storage-chest 11,69 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"plastic-bar","quality":"normal","comparator":"=","count":1}]}]}'

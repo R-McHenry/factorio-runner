@@ -84,7 +84,7 @@ plan("s5", "s4", [SEED + ["on seedc repeat 7m when have yumako >= 40 do carry yu
 def courier(n, seeds=40):
     """The spider's round to the jellynut farm: seeds there, fruit back (about seven minutes)."""
     o = []
-    for i in range(n): o += load(jellynut_seed=seeds) + go(268, -108) + [G(f"putinto.lua item=jellynut-seed n={seeds} at=273,-103"), G("take.lua item=jellynut box=266,-104,268,-101"), "  at +2m30s"] + home() + unload(1)
+    for i in range(n): o += [G("take.lua item=jellynut-seed box=23,91,23,91"), G("take.lua item=yumako-seed box=1,91,1,91"), "  at +20s"] + load(jellynut_seed=seeds) + go(268, -108) + [G(f"putinto.lua item=jellynut-seed n={seeds} at=273,-103"), G("take.lua item=jellynut box=266,-104,268,-101"), "  at +2m30s"] + home() + unload(1)
     return o
 CHEM = ["on plas repeat 4m when have plastic-bar < 150 do recipe @14,69 biochamber bioplastic", "on sulf repeat 5m when have sulfur < 60 and have plastic-bar >= 150 do recipe @14,69 biochamber biosulfur"]
 FEED = SEED + ["on unjam repeat 45s when time >= 1m do game --file lua/unjam.lua", "on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94", "on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,121"]
@@ -102,10 +102,10 @@ RAID = "74,-79 72,-79 76,-79 72,-76".split(); RAID = " ".join("-" + q for q in R
 plan("s7", "s6", [FEED,
     ["request @60,105 requester-chest inserter=20 transport-belt=20 copper-plate=20", "research advanced-oil-processing battery lubricant electric-engine low-density-structure concrete"],
     block("the jellynut round", courier(14)),
-    block("a stone mine north of the base", ["  when research electric-mining-drill"], ask(50, 95, iron_plate=100, iron_gear_wheel=30, electronic_circuit=20), rehand(49, 95, "E"), job(47, 95, "electric-mining-drill", 6), ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 iron-gear-wheel", "  decon 144,120,145,120", "  at +40s"], paste("mine", "mi")),
+    block("a stone mine north of the base", ["  when research electric-mining-drill"], ask(50, 95, iron_plate=100, iron_gear_wheel=30, electronic_circuit=20), rehand(49, 95, "E"), job(47, 95, "electric-mining-drill", 6), ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 iron-gear-wheel", "  decon 22,74,22,74", "  at +40s"], paste("mine", "mi")),
     block("engines, pipe, blue packs on the first two benches", ["  recipe @63,95 assembling-machine-1 engine-unit", "  recipe @60,92 assembling-machine-1 engine-unit", "  recipe @78,119 assembling-machine-1 chemical-science-pack", "  recipe @75,122 assembling-machine-1 chemical-science-pack", "  recipe @75,116 assembling-machine-1 pipe", "  paste out/f12.fkp @0,0 ghosts"], ask(60, 95, iron_plate=50, iron_gear_wheel=30, electronic_circuit=30, transport_belt=8, steel_plate=10, pipe=20), ask(75, 119, iron_plate=30, stone=100, engine_unit=8, advanced_circuit=12, sulfur=8), ask(58, 76, automation_science_pack=10, logistic_science_pack=10, chemical_science_pack=10)),
     block("advanced circuits on two sides of the red bench, their cable on one of the green", ["  recipe @47,105 assembling-machine-1 advanced-circuit", "  recipe @50,102 assembling-machine-1 advanced-circuit", "  recipe @57,105 assembling-machine-1 copper-cable"], ask(50, 105, copper_plate=30, iron_gear_wheel=30, electronic_circuit=20, plastic_bar=20, copper_cable=40), ["  decon 64,101,64,101"]),
-    block("steel again once copper has stock", ask(67, 115, iron_plate=100, rocket_fuel=10)),
+    ["on stee repeat 3m when have steel-plate < 200 do request @67,115 requester-chest iron-plate=100 spoilage=100", "on stno repeat 3m when have steel-plate >= 300 do request @67,115 requester-chest copper-ore=100 spoilage=100", "request @67,82 requester-chest iron-ore=100 spoilage=100"],
     block("the breeder's chamber turns to plastic and sulfur", ["  decon 14,70,14,70", "  decon 17,75,17,75"], paste("chem1", "ch"), ["  at +30s", "  bp: paste out/bp.fkp @0,0 ghosts"]),
     CHEM, ["on keep repeat 1m when alert no-research do research advanced-oil-processing battery lubricant electric-engine low-density-structure concrete robotics processing-unit logistic-robotics advanced-material-processing-2"],
 ], "100m")
