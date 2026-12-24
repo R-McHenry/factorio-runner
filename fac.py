@@ -127,10 +127,10 @@ class World:
         return best[end]
     # ---- pipes: every pipe cell belongs to a fluid net; cells beside another net's pipes are kept clear
     def fport(w,x,y,net): w.fluid[(x,y)]=net      # the cell just OUTSIDE a machine's fluid box, or a pipe cell
-    def pipe(w,pts,net,ends=(),box=None,lim=400000,ugc=4):
+    def pipe(w,pts,net,into=None,box=None,lim=400000,ugc=4):
         """Pipes joining the cells pts[0]->pts[1]...; a cell already of the net is joined to."""
-        for a,b_ in zip(pts,pts[1:]): w._pipe(a,b_,net,box,lim,ugc)
-    def _pipe(w,src,dst,net,box,lim,ugc):
+        for a,b_ in zip(pts,pts[1:]): w._pipe(a,b_,net,box,lim,ugc,into)
+    def _pipe(w,src,dst,net,box,lim,ugc,into=None):
         def ok(c):
             if c in w.blocked or c in w.reserved: return False
             if box and not(box[0]<=c[0]<=box[2] and box[1]<=c[1]<=box[3]): return False
@@ -152,7 +152,7 @@ class World:
             p,ud=s;g=best[s]
             if f-h(p)>g+1e-6: continue
             if p==dst: 
-                if ud is None: end=s;break
+                if ud is None or ud==into: end=s;break
             for d,v in V.items():
                 c=(p[0]+v[0],p[1]+v[1])
                 # a pipe-to-ground exit leads on only straight ahead

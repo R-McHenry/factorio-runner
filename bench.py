@@ -1,11 +1,22 @@
 """The workshop: a few assemblers fed by hand (item requests carried by construction robots), each with a hand into a provider chest."""
 from game import *
 class Shop:
-    def __init__(s,g,places): s.g=g; s.p=list(places); s.job={}; s.dead=0
+    def __init__(s,g,places): s.g=g; s.p=list(places); s.job={}; s.pull=[]
     def state(s):
         t=';'.join(f'{x+1.5},{y+1.5}' for x,y in s.p)
         return s.g.js(f"local o={{}} for x,y in ('{t};'):gmatch('([^,;]+),([^,;]+);') do local e=s.find_entities_filtered{{position={{tonumber(x),tonumber(y)}},type='assembling-machine',force=f}}[1] "
           "if e then local q=e.get_recipe() local pr=0 for _,p in pairs(s.find_entities_filtered{type='item-request-proxy',position=e.position}) do pr=pr+1 end o[#o+1]={r=q and q.name or '',c=e.is_crafting(),o=e.get_output_inventory().get_item_count(),i=e.get_inventory(defines.inventory.crafter_input) and e.get_inventory(defines.inventory.crafter_input).get_item_count() or 0,p=pr,f=e.products_finished,n=e.name} else o[#o+1]={} end end rcon.print(helpers.table_to_json(o))")
+    def fetch(s,lack):
+        '''robots empty the plain chests that hold what is lacking'''
+        g=s.g
+        for i in {p[2] for p in s.pull}:
+            n=int(lack.get(i,0))
+            for x,y,k in s.pull:
+                if k==i and n>0:
+                    z=g.carry(i,n+20,x,y,'out'); n-=z.get('asked',0)
+        for _ in range(12):
+            g.run(10); st=g.stock()
+            if all(st.get(i,0)>=lack.get(i,0) for i in {p[2] for p in s.pull}): break
     def plan(s,want,stock):
         """[(recipe, crafts)] deepest first, taking what is in stock"""
         have=dict(stock); jobs={}; order=[]; lack={}
@@ -25,7 +36,8 @@ class Shop:
     def make(s,want,limit=3600,tick=2,idle=None,quiet=True):
         """make these over and above the stock (want = numbers wished for in stock when done)"""
         g=s.g; st=g.stock(); jobs,lack=s.plan(want,st); t=0
-        no={i for i in lack if i not in MINED}
+        if any(i in lack for _,_,i in s.pull): s.fetch(lack); st=g.stock(); jobs,lack=s.plan(want,st)
+        no={i for i in lack if i not in MINED|{p[2] for p in s.pull}}
         def dead(r): return r in no or any(dead(a) for a,_,_ in REC[r]['i'] if a in dict(jobs) or a in no)
         gone=[r for r,_ in jobs if dead(r)]
         if lack: g.say('  shop lacks',lack,'so not made: '+str(gone) if gone else 'waits for it')
@@ -87,3 +99,11 @@ def raise_stage(g,shop,name,W,idle=None,wait=900,parts=None):
         g.run(5); t+=5; idle and idle()
     gh=g.ghosts(); g.say(name,'stands' if not gh else f'waits on {g.short() or gh}')
     return not gh
+
+class Study:
+    """keeps the research queue full from a list; names whose groundwork is missing wait"""
+    def __init__(s,g,names): s.g=g; s.names=list(names)
+    def __call__(s):
+        t=';'.join(s.names)
+        s.g.lua(f"local q=#f.research_queue for n in ('{t};'):gmatch('([^;]+);') do if q>=7 then break end local t=f.technologies[n] if t and not t.researched then local dup=false for _,k in pairs(f.research_queue) do if k.name==n then dup=true end end if not dup and f.add_research(n) then q=#f.research_queue end end end")
+PATH="logistic-science-pack steel-processing logistics military gun-turret stone-wall automation-2 electric-energy-distribution-1 engine advanced-material-processing fluid-handling oil-gathering military-2 oil-processing sulfur-processing plastics advanced-circuit chemical-science-pack research-speed-1 military-science-pack battery physical-projectile-damage-1 weapon-shooting-speed-1 flammables logistics-2 concrete modules research-speed-2 laser processing-unit advanced-oil-processing low-density-structure advanced-material-processing-2 lubricant laser-turret rocket-fuel electric-engine robotics construction-robotics worker-robots-speed-2 logistic-robotics rocket-silo space-platform space-science-pack".split()

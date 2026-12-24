@@ -235,11 +235,11 @@ S4=[lambda:(iron2(),iron2_nets(),w.poles(SP))]
 
 def port6():
     w.begin('port6'); w.put('roboport',74,36)
-KILNS=[]
+KILNS=[]; PULL=[]
 def bricks2():
     w.begin('bricks')
     for i in range(4):
-        x=59+4*i; w.put('electric-mining-drill',x,-20,N); w.put('stone-furnace',x+1,-22); w.ins(x+1,-23,N); w.put('passive-provider-chest' if i<2 else 'storage-chest',x+1,-24); KILNS.append((x+1,-22))
+        x=59+4*i; w.put('electric-mining-drill',x,-20,N); w.put('stone-furnace',x+1,-22); w.ins(x+1,-23,N); w.put('iron-chest',x+1,-24); PULL.append((x+1,-24,'stone-brick')); KILNS.append((x+1,-22))
 def steel():
     """coal eastward, twenty-four furnaces of steel, the bus's steel lane and a chest off it"""
     w.begin('steel'); mine(51,pitch(36,8),E,36,65,'coal')
@@ -248,7 +248,7 @@ def steel():
     w.route((66,51),E,(X-5,Y+5),E); w.route((X-3,Y+4),E,(X-1,Y+1),N); w.route((X-3,Y+5),E,(X-1,Y+9),S)
     a=tap('fe2',84,'S'); w.split(82,51,W); w.route(a,E,(83,51),W) 
     w.route((81,51),W,(X-1,Y-1),S); w.route((81,52),W,(X-1,Y+11),N)
-    lane('steel',98,125); w.route((X+23,Y+5),E,(97,BUS['steel']),E); tapchest(99,'steel','steel-plate',bar=10,kind='passive-provider-chest')
+    lane('steel',98,125); w.route((X+23,Y+5),E,(97,BUS['steel']),E); tapchest(99,'steel','steel-plate',bar=20,kind='iron-chest'); PULL.append((99,BUS['steel']-2,'steel-plate'))
 OX=[16,24,32,40]; OY=-22                                    # refinery middles
 CHEM={}
 def oil():
@@ -264,12 +264,49 @@ def oil():
     w.put('chemical-plant',26,-4,S,recipe='sulfur'); w.ins(27,-5,N); w.fport(28,-1,'water'); w.fport(26,-1,'gas')
     w.b(23,-12,E,8); w.b(24,-6,E,10)
     w.pipe([(7,-12),(12,-12),(17,-12)]+[(x+1,OY+3) for x in OX],'crude')
-    w.pipe([(x+2,OY-3) for x in reversed(OX)],'gas'); w.pipe([(28,-11),(24,-11)],'gas'); w.pipe([(42,OY-3),(28,-11)],'gas'); w.pipe([(24,-11),(26,-1)],'gas')
+    w.pipe([(x+2,OY-3) for x in reversed(OX)],'gas'); w.pipe([(18,OY-3),(22,-15),(23,-15),(24,-15),(28,-15)],'gas'); w.pipe([(28,-15),(28,-11)],'gas',into=S); w.pipe([(24,-15),(24,-11)],'gas',into=S); w.pipe([(22,-15),(26,-1)],'gas',into=N)
     w.pipe([(-8,-8),(28,-1)],'water')
     w.fport(-8,-8,'water')
-    lane('chem',46,125); w.route((34,-6),E,(45,13),E)
+    w.route((34,-6),E,(127,5),E,avoid=box(112,-3,125,14))
     # coal: off the eastward line, over the bus
     w.take(63,51); w.split(63,50,E); w.route((64,50),E,(22,-12),E)
+def arow(x,y,n,r,am='assembling-machine-1',near=1,far=1,out=True,flow=E):
+    '''a row of machines under two belts (far y, near y+1), their packs on a belt under them (y+7)'''
+    for i in range(n):
+        X=x+3*i; asm(X,y+3,r,am)
+        if near: w.ins(X,y+2,S)
+        if far: w.ins(X+1,y+2,S,'long-handed-inserter')
+        w.ins(X+1,y+6,S)
+    if out: w.b(x if flow==E else x+3*n-1,y+7,flow,3*n)
+def buslanes(x1,*names):
+    for n in names: lane(n,END[n]+1,x1)
+def port_moved():
+    """the kit's ports are spent, new ones need blue science: the one at the iron rows goes east"""
+    w.begin('port_moved'); w.take(-16,48); w.reserved|=box(130,-11,200,13); w.put('roboport',142,-16); w.poles(SP); w.reserved-=box(130,-11,200,12)
+def redcirc(n=10):
+    w.begin('redcirc'); buslanes(215,'fe1','cu1','gc','steel','fe2')
+    # cable
+    w.b(115,10,E,9); w.b(115,4,E,10); w.ug(125,4,E,3); w.b(130,4,E,3*n)
+    for i in range(3): x=115+3*i; asm(x,6,'copper-cable'); w.ins(x,9,N,'fast-inserter'); w.ins(x+1,5,N,'fast-inserter'); w.ins(x+2,5,N,'fast-inserter')
+    a=tap('cu1',112); w.route(a,E,(114,10),E)
+    a=tap('gc',122); w.route(a,E,(124,5),N)
+    w.b(128,5,E,3*n+2); arow(130,4,n,'advanced-circuit')
+def blue(B=166,n=11,m=10):
+    """engines above, packs below; circuits come in from the west on one lane, engines on the other"""
+    w.begin('blue')
+    arow(B,4,n,'chemical-science-pack',flow=W); w.b(B-1,4,E,3*n+1); w.b(160,5,E,B-160+3*n)
+    # pipes, gears
+    w.b(B-24,-1,E,16)
+    for x in (B-24,B-21): asm(x,-5,'pipe'); w.ins(x,-2,N); w.ins(x+1,-2,N); w.ins(x+1,-6,N)
+    for x in (B-14,B-11): asm(x,-5,'iron-gear-wheel'); w.ins(x,-2,N); w.ins(x+1,-2,N); w.ins(x+1,-6,N)
+    w.b(B-24,-7,E,7); w.b(B-14,-7,E,6)
+    a=tap('fe1',B-28); w.route(a,E,(B-25,-1),E)
+    arow(B,-9,m,'engine-unit',flow=W); w.b(B-1,-9,E,3*m+1); w.b(B-3,-8,E,3*m+3)
+    a=tap('steel',B-10); lanes(B-4,-8,E,L=((B-8,-7),E),R=(a,E)); w.route((B-17,-7),E,(B-2,-9),E)
+    # packs
+    w.route((B-1,-2),W,(B-2,3),S); w.b(B-2,4,E,1); w.route((160,11),E,(B-3,4),E)
+    w.route((B-1,11),W,(LX-1,LY+5),E)
+S7=[port_moved,lambda:(redcirc(),w.poles(SP)),lambda:(blue(),w.poles(SP))]
 S6=[lambda:(oil(),w.poles(SP))]
 S5=[lambda:(port6(),w.poles(SP),bricks2(),w.poles(SP)),lambda:(steel(),w.poles(SP))]
-PRE=[S4,S5]
+PRE=[S4,S5,S6,S7]
