@@ -11,7 +11,19 @@ def field(ore):
             n, x, y = ln.split(); FIELD.setdefault(n, set()).add((int(x), int(y)))
     return FIELD[ore]
 def coalmine(i, j):
-    b = mine(i, j, 'coal', field('coal'), ss=(69, 77), y0=33, y1=82, tier=RED); fuel(b, 87, field('coal'), 'N', 14, 48); return b
+    b = mine(i, j, 'coal', field('coal'), ss=(69, 77), y0=33, y1=82, tier=RED); fuel(b, 87, field('coal'), 'N', 14, 48); west_coal(b); return b
+def west_coal(b, c=62, y0=33, y1=82, port=(56, 60, 63, 66)):
+    """a second loading place, on the west side, with a shaft of its own (what the first gives was less than is burnt)"""
+    F = field('coal'); w, inn = b.cells('W'); dx, dy = VEC[inn]; b.st.append(('W', 'L', ['coal'])); ys = []; ok = []
+    for cs in w:
+        for x, y in cs: b.at(b.hand, x, y, d=inn); b.at(b.chest, x+dx, y+dy); b.at(b.hand, x+2*dx, y+2*dy, d=inn); ok.append((x+3*dx, y+3*dy))
+    for y in range(y0, y1-1, 3):
+        for sx, d in ((-3, E), (1, W)):
+            X, Y = b.c(c+sx, y)
+            if sum((X+i, Y+j) in F for i in range(-1, 4) for j in range(-1, 4)) < 8 or any(q in b.L.occ for q in [(X+i, Y+j) for i in range(3) for j in range(3)]): continue
+            if sx < 0 and y+2 >= port[1] and y <= port[3]: continue      # the fourth port stands there
+            b.L.at('electric-mining-drill', X, Y, 3, 3, d); ys.append(y); b.drills += 1
+    cx = ok[0][0]; b.path([(c, max(ys)+2), (c, y0-2), (cx, y0-2), (cx, max(y for _, y in ok))], tier=RED)
 def copper0(i, j):
     b = mine(i, j, 'copper-ore', field('copper-ore'), ns=(36, 44), y0=11, y1=34); store(b, 'W', ['iron-plate', 'copper-plate'], 25)
     store(b, 'S', ['steel-plate']); store(b, 'E', ['electronic-circuit', 'advanced-circuit']); return b

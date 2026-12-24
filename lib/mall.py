@@ -29,7 +29,7 @@ def mall(g, want, minutes, step=3, hook=None):
                 busy = [v for v in now.values() if v]
                 c = [q for q in lack if all(S.get(i, 0) >= 3*a for i, a in R[q]['ing'].items())]
                 c = sorted(c, key=lambda q: (busy.count(q), S.get(q, 0)/want[q]))
-                c = [q for q in c if busy.count(q) < (1 if (want[q]-S.get(q, 0))*R[q]['t']/R[q]['out'] < 60 else 3)]
+                c = [q for q in c if busy.count(q) < (1 if (want[q]-S.get(q, 0))*R[q]['t']/R[q]['out'] < 60 else 3 if len(want) > 4 else 12)]
                 n = c[0] if c else k if k and k in lack else None
                 if n != k or m not in now:
                     now[m] = n; changed.add(chest)
