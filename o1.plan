@@ -34,15 +34,15 @@ from start
   paste out/m_transport-belt.fkp @0,0 ghosts
   when made assembling-machine-1 >= 4
   paste out/core_o.fkp @0,0 ghosts
-  paste out/m_inserter.fkp @0,0 ghosts
-  when made assembling-machine-1 >= 5
-  paste out/m_electric-mining-drill.fkp @0,0 ghosts
-  when made assembling-machine-1 >= 6
   paste out/m_stone-furnace.fkp @0,0 ghosts
-  when made assembling-machine-1 >= 7
+  when made assembling-machine-1 >= 5
   paste out/m_red2.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 6
+  paste out/m_electric-mining-drill.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 7
+  paste out/m_inserter.fkp @0,0 ghosts
   save o1
-  at +5m
+  at +1m
   save o1b
   stop
 ]
@@ -58,4 +58,5 @@ on f2 repeat 90s when done fuel and time < 40m do carry coal 4 in @-23,74 --name
 on f3 repeat 90s when done fuel and time < 40m do carry coal 4 in @-21,74 --name burner-mining-drill
 on f4 repeat 90s when done fuel and time < 40m do carry coal 4 in @-18,74 --name burner-mining-drill
 on f5 repeat 90s when done fuel and time < 40m do carry coal 4 in @-16,74 --name burner-mining-drill
+on keep repeat 1m when done fuel and alert no-research do research electric-mining-drill logistics logistic-science-pack steel-processing electric-energy-distribution-1
 end +45m

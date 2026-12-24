@@ -157,16 +157,14 @@ w 0 red core.frame/medium-electric-pole@-37,33 core.iron-gear-wheel.h/inserter@-
 w 0 red core.frame/medium-electric-pole@-37,47 core.automation-science-pack.h/inserter@-35,46
 w 0 red core.frame/medium-electric-pole@-31,54 core.transport-belt.h/inserter@-33,53
 w 0 red core.frame/medium-electric-pole@-31,47 core.inserter.h/inserter@-33,50
-w 0 red core.frame/medium-electric-pole@-27,75 core.smelt/inserter@-25,73
-w 0 red core.frame/medium-electric-pole@-20,75 core.smelt/inserter@-23,73
-w 0 red core.frame/medium-electric-pole@-20,75 core.smelt/inserter@-21,73
-w 0 red core.frame/medium-electric-pole@-20,75 core.smelt/inserter@-18,73
-w 0 red core.frame/medium-electric-pole@-13,75 core.smelt/inserter@-16,73
-w 0 red core.frame/medium-electric-pole@-13,75 core.smelt/inserter@-14,73
-w 0 red core.frame/medium-electric-pole@-13,75 core.smelt/inserter@-11,73
-w 0 red core.frame/medium-electric-pole@-6,75 core.smelt/inserter@-9,73
-w 0 red core.frame/medium-electric-pole@-34,75 core.decider-combinator.h/inserter@-31,73
-w 0 red core.frame/medium-electric-pole@-27,75 core.constant-combinator.h/inserter@-28,73
+w 0 red core.frame/medium-electric-pole@-34,75 core.ask/fast-inserter@-37,77
+w 0 red core.frame/medium-electric-pole@-34,75 core.ask/fast-inserter@-36,77
+w 0 red core.frame/medium-electric-pole@-34,75 core.lend/fast-inserter@-31,73
+w 0 red core.frame/medium-electric-pole@-27,75 core.lend/fast-inserter@-30,73
+w 0 red core.frame/medium-electric-pole@-27,75 core.lend/fast-inserter@-29,73
+w 0 red core.frame/medium-electric-pole@-27,75 core.lend/fast-inserter@-28,73
+w 0 red core.frame/medium-electric-pole@-31,33 core.ask/fast-inserter@-33,36
+w 0 red core.frame/medium-electric-pole@-34,75 core.lend/fast-inserter@-33,77
 w 0 green core.drills/electric-mining-drill@-42,28 core.belt/transport-belt@-40,28
 w 0 green core.drills/electric-mining-drill@-42,31 core.belt/transport-belt@-40,29
 w 0 green core.drills/electric-mining-drill@-42,35 core.belt/transport-belt@-40,35
@@ -200,19 +198,14 @@ w 0 green core.iron-gear-wheel.h/inserter@-35,36 core.belt/transport-belt@-34,38
 w 0 green core.automation-science-pack.h/inserter@-35,46 core.belt/transport-belt@-34,46
 w 0 green core.transport-belt.h/inserter@-33,53 core.belt/transport-belt@-34,53
 w 0 green core.inserter.h/inserter@-33,50 core.belt/transport-belt@-34,52
-w 0 green core.smelt/inserter@-25,73 core.belt/transport-belt@-25,72
-w 0 green core.smelt/inserter@-23,73 core.belt/transport-belt@-23,72
-w 0 green core.smelt/inserter@-21,73 core.belt/transport-belt@-21,72
-w 0 green core.smelt/inserter@-18,73 core.belt/transport-belt@-18,72
-w 0 green core.smelt/inserter@-16,73 core.belt/transport-belt@-16,72
-w 0 green core.smelt/inserter@-14,73 core.belt/transport-belt@-14,72
-w 0 green core.smelt/inserter@-11,73 core.belt/transport-belt@-11,72
-w 0 green core.smelt/inserter@-9,73 core.belt/transport-belt@-9,72
-w 0 green core.decider-combinator.h/inserter@-31,73 core.belt/transport-belt@-31,72
-w 0 green core.constant-combinator.h/inserter@-28,73 core.belt/transport-belt@-28,72
-w 0 red core.belt/transport-belt@-40,60 core.guard/decider-combinator@-44,61.in
-w 0 red core.guard/constant-combinator@-44,62 core.guard/decider-combinator@-44,61.in
-w 0 red core.guard/decider-combinator@-44,61.out core.frame/medium-electric-pole@-43,61
+w 0 green core.ask/fast-inserter@-37,77 core.belt/transport-belt@-37,78
+w 0 green core.ask/fast-inserter@-36,77 core.belt/transport-belt@-36,78
+w 0 green core.lend/fast-inserter@-31,73 core.belt/transport-belt@-31,72
+w 0 green core.lend/fast-inserter@-30,73 core.belt/transport-belt@-30,72
+w 0 green core.lend/fast-inserter@-29,73 core.belt/transport-belt@-29,72
+w 0 green core.lend/fast-inserter@-28,73 core.belt/transport-belt@-28,72
+w 0 green core.ask/fast-inserter@-33,36 core.belt/transport-belt@-34,38
+w 0 green core.lend/fast-inserter@-33,77 core.belt/transport-belt@-33,78
 w 0 green core.belt/transport-belt@-34,24 core.belt/transport-belt@-34,25
 w 0 green core.belt/transport-belt@-34,25 core.belt/transport-belt@-34,26
 w 0 green core.belt/transport-belt@-34,26 core.belt/transport-belt@-34,27
@@ -364,6 +357,12 @@ e coal/passive-provider-chest@48,51 passive-provider-chest 48,51
 e coal/passive-provider-chest@48,57 passive-provider-chest 48,57
 e coal/passive-provider-chest@50,50 passive-provider-chest 50,50
 e coal/passive-provider-chest@50,56 passive-provider-chest 50,56
+e core.ask/fast-inserter@-33,36 fast-inserter -33,36 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"stone","type":"item"},"comparator":"<","constant":1}'
+e core.ask/fast-inserter@-36,77 fast-inserter -36,77 circuit_enabled=true circuit_condition='{"first_signal":{"name":"coal","type":"item"},"comparator":"<","constant":3}'
+e core.ask/fast-inserter@-37,77 fast-inserter -37,77 circuit_enabled=true circuit_condition='{"first_signal":{"name":"coal","type":"item"},"comparator":"<","constant":3}'
+e core.ask/requester-chest@-32,36 requester-chest -32,36 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":50}]}]}'
+e core.ask/requester-chest@-36,76 requester-chest -36,76 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":100}]}]}'
+e core.ask/requester-chest@-37,76 requester-chest -37,76 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":100}]}]}'
 e core.assembling-machine-1.h/inserter@-29,57 inserter -29,57 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"assembling-machine-1","type":"item"},"comparator":"<","constant":12}'
 e core.assembling-machine-1.h/inserter@-33,55 inserter -33,55 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
 e core.assembling-machine-1.h/inserter@-33,56 inserter -33,56 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
@@ -547,33 +546,32 @@ e core.belt/transport-belt@-8,72 transport-belt -8,72 E circuit_read_hand_conten
 e core.belt/transport-belt@-8,78 transport-belt -8,78 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e core.belt/transport-belt@-9,72 transport-belt -9,72 E circuit_read_hand_contents=true circuit_contents_read_mode=1
 e core.belt/transport-belt@-9,78 transport-belt -9,78 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e core.constant-combinator.h/inserter@-28,73 inserter -28,73 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"constant-combinator","type":"item"},"comparator":"<","constant":1}'
-e core.constant-combinator.h/inserter@-29,73 inserter -29,73 use_filters=true filters='[{"index":1,"name":"copper-cable","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
-e core.constant-combinator.h/inserter@-30,73 inserter -30,73 use_filters=true filters='[{"index":1,"name":"copper-cable","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
+e core.burners/burner-mining-drill@-16,74 burner-mining-drill -16,74
+e core.burners/burner-mining-drill@-18,74 burner-mining-drill -18,74
+e core.burners/burner-mining-drill@-21,74 burner-mining-drill -21,74
+e core.burners/burner-mining-drill@-23,74 burner-mining-drill -23,74
+e core.burners/burner-mining-drill@-25,74 burner-mining-drill -25,74
 e core.copper-cable.h/inserter@-35,27 inserter -35,27 E use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="}]'
 e core.copper-cable.h/inserter@-35,29 inserter -35,29 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-cable","type":"item"},"comparator":"<","constant":4}'
-e core.decider-combinator.h/inserter@-31,73 inserter -31,73 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"decider-combinator","type":"item"},"comparator":"<","constant":1}'
-e core.decider-combinator.h/inserter@-32,73 inserter -32,73 use_filters=true filters='[{"index":1,"name":"copper-cable","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
-e core.decider-combinator.h/inserter@-33,73 inserter -33,73 use_filters=true filters='[{"index":1,"name":"copper-cable","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
-e core.drills/electric-mining-drill@-11,70 electric-mining-drill -11,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills/electric-mining-drill@-15,70 electric-mining-drill -15,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills/electric-mining-drill@-18,70 electric-mining-drill -18,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
+e core.drills/electric-mining-drill@-11,70 electric-mining-drill -11,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills/electric-mining-drill@-15,70 electric-mining-drill -15,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills/electric-mining-drill@-18,70 electric-mining-drill -18,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
 e core.drills/electric-mining-drill@-42,28 electric-mining-drill -42,28 E circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"copper-ore","type":"item"},"comparator":"<","constant":3}'
 e core.drills/electric-mining-drill@-42,31 electric-mining-drill -42,31 E circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"copper-ore","type":"item"},"comparator":"<","constant":3}'
 e core.drills/electric-mining-drill@-42,35 electric-mining-drill -42,35 E circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"copper-ore","type":"item"},"comparator":"<","constant":3}'
 e core.drills/electric-mining-drill@-42,38 electric-mining-drill -42,38 E circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"copper-ore","type":"item"},"comparator":"<","constant":3}'
-e core.drills/electric-mining-drill@-8,70 electric-mining-drill -8,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills0/electric-mining-drill@-22,70 electric-mining-drill -22,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills0/electric-mining-drill@-25,70 electric-mining-drill -25,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills0/electric-mining-drill@-29,70 electric-mining-drill -29,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills2/electric-mining-drill@-11,80 electric-mining-drill -11,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills2/electric-mining-drill@-15,80 electric-mining-drill -15,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills2/electric-mining-drill@-18,80 electric-mining-drill -18,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills2/electric-mining-drill@-22,80 electric-mining-drill -22,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills2/electric-mining-drill@-25,80 electric-mining-drill -25,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills2/electric-mining-drill@-29,80 electric-mining-drill -29,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills2/electric-mining-drill@-32,80 electric-mining-drill -32,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills2/electric-mining-drill@-8,80 electric-mining-drill -8,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
+e core.drills/electric-mining-drill@-8,70 electric-mining-drill -8,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills0/electric-mining-drill@-22,70 electric-mining-drill -22,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills0/electric-mining-drill@-25,70 electric-mining-drill -25,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills0/electric-mining-drill@-29,70 electric-mining-drill -29,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills2/electric-mining-drill@-11,80 electric-mining-drill -11,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills2/electric-mining-drill@-15,80 electric-mining-drill -15,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills2/electric-mining-drill@-18,80 electric-mining-drill -18,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills2/electric-mining-drill@-22,80 electric-mining-drill -22,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills2/electric-mining-drill@-25,80 electric-mining-drill -25,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills2/electric-mining-drill@-29,80 electric-mining-drill -29,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills2/electric-mining-drill@-32,80 electric-mining-drill -32,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills2/electric-mining-drill@-8,80 electric-mining-drill -8,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
 e core.electric-mining-drill.h/inserter@-29,46 inserter -29,46 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"electric-mining-drill","type":"item"},"comparator":"<","constant":12}'
 e core.electric-mining-drill.h/inserter@-33,44 inserter -33,44 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
 e core.electric-mining-drill.h/inserter@-33,45 inserter -33,45 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
@@ -641,8 +639,6 @@ e core.goods0/transport-belt@-28,64 transport-belt -28,64 S
 e core.goods0/transport-belt@-28,65 transport-belt -28,65 S
 e core.goods0/transport-belt@-28,66 transport-belt -28,66 S
 e core.goods0/transport-belt@-28,67 transport-belt -28,67 S
-e core.guard/constant-combinator@-44,62 constant-combinator -44,62 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":2,"name":"constant-combinator","quality":"normal","comparator":"=","type":"item","count":-6},{"index":3,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":-90},{"index":4,"name":"copper-ore","quality":"normal","comparator":"=","type":"item","count":-80},{"index":5,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":-110},{"index":6,"name":"decider-combinator","quality":"normal","comparator":"=","type":"item","count":-6},{"index":7,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":-60},{"index":8,"name":"inserter","quality":"normal","comparator":"=","type":"item","count":-14},{"index":9,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":-80},{"index":10,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-220},{"index":11,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-250},{"index":12,"name":"iron-stick","quality":"normal","comparator":"=","type":"item","count":-24},{"index":13,"name":"logistic-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":14,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":-30},{"index":15,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":-20},{"index":16,"name":"transport-belt","quality":"normal","comparator":"=","type":"item","count":-14}]}]}'
-e core.guard/decider-combinator@-44,61 decider-combinator -44,61 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","constant":0}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":true}]}'
 e core.inserter.h/inserter@-29,50 inserter -29,50 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"inserter","type":"item"},"comparator":"<","constant":60}'
 e core.inserter.h/inserter@-33,48 inserter -33,48 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
 e core.inserter.h/inserter@-33,49 inserter -33,49 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
@@ -655,44 +651,31 @@ e core.lab.h/inserter@-33,62 inserter -33,62 W use_filters=true filters='[{"inde
 e core.lab.h/inserter@-33,63 inserter -33,63 W use_filters=true filters='[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":3,"name":"transport-belt","quality":"normal","comparator":"="}]'
 e core.labs/inserter@-35,21 inserter -35,21 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"production-science-pack","quality":"normal","comparator":"="}]'
 e core.labs/inserter@-39,21 inserter -39,21 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"production-science-pack","quality":"normal","comparator":"="}]'
+e core.lend/fast-inserter@-28,73 fast-inserter -28,73 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":4}'
+e core.lend/fast-inserter@-29,73 fast-inserter -29,73 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-ore","type":"item"},"comparator":"<","constant":2}'
+e core.lend/fast-inserter@-30,73 fast-inserter -30,73 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":4}'
+e core.lend/fast-inserter@-31,73 fast-inserter -31,73 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":6}'
+e core.lend/fast-inserter@-33,77 fast-inserter -33,77 circuit_enabled=true circuit_condition='{"first_signal":{"name":"transport-belt","type":"item"},"comparator":"<","constant":1}'
+e core.lend/requester-chest@-28,74 requester-chest -28,74 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-ore","quality":"normal","comparator":"=","count":50}]}]}'
+e core.lend/requester-chest@-29,74 requester-chest -29,74 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-ore","quality":"normal","comparator":"=","count":50}]}]}'
+e core.lend/requester-chest@-30,74 requester-chest -30,74 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":50}]}]}'
+e core.lend/requester-chest@-31,74 requester-chest -31,74 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":50}]}]}'
+e core.lend/requester-chest@-33,76 requester-chest -33,76 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"transport-belt","quality":"normal","comparator":"=","count":5}]}]}'
 e core.smelt/fast-inserter@-41,59 fast-inserter -41,59 E use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
 e core.smelt/fast-inserter@-41,62 fast-inserter -41,62 E use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
 e core.smelt/fast-inserter@-41,66 fast-inserter -41,66 E use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
 e core.smelt/fast-inserter@-41,69 fast-inserter -41,69 E use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e core.smelt/inserter@-10,73 inserter -10,73 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e core.smelt/inserter@-11,73 inserter -11,73 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":1}'
-e core.smelt/inserter@-12,73 inserter -12,73 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e core.smelt/inserter@-14,73 inserter -14,73 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":1}'
-e core.smelt/inserter@-15,73 inserter -15,73 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e core.smelt/inserter@-16,73 inserter -16,73 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":1}'
-e core.smelt/inserter@-17,73 inserter -17,73 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e core.smelt/inserter@-18,73 inserter -18,73 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":1}'
-e core.smelt/inserter@-19,73 inserter -19,73 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e core.smelt/inserter@-21,73 inserter -21,73 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":1}'
-e core.smelt/inserter@-22,73 inserter -22,73 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e core.smelt/inserter@-23,73 inserter -23,73 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":1}'
-e core.smelt/inserter@-24,73 inserter -24,73 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e core.smelt/inserter@-25,73 inserter -25,73 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":1}'
-e core.smelt/inserter@-26,73 inserter -26,73 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
 e core.smelt/inserter@-33,24 inserter -33,24 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
 e core.smelt/inserter@-33,25 inserter -33,25 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":4}'
 e core.smelt/inserter@-33,27 inserter -33,27 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
 e core.smelt/inserter@-33,28 inserter -33,28 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":4}'
-e core.smelt/inserter@-41,58 inserter -41,58 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":13}'
-e core.smelt/inserter@-41,60 inserter -41,60 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":13}'
-e core.smelt/inserter@-41,63 inserter -41,63 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":13}'
+e core.smelt/inserter@-41,58 inserter -41,58 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":10}'
+e core.smelt/inserter@-41,60 inserter -41,60 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":10}'
+e core.smelt/inserter@-41,63 inserter -41,63 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":10}'
 e core.smelt/inserter@-41,64 inserter -41,64 E use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e core.smelt/inserter@-41,65 inserter -41,65 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":13}'
-e core.smelt/inserter@-41,67 inserter -41,67 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":13}'
-e core.smelt/inserter@-41,70 inserter -41,70 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":13}'
-e core.smelt/inserter@-9,73 inserter -9,73 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":1}'
-e core.smelt/stone-furnace@-11,75 stone-furnace -11,75
-e core.smelt/stone-furnace@-14,75 stone-furnace -14,75
-e core.smelt/stone-furnace@-16,75 stone-furnace -16,75
-e core.smelt/stone-furnace@-18,75 stone-furnace -18,75
-e core.smelt/stone-furnace@-21,75 stone-furnace -21,75
-e core.smelt/stone-furnace@-23,75 stone-furnace -23,75
-e core.smelt/stone-furnace@-25,75 stone-furnace -25,75
+e core.smelt/inserter@-41,65 inserter -41,65 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":10}'
+e core.smelt/inserter@-41,67 inserter -41,67 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":10}'
+e core.smelt/inserter@-41,70 inserter -41,70 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":10}'
 e core.smelt/stone-furnace@-31,25 stone-furnace -31,25
 e core.smelt/stone-furnace@-31,28 stone-furnace -31,28
 e core.smelt/stone-furnace@-42,58 stone-furnace -42,58
@@ -701,14 +684,8 @@ e core.smelt/stone-furnace@-42,63 stone-furnace -42,63
 e core.smelt/stone-furnace@-42,65 stone-furnace -42,65
 e core.smelt/stone-furnace@-42,67 stone-furnace -42,67
 e core.smelt/stone-furnace@-42,70 stone-furnace -42,70
-e core.smelt/stone-furnace@-9,75 stone-furnace -9,75
-e core.steel-furnace.h/inserter@-29,60 inserter -29,60 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"steel-furnace","type":"item"},"comparator":"<","constant":40}'
-e core.steel-furnace.h/inserter@-33,58 inserter -33,58 W use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"stone-brick","quality":"normal","comparator":"="}]'
-e core.steel-furnace.h/inserter@-33,59 inserter -33,59 W use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"stone-brick","quality":"normal","comparator":"="}]'
-e core.tap/inserter@-33,33 inserter -33,33 W use_filters=true filters='[{"index":1,"name":"decider-combinator","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"decider-combinator","type":"item"},"comparator":"<","constant":6}'
-e core.tap/inserter@-33,40 inserter -33,40 W use_filters=true filters='[{"index":1,"name":"constant-combinator","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"constant-combinator","type":"item"},"comparator":"<","constant":6}'
-e core.tap/passive-provider-chest@-32,33 passive-provider-chest -32,33
-e core.tap/passive-provider-chest@-32,40 passive-provider-chest -32,40
+e core.stone-furnace.h/inserter@-29,60 inserter -29,60 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"stone-furnace","type":"item"},"comparator":"<","constant":40}'
+e core.stone-furnace.h/inserter@-33,58 inserter -33,58 W use_filters=true filters='[{"index":1,"name":"stone","quality":"normal","comparator":"="}]'
 e core.transport-belt.h/fast-inserter@-33,51 fast-inserter -33,51 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="}]'
 e core.transport-belt.h/fast-inserter@-33,52 fast-inserter -33,52 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="}]'
 e core.transport-belt.h/inserter@-29,53 inserter -29,53 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"transport-belt","type":"item"},"comparator":"<","constant":200}'

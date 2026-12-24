@@ -80,12 +80,14 @@ if __name__ == "__main__":
     full = L.write("core"); print("all:", dict(full))
     port = lambda k, e=None: k.startswith(("port", "line", "stands"))
     L.write("ports", port)
-    a = L.write("core_a", lambda k, e: not machine(e) and not (e["tag"] == "core.labs" and e["y"] < 21) and not (e["tag"] == "core.smelt" and (-41 >= e["x"] and e["y"] < 58 or e["x"] > -34 and e["y"] > 28 and e["y"] < 60)) and not any(t in k for t in later) and not port(k) or "electric-pole" in e["name"]); print("first:", dict(a))
+    if "--opening" not in sys.argv: port = None
+    a = L.write("core_a" if port else "core_unused", lambda k, e: not machine(e) and not (e["tag"] == "core.labs" and e["y"] < 21) and not (e["tag"] == "core.smelt" and (-41 >= e["x"] and e["y"] < 58 or e["x"] > -34 and e["y"] > 28 and e["y"] < 60)) and not any(t in k for t in later) and not k.startswith(("port", "line", "stands")) or "electric-pole" in e["name"]); print("first:", dict(a))
     b = L.write("core_o" if "--opening" in sys.argv else "core_b", lambda k, e: e["tag"] not in ("core.burners", "core.guard") and not machine(e)); print("then:", dict(b))
     if GUARD: L.write("core_g", lambda k, e: e["tag"] != "core.burners"); sys.exit()
     for n in ("stone-furnace" if "--opening" in sys.argv else "steel-furnace", "iron-gear-wheel", "copper-cable", "electronic-circuit", "lab", "automation-science-pack", "assembling-machine-1", "inserter", "transport-belt", "electric-mining-drill", "red2", "red3", "gear2", "cable2", "circuit2", "green1", "green2", "green3", "green4", "medium-electric-pole", "fast-inserter", "iron-stick") + (() if "--opening" in sys.argv else ("decider-combinator", "constant-combinator")):
+        if port is None and os.path.exists(f"{OUT}/m_{n}.fkp") and n not in ("steel-furnace", "decider-combinator", "constant-combinator"): continue
         c = L.write("m_" + n, lambda k, e: machine(e) and e["tag"] == "core." + n); assert sum(c.values()) == 1, (n, c)
-    L.write("lab1", lambda k, e: e["name"] == "lab" and e["y"] == 19 and e["x"] == -39)
+    if port: L.write("lab1", lambda k, e: e["name"] == "lab" and e["y"] == 19 and e["x"] == -39)
     L.write("labs", lambda k, e: e["name"] == "lab")
     for k, e in L.e.items():
         if e["name"] == "burner-mining-drill": print(k)
