@@ -205,6 +205,7 @@ NBILL = {"iron-plate": 160, "copper-plate": 80, "steel-plate": 20, "iron-gear-wh
 MORE = {"assembling-machine-1": 1, "electric-furnace": 1, "productivity-module": 2, "rail": 12, "flying-robot-frame": 1, "stone-wall": 2, "grenade": 1, "firearm-magazine": 4, "piercing-rounds-magazine": 1, "fast-inserter": 1}
 SBILL = {"iron-ore": 90, "copper-ore": 45, "iron-plate": 60}
 CHUNK = {"metallic-asteroid-chunk": 18, "carbonic-asteroid-chunk": 16, "oxide-asteroid-chunk": 10}
+OVER = {"carbon": 500, "ice": 300, "iron-ore": 250, "iron-plate": 500, "sulfur": 150, "copper-ore": 100, "calcite": 150}
 # what the free builder keeps in the hub, by stage; it makes the first of these (in the game's order) that is short
 BUILD1 = {"lab": 4}
 BUILD2 = {"inserter": 30, "transport-belt": 40, "assembling-machine-1": 4, "pipe": 60}
@@ -334,6 +335,10 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
         if i == 0: ps.append(A.post)
         else: ps.append(A.pole(-7, -7))
         s.net("red", [D3 + ".out", f"u{i + 1}"] + ps)
+    if not early:      # overboard: when the hold has too much of a thing, a hand throws it off the ship. Without this the hold fills, the return belts stop and so does everything
+        for x, (item, k) in zip((-12, -11, -10, -8, -7, -6, -5), OVER.items()):
+            s.add(f"over_{item}", "inserter", x, 4, N, **{**flt(item), **cond(item, ">", k)}); B.hubnet.append(f"over_{item}")
+        s.add("over_pole", POLE, -9, 4); B.poles.append("over_pole")
     # ---- wires: copper, and the hub's stock on green, over every pole
     poles = [k for k, v in s.e.items() if v[0] == POLE]
     for sp in (A, B): s.net("copper", sp.poles)
