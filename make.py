@@ -229,9 +229,10 @@ for q in range(98, 111, 2): l.put("stone-furnace", 19, q); l.put(IN, 17, q, "W",
 l.poles(); l.save()
 l = Lay("rotc"); l.put(SC, 36, 64, over=True, **ask(spoilage=1)); l.save()
 l = Lay("cabrq"); l.put(RQ, 60, 105, over=True, **ask(copper_plate=200)); l.save()      # the cable machine at 57,105 lives on this chest; advanced circuits stop without it
+l = Lay("steel2"); l.put(IN, 47, 92, "E"); l.put(SC, 46, 92, **ask(steel_plate=1)); l.poles(); l.save()      # the westmost steel furnace had its hand over another hand and never gave anything
 l = Lay("found")      # platform foundations: plates to cable to foundations, one requester for both
 l.put(RQ, 50, 49, **ask(copper_plate=100, steel_plate=100)); l.put(IN, 50, 48, "S", **filt("copper-plate")); l.put(A2, 49, 46, recipe="copper-cable"); l.put(FI, 51, 46, "W"); l.put(A2, 53, 46, recipe="space-platform-foundation")
-l.put(IN, 51, 49, "W", **filt("steel-plate")); l.put(IC, 52, 49); l.put(IN, 52, 48, "S"); l.put(IN, 55, 46, "W", **when("space-platform-foundation", "<", 300)); l.put(SC, 56, 46, **ask(space_platform_foundation=1)); l.poles(); l.save()
+l.put(IN, 51, 49, "W", **filt("steel-plate"), **when("space-platform-foundation", "<", 300)); l.put(IC, 52, 49, bar=2); l.put(IN, 52, 48, "S"); l.put(IN, 55, 46, "W", **when("space-platform-foundation", "<", 300)); l.put(SC, 56, 46, **ask(space_platform_foundation=1)); l.poles(); l.save()
 l = Lay("pad"); l.put("cargo-landing-pad", 38, 46); l.save()
 l = Lay("labrq"); l.put(RQ, 58, 76, over=True, **ask(automation_science_pack=20, logistic_science_pack=20, chemical_science_pack=20, space_science_pack=20)); l.save()
 

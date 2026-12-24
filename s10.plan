@@ -3037,16 +3037,15 @@ on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
   at +6s
   game --file lua/unload.lua
 ]
-recipe @30,69 biochamber rocket-fuel-from-jelly
-game --file lua/cap.lua at=31,64 item=jellynut n=300 above=1
-game --file lua/cap.lua at=28,69 item=jellynut n=60 above=1
+game --file lua/cap.lua at=55,46 item=space-platform-foundation n=300
+game --file lua/cap.lua at=51,49 item=space-platform-foundation n=300
 [ # goods for the platform
   request @50,95 requester-chest iron-plate=100 copper-plate=100 iron-gear-wheel=30 electronic-circuit=20
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h20: paste fast-inserter @49,95 E ghosts
-  when built h20
+  h22: paste fast-inserter @49,95 E ghosts
+  when built h22
   recipe @47,95 assembling-machine-1 assembling-machine-1
   game --file lua/cap.lua at=47,97 item=assembling-machine-1 n=10
   when have assembling-machine-1 >= 5
@@ -3054,8 +3053,8 @@ game --file lua/cap.lua at=28,69 item=jellynut n=60 above=1
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h21: paste fast-inserter @49,95 E ghosts
-  when built h21
+  h23: paste fast-inserter @49,95 E ghosts
+  when built h23
   recipe @47,95 assembling-machine-1 assembling-machine-2
   game --file lua/cap.lua at=47,97 item=assembling-machine-2 n=10
   when have assembling-machine-2 >= 5
@@ -3063,8 +3062,8 @@ game --file lua/cap.lua at=28,69 item=jellynut n=60 above=1
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h22: paste fast-inserter @49,95 E ghosts
-  when built h22
+  h24: paste fast-inserter @49,95 E ghosts
+  when built h24
   recipe @47,95 assembling-machine-1 fast-inserter
   game --file lua/cap.lua at=47,97 item=fast-inserter n=9
   when have fast-inserter >= 4
@@ -3072,8 +3071,8 @@ game --file lua/cap.lua at=28,69 item=jellynut n=60 above=1
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h23: paste fast-inserter @49,95 E ghosts
-  when built h23
+  h25: paste fast-inserter @49,95 E ghosts
+  when built h25
   recipe @47,95 assembling-machine-1 cargo-landing-pad
   game --file lua/cap.lua at=47,97 item=cargo-landing-pad n=6
   when have cargo-landing-pad >= 1
@@ -3083,8 +3082,8 @@ game --file lua/cap.lua at=28,69 item=jellynut n=60 above=1
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h24: paste fast-inserter @49,95 E ghosts
-  when built h24
+  h26: paste fast-inserter @49,95 E ghosts
+  when built h26
   recipe @47,95 assembling-machine-1 asteroid-collector
   game --file lua/cap.lua at=47,97 item=asteroid-collector n=8
   when have asteroid-collector >= 3
@@ -3092,8 +3091,8 @@ game --file lua/cap.lua at=28,69 item=jellynut n=60 above=1
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h25: paste fast-inserter @49,95 E ghosts
-  when built h25
+  h27: paste fast-inserter @49,95 E ghosts
+  when built h27
   recipe @47,95 assembling-machine-1 crusher
   game --file lua/cap.lua at=47,97 item=crusher n=9
   when have crusher >= 4
@@ -3101,8 +3100,8 @@ game --file lua/cap.lua at=28,69 item=jellynut n=60 above=1
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h26: paste fast-inserter @49,95 E ghosts
-  when built h26
+  h28: paste fast-inserter @49,95 E ghosts
+  when built h28
   recipe @47,95 assembling-machine-1 solar-panel
   game --file lua/cap.lua at=47,97 item=solar-panel n=13
   when have solar-panel >= 8
@@ -3110,8 +3109,8 @@ game --file lua/cap.lua at=28,69 item=jellynut n=60 above=1
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h27: paste fast-inserter @49,95 E ghosts
-  when built h27
+  h29: paste fast-inserter @49,95 E ghosts
+  when built h29
   recipe @47,95 assembling-machine-1 electric-furnace
   game --file lua/cap.lua at=47,97 item=electric-furnace n=7
   when have electric-furnace >= 2
@@ -3119,8 +3118,8 @@ game --file lua/cap.lua at=28,69 item=jellynut n=60 above=1
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h28: paste fast-inserter @49,95 E ghosts
-  when built h28
+  h30: paste fast-inserter @49,95 E ghosts
+  when built h30
   recipe @47,95 assembling-machine-1 gun-turret
   game --file lua/cap.lua at=47,97 item=gun-turret n=10
   when have gun-turret >= 5
@@ -3128,8 +3127,8 @@ game --file lua/cap.lua at=28,69 item=jellynut n=60 above=1
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h29: paste fast-inserter @49,95 E ghosts
-  when built h29
+  h31: paste fast-inserter @49,95 E ghosts
+  when built h31
   recipe @47,95 assembling-machine-1 iron-stick
   game --file lua/cap.lua at=47,97 item=iron-stick n=45
   when have iron-stick >= 40
@@ -3137,8 +3136,8 @@ game --file lua/cap.lua at=28,69 item=jellynut n=60 above=1
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h30: paste fast-inserter @49,95 E ghosts
-  when built h30
+  h32: paste fast-inserter @49,95 E ghosts
+  when built h32
   recipe @47,95 assembling-machine-1 medium-electric-pole
   game --file lua/cap.lua at=47,97 item=medium-electric-pole n=17
   when have medium-electric-pole >= 12
@@ -3146,8 +3145,8 @@ game --file lua/cap.lua at=28,69 item=jellynut n=60 above=1
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h31: paste fast-inserter @49,95 E ghosts
-  when built h31
+  h33: paste fast-inserter @49,95 E ghosts
+  when built h33
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   when have iron-gear-wheel >= 100
@@ -3156,8 +3155,8 @@ game --file lua/cap.lua at=28,69 item=jellynut n=60 above=1
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h32: paste fast-inserter @49,95 E ghosts
-  when built h32
+  h34: paste fast-inserter @49,95 E ghosts
+  when built h34
   recipe @47,95 assembling-machine-1 space-platform-starter-pack
   game --file lua/cap.lua at=47,97 item=space-platform-starter-pack n=6
   when have space-platform-starter-pack >= 1
@@ -3165,8 +3164,8 @@ game --file lua/cap.lua at=28,69 item=jellynut n=60 above=1
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h33: paste fast-inserter @49,95 E ghosts
-  when built h33
+  h35: paste fast-inserter @49,95 E ghosts
+  when built h35
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
 ]
