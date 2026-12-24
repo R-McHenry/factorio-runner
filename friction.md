@@ -12,3 +12,5 @@
 - Every `game --file` line in a repeat makes `sim play` read the whole world twice and, once a game minute, write a checkpoint: with a base of 10,000 pieces that is most of the play's real time. A word that says "this script changes nothing that conditions read" would help.
 - `sim play` over a `from` save that was copied anew (same content, new file time) starts from the beginning in place of the latest checkpoint.
 - `fk sim` status and stop are one word for two things: `sim stop` ends the play, and with no play running stops the planner.
+- `sim play` resumes before the first changed line's block **began waiting**: editing a `when` that has been pending since the start replays everything (three times on 24 December, about a minute of
+  clock each). New blocks at the end that begin with `when time >= N` resume at once.
