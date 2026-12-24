@@ -1,0 +1,4 @@
+-- marks for the robots every rock with tungsten in it that lies within a roboport's building range (or the spidertron's), as a deconstruction planner would: ARGS surface=S
+local s=game.surfaces[ARGS.kv.surface] local n,w=0,0 for _,e in pairs(s.find_entities_filtered{type='simple-entity'}) do local t=0 for _,p in pairs(e.prototype.mineable_properties.products or {}) do if p.name=='tungsten-ore' then t=(p.amount or (p.amount_min+p.amount_max)/2) end end
+ if t>0 and not e.to_be_deconstructed() then local near=false for _,r in pairs(s.find_entities_filtered{name='roboport',position=e.position,radius=78}) do if math.abs(r.position.x-e.position.x)<54 and math.abs(r.position.y-e.position.y)<54 then near=true end end
+  for _,r in pairs(s.find_entities_filtered{name='spidertron',position=e.position,radius=20}) do near=true end if near then e.order_deconstruction('player') n=n+1 w=w+t end end end rcon.print(n..' rocks marked, about '..w..' tungsten ore')

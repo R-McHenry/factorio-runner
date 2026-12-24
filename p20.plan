@@ -5,6 +5,10 @@ paste out/wren_rounds.fkp @0,0 ghosts on platform-1
 paste out/wren_rounds.fkp @0,0 ghosts on platform-2
 request @-64,-100 cargo-landing-pad space-science-pack=3000
 game --file lua/pause.lua research=off
+[ decon -27,-83,-27,-83
+  at +20s
+  paste out/s29_gears.fkp @0,0 ghosts            # no shelf took gears off the ring, and the roboports want 45 each
+]
 on helm1 repeat 5m when time < 300h do game --file lua/helm.lua name=wren -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
 on helm2 repeat 5m when time < 300h do game --file lua/helm.lua name=robin -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
 on way repeat 1m when time < 300h do game --file lua/where.lua
@@ -89,8 +93,8 @@ on way repeat 1m when time < 300h do game --file lua/where.lua
 ]
 [
   when done w1 and done w2 and done w3
-  game --file lua/ask.lua hub=wren cargo-landing-pad=1:1 big-electric-pole=5:5 roboport=3:3 storage-chest=4:4 medium-electric-pole=30:30 solar-panel=26:26 inserter=24:24 requester-chest=12:12 passive-provider-chest=9:9 pipe=25:25 accumulator=6:6 construction-robot=20:20 logistic-robot=40:40
-  game --file lua/ask.lua hub=robin pumpjack=1:1 assembling-machine-2=6:6 electric-mining-drill=2:2 offshore-pump=1:1 steel-chest=1:1 lab=5:5 efficiency-module=24:24 steel-plate=200:200 electronic-circuit=150:150 refined-concrete=80:80 lubricant-barrel=2:2 automation-science-pack=300:300 logistic-science-pack=300:300 chemical-science-pack=300:300 low-density-structure=60:60 rocket-fuel=60:60
+  game --file lua/ask.lua hub=wren cargo-landing-pad=1:1 big-electric-pole=5:5 roboport=3:3 storage-chest=4:4 medium-electric-pole=30:30 solar-panel=26:26 inserter=24:24 requester-chest=12:12 passive-provider-chest=9:9 pipe=25:25 accumulator=6:6 construction-robot=20:20 logistic-robot=40:40 ice=300:300
+  game --file lua/ask.lua hub=robin pumpjack=1:1 assembling-machine-2=6:6 electric-mining-drill=2:2 offshore-pump=1:1 steel-chest=1:1 lab=5:5 efficiency-module=24:24 steel-plate=200:200 electronic-circuit=150:150 refined-concrete=80:80 lubricant-barrel=2:2 automation-science-pack=300:300 logistic-science-pack=300:300 chemical-science-pack=300:300 low-density-structure=60:60 rocket-fuel=60:60 ice=200:200
   ready: warn "the seat on Vulcanus is in stock"
   save p20a
 ]
@@ -101,6 +105,6 @@ on way repeat 1m when time < 300h do game --file lua/where.lua
   when research planet-discovery-vulcanus
   save p20b
 ]
-on wrens repeat 1m when done ready do game --file lua/shuttle.lua name=wren a=nauvis b=fulgora full=2950 low=1300 unless=roboport space-science-pack=500
+on wrens repeat 1m when done ready do game --file lua/shuttle.lua name=wren a=nauvis b=fulgora full=2950 low=1300 unless=roboport
 on robins repeat 1m when done ready do game --file lua/shuttle.lua name=robin a=nauvis b=fulgora full=2950 low=1300 unless=lab space-science-pack=500
 end +2400m

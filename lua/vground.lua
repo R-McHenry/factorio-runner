@@ -1,0 +1,2 @@
+-- the ground of a planet round X,Y is laid out, as it is when a ship arrives and its pods look for a place: ARGS planet=P x=X y=Y r=CHUNKS
+local k=ARGS.kv local p=game.planets[k.planet] local s=p.surface or p.create_surface() s.request_to_generate_chunks({k.x,k.y},tonumber(k.r)) s.force_generate_chunk_requests() game.forces.player.chart(s,{{k.x-150,k.y-150},{k.x+150,k.y+150}}) rcon.print(s.name..' ready')
