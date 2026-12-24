@@ -47,10 +47,13 @@ class Shop:
         gone=[r for r,_ in jobs if dead(r)]
         if lack or gone: g.say('  shop lacks',lack,'so not made: '+str(gone) if gone else 'waits for it')
         jobs=[j for j in jobs if j[0] not in gone]
-        todo=[]
-        for r,c in jobs:
-            m=min([200]+[STACK.get(a,50)//k for a,k,z in REC[r]['i'] if z=='item']+[max(1,STACK.get(r,50)//int(REC[r]['o'][0][1]))]); m=max(1,min(m,max(5,-(-c//max(1,len(s.p)//2)))))
-            while c>0: todo.append((r,min(c,m))); c-=m
+        def split(jobs):
+            todo=[]
+            for r,c in jobs:
+                m=min([200]+[STACK.get(a,50)//k for a,k,z in REC[r]['i'] if z=='item']+[max(1,STACK.get(r,50)//int(REC[r]['o'][0][1]))]); m=max(1,min(m,max(5,-(-c//max(1,len(s.p)//2)))))
+                while c>0: todo.append((r,min(c,m))); c-=m
+            return todo
+        todo=split(jobs); stall=0
         run={}
         while todo or run:
             S=s.state(); st=g.stock()
@@ -69,6 +72,11 @@ class Shop:
                             z=g.carry(a,int(m*c),x+1,y+1); st[a]=st.get(a,0)-m*c
                             if not z.get('ok') or z['asked']<m*c: g.say('  carry',r,a,m*c,z)
                         run[k]=(r,c,S[k]['f']); todo.pop(j); break
+            if todo and not run:
+                stall+=tick
+                if stall>=30:      # others took what the plan counted on: plan again from what lies there now
+                    stall=0; jobs,lack=s.plan(want,g.stock()); todo=split([j for j in jobs if j[0] not in gone])
+            else: stall=0
             g.run(tick); t+=tick
             if idle: idle()
             if t>limit:
