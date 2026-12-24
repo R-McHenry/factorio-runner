@@ -57,13 +57,16 @@ def line(it):
     p = it.split('+')
     if len(p) == 1 or ('L '+it) in ONE: return [('L '+it, full(p[0])), ('U '+it, EMPTY)]
     return [('L '+p[0], loaded(p[0], some(p[0]))), ('L '+p[1], loaded(p[1], some(p[1]))), ('U '+it, EMPTY)]
-ONE = {'L automation-science-pack+logistic-science-pack', 'L stone+stone-brick'}; MIX = {'advanced-circuit': 2000, 'sulfur': 1000, 'stone': 1500, 'stone-brick': 1500}
+ONE = {'L automation-science-pack+logistic-science-pack', 'L stone+stone-brick'}; MIX = {'steel-plate': 1500, 'iron-plate': 2000, 'copper-plate': 2500, 'plastic-bar': 1500, 'advanced-circuit': 1000, 'sulfur': 1000, 'stone': 1500, 'stone-brick': 1500}
 def some(it): return MIX.get(it, 38*STACK.get(it, 100))
 def drive(g): return g.lua("local n=0 for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do if t.manual_mode and #t.carriages==3 then t.manual_mode=false n=n+1 end end rcon.print('driving '..n)")
 def unjam(g):
     """a train set down on a platform does not count as arrived; if another holds the stop's one place, it is sent on by its schedule"""
     return g.lua("""local s=game.surfaces.nauvis for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do if t.state==defines.train_state.destination_full and t.schedule then local l=t.front_stock local c=t.schedule.current local nm=t.schedule.records[c].station
  for _,e in pairs(s.find_entities_filtered{name='train-stop',position=l.position,radius=6}) do if e.backer_name==nm and math.abs(e.position.x-l.position.x)+math.abs(e.position.y-l.position.y)<=5.5 and e.get_train_stop_trains then local nx=c%#t.schedule.records+1 t.go_to_station(nx) rcon.print('sent on '..(t.group or '')..' to '..t.schedule.records[nx].station) end end end end""").strip()
+def wrecks(g):
+    """a train that lost a part in a raid blocks its street: it is taken up"""
+    return g.lua("""local o='' for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do if #t.carriages~=3 then local gh=0 for _,e in pairs(t.carriages) do gh=gh+#game.surfaces.nauvis.find_entities_filtered{type='entity-ghost',ghost_type={'locomotive','cargo-wagon'},position=e.position,radius=18} end if gh==0 then for _,e in pairs(t.carriages) do e.order_deconstruction('player') end o=o..(t.group or '?')..' '..math.floor(t.carriages[1].position.x)..','..math.floor(t.carriages[1].position.y)..'; ' end end end rcon.print('wrecks '..o)""").strip()
 def refuel(g):
     """a locomotive almost out of coal gets some by robot (it would hold the fuel stop's one place and never arrive)"""
     return g.lua("""local n=0 for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do for _,l in pairs(t.locomotives.front_movers) do if l.get_fuel_inventory().get_item_count()<12 and #l.surface.find_entities_filtered{name='item-request-proxy',position=l.position,radius=3}==0 then
@@ -82,7 +85,7 @@ if __name__ == '__main__':
     elif c == 'reline': reline(g)
     elif c == 'regroup': print(regroup(g, *a))
     elif c == 'settle': settle(g, int(a[0]), float(a[1]))
-    elif c == "tstat": guard(g); drive(g); print(refuel(g)); print(unjam(g)); print(tstat(g))
+    elif c == "tstat": guard(g); drive(g); print(wrecks(g), refuel(g)); print(unjam(g)); print(tstat(g))
     elif c == 'ghosted': print(ghosted(g))
     elif c == 'go':        # go GROUP i j SIDE ...: one more train of a line of LINES, set down at that platform
         for k in range(0, len(a), 4): trains(g, ((int(a[k+1]), int(a[k+2])), a[k+3], line(a[k]), a[k], a[k].split('+') if '+' in a[k] else None))
