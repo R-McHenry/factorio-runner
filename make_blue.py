@@ -39,7 +39,7 @@ def blue():
 def feeds():
     """plastic and sulfur from the chemistry up to the rows; coal down the bus to it; the lanes' lower ends"""
     F = Lay("bus2")
-    F.belt((-39, 58), (-39, Y0 + 3), (-41, Y0 + 3)); F.belt((-37, 57), (-37, Y0 + 10)); F.drop((-37, Y0 + 10)); F.put("transport-belt", -37, Y0 + 10, "W"); F.ug((-38, Y0 + 10), (-40, Y0 + 10)); F.put("transport-belt", -41, Y0 + 10, "W")
+    F.belt((-39, 58), (-39, Y0 + 3), (-41, Y0 + 3)); F.belt((-37, 57), (-37, 49)); F.ug((-37, 48), (-37, 44)); F.belt((-37, 43), (-37, Y0 + 10)); F.drop((-37, Y0 + 10)); F.put("transport-belt", -37, Y0 + 10, "W"); F.ug((-38, Y0 + 10), (-40, Y0 + 10)); F.put("transport-belt", -41, Y0 + 10, "W")
     F.belt((-62, -99), (-62, -98), (-61, -98), (-61, 59), (-40, 59))
     F.put("splitter", -61, -100, "W")
     for lane, a, b in (("iron2", 5, Y0 + 27), ("circuit", 5, Y0 - 1), ("steel", 5, Y0 + 23), ("copper", 5, Y0 - 7)): F.belt((LANE[lane], a), (LANE[lane], b))

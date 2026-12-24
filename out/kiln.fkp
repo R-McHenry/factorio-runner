@@ -1,0 +1,19 @@
+fkp 3 kiln
+inst m literal origin 9,29 rot 0 box 0,0,10,12
+cover power
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p2 m/e10
+e +power/p0 medium-electric-pole 13,39 power=0
+e +power/p1 medium-electric-pole 15,39 power=0
+e +power/p2 medium-electric-pole 13,30 power=0
+e m/e1 requester-chest 14,40 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":60},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
+e m/e2 inserter 13,40 E
+e m/e3 stone-furnace 12,41
+e m/e4 inserter 10,40 E
+e m/e5 storage-chest 9,40
+e m/e6 inserter 15,40 W
+e m/e7 stone-furnace 17,41
+e m/e8 inserter 18,40 W
+e m/e9 storage-chest 19,40
+e m/e10 medium-electric-pole 15,29

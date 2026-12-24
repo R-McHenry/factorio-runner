@@ -4,7 +4,7 @@ on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
 on look repeat 4m when ghosts >= 0 do game --file lua/state.lua
 on bar repeat 20s when ghosts >= 0 do game --file lua/bar.lua -7_-46=4 -3_-46=4 -4_-44=4 1_-44=20 -72_-31=10 20_-9=10
 on keep repeat 20s when alert no-research do research steel-processing fast-inserter logistics logistic-science-pack
-[ research steel-processing fast-inserter logistic-science-pack
+[ game --file lua/research.lua steel-processing fast-inserter logistic-science-pack
   paste out/mine_iron2.fkp @0,0 ghosts
   paste out/smelt_i1.fkp @0,0 ghosts
   paste out/steel.fkp @0,0 ghosts

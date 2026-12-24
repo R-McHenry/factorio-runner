@@ -134,7 +134,7 @@ e m/e80 storage-chest 1,-15
 e m/e81 assembling-machine-1 7,-12 recipe=assembling-machine-2
 e m/e82 inserter 6,-10 S
 e m/e83 long-handed-inserter 7,-10 S
-e m/e84 inserter 7,-14 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-2"},"comparator":"<","constant":30}'
+e m/e84 inserter 7,-14 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-2"},"comparator":"<","constant":40}'
 e m/e85 storage-chest 7,-15
 e m/e86 requester-chest 4,-12 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"pipe","quality":"normal","comparator":"=","count":20},{"index":2,"name":"stone-brick","quality":"normal","comparator":"=","count":20},{"index":3,"name":"assembling-machine-1","quality":"normal","comparator":"=","count":4}]}]}'
 e m/e87 inserter 3,-12 E
@@ -159,7 +159,7 @@ e m/e105 inserter -8,-3 connect_to_logistic_network=true logistic_condition='{"f
 e m/e106 storage-chest -8,-2
 e m/e107 assembling-machine-1 -2,-5 recipe=pipe-to-ground
 e m/e108 long-handed-inserter -2,-7
-e m/e109 inserter -2,-3 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pipe-to-ground"},"comparator":"<","constant":50}'
+e m/e109 inserter -2,-3 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pipe-to-ground"},"comparator":"<","constant":100}'
 e m/e110 storage-chest -2,-2
 e m/e111 requester-chest -5,-5 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"transport-belt","quality":"normal","comparator":"=","count":10},{"index":2,"name":"pipe","quality":"normal","comparator":"=","count":20}]}]}'
 e m/e112 inserter -6,-5 E

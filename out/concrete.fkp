@@ -1,0 +1,14 @@
+fkp 3 concrete
+inst m literal origin 12,60 rot 0 box 0,0,11,5
+cover power
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 m/e7
+e +power/p0 medium-electric-pole 22,62 power=0
+e +power/p1 medium-electric-pole 16,56 power=0
+e m/e1 assembling-machine-2 20,63 S recipe=concrete
+e m/e2 pipe 20,65
+e m/e3 requester-chest 20,60 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-ore","quality":"normal","comparator":"=","count":10},{"index":2,"name":"stone-brick","quality":"normal","comparator":"=","count":60}]}]}'
+e m/e4 inserter 20,61
+e m/e5 inserter 22,63 W
+e m/e6 passive-provider-chest 23,63
+e m/e7 medium-electric-pole 12,64

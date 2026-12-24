@@ -51,7 +51,7 @@ def site(adv=True):
     return L, A, REF
 def supply(L):
     """water from the lake to both rows, crude from the south"""
-    L.put("offshore-pump", 49, 57, "E"); L.pipe((48, 57), (48, 57)); far(L, [(48, 58), (48, 66)]); far(L, [(47, 66), (8, 66)])
+    L.put("offshore-pump", 49, 57, "E"); L.pipe((48, 57), (48, 57)); far(L, [(48, 58), (48, 66)]); far(L, [(47, 66), (21, 66)]); far(L, [(20, 66), (8, 66)])
     far(L, [(-16, 83), (18, 83)]); far(L, [(18, 82), (18, 67)]) ; L.drop((18, 66)); 
 def wells():
     L = Lay("wells")

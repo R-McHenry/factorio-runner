@@ -16,7 +16,7 @@ def arm(L, hx, hy, side, recipe, n, kind="assembling-machine-1", w=3, hand="inse
     cx, cy = at(2 + w // 2) if w == 3 else (at(2) if side in "ES" else at(3)); o = 1 if w == 3 else 0
     L.put(kind, cx - o, cy - o, **({} if kind == "lab" else dict(recipe=recipe)))
     if kind == "lab": return
-    L.ins(*at(2 + w), BACK[side], **limit(recipe, n)); L.put("storage-chest" if kind == "stone-furnace" else "passive-provider-chest", *at(3 + w))
+    L.ins(*at(2 + w), BACK[side], **limit(recipe, n)); L.put("storage-chest" if kind == "stone-furnace" or recipe == "automation-science-pack" else "passive-provider-chest", *at(3 + w))
 H1, H2, H3, H4, H5 = (-6, 12), (-6, 26), (14, 28), (4, 28), (-4, -4)
 ARMS = {"gear": (H1, "W", "iron-gear-wheel", 60), "cable": (H1, "E", "copper-cable", 90), "circuit": (H1, "N", "electronic-circuit", 60), "kiln": (H1, "S", "stone-furnace", 30),
         "kiln2": (H2, "N", "stone-furnace", 60), "belts": (H1, "S", "transport-belt", 700),

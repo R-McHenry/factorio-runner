@@ -2,7 +2,7 @@ fkp 3 chem
 inst m literal origin -39,28 rot 0 box 0,0,88,55
 cover power
 w 0 copper +power/p0 +power/p5
-w 0 copper +power/p0 m/e360
+w 0 copper +power/p0 m/e362
 w 0 copper +power/p1 +power/p9
 w 0 copper +power/p2 +power/p9
 w 0 copper +power/p2 +power/p11
@@ -12,11 +12,11 @@ w 0 copper +power/p3 +power/p10
 w 0 copper +power/p4 +power/p6
 w 0 copper +power/p4 +power/p9
 w 0 copper +power/p5 +power/p10
-w 0 copper +power/p8 m/e361
-w 0 copper +power/p11 m/e360
-w 0 copper m/e357 m/e358
-w 0 copper m/e358 m/e359
+w 0 copper +power/p8 m/e363
+w 0 copper +power/p11 m/e362
 w 0 copper m/e359 m/e360
+w 0 copper m/e360 m/e361
+w 0 copper m/e361 m/e362
 e +power/p0 medium-electric-pole -10,58 power=0
 e +power/p1 medium-electric-pole -28,62 power=0
 e +power/p2 medium-electric-pole -19,60 power=0
@@ -345,26 +345,28 @@ e m/e335 pipe-to-ground 36,66 W
 e m/e336 pipe-to-ground 35,66 E
 e m/e337 pipe-to-ground 25,66 W
 e m/e338 pipe-to-ground 24,66 E
-e m/e339 pipe-to-ground 14,66 W
-e m/e340 pipe-to-ground 13,66 E
-e m/e341 pipe-to-ground 9,66 W
-e m/e342 pipe 8,66
-e m/e343 pipe -16,83
-e m/e344 pipe-to-ground -15,83 W
-e m/e345 pipe-to-ground -5,83 E
-e m/e346 pipe-to-ground -4,83 W
-e m/e347 pipe-to-ground 6,83 E
-e m/e348 pipe-to-ground 7,83 W
-e m/e349 pipe-to-ground 17,83 E
-e m/e350 pipe 18,83
-e m/e351 pipe 18,82
-e m/e352 pipe-to-ground 18,81 S
-e m/e353 pipe-to-ground 18,71
-e m/e354 pipe-to-ground 18,70 S
-e m/e355 pipe-to-ground 18,68
-e m/e356 pipe 18,67
-e m/e357 medium-electric-pole -8,28
-e m/e358 medium-electric-pole -8,36
-e m/e359 medium-electric-pole -8,44
-e m/e360 medium-electric-pole -8,52
-e m/e361 medium-electric-pole 8,79
+e m/e339 pipe-to-ground 22,66 W
+e m/e340 pipe 21,66
+e m/e341 pipe 20,66
+e m/e342 pipe-to-ground 19,66 E
+e m/e343 pipe-to-ground 9,66 W
+e m/e344 pipe 8,66
+e m/e345 pipe -16,83
+e m/e346 pipe-to-ground -15,83 W
+e m/e347 pipe-to-ground -5,83 E
+e m/e348 pipe-to-ground -4,83 W
+e m/e349 pipe-to-ground 6,83 E
+e m/e350 pipe-to-ground 7,83 W
+e m/e351 pipe-to-ground 17,83 E
+e m/e352 pipe 18,83
+e m/e353 pipe 18,82
+e m/e354 pipe-to-ground 18,81 S
+e m/e355 pipe-to-ground 18,71
+e m/e356 pipe-to-ground 18,70 S
+e m/e357 pipe-to-ground 18,68
+e m/e358 pipe 18,67
+e m/e359 medium-electric-pole -8,28
+e m/e360 medium-electric-pole -8,36
+e m/e361 medium-electric-pole -8,44
+e m/e362 medium-electric-pole -8,52
+e m/e363 medium-electric-pole 8,79

@@ -1,0 +1,9 @@
+fkp 3 silo
+inst m literal origin 2,29 rot 0 box 0,0,13,9
+cover power
+w 0 copper +power/p0 m/e4
+e +power/p0 medium-electric-pole 11,33 power=0
+e m/e1 rocket-silo 6,34 recipe=rocket-part
+e m/e2 requester-chest 12,34 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":10},{"index":2,"name":"low-density-structure","quality":"normal","comparator":"=","count":10},{"index":3,"name":"rocket-fuel","quality":"normal","comparator":"=","count":10}]}]}'
+e m/e3 fast-inserter 11,34 E
+e m/e4 medium-electric-pole 15,29
