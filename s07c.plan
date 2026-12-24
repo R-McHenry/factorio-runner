@@ -87,7 +87,7 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste inserter @18,29 N ghosts
   paste out/mk_medium-electric-pole_45.fkp @0,0 ghosts
   when have medium-electric-pole >= 45
-  f: paste out/fuel.fkp @0,0 ghosts force
+  f: paste out/fuel2.fkp @0,0 ghosts force
   paste out/taps.fkp @0,0 ghosts force
   when built f
   paste out/crack.fkp @0,0 ghosts
@@ -116,8 +116,8 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste inserter @18,29 N ghosts
   at +1m
   paste inserter @18,29 N ghosts
-  paste out/mk_roboport_12.fkp @0,0 ghosts
-  when have roboport >= 12
+  paste out/mk_roboport_13.fkp @0,0 ghosts
+  when have roboport >= 13
   p: paste out/westline.fkp @0,0 ghosts force
   request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=10
   decon 18,29,18,29

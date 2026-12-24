@@ -1,0 +1,59 @@
+fkp 3 fuel2
+e fuel2/1 roboport 58,-36
+e fuel2/2 medium-electric-pole 55,-37
+e fuel2/3 pipe 34,-34
+e fuel2/4 pipe 34,-35
+e fuel2/5 pipe 35,-35
+e fuel2/6 pipe 36,-35
+e fuel2/7 pipe 37,-35
+e fuel2/8 pipe 38,-35
+e fuel2/9 pipe 39,-35
+e fuel2/10 pipe 40,-35
+e fuel2/11 pipe 41,-35
+e fuel2/12 pipe 42,-35
+e fuel2/13 pipe 43,-35
+e fuel2/14 pipe 44,-35
+e fuel2/15 pipe 45,-35
+e fuel2/16 pipe 46,-35
+e fuel2/17 pipe 47,-35
+e fuel2/18 pipe 48,-35
+e fuel2/19 pipe 49,-35
+e fuel2/20 pipe 50,-35
+e fuel2/21 pipe 51,-35
+e fuel2/22 pipe 52,-35
+e fuel2/23 pipe 53,-35
+e fuel2/24 chemical-plant 36,-37 S recipe=solid-fuel-from-light-oil
+e fuel2/25 chemical-plant 44,-37 S recipe=solid-fuel-from-light-oil
+e fuel2/26 chemical-plant 52,-37 S recipe=solid-fuel-from-light-oil
+e fuel2/27 assembling-machine-2 40,-37 S recipe=rocket-fuel
+e fuel2/28 inserter 40,-39 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e fuel2/29 passive-provider-chest 40,-40
+e fuel2/30 assembling-machine-2 48,-37 S recipe=rocket-fuel
+e fuel2/31 inserter 48,-39 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e fuel2/32 passive-provider-chest 48,-40
+e fuel2/33 inserter 38,-37 W
+e fuel2/34 medium-electric-pole 38,-39
+e fuel2/35 inserter 42,-37 E
+e fuel2/36 medium-electric-pole 42,-39
+e fuel2/37 inserter 46,-37 W
+e fuel2/38 medium-electric-pole 46,-39
+e fuel2/39 inserter 50,-37 E
+e fuel2/40 medium-electric-pole 50,-39
+e fuel2/41 pipe 30,-25
+e fuel2/42 pipe 31,-25
+e fuel2/43 pipe 31,-24
+e fuel2/44 pipe 31,-23
+e fuel2/45 chemical-plant 32,-21 N recipe=solid-fuel-from-petroleum-gas
+e fuel2/46 inserter 32,-19 N
+e fuel2/47 passive-provider-chest 32,-18
+e fuel2/48 medium-electric-pole 30,-19
+e fuel2/49 medium-electric-pole 36,-33
+e fuel2/50 medium-electric-pole 26,-19
+e fuel2/51 medium-electric-pole 35,-28
+w 0 copper fuel2/48 fuel2/50
+w 0 copper fuel2/49 fuel2/51
+w 0 copper fuel2/34 fuel2/49
+w 0 copper fuel2/36 fuel2/34
+w 0 copper fuel2/38 fuel2/36
+w 0 copper fuel2/40 fuel2/38
+w 0 copper fuel2/2 fuel2/40

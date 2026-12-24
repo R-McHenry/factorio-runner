@@ -19,6 +19,7 @@ on board repeat 10m when done ship do game --file lua/spider.lua board x=50 y=12
 on up repeat 10m when done ship do game --file lua/spider.lua launch x=50 y=12 platform=swift with=spidertron
 on down repeat 5m when done sail do game --file lua/spider.lua drop platform=swift over=fulgora aboard={{AB}} x=-34 y=-110 {{CAMP}}
 on land repeat 1m when done sail do game --file spider.lua deploy surface=fulgora x=-34 y=-110 radius=6 label=scout
+on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=recycling entity=fulgoran-ruin-vault x=-41 y=-100 r=9
 [ when research space-platform-thruster
   {{mk('solar-panel',10)}}
   {{mk('thruster',1)}}
@@ -77,7 +78,7 @@ on land repeat 1m when done sail do game --file spider.lua deploy surface=fulgor
   game --file spider.lua requests construction-robot=30 unit=scout
   game --file spider.lua trash unrequested=yes unit=scout
   game --file lua/cargo.lua pad=fulgora list=1 {{LATER}}
-  paste out/fulgora_scrap.fkp @0,0 ghosts force on fulgora
+  scrap: paste out/fulgora_scrap.fkp @0,0 ghosts force on fulgora
   when research recycling
   save s10
   stop

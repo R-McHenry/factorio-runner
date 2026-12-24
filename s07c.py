@@ -25,7 +25,7 @@ if __name__=="__main__":
     for x in (-27,-26,-25,-23,-22,-21): l.hand(x,33,"S",kind=F,limit=("copper-plate",5000)); l.add(P,x,32)
     for x in (-12,-11,-10,-8,-7,-6): l.hand(x,41,"N",kind=F,limit=("iron-plate",8000)); l.add(P,x,42)
     l.pole(-9,41); l.pole(-10,37); l.save()
-    l=L("fuel"); pipes(l,(34,-34),(34,-35),(53,-35))
+    l=L("fuel2"); l.add("roboport",58,-36); l.pole(55,-37); pipes(l,(34,-34),(34,-35),(53,-35))
     for x in (36,44,52): l.add(CH,x,-37,"S",recipe="solid-fuel-from-light-oil")
     for x in (40,48): l.add(A2,x,-37,"S",recipe="rocket-fuel"); l.hand(x,-39,"S",limit=("rocket-fuel",400)); l.add(P,x,-40)
     for x,d in ((38,"W"),(42,"E"),(46,"W"),(50,"E")): l.hand(x,-37,d); l.pole(x,-39)
@@ -51,13 +51,13 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   {{mk('assembling-machine-2',2)}}
   {{mk('iron-stick',188)}}
   {{mk('medium-electric-pole',45,copper_cable=40)}}
-  f: paste out/fuel.fkp @0,0 ghosts force
+  f: paste out/fuel2.fkp @0,0 ghosts force
   paste out/taps.fkp @0,0 ghosts force
   when built f
   paste out/crack.fkp @0,0 ghosts
   {{mk('iron-stick',200)}}
   {{mk('big-electric-pole',23)}}
-  {{mk('roboport',12)}}
+  {{mk("roboport",13)}}
   p: paste out/westline.fkp @0,0 ghosts force
   {{mk('transport-belt',560)}}
   b: paste out/westbelt.fkp @0,0 ghosts force

@@ -6,3 +6,6 @@
 - A paste cuts any copper wire between two standing poles its file lists without that wire. Right as written, but easy to cut a base in two.
 - `fk sim play` resumes from a checkpoint made from an older version of the save named in `from`.
 - `look` and others warn on every call that the process does not open for reading; harmless noise.
+- `trigger technologies` (2.1.28, bench and run): "mine-entity" (recycling by a ruin vault, tungsten carbide by a rock, and Gleba's) does not fire when construction robots take the thing down; there is no player character here to do it by hand. `lua/mined.lua` marks the technology known once the thing is really gone and we stand there.
+- Two `carry` lines into one entity: the later replaces the earlier while that is under way. A spidertron's robots never carry construction robots out of its own trunk into a roboport; a requester chest and a hand beside the port do.
+- A layout file used by two plan lines with different contents: the later write wins, and a play resumed from a checkpoint keeps the ghosts of the old file. New name for a changed layout.
