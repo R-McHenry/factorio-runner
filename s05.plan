@@ -1,0 +1,106 @@
+# day 5: first the wrong items off the belts of day 4, then the third iron row, brick, and three knots
+from s04x
+on f0 repeat 5m when time >= 6m do carry coal 11 in @43,46 --name burner-mining-drill
+on f1 repeat 5m when time >= 6m do carry coal 11 in @45,50 --name burner-mining-drill
+on f2 repeat 5m when time >= 6m do carry coal 11 in @-13,72 --name burner-mining-drill
+on f3 repeat 5m when time >= 6m do carry coal 11 in @-10,72 --name burner-mining-drill
+on f4 repeat 5m when time >= 6m do carry coal 11 in @-7,72 --name burner-mining-drill
+on f5 repeat 5m when time >= 6m do carry coal 11 in @-9,68 --name burner-mining-drill
+on f6 repeat 5m when time >= 6m do carry coal 11 in @-6,68 --name burner-mining-drill
+on f7 repeat 5m when time >= 6m do carry coal 11 in @-41,32 --name burner-mining-drill
+on f8 repeat 5m when time >= 6m do carry coal 11 in @-44,32 --name burner-mining-drill
+on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining-drill
+on study repeat 1m when alert no-research do research logistics logistic-science-pack steel-processing automation-2 electric-energy-distribution-1 engine fluid-handling oil-gathering advanced-material-processing gun-turret plastics sulfur-processing advanced-circuit chemical-science-pack stone-wall military fast-inserter flammables battery concrete research-speed-1 advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel rocket-silo
+game --file lua/limit.lua 0 35 transport-belt 1100
+game --file lua/limit.lua 1 36 inserter 200
+game --file lua/limit.lua 0 37 assembling-machine-1 40
+game --file lua/limit.lua -1 36 electric-mining-drill 30
+game --file lua/limit.lua 24 43 underground-belt 80
+game --file lua/limit.lua 24 41 splitter 20
+game --file lua/limit.lua 25 42 lab 14
+[ decon 36,2,37,2
+  decon 36,3,36,3
+  decon 36,8,36,8
+  decon -16,13,-16,13
+  decon -3,17,-3,17
+  decon -23,18,-23,18
+  decon -19,19,-19,19
+  decon 18,20,18,20
+  decon -3,22,-3,24
+  decon 24,23,24,23
+  decon -7,24,-7,24
+  decon -5,24,-5,24
+  decon -2,24,-2,24
+  decon 33,24,33,24
+  decon -24,26,-24,26
+  decon -2,26,-2,26
+  decon -2,28,-2,28
+  decon 6,28,6,28
+  decon 15,28,15,28
+  decon 26,28,26,28
+  decon 4,29,4,30
+  decon 5,30,5,31
+  decon -33,31,-33,31
+  decon 33,33,33,33
+  decon 5,34,6,34
+  decon 26,36,26,36
+  decon 26,38,26,38
+  decon -32,39,-25,39
+  decon -21,39,-21,39
+  decon 19,39,19,39
+  decon 21,39,21,39
+  decon -32,40,-32,40
+  decon -29,41,-29,41
+  decon -10,58,-10,58
+  decon 11,60,11,60
+  decon 3,62,3,62
+  decon 5,62,5,62
+  decon 5,64,5,64
+  at +40s
+  f04: paste out/s04a.fkp @0,0 ghosts
+  when built f04
+  save s05a
+  when have assembling-machine-1 >= 15 and have electric-mining-drill >= 16 and have inserter >= 58 and have long-handed-inserter >= 56 and have small-electric-pole >= 54 and have splitter >= 4 and have stone-furnace >= 12 and have transport-belt >= 783 and have underground-belt >= 58
+  warn "the parts are there"
+  decon -6,15,-5,15
+  decon -6,16,-6,17
+  decon -6,19,-6,19
+  decon 36,23,36,23
+  decon -6,24,-6,24
+  decon -7,26,-6,27
+  decon -1,26,-1,27
+  decon 1,26,1,27
+  decon -20,27,-20,27
+  decon -18,27,-8,27
+  decon -5,27,-2,27
+  decon 0,27,0,27
+  decon 3,27,3,27
+  decon 5,27,6,27
+  decon -16,45,-16,45
+  decon -14,45,-14,45
+  decon -12,45,-12,45
+  m: paste out/s05a.fkp @0,0 ghosts
+  when built m
+  at +3m
+  save s05x
+  stop
+]
+[ decon 25,26,25,26
+  recipe @27,26 assembling-machine-1 long-handed-inserter
+  at +30s
+  h1: paste inserter @25,26 W ghosts
+  when built h1
+  request @24,26 requester-chest iron-plate=10 iron-gear-wheel=10 inserter=10
+  game --file lua/limit.lua 29 26 long-handed-inserter 80
+]
+[ decon 29,31,29,31
+  recipe @27,31 assembling-machine-1 small-electric-pole
+  at +30s
+  h2: paste inserter @29,31 E ghosts
+  when built h2
+  request @30,31 requester-chest wood=20 copper-cable=20
+  game --file lua/limit.lua 25 31 small-electric-pole 80
+]
+[ at 149m
+  save s05x ]
+end 150m

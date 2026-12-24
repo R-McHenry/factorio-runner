@@ -108,47 +108,6 @@ co_d3 = Drill<item=coal> @(40, 56, rot 3)
 steel = Stack<cell=SmeltCell, recipe=steel-plate, ore=iron-plate, fuel=coal, out=steel-plate, n=6> @(-30, 43)
 steel0 = Provider @(-10, 47)
 
-# --- day 5: a third iron row on the far side of the field, brick by the stone, and three knots for what oil will want
-fe_g0 = Drill<item=iron-ore> @(-16, 75, rot 2)
-fe_g1 = Drill<item=iron-ore> @(-16, 79)
-fe_g2 = Drill<item=iron-ore> @(-13, 75, rot 2)
-fe_g3 = Drill<item=iron-ore> @(-13, 79)
-fe_g4 = Drill<item=iron-ore> @(-10, 75, rot 2)
-fe_g5 = Drill<item=iron-ore> @(-10, 79)
-fe_g6 = Drill<item=iron-ore> @(-7, 75, rot 2)
-fe_g7 = Drill<item=iron-ore> @(-7, 79)
-co_g0 = Drill<item=coal> @(49, 58, rot 2)
-co_g1 = Drill<item=coal> @(49, 62)
-co_h0 = Drill<item=coal> @(54, 45, rot 2)
-co_h1 = Drill<item=coal> @(54, 49)
-stone_g0 = Drill<item=stone> @(66, -16, rot 2)
-stone_g1 = Drill<item=stone> @(66, -12)
-stone_g2 = Drill<item=stone> @(69, -16, rot 2)
-stone_g3 = Drill<item=stone> @(69, -12)
-
-fs4 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=10> @(-44, 82, rot 3)
-brick = Stack<cell=SmeltCell, recipe=stone-brick, ore=stone, fuel=coal, out=stone-brick, n=2> @(46, -22)
-brick0 = Provider @(43, -13)
-gear3 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(-31, 0)
-gear4 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(34, -9)
-stick = Assembler<entity=assembling-machine-1, recipe=iron-stick> @(-31, 7)
-kc = Knot<n=pipe, nn=100, e=pipe-to-ground, ne=40, s=medium-electric-pole, ns=60, w=long-handed-inserter, nw=50, chest=storage-chest> @(-24, 3)
-kc_n = Assembler<entity=assembling-machine-1, recipe=pipe> @(-24, 0)
-kc_e = Assembler<entity=assembling-machine-1, recipe=pipe-to-ground> @(-21, 3)
-kc_s = Assembler<entity=assembling-machine-1, recipe=medium-electric-pole> @(-24, 6)
-kc_w = Assembler<entity=assembling-machine-1, recipe=long-handed-inserter> @(-27, 3)
-kd = Knot<n=gun-turret, nn=20, e=firearm-magazine, ne=200, s=assembling-machine-2, ns=10, w=chemical-plant, nw=6, chest=storage-chest> @(-26, -10)
-kd_n = Assembler<entity=assembling-machine-1, recipe=gun-turret> @(-26, -13)
-kd_e = Assembler<entity=assembling-machine-1, recipe=firearm-magazine> @(-23, -10)
-kd_s = Assembler<entity=assembling-machine-1, recipe=assembling-machine-2> @(-26, -7)
-kd_w = Assembler<entity=assembling-machine-1, recipe=chemical-plant> @(-29, -10)
-ke = Knot<n=oil-refinery, nn=3, e=pumpjack, ne=3, s=storage-tank, ns=4, w=steel-furnace, nw=20, chest=storage-chest> @(25, -8)
-ke_n = Assembler<entity=assembling-machine-1, recipe=oil-refinery> @(25, -11)
-ke_e = Assembler<entity=assembling-machine-1, recipe=pumpjack> @(28, -8)
-ke_s = Assembler<entity=assembling-machine-1, recipe=storage-tank> @(25, -5)
-ke_w = Assembler<entity=assembling-machine-1, recipe=steel-furnace> @(22, -8)
-am1 = Requester<item=assembling-machine-1, count=4> @(-26, -4)
-
 
 # the long nets
 net water: pump.out -> plant.water
@@ -158,11 +117,11 @@ net cucoal: ccoal.take rate=0.8/s -> cs[0].fuel_in
 net feore: fd1.out, fd2.out, fd3.out, fd4.out, fd5.out -> fs[0].ore_in
 net feplate: fs[-1].p_out, fs2[-1].p_out -> feout.fill, gear1.feed, ec1.feed, ka_n.feed rate=0.2/s, ka_e.feed rate=0.1/s, ka_s.feed rate=0.2/s, ka_w.feed rate=0.2/s
 net cuore: cd1.out, cd2.out, cd3.out -> cs[0].ore_in
-net cuplate: cs[-1].p_out, cs2[-1].p_out -> cuout.fill, cab1.feed, cab2.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed, kd_n.feed rate=0.1/s, kc_s.feed rate=0.1/s
+net cuplate: cs[-1].p_out, cs2[-1].p_out -> cuout.fill, cab1.feed, cab2.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed
 net coal: co_d1.out, co_d2.out -> fs2[0].fuel_in, cs2[0].fuel_in
 net cable: cab1.take, cab2.take -> ec1.feed
 net gear: gear1.take -> ka_n.feed rate=0.2/s, ka_e.feed rate=0.1/s, ka_s.feed rate=0.1/s, ka_w.feed rate=0.1/s, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed
-net circuit: ec1.take -> ka_e.feed rate=0.1/s, ka_s.feed rate=0.1/s, ka_w.feed rate=0.1/s, gi.feed rate=0.5/s, kb_n.feed rate=0.1/s, kb_e.feed rate=0.1/s, kd_s.feed rate=0.1/s, kd_w.feed rate=0.1/s, ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s
+net circuit: ec1.take -> ka_e.feed rate=0.1/s, ka_s.feed rate=0.1/s, ka_w.feed rate=0.1/s, gi.feed rate=0.5/s, kb_n.feed rate=0.1/s, kb_e.feed rate=0.1/s
 net feore2: fe_d1.out, fe_d2.out, fe_d3.out, fe_d4.out, fe_d5.out, fe_d6.out -> fs2[0].ore_in
 net cuore2: cu_d1.out, cu_d2.out, cu_d3.out -> cs2[0].ore_in
 net red: red1.take, red2.take -> lab1.feed
@@ -170,21 +129,9 @@ net stone: stone_d1.out, stone_d2.out -> kb_w.feed rate=0.4/s, stone0.fill rate=
 net feore3: fe_e0.out, fe_f0.out, fe_e1.out, fe_f1.out, fe_e2.out, fe_f2.out, fe_e3.out, fe_f3.out -> fs3[0].ore_in
 net coal3: co_d3.out -> fs3[0].fuel_in, steel[0].fuel_in
 net feplate3: fs3[-1].p_out -> steel[0].ore_in, gear2.feed, gi.feed rate=0.5/s, gb.feed rate=0.25/s, kb_n.feed rate=0.1/s, kb_s.feed rate=0.3/s
-net steel: steel[-1].p_out -> steel0.fill, kc_s.feed rate=0.1/s, kd_s.feed rate=0.1/s, kd_w.feed rate=0.1/s, ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s, ke_s.feed rate=0.05/s, ke_w.feed rate=0.1/s
+net steel: steel[-1].p_out -> steel0.fill
 net gear2: gear2.take -> gi.feed rate=0.5/s, gb.feed rate=0.25/s, kb_e.feed rate=0.1/s
 net gib: gi.take -> green1.feed, green2.feed, green3.feed, green4.feed, green5.feed, green6.feed
 net gbb: gb.take -> green1.feed, green2.feed, green3.feed, green4.feed, green5.feed, green6.feed, kb_n.feed rate=0.1/s, kb_e.feed rate=0.05/s, kb_s.feed rate=0.1/s
 net green: green1.take, green2.take, green3.take, green4.take, green5.take, green6.take -> labs[0].i2
 net red_up: red3.take, red4.take, red5.take -> labs[0].i1
-net feore4: fe_g0.out, fe_g1.out, fe_g2.out, fe_g3.out, fe_g4.out, fe_g5.out, fe_g6.out, fe_g7.out -> fs4[0].ore_in
-net coal4: co_g0.out, co_g1.out -> fs4[0].fuel_in
-net coal5: co_h0.out, co_h1.out -> brick[0].fuel_in
-net stone5: stone_g0.out, stone_g1.out, stone_g2.out, stone_g3.out -> brick[0].ore_in
-net brick: brick[-1].p_out -> brick0.fill, ke_n.feed rate=0.1/s, ke_w.feed rate=0.2/s
-net feplate4: fs4[-1].p_out -> gear3.feed, stick.feed rate=0.2/s, kc_n.feed rate=0.5/s, kc_e.feed rate=0.1/s, kc_w.feed rate=0.1/s, kd_n.feed rate=0.2/s, kd_e.feed rate=0.4/s, ke_s.feed rate=0.1/s, gear4.feed rate=0.4/s
-net sticks: stick.take -> kc_s.feed rate=0.3/s
-net gear3: gear3.take -> kc_w.feed rate=0.1/s, kd_n.feed rate=0.1/s, kd_s.feed rate=0.1/s, kd_w.feed rate=0.1/s
-net gear4: gear4.take -> ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s
-net pipes: kc_n.take -> kc_e.feed rate=0.2/s, kd_w.feed rate=0.1/s, ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s
-net hands: ka_e.take -> kc_w.feed rate=0.1/s
-net am1: am1.take rate=0.2/s -> kd_s.feed rate=0.1/s
