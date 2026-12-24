@@ -50,6 +50,17 @@ def up(items, wait=8):
         silo_lds(2); run(600)
     if silo()["st"] != 7: print("  no rocket", silo()); return False
     return rocket_with(items)
+def patrol(n=2, reach=200, box=(-700, -500, 800, 500)):
+    """clears the n nests nearest to our own things, each from the side that faces us, at full health and with full racks"""
+    done = 0
+    for x, y, k, d, (ox, oy) in clusters(reach):
+        if done >= n: break
+        if not (box[0] < x < box[2] and box[1] < y < box[3]): continue
+        a = arms_left()
+        if a[0] < 2600 or a[1] < 420: stockup({"explosive-rocket": 600, "repair-pack": 50, "laser-turret": 5, "medium-electric-pole": 5}, maxmin=1); chores()
+        if arms_left()[0] < 2300 or arms_left()[1] < 250: print("  not fit", arms_left()); break
+        q = max(1, math.hypot(ox-x, oy-y)); siege(x, y, round(x+45*(ox-x)/q), round(y+45*(oy-y)/q), maxmin=2); done += 1
+    stockup({"explosive-rocket": 600, "repair-pack": 50, "laser-turret": 5, "medium-electric-pole": 5}, maxmin=1); return done
 def round30(): chores(); rescue()
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)

@@ -38,6 +38,9 @@ def smelter2(sides=("w",)):
         if e["name"] == "inserter": e["name"] = "fast-inserter"
         if e["name"] == "wooden-chest": e["name"] = "iron-chest"
     return p
+def wire(x0, y0, x1, y1):
+    """a copper wire between two standing poles, the way a player drags one"""
+    return lua(f"local W=defines.wire_connector_id.pole_copper local a=S.find_entities_filtered{{type='electric-pole',position={{{x0},{y0}}},radius=.6}}[1] local b=S.find_entities_filtered{{type='electric-pole',position={{{x1},{y1}}},radius=.6}}[1] if not a or not b then P('no pole') return end P(a.get_wire_connector(W,true).connect_to(b.get_wire_connector(W,true)))")
 def count(p):
     n = {}
     for e in p.ents: n[e["name"]] = n.get(e["name"], 0)+1
