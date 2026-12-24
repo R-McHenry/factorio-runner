@@ -1,0 +1,55 @@
+# request chests of our own; yellow and purple science; the electromagnetic works
+from p12
+research logistic-system
+[
+  decon -41,-102,-39,-97
+  decon -37,-102,-35,-97
+  at +2m
+  paste out/_shop_steelchest.fkp @0,0 ghosts
+  when research logistic-system
+  paste out/_shop_requester.fkp @0,0 ghosts
+  when made requester-chest >= 5
+  y: paste out/s17a_yellow.fkp @0,0 ghosts
+  paste out/s16a_refined.fkp @0,0 ghosts
+  paste out/s17c_stick.fkp @0,0 ghosts
+  decon -46,-131,-39,-129                     # the frame makers and five labs give their place to the electromagnetic works
+  decon -41,-133,-40,-132
+  decon -44,-128,-44,-127
+  decon -38,-131,-38,-131
+  decon -36,-131,-31,-131
+  decon -36,-130,-36,-123
+  decon -42,-120,-35,-118
+  decon -43,-117,-36,-112
+  when made requester-chest >= 14
+  save p13a
+  paste out/s15_em.fkp @0,0 ghosts
+  paste out/s17b_purple.fkp @0,0 ghosts
+  decon -41,-102,-39,-97
+  at +2m
+  paste out/_shop_efurnace.fkp @0,0 ghosts
+  when made electric-furnace >= 10
+  decon -41,-102,-39,-97
+  at +2m
+  when have holmium-plate >= 150 and have refined-concrete >= 50
+  paste out/_shop_emp.fkp @0,0 ghosts
+  when made electromagnetic-plant >= 4
+  decon -41,-102,-39,-97
+  at +2m
+  paste out/_shop_efurnace.fkp @0,0 ghosts
+]
+[ when made requester-chest >= 18
+  decon -37,-102,-35,-97
+  at +2m
+  paste out/_shop_accu.fkp @0,0 ghosts
+  when made accumulator >= 30
+  decon -37,-102,-35,-97
+  at +2m
+  paste out/_shop_prod36.fkp @0,0 ghosts
+]
+[ when made electromagnetic-science-pack >= 5 and made production-science-pack >= 5 and made utility-science-pack >= 5
+  request @-44,-116 requester-chest automation-science-pack=20 logistic-science-pack=20 chemical-science-pack=20 space-science-pack=20 production-science-pack=20 utility-science-pack=20 electromagnetic-science-pack=20
+  save p13
+]
+on keep repeat 1m when alert no-research do research logistic-system production-science-pack utility-science-pack efficiency-module space-platform-thruster electric-energy-distribution-1 electric-energy-distribution-2
+on keep2 repeat 1m when alert no-research do research electric-energy-accumulators research-speed-3 research-speed-4 mining-productivity-1 mining-productivity-2 worker-robots-speed-2 planet-discovery-vulcanus
+end +900m

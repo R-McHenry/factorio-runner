@@ -1,0 +1,17 @@
+# bench, free goods: the ship of spine/ (Swallow) built over Fulgora with this run's research, flown to Nauvis and Vulcanus
+from start
+[
+  game --file lua/bench_swallow.lua
+  at +5s
+  game --file lua/swallow_floor.lua surface=platform-1
+  paste ship/swallow.fkp @0,0 ghosts on platform-1
+  game --file lua/meter.lua surface=platform-1
+  at +25m
+  game --file lua/orbit.lua
+  save sw1
+  game --file ../fk/library/platform.lua go name=swallow to=nauvis
+  at +20m
+  save sw2
+  at +40m
+]
+end +90m

@@ -10,7 +10,7 @@ p.ins(-35, -101, "N"); p.add(PASS, -35, -102); p.write()
 shop("collector", -40, "asteroid-collector", 4, electric_engine_unit=40, low_density_structure=60)
 shop("crusher", -40, "crusher", 2, electric_engine_unit=20, low_density_structure=40)
 shop("pierce", -40, "piercing-rounds-magazine", 400, bar=3, firearm_magazine=100)
-a = Lay("s13a_port"); a.add("roboport", -59, -104); a.pole((-62, -106)); a.add("lightning-rod", -64, -106); a.write()
+a = Lay("s13a_port"); a.add("roboport", -58, -104); a.pole((-62, -106)); a.add("lightning-rod", -64, -106); a.write()
 POLES.pop("P_-63_-101", None)
 # the game sets a landing pad on even places only: at -65 it lay a tile further east and took the slot at x -60 down
 b = Lay("s13b_pad"); b.add("cargo-landing-pad", -64, -100, **reqs(space_science_pack=600)); b.write()

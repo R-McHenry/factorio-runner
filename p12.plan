@@ -47,7 +47,7 @@ game --file ../fk/library/platform.lua create name=ember planet=fulgora
 [ decon -37,-102,-35,-97
   when research gun-turret
   paste out/_shop_turret.fkp @0,0 ghosts
-  when made gun-turret >= 6 and made firearm-magazine >= 1000 and have solar-panel >= 12 and have space-platform-foundation >= 320 and have rocket-fuel >= 700 and have low-density-structure >= 800
+  when made gun-turret >= 6 and made firearm-magazine >= 1000 and have solar-panel >= 11 and have space-platform-foundation >= 320 and have rocket-fuel >= 700 and have low-density-structure >= 800
   save p12a
   decon -37,-102,-35,-97
   at +2m

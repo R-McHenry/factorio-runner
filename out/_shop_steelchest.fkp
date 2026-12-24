@@ -62,7 +62,7 @@ w 0 copper P_-50_-80 P_-54_-74
 w 0 copper P_-57_-113 P_-63_-109
 w 0 copper P_-25_-93 P_-32_-90
 w 0 copper P_-46_-98 P_-47_-90
-e k1 assembling-machine-2 -56,-99 recipe=steel-chest
-e k2 inserter -56,-97 S
-e k3 inserter -57,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"steel-chest"},"constant":40,"comparator":"<"}'
-e k4 passive-provider-chest -57,-102 bar=2
+e k1 assembling-machine-2 -40,-99 recipe=steel-chest
+e k2 inserter -40,-97 S
+e k3 inserter -41,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"steel-chest"},"constant":40,"comparator":"<"}'
+e k4 passive-provider-chest -41,-102 bar=2
