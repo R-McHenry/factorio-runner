@@ -14,10 +14,10 @@ for x, y in EPORTS: L.put("roboport", x, y, tag="east.port")
 way = [(62, 45), (78, 47), (127, 3), (175, -22), (223, -42), (267, -46), (275, -53)]
 L.pole(303, EY - 1, tag="east.line")
 for a, b in zip(way, way[1:]): L.line(a, b, tag="east.line", step=7.8)
-# the sun field: 42 fuel cells are left at hour 30, and none can be made here. By day two hundred panels carry the base; the reactor keeps the nights
+# the sun field: 42 fuel cells are left at hour 30, and none can be made here. By day four hundred panels carry the base; the reactor keeps the nights
 L.pole(133, 8, tag="sun")
 for i in range(5):
-    for j in range(5):
+    for j in range(10):
         x, y = 134 + 9 * i, 9 + 9 * j; L.pole(x - 1, y - 1, tag="sun"); L.put("accumulator", x + 1, y + 1, tag="sun")
         for a in (-3, 0, 3):
             for b in (-3, 0, 3):

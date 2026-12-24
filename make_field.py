@@ -21,6 +21,10 @@ pipe([(TX, y) for y in range(234, 242)]); pipe([(x, 235) for x in (178, 179, 180
 pipe([(190, y) for y in (239, 238, 237)] + [(x, 237) for x in range(189, TX, -1)]); pipe([(x, 238) for x in range(170, TX)] + [(174, y) for y in (239, 240, 241, 242)])
 for y in (23, 71, 119, 167, 215): L.put("roboport", 177, y, tag="field.port")
 L.line((180, 20), (180, 232), tag="field.line"); L.line((169, 44), (180, 45), tag="field.line"); [L.pole(*q, tag="field.line") for q in ((178, 237), (183, 238), (189, 238 + 1), (171, 240))]
+# two ports for the turrets that no port reached (alerts: out-of-reach)
+for x, y in ((36, 92), (50, -42)):
+    L.put("roboport", x, y, tag="field.port"); near = min(((e["x"], e["y"]) for k, e in L.e.items() if k in L.poles), key=lambda q: math.dist(q, (x, y - 3 if y > 0 else y + 3)))
+    L.line(near, (x, y - 3 if y > 0 else y + 3), tag="field.line")
 if __name__ == "__main__":
     from fk.api import read_terrain
     b = set().union(*(read_terrain(HERE + f"/ground{k}.txt").blocking() for k in ("", "_north", "_east", "_oil")))

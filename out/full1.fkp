@@ -114,6 +114,7 @@ w 0 copper core.frame/medium-electric-pole@-31,68 core.frame/medium-electric-pol
 w 0 copper stands/medium-electric-pole@-12,-11 stands/medium-electric-pole@-16,-7
 w 0 copper stands/medium-electric-pole@14,14 stands/medium-electric-pole@10,18
 w 0 copper black.frame/medium-electric-pole@57,48 east.line/medium-electric-pole@62,45
+w 0 copper field.line/medium-electric-pole@57,-28 field.line/medium-electric-pole@54,-33
 w 0 copper north.line/medium-electric-pole@6,-205 north.line/medium-electric-pole@11,-208
 w 0 copper north.line/medium-electric-pole@9,-7 line/medium-electric-pole@6,-2
 w 0 copper stands/medium-electric-pole@-16,-7 line/medium-electric-pole@-21,-10
@@ -283,7 +284,10 @@ w 0 copper stands/medium-electric-pole@10,18 line/medium-electric-pole@3,19
 w 0 copper stands/medium-electric-pole@21,13 stands/medium-electric-pole@14,14
 w 0 copper stands/medium-electric-pole@21,17 stands/medium-electric-pole@14,18
 w 0 copper black.frame/medium-electric-pole@57,62 black.frame/medium-electric-pole@53,56
+w 0 copper black.frame/medium-electric-pole@61,-22 field.line/medium-electric-pole@57,-28
 w 0 copper blue.frame/medium-electric-pole@-60,84 blue.frame/medium-electric-pole@-54,88
+w 0 copper field.line/medium-electric-pole@44,76 field.line/medium-electric-pole@40,82
+w 0 copper field.line/medium-electric-pole@54,-33 field.line/medium-electric-pole@50,-39
 w 0 copper line/medium-electric-pole@-30,-17 line/medium-electric-pole@-34,-11
 w 0 copper line/medium-electric-pole@-42,0 line/medium-electric-pole@-38,-6
 w 0 copper line/medium-electric-pole@24,24 line/medium-electric-pole@28,30
@@ -338,17 +342,19 @@ w 0 copper north.line/medium-electric-pole@6,-54 north.line/medium-electric-pole
 w 0 copper north.line/medium-electric-pole@6,-62 north.line/medium-electric-pole@6,-70
 w 0 copper north.line/medium-electric-pole@6,-79 north.line/medium-electric-pole@6,-87
 w 0 copper north.line/medium-electric-pole@6,-96 north.line/medium-electric-pole@6,-104
+w 0 copper black.frame/medium-electric-pole@53,62 field.line/medium-electric-pole@49,69
 w 0 copper black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
 w 0 copper core.frame/medium-electric-pole@-25,17 line/medium-electric-pole@-24,25
 w 0 copper east.line/medium-electric-pole@127,3 east.line/medium-electric-pole@134,-1
 w 0 copper east.line/medium-electric-pole@141,-4 east.line/medium-electric-pole@148,-8
 w 0 copper east.line/medium-electric-pole@154,-11 east.line/medium-electric-pole@161,-15
 w 0 copper east.line/medium-electric-pole@168,-18 east.line/medium-electric-pole@175,-22
-w 0 copper line/medium-electric-pole@46,58 black.frame/medium-electric-pole@53,62
+w 0 copper field.line/medium-electric-pole@40,82 field.line/medium-electric-pole@36,89
 w 0 copper stands/medium-electric-pole@-4,5 stands/medium-electric-pole@4,3
 w 0 copper blue.frame/medium-electric-pole@-54,88 blue.frame/medium-electric-pole@-48,94
 w 0 copper line/medium-electric-pole@-34,-11 line/medium-electric-pole@-26,-14
 w 0 copper field.line/medium-electric-pole@180,37 field.line/medium-electric-pole@175,44
+w 0 copper field.line/medium-electric-pole@49,69 field.line/medium-electric-pole@44,76
 w 0 copper blue.frame/medium-electric-pole@-60,28 blue.frame/medium-electric-pole@-64,20
 w 0 copper stands/medium-electric-pole@-12,1 stands/medium-electric-pole@-16,-7
 w 0 copper stands/medium-electric-pole@-12,1 stands/medium-electric-pole@-4,5
@@ -381,37 +387,81 @@ w 0 copper sun/medium-electric-pole@133,26 sun/medium-electric-pole@133,35
 w 0 copper sun/medium-electric-pole@133,26 sun/medium-electric-pole@142,26
 w 0 copper sun/medium-electric-pole@133,35 sun/medium-electric-pole@133,44
 w 0 copper sun/medium-electric-pole@133,35 sun/medium-electric-pole@142,35
+w 0 copper sun/medium-electric-pole@133,44 sun/medium-electric-pole@133,53
 w 0 copper sun/medium-electric-pole@133,44 sun/medium-electric-pole@142,44
+w 0 copper sun/medium-electric-pole@133,53 sun/medium-electric-pole@133,62
+w 0 copper sun/medium-electric-pole@133,53 sun/medium-electric-pole@142,53
+w 0 copper sun/medium-electric-pole@133,62 sun/medium-electric-pole@133,71
+w 0 copper sun/medium-electric-pole@133,62 sun/medium-electric-pole@142,62
+w 0 copper sun/medium-electric-pole@133,71 sun/medium-electric-pole@133,80
+w 0 copper sun/medium-electric-pole@133,71 sun/medium-electric-pole@142,71
 w 0 copper sun/medium-electric-pole@133,8 sun/medium-electric-pole@133,17
 w 0 copper sun/medium-electric-pole@133,8 sun/medium-electric-pole@142,8
+w 0 copper sun/medium-electric-pole@133,80 sun/medium-electric-pole@133,89
+w 0 copper sun/medium-electric-pole@133,80 sun/medium-electric-pole@142,80
+w 0 copper sun/medium-electric-pole@133,89 sun/medium-electric-pole@142,89
 w 0 copper sun/medium-electric-pole@142,17 sun/medium-electric-pole@142,26
 w 0 copper sun/medium-electric-pole@142,17 sun/medium-electric-pole@151,17
 w 0 copper sun/medium-electric-pole@142,26 sun/medium-electric-pole@142,35
 w 0 copper sun/medium-electric-pole@142,26 sun/medium-electric-pole@151,26
 w 0 copper sun/medium-electric-pole@142,35 sun/medium-electric-pole@142,44
 w 0 copper sun/medium-electric-pole@142,35 sun/medium-electric-pole@151,35
+w 0 copper sun/medium-electric-pole@142,44 sun/medium-electric-pole@142,53
 w 0 copper sun/medium-electric-pole@142,44 sun/medium-electric-pole@151,44
+w 0 copper sun/medium-electric-pole@142,53 sun/medium-electric-pole@142,62
+w 0 copper sun/medium-electric-pole@142,53 sun/medium-electric-pole@151,53
+w 0 copper sun/medium-electric-pole@142,62 sun/medium-electric-pole@142,71
+w 0 copper sun/medium-electric-pole@142,62 sun/medium-electric-pole@151,62
+w 0 copper sun/medium-electric-pole@142,71 sun/medium-electric-pole@142,80
+w 0 copper sun/medium-electric-pole@142,71 sun/medium-electric-pole@151,71
 w 0 copper sun/medium-electric-pole@142,8 sun/medium-electric-pole@151,8
+w 0 copper sun/medium-electric-pole@142,80 sun/medium-electric-pole@142,89
+w 0 copper sun/medium-electric-pole@142,80 sun/medium-electric-pole@151,80
+w 0 copper sun/medium-electric-pole@142,89 sun/medium-electric-pole@151,89
 w 0 copper sun/medium-electric-pole@151,17 sun/medium-electric-pole@151,26
 w 0 copper sun/medium-electric-pole@151,17 sun/medium-electric-pole@160,17
 w 0 copper sun/medium-electric-pole@151,26 sun/medium-electric-pole@151,35
 w 0 copper sun/medium-electric-pole@151,26 sun/medium-electric-pole@160,26
 w 0 copper sun/medium-electric-pole@151,35 sun/medium-electric-pole@151,44
 w 0 copper sun/medium-electric-pole@151,35 sun/medium-electric-pole@160,35
+w 0 copper sun/medium-electric-pole@151,44 sun/medium-electric-pole@151,53
 w 0 copper sun/medium-electric-pole@151,44 sun/medium-electric-pole@160,44
+w 0 copper sun/medium-electric-pole@151,53 sun/medium-electric-pole@151,62
+w 0 copper sun/medium-electric-pole@151,53 sun/medium-electric-pole@160,53
+w 0 copper sun/medium-electric-pole@151,62 sun/medium-electric-pole@151,71
+w 0 copper sun/medium-electric-pole@151,62 sun/medium-electric-pole@160,62
+w 0 copper sun/medium-electric-pole@151,71 sun/medium-electric-pole@151,80
+w 0 copper sun/medium-electric-pole@151,71 sun/medium-electric-pole@160,71
 w 0 copper sun/medium-electric-pole@151,8 sun/medium-electric-pole@160,8
+w 0 copper sun/medium-electric-pole@151,80 sun/medium-electric-pole@151,89
+w 0 copper sun/medium-electric-pole@151,80 sun/medium-electric-pole@160,80
+w 0 copper sun/medium-electric-pole@151,89 sun/medium-electric-pole@160,89
 w 0 copper sun/medium-electric-pole@160,17 sun/medium-electric-pole@160,26
 w 0 copper sun/medium-electric-pole@160,17 sun/medium-electric-pole@169,17
 w 0 copper sun/medium-electric-pole@160,26 sun/medium-electric-pole@160,35
 w 0 copper sun/medium-electric-pole@160,26 sun/medium-electric-pole@169,26
 w 0 copper sun/medium-electric-pole@160,35 sun/medium-electric-pole@160,44
 w 0 copper sun/medium-electric-pole@160,35 sun/medium-electric-pole@169,35
+w 0 copper sun/medium-electric-pole@160,44 sun/medium-electric-pole@160,53
 w 0 copper sun/medium-electric-pole@160,44 sun/medium-electric-pole@169,44
+w 0 copper sun/medium-electric-pole@160,53 sun/medium-electric-pole@160,62
+w 0 copper sun/medium-electric-pole@160,53 sun/medium-electric-pole@169,53
+w 0 copper sun/medium-electric-pole@160,62 sun/medium-electric-pole@160,71
+w 0 copper sun/medium-electric-pole@160,62 sun/medium-electric-pole@169,62
+w 0 copper sun/medium-electric-pole@160,71 sun/medium-electric-pole@160,80
+w 0 copper sun/medium-electric-pole@160,71 sun/medium-electric-pole@169,71
 w 0 copper sun/medium-electric-pole@160,8 sun/medium-electric-pole@169,8
+w 0 copper sun/medium-electric-pole@160,80 sun/medium-electric-pole@160,89
+w 0 copper sun/medium-electric-pole@160,80 sun/medium-electric-pole@169,80
+w 0 copper sun/medium-electric-pole@160,89 sun/medium-electric-pole@169,89
 w 0 copper sun/medium-electric-pole@169,17 sun/medium-electric-pole@169,26
 w 0 copper sun/medium-electric-pole@169,26 sun/medium-electric-pole@169,35
 w 0 copper sun/medium-electric-pole@169,35 sun/medium-electric-pole@169,44
+w 0 copper sun/medium-electric-pole@169,53 sun/medium-electric-pole@169,62
+w 0 copper sun/medium-electric-pole@169,62 sun/medium-electric-pole@169,71
+w 0 copper sun/medium-electric-pole@169,71 sun/medium-electric-pole@169,80
 w 0 copper sun/medium-electric-pole@169,8 sun/medium-electric-pole@169,17
+w 0 copper sun/medium-electric-pole@169,80 sun/medium-electric-pole@169,89
 w 0 copper rust.frame/medium-electric-pole@-108,82 rust.line/medium-electric-pole@-111,80
 w 0 copper blue.frame/medium-electric-pole@-54,88 blue.rust.pole/medium-electric-pole@-58,88
 w 0 copper white.frame/medium-electric-pole@-58,-19 white.frame/medium-electric-pole@-54,-19
@@ -530,61 +580,43 @@ w 0 copper white.frame/medium-electric-pole@-51,-31 white.frame/medium-electric-
 w 0 copper white.frame/medium-electric-pole@-72,-31 white.line/medium-electric-pole@-70,-39
 w 0 copper white.frame/medium-electric-pole@-86,-31 white.frame/medium-electric-pole@-94,-29
 w 0 copper rust.frame/medium-electric-pole@-144,79 rust.frame/medium-electric-pole@-136,82
-w 0 red white.frame/medium-electric-pole@-58,-19 white.frame/medium-electric-pole@-54,-19
-w 0 red white.frame/medium-electric-pole@-94,-29 white.frame/medium-electric-pole@-93,-25
-w 0 red white.frame/medium-electric-pole@-100,-19 white.frame/medium-electric-pole@-100,-25
-w 0 red white.frame/medium-electric-pole@-100,-31 white.frame/medium-electric-pole@-100,-25
-w 0 red white.frame/medium-electric-pole@-107,-19 white.frame/medium-electric-pole@-107,-25
-w 0 red white.frame/medium-electric-pole@-107,-31 white.frame/medium-electric-pole@-107,-25
-w 0 red white.frame/medium-electric-pole@-114,-19 white.frame/medium-electric-pole@-114,-25
-w 0 red white.frame/medium-electric-pole@-114,-31 white.frame/medium-electric-pole@-114,-25
-w 0 red white.frame/medium-electric-pole@-121,-19 white.frame/medium-electric-pole@-121,-25
-w 0 red white.frame/medium-electric-pole@-121,-31 white.frame/medium-electric-pole@-121,-25
-w 0 red white.frame/medium-electric-pole@-58,-19 white.frame/medium-electric-pole@-58,-25
-w 0 red white.frame/medium-electric-pole@-58,-31 white.frame/medium-electric-pole@-58,-25
-w 0 red white.frame/medium-electric-pole@-65,-19 white.frame/medium-electric-pole@-65,-25
-w 0 red white.frame/medium-electric-pole@-65,-31 white.frame/medium-electric-pole@-65,-25
-w 0 red white.frame/medium-electric-pole@-72,-19 white.frame/medium-electric-pole@-72,-25
-w 0 red white.frame/medium-electric-pole@-72,-31 white.frame/medium-electric-pole@-72,-25
-w 0 red white.frame/medium-electric-pole@-79,-19 white.frame/medium-electric-pole@-79,-25
-w 0 red white.frame/medium-electric-pole@-79,-31 white.frame/medium-electric-pole@-79,-25
-w 0 red white.frame/medium-electric-pole@-86,-19 white.frame/medium-electric-pole@-86,-25
-w 0 red white.frame/medium-electric-pole@-86,-31 white.frame/medium-electric-pole@-86,-25
-w 0 red white.frame/medium-electric-pole@-93,-19 white.frame/medium-electric-pole@-93,-25
-w 0 red white.frame/medium-electric-pole@-100,-31 white.frame/medium-electric-pole@-94,-29
-w 0 red white.frame/medium-electric-pole@-54,-19 white.frame/medium-electric-pole@-49,-23
-w 0 red white.frame/medium-electric-pole@-107,-19 white.frame/medium-electric-pole@-100,-19
-w 0 red white.frame/medium-electric-pole@-114,-19 white.frame/medium-electric-pole@-107,-19
-w 0 red white.frame/medium-electric-pole@-121,-19 white.frame/medium-electric-pole@-114,-19
-w 0 red white.frame/medium-electric-pole@-58,-31 white.frame/medium-electric-pole@-51,-31
-w 0 red white.frame/medium-electric-pole@-65,-19 white.frame/medium-electric-pole@-58,-19
-w 0 red white.frame/medium-electric-pole@-72,-19 white.frame/medium-electric-pole@-65,-19
-w 0 red white.frame/medium-electric-pole@-79,-19 white.frame/medium-electric-pole@-72,-19
-w 0 red white.frame/medium-electric-pole@-86,-19 white.frame/medium-electric-pole@-79,-19
-w 0 red white.frame/medium-electric-pole@-93,-19 white.frame/medium-electric-pole@-86,-19
-w 0 red white.frame/medium-electric-pole@-58,-31 white.pu/inserter@-55,-29
-w 0 red white.frame/medium-electric-pole@-51,-31 white.pu/inserter@-52,-29
-w 0 red white.frame/medium-electric-pole@-72,-31 white.battery/inserter@-69,-29
-w 0 red white.frame/medium-electric-pole@-65,-31 white.ee/inserter@-66,-29
-w 0 red white.frame/medium-electric-pole@-72,-31 white.solid/inserter@-73,-29
-w 0 red white.frame/medium-electric-pole@-79,-31 white.rfuel/inserter@-76,-29
-w 0 red white.frame/medium-electric-pole@-79,-31 white.rfuel/inserter@-80,-29
-w 0 red white.frame/medium-electric-pole@-86,-31 white.concrete/inserter@-83,-29
-w 0 red white.frame/medium-electric-pole@-65,-19 white.lds0.h/inserter@-62,-21
-w 0 red white.frame/medium-electric-pole@-58,-19 white.lds1.h/inserter@-59,-21
-w 0 red white.frame/medium-electric-pole@-72,-19 white.lds2.h/inserter@-69,-21
-w 0 red white.frame/medium-electric-pole@-79,-19 white.ask/fast-inserter@-77,-21
-w 0 red white.frame/medium-electric-pole@-114,-19 white.ask/fast-inserter@-115,-21
-w 0 red white.frame/medium-electric-pole@-114,-19 white.ask/fast-inserter@-116,-21
-w 0 red white.frame/medium-electric-pole@-72,-19 white.space-platform-foundation.h/inserter@-73,-21
-w 0 red white.frame/medium-electric-pole@-100,-25 white.in.iron-stick.h/inserter@-97,-23
-w 0 red white.frame/medium-electric-pole@-93,-25 white.in.rail.h/inserter@-94,-23
-w 0 red white.frame/medium-electric-pole@-93,-25 white.in.productivity-module.h/inserter@-90,-23
-w 0 red white.frame/medium-electric-pole@-86,-25 white.in.electric-furnace.h/inserter@-87,-23
-w 0 red white.frame/medium-electric-pole@-86,-25 white.in.production-science-pack.h/inserter@-83,-23
-w 0 red white.frame/medium-electric-pole@-79,-25 white.in.flying-robot-frame.h/inserter@-76,-23
-w 0 red white.frame/medium-electric-pole@-100,-25 white.in.utility-science-pack.h/inserter@-101,-23
-w 0 red white.frame/medium-electric-pole@-107,-25 white.in.copper-cable.h/fast-inserter@-104,-23
+w 0 red black.frame/medium-electric-pole@57,62 black.frame/medium-electric-pole@53,62
+w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@53,56
+w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
+w 0 red black.frame/medium-electric-pole@53,56 black.frame/medium-electric-pole@53,62
+w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@51,41
+w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
+w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
+w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
+w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
+w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
+w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
+w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
+w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
+w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
+w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
+w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
+w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
+w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
+w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
+w 0 red black.frame/medium-electric-pole@51,41 black.drills2/electric-mining-drill@52,43
+w 0 red line/medium-electric-pole@52,48 black.drills2/electric-mining-drill@52,46
+w 0 red black.frame/medium-electric-pole@53,56 black.drills2/electric-mining-drill@52,54
+w 0 red black.frame/medium-electric-pole@53,62 black.drills2/electric-mining-drill@52,60
 w 0 red core.frame/medium-electric-pole@-25,17 core.frame/medium-electric-pole@-25,13
 w 0 red core.frame/medium-electric-pole@-29,13 core.frame/medium-electric-pole@-25,13
 w 0 red core.frame/medium-electric-pole@-29,13 core.frame/medium-electric-pole@-33,13
@@ -695,113 +727,6 @@ w 0 red core.frame/medium-electric-pole@-43,75 core.link/fast-inserter@-41,72
 w 0 red core.frame/medium-electric-pole@-43,75 core.link/fast-inserter@-41,73
 w 0 red core.frame/medium-electric-pole@-43,75 core.link/fast-inserter@-41,74
 w 0 red core.frame/medium-electric-pole@-42,21 core.link/inserter@-41,22
-w 0 red rust.frame/medium-electric-pole@-101,82 rust.frame/medium-electric-pole@-101,88
-w 0 red rust.frame/medium-electric-pole@-101,88 rust.frame/medium-electric-pole@-101,94
-w 0 red rust.frame/medium-electric-pole@-108,82 rust.frame/medium-electric-pole@-108,88
-w 0 red rust.frame/medium-electric-pole@-108,88 rust.frame/medium-electric-pole@-108,94
-w 0 red rust.frame/medium-electric-pole@-115,82 rust.frame/medium-electric-pole@-115,88
-w 0 red rust.frame/medium-electric-pole@-115,88 rust.frame/medium-electric-pole@-115,94
-w 0 red rust.frame/medium-electric-pole@-122,82 rust.frame/medium-electric-pole@-122,88
-w 0 red rust.frame/medium-electric-pole@-122,88 rust.frame/medium-electric-pole@-122,94
-w 0 red rust.frame/medium-electric-pole@-129,82 rust.frame/medium-electric-pole@-129,88
-w 0 red rust.frame/medium-electric-pole@-129,88 rust.frame/medium-electric-pole@-129,94
-w 0 red rust.frame/medium-electric-pole@-136,82 rust.frame/medium-electric-pole@-136,88
-w 0 red rust.frame/medium-electric-pole@-136,88 rust.frame/medium-electric-pole@-136,94
-w 0 red rust.frame/medium-electric-pole@-150,72 rust.frame/medium-electric-pole@-144,72
-w 0 red rust.frame/medium-electric-pole@-150,79 rust.frame/medium-electric-pole@-144,79
-w 0 red rust.frame/medium-electric-pole@-156,72 rust.frame/medium-electric-pole@-150,72
-w 0 red rust.frame/medium-electric-pole@-156,79 rust.frame/medium-electric-pole@-150,79
-w 0 red rust.frame/medium-electric-pole@-156,86 rust.frame/medium-electric-pole@-150,86
-w 0 red rust.frame/medium-electric-pole@-66,82 rust.frame/medium-electric-pole@-66,88
-w 0 red rust.frame/medium-electric-pole@-66,88 rust.frame/medium-electric-pole@-66,94
-w 0 red rust.frame/medium-electric-pole@-73,82 rust.frame/medium-electric-pole@-73,88
-w 0 red rust.frame/medium-electric-pole@-73,88 rust.frame/medium-electric-pole@-73,94
-w 0 red rust.frame/medium-electric-pole@-80,82 rust.frame/medium-electric-pole@-80,88
-w 0 red rust.frame/medium-electric-pole@-80,88 rust.frame/medium-electric-pole@-80,94
-w 0 red rust.frame/medium-electric-pole@-87,82 rust.frame/medium-electric-pole@-87,88
-w 0 red rust.frame/medium-electric-pole@-87,88 rust.frame/medium-electric-pole@-87,94
-w 0 red rust.frame/medium-electric-pole@-94,82 rust.frame/medium-electric-pole@-94,88
-w 0 red rust.frame/medium-electric-pole@-94,88 rust.frame/medium-electric-pole@-94,94
-w 0 red rust.frame/medium-electric-pole@-101,82 rust.frame/medium-electric-pole@-94,82
-w 0 red rust.frame/medium-electric-pole@-108,82 rust.frame/medium-electric-pole@-101,82
-w 0 red rust.frame/medium-electric-pole@-115,82 rust.frame/medium-electric-pole@-108,82
-w 0 red rust.frame/medium-electric-pole@-122,82 rust.frame/medium-electric-pole@-115,82
-w 0 red rust.frame/medium-electric-pole@-129,82 rust.frame/medium-electric-pole@-122,82
-w 0 red rust.frame/medium-electric-pole@-136,82 rust.frame/medium-electric-pole@-129,82
-w 0 red rust.frame/medium-electric-pole@-144,72 rust.frame/medium-electric-pole@-144,79
-w 0 red rust.frame/medium-electric-pole@-150,79 rust.frame/medium-electric-pole@-150,86
-w 0 red rust.frame/medium-electric-pole@-73,82 rust.frame/medium-electric-pole@-66,82
-w 0 red rust.frame/medium-electric-pole@-80,82 rust.frame/medium-electric-pole@-73,82
-w 0 red rust.frame/medium-electric-pole@-87,82 rust.frame/medium-electric-pole@-80,82
-w 0 red rust.frame/medium-electric-pole@-94,82 rust.frame/medium-electric-pole@-87,82
-w 0 red rust.frame/medium-electric-pole@-144,79 rust.frame/medium-electric-pole@-136,82
-w 0 red rust.frame/medium-electric-pole@-156,72 rust.drills/electric-mining-drill@-155,74
-w 0 red rust.frame/medium-electric-pole@-150,72 rust.drills/electric-mining-drill@-149,74
-w 0 red rust.frame/medium-electric-pole@-156,79 rust.drills/electric-mining-drill@-155,77
-w 0 red rust.frame/medium-electric-pole@-150,79 rust.drills/electric-mining-drill@-149,77
-w 0 red rust.frame/medium-electric-pole@-156,79 rust.drills/electric-mining-drill@-155,81
-w 0 red rust.frame/medium-electric-pole@-150,79 rust.drills/electric-mining-drill@-149,81
-w 0 red rust.frame/medium-electric-pole@-156,86 rust.drills/electric-mining-drill@-155,84
-w 0 red rust.frame/medium-electric-pole@-150,86 rust.drills/electric-mining-drill@-149,84
-w 0 red rust.frame/medium-electric-pole@-144,72 rust.drills/electric-mining-drill@-145,74
-w 0 red rust.frame/medium-electric-pole@-144,79 rust.drills/electric-mining-drill@-145,77
-w 0 red rust.frame/medium-electric-pole@-144,79 rust.drills/electric-mining-drill@-145,81
-w 0 red rust.frame/medium-electric-pole@-129,82 rust.smelt/inserter@-130,84
-w 0 red rust.frame/medium-electric-pole@-129,82 rust.smelt/inserter@-127,84
-w 0 red rust.frame/medium-electric-pole@-122,82 rust.smelt/inserter@-125,84
-w 0 red rust.frame/medium-electric-pole@-122,82 rust.smelt/inserter@-123,84
-w 0 red rust.frame/medium-electric-pole@-122,82 rust.smelt/inserter@-120,84
-w 0 red rust.frame/medium-electric-pole@-115,82 rust.smelt/inserter@-118,84
-w 0 red rust.frame/medium-electric-pole@-115,82 rust.smelt/inserter@-116,84
-w 0 red rust.frame/medium-electric-pole@-115,82 rust.smelt/inserter@-113,84
-w 0 red rust.frame/medium-electric-pole@-108,82 rust.smelt/inserter@-111,84
-w 0 red rust.frame/medium-electric-pole@-108,82 rust.smelt/inserter@-109,84
-w 0 red rust.frame/medium-electric-pole@-108,82 rust.smelt/inserter@-106,84
-w 0 red rust.frame/medium-electric-pole@-101,82 rust.smelt/inserter@-104,84
-w 0 red rust.frame/medium-electric-pole@-101,82 rust.smelt/inserter@-102,84
-w 0 red rust.frame/medium-electric-pole@-101,82 rust.smelt/inserter@-99,84
-w 0 red rust.frame/medium-electric-pole@-94,82 rust.smelt/inserter@-97,84
-w 0 red rust.frame/medium-electric-pole@-94,82 rust.smelt/inserter@-95,84
-w 0 red rust.frame/medium-electric-pole@-94,82 rust.smelt/inserter@-92,84
-w 0 red rust.frame/medium-electric-pole@-87,82 rust.smelt/inserter@-90,84
-w 0 red rust.frame/medium-electric-pole@-87,82 rust.smelt/fast-inserter@-89,84
-w 0 red rust.frame/medium-electric-pole@-87,82 rust.smelt/inserter@-88,84
-w 0 red rust.frame/medium-electric-pole@-87,82 rust.smelt/fast-inserter@-86,84
-w 0 red rust.frame/medium-electric-pole@-87,82 rust.smelt/inserter@-85,84
-w 0 red rust.frame/medium-electric-pole@-87,82 rust.smelt/fast-inserter@-84,84
-w 0 red rust.frame/medium-electric-pole@-80,82 rust.smelt/inserter@-83,84
-w 0 red rust.frame/medium-electric-pole@-80,82 rust.smelt/fast-inserter@-82,84
-w 0 red rust.frame/medium-electric-pole@-80,82 rust.smelt/inserter@-81,84
-w 0 red rust.frame/medium-electric-pole@-80,82 rust.smelt/fast-inserter@-79,84
-w 0 red rust.frame/medium-electric-pole@-80,82 rust.smelt/inserter@-78,84
-w 0 red rust.frame/medium-electric-pole@-80,82 rust.smelt/fast-inserter@-77,84
-w 0 red rust.frame/medium-electric-pole@-73,82 rust.smelt/inserter@-76,84
-w 0 red rust.frame/medium-electric-pole@-73,82 rust.smelt/fast-inserter@-75,84
-w 0 red rust.frame/medium-electric-pole@-73,82 rust.smelt/inserter@-74,84
-w 0 red rust.frame/medium-electric-pole@-73,82 rust.smelt/fast-inserter@-72,84
-w 0 red rust.frame/medium-electric-pole@-73,82 rust.smelt/inserter@-71,84
-w 0 red rust.frame/medium-electric-pole@-73,82 rust.smelt/fast-inserter@-70,84
-w 0 red rust.frame/medium-electric-pole@-66,82 rust.smelt/inserter@-69,84
-w 0 red rust.frame/medium-electric-pole@-108,94 rust.smelt/fast-inserter@-110,92
-w 0 red rust.frame/medium-electric-pole@-108,94 rust.smelt/inserter@-109,92
-w 0 red rust.frame/medium-electric-pole@-108,94 rust.smelt/fast-inserter@-107,92
-w 0 red rust.frame/medium-electric-pole@-108,94 rust.smelt/inserter@-106,92
-w 0 red rust.frame/medium-electric-pole@-108,94 rust.smelt/fast-inserter@-105,92
-w 0 red rust.frame/medium-electric-pole@-101,94 rust.smelt/inserter@-104,92
-w 0 red rust.frame/medium-electric-pole@-101,94 rust.smelt/fast-inserter@-103,92
-w 0 red rust.frame/medium-electric-pole@-101,94 rust.smelt/inserter@-102,92
-w 0 red rust.frame/medium-electric-pole@-101,94 rust.smelt/fast-inserter@-100,92
-w 0 red rust.frame/medium-electric-pole@-101,94 rust.smelt/inserter@-99,92
-w 0 red rust.frame/medium-electric-pole@-101,94 rust.smelt/fast-inserter@-98,92
-w 0 red rust.frame/medium-electric-pole@-94,94 rust.smelt/inserter@-97,92
-w 0 red rust.frame/medium-electric-pole@-94,94 rust.smelt/fast-inserter@-96,92
-w 0 red rust.frame/medium-electric-pole@-94,94 rust.smelt/inserter@-95,92
-w 0 red rust.frame/medium-electric-pole@-94,94 rust.smelt/fast-inserter@-93,92
-w 0 red rust.frame/medium-electric-pole@-94,94 rust.smelt/inserter@-92,92
-w 0 red rust.frame/medium-electric-pole@-94,94 rust.smelt/fast-inserter@-91,92
-w 0 red rust.frame/medium-electric-pole@-87,94 rust.smelt/inserter@-90,92
-w 0 red rust.frame/medium-electric-pole@-66,88 rust.rust.link/fast-inserter@-58,90
-w 0 red rust.frame/medium-electric-pole@-66,88 rust.rust.link/fast-inserter@-58,91
 w 0 red blue.frame/medium-electric-pole@-60,21 blue.frame/medium-electric-pole@-64,20
 w 0 red blue.frame/medium-electric-pole@-13,88 blue.frame/medium-electric-pole@-13,83
 w 0 red blue.frame/medium-electric-pole@-20,88 blue.frame/medium-electric-pole@-20,83
@@ -1021,43 +946,168 @@ w 0 red blue.frame/medium-electric-pole@-60,84 blue.rust.link/fast-inserter@-58,
 w 0 red blue.rust.pole/medium-electric-pole@-58,88 blue.rust.link/fast-inserter@-58,86
 w 0 red blue.rust.pole/medium-electric-pole@-58,88 blue.rust.link/fast-inserter@-58,87
 w 0 red blue.rust.pole/medium-electric-pole@-58,88 blue.rust.link/fast-inserter@-58,89
-w 0 red black.frame/medium-electric-pole@57,62 black.frame/medium-electric-pole@53,62
-w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@53,56
-w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
-w 0 red black.frame/medium-electric-pole@53,56 black.frame/medium-electric-pole@53,62
-w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@51,41
-w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
-w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
-w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
-w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
-w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
-w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
-w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
-w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
-w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
-w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
-w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
-w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
-w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
-w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
-w 0 red black.frame/medium-electric-pole@51,41 black.drills2/electric-mining-drill@52,43
-w 0 red line/medium-electric-pole@52,48 black.drills2/electric-mining-drill@52,46
-w 0 red black.frame/medium-electric-pole@53,56 black.drills2/electric-mining-drill@52,54
-w 0 red black.frame/medium-electric-pole@53,62 black.drills2/electric-mining-drill@52,60
+w 0 red rust.frame/medium-electric-pole@-101,82 rust.frame/medium-electric-pole@-101,88
+w 0 red rust.frame/medium-electric-pole@-101,88 rust.frame/medium-electric-pole@-101,94
+w 0 red rust.frame/medium-electric-pole@-108,82 rust.frame/medium-electric-pole@-108,88
+w 0 red rust.frame/medium-electric-pole@-108,88 rust.frame/medium-electric-pole@-108,94
+w 0 red rust.frame/medium-electric-pole@-115,82 rust.frame/medium-electric-pole@-115,88
+w 0 red rust.frame/medium-electric-pole@-115,88 rust.frame/medium-electric-pole@-115,94
+w 0 red rust.frame/medium-electric-pole@-122,82 rust.frame/medium-electric-pole@-122,88
+w 0 red rust.frame/medium-electric-pole@-122,88 rust.frame/medium-electric-pole@-122,94
+w 0 red rust.frame/medium-electric-pole@-129,82 rust.frame/medium-electric-pole@-129,88
+w 0 red rust.frame/medium-electric-pole@-129,88 rust.frame/medium-electric-pole@-129,94
+w 0 red rust.frame/medium-electric-pole@-136,82 rust.frame/medium-electric-pole@-136,88
+w 0 red rust.frame/medium-electric-pole@-136,88 rust.frame/medium-electric-pole@-136,94
+w 0 red rust.frame/medium-electric-pole@-150,72 rust.frame/medium-electric-pole@-144,72
+w 0 red rust.frame/medium-electric-pole@-150,79 rust.frame/medium-electric-pole@-144,79
+w 0 red rust.frame/medium-electric-pole@-156,72 rust.frame/medium-electric-pole@-150,72
+w 0 red rust.frame/medium-electric-pole@-156,79 rust.frame/medium-electric-pole@-150,79
+w 0 red rust.frame/medium-electric-pole@-156,86 rust.frame/medium-electric-pole@-150,86
+w 0 red rust.frame/medium-electric-pole@-66,82 rust.frame/medium-electric-pole@-66,88
+w 0 red rust.frame/medium-electric-pole@-66,88 rust.frame/medium-electric-pole@-66,94
+w 0 red rust.frame/medium-electric-pole@-73,82 rust.frame/medium-electric-pole@-73,88
+w 0 red rust.frame/medium-electric-pole@-73,88 rust.frame/medium-electric-pole@-73,94
+w 0 red rust.frame/medium-electric-pole@-80,82 rust.frame/medium-electric-pole@-80,88
+w 0 red rust.frame/medium-electric-pole@-80,88 rust.frame/medium-electric-pole@-80,94
+w 0 red rust.frame/medium-electric-pole@-87,82 rust.frame/medium-electric-pole@-87,88
+w 0 red rust.frame/medium-electric-pole@-87,88 rust.frame/medium-electric-pole@-87,94
+w 0 red rust.frame/medium-electric-pole@-94,82 rust.frame/medium-electric-pole@-94,88
+w 0 red rust.frame/medium-electric-pole@-94,88 rust.frame/medium-electric-pole@-94,94
+w 0 red rust.frame/medium-electric-pole@-101,82 rust.frame/medium-electric-pole@-94,82
+w 0 red rust.frame/medium-electric-pole@-108,82 rust.frame/medium-electric-pole@-101,82
+w 0 red rust.frame/medium-electric-pole@-115,82 rust.frame/medium-electric-pole@-108,82
+w 0 red rust.frame/medium-electric-pole@-122,82 rust.frame/medium-electric-pole@-115,82
+w 0 red rust.frame/medium-electric-pole@-129,82 rust.frame/medium-electric-pole@-122,82
+w 0 red rust.frame/medium-electric-pole@-136,82 rust.frame/medium-electric-pole@-129,82
+w 0 red rust.frame/medium-electric-pole@-144,72 rust.frame/medium-electric-pole@-144,79
+w 0 red rust.frame/medium-electric-pole@-150,79 rust.frame/medium-electric-pole@-150,86
+w 0 red rust.frame/medium-electric-pole@-73,82 rust.frame/medium-electric-pole@-66,82
+w 0 red rust.frame/medium-electric-pole@-80,82 rust.frame/medium-electric-pole@-73,82
+w 0 red rust.frame/medium-electric-pole@-87,82 rust.frame/medium-electric-pole@-80,82
+w 0 red rust.frame/medium-electric-pole@-94,82 rust.frame/medium-electric-pole@-87,82
+w 0 red rust.frame/medium-electric-pole@-144,79 rust.frame/medium-electric-pole@-136,82
+w 0 red rust.frame/medium-electric-pole@-156,72 rust.drills/electric-mining-drill@-155,74
+w 0 red rust.frame/medium-electric-pole@-150,72 rust.drills/electric-mining-drill@-149,74
+w 0 red rust.frame/medium-electric-pole@-156,79 rust.drills/electric-mining-drill@-155,77
+w 0 red rust.frame/medium-electric-pole@-150,79 rust.drills/electric-mining-drill@-149,77
+w 0 red rust.frame/medium-electric-pole@-156,79 rust.drills/electric-mining-drill@-155,81
+w 0 red rust.frame/medium-electric-pole@-150,79 rust.drills/electric-mining-drill@-149,81
+w 0 red rust.frame/medium-electric-pole@-156,86 rust.drills/electric-mining-drill@-155,84
+w 0 red rust.frame/medium-electric-pole@-150,86 rust.drills/electric-mining-drill@-149,84
+w 0 red rust.frame/medium-electric-pole@-144,72 rust.drills/electric-mining-drill@-145,74
+w 0 red rust.frame/medium-electric-pole@-144,79 rust.drills/electric-mining-drill@-145,77
+w 0 red rust.frame/medium-electric-pole@-144,79 rust.drills/electric-mining-drill@-145,81
+w 0 red rust.frame/medium-electric-pole@-129,82 rust.smelt/inserter@-130,84
+w 0 red rust.frame/medium-electric-pole@-129,82 rust.smelt/inserter@-127,84
+w 0 red rust.frame/medium-electric-pole@-122,82 rust.smelt/inserter@-125,84
+w 0 red rust.frame/medium-electric-pole@-122,82 rust.smelt/inserter@-123,84
+w 0 red rust.frame/medium-electric-pole@-122,82 rust.smelt/inserter@-120,84
+w 0 red rust.frame/medium-electric-pole@-115,82 rust.smelt/inserter@-118,84
+w 0 red rust.frame/medium-electric-pole@-115,82 rust.smelt/inserter@-116,84
+w 0 red rust.frame/medium-electric-pole@-115,82 rust.smelt/inserter@-113,84
+w 0 red rust.frame/medium-electric-pole@-108,82 rust.smelt/inserter@-111,84
+w 0 red rust.frame/medium-electric-pole@-108,82 rust.smelt/inserter@-109,84
+w 0 red rust.frame/medium-electric-pole@-108,82 rust.smelt/inserter@-106,84
+w 0 red rust.frame/medium-electric-pole@-101,82 rust.smelt/inserter@-104,84
+w 0 red rust.frame/medium-electric-pole@-101,82 rust.smelt/inserter@-102,84
+w 0 red rust.frame/medium-electric-pole@-101,82 rust.smelt/inserter@-99,84
+w 0 red rust.frame/medium-electric-pole@-94,82 rust.smelt/inserter@-97,84
+w 0 red rust.frame/medium-electric-pole@-94,82 rust.smelt/inserter@-95,84
+w 0 red rust.frame/medium-electric-pole@-94,82 rust.smelt/inserter@-92,84
+w 0 red rust.frame/medium-electric-pole@-87,82 rust.smelt/inserter@-90,84
+w 0 red rust.frame/medium-electric-pole@-87,82 rust.smelt/fast-inserter@-89,84
+w 0 red rust.frame/medium-electric-pole@-87,82 rust.smelt/inserter@-88,84
+w 0 red rust.frame/medium-electric-pole@-87,82 rust.smelt/fast-inserter@-86,84
+w 0 red rust.frame/medium-electric-pole@-87,82 rust.smelt/inserter@-85,84
+w 0 red rust.frame/medium-electric-pole@-87,82 rust.smelt/fast-inserter@-84,84
+w 0 red rust.frame/medium-electric-pole@-80,82 rust.smelt/inserter@-83,84
+w 0 red rust.frame/medium-electric-pole@-80,82 rust.smelt/fast-inserter@-82,84
+w 0 red rust.frame/medium-electric-pole@-80,82 rust.smelt/inserter@-81,84
+w 0 red rust.frame/medium-electric-pole@-80,82 rust.smelt/fast-inserter@-79,84
+w 0 red rust.frame/medium-electric-pole@-80,82 rust.smelt/inserter@-78,84
+w 0 red rust.frame/medium-electric-pole@-80,82 rust.smelt/fast-inserter@-77,84
+w 0 red rust.frame/medium-electric-pole@-73,82 rust.smelt/inserter@-76,84
+w 0 red rust.frame/medium-electric-pole@-73,82 rust.smelt/fast-inserter@-75,84
+w 0 red rust.frame/medium-electric-pole@-73,82 rust.smelt/inserter@-74,84
+w 0 red rust.frame/medium-electric-pole@-73,82 rust.smelt/fast-inserter@-72,84
+w 0 red rust.frame/medium-electric-pole@-73,82 rust.smelt/inserter@-71,84
+w 0 red rust.frame/medium-electric-pole@-73,82 rust.smelt/fast-inserter@-70,84
+w 0 red rust.frame/medium-electric-pole@-66,82 rust.smelt/inserter@-69,84
+w 0 red rust.frame/medium-electric-pole@-108,94 rust.smelt/fast-inserter@-110,92
+w 0 red rust.frame/medium-electric-pole@-108,94 rust.smelt/inserter@-109,92
+w 0 red rust.frame/medium-electric-pole@-108,94 rust.smelt/fast-inserter@-107,92
+w 0 red rust.frame/medium-electric-pole@-108,94 rust.smelt/inserter@-106,92
+w 0 red rust.frame/medium-electric-pole@-108,94 rust.smelt/fast-inserter@-105,92
+w 0 red rust.frame/medium-electric-pole@-101,94 rust.smelt/inserter@-104,92
+w 0 red rust.frame/medium-electric-pole@-101,94 rust.smelt/fast-inserter@-103,92
+w 0 red rust.frame/medium-electric-pole@-101,94 rust.smelt/inserter@-102,92
+w 0 red rust.frame/medium-electric-pole@-101,94 rust.smelt/fast-inserter@-100,92
+w 0 red rust.frame/medium-electric-pole@-101,94 rust.smelt/inserter@-99,92
+w 0 red rust.frame/medium-electric-pole@-101,94 rust.smelt/fast-inserter@-98,92
+w 0 red rust.frame/medium-electric-pole@-94,94 rust.smelt/inserter@-97,92
+w 0 red rust.frame/medium-electric-pole@-94,94 rust.smelt/fast-inserter@-96,92
+w 0 red rust.frame/medium-electric-pole@-94,94 rust.smelt/inserter@-95,92
+w 0 red rust.frame/medium-electric-pole@-94,94 rust.smelt/fast-inserter@-93,92
+w 0 red rust.frame/medium-electric-pole@-94,94 rust.smelt/inserter@-92,92
+w 0 red rust.frame/medium-electric-pole@-94,94 rust.smelt/fast-inserter@-91,92
+w 0 red rust.frame/medium-electric-pole@-87,94 rust.smelt/inserter@-90,92
+w 0 red rust.frame/medium-electric-pole@-66,88 rust.rust.link/fast-inserter@-58,90
+w 0 red rust.frame/medium-electric-pole@-66,88 rust.rust.link/fast-inserter@-58,91
+w 0 red white.frame/medium-electric-pole@-58,-19 white.frame/medium-electric-pole@-54,-19
+w 0 red white.frame/medium-electric-pole@-94,-29 white.frame/medium-electric-pole@-93,-25
+w 0 red white.frame/medium-electric-pole@-100,-19 white.frame/medium-electric-pole@-100,-25
+w 0 red white.frame/medium-electric-pole@-100,-31 white.frame/medium-electric-pole@-100,-25
+w 0 red white.frame/medium-electric-pole@-107,-19 white.frame/medium-electric-pole@-107,-25
+w 0 red white.frame/medium-electric-pole@-107,-31 white.frame/medium-electric-pole@-107,-25
+w 0 red white.frame/medium-electric-pole@-114,-19 white.frame/medium-electric-pole@-114,-25
+w 0 red white.frame/medium-electric-pole@-114,-31 white.frame/medium-electric-pole@-114,-25
+w 0 red white.frame/medium-electric-pole@-121,-19 white.frame/medium-electric-pole@-121,-25
+w 0 red white.frame/medium-electric-pole@-121,-31 white.frame/medium-electric-pole@-121,-25
+w 0 red white.frame/medium-electric-pole@-58,-19 white.frame/medium-electric-pole@-58,-25
+w 0 red white.frame/medium-electric-pole@-58,-31 white.frame/medium-electric-pole@-58,-25
+w 0 red white.frame/medium-electric-pole@-65,-19 white.frame/medium-electric-pole@-65,-25
+w 0 red white.frame/medium-electric-pole@-65,-31 white.frame/medium-electric-pole@-65,-25
+w 0 red white.frame/medium-electric-pole@-72,-19 white.frame/medium-electric-pole@-72,-25
+w 0 red white.frame/medium-electric-pole@-72,-31 white.frame/medium-electric-pole@-72,-25
+w 0 red white.frame/medium-electric-pole@-79,-19 white.frame/medium-electric-pole@-79,-25
+w 0 red white.frame/medium-electric-pole@-79,-31 white.frame/medium-electric-pole@-79,-25
+w 0 red white.frame/medium-electric-pole@-86,-19 white.frame/medium-electric-pole@-86,-25
+w 0 red white.frame/medium-electric-pole@-86,-31 white.frame/medium-electric-pole@-86,-25
+w 0 red white.frame/medium-electric-pole@-93,-19 white.frame/medium-electric-pole@-93,-25
+w 0 red white.frame/medium-electric-pole@-100,-31 white.frame/medium-electric-pole@-94,-29
+w 0 red white.frame/medium-electric-pole@-54,-19 white.frame/medium-electric-pole@-49,-23
+w 0 red white.frame/medium-electric-pole@-107,-19 white.frame/medium-electric-pole@-100,-19
+w 0 red white.frame/medium-electric-pole@-114,-19 white.frame/medium-electric-pole@-107,-19
+w 0 red white.frame/medium-electric-pole@-121,-19 white.frame/medium-electric-pole@-114,-19
+w 0 red white.frame/medium-electric-pole@-58,-31 white.frame/medium-electric-pole@-51,-31
+w 0 red white.frame/medium-electric-pole@-65,-19 white.frame/medium-electric-pole@-58,-19
+w 0 red white.frame/medium-electric-pole@-72,-19 white.frame/medium-electric-pole@-65,-19
+w 0 red white.frame/medium-electric-pole@-79,-19 white.frame/medium-electric-pole@-72,-19
+w 0 red white.frame/medium-electric-pole@-86,-19 white.frame/medium-electric-pole@-79,-19
+w 0 red white.frame/medium-electric-pole@-93,-19 white.frame/medium-electric-pole@-86,-19
+w 0 red white.frame/medium-electric-pole@-58,-31 white.pu/inserter@-55,-29
+w 0 red white.frame/medium-electric-pole@-51,-31 white.pu/inserter@-52,-29
+w 0 red white.frame/medium-electric-pole@-72,-31 white.battery/inserter@-69,-29
+w 0 red white.frame/medium-electric-pole@-65,-31 white.ee/inserter@-66,-29
+w 0 red white.frame/medium-electric-pole@-72,-31 white.solid/inserter@-73,-29
+w 0 red white.frame/medium-electric-pole@-79,-31 white.rfuel/inserter@-76,-29
+w 0 red white.frame/medium-electric-pole@-79,-31 white.rfuel/inserter@-80,-29
+w 0 red white.frame/medium-electric-pole@-86,-31 white.concrete/inserter@-83,-29
+w 0 red white.frame/medium-electric-pole@-65,-19 white.lds0.h/inserter@-62,-21
+w 0 red white.frame/medium-electric-pole@-58,-19 white.lds1.h/inserter@-59,-21
+w 0 red white.frame/medium-electric-pole@-72,-19 white.lds2.h/inserter@-69,-21
+w 0 red white.frame/medium-electric-pole@-79,-19 white.ask/fast-inserter@-77,-21
+w 0 red white.frame/medium-electric-pole@-114,-19 white.ask/fast-inserter@-115,-21
+w 0 red white.frame/medium-electric-pole@-114,-19 white.ask/fast-inserter@-116,-21
+w 0 red white.frame/medium-electric-pole@-72,-19 white.space-platform-foundation.h/inserter@-73,-21
+w 0 red white.frame/medium-electric-pole@-100,-25 white.in.iron-stick.h/inserter@-97,-23
+w 0 red white.frame/medium-electric-pole@-93,-25 white.in.rail.h/inserter@-94,-23
+w 0 red white.frame/medium-electric-pole@-93,-25 white.in.productivity-module.h/inserter@-90,-23
+w 0 red white.frame/medium-electric-pole@-86,-25 white.in.electric-furnace.h/inserter@-87,-23
+w 0 red white.frame/medium-electric-pole@-86,-25 white.in.production-science-pack.h/inserter@-83,-23
+w 0 red white.frame/medium-electric-pole@-79,-25 white.in.flying-robot-frame.h/inserter@-76,-23
+w 0 red white.frame/medium-electric-pole@-100,-25 white.in.utility-science-pack.h/inserter@-101,-23
+w 0 red white.frame/medium-electric-pole@-107,-25 white.in.copper-cable.h/fast-inserter@-104,-23
 w 0 green core.drills/electric-mining-drill@-42,28 core.belt/transport-belt@-40,28
 w 0 green core.drills/electric-mining-drill@-42,31 core.belt/transport-belt@-40,29
 w 0 green core.drills/electric-mining-drill@-42,35 core.belt/transport-belt@-40,35
@@ -4365,6 +4415,13 @@ e field.line/medium-electric-pole@180,88 medium-electric-pole 180,88
 e field.line/medium-electric-pole@180,96 medium-electric-pole 180,96
 e field.line/medium-electric-pole@183,238 medium-electric-pole 183,238
 e field.line/medium-electric-pole@189,239 medium-electric-pole 189,239
+e field.line/medium-electric-pole@36,89 medium-electric-pole 36,89
+e field.line/medium-electric-pole@40,82 medium-electric-pole 40,82
+e field.line/medium-electric-pole@44,76 medium-electric-pole 44,76
+e field.line/medium-electric-pole@49,69 medium-electric-pole 49,69
+e field.line/medium-electric-pole@50,-39 medium-electric-pole 50,-39
+e field.line/medium-electric-pole@54,-33 medium-electric-pole 54,-33
+e field.line/medium-electric-pole@57,-28 medium-electric-pole 57,-28
 e field.pipe/pipe-to-ground@106,-33 pipe-to-ground 106,-33 E
 e field.pipe/pipe-to-ground@107,-33 pipe-to-ground 107,-33 W
 e field.pipe/pipe-to-ground@117,-33 pipe-to-ground 117,-33 E
@@ -4503,6 +4560,8 @@ e field.port/roboport@177,167 roboport 177,167
 e field.port/roboport@177,215 roboport 177,215
 e field.port/roboport@177,23 roboport 177,23
 e field.port/roboport@177,71 roboport 177,71
+e field.port/roboport@36,92 roboport 36,92
+e field.port/roboport@50,-42 roboport 50,-42
 e field.well/pumpjack@168,239 pumpjack 168,239 E
 e field.well/pumpjack@173,244 pumpjack 173,244
 e field.well/pumpjack@176,236 pumpjack 176,236 E
@@ -5609,51 +5668,101 @@ e sun/accumulator@135,19 accumulator 135,19
 e sun/accumulator@135,28 accumulator 135,28
 e sun/accumulator@135,37 accumulator 135,37
 e sun/accumulator@135,46 accumulator 135,46
+e sun/accumulator@135,55 accumulator 135,55
+e sun/accumulator@135,64 accumulator 135,64
+e sun/accumulator@135,73 accumulator 135,73
+e sun/accumulator@135,82 accumulator 135,82
+e sun/accumulator@135,91 accumulator 135,91
 e sun/accumulator@144,10 accumulator 144,10
 e sun/accumulator@144,19 accumulator 144,19
 e sun/accumulator@144,28 accumulator 144,28
 e sun/accumulator@144,37 accumulator 144,37
 e sun/accumulator@144,46 accumulator 144,46
+e sun/accumulator@144,55 accumulator 144,55
+e sun/accumulator@144,64 accumulator 144,64
+e sun/accumulator@144,73 accumulator 144,73
+e sun/accumulator@144,82 accumulator 144,82
+e sun/accumulator@144,91 accumulator 144,91
 e sun/accumulator@153,10 accumulator 153,10
 e sun/accumulator@153,19 accumulator 153,19
 e sun/accumulator@153,28 accumulator 153,28
 e sun/accumulator@153,37 accumulator 153,37
 e sun/accumulator@153,46 accumulator 153,46
+e sun/accumulator@153,55 accumulator 153,55
+e sun/accumulator@153,64 accumulator 153,64
+e sun/accumulator@153,73 accumulator 153,73
+e sun/accumulator@153,82 accumulator 153,82
+e sun/accumulator@153,91 accumulator 153,91
 e sun/accumulator@162,10 accumulator 162,10
 e sun/accumulator@162,19 accumulator 162,19
 e sun/accumulator@162,28 accumulator 162,28
 e sun/accumulator@162,37 accumulator 162,37
 e sun/accumulator@162,46 accumulator 162,46
+e sun/accumulator@162,55 accumulator 162,55
+e sun/accumulator@162,64 accumulator 162,64
+e sun/accumulator@162,73 accumulator 162,73
+e sun/accumulator@162,82 accumulator 162,82
+e sun/accumulator@162,91 accumulator 162,91
 e sun/accumulator@171,10 accumulator 171,10
 e sun/accumulator@171,19 accumulator 171,19
 e sun/accumulator@171,28 accumulator 171,28
 e sun/accumulator@171,37 accumulator 171,37
 e sun/accumulator@171,46 accumulator 171,46
+e sun/accumulator@171,55 accumulator 171,55
+e sun/accumulator@171,64 accumulator 171,64
+e sun/accumulator@171,73 accumulator 171,73
+e sun/accumulator@171,82 accumulator 171,82
+e sun/accumulator@171,91 accumulator 171,91
 e sun/medium-electric-pole@133,17 medium-electric-pole 133,17
 e sun/medium-electric-pole@133,26 medium-electric-pole 133,26
 e sun/medium-electric-pole@133,35 medium-electric-pole 133,35
 e sun/medium-electric-pole@133,44 medium-electric-pole 133,44
+e sun/medium-electric-pole@133,53 medium-electric-pole 133,53
+e sun/medium-electric-pole@133,62 medium-electric-pole 133,62
+e sun/medium-electric-pole@133,71 medium-electric-pole 133,71
 e sun/medium-electric-pole@133,8 medium-electric-pole 133,8
+e sun/medium-electric-pole@133,80 medium-electric-pole 133,80
+e sun/medium-electric-pole@133,89 medium-electric-pole 133,89
 e sun/medium-electric-pole@142,17 medium-electric-pole 142,17
 e sun/medium-electric-pole@142,26 medium-electric-pole 142,26
 e sun/medium-electric-pole@142,35 medium-electric-pole 142,35
 e sun/medium-electric-pole@142,44 medium-electric-pole 142,44
+e sun/medium-electric-pole@142,53 medium-electric-pole 142,53
+e sun/medium-electric-pole@142,62 medium-electric-pole 142,62
+e sun/medium-electric-pole@142,71 medium-electric-pole 142,71
 e sun/medium-electric-pole@142,8 medium-electric-pole 142,8
+e sun/medium-electric-pole@142,80 medium-electric-pole 142,80
+e sun/medium-electric-pole@142,89 medium-electric-pole 142,89
 e sun/medium-electric-pole@151,17 medium-electric-pole 151,17
 e sun/medium-electric-pole@151,26 medium-electric-pole 151,26
 e sun/medium-electric-pole@151,35 medium-electric-pole 151,35
 e sun/medium-electric-pole@151,44 medium-electric-pole 151,44
+e sun/medium-electric-pole@151,53 medium-electric-pole 151,53
+e sun/medium-electric-pole@151,62 medium-electric-pole 151,62
+e sun/medium-electric-pole@151,71 medium-electric-pole 151,71
 e sun/medium-electric-pole@151,8 medium-electric-pole 151,8
+e sun/medium-electric-pole@151,80 medium-electric-pole 151,80
+e sun/medium-electric-pole@151,89 medium-electric-pole 151,89
 e sun/medium-electric-pole@160,17 medium-electric-pole 160,17
 e sun/medium-electric-pole@160,26 medium-electric-pole 160,26
 e sun/medium-electric-pole@160,35 medium-electric-pole 160,35
 e sun/medium-electric-pole@160,44 medium-electric-pole 160,44
+e sun/medium-electric-pole@160,53 medium-electric-pole 160,53
+e sun/medium-electric-pole@160,62 medium-electric-pole 160,62
+e sun/medium-electric-pole@160,71 medium-electric-pole 160,71
 e sun/medium-electric-pole@160,8 medium-electric-pole 160,8
+e sun/medium-electric-pole@160,80 medium-electric-pole 160,80
+e sun/medium-electric-pole@160,89 medium-electric-pole 160,89
 e sun/medium-electric-pole@169,17 medium-electric-pole 169,17
 e sun/medium-electric-pole@169,26 medium-electric-pole 169,26
 e sun/medium-electric-pole@169,35 medium-electric-pole 169,35
 e sun/medium-electric-pole@169,44 medium-electric-pole 169,44
+e sun/medium-electric-pole@169,53 medium-electric-pole 169,53
+e sun/medium-electric-pole@169,62 medium-electric-pole 169,62
+e sun/medium-electric-pole@169,71 medium-electric-pole 169,71
 e sun/medium-electric-pole@169,8 medium-electric-pole 169,8
+e sun/medium-electric-pole@169,80 medium-electric-pole 169,80
+e sun/medium-electric-pole@169,89 medium-electric-pole 169,89
 e sun/solar-panel@131,12 solar-panel 131,12
 e sun/solar-panel@131,15 solar-panel 131,15
 e sun/solar-panel@131,18 solar-panel 131,18
@@ -5667,8 +5776,23 @@ e sun/solar-panel@131,39 solar-panel 131,39
 e sun/solar-panel@131,42 solar-panel 131,42
 e sun/solar-panel@131,45 solar-panel 131,45
 e sun/solar-panel@131,48 solar-panel 131,48
+e sun/solar-panel@131,51 solar-panel 131,51
+e sun/solar-panel@131,54 solar-panel 131,54
+e sun/solar-panel@131,57 solar-panel 131,57
 e sun/solar-panel@131,6 solar-panel 131,6
+e sun/solar-panel@131,60 solar-panel 131,60
+e sun/solar-panel@131,63 solar-panel 131,63
+e sun/solar-panel@131,66 solar-panel 131,66
+e sun/solar-panel@131,69 solar-panel 131,69
+e sun/solar-panel@131,72 solar-panel 131,72
+e sun/solar-panel@131,75 solar-panel 131,75
+e sun/solar-panel@131,78 solar-panel 131,78
+e sun/solar-panel@131,81 solar-panel 131,81
+e sun/solar-panel@131,84 solar-panel 131,84
+e sun/solar-panel@131,87 solar-panel 131,87
 e sun/solar-panel@131,9 solar-panel 131,9
+e sun/solar-panel@131,90 solar-panel 131,90
+e sun/solar-panel@131,93 solar-panel 131,93
 e sun/solar-panel@134,12 solar-panel 134,12
 e sun/solar-panel@134,15 solar-panel 134,15
 e sun/solar-panel@134,21 solar-panel 134,21
@@ -5678,7 +5802,17 @@ e sun/solar-panel@134,33 solar-panel 134,33
 e sun/solar-panel@134,39 solar-panel 134,39
 e sun/solar-panel@134,42 solar-panel 134,42
 e sun/solar-panel@134,48 solar-panel 134,48
+e sun/solar-panel@134,51 solar-panel 134,51
+e sun/solar-panel@134,57 solar-panel 134,57
 e sun/solar-panel@134,6 solar-panel 134,6
+e sun/solar-panel@134,60 solar-panel 134,60
+e sun/solar-panel@134,66 solar-panel 134,66
+e sun/solar-panel@134,69 solar-panel 134,69
+e sun/solar-panel@134,75 solar-panel 134,75
+e sun/solar-panel@134,78 solar-panel 134,78
+e sun/solar-panel@134,84 solar-panel 134,84
+e sun/solar-panel@134,87 solar-panel 134,87
+e sun/solar-panel@134,93 solar-panel 134,93
 e sun/solar-panel@137,12 solar-panel 137,12
 e sun/solar-panel@137,15 solar-panel 137,15
 e sun/solar-panel@137,18 solar-panel 137,18
@@ -5692,8 +5826,23 @@ e sun/solar-panel@137,39 solar-panel 137,39
 e sun/solar-panel@137,42 solar-panel 137,42
 e sun/solar-panel@137,45 solar-panel 137,45
 e sun/solar-panel@137,48 solar-panel 137,48
+e sun/solar-panel@137,51 solar-panel 137,51
+e sun/solar-panel@137,54 solar-panel 137,54
+e sun/solar-panel@137,57 solar-panel 137,57
 e sun/solar-panel@137,6 solar-panel 137,6
+e sun/solar-panel@137,60 solar-panel 137,60
+e sun/solar-panel@137,63 solar-panel 137,63
+e sun/solar-panel@137,66 solar-panel 137,66
+e sun/solar-panel@137,69 solar-panel 137,69
+e sun/solar-panel@137,72 solar-panel 137,72
+e sun/solar-panel@137,75 solar-panel 137,75
+e sun/solar-panel@137,78 solar-panel 137,78
+e sun/solar-panel@137,81 solar-panel 137,81
+e sun/solar-panel@137,84 solar-panel 137,84
+e sun/solar-panel@137,87 solar-panel 137,87
 e sun/solar-panel@137,9 solar-panel 137,9
+e sun/solar-panel@137,90 solar-panel 137,90
+e sun/solar-panel@137,93 solar-panel 137,93
 e sun/solar-panel@140,12 solar-panel 140,12
 e sun/solar-panel@140,15 solar-panel 140,15
 e sun/solar-panel@140,18 solar-panel 140,18
@@ -5707,8 +5856,23 @@ e sun/solar-panel@140,39 solar-panel 140,39
 e sun/solar-panel@140,42 solar-panel 140,42
 e sun/solar-panel@140,45 solar-panel 140,45
 e sun/solar-panel@140,48 solar-panel 140,48
+e sun/solar-panel@140,51 solar-panel 140,51
+e sun/solar-panel@140,54 solar-panel 140,54
+e sun/solar-panel@140,57 solar-panel 140,57
 e sun/solar-panel@140,6 solar-panel 140,6
+e sun/solar-panel@140,60 solar-panel 140,60
+e sun/solar-panel@140,63 solar-panel 140,63
+e sun/solar-panel@140,66 solar-panel 140,66
+e sun/solar-panel@140,69 solar-panel 140,69
+e sun/solar-panel@140,72 solar-panel 140,72
+e sun/solar-panel@140,75 solar-panel 140,75
+e sun/solar-panel@140,78 solar-panel 140,78
+e sun/solar-panel@140,81 solar-panel 140,81
+e sun/solar-panel@140,84 solar-panel 140,84
+e sun/solar-panel@140,87 solar-panel 140,87
 e sun/solar-panel@140,9 solar-panel 140,9
+e sun/solar-panel@140,90 solar-panel 140,90
+e sun/solar-panel@140,93 solar-panel 140,93
 e sun/solar-panel@143,12 solar-panel 143,12
 e sun/solar-panel@143,15 solar-panel 143,15
 e sun/solar-panel@143,21 solar-panel 143,21
@@ -5718,7 +5882,17 @@ e sun/solar-panel@143,33 solar-panel 143,33
 e sun/solar-panel@143,39 solar-panel 143,39
 e sun/solar-panel@143,42 solar-panel 143,42
 e sun/solar-panel@143,48 solar-panel 143,48
+e sun/solar-panel@143,51 solar-panel 143,51
+e sun/solar-panel@143,57 solar-panel 143,57
 e sun/solar-panel@143,6 solar-panel 143,6
+e sun/solar-panel@143,60 solar-panel 143,60
+e sun/solar-panel@143,66 solar-panel 143,66
+e sun/solar-panel@143,69 solar-panel 143,69
+e sun/solar-panel@143,75 solar-panel 143,75
+e sun/solar-panel@143,78 solar-panel 143,78
+e sun/solar-panel@143,84 solar-panel 143,84
+e sun/solar-panel@143,87 solar-panel 143,87
+e sun/solar-panel@143,93 solar-panel 143,93
 e sun/solar-panel@146,12 solar-panel 146,12
 e sun/solar-panel@146,15 solar-panel 146,15
 e sun/solar-panel@146,18 solar-panel 146,18
@@ -5732,8 +5906,23 @@ e sun/solar-panel@146,39 solar-panel 146,39
 e sun/solar-panel@146,42 solar-panel 146,42
 e sun/solar-panel@146,45 solar-panel 146,45
 e sun/solar-panel@146,48 solar-panel 146,48
+e sun/solar-panel@146,51 solar-panel 146,51
+e sun/solar-panel@146,54 solar-panel 146,54
+e sun/solar-panel@146,57 solar-panel 146,57
 e sun/solar-panel@146,6 solar-panel 146,6
+e sun/solar-panel@146,60 solar-panel 146,60
+e sun/solar-panel@146,63 solar-panel 146,63
+e sun/solar-panel@146,66 solar-panel 146,66
+e sun/solar-panel@146,69 solar-panel 146,69
+e sun/solar-panel@146,72 solar-panel 146,72
+e sun/solar-panel@146,75 solar-panel 146,75
+e sun/solar-panel@146,78 solar-panel 146,78
+e sun/solar-panel@146,81 solar-panel 146,81
+e sun/solar-panel@146,84 solar-panel 146,84
+e sun/solar-panel@146,87 solar-panel 146,87
 e sun/solar-panel@146,9 solar-panel 146,9
+e sun/solar-panel@146,90 solar-panel 146,90
+e sun/solar-panel@146,93 solar-panel 146,93
 e sun/solar-panel@149,12 solar-panel 149,12
 e sun/solar-panel@149,15 solar-panel 149,15
 e sun/solar-panel@149,18 solar-panel 149,18
@@ -5747,8 +5936,23 @@ e sun/solar-panel@149,39 solar-panel 149,39
 e sun/solar-panel@149,42 solar-panel 149,42
 e sun/solar-panel@149,45 solar-panel 149,45
 e sun/solar-panel@149,48 solar-panel 149,48
+e sun/solar-panel@149,51 solar-panel 149,51
+e sun/solar-panel@149,54 solar-panel 149,54
+e sun/solar-panel@149,57 solar-panel 149,57
 e sun/solar-panel@149,6 solar-panel 149,6
+e sun/solar-panel@149,60 solar-panel 149,60
+e sun/solar-panel@149,63 solar-panel 149,63
+e sun/solar-panel@149,66 solar-panel 149,66
+e sun/solar-panel@149,69 solar-panel 149,69
+e sun/solar-panel@149,72 solar-panel 149,72
+e sun/solar-panel@149,75 solar-panel 149,75
+e sun/solar-panel@149,78 solar-panel 149,78
+e sun/solar-panel@149,81 solar-panel 149,81
+e sun/solar-panel@149,84 solar-panel 149,84
+e sun/solar-panel@149,87 solar-panel 149,87
 e sun/solar-panel@149,9 solar-panel 149,9
+e sun/solar-panel@149,90 solar-panel 149,90
+e sun/solar-panel@149,93 solar-panel 149,93
 e sun/solar-panel@152,12 solar-panel 152,12
 e sun/solar-panel@152,15 solar-panel 152,15
 e sun/solar-panel@152,21 solar-panel 152,21
@@ -5758,7 +5962,17 @@ e sun/solar-panel@152,33 solar-panel 152,33
 e sun/solar-panel@152,39 solar-panel 152,39
 e sun/solar-panel@152,42 solar-panel 152,42
 e sun/solar-panel@152,48 solar-panel 152,48
+e sun/solar-panel@152,51 solar-panel 152,51
+e sun/solar-panel@152,57 solar-panel 152,57
 e sun/solar-panel@152,6 solar-panel 152,6
+e sun/solar-panel@152,60 solar-panel 152,60
+e sun/solar-panel@152,66 solar-panel 152,66
+e sun/solar-panel@152,69 solar-panel 152,69
+e sun/solar-panel@152,75 solar-panel 152,75
+e sun/solar-panel@152,78 solar-panel 152,78
+e sun/solar-panel@152,84 solar-panel 152,84
+e sun/solar-panel@152,87 solar-panel 152,87
+e sun/solar-panel@152,93 solar-panel 152,93
 e sun/solar-panel@155,12 solar-panel 155,12
 e sun/solar-panel@155,15 solar-panel 155,15
 e sun/solar-panel@155,18 solar-panel 155,18
@@ -5772,8 +5986,23 @@ e sun/solar-panel@155,39 solar-panel 155,39
 e sun/solar-panel@155,42 solar-panel 155,42
 e sun/solar-panel@155,45 solar-panel 155,45
 e sun/solar-panel@155,48 solar-panel 155,48
+e sun/solar-panel@155,51 solar-panel 155,51
+e sun/solar-panel@155,54 solar-panel 155,54
+e sun/solar-panel@155,57 solar-panel 155,57
 e sun/solar-panel@155,6 solar-panel 155,6
+e sun/solar-panel@155,60 solar-panel 155,60
+e sun/solar-panel@155,63 solar-panel 155,63
+e sun/solar-panel@155,66 solar-panel 155,66
+e sun/solar-panel@155,69 solar-panel 155,69
+e sun/solar-panel@155,72 solar-panel 155,72
+e sun/solar-panel@155,75 solar-panel 155,75
+e sun/solar-panel@155,78 solar-panel 155,78
+e sun/solar-panel@155,81 solar-panel 155,81
+e sun/solar-panel@155,84 solar-panel 155,84
+e sun/solar-panel@155,87 solar-panel 155,87
 e sun/solar-panel@155,9 solar-panel 155,9
+e sun/solar-panel@155,90 solar-panel 155,90
+e sun/solar-panel@155,93 solar-panel 155,93
 e sun/solar-panel@158,12 solar-panel 158,12
 e sun/solar-panel@158,15 solar-panel 158,15
 e sun/solar-panel@158,18 solar-panel 158,18
@@ -5787,8 +6016,23 @@ e sun/solar-panel@158,39 solar-panel 158,39
 e sun/solar-panel@158,42 solar-panel 158,42
 e sun/solar-panel@158,45 solar-panel 158,45
 e sun/solar-panel@158,48 solar-panel 158,48
+e sun/solar-panel@158,51 solar-panel 158,51
+e sun/solar-panel@158,54 solar-panel 158,54
+e sun/solar-panel@158,57 solar-panel 158,57
 e sun/solar-panel@158,6 solar-panel 158,6
+e sun/solar-panel@158,60 solar-panel 158,60
+e sun/solar-panel@158,63 solar-panel 158,63
+e sun/solar-panel@158,66 solar-panel 158,66
+e sun/solar-panel@158,69 solar-panel 158,69
+e sun/solar-panel@158,72 solar-panel 158,72
+e sun/solar-panel@158,75 solar-panel 158,75
+e sun/solar-panel@158,78 solar-panel 158,78
+e sun/solar-panel@158,81 solar-panel 158,81
+e sun/solar-panel@158,84 solar-panel 158,84
+e sun/solar-panel@158,87 solar-panel 158,87
 e sun/solar-panel@158,9 solar-panel 158,9
+e sun/solar-panel@158,90 solar-panel 158,90
+e sun/solar-panel@158,93 solar-panel 158,93
 e sun/solar-panel@161,12 solar-panel 161,12
 e sun/solar-panel@161,15 solar-panel 161,15
 e sun/solar-panel@161,21 solar-panel 161,21
@@ -5798,7 +6042,17 @@ e sun/solar-panel@161,33 solar-panel 161,33
 e sun/solar-panel@161,39 solar-panel 161,39
 e sun/solar-panel@161,42 solar-panel 161,42
 e sun/solar-panel@161,48 solar-panel 161,48
+e sun/solar-panel@161,51 solar-panel 161,51
+e sun/solar-panel@161,57 solar-panel 161,57
 e sun/solar-panel@161,6 solar-panel 161,6
+e sun/solar-panel@161,60 solar-panel 161,60
+e sun/solar-panel@161,66 solar-panel 161,66
+e sun/solar-panel@161,69 solar-panel 161,69
+e sun/solar-panel@161,75 solar-panel 161,75
+e sun/solar-panel@161,78 solar-panel 161,78
+e sun/solar-panel@161,84 solar-panel 161,84
+e sun/solar-panel@161,87 solar-panel 161,87
+e sun/solar-panel@161,93 solar-panel 161,93
 e sun/solar-panel@164,12 solar-panel 164,12
 e sun/solar-panel@164,15 solar-panel 164,15
 e sun/solar-panel@164,18 solar-panel 164,18
@@ -5812,8 +6066,23 @@ e sun/solar-panel@164,39 solar-panel 164,39
 e sun/solar-panel@164,42 solar-panel 164,42
 e sun/solar-panel@164,45 solar-panel 164,45
 e sun/solar-panel@164,48 solar-panel 164,48
+e sun/solar-panel@164,51 solar-panel 164,51
+e sun/solar-panel@164,54 solar-panel 164,54
+e sun/solar-panel@164,57 solar-panel 164,57
 e sun/solar-panel@164,6 solar-panel 164,6
+e sun/solar-panel@164,60 solar-panel 164,60
+e sun/solar-panel@164,63 solar-panel 164,63
+e sun/solar-panel@164,66 solar-panel 164,66
+e sun/solar-panel@164,69 solar-panel 164,69
+e sun/solar-panel@164,72 solar-panel 164,72
+e sun/solar-panel@164,75 solar-panel 164,75
+e sun/solar-panel@164,78 solar-panel 164,78
+e sun/solar-panel@164,81 solar-panel 164,81
+e sun/solar-panel@164,84 solar-panel 164,84
+e sun/solar-panel@164,87 solar-panel 164,87
 e sun/solar-panel@164,9 solar-panel 164,9
+e sun/solar-panel@164,90 solar-panel 164,90
+e sun/solar-panel@164,93 solar-panel 164,93
 e sun/solar-panel@167,12 solar-panel 167,12
 e sun/solar-panel@167,15 solar-panel 167,15
 e sun/solar-panel@167,18 solar-panel 167,18
@@ -5827,8 +6096,23 @@ e sun/solar-panel@167,39 solar-panel 167,39
 e sun/solar-panel@167,42 solar-panel 167,42
 e sun/solar-panel@167,45 solar-panel 167,45
 e sun/solar-panel@167,48 solar-panel 167,48
+e sun/solar-panel@167,51 solar-panel 167,51
+e sun/solar-panel@167,54 solar-panel 167,54
+e sun/solar-panel@167,57 solar-panel 167,57
 e sun/solar-panel@167,6 solar-panel 167,6
+e sun/solar-panel@167,60 solar-panel 167,60
+e sun/solar-panel@167,63 solar-panel 167,63
+e sun/solar-panel@167,66 solar-panel 167,66
+e sun/solar-panel@167,69 solar-panel 167,69
+e sun/solar-panel@167,72 solar-panel 167,72
+e sun/solar-panel@167,75 solar-panel 167,75
+e sun/solar-panel@167,78 solar-panel 167,78
+e sun/solar-panel@167,81 solar-panel 167,81
+e sun/solar-panel@167,84 solar-panel 167,84
+e sun/solar-panel@167,87 solar-panel 167,87
 e sun/solar-panel@167,9 solar-panel 167,9
+e sun/solar-panel@167,90 solar-panel 167,90
+e sun/solar-panel@167,93 solar-panel 167,93
 e sun/solar-panel@170,12 solar-panel 170,12
 e sun/solar-panel@170,15 solar-panel 170,15
 e sun/solar-panel@170,21 solar-panel 170,21
@@ -5838,7 +6122,17 @@ e sun/solar-panel@170,33 solar-panel 170,33
 e sun/solar-panel@170,39 solar-panel 170,39
 e sun/solar-panel@170,42 solar-panel 170,42
 e sun/solar-panel@170,48 solar-panel 170,48
+e sun/solar-panel@170,51 solar-panel 170,51
+e sun/solar-panel@170,57 solar-panel 170,57
 e sun/solar-panel@170,6 solar-panel 170,6
+e sun/solar-panel@170,60 solar-panel 170,60
+e sun/solar-panel@170,66 solar-panel 170,66
+e sun/solar-panel@170,69 solar-panel 170,69
+e sun/solar-panel@170,75 solar-panel 170,75
+e sun/solar-panel@170,78 solar-panel 170,78
+e sun/solar-panel@170,84 solar-panel 170,84
+e sun/solar-panel@170,87 solar-panel 170,87
+e sun/solar-panel@170,93 solar-panel 170,93
 e sun/solar-panel@173,12 solar-panel 173,12
 e sun/solar-panel@173,15 solar-panel 173,15
 e sun/solar-panel@173,18 solar-panel 173,18
@@ -5852,8 +6146,23 @@ e sun/solar-panel@173,39 solar-panel 173,39
 e sun/solar-panel@173,42 solar-panel 173,42
 e sun/solar-panel@173,45 solar-panel 173,45
 e sun/solar-panel@173,48 solar-panel 173,48
+e sun/solar-panel@173,51 solar-panel 173,51
+e sun/solar-panel@173,54 solar-panel 173,54
+e sun/solar-panel@173,57 solar-panel 173,57
 e sun/solar-panel@173,6 solar-panel 173,6
+e sun/solar-panel@173,60 solar-panel 173,60
+e sun/solar-panel@173,63 solar-panel 173,63
+e sun/solar-panel@173,66 solar-panel 173,66
+e sun/solar-panel@173,69 solar-panel 173,69
+e sun/solar-panel@173,72 solar-panel 173,72
+e sun/solar-panel@173,75 solar-panel 173,75
+e sun/solar-panel@173,78 solar-panel 173,78
+e sun/solar-panel@173,81 solar-panel 173,81
+e sun/solar-panel@173,84 solar-panel 173,84
+e sun/solar-panel@173,87 solar-panel 173,87
 e sun/solar-panel@173,9 solar-panel 173,9
+e sun/solar-panel@173,90 solar-panel 173,90
+e sun/solar-panel@173,93 solar-panel 173,93
 e white.accumulator.h/fast-inserter@-105,-21 fast-inserter -105,-21 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"battery","quality":"normal","comparator":"="}]'
 e white.accumulator.h/fast-inserter@-106,-21 fast-inserter -106,-21 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"battery","quality":"normal","comparator":"="}]'
 e white.accumulator.h/inserter@-104,-17 inserter -104,-17 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"accumulator","type":"item"},"comparator":"<","constant":40}'

@@ -159,7 +159,7 @@ w 0 green gold.belt/transport-belt@-12,94 gold.belt/transport-belt@-13,94
 w 0 green gold.belt/transport-belt@-13,94 gold.belt/transport-belt@-14,94
 w 0 green gold.belt/transport-belt@-14,94 gold.belt/transport-belt@-15,94
 w 0 red gold.belt/transport-belt@44,91 gold.guard/arithmetic-combinator@40,91.in
-w 0 red gold.belt/transport-belt@44,91 gold.guard/arithmetic-combinator@39,91.in
+w 0 green gold.belt/transport-belt@44,91 gold.guard/arithmetic-combinator@39,91.in
 w 0 red gold.guard/arithmetic-combinator@40,91.out gold.frame/medium-electric-pole@38,89
 w 0 copper yard.sun/medium-electric-pole@38,72 spark.frame/medium-electric-pole@38,81
 e gold.belt/transport-belt@-1,88 transport-belt -1,88 E circuit_read_hand_contents=true circuit_contents_read_mode=1
@@ -433,9 +433,9 @@ e yard.rod/lightning-rod@11,64 lightning-rod 11,64
 e yard.rod/lightning-rod@2,64 lightning-rod 2,64
 e yard.rod/lightning-rod@20,64 lightning-rod 20,64
 e yard.rod/lightning-rod@20,74 lightning-rod 20,74
-e yard.rod/lightning-rod@20,98 lightning-rod 20,98
 e yard.rod/lightning-rod@21,81 lightning-rod 21,81
 e yard.rod/lightning-rod@21,93 lightning-rod 21,93
+e yard.rod/lightning-rod@23,97 lightning-rod 23,97
 e yard.rod/lightning-rod@32,93 lightning-rod 32,93
 e yard.rod/lightning-rod@33,84 lightning-rod 33,84
 e yard.rod/lightning-rod@34,64 lightning-rod 34,64
