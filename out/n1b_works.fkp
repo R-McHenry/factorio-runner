@@ -1,0 +1,254 @@
+fkp 3 n1b_works
+w 0 copper P_7_45 P_7_47
+w 0 copper P_-32_-17 P_-36_-17
+w 0 copper P_-32_-25 P_-36_-25
+w 0 copper P_-9_66 P_-9_70
+w 0 copper P_-9_70 P_-9_74
+w 0 copper P_0_34 P_4_34
+w 0 copper P_0_54 P_4_54
+w 0 copper P_12_34 P_16_34
+w 0 copper P_12_34 P_8_34
+w 0 copper P_12_54 P_16_54
+w 0 copper P_12_54 P_8_54
+w 0 copper P_16_34 P_20_34
+w 0 copper P_16_54 P_20_54
+w 0 copper P_20_34 P_24_34
+w 0 copper P_20_54 P_24_54
+w 0 copper P_24_34 P_28_34
+w 0 copper P_24_54 P_28_54
+w 0 copper P_47_47 P_47_51
+w 0 copper P_4_34 P_8_34
+w 0 copper P_4_54 P_8_54
+w 0 copper P_7_41 P_7_45
+w 0 copper P_-36_46 P_-38_42
+w 0 copper P_-41_31 P_-41_36
+w 0 copper P_-42_-21 P_-47_-21
+w 0 copper P_1_42 P_1_47
+w 0 copper P_52_42 P_55_38
+w 0 copper P_62_-5 P_67_-6
+w 0 copper P_1_47 P_7_47
+w 0 copper P_-30_-3 P_-32_-9
+w 0 copper P_-12_60 P_-9_66
+w 0 copper P_-38_42 P_-41_36
+w 0 copper P_55_7 P_58_1
+w 0 copper P_62_-12 P_62_-5
+w 0 copper P_0_54 P_1_47
+w 0 copper P_47_47 P_52_42
+w 0 copper P_7_41 P_8_34
+w 0 copper P_-36_-17 P_-42_-21
+w 0 copper P_-36_-25 P_-42_-21
+w 0 copper P_58_1 P_62_-5
+w 0 copper P_-32_-17 P_-32_-9
+w 0 copper P_54_-6 P_58_1
+w 0 copper P_-24_-21 P_-32_-17
+w 0 copper P_-30_-3 P_-30_16
+w 0 copper P_33_42 P_55_38
+w 0 copper P_-12_60 P_7_45
+w 0 copper P_33_42 P_7_45
+w 0 copper P_-12_60 P_-36_46
+w 0 copper P_-30_16 P_-36_46
+w 0 copper P_55_38 P_55_7
+e P_33_42 big-electric-pole 33,42
+e P_55_38 big-electric-pole 55,38
+e P_55_7 big-electric-pole 55,7
+e P_-12_60 big-electric-pole -12,60
+e P_-36_46 big-electric-pole -36,46
+e P_-30_16 big-electric-pole -30,16
+e P_-30_-3 big-electric-pole -30,-3
+e k8 roboport 58,39
+e k9 roboport 58,8
+e k10 roboport -9,61
+e k11 roboport -33,47
+e k12 roboport -27,-2
+e k13 offshore-pump -42,-29
+e k14 pipe -42,-28
+e k15 pipe -42,-27
+e k16 pipe -42,-26
+e k17 pipe -42,-25
+e k18 pipe -42,-24
+e k19 pipe -41,-24
+e k20 pipe -40,-24
+e k21 pipe -36,-24
+e k22 pipe -32,-24
+e k23 boiler -38,-24 S
+e k24 inserter -38,-25
+e k25 requester-chest -38,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e k26 steam-engine -38,-20
+e k27 steam-engine -38,-15
+e k28 boiler -34,-24 S
+e k29 inserter -34,-25
+e k30 requester-chest -34,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e k31 steam-engine -34,-20
+e k32 steam-engine -34,-15
+e k33 boiler -30,-24 S
+e k34 inserter -30,-25
+e k35 requester-chest -30,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e k36 steam-engine -30,-20
+e k37 steam-engine -30,-15
+e P_-36_-25 medium-electric-pole -36,-25
+e P_-32_-25 medium-electric-pole -32,-25
+e P_-36_-17 medium-electric-pole -36,-17
+e P_-32_-17 medium-electric-pole -32,-17
+e P_-32_-9 medium-electric-pole -32,-9
+e P_7_45 big-electric-pole 7,45
+e P_7_41 medium-electric-pole 7,41
+e P_7_47 medium-electric-pole 7,47
+e P_1_42 medium-electric-pole 1,42
+e P_1_47 medium-electric-pole 1,47
+e k43 electric-mining-drill -12,68 E
+e k44 passive-provider-chest -10,68 bar=20
+e k45 electric-mining-drill -6,68 W
+e k46 passive-provider-chest -8,68 bar=20
+e k47 electric-mining-drill -12,72 E
+e k48 passive-provider-chest -10,72 bar=20
+e k49 electric-mining-drill -6,72 W
+e k50 passive-provider-chest -8,72 bar=20
+e k51 electric-mining-drill -12,76 E
+e k52 passive-provider-chest -10,76 bar=20
+e k53 electric-mining-drill -6,76 W
+e k54 passive-provider-chest -8,76 bar=20
+e P_-9_66 medium-electric-pole -9,66
+e P_-9_70 medium-electric-pole -9,70
+e P_-9_74 medium-electric-pole -9,74
+e k58 electric-mining-drill 44,49 E
+e k59 passive-provider-chest 46,49 bar=20
+e k60 electric-mining-drill 50,49 W
+e k61 passive-provider-chest 48,49 bar=20
+e k62 electric-mining-drill 44,53 E
+e k63 passive-provider-chest 46,53 bar=20
+e k64 electric-mining-drill 50,53 W
+e k65 passive-provider-chest 48,53 bar=20
+e P_47_51 medium-electric-pole 47,51
+e P_47_47 medium-electric-pole 47,47
+e P_52_42 medium-electric-pole 52,42
+e k69 electric-mining-drill -44,29 E
+e k70 passive-provider-chest -42,29 bar=20
+e k71 electric-mining-drill -38,29 W
+e k72 passive-provider-chest -40,29 bar=20
+e k73 electric-mining-drill -44,33 E
+e k74 passive-provider-chest -42,33 bar=20
+e k75 electric-mining-drill -38,33 W
+e k76 passive-provider-chest -40,33 bar=20
+e P_-41_31 medium-electric-pole -41,31
+e P_-41_36 medium-electric-pole -41,36
+e P_-38_42 medium-electric-pole -38,42
+e k80 electric-mining-drill 59,-14 E
+e k81 passive-provider-chest 61,-14 bar=20
+e k82 electric-mining-drill 65,-14 W
+e k83 passive-provider-chest 63,-14 bar=20
+e k84 electric-mining-drill 59,-10 E
+e k85 passive-provider-chest 61,-10 bar=20
+e k86 electric-mining-drill 65,-10 W
+e k87 passive-provider-chest 63,-10 bar=20
+e P_62_-12 medium-electric-pole 62,-12
+e P_62_-5 medium-electric-pole 62,-5
+e P_58_1 medium-electric-pole 58,1
+e k91 gun-turret -26,-19
+e k92 inserter -25,-20 E
+e k93 requester-chest -24,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"firearm-magazine","quality":"normal"}],"index":1}]}'
+e k94 inserter -23,-20 W
+e k95 gun-turret -21,-19
+e P_-24_-21 medium-electric-pole -24,-21
+e k97 gun-turret -49,-19
+e k98 inserter -48,-20 E
+e k99 requester-chest -47,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"firearm-magazine","quality":"normal"}],"index":1}]}'
+e k100 inserter -46,-20 W
+e k101 gun-turret -44,-19
+e P_-47_-21 medium-electric-pole -47,-21
+e k103 gun-turret 65,-4
+e k104 inserter 66,-5 E
+e k105 requester-chest 67,-5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"firearm-magazine","quality":"normal"}],"index":1}]}'
+e k106 inserter 68,-5 W
+e k107 gun-turret 70,-4
+e P_67_-6 medium-electric-pole 67,-6
+e k109 gun-turret 52,-4
+e k110 inserter 53,-5 E
+e k111 requester-chest 54,-5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"firearm-magazine","quality":"normal"}],"index":1}]}'
+e k112 inserter 55,-5 W
+e k113 gun-turret 57,-4
+e P_54_-6 medium-electric-pole 54,-6
+e P_-42_-21 medium-electric-pole -42,-21
+e k116 electric-furnace 0,56
+e k117 inserter -1,54
+e k118 requester-chest -1,53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-ore","quality":"normal"}],"index":1}]}'
+e k119 inserter 1,54 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"iron-plate"},"constant":1000,"comparator":"<"}'
+e k120 passive-provider-chest 1,53 bar=6
+e P_0_54 medium-electric-pole 0,54
+e k122 electric-furnace 4,56
+e k123 inserter 3,54
+e k124 requester-chest 3,53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-ore","quality":"normal"}],"index":1}]}'
+e k125 inserter 5,54 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"iron-plate"},"constant":1000,"comparator":"<"}'
+e k126 passive-provider-chest 5,53 bar=6
+e P_4_54 medium-electric-pole 4,54
+e k128 electric-furnace 8,56
+e k129 inserter 7,54
+e k130 requester-chest 7,53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"copper-ore","quality":"normal"}],"index":1}]}'
+e k131 inserter 9,54 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"copper-plate"},"constant":400,"comparator":"<"}'
+e k132 passive-provider-chest 9,53 bar=6
+e P_8_54 medium-electric-pole 8,54
+e k134 electric-furnace 12,56
+e k135 inserter 11,54
+e k136 requester-chest 11,53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e k137 inserter 13,54 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"steel-plate"},"constant":300,"comparator":"<"}'
+e k138 passive-provider-chest 13,53 bar=6
+e P_12_54 medium-electric-pole 12,54
+e k140 electric-furnace 16,56
+e k141 inserter 15,54
+e k142 requester-chest 15,53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e k143 inserter 17,54 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"stone-brick"},"constant":300,"comparator":"<"}'
+e k144 passive-provider-chest 17,53 bar=6
+e P_16_54 medium-electric-pole 16,54
+e k146 assembling-machine-2 20,56 recipe=stone-wall
+e k147 inserter 19,54
+e k148 requester-chest 19,53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":15,"index":1,"name":"stone-brick","quality":"normal"}],"index":1}]}'
+e k149 inserter 21,54 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"stone-wall"},"constant":200,"comparator":"<"}'
+e k150 passive-provider-chest 21,53 bar=6
+e P_20_54 medium-electric-pole 20,54
+e k152 assembling-machine-2 24,56 recipe=firearm-magazine
+e k153 inserter 23,54
+e k154 requester-chest 23,53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e k155 inserter 25,54 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"firearm-magazine"},"constant":400,"comparator":"<"}'
+e k156 passive-provider-chest 25,53 bar=6
+e P_24_54 medium-electric-pole 24,54
+e k158 assembling-machine-2 28,56 recipe=piercing-rounds-magazine
+e k159 inserter 27,54
+e k160 requester-chest 27,53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":6,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":3,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":6,"index":3,"name":"firearm-magazine","quality":"normal"}],"index":1}]}'
+e k161 inserter 29,54 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"piercing-rounds-magazine"},"constant":200,"comparator":"<"}'
+e k162 passive-provider-chest 29,53 bar=6
+e P_28_54 medium-electric-pole 28,54
+e k164 assembling-machine-2 0,36 recipe=grenade
+e k165 inserter -1,34
+e k166 requester-chest -1,33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"coal","quality":"normal"},{"comparator":"=","count":15,"index":2,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e k167 inserter 1,34 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"grenade"},"constant":100,"comparator":"<"}'
+e k168 passive-provider-chest 1,33 bar=6
+e P_0_34 medium-electric-pole 0,34
+e k170 assembling-machine-2 4,36 recipe=military-science-pack
+e k171 inserter 3,34
+e k172 requester-chest 3,33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":3,"index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":3,"index":2,"name":"grenade","quality":"normal"},{"comparator":"=","count":6,"index":3,"name":"stone-wall","quality":"normal"}],"index":1}]}'
+e k173 inserter 5,34 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"military-science-pack"},"constant":1000,"comparator":"<"}'
+e k174 passive-provider-chest 5,33 bar=6
+e P_4_34 medium-electric-pole 4,34
+e k176 lab 8,36
+e k177 inserter 7,34
+e k178 requester-chest 7,33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"military-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":4,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":5,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":6,"name":"utility-science-pack","quality":"normal"}],"index":1}]}'
+e P_8_34 medium-electric-pole 8,34
+e k180 lab 12,36
+e k181 inserter 11,34
+e k182 requester-chest 11,33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"military-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":4,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":5,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":6,"name":"utility-science-pack","quality":"normal"}],"index":1}]}'
+e P_12_34 medium-electric-pole 12,34
+e k184 lab 16,36
+e k185 inserter 15,34
+e k186 requester-chest 15,33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"military-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":4,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":5,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":6,"name":"utility-science-pack","quality":"normal"}],"index":1}]}'
+e P_16_34 medium-electric-pole 16,34
+e k188 lab 20,36
+e k189 inserter 19,34
+e k190 requester-chest 19,33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"military-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":4,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":5,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":6,"name":"utility-science-pack","quality":"normal"}],"index":1}]}'
+e P_20_34 medium-electric-pole 20,34
+e k192 lab 24,36
+e k193 inserter 23,34
+e k194 requester-chest 23,33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"military-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":4,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":5,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":6,"name":"utility-science-pack","quality":"normal"}],"index":1}]}'
+e P_24_34 medium-electric-pole 24,34
+e k196 lab 28,36
+e k197 inserter 27,34
+e k198 requester-chest 27,33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"military-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":4,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":5,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":6,"name":"utility-science-pack","quality":"normal"}],"index":1}]}'
+e P_28_34 medium-electric-pole 28,34

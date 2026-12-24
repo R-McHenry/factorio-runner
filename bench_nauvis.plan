@@ -1,0 +1,15 @@
+# bench, free goods: the Nauvis outpost
+from start
+[
+  paste out/n0_seed.fkp @0,0 ghosts force on nauvis
+  at +5s
+  game --file lua/bench_nauvis.lua bill={"big-electric-pole":7,"roboport":5,"offshore-pump":1,"pipe":9,"boiler":3,"inserter":37,"requester-chest":23,"steam-engine":6,"medium-electric-pole":38,"electric-mining-drill":18,"passive-provider-chest":28,"gun-turret":8,"electric-furnace":5,"assembling-machine-2":5,"lab":6}
+  a: paste out/n1a_steam.fkp @0,0 ghosts force on nauvis
+  when built a
+  at +1m
+  n: paste out/n1b_works.fkp @0,0 ghosts force on nauvis
+  when built n
+  at +30m
+  save n1
+]
+end +90m

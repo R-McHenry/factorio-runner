@@ -1,0 +1,64 @@
+fkp 3 n1a_steam
+w 0 copper P_7_45 P_7_47
+w 0 copper P_-32_-17 P_-36_-17
+w 0 copper P_-32_-25 P_-36_-25
+w 0 copper P_7_41 P_7_45
+w 0 copper P_1_42 P_1_47
+w 0 copper P_1_47 P_7_47
+w 0 copper P_-30_-3 P_-32_-9
+w 0 copper P_-32_-17 P_-32_-25
+w 0 copper P_-32_-17 P_-32_-9
+w 0 copper P_-30_-3 P_-30_16
+w 0 copper P_33_42 P_55_38
+w 0 copper P_-12_60 P_7_45
+w 0 copper P_33_42 P_7_45
+w 0 copper P_-12_60 P_-36_46
+w 0 copper P_-30_16 P_-36_46
+w 0 copper P_55_38 P_55_7
+e P_33_42 big-electric-pole 33,42
+e P_55_38 big-electric-pole 55,38
+e P_55_7 big-electric-pole 55,7
+e P_-12_60 big-electric-pole -12,60
+e P_-36_46 big-electric-pole -36,46
+e P_-30_16 big-electric-pole -30,16
+e P_-30_-3 big-electric-pole -30,-3
+e k8 roboport 58,39
+e k9 roboport 58,8
+e k10 roboport -9,61
+e k11 roboport -33,47
+e k12 roboport -27,-2
+e k13 offshore-pump -42,-29
+e k14 pipe -42,-28
+e k15 pipe -42,-27
+e k16 pipe -42,-26
+e k17 pipe -42,-25
+e k18 pipe -42,-24
+e k19 pipe -41,-24
+e k20 pipe -40,-24
+e k21 pipe -36,-24
+e k22 pipe -32,-24
+e k23 boiler -38,-24 S
+e k24 inserter -38,-25
+e k25 requester-chest -38,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e k26 steam-engine -38,-20
+e k27 steam-engine -38,-15
+e k28 boiler -34,-24 S
+e k29 inserter -34,-25
+e k30 requester-chest -34,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e k31 steam-engine -34,-20
+e k32 steam-engine -34,-15
+e k33 boiler -30,-24 S
+e k34 inserter -30,-25
+e k35 requester-chest -30,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e k36 steam-engine -30,-20
+e k37 steam-engine -30,-15
+e P_-36_-25 medium-electric-pole -36,-25
+e P_-32_-25 medium-electric-pole -32,-25
+e P_-36_-17 medium-electric-pole -36,-17
+e P_-32_-17 medium-electric-pole -32,-17
+e P_-32_-9 medium-electric-pole -32,-9
+e P_7_45 big-electric-pole 7,45
+e P_7_41 medium-electric-pole 7,41
+e P_7_47 medium-electric-pole 7,47
+e P_1_42 medium-electric-pole 1,42
+e P_1_47 medium-electric-pole 1,47
