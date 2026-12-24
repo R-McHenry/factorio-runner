@@ -11,7 +11,7 @@ def field(ore):
             n, x, y = ln.split(); FIELD.setdefault(n, set()).add((int(x), int(y)))
     return FIELD[ore]
 def coalmine(i, j):
-    b = mine(i, j, 'coal', field('coal'), ss=(69, 77), y0=33, y1=82); fuel(b, 87, field('coal'), 'N', 14, 48); return b
+    b = mine(i, j, 'coal', field('coal'), ss=(69, 77), y0=33, y1=82, tier=RED); fuel(b, 87, field('coal'), 'N', 14, 48); return b
 def copper0(i, j):
     b = mine(i, j, 'copper-ore', field('copper-ore'), ns=(36, 44), y0=11, y1=34); store(b, 'W', ['iron-plate', 'copper-plate'], 25)
     store(b, 'S', ['steel-plate']); store(b, 'E', ['electronic-circuit', 'advanced-circuit']); return b
@@ -93,6 +93,9 @@ def make(cells, streets=None):
     for c, b in B.items():
         for side, name in stations(b): Y.station(*b.sides[side], name, stop=False)
         stops(c, b)
+    OCC = {k for b in B.values() for k in b.L.occ}
+    for x, y in list(Y.poles):
+        if any((x+i, y+j) in OCC for i in (-1, 0) for j in (-1, 0)): del Y.poles[x, y]      # a street pole a block's belt needs the place of
     # depots: sidings on sides no station uses, where nothing of the block (nor of its neighbour's platform) stands
     n = 0
     for c in cells:
