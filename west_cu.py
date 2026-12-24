@@ -79,7 +79,7 @@ o.write()
 # the second try: the mine at y=230, past every worm's reach (medium 30, the big one at (-385,187) 38), guns in a row between it and the nests, the old forward chests lit again as its depot
 def clump1(g, x, y):
     for a in (0, 2): g.e("gun-turret", x + a, y)
-p = S("wcu2_port"); p.pole(-352, 212); p.pole(-353, 232); k = p.last; p.pole(-378, 233); far = p.last; p.e("roboport", -357, 228); p.e("roboport", -372, 236)
+p = S("wcu2_port"); p.pole(-352, 212); p.pole(-353, 232); k = p.last; p.pole(-378, 233); far = p.last; p.e("roboport", -364, 231); p.e("roboport", -372, 236)
 p.last = far; p.pole(-385, 229, "medium-electric-pole"); p.last = far; p.pole(-379, 226, "medium-electric-pole"); p.pole(-379, 218, "medium-electric-pole"); p.write()
 g = S("wcu2_g1")            # the first guns, about the first port, and south of it
 for x, y in ((-361, 224), (-353, 224), (-361, 235), (-350, 236)): g.clump(x, y)
@@ -99,7 +99,7 @@ for j in range(5):
             for y, d in ((228, "S "), (232, "N ")): m.L.append(f"w {600 + m.n} red {q} {m.e('electric-mining-drill', x, y, d + GATE)}")
 m.L.append(f"w 700 red {was} {read}"); m.write()
 q = S("wcu2_pw")            # a big pole feeds only its own feet: a medium one by each port
-q.pole(-375, 236, "medium-electric-pole"); q.pole(-378, 233); q.pole(-353, 232); q.pole(-355, 230, "medium-electric-pole"); q.last = "w/big-1"; q.pole(-385, 229, "medium-electric-pole"); q.last = "w/big-1"; q.pole(-379, 226, "medium-electric-pole"); q.last = "w/big-2"; q.pole(-352, 212); q.write()
+q.pole(-375, 236, "medium-electric-pole"); q.pole(-378, 233); q.pole(-353, 232); q.pole(-361, 232, "medium-electric-pole"); q.last = "w/big-1"; q.pole(-385, 229, "medium-electric-pole"); q.last = "w/big-1"; q.pole(-379, 226, "medium-electric-pole"); q.last = "w/big-2"; q.pole(-352, 212); q.write()
 # the colony that settled under the flight line at (-245,180) and killed every builder on the diagonal: small worms only; three rows, each in reach of the ports at y=133
 for i, rows in enumerate(([(x, 156) for x in range(-262, -228, 4)] + [(x, 153) for x in range(-258, -232, 4)], [(x, 170) for x in range(-258, -228, 4)] + [(x, 167) for x in range(-256, -232, 4)])):
     g = S(f"wcu_ra{i}")
@@ -119,3 +119,7 @@ for x in range(-258, -226, 4): g.e("gun-turret", x, 167)
 for x in range(-256, -228, 4): g.e("gun-turret", x, 170)
 for x in range(-250, -230, 4): g.e("gun-turret", x, 173)
 g.write()
+g = S("wcu_ra5")
+for x in range(-256, -230, 4): g.e("gun-turret", x, 178)
+g.write()
+r = S("wcu_road"); r.belt([(-372, 216), (-325, 216), (-325, 130)]); r.write()     # the belts alone, to mend them without the dead ports
