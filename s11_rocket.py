@@ -3,6 +3,7 @@ import sys
 from s10_works import *
 import rocket
 from rocket import *
+from guard import mine_posts
 from fk.api import Catalog
 _c = Catalog.load()
 def pieces(fkp):

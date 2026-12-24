@@ -6145,3 +6145,33 @@
 26:38:12  LIGHTS LOW {'mw': 0.3, 'low': True, 'heat': 504, 'cells': 0}
 26:44:12  LIGHTS LOW {'mw': 0.4, 'low': True, 'heat': 504, 'cells': 0}
 26:46:12  saved s13h
+26:46:12  the districts want {'locomotive': 5, 'cargo-wagon': 6, 'fluid-wagon': 4, 'gun-turret': 80, 'piercing-rounds-magazine': 1400, 'rail-chain-signal': 33, 'rail': 1163, 'rail-signal': 46, 'fast-inserter': 63, 'inserter': 36, 'steel-chest': 36, 'medium-electric-pole': 63, 'transport-belt': 433, 'train-stop': 10, 'arithmetic-combinator': 21, 'decider-combinator': 6, 'radar': 7, 'electric-mining-drill': 16, 'underground-belt': 4, 'big-electric-pole': 36, 'constant-combinator': 4, 'pump': 4, 'pipe': 197, 'storage-tank': 13, 'pipe-to-ground': 124, 'offshore-pump': 1, 'chemical-plant': 7, 'long-handed-inserter': 3, 'oil-refinery': 3, 'pumpjack': 7, 'passive-provider-chest': 24, 'roboport': 2}
+26:46:12  quad 0: 4 machines -> firearm-magazine, up to 1350
+26:46:12  quad 1: 4 machines -> iron-gear-wheel, up to 1660
+26:46:12  bench 0: iron-gear-wheel -> advanced-circuit, up to 104
+26:46:12  LIGHTS LOW {'mw': 0.1, 'low': True, 'heat': 504, 'cells': 0}
+26:46:12  town 1 lacks 3 {'transport-belt': 3}
+26:46:12  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+26:46:12    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+26:46:12  mine posts lacks 18 {'gun-turret': 18}
+26:46:12  lay mine posts import 0 entities 18 ghosts 18 revived 0 bad 0
+26:46:12  turrets ask for rounds: 0
+26:46:12  to bring {'gun-turret': 18, 'piercing-rounds-magazine': 260, 'electric-mining-drill': 16, 'transport-belt': 42, 'medium-electric-pole': 4, 'big-electric-pole': 1}
+27:10:12  quad 1: 4 machines -> copper-cable, up to 4126
+27:10:12  bench 0: advanced-circuit -> iron-gear-wheel, up to 1942
+27:14:12  quad 0: 4 machines -> copper-cable, up to 4126
+27:14:12  bench 0: iron-gear-wheel -> copper-cable, up to 4126
+27:16:52  GAVE UP parts to mend needs {'electric-mining-drill': 31, 'iron-gear-wheel': 1940, 'electronic-circuit': 1078, 'copper-cable': 4123, 'transport-belt': 467, 'gun-turret': 98, 'big-electric-pole': 37, 'iron-stick': 1198, 'medium-electric-pole': 65, 'piercing-rounds-magazine': 1480, 'firearm-magazine': 1480, 'locomotive': 5, 'engine-unit': 104, 'pipe': 1199, 'cargo-wagon': 6, 'fluid-wagon': 4, 'storage-tank': 17, 'rail-chain-signal': 33, 'rail': 1163, 'rail-signal': 46, 'fast-inserter': 63, 'inserter': 102, 'steel-chest': 60, 'train-stop': 10, 'arithmetic-combinator': 21, 'decider-combinator': 6, 'radar': 7, 'underground-belt': 4, 'constant-combinator': 4, 'pump': 4, 'pipe-to-ground': 124, 'offshore-pump': 1, 'chemical-plant': 7, 'long-handed-inserter': 3, 'oil-refinery': 3, 'pumpjack': 7, 'passive-provider-chest': 24, 'advanced-circuit': 114, 'roboport': 2} ghosts {'_': 85, 'electric-mining-drill': 19, 'transport-belt': 43, 'gun-turret': 18, 'big-electric-pole': 1, 'medium-electric-pole': 4, 'piercing-rounds-magazine': 80}
+27:16:55  spider: asked 1
+27:31:55  GAVE UP waiting: spider loaded
+27:31:55  spider lacks {'gun-turret': 18, 'piercing-rounds-magazine': 260, 'electric-mining-drill': 12, 'transport-belt': 23, 'medium-electric-pole': 2, 'big-electric-pole': 1}
+27:33:42  spider leaves 10 orders at (510, -147)
+27:34:50  spider leaves 9 orders at (524, -144)
+27:36:42  spider leaves 1 orders at (266, -56)
+27:37:09  after mending {'gun-turret': 18, 'piercing-rounds-magazine': 260, 'electric-mining-drill': 12, 'transport-belt': 23, 'big-electric-pole': 1, 'medium-electric-pole': 2}
+27:43:09  LIGHTS LOW {'mw': 0, 'low': True, 'heat': 504, 'cells': 0}
+27:43:09  town 1 lacks 3 {'transport-belt': 3}
+27:43:09  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+27:43:09    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+27:43:09  turrets ask for rounds: 0
+27:43:09  to bring {'gun-turret': 18, 'piercing-rounds-magazine': 276, 'electric-mining-drill': 12, 'transport-belt': 23, 'big-electric-pole': 1, 'medium-electric-pole': 2}
