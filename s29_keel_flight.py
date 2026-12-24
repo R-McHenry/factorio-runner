@@ -33,8 +33,17 @@ def fl_build():
 def fl_hands():
     """what each new hand takes from the hub, and how much each plant holds"""
     H = {(-3.5,4.5):"carbon", (.5,4.5):"ice", (3.5,4.5):"iron-ore", (.5,-4.5):"AMMO", (-4.5,-3.5):"AMMO", (-4.5,3.5):"AMMO"}
-    L = ",".join(f"{{{x},{y},{{{','.join(repr(q) for q in (('firearm-magazine','piercing-rounds-magazine') if i=='AMMO' else (i,)))}}}}}" for (x, y), i in H.items())
+    L = ",".join(f"{{{x},{y},{{{','.join(repr(q) for q in (('piercing-rounds-magazine',) if i=='AMMO' else (i,)))}}}}}" for (x, y), i in H.items())
     return lua(PL + f"local n=0 for _,h in pairs{{{L}}} do local e=s.find_entities_filtered{{type='inserter',position={{h[1],h[2]}},radius=.4}}[1] if e then e.use_filters=true for i,f in pairs(h[3]) do e.set_filter(i,f) end n=n+1 end end P(n)")
+def silo_lds(rounds=14):
+    """the spider's robots put its low density structures into the silo, a stack at a time, while parts are made"""
+    for k in range(rounds):
+        if trunk().get("low-density-structure", 0) < 10: break
+        bring(-112, 172, {"low-density-structure": (1, 50), "processing-unit": (0, 50)}); run(900)
+    q = silo(); print("  silo parts", q["parts"], q["inp"], trunk().get("low-density-structure", 0)); return q["parts"]
+def keel_makes(recipe_):
+    """the science machine of Keel makes something else for a while: magazines out of plates weigh a third of what they would on a rocket"""
+    return lua(PL + f"local e=s.find_entities_filtered{{name='assembling-machine-2'}}[1] for n,c in pairs(e.set_recipe('{recipe_}') or {{}}) do if type(c)=='table' then pl.hub.insert{{name=c.name,count=c.count}} end end P(e.get_recipe().name)")
 def fly(to, stay=30):
     """the platform's round: the stop named, for so many seconds"""
     return lua(PL + f"pl.schedule={{current=1,records={{{{station='{to}',wait_conditions={{{{type='time',compare_type='or',ticks={stay*60}}}}}}}}}}} pl.paused=false P(pl.state)")
