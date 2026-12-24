@@ -308,7 +308,7 @@ pump4 = OffshorePump @(-11, -55, rot 3)
 
 # --- day 10: the silo among the pipes, and a pad by the labs
 silo = Silo @(40, -81)
-pad = Pad<item=space-science-pack> @(63, -1)
+pad = Pad<item=space-science-pack> @(4, -80)
 
 
 
@@ -397,5 +397,5 @@ net pu: pu1.take, pu2.take -> pubox.fill, silo.feed
 net ee: ee1.take, ee2.take -> eebox.fill
 net water9: pump4.out -> conc.fin
 net conc: conc.take -> cbox.fill
-net white: pad.take -> labs[0].i7
-net white2: labs[-1].o7 -> labs2[0].i7
+net white: pad.take -> labs2[0].i7
+net white2: labs2[-1].o7 -> labs[0].i7

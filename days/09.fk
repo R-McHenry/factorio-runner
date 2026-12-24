@@ -1,11 +1,11 @@
 # --- day 10: the silo among the pipes, and a pad by the labs
 import Silo, Pad from "lib.fk"
 silo = Silo @(40, -81)
-pad = Pad<item=space-science-pack> @(63, -1)
+pad = Pad<item=space-science-pack> @(4, -80)
 
 more rocketstuff: -> silo.feed
 more rfuel: -> silo.feed
 more pu: -> silo.feed
-more white: pad.take -> labs[0].i7
-more white2: labs[-1].o7 -> labs2[0].i7
+more white: pad.take -> labs2[0].i7
+more white2: labs2[-1].o7 -> labs[0].i7
 
