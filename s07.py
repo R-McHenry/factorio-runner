@@ -38,7 +38,8 @@ if __name__=="__main__":
     for x in (-12,-4): l.add(A2,x,31,recipe="copper-cable"); l.hand(x,33,"S",kind=F)
     l.add(A2,-8,31,recipe="electronic-circuit"); l.hand(-8,33,"S",kind=LG); l.hand(-9,33,"S",kind=LG)
     for y in (30,31): l.hand(-10,y,"W",kind=F); l.hand(-6,y,"E",kind=F)
-    l.hand(-8,29,"S",kind=F,limit=("electronic-circuit",400)); l.add(P,-8,28); l.pole(-10,32); l.pole(-6,32); l.save()
+    l.hand(-8,29,"S",kind=F,limit=("electronic-circuit",400)); l.add(P,-8,28); l.pole(-10,32); l.pole(-6,32)
+    l.belt((1,40),(-13,40)); l.belt((-14,40),(-14,36)); l.belt((-14,35),(0,35)); l.save()      # the iron trunk makes a loop west, under the circuits
     # steel, straight off the iron trunk (x=1) with coal from the belt beside it (x=2)
     l=L("steel6")
     for y in (58,61,64):
@@ -55,7 +56,7 @@ if __name__=="__main__":
     l=L("sul"); l.hand(28,-19,"N",limit=("sulfur",1500)); l.raw()
     plan("s07",'''# Stage 7: advanced oil and everything a silo is made of.
 from s06
-on keep repeat 1m when alert no-research do research advanced-material-processing-2 low-density-structure processing-unit rocket-fuel rocket-silo research-speed-1 research-speed-2
+on keep repeat 1m when alert no-research do research fast-inserter advanced-material-processing-2 low-density-structure processing-unit rocket-fuel rocket-silo research-speed-1 research-speed-2
 [
   paste out/brick.fkp @0,0 ghosts
   {{mk('long-handed-inserter',20)}}
@@ -72,9 +73,10 @@ on keep repeat 1m when alert no-research do research advanced-material-processin
   decon 6,26,6,26
   at +40s
   k: paste out/k.fkp @0,0 ghosts force
-  {{mk('fast-inserter',30)}}
+  {{mk('steel-chest',16)}}
   a: paste out/steam.fkp @0,0 ghosts force
   b: paste out/oil2.fkp @0,0 ghosts force
+  decon 1,36,1,39
   g: paste out/gc.fkp @0,0 ghosts force
   h: paste out/b1e.fkp @0,0 ghosts
   paste out/sul.fkp @0,0 ghosts

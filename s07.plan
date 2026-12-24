@@ -1,6 +1,6 @@
 # Stage 7: advanced oil and everything a silo is made of.
 from s06
-on keep repeat 1m when alert no-research do research advanced-material-processing-2 low-density-structure processing-unit rocket-fuel rocket-silo research-speed-1 research-speed-2
+on keep repeat 1m when alert no-research do research fast-inserter advanced-material-processing-2 low-density-structure processing-unit rocket-fuel rocket-silo research-speed-1 research-speed-2
 [
   paste out/brick.fkp @0,0 ghosts
   request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=10 inserter=10
@@ -29,15 +29,16 @@ on keep repeat 1m when alert no-research do research advanced-material-processin
   decon 6,26,6,26
   at +40s
   k: paste out/k.fkp @0,0 ghosts force
-  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=10 inserter=10
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=32
   decon 18,29,18,29
-  recipe @19,31 assembling-machine-2 fast-inserter
+  recipe @19,31 assembling-machine-2 steel-chest
   at +8s
   paste inserter @18,29 N ghosts
-  paste out/mk_fast-inserter.fkp @0,0 ghosts
-  when have fast-inserter >= 30
+  paste out/mk_steel-chest.fkp @0,0 ghosts
+  when have steel-chest >= 16
   a: paste out/steam.fkp @0,0 ghosts force
   b: paste out/oil2.fkp @0,0 ghosts force
+  decon 1,36,1,39
   g: paste out/gc.fkp @0,0 ghosts force
   h: paste out/b1e.fkp @0,0 ghosts
   paste out/sul.fkp @0,0 ghosts

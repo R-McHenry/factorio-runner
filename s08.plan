@@ -35,20 +35,6 @@ on acid repeat 1h when alert no-material chemical-plant do carry sulfur 200 in @
   paste fast-inserter @18,29 N ghosts
   paste out/mk_space-platform-starter-pack.fkp @0,0 ghosts
   when have space-platform-starter-pack >= 1
-  request @18,28 requester-chest copper-plate=40 iron-plate=60 processing-unit=20 electric-engine-unit=32 low-density-structure=80
-  decon 18,29,18,29
-  recipe @19,31 assembling-machine-2 asteroid-collector
-  at +8s
-  paste inserter @18,29 N ghosts
-  paste out/mk_asteroid-collector.fkp @0,0 ghosts
-  when have asteroid-collector >= 2
-  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=40 electric-engine-unit=40 low-density-structure=80
-  decon 18,29,18,29
-  recipe @19,31 assembling-machine-2 crusher
-  at +8s
-  paste inserter @18,29 N ghosts
-  paste out/mk_crusher.fkp @0,0 ghosts
-  when have crusher >= 2
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=100 processing-unit=40 concrete=200
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 cargo-landing-pad
@@ -65,7 +51,21 @@ on acid repeat 1h when alert no-material chemical-plant do carry sulfur 200 in @
   carry rocket-fuel 50 in @44,14
   when used space-platform-starter-pack >= 1
   save s08b
-  at +3m
+  when research space-platform
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 processing-unit=20 electric-engine-unit=32 low-density-structure=80
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 asteroid-collector
+  at +8s
+  paste inserter @18,29 N ghosts
+  paste out/mk_asteroid-collector.fkp @0,0 ghosts
+  when have asteroid-collector >= 2
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=40 electric-engine-unit=40 low-density-structure=80
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 crusher
+  at +8s
+  paste inserter @18,29 N ghosts
+  paste out/mk_crusher.fkp @0,0 ghosts
+  when have crusher >= 2
   decon 8,14,11,16
   decon 8,18,16,20
   paste out/station.fkp @0,0 ghosts on platform-1

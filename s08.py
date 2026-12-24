@@ -39,8 +39,6 @@ on acid repeat 1h when alert no-material chemical-plant do carry sulfur 200 in @
   a: paste out/silo.fkp @0,0 ghosts force
   {{mk('space-platform-foundation',170,hand='fast-inserter')}}
   {{mk('space-platform-starter-pack',1,hand='fast-inserter')}}
-  {{mk('asteroid-collector',2)}}
-  {{mk('crusher',2)}}
   {{mk('cargo-landing-pad',1)}}
   when built a
   p: paste out/pad.fkp @0,0 ghosts force
@@ -51,7 +49,9 @@ on acid repeat 1h when alert no-material chemical-plant do carry sulfur 200 in @
   carry rocket-fuel 50 in @44,14
   when used space-platform-starter-pack >= 1
   save s08b
-  at +3m
+  when research space-platform
+  {{mk('asteroid-collector',2)}}
+  {{mk('crusher',2)}}
   decon 8,14,11,16
   decon 8,18,16,20
   paste out/station.fkp @0,0 ghosts on platform-1

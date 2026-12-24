@@ -14,6 +14,41 @@ e gc/12 fast-inserter -8,29 S connect_to_logistic_network=true logistic_conditio
 e gc/13 passive-provider-chest -8,28
 e gc/14 medium-electric-pole -10,32
 e gc/15 medium-electric-pole -6,32
-e gc/16 medium-electric-pole -9,28
-w 0 copper gc/14 gc/16
+e gc/16 transport-belt 1,40 W
+e gc/17 transport-belt 0,40 W
+e gc/18 transport-belt -1,40 W
+e gc/19 transport-belt -2,40 W
+e gc/20 transport-belt -3,40 W
+e gc/21 transport-belt -4,40 W
+e gc/22 transport-belt -5,40 W
+e gc/23 transport-belt -6,40 W
+e gc/24 transport-belt -7,40 W
+e gc/25 transport-belt -8,40 W
+e gc/26 transport-belt -9,40 W
+e gc/27 transport-belt -10,40 W
+e gc/28 transport-belt -11,40 W
+e gc/29 transport-belt -12,40 W
+e gc/30 transport-belt -13,40 W
+e gc/31 transport-belt -14,40 N
+e gc/32 transport-belt -14,39 N
+e gc/33 transport-belt -14,38 N
+e gc/34 transport-belt -14,37 N
+e gc/35 transport-belt -14,36 N
+e gc/36 transport-belt -14,35 E
+e gc/37 transport-belt -13,35 E
+e gc/38 transport-belt -12,35 E
+e gc/39 transport-belt -11,35 E
+e gc/40 transport-belt -10,35 E
+e gc/41 transport-belt -9,35 E
+e gc/42 transport-belt -8,35 E
+e gc/43 transport-belt -7,35 E
+e gc/44 transport-belt -6,35 E
+e gc/45 transport-belt -5,35 E
+e gc/46 transport-belt -4,35 E
+e gc/47 transport-belt -3,35 E
+e gc/48 transport-belt -2,35 E
+e gc/49 transport-belt -1,35 E
+e gc/50 transport-belt 0,35 E
+e gc/51 medium-electric-pole -9,28
+w 0 copper gc/14 gc/51
 w 0 copper gc/15 gc/14
