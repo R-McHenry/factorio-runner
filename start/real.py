@@ -62,7 +62,8 @@ def fly():
     """FOLDER fly STEP COUNT: lets the game run and writes a line a step to log.txt"""
     for i in range(int(sys.argv[4])):
         go(sys.argv[3]); a = lua(FLY.replace("%%", "%")); print(a, flush=True); open(f"/tmp/fly.{os.path.basename(F)}", "a").write(a + "\n")
-        if "no hub" in a: break
+        if "no hub" in a or "at shattered" in a: break
+        if len(sys.argv) > 5 and i % int(sys.argv[5]) == int(sys.argv[5]) - 1 and " lost 0+" in a: fk("sim", "save", sys.argv[6] + "abc"[i // int(sys.argv[5]) % 3], "--folder", F)      # a player's own saves, three in turn
 HUB = SHIP + r'''local s=p.surface local c={} local n=0 for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost","item-request-proxy"}}) do local k=e.type=="item-request-proxy" and "requests" or e.ghost_name c[k]=(c[k] or 0)+1 n=n+1 end
 local st={} for k,v in pairs(defines.entity_status) do st[v]=k end local o={} for _,e in pairs(s.find_entities_filtered{name={"fusion-reactor","fusion-generator","solar-panel","cryogenic-plant","assembling-machine-3"}}) do local k=e.name.." "..(st[e.status] or "?") o[k]=(o[k] or 0)+1 end
 local i={} for _,x in pairs(p.hub.get_inventory(1).get_contents()) do i[#i+1]=x.name..x.count end rcon.print("tick "..game.tick.." at "..tostring(p.space_location and p.space_location.name).." tiles "..s.count_tiles_filtered{name="space-platform-foundation"}.." left "..n.." "..serpent.line(c,{comment=false}).."\n  "..serpent.line(o,{comment=false}).."\n  hub free "..p.hub.get_inventory(1).count_empty_stacks()..": "..table.concat(i," "))'''

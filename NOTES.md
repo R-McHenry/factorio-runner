@@ -3,9 +3,13 @@
 Started 2026-12-24 19:57 UTC. **BENCH** = private test game with free items. **REAL** = the run's own game (`.game/main`).
 
 ## Where it stands
-- **No real run yet.** Everything below is BENCH (free items, ship placed whole by script).
-- The ship `ship/ship.py` ("Dart", 9 legendary thrusters, about 3,200 tiles) makes its own ammunition, fuel and power on the way. It has flown
-  pieces of the last leg of up to 20 minutes on its own production, and essentially arrived when started at 97 %. It has not flown the whole leg.
+- **REAL (`.game/main`): the ship is built and on the last leg.** Game time from an empty map: pad and eight silos 1.5 min, whole floor and bays 19 min,
+  ship complete 26 min (198 rockets), left Nauvis at 37 min, solar system edge at about 55 min. Its state since then is in `log/` and further down.
+- Real means: the kit (`start/kit.lua`) gave research and a counted stock once. After that robots built the pad, silos lifted everything, the platform's hub
+  built the ship from ghosts. The script only did what a player does by hand: paste, order goods, wire the pumps, put coolant barrels in, set the route, save.
+- What the first real flight taught: (1) ordering more than the bare hub can hold stops all launches, so order nothing before the bays stand;
+  (2) an oxidizer pipe touched a fuel pipe at the first thruster and mixed the lines (drawing corrected, real ship repaired by taking four pipes out and flushing);
+  (3) more sulfur sent up than the works' limit jams the carbon crusher, so the ship reached the edge with empty rocket stores.
 
 ## The plan
 1. Find by bench what a fast hull needs on the 4,000,000 km from the solar system edge to the shattered planet.
@@ -37,3 +41,12 @@ Started 2026-12-24 19:57 UTC. **BENCH** = private test game with free items. **R
 - Fluids do not pass through a machine in 2.1. Stack hands wait for a full hand of one thing, so mixed belts want bulk hands. Hands do not reach cargo bays, and bays snap to a grid of two.
 - One reactor with four generators gives about 250 MW; the ship draws 260 to 305, so it has two sets.
 - Repair packs matter: 200 are gone in about 700 s. 1000 are loaded now.
+
+### Third round (feeding the guns)
+- Railguns running dry kills the ship within a minute. Rounds were capped twice: by one belt lane of cable (120/s; two hands now add cable further on), then by the five assemblers (13/s).
+  18 railguns fire 12.6/s, 20 fire 14/s, so two front ones were taken out.
+- A store that stands at exactly its limit moved neither the "less than" hand nor the "more than" hand and jammed the crusher.
+- Above 300 km/s the guns eat 17 to 27 magazines/s: two magazine assemblers.
+- Outriggers beyond the bow's shade are shot away and eat the spare parts. The foundries at the starboard edge are the next weak spot.
+- 250 km/s at 80 % of the way: more than 700 s unhurt. 300 to 350 km/s: lost after 100 to 600 s.
+- The plants wake from four solar panels and about 100 barrels of coolant.
