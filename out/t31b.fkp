@@ -1,0 +1,3 @@
+fkp 3 t31b
+inst s module origin 0,0 rot 0 box -300,-300,300,300
+e s/m0 fast-inserter 31,1 S use_filters=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]'

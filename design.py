@@ -189,6 +189,7 @@ if __name__ == "__main__":
     # the bench at 32,-1 with an arm for what it makes later: the belt bench's own arm stops while there are 120 belts
     _f = ["gun-turret", "firearm-magazine", "iron-chest", "steel-chest", FAST]; _q = lambda q: json.dumps([{"comparator": "=", "index": i + 1, "name": n, "quality": "normal"} for i, n in enumerate(q)], separators=(",", ":")); open(os.path.join(HERE, "out", "t31.fkp"), "w").write("fkp 3 t31\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 32,-3 S use_filters=true filters='" + _q(_f) + "'\ne s/m1 long-handed-inserter 32,1 S use_filters=true filters='" + _q((G_, C_)) + "'\n")
     print("drills", n2)
+    open(os.path.join(HERE, "out", "t31b.fkp"), "w").write("fkp 3 t31b\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 31,1 S use_filters=true filters='" + _q((F_,)) + "'\n")      # iron alone, once the turrets are made
     open(os.path.join(HERE, "out", "cable.fkp"), "w").write("fkp 3 cable\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 31,8 N connect_to_logistic_network=true logistic_condition='" + json.dumps({"comparator": "<", "constant": 400, "first_signal": {"name": "copper-cable", "type": "item"}}, separators=(",", ":")) + "'\n")      # cable for the platform's floor
     finish()
     for st in w.stages[1:]: print(st, w.write(st), dict(w.count([st])))

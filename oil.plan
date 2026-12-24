@@ -102,19 +102,25 @@ from rg
   rc: paste out/rc.fkp @0,0 ghosts
   when built rc
   bl: paste out/blue.fkp @0,0 ghosts
+  when built bl
+  r2: paste out/red2.fkp @0,0 ghosts
 ]
 [ when built bl
   l3: paste out/labs3.fkp @0,0 ghosts
 ]
-[ # blue studies
+[ # blue studies: the game keeps seven in its queue
   when research chemical-science-pack
-  research advanced-material-processing concrete advanced-oil-processing modules speed-module lubricant electric-engine
-  when research speed-module
-  research processing-unit robotics logistic-robotics
-  when research processing-unit
-  research low-density-structure battery
+  research advanced-material-processing advanced-oil-processing lubricant electric-engine modules speed-module robotics
+  when research electric-engine
+  research logistic-robotics concrete
+  when research robotics
+  research processing-unit research-speed-1
   when research logistic-robotics
-  research advanced-material-processing-2 rocket-fuel rocket-silo
+  research low-density-structure rocket-fuel
+  when research processing-unit
+  research battery advanced-material-processing-2
+  when research low-density-structure
+  research research-speed-2 rocket-silo
 ]
 [ # the second half of the oil
   when built bl and made chemical-plant >= 3
@@ -145,10 +151,17 @@ from rg
   when research concrete and built bl
   co: paste out/concrete.fkp @0,0 ghosts
 ]
-[ # speed modules: the three wells first, then red circuits, then red packs
+[ # speed modules: the three wells first, then red circuits; in between the chests, as soon as they are known
   when research speed-module and made chemical-plant >= 9 and made pipe-to-ground >= 90
   upgrade @58,-1 assembling-machine-1 assembling-machine-2
   at +60s
+  recipe @58,-1 assembling-machine-2 speed-module
+  when research logistic-robotics
+  recipe @58,-1 assembling-machine-2 steel-chest
+  when made steel-chest >= 16
+  recipe @58,-1 assembling-machine-2 passive-provider-chest
+  carry steel-chest 16 in @58,-1
+  when made passive-provider-chest >= 16
   recipe @58,-1 assembling-machine-2 speed-module
 ]
 [ # and where they go
@@ -176,25 +189,6 @@ from rg
   carry speed-module 2 in @38,-54
   when made speed-module >= 24
   carry speed-module 2 in @41,-54
-  when made speed-module >= 26
-  carry speed-module 2 in @22,34
-  when made speed-module >= 28
-  carry speed-module 2 in @19,34
-  when made speed-module >= 30
-  carry speed-module 2 in @16,34
-  when made speed-module >= 32
-  carry speed-module 2 in @13,34
-  when made speed-module >= 34
-  carry speed-module 2 in @10,34
-  when made speed-module >= 36
-  carry speed-module 2 in @7,34
-]
-[ # chests of our own, once they are known
-  when research logistic-robotics and made speed-module >= 36
-  recipe @58,-1 assembling-machine-2 steel-chest
-  when made steel-chest >= 14
-  recipe @58,-1 assembling-machine-2 passive-provider-chest
-  carry steel-chest 14 in @58,-1
 ]
 [ # the rocket's goods
   when research low-density-structure
@@ -394,6 +388,86 @@ from rg
   when built p5
   gu: paste out/guard.fkp @0,0 ghosts
   when built gu and have firearm-magazine >= 160
+  carry firearm-magazine 10 in @39,-89
+  carry firearm-magazine 10 in @41,-89
+  carry firearm-magazine 10 in @47,-89
+  carry firearm-magazine 10 in @49,-89
+  carry firearm-magazine 10 in @55,-89
+  carry firearm-magazine 10 in @57,-89
+  carry firearm-magazine 10 in @63,-89
+  carry firearm-magazine 10 in @65,-89
+  carry firearm-magazine 10 in @71,-89
+  carry firearm-magazine 10 in @73,-89
+  carry firearm-magazine 10 in @79,-89
+  carry firearm-magazine 10 in @81,-89
+  carry firearm-magazine 10 in @87,-89
+  carry firearm-magazine 10 in @89,-89
+  carry firearm-magazine 10 in @95,-89
+  carry firearm-magazine 10 in @97,-89
+]
+[ # more rounds: the arm lets go of the copper it holds, then iron alone
+  when made gun-turret >= 16
+  remove 31,1,31,1
+  at +20s
+  paste out/t31b.fkp @0,0 force
+  recipe @32,-1 assembling-machine-1 firearm-magazine
+  when built gu
+  at +10m
+  when have firearm-magazine >= 160
+  carry firearm-magazine 10 in @39,-89
+  carry firearm-magazine 10 in @41,-89
+  carry firearm-magazine 10 in @47,-89
+  carry firearm-magazine 10 in @49,-89
+  carry firearm-magazine 10 in @55,-89
+  carry firearm-magazine 10 in @57,-89
+  carry firearm-magazine 10 in @63,-89
+  carry firearm-magazine 10 in @65,-89
+  carry firearm-magazine 10 in @71,-89
+  carry firearm-magazine 10 in @73,-89
+  carry firearm-magazine 10 in @79,-89
+  carry firearm-magazine 10 in @81,-89
+  carry firearm-magazine 10 in @87,-89
+  carry firearm-magazine 10 in @89,-89
+  carry firearm-magazine 10 in @95,-89
+  carry firearm-magazine 10 in @97,-89
+  at +10m
+  when have firearm-magazine >= 160
+  carry firearm-magazine 10 in @39,-89
+  carry firearm-magazine 10 in @41,-89
+  carry firearm-magazine 10 in @47,-89
+  carry firearm-magazine 10 in @49,-89
+  carry firearm-magazine 10 in @55,-89
+  carry firearm-magazine 10 in @57,-89
+  carry firearm-magazine 10 in @63,-89
+  carry firearm-magazine 10 in @65,-89
+  carry firearm-magazine 10 in @71,-89
+  carry firearm-magazine 10 in @73,-89
+  carry firearm-magazine 10 in @79,-89
+  carry firearm-magazine 10 in @81,-89
+  carry firearm-magazine 10 in @87,-89
+  carry firearm-magazine 10 in @89,-89
+  carry firearm-magazine 10 in @95,-89
+  carry firearm-magazine 10 in @97,-89
+  at +10m
+  when have firearm-magazine >= 160
+  carry firearm-magazine 10 in @39,-89
+  carry firearm-magazine 10 in @41,-89
+  carry firearm-magazine 10 in @47,-89
+  carry firearm-magazine 10 in @49,-89
+  carry firearm-magazine 10 in @55,-89
+  carry firearm-magazine 10 in @57,-89
+  carry firearm-magazine 10 in @63,-89
+  carry firearm-magazine 10 in @65,-89
+  carry firearm-magazine 10 in @71,-89
+  carry firearm-magazine 10 in @73,-89
+  carry firearm-magazine 10 in @79,-89
+  carry firearm-magazine 10 in @81,-89
+  carry firearm-magazine 10 in @87,-89
+  carry firearm-magazine 10 in @89,-89
+  carry firearm-magazine 10 in @95,-89
+  carry firearm-magazine 10 in @97,-89
+  at +10m
+  when have firearm-magazine >= 160
   carry firearm-magazine 10 in @39,-89
   carry firearm-magazine 10 in @41,-89
   carry firearm-magazine 10 in @47,-89

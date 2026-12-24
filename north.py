@@ -64,17 +64,22 @@ def brd(x, y, top, m=AM1):
     for yy in (y, y + 1): w.hand(x - 1, yy, W, FAST if m == AM2 else "inserter"); w.hand(x + 3, yy, E, FAST if m == AM2 else "inserter")
     w.hand(x + 1, -70 if top else -59, S if top else N, FAST)
 w.begin("ec")
-[cab(x, -62, 0, AM2) for x in (8, 16, 24, 28, 31, 34)]; [brd(x, -62, 0, AM2) for x in (12, 20)]
-[w.hand(x + i, -59, N, LONG) for x in (28, 31, 34) for i in (0, 2)]
+[cab(x, -62, 0, AM2) for x in (8, 16, 24, 28, 31, 34, 40)]; [brd(x, -62, 0, AM2) for x in (12, 20)]
+[w.hand(x + i, -59, N, LONG) for x in (28, 31, 34, 40) for i in (0, 2)]
 w.run([(8, -58), (44, -58)]); w.run([(44, -57), (16, -57)]); tap(44, -59, S, C_, 60)      # circuits for the mall too
 w.begin("plastic")
 for x in (9, 13): w.mid("chemical-plant", x, -55, W if x == 9 else W, recipe="plastic-bar"); w.hand(x, -57, S, FAST); w.hand(x, -53, S)
 w.begin("sulfur"); w.mid("chemical-plant", 10, -48, W, recipe="sulfur"); w.hand(10, -50, S)
 w.begin("rc"); w.run([(10, -51), (91, -51)])
 for k in range(9): x = 16 + 3 * k; w.add(AM2, x, -55, 0, recipe=RC); w.hand(x, -56, N); w.hand(x + 1, -56, N, LONG, filt=(C_, PL)); w.hand(x + 1, -52, N)
+tap(45, -52, S, RC, 60)
 w.begin("blue"); w.run([(46, -57), (96, -57), (96, 34), (38, 34)])
 for k in range(15): x = 46 + 3 * k; w.add(AM2, x, -55, 0, recipe="chemical-science-pack"); w.hand(x, -52, S, filt=(RC, SU)); w.hand(x + 1, -52, S, LONG); w.hand(x + 1, -56, S)
-w.begin("port5"); w.add("roboport", 50, -64)
+w.begin("port5"); w.add("roboport", 50, -70)
+w.begin("red2"); w.run([(47, -64), (94, -64)]); w.run([(47, -65), (94, -65)])      # eight more red benches; their packs ride on the blue belt's free lane
+for x in (48, 60, 72, 84):
+    w.add(AM1, x + 4, -62, 0, recipe=G_); w.hand(x + 5, -63, N, filt=F_); w.hand(x + 3, -61, E); w.hand(x + 7, -61, W)
+    for r in (x, x + 8): w.add(AM1, r, -62, 0, recipe="automation-science-pack"); w.hand(r + 1, -63, N, LONG, filt=U_); w.hand(r + 1, -59, N, LONG)
 # ---------------------------------------------------------------- processing units
 w.begin("ec2"); [cab(x, -69, 1) for x in (8, 16, 24, 32)]; [brd(x, -69, 1) for x in (12, 20, 28)]; w.run([(12, -71), (44, -71)])
 w.begin("pu")
@@ -87,7 +92,7 @@ w.anc("offshore-pump", -6, -62, W); pp((-5, -62)); ptg(-5, -63, -5, -72); ptg(-5
 # ---------------------------------------------------------------- what the robots may take
 w.begin("taps0"); w.run([(42, SY + 1), (46, SY + 1)]); tap(45, -42, N, ST, 400)
 w.begin("taps")
-tap(49, -42, N, ST, 1200); tap(53, -42, N, ST, 1200); tap(45, -52, S, RC, 60); tap(47, -65, W, U_, 200); tap(47, -64, W, F_, 100); tap(45, -58, W, PL, 200); tap(45, -71, W, C_, 200); tap(45, -50, E, "engine-unit", 60); tap(12, -48, W, SU, 60)
+tap(49, -42, N, ST, 1200); tap(53, -42, N, ST, 1200); tap(45, -66, S, U_, 200); tap(45, -63, N, F_, 100); tap(45, -58, W, PL, 200); tap(45, -71, W, C_, 200); tap(45, -50, E, "engine-unit", 60); tap(12, -48, W, SU, 60)
 # ---------------------------------------------------------------- the rocket's goods
 w.begin("lds"); w.req(56, -18, copper_plate=80, steel_plate=8, plastic_bar=20)
 for x, a, b, c in ((53, 55, 51, 50), (59, 57, 61, 62)): w.mid(AM2, x, -18, 0, recipe="low-density-structure"); w.hand(a, -18, E if a < 56 else W, FAST); w.hand(b, -18, E if b < 56 else W); w.add(STORE, c, -18)
@@ -105,4 +110,4 @@ w.begin("silo"); w.mid("rocket-silo", 62, -28, 0, recipe="rocket-part"); w.req(6
 w.begin("guard"); GUNS = []                                     # the nest 240 tiles north sends its first eighty at 1h21m
 for x in range(38, 98, 8):
     for dx in (0, 2): w.add("gun-turret", x + dx, -90); GUNS.append((x + dx + 1, -89))
-NORTH = "wells refine gas water trunks coal3 port4 steel taps0 engines ec plastic sulfur rc blue port5 guard crack lube fuel ec2 pu taps lds concrete brick silob found silo".split()
+NORTH = "wells refine gas water trunks coal3 port4 steel taps0 engines ec plastic sulfur rc blue port5 red2 guard crack lube fuel ec2 pu taps lds concrete brick silob found silo".split()
