@@ -1,5 +1,5 @@
 fkp 3 h2a
-e a0 requester-chest 31,4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":80,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e a0 requester-chest 31,4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":80,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":9,"index":4,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
 e a1 medium-electric-pole 32,5
 e a2 inserter 30,4 E
 e a3 assembling-machine-1 28,4 recipe=assembling-machine-1

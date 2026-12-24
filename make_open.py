@@ -8,7 +8,7 @@ f.add("requester-chest", *T, request_filters=req(electronic_circuit=20, iron_gea
 f.link(near=["plant"]); done(f)
 def side(name, hub, s, recipe, limit=None, **k): l = Lay(name); hub_side(l, *hub, s, recipe, limit, **k); return done(l)
 side("h1_gear", H1, "E", "iron-gear-wheel", 25, fast=True); side("h1_cable", H1, "W", "copper-cable", 60, fast=True)
-side("h1_circ", H1, "N", "electronic-circuit", 50, fast=True); side("h1_red", H1, "S", "automation-science-pack", 8, fast=True)
+side("h1_circ0", H1, "N", "electronic-circuit", 100, fast=True); fac.STANDING.remove("h1_circ0"); side("h1_circ", H1, "N", "electronic-circuit", 30, fast=True); side("h1_red", H1, "S", "automation-science-pack", 8, fast=True)
 b = Lay("t_bench"); x, y = T; b.ins(x + 1, y, "E"); b.add("assembling-machine-1", x + 3, y, recipe="stone-furnace"); b.ins(x + 5, y, "E"); b.add("passive-provider-chest", x + 6, y); b.save()
 l = Lay("labs1"); l.ins(x - 1, y, "W"); l.add("lab", x - 3, y); l.ins(x, y + 1, "S"); l.add("lab", x, y + 3); done(l)
 l = Lay("labs2"); l.ins(x + 1, y, "E"); l.add("lab", x + 3, y); l.ins(x, y - 1, "N"); l.add("lab", x, y - 3); done(l)
@@ -44,10 +44,10 @@ def hub(name, at, asks, near, **sides):
     l.link(near=near); return done(l)
 H2, H3 = (31, 4), (40, 4)
 pn = Lay("port_ne"); pn.add("roboport", 38, -12); pn.pole(36, -9); pn.link(near=["op_frame", "kit"]); done(pn)
-ASK2 = dict(iron_plate=80, iron_gear_wheel=60, copper_plate=40, electronic_circuit=20)
+ASK2 = dict(iron_plate=80, iron_gear_wheel=60, copper_plate=30, electronic_circuit=9)
 hub("h2a", H2, ASK2, ["op_frame", "kit"], W=("assembling-machine-1", 2))
 for n, s, r, k in (("h2b", "N", "electric-mining-drill", 8), ("h2c", "E", "gun-turret", 2), ("h2d", "S", "firearm-magazine", 60)): side(n, H2, s, r, k)
-ASK3 = dict(iron_plate=80, iron_gear_wheel=40, electronic_circuit=30, inserter=10)
+ASK3 = dict(iron_plate=80, iron_gear_wheel=20, electronic_circuit=8, inserter=6)
 hub("h3a", H3, ASK3, ["h2a"], S=("inserter", 26))
 side("h3b", H3, "N", "transport-belt", 100, chest="active-provider-chest"); side("h3c", H3, "W", "long-handed-inserter", 24, chest="storage-chest"); side("h3d", H3, "E", "transport-belt", 100)
 H4 = (22, -6)
@@ -56,3 +56,11 @@ l = Lay("h4"); hub_core(l, *H4, iron_plate=60, iron_gear_wheel=60, copper_plate=
 for s in "EW": hub_side(l, *H4, s, "gun-turret", 40, chest="storage-chest")
 l.link(near=["op_frame", "h2a"]); done(l)
 side("h2e", H2, "E", "gun-turret", 40)
+
+fac.STANDING.append("h2e")
+q = Lay("cuA")          # two pairs of electric drills on copper, chests where the belt will run; robots haul to the kit's smelting hub
+for x, ch in ((-46, "storage-chest"), (-42, "passive-provider-chest")):
+    q.add("electric-mining-drill", x, 29, "S"); q.add("electric-mining-drill", x, 33, "N"); q.add(ch, x, 31)
+q.pole(-44, 30); fac.LATER.append("cu1_drills"); q.link(near=["ports1"]); q.save()
+
+fac.STANDING.remove("h1_red"); side("h1_guns", H1, "S", "gun-turret", 40, fast=True)

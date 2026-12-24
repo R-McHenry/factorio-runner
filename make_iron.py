@@ -34,5 +34,5 @@ for i, xs in enumerate(((-18, -14), (-11, -21), (-25, -7), (-28, -32))):
 # rounds and gears straight off the plate belt: no robot carries their iron
 m = Lay("arm1")
 for sx, y, r, k in ((1, 33, "firearm-magazine", 400), (-1, 33, "firearm-magazine", 400), (1, 28, "iron-gear-wheel", 200)):
-    m.ins(-3 + sx, y, "E" if sx > 0 else "W"); m.add("assembling-machine-1", -3 + 3 * sx, y, recipe=r); m.ins(-3 + 5 * sx, y, "E" if sx > 0 else "W", **upto(r, k)); m.add("storage-chest", -3 + 6 * sx, y)
+    m.ins(-3 + sx, y, "E" if sx > 0 else "W", "fast-inserter"); m.add("assembling-machine-1", -3 + 3 * sx, y, recipe=r); m.ins(-3 + 5 * sx, y, "E" if sx > 0 else "W", **upto(r, k)); m.add("storage-chest", -3 + 6 * sx, y)
 m.pole(-2, 30); m.pole(-5, 31); m.cover(near=["fe1", "plant"]); m.link(near=["fe1"]); done(m)

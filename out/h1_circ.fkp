@@ -1,5 +1,5 @@
 fkp 3 h1_circ
 e a0 fast-inserter 22,3 S
 e a1 assembling-machine-1 22,1 recipe=electronic-circuit
-e a2 fast-inserter 24,2 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e a2 fast-inserter 24,2 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"electronic-circuit","type":"item"}}'
 e a3 passive-provider-chest 25,2

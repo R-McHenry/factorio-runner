@@ -13,7 +13,7 @@ paste out/op_frame.fkp @0,0 ghosts
 ]
 [ paste out/h1_gear.fkp @0,0 ghosts
   paste out/h1_cable.fkp @0,0 ghosts
-  paste out/h1_circ.fkp @0,0 ghosts
+  paste out/h1_circ0.fkp @0,0 ghosts
   paste out/smelt0.fkp @0,0 ghosts
   game --file lua/poles.lua
   when made copper-cable >= 240
@@ -42,9 +42,12 @@ paste out/op_frame.fkp @0,0 ghosts
   save drills4
   paste out/fe1_d1.fkp @0,0 ghosts
   when made electric-mining-drill >= 8 and research automation
+  paste out/h1_guns.fkp @0,0 ghosts       # the red packs' machine turns to turrets
   request @16,27 requester-chest copper-ore=100 coal=20
+  paste out/port_ne.fkp @0,0 ghosts
+  game --file lua/poles.lua
   save drills8
-  request @22,4 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=40 electronic-circuit=12
+  request @22,4 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=40 electronic-circuit=9
   recipe @19,4 assembling-machine-1 assembling-machine-1
   decon 21,4,21,4
   at +4s
@@ -59,17 +62,21 @@ paste out/op_frame.fkp @0,0 ghosts
   at +4s
   paste out/h1_circ.fkp @0,0 ghosts
   at +15s
-  paste out/h2a.fkp @0,0 ghosts
+  shop: paste out/h2a.fkp @0,0 ghosts
   game --file lua/poles.lua
-  when made assembling-machine-1 >= 5
-  paste out/h3a.fkp @0,0 ghosts
-  paste out/h2b.fkp @0,0 ghosts
-  game --file lua/poles.lua
-  when made assembling-machine-1 >= 7
+  when built shop                        # the machine that makes machines first
   paste out/arm1.fkp @0,0 ghosts
   game --file lua/poles.lua
-  when made assembling-machine-1 >= 10
+  when made assembling-machine-1 >= 7
   paste out/h2e.fkp @0,0 ghosts
+  paste out/h2b.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 9
+  paste out/h3a.fkp @0,0 ghosts
+  decon 30,13,32,13                      # the bench's chest and hand
+  paste out/cuA.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  when made assembling-machine-1 >= 10
+  paste out/h4.fkp @0,0 ghosts
   paste out/h3b.fkp @0,0 ghosts
   request @22,4 requester-chest copper-plate=20 iron-plate=60 iron-gear-wheel=30 copper-cable=60 stone=45
   recipe @19,4 assembling-machine-1 stone-furnace
@@ -84,16 +91,17 @@ paste out/op_frame.fkp @0,0 ghosts
   game --file lua/poles.lua
   when have iron-plate >= 600
   paste out/coal_line.fkp @0,0 ghosts
-  paste out/h4.fkp @0,0 ghosts
   game --file lua/poles.lua
 ]
-[ when have gun-turret >= 8 and have firearm-magazine >= 90
+[ when have gun-turret >= 8 and have firearm-magazine >= 72      # none stands before eight can: a turret within sight of the nest starts the war
+  game --file lua/stand.lua at=-34,69 n=8 rounds=9
+  save guns8
+  when have gun-turret >= 8 and have firearm-magazine >= 80
+  game --file lua/stand.lua at=-34,69 n=4 rounds=10
+  game --file lua/stand.lua at=-22,88 n=4 rounds=10
+  save guns16
+  when have gun-turret >= 10 and have firearm-magazine >= 120
   save ready
-  game --file lua/stand.lua at=-38,72 n=8 rounds=10
-  when have gun-turret >= 8 and have firearm-magazine >= 100
-  game --file lua/stand.lua at=-47,82 n=8 rounds=10
-  at +60s
-  save struck1
 ]
 [ when made electronic-circuit >= 72
   request @26,13 requester-chest automation-science-pack=10      # its chest is full of the labs' parts: no second load
