@@ -1,0 +1,254 @@
+fkp 3 oil2
+e oil2/1 pipe 7,-20
+e oil2/2 pipe 7,-21
+e oil2/3 pipe 7,-22
+e oil2/4 pipe 7,-23
+e oil2/5 pipe 7,-24
+e oil2/6 pipe 7,-25
+e oil2/7 pipe 7,-26
+e oil2/8 pipe 7,-27
+e oil2/9 pipe 7,-28
+e oil2/10 pipe 7,-29
+e oil2/11 pipe 7,-30
+e oil2/12 pipe-to-ground 7,-31 S
+e oil2/13 pipe-to-ground 7,-33 N
+e oil2/14 pipe 7,-34
+e oil2/15 pipe 7,-35
+e oil2/16 pipe 7,-36
+e oil2/17 pipe 8,-36
+e oil2/18 pipe 9,-36
+e oil2/19 pipe 10,-36
+e oil2/20 pipe 11,-36
+e oil2/21 pipe 12,-36
+e oil2/22 pipe 13,-36
+e oil2/23 pipe 14,-36
+e oil2/24 pipe 15,-36
+e oil2/25 pipe 16,-36
+e oil2/26 pipe 17,-36
+e oil2/27 pipe 18,-36
+e oil2/28 pipe 19,-36
+e oil2/29 pipe 20,-36
+e oil2/30 pipe 21,-36
+e oil2/31 pipe 22,-36
+e oil2/32 pipe 23,-36
+e oil2/33 pipe 24,-36
+e oil2/34 pipe 25,-36
+e oil2/35 pipe 26,-36
+e oil2/36 pipe 8,-23
+e oil2/37 pipe 9,-23
+e oil2/38 pipe 10,-23
+e oil2/39 pipe 11,-23
+e oil2/40 pipe 12,-23
+e oil2/41 pipe 13,-23
+e oil2/42 pipe 14,-23
+e oil2/43 pipe 15,-23
+e oil2/44 pipe-to-ground 15,-20 S
+e oil2/45 pipe-to-ground 15,-22 N
+e oil2/46 pipe-to-ground 9,-20 S
+e oil2/47 pipe-to-ground 9,-24 N
+e oil2/48 pipe 9,-25
+e oil2/49 pipe 10,-25
+e oil2/50 pipe 11,-25
+e oil2/51 pipe 12,-25
+e oil2/52 pipe 13,-25
+e oil2/53 pipe 14,-25
+e oil2/54 pipe 15,-25
+e oil2/55 pipe 16,-25
+e oil2/56 pipe 17,-25
+e oil2/57 pipe-to-ground 17,-20 S
+e oil2/58 pipe-to-ground 17,-24 N
+e oil2/59 pipe 9,-26
+e oil2/60 pipe 9,-27
+e oil2/61 pipe 9,-28
+e oil2/62 pipe 9,-29
+e oil2/63 pipe 9,-30
+e oil2/64 pipe-to-ground 9,-31 S
+e oil2/65 pipe-to-ground 9,-33 N
+e oil2/66 pipe 9,-34
+e oil2/67 pipe 10,-34
+e oil2/68 pipe 11,-34
+e oil2/69 pipe 12,-34
+e oil2/70 pipe 13,-34
+e oil2/71 pipe 14,-34
+e oil2/72 pipe 15,-34
+e oil2/73 pipe 16,-34
+e oil2/74 pipe 17,-34
+e oil2/75 pipe 18,-34
+e oil2/76 pipe 19,-34
+e oil2/77 pipe 20,-34
+e oil2/78 pipe 21,-34
+e oil2/79 pipe 22,-34
+e oil2/80 pipe 23,-34
+e oil2/81 pipe 24,-34
+e oil2/82 pipe 25,-34
+e oil2/83 pipe 26,-34
+e oil2/84 pipe 27,-34
+e oil2/85 pipe 28,-34
+e oil2/86 pipe 29,-34
+e oil2/87 pipe 30,-34
+e oil2/88 pipe 31,-34
+e oil2/89 pipe 32,-34
+e oil2/90 pipe 33,-34
+e oil2/91 pipe -7,-32
+e oil2/92 pipe -6,-32
+e oil2/93 pipe -5,-32
+e oil2/94 pipe -4,-32
+e oil2/95 pipe -3,-32
+e oil2/96 pipe -2,-32
+e oil2/97 pipe -1,-32
+e oil2/98 pipe 0,-32
+e oil2/99 pipe 1,-32
+e oil2/100 pipe 2,-32
+e oil2/101 pipe 3,-32
+e oil2/102 pipe 4,-32
+e oil2/103 pipe 5,-32
+e oil2/104 pipe 6,-32
+e oil2/105 pipe 7,-32
+e oil2/106 pipe 8,-32
+e oil2/107 pipe 9,-32
+e oil2/108 pipe 10,-32
+e oil2/109 pipe 11,-32
+e oil2/110 pipe 12,-32
+e oil2/111 pipe 13,-32
+e oil2/112 pipe 14,-32
+e oil2/113 pipe 15,-32
+e oil2/114 pipe 16,-32
+e oil2/115 pipe 17,-32
+e oil2/116 pipe 18,-32
+e oil2/117 pipe 19,-32
+e oil2/118 pipe 20,-32
+e oil2/119 pipe 21,-32
+e oil2/120 pipe 22,-32
+e oil2/121 pipe 23,-32
+e oil2/122 pipe 24,-32
+e oil2/123 pipe 25,-32
+e oil2/124 pipe 26,-32
+e oil2/125 pipe 27,-32
+e oil2/126 pipe 28,-32
+e oil2/127 pipe 29,-32
+e oil2/128 pipe 30,-32
+e oil2/129 pipe 31,-32
+e oil2/130 pipe 32,-32
+e oil2/131 pipe 33,-32
+e oil2/132 pipe 34,-32
+e oil2/133 pipe 35,-32
+e oil2/134 pipe 36,-32
+e oil2/135 pipe 37,-32
+e oil2/136 pipe 38,-32
+e oil2/137 pipe 39,-32
+e oil2/138 pipe 40,-32
+e oil2/139 pipe 41,-32
+e oil2/140 pipe 42,-32
+e oil2/141 pipe 43,-32
+e oil2/142 pipe 44,-32
+e oil2/143 pipe 45,-32
+e oil2/144 pipe 12,-31
+e oil2/145 pipe 16,-31
+e oil2/146 pipe 20,-31
+e oil2/147 pipe 38,-31
+e oil2/148 chemical-plant 13,-29 N recipe=heavy-oil-cracking
+e oil2/149 pipe-to-ground 14,-31 S
+e oil2/150 pipe-to-ground 14,-35 N
+e oil2/151 pipe 12,-27
+e oil2/152 pipe 12,-26
+e oil2/153 chemical-plant 17,-29 N recipe=light-oil-cracking
+e oil2/154 pipe-to-ground 18,-31 S
+e oil2/155 pipe-to-ground 18,-33 N
+e oil2/156 chemical-plant 21,-29 N recipe=light-oil-cracking
+e oil2/157 pipe-to-ground 22,-31 S
+e oil2/158 pipe-to-ground 22,-33 N
+e oil2/159 pipe 16,-27
+e oil2/160 pipe 17,-27
+e oil2/161 pipe 18,-27
+e oil2/162 pipe 19,-27
+e oil2/163 pipe 20,-27
+e oil2/164 pipe 21,-27
+e oil2/165 pipe 22,-27
+e oil2/166 pipe 23,-27
+e oil2/167 pipe 23,-26
+e oil2/168 chemical-plant 25,-29 N recipe=lubricant
+e oil2/169 pipe-to-ground 26,-31 S
+e oil2/170 pipe-to-ground 26,-35 N
+e oil2/171 pipe 26,-27
+e oil2/172 pipe 27,-27
+e oil2/173 pipe 28,-27
+e oil2/174 pipe 29,-27
+e oil2/175 pipe 30,-27
+e oil2/176 pipe 31,-27
+e oil2/177 pipe 32,-27
+e oil2/178 pipe 33,-27
+e oil2/179 pipe 34,-27
+e oil2/180 pipe 34,-26
+e oil2/181 pipe 34,-25
+e oil2/182 pipe 34,-24
+e oil2/183 pipe 34,-23
+e oil2/184 pipe 34,-22
+e oil2/185 pipe 34,-21
+e oil2/186 pipe 34,-20
+e oil2/187 pipe 34,-19
+e oil2/188 pipe 34,-18
+e oil2/189 pipe 34,-17
+e oil2/190 pipe 34,-16
+e oil2/191 pipe 34,-15
+e oil2/192 pipe 34,-14
+e oil2/193 pipe 34,-13
+e oil2/194 pipe 34,-12
+e oil2/195 pipe 35,-12
+e oil2/196 chemical-plant 29,-29 N recipe=solid-fuel-from-light-oil
+e oil2/197 pipe-to-ground 30,-31 S
+e oil2/198 pipe-to-ground 30,-33 N
+e oil2/199 fast-inserter 31,-29 W
+e oil2/200 assembling-machine-2 33,-29 N recipe=rocket-fuel
+e oil2/201 pipe-to-ground 33,-31 S
+e oil2/202 pipe-to-ground 33,-33 N
+e oil2/203 inserter 35,-29 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e oil2/204 passive-provider-chest 36,-29
+e oil2/205 chemical-plant 39,-29 N recipe=sulfuric-acid
+e oil2/206 inserter 41,-29 E
+e oil2/207 inserter 41,-28 E
+e oil2/208 steel-chest 42,-29
+e oil2/209 steel-chest 42,-28
+e oil2/210 pipe 38,-27
+e oil2/211 pipe 38,-26
+e oil2/212 pipe 38,-25
+e oil2/213 pipe 38,-24
+e oil2/214 pipe 38,-23
+e oil2/215 pipe 38,-22
+e oil2/216 pipe 38,-21
+e oil2/217 pipe 38,-20
+e oil2/218 pipe 38,-19
+e oil2/219 pipe 38,-18
+e oil2/220 pipe 38,-17
+e oil2/221 pipe 37,-17
+e oil2/222 pipe 37,-16
+e oil2/223 pipe 39,-17
+e oil2/224 pipe 40,-17
+e oil2/225 pipe 41,-17
+e oil2/226 pipe 42,-17
+e oil2/227 pipe 42,-16
+e oil2/228 pipe 42,-15
+e oil2/229 pipe 42,-14
+e oil2/230 assembling-machine-2 45,-30 N recipe=concrete
+e oil2/231 inserter 44,-28 S
+e oil2/232 steel-chest 44,-27
+e oil2/233 inserter 45,-28 S
+e oil2/234 steel-chest 45,-27
+e oil2/235 inserter 46,-28 N
+e oil2/236 passive-provider-chest 46,-27
+e oil2/237 medium-electric-pole 28,-26
+e oil2/238 medium-electric-pole 27,-29
+e oil2/239 medium-electric-pole 23,-29
+e oil2/240 medium-electric-pole 19,-29
+e oil2/241 medium-electric-pole 15,-29
+e oil2/242 medium-electric-pole 31,-28
+e oil2/243 medium-electric-pole 35,-28
+e oil2/244 medium-electric-pole 43,-28
+e oil2/245 medium-electric-pole 26,-19
+w 0 copper oil2/237 oil2/245
+w 0 copper oil2/238 oil2/237
+w 0 copper oil2/242 oil2/237
+w 0 copper oil2/239 oil2/238
+w 0 copper oil2/240 oil2/239
+w 0 copper oil2/241 oil2/240
+w 0 copper oil2/243 oil2/242
+w 0 copper oil2/244 oil2/243

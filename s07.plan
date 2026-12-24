@@ -1,0 +1,38 @@
+# Stage 7: advanced oil and everything a silo is made of.
+from s06
+on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo advanced-material-processing-2 research-speed-1 research-speed-2
+[
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=20 inserter=20
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 fast-inserter
+  at +8s
+  paste inserter @18,29 N ghosts
+  paste out/mk_fast-inserter.fkp @0,0 ghosts
+  when have fast-inserter >= 30
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=20
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 long-handed-inserter
+  at +8s
+  paste inserter @18,29 N ghosts
+  paste out/mk_long-handed-inserter.fkp @0,0 ghosts
+  when have long-handed-inserter >= 10
+  a: paste out/steam.fkp @0,0 ghosts force
+  b: paste out/oil2.fkp @0,0 ghosts force
+  g: paste out/gc.fkp @0,0 ghosts force
+  h: paste out/b1e.fkp @0,0 ghosts
+  paste out/sul.fkp @0,0 ghosts
+  recipe @9,-17 oil-refinery advanced-oil-processing
+  recipe @17,-17 oil-refinery advanced-oil-processing
+  when built b and built g
+  carry iron-plate 200 in @42,-29
+  carry sulfur 200 in @42,-28
+  carry stone-brick 100 in @44,-27
+  when research processing-unit
+  x: paste out/x.fkp @0,0 ghosts force
+  c: paste out/c1b.fkp @0,0 ghosts force
+  when built x and built c
+  save s07a
+  when have processing-unit >= 5
+  save s07
+]
+end +300m

@@ -1,0 +1,7 @@
+fkp 3 c1b
+e c1b/1 requester-chest 28,-11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"coal","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+e c1b/2 assembling-machine-2 25,-10 recipe=low-density-structure
+e c1b/3 inserter 27,-11 E
+e c1b/4 inserter 26,-12 N
+e c1b/5 inserter 24,-12 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e c1b/6 passive-provider-chest 24,-13

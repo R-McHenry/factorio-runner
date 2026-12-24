@@ -1,0 +1,2 @@
+fkp 3 b1e
+e b1e/1 inserter 32,39 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"engine-unit","type":"item"}}'

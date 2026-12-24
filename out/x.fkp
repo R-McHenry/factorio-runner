@@ -1,0 +1,23 @@
+fkp 3 x
+e x/1 requester-chest 38,-11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":60,"index":4,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":5,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":6,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+e x/2 assembling-machine-2 37,-14 recipe=processing-unit
+e x/3 inserter 38,-12 S
+e x/4 chemical-plant 41,-12 recipe=battery
+e x/5 inserter 39,-11 W
+e x/6 assembling-machine-2 35,-10 recipe=electric-engine-unit
+e x/7 inserter 37,-11 E
+e x/8 assembling-machine-2 39,-8 recipe=flying-robot-frame
+e x/9 inserter 38,-10 N
+e x/10 inserter 37,-9 W
+e x/11 inserter 40,-10 N
+e x/12 inserter 39,-15 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"processing-unit","type":"item"}}'
+e x/13 passive-provider-chest 40,-15
+e x/14 inserter 36,-8 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"electric-engine-unit","type":"item"}}'
+e x/15 passive-provider-chest 36,-7
+e x/16 inserter 41,-9 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+e x/17 passive-provider-chest 42,-9
+e x/18 medium-electric-pole 39,-10
+e x/19 medium-electric-pole 37,-12
+e x/20 medium-electric-pole 29,-10
+w 0 copper x/19 x/20
+w 0 copper x/18 x/19

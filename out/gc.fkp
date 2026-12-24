@@ -1,0 +1,19 @@
+fkp 3 gc
+e gc/1 assembling-machine-2 -12,31 recipe=copper-cable
+e gc/2 fast-inserter -12,33 S
+e gc/3 assembling-machine-2 -4,31 recipe=copper-cable
+e gc/4 fast-inserter -4,33 S
+e gc/5 assembling-machine-2 -8,31 recipe=electronic-circuit
+e gc/6 long-handed-inserter -8,33 S
+e gc/7 long-handed-inserter -9,33 S
+e gc/8 fast-inserter -10,30 W
+e gc/9 fast-inserter -6,30 E
+e gc/10 fast-inserter -10,31 W
+e gc/11 fast-inserter -6,31 E
+e gc/12 fast-inserter -8,29 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e gc/13 passive-provider-chest -8,28
+e gc/14 medium-electric-pole -10,32
+e gc/15 medium-electric-pole -6,32
+e gc/16 medium-electric-pole -9,28
+w 0 copper gc/14 gc/16
+w 0 copper gc/15 gc/14
