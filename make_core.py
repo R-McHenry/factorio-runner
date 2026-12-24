@@ -41,7 +41,10 @@ GX = XE + 6
 R.asm(wo, 43, "iron-stick", limit=24)
 for p in (-27, -20, -13) if "--opening" not in sys.argv else ():
     for u in (p + 1, p + 3, p + 5): 
-        if u < -9: R.furnace(ui, u, "iron-ore", "iron-plate", 250)
+        if u < -9 and "--late" not in sys.argv: R.furnace(ui, u, "iron-ore", "iron-plate", 250)
+# hour 15: all the ore under the old drills is gone; what is left lies between the two runs, so the furnaces there make room for drills
+if "--late" in sys.argv:
+    for x in (-25, -22, -18, -15, -11): R.drill(li, x, "iron-ore", 180, tag="drills3")
 for y in range(38, 68): L.put("transport-belt", GX, y, "S", tag="core.goods0" if y > 52 else "core.goods")
 for y, c in ((65, "a"), (66, "b"), (67, "c")):
     L.put("inserter", GX + 1, y, "W", tag="core.goods0"); L.put("passive-provider-chest", GX + 2, y, tag="core.goods0")
