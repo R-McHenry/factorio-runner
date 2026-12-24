@@ -1,0 +1,27 @@
+# (goes on from p35 stopped and saved as s35b; in p35 the ship stood without fuel: a returned chunk on the floor stopped the fuel crusher; lua/shiploop.lua gave it a two-cell belt back) the fourth trip again
+from s35b
+on keepc repeat 30s when alert no-research do research military-science-pack physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 worker-robots-storage-2 inserter-capacity-bonus-4 research-speed-5 mining-productivity-3
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 900 do carry iron-ore 50 in @48,-40 --name steel-chest
+on mods repeat 10m when have efficiency-module >= 6 do game --file lua/mods.lua item=efficiency-module of=electric-furnace,electric-mining-drill
+[ game --file lua/shippierce.lua step=3
+  game --file lua/ask.lua hub=ship
+  game --file platform.lua go name=ship to=vulcanus
+  at +8m
+  game --file lua/shipwatch.lua x=1
+  request @-96,-246 cargo-landing-pad carbon=1000 processing-unit=150 low-density-structure=100 rocket-fuel=100 on vulcanus
+  game --file spider.lua launch x=-88 y=-252 platform=ship surface=vulcanus
+  at +40s
+  at +40s
+  game --file lua/ask.lua hub=ship from=vulcanus least=100 metallurgic-science-pack=1000
+  at +2m
+  game --file lua/vst.lua surface=vulcanus
+  game --file lua/shipwatch.lua x=1
+  at +3m
+  game --file lua/vst.lua surface=vulcanus
+  game --file lua/shipwatch.lua x=1
+  at +3m
+  game --file lua/vst.lua surface=vulcanus
+  game --file lua/hub.lua surface=platform-2
+  save s36v
+]
+end +700m
