@@ -90,7 +90,7 @@ def works(h):
     P["ox"] = made(h, "chemical-plant", -9, -4, "advanced-thruster-oxidizer", [(P3, 3)]); h.hand(-8, -1, N, ("iron-ore", "calcite"), name="bulk-inserter")
     P["fu"] = made(h, "chemical-plant", -9, 2, "advanced-thruster-fuel", [(P3, 3)]); h.hand(-8, 1, S, ("carbon", "calcite"), name="bulk-inserter")
     for y, a in ((-3, "iron-ore"), (3, "carbon")): h.hand(-5, y, W, (a, "calcite"), name="long-handed-inserter")      # both also straight from the store
-    h.put("cargo-bay", -6, -8); h.put("cargo-bay", -10, -9)
+    h.put("cargo-bay", -6, -8); h.put("cargo-bay", -10, -10)          # bays lie on a grid of two
     # ---- water, coal, explosives (east). Seven beacons round the explosives plant; it gives south, onto a belt that swaps lanes at y 7
     P["ice"] = made(h, "chemical-plant", 2, -8, "ice-melting", [(P3, 3)]); h.hand(3, -5, N, "ice"); beacon(h, 6, -7); beacon(h, 9, -7); beacon(h, 12, -7)
     P["exp"] = made(h, "cryogenic-plant", 5, -4, "explosives", [(P3, 8)], E); h.hand(4, -1, E, "sulfur")
@@ -151,7 +151,7 @@ def build(n, y0, order):
     for f in ("fuel", "ox"):                             # the chemical plants' side of the pumps is a net of its own
         for q in P["fu" if f == "fuel" else "ox"][f]: h.port[q] = f + "0"
     lines(h, P, y0, n, order); h.put("substation", 0, 10); h.power(); h.bridge(); return h
-def ship(n=9, y0=41, tries=60):
+def ship(n=9, y0=41, tries=30):
     """the lightest of many orders of laying the pipes; the order found is kept beside the script"""
     import random; memo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "order.txt"); R = random.Random(1)
     if os.path.exists(memo):
