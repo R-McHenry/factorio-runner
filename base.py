@@ -498,3 +498,11 @@ def flare():
     w.put('chemical-plant',24,-50,N,recipe='solid-fuel-from-petroleum-gas'); w.fport(24,-51,'gas'); w.fport(26,-51,'nof'); w.pipe([(20,-46),(24,-51)],'gas'); w.ins(25,-47,S); w.put('iron-chest',25,-46); w.strict=False
 S19=[lambda:(flare(),w.poles(SP))]
 PRE.insert(PRE.index(S17),S19)
+def coal2():
+    """the first coal line on to the drills that still have coal, and four more"""
+    w.begin('coal2'); w.take(44,58); w.b(56,58,W,14)
+    for x in (50,53):
+        for s,y in ((0,55),(1,59)):
+            if all(w.free(c) for c in w.tiles('electric-mining-drill',x,y)): w.put('electric-mining-drill',x,y,S if s==0 else N)
+S20=[lambda:(coal2(),w.poles(SP))]
+PRE.insert(PRE.index(S17),S20)
