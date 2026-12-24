@@ -12,7 +12,7 @@ have = " and ".join(f"have {k} >= {v}" for k, v in CARGO.items() if k != "constr
 LAND = (144, 62); LX = f"x={LAND[0]} y={LAND[1]}"
 goods = {**{k: v for k, v in CARGO.items() if k != "construction-robot"}, "carbon": 150}
 plan = ["# Stage 7 (written by make_voyage.py): loading the raft, the spider's ride, the landing on Vulcanus and its rocks.", "from sails_up",
- "[ decon -52,32,-35,38", "  decon -52,39,-32,41", "  at +90s", "  paste out/iron4.fkp @0,0 ghosts", "  paste out/iron4_poles.fkp @0,0 ghosts", "]",
+ "[ decon -52,32,-35,38", "  decon -52,39,-32,41", "  decon -51,-35,-49,-32", "  at +90s", "  paste out/iron4.fkp @0,0 ghosts", "  paste out/iron4_poles.fkp @0,0 ghosts", "]",
  "request @26,13 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 pipe=40 stone-brick=20 steel-chest=5 advanced-circuit=5 assembling-machine-1=4",
  "[ request @%d,%d requester-chest %s" % (*HUBS[6], asked(A6b)), hands6("h6rc", "refined-concrete", 40, "W"), "  recipe @-37,-21 assembling-machine-2 refined-concrete", "  when made refined-concrete >= 40",
  "  recipe @-34,-24 assembling-machine-2 lubricant-barrel", hands6("h6lb", "lubricant-barrel", 2, "N"), "  when made lubricant-barrel >= 2", "  recipe @-34,-24 assembling-machine-2 electric-engine-unit", hands6("h6ee", "electric-engine-unit", 260, "N"), "]",

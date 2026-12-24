@@ -2,6 +2,7 @@
 from sails_up
 [ decon -52,32,-35,38
   decon -52,39,-32,41
+  decon -51,-35,-49,-32
   at +90s
   paste out/iron4.fkp @0,0 ghosts
   paste out/iron4_poles.fkp @0,0 ghosts
