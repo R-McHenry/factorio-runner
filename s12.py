@@ -109,7 +109,7 @@ if __name__=="__main__":
         ("repair-pack",100,{}),("gun-turret",50,{}),("firearm-magazine",2000,{}),("assembling-machine-1",3,{}),("assembling-machine-2",3,{})))
     plan("s12",'''# Stage 12: the landing on Gleba.
 from s11
-on fort0 repeat 10m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
+on fort0 repeat 10m when have firearm-magazine >= 20 do game --file lua/fort2.lua n=80 low=15
 on keep repeat 10m when alert no-research do research {{KEEP}}
 on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on west repeat 2h when free firearm-magazine >= 300 do carry firearm-magazine 200 in @-105,139 --name steel-chest

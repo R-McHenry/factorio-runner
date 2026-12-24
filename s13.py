@@ -31,7 +31,7 @@ if __name__=="__main__":
     QN=" ".join(f"{n}@{q}=400:20" for q in ("uncommon","rare","epic") for n in ("electronic-circuit","advanced-circuit","processing-unit","steel-plate","iron-plate","copper-plate","low-density-structure","battery","plastic-bar","holmium-ore"))
     plan("s13",'''# Stage 13: packs from Gleba, epic quality, better modules.
 from s12
-on fort0 repeat 10m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
+on fort0 repeat 10m when have firearm-magazine >= 20 do game --file lua/fort2.lua n=80 low=15
 on arm repeat 10m when have firearm-magazine >= 20 do game --file lua/arm.lua on=gleba n=10 low=5
 on keep repeat 10m when alert no-research do research {{KEEP}}
 on auto repeat 30m do game --file lua/autosilo.lua

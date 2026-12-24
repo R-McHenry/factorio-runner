@@ -11,3 +11,6 @@
 - A layout file used by two plan lines with different contents: the later write wins, and a play resumed from a checkpoint keeps the ghosts of the old file. New name for a changed layout.
 - Plan conditions (`stands`, `made`, `have` ...) see the home surface only, with no way to name another; a plan for a landing waits by time, or by a
   spidertron renamed by a script (`arrived LABEL` is the one condition that looks everywhere; see lua/flag.lua).
+- Changing a file that a plan's `on` line runs (`lua/fort.lua`) makes the whole plan start again from its `from` save, hours of game back, without a word. A new file name in a later block keeps the checkpoint.
+- `platform.lua create` says the silo launches the starter pack from what the network holds. It does so only once the silo's `use_transitional_requests` switch is on; no plan line sets it (worked round with `lua/autosilo.lua`).
+- Builders fly straight. A chain of roboports round a nest does not keep them off it: a job at the far end sends them over the worms. Only separate networks help (two depots with belts now).

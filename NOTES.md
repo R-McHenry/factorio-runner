@@ -28,7 +28,8 @@ No quality item has been made in the real run yet. Quality modules are researche
   uncommon and rare goods, a few epic, one legendary processing unit.
 - Fulgora landing (`bland.plan`): the drop, the camp, the robots, the scrap works, all built from the ship's cargo.
 - Gleba landing (`gland.plan`: real nests, real robots, the hold given free): the camp stands, the nest is taken, the technologies up to the agricultural pack are learnt, six chambers stand.
-  No agricultural pack has come out of the whole landing yet: the last try lost two big poles on the north line, so the yumako tower had no power. Spares and four turrets were added; being tried again.
+  With spares for two big poles that attackers took, four more turrets, and no more than six chambers (more eat the eggs the breeder needs):
+  **1,072 agricultural packs** in the 40 minutes after the landing was done, eggs breeding.
 - Gleba works (`gleba.py`), 40 minutes on the bench: 720 agricultural packs. It needs: whole plots of soil (3x3 of the right tile, not just its centre), jelly and mash
   burnt in the boilers so that every fruit is processed for its seeds, the breeder's eggs led back to its own chest first, and the egg machines laid only when bioflux flows.
 
@@ -38,6 +39,12 @@ No quality item has been made in the real run yet. Quality modules are researche
 - Turrets set ever nearer to the nests: small worms reach further (25) than gun turrets (18) and killed all forty construction robots.
 - Now: ten forts (iron chest, four hands, four turrets) out of the worms' reach, chests filled before the mine runs. It has held for eight game hours: at least 748 killed, one turret lost.
 - Builders flying home to west died over the nests (40, then 80). So the port that joined the two networks was taken out; a belt carries rounds, turrets and robots to a depot there.
+
+## Holding home (24 to 26 h, several tries)
+- 60 home turrets were not enough: waves came from nests at (120,0) and (240,-120), and at (-80,80).
+- Turrets with ten magazines are empty after eight seconds of fire. They fell with full health research because rounds ran out, not for want of damage.
+- Now: 124 home turrets on every side, filled to 30 magazines (`lua/fort2.lua`), one machine that only makes rounds (some 2,000 an hour), and the east mine cut
+  off as a network of its own, with its own builders, fed by a depot belt. Home's builders had flown past the nests to the mine and died, 95 of them in half an hour.
 
 ## A decision to know about
 Some technologies on Fulgora and Gleba are learnt by a player's own hands taking a thing down. This run has no player character, and robots taking it down
