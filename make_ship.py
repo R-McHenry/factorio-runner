@@ -134,6 +134,9 @@ HELD = dict(decider_conditions={"conditions": [{"first_signal": EACH, "comparato
 TIMES = dict(arithmetic_conditions={"first_signal": EACH, "second_signal": EACH, "operation": "*", "output_signal": EACH, "first_signal_networks": RED, "second_signal_networks": GREEN})
 
 
+FAST = {"gear", "cable", "ec", "u1", "u2", "cm1", "cm2", "cm3"}
+
+
 class Spine:
     """one ring with its return belt; top is the ring's far row, in north coordinates"""
 
@@ -147,8 +150,8 @@ class Spine:
                 k += 1; self.add(f"{tag}ring{k}", b, x, y, d)
         ug = b.replace("transport", "underground")
         run([(1, y, S) for y in range(top, -8)] + [(1, -8, E), (2, -8, E), (3, -8, E), (4, -8, S), (4, -7, S), (4, -6, W), (3, -6, W), (2, -6, N), (2, -7, W)])
-        self.add(f"{tag}ringu1", ug, 1, -7, W, ug="in"); self.add(f"{tag}ringu2", ug, -1, -7, W, ug="out")
-        run([(-2, -7, S), (-2, -6, W), (-3, -6, W), (-4, -6, N), (-4, -7, N), (-4, -8, E), (-3, -8, E), (-2, -8, E)])
+        self.add(f"{tag}ringu1", ug, 1, -7, W, ug="in"); self.add(f"{tag}ringu2", ug, -2, -7, W, ug="out")
+        run([(-3, -7, W), (-4, -7, S), (-4, -6, E), (-3, -6, E), (-2, -6, E), (-1, -6, N), (-1, -7, N)])      # the west hands lay on one lane, the east hands on the other
         run([(-1, y, N) for y in range(-8, top, -1)] + [(-1, top, E), (0, top, E)])
         self.readbelt = f"{tag}ringread"
         n, x, y, d, kv = sh.e.pop(self.key_at(3, -6)); sh.e[self.readbelt] = (n, x, y, d, dict(circuit_read_hand_contents=True, circuit_contents_read_mode=2)); sh.cell[x, y] = self.readbelt
@@ -176,9 +179,9 @@ class Spine:
     def pole(self, x, y):
         k = self.add(f"{self.t}pole{x}_{y}".replace("-", "m"), POLE, x, y); self.poles.append(k); return k
 
-    def cell(self, side, c, key, entity, limit=None, d=N, pole=True, inp=True, out=True, infilter=None, outfilter=None, gated=True, hand="inserter", mx=None, in2=False, extra=None, **kv):
+    def cell(self, side, c, key, entity, limit=None, d=N, pole=True, inp=True, out=True, infilter=None, outfilter=None, gated=True, hand=None, mx=None, in2=False, extra=None, **kv):
         """a machine beside the spine: side W or E, c its middle row; limit (item, n): it works while the hub holds fewer"""
-        s = -1 if side == W else 1; hx = 2 * s; mx = mx if mx is not None else 4 * s
+        hand = hand or ("fast-inserter" if key in FAST else "inserter"); s = -1 if side == W else 1; hx = 2 * s; mx = mx if mx is not None else 4 * s
         lim = dict(cond(limit[0], "<", limit[1])) if limit else {}
         k = self.add(key, entity, mx, c, d, **{**lim, **kv, **(extra or {})})
         toring = W if side == E else E; toside = E if side == E else W
@@ -189,8 +192,8 @@ class Spine:
         if limit: self.hubnet.append(k)
         return k
 
-NBILL = {"iron-plate": 70, "copper-plate": 50, "steel-plate": 16, "iron-gear-wheel": 16, "copper-cable": 24, "electronic-circuit": 24, "advanced-circuit": 8, "pipe": 8, "iron-stick": 6, "plastic-bar": 8, "coal": 16, "sulfur": 10,
-         "carbon": 20, "ice": 16, "calcite": 4, "stone-brick": 5, "stone": 3, "battery": 4, "processing-unit": 6, "engine-unit": 4, "electric-engine-unit": 4, "low-density-structure": 6, "inserter": 4, "transport-belt": 4,
+NBILL = {"iron-plate": 160, "copper-plate": 80, "steel-plate": 20, "iron-gear-wheel": 40, "copper-cable": 40, "electronic-circuit": 40, "advanced-circuit": 8, "pipe": 8, "iron-stick": 6, "plastic-bar": 8, "coal": 16, "sulfur": 10,
+         "carbon": 20, "ice": 16, "calcite": 4, "stone-brick": 5, "stone": 3, "battery": 4, "processing-unit": 6, "engine-unit": 4, "electric-engine-unit": 4, "low-density-structure": 6, "inserter": 14, "transport-belt": 14,
          "automation-science-pack": 8, "logistic-science-pack": 8, "chemical-science-pack": 8, "space-science-pack": 8, "production-science-pack": 8, "utility-science-pack": 8, "military-science-pack": 8}
 MORE = {"assembling-machine-1": 1, "electric-furnace": 1, "productivity-module": 2, "rail": 12, "flying-robot-frame": 1, "stone-wall": 2, "grenade": 1, "firearm-magazine": 4, "piercing-rounds-magazine": 1, "fast-inserter": 1}
 SBILL = {"iron-ore": 90, "copper-ore": 45, "iron-plate": 60}
@@ -208,7 +211,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     B = Spine(s, "S", -41, SBILL, rhand="bulk-inserter", south=True)
     def furnace(key, side, c, recipe):
         src = {"iron-plate": "iron-ore", "copper-plate": "copper-ore", "steel-plate": "iron-plate"}[recipe]
-        B.cell(side, c, key, "electric-furnace", (recipe, {"iron-plate": 800, "copper-plate": 600, "steel-plate": 400}[recipe]), infilter=[src])
+        B.cell(side, c, key, "electric-furnace", (recipe, {"iron-plate": 600, "copper-plate": 400, "steel-plate": 300}[recipe]), infilter=[src])
     def crusher(key, side, c, recipe, lim, outs):
         chunk = recipe.replace("advanced-", "").replace("-crushing", "-chunk")
         k = B.cell(side, c, key, "crusher", lim, mx=-3 if side == W else 4, pole=False, infilter=[chunk], outfilter=outs, recipe=recipe)
@@ -220,13 +223,13 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
             furnace(f"fw{i}", W, c, ["iron-plate", None, "iron-plate", None, "copper-plate", None, "iron-plate", None, "steel-plate"][i])
             furnace(f"fe{i}", E, c, ["iron-plate", None, "copper-plate", None, "steel-plate", None, "iron-plate", None, "steel-plate"][i])
     M, C, O = ["iron-ore", "copper-ore"], ["carbon", "sulfur"], ["ice", "calcite"]
-    crusher("cm1", W, Y[1], "advanced-metallic-asteroid-crushing", ("copper-ore", 300), M)
-    crusher("cm2", E, Y[1], "advanced-metallic-asteroid-crushing", ("copper-ore", 300), M)
-    crusher("cc1", W, Y[3], "carbonic-asteroid-crushing", ("carbon", 400), C)
+    crusher("cm1", W, Y[1], "advanced-metallic-asteroid-crushing", ("copper-plate", 250), M)
+    crusher("cm2", E, Y[1], "advanced-metallic-asteroid-crushing", ("copper-plate", 250), M)
+    crusher("cc1", W, Y[3], "carbonic-asteroid-crushing", ("carbon", 700), C)
     crusher("cc2", E, Y[3], "advanced-carbonic-asteroid-crushing", ("sulfur", 200), C)
-    crusher("co1", W, Y[5], "oxide-asteroid-crushing", ("ice", 400), O)
+    crusher("co1", W, Y[5], "oxide-asteroid-crushing", ("ice", 500), O)
     crusher("co2", E, Y[5], "advanced-oxide-asteroid-crushing", ("calcite", 100), O)
-    crusher("cm3", W, Y[7], "metallic-asteroid-crushing", ("iron-ore", 300), M)
+    crusher("cm3", W, Y[7], "metallic-asteroid-crushing", ("iron-ore", 200), M)
     # chunk feeders along both edges, joining the ring by its far end
     rows = [-14, -24, -34][:collectors // 2]
     for side, x0 in ((W, -1), (E, 1)):
@@ -238,7 +241,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
             if x == 3 * x0: rd = f"feed{side}{n}"; setattr(B, "rd" + side, rd)
             n += 1
         for i, y in enumerate(rows):
-            B.add(f"col{side}{i}", "asteroid-collector", 18 * x0, y, side)
+            B.add(f"col{side}{i}", "asteroid-collector", 18 * x0, y, side, circuit_set_filters=True)
             B.add(f"hand{side}{i}", "inserter", 16 * x0, y, W if side == W else E, use_filters=True, circuit_set_filters=True)
             B.pole(16 * x0, y - 1)
         for g in range(4):
@@ -250,7 +253,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     far = B.key_at(-1, -39); n, x, y, d, kv = s.e.pop(far); s.e["Sfar"] = (n, x, y, d, dict(circuit_read_hand_contents=True, circuit_contents_read_mode=2)); s.cell[x, y] = "Sfar"
     K = B.add("chunkK", "constant-combinator", -5, -40, N, **const(CHUNK)); D = B.add("chunkD", "decider-combinator", -4, -40, N, **WANT)
     s.net("red", [K, D + ".in"]); s.net("green", [D + ".in", "Sfar", B.rdW, B.rdE])
-    s.net("red", [D + ".out"] + B.poles_near(-4, -40) + [f"hand{q}{i}" for q in (W, E) for i in range(len(rows))])
+    s.net("red", [D + ".out"] + B.poles_near(-4, -40) + [f"{h}{q}{i}" for q in (W, E) for i in range(len(rows)) for h in ("hand", "col")])
     # ---- north: assembly and fluids
     A = Spine(s, "N", -61, {**NBILL, **(MORE if more else {})})
     def asm(key, side, c, recipe, lim, item=None, entity=None, **kw):
@@ -284,7 +287,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
             A.pole(6, c + 1)
             if not early: A.pole(10, c + 1)
     # fluids: the pipes as routed, the machines gated
-    chem = {"w1": (-11, None, False), "w2": (-20, None, False), "c1": (-14, ("coal", 300), True), "c2": (-17, ("coal", 300), True), "s1": (-24, None, False), "r1": (-31, None, False), "pu": (-37, ("processing-unit", 100), True),
+    chem = {"w1": (-11, None, False), "w2": (-20, None, False), "c1": (-14, ("coal", 200), True), "c2": (-17, ("coal", 200), True), "s1": (-24, None, False), "r1": (-31, None, False), "pu": (-37, ("processing-unit", 100), True),
             "b1": (-40, ("battery", 100), True), "p1": (-43, ("plastic-bar", 300), True), "ee": (-46, ("electric-engine-unit", 50), True)}
     if not early:
         for l in open(H + "/out/fluids.fkp"):
