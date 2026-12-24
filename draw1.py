@@ -88,6 +88,11 @@ more = Layer(W, "hubs2")         # the same hands with higher limits, once the a
 for o, d, item, n in ((H1, "W", "stone-furnace", 40), (H2, "S", "assembling-machine-1", 20), (H4, "E", "inserter", 100), (H1, "S", "iron-gear-wheel", 80), (H1, "E", "electronic-circuit", 80)):
     more.put("inserter", *side(o, d, 5), OPP[d], force=True, **below(item, n))
 more.write()
+sp = Layer(W, "m_smallpoles")     # hub 2's bench of red packs makes small poles until the mall stands
+sp.put("requester-chest", *H2, force=True, **want(iron_plate=30, copper_plate=10, iron_gear_wheel=20, electronic_circuit=20, automation_science_pack=6, wood=20, copper_cable=30))
+sp.put("inserter", *side(H2, "E", 1), "W", force=True, **filt("wood", "copper-cable"))
+sp.put("inserter", *side(H2, "E", 5), "W", force=True, **below("small-electric-pole", 120))
+sp.put("assembling-machine-1", *side(H2, "E", 3), force=True, recipe="small-electric-pole"); sp.write()
 # ---- pits: burner drills over furnaces, on ground the mine takes last
 pits = W.layer("pits"); FUEL = []
 def pitpair(x, y):

@@ -170,8 +170,10 @@ def tap(l, lane, x, up=None, belt="transport-belt", side=None, prio=False):
     """a splitter on the east-running bus lane at column x; its spare output leaves on the free row beside the lane, at x+1. -> (x+1, free row).
     What stands of the lane at x is swapped: call before the lane is drawn there, or it is taken over"""
     side = side if side is not None else SPARE[lane]; y = lane + side; an = max(lane, y)
-    for c in ((x, lane),):
-        if c in W.occ: raise SystemExit(f"{l.name}: tap at {c}: {W.occ[c]}")
+    o = W.occ.get((x, lane))
+    if o:                                   # the lane stands: its belt there is swapped for the splitter in place
+        if o[0] != belt or o[3] != "E": raise SystemExit(f"{l.name}: tap at {x},{lane}: {o}")
+        del W.occ[(x, lane)]
     a = {"output_priority": "left" if side < 0 else "right"} if prio else {}
     l.put(UG[belt][1], x, an, "E", **a); return x + 1, y
 # the bus: lane rows, and the free row a tap leaves by

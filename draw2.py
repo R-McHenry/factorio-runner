@@ -41,21 +41,25 @@ s1.path([(a, 57), (61, 57), (61, 44), (63, 44), (63, 43)])
 s1.path([(64 + 2 * NS + 1, 47), (82, 47), (82, 35)])
 s1.cover(); s1.write()
 
+port2 = W.layer("port2"); port2.put("roboport", 104, 20)
+for c in ((78, 22), (86, 22), (94, 22), (101, 21)): port2.put("medium-electric-pole", *c)
+port2.cover() 
+port2.write(); 
 # ---- the mall: two belts, b1 iron | gears at y, b2 circuits | steel at y+1, machines either side at pitch 4
 AM = "assembling-machine-1"
 class Mall:
     """top machines have b1 near and b2 far; bottom ones the other way round"""
     def __init__(self, l, x, y): self.l, self.x, self.y = l, x, y
-    def cell(self, row, k, recipe, limit, near=True, far=False, chest="storage-chest", ask=None, m=AM, out=True, slot=1):
+    def cell(self, row, k, recipe, limit=None, near=True, far=False, chest="storage-chest", ask=None, m=AM, out=True, slot=1):
         l, x = self.l, self.x + 4 * k; t = row == "t"; s = -1 if t else 1; e = self.y if t else self.y + 1     # e: the near belt's row
         din, dout = ("S", "S") if t else ("N", "N")
         l.put(m, x, e + 3 * s, recipe=recipe)
         if near: l.put("inserter", x - 1, e + s, din)
         if far: l.put("long-handed-inserter", x, e + s, din)
         if out:
-            l.put("inserter", x + slot - 1, e + 5 * s, dout, **below(recipe, limit))
+            l.put("inserter", x + slot - 1, e + 5 * s, dout, **(below(recipe, limit) if limit else {}))
             c = (x + slot - 1, e + 6 * s)
-            if c not in W.occ: l.put(chest, *c)
+            if chest and c not in W.occ: l.put(chest, *c)
         if ask:
             l.put("inserter", x + 1, e + 5 * s, OPP[dout]); c = (x + 1, e + 6 * s)
             if c not in W.occ: l.put("requester-chest", *c, **want(**ask))
@@ -63,11 +67,12 @@ class Mall:
         """a hand between machine k and k+1, passing k's product on (or back)"""
         e = self.y if row == "t" else self.y + 1; s = -1 if row == "t" else 1
         self.l.put(kind, self.x + 4 * k + 2, e + 3 * s, "W" if to_right else "E")
-    def poles(self, n):
+    def poles(self, n, kind="medium-electric-pole"):
+        small = kind == "small-electric-pole"      # a small one reaches less: one in every gap, on all four rows
         for k in range(n):
             for e, s in ((self.y, -1), (self.y + 1, 1)):
-                for d in (1, 5):
-                    if (self.x + 4 * k + 2, e + d * s) not in W.occ and k % 2 == 0: self.l.put("medium-electric-pole", self.x + 4 * k + 2, e + d * s)
+                for d in ((1, 5) if s < 0 or small else (5,)):
+                    if (self.x + 4 * k + 2, e + d * s) not in W.occ and (small or k % 2 == 0): self.l.put(kind, self.x + 4 * k + 2, e + d * s)
 m1 = W.layer("mall1"); MX, MY = 94, 8; M = Mall(m1, MX, MY)
 # the head: iron up column 89, three gear machines on it, gears round the top; circuits and steel up 90 and 92
 m1.path([fe[88], (89, 9)]); m1.path([gc[89], (90, 11)], last="E"); 
@@ -91,10 +96,7 @@ M.cell("b", 4, "assembling-machine-2", 40, far=True, chest="passive-provider-che
 M.cell("b", 5, "iron-stick", 0, near=False, far=True, out=False); M.hand("b", 5)
 M.cell("b", 6, "medium-electric-pole", 60, ask=dict(copper_plate=10), chest="passive-provider-chest")
 M.cell("b", 7, "electric-mining-drill", 40, far=True)
-M.poles(8)
-m1.cover()
+M.poles(8, "small-electric-pole")
+m1.cover("small-electric-pole")
 ms = W.layer("mall1s"); ms.path([stl[91], (92, 11)], last="W"); ms.write()
-port2 = W.layer("port2"); port2.put("roboport", 104, 20); port2.cover(); 
-for c in list(W.occ): pass
-port2.write(); m1.write()
-json.dump(1, open(H + "/.ok", "w"))
+m1.write()

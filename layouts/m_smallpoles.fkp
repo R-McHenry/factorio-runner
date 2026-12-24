@@ -1,0 +1,6 @@
+fkp 3 m_smallpoles
+inst b literal origin 0,0 rot 0
+e b/1 requester-chest 26,-11 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":30},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":10},{"index":3,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":20},{"index":4,"name":"electronic-circuit","quality":"normal","comparator":"=","count":20},{"index":5,"name":"automation-science-pack","quality":"normal","comparator":"=","count":6},{"index":6,"name":"wood","quality":"normal","comparator":"=","count":20},{"index":7,"name":"copper-cable","quality":"normal","comparator":"=","count":30}]}]}'
+e b/2 inserter 27,-11 W filters='[{"index":1,"name":"wood","quality":"normal","comparator":"="},{"index":2,"name":"copper-cable","quality":"normal","comparator":"="}]' use_filters=true
+e b/3 inserter 31,-11 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"small-electric-pole"},"comparator":"<","constant":120}'
+e b/4 assembling-machine-1 29,-11 recipe=small-electric-pole
