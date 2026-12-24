@@ -206,4 +206,5 @@ def yellow(bi, bj):
     b.row('utility-science-pack', 8, ['low-density-structure', 'processing-unit', 'flying-robot-frame'], inserter='fast-inserter')
     b.build(['utility-science-pack'])
     X = b.h + 3*14; b.at('fast-inserter', X-1, 28, d=N); b.at('passive-provider-chest', X-1, 29, bar=6)      # the last machine's light structures are the robots' (for the rocket)
+    for k in range(1, 8): b.at('fast-inserter', X-1-4*k, 28, d=N); b.at('passive-provider-chest', X-1-4*k, 29, bar=4)
     return b

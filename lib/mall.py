@@ -4,7 +4,7 @@ from cluster import *; from g import *; import sys, json, time
 CITY = [(178, 54), (190, 54)]      # s38.py: the workshops stand in the city, by the rail-fed stores; the other groups' requester chests went to the forward depots and the yellow block
 around = lambda x, y: [(x+3, y), (x, y-3), (x-3, y), (x, y+3)]
 SHOPS = {c: around(*c) for c in CITY}
-FIXED = {(166, 54): {'iron-plate': 200, 'copper-plate': 60, 'steel-plate': 120, 'iron-gear-wheel': 80, 'pipe': 80, 'engine-unit': 30},
+FIXED = {(166, 54): {'iron-plate': 200, 'copper-plate': 60, 'steel-plate': 120, 'iron-gear-wheel': 80, 'pipe': 80},
          (202, 54): {'firearm-magazine': 80, 'copper-plate': 200, 'steel-plate': 60, 'iron-plate': 100}}   # the second is the magazine works; what the machines that never change need
 RUN = {(169, 54): ('engine-unit', 300), (166, 51): ('iron-gear-wheel', 2500), (163, 54): ('copper-cable', 1500), (166, 57): ('flamethrower-turret', 80)}
 RUN.update({(202, 57): ('firearm-magazine', 1500), (205, 54): ('piercing-rounds-magazine', 6000), (202, 51): ('piercing-rounds-magazine', 6000), (199, 54): ('piercing-rounds-magazine', 6000)})
