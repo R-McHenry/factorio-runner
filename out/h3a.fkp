@@ -5,3 +5,4 @@ e a2 inserter 40,5
 e a3 assembling-machine-1 40,7 recipe=inserter
 e a4 inserter 38,7 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":26,"first_signal":{"name":"inserter","type":"item"}}'
 e a5 passive-provider-chest 37,7
+e a6 medium-electric-pole 33,9

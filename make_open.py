@@ -48,7 +48,7 @@ ASK2 = dict(iron_plate=80, iron_gear_wheel=60, copper_plate=30, electronic_circu
 hub("h2a", H2, ASK2, ["op_frame", "kit"], W=("assembling-machine-1", 2))
 for n, s, r, k in (("h2b", "N", "electric-mining-drill", 8), ("h2c", "E", "gun-turret", 2), ("h2d", "S", "firearm-magazine", 60)): side(n, H2, s, r, k)
 ASK3 = dict(iron_plate=80, iron_gear_wheel=20, electronic_circuit=8, inserter=6)
-hub("h3a", H3, ASK3, ["h2a"], S=("inserter", 26))
+hub("h3a", H3, ASK3, ["op_frame", "kit", "port_ne"], S=("inserter", 26))
 side("h3b", H3, "N", "transport-belt", 150, chest="active-provider-chest"); side("h3c", H3, "W", "long-handed-inserter", 18, chest="storage-chest"); side("h3d", H3, "E", "transport-belt", 100)
 H4 = (22, -6)
 fac.STANDING.remove("h2c")
@@ -67,3 +67,4 @@ fac.STANDING.remove("h1_red"); side("h1_guns", H1, "S", "gun-turret", 14, fast=T
 
 side("h1_am", H1, "S", "assembling-machine-1", 4, fast=True)
 side("h1_mags", H1, "S", "firearm-magazine", 60, fast=True)
+side("h1_furn", H1, "W", "stone-furnace", 40, fast=True); side("h1_ins", H1, "W", "inserter", 40, fast=True)

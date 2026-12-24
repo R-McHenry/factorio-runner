@@ -94,6 +94,11 @@ paste out/op_frame.fkp @0,0 ghosts
   when have electric-mining-drill >= 4 and have transport-belt >= 63
   paste out/coal_line.fkp @0,0 ghosts
   game --file lua/poles.lua
+  paste out/port_ne.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  when have electric-mining-drill >= 2
+  paste out/stone1.fkp @0,0 ghosts
+  game --file lua/poles.lua
   when have assembling-machine-1 >= 3
   decon 2,8,3,8                          # two of the kit's six chests: every chest of the ten in stock is spoken for
   paste out/h3a.fkp @0,0 ghosts
@@ -101,6 +106,14 @@ paste out/op_frame.fkp @0,0 ghosts
   paste out/h3c.fkp @0,0 ghosts
   game --file lua/poles.lua
   save coal
+  decon 21,4,21,4                        # the belt's shop makes the circuits now: the cable machine turns to hands, the hub that makes them has none for itself
+  at +4s
+  paste out/h1_ins.fkp @0,0 ghosts
+  when made inserter >= 16 and have stone >= 60
+  request @22,4 requester-chest stone=50 iron-plate=60 iron-gear-wheel=30 copper-cable=60 electronic-circuit=12
+  decon 21,4,21,4
+  at +4s
+  paste out/h1_furn.fkp @0,0 ghosts
   when have long-handed-inserter >= 18 and have inserter >= 18 and have transport-belt >= 130 and have electric-mining-drill >= 6 and have stone-furnace >= 18      # its belt takes the place of the chest the robots empty: all of it or none
   paste out/coalfeed2.fkp @0,0 ghosts
   paste out/cu1.fkp @0,0 ghosts
@@ -156,4 +169,4 @@ on refill repeat 10s when made gun-turret >= 5 do game --file lua/refill.lua min
 on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
 on look repeat 20s when made gun-turret >= 1 do game --file lua/spid.lua
 on mach repeat 60s when made electric-mining-drill >= 1 do game --file lua/mach.lua
-end 50m
+end 45m
