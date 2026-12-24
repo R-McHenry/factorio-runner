@@ -703,3 +703,21 @@ for w in ((112, -124), (150, -165)):
     a, b_ = spot(*w); print("  port", a, b_); q.add("roboport", a, b_); print("   poles", polechain(q, last, (a + 2, b_))); q.pole(a + 2, b_); last = (a + 2, b_)
 q.write()
 battery("battle8", flat(150, -176, 100, (130, -189, 159, -140)))
+site.free(106, -121, 111, -116); q = site.layer("eport0"); q.add("roboport", 109, -118); q.write()        # four panels make room for the port that joins the chain
+site.free(-65, 81, -60, 86); site.free(-38, 52, -33, 57); c = site.layer("coal7"); c.add("big-mining-drill", -62, 84, "E"); c.add("big-mining-drill", -36, 54, "E"); c.belt([(-33, 54), (-33, 57)]); c.write()      # the last two corners of the old field
+q = site.layer("eports2"); last = (152, -165)
+for w in ((192, -208), (229, -246)):
+    a, b_ = spot(*w); print("  port", a, b_); q.add("roboport", a, b_); print("   poles", polechain(q, last, (a + 2, b_))); q.pole(a + 2, b_); last = (a + 2, b_)
+q.write()
+EB = (56, -329, 298, -45)
+m = site.layer("emine")
+for y in (-271, -266, -261, -256): m.add("big-mining-drill", 231, y, "E"); m.add("big-mining-drill", 245, y, "W")
+m.belt([(234, -273), (234, -249), (237, -249)]); m.belt([(242, -273), (242, -249), (239, -249)]); m.belt([(238, -249), (238, -247)])
+for y in (-269, -264, -259, -254): m.pole(228, y); m.pole(248, y)
+m.pole(236, -251); m.pole(244, -251); m.write()
+r = site.layer("eroad"); H = hopway(site, (238, -246), (66, -78), first=1, box=EB); print("  east road", hoproad(r, H), sum(h[0] != "transport-belt" for h in H)); r.write()
+u = site.layer("estation"); u.belt([(66, -77), (66, -66)])      # the end of the east road: coal and calcite into the net
+for x, d, cx, ys in ((65, "E", 64, (-77, -75, -73)), (67, "W", 68, (-77, -75))):
+    for y in ys: u.add("fast-inserter", x, y, d, **filters(["coal"]), **below("coal", 4000)); u.add("passive-provider-chest", cx, y)
+for y in (-71, -69, -67): u.add("fast-inserter", 65, y, "E", **filters(["calcite"]), **below("calcite", 4000)); u.add("passive-provider-chest", 64, y)
+u.pole(65, -74); u.pole(67, -74); u.pole(65, -70); u.write()

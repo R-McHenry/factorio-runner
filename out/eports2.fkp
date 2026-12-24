@@ -1,0 +1,34 @@
+fkp 3 eports2
+e eports21 roboport 196,-210
+e eports22 medium-electric-pole 158,-171
+e eports23 medium-electric-pole 166,-175
+e eports24 medium-electric-pole 174,-179
+e eports25 medium-electric-pole 182,-177
+e eports26 medium-electric-pole 189,-182
+e eports27 medium-electric-pole 193,-190
+e eports28 medium-electric-pole 197,-198
+e eports29 medium-electric-pole 200,-206
+e eports210 medium-electric-pole 198,-210
+e eports211 roboport 229,-246
+e eports212 medium-electric-pole 202,-218
+e eports213 medium-electric-pole 208,-224
+e eports214 medium-electric-pole 214,-230
+e eports215 medium-electric-pole 220,-236
+e eports216 medium-electric-pole 226,-242
+e eports217 medium-electric-pole 231,-246
+e eports15 medium-electric-pole 152,-165
+w 0 copper eports210 eports29
+w 0 copper eports217 eports216
+w 0 copper eports25 eports24
+w 0 copper eports22 eports15
+w 0 copper eports213 eports212
+w 0 copper eports214 eports213
+w 0 copper eports215 eports214
+w 0 copper eports216 eports215
+w 0 copper eports29 eports28
+w 0 copper eports26 eports25
+w 0 copper eports23 eports22
+w 0 copper eports24 eports23
+w 0 copper eports27 eports26
+w 0 copper eports28 eports27
+w 0 copper eports212 eports210
