@@ -5,5 +5,5 @@ g.say(g.queue(),g.robots())
 START=tuple(map(int,sys.argv[2].split(","))) if len(sys.argv)>2 else (268,-2)
 D=[(242,-16),(243,-16),(244,-16),(245,-16)]
 g.lua("for _,e in pairs(s.find_entities_filtered{area={{255,-40},{320,10}},ghost_name='gun-turret',force=f}) do e.destroy() end")
-raid(g,(235,-90,320,0),START,idle=st,shop=shop,n=28,stock=60,depot=D)
+raid(g,(235,-90,320,0),START,idle=st,shop=shop,n=24,stock=30,depot=D)
 g.say('raid over','lost',losses(g)); g.save('b18')
