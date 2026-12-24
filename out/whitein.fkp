@@ -1,0 +1,4 @@
+fkp 3 flat
+cover w
+e +w/d_whitein_0 requester-chest 33,-30 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"space-science-pack","quality":"normal","comparator":"=","count":100}]}]}'
+e +w/d_whitein_1 inserter 32,-30 E

@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/j7W_asteroid_collector_0 fast-inserter -51,-36 E
+e +w/j7W_asteroid_collector_1 assembling-machine-2 -53,-36 recipe=asteroid-collector
+e +w/j7W_asteroid_collector_2 inserter -53,-38 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"asteroid-collector"},"comparator":"<","constant":4}'

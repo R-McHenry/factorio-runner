@@ -50,3 +50,18 @@ local s, n = game.surfaces[ARGS.kv.surface], 0
 for _, c in ipairs{{{tiles}}} do if s.get_tile(c[1], c[2]).name == "empty-space" then s.create_entity{{name = "tile-ghost", inner_name = "space-platform-foundation", position = {{c[1] + 0.5, c[2] + 0.5}}, force = "player"}} n = n + 1 end end
 rcon.print(n .. " floor ghosts")
 """)
+# ---- raft.plan
+from make_rocket import works, P, A7
+dn = Draw("d_"); dn.put("pad", "cargo-landing-pad", 40, -38, attrs="request_filters=" + js({"sections": [{"index": 1, "filters": [{"index": 1, "name": "space-science-pack", "quality": "normal", "comparator": "=", "count": 1000}]}]}))
+dn.put("whitein", "requester-chest", 33, -30, attrs=asks_attr({"space-science-pack": 100})); dn.put("whitein", "inserter", 32, -30, "E")
+W2 = finish("raft", drop(world("rocket"), rect(-8, 26, -6, 28) & {(-7, 27)}), dn.layout(), {"pad": lambda k: k.startswith("d_pad"), "whitein": lambda k: k.startswith("d_white")}, keep=hubs_ground())
+plan = ["# Stage 5 (written by make_raft.py): the raft over Nauvis, white packs down to the labs.", "from pack_made",
+ "on study repeat 1m when alert no-research do research mining-productivity-1 research-speed-2 worker-robots-speed-2 worker-robots-storage-1 mining-productivity-2",
+ "on white repeat 1m when alert no-research and research space-science-pack do research logistic-system space-platform-thruster planet-discovery-vulcanus",
+ "[ paste out/raft_poles.fkp @0,0 ghosts", "  paste out/pad.fkp @0,0 ghosts",
+ "  decon -7,27,-7,27      # hub 3 has done its work: its requester hands the labs their white packs", "  at +1m", "  paste out/whitein.fkp @0,0 ghosts",
+ "  game --file platform.lua create name=raft", "  when used space-platform-starter-pack >= 1", "  at +2m", "  save raft_begun",
+ "  game --file out/raft_floor.lua surface=platform-1", "]",
+ "[ when used space-platform-starter-pack >= 1"] + works.job("asteroid-collector", 4, {"processing-unit": 20, "electric-engine-unit": 32, "low-density-structure": 60}) + \
+ works.job("crusher", 3, {"electric-engine-unit": 30, "low-density-structure": 60}) + works.job("solar-panel", 13, {"electronic-circuit": 90}) + works.job("electric-furnace", 1, {"advanced-circuit": 5, "stone-brick": 10}) + ["  save raft_parts", "]", "end 3000m", ""]
+open(os.path.join(HERE, "raft.plan"), "w").write("\n".join(plan))
