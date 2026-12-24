@@ -1,0 +1,2 @@
+fkp 3 mk_medium-electric-pole_10
+e mk_medium-electric-pole_10/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"medium-electric-pole","type":"item"}}'

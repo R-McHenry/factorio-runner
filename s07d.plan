@@ -1,0 +1,25 @@
+# Stage 7d: a thicker guard and a rest.
+from s07c
+on keep repeat 1m when alert no-research do research physical-projectile-damage-2 weapon-shooting-speed-2 military-2 worker-robots-speed-2 rocket-silo electric-energy-accumulators solar-energy modules quality-module efficiency-module stone-wall research-speed-1 research-speed-2 advanced-material-processing-2
+on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
+on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
+on arm repeat 1m when free firearm-magazine >= 1 do game --file lua/arm.lua n=20 low=10
+[
+  request @18,28 requester-chest copper-plate=40 iron-plate=80 iron-gear-wheel=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 gun-turret
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_gun-turret_26.fkp @0,0 ghosts
+  when have gun-turret >= 26
+  g: paste out/guard2.fkp @0,0 ghosts force
+  when built g
+  at +30m
+  game --file lua/net.lua
+  save s07d
+  stop
+]
+end +600m

@@ -22,7 +22,7 @@ if __name__=="__main__":
     for p in ((0,-5),(4,-4),(-5,-4),(4,4),(-1,4),(-5,4),(4,1),(-5,1)): s.pole(*p)
     s.save()
     plan("s08",'''# Stage 8: the silo, the first platform and white packs.
-from s07c
+from s07d
 on keep repeat 1m when alert no-research do research worker-robots-speed-2 rocket-silo electric-energy-accumulators solar-energy modules quality-module research-speed-1 research-speed-2 advanced-material-processing-2
 on arm repeat 10m when have firearm-magazine >= 20 do game --file lua/arm.lua n=10
 on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
