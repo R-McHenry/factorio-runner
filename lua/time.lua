@@ -1,0 +1,2 @@
+-- entities that cost time: counts by surface; asteroid platforms
+for _,s in pairs(game.surfaces) do rcon.print(s.name..' active '..#s.find_entities_filtered{type={'inserter','assembling-machine','furnace','mining-drill'}}..' units '..#s.find_entities_filtered{type='unit'}..' belts '..#s.find_entities_filtered{type='transport-belt'}..' pumps '..#s.find_entities_filtered{type={'pipe','pipe-to-ground'}}..' chunks '..(function() local n=0 for _ in s.get_chunks() do n=n+1 end return n end)()) end rcon.print('speed '..game.speed)

@@ -1,0 +1,5 @@
+-- what stands round a point and what it does: ARGS surface X Y R
+local w=ARGS.words local s=game.surfaces[w[1]] local st={} for k,v in pairs(defines.entity_status) do st[v]=k end
+for _,e in pairs(s.find_entities_filtered{position={tonumber(w[2]),tonumber(w[3])},radius=tonumber(w[4]),type={'inserter','container','logistic-container','assembling-machine','entity-ghost','electric-pole'}}) do local t='' 
+ if e.type=='inserter' then local c=e.get_control_behavior() t=(c and (tostring(c.connect_to_logistic_network)..serpent.line(c.logistic_condition)) or '')..' hand '..(e.held_stack.valid_for_read and e.held_stack.name or '-') elseif e.type:find('container') then t=serpent.line(e.get_inventory(1).get_contents()) elseif e.type=='assembling-machine' then t=(e.get_recipe() and e.get_recipe().name or '')..serpent.line(e.get_output_inventory().get_contents()) elseif e.type=='entity-ghost' then t=e.ghost_name end
+ rcon.print(e.name..' '..e.position.x..','..e.position.y..' '..(e.status and st[e.status] or '')..' '..t) end

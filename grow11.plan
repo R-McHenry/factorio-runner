@@ -27,7 +27,7 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   carry steel-chest 24 in @20,45 --name iron-chest
   carry electronic-circuit 72 in @20,46 --name iron-chest
   carry advanced-circuit 24 in @14,47 --name iron-chest
-  when made logistic-robot >= 12          # carriers first: everything else waits on them
+  when made passive-provider-chest >= 64          # ports first: -37,114 covers the west half of the first yard, where frames, robots, grenades and rounds are made
   recipe @17,46 assembling-machine-2 roboport
   carry steel-plate 360 in @14,45 --name iron-chest
   carry iron-gear-wheel 360 in @14,46 --name iron-chest

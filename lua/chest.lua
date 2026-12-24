@@ -1,0 +1,6 @@
+-- one request chest: its network, what is on the way to it, what the net could give. ARGS X Y
+local s=game.surfaces.nauvis local c=s.find_entities_filtered{name='requester-chest',position={tonumber(ARGS.words[1]),tonumber(ARGS.words[2])},radius=1}[1] if not c then rcon.print('no chest') return end
+local p=c.get_requester_point() rcon.print('enabled '..tostring(p.enabled)..' way '..serpent.line(p.targeted_items_deliver)..' filters '..serpent.line(p.filters))
+local n=c.logistic_network rcon.print('net '..(n and (#n.cells..' id '..n.network_id) or 'none')) 
+for _,x in pairs(n and n.cells or {}) do local o=x.owner rcon.print(o.name..' '..o.position.x..','..o.position.y..' carriers in '..x.stationed_logistic_robot_count..' charging '..x.charging_robot_count..' queue '..x.to_charge_robot_count..' energy '..math.floor(o.energy/1e6)) end
+if n then for _,k in pairs{'steel-plate','battery','electronic-circuit','coal'} do rcon.print(k..' '..n.get_item_count(k)) end local d={} for _,r in pairs(n.logistic_robots) do local q=r.robot_order_queue[1] local k=q and (tostring(q.type)..' '..(q.target_item and (q.target_item.name.name or tostring(q.target_item.name)) or '')..' '..(q.target and q.target.name..math.floor(q.target.position.x)..','..math.floor(q.target.position.y) or '')) or 'none' d[k]=(d[k] or 0)+1 end for k,v in pairs(d) do rcon.print(v..'x '..k) end end

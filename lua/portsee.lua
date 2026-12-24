@@ -1,0 +1,4 @@
+-- every roboport on Nauvis, built or ghost, with its robots, its net and its power
+local s=game.surfaces.nauvis for _,e in pairs(s.find_entities_filtered{name='roboport'}) do local n=e.logistic_network rcon.print(e.position.x..','..e.position.y..' net '..(n and n.network_id or 'none')..' carriers '..e.logistic_cell.stationed_logistic_robot_count..' builders '..e.logistic_cell.stationed_construction_robot_count..' energy '..math.floor(e.energy/1e6)..' connected '..tostring(e.is_connected_to_electric_network())) end
+for _,e in pairs(s.find_entities_filtered{ghost_name='roboport'}) do rcon.print('ghost '..e.position.x..','..e.position.y) end
+local n=game.forces.player.find_logistic_network_by_position({14,45},s) rcon.print('home net holds roboport '..n.get_item_count('roboport')..' passive '..n.get_item_count('passive-provider-chest'))
