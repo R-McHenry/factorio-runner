@@ -1,0 +1,21 @@
+# bench: the chain from ore of the rocks to the first packs
+from v3
+[
+  game --file spider.lua go -90,-236 unit=vspider
+  game --file spider.lua requests construction-robot=26 trash=yes unit=vspider
+  at +2m
+  carry construction-robot 16 in @-84,-244 --name roboport on vulcanus
+  at +8m
+  paste ../out/v_drill1.fkp @0,0 ghosts on vulcanus
+  game --file ../lua/vst.lua surface=vulcanus
+  at +4m
+  paste ../out/v_drill2.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_f3.fkp @0,0 ghosts on vulcanus
+  at +5m
+  paste ../out/v_f2.fkp @0,0 ghosts on vulcanus
+  at +5m
+  paste ../out/v_f4.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_drill3.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_drill4.fkp @0,0 ghosts on vulcanus
+]
+end +50m

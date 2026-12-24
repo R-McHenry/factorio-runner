@@ -1,0 +1,17 @@
+# bench: the works at the tungsten field
+from v1
+[
+  game --file spider.lua drop platform=ship x=-88 y=-226 spiders=0 cargo-landing-pad=1 roboport=2 solar-panel=43 storage-chest=4 medium-electric-pole=35 offshore-pump=1 pipe=50 construction-robot=20 logistic-robot=30
+  game --file spider.lua go 153,93 -25,-115 -25,-149 -29,-181 -88,-230 unit=vspider
+  at +3m
+  game --file ../lua/spider.lua
+  when arrived vspider
+  game --file spider.lua empty x=-88 y=-226 radius=6 unit=vspider
+  at +1m
+  paste ../out/v_base.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_solar.fkp @0,0 ghosts on vulcanus
+  at +6m
+  game --file ../lua/spider.lua
+  game --file ../lua/vst.lua
+]
+end +16m

@@ -1,0 +1,26 @@
+# bench: robots into the ports, the rest of the kit by the pad, the machines
+from v2
+[
+  carry logistic-robot 30 in @-84,-244 --name roboport on vulcanus
+  at +20s
+  carry construction-robot 15 in @-84,-244 --name roboport on vulcanus
+  at +20s
+  game --file spider.lua go -76,-226 unit=vspider
+  at +3m
+  game --file spider.lua go -92,-222 unit=vspider
+  at +2m
+  game --file ../lua/vst.lua surface=vulcanus
+  request @-96,-246 cargo-landing-pad steel-plate=300 electronic-circuit=200 refined-concrete=120 advanced-circuit=70 electric-engine-unit=70 lubricant-barrel=4 sulfuric-acid-barrel=60 carbon=400 requester-chest=8 passive-provider-chest=14 inserter=30 fast-inserter=4 transport-belt=12 underground-belt=2 assembling-machine-2=6 electric-mining-drill=5 solar-panel=5 medium-electric-pole=12 on vulcanus
+  game --file spider.lua requests construction-robot=10 trash=yes unit=vspider
+  at +1m
+  paste ../out/v_lava.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_melt.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_carbide.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_foundrymaker.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_drillmaker.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_pack.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_f1.fkp @0,0 ghosts on vulcanus
+  at +6m
+  game --file ../lua/vst.lua surface=vulcanus
+]
+end +16m
