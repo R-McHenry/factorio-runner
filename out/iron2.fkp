@@ -1,0 +1,3 @@
+fkp 3 iron2
+e iron21 fast-inserter -50,-37 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e iron22 passive-provider-chest -50,-36

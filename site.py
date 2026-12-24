@@ -618,6 +618,10 @@ bench("red2", {"N": ("automation-science-pack", 500), "E": ("automation-science-
 site.free(-32, 81, -17, 87); c = site.layer("coal5")     # three more straight onto the road, over the richest coal left
 for x in (-30, -25, -20): c.add("big-mining-drill", x, 83, "N")
 c.pole(-27, 86); c.pole(-20, 86); c.write()
+h = site.layer("cable")     # cable for the robots: one small bench made it all, and every red circuit eats four
+for x, d, c in ((-58, "E", -59), (-52, "W", -51)): h.add("fast-inserter", x, -74, d, **below("copper-cable", 4000)); h.add("passive-provider-chest", c, -74)
+h.write()
+h = site.layer("iron2"); h.add("fast-inserter", -50, -37, "N", **below("iron-plate", 2500)); h.add("passive-provider-chest", -50, -36); h.write()     # a second iron foundry gives to the robots too
 # -- 34d: and a second row on the calcite, where it is rich
 c = site.layer("calc3")
 for k in range(7): c.add("electric-mining-drill", 161 + 3 * k, 80, "S"); c.add("electric-mining-drill", 161 + 3 * k, 84, "N")

@@ -1,0 +1,2 @@
+fkp 3 intoport
+e intoport1 inserter -25,4 S filters='[{"comparator":"=","index":1,"name":"logistic-robot","quality":"normal"}]' use_filters=true
