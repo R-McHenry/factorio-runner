@@ -16,6 +16,9 @@ SETS["fast2"] = [("circ", "foundry 20,-56"), ("fnd1", "foundry -24,-46")]
 SETS["fast3"] = [(q, k) for q in ("circ", "circ2") for l, k in every(q, "assembling-machine-2")]
 SETS["fast4"] = [("metal2", "foundry -36,-46")]
 SETS["fast5"] = [("oil3", f"oil-refinery {x},80") for x in (42, 50, 58)] + [("oil3", f"chemical-plant {x},96") for x in (44, 50)]      # over the productivity modules: gas is short, coal lasts
+SETS["fast6"] = [x for q in ("advs3", "advs4") for x in every(q, "assembling-machine-2")]
+SETS["fast7"] = every("prod2", "assembling-machine-2") + every("fr2", "assembling-machine-2")
+SETS["fast8"] = every("blu4", "assembling-machine-2") + every("grn2", "assembling-machine-2")
 for n, L in SETS.items():
     R = []
     for l, k in L:

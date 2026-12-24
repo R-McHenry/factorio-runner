@@ -1,0 +1,9 @@
+fkp 3 fast7
+e prod22 assembling-machine-2 -41,-11 recipe=production-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e prod25 assembling-machine-2 -38,-8 recipe=production-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e prod28 assembling-machine-2 -41,-5 recipe=rail items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e prod211 assembling-machine-2 -44,-8 recipe=productivity-module items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e fr22 assembling-machine-2 -21,30 recipe=flying-robot-frame items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e fr25 assembling-machine-2 -18,33 recipe=flying-robot-frame items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e fr28 assembling-machine-2 -21,36 recipe=electric-furnace items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e fr211 assembling-machine-2 -24,33 recipe=production-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
