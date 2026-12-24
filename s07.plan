@@ -2,6 +2,22 @@
 from s06
 on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo advanced-material-processing-2 research-speed-1 research-speed-2
 [
+  paste out/brick.fkp @0,0 ghosts
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=20
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 long-handed-inserter
+  at +8s
+  paste inserter @18,29 N ghosts
+  paste out/mk_long-handed-inserter.fkp @0,0 ghosts
+  when have long-handed-inserter >= 20
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=20 steel-plate=40 stone-brick=60
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 steel-furnace
+  at +8s
+  paste inserter @18,29 N ghosts
+  paste out/mk_steel-furnace.fkp @0,0 ghosts
+  when have steel-furnace >= 6
+  s: paste out/steel6.fkp @0,0 ghosts force
   request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=20 inserter=20
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 fast-inserter
@@ -9,13 +25,6 @@ on keep repeat 1m when alert no-research do research low-density-structure proce
   paste inserter @18,29 N ghosts
   paste out/mk_fast-inserter.fkp @0,0 ghosts
   when have fast-inserter >= 30
-  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=20
-  decon 18,29,18,29
-  recipe @19,31 assembling-machine-2 long-handed-inserter
-  at +8s
-  paste inserter @18,29 N ghosts
-  paste out/mk_long-handed-inserter.fkp @0,0 ghosts
-  when have long-handed-inserter >= 10
   a: paste out/steam.fkp @0,0 ghosts force
   b: paste out/oil2.fkp @0,0 ghosts force
   g: paste out/gc.fkp @0,0 ghosts force
@@ -23,10 +32,11 @@ on keep repeat 1m when alert no-research do research low-density-structure proce
   paste out/sul.fkp @0,0 ghosts
   recipe @9,-17 oil-refinery advanced-oil-processing
   recipe @17,-17 oil-refinery advanced-oil-processing
-  when built b and built g
+  when built b and built g and built s
   carry iron-plate 200 in @42,-29
   carry sulfur 200 in @42,-28
-  carry stone-brick 100 in @44,-27
+  carry stone-brick 500 in @44,-27
+  carry iron-ore 100 in @45,-27
   when research processing-unit
   x: paste out/x.fkp @0,0 ghosts force
   c: paste out/c1b.fkp @0,0 ghosts force
@@ -34,5 +44,6 @@ on keep repeat 1m when alert no-research do research low-density-structure proce
   save s07a
   when have processing-unit >= 5
   save s07
+  stop
 ]
 end +300m

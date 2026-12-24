@@ -1,0 +1,2 @@
+-- reads only. ARGS: recipe names; prints time, ingredients, products
+local o={} for _,n in ipairs(ARGS.words) do local r=prototypes.recipe[n] if r then local i,p={},{} for _,x in ipairs(r.ingredients) do i[#i+1]=x.amount.." "..x.name end for _,x in ipairs(r.products) do p[#p+1]=(x.amount or (x.amount_min.."-"..x.amount_max)).." "..x.name..(x.probability and x.probability<1 and "@"..x.probability or "") end o[#o+1]=n.." "..r.energy.."s: "..table.concat(i,", ").." -> "..table.concat(p,", ") end end rcon.print(table.concat(o,"\n"))

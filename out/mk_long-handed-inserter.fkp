@@ -1,2 +1,2 @@
 fkp 3 mk_long-handed-inserter
-e mk_long-handed-inserter/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e mk_long-handed-inserter/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"long-handed-inserter","type":"item"}}'

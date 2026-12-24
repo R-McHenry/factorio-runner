@@ -39,13 +39,24 @@ if __name__=="__main__":
     l.add(A2,-8,31,recipe="electronic-circuit"); l.hand(-8,33,"S",kind=LG); l.hand(-9,33,"S",kind=LG)
     for y in (30,31): l.hand(-10,y,"W",kind=F); l.hand(-6,y,"E",kind=F)
     l.hand(-8,29,"S",kind=F,limit=("electronic-circuit",400)); l.add(P,-8,28); l.pole(-10,32); l.pole(-6,32); l.save()
+    # steel, straight off the iron trunk (x=1) with coal from the belt beside it (x=2)
+    l=L("steel6")
+    for y in (58,61,64):
+        l.add("steel-furnace",-1,y+1); l.hand(0,y,"E"); l.hand(0,y+1,"E",kind=LG); l.hand(-3,y,"E"); l.add(P,-4,y); l.pole(0,y+2)
+    for y in (58,61,65):
+        l.add("steel-furnace",5,y+1); l.hand(3,y,"W"); l.hand(3,y+1,"W",kind=LG); l.hand(6,y,"W"); l.add(P,7,y)
+    l.add("electric-mining-drill",-6,68,"E"); l.add(P,-4,68); l.save()
+    l=L("brick"); l.hand(5,27,"S",limit=("stone-brick",700)); l.raw()
     l=L("sul"); l.hand(28,-19,"N",limit=("sulfur",1500)); l.raw()
     plan("s07",'''# Stage 7: advanced oil and everything a silo is made of.
 from s06
 on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo advanced-material-processing-2 research-speed-1 research-speed-2
 [
+  paste out/brick.fkp @0,0 ghosts
+  {{mk('long-handed-inserter',20)}}
+  {{mk('steel-furnace',6,steel_plate=40,stone_brick=60)}}
+  s: paste out/steel6.fkp @0,0 ghosts force
   {{mk('fast-inserter',30,inserter=20)}}
-  {{mk('long-handed-inserter',10)}}
   a: paste out/steam.fkp @0,0 ghosts force
   b: paste out/oil2.fkp @0,0 ghosts force
   g: paste out/gc.fkp @0,0 ghosts force
@@ -53,10 +64,11 @@ on keep repeat 1m when alert no-research do research low-density-structure proce
   paste out/sul.fkp @0,0 ghosts
   recipe @9,-17 oil-refinery advanced-oil-processing
   recipe @17,-17 oil-refinery advanced-oil-processing
-  when built b and built g
+  when built b and built g and built s
   carry iron-plate 200 in @42,-29
   carry sulfur 200 in @42,-28
-  carry stone-brick 100 in @44,-27
+  carry stone-brick 500 in @44,-27
+  carry iron-ore 100 in @45,-27
   when research processing-unit
   x: paste out/x.fkp @0,0 ghosts force
   c: paste out/c1b.fkp @0,0 ghosts force
@@ -64,6 +76,7 @@ on keep repeat 1m when alert no-research do research low-density-structure proce
   save s07a
   when have processing-unit >= 5
   save s07
+  stop
 ]
 end +300m
 ''')

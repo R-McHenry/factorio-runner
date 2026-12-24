@@ -37,7 +37,16 @@ on keep repeat 1m when alert no-research do research concrete advanced-oil-proce
   paste inserter @18,29 N ghosts
   paste out/mk_steel-chest.fkp @0,0 ghosts
   when have steel-chest >= 40
-  request @18,28 requester-chest copper-plate=60 iron-plate=60 iron-gear-wheel=20 electronic-circuit=20 steel-plate=40
+  research electric-energy-distribution-1
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=20
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 iron-stick
+  at +8s
+  paste inserter @18,29 N ghosts
+  paste out/mk_iron-stick.fkp @0,0 ghosts
+  when have iron-stick >= 200
+  when research electric-energy-distribution-1
+  request @18,28 requester-chest copper-plate=60 iron-plate=60 iron-gear-wheel=20 electronic-circuit=20 steel-plate=40 iron-stick=60
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 medium-electric-pole
   at +8s
@@ -53,5 +62,6 @@ on keep repeat 1m when alert no-research do research concrete advanced-oil-proce
   paste out/mk_passive-provider-chest.fkp @0,0 ghosts
   when have passive-provider-chest >= 30
   save s06
+  stop
 ]
 end +300m

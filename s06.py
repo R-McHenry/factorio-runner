@@ -10,10 +10,14 @@ on keep repeat 1m when alert no-research do research concrete advanced-oil-proce
   {{mk('chemical-plant',12,steel_plate=20,pipe=20)}}
   {{mk('pipe-to-ground',50,pipe=40)}}
   {{mk('steel-chest',40,steel_plate=40)}}
-  {{mk('medium-electric-pole',60,steel_plate=40,copper_plate=60)}}
+  research electric-energy-distribution-1
+  {{mk('iron-stick',200)}}
+  when research electric-energy-distribution-1
+  {{mk('medium-electric-pole',60,steel_plate=40,copper_plate=60,iron_stick=60)}}
   when research logistic-robotics
   {{mk('passive-provider-chest',30,steel_chest=20,advanced_circuit=10)}}
   save s06
+  stop
 ]
 end +300m
 ''')

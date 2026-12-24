@@ -1,0 +1,2 @@
+fkp 3 brick
+e brick/1 inserter 5,27 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":700,"first_signal":{"name":"stone-brick","type":"item"}}'
