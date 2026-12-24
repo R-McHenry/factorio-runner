@@ -80,11 +80,11 @@ def crusher(h, x, y, up, kind, gives, dump=()):
     h.hand(x + 2, y + 1, E, f"{kind}-asteroid-chunk")
     for i, g in enumerate(dump): h.hand(x + 2, y + 2 * i, E, g, (g, ">", LIMIT[g] - 1))
 def works(h):
-    # ---- catching: collectors in the pocket west of the works, mouths west. chunk belts: carbon above (y -6), metal and oxide a lane each below (y 6)
-    for y, k in ((-9, "carbonic"), (-6, "carbonic"), (-3, "carbonic"), (0, "metallic"), (3, "metallic"), (6, "oxide")):
+    # ---- catching (four carbonic: with three the works starved past half way at 190 km/s, one metallic is plenty): collectors in the pocket west of the works, mouths west. chunk belts: carbon above (y -6), metal and oxide a lane each below (y 6)
+    for y, k in ((-9, "carbonic"), (-6, "carbonic"), (-3, "carbonic"), (0, "carbonic"), (3, "metallic"), (6, "oxide")):
         h.put("asteroid-collector", -24, y, W, **{"chunk-filter": [dict(index=1, name=k + "-asteroid-chunk")]}); h.hand(-21, y + 1, E)
-    h.belt((-20, -8), (-20, -7)); h.belt((-20, -1), (-20, -5)); h.belt((-20, -6), (-15, -6))
-    h.belt((-20, 1), (-20, 5)); h.belt((-20, 8), (-20, 7)); h.belt((-20, 6), (-15, 6))
+    h.belt((-20, -8), (-20, -7)); h.belt((-20, 1), (-20, -5)); h.belt((-20, -6), (-15, -6))
+    h.belt((-20, 3), (-20, 5)); h.belt((-20, 8), (-20, 7)); h.belt((-20, 6), (-15, 6))
     # ---- crushing: product belt y 0 runs east to the hub's west side
     crusher(h, -19, -4, True, "carbonic", ("carbon", "sulfur"), ("carbon",)); crusher(h, -15, -4, True, "carbonic", ("carbon", "sulfur"), ("carbon",))
     crusher(h, -19, 2, False, "metallic", ("iron-ore", "copper-ore"), ("copper-ore",)); crusher(h, -15, 2, False, "oxide", ("ice", "calcite"), ("calcite",))
