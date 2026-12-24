@@ -35,22 +35,22 @@ for y in (9, 12, 15):
     for x in (-7, -3, 0, 4): h.put("solar-panel", x, y)
 for p in ((-2, -5), (1, -9), (-5, -8), (1, 4), (-2, 4), (-5, 4), (4, 4), (-5, 10), (2, 10), (-5, 15), (2, 15)): h.put("medium-electric-pole", *p)
 s = Ship("s_")      # the sails
-for y in (-4, 0, 3): s.put("inserter", -5, y, "E")
-s.put("fast-inserter", 4, -1, "W", only_("firearm-magazine")); s.put("fast-inserter", 4, 1, "W", only_("firearm-magazine"))
+for y in (-4, -1, 3): s.put("inserter", -5, y, "E")
+s.put("fast-inserter", 4, -1, "W", only_("firearm-magazine"));
 def belt(cells_, d):
     for x, y in cells_: s.put("transport-belt", x, y, d)
 belt([(5, y) for y in range(-1, -9, -1)], "N"); belt([(5, -9)], "W")
 for x, end in ((4, "in"), (-1, "out"), (-2, "in"), (-4, "out")): s.put("underground-belt", x, -9, "W", "ug=" + end)
-belt([(x, -9) for x in range(-5, -12, -1)], "W"); belt([(-12, y) for y in range(-9, 22)], "S")
-belt([(x, 1) for x in range(5, 8)], "E"); belt([(8, y) for y in range(1, 22)], "S")
-for hx, hy, d, gx, gy in ((5, -10, "S", 6, -11), (-5, -10, "S", -5, -11), (-9, -10, "S", -9, -11), (6, -7, "W", 8, -7), (6, -4, "W", 8, -4), (-13, -6, "E", -14, -6), (-13, 1, "E", -14, 1), (-13, 9, "E", -14, 9), (-13, 19, "E", -14, 19), (9, 4, "W", 11, 4), (9, 11, "W", 11, 11), (9, 19, "W", 11, 19)):
+belt([(x, -9) for x in range(-5, -12, -1)], "W"); belt([(-12, y) for y in range(-9, 2)], "S")
+for hx, hy, d, gx, gy in ((5, -10, "S", 6, -11), (-5, -10, "S", -5, -11), (-9, -10, "S", -9, -11), (6, -8, "W", 8, -8), (6, -5, "W", 8, -5), (6, -2, "W", 8, -2), (-13, -7, "E", -14, -7), (-13, -3, "E", -14, -3), (-13, 1, "E", -14, 1)):
     s.put("inserter", hx, hy, d); s.put("gun-turret", gx, gy)
-for y in (10, 13, 16): s.put("solar-panel", 11, y + 4) if y == 10 else None
-for p in ((6, -9), (6, -1), (-11, -7), (-11, 2), (-11, 10), (-11, 18), (7, 5), (7, 12), (7, 18), (-7, -11)): s.put("medium-electric-pole", *p)
+for x, y in ((7, 9), (7, 12), (7, 15), (-11, 9)): s.put("solar-panel", x, y)
+s.put("inserter", 4, 3, "W", only_("iron-plate") + " " + when("firearm-magazine", "<", 800), True); s.put("inserter", 4, 2, "E"); s.put("assembling-machine-2", 6, 3, attrs="recipe=firearm-magazine")
+for p in ((6, -10), (6, -6), (-11, -7), (-11, -1), (5, 5), (9, 12), (-9, 10), (-7, -11)): s.put("medium-electric-pole", *p)
 hull = h.dr.text() + h.wires(); sails = s.dr.text() + s.wires(h.posts)
 open(os.path.join(OUT, "hull.fkp"), "w").write(hull); H = flat(layout_loads(hull))
-def floor_of(lay, had=frozenset()):
-    floor, empty = set(), set()
+def floor_of(lay, had=frozenset(), more=()):
+    floor, empty = set(more), set()
     for e in lay.entities.values():
         x, y = lay.xy(e); r = edge_rule(e.name, lay.dir(e) or 0)
         if r: floor |= {(x + a, y + b) for a, b in r[0]}; empty |= {(x + a, y + b) for a, b in r[1]}
@@ -79,8 +79,8 @@ FH = floor_of(H); write_floor(FH, "hull")
 land = isle.HARD, isle.ROCKS, isle.RESERVED; isle.HARD, isle.ROCKS, isle.RESERVED = set(), set(), set()
 both = flat(layout_loads("fkp 3 draw\ncover w\n" + "\n".join(h.dr.parts["a"] + s.dr.parts["a"]) + "\n"))
 if c_ := invariant_clash(both): print("  CLASH", c_[:10])
-pipes = isle.routed("sails.fk", "p_", both, window=(-11, -8, 7, 26), hands=("inserter",), reserve=False)
-S_ = merge(flat(layout_loads("fkp 3 draw\ncover w\n" + "\n".join(s.dr.parts["a"]) + "\n")), pipes); FS = floor_of(merge(H, S_), FH); write_floor(FS, "sails")
+pipes = isle.routed("sails.fk", "p_", both, window=(-11, -8, 7, 28), hands=("inserter",), keep=rect(-4, -4, 3, 3), reserve=False)
+S_ = merge(flat(layout_loads("fkp 3 draw\ncover w\n" + "\n".join(s.dr.parts["a"]) + "\n")), pipes); FS = floor_of(merge(H, S_), FH, rect(4, 17, 5, 20)); write_floor(FS, "sails")
 body = [l for l in open(os.path.join(OUT, "sails.fkp")).read().splitlines()] if 0 else None
 save(pipes, "sails_pipes"); open(os.path.join(OUT, "sails.fkp"), "w").write("fkp 3 draw\ncover w\n" + "\n".join([l for l in h.dr.parts["a"] if "medium-electric-pole" in l] + s.dr.parts["a"]) + "\n" + s.wires(h.posts))
 print("hull:", bill(H)); print("sails:", bill(S_))
@@ -95,7 +95,7 @@ dn.put("lds2", "requester-chest", 20, -31, attrs=asks_attr({"steel-plate": 40, "
 dn.put("lds2", "inserter", 23, -29, "N", limit_attr("low-density-structure", 200)); dn.put("lds2", "storage-chest", 23, -28)
 W2 = finish("raft", drop(world("rocket"), {(-7, 27), (-7, 17)}), dn.layout(), {"pad": lambda k: k.startswith("d_pad"), "whitein": lambda k: k.startswith("d_white"), "lds2": lambda k: k.startswith("d_lds2")}, keep=hubs_ground())
 plan = ["# Stage 5 (written by make_raft.py): the raft over Nauvis, white packs down to the labs.", "from pack_made",
- "on study repeat 1m when alert no-research do research mining-productivity-1 research-speed-2 worker-robots-speed-2 worker-robots-storage-1 mining-productivity-2",
+ "on study repeat 1m when alert no-research do research mining-productivity-1 research-speed-2 worker-robots-speed-2 worker-robots-storage-1 mining-productivity-2 physical-projectile-damage-2 weapon-shooting-speed-2",
  "on white repeat 1m when alert no-research and research space-science-pack do research logistic-system space-platform-thruster planet-discovery-vulcanus",
  "[ paste out/raft_poles.fkp @0,0 ghosts", "  paste out/pad.fkp @0,0 ghosts",
  "  decon -7,17,-7,17      # hub 2 too: its requester goes to the new maker of low density structure", "  decon -7,27,-7,27      # hub 3 has done its work: its requester hands the labs their white packs", "  at +1m", "  paste out/whitein.fkp @0,0 ghosts", "  paste out/lds2.fkp @0,0 ghosts",

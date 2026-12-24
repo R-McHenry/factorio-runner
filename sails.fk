@@ -5,11 +5,11 @@ module Thrust box (-2, -2) (1, 2) {
   port fuel: in thruster-fuel @(1, 0, e)
   port ox: in thruster-oxidizer @(-2, 0, w)
 }
-wat = ChemPlant<recipe=ice-melting> @(-7, -5, rot 2)
-fuel = ChemPlant<recipe=thruster-fuel> @(-7, 0, rot 2)
-oxid = ChemPlant<recipe=thruster-oxidizer> @(-7, 4, rot 2)
-t1 = Thrust @(-4, 21)
-t2 = Thrust @(3, 21)
+wat = ChemPlant<recipe=ice-melting> @(-7, -1, rot 2)
+fuel = ChemPlant<recipe=thruster-fuel> @(-7, -5, rot 2)
+oxid = ChemPlant<recipe=thruster-oxidizer> @(-7, 4)
+t1 = Thrust @(-4, 23)
+t2 = Thrust @(4, 23)
 net w: wat.out1 -> fuel.in1, oxid.in1
 net fu: fuel.out1 -> t1.fuel, t2.fuel
 net ox: oxid.out1 -> t1.ox, t2.ox

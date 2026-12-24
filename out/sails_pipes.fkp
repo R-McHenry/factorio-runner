@@ -1,28 +1,52 @@
 fkp 3 flat
 cover w
-e +w/p__fu_g0 pipe-to-ground -5,17 S
-e +w/p__fu_g1 pipe-to-ground -5,8
-e +w/p__fu_g2 pipe-to-ground -5,7 S
-e +w/p__fu_g3 pipe-to-ground -5,-1
-e +w/p__fu_g4 pipe-to-ground 5,22 E
-e +w/p__fu_g5 pipe-to-ground -1,22 W
-e +w/p__fu_p0 pipe -2,21 S
-e +w/p__fu_p1 pipe -2,20 S
-e +w/p__fu_p2 pipe -1,20 S
-e +w/p__fu_p3 pipe -1,19 S
-e +w/p__fu_p4 pipe -1,18 S
-e +w/p__fu_p5 pipe -2,18 S
-e +w/p__fu_p6 pipe -3,18 S
-e +w/p__fu_p7 pipe -4,18 S
-e +w/p__fu_p8 pipe -5,18 S
-e +w/p__fu_p9 pipe -5,-2 S
-e +w/p__fu_p10 pipe -6,-2 S
-e +w/p__fu_p11 pipe 5,21 S
-e +w/p__fu_p12 pipe 6,21 S
-e +w/p__fu_p13 pipe 6,22 S
-e +w/p__fu_p14 pipe -2,22 S
-e +w/p_fuel_m_m chemical-plant -7,0 S recipe=thruster-fuel
-e +w/p_oxid_m_m chemical-plant -7,4 S recipe=thruster-oxidizer
-e +w/p_t1_l_t thruster -4,21
-e +w/p_t2_l_t thruster 3,21
-e +w/p_wat_m_m chemical-plant -7,-5 S recipe=ice-melting
+e +w/p__fu_g0 pipe-to-ground -2,22 S
+e +w/p__fu_g1 pipe-to-ground -2,18
+e +w/p__fu_g2 pipe-to-ground -5,16 S
+e +w/p__fu_g3 pipe-to-ground -5,6
+e +w/p__fu_g4 pipe-to-ground -5,5 S
+e +w/p__fu_g5 pipe-to-ground -5,-5
+e +w/p__fu_g6 pipe-to-ground 6,24 E
+e +w/p__fu_g7 pipe-to-ground -1,24 W
+e +w/p__fu_p0 pipe -2,23
+e +w/p__fu_p1 pipe -2,17
+e +w/p__fu_p2 pipe -3,17
+e +w/p__fu_p3 pipe -4,17
+e +w/p__fu_p4 pipe -5,17
+e +w/p__fu_p5 pipe -5,-6
+e +w/p__fu_p6 pipe -5,-7
+e +w/p__fu_p7 pipe -6,-7
+e +w/p__fu_p8 pipe 6,23
+e +w/p__fu_p9 pipe 7,23
+e +w/p__fu_p10 pipe 7,24
+e +w/p__fu_p11 pipe -2,24
+e +w/p__ox_g0 pipe-to-ground -8,17 S
+e +w/p__ox_g1 pipe-to-ground -8,7
+e +w/p__ox_g2 pipe-to-ground 0,22 E
+e +w/p__ox_g3 pipe-to-ground -7,22 W
+e +w/p__ox_p0 pipe -7,23
+e +w/p__ox_p1 pipe -8,23
+e +w/p__ox_p2 pipe -8,22
+e +w/p__ox_p3 pipe -8,21
+e +w/p__ox_p4 pipe -8,20
+e +w/p__ox_p5 pipe -8,19
+e +w/p__ox_p6 pipe -8,18
+e +w/p__ox_p7 pipe -8,6
+e +w/p__ox_p8 pipe 1,23
+e +w/p__ox_p9 pipe 1,22
+e +w/p__w_g0 pipe-to-ground -9,-3 W
+e +w/p__w_g1 pipe-to-ground -7,-3 E
+e +w/p__w_p0 pipe -6,-3
+e +w/p__w_p1 pipe -8,2
+e +w/p__w_p2 pipe -8,1
+e +w/p__w_p3 pipe -9,1
+e +w/p__w_p4 pipe -10,1
+e +w/p__w_p5 pipe -10,0
+e +w/p__w_p6 pipe -10,-1
+e +w/p__w_p7 pipe -10,-2
+e +w/p__w_p8 pipe -10,-3
+e +w/p_fuel_m_m chemical-plant -7,-5 S recipe=thruster-fuel
+e +w/p_oxid_m_m chemical-plant -7,4 recipe=thruster-oxidizer
+e +w/p_t1_l_t thruster -4,23
+e +w/p_t2_l_t thruster 4,23
+e +w/p_wat_m_m chemical-plant -7,-1 S recipe=ice-melting

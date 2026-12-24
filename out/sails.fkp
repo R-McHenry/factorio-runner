@@ -12,137 +12,87 @@ e +w/f_a_41 medium-electric-pole 2,10
 e +w/f_a_42 medium-electric-pole -5,15
 e +w/f_a_43 medium-electric-pole 2,15
 e +w/s_a_0 inserter -5,-4 E
-e +w/s_a_1 inserter -5,0 E
+e +w/s_a_1 inserter -5,-1 E
 e +w/s_a_2 inserter -5,3 E
 e +w/s_a_3 fast-inserter 4,-1 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
-e +w/s_a_4 fast-inserter 4,1 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
-e +w/s_a_5 transport-belt 5,-1 N
-e +w/s_a_6 transport-belt 5,-2 N
-e +w/s_a_7 transport-belt 5,-3 N
-e +w/s_a_8 transport-belt 5,-4 N
-e +w/s_a_9 transport-belt 5,-5 N
-e +w/s_a_10 transport-belt 5,-6 N
-e +w/s_a_11 transport-belt 5,-7 N
-e +w/s_a_12 transport-belt 5,-8 N
-e +w/s_a_13 transport-belt 5,-9 W
-e +w/s_a_14 underground-belt 4,-9 W ug=in
-e +w/s_a_15 underground-belt -1,-9 W ug=out
-e +w/s_a_16 underground-belt -2,-9 W ug=in
-e +w/s_a_17 underground-belt -4,-9 W ug=out
-e +w/s_a_18 transport-belt -5,-9 W
-e +w/s_a_19 transport-belt -6,-9 W
-e +w/s_a_20 transport-belt -7,-9 W
-e +w/s_a_21 transport-belt -8,-9 W
-e +w/s_a_22 transport-belt -9,-9 W
-e +w/s_a_23 transport-belt -10,-9 W
-e +w/s_a_24 transport-belt -11,-9 W
-e +w/s_a_25 transport-belt -12,-9 S
-e +w/s_a_26 transport-belt -12,-8 S
-e +w/s_a_27 transport-belt -12,-7 S
-e +w/s_a_28 transport-belt -12,-6 S
-e +w/s_a_29 transport-belt -12,-5 S
-e +w/s_a_30 transport-belt -12,-4 S
-e +w/s_a_31 transport-belt -12,-3 S
-e +w/s_a_32 transport-belt -12,-2 S
-e +w/s_a_33 transport-belt -12,-1 S
-e +w/s_a_34 transport-belt -12,0 S
-e +w/s_a_35 transport-belt -12,1 S
-e +w/s_a_36 transport-belt -12,2 S
-e +w/s_a_37 transport-belt -12,3 S
-e +w/s_a_38 transport-belt -12,4 S
-e +w/s_a_39 transport-belt -12,5 S
-e +w/s_a_40 transport-belt -12,6 S
-e +w/s_a_41 transport-belt -12,7 S
-e +w/s_a_42 transport-belt -12,8 S
-e +w/s_a_43 transport-belt -12,9 S
-e +w/s_a_44 transport-belt -12,10 S
-e +w/s_a_45 transport-belt -12,11 S
-e +w/s_a_46 transport-belt -12,12 S
-e +w/s_a_47 transport-belt -12,13 S
-e +w/s_a_48 transport-belt -12,14 S
-e +w/s_a_49 transport-belt -12,15 S
-e +w/s_a_50 transport-belt -12,16 S
-e +w/s_a_51 transport-belt -12,17 S
-e +w/s_a_52 transport-belt -12,18 S
-e +w/s_a_53 transport-belt -12,19 S
-e +w/s_a_54 transport-belt -12,20 S
-e +w/s_a_55 transport-belt -12,21 S
-e +w/s_a_56 transport-belt 5,1 E
-e +w/s_a_57 transport-belt 6,1 E
-e +w/s_a_58 transport-belt 7,1 E
-e +w/s_a_59 transport-belt 8,1 S
-e +w/s_a_60 transport-belt 8,2 S
-e +w/s_a_61 transport-belt 8,3 S
-e +w/s_a_62 transport-belt 8,4 S
-e +w/s_a_63 transport-belt 8,5 S
-e +w/s_a_64 transport-belt 8,6 S
-e +w/s_a_65 transport-belt 8,7 S
-e +w/s_a_66 transport-belt 8,8 S
-e +w/s_a_67 transport-belt 8,9 S
-e +w/s_a_68 transport-belt 8,10 S
-e +w/s_a_69 transport-belt 8,11 S
-e +w/s_a_70 transport-belt 8,12 S
-e +w/s_a_71 transport-belt 8,13 S
-e +w/s_a_72 transport-belt 8,14 S
-e +w/s_a_73 transport-belt 8,15 S
-e +w/s_a_74 transport-belt 8,16 S
-e +w/s_a_75 transport-belt 8,17 S
-e +w/s_a_76 transport-belt 8,18 S
-e +w/s_a_77 transport-belt 8,19 S
-e +w/s_a_78 transport-belt 8,20 S
-e +w/s_a_79 transport-belt 8,21 S
-e +w/s_a_80 inserter 5,-10 S
-e +w/s_a_81 gun-turret 6,-11
-e +w/s_a_82 inserter -5,-10 S
-e +w/s_a_83 gun-turret -5,-11
-e +w/s_a_84 inserter -9,-10 S
-e +w/s_a_85 gun-turret -9,-11
-e +w/s_a_86 inserter 6,-7 W
-e +w/s_a_87 gun-turret 8,-7
-e +w/s_a_88 inserter 6,-4 W
-e +w/s_a_89 gun-turret 8,-4
-e +w/s_a_90 inserter -13,-6 E
-e +w/s_a_91 gun-turret -14,-6
-e +w/s_a_92 inserter -13,1 E
-e +w/s_a_93 gun-turret -14,1
-e +w/s_a_94 inserter -13,9 E
-e +w/s_a_95 gun-turret -14,9
-e +w/s_a_96 inserter -13,19 E
-e +w/s_a_97 gun-turret -14,19
-e +w/s_a_98 inserter 9,4 W
-e +w/s_a_99 gun-turret 11,4
-e +w/s_a_100 inserter 9,11 W
-e +w/s_a_101 gun-turret 11,11
-e +w/s_a_102 inserter 9,19 W
-e +w/s_a_103 gun-turret 11,19
-e +w/s_a_104 solar-panel 11,14
-e +w/s_a_105 medium-electric-pole 6,-9
-e +w/s_a_106 medium-electric-pole 6,-1
-e +w/s_a_107 medium-electric-pole -11,-7
-e +w/s_a_108 medium-electric-pole -11,2
-e +w/s_a_109 medium-electric-pole -11,10
-e +w/s_a_110 medium-electric-pole -11,18
-e +w/s_a_111 medium-electric-pole 7,5
-e +w/s_a_112 medium-electric-pole 7,12
-e +w/s_a_113 medium-electric-pole 7,18
-e +w/s_a_114 medium-electric-pole -7,-11
-w stock red +w/f_a_39 +w/s_a_111
-w 0 copper +w/f_a_39 +w/s_a_111
-w stock red +w/f_a_35 +w/s_a_114
-w 0 copper +w/f_a_35 +w/s_a_114
-w stock red +w/f_a_34 +w/s_a_105
-w 0 copper +w/f_a_34 +w/s_a_105
-w stock red +w/f_a_39 +w/s_a_106
-w 0 copper +w/f_a_39 +w/s_a_106
-w stock red +w/f_a_41 +w/s_a_112
-w 0 copper +w/f_a_41 +w/s_a_112
-w stock red +w/s_a_114 +w/s_a_107
-w 0 copper +w/s_a_114 +w/s_a_107
-w stock red +w/f_a_43 +w/s_a_113
-w 0 copper +w/f_a_43 +w/s_a_113
-w stock red +w/f_a_40 +w/s_a_109
-w 0 copper +w/f_a_40 +w/s_a_109
-w stock red +w/f_a_38 +w/s_a_108
-w 0 copper +w/f_a_38 +w/s_a_108
-w stock red +w/f_a_42 +w/s_a_110
-w 0 copper +w/f_a_42 +w/s_a_110
+e +w/s_a_4 transport-belt 5,-1 N
+e +w/s_a_5 transport-belt 5,-2 N
+e +w/s_a_6 transport-belt 5,-3 N
+e +w/s_a_7 transport-belt 5,-4 N
+e +w/s_a_8 transport-belt 5,-5 N
+e +w/s_a_9 transport-belt 5,-6 N
+e +w/s_a_10 transport-belt 5,-7 N
+e +w/s_a_11 transport-belt 5,-8 N
+e +w/s_a_12 transport-belt 5,-9 W
+e +w/s_a_13 underground-belt 4,-9 W ug=in
+e +w/s_a_14 underground-belt -1,-9 W ug=out
+e +w/s_a_15 underground-belt -2,-9 W ug=in
+e +w/s_a_16 underground-belt -4,-9 W ug=out
+e +w/s_a_17 transport-belt -5,-9 W
+e +w/s_a_18 transport-belt -6,-9 W
+e +w/s_a_19 transport-belt -7,-9 W
+e +w/s_a_20 transport-belt -8,-9 W
+e +w/s_a_21 transport-belt -9,-9 W
+e +w/s_a_22 transport-belt -10,-9 W
+e +w/s_a_23 transport-belt -11,-9 W
+e +w/s_a_24 transport-belt -12,-9 S
+e +w/s_a_25 transport-belt -12,-8 S
+e +w/s_a_26 transport-belt -12,-7 S
+e +w/s_a_27 transport-belt -12,-6 S
+e +w/s_a_28 transport-belt -12,-5 S
+e +w/s_a_29 transport-belt -12,-4 S
+e +w/s_a_30 transport-belt -12,-3 S
+e +w/s_a_31 transport-belt -12,-2 S
+e +w/s_a_32 transport-belt -12,-1 S
+e +w/s_a_33 transport-belt -12,0 S
+e +w/s_a_34 transport-belt -12,1 S
+e +w/s_a_35 inserter 5,-10 S
+e +w/s_a_36 gun-turret 6,-11
+e +w/s_a_37 inserter -5,-10 S
+e +w/s_a_38 gun-turret -5,-11
+e +w/s_a_39 inserter -9,-10 S
+e +w/s_a_40 gun-turret -9,-11
+e +w/s_a_41 inserter 6,-8 W
+e +w/s_a_42 gun-turret 8,-8
+e +w/s_a_43 inserter 6,-5 W
+e +w/s_a_44 gun-turret 8,-5
+e +w/s_a_45 inserter 6,-2 W
+e +w/s_a_46 gun-turret 8,-2
+e +w/s_a_47 inserter -13,-7 E
+e +w/s_a_48 gun-turret -14,-7
+e +w/s_a_49 inserter -13,-3 E
+e +w/s_a_50 gun-turret -14,-3
+e +w/s_a_51 inserter -13,1 E
+e +w/s_a_52 gun-turret -14,1
+e +w/s_a_53 solar-panel 7,9
+e +w/s_a_54 solar-panel 7,12
+e +w/s_a_55 solar-panel 7,15
+e +w/s_a_56 solar-panel -11,9
+e +w/s_a_57 inserter 4,3 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":800}'
+e +w/s_a_58 inserter 4,2 E
+e +w/s_a_59 assembling-machine-2 6,3 recipe=firearm-magazine
+e +w/s_a_60 medium-electric-pole 6,-10
+e +w/s_a_61 medium-electric-pole 6,-6
+e +w/s_a_62 medium-electric-pole -11,-7
+e +w/s_a_63 medium-electric-pole -11,-1
+e +w/s_a_64 medium-electric-pole 5,5
+e +w/s_a_65 medium-electric-pole 9,12
+e +w/s_a_66 medium-electric-pole -9,10
+e +w/s_a_67 medium-electric-pole -7,-11
+w stock red +w/f_a_39 +w/s_a_64
+w 0 copper +w/f_a_39 +w/s_a_64
+w stock red +w/f_a_35 +w/s_a_67
+w 0 copper +w/f_a_35 +w/s_a_67
+w stock red +w/f_a_40 +w/s_a_66
+w 0 copper +w/f_a_40 +w/s_a_66
+w stock red +w/f_a_34 +w/s_a_60
+w 0 copper +w/f_a_34 +w/s_a_60
+w stock red +w/s_a_60 +w/s_a_61
+w 0 copper +w/s_a_60 +w/s_a_61
+w stock red +w/s_a_67 +w/s_a_62
+w 0 copper +w/s_a_67 +w/s_a_62
+w stock red +w/s_a_62 +w/s_a_63
+w 0 copper +w/s_a_62 +w/s_a_63
+w stock red +w/f_a_41 +w/s_a_65
+w 0 copper +w/f_a_41 +w/s_a_65
+w stock red +w/s_a_57 +w/f_a_39
