@@ -98,3 +98,10 @@ for j in range(5):
         for x in (gx - 2, gx - 5):
             for y, d in ((228, "S "), (232, "N ")): m.L.append(f"w {600 + m.n} red {q} {m.e('electric-mining-drill', x, y, d + GATE)}")
 m.L.append(f"w 700 red {was} {read}"); m.write()
+q = S("wcu2_pw")            # a big pole feeds only its own feet: a medium one by each port
+q.pole(-375, 236, "medium-electric-pole"); q.pole(-378, 233); q.pole(-353, 232); q.pole(-355, 230, "medium-electric-pole"); q.last = "w/big-1"; q.pole(-385, 229, "medium-electric-pole"); q.last = "w/big-1"; q.pole(-379, 226, "medium-electric-pole"); q.last = "w/big-2"; q.pole(-352, 212); q.write()
+# the colony that settled under the flight line at (-245,180) and killed every builder on the diagonal: small worms only; three rows, each in reach of the ports at y=133
+for i, rows in enumerate(([(x, 156) for x in range(-262, -228, 4)] + [(x, 153) for x in range(-258, -232, 4)], [(x, 170) for x in range(-258, -228, 4)] + [(x, 167) for x in range(-256, -232, 4)])):
+    g = S(f"wcu_ra{i}")
+    for x, y in rows: g.e("gun-turret", x, y)
+    g.write()
