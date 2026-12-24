@@ -99,7 +99,7 @@ Z = Ring(L, "spark"); Z.run([(33, 79), (37, 79), (37, 83), (33, 83)], reader=(35
 Z.pole(38, 81); Z.pole(32, 83)
 for y, it, n in ((80, "steel-plate", 14), (81, "copper-cable", 16), (82, "stone-brick", 5)): Z.hand(32, y, "W", "fast-inserter", items=[it], limit=(it, n), tag="in")
 Z.hand(38, 80, "W", items=["steel-plate", "stone-brick"], tag="take"); Z.hand(38, 82, "W", items=["copper-cable"], tag="take")
-L.put("assembling-machine-2", 40, 81, tag="spark.maker", recipe="lightning-rod"); Z.hand(40, 83, "N", stock=("lightning-rod", 12), tag="out"); L.put("passive-provider-chest", 40, 84, tag="spark.out")
+L.put("assembling-machine-2", 40, 81, tag="spark.maker", recipe="lightning-rod"); Z.hand(40, 83, "N", tag="out"); L.put("passive-provider-chest", 40, 84, tag="spark.out")
 from fk.api import read_terrain
 off = set(read_terrain(HERE + "/fulgora_ground.txt").blocking())
 def rods():
@@ -149,4 +149,7 @@ if __name__ == "__main__":
     print("way", len(way))
     first = lambda k, e: e["tag"] in ("yard.sun", "yard.pad") or k in way or k.startswith("yard.port") and e["x"] > 0
     acc = lambda k, e: e["name"] == "accumulator" and e["y"] > 70 and e["x"] > 16
+    # what the spider builds alone out of its trunk, before any port: pad, north sun, rod loop, the rods round them (lua/pick.lua brings the rods into the trunk)
+    solo = lambda k, e: k in north or e["tag"] == "yard.pad" or e["tag"] == "yard.sun" and e["y"] < 100 or k.startswith("spark") or e["tag"] == "yard.rod" and e["x"] > 8 and e["y"] < 96
+    print("solo", dict(L.write("fulgora_s", solo)))
     L.write("fulgora_a", first); L.write("fulgora_b", lambda k, e: first(k, e) or k.startswith("spark") or e["tag"] == "yard.rod" and (e["x"] > 20 or e["y"] > 100)); L.write("fulgora_c", lambda k, e: not any(t in k for t in ("in.rocket-silo", "in.electromagnetic-plant", "in.accumulator", "in.acc2", "in.iron-stick"))); n = L.write("fulgora"); L.write("fulgora0", lambda k, e: e["tag"].startswith("yard") or any(t in k for t in ("gold.belt", "electric-pole", "combinator"))); print(dict(n)); G.report()

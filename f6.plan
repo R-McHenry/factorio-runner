@@ -1,0 +1,71 @@
+# TEST BENCH: the landing from the ship's arrival on (f2a: a copy of the real save, missing cargo given free): the spider builds the rod loop alone
+from f2a
+[ at +10s
+  game --file spider.lua drop platform=ship x=-171 y=-36 spiders=1 construction-robot=20 solar-panel=30 medium-electric-pole=20 cargo-landing-pad=1 inserter=8 transport-belt=20 fast-inserter=5 assembling-machine-2=1 passive-provider-chest=3
+  at +5s
+  game --file spider.lua drop platform=ship x=-179 y=-42 spiders=0 solar-panel=31 medium-electric-pole=60 roboport=2 storage-chest=3 inserter=6
+  at +1m
+  game --file spider.lua deploy surface=fulgora x=-171 y=-36 radius=8 label=spider-f
+  game --file spider.lua trash unrequested=no unit=spider-f
+  at +10s
+  game --file spider.lua empty x=-171 y=-36 radius=8 unit=spider-f
+  game --file spider.lua empty x=-179 y=-42 radius=8 unit=spider-f
+  at +15s
+  paste out/fulgora_s.fkp @-204,-110 ghosts on fulgora
+  at +90s
+  save f64b
+  game --file lua/pick.lua -164,-26
+  at +15s
+  paste out/fulgora_s.fkp @-204,-110 ghosts on fulgora
+  at +90s
+  game --file lua/pick.lua -164,-26
+  at +15s
+  paste out/fulgora_s.fkp @-204,-110 ghosts on fulgora
+  at +90s
+  game --file lua/pick.lua -164,-26
+  at +15s
+  save f64c
+  paste out/fulgora_s.fkp @-204,-110 ghosts on fulgora
+  at +90s
+  game --file lua/pick.lua -164,-26
+  at +15s
+  paste out/fulgora_s.fkp @-204,-110 ghosts on fulgora
+  at +90s
+  game --file lua/pick.lua -164,-26
+  at +15s
+  save f64d
+  at +5s
+  paste out/fulgora_b.fkp @-204,-110 ghosts on fulgora
+  at +90s
+  game --file spider.lua go -184,-22 unit=spider-f
+  at +90s
+  game --file spider.lua go -190,-6 unit=spider-f
+  at +90s
+  game --file spider.lua go -174,-4 unit=spider-f
+  at +90s
+  save f65a
+  game --file spider.lua go -150,-62 -128,-70 -100,-70 -62,-70 -46,-78 -45,-90 unit=spider-f
+  at +50s
+  game --file lua/vault.lua -45,-95 mark
+  at +60s
+  game --file lua/vault.lua -45,-95
+  game --file spider.lua go -46,-78 -62,-70 -100,-70 -128,-70 -150,-62 -175,-41 unit=spider-f
+  at +2m
+  paste out/fulgora_c.fkp @-204,-110 ghosts on fulgora
+  at +20m
+  save f65b
+  paste out/fulgora_c.fkp @-204,-110 ghosts on fulgora
+  at +30m
+  save f65c
+  paste out/fulgora_c.fkp @-204,-110 ghosts on fulgora
+  at +60m
+  save f65d
+  paste out/fulgora.fkp @-204,-110 ghosts on fulgora
+  at +120m
+  save f65e
+  paste out/fulgora.fkp @-204,-110 ghosts on fulgora
+  at +180m
+  save f65f
+  stop
+]
+end +600m

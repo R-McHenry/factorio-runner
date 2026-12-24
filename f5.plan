@@ -1,0 +1,41 @@
+# TEST BENCH: after the rods (f4d): ports, the south sun, the vault, the ring
+from f4d
+[ at +5s
+  game --file spider.lua drop platform=ship x=-179 y=-42 spiders=0 solar-panel=31 medium-electric-pole=60 roboport=2 storage-chest=3 inserter=6
+  at +1m
+  game --file spider.lua empty x=-179 y=-42 radius=8 unit=spider-f
+  at +20s
+  paste out/fulgora_b.fkp @-204,-110 ghosts on fulgora
+  at +90s
+  game --file spider.lua go -184,-22 unit=spider-f
+  at +90s
+  game --file spider.lua go -190,-6 unit=spider-f
+  at +90s
+  game --file spider.lua go -174,-4 unit=spider-f
+  at +90s
+  save f5a
+  game --file spider.lua go -150,-62 -128,-70 -100,-70 -62,-70 -46,-78 -45,-90 unit=spider-f
+  at +50s
+  game --file lua/vault.lua -45,-95 mark
+  at +60s
+  game --file lua/vault.lua -45,-95
+  game --file spider.lua go -46,-78 -62,-70 -100,-70 -128,-70 -150,-62 -175,-41 unit=spider-f
+  at +2m
+  paste out/fulgora_c.fkp @-204,-110 ghosts on fulgora
+  at +20m
+  save f5b
+  paste out/fulgora_c.fkp @-204,-110 ghosts on fulgora
+  at +30m
+  save f5c
+  paste out/fulgora_c.fkp @-204,-110 ghosts on fulgora
+  at +60m
+  save f5d
+  paste out/fulgora.fkp @-204,-110 ghosts on fulgora
+  at +120m
+  save f5e
+  paste out/fulgora.fkp @-204,-110 ghosts on fulgora
+  at +180m
+  save f5f
+  stop
+]
+end +600m

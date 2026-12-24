@@ -1,0 +1,99 @@
+fkp 3 fulgora_s
+w 0 copper yard.sun/medium-electric-pole@30,62 yard.sun/medium-electric-pole@34,62
+w 0 copper yard.sun/medium-electric-pole@30,68 yard.sun/medium-electric-pole@34,68
+w 0 copper yard.sun/medium-electric-pole@34,68 yard.sun/medium-electric-pole@38,72
+w 0 copper yard.sun/medium-electric-pole@30,62 yard.sun/medium-electric-pole@30,68
+w 0 copper yard.sun/medium-electric-pole@34,62 yard.sun/medium-electric-pole@34,68
+w 0 copper spark.frame/medium-electric-pole@38,81 spark.frame/medium-electric-pole@32,83
+w 0 copper yard.sun/medium-electric-pole@15,60 yard.sun/medium-electric-pole@22,60
+w 0 copper yard.sun/medium-electric-pole@30,68 yard.sun/medium-electric-pole@34,62
+w 0 copper yard.sun/medium-electric-pole@30,62 yard.sun/medium-electric-pole@22,60
+w 0 red spark.frame/medium-electric-pole@38,81 spark.frame/medium-electric-pole@32,83
+w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,80
+w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,81
+w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,82
+w 0 green spark.in/fast-inserter@32,80 spark.belt/transport-belt@33,79
+w 0 green spark.in/fast-inserter@32,81 spark.belt/transport-belt@33,79
+w 0 green spark.in/fast-inserter@32,82 spark.belt/transport-belt@33,82
+w 0 green spark.belt/transport-belt@33,79 spark.belt/transport-belt@34,79
+w 0 green spark.belt/transport-belt@34,79 spark.belt/transport-belt@35,79
+w 0 green spark.belt/transport-belt@35,79 spark.belt/transport-belt@36,79
+w 0 green spark.belt/transport-belt@36,79 spark.belt/transport-belt@37,79
+w 0 green spark.belt/transport-belt@37,79 spark.belt/transport-belt@37,80
+w 0 green spark.belt/transport-belt@37,80 spark.belt/transport-belt@37,81
+w 0 green spark.belt/transport-belt@37,81 spark.belt/transport-belt@37,82
+w 0 green spark.belt/transport-belt@37,83 spark.belt/transport-belt@36,83
+w 0 green spark.belt/transport-belt@36,83 spark.belt/transport-belt@34,83
+w 0 green spark.belt/transport-belt@34,83 spark.belt/transport-belt@33,83
+w 0 green spark.belt/transport-belt@33,83 spark.belt/transport-belt@33,82
+w 0 green spark.belt/transport-belt@33,82 spark.belt/transport-belt@33,81
+w 0 green spark.belt/transport-belt@33,81 spark.belt/transport-belt@33,80
+w 0 copper yard.sun/medium-electric-pole@38,72 spark.frame/medium-electric-pole@38,81
+e spark.belt/transport-belt@33,79 transport-belt 33,79 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e spark.belt/transport-belt@33,80 transport-belt 33,80 circuit_read_hand_contents=true circuit_contents_read_mode=1
+e spark.belt/transport-belt@33,81 transport-belt 33,81 circuit_read_hand_contents=true circuit_contents_read_mode=1
+e spark.belt/transport-belt@33,82 transport-belt 33,82 circuit_read_hand_contents=true circuit_contents_read_mode=1
+e spark.belt/transport-belt@33,83 transport-belt 33,83 circuit_read_hand_contents=true circuit_contents_read_mode=1
+e spark.belt/transport-belt@34,79 transport-belt 34,79 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e spark.belt/transport-belt@34,83 transport-belt 34,83 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e spark.belt/transport-belt@35,79 transport-belt 35,79 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e spark.belt/transport-belt@35,83 transport-belt 35,83 W circuit_read_hand_contents=true circuit_contents_read_mode=2
+e spark.belt/transport-belt@36,79 transport-belt 36,79 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e spark.belt/transport-belt@36,83 transport-belt 36,83 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e spark.belt/transport-belt@37,79 transport-belt 37,79 S circuit_read_hand_contents=true circuit_contents_read_mode=1
+e spark.belt/transport-belt@37,80 transport-belt 37,80 S circuit_read_hand_contents=true circuit_contents_read_mode=1
+e spark.belt/transport-belt@37,81 transport-belt 37,81 S circuit_read_hand_contents=true circuit_contents_read_mode=1
+e spark.belt/transport-belt@37,82 transport-belt 37,82 S circuit_read_hand_contents=true circuit_contents_read_mode=1
+e spark.belt/transport-belt@37,83 transport-belt 37,83 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e spark.frame/medium-electric-pole@32,83 medium-electric-pole 32,83
+e spark.frame/medium-electric-pole@38,81 medium-electric-pole 38,81
+e spark.in/fast-inserter@32,80 fast-inserter 32,80 W use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":6}'
+e spark.in/fast-inserter@32,81 fast-inserter 32,81 W use_filters=true filters='[{"index":1,"name":"copper-cable","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-cable","type":"item"},"comparator":"<","constant":7}'
+e spark.in/fast-inserter@32,82 fast-inserter 32,82 W use_filters=true filters='[{"index":1,"name":"stone-brick","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"stone-brick","type":"item"},"comparator":"<","constant":2}'
+e spark.maker/assembling-machine-2@40,81 assembling-machine-2 40,81 recipe=lightning-rod
+e spark.out/inserter@40,83 inserter 40,83
+e spark.out/passive-provider-chest@40,84 passive-provider-chest 40,84
+e spark.take/inserter@38,80 inserter 38,80 W use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"stone-brick","quality":"normal","comparator":"="}]'
+e spark.take/inserter@38,82 inserter 38,82 W use_filters=true filters='[{"index":1,"name":"copper-cable","quality":"normal","comparator":"="}]'
+e yard.pad/cargo-landing-pad@28,82 cargo-landing-pad 28,82 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"transport-belt","quality":"normal","comparator":"=","count":220},{"index":2,"name":"inserter","quality":"normal","comparator":"=","count":30},{"index":3,"name":"long-handed-inserter","quality":"normal","comparator":"=","count":4},{"index":4,"name":"fast-inserter","quality":"normal","comparator":"=","count":44},{"index":5,"name":"assembling-machine-2","quality":"normal","comparator":"=","count":13},{"index":6,"name":"chemical-plant","quality":"normal","comparator":"=","count":5},{"index":7,"name":"offshore-pump","quality":"normal","comparator":"=","count":1},{"index":8,"name":"pipe-to-ground","quality":"normal","comparator":"=","count":44},{"index":9,"name":"pipe","quality":"normal","comparator":"=","count":130},{"index":10,"name":"electric-mining-drill","quality":"normal","comparator":"=","count":15},{"index":11,"name":"medium-electric-pole","quality":"normal","comparator":"=","count":110},{"index":12,"name":"arithmetic-combinator","quality":"normal","comparator":"=","count":2},{"index":13,"name":"constant-combinator","quality":"normal","comparator":"=","count":4},{"index":14,"name":"decider-combinator","quality":"normal","comparator":"=","count":1},{"index":15,"name":"passive-provider-chest","quality":"normal","comparator":"=","count":9},{"index":16,"name":"storage-chest","quality":"normal","comparator":"=","count":3},{"index":17,"name":"solar-panel","quality":"normal","comparator":"=","count":40},{"index":18,"name":"accumulator","quality":"normal","comparator":"=","count":32},{"index":19,"name":"steel-plate","quality":"normal","comparator":"=","count":500},{"index":20,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":300},{"index":21,"name":"processing-unit","quality":"normal","comparator":"=","count":100},{"index":22,"name":"concrete","quality":"normal","comparator":"=","count":200},{"index":23,"name":"copper-cable","quality":"normal","comparator":"=","count":600},{"index":24,"name":"stone-brick","quality":"normal","comparator":"=","count":200},{"index":25,"name":"construction-robot","quality":"normal","comparator":"=","count":20},{"index":26,"name":"logistic-robot","quality":"normal","comparator":"=","count":15}]}]}'
+e yard.rod/lightning-rod@11,64 lightning-rod 11,64
+e yard.rod/lightning-rod@20,64 lightning-rod 20,64
+e yard.rod/lightning-rod@20,74 lightning-rod 20,74
+e yard.rod/lightning-rod@21,81 lightning-rod 21,81
+e yard.rod/lightning-rod@21,93 lightning-rod 21,93
+e yard.rod/lightning-rod@32,93 lightning-rod 32,93
+e yard.rod/lightning-rod@33,84 lightning-rod 33,84
+e yard.rod/lightning-rod@34,64 lightning-rod 34,64
+e yard.rod/lightning-rod@35,74 lightning-rod 35,74
+e yard.rod/lightning-rod@41,69 lightning-rod 41,69
+e yard.rod/lightning-rod@41,74 lightning-rod 41,74
+e yard.rod/lightning-rod@45,84 lightning-rod 45,84
+e yard.rod/lightning-rod@45,94 lightning-rod 45,94
+e yard.rod/lightning-rod@9,76 lightning-rod 9,76
+e yard.sun/medium-electric-pole@15,60 medium-electric-pole 15,60
+e yard.sun/medium-electric-pole@22,60 medium-electric-pole 22,60
+e yard.sun/medium-electric-pole@30,62 medium-electric-pole 30,62
+e yard.sun/medium-electric-pole@30,68 medium-electric-pole 30,68
+e yard.sun/medium-electric-pole@34,62 medium-electric-pole 34,62
+e yard.sun/medium-electric-pole@34,68 medium-electric-pole 34,68
+e yard.sun/medium-electric-pole@38,72 medium-electric-pole 38,72
+e yard.sun/solar-panel@13,59 solar-panel 13,59
+e yard.sun/solar-panel@13,62 solar-panel 13,62
+e yard.sun/solar-panel@17,59 solar-panel 17,59
+e yard.sun/solar-panel@17,62 solar-panel 17,62
+e yard.sun/solar-panel@20,59 solar-panel 20,59
+e yard.sun/solar-panel@20,62 solar-panel 20,62
+e yard.sun/solar-panel@24,59 solar-panel 24,59
+e yard.sun/solar-panel@24,62 solar-panel 24,62
+e yard.sun/solar-panel@28,62 solar-panel 28,62
+e yard.sun/solar-panel@28,65 solar-panel 28,65
+e yard.sun/solar-panel@28,68 solar-panel 28,68
+e yard.sun/solar-panel@28,71 solar-panel 28,71
+e yard.sun/solar-panel@32,62 solar-panel 32,62
+e yard.sun/solar-panel@32,65 solar-panel 32,65
+e yard.sun/solar-panel@32,68 solar-panel 32,68
+e yard.sun/solar-panel@32,71 solar-panel 32,71
+e yard.sun/solar-panel@36,62 solar-panel 36,62
+e yard.sun/solar-panel@36,65 solar-panel 36,65
+e yard.sun/solar-panel@36,68 solar-panel 36,68
+e yard.sun/solar-panel@36,71 solar-panel 36,71
