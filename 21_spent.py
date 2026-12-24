@@ -1,7 +1,7 @@
 """Step 21 (84h): blackout. The reactor's slot for spent cells was full (nothing took them out) and it stopped. A hand and a chest for the spent cells; day power from the solar panels sufficed to build them."""
 import sys; sys.path.insert(0, 'challenge/lib')
 from brain import *
-def spent(): b = BP(); E(b, "inserter", -15, -13, 4); E(b, "active-provider-chest" if 0 else "passive-provider-chest", -16, -13); return b
+def spent(): b = BP(); E(b, "fast-inserter", -15, -13, 4); E(b, "passive-provider-chest", -16, -13); return b
 if __name__ == "__main__":
     g = Game(sys.argv[1]); g.lua("for _,e in pairs(S.find_entities_filtered{name='entity-ghost',ghost_name='storage-chest'}) do e.destroy() end"); g.paste(spent()); t = g.tick()
     while g.tick()-t < 3600*60:
