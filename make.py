@@ -42,7 +42,7 @@ def smelter_cols(l, y0, xs, kind="stone-furnace"):
 
 # ---- stage 1a: smelters, the gear and circuit bench
 l = Lay("s1a")
-smelter_head(l, 84, iron_ore=100, coal=30, wood=40); smelter_cols(l, 84, (63, 61, 59)); smelter_head(l, 117, copper_ore=100, coal=30, wood=40); smelter_cols(l, 117, (63, 61))
+smelter_head(l, 84, iron_ore=100, coal=30, wood=40, spoilage=100); smelter_cols(l, 84, (63, 61, 59)); smelter_head(l, 117, copper_ore=100, coal=20, wood=20); smelter_cols(l, 117, (63, 61))
 l.poles(); l.save()
 l = Lay("int"); x, y = 50, 95      # the one bench everything else lives on: gears, cable into circuits
 l.put(RQ, x, y, **ask(iron_plate=100, copper_plate=60, stone=50))
@@ -65,12 +65,12 @@ l = Lay("s2b"); smelter_cols(l, 117, (59, 57)); l.poles(); l.save()
 # ---- the living part, on the plateau's west: fruit belt, ring of bioflux and nutrients, bacteria under it
 IC = "iron-chest"      # what no robot needs to see
 BC, FI, IN, LI = "biochamber", "fast-inserter", "inserter", "long-handed-inserter"
-l = Lay("portw"); l.put("roboport", 27, 90); l.poles(); l.save()
+l = Lay("portw"); l.put("roboport", 27, 89); l.poles(); l.save()
 def fruit_works(l, x, F, pulp="biochamber"):
     """Yumako and jellynut into one bioflux chamber between them: x..x+10, the fruit belt at F, the ring at F+6."""
     for cx, r, seed in ((x + 1, "yumako-processing", "yumako-seed"), (x + 5, "bioflux", None), (x + 9, "jellynut-processing", "jellynut-seed")):
         l.put(pulp if seed else BC, cx, F + 3, recipe=r)
-        l.put(LI, cx + 1, F + 1, "S", **filt(*([seed] if seed else []), "spoilage")); l.put(SC if seed else IC, cx + 1, F - 1)
+        l.put(LI, cx + 1, F + 1, "S", **filt(*([seed] if seed else []), "spoilage")); l.put(SC if seed else IC, cx + 1, F - 1, **(ask(**{seed: 1}) if seed else {}))
         l.put(IN, cx - 1, F + 5, "S", **filt("nutrients"))
         if seed: l.put(FI, cx - 1, F + 1, "N", **filt("yumako" if seed == "yumako-seed" else "jellynut"))
     for i in (F + 2, F + 4): l.put(FI, x + 3, i, "W", **filt("yumako-mash")); l.put(FI, x + 7, i, "E", **filt("jelly"))
@@ -101,7 +101,7 @@ l.belt((4, B), (36, B), (36, R), (4, R), (4, B + 1), last="N")
 fruit_works(l, 17, F, pulp=A1)
 l.put(BC, 8, 75, recipe="nutrients-from-bioflux"); l.put(IN, 7, 73, "N", **filt("bioflux", "nutrients")); l.put(FI, 9, 73, "S", **filt("nutrients")); l.put(IN, 8, 77, "N", **filt("spoilage"))
 # spoilage off the ring into a chest, one assembler turns it back into nutrients: also how the ring is started (spoilage carried into that chest)
-l.put(FI, 3, 75, "E", **filt("spoilage")); l.put(SC, 2, 75); l.put(IN, 2, 76, "N"); l.put(A1, 1, 78, recipe="nutrients-from-spoilage"); l.put(IN, 3, 78, "W", **filt("nutrients", "spoilage"))
+l.put(FI, 3, 75, "E", **filt("spoilage")); l.put(IC, 2, 75); l.put(IN, 2, 76, "N"); l.put(A1, 1, 78, recipe="nutrients-from-spoilage"); l.put(IN, 3, 78, "W", **filt("nutrients", "spoilage"))
 l.poles(); l.save()
 l = Lay("water1")      # from the plant's pipe, north round everything, into the ring from above
 for y in range(82, 61, -1): l.put("pipe", 86, y)
@@ -111,7 +111,7 @@ l.put("pipe-to-ground", 16, 65, "N"); l.put("pipe-to-ground", 16, 73, "S"); l.sa
 l = Lay("eggs")      # breeder at 17,75: its eggs go round a short belt back to itself, into a chest while fewer than three lie in stock, and into the packs
 l.put(BC, 17, 75, recipe="pentapod-egg"); l.put(FI, 17, 73, "N", **filt("nutrients")); l.put(FI, 17, 77, "S", **filt("nutrients")); l.put(IN, 18, 77, "N", **filt("spoilage"))
 l.put(FI, 19, 75, "W", **filt("pentapod-egg")); l.put(IN, 19, 76, "E", **filt("pentapod-egg")); l.belt((20, 75), (20, 76), (23, 76))
-l.put(IN, 22, 75, "S", **filt("pentapod-egg"), **when("pentapod-egg", "<", 3)); l.put(SC, 22, 74); l.poles(); l.save()
+l.put(IN, 22, 75, "S", **filt("pentapod-egg"), **when("pentapod-egg", "<", 3)); l.put(SC, 22, 74, **ask(pentapod_egg=1)); l.poles(); l.save()
 l = Lay("agri"); l.put(BC, 26, 75, recipe="agricultural-science-pack"); l.put(IN, 24, 76, "W", **filt("pentapod-egg")); l.put(FI, 26, 73, "N", **filt("bioflux", "nutrients")); l.put(IN, 27, 77, "N", **filt("spoilage"))
 l.put(IN, 28, 75, "W", **filt("agricultural-science-pack")); l.put(SC, 29, 75); l.poles(); l.save()
 l = Lay("ironline")

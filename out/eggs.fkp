@@ -11,5 +11,5 @@ e eggs8 transport-belt 21,76 E
 e eggs9 transport-belt 22,76 E
 e eggs10 transport-belt 23,76 E
 e eggs11 inserter 22,75 S use_filters=true filters='[{"index":1,"name":"pentapod-egg","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"pentapod-egg","type":"item"}}'
-e eggs12 storage-chest 22,74
+e eggs12 storage-chest 22,74 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"pentapod-egg","quality":"normal","comparator":"=","count":1}]}]}'
 e eggs13 medium-electric-pole 16,77

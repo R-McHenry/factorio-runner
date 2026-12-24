@@ -1,0 +1,49 @@
+# written by plans.py
+from s2
+[ # the eggs home
+  game --file lua/unload.lua only=pentapod-egg
+  at +1m
+  game --file lua/unload.lua
+]
+[ # the first three chambers
+  when have nutrients >= 20
+  carry spoilage 400 in @2,75
+  request @50,95 requester-chest iron-plate=100 copper-plate=50 nutrients=20 electronic-circuit=15 landfill=3 pentapod-egg=3
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h9: paste fast-inserter @49,95 E ghosts
+  when built h9
+  recipe @47,95 assembling-machine-1 biochamber
+  when made biochamber >= 2
+  paste out/eggs.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  request @50,95 requester-chest iron-plate=100 copper-plate=50 spoilage=170
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h10: paste fast-inserter @49,95 E ghosts
+  when built h10
+  recipe @47,95 assembling-machine-1 nutrients-from-spoilage
+  at +70s
+  request @50,95 requester-chest iron-plate=100 copper-plate=50 nutrients=20 electronic-circuit=15 landfill=3 pentapod-egg=3
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h11: paste fast-inserter @49,95 E ghosts
+  when built h11
+  recipe @47,95 assembling-machine-1 biochamber
+  when made biochamber >= 3
+  carry pentapod-egg 1 in @17,75
+  request @50,95 requester-chest iron-plate=100 copper-plate=100
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h12: paste fast-inserter @49,95 E ghosts
+  when built h12
+  recipe @47,95 assembling-machine-1 iron-gear-wheel
+  paste out/w_gear.fkp @0,0 ghosts
+  at +5m
+  save s3
+]
+end +25m

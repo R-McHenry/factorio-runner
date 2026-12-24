@@ -1,5 +1,5 @@
 fkp 3 s1a
-e s1a0 requester-chest 67,82 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-ore","quality":"normal","comparator":"=","count":100},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":30},{"index":3,"name":"wood","quality":"normal","comparator":"=","count":40}]}]}'
+e s1a0 requester-chest 67,82 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-ore","quality":"normal","comparator":"=","count":100},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":30},{"index":3,"name":"wood","quality":"normal","comparator":"=","count":40},{"index":4,"name":"spoilage","quality":"normal","comparator":"=","count":100}]}]}'
 e s1a1 fast-inserter 67,83 filter_mode=blacklist use_filters=true filters='[{"index":1,"name":"coal","quality":"normal","comparator":"="},{"index":2,"name":"wood","quality":"normal","comparator":"="},{"index":3,"name":"spoilage","quality":"normal","comparator":"="},{"index":4,"name":"carbon","quality":"normal","comparator":"="},{"index":5,"name":"rocket-fuel","quality":"normal","comparator":"="}]'
 e s1a2 inserter 66,82 E use_filters=true filters='[{"index":1,"name":"coal","quality":"normal","comparator":"="},{"index":2,"name":"wood","quality":"normal","comparator":"="},{"index":3,"name":"spoilage","quality":"normal","comparator":"="},{"index":4,"name":"carbon","quality":"normal","comparator":"="},{"index":5,"name":"rocket-fuel","quality":"normal","comparator":"="}]'
 e s1a3 transport-belt 67,84 W
@@ -67,7 +67,7 @@ e s1a64 inserter 59,80 S
 e s1a65 inserter 59,85
 e s1a66 stone-furnace 59,87
 e s1a67 inserter 59,88
-e s1a68 requester-chest 67,115 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-ore","quality":"normal","comparator":"=","count":100},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":30},{"index":3,"name":"wood","quality":"normal","comparator":"=","count":40}]}]}'
+e s1a68 requester-chest 67,115 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-ore","quality":"normal","comparator":"=","count":100},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":20},{"index":3,"name":"wood","quality":"normal","comparator":"=","count":20}]}]}'
 e s1a69 fast-inserter 67,116 filter_mode=blacklist use_filters=true filters='[{"index":1,"name":"coal","quality":"normal","comparator":"="},{"index":2,"name":"wood","quality":"normal","comparator":"="},{"index":3,"name":"spoilage","quality":"normal","comparator":"="},{"index":4,"name":"carbon","quality":"normal","comparator":"="},{"index":5,"name":"rocket-fuel","quality":"normal","comparator":"="}]'
 e s1a70 inserter 66,115 E use_filters=true filters='[{"index":1,"name":"coal","quality":"normal","comparator":"="},{"index":2,"name":"wood","quality":"normal","comparator":"="},{"index":3,"name":"spoilage","quality":"normal","comparator":"="},{"index":4,"name":"carbon","quality":"normal","comparator":"="},{"index":5,"name":"rocket-fuel","quality":"normal","comparator":"="}]'
 e s1a71 transport-belt 67,117 W
