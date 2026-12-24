@@ -1,0 +1,11 @@
+fkp 3 chests2
+cover power
+e w/assembling2887 assembling-machine-2 53,33 recipe=steel-chest connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"steel-chest","type":"item"}}'
+e w/assembling2891 assembling-machine-2 53,27 recipe=passive-provider-chest connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+e w/inserter2888 inserter 53,35 S
+e w/inserter2889 inserter 53,31 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"steel-chest","type":"item"}}'
+e w/inserter2892 inserter 53,25
+e w/inserter2893 inserter 54,29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+e w/inserter2895 inserter 53,29 S
+e w/storage2890 storage-chest 53,30
+e w/storage2894 storage-chest 54,30

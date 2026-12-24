@@ -1,0 +1,12 @@
+fkp 3 orehand
+cover power
+w 0 copper w/medium2877 w/medium1059
+w 1 copper w/medium1075 w/medium2877
+w 2 red w/medium2877 w/medium1059
+w 3 copper w/medium1059 w/medium1075
+w 4 red w/medium1075 w/medium1059
+e w/inserter2875 inserter 10,65 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-ore","type":"item"}}'
+e w/medium1059 medium-electric-pole 12,61
+e w/medium1075 medium-electric-pole 6,61
+e w/medium2877 medium-electric-pole 10,63
+e w/passive2876 passive-provider-chest 10,66

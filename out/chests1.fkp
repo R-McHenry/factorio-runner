@@ -1,0 +1,13 @@
+fkp 3 chests1
+cover power
+w 0 green w/iron2881 w/assembling2878
+w 1 green w/iron2881 w/inserter2880
+e w/assembling2878 assembling-machine-2 50,33 recipe=steel-chest connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"steel-chest","type":"item"}}' circuit_enabled=true circuit_condition='{"comparator":"<","constant":5,"first_signal":{"name":"steel-chest","type":"item"}}'
+e w/assembling2882 assembling-machine-2 50,27 recipe=storage-chest connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"storage-chest","type":"item"}}'
+e w/inserter2879 inserter 50,35 S
+e w/inserter2880 inserter 50,31 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"steel-chest","type":"item"}}' circuit_enabled=true circuit_condition='{"comparator":"<","constant":5,"first_signal":{"name":"steel-chest","type":"item"}}'
+e w/inserter2883 inserter 50,25
+e w/inserter2884 inserter 51,29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"storage-chest","type":"item"}}'
+e w/inserter2886 inserter 50,29 S
+e w/iron2881 iron-chest 50,30
+e w/storage2885 storage-chest 51,30

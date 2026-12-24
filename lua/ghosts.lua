@@ -1,0 +1,1 @@
+local s=game.surfaces.nauvis local c={} for _,g in pairs(s.find_entities_filtered{type="entity-ghost"}) do c[g.ghost_name]=(c[g.ghost_name] or 0)+1 end rcon.print("ghosts "..serpent.line(c)) rcon.print("decon "..#s.find_entities_filtered{to_be_deconstructed=true})

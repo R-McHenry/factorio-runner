@@ -2,37 +2,27 @@ fkp 3 ring2_c
 cover power
 w 0 red w/medium2092 w/assembling2478
 w 1 red w/medium2092 w/inserter2480
-w 2 red w/medium2093 w/assembling2481
-w 3 red w/medium2093 w/inserter2483
-w 4 red w/medium2093 w/assembling2484
-w 5 red w/medium2093 w/inserter2486
-w 6 red w/medium2094 w/assembling2487
-w 7 red w/medium2094 w/inserter2489
-w 8 red w/medium2094 w/assembling2490
-w 9 red w/medium2094 w/inserter2492
-w 10 red w/medium2095 w/assembling2493
-w 11 red w/medium2095 w/inserter2495
-w 12 red w/medium2095 w/assembling2496
-w 13 red w/medium2095 w/inserter2498
-w 14 red w/medium2096 w/assembling2499
-w 15 red w/medium2096 w/inserter2501
-w 16 red w/medium2096 w/assembling2502
-w 17 red w/medium2096 w/inserter2504
-w 18 red w/medium2097 w/assembling2505
-w 19 red w/medium2097 w/inserter2507
-w 20 copper w/medium2093 w/medium2092
-w 21 copper w/medium2094 w/medium2093
-w 22 copper w/medium2095 w/medium2094
-w 23 copper w/medium2096 w/medium2095
-w 24 copper w/medium2097 w/medium2096
-w 25 red w/medium2093 w/medium2092
-w 26 red w/medium2094 w/medium2093
-w 27 red w/medium2095 w/medium2094
-w 28 red w/medium2096 w/medium2095
-w 29 red w/medium2097 w/medium2096
+w 2 red w/medium2094 w/assembling2487
+w 3 red w/medium2094 w/inserter2489
+w 4 red w/medium2094 w/assembling2490
+w 5 red w/medium2094 w/inserter2492
+w 6 red w/medium2095 w/assembling2493
+w 7 red w/medium2095 w/inserter2495
+w 8 red w/medium2095 w/assembling2496
+w 9 red w/medium2095 w/inserter2498
+w 10 red w/medium2096 w/assembling2499
+w 11 red w/medium2096 w/inserter2501
+w 12 red w/medium2096 w/assembling2502
+w 13 red w/medium2096 w/inserter2504
+w 14 red w/medium2097 w/assembling2505
+w 15 red w/medium2097 w/inserter2507
+w 16 copper w/medium2095 w/medium2094
+w 17 copper w/medium2096 w/medium2095
+w 18 copper w/medium2097 w/medium2096
+w 19 red w/medium2095 w/medium2094
+w 20 red w/medium2096 w/medium2095
+w 21 red w/medium2097 w/medium2096
 e w/assembling2478 assembling-machine-2 47,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
-e w/assembling2481 assembling-machine-2 50,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
-e w/assembling2484 assembling-machine-2 53,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/assembling2487 assembling-machine-2 56,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/assembling2490 assembling-machine-2 59,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/assembling2493 assembling-machine-2 62,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
@@ -42,10 +32,6 @@ e w/assembling2502 assembling-machine-2 71,27 recipe=engine-unit circuit_enabled
 e w/assembling2505 assembling-machine-2 74,27 recipe=engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/inserter2479 inserter 47,25
 e w/inserter2480 inserter 48,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
-e w/inserter2482 inserter 50,25
-e w/inserter2483 inserter 51,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
-e w/inserter2485 inserter 53,25
-e w/inserter2486 inserter 54,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/inserter2488 inserter 56,25
 e w/inserter2489 inserter 57,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/inserter2491 inserter 59,25
@@ -61,7 +47,6 @@ e w/inserter2504 inserter 72,25 S circuit_enabled=true circuit_condition='{"comp
 e w/inserter2506 inserter 74,25
 e w/inserter2507 inserter 75,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/medium2092 medium-electric-pole 46,25
-e w/medium2093 medium-electric-pole 52,25
 e w/medium2094 medium-electric-pole 58,25
 e w/medium2095 medium-electric-pole 64,25
 e w/medium2096 medium-electric-pole 70,25

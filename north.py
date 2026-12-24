@@ -6,14 +6,19 @@ def coalhand(w):
     """The pit cannot keep up with the plastic: two hands take coal off the mine's belt for the store. Another takes ore, for concrete."""
     with w.stage("hands"):
         for y in (55, 56): w.put("fast-inserter", 34, y, "W", logi=("coal", "<", 600)); w.put("passive-provider-chest", 35, y)
+    with w.stage("orehand"):
         w.put("inserter", 10, 65, "N", logi=("iron-ore", "<", 200)); w.put("passive-provider-chest", 10, 66)
-        w.autopoles("hands", "iron2", [w.at[10, 65]])
+        w.autopoles("orehand", "iron2", [w.at[10, 65]])
 
 def chests(w):
     """Chests that make chests: steel, then the logistic kinds, each column of ring 2 feeding the one across."""
-    r = w.r2; A = dict(am="assembling-machine-2")
-    for k, i in ((10, "passive-provider-chest"), (12, "storage-chest")):
-        r.inner("L", k, "steel-chest", 20, "chests", **A); r.inner("U", k, i, 20, "chests", chain=True, **A)
+    r = w.r2; A = dict(am="assembling-machine-2"); lines = [w.clear(r.xc(k) - 1, 25, r.xc(k) + 1, 28) for k in (1, 2)]      # two engine makers give way: further east no port reaches
+    for k, i, st in ((1, "storage-chest", "chests1"), (2, "passive-provider-chest", "chests2")):          # the first pair stands on what the spidertron's trunk and the kit hold: an iron chest and a storage chest
+        r.inner("L", k, "steel-chest", 20, st, chest="iron-chest" if k == 1 else "storage-chest", **A); r.inner("U", k, i, 20, st, chain=True, **A)
+        if k == 1:                       # an iron chest is on no network: a wire says what it holds
+            x = r.xc(1); c = w.at[x, 30]
+            for e in (w.at[x, 33], w.at[x, 31]): e.attrs.update(circuit_enabled=True, circuit_condition=cond(("steel-chest", "<", 5))); w.link(c, e, "green")
+    return lines
 
 def chem(w):
     """The oil works as the router grew them: what it dropped goes to robots, what it added comes as a stage."""
@@ -113,15 +118,30 @@ def mall2(w):
     for k, i, n in ((3, "roboport", 2), (5, "space-platform-foundation", 100)): 
         if i in ("roboport", "space-platform-foundation"): r.inner("L", k, i, n, "mall2", inp="fast-inserter", **P)
 
+def plant2(w):
+    """The kit's reactor warms two exchangers and could warm four: the other side of it, with what the kit still holds."""
+    with w.stage("plant2"):
+        for x in range(-16, -8):
+            for y in range(-30, -16): w.hard.discard((x, y))
+        for x in (-14, -10):
+            w.put("heat-pipe", x, -17); w.put("heat-exchanger", x, -18); w.put("steam-turbine", x, -22); w.put("steam-turbine", x, -27)
+        w.put("pipe", -12, -18); w.pole(-12, -19, "main"); w.pole(-12, -24, "main")
+
+def ports2(w):
+    """Ports for the two eastern rings: their stores were out of the robots' reach."""
+    for st, x, y in (("port_n", 77, -27), ("port_e", 80, 31)):
+        with w.stage(st): w.put("roboport", x, y)
+        w.autopoles(st, "ring4" if y < 0 else "ring2", [w.at[x, y]])
+
 def all_north():
-    w = all_labs(); coalhand(w); chests(w); ring4(w); lines = chem(w); ring4in(w); bridge24(w); tops(w); mall2(w)
+    w = all_labs(); coalhand(w); w.chestlines = chests(w); ring4(w); lines = chem(w); ring4in(w); bridge24(w); tops(w); mall2(w); plant2(w); ports2(w)
     with w.stage("oil2"): w.pole(32, -43, "oil")
     w.autopoles("oil2", "oil", [e for e in w.ents.values() if e.stage == "oil2"])
     w.autopoles("silo", "ring4", [e for e in w.ents.values() if e.stage == "silo"])
     return w, lines
 
 if __name__ == "__main__":
-    w, lines = all_north(); w.write()
+    w, lines = all_north(); w.write(); print("\n".join(w.chestlines))
     print(len(lines), "pipes dropped"); open("drop.inc", "w").write("\n".join(lines) + "\n")
     es = [e for e in w.ents.values() if e.name == "oil-refinery"]
     for e in es: e.attrs["recipe"] = "advanced-oil-processing"

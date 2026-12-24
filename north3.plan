@@ -1,0 +1,90 @@
+# The oil works as the router grew them, ring 4's makers, the silo; the reactor's other half.
+from chests
+on keep repeat 1m when alert no-research do research low-density-structure rocket-fuel electric-engine robotics advanced-material-processing-2 concrete rocket-silo research-speed-1 research-speed-2 electric-energy-distribution-2 worker-robots-speed-2 mining-productivity-1 physical-projectile-damage-3 weapon-shooting-speed-3 solar-energy electric-energy-accumulators space-platform mining-productivity-2 research-speed-3 research-speed-4 productivity-module speed-module efficiency-module bulk-inserter advanced-combinators physical-projectile-damage-4 weapon-shooting-speed-4 worker-robots-storage-2 low-density-structure-productivity
+paste out/plant2.fkp @0,0 ghosts
+[ decon 3,-18,3,-18
+  decon 3,-13,3,-13
+  decon 3,-12,3,-12
+  decon 15,-32,15,-32
+  decon 21,-33,21,-33
+  decon 20,-33,20,-33
+  decon 19,-33,19,-33
+  decon 18,-33,18,-33
+  decon 17,-33,17,-33
+  decon 15,-31,15,-31
+  decon 18,-25,18,-25
+  decon 18,-34,18,-34
+  decon 17,-35,17,-35
+  decon 13,-35,13,-35
+  decon 12,-35,12,-35
+  decon 12,-34,12,-34
+  decon 12,-32,12,-32
+  decon 12,-31,12,-31
+  decon 12,-30,12,-30
+  decon 5,-35,5,-35
+  decon 3,-31,3,-31
+  decon 4,-31,4,-31
+  decon 5,-31,5,-31
+  decon 6,-31,6,-31
+  decon 18,-35,18,-35
+  decon 5,-36,5,-36
+  decon 5,-37,5,-37
+  decon 5,-38,5,-38
+  decon 4,-34,4,-34
+  decon 4,-44,4,-44
+  decon 13,-29,13,-29
+  decon 5,-29,5,-29
+  decon 4,-30,4,-30
+  decon 4,-32,4,-32
+  decon 2,-17,2,-17
+  decon 12,-17,12,-17
+  decon 14,-18,14,-18
+  decon 14,-28,14,-28
+  decon 26,-29,26,-29
+  decon 16,-29,16,-29
+  decon 4,-45,4,-45
+  decon 9,-33,9,-33
+  decon 5,-33,5,-33
+  decon 14,-35,14,-35
+  decon 14,-30,14,-30
+  decon 3,-34,3,-34
+  decon 14,-29,14,-29
+  decon 4,-29,4,-29
+  decon 1,-17,1,-17
+  decon 13,-17,13,-17
+  decon 14,-17,14,-17
+  decon 3,-33,3,-33
+  decon 17,-17,17,-17
+  decon 16,-17,16,-17
+  decon 15,-17,15,-17
+  decon 9,-18,9,-18
+  decon 9,-17,9,-17
+  decon 9,-16,9,-16
+  decon 10,-16,10,-16
+  decon 11,-16,11,-16
+  decon 12,-16,12,-16
+  decon 13,-16,13,-16
+  decon 28,-32,28,-32
+  decon 28,-31,28,-31
+  decon 28,-30,28,-30
+  decon 15,-29,15,-29
+  decon 9,-34,9,-34
+  at +40s
+  paste out/oil2.fkp @0,0 ghosts
+]
+[ when research processing-unit and research battery
+  paste out/ring4_b.fkp @0,0 ghosts
+  when research low-density-structure and research electric-engine and research robotics
+  paste out/ring4_c.fkp @0,0 ghosts
+  save north3
+  when have roboport >= 1
+  paste out/port_n.fkp @0,0 ghosts
+  at +1m
+  when have roboport >= 1
+  paste out/port_e.fkp @0,0 ghosts
+  when have rocket-silo >= 1
+  s: paste out/silo.fkp @0,0 ghosts
+  when built s
+  save silo
+]
+end +600m

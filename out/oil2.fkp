@@ -1,29 +1,29 @@
 fkp 3 oil2
 cover power
-w 0 copper w/medium3578 w/medium1970
-w 1 copper w/medium3576 w/medium3578
-w 2 copper w/medium3575 w/medium2546
-w 3 copper w/medium3577 w/medium1972
-w 4 copper w/medium1970 w/medium3576
-w 5 red w/medium3578 w/medium1970
-w 6 red w/medium3576 w/medium3578
-w 7 red w/medium3575 w/medium2546
-w 8 red w/medium3577 w/medium1972
+w 0 copper w/medium3591 w/medium1970
+w 1 copper w/medium3589 w/medium3591
+w 2 copper w/medium3588 w/medium2546
+w 3 copper w/medium3590 w/medium1972
+w 4 copper w/medium1970 w/medium3589
+w 5 red w/medium3591 w/medium1970
+w 6 red w/medium3589 w/medium3591
+w 7 red w/medium3588 w/medium2546
+w 8 red w/medium3590 w/medium1972
 w 9 red w/medium1970 w/Loil2rfa_m_m
-w 10 red w/medium3578 w/Loil2rfc_m_m
-w 11 red w/medium3576 w/Loil2rfb_m_m
-w 12 red w/medium3576 w/Loil2rfd_m_m
-w 13 red w/medium3577 w/Loil2ac_m_m
-w 14 red w/medium3577 w/Loil2lub_m_m
-w 15 red w/medium3576 w/Loil2sfa_m_m
-w 16 red w/medium3578 w/Loil2sfb_m_m
-w 17 red w/medium3577 w/Loil2tb_m_m
-w 18 red w/medium3575 w/Loil2ta_m_m
-w 19 red w/medium3576 w/inserter3238
-w 20 red w/medium3576 w/inserter3239
-w 21 red w/medium3578 w/inserter3242
-w 22 red w/medium3578 w/inserter3243
-w 23 red w/medium3578 w/transport3249
+w 10 red w/medium3591 w/Loil2rfc_m_m
+w 11 red w/medium3589 w/Loil2rfb_m_m
+w 12 red w/medium3589 w/Loil2rfd_m_m
+w 13 red w/medium3590 w/Loil2ac_m_m
+w 14 red w/medium3590 w/Loil2lub_m_m
+w 15 red w/medium3589 w/Loil2sfa_m_m
+w 16 red w/medium3591 w/Loil2sfb_m_m
+w 17 red w/medium3590 w/Loil2tb_m_m
+w 18 red w/medium3588 w/Loil2ta_m_m
+w 19 red w/medium3589 w/inserter3238
+w 20 red w/medium3589 w/inserter3239
+w 21 red w/medium3591 w/inserter3242
+w 22 red w/medium3591 w/inserter3243
+w 23 red w/medium3591 w/transport3249
 w 24 red w/medium3010 w/transport3274
 w 25 copper w/medium2546 w/medium1972
 w 26 red w/medium2546 w/medium1972
@@ -213,10 +213,10 @@ e w/medium1970 medium-electric-pole 26,-18
 e w/medium1972 medium-electric-pole 26,-34
 e w/medium2546 medium-electric-pole 24,-42
 e w/medium3010 medium-electric-pole 44,-33
-e w/medium3575 medium-electric-pole 32,-43
-e w/medium3576 medium-electric-pole 33,-18
-e w/medium3577 medium-electric-pole 35,-34
-e w/medium3578 medium-electric-pole 31,-16
+e w/medium3588 medium-electric-pole 32,-43
+e w/medium3589 medium-electric-pole 33,-18
+e w/medium3590 medium-electric-pole 35,-34
+e w/medium3591 medium-electric-pole 31,-16
 e w/passive3237 passive-provider-chest 38,-34
 e w/requester3233 requester-chest 35,-37 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"sulfur","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":50,"index":4,"name":"iron-ore","quality":"normal"}],"index":1}]}'
 e w/transport3246 transport-belt 27,-17 E
