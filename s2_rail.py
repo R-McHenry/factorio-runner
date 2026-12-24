@@ -65,10 +65,21 @@ UN = [{"type": "empty", "compare_type": "or"}, INACT(15)]
 def auto():
     """every train set to run by its timetable (the switch in its window)"""
     return lua("local n=0 for _,t in pairs(game.train_manager.get_trains{}) do if t.manual_mode and #t.carriages==4 then t.manual_mode=false n=n+1 end end P('set to run',n)")
-def fuel_rule(station="Fe smelter", n=6):
-    """each train goes to the station with coal hands when a locomotive has fewer than n coal"""
-    return lua(f"""local k=0 for _,t in pairs(game.train_manager.get_trains{{}}) do local s=t.get_schedule() if s.interrupt_count==0 then
-      s.add_interrupt{{name='fuel',inside_interrupt=false,conditions={{{{type='fuel_item_count_any',compare_type='or',condition={{first_signal={{type='item',name='coal'}},constant={n},comparator='<'}}}}}},targets={{{{station='{station}',wait_conditions={{{{type='time',compare_type='or',ticks=1500}}}}}}}}}} k=k+1 end end P('fuel rule on',k)""")
+def fuel_rule(station="Coal mine", n=6):
+    """each train goes to the coal station, where hands fill both locomotives, when one has fewer than n coal"""
+    return lua(f"""local k=0 for _,t in pairs(game.train_manager.get_trains{{}}) do local s=t.get_schedule() for i=s.interrupt_count,1,-1 do s.remove_interrupt(i) end
+      s.add_interrupt{{name='fuel',inside_interrupt=false,conditions={{{{type='fuel_item_count_any',compare_type='or',condition={{first_signal={{type='item',name='coal'}},constant={n},comparator='<'}}}}}},targets={{{{station='{station}',wait_conditions={{{{type='time',compare_type='or',ticks=1800}}}}}}}}}} k=k+1 end P('fuel rule on',k)""")
+def fuel_hands(p, st, west=True):
+    """beside a coal platform: from the outermost chests on to both locomotives"""
+    q = Plat(st, west)
+    p.ins(*q.at(2, 7), q.fwd); p.chest(*q.at(2, 6), "wooden-chest", bar=4); p.ins(*q.at(1, 6), q.inn); p.add("medium-electric-pole", *q.at(3, 6))
+    p.ins(*q.at(2, 21), q.back); p.chest(*q.at(2, 22), "wooden-chest", bar=4); p.ins(*q.at(1, 22), q.inn); p.add("medium-electric-pole", *q.at(3, 22))
+def coal_more():
+    p = Plan("coal more")
+    p.add(DR, 48, 45, N)
+    p.belt([(39, 46), (46, 46)]); p.ug(47, 46, 51, 46)
+    for x, y, d in ((39, 47, N), (42, 47, N), (45, 47, N)): p.add(DR, x, y, d)
+    poles(p, [(48, 48)]); fuel_hands(p, COAL); return p
 def tlook():
     return lua("local N={} for k,v in pairs(defines.train_state) do N[v]=k end for _,t in pairs(game.train_manager.get_trains{}) do local s=t.schedule local f={} for _,l in pairs(t.locomotives.front_movers) do f[#f+1]=l.get_fuel_inventory().get_item_count() end for _,l in pairs(t.locomotives.back_movers) do f[#f+1]=l.get_fuel_inventory().get_item_count() end P(t.id,N[t.state],'to',s and s.records[s.current].station,'cargo',serpent.line(t.get_contents()):gsub('quality = \"normal\"',''),'fuel',table.concat(f,'/'),'at',math.floor(t.front_stock.position.x),math.floor(t.front_stock.position.y)) end")
 def trains1():

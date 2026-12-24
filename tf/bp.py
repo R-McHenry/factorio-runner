@@ -235,3 +235,12 @@ def standing(p, ignore=()):
     r = [x for x in r if not ("rail" in x.split(" on ")[0] and "rail" in x.split(" on ")[1])]
     if r: print(f"  ! {p.name}: {len(r)} stand in the way:", r[:8])
     return r
+
+_run0 = run
+def run(ticks):
+    """time moves on; the research list is kept in the queue, as a player who looks in would do"""
+    r = _run0(ticks)
+    if tick() - run.last > 3600: run.last = tick(); rq()
+    return r
+run.last = 0
+def mins(m): return run(m*3600)

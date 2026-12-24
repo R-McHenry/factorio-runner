@@ -27,7 +27,7 @@ def mine_cu():
     p = Plan("copper load")
     for x in (-57, -54, -50, -47, -43): p.add(DR, x, 23, S); p.add(DR, x, 27, N)
     p.belt([(-57, 26), (-39, 26), (-39, 14), (-38, 14), (-38, 29)])
-    poles(p, [(-51, 25), (-51, 27), (-44, 25), (-44, 27), (-37, 31)])
+    poles(p, [(-51, 25), (-51, 27), (-44, 25), (-44, 27), (-37, 31), (-56, 30), (-56, 22)])
     load(p, CU_MINE, True); return p
 def smelt_pair(inn, outt, ore, sides=("w",), name="smelter", hand="inserter", furnace="stone-furnace"):
     """a smelter behind stub inn, its plates loaded at stub outt, with the poles that join both to the big pole at (cin+15, 82)"""
@@ -43,5 +43,14 @@ def smelt_pair(inn, outt, ore, sides=("w",), name="smelter", hand="inserter", fu
     return p
 def power3():
     p = Plan("power 3"); big(p, [(184, 52)]); poles(p, [(-24, 28), (-30, 28)]) ; return p
+def trains3():
+    p = Plan("trains 3")
+    train(p, CU_IN, "copper-ore", "Cu mine", "Cu smelter", cond=cond_load(0), group="Copper ore")
+    for q in p.sched: q["schedule"]["records"][1]["wait_conditions"] = UN
+    return p
+def coal_round():
+    """the coal train calls at the copper smelter too"""
+    return lua("""for _,t in pairs(game.train_manager.get_trains{}) do local s=t.get_schedule() if s.group=='Coal' then local r=s.get_records() if #r==2 then
+      s.add_record{station='Cu smelter',wait_conditions=r[2].wait_conditions} P('coal train calls at',#s.get_records(),'stations') end end end""")
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)
