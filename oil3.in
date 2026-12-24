@@ -209,10 +209,18 @@ from rg
   at +20s
   when have sulfur >= 45
   carry sulfur 45 in @30,-74 --name iron-chest
+  when made electric-engine-unit >= 201
+  recipe @33,-33 assembling-machine-2 wooden-chest
+  recipe @39,-33 assembling-machine-2 wooden-chest
+  when made processing-unit >= 272
+  recipe @35,-74 assembling-machine-2 wooden-chest
+  recipe @41,-74 assembling-machine-2 wooden-chest
 ]
 [ # concrete all the while
   when research concrete and built bl
   co: paste out/concrete.fkp @0,0 ghosts
+  when made concrete >= 1010
+  recipe @49,-24 assembling-machine-2 wooden-chest
 ]
 [ # speed modules: the three wells first, then red circuits; in between the chests, as soon as they are known
   when research speed-module and made chemical-plant >= 9 and made pipe-to-ground >= 80
@@ -243,11 +251,16 @@ from rg
   when made speed-module >= 42
   recipe @58,-1 assembling-machine-2 wooden-chest
 ]
-[ # the rocket's goods
-  when research low-density-structure
-  ld: paste out/lds.fkp @0,0 ghosts
+[ # the rocket's goods, fuel first: one bench makes four a minute
   when research rocket-fuel
   fu: paste out/fuel.fkp @0,0 ghosts
+  when research low-density-structure
+  ld: paste out/lds.fkp @0,0 ghosts
+  when made low-density-structure >= 51      # each good stops at what the rocket wants: more is copper, plastic and iron lost to the studies
+  recipe @53,-18 assembling-machine-2 wooden-chest
+  recipe @59,-18 assembling-machine-2 wooden-chest
+  when made rocket-fuel >= 51
+  recipe @42,-27 assembling-machine-2 wooden-chest
 ]
 [ # the silo's bench and the platform's floor, filled while the last study runs
   when research robotics
@@ -455,6 +468,9 @@ from rg
 ]
 [ # the guards of the north-west (the water) and of the west (the mines)
   when built gu
+  g4: paste out/guard4.fkp @0,0 ghosts
+  when built g4 and have firearm-magazine >= 40
+{GUNS4:5}
   g3: paste out/guard3.fkp @0,0 ghosts
   g2: paste out/guard2.fkp @0,0 ghosts
   when built g3 and have firearm-magazine >= 40
@@ -470,6 +486,7 @@ from rg
 ]
 [ # more rounds at once, then the hands and pipes of the last benches: the arm lets go of the copper it holds, then iron alone
   when made gun-turret >= 32
+  when made gun-turret >= 40
   remove 31,1,31,1
   at +15s
   paste out/t31b.fkp @0,0 force
@@ -477,7 +494,8 @@ from rg
   when have firearm-magazine >= 160
 {GUNS}
   at +20s
-  when have firearm-magazine >= 80
+  when have firearm-magazine >= 120
+{GUNS4:5}
 {GUNS3:5}
 {GUNS2:5}
   recipe @32,-1 assembling-machine-2 fast-inserter      # the hands of the last benches
@@ -498,12 +516,14 @@ from rg
   when made firearm-magazine >= 460      # enough: rounds eat a sixth of the iron
   recipe @32,-1 assembling-machine-2 wooden-chest
   at +8m
-  when have firearm-magazine >= 160
+  when have firearm-magazine >= 240
 {GUNS}
+{GUNS4}
   recipe @32,-1 assembling-machine-2 firearm-magazine
   at +10m
-  when have firearm-magazine >= 160
+  when have firearm-magazine >= 240
 {GUNS}
+{GUNS4}
   recipe @32,-1 assembling-machine-2 wooden-chest
   at +10m
   when have firearm-magazine >= 160
@@ -513,4 +533,4 @@ from rg
 {GUNS}
 ]
 {SPIDER}
-end 2h30m
+end 2h40m
