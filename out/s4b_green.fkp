@@ -11,6 +11,8 @@ w 0 copper P_-46_-114 P_-50_-114
 w 0 copper P_-46_-118 P_-50_-118
 w 0 copper P_-51_-111 P_-55_-111
 w 0 copper P_-57_-81 P_-57_-85
+w 0 copper P_-34_-103 P_-34_-98
+w 0 copper P_-34_-103 P_-39_-103
 w 0 copper P_-47_-103 P_-47_-108
 w 0 copper P_-47_-108 P_-51_-111
 w 0 copper P_-55_-90 P_-57_-85
@@ -23,7 +25,6 @@ w 0 copper P_-63_-93 P_-69_-94
 w 0 copper P_-57_-118 P_-63_-115
 w 0 copper P_-32_-90 P_-39_-90
 w 0 copper P_-50_-118 P_-57_-118
-w 0 copper P_-34_-98 P_-39_-103
 w 0 copper P_-42_-98 P_-47_-103
 w 0 copper P_-50_-80 P_-57_-81
 w 0 copper P_-50_-98 P_-55_-103
@@ -101,6 +102,7 @@ e P_-51_-111 medium-electric-pole -51,-111
 e P_-39_-103 medium-electric-pole -39,-103
 e P_-42_-111 medium-electric-pole -42,-111
 e P_-36_-111 medium-electric-pole -36,-111
+e P_-34_-103 medium-electric-pole -34,-103
 e P_-57_-85 medium-electric-pole -57,-85
 e P_-57_-81 medium-electric-pole -57,-81
 e P_-50_-80 medium-electric-pole -50,-80

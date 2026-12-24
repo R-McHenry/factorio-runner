@@ -2,10 +2,10 @@
 from lib import *
 from make_s1 import slot
 a = Lay("s8a_scrap"); a.tl(REC, -68, -87, "E")
-# the gate: scrap comes in only while the ring holds fewer than 850 pieces, or it fills up and stands still for ever
+# the gate: scrap comes in only while the ring holds fewer than 550 pieces (one lane holds 690), or it fills up and stands still for ever
 a.add(BELT, -64, -91, "N", key="tap", circuit_read_hand_contents="true", circuit_contents_read_mode=2); a.add("arithmetic-combinator", -71, -90, "N", key="sum", arithmetic_conditions=SUM)
-for y in (-91, -90, -89, -87, -86): k = a.ins(-69, y, "W", FAST, **when("signal-T", 850))
-for y in (-92, -93, -95): k = a.ins(-69, y, "W", FAST, **when("signal-T", 850))
+for y in (-91, -90, -89, -87, -86): k = a.ins(-69, y, "W", FAST, **when("signal-T", 550))
+for y in (-92, -93, -95): k = a.ins(-69, y, "W", FAST, **when("signal-T", 550))
 for y in (-88, -86, -84, -82, -80): a.ins(-59, y, "E", FAST)
 a.write()
 b = Lay("s8b_am2")
