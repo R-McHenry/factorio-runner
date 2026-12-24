@@ -1,0 +1,146 @@
+# after2 went on from a hand save at 12h03 (h12): the hundred `on ... carry` rules became one rule (lua/supply.lua)
+from h12
+[ when research logistic-system
+  ck: paste ../layouts/chests.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 140,8:140,15 155,7:154,15
+  bn: paste ../layouts/benches.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 147,-4:151,3 137,-8:130,-3
+  cc: paste ../layouts/concrete.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 158,115:161,107
+  be: paste ../layouts/better.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 157,132:149,133 141,135:149,133
+  b2: paste ../layouts/bat2.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 203,104:198,97
+  sm: paste ../layouts/sunmake.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 161,139:157,132 145,144:153,141
+  save botfed
+]
+[ when research rocket-silo
+  sb: paste ../layouts/silobench.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 273,38:264,38
+  ob: paste ../layouts/orbit.fkp @0,0 ghosts
+  lp: paste ../layouts/landing.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 145,92:139,86
+  game --file ../lua/hook.lua 272,78:264,77 272,94:264,95 276,46:273,38 279,-8:274,-15 273,6:266,1 273,22:264,22
+  save siloed
+  when have rocket-silo >= 1
+  sl: paste ../layouts/silo.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 288,49:292,41
+  when built sl
+  save silo
+  when made space-science-pack >= 1
+  save launched
+  stop
+]
+[ when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  s0: paste ../layouts/sun0.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 156,205:161,199
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  s1: paste ../layouts/sun1.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 129,205:147,205
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  s2: paste ../layouts/sun2.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 111,205:129,205
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  s3: paste ../layouts/sun3.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 147,223:147,205
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  s4: paste ../layouts/sun4.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 129,223:129,205
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  s5: paste ../layouts/sun5.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 111,223:111,205
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  s6: paste ../layouts/sun6.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 147,241:147,223
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  s7: paste ../layouts/sun7.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 129,241:129,223
+]
+on fix repeat 15m when time >= 8h40m do paste ../layouts/guard.fkp @0,0 ghosts
+on fixl repeat 15m when time >= 8h40m do paste ../layouts/lasers1.fkp @0,0 ghosts
+on fix3 repeat 15m when time >= 8h40m do paste ../layouts/lasers3.fkp @0,0 ghosts
+on keep repeat 2m when time >= 1m do game --file ../lua/research.lua construction-robotics physical-projectile-damage*2 weapon-shooting-speed*2 worker-robots-speed*2 repair-pack laser laser-turret laser-weapons-damage*3 laser-shooting-speed*3 physical-projectile-damage*4 logistic-system worker-robots-storage-1 production-science-pack rocket-silo research-speed*4 mining-productivity*2 stronger-explosives-1 inserter-capacity-bonus*3 worker-robots-speed*4 worker-robots-storage-2 advanced-material-processing-2 automation-3 effect-transmission uranium-processing nuclear-power flammables radar space-science-pack mining-productivity-3
+on sup repeat 3m when time >= 8h40m do game --file ../lua/supply.lua
+[ when time >= 13h15m
+  save h1315
+]
+[ when time >= 14h15m
+  save h1415
+]
+[ when time >= 15h15m
+  save h1515
+]
+[ when time >= 16h15m
+  save h1615
+]
+[ when time >= 17h15m
+  save h1715
+]
+[ when time >= 18h15m
+  save h1815
+]
+[ when time >= 19h15m
+  save h1915
+]
+[ when time >= 20h15m
+  save h2015
+]
+[ when time >= 21h15m
+  save h2115
+]
+[ when time >= 22h15m
+  save h2215
+]
+[ when time >= 23h15m
+  save h2315
+]
+[ when time >= 24h15m
+  save h2415
+]
+[ when time >= 25h15m
+  save h2515
+]
+[ when time >= 26h15m
+  save h2615
+]
+[ when time >= 27h15m
+  save h2715
+]
+[ when time >= 28h15m
+  save h2815
+]
+[ when time >= 29h15m
+  save h2915
+]
+[ when time >= 30h15m
+  save h3015
+]
+[ when time >= 31h15m
+  save h3115
+]
+[ when time >= 32h15m
+  save h3215
+]
+[ when time >= 33h15m
+  save h3315
+]
+[ when time >= 34h15m
+  save h3415
+]
+[ when time >= 35h15m
+  save h3515
+]
+[ when time >= 36h15m
+  save h3615
+]
+[ when time >= 37h15m
+  save h3715
+]
+[ when time >= 38h15m
+  save h3815
+]
+[ when time >= 39h15m
+  save h3915
+]
+end 5000m

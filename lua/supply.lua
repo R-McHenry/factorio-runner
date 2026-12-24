@@ -1,0 +1,15 @@
+-- supply.lua: robots are asked (item requests, as `fk carry` makes them) to bring rounds to guns that run low and packs no belt brings to the labs.
+-- one rule in place of a hundred `on ... carry` rules, which slowed the game to a tenth
+local s=game.surfaces.nauvis local f=game.forces.player local stock={}
+for _,l in pairs(f.logistic_networks) do for _,n in pairs(l) do for _,i in pairs{"firearm-magazine","piercing-rounds-magazine","military-science-pack","space-science-pack","repair-pack"} do stock[i]=(stock[i] or 0)+n.get_item_count(i) end end end
+local asked={} for _,p in pairs(s.find_entities_filtered{type="item-request-proxy",force=f}) do if p.proxy_target then asked[p.proxy_target.unit_number]=true end end
+local out={}
+local function ask(e,id,item,n) local v=e.get_inventory(id) local spots,left={},n
+ for i=1,#v do local st=v[i] local k=0 if not st.valid_for_read then if st.can_set_stack{name=item,count=1} then k=200 end elseif st.name==item then k=math.max(0,prototypes.item[item].stack_size-st.count) end
+  if k>0 and left>0 then local c=math.min(k,left) spots[#spots+1]={inventory=id,stack=i-1,count=c} left=left-c end end
+ if #spots>0 then s.create_entity{name="item-request-proxy",position=e.position,force=f,target=e,modules={{id={name=item,quality="normal"},items={in_inventory=spots}}}} out[item]=(out[item] or 0)+1 stock[item]=stock[item]-n return true end end
+for _,g in pairs(s.find_entities_filtered{name="gun-turret",force=f}) do local v=g.get_inventory(defines.inventory.turret_ammo) if not asked[g.unit_number] and v.get_item_count()<15 and stock["firearm-magazine"]>=10 then ask(g,defines.inventory.turret_ammo,"firearm-magazine",10) end end
+local L=s.find_entities_filtered{name="lab",force=f}
+for _,k in pairs{{"military-science-pack",8},{"space-science-pack",20}} do local low={} for _,l in pairs(L) do if not asked[l.unit_number] and l.get_inventory(defines.inventory.lab_input).get_item_count(k[1])<k[2]/2 then low[#low+1]=l end end
+ local n=math.min(k[2],math.floor((stock[k[1]] or 0)/math.max(1,#low))) if #low>0 and n>=2 then for _,l in pairs(low) do if ask(l,defines.inventory.lab_input,k[1],n) then asked[l.unit_number]=true end end end end
+rcon.print("supply "..serpent.line(out))
