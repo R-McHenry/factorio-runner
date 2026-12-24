@@ -86,6 +86,7 @@ def courier(n, seeds=40):
     o = []
     for i in range(n): o += load(jellynut_seed=seeds) + go(268, -108) + [G(f"putinto.lua item=jellynut-seed n={seeds} at=273,-103"), G("take.lua item=jellynut box=266,-104,268,-101"), "  at +2m30s"] + home() + unload(1)
     return o
+CHEM = ["on plas repeat 4m when have plastic-bar < 150 do recipe @14,69 biochamber bioplastic", "on sulf repeat 5m when have sulfur < 60 and have plastic-bar >= 150 do recipe @14,69 biochamber biosulfur"]
 FEED = SEED + ["on unjam repeat 45s when time >= 1m do game --file lua/unjam.lua", "on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94", "on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,121"]
 plan("s6", "s5", [FEED,
     block("the jellynut round", ask(60, 105, inserter=20, transport_belt=20), courier(8), ["  save s6"]),
@@ -94,16 +95,17 @@ plan("s6", "s5", [FEED,
     ["request @67,115 requester-chest iron-plate=100 spoilage=100"],
     block("oil: one well, to open its processing", ["  when research oil-gathering"], ask(50, 95, iron_plate=100, copper_plate=60, steel_plate=5, iron_gear_wheel=10, electronic_circuit=5, pipe=10), rehand(49, 95, "E"), job(47, 95, "pumpjack", 1), ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 iron-gear-wheel", "  op: paste out/oil.fkp @0,0 ghosts", G("wireup.lua surface=gleba")]),
     block("labs", paste("labs3")),
-    ["on keep repeat 1m when alert no-research do research plastics sulfur-processing advanced-circuit chemical-science-pack solar-energy", "research fluid-handling oil-gathering plastics"],
+    ["on keep repeat 1m when alert no-research do research electric-mining-drill plastics sulfur-processing advanced-circuit chemical-science-pack concrete", "research electric-mining-drill fluid-handling oil-gathering plastics"],
 ], "70m")
 
 RAID = "74,-79 72,-79 76,-79 72,-76".split(); RAID = " ".join("-" + q for q in RAID)
 plan("s7", "s6", [FEED,
-    ["request @60,105 requester-chest inserter=20 transport-belt=20 copper-plate=20", "research electric-mining-drill advanced-oil-processing battery lubricant electric-engine low-density-structure concrete"],
-    block("the jellynut round, one raid on the western nests in between", courier(1), load(gun_turret=4, firearm_magazine=60), go(-72, -74), ["  at +10s", G("spi.lua"), G(f"guns.lua rounds=10 {RAID}"), "  at +2m30s", G("loot.lua"), "  at +40s", G("loot.lua"), "  at +40s", G("guns.lua back -82,-84,-66,-72"), "  at +30s", G("spi.lua")], home(), ["  raid: " + G("unload.lua only=pentapod-egg").strip(), "  at +1m", G("unload.lua"), "  at +1m"], courier(12)),
+    ["request @60,105 requester-chest inserter=20 transport-belt=20 copper-plate=20", "research advanced-oil-processing battery lubricant electric-engine low-density-structure concrete"],
+    block("the jellynut round", courier(14)),
     block("a stone mine north of the base", ["  when research electric-mining-drill"], ask(50, 95, iron_plate=100, iron_gear_wheel=30, electronic_circuit=20), rehand(49, 95, "E"), job(47, 95, "electric-mining-drill", 6), ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 iron-gear-wheel", "  decon 144,120,145,120", "  at +40s"], paste("mine", "mi")),
     block("engines, pipe, blue packs on the first two benches", ["  recipe @63,95 assembling-machine-1 engine-unit", "  recipe @60,92 assembling-machine-1 engine-unit", "  recipe @78,119 assembling-machine-1 chemical-science-pack", "  recipe @75,122 assembling-machine-1 chemical-science-pack", "  recipe @75,116 assembling-machine-1 pipe", "  paste out/f12.fkp @0,0 ghosts"], ask(60, 95, iron_plate=50, iron_gear_wheel=30, electronic_circuit=30, transport_belt=8, steel_plate=10, pipe=20), ask(75, 119, iron_plate=30, stone=100, engine_unit=8, advanced_circuit=12, sulfur=8), ask(58, 76, automation_science_pack=10, logistic_science_pack=10, chemical_science_pack=10)),
     block("advanced circuits on two sides of the red bench, their cable on one of the green", ["  recipe @47,105 assembling-machine-1 advanced-circuit", "  recipe @50,102 assembling-machine-1 advanced-circuit", "  recipe @57,105 assembling-machine-1 copper-cable"], ask(50, 105, copper_plate=30, iron_gear_wheel=30, electronic_circuit=20, plastic_bar=20, copper_cable=40), ["  decon 64,101,64,101"]),
     block("steel again once copper has stock", ask(67, 115, iron_plate=100, rocket_fuel=10)),
-    block("eggs into chambers: plastic, sulfur, spares", ["  decon 14,70,14,70"], paste("chem1", "ch"), paste("eggs", "eg"), ["  when done raid", "  when have landfill >= 3"], ask(50, 95, iron_plate=100, copper_plate=60, electronic_circuit=20, landfill=5, nutrients=10), [PUT("pentapod-egg", 1, 17, 75)], ["  paste out/s_open.fkp @0,0 ghosts", "  recipe @51,99 assembling-machine-1 biochamber", PUT("pentapod-egg", 1, 51, 99), "  bp: paste out/bp.fkp @0,0 ghosts", "  when built bp", PUT("pentapod-egg", 1, 51, 99), "  su: paste out/su.fkp @0,0 ghosts", "  when built su", "  decon 19,76,19,76", "  decon 22,75,22,75", PUT("pentapod-egg", 9, 51, 99), "  at +6m", "  recipe @51,99 assembling-machine-1 electronic-circuit", "  paste out/s_circ.fkp @0,0 ghosts"]),
+    block("the breeder's chamber turns to plastic and sulfur", ["  decon 14,70,14,70", "  decon 17,75,17,75"], paste("chem1", "ch"), ["  at +30s", "  bp: paste out/bp.fkp @0,0 ghosts"]),
+    CHEM, ["on keep repeat 1m when alert no-research do research advanced-oil-processing battery lubricant electric-engine low-density-structure concrete robotics processing-unit logistic-robotics advanced-material-processing-2"],
 ], "100m")

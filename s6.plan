@@ -239,6 +239,6 @@ request @67,115 requester-chest iron-plate=100 spoilage=100
   paste out/labs3.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
 ]
-on keep repeat 1m when alert no-research do research plastics sulfur-processing advanced-circuit chemical-science-pack solar-energy
-research fluid-handling oil-gathering plastics
+on keep repeat 1m when alert no-research do research electric-mining-drill plastics sulfur-processing advanced-circuit chemical-science-pack concrete
+research electric-mining-drill fluid-handling oil-gathering plastics
 end +70m

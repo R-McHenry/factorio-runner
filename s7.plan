@@ -5,8 +5,8 @@ on unjam repeat 45s when time >= 1m do game --file lua/unjam.lua
 on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
 on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,121
 request @60,105 requester-chest inserter=20 transport-belt=20 copper-plate=20
-research electric-mining-drill advanced-oil-processing battery lubricant electric-engine low-density-structure concrete
-[ # the jellynut round, one raid on the western nests in between
+research advanced-oil-processing battery lubricant electric-engine low-density-structure concrete
+[ # the jellynut round
   game --file lua/load.lua jellynut-seed=40
   at +50s
   game --file lua/load.lua jellynut-seed=40
@@ -29,26 +29,18 @@ research electric-mining-drill advanced-oil-processing battery lubricant electri
   at +6s
   game --file lua/unload.lua
   at +1m
-  game --file lua/load.lua gun-turret=4 firearm-magazine=60
+  game --file lua/load.lua jellynut-seed=40
   at +50s
-  game --file lua/load.lua gun-turret=4 firearm-magazine=60
+  game --file lua/load.lua jellynut-seed=40
   at +40s
   game --file lua/spi.lua
-  game --file lua/spider.lua go -72,-74
+  game --file lua/spider.lua go 268,-108
   at +25s
-  game --file lua/spider.lua go -72,-74
+  game --file lua/spider.lua go 268,-108
   at +6s
-  at +10s
-  game --file lua/spi.lua
-  game --file lua/guns.lua rounds=10 -74,-79 -72,-79 -76,-79 -72,-76
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
   at +2m30s
-  game --file lua/loot.lua
-  at +40s
-  game --file lua/loot.lua
-  at +40s
-  game --file lua/guns.lua back -82,-84,-66,-72
-  at +30s
-  game --file lua/spi.lua
   game --file lua/spider.lua go 84,119
   at +25s
   game --file lua/spider.lua go 84,119
@@ -57,8 +49,6 @@ research electric-mining-drill advanced-oil-processing battery lubricant electri
   at +25s
   game --file lua/spider.lua go 84,119
   at +6s
-  raid: game --file lua/unload.lua only=pentapod-egg
-  at +1m
   game --file lua/unload.lua
   at +1m
   game --file lua/load.lua jellynut-seed=40
@@ -368,29 +358,15 @@ research electric-mining-drill advanced-oil-processing battery lubricant electri
 [ # steel again once copper has stock
   request @67,115 requester-chest iron-plate=100 rocket-fuel=10
 ]
-[ # eggs into chambers: plastic, sulfur, spares
+[ # the breeder's chamber turns to plastic and sulfur
   decon 14,70,14,70
+  decon 17,75,17,75
   ch: paste out/chem1.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
-  eg: paste out/eggs.fkp @0,0 ghosts
-  game --file lua/wireup.lua surface=gleba
-  when done raid
-  when have landfill >= 3
-  request @50,95 requester-chest iron-plate=100 copper-plate=60 electronic-circuit=20 landfill=5 nutrients=10
-  game --file lua/putin.lua item=pentapod-egg n=1 at=17,75
-  paste out/s_open.fkp @0,0 ghosts
-  recipe @51,99 assembling-machine-1 biochamber
-  game --file lua/putin.lua item=pentapod-egg n=1 at=51,99
+  at +30s
   bp: paste out/bp.fkp @0,0 ghosts
-  when built bp
-  game --file lua/putin.lua item=pentapod-egg n=1 at=51,99
-  su: paste out/su.fkp @0,0 ghosts
-  when built su
-  decon 19,76,19,76
-  decon 22,75,22,75
-  game --file lua/putin.lua item=pentapod-egg n=9 at=51,99
-  at +6m
-  recipe @51,99 assembling-machine-1 electronic-circuit
-  paste out/s_circ.fkp @0,0 ghosts
 ]
+on plas repeat 4m when have plastic-bar < 150 do recipe @14,69 biochamber bioplastic
+on sulf repeat 5m when have sulfur < 60 and have plastic-bar >= 150 do recipe @14,69 biochamber biosulfur
+on keep repeat 1m when alert no-research do research advanced-oil-processing battery lubricant electric-engine low-density-structure concrete robotics processing-unit logistic-robotics advanced-material-processing-2
 end +100m
