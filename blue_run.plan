@@ -2,6 +2,11 @@
 from blue_runs
 on r1 repeat 1m when alert no-research do research research-speed-1 battery flammables concrete advanced-oil-processing lubricant low-density-structure
 on r2 repeat 1m when alert no-research and research lubricant do research electric-engine robotics processing-unit rocket-fuel advanced-material-processing-2 logistic-robotics rocket-silo
+[ paste out/iron3_poles.fkp @0,0 ghosts      # the second iron mine runs dry about 5:40: its belt gets ore from the north
+  decon -53,47,-51,49
+  at +40s
+  paste out/iron3.fkp @0,0 ghosts
+]
 [ when research advanced-oil-processing
   recipe @11,-18 oil-refinery advanced-oil-processing
   recipe @20,-18 oil-refinery advanced-oil-processing

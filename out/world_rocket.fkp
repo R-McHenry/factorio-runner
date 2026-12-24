@@ -62,6 +62,8 @@ w 0 copper +w/iron2__power_p7 +w/kit__stands_p5
 w 0 copper +w/iron2__power_p8 +w/iron2__power_p9
 w 0 copper +w/iron2__power_p9 +w/iron2__power_p11
 w 0 copper +w/iron2__power_p10 +w/open__power_p9
+w 0 copper +w/iron3__power_p0 +w/iron3__power_p1
+w 0 copper +w/iron3__power_p1 +w/open__power_p18
 w 0 copper +w/kit__stands_p0 +w/kit__stands_p2
 w 0 copper +w/kit__stands_p0 +w/open__power_p2
 w 0 copper +w/kit__stands_p1 +w/kit__stands_p3
@@ -1887,7 +1889,6 @@ e +w/i_fe2_15_m_m_m stone-furnace 6,47 recipe=iron-plate fuel=coal
 e +w/i_femine2_0_c_1 transport-belt -53,50 E
 e +w/i_femine2_0_c_2 transport-belt -52,50 E
 e +w/i_femine2_0_c_3 transport-belt -51,50 E
-e +w/i_femine2_0_n_m_m electric-mining-drill -52,48 S resource=iron-ore
 e +w/i_femine2_0_s_m_m electric-mining-drill -52,52 resource=iron-ore
 e +w/i_femine2_1_c_1 transport-belt -50,50 E
 e +w/i_femine2_1_c_2 transport-belt -49,50 E
@@ -1995,6 +1996,8 @@ e +w/iron2__power_p11 medium-electric-pole -48,46 power=0
 e +w/iron2__power_p12 medium-electric-pole -12,48 power=0
 e +w/iron2__power_p13 medium-electric-pole -2,38 power=0
 e +w/iron2__power_p14 medium-electric-pole 28,-28 power=0
+e +w/iron3__power_p0 medium-electric-pole -43,26 power=0
+e +w/iron3__power_p1 medium-electric-pole -34,26 power=0
 e +w/kit__stands_p0 medium-electric-pole 8,11
 e +w/kit__stands_p1 medium-electric-pole 21,13
 e +w/kit__stands_p2 medium-electric-pole 10,14
@@ -2017,6 +2020,50 @@ e +w/kitb___4_8_storage_chest storage-chest 4,8 request_filters='{"sections":[{"
 e +w/kitb___4_9_storage_chest storage-chest 4,9 request_filters='{"sections":[{"index":1}]}'
 e +w/kitb___21_15_accumulator accumulator 21,15
 e +w/kitb___21_19_accumulator accumulator 21,19
+e +w/m_iron3_0 electric-mining-drill -48,34 resource=iron-ore
+e +w/m_iron3_1 electric-mining-drill -45,34 resource=iron-ore
+e +w/m_iron3_2 electric-mining-drill -42,34 resource=iron-ore
+e +w/m_iron3_3 electric-mining-drill -39,34 resource=iron-ore
+e +w/m_iron3_4 electric-mining-drill -36,34 resource=iron-ore
+e +w/m_iron3_5 electric-mining-drill -47,30 S resource=iron-ore
+e +w/m_iron3_6 electric-mining-drill -44,30 S resource=iron-ore
+e +w/m_iron3_7 electric-mining-drill -41,30 S resource=iron-ore
+e +w/m_iron3_8 transport-belt -35,32 W
+e +w/m_iron3_9 transport-belt -36,32 W
+e +w/m_iron3_10 transport-belt -37,32 W
+e +w/m_iron3_11 transport-belt -38,32 W
+e +w/m_iron3_12 transport-belt -39,32 W
+e +w/m_iron3_13 transport-belt -40,32 W
+e +w/m_iron3_14 transport-belt -41,32 W
+e +w/m_iron3_15 transport-belt -42,32 W
+e +w/m_iron3_16 transport-belt -43,32 W
+e +w/m_iron3_17 transport-belt -44,32 W
+e +w/m_iron3_18 transport-belt -45,32 W
+e +w/m_iron3_19 transport-belt -46,32 W
+e +w/m_iron3_20 transport-belt -47,32 W
+e +w/m_iron3_21 transport-belt -48,32 W
+e +w/m_iron3_22 transport-belt -49,32 W
+e +w/m_iron3_23 transport-belt -50,32 W
+e +w/m_iron3_24 transport-belt -51,32 S
+e +w/m_iron3_25 transport-belt -51,33 S
+e +w/m_iron3_26 transport-belt -51,34 S
+e +w/m_iron3_27 transport-belt -51,35 S
+e +w/m_iron3_28 transport-belt -51,36 S
+e +w/m_iron3_29 transport-belt -51,37 W
+e +w/m_iron3_30 transport-belt -52,37 W
+e +w/m_iron3_31 transport-belt -53,37 S
+e +w/m_iron3_32 transport-belt -53,38 S
+e +w/m_iron3_33 transport-belt -53,39 S
+e +w/m_iron3_34 transport-belt -53,40 S
+e +w/m_iron3_35 transport-belt -53,41 S
+e +w/m_iron3_36 transport-belt -53,42 S
+e +w/m_iron3_37 transport-belt -53,43 S
+e +w/m_iron3_38 transport-belt -53,44 S
+e +w/m_iron3_39 transport-belt -53,45 S
+e +w/m_iron3_40 transport-belt -53,46 S
+e +w/m_iron3_41 transport-belt -53,47 S
+e +w/m_iron3_42 transport-belt -53,48 S
+e +w/m_iron3_43 transport-belt -53,49 S
 e +w/n_brick_0 requester-chest 6,25 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":60},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
 e +w/n_brick_1 inserter 7,25 W
 e +w/n_brick_2 stone-furnace 9,25

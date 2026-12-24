@@ -62,6 +62,8 @@ w 0 copper +w/iron2__power_p7 +w/kit__stands_p5
 w 0 copper +w/iron2__power_p8 +w/iron2__power_p9
 w 0 copper +w/iron2__power_p9 +w/iron2__power_p11
 w 0 copper +w/iron2__power_p10 +w/open__power_p9
+w 0 copper +w/iron3__power_p0 +w/iron3__power_p1
+w 0 copper +w/iron3__power_p1 +w/open__power_p18
 w 0 copper +w/kit__stands_p0 +w/kit__stands_p2
 w 0 copper +w/kit__stands_p0 +w/open__power_p2
 w 0 copper +w/kit__stands_p1 +w/kit__stands_p3
@@ -201,6 +203,8 @@ e +w/iron2__power_p11 medium-electric-pole -48,46 power=0
 e +w/iron2__power_p12 medium-electric-pole -12,48 power=0
 e +w/iron2__power_p13 medium-electric-pole -2,38 power=0
 e +w/iron2__power_p14 medium-electric-pole 28,-28 power=0
+e +w/iron3__power_p0 medium-electric-pole -43,26 power=0
+e +w/iron3__power_p1 medium-electric-pole -34,26 power=0
 e +w/kit__stands_p0 medium-electric-pole 8,11
 e +w/kit__stands_p1 medium-electric-pole 21,13
 e +w/kit__stands_p2 medium-electric-pole 10,14

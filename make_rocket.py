@@ -1,6 +1,6 @@
 """Stage 4: taps for the robots, the wet hub (6), the works hub (7), the silo. Writes rocket.plan."""
 from isle import *
-W = world("north"); dr = Draw("r_"); S = "storage-chest"
+W = world("iron3"); dr = Draw("r_"); S = "storage-chest"
 def tap(part, x, y, face, item, n, chest=S):
     """A hand that lifts one item off a belt that carries two, up to a stock."""
     a, b = {"W": (1, 0), "E": (-1, 0), "S": (0, -1), "N": (0, 1)}[face]
