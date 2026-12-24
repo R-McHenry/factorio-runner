@@ -1,0 +1,295 @@
+# from h1630 again: in `fly` the silo fell to a raid at 16h45, the steam plant lost 12 engines at 17h20 and the western copper was overrun at 17h35, all for want of guns there
+# by hand right after the start: challenge/ring.sh
+# go went on from a hand save at 16h28 (h1630): the silo stands, rocket parts wait for processing units.
+# By hand into go: lasers5, engines, cumerge, steelfix, frames, rails, sunport, sunlink, silobench, orbit, landing, lasers6 (not taken: chunks), arms1, fastcells, fast.sh boxes, steamfeed2, coalnorth no,
+# sun8..22 (challenge/sunloop.sh), silobench's rocket-silo bench taken out again (it began a second silo with 1400 steel and 170 processing units).
+from h1630
+# first try: the second coal feed ended one tile short, night fell on thirteen cold boilers, and the grid went out altogether at 16h35
+[ put sf steamfeed2
+  put fc fastcells
+  game --file ../lua/boilercoal.lua 25
+  at +2m
+  game --file ../lua/boilercoal.lua 25
+]
+on cold repeat 4m when time >= 8h40m do game --file ../lua/boilercoal.lua 15
+[ when made rocket-part >= 1
+  save parts
+  when have satellite >= 1
+  save satellite
+  when made space-science-pack >= 1
+  save launched
+  when made space-science-pack >= 2000
+  save launched2
+  when made space-science-pack >= 5000
+  save launched5
+]
+on fix9 repeat 10m when time >= 8h40m do paste ../layouts/lasers9.fkp @0,0 ghosts
+on fix10 repeat 15m when time >= 8h40m do paste ../layouts/lasers10.fkp @0,0 ghosts
+on fix8 repeat 15m when time >= 8h40m do paste ../layouts/lasers8.fkp @0,0 ghosts
+on fixw repeat 15m when time >= 8h40m do paste ../layouts/lasersw.fkp @0,0 ghosts
+on fix repeat 15m when time >= 8h40m do paste ../layouts/guard.fkp @0,0 ghosts
+on fixl repeat 15m when time >= 8h40m do paste ../layouts/lasers1.fkp @0,0 ghosts
+on fix4 repeat 15m when time >= 8h40m do paste ../layouts/lasers4.fkp @0,0 ghosts
+on fix3 repeat 15m when time >= 8h40m do paste ../layouts/lasers3.fkp @0,0 ghosts
+include research.inc
+on sup repeat 3m when time >= 8h40m do game --file ../lua/supply.lua
+on spent repeat 20m when time >= 8h40m do game --file ../lua/spent.lua
+[ when time >= 17h00m
+  save r17
+]
+[ when time >= 17h30m
+  save r17h
+]
+[ when time >= 18h00m
+  save r18
+]
+[ when time >= 18h30m
+  save r18h
+]
+[ when time >= 19h00m
+  save r19
+]
+[ when time >= 19h30m
+  save r19h
+]
+[ when time >= 20h00m
+  save r20
+]
+[ when time >= 20h30m
+  save r20h
+]
+[ when time >= 21h00m
+  save r21
+]
+[ when time >= 21h30m
+  save r21h
+]
+[ when time >= 22h00m
+  save r22
+]
+[ when time >= 22h30m
+  save r22h
+]
+[ when time >= 23h00m
+  save r23
+]
+[ when time >= 23h30m
+  save r23h
+]
+[ when time >= 24h00m
+  save r24
+]
+[ when time >= 24h30m
+  save r24h
+]
+[ when time >= 25h00m
+  save r25
+]
+[ when time >= 25h30m
+  save r25h
+]
+[ when time >= 26h00m
+  save r26
+]
+[ when time >= 26h30m
+  save r26h
+]
+[ when time >= 27h00m
+  save r27
+]
+[ when time >= 27h30m
+  save r27h
+]
+[ when time >= 28h00m
+  save r28
+]
+[ when time >= 28h30m
+  save r28h
+]
+[ when time >= 29h00m
+  save r29
+]
+[ when time >= 29h30m
+  save r29h
+]
+[ when time >= 30h00m
+  save r30
+]
+[ when time >= 30h30m
+  save r30h
+]
+[ when time >= 31h00m
+  save r31
+]
+[ when time >= 31h30m
+  save r31h
+]
+[ when time >= 32h00m
+  save r32
+]
+[ when time >= 32h30m
+  save r32h
+]
+[ when time >= 33h00m
+  save r33
+]
+[ when time >= 33h30m
+  save r33h
+]
+[ when time >= 34h00m
+  save r34
+]
+[ when time >= 34h30m
+  save r34h
+]
+[ when time >= 35h00m
+  save r35
+]
+[ when time >= 35h30m
+  save r35h
+]
+[ when time >= 36h00m
+  save r36
+]
+[ when time >= 36h30m
+  save r36h
+]
+[ when time >= 37h00m
+  save r37
+]
+[ when time >= 37h30m
+  save r37h
+]
+[ when time >= 38h00m
+  save r38
+]
+[ when time >= 38h30m
+  save r38h
+]
+[ when time >= 39h00m
+  save r39
+]
+[ when time >= 39h30m
+  save r39h
+]
+[ when time >= 40h00m
+  save r40
+]
+[ when time >= 40h30m
+  save r40h
+]
+[ when time >= 41h00m
+  save r41
+]
+[ when time >= 41h30m
+  save r41h
+]
+[ when time >= 42h00m
+  save r42
+]
+[ when time >= 42h30m
+  save r42h
+]
+[ when time >= 43h00m
+  save r43
+]
+[ when time >= 43h30m
+  save r43h
+]
+[ when time >= 44h00m
+  save r44
+]
+[ when time >= 44h30m
+  save r44h
+]
+[ when time >= 45h00m
+  save r45
+]
+[ when time >= 45h30m
+  save r45h
+]
+[ when time >= 46h00m
+  save r46
+]
+[ when time >= 46h30m
+  save r46h
+]
+[ when time >= 47h00m
+  save r47
+]
+[ when time >= 47h30m
+  save r47h
+]
+[ when time >= 48h00m
+  save r48
+]
+[ when time >= 48h30m
+  save r48h
+]
+[ when time >= 49h00m
+  save r49
+]
+[ when time >= 49h30m
+  save r49h
+]
+[ when time >= 50h00m
+  save r50
+]
+[ when time >= 50h30m
+  save r50h
+]
+[ when time >= 51h00m
+  save r51
+]
+[ when time >= 51h30m
+  save r51h
+]
+[ when time >= 52h00m
+  save r52
+]
+[ when time >= 52h30m
+  save r52h
+]
+[ when time >= 53h00m
+  save r53
+]
+[ when time >= 53h30m
+  save r53h
+]
+[ when time >= 54h00m
+  save r54
+]
+[ when time >= 54h30m
+  save r54h
+]
+[ when time >= 55h00m
+  save r55
+]
+[ when time >= 55h30m
+  save r55h
+]
+[ when time >= 56h00m
+  save r56
+]
+[ when time >= 56h30m
+  save r56h
+]
+[ when time >= 57h00m
+  save r57
+]
+[ when time >= 57h30m
+  save r57h
+]
+[ when time >= 58h00m
+  save r58
+]
+[ when time >= 58h30m
+  save r58h
+]
+[ when time >= 59h00m
+  save r59
+]
+[ when time >= 59h30m
+  save r59h
+]
+end 5000m
