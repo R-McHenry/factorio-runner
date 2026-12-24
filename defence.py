@@ -31,8 +31,16 @@ def ironwest(w):
             w.put("splitter", x - 1, 90, "E"); top = 88 if x != -13 else 81; w.belt([(x, 89), (x, top)])
             w.belt([(x, 90), ({-27: -22, -20: -15, -13: -7}[x], 90)])
         w.belt([(-6, 90), (-6, 81)])
-        for x in (-134, -126): w.pole(x, 80, N)
+        for x, y in ((-124, 72), (-130, 76), (-137, 78)): w.pole(x, y, N)
     return w
+def limits(w):
+    """More magazines, turrets and ports in the store than the opening asked for."""
+    es = []
+    for x, y, h, i, n in ((-2, 29, 31, "firearm-magazine", 900), (-5, 35, 33, "gun-turret", 60)):
+        for e in (w.at[x, y], w.at[x, h]): assert e.attrs["circuit_condition"]["first_signal"]["name"] == i, (e.name, e.attrs); e.attrs["circuit_condition"] = cond((i, "<", n)); es.append(e)
+    r = w.r2; x = r.xc(3)
+    for e in (w.at[x, 33], w.at[x, 31]): assert e.attrs["logistic_condition"]["first_signal"]["name"] == "roboport"; e.attrs["logistic_condition"] = cond(("roboport", "<", 4)); es.append(e)
+    w.retune("limits", es)
 if __name__ == "__main__":
-    w = all_metal(); ironwest(w); g = guard2(w, "guardn", NORTH); h = guard2(w, "guardw", WEST); print(len(g), len(h), "turrets"); w.write(only=["guardn", "guardw", "iw_port1", "iw_port2", "ironwest"])
+    w = all_metal(); ironwest(w); g = guard2(w, "guardn", NORTH); h = guard2(w, "guardw", WEST); limits(w); print(len(g), len(h), "turrets"); w.write(only=["guardn", "guardw", "iw_port1", "iw_port2", "ironwest"])
     for s in ("iw_port1", "iw_port2", "ironwest"): print(s, w.bill(s))

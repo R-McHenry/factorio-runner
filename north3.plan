@@ -2,9 +2,14 @@
 from chests
 on keep repeat 1m when alert no-research do game --file lua/study.lua red green blue only=lubricant,battery,low-density-structure,rocket-fuel,electric-engine,robotics,advanced-material-processing-2,concrete,rocket-silo,research-speed-1,research-speed-2,electric-energy-distribution-2,worker-robots-speed-2,mining-productivity-1,mining-productivity-2,solar-energy,electric-energy-accumulators
 game --file lua/study.lua red green blue only=lubricant,battery,low-density-structure,rocket-fuel,electric-engine,robotics,concrete,rocket-silo
+on ammo repeat 2m when time >= 1m do game --file lua/ammo.lua lo=8 hi=10
+paste out/limits.fkp @0,0 ghosts
+paste out/guardn.fkp @0,0 ghosts
 paste out/steel2.fkp @0,0 ghosts
 paste out/steelup.fkp @0,0 ghosts
-paste out/board12.fkp @0,0 ghosts
+paste out/copperup.fkp @0,0 ghosts
+paste out/arms.fkp @0,0 ghosts
+paste out/boards2.fkp @0,0 ghosts
 [ decon 3,-18,3,-18
   decon 3,-13,3,-13
   decon 3,-12,3,-12
@@ -97,5 +102,14 @@ paste out/board12.fkp @0,0 ghosts
   at +2m
   when have roboport >= 1
   paste out/port_e.fkp @0,0 ghosts
+  at +2m
+  when have roboport >= 1                 # the western iron: ports first, then the lines
+  p: paste out/iw_port1.fkp @0,0 ghosts
+  when built p
+  when have roboport >= 1
+  q: paste out/iw_port2.fkp @0,0 ghosts
+  when built q
+  paste out/guardw.fkp @0,0 ghosts
+  paste out/ironwest.fkp @0,0 ghosts
 ]
 end +600m

@@ -1,0 +1,14 @@
+fkp 3 iw_port2
+cover power
+w 0 copper w/medium3629 w/medium3627
+w 1 copper w/medium3630 w/medium3629
+w 2 copper w/medium3631 w/medium3630
+w 3 copper w/medium3632 w/medium3631
+w 4 copper w/medium3633 w/medium3632
+e w/medium3627 medium-electric-pole -72,67
+e w/medium3629 medium-electric-pole -81,67
+e w/medium3630 medium-electric-pole -90,67
+e w/medium3631 medium-electric-pole -98,71
+e w/medium3632 medium-electric-pole -107,71
+e w/medium3633 medium-electric-pole -116,71
+e w/roboport3628 roboport -119,76

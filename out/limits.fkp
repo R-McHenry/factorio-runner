@@ -1,0 +1,7 @@
+fkp 3 limits
+e w/assembling666 assembling-machine-1 -2,29 recipe=firearm-magazine circuit_enabled=true circuit_condition='{"comparator":"<","constant":900,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e w/inserter668 inserter -2,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":900,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e w/assembling663 assembling-machine-1 -5,35 recipe=gun-turret circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"gun-turret","type":"item"}}'
+e w/inserter665 inserter -5,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"gun-turret","type":"item"}}'
+e w/assembling3584 assembling-machine-2 56,33 recipe=roboport connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"roboport","type":"item"}}'
+e w/inserter3586 inserter 56,31 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"roboport","type":"item"}}'

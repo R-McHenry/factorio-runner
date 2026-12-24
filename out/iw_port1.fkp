@@ -1,0 +1,8 @@
+fkp 3 iw_port1
+cover power
+w 0 copper w/medium3626 w/medium220
+w 1 copper w/medium3627 w/medium3626
+e w/medium220 medium-electric-pole -59,57
+e w/medium3626 medium-electric-pole -64,64
+e w/medium3627 medium-electric-pole -72,67
+e w/roboport3625 roboport -71,72

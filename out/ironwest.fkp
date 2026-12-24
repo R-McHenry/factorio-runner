@@ -1,0 +1,314 @@
+fkp 3 ironwest
+cover power
+w 0 copper w/medium3877 w/medium3633
+w 1 copper w/medium3878 w/medium3877
+w 2 copper w/medium3879 w/medium3878
+w 3 copper w/medium3634 w/medium3879
+w 4 copper w/medium3635 w/medium3634
+w 5 copper w/medium3647 w/medium3635
+w 6 copper w/medium3659 w/medium3647
+w 7 copper w/medium3669 w/medium3634
+w 8 copper w/medium3670 w/medium3635
+w 9 copper w/medium3682 w/medium3647
+w 10 copper w/medium3694 w/medium3659
+w 11 copper w/medium3669 w/medium3670
+w 12 copper w/medium3669 w/medium3879
+w 13 copper w/medium3670 w/medium3682
+w 14 copper w/medium3682 w/medium3694
+w 15 red w/medium3627 w/medium3626
+w 16 red w/medium3629 w/medium3627
+w 17 red w/medium3630 w/medium3629
+w 18 red w/medium3631 w/medium3630
+w 19 red w/medium3632 w/medium3631
+w 20 red w/medium3633 w/medium3632
+w 21 red w/medium3877 w/medium3633
+w 22 red w/medium3878 w/medium3877
+w 23 red w/medium3879 w/medium3878
+w 24 red w/medium3634 w/medium3879
+w 25 red w/medium3635 w/medium3634
+w 26 red w/medium3647 w/medium3635
+w 27 red w/medium3659 w/medium3647
+w 28 red w/medium3669 w/medium3634
+w 29 red w/medium3670 w/medium3635
+w 30 red w/medium3682 w/medium3647
+w 31 red w/medium3694 w/medium3659
+w 32 red w/medium3634 w/electric3643
+w 33 red w/medium3634 w/electric3644
+w 34 red w/medium3635 w/electric3645
+w 35 red w/medium3635 w/electric3646
+w 36 red w/medium3635 w/electric3655
+w 37 red w/medium3635 w/electric3656
+w 38 red w/medium3647 w/electric3657
+w 39 red w/medium3647 w/electric3658
+w 40 red w/medium3647 w/electric3667
+w 41 red w/medium3647 w/electric3668
+w 42 red w/medium3669 w/electric3678
+w 43 red w/medium3669 w/electric3679
+w 44 red w/medium3670 w/electric3680
+w 45 red w/medium3670 w/electric3681
+w 46 red w/medium3670 w/electric3690
+w 47 red w/medium3670 w/electric3691
+w 48 red w/medium3682 w/electric3692
+w 49 red w/medium3682 w/electric3693
+w 50 red w/medium3682 w/electric3702
+w 51 red w/medium3682 w/electric3703
+w 52 red w/medium3669 w/transport3712
+w 53 copper w/medium3627 w/medium3626
+w 54 copper w/medium3629 w/medium3627
+w 55 copper w/medium3630 w/medium3629
+w 56 copper w/medium3631 w/medium3630
+w 57 copper w/medium3632 w/medium3631
+w 58 copper w/medium3633 w/medium3632
+e w/electric3643 electric-mining-drill -144,77 circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3644 electric-mining-drill -144,73 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3645 electric-mining-drill -147,77 circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3646 electric-mining-drill -147,73 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3655 electric-mining-drill -151,77 circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3656 electric-mining-drill -151,73 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3657 electric-mining-drill -154,77 circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3658 electric-mining-drill -154,73 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3667 electric-mining-drill -158,77 circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3668 electric-mining-drill -158,73 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3678 electric-mining-drill -144,84 circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3679 electric-mining-drill -144,80 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3680 electric-mining-drill -147,84 circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3681 electric-mining-drill -147,80 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3690 electric-mining-drill -151,84 circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3691 electric-mining-drill -151,80 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3692 electric-mining-drill -154,84 circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3693 electric-mining-drill -154,80 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3702 electric-mining-drill -158,84 circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3703 electric-mining-drill -158,80 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":700,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e w/medium3626 medium-electric-pole -64,64
+e w/medium3627 medium-electric-pole -72,67
+e w/medium3629 medium-electric-pole -81,67
+e w/medium3630 medium-electric-pole -90,67
+e w/medium3631 medium-electric-pole -98,71
+e w/medium3632 medium-electric-pole -107,71
+e w/medium3633 medium-electric-pole -116,71
+e w/medium3634 medium-electric-pole -142,76
+e w/medium3635 medium-electric-pole -149,76
+e w/medium3647 medium-electric-pole -156,76
+e w/medium3659 medium-electric-pole -163,76
+e w/medium3669 medium-electric-pole -142,83
+e w/medium3670 medium-electric-pole -149,83
+e w/medium3682 medium-electric-pole -156,83
+e w/medium3694 medium-electric-pole -163,83
+e w/medium3877 medium-electric-pole -124,72
+e w/medium3878 medium-electric-pole -130,76
+e w/medium3879 medium-electric-pole -137,78
+e w/splitter3832 splitter -28,90 E
+e w/splitter3841 splitter -21,90 E
+e w/splitter3850 splitter -14,90 E
+e w/transport3636 transport-belt -142,75 E
+e w/transport3637 transport-belt -143,75 E
+e w/transport3638 transport-belt -144,75 E
+e w/transport3639 transport-belt -145,75 E
+e w/transport3640 transport-belt -146,75 E
+e w/transport3641 transport-belt -147,75 E
+e w/transport3642 transport-belt -148,75 E
+e w/transport3648 transport-belt -149,75 E
+e w/transport3649 transport-belt -150,75 E
+e w/transport3650 transport-belt -151,75 E
+e w/transport3651 transport-belt -152,75 E
+e w/transport3652 transport-belt -153,75 E
+e w/transport3653 transport-belt -154,75 E
+e w/transport3654 transport-belt -155,75 E
+e w/transport3660 transport-belt -156,75 E
+e w/transport3661 transport-belt -157,75 E
+e w/transport3662 transport-belt -158,75 E
+e w/transport3663 transport-belt -159,75 E
+e w/transport3664 transport-belt -160,75 E
+e w/transport3665 transport-belt -161,75 E
+e w/transport3666 transport-belt -162,75 E
+e w/transport3671 transport-belt -142,82 E
+e w/transport3672 transport-belt -143,82 E
+e w/transport3673 transport-belt -144,82 E
+e w/transport3674 transport-belt -145,82 E
+e w/transport3675 transport-belt -146,82 E
+e w/transport3676 transport-belt -147,82 E
+e w/transport3677 transport-belt -148,82 E
+e w/transport3683 transport-belt -149,82 E
+e w/transport3684 transport-belt -150,82 E
+e w/transport3685 transport-belt -151,82 E
+e w/transport3686 transport-belt -152,82 E
+e w/transport3687 transport-belt -153,82 E
+e w/transport3688 transport-belt -154,82 E
+e w/transport3689 transport-belt -155,82 E
+e w/transport3695 transport-belt -156,82 E
+e w/transport3696 transport-belt -157,82 E
+e w/transport3697 transport-belt -158,82 E
+e w/transport3698 transport-belt -159,82 E
+e w/transport3699 transport-belt -160,82 E
+e w/transport3700 transport-belt -161,82 E
+e w/transport3701 transport-belt -162,82 E
+e w/transport3704 transport-belt -141,75 S
+e w/transport3705 transport-belt -141,76 S
+e w/transport3706 transport-belt -141,77 S
+e w/transport3707 transport-belt -141,78 S
+e w/transport3708 transport-belt -141,79 S
+e w/transport3709 transport-belt -141,80 S
+e w/transport3710 transport-belt -141,81 S
+e w/transport3711 transport-belt -141,82 E
+e w/transport3712 transport-belt -140,82 E circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport3713 transport-belt -139,82 E
+e w/transport3714 transport-belt -138,82 E
+e w/transport3715 transport-belt -137,82 E
+e w/transport3716 transport-belt -136,82 E
+e w/transport3717 transport-belt -135,82 E
+e w/transport3718 transport-belt -134,82 E
+e w/transport3719 transport-belt -133,82 E
+e w/transport3720 transport-belt -132,82 E
+e w/transport3721 transport-belt -131,82 E
+e w/transport3722 transport-belt -130,82 E
+e w/transport3723 transport-belt -129,82 E
+e w/transport3724 transport-belt -128,82 E
+e w/transport3725 transport-belt -127,82 E
+e w/transport3726 transport-belt -126,82 E
+e w/transport3727 transport-belt -125,82 E
+e w/transport3728 transport-belt -124,82 E
+e w/transport3729 transport-belt -123,82 E
+e w/transport3730 transport-belt -122,82 E
+e w/transport3731 transport-belt -121,82 E
+e w/transport3732 transport-belt -120,82 E
+e w/transport3733 transport-belt -119,82 E
+e w/transport3734 transport-belt -118,82 E
+e w/transport3735 transport-belt -117,82 E
+e w/transport3736 transport-belt -116,82 E
+e w/transport3737 transport-belt -115,82 E
+e w/transport3738 transport-belt -114,82 E
+e w/transport3739 transport-belt -113,82 E
+e w/transport3740 transport-belt -112,82 E
+e w/transport3741 transport-belt -111,82 E
+e w/transport3742 transport-belt -110,82 E
+e w/transport3743 transport-belt -109,82 E
+e w/transport3744 transport-belt -108,82 E
+e w/transport3745 transport-belt -107,82 E
+e w/transport3746 transport-belt -106,82 E
+e w/transport3747 transport-belt -105,82 E
+e w/transport3748 transport-belt -104,82 E
+e w/transport3749 transport-belt -103,82 E
+e w/transport3750 transport-belt -102,82 E
+e w/transport3751 transport-belt -101,82 E
+e w/transport3752 transport-belt -100,82 E
+e w/transport3753 transport-belt -99,82 E
+e w/transport3754 transport-belt -98,82 E
+e w/transport3755 transport-belt -97,82 E
+e w/transport3756 transport-belt -96,82 E
+e w/transport3757 transport-belt -95,82 E
+e w/transport3758 transport-belt -94,82 E
+e w/transport3759 transport-belt -93,82 E
+e w/transport3760 transport-belt -92,82 E
+e w/transport3761 transport-belt -91,82 E
+e w/transport3762 transport-belt -90,82 E
+e w/transport3763 transport-belt -89,82 E
+e w/transport3764 transport-belt -88,82 E
+e w/transport3765 transport-belt -87,82 E
+e w/transport3766 transport-belt -86,82 E
+e w/transport3767 transport-belt -85,82 E
+e w/transport3768 transport-belt -84,82 E
+e w/transport3769 transport-belt -83,82 E
+e w/transport3770 transport-belt -82,82 E
+e w/transport3771 transport-belt -81,82 E
+e w/transport3772 transport-belt -80,82 E
+e w/transport3773 transport-belt -79,82 E
+e w/transport3774 transport-belt -78,82 E
+e w/transport3775 transport-belt -77,82 E
+e w/transport3776 transport-belt -76,82 E
+e w/transport3777 transport-belt -75,82 E
+e w/transport3778 transport-belt -74,82 E
+e w/transport3779 transport-belt -73,82 E
+e w/transport3780 transport-belt -72,82 E
+e w/transport3781 transport-belt -71,82 E
+e w/transport3782 transport-belt -70,82 E
+e w/transport3783 transport-belt -69,82 E
+e w/transport3784 transport-belt -68,82 E
+e w/transport3785 transport-belt -67,82 E
+e w/transport3786 transport-belt -66,82 E
+e w/transport3787 transport-belt -65,82 E
+e w/transport3788 transport-belt -64,82 E
+e w/transport3789 transport-belt -63,82 E
+e w/transport3790 transport-belt -62,82 E
+e w/transport3791 transport-belt -61,82 E
+e w/transport3792 transport-belt -60,82 E
+e w/transport3793 transport-belt -59,82 E
+e w/transport3794 transport-belt -58,82 E
+e w/transport3795 transport-belt -57,82 E
+e w/transport3796 transport-belt -56,82 E
+e w/transport3797 transport-belt -55,82 E
+e w/transport3798 transport-belt -54,82 E
+e w/transport3799 transport-belt -53,82 E
+e w/transport3800 transport-belt -52,82 E
+e w/transport3801 transport-belt -51,82 E
+e w/transport3802 transport-belt -50,82 E
+e w/transport3803 transport-belt -49,82 E
+e w/transport3804 transport-belt -48,82 E
+e w/transport3805 transport-belt -47,82 E
+e w/transport3806 transport-belt -46,82 E
+e w/transport3807 transport-belt -45,82 S
+e w/transport3808 transport-belt -45,83 S
+e w/transport3809 transport-belt -45,84 S
+e w/transport3810 transport-belt -45,85 S
+e w/transport3811 transport-belt -45,86 S
+e w/transport3812 transport-belt -45,87 S
+e w/transport3813 transport-belt -45,88 S
+e w/transport3814 transport-belt -45,89 S
+e w/transport3815 transport-belt -45,90 E
+e w/transport3816 transport-belt -44,90 E
+e w/transport3817 transport-belt -43,90 E
+e w/transport3818 transport-belt -42,90 E
+e w/transport3819 transport-belt -41,90 E
+e w/transport3820 transport-belt -40,90 E
+e w/transport3821 transport-belt -39,90 E
+e w/transport3822 transport-belt -38,90 E
+e w/transport3823 transport-belt -37,90 E
+e w/transport3824 transport-belt -36,90 E
+e w/transport3825 transport-belt -35,90 E
+e w/transport3826 transport-belt -34,90 E
+e w/transport3827 transport-belt -33,90 E
+e w/transport3828 transport-belt -32,90 E
+e w/transport3829 transport-belt -31,90 E
+e w/transport3830 transport-belt -30,90 E
+e w/transport3831 transport-belt -29,90 E
+e w/transport3833 transport-belt -27,89 N
+e w/transport3834 transport-belt -27,88 N
+e w/transport3835 transport-belt -27,90 E
+e w/transport3836 transport-belt -26,90 E
+e w/transport3837 transport-belt -25,90 E
+e w/transport3838 transport-belt -24,90 E
+e w/transport3839 transport-belt -23,90 E
+e w/transport3840 transport-belt -22,90 E
+e w/transport3842 transport-belt -20,89 N
+e w/transport3843 transport-belt -20,88 N
+e w/transport3844 transport-belt -20,90 E
+e w/transport3845 transport-belt -19,90 E
+e w/transport3846 transport-belt -18,90 E
+e w/transport3847 transport-belt -17,90 E
+e w/transport3848 transport-belt -16,90 E
+e w/transport3849 transport-belt -15,90 E
+e w/transport3851 transport-belt -13,89 N
+e w/transport3852 transport-belt -13,88 N
+e w/transport3853 transport-belt -13,87 N
+e w/transport3854 transport-belt -13,86 N
+e w/transport3855 transport-belt -13,85 N
+e w/transport3856 transport-belt -13,84 N
+e w/transport3857 transport-belt -13,83 N
+e w/transport3858 transport-belt -13,82 N
+e w/transport3859 transport-belt -13,81 N
+e w/transport3860 transport-belt -13,90 E
+e w/transport3861 transport-belt -12,90 E
+e w/transport3862 transport-belt -11,90 E
+e w/transport3863 transport-belt -10,90 E
+e w/transport3864 transport-belt -9,90 E
+e w/transport3865 transport-belt -8,90 E
+e w/transport3866 transport-belt -7,90 E
+e w/transport3867 transport-belt -6,90 N
+e w/transport3868 transport-belt -6,89 N
+e w/transport3869 transport-belt -6,88 N
+e w/transport3870 transport-belt -6,87 N
+e w/transport3871 transport-belt -6,86 N
+e w/transport3872 transport-belt -6,85 N
+e w/transport3873 transport-belt -6,84 N
+e w/transport3874 transport-belt -6,83 N
+e w/transport3875 transport-belt -6,82 N
+e w/transport3876 transport-belt -6,81 N

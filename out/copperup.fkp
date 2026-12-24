@@ -1,0 +1,68 @@
+fkp 3 copperup
+e w/transport258 fast-transport-belt -32,42 N 
+e w/transport259 fast-transport-belt -32,41 N circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport317 fast-transport-belt -32,40 N 
+e w/transport318 fast-transport-belt -32,39 N 
+e w/stone320 steel-furnace -29,40 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport322 fast-transport-belt -32,38 N 
+e w/transport323 fast-transport-belt -32,37 N 
+e w/stone325 steel-furnace -29,38 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport328 fast-transport-belt -32,36 N 
+e w/transport329 fast-transport-belt -32,35 N 
+e w/stone331 steel-furnace -29,36 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport333 fast-transport-belt -32,34 N 
+e w/transport334 fast-transport-belt -32,33 N 
+e w/stone336 steel-furnace -29,34 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport338 fast-transport-belt -32,32 N 
+e w/transport339 fast-transport-belt -32,31 N 
+e w/stone341 steel-furnace -29,32 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport344 fast-transport-belt -32,30 N 
+e w/transport345 fast-transport-belt -32,29 N 
+e w/stone347 steel-furnace -29,30 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport349 fast-transport-belt -32,28 N 
+e w/transport350 fast-transport-belt -32,27 N 
+e w/stone352 steel-furnace -29,28 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport354 fast-transport-belt -32,26 N 
+e w/transport355 fast-transport-belt -32,25 N 
+e w/stone357 steel-furnace -29,26 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport360 fast-transport-belt -32,24 N 
+e w/transport361 fast-transport-belt -32,23 N 
+e w/stone363 steel-furnace -29,24 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport365 fast-transport-belt -32,22 N 
+e w/transport366 fast-transport-belt -32,21 N 
+e w/stone368 steel-furnace -29,22 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport370 fast-transport-belt -32,20 N 
+e w/transport371 fast-transport-belt -32,19 N 
+e w/stone373 steel-furnace -29,20 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport376 fast-transport-belt -32,18 N 
+e w/transport377 fast-transport-belt -32,17 N 
+e w/stone379 steel-furnace -29,18 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport1430 fast-transport-belt -32,14 N 
+e w/transport1431 fast-transport-belt -32,13 N 
+e w/stone1433 steel-furnace -29,14 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport1436 fast-transport-belt -32,12 N 
+e w/transport1437 fast-transport-belt -32,11 N 
+e w/stone1439 steel-furnace -29,12 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport1441 fast-transport-belt -32,10 N 
+e w/transport1442 fast-transport-belt -32,9 N 
+e w/stone1444 steel-furnace -29,10 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport1446 fast-transport-belt -32,8 N 
+e w/transport1447 fast-transport-belt -32,7 N 
+e w/stone1449 steel-furnace -29,8 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport1452 fast-transport-belt -32,6 N 
+e w/transport1453 fast-transport-belt -32,5 N 
+e w/stone1455 steel-furnace -29,6 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport1457 fast-transport-belt -32,4 N 
+e w/transport1458 fast-transport-belt -32,3 N 
+e w/stone1460 steel-furnace -29,4 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport1462 fast-transport-belt -32,2 N 
+e w/transport1463 fast-transport-belt -32,1 N 
+e w/stone1465 steel-furnace -29,2 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport1468 fast-transport-belt -32,0 N 
+e w/transport1469 fast-transport-belt -32,-1 N 
+e w/stone1471 steel-furnace -29,0 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport1473 fast-transport-belt -32,-2 N 
+e w/transport1474 fast-transport-belt -32,-3 N 
+e w/stone1476 steel-furnace -29,-2 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport1479 fast-transport-belt -32,16 N 
+e w/transport1480 fast-transport-belt -32,15 N 
