@@ -35,6 +35,9 @@ def fl_hands():
     H = {(-3.5,4.5):"carbon", (.5,4.5):"ice", (3.5,4.5):"iron-ore", (.5,-4.5):"AMMO", (-4.5,-3.5):"AMMO", (-4.5,3.5):"AMMO"}
     L = ",".join(f"{{{x},{y},{{{','.join(repr(q) for q in (('piercing-rounds-magazine',) if i=='AMMO' else (i,)))}}}}}" for (x, y), i in H.items())
     return lua(PL + f"local n=0 for _,h in pairs{{{L}}} do local e=s.find_entities_filtered{{type='inserter',position={{h[1],h[2]}},radius=.4}}[1] if e then e.use_filters=true for i,f in pairs(h[3]) do e.set_filter(i,f) end n=n+1 end end P(n)")
+def both_kinds():
+    """turret hands take plain magazines too when the piercing ones run out"""
+    return lua(PL + "local n=0 for _,e in pairs(s.find_entities_filtered{type='inserter'}) do local f=e.get_filter(1) if f and f.name:find('magazine') then e.set_filter(1,'piercing-rounds-magazine') e.set_filter(2,'firearm-magazine') n=n+1 end end P(n)")
 def silo_lds(rounds=14):
     """the spider's robots put its low density structures into the silo, a stack at a time, while parts are made"""
     for k in range(rounds):

@@ -28,6 +28,28 @@ def rescue():
     for x, y in L:
         go((x+4, y)); lua(f"for _,e in pairs(S.find_entities_filtered{{name='locomotive',position={{{x},{y}}},radius=30}}) do local i=e.get_fuel_inventory() local c=i.get_item_count() if c<20 then for _,q in pairs(S.find_entities_filtered{{name='item-request-proxy',position=e.position,radius=3}}) do q.destroy() end local slot for j=1,#i do if not slot and (not i[j].valid_for_read or i[j].name=='coal') then slot=j-1 end end S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{{id={{name='coal'}},items={{in_inventory={{{{inventory=defines.inventory.fuel,stack=slot,count=40}}}}}}}}}}}} end end P(1)"); run(600)
     return len(L)
+def iron_turns():
+    """three trains share the iron station: none waits there long, and the red-green one goes only for what its chests take"""
+    calls("Iron to red-green", [("Iron", {"iron-plate": 2500}, 25), ("Red-green works", "empty", 60)], "Red-green works")
+    calls("Iron to steel", [("Iron", {"iron-plate": 7000}, 60), ("Steel works", "empty", 120)])
+    return calls("Plates to blue", [("Iron", {"iron-plate": 2000}, 40), ("Copper", {"copper-plate": 1500}, 30), ("Blue works metals", "empty", 90)], "Iron")
+def blue_slots():
+    return lua("for _,t in pairs(game.train_manager.get_trains{}) do if t.get_schedule().group=='Plates to blue' then for _,c in pairs(t.cargo_wagons) do local i=c.get_inventory(defines.inventory.cargo_wagon) for k=1,#i do i.set_filter(k,k<=26 and 'iron-plate' or 'copper-plate') end end end end P('ok')")
+def blue_iron():
+    """the second blue works train carries iron in one wagon and copper in the other"""
+    r = calls("Copper to blue", [("Iron", {"iron-plate": 3900}, 45), ("Copper", {"copper-plate": 1000}, 20), ("Blue works metals", "empty", 90)])
+    return r, lua("for _,t in pairs(game.train_manager.get_trains{}) do if t.get_schedule().group=='Copper to blue' then for _,c in pairs(t.cargo_wagons) do local i=c.get_inventory(defines.inventory.cargo_wagon) for k=1,#i do i.set_filter(k,k<=32 and 'iron-plate' or 'copper-plate') end end end end P('ok')")
+def up(items, wait=8):
+    """one rocket: the spider fetches the load and parts for the next rocket, waits until one stands ready, loads it, sends it"""
+    stockup({**items, "low-density-structure": 100, "processing-unit": 100, "explosive-rocket": 600}, maxmin=1.5); round30(); T = trunk()
+    lack = {k: v-T.get(k, 0) for k, v in items.items() if T.get(k, 0) < v}
+    if lack: print("  short of", lack)
+    go((-104, 170))
+    for i in range(wait):
+        if silo()["st"] == 7: break
+        silo_lds(2); run(600)
+    if silo()["st"] != 7: print("  no rocket", silo()); return False
+    return rocket_with(items)
 def round30(): chores(); rescue()
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)
