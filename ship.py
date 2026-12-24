@@ -70,10 +70,10 @@ def ship():
     """flies to the next planet: guns all round the hub with a hand each, chunks in by two short belts, fuel, oxidizer and rounds made aboard"""
     w=Deck(); CH=lambda k:f'{k}-asteroid-chunk'; COL=lambda k:{'chunk-filter':[{'index':1,'name':CH(k)}]}; MAG='firearm-magazine'
     # bow: four guns the hub feeds itself
-    for x in (-4,-2,0): w.put('gun-turret',x,-7,N); w.hand(x if x!=-2 else -1,-5,N,only=MAG)
+    for x in (-4,-2,0): w.put('gun-turret',x,-7,N); w.hand(x if x!=-2 else -1,-5,N,only=MAG,n='fast-inserter')
     # five more before them, off a belt of rounds
-    w.hand(3,-5,N,only=MAG); w.b(3,-6,N,3); w.b(3,-9,W,9)
-    for x in (-5,-3,-1,1,3): w.put('gun-turret',x,-12,N); w.hand(x,-10,N)
+    w.hand(3,-5,N,only=MAG,n='fast-inserter'); w.b(3,-6,N,3); w.b(3,-9,W,9)
+    for x in (-5,-3,-1,1,3): w.put('gun-turret',x,-12,N); w.hand(x,-10,N,n='fast-inserter')
     # chunks
     w.put('asteroid-collector',-9,-9,N,**COL('metallic')); w.hand(-8,-6,S,(CH('metallic'),'<',4))
     w.put('asteroid-collector',-12,-9,N,**COL('carbonic')); w.hand(-11,-6,S,(CH('carbonic'),'<',4))
