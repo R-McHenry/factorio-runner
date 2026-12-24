@@ -61,6 +61,8 @@ def stations(b):
         r.append((side, 'Fuel' if k == 'F' else ('L ' if k == 'L' else 'U ') + '+'.join(its)))
     return r
 STACK = {'iron-ore': 50, 'copper-ore': 50, 'coal': 50, 'stone': 50, 'sulfur': 50, 'electronic-circuit': 200, 'advanced-circuit': 200, 'processing-unit': 100, 'engine-unit': 50}
+ENOUGH = {'advanced-circuit+sulfur': ('advanced-circuit', 2000), 'electronic-circuit+advanced-circuit': ('advanced-circuit', 3000), 'copper-plate+electronic-circuit': ('copper-plate', 8000), 'steel-plate+iron-plate': ('steel-plate', 5000),
+    'iron-plate+steel-plate': ('steel-plate', 5000), 'copper-plate+plastic-bar': ('plastic-bar', 6000), 'stone+stone-brick': ('stone', 5000)}      # two items to a stop: it is open while the scarce one is below this
 def stops(c, b):
     """the block's train stops.  A stop where one item is unloaded counts its chests and is open only while a whole train's load has room."""
     for (side, name), (s_, k, items) in zip(stations(b), b.st):
@@ -74,6 +76,8 @@ def stops(c, b):
             it = next(iter(its)); room = sum((e.get('bar') or (48 if 'provider' in e['name'] else 32)) - (1 if e.get('bar') else 0) for e in ch)*STACK.get(it, 100)
             n = max(room - 90*STACK.get(it, 100), room//3)
             kw['control_behavior'] = dict(circuit_enabled=True, circuit_condition=dict(first_signal=dict(name=it, type='item'), constant=n, comparator='<'))
+        if k == 'U' and '+'.join(clean(q) for q in items) in ENOUGH:
+            it, n = ENOUGH['+'.join(clean(q) for q in items)]; kw['control_behavior'] = dict(circuit_enabled=True, circuit_condition=dict(first_signal=dict(name=it, type='item'), constant=n, comparator='<'))
         t = b.L.add('train-stop', x, y, g.d, 2, 2, **kw)
         if 'control_behavior' in kw:
             ch.sort(key=lambda e: (e['position']['x'], e['position']['y']))
