@@ -24,11 +24,12 @@ TOWN = ("town_poles_a", "town_poles_b", "town", "town_well", "town_pad")
 haves = " and ".join(f"have {k} >= {v}" for k, v in G2.items() if k not in ("logistic-robot", "construction-robot"))
 plan = (["# Stage 9 (written by make_growth.py): a wide tour for tungsten, the raft's second trip, the town on Vulcanus.", "from metal",
  "paste out/raft_carbon.fkp @0,0 ghosts force on platform-1", "game --file lua/ask.lua hub=raft",
+ "research repair-pack military-2",
  "decon -8,-27,-6,-25      # the light oil's cracker: gas is what there is too much of",
  "[ decon 19,-27,21,-25      # full of gas, it stopped the refineries, and with them the light oil and the rockets' fuel: taken down and set again it is empty", "  at +40s", "  paste out/gas_tank.fkp @0,0 ghosts", "]",
  "[ at +5s"] + job(7, "W", "electric-furnace", 2, {"advanced-circuit": 10, "stone-brick": 20}, A7) + job(7, "W", "cargo-landing-pad", 1, {"processing-unit": 10, "concrete": 200}, A7) + \
  job(7, "W", "chemical-plant", 2, {"iron-gear-wheel": 20, "electronic-circuit": 20, "pipe": 20}, A7) + job(7, "W", "offshore-pump", 1, {"iron-gear-wheel": 10, "electronic-circuit": 10, "pipe": 10}, A7) + job(7, "W", "roboport", 3, {"iron-gear-wheel": 45, "advanced-circuit": 45}, A7) + job(7, "W", "barrel", 3, {}, A7) + ["  game --file lua/now.lua", "]",
- "[ at +5s"] + job(5, "E", "steel-chest", 40, {}, base5) + ["  game --file lua/now.lua", "]",
+ "[ at +5s"] + job(5, "E", "steel-chest", 40, {}, base5) + job(5, "E", "repair-pack", 100, {}, base5) + ["  game --file lua/now.lua", "]",
  "[ at +10s"] + job(5, "S", "requester-chest", 12, {}, base5) + job(5, "S", "passive-provider-chest", 16, {}, base5) + ["  game --file lua/now.lua", "]",
  "[ at +5s", "  request @%d,%d requester-chest %s" % (*HUBS[6], asked({**A6b, "barrel": 3})), hands6("h6rc2", "refined-concrete", 125, "W"), hands6("h6lb2", "lubricant-barrel", 3, "N"), "  when have lubricant-barrel >= 3", "  recipe @-34,-24 assembling-machine-2 electric-engine-unit", hands6("h6ee", "electric-engine-unit", 260, "N"), "]",
  *[f"carry logistic-robot 14 out @{x},{y} --name roboport" for x, y in ((-28, 29), (8, 8), (-58, -22))], *[f"carry construction-robot 6 out @{x},{y} --name roboport" for x, y in ((-28, 29), (8, 8), (-58, -22))],

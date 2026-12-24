@@ -2,6 +2,7 @@
 from metal
 paste out/raft_carbon.fkp @0,0 ghosts force on platform-1
 game --file lua/ask.lua hub=raft
+research repair-pack military-2
 decon -8,-27,-6,-25      # the light oil's cracker: gas is what there is too much of
 [ decon 19,-27,21,-25      # full of gas, it stopped the refineries, and with them the light oil and the rockets' fuel: taken down and set again it is empty
   at +40s
@@ -46,6 +47,11 @@ decon -8,-27,-6,-25      # the light oil's cracker: gas is what there is too muc
   request @26,13 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 pipe=40 stone-brick=20 steel-chest=10 advanced-circuit=10 assembling-machine-1=4
   paste out/job_h5e_steel-chest.fkp @0,0 ghosts
   when have steel-chest >= 40
+  decon 27,12,30,14
+  at +40s
+  request @26,13 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 pipe=40 stone-brick=20 steel-chest=10 advanced-circuit=10 assembling-machine-1=4
+  paste out/job_h5e_repair-pack.fkp @0,0 ghosts
+  when have repair-pack >= 100
   game --file lua/now.lua
 ]
 [ at +10s

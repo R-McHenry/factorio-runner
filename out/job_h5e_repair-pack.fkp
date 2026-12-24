@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/j5E_repair_pack_0 fast-inserter 27,13 W
+e +w/j5E_repair_pack_1 assembling-machine-2 29,13 recipe=repair-pack
+e +w/j5E_repair_pack_2 inserter 29,15 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"repair-pack"},"comparator":"<","constant":100}'
