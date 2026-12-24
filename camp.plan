@@ -1,0 +1,132 @@
+# Stage 8 (written by make_voyage.py): the camp on Vulcanus. The spider unloads the raft's pods, clears rocks for their tungsten, builds the camp and its long acid pipe, and feeds the carbide plant.
+from landed
+[ game --file spider.lua drop platform=raft x=144 y=62 spiders=0 pumpjack=1 pipe=70 chemical-plant=1 inserter=11 offshore-pump=1 steam-turbine=3 storage-chest=2 steel-plate=150 refined-concrete=40 roboport=1
+  at +40s
+  game --file spider.lua empty x=144 y=62 radius=10
+  at +20s
+  game --file spider.lua drop platform=raft x=144 y=62 spiders=0 pipe-to-ground=36 assembling-machine-2=3 electric-mining-drill=2 medium-electric-pole=26 solar-panel=6 steel-chest=5 transport-belt=20 electronic-circuit=70 lubricant-barrel=2 carbon=150
+  at +40s
+  game --file spider.lua empty x=144 y=62 radius=10
+  at +1m
+  game --file spider.lua go 144,62
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +90s
+  game --file spider.lua go 130,72
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +90s
+  game --file spider.lua go 120,55
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +90s
+  game --file spider.lua go 124,36
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +90s
+  game --file spider.lua go 150,34
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +90s
+  game --file spider.lua go 163,38
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +90s
+  game --file spider.lua go 172,50
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +90s
+  game --file spider.lua go 150,76
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +90s
+  game --file lua/rocks.lua r=1
+  save rocks_cleared
+  c: paste out/camp.fkp @0,0 ghosts on vulcanus
+  game --file spider.lua go 165,60
+  at +5s
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 158,48
+  at +5s
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 143,42
+  at +5s
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 148,34
+  at +5s
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 126,32
+  at +5s
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 106,30
+  at +5s
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 106,10
+  at +5s
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 106,-10
+  at +5s
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 106,-30
+  at +5s
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 106,-12
+  at +5s
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 106,10
+  at +5s
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 106,30
+  at +5s
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 126,32
+  at +5s
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 143,42
+  at +5s
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 165,60
+  at +5s
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 150,48
+  at +5s
+  when arrived kit-spider
+  at +60s
+  save camp_laid
+  carry construction-robot 5 in @136,37 --name roboport on vulcanus
+  carry tungsten-ore 200 in @153,45 --name steel-chest on vulcanus
+  carry carbon 100 in @153,45 --name steel-chest on vulcanus
+  carry steel-plate 100 in @147,45 --name steel-chest on vulcanus
+  carry electronic-circuit 60 in @147,45 --name steel-chest on vulcanus
+  carry refined-concrete 40 in @147,45 --name steel-chest on vulcanus
+  carry lubricant-barrel 2 in @135,45 --name steel-chest on vulcanus
+  when made foundry >= 2
+  at +20m
+  game --file lua/camp_state.lua
+  save metal
+  stop
+]
+end 3000m

@@ -1,6 +1,12 @@
 # Stage 7 (written by make_voyage.py): loading the raft, the spider's ride, the landing on Vulcanus and its rocks.
 from sails_up
-on study repeat 1m when alert no-research do research electric-energy-accumulators worker-robots-storage-1 low-density-structure-productivity laser
+[ decon -52,32,-35,38
+  decon -52,39,-32,41
+  at +90s
+  paste out/iron4.fkp @0,0 ghosts
+  paste out/iron4_poles.fkp @0,0 ghosts
+]
+request @26,13 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 pipe=40 stone-brick=20 steel-chest=5 advanced-circuit=5 assembling-machine-1=4
 [ request @-34,-21 requester-chest electronic-circuit=100 advanced-circuit=10 engine-unit=10 stone-brick=40 iron-ore=10 solid-fuel=40 concrete=80 iron-stick=40 steel-plate=10 barrel=2
   paste out/h6rc.fkp @0,0 ghosts force
   recipe @-37,-21 assembling-machine-2 refined-concrete
@@ -22,11 +28,7 @@ on study repeat 1m when alert no-research do research electric-energy-accumulato
   request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 iron-gear-wheel=45 advanced-circuit=45
   paste out/job_h7w_roboport.fkp @0,0 ghosts
   when made roboport >= 1
-  decon -54,-37,-51,-35
-  at +40s
-  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 processing-unit=10 concrete=200
-  paste out/job_h7w_cargo-landing-pad.fkp @0,0 ghosts
-  when made cargo-landing-pad >= 1
+  game --file lua/state.lua
 ]
 [ game --file spider.lua requests clear
   game --file spider.lua go -20,0 -40,-24 -63,-26

@@ -25,7 +25,7 @@ if __name__ == "__main__":
     for y in range(71, 53, -1): d.put("c", "transport-belt", 168, y, "N")
     H(169, 62, "W"); H(167, 55, "E")                                   # calcite for the melt and for the steam
     H(172, 59, "S"); d.put("c", C, 172, 58); H(160, 62, "E"); d.put("c", C, 159, 62)      # stone; plates
-    d.put("c", C, 153, 45); H(152, 45, "E"); H(148, 45, "E"); d.put("c", C, 147, 45); H(146, 45, "E"); H(142, 45, "E"); d.put("c", C, 141, 45)      # ore and carbon > carbide > foundries
+    d.put("c", C, 153, 45); H(152, 45, "E"); H(148, 45, "E"); d.put("c", C, 147, 45); H(146, 45, "E"); H(142, 45, "E"); d.put("c", "storage-chest", 141, 45)      # ore and carbon > carbide > foundries
     H(136, 45, "W"); d.put("c", C, 135, 45)                             # barrels
     for x, y in ((144, 41), (141, 41), (138, 41), (135, 41), (144, 38), (141, 38)): d.put("c", "solar-panel", x, y)
     # the acid's trunk: undergrounds end to end from the geyser, south and then east; the router joins its end to the camp
@@ -43,5 +43,6 @@ if __name__ == "__main__":
             for y in range(row, 34): d.put("c", "pipe", 148, y)
             print("acid along y =", row); break
         except AssertionError: del d.parts["c"][keep_:]
+    d.put("c", "roboport", 136, 37); d.put("c", "storage-chest", 139, 36)      # the camp's own robots set the foundries, out of the chest they come into
     lay = camp("camp.fk", "vp_", d, (132, 34, 177, 72)); hit = cells(lay) & rock; print("on rocks:", sorted(hit)[:12])
     lay = poles(lay, "vc", keep=rect(103, -35, 105, -33)); save(lay, "camp"); write_layout(lay, os.path.join(OUT, "world_camp.fkp"))
