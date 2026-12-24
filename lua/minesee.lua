@@ -1,0 +1,7 @@
+-- a far place: what stands, ghosts, enemies near, turrets' rounds. ARGS X Y R
+local s=game.surfaces.nauvis local w=ARGS.words local p={tonumber(w[1]),tonumber(w[2])} local r=tonumber(w[3]) local c={}
+for _,e in pairs(s.find_entities_filtered{position=p,radius=r,force='player'}) do local k=e.type=='entity-ghost' and 'ghost '..e.ghost_name or e.name c[k]=(c[k] or 0)+1 end rcon.print(serpent.line(c))
+local low,n=0,0 for _,t in pairs(s.find_entities_filtered{name='gun-turret',position=p,radius=r}) do n=n+1 if t.get_inventory(1).get_item_count()<5 then low=low+1 rcon.print('empty turret '..t.position.x..','..t.position.y) end end rcon.print('turrets '..n..' low '..low)
+for _,e in pairs(s.find_entities_filtered{position=p,radius=r+60,force='enemy',type={'unit','unit-spawner','turret'}}) do c[e.name]=(c[e.name] or 0)+1 if e.type~='unit' or (c[e.name]<4) then rcon.print(e.name..' '..math.floor(e.position.x)..','..math.floor(e.position.y)) end end
+local sp=s.find_entities_filtered{name='spidertron'} for _,e in pairs(sp) do rcon.print('spider '..math.floor(e.position.x)..','..math.floor(e.position.y)..' '..serpent.line(e.get_inventory(defines.inventory.spider_trunk).get_contents()):sub(1,300)) end rcon.print(serpent.line(storage.said)) 
+for _,e in pairs(s.find_entities_filtered{type='electric-pole',position=p,radius=10}) do rcon.print('pole net '..tostring(e.electric_network_id)) break end
