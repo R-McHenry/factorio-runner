@@ -1,0 +1,2 @@
+-- takes a platform's collectors down again (its hub does it): they must come after the floor under their mouths. ARGS name=PLATFORM
+for _, p in pairs(game.forces.player.platforms) do if p.name == ARGS.kv.name then local n = 0 for _, e in pairs(p.surface.find_entities_filtered{name = "asteroid-collector"}) do e.order_deconstruction("player") n = n + 1 end rcon.print(n .. " collectors to come down") end end

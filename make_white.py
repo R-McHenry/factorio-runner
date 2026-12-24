@@ -11,7 +11,7 @@ W.pole(-94, -29)
 for p in (-121, -114, -107, -100, -93, -86, -79, -72, -65, -58): W.pole(p, -19); W.pole(p, -25)
 W.pole(-54, -19); W.pole(-49, -23); L.pole(-44, -18, tag="line")
 AM2 = "assembling-machine-2"
-HOLD = {"copper-plate": 60, "copper-cable": 15, "electronic-circuit": 280, "sulfur": 15, "steel-plate": 40, "engine-unit": 6, "iron-gear-wheel": 12, "iron-plate": 20, "advanced-circuit": 32, "stone": 8, "pipe": 8, "plastic-bar": 40, "iron-ore": 6, "stone-brick": 20}
+HOLD = {"copper-plate": 60, "copper-cable": 70, "electronic-circuit": 170, "sulfur": 15, "steel-plate": 40, "engine-unit": 6, "iron-gear-wheel": 12, "iron-plate": 20, "advanced-circuit": 32, "stone": 8, "pipe": 8, "plastic-bar": 40, "iron-ore": 6, "stone-brick": 20}
 W.limits.update(HOLD)
 def wet(u, rec, lim, tag):            # the machine stands in oil.fk; its hands here
     W.hand(*W.place(wn, u - 1, 1), "S", "fast-inserter", items=eats(rec), tag=tag)
@@ -24,10 +24,10 @@ def dry(u, rec, lim=None, stock=None, chest=False, **k):
 for i, u in enumerate((-63, -60, -70)): dry(u, "low-density-structure", 30, tag=f"lds{i}")
 W.ask(ws, -77, "low-density-structure", 100, 30, tag="ask")        # a silo's maker stood here
 for u, it, n in ((-115, "steel-plate", 50), (-116, "rocket-fuel", 30)): W.ask(ws, u, it, 100, n, tag="ask")
-dry(-74, "space-platform-foundation", 24, stock=100); dry(-84, "space-platform-starter-pack", stock=1)
-for u, rec, n in ((-67, "solar-panel", 20), (-81, "asteroid-collector", 6), (-91, "crusher", 6), (-88, "cargo-landing-pad", 1), (-98, "electric-furnace", 4), (-95, "thruster", 3), (-105, "cargo-bay", 1), (-102, "roboport", 4)): dry(u, rec, stock=n)
+dry(-74, "space-platform-foundation", 24, stock=100); dry(-84, "space-platform-foundation", stock=100, tag="floor2")
+for u, rec, n in ((-67, "solar-panel", 40), (-81, "construction-robot", 40), (-91, "crusher", 6), (-88, "cargo-landing-pad", 1), (-98, "logistic-robot", 30), (-95, "thruster", 3), (-105, "accumulator", 40), (-102, "roboport", 4)): dry(u, rec, stock=n)
 # inside: what the purple and yellow packs are made of, and the packs; robots carry those to the core ring
-for u, rec, lim in ((-98, "iron-stick", 7), (-95, "rail", 20), (-91, "productivity-module", 4), (-88, "electric-furnace", 4), (-84, "production-science-pack", 8), (-77, "flying-robot-frame", 6), (-102, "utility-science-pack", 8), (-105, "copper-cable", 20)):
+for u, rec, lim in ((-98, "iron-stick", 7), (-95, "rail", 20), (-91, "productivity-module", 4), (-88, "electric-furnace", 4), (-84, "production-science-pack", 8), (-77, "flying-robot-frame", 6), (-102, "utility-science-pack", 8), (-105, "copper-cable", 80)):
     W.asm(wsi, u, rec, limit=lim, machine=AM2, second=True, kind="fast-inserter", tag="in." + rec)
 W.tap(ws, -86, "production-science-pack", 40); W.tap(ws, -79, "utility-science-pack", 40)
 # the silo: three hands, one for each thing a rocket part is made of
@@ -48,7 +48,7 @@ for x, items, c in zip((-51, -52, -53, -55, -56, -57), take, ((-52, -16), (-52, 
     h = L.put("fast-inserter", x, -19, "S", tag="white.link", circuit_set_filters=True, use_filters=True)
     k = L.put("constant-combinator", *c, tag="white.need", sections={"sections": [{"index": 1, "filters": [dict(f, type="item", count=HOLD[f["name"]]) for f in filt(items)]}]})
     L.w += [f"w 0 green {last} {h}", f"w 0 red {k} {h}"]; last = h
-W.guard(-119, -25)
+W.guard(-119, -25); W.dense.update({"copper-cable": 5, "steel-plate": 4})
 # relief: what lies more than twelve over its limit goes into chests. The margin matters: without it the makers stopped at one over, the hands
 # took that one away, and a thousand structures went into chests in ten hours
 rel = L.put("decider-combinator", -109, -17, tag="white.relief", decider_conditions={"conditions": [{"first_signal": {"type": "virtual", "name": "signal-each"}, "comparator": ">", "constant": 12}],
@@ -57,6 +57,8 @@ L.w.append(f"w 0 red {L.at[-107, -19]} {rel}#in"); near = rel + "#out"
 for u in (-108, -109, -110):
     h = L.put("fast-inserter", *W.place(ws, u, 1), W.dirs(ws)[1], tag="white.relief", circuit_set_filters=True, use_filters=True); L.put("steel-chest", *W.place(ws, u, 2), tag="white.relief")
     L.w.append(f"w 0 green {near} {h}"); near = h
+# for the landing on Fulgora: what the first recyclers and rods there are made of
+for u, it, n in ((-119, "iron-gear-wheel", 300), (-118, "processing-unit", 60), (-117, "steel-plate", 400), (-113, "stone-brick", 120), (-112, "concrete", 160), (-111, "copper-cable", 300)): W.tap(ws, u, it, n)
 # what the first relief chests had swallowed went to the robots' stock; three requester chests bring it back (above)
 L.put("roboport", -80, -8, tag="white.port4"); L.line((-79, -19), (-77, -9), tag="white.line")
 if __name__ == "__main__":

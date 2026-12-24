@@ -12,6 +12,9 @@ w 0 copper gold.frame/medium-electric-pole@-16,95 gold.frame/medium-electric-pol
 w 0 copper gold.frame/medium-electric-pole@42,91 gold.frame/medium-electric-pole@42,87
 w 0 copper gold.frame/medium-electric-pole@42,95 gold.frame/medium-electric-pole@42,91
 w 0 copper yard.line/medium-electric-pole@26,78 yard.line/medium-electric-pole@22,78
+w 0 copper yard.sun/medium-electric-pole@30,62 yard.sun/medium-electric-pole@34,62
+w 0 copper yard.sun/medium-electric-pole@30,68 yard.sun/medium-electric-pole@34,68
+w 0 copper yard.sun/medium-electric-pole@34,68 yard.sun/medium-electric-pole@34,72
 w 0 copper gold.frame/medium-electric-pole@-8,87 gold.frame/medium-electric-pole@-7,91
 w 0 copper gold.frame/medium-electric-pole@-8,95 gold.frame/medium-electric-pole@-7,91
 w 0 copper gold.frame/medium-electric-pole@28,91 gold.frame/medium-electric-pole@27,87
@@ -29,12 +32,16 @@ w 0 copper gold.frame/medium-electric-pole@-3,95 gold.frame/medium-electric-pole
 w 0 copper gold.frame/medium-electric-pole@-8,87 gold.frame/medium-electric-pole@-3,87
 w 0 copper gold.frame/medium-electric-pole@-8,95 gold.frame/medium-electric-pole@-3,95
 w 0 copper gold.frame/medium-electric-pole@17,95 gold.frame/medium-electric-pole@14,91
+w 0 copper yard.sun/medium-electric-pole@34,72 yard.sun/medium-electric-pole@33,77
 w 0 copper yard.acc/medium-electric-pole@20,73 yard.line/medium-electric-pole@22,78
 w 0 copper gold.frame/medium-electric-pole@17,95 gold.frame/medium-electric-pole@21,91
+w 0 copper yard.sun/medium-electric-pole@30,68 yard.sun/medium-electric-pole@34,72
 w 0 copper gold.frame/medium-electric-pole@27,87 gold.frame/medium-electric-pole@33,87
 w 0 copper yard.acc/medium-electric-pole@11,67 yard.acc/medium-electric-pole@11,73
 w 0 copper yard.acc/medium-electric-pole@2,67 yard.acc/medium-electric-pole@2,73
 w 0 copper yard.acc/medium-electric-pole@20,67 yard.acc/medium-electric-pole@20,73
+w 0 copper yard.sun/medium-electric-pole@30,62 yard.sun/medium-electric-pole@30,68
+w 0 copper yard.sun/medium-electric-pole@34,62 yard.sun/medium-electric-pole@34,68
 w 0 copper gold.frame/medium-electric-pole@-12,95 gold.line/medium-electric-pole@-10,101
 w 0 copper gold.frame/medium-electric-pole@26,95 gold.frame/medium-electric-pole@21,91
 w 0 copper gold.frame/medium-electric-pole@28,91 gold.frame/medium-electric-pole@33,87
@@ -43,6 +50,7 @@ w 0 copper gold.frame/medium-electric-pole@-7,91 gold.frame/medium-electric-pole
 w 0 copper gold.frame/medium-electric-pole@0,91 gold.frame/medium-electric-pole@7,91
 w 0 copper gold.frame/medium-electric-pole@14,91 gold.frame/medium-electric-pole@21,91
 w 0 copper gold.frame/medium-electric-pole@7,91 gold.frame/medium-electric-pole@14,91
+w 0 copper yard.line/medium-electric-pole@26,78 yard.sun/medium-electric-pole@33,77
 w 0 copper gold.frame/medium-electric-pole@-1,99 yard.line/medium-electric-pole@-5,105
 w 0 copper yard.acc/medium-electric-pole@20,73 yard.line/medium-electric-pole@26,78
 w 0 copper gold.frame/medium-electric-pole@-1,83 gold.frame/medium-electric-pole@7,83
@@ -413,10 +421,12 @@ e yard.rod/lightning-rod@20,74 lightning-rod 20,74
 e yard.rod/lightning-rod@20,98 lightning-rod 20,98
 e yard.rod/lightning-rod@21,81 lightning-rod 21,81
 e yard.rod/lightning-rod@21,93 lightning-rod 21,93
-e yard.rod/lightning-rod@29,77 lightning-rod 29,77
 e yard.rod/lightning-rod@32,93 lightning-rod 32,93
+e yard.rod/lightning-rod@33,74 lightning-rod 33,74
 e yard.rod/lightning-rod@33,84 lightning-rod 33,84
+e yard.rod/lightning-rod@34,64 lightning-rod 34,64
 e yard.rod/lightning-rod@36,98 lightning-rod 36,98
+e yard.rod/lightning-rod@37,74 lightning-rod 37,74
 e yard.rod/lightning-rod@45,84 lightning-rod 45,84
 e yard.rod/lightning-rod@45,94 lightning-rod 45,94
 e yard.rod/lightning-rod@45,98 lightning-rod 45,98
@@ -424,3 +434,21 @@ e yard.rod/lightning-rod@7,82 lightning-rod 7,82
 e yard.rod/lightning-rod@7,93 lightning-rod 7,93
 e yard.rod/lightning-rod@9,102 lightning-rod 9,102
 e yard.rod/lightning-rod@9,76 lightning-rod 9,76
+e yard.sun/medium-electric-pole@30,62 medium-electric-pole 30,62
+e yard.sun/medium-electric-pole@30,68 medium-electric-pole 30,68
+e yard.sun/medium-electric-pole@33,77 medium-electric-pole 33,77
+e yard.sun/medium-electric-pole@34,62 medium-electric-pole 34,62
+e yard.sun/medium-electric-pole@34,68 medium-electric-pole 34,68
+e yard.sun/medium-electric-pole@34,72 medium-electric-pole 34,72
+e yard.sun/solar-panel@28,61 solar-panel 28,61
+e yard.sun/solar-panel@28,64 solar-panel 28,64
+e yard.sun/solar-panel@28,67 solar-panel 28,67
+e yard.sun/solar-panel@28,70 solar-panel 28,70
+e yard.sun/solar-panel@32,61 solar-panel 32,61
+e yard.sun/solar-panel@32,64 solar-panel 32,64
+e yard.sun/solar-panel@32,67 solar-panel 32,67
+e yard.sun/solar-panel@32,70 solar-panel 32,70
+e yard.sun/solar-panel@36,61 solar-panel 36,61
+e yard.sun/solar-panel@36,64 solar-panel 36,64
+e yard.sun/solar-panel@36,67 solar-panel 36,67
+e yard.sun/solar-panel@36,70 solar-panel 36,70

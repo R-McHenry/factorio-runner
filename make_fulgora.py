@@ -77,6 +77,11 @@ for x, want in zip((25, 28, 30), SEED):
     L.w += [f"w 0 green {L.at[28, 91]} {h}", f"w 0 red {k} {h}"]
 G.pole(27, 87); G.pole(33, 87); L.line((20, 73), (26, 78), tag="yard.line"); L.line((20, 73), (22, 78), tag="yard.line"); L.line((22, 78), (16, 83), tag="yard.line"); L.line((-10, 101), (-5, 105), tag="yard.line")
 for x, y in ((25, 77), (25, 75)): L.put("storage-chest", x, y, tag="yard.port")
+# the first power, before a rod stands
+for x, y in ((30, 62), (30, 68), (34, 62), (34, 68)): L.pole(x, y, tag="yard.sun")
+for x in (28, 32, 36):
+    for y in (61, 64, 67, 70): L.put("solar-panel", x, y, tag="yard.sun")
+L.line((34, 68), (33, 77), tag="yard.sun"); L.line((33, 77), (26, 78), tag="yard.sun")
 def rods():
     """Lightning rods over all of it, each on a free cell that a pole feeds."""
     cov = {}
