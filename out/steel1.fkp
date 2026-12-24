@@ -26,28 +26,28 @@ w 22 copper medium706 medium707
 w 23 copper medium840 medium842
 w 24 copper medium843 medium844
 w 25 copper medium844 medium856
-w 26 red medium706 medium705
-w 27 red medium707 medium706
-w 28 red medium837 medium707
-w 29 red medium838 medium837
-w 30 red medium839 medium838
-w 31 red medium840 medium839
-w 32 red medium841 medium840
-w 33 red medium842 medium841
-w 34 red medium843 medium705
-w 35 red medium844 medium843
-w 36 red medium856 medium844
-w 37 green medium706 medium705
-w 38 green medium707 medium706
-w 39 green medium837 medium707
-w 40 green medium838 medium837
-w 41 green medium839 medium838
-w 42 green medium840 medium839
-w 43 green medium841 medium840
-w 44 green medium842 medium841
-w 45 green medium843 medium705
-w 46 green medium844 medium843
-w 47 green medium856 medium844
+w 26 green medium706 medium705
+w 27 green medium707 medium706
+w 28 green medium837 medium707
+w 29 green medium838 medium837
+w 30 green medium839 medium838
+w 31 green medium840 medium839
+w 32 green medium841 medium840
+w 33 green medium842 medium841
+w 34 green medium843 medium705
+w 35 green medium844 medium843
+w 36 green medium856 medium844
+w 37 red medium706 medium705
+w 38 red medium707 medium706
+w 39 red medium837 medium707
+w 40 red medium838 medium837
+w 41 red medium839 medium838
+w 42 red medium840 medium839
+w 43 red medium841 medium840
+w 44 red medium842 medium841
+w 45 red medium843 medium705
+w 46 red medium844 medium843
+w 47 red medium856 medium844
 w 48 red medium837 transport710
 w 49 red medium707 inserter732
 w 50 green medium842 inserter734
@@ -101,21 +101,21 @@ w 97 copper medium547 medium40
 w 98 copper medium547 medium556
 w 99 copper medium547 medium270
 w 100 copper medium40 medium270
-w 101 red medium556 medium547
-w 102 green medium556 medium547
+w 101 green medium556 medium547
+w 102 red medium556 medium547
 w 103 red medium221 medium77
 w 104 red medium222 medium221
 w 105 red medium234 medium222
-e electric852 electric-mining-drill -18,69 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric853 electric-mining-drill -22,69 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric854 electric-mining-drill -18,72 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric855 electric-mining-drill -22,72 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric864 electric-mining-drill -18,76 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric865 electric-mining-drill -22,76 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric866 electric-mining-drill -18,79 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric867 electric-mining-drill -22,79 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e inserter732 inserter -25,51 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"coal","type":"item"}}'
-e inserter734 inserter -48,43 circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}'
+e electric852 electric-mining-drill -18,69 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":84,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric853 electric-mining-drill -22,69 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":84,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric854 electric-mining-drill -18,72 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":84,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric855 electric-mining-drill -22,72 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":84,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric864 electric-mining-drill -18,76 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":84,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric865 electric-mining-drill -22,76 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":84,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric866 electric-mining-drill -18,79 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":84,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric867 electric-mining-drill -22,79 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":84,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e inserter732 inserter -25,51 circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"coal","type":"item"}}'
+e inserter734 inserter -48,43 circuit_enabled=true circuit_condition='{"comparator":"<","constant":130,"first_signal":{"name":"coal","type":"item"}}'
 e inserter775 inserter -23,39 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"steel-plate","type":"item"}}'
 e inserter777 inserter -28,51 S
 e inserter779 inserter -28,48 S
@@ -182,8 +182,8 @@ e medium843 medium-electric-pole -19,67
 e medium844 medium-electric-pole -19,74
 e medium856 medium-electric-pole -19,81
 e passive776 passive-provider-chest -24,39
-e requester731 requester-chest -25,50 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
-e requester733 requester-chest -48,42 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e requester731 requester-chest -25,50 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e requester733 requester-chest -48,42 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
 e splitter760 splitter -25,42 E filter=coal output_priority=left
 e stone778 stone-furnace -28,50 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"steel-plate","type":"item"}}'
 e stone780 stone-furnace -28,47 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"steel-plate","type":"item"}}'

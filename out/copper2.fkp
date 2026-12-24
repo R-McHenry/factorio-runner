@@ -16,10 +16,10 @@ w 12 red medium382 electric402
 w 13 red medium382 electric403
 w 14 red medium394 electric404
 w 15 red medium394 electric405
-e electric402 electric-mining-drill -45,38 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric403 electric-mining-drill -45,34 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric404 electric-mining-drill -48,38 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric405 electric-mining-drill -48,34 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e electric402 electric-mining-drill -45,38 circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e electric403 electric-mining-drill -45,34 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e electric404 electric-mining-drill -48,38 circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e electric405 electric-mining-drill -48,34 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
 e inserter351 inserter -31,28 W
 e inserter353 inserter -28,28 W
 e inserter356 inserter -31,26 W

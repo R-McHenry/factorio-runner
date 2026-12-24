@@ -30,14 +30,14 @@ w 26 red medium234 electric254
 w 27 red medium234 electric255
 w 28 red medium246 electric256
 w 29 red medium246 electric257
-e electric242 electric-mining-drill -25,76 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric243 electric-mining-drill -29,76 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric244 electric-mining-drill -25,79 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric245 electric-mining-drill -29,79 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric254 electric-mining-drill -25,83 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric255 electric-mining-drill -29,83 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric256 electric-mining-drill -25,86 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
-e electric257 electric-mining-drill -29,86 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric242 electric-mining-drill -25,76 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":116,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric243 electric-mining-drill -29,76 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":116,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric244 electric-mining-drill -25,79 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":116,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric245 electric-mining-drill -29,79 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":116,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric254 electric-mining-drill -25,83 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":116,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric255 electric-mining-drill -29,83 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":116,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric256 electric-mining-drill -25,86 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":116,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric257 electric-mining-drill -29,86 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":116,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
 e inserter169 inserter -40,57 S
 e inserter171 inserter -40,54 S
 e inserter174 inserter -42,57 S

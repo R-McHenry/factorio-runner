@@ -15,12 +15,12 @@ w 11 red medium541 inserter586
 w 12 copper medium539 medium538
 w 13 copper medium540 medium539
 w 14 copper medium540 medium541
-w 15 red medium540 medium541
-w 16 red medium539 medium540
-w 17 red medium538 medium539
-w 18 green medium540 medium541
-w 19 green medium539 medium540
-w 20 green medium538 medium539
+w 15 green medium540 medium541
+w 16 green medium539 medium540
+w 17 green medium538 medium539
+w 18 red medium540 medium541
+w 19 red medium539 medium540
+w 20 red medium538 medium539
 e assembling569 assembling-machine-1 -17,23 recipe=iron-gear-wheel circuit_enabled=true circuit_condition='{"comparator":"<","constant":70,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
 e assembling572 assembling-machine-1 -14,23 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
 e assembling575 assembling-machine-1 -11,23 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"electronic-circuit","type":"item"}}'

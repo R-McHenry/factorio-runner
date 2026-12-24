@@ -1,0 +1,19 @@
+# Settings only: the same iron and copper works with their gates where the belts are long enough.
+from ring
+paste out/iron1.fkp @0,0 ghosts
+paste out/copper1.fkp @0,0 ghosts
+paste out/iron2.fkp @0,0 ghosts
+paste out/copper2.fkp @0,0 ghosts
+on keep repeat 1m when alert no-research do research logistics steel-processing logistic-science-pack military fast-inserter lamp gun-turret stone-wall circuit-network
+[ when research logistic-science-pack
+  g: paste out/green.fkp @0,0 ghosts
+  when research steel-processing
+  paste out/kilns.fkp @0,0 ghosts
+  paste out/labs_b.fkp @0,0 ghosts
+  paste out/mall_b.fkp @0,0 ghosts
+  save green
+  when research circuit-network
+  paste out/feed1.fkp @0,0 ghosts
+  save circ
+]
+end +50m

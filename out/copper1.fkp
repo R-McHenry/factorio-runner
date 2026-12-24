@@ -24,11 +24,11 @@ w 20 red medium381 electric391
 w 21 red medium382 electric392
 w 22 red medium382 electric393
 w 23 copper medium40 medium39
-e electric390 electric-mining-drill -38,38 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric391 electric-mining-drill -38,34 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric392 electric-mining-drill -41,38 circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric393 electric-mining-drill -41,34 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e inserter261 inserter -33,39 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":24,"first_signal":{"name":"coal","type":"item"}}'
+e electric390 electric-mining-drill -38,38 circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e electric391 electric-mining-drill -38,34 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e electric392 electric-mining-drill -41,38 circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e electric393 electric-mining-drill -41,34 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e inserter261 inserter -33,39 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":88,"first_signal":{"name":"coal","type":"item"}}'
 e inserter315 inserter -20,22 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"copper-plate","type":"item"}}'
 e inserter319 inserter -31,40 W
 e inserter321 inserter -28,40 W
@@ -50,7 +50,7 @@ e medium382 medium-electric-pole -43,37
 e medium39 medium-electric-pole -19,27
 e medium40 medium-electric-pole -19,35
 e passive316 passive-provider-chest -19,22
-e requester260 requester-chest -34,39 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e requester260 requester-chest -34,39 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
 e stone320 stone-furnace -29,40 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
 e stone325 stone-furnace -29,38 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
 e stone331 stone-furnace -29,36 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'

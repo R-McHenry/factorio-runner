@@ -53,24 +53,24 @@ def iron(w):
     at = lambda u, v: (-27 - u, 48 + v)
     with w.stage("iron1"):
         w.put("transport-belt", -26, 58, "W"); read_belt(w.put("transport-belt", -27, 58, "W", wire="red:iron"))
-        w.put("requester-chest", -29, 60, request_filters=request(coal=50)); w.put("inserter", -29, 59, "S", on=("coal", "<", 24), wire="red:iron")
+        w.put("requester-chest", -29, 60, request_filters=request(coal=100)); w.put("inserter", -29, 59, "S", on=("coal", "<", 112), wire="red:iron")
         w.belt([(-27, 66), (-27, 59)]); w.pole(-26, 61, "iron")
         a = w.belt([(-39, 53), (-21, 53), (-21, 37)]); read_belt(a[4]); w.hang(a[4], "red", "iron")
         w.put("inserter", -20, 41, "W", logi=("iron-plate", "<", 400)); w.put("passive-provider-chest", -19, 41)
     with w.stage("iron2"): w.belt([(-59, 53), (-40, 53)])
     smelter(w, "", "iron-plate", "iron-ore", at, "W", "E", {10: [("iron1", 0, 6), ("iron2", 6, 16)]}, "iron", 250)
-    mine(w, "iron-ore", "iron", lambda u, v: (-27 + v, 67 + u), [("iron1", (0,)), ("iron2", (1, 2))], 150, "N")
+    mine(w, "iron-ore", "iron", lambda u, v: (-27 + v, 67 + u), [("iron1", (0,)), ("iron2", (1, 2))], 116, "N")
 
 def copper(w):
     at = lambda u, v: (-32 + v, 41 - u)
     with w.stage("copper1"):
         w.put("transport-belt", -32, 42, "N"); read_belt(w.put("transport-belt", -32, 41, "N", wire="red:copper"))
-        w.put("requester-chest", -34, 39, request_filters=request(coal=50)); w.put("inserter", -33, 39, "W", on=("coal", "<", 24), wire="red:copper")
+        w.put("requester-chest", -34, 39, request_filters=request(coal=100)); w.put("inserter", -33, 39, "W", on=("coal", "<", 88), wire="red:copper")
         w.belt([(-35, 36), (-35, 41), (-33, 41)]); w.pole(-23, 31, "copper")
         a = w.belt([(-27, 40), (-27, 16), (-21, 16), (-21, 29)]); read_belt(a[6]); w.hang(a[6], "red", "copper")
         w.put("inserter", -20, 22, "W", logi=("copper-plate", "<", 400)); w.put("passive-provider-chest", -19, 22)
     smelter(w, "", "copper-plate", "copper-ore", at, "N", "N", {0: [("copper1", 0, 6), ("copper2", 6, 12)]}, "copper", 250)
-    mine(w, "copper-ore", "copper", lambda u, v: (-36 - u, 36 + v), [("copper1", (0,)), ("copper2", (1,))], 150, "E")
+    mine(w, "copper-ore", "copper", lambda u, v: (-36 - u, 36 + v), [("copper1", (0,)), ("copper2", (1,))], 90, "E")
 
 def pits(w):
     chestpit(w, "coal", "coal", 46, 50, 2); chestpit(w, "stone", "stone", 60, -12, 2)

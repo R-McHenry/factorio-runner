@@ -7,8 +7,8 @@ def steelworks(w, n=10):
         # ore: a second line in the iron field
         w.belt([(-20, 66), (-20, 62), (-24, 62), (-24, 55)]); w.ug(-24, 54, "N", 4); w.belt([(-24, 49), (-27, 49), (-27, 51)]); w.pole(-22, 60, N); w.pole(-25, 55, N) if False else w.pole(-23, 56, N); w.pole(-23, 49, N)
         f = w.belt([(-25, 52), (-27 - 2 * n, 52)]); read_belt(f[2]); w.hang(f[2], "red", N)
-        w.put("requester-chest", -25, 50, request_filters=request(coal=50)); w.put("inserter", -25, 51, "N", on=("coal", "<", 40), wire="red:" + N)
-        w.put("requester-chest", -48, 42, request_filters=request(coal=50)); w.put("inserter", -48, 43, "N", on=("coal", "<", 60), wire="green:" + N)
+        w.put("requester-chest", -25, 50, request_filters=request(coal=100)); w.put("inserter", -25, 51, "N", on=("coal", "<", 80), wire="red:" + N)
+        w.put("requester-chest", -48, 42, request_filters=request(coal=100)); w.put("inserter", -48, 43, "N", on=("coal", "<", 130), wire="green:" + N)
         z = w.belt([(-48, 44), (-26, 44), (-26, 42)]); z[-1].d = "E"; read_belt(z[1]); w.hang(z[1], "green", N)
         w.put("splitter", -25, 42, "E", filter="coal", output_priority="left"); w.put("transport-belt", -24, 41, "E")
         w.belt([(-24, 42), (-22, 42), (-22, 33)])[-1].d = "E"
@@ -20,7 +20,7 @@ def steelworks(w, n=10):
             w.put("inserter", x, 45, "S"); w.put("inserter", x - 1, 45, "N", on=("coal", ">", 0), wire="green:" + N)
         for x in (-27, -31, -37, -43, -47): w.pole(x, 48, N)
         w.pole(-47, 43, N)
-    mine(w, "iron-ore", N, lambda u, v: (-20 + v, 67 + u), [(st, (0, 1))], 120, "N")
+    mine(w, "iron-ore", N, lambda u, v: (-20 + v, 67 + u), [(st, (0, 1))], 84, "N")
     w.r1.gate(-21, 33, "E", "steel-plate", 40, st)
 
 def kilns(w):
