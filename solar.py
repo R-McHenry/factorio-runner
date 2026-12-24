@@ -25,5 +25,5 @@ if __name__ == "__main__":
         L = [f"fkp 3 solar_{k}"]
         for n, (name, a, b) in enumerate(block(x, y, kind)): L.append(f"e s/{n} {name} {a},{b}" )
         up = {(105, 94): (105, 76), (123, 94): (105, 94), (141, 76): (123, 76), (141, 94): (123, 94)}.get((x, y))
-        if up: L += ["w copper s/0 s/up", f"e s/up substation {up[0]},{up[1]}"]
+        if up: L += ["w 0 copper s/0 s/up", f"e s/up substation {up[0]},{up[1]}"]
         open(f"out/solar_{k}.fkp", "w").write("\n".join(L) + "\n"); print(k, kind, len(L) - 1)

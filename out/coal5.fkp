@@ -1,0 +1,20 @@
+fkp 3 coal5
+e c/d0 electric-mining-drill 55,49 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":3000}'
+e c/d1 electric-mining-drill 55,52 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":3000}'
+e c/d2 electric-mining-drill 55,55 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":3000}'
+e c/b57 transport-belt 53,57 N
+e c/b56 transport-belt 53,56 N
+e c/b55 transport-belt 53,55 N
+e c/b54 transport-belt 53,54 N
+e c/b53 transport-belt 53,53 N
+e c/b52 transport-belt 53,52 N
+e c/b51 transport-belt 53,51 N
+e c/b50 transport-belt 53,50 N
+e c/b49 transport-belt 53,49 N
+e c/u0 underground-belt 53,48 W ug=in
+e c/u1 underground-belt 50,48 W ug=out
+e c/v0 transport-belt 49,48 N
+e c/v1 transport-belt 49,47 N
+e c/p medium-electric-pole 57,52
+e c/p0 medium-electric-pole 60,52
+w 0 copper c/p c/p0

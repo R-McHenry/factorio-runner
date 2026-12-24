@@ -40,5 +40,5 @@ e s/37 accumulator 141,78
 e s/38 accumulator 143,74
 e s/39 accumulator 143,76
 e s/40 accumulator 143,78
-w copper s/0 s/up
+w 0 copper s/0 s/up
 e s/up substation 123,76
