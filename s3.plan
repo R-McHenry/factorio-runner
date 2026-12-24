@@ -1,29 +1,27 @@
 # written by plans.py
 from s2
-[ # the eggs home; the first chamber is the breeder, one egg goes into it, the other chambers are made as eggs come
+[ # the eggs home; three into the machine that makes chambers, the fourth waits for the breeder
   game --file lua/unload.lua only=pentapod-egg
+  bf: paste out/bf.fkp @0,0 ghosts
+  nb: paste out/nb.fkp @0,0 ghosts
   eg: paste out/eggs.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   paste out/s_open.fkp @0,0 ghosts
-  carry spoilage 300 in @2,75
-  request @50,95 requester-chest iron-plate=100 electronic-circuit=20 landfill=3 nutrients=5 spoilage=170
+  request @50,95 requester-chest iron-plate=100 electronic-circuit=20 landfill=3 nutrients=10 spoilage=170
   recipe @51,99 assembling-machine-1 biochamber
-  game --file lua/putin.lua item=pentapod-egg n=1 at=51,99
+  game --file lua/putin.lua item=pentapod-egg n=3 at=51,99
+  when built bf
+  carry nutrients 6 in @22,69
+  carry spoilage 100 in @2,75
+  when built nb
+  carry nutrients 5 in @8,75
   when built eg
   game --file lua/putin.lua item=pentapod-egg n=1 at=17,75
   carry nutrients 5 in @17,75
-  at +1m
   game --file lua/putin.lua item=nutrients n=30 at=17,75
-  game --file lua/putin.lua item=pentapod-egg n=1 at=51,99
-  bf: paste out/bf.fkp @0,0 ghosts
-  when built bf
-  carry nutrients 6 in @22,69
-  when made pentapod-egg >= 1
-  game --file lua/putin.lua item=pentapod-egg n=1 at=51,99
-  nb: paste out/nb.fkp @0,0 ghosts
-  when built nb
-  carry nutrients 5 in @8,75
-  at +5m
+  request @50,95 requester-chest iron-plate=100 electronic-circuit=20 landfill=3 spoilage=170
+  when made pentapod-egg >= 2
+  at +2m
   save s3
 ]
 [

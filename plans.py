@@ -54,8 +54,7 @@ plan("s2", "s1", [
 ], "170m")
 PUT = lambda item, n, x, y: G(f"putin.lua item={item} n={n} at={x},{y}")
 plan("s3", "s2", [
-    block("the eggs home; the first chamber is the breeder, one egg goes into it, the other chambers are made as eggs come", [G("unload.lua only=pentapod-egg")], paste("eggs", "eg"), ["  paste out/s_open.fkp @0,0 ghosts", "  carry spoilage 300 in @2,75"], ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, nutrients=5, spoilage=170), job(51, 99, "biochamber", 1, wait=False), [PUT("pentapod-egg", 1, 51, 99)],
-        ["  when built eg", PUT("pentapod-egg", 1, 17, 75), "  carry nutrients 5 in @17,75", "  at +1m", PUT("nutrients", 30, 17, 75), PUT("pentapod-egg", 1, 51, 99), "  bf: paste out/bf.fkp @0,0 ghosts", "  when built bf", "  carry nutrients 6 in @22,69"],
-        ["  when made pentapod-egg >= 1", PUT("pentapod-egg", 1, 51, 99), "  nb: paste out/nb.fkp @0,0 ghosts", "  when built nb", "  carry nutrients 5 in @8,75", "  when made nutrients-from-bioflux >= 1" if 0 else "  at +5m", "  save s3"]),
-    ["later: at 0m" if 0 else "[", "  at +4m", G("unload.lua"), "]"],
+    block("the eggs home; three into the machine that makes chambers, the fourth waits for the breeder", [G("unload.lua only=pentapod-egg"), "  bf: paste out/bf.fkp @0,0 ghosts", "  nb: paste out/nb.fkp @0,0 ghosts"], paste("eggs", "eg"), ["  paste out/s_open.fkp @0,0 ghosts"], ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, nutrients=10, spoilage=170), job(51, 99, "biochamber", 3, wait=False), [PUT("pentapod-egg", 3, 51, 99)],
+        ["  when built bf", "  carry nutrients 6 in @22,69", "  carry spoilage 100 in @2,75", "  when built nb", "  carry nutrients 5 in @8,75", "  when built eg", PUT("pentapod-egg", 1, 17, 75), "  carry nutrients 5 in @17,75", PUT("nutrients", 30, 17, 75)], ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, spoilage=170), ["  when made pentapod-egg >= 2", "  at +2m", "  save s3"]),
+    ["[", "  at +4m", G("unload.lua"), "]"],
 ], "22m")
