@@ -400,3 +400,5 @@ px, py, hx, hy, d, p = -67, 15, -63, 15, "W", [(-62, 15), (-58, 15)]
 f = site.layer("pad"); f.add("cargo-landing-pad", px, py); f.add("inserter", hx, hy, d, **filters(["space-science-pack"])); f.belt(p)
 f.pole(*min(((math.dist((x, y), (hx, hy)), (x, y)) for x in range(hx - 3, hx + 4) for y in range(hy - 3, hy + 4) if (x, y) not in site.cells and (x, y) not in ground()))[1]); f.write()
 print("pad", px, py, "belt", p)
+# -- 21: a port beside the silo: it stood just past every net's logistic reach, and the platforms' orders are flown to the silo itself
+h = site.layer("port4"); h.add("roboport", 3, -62); h.pole(4, -60); h.write()

@@ -14,6 +14,7 @@ from p6
   at +60s
   q: paste out/qsilo.fkp @0,0 ghosts
   s: paste out/silo.fkp @0,0 ghosts
+  paste out/port4.fkp @0,0 ghosts
   when built s
   save silo
   stop

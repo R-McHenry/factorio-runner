@@ -1,0 +1,7 @@
+fkp 3 port4
+e port41 roboport 3,-62
+e port42 medium-electric-pole 4,-60
+e circ66 medium-electric-pole 11,-55
+e circ105 medium-electric-pole 7,-54
+w 0 copper port42 circ105
+w 0 copper port42 circ66
