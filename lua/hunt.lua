@@ -20,7 +20,7 @@ if #set+#gh>0 then local live=0 for _,e in pairs(set) do if #near(e.position,17.
   if #set>=3 or #gh>0 then rcon.print("fights: "..#set.." turrets, "..live.." with a nest in reach, "..foes.." foes") return end end
  for _,g in pairs(gh) do g.destroy() end for _,e in pairs(set) do if not e.to_be_deconstructed() then e.order_deconstruction("player") end end rcon.print("takes up "..#set) return end
 local all=near(at,tonumber(k.r)) local best,stand,bd for _,e in pairs(all) do e=e if e.type=="unit-spawner" or true then local d=D(e.position,home)*0.5+D(e.position,u.position) if e.type=="turret" then d=d+15 end if not bd or d<bd+60 then
- for a=0,330,30 do local p={x=e.position.x+27*math.cos(math.rad(a)),y=e.position.y+27*math.sin(math.rad(a))} local w=d+D(p,u.position)*0.5 if (not bd or w<bd) and #near(p,25.5)==0 and not s.get_tile(p.x,p.y).collides_with("water_tile") then
+ for a=0,330,30 do local p={x=e.position.x+27*math.cos(math.rad(a)),y=e.position.y+27*math.sin(math.rad(a))} local w=d+D(p,u.position)*0.5 if (not bd or w<bd) and #near(p,25.5)==0 then
   local ok,L=true,D(p,u.position) for q=0,L,6 do if #near({x=u.position.x+(p.x-u.position.x)*q/L,y=u.position.y+(p.y-u.position.y)*q/L},24)>0 then ok=false break end end
   if ok then best,stand,bd=e,p,w end end end end end end
 local function go(p) if D(u.position,p)>4 and not (moving and D(u.autopilot_destination,p)<4) then u.autopilot_destination=p end return D(u.position,p)<=4 end

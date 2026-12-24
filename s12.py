@@ -77,8 +77,8 @@ when arrived g-chambers
 at +6m
 g2: paste out/gleba_guard2.fkp @0,0 ghosts force on gleba
 e: paste out/gleba_eggs.fkp @0,0 ghosts force on gleba'''.split("\n"))
-ON='''on hunt1 repeat 10s when done k2 do game --file lua/hunt.lua on=gleba unit=UNIT home=-44,-304 at=-113,-262 r=25 n=14 done=g-1
-on hunt2 repeat 10s when done nb do game --file lua/hunt.lua on=gleba unit=g-towers home=-44,-304 at=-100,-358 r=25 n=14 done=g-clear
+ON='''on hunt1 repeat 10s when done k2 do game --file lua/hunt.lua on=gleba unit=UNIT home=-44,-304 at=-113,-262 r=25 free=34 n=14 done=g-1
+on hunt2 repeat 10s when done nb do game --file lua/hunt.lua on=gleba unit=g-towers home=-44,-304 at=-100,-358 r=25 free=34 n=14 done=g-clear
 on f1 repeat 1m when done w do game --file lua/flag.lua on=gleba need=agricultural-tower:2 from=g-1 label=g-towers
 on f2 repeat 1m when done nb do game --file lua/flag.lua on=gleba need=biochamber:4 from=g-clear label=g-chambers
 on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5'''
