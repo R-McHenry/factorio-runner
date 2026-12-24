@@ -1,0 +1,10 @@
+# O5: the blue ring, all but its oil
+from o4
+[ paste out/blue.fkp @0,0 ghosts
+  at +25m
+  save o5
+  stop
+]
+research military military-2 radar stone-wall
+on keep repeat 1m when alert no-research do research oil-gathering military-2 steel-axe weapon-shooting-speed-1 physical-projectile-damage-1 research-speed-1 military-science-pack
+end +40m
