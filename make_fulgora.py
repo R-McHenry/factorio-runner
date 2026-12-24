@@ -67,7 +67,8 @@ for i, x in enumerate((2, 11, 20)):
 PORTS = ((29, 75), (-2, 105))
 for x, y in PORTS: L.put("roboport", x, y, tag="yard.port")
 # what the ship drops lands beside the ring; three hands put on it what the first machines lack: what the ring should hold, less what it holds
-L.put("cargo-landing-pad", 28, 82, tag="yard.pad")
+ASK = {'transport-belt': 220, 'inserter': 30, 'long-handed-inserter': 4, 'fast-inserter': 44, 'assembling-machine-2': 13, 'chemical-plant': 5, 'offshore-pump': 1, 'pipe-to-ground': 44, 'pipe': 130, 'electric-mining-drill': 15, 'medium-electric-pole': 110, 'arithmetic-combinator': 2, 'constant-combinator': 4, 'decider-combinator': 1, 'passive-provider-chest': 9, 'storage-chest': 3, 'solar-panel': 40, 'accumulator': 32, 'steel-plate': 500, 'iron-gear-wheel': 300, 'processing-unit': 100, 'concrete': 200, 'copper-cable': 600, 'stone-brick': 200, 'construction-robot': 20, 'logistic-robot': 15}
+L.put("cargo-landing-pad", 28, 82, tag="yard.pad", request_filters={"sections": [{"index": 1, "filters": [dict(f, count=ASK[f["name"]]) for f in filt(list(ASK))]}]})      # a paste without wishes would wipe the pad's
 neg = L.put("arithmetic-combinator", 39, 91, tag="gold.guard", arithmetic_conditions={"first_signal": {"type": "virtual", "name": "signal-each"}, "second_constant": -1, "operation": "*", "output_signal": {"type": "virtual", "name": "signal-each"}})
 L.w += [f"w 0 green {neg}#out {L.at[35, 91]}", f"w 0 green {L.at[35, 91]} {L.at[28, 91]}"]
 SEED = ({"steel-plate": 40, "iron-gear-wheel": 30, "processing-unit": 8, "concrete": 30}, {"copper-cable": 24, "stone-brick": 8, "electronic-circuit": 20}, {"solid-fuel": 0, "holmium-ore": 0, "pipe": 20, "copper-plate": 10})

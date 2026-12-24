@@ -1,0 +1,3 @@
+-- ghosts outside a box taken back (a player's cancel), so that robots do not fly into a raid one by one. ARGS x0,y0,x1,y1
+local a, b, c, d = ARGS.words[1]:match("(-?%d+),(-?%d+),(-?%d+),(-?%d+)") a, b, c, d = tonumber(a), tonumber(b), tonumber(c), tonumber(d) local n = 0 if d == 120 then b, c = -230, 330 end -- the running plan says y 120: east and north mines count too
+for _, t in ipairs{"entity-ghost", "item-request-proxy"} do for _, g in pairs(game.surfaces.nauvis.find_entities_filtered{type = t}) do local p = g.position if p.x < a or p.x > c or p.y < b or p.y > d then g.destroy() n = n + 1 end end end rcon.print("taken back " .. n)

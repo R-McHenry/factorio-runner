@@ -1,0 +1,3 @@
+-- every section of the pads' wishes. ARGS x
+for _, s in pairs(game.surfaces) do for _, p in pairs(s.find_entities_filtered{name = "cargo-landing-pad"}) do for i, q in pairs(p.get_logistic_sections().sections) do rcon.print(s.name .. " section " .. i .. " manual " .. tostring(q.is_manual) .. " n " .. q.filters_count .. " " .. serpent.line(q.filters):sub(1, 300)) end end end
+for _, p in pairs(game.forces.player.platforms) do local h = p.hub for _, pt in pairs(h.get_logistic_point() or {}) do rcon.print(p.name .. " point " .. pt.mode .. " n " .. #(pt.filters or {}) .. " enabled " .. tostring(pt.enabled)) end end
