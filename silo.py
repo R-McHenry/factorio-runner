@@ -36,7 +36,7 @@ def net(first, *rest):
             cost = sum(1 if n == "pipe" else 1.3 for n, *_ in r)
             if best is None or cost < best[0]: best = (cost, r)
         if best is None:
-            for y in range(-40, -14): print(f"{y:4d} " + "".join("*" if (x, y) == c else {"p": "+", "ug": "u", "m": "M", "t": "t"}[MINE[x, y]] if (x, y) in MINE else "#" if (x, y) in T else "." for x in range(38, 66)))
+            for y in range(-40, -3): print(f"{y:4d} " + "".join("*" if (x, y) == c else {"p": "+", "ug": "u", "m": "M", "t": "t"}[MINE[x, y]] if (x, y) in MINE else "#" if (x, y) in T else "." for x in range(18, 66)))
             raise SystemExit(f"no pipe to {c}")
         # the first cell of the first run stays a plain pipe, so that later lines can start there
         if '-v' in sys.argv: print(c, best[1])
@@ -44,6 +44,7 @@ def net(first, *rest):
         if not laid: laid = []
     for q in list(MINE):
         if MINE[q] in ("p", "ug"): PIPE.add(q)
+CX2, CY2, CX3, CY3 = map(int, sys.argv[2].split(",")) if len(sys.argv) > 2 and "," in sys.argv[2] else (46, -21, 53, -21)
 A2 = "assembling-machine-2"
 def hub(cx, cy,  W=None, N=None, E=None, So=None):
     """A requester and four machines round it, each (kind, recipe, direction)."""
@@ -53,12 +54,15 @@ def hub(cx, cy,  W=None, N=None, E=None, So=None):
         ins(cx + dx, cy + dy, k, "fast-inserter" if v[1] in ("processing-unit",) else "inserter"); out[k] = put(v[0], cx + 3 * dx, cy + 3 * dy, v[2], recipe=v[1])
     MINE[cx + 1, cy + 1] = "m"; S.pole(cx + 1, cy + 1); return out
 if __name__ == "__main__":
-    r = put("oil-refinery", 46, -20, "N", recipe="advanced-oil-processing")
+    r1, r2 = ("oil-refinery", 24, -9, "N"), ("oil-refinery", 32, -9, "N")          # they stand: their recipe changes when all pipes lie
+    for m in (r1, r2):
+        for k in MOUTH["oil-refinery"]: SHUT.add(mouth(m, k)[0])
+    cl = put("chemical-plant", 41, -21, "S", recipe="light-oil-cracking"); cl2 = put("chemical-plant", CX2, CY2, "S", recipe="light-oil-cracking"); ch = put("chemical-plant", CX3, CY3, "S", recipe="heavy-oil-cracking")
     lube = put("chemical-plant", 43, -27, "S", recipe="lubricant")
-    sl = put("chemical-plant", 47, -27, "S", recipe="solid-fuel-from-light-oil"); sg = put("chemical-plant", 53, -27, "S", recipe="solid-fuel-from-petroleum-gas")
+    sl = put("chemical-plant", 47, -27, "S", recipe="solid-fuel-from-light-oil")
     P = "passive-provider-chest"
     def chest(x, y, **a): MINE[x, y] = "m"; S.add(P, x, y)
-    ins(49, -27, "E", **upto("solid-fuel", 1500)); chest(50, -27); ins(51, -27, "W", **upto("solid-fuel", 1500))
+    ins(49, -27, "E", **upto("solid-fuel", 1500)); chest(50, -27)
     for x in range(50, 59):
         for y in range(-47, -38): MINE[x, y] = "m"          # the silo's own ground: rocket parts go in by hand from the two chests under it
     MINE[53, -34] = "m"; S.add("requester-chest", 53, -34, request_filters=req(electronic_circuit=80, advanced_circuit=12, engine_unit=8, solid_fuel=30, copper_plate=80, steel_plate=12, plastic_bar=30))
@@ -75,13 +79,13 @@ if __name__ == "__main__":
     print("pumps", pumps[:6])
     w0 = next((c, d) for c, d in sorted(pumps, key=lambda q: -q[0][0]) if d in (0, 12)); c, d = w0
     MINE[c] = "m"; S.add("offshore-pump", c[0], c[1], P4[d // 4]); o = OPP[P4[d // 4]]; out = (c[0] + D[o][0], c[1] + D[o][1])
-    net((out, c), mouth(r, "water"), mouth(b["W"], "in1"), mouth(b["S"], "in"))
-    # crude from the ring's first pipe, water from a pump of its own
-    CR = {(33, -6)}; net(((33, -5), (33, -6)), mouth(r, "crude")) if free((33, -5)) else None
+    GP = [(36, -15), (36, -16), (37, -39), (38, -39)]          # plain pipes of the works' gas
+    def join(m): return min((((x + a, y + b), (x, y)) for x, y in GP for a, b in D.values() if free((x + a, y + b))), key=lambda q: abs(q[0][0] - m[0][0]) + abs(q[0][1] - m[0][1]))
+    net(mouth(r1, "heavy"), mouth(r2, "heavy"), mouth(lube, "in1"), mouth(ch, "in2"))
+    net(mouth(r1, "light"), mouth(r2, "light"), mouth(cl, "in2"), mouth(cl2, "in2"), mouth(ch, "out1"), mouth(sl, "in1"), mouth(a["N"], "in"))
+    g = join(mouth(cl, "out1")); PIPE -= set(GP); net(g, mouth(cl, "out1"), mouth(cl2, "out1"))
+    net((out, c), mouth(r1, "water"), mouth(r2, "water"), mouth(cl, "in1"), mouth(cl2, "in1"), mouth(ch, "in1"), mouth(b["W"], "in1"), mouth(b["S"], "in"))
     net(mouth(lube, "out1"), mouth(a["S"], "in"))
-    net(mouth(r, "heavy"), mouth(lube, "in1"))
-    net(mouth(r, "gas"), mouth(sg, "in1"))
-    net(mouth(r, "light"), mouth(sl, "in1"), mouth(a["N"], "in"))
     net(mouth(b["W"], "out1"), mouth(a["E"], "in"), mouth(b["E"], "in1"))
     fac.STANDING[:] = []; FREE0 = Lay.free
     Lay.free = lambda s, n, x, y, d=None, extra=(): all(c not in T and c not in MINE for c in s.cells(n, x, y, d)) and FREE0(s, n, x, y, d, extra)

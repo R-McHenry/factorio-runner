@@ -5,6 +5,7 @@ from h245
   decon 14,24,14,24
   at +8s
   paste out/eng_tap.fkp @0,0 ghosts
+  game --file lua/poles.lua
   recipe @16,24 assembling-machine-1 flamethrower-turret
   recipe @16,24 assembling-machine-2 flamethrower-turret
   request @16,27 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 transport-belt=20 firearm-magazine=40 copper-plate=40 pipe=30 engine-unit=10 assembling-machine-1=4
