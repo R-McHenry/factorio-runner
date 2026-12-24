@@ -136,6 +136,10 @@ def steps():
     for i, r in ((1, ENGINE[0]), (2, "advanced-circuit"), (5, BLUE[0]), (7, BLUE[0])):
         x, y = bench_at(i)
         better.add(f"am{i}", "assembling-machine-2", x + 2, y, recipe=r)
+    for n in ("wafer", "cablemaker"):       # and the makers of circuits
+        for k, e in P[n].ents.items():
+            if e["name"] == "assembling-machine-1":
+                better.add(f"{n}_{k}", "assembling-machine-2", e["x"], e["y"], recipe=e["kw"]["recipe"])
     out = [
         ("ground", all_of(first[1][0], first[2][0], first[3][0]), {}),
         ("works", all_of(P["wafer"], P["makers"], P["kiln"], P["cablemaker"]), {}),
@@ -152,14 +156,14 @@ def steps():
         ("wells, bricks", all_of(P["wells"], P["bricks"]), {2: ("chemical-plant", HEAVY, 2)}, (9, 43, 1, 3)),   # the red packs' requester goes to the oil
         ("bench 2: refinery", Cell(), {2: ("oil-refinery", dict(HEAVY, **{"stone-brick": 10}), 1)}, None, {"chemical-plant": 2}),
         ("oil", all_of(P["oil"]), {}),
-        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", REDS, 100), 1: ENGINE, 7: ("assembling-machine-2", AM2, 36)}, None, {"plastic-bar": 10}),
+        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", REDS, 100), 1: ENGINE, 7: ("assembling-machine-2", AM2, 42)}, None, {"plastic-bar": 10}),
         # the second generation of the packs organ: laid over its first cell, and from there cell by cell
-        ("packs II", Cell().merge(flower2(territory.PACKS2, linked=False)[0], 22, 36, "ii_"), {}, None, {"assembling-machine-2": 33}),
+        ("packs II", Cell().merge(flower2(territory.PACKS2, linked=False)[0], 22, 36, "ii_"), {}, None, {"assembling-machine-2": 38}),
         ("blue packs", all_of(P["blue"]), {5: BLUE, 7: BLUE, 4: ("advanced-circuit", REDS, 100), 0: ENGINE}, None,
          {"advanced-circuit": 6, "engine-unit": 4, "sulfur": 2}),
         # both stocks full: one maker of each is enough, and the other bench is free. The recipe works once
         # construction-robotics is known
-        ("benches II", better, {}, HANDS, {"advanced-circuit": 95, "engine-unit": 48, "assembling-machine-2": 4}),
+        ("benches II", better, {}, HANDS, {"advanced-circuit": 95, "engine-unit": 48, "assembling-machine-2": 9}),
         ("roboports", Cell(), {4: ROBOPORT, 0: POLES}),
         ("territory", all_of(P["territory"]), {}, None, {"decider-combinator": 9, "constant-combinator": 9, "area-scanner": 10}),
         # fifty robots of the kit carry everything: the base must make its own. A roboport of its own in stock is the sign
@@ -177,6 +181,7 @@ def steps():
         # a roboport and its ten robots take 65 red circuits: growth goes before science now
         ("rest 4", Cell(), {}, (-15, 25, 1, 3, 1)),
         ("bench 7: red circuits", Cell(), {7: ("advanced-circuit", REDS, 100)}),
+        ("iron C", all_of(P["ciron"]), {}),          # the first row is dug out by minute 400
     ]
     return P, body, out
 
@@ -243,9 +248,9 @@ LAP = [("rest", {}, {}),
        ("rest", {}, {}),
        ("roboports", {0: (*ROBOPORT[:2], 4)}, {"roboport": 3}),
        ("rest", {}, {}),
-       ("robot frames", {0: ("flying-robot-frame", {"steel-plate": 10, "battery": 20, "electronic-circuit": 30, "electric-engine-unit": 10}, 24)}, {"flying-robot-frame": 20}),
+       ("robot frames", {0: ("flying-robot-frame", {"steel-plate": 10, "battery": 20, "electronic-circuit": 30, "electric-engine-unit": 10}, 48)}, {"flying-robot-frame": 40}),
        ("rest", {}, {}),
-       ("robots", {0: ("logistic-robot", {"flying-robot-frame": 10, "advanced-circuit": 20}, 40)}, {"logistic-robot": 18}),
+       ("robots", {0: ("logistic-robot", {"flying-robot-frame": 10, "advanced-circuit": 20}, 60)}, {"logistic-robot": 36}),
        ("rest", {}, {}),
        ("poles", {0: POLES}, {"medium-electric-pole": 50}),
        ("wait", {}, {})]

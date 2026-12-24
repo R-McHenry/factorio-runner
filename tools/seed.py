@@ -341,6 +341,11 @@ def parts():
     bi.run("head", [(-1, 61), (-2, 61)])
     bi.under("p", -2, 62, 2, 62, E)
     bi.run("out", [(3, 62), (8, 62), (8, 66), (12, 66), (12, 63)])
+    ci = part("ciron")   # a third row on the southern edge of the patch, onto the first row's line: it grows when that one is dug out
+    c, o, _ = miner(1, "iron-ore", linked=False)
+    ci.merge(c, -8, 84, "m_")
+    ci.add("tp", M, -8, 76, again=True), ci.copper("tp", "m_pole"), ci.red("tp", "m_pole")
+    ci.run("ore", [(-1, 84), (1, 84), (1, 71)])
     bs = part("bsteel")
     c, o, _ = smelter(8, "iron-plate", "steel-plate", tip=1, linked=False)
     bs.merge(c, 20, 62, "s_")

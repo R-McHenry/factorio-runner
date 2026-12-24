@@ -312,7 +312,7 @@ def stuck(r, pages, left):
 
 LATER = ["electric-energy-distribution-1", "automation-2", "research-speed-1", "engine", "fluid-handling", "oil-gathering", "oil-processing", "plastics", "advanced-circuit",
          "sulfur-processing", "chemical-science-pack", "battery", "advanced-oil-processing", "lubricant", "electric-engine", "robotics", "construction-robotics",
-         "logistic-robotics", "worker-robots-speed-1", "worker-robots-speed-2", "worker-robots-storage-1",      # fifty robots carry everything: this is the bottleneck
+         "logistic-robotics", "worker-robots-speed-1", "worker-robots-speed-2", "worker-robots-storage-1", "mining-productivity-1", "mining-productivity-2",      # fifty robots carry everything: this is the bottleneck
          "fast-inserter", "logistics-2", "advanced-material-processing", "stone-wall", "gun-turret", "military", "research-speed-2", "toolbelt", "solar-energy",
          "physical-projectile-damage-1", "weapon-shooting-speed-1", "military-2", "physical-projectile-damage-2", "weapon-shooting-speed-2", "circuit-network", "railway", "landfill", "concrete"]
 
