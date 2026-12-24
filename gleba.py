@@ -29,7 +29,7 @@ def camp():
         l.add("boiler",BX,y,"E"); l.hand(261,y,"W",kind="burner-inserter"); req(l,260,y,{"jelly":100,"yumako-mash":100,"solid-fuel":50}); req(l,260,y+1,{"spoilage":20}); k=l.hand(261,y+1,"W",kind="burner-inserter",connect_to_logistic_network="true",logistic_condition=cond("spoilage",">",800))
         for x in (266,271): l.add("steam-engine",x,y,"E")
     l.add("offshore-pump",253,-240,"W"); pipes(l,(254,-240),(254,-238),(262,-238))
-    l.req(255,-232,{"construction-robot":20}); hand(l,256,-232,"W")
+    l.req(255,-232,{"construction-robot":20,"logistic-robot":40}); hand(l,256,-232,"W")
     for p in ((261,-241),(256,-234),(261,-234),(265,-237),(272,-237),(262,-227),(256,-226),(255,-219),(253,-237),(257,-245),(259,-249)): l.pole(*p)
     l.save()
 def towers():
@@ -42,7 +42,7 @@ def works():
     l=G("gleba_works"); lw=l; le=G("gleba_eggs")
     rows=[("pentapod-egg",{"nutrients":40,"pentapod-egg":2},("pentapod-egg",30)),("agricultural-science-pack",{"bioflux":4,"pentapod-egg":3,"nutrients":10},("agricultural-science-pack",2000)),
           ("nutrients-from-bioflux",{"bioflux":15,"nutrients":10},("nutrients",150)),("bioflux",{"yumako-mash":45,"jelly":36,"nutrients":10},("bioflux",150)),
-          ("yumako-processing",{"yumako":60,"nutrients":10},("yumako-mash",1200)),("jellynut-processing",{"jellynut":60,"nutrients":10},("jelly",1200))]
+          ("yumako-processing",{"yumako":60,"nutrients":10},("yumako-mash",400)),("jellynut-processing",{"jellynut":60,"nutrients":10},("jelly",400))]
     for i,(r,it,lim) in enumerate(rows):
         l=le if i<2 else lw; x=258+4*i; l.add(BC,x,R0,"N",recipe=r); req(l,x-1,R0+3,it); hand(l,x-1,R0+2,"S"); hand(l,x+1,R0+2,"N",limit=lim); l.add(P,x+1,R0+3); l.pole(x+2,R0+2)
     l=le

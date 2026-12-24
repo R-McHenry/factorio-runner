@@ -31,7 +31,7 @@ e gleba_camp/29 pipe -55,-304
 e gleba_camp/30 pipe -54,-304
 e gleba_camp/31 pipe -53,-304
 e gleba_camp/32 pipe -52,-304
-e gleba_camp/33 requester-chest -59,-298 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"construction-robot","quality":"normal"}],"index":1}]}'
+e gleba_camp/33 requester-chest -59,-298 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"construction-robot","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"logistic-robot","quality":"normal"}],"index":1}]}'
 e gleba_camp/34 fast-inserter -58,-298 W
 e gleba_camp/35 medium-electric-pole -53,-307
 e gleba_camp/36 medium-electric-pole -58,-300

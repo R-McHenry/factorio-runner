@@ -14,13 +14,13 @@ e gleba_works/12 medium-electric-pole -42,-316
 e gleba_works/13 biochamber -40,-318 N recipe=yumako-processing
 e gleba_works/14 requester-chest -41,-315 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"yumako","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
 e gleba_works/15 fast-inserter -41,-316 S
-e gleba_works/16 fast-inserter -39,-316 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1200,"first_signal":{"name":"yumako-mash","type":"item"}}'
+e gleba_works/16 fast-inserter -39,-316 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"yumako-mash","type":"item"}}'
 e gleba_works/17 passive-provider-chest -39,-315
 e gleba_works/18 medium-electric-pole -38,-316
 e gleba_works/19 biochamber -36,-318 N recipe=jellynut-processing
 e gleba_works/20 requester-chest -37,-315 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"jellynut","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
 e gleba_works/21 fast-inserter -37,-316 S
-e gleba_works/22 fast-inserter -35,-316 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1200,"first_signal":{"name":"jelly","type":"item"}}'
+e gleba_works/22 fast-inserter -35,-316 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"jelly","type":"item"}}'
 e gleba_works/23 passive-provider-chest -35,-315
 e gleba_works/24 medium-electric-pole -34,-316
 e gleba_works/25 assembling-machine-2 -37,-309 recipe=nutrients-from-spoilage
