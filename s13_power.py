@@ -44,7 +44,7 @@ def light(r, w, g):
 def sorties(r, w, g):
     """Repair packs, then the nests within a hundred tiles, one after another."""
     r.agenda = ["repair-pack", "stronger-explosives-1"] + r.agenda; r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study(); r.wait(lambda: r.known("repair-pack"), "repair packs known", every=20 * SEC, limit=20 * MIN); w.B.job.pop(0, None)
-    w.B.set(0, "repair-pack", 60, secs=90); [w.B.set(q, "rocket", 900, secs=90) for q in (100, 101)]; r.wait(lambda: r.stock("repair-pack") >= 20, "repair packs", every=20 * SEC, limit=15 * MIN)
+    power.seam_back(r); w.B.set(0, "repair-pack", 60, secs=90); [w.B.set(q, "rocket", 900, secs=90) for q in (100, 101)]; r.wait(lambda: r.stock("repair-pack") >= 20, "repair packs", every=20 * SEC, limit=15 * MIN)
     g.hunt(120); r.say(r.lua(open("lab/nests.lua").read())); r.save("s13y")
 def second_quad(r, w):
     """The kit's last requester chest brings the second quad back."""

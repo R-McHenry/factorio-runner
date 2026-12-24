@@ -12,6 +12,10 @@ def arms(r):
     left = [t for t in ARMS if not r.known(t)]
     if left and r.agenda and r.agenda[0] not in ARMS and r.stock("military-science-pack") + r.in_labs("military-science-pack") >= ARMS[left[0]]:
         r.agenda.insert(0, left[0]); r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study(); r.say("learning", left[0])
+def drivers(r):
+    """A train that lost a car and was rebuilt stands in manual control, and everything queues behind it: back to automatic."""
+    n = r.lua("""local n=0 for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do local whole=#t.locomotives.front_movers+#t.locomotives.back_movers>0 and #t.cargo_wagons+#t.fluid_wagons>1 if t.manual_mode and whole and t.schedule then t.manual_mode=false n=n+1 end end rcon.print(n)""")
+    if n != "0": r.say("trains set to automatic:", n)
 def pits(r):
     """The two brick furnaces of the stone pit have no belt of coal: robots bring them fifty now and then."""
     for x, y in r.js("local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name='stone-furnace',force='player',status=defines.entity_status.no_fuel,area={{55,-15},{70,0}}}) do if game.surfaces.nauvis.count_entities_filtered{type='item-request-proxy',position=e.position,radius=0.8}==0 then o[#o+1]={math.floor(e.position.x),math.floor(e.position.y)} end end return {o=o}")["o"] or []: r.carry(x, y, "coal", 50, name="stone-furnace")
@@ -79,11 +83,11 @@ class Guard:
     def small(s):
         """The household round, without the spider: rounds for home posts, coal for the pits, steel and explosives for the arms block, the research."""
         if s.r.tick - s.last < 3 * MIN: return
-        s.last = s.r.tick; p = power.state(s.r); defence.fill(s.r); s.home(); pits(s.r); arms(s.r); armsblock.feed(s.r)
+        s.last = s.r.tick; p = power.state(s.r); defence.fill(s.r); s.home(); pits(s.r); arms(s.r); armsblock.feed(s.r); drivers(s.r)
         if p["low"]: s.r.say("LIGHTS LOW", p)
     def look(s, force=False):
         if s.busy or not force and s.r.tick - s.last < s.every: return
-        s.busy = True; s.last = s.r.tick; p = power.state(s.r); defence.fill(s.r); s.home(); pits(s.r); arms(s.r); armsblock.feed(s.r)
+        s.busy = True; s.last = s.r.tick; p = power.state(s.r); defence.fill(s.r); s.home(); pits(s.r); arms(s.r); armsblock.feed(s.r); drivers(s.r)
         if p["low"] or p["heat"] < 510 and not s.coal: s.r.say("LIGHTS LOW", p)
         try:
             if s.foes() and s.shots() > 200: s.hunt(40); s.busy = True

@@ -52,6 +52,10 @@ def more_coal():
     S.belt((57, 58), (43, 58), (43, 57)); S._one("transport-belt", 43, 57, 12)
     for x in (44, 48, 51, 55): S.tile(D, x, 55, 8); S.tile(D, x, 59, 0)
     S.chain(MP, [(45, 50), (47, 56), (54, 56)]); return S
+def seam_back(r):
+    """The seam's belt runs east again: the furnaces of both smelters live on it. The boilers have the thirteen new drills by now."""
+    r.decon(46, 51, 56, 51, ["transport-belt"]); r.wait(lambda: r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name='transport-belt',area={{46,51},{57,52}}})") == "0", "", every=3 * SEC, limit=8 * MIN)
+    S = Sheet2(); S.belt((46, 51), (56, 51)); r.lay(S, "the seam's belt goes east again")
 BOILERS = [(x + 1, 49) for x in (8, 11, 14, 17, 20, 24)] + [(x + 1, 44) for x in (5, 8, 11, 14, 17, 20, 24, 27)]
 def black_start(r, sp, each=40):
     """A dead grid moves no robot of the house: the spider's crew takes the coal chest apart and carries its coal to the boilers."""
