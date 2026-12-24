@@ -1,0 +1,35 @@
+fkp 3 purple
+cover power
+w 0 red w/medium542 w/assembling4029
+w 1 red w/medium542 w/fast4031
+w 2 red w/medium2097 w/assembling4032
+w 3 red w/medium2097 w/inserter4034
+w 4 red w/medium2098 w/assembling4035
+w 5 red w/medium2098 w/inserter4037
+w 6 red w/medium2098 w/assembling4038
+w 7 red w/medium2098 w/inserter4040
+w 8 red w/medium2099 w/assembling4041
+w 9 red w/medium2099 w/inserter4043
+w 10 copper w/medium2098 w/medium2097
+w 11 copper w/medium2099 w/medium2098
+w 12 red w/medium2098 w/medium2097
+w 13 red w/medium2099 w/medium2098
+e w/assembling4029 assembling-machine-2 7,29 recipe=rail circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"rail","type":"item"}}'
+e w/assembling4032 assembling-machine-2 77,27 recipe=productivity-module circuit_enabled=true circuit_condition='{"comparator":"<","constant":8,"first_signal":{"name":"productivity-module","type":"item"}}'
+e w/assembling4035 assembling-machine-2 80,27 recipe=electric-furnace circuit_enabled=true circuit_condition='{"comparator":"<","constant":6,"first_signal":{"name":"electric-furnace","type":"item"}}'
+e w/assembling4038 assembling-machine-2 83,27 recipe=production-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"production-science-pack","type":"item"}}'
+e w/assembling4041 assembling-machine-2 86,27 recipe=production-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"production-science-pack","type":"item"}}'
+e w/fast4031 fast-inserter 8,27 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"rail","type":"item"}}'
+e w/inserter4030 inserter 7,27
+e w/inserter4033 inserter 77,25
+e w/inserter4034 inserter 78,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":8,"first_signal":{"name":"productivity-module","type":"item"}}'
+e w/inserter4036 inserter 80,25
+e w/inserter4037 inserter 81,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":6,"first_signal":{"name":"electric-furnace","type":"item"}}'
+e w/inserter4039 inserter 83,25
+e w/inserter4040 inserter 84,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"production-science-pack","type":"item"}}'
+e w/inserter4042 inserter 86,25
+e w/inserter4043 inserter 87,25 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"production-science-pack","type":"item"}}'
+e w/medium2097 medium-electric-pole 76,25
+e w/medium2098 medium-electric-pole 82,25
+e w/medium2099 medium-electric-pole 88,25
+e w/medium542 medium-electric-pole 6,27

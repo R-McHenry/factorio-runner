@@ -1,0 +1,8 @@
+fkp 3 pad
+cover power
+w 0 red w/medium2745 w/fast4013
+w 1 red w/medium2745 w/fast4014
+e w/cargo4012 cargo-landing-pad 74,52 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"space-science-pack","quality":"normal"}],"index":1}]}'
+e w/fast4013 fast-inserter 71,47 S use_filters=true filters='[{"comparator":"=","index":1,"name":"space-science-pack","quality":"normal"}]' circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"space-science-pack","type":"item"}}'
+e w/fast4014 fast-inserter 75,47 S use_filters=true filters='[{"comparator":"=","index":1,"name":"space-science-pack","quality":"normal"}]' circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"space-science-pack","type":"item"}}'
+e w/medium2745 medium-electric-pole 72,47

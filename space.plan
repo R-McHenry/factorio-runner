@@ -5,7 +5,7 @@ paste out/copper4.fkp @0,0 ghosts
 paste out/siloauto.fkp @0,0 ghosts
 paste out/bricks.fkp @0,0 ghosts
 on ammo repeat 2m when time >= 1m do game --file lua/ammo.lua lo=8 hi=10
-on keep repeat 1m when alert no-research do game --file lua/study.lua red green blue black only=physical-projectile-damage-3,weapon-shooting-speed-3,research-speed-3,research-speed-4,mining-productivity-2,electric-energy-distribution-2,worker-robots-speed-2
+on keep repeat 1m when alert no-research do game --file lua/study.lua red green blue white black only=utility-science-pack,production-science-pack,research-speed-3,research-speed-4,mining-productivity-2,electric-energy-distribution-2,worker-robots-speed-2
 [ when have space-platform-starter-pack >= 1
   game --file platform.lua create name=ledger
   when used space-platform-starter-pack >= 1
@@ -16,5 +16,20 @@ on keep repeat 1m when alert no-research do game --file lua/study.lua red green 
   wire @-2,-5 medium-electric-pole @0,0 space-platform-hub red on platform-1
   at +60m
   save station
+]
+paste out/boards3.fkp @0,0 ghosts
+paste out/labs3_c.fkp @0,0 ghosts
+[ when have cargo-landing-pad >= 1
+  decon 72,52,72,52
+  at +20s
+  paste out/pad.fkp @0,0 ghosts
+]
+[ when research utility-science-pack
+  paste out/yellow.fkp @0,0 ghosts
+]
+[ when research production-science-pack
+  decon 6,27,8,31
+  at +20s
+  paste out/purple.fkp @0,0 ghosts
 ]
 end +600m

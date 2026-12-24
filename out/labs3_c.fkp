@@ -5,51 +5,36 @@ w 1 red w/medium2743 w/inserter2826
 w 2 red w/medium2743 w/inserter2828
 w 3 red w/medium2744 w/inserter2830
 w 4 red w/medium2744 w/inserter2832
-w 5 red w/medium2745 w/inserter2834
-w 6 red w/medium2745 w/inserter2836
-w 7 red w/medium2746 w/inserter2838
-w 8 red w/medium2746 w/inserter2840
-w 9 red w/medium2747 w/inserter2842
-w 10 red w/medium2747 w/inserter2844
-w 11 red w/medium2748 w/inserter2846
-w 12 red w/medium2756 w/inserter2848
-w 13 red w/medium2757 w/inserter2850
-w 14 red w/medium2757 w/inserter2852
-w 15 red w/medium2758 w/inserter2854
-w 16 red w/medium2758 w/inserter2856
-w 17 red w/medium2759 w/inserter2858
-w 18 red w/medium2759 w/inserter2860
-w 19 red w/medium2760 w/inserter2862
-w 20 red w/medium2760 w/inserter2864
-w 21 red w/medium2761 w/inserter2866
-w 22 red w/medium2761 w/inserter2868
-w 23 red w/medium2762 w/inserter2870
-w 24 copper w/medium2743 w/medium2742
-w 25 copper w/medium2744 w/medium2743
-w 26 copper w/medium2745 w/medium2744
-w 27 copper w/medium2746 w/medium2745
-w 28 copper w/medium2747 w/medium2746
-w 29 copper w/medium2748 w/medium2747
-w 30 copper w/medium2756 w/medium2757
-w 31 copper w/medium2757 w/medium2758
-w 32 copper w/medium2758 w/medium2759
-w 33 copper w/medium2759 w/medium2760
-w 34 copper w/medium2760 w/medium2761
-w 35 copper w/medium2761 w/medium2762
-w 36 red w/medium2743 w/medium2742
-w 37 red w/medium2744 w/medium2743
-w 38 red w/medium2745 w/medium2744
-w 39 red w/medium2746 w/medium2745
-w 40 red w/medium2747 w/medium2746
-w 41 red w/medium2748 w/medium2747
+w 5 red w/medium2746 w/inserter2840
+w 6 red w/medium2747 w/inserter2842
+w 7 red w/medium2747 w/inserter2844
+w 8 red w/medium2748 w/inserter2846
+w 9 red w/medium2756 w/inserter2848
+w 10 red w/medium2757 w/inserter2850
+w 11 red w/medium2757 w/inserter2852
+w 12 red w/medium2758 w/inserter2854
+w 13 red w/medium2758 w/inserter2856
+w 14 red w/medium2760 w/inserter2864
+w 15 red w/medium2761 w/inserter2866
+w 16 red w/medium2761 w/inserter2868
+w 17 red w/medium2762 w/inserter2870
+w 18 copper w/medium2743 w/medium2742
+w 19 copper w/medium2744 w/medium2743
+w 20 copper w/medium2747 w/medium2746
+w 21 copper w/medium2748 w/medium2747
+w 22 copper w/medium2756 w/medium2757
+w 23 copper w/medium2757 w/medium2758
+w 24 copper w/medium2760 w/medium2761
+w 25 copper w/medium2761 w/medium2762
+w 26 red w/medium2743 w/medium2742
+w 27 red w/medium2744 w/medium2743
+w 28 red w/medium2747 w/medium2746
+w 29 red w/medium2748 w/medium2747
 e w/inserter2824 inserter 55,47 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/inserter2826 inserter 58,47 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/inserter2828 inserter 61,47 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/inserter2830 inserter 64,47 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/inserter2832 inserter 67,47 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2834 inserter 70,47 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2836 inserter 73,47 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2838 inserter 76,47 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/inserter2840 inserter 79,47 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/inserter2842 inserter 82,47 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/inserter2844 inserter 85,47 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
@@ -59,9 +44,6 @@ e w/inserter2850 inserter 58,57 S circuit_enabled=true circuit_condition='{"comp
 e w/inserter2852 inserter 61,57 S circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/inserter2854 inserter 64,57 S circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/inserter2856 inserter 67,57 S circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2858 inserter 70,57 S circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2860 inserter 73,57 S circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2862 inserter 76,57 S circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/inserter2864 inserter 79,57 S circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/inserter2866 inserter 82,57 S circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/inserter2868 inserter 85,57 S circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
@@ -71,9 +53,6 @@ e w/lab2825 lab 58,49
 e w/lab2827 lab 61,49
 e w/lab2829 lab 64,49
 e w/lab2831 lab 67,49
-e w/lab2833 lab 70,49
-e w/lab2835 lab 73,49
-e w/lab2837 lab 76,49
 e w/lab2839 lab 79,49
 e w/lab2841 lab 82,49
 e w/lab2843 lab 85,49
@@ -83,9 +62,6 @@ e w/lab2849 lab 58,55
 e w/lab2851 lab 61,55
 e w/lab2853 lab 64,55
 e w/lab2855 lab 67,55
-e w/lab2857 lab 70,55
-e w/lab2859 lab 73,55
-e w/lab2861 lab 76,55
 e w/lab2863 lab 79,55
 e w/lab2865 lab 82,55
 e w/lab2867 lab 85,55
@@ -93,14 +69,12 @@ e w/lab2869 lab 88,55
 e w/medium2742 medium-electric-pole 54,47
 e w/medium2743 medium-electric-pole 60,47
 e w/medium2744 medium-electric-pole 66,47
-e w/medium2745 medium-electric-pole 72,47
 e w/medium2746 medium-electric-pole 78,47
 e w/medium2747 medium-electric-pole 84,47
 e w/medium2748 medium-electric-pole 90,47
 e w/medium2756 medium-electric-pole 54,57
 e w/medium2757 medium-electric-pole 60,57
 e w/medium2758 medium-electric-pole 66,57
-e w/medium2759 medium-electric-pole 72,57
 e w/medium2760 medium-electric-pole 78,57
 e w/medium2761 medium-electric-pole 84,57
 e w/medium2762 medium-electric-pole 90,57

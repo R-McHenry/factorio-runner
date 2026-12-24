@@ -1,0 +1,16 @@
+fkp 3 yellow
+cover power
+e w/assembling4015 assembling-machine-2 69,-31 recipe=utility-science-pack connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e w/assembling4019 assembling-machine-2 72,-31 recipe=utility-science-pack connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e w/assembling4023 assembling-machine-2 69,-25 recipe=utility-science-pack connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e w/assembling4026 assembling-machine-2 72,-25 recipe=utility-science-pack connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e w/fast4016 fast-inserter 69,-33
+e w/fast4020 fast-inserter 72,-33
+e w/fast4024 fast-inserter 69,-23 S
+e w/fast4027 fast-inserter 72,-23 S
+e w/inserter4017 inserter 69,-29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e w/inserter4021 inserter 72,-29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e w/inserter4025 inserter 69,-27 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e w/inserter4028 inserter 72,-27 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e w/passive4018 passive-provider-chest 69,-28
+e w/passive4022 passive-provider-chest 72,-28
