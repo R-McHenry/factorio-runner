@@ -9,6 +9,6 @@ on rpb repeat 2m when time >= 1s do paste out/orbb.fkp @0,0 ghosts on platform-1
 on rpc repeat 2m when time >= 1s do paste out/orbc.fkp @0,0 ghosts on platform-1
 on rpd repeat 2m when time >= 1s do paste out/orbd.fkp @0,0 ghosts on platform-1
 
-on shp repeat 1m when time >= 1m do game --file lua/ship.lua arm=350
-on gos repeat 10s when time >= 30m do game --file lua/ship.lua go=nauvis mags=150 plates=300 rounds=150 fill=20
+on shp repeat 1m when time >= 1m do game --file lua/ship.lua arm=170
+on gos repeat 10s when time >= 30m do game --file lua/ship.lua go=nauvis mags=60 plates=500 rounds=170 fill=20
 end +90m
