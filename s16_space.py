@@ -59,11 +59,12 @@ def small(r, sp, g):
     g.small(); g.tubes()
     if g.rockets() < 120 and r.stock("rocket") > 200 or sp.hp() < 900: sentry(r, sp, g)
 LASERS = [(100, -100), (80, -98), (128, -100), (92, 48), (118, 52), (70, 56), (12, 64), (36, 70), (-30, 64), (-52, 44), (166, 66), (190, 66), (18, -56), (60, -84), (-54, 4), (-30, -14), (148, 66), (60, 68), (240, 66), (176, -62), (-44, -40), (210, 66)]          # the north first, then the south: the two sides raids come from
-def laser_post(r, x, y, n=6):
+def laser_post(r, x, y, n=6, port=False):
     """Six laser turrets in two rows with a pole between, joined to the nearest pole by a chain of medium ones."""
     no = power.taken(r, x - 40, y - 40, x + 40, y + 40); q = defence.near(no, x, y, w=8, h=6)
     if not q: return r.say("no ground for lasers at", x, y)
     cx, cy = q; S = Sheet2()
+    if port: S.tile("roboport", cx, cy - 3); n = 0
     for i in range(n // 2): S.tile("laser-turret", cx - 3 + 2 * i, cy - 3); S.tile("laser-turret", cx - 3 + 2 * i, cy)
     for k in [c for e in S.e for c in tiles(*e)]: no.add(k)
     poles = r.js(f"local o={{}} for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{{type='electric-pole',force='player',position={{{cx},{cy}}},radius=60}}) do if p.electric_network_id==game.surfaces.nauvis.find_entities_filtered{{type='roboport',position={{8,8}},radius=2}}[1].electric_network_id then o[#o+1]={{p.position.x,p.position.y,p.name}} end end return o")
@@ -73,7 +74,7 @@ def laser_post(r, x, y, n=6):
         c = [(a, b) for a in range(tx - 8, tx + 9) for b in range(ty - 8, ty + 9) if (a - tx) ** 2 + (b - ty) ** 2 <= 72 and (a, b) not in no]; a = min(c, key=lambda p: (p[0] + .5 - px) ** 2 + (p[1] + .5 - py) ** 2)
         if a == (tx, ty) or len(S.e) > 40: return r.say("no way for poles to", x, y)
         k = S.tile(MP, *a); S.wire(last, k); last = k; tx, ty = a; no.add(a)
-    P = S.put(pn, px, py); S.wire(last, P); r.lay(S, f"lasers at {cx},{cy}"); return S
+    P = S.put(pn, px, py); S.wire(last, P); r.lay(S, f"{'a roboport' if port else 'lasers'} at {cx},{cy}"); return S
 def lasers(r, sp, w, g, n=90):
     """Laser turrets as fast as the batteries come: six a post, the northern ones first. They need no carrier, and laser goes through a big biter's hide."""
     w.want = {"laser-turret": 12, "medium-electric-pole": 20, "piercing-rounds-magazine": 0}; busy(r, w, lambda: r.known("laser-turret"), "laser turrets learnt", 40 * MIN, lambda: (small(r, sp, g), w.step())); battery(r)

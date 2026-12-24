@@ -44,6 +44,10 @@ def fuel_fix(r):
     S = coal_drop(); r.decon(121, 34, 122, 36, ["fast-inserter", "inserter", "steel-chest"]); r.decon(120, 36, 120, 36, ["inserter"]); r.decon(123, 35, 123, 35, ["fast-inserter"])
     r.wait(lambda: r.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{force='player',area={{119,33},{127,38}},to_be_deconstructed=true}) do n=n+1 end rcon.print(n)") == "0", "cleared", every=2 * SEC, limit=5 * MIN)
     r.lay(S, "the fuel's own chest"); r.wait(lambda: not lost(r, S) and not bill_of_ghosts(r, 105, 33, 130, 42), "the chest stands", every=3 * SEC, limit=5 * MIN); r.carry(120, 35, "coal", 200, name="steel-chest")
+def bay_fix(r):
+    """What the coal bay in an older save lacks: the higher target, the gate on Fuel, coal for the locomotives' chest, the Depot after Fuel."""
+    r.lua("local e=game.surfaces.nauvis.find_entities_filtered{name='constant-combinator',position={127.5,36.5},radius=.6}[1] e.get_control_behavior().get_section(1).set_slot(1,{value={type='item',name='coal',quality='normal',comparator='='},min=-6400}) local s=game.surfaces.nauvis.find_entities_filtered{name='train-stop',position={127,35},radius=.6}[1] local c=s.get_or_create_control_behavior() c.set_trains_limit=true c.trains_limit_signal={type='virtual',name='signal-L'} rcon.print(1)")
+    S = coal_drop(); r.lay(patch(S, lost(r, S)), "Fuel opens when there is coal"); r.carry(120, 35, "coal", 300, name="steel-chest"); rest(r)
 MINE = [(290, -66), (308, -50), (270, -64)]
 def hold(r, sp, w, g):
     """Fifty biters stand by the iron mine and six guns between them and it. Eighteen lasers and forty guns go there in one walk, and the spider stays."""
@@ -62,6 +66,12 @@ def post(r, sp, w, g, at=(284, -55)):
         g.small(); defence.staff(r); g.tubes()
         if sp.hp() < 1500: sp.bold = 90; sp.crew_in(); sp.walk((237, -20), (224, 40), (120, 24)); g.heal(2800); sp.walk((120, 24), (224, 40), (237, -20), at)
     return hook
+def east21(r, sp, w, g):
+    """The south-east lay outside every roboport: a port for it, then the last pipes; and the branch over the north."""
+    laser_post(r, 140, 58, port=True); N = ring_n(r); r.lay(N, "fire over the north"); left = lambda: {k: v for k, v in bill_of_ghosts(r, -75, -110, 240, 100).items() if k in ("pipe", "pipe-to-ground", "flamethrower-turret", "pump", "roboport")}
+    w.first = {"roboport": 1, **{k: v for k, v in left().items()}}; w.want = {"military-science-pack": 100, "laser-turret": 6}
+    def ok(): w.first = {k: v + (2 if "pipe" in k else 0) for k, v in left().items()}; return not left()
+    w.until(ok, "north and east burn", limit=120 * MIN, hook=post(r, sp, w, g)); w.first = {}; r.save("s21b")
 def fire(r, sp, w, g):
     """Fifty packs and nothing else. Four hundred guns took every piercing round the moment it was made (45:48), so for these minutes they do not ask."""
     r.say("requests of guns put off", r.lua("local n=0 for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{type='item-request-proxy'}) do if p.proxy_target and p.proxy_target.name=='gun-turret' then p.destroy() n=n+1 end end for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost',ghost_name='gun-turret'}) do e.destroy() end rcon.print(n)"))
@@ -76,7 +86,9 @@ def lay21(r, sp, w, g):
     w.first = {"flamethrower-turret": left().get("flamethrower-turret", 0)}; w.want = {"military-science-pack": 60, "laser-turret": 6}; w.until(lambda: not left(), "the ring burns", limit=100 * MIN, hook=post(r, sp, w, g)); w.first = {}; r.save("s21b")
 if __name__ == "__main__":
     r, sp, w, g = begin21(sys.argv[1]); a = sys.argv[2]
+    if a == "east": east21(r, sp, w, g); a = "ship"
     if a == "all": fuel_fix(r); tidy(r); shop(r, w); hold(r, sp, w, g); a = "fire"
+    if a == "s21a": bay_fix(r); a = "ring"
     if a == "hold": hold(r, sp, w, g); a = "fire"
     if a == "fire": fire(r, sp, w, g); a = "ring"
     if a == "ring": lay21(r, sp, w, g); a = "ship"
