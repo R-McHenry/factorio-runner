@@ -50,21 +50,21 @@ for x, y in ((2, -5), (5, 2), (-2, 5), (-5, -2)): l.pole(X + x, Y + y)
 l.write()
 # -- 3: the benches
 q = site.layer("qb")
-q.quad(-22, 8, {"N": ("assembling-machine-1", 4), "E": ("inserter", 40), "S": ("lab", 3), "W": ("electric-mining-drill", 6)},
+q.quad(-22, 8, {"N": ("assembling-machine-1", 4), "E": ("inserter", 40), "S": ("lab", 1), "W": ("electric-mining-drill", 4)},
        {"iron-plate": 60, "iron-gear-wheel": 40, "electronic-circuit": 40, "transport-belt": 8, "inserter": 4})
 q.write()
 q = site.layer("qred")
 q.quad(-2, 8, {z: ("automation-science-pack", 200) for z in "NESW"}, {"copper-plate": 20, "iron-gear-wheel": 20})
 q.write()
 q = site.layer("fq3")
-q.furnaces(-2, -2, {"N": ("copper-ore", "copper-plate", 800), "W": ("copper-ore", "copper-plate", 800), "E": ("stone", "stone-brick", 200), "S": ("iron-plate", "steel-plate", 300)},
+q.furnaces(-2, -2, {"N": ("copper-ore", "copper-plate", 800), "W": ("copper-ore", "copper-plate", 800), "E": ("stone", "stone-brick", 200), "S": ("iron-plate", "steel-plate", 50)},
            {"iron-plate": 20, "copper-ore": 40, "stone": 20, "coal": 20}, ("copper-plate", "steel-plate"))
 q.write()
 q = site.layer("qgreen")
 q.quad(-32, 8, {z: ("logistic-science-pack", 200) for z in "NESW"}, {"transport-belt": 20, "inserter": 20})
 q.write()
 q = site.layer("qd")
-q.quad(-2, 18, {"N": ("pipe", 100), "E": ("chemical-plant", 4), "S": ("assembling-machine-2", 4), "W": ("pumpjack", 3)},
+q.quad(-2, 18, {"N": ("pipe", 100), "E": ("chemical-plant", 2), "S": ("assembling-machine-2", 1), "W": ("pumpjack", 2)},
        {"iron-plate": 60, "copper-plate": 40, "steel-plate": 20, "iron-gear-wheel": 20, "electronic-circuit": 20, "pipe": 20, "assembling-machine-1": 2})
 q.write()
 # -- the first bench's hand, laid again after each change of recipe (a hand keeps what the last recipe left in it)
@@ -90,14 +90,10 @@ hop("w2c", (-112, 26), [(-112, -12), (-112, -3), (-112, 6), (-112, 15), (-112, 2
 site.free(-120, -76, -58, 40); site.free(-60, -22, -40, -10); site.free(-33, -8, -33, -8)
 # east: the port the acid field keeps, and one that hops
 hop("p3", (38, -28), [(16, -21), (24, -23), (32, -25), (36, -25)])
-hop("e1", (88, -28), [(45, -25), (54, -25), (63, -25), (71, -28), (79, -26), (85, -25)])
-site.free(86, -30, 89, -27)
-hop("e2", (88, -78), [(45, -31), (50, -38), (54, -46), (58, -54), (64, -60), (71, -65), (77, -71), (84, -75)])
-site.free(43, -32, 90, -31); site.free(43, -80, 90, -33)
+hop("e2", (88, -78), [(42, -30), (50, -34), (54, -42), (58, -50), (64, -56), (70, -62), (76, -68), (82, -73), (84, -75)])
+site.free(40, -80, 90, -29)
 hop("e3", (38, -78), [(42, -30), (45, -38), (43, -46), (40, -54), (37, -62), (38, -70), (41, -78)])
 site.free(34, -80, 46, -30)
-hop("e4", (88, 22), [(87, -19), (87, -10), (87, -1), (87, 8), (87, 17)])
-site.free(80, -20, 95, 30)
 
 # -- 6: acid power. Two pumpjacks, acid west along y -42, a chemical plant that makes steam, ten turbines on one header;
 #       beside it carbon and tungsten carbide, all three fed from one requester
@@ -131,22 +127,61 @@ z.add("inserter", -21, -46, "E"); z.add("inserter", -19, -46, "W")
 z.add("foundry", -24, -46, "S", recipe="molten-iron-from-lava"); z.add("foundry", -16, -46, "S", recipe="molten-copper-from-lava")
 z.line("pipe", -25, -43, -23, -43); z.line("pipe", -17, -43, -15, -43)
 z.add("foundry", -24, -40, "S", recipe="casting-iron"); z.add("foundry", -16, -40, "S", recipe="casting-copper")
-z.add("fast-inserter", -22, -37, "N"); z.add("storage-chest", -22, -36, **requests({"iron-plate": 1}))
-z.add("fast-inserter", -18, -37, "N"); z.add("storage-chest", -18, -36, **requests({"copper-plate": 1}))
+z.add("fast-inserter", -21, -39, "W", **below("iron-plate", 1500)); z.add("storage-chest", -20, -39, **requests({"iron-plate": 1}))
+z.add("fast-inserter", -19, -39, "E", **below("copper-plate", 1200))
 # the stone nobody wants goes back into the lava; a thousand of it is kept
 z.add("fast-inserter", -27, -46, "E"); z.add("fast-inserter", -13, -46, "W")
 z.belt([(-28, -45), (-28, -46)]); z.add("underground-belt", -28, -47, "N", ug="in"); z.add("underground-belt", -28, -51, "N", ug="out")
 z.belt([(-12, -45), (-12, -52), (-27, -52)]); z.belt([(-28, -52), (-28, -70), (-26, -70)])
 for x in (-28, -27, -26): z.add("fast-inserter", x, -71, "S")
 z.add("inserter", -29, -46, "E", **below("stone", 1000)); z.add("storage-chest", -30, -46, **requests({"stone": 1}))
-for x, y in ((-12, -29), (-17, -35), (-24, -35), (-20, -43), (-29, -43), (-11, -43), (-29, -52), (-29, -61), (-29, -69)): z.pole(x, y)
+for x, y in ((-12, -29), (-16, -34), (-20, -37), (-20, -44), (-28, -43), (-11, -44), (-29, -51), (-29, -60), (-29, -69)): z.pole(x, y)
 z.write()
+# -- 7b: with plates from lava the ore furnaces go; three of the last four make steel, and both packs come from one bench
+site.free(-26, -6, -7, 2); site.free(-6, -6, 2, 2)
+f = site.layer("fq3b")
+f.furnaces(-2, -2, {"N": ("iron-plate", "steel-plate", 400), "W": ("iron-plate", "steel-plate", 400), "E": ("stone", "stone-brick", 600), "S": ("iron-plate", "steel-plate", 400)},
+           {"iron-plate": 60, "stone": 40, "coal": 20}, ("steel-plate", "steel-plate"))
+f.write()
+site.free(-6, 4, 2, 12); site.free(-36, 4, -28, 12)
+f = site.layer("qsci")
+f.quad(-2, 8, {"N": ("automation-science-pack", 200), "E": ("automation-science-pack", 200), "S": ("logistic-science-pack", 200), "W": ("logistic-science-pack", 200)},
+       {"copper-plate": 20, "iron-gear-wheel": 20, "transport-belt": 20, "inserter": 20}, asm="assembling-machine-2")
+f.write()
+f = site.layer("qe")
+f.quad(-14, -2, {"N": ("pipe-to-ground", 100), "E": ("medium-electric-pole", 60), "S": ("oil-refinery", 2), "W": ("iron-stick", 60)},
+       {"iron-plate": 60, "copper-cable": 20, "steel-plate": 40, "iron-gear-wheel": 20, "electronic-circuit": 20, "pipe": 40, "stone-brick": 20, "iron-stick": 20}, chest="storage-chest")
+f.write()
+# the first benches again, with the limits lava can pay for
+def benches(name, asm, k):
+    site.free(-16, 4, -8, 12); site.free(-26, 4, -18, 12); site.free(-6, 14, 2, 22)
+    f = site.layer(name)
+    f.quad(-12, 8, {"N": ("iron-gear-wheel", 200), "E": ("copper-cable", 300), "S": ("electronic-circuit", 300), "W": ("transport-belt", 300 * k)},
+           {"iron-plate": 100, "copper-plate": 80, "copper-cable": 100, "iron-gear-wheel": 30}, asm=asm)
+    f.quad(-22, 8, {"N": ("assembling-machine-1", 6), "E": ("inserter", 60), "S": ("lab", 4), "W": ("electric-mining-drill", 10)},
+           {"iron-plate": 60, "iron-gear-wheel": 40, "electronic-circuit": 40, "transport-belt": 8, "inserter": 4}, asm=asm)
+    f.quad(-2, 18, {"N": ("pipe", 150), "E": ("chemical-plant", 6), "S": ("assembling-machine-2", 8), "W": ("pumpjack", 1)},
+           {"iron-plate": 60, "steel-plate": 40, "iron-gear-wheel": 40, "electronic-circuit": 40, "pipe": 30, "assembling-machine-1": 4}, asm=asm)
+    f.write()
+benches("mall2", "assembling-machine-1", 1)
 # -- 8: calcite, at the end of two ports from the acid field
 m = site.layer("calc")
 m.add("roboport", 88, 10); m.add("roboport", 138, 60)
-for x, y in ((85, -29), (87, -21), (87, -12), (87, -3), (87, 5), (91, 12), (97, 18), (103, 24), (109, 30), (115, 36), (119, 44), (119, 52), (125, 58), (131, 60), (138, 56), (141, 64), (147, 70), (149, 78)): m.pole(x, y)
+for x, y in ((45, -25), (54, -25), (63, -25), (71, -28), (79, -26), (85, -25), (87, -19), (87, -11), (87, -3), (87, 5), (91, 12), (97, 18), (103, 24), (109, 30), (115, 36), (119, 44), (119, 52), (125, 58), (131, 60), (138, 56), (141, 64), (147, 70), (149, 78)): m.pole(x, y)
 m.add("electric-mining-drill", 151, 77, "S"); m.add("electric-mining-drill", 151, 81, "N"); m.add("storage-chest", 151, 79, **requests({"calcite": 1}))
 m.write()
 
 OILTECH = ["fluid-handling", "logistics", "automation-2", "fast-inserter", "plastics", "sulfur-processing", "advanced-oil-processing", "lubricant", "calcite-processing", "oil-processing", "logistic-science-pack", "steel-processing", "engine", "advanced-circuit"]
 oil = district(site, "oil", (0, 44, 40, 78), OILTECH)
+j = Layer(site, "oilpw"); polechain(j, (-9, 59), (10, 58)); site.poles += oil.newp; j.write()
+# -- 9: what the oil works eat: coal along y 80, calcite along y 90 and across the plain, acid down from the wells
+c = site.layer("feed1")
+drills(c, -33, 5, 80, 0); c.belt([(-34, 80), (-19, 80)]); p = way(site, (-18, 80), (1, 66), first=0); print("  coal", road(c, p))
+polechain(c, (-16, 64), (-20, 76))
+c.write()
+c = site.layer("acidmain")
+p = way(site, (68, -41), (39, 75), first=1); print("  acid", p); main(c, p); c.write()
+c = site.layer("feed2")
+drills(c, 151, 3, 90, 0); c.belt([(158, 90), (149, 90)]); p = way(site, (148, 90), (39, 66), first=2, keep=[(x, y) for x in range(39, 46) for y in range(71, 80)]); print("  calcite", road(c, p), p)
+polechain(c, (149, 78), (152, 86))
+c.write()

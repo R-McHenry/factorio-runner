@@ -134,11 +134,13 @@ class Layer:
 import heapq
 _G = None
 def ground():
+    """cells nothing stands on (lava, cliffs of every kind): asked of the game cell by cell on the map without rocks, from -64,-90"""
     global _G
     if _G is None:
-        from fk.api import read_terrain
-        g = read_terrain(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ground.txt"))
-        _G = set(g.blocking()) | set(g.cliffs)
+        _G = {(x - 64, y - 90) for y, r in enumerate(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blocked.txt")).read().split("\n")) for x, c in enumerate(r) if c == "#"}
+        for x in range(-12, 12):        # the kit's own cells were standing when it was asked
+            for y in range(-28, -10): _G.discard((x, y))
+        for x in range(-18, -14): _G -= {(x, -24), (x, -23)}
     return _G
 def way(site, a, b, keep=(), bend=6, box=(-63, -89, 199, 129), first=None):
     """cells from a to b, both free, as corner points. keep: cells to stay off"""
@@ -221,3 +223,29 @@ def join(site, L, name, extra=()):
     J2 = Layer(site, name)
     for x, y in extra: J2.pole(x, y)
     site.poles += L.newp; J2.write()
+def polechain(L, a, b, ent="medium-electric-pole", keep=()):
+    """poles from the standing pole a to the pole b, as few as the ground allows"""
+    R = REACH[ent]; r = int(R); bad = ground(); site = L.site; keep = set(keep)
+    off = [(i, j) for i in range(-r, r + 1) for j in range(-r, r + 1) if R - 3.2 < math.hypot(i, j) <= R]
+    q, best, frm = [(0, 0, a)], {a: 0}, {}
+    while q:
+        f, g, c = heapq.heappop(q)
+        if math.dist(c, b) <= R:
+            out = []
+            while c != a: out.append(c); c = frm[c]
+            for x, y in reversed(out): L.pole(x, y, ent)
+            return len(out)
+        if g > best[c]: continue
+        for i, j in off:
+            m = (c[0] + i, c[1] + j)
+            if m in bad or m in site.cells or m in keep: continue
+            if g + 1 < best.get(m, 1e9):
+                best[m] = g + 1; frm[m] = c; heapq.heappush(q, (g + 1 + math.dist(m, b) / R, g + 1, m))
+    raise SystemExit(f"no pole chain {a} {b}")
+def drills(L, x0, n, y, item_out, step=3, ent="electric-mining-drill", poles=True, d="E"):
+    """n pairs of drills over and under a belt on row y; the belt runs from the far end toward item_out (x)"""
+    for i in range(n):
+        L.add(ent, x0 + i * step, y - 2, "S"); L.add(ent, x0 + i * step, y + 2, "N")
+    if poles:
+        for i in range(0, n, 2):
+            for dy in (-4, 4): L.pole(x0 + i * step + 1, y + dy)

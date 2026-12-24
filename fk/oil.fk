@@ -1,7 +1,8 @@
 # the oil works: coal, calcite and acid to heavy oil, cracked to light oil and gas; plastic, sulfur, lubricant
-import ChemPlant, Refinery, Chest from "machines.fk"
-r1 = Refinery<recipe=simple-coal-liquefaction> @(27, 72)
-r2 = Refinery<recipe=simple-coal-liquefaction> @(17, 72)
+import ChemPlant from "machines.fk"
+import RefineryF, Store from "mine.fk"
+r1 = RefineryF<recipe=simple-coal-liquefaction> @(27, 72)
+r2 = RefineryF<recipe=simple-coal-liquefaction> @(17, 72)
 sp = ChemPlant<recipe=acid-neutralisation> @(35, 63)
 wc = ChemPlant<recipe=steam-condensation> @(35, 55)
 hc1 = ChemPlant<recipe=heavy-oil-cracking> @(27, 60)
@@ -11,8 +12,8 @@ lc2 = ChemPlant<recipe=light-oil-cracking> @(21, 52)
 pl = ChemPlant<recipe=plastic-bar> @(9, 60)
 su = ChemPlant<recipe=sulfur> @(9, 51)
 lu = ChemPlant<recipe=lubricant> @(15, 60)
-cp = Chest<entity=storage-chest> @(5, 60)
-cs = Chest<entity=storage-chest> @(5, 51)
+cp = Store<item=plastic-bar> @(5, 60)
+cs = Store<item=sulfur> @(5, 51)
 port acid: in sulfuric-acid @(38, 75, e) rate=120/s
 port coal: in coal @(2, 66, w) rate=5/s
 port calcite: in calcite @(38, 66, e) rate=2/s
@@ -26,5 +27,5 @@ net heavy: r1.out1, r2.out1 -> hc1.in2, hc2.in2, lu.in1
 net light: hc1.out1, hc2.out1 -> lc1.in2, lc2.in2
 net gas: lc1.out1, lc2.out1 -> pl.in1, su.in2
 net lube: lu.out1 -> lube
-net p: pl.take -> cp.fill
-net s: su.take -> cs.fill
+net p: pl.take rate=1/s -> cp.fill
+net s: su.take rate=0.5/s -> cs.fill

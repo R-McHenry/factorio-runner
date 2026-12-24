@@ -1,0 +1,25 @@
+fkp 3 qsci
+e qsci1 requester-chest -2,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"transport-belt","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"inserter","quality":"normal"}],"index":1}]}'
+e qsci2 assembling-machine-2 -2,5 recipe=automation-science-pack
+e qsci3 inserter -2,7 S
+e qsci4 inserter -4,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e qsci5 assembling-machine-2 1,8 recipe=automation-science-pack
+e qsci6 inserter -1,8 W
+e qsci7 inserter 1,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e qsci8 assembling-machine-2 -2,11 recipe=logistic-science-pack
+e qsci9 inserter -2,9
+e qsci10 inserter 0,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e qsci11 assembling-machine-2 -5,8 recipe=logistic-science-pack
+e qsci12 inserter -3,8 E
+e qsci13 inserter -5,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e qsci14 passive-provider-chest 1,11
+e qsci15 passive-provider-chest -5,5
+e qsci16 medium-electric-pole -4,6
+e qsci17 medium-electric-pole 0,10
+e qa15 medium-electric-pole -10,10
+e qd16 medium-electric-pole -4,16
+e fq3b16 medium-electric-pole -1,-1
+w 0 copper qsci17 qsci16
+w 0 copper qsci16 qa15
+w 0 copper qsci17 qd16
+w 0 copper qsci16 fq3b16

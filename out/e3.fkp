@@ -8,8 +8,6 @@ e e36 medium-electric-pole 37,-62
 e e37 medium-electric-pole 38,-70
 e e38 medium-electric-pole 41,-78
 e p35 medium-electric-pole 36,-25
-e e12 medium-electric-pole 45,-25
-w 0 copper e32 e12
 w 0 copper e32 p35
 w 0 copper e37 e36
 w 0 copper e34 e33

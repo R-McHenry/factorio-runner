@@ -1,0 +1,2 @@
+# a storage chest that takes only $item from the robots
+m: storage-chest 0,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"$item","quality":"normal"}],"index":1}]}'

@@ -1,0 +1,12 @@
+fkp 3 oilpw
+e oilpw1 medium-electric-pole 0,59
+e oilpw2 medium-electric-pole 7,58
+e c16 medium-electric-pole -9,59
+e oil:11,62 medium-electric-pole 11,62
+e oil:10,53 medium-electric-pole 10,53
+e oil:10,62 medium-electric-pole 10,62
+w 0 copper oilpw2 oil:10,62
+w 0 copper oilpw2 oil:11,62
+w 0 copper oilpw2 oil:10,53
+w 0 copper oilpw2 oilpw1
+w 0 copper oilpw1 c16

@@ -37,23 +37,25 @@ net s
 net steam
 net water
 cover power
-w 0 copper +power/p0 +power/p3
 w 0 copper +power/p0 +power/p5
-w 0 copper +power/p0 +power/p7
-w 0 copper +power/p1 +power/p4
-w 0 copper +power/p2 +power/p5
-w 0 copper +power/p3 +power/p6
-w 0 copper +power/p4 +power/p7
-e +power/p0 medium-electric-pole 23,56 power=0
-e +power/p1 medium-electric-pole 10,58 power=0
-e +power/p2 medium-electric-pole 22,67 power=0
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p1 +power/p8
+w 0 copper +power/p2 +power/p6
+w 0 copper +power/p2 +power/p8
+w 0 copper +power/p3 +power/p7
+w 0 copper +power/p4 +power/p8
+w 0 copper +power/p5 +power/p7
+e +power/p0 medium-electric-pole 22,69 power=0
+e +power/p1 medium-electric-pole 23,56 power=0
+e +power/p2 medium-electric-pole 11,62 power=0
 e +power/p3 medium-electric-pole 31,59 power=0
 e +power/p4 medium-electric-pole 10,53 power=0
-e +power/p5 medium-electric-pole 19,60 power=0
-e +power/p6 medium-electric-pole 33,62 power=0
-e +power/p7 medium-electric-pole 15,52 power=0
-e cp/m/m storage-chest 5,60
-e cs/m/m storage-chest 5,51
+e +power/p5 medium-electric-pole 26,66 power=0
+e +power/p6 medium-electric-pole 10,62 power=0
+e +power/p7 medium-electric-pole 33,62 power=0
+e +power/p8 medium-electric-pole 15,54 power=0
+e cp/m/m storage-chest 5,60 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"plastic-bar","quality":"normal"}],"index":1}]}'
+e cs/m/m storage-chest 5,51 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"sulfur","quality":"normal"}],"index":1}]}'
 e hc1/m/m chemical-plant 27,60 recipe=heavy-oil-cracking
 e hc2/m/m chemical-plant 21,60 recipe=heavy-oil-cracking
 e lc1/m/m chemical-plant 27,52 recipe=light-oil-cracking
@@ -86,17 +88,57 @@ e ~acid/p11 pipe 38,74 net=acid
 e ~calcite/b0 transport-belt 38,66 W net=calcite
 e ~calcite/b1 transport-belt 37,66 W net=calcite
 e ~calcite/b2 transport-belt 36,66 W net=calcite
+e ~calcite/b3 transport-belt 35,66 W net=calcite
+e ~calcite/b4 transport-belt 34,66 W net=calcite
+e ~calcite/b5 transport-belt 33,66 W net=calcite
+e ~calcite/b6 transport-belt 32,66 W net=calcite
+e ~calcite/b7 transport-belt 31,66 W net=calcite
+e ~calcite/b8 transport-belt 30,66 W net=calcite
+e ~calcite/b9 transport-belt 29,66 S net=calcite
+e ~calcite/b10 transport-belt 29,67 W net=calcite
+e ~calcite/b11 transport-belt 28,67 W net=calcite
+e ~calcite/b12 transport-belt 27,67 W net=calcite
+e ~calcite/b13 transport-belt 26,67 W net=calcite
+e ~calcite/b14 transport-belt 25,67 W net=calcite
+e ~calcite/b15 transport-belt 24,67 W net=calcite
+e ~calcite/b16 transport-belt 23,67 W net=calcite
+e ~calcite/b17 transport-belt 22,67 W net=calcite
+e ~calcite/b18 transport-belt 21,67 W net=calcite
+e ~calcite/b19 transport-belt 20,67 W net=calcite
+e ~calcite/b20 transport-belt 19,67 W net=calcite
 e ~calcite/i0 fast-inserter 36,65 S net=calcite
+e ~calcite/i1 long-handed-inserter 29,69 net=calcite
+e ~calcite/i2 long-handed-inserter 19,69 net=calcite
 e ~coal/b0 transport-belt 2,66 E net=coal
 e ~coal/b1 transport-belt 3,66 E net=coal
-e ~coal/b2 transport-belt 4,66 E net=coal
-e ~coal/b3 transport-belt 5,66 net=coal
-e ~coal/b4 transport-belt 5,65 net=coal
-e ~coal/b5 transport-belt 5,64 net=coal
-e ~coal/b6 transport-belt 5,63 net=coal
-e ~coal/b7 transport-belt 5,62 net=coal
-e ~coal/b8 transport-belt 5,61 net=coal
-e ~coal/i0 long-handed-inserter 7,61 W net=coal
+e ~coal/b2 transport-belt 4,66 S net=coal
+e ~coal/b3 transport-belt 4,67 E net=coal
+e ~coal/b4 transport-belt 5,67 E net=coal
+e ~coal/b5 transport-belt 6,67 E net=coal
+e ~coal/b6 transport-belt 8,67 E net=coal
+e ~coal/b7 transport-belt 9,67 E net=coal
+e ~coal/b8 transport-belt 10,67 E net=coal
+e ~coal/b9 transport-belt 11,67 S net=coal
+e ~coal/b10 transport-belt 11,68 E net=coal
+e ~coal/b11 transport-belt 18,68 E net=coal
+e ~coal/b12 transport-belt 19,68 E net=coal
+e ~coal/b13 transport-belt 20,68 E net=coal
+e ~coal/b14 transport-belt 21,68 E net=coal
+e ~coal/b15 transport-belt 22,68 E net=coal
+e ~coal/b16 transport-belt 23,68 S net=coal
+e ~coal/b17 transport-belt 23,69 S net=coal
+e ~coal/b18 transport-belt 23,70 W net=coal
+e ~coal/b19 transport-belt 22,70 W net=coal
+e ~coal/b20 transport-belt 21,70 W net=coal
+e ~coal/b21 transport-belt 8,66 net=coal
+e ~coal/b22 transport-belt 8,65 net=coal
+e ~coal/b23 transport-belt 8,64 net=coal
+e ~coal/i0 fast-inserter 24,70 W net=coal
+e ~coal/i1 long-handed-inserter 8,62 S net=coal
+e ~coal/i2 fast-inserter 20,70 E net=coal
+e ~coal/s0 splitter 7,67 E net=coal
+e ~coal/u0 underground-belt 12,68 E net=coal ug=in
+e ~coal/u1 underground-belt 17,68 E net=coal ug=out
 e ~gas/g0 pipe-to-ground 21,54 W net=gas
 e ~gas/g1 pipe-to-ground 25,54 E net=gas
 e ~gas/g2 pipe-to-ground 12,54 W net=gas

@@ -1,0 +1,78 @@
+fkp 3 feed1
+e feed11 electric-mining-drill -33,78 S
+e feed12 electric-mining-drill -33,82
+e feed13 electric-mining-drill -30,78 S
+e feed14 electric-mining-drill -30,82
+e feed15 electric-mining-drill -27,78 S
+e feed16 electric-mining-drill -27,82
+e feed17 electric-mining-drill -24,78 S
+e feed18 electric-mining-drill -24,82
+e feed19 electric-mining-drill -21,78 S
+e feed110 electric-mining-drill -21,82
+e feed111 medium-electric-pole -32,76
+e feed112 medium-electric-pole -32,84
+e feed113 medium-electric-pole -26,76
+e feed114 medium-electric-pole -26,84
+e feed115 medium-electric-pole -20,76
+e feed116 medium-electric-pole -20,84
+e feed117 transport-belt -34,80 E
+e feed118 transport-belt -33,80 E
+e feed119 transport-belt -32,80 E
+e feed120 transport-belt -31,80 E
+e feed121 transport-belt -30,80 E
+e feed122 transport-belt -29,80 E
+e feed123 transport-belt -28,80 E
+e feed124 transport-belt -27,80 E
+e feed125 transport-belt -26,80 E
+e feed126 transport-belt -25,80 E
+e feed127 transport-belt -24,80 E
+e feed128 transport-belt -23,80 E
+e feed129 transport-belt -22,80 E
+e feed130 transport-belt -21,80 E
+e feed131 transport-belt -20,80 E
+e feed132 transport-belt -19,80 E
+e feed133 transport-belt -18,80 E
+e feed134 transport-belt -17,80 E
+e feed135 transport-belt -16,80 E
+e feed136 transport-belt -15,80 E
+e feed137 transport-belt -14,80 E
+e feed138 transport-belt -13,80 E
+e feed139 transport-belt -12,80 E
+e feed140 transport-belt -11,80 E
+e feed141 transport-belt -10,80 E
+e feed142 transport-belt -9,80 E
+e feed143 transport-belt -8,80 E
+e feed144 transport-belt -7,80 E
+e feed145 transport-belt -6,80 E
+e feed146 transport-belt -5,80 E
+e feed147 transport-belt -4,80 E
+e feed148 transport-belt -3,80 E
+e feed149 transport-belt -2,80 E
+e feed150 transport-belt -1,80 E
+e feed151 transport-belt 0,80 E
+e feed152 transport-belt 1,80
+e feed153 transport-belt 1,79
+e feed154 transport-belt 1,78
+e feed155 transport-belt 1,77
+e feed156 transport-belt 1,76
+e feed157 transport-belt 1,75
+e feed158 transport-belt 1,74
+e feed159 transport-belt 1,73
+e feed160 transport-belt 1,72
+e feed161 transport-belt 1,71
+e feed162 transport-belt 1,70
+e feed163 transport-belt 1,69
+e feed164 transport-belt 1,68
+e feed165 transport-belt 1,67
+e feed166 transport-belt 1,66
+e feed167 medium-electric-pole -20,72
+e c17 medium-electric-pole -16,64
+w 0 copper feed167 feed115
+w 0 copper feed113 feed111
+w 0 copper feed114 feed112
+w 0 copper feed115 feed113
+w 0 copper feed116 feed114
+w 0 copper feed167 feed113
+w 0 copper feed112 feed111
+w 0 copper feed116 feed115
+w 0 copper feed167 c17

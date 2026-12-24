@@ -1,0 +1,65 @@
+fkp 3 mall2
+e mall21 requester-chest -12,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":80,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":30,"index":4,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
+e mall22 assembling-machine-1 -12,5 recipe=iron-gear-wheel
+e mall23 inserter -12,7 S
+e mall24 inserter -14,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e mall25 assembling-machine-1 -9,8 recipe=copper-cable
+e mall26 inserter -11,8 W
+e mall27 inserter -9,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"copper-cable","type":"item"}}'
+e mall28 assembling-machine-1 -12,11 recipe=electronic-circuit
+e mall29 inserter -12,9
+e mall210 inserter -10,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e mall211 assembling-machine-1 -15,8 recipe=transport-belt
+e mall212 inserter -13,8 E
+e mall213 inserter -15,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"transport-belt","type":"item"}}'
+e mall214 passive-provider-chest -9,11
+e mall215 passive-provider-chest -15,5
+e mall216 medium-electric-pole -14,6
+e mall217 medium-electric-pole -10,10
+e mall218 requester-chest -22,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":8,"index":4,"name":"transport-belt","quality":"normal"},{"comparator":"=","count":4,"index":5,"name":"inserter","quality":"normal"}],"index":1}]}'
+e mall219 assembling-machine-1 -22,5 recipe=assembling-machine-1
+e mall220 inserter -22,7 S
+e mall221 inserter -24,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e mall222 assembling-machine-1 -19,8 recipe=inserter
+e mall223 inserter -21,8 W
+e mall224 inserter -19,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"inserter","type":"item"}}'
+e mall225 assembling-machine-1 -22,11 recipe=lab
+e mall226 inserter -22,9
+e mall227 inserter -20,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"lab","type":"item"}}'
+e mall228 assembling-machine-1 -25,8 recipe=electric-mining-drill
+e mall229 inserter -23,8 E
+e mall230 inserter -25,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e mall231 passive-provider-chest -19,11
+e mall232 passive-provider-chest -25,5
+e mall233 medium-electric-pole -24,6
+e mall234 medium-electric-pole -20,10
+e mall235 requester-chest -2,18 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":40,"index":4,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":30,"index":5,"name":"pipe","quality":"normal"},{"comparator":"=","count":4,"index":6,"name":"assembling-machine-1","quality":"normal"}],"index":1}]}'
+e mall236 assembling-machine-1 -2,15 recipe=pipe
+e mall237 inserter -2,17 S
+e mall238 inserter -4,15 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"pipe","type":"item"}}'
+e mall239 assembling-machine-1 1,18 recipe=chemical-plant
+e mall240 inserter -1,18 W
+e mall241 inserter 1,20 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"chemical-plant","type":"item"}}'
+e mall242 assembling-machine-1 -2,21 recipe=assembling-machine-2
+e mall243 inserter -2,19
+e mall244 inserter 0,21 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+e mall245 assembling-machine-1 -5,18 recipe=pumpjack
+e mall246 inserter -3,18 E
+e mall247 inserter -5,16 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"pumpjack","type":"item"}}'
+e mall248 passive-provider-chest 1,21
+e mall249 passive-provider-chest -5,15
+e mall250 medium-electric-pole -4,16
+e mall251 medium-electric-pole 0,20
+e qa1 medium-electric-pole -9,14
+e qsci16 medium-electric-pole -4,6
+e qsci17 medium-electric-pole 0,10
+e qe17 medium-electric-pole -12,0
+w 0 copper mall217 qa1
+w 0 copper mall250 qa1
+w 0 copper mall217 mall216
+w 0 copper mall234 mall233
+w 0 copper mall251 mall250
+w 0 copper mall216 qe17
+w 0 copper mall217 qsci16
+w 0 copper mall234 mall216
+w 0 copper mall250 qsci17

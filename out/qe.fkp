@@ -1,0 +1,24 @@
+fkp 3 qe
+e qe1 requester-chest -14,-2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":5,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":40,"index":6,"name":"pipe","quality":"normal"},{"comparator":"=","count":20,"index":7,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":20,"index":8,"name":"iron-stick","quality":"normal"}],"index":1}]}'
+e qe2 assembling-machine-1 -14,-5 recipe=pipe-to-ground
+e qe3 inserter -14,-3 S
+e qe4 inserter -16,-5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
+e qe5 assembling-machine-1 -11,-2 recipe=medium-electric-pole
+e qe6 inserter -13,-2 W
+e qe7 inserter -11,0 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
+e qe8 assembling-machine-1 -14,1 recipe=oil-refinery
+e qe9 inserter -14,-1
+e qe10 inserter -12,1 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"oil-refinery","type":"item"}}'
+e qe11 assembling-machine-1 -17,-2 recipe=iron-stick
+e qe12 inserter -15,-2 E
+e qe13 inserter -17,-4 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"iron-stick","type":"item"}}'
+e qe14 storage-chest -11,1
+e qe15 storage-chest -17,-5
+e qe16 medium-electric-pole -16,-4
+e qe17 medium-electric-pole -12,0
+e s120 medium-electric-pole -10,-8
+e qa14 medium-electric-pole -14,6
+w 0 copper qe17 qe16
+w 0 copper qe17 qa14
+w 0 copper qe16 s120
+w 0 copper qe17 s120

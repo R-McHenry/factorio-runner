@@ -8,10 +8,10 @@ e qb6 inserter -21,8 W
 e qb7 inserter -19,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"inserter","type":"item"}}'
 e qb8 assembling-machine-1 -22,11 recipe=lab
 e qb9 inserter -22,9
-e qb10 inserter -20,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"lab","type":"item"}}'
+e qb10 inserter -20,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"lab","type":"item"}}'
 e qb11 assembling-machine-1 -25,8 recipe=electric-mining-drill
 e qb12 inserter -23,8 E
-e qb13 inserter -25,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e qb13 inserter -25,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
 e qb14 passive-provider-chest -19,11
 e qb15 passive-provider-chest -25,5
 e qb16 medium-electric-pole -24,6

@@ -1,0 +1,14 @@
+# mine.fk: pieces of this run's own
+module RefineryF<recipe> box (-2, -2) (2, 2) {     # a refinery that takes solids too
+  m = Literal<file="ents/crafter.ent", entity=oil-refinery, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+  port out2: out @m.fluid4
+}
+module Store<item> box (0, 0) (0, 0) {
+  m = Literal<file="ents/store.ent", item=$item> @(0, 0)
+  port fill: in $item @cells (0, 0)
+  port take: out $item @cells (0, 0)
+}
