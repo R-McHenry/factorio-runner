@@ -36,6 +36,7 @@ Start: 2,700 stone + 3,550 bricks + 10 electric furnaces = 10,000. `python chall
 ## Rebuild
 `challenge/play.sh FOLDER` plays the whole run from nothing, hands off (about two hours of real time, some 130 game hours). It is these, in order: `play_all.sh` (to every oil and module improvement), `play_stone.sh` (spends the stone), the rest of the technologies, `play_fly.sh FOLDER gleba` (engines, rounds, there and home; also `vulcanus|fulgora`).
 `drive.py` runs a game on and keeps the research queue (`research_play.txt` for the script, `research.txt` for `main`); `sync.py FOLDER STAGE` brings a ship to a drawing.
+`saves/main_h128.zip` is the real ship at hour 128. To go on with it: start a game with the line under "The start", copy the file into its `planner/write/saves/`, then `python -m fk sim load main_h128 --folder ...` (tried, it runs).
 Drawings: `python make_ship.py s1|s9|s11|s12|s13` (in `challenge/`), written to `out/`.
 
 ## What a real game did (game `main`, second start; no items by script, no player)
@@ -68,6 +69,7 @@ Drawings: `python make_ship.py s1|s9|s11|s12|s13` (in `challenge/`), written to 
 - **Carbon is the currency.** 11 carbonic chunks a minute is all that drifts past over Nauvis; that is 85–90 carbon, 18–20 coal, 6 plastic, about 3 blue packs a minute.
 - **Sulfur has to be kept back for the blue packs** (they need one in two packs, coal eats the rest): coal is made only while the hold has more than 15.
 - **The south's two hands into the hub are the next limit** (about 360 things a minute). When floor or guns are being made, plates jam that belt and carbon with it. The two furnaces nearest the hub now take ore off the return belt itself.
+- **Better-quality packs count for more research** (measured on a bench copy of `main`, one lab, five of each): an uncommon pack is two units, a rare one three. It does not stretch the stone here: a military pack is only uncommon if its walls, grenades *and* rounds all are, there is no recycler in space, and two quality-2 modules at the wall machine would turn about 4 walls in 100. By my reckoning that is worth 4 % more military research, and the next technology is 14 % away.
 - A paste resets settings: limits belong in `make_ship.py`.
 
 ## Flight, on the bench (BENCH: free items, all technologies given except weapon levels above 2)
