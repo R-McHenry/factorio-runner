@@ -43,140 +43,570 @@ warn "opening d8145cb91836"
   when made small-electric-pole >= 300
   recipe @35,11 assembling-machine-1 roboport
 ]
-[ # red and green faster: the second assembler
+[ # second-tier assemblers and speed modules, given out as they are made
   when research automation-2 and made assembling-machine-2 >= 3
-  upgrade @23,-1 assembling-machine-1 assembling-machine-2      # the mall's gears first: everything waits on them
-  upgrade @26,-1 assembling-machine-1 assembling-machine-2
-  upgrade @29,-1 assembling-machine-1 assembling-machine-2
-  upgrade @22,34 assembling-machine-1 assembling-machine-2
-  upgrade @19,34 assembling-machine-1 assembling-machine-2
-  upgrade @16,34 assembling-machine-1 assembling-machine-2
-  upgrade @13,34 assembling-machine-1 assembling-machine-2
-  upgrade @10,34 assembling-machine-1 assembling-machine-2
-  upgrade @7,34 assembling-machine-1 assembling-machine-2
-  upgrade @21,27 assembling-machine-1 assembling-machine-2
-  upgrade @29,27 assembling-machine-1 assembling-machine-2
-  upgrade @47,-1 assembling-machine-1 assembling-machine-2      # the bench of assemblers
-  upgrade @51,-1 assembling-machine-1 assembling-machine-2
-  when have assembling-machine-2 >= 3
-  upgrade @25,34 assembling-machine-1 assembling-machine-2
-  upgrade @31,41 assembling-machine-1 assembling-machine-2
-  upgrade @23,41 assembling-machine-1 assembling-machine-2
+  at +1s
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @27,41 assembling-machine-1 assembling-machine-2
-  upgrade @20,41 assembling-machine-1 assembling-machine-2
-  upgrade @17,41 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @16,49 assembling-machine-1 assembling-machine-2
-  upgrade @16,56 assembling-machine-1 assembling-machine-2
-  upgrade @19,49 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @19,56 assembling-machine-1 assembling-machine-2
-  upgrade @22,49 assembling-machine-1 assembling-machine-2
-  upgrade @22,56 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @25,49 assembling-machine-1 assembling-machine-2
-  upgrade @25,56 assembling-machine-1 assembling-machine-2
-  upgrade @28,49 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @28,56 assembling-machine-1 assembling-machine-2
-  upgrade @31,49 assembling-machine-1 assembling-machine-2
-  upgrade @31,56 assembling-machine-1 assembling-machine-2
-]
-[ # blue packs and engines on the second assembler as they come
-  when built rc
-  when have assembling-machine-2 >= 3
-  upgrade @17,-54 assembling-machine-1 assembling-machine-2
-  upgrade @20,-54 assembling-machine-1 assembling-machine-2
-  upgrade @23,-54 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @26,-54 assembling-machine-1 assembling-machine-2
-  upgrade @29,-54 assembling-machine-1 assembling-machine-2
-  upgrade @32,-54 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @35,-54 assembling-machine-1 assembling-machine-2
-  upgrade @38,-54 assembling-machine-1 assembling-machine-2
-  upgrade @41,-54 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @47,-54 assembling-machine-1 assembling-machine-2
-  upgrade @50,-54 assembling-machine-1 assembling-machine-2
-  upgrade @53,-54 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @56,-54 assembling-machine-1 assembling-machine-2
-  upgrade @59,-54 assembling-machine-1 assembling-machine-2
-  upgrade @62,-54 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @65,-54 assembling-machine-1 assembling-machine-2
-  upgrade @68,-54 assembling-machine-1 assembling-machine-2
-  upgrade @71,-54 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @74,-54 assembling-machine-1 assembling-machine-2
-  upgrade @77,-54 assembling-machine-1 assembling-machine-2
-  upgrade @80,-54 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @83,-54 assembling-machine-1 assembling-machine-2
-  upgrade @86,-54 assembling-machine-1 assembling-machine-2
-  upgrade @89,-54 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @9,-61 assembling-machine-1 assembling-machine-2
-  upgrade @17,-61 assembling-machine-1 assembling-machine-2
-  upgrade @25,-61 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @29,-61 assembling-machine-1 assembling-machine-2
-  upgrade @32,-61 assembling-machine-1 assembling-machine-2
-  upgrade @35,-61 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @41,-61 assembling-machine-1 assembling-machine-2
-  upgrade @13,-61 assembling-machine-1 assembling-machine-2
-  upgrade @21,-61 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @47,-47 assembling-machine-1 assembling-machine-2
-  upgrade @47,-40 assembling-machine-1 assembling-machine-2
-  upgrade @55,-47 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @55,-40 assembling-machine-1 assembling-machine-2
-  upgrade @63,-47 assembling-machine-1 assembling-machine-2
-  upgrade @63,-40 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @71,-47 assembling-machine-1 assembling-machine-2
-  upgrade @71,-40 assembling-machine-1 assembling-machine-2
-  upgrade @79,-47 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @79,-40 assembling-machine-1 assembling-machine-2
-  upgrade @87,-47 assembling-machine-1 assembling-machine-2
-  upgrade @87,-40 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @9,-68 assembling-machine-1 assembling-machine-2
-  upgrade @17,-68 assembling-machine-1 assembling-machine-2
-  upgrade @25,-68 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 3
-  upgrade @33,-68 assembling-machine-1 assembling-machine-2
-  upgrade @13,-68 assembling-machine-1 assembling-machine-2
-  upgrade @21,-68 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
   at +20s
-  when have assembling-machine-2 >= 1
-  upgrade @29,-68 assembling-machine-1 assembling-machine-2
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +20s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
+  at +30s
+  game --file up.lua keep=0
 ]
 [ # oil and what stands on it
   when made pipe-to-ground >= 40 and research oil-gathering
@@ -295,41 +725,8 @@ warn "opening d8145cb91836"
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
-  when made speed-module >= 38
+  when made speed-module >= 64
   recipe @58,-1 assembling-machine-2 wooden-chest
-]
-[ # and where they go
-  when made speed-module >= 2
-  carry speed-module 2 in @17,-54
-  when made speed-module >= 4
-  carry speed-module 2 in @20,-54
-  when made speed-module >= 6
-  carry speed-module 2 in @23,-54
-  when made speed-module >= 8
-  carry speed-module 2 in @26,-54
-  when made speed-module >= 10
-  carry speed-module 2 in @29,-54
-  when made speed-module >= 12
-  carry speed-module 2 in @32,-54
-  when made speed-module >= 14
-  carry speed-module 2 in @35,-54
-  when made speed-module >= 16
-  carry speed-module 2 in @38,-54
-  when made speed-module >= 18
-  carry speed-module 2 in @41,-54
-  when made speed-module >= 20
-  carry speed-module 2 in @6,-10
-  when made speed-module >= 22
-  carry speed-module 2 in @11,-10
-  when made speed-module >= 24
-  carry speed-module 2 in @16,-10
-  when built pu and have speed-module >= 4
-  carry speed-module 2 in @35,-74
-  carry speed-module 2 in @41,-74
-  when built sb and have speed-module >= 2
-  carry speed-module 2 in @53,-28
-  when built si and have speed-module >= 4
-  carry speed-module 4 in @62,-28
 ]
 [ # the rocket's goods
   when research low-density-structure

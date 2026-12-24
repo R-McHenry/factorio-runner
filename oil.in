@@ -41,24 +41,14 @@ from rg
   when made small-electric-pole >= 300
   recipe @35,11 assembling-machine-1 roboport
 ]
-[ # red and green faster: the second assembler
-  when research automation-2 and made assembling-machine-2 >= 3
-  upgrade @23,-1 assembling-machine-1 assembling-machine-2      # the mall's gears first: everything waits on them
-  upgrade @26,-1 assembling-machine-1 assembling-machine-2
-  upgrade @29,-1 assembling-machine-1 assembling-machine-2
-{RED2}
-  upgrade @47,-1 assembling-machine-1 assembling-machine-2      # the bench of assemblers
-  upgrade @51,-1 assembling-machine-1 assembling-machine-2
-{GREEN2}
-]
-[ # blue packs and engines on the second assembler as they come
-  when built rc
-{NORTH2}
+{UP}
+[ # something to study while the wells go up
+  when research oil-gathering
+  research gun-turret research-speed-1 advanced-material-processing concrete
 ]
 [ # oil and what stands on it
   when made pipe-to-ground >= 40 and research oil-gathering
   recipe @58,-1 assembling-machine-1 pumpjack
-  research gun-turret advanced-material-processing concrete
   w: paste out/wells.fkp @0,0 ghosts
   g: paste out/gas.fkp @0,0 ghosts
   wa: paste out/water.fkp @0,0 ghosts
@@ -100,22 +90,20 @@ from rg
   when built bl
   r2: paste out/red2.fkp @0,0 ghosts
 ]
-[ when built bl
+[ when built ec
   l3: paste out/labs3.fkp @0,0 ghosts
 ]
-[ # blue studies: the game keeps seven in its queue
+[ # blue studies: the game keeps seven in its queue. Studies without blue fill the time until blue flows
   when research chemical-science-pack
-  research modules speed-module advanced-oil-processing lubricant electric-engine advanced-material-processing robotics
-  when research electric-engine
-  research logistic-robotics concrete
-  when research robotics
-  research processing-unit research-speed-1
+  game --file queue.lua modules speed-module flammables battery advanced-material-processing concrete research-speed-1
+  when made chemical-science-pack >= 30
+  game --file queue.lua advanced-oil-processing modules speed-module lubricant battery advanced-material-processing concrete
+  when research lubricant and research speed-module
+  research electric-engine robotics processing-unit
+  when research robotics and research concrete
+  research flammables research-speed-1 research-speed-2 logistic-robotics low-density-structure
   when research logistic-robotics
-  research low-density-structure rocket-fuel
-  when research processing-unit
-  research battery advanced-material-processing-2
-  when research low-density-structure
-  research research-speed-2 rocket-silo
+  research rocket-fuel advanced-material-processing-2 rocket-silo
 ]
 [ # the second half of the oil
   when built bl and made chemical-plant >= 3
@@ -172,11 +160,8 @@ from rg
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
-  when made speed-module >= 38
+  when made speed-module >= 64
   recipe @58,-1 assembling-machine-2 wooden-chest
-]
-[ # and where they go
-{MODULES}
 ]
 [ # the rocket's goods
   when research low-density-structure
@@ -382,6 +367,7 @@ from rg
   when built en
   p5: paste out/port5.fkp @0,0 ghosts
   when built p5
+  when built bl
   gu: paste out/guard.fkp @0,0 ghosts
   when built gu and have firearm-magazine >= 160
 {GUNS}
