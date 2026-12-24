@@ -1,0 +1,7 @@
+-- Fulgora's base: ghosts, what is short, ring, machines by recipe and status, power. ARGS x
+local s = game.surfaces.fulgora local n = {} for k, v in pairs(defines.entity_status) do n[v] = k end
+local g = {} for _, e in pairs(s.find_entities_filtered{type = "entity-ghost"}) do g[e.ghost_name] = (g[e.ghost_name] or 0) + 1 end rcon.print("ghosts " .. serpent.line(g))
+local m = {} for _, e in pairs(s.find_entities_filtered{force = "player"}) do if e.status and e.type ~= "electric-pole" and e.type ~= "inserter" and e.type ~= "solar-panel" and e.type ~= "transport-belt" then local r = e.type == "assembling-machine" and e.get_recipe() local k = (r and r.name or e.name) .. " " .. (n[e.status] or "?") m[k] = (m[k] or 0) + 1 end end rcon.print(serpent.line(m))
+local b = {} for _, e in pairs(s.find_entities_filtered{type = "transport-belt"}) do for i = 1, 2 do for _, q in pairs(e.get_transport_line(i).get_contents()) do b[q.name] = (b[q.name] or 0) + q.count end end end rcon.print("belts " .. serpent.line(b))
+for _, w in pairs(game.forces.player.logistic_networks.fulgora or {}) do local o = {} for _, q in pairs(w.get_contents()) do o[#o + 1] = q.name .. " " .. q.count end rcon.print("net build " .. w.available_construction_robots .. "/" .. w.all_construction_robots .. " carry " .. w.available_logistic_robots .. "/" .. w.all_logistic_robots .. " stock " .. table.concat(o, ", ")) end
+rcon.print("panels " .. s.count_entities_filtered{name = "solar-panel"} .. " rods " .. s.count_entities_filtered{name = "lightning-rod", force = "player"})
