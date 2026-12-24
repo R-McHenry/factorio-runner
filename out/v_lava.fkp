@@ -1,5 +1,5 @@
 fkp 3 v_lava
-e v_lava/11 offshore-pump -63,-225 E
+e v_lava/11 offshore-pump -60,-222 E
 e v_lava/12 pipe -79,-226
 e v_lava/13 pipe -78,-226
 e v_lava/14 pipe -77,-226
@@ -15,5 +15,10 @@ e v_lava/23 pipe -68,-226
 e v_lava/24 pipe -67,-226
 e v_lava/25 pipe -66,-226
 e v_lava/26 pipe -65,-226
-e v_lava/27 pipe -64,-226
-e v_lava/28 pipe -64,-225
+e v_lava/27 pipe -65,-222
+e v_lava/28 pipe -64,-222
+e v_lava/29 pipe -63,-222
+e v_lava/30 pipe -62,-222
+e v_lava/31 pipe -61,-222
+e v_lava/32 pipe-to-ground -65,-223 S
+e v_lava/33 pipe-to-ground -65,-225

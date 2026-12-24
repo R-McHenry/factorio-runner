@@ -1,8 +1,8 @@
 fkp 3 v_base
-w 0 copper v_base/1 v_base/119
-w 0 copper v_base/1 v_base/118
-w 0 copper v_base/118 v_base/119
-w 0 copper v_base/119 v_base/120
+w 0 copper v_base/1 v_base/124
+w 0 copper v_base/1 v_base/123
+w 0 copper v_base/123 v_base/124
+w 0 copper v_base/124 v_base/125
 e v_base/1 medium-electric-pole -80,-240
 e v_base/2 roboport -84,-244
 e v_base/3 roboport -60,-246
@@ -13,6 +13,6 @@ e v_base/7 storage-chest -77,-243
 e v_base/8 storage-chest -76,-243
 e v_base/9 requester-chest -81,-244 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"construction-robot","quality":"normal"}],"index":1}]}'
 e v_base/10 inserter -82,-244 E
-e v_base/118 medium-electric-pole -80,-241
-e v_base/119 medium-electric-pole -72,-242
-e v_base/120 medium-electric-pole -65,-242
+e v_base/123 medium-electric-pole -80,-241
+e v_base/124 medium-electric-pole -72,-242
+e v_base/125 medium-electric-pole -65,-242

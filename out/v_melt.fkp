@@ -1,46 +1,46 @@
 fkp 3 v_melt
-w 0 copper v_base/1 v_melt/121
-w 0 copper v_base/1 v_base/119
-w 0 copper v_base/1 v_base/118
-w 0 copper v_base/118 v_melt/121
-w 0 copper v_base/118 v_base/119
-w 0 copper v_base/119 v_base/120
-w 0 copper v_melt/121 v_melt/122
-w 0 copper v_melt/122 v_melt/123
-w 0 copper v_melt/123 v_melt/124
+w 0 copper v_base/1 v_base/124
+w 0 copper v_base/1 v_melt/126
+w 0 copper v_base/1 v_base/123
+w 0 copper v_base/123 v_base/124
+w 0 copper v_base/123 v_melt/126
+w 0 copper v_base/124 v_base/125
+w 0 copper v_melt/126 v_melt/127
+w 0 copper v_melt/127 v_melt/128
+w 0 copper v_melt/128 v_melt/129
 e v_base/1 medium-electric-pole -80,-240
-e v_base/118 medium-electric-pole -80,-241
-e v_base/119 medium-electric-pole -72,-242
-e v_base/120 medium-electric-pole -65,-242
-e v_melt/33 pipe -71,-232
-e v_melt/34 pipe -71,-233
-e v_melt/35 pipe -77,-232
-e v_melt/36 pipe -77,-233
-e v_melt/37 pipe -69,-232
-e v_melt/38 pipe -69,-233
-e v_melt/39 pipe -68,-233
-e v_melt/40 pipe -67,-233
-e v_melt/41 requester-chest -74,-230 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
-e v_melt/42 inserter -73,-230 W
-e v_melt/43 inserter -75,-230 E
-e v_melt/44 inserter -73,-228 E filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"}]' use_filters=true
-e v_melt/45 inserter -75,-228 W filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"}]' use_filters=true
-e v_melt/46 transport-belt -74,-228 S
-e v_melt/47 underground-belt -74,-227 S ug=in
-e v_melt/48 underground-belt -74,-225 S ug=out
-e v_melt/49 transport-belt -74,-224 E
-e v_melt/50 transport-belt -73,-224 E
-e v_melt/51 transport-belt -72,-224 E
-e v_melt/52 transport-belt -71,-224 E
-e v_melt/53 transport-belt -70,-224 E
-e v_melt/54 transport-belt -69,-224 E
-e v_melt/55 transport-belt -68,-224 E
-e v_melt/56 transport-belt -67,-224 E
-e v_melt/57 transport-belt -66,-224 E
-e v_melt/58 transport-belt -65,-224 E
-e v_melt/59 transport-belt -64,-224 E
-e v_melt/60 inserter -63,-224 W
-e v_melt/121 medium-electric-pole -76,-233
-e v_melt/122 medium-electric-pole -75,-231
-e v_melt/123 medium-electric-pole -67,-228
-e v_melt/124 medium-electric-pole -66,-227
+e v_base/123 medium-electric-pole -80,-241
+e v_base/124 medium-electric-pole -72,-242
+e v_base/125 medium-electric-pole -65,-242
+e v_melt/38 pipe -71,-232
+e v_melt/39 pipe -71,-233
+e v_melt/40 pipe -77,-232
+e v_melt/41 pipe -77,-233
+e v_melt/42 pipe -69,-232
+e v_melt/43 pipe -69,-233
+e v_melt/44 pipe -68,-233
+e v_melt/45 pipe -67,-233
+e v_melt/46 requester-chest -74,-230 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
+e v_melt/47 inserter -73,-230 W
+e v_melt/48 inserter -75,-230 E
+e v_melt/49 inserter -73,-228 E filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"}]' use_filters=true
+e v_melt/50 inserter -75,-228 W filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"}]' use_filters=true
+e v_melt/51 transport-belt -74,-228 S
+e v_melt/52 underground-belt -74,-227 S ug=in
+e v_melt/53 underground-belt -74,-225 S ug=out
+e v_melt/54 transport-belt -74,-224 E
+e v_melt/55 transport-belt -73,-224 E
+e v_melt/56 transport-belt -72,-224 E
+e v_melt/57 transport-belt -71,-224 E
+e v_melt/58 transport-belt -70,-224 E
+e v_melt/59 transport-belt -69,-224 E
+e v_melt/60 transport-belt -68,-224 E
+e v_melt/61 transport-belt -67,-224 E
+e v_melt/62 transport-belt -66,-224 E
+e v_melt/63 transport-belt -65,-224 E
+e v_melt/64 transport-belt -64,-224 E
+e v_melt/65 inserter -63,-224 W
+e v_melt/126 medium-electric-pole -76,-233
+e v_melt/127 medium-electric-pole -75,-231
+e v_melt/128 medium-electric-pole -67,-228
+e v_melt/129 medium-electric-pole -66,-227

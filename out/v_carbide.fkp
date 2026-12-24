@@ -1,52 +1,52 @@
 fkp 3 v_carbide
-w 0 copper v_base/1 v_pack/125
-w 0 copper v_base/1 v_melt/121
-w 0 copper v_base/1 v_base/119
-w 0 copper v_base/1 v_base/118
-w 0 copper v_base/118 v_pack/125
-w 0 copper v_base/118 v_melt/121
-w 0 copper v_base/118 v_base/119
-w 0 copper v_base/119 v_base/120
-w 0 copper v_melt/121 v_pack/126
-w 0 copper v_melt/121 v_melt/122
-w 0 copper v_melt/122 v_pack/126
-w 0 copper v_melt/122 v_melt/123
-w 0 copper v_melt/123 v_melt/124
-w 0 copper v_drillmaker/127 v_melt/124
-w 0 copper v_drillmaker/127 v_melt/123
-w 0 copper v_carbide/128 v_pack/125
-w 0 copper v_carbide/128 v_carbide/129
+w 0 copper v_base/1 v_base/124
+w 0 copper v_base/1 v_melt/126
+w 0 copper v_base/1 v_base/123
+w 0 copper v_base/1 v_pack/130
+w 0 copper v_base/123 v_base/124
+w 0 copper v_base/123 v_melt/126
+w 0 copper v_base/123 v_pack/130
+w 0 copper v_base/124 v_base/125
+w 0 copper v_melt/126 v_melt/127
+w 0 copper v_melt/126 v_pack/131
+w 0 copper v_melt/127 v_pack/131
+w 0 copper v_melt/127 v_melt/128
+w 0 copper v_melt/128 v_melt/129
+w 0 copper v_drillmaker/132 v_melt/128
+w 0 copper v_drillmaker/132 v_melt/129
+w 0 copper v_carbide/133 v_carbide/134
+w 0 copper v_carbide/133 v_pack/130
 e v_base/1 medium-electric-pole -80,-240
-e v_base/118 medium-electric-pole -80,-241
-e v_base/119 medium-electric-pole -72,-242
-e v_base/120 medium-electric-pole -65,-242
-e v_melt/121 medium-electric-pole -76,-233
-e v_melt/122 medium-electric-pole -75,-231
-e v_melt/123 medium-electric-pole -67,-228
-e v_melt/124 medium-electric-pole -66,-227
-e v_pack/125 medium-electric-pole -80,-239
-e v_pack/126 medium-electric-pole -75,-234
-e v_drillmaker/127 medium-electric-pole -67,-232
-e v_carbide/75 assembling-machine-2 -90,-237 recipe=empty-sulfuric-acid-barrel
-e v_carbide/76 requester-chest -93,-237 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"sulfuric-acid-barrel","quality":"normal"}],"index":1}]}'
-e v_carbide/77 inserter -92,-237 W
-e v_carbide/78 inserter -88,-237 W
-e v_carbide/79 passive-provider-chest -87,-237
-e v_carbide/80 pipe -90,-235
-e v_carbide/81 pipe -90,-234
-e v_carbide/82 pipe -89,-234
-e v_carbide/83 pipe -88,-234
-e v_carbide/84 pipe -87,-234
-e v_carbide/85 pipe -86,-234
-e v_carbide/86 pipe -85,-234
-e v_carbide/87 pipe -84,-234
-e v_carbide/88 assembling-machine-2 -90,-232 recipe=tungsten-carbide
-e v_carbide/89 assembling-machine-2 -84,-232 recipe=tungsten-carbide
-e v_carbide/90 requester-chest -87,-232 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"tungsten-ore","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"carbon","quality":"normal"}],"index":1}]}'
-e v_carbide/91 inserter -88,-232 E
-e v_carbide/92 inserter -86,-232 W
-e v_carbide/93 inserter -88,-231 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"tungsten-carbide","type":"item"}}'
-e v_carbide/94 inserter -86,-231 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"tungsten-carbide","type":"item"}}'
-e v_carbide/95 passive-provider-chest -87,-231
-e v_carbide/128 medium-electric-pole -86,-233
-e v_carbide/129 medium-electric-pole -89,-235
+e v_base/123 medium-electric-pole -80,-241
+e v_base/124 medium-electric-pole -72,-242
+e v_base/125 medium-electric-pole -65,-242
+e v_melt/126 medium-electric-pole -76,-233
+e v_melt/127 medium-electric-pole -75,-231
+e v_melt/128 medium-electric-pole -67,-228
+e v_melt/129 medium-electric-pole -66,-227
+e v_pack/130 medium-electric-pole -80,-239
+e v_pack/131 medium-electric-pole -75,-234
+e v_drillmaker/132 medium-electric-pole -67,-232
+e v_carbide/80 assembling-machine-2 -90,-237 recipe=empty-sulfuric-acid-barrel
+e v_carbide/81 requester-chest -93,-237 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"sulfuric-acid-barrel","quality":"normal"}],"index":1}]}'
+e v_carbide/82 inserter -92,-237 W
+e v_carbide/83 inserter -88,-237 W
+e v_carbide/84 passive-provider-chest -87,-237
+e v_carbide/85 pipe -90,-235
+e v_carbide/86 pipe -90,-234
+e v_carbide/87 pipe -89,-234
+e v_carbide/88 pipe -88,-234
+e v_carbide/89 pipe -87,-234
+e v_carbide/90 pipe -86,-234
+e v_carbide/91 pipe -85,-234
+e v_carbide/92 pipe -84,-234
+e v_carbide/93 assembling-machine-2 -90,-232 recipe=tungsten-carbide
+e v_carbide/94 assembling-machine-2 -84,-232 recipe=tungsten-carbide
+e v_carbide/95 requester-chest -87,-232 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"tungsten-ore","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"carbon","quality":"normal"}],"index":1}]}'
+e v_carbide/96 inserter -88,-232 E
+e v_carbide/97 inserter -86,-232 W
+e v_carbide/98 inserter -88,-231 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"tungsten-carbide","type":"item"}}'
+e v_carbide/99 inserter -86,-231 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"tungsten-carbide","type":"item"}}'
+e v_carbide/100 passive-provider-chest -87,-231
+e v_carbide/133 medium-electric-pole -86,-233
+e v_carbide/134 medium-electric-pole -89,-235

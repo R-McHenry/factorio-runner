@@ -22,9 +22,10 @@ V.add(g, 'roboport', -84, -244); V.add(g, 'roboport', -60, -246); V.add(g, 'carg
 for x in (-79, -78, -77, -76): V.add(g, 'storage-chest', x, -243)
 V.add(g, 'requester-chest', -81, -244, **reqs(construction_robot=20)); hand(g, -82, -244, 'E')      # robots into the port: a spider's robots do not carry their own kind
 g = 'v_lava'
-V.add(g, 'offshore-pump', -63, -225, 'E'); 
-for x in range(-79, -63): V.add(g, 'pipe', x, -226)
-V.add(g, 'pipe', -64, -225)
+V.add(g, 'offshore-pump', -60, -222, 'E')      # one of the few spots by this lake the game takes a pump at
+for x in range(-79, -64): V.add(g, 'pipe', x, -226)
+for x in range(-65, -60): V.add(g, 'pipe', x, -222)
+V.add(g, 'pipe-to-ground', -65, -223, 'S'); V.add(g, 'pipe-to-ground', -65, -225, 'N')      # under the stone belt
 FE, CU, FW, FP = (-70, -229), (-78, -229), (-70, -236), (-78, -236)
 def found(g, c, r): V.add(g, 'foundry', *c, recipe=r)
 found('v_f1', FE, 'molten-iron-from-lava'); found('v_f2', FW, 'tungsten-plate'); found('v_f3', CU, 'molten-copper-from-lava'); found('v_f4', FP, 'metallurgic-science-pack')

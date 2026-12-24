@@ -1,21 +1,24 @@
-# bench: the chain from ore of the rocks to the first packs
+# bench: first foundry, first drills on the tungsten ore, then plate and packs; each step opens the next recipe
 from v3
 [
-  game --file spider.lua go -90,-236 unit=vspider
-  game --file spider.lua requests construction-robot=26 trash=yes unit=vspider
-  at +2m
-  carry construction-robot 16 in @-84,-244 --name roboport on vulcanus
-  at +8m
+  when research big-mining-drill
+  decon -101,-233,-99,-231 on vulcanus
+  at +1m
+  paste ../out/v_drillmaker.fkp @0,0 ghosts on vulcanus
+  when research tungsten-steel
   paste ../out/v_drill1.fkp @0,0 ghosts on vulcanus
-  game --file ../lua/vst.lua surface=vulcanus
-  at +4m
-  paste ../out/v_drill2.fkp @0,0 ghosts on vulcanus
-  paste ../out/v_f3.fkp @0,0 ghosts on vulcanus
-  at +5m
+  at +3m
+  paste ../out/v_foundrymaker.fkp @0,0 ghosts on vulcanus
   paste ../out/v_f2.fkp @0,0 ghosts on vulcanus
-  at +5m
+  paste ../out/v_pack.fkp @0,0 ghosts on vulcanus
+  at +10m
+  paste ../out/v_drill2.fkp @0,0 ghosts on vulcanus
+  at +10m
+  paste ../out/v_f3.fkp @0,0 ghosts on vulcanus
+  when research metallurgic-science-pack
   paste ../out/v_f4.fkp @0,0 ghosts on vulcanus
   paste ../out/v_drill3.fkp @0,0 ghosts on vulcanus
   paste ../out/v_drill4.fkp @0,0 ghosts on vulcanus
+  paste ../out/v_drill5.fkp @0,0 ghosts on vulcanus
 ]
-end +50m
+end +120m
