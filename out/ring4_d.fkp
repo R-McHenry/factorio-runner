@@ -1,0 +1,19 @@
+fkp 3 ring4_d
+cover power
+e w/assembling3567 assembling-machine-2 45,-25 recipe=asteroid-collector connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"asteroid-collector","type":"item"}}'
+e w/assembling3570 assembling-machine-2 51,-25 recipe=crusher connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"crusher","type":"item"}}'
+e w/assembling3573 assembling-machine-2 63,-25 recipe=cargo-bay connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
+e w/assembling3577 assembling-machine-2 63,-31 recipe=thruster connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"thruster","type":"item"}}'
+e w/assembling3580 assembling-machine-2 66,-31 recipe=accumulator connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"accumulator","type":"item"}}'
+e w/inserter3568 inserter 45,-23 S
+e w/inserter3569 inserter 45,-27 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"asteroid-collector","type":"item"}}'
+e w/inserter3571 inserter 51,-23 S
+e w/inserter3572 inserter 51,-27 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"crusher","type":"item"}}'
+e w/inserter3574 inserter 63,-23 S
+e w/inserter3575 inserter 63,-27 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
+e w/inserter3578 inserter 63,-33
+e w/inserter3579 inserter 63,-29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"thruster","type":"item"}}'
+e w/inserter3581 inserter 66,-33
+e w/inserter3582 inserter 66,-29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"accumulator","type":"item"}}'
+e w/passive3576 passive-provider-chest 63,-28
+e w/passive3583 passive-provider-chest 66,-28

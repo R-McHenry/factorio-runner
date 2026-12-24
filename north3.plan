@@ -1,7 +1,7 @@
 # The oil works as the router grew them, ring 4's makers, the silo; the reactor's other half.
 from chests
-on keep repeat 1m when alert no-research do research low-density-structure rocket-fuel electric-engine robotics advanced-material-processing-2 concrete rocket-silo research-speed-1 research-speed-2 electric-energy-distribution-2 worker-robots-speed-2 mining-productivity-1 physical-projectile-damage-3 weapon-shooting-speed-3 solar-energy electric-energy-accumulators space-platform mining-productivity-2 research-speed-3 research-speed-4 productivity-module speed-module efficiency-module bulk-inserter advanced-combinators physical-projectile-damage-4 weapon-shooting-speed-4 worker-robots-storage-2 low-density-structure-productivity
-paste out/plant2.fkp @0,0 ghosts
+on keep repeat 1m when alert no-research do research lubricant battery low-density-structure rocket-fuel electric-engine robotics advanced-material-processing-2 concrete rocket-silo research-speed-1 research-speed-2 electric-energy-distribution-2 worker-robots-speed-2 mining-productivity-1 solar-energy electric-energy-accumulators space-platform mining-productivity-2 research-speed-3 research-speed-4 productivity-module speed-module efficiency-module bulk-inserter advanced-combinators worker-robots-storage-2 low-density-structure-productivity
+paste out/board12.fkp @0,0 ghosts
 [ decon 3,-18,3,-18
   decon 3,-13,3,-13
   decon 3,-12,3,-12
@@ -77,14 +77,16 @@ paste out/plant2.fkp @0,0 ghosts
   when research low-density-structure and research electric-engine and research robotics
   paste out/ring4_c.fkp @0,0 ghosts
   save north3
-  when have roboport >= 1
-  paste out/port_n.fkp @0,0 ghosts
-  at +1m
-  when have roboport >= 1
-  paste out/port_e.fkp @0,0 ghosts
   when have rocket-silo >= 1
   s: paste out/silo.fkp @0,0 ghosts
+  paste out/ring4_d.fkp @0,0 ghosts
   when built s
   save silo
+]
+[ when have roboport >= 1
+  paste out/port_n.fkp @0,0 ghosts
+  at +2m
+  when have roboport >= 1
+  paste out/port_e.fkp @0,0 ghosts
 ]
 end +600m

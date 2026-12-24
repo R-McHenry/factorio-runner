@@ -1,6 +1,6 @@
 # Chests, oil grown, ring 4's machines, the silo.
 from north1
-on keep repeat 1m when alert no-research do research construction-robotics logistic-robotics research-speed-1 research-speed-2 advanced-oil-processing flammables rocket-fuel processing-unit low-density-structure battery electric-engine robotics advanced-material-processing-2 concrete rocket-silo electric-energy-distribution-2 worker-robots-speed-2 mining-productivity-1 physical-projectile-damage-3 weapon-shooting-speed-3 solar-energy electric-energy-accumulators space-platform mining-productivity-2 research-speed-3 research-speed-4 productivity-module speed-module efficiency-module bulk-inserter advanced-combinators physical-projectile-damage-4 weapon-shooting-speed-4 worker-robots-storage-2 low-density-structure-productivity
+on keep repeat 1m when alert no-research do research construction-robotics logistic-robotics research-speed-1 research-speed-2 advanced-oil-processing flammables rocket-fuel processing-unit low-density-structure battery electric-engine robotics advanced-material-processing-2 concrete rocket-silo electric-energy-distribution-2 worker-robots-speed-2 mining-productivity-1 solar-energy electric-energy-accumulators space-platform mining-productivity-2 research-speed-3 research-speed-4 productivity-module speed-module efficiency-module bulk-inserter advanced-combinators worker-robots-storage-2 low-density-structure-productivity
 research construction-robotics advanced-oil-processing logistic-robotics
 [ game --file lua/go.lua 35 48        # the spidertron's trunk holds the first four logistic chests; its own robots place them
   a: paste out/hands.fkp @0,0 ghosts
@@ -8,7 +8,8 @@ research construction-robotics advanced-oil-processing logistic-robotics
   when research construction-robotics and research logistic-robotics
   game --file lua/go.lua 50 31
   decon 49,25,51,28
-  decon 52,25,54,28
+  decon 52,26,54,28      # not 52,25: a pole of the loop stands there
+  decon 53,25,54,25
   at +20s
   paste out/chests1.fkp @0,0 ghosts
   when have storage-chest >= 3
@@ -18,6 +19,9 @@ research construction-robotics advanced-oil-processing logistic-robotics
   paste out/mall2.fkp @0,0 ghosts
   save chests
 ]
+paste out/plant2.fkp @0,0 ghosts
+paste out/ring2_d.fkp @0,0 ghosts
+paste out/board12.fkp @0,0 ghosts
 [ when research advanced-oil-processing
   paste out/advanced.fkp @0,0 ghosts
   paste out/crack.fkp @0,0 ghosts

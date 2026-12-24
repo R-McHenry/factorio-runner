@@ -1,0 +1,3 @@
+fkp 3 board12
+e w/constant2763 constant-combinator 42,37 sections='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"steel-plate","quality":"normal","type":"item"},{"comparator":"=","count":25,"index":2,"name":"automation-science-pack","quality":"normal","type":"item"},{"comparator":"=","count":25,"index":3,"name":"logistic-science-pack","quality":"normal","type":"item"},{"comparator":"=","count":12,"index":4,"name":"stone-brick","quality":"normal","type":"item"}],"index":1}]}'
+e w/transport2430 transport-belt 43,26 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"copper-plate","type":"item"}}'

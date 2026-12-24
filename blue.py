@@ -28,6 +28,8 @@ def ring2(w):
     for k in range(5, 14): r.outer("T", k, "advanced-circuit", 50, "ring2_b", inp="fast-inserter", **A)
     for k in range(0, 10): r.back("U", k, "engine-unit", 25, "ring2_c", **A)
     for k in range(0, 12): r.outer("B", k, "chemical-science-pack", 30, "ring2_d", **A)
+    for k in range(0, 12):                       # blue packs leave the last few red circuits to the makers further on
+        h = w.at[r.xc(k) - 1, 37]; h.attrs.update(circuit_enabled=True, circuit_condition=cond(("advanced-circuit", ">", 8))); w.hang(h, "red", "ring2")
     r.tap(0, "chemical-science-pack", 100, "ring2_d", chest="passive-provider-chest")
     w.autopoles(st, "oil", [w.at[21, -39], w.at[27, -39]])
     return r

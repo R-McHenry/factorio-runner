@@ -24,12 +24,24 @@ w 20 red w/medium2113 w/assembling2538
 w 21 red w/medium2113 w/inserter2540
 w 22 red w/medium2114 w/assembling2541
 w 23 red w/medium2114 w/inserter2543
-w 24 copper w/medium2108 w/medium2109
-w 25 copper w/medium2109 w/medium2110
-w 26 copper w/medium2110 w/medium2111
-w 27 copper w/medium2111 w/medium2112
-w 28 copper w/medium2112 w/medium2113
-w 29 copper w/medium2113 w/medium2114
+w 24 red w/medium2108 w/inserter2509
+w 25 red w/medium2108 w/inserter2512
+w 26 red w/medium2109 w/inserter2515
+w 27 red w/medium2109 w/inserter2518
+w 28 red w/medium2110 w/inserter2521
+w 29 red w/medium2110 w/inserter2524
+w 30 red w/medium2111 w/inserter2527
+w 31 red w/medium2111 w/inserter2530
+w 32 red w/medium2112 w/inserter2533
+w 33 red w/medium2112 w/inserter2536
+w 34 red w/medium2113 w/inserter2539
+w 35 red w/medium2113 w/inserter2542
+w 36 copper w/medium2108 w/medium2109
+w 37 copper w/medium2109 w/medium2110
+w 38 copper w/medium2110 w/medium2111
+w 39 copper w/medium2111 w/medium2112
+w 40 copper w/medium2112 w/medium2113
+w 41 copper w/medium2113 w/medium2114
 e w/assembling2508 assembling-machine-2 47,39 recipe=chemical-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/assembling2511 assembling-machine-2 50,39 recipe=chemical-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/assembling2514 assembling-machine-2 53,39 recipe=chemical-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
@@ -42,29 +54,29 @@ e w/assembling2532 assembling-machine-2 71,39 recipe=chemical-science-pack circu
 e w/assembling2535 assembling-machine-2 74,39 recipe=chemical-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/assembling2538 assembling-machine-2 77,39 recipe=chemical-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/assembling2541 assembling-machine-2 80,39 recipe=chemical-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2509 inserter 46,37
+e w/inserter2509 inserter 46,37 circuit_enabled=true circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"advanced-circuit","type":"item"}}'
 e w/inserter2510 inserter 48,37 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2512 inserter 49,37
+e w/inserter2512 inserter 49,37 circuit_enabled=true circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"advanced-circuit","type":"item"}}'
 e w/inserter2513 inserter 51,37 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2515 inserter 52,37
+e w/inserter2515 inserter 52,37 circuit_enabled=true circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"advanced-circuit","type":"item"}}'
 e w/inserter2516 inserter 54,37 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2518 inserter 55,37
+e w/inserter2518 inserter 55,37 circuit_enabled=true circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"advanced-circuit","type":"item"}}'
 e w/inserter2519 inserter 57,37 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2521 inserter 58,37
+e w/inserter2521 inserter 58,37 circuit_enabled=true circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"advanced-circuit","type":"item"}}'
 e w/inserter2522 inserter 60,37 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2524 inserter 61,37
+e w/inserter2524 inserter 61,37 circuit_enabled=true circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"advanced-circuit","type":"item"}}'
 e w/inserter2525 inserter 63,37 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2527 inserter 64,37
+e w/inserter2527 inserter 64,37 circuit_enabled=true circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"advanced-circuit","type":"item"}}'
 e w/inserter2528 inserter 66,37 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2530 inserter 67,37
+e w/inserter2530 inserter 67,37 circuit_enabled=true circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"advanced-circuit","type":"item"}}'
 e w/inserter2531 inserter 69,37 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2533 inserter 70,37
+e w/inserter2533 inserter 70,37 circuit_enabled=true circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"advanced-circuit","type":"item"}}'
 e w/inserter2534 inserter 72,37 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2536 inserter 73,37
+e w/inserter2536 inserter 73,37 circuit_enabled=true circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"advanced-circuit","type":"item"}}'
 e w/inserter2537 inserter 75,37 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2539 inserter 76,37
+e w/inserter2539 inserter 76,37 circuit_enabled=true circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"advanced-circuit","type":"item"}}'
 e w/inserter2540 inserter 78,37 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2542 inserter 79,37
+e w/inserter2542 inserter 79,37 circuit_enabled=true circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"advanced-circuit","type":"item"}}'
 e w/inserter2543 inserter 81,37 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/inserter2544 inserter 47,35 S use_filters=true filters='[{"comparator":"=","index":1,"name":"chemical-science-pack","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/medium2108 medium-electric-pole 46,35

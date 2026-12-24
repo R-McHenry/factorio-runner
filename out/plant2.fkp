@@ -1,16 +1,16 @@
 fkp 3 plant2
 cover power
-w 0 copper w/medium3584 w/medium26
-w 1 copper w/medium3585 w/medium3584
-e w/heat3575 heat-pipe -14,-17
-e w/heat3576 heat-exchanger -14,-18
-e w/heat3579 heat-pipe -10,-17
-e w/heat3580 heat-exchanger -10,-18
+w 0 copper w/medium3605 w/medium26
+w 1 copper w/medium3606 w/medium3605
+e w/heat3596 heat-pipe -14,-17
+e w/heat3597 heat-exchanger -14,-18
+e w/heat3600 heat-pipe -10,-17
+e w/heat3601 heat-exchanger -10,-18
 e w/medium26 medium-electric-pole -12,-11
-e w/medium3584 medium-electric-pole -12,-19
-e w/medium3585 medium-electric-pole -12,-24
-e w/pipe3583 pipe -12,-18
-e w/steam3577 steam-turbine -14,-22
-e w/steam3578 steam-turbine -14,-27
-e w/steam3581 steam-turbine -10,-22
-e w/steam3582 steam-turbine -10,-27
+e w/medium3605 medium-electric-pole -12,-19
+e w/medium3606 medium-electric-pole -12,-24
+e w/pipe3604 pipe -12,-18
+e w/steam3598 steam-turbine -14,-22
+e w/steam3599 steam-turbine -14,-27
+e w/steam3602 steam-turbine -10,-22
+e w/steam3603 steam-turbine -10,-27

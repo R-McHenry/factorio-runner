@@ -140,7 +140,7 @@ class World:
     def write(s, only=None):
         s.finish(); os.makedirs(OUT, exist_ok=True); order = {st: i for i, st in enumerate(s.stages)}
         for st in s.stages:
-            if st.startswith("="): continue
+            if st.startswith("=") or only and st not in only: continue
             when = lambda i, w: max(order[w[3].stage], order[w[4].stage], s.since.get(i, 0))
             ws = [w for i, w in enumerate(s.done) if when(i, w) == order[st]]
             keys = {k for k, e in s.ents.items() if e.stage == st}; keys |= {e.key for w in ws for e in w[3:5]}

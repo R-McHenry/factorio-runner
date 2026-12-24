@@ -112,11 +112,13 @@ def tops(w):
         w.put("inserter", 47, -31, "E"); w.put("inserter", 49, -31, "W")
     r.inner("U", 2, "space-platform-starter-pack", 1, st, **P)
     for row, k, i, n in (("L", 4, "logistic-robot", 50), ("U", 4, "construction-robot", 50), ("U", 5, "solar-panel", 30)): r.inner(row, k, i, n, st, **P)
+    # what a platform is made of
+    for row, k, i, n in (("L", 0, "asteroid-collector", 4), ("L", 2, "crusher", 4), ("L", 6, "cargo-bay", 4), ("U", 6, "thruster", 4), ("U", 7, "accumulator", 20)): r.inner(row, k, i, n, "ring4_d", **P)
 
 def mall2(w):
     r = w.r2; P = dict(chest="passive-provider-chest", am="assembling-machine-2")
-    for k, i, n in ((3, "roboport", 2), (5, "space-platform-foundation", 100)): 
-        if i in ("roboport", "space-platform-foundation"): r.inner("L", k, i, n, "mall2", inp="fast-inserter", **P)
+    for k, i, n in ((3, "roboport", 2), (5, "space-platform-foundation", 200), (6, "electric-furnace", 6)): 
+        r.inner("L", k, i, n, "mall2", inp="fast-inserter", **P)
 
 def plant2(w):
     """The kit's reactor warms two exchangers and could warm four: the other side of it, with what the kit still holds."""
@@ -127,6 +129,10 @@ def plant2(w):
             w.put("heat-pipe", x, -17); w.put("heat-exchanger", x, -18); w.put("steam-turbine", x, -22); w.put("steam-turbine", x, -27)
         w.put("pipe", -12, -18); w.pole(-12, -19, "main"); w.pole(-12, -24, "main")
 
+def boards(w):
+    """Bricks go from the first loop to the second too, for electric furnaces."""
+    k = w.at[42, 37]; k.attrs["sections"] = board({"steel-plate": 40, PACKS[0]: 25, PACKS[1]: 25, "stone-brick": 12}); g = w.at[43, 26]; g.attrs["circuit_condition"] = cond(("copper-plate", "<", 120)); w.retune("board12", [k, g])
+
 def ports2(w):
     """Ports for the two eastern rings: their stores were out of the robots' reach."""
     for st, x, y in (("port_n", 77, -27), ("port_e", 80, 31)):
@@ -134,14 +140,14 @@ def ports2(w):
         w.autopoles(st, "ring4" if y < 0 else "ring2", [w.at[x, y]])
 
 def all_north():
-    w = all_labs(); coalhand(w); w.chestlines = chests(w); ring4(w); lines = chem(w); ring4in(w); bridge24(w); tops(w); mall2(w); plant2(w); ports2(w)
+    w = all_labs(); coalhand(w); w.chestlines = chests(w); ring4(w); lines = chem(w); ring4in(w); bridge24(w); tops(w); mall2(w); plant2(w); ports2(w); boards(w)
     with w.stage("oil2"): w.pole(32, -43, "oil")
     w.autopoles("oil2", "oil", [e for e in w.ents.values() if e.stage == "oil2"])
     w.autopoles("silo", "ring4", [e for e in w.ents.values() if e.stage == "silo"])
     return w, lines
 
 if __name__ == "__main__":
-    w, lines = all_north(); w.write(); print("\n".join(w.chestlines))
+    w, lines = all_north(); w.write(only=w.stages[w.stages.index("hands"):] + ["ring2_d"]); print("\n".join(w.chestlines))
     print(len(lines), "pipes dropped"); open("drop.inc", "w").write("\n".join(lines) + "\n")
     es = [e for e in w.ents.values() if e.name == "oil-refinery"]
     for e in es: e.attrs["recipe"] = "advanced-oil-processing"
