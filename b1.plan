@@ -2,9 +2,12 @@
 from start
 game --file lua/bench.lua name=bench techs=all space-platform-foundation:600 transport-belt:60 inserter:40 crusher:3 asteroid-collector:3 solar-panel:14 medium-electric-pole:20 assembling-machine-2:2 electric-furnace:2
 [ at +5s
+  game --file out/station_floor.lua name=bench
+  at +8m
+  paste out/station1.fkp @0,0 ghosts on platform-1
+  at +5m
   paste out/station.fkp @0,0 ghosts on platform-1
   at +30m
-  game --file lua/orbit.lua x
   save b1
   stop
 ]

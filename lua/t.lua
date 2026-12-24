@@ -1,7 +1,4 @@
-local p = game.forces.player.platforms[1] or select(2, next(game.forces.player.platforms))
-for _, q in pairs(game.forces.player.platforms) do p = q end
-local s = p.surface
-rcon.print(serpent.line{p.name, p.state, p.paused, s.name, hubs = p.hub.position, health = p.hub.health})
-local g = s.find_entities_filtered{type = "tile-ghost"} local a = {} for i = 1, 5 do if g[i] then a[i] = {g[i].position.x, g[i].position.y, g[i].force.name} end end rcon.print(#g .. serpent.line(a))
-local x0, x1, y0, y1 = 99, -99, 99, -99 for _, t in pairs(s.find_tiles_filtered{name = "space-platform-foundation"}) do x0 = math.min(x0, t.position.x) x1 = math.max(x1, t.position.x) y0 = math.min(y0, t.position.y) y1 = math.max(y1, t.position.y) end
-rcon.print(serpent.line{x0, x1, y0, y1})
+for _, p in pairs(game.forces.player.platforms) do local t = {} for _, e in pairs(p.surface.find_entities_filtered{type = {"tile-ghost", "entity-ghost"}}) do t[#t + 1] = e.ghost_name .. "@" .. math.floor(e.position.x) .. "," .. math.floor(e.position.y) end rcon.print(table.concat(t, " "))
+ for _, e in pairs(p.surface.find_entities_filtered{type = "transport-belt", limit = 1}) do local t, seen, n = {}, {}, 0 while e and not seen[e.unit_number] do seen[e.unit_number] = true for i = 1, 2 do for _, q in pairs(e.get_transport_line(i).get_contents()) do t[q.name] = (t[q.name] or 0) + q.count n = n + q.count end end e = e.belt_neighbours.outputs[1] end rcon.print(" ring " .. n .. ": " .. serpent.line(t)) end
+ local st = game.forces.player.get_item_production_statistics(p.surface) rcon.print(serpent.line(st.input_counts))
+end
