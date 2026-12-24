@@ -126,8 +126,8 @@ def flower(page, linked=True, am="assembling-machine-1", length=15):
     c.copper("p1", "pole", "p3"), c.copper("pole", "p4")
     A = [("iron-plate", ">=", 4), ("copper-plate", ">=", 4)]
     brain(c, dict(dep=(14, 1), say=(14, 2), eye=(14, 3), **{"if": (13, 1)}), page, (length, 0),
-          A + [("G", "=", 0), ("logistic-science-pack", "<", 4)] + [("or",) + A[0], A[1], ("G", "=", 0), ("automation-science-pack", "<", 4)],
-          reads=(f"f{length-1}",), scan=(-14, -13, 15, 17, 0), patience=1800)
+          A + [("G", "=", 0), ("logistic-science-pack", "<", 4), ("A", "=", 0)] + [("or",) + A[0], A[1], ("G", "=", 0), ("automation-science-pack", "<", 4), ("A", "=", 0)],
+          reads=(f"f{length-1}",), scan=(-14, -13, 15, 17, 0, (-5 * length, -3)), patience=1800)   # six cells: the reach of the eastern port
     c.green("if", "pole", "p3", "go10")
     c.green("pole", "p4", "ro5")
     if linked:

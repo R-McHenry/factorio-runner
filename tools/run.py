@@ -291,7 +291,7 @@ def tape(r, pages, minutes, seen=0, laid=0):
         if g.g.tick() >= r.told:
             r.glance()
             r.told += 5 * 3600
-        if left and g.g.tick() - last > 45 * 3600:
+        if left and g.g.tick() - last > 240 * 3600:
             r.say("STUCK: the bill of the next page is not met; missing", stuck(r, pages, left))
             break
     r.say("ghosts", r.short())
