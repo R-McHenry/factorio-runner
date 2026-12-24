@@ -1,0 +1,6 @@
+-- what the force knows of Nauvis: charted box, radars, spiders, iron within the charted chunks
+local s, f = game.surfaces.nauvis, game.forces.player local a, b, c, d, n, g = 1e9, 1e9, -1e9, -1e9, 0, 0
+for k in s.get_chunks() do g = g + 1 if f.is_chunk_charted(s, k) then n = n + 1 a = math.min(a, k.x) b = math.min(b, k.y) c = math.max(c, k.x) d = math.max(d, k.y) end end
+rcon.print("chunks " .. g .. " charted " .. n .. " box " .. a * 32 .. "," .. b * 32 .. " " .. c * 32 .. "," .. d * 32)
+for _, t in ipairs{"radar", "spider-vehicle"} do for _, e in pairs(s.find_entities_filtered{type = t}) do rcon.print(e.name .. " " .. serpent.line(e.position)) end end
+local rows = {} for y = b, d do local r = "" for x = a, c do local ch = " " if f.is_chunk_charted(s, {x, y}) then ch = "." local o = s.find_entities_filtered{type = "resource", area = {{x * 32, y * 32}, {x * 32 + 32, y * 32 + 32}}, limit = 1}[1] if o then ch = ({["iron-ore"] = "I", ["copper-ore"] = "C", coal = "K", stone = "S", ["crude-oil"] = "O", ["uranium-ore"] = "U"})[o.name] or "?" elseif s.count_entities_filtered{type = "unit-spawner", area = {{x * 32, y * 32}, {x * 32 + 32, y * 32 + 32}}} > 0 then ch = "b" elseif s.get_tile(x * 32 + 16, y * 32 + 16).collides_with("water_tile") then ch = "~" end end r = r .. ch end rcon.print(string.format("%5d ", y * 32) .. r) end
