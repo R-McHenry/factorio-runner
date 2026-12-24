@@ -558,6 +558,26 @@ def circuits2(C, DY):
     polechain(h, (-62, -46), (C - 23, -42 + DY)); h.write()
 circuits2(-39, -28)
 # (played by hand: the belts at -34,80 and -33,79 taken up. The south road entered -33,80 from the side and filled one lane; without its dead neighbours it is a curve and fills both)
+# -- 34h: a second oil block east of the first, sized to itself: three refineries on the coal belt drawn on, two heavy and two light crackers, water of its own, one plastic plant; calcite and coal by robot
+o = site.layer("oil3"); C = "chemical-plant"; FI = "fast-inserter"
+o.add("roboport", 38, 92); o.pole(40, 90)
+o.add("underground-belt", 35, 84, "E", ug="in"); o.add("underground-belt", 37, 84, "E", ug="out"); o.belt([(38, 84), (58, 84)])
+for x in (42, 50, 58):
+    o.add("oil-refinery", x, 80, "S", recipe="simple-coal-liquefaction"); o.add(FI, x, 83, "S"); o.add("inserter", x + 3, 79, "E"); o.add("requester-chest", x + 4, 79, **requests({"calcite": 30}))
+    o.add("pipe-to-ground", x + 2, 83, "N"); o.add("pipe-to-ground", x + 2, 85, "S"); o.pole(x + 3, 82); o.add("pipe", x + 1, 77)
+o.line("pipe", 43, 75, 43, 76); o.line("pipe", 44, 76, 59, 76)
+o.line("pipe", 37, 86, 60, 86)
+for x in (44, 50):
+    o.add(C, x, 90, recipe="heavy-oil-cracking"); o.line("pipe", x + 1, 87, x + 1, 88)
+    o.add(C, x, 96, recipe="light-oil-cracking"); o.line("pipe", x + 1, 93, x + 1, 94); o.add("pipe", x - 1, 98)
+for y in (88, 94): o.add("pipe", 43, y); o.add("pipe-to-ground", 44, y, "W"); o.add("pipe-to-ground", 46, y, "E"); o.line("pipe", 47, y, 49, y); o.add("pipe", 42, y)
+o.add("pipe-to-ground", 42, 89, "N"); o.add("pipe-to-ground", 42, 93, "S")
+o.line("pipe", 43, 92, 51, 92); o.line("pipe", 43, 99, 49, 99); o.add("pipe", 43, 100)
+o.add(C, 44, 102, recipe="plastic-bar"); o.add("inserter", 46, 102, "E"); o.add("requester-chest", 47, 102, **requests({"coal": 100})); o.add(FI, 42, 102, "E"); o.add("passive-provider-chest", 41, 102)
+o.add(C, 56, 90, recipe="steam-condensation"); o.add("pipe-to-ground", 50, 94, "W"); o.add("pipe-to-ground", 52, 94, "E"); o.line("pipe", 53, 94, 53, 92); o.line("pipe", 54, 92, 55, 92)
+for q in ((47, 90), (47, 96), (46, 100), (53, 90)): o.pole(*q)
+o.line("pipe", 55, 88, 59, 88); o.line("pipe", 35, 53, 38, 53); print("    steam", pipehop(o, (39, 53), (60, 88)))
+polechain(o, (33, 83), (45, 82)); o.write()
 # -- 34d: and a second row on the calcite, where it is rich
 c = site.layer("calc3")
 for k in range(7): c.add("electric-mining-drill", 161 + 3 * k, 80, "S"); c.add("electric-mining-drill", 161 + 3 * k, 84, "N")
@@ -565,6 +585,6 @@ for x in range(162, 184, 6): c.pole(x, 78)
 c.belt([(181, 82), (159, 82), (159, 89)]); c.pole(160, 78); c.pole(159, 81); c.write()
 # -- 34c: the shipyard: what the ship and the station are mended with
 bench("yard", {"N": ("thruster", 2), "E": ("storage-tank", 2), "S": ("assembling-machine-1", 6), "W": ("solar-panel", 20)}, {"steel-plate": 60, "processing-unit": 20, "electric-engine-unit": 10, "iron-plate": 60, "iron-gear-wheel": 20, "electronic-circuit": 60, "copper-plate": 80})
-bench("yard2", {"N": ("engine-unit", 200), "E": ("chemical-plant", 4), "S": ("assembling-machine-2", 6), "W": ("inserter", 80)}, {"steel-plate": 40, "iron-gear-wheel": 60, "iron-plate": 60, "pipe": 60, "electronic-circuit": 40, "assembling-machine-1": 4})
+bench("yard2", {"N": ("engine-unit", 200), "E": ("chemical-plant", 4), "S": ("oil-refinery", 3), "W": ("inserter", 80)}, {"stone-brick": 20, "steel-plate": 60, "iron-gear-wheel": 60, "iron-plate": 60, "pipe": 60, "electronic-circuit": 40, "assembling-machine-1": 4})
 # -- 35: a battery against the demolisher whose strip lies along our west side (number 4): guns at the border, each laid with its rounds. A hundred at damage 4 kill one in seven seconds (bench_guns.py)
 battery("battle4", flat(-88, -88, 140, (-94, -94, -70, -56)))
