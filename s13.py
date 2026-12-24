@@ -15,7 +15,7 @@ if __name__=="__main__":
     l=L("east2")
     for x,y in ((66,18),(72,20) if 0 else (67,20),(93,17),(105,24) if 0 else (103,22)): l.pole(x,y)
     k=dict(Y); wheel(l,98,14,k.pop("req"),k.pop("arms"),chest=P,feed=F,**k); l.save()
-    for n,(cx,cy) in (("lab3",(114,40)),("lab4",(114,22))):
+    for n,(cx,cy) in (("lab4",(114,22)),("lab3",(114,40))):
         l=L("w_"+n)
         if n=="lab3": l.pole(107,38) if 0 else l.pole(104,36); l.pole(110,34)
         else: l.pole(109,28)
@@ -47,8 +47,8 @@ on qa repeat 30m when done qs do game --file lua/modules.lua in=assembling-machi
   {{mk('medium-electric-pole',48,hand='fast-inserter',copper_cable=40)}}
   {{mk('lab',14,hand='fast-inserter')}}
   paste out/east2.fkp @0,0 ghosts force
-  paste out/w_lab3.fkp @0,0 ghosts force
   paste out/w_lab4.fkp @0,0 ghosts force
+  paste out/w_lab3.fkp @0,0 ghosts force
   request @88,40 requester-chest automation-science-pack=10 logistic-science-pack=10 chemical-science-pack=10 space-science-pack=10 production-science-pack=10 utility-science-pack=10 agricultural-science-pack=10 electromagnetic-science-pack=10
   qs: paste out/q_uncommon.fkp @0,0 ghosts force
   paste out/q_rare.fkp @0,0 ghosts force

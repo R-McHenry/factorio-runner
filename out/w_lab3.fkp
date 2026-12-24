@@ -21,3 +21,11 @@ e w_lab3/19 inserter 113,35 S
 e w_lab3/20 medium-electric-pole 119,41
 e w_lab3/21 medium-electric-pole 117,45
 e w_lab3/22 medium-electric-pole 111,35
+e w_lab3/23 medium-electric-pole 109,28
+w 0 copper w_lab3/2 w_lab3/23
+w 0 copper w_lab3/22 w_lab3/2
+w 0 copper w_lab3/13 w_lab3/22
+w 0 copper w_lab3/12 w_lab3/13
+w 0 copper w_lab3/20 w_lab3/12
+w 0 copper w_lab3/21 w_lab3/12
+w 0 copper w_lab3/1 w_lab3/2
