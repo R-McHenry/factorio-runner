@@ -60,7 +60,7 @@ if __name__ == "__main__":
     print(g.lay(encode(a.page("a")), x0, y0, ghosts=False), g.lay(encode(b.page("b")), x0 + D, y0, ghosts=False))
     print(g.lua(f"""local S=game.surfaces.nauvis S.create_entity{{name='electric-energy-interface',position={{{x0}+14,{y0}+20}},force='player'}}
       local r=S.create_entity{{name='roboport',position={{{x0}+14,{y0}+25}},force='player'}} r.insert{{name='construction-robot',count=50}} r.insert{{name='repair-pack',count=100}}
-      for i,p in ipairs{{{{13.5,18.5}},{{13.5,13.5}}}} do S.create_entity{{name='medium-electric-pole',position={{{x0}+p[1],{y0}+p[2]}},force='player'}} end
+      for i,p in ipairs{{{{13.5,21.5}},{{13.5,14.5}}}} do S.create_entity{{name='medium-electric-pole',position={{{x0}+p[1],{y0}+p[2]}},force='player'}} end
       for i,n in ipairs{{'stone-wall','gun-turret','firearm-magazine','medium-electric-pole','blueprint-deployer','constant-combinator','decider-combinator','area-scanner'}} do S.create_entity{{name='storage-chest',position={{{x0}+20.5+i,{y0}+24.5}},force='player'}}.insert{{name=n,count=1000}} end
       for _,t in pairs(S.find_entities_filtered{{name='gun-turret'}}) do t.insert{{name='firearm-magazine',count=10}} end rcon.print(#S.find_entities_filtered{{name='gun-turret'}})"""))
     s = encode(book_)
