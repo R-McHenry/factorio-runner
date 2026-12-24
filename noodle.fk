@@ -6,6 +6,9 @@ import Port, Bench from "lib.fk"
 import Knot from "lib.fk"
 import LabCell4 from "lib.fk"
 import Refinery, ChemPlant, Pumpjack from "machines.fk"
+import FluidMaker from "lib.fk"
+import Tank from "power.fk"
+import GunTurret from "defence.fk"
 
 # --- day 1: the kit
 plant = StarterPlant @(-12, -14)
@@ -154,9 +157,9 @@ am1 = Requester<item=assembling-machine-1, count=4> @(-26, -4)
 pj1 = Pumpjack @(6, -10, rot 2)
 pj2 = Pumpjack @(11, -10, rot 2)
 pj3 = Pumpjack @(16, -10, rot 2)
-rf1 = Refinery<recipe=basic-oil-processing> @(2, -33)
-rf2 = Refinery<recipe=basic-oil-processing> @(11, -33)
-rf3 = Refinery<recipe=basic-oil-processing> @(20, -33)
+rf1 = Refinery<recipe=advanced-oil-processing> @(2, -33)
+rf2 = Refinery<recipe=advanced-oil-processing> @(11, -33)
+rf3 = Refinery<recipe=advanced-oil-processing> @(20, -33)
 plas = ChemPlant<recipe=plastic-bar> @(27, -38, rot 2)
 sulf = ChemPlant<recipe=sulfur> @(2, -40, rot 2)
 eng1 = Assembler<entity=assembling-machine-1, recipe=engine-unit> @(-40, -14)
@@ -217,6 +220,54 @@ gear7_1 = Assembler<entity=assembling-machine-2, recipe=iron-gear-wheel> @(47, 3
 labs2 = Stack<cell=LabCell4, p1=automation-science-pack, p2=logistic-science-pack, p3=military-science-pack, p4=chemical-science-pack, p5=production-science-pack, p6=utility-science-pack, p7=space-science-pack, p8=metallurgic-science-pack, n=8> @(8, -51)
 fs5 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(-66, 52)
 
+# --- day 8: heavy and light. Acid, blue circuits, electric engines; and the first guns
+rp_north = Port @(24, -58)
+lub = ChemPlant<recipe=lubricant> @(-9, -36)
+hc = ChemPlant<recipe=heavy-oil-cracking> @(-12, -28)
+acid = ChemPlant<recipe=sulfuric-acid> @(-6, -41)
+lc = ChemPlant<recipe=light-oil-cracking> @(-2, -50)
+tank_h = Tank<fluid=heavy-oil> @(-1, -45)
+tank_l = Tank<fluid=light-oil> @(14, -59)
+tank_g = Tank<fluid=petroleum-gas> @(20, -64)
+ee1 = FluidMaker<recipe=electric-engine-unit, entity=assembling-machine-2> @(-18, -28)
+ee2 = FluidMaker<recipe=electric-engine-unit, entity=assembling-machine-2> @(-24, -28)
+pu1 = FluidMaker<recipe=processing-unit, entity=assembling-machine-2> @(9, -59)
+pu2 = FluidMaker<recipe=processing-unit, entity=assembling-machine-2> @(15, -64)
+gun00 = GunTurret @(28, -66)
+gun01 = GunTurret @(31, -66)
+gun02 = GunTurret @(28, -62)
+gun03 = GunTurret @(31, -62)
+gun10 = GunTurret @(62, -51)
+gun11 = GunTurret @(66, -52)
+gun12 = GunTurret @(62, -48)
+gun13 = GunTurret @(66, -48)
+gun20 = GunTurret @(-58, -26)
+gun21 = GunTurret @(-54, -26)
+gun22 = GunTurret @(-58, -22)
+gun23 = GunTurret @(-54, -22)
+gun30 = GunTurret @(-76, 22)
+gun31 = GunTurret @(-72, 22)
+gun32 = GunTurret @(-76, 26)
+gun33 = GunTurret @(-72, 26)
+gun40 = GunTurret @(82, -14)
+gun41 = GunTurret @(86, -14)
+gun42 = GunTurret @(82, -10)
+gun43 = GunTurret @(86, -10)
+gun50 = GunTurret @(74, 58)
+gun51 = GunTurret @(78, 58)
+gun52 = GunTurret @(74, 62)
+gun53 = GunTurret @(78, 62)
+gun60 = GunTurret @(-76, 66)
+gun61 = GunTurret @(-72, 66)
+gun62 = GunTurret @(-78, 66)
+gun63 = GunTurret @(-72, 64)
+gun70 = GunTurret @(-12, 98)
+gun71 = GunTurret @(-8, 98)
+gun72 = GunTurret @(-12, 100)
+gun73 = GunTurret @(-7, 100)
+
+pump3 = OffshorePump @(-11, -51, rot 3)
+
 
 # the long nets
 net water: pump.out -> plant.water
@@ -257,7 +308,7 @@ net pipes: kc_n.take -> kc_e.feed rate=0.2/s, kd_w.feed rate=0.1/s, ke_n.feed ra
 net hands: ka_e.take -> kc_w.feed rate=0.1/s
 net am1: am1.take rate=0.2/s -> kd_s.feed rate=0.1/s
 net crude: pj1.out, pj2.out, pj3.out -> rf1.in2, rf2.in2, rf3.in2
-net gas: rf1.out3, rf2.out3, rf3.out3 -> plas.in1, sulf.in2
+net gas: rf1.out3, rf2.out3, rf3.out3, lc.out1 -> plas.in1, sulf.in2, tank_g.fill
 net water2: pump2.out -> sulf.in1
 net cuore6: cu_g0.out, cu_g1.out, cu_h0.out, cu_h1.out, cu_i0.out, cu_i1.out -> cs3[0].ore_in
 net coal6: co_k0.out, co_k1.out -> cs3[0].fuel_in
@@ -267,12 +318,12 @@ net cable6: cab3_1.take, cab3_2.take -> ec2_1.feed
 net cable7: crc1.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed
 net circuit6: ec2_1.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed
 net plastic: plas.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed
-net rcirc: rc1.take, rc2.take, rc3.take, rc4.take, rc5.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed
+net rcirc: rc1.take, rc2.take, rc3.take, rc4.take, rc5.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, pu1.feed, pu2.feed
 net gear6: geng1.take -> eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng5.feed
 net pipe6: peng1.take -> eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng5.feed
 net steel6: stq.take rate=1/s -> eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng5.feed
-net engines: eng1.take, eng2.take, eng3.take, eng4.take, eng5.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed
-net sulfur: sulf.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed
+net engines: eng1.take, eng2.take, eng3.take, eng4.take, eng5.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, ee1.feed, ee2.feed
+net sulfur: sulf.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, acid.feed
 net blue: blue1.take, blue2.take, blue3.take, blue4.take, blue5.take, blue6.take -> labs[0].i4
 net red2: labs[-1].o1 -> labs2[0].i1
 net green2: labs[-1].o2 -> labs2[0].i2
@@ -280,7 +331,12 @@ net blue2: labs[-1].o4 -> labs2[0].i4
 net mil2: labs[-1].o3 -> labs2[0].i3
 net feore7: fe_k0.out, fe_k1.out, fe_l0.out, fe_l1.out, fe_m0.out, fe_m1.out, fe_n0.out, fe_n1.out -> fs5[0].ore_in
 net coal7: co_r0.out, co_r1.out -> fs5[0].fuel_in
-net feplate7: fs5[-1].p_out -> ec3_1.feed, ec3_2.feed, gear7_1.feed, ec1.feed
+net feplate7: fs5[-1].p_out -> ec3_1.feed, ec3_2.feed, gear7_1.feed, ec1.feed, acid.feed
 net cable8: cab7_1.take, cab7_2.take, cab7_3.take -> ec3_1.feed, ec3_2.feed
-net circuit7: ec3_1.take, ec3_2.take -> gi.feed, rc1.feed, rc2.feed, rc3.feed
+net circuit7: ec3_1.take, ec3_2.take -> gi.feed, rc1.feed, rc2.feed, rc3.feed, ee1.feed, ee2.feed, pu1.feed, pu2.feed
 net gear7: gear7_1.take -> gi.feed, gb.feed
+net water3: pump3.out -> rf1.in1, rf2.in1, rf3.in1, hc.in1, lc.in1, acid.in1
+net heavy: rf1.out1, rf2.out1, rf3.out1 -> lub.in1, hc.in2, tank_h.fill
+net light: rf1.out2, rf2.out2, rf3.out2, hc.out1 -> lc.in2, tank_l.fill
+net lube: lub.out1 -> ee1.fin, ee2.fin
+net acid: acid.out1 -> pu1.fin, pu2.fin

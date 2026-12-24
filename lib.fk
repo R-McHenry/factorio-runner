@@ -41,3 +41,10 @@ module LabCell4<p1, p2, p3, p4, p5, p6, p7, p8> box (-1, -4) (1, 4) {
   net n7: i7 -> o7, m.feed
   net n8: i8 -> o8, m.feed
 }
+# an assembler whose recipe drinks: its pipe on the north side
+module FluidMaker<entity = assembling-machine-2, recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port fin: in @m.fluid1
+}

@@ -9,7 +9,7 @@ print('import Refinery, ChemPlant, Pumpjack from "machines.fk"')
 print("\n".join(f"pj{i+1} = Pumpjack @({x}, -10{r})" for i, (x, r) in enumerate(((6, ", rot 2"), (11, ", rot 2"), (16, ", rot 2")))))
 S.taken |= {(x, y) for x in range(4, 19) for y in range(-14, -7)}
 rf = [S.fit((-2, -2, 2, 2), (x, -33), 2) for x in (2, 11, 20)]
-print("\n".join(f"rf{i+1} = Refinery<recipe=basic-oil-processing> @({x}, {y})" for i, (x, y) in enumerate(rf)))
+print("\n".join(f"rf{i+1} = Refinery<recipe=advanced-oil-processing> @({x}, {y})" for i, (x, y) in enumerate(rf)))
 pl = S.fit((-1, -1, 1, 1), (rf[2][0] + 7, rf[2][1] - 5), 2); su = S.fit((-1, -1, 1, 1), (rf[0][0], rf[0][1] - 7), 2)
 print(f"plas = ChemPlant<recipe=plastic-bar> @({pl[0]}, {pl[1]}, rot 2)\nsulf = ChemPlant<recipe=sulfur> @({su[0]}, {su[1]}, rot 2)")
 pw = (-17, -40)

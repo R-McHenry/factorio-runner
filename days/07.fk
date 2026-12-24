@@ -1,0 +1,62 @@
+# --- day 8: heavy and light. Acid, blue circuits, electric engines; and the first guns
+import FluidMaker from "lib.fk"
+import Tank from "power.fk"
+import GunTurret from "defence.fk"
+rp_north = Port @(24, -58)
+lub = ChemPlant<recipe=lubricant> @(-9, -36)
+hc = ChemPlant<recipe=heavy-oil-cracking> @(-12, -28)
+acid = ChemPlant<recipe=sulfuric-acid> @(-6, -41)
+lc = ChemPlant<recipe=light-oil-cracking> @(-2, -50)
+tank_h = Tank<fluid=heavy-oil> @(-1, -45)
+tank_l = Tank<fluid=light-oil> @(14, -59)
+tank_g = Tank<fluid=petroleum-gas> @(20, -64)
+ee1 = FluidMaker<recipe=electric-engine-unit, entity=assembling-machine-2> @(-18, -28)
+ee2 = FluidMaker<recipe=electric-engine-unit, entity=assembling-machine-2> @(-24, -28)
+pu1 = FluidMaker<recipe=processing-unit, entity=assembling-machine-2> @(9, -59)
+pu2 = FluidMaker<recipe=processing-unit, entity=assembling-machine-2> @(15, -64)
+gun00 = GunTurret @(28, -66)
+gun01 = GunTurret @(31, -66)
+gun02 = GunTurret @(28, -62)
+gun03 = GunTurret @(31, -62)
+gun10 = GunTurret @(62, -51)
+gun11 = GunTurret @(66, -52)
+gun12 = GunTurret @(62, -48)
+gun13 = GunTurret @(66, -48)
+gun20 = GunTurret @(-58, -26)
+gun21 = GunTurret @(-54, -26)
+gun22 = GunTurret @(-58, -22)
+gun23 = GunTurret @(-54, -22)
+gun30 = GunTurret @(-76, 22)
+gun31 = GunTurret @(-72, 22)
+gun32 = GunTurret @(-76, 26)
+gun33 = GunTurret @(-72, 26)
+gun40 = GunTurret @(82, -14)
+gun41 = GunTurret @(86, -14)
+gun42 = GunTurret @(82, -10)
+gun43 = GunTurret @(86, -10)
+gun50 = GunTurret @(74, 58)
+gun51 = GunTurret @(78, 58)
+gun52 = GunTurret @(74, 62)
+gun53 = GunTurret @(78, 62)
+gun60 = GunTurret @(-76, 66)
+gun61 = GunTurret @(-72, 66)
+gun62 = GunTurret @(-78, 66)
+gun63 = GunTurret @(-72, 64)
+gun70 = GunTurret @(-12, 98)
+gun71 = GunTurret @(-8, 98)
+gun72 = GunTurret @(-12, 100)
+gun73 = GunTurret @(-7, 100)
+
+pump3 = OffshorePump @(-11, -51, rot 3)
+more water3: pump3.out -> rf1.in1, rf2.in1, rf3.in1, hc.in1, lc.in1, acid.in1
+more heavy: rf1.out1, rf2.out1, rf3.out1 -> lub.in1, hc.in2, tank_h.fill
+more light: rf1.out2, rf2.out2, rf3.out2, hc.out1 -> lc.in2, tank_l.fill
+more gas: lc.out1 -> tank_g.fill
+more lube: lub.out1 -> ee1.fin, ee2.fin
+more acid: acid.out1 -> pu1.fin, pu2.fin
+more sulfur: -> acid.feed
+more feplate7: -> acid.feed
+more engines: -> ee1.feed, ee2.feed
+more circuit7: -> ee1.feed, ee2.feed, pu1.feed, pu2.feed
+more rcirc: -> pu1.feed, pu2.feed
+
