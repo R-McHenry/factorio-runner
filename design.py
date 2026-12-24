@@ -101,7 +101,8 @@ def cable(x): w.add(AM1, x, 5, 0, recipe="copper-cable"); w.hand(x, 4, N, LONG, 
 def board(x): w.add(AM1, x, 5, 0, recipe="electronic-circuit"); w.hand(x, 4, N, LONG, filt=F_); w.hand(x + 1, 4, S, FAST)
 w.begin("mall1"); gear(22); cable(22); board(26); [w.hand(25, y, W) for y in (5, 6)]; [w.hand(29, y, E) for y in (5, 6)]; cable(30); gear(25)
 out("electronic-circuit", 27, False)
-w.begin("mall2a"); top(31, "transport-belt", nk=FAST); out("transport-belt", 32, True, kind=FAST)
+w.begin("mall2a"); top(31, "transport-belt", nk=FAST); w.drop(w.grid[31, 1]); w.hand(31, 1, S, FAST, filt=(F_, U_));      # turrets want copper too
+out("transport-belt", 32, True, kind=FAST)
 bot(41, "inserter"); out("inserter", 42, False)
 w.begin("mall2l"); w.hand(44, 6, W); bot(45, "long-handed-inserter"); out("long-handed-inserter", 46, False)
 w.begin("mall2d"); bot(48, "electric-mining-drill", 1, 2); out("electric-mining-drill", 49, False, "storage-chest")

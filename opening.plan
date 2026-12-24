@@ -134,13 +134,6 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   s0t: paste out/st0.fkp @0,0 ghosts
   gb: paste out/gearbox.fkp @0,0 ghosts
   m4: paste out/mall4.fkp @0,0 ghosts
-  when built s0t and have coal >= 125
-  carry coal 20 in @61,0
-  carry coal 20 in @63,0
-  carry coal 20 in @65,0
-  carry coal 20 in @67,0
-  carry coal 20 in @69,0
-  carry coal 20 in @71,0
   when built gr
   l2: paste out/labs2.fkp @0,0 ghosts
 ]

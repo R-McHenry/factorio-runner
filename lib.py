@@ -28,7 +28,7 @@ class World:
         """x, y: the top left cell. d: direction."""
         w, h = size(name)
         if d in (E, W) and w != h: w, h = h, w
-        e = Ent(); e.id = len(s.ents); e.name, e.x, e.y, e.w, e.h, e.d, e.attrs, e.stage = name, x, y, w, h, d, a, s.stage
+        e = Ent(); s.n = getattr(s, "n", -1) + 1; e.id = s.n; e.name, e.x, e.y, e.w, e.h, e.d, e.attrs, e.stage = name, x, y, w, h, d, a, s.stage
         for c in e.cells():
             if c in s.grid: o = s.grid[c]; raise ValueError(f"overlap at {c}: {name} on {o.name} ({o.stage}) @{o.x},{o.y}")
             if c in s.blocked: raise ValueError(f"blocked ground at {c}: {name}")
