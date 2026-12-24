@@ -22,8 +22,6 @@ ask(169, 34, stone=400); FH(170, 34, "W")
 # bricks beside the turbines, the old camp's chests opened to the robots, calcite off the belt's end
 ask(165, 33, stone=100); H(165, 34, "N"); d.put("c", "electric-furnace", 165, 36); H(167, 36, "W"); give(168, 36)
 H(168, 53, "S", limit_attr("calcite", 200)); give(168, 52)      # only what passes the steam plant, and not much of that
-for x, f in ((170, "W"), (166, "E")): d.put("c", "electric-mining-drill", x, 73, f, "resource=calcite")
-for y in range(74, 71, -1): d.put("c", "transport-belt", 168, y, "N")
 for x in (155, 158, 161): d.put("c", "steam-turbine", x, 40)      # three is all there are: the recipe is nuclear power's, and there is no uranium to unlock it
 hub(d, "c", 113, 38, {"iron-plate": 100, "copper-plate": 100, "steel-plate": 40, "electronic-circuit": 40, "copper-cable": 80, "plastic-bar": 60, "stone-brick": 20, "iron-gear-wheel": 30, "advanced-circuit": 20})
 for s, r, n in (("E", "advanced-circuit", 200), ("S", "low-density-structure", 60), ("W", "pipe", 100), ("N", "iron-gear-wheel", 60)): arm(d, "c", 113, 38, s, r, n, machine="assembling-machine-2")
@@ -31,7 +29,7 @@ d.put("c", "roboport", 122, 38); d.put("c", "roboport", 171, 41); d.put("c", "st
 SIL = (108, 26)
 d.put("silo", "rocket-silo", *SIL, attrs="recipe=rocket-part use_transitional_requests=true")
 d.put("silo", RQ, 108, 32, attrs=asks_attr({"low-density-structure": 20, "processing-unit": 20, "rocket-fuel": 20})); d.put("silo", "fast-inserter", 108, 31, "S")
-EXTRA = {"refined-concrete": 100, "lubricant-barrel": 2, "steel-plate": 200, "electronic-circuit": 150, "logistic-robot": 30, "construction-robot": 10, "carbon": 200}
+EXTRA = {"refined-concrete": 100, "lubricant-barrel": 2, "steel-plate": 200, "electronic-circuit": 150, "logistic-robot": 30, "construction-robot": 3, "carbon": 200}
 FIRST = {"cargo-landing-pad": 1, "roboport": 1, "inserter": 1, "medium-electric-pole": 8}      # what the spider sets by hand; the rest the pad asks for itself
 G2 = json.load(open(os.path.join(OUT, "town_goods.json"))) if os.path.exists(os.path.join(OUT, "town_goods.json")) else EXTRA
 d.put("pad", "cargo-landing-pad", 164, 24, attrs=asks_attr(G2))      # it snaps to even tiles

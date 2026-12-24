@@ -1,0 +1,95 @@
+# Stage 10 (written by make_silo.py): the third trip and a silo on Vulcanus.
+from town_stands
+game --file lua/ask.lua hub=raft
+research military-2
+paste out/silo_pad.fkp @0,0 ghosts force on vulcanus
+[ when have electric-engine-unit >= 210 and have plastic-bar >= 600 and have rocket-fuel >= 110 and have advanced-circuit >= 100 and have lubricant-barrel >= 3 and have refined-concrete >= 100
+  third: game --file lua/ask.lua hub=raft least=1 electric-engine-unit=210 plastic-bar=600 rocket-fuel=110 advanced-circuit=100 lubricant-barrel=3 refined-concrete=100
+  game --file lua/route.lua name=raft nauvis:electric-engine-unit>209,plastic-bar>599,rocket-fuel>109,advanced-circuit>99,lubricant-barrel>2,refined-concrete>99,firearm-magazine>1750 vulcanus:quiet>36000
+]
+on unthird repeat 1m when done third do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=electric-engine-unit,plastic-bar,rocket-fuel,advanced-circuit,lubricant-barrel,refined-concrete
+# the spider throws out the stone and ore it carries (the town's robots take them) and goes round again for the rocks it had no room for
+[ game --file spider.lua go 128,34
+  at +10s
+  game --file spider.lua trash stone iron-ore copper-ore
+  at +15m
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 74,-22
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 74,-58
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 114,-54
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 158,-50
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 170,-26
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 128,24
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 150,48
+  at +5s
+  when arrived kit-spider
+  at +5s
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 1 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 2 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 3 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 4 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 5 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 6 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 7 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 8 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 9 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 10 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 11 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 12 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 13 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 14 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 15 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 20 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 21 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 22 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 23 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 24 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 25 on vulcanus
+  save toured_again
+]
+[ at +10s
+  decon 109,37,112,39 on vulcanus
+  at +40s
+  request @113,38 requester-chest iron-plate=100 copper-plate=100 steel-plate=1000 electronic-circuit=40 copper-cable=80 plastic-bar=60 stone-brick=20 iron-gear-wheel=30 advanced-circuit=20 concrete=1000 pipe=100 processing-unit=200 electric-engine-unit=200 on vulcanus
+  paste out/vjob_113w_rocket-silo.fkp @0,0 ghosts on vulcanus
+  silo: paste out/town_silo.fkp @0,0 ghosts on vulcanus
+  when built silo
+  at +5m
+  game --file lua/camp_state.lua
+  save second_silo
+  stop
+]
+end 3000m

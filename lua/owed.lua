@@ -1,0 +1,5 @@
+-- what the raft still waits for (held/asked, stock at home), the silo's state, free slots of the hub
+local p=game.forces.player.platforms[1] local L=p.hub.get_logistic_sections() local o={} local n=game.surfaces.nauvis.find_logistic_network_by_position({8,8},"player")
+for _,s in pairs(L.sections) do for _,f in pairs(s.filters) do if f.value then local h=p.hub.get_item_count(f.value.name) if h<(f.min or 0) then o[#o+1]=f.value.name.." "..h.."/"..f.min.."("..n.get_item_count(f.value.name)..")" end end end end rcon.print(table.concat(o," "))
+for _,s in pairs(game.surfaces.nauvis.find_entities_filtered{name="rocket-silo"}) do local k for a,b in pairs(defines.entity_status) do if b==s.status then k=a end end local r={} for i=1,5 do local v=s.get_inventory(i) if v then for _,c in pairs(v.get_contents()) do r[#r+1]=c.name.."="..c.count end end end rcon.print("silo parts "..s.rocket_parts.." "..k.." holds "..table.concat(r," ")) end
+rcon.print("slots free "..p.hub.get_inventory(1).count_empty_stacks().." sched "..serpent.line(p.schedule))

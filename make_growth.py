@@ -7,7 +7,7 @@ G2 = {k: GOODS.get(k, 0) + FIRST.get(k, 0) for k in {**GOODS, **FIRST} if k != "
 f7 = Draw("f_")
 # the hub has 59 slots: rounds and carbon had taken 34 of them and the cargo did not fit
 for x, chunk, product, n in ((-3, "metallic-asteroid-chunk", "iron-ore", 60), (0, "carbonic-asteroid-chunk", "carbon", 260), (3, "oxide-asteroid-chunk", "ice", 80)): f7.put("c", "inserter", x, -9, None, only_(chunk) + " " + when(product, "<", n))
-f7.put("c", "inserter", 4, 3, "W", only_("iron-plate") + " " + when("firearm-magazine", "<", 1900))
+f7.put("c", "inserter", 4, 3, "W", only_("iron-plate") + " " + when("firearm-magazine", "<", 1800))
 for x in (-4, -1, 2): f7.put("c", "inserter", x, 4, None, only_("iron-ore") + " " + when("iron-plate", "<", 60))
 save(f7.layout(), "raft_carbon")
 R_ = world("raft"); TANK = {k for k, e in R_.entities.items() if e.name == "storage-tank" and (20, -26) in {tuple(c) for c in R_.cells(CAT, e)}}; assert len(TANK) == 1; save(only(R_, TANK), "gas_tank")
@@ -16,6 +16,7 @@ def job(h, side, item, n, asks, base, machine="assembling-machine-2"):
     """An arm of a home hub makes ITEM until N lie in stock."""
     dr = Draw(f"j{h}{side}_"); arm(dr, item, *HUBS[h], side, item, n, machine=machine, hand="fast-inserter"); f = f"job_h{h}{side.lower()}_{item}"; save(dr.layout(), f); x, y = HUBS[h]
     return ["  decon %d,%d,%d,%d" % armbox(h, side), "  at +40s", f"  request @{x},{y} requester-chest {asked({**base, **asks})}", f"  paste out/{f}.fkp @0,0 ghosts", f"  when have {item} >= {n}"]
+ABOARD = lambda a: ",".join(f"{k}>{v - 1}" for k, v in a.items())      # `loaded` never holds: a hub asks for repair packs of itself
 def tour(stops, wait, rocks_=False): return [l for p in stops for l in go(*p, wait, ["  game --file lua/rocks.lua r=20"] if rocks_ else ())]
 PARK, PIT = (146, 24), (150, 21)
 lifts = [f"  decon {x},{y},{x},{y} on vulcanus" for x, y in sorted(min(tuple(c) for c in CAMP.cells(CAT, CAMP.entities[k])) for k in LIFT)]
@@ -31,7 +32,7 @@ plan = (["# Stage 9 (written by make_growth.py): a wide tour for tungsten, the r
  "[ at +10s"] + job(5, "S", "requester-chest", 12, {}, base5) + job(5, "S", "passive-provider-chest", 16, {}, base5) + ["  game --file lua/now.lua", "]",
  "[ at +5s", "  request @%d,%d requester-chest %s" % (*HUBS[6], asked({**A6b, "barrel": 3})), hands6("h6rc2", "refined-concrete", 125, "W"), hands6("h6lb2", "lubricant-barrel", 3, "N"), "  when have lubricant-barrel >= 3", "  recipe @-34,-24 assembling-machine-2 electric-engine-unit", hands6("h6ee", "electric-engine-unit", 260, "N"), "]",
  *[f"carry logistic-robot 14 out @{x},{y} --name roboport" for x, y in ((-28, 29), (8, 8), (-58, -22))], *[f"carry construction-robot 6 out @{x},{y} --name roboport" for x, y in ((-28, 29), (8, 8), (-58, -22))],
- "[ when " + haves, "  loaded: game --file lua/ask.lua hub=raft least=1 " + kv({**G2, "carbon": 0} if 0 else G2), "  game --file lua/route.lua name=raft nauvis:loaded,firearm-magazine>1850 vulcanus:quiet>36000", "]",
+ "[ when " + haves, "  loaded: game --file lua/ask.lua hub=raft least=1 " + kv({**G2, "carbon": 0} if 0 else G2), "  game --file lua/route.lua name=raft nauvis:" + ABOARD(G2) + ",firearm-magazine>1750 vulcanus:quiet>36000", "]",
  "# the spider: rocks for tungsten first, then the town's ghosts, then it waits where the pods come down",
  "[ at +10s"] + tour([(102, 14), (102, -42), (74, -22), (74, -58), (114, -54), (158, -50), (170, -26), (128, 24), (112, 32), (118, 38), (140, 28), (160, 28)], 110, True) + tour([PARK], 10) +
  [f"  {'padded: ' if f == 'town_pad' else ''}paste out/{f}.fkp @0,0 ghosts on vulcanus" for f in TOWN] + ["  save toured", "]",
