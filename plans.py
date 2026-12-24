@@ -158,6 +158,7 @@ def stage10(hours):      # real: the platform's goods, the flights, the pad, the
     block("the jellynut round", courier(int(hours * 60 / 6.9))),
     [G("cap.lua at=55,46 item=space-platform-foundation n=300").strip(), G("cap.lua at=51,49 item=space-platform-foundation n=300").strip(), G("cap.lua at=28,69 item=bioflux n=30 above=1").strip()],
     [G("bar.lua at=52,49 slots=1").strip(), G("take.lua item=steel-plate box=52,49,52,49").strip(), "request @60,105 requester-chest copper-plate=100"],
+    [G(f"cap.lua at={a} item={i} n={n}").strip() for a, i, n in (("62,52", "processing-unit", 800), ("67,57", "processing-unit", 800), ("66,59", "low-density-structure", 800), ("32,69", "rocket-fuel", 750))],
     block("panels need a technology: packs laid into the labs", [G("front.lua solar-energy"), G("labs.lua automation-science-pack=252 logistic-science-pack=252"), "  at +12m", G("labs.lua automation-science-pack=90 logistic-science-pack=90")]),
     block("goods for the platform", [G("cap.lua at=20,98 item=stone-brick n=60"), "  carry stone 50 in @19,98"], mkx("cargo-landing-pad", 1, 5, steel_plate=25, processing_unit=10, concrete=200), paste("pad", "pa"),
         mkx("assembling-machine-1", 3, 3, iron_plate=9, iron_gear_wheel=5, electronic_circuit=3), mkx("assembling-machine-2", 3, 3, assembling_machine_1=1, iron_gear_wheel=5, electronic_circuit=3, steel_plate=2),

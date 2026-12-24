@@ -11,16 +11,16 @@ local wt=function(n) return prototypes.item[n].weight/1000 end
 local load,w,lack={},0,{}
 local function want(n,c) if c<=0 then return end local have=net.get_item_count(n)-(load[n] or 0) local fit=math.floor((1000-w)/wt(n)+1e-6) local k=math.min(c,have,fit) if have<c then lack[#lack+1]=n..":"..(c-math.max(have,0)) end if k>0 then load[n]=(load[n] or 0)+k w=w+k*wt(n) end end
 if hub then local s=p.surface local left={} for _,i in pairs(hub.get_inventory(defines.inventory.hub_main).get_contents()) do left[i.name]=(left[i.name] or 0)+i.count end
- local open=true
- for k,C in ipairs(STG) do local need={} local n=0 local seen={}
+ local open,held=true,false
+ for k,C in ipairs(STG) do local hold=false local need={} local n=0 local seen={}
   for _,c in pairs(C) do local q={c[1]+0.5,c[2]+0.5} if s.get_tile(c[1],c[2]).name~="space-platform-foundation" then n=n+1 if open and s.count_entities_filtered{name="tile-ghost",position=q}==0 then s.create_entity{name="tile-ghost",inner_name="space-platform-foundation",position=q,force=F} end end
    for _,h in pairs(s.find_entities_filtered{name="entity-ghost",position=q}) do if not seen[h.unit_number or h.position.x..","..h.position.y] then seen[h.unit_number or h.position.x..","..h.position.y]=1 local it=h.ghost_prototype.items_to_place_this[1].name need[it]=(need[it] or 0)+1 end end end
   need["space-platform-foundation"]=(need["space-platform-foundation"] or 0)+n for i,c in pairs(KEEP[k] or {}) do need[i]=(need[i] or 0)+c end
   local short,blk="",false local order={} for i in pairs(need) do order[#order+1]=i end table.sort(order,function(a,b) local fa,fb=a=="iron-plate" and 2 or a=="space-platform-foundation" and 1 or 0, b=="iron-plate" and 2 or b=="space-platform-foundation" and 1 or 0 if fa~=fb then return fa<fb end return a<b end)
-  for _,i in ipairs(order) do local c=need[i] local u=math.min(c,left[i] or 0) left[i]=(left[i] or 0)-u if c>u then short=short.." "..i:sub(1,12)..":"..(c-u) if i~="iron-plate" then blk=true end want(i,c-u) end end
+  for _,i in ipairs(order) do local c=need[i] local u=math.min(c,left[i] or 0) left[i]=(left[i] or 0)-u if c>u then short=short.." "..i:sub(1,12)..":"..(c-u) if i~="iron-plate" then blk=true end if not held then local h=net.get_item_count(i)-(load[i] or 0) want(i,c-u) if h<c-u and i~="iron-plate" and i~="space-platform-foundation" then hold=true end end end end if hold then held=true end
   if short~="" then say("stage"..k.." lacks"..short) if blk then open=false end end end
- for _,q in ipairs(SPARE) do want(q[1],q[2]-(left[q[1]] or 0)) end
-else want("space-platform-starter-pack",1) local miss="" for i,c in pairs{["space-platform-foundation"]=100,["gun-turret"]=4,["solar-panel"]=1,["assembling-machine-2"]=1,["medium-electric-pole"]=5,inserter=6,["fast-inserter"]=1,["processing-unit"]=100,["low-density-structure"]=100,["rocket-fuel"]=100} do local h=net.get_item_count(i) if h<c then miss=miss.." "..i..":"..(c-h) end end if miss~="" and not p then say("not yet: ground lacks"..miss.." parts "..e.rocket_parts) return done() end end
+ if not held then for _,q in ipairs(SPARE) do want(q[1],q[2]-(left[q[1]] or 0)) end end
+else want("space-platform-starter-pack",1) local miss="" for i,c in pairs{["space-platform-foundation"]=100,["gun-turret"]=4,["solar-panel"]=1,["assembling-machine-2"]=1,["medium-electric-pole"]=5,inserter=6,["fast-inserter"]=1,["processing-unit"]=650,["low-density-structure"]=650,["rocket-fuel"]=600} do local h=net.get_item_count(i) if h<c then miss=miss.." "..i..":"..(c-h) end end if miss~="" and not p then say("not yet: ground lacks"..miss.." parts "..e.rocket_parts) return done() end end
 if e.rocket_silo_status~=defines.rocket_silo_status.rocket_ready then say("| rocket not ready, parts "..e.rocket_parts) return done() end
 for _,q in pairs(g.find_entities_filtered{name="item-request-proxy",position=e.position,radius=5}) do if q.proxy_target==e then say("| loading") return done() end end
 local v=e.get_inventory(I) local r,vw="",0 for _,c in pairs(v.get_contents()) do vw=vw+wt(c.name)*c.count r=r.." "..c.name.."="..c.count end
