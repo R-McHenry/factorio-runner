@@ -148,7 +148,7 @@ def steps():
         # both stocks full: one maker of each is enough, and the other bench is free. The recipe works once
         # construction-robotics is known
         ("rest", Cell(), {}, None, {"advanced-circuit": 95, "engine-unit": 48}),
-        ("roboports", Cell(), {4: ("roboport", {"steel-plate": 45, "iron-gear-wheel": 45, "advanced-circuit": 45}, 2), 0: T[11]}),
+        ("roboports", Cell(), {4: ("roboport", {"steel-plate": 45, "iron-gear-wheel": 45, "advanced-circuit": 45}, 2), 0: POLES}),
         ("territory", all_of(P["territory"]), {}, None, {"decider-combinator": 9, "constant-combinator": 9, "area-scanner": 10}),
     ]
     return P, body, out
@@ -203,18 +203,19 @@ def benches(c, trade, bill, changed=(), rest=()):
             c.add(f"out{i}", "inserter", x + 1, y + 2, E, **stock_below(rec, n))
 
 
-# After the tape the meristem goes round: four trades for one bench, turn by turn, a rest after each so that no hand is
+# After the tape the meristem goes round: three trades for one bench, which makes poles otherwise, turn by turn, a rest after each so that no hand is
 # caught. (name, {bench: trade}, what must lie in stock before the next page)
+POLES = ("medium-electric-pole", {"steel-plate": 12, "iron-stick": 24, "copper-cable": 20}, 40)      # what the bench does between laps
 LAP = [("rest", {}, {}),
-       ("steel chests", {1: ("steel-chest", {"steel-plate": 40}, 20)}, {"steel-chest": 16}),
+       ("steel chests", {0: ("steel-chest", {"steel-plate": 40}, 20)}, {"steel-chest": 16}),
        ("rest", {}, {}),
-       ("provider chests", {1: ("passive-provider-chest", {"steel-chest": 10, "electronic-circuit": 15, "advanced-circuit": 5}, 16)}, {"passive-provider-chest": 12}),
+       ("provider chests", {0: ("passive-provider-chest", {"steel-chest": 10, "electronic-circuit": 15, "advanced-circuit": 5}, 16)}, {"passive-provider-chest": 12}),
        ("rest", {}, {}),
-       ("turrets", {1: ("gun-turret", {"iron-plate": 40, "copper-plate": 20, "iron-gear-wheel": 20}, 12)}, {"gun-turret": 8}),
+       ("turrets", {0: ("gun-turret", {"iron-plate": 40, "copper-plate": 20, "iron-gear-wheel": 20}, 12)}, {"gun-turret": 8}),
        ("rest", {}, {}),
-       ("engines", {1: ENGINE}, {"engine-unit": 40}),
+       ("poles", {0: POLES}, {"medium-electric-pole": 20}),
        ("wait", {}, {})]
-LOW = {"passive-provider-chest": 6, "gun-turret": 5, "engine-unit": 6}
+LOW = {"passive-provider-chest": 6, "gun-turret": 5}
 
 
 def program():

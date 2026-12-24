@@ -111,7 +111,7 @@ def port(bills):
     need = dict(iron=(2, short("iron") + [("iron-ore", ">=", 600, "red"), ("coal", ">=", 100, "red")]),
                 copper=(3, enough("iron") + short("copper") + [("copper-ore", ">=", 300, "red"), ("coal", ">=", 100, "red")]),
                 steel=(4, [(C_, ">=", 500, "red")] + short("steel") + [(I, ">=", 1600, "red"), ("coal", ">=", 100, "red")]),
-                mall=(5, enough("iron", "copper", "steel") + [(I, ">=", 2500, "red"), (C_, ">=", 1500, "red")]))
+                mall=(5, enough("iron", "copper", "steel") + [(I, ">=", 2500, "red"), (C_, ">=", 1500, "red"), (X, "<", 100, "red")]))
     last = None
     for i, (k, (page, conds)) in enumerate(need.items()):
         f = c.add("need_" + k, "decider-combinator", -4, -13 - i, E, **decider(conds + pay(bills[k]), out="P", n=page))
@@ -168,7 +168,7 @@ if __name__ == "__main__":
             kit[n] = kit.get(n, 0) + v * m
     for n, m in flood.BILL.items():
         kit[n] = kit.get(n, 0) + 4 * m
-    kit.update({I: 2000, C_: 2500, X: 400, "coal": 2000, "stone": 500, "iron-ore": 500, "copper-ore": 500})
+    kit.update({I: 2000, C_: 2500, X: 400, "coal": 2000, "stone": 4000, "iron-ore": 500, "copper-ore": 500})
     vit = {"roboport": 200, "logistic-robot": 4000, "requester-chest": 2000, "passive-provider-chest": 4000}
     kit.update(vit)
     print(g.lua(f"""local S=game.surfaces.nauvis local x,y={x0},{y0} S.create_entity{{name='electric-energy-interface',position={{x-10,y-3}},force='player'}}
