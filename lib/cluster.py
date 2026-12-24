@@ -122,11 +122,12 @@ def light(g):
     for e in keep: e['entity_number'] = e['entity_number']
     return f'{len(D)} dark; ' + M.paste(g)
 ORDER = """automation logistics logistic-science-pack fast-inserter automation-2 logistics-2 engine electric-energy-distribution-1 railway fluid-handling oil-gathering
-automated-rail-transportation advanced-material-processing gun-turret military stone-wall circuit-network plastics sulfur-processing advanced-circuit chemical-science-pack research-speed-1 mining-productivity-1
-fluid-wagon battery electric-energy-accumulators solar-energy concrete modules productivity-module bulk-inserter flammables speed-module efficiency-module inserter-capacity-bonus-1 research-speed-2 landfill radar
-physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 military-2 steel-axe toolbelt braking-force-1 braking-force-2
-advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics electric-energy-distribution-2 advanced-material-processing-2 worker-robots-speed-2 worker-robots-storage-1 processing-unit low-density-structure mining-productivity-2
-production-science-pack utility-science-pack rocket-fuel uranium-mining laser braking-force-3 research-speed-3 research-speed-4 inserter-capacity-bonus-2 inserter-capacity-bonus-3 rocket-silo logistics-3 automation-3 effect-transmission worker-robots-speed-3 worker-robots-speed-4 research-speed-5 steel-plate-productivity-1""".split()
+automated-rail-transportation advanced-material-processing plastics sulfur-processing advanced-circuit chemical-science-pack
+advanced-oil-processing lubricant electric-engine battery robotics construction-robotics logistic-robotics electric-energy-distribution-2 bulk-inserter inserter-capacity-bonus-1 worker-robots-storage-1 worker-robots-speed-2
+advanced-material-processing-2 research-speed-1 research-speed-2 circuit-network fluid-wagon solar-energy electric-energy-accumulators concrete modules productivity-module mining-productivity-1 flammables landfill
+low-density-structure processing-unit production-science-pack utility-science-pack inserter-capacity-bonus-2 mining-productivity-2 research-speed-3 research-speed-4 braking-force-1 braking-force-2
+gun-turret military stone-wall physical-projectile-damage-1 weapon-shooting-speed-1 military-2 physical-projectile-damage-2 weapon-shooting-speed-2 radar steel-axe toolbelt speed-module efficiency-module
+rocket-fuel inserter-capacity-bonus-3 laser uranium-mining rocket-silo logistics-3 automation-3 effect-transmission worker-robots-speed-3 worker-robots-speed-4 research-speed-5 steel-plate-productivity-1""".split()
 def queue(g):
     """the research list, kept full (the game's queue holds seven); what cannot be queued yet is passed over"""
     return g.lua("""local F=game.forces.player local o={} for _,n in ipairs{%s} do if #F.research_queue>=7 then break end local t=F.technologies[n]
@@ -167,3 +168,7 @@ def prune(g, kind='medium-electric-pole'):
         if all(sum(alive[j] for j in sup[i]) > 1 for i in serves[k]) and linked(k): alive[k] = False; out.append(P[k])
     for x, y, _ in out: g.lua(f"game.surfaces.nauvis.find_entities_filtered{{name='{kind}',position={{{x},{y}}}}}[1].order_deconstruction('player')")
     return len(out)
+
+def requeue(g):
+    """the list from its head again"""
+    g.lua("local F=game.forces.player while F.current_research do F.cancel_current_research() end"); return queue(g)
