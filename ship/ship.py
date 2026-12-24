@@ -55,7 +55,7 @@ RKT, RND, MAG = "explosive-rocket", "railgun-ammo", "firearm-magazine"
 def beacon(h, x, y, kind=((S3, 2),)): h.put("beacon", x, y, mods=list(kind))
 ENDS = {"iron-ore-melting": [("iron", [(-1, -3), (1, -3)])], "copper-ore-melting": [("copper", [(-1, -3), (1, -3)])], "casting-iron": [("iron", [(-1, 3), (1, 3)])], "casting-steel": [("iron", [(-1, 3), (1, 3)])],
         "casting-copper-cable": [("copper", [(-1, 3), (1, 3)])], "cryo": [("water", [(-2, 3), (0, 3), (2, 3)])], "fluoroketone-cooling": [("hot", [(-2, 3), (0, 3), (2, 3)]), ("cold", [(-2, -3), (0, -3), (2, -3)])],
-        "coal-synthesis": [("water", [(-1, -2), (1, -2)])], "explosives": [("water", [(-1, -2), (1, -2)])], "ice-melting": [("water", [(-1, 2), (1, 2)])],
+        "coal-synthesis": [("water", [(-1, -2), (1, -2)])], "explosives": [("water", [(-1, -2), (1, -2)])], "empty-fluoroketone-cold-barrel": [("cold", [(0, 2)])], "ice-melting": [("water", [(-1, 2), (1, 2)])],
         "advanced-thruster-fuel": [("water", [(-1, -2), (1, -2)]), ("fuel", [(-1, 2), (1, 2)])], "advanced-thruster-oxidizer": [("water", [(-1, -2), (1, -2)]), ("ox", [(-1, 2), (1, 2)])]}
 def made(h, name, x, y, recipe, mods, d=N, **k):
     """a machine with its recipe; gives back its pipe ends by fluid"""
@@ -129,6 +129,7 @@ def works(h):
     for y in (24, 27): beacon(h, 8, y)
     beacon(h, 11, 24)
     P["cable"] = made(h, "foundry", 20, 16, "casting-copper-cable", F4, E); h.hand(21, 21, S, "copper-cable"); h.hand(23, 21, S, "copper-cable")
+    for y in (16, 18): h.hand(19, y, W, "copper-cable")                    # a lane carries 120 a second and five assemblers want 150: more cable where the first ones have emptied it
     P["steel"] = made(h, "foundry", 20, 24, "casting-steel", F4, E); h.hand(21, 23, N, "steel-plate"); h.hand(23, 23, N, "steel-plate"); beacon(h, 15, 24); beacon(h, 15, 27)
     h.belt((23, 22), (18, 22), (18, 7)); beacon(h, 15, 21) if False else None
     # ---- power: two fusion sets lying west to east, one plant cools for both
@@ -138,6 +139,9 @@ def works(h):
         for i in (0, 1): h.put("fusion-generator", X, Y + 3 * i, W); h.put("fusion-generator", X + 11, Y + 3 * i, E)
         P["hot"] += [h.ports(x, Y + 3 * i, 5, 3, d, "hot", [(-1, -3), (1, -3)]) for x, d in ((X, W), (X + 11, E)) for i in (0, 1)]
         P["cold"] += [h.ports(X + 5, Y + 1, 6, 6, E, "cold", [(-3.5, 1.5), (3.5, 1.5), (-3.5, -1.5), (3.5, -1.5)])]
+    # what wakes the plants in orbit: four solar panels, and barrels of coolant emptied into the cold side (the empties go overboard)
+    P["cold"].append(made(h, "assembling-machine-3", -22, 35, "empty-fluoroketone-cold-barrel", [(S3, 1)])["cold"]); h.hand(-23, 36, W, name="bulk-inserter"); h.hole.add((-24, 36))
+    for x in (-18, -15, -8, -5): h.put("solar-panel", x, 36)
     return P
 def lines(h, P, y0, n, order):
     """every pipe of the ship. The engine and the pumps first, then the nets in the order given (ship() tries orders)"""
@@ -173,3 +177,7 @@ def ship(n=9, y0=41, tries=30):
 if __name__ == "__main__":
     h = ship(); print(h.show()); print(len(h.tiles), "tiles", h.islands(), "\n" + ", ".join(f"{q[:3] + ' ' if q != 'normal' else ''}{k} {v}" for (k, q), v in sorted(h.bill().items())))
     os.makedirs("out", exist_ok=True); open("out/ship.txt", "w").write(h.string())
+    # stage 1: the whole floor, the power plants and what starts them, the bays; the rest is pasted once the plants run
+    keep = ("fusion-reactor", "fusion-generator", "substation", "solar-panel", "cargo-bay")
+    one = lambda e: e["name"] in keep or e.get("recipe") in ("fluoroketone-cooling", "empty-fluoroketone-cold-barrel") or e["position"] == dict(x=-22.5, y=36.5) or (e["name"].startswith("pipe") and h.net.get((int(e["position"]["x"] // 1), int(e["position"]["y"] // 1))) in ("hot", "cold"))
+    alls = h.ents; h.ents = [e for e in alls if one(e)]; open("out/stage1.txt", "w").write(h.string()); print("stage 1:", len(h.ents), "pieces")

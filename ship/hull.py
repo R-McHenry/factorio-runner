@@ -137,7 +137,7 @@ class Hull:
         want = {}
         for i, e in enumerate(s.ents):
             nme = e["name"]
-            if any(k in nme for k in ("inserter", "beacon", "foundry", "plant", "assembling", "crusher", "collector", "turret", "reactor", "generator", "pump")) and nme not in ("gun-turret", "rocket-turret"): want[i] = (e["position"]["x"], e["position"]["y"])
+            if any(k in nme for k in ("inserter", "beacon", "foundry", "plant", "assembling", "crusher", "collector", "turret", "reactor", "generator", "pump", "solar")) and nme not in ("gun-turret", "rocket-turret"): want[i] = (e["position"]["x"], e["position"]["y"])
         subs = [(e["position"]["x"], e["position"]["y"]) for e in s.ents if e["name"] == "substation"]
         cover = lambda c, p: abs(c[0] - p[0]) < reach and abs(c[1] - p[1]) < reach
         left = {i for i, p in want.items() if not any(cover(c, p) for c in subs)}
