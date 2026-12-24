@@ -35,15 +35,15 @@ for i, xs in enumerate(((-18, -14), (-11, -21), (-25, -7), (-28, -32))):
     if i == 3: d.pole(-34, 74)
     d.save(); fac.STANDING.append(d.name)
 # rounds and gears straight off the plate belt: no robot carries their iron
-def arms(name, rows):
+def arms(name, rows, hand="fast-inserter"):
     m = Lay(name)
     for sx, y, r, k in rows:
-        m.ins(-3 + sx, y, "E" if sx > 0 else "W", "fast-inserter"); m.add("assembling-machine-1", -3 + 3 * sx, y, recipe=r)
+        m.ins(-3 + sx, y, "E" if sx > 0 else "W", hand); m.add("assembling-machine-1", -3 + 3 * sx, y, recipe=r)
         if (sx, y) == (1, 33): m.ins(1, 31, "N", **upto(r, k)); m.add("storage-chest", 1, 30)        # its chest one cell inside the first port's reach
         else: m.ins(-3 + 5 * sx, y, "E" if sx > 0 else "W", **upto(r, k)); m.add("storage-chest", -3 + 6 * sx, y)
     return m
 m = arms("arm1", ((-1, 33, "firearm-magazine", 90), (1, 28, "iron-gear-wheel", 80))); m.pole(-2, 30); m.pole(-5, 31); m.cover(near=["fe1", "plant"]); m.link(near=["fe1"]); done(m)
-done(arms("arm1e", ((1, 33, "firearm-magazine", 900),)))      # the second: only when twelve drills feed the belt, or it eats all the iron
+done(arms("arm1e", ((1, 33, "firearm-magazine", 900),), "inserter"))      # the second: only when twelve drills feed the belt, or it eats all the iron
 
 def cell(name, sx, y, recipe, limit, asks, chest="passive-provider-chest", over=()):
     """A shop on the plate belt: a gear machine at Y hands its gears north to the machine; plates from the belt, the rest from a requester."""

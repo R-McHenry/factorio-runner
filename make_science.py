@@ -23,3 +23,7 @@ l = Lay("labs8"); x, y = L; l.add("requester-chest", x, y, request_filters=req(a
 for dx, dy, d in ((1, 0, "E"), (0, 1, "S"), (-1, 0, "W"), (0, -1, "N")):
     l.ins(x + dx, y + dy, d); l.add("lab", x + 3 * dx, y + 3 * dy); l.ins(x + 5 * dx, y + 5 * dy, d); l.add("lab", x + 7 * dx, y + 7 * dy)
 l.cover(near=["port_ne"]); l.link(near=["port_ne"]); done(l)
+
+# the arms depot: rounds and turrets come to the front by the logistic robots, so that the builders' trips are short
+d = Lay("depot"); d.add("requester-chest", -20, 58, request_filters=req(firearm_magazine=100, gun_turret=6))
+d.ins(-19, 58, "E"); d.add("passive-provider-chest", -18, 58); d.cover(near=["ports1", "mine_poles"]); d.link(near=["ports1", "mine_poles"]); d.save()

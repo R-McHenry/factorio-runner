@@ -1,0 +1,5 @@
+fkp 3 depot
+e a0 requester-chest -20,58 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","count":6,"index":2,"name":"gun-turret","quality":"normal"}],"index":1}]}'
+e a1 inserter -19,58 W
+e a2 passive-provider-chest -18,58
+e a3 medium-electric-pole -22,55

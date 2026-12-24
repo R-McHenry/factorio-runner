@@ -7,6 +7,11 @@ from copper2
   when have gun-turret >= 8 and have firearm-magazine >= 96
   game --file lua/stand.lua at=60,59 n=4 rounds=12
   save guns48
+  decon 22,5,22,5
+  at +4s
+  paste out/h1_mags_x.fkp @0,0 ghosts     # twenty machines are enough: the third maker of rounds
+  paste out/depot.fkp @0,0 ghosts
+  game --file spider.lua requests firearm-magazine=300 gun-turret=16
 ]
 [ when have electric-mining-drill >= 4
   paste out/coal_more.fkp @0,0 ghosts
@@ -18,7 +23,7 @@ from copper2
   decon 18,28,20,28
   decon 17,29,20,30
   decon 44,45,49,49                      # the burner drills on coal
-  request @22,4 requester-chest iron-plate=30 iron-gear-wheel=60 copper-cable=20 electronic-circuit=60 transport-belt=20
+  request @22,4 requester-chest iron-plate=80 iron-gear-wheel=60 copper-cable=20 electronic-circuit=60 transport-belt=20
   decon 21,4,21,4
   at +6s
   paste out/h1_lab.fkp @0,0 ghosts
@@ -31,8 +36,11 @@ from copper2
   game --file lua/poles.lua
   save labs
 ]
-research physical-projectile-damage weapon-shooting-speed stone-wall logistics logistic-science-pack military steel-processing
+research physical-projectile-damage weapon-shooting-speed stone-wall logistics logistic-science-pack military steel-processing fast-inserter military-2 physical-projectile-damage weapon-shooting-speed automation-2 military-science-pack engine fluid-handling oil-gathering sulfur-processing plastics advanced-circuit
 on refill repeat 10s when made gun-turret >= 5 do game --file lua/refill.lua min=6 to=12
 on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
 on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
-end +20m
+[ at 1h10m
+  save h110
+]
+end 1h10m10s
