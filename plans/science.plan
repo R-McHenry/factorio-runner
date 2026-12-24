@@ -1,0 +1,17 @@
+# red and green science and the labs, then the arrays' second halves
+from mall
+[ r1: paste ../layouts/rg.fkp @0,0 ghosts
+  p3: paste ../layouts/port3.fkp @0,0 ghosts
+  when built p3
+  l1: paste ../layouts/labs.fkp @0,0 ghosts
+  when built l1
+  save labs
+]
+[ research automation-2 electric-energy-distribution-1 advanced-material-processing logistics-2 engine fluid-handling oil-gathering
+  when research electric-energy-distribution-1 and have medium-electric-pole >= 20
+  f2: paste ../layouts/iron2.fkp @0,0 ghosts
+  u2: paste ../layouts/copper2.fkp @0,0 ghosts
+  when built f2 and built u2 and built l1 and built r1
+  save science
+]
+end 130m

@@ -73,7 +73,7 @@ frame.cover(); frame.write()
 for nm, o, d, r in (("cable", H1, "N", "copper-cable"), ("circuit", H1, "E", "electronic-circuit"), ("gear", H1, "S", "iron-gear-wheel"), ("kiln", H1, "W", "stone-furnace"),
                     ("labmake", H2, "N", "lab"), ("red", H2, "E", "automation-science-pack"), ("maker", H2, "S", "assembling-machine-1"), ("drills", H2, "W", "electric-mining-drill"),
                     ): machine("m_" + nm, o, d, r)
-machine("m_lab", H2, "N", None, "lab")
+ml = Layer(W, "m_lab"); ml.put("lab", *side(H2, "N", 3), force=True); ml.put("inserter", *side(H2, "N", 1), "S", force=True, **filt("automation-science-pack")); ml.write()
 
 # ---- roboports: the kit's five
 ports = W.layer("ports1")

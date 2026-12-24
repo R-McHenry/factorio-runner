@@ -160,6 +160,8 @@ class Layer:
                 s += f" {q}=" + (shlex.quote(v) if any(ch in v for ch in " \"'\\#{}[]") else v)
             L.append(s)
         p = os.path.join(OUT, (name or self.name) + ".fkp"); open(p, "w").write("\n".join(L) + "\n")
+        ex = [(a, b, P[b][2]) for a, b in self.wires if P[b][2] != self.name] + [(b, a, P[a][2]) for a, b in self.wires if P[a][2] != self.name]
+        if ex: print(f"  {self.name} hooks on:", *(f"{a}-{b} {n}" for a, b, n in ex[:4]))
         un = self.uncovered()
         if un: print(f"  {self.name}: {len(un)} without power, e.g.", [self.e[k][:3] for k in un[:4]])
         cnt = defaultdict(int)

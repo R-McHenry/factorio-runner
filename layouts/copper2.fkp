@@ -1,0 +1,196 @@
+fkp 3 copper2
+inst b literal origin 0,0 rot 0
+w 0 copper b/73 b/178
+w 0 copper b/74 b/179
+w 0 copper b/75 b/180
+w 0 copper b/76 b/181
+w 0 copper b/77 b/182
+w 0 copper b/78 b/183
+w 0 copper b/140 b/141
+w 0 copper b/140 b/184
+w 0 copper b/141 b/142
+w 0 copper b/177 b/184
+e b/1 inserter -24,33 S
+e b/2 stone-furnace -23,32
+e b/3 inserter -24,30 S
+e b/4 inserter -22,33 S
+e b/5 stone-furnace -21,32
+e b/6 inserter -22,30 S
+e b/7 inserter -20,33 S
+e b/8 stone-furnace -19,32
+e b/9 inserter -20,30 S
+e b/10 inserter -18,33 S
+e b/11 stone-furnace -17,32
+e b/12 inserter -18,30 S
+e b/13 inserter -16,33 S
+e b/14 stone-furnace -15,32
+e b/15 inserter -16,30 S
+e b/16 inserter -14,33 S
+e b/17 stone-furnace -13,32
+e b/18 inserter -14,30 S
+e b/19 inserter -12,33 S
+e b/20 stone-furnace -11,32
+e b/21 inserter -12,30 S
+e b/22 inserter -10,33 S
+e b/23 stone-furnace -9,32
+e b/24 inserter -10,30 S
+e b/25 inserter -8,33 S
+e b/26 stone-furnace -7,32
+e b/27 inserter -8,30 S
+e b/28 inserter -6,33 S
+e b/29 stone-furnace -5,32
+e b/30 inserter -6,30 S
+e b/31 inserter -4,33 S
+e b/32 stone-furnace -3,32
+e b/33 inserter -4,30 S
+e b/34 inserter -2,33 S
+e b/35 stone-furnace -1,32
+e b/36 inserter -2,30 S
+e b/37 inserter 0,33 S
+e b/38 stone-furnace 1,32
+e b/39 inserter 0,30 S
+e b/40 inserter 2,33 S
+e b/41 stone-furnace 3,32
+e b/42 inserter 2,30 S
+e b/43 inserter 4,33 S
+e b/44 stone-furnace 5,32
+e b/45 inserter 4,30 S
+e b/46 inserter 6,33 S
+e b/47 stone-furnace 7,32
+e b/48 inserter 6,30 S
+e b/49 inserter 8,33 S
+e b/50 stone-furnace 9,32
+e b/51 inserter 8,30 S
+e b/52 inserter 10,33 S
+e b/53 stone-furnace 11,32
+e b/54 inserter 10,30 S
+e b/55 inserter 12,33 S
+e b/56 stone-furnace 13,32
+e b/57 inserter 12,30 S
+e b/58 inserter 14,33 S
+e b/59 stone-furnace 15,32
+e b/60 inserter 14,30 S
+e b/61 inserter 16,33 S
+e b/62 stone-furnace 17,32
+e b/63 inserter 16,30 S
+e b/64 inserter 18,33 S
+e b/65 stone-furnace 19,32
+e b/66 inserter 18,30 S
+e b/67 inserter 20,33 S
+e b/68 stone-furnace 21,32
+e b/69 inserter 20,30 S
+e b/70 inserter 22,33 S
+e b/71 stone-furnace 23,32
+e b/72 inserter 22,30 S
+e b/73 medium-electric-pole -21,30
+e b/74 medium-electric-pole -13,30
+e b/75 medium-electric-pole -5,30
+e b/76 medium-electric-pole 3,30
+e b/77 medium-electric-pole 11,30
+e b/78 medium-electric-pole 19,30
+e b/79 transport-belt -25,34 E
+e b/80 transport-belt -24,34 E
+e b/81 transport-belt -23,34 E
+e b/82 transport-belt -22,34 E
+e b/83 transport-belt -21,34 E
+e b/84 transport-belt -20,34 E
+e b/85 transport-belt -19,34 E
+e b/86 transport-belt -18,34 E
+e b/87 transport-belt -17,34 E
+e b/88 transport-belt -16,34 E
+e b/89 transport-belt -15,34 E
+e b/90 transport-belt -14,34 E
+e b/91 transport-belt -13,34 E
+e b/92 transport-belt -12,34 E
+e b/93 transport-belt -11,34 E
+e b/94 transport-belt -10,34 E
+e b/95 transport-belt -9,34 E
+e b/96 transport-belt -8,34 E
+e b/97 transport-belt -7,34 E
+e b/98 transport-belt -6,34 E
+e b/99 transport-belt -5,34 E
+e b/100 transport-belt -4,34 E
+e b/101 transport-belt -3,34 E
+e b/102 transport-belt -2,34 E
+e b/103 transport-belt -1,34 E
+e b/104 transport-belt 0,34 E
+e b/105 transport-belt 1,34 E
+e b/106 transport-belt 2,34 E
+e b/107 transport-belt 3,34 E
+e b/108 transport-belt 4,34 E
+e b/109 transport-belt 5,34 E
+e b/110 transport-belt 6,34 E
+e b/111 transport-belt 7,34 E
+e b/112 transport-belt 8,34 E
+e b/113 transport-belt 9,34 E
+e b/114 transport-belt 10,34 E
+e b/115 transport-belt 11,34 E
+e b/116 transport-belt 12,34 E
+e b/117 transport-belt 13,34 E
+e b/118 transport-belt 14,34 E
+e b/119 transport-belt 15,34 E
+e b/120 transport-belt 16,34 E
+e b/121 transport-belt 17,34 E
+e b/122 transport-belt 18,34 E
+e b/123 transport-belt 19,34 E
+e b/124 transport-belt 20,34 E
+e b/125 transport-belt 21,34 E
+e b/126 transport-belt 22,34 E
+e b/127 transport-belt 23,34 E
+e b/128 electric-mining-drill -57,30 S
+e b/129 electric-mining-drill -57,34
+e b/130 electric-mining-drill -54,30 S
+e b/131 electric-mining-drill -54,34
+e b/132 electric-mining-drill -50,30 S
+e b/133 electric-mining-drill -50,34
+e b/134 electric-mining-drill -47,30 S
+e b/135 electric-mining-drill -47,34
+e b/136 electric-mining-drill -43,30 S
+e b/137 electric-mining-drill -43,34
+e b/138 electric-mining-drill -40,30 S
+e b/139 electric-mining-drill -40,34
+e b/140 medium-electric-pole -52,31
+e b/141 medium-electric-pole -45,31
+e b/142 medium-electric-pole -38,31
+e b/143 transport-belt -58,32 E
+e b/144 transport-belt -57,32 E
+e b/145 transport-belt -56,32 E
+e b/146 transport-belt -55,32 E
+e b/147 transport-belt -54,32 E
+e b/148 transport-belt -53,32 E
+e b/149 transport-belt -52,32 E
+e b/150 transport-belt -51,32 E
+e b/151 transport-belt -50,32 E
+e b/152 transport-belt -49,32 E
+e b/153 transport-belt -48,32 E
+e b/154 transport-belt -47,32 E
+e b/155 transport-belt -46,32 E
+e b/156 transport-belt -45,32 E
+e b/157 transport-belt -44,32 E
+e b/158 transport-belt -43,32 E
+e b/159 transport-belt -42,32 E
+e b/160 transport-belt -41,32 E
+e b/161 transport-belt -40,32 E
+e b/162 transport-belt -39,32 E
+e b/163 transport-belt -38,32 E
+e b/164 transport-belt -37,32 E
+e b/165 transport-belt -36,32 E
+e b/166 transport-belt -35,32 E
+e b/167 transport-belt -34,32 E
+e b/168 transport-belt -33,32 E
+e b/169 transport-belt -32,32 E
+e b/170 transport-belt -31,32 E
+e b/171 transport-belt -30,32 E
+e b/172 transport-belt -29,32 E
+e b/173 underground-belt -28,32 E ug=in
+e b/174 underground-belt -26,32 E ug=out
+e b/175 transport-belt -25,32 S
+e b/176 transport-belt -25,33 S
+e b/177 small-electric-pole -59,34
+e b/178 medium-electric-pole -21,28
+e b/179 medium-electric-pole -13,28
+e b/180 medium-electric-pole -5,28
+e b/181 medium-electric-pole 3,28
+e b/182 medium-electric-pole 11,28
+e b/183 medium-electric-pole 19,28
+e b/184 medium-electric-pole -58,27

@@ -1,0 +1,214 @@
+fkp 3 labs
+inst b literal origin 0,0 rot 0
+w 0 copper b/118 b/119
+w 0 copper b/118 b/129
+w 0 copper b/118 b/191
+w 0 copper b/119 b/120
+w 0 copper b/120 b/131
+w 0 copper b/129 b/130
+w 0 copper b/129 b/140
+w 0 copper b/131 b/142
+w 0 copper b/140 b/141
+w 0 copper b/140 b/151
+w 0 copper b/142 b/153
+w 0 copper b/151 b/152
+w 0 copper b/151 b/162
+w 0 copper b/153 b/164
+w 0 copper b/162 b/163
+w 0 copper b/162 b/173
+w 0 copper b/164 b/175
+w 0 copper b/173 b/174
+w 0 copper b/173 b/184
+w 0 copper b/175 b/186
+w 0 copper b/184 b/185
+e b/1 transport-belt 159,64 S
+e b/2 transport-belt 159,65 S
+e b/3 transport-belt 159,66 W
+e b/4 transport-belt 158,66 W
+e b/5 transport-belt 157,66 W
+e b/6 transport-belt 156,66 W
+e b/7 transport-belt 155,66 W
+e b/8 transport-belt 154,66 W
+e b/9 transport-belt 153,66 W
+e b/10 transport-belt 152,66 W
+e b/11 transport-belt 151,66 W
+e b/12 transport-belt 150,66 W
+e b/13 transport-belt 149,66 W
+e b/14 transport-belt 148,66 W
+e b/15 transport-belt 147,66 W
+e b/16 transport-belt 146,66 W
+e b/17 transport-belt 145,66 W
+e b/18 transport-belt 144,66 W
+e b/19 transport-belt 143,66 W
+e b/20 transport-belt 142,66 W
+e b/21 transport-belt 141,66 W
+e b/22 transport-belt 140,66 W
+e b/23 transport-belt 139,66 W
+e b/24 transport-belt 138,66 W
+e b/25 transport-belt 137,66 W
+e b/26 transport-belt 136,66 W
+e b/27 transport-belt 135,66 W
+e b/28 transport-belt 134,66 W
+e b/29 transport-belt 133,66 W
+e b/30 transport-belt 132,66 W
+e b/31 transport-belt 131,66 W
+e b/32 transport-belt 130,66 W
+e b/33 transport-belt 129,66 W
+e b/34 transport-belt 128,66 W
+e b/35 transport-belt 127,66 W
+e b/36 transport-belt 126,66 W
+e b/37 transport-belt 125,66 W
+e b/38 transport-belt 124,66 W
+e b/39 transport-belt 123,66 W
+e b/40 transport-belt 122,66 W
+e b/41 transport-belt 121,66 W
+e b/42 transport-belt 120,66 W
+e b/43 transport-belt 119,66 W
+e b/44 transport-belt 118,66 W
+e b/45 transport-belt 117,66 W
+e b/46 transport-belt 116,66 W
+e b/47 transport-belt 115,66 W
+e b/48 transport-belt 114,66 W
+e b/49 transport-belt 113,66 W
+e b/50 transport-belt 160,64 S
+e b/51 transport-belt 160,65 S
+e b/52 transport-belt 160,66 S
+e b/53 transport-belt 160,67 S
+e b/54 transport-belt 160,68 S
+e b/55 transport-belt 160,69 S
+e b/56 transport-belt 160,70 S
+e b/57 transport-belt 160,71 S
+e b/58 transport-belt 160,72 S
+e b/59 transport-belt 160,73 S
+e b/60 transport-belt 160,74 S
+e b/61 transport-belt 160,75 S
+e b/62 transport-belt 160,76 S
+e b/63 transport-belt 160,77 S
+e b/64 transport-belt 160,78 S
+e b/65 transport-belt 160,79 S
+e b/66 transport-belt 160,80 W
+e b/67 transport-belt 159,80 W
+e b/68 transport-belt 158,80 W
+e b/69 transport-belt 157,80 W
+e b/70 transport-belt 156,80 W
+e b/71 transport-belt 155,80 W
+e b/72 transport-belt 154,80 W
+e b/73 transport-belt 153,80 W
+e b/74 transport-belt 152,80 W
+e b/75 transport-belt 151,80 W
+e b/76 transport-belt 150,80 W
+e b/77 transport-belt 149,80 W
+e b/78 transport-belt 148,80 W
+e b/79 transport-belt 147,80 W
+e b/80 transport-belt 146,80 W
+e b/81 transport-belt 145,80 W
+e b/82 transport-belt 144,80 W
+e b/83 transport-belt 143,80 W
+e b/84 transport-belt 142,80 W
+e b/85 transport-belt 141,80 W
+e b/86 transport-belt 140,80 W
+e b/87 transport-belt 139,80 W
+e b/88 transport-belt 138,80 W
+e b/89 transport-belt 137,80 W
+e b/90 transport-belt 136,80 W
+e b/91 transport-belt 135,80 W
+e b/92 transport-belt 134,80 W
+e b/93 transport-belt 133,80 W
+e b/94 transport-belt 132,80 W
+e b/95 transport-belt 131,80 W
+e b/96 transport-belt 130,80 W
+e b/97 transport-belt 129,80 W
+e b/98 transport-belt 128,80 W
+e b/99 transport-belt 127,80 W
+e b/100 transport-belt 126,80 W
+e b/101 transport-belt 125,80 W
+e b/102 transport-belt 124,80 W
+e b/103 transport-belt 123,80 W
+e b/104 transport-belt 122,80 W
+e b/105 transport-belt 121,80 W
+e b/106 transport-belt 120,80 W
+e b/107 transport-belt 119,80 W
+e b/108 transport-belt 118,80 W
+e b/109 transport-belt 117,80 W
+e b/110 transport-belt 116,80 W
+e b/111 transport-belt 115,80 W
+e b/112 transport-belt 114,80 W
+e b/113 transport-belt 113,80 W
+e b/114 lab 115,70
+e b/115 long-handed-inserter 116,68
+e b/116 lab 115,76
+e b/117 long-handed-inserter 116,78 S
+e b/118 small-electric-pole 117,68
+e b/119 small-electric-pole 117,72
+e b/120 small-electric-pole 117,78
+e b/121 lab 118,70
+e b/122 long-handed-inserter 119,68
+e b/123 lab 118,76
+e b/124 long-handed-inserter 119,78 S
+e b/125 lab 121,70
+e b/126 long-handed-inserter 122,68
+e b/127 lab 121,76
+e b/128 long-handed-inserter 122,78 S
+e b/129 small-electric-pole 123,68
+e b/130 small-electric-pole 123,72
+e b/131 small-electric-pole 123,78
+e b/132 lab 124,70
+e b/133 long-handed-inserter 125,68
+e b/134 lab 124,76
+e b/135 long-handed-inserter 125,78 S
+e b/136 lab 127,70
+e b/137 long-handed-inserter 128,68
+e b/138 lab 127,76
+e b/139 long-handed-inserter 128,78 S
+e b/140 small-electric-pole 129,68
+e b/141 small-electric-pole 129,72
+e b/142 small-electric-pole 129,78
+e b/143 lab 130,70
+e b/144 long-handed-inserter 131,68
+e b/145 lab 130,76
+e b/146 long-handed-inserter 131,78 S
+e b/147 lab 133,70
+e b/148 long-handed-inserter 134,68
+e b/149 lab 133,76
+e b/150 long-handed-inserter 134,78 S
+e b/151 small-electric-pole 135,68
+e b/152 small-electric-pole 135,72
+e b/153 small-electric-pole 135,78
+e b/154 lab 136,70
+e b/155 long-handed-inserter 137,68
+e b/156 lab 136,76
+e b/157 long-handed-inserter 137,78 S
+e b/158 lab 139,70
+e b/159 long-handed-inserter 140,68
+e b/160 lab 139,76
+e b/161 long-handed-inserter 140,78 S
+e b/162 small-electric-pole 141,68
+e b/163 small-electric-pole 141,72
+e b/164 small-electric-pole 141,78
+e b/165 lab 142,70
+e b/166 long-handed-inserter 143,68
+e b/167 lab 142,76
+e b/168 long-handed-inserter 143,78 S
+e b/169 lab 145,70
+e b/170 long-handed-inserter 146,68
+e b/171 lab 145,76
+e b/172 long-handed-inserter 146,78 S
+e b/173 small-electric-pole 147,68
+e b/174 small-electric-pole 147,72
+e b/175 small-electric-pole 147,78
+e b/176 lab 148,70
+e b/177 long-handed-inserter 149,68
+e b/178 lab 148,76
+e b/179 long-handed-inserter 149,78 S
+e b/180 lab 151,70
+e b/181 long-handed-inserter 152,68
+e b/182 lab 151,76
+e b/183 long-handed-inserter 152,78 S
+e b/184 small-electric-pole 153,68
+e b/185 small-electric-pole 153,72
+e b/186 small-electric-pole 153,78
+e b/187 lab 154,70
+e b/188 long-handed-inserter 155,68
+e b/189 lab 154,76
+e b/190 long-handed-inserter 155,78 S
+e b/191 small-electric-pole 118,61

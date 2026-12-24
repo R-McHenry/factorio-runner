@@ -1,5 +1,6 @@
 # from the kit to the first iron and copper arrays. Three assemblers move from bench to bench.
 from start
+game --file ../../fk/library/spider.lua go 30,-50
 paste ../layouts/hubs.fkp @0,0 ghosts
 [ paste ../layouts/plantpoles.fkp @0,0 ghosts
   heat: paste ../layouts/plant.fkp @0,0 ghosts
@@ -34,7 +35,8 @@ paste ../layouts/hubs.fkp @0,0 ghosts
   decon 28,1,30,3
   paste ../layouts/m_labmake.fkp @0,0 ghosts
   when made lab >= 1
-  decon 25,-15,27,-13
+  decon 25,-15,27,-12
+  at +15s
   paste ../layouts/m_lab.fkp @0,0 ghosts
   paste ../layouts/m_red.fkp @0,0 ghosts
   research automation electric-mining-drill
