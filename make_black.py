@@ -11,9 +11,10 @@ for p in (-22, -15, -8):
         if u < -5: K.drill(kei, u, "stone", 260); K.drill(keo, u, "stone", 260)
 for p in (41, 48, 55):
     for u in (p + 2, p + 5): K.drill(kwi, u, "coal", 620)
+K.guard(56, 20)
 # across to the core: hands counted by the core's own ring
 R.hand(-6, 74, "E", "fast-inserter", items=["coal"], limit=("coal", 80), tag="link"); R.hand(-6, 76, "E", "fast-inserter", items=["coal"], limit=("coal", 80), tag="link"); R.hand(-6, 77, "E", "fast-inserter", items=["stone"], limit=("stone", 25), tag="link")
 if __name__ == "__main__":
     from fk.api import read_terrain
     g = read_terrain(HERE + "/ground.txt"); L.wire_up(); [L.even(r) for r in (R, K)]; L.powered(); L.check(g.blocking())
-    print(dict(L.write("black")))
+    print(dict(L.write("black", lambda k, e: ".guard/" not in k)))

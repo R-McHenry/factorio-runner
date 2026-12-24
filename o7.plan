@@ -1,0 +1,17 @@
+# O7: the guards, and oil
+from o6
+[ cut @-40,60 transport-belt @-43,61 medium-electric-pole red      # the tile that counts a whole ring now speaks to its guard only
+  cut @54,20 transport-belt @57,20 medium-electric-pole red
+  cut @-57,21 transport-belt @-60,21 medium-electric-pole red
+  cut @-57,21 transport-belt @-54,21 medium-electric-pole red
+  decon -32,58,-30,60
+  at +20s
+  paste out/base.fkp @0,0 ghosts
+  at +20m
+  save o7
+  stop
+]
+research circuit-network
+on keep repeat 1m when alert no-research do research circuit-network oil-processing sulfur-processing plastics advanced-circuit chemical-science-pack
+on keep2 repeat 1m when alert no-research do research research-speed-1 gun-turret military-science-pack physical-projectile-damage-1 weapon-shooting-speed-1
+end +40m

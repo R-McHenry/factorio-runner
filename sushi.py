@@ -16,7 +16,7 @@ D = {(0, -1): "N", (1, 0): "E", (0, 1): "S", (-1, 0): "W"}
 SIZE = {}
 for n in "assembling-machine-1 assembling-machine-2 assembling-machine-3 lab electric-mining-drill chemical-plant electric-furnace solar-panel storage-tank beacon pumpjack centrifuge".split(): SIZE[n] = (3, 3)
 SIZE.update({"stone-furnace": (2, 2), "steel-furnace": (2, 2), "roboport": (4, 4), "burner-mining-drill": (2, 2), "gun-turret": (2, 2),
-             "accumulator": (2, 2), "laser-turret": (2, 2), "substation": (2, 2), "big-electric-pole": (2, 2), "oil-refinery": (5, 5), "rocket-silo": (9, 9), "radar": (3, 3)})
+             "accumulator": (2, 2), "laser-turret": (2, 2), "substation": (2, 2), "big-electric-pole": (2, 2), "oil-refinery": (5, 5), "rocket-silo": (9, 9), "radar": (3, 3), "decider-combinator": (1, 2), "arithmetic-combinator": (1, 2)})
 REACH = {"small-electric-pole": 7.5, "medium-electric-pole": 9, "big-electric-pole": 32, "substation": 18}
 SUPPLY = {"small-electric-pole": 2, "medium-electric-pole": 3, "big-electric-pole": 2, "substation": 9}
 
@@ -92,7 +92,7 @@ class Lay:
             mine = [k for k in ks if s.poles[k] == r]; i = span(mine, "red", False)
             if len(i) > 1: print("  COUNT ISLANDS of", r, [v[0] for v in i])
             for k, e in s.e.items():
-                if e["ring"] == r and e["wired"] and "belt" in e["name"]:
+                if e["ring"] == r and e["wired"] and "belt" not in e["name"]:
                     m = mid(e["name"], e["x"], e["y"], e["d"]); b = min(mine, key=lambda p: math.dist(P[p], m))
                     if math.dist(P[b], m) > 9: print("  TOO FAR for the count:", k)
                     s.w.append(f"w 0 red {b} {k}")
@@ -120,11 +120,15 @@ class Lay:
             if tile(i): i = i - 1 if seg(i - 1) == seg(i) else i + 1
             cc = dict(e["a"]["circuit_condition"]); item = cc["first_signal"]["name"]; cc["constant"] = max(1, round(cc["constant"] * K / n)); dens[item] = max(dens[item], cc["constant"])
             e["a"]["circuit_condition"] = cc; used.add(seg(i)); s.w.append(f"w 0 green {k} {key[i]}")
+        if getattr(ring, "dec", None):
+            s.e[ring.con]["a"]["sections"] = {"sections": [{"index": 1, "filters": [dict(f, type="item", count=-ring.limits[f["name"]]) for f in filt(sorted(ring.limits))]}]}
+            rd = next(k for k in key if s.e[k]["wired"]); P = {k: mid(s.e[k]["name"], s.e[k]["x"], s.e[k]["y"]) for k, r in s.poles.items() if r == ring.name}; m = (s.e[ring.dec]["x"], s.e[ring.dec]["y"])
+            s.w += [f"w 0 red {rd} {ring.dec}#in", f"w 0 red {ring.con} {ring.dec}#in", f"w 0 red {ring.dec}#out {min(P, key=lambda k: math.dist(P[k], m))}"]
         for g in used:
             mine = [i for i in range(n) if seg(i) == g and not tile(i)]
             for i in mine: s.e[key[i]]["a"].update(circuit_read_hand_contents=True, circuit_contents_read_mode=1)
             for i, j in zip(mine, mine[1:]): s.w.append(f"w 0 green {key[i]} {key[j]}")
-        print(f"  ring {ring.name}: {n} belts; a stretch of {K} holds {8 * K}, asked {sum(dens.values())}: {dict(dens)}")
+        print(f"  ring {ring.name}: {n} belts; a stretch of {K} holds {8 * K}, asked {sum(dens.values())}: {dict(dens)}; limits {sum(ring.limits.values())} of {8 * n}")
     def powered(s):
         cov = set()
         for k in s.poles:
@@ -140,7 +144,7 @@ class Lay:
         if hit: print("  ON BLOCKED GROUND", hit[:10])
     def write(s, name, pick=lambda k, e: True):
         keep = {k for k, e in s.e.items() if pick(k, e)}; L = ["fkp 3 " + name]
-        L += [w for w in s.w if w.split()[3].split("#")[0] in keep and w.split()[4].split("#")[0] in keep]
+        L += [w.replace("#", ".") for w in s.w if w.split()[3].split("#")[0] in keep and w.split()[4].split("#")[0] in keep]
         for k in sorted(keep):
             e = s.e[k]; a = "".join(f" {n}={v if isinstance(v, (int, str)) and not isinstance(v, bool) else (str(v).lower() if isinstance(v, bool) else chr(39) + js(v) + chr(39))}" for n, v in e["a"].items())
             a += " " + e["raw"] if e.get("raw") else ""
@@ -201,5 +205,11 @@ class Ring:
         """A burner drill on cells u..u+1, v=1..2, dropping on the belt."""
         out, inn = s.dirs(side); a, b = s.place(side, u, 1), s.place(side, u + 1, 2); x0, y0 = min(a[0], b[0]), min(a[1], b[1])
         return s.l.put("burner-mining-drill", *corner("burner-mining-drill", x0, y0, inn), inn, tag=f"{s.name}.{tag}")
+    def guard(s, x, y):
+        """What the whole ring holds beyond its limits, on the ring's red wire: a hand adds it to what its stretch holds, so nobody makes more of what is over.
+        A decider on x, y-1..y and a constant on x, y+1. `limits` is read when the wires are laid."""
+        s.dec = s.l.put("decider-combinator", x, y, tag=f"{s.name}.guard", ring=s.name, decider_conditions={"conditions": [{"first_signal": {"type": "virtual", "name": "signal-each"}, "comparator": ">", "constant": 0}],
+            "outputs": [{"signal": {"type": "virtual", "name": "signal-each"}, "copy_count_from_input": True}]})
+        s.con = s.l.put("constant-combinator", x, y + 1, tag=f"{s.name}.guard", ring=s.name)
     def report(s):
         print(f"  ring {s.name}: {s.n} belts hold {8 * s.n}; limits sum {sum(s.limits.values())}: {s.limits}")
