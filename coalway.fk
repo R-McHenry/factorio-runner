@@ -1,0 +1,9 @@
+# the way out of a pocket between the coal drills, by hand
+import Drill from "machines.fk"
+module Coalway box (46, 43) (59, 52) {
+  c = Literal<file="ents/coalway.ent"> @(0, 0)
+  d0 = Drill<item=coal> @(47, 45, rot 2)
+  d1 = Drill<item=coal> @(47, 49)
+  port z: out coal @(59, 52, e)
+  net t: d0.out, d1.out -> z
+}

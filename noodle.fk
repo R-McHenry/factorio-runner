@@ -12,6 +12,7 @@ import GunTurret from "defence.fk"
 import Silo, Pad from "lib.fk"
 import East1, East2 from "east.fk"
 import North from "north.fk"
+import Coalway from "coalway.fk"
 
 # --- day 1: the kit
 plant = StarterPlant @(-12, -14)
@@ -278,8 +279,6 @@ cu_r1_0 = Drill<item=copper-ore> @(-57, 28, rot 2)
 cu_r1_1 = Drill<item=copper-ore> @(-57, 32)
 cu_r2_0 = Drill<item=copper-ore> @(-35, 36, rot 2)
 cu_r2_1 = Drill<item=copper-ore> @(-35, 40)
-co_s0_0 = Drill<item=coal> @(47, 45, rot 2)
-co_s0_1 = Drill<item=coal> @(47, 49)
 co_t0_0 = Drill<item=coal> @(42, 62, rot 1)
 co_t0_1 = Drill<item=coal> @(46, 62, rot 3)
 lds1 = Assembler<entity=assembling-machine-2, recipe=low-density-structure> @(57, -23)
@@ -388,6 +387,7 @@ rfu6 = FluidMaker<recipe=rocket-fuel, entity=assembling-machine-2> @(22, -93)
 
 
 # --- day 15: the sixth iron row and the second steel row are dead, their coal goes east; the opening's iron strand hangs on the west's from now on
+coalway = Coalway @(0, 0)
 
 # the long nets
 net water: pump.out -> plant.water
@@ -479,7 +479,7 @@ net cable11: cab11_1.take, cab11_2.take, cab11_3.take -> ec11_1.feed, ec11_2.fee
 net circuit11: ec11_1.take, ec11_2.take -> pu3.feed rate=1.1/s, pu4.feed rate=1.1/s
 net feore14: east1.z -> fs9[0].ore_in, fs10[0].ore_in
 net feore15: east2.z -> fs11[0].ore_in
-net coal12: co_s0_0.out, co_s0_1.out -> fs9[0].fuel_in, fs10[0].fuel_in, fs11[0].fuel_in, steel3[0].fuel_in
+net coal12: coalway.z -> fs9[0].fuel_in, fs10[0].fuel_in, fs11[0].fuel_in, steel3[0].fuel_in
 net feplate13: fs11[-1].p_out -> steel3[0].ore_in
 net cuore13: north.z -> cs5[0].ore_in, cs6[0].ore_in
 net solid2: solid2.take -> rfu3.feed, rfu4.feed, rfu5.feed, rfu6.feed
