@@ -1,11 +1,12 @@
--- a rocket loaded by hand: platform=P x=X y=Y ITEM=N ...   Called every minute.
+-- a rocket loaded by hand: [on=PLANET] platform=P x=X y=Y ITEM=N ...   Called every minute.
 -- The silo's own loading sends full tonnes of one item only. This asks the robots (an item request on the standing rocket's hold) for a mixed load of
 -- what the hub of P still lacks, once the stock can fill the tonne or holds all that is missing, and launches when they have brought it.
+if ARGS.kv.leg and (storage.leg or 1)~=tonumber(ARGS.kv.leg) then return end
 local kv,p=ARGS.kv,nil for _,q in pairs(game.forces.player.platforms) do if q.name==kv.platform then p=q end end
-if not (p and p.hub and p.space_location and p.space_location.name=="nauvis") then return end
+if not (p and p.hub and p.space_location and p.space_location.name==(kv.on or "nauvis")) then return end
 -- a timetable of one stop is home alone (unload.lua sets it when the hold is empty): that trip is over and nothing more is loaded for it
-if not p.schedule or #p.schedule.records<2 then return end
-local x,y=tonumber(kv.x),tonumber(kv.y) local s=game.surfaces.nauvis
+if not kv.on and (not p.schedule or #p.schedule.records<2) then return end
+local x,y=tonumber(kv.x),tonumber(kv.y) local s=game.surfaces[kv.on or "nauvis"]
 local silo=s.find_entities_filtered{position={x,y},radius=1,type="rocket-silo"}[1] if not silo then return end
 local inv=silo.get_inventory(defines.inventory.rocket_silo_attached_cargo_unit) if not inv then rcon.print("no rocket stands, parts "..silo.rocket_parts) return end
 local asked for _,c in pairs(s.find_entities_filtered{type="item-request-proxy",position=silo.position}) do if c.proxy_target==silo then asked=c end end
@@ -13,7 +14,7 @@ local held=inv.get_contents()
 if asked then rcon.print("robots bring") return end
 if #held>0 then local ok=silo.launch_rocket{type=defines.cargo_destination.station,station=p.hub} local o={} for _,v in pairs(held) do o[#o+1]=v.name.."="..v.count end rcon.print((ok and "up: " or "not ready: ")..table.concat(o," ")) return end
 local hub,net=p.hub.get_inventory(defines.inventory.hub_main),s.find_logistic_network_by_position(silo.position,"player") if not net then rcon.print("no network") return end
-local miss={} for k,n in pairs(kv) do k=k:gsub('"',"") if prototypes.item[k] and tonumber(n) then local m=tonumber(n)-hub.get_item_count(k) if m>0 then miss[#miss+1]={k,m,prototypes.item[k].weight} end end end
+local miss={} for k,n in pairs(kv) do k=k:gsub('"',"") if prototypes.item[k] and tonumber(n) and k~="on" and k~="leg" then local m=tonumber(n)-hub.get_item_count(k) if m>0 then miss[#miss+1]={k,m,prototypes.item[k].weight} end end end
 if #miss==0 then rcon.print("all aboard") return end
 table.sort(miss,function(a,b) if a[2]*a[3]==b[2]*b[3] then return a[1]<b[1] end return a[2]*a[3]>b[2]*b[3] end)
 local kg,slots,plans,all,o=1e6,#inv,{},true,{} local lacks={}
