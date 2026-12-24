@@ -20,6 +20,9 @@
 | s5 | 3h31m | jellynut farm (270,-103), yumako farm (147,120), copper bacteria |
 | s6 | 4h24m | iron about 3 to 4 ore/s, yumako by belt, rocket fuel in the furnaces, 35 techs |
 | s7 | 6h03m | stone mine, plastic, sulfur, advanced circuits, blue packs, 40 techs |
+| s8 | 13h25m | rocket silo researched; second circuit bench, steel, assembler 2s |
+
+Stage 9 was then played several times from s8 (see below); the save it ends with is named here when it exists.
 
 Two raids with the spider on the western nests lost the spider both times; no raid since. Breeding is
 off, so the count of biochambers is fixed.
@@ -33,6 +36,23 @@ off, so the count of biochambers is fixed.
 - Furnaces fed steel and copper by turns keep one to four iron plates and stop; steel has its own now.
 - Rocket fuel from jelly is the furnace fuel that keeps up; one hand of spoilage feeds only two furnaces.
 
+- Every fruit must be pressed. A plain press gives 1 seed for 50 fruit, exactly what one tree needs; when iron and
+  lubricant stood full, fruit rotted unpressed and the farm died within four hours, and the whole base with it.
+  `burn` presses what nobody wants and burns the jelly in a heating tower; a second tower burns the ring's rejects.
+- 50 robots with one item each were the ceiling: copper ore flown 50 tiles, then plates flown back. `smelt` melts it
+  on a belt beside the chambers: copper went from 3,800 to 5,150 plates an hour and robots from 0 to 37 free.
+- Requester chests are a fixed number (the kit's; the recipe needs logistic-system). Taking the green and blue benches'
+  chests also stopped the cable and pipe makers that shared them, and with those all circuits and engines.
+- The last tile of a belt must lie before the last hand that empties it, or one ore there blocks the rot behind it.
+
+## Shown on the bench only (goods or technologies given free; `lua/*_bench.lua`)
+- Stage 9 (silo and its workshops) from s7, silo built.
+- Stage 10: `p1.plan` with `supply.lua` (one script every half minute: orders broken floor, counts what the platform lacks,
+  has robots load the ready rocket, launches it). 12 rockets, 823 space science packs in 90 minutes, no machine lost;
+  hub had to hold over 200 iron plates for magazines throughout. `p2.plan`: a landing pad asking for 520 packs got them.
+- What had failed before: guns after science, one ordinary hand on the magazine maker, floor in front of the collectors,
+  a chunk-filter inside a pasted collector, two or three solar panels.
+
 ## Next
-Stage 8 (second circuit bench, steel, assembler 2s) to the rocket-silo research; stage 9 (`conc`, `yard`,
-`lube`, `ee`, `silo`) is drawn, not yet played. Then platform, space science, logistic-system.
+Finish stage 9 for real, then `s10.plan`: goods, flights, pad, packs down, logistic-system. `H8`/`H9`/`H10` (hours) are
+read by `plans.py`; `H8=11 H9=9` were used.

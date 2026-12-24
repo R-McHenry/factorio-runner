@@ -227,6 +227,7 @@ l.belt((16, 84), (16, 110), over=True); l.put(FI, 16, 111, "N", **filt("spoilage
 l.put(FI, 33, 112, "W"); l.put(SC, 34, 112, **ask(copper_plate=1))
 for q in range(98, 111, 2): l.put("stone-furnace", 19, q); l.put(IN, 17, q, "W", **filt("copper-ore")); l.put(IN, 20, q, "W", **when("copper-plate", "<", 3000))
 l.poles(); l.save()
+l = Lay("cabrq"); l.put(RQ, 60, 105, over=True, **ask(copper_plate=200)); l.save()      # the cable machine at 57,105 lives on this chest; advanced circuits stop without it
 l = Lay("found")      # platform foundations: plates to cable to foundations, one requester for both
 l.put(RQ, 50, 49, **ask(copper_plate=100, steel_plate=100)); l.put(IN, 50, 48, "S", **filt("copper-plate")); l.put(A2, 49, 46, recipe="copper-cable"); l.put(FI, 51, 46, "W"); l.put(A2, 53, 46, recipe="space-platform-foundation")
 l.put(IN, 51, 49, "W", **filt("steel-plate")); l.put(IC, 52, 49); l.put(IN, 52, 48, "S"); l.put(IN, 55, 46, "W", **when("space-platform-foundation", "<", 300)); l.put(SC, 56, 46, **ask(space_platform_foundation=1)); l.poles(); l.save()
