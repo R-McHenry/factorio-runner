@@ -3,19 +3,27 @@ from north
 on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
 on keep repeat 20s when alert no-research do research logistics logistic-science-pack steel-processing
 [ decon -7,20,-5,25
+  decon -7,27,-5,32
+  decon -7,13,-5,18
+  decon -12,11,-7,13
+  paste out/a_gear.fkp @0,0 ghosts
   request @-6,26 requester-chest iron-plate=40 iron-gear-wheel=40 electronic-circuit=30 copper-plate=10 transport-belt=4 wood=10 copper-cable=10 stone=20
   paste out/a_kiln2.fkp @0,0 ghosts
   paste out/a_hands.fkp @0,0 ghosts
   paste out/smelt_i0.fkp @0,0 ghosts
   paste out/feed_i0.fkp @0,0 ghosts
-  when made iron-ore >= 11000 and have transport-belt >= 330
+  when have transport-belt >= 330 and made inserter >= 40
   paste out/line_copper.fkp @0,0 ghosts
+  decon -5,11,0,13
+  paste out/a_belts.fkp @0,0 ghosts
   when have transport-belt >= 160 and ghosts <= 60
   paste out/feed_c0.fkp @0,0 ghosts
+  paste out/port4.fkp @0,0 ghosts
   when have transport-belt >= 130 and ghosts <= 60
-  paste out/smelt_c0.fkp @0,0 ghosts
+  paste out/smelt_c0a.fkp @0,0 ghosts
   when ghosts <= 0
   at +1m
   save metal
+  paste out/smelt_c0b.fkp @0,0 ghosts
 ]
 end +40m

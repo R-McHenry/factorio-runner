@@ -73,6 +73,15 @@ class Lay:
         f = [{"index": i + 1, "name": n, "quality": "normal", "comparator": "=", "count": c} for i, (n, c) in enumerate(items.items())]
         return self.put(kind, x, y, request_filters={"sections": [{"index": 1, "filters": f}]})
     def wire(self, a, b, colour="red"): self.w.append((colour, a, b))
+    def part(self, name, pick):
+        """a drawing of the pieces for which pick(name, x, y) holds (x, y: the origin cell), with the wires among them"""
+        P = Lay(name); P.n = self.n
+        for k, e in self.e.items():
+            if pick(e[0], e[1], e[2]):
+                P.e[k] = e
+                for c in e[5]: P.at[c] = k
+        P.w = [w for w in self.w if w[1] in P.e and w[2] in P.e]
+        return P
     def wire_poles(self, stand=()):
         """copper wires that make one net of the drawing's poles and the standing ones `stand` ([(kind, x, y)]), shortest first"""
         for n, x, y in stand:

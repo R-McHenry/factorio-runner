@@ -24,6 +24,6 @@ def smelter(name, c, mirror=None, n=12, coal_from="N"):
             L.ins(f(x), c + s, "S" if s < 0 else "N"); L.ins(f(x), c + 4 * s, "S" if s < 0 else "N")
     for s in (-1, 1):
         belt((XH - 3, c + 5 * s), (-36, c + 5 * s), (-36, c + s))
-        for i in range(0, 2 * n, 5):
-            for r in (s, 4 * s): L.put(SML, f(XH - 3 - i if i % 2 == 0 else XH - 3 - i), c + r) if (f(XH - 3 - i), c + r) not in L.at else L.put(SML, f(XH - 4 - i), c + r) if (f(XH - 4 - i), c + r) not in L.at else None
+        for j in range((n + 1) // 2):                                          # a small pole between each two hands of a row
+            for r in (s, 4 * s): L.put(SML, f(XH - 5 - 4 * j), c + r)
     return L, f, belt

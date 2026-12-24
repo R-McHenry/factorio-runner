@@ -30,9 +30,12 @@ if __name__ == "__main__":
     x = -44
     while x > -389: L.put(SML, x, y - 1); x = step_w(x)
     L.put(SML, -390, y - 1)
-    L.put(SML, -104, -32); L.put(SML, -103, -39)
+    L.put(SML, -104, -32); L.put(SML, -102, -39)
     L.wire_poles([(MED, -36, 5)]).save()
-    M.wire_poles([p for p in poles_of("line_copper") if p[2] == -39] ).save()
+    M.wire_poles([p for p in poles_of("line_copper") if p[2] == -39]).save()
+    late = lambda n, x, y: n in ('stone-furnace', 'inserter') and x > -96
+    M.part('smelt_c0a', lambda *e: not late(*e)).save(); M.part('smelt_c0b', late).save()
+    P = Lay('port4'); P.put('roboport', -90, -44); P.save(); print(M.at.keys() & P.at.keys())
     T = Lay("feed_c0"); T.put("splitter", MX - XO, c + 3, "N")
     T.put("splitter", XC - 1, -101, "S"); T.belt((XC - 1, -100), (MX - XC, -100), (MX - XC, c - 4)); T.put("splitter", MX - XC, c - 3, "S"); T.save()
     a = {n: cells_of(n, gone=("small-electric-pole",)) for n in ("line_iron", "line_north", "taps", "taps_coal", "port2", "port3", "mall_w", "smelt_i0", "smelt_c0", "line_copper", "feed_i0", "feed_c0")}
