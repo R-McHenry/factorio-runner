@@ -1,0 +1,2 @@
+-- takes away every ghost and every waiting item request (they are pasted and asked for anew later): the few builders left are wanted for one thing
+local s=game.surfaces.nauvis local n,m=0,0 for _,g in pairs(s.find_entities_filtered{name="entity-ghost"}) do g.destroy() n=n+1 end for _,g in pairs(s.find_entities_filtered{name="item-request-proxy"}) do g.destroy() m=m+1 end rcon.print(n.." ghosts "..m.." asks")

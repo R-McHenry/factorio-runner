@@ -1,0 +1,2 @@
+-- the furnaces' chests ask for solid fuel, a hundred, and coal, fifty
+local n=0 for _,p in pairs{{-29,60},{-34,39},{-25,50},{-48,42}} do local e=game.surfaces.nauvis.find_entities_filtered{name="requester-chest",position={p[1]+.5,p[2]+.5},radius=.5}[1] if e then local c=e.get_logistic_sections().sections[1] c.set_slot(2,{value={type="item",name="solid-fuel",quality="normal",comparator="="},min=100}) n=n+1 end end rcon.print(n.." chests")

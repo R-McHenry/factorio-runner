@@ -1,0 +1,25 @@
+fkp 3 fuel2
+cover power
+w 0 red w/chemical6366 w/chemical6506
+w 1 red w/chemical6506 w/inserter6507
+w 2 red w/chemical6506 w/chemical6508
+w 3 red w/chemical6508 w/inserter6509
+e w/chemical6366 chemical-plant 137,12 W recipe=solid-fuel-from-petroleum-gas circuit_enabled=true circuit_condition='{"comparator":">","constant":3000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/chemical6506 chemical-plant 137,8 W recipe=solid-fuel-from-petroleum-gas circuit_enabled=true circuit_condition='{"comparator":">","constant":3000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/chemical6508 chemical-plant 137,4 W recipe=solid-fuel-from-petroleum-gas circuit_enabled=true circuit_condition='{"comparator":">","constant":3000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/fast6514 fast-inserter 50,57 E connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":20,"first_signal":{"name":"solid-fuel","type":"item"}}'
+e w/inserter6507 inserter 139,8 W circuit_enabled=true circuit_condition='{"comparator":">","constant":3000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/inserter6509 inserter 139,4 W circuit_enabled=true circuit_condition='{"comparator":">","constant":3000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/inserter6510 inserter 141,9 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"solid-fuel","type":"item"}}'
+e w/inserter6512 inserter 141,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"solid-fuel","type":"item"}}'
+e w/passive6511 passive-provider-chest 142,9
+e w/passive6513 passive-provider-chest 142,11
+e w/pipe6498 pipe 135,10
+e w/pipe6499 pipe 135,9
+e w/pipe6500 pipe 135,8
+e w/pipe6501 pipe 135,7
+e w/pipe6502 pipe 135,6
+e w/pipe6503 pipe 135,5
+e w/pipe6504 pipe 135,4
+e w/pipe6505 pipe 135,3
+e w/requester6515 requester-chest 51,57 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
