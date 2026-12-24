@@ -88,7 +88,7 @@ on sh_f1o repeat 1m when time >= 11h do carry firearm-magazine 40 out @58,12 --n
 on sh_f20 repeat 1m when time >= 11h do carry iron-plate 100 in @62,12 --name assembling-machine-2
 on sh_f2o repeat 1m when time >= 11h do carry firearm-magazine 40 out @62,12 --name assembling-machine-2
 on sh_f30 repeat 1m when time >= 11h do carry iron-plate 100 in @62,9 --name assembling-machine-2
-on sh_f3o repeat 1m when time >= 11h do carry firearm-magazine 40 out @62,9 --name assembling-machine-2
+on sh_f3o repeat 1m when time >= 11h do carry iron-gear-wheel 50 out @62,9 --name assembling-machine-2
 on sh_pi0 repeat 3m when time >= 11h do carry copper-plate 45 in @58,16 --name assembling-machine-2
 on sh_pi1 repeat 3m when time >= 11h do carry steel-plate 25 in @58,16 --name assembling-machine-2
 on sh_pi2 repeat 3m when time >= 11h do carry firearm-magazine 45 in @58,16 --name assembling-machine-2
@@ -123,6 +123,7 @@ on lab14 repeat 5m when have military-science-pack >= 100 do carry military-scie
 on lab15 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @25,-21 --name lab
 [ w1: paste medium-electric-pole @60,14
   paste medium-electric-pole @60,7
+  paste medium-electric-pole @52,7
   paste assembling-machine-2 @58,12 N
   paste assembling-machine-2 @62,12 N
   paste assembling-machine-2 @58,16 N
@@ -139,7 +140,7 @@ on lab15 repeat 5m when have military-science-pack >= 100 do carry military-scie
   recipe @58,5 assembling-machine-2 grenade
   recipe @62,5 assembling-machine-2 stone-wall
   recipe @58,9 assembling-machine-2 military-science-pack
-  recipe @62,9 assembling-machine-2 firearm-magazine
+  recipe @62,9 assembling-machine-2 iron-gear-wheel
 ]
 game --file lua/queue.lua explosives space-platform-thruster planet-discovery-vulcanus logistic-system mining-productivity-2 landfill
 request @4,-80 cargo-landing-pad space-science-pack=2000
