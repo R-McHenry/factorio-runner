@@ -67,15 +67,15 @@ for i, x in enumerate((2, 11, 20)):
 PORTS = ((29, 75), (-2, 105))
 for x, y in PORTS: L.put("roboport", x, y, tag="yard.port")
 # what the ship drops lands beside the ring; three hands put on it what the first machines lack: what the ring should hold, less what it holds
-L.put("cargo-landing-pad", 28, 83, tag="yard.pad")
+L.put("cargo-landing-pad", 28, 82, tag="yard.pad")
 neg = L.put("arithmetic-combinator", 39, 91, tag="gold.guard", arithmetic_conditions={"first_signal": {"type": "virtual", "name": "signal-each"}, "second_constant": -1, "operation": "*", "output_signal": {"type": "virtual", "name": "signal-each"}})
 L.w += [f"w 0 green {neg}#out {L.at[35, 91]}", f"w 0 green {L.at[35, 91]} {L.at[28, 91]}"]
 SEED = ({"steel-plate": 40, "iron-gear-wheel": 30, "processing-unit": 8, "concrete": 30}, {"copper-cable": 24, "stone-brick": 8, "electronic-circuit": 20}, {"solid-fuel": 0, "holmium-ore": 0, "pipe": 20, "copper-plate": 10})
 for x, want in zip((25, 28, 30), SEED):
-    h = L.put("fast-inserter", x, 87, "N", tag="gold.seed", circuit_set_filters=True, use_filters=True)
-    k = L.put("constant-combinator", x + 1 if x < 30 else 32, 87, tag="gold.seed", sections={"sections": [{"index": 1, "filters": [dict(f, type="item", count=want[f["name"]]) for f in filt([i for i in want if want[i]])]}]})
+    h = L.put("long-handed-inserter", x, 86, "N", tag="gold.seed", circuit_set_filters=True, use_filters=True)
+    k = L.put("constant-combinator", x + 1 if x < 30 else 32, 86, tag="gold.seed", sections={"sections": [{"index": 1, "filters": [dict(f, type="item", count=want[f["name"]]) for f in filt([i for i in want if want[i]])]}]})
     L.w += [f"w 0 green {L.at[28, 91]} {h}", f"w 0 red {k} {h}"]
-G.pole(27, 87); G.pole(33, 87); L.line((20, 73), (26, 78), tag="yard.line"); L.line((20, 73), (22, 78), tag="yard.line"); L.line((22, 78), (16, 83), tag="yard.line"); L.line((-10, 101), (-5, 105), tag="yard.line")
+G.pole(27, 86); G.pole(33, 86); L.line((20, 73), (26, 77), tag="yard.line"); L.line((20, 73), (22, 78), tag="yard.line"); L.line((22, 78), (16, 83), tag="yard.line"); L.line((-10, 101), (-5, 105), tag="yard.line")
 for x, y in ((25, 77), (25, 75)): L.put("storage-chest", x, y, tag="yard.port")
 # the first power, before a rod stands
 for x, y in ((30, 62), (30, 68), (34, 62), (34, 68)): L.pole(x, y, tag="yard.sun")
@@ -90,7 +90,14 @@ for p in (15, 22):
     for x in (p - 2, p + 2):
         for y in (59, 62): L.put("solar-panel", x, y, tag="yard.sun")
 L.line((-5, 105), (-7, 113), tag="yard.sun"); L.line((22, 60), (30, 62), tag="yard.sun")
-L.line((34, 68), (33, 77), tag="yard.sun"); L.line((33, 77), (26, 78), tag="yard.sun")
+L.line((34, 68), (33, 77), tag="yard.sun"); L.line((33, 77), (26, 77), tag="yard.sun")
+# the first loop: sixteen belts beside the pad that carry steel, cable and brick to one rod maker. Lightning takes down whatever stands without rods,
+# and rods can be made nowhere else; so this loop, the pad, a port and the sun come first (fulgora_a, fulgora_b), the ring after them
+Z = Ring(L, "spark"); Z.run([(33, 79), (37, 79), (37, 83), (33, 83)], reader=(35, 83))
+Z.pole(38, 81); Z.pole(32, 83)
+for y, it, n in ((80, "steel-plate", 20), (81, "copper-cable", 30), (82, "stone-brick", 12)): Z.hand(32, y, "W", "fast-inserter", items=[it], limit=(it, n), tag="in")
+Z.hand(38, 80, "W", items=["steel-plate", "stone-brick"], tag="take"); Z.hand(38, 82, "W", items=["copper-cable"], tag="take")
+L.put("assembling-machine-2", 40, 81, tag="spark.maker", recipe="lightning-rod"); Z.hand(40, 83, "N", stock=("lightning-rod", 12), tag="out"); L.put("passive-provider-chest", 40, 84, tag="spark.out")
 def rods():
     """Lightning rods over all of it, each on a free cell that a pole feeds."""
     cov = {}
@@ -102,6 +109,7 @@ def rods():
     for x in range(-15, 46, 12):
         for y in range(64, 107, 10):
             c = [q for q in cov if q not in L.at and math.dist(q, (x, y)) < 9]
+            c = [q for q in c if q != (37, 60)]
             if c: L.put("lightning-rod", *min(c, key=lambda q: math.dist(q, (x, y))), tag="yard.rod"); n += 1
     return n
 if __name__ == "__main__":
@@ -114,9 +122,10 @@ if __name__ == "__main__":
         for f in j.findings:
             if not f.warning: print(f.code, f.where, f.msg[:200])
         write_layout(r.layout, raw)
-    L.take_in(raw, "gfluid"); print(rods(), "rods"); L.wire_up(); L.even(G); L.powered()
+    L.take_in(raw, "gfluid"); print(rods(), "rods"); L.wire_up(); L.even(G); L.even(Z); L.powered()
     rd = next(L.at[c] for c, _ in G.path if L.e[L.at[c]]["wired"])
     L.w += [f"w 0 red {rd} {total}#in", f"w 0 red {rd} {neg}#in", f"w 0 red {total}#out {L.at[38, 89]}"]
     from fk.api import read_terrain
     L.check(read_terrain(HERE + "/fulgora_ground.txt").blocking())
-    L.write("fulgora_a", lambda k, e: e["tag"] in ("yard.sun", "yard.port", "yard.pad", "yard.line") or "electric-pole" in k); n = L.write("fulgora"); L.write("fulgora0", lambda k, e: e["tag"].startswith("yard") or any(t in k for t in ("gold.belt", "electric-pole", "combinator"))); print(dict(n)); G.report()
+    first = lambda k, e: e["tag"] in ("yard.sun", "yard.pad", "yard.line") or k.startswith("yard.port") and e["x"] > 0
+    L.write("fulgora_a", first); L.write("fulgora_b", lambda k, e: first(k, e) or k.startswith("spark") or e["tag"] == "yard.rod" or "electric-pole" in k and e["x"] > 20); n = L.write("fulgora"); L.write("fulgora0", lambda k, e: e["tag"].startswith("yard") or any(t in k for t in ("gold.belt", "electric-pole", "combinator"))); print(dict(n)); G.report()

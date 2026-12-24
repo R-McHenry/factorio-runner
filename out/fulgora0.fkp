@@ -3,7 +3,8 @@ w 0 green gold.guard/arithmetic-combinator@39,91.out gold.frame/medium-electric-
 w 0 green gold.frame/medium-electric-pole@35,91 gold.frame/medium-electric-pole@28,91
 w 0 copper gold.frame/medium-electric-pole@15,83 yard.line/medium-electric-pole@15,82
 w 0 copper gold.frame/medium-electric-pole@38,89 gold.frame/medium-electric-pole@36,87
-w 0 copper gold.frame/medium-electric-pole@36,87 gold.frame/medium-electric-pole@33,87
+w 0 copper gold.frame/medium-electric-pole@33,86 spark.frame/medium-electric-pole@32,83
+w 0 copper gold.frame/medium-electric-pole@36,87 gold.frame/medium-electric-pole@33,86
 w 0 copper gold.frame/medium-electric-pole@35,91 gold.frame/medium-electric-pole@38,89
 w 0 copper gold.frame/medium-electric-pole@-12,87 gold.frame/medium-electric-pole@-8,87
 w 0 copper gold.frame/medium-electric-pole@-12,95 gold.frame/medium-electric-pole@-8,95
@@ -11,15 +12,14 @@ w 0 copper gold.frame/medium-electric-pole@-16,87 gold.frame/medium-electric-pol
 w 0 copper gold.frame/medium-electric-pole@-16,95 gold.frame/medium-electric-pole@-12,95
 w 0 copper gold.frame/medium-electric-pole@42,91 gold.frame/medium-electric-pole@42,87
 w 0 copper gold.frame/medium-electric-pole@42,95 gold.frame/medium-electric-pole@42,91
-w 0 copper yard.line/medium-electric-pole@26,78 yard.line/medium-electric-pole@22,78
 w 0 copper yard.sun/medium-electric-pole@30,62 yard.sun/medium-electric-pole@34,62
 w 0 copper yard.sun/medium-electric-pole@30,68 yard.sun/medium-electric-pole@34,68
 w 0 copper yard.sun/medium-electric-pole@34,68 yard.sun/medium-electric-pole@34,72
 w 0 copper gold.frame/medium-electric-pole@-8,87 gold.frame/medium-electric-pole@-7,91
 w 0 copper gold.frame/medium-electric-pole@-8,95 gold.frame/medium-electric-pole@-7,91
-w 0 copper gold.frame/medium-electric-pole@28,91 gold.frame/medium-electric-pole@27,87
 w 0 copper gold.frame/medium-electric-pole@34,95 gold.frame/medium-electric-pole@35,91
 w 0 copper gold.frame/medium-electric-pole@35,91 gold.frame/medium-electric-pole@36,87
+w 0 copper yard.line/medium-electric-pole@26,77 yard.line/medium-electric-pole@22,78
 w 0 copper gold.frame/medium-electric-pole@-1,83 gold.frame/medium-electric-pole@-3,87
 w 0 copper gold.frame/medium-electric-pole@-1,99 gold.frame/medium-electric-pole@-3,95
 w 0 copper gold.frame/medium-electric-pole@-12,87 gold.frame/medium-electric-pole@-14,91
@@ -32,40 +32,44 @@ w 0 copper gold.frame/medium-electric-pole@-3,95 gold.frame/medium-electric-pole
 w 0 copper gold.frame/medium-electric-pole@-8,87 gold.frame/medium-electric-pole@-3,87
 w 0 copper gold.frame/medium-electric-pole@-8,95 gold.frame/medium-electric-pole@-3,95
 w 0 copper gold.frame/medium-electric-pole@17,95 gold.frame/medium-electric-pole@14,91
+w 0 copper gold.frame/medium-electric-pole@28,91 gold.frame/medium-electric-pole@27,86
 w 0 copper yard.sun/medium-electric-pole@34,72 yard.sun/medium-electric-pole@33,77
 w 0 copper yard.acc/medium-electric-pole@20,73 yard.line/medium-electric-pole@22,78
 w 0 copper gold.frame/medium-electric-pole@17,95 gold.frame/medium-electric-pole@21,91
 w 0 copper yard.sun/medium-electric-pole@30,68 yard.sun/medium-electric-pole@34,72
-w 0 copper gold.frame/medium-electric-pole@27,87 gold.frame/medium-electric-pole@33,87
+w 0 copper gold.frame/medium-electric-pole@27,86 spark.frame/medium-electric-pole@32,83
+w 0 copper gold.frame/medium-electric-pole@27,86 gold.frame/medium-electric-pole@33,86
 w 0 copper yard.acc/medium-electric-pole@11,67 yard.acc/medium-electric-pole@11,73
 w 0 copper yard.acc/medium-electric-pole@2,67 yard.acc/medium-electric-pole@2,73
 w 0 copper yard.acc/medium-electric-pole@20,67 yard.acc/medium-electric-pole@20,73
 w 0 copper yard.sun/medium-electric-pole@30,62 yard.sun/medium-electric-pole@30,68
 w 0 copper yard.sun/medium-electric-pole@34,62 yard.sun/medium-electric-pole@34,68
+w 0 copper yard.sun/medium-electric-pole@33,77 spark.frame/medium-electric-pole@32,83
 w 0 copper gold.frame/medium-electric-pole@-12,95 gold.line/medium-electric-pole@-10,101
+w 0 copper gold.frame/medium-electric-pole@36,87 spark.frame/medium-electric-pole@38,81
 w 0 copper gold.frame/medium-electric-pole@26,95 gold.frame/medium-electric-pole@21,91
-w 0 copper gold.frame/medium-electric-pole@28,91 gold.frame/medium-electric-pole@33,87
 w 0 copper gold.line/medium-electric-pole@-10,101 yard.line/medium-electric-pole@-5,105
+w 0 copper yard.sun/medium-electric-pole@33,77 spark.frame/medium-electric-pole@38,81
 w 0 copper gold.frame/medium-electric-pole@-7,91 gold.frame/medium-electric-pole@0,91
 w 0 copper gold.frame/medium-electric-pole@0,91 gold.frame/medium-electric-pole@7,91
 w 0 copper gold.frame/medium-electric-pole@14,91 gold.frame/medium-electric-pole@21,91
 w 0 copper gold.frame/medium-electric-pole@7,91 gold.frame/medium-electric-pole@14,91
+w 0 copper yard.line/medium-electric-pole@26,77 yard.sun/medium-electric-pole@33,77
 w 0 copper yard.sun/medium-electric-pole@-14,113 yard.sun/medium-electric-pole@-7,113
 w 0 copper yard.sun/medium-electric-pole@-21,113 yard.sun/medium-electric-pole@-14,113
 w 0 copper yard.sun/medium-electric-pole@-7,113 yard.sun/medium-electric-pole@0,113
 w 0 copper yard.sun/medium-electric-pole@0,113 yard.sun/medium-electric-pole@7,113
 w 0 copper yard.sun/medium-electric-pole@15,60 yard.sun/medium-electric-pole@22,60
 w 0 copper yard.sun/medium-electric-pole@7,113 yard.sun/medium-electric-pole@14,113
-w 0 copper yard.line/medium-electric-pole@26,78 yard.sun/medium-electric-pole@33,77
 w 0 copper gold.frame/medium-electric-pole@-1,99 yard.line/medium-electric-pole@-5,105
+w 0 copper gold.frame/medium-electric-pole@34,95 gold.frame/medium-electric-pole@28,91
+w 0 copper gold.frame/medium-electric-pole@42,87 spark.frame/medium-electric-pole@38,81
+w 0 copper yard.acc/medium-electric-pole@20,73 yard.line/medium-electric-pole@26,77
 w 0 copper yard.acc/medium-electric-pole@20,67 yard.sun/medium-electric-pole@22,60
-w 0 copper yard.acc/medium-electric-pole@20,73 yard.line/medium-electric-pole@26,78
 w 0 copper gold.frame/medium-electric-pole@-1,83 gold.frame/medium-electric-pole@7,83
 w 0 copper gold.frame/medium-electric-pole@-1,99 gold.frame/medium-electric-pole@7,99
 w 0 copper gold.frame/medium-electric-pole@-16,87 gold.frame/medium-electric-pole@-16,95
 w 0 copper gold.frame/medium-electric-pole@26,95 gold.frame/medium-electric-pole@34,95
-w 0 copper gold.frame/medium-electric-pole@34,95 gold.frame/medium-electric-pole@42,95
-w 0 copper gold.frame/medium-electric-pole@42,95 gold.frame/medium-electric-pole@42,87
 w 0 copper gold.frame/medium-electric-pole@7,83 gold.frame/medium-electric-pole@15,83
 w 0 copper gold.frame/medium-electric-pole@7,83 gold.frame/medium-electric-pole@7,91
 w 0 copper yard.acc/medium-electric-pole@11,67 yard.sun/medium-electric-pole@15,60
@@ -77,7 +81,7 @@ w 0 copper yard.acc/medium-electric-pole@20,67 yard.sun/medium-electric-pole@15,
 w 0 copper yard.acc/medium-electric-pole@2,67 yard.acc/medium-electric-pole@11,67
 w 0 copper yard.acc/medium-electric-pole@2,73 yard.acc/medium-electric-pole@11,73
 w 0 red gold.frame/medium-electric-pole@38,89 gold.frame/medium-electric-pole@36,87
-w 0 red gold.frame/medium-electric-pole@36,87 gold.frame/medium-electric-pole@33,87
+w 0 red gold.frame/medium-electric-pole@36,87 gold.frame/medium-electric-pole@33,86
 w 0 red gold.frame/medium-electric-pole@35,91 gold.frame/medium-electric-pole@38,89
 w 0 red gold.frame/medium-electric-pole@-12,87 gold.frame/medium-electric-pole@-8,87
 w 0 red gold.frame/medium-electric-pole@-12,95 gold.frame/medium-electric-pole@-8,95
@@ -87,7 +91,6 @@ w 0 red gold.frame/medium-electric-pole@42,91 gold.frame/medium-electric-pole@42
 w 0 red gold.frame/medium-electric-pole@42,95 gold.frame/medium-electric-pole@42,91
 w 0 red gold.frame/medium-electric-pole@-8,87 gold.frame/medium-electric-pole@-7,91
 w 0 red gold.frame/medium-electric-pole@-8,95 gold.frame/medium-electric-pole@-7,91
-w 0 red gold.frame/medium-electric-pole@28,91 gold.frame/medium-electric-pole@27,87
 w 0 red gold.frame/medium-electric-pole@34,95 gold.frame/medium-electric-pole@35,91
 w 0 red gold.frame/medium-electric-pole@-1,83 gold.frame/medium-electric-pole@-3,87
 w 0 red gold.frame/medium-electric-pole@-1,99 gold.frame/medium-electric-pole@-3,95
@@ -98,14 +101,16 @@ w 0 red gold.frame/medium-electric-pole@-3,87 gold.frame/medium-electric-pole@0,
 w 0 red gold.frame/medium-electric-pole@-3,95 gold.frame/medium-electric-pole@0,91
 w 0 red gold.frame/medium-electric-pole@-8,87 gold.frame/medium-electric-pole@-3,87
 w 0 red gold.frame/medium-electric-pole@17,95 gold.frame/medium-electric-pole@14,91
+w 0 red gold.frame/medium-electric-pole@28,91 gold.frame/medium-electric-pole@27,86
 w 0 red gold.frame/medium-electric-pole@17,95 gold.frame/medium-electric-pole@21,91
-w 0 red gold.frame/medium-electric-pole@27,87 gold.frame/medium-electric-pole@33,87
+w 0 red gold.frame/medium-electric-pole@27,86 gold.frame/medium-electric-pole@33,86
 w 0 red gold.frame/medium-electric-pole@26,95 gold.frame/medium-electric-pole@21,91
 w 0 red gold.frame/medium-electric-pole@0,91 gold.frame/medium-electric-pole@7,91
 w 0 red gold.frame/medium-electric-pole@7,91 gold.frame/medium-electric-pole@14,91
 w 0 red gold.frame/medium-electric-pole@-1,83 gold.frame/medium-electric-pole@7,83
 w 0 red gold.frame/medium-electric-pole@-1,99 gold.frame/medium-electric-pole@7,99
 w 0 red gold.frame/medium-electric-pole@7,83 gold.frame/medium-electric-pole@15,83
+w 0 red spark.frame/medium-electric-pole@38,81 spark.frame/medium-electric-pole@32,83
 w 0 red gold.belt/transport-belt@44,91 gold.guard/decider-combinator@37,91.in
 w 0 red gold.guard/constant-combinator@37,92 gold.guard/decider-combinator@37,91.in
 w 0 red gold.guard/decider-combinator@37,91.out gold.frame/medium-electric-pole@35,91
@@ -309,9 +314,9 @@ e gold.frame/medium-electric-pole@15,83 medium-electric-pole 15,83
 e gold.frame/medium-electric-pole@17,95 medium-electric-pole 17,95
 e gold.frame/medium-electric-pole@21,91 medium-electric-pole 21,91
 e gold.frame/medium-electric-pole@26,95 medium-electric-pole 26,95
-e gold.frame/medium-electric-pole@27,87 medium-electric-pole 27,87
+e gold.frame/medium-electric-pole@27,86 medium-electric-pole 27,86
 e gold.frame/medium-electric-pole@28,91 medium-electric-pole 28,91
-e gold.frame/medium-electric-pole@33,87 medium-electric-pole 33,87
+e gold.frame/medium-electric-pole@33,86 medium-electric-pole 33,86
 e gold.frame/medium-electric-pole@34,95 medium-electric-pole 34,95
 e gold.frame/medium-electric-pole@35,91 medium-electric-pole 35,91
 e gold.frame/medium-electric-pole@36,87 medium-electric-pole 36,87
@@ -327,9 +332,11 @@ e gold.guard/arithmetic-combinator@40,91 arithmetic-combinator 40,91 arithmetic_
 e gold.guard/constant-combinator@37,92 constant-combinator 37,92 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"accumulator","quality":"normal","comparator":"=","type":"item","count":-10},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","type":"item","count":-12},{"index":3,"name":"battery","quality":"normal","comparator":"=","type":"item","count":-40},{"index":4,"name":"coal","quality":"normal","comparator":"=","type":"item","count":-4},{"index":5,"name":"concrete","quality":"normal","comparator":"=","type":"item","count":-60},{"index":6,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":-30},{"index":7,"name":"copper-ore","quality":"normal","comparator":"=","type":"item","count":-4},{"index":8,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":-16},{"index":9,"name":"electric-engine-unit","quality":"normal","comparator":"=","type":"item","count":-10},{"index":10,"name":"electromagnetic-plant","quality":"normal","comparator":"=","type":"item","count":-1},{"index":11,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","type":"item","count":-20},{"index":12,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":-40},{"index":13,"name":"holmium-ore","quality":"normal","comparator":"=","type":"item","count":-60},{"index":14,"name":"holmium-plate","quality":"normal","comparator":"=","type":"item","count":-24},{"index":15,"name":"ice","quality":"normal","comparator":"=","type":"item","count":-40},{"index":16,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":-45},{"index":17,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-6},{"index":18,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-24},{"index":19,"name":"iron-stick","quality":"normal","comparator":"=","type":"item","count":-24},{"index":20,"name":"lightning-rod","quality":"normal","comparator":"=","type":"item","count":-6},{"index":21,"name":"low-density-structure","quality":"normal","comparator":"=","type":"item","count":-12},{"index":22,"name":"pipe","quality":"normal","comparator":"=","type":"item","count":-24},{"index":23,"name":"plastic-bar","quality":"normal","comparator":"=","type":"item","count":-16},{"index":24,"name":"processing-unit","quality":"normal","comparator":"=","type":"item","count":-40},{"index":25,"name":"recycler","quality":"normal","comparator":"=","type":"item","count":-3},{"index":26,"name":"refined-concrete","quality":"normal","comparator":"=","type":"item","count":-24},{"index":27,"name":"rocket-fuel","quality":"normal","comparator":"=","type":"item","count":-16},{"index":28,"name":"rocket-silo","quality":"normal","comparator":"=","type":"item","count":-1},{"index":29,"name":"solid-fuel","quality":"normal","comparator":"=","type":"item","count":-40},{"index":30,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":-60},{"index":31,"name":"stone","quality":"normal","comparator":"=","type":"item","count":-24},{"index":32,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":-8},{"index":33,"name":"supercapacitor","quality":"normal","comparator":"=","type":"item","count":-6},{"index":34,"name":"superconductor","quality":"normal","comparator":"=","type":"item","count":-14}]}]}'
 e gold.guard/decider-combinator@37,91 decider-combinator 37,91 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","constant":0}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":true}]}'
 e gold.line/medium-electric-pole@-10,101 medium-electric-pole -10,101
-e gold.seed/constant-combinator@26,87 constant-combinator 26,87 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":40},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":30},{"index":3,"name":"processing-unit","quality":"normal","comparator":"=","type":"item","count":8},{"index":4,"name":"concrete","quality":"normal","comparator":"=","type":"item","count":30}]}]}'
-e gold.seed/constant-combinator@29,87 constant-combinator 29,87 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":24},{"index":2,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":8},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":20}]}]}'
-e gold.seed/constant-combinator@32,87 constant-combinator 32,87 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"pipe","quality":"normal","comparator":"=","type":"item","count":20},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":10}]}]}'
+e gold.seed/constant-combinator@26,86 constant-combinator 26,86 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":40},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":30},{"index":3,"name":"processing-unit","quality":"normal","comparator":"=","type":"item","count":8},{"index":4,"name":"concrete","quality":"normal","comparator":"=","type":"item","count":30}]}]}'
+e gold.seed/constant-combinator@29,86 constant-combinator 29,86 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":24},{"index":2,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":8},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":20}]}]}'
+e gold.seed/constant-combinator@32,86 constant-combinator 32,86 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"pipe","quality":"normal","comparator":"=","type":"item","count":20},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":10}]}]}'
+e spark.frame/medium-electric-pole@32,83 medium-electric-pole 32,83
+e spark.frame/medium-electric-pole@38,81 medium-electric-pole 38,81
 e yard.acc/accumulator@-1,65 accumulator -1,65
 e yard.acc/accumulator@-1,67 accumulator -1,67
 e yard.acc/accumulator@-1,69 accumulator -1,69
@@ -411,8 +418,8 @@ e yard.acc/medium-electric-pole@20,73 medium-electric-pole 20,73
 e yard.line/medium-electric-pole@-5,105 medium-electric-pole -5,105
 e yard.line/medium-electric-pole@15,82 medium-electric-pole 15,82
 e yard.line/medium-electric-pole@22,78 medium-electric-pole 22,78
-e yard.line/medium-electric-pole@26,78 medium-electric-pole 26,78
-e yard.pad/cargo-landing-pad@28,83 cargo-landing-pad 28,83
+e yard.line/medium-electric-pole@26,77 medium-electric-pole 26,77
+e yard.pad/cargo-landing-pad@28,82 cargo-landing-pad 28,82
 e yard.port/roboport@-2,105 roboport -2,105
 e yard.port/roboport@29,75 roboport 29,75
 e yard.port/storage-chest@25,75 storage-chest 25,75
@@ -436,8 +443,7 @@ e yard.rod/lightning-rod@33,74 lightning-rod 33,74
 e yard.rod/lightning-rod@33,84 lightning-rod 33,84
 e yard.rod/lightning-rod@34,64 lightning-rod 34,64
 e yard.rod/lightning-rod@36,98 lightning-rod 36,98
-e yard.rod/lightning-rod@37,60 lightning-rod 37,60
-e yard.rod/lightning-rod@37,74 lightning-rod 37,74
+e yard.rod/lightning-rod@41,78 lightning-rod 41,78
 e yard.rod/lightning-rod@45,84 lightning-rod 45,84
 e yard.rod/lightning-rod@45,94 lightning-rod 45,94
 e yard.rod/lightning-rod@45,98 lightning-rod 45,98
