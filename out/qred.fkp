@@ -16,6 +16,6 @@ e qred14 passive-provider-chest 1,11
 e qred15 passive-provider-chest -5,5
 e qred16 medium-electric-pole -4,6
 e qred17 medium-electric-pole 0,10
-e s169 medium-electric-pole -10,10
+e qa15 medium-electric-pole -10,10
 w 0 copper qred17 qred16
-w 0 copper qred16 s169
+w 0 copper qred16 qa15

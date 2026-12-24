@@ -5,7 +5,9 @@ from start
   x2: game --file lua/rocks.lua -64 -26 42 71
 ]
 [ a: paste out/s1.fkp @0,0 ghosts
-  recipe @-12,11 assembling-machine-1 stone-furnace
+  f1: paste out/fq1.fkp @0,0 ghosts
+  a2: paste out/qa.fkp @0,0 ghosts
+  when built a2
   when made stone-furnace >= 12
   recipe @-12,11 assembling-machine-1 electronic-circuit
   when made electronic-circuit >= 21

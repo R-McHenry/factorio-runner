@@ -16,10 +16,10 @@ e qb14 passive-provider-chest -19,11
 e qb15 passive-provider-chest -25,5
 e qb16 medium-electric-pole -24,6
 e qb17 medium-electric-pole -20,10
-e s136 medium-electric-pole -21,-1
-e s168 medium-electric-pole -14,6
+e fq116 medium-electric-pole -21,-1
+e qa14 medium-electric-pole -14,6
 e labs25 medium-electric-pole -16,18
 w 0 copper qb17 qb16
-w 0 copper qb17 s168
-w 0 copper qb16 s136
+w 0 copper qb17 qa14
+w 0 copper qb16 fq116
 w 0 copper qb17 labs25

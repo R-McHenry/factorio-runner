@@ -19,11 +19,15 @@ for i in range(7):
 for y in (-26, -20, -14, -9): a.pole(8, y)
 a.add("roboport", -12, 17)
 a.pole(-10, -8)
+a.write()
+a = site.layer("fq1")
 a.furnaces(-22, -2, {q: ("iron-ore", "iron-plate", 1500) for q in "NESW"}, {"iron-ore": 60, "coal": 20}, ("iron-plate", "iron-plate"))
 a.furnaces(-12, -2, {"N": ("iron-ore", "iron-plate", 1500), "W": ("iron-ore", "iron-plate", 1500), "E": ("copper-ore", "copper-plate", 800), "S": ("copper-ore", "copper-plate", 800)},
            {"iron-ore": 40, "copper-ore": 40, "coal": 20}, ("iron-plate", "copper-plate"))
+a.write()
+a = site.layer("qa")
 a.pole(-9, 14)
-a.quad(-12, 8, {"N": ("iron-gear-wheel", 150), "E": ("copper-cable", 200), "S": ("electronic-circuit", 150)},
+a.quad(-12, 8, {"N": ("iron-gear-wheel", 150), "E": ("copper-cable", 200), "S": ("stone-furnace", 14)},
        {"iron-plate": 60, "copper-plate": 40, "copper-cable": 60, "iron-gear-wheel": 20, "electronic-circuit": 10, "stone": 40, "transport-belt": 8})
 a.write()
 aw = site.layer("s1w")

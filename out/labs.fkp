@@ -24,7 +24,7 @@ e labs22 medium-electric-pole -32,32
 e labs23 medium-electric-pole -35,25
 e labs24 medium-electric-pole -22,20
 e labs25 medium-electric-pole -16,18
-e s155 medium-electric-pole -9,14
+e qa1 medium-electric-pole -9,14
 w 0 copper labs21 labs19
 w 0 copper labs23 labs18
 w 0 copper labs20 labs18
@@ -35,4 +35,4 @@ w 0 copper labs25 labs24
 w 0 copper labs21 labs20
 w 0 copper labs22 labs21
 w 0 copper labs23 labs22
-w 0 copper labs25 s155
+w 0 copper labs25 qa1

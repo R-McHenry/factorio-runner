@@ -17,9 +17,9 @@ e fq315 storage-chest 0,0 request_filters='{"sections":[{"filters":[{"comparator
 e fq316 medium-electric-pole -1,-1
 e fq317 medium-electric-pole -5,-5
 e s120 medium-electric-pole -10,-8
-e s153 medium-electric-pole -11,-1
+e fq133 medium-electric-pole -11,-1
 e qred16 medium-electric-pole -4,6
 w 0 copper fq317 fq316
 w 0 copper fq317 s120
-w 0 copper fq317 s153
+w 0 copper fq317 fq133
 w 0 copper fq316 qred16
