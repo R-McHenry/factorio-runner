@@ -3,7 +3,7 @@ import sys, os
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 from sushi import *
 GUARD = "--guard" in sys.argv
-L = Lay(); stands(L, OUT + "/plant.fkp"); R = Ring(L, "core")
+L = Lay(); stands(L, OUT + "/plant.fkp"); R = Ring(L, "core"); R.quick = () if "--opening" in sys.argv else ("automation-science-pack", "logistic-science-pack")
 N, E, S, W = (0, -1), (1, 0), (0, 1), (-1, 0)
 XW, XE, YT, YU, YL, XR = -40, -34, 22, 72, 78, -7
 R.run([(XW, YT), (XE, YT), (XE, YU), (XR, YU), (XR, YL), (XW, YL)], reader=(XW, 60))
@@ -31,8 +31,8 @@ R.furnace(eo, 29, "stone", "stone-brick", 20)
 i_ = [24, 28, 31, 35, 38, 42, 45, 49, 52, 56, 59, 63, 66]
 def inside(u, rec, lim, **k): R.asm(ei, u, rec, limit=lim, **k)
 inside(28, "copper-cable", 90); inside(31, "electronic-circuit", 60, second=True); inside(35, "iron-gear-wheel", 80, kind="fast-inserter", second=True); inside(38, "copper-cable", 90, tag="cable2"); inside(42, "electronic-circuit", 60, second=True, tag="circuit2")
-inside(45, "automation-science-pack", 24); inside(49, "automation-science-pack", 24, tag="red2"); inside(52, "automation-science-pack", 24, tag="red3")
-inside(56, "logistic-science-pack", 24, tag="green1"); inside(59, "logistic-science-pack", 24, tag="green2"); inside(63, "logistic-science-pack", 24, tag="green3"); inside(66, "logistic-science-pack", 24, tag="green4"); inside(24, "iron-gear-wheel", 80, tag="gear2", kind="fast-inserter", second=True)
+inside(45, "automation-science-pack", 34); inside(49, "automation-science-pack", 34, tag="red2"); inside(52, "automation-science-pack", 34, tag="red3")
+inside(56, "logistic-science-pack", 34, tag="green1"); inside(59, "logistic-science-pack", 34, tag="green2"); inside(63, "logistic-science-pack", 34, tag="green3"); inside(66, "logistic-science-pack", 34, tag="green4"); inside(24, "iron-gear-wheel", 80, tag="gear2", kind="fast-inserter", second=True)
 # outside, east: the first mall, its goods on a mixed belt to two chests
 def mall(u, rec, stock, ring=None, **k): R.asm(eo, u, rec, limit=ring, stock=stock, **k)
 mall(63, "lab", 10, second=True); mall(59, "stone-furnace", 90) if "--opening" in sys.argv else mall(59, "steel-furnace", 40, second=True); mall(56, "assembling-machine-1", 12, second=True); mall(52, "transport-belt", 200, ring=14, second=True, kind="fast-inserter")
