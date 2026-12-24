@@ -1,12 +1,12 @@
 fkp 3 mall_d
 cover power
-w 0 green medium543 assembling929
-w 1 green medium552 inserter931
-w 2 copper medium552 medium543
-w 3 red medium552 medium543
-w 4 green medium552 medium543
-e assembling929 assembling-machine-1 10,29 recipe=medium-electric-pole circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
-e inserter930 inserter 10,27
-e inserter931 inserter 10,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
-e medium543 medium-electric-pole 12,27
-e medium552 medium-electric-pole 12,32
+w 0 green w/medium543 w/assembling929
+w 1 green w/medium552 w/inserter931
+w 2 copper w/medium552 w/medium543
+w 3 red w/medium552 w/medium543
+w 4 green w/medium552 w/medium543
+e w/assembling929 assembling-machine-1 10,29 recipe=medium-electric-pole circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
+e w/inserter930 inserter 10,27
+e w/inserter931 inserter 10,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
+e w/medium543 medium-electric-pole 12,27
+e w/medium552 medium-electric-pole 12,32

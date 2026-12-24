@@ -1,215 +1,215 @@
 fkp 3 circuits
 cover power
-w 0 copper medium1715 medium44
-w 1 copper medium1716 medium1715
-w 2 copper medium1725 medium1716
-w 3 copper medium1726 medium1725
-w 4 copper medium1724 medium1725
-w 5 copper medium1742 medium1724
-w 6 copper medium1743 medium1742
-w 7 copper medium1741 medium1742
-w 8 copper medium1759 medium1741
-w 9 copper medium1760 medium1759
-w 10 copper medium1758 medium1759
-w 11 copper medium1714 medium1760
-w 12 copper medium1713 medium1714
-w 13 copper medium30 medium1715
-w 14 copper medium50 medium1715
-w 15 copper medium1716 medium1724
-w 16 copper medium1716 medium1726
-w 17 copper medium1713 medium1758
-w 18 copper medium1713 medium1759
-w 19 copper medium1713 medium1760
-w 20 copper medium1724 medium1741
-w 21 copper medium1725 medium1742
-w 22 copper medium1726 medium1742
-w 23 copper medium1726 medium1743
-w 24 copper medium1741 medium1758
-w 25 copper medium1742 medium1759
-w 26 copper medium1743 medium1759
-w 27 copper medium1743 medium1760
-w 28 red medium1714 medium1713
-w 29 red medium1760 medium1714
-w 30 red medium1759 medium1760
-w 31 red medium1758 medium1759
-w 32 red medium1741 medium1759
-w 33 red medium1742 medium1741
-w 34 red medium1743 medium1742
-w 35 red medium1724 medium1742
-w 36 red medium1725 medium1724
-w 37 red medium1726 medium1725
-w 38 red medium555 transport1612
-w 39 red medium1760 transport1676
-w 40 red medium1724 assembling1718
-w 41 red medium1726 assembling1721
-w 42 red medium1724 assembling1728
-w 43 red medium1742 assembling1731
-w 44 red medium1741 assembling1735
-w 45 red medium1743 assembling1738
-w 46 red medium1741 assembling1745
-w 47 red medium1759 assembling1748
-w 48 red medium1758 assembling1752
-w 49 red medium1760 assembling1755
-w 50 red medium1713 assembling1762
-w 51 red medium1713 assembling1765
-w 52 copper medium30 medium44
-e assembling1718 assembling-machine-1 47,7 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e assembling1721 assembling-machine-1 47,11 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e assembling1728 assembling-machine-1 50,7 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e assembling1731 assembling-machine-1 50,11 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e assembling1735 assembling-machine-1 53,7 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e assembling1738 assembling-machine-1 53,11 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e assembling1745 assembling-machine-1 56,7 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e assembling1748 assembling-machine-1 56,11 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e assembling1752 assembling-machine-1 59,7 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e assembling1755 assembling-machine-1 59,11 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e assembling1762 assembling-machine-1 62,7 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e assembling1765 assembling-machine-1 62,11 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e fast1717 fast-inserter 47,5
-e fast1719 fast-inserter 47,9
-e fast1722 fast-inserter 46,13 S
-e fast1727 fast-inserter 50,5
-e fast1729 fast-inserter 50,9
-e fast1732 fast-inserter 49,13 S
-e fast1734 fast-inserter 53,5
-e fast1736 fast-inserter 53,9
-e fast1739 fast-inserter 52,13 S
-e fast1744 fast-inserter 56,5
-e fast1746 fast-inserter 56,9
-e fast1749 fast-inserter 55,13 S
-e fast1751 fast-inserter 59,5
-e fast1753 fast-inserter 59,9
-e fast1756 fast-inserter 58,13 S
-e fast1761 fast-inserter 62,5
-e fast1763 fast-inserter 62,9
-e fast1766 fast-inserter 61,13 S
-e inserter1720 inserter 48,9
-e inserter1730 inserter 51,9
-e inserter1737 inserter 54,9
-e inserter1747 inserter 57,9
-e inserter1754 inserter 60,9
-e inserter1764 inserter 63,9
-e long1723 long-handed-inserter 48,13
-e long1733 long-handed-inserter 51,13
-e long1740 long-handed-inserter 54,13
-e long1750 long-handed-inserter 57,13
-e long1757 long-handed-inserter 60,13
-e long1767 long-handed-inserter 63,13
-e medium1713 medium-electric-pole 64,9
-e medium1714 medium-electric-pole 64,13
-e medium1715 medium-electric-pole 37,8
-e medium1716 medium-electric-pole 44,8
-e medium1724 medium-electric-pole 48,5
-e medium1725 medium-electric-pole 46,9
-e medium1726 medium-electric-pole 47,13
-e medium1741 medium-electric-pole 54,5
-e medium1742 medium-electric-pole 52,9
-e medium1743 medium-electric-pole 53,13
-e medium1758 medium-electric-pole 60,5
-e medium1759 medium-electric-pole 58,9
-e medium1760 medium-electric-pole 59,13
-e medium30 medium-electric-pole 31,8
-e medium44 medium-electric-pole 36,12
-e medium50 medium-electric-pole 38,1
-e medium555 medium-electric-pole 30,32
-e splitter1692 splitter 45,15 W
-e transport1612 transport-belt 35,30 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e transport1613 transport-belt 42,21 N
-e transport1614 transport-belt 42,20 N
-e transport1615 transport-belt 42,19 N
-e transport1616 transport-belt 42,18 N
-e transport1617 transport-belt 42,17 N
-e transport1618 transport-belt 42,16 N
-e transport1619 transport-belt 42,15 N
-e transport1620 transport-belt 42,14 N
-e transport1621 transport-belt 42,13 N
-e transport1622 transport-belt 42,12 N
-e transport1623 transport-belt 42,11 N
-e transport1624 transport-belt 42,10 N
-e transport1625 transport-belt 42,9 N
-e transport1626 transport-belt 42,8 N
-e transport1627 transport-belt 42,7 N
-e transport1628 transport-belt 42,6 N
-e transport1629 transport-belt 42,5 N
-e transport1630 transport-belt 42,4 E
-e transport1631 transport-belt 43,4 E
-e transport1632 transport-belt 44,4 E
-e transport1633 transport-belt 45,4 E
-e transport1634 transport-belt 46,4 E
-e transport1635 transport-belt 47,4 E
-e transport1636 transport-belt 48,4 E
-e transport1637 transport-belt 49,4 E
-e transport1638 transport-belt 50,4 E
-e transport1639 transport-belt 51,4 E
-e transport1640 transport-belt 52,4 E
-e transport1641 transport-belt 53,4 E
-e transport1642 transport-belt 54,4 E
-e transport1643 transport-belt 55,4 E
-e transport1644 transport-belt 56,4 E
-e transport1645 transport-belt 57,4 E
-e transport1646 transport-belt 58,4 E
-e transport1647 transport-belt 59,4 E
-e transport1648 transport-belt 60,4 E
-e transport1649 transport-belt 61,4 E
-e transport1650 transport-belt 62,4 E
-e transport1651 transport-belt 63,4 E
-e transport1654 transport-belt 44,14 E
-e transport1655 transport-belt 45,14 E
-e transport1656 transport-belt 46,14 E
-e transport1657 transport-belt 47,14 E
-e transport1658 transport-belt 48,14 E
-e transport1659 transport-belt 49,14 E
-e transport1660 transport-belt 50,14 E
-e transport1661 transport-belt 51,14 E
-e transport1662 transport-belt 52,14 E
-e transport1663 transport-belt 53,14 E
-e transport1664 transport-belt 54,14 E
-e transport1665 transport-belt 55,14 E
-e transport1666 transport-belt 56,14 E
-e transport1667 transport-belt 57,14 E
-e transport1668 transport-belt 58,14 E
-e transport1669 transport-belt 59,14 E
-e transport1670 transport-belt 60,14 E
-e transport1671 transport-belt 61,14 E
-e transport1672 transport-belt 62,14 E
-e transport1673 transport-belt 63,14 E
-e transport1674 transport-belt 63,15 W
-e transport1675 transport-belt 62,15 W
-e transport1676 transport-belt 61,15 W circuit_read_hand_contents=true circuit_contents_read_mode=2
-e transport1677 transport-belt 60,15 W
-e transport1678 transport-belt 59,15 W
-e transport1679 transport-belt 58,15 W
-e transport1680 transport-belt 57,15 W
-e transport1681 transport-belt 56,15 W
-e transport1682 transport-belt 55,15 W
-e transport1683 transport-belt 54,15 W
-e transport1684 transport-belt 53,15 W
-e transport1685 transport-belt 52,15 W
-e transport1686 transport-belt 51,15 W
-e transport1687 transport-belt 50,15 W
-e transport1688 transport-belt 49,15 W
-e transport1689 transport-belt 48,15 W
-e transport1690 transport-belt 47,15 W
-e transport1691 transport-belt 46,15 W
-e transport1693 transport-belt 44,15 W
-e transport1696 transport-belt 38,15 S
-e transport1697 transport-belt 38,16 S
-e transport1698 transport-belt 38,17 S
-e transport1699 transport-belt 38,18 S
-e transport1700 transport-belt 38,19 S
-e transport1703 transport-belt 38,23 S
-e transport1704 transport-belt 38,24 S
-e transport1705 transport-belt 38,25 S
-e transport1706 transport-belt 38,26 S
-e transport1707 transport-belt 38,27 S
-e transport1708 transport-belt 38,28 S
-e transport1709 transport-belt 38,29 S
-e transport1710 transport-belt 38,30 W
-e transport1711 transport-belt 37,30 W
-e transport1712 transport-belt 36,30 W
-e underground1652 underground-belt 41,14 E ug=in
-e underground1653 underground-belt 43,14 E ug=out
-e underground1694 underground-belt 43,15 W ug=in
-e underground1695 underground-belt 39,15 W ug=out
-e underground1701 underground-belt 38,20 S ug=in
-e underground1702 underground-belt 38,22 S ug=out
+w 0 copper w/medium1715 w/medium44
+w 1 copper w/medium1716 w/medium1715
+w 2 copper w/medium1725 w/medium1716
+w 3 copper w/medium1726 w/medium1725
+w 4 copper w/medium1724 w/medium1725
+w 5 copper w/medium1742 w/medium1724
+w 6 copper w/medium1743 w/medium1742
+w 7 copper w/medium1741 w/medium1742
+w 8 copper w/medium1759 w/medium1741
+w 9 copper w/medium1760 w/medium1759
+w 10 copper w/medium1758 w/medium1759
+w 11 copper w/medium1714 w/medium1760
+w 12 copper w/medium1713 w/medium1714
+w 13 copper w/medium30 w/medium1715
+w 14 copper w/medium50 w/medium1715
+w 15 copper w/medium1716 w/medium1724
+w 16 copper w/medium1716 w/medium1726
+w 17 copper w/medium1713 w/medium1758
+w 18 copper w/medium1713 w/medium1759
+w 19 copper w/medium1713 w/medium1760
+w 20 copper w/medium1724 w/medium1741
+w 21 copper w/medium1725 w/medium1742
+w 22 copper w/medium1726 w/medium1742
+w 23 copper w/medium1726 w/medium1743
+w 24 copper w/medium1741 w/medium1758
+w 25 copper w/medium1742 w/medium1759
+w 26 copper w/medium1743 w/medium1759
+w 27 copper w/medium1743 w/medium1760
+w 28 red w/medium1714 w/medium1713
+w 29 red w/medium1760 w/medium1714
+w 30 red w/medium1759 w/medium1760
+w 31 red w/medium1758 w/medium1759
+w 32 red w/medium1741 w/medium1759
+w 33 red w/medium1742 w/medium1741
+w 34 red w/medium1743 w/medium1742
+w 35 red w/medium1724 w/medium1742
+w 36 red w/medium1725 w/medium1724
+w 37 red w/medium1726 w/medium1725
+w 38 red w/medium555 w/transport1612
+w 39 red w/medium1760 w/transport1676
+w 40 red w/medium1724 w/assembling1718
+w 41 red w/medium1726 w/assembling1721
+w 42 red w/medium1724 w/assembling1728
+w 43 red w/medium1742 w/assembling1731
+w 44 red w/medium1741 w/assembling1735
+w 45 red w/medium1743 w/assembling1738
+w 46 red w/medium1741 w/assembling1745
+w 47 red w/medium1759 w/assembling1748
+w 48 red w/medium1758 w/assembling1752
+w 49 red w/medium1760 w/assembling1755
+w 50 red w/medium1713 w/assembling1762
+w 51 red w/medium1713 w/assembling1765
+w 52 copper w/medium30 w/medium44
+e w/assembling1718 assembling-machine-1 47,7 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling1721 assembling-machine-1 47,11 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling1728 assembling-machine-1 50,7 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling1731 assembling-machine-1 50,11 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling1735 assembling-machine-1 53,7 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling1738 assembling-machine-1 53,11 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling1745 assembling-machine-1 56,7 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling1748 assembling-machine-1 56,11 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling1752 assembling-machine-1 59,7 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling1755 assembling-machine-1 59,11 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling1762 assembling-machine-1 62,7 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling1765 assembling-machine-1 62,11 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/fast1717 fast-inserter 47,5
+e w/fast1719 fast-inserter 47,9
+e w/fast1722 fast-inserter 46,13 S
+e w/fast1727 fast-inserter 50,5
+e w/fast1729 fast-inserter 50,9
+e w/fast1732 fast-inserter 49,13 S
+e w/fast1734 fast-inserter 53,5
+e w/fast1736 fast-inserter 53,9
+e w/fast1739 fast-inserter 52,13 S
+e w/fast1744 fast-inserter 56,5
+e w/fast1746 fast-inserter 56,9
+e w/fast1749 fast-inserter 55,13 S
+e w/fast1751 fast-inserter 59,5
+e w/fast1753 fast-inserter 59,9
+e w/fast1756 fast-inserter 58,13 S
+e w/fast1761 fast-inserter 62,5
+e w/fast1763 fast-inserter 62,9
+e w/fast1766 fast-inserter 61,13 S
+e w/inserter1720 inserter 48,9
+e w/inserter1730 inserter 51,9
+e w/inserter1737 inserter 54,9
+e w/inserter1747 inserter 57,9
+e w/inserter1754 inserter 60,9
+e w/inserter1764 inserter 63,9
+e w/long1723 long-handed-inserter 48,13
+e w/long1733 long-handed-inserter 51,13
+e w/long1740 long-handed-inserter 54,13
+e w/long1750 long-handed-inserter 57,13
+e w/long1757 long-handed-inserter 60,13
+e w/long1767 long-handed-inserter 63,13
+e w/medium1713 medium-electric-pole 64,9
+e w/medium1714 medium-electric-pole 64,13
+e w/medium1715 medium-electric-pole 37,8
+e w/medium1716 medium-electric-pole 44,8
+e w/medium1724 medium-electric-pole 48,5
+e w/medium1725 medium-electric-pole 46,9
+e w/medium1726 medium-electric-pole 47,13
+e w/medium1741 medium-electric-pole 54,5
+e w/medium1742 medium-electric-pole 52,9
+e w/medium1743 medium-electric-pole 53,13
+e w/medium1758 medium-electric-pole 60,5
+e w/medium1759 medium-electric-pole 58,9
+e w/medium1760 medium-electric-pole 59,13
+e w/medium30 medium-electric-pole 31,8
+e w/medium44 medium-electric-pole 36,12
+e w/medium50 medium-electric-pole 38,1
+e w/medium555 medium-electric-pole 30,32
+e w/splitter1692 splitter 45,15 W
+e w/transport1612 transport-belt 35,30 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/transport1613 transport-belt 42,21 N
+e w/transport1614 transport-belt 42,20 N
+e w/transport1615 transport-belt 42,19 N
+e w/transport1616 transport-belt 42,18 N
+e w/transport1617 transport-belt 42,17 N
+e w/transport1618 transport-belt 42,16 N
+e w/transport1619 transport-belt 42,15 N
+e w/transport1620 transport-belt 42,14 N
+e w/transport1621 transport-belt 42,13 N
+e w/transport1622 transport-belt 42,12 N
+e w/transport1623 transport-belt 42,11 N
+e w/transport1624 transport-belt 42,10 N
+e w/transport1625 transport-belt 42,9 N
+e w/transport1626 transport-belt 42,8 N
+e w/transport1627 transport-belt 42,7 N
+e w/transport1628 transport-belt 42,6 N
+e w/transport1629 transport-belt 42,5 N
+e w/transport1630 transport-belt 42,4 E
+e w/transport1631 transport-belt 43,4 E
+e w/transport1632 transport-belt 44,4 E
+e w/transport1633 transport-belt 45,4 E
+e w/transport1634 transport-belt 46,4 E
+e w/transport1635 transport-belt 47,4 E
+e w/transport1636 transport-belt 48,4 E
+e w/transport1637 transport-belt 49,4 E
+e w/transport1638 transport-belt 50,4 E
+e w/transport1639 transport-belt 51,4 E
+e w/transport1640 transport-belt 52,4 E
+e w/transport1641 transport-belt 53,4 E
+e w/transport1642 transport-belt 54,4 E
+e w/transport1643 transport-belt 55,4 E
+e w/transport1644 transport-belt 56,4 E
+e w/transport1645 transport-belt 57,4 E
+e w/transport1646 transport-belt 58,4 E
+e w/transport1647 transport-belt 59,4 E
+e w/transport1648 transport-belt 60,4 E
+e w/transport1649 transport-belt 61,4 E
+e w/transport1650 transport-belt 62,4 E
+e w/transport1651 transport-belt 63,4 E
+e w/transport1654 transport-belt 44,14 E
+e w/transport1655 transport-belt 45,14 E
+e w/transport1656 transport-belt 46,14 E
+e w/transport1657 transport-belt 47,14 E
+e w/transport1658 transport-belt 48,14 E
+e w/transport1659 transport-belt 49,14 E
+e w/transport1660 transport-belt 50,14 E
+e w/transport1661 transport-belt 51,14 E
+e w/transport1662 transport-belt 52,14 E
+e w/transport1663 transport-belt 53,14 E
+e w/transport1664 transport-belt 54,14 E
+e w/transport1665 transport-belt 55,14 E
+e w/transport1666 transport-belt 56,14 E
+e w/transport1667 transport-belt 57,14 E
+e w/transport1668 transport-belt 58,14 E
+e w/transport1669 transport-belt 59,14 E
+e w/transport1670 transport-belt 60,14 E
+e w/transport1671 transport-belt 61,14 E
+e w/transport1672 transport-belt 62,14 E
+e w/transport1673 transport-belt 63,14 E
+e w/transport1674 transport-belt 63,15 W
+e w/transport1675 transport-belt 62,15 W
+e w/transport1676 transport-belt 61,15 W circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport1677 transport-belt 60,15 W
+e w/transport1678 transport-belt 59,15 W
+e w/transport1679 transport-belt 58,15 W
+e w/transport1680 transport-belt 57,15 W
+e w/transport1681 transport-belt 56,15 W
+e w/transport1682 transport-belt 55,15 W
+e w/transport1683 transport-belt 54,15 W
+e w/transport1684 transport-belt 53,15 W
+e w/transport1685 transport-belt 52,15 W
+e w/transport1686 transport-belt 51,15 W
+e w/transport1687 transport-belt 50,15 W
+e w/transport1688 transport-belt 49,15 W
+e w/transport1689 transport-belt 48,15 W
+e w/transport1690 transport-belt 47,15 W
+e w/transport1691 transport-belt 46,15 W
+e w/transport1693 transport-belt 44,15 W
+e w/transport1696 transport-belt 38,15 S
+e w/transport1697 transport-belt 38,16 S
+e w/transport1698 transport-belt 38,17 S
+e w/transport1699 transport-belt 38,18 S
+e w/transport1700 transport-belt 38,19 S
+e w/transport1703 transport-belt 38,23 S
+e w/transport1704 transport-belt 38,24 S
+e w/transport1705 transport-belt 38,25 S
+e w/transport1706 transport-belt 38,26 S
+e w/transport1707 transport-belt 38,27 S
+e w/transport1708 transport-belt 38,28 S
+e w/transport1709 transport-belt 38,29 S
+e w/transport1710 transport-belt 38,30 W
+e w/transport1711 transport-belt 37,30 W
+e w/transport1712 transport-belt 36,30 W
+e w/underground1652 underground-belt 41,14 E ug=in
+e w/underground1653 underground-belt 43,14 E ug=out
+e w/underground1694 underground-belt 43,15 W ug=in
+e w/underground1695 underground-belt 39,15 W ug=out
+e w/underground1701 underground-belt 38,20 S ug=in
+e w/underground1702 underground-belt 38,22 S ug=out

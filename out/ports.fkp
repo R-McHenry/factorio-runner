@@ -1,45 +1,45 @@
 fkp 3 ports
 cover power
-w 0 copper medium44 medium36
-w 1 copper medium50 medium34
-w 2 copper medium51 medium50
-w 3 copper medium52 medium51
-w 4 copper medium37 medium32
-w 5 copper medium45 medium44
-w 6 copper medium46 medium45
-w 7 copper medium47 medium46
-w 8 copper medium48 medium47
-w 9 copper medium49 medium48
-w 10 copper medium53 medium52
-w 11 copper medium38 medium37
-w 12 copper medium39 medium38
-w 13 copper medium40 medium39
-w 14 copper medium41 medium40
-w 15 copper medium42 medium41
-w 16 copper medium43 medium42
-w 17 copper medium30 medium44
-w 18 copper medium36 medium30
-e medium30 medium-electric-pole 31,8
-e medium32 medium-electric-pole -6,9
-e medium34 medium-electric-pole 31,0
-e medium36 medium-electric-pole 31,12
-e medium37 medium-electric-pole -12,14
-e medium38 medium-electric-pole -19,19
-e medium39 medium-electric-pole -19,27
-e medium40 medium-electric-pole -19,35
-e medium41 medium-electric-pole -19,43
-e medium42 medium-electric-pole -22,50
-e medium43 medium-electric-pole -26,56
-e medium44 medium-electric-pole 36,12
-e medium45 medium-electric-pole 36,20
-e medium46 medium-electric-pole 36,28
-e medium47 medium-electric-pole 36,32
-e medium48 medium-electric-pole 39,38
-e medium49 medium-electric-pole 42,44
-e medium50 medium-electric-pole 38,1
-e medium51 medium-electric-pole 45,-2
-e medium52 medium-electric-pole 49,-5
-e medium53 medium-electric-pole 56,-9
-e roboport54 roboport -23,45
-e roboport55 roboport 37,36
-e roboport56 roboport 52,-2
+w 0 copper w/medium44 w/medium36
+w 1 copper w/medium50 w/medium34
+w 2 copper w/medium51 w/medium50
+w 3 copper w/medium52 w/medium51
+w 4 copper w/medium37 w/medium32
+w 5 copper w/medium45 w/medium44
+w 6 copper w/medium46 w/medium45
+w 7 copper w/medium47 w/medium46
+w 8 copper w/medium48 w/medium47
+w 9 copper w/medium49 w/medium48
+w 10 copper w/medium53 w/medium52
+w 11 copper w/medium38 w/medium37
+w 12 copper w/medium39 w/medium38
+w 13 copper w/medium40 w/medium39
+w 14 copper w/medium41 w/medium40
+w 15 copper w/medium42 w/medium41
+w 16 copper w/medium43 w/medium42
+w 17 copper w/medium30 w/medium44
+w 18 copper w/medium36 w/medium30
+e w/medium30 medium-electric-pole 31,8
+e w/medium32 medium-electric-pole -6,9
+e w/medium34 medium-electric-pole 31,0
+e w/medium36 medium-electric-pole 31,12
+e w/medium37 medium-electric-pole -12,14
+e w/medium38 medium-electric-pole -19,19
+e w/medium39 medium-electric-pole -19,27
+e w/medium40 medium-electric-pole -19,35
+e w/medium41 medium-electric-pole -19,43
+e w/medium42 medium-electric-pole -22,50
+e w/medium43 medium-electric-pole -26,56
+e w/medium44 medium-electric-pole 36,12
+e w/medium45 medium-electric-pole 36,20
+e w/medium46 medium-electric-pole 36,28
+e w/medium47 medium-electric-pole 36,32
+e w/medium48 medium-electric-pole 39,38
+e w/medium49 medium-electric-pole 42,44
+e w/medium50 medium-electric-pole 38,1
+e w/medium51 medium-electric-pole 45,-2
+e w/medium52 medium-electric-pole 49,-5
+e w/medium53 medium-electric-pole 56,-9
+e w/roboport54 roboport -23,45
+e w/roboport55 roboport 37,36
+e w/roboport56 roboport 52,-2

@@ -1,131 +1,131 @@
 fkp 3 copper1
 cover power
-w 0 copper medium270 medium39
-w 1 copper medium343 medium270
-w 2 copper medium327 medium343
-w 3 copper medium381 medium327
-w 4 copper medium382 medium381
-w 5 copper medium40 medium270
-w 6 red medium343 medium270
-w 7 red medium327 medium343
-w 8 red medium381 medium327
-w 9 red medium382 medium381
-w 10 red medium327 transport259
-w 11 red medium327 inserter261
-w 12 red medium270 transport277
-w 13 red medium327 stone320
-w 14 red medium327 stone325
-w 15 red medium327 stone331
-w 16 red medium343 stone336
-w 17 red medium343 stone341
-w 18 red medium343 stone347
-w 19 red medium381 electric390
-w 20 red medium381 electric391
-w 21 red medium382 electric392
-w 22 red medium382 electric393
-w 23 copper medium40 medium39
-e electric390 electric-mining-drill -38,38 circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric391 electric-mining-drill -38,34 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric392 electric-mining-drill -41,38 circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric393 electric-mining-drill -41,34 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e inserter261 inserter -33,39 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":88,"first_signal":{"name":"coal","type":"item"}}'
-e inserter315 inserter -20,22 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"copper-plate","type":"item"}}'
-e inserter319 inserter -31,40 W
-e inserter321 inserter -28,40 W
-e inserter324 inserter -31,38 W
-e inserter326 inserter -28,38 W
-e inserter330 inserter -31,36 W
-e inserter332 inserter -28,36 W
-e inserter335 inserter -31,34 W
-e inserter337 inserter -28,34 W
-e inserter340 inserter -31,32 W
-e inserter342 inserter -28,32 W
-e inserter346 inserter -31,30 W
-e inserter348 inserter -28,30 W
-e medium270 medium-electric-pole -23,31
-e medium327 medium-electric-pole -31,37
-e medium343 medium-electric-pole -31,31
-e medium381 medium-electric-pole -36,37
-e medium382 medium-electric-pole -43,37
-e medium39 medium-electric-pole -19,27
-e medium40 medium-electric-pole -19,35
-e passive316 passive-provider-chest -19,22
-e requester260 requester-chest -34,39 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
-e stone320 stone-furnace -29,40 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
-e stone325 stone-furnace -29,38 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
-e stone331 stone-furnace -29,36 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
-e stone336 stone-furnace -29,34 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
-e stone341 stone-furnace -29,32 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
-e stone347 stone-furnace -29,30 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
-e transport258 transport-belt -32,42 N
-e transport259 transport-belt -32,41 N circuit_read_hand_contents=true circuit_contents_read_mode=2
-e transport262 transport-belt -35,36 S
-e transport263 transport-belt -35,37 S
-e transport264 transport-belt -35,38 S
-e transport265 transport-belt -35,39 S
-e transport266 transport-belt -35,40 S
-e transport267 transport-belt -35,41 E
-e transport268 transport-belt -34,41 E
-e transport269 transport-belt -33,41 E
-e transport271 transport-belt -27,40 N
-e transport272 transport-belt -27,39 N
-e transport273 transport-belt -27,38 N
-e transport274 transport-belt -27,37 N
-e transport275 transport-belt -27,36 N
-e transport276 transport-belt -27,35 N
-e transport277 transport-belt -27,34 N circuit_read_hand_contents=true circuit_contents_read_mode=2
-e transport278 transport-belt -27,33 N
-e transport279 transport-belt -27,32 N
-e transport280 transport-belt -27,31 N
-e transport281 transport-belt -27,30 N
-e transport282 transport-belt -27,29 N
-e transport283 transport-belt -27,28 N
-e transport284 transport-belt -27,27 N
-e transport285 transport-belt -27,26 N
-e transport286 transport-belt -27,25 N
-e transport287 transport-belt -27,24 N
-e transport288 transport-belt -27,23 N
-e transport289 transport-belt -27,22 N
-e transport290 transport-belt -27,21 N
-e transport291 transport-belt -27,20 N
-e transport292 transport-belt -27,19 N
-e transport293 transport-belt -27,18 N
-e transport294 transport-belt -27,17 N
-e transport295 transport-belt -27,16 E
-e transport296 transport-belt -26,16 E
-e transport297 transport-belt -25,16 E
-e transport298 transport-belt -24,16 E
-e transport300 transport-belt -22,16 E
-e transport301 transport-belt -21,16 S
-e transport302 transport-belt -21,17 S
-e transport303 transport-belt -21,18 S
-e transport304 transport-belt -21,19 S
-e transport305 transport-belt -21,20 S
-e transport306 transport-belt -21,21 S
-e transport307 transport-belt -21,22 S
-e transport308 transport-belt -21,23 S
-e transport309 transport-belt -21,24 S
-e transport310 transport-belt -21,25 S
-e transport311 transport-belt -21,26 S
-e transport312 transport-belt -21,27 S
-e transport313 transport-belt -21,28 S
-e transport314 transport-belt -21,29 S
-e transport317 transport-belt -32,40 N
-e transport318 transport-belt -32,39 N
-e transport322 transport-belt -32,38 N
-e transport323 transport-belt -32,37 N
-e transport328 transport-belt -32,36 N
-e transport329 transport-belt -32,35 N
-e transport333 transport-belt -32,34 N
-e transport334 transport-belt -32,33 N
-e transport338 transport-belt -32,32 N
-e transport339 transport-belt -32,31 N
-e transport344 transport-belt -32,30 N
-e transport345 transport-belt -32,29 N
-e transport383 transport-belt -36,36 E
-e transport384 transport-belt -37,36 E
-e transport385 transport-belt -38,36 E
-e transport386 transport-belt -39,36 E
-e transport387 transport-belt -40,36 E
-e transport388 transport-belt -41,36 E
-e transport389 transport-belt -42,36 E
+w 0 copper w/medium270 w/medium39
+w 1 copper w/medium343 w/medium270
+w 2 copper w/medium327 w/medium343
+w 3 copper w/medium381 w/medium327
+w 4 copper w/medium382 w/medium381
+w 5 copper w/medium40 w/medium270
+w 6 red w/medium343 w/medium270
+w 7 red w/medium327 w/medium343
+w 8 red w/medium381 w/medium327
+w 9 red w/medium382 w/medium381
+w 10 red w/medium327 w/transport259
+w 11 red w/medium327 w/inserter261
+w 12 red w/medium270 w/transport277
+w 13 red w/medium327 w/stone320
+w 14 red w/medium327 w/stone325
+w 15 red w/medium327 w/stone331
+w 16 red w/medium343 w/stone336
+w 17 red w/medium343 w/stone341
+w 18 red w/medium343 w/stone347
+w 19 red w/medium381 w/electric390
+w 20 red w/medium381 w/electric391
+w 21 red w/medium382 w/electric392
+w 22 red w/medium382 w/electric393
+w 23 copper w/medium40 w/medium39
+e w/electric390 electric-mining-drill -38,38 circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e w/electric391 electric-mining-drill -38,34 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e w/electric392 electric-mining-drill -41,38 circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e w/electric393 electric-mining-drill -41,34 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e w/inserter261 inserter -33,39 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":88,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter315 inserter -20,22 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/inserter319 inserter -31,40 W
+e w/inserter321 inserter -28,40 W
+e w/inserter324 inserter -31,38 W
+e w/inserter326 inserter -28,38 W
+e w/inserter330 inserter -31,36 W
+e w/inserter332 inserter -28,36 W
+e w/inserter335 inserter -31,34 W
+e w/inserter337 inserter -28,34 W
+e w/inserter340 inserter -31,32 W
+e w/inserter342 inserter -28,32 W
+e w/inserter346 inserter -31,30 W
+e w/inserter348 inserter -28,30 W
+e w/medium270 medium-electric-pole -23,31
+e w/medium327 medium-electric-pole -31,37
+e w/medium343 medium-electric-pole -31,31
+e w/medium381 medium-electric-pole -36,37
+e w/medium382 medium-electric-pole -43,37
+e w/medium39 medium-electric-pole -19,27
+e w/medium40 medium-electric-pole -19,35
+e w/passive316 passive-provider-chest -19,22
+e w/requester260 requester-chest -34,39 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e w/stone320 stone-furnace -29,40 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/stone325 stone-furnace -29,38 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/stone331 stone-furnace -29,36 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/stone336 stone-furnace -29,34 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/stone341 stone-furnace -29,32 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/stone347 stone-furnace -29,30 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport258 transport-belt -32,42 N
+e w/transport259 transport-belt -32,41 N circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport262 transport-belt -35,36 S
+e w/transport263 transport-belt -35,37 S
+e w/transport264 transport-belt -35,38 S
+e w/transport265 transport-belt -35,39 S
+e w/transport266 transport-belt -35,40 S
+e w/transport267 transport-belt -35,41 E
+e w/transport268 transport-belt -34,41 E
+e w/transport269 transport-belt -33,41 E
+e w/transport271 transport-belt -27,40 N
+e w/transport272 transport-belt -27,39 N
+e w/transport273 transport-belt -27,38 N
+e w/transport274 transport-belt -27,37 N
+e w/transport275 transport-belt -27,36 N
+e w/transport276 transport-belt -27,35 N
+e w/transport277 transport-belt -27,34 N circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport278 transport-belt -27,33 N
+e w/transport279 transport-belt -27,32 N
+e w/transport280 transport-belt -27,31 N
+e w/transport281 transport-belt -27,30 N
+e w/transport282 transport-belt -27,29 N
+e w/transport283 transport-belt -27,28 N
+e w/transport284 transport-belt -27,27 N
+e w/transport285 transport-belt -27,26 N
+e w/transport286 transport-belt -27,25 N
+e w/transport287 transport-belt -27,24 N
+e w/transport288 transport-belt -27,23 N
+e w/transport289 transport-belt -27,22 N
+e w/transport290 transport-belt -27,21 N
+e w/transport291 transport-belt -27,20 N
+e w/transport292 transport-belt -27,19 N
+e w/transport293 transport-belt -27,18 N
+e w/transport294 transport-belt -27,17 N
+e w/transport295 transport-belt -27,16 E
+e w/transport296 transport-belt -26,16 E
+e w/transport297 transport-belt -25,16 E
+e w/transport298 transport-belt -24,16 E
+e w/transport300 transport-belt -22,16 E
+e w/transport301 transport-belt -21,16 S
+e w/transport302 transport-belt -21,17 S
+e w/transport303 transport-belt -21,18 S
+e w/transport304 transport-belt -21,19 S
+e w/transport305 transport-belt -21,20 S
+e w/transport306 transport-belt -21,21 S
+e w/transport307 transport-belt -21,22 S
+e w/transport308 transport-belt -21,23 S
+e w/transport309 transport-belt -21,24 S
+e w/transport310 transport-belt -21,25 S
+e w/transport311 transport-belt -21,26 S
+e w/transport312 transport-belt -21,27 S
+e w/transport313 transport-belt -21,28 S
+e w/transport314 transport-belt -21,29 S
+e w/transport317 transport-belt -32,40 N
+e w/transport318 transport-belt -32,39 N
+e w/transport322 transport-belt -32,38 N
+e w/transport323 transport-belt -32,37 N
+e w/transport328 transport-belt -32,36 N
+e w/transport329 transport-belt -32,35 N
+e w/transport333 transport-belt -32,34 N
+e w/transport334 transport-belt -32,33 N
+e w/transport338 transport-belt -32,32 N
+e w/transport339 transport-belt -32,31 N
+e w/transport344 transport-belt -32,30 N
+e w/transport345 transport-belt -32,29 N
+e w/transport383 transport-belt -36,36 E
+e w/transport384 transport-belt -37,36 E
+e w/transport385 transport-belt -38,36 E
+e w/transport386 transport-belt -39,36 E
+e w/transport387 transport-belt -40,36 E
+e w/transport388 transport-belt -41,36 E
+e w/transport389 transport-belt -42,36 E

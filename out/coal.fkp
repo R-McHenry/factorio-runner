@@ -1,8 +1,8 @@
 fkp 3 coal
 cover power
-w 0 copper medium63 medium49
-e electric58 electric-mining-drill 46,48 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"coal","type":"item"}}'
-e electric59 electric-mining-drill 46,52 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"coal","type":"item"}}'
-e medium49 medium-electric-pole 42,44
-e medium63 medium-electric-pole 44,50
-e passive57 passive-provider-chest 46,50
+w 0 copper w/medium63 w/medium49
+e w/electric58 electric-mining-drill 46,48 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"coal","type":"item"}}'
+e w/electric59 electric-mining-drill 46,52 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"coal","type":"item"}}'
+e w/medium49 medium-electric-pole 42,44
+e w/medium63 medium-electric-pole 44,50
+e w/passive57 passive-provider-chest 46,50

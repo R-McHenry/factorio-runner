@@ -1,92 +1,92 @@
 fkp 3 mall_c
 cover power
-w 0 green medium541 assembling897
-w 1 green medium550 inserter899
-w 2 green medium559 assembling901
-w 3 green medium550 inserter903
-w 4 green medium542 assembling904
-w 5 green medium551 inserter906
-w 6 green medium560 assembling908
-w 7 green medium551 inserter910
-w 8 green medium542 assembling911
-w 9 green medium551 inserter913
-w 10 green medium560 assembling915
-w 11 green medium551 inserter917
-w 12 green medium539 assembling918
-w 13 green medium548 inserter920
-w 14 green medium543 assembling921
-w 15 green medium552 inserter923
-w 16 green medium561 assembling925
-w 17 green medium552 inserter927
-w 18 copper medium552 medium543
-w 19 copper medium561 medium552
-w 20 copper medium551 medium542
-w 21 copper medium560 medium551
-w 22 copper medium548 medium539
-w 23 copper medium541 medium542
-w 24 copper medium550 medium541
-w 25 copper medium559 medium550
-w 26 copper medium542 medium543
-w 27 copper medium550 medium551
-w 28 copper medium551 medium552
-w 29 copper medium559 medium560
-w 30 copper medium560 medium561
-w 31 red medium552 medium543
-w 32 red medium561 medium552
-w 33 red medium551 medium542
-w 34 red medium560 medium551
-w 35 red medium541 medium542
-w 36 red medium550 medium541
-w 37 red medium559 medium550
-w 38 red medium548 medium539
-w 39 green medium552 medium543
-w 40 green medium561 medium552
-w 41 green medium551 medium542
-w 42 green medium560 medium551
-w 43 green medium541 medium542
-w 44 green medium550 medium541
-w 45 green medium559 medium550
-w 46 green medium548 medium539
-e active928 active-provider-chest 10,32
-e assembling897 assembling-machine-1 1,29 recipe=decider-combinator circuit_enabled=true circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"decider-combinator","type":"item"}}'
-e assembling901 assembling-machine-1 1,35 recipe=arithmetic-combinator circuit_enabled=true circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"arithmetic-combinator","type":"item"}}'
-e assembling904 assembling-machine-1 4,29 recipe=constant-combinator circuit_enabled=true circuit_condition='{"comparator":"<","constant":5,"first_signal":{"name":"constant-combinator","type":"item"}}'
-e assembling908 assembling-machine-1 4,35 recipe=pipe-to-ground circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
-e assembling911 assembling-machine-1 7,29 recipe=small-lamp circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"small-lamp","type":"item"}}'
-e assembling915 assembling-machine-1 7,35 recipe=radar circuit_enabled=true circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"radar","type":"item"}}'
-e assembling918 assembling-machine-1 -11,29 recipe=stone-furnace circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"stone-furnace","type":"item"}}'
-e assembling921 assembling-machine-1 13,29 recipe=iron-stick circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-stick","type":"item"}}'
-e assembling925 assembling-machine-1 10,35 recipe=fast-inserter circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"fast-inserter","type":"item"}}'
-e inserter898 inserter 1,27
-e inserter899 inserter 1,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"decider-combinator","type":"item"}}'
-e inserter902 inserter 1,37 S
-e inserter903 inserter 1,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"arithmetic-combinator","type":"item"}}'
-e inserter905 inserter 4,27
-e inserter906 inserter 4,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":5,"first_signal":{"name":"constant-combinator","type":"item"}}'
-e inserter909 inserter 4,37 S
-e inserter910 inserter 4,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
-e inserter912 inserter 7,27
-e inserter913 inserter 7,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"small-lamp","type":"item"}}'
-e inserter916 inserter 7,37 S
-e inserter917 inserter 7,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"radar","type":"item"}}'
-e inserter919 inserter -11,27
-e inserter920 inserter -11,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"stone-furnace","type":"item"}}'
-e inserter922 inserter 13,27
-e inserter923 inserter 13,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-stick","type":"item"}}'
-e inserter926 inserter 10,37 S
-e inserter927 inserter 10,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"fast-inserter","type":"item"}}'
-e medium539 medium-electric-pole -12,27
-e medium541 medium-electric-pole 0,27
-e medium542 medium-electric-pole 6,27
-e medium543 medium-electric-pole 12,27
-e medium548 medium-electric-pole -12,32
-e medium550 medium-electric-pole 0,32
-e medium551 medium-electric-pole 6,32
-e medium552 medium-electric-pole 12,32
-e medium559 medium-electric-pole 0,37
-e medium560 medium-electric-pole 6,37
-e medium561 medium-electric-pole 12,37
-e storage900 storage-chest 1,32
-e storage907 storage-chest 4,32
-e storage914 storage-chest 7,32
-e storage924 storage-chest 13,32
+w 0 green w/medium541 w/assembling897
+w 1 green w/medium550 w/inserter899
+w 2 green w/medium559 w/assembling901
+w 3 green w/medium550 w/inserter903
+w 4 green w/medium542 w/assembling904
+w 5 green w/medium551 w/inserter906
+w 6 green w/medium560 w/assembling908
+w 7 green w/medium551 w/inserter910
+w 8 green w/medium542 w/assembling911
+w 9 green w/medium551 w/inserter913
+w 10 green w/medium560 w/assembling915
+w 11 green w/medium551 w/inserter917
+w 12 green w/medium539 w/assembling918
+w 13 green w/medium548 w/inserter920
+w 14 green w/medium543 w/assembling921
+w 15 green w/medium552 w/inserter923
+w 16 green w/medium561 w/assembling925
+w 17 green w/medium552 w/inserter927
+w 18 copper w/medium552 w/medium543
+w 19 copper w/medium561 w/medium552
+w 20 copper w/medium551 w/medium542
+w 21 copper w/medium560 w/medium551
+w 22 copper w/medium548 w/medium539
+w 23 copper w/medium541 w/medium542
+w 24 copper w/medium550 w/medium541
+w 25 copper w/medium559 w/medium550
+w 26 copper w/medium542 w/medium543
+w 27 copper w/medium550 w/medium551
+w 28 copper w/medium551 w/medium552
+w 29 copper w/medium559 w/medium560
+w 30 copper w/medium560 w/medium561
+w 31 red w/medium552 w/medium543
+w 32 red w/medium561 w/medium552
+w 33 red w/medium551 w/medium542
+w 34 red w/medium560 w/medium551
+w 35 red w/medium541 w/medium542
+w 36 red w/medium550 w/medium541
+w 37 red w/medium559 w/medium550
+w 38 red w/medium548 w/medium539
+w 39 green w/medium552 w/medium543
+w 40 green w/medium561 w/medium552
+w 41 green w/medium551 w/medium542
+w 42 green w/medium560 w/medium551
+w 43 green w/medium541 w/medium542
+w 44 green w/medium550 w/medium541
+w 45 green w/medium559 w/medium550
+w 46 green w/medium548 w/medium539
+e w/active928 active-provider-chest 10,32
+e w/assembling897 assembling-machine-1 1,29 recipe=decider-combinator circuit_enabled=true circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"decider-combinator","type":"item"}}'
+e w/assembling901 assembling-machine-1 1,35 recipe=arithmetic-combinator circuit_enabled=true circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"arithmetic-combinator","type":"item"}}'
+e w/assembling904 assembling-machine-1 4,29 recipe=constant-combinator circuit_enabled=true circuit_condition='{"comparator":"<","constant":5,"first_signal":{"name":"constant-combinator","type":"item"}}'
+e w/assembling908 assembling-machine-1 4,35 recipe=pipe-to-ground circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
+e w/assembling911 assembling-machine-1 7,29 recipe=small-lamp circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"small-lamp","type":"item"}}'
+e w/assembling915 assembling-machine-1 7,35 recipe=radar circuit_enabled=true circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"radar","type":"item"}}'
+e w/assembling918 assembling-machine-1 -11,29 recipe=stone-furnace circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"stone-furnace","type":"item"}}'
+e w/assembling921 assembling-machine-1 13,29 recipe=iron-stick circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-stick","type":"item"}}'
+e w/assembling925 assembling-machine-1 10,35 recipe=fast-inserter circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"fast-inserter","type":"item"}}'
+e w/inserter898 inserter 1,27
+e w/inserter899 inserter 1,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"decider-combinator","type":"item"}}'
+e w/inserter902 inserter 1,37 S
+e w/inserter903 inserter 1,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"arithmetic-combinator","type":"item"}}'
+e w/inserter905 inserter 4,27
+e w/inserter906 inserter 4,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":5,"first_signal":{"name":"constant-combinator","type":"item"}}'
+e w/inserter909 inserter 4,37 S
+e w/inserter910 inserter 4,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
+e w/inserter912 inserter 7,27
+e w/inserter913 inserter 7,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"small-lamp","type":"item"}}'
+e w/inserter916 inserter 7,37 S
+e w/inserter917 inserter 7,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"radar","type":"item"}}'
+e w/inserter919 inserter -11,27
+e w/inserter920 inserter -11,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"stone-furnace","type":"item"}}'
+e w/inserter922 inserter 13,27
+e w/inserter923 inserter 13,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-stick","type":"item"}}'
+e w/inserter926 inserter 10,37 S
+e w/inserter927 inserter 10,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"fast-inserter","type":"item"}}'
+e w/medium539 medium-electric-pole -12,27
+e w/medium541 medium-electric-pole 0,27
+e w/medium542 medium-electric-pole 6,27
+e w/medium543 medium-electric-pole 12,27
+e w/medium548 medium-electric-pole -12,32
+e w/medium550 medium-electric-pole 0,32
+e w/medium551 medium-electric-pole 6,32
+e w/medium552 medium-electric-pole 12,32
+e w/medium559 medium-electric-pole 0,37
+e w/medium560 medium-electric-pole 6,37
+e w/medium561 medium-electric-pole 12,37
+e w/storage900 storage-chest 1,32
+e w/storage907 storage-chest 4,32
+e w/storage914 storage-chest 7,32
+e w/storage924 storage-chest 13,32

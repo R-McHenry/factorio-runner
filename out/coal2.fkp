@@ -1,62 +1,62 @@
 fkp 3 coal2
 cover power
-w 0 copper medium973 medium63
-w 1 copper medium972 medium973
-w 2 copper medium985 medium973
-w 3 red medium973 medium972
-w 4 red medium985 medium973
-w 5 red medium972 electric981
-w 6 red medium972 electric982
-w 7 red medium973 electric983
-w 8 red medium973 electric984
-w 9 red medium973 electric993
-w 10 red medium973 electric994
-w 11 red medium985 electric995
-w 12 red medium985 electric996
-w 13 red medium972 transport997
-e electric981 electric-mining-drill 38,59 circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
-e electric982 electric-mining-drill 38,55 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
-e electric983 electric-mining-drill 41,59 circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
-e electric984 electric-mining-drill 41,55 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
-e electric993 electric-mining-drill 45,59 circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
-e electric994 electric-mining-drill 45,55 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
-e electric995 electric-mining-drill 48,59 circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
-e electric996 electric-mining-drill 48,55 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
-e medium63 medium-electric-pole 44,50
-e medium972 medium-electric-pole 36,58
-e medium973 medium-electric-pole 43,58
-e medium985 medium-electric-pole 50,58
-e splitter998 splitter 34,57 W
-e transport1000 transport-belt 33,56 N
-e transport1001 transport-belt 33,55 N
-e transport1002 transport-belt 33,54 W
-e transport1005 transport-belt 29,54 W
-e transport1006 transport-belt 28,54 N
-e transport1007 transport-belt 28,53 N
-e transport1008 transport-belt 33,58 S
-e transport1009 transport-belt 33,59 S
-e transport1010 transport-belt 33,60 W
-e transport1011 transport-belt 32,60 W
-e transport1012 transport-belt 31,60 W
-e transport1013 transport-belt 30,60 W
-e transport1014 transport-belt 29,60 W
-e transport1015 transport-belt 28,60 S
-e transport1016 transport-belt 28,61 S
-e transport974 transport-belt 36,57 W
-e transport975 transport-belt 37,57 W
-e transport976 transport-belt 38,57 W
-e transport977 transport-belt 39,57 W
-e transport978 transport-belt 40,57 W
-e transport979 transport-belt 41,57 W
-e transport980 transport-belt 42,57 W
-e transport986 transport-belt 43,57 W
-e transport987 transport-belt 44,57 W
-e transport988 transport-belt 45,57 W
-e transport989 transport-belt 46,57 W
-e transport990 transport-belt 47,57 W
-e transport991 transport-belt 48,57 W
-e transport992 transport-belt 49,57 W
-e transport997 transport-belt 35,57 W circuit_read_hand_contents=true circuit_contents_read_mode=2
-e transport999 transport-belt 33,57 N
-e underground1003 underground-belt 32,54 W ug=in
-e underground1004 underground-belt 30,54 W ug=out
+w 0 copper w/medium973 w/medium63
+w 1 copper w/medium972 w/medium973
+w 2 copper w/medium985 w/medium973
+w 3 red w/medium973 w/medium972
+w 4 red w/medium985 w/medium973
+w 5 red w/medium972 w/electric981
+w 6 red w/medium972 w/electric982
+w 7 red w/medium973 w/electric983
+w 8 red w/medium973 w/electric984
+w 9 red w/medium973 w/electric993
+w 10 red w/medium973 w/electric994
+w 11 red w/medium985 w/electric995
+w 12 red w/medium985 w/electric996
+w 13 red w/medium972 w/transport997
+e w/electric981 electric-mining-drill 38,59 circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/electric982 electric-mining-drill 38,55 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/electric983 electric-mining-drill 41,59 circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/electric984 electric-mining-drill 41,55 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/electric993 electric-mining-drill 45,59 circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/electric994 electric-mining-drill 45,55 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/electric995 electric-mining-drill 48,59 circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/electric996 electric-mining-drill 48,55 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/medium63 medium-electric-pole 44,50
+e w/medium972 medium-electric-pole 36,58
+e w/medium973 medium-electric-pole 43,58
+e w/medium985 medium-electric-pole 50,58
+e w/splitter998 splitter 34,57 W
+e w/transport1000 transport-belt 33,56 N
+e w/transport1001 transport-belt 33,55 N
+e w/transport1002 transport-belt 33,54 W
+e w/transport1005 transport-belt 29,54 W
+e w/transport1006 transport-belt 28,54 N
+e w/transport1007 transport-belt 28,53 N
+e w/transport1008 transport-belt 33,58 S
+e w/transport1009 transport-belt 33,59 S
+e w/transport1010 transport-belt 33,60 W
+e w/transport1011 transport-belt 32,60 W
+e w/transport1012 transport-belt 31,60 W
+e w/transport1013 transport-belt 30,60 W
+e w/transport1014 transport-belt 29,60 W
+e w/transport1015 transport-belt 28,60 S
+e w/transport1016 transport-belt 28,61 S
+e w/transport974 transport-belt 36,57 W
+e w/transport975 transport-belt 37,57 W
+e w/transport976 transport-belt 38,57 W
+e w/transport977 transport-belt 39,57 W
+e w/transport978 transport-belt 40,57 W
+e w/transport979 transport-belt 41,57 W
+e w/transport980 transport-belt 42,57 W
+e w/transport986 transport-belt 43,57 W
+e w/transport987 transport-belt 44,57 W
+e w/transport988 transport-belt 45,57 W
+e w/transport989 transport-belt 46,57 W
+e w/transport990 transport-belt 47,57 W
+e w/transport991 transport-belt 48,57 W
+e w/transport992 transport-belt 49,57 W
+e w/transport997 transport-belt 35,57 W circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport999 transport-belt 33,57 N
+e w/underground1003 underground-belt 32,54 W ug=in
+e w/underground1004 underground-belt 30,54 W ug=out

@@ -1,45 +1,45 @@
 fkp 3 ring_b
 cover power
-w 0 red medium538 assembling569
-w 1 red medium538 inserter571
-w 2 red medium539 assembling572
-w 3 red medium539 inserter574
-w 4 red medium539 assembling575
-w 5 red medium539 inserter577
-w 6 red medium540 assembling578
-w 7 red medium540 inserter580
-w 8 red medium540 assembling581
-w 9 red medium540 inserter583
-w 10 red medium541 assembling584
-w 11 red medium541 inserter586
-w 12 copper medium539 medium538
-w 13 copper medium540 medium539
-w 14 copper medium540 medium541
-w 15 red medium540 medium541
-w 16 red medium539 medium540
-w 17 red medium538 medium539
-w 18 green medium540 medium541
-w 19 green medium539 medium540
-w 20 green medium538 medium539
-e assembling569 assembling-machine-1 -17,23 recipe=iron-gear-wheel circuit_enabled=true circuit_condition='{"comparator":"<","constant":70,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
-e assembling572 assembling-machine-1 -14,23 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
-e assembling575 assembling-machine-1 -11,23 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e assembling578 assembling-machine-1 -8,23 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
-e assembling581 assembling-machine-1 -5,23 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e assembling584 assembling-machine-1 -2,23 recipe=iron-gear-wheel circuit_enabled=true circuit_condition='{"comparator":"<","constant":70,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
-e inserter570 inserter -18,25 S
-e inserter571 inserter -16,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":70,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
-e inserter573 inserter -15,25 S
-e inserter574 inserter -13,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
-e inserter576 inserter -12,25 S
-e inserter577 inserter -10,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e inserter579 inserter -9,25 S
-e inserter580 inserter -7,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
-e inserter582 inserter -6,25 S
-e inserter583 inserter -4,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e inserter585 inserter -3,25 S
-e inserter586 inserter -1,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":70,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
-e medium538 medium-electric-pole -18,27
-e medium539 medium-electric-pole -12,27
-e medium540 medium-electric-pole -6,27
-e medium541 medium-electric-pole 0,27
+w 0 red w/medium538 w/assembling569
+w 1 red w/medium538 w/inserter571
+w 2 red w/medium539 w/assembling572
+w 3 red w/medium539 w/inserter574
+w 4 red w/medium539 w/assembling575
+w 5 red w/medium539 w/inserter577
+w 6 red w/medium540 w/assembling578
+w 7 red w/medium540 w/inserter580
+w 8 red w/medium540 w/assembling581
+w 9 red w/medium540 w/inserter583
+w 10 red w/medium541 w/assembling584
+w 11 red w/medium541 w/inserter586
+w 12 copper w/medium539 w/medium538
+w 13 copper w/medium540 w/medium539
+w 14 copper w/medium540 w/medium541
+w 15 red w/medium540 w/medium541
+w 16 red w/medium539 w/medium540
+w 17 red w/medium538 w/medium539
+w 18 green w/medium540 w/medium541
+w 19 green w/medium539 w/medium540
+w 20 green w/medium538 w/medium539
+e w/assembling569 assembling-machine-1 -17,23 recipe=iron-gear-wheel circuit_enabled=true circuit_condition='{"comparator":"<","constant":70,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e w/assembling572 assembling-machine-1 -14,23 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/assembling575 assembling-machine-1 -11,23 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling578 assembling-machine-1 -8,23 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/assembling581 assembling-machine-1 -5,23 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling584 assembling-machine-1 -2,23 recipe=iron-gear-wheel circuit_enabled=true circuit_condition='{"comparator":"<","constant":70,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e w/inserter570 inserter -18,25 S
+e w/inserter571 inserter -16,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":70,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e w/inserter573 inserter -15,25 S
+e w/inserter574 inserter -13,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/inserter576 inserter -12,25 S
+e w/inserter577 inserter -10,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/inserter579 inserter -9,25 S
+e w/inserter580 inserter -7,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/inserter582 inserter -6,25 S
+e w/inserter583 inserter -4,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/inserter585 inserter -3,25 S
+e w/inserter586 inserter -1,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":70,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e w/medium538 medium-electric-pole -18,27
+e w/medium539 medium-electric-pole -12,27
+e w/medium540 medium-electric-pole -6,27
+e w/medium541 medium-electric-pole 0,27

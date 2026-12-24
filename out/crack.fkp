@@ -1,15 +1,15 @@
 fkp 3 crack
 cover power
-w 0 red medium1977 Loilhc_m_m
-w 1 red medium1975 Loillc1_m_m
-w 2 red medium1973 Loillc2_m_m
-w 3 copper medium1975 medium1973
-w 4 copper medium1977 medium1975
-w 5 red medium1975 medium1973
-w 6 red medium1977 medium1975
-e Loilhc_m_m chemical-plant 2,-37 S recipe=heavy-oil-cracking circuit_enabled=true circuit_condition='{"comparator":">","constant":4000,"first_signal":{"name":"heavy-oil","type":"fluid"}}'
-e Loillc1_m_m chemical-plant 8,-37 S recipe=light-oil-cracking circuit_enabled=true circuit_condition='{"comparator":">","constant":9000,"first_signal":{"name":"light-oil","type":"fluid"}}'
-e Loillc2_m_m chemical-plant 13,-37 S recipe=light-oil-cracking circuit_enabled=true circuit_condition='{"comparator":">","constant":9000,"first_signal":{"name":"light-oil","type":"fluid"}}'
-e medium1973 medium-electric-pole 17,-34
-e medium1975 medium-electric-pole 8,-34
-e medium1977 medium-electric-pole -1,-34
+w 0 red w/medium1977 w/Loilhc_m_m
+w 1 red w/medium1975 w/Loillc1_m_m
+w 2 red w/medium1973 w/Loillc2_m_m
+w 3 copper w/medium1975 w/medium1973
+w 4 copper w/medium1977 w/medium1975
+w 5 red w/medium1975 w/medium1973
+w 6 red w/medium1977 w/medium1975
+e w/Loilhc_m_m chemical-plant 2,-37 S recipe=heavy-oil-cracking circuit_enabled=true circuit_condition='{"comparator":">","constant":4000,"first_signal":{"name":"heavy-oil","type":"fluid"}}'
+e w/Loillc1_m_m chemical-plant 8,-37 S recipe=light-oil-cracking circuit_enabled=true circuit_condition='{"comparator":">","constant":9000,"first_signal":{"name":"light-oil","type":"fluid"}}'
+e w/Loillc2_m_m chemical-plant 13,-37 S recipe=light-oil-cracking circuit_enabled=true circuit_condition='{"comparator":">","constant":9000,"first_signal":{"name":"light-oil","type":"fluid"}}'
+e w/medium1973 medium-electric-pole 17,-34
+e w/medium1975 medium-electric-pole 8,-34
+e w/medium1977 medium-electric-pole -1,-34

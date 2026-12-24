@@ -1,21 +1,15 @@
 fkp 3 east0
 cover power
-w 0 copper medium971 medium49
-w 1 copper medium970 medium971
-w 2 copper medium965 medium41
-w 3 copper medium966 medium965
-w 4 copper medium967 medium966
-w 5 copper medium968 medium967
-w 6 copper medium969 medium968
-w 7 copper medium964 medium969
-e medium41 medium-electric-pole -19,43
-e medium49 medium-electric-pole 42,44
-e medium964 medium-electric-pole 24,46
-e medium965 medium-electric-pole -12,46
-e medium966 medium-electric-pole -4,46
-e medium967 medium-electric-pole 4,46
-e medium968 medium-electric-pole 12,46
-e medium969 medium-electric-pole 18,46
-e medium970 medium-electric-pole 33,48
-e medium971 medium-electric-pole 38,46
-e roboport963 roboport 27,46
+w 0 copper w/medium971 w/medium49
+w 1 copper w/medium970 w/medium971
+w 2 copper w/medium964 w/medium563
+w 3 copper w/medium969 w/medium964
+w 4 copper w/medium968 w/medium969
+e w/medium49 medium-electric-pole 42,44
+e w/medium563 medium-electric-pole 24,37
+e w/medium964 medium-electric-pole 24,46
+e w/medium968 medium-electric-pole 12,46
+e w/medium969 medium-electric-pole 18,46
+e w/medium970 medium-electric-pole 33,48
+e w/medium971 medium-electric-pole 38,46
+e w/roboport963 roboport 27,46

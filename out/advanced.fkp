@@ -1,4 +1,4 @@
 fkp 3 advanced
-e Loilr1_m_m oil-refinery 2,-22 recipe=advanced-oil-processing circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
-e Loilr2_m_m oil-refinery 10,-22 recipe=advanced-oil-processing circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
-e Loilr3_m_m oil-refinery 18,-22 recipe=advanced-oil-processing circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/Loilr1_m_m oil-refinery 2,-22 recipe=advanced-oil-processing circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/Loilr2_m_m oil-refinery 10,-22 recipe=advanced-oil-processing circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/Loilr3_m_m oil-refinery 18,-22 recipe=advanced-oil-processing circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'

@@ -15,7 +15,7 @@ def ring1b(w):
 def mall_oil(w):
     r = w.r1
     for row, k, i, n, st in [("U", 11, "pumpjack", 3, "mall_e"), ("L", 11, "chemical-plant", 6, "mall_f"), ("U", 12, "oil-refinery", 3, "mall_f"), ("L", 12, "assembling-machine-2", 40, "mall_e"),
-                             ("U", 13, "steel-furnace", 50, "mall_e"), ("L", 13, "storage-tank", 3, "mall_e"), ("U", 14, "stone-wall", 100, "mall_e"), ("L", 14, "big-electric-pole", 20, "mall_e")]: r.inner(row, k, i, n, st)
+                             ("U", 13, "steel-furnace", 50, "mall_e"), ("L", 13, "storage-tank", 3, "mall_e"), ("U", 14, "stone-wall", 100, "mall_e"), ("L", 14, "big-electric-pole", 20, "mall_e")]: r.inner(row, k, i, n, st, chest="passive-provider-chest" if k == 12 else "storage-chest")
 
 CEIL = {"assembling-machine-1": 10, "iron-plate": 260, "copper-plate": 190, "steel-plate": 80, "stone-brick": 50, "stone": 50, "coal": 40, "iron-stick": 60, "iron-gear-wheel": 110, "copper-cable": 160, "electronic-circuit": 150, "transport-belt": 40, "inserter": 40,
         "automation-science-pack": 70, "logistic-science-pack": 70, "chemical-science-pack": 70, "military-science-pack": 70, "pipe": 50, "plastic-bar": 60, "advanced-circuit": 60, "sulfur": 50, "engine-unit": 50, "firearm-magazine": 60, "battery": 50, "processing-unit": 50, "production-science-pack": 70, "utility-science-pack": 70, "space-science-pack": 70}

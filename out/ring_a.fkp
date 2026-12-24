@@ -1,322 +1,322 @@
 fkp 3 ring_a
 cover power
-w 0 copper medium538 medium39
-w 1 copper medium556 medium40
-w 2 copper medium547 medium40
-w 3 copper medium565 medium6
-w 4 copper medium543 medium565
-w 5 copper medium552 medium543
-w 6 copper medium561 medium552
-w 7 copper medium542 medium565
-w 8 copper medium551 medium542
-w 9 copper medium560 medium551
-w 10 copper medium539 medium538
-w 11 copper medium548 medium539
-w 12 copper medium557 medium548
-w 13 copper medium540 medium539
-w 14 copper medium549 medium540
-w 15 copper medium558 medium549
-w 16 copper medium541 medium542
-w 17 copper medium550 medium541
-w 18 copper medium559 medium550
-w 19 copper medium544 medium543
-w 20 copper medium553 medium544
-w 21 copper medium562 medium553
-w 22 copper medium545 medium544
-w 23 copper medium554 medium545
-w 24 copper medium563 medium554
-w 25 copper medium546 medium545
-w 26 copper medium555 medium546
-w 27 copper medium564 medium555
-w 28 copper medium7 medium565
-w 29 copper medium538 medium547
-w 30 copper medium538 medium270
-w 31 copper medium539 medium39
-w 32 copper medium540 medium541
-w 33 copper medium542 medium543
-w 34 copper medium546 medium46
-w 35 copper medium547 medium548
-w 36 copper medium547 medium556
-w 37 copper medium547 medium39
-w 38 copper medium547 medium270
-w 39 copper medium548 medium549
-w 40 copper medium549 medium550
-w 41 copper medium550 medium551
-w 42 copper medium551 medium552
-w 43 copper medium552 medium553
-w 44 copper medium553 medium554
-w 45 copper medium554 medium555
-w 46 copper medium555 medium47
-w 47 copper medium556 medium557
-w 48 copper medium556 medium41
-w 49 copper medium557 medium558
-w 50 copper medium558 medium559
-w 51 copper medium559 medium560
-w 52 copper medium560 medium561
-w 53 copper medium561 medium562
-w 54 copper medium562 medium563
-w 55 copper medium563 medium564
-w 56 red medium3 medium1
-w 57 red medium4 medium3
-w 58 red medium6 medium3
-w 59 red medium7 medium4
-w 60 red medium2 medium4
-w 61 red medium5 medium2
-w 62 red medium565 medium6
-w 63 red medium543 medium565
-w 64 red medium552 medium543
-w 65 red medium561 medium552
-w 66 red medium542 medium565
-w 67 red medium551 medium542
-w 68 red medium560 medium551
-w 69 red medium541 medium542
-w 70 red medium550 medium541
-w 71 red medium559 medium550
-w 72 red medium540 medium541
-w 73 red medium549 medium540
-w 74 red medium558 medium549
-w 75 red medium539 medium540
-w 76 red medium548 medium539
-w 77 red medium557 medium548
-w 78 red medium538 medium539
-w 79 red medium547 medium538
-w 80 red medium556 medium547
-w 81 red medium544 medium543
-w 82 red medium553 medium544
-w 83 red medium562 medium553
-w 84 red medium545 medium544
-w 85 red medium554 medium545
-w 86 red medium563 medium554
-w 87 red medium546 medium545
-w 88 red medium555 medium546
-w 89 red medium564 medium555
-w 90 green medium3 medium1
-w 91 green medium4 medium3
-w 92 green medium6 medium3
-w 93 green medium7 medium4
-w 94 green medium2 medium4
-w 95 green medium5 medium2
-w 96 green medium565 medium6
-w 97 green medium543 medium565
-w 98 green medium552 medium543
-w 99 green medium561 medium552
-w 100 green medium542 medium565
-w 101 green medium551 medium542
-w 102 green medium560 medium551
-w 103 green medium541 medium542
-w 104 green medium550 medium541
-w 105 green medium559 medium550
-w 106 green medium540 medium541
-w 107 green medium549 medium540
-w 108 green medium558 medium549
-w 109 green medium539 medium540
-w 110 green medium548 medium539
-w 111 green medium557 medium548
-w 112 green medium538 medium539
-w 113 green medium547 medium538
-w 114 green medium556 medium547
-w 115 green medium544 medium543
-w 116 green medium553 medium544
-w 117 green medium562 medium553
-w 118 green medium545 medium544
-w 119 green medium554 medium545
-w 120 green medium563 medium554
-w 121 green medium546 medium545
-w 122 green medium555 medium546
-w 123 green medium564 medium555
-w 124 red medium538 transport408
-w 125 green medium1 roboport566
-w 126 red medium556 transport567
-w 127 red medium547 transport568
-w 128 copper medium3 medium1
-w 129 copper medium4 medium3
-w 130 copper medium6 medium3
-w 131 copper medium7 medium4
-w 132 copper medium2 medium4
-w 133 copper medium5 medium2
-w 134 copper medium47 medium46
-w 135 copper medium40 medium39
-w 136 copper medium41 medium40
-w 137 copper medium270 medium39
-w 138 copper medium1 medium4
-w 139 copper medium3 medium7
-w 140 copper medium4 medium6
-w 141 copper medium5 medium7
-w 142 copper medium6 medium7
-w 143 copper medium40 medium270
-e medium1 medium-electric-pole 8,11
-e medium2 medium-electric-pole 21,13
-e medium270 medium-electric-pole -23,31
-e medium3 medium-electric-pole 10,14
-e medium39 medium-electric-pole -19,27
-e medium4 medium-electric-pole 14,14
-e medium40 medium-electric-pole -19,35
-e medium41 medium-electric-pole -19,43
-e medium46 medium-electric-pole 36,28
-e medium47 medium-electric-pole 36,32
-e medium5 medium-electric-pole 21,17
-e medium538 medium-electric-pole -18,27
-e medium539 medium-electric-pole -12,27
-e medium540 medium-electric-pole -6,27
-e medium541 medium-electric-pole 0,27
-e medium542 medium-electric-pole 6,27
-e medium543 medium-electric-pole 12,27
-e medium544 medium-electric-pole 18,27
-e medium545 medium-electric-pole 24,27
-e medium546 medium-electric-pole 30,27
-e medium547 medium-electric-pole -18,32
-e medium548 medium-electric-pole -12,32
-e medium549 medium-electric-pole -6,32
-e medium550 medium-electric-pole 0,32
-e medium551 medium-electric-pole 6,32
-e medium552 medium-electric-pole 12,32
-e medium553 medium-electric-pole 18,32
-e medium554 medium-electric-pole 24,32
-e medium555 medium-electric-pole 30,32
-e medium556 medium-electric-pole -18,37
-e medium557 medium-electric-pole -12,37
-e medium558 medium-electric-pole -6,37
-e medium559 medium-electric-pole 0,37
-e medium560 medium-electric-pole 6,37
-e medium561 medium-electric-pole 12,37
-e medium562 medium-electric-pole 18,37
-e medium563 medium-electric-pole 24,37
-e medium564 medium-electric-pole 30,37
-e medium565 medium-electric-pole 10,23
-e medium6 medium-electric-pole 10,18
-e medium7 medium-electric-pole 14,18
-e roboport566 roboport 8,8 read_items_mode=1 read_robot_stats=false
-e transport406 transport-belt -20,26 E
-e transport407 transport-belt -19,26 E
-e transport408 transport-belt -18,26 E circuit_read_hand_contents=true circuit_contents_read_mode=2
-e transport409 transport-belt -17,26 E
-e transport410 transport-belt -16,26 E
-e transport411 transport-belt -15,26 E
-e transport412 transport-belt -14,26 E
-e transport413 transport-belt -13,26 E
-e transport414 transport-belt -12,26 E
-e transport415 transport-belt -11,26 E
-e transport416 transport-belt -10,26 E
-e transport417 transport-belt -9,26 E
-e transport418 transport-belt -8,26 E
-e transport419 transport-belt -7,26 E
-e transport420 transport-belt -6,26 E
-e transport421 transport-belt -5,26 E
-e transport422 transport-belt -4,26 E
-e transport423 transport-belt -3,26 E
-e transport424 transport-belt -2,26 E
-e transport425 transport-belt -1,26 E
-e transport426 transport-belt 0,26 E
-e transport427 transport-belt 1,26 E
-e transport428 transport-belt 2,26 E
-e transport429 transport-belt 3,26 E
-e transport430 transport-belt 4,26 E
-e transport431 transport-belt 5,26 E
-e transport432 transport-belt 6,26 E
-e transport433 transport-belt 7,26 E
-e transport434 transport-belt 8,26 E
-e transport435 transport-belt 9,26 E
-e transport436 transport-belt 10,26 E
-e transport437 transport-belt 11,26 E
-e transport438 transport-belt 12,26 E
-e transport439 transport-belt 13,26 E
-e transport440 transport-belt 14,26 E
-e transport441 transport-belt 15,26 E
-e transport442 transport-belt 16,26 E
-e transport443 transport-belt 17,26 E
-e transport444 transport-belt 18,26 E
-e transport445 transport-belt 19,26 E
-e transport446 transport-belt 20,26 E
-e transport447 transport-belt 21,26 E
-e transport448 transport-belt 22,26 E
-e transport449 transport-belt 23,26 E
-e transport450 transport-belt 24,26 E
-e transport451 transport-belt 25,26 E
-e transport452 transport-belt 26,26 E
-e transport453 transport-belt 27,26 E
-e transport454 transport-belt 28,26 E
-e transport455 transport-belt 29,26 E
-e transport456 transport-belt 30,26 E
-e transport457 transport-belt 31,26 E
-e transport458 transport-belt 32,26 E
-e transport459 transport-belt 33,26 E
-e transport460 transport-belt 34,26 S
-e transport461 transport-belt 34,27 S
-e transport462 transport-belt 34,28 S
-e transport463 transport-belt 34,29 S
-e transport464 transport-belt 34,30 S
-e transport465 transport-belt 34,31 S
-e transport466 transport-belt 34,32 S
-e transport467 transport-belt 34,33 S
-e transport468 transport-belt 34,34 S
-e transport469 transport-belt 34,35 S
-e transport470 transport-belt 34,36 S
-e transport471 transport-belt 34,37 S
-e transport472 transport-belt 34,38 W
-e transport473 transport-belt 33,38 W
-e transport474 transport-belt 32,38 W
-e transport475 transport-belt 31,38 W
-e transport476 transport-belt 30,38 W
-e transport477 transport-belt 29,38 W
-e transport478 transport-belt 28,38 W
-e transport479 transport-belt 27,38 W
-e transport480 transport-belt 26,38 W
-e transport481 transport-belt 25,38 W
-e transport482 transport-belt 24,38 W
-e transport483 transport-belt 23,38 W
-e transport484 transport-belt 22,38 W
-e transport485 transport-belt 21,38 W
-e transport486 transport-belt 20,38 W
-e transport487 transport-belt 19,38 W
-e transport488 transport-belt 18,38 W
-e transport489 transport-belt 17,38 W
-e transport490 transport-belt 16,38 W
-e transport491 transport-belt 15,38 W
-e transport492 transport-belt 14,38 W
-e transport493 transport-belt 13,38 W
-e transport494 transport-belt 12,38 W
-e transport495 transport-belt 11,38 W
-e transport496 transport-belt 10,38 W
-e transport497 transport-belt 9,38 W
-e transport498 transport-belt 8,38 W
-e transport499 transport-belt 7,38 W
-e transport500 transport-belt 6,38 W
-e transport501 transport-belt 5,38 W
-e transport502 transport-belt 4,38 W
-e transport503 transport-belt 3,38 W
-e transport504 transport-belt 2,38 W
-e transport505 transport-belt 1,38 W
-e transport506 transport-belt 0,38 W
-e transport507 transport-belt -1,38 W
-e transport508 transport-belt -2,38 W
-e transport509 transport-belt -3,38 W
-e transport510 transport-belt -4,38 W
-e transport511 transport-belt -5,38 W
-e transport512 transport-belt -6,38 W
-e transport513 transport-belt -7,38 W
-e transport514 transport-belt -8,38 W
-e transport515 transport-belt -9,38 W
-e transport516 transport-belt -10,38 W
-e transport517 transport-belt -11,38 W
-e transport518 transport-belt -12,38 W
-e transport519 transport-belt -13,38 W
-e transport520 transport-belt -14,38 W
-e transport521 transport-belt -15,38 W
-e transport522 transport-belt -16,38 W
-e transport523 transport-belt -17,38 W
-e transport524 transport-belt -18,38 W
-e transport525 transport-belt -19,38 W
-e transport526 transport-belt -20,38 N
-e transport527 transport-belt -20,37 N
-e transport528 transport-belt -20,36 N
-e transport529 transport-belt -20,35 N
-e transport530 transport-belt -20,34 N
-e transport531 transport-belt -20,33 N
-e transport532 transport-belt -20,32 N
-e transport533 transport-belt -20,31 N
-e transport534 transport-belt -20,30 N
-e transport535 transport-belt -20,29 N
-e transport536 transport-belt -20,28 N
-e transport537 transport-belt -20,27 N
-e transport567 transport-belt -21,36 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-plate","type":"item"}}'
-e transport568 transport-belt -21,30 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":130,"first_signal":{"name":"copper-plate","type":"item"}}'
+w 0 copper w/medium538 w/medium39
+w 1 copper w/medium556 w/medium40
+w 2 copper w/medium547 w/medium40
+w 3 copper w/medium565 w/medium6
+w 4 copper w/medium543 w/medium565
+w 5 copper w/medium552 w/medium543
+w 6 copper w/medium561 w/medium552
+w 7 copper w/medium542 w/medium565
+w 8 copper w/medium551 w/medium542
+w 9 copper w/medium560 w/medium551
+w 10 copper w/medium539 w/medium538
+w 11 copper w/medium548 w/medium539
+w 12 copper w/medium557 w/medium548
+w 13 copper w/medium540 w/medium539
+w 14 copper w/medium549 w/medium540
+w 15 copper w/medium558 w/medium549
+w 16 copper w/medium541 w/medium542
+w 17 copper w/medium550 w/medium541
+w 18 copper w/medium559 w/medium550
+w 19 copper w/medium544 w/medium543
+w 20 copper w/medium553 w/medium544
+w 21 copper w/medium562 w/medium553
+w 22 copper w/medium545 w/medium544
+w 23 copper w/medium554 w/medium545
+w 24 copper w/medium563 w/medium554
+w 25 copper w/medium546 w/medium545
+w 26 copper w/medium555 w/medium546
+w 27 copper w/medium564 w/medium555
+w 28 copper w/medium7 w/medium565
+w 29 copper w/medium538 w/medium547
+w 30 copper w/medium538 w/medium270
+w 31 copper w/medium539 w/medium39
+w 32 copper w/medium540 w/medium541
+w 33 copper w/medium542 w/medium543
+w 34 copper w/medium546 w/medium46
+w 35 copper w/medium547 w/medium548
+w 36 copper w/medium547 w/medium556
+w 37 copper w/medium547 w/medium39
+w 38 copper w/medium547 w/medium270
+w 39 copper w/medium548 w/medium549
+w 40 copper w/medium549 w/medium550
+w 41 copper w/medium550 w/medium551
+w 42 copper w/medium551 w/medium552
+w 43 copper w/medium552 w/medium553
+w 44 copper w/medium553 w/medium554
+w 45 copper w/medium554 w/medium555
+w 46 copper w/medium555 w/medium47
+w 47 copper w/medium556 w/medium557
+w 48 copper w/medium556 w/medium41
+w 49 copper w/medium557 w/medium558
+w 50 copper w/medium558 w/medium559
+w 51 copper w/medium559 w/medium560
+w 52 copper w/medium560 w/medium561
+w 53 copper w/medium561 w/medium562
+w 54 copper w/medium562 w/medium563
+w 55 copper w/medium563 w/medium564
+w 56 red w/medium3 w/medium1
+w 57 red w/medium4 w/medium3
+w 58 red w/medium6 w/medium3
+w 59 red w/medium7 w/medium4
+w 60 red w/medium2 w/medium4
+w 61 red w/medium5 w/medium2
+w 62 red w/medium565 w/medium6
+w 63 red w/medium543 w/medium565
+w 64 red w/medium552 w/medium543
+w 65 red w/medium561 w/medium552
+w 66 red w/medium542 w/medium565
+w 67 red w/medium551 w/medium542
+w 68 red w/medium560 w/medium551
+w 69 red w/medium541 w/medium542
+w 70 red w/medium550 w/medium541
+w 71 red w/medium559 w/medium550
+w 72 red w/medium540 w/medium541
+w 73 red w/medium549 w/medium540
+w 74 red w/medium558 w/medium549
+w 75 red w/medium539 w/medium540
+w 76 red w/medium548 w/medium539
+w 77 red w/medium557 w/medium548
+w 78 red w/medium538 w/medium539
+w 79 red w/medium547 w/medium538
+w 80 red w/medium556 w/medium547
+w 81 red w/medium544 w/medium543
+w 82 red w/medium553 w/medium544
+w 83 red w/medium562 w/medium553
+w 84 red w/medium545 w/medium544
+w 85 red w/medium554 w/medium545
+w 86 red w/medium563 w/medium554
+w 87 red w/medium546 w/medium545
+w 88 red w/medium555 w/medium546
+w 89 red w/medium564 w/medium555
+w 90 green w/medium3 w/medium1
+w 91 green w/medium4 w/medium3
+w 92 green w/medium6 w/medium3
+w 93 green w/medium7 w/medium4
+w 94 green w/medium2 w/medium4
+w 95 green w/medium5 w/medium2
+w 96 green w/medium565 w/medium6
+w 97 green w/medium543 w/medium565
+w 98 green w/medium552 w/medium543
+w 99 green w/medium561 w/medium552
+w 100 green w/medium542 w/medium565
+w 101 green w/medium551 w/medium542
+w 102 green w/medium560 w/medium551
+w 103 green w/medium541 w/medium542
+w 104 green w/medium550 w/medium541
+w 105 green w/medium559 w/medium550
+w 106 green w/medium540 w/medium541
+w 107 green w/medium549 w/medium540
+w 108 green w/medium558 w/medium549
+w 109 green w/medium539 w/medium540
+w 110 green w/medium548 w/medium539
+w 111 green w/medium557 w/medium548
+w 112 green w/medium538 w/medium539
+w 113 green w/medium547 w/medium538
+w 114 green w/medium556 w/medium547
+w 115 green w/medium544 w/medium543
+w 116 green w/medium553 w/medium544
+w 117 green w/medium562 w/medium553
+w 118 green w/medium545 w/medium544
+w 119 green w/medium554 w/medium545
+w 120 green w/medium563 w/medium554
+w 121 green w/medium546 w/medium545
+w 122 green w/medium555 w/medium546
+w 123 green w/medium564 w/medium555
+w 124 red w/medium538 w/transport408
+w 125 green w/medium1 w/roboport566
+w 126 red w/medium556 w/transport567
+w 127 red w/medium547 w/transport568
+w 128 copper w/medium3 w/medium1
+w 129 copper w/medium4 w/medium3
+w 130 copper w/medium6 w/medium3
+w 131 copper w/medium7 w/medium4
+w 132 copper w/medium2 w/medium4
+w 133 copper w/medium5 w/medium2
+w 134 copper w/medium47 w/medium46
+w 135 copper w/medium40 w/medium39
+w 136 copper w/medium41 w/medium40
+w 137 copper w/medium270 w/medium39
+w 138 copper w/medium1 w/medium4
+w 139 copper w/medium3 w/medium7
+w 140 copper w/medium4 w/medium6
+w 141 copper w/medium5 w/medium7
+w 142 copper w/medium6 w/medium7
+w 143 copper w/medium40 w/medium270
+e w/medium1 medium-electric-pole 8,11
+e w/medium2 medium-electric-pole 21,13
+e w/medium270 medium-electric-pole -23,31
+e w/medium3 medium-electric-pole 10,14
+e w/medium39 medium-electric-pole -19,27
+e w/medium4 medium-electric-pole 14,14
+e w/medium40 medium-electric-pole -19,35
+e w/medium41 medium-electric-pole -19,43
+e w/medium46 medium-electric-pole 36,28
+e w/medium47 medium-electric-pole 36,32
+e w/medium5 medium-electric-pole 21,17
+e w/medium538 medium-electric-pole -18,27
+e w/medium539 medium-electric-pole -12,27
+e w/medium540 medium-electric-pole -6,27
+e w/medium541 medium-electric-pole 0,27
+e w/medium542 medium-electric-pole 6,27
+e w/medium543 medium-electric-pole 12,27
+e w/medium544 medium-electric-pole 18,27
+e w/medium545 medium-electric-pole 24,27
+e w/medium546 medium-electric-pole 30,27
+e w/medium547 medium-electric-pole -18,32
+e w/medium548 medium-electric-pole -12,32
+e w/medium549 medium-electric-pole -6,32
+e w/medium550 medium-electric-pole 0,32
+e w/medium551 medium-electric-pole 6,32
+e w/medium552 medium-electric-pole 12,32
+e w/medium553 medium-electric-pole 18,32
+e w/medium554 medium-electric-pole 24,32
+e w/medium555 medium-electric-pole 30,32
+e w/medium556 medium-electric-pole -18,37
+e w/medium557 medium-electric-pole -12,37
+e w/medium558 medium-electric-pole -6,37
+e w/medium559 medium-electric-pole 0,37
+e w/medium560 medium-electric-pole 6,37
+e w/medium561 medium-electric-pole 12,37
+e w/medium562 medium-electric-pole 18,37
+e w/medium563 medium-electric-pole 24,37
+e w/medium564 medium-electric-pole 30,37
+e w/medium565 medium-electric-pole 10,23
+e w/medium6 medium-electric-pole 10,18
+e w/medium7 medium-electric-pole 14,18
+e w/roboport566 roboport 8,8 read_items_mode=1 read_robot_stats=false
+e w/transport406 transport-belt -20,26 E
+e w/transport407 transport-belt -19,26 E
+e w/transport408 transport-belt -18,26 E circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport409 transport-belt -17,26 E
+e w/transport410 transport-belt -16,26 E
+e w/transport411 transport-belt -15,26 E
+e w/transport412 transport-belt -14,26 E
+e w/transport413 transport-belt -13,26 E
+e w/transport414 transport-belt -12,26 E
+e w/transport415 transport-belt -11,26 E
+e w/transport416 transport-belt -10,26 E
+e w/transport417 transport-belt -9,26 E
+e w/transport418 transport-belt -8,26 E
+e w/transport419 transport-belt -7,26 E
+e w/transport420 transport-belt -6,26 E
+e w/transport421 transport-belt -5,26 E
+e w/transport422 transport-belt -4,26 E
+e w/transport423 transport-belt -3,26 E
+e w/transport424 transport-belt -2,26 E
+e w/transport425 transport-belt -1,26 E
+e w/transport426 transport-belt 0,26 E
+e w/transport427 transport-belt 1,26 E
+e w/transport428 transport-belt 2,26 E
+e w/transport429 transport-belt 3,26 E
+e w/transport430 transport-belt 4,26 E
+e w/transport431 transport-belt 5,26 E
+e w/transport432 transport-belt 6,26 E
+e w/transport433 transport-belt 7,26 E
+e w/transport434 transport-belt 8,26 E
+e w/transport435 transport-belt 9,26 E
+e w/transport436 transport-belt 10,26 E
+e w/transport437 transport-belt 11,26 E
+e w/transport438 transport-belt 12,26 E
+e w/transport439 transport-belt 13,26 E
+e w/transport440 transport-belt 14,26 E
+e w/transport441 transport-belt 15,26 E
+e w/transport442 transport-belt 16,26 E
+e w/transport443 transport-belt 17,26 E
+e w/transport444 transport-belt 18,26 E
+e w/transport445 transport-belt 19,26 E
+e w/transport446 transport-belt 20,26 E
+e w/transport447 transport-belt 21,26 E
+e w/transport448 transport-belt 22,26 E
+e w/transport449 transport-belt 23,26 E
+e w/transport450 transport-belt 24,26 E
+e w/transport451 transport-belt 25,26 E
+e w/transport452 transport-belt 26,26 E
+e w/transport453 transport-belt 27,26 E
+e w/transport454 transport-belt 28,26 E
+e w/transport455 transport-belt 29,26 E
+e w/transport456 transport-belt 30,26 E
+e w/transport457 transport-belt 31,26 E
+e w/transport458 transport-belt 32,26 E
+e w/transport459 transport-belt 33,26 E
+e w/transport460 transport-belt 34,26 S
+e w/transport461 transport-belt 34,27 S
+e w/transport462 transport-belt 34,28 S
+e w/transport463 transport-belt 34,29 S
+e w/transport464 transport-belt 34,30 S
+e w/transport465 transport-belt 34,31 S
+e w/transport466 transport-belt 34,32 S
+e w/transport467 transport-belt 34,33 S
+e w/transport468 transport-belt 34,34 S
+e w/transport469 transport-belt 34,35 S
+e w/transport470 transport-belt 34,36 S
+e w/transport471 transport-belt 34,37 S
+e w/transport472 transport-belt 34,38 W
+e w/transport473 transport-belt 33,38 W
+e w/transport474 transport-belt 32,38 W
+e w/transport475 transport-belt 31,38 W
+e w/transport476 transport-belt 30,38 W
+e w/transport477 transport-belt 29,38 W
+e w/transport478 transport-belt 28,38 W
+e w/transport479 transport-belt 27,38 W
+e w/transport480 transport-belt 26,38 W
+e w/transport481 transport-belt 25,38 W
+e w/transport482 transport-belt 24,38 W
+e w/transport483 transport-belt 23,38 W
+e w/transport484 transport-belt 22,38 W
+e w/transport485 transport-belt 21,38 W
+e w/transport486 transport-belt 20,38 W
+e w/transport487 transport-belt 19,38 W
+e w/transport488 transport-belt 18,38 W
+e w/transport489 transport-belt 17,38 W
+e w/transport490 transport-belt 16,38 W
+e w/transport491 transport-belt 15,38 W
+e w/transport492 transport-belt 14,38 W
+e w/transport493 transport-belt 13,38 W
+e w/transport494 transport-belt 12,38 W
+e w/transport495 transport-belt 11,38 W
+e w/transport496 transport-belt 10,38 W
+e w/transport497 transport-belt 9,38 W
+e w/transport498 transport-belt 8,38 W
+e w/transport499 transport-belt 7,38 W
+e w/transport500 transport-belt 6,38 W
+e w/transport501 transport-belt 5,38 W
+e w/transport502 transport-belt 4,38 W
+e w/transport503 transport-belt 3,38 W
+e w/transport504 transport-belt 2,38 W
+e w/transport505 transport-belt 1,38 W
+e w/transport506 transport-belt 0,38 W
+e w/transport507 transport-belt -1,38 W
+e w/transport508 transport-belt -2,38 W
+e w/transport509 transport-belt -3,38 W
+e w/transport510 transport-belt -4,38 W
+e w/transport511 transport-belt -5,38 W
+e w/transport512 transport-belt -6,38 W
+e w/transport513 transport-belt -7,38 W
+e w/transport514 transport-belt -8,38 W
+e w/transport515 transport-belt -9,38 W
+e w/transport516 transport-belt -10,38 W
+e w/transport517 transport-belt -11,38 W
+e w/transport518 transport-belt -12,38 W
+e w/transport519 transport-belt -13,38 W
+e w/transport520 transport-belt -14,38 W
+e w/transport521 transport-belt -15,38 W
+e w/transport522 transport-belt -16,38 W
+e w/transport523 transport-belt -17,38 W
+e w/transport524 transport-belt -18,38 W
+e w/transport525 transport-belt -19,38 W
+e w/transport526 transport-belt -20,38 N
+e w/transport527 transport-belt -20,37 N
+e w/transport528 transport-belt -20,36 N
+e w/transport529 transport-belt -20,35 N
+e w/transport530 transport-belt -20,34 N
+e w/transport531 transport-belt -20,33 N
+e w/transport532 transport-belt -20,32 N
+e w/transport533 transport-belt -20,31 N
+e w/transport534 transport-belt -20,30 N
+e w/transport535 transport-belt -20,29 N
+e w/transport536 transport-belt -20,28 N
+e w/transport537 transport-belt -20,27 N
+e w/transport567 transport-belt -21,36 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-plate","type":"item"}}'
+e w/transport568 transport-belt -21,30 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":130,"first_signal":{"name":"copper-plate","type":"item"}}'

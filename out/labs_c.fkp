@@ -1,0 +1,45 @@
+fkp 3 labs_c
+cover power
+w 0 copper w/medium2547 w/medium41
+w 1 copper w/medium2548 w/medium2547
+w 2 copper w/medium2549 w/medium2548
+w 3 copper w/medium2550 w/medium2549
+w 4 copper w/medium556 w/medium2547
+w 5 copper w/medium557 w/medium2547
+w 6 copper w/medium557 w/medium2548
+w 7 copper w/medium558 w/medium2548
+w 8 copper w/medium558 w/medium2549
+w 9 copper w/medium559 w/medium2549
+w 10 copper w/medium559 w/medium2550
+w 11 copper w/medium560 w/medium2550
+w 12 copper w/medium556 w/medium557
+w 13 copper w/medium556 w/medium41
+w 14 copper w/medium557 w/medium558
+w 15 copper w/medium558 w/medium559
+w 16 copper w/medium559 w/medium560
+e w/inserter2551 inserter -17,43 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":50,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter2553 inserter -14,43 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":50,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter2555 inserter -11,43 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":50,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter2557 inserter -8,43 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":50,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter2559 inserter -5,43 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":50,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter2561 inserter -2,43 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":50,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter2563 inserter 1,43 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":50,"first_signal":{"name":"coal","type":"item"}}'
+e w/inserter2565 inserter 4,43 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":50,"first_signal":{"name":"coal","type":"item"}}'
+e w/lab2552 lab -17,45
+e w/lab2554 lab -14,45
+e w/lab2556 lab -11,45
+e w/lab2558 lab -8,45
+e w/lab2560 lab -5,45
+e w/lab2562 lab -2,45
+e w/lab2564 lab 1,45
+e w/lab2566 lab 4,45
+e w/medium2547 medium-electric-pole -15,43
+e w/medium2548 medium-electric-pole -9,43
+e w/medium2549 medium-electric-pole -3,43
+e w/medium2550 medium-electric-pole 3,43
+e w/medium41 medium-electric-pole -19,43
+e w/medium556 medium-electric-pole -18,37
+e w/medium557 medium-electric-pole -12,37
+e w/medium558 medium-electric-pole -6,37
+e w/medium559 medium-electric-pole 0,37
+e w/medium560 medium-electric-pole 6,37

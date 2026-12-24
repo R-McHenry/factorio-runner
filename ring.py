@@ -3,9 +3,8 @@ stops at the store's. Slots stand every 3 cells: T above the loop, B below it (m
 from growth import *
 
 class Ring:
-    X0 = -20
-    def __init__(s, w, y0, net, n=17, st="ring_a", tier="transport-belt"):
-        s.w, s.y0, s.net, s.n, s.x1 = w, y0, net, n, s.X0 + 3 * n + 3
+    def __init__(s, w, y0, net, n=17, st="ring_a", tier="transport-belt", x0=-20):
+        s.X0 = x0; s.w, s.y0, s.net, s.n, s.x1 = w, y0, net, n, s.X0 + 3 * n + 3
         with w.stage(st):
             b = w.belt([(s.X0, y0), (s.x1, y0), (s.x1, y0 + 12), (s.X0, y0 + 12), (s.X0, y0 + 1)], tier)
             b[-1].d = "N"; read_belt(b[2]); w.hang(b[2], "red", net)
@@ -29,6 +28,16 @@ class Ring:
             if (ox, s.y0 + 6) not in w.at: w.put(chest, ox, s.y0 + 6)
             if chain: w.put("inserter", x, s.y0 + (5 if u else 7), b)
         return m
+    def back(s, row, k, recipe, n, st, am="assembling-machine-1", inp="inserter", out="inserter"):
+        """An inside machine that makes for the loop: both hands on the loop's side."""
+        w, x = s.w, s.xc(k); u = row == "U"; h = s.y0 + (1 if u else 11); c = dict(on=(recipe, "<", n), wire="red:" + s.net)
+        with w.stage(st):
+            w.put(am, x, s.y0 + (3 if u else 9), recipe=recipe, **c); w.put(inp, x, h, "N" if u else "S"); w.put(out, x + 1, h, "S" if u else "N", **c)
+    def tap(s, k, item, n, st, chest="storage-chest"):
+        """A hand that takes one item off the loop into the store, up to n there."""
+        w, x = s.w, s.xc(k)
+        with w.stage(st):
+            w.put("inserter", x, s.y0 + 11, "S", use_filters=True, filters=[{"index": 1, "name": item, "quality": "normal", "comparator": "="}], logi=(item, "<", n)); w.put(chest, x, s.y0 + 10)
     def lab(s, row, k, st, gate=("automation-science-pack", ">", 2)):
         w, x = s.w, s.xc(k); t = row == "T"
         with w.stage(st):

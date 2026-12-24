@@ -57,7 +57,7 @@ class World:
         yield; s.cur = old
     def put(s, name, x, y, d="N", key=None, on=None, wire=None, cb=None, logi=None, **attrs):
         """`on`: the gate, (signal, op, constant). `wire`: "red:NET green:NET", the pole nets it hangs on. `logi`: a gate read from the robots' network with no wire."""
-        s.n += 1; key = key or f"{name.split('-')[0]}{s.n}"; a = dict(attrs)
+        s.n += 1; key = 'w/' + (key or f"{name.split('-')[0]}{s.n}"); a = dict(attrs)
         if on: a["circuit_enabled"] = True; a["circuit_condition"] = cond(on)
         if logi: a["connect_to_logistic_network"] = True; a["logistic_condition"] = cond(logi)
         if name.endswith('mining-drill') and on: a['circuit_read_resources'] = False        # else the ore under the drill counts as ore on the belt

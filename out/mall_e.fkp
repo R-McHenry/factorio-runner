@@ -1,58 +1,58 @@
 fkp 3 mall_e
 cover power
-w 0 green medium544 assembling932
-w 1 green medium553 inserter934
-w 2 green medium562 assembling943
-w 3 green medium553 inserter945
-w 4 green medium545 assembling946
-w 5 green medium554 inserter948
-w 6 green medium563 assembling950
-w 7 green medium554 inserter952
-w 8 green medium545 assembling953
-w 9 green medium554 inserter955
-w 10 green medium563 assembling957
-w 11 green medium554 inserter959
-w 12 copper medium553 medium544
-w 13 copper medium562 medium553
-w 14 copper medium545 medium544
-w 15 copper medium554 medium545
-w 16 copper medium563 medium554
-w 17 copper medium553 medium554
-w 18 copper medium562 medium563
-w 19 red medium553 medium544
-w 20 red medium562 medium553
-w 21 red medium545 medium544
-w 22 red medium554 medium545
-w 23 red medium563 medium554
-w 24 green medium553 medium544
-w 25 green medium562 medium553
-w 26 green medium545 medium544
-w 27 green medium554 medium545
-w 28 green medium563 medium554
-e assembling932 assembling-machine-1 16,29 recipe=pumpjack circuit_enabled=true circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"pumpjack","type":"item"}}'
-e assembling943 assembling-machine-1 19,35 recipe=assembling-machine-2 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
-e assembling946 assembling-machine-1 22,29 recipe=steel-furnace circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"steel-furnace","type":"item"}}'
-e assembling950 assembling-machine-1 22,35 recipe=storage-tank circuit_enabled=true circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"storage-tank","type":"item"}}'
-e assembling953 assembling-machine-1 25,29 recipe=stone-wall circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"stone-wall","type":"item"}}'
-e assembling957 assembling-machine-1 25,35 recipe=big-electric-pole circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"big-electric-pole","type":"item"}}'
-e inserter933 inserter 16,27
-e inserter934 inserter 16,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"pumpjack","type":"item"}}'
-e inserter944 inserter 19,37 S
-e inserter945 inserter 19,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
-e inserter947 inserter 22,27
-e inserter948 inserter 22,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"steel-furnace","type":"item"}}'
-e inserter951 inserter 22,37 S
-e inserter952 inserter 22,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"storage-tank","type":"item"}}'
-e inserter954 inserter 25,27
-e inserter955 inserter 25,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"stone-wall","type":"item"}}'
-e inserter958 inserter 25,37 S
-e inserter959 inserter 25,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"big-electric-pole","type":"item"}}'
-e medium544 medium-electric-pole 18,27
-e medium545 medium-electric-pole 24,27
-e medium553 medium-electric-pole 18,32
-e medium554 medium-electric-pole 24,32
-e medium562 medium-electric-pole 18,37
-e medium563 medium-electric-pole 24,37
-e storage935 storage-chest 16,32
-e storage949 storage-chest 22,32
-e storage956 storage-chest 25,32
+w 0 green w/medium544 w/assembling932
+w 1 green w/medium553 w/inserter934
+w 2 green w/medium562 w/assembling943
+w 3 green w/medium553 w/inserter945
+w 4 green w/medium545 w/assembling946
+w 5 green w/medium554 w/inserter948
+w 6 green w/medium563 w/assembling950
+w 7 green w/medium554 w/inserter952
+w 8 green w/medium545 w/assembling953
+w 9 green w/medium554 w/inserter955
+w 10 green w/medium563 w/assembling957
+w 11 green w/medium554 w/inserter959
+w 12 copper w/medium553 w/medium544
+w 13 copper w/medium562 w/medium553
+w 14 copper w/medium545 w/medium544
+w 15 copper w/medium554 w/medium545
+w 16 copper w/medium563 w/medium554
+w 17 copper w/medium553 w/medium554
+w 18 copper w/medium562 w/medium563
+w 19 red w/medium553 w/medium544
+w 20 red w/medium562 w/medium553
+w 21 red w/medium545 w/medium544
+w 22 red w/medium554 w/medium545
+w 23 red w/medium563 w/medium554
+w 24 green w/medium553 w/medium544
+w 25 green w/medium562 w/medium553
+w 26 green w/medium545 w/medium544
+w 27 green w/medium554 w/medium545
+w 28 green w/medium563 w/medium554
+e w/assembling932 assembling-machine-1 16,29 recipe=pumpjack circuit_enabled=true circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"pumpjack","type":"item"}}'
+e w/assembling943 assembling-machine-1 19,35 recipe=assembling-machine-2 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+e w/assembling946 assembling-machine-1 22,29 recipe=steel-furnace circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"steel-furnace","type":"item"}}'
+e w/assembling950 assembling-machine-1 22,35 recipe=storage-tank circuit_enabled=true circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"storage-tank","type":"item"}}'
+e w/assembling953 assembling-machine-1 25,29 recipe=stone-wall circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"stone-wall","type":"item"}}'
+e w/assembling957 assembling-machine-1 25,35 recipe=big-electric-pole circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"big-electric-pole","type":"item"}}'
+e w/inserter933 inserter 16,27
+e w/inserter934 inserter 16,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"pumpjack","type":"item"}}'
+e w/inserter944 inserter 19,37 S
+e w/inserter945 inserter 19,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+e w/inserter947 inserter 22,27
+e w/inserter948 inserter 22,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"steel-furnace","type":"item"}}'
+e w/inserter951 inserter 22,37 S
+e w/inserter952 inserter 22,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"storage-tank","type":"item"}}'
+e w/inserter954 inserter 25,27
+e w/inserter955 inserter 25,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"stone-wall","type":"item"}}'
+e w/inserter958 inserter 25,37 S
+e w/inserter959 inserter 25,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"big-electric-pole","type":"item"}}'
+e w/medium544 medium-electric-pole 18,27
+e w/medium545 medium-electric-pole 24,27
+e w/medium553 medium-electric-pole 18,32
+e w/medium554 medium-electric-pole 24,32
+e w/medium562 medium-electric-pole 18,37
+e w/medium563 medium-electric-pole 24,37
+e w/storage935 storage-chest 16,32
+e w/storage949 storage-chest 22,32
+e w/storage956 storage-chest 25,32

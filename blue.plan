@@ -1,0 +1,72 @@
+# The second loop: red circuits, engines, chemical science; a second row of labs; the feeder brings the blue packs to the first loop.
+from oil
+on keep repeat 1m when alert no-research do research plastics sulfur-processing advanced-circuit chemical-science-pack battery modules concrete
+[ decon -12,46,-12,46
+  decon -4,46,-4,46
+  decon 4,46,4,46
+  paste out/labs_c.fkp @0,0 ghosts
+  a: paste out/ring2_a.fkp @0,0 ghosts
+  when built a
+  when research advanced-circuit
+  b: paste out/ring2_b.fkp @0,0 ghosts
+  c: paste out/ring2_c.fkp @0,0 ghosts
+  when research chemical-science-pack
+  d: paste out/ring2_d.fkp @0,0 ghosts
+  paste out/feed1.fkp @0,0 ghosts
+  when built b and built c and built d
+  save blue
+  when made chemical-science-pack >= 100
+  save blue2
+]
+[ g: paste out/guard.fkp @0,0 ghosts
+  when built g and have firearm-magazine >= 300
+  carry firearm-magazine 6 in @-64,14 --name gun-turret
+  carry firearm-magazine 6 in @-64,17 --name gun-turret
+  carry firearm-magazine 6 in @-61,14 --name gun-turret
+  carry firearm-magazine 6 in @-61,17 --name gun-turret
+  carry firearm-magazine 6 in @-64,44 --name gun-turret
+  carry firearm-magazine 6 in @-64,47 --name gun-turret
+  carry firearm-magazine 6 in @-61,44 --name gun-turret
+  carry firearm-magazine 6 in @-61,47 --name gun-turret
+  carry firearm-magazine 6 in @-60,78 --name gun-turret
+  carry firearm-magazine 6 in @-60,81 --name gun-turret
+  carry firearm-magazine 6 in @-57,78 --name gun-turret
+  carry firearm-magazine 6 in @-57,81 --name gun-turret
+  carry firearm-magazine 6 in @-30,94 --name gun-turret
+  carry firearm-magazine 6 in @-30,97 --name gun-turret
+  carry firearm-magazine 6 in @-27,94 --name gun-turret
+  carry firearm-magazine 6 in @-27,97 --name gun-turret
+  carry firearm-magazine 6 in @0,92 --name gun-turret
+  carry firearm-magazine 6 in @0,95 --name gun-turret
+  carry firearm-magazine 6 in @3,92 --name gun-turret
+  carry firearm-magazine 6 in @3,95 --name gun-turret
+  carry firearm-magazine 6 in @-46,-8 --name gun-turret
+  carry firearm-magazine 6 in @-46,-5 --name gun-turret
+  carry firearm-magazine 6 in @-43,-8 --name gun-turret
+  carry firearm-magazine 6 in @-43,-5 --name gun-turret
+  carry firearm-magazine 6 in @0,-60 --name gun-turret
+  carry firearm-magazine 6 in @0,-57 --name gun-turret
+  carry firearm-magazine 6 in @3,-60 --name gun-turret
+  carry firearm-magazine 6 in @3,-57 --name gun-turret
+  carry firearm-magazine 6 in @34,-58 --name gun-turret
+  carry firearm-magazine 6 in @34,-55 --name gun-turret
+  carry firearm-magazine 6 in @37,-58 --name gun-turret
+  carry firearm-magazine 6 in @37,-55 --name gun-turret
+  carry firearm-magazine 6 in @66,-46 --name gun-turret
+  carry firearm-magazine 6 in @66,-43 --name gun-turret
+  carry firearm-magazine 6 in @69,-46 --name gun-turret
+  carry firearm-magazine 6 in @69,-43 --name gun-turret
+  carry firearm-magazine 6 in @96,-10 --name gun-turret
+  carry firearm-magazine 6 in @96,-7 --name gun-turret
+  carry firearm-magazine 6 in @99,-10 --name gun-turret
+  carry firearm-magazine 6 in @99,-7 --name gun-turret
+  carry firearm-magazine 6 in @95,22 --name gun-turret
+  carry firearm-magazine 6 in @95,25 --name gun-turret
+  carry firearm-magazine 6 in @98,22 --name gun-turret
+  carry firearm-magazine 6 in @98,25 --name gun-turret
+  carry firearm-magazine 6 in @70,66 --name gun-turret
+  carry firearm-magazine 6 in @70,69 --name gun-turret
+  carry firearm-magazine 6 in @73,66 --name gun-turret
+  carry firearm-magazine 6 in @73,69 --name gun-turret
+]
+end +90m

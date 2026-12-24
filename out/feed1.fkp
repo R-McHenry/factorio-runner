@@ -1,11 +1,11 @@
 fkp 3 feed1
 cover power
-w 0 red medium565 arithmetic878.in
-w 1 green arithmetic878.out constant877
-w 2 green constant877 fast876
-w 3 red constant877 requester875
-e arithmetic878 arithmetic-combinator 11,24 arithmetic_conditions='{"first_signal":{"name":"signal-each","type":"virtual"},"operation":"*","output_signal":{"name":"signal-each","type":"virtual"},"second_constant":-1}'
-e constant877 constant-combinator 11,22 sections='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"stone-brick","quality":"normal","type":"item"},{"comparator":"=","count":20,"index":2,"name":"stone","quality":"normal","type":"item"},{"comparator":"=","count":10,"index":3,"name":"coal","quality":"normal","type":"item"},{"comparator":"=","count":30,"index":4,"name":"iron-stick","quality":"normal","type":"item"},{"comparator":"=","count":20,"index":5,"name":"pipe","quality":"normal","type":"item"},{"comparator":"=","count":4,"index":6,"name":"assembling-machine-1","quality":"normal","type":"item"}],"index":1}]}'
-e fast876 fast-inserter 9,25 circuit_set_filters=true use_filters=true circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"signal-anything","type":"virtual"}}'
-e medium565 medium-electric-pole 10,23
-e requester875 requester-chest 9,24 set_requests=true read_contents=false request_filters='{"sections":[{"filters":[],"index":1}]}'
+w 0 red w/medium565 w/arithmetic878.in
+w 1 green w/arithmetic878.out w/constant877
+w 2 green w/constant877 w/fast876
+w 3 red w/constant877 w/requester875
+e w/arithmetic878 arithmetic-combinator 11,24 arithmetic_conditions='{"first_signal":{"name":"signal-each","type":"virtual"},"operation":"*","output_signal":{"name":"signal-each","type":"virtual"},"second_constant":-1}'
+e w/constant877 constant-combinator 11,22 sections='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"stone-brick","quality":"normal","type":"item"},{"comparator":"=","count":20,"index":2,"name":"stone","quality":"normal","type":"item"},{"comparator":"=","count":10,"index":3,"name":"coal","quality":"normal","type":"item"},{"comparator":"=","count":30,"index":4,"name":"iron-stick","quality":"normal","type":"item"},{"comparator":"=","count":20,"index":5,"name":"pipe","quality":"normal","type":"item"},{"comparator":"=","count":4,"index":6,"name":"assembling-machine-1","quality":"normal","type":"item"},{"comparator":"=","count":40,"index":7,"name":"chemical-science-pack","quality":"normal","type":"item"}],"index":1}]}'
+e w/fast876 fast-inserter 9,25 circuit_set_filters=true use_filters=true circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"signal-anything","type":"virtual"}}'
+e w/medium565 medium-electric-pole 10,23
+e w/requester875 requester-chest 9,24 set_requests=true read_contents=false request_filters='{"sections":[{"filters":[],"index":1}]}'

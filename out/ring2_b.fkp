@@ -1,0 +1,94 @@
+fkp 3 ring2_b
+cover power
+w 0 red w/medium2092 w/assembling2436
+w 1 red w/medium2092 w/fast2438
+w 2 red w/medium2093 w/assembling2439
+w 3 red w/medium2093 w/fast2441
+w 4 red w/medium2093 w/assembling2442
+w 5 red w/medium2093 w/fast2444
+w 6 red w/medium2094 w/assembling2445
+w 7 red w/medium2094 w/fast2447
+w 8 red w/medium2094 w/assembling2448
+w 9 red w/medium2094 w/fast2450
+w 10 red w/medium2095 w/assembling2451
+w 11 red w/medium2095 w/inserter2453
+w 12 red w/medium2095 w/assembling2454
+w 13 red w/medium2095 w/inserter2456
+w 14 red w/medium2096 w/assembling2457
+w 15 red w/medium2096 w/inserter2459
+w 16 red w/medium2096 w/assembling2460
+w 17 red w/medium2096 w/inserter2462
+w 18 red w/medium2097 w/assembling2463
+w 19 red w/medium2097 w/inserter2465
+w 20 red w/medium2097 w/assembling2466
+w 21 red w/medium2097 w/inserter2468
+w 22 red w/medium2098 w/assembling2469
+w 23 red w/medium2098 w/inserter2471
+w 24 red w/medium2098 w/assembling2472
+w 25 red w/medium2098 w/inserter2474
+w 26 red w/medium2099 w/assembling2475
+w 27 red w/medium2099 w/inserter2477
+w 28 copper w/medium2093 w/medium2092
+w 29 copper w/medium2094 w/medium2093
+w 30 copper w/medium2095 w/medium2094
+w 31 copper w/medium2096 w/medium2095
+w 32 copper w/medium2097 w/medium2096
+w 33 copper w/medium2098 w/medium2097
+w 34 copper w/medium2099 w/medium2098
+w 35 red w/medium2093 w/medium2092
+w 36 red w/medium2094 w/medium2093
+w 37 red w/medium2095 w/medium2094
+w 38 red w/medium2096 w/medium2095
+w 39 red w/medium2097 w/medium2096
+w 40 red w/medium2098 w/medium2097
+w 41 red w/medium2099 w/medium2098
+e w/assembling2436 assembling-machine-2 47,21 recipe=iron-gear-wheel circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e w/assembling2439 assembling-machine-2 50,21 recipe=pipe circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"pipe","type":"item"}}'
+e w/assembling2442 assembling-machine-2 53,21 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/assembling2445 assembling-machine-2 56,21 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/assembling2448 assembling-machine-2 59,21 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/assembling2451 assembling-machine-2 62,21 recipe=advanced-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/assembling2454 assembling-machine-2 65,21 recipe=advanced-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/assembling2457 assembling-machine-2 68,21 recipe=advanced-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/assembling2460 assembling-machine-2 71,21 recipe=advanced-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/assembling2463 assembling-machine-2 74,21 recipe=advanced-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/assembling2466 assembling-machine-2 77,21 recipe=advanced-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/assembling2469 assembling-machine-2 80,21 recipe=advanced-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/assembling2472 assembling-machine-2 83,21 recipe=advanced-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/assembling2475 assembling-machine-2 86,21 recipe=advanced-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/fast2437 fast-inserter 46,23 S
+e w/fast2438 fast-inserter 48,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e w/fast2440 fast-inserter 49,23 S
+e w/fast2441 fast-inserter 51,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"pipe","type":"item"}}'
+e w/fast2443 fast-inserter 52,23 S
+e w/fast2444 fast-inserter 54,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/fast2446 fast-inserter 55,23 S
+e w/fast2447 fast-inserter 57,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/fast2449 fast-inserter 58,23 S
+e w/fast2450 fast-inserter 60,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/fast2452 fast-inserter 61,23 S
+e w/fast2455 fast-inserter 64,23 S
+e w/fast2458 fast-inserter 67,23 S
+e w/fast2461 fast-inserter 70,23 S
+e w/fast2464 fast-inserter 73,23 S
+e w/fast2467 fast-inserter 76,23 S
+e w/fast2470 fast-inserter 79,23 S
+e w/fast2473 fast-inserter 82,23 S
+e w/fast2476 fast-inserter 85,23 S
+e w/inserter2453 inserter 63,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/inserter2456 inserter 66,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/inserter2459 inserter 69,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/inserter2462 inserter 72,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/inserter2465 inserter 75,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/inserter2468 inserter 78,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/inserter2471 inserter 81,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/inserter2474 inserter 84,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/inserter2477 inserter 87,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/medium2092 medium-electric-pole 46,25
+e w/medium2093 medium-electric-pole 52,25
+e w/medium2094 medium-electric-pole 58,25
+e w/medium2095 medium-electric-pole 64,25
+e w/medium2096 medium-electric-pole 70,25
+e w/medium2097 medium-electric-pole 76,25
+e w/medium2098 medium-electric-pole 82,25
+e w/medium2099 medium-electric-pole 88,25

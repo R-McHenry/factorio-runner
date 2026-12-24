@@ -1,50 +1,50 @@
 fkp 3 ring_d
 cover power
-w 0 red medium541 assembling587
-w 1 red medium541 inserter589
-w 2 red medium542 assembling590
-w 3 red medium542 inserter592
-w 4 red medium565 assembling593
-w 5 red medium542 inserter595
-w 6 red medium565 assembling596
-w 7 red medium543 inserter598
-w 8 red medium544 assembling599
-w 9 red medium544 inserter601
-w 10 red medium544 assembling602
-w 11 red medium544 inserter604
-w 12 copper medium543 medium565
-w 13 copper medium542 medium565
-w 14 copper medium541 medium542
-w 15 copper medium544 medium543
-w 16 copper medium542 medium543
-w 17 red medium543 medium565
-w 18 red medium542 medium565
-w 19 red medium541 medium542
-w 20 red medium544 medium543
-w 21 green medium543 medium565
-w 22 green medium542 medium565
-w 23 green medium541 medium542
-w 24 green medium544 medium543
-e assembling587 assembling-machine-1 1,23 recipe=transport-belt circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"transport-belt","type":"item"}}'
-e assembling590 assembling-machine-1 4,23 recipe=inserter circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"inserter","type":"item"}}'
-e assembling593 assembling-machine-1 7,23 recipe=automation-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
-e assembling596 assembling-machine-1 13,23 recipe=automation-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
-e assembling599 assembling-machine-1 16,23 recipe=automation-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
-e assembling602 assembling-machine-1 19,23 recipe=automation-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
-e inserter588 inserter 0,25 S
-e inserter589 inserter 2,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"transport-belt","type":"item"}}'
-e inserter591 inserter 3,25 S
-e inserter592 inserter 5,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"inserter","type":"item"}}'
-e inserter594 inserter 6,25 S
-e inserter595 inserter 8,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
-e inserter597 inserter 12,25 S
-e inserter598 inserter 14,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
-e inserter600 inserter 15,25 S
-e inserter601 inserter 17,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
-e inserter603 inserter 18,25 S
-e inserter604 inserter 20,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
-e medium541 medium-electric-pole 0,27
-e medium542 medium-electric-pole 6,27
-e medium543 medium-electric-pole 12,27
-e medium544 medium-electric-pole 18,27
-e medium565 medium-electric-pole 10,23
+w 0 red w/medium541 w/assembling587
+w 1 red w/medium541 w/inserter589
+w 2 red w/medium542 w/assembling590
+w 3 red w/medium542 w/inserter592
+w 4 red w/medium565 w/assembling593
+w 5 red w/medium542 w/inserter595
+w 6 red w/medium565 w/assembling596
+w 7 red w/medium543 w/inserter598
+w 8 red w/medium544 w/assembling599
+w 9 red w/medium544 w/inserter601
+w 10 red w/medium544 w/assembling602
+w 11 red w/medium544 w/inserter604
+w 12 copper w/medium543 w/medium565
+w 13 copper w/medium542 w/medium565
+w 14 copper w/medium541 w/medium542
+w 15 copper w/medium544 w/medium543
+w 16 copper w/medium542 w/medium543
+w 17 red w/medium543 w/medium565
+w 18 red w/medium542 w/medium565
+w 19 red w/medium541 w/medium542
+w 20 red w/medium544 w/medium543
+w 21 green w/medium543 w/medium565
+w 22 green w/medium542 w/medium565
+w 23 green w/medium541 w/medium542
+w 24 green w/medium544 w/medium543
+e w/assembling587 assembling-machine-1 1,23 recipe=transport-belt circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"transport-belt","type":"item"}}'
+e w/assembling590 assembling-machine-1 4,23 recipe=inserter circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"inserter","type":"item"}}'
+e w/assembling593 assembling-machine-1 7,23 recipe=automation-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e w/assembling596 assembling-machine-1 13,23 recipe=automation-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e w/assembling599 assembling-machine-1 16,23 recipe=automation-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e w/assembling602 assembling-machine-1 19,23 recipe=automation-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e w/inserter588 inserter 0,25 S
+e w/inserter589 inserter 2,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"transport-belt","type":"item"}}'
+e w/inserter591 inserter 3,25 S
+e w/inserter592 inserter 5,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"inserter","type":"item"}}'
+e w/inserter594 inserter 6,25 S
+e w/inserter595 inserter 8,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e w/inserter597 inserter 12,25 S
+e w/inserter598 inserter 14,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e w/inserter600 inserter 15,25 S
+e w/inserter601 inserter 17,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e w/inserter603 inserter 18,25 S
+e w/inserter604 inserter 20,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e w/medium541 medium-electric-pole 0,27
+e w/medium542 medium-electric-pole 6,27
+e w/medium543 medium-electric-pole 12,27
+e w/medium544 medium-electric-pole 18,27
+e w/medium565 medium-electric-pole 10,23

@@ -1,24 +1,24 @@
 fkp 3 wells
 cover power
-w 0 copper medium1967 medium23
-w 1 copper medium1968 medium1967
-w 2 copper medium1969 medium1968
-w 3 copper medium1970 medium1969
-w 4 copper medium1971 medium1970
-w 5 red medium1968 medium1967
-w 6 red medium1969 medium1968
-w 7 red medium1970 medium1969
-w 8 red medium1971 medium1970
-w 9 red medium1967 Loilj1_m_m
-w 10 red medium1968 Loilj2_m_m
-w 11 red medium1968 Loilj3_m_m
-e Loilj1_m_m pumpjack 6,-10 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
-e Loilj2_m_m pumpjack 11,-10 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
-e Loilj3_m_m pumpjack 16,-10 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
-e medium1967 medium-electric-pole 4,-6
-e medium1968 medium-electric-pole 12,-8
-e medium1969 medium-electric-pole 20,-12
-e medium1970 medium-electric-pole 26,-18
-e medium1971 medium-electric-pole 30,-26
-e medium23 medium-electric-pole -3,-1
-e roboport1961 roboport 35,-26
+w 0 copper w/medium1967 w/medium23
+w 1 copper w/medium1968 w/medium1967
+w 2 copper w/medium1969 w/medium1968
+w 3 copper w/medium1970 w/medium1969
+w 4 copper w/medium1971 w/medium1970
+w 5 red w/medium1968 w/medium1967
+w 6 red w/medium1969 w/medium1968
+w 7 red w/medium1970 w/medium1969
+w 8 red w/medium1971 w/medium1970
+w 9 red w/medium1967 w/Loilj1_m_m
+w 10 red w/medium1968 w/Loilj2_m_m
+w 11 red w/medium1968 w/Loilj3_m_m
+e w/Loilj1_m_m pumpjack 6,-10 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/Loilj2_m_m pumpjack 11,-10 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/Loilj3_m_m pumpjack 16,-10 circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/medium1967 medium-electric-pole 4,-6
+e w/medium1968 medium-electric-pole 12,-8
+e w/medium1969 medium-electric-pole 20,-12
+e w/medium1970 medium-electric-pole 26,-18
+e w/medium1971 medium-electric-pole 30,-26
+e w/medium23 medium-electric-pole -3,-1
+e w/roboport1961 roboport 35,-26
