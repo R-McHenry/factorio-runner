@@ -34,3 +34,10 @@ if __name__ == "__main__":
     open(os.path.join(HERE, "hunt.plan"), "w").write("\n".join(plan))
     i = next(k for k, l in enumerate(plan) if "game --file spider.lua requests gun" in l)
     open(os.path.join(HERE, "hunt2.plan"), "w").write("\n".join(["# hunt.plan's second half, from the save armed: the first try left the spider ten tiles short of the block's back rows.", "from armed", "[ at +80m      # 920 rounds were not enough for them all", "  game --file spider.lua trash stone iron-ore copper-ore sulfur", "  at +2m"] + plan[i:]))
+    HOME = [(62, -108), (62, -84), (74, -40), (102, -42), (102, 14), (146, 24)]
+    more = [f"  carry piercing-rounds-magazine 6 in @{x - 1},{y - 1} --name gun-turret on vulcanus" for x, y in GUNS]
+    open(os.path.join(HERE, "hunt3.plan"), "w").write("\n".join(["# A second load of rounds for the block, then the lure: with five or six in each gun, and none in thirty of them, it was broken.", "from block_stands",
+      "on watch repeat 5s when done lured do game --file lua/hunt.lua",
+      "[ at +2s"] + tour(HOME, 1) + ["  game --file spider.lua requests gun-turret=30 piercing-rounds-magazine=1400", "  at +8m", "  game --file spider.lua list"] + tour(HOME[::-1][1:] + [(51, -166)], 1) + more + ["  at +12m", "  game --file lua/hunt.lua", "  save block_full"] +
+      [l for l in LURE] )
+      .replace("  paste out/hunt_decoys", "  lured: paste out/hunt_decoys"))
