@@ -24,6 +24,16 @@ No quality item has been made yet.
 s01.plan, s02.plan ... in order with `fk sim play challenge/sNN.plan --folder .game/main`; each starts from the save the one before left.
 `plant.fkp` comes from `make_power.py` (router), which needs `stands.json` and `ground.txt`, both kept here.
 
+## The ship, on the bench only (`ship.py`, `lua/benchship.lua`, `lua/collectors.lua`)
+Swift: 318 floor tiles, 5 gun turrets, 2 collectors, 3 crushers, one thruster, 10 solar panels, no belts: every hand works from the hub.
+It makes its own fuel, plates and rounds. Free parts, private bench, one flight each, Nauvis to Vulcanus:
+| weapon research | result |
+|---|---|
+| none | lost at about 74 % |
+| damage 2, firing speed 2 | lost at about 89 % |
+| damage 4, firing speed 4 | arrived, hub and floor unhurt, 48 magazines left of about 430; no rounds left for the way home |
+One flight proves little; to be repeated, with more rounds. Hands cannot take from cargo bays on a platform, only from the hub.
+
 ## The wheel
 `gen.py` writes .fkp files itself. One requester chest in the middle, a hand each way, four machines round it, set so that neighbours can
 hand goods straight on (`give`) and share output chests at the corners (`out`). The kit has ten requester chests and no more can be made
