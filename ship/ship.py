@@ -61,7 +61,7 @@ def made(h, name, x, y, recipe, mods, d=N, **k):
     """a machine with its recipe; gives back its pipe ends by fluid"""
     h.put(name, x, y, d, recipe=recipe, recipe_quality="normal", mods=mods, **k); w, t = SIZE[name]
     return {f: h.ports(x, y, w, t, d, f, c) for f, c in ENDS.get("cryo" if name[:4] == "cryo" and recipe == "explosives" else recipe, [])}
-LIMIT = {"iron-ore": 600, "copper-ore": 200, "carbon": 600, "sulfur": 600, "ice": 400, "calcite": 200, RND: 200, RKT: 1200, MAG: 800}
+LIMIT = {"iron-ore": 400, "copper-ore": 150, "carbon": 400, "sulfur": 400, "ice": 300, "calcite": 200, RND: 300, RKT: 2000, MAG: 800}
 def crusher(h, x, y, up, kind, gives, dump=()):
     """an advanced crusher (2 wide, 3 high) with its top left at x,y between a chunk belt and the product belt. up: the chunk belt is above it.
        gives: product, limit in the hub; dump: products thrown overboard when the hub is full of them. Returned chunks always go overboard."""
@@ -90,7 +90,7 @@ def works(h):
     P["ox"] = made(h, "chemical-plant", -9, -4, "advanced-thruster-oxidizer", [(P3, 3)]); h.hand(-8, -1, N, ("iron-ore", "calcite"), name="bulk-inserter")
     P["fu"] = made(h, "chemical-plant", -9, 2, "advanced-thruster-fuel", [(P3, 3)]); h.hand(-8, 1, S, ("carbon", "calcite"), name="bulk-inserter")
     for y, a in ((-3, "iron-ore"), (3, "carbon")): h.hand(-5, y, W, (a, "calcite"), name="long-handed-inserter")      # both also straight from the store
-    h.put("cargo-bay", -6, -8)
+    h.put("cargo-bay", -6, -8); h.put("cargo-bay", -10, -9)
     # ---- water, coal, explosives (east). Seven beacons round the explosives plant; it gives south, onto a belt that swaps lanes at y 7
     P["ice"] = made(h, "chemical-plant", 2, -8, "ice-melting", [(P3, 3)]); h.hand(3, -5, N, "ice"); beacon(h, 6, -7); beacon(h, 9, -7); beacon(h, 12, -7)
     P["exp"] = made(h, "cryogenic-plant", 5, -4, "explosives", [(P3, 8)], E); h.hand(4, -1, E, "sulfur")
@@ -134,21 +134,37 @@ def works(h):
         P["hot"] += [h.ports(x, Y + 3 * i, 5, 3, d, "hot", [(-1, -3), (1, -3)]) for x, d in ((X, W), (X + 11, E)) for i in (0, 1)]
         P["cold"] += [h.ports(X + 5, Y + 1, 6, 6, E, "cold", [(-3.5, 1.5), (3.5, 1.5), (-3.5, -1.5), (3.5, -1.5)])]
     return P
-def lines(h, P, y0, n):
-    lane = {(-9, -1), (-7, -1), (-8, 5), *((-8, y) for y in range(5, 10)), *((-9, y) for y in (-2, 0, 2, 5, 6, 7, 8, 9))}      # kept for what the chemical plants give
-    h.join("water", P["ice"]["water"], P["exp"]["water"], P["coal"]["water"], P["ox"]["water"], avoid=lane); h.join("water", (-11, 2), avoid=lane | {(-10, 1)}); h.join("water", P["fu"]["water"], avoid=lane)
-    h.join("copper", P["cu"]["copper"], P["cable"]["copper"]); h.join("iron", P["fe"]["iron"], (7, 11)); h.join("iron", P["plate"]["iron"], P["steel"]["iron"])
+def lines(h, P, y0, n, order):
+    """every pipe of the ship. The engine and the pumps first, then the nets in the order given (ship() tries orders)"""
     x0 = -2 * n; x1 = x0 + 4 * n - 1; engine(h, n, x0, y0); OX, FU = (x1 + 1, y0 - 1), (-11, y0 - 2)
     h.pipes("ox", [(x1 + 1, y0 + 1)])
-    for (x, y), a in ((OX, "ox"), (FU, "fuel")): h.put("pump", x, y, S, pump=a) ; h.ents[-1].pop("pump")
+    for x, y in (OX, FU): h.put("pump", x, y, S)
     h.put("substation", FU[0] + 2, FU[1]); h.put("substation", OX[0] + 1, OX[1])          # the pumps hang on a wire from the hub, which reaches no further
-    h.join("ox0", P["ox"]["ox"], [((OX[0], OX[1] - 1), S)], box=(-25, -10, 24, y0 - 1)); h.join("fuel0", P["fu"]["fuel"], [((FU[0], FU[1] - 1), S)])
-    h.join("cold", P["cool"]["cold"], *P["cold"], box=(-24, 25, 24, y0 - 1)); h.join("hot", *P["hot"], P["cool"]["hot"], box=(-24, 23, 24, y0 - 1))
-def ship(n=9, y0=41):
+    lane = {(-9, -1), (-7, -1), (-8, 5), *((-8, y) for y in range(5, 10)), *((-9, y) for y in (-2, 0, 2, 5, 6, 7, 8, 9))}      # kept for what the chemical plants give
+    def water(): h.join("water", P["ice"]["water"], P["exp"]["water"], P["coal"]["water"], P["ox"]["water"], avoid=lane); h.join("water", (-11, 2), avoid=lane | {(-10, 1)}); h.join("water", P["fu"]["water"], avoid=lane)
+    todo = dict(water=water, copper=lambda: h.join("copper", P["cu"]["copper"], P["cable"]["copper"]), iron=lambda: (h.join("iron", P["fe"]["iron"], (7, 11)), h.join("iron", P["plate"]["iron"], P["steel"]["iron"])),
+                ox=lambda: h.join("ox0", P["ox"]["ox"], [((OX[0], OX[1] - 1), S)], box=(-25, -10, 27, y0 - 1)), fuel=lambda: h.join("fuel0", P["fu"]["fuel"], [((FU[0], FU[1] - 1), S)]),
+                cold=lambda: h.join("cold", P["cool"]["cold"], *P["cold"], box=(-24, 25, 27, y0 - 1)), hot=lambda: h.join("hot", *P["hot"], P["cool"]["hot"], box=(-24, 23, 27, y0 - 1)))
+    for k in order: todo[k]()
+def build(n, y0, order):
     h = Hull("Dart"); bow(h, -25, 24, -25); P = works(h)
     for f in ("fuel", "ox"):                             # the chemical plants' side of the pumps is a net of its own
         for q in P["fu" if f == "fuel" else "ox"][f]: h.port[q] = f + "0"
-    lines(h, P, y0, n); h.put("substation", 0, 10); h.power(); h.bridge(); return h
+    lines(h, P, y0, n, order); h.put("substation", 0, 10); h.power(); h.bridge(); return h
+def ship(n=9, y0=41, tries=60):
+    """the lightest of many orders of laying the pipes; the order found is kept beside the script"""
+    import random; memo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "order.txt"); R = random.Random(1)
+    if os.path.exists(memo):
+        try: return build(n, y0, open(memo).read().split())
+        except SystemExit as e: print("the kept order fails:", e)
+    best = None; nets = ["water", "copper", "iron", "ox", "fuel", "cold", "hot"]; why = {}
+    for i in range(tries):
+        o = nets[:]; R.shuffle(o)
+        try: h = build(n, y0, o)
+        except SystemExit as e: why[str(e)] = why.get(str(e), 0) + 1; continue
+        if best is None or len(h.tiles) < best[0]: best = (len(h.tiles), o, h)
+    if not best: raise SystemExit("no order works: " + str(sorted(why.items(), key=lambda z: -z[1])[:4]))
+    open(memo, "w").write(" ".join(best[1])); print("pipes laid in the order", best[1], "failed:", why); return best[2]
 if __name__ == "__main__":
     h = ship(); print(h.show()); print(len(h.tiles), "tiles", h.islands(), "\n" + ", ".join(f"{q[:3] + ' ' if q != 'normal' else ''}{k} {v}" for (k, q), v in sorted(h.bill().items())))
     os.makedirs("out", exist_ok=True); open("out/ship.txt", "w").write(h.string())

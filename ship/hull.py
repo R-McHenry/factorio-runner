@@ -124,7 +124,7 @@ class Hull:
                             if L > 1 and free(u) and u not in mine and s.fits(u, [d], fluid):
                                 s3 = (u, d); c3 = c2 + 2.5
                                 if c3 < best.get(s3, 1e9): best[s3] = c3; came[s3] = (st, (t, d, L)); n += 1; heapq.heappush(Q, (c3, n, s3))
-            if end is None: raise SystemExit(f"{s.name}: no way for {fluid} to {sorted(goals)}\n" + s.show())
+            if end is None: raise SystemExit(f"{s.name}: no way for {fluid} to {sorted(goals)}")
             i = goals[end[0]][0]; st = end; laid = []
             while st in came:
                 prev, how = came[st]

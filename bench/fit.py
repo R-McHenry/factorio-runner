@@ -18,11 +18,11 @@ for _,q in pairs(b.get_blueprint_tiles()) do tt[#tt+1]={name=q.name,position=q.p
 -- where does the game put it? build once, see where the first piece lies, build again moved by that
 local function build(at) return b.build_blueprint{surface=s,force=F,position=at,build_mode=defines.build_mode.forced,skip_fog_of_war=false} end
 local want=b.get_blueprint_entities()[1] local g=build({0,0}) local d
-for _,e in pairs(g) do if e.valid and e.ghost_name==want.name then local dx,dy=e.position.x-want.position.x,e.position.y-want.position.y if not d or math.abs(dx)+math.abs(dy)<0 then d={dx,dy} end break end end
+for _,e in pairs(g) do if e.valid and e.type=="entity-ghost" and e.ghost_name==want.name then local dx,dy=e.position.x-want.position.x,e.position.y-want.position.y if not d or math.abs(dx)+math.abs(dy)<0 then d={dx,dy} end break end end
 for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) do e.destroy() end
 g=build({-d[1],-d[2]}) local n,bad=0,{}
 local wantn=#b.get_blueprint_entities() local got=#g
-for _,e in pairs(g) do if e.valid then local name,pos=e.ghost_name,e.position local plan=e.insert_plan local _,r=e.revive{raise_revive=false}
+for _,e in pairs(g) do if e.valid and (e.type=="entity-ghost" or e.type=="tile-ghost") then local name,pos=e.ghost_name,e.position local _,plan=pcall(function() return e.insert_plan end) if type(plan)~='table' then plan={} end local _,r=e.revive{raise_revive=false}
   if r and r.valid then n=n+1 for _,i in pairs(plan) do for _,w in pairs(i.items.in_inventory) do r.get_inventory(w.inventory)[w.stack+1].set_stack{name=i.id.name,quality=i.id.quality or "normal",count=1} end end
   else bad[name]=(bad[name] or 0)+1 end end end
 local h=p.hub.get_inventory(1) for k,v in pairs(stock) do local c=h.insert{name=k,count=v} if c<v then bad["stock "..k]=v-c end end
