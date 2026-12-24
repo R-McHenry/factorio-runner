@@ -4,7 +4,7 @@ w 0 copper b/11 b/12
 w 0 copper b/11 b/24
 w 0 copper b/12 b/13
 w 0 copper b/24 b/25
-w 0 copper b/24 b/209
+w 0 copper b/24 b/219
 w 0 copper b/25 b/26
 e b/1 electric-mining-drill -158,74 S
 e b/2 electric-mining-drill -158,78
@@ -212,6 +212,16 @@ e b/203 transport-belt -34,46 E
 e b/204 transport-belt -33,46 E
 e b/205 transport-belt -32,46 E
 e b/206 transport-belt -31,46 E
-e b/207 transport-belt -30,46 E
-e b/208 transport-belt -29,46 S
-e b/209 medium-electric-pole -156,86
+e b/207 transport-belt -30,46 S
+e b/208 transport-belt -30,47 S
+e b/209 transport-belt -30,48 S
+e b/210 transport-belt -30,49 S
+e b/211 transport-belt -30,50 S
+e b/212 transport-belt -30,51 S
+e b/213 transport-belt -30,52 S
+e b/214 transport-belt -30,53 S
+e b/215 transport-belt -30,54 S
+e b/216 transport-belt -30,55 S
+e b/217 transport-belt -30,56 E
+e b/218 transport-belt -30,57 E
+e b/219 medium-electric-pole -156,86

@@ -8,13 +8,13 @@ for y in (76, 83):
 for y, a, b in ends: ow.path([(a, y), (b, y)])          # the first try drew no belt under the drills
 e = max(b1, b2) + 2
 ow.path([(b2 + 1, y2), (e, y2), (e, y1 + 1)]) if b2 + 1 < e else ow.path([(e, y2), (e, y1 + 1)])
-sw = Layer(W, "orewest_x")
-for q in list(W.occ):
-    if q[0] == -29 and 40 <= q[1] <= 45: W.occ.pop(q)
-W.occ.pop((-28, 40), None)
 ow.path([(b1 + 1, y1), (e, y1), (e + 1, y1)]) if b1 + 1 <= e else None
 wander(ow, (e + 2, y1), (-30, 46), last="E", first="E", box=(e + 1, 30, -30, 90))
-ow.put("transport-belt", -29, 46, "S", force=True)
+# coal comes to the south half from the north (column -29), copper ore from the south (splitter at -30,57): the iron takes the ore's place
+for c in ((-30, 56), (-30, 57), (-30, 46)): W.occ.pop(c, None)
+ow.e = {k: v for k, v in ow.e.items() if (v[1], v[2]) != (-30, 46)}
+for y in range(46, 56): ow.put("transport-belt", -30, y, "S", force=True)
+ow.put("transport-belt", -30, 56, "E", force=True); ow.put("transport-belt", -30, 57, "E", force=True)
 ow.cover(MP); ow.write()
 gw = W.layer("lasers7"); guns_at(gw, [(-163, 74, 3), (-150, 68, 3), (-134, 82, 3), (-150, 91, 3)]); gw.cover(MP); gw.write()
 so = W.layer("ironsort")                # the lane the south furnaces lay on is iron now
