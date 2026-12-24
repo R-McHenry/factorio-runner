@@ -15,8 +15,8 @@ if __name__ == "__main__":
     a = Lay("s21_poles"); a.pole(*[(cx, cy - 2) for cx, cy in UNITS.values()]); a.write()
     shop("floor2", 2, "space-platform-foundation", 480, bar=12)
     shop("solar", 3, "solar-panel", 16); shop("turret", 4, "gun-turret", 18); shop("collector", 4, "asteroid-collector", 4); shop("crusher", 4, "crusher", 4); shop("repair", 4, "repair-pack", 200, times=10)
-    shop("am2", 4, "assembling-machine-2", 20, times=4); shop("pole", 4, "medium-electric-pole", 60, times=5); shop("pack", 2, "space-platform-starter-pack", 1, times=1); shop("pack3", 3, "space-platform-starter-pack", 1, times=1)
-    shop("boiler", 3, "boiler", 4)
+    shop("am2", 4, "assembling-machine-2", 20, times=4); shop("pole", 3, "medium-electric-pole", 60, times=5); shop("pack", 2, "space-platform-starter-pack", 1, times=1); shop("pack3", 3, "space-platform-starter-pack", 1, times=1)
+    shop("boiler", 3, "boiler", 6)
     # for the outpost on Nauvis
     shop("pole2", 3, "medium-electric-pole", 100, times=5); shop("big", 3, "big-electric-pole", 9, times=2); shop("port", 3, "roboport", 6, times=1); shop("drill", 3, "electric-mining-drill", 22)
     shop("schest", 2, "steel-chest", 80); shop("turret2", 4, "gun-turret", 14); shop("engine", 3, "steam-engine", 6); shop("rchest", 4, "requester-chest", 26); shop("pchest", 4, "passive-provider-chest", 34); shop("stchest", 4, "storage-chest", 6)

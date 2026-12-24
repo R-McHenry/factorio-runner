@@ -11,7 +11,7 @@ on depl repeat 1m when stands spidertron < 1 do game --file spider.lua deploy su
   n0: paste out/n0_seed.fkp @0,0 ghosts force on nauvis
   game --file spider.lua empty x=3 y=53 radius=4
   when built n0
-  request @22,45 cargo-landing-pad roboport=5 big-electric-pole=7 medium-electric-pole=40 offshore-pump=1 pipe=10 boiler=3 steam-engine=6 inserter=40 requester-chest=23 passive-provider-chest=30 electric-mining-drill=20 gun-turret=8 electric-furnace=5 assembling-machine-2=5 lab=6 rocket-fuel=40 construction-robot=25 logistic-robot=30 firearm-magazine=200 on nauvis
+  request @22,45 cargo-landing-pad roboport=5 big-electric-pole=7 medium-electric-pole=40 offshore-pump=1 pipe=10 boiler=3 steam-engine=6 inserter=40 requester-chest=23 passive-provider-chest=30 electric-mining-drill=20 gun-turret=8 electric-furnace=5 assembling-machine-2=5 lab=6 rocket-fuel=40 efficiency-module=74 construction-robot=25 logistic-robot=30 firearm-magazine=200 on nauvis
   when built n0
   at +2m
   carry logistic-robot 20 in @8,43 --name roboport on nauvis
@@ -20,8 +20,11 @@ on depl repeat 1m when stands spidertron < 1 do game --file spider.lua deploy su
   when built n1a
   carry logistic-robot 30 in @-29,-4 --name roboport on nauvis
   at +5m
-  n1b: paste out/n1b_works.fkp @0,0 ghosts force on nauvis
+  n1b: paste out/n1b_mines.fkp @0,0 ghosts force on nauvis
   when built n1b
+  at +10m
+  n1c: paste out/n1c_works.fkp @0,0 ghosts force on nauvis
+  when built n1c
   save p16a
 ]
-end +60m
+end +90m

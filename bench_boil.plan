@@ -1,0 +1,18 @@
+# bench: the change from uranium to rocket fuel, on a copy of the run's own save
+from p13
+paste out/s21_poles.fkp @0,0 ghosts
+[
+  paste out/_m_boiler.fkp @0,0 ghosts
+  when have boiler >= 2
+  decon -30,-110,-28,-108
+  decon -26,-110,-24,-108
+  decon -28,-110,-27,-110
+  decon -29,-112,-29,-111
+  decon -25,-112,-25,-111
+  at +20s
+  b: paste out/_s22_boilers.fkp @0,0 ghosts
+  when built b
+  at +20m
+  save boil
+]
+end +90m

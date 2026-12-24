@@ -16,6 +16,8 @@ game --file lua/first.lua repair-pack stone-wall military-2 military-science-pac
 [
   paste out/_m_solar.fkp @0,0 ghosts
   when have solar-panel >= 13
+  decon -23,-113,-23,-113
+  at +1m
   paste out/_m_pole.fkp @0,0 ghosts
   when have medium-electric-pole >= 30
   parts1: warn "panels and poles are in stock"
@@ -38,7 +40,7 @@ game --file lua/first.lua repair-pack stone-wall military-2 military-science-pac
   decon -23,-113,-23,-113
   at +1m
   paste out/_m_boiler.fkp @0,0 ghosts
-  when have boiler >= 3
+  when have boiler >= 5
   decon -23,-113,-23,-113
   at +1m
   paste out/_m_engine.fkp @0,0 ghosts

@@ -28,9 +28,9 @@ if __name__ == "__main__":
     # steam
     N.add("offshore-pump", -42, -29); N.pipe((-42, -28), (-42, -24), (-40, -24)); N.pipe((-36, -24), (-36, -24)); N.pipe((-32, -24), (-32, -24))
     for x in (-38, -34, -30):
-        N.add("boiler", x, -24, "S"); N.ins(x, -25, "N"); N.add(REQ, x, -26, **reqs(coal=50, rocket_fuel=5)); N.add("steam-engine", x, -20); N.add("steam-engine", x, -15)
+        N.add("boiler", x, -24, "S"); N.ins(x, -25, "N"); N.add(REQ, x, -26, **reqs(coal=50, rocket_fuel=12)); N.add("steam-engine", x, -20); N.add("steam-engine", x, -15)
     N.pole((-36, -25), (-32, -25), (-36, -17), (-32, -17), (-32, -9))
-    N.name = "n1a_steam"; N.write(); first = len(N.ents); N.wires = []; ents0 = list(N.ents); N.name = "n1b_works"
+    N.name = "n1a_steam"; N.write(); first = len(N.ents); N.wires = []; ents0 = list(N.ents); N.name = "n1b_mines"
     def mine(x1, x2, ys):
         for y in ys: N.add(DR, x1, y, "E", items=eff(DR)); N.add(PASS, x1 + 2, y, bar=20); N.add(DR, x2, y, "W", items=eff(DR)); N.add(PASS, x2 - 2, y, bar=20)
     mine(-12, -6, (68, 72, 76)); N.pole((-9, 66), (-9, 70), (-9, 74))
@@ -41,6 +41,7 @@ if __name__ == "__main__":
     for x, y in ((-27, -20), (-50, -20), (64, -5), (51, -5)):
         N.tl("gun-turret", x, y); N.ins(x + 2, y, "E"); N.add(REQ, x + 3, y, **reqs(firearm_magazine=30)); N.ins(x + 4, y, "W"); N.tl("gun-turret", x + 5, y); N.pole((x + 3, y - 1))
     N.pole((-42, -21))
+    N.write(); N.wires = []; N.name = "n1c_works"
     # the works
     rows(N, [(0, 56, EF, "iron-plate", {"iron-ore": 100}, 1000), (4, 56, EF, "iron-plate", {"iron-ore": 100}, 1000), (8, 56, EF, "copper-plate", {"copper-ore": 50}, 400), (12, 56, EF, "steel-plate", {"iron-plate": 50}, 300), (16, 56, EF, "stone-brick", {"stone": 50}, 300),
              (20, 56, A2, "stone-wall", None, 200), (24, 56, A2, "firearm-magazine", None, 400), (28, 56, A2, "piercing-rounds-magazine", None, 200),

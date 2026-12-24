@@ -1,0 +1,1 @@
+for _,e in pairs(game.surfaces.fulgora.find_entities_filtered{area={{-31,-119},{-19,-96}}}) do if e.name~='logistic-robot' and e.name~='construction-robot' then rcon.print(e.name..' '..e.position.x..','..e.position.y..' d'..e.direction..' '..e.type) end end
