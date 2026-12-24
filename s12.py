@@ -3,9 +3,13 @@ make the towers and the chambers on the spot; then the works of gleba.py. Writte
 from gen import *
 import re
 KEEP=re.search(r'KEEP="([^"]+)"',open(H+"/s10.py").read()).group(1)+" recycling electromagnetic-science-pack planet-discovery-gleba quality-module-2 epic-quality"
-CAMP="construction-robot=50 cargo-landing-pad=1 roboport=4 storage-chest=4 boiler=2 burner-inserter=4 offshore-pump=2 landfill=100 medium-electric-pole=32"
-CAMPB="steam-engine=4 pipe=30 requester-chest=5 fast-inserter=1 big-electric-pole=5 logistic-robot=40 solid-fuel=150"      # a pod holds ten stacks: two pods
+CAMP="construction-robot=50 cargo-landing-pad=1 roboport=4 storage-chest=4 burner-inserter=4 offshore-pump=2 landfill=200 medium-electric-pole=32"
+CAMPB="boiler=2 steam-engine=4 pipe=30 requester-chest=5 fast-inserter=1 big-electric-pole=5 logistic-robot=40 solid-fuel=150"      # a pod holds ten stacks: two pods
 LATER="gun-turret=28 firearm-magazine=600 iron-chest=2 inserter=8 assembling-machine-2=2 fast-inserter=26 passive-provider-chest=10 requester-chest=13 medium-electric-pole=30 iron-plate=300 electronic-circuit=100 steel-plate=100 landfill=200 solid-fuel=200 repair-pack=50 construction-robot=20"
+def add(*a):
+    d={}
+    for w in " ".join(a).split(): k,v=w.split("="); d[k]=d.get(k,0)+int(v)
+    return " ".join(f"{k}={v}" for k,v in d.items())
 def land(k):
     """the lines after the spidertron stands at (-36,-310); k: how many minutes the bench may cut nothing"""
     def learn(tech,e,x,y,r): return f"game --file lua/mined.lua on=gleba tech={tech} entity={e} x={x} y={y} r={r}"
@@ -33,10 +37,10 @@ game --file spider.lua trash unrequested=yes unit=scout
 game --file lua/cargo.lua pad=gleba list=1 {LATER}
 f: paste out/gleba_far.fkp @0,0 ghosts force on gleba
 at +2m
-decon -100,-340,-8,-270 on gleba
-decon -84,-392,-62,-373 on gleba
-decon -8,-296,-3,-290 on gleba
-decon -18,-252,0,-228 on gleba
+game --file lua/clear.lua on=gleba box=-100,-340,-8,-270
+game --file lua/clear.lua on=gleba box=-84,-392,-62,-373
+game --file lua/clear.lua on=gleba box=-8,-296,-3,-290
+game --file lua/clear.lua on=gleba box=-18,-252,0,-228
 at +10m
 {learn("agriculture","iron-stromatolite",-6,-293,4)}
 {learn("yumako","yumako-tree",-71,-375,4)}
@@ -58,7 +62,7 @@ paste fast-inserter @-35,-305 E ghosts on gleba
 at +5m
 nb: paste out/gleba_nest_b.fkp @0,0 ghosts force on gleba
 at +4m
-decon -115,-372,-86,-342 on gleba
+game --file lua/clear.lua on=gleba box=-115,-372,-86,-342
 at +6m
 when stands biochamber >= 4
 at +6m
@@ -73,7 +77,7 @@ on down repeat 5m when stands agricultural-tower < 1 do game --file lua/spider.l
 on land repeat 1m when stands agricultural-tower < 1 do game --file spider.lua deploy surface=gleba x=-36 y=-310 radius=8 label=scout
 {{ON}}
 [
-  game --file lua/gbland.lua {{CAMP}} {{CAMPB}}
+  game --file lua/gbland.lua {{add(CAMP,CAMPB,LATER)}}
   when arrived scout
   {{land(1)}}
   save gland2
@@ -81,4 +85,4 @@ on land repeat 1m when stands agricultural-tower < 1 do game --file spider.lua d
   stop
 ]
 end +4h
-''',CAMP=CAMP,CAMPB=CAMPB,AB=AB,ON=ON,land=land)
+''',CAMP=CAMP,add=add,CAMPB=CAMPB,LATER=LATER,AB=AB,ON=ON,land=land)
