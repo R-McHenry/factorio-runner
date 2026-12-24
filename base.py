@@ -433,3 +433,15 @@ def fix1():
 LABPOLE=(52,46)
 S12=[lambda:(bigs(),w.poles(SP)),fix1]
 PRE.append(S12)
+RING4=[(-66,14),(-66,34),(-66,52),(-62,68),(-52,84),(-46,-20),(-30,-40),(-40,98)]
+def magmill():
+    """magazines off the small mall's iron, a chest of three hundred"""
+    w.begin('magmill'); w.b(117,-9,E,4); w.ins(118,-8,S); w.ins(119,-8,S); asm(118,-7,'firearm-magazine'); w.ins(119,-4,S); w.put('passive-provider-chest',119,-3,bar=5)
+def batteries():
+    """two more machines of the wet workshop, on the acid"""
+    w.begin('batteries')
+    for x in (206,211):
+        w.put('chemical-plant',x,24,N,recipe='battery'); w.fport(x,23,'acid'); w.fport(x+2,23,'nq'+str(x)); w.ins(x+1,27,S); w.put('passive-provider-chest',x+1,28,bar=11); WETP.setdefault('battery',[]).append((x,24))
+    w.strict=True; w.pipe([(212,21),(206,23)],'acid',into=S); w.pipe([(212,21),(211,23)],'acid',into=S); w.strict=False
+S13=[lambda:(magmill(),w.poles(SP)),lambda:stands('guns4',RING4),lambda:(batteries(),w.poles(SP))]
+PRE.append(S13)

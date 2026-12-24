@@ -36,6 +36,7 @@ class Shop:
         return [(i,jobs[i]) for i in order],lack
     def make(s,want,limit=3600,tick=2,idle=None,quiet=True):
         """make these over and above the stock (want = numbers wished for in stock when done)"""
+        want={i:n for i,n in want.items() if i not in ('rocket-silo','space-platform-starter-pack')}
         g=s.g; st=g.stock(); jobs,lack=s.plan(want,st); t=0
         if any(i in lack for _,_,i in s.pull): s.fetch(lack); st=g.stock(); jobs,lack=s.plan(want,st)
         no={i for i in lack if i not in MINED|{p[2] for p in s.pull}}
@@ -102,13 +103,13 @@ def raise_stage(g,shop,name,W,idle=None,wait=1500,parts=None):
         if k: g.say(name,'to make',k); shop.make(k,idle=idle)
         n0=None; same=0
         while t<wait and same<60:
-            gh=g.ghosts()
+            gh={k:v for k,v in g.ghosts().items() if k!='rocket-silo'}
             if not gh: break
             same=same+5 if gh==n0 else 0; n0=gh
             g.run(5); t+=5; idle and idle()
         m=g.check(es) if turn<2 else []
         if m: g.build([e for e in es if f"{e['n']}@{e['x']},{e['y']}" in m]); g.run(20)
-        if not g.ghosts(): break
+        if not set(g.ghosts())-{'rocket-silo'}: break
     gh=g.ghosts(); g.say(name,'stands' if not gh else f'waits on {g.short() or gh}')
     return not gh
 
@@ -154,3 +155,20 @@ def load(g,x,y,items,idle=None,wait=900):
         a=g.js(f"local e=s.find_entities_filtered{{position={{{x}+0.5,{y}+0.5}},type={{'container','logistic-container'}}}}[1] local o={{}} for _,q in pairs(e.get_inventory(1).get_contents()) do o[q.name]=q.count end rcon.print(helpers.table_to_json({{c=o}}))")['c'] or {}
         if g.lua(f"rcon.print(#s.find_entities_filtered{{type='item-request-proxy',position={{{x}+0.5,{y}+0.5}}}})")=='0': return True
     return False
+class Watch:
+    """what runs beside every play: research, rounds for the turrets, a stock of spares; called every few seconds of the game"""
+    def __init__(s,g,st,guns,every=120): s.g=g; s.st=st; s.guns=guns; s.t=0; s.every=every; s.busy=False; s.last=None
+    def __call__(s):
+        t=s.g.tick/60
+        if t-s.t<s.every: return
+        s.t=t; s.st(); s.rounds()
+    def rounds(s,least=10):
+        g=s.g
+        a=g.lua("for _,e in pairs(s.find_entities_filtered{name='gun-turret',force=f}) do local v=e.get_inventory(defines.inventory.turret_ammo) local n=v.get_item_count() if n<5 and #s.find_entities_filtered{type='item-request-proxy',position=e.position}==0 then rcon.print(math.floor(e.position.x)..' '..math.floor(e.position.y)..' '..n) end end").split('\n')
+        st=g.stock().get('firearm-magazine',0)
+        for l in a:
+            if not l.strip(): continue
+            x,y,n=map(int,l.split())
+            if st<least-n: break
+            g.carry('firearm-magazine',least-n,x,y); st-=least-n
+SPARES={'gun-turret':16,'small-electric-pole':20,'medium-electric-pole':6}
