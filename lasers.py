@@ -26,3 +26,25 @@ def ghosts_off(g,L): g.lua("for _,p in pairs{"+','.join(f'{{{x},{y}}}' for _,t i
 def take(g,L):
     for p,t in L:
         for x,y in t: g.lua(f"local e=s.find_entity('laser-turret',{{{x},{y}}}) if e then e.order_deconstruction(f) end")
+def sweep(g,B,foes,store,idle=None,k=3,turns=20,reach=20,skip=(),keep=2,make=None,quiet=60):
+    """nest by nest: groups set `reach` short of the nearest one, from the wire nearest to it; earlier groups come back for the next"""
+    past=[]; bad=0
+    for turn in range(turns):
+        F=foes(g,B)
+        if not F: g.say('swept',B); return True
+        P=[tuple(map(float,l.split())) for l in g.lua(f"for _,e in pairs(s.find_entities_filtered{{type='electric-pole',force=f,area={{{{{B[0]-60},{B[1]-60}}},{{{B[2]+60},{B[3]+60}}}}}}}) do rcon.print(e.position.x..' '..e.position.y) end").split('\n') if l.strip()]
+        d,n,fx,fy,px,py=min((((x-a)**2+(y-b)**2)**.5,n,x,y,a,b) for n,x,y in F for a,b in P)
+        r=max(12,reach-3*bad); m=min(1,r/max(d,1)); x,y=fx+(px-fx)*m,fy+(py-fy)*m
+        while len(past)>keep or (past and store().get('laser-turret',0)<4*k):
+            take(g,past.pop(0)); g.run(25)
+        have=store().get('laser-turret',0)
+        if have<8 and make: make(); have=store().get('laser-turret',0)
+        q=min(k,have//4)
+        if not q: g.say('no lasers left',have); return False
+        L=group(g,x,y,q,skip=skip); order(g,L); t=0; f0=len(F); same=0
+        while t<300:
+            g.run(10); t+=10; a=alive(g,L); F2=foes(g,B); same=same+10 if len(F2)==f0 else 0; f0=len(F2)
+            if idle and t%60==0: idle()
+            if not F2 or (same>=quiet and a>=4*q-1) or same>=150: break
+        ghosts_off(g,L); g.say('lasers',[round(x),round(y)],f'{d:.0f} from {n}','alive',a,'of',4*q,'foes',len(F),'->',len(F2),'store',store().get('laser-turret',0)); past.append(L); bad=0 if len(F2)<len(F) else bad+1
+    return False
