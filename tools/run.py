@@ -49,7 +49,7 @@ class Run:
 
     def study(self):
         """the first of LATER that can be begun now, with packs that are made already"""
-        t = self.g.lua("local o={} local F=game.forces.player for _,n in ipairs{%s} do local t=F.technologies[n] if t and not t.researched and #o<3 and not t.prototype.research_trigger then local ok=true for _,p in pairs(t.prerequisites) do ok=ok and p.researched end for _,i in pairs(t.research_unit_ingredients) do ok=ok and F.get_item_production_statistics('nauvis').get_input_count(i.name)>0 end if ok then o[#o+1]=n end end end rcon.print(table.concat(o,' '))" % ",".join(f"'{t}'" for t in LATER))
+        t = self.g.lua("local o={} local F=game.forces.player for _,n in ipairs{%s} do local t=F.technologies[n] if t and not t.researched and (F.technologies['construction-robotics'].researched or not n:find('worker')) and #o<3 and not t.prototype.research_trigger then local ok=true for _,p in pairs(t.prerequisites) do ok=ok and p.researched end for _,i in pairs(t.research_unit_ingredients) do ok=ok and F.get_item_production_statistics('nauvis').get_input_count(i.name)>0 end if ok then o[#o+1]=n end end end rcon.print(table.concat(o,' '))" % ",".join(f"'{t}'" for t in LATER))
         if not t.strip():     # the list is done: the cheapest that red, green and blue packs can still buy
             t = self.g.lua("""local F=game.forces.player local b local k={['automation-science-pack']=1,['logistic-science-pack']=1,['chemical-science-pack']=1}
               for n,t in pairs(F.technologies) do if not t.researched and t.enabled and not t.prototype.research_trigger then local ok=true for _,p in pairs(t.prerequisites) do ok=ok and p.researched end
