@@ -1,0 +1,37 @@
+# Stage 3. The pits go, their chests make two more hubs; second iron line and steel; then oil and blue science as the labs learn it.
+from base_runs
+on study repeat 1m when alert no-research do research steel-processing automation-2 engine fluid-handling electric-energy-distribution-1 oil-gathering
+on study2 repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack advanced-material-processing
+on study3 repeat 1m when alert no-research and research chemical-science-pack do research research-speed-1 battery flammables concrete advanced-oil-processing lubricant
+[ decon -50,46,-34,53
+  decon -17,-53,-9,-46
+  decon 0,3,4,5
+  at +2m
+  paste out/north_poles.fkp @0,0 ghosts
+  paste out/port4.fkp @0,0 ghosts
+  i: paste out/iron2.fkp @0,0 ghosts
+  paste out/h4.fkp @0,0 ghosts
+  paste out/h5.fkp @0,0 ghosts
+  paste out/brick.fkp @0,0 ghosts
+  paste out/h4e.fkp @0,0 ghosts
+  paste out/h4s.fkp @0,0 ghosts
+  paste out/h4w.fkp @0,0 ghosts
+  paste out/h4n.fkp @0,0 ghosts
+  paste out/h5e.fkp @0,0 ghosts
+  paste out/h5s.fkp @0,0 ghosts
+  paste out/h5w.fkp @0,0 ghosts
+  paste out/h5n.fkp @0,0 ghosts
+  when built i
+  save iron2
+  b: paste out/blue.fkp @0,0 ghosts
+  when built b
+  save blue_stands
+  when research oil-gathering
+  o: paste out/oil_basic.fkp @0,0 ghosts
+  when built o
+  save oil_stands
+  when made chemical-science-pack >= 30
+  save blue_runs
+  stop
+]
+end 900m

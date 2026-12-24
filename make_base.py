@@ -14,4 +14,4 @@ base = routed("base.fk", "b_", W, window=(-58, -56, 54, 46))
 pre = lambda *ns: (lambda k: any(k.startswith("b_" + n) for n in ns))
 hubs = {h: (lambda k, h=h: k.startswith("a_" + h)) for h in ("h2e", "h2s", "h2w", "h2n", "h3e", "h3s", "h3w", "h3n", "h2", "h3")}
 finish("base", W, merge(base, dr.layout()), {**hubs, "ports2": lambda k: k.startswith("a_ports2"), "fe": pre("femine", "fe_", "comine", "_feo", "_coal", "fetap", "_fep"),
-    "cu": pre("cumine", "cu_", "_cuo", "cutap", "_cup"), "labs": pre("labs", "_rp", "_gp", "_bl", "_wh"), "rg": lambda k: k.startswith("b_")}, keep=hubs_ground() | stands_on("iron2.fk") | stands_on("oil.fk") | stands_on("blue.fk"))
+    "cu": pre("cumine", "cu_", "_cuo", "cutap", "_cup"), "labs": pre("labs", "_rp", "_gp", "_bl", "_wh"), "rg": lambda k: k.startswith("b_")}, keep=hubs_ground() | FRONTS | stands_on("iron2.fk") | stands_on("oil.fk") | stands_on("blue.fk"))

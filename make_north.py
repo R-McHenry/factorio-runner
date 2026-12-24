@@ -2,11 +2,22 @@
 from isle import *
 W = drop(world("base"), rect(-52, 46, -33, 55) | rect(-18, -54, -8, -45)); dr = Draw("n_")
 dr.put("port4", "roboport", 61, -29)
+hub(dr, "h4", *HUBS[4], {"iron-plate": 100, "steel-plate": 40, "copper-cable": 40, "iron-stick": 40, "pipe": 60}, chest="storage-chest")
+arm(dr, "h4e", *HUBS[4], "E", "pipe", 200); arm(dr, "h4s", *HUBS[4], "S", "pipe-to-ground", 60); arm(dr, "h4w", *HUBS[4], "W", "iron-stick", 100); arm(dr, "h4n", *HUBS[4], "N", "medium-electric-pole", 60)
+hub(dr, "h5", *HUBS[5], {"steel-plate": 40, "iron-gear-wheel": 40, "electronic-circuit": 40, "pipe": 40, "stone-brick": 20, "assembling-machine-1": 4}, chest="storage-chest")
+arm(dr, "h5e", *HUBS[5], "E", "chemical-plant", 4); arm(dr, "h5s", *HUBS[5], "S", "oil-refinery", 2); arm(dr, "h5w", *HUBS[5], "W", "pumpjack", 3); arm(dr, "h5n", *HUBS[5], "N", "assembling-machine-2", 8)
+for h in (4, 5):
+    for c in hub_poles(*HUBS[h]): dr.put("hpoles", "medium-electric-pole", *c)
+# bricks: one requester, a furnace on each side
+dr.put("brick", "requester-chest", 6, 25, attrs=asks_attr({"stone": 60, "coal": 10}))
+for s, f, g in ((1, "W", "E"), (-1, "E", "W")):
+    dr.put("brick", "inserter", 6 + s, 25, f); dr.put("brick", "stone-furnace", 6 + (3 if s > 0 else -2), 25)
+    dr.put("brick", "inserter", 6 + 4 * s, 25, f, limit_attr("stone-brick", 300)); dr.put("brick", "storage-chest", 6 + 5 * s, 25)
 blue = routed("blue.fk", "u_", W, window=(40, -60, 86, -25)); w = merge(W, blue)
 oil = routed("oil.fk", "o_", w, window=(-19, -44, 28, -8), hands=("inserter",)); w = merge(w, oil)
 iron = routed("iron2.fk", "i_", merge(w, dr.layout()), window=(-60, -34, 60, 66))
 adv = lambda k: k.startswith(("o_hc", "o_lc", "o_lu", "o_heavy", "o_light", "o__h_", "o__l_", "o__lo", "o__hw", "o__lw", "o_=hw", "o_=lw"))
-finish("north", W, merge(merge(merge(blue, oil), iron), dr.layout()), {"port4": lambda k: k.startswith("n_"), "iron2": lambda k: k.startswith("i_") and "comine2" not in k or "comine2" in k,
+finish("north", W, merge(merge(merge(blue, oil), iron), dr.layout()), {**{p: (lambda k, p=p: k.startswith("n_" + p)) for p in ("port4", "h4e", "h4s", "h4w", "h4n", "h5e", "h5s", "h5w", "h5n", "h4", "h5", "brick")}, "iron2": lambda k: k.startswith("i_") and "comine2" not in k or "comine2" in k,
     "blue": lambda k: k.startswith("u_"), "oil": lambda k: k.startswith("o_")}, keep=hubs_ground())
 # the first weeks run on basic oil: the same refineries, gas only
 t = open(os.path.join(OUT, "oil.fkp")).read(); open(os.path.join(OUT, "oil_basic.fkp"), "w").write(t.replace("recipe=advanced-oil-processing", "recipe=basic-oil-processing"))

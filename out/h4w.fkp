@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/n_h4w_0 inserter 25,4 E
+e +w/n_h4w_1 assembling-machine-1 23,4 recipe=iron-stick
+e +w/n_h4w_2 inserter 23,2 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-stick"},"comparator":"<","constant":100}'

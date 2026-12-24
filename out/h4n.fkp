@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/n_h4n_0 inserter 26,3 S
+e +w/n_h4n_1 assembling-machine-1 26,1 recipe=medium-electric-pole
+e +w/n_h4n_2 inserter 24,1 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"medium-electric-pole"},"comparator":"<","constant":60}'

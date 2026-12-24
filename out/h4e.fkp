@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/n_h4e_0 inserter 27,4 W
+e +w/n_h4e_1 assembling-machine-1 29,4 recipe=pipe
+e +w/n_h4e_2 inserter 29,6 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pipe"},"comparator":"<","constant":200}'

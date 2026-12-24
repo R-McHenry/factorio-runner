@@ -44,6 +44,7 @@ def hub_poles(cx, cy): return [(cx + 2, cy + 2), (cx - 2, cy - 2)]
 HUBS = {1: (-7, 7), 2: (-7, 17), 3: (-7, 27), 4: (26, 4), 5: (26, 13)}
 RESERVED = set().union(*(rect(x - 4, y - 4, x + 4, y + 4) for x, y in HUBS.values()))
 def hubs_ground(): return RESERVED - {(x + 2 * s, y + 2 * s) for x, y in HUBS.values() for s in (1, -1)}
+FRONTS = frozenset({(-21, -2), (-20, -2), (-37, 50), (-36, 50), (-35, 50)} | rect(-29, 44, -26, 45) | rect(-27, 54, -24, 55))      # where the second line's belts leave the mines and enter the rows
 def is_pole(e): return e.name.endswith("electric-pole") or e.name == "substation"
 def cells(lay): return {tuple(c) for e in lay.entities.values() for c in lay.cells(CAT, e)}
 def bill(lay): return ", ".join(f"{l.item} {l.count:g}" for l in bill_of(lay).lines)

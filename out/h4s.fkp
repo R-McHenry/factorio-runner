@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/n_h4s_0 inserter 26,5
+e +w/n_h4s_1 assembling-machine-1 26,7 recipe=pipe-to-ground
+e +w/n_h4s_2 inserter 28,7 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pipe-to-ground"},"comparator":"<","constant":60}'

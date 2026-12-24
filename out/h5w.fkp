@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/n_h5w_0 inserter 25,13 E
+e +w/n_h5w_1 assembling-machine-1 23,13 recipe=pumpjack
+e +w/n_h5w_2 inserter 23,11 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pumpjack"},"comparator":"<","constant":3}'

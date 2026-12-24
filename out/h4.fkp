@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/n_h4_0 requester-chest 26,4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":100},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":40},{"index":3,"name":"copper-cable","quality":"normal","comparator":"=","count":40},{"index":4,"name":"iron-stick","quality":"normal","comparator":"=","count":40},{"index":5,"name":"pipe","quality":"normal","comparator":"=","count":60}]}]}'
+e +w/n_h4_1 storage-chest 29,7
+e +w/n_h4_2 storage-chest 23,1

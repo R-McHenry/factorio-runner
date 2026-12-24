@@ -1,0 +1,11 @@
+fkp 3 flat
+cover w
+e +w/n_brick_0 requester-chest 6,25 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":60},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
+e +w/n_brick_1 inserter 7,25 W
+e +w/n_brick_2 stone-furnace 9,25
+e +w/n_brick_3 inserter 10,25 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":300}'
+e +w/n_brick_4 storage-chest 11,25
+e +w/n_brick_5 inserter 5,25 E
+e +w/n_brick_6 stone-furnace 4,25
+e +w/n_brick_7 inserter 2,25 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":300}'
+e +w/n_brick_8 storage-chest 1,25
