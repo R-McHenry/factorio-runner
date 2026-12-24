@@ -1,0 +1,6 @@
+fkp 3 stone0
+e a0 storage-chest 60,-12
+e a1 burner-mining-drill 59,-14 S items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":12,"inventory":1,"stack":0}]}}]'
+e a2 burner-mining-drill 61,-10 items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":12,"inventory":1,"stack":0}]}}]'
+e a3 burner-mining-drill 58,-11 E items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":12,"inventory":1,"stack":0}]}}]'
+e a4 burner-mining-drill 62,-13 W items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":12,"inventory":1,"stack":0}]}}]'

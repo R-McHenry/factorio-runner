@@ -20,3 +20,8 @@ def coalpair(l, x, y):
     F = load("coal", 5, 1)
     l.add("burner-mining-drill", x + 1, y + 1, "S", **F); l.add("storage-chest", x + 1, y + 2); l.ins(x + 2, y + 2, "E")
     l.add("burner-mining-drill", x + 4, y + 3, "N", **F); l.add("storage-chest", x + 3, y + 1); l.ins(x + 2, y + 1, "W")
+def pinwheel(l, cx, cy, coal=40, chest="storage-chest"):
+    """Four burner drills round one chest."""
+    F = load("coal", coal, 1); l.add(chest, cx, cy)
+    l.add("burner-mining-drill", cx, cy - 1, "S", **F); l.add("burner-mining-drill", cx + 1, cy + 2, "N", **F)
+    l.add("burner-mining-drill", cx - 1, cy + 1, "E", **F); l.add("burner-mining-drill", cx + 2, cy, "W", **F)

@@ -1,0 +1,17 @@
+# Copper and stone by the kit's burner drills, then the copper belt
+from belts4
+[ at +4m
+  paste out/cu0.fkp @0,0 ghosts
+  request @28,25 requester-chest copper-ore=100 coal=20
+  decon 13,23,21,32                        # the first smelting hub: its chests are wanted
+  at +30s
+  paste out/stone0.fkp @0,0 ghosts
+  when have electric-mining-drill >= 1 and have stone-furnace >= 16
+  paste out/cu1.fkp @0,0 ghosts
+  paste out/cu1_drills.fkp @0,0 ghosts
+  paste out/h3d.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  save copper
+]
+on refill repeat 30s when made gun-turret >= 5 do game --file lua/refill.lua min=5 to=10
+end +16m

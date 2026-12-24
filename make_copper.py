@@ -31,3 +31,4 @@ for x in (-56, -53, -49, -46, -42, -39):
 for x in (-51, -44, -37): d.pole(x, 30)
 d.link(near=["ports1", "cu1"]); d.save(); fac.STANDING.append("cu1_drills")
 s = Lay("stone1"); s.add("electric-mining-drill", 60, -15, "S"); s.add("storage-chest", 60, -13); s.add("electric-mining-drill", 60, -11, "N"); s.cover(near=["port_ne"]); s.link(near=["port_ne"]); s.save(); fac.STANDING.append("stone1")
+a = Lay("cu0"); pinwheel(a, -42, 37, 20); a.save(); b = Lay("stone0"); pinwheel(b, 60, -12, 12); b.save()

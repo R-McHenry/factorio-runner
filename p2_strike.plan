@@ -1,0 +1,15 @@
+# The nest beside the iron goes before anything else is built
+from machines
+[ recipe @25,4 assembling-machine-1 iron-gear-wheel
+  when have gun-turret >= 8 and have firearm-magazine >= 90
+  save ready
+  game --file lua/stand.lua at=-47,82 n=8 rounds=10
+  at +60s
+  game --file lua/away.lua box=-60,60,-30,76 far=34
+  at +30s
+  game --file lua/stand.lua at=-51,88 n=8 rounds=10
+  at +90s
+  game --file lua/stand.lua at=-56,95 n=8 rounds=10
+]
+on refill repeat 20s when made gun-turret >= 5 do game --file lua/refill.lua min=6 to=10
+end +20m

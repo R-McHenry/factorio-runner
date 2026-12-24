@@ -1,0 +1,12 @@
+fkp 3 h4
+e a0 requester-chest 22,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e a1 medium-electric-pole 23,-5
+e a2 inserter 23,-6 W
+e a3 assembling-machine-1 25,-6 recipe=gun-turret
+e a4 inserter 25,-4 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"gun-turret","type":"item"}}'
+e a5 storage-chest 25,-3
+e a6 inserter 21,-6 E
+e a7 assembling-machine-1 19,-6 recipe=gun-turret
+e a8 inserter 20,-8 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"gun-turret","type":"item"}}'
+e a9 storage-chest 20,-9
+e a10 medium-electric-pole 23,3

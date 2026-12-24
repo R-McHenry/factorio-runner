@@ -1,0 +1,26 @@
+# Everything the first belt gives goes into turrets and rounds; the kit's burner drills bring copper and stone
+from belts4
+[ paste out/cu0.fkp @0,0 ghosts
+  when flow iron-plate >= 3/s              # not before the belt carries: the two hubs are all the iron there is
+  request @28,25 requester-chest copper-ore=100 coal=20
+  decon 13,23,21,32                        # the first smelting hub: its chests are wanted
+  paste out/h2e.fkp @0,0 ghosts
+  paste out/arm1.fkp @0,0 ghosts
+  paste out/h4.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  at +60s
+  paste out/stone0.fkp @0,0 ghosts
+]
+[ when made gun-turret >= 10
+  game --file lua/stand.lua at=-20,88 n=6 rounds=10
+  when made gun-turret >= 14
+  game --file lua/stand.lua at=-20,88 n=4 rounds=10
+  when made gun-turret >= 18
+  game --file lua/stand.lua at=-42,70 n=6 rounds=10
+  save arms20
+  when made gun-turret >= 26
+  game --file lua/stand.lua at=-42,70 n=6 rounds=10
+  save arms30
+]
+on refill repeat 30s when made gun-turret >= 5 do game --file lua/refill.lua min=6 to=10
+end +16m
