@@ -75,3 +75,34 @@ class Ship:
             s.put("infinity-pipe", x + 2.5, y + 2.5, pipe="thruster-fuel", fill=fill); s.put("infinity-pipe", x - 2.5, y + 2.5, pipe="thruster-oxidizer", fill=fill)
     def power(s, x, y): s.put("electric-energy-interface", x, y)
     def data(s): return dict(name=s.name, at=s.at, rects=s.rects, ents=s.ents, hold=s.hold)
+def engine_block(s, n, x0, y0, q="legendary", fill=1.0, bench=True):
+    """n thrusters edge to edge from column x0, every second one two rows lower. A (upper) and B (lower) in turn: A hands its fuel east to B,
+    B its oxidizer east to the next A; the notch over each B lets A's oxidizer in at its left cell and the next A's fuel at its right cell.
+    Rows: y0 fuel main, y0+1 only risers, y0+2 oxidizer main (it dives under the fuel risers), y0+3.. thrusters. n odd: ends on an A."""
+    q0 = "normal"; x1 = x0 + 4 * n - 1; s.floor(x0, y0, x1, y0 + 4)
+    fuel, ox, ptg = set(), set(), []
+    for i in range(n):
+        a = x0 + 4 * i; low = i % 2; cy = y0 + 5 + 2 * low
+        s.floor(a, y0 + 5, a + 3, cy + 2); s.put("thruster", a + 2, cy + .5, 0, q)
+        if low:
+            ox |= {(a, y0 + 3)}; fuel |= {(a + 3, y0 + 3)}
+    fcols = {x for x, y in fuel}
+    e = y0 + 3 if n % 2 else y0 + 5                 # the last one's oxidizer comes by a cell of its own east of it
+    s.floor(x1 + 1, y0, x1 + 1, e); ox |= {(x1 + 1, y) for y in range(y0 + 2, e + 1)}
+    # the first A has no notch on its west: its fuel comes by a cell of its own west of it, its oxidizer by the notch on its east
+    s.floor(x0 - 1, y0, x0 - 1, y0 + 3); fuel |= {(x0 - 1, y0 + 3)}; fcols |= {x0 - 1}
+    for x in fcols: fuel |= {(x, y0 + 2), (x, y0 + 1)}
+    for x in range(x0 - 1, x1 + 1): fuel.add((x, y0))
+    for x in range(x0, x1 + 1):
+        if x in fcols: continue
+        if x + 1 in fcols and x + 1 < x1: ptg.append((x, 12 if True else 0))
+        elif x - 1 in fcols and x - 1 > x0 - 1: ptg.append((x, 4))
+        else: ox.add((x, y0 + 2))
+    for x, y in fuel | ox: s.put("pipe", x + .5, y + .5)
+    for x, d in ptg: s.put("pipe-to-ground", x + .5, y0 + 2.5, d)
+    if bench:                                    # endless fluid, at the fore side of the mains
+        for x in range(x0 + 1, x1, 12):
+            s.floor(x, y0 - 1, x, y0 - 1); s.put("infinity-pipe", x + .5, y0 - .5, pipe="thruster-fuel", fill=fill)
+        for x in range(x0 + 2, x1 - 2, 8):
+            if (x, y0 + 2) in ox: s.ents = [e for e in s.ents if not (e[0] == "pipe" and e[1] == x + .5 and e[2] == y0 + 2.5)]; s.put("infinity-pipe", x + .5, y0 + 2.5, pipe="thruster-oxidizer", fill=fill)
+    return y0 + 9
