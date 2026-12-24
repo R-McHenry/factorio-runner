@@ -3,15 +3,18 @@ from circ
 on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
 on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
 on keep repeat 20s when alert no-research do research electric-energy-distribution-1 automation-2 engine fluid-handling oil-gathering oil-processing plastics advanced-circuit sulfur-processing advanced-material-processing flammables battery concrete chemical-science-pack logistics-2 stone-wall military
+on bar repeat 20s when ghosts >= 0 do game --file lua/bar.lua 1_-44=48
+[ paste out/kiln.fkp @0,0 ghosts
+  carry coal 60 in @14,40 --name iron-chest
+  carry stone 300 in @14,40 --name iron-chest
+]
 [ when have medium-electric-pole >= 60
-  paste out/port6.fkp @0,0 ghosts
   paste out/bus2.fkp @0,0 ghosts
   paste out/chem1.fkp @0,0 ghosts
   when have pumpjack >= 6 and have pipe-to-ground >= 78
   paste out/wells.fkp @0,0 ghosts
-  when have assembling-machine-2 >= 20
   paste out/blue.fkp @0,0 ghosts
-  when ghosts <= 0
+  when made petroleum-gas >= 100
   save oil
   when made chemical-science-pack >= 20
   save blue

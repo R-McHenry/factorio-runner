@@ -8,7 +8,6 @@ on keep repeat 20s when alert no-research do research chemical-science-pack adva
   paste out/bus3.fkp @0,0 ghosts
   paste out/works.fkp @0,0 ghosts
   paste out/chem2.fkp @0,0 ghosts
-  paste out/kiln.fkp @0,0 ghosts
   paste out/concrete.fkp @0,0 ghosts
   when have assembling-machine-2 >= 1 and ghosts <= 40
   recipe @17,46 assembling-machine-2 steel-chest

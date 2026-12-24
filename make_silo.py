@@ -31,14 +31,14 @@ def kiln():
     L = Lay("kiln"); x, y = 14, 40
     L.put("iron-chest", x, y)
     for d, (dx, dy) in (("W", (-1, 0)), ("E", (1, 0))):
-        L.ins(x + dx, y, BACK[d]); L.put("stone-furnace", x + 2 if dx > 0 else x - 3, y); L.ins(x + 4 * dx, y, BACK[d]); L.put("storage-chest", x + 5 * dx, y)
+        L.ins(x + dx, y, BACK[d]); L.put("stone-furnace", x + 2 if dx > 0 else x - 3, y); L.ins(x + 4 * dx, y, BACK[d]); L.put("storage-chest" if dx > 0 else "passive-provider-chest", x + 5 * dx, y)
     return L
 def concrete():
     L = Lay("concrete"); L.put(AM2, 19, 62, "S", recipe="concrete"); L.pipe((20, 65), (20, 65)); L.put("iron-chest", 20, 60); L.ins(20, 61, "N"); L.ins(22, 63, "W"); L.put("passive-provider-chest", 23, 63); return L
 def silo(x=8, y=30):
     """the silo's bench and the silo with a hand from a chest that asks for its parts"""
     B = Lay("bench")                                             # the workbench: `recipe` sets what it makes, `carry` brings it; five plain chests in, one out
-    B.put(AM2, 16, 45, recipe="iron-chest")
+    B.put("roboport", 2, 47); B.put(AM2, 16, 45, recipe="iron-chest")
     for k in range(3): B.ins(15, 45 + k, "W"); B.put("iron-chest", 14, 45 + k)
     for k in range(2): B.ins(19, 45 + k, "E"); B.put("iron-chest", 20, 45 + k)
     B.ins(19, 47, "W"); B.put("storage-chest", 20, 47)
@@ -50,7 +50,7 @@ if __name__ == "__main__":
     K, C = kiln(), concrete()
     ch = read_layout("out/chem_all.fkp")
     st = [p for p in poles_of("chem_all", "port3", "boot_frame") if -45 < p[1] < 30]
-    off = cells_of("bus2", "chem_all", "port3", "port6", "wells", "blue", "bus1") | F.at.keys() | C.at.keys() | K.at.keys()
+    off = cells_of("bus2", "chem_all", "port3", "wells", "blue", "bus1") | F.at.keys() | C.at.keys() | K.at.keys()
     site_, _, _ = site(); supply(site_); nets(site_, W, C)
     W.save(pole=MED, stand=[p for p in st if (p[1], p[2]) in ((-31, 5), (-36, 5))], off=off)
     F.save()
