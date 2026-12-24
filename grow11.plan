@@ -3,10 +3,10 @@ from mid3          # grow10 as it stood at 15h18 (its yards built and dark, bite
 on beat repeat 1m when ghosts >= 0 do game --file lua/beat.lua
 on look repeat 12m when ghosts >= 0 do game --file lua/state.lua
 on sky repeat 12m when ghosts >= 0 do game --file lua/space.lua
-on keep repeat 1m when alert no-research do research speed-module planet-discovery-vulcanus military-3 physical-projectile-damage-4 weapon-shooting-speed-4 automation-3 worker-robots-speed-3 electric-energy-distribution-2 circuit-network mining-productivity-3 research-speed-1 research-speed-2
+on keep repeat 1m when alert no-research do research speed-module planet-discovery-vulcanus planet-discovery-gleba automation-3 worker-robots-speed-3 electric-energy-distribution-2 circuit-network mining-productivity-3 research-speed-1 research-speed-2
 [ paste out/yardjoin.fkp @0,0 ghosts
   first: paste out/guard4a.fkp @0,0 ghosts
-  game --file lua/research.lua planet-discovery-fulgora physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 planet-discovery-vulcanus
+  game --file lua/research.lua planet-discovery-fulgora speed-module planet-discovery-vulcanus electric-energy-distribution-2 worker-robots-speed-3 planet-discovery-gleba
   when built first
   paste out/guard4.fkp @0,0 ghosts
 ]
@@ -91,6 +91,10 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   carry logistic-robot 36 in @2,96 --name roboport
   when made utility-science-pack >= 3 and made production-science-pack >= 3 and made military-science-pack >= 100
   save yard2
+]
+[ # weapons as soon as their packs are there: a study without packs at the head of the queue stops every lab
+  when have military-science-pack >= 150
+  game --file lua/research.lua physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 planet-discovery-vulcanus planet-discovery-gleba
 ]
 [ bricks: paste out/bricks.fkp @0,0 ghosts ]
 [ # the first bench again: rods for Fulgora, repair packs

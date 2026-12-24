@@ -8,9 +8,9 @@ def live(L, x0=-46, y0=26, f="/tmp/occ2.txt"):
     R = open(f).read().split("\n"); return sorted(c for c in L.at if 0 <= c[1] - y0 < len(R) and 0 <= c[0] - x0 < len(R[c[1] - y0]) and R[c[1] - y0][c[0] - x0] != ".")
 def fuel():
     """light oil to the makers alone, by the outer rows; petroleum to the plants between them, by the middle row: so neither ever stops the refineries"""
-    L = Lay("fuel8"); L.pipe_ug((14, 70), (19, 70)); L.pipe((20, 68), (20, 78))
+    L = Lay("fuel8"); L.pipe_ug((14, 70), (20, 70)); L.pipe((21, 68), (21, 78))
     for y in (68, 78):
-        L.pipe((20, y), (24, y)); L.pipe_ug((25, y), (29, y)); L.pipe((30, y), (36, y)); L.pipe_ug((37, y), (41, y)); L.pipe((42, y), (43, y))
+        L.pipe((21, y), (24, y)); L.pipe_ug((25, y), (29, y)); L.pipe((30, y), (36, y)); L.pipe_ug((37, y), (41, y)); L.pipe((42, y), (43, y))
     L.pipe_ug((18, 73), (25, 73)); L.pipe((26, 73), (28, 73)); L.pipe_ug((29, 73), (37, 73)); L.pipe((38, 73), (40, 73))
     for x in (26, 28, 38, 40): L.pipe((x, 72), (x, 72)); L.pipe((x, 74), (x, 74))
     for x in (22, 34):
@@ -32,9 +32,25 @@ def structure():
     L.ins(x + 3, 41, "E", kind=FI); L.ins(x + 7, 41, "W", kind=FI)
     for u in (-20, -16, -12): up(u)
     return L
+def touch(L, meant=(), f="/tmp/pipes.txt"):
+    """pipes of the drawing beside pipes that stand (f: lua/pipes.lua's lines): the game joins any two that face each other, whatever they carry"""
+    S = {}
+    for l in open(f):
+        w = l.split()
+        if len(w) > 2: S[tuple(map(int, w[0].split(",")))] = (w[1], int(w[2]))
+    M = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}; out = []
+    opens = lambda n, d: list(M.values()) if n == "pipe" else [M[d]]
+    for e in L.e.values():
+        if not e[0].startswith("pipe"): continue
+        c = (e[1], e[2])
+        for v in opens(e[0], {"N": 0, "E": 4, "S": 8, "W": 12}[e[3]]):
+            q = (c[0] + v[0], c[1] + v[1]); s = S.get(q)
+            if s and q not in L.at and (-v[0], -v[1]) in opens(*s) and q not in meant: out.append((c, q))
+    return out
 if __name__ == "__main__":
     F, S = fuel(), structure(); print("taken", live(F), live(S))
     R = open("/tmp/occ2.txt").read().split("\n"); off = {(x - 46, y + 26) for y, r in enumerate(R) for x, c in enumerate(r) if c != "."}
     st = [p for p in poles_of("wells") if p[2] == 79 and 8 < p[1] < 50]; print(st)
+    print('touch', touch(F, meant=((13, 70), (17, 73))))
     F.save(pole=MED, stand=st, off=off); dark(F)
     S.save(pole=MED, stand=[p for p in poles_of("works", "silo", "bench", "port7") if -36 < p[1] < -4 and 36 < p[2] < 54], off=off); show(S)
