@@ -1,0 +1,34 @@
+# Stage 10 (written by make_packs.py): the third trip, and science on Vulcanus.
+from town_stands
+paste out/sulfur_tap.fkp @0,0 ghosts
+decon 49,13,51,15      # the labs at home stand idle: one makes the eighth
+[ at +5s
+  decon 25,14,27,17
+  at +40s
+  request @26,13 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 pipe=40 stone-brick=20 steel-chest=10 advanced-circuit=10 assembling-machine-1=4
+  paste out/job_h5s_requester-chest.fkp @0,0 ghosts
+  when have requester-chest >= 6
+  game --file lua/now.lua
+]
+third: game --file lua/route.lua name=raft nauvis:electronic-circuit>199,refined-concrete>59,lab>7,assembling-machine-2>7,inserter>23,requester-chest>3,passive-provider-chest>3,roboport>0,medium-electric-pole>9,plastic-bar>599,sulfur>99,advanced-circuit>59,electric-engine-unit>49,electric-mining-drill>4,carbon>240,firearm-magazine>1700 vulcanus:quiet>36000
+on topups repeat 1m when done third do game --file lua/topup.lua x=-70 y=-34 platform=raft electronic-circuit=200 refined-concrete=60 lab=8 assembling-machine-2=8 inserter=24 requester-chest=4 passive-provider-chest=4 roboport=1 medium-electric-pole=10 plastic-bar=600 sulfur=100 advanced-circuit=60 electric-engine-unit=50 electric-mining-drill=5
+paste out/packs_pad.fkp @0,0 ghosts force on vulcanus
+on unloads repeat 1m when done third do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=electronic-circuit,refined-concrete,lab,assembling-machine-2,inserter,requester-chest,passive-provider-chest,roboport,medium-electric-pole,plastic-bar,sulfur,advanced-circuit,electric-engine-unit,electric-mining-drill,carbon
+paste out/packs_poles.fkp @0,0 ghosts force on vulcanus
+quarter: paste out/packs.fkp @0,0 ghosts on vulcanus
+[ when built quarter      # the raft has been
+  save quarter_stands
+  carry carbon 50 in @153,45 --name steel-chest --slot 20 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 21 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 22 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 23 on vulcanus
+  carry steel-plate 100 in @147,45 --name steel-chest --slot 11 on vulcanus
+  carry steel-plate 100 in @147,45 --name steel-chest --slot 12 on vulcanus
+  carry electronic-circuit 100 in @147,45 --name steel-chest --slot 14 on vulcanus
+  carry refined-concrete 60 in @147,45 --name steel-chest --slot 15 on vulcanus
+  at +40m
+  game --file lua/camp_state.lua
+  save packs_stand
+  stop
+]
+end 3000m

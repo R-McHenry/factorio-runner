@@ -26,7 +26,6 @@ e +w/w_c_22 requester-chest 119,18 request_filters='{"sections":[{"index":1,"fil
 e +w/w_c_23 inserter 120,18 W
 e +w/w_c_24 inserter 124,18 W
 e +w/w_c_25 passive-provider-chest 125,18
-e +w/w_c_26 requester-chest 117,27 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":100},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":10}]}]}'
 e +w/w_c_27 inserter 117,28
 e +w/w_c_28 inserter 115,30 E
 e +w/w_c_29 passive-provider-chest 114,30
@@ -48,7 +47,6 @@ e +w/w_c_44 passive-provider-chest 168,52
 e +w/w_c_45 steam-turbine 155,40
 e +w/w_c_46 steam-turbine 158,40
 e +w/w_c_47 steam-turbine 161,40
-e +w/w_c_48 requester-chest 113,38 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":100},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":100},{"index":3,"name":"steel-plate","quality":"normal","comparator":"=","count":40},{"index":4,"name":"electronic-circuit","quality":"normal","comparator":"=","count":40},{"index":5,"name":"copper-cable","quality":"normal","comparator":"=","count":80},{"index":6,"name":"plastic-bar","quality":"normal","comparator":"=","count":60},{"index":7,"name":"stone-brick","quality":"normal","comparator":"=","count":20},{"index":8,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":30},{"index":9,"name":"advanced-circuit","quality":"normal","comparator":"=","count":20}]}]}'
 e +w/w_c_49 passive-provider-chest 116,41
 e +w/w_c_50 passive-provider-chest 110,35
 e +w/w_c_51 inserter 114,38 W

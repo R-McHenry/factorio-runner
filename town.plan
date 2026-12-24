@@ -9,6 +9,11 @@ decon -8,-27,-6,-25      # the light oil's cracker: gas is what there is too muc
   at +40s
   paste out/gas_tank.fkp @0,0 ghosts
 ]
+[ decon -52,43,-50,45      # the last iron: a dead drill out of the way of five new ones (make_iron5.py)
+  at +40s
+  paste out/iron5_poles.fkp @0,0 ghosts force
+  paste out/iron5.fkp @0,0 ghosts
+]
 [ at +5s
   decon -54,-37,-51,-35
   at +40s
@@ -170,6 +175,8 @@ on empties repeat 1m when done loaded do game --file spider.lua empty x=150 y=21
   decon 129,28,133,32 on vulcanus
   decon 137,21,141,25 on vulcanus
   decon 138,28,142,32 on vulcanus
+  decon 117,27,117,27 on vulcanus
+  decon 113,38,113,38 on vulcanus
   at +40s
   paste out/town_rest.fkp @0,0 ghosts on vulcanus      # the taps on the acid main: the camp's old pieces stood in their places the first time
   f1: paste out/town_f1.fkp @0,0 ghosts on vulcanus
@@ -177,6 +184,7 @@ on empties repeat 1m when done loaded do game --file spider.lua empty x=150 y=21
   f2: paste out/town_f2.fkp @0,0 ghosts on vulcanus
   when built f2
   paste out/town_f3.fkp @0,0 ghosts on vulcanus
+  paste out/town_asks.fkp @0,0 ghosts on vulcanus
 ]
 [ when built padded
   at +6m

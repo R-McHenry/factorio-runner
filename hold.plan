@@ -1,0 +1,6 @@
+# Stands still at town_stands so that things can be looked at and tried live.
+from town_stands
+[ at +600m
+  stop
+]
+end 3000m

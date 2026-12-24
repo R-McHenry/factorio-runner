@@ -1,0 +1,6 @@
+-- the iron ore left on the island: by square of 12 tiles, and a map of what stands on x0 y0 x1 y1
+local s=game.surfaces.nauvis local rows={} for _,o in pairs(s.find_entities_filtered{name="iron-ore"}) do local x,y=math.floor(o.position.x),math.floor(o.position.y) local k=math.floor(x/12)..","..math.floor(y/12) rows[k]=rows[k] or {n=0,a=0,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9} local q=rows[k] q.n=q.n+1 q.a=q.a+o.amount q.x0=math.min(q.x0,x) q.x1=math.max(q.x1,x) q.y0=math.min(q.y0,y) q.y1=math.max(q.y1,y) end for k,q in pairs(rows) do rcon.print(k.." tiles "..q.n.." amt "..q.a.." box "..q.x0..","..q.y0.." "..q.x1..","..q.y1) end
+local w={} for i,v in pairs(ARGS.words) do w[i]=tonumber(v) end
+for y=w[2],w[4] do local l={} for x=w[1],w[3] do local p={x+0.5,y+0.5} local ch="." if s.get_tile(x,y).name:find("water") then ch="~" end local r=s.find_entities_filtered{position=p,name="iron-ore"}[1]
+ for _,e in pairs(s.find_entities_filtered{position=p,force="player"}) do local n=e.name if n:find("robot") then elseif n=="electric-mining-drill" then ch="d" elseif n:find("belt") or n:find("splitter") then ch="b" elseif n:find("pole") then ch="p" elseif n:find("inserter") then ch="i" elseif n:find("furnace") then ch="f" else ch="x" end end
+ if r then ch=(ch=="." or ch=="~") and "o" or ch:upper() end l[#l+1]=ch end rcon.print(y.." "..table.concat(l)) end

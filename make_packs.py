@@ -27,3 +27,18 @@ if __name__ == "__main__":
     w = merge(base, flat(c.layout, "wp_")); save(only(w, {k for k, e in w.entities.items() if is_pole(e)}), "packs_poles"); save(lay, "packs")
     write_layout(merge(only(W3, set(W3.entities) - camp_poles), w), os.path.join(OUT, "world_packs.fkp")); print("rocks", len(cells(lay) & rock))
     print(bill(only(w, set(w.entities) - camp_poles)))
+    # the plan: the third trip carries the quarter, the parts of the town's last foundries and of the first big mining drill; the raft's own crushers give the carbon
+    S = {"electronic-circuit": 200, "refined-concrete": 60, "lab": 8, "assembling-machine-2": 8, "inserter": 24, "requester-chest": 4, "passive-provider-chest": 4, "roboport": 1, "medium-electric-pole": 10,
+         "plastic-bar": 600, "sulfur": 100, "advanced-circuit": 60, "electric-engine-unit": 50, "electric-mining-drill": 5}
+    save(st.layout(), "sulfur_tap")
+    fill = lambda item, n, at_, slots: [f"  carry {item} {n} in @{at_} --name steel-chest --slot {k} on vulcanus" for k in slots]
+    plan = ["# Stage 10 (written by make_packs.py): the third trip, and science on Vulcanus.", "from town_stands", "paste out/sulfur_tap.fkp @0,0 ghosts", "decon 49,13,51,15      # the labs at home stand idle: one makes the eighth",
+     "[ at +5s"] + job(5, "S", "requester-chest", 6, {}, base5) + ["  game --file lua/now.lua", "]",
+     "third: game --file lua/route.lua name=raft nauvis:" + ABOARD(S) + ",carbon>240,firearm-magazine>1700 vulcanus:quiet>36000",
+     "on topups repeat 1m when done third do game --file lua/topup.lua x=-70 y=-34 platform=raft " + kv(S),
+     vpad("packs_pad", {**S, "carbon": 260}).strip(),
+     "on unloads repeat 1m when done third do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=" + ",".join([*S, "carbon"]),
+     "paste out/packs_poles.fkp @0,0 ghosts force on vulcanus", "quarter: paste out/packs.fkp @0,0 ghosts on vulcanus",
+     "[ when built quarter      # the raft has been", "  save quarter_stands"] + fill("carbon", 50, "153,45", range(20, 24)) + fill("steel-plate", 100, "147,45", (11, 12)) + fill("electronic-circuit", 100, "147,45", (14,)) + fill("refined-concrete", 60, "147,45", (15,)) + \
+     ["  at +40m", "  game --file lua/camp_state.lua", "  save packs_stand", "  stop", "]", "end 3000m", ""]
+    open(os.path.join(HERE, "packs.plan"), "w").write("\n".join(plan))

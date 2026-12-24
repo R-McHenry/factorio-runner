@@ -28,15 +28,16 @@ WELL = ["  game --file spider.lua requests pumpjack=1 solar-panel=2 pipe=12 medi
 T_ = read_layout(os.path.join(OUT, "town.fkp")); FD = {min(tuple(c) for c in T_.cells(CAT, e)): k for k, e in T_.entities.items() if e.name == "foundry"}; assert len(FD) == 6, FD
 def _near(*at_): return {FD[min(FD, key=lambda q: abs(q[0] + 2 - x) + abs(q[1] + 2 - y))] for x, y in at_}
 PAIRS = {"town_f1": _near((140, 30), (131, 30)), "town_f2": _near((139, 23), (131, 23)), "town_f3": _near((122, 23), (122, 30))}; assert len(set().union(*PAIRS.values())) == 6
-save(only(T_, set(T_.entities) - set(FD.values())), "town_rest"); [save(only(T_, v), k) for k, v in PAIRS.items()]
-unghost = [f"  decon {x},{y},{x + 4},{y + 4} on vulcanus" for x, y in sorted(FD)]
+WANT = {k for k, e in T_.entities.items() if e.name == "requester-chest" and set(tuple(c) for c in T_.cells(CAT, e)) & {(117, 27), (113, 38)}}; assert len(WANT) == 2
+save(only(T_, WANT), "town_asks"); save(only(T_, set(T_.entities) - set(FD.values()) - WANT), "town_rest")      # those two chests ask for the circuits and steel the foundries are made of: they wait; [save(only(T_, v), k) for k, v in PAIRS.items()]
+unghost = [f"  decon {x},{y},{x + 4},{y + 4} on vulcanus" for x, y in sorted(FD)] + ["  decon 117,27,117,27 on vulcanus", "  decon 113,38,113,38 on vulcanus"]
 TOUR2 = [(146, 24), (74, -40), (62, -84), (62, -108), (100, -100), (140, -98), (180, -100), (220, -98), (220, -62), (258, -22), (258, 22), (258, 60), (222, 60), (180, 57)]
 def land(when_):
     """The pods come down, the pad is set and takes the raft's goods, the town builds itself and the odd things go into its chests."""
     out = ["on unloads repeat 1m %sdo game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=%d y=%d first=%s goods=%s" % (when_, *PIT, ",".join(f"{k}:{v}" for k, v in FIRST.items()), ",".join(k for k in G2)),
      "on empties repeat 1m %sdo game --file spider.lua empty x=%d y=%d radius=10      # its robots reach 21 tiles and the order is refused past that" % (when_, *PIT),
      "[ when built padded", "  at +5m"] + lifts + unghost + ["  at +40s", "  paste out/town_rest.fkp @0,0 ghosts on vulcanus      # the taps on the acid main: the camp's old pieces stood in their places the first time",
-     "  f1: paste out/town_f1.fkp @0,0 ghosts on vulcanus", "  when built f1", "  f2: paste out/town_f2.fkp @0,0 ghosts on vulcanus", "  when built f2", "  paste out/town_f3.fkp @0,0 ghosts on vulcanus", "]",
+     "  f1: paste out/town_f1.fkp @0,0 ghosts on vulcanus", "  when built f1", "  f2: paste out/town_f2.fkp @0,0 ghosts on vulcanus", "  when built f2", "  paste out/town_f3.fkp @0,0 ghosts on vulcanus", "  paste out/town_asks.fkp @0,0 ghosts on vulcanus", "]",
      "[ when built padded", "  at +6m"] + [f"  upgrade @{x},{y} steel-chest passive-provider-chest on vulcanus" for x, y in ((159, 62), (172, 58))]
     fill = lambda n, m: [f"  carry tungsten-ore 50 in @153,45 --name steel-chest --slot {k} on vulcanus" for k in range(1, n + 1)] + [f"  carry carbon 50 in @153,45 --name steel-chest --slot {k} on vulcanus" for k in range(20, 20 + m)]
     out += ["  at +10m"] + tour([(150, 48)], 5) + WELL + fill(8, 4) + \
@@ -50,6 +51,7 @@ plan = (["# Stage 9 (written by make_growth.py): a wide tour for tungsten, the r
  "research repair-pack military-2", "paste out/pad3.fkp @0,0 ghosts force",
  "decon -8,-27,-6,-25      # the light oil's cracker: gas is what there is too much of",
  "[ decon 19,-27,21,-25      # full of gas, it stopped the refineries, and with them the light oil and the rockets' fuel: taken down and set again it is empty", "  at +40s", "  paste out/gas_tank.fkp @0,0 ghosts", "]",
+ "[ decon -52,43,-50,45      # the last iron: a dead drill out of the way of five new ones (make_iron5.py)", "  at +40s", "  paste out/iron5_poles.fkp @0,0 ghosts force", "  paste out/iron5.fkp @0,0 ghosts", "]",
  "[ at +5s"] + job(7, "W", "electric-furnace", 2, {"advanced-circuit": 10, "stone-brick": 20}, A7) + job(7, "W", "cargo-landing-pad", 1, {"processing-unit": 10, "concrete": 200}, A7) + \
  job(7, "W", "chemical-plant", 2, {"iron-gear-wheel": 20, "electronic-circuit": 20, "pipe": 20}, A7) + job(7, "W", "offshore-pump", 1, {"iron-gear-wheel": 10, "electronic-circuit": 10, "pipe": 10}, A7) + job(7, "W", "roboport", 3, {"iron-gear-wheel": 45, "advanced-circuit": 45}, A7) + job(7, "W", "barrel", 3, {}, A7) + ["  game --file lua/now.lua", "]",
  "[ at +5s"] + job(5, "E", "steel-chest", 40, {}, base5) + job(5, "E", "repair-pack", 100, {}, base5) + ["  game --file lua/now.lua", "]",

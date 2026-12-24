@@ -1,0 +1,5 @@
+-- what a surface's network holds: [on=SURFACE] [x= y=]; and its robots, and where ITEM lies: find=ITEM
+local kv=ARGS.kv local s=game.surfaces[kv.on or "vulcanus"] local n=s.find_logistic_network_by_position({tonumber(kv.x or 146),tonumber(kv.y or 24)},"player") if not n then rcon.print("no network") return end
+local o={} for _,v in pairs(n.get_contents()) do o[#o+1]=v.name.."="..v.count end table.sort(o) rcon.print("robots "..n.available_logistic_robots.."/"..n.all_logistic_robots.." build "..n.available_construction_robots.."/"..n.all_construction_robots.." | "..table.concat(o," "))
+if kv.find then local f=kv.find:gsub('"',"") for _,e in pairs(s.find_entities_filtered{force="player"}) do for i=1,9 do local ok,v=pcall(function() return e.get_inventory(i) end) if ok and v and v.get_item_count(f)>0 then rcon.print(f.." "..v.get_item_count(f).." in "..e.name.." "..math.floor(e.position.x)..","..math.floor(e.position.y)) end end
+ if e.type=="item-request-proxy" then rcon.print("proxy on "..(e.proxy_target and e.proxy_target.name or "?").." "..math.floor(e.position.x)..","..math.floor(e.position.y).." "..serpent.line(e.insert_plan)) end end end
