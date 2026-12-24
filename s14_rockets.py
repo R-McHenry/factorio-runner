@@ -23,6 +23,10 @@ def explosives():
     for x, y in ((126, -8), (126, -9), (134, -9), (134, 2), (134, 3), (134, 4), (133, 4)): p.add("pipe", x, y)
     p.add("pipe-to-ground", 127, -9, 12); p.add("pipe-to-ground", 133, -9, 4); p.add("pipe-to-ground", 134, -8, 0); p.add("pipe-to-ground", 134, 1, 8)
     poles(p, [(130, 0), (130, 4)]); return p
+def explosives2():
+    p = Plan("explosives 2"); p.belt([(135, -1), (139, -1)]); p.add("chemical-plant", 136, 1, 8, recipe="explosives")
+    p.ins(136, 0, S, "fast-inserter"); p.ins(137, 0, S, LH); p.ins(139, 2, E); p.chest(140, 2, "passive-provider-chest")
+    p.add("pipe", 135, 4); p.add("pipe", 136, 4); poles(p, [(139, 0)]); return p
 def lab_port():
     p = Plan("lab port"); p.add("roboport", 152, -12); poles(p, [(157, -10), (157, -2)]); return p
 def tend(m, step=2, each=6):
