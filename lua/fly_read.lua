@@ -1,0 +1,4 @@
+-- BENCH ONLY: what the collectors took since the last read (and empties them), speed, damage.
+for _,p in pairs(game.forces.player.platforms) do local s,n,am=p.surface,{},0 if s and p.hub then for _,e in pairs(s.find_entities_filtered{name="asteroid-collector"}) do local i=e.get_output_inventory() for _,c in pairs(i.get_contents()) do local k=c.name:sub(1,3) n[k]=(n[k] or 0)+c.count end i.clear() end
+for _,e in pairs(s.find_entities_filtered{name="gun-turret"}) do am=am+e.get_item_count("piercing-rounds-magazine") end
+rcon.print(p.name.." "..serpent.line(n).." speed "..string.format("%.0f km/s",p.speed*60).." at "..tostring(p.space_location and p.space_location.name).." guns "..s.count_entities_filtered{name="gun-turret"}.." rounds "..am.." floor "..s.count_tiles_filtered{name="space-platform-foundation"}) end end

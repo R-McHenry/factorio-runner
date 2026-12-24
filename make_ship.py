@@ -77,6 +77,12 @@ class Ship:
             if n == "thruster": never |= {(a, b) for a in range(x - 2, x + 2) for b in range(y + 3, y + 90)}
             want |= set(c)
         want |= {(a, b) for a in range(-4, 4) for b in range(-4, 4)}
+        STEP = {N: (0, -1), S: (0, 1), E: (1, 0), W: (-1, 0)}; tubes = {(x, y): d for n, x, y, d, _ in self.e.values() if n == "pipe-to-ground"}
+        for (x, y), d in tubes.items():       # nothing runs under empty space: a pipe below needs floor all the way
+            a, b = STEP[FLIP[d] if d in (N, S) else (W if d == E else E)]; back = {N: S, S: N, E: W, W: E}[d]; run = []
+            for i in range(1, 11):
+                c = (x + a * i, y + b * i); run.append(c)
+                if tubes.get(c) == back: want |= set(run); break
         while True:
             seen, q = {(0, 0)}, [(0, 0)]
             for a, b in q:
