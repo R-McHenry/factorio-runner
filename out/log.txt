@@ -6294,3 +6294,50 @@
 28:45:11  to bring {'piercing-rounds-magazine': 33}
 28:45:11  quad 1: 4 machines -> firearm-magazine, up to 53
 28:45:51  quad 0: 4 machines -> iron-gear-wheel, up to 138
+29:09:51  bench 0: iron-gear-wheel -> advanced-circuit, up to 5
+29:15:51  GAVE UP parts to mend needs {'electric-mining-drill': 15, 'iron-gear-wheel': 190, 'electronic-circuit': 97, 'copper-cable': 311, 'rail': 4, 'gun-turret': 6, 'assembling-machine-2': 5, 'assembling-machine-1': 5, 'inserter': 5, 'storage-chest': 2, 'advanced-circuit': 3, 'medium-electric-pole': 2, 'fast-inserter': 1, 'requester-chest': 1, 'big-electric-pole': 1, 'piercing-rounds-magazine': 50, 'firearm-magazine': 50} ghosts {'_': 39, 'electric-mining-drill': 15, 'rail': 4, 'gun-turret': 6, 'assembling-machine-2': 5, 'inserter': 4, 'storage-chest': 2, 'medium-electric-pole': 2, 'fast-inserter': 1, 'requester-chest': 1, 'big-electric-pole': 1, 'coal': 28, 'piercing-rounds-magazine': 33}
+29:15:54  spider: asked 1
+24:01:58  lay the second quad import 0 entities 18 ghosts 16 revived 0 bad 0
+24:01:58  the last cells are kept for a dark day
+24:01:58  flushed 1
+24:02:40  lay the seam's belt goes west import 0 entities 23 ghosts 23 revived 0 bad 0
+24:02:40  lay posts round home import 0 entities 90 ghosts 90 revived 0 bad 0
+24:02:40  lay a port for the chemistry import 0 entities 3 ghosts 2 revived 0 bad 0
+24:02:40  lay explosives import 0 entities 16 ghosts 14 revived 0 bad 0
+24:02:40    REFUSED by the ground: 1 [('pipe', 23.5, -12.5, 0)]
+24:02:40  asks
+24:02:40  labs lifted 19
+24:06:20  ok: labs in store
+24:06:20  CLASH in labs by the pack works [((173, -46), ('medium-electric-pole', 173.5, -45.5, 0), ('lab', 174.5, -45.5, 0))]
+24:06:20  lay labs by the pack works import 0 entities 49 ghosts 48 revived 0 bad 0
+24:06:20  quad 0: 4 machines -> gun-turret, up to 70
+24:06:20  quad 1: 4 machines -> grenade, up to 63
+24:06:20  bench 0: pipe -> firearm-magazine, up to 209
+24:01:58  lay the second quad import 0 entities 18 ghosts 16 revived 0 bad 0
+24:01:58  the last cells are kept for a dark day
+24:01:58  flushed 1
+24:02:40  lay the seam's belt goes west import 0 entities 23 ghosts 23 revived 0 bad 0
+24:02:40  lay posts round home import 0 entities 90 ghosts 90 revived 0 bad 0
+24:02:40  lay a port for the chemistry import 0 entities 3 ghosts 2 revived 0 bad 0
+24:02:40  lay explosives import 0 entities 17 ghosts 16 revived 0 bad 0
+24:02:40  asks
+24:02:40  labs lifted 19
+24:07:00  ok: labs in store
+24:07:00  CLASH in labs by the pack works [((173, -46), ('medium-electric-pole', 173.5, -45.5, 0), ('lab', 174.5, -45.5, 0))]
+24:07:00  lay labs by the pack works import 0 entities 49 ghosts 48 revived 0 bad 0
+24:07:00  quad 0: 4 machines -> gun-turret, up to 63
+24:07:00  quad 1: 4 machines -> grenade, up to 63
+24:07:00  bench 0: pipe -> firearm-magazine, up to 287
+24:07:00  town 1 lacks 3 {'transport-belt': 3}
+24:07:00  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+24:07:00    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+24:07:00  mine posts lacks 18 {'gun-turret': 18}
+24:07:00  lay mine posts import 0 entities 18 ghosts 18 revived 0 bad 0
+24:07:00  turrets ask for rounds: 0
+24:07:00  to bring {'gun-turret': 18, 'piercing-rounds-magazine': 214, 'electric-mining-drill': 8, 'transport-belt': 19, 'medium-electric-pole': 4, 'lab': 3, 'inserter': 2, 'fast-inserter': 1}
+24:07:00  quad 1: 4 machines -> lab, up to 23
+24:07:00  bench 0: firearm-magazine -> gun-turret, up to 75
+24:11:00  quad 1: 4 machines -> firearm-magazine, up to 47
+24:11:00  bench 0: gun-turret -> lab, up to 17
+24:13:00  bench 0: lab -> piercing-rounds-magazine, up to 692
+24:23:00  quad 1: 4 machines -> electric-mining-drill, up to 22

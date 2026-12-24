@@ -36,10 +36,13 @@ def north_row():
     S.chain(MP, [(10, 48), (7, 46)]); S.chain(MP, [(10, 48), (13, 46)]); S.chain(MP, [(16, 48), (19, 46)]); S.chain(MP, [(22, 48), (29, 46)]); S.chain(MP, [(21, 35), (15, 33), (9, 33)]); S.chain(MP, [(21, 35), (28, 33)]); return S
 def state(r):
     """Megawatts wanted and made over the last minute, whether machines get all they ask, the reactor's heat and cells."""
-    return r.js("local S=game.surfaces.nauvis local e=S.find_entities_filtered{name='nuclear-reactor',force='player'}[1] local p=S.find_entities_filtered{name='lab',force='player'}[1] local n=S.find_entities_filtered{type='electric-pole',force='player',position={2,4},radius=20}[1] local st=n.electric_network_statistics local m=0 for k in pairs(st.output_counts) do m=m+st.get_flow_count{name=k,category='output',precision_index=defines.flow_precision_index.one_minute} end return {mw=math.floor(m*60/1e5)/10,low=p.status==defines.entity_status.low_power or p.status==defines.entity_status.no_power,heat=e and math.floor(e.temperature) or 0,cells=e and e.get_fuel_inventory().get_item_count() or 0}")
+    return r.js("local S=game.surfaces.nauvis local e=S.find_entities_filtered{name='nuclear-reactor',force='player'}[1] local p=S.find_entities_filtered{name='roboport',force='player',position={8,8},radius=3}[1] local n=S.find_entities_filtered{type='electric-pole',force='player',position={2,4},radius=20}[1] local st=n.electric_network_statistics local m=0 for k in pairs(st.output_counts) do m=m+st.get_flow_count{name=k,category='output',precision_index=defines.flow_precision_index.one_minute} end return {mw=math.floor(m*60/1e5)/10,low=p.energy<1e6,heat=e and math.floor(e.temperature) or 0,cells=e and e.get_fuel_inventory().get_item_count() or 0}")
 def seam():
     """Six of the eight drills on the rich seam send their coal west to the boilers; the last two go on feeding the trains' fuel stop."""
     S = Sheet2(); S.belt((56, 51), (34, 51)); return S
+def seam_by_day(r):
+    """The same with the house's own robots, while there is light."""
+    r.decon(46, 51, 56, 51, ["transport-belt"]); r.wait(lambda: r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name='transport-belt',area={{46,51},{57,52}}})") == "0", "", every=3 * SEC, limit=8 * MIN); r.lay(seam(), "the seam's belt goes west")
 BOILERS = [(x + 1, 49) for x in (8, 11, 14, 17, 20, 24)] + [(x + 1, 44) for x in (5, 8, 11, 14, 17, 20, 24, 27)]
 def black_start(r, sp, each=40):
     """A dead grid moves no robot of the house: the spider's crew takes the coal chest apart and carries its coal to the boilers."""

@@ -37,6 +37,11 @@ def feeds():
     S._one("transport-belt", 79, -68, 12); S._one("transport-belt", 78, -68, 12); under(S, 77, -68, 75, -68, 12); S.belt((74, -68), (60, -68))
     S.tile("fast-inserter", 59, -68, 4, use_filters=True, filters=[{"index": 1, "name": "processing-unit", "quality": "normal", "comparator": "="}]); S.tile("passive-provider-chest", 58, -68, bar=4)
     S.belt((57, -44), (58, -44), (58, -61)); S.chain(MP, [(77, -14), (81, -12), (77, -8)]); return S
+def explosives():
+    """A plant beside the chemistry's requester chest (coal, sulfur): explosives for the spider's rockets."""
+    S = Sheet2(); S.tile("inserter", 29, -13, 0); S.tile("chemical-plant", 28, -12, 8, recipe="explosives");
+    upipe(S, (33, -22), (36, -22), (36, -9), (30, -9))                                                  # water, from the acid plant's
+    S.tile("inserter", 31, -11, 12); S.tile("passive-provider-chest", 32, -11, bar=6); S.chain(MP, [(31, -17), (30, -13)]); return S
 def silo():
     S = Sheet2(); S.tile("rocket-silo", 60, -66)
     for x in (61, 62, 64, 65): S.tile("fast-inserter", x, -67, 0)
