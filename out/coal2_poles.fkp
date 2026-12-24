@@ -1,0 +1,11 @@
+fkp 3 draw
+cover w
+e +w/k3_p_0 medium-electric-pole -24,80
+e +w/k3_p_1 medium-electric-pole -28,80
+e +w/k3_p_2 medium-electric-pole -36,80
+e +w/k3_p_3 medium-electric-pole -44,80
+e +w/k3_p_4 medium-electric-pole -18,80
+w 0 copper +w/k3_p_4 +w/k3_p_0
+w 0 copper +w/k3_p_0 +w/k3_p_1
+w 0 copper +w/k3_p_1 +w/k3_p_2
+w 0 copper +w/k3_p_2 +w/k3_p_3

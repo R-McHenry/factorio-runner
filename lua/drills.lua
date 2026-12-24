@@ -1,0 +1,4 @@
+-- drills of a surface by product and status, with ore left under each group: on=vulcanus
+local s=game.surfaces[ARGS.kv.on] local names={} for k,v in pairs(defines.entity_status) do names[v]=k end local t={}
+for _,e in pairs(s.find_entities_filtered{type="mining-drill",force="player"}) do local g=e.mining_target and e.mining_target.name or "?" local r=e.prototype.mining_drill_radius or 2 local a=0 for _,o in pairs(s.find_entities_filtered{type="resource",area={{e.position.x-r,e.position.y-r},{e.position.x+r,e.position.y+r}}}) do if o.name==g then a=a+o.amount end end local k=e.name.." "..g.." "..tostring(names[e.status]) t[k]=t[k] or {n=0,ore=0,at=""} t[k].n=t[k].n+1 t[k].ore=t[k].ore+a t[k].at=t[k].at.." "..math.floor(e.position.x)..","..math.floor(e.position.y) end
+for k,v in pairs(t) do rcon.print(v.n.." "..k.." ore "..v.ore.." @"..v.at) end

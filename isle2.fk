@@ -1,0 +1,16 @@
+# Fulgora: water from the scrap's ice, steam from its solid fuel, holmium dissolved and cast.
+import ChemPlant from "machines.fk"
+import Boiler, SteamEngine from "power.fk"
+module Wet<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=$recipe> @(0, 0)
+  port fin: in @m.fluid1
+}
+melt = ChemPlant<recipe=ice-melting> @(-41, -90)
+dis = ChemPlant<recipe=holmium-solution> @(-41, -97)
+cast = Wet<recipe=holmium-plate> @(-41, -102)
+b = Boiler<fuel=solid-fuel> @(-34, -91)
+e1 = SteamEngine @(-34, -95)
+e2 = SteamEngine @(-34, -100)
+net water: melt.out1 -> b.water, dis.in1
+net steam: b.steam -> e1.steam, e2.steam
+net sol: dis.out1 -> cast.fin

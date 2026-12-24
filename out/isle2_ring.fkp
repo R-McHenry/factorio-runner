@@ -1,0 +1,91 @@
+fkp 3 flat
+cover w
+e +w/g_r_0 big-mining-drill -63,-117 S resource=scrap
+e +w/g_r_1 recycler -64,-113 S recipe=scrap-recycling
+e +w/g_r_2 big-mining-drill -58,-117 S resource=scrap
+e +w/g_r_3 recycler -59,-113 S recipe=scrap-recycling
+e +w/g_r_4 big-mining-drill -53,-117 S resource=scrap
+e +w/g_r_5 recycler -54,-113 S recipe=scrap-recycling
+e +w/g_r_6 transport-belt -66,-110 E
+e +w/g_r_7 transport-belt -65,-109 W
+e +w/g_r_8 transport-belt -65,-110 E
+e +w/g_r_9 transport-belt -64,-109 W
+e +w/g_r_10 transport-belt -64,-110 E
+e +w/g_r_11 transport-belt -63,-109 W
+e +w/g_r_12 transport-belt -63,-110 E
+e +w/g_r_13 transport-belt -62,-109 W
+e +w/g_r_14 transport-belt -62,-110 E
+e +w/g_r_15 transport-belt -61,-109 W
+e +w/g_r_16 transport-belt -61,-110 E
+e +w/g_r_17 transport-belt -60,-109 W
+e +w/g_r_18 transport-belt -60,-110 E
+e +w/g_r_19 transport-belt -59,-109 W
+e +w/g_r_20 transport-belt -59,-110 E
+e +w/g_r_21 transport-belt -58,-109 W
+e +w/g_r_22 transport-belt -58,-110 E
+e +w/g_r_23 transport-belt -57,-109 W
+e +w/g_r_24 transport-belt -57,-110 E
+e +w/g_r_25 transport-belt -56,-109 W
+e +w/g_r_26 transport-belt -56,-110 E
+e +w/g_r_27 transport-belt -55,-109 W
+e +w/g_r_28 transport-belt -55,-110 E
+e +w/g_r_29 transport-belt -54,-109 W
+e +w/g_r_30 transport-belt -54,-110 E
+e +w/g_r_31 transport-belt -53,-109 W
+e +w/g_r_32 transport-belt -53,-110 E
+e +w/g_r_33 transport-belt -52,-109 W
+e +w/g_r_34 transport-belt -52,-110 E
+e +w/g_r_35 transport-belt -51,-109 W
+e +w/g_r_36 transport-belt -51,-110 E
+e +w/g_r_37 transport-belt -50,-109 W
+e +w/g_r_38 transport-belt -50,-110 E
+e +w/g_r_39 transport-belt -49,-109 W
+e +w/g_r_40 transport-belt -49,-110 S
+e +w/g_r_41 transport-belt -66,-109
+e +w/g_r_42 recycler -62,-105
+e +w/g_r_43 transport-belt -63,-108
+e +w/g_r_44 inserter -62,-108
+e +w/g_r_45 recycler -57,-105
+e +w/g_r_46 transport-belt -58,-108
+e +w/g_r_47 inserter -57,-108
+e +w/g_r_48 recycler -52,-105
+e +w/g_r_49 transport-belt -53,-108
+e +w/g_r_50 inserter -52,-108
+e +w/g_r_51 inserter -65,-111 S filters='[{"index":1,"name":"holmium-ore","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_52 passive-provider-chest -65,-112
+e +w/g_r_53 inserter -62,-111 S filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_54 passive-provider-chest -62,-112
+e +w/g_r_55 inserter -61,-111 S filters='[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_56 passive-provider-chest -61,-112
+e +w/g_r_57 inserter -60,-111 S filters='[{"index":1,"name":"holmium-ore","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_58 passive-provider-chest -60,-112
+e +w/g_r_59 inserter -57,-111 S filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_60 passive-provider-chest -57,-112
+e +w/g_r_61 inserter -56,-111 S filters='[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_62 passive-provider-chest -56,-112
+e +w/g_r_63 inserter -55,-111 S filters='[{"index":1,"name":"holmium-ore","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_64 passive-provider-chest -55,-112
+e +w/g_r_65 inserter -52,-111 S filters='[{"index":1,"name":"stone","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_66 passive-provider-chest -52,-112
+e +w/g_r_67 inserter -51,-111 S filters='[{"index":1,"name":"battery","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_68 passive-provider-chest -51,-112
+e +w/g_r_69 inserter -65,-108 filters='[{"index":1,"name":"holmium-ore","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_70 passive-provider-chest -65,-107
+e +w/g_r_71 inserter -64,-108 filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_72 passive-provider-chest -64,-107
+e +w/g_r_73 inserter -61,-108 filters='[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_74 passive-provider-chest -61,-107
+e +w/g_r_75 inserter -60,-108 filters='[{"index":1,"name":"processing-unit","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_76 passive-provider-chest -60,-107
+e +w/g_r_77 inserter -59,-108 filters='[{"index":1,"name":"concrete","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_78 passive-provider-chest -59,-107
+e +w/g_r_79 inserter -56,-108 filters='[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_80 passive-provider-chest -56,-107
+e +w/g_r_81 inserter -55,-108 filters='[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_82 passive-provider-chest -55,-107
+e +w/g_r_83 inserter -54,-108 filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_84 passive-provider-chest -54,-107
+e +w/g_r_85 inserter -51,-108 filters='[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_86 passive-provider-chest -51,-107
+e +w/g_r_87 inserter -50,-108 filters='[{"index":1,"name":"copper-cable","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_88 passive-provider-chest -50,-107

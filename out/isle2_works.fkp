@@ -1,0 +1,12 @@
+fkp 3 flat
+cover w
+e +w/j_w_0 requester-chest -44,-97 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"holmium-ore","quality":"normal","comparator":"=","count":40},{"index":2,"name":"stone","quality":"normal","comparator":"=","count":20}]}]}'
+e +w/j_w_1 inserter -43,-97 W
+e +w/j_w_2 inserter -39,-102 W
+e +w/j_w_3 passive-provider-chest -38,-102
+e +w/j_w_4 requester-chest -42,-81 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":40},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":80},{"index":3,"name":"processing-unit","quality":"normal","comparator":"=","count":12},{"index":4,"name":"concrete","quality":"normal","comparator":"=","count":40}]}]}'
+e +w/j_w_5 passive-provider-chest -39,-78
+e +w/j_w_6 passive-provider-chest -45,-84
+e +w/j_w_7 inserter -41,-81 W
+e +w/j_w_8 assembling-machine-2 -39,-81 recipe=recycler
+e +w/j_w_9 inserter -39,-79 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"recycler"},"comparator":"<","constant":6}'

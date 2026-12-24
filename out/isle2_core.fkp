@@ -1,0 +1,71 @@
+fkp 3 flat
+cover w
+e +w/gz__sol_g0 pipe-to-ground -43,-103
+e +w/gz__sol_g1 pipe-to-ground -43,-96 S
+e +w/gz__sol_p0 pipe -41,-104
+e +w/gz__sol_p1 pipe -42,-104
+e +w/gz__sol_p2 pipe -43,-104
+e +w/gz__sol_p3 pipe -43,-95
+e +w/gz__sol_p4 pipe -42,-95
+e +w/gz__water_g0 pipe-to-ground -37,-88 E
+e +w/gz__water_g1 pipe-to-ground -41,-88 W
+e +w/gz__water_g2 pipe-to-ground -44,-98
+e +w/gz__water_g3 pipe-to-ground -44,-89 S
+e +w/gz__water_p0 pipe -36,-91
+e +w/gz__water_p1 pipe -36,-90
+e +w/gz__water_p2 pipe -36,-89
+e +w/gz__water_p3 pipe -36,-88
+e +w/gz__water_p4 pipe -42,-88
+e +w/gz__water_p5 pipe -42,-99
+e +w/gz__water_p6 pipe -43,-99
+e +w/gz__water_p7 pipe -44,-99
+e +w/gz__water_p8 pipe -44,-88
+e +w/gz__water_p9 pipe -43,-88
+e +w/gz_b_m_m boiler -34,-91 fuel=solid-fuel
+e +w/gz_cast_m_m assembling-machine-2 -41,-102 recipe=holmium-plate
+e +w/gz_dis_m_m chemical-plant -41,-97 recipe=holmium-solution
+e +w/gz_e1_m_m steam-engine -34,-95
+e +w/gz_e2_m_m steam-engine -34,-100
+e +w/gz_melt_m_m chemical-plant -41,-90 recipe=ice-melting
+e +w/h_c_0 requester-chest -44,-90 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"ice","quality":"normal","comparator":"=","count":50}]}]}'
+e +w/h_c_1 inserter -43,-90 W
+e +w/h_c_2 requester-chest -34,-88 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":40},{"index":2,"name":"rocket-fuel","quality":"normal","comparator":"=","count":10}]}]}'
+e +w/h_c_3 inserter -34,-89 S
+e +w/h_c_4 accumulator -31,-102
+e +w/h_c_5 accumulator -31,-100
+e +w/h_c_6 accumulator -31,-98
+e +w/h_c_7 accumulator -31,-96
+e +w/h_c_8 accumulator -31,-94
+e +w/h_c_9 accumulator -31,-92
+e +w/h_c_10 accumulator -29,-102
+e +w/h_c_11 accumulator -29,-100
+e +w/h_c_12 accumulator -29,-98
+e +w/h_c_13 accumulator -29,-96
+e +w/h_c_14 accumulator -29,-94
+e +w/h_c_15 accumulator -29,-92
+e +w/h_c_16 accumulator -26,-102
+e +w/h_c_17 accumulator -26,-100
+e +w/h_c_18 accumulator -26,-98
+e +w/h_c_19 accumulator -26,-96
+e +w/h_c_20 accumulator -26,-94
+e +w/h_c_21 accumulator -26,-92
+e +w/h_c_22 accumulator -24,-102
+e +w/h_c_23 accumulator -24,-100
+e +w/h_c_24 accumulator -24,-98
+e +w/h_c_25 accumulator -24,-96
+e +w/h_c_26 accumulator -24,-94
+e +w/h_c_27 accumulator -24,-92
+e +w/h_c_28 lightning-rod -69,-112
+e +w/h_c_29 lightning-rod -48,-119
+e +w/h_c_30 lightning-rod -69,-100
+e +w/h_c_31 lightning-rod -32,-105
+e +w/h_c_32 lightning-rod -29,-86
+e +w/h_c_33 lightning-rod -50,-106
+e +w/h_c_34 roboport -51,-98
+e +w/h_c_35 roboport -51,-93
+e +w/h_c_36 storage-chest -48,-90
+e +w/h_c_37 storage-chest -48,-89
+e +w/h_s_0 solar-panel -66,-83
+e +w/h_s_1 solar-panel -62,-83
+e +w/h_s_2 solar-panel -58,-83
+e +w/h_s_3 solar-panel -54,-83

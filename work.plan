@@ -1,0 +1,7 @@
+# The town works on after vita3.plan while Fulgora's first cargo is made; the arms are ordered live (vj2.py).
+from vita_ends
+on cast repeat 2m when stands lab >= 0 do game --file lua/caster.lua on=vulcanus x=131.5 y=23.5 a=copper-plate b=copper-cable ra=casting-copper rb=casting-copper-cable low=1500
+[ at +200h
+  stop
+]
+end 20000m
