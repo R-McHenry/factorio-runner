@@ -188,12 +188,12 @@ w 0 copper s/m4717 s/m87
 w 0 copper s/m4718 s/m92
 w 0 copper s/m4718 s/m4719
 w 0 copper s/m4722 s/m4714
-w 0 copper s/m3301 s/m3320
-w 0 copper s/m3320 s/m3339
-w 0 copper s/m3339 s/m3358
-w 0 copper s/m3358 s/m3359
+w 0 copper s/m3299 s/m3318
+w 0 copper s/m3318 s/m3337
+w 0 copper s/m3337 s/m3356
+w 0 copper s/m3356 s/m3357
 w 0 copper s/m4721 s/m4722
-w 0 copper s/m3359 s/m4721
+w 0 copper s/m3357 s/m4721
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -221,141 +221,141 @@ e s/m822 medium-electric-pole -22,11
 e s/m841 medium-electric-pole -15,11
 e s/m860 medium-electric-pole -8,11
 e s/m861 medium-electric-pole -1,11
-e s/m3225 transport-belt 10,-44 E
-e s/m3226 transport-belt 11,-44 E
-e s/m3227 transport-belt 12,-44 E
-e s/m3228 transport-belt 13,-44 E
-e s/m3229 transport-belt 14,-44 E
-e s/m3230 transport-belt 15,-44 E
-e s/m3231 transport-belt 16,-44 E
-e s/m3232 transport-belt 17,-44 E
-e s/m3233 transport-belt 18,-44 E
-e s/m3234 transport-belt 19,-44 E
-e s/m3235 transport-belt 20,-44 E
-e s/m3236 transport-belt 21,-44 E
-e s/m3237 transport-belt 22,-44 E
-e s/m3238 transport-belt 23,-44 E
-e s/m3239 transport-belt 24,-44 E
-e s/m3240 transport-belt 25,-44 E
-e s/m3241 transport-belt 26,-44 E
-e s/m3242 transport-belt 27,-44 E
-e s/m3243 transport-belt 28,-44 E
-e s/m3244 transport-belt 29,-44 E
-e s/m3245 transport-belt 30,-44 E
-e s/m3246 transport-belt 31,-44 E
-e s/m3247 transport-belt 32,-44 E
-e s/m3248 transport-belt 33,-44 E
-e s/m3249 transport-belt 34,-44 E
-e s/m3250 transport-belt 35,-44 E
-e s/m3251 transport-belt 36,-44 E
-e s/m3252 transport-belt 37,-44 E
-e s/m3253 transport-belt 38,-44 E
-e s/m3254 transport-belt 12,-43 E
-e s/m3255 transport-belt 13,-43 E
-e s/m3256 transport-belt 14,-43 E
-e s/m3257 transport-belt 15,-43 E
-e s/m3258 transport-belt 16,-43 E
-e s/m3259 transport-belt 17,-43 E
-e s/m3260 transport-belt 18,-43 E
-e s/m3261 transport-belt 19,-43 E
-e s/m3262 transport-belt 20,-43 E
-e s/m3263 transport-belt 21,-43 E
-e s/m3264 transport-belt 22,-43 E
-e s/m3265 transport-belt 23,-43 E
-e s/m3266 transport-belt 24,-43 E
-e s/m3267 transport-belt 25,-43 E
-e s/m3268 transport-belt 26,-43 E
-e s/m3269 transport-belt 27,-43 E
-e s/m3270 transport-belt 28,-43 E
-e s/m3271 transport-belt 29,-43 E
-e s/m3272 transport-belt 30,-43 E
-e s/m3273 transport-belt 31,-43 E
-e s/m3274 transport-belt 32,-43 E
-e s/m3275 transport-belt 33,-43 E
-e s/m3276 transport-belt 34,-43 E
-e s/m3277 transport-belt 35,-43 E
-e s/m3278 transport-belt 36,-43 E
-e s/m3279 transport-belt 37,-43 E
-e s/m3280 transport-belt 38,-43 E
-e s/m3281 underground-belt 39,-43 E ug=in
-e s/m3282 underground-belt 41,-43 E ug=out
-e s/m3283 stone-furnace 13,-46
-e s/m3284 stone-furnace 13,-40
-e s/m3285 inserter 12,-45 S
-e s/m3286 long-handed-inserter 13,-45
-e s/m3287 long-handed-inserter 12,-42
-e s/m3288 inserter 13,-42 S
-e s/m3289 stone-furnace 15,-46
-e s/m3290 stone-furnace 15,-40
-e s/m3291 inserter 14,-45 S
-e s/m3292 long-handed-inserter 15,-45
-e s/m3293 long-handed-inserter 14,-42
-e s/m3294 inserter 15,-42 S
-e s/m3295 stone-furnace 17,-46
-e s/m3296 stone-furnace 17,-40
-e s/m3297 inserter 16,-45 S
-e s/m3298 long-handed-inserter 17,-45
-e s/m3299 long-handed-inserter 16,-42
-e s/m3300 inserter 17,-42 S
-e s/m3301 medium-electric-pole 11,-45
-e s/m3302 stone-furnace 20,-46
-e s/m3303 stone-furnace 20,-40
-e s/m3304 inserter 19,-45 S
-e s/m3305 long-handed-inserter 20,-45
-e s/m3306 long-handed-inserter 19,-42
-e s/m3307 inserter 20,-42 S
-e s/m3308 stone-furnace 22,-46
-e s/m3309 stone-furnace 22,-40
-e s/m3310 inserter 21,-45 S
-e s/m3311 long-handed-inserter 22,-45
-e s/m3312 long-handed-inserter 21,-42
-e s/m3313 inserter 22,-42 S
-e s/m3314 stone-furnace 24,-46
-e s/m3315 stone-furnace 24,-40
-e s/m3316 inserter 23,-45 S
-e s/m3317 long-handed-inserter 24,-45
-e s/m3318 long-handed-inserter 23,-42
-e s/m3319 inserter 24,-42 S
-e s/m3320 medium-electric-pole 18,-45
-e s/m3321 stone-furnace 27,-46
-e s/m3322 stone-furnace 27,-40
-e s/m3323 inserter 26,-45 S
-e s/m3324 long-handed-inserter 27,-45
-e s/m3325 long-handed-inserter 26,-42
-e s/m3326 inserter 27,-42 S
-e s/m3327 stone-furnace 29,-46
-e s/m3328 stone-furnace 29,-40
-e s/m3329 inserter 28,-45 S
-e s/m3330 long-handed-inserter 29,-45
-e s/m3331 long-handed-inserter 28,-42
-e s/m3332 inserter 29,-42 S
-e s/m3333 stone-furnace 31,-46
-e s/m3334 stone-furnace 31,-40
-e s/m3335 inserter 30,-45 S
-e s/m3336 long-handed-inserter 31,-45
-e s/m3337 long-handed-inserter 30,-42
-e s/m3338 inserter 31,-42 S
-e s/m3339 medium-electric-pole 25,-45
-e s/m3340 stone-furnace 34,-46
-e s/m3341 stone-furnace 34,-40
-e s/m3342 inserter 33,-45 S
-e s/m3343 long-handed-inserter 34,-45
-e s/m3344 long-handed-inserter 33,-42
-e s/m3345 inserter 34,-42 S
-e s/m3346 stone-furnace 36,-46
-e s/m3347 stone-furnace 36,-40
-e s/m3348 inserter 35,-45 S
-e s/m3349 long-handed-inserter 36,-45
-e s/m3350 long-handed-inserter 35,-42
-e s/m3351 inserter 36,-42 S
-e s/m3352 stone-furnace 38,-46
-e s/m3353 stone-furnace 38,-40
-e s/m3354 inserter 37,-45 S
-e s/m3355 long-handed-inserter 38,-45
-e s/m3356 long-handed-inserter 37,-42
-e s/m3357 inserter 38,-42 S
-e s/m3358 medium-electric-pole 32,-45
-e s/m3359 medium-electric-pole 39,-45
+e s/m3223 transport-belt 10,-44 E
+e s/m3224 transport-belt 11,-44 E
+e s/m3225 transport-belt 12,-44 E
+e s/m3226 transport-belt 13,-44 E
+e s/m3227 transport-belt 14,-44 E
+e s/m3228 transport-belt 15,-44 E
+e s/m3229 transport-belt 16,-44 E
+e s/m3230 transport-belt 17,-44 E
+e s/m3231 transport-belt 18,-44 E
+e s/m3232 transport-belt 19,-44 E
+e s/m3233 transport-belt 20,-44 E
+e s/m3234 transport-belt 21,-44 E
+e s/m3235 transport-belt 22,-44 E
+e s/m3236 transport-belt 23,-44 E
+e s/m3237 transport-belt 24,-44 E
+e s/m3238 transport-belt 25,-44 E
+e s/m3239 transport-belt 26,-44 E
+e s/m3240 transport-belt 27,-44 E
+e s/m3241 transport-belt 28,-44 E
+e s/m3242 transport-belt 29,-44 E
+e s/m3243 transport-belt 30,-44 E
+e s/m3244 transport-belt 31,-44 E
+e s/m3245 transport-belt 32,-44 E
+e s/m3246 transport-belt 33,-44 E
+e s/m3247 transport-belt 34,-44 E
+e s/m3248 transport-belt 35,-44 E
+e s/m3249 transport-belt 36,-44 E
+e s/m3250 transport-belt 37,-44 E
+e s/m3251 transport-belt 38,-44 E
+e s/m3252 transport-belt 12,-43 E
+e s/m3253 transport-belt 13,-43 E
+e s/m3254 transport-belt 14,-43 E
+e s/m3255 transport-belt 15,-43 E
+e s/m3256 transport-belt 16,-43 E
+e s/m3257 transport-belt 17,-43 E
+e s/m3258 transport-belt 18,-43 E
+e s/m3259 transport-belt 19,-43 E
+e s/m3260 transport-belt 20,-43 E
+e s/m3261 transport-belt 21,-43 E
+e s/m3262 transport-belt 22,-43 E
+e s/m3263 transport-belt 23,-43 E
+e s/m3264 transport-belt 24,-43 E
+e s/m3265 transport-belt 25,-43 E
+e s/m3266 transport-belt 26,-43 E
+e s/m3267 transport-belt 27,-43 E
+e s/m3268 transport-belt 28,-43 E
+e s/m3269 transport-belt 29,-43 E
+e s/m3270 transport-belt 30,-43 E
+e s/m3271 transport-belt 31,-43 E
+e s/m3272 transport-belt 32,-43 E
+e s/m3273 transport-belt 33,-43 E
+e s/m3274 transport-belt 34,-43 E
+e s/m3275 transport-belt 35,-43 E
+e s/m3276 transport-belt 36,-43 E
+e s/m3277 transport-belt 37,-43 E
+e s/m3278 transport-belt 38,-43 E
+e s/m3279 underground-belt 39,-43 E ug=in
+e s/m3280 underground-belt 41,-43 E ug=out
+e s/m3281 stone-furnace 13,-46
+e s/m3282 stone-furnace 13,-40
+e s/m3283 inserter 12,-45 S
+e s/m3284 long-handed-inserter 13,-45
+e s/m3285 long-handed-inserter 12,-42
+e s/m3286 inserter 13,-42 S
+e s/m3287 stone-furnace 15,-46
+e s/m3288 stone-furnace 15,-40
+e s/m3289 inserter 14,-45 S
+e s/m3290 long-handed-inserter 15,-45
+e s/m3291 long-handed-inserter 14,-42
+e s/m3292 inserter 15,-42 S
+e s/m3293 stone-furnace 17,-46
+e s/m3294 stone-furnace 17,-40
+e s/m3295 inserter 16,-45 S
+e s/m3296 long-handed-inserter 17,-45
+e s/m3297 long-handed-inserter 16,-42
+e s/m3298 inserter 17,-42 S
+e s/m3299 medium-electric-pole 11,-45
+e s/m3300 stone-furnace 20,-46
+e s/m3301 stone-furnace 20,-40
+e s/m3302 inserter 19,-45 S
+e s/m3303 long-handed-inserter 20,-45
+e s/m3304 long-handed-inserter 19,-42
+e s/m3305 inserter 20,-42 S
+e s/m3306 stone-furnace 22,-46
+e s/m3307 stone-furnace 22,-40
+e s/m3308 inserter 21,-45 S
+e s/m3309 long-handed-inserter 22,-45
+e s/m3310 long-handed-inserter 21,-42
+e s/m3311 inserter 22,-42 S
+e s/m3312 stone-furnace 24,-46
+e s/m3313 stone-furnace 24,-40
+e s/m3314 inserter 23,-45 S
+e s/m3315 long-handed-inserter 24,-45
+e s/m3316 long-handed-inserter 23,-42
+e s/m3317 inserter 24,-42 S
+e s/m3318 medium-electric-pole 18,-45
+e s/m3319 stone-furnace 27,-46
+e s/m3320 stone-furnace 27,-40
+e s/m3321 inserter 26,-45 S
+e s/m3322 long-handed-inserter 27,-45
+e s/m3323 long-handed-inserter 26,-42
+e s/m3324 inserter 27,-42 S
+e s/m3325 stone-furnace 29,-46
+e s/m3326 stone-furnace 29,-40
+e s/m3327 inserter 28,-45 S
+e s/m3328 long-handed-inserter 29,-45
+e s/m3329 long-handed-inserter 28,-42
+e s/m3330 inserter 29,-42 S
+e s/m3331 stone-furnace 31,-46
+e s/m3332 stone-furnace 31,-40
+e s/m3333 inserter 30,-45 S
+e s/m3334 long-handed-inserter 31,-45
+e s/m3335 long-handed-inserter 30,-42
+e s/m3336 inserter 31,-42 S
+e s/m3337 medium-electric-pole 25,-45
+e s/m3338 stone-furnace 34,-46
+e s/m3339 stone-furnace 34,-40
+e s/m3340 inserter 33,-45 S
+e s/m3341 long-handed-inserter 34,-45
+e s/m3342 long-handed-inserter 33,-42
+e s/m3343 inserter 34,-42 S
+e s/m3344 stone-furnace 36,-46
+e s/m3345 stone-furnace 36,-40
+e s/m3346 inserter 35,-45 S
+e s/m3347 long-handed-inserter 36,-45
+e s/m3348 long-handed-inserter 35,-42
+e s/m3349 inserter 36,-42 S
+e s/m3350 stone-furnace 38,-46
+e s/m3351 stone-furnace 38,-40
+e s/m3352 inserter 37,-45 S
+e s/m3353 long-handed-inserter 38,-45
+e s/m3354 long-handed-inserter 37,-42
+e s/m3355 inserter 38,-42 S
+e s/m3356 medium-electric-pole 32,-45
+e s/m3357 medium-electric-pole 39,-45
 e s/m4560 medium-electric-pole -8,-34
 e s/m4561 medium-electric-pole -4,-26
 e s/m4562 medium-electric-pole 0,-18

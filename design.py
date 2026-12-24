@@ -181,7 +181,7 @@ SMALLP[0] = True; iron(-26, -23, 67, 3, "iron4"); SMALLP[0] = False; w.begin("pl
 SMALLP[0] = True; iron(-19, -15, 67, 3, "iron3"); SMALLP[0] = False; w.begin("plate3"); w.run([(-14, 58), (-14, 28), (1, 28)]); w.add("splitter", 2, 28, E); w.run([(3, 28), (4, 28), (4, -4)]); w.run([(4, -6), (4, -12)]); w.add("transport-belt", 3, 29, S)      # half of it helps the science line, whose own ore is thin, while that has room
 w.begin("gearfeed"); w.add("splitter", 4, -5, N, output_priority="right"); w.run([(5, -6), (16, -6)]); w.add("splitter", 17, -7, E); w.run([(18, -6), (19, -6), (19, -4), (27, -4)]); [w.hand(x, -3, N, FAST) for x in (23, 26)]      # the first two gear machines get iron of their own, and the mall's belt keeps its iron
 w.begin("mallfeed"); w.run([(18, -7), (20, -7), (20, -5), (60, -5), (60, -4), (71, -4)]); [w.hand(x + 1, -2, N, LONG, filt=F_) for x in range(60, 72, 2)]; [w.hand(x, -3, N, LONG, filt=F_) for x in (31, 39, 43, 46, 53)]      # a second iron belt behind the mall, for the machines at its thin end
-w.begin("iron4e"); drills("iron-ore", -33, 70, 2); w.run([(-33, 82), (-33, 64), (-27, 64)])
+SMALLP[0] = True; w.begin("iron4e"); drills("iron-ore", -33, 70, 2); SMALLP[0] = False; w.run([(-33, 82), (-33, 64), (-27, 64)])
 
 exec(open(os.path.join(HERE, "north.py")).read().split("import design as D\n")[1])
 # the order the stages are built in: each one's poles stand on those of the stages before it

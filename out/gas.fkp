@@ -188,12 +188,12 @@ w 0 copper s/m4717 s/m87
 w 0 copper s/m4718 s/m92
 w 0 copper s/m4718 s/m4719
 w 0 copper s/m4722 s/m4714
-w 0 copper s/m3301 s/m3320
-w 0 copper s/m3320 s/m3339
-w 0 copper s/m3339 s/m3358
-w 0 copper s/m3358 s/m3359
+w 0 copper s/m3299 s/m3318
+w 0 copper s/m3318 s/m3337
+w 0 copper s/m3337 s/m3356
+w 0 copper s/m3356 s/m3357
 w 0 copper s/m4721 s/m4722
-w 0 copper s/m3359 s/m4721
+w 0 copper s/m3357 s/m4721
 w 0 copper s/m4723 s/m4721
 w 0 copper s/m4726 s/m4737
 w 0 copper s/m4724 s/m4736
@@ -223,14 +223,14 @@ w 0 copper s/m4748 s/m4619
 w 0 copper s/m4748 s/m4749
 w 0 copper s/m4749 s/m4751
 w 0 copper s/m4750 s/m4743
-w 0 copper s/m4753 s/m4748
-w 0 copper s/m2514 s/m4753
-w 0 copper s/m2514 s/m2519
-w 0 copper s/m2514 s/m4752
-w 0 copper s/m4754 s/m4755
-w 0 copper s/m4754 s/m4564
-w 0 copper s/m4756 s/m4562
-w 0 copper s/m4757 s/m4755
+w 0 copper s/m4755 s/m4748
+w 0 copper s/m4752 s/m4755
+w 0 copper s/m4753 s/m4755
+w 0 copper s/m4752 s/m4754
+w 0 copper s/m4756 s/m4757
+w 0 copper s/m4756 s/m4564
+w 0 copper s/m4758 s/m4562
+w 0 copper s/m4759 s/m4757
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -258,49 +258,47 @@ e s/m822 medium-electric-pole -22,11
 e s/m841 medium-electric-pole -15,11
 e s/m860 medium-electric-pole -8,11
 e s/m861 medium-electric-pole -1,11
-e s/m2514 medium-electric-pole -34,76
-e s/m2519 medium-electric-pole -34,83
-e s/m2565 pipe 12,-20
-e s/m2566 pipe 12,-21
-e s/m2567 pipe 12,-22
-e s/m2568 pipe 12,-23
-e s/m2569 pipe 12,-24
-e s/m2570 pipe 12,-25
-e s/m2571 pipe 12,-26
-e s/m2572 pipe 12,-27
-e s/m2573 pipe 12,-28
-e s/m2574 pipe 12,-29
-e s/m2575 pipe 12,-30
-e s/m2576 pipe-to-ground 13,-23 W
-e s/m2577 pipe-to-ground 21,-23 E
-e s/m2578 pipe 22,-20
-e s/m2579 pipe 22,-21
-e s/m2580 pipe 22,-22
-e s/m2581 pipe 22,-23
-e s/m2582 pipe-to-ground 11,-30 E
-e s/m2583 pipe-to-ground 7,-30 W
-e s/m2584 pipe 6,-30
-e s/m2585 pipe-to-ground 6,-31 S
-e s/m2586 pipe-to-ground 6,-40
-e s/m2587 pipe-to-ground 6,-41 S
-e s/m2588 pipe-to-ground 6,-48
-e s/m2589 pipe 6,-49
-e s/m2590 pipe 7,-49
-e s/m2591 pipe 8,-49
-e s/m2592 pipe-to-ground 6,-50 S
-e s/m2593 pipe-to-ground 6,-53
-e s/m2594 pipe 6,-54
-e s/m2595 pipe 7,-54
-e s/m2596 pipe 7,-53
-e s/m2597 pipe-to-ground 8,-53 W
-e s/m2598 pipe-to-ground 10,-53 E
-e s/m2599 pipe 11,-53
-e s/m2600 pipe 11,-54
-e s/m3301 medium-electric-pole 11,-45
-e s/m3320 medium-electric-pole 18,-45
-e s/m3339 medium-electric-pole 25,-45
-e s/m3358 medium-electric-pole 32,-45
-e s/m3359 medium-electric-pole 39,-45
+e s/m2563 pipe 12,-20
+e s/m2564 pipe 12,-21
+e s/m2565 pipe 12,-22
+e s/m2566 pipe 12,-23
+e s/m2567 pipe 12,-24
+e s/m2568 pipe 12,-25
+e s/m2569 pipe 12,-26
+e s/m2570 pipe 12,-27
+e s/m2571 pipe 12,-28
+e s/m2572 pipe 12,-29
+e s/m2573 pipe 12,-30
+e s/m2574 pipe-to-ground 13,-23 W
+e s/m2575 pipe-to-ground 21,-23 E
+e s/m2576 pipe 22,-20
+e s/m2577 pipe 22,-21
+e s/m2578 pipe 22,-22
+e s/m2579 pipe 22,-23
+e s/m2580 pipe-to-ground 11,-30 E
+e s/m2581 pipe-to-ground 7,-30 W
+e s/m2582 pipe 6,-30
+e s/m2583 pipe-to-ground 6,-31 S
+e s/m2584 pipe-to-ground 6,-40
+e s/m2585 pipe-to-ground 6,-41 S
+e s/m2586 pipe-to-ground 6,-48
+e s/m2587 pipe 6,-49
+e s/m2588 pipe 7,-49
+e s/m2589 pipe 8,-49
+e s/m2590 pipe-to-ground 6,-50 S
+e s/m2591 pipe-to-ground 6,-53
+e s/m2592 pipe 6,-54
+e s/m2593 pipe 7,-54
+e s/m2594 pipe 7,-53
+e s/m2595 pipe-to-ground 8,-53 W
+e s/m2596 pipe-to-ground 10,-53 E
+e s/m2597 pipe 11,-53
+e s/m2598 pipe 11,-54
+e s/m3299 medium-electric-pole 11,-45
+e s/m3318 medium-electric-pole 18,-45
+e s/m3337 medium-electric-pole 25,-45
+e s/m3356 medium-electric-pole 32,-45
+e s/m3357 medium-electric-pole 39,-45
 e s/m4560 medium-electric-pole -8,-34
 e s/m4561 medium-electric-pole -4,-26
 e s/m4562 medium-electric-pole 0,-18
@@ -493,9 +491,11 @@ e s/m4748 small-electric-pole -25,73
 e s/m4749 small-electric-pole -25,80
 e s/m4750 small-electric-pole -25,65
 e s/m4751 small-electric-pole -25,87
-e s/m4752 small-electric-pole -34,69
-e s/m4753 small-electric-pole -28,73
-e s/m4754 small-electric-pole 8,-7
-e s/m4755 small-electric-pole 13,-7
-e s/m4756 small-electric-pole 6,-18
-e s/m4757 small-electric-pole 16,-13
+e s/m4752 small-electric-pole -32,76
+e s/m4753 small-electric-pole -32,69
+e s/m4754 small-electric-pole -32,83
+e s/m4755 small-electric-pole -27,73
+e s/m4756 small-electric-pole 8,-7
+e s/m4757 small-electric-pole 13,-7
+e s/m4758 small-electric-pole 6,-18
+e s/m4759 small-electric-pole 16,-13

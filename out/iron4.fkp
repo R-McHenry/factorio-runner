@@ -188,12 +188,12 @@ w 0 copper s/m4717 s/m87
 w 0 copper s/m4718 s/m92
 w 0 copper s/m4718 s/m4719
 w 0 copper s/m4722 s/m4714
-w 0 copper s/m3301 s/m3320
-w 0 copper s/m3320 s/m3339
-w 0 copper s/m3339 s/m3358
-w 0 copper s/m3358 s/m3359
+w 0 copper s/m3299 s/m3318
+w 0 copper s/m3318 s/m3337
+w 0 copper s/m3337 s/m3356
+w 0 copper s/m3356 s/m3357
 w 0 copper s/m4721 s/m4722
-w 0 copper s/m3359 s/m4721
+w 0 copper s/m3357 s/m4721
 w 0 copper s/m4723 s/m4721
 w 0 copper s/m4726 s/m4737
 w 0 copper s/m4724 s/m4736
@@ -377,11 +377,11 @@ e s/m2079 inserter -24,32 E
 e s/m2080 long-handed-inserter -24,31 W
 e s/m2081 long-handed-inserter -21,32 W
 e s/m2082 inserter -21,31 E
-e s/m3301 medium-electric-pole 11,-45
-e s/m3320 medium-electric-pole 18,-45
-e s/m3339 medium-electric-pole 25,-45
-e s/m3358 medium-electric-pole 32,-45
-e s/m3359 medium-electric-pole 39,-45
+e s/m3299 medium-electric-pole 11,-45
+e s/m3318 medium-electric-pole 18,-45
+e s/m3337 medium-electric-pole 25,-45
+e s/m3356 medium-electric-pole 32,-45
+e s/m3357 medium-electric-pole 39,-45
 e s/m4560 medium-electric-pole -8,-34
 e s/m4561 medium-electric-pole -4,-26
 e s/m4562 medium-electric-pole 0,-18

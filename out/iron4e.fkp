@@ -188,12 +188,12 @@ w 0 copper s/m4717 s/m87
 w 0 copper s/m4718 s/m92
 w 0 copper s/m4718 s/m4719
 w 0 copper s/m4722 s/m4714
-w 0 copper s/m3301 s/m3320
-w 0 copper s/m3320 s/m3339
-w 0 copper s/m3339 s/m3358
-w 0 copper s/m3358 s/m3359
+w 0 copper s/m3299 s/m3318
+w 0 copper s/m3318 s/m3337
+w 0 copper s/m3337 s/m3356
+w 0 copper s/m3356 s/m3357
 w 0 copper s/m4721 s/m4722
-w 0 copper s/m3359 s/m4721
+w 0 copper s/m3357 s/m4721
 w 0 copper s/m4723 s/m4721
 w 0 copper s/m4726 s/m4737
 w 0 copper s/m4724 s/m4736
@@ -223,10 +223,10 @@ w 0 copper s/m4748 s/m4619
 w 0 copper s/m4748 s/m4749
 w 0 copper s/m4749 s/m4751
 w 0 copper s/m4750 s/m4743
-w 0 copper s/m4753 s/m4748
-w 0 copper s/m2514 s/m4753
-w 0 copper s/m2514 s/m2519
-w 0 copper s/m2514 s/m4752
+w 0 copper s/m4755 s/m4748
+w 0 copper s/m4752 s/m4755
+w 0 copper s/m4753 s/m4755
+w 0 copper s/m4752 s/m4754
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -258,42 +258,40 @@ e s/m2510 electric-mining-drill -35,71 E
 e s/m2511 electric-mining-drill -31,71 W
 e s/m2512 electric-mining-drill -35,74 E
 e s/m2513 electric-mining-drill -31,74 W
-e s/m2514 medium-electric-pole -34,76
-e s/m2515 electric-mining-drill -35,78 E
-e s/m2516 electric-mining-drill -31,78 W
-e s/m2517 electric-mining-drill -35,81 E
-e s/m2518 electric-mining-drill -31,81 W
-e s/m2519 medium-electric-pole -34,83
-e s/m2520 transport-belt -33,82
-e s/m2521 transport-belt -33,81
-e s/m2522 transport-belt -33,80
-e s/m2523 transport-belt -33,79
-e s/m2524 transport-belt -33,78
-e s/m2525 transport-belt -33,77
-e s/m2526 transport-belt -33,76
-e s/m2527 transport-belt -33,75
-e s/m2528 transport-belt -33,74
-e s/m2529 transport-belt -33,73
-e s/m2530 transport-belt -33,72
-e s/m2531 transport-belt -33,71
-e s/m2532 transport-belt -33,70
-e s/m2533 transport-belt -33,69
-e s/m2534 transport-belt -33,68
-e s/m2535 transport-belt -33,67
-e s/m2536 transport-belt -33,66
-e s/m2537 transport-belt -33,65
-e s/m2538 transport-belt -33,64 E
-e s/m2539 transport-belt -32,64 E
-e s/m2540 transport-belt -31,64 E
-e s/m2541 transport-belt -30,64 E
-e s/m2542 transport-belt -29,64 E
-e s/m2543 transport-belt -28,64 E
-e s/m2544 transport-belt -27,64 E
-e s/m3301 medium-electric-pole 11,-45
-e s/m3320 medium-electric-pole 18,-45
-e s/m3339 medium-electric-pole 25,-45
-e s/m3358 medium-electric-pole 32,-45
-e s/m3359 medium-electric-pole 39,-45
+e s/m2514 electric-mining-drill -35,78 E
+e s/m2515 electric-mining-drill -31,78 W
+e s/m2516 electric-mining-drill -35,81 E
+e s/m2517 electric-mining-drill -31,81 W
+e s/m2518 transport-belt -33,82
+e s/m2519 transport-belt -33,81
+e s/m2520 transport-belt -33,80
+e s/m2521 transport-belt -33,79
+e s/m2522 transport-belt -33,78
+e s/m2523 transport-belt -33,77
+e s/m2524 transport-belt -33,76
+e s/m2525 transport-belt -33,75
+e s/m2526 transport-belt -33,74
+e s/m2527 transport-belt -33,73
+e s/m2528 transport-belt -33,72
+e s/m2529 transport-belt -33,71
+e s/m2530 transport-belt -33,70
+e s/m2531 transport-belt -33,69
+e s/m2532 transport-belt -33,68
+e s/m2533 transport-belt -33,67
+e s/m2534 transport-belt -33,66
+e s/m2535 transport-belt -33,65
+e s/m2536 transport-belt -33,64 E
+e s/m2537 transport-belt -32,64 E
+e s/m2538 transport-belt -31,64 E
+e s/m2539 transport-belt -30,64 E
+e s/m2540 transport-belt -29,64 E
+e s/m2541 transport-belt -28,64 E
+e s/m2542 transport-belt -27,64 E
+e s/m3299 medium-electric-pole 11,-45
+e s/m3318 medium-electric-pole 18,-45
+e s/m3337 medium-electric-pole 25,-45
+e s/m3356 medium-electric-pole 32,-45
+e s/m3357 medium-electric-pole 39,-45
 e s/m4560 medium-electric-pole -8,-34
 e s/m4561 medium-electric-pole -4,-26
 e s/m4562 medium-electric-pole 0,-18
@@ -486,5 +484,7 @@ e s/m4748 small-electric-pole -25,73
 e s/m4749 small-electric-pole -25,80
 e s/m4750 small-electric-pole -25,65
 e s/m4751 small-electric-pole -25,87
-e s/m4752 small-electric-pole -34,69
-e s/m4753 small-electric-pole -28,73
+e s/m4752 small-electric-pole -32,76
+e s/m4753 small-electric-pole -32,69
+e s/m4754 small-electric-pole -32,83
+e s/m4755 small-electric-pole -27,73

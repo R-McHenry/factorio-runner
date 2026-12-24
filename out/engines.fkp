@@ -188,12 +188,12 @@ w 0 copper s/m4717 s/m87
 w 0 copper s/m4718 s/m92
 w 0 copper s/m4718 s/m4719
 w 0 copper s/m4722 s/m4714
-w 0 copper s/m3301 s/m3320
-w 0 copper s/m3320 s/m3339
-w 0 copper s/m3339 s/m3358
-w 0 copper s/m3358 s/m3359
+w 0 copper s/m3299 s/m3318
+w 0 copper s/m3318 s/m3337
+w 0 copper s/m3337 s/m3356
+w 0 copper s/m3356 s/m3357
 w 0 copper s/m4721 s/m4722
-w 0 copper s/m3359 s/m4721
+w 0 copper s/m3357 s/m4721
 w 0 copper s/m4723 s/m4721
 w 0 copper s/m4726 s/m4737
 w 0 copper s/m4724 s/m4736
@@ -223,32 +223,28 @@ w 0 copper s/m4748 s/m4619
 w 0 copper s/m4748 s/m4749
 w 0 copper s/m4749 s/m4751
 w 0 copper s/m4750 s/m4743
-w 0 copper s/m4753 s/m4748
-w 0 copper s/m2514 s/m4753
-w 0 copper s/m2514 s/m2519
-w 0 copper s/m2514 s/m4752
-w 0 copper s/m4754 s/m4755
-w 0 copper s/m4754 s/m4564
-w 0 copper s/m4756 s/m4562
-w 0 copper s/m4757 s/m4755
-w 0 copper s/m4758 s/m4781
-w 0 copper s/m4760 s/m4771
-w 0 copper s/m4767 s/m4783
-w 0 copper s/m4768 s/m4769
-w 0 copper s/m4770 s/m4723
-w 0 copper s/m4771 s/m4782
-w 0 copper s/m4758 s/m4772
-w 0 copper s/m4772 s/m4784
-w 0 copper s/m4759 s/m4772
-w 0 copper s/m4761 s/m4771
-w 0 copper s/m4767 s/m4769
+w 0 copper s/m4755 s/m4748
+w 0 copper s/m4752 s/m4755
+w 0 copper s/m4753 s/m4755
+w 0 copper s/m4752 s/m4754
+w 0 copper s/m4756 s/m4757
+w 0 copper s/m4756 s/m4564
+w 0 copper s/m4758 s/m4562
+w 0 copper s/m4759 s/m4757
+w 0 copper s/m4760 s/m4783
+w 0 copper s/m4762 s/m4773
+w 0 copper s/m4769 s/m4785
+w 0 copper s/m4770 s/m4771
 w 0 copper s/m4772 s/m4723
-w 0 copper s/m4773 s/m4781
-w 0 copper s/m4759 s/m4771
+w 0 copper s/m4773 s/m4784
 w 0 copper s/m4760 s/m4774
-w 0 copper s/m4761 s/m4762
-w 0 copper s/m4761 s/m4775
-w 0 copper s/m4762 s/m4763
+w 0 copper s/m4774 s/m4786
+w 0 copper s/m4761 s/m4774
+w 0 copper s/m4763 s/m4773
+w 0 copper s/m4769 s/m4771
+w 0 copper s/m4774 s/m4723
+w 0 copper s/m4775 s/m4783
+w 0 copper s/m4761 s/m4773
 w 0 copper s/m4762 s/m4776
 w 0 copper s/m4763 s/m4764
 w 0 copper s/m4763 s/m4777
@@ -258,6 +254,10 @@ w 0 copper s/m4765 s/m4766
 w 0 copper s/m4765 s/m4779
 w 0 copper s/m4766 s/m4767
 w 0 copper s/m4766 s/m4780
+w 0 copper s/m4767 s/m4768
+w 0 copper s/m4767 s/m4781
+w 0 copper s/m4768 s/m4769
+w 0 copper s/m4768 s/m4782
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -285,317 +285,315 @@ e s/m822 medium-electric-pole -22,11
 e s/m841 medium-electric-pole -15,11
 e s/m860 medium-electric-pole -8,11
 e s/m861 medium-electric-pole -1,11
-e s/m2514 medium-electric-pole -34,76
-e s/m2519 medium-electric-pole -34,83
-e s/m3301 medium-electric-pole 11,-45
-e s/m3320 medium-electric-pole 18,-45
-e s/m3339 medium-electric-pole 25,-45
-e s/m3358 medium-electric-pole 32,-45
-e s/m3359 medium-electric-pole 39,-45
-e s/m3361 transport-belt 40,-43
-e s/m3362 transport-belt 40,-44 E
-e s/m3363 transport-belt 41,-44 E
-e s/m3364 transport-belt 42,-44 E
-e s/m3365 transport-belt 43,-44 E
-e s/m3366 transport-belt 44,-44 E
-e s/m3367 transport-belt 45,-44 E
-e s/m3368 transport-belt 46,-44 E
-e s/m3369 transport-belt 47,-44 E
-e s/m3370 transport-belt 48,-44 E
-e s/m3371 transport-belt 49,-44 E
-e s/m3372 transport-belt 50,-44 E
-e s/m3373 transport-belt 51,-44 E
-e s/m3374 transport-belt 52,-44 E
-e s/m3375 transport-belt 53,-44 E
-e s/m3376 transport-belt 54,-44 E
-e s/m3377 transport-belt 55,-44 E
-e s/m3378 transport-belt 56,-44 E
-e s/m3379 transport-belt 57,-44 E
-e s/m3380 transport-belt 58,-44 E
-e s/m3381 transport-belt 59,-44 E
-e s/m3382 transport-belt 60,-44 E
-e s/m3383 transport-belt 61,-44 E
-e s/m3384 transport-belt 62,-44 E
-e s/m3385 transport-belt 63,-44 E
-e s/m3386 transport-belt 64,-44 E
-e s/m3387 transport-belt 65,-44 E
-e s/m3388 transport-belt 66,-44 E
-e s/m3389 transport-belt 67,-44 E
-e s/m3390 transport-belt 68,-44 E
-e s/m3391 transport-belt 69,-44 E
-e s/m3392 transport-belt 70,-44 E
-e s/m3393 transport-belt 71,-44 E
-e s/m3394 transport-belt 72,-44 E
-e s/m3395 transport-belt 73,-44 E
-e s/m3396 transport-belt 74,-44 E
-e s/m3397 transport-belt 75,-44 E
-e s/m3398 transport-belt 76,-44 E
-e s/m3399 transport-belt 77,-44 E
-e s/m3400 transport-belt 78,-44 E
-e s/m3401 transport-belt 79,-44 E
-e s/m3402 transport-belt 80,-44 E
-e s/m3403 transport-belt 81,-44 E
-e s/m3404 transport-belt 82,-44 E
-e s/m3405 transport-belt 83,-44 E
-e s/m3406 transport-belt 84,-44 E
-e s/m3407 transport-belt 85,-44 E
-e s/m3408 transport-belt 86,-44 E
-e s/m3409 transport-belt 87,-44 E
-e s/m3410 transport-belt 88,-44 E
-e s/m3411 transport-belt 89,-44 E
-e s/m3412 transport-belt 90,-44 E
-e s/m3413 transport-belt 91,-44 E
-e s/m3414 transport-belt 92,-44 E
-e s/m3415 transport-belt 93,-44 E
-e s/m3416 transport-belt 47,-43 E
-e s/m3417 transport-belt 48,-43 E
-e s/m3418 transport-belt 49,-43 E
-e s/m3419 transport-belt 50,-43 E
-e s/m3420 transport-belt 51,-43 E
-e s/m3421 transport-belt 52,-43 E
-e s/m3422 transport-belt 53,-43 E
-e s/m3423 transport-belt 54,-43 E
-e s/m3424 transport-belt 55,-43 E
-e s/m3425 transport-belt 56,-43 E
-e s/m3426 transport-belt 57,-43 E
-e s/m3427 transport-belt 58,-43 E
-e s/m3428 transport-belt 59,-43 E
-e s/m3429 transport-belt 60,-43 E
-e s/m3430 transport-belt 61,-43 E
-e s/m3431 transport-belt 62,-43 E
-e s/m3432 transport-belt 63,-43 E
-e s/m3433 transport-belt 64,-43 E
-e s/m3434 transport-belt 65,-43 E
-e s/m3435 transport-belt 66,-43 E
-e s/m3436 transport-belt 67,-43 E
-e s/m3437 transport-belt 68,-43 E
-e s/m3438 transport-belt 69,-43 E
-e s/m3439 transport-belt 70,-43 E
-e s/m3440 transport-belt 71,-43 E
-e s/m3441 transport-belt 72,-43 E
-e s/m3442 transport-belt 73,-43 E
-e s/m3443 transport-belt 74,-43 E
-e s/m3444 transport-belt 75,-43 E
-e s/m3445 transport-belt 76,-43 E
-e s/m3446 transport-belt 77,-43 E
-e s/m3447 transport-belt 78,-43 E
-e s/m3448 transport-belt 79,-43 E
-e s/m3449 transport-belt 80,-43 E
-e s/m3450 transport-belt 81,-43 E
-e s/m3451 transport-belt 82,-43 E
-e s/m3452 transport-belt 83,-43 E
-e s/m3453 transport-belt 84,-43 E
-e s/m3454 transport-belt 85,-43 E
-e s/m3455 transport-belt 86,-43 E
-e s/m3456 transport-belt 87,-43 E
-e s/m3457 transport-belt 88,-43 E
-e s/m3458 transport-belt 89,-43 E
-e s/m3459 transport-belt 90,-43 E
-e s/m3460 transport-belt 91,-43 E
-e s/m3461 transport-belt 92,-43 E
-e s/m3462 transport-belt 93,-43 E
-e s/m3463 transport-belt 42,-37 E
-e s/m3464 transport-belt 43,-37 E
-e s/m3465 transport-belt 44,-37 E
-e s/m3466 transport-belt 45,-37 E
-e s/m3467 transport-belt 46,-37 E
-e s/m3468 transport-belt 47,-37 E
-e s/m3469 transport-belt 48,-37 E
-e s/m3470 transport-belt 49,-37 E
-e s/m3471 transport-belt 50,-37 E
-e s/m3472 transport-belt 51,-37 E
-e s/m3473 transport-belt 52,-37 E
-e s/m3474 transport-belt 53,-37 E
-e s/m3475 transport-belt 54,-37 E
-e s/m3476 transport-belt 55,-37 E
-e s/m3477 transport-belt 56,-37 E
-e s/m3478 transport-belt 57,-37 E
-e s/m3479 transport-belt 58,-37 E
-e s/m3480 transport-belt 59,-37 E
-e s/m3481 transport-belt 60,-37 E
-e s/m3482 transport-belt 61,-37 E
-e s/m3483 transport-belt 62,-37 E
-e s/m3484 transport-belt 63,-37 E
-e s/m3485 transport-belt 64,-37 E
-e s/m3486 transport-belt 65,-37 E
-e s/m3487 transport-belt 66,-37 E
-e s/m3488 transport-belt 67,-37 E
-e s/m3489 transport-belt 68,-37 E
-e s/m3490 transport-belt 69,-37 E
-e s/m3491 transport-belt 70,-37 E
-e s/m3492 transport-belt 71,-37 E
-e s/m3493 transport-belt 72,-37 E
-e s/m3494 transport-belt 73,-37 E
-e s/m3495 transport-belt 74,-37 E
-e s/m3496 transport-belt 75,-37 E
-e s/m3497 transport-belt 76,-37 E
-e s/m3498 transport-belt 77,-37 E
-e s/m3499 transport-belt 78,-37 E
-e s/m3500 transport-belt 79,-37 E
-e s/m3501 transport-belt 80,-37 E
-e s/m3502 transport-belt 81,-37 E
-e s/m3503 transport-belt 82,-37 E
-e s/m3504 transport-belt 83,-37 E
-e s/m3505 transport-belt 84,-37 E
-e s/m3506 transport-belt 85,-37 E
-e s/m3507 transport-belt 86,-37 E
-e s/m3508 transport-belt 87,-37 E
-e s/m3509 transport-belt 88,-37 E
-e s/m3510 transport-belt 89,-37 E
-e s/m3511 transport-belt 90,-37 E
-e s/m3512 transport-belt 91,-37 E
-e s/m3513 transport-belt 92,-37 E
-e s/m3514 transport-belt 93,-37 E
-e s/m3515 transport-belt 94,-37
-e s/m3516 transport-belt 94,-38
-e s/m3517 transport-belt 94,-39
-e s/m3518 transport-belt 94,-40
-e s/m3519 transport-belt 94,-41
-e s/m3520 transport-belt 94,-42
-e s/m3521 transport-belt 94,-43
-e s/m3522 transport-belt 94,-44
-e s/m3523 transport-belt 94,-45
-e s/m3524 transport-belt 94,-46
-e s/m3525 transport-belt 94,-47
-e s/m3526 transport-belt 94,-48
-e s/m3527 transport-belt 94,-49
-e s/m3528 transport-belt 94,-50 W
-e s/m3529 transport-belt 93,-50 W
-e s/m3530 transport-belt 92,-50 W
-e s/m3531 transport-belt 91,-50 W
-e s/m3532 transport-belt 90,-50 W
-e s/m3533 transport-belt 89,-50 W
-e s/m3534 transport-belt 88,-50 W
-e s/m3535 transport-belt 87,-50 W
-e s/m3536 transport-belt 86,-50 W
-e s/m3537 transport-belt 85,-50 W
-e s/m3538 transport-belt 84,-50 W
-e s/m3539 transport-belt 83,-50 W
-e s/m3540 transport-belt 82,-50 W
-e s/m3541 transport-belt 81,-50 W
-e s/m3542 transport-belt 80,-50 W
-e s/m3543 transport-belt 79,-50 W
-e s/m3544 transport-belt 78,-50 W
-e s/m3545 transport-belt 77,-50 W
-e s/m3546 transport-belt 76,-50 W
-e s/m3547 transport-belt 75,-50 W
-e s/m3548 transport-belt 74,-50 W
-e s/m3549 transport-belt 73,-50 W
-e s/m3550 transport-belt 72,-50 W
-e s/m3551 transport-belt 71,-50 W
-e s/m3552 transport-belt 70,-50 W
-e s/m3553 transport-belt 69,-50 W
-e s/m3554 transport-belt 68,-50 W
-e s/m3555 transport-belt 67,-50 W
-e s/m3556 transport-belt 66,-50 W
-e s/m3557 transport-belt 65,-50 W
-e s/m3558 transport-belt 64,-50 W
-e s/m3559 transport-belt 63,-50 W
-e s/m3560 transport-belt 62,-50 W
-e s/m3561 transport-belt 61,-50 W
-e s/m3562 transport-belt 60,-50 W
-e s/m3563 transport-belt 59,-50 W
-e s/m3564 transport-belt 58,-50 W
-e s/m3565 transport-belt 57,-50 W
-e s/m3566 transport-belt 56,-50 W
-e s/m3567 transport-belt 55,-50 W
-e s/m3568 transport-belt 54,-50 W
-e s/m3569 transport-belt 53,-50 W
-e s/m3570 transport-belt 52,-50 W
-e s/m3571 transport-belt 51,-50 W
-e s/m3572 transport-belt 50,-50 W
-e s/m3573 transport-belt 49,-50 W
-e s/m3574 transport-belt 48,-50 W
-e s/m3575 transport-belt 47,-50 W
-e s/m3576 transport-belt 46,-50 W
-e s/m3577 assembling-machine-1 43,-47 recipe=iron-gear-wheel
-e s/m3578 inserter 43,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3579 assembling-machine-1 43,-40 recipe=iron-gear-wheel
-e s/m3580 long-handed-inserter 43,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3581 assembling-machine-1 47,-47 recipe=engine-unit
-e s/m3582 long-handed-inserter 47,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
-e s/m3583 inserter 45,-47 W
-e s/m3584 inserter 49,-47 E
-e s/m3585 inserter 47,-49 S
-e s/m3586 assembling-machine-1 47,-40 recipe=engine-unit
-e s/m3587 inserter 47,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
-e s/m3588 inserter 45,-40 W
-e s/m3589 inserter 49,-40 E
-e s/m3590 inserter 47,-38
-e s/m3591 assembling-machine-1 51,-47 recipe=pipe
-e s/m3592 inserter 51,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3593 assembling-machine-1 51,-40 recipe=pipe
-e s/m3594 long-handed-inserter 51,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3595 assembling-machine-1 55,-47 recipe=engine-unit
-e s/m3596 long-handed-inserter 55,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
-e s/m3597 inserter 53,-47 W
-e s/m3598 inserter 57,-47 E
-e s/m3599 inserter 55,-49 S
-e s/m3600 assembling-machine-1 55,-40 recipe=engine-unit
-e s/m3601 inserter 55,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
-e s/m3602 inserter 53,-40 W
-e s/m3603 inserter 57,-40 E
-e s/m3604 inserter 55,-38
-e s/m3605 assembling-machine-1 59,-47 recipe=iron-gear-wheel
-e s/m3606 inserter 59,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3607 assembling-machine-1 59,-40 recipe=iron-gear-wheel
-e s/m3608 long-handed-inserter 59,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3609 assembling-machine-1 63,-47 recipe=engine-unit
-e s/m3610 long-handed-inserter 63,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
-e s/m3611 inserter 61,-47 W
-e s/m3612 inserter 65,-47 E
-e s/m3613 inserter 63,-49 S
-e s/m3614 assembling-machine-1 63,-40 recipe=engine-unit
-e s/m3615 inserter 63,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
-e s/m3616 inserter 61,-40 W
-e s/m3617 inserter 65,-40 E
-e s/m3618 inserter 63,-38
-e s/m3619 assembling-machine-1 67,-47 recipe=pipe
-e s/m3620 inserter 67,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3621 assembling-machine-1 67,-40 recipe=pipe
-e s/m3622 long-handed-inserter 67,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3623 assembling-machine-1 71,-47 recipe=engine-unit
-e s/m3624 long-handed-inserter 71,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
-e s/m3625 inserter 69,-47 W
-e s/m3626 inserter 73,-47 E
-e s/m3627 inserter 71,-49 S
-e s/m3628 assembling-machine-1 71,-40 recipe=engine-unit
-e s/m3629 inserter 71,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
-e s/m3630 inserter 69,-40 W
-e s/m3631 inserter 73,-40 E
-e s/m3632 inserter 71,-38
-e s/m3633 assembling-machine-1 75,-47 recipe=iron-gear-wheel
-e s/m3634 inserter 75,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3635 assembling-machine-1 75,-40 recipe=iron-gear-wheel
-e s/m3636 long-handed-inserter 75,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3637 assembling-machine-1 79,-47 recipe=engine-unit
-e s/m3638 long-handed-inserter 79,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
-e s/m3639 inserter 77,-47 W
-e s/m3640 inserter 81,-47 E
-e s/m3641 inserter 79,-49 S
-e s/m3642 assembling-machine-1 79,-40 recipe=engine-unit
-e s/m3643 inserter 79,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
-e s/m3644 inserter 77,-40 W
-e s/m3645 inserter 81,-40 E
-e s/m3646 inserter 79,-38
-e s/m3647 assembling-machine-1 83,-47 recipe=pipe
-e s/m3648 inserter 83,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3649 assembling-machine-1 83,-40 recipe=pipe
-e s/m3650 long-handed-inserter 83,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3651 assembling-machine-1 87,-47 recipe=engine-unit
-e s/m3652 long-handed-inserter 87,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
-e s/m3653 inserter 85,-47 W
-e s/m3654 inserter 89,-47 E
-e s/m3655 inserter 87,-49 S
-e s/m3656 assembling-machine-1 87,-40 recipe=engine-unit
-e s/m3657 inserter 87,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
-e s/m3658 inserter 85,-40 W
-e s/m3659 inserter 89,-40 E
-e s/m3660 inserter 87,-38
-e s/m3661 assembling-machine-1 91,-47 recipe=iron-gear-wheel
-e s/m3662 inserter 91,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3663 assembling-machine-1 91,-40 recipe=iron-gear-wheel
-e s/m3664 long-handed-inserter 91,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m3299 medium-electric-pole 11,-45
+e s/m3318 medium-electric-pole 18,-45
+e s/m3337 medium-electric-pole 25,-45
+e s/m3356 medium-electric-pole 32,-45
+e s/m3357 medium-electric-pole 39,-45
+e s/m3359 transport-belt 40,-43
+e s/m3360 transport-belt 40,-44 E
+e s/m3361 transport-belt 41,-44 E
+e s/m3362 transport-belt 42,-44 E
+e s/m3363 transport-belt 43,-44 E
+e s/m3364 transport-belt 44,-44 E
+e s/m3365 transport-belt 45,-44 E
+e s/m3366 transport-belt 46,-44 E
+e s/m3367 transport-belt 47,-44 E
+e s/m3368 transport-belt 48,-44 E
+e s/m3369 transport-belt 49,-44 E
+e s/m3370 transport-belt 50,-44 E
+e s/m3371 transport-belt 51,-44 E
+e s/m3372 transport-belt 52,-44 E
+e s/m3373 transport-belt 53,-44 E
+e s/m3374 transport-belt 54,-44 E
+e s/m3375 transport-belt 55,-44 E
+e s/m3376 transport-belt 56,-44 E
+e s/m3377 transport-belt 57,-44 E
+e s/m3378 transport-belt 58,-44 E
+e s/m3379 transport-belt 59,-44 E
+e s/m3380 transport-belt 60,-44 E
+e s/m3381 transport-belt 61,-44 E
+e s/m3382 transport-belt 62,-44 E
+e s/m3383 transport-belt 63,-44 E
+e s/m3384 transport-belt 64,-44 E
+e s/m3385 transport-belt 65,-44 E
+e s/m3386 transport-belt 66,-44 E
+e s/m3387 transport-belt 67,-44 E
+e s/m3388 transport-belt 68,-44 E
+e s/m3389 transport-belt 69,-44 E
+e s/m3390 transport-belt 70,-44 E
+e s/m3391 transport-belt 71,-44 E
+e s/m3392 transport-belt 72,-44 E
+e s/m3393 transport-belt 73,-44 E
+e s/m3394 transport-belt 74,-44 E
+e s/m3395 transport-belt 75,-44 E
+e s/m3396 transport-belt 76,-44 E
+e s/m3397 transport-belt 77,-44 E
+e s/m3398 transport-belt 78,-44 E
+e s/m3399 transport-belt 79,-44 E
+e s/m3400 transport-belt 80,-44 E
+e s/m3401 transport-belt 81,-44 E
+e s/m3402 transport-belt 82,-44 E
+e s/m3403 transport-belt 83,-44 E
+e s/m3404 transport-belt 84,-44 E
+e s/m3405 transport-belt 85,-44 E
+e s/m3406 transport-belt 86,-44 E
+e s/m3407 transport-belt 87,-44 E
+e s/m3408 transport-belt 88,-44 E
+e s/m3409 transport-belt 89,-44 E
+e s/m3410 transport-belt 90,-44 E
+e s/m3411 transport-belt 91,-44 E
+e s/m3412 transport-belt 92,-44 E
+e s/m3413 transport-belt 93,-44 E
+e s/m3414 transport-belt 47,-43 E
+e s/m3415 transport-belt 48,-43 E
+e s/m3416 transport-belt 49,-43 E
+e s/m3417 transport-belt 50,-43 E
+e s/m3418 transport-belt 51,-43 E
+e s/m3419 transport-belt 52,-43 E
+e s/m3420 transport-belt 53,-43 E
+e s/m3421 transport-belt 54,-43 E
+e s/m3422 transport-belt 55,-43 E
+e s/m3423 transport-belt 56,-43 E
+e s/m3424 transport-belt 57,-43 E
+e s/m3425 transport-belt 58,-43 E
+e s/m3426 transport-belt 59,-43 E
+e s/m3427 transport-belt 60,-43 E
+e s/m3428 transport-belt 61,-43 E
+e s/m3429 transport-belt 62,-43 E
+e s/m3430 transport-belt 63,-43 E
+e s/m3431 transport-belt 64,-43 E
+e s/m3432 transport-belt 65,-43 E
+e s/m3433 transport-belt 66,-43 E
+e s/m3434 transport-belt 67,-43 E
+e s/m3435 transport-belt 68,-43 E
+e s/m3436 transport-belt 69,-43 E
+e s/m3437 transport-belt 70,-43 E
+e s/m3438 transport-belt 71,-43 E
+e s/m3439 transport-belt 72,-43 E
+e s/m3440 transport-belt 73,-43 E
+e s/m3441 transport-belt 74,-43 E
+e s/m3442 transport-belt 75,-43 E
+e s/m3443 transport-belt 76,-43 E
+e s/m3444 transport-belt 77,-43 E
+e s/m3445 transport-belt 78,-43 E
+e s/m3446 transport-belt 79,-43 E
+e s/m3447 transport-belt 80,-43 E
+e s/m3448 transport-belt 81,-43 E
+e s/m3449 transport-belt 82,-43 E
+e s/m3450 transport-belt 83,-43 E
+e s/m3451 transport-belt 84,-43 E
+e s/m3452 transport-belt 85,-43 E
+e s/m3453 transport-belt 86,-43 E
+e s/m3454 transport-belt 87,-43 E
+e s/m3455 transport-belt 88,-43 E
+e s/m3456 transport-belt 89,-43 E
+e s/m3457 transport-belt 90,-43 E
+e s/m3458 transport-belt 91,-43 E
+e s/m3459 transport-belt 92,-43 E
+e s/m3460 transport-belt 93,-43 E
+e s/m3461 transport-belt 42,-37 E
+e s/m3462 transport-belt 43,-37 E
+e s/m3463 transport-belt 44,-37 E
+e s/m3464 transport-belt 45,-37 E
+e s/m3465 transport-belt 46,-37 E
+e s/m3466 transport-belt 47,-37 E
+e s/m3467 transport-belt 48,-37 E
+e s/m3468 transport-belt 49,-37 E
+e s/m3469 transport-belt 50,-37 E
+e s/m3470 transport-belt 51,-37 E
+e s/m3471 transport-belt 52,-37 E
+e s/m3472 transport-belt 53,-37 E
+e s/m3473 transport-belt 54,-37 E
+e s/m3474 transport-belt 55,-37 E
+e s/m3475 transport-belt 56,-37 E
+e s/m3476 transport-belt 57,-37 E
+e s/m3477 transport-belt 58,-37 E
+e s/m3478 transport-belt 59,-37 E
+e s/m3479 transport-belt 60,-37 E
+e s/m3480 transport-belt 61,-37 E
+e s/m3481 transport-belt 62,-37 E
+e s/m3482 transport-belt 63,-37 E
+e s/m3483 transport-belt 64,-37 E
+e s/m3484 transport-belt 65,-37 E
+e s/m3485 transport-belt 66,-37 E
+e s/m3486 transport-belt 67,-37 E
+e s/m3487 transport-belt 68,-37 E
+e s/m3488 transport-belt 69,-37 E
+e s/m3489 transport-belt 70,-37 E
+e s/m3490 transport-belt 71,-37 E
+e s/m3491 transport-belt 72,-37 E
+e s/m3492 transport-belt 73,-37 E
+e s/m3493 transport-belt 74,-37 E
+e s/m3494 transport-belt 75,-37 E
+e s/m3495 transport-belt 76,-37 E
+e s/m3496 transport-belt 77,-37 E
+e s/m3497 transport-belt 78,-37 E
+e s/m3498 transport-belt 79,-37 E
+e s/m3499 transport-belt 80,-37 E
+e s/m3500 transport-belt 81,-37 E
+e s/m3501 transport-belt 82,-37 E
+e s/m3502 transport-belt 83,-37 E
+e s/m3503 transport-belt 84,-37 E
+e s/m3504 transport-belt 85,-37 E
+e s/m3505 transport-belt 86,-37 E
+e s/m3506 transport-belt 87,-37 E
+e s/m3507 transport-belt 88,-37 E
+e s/m3508 transport-belt 89,-37 E
+e s/m3509 transport-belt 90,-37 E
+e s/m3510 transport-belt 91,-37 E
+e s/m3511 transport-belt 92,-37 E
+e s/m3512 transport-belt 93,-37 E
+e s/m3513 transport-belt 94,-37
+e s/m3514 transport-belt 94,-38
+e s/m3515 transport-belt 94,-39
+e s/m3516 transport-belt 94,-40
+e s/m3517 transport-belt 94,-41
+e s/m3518 transport-belt 94,-42
+e s/m3519 transport-belt 94,-43
+e s/m3520 transport-belt 94,-44
+e s/m3521 transport-belt 94,-45
+e s/m3522 transport-belt 94,-46
+e s/m3523 transport-belt 94,-47
+e s/m3524 transport-belt 94,-48
+e s/m3525 transport-belt 94,-49
+e s/m3526 transport-belt 94,-50 W
+e s/m3527 transport-belt 93,-50 W
+e s/m3528 transport-belt 92,-50 W
+e s/m3529 transport-belt 91,-50 W
+e s/m3530 transport-belt 90,-50 W
+e s/m3531 transport-belt 89,-50 W
+e s/m3532 transport-belt 88,-50 W
+e s/m3533 transport-belt 87,-50 W
+e s/m3534 transport-belt 86,-50 W
+e s/m3535 transport-belt 85,-50 W
+e s/m3536 transport-belt 84,-50 W
+e s/m3537 transport-belt 83,-50 W
+e s/m3538 transport-belt 82,-50 W
+e s/m3539 transport-belt 81,-50 W
+e s/m3540 transport-belt 80,-50 W
+e s/m3541 transport-belt 79,-50 W
+e s/m3542 transport-belt 78,-50 W
+e s/m3543 transport-belt 77,-50 W
+e s/m3544 transport-belt 76,-50 W
+e s/m3545 transport-belt 75,-50 W
+e s/m3546 transport-belt 74,-50 W
+e s/m3547 transport-belt 73,-50 W
+e s/m3548 transport-belt 72,-50 W
+e s/m3549 transport-belt 71,-50 W
+e s/m3550 transport-belt 70,-50 W
+e s/m3551 transport-belt 69,-50 W
+e s/m3552 transport-belt 68,-50 W
+e s/m3553 transport-belt 67,-50 W
+e s/m3554 transport-belt 66,-50 W
+e s/m3555 transport-belt 65,-50 W
+e s/m3556 transport-belt 64,-50 W
+e s/m3557 transport-belt 63,-50 W
+e s/m3558 transport-belt 62,-50 W
+e s/m3559 transport-belt 61,-50 W
+e s/m3560 transport-belt 60,-50 W
+e s/m3561 transport-belt 59,-50 W
+e s/m3562 transport-belt 58,-50 W
+e s/m3563 transport-belt 57,-50 W
+e s/m3564 transport-belt 56,-50 W
+e s/m3565 transport-belt 55,-50 W
+e s/m3566 transport-belt 54,-50 W
+e s/m3567 transport-belt 53,-50 W
+e s/m3568 transport-belt 52,-50 W
+e s/m3569 transport-belt 51,-50 W
+e s/m3570 transport-belt 50,-50 W
+e s/m3571 transport-belt 49,-50 W
+e s/m3572 transport-belt 48,-50 W
+e s/m3573 transport-belt 47,-50 W
+e s/m3574 transport-belt 46,-50 W
+e s/m3575 assembling-machine-1 43,-47 recipe=iron-gear-wheel
+e s/m3576 inserter 43,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m3577 assembling-machine-1 43,-40 recipe=iron-gear-wheel
+e s/m3578 long-handed-inserter 43,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m3579 assembling-machine-1 47,-47 recipe=engine-unit
+e s/m3580 long-handed-inserter 47,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
+e s/m3581 inserter 45,-47 W
+e s/m3582 inserter 49,-47 E
+e s/m3583 inserter 47,-49 S
+e s/m3584 assembling-machine-1 47,-40 recipe=engine-unit
+e s/m3585 inserter 47,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
+e s/m3586 inserter 45,-40 W
+e s/m3587 inserter 49,-40 E
+e s/m3588 inserter 47,-38
+e s/m3589 assembling-machine-1 51,-47 recipe=pipe
+e s/m3590 inserter 51,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m3591 assembling-machine-1 51,-40 recipe=pipe
+e s/m3592 long-handed-inserter 51,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m3593 assembling-machine-1 55,-47 recipe=engine-unit
+e s/m3594 long-handed-inserter 55,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
+e s/m3595 inserter 53,-47 W
+e s/m3596 inserter 57,-47 E
+e s/m3597 inserter 55,-49 S
+e s/m3598 assembling-machine-1 55,-40 recipe=engine-unit
+e s/m3599 inserter 55,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
+e s/m3600 inserter 53,-40 W
+e s/m3601 inserter 57,-40 E
+e s/m3602 inserter 55,-38
+e s/m3603 assembling-machine-1 59,-47 recipe=iron-gear-wheel
+e s/m3604 inserter 59,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m3605 assembling-machine-1 59,-40 recipe=iron-gear-wheel
+e s/m3606 long-handed-inserter 59,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m3607 assembling-machine-1 63,-47 recipe=engine-unit
+e s/m3608 long-handed-inserter 63,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
+e s/m3609 inserter 61,-47 W
+e s/m3610 inserter 65,-47 E
+e s/m3611 inserter 63,-49 S
+e s/m3612 assembling-machine-1 63,-40 recipe=engine-unit
+e s/m3613 inserter 63,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
+e s/m3614 inserter 61,-40 W
+e s/m3615 inserter 65,-40 E
+e s/m3616 inserter 63,-38
+e s/m3617 assembling-machine-1 67,-47 recipe=pipe
+e s/m3618 inserter 67,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m3619 assembling-machine-1 67,-40 recipe=pipe
+e s/m3620 long-handed-inserter 67,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m3621 assembling-machine-1 71,-47 recipe=engine-unit
+e s/m3622 long-handed-inserter 71,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
+e s/m3623 inserter 69,-47 W
+e s/m3624 inserter 73,-47 E
+e s/m3625 inserter 71,-49 S
+e s/m3626 assembling-machine-1 71,-40 recipe=engine-unit
+e s/m3627 inserter 71,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
+e s/m3628 inserter 69,-40 W
+e s/m3629 inserter 73,-40 E
+e s/m3630 inserter 71,-38
+e s/m3631 assembling-machine-1 75,-47 recipe=iron-gear-wheel
+e s/m3632 inserter 75,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m3633 assembling-machine-1 75,-40 recipe=iron-gear-wheel
+e s/m3634 long-handed-inserter 75,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m3635 assembling-machine-1 79,-47 recipe=engine-unit
+e s/m3636 long-handed-inserter 79,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
+e s/m3637 inserter 77,-47 W
+e s/m3638 inserter 81,-47 E
+e s/m3639 inserter 79,-49 S
+e s/m3640 assembling-machine-1 79,-40 recipe=engine-unit
+e s/m3641 inserter 79,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
+e s/m3642 inserter 77,-40 W
+e s/m3643 inserter 81,-40 E
+e s/m3644 inserter 79,-38
+e s/m3645 assembling-machine-1 83,-47 recipe=pipe
+e s/m3646 inserter 83,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m3647 assembling-machine-1 83,-40 recipe=pipe
+e s/m3648 long-handed-inserter 83,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m3649 assembling-machine-1 87,-47 recipe=engine-unit
+e s/m3650 long-handed-inserter 87,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
+e s/m3651 inserter 85,-47 W
+e s/m3652 inserter 89,-47 E
+e s/m3653 inserter 87,-49 S
+e s/m3654 assembling-machine-1 87,-40 recipe=engine-unit
+e s/m3655 inserter 87,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
+e s/m3656 inserter 85,-40 W
+e s/m3657 inserter 89,-40 E
+e s/m3658 inserter 87,-38
+e s/m3659 assembling-machine-1 91,-47 recipe=iron-gear-wheel
+e s/m3660 inserter 91,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m3661 assembling-machine-1 91,-40 recipe=iron-gear-wheel
+e s/m3662 long-handed-inserter 91,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e s/m4560 medium-electric-pole -8,-34
 e s/m4561 medium-electric-pole -4,-26
 e s/m4562 medium-electric-pole 0,-18
@@ -788,36 +786,38 @@ e s/m4748 small-electric-pole -25,73
 e s/m4749 small-electric-pole -25,80
 e s/m4750 small-electric-pole -25,65
 e s/m4751 small-electric-pole -25,87
-e s/m4752 small-electric-pole -34,69
-e s/m4753 small-electric-pole -28,73
-e s/m4754 small-electric-pole 8,-7
-e s/m4755 small-electric-pole 13,-7
-e s/m4756 small-electric-pole 6,-18
-e s/m4757 small-electric-pole 16,-13
-e s/m4758 small-electric-pole 49,-45
-e s/m4759 small-electric-pole 52,-42
-e s/m4760 small-electric-pole 57,-45
-e s/m4761 small-electric-pole 61,-42
-e s/m4762 small-electric-pole 65,-45
-e s/m4763 small-electric-pole 69,-42
-e s/m4764 small-electric-pole 73,-45
-e s/m4765 small-electric-pole 77,-42
-e s/m4766 small-electric-pole 81,-45
-e s/m4767 small-electric-pole 85,-42
-e s/m4768 small-electric-pole 89,-45
-e s/m4769 small-electric-pole 89,-42
-e s/m4770 small-electric-pole 44,-45
-e s/m4771 small-electric-pole 57,-42
-e s/m4772 small-electric-pole 48,-42
-e s/m4773 small-electric-pole 53,-48
-e s/m4774 small-electric-pole 61,-48
-e s/m4775 small-electric-pole 64,-38
-e s/m4776 small-electric-pole 69,-48
-e s/m4777 small-electric-pole 72,-38
-e s/m4778 small-electric-pole 77,-48
-e s/m4779 small-electric-pole 80,-38
-e s/m4780 small-electric-pole 85,-48
-e s/m4781 small-electric-pole 49,-48
-e s/m4782 small-electric-pole 57,-39
-e s/m4783 small-electric-pole 85,-39
-e s/m4784 small-electric-pole 49,-39
+e s/m4752 small-electric-pole -32,76
+e s/m4753 small-electric-pole -32,69
+e s/m4754 small-electric-pole -32,83
+e s/m4755 small-electric-pole -27,73
+e s/m4756 small-electric-pole 8,-7
+e s/m4757 small-electric-pole 13,-7
+e s/m4758 small-electric-pole 6,-18
+e s/m4759 small-electric-pole 16,-13
+e s/m4760 small-electric-pole 49,-45
+e s/m4761 small-electric-pole 52,-42
+e s/m4762 small-electric-pole 57,-45
+e s/m4763 small-electric-pole 61,-42
+e s/m4764 small-electric-pole 65,-45
+e s/m4765 small-electric-pole 69,-42
+e s/m4766 small-electric-pole 73,-45
+e s/m4767 small-electric-pole 77,-42
+e s/m4768 small-electric-pole 81,-45
+e s/m4769 small-electric-pole 85,-42
+e s/m4770 small-electric-pole 89,-45
+e s/m4771 small-electric-pole 89,-42
+e s/m4772 small-electric-pole 44,-45
+e s/m4773 small-electric-pole 57,-42
+e s/m4774 small-electric-pole 48,-42
+e s/m4775 small-electric-pole 53,-48
+e s/m4776 small-electric-pole 61,-48
+e s/m4777 small-electric-pole 64,-38
+e s/m4778 small-electric-pole 69,-48
+e s/m4779 small-electric-pole 72,-38
+e s/m4780 small-electric-pole 77,-48
+e s/m4781 small-electric-pole 80,-38
+e s/m4782 small-electric-pole 85,-48
+e s/m4783 small-electric-pole 49,-48
+e s/m4784 small-electric-pole 57,-39
+e s/m4785 small-electric-pole 85,-39
+e s/m4786 small-electric-pole 49,-39

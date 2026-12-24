@@ -188,12 +188,12 @@ w 0 copper s/m4717 s/m87
 w 0 copper s/m4718 s/m92
 w 0 copper s/m4718 s/m4719
 w 0 copper s/m4722 s/m4714
-w 0 copper s/m3301 s/m3320
-w 0 copper s/m3320 s/m3339
-w 0 copper s/m3339 s/m3358
-w 0 copper s/m3358 s/m3359
+w 0 copper s/m3299 s/m3318
+w 0 copper s/m3318 s/m3337
+w 0 copper s/m3337 s/m3356
+w 0 copper s/m3356 s/m3357
 w 0 copper s/m4721 s/m4722
-w 0 copper s/m3359 s/m4721
+w 0 copper s/m3357 s/m4721
 w 0 copper s/m4723 s/m4721
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
@@ -222,18 +222,18 @@ e s/m822 medium-electric-pole -22,11
 e s/m841 medium-electric-pole -15,11
 e s/m860 medium-electric-pole -8,11
 e s/m861 medium-electric-pole -1,11
-e s/m3301 medium-electric-pole 11,-45
-e s/m3320 medium-electric-pole 18,-45
-e s/m3339 medium-electric-pole 25,-45
-e s/m3358 medium-electric-pole 32,-45
-e s/m3359 medium-electric-pole 39,-45
-e s/m4410 transport-belt 42,-43 E
-e s/m4411 transport-belt 43,-43 E
-e s/m4412 transport-belt 44,-43 E
-e s/m4413 transport-belt 45,-43 E
-e s/m4414 transport-belt 46,-43 E
-e s/m4415 inserter 45,-42 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"steel-plate","type":"item"}}' use_filters=true
-e s/m4416 passive-provider-chest 45,-41
+e s/m3299 medium-electric-pole 11,-45
+e s/m3318 medium-electric-pole 18,-45
+e s/m3337 medium-electric-pole 25,-45
+e s/m3356 medium-electric-pole 32,-45
+e s/m3357 medium-electric-pole 39,-45
+e s/m4408 transport-belt 42,-43 E
+e s/m4409 transport-belt 43,-43 E
+e s/m4410 transport-belt 44,-43 E
+e s/m4411 transport-belt 45,-43 E
+e s/m4412 transport-belt 46,-43 E
+e s/m4413 inserter 45,-42 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"steel-plate","type":"item"}}' use_filters=true
+e s/m4414 passive-provider-chest 45,-41
 e s/m4560 medium-electric-pole -8,-34
 e s/m4561 medium-electric-pole -4,-26
 e s/m4562 medium-electric-pole 0,-18
