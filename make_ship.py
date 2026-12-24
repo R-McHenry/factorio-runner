@@ -239,6 +239,8 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
         if i % 2 == 0:
             furnace(f"fw{i}", W, c, ["iron-plate", None, "iron-plate", None, "copper-plate", None, "iron-plate", None, "steel-plate"][i])
             furnace(f"fe{i}", E, c, ["iron-plate", None, "copper-plate", None, "steel-plate", None, "iron-plate", None, "steel-plate"][i])
+    if not early:      # the two furnaces nearest the hub take ore straight off the return belt: its two hands into the hub are what the south can pass at most
+        for k in ("fw0_in", "fe0_in"): n, x, y, d, kv = s.e[k]; s.e[k] = ("long-handed-inserter", x, y, FLIP[d], kv) if False else ("long-handed-inserter", x, y, d, kv)
     M, C, O = ["iron-ore", "copper-ore"], ["carbon", "sulfur"], ["ice", "calcite"]
     crusher("cm1", W, Y[1], "advanced-metallic-asteroid-crushing", ("copper-plate", 250), M)
     crusher("cm2", E, Y[1], "advanced-metallic-asteroid-crushing", ("copper-plate", 250), M)

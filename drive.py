@@ -1,13 +1,13 @@
 """Runs a game on and keeps the research queue full from challenge/research.txt (one technology a line, in order; # ends it).
 python challenge/drive.py FOLDER HOURS [STEP=5m] [until=ITEM:N|tech:NAME ...]   prints a line a step"""
 import subprocess, sys, time, json
-fo, hours = sys.argv[1], float(sys.argv[2]); step = next((a for a in sys.argv[3:] if a[-1] == "m"), "10m"); until = [a[6:] for a in sys.argv[3:] if a.startswith("until=")]
+fo, hours = sys.argv[1], float(sys.argv[2]); step = next((a for a in sys.argv[3:] if a[-1] == "m"), "10m"); until = [a[6:] for a in sys.argv[3:] if a.startswith("until=")]; LIST = next((a[9:] for a in sys.argv[3:] if a.startswith("research=")), "challenge/research.txt")
 D = ".game/" + fo; WATCH = "iron-plate copper-plate steel-plate electronic-circuit advanced-circuit plastic-bar coal stone stone-brick space-platform-foundation".split()
 def lua(t):
     open(f"/tmp/d_{fo}.lua", "w").write(t)
     return subprocess.run(["python", "-m", "fk", "game", "--sim", "--folder", D, "--file", f"/tmp/d_{fo}.lua"], capture_output=True, text=True).stdout.strip()
 def Q():
-    order = [l.split("#")[0].strip() for l in open("challenge/research.txt")]; order = [l for l in order if l]
+    order = [l.split("#")[0].strip() for l in open(LIST)]; order = [l for l in order if l]
     # a pack that comes slowly (military, purple, yellow): its technologies wait until the hold has a batch, and give way when it is used up
     return """local F=game.forces.player local hub for _,p in pairs(F.platforms) do hub=hub or p.hub end local cur=F.current_research
  local function uses(t,k) for _,i in pairs(t.research_unit_ingredients) do if i.name==k then return true end end end local slow={}
