@@ -504,5 +504,31 @@ def coal2():
     for x in (50,53):
         for s,y in ((0,55),(1,59)):
             if all(w.free(c) for c in w.tiles('electric-mining-drill',x,y)): w.put('electric-mining-drill',x,y,S if s==0 else N)
-S20=[lambda:(coal2(),w.poles(SP))]
+S20=[lambda:(coal2(),w.poles(SP),w.put(SP,58,50))]
 PRE.insert(PRE.index(S17),S20)
+
+def port_mine():
+    w.begin('port_mine'); w.put('roboport',290,-38)
+S21=[lambda:(port_mine(),w.poles(SP))]
+PRE.append(S21)
+def dark(n):
+    """poles set where the game showed something without power (dark.py found the places)"""
+    def f():
+        w.begin(f'dark{n}'); p=HERE+f'/data/dark{n}.json'
+        if os.path.exists(p): [w.put(SP,*c) for c in json.load(open(p))]
+    return f
+S22=[dark(1)]
+PRE.append(S22)
+def plant2():
+    """the kit's other exchangers and turbines north of the reactor: 40 MW"""
+    w.begin('plant2'); X,Y=RX,RY; w.strict=False
+    for x,y in ((-2,3),(-2,4),(-2,5),(-1,5),(0,5),(1,5),(2,3),(2,4),(2,5)): w.put('heat-pipe',X+x,Y-y)
+    for x in (-3,1): w.put('heat-exchanger',X+x,Y-7,N); w.put('steam-turbine',X+x,Y-12,N); w.put('steam-turbine',X+x,Y-17,N)
+    w.put('pipe',X,Y-6); w.fluid[(X,Y-6)]='water'; w.fport(X-4,Y-6,'water'); w.pipe([(X-5,Y-6),(X-4,Y-6)],'water')
+S23=[lambda:(plant2(),w.poles(MP))]
+PRE.append(S23)
+def ports_far():
+    """two ports before the mine, so that robots reach the nests beyond it"""
+    w.begin('ports_far'); w.put('roboport',250,-80); w.put('roboport',313,-58)
+S24=[lambda:(ports_far(),w.poles(SP))]
+PRE.append(S24)
