@@ -670,3 +670,21 @@ def isle_wires(g):
     """the island's wire, pole to pole, and none to the rest"""
     P='{'+','.join(f'{{{x}+0.5,{y}+0.5}}' for x,y in ISLE)+'}'
     return g.lua(f"local P={P} local c=defines.wire_connector_id.pole_copper local L=nil local n=0 for _,p in pairs(P) do local e=s.find_entity('small-electric-pole',p) if e then e.get_wire_connector(c,true).disconnect_all() end end for _,p in pairs(P) do local e=s.find_entity('small-electric-pole',p) if e and L then if e.get_wire_connector(c,true).connect_to(L.get_wire_connector(c,true)) then n=n+1 end end L=e end rcon.print(n..' of '..#P-1)")
+def isle_link():
+    """the north bank's poles joined to the base again, clear of the island's engines"""
+    w.begin('isle_link'); import heapq
+    d=lambda p,q:((p[0]-q[0])**2+(p[1]-q[1])**2)**.5
+    cut=[(int(e['x']),int(e['y'])) for e in w.ents if e['n']==SP and not e.get('isle') and 104<e['x']<126 and 36<e['y']<47]
+    main={(int(e['x']),int(e['y'])) for e in w.ents if e['n']==SP and not e.get('isle') and 60<e['x']<135 and 0<e['y']<60}-set(cut)
+    clear=lambda p:not(97<p[0]<106 and 34<p[1]<51)
+    free=[(x,y) for x in range(90,132) for y in range(24,58) if w.free((x,y)) and (x,y) not in w.pointed and (x,y) not in w.fluid and clear((x,y))]
+    q=[(0,c,(c,)) for c in cut]; seen=set()
+    while q:
+        c,p,h=heapq.heappop(q)
+        if any(d(p,m)<=7.3 for m in main): [w.put(SP,*t) for t in h[1:]]; print('link',h); return
+        if p in seen: continue
+        seen.add(p)
+        for n in free:
+            if n not in seen and d(n,p)<=7.3: heapq.heappush(q,(c+1,n,h+(n,)))
+S38=[isle_link]
+PRE.append(S38)
