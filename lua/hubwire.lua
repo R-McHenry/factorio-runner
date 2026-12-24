@@ -1,0 +1,3 @@
+-- The hub joined by a red wire to the nearest of its poles, as a player joins them: the hands of `Ship` read the hub's stock through it. Said again it does nothing new.
+local C=defines.wire_connector_id.circuit_red for _,p in pairs(game.forces.player.platforms) do local h=p.hub if h and h.valid then local b,d for _,e in pairs(p.surface.find_entities_filtered{type="electric-pole"}) do local q=e.position.x^2+e.position.y^2 if not d or q<d then b,d=e,q end end
+ if b then local c=h.get_wire_connector(C,true) if c.real_connection_count==0 then rcon.print(p.name.." wired "..tostring(c.connect_to(b.get_wire_connector(C,true)))) end end end end

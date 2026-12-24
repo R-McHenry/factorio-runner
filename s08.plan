@@ -17,6 +17,12 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
 [ when used space-platform-starter-pack >= 1
   on l3 repeat 5m when free rocket-fuel >= 50 do carry rocket-fuel 50 in @44,14
 ]
+[ when used space-platform-starter-pack >= 1
+  on hw repeat 3m when stands rocket-silo >= 1 do game --file lua/hubwire.lua
+]
+[ when used space-platform-starter-pack >= 1
+  on hw2 repeat 5m when stands rocket-silo >= 1 do game --file lua/toss.lua keep=6
+]
 [ when done dpe
   on e1 repeat 30m when free firearm-magazine >= 300 do carry firearm-magazine 200 in @136,-63 --name steel-chest
 ]
