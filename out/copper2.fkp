@@ -4,3 +4,4 @@ e copper21 inserter 25,79 use_filters=true filters='[{"index":1,"name":"bioflux"
 e copper22 inserter 27,79 S use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
 e copper23 fast-inserter 25,83 use_filters=true filters='[{"index":1,"name":"copper-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"copper-ore","quality":"normal","comparator":"="}]'
 e copper24 inserter 27,83 S use_filters=true filters='[{"index":1,"name":"copper-bacteria","quality":"normal","comparator":"="}]'
+e copper25 medium-electric-pole 26,83

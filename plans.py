@@ -58,3 +58,13 @@ plan("s3", "s2", [
         ["  when built bf", "  carry nutrients 6 in @22,69", "  carry spoilage 100 in @2,75", "  when built nb", "  carry nutrients 5 in @8,75", "  when built eg", PUT("pentapod-egg", 1, 17, 75), "  carry nutrients 5 in @17,75", PUT("nutrients", 30, 17, 75)], ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, spoilage=170), ["  when made pentapod-egg >= 2", "  at +2m", "  save s3"]),
     ["[", "  at +4m", G("unload.lua"), "]"],
 ], "22m")
+chamber = lambda n: [PUT("pentapod-egg", n, 51, 99)]
+plan("s4", "s3", [
+    block("jellynut first: the ring has little left", ["  paste out/s_open.fkp @0,0 ghosts"], fetch(301, -190, "jellystem", 4), fetch(221, -199, "iron-stromatolite", 5, 1), home(), unload(5)),
+    block("three more chambers", ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, nutrients=10, spoilage=170), chamber(3), ["  at +1m"], paste("agri", "ag"), paste("iron1", "i1"), paste("ironline", "il"), paste("copper1", "c1"), paste("copperline", "cl"),
+        ["  carry jellynut 60 in @4,94", "  carry yumako 60 in @20,94", "  carry spoilage 200 in @12,86", "  carry spoilage 200 in @30,86", "  when built ag", "  when built i1", "  when built c1"],
+        ask(50, 95, iron_plate=100, electronic_circuit=20, landfill=3, stone=40), rehand(49, 95, "E"), job(47, 95, "stone-furnace", 8), ask(50, 95, iron_plate=50, electronic_circuit=20, landfill=3, steel_plate=20, spoilage=40), rehand(49, 95, "E"), job(47, 95, "agricultural-tower", 2), ["  at +1m", "  save s4"]),
+    block("steel in the second smelter, spoilage as fuel", ask(67, 82, iron_ore=100, spoilage=100, wood=20), ask(67, 115, iron_plate=100, spoilage=100)),
+    ["research automation-2 engine advanced-material-processing fluid-handling oil-gathering plastics electric-energy-distribution-1"],
+    ["gu: paste out/guard.fkp @0,0 ghosts"],
+], "45m")

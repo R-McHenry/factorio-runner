@@ -121,3 +121,4 @@ l = Lay("copperline")
 l.belt((20, 84), (36, 84), (36, 97)); seeder(l, 20, 84, 1, "yumako", "yumako-mash", "copper"); smelter_v(l, 36, 90, 4); l.put(IC, 30, 86); l.put(IN, 30, 85, "S"); l.poles(); l.save()
 for i, x in enumerate((6, 10, 14)): l = Lay(f"iron{i + 1}"); ore_chamber(l, x, R, "iron"); l.poles(); l.save()
 for i, x in enumerate((22, 26)): l = Lay(f"copper{i + 1}"); ore_chamber(l, x, R, "copper"); l.poles(); l.save()
+l = Lay("guard"); l.put("gun-turret", 25, 82); l.put("gun-turret", 32, 73) ; l.save()      # eggs that are left lying hatch

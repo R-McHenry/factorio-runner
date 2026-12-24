@@ -1,0 +1,77 @@
+# written by plans.py
+from s3
+[ # jellynut first: the ring has little left
+  paste out/s_open.fkp @0,0 ghosts
+  game --file lua/spider.lua go 301,-190
+  at +25s
+  game --file lua/spider.lua go 301,-190
+  at +6s
+  game --file lua/pick.lua jellystem
+  at +4m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 221,-199
+  at +25s
+  game --file lua/spider.lua go 221,-199
+  at +6s
+  game --file lua/pick.lua iron-stromatolite
+  at +5m
+  game --file lua/pick.lua iron-stromatolite
+  at +5m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+]
+[ # three more chambers
+  request @50,95 requester-chest iron-plate=100 electronic-circuit=20 landfill=3 nutrients=10 spoilage=170
+  game --file lua/putin.lua item=pentapod-egg n=3 at=51,99
+  at +1m
+  ag: paste out/agri.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  i1: paste out/iron1.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  il: paste out/ironline.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  c1: paste out/copper1.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  cl: paste out/copperline.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  carry jellynut 60 in @4,94
+  carry yumako 60 in @20,94
+  carry spoilage 200 in @12,86
+  carry spoilage 200 in @30,86
+  when built ag
+  when built i1
+  when built c1
+  request @50,95 requester-chest iron-plate=100 electronic-circuit=20 landfill=3 stone=40
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h9: paste fast-inserter @49,95 E ghosts
+  when built h9
+  recipe @47,95 assembling-machine-1 stone-furnace
+  when made stone-furnace >= 18
+  request @50,95 requester-chest iron-plate=50 electronic-circuit=20 landfill=3 steel-plate=20 spoilage=40
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h10: paste fast-inserter @49,95 E ghosts
+  when built h10
+  recipe @47,95 assembling-machine-1 agricultural-tower
+  when made agricultural-tower >= 2
+  at +1m
+  save s4
+]
+[ # steel in the second smelter, spoilage as fuel
+  request @67,82 requester-chest iron-ore=100 spoilage=100 wood=20
+  request @67,115 requester-chest iron-plate=100 spoilage=100
+]
+research automation-2 engine advanced-material-processing fluid-handling oil-gathering plastics electric-energy-distribution-1
+gu: paste out/guard.fkp @0,0 ghosts
+end +45m
