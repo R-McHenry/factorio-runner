@@ -9,6 +9,7 @@ boiler: pipe 4, stone-furnace 1 -> 1 in 0.5 s
 cargo-bay: steel-plate 20, processing-unit 5, low-density-structure 20 -> 1 in 10 s
 cargo-landing-pad: steel-plate 25, processing-unit 10, concrete 200 -> 1 in 30 s
 chemical-plant: steel-plate 5, iron-gear-wheel 5, electronic-circuit 5, pipe 5 -> 1 in 5 s
+construction-robot: electronic-circuit 2, flying-robot-frame 1 -> 1 in 0.5 s
 crusher: steel-plate 10, electric-engine-unit 10, low-density-structure 20 -> 1 in 10 s
 electric-furnace: steel-plate 10, advanced-circuit 5, stone-brick 10 -> 1 in 5 s
 electric-mining-drill: iron-plate 10, iron-gear-wheel 5, electronic-circuit 3 -> 1 in 2 s
@@ -44,6 +45,7 @@ stone-furnace: stone 5 -> 1 in 0.5 s
 stone-wall: stone-brick 5 -> 1 in 0.5 s
 storage-chest: electronic-circuit 3, advanced-circuit 1, steel-chest 1 -> 1 in 0.5 s
 thruster: steel-plate 10, processing-unit 10, electric-engine-unit 5 -> 1 in 10 s
+transport-belt: iron-plate 1, iron-gear-wheel 1 -> 2 in 0.5 s
 tungsten-carbide: carbon 1, tungsten-ore 2, sulfuric-acid 10 -> 1 in 1 s
 tungsten-plate: tungsten-ore 4, molten-iron 10 -> 1 in 10 s
 wooden-chest: wood 2 -> 1 in 0.5 s

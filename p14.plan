@@ -7,7 +7,7 @@ game --file lua/first.lua repair-pack landfill steel-plate-productivity effect-t
   paste out/_m_floor2.fkp @0,0 ghosts
   at +2m
   paste out/_shop_floor.fkp @0,0 ghosts
-  when have space-platform-foundation >= 420
+  when have space-platform-foundation >= 470
   paste out/_m_pack.fkp @0,0 ghosts
   floor: warn "the floor is in stock"
 ]
@@ -35,7 +35,7 @@ game --file lua/first.lua repair-pack landfill steel-plate-productivity effect-t
 ]
 [
   paste out/_m_turret.fkp @0,0 ghosts
-  when have gun-turret >= 11
+  when have gun-turret >= 16
   paste out/_m_collector.fkp @0,0 ghosts
   when have asteroid-collector >= 3
   paste out/_m_crusher.fkp @0,0 ghosts
@@ -46,6 +46,8 @@ game --file lua/first.lua repair-pack landfill steel-plate-productivity effect-t
   when have assembling-machine-2 >= 4 and have electric-furnace >= 3 and have pipe >= 44 and have firearm-magazine >= 1500
   parts2: warn "guns and machines are in stock"
   when done w
+  paste out/_m_pierce.fkp @0,0 ghosts               # for the voyages: a benched flight on these arrived whole, on plain rounds she lost her bow
+  when have piercing-rounds-magazine >= 1000
   paste out/_m_turret2.fkp @0,0 ghosts
   when have gun-turret >= 8 and have steel-chest >= 26
   paste out/_m_rchest.fkp @0,0 ghosts
@@ -73,7 +75,7 @@ game --file lua/first.lua repair-pack landfill steel-plate-productivity effect-t
   when built w
   save p14b
 ]
-on helm repeat 2m when used space-platform-starter-pack >= 2 and time < 60h do game --file lua/helm.lua surface=platform-2 -2,-9 -2,-5 1,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+on helm repeat 2m when used space-platform-starter-pack >= 2 and time < 60h do game --file lua/helm.lua surface=platform-2 -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
 [ when have space-science-pack >= 1000 and done n_a and done n_b
   save p14
 ]

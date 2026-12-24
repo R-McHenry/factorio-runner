@@ -1,19 +1,21 @@
 fkp 3 wren
 w 0 copper P_-5_-5 P_-8_-5
-w 0 copper P_-3_-9 P_-6_-8
-w 0 copper P_-5_-5 P_-6_-8
+w 0 copper P_-10_-10 P_-6_-10
 w 0 copper P_-5_-1 P_-5_-5
-w 0 copper P_2_-5 P_2_-9
+w 0 copper P_5_-10 P_9_-10
 w 0 copper P_-4_11 P_-7_8
 w 0 copper P_4_11 P_7_8
 w 0 copper P_-5_4 P_-7_8
-w 0 copper P_-3_-9 P_2_-9
+w 0 copper P_-1_-9 P_2_-5
 w 0 copper P_-5_-1 P_-5_4
 w 0 copper P_2_-5 P_7_-5
 w 0 copper P_4_0 P_8_3
+w 0 copper P_-1_-9 P_-6_-10
+w 0 copper P_-5_-5 P_-6_-10
 w 0 copper P_-5_4 P_0_5
 w 0 copper P_7_8 P_8_3
 w 0 copper P_2_-5 P_4_0
+w 0 copper P_5_-10 P_7_-5
 e k1 crusher -1,-7 recipe=metallic-asteroid-crushing
 e k2 asteroid-collector -2,-11 chunk-filter='["metallic-asteroid-chunk"]'
 e k3 inserter -2,-9 circuit_condition='{"first_signal":{"name":"iron-ore"},"comparator":"<","constant":300}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
@@ -21,85 +23,120 @@ e k4 inserter -2,-5 S circuit_condition='{"first_signal":{"name":"iron-ore"},"co
 e k5 fast-inserter -1,-5
 e k6 crusher 1,-7 recipe=carbonic-asteroid-crushing
 e k7 asteroid-collector 1,-11 chunk-filter='["carbonic-asteroid-chunk"]'
-e k8 inserter 1,-9 circuit_condition='{"first_signal":{"name":"carbon"},"comparator":"<","constant":200}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e k8 inserter 0,-9 circuit_condition='{"first_signal":{"name":"carbon"},"comparator":"<","constant":200}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
 e k9 inserter 1,-5 S circuit_condition='{"first_signal":{"name":"carbon"},"comparator":"<","constant":200}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
 e k10 inserter 0,-5
 e k11 assembling-machine-2 -4,-7 recipe=firearm-magazine
 e k12 fast-inserter -4,-5 S circuit_condition='{"first_signal":{"name":"firearm-magazine"},"comparator":"<","constant":2500}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e k13 inserter -3,-5
-e k14 gun-turret -7,-7
-e k15 inserter -6,-7 E
-e k16 gun-turret -4,-10
-e k17 inserter -4,-9 S
-e k18 electric-furnace 6,-3
-e k19 inserter 4,-3 W circuit_condition='{"first_signal":{"name":"iron-ore"},"comparator":">","constant":80}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
-e k20 inserter 4,-2 E
-e k21 electric-furnace -7,-3
-e k22 inserter -5,-3 E circuit_condition='{"first_signal":{"name":"iron-ore"},"comparator":">","constant":80}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
-e k23 inserter -5,-2 W
-e k24 gun-turret 4,-6
-e k25 inserter 3,-5 S filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
-e k26 gun-turret 6,0
-e k27 inserter 4,-1 W filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
-e k28 gun-turret -6,0
-e k29 inserter -5,0 E filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
-e k30 chemical-plant 6,2 recipe=ice-melting
-e k31 inserter 4,2 W filters='[{"comparator":"=","index":1,"name":"ice","quality":"normal"}]' use_filters=true
-e k32 assembling-machine-2 -7,2 recipe=space-science-pack
-e k33 inserter -5,1 E circuit_condition='{"first_signal":{"name":"space-science-pack"},"comparator":"<","constant":2000}' circuit_enabled=true
-e k34 inserter -5,3 W
-e k35 pipe 5,4
-e k36 pipe 4,4
-e k37 pipe 3,4
-e k38 pipe 2,4
-e k39 pipe 1,4
-e k40 pipe 0,4
-e k41 pipe -1,4
-e k42 pipe -2,4
-e k43 pipe -3,4
-e k44 pipe -3,5
-e k45 pipe 3,5
-e k46 chemical-plant -2,7 recipe=thruster-fuel
-e k47 long-handed-inserter -2,5 filters='[{"comparator":"=","index":1,"name":"carbon","quality":"normal"}]' use_filters=true
-e k48 chemical-plant 2,7 recipe=thruster-oxidizer
-e k49 long-handed-inserter 2,5 filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
-e k50 thruster 0,14
-e k51 pipe -3,9
-e k52 pipe -3,12
+e k14 fast-inserter 3,-5 S filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","index":2,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e k15 transport-belt 3,-6
+e k16 transport-belt 3,-7
+e k17 splitter 3,-8
+e k18 transport-belt 2,-9 W
+e k19 underground-belt 1,-9 W type=input
+e k20 underground-belt -3,-9 W type=output
+e k21 transport-belt 3,-9 E
+e k22 transport-belt 4,-9 E
+e k23 transport-belt 5,-9 E
+e k24 transport-belt 6,-9 E
+e k25 transport-belt 7,-9 E
+e k26 transport-belt 8,-9 E
+e k27 transport-belt 9,-9 E
+e k28 transport-belt 10,-9 E
+e k29 transport-belt -4,-9 W
+e k30 transport-belt -5,-9 W
+e k31 transport-belt -6,-9 W
+e k32 transport-belt -7,-9 W
+e k33 transport-belt -8,-9 W
+e k34 transport-belt -9,-9 W
+e k35 transport-belt -10,-9 W
+e k36 transport-belt -11,-9 W
+e k37 gun-turret 5,-11
+e k38 inserter 4,-10 S
+e k39 gun-turret 7,-11
+e k40 inserter 6,-10 S
+e k41 gun-turret 9,-11
+e k42 inserter 8,-10 S
+e k43 gun-turret 11,-11
+e k44 inserter 10,-10 S
+e k45 gun-turret -4,-11
+e k46 inserter -5,-10 S
+e k47 gun-turret -6,-11
+e k48 inserter -7,-10 S
+e k49 gun-turret -8,-11
+e k50 inserter -9,-10 S
+e k51 gun-turret -10,-11
+e k52 inserter -11,-10 S
+e k53 electric-furnace 6,-3
+e k54 inserter 4,-3 W circuit_condition='{"first_signal":{"name":"iron-ore"},"comparator":">","constant":80}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e k55 inserter 4,-2 E
+e k56 electric-furnace -7,-3
+e k57 inserter -5,-3 E circuit_condition='{"first_signal":{"name":"iron-ore"},"comparator":">","constant":80}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e k58 inserter -5,-2 W
+e k59 gun-turret 6,0
+e k60 inserter 4,-1 W filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","index":2,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e k61 gun-turret -6,0
+e k62 inserter -5,0 E filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","index":2,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e k63 chemical-plant 6,2 recipe=ice-melting
+e k64 inserter 4,2 W filters='[{"comparator":"=","index":1,"name":"ice","quality":"normal"}]' use_filters=true
+e k65 assembling-machine-2 -7,2 recipe=space-science-pack
+e k66 inserter -5,1 E circuit_condition='{"first_signal":{"name":"space-science-pack"},"comparator":"<","constant":2000}' circuit_enabled=true
+e k67 inserter -5,3 W
+e k68 pipe 5,4
+e k69 pipe 4,4
+e k70 pipe 3,4
+e k71 pipe 2,4
+e k72 pipe 1,4
+e k73 pipe 0,4
+e k74 pipe -1,4
+e k75 pipe -2,4
+e k76 pipe -3,4
+e k77 pipe -3,5
+e k78 pipe 3,5
+e k79 chemical-plant -2,7 recipe=thruster-fuel
+e k80 long-handed-inserter -2,5 filters='[{"comparator":"=","index":1,"name":"carbon","quality":"normal"}]' use_filters=true
+e k81 chemical-plant 2,7 recipe=thruster-oxidizer
+e k82 long-handed-inserter 2,5 filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e k83 thruster 0,14
+e k84 pipe -3,9
+e k85 pipe -3,12
 e valve pump -3,10 S circuit_condition='{"first_signal":{"type":"virtual","name":"signal-S"},"comparator":"<","constant":35}' circuit_enabled=true
-e k54 pipe 3,9
-e k55 pipe 3,10
-e k56 pipe 3,11
-e k57 pipe 3,12
-e k58 pipe 2,12
-e k59 solar-panel -9,6
-e k60 solar-panel -6,6
-e k61 solar-panel 6,6
-e k62 solar-panel 9,6
-e k63 solar-panel -9,10
-e k64 solar-panel -6,10
-e k65 solar-panel 6,10
-e k66 solar-panel 9,10
-e k67 solar-panel -10,-5
-e k68 solar-panel 6,-7
-e k69 solar-panel 9,0
-e k70 solar-panel 10,3
+e k87 pipe 3,9
+e k88 pipe 3,10
+e k89 pipe 3,11
+e k90 pipe 3,12
+e k91 pipe 2,12
+e k92 solar-panel -9,6
+e k93 solar-panel -6,6
+e k94 solar-panel 6,6
+e k95 solar-panel 9,6
+e k96 solar-panel -9,10
+e k97 solar-panel -6,10
+e k98 solar-panel 6,10
+e k99 solar-panel 9,10
+e k100 solar-panel -10,-5
+e k101 solar-panel 6,-7
+e k102 solar-panel 9,0
+e k103 solar-panel 10,3
 e P_-5_-5 medium-electric-pole -5,-5
 e P_2_-5 medium-electric-pole 2,-5
-e P_-3_-9 medium-electric-pole -3,-9
-e P_2_-9 medium-electric-pole 2,-9
+e P_-1_-9 medium-electric-pole -1,-9
+e P_5_-10 medium-electric-pole 5,-10
+e P_9_-10 medium-electric-pole 9,-10
+e P_-6_-10 medium-electric-pole -6,-10
+e P_-10_-10 medium-electric-pole -10,-10
 e P_-5_-1 medium-electric-pole -5,-1
 e P_4_0 medium-electric-pole 4,0
 e P_-5_4 medium-electric-pole -5,4
 e P_-7_8 medium-electric-pole -7,8
 e P_7_8 medium-electric-pole 7,8
 e P_0_5 medium-electric-pole 0,5
-e P_-6_-8 medium-electric-pole -6,-8
 e P_7_-5 medium-electric-pole 7,-5
 e P_-4_11 medium-electric-pole -4,11
 e P_4_11 medium-electric-pole 4,11
 e P_8_3 medium-electric-pole 8,3
 e P_-8_-5 medium-electric-pole -8,-5
-e k87 accumulator 9,-7
-e k88 accumulator 9,-5
-e k89 accumulator 9,-3
+e k122 accumulator 9,-7
+e k123 accumulator 9,-5
+e k124 accumulator 9,-3

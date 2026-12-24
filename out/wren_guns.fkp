@@ -1,17 +1,41 @@
 fkp 3 wren_guns
 w 0 copper P_-5_-1 P_-5_-5
+w 0 copper P_5_-10 P_9_-10
 w 0 copper P_2_-5 P_7_-5
 w 0 copper P_2_-5 P_4_0
+w 0 copper P_5_-10 P_7_-5
 w 0 copper P_-5_-5 P_2_-5
-e k24 gun-turret 4,-6
-e k25 inserter 3,-5 S filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
-e k26 gun-turret 6,0
-e k27 inserter 4,-1 W filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
-e k28 gun-turret -6,0
-e k29 inserter -5,0 E filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
-e k68 solar-panel 6,-7
+e k14 fast-inserter 3,-5 S filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","index":2,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e k15 transport-belt 3,-6
+e k16 transport-belt 3,-7
+e k17 splitter 3,-8
+e k18 transport-belt 2,-9 W
+e k19 underground-belt 1,-9 W type=input
+e k21 transport-belt 3,-9 E
+e k22 transport-belt 4,-9 E
+e k23 transport-belt 5,-9 E
+e k24 transport-belt 6,-9 E
+e k25 transport-belt 7,-9 E
+e k26 transport-belt 8,-9 E
+e k27 transport-belt 9,-9 E
+e k28 transport-belt 10,-9 E
+e k37 gun-turret 5,-11
+e k38 inserter 4,-10 S
+e k39 gun-turret 7,-11
+e k40 inserter 6,-10 S
+e k41 gun-turret 9,-11
+e k42 inserter 8,-10 S
+e k43 gun-turret 11,-11
+e k44 inserter 10,-10 S
+e k59 gun-turret 6,0
+e k60 inserter 4,-1 W filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","index":2,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e k61 gun-turret -6,0
+e k62 inserter -5,0 E filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","index":2,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e k101 solar-panel 6,-7
 e P_-5_-5 medium-electric-pole -5,-5
 e P_2_-5 medium-electric-pole 2,-5
+e P_5_-10 medium-electric-pole 5,-10
+e P_9_-10 medium-electric-pole 9,-10
 e P_-5_-1 medium-electric-pole -5,-1
 e P_4_0 medium-electric-pole 4,0
 e P_7_-5 medium-electric-pole 7,-5
