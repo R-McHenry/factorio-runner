@@ -1,13 +1,12 @@
 """Copper: a row of drills on a belt (y 31), under the iron's plate belt, to a column of furnaces fed from the north end (x 5..12, y 33..53); coal by a splitter off the iron's coal line. And two drills on stone."""
 import fac; from parts import *; import make_iron as mi
-fac.STANDING += ["fe1_drills"]
 c = Lay("cu1")
 fx = 8
 c.belt((-57, 31), (-5, 31)); c.under(-4, 31, -2, 31); c.belt((-1, 31), (7, 31), (7, 32), (8, 32), last="S")
 c.belt((8, 33), (8, 53))
 c.belt((9, 53), (9, 34)); c.under(9, 33, 9, 31); c.belt((9, 30), (9, 23))
-y = 33; n = 0
-while y + 5 <= 54:
+c.pole(fx - 1, 33); y = 34; n = 0
+while y + 5 <= 53:
     for _ in range(3):
         a, b = y, y + 1
         c.add("stone-furnace", fx - 2, b); c.ins(fx - 1, a, "W"); c.ins(fx - 1, b, "E", "long-handed-inserter")
@@ -31,4 +30,6 @@ for x in (-56, -53, -49, -46, -42, -39):
 for x in (-51, -44, -37): d.pole(x, 30)
 d.link(near=["ports1", "cu1"]); d.save(); fac.STANDING.append("cu1_drills")
 s = Lay("stone1"); s.add("electric-mining-drill", 60, -15, "S"); s.add("storage-chest", 60, -13); s.add("electric-mining-drill", 60, -11, "N"); s.cover(near=["port_ne"]); s.link(near=["port_ne"]); s.save(); fac.STANDING.append("stone1")
-a = Lay("cu0"); pinwheel(a, -42, 37, 20); a.save(); b = Lay("stone0"); pinwheel(b, 60, -12, 12); b.save()
+a = Lay("cu0"); pinwheel(a, -42, 37, 12); a.save(); b = Lay("stone0"); pinwheel(b, 60, -12, 12); b.save()
+
+cf = Lay("coalfeed2", over=["cu1"]); cf.add("transport-belt", 9, 32, "W"); cf.ins(10, 32, "W"); cf.add("requester-chest", 11, 32, request_filters=req(coal=30)); cf.pole(10, 34) if 0 else None; cf.save()

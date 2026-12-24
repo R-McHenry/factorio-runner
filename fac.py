@@ -70,7 +70,7 @@ class Lay:
             r = SUPPLY[p[0]]; o = .5 if p[0] in ("small-electric-pole", "medium-electric-pole") else 0
             return any(abs(x + .5 - p[1] - o) < r + .5 and abs(y + .5 - p[2] - o) < r + .5 for x, y in cs)
         want = [s.cells(*e[:4]) for e in s.e if any(k in e[0] for k in ELECTRIC) and not e[0].startswith("burner")]
-        want = [c for c in want if not any(fed(c, p) for p in P)]; bad = set(extra or ()) | others(s.over)
+        want = [c for c in want if not any(fed(c, p) for p in P)]; bad = set(extra or ()) | others(s.over) | later()
         while want:
             tally = {}; r = int(SUPPLY[kind] + .5)
             for i, cs in enumerate(want):
@@ -82,7 +82,7 @@ class Lay:
         return s
     def link(s, kind="medium-electric-pole", near=()):
         """Poles between the groups of this drawing's poles (and NEAR's) till all are one net."""
-        N = [(e.name, *l.xy(e)) for n in near for l in [read_layout(f"{OUT}/{n}.fkp")] for e in l.entities.values() if e.name in REACH]; bad = others(s.over)
+        N = [(e.name, *l.xy(e)) for n in near for l in [read_layout(f"{OUT}/{n}.fkp")] for e in l.entities.values() if e.name in REACH]; bad = others(s.over) | later()
         for _ in range(200):
             P = [(e[0], e[1], e[2]) for e in s.e if e[0] in REACH] + N; top = list(range(len(P)))
             def root(i):
@@ -124,3 +124,9 @@ def others(over):
             out |= set(IDX[n])
     return out
 STANDING = []
+_LC = {}
+def _L(n):
+    if n not in _LC: _LC[n] = read_layout(f'{OUT}/{n}.fkp')
+    return _LC[n]
+LATER = []      # drawings still to come: poles set by cover() and link() keep off their cells
+def later(): return set().union(set(), *(set(IDX[n]) if n in IDX else {tuple(c) for e in _L(n).entities.values() for c in _L(n).cells(CAT, e)} for n in LATER if os.path.exists(f'{OUT}/{n}.fkp')))

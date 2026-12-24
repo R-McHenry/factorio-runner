@@ -1,0 +1,4 @@
+fkp 3 coalfeed2
+e a0 transport-belt 9,32 W
+e a1 inserter 10,32 E
+e a2 requester-chest 11,32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
