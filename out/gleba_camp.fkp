@@ -7,12 +7,12 @@ e gleba_camp/5 storage-chest -50,-295
 e gleba_camp/6 storage-chest -49,-295
 e gleba_camp/7 boiler -52,-306 E
 e gleba_camp/8 burner-inserter -53,-306 W
-e gleba_camp/9 requester-chest -54,-306 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"jellynut","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"spoilage","quality":"normal"},{"comparator":"=","count":5,"index":3,"name":"solid-fuel","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e gleba_camp/9 requester-chest -54,-306 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"jellynut","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"spoilage","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"solid-fuel","quality":"normal"}],"index":1}],"trash_not_requested":true}'
 e gleba_camp/10 steam-engine -48,-306 E
 e gleba_camp/11 steam-engine -43,-306 E
 e gleba_camp/12 boiler -52,-309 E
 e gleba_camp/13 burner-inserter -53,-309 W
-e gleba_camp/14 requester-chest -54,-309 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"jellynut","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"spoilage","quality":"normal"},{"comparator":"=","count":5,"index":3,"name":"solid-fuel","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e gleba_camp/14 requester-chest -54,-309 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"jellynut","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"spoilage","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"solid-fuel","quality":"normal"}],"index":1}],"trash_not_requested":true}'
 e gleba_camp/15 steam-engine -48,-309 E
 e gleba_camp/16 steam-engine -43,-309 E
 e gleba_camp/17 offshore-pump -61,-306 W

@@ -11,5 +11,7 @@ e gleba_towers/9 fast-inserter -70,-382 E
 e gleba_towers/10 fast-inserter -70,-380 W
 e gleba_towers/11 passive-provider-chest -69,-380
 e gleba_towers/12 medium-electric-pole -69,-381
-e gleba_towers/13 medium-electric-pole -67,-373
+e gleba_towers/13 medium-electric-pole -66,-377
+e gleba_towers/14 medium-electric-pole -14,-247
 w 0 copper gleba_towers/12 gleba_towers/13
+w 0 copper gleba_towers/6 gleba_towers/14

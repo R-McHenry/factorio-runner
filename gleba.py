@@ -15,17 +15,18 @@ D=(-314,-66)
 class G(L):
     def __init__(s,n,d=D): super().__init__(n); s.d=d
     def add(s,n,x,y,d="",**kw): return super().add(n,x+s.d[0],y+s.d[1],d,**kw)
+    def save(s): s.d=(0,0); super().save()
 def far():
     l=L("gleba_far")
     for x,y in ((-62,-344),(-66,-368),(-25,-262)): l.add("roboport",x,y)
-    for x,y in ((-60,-323),(-60,-341),(-64,-364),(-50,-285),(-28,-265)): l.pole(x,y,"big-electric-pole")
-    for x,y in ((-56,-317),(-67,-373),(-53,-292),(-18,-250),(-17,-242)): l.pole(x,y)
+    for x,y in ((-60,-323),(-60,-341),(-64,-364),(-41,-286),(-28,-265)): l.pole(x,y,"big-electric-pole")
+    for x,y in ((-60,-316),(-64,-372),(-66,-377),(-44,-293),(-23,-260),(-19,-253),(-14,-247)): l.pole(x,y)
     l.save()
 def camp():
     l=G("gleba_camp"); l.add("roboport",259,-231); l.add("cargo-landing-pad",267,-222,"N")
     for x in (262,263,264,265): l.add(ST,x,-229)
     for y in (-240,-243):
-        l.add("boiler",BX,y,"E"); l.hand(261,y,"W",kind="burner-inserter"); req(l,260,y,{"jellynut":10,"spoilage":50,"solid-fuel":5})
+        l.add("boiler",BX,y,"E"); l.hand(261,y,"W",kind="burner-inserter"); req(l,260,y,{"jellynut":10,"spoilage":50,"solid-fuel":50})
         for x in (266,271): l.add("steam-engine",x,y,"E")
     l.add("offshore-pump",253,-240,"W"); pipes(l,(254,-240),(254,-238),(262,-238))
     l.req(255,-232,{"construction-robot":20}); hand(l,256,-232,"W")
@@ -43,7 +44,7 @@ def works():
           ("yumako-processing",{"yumako":20,"nutrients":10},("yumako-mash",150)),("jellynut-processing",{"jellynut":20,"nutrients":10},("jelly",150))]
     for i,(r,it,lim) in enumerate(rows):
         x=258+4*i; l.add(BC,x,R0,"N",recipe=r); req(l,x-1,R0+3,it); hand(l,x-1,R0+2,"S"); hand(l,x+1,R0+2,"N",limit=lim); l.add(P,x+1,R0+3); l.pole(x+2,R0+2)
-    l.add("offshore-pump",255,R0-2,"W"); pipes(l,(256,R0-2),(257,R0-2))
+    l.add("offshore-pump",254,R0+5,"W"); pipes(l,(255,R0+5),(255,R0-2),(257,R0-2))
     # the start and every restart: nutrients out of spoilage; and the maker of the chambers themselves
     for i,(r,it,lim) in enumerate((("nutrients-from-spoilage",{"spoilage":50},("nutrients",15)),("biochamber",{"iron-plate":20,"electronic-circuit":5,"nutrients":5,"pentapod-egg":1,"landfill":1},("biochamber",1)))):
         x=277; y=-243+5*i; l.add(A2,x,y,recipe=r); req(l,x+3,y-1,it); hand(l,x+2,y-1,"E"); hand(l,x+2,y+1,"W",limit=lim); l.add(P,x+3,y+1); l.pole(x+3,y)
