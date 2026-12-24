@@ -697,3 +697,9 @@ for n, keep in (("sun1", lambda x, y: y < 0), ("sun2", lambda x, y: y > 0)):
             except Exception: pass
     c.write()
 h = site.layer("steelport"); h.add("roboport", -45, -31); h.pole(-42, -32); h.write()      # the second steel chest lay half a tile outside the net
+# -- 36: coal and calcite side by side, north-east at 213..280,-312..-240, on demolisher number 8's ground: ports to its border, a battery, then the mine and one belt home with a lane of each
+q = site.layer("eports"); last = (119, -75)
+for w in ((112, -124), (150, -165)):
+    a, b_ = spot(*w); print("  port", a, b_); q.add("roboport", a, b_); print("   poles", polechain(q, last, (a + 2, b_))); q.pole(a + 2, b_); last = (a + 2, b_)
+q.write()
+battery("battle8", flat(150, -176, 100, (130, -189, 159, -140)))

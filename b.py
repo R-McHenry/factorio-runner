@@ -136,6 +136,9 @@ class Layer:
 # -- long roads: the cheapest way over free ground, few bends
 import heapq
 _G = None
+def east():
+    """the ground north-east, from 60,-330 (240 wide, 280 deep), asked of the untouched map: ~ lava, # cliff"""
+    return [(x, y, c) for y, r in enumerate(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "east.txt")).read().split("\n")) for x, c in enumerate(r) if c in "~#"]
 def ground():
     """cells nothing stands on (lava, cliffs of every kind): asked of the game cell by cell on the map without rocks, from -130,-90"""
     global _G
@@ -148,6 +151,7 @@ def ground():
         _G |= {(x - 140, y - 290) for y, r in enumerate(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "north.txt")).read().split("\n")) if y < 200 for x, c in enumerate(r) if c == "#"}
         # cliffs of the real game the survey copy no longer had (benches had blown them away)
         _G |= {tuple(map(int, l.split(","))) for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "north2.txt")).read().split("\n") if l}
+        _G |= {(x + 60, y - 330) for x, y, c in east() if y < 270 or c == "~"}
     return _G
 def way(site, a, b, keep=(), bend=6, box=(-129, -249, 199, 129), first=None, fluid=False):
     """cells from a to b, both free, as corner points. keep: cells to stay off"""
@@ -277,7 +281,7 @@ def hopway(site, a, b, keep=(), bend=6, box=(-129, -249, 199, 129), first=None, 
     """like way(), but it may dive under what is in the way: a list of (entity, x, y, direction, ug) from a to b.
     A dive starts from a cell entered straight and its exit is followed by a straight step"""
     bad = ground(); keep = set(keep); D = [(1, 0), (0, 1), (-1, 0), (0, -1)]; W4 = "ESWN"
-    lava = {tuple(map(int, l.split(","))) for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lava.txt")).read().split("\n") if l}
+    lava = {tuple(map(int, l.split(","))) for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lava.txt")).read().split("\n") if l} | {(x + 60, y - 330) for x, y, c in east() if c == "~"}
     ok = lambda c: box[0] <= c[0] <= box[2] and box[1] <= c[1] <= box[3] and c not in bad and c not in site.cells and c not in keep
     for c in (a, b):
         if not ok(c): raise SystemExit(f"hopway: {c} is taken: {site.cells.get(c, 'ground')}")
