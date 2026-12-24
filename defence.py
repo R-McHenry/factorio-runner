@@ -19,3 +19,10 @@ def posts(r, at=POSTS, n=6):
 def fill(r):
     """Home turrets low on rounds ask the robots for more."""
     return rounds(r, low=7, n=15, area=HOME)
+def hangar(r, sp):
+    """Construction robots that come into store go back to work by themselves: a storage chest that takes nothing else, and a hand into the roboport.
+    Laid by the spider: when this was found missing the house had not one builder left, all were in the spider's trunk."""
+    from run import Sheet2, SEC
+    S = Sheet2(); S.tile("storage-chest", 7, 11); S.tile("inserter", 7, 10, 8); sp.load({"inserter": 1, "storage-chest": 1}, limit=5 * 60 * SEC); r.lay(S, "a hangar for the builders"); r.go(25 * SEC)
+    r.say("hangar", r.lua("local c=game.surfaces.nauvis.find_entities_filtered{name='storage-chest',position={7.5,11.5},radius=.4}[1] if c then c.storage_filter='construction-robot' end rcon.print(tostring(c))"))
+    t = sp.trunk().get("construction-robot", 0); sp.unload(keep=()); r.go(60 * SEC); r.say("builders at home", r.lua("rcon.print(game.surfaces.nauvis.find_entities_filtered{type='roboport',position={8,8},radius=2}[1].logistic_network.all_construction_robots)"), "of", t)

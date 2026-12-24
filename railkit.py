@@ -102,7 +102,7 @@ def layby(t, k=1, side=1, length=TRAIN + 1, names=(), stop_kw=None):
         off = ramp - (6 + 8 * (i + 1))
         b.fwd(off + 2); b.signal(); b.fwd(plat - 4)
         noses.append((b.x, b.y, b.h))
-        if i < len(names) and names[i]: b.stop(names[i], **(stop_kw or {}))
+        if i < len(names) and names[i]: b.stop(names[i], **(stop_kw or ({"manual_trains_limit": 1} if names[i] == DEPOT else {})))        # without a limit idle trains queue on the lane and shut loaded ones in
         b.fwd(2); b.signal(chain=True); b.fwd(off); shift(b, -side, i + 1)
     main.fwd(ramp + 2); main.signal(); main.fwd(plat - 4); main.signal(chain=True); main.fwd(ramp + 2); main.signal()
     t.x, t.y = main.x, main.y
@@ -211,15 +211,15 @@ def station(s, nose, item, kind, hand="fast-inserter", belt_hand="inserter", che
     # the cabinet beside the locomotive: combinators in a row at 4..5 to the right, the radar behind them
     st = Turtle(s, *nose).stop(load_name(item) if kind == "load" else drop_name(item), control_behavior={"set_trains_limit": True, "trains_limit_signal": sig("signal-L"), "read_trains_count": True, "trains_count_signal": sig("signal-T")}, manual_trains_limit=1)
     # cab_left: on the other side of the track, where a bay has a neighbour on its right; two rows are enough for a Drop's three
-    def comb(i, name, **kw): return F.put(name, .5 + i, -2, 12, **kw) if cab_left else F.put(name, .5 + i, 5, 4, **kw)      # input on the track's side
-    cab = F.put(pole, *((4.5, -1.5) if cab_left else (5.5, 3.5))); cab = s.put(cab[0], cab[1], cab[2], 0, **s.e.pop(cab)); W.append((cab, COPPER, poles[0], COPPER))
+    def comb(i, name, **kw): return F.put(name, (4.5, 1.5, 2.5)[i], -2, 12, **kw) if cab_left else F.put(name, .5 + i, 5, 4, **kw)      # input on the track's side
+    cab = F.put(pole, *((3.5, -1.5) if cab_left else (5.5, 3.5))); cab = s.put(cab[0], cab[1], cab[2], 0, **s.e.pop(cab)); W.append((cab, COPPER, poles[0], COPPER))
     if not cab_left: cab2 = F.put(pole, 3.5, 7.5); cab2 = s.put(cab2[0], cab2[1], cab2[2], 0, **s.e.pop(cab2)); W.append((cab2, COPPER, cab, COPPER))   # one pole alone misses the radar
     A, D = "arithmetic-combinator", "decider-combinator"
     count = comb(0, A, **arith("signal-T", "*", -1, item))              # trains bound for here are no longer wanted elsewhere
     W.append((st, GREEN, count, GREEN))
     if kind == "drop":
         K = keep * TL
-        k = F.put("constant-combinator", *((3.5, -1.5) if cab_left else (4.5, 3.5)), 0, **const(**{item: -K})); W.append((s_chests[0], GREEN, k, GREEN))
+        k = F.put("constant-combinator", *((5.5, -1.5) if cab_left else (4.5, 3.5)), 0, **const(**{item: -K})); W.append((s_chests[0], GREEN, k, GREEN))
         want = comb(1, A, **arith(item, "/", -TL, item)); lim = comb(2, A, **arith(item, "/", -TL, "signal-L"))
         W += [(k, GREEN, lim, GREEN), (lim, GREEN, want, GREEN), (want, OUT_RED, count, OUT_RED), (lim, OUT_GREEN, st, GREEN)]
     else:
