@@ -2,6 +2,11 @@
 from metal
 paste out/raft_carbon.fkp @0,0 ghosts force on platform-1
 game --file lua/ask.lua hub=raft
+decon -8,-27,-6,-25      # the light oil's cracker: gas is what there is too much of
+[ decon 19,-27,21,-25      # full of gas, it stopped the refineries, and with them the light oil and the rockets' fuel: taken down and set again it is empty
+  at +40s
+  paste out/gas_tank.fkp @0,0 ghosts
+]
 [ at +5s
   decon -54,-37,-51,-35
   at +40s
@@ -70,9 +75,9 @@ carry logistic-robot 14 out @-58,-22 --name roboport
 carry construction-robot 6 out @-28,29 --name roboport
 carry construction-robot 6 out @8,8 --name roboport
 carry construction-robot 6 out @-58,-22 --name roboport
-[ when have assembling-machine-2 >= 7 and have chemical-plant >= 2 and have electric-furnace >= 1 and have electric-mining-drill >= 2 and have fast-inserter >= 6 and have offshore-pump >= 1 and have passive-provider-chest >= 15 and have pipe >= 49 and have pipe-to-ground >= 20 and have pumpjack >= 1 and have requester-chest >= 11 and have solar-panel >= 2 and have steam-turbine >= 3 and have storage-chest >= 2 and have transport-belt >= 3 and have roboport >= 3 and have inserter >= 26 and have medium-electric-pole >= 24 and have refined-concrete >= 120 and have lubricant-barrel >= 3 and have steel-plate >= 300 and have electronic-circuit >= 180 and have cargo-landing-pad >= 1
-  loaded: game --file lua/ask.lua hub=raft least=1 assembling-machine-2=7 chemical-plant=2 electric-furnace=1 electric-mining-drill=2 fast-inserter=6 offshore-pump=1 passive-provider-chest=15 pipe=49 pipe-to-ground=20 pumpjack=1 requester-chest=11 solar-panel=2 steam-turbine=3 storage-chest=2 transport-belt=3 roboport=3 inserter=26 medium-electric-pole=24 refined-concrete=120 lubricant-barrel=3 steel-plate=300 electronic-circuit=180 logistic-robot=30 construction-robot=10 cargo-landing-pad=1
-  game --file lua/route.lua name=raft nauvis:loaded,firearm-magazine>1900 vulcanus:quiet>36000
+[ when have assembling-machine-2 >= 7 and have chemical-plant >= 2 and have electric-furnace >= 1 and have electric-mining-drill >= 2 and have fast-inserter >= 6 and have offshore-pump >= 1 and have passive-provider-chest >= 15 and have pipe >= 49 and have pipe-to-ground >= 20 and have pumpjack >= 1 and have requester-chest >= 11 and have solar-panel >= 2 and have steam-turbine >= 3 and have storage-chest >= 2 and have transport-belt >= 3 and have roboport >= 3 and have inserter >= 26 and have medium-electric-pole >= 24 and have refined-concrete >= 100 and have lubricant-barrel >= 2 and have steel-plate >= 200 and have electronic-circuit >= 150 and have cargo-landing-pad >= 1
+  loaded: game --file lua/ask.lua hub=raft least=1 assembling-machine-2=7 chemical-plant=2 electric-furnace=1 electric-mining-drill=2 fast-inserter=6 offshore-pump=1 passive-provider-chest=15 pipe=49 pipe-to-ground=20 pumpjack=1 requester-chest=11 solar-panel=2 steam-turbine=3 storage-chest=2 transport-belt=3 roboport=3 inserter=26 medium-electric-pole=24 refined-concrete=100 lubricant-barrel=2 steel-plate=200 electronic-circuit=150 logistic-robot=30 construction-robot=10 cargo-landing-pad=1
+  game --file lua/route.lua name=raft nauvis:loaded,firearm-magazine>1850 vulcanus:quiet>36000
 ]
 # the spider: rocks for tungsten first, then the town's ghosts, then it waits where the pods come down
 [ at +10s
@@ -180,11 +185,9 @@ on empties repeat 1m when done loaded do game --file spider.lua empty x=150 y=21
   carry carbon 50 in @153,45 --name steel-chest --slot 25 on vulcanus
   carry steel-plate 100 in @147,45 --name steel-chest --slot 11 on vulcanus
   carry steel-plate 100 in @147,45 --name steel-chest --slot 12 on vulcanus
-  carry steel-plate 100 in @147,45 --name steel-chest --slot 13 on vulcanus
-  carry electronic-circuit 180 in @147,45 --name steel-chest --slot 14 on vulcanus
+  carry electronic-circuit 150 in @147,45 --name steel-chest --slot 14 on vulcanus
   carry refined-concrete 100 in @147,45 --name steel-chest --slot 15 on vulcanus
-  carry refined-concrete 20 in @147,45 --name steel-chest --slot 16 on vulcanus
-  carry lubricant-barrel 3 in @135,45 --name steel-chest on vulcanus
+  carry lubricant-barrel 2 in @135,45 --name steel-chest on vulcanus
   save town_laid
   at +60m
   game --file lua/camp_state.lua

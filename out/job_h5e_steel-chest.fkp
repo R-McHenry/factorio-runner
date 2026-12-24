@@ -1,5 +1,5 @@
 fkp 3 flat
 cover w
 e +w/j5E_steel_chest_0 fast-inserter 27,13 W
-e +w/j5E_steel_chest_1 assembling-machine-1 29,13 recipe=steel-chest
-e +w/j5E_steel_chest_2 inserter 29,15 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-chest"},"comparator":"<","constant":12}'
+e +w/j5E_steel_chest_1 assembling-machine-2 29,13 recipe=steel-chest
+e +w/j5E_steel_chest_2 inserter 29,15 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-chest"},"comparator":"<","constant":40}'
