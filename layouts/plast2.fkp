@@ -1,0 +1,105 @@
+fkp 3 plast2
+inst b literal origin 0,0 rot 0
+w 0 copper b/95 b/97
+w 0 copper b/95 b/98
+w 0 copper b/96 b/98
+w 0 copper b/96 b/99
+e b/1 long-handed-inserter 202,94 S
+e b/2 long-handed-inserter 203,94 S
+e b/3 long-handed-inserter 209,94 S
+e b/4 long-handed-inserter 210,94 S
+e b/5 transport-belt 205,96 S
+e b/6 transport-belt 205,97 S
+e b/7 transport-belt 205,98 S
+e b/8 transport-belt 205,99 S
+e b/9 transport-belt 205,100 E
+e b/10 transport-belt 206,100 E
+e b/11 transport-belt 207,100 E
+e b/12 transport-belt 208,100 E
+e b/13 transport-belt 209,100 E
+e b/14 transport-belt 210,100 E
+e b/15 transport-belt 211,100 E
+e b/16 transport-belt 212,100 E
+e b/17 transport-belt 213,100 E
+e b/18 transport-belt 214,100 E
+e b/19 transport-belt 215,100 E
+e b/20 transport-belt 216,100 E
+e b/21 transport-belt 217,100 E
+e b/22 transport-belt 218,100 E
+e b/23 transport-belt 219,100 E
+e b/24 transport-belt 220,100 E
+e b/25 transport-belt 221,100 E
+e b/26 transport-belt 222,100 E
+e b/27 transport-belt 223,100 E
+e b/28 transport-belt 224,100 E
+e b/29 transport-belt 225,100 E
+e b/30 transport-belt 226,100 E
+e b/31 transport-belt 227,100 E
+e b/32 transport-belt 228,100 E
+e b/33 transport-belt 229,100 E
+e b/34 transport-belt 230,100 E
+e b/35 transport-belt 231,100 E
+e b/36 transport-belt 231,92 W
+e b/37 transport-belt 230,92 W
+e b/38 transport-belt 229,92 W
+e b/39 transport-belt 228,92 W
+e b/40 transport-belt 227,92 W
+e b/41 transport-belt 226,92 W
+e b/42 transport-belt 225,92 W
+e b/43 transport-belt 224,92 W
+e b/44 transport-belt 223,92 W
+e b/45 transport-belt 222,92 W
+e b/46 transport-belt 221,92 W
+e b/47 transport-belt 220,92 W
+e b/48 transport-belt 219,92 W
+e b/49 transport-belt 218,92 W
+e b/50 transport-belt 217,92 W
+e b/51 transport-belt 216,92 W
+e b/52 transport-belt 215,92 W
+e b/53 transport-belt 214,92 W
+e b/54 transport-belt 213,92 W
+e b/55 transport-belt 212,92 W
+e b/56 transport-belt 211,92 W
+e b/57 transport-belt 210,92 W
+e b/58 transport-belt 209,92 W
+e b/59 pipe 209,95
+e b/60 pipe 210,95
+e b/61 pipe 211,95
+e b/62 pipe 212,95
+e b/63 pipe 213,95
+e b/64 pipe 214,95
+e b/65 pipe 215,95
+e b/66 pipe 216,95
+e b/67 pipe 217,95
+e b/68 pipe 218,95
+e b/69 pipe 219,95
+e b/70 pipe 220,95
+e b/71 pipe 221,95
+e b/72 pipe 222,95
+e b/73 pipe 223,95
+e b/74 pipe 224,95
+e b/75 pipe 225,95
+e b/76 pipe 226,95
+e b/77 pipe 227,95
+e b/78 pipe 228,95
+e b/79 pipe 229,95
+e b/80 chemical-plant 216,97 recipe=plastic-bar
+e b/81 long-handed-inserter 215,94 S
+e b/82 long-handed-inserter 216,94 S
+e b/83 long-handed-inserter 217,94 S
+e b/84 fast-inserter 216,99 S
+e b/85 chemical-plant 223,97 recipe=plastic-bar
+e b/86 long-handed-inserter 222,94 S
+e b/87 long-handed-inserter 223,94 S
+e b/88 long-handed-inserter 224,94 S
+e b/89 fast-inserter 223,99 S
+e b/90 chemical-plant 230,97 recipe=plastic-bar
+e b/91 long-handed-inserter 229,94 S
+e b/92 long-handed-inserter 230,94 S
+e b/93 long-handed-inserter 231,94 S
+e b/94 fast-inserter 230,99 S
+e b/95 medium-electric-pole 219,97
+e b/96 medium-electric-pole 227,96
+e b/97 medium-electric-pole 212,94
+e b/98 medium-electric-pole 225,97
+e b/99 medium-electric-pole 234,91

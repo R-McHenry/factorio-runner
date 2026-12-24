@@ -32,3 +32,13 @@ for y in ys: rr.put("fast-inserter", 103, y, "W"); rr.put("requester-chest", 102
 c = min((c for c in ((x, y) for x in range(80, 125) for y in range(84, 112)) if all(q not in W.occ and q not in HARD for q in foot("roboport", *c))), key=lambda c: math.dist(c, (102, 97)))
 rr.put("roboport", *c)
 print("rcrobots", ys, c); rr.cover(MP); rr.write()
+p2 = W.layer("plast2")                  # each plastic plant had one long hand: two more each, and three more plants on the same gas, coal belt and plastic belt
+for x in (202, 203, 209, 210): p2.put("long-handed-inserter", x, 94, "S")
+W.occ.pop((205, 96)); p2.path([(205, 96), (205, 100), (231, 100)])
+p2.path([(231, 92), (209, 92)])
+for x in range(209, 230): p2.put("pipe", x, 95)
+for cx in (216, 223, 230):
+    p2.put("chemical-plant", cx, 97, recipe="plastic-bar")
+    for d in (-1, 0, 1): p2.put("long-handed-inserter", cx + d, 94, "S")
+    p2.put("fast-inserter", cx, 99, "S")
+p2.cover(MP); p2.write()
