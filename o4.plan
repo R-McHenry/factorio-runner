@@ -1,9 +1,14 @@
-# O4: the blue ring whole, its mall, the oil works
+# O4: the blue ring whole, its mall, the oil works, advanced circuits, blue science
 from o3
-[ at +25m
+[ paste out/base.fkp @0,0 ghosts
+  at +25m
+  paste out/base.fkp @0,0 ghosts
+  at +40m
+  paste out/base.fkp @0,0 ghosts
+  at +15m
   save o4
   stop
 ]
-on keep repeat 1m when alert no-research do research circuit-network advanced-material-processing automation-2 logistics-2 engine fluid-handling oil-gathering gun-turret military stone-wall
-on keep2 repeat 1m when alert no-research do research military-2 research-speed-1 military-science-pack physical-projectile-damage-1 weapon-shooting-speed-1 steel-axe
-end +60m
+on keep repeat 1m when alert no-research do research circuit-network advanced-material-processing logistics-2 engine fluid-handling oil-gathering gun-turret automation-2 oil-processing plastics sulfur-processing advanced-circuit chemical-science-pack flammables concrete battery modules
+on keep2 repeat 1m when alert no-research do research railway stone-wall military military-2 research-speed-1 steel-axe productivity-module
+end +110m
