@@ -1,0 +1,2 @@
+fkp 3 pipes2
+e pipes21 inserter -44,-1 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"pipe","type":"item"}}'

@@ -1,0 +1,2 @@
+fkp 3 jacks
+e jacks1 inserter -5,16 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"pumpjack","type":"item"}}'

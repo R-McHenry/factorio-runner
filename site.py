@@ -671,3 +671,12 @@ for y in (61, 67, 72, 77): c.pole(-26, y)
 c.pole(-18, 61); c.write()
 c = site.layer("coal6p"); c.pole(-34, 67); c.pole(-17, 86); c.write()
 c = site.layer("lightlink"); print("    light", pipehop(c, (42, 92), (29, 64))); c.write()      # the new block's light oil to the fuel plants of the old one
+bench("mod2", {"N": ("productivity-module", 60), "E": ("productivity-module", 60), "S": ("iron-gear-wheel", 600), "W": ("iron-gear-wheel", 600)}, {"advanced-circuit": 40, "electronic-circuit": 40, "iron-plate": 200}, near=(-38, 0))
+c = site.layer("stonehands")      # with speed modules a melter makes ten stones a second: three hands, not one
+for y in (-45, -47): c.add("fast-inserter", -13, y, "W")
+c.pole(-13, -44); c.write()
+c = site.layer("acid4")      # the wells sink; four fresh geysers of 300 percent beside them
+c.add("pumpjack", 117, -50, "S"); c.line("pipe", 116, -48, 116, -47); c.line("pipe", 114, -47, 115, -47); c.pole(114, -51)
+c.add("pumpjack", 100, -34, "N"); c.line("pipe", 96, -36, 101, -36); c.add("pumpjack", 104, -35, "N"); c.line("pipe", 101, -37, 105, -37); c.pole(102, -39)
+c.add("pumpjack", 118, -54, "W"); c.line("pipe", 115, -55, 116, -55); c.line("pipe", 115, -54, 115, -48); c.write()
+h = site.layer("steel2"); h.add("long-handed-inserter", -41, -37, "N", **below("steel-plate", 2000)); h.add("passive-provider-chest", -41, -35); h.write()

@@ -1,0 +1,26 @@
+fkp 3 mod2
+e mod21 requester-chest -41,1 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e mod22 assembling-machine-2 -41,-2 recipe=productivity-module
+e mod23 inserter -41,0 S
+e mod24 inserter -43,-2 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"productivity-module","type":"item"}}'
+e mod25 assembling-machine-2 -38,1 recipe=productivity-module
+e mod26 inserter -40,1 W
+e mod27 inserter -38,3 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"productivity-module","type":"item"}}'
+e mod28 assembling-machine-2 -41,4 recipe=iron-gear-wheel
+e mod29 inserter -41,2
+e mod210 inserter -39,4 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e mod211 assembling-machine-2 -44,1 recipe=iron-gear-wheel
+e mod212 inserter -42,1 E
+e mod213 inserter -44,-1 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e mod214 passive-provider-chest -38,4
+e mod215 passive-provider-chest -44,-2
+e mod216 medium-electric-pole -43,-1
+e mod217 medium-electric-pole -39,3
+e sci:-46,4 medium-electric-pole -46,4
+e labq310 medium-electric-pole -34,3
+e prod217 medium-electric-pole -39,-6
+w 0 copper mod217 labq310
+w 0 copper mod217 mod216
+w 0 copper mod216 sci:-46,4
+w 0 copper mod216 prod217
+w 0 copper mod217 sci:-46,4

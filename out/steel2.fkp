@@ -1,0 +1,3 @@
+fkp 3 steel2
+e steel21 long-handed-inserter -41,-37 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel22 passive-provider-chest -41,-35

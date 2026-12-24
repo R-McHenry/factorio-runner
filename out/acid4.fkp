@@ -1,0 +1,41 @@
+fkp 3 acid4
+e acid41 pumpjack 117,-50 S
+e acid42 pipe 116,-48
+e acid43 pipe 116,-47
+e acid44 pipe 114,-47
+e acid45 pipe 115,-47
+e acid46 medium-electric-pole 114,-51
+e acid47 pumpjack 100,-34
+e acid48 pipe 96,-36
+e acid49 pipe 97,-36
+e acid410 pipe 98,-36
+e acid411 pipe 99,-36
+e acid412 pipe 100,-36
+e acid413 pipe 101,-36
+e acid414 pumpjack 104,-35
+e acid415 pipe 101,-37
+e acid416 pipe 102,-37
+e acid417 pipe 103,-37
+e acid418 pipe 104,-37
+e acid419 pipe 105,-37
+e acid420 medium-electric-pole 102,-39
+e acid421 pumpjack 118,-54 W
+e acid422 pipe 115,-55
+e acid423 pipe 116,-55
+e acid424 pipe 115,-54
+e acid425 pipe 115,-53
+e acid426 pipe 115,-52
+e acid427 pipe 115,-51
+e acid428 pipe 115,-50
+e acid429 pipe 115,-49
+e acid430 pipe 115,-48
+e acid347 medium-electric-pole 107,-46
+e acid348 medium-electric-pole 107,-41
+e acid350 medium-electric-pole 110,-48
+e acid351 medium-electric-pole 97,-44
+e acid352 medium-electric-pole 97,-40
+w 0 copper acid46 acid350
+w 0 copper acid420 acid352
+w 0 copper acid420 acid348
+w 0 copper acid420 acid351
+w 0 copper acid46 acid347

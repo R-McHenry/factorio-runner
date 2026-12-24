@@ -19,6 +19,7 @@ SETS["fast5"] = [("oil3", f"oil-refinery {x},80") for x in (42, 50, 58)] + [("oi
 SETS["fast6"] = [x for q in ("advs3", "advs4") for x in every(q, "assembling-machine-2")]
 SETS["fast7"] = every("prod2", "assembling-machine-2") + every("fr2", "assembling-machine-2")
 SETS["fast8"] = every("blu4", "assembling-machine-2") + every("grn2", "assembling-machine-2")
+SETS["fast9"] = every("circ2", "foundry") + every("circ", "foundry")      # the iron and the cable of both circuit works
 for n, L in SETS.items():
     R = []
     for l, k in L:

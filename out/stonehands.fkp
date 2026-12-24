@@ -1,0 +1,10 @@
+fkp 3 stonehands
+e stonehands1 fast-inserter -13,-45 W
+e stonehands2 fast-inserter -13,-47 W
+e stonehands3 medium-electric-pole -13,-44
+e fnd1119 medium-electric-pole -20,-44
+e fnd1121 medium-electric-pole -11,-44
+e silo25 medium-electric-pole -7,-46
+w 0 copper stonehands3 fnd1121
+w 0 copper stonehands3 silo25
+w 0 copper stonehands3 fnd1119
