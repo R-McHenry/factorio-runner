@@ -25,3 +25,5 @@ em.cover(MP); em.write()
 pf = Layer(W, "pufast")                 # one long hand gave each processing-unit maker 72 circuits a minute, 3.6 units' worth; the belt's end lies next to them
 for x in (204, 211, 218, 225): pf.put("fast-inserter", x, 49, W.occ[(x, 49)][3], force=True)
 pf.write()
+g10 = W.layer("gunsw")                  # batteries ran short: guns with rounds by robot hold the western port meanwhile
+guns_at(g10, [(-392, 176, 5), (-374, 176, 4), (-368, 188, 4), (-396, 190, 4), (-412, 176, 4), (-426, 188, 4)], kind="gun-turret"); g10.write()
