@@ -18,8 +18,6 @@ from copper2
   paste out/s_mags.fkp @0,0 ghosts
   game --file lua/poles.lua
   when have gun-turret >= 24 and have firearm-magazine >= 300     # the strike's stock comes out of what is left
-  paste out/depot.fkp @0,0 ghosts
-  game --file lua/poles.lua
   game --file spider.lua requests firearm-magazine=400 gun-turret=20
   save stock
   when have gun-turret >= 24 and have firearm-magazine >= 350
