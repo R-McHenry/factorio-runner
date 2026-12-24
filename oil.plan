@@ -6,12 +6,12 @@ from rg
   i4d: paste out/iron4d.fkp @0,0 ghosts
   pl4: paste out/plate4.fkp @0,0 ghosts
   i4e: paste out/iron4e.fkp @0,0 ghosts
-  when made steel-plate >= 20
+  when built i4
   p4: paste out/port4.fkp @0,0 ghosts
   br: paste out/brick.fkp @0,0 ghosts
   tr: paste out/trunks.fkp @0,0 ghosts
   c3: paste out/coal3.fkp @0,0 ghosts
-  when built tr
+  when built p4
   st: paste out/steel.fkp @0,0 ghosts
   t0: paste out/taps0.fkp @0,0 ghosts
   when built st
@@ -45,7 +45,7 @@ from rg
   upgrade @13,34 assembling-machine-1 assembling-machine-2
   upgrade @10,34 assembling-machine-1 assembling-machine-2
   upgrade @7,34 assembling-machine-1 assembling-machine-2
-  when made assembling-machine-2 >= 20
+  when built bl
   upgrade @25,34 assembling-machine-1 assembling-machine-2
   upgrade @27,41 assembling-machine-1 assembling-machine-2
   upgrade @20,41 assembling-machine-1 assembling-machine-2
@@ -66,7 +66,7 @@ from rg
 [ # oil and what stands on it
   when made pipe-to-ground >= 40 and research oil-gathering
   recipe @58,-1 assembling-machine-1 pumpjack
-  research gun-turret
+  research gun-turret advanced-material-processing concrete
   w: paste out/wells.fkp @0,0 ghosts
   g: paste out/gas.fkp @0,0 ghosts
   wa: paste out/water.fkp @0,0 ghosts

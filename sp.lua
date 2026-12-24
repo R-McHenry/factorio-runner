@@ -43,7 +43,7 @@ local mods, slot, said = {}, 0, {}
 local free = {} for i = 1, #trunk do if not trunk[i].valid_for_read then free[#free + 1] = i - 1 end end
 for k, v in pairs(want) do
   local have = net and net.get_item_count(k) or 0
-  local n = math.min(v - (T[k] or 0), have - (ARGS.kv and ARGS.kv[k] and 0 or 5)) local st = prototypes.item[k].stack_size
+  local n = math.min(v - (T[k] or 0), math.floor(have * 0.7)) local st = prototypes.item[k].stack_size
   if n >= 5 or (n > 0 and n == v - (T[k] or 0)) then
     said[#said + 1] = k .. " " .. n local at = {}
     while n > 0 and slot < #free do slot = slot + 1 local m = math.min(n, st) at[#at + 1] = {inventory = TI, stack = free[slot], count = m} n = n - m end

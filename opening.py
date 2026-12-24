@@ -67,6 +67,6 @@ if __name__ == "__main__":
     [one_off(n, *q) for n, q in SINGLE.items()]
     o.show(14, -5, 45, 26); print(MELT)
     melt = "\n".join(f"  carry coal {5 if y < 6 else 8} in @{x},{y}" for x, y in MELT)
-    PH = [(4.6, 9, "transport-belt=60 inserter=20 small-electric-pole=10"), (9, 16, "transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=12"), (16, 32.1, "transport-belt=200 inserter=60 long-handed-inserter=40 stone-furnace=24 small-electric-pole=30 underground-belt=10 splitter=4")]
+    PH = [(22.7, 32.1, "transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2")]      # before that the parts are short, not the robots
     spider = spider_track(PH, 10)
     open(os.path.join(HERE, "opening.plan"), "w").write("# written by opening.py from opening.in\n" + open(os.path.join(HERE, "opening.in")).read().replace("{SPIDER}", spider).replace("{MELT}", melt).replace("{REFUEL}", "\n".join(f"  carry coal 5 in @{x},{y} --name burner-mining-drill" for x, y in BURN)).replace("{BURN}", "\n".join(f"  carry coal 8 in @{x},{y} --name burner-mining-drill" for x, y in BURN)))
