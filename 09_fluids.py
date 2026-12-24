@@ -3,8 +3,9 @@ import sys; sys.path.insert(0, 'challenge/lib'); sys.path.insert(0, 'challenge')
 import importlib; s7 = importlib.import_module("07_second"); s8 = importlib.import_module("08_oil")
 from brain import *
 jam = lambda f, n: [cond(f, ">=", n, R)]                    # the refinery's own box fills only when its pipe is full: that reads as a level
-# the relief comes first: a full light or heavy box stops the refinery, and with it the gas all else here waits for
-CHEM = [("solid-fuel-from-heavy-oil", 1, 1, jam("heavy-oil", 60)), ("solid-fuel-from-light-oil", 1, 1, jam("light-oil", 90)), ("sulfur", 2, None, phase(0, 4)), ("plastic-bar", 2, None, phase(0, 4)), ("lubricant", 1, 1, phase(4, 5)+[cond("electric-engine-unit", "<", "electric-engine-unit", R, G), cond("engine-unit", ">=", 1, R)]), ("solid-fuel-from-petroleum-gas", 1, 1, jam("petroleum-gas", 100)), "sulfuric-acid"]
+# the relief comes first: a full light or heavy box stops the refinery, and with it the gas all else here waits for;
+# one turn in six is left to the gas, so a rest of gas in the shared pipe is used up and cannot bar the way for ever
+CHEM = [("solid-fuel-from-heavy-oil", 1, 1, jam("heavy-oil", 60)+phase(1, 6)), ("solid-fuel-from-light-oil", 1, 1, jam("light-oil", 90)+phase(1, 6)), ("sulfur", 2, None, phase(0, 4)), ("plastic-bar", 2, None, phase(0, 4)), ("lubricant", 1, 1, phase(4, 5)+[cond("electric-engine-unit", "<", "electric-engine-unit", R, G), cond("engine-unit", ">=", 1, R)]), ("solid-fuel-from-petroleum-gas", 1, 1, jam("petroleum-gas", 100)), "sulfuric-acid"]
 TC = {"sulfur": 20, "plastic-bar": 60, "solid-fuel": 40000, "sulfuric-acid": 3000, "lubricant": 1, "electric-engine-unit": 0}      # lubricant is made while electric engines are asked for and engines lie there
 AM2 = ["advanced-circuit", "engine-unit", "pump", "storage-tank", "electric-furnace", ("processing-unit", 2, 2, phase(0, 2)), ("electric-engine-unit", 2, 2, phase(2, 3)), ("rocket-fuel", 1, 2, phase(3, 4)), ("concrete", 2, 2, phase(4, 5)), "low-density-structure", "inserter", "fast-inserter", "chemical-science-pack", "logistic-science-pack", "automation-science-pack"]
 T2 = {"advanced-circuit": 15, "engine-unit": 6, "inserter": 15, "chemical-science-pack": 30, "logistic-science-pack": 30, "automation-science-pack": 20}
@@ -28,7 +29,7 @@ def fluids(b, B, a2):
     # the chemical plant
     m = B.row(0, CHEM, 1, TC, ox=-2)
     c = E(b, "chemical-plant", -1, -2, w=3, h=3, control_behavior=dict(set_recipe=True, read_contents=True, include_in_crafting=False, read_ingredients=True))
-    q = E(b, "requester-chest", -3, -1, **req(circuit=True)); E(b, "inserter", -2, -1, 12); E(b, "inserter", 2, -1, 12); E(b, "passive-provider-chest", 3, -1)
+    q = E(b, "requester-chest", -3, -1, **req(circuit=True)); E(b, "inserter", -2, -1, 12); E(b, "inserter", 2, -1, 12); E(b, "active-provider-chest", 3, -1)
     # an open pump at the port is a one-way door: acid takes water alone, which joins both ports, and it ran out backwards into the shared pipe
     b.add("pump", 1.5, -3, 8); pipes(b, [(1, -5), (1, -9)])
     v = [B.valve((3, y+.5), 12, f, (0, dy), h) for y, f, dy, h in ((-5, "petroleum-gas", -5, 60), (-7, "light-oil", -7, 20), (-9, "heavy-oil", -9, 30))]
