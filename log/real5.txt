@@ -1,0 +1,55 @@
+kickoff: ok; {"ok": true, "failed": [], "nature_cleared": 0, "built": 16, "robots": 350, "oil_wells": 3, "chests": 56, "short": [], "robot_speed_bonus": 3.6999999999999997, "robot_cargo_bonus": 3, "spider": {"x": 14, "y": 4, "robots": 10}, "tick": 25}
+planner started in /home/runner/factorio-toolkit/.game/real5/planner at tick 25 (pid 168315); `fk sim stop` stops it
+pasted 44 ghosts, moved -17,4
+tick 3625 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1} launched 0
+tick 3625 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1} launched 0
+pasted 91 ghosts, moved -6,34
+tick 7225 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["rocket-silo item_ingredient_shortage"] = 2, ["rocket-silo waiting_to_launch_rocket"] = 12, ["rocket-silo working"] = 2} launched 0
+tick 7225 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["rocket-silo item_ingredient_shortage"] = 2, ["rocket-silo waiting_to_launch_rocket"] = 12, ["rocket-silo working"] = 2} launched 0
+asked for
+tick 10825 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["rocket-silo waiting_to_launch_rocket"] = 16} launched 1
+pasted 3442 ghosts, moved -0,10
+tick 32425 at nauvis tiles 3451 left 0 {}
+  {["assembling-machine-3 item_ingredient_shortage"] = 1, ["cryogenic-plant fluid_ingredient_shortage"] = 1, ["fusion-generator no_input_fluid"] = 8, ["fusion-reactor no_input_fluid"] = 2, ["solar-panel working"] = 4}
+  hub free 307: pipe2 fusion-power-cell43
+tick 32425 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["rocket-silo waiting_to_launch_rocket"] = 16} launched 76
+asked for 2 things
+tick 37825 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["rocket-silo waiting_to_launch_rocket"] = 16} launched 86
+ten barrels asked for
+tick 42145 at nauvis tiles 3451 left 0 {}
+  {["assembling-machine-3 full_output"] = 1, ["cryogenic-plant fluid_ingredient_shortage"] = 1, ["fusion-generator no_input_fluid"] = 4, ["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["fusion-reactor no_input_fluid"] = 1, ["solar-panel working"] = 4}
+  hub free 281: pipe2 fluoroketone-cold-barrel180 fusion-power-cell43 firearm-magazine800
+asked for 34 things
+pasted over: 1046 ghosts
+tick 103345 at nauvis tiles 3451 left 0 {}
+  {["assembling-machine-3 full_output"] = 1, ["assembling-machine-3 item_ingredient_shortage"] = 13, ["cryogenic-plant fluid_ingredient_shortage"] = 1, ["cryogenic-plant item_ingredient_shortage"] = 1, ["fusion-generator working"] = 8, ["fusion-reactor full_output"] = 1, ["fusion-reactor low_input_fluid"] = 1, ["solar-panel working"] = 4}
+  hub free 133: turbo-transport-belt612 turbo-underground-belt12 turbo-splitter12 long-handed-inserter12 fast-inserter30 bulk-inserter140 stack-inserter56 substation50 pipe429 pipe-to-ground106 pump12 repair-pack3000 solar-panel10 fusion-reactor4 fusion-generator15 foundry65 assembling-machine-337 chemical-plant6 cryogenic-plant9 beacon37 speed-module-3162 efficiency-module-312 productivity-module-3102 iron-ore88 copper-ore32 fluoroketone-cold-barrel180 fusion-power-cell68 space-platform-foundation3900 asteroid-collector24 crusher16 thruster41 stone-wall98 gun-turret80 rocket-turret60 railgun-turret133
+tick 103345 left 0 {} | {["fusion-generator full_output"] = 1, ["fusion-generator working"] = 3, ["fusion-reactor working"] = 1, ["rocket-silo launching_rocket"] = 2, ["rocket-silo preparing_rocket_for_launch"] = 3, ["rocket-silo waiting_to_launch_rocket"] = 11} launched 453
+changed 6
+speed limit 1000, wires that did not reach: 1
+asked for 40 things
+waiting 106945 tanks 1.00 rockets 0 rounds 0 mags 0 short {carbon = "0/2400", ["stone-wall"] = "1498/3900"}
+waiting 110545 tanks 1.00 rockets 0 rounds 0 mags 0 short {carbon = "0/2400", ["stone-wall"] = "1798/3900"}
+waiting 114145 tanks 1.00 rockets 0 rounds 0 mags 48 short {carbon = "0/2400", ["stone-wall"] = "3698/3900"}
+waiting 117745 tanks 1.00 rockets 0 rounds 0 mags 640 short {carbon = "0/2400"}
+waiting 121345 tanks 1.00 rockets 0 rounds 0 mags 800 short {carbon = "1582/2400"}
+waiting 124945 tanks 1.00 rockets 0 rounds 0 mags 800 short {carbon = "1468/2400"}
+waiting 128545 tanks 1.00 rockets 0 rounds 0 mags 800 short {carbon = "1988/2400"}
+waiting 132145 tanks 1.00 rockets 28 rounds 0 mags 800 short {carbon = "1828/2400"}
+waiting 135745 tanks 1.00 rockets 516 rounds 0 mags 800 short {carbon = "1504/2400"}
+waiting 139345 tanks 1.00 rockets 1168 rounds 0 mags 800 short {carbon = "1346/2400"}
+waiting 142945 tanks 1.00 rockets 1552 rounds 0 mags 800 short {carbon = "1278/2400"}
+waiting 146545 tanks 1.00 rockets 2096 rounds 0 mags 800 short {carbon = "862/2400"}
+waiting 150145 tanks 1.00 rockets 2096 rounds 2 mags 800 short {carbon = "318/2400"}
+waiting 153745 tanks 1.00 rockets 2096 rounds 192 mags 800 short {carbon = "1078/2400"}
+waiting 157345 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
+waiting 160945 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
+waiting 164545 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
+waiting 168145 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
+waiting 171745 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
+waiting 175345 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
+waiting 178945 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
+waiting 182545 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
+waiting 186145 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
+waiting 189745 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}
+waiting 193345 tanks 1.00 rockets 2096 rounds 230 mags 800 short {carbon = "1050/2400"}

@@ -4,9 +4,9 @@ import sys, os; sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__f
 from fit import *; import ship as S
 from concurrent.futures import ThreadPoolExecutor as TP
 STOCK = {"iron-ore": 400, "copper-ore": 150, "carbon": 400, "sulfur": 400, "ice": 300, "calcite": 200, "railgun-ammo": 300, "explosive-rocket": 2000, "firearm-magazine": 800,
-         "space-platform-foundation": 1500, "repair-pack": 3000, "turbo-transport-belt": 600, "pipe": 400, "pipe-to-ground": 100, "turbo-underground-belt": 10, "turbo-splitter": 10}
-SPARE = {"thruster": 40, "railgun-turret": 100, "rocket-turret": 40, "gun-turret": 100, "bulk-inserter": 150, "fast-inserter": 50, "stack-inserter": 50, "asteroid-collector": 30, "beacon": 40, "speed-module-3": 150, "productivity-module-3": 100, "efficiency-module-3": 10, "fusion-generator": 15, "fusion-reactor": 4,
-         "assembling-machine-3": 50, "crusher": 20, "foundry": 60, "stone-wall": 3000, "substation": 50, "pump": 10, "long-handed-inserter": 10, "chemical-plant": 10, "cryogenic-plant": 10, "solar-panel": 10}
+         "space-platform-foundation": 3900, "repair-pack": 3000, "turbo-transport-belt": 600, "pipe": 400, "pipe-to-ground": 100, "turbo-underground-belt": 10, "turbo-splitter": 10}
+SPARE = {"thruster": 40, "railgun-turret": 130, "rocket-turret": 40, "gun-turret": 100, "bulk-inserter": 150, "fast-inserter": 50, "stack-inserter": 50, "asteroid-collector": 30, "beacon": 40, "speed-module-3": 150, "productivity-module-3": 100, "efficiency-module-3": 10, "fusion-generator": 15, "fusion-reactor": 4,
+         "assembling-machine-3": 50, "crusher": 20, "foundry": 60, "stone-wall": 4000, "substation": 50, "pump": 10, "long-handed-inserter": 10, "chemical-plant": 10, "cryogenic-plant": 10, "solar-panel": 10}
 STOCK |= {"fluoroketone-cold-barrel": 200, "fusion-power-cell": 50}
 START = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="ship" then p=q end end local s=p.surface local h=p.hub
 for k,v in pairs(helpers.json_to_table('%s')) do local c=h.get_inventory(1).insert{name=k,count=v,quality="legendary"} if c<v then rcon.print("wires no room for "..k..": "..(v-c)) end end
@@ -59,7 +59,7 @@ def fly(bench, string, at, limit, step, count, stat=0, hurt=1, know=KNOW):
         if r.get("lost"): out.append(f"{(i + 1) * step}s LOST"); break
         H = r["hold"]; f = lambda d, k: d.get(k, 0) if isinstance(d, dict) else 0
         U = lambda k: (f(r["used"], k) - (f(old["used"], k) if old else 0)) / step; M = lambda k: (f(r["made"], k) - (f(old["made"], k) if old else 0)) / step
-        line = (f"{(i + 1) * step}s d {r['d']:.4f} v {r['v']:.0f} hub {r['hub']:.0f} tiles {r['tiles']} ghosts {sum(r['ghost'].values()) if r['ghost'] else 0} dry {r['dry'] or 0} free {r['free']} | " + " ".join(f"{a}:{f(H, k)}(+{M(k):.1f}-{U(k):.1f})" for a, k in (("rnd", "railgun-ammo"), ("rkt", "explosive-rocket"), ("mag", "firearm-magazine"), ("Fe", "iron-ore"), ("Cu", "copper-ore"), ("C", "carbon"), ("S", "sulfur"), ("ice", "ice"), ("ca", "calcite"), ("exp", "explosives"), ("coal", "coal"), ("plate", "iron-plate"), ("st", "steel-plate"), ("cab", "copper-cable"))))
+        line = (f"{(i + 1) * step}s d {r['d']:.4f} v {r['v']:.0f} hub {r['hub']:.0f} tiles {r['tiles']} ghosts {sum(r['ghost'].values()) if r['ghost'] else 0} dry {r['dry'] or 0} free {r['free']} | " + " ".join(f"{a}:{f(H, k)}(+{M(k):.1f}-{U(k):.1f})" for a, k in (("rnd", "railgun-ammo"), ("rkt", "explosive-rocket"), ("mag", "firearm-magazine"), ("Fe", "iron-ore"), ("Cu", "copper-ore"), ("C", "carbon"), ("S", "sulfur"), ("ice", "ice"), ("ca", "calcite"), ("exp", "explosives"), ("coal", "coal"), ("plate", "iron-plate"), ("st", "steel-plate"), ("cab", "copper-cable"), ("WALL", "stone-wall"), ("FLOOR", "space-platform-foundation"), ("RAIL", "railgun-turret"), ("REP", "repair-pack"))))
         q = lua(bench, MW, "mw").split(); q = [float(x) for x in q] if len(q) == 2 else [0, 0]; out.append(line.replace(" d ", f" {(q[0] - pw) / step / 1e6:.0f} MW, sat {q[1]:.2f} d ", 1)); pw = q[0]
         if hurt: out.append(lua(bench, HURT, 'hurt'))
         if r["v"] < 5: out.append("STANDS STILL"); break
