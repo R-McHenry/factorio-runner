@@ -30,12 +30,13 @@ if __name__ == "__main__":
     # the plan: the third trip carries the quarter, the parts of the town's last foundries and of the first big mining drill; the raft's own crushers give the carbon
     S = {"electronic-circuit": 200, "refined-concrete": 60, "lab": 8, "assembling-machine-2": 8, "inserter": 24, "requester-chest": 4, "passive-provider-chest": 4, "roboport": 1, "medium-electric-pole": 10,
          "plastic-bar": 600, "sulfur": 100, "advanced-circuit": 60, "electric-engine-unit": 50, "electric-mining-drill": 5}
+    KEEP = {"space-platform-foundation": 12}      # her own: an asteroid took two tiles from over the fuel pipe and she could not leave Vulcanus
     save(st.layout(), "sulfur_tap")
     fill = lambda item, n, at_, slots: [f"  carry {item} {n} in @{at_} --name steel-chest --slot {k} on vulcanus" for k in slots]
-    plan = ["# Stage 10 (written by make_packs.py): the third trip, and science on Vulcanus.", "from town_stands", "paste out/sulfur_tap.fkp @0,0 ghosts", "decon 49,13,51,15      # the labs at home stand idle: one makes the eighth",
+    plan = ["# Stage 10 (written by make_packs.py): the third trip, and science on Vulcanus.", "from town_stands", "paste out/sulfur_tap.fkp @0,0 ghosts", "paste out/pad3.fkp @0,0 ghosts force", "decon 49,13,51,15      # the labs at home stand idle: one makes the eighth",
      "[ at +5s"] + job(5, "S", "requester-chest", 6, {}, base5) + ["  game --file lua/now.lua", "]",
-     "third: game --file lua/route.lua name=raft nauvis:" + ABOARD(S) + ",carbon>240,firearm-magazine>1700 vulcanus:quiet>36000",
-     "on topups repeat 1m when done third do game --file lua/topup.lua x=-70 y=-34 platform=raft " + kv(S),
+     "third: game --file lua/route.lua name=raft nauvis:" + ABOARD({**S, **KEEP}) + ",carbon>240,firearm-magazine>1700 vulcanus:quiet>36000",
+     "on topups repeat 1m when done third do game --file lua/topup.lua x=-70 y=-34 platform=raft " + kv({**S, **KEEP}),
      vpad("packs_pad", {**S, "carbon": 260}).strip(),
      "on unloads repeat 1m when done third do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=" + ",".join([*S, "carbon"]),
      "paste out/packs_poles.fkp @0,0 ghosts force on vulcanus", "quarter: paste out/packs.fkp @0,0 ghosts on vulcanus",

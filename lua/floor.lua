@@ -1,0 +1,3 @@
+-- the raft's floor: tiles missing where something stands or a pipe runs under (ghost tiles still to lay), and the foundation in its hold and at home
+for _,p in pairs(game.forces.player.platforms) do local g=p.surface.count_entities_filtered{name="tile-ghost"} rcon.print(p.name.." floor "..p.surface.count_tiles_filtered{name="space-platform-foundation"}.." ghosts "..g.." spare "..p.hub.get_inventory(1).get_item_count("space-platform-foundation").." at home "..game.surfaces.nauvis.find_logistic_network_by_position({8,8},"player").get_item_count("space-platform-foundation"))
+ for _,q in pairs({{-2,19},{-2,20}}) do rcon.print(q[2].." "..p.surface.get_tile(q).name) end end rcon.print("weight "..prototypes.item["space-platform-foundation"].weight)
