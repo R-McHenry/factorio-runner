@@ -1,0 +1,72 @@
+fkp 3 draw
+cover w
+e +w/f_a_0 asteroid-collector -3,-11 chunk-filter='["metallic-asteroid-chunk"]'
+e +w/f_a_1 inserter -3,-9 use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":300}'
+e +w/f_a_2 crusher -3,-7 recipe=metallic-asteroid-crushing
+e +w/f_a_3 inserter -3,-5
+e +w/f_a_4 asteroid-collector 0,-11 chunk-filter='["carbonic-asteroid-chunk"]'
+e +w/f_a_5 inserter 0,-9 use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":200}'
+e +w/f_a_6 crusher 0,-7 recipe=carbonic-asteroid-crushing
+e +w/f_a_7 inserter 0,-5
+e +w/f_a_8 asteroid-collector 3,-11 chunk-filter='["oxide-asteroid-chunk"]'
+e +w/f_a_9 inserter 3,-9 use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":200}'
+e +w/f_a_10 crusher 3,-7 recipe=oxide-asteroid-crushing
+e +w/f_a_11 inserter 3,-5
+e +w/f_a_12 inserter -4,4 circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"space-science-pack"},"comparator":"<","constant":1500}'
+e +w/f_a_13 inserter -3,4 S
+e +w/f_a_14 assembling-machine-2 -3,6 recipe=space-science-pack
+e +w/f_a_15 inserter -1,4 circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"space-science-pack"},"comparator":"<","constant":1500}'
+e +w/f_a_16 inserter 0,4 S
+e +w/f_a_17 assembling-machine-2 0,6 recipe=space-science-pack
+e +w/f_a_18 inserter 2,4 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":400}'
+e +w/f_a_19 inserter 3,4 S
+e +w/f_a_20 electric-furnace 3,6
+e +w/f_a_21 solar-panel -7,9
+e +w/f_a_22 solar-panel -3,9
+e +w/f_a_23 solar-panel 0,9
+e +w/f_a_24 solar-panel 4,9
+e +w/f_a_25 solar-panel -7,12
+e +w/f_a_26 solar-panel -3,12
+e +w/f_a_27 solar-panel 0,12
+e +w/f_a_28 solar-panel 4,12
+e +w/f_a_29 solar-panel -7,15
+e +w/f_a_30 solar-panel -3,15
+e +w/f_a_31 solar-panel 0,15
+e +w/f_a_32 solar-panel 4,15
+e +w/f_a_33 medium-electric-pole -2,-5
+e +w/f_a_34 medium-electric-pole 1,-9
+e +w/f_a_35 medium-electric-pole -5,-8
+e +w/f_a_36 medium-electric-pole 1,4
+e +w/f_a_37 medium-electric-pole -2,4
+e +w/f_a_38 medium-electric-pole -5,4
+e +w/f_a_39 medium-electric-pole 4,4
+e +w/f_a_40 medium-electric-pole -5,10
+e +w/f_a_41 medium-electric-pole 2,10
+e +w/f_a_42 medium-electric-pole -5,15
+e +w/f_a_43 medium-electric-pole 2,15
+w stock red +w/f_a_33 +w/f_a_35
+w 0 copper +w/f_a_33 +w/f_a_35
+w stock red +w/f_a_33 +w/f_a_34
+w 0 copper +w/f_a_33 +w/f_a_34
+w stock red +w/f_a_33 +w/f_a_37
+w 0 copper +w/f_a_33 +w/f_a_37
+w stock red +w/f_a_37 +w/f_a_36
+w 0 copper +w/f_a_37 +w/f_a_36
+w stock red +w/f_a_37 +w/f_a_38
+w 0 copper +w/f_a_37 +w/f_a_38
+w stock red +w/f_a_36 +w/f_a_39
+w 0 copper +w/f_a_36 +w/f_a_39
+w stock red +w/f_a_38 +w/f_a_40
+w 0 copper +w/f_a_38 +w/f_a_40
+w stock red +w/f_a_40 +w/f_a_42
+w 0 copper +w/f_a_40 +w/f_a_42
+w stock red +w/f_a_36 +w/f_a_41
+w 0 copper +w/f_a_36 +w/f_a_41
+w stock red +w/f_a_41 +w/f_a_43
+w 0 copper +w/f_a_41 +w/f_a_43
+w stock red +w/f_a_1 +w/f_a_35
+w stock red +w/f_a_5 +w/f_a_34
+w stock red +w/f_a_9 +w/f_a_34
+w stock red +w/f_a_12 +w/f_a_38
+w stock red +w/f_a_15 +w/f_a_37
+w stock red +w/f_a_18 +w/f_a_36

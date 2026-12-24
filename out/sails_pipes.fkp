@@ -1,0 +1,28 @@
+fkp 3 flat
+cover w
+e +w/p__fu_g0 pipe-to-ground -5,17 S
+e +w/p__fu_g1 pipe-to-ground -5,8
+e +w/p__fu_g2 pipe-to-ground -5,7 S
+e +w/p__fu_g3 pipe-to-ground -5,-1
+e +w/p__fu_g4 pipe-to-ground 5,22 E
+e +w/p__fu_g5 pipe-to-ground -1,22 W
+e +w/p__fu_p0 pipe -2,21 S
+e +w/p__fu_p1 pipe -2,20 S
+e +w/p__fu_p2 pipe -1,20 S
+e +w/p__fu_p3 pipe -1,19 S
+e +w/p__fu_p4 pipe -1,18 S
+e +w/p__fu_p5 pipe -2,18 S
+e +w/p__fu_p6 pipe -3,18 S
+e +w/p__fu_p7 pipe -4,18 S
+e +w/p__fu_p8 pipe -5,18 S
+e +w/p__fu_p9 pipe -5,-2 S
+e +w/p__fu_p10 pipe -6,-2 S
+e +w/p__fu_p11 pipe 5,21 S
+e +w/p__fu_p12 pipe 6,21 S
+e +w/p__fu_p13 pipe 6,22 S
+e +w/p__fu_p14 pipe -2,22 S
+e +w/p_fuel_m_m chemical-plant -7,0 S recipe=thruster-fuel
+e +w/p_oxid_m_m chemical-plant -7,4 S recipe=thruster-oxidizer
+e +w/p_t1_l_t thruster -4,21
+e +w/p_t2_l_t thruster 3,21
+e +w/p_wat_m_m chemical-plant -7,-5 S recipe=ice-melting

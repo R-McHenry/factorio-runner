@@ -4,21 +4,27 @@ on study repeat 1m when alert no-research do research mining-productivity-1 rese
 on white repeat 1m when alert no-research and research space-science-pack do research logistic-system space-platform-thruster planet-discovery-vulcanus
 [ paste out/raft_poles.fkp @0,0 ghosts
   paste out/pad.fkp @0,0 ghosts
+  decon -7,17,-7,17      # hub 2 too: its requester goes to the new maker of low density structure
   decon -7,27,-7,27      # hub 3 has done its work: its requester hands the labs their white packs
   at +1m
   paste out/whitein.fkp @0,0 ghosts
+  paste out/lds2.fkp @0,0 ghosts
   game --file platform.lua create name=raft
   when used space-platform-starter-pack >= 1
   at +2m
   save raft_begun
-  game --file out/raft_floor.lua surface=platform-1
+  game --file out/hull_floor.lua surface=platform-1
+  when made space-platform-foundation >= 250
+  at +25m      # floor first: a collector that stands while floor is laid round it can jam
+  paste out/hull.fkp @0,0 ghosts on platform-1
+  game --file ../spine/lua/meter.lua surface=platform-1
 ]
 [ when used space-platform-starter-pack >= 1
   decon -54,-37,-51,-35
   at +40s
   request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 processing-unit=20 electric-engine-unit=32 low-density-structure=60
   paste out/job_h7w_asteroid-collector.fkp @0,0 ghosts
-  when made asteroid-collector >= 4
+  when made asteroid-collector >= 3
   decon -54,-37,-51,-35
   at +40s
   request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 electric-engine-unit=30 low-density-structure=60
@@ -28,7 +34,7 @@ on white repeat 1m when alert no-research and research space-science-pack do res
   at +40s
   request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 electronic-circuit=90
   paste out/job_h7w_solar-panel.fkp @0,0 ghosts
-  when made solar-panel >= 13
+  when made solar-panel >= 12
   decon -54,-37,-51,-35
   at +40s
   request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 advanced-circuit=5 stone-brick=10

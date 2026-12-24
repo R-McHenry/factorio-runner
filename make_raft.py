@@ -1,67 +1,106 @@
-"""The raft: a station over Nauvis that makes white science out of what drifts by. No belts: three crushers, a furnace and two assemblers hand in and out of the hub,
-and every hand reads the hub's stock on one red wire. Writes out/raft.fkp, out/raft_floor.lua."""
+"""The raft: a station over Nauvis that makes white science out of what drifts by, drawn so that it can grow into a ship. No belts in the hull: three collectors at the bow each feed
+a crusher, two assemblers and a furnace hand in and out of the hub, and every hand that must stop reads the hub's stock on one red wire. The sails (engines, guns, their magazines) are put on later.
+Writes out/hull.fkp, out/sails.fkp, out/hull_floor.lua, out/sails_floor.lua and raft.plan."""
+import isle
 from isle import *
-dr = Draw("f_"); gates = []      # hands on the wire
-def less(item, n): return "circuit_enabled=true circuit_condition=" + js({"first_signal": {"type": "item", "name": item}, "comparator": "<", "constant": n})
-def only_(item): return "use_filters=true filters=" + js([{"index": 1, "name": item, "quality": "normal", "comparator": "="}])
-def put(name, x, y, d=None, attrs="", gate=False):
-    dr.put("raft", name, x, y, d, attrs)
-    if gate: gates.append(f"+w/f_raft_{len(dr.parts['raft']) - 1}.in")
-# the hub covers x -4..3, y -4..3
-for x, chunk, recipe, product in ((-3, "metallic-asteroid-chunk", "metallic-asteroid-crushing", "iron-ore"), (0, "carbonic-asteroid-chunk", "carbonic-asteroid-crushing", "carbon"), (3, "oxide-asteroid-chunk", "oxide-asteroid-crushing", "ice")):
-    put("inserter", x - 1, -5, "S", only_(chunk) + " " + less(product, 120), True); put("inserter", x, -5); put("crusher", x, -7, attrs=f"recipe={recipe}")
-for x in (-3, 0):
-    put("inserter", x - 1, 4, None, less("space-science-pack", 1500), True); put("inserter", x, 4, "S"); put("assembling-machine-2", x, 6, attrs="recipe=space-science-pack")
-put("inserter", 2, 4, None, only_("iron-ore") + " " + less("iron-plate", 100), True); put("inserter", 3, 4, "S"); put("electric-furnace", 3, 6)
-for side, y, chunk, n in ((1, -3, "metallic-asteroid-chunk", 4), (1, 2, "carbonic-asteroid-chunk", 6), (-1, -3, "oxide-asteroid-chunk", 6), (-1, 2, "metallic-asteroid-chunk", 4)):
-    f = "E" if side > 0 else "W"; put("inserter", 4 if side > 0 else -5, y, f, only_(chunk) + " " + less(chunk, n), True); put("asteroid-collector", 6 if side > 0 else -7, y, f, "chunk-filter=" + js([chunk]))
-for x, y in ((-6, -7), (6, -7), (-9, -7), (9, -7), (-6, 6), (6, 6), (-9, 6), (9, 6), (-3, 9), (0, 9), (3, 9), (-6, 9), (6, 9)): put("solar-panel", x, y)
-POST = [(-2, -5), (1, -5), (-5, -5), (4, -5), (4, 0), (-5, -1), (-2, 4), (1, 4), (4, 4), (-5, 4)]
-for x, y in POST: put("medium-electric-pole", x, y)
-n0 = len(dr.parts["raft"]) - len(POST); pole = {p: f"+w/f_raft_{n0 + i}" for i, p in enumerate(POST)}
-where = {f"+w/f_raft_{i}.in": tuple(map(int, l.split(" ")[3].split(","))) for i, l in enumerate(dr.parts["raft"])}
-lines = []; linked = [POST[0]]; rest = POST[1:]
-D2 = lambda a, b: (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
-while rest:
-    a, b = min(((a, b) for a in linked for b in rest), key=lambda q: D2(*q)); assert D2(a, b) <= 81
-    lines += [f"w stock red {pole[a]} {pole[b]}", f"w 0 copper {pole[a]} {pole[b]}"]; linked.append(b); rest.remove(b)
-for g in gates:
-    b = min(POST, key=lambda p: D2(p, where[g])); lines.append(f"w stock red {g.split('.')[0]} {pole[b]}")
-open(os.path.join(OUT, "raft.fkp"), "w").write(dr.text() + "\n".join(lines) + "\n")
-lay = read_layout(os.path.join(OUT, "raft.fkp")); print(bill(lay))
-# floor: every cell that something stands on, holes filled; the collectors' open mouths stay space
 from fk.api import edge_rule
-floor, empty = set(), set()
-for e in lay.entities.values():
-    x, y = lay.xy(e); r = edge_rule(e.name, lay.dir(e) or 0)
-    if r: floor |= {(x + a, y + b) for a, b in r[0]}; empty |= {(x + a, y + b) for a, b in r[1]}
-    else: floor |= {tuple(c) for c in lay.cells(CAT, e)}
-print("in a mouth:", sorted(floor & empty)[:8]); hub_ = rect(-4, -4, 3, 3)
-x0, x1 = min(x for x, _ in floor), max(x for x, _ in floor); y0, y1 = min(y for _, y in floor), max(y for _, y in floor)
-out, todo = set(), [(x0 - 1, y0 - 1)]
-while todo:      # what empty space reaches from outside stays empty; the rest is a hole
-    c = todo.pop()
-    if c in out or c in floor or c in hub_ or not (x0 - 1 <= c[0] <= x1 + 1 and y0 - 1 <= c[1] <= y1 + 1): continue
-    out.add(c); todo += [(c[0] + a, c[1] + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))]
-floor = (rect(x0, y0, x1, y1) - out) - (empty - floor)
-tiles = ",".join(f"{{{x},{y}}}" for x, y in sorted(floor, key=lambda c: max(abs(c[0]), abs(c[1])))); print(len(floor), "floor", x0, y0, x1, y1)
-open(os.path.join(OUT, "raft_floor.lua"), "w").write(f"""-- the raft's floor as foundation ghosts, from the hub outwards: ARGS surface=platform-N
+js_ = lambda i: {"type": "item", "name": i}
+def when(item, op, n): return "circuit_enabled=true circuit_condition=" + js({"first_signal": js_(item), "comparator": op, "constant": n})
+def only_(item): return "use_filters=true filters=" + js([{"index": 1, "name": item, "quality": "normal", "comparator": "="}])
+D2 = lambda a, b: (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
+class Ship:
+    """Things put down by hand, the gated hands among them, and the poles that carry power and the hub's stock."""
+    def __init__(self, pre): self.dr = Draw(pre); self.pre = pre; self.gates = []; self.posts = {}
+    def put(self, name, x, y, d=None, attrs="", gate=False):
+        self.dr.put("a", name, x, y, d, attrs); key = f"+w/{self.pre}a_{len(self.dr.parts['a']) - 1}"
+        if gate: self.gates.append((key, (x, y)))
+        if name == "medium-electric-pole": self.posts[(x, y)] = key
+    def wires(self, before=()):
+        """Every pole to its nearest standing one, copper and red; every gated hand to a pole."""
+        have = dict(before); rest = dict(self.posts); out = []
+        if not have: k = next(iter(rest)); have[k] = rest.pop(k)
+        while rest:
+            a, b = min(((a, b) for a in have for b in rest), key=lambda q: D2(*q)); assert D2(a, b) <= 81, (a, b)
+            out += [f"w stock red {have[a]} {rest[b]}", f"w 0 copper {have[a]} {rest[b]}"]; have[b] = rest.pop(b)
+        for key, at in self.gates: b = min(have, key=lambda p: D2(p, at)); assert D2(b, at) <= 81; out.append(f"w stock red {key} {have[b]}")
+        self.all = have; return "\n".join(out) + "\n"
+h = Ship("f_")      # the hull. The hub covers x -4..3, y -4..3
+for x, chunk, recipe, product, n in ((-3, "metallic-asteroid-chunk", "metallic-asteroid-crushing", "iron-ore", 300), (0, "carbonic-asteroid-chunk", "carbonic-asteroid-crushing", "carbon", 200), (3, "oxide-asteroid-chunk", "oxide-asteroid-crushing", "ice", 200)):
+    h.put("asteroid-collector", x, -11, None, "chunk-filter=" + js([chunk])); h.put("inserter", x, -9, None, only_(chunk) + " " + when(product, "<", n), True)
+    h.put("crusher", x, -7, attrs=f"recipe={recipe}"); h.put("inserter", x, -5)
+for x in (-3, 0):
+    h.put("inserter", x - 1, 4, None, when("space-science-pack", "<", 1500), True); h.put("inserter", x, 4, "S"); h.put("assembling-machine-2", x, 6, attrs="recipe=space-science-pack")
+h.put("inserter", 2, 4, None, only_("iron-ore") + " " + when("iron-plate", "<", 400), True); h.put("inserter", 3, 4, "S"); h.put("electric-furnace", 3, 6)
+for y in (9, 12, 15):
+    for x in (-7, -3, 0, 4): h.put("solar-panel", x, y)
+for p in ((-2, -5), (1, -9), (-5, -8), (1, 4), (-2, 4), (-5, 4), (4, 4), (-5, 10), (2, 10), (-5, 15), (2, 15)): h.put("medium-electric-pole", *p)
+s = Ship("s_")      # the sails
+for y in (-4, 0, 3): s.put("inserter", -5, y, "E")
+s.put("fast-inserter", 4, -1, "W", only_("firearm-magazine")); s.put("fast-inserter", 4, 1, "W", only_("firearm-magazine"))
+def belt(cells_, d):
+    for x, y in cells_: s.put("transport-belt", x, y, d)
+belt([(5, y) for y in range(-1, -9, -1)], "N"); belt([(5, -9)], "W")
+for x, end in ((4, "in"), (-1, "out"), (-2, "in"), (-4, "out")): s.put("underground-belt", x, -9, "W", "ug=" + end)
+belt([(x, -9) for x in range(-5, -12, -1)], "W"); belt([(-12, y) for y in range(-9, 22)], "S")
+belt([(x, 1) for x in range(5, 8)], "E"); belt([(8, y) for y in range(1, 22)], "S")
+for hx, hy, d, gx, gy in ((5, -10, "S", 6, -11), (-5, -10, "S", -5, -11), (-9, -10, "S", -9, -11), (6, -7, "W", 8, -7), (6, -4, "W", 8, -4), (-13, -6, "E", -14, -6), (-13, 1, "E", -14, 1), (-13, 9, "E", -14, 9), (-13, 19, "E", -14, 19), (9, 4, "W", 11, 4), (9, 11, "W", 11, 11), (9, 19, "W", 11, 19)):
+    s.put("inserter", hx, hy, d); s.put("gun-turret", gx, gy)
+for y in (10, 13, 16): s.put("solar-panel", 11, y + 4) if y == 10 else None
+for p in ((6, -9), (6, -1), (-11, -7), (-11, 2), (-11, 10), (-11, 18), (7, 5), (7, 12), (7, 18), (-7, -11)): s.put("medium-electric-pole", *p)
+hull = h.dr.text() + h.wires(); sails = s.dr.text() + s.wires(h.posts)
+open(os.path.join(OUT, "hull.fkp"), "w").write(hull); H = flat(layout_loads(hull))
+def floor_of(lay, had=frozenset()):
+    floor, empty = set(), set()
+    for e in lay.entities.values():
+        x, y = lay.xy(e); r = edge_rule(e.name, lay.dir(e) or 0)
+        if r: floor |= {(x + a, y + b) for a, b in r[0]}; empty |= {(x + a, y + b) for a, b in r[1]}
+        else: floor |= {tuple(c) for c in lay.cells(CAT, e)}
+    if floor & empty: print("  IN A MOUTH", sorted(floor & empty)[:8])
+    hub_ = rect(-4, -4, 3, 3); floor |= hub_; x0, x1 = min(x for x, _ in floor), max(x for x, _ in floor); y0, y1 = min(y for _, y in floor), max(y for _, y in floor); out, todo = set(), [(x0 - 1, y0 - 1)]
+    while todo:      # what empty space reaches from outside stays empty; the rest is a hole
+        c = todo.pop()
+        if c in out or c in floor or c in hub_ or not (x0 - 1 <= c[0] <= x1 + 1 and y0 - 1 <= c[1] <= y1 + 1): continue
+        out.add(c); todo += [(c[0] + a, c[1] + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+    all_ = (rect(x0, y0, x1, y1) - out) - (empty - floor); seen, todo = set(), [(0, 0)]
+    while todo:
+        c = todo.pop()
+        if c in seen or c not in all_ | set(had) | hub_: continue
+        seen.add(c); todo += [(c[0] + a, c[1] + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+    if loose := all_ - seen: print("  LOOSE FLOOR", sorted(loose)[:10])
+    return all_ - hub_ - set(had)
+def write_floor(floor, name):
+    tiles = ",".join(f"{{{x},{y}}}" for x, y in sorted(floor, key=lambda c: max(abs(c[0]), abs(c[1])))); print(name, len(floor), "floor")
+    open(os.path.join(OUT, name + "_floor.lua"), "w").write(f"""-- floor as foundation ghosts, from the hub outwards: ARGS surface=platform-N
 local s, n = game.surfaces[ARGS.kv.surface], 0
 for _, c in ipairs{{{tiles}}} do if s.get_tile(c[1], c[2]).name == "empty-space" then s.create_entity{{name = "tile-ghost", inner_name = "space-platform-foundation", position = {{c[1] + 0.5, c[2] + 0.5}}, force = "player"}} n = n + 1 end end
 rcon.print(n .. " floor ghosts")
 """)
+FH = floor_of(H); write_floor(FH, "hull")
+land = isle.HARD, isle.ROCKS, isle.RESERVED; isle.HARD, isle.ROCKS, isle.RESERVED = set(), set(), set()
+both = flat(layout_loads("fkp 3 draw\ncover w\n" + "\n".join(h.dr.parts["a"] + s.dr.parts["a"]) + "\n"))
+if c_ := invariant_clash(both): print("  CLASH", c_[:10])
+pipes = isle.routed("sails.fk", "p_", both, window=(-11, -8, 7, 26), hands=("inserter",), reserve=False)
+S_ = merge(flat(layout_loads("fkp 3 draw\ncover w\n" + "\n".join(s.dr.parts["a"]) + "\n")), pipes); FS = floor_of(merge(H, S_), FH); write_floor(FS, "sails")
+body = [l for l in open(os.path.join(OUT, "sails.fkp")).read().splitlines()] if 0 else None
+save(pipes, "sails_pipes"); open(os.path.join(OUT, "sails.fkp"), "w").write("fkp 3 draw\ncover w\n" + "\n".join([l for l in h.dr.parts["a"] if "medium-electric-pole" in l] + s.dr.parts["a"]) + "\n" + s.wires(h.posts))
+print("hull:", bill(H)); print("sails:", bill(S_))
+isle.HARD, isle.ROCKS, isle.RESERVED = land
 # ---- raft.plan
 from make_rocket import works, P, A7
 dn = Draw("d_"); dn.put("pad", "cargo-landing-pad", 40, -38, attrs="request_filters=" + js({"sections": [{"index": 1, "filters": [{"index": 1, "name": "space-science-pack", "quality": "normal", "comparator": "=", "count": 1000}]}]}))
 dn.put("whitein", "requester-chest", 33, -30, attrs=asks_attr({"space-science-pack": 100})); dn.put("whitein", "inserter", 32, -30, "E")
-W2 = finish("raft", drop(world("rocket"), rect(-8, 26, -6, 28) & {(-7, 27)}), dn.layout(), {"pad": lambda k: k.startswith("d_pad"), "whitein": lambda k: k.startswith("d_white")}, keep=hubs_ground())
+# a second maker of low density structure beside the copper furnaces' chest: twenty plates a piece need no robot; hub 2's requester brings steel and plastic
+dn.put("lds2", "assembling-machine-2", 23, -31, attrs="recipe=low-density-structure"); dn.put("lds2", "fast-inserter", 25, -31, "E")
+dn.put("lds2", "requester-chest", 20, -31, attrs=asks_attr({"steel-plate": 40, "plastic-bar": 100})); dn.put("lds2", "fast-inserter", 21, -31, "W")
+dn.put("lds2", "inserter", 23, -29, "N", limit_attr("low-density-structure", 200)); dn.put("lds2", "storage-chest", 23, -28)
+W2 = finish("raft", drop(world("rocket"), {(-7, 27), (-7, 17)}), dn.layout(), {"pad": lambda k: k.startswith("d_pad"), "whitein": lambda k: k.startswith("d_white"), "lds2": lambda k: k.startswith("d_lds2")}, keep=hubs_ground())
 plan = ["# Stage 5 (written by make_raft.py): the raft over Nauvis, white packs down to the labs.", "from pack_made",
  "on study repeat 1m when alert no-research do research mining-productivity-1 research-speed-2 worker-robots-speed-2 worker-robots-storage-1 mining-productivity-2",
  "on white repeat 1m when alert no-research and research space-science-pack do research logistic-system space-platform-thruster planet-discovery-vulcanus",
  "[ paste out/raft_poles.fkp @0,0 ghosts", "  paste out/pad.fkp @0,0 ghosts",
- "  decon -7,27,-7,27      # hub 3 has done its work: its requester hands the labs their white packs", "  at +1m", "  paste out/whitein.fkp @0,0 ghosts",
+ "  decon -7,17,-7,17      # hub 2 too: its requester goes to the new maker of low density structure", "  decon -7,27,-7,27      # hub 3 has done its work: its requester hands the labs their white packs", "  at +1m", "  paste out/whitein.fkp @0,0 ghosts", "  paste out/lds2.fkp @0,0 ghosts",
  "  game --file platform.lua create name=raft", "  when used space-platform-starter-pack >= 1", "  at +2m", "  save raft_begun",
- "  game --file out/raft_floor.lua surface=platform-1", "]",
- "[ when used space-platform-starter-pack >= 1"] + works.job("asteroid-collector", 4, {"processing-unit": 20, "electric-engine-unit": 32, "low-density-structure": 60}) + \
- works.job("crusher", 3, {"electric-engine-unit": 30, "low-density-structure": 60}) + works.job("solar-panel", 13, {"electronic-circuit": 90}) + works.job("electric-furnace", 1, {"advanced-circuit": 5, "stone-brick": 10}) + ["  save raft_parts", "]", "end 3000m", ""]
+ "  game --file out/hull_floor.lua surface=platform-1", "  when made space-platform-foundation >= 250", "  at +25m      # floor first: a collector that stands while floor is laid round it can jam", "  paste out/hull.fkp @0,0 ghosts on platform-1", "  game --file ../spine/lua/meter.lua surface=platform-1", "]",
+ "[ when used space-platform-starter-pack >= 1"] + works.job("asteroid-collector", 3, {"processing-unit": 20, "electric-engine-unit": 32, "low-density-structure": 60}) + \
+ works.job("crusher", 3, {"electric-engine-unit": 30, "low-density-structure": 60}) + works.job("solar-panel", 12, {"electronic-circuit": 90}) + works.job("electric-furnace", 1, {"advanced-circuit": 5, "stone-brick": 10}) + ["  save raft_parts", "]", "end 3000m", ""]
 open(os.path.join(HERE, "raft.plan"), "w").write("\n".join(plan))

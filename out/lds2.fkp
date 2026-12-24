@@ -1,0 +1,8 @@
+fkp 3 flat
+cover w
+e +w/d_lds2_0 assembling-machine-2 23,-31 recipe=low-density-structure
+e +w/d_lds2_1 fast-inserter 25,-31 E
+e +w/d_lds2_2 requester-chest 20,-31 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":40},{"index":2,"name":"plastic-bar","quality":"normal","comparator":"=","count":100}]}]}'
+e +w/d_lds2_3 fast-inserter 21,-31 W
+e +w/d_lds2_4 inserter 23,-29 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":200}'
+e +w/d_lds2_5 storage-chest 23,-28
