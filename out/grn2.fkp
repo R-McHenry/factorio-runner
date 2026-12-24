@@ -1,0 +1,161 @@
+fkp 3 grn2
+w 0 copper cu4/4753 grn2/5037
+w 0 copper cu4/4753 grn2/5032
+w 0 copper grn2/5032 grn2/5038
+w 0 copper grn2/5032 grn2/5037
+w 0 copper grn2/5032 grn2/5033
+w 0 copper grn2/5033 grn2/5034
+w 0 copper grn2/5033 grn2/5036
+w 0 copper grn2/5033 grn2/5035
+w 0 copper grn2/5034 grn2/5035
+w 0 copper grn2/5035 grn2/5036
+w 0 copper grn2/5037 grn2/5038
+w 0 copper grn2/5038 grn2/5039
+w 0 copper grn2/5039 grn2/5043
+w 0 copper grn2/5039 grn2/5040
+w 0 copper grn2/5040 grn2/5041
+w 0 copper grn2/5040 grn2/5045
+w 0 copper grn2/5040 grn2/5043
+w 0 copper grn2/5041 grn2/5044
+w 0 copper grn2/5041 grn2/5042
+w 0 copper grn2/5042 grn2/5044
+w 0 copper grn2/5042 grn2/5046
+w 0 copper grn2/5043 grn2/5045
+w 0 copper grn2/5044 grn2/5046
+e cu4/4753 medium-electric-pole 120,-79
+e grn2/4911 roboport 134,-86
+e grn2/4912 requester-chest 118,-103 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e grn2/4913 fast-inserter 119,-103 W
+e grn2/4914 assembling-machine-2 121,-103 recipe=copper-cable
+e grn2/4915 fast-inserter 123,-104 W
+e grn2/4916 fast-inserter 123,-102 W
+e grn2/4917 assembling-machine-2 125,-103 recipe=electronic-circuit
+e grn2/4918 fast-inserter 127,-104 E filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e grn2/4919 requester-chest 128,-104 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e grn2/4920 fast-inserter 127,-102 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e grn2/4921 passive-provider-chest 128,-102
+e grn2/4922 requester-chest 118,-99 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e grn2/4923 fast-inserter 119,-99 W
+e grn2/4924 assembling-machine-2 121,-99 recipe=copper-cable
+e grn2/4925 fast-inserter 123,-100 W
+e grn2/4926 fast-inserter 123,-98 W
+e grn2/4927 assembling-machine-2 125,-99 recipe=electronic-circuit
+e grn2/4928 fast-inserter 127,-100 E filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e grn2/4929 requester-chest 128,-100 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e grn2/4930 fast-inserter 127,-98 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e grn2/4931 passive-provider-chest 128,-98
+e grn2/4932 requester-chest 118,-95 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e grn2/4933 fast-inserter 119,-95 W
+e grn2/4934 assembling-machine-2 121,-95 recipe=copper-cable
+e grn2/4935 fast-inserter 123,-96 W
+e grn2/4936 fast-inserter 123,-94 W
+e grn2/4937 assembling-machine-2 125,-95 recipe=electronic-circuit
+e grn2/4938 fast-inserter 127,-96 E filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e grn2/4939 requester-chest 128,-96 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e grn2/4940 fast-inserter 127,-94 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e grn2/4941 passive-provider-chest 128,-94
+e grn2/4942 requester-chest 118,-91 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e grn2/4943 fast-inserter 119,-91 W
+e grn2/4944 assembling-machine-2 121,-91 recipe=copper-cable
+e grn2/4945 fast-inserter 123,-92 W
+e grn2/4946 fast-inserter 123,-90 W
+e grn2/4947 assembling-machine-2 125,-91 recipe=electronic-circuit
+e grn2/4948 fast-inserter 127,-92 E filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e grn2/4949 requester-chest 128,-92 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e grn2/4950 fast-inserter 127,-90 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e grn2/4951 passive-provider-chest 128,-90
+e grn2/4952 requester-chest 118,-87 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e grn2/4953 fast-inserter 119,-87 W
+e grn2/4954 assembling-machine-2 121,-87 recipe=copper-cable
+e grn2/4955 fast-inserter 123,-88 W
+e grn2/4956 fast-inserter 123,-86 W
+e grn2/4957 assembling-machine-2 125,-87 recipe=electronic-circuit
+e grn2/4958 fast-inserter 127,-88 E filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e grn2/4959 requester-chest 128,-88 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e grn2/4960 fast-inserter 127,-86 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e grn2/4961 passive-provider-chest 128,-86
+e grn2/4962 requester-chest 118,-83 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e grn2/4963 fast-inserter 119,-83 W
+e grn2/4964 assembling-machine-2 121,-83 recipe=copper-cable
+e grn2/4965 fast-inserter 123,-84 W
+e grn2/4966 fast-inserter 123,-82 W
+e grn2/4967 assembling-machine-2 125,-83 recipe=electronic-circuit
+e grn2/4968 fast-inserter 127,-84 E filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e grn2/4969 requester-chest 128,-84 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e grn2/4970 fast-inserter 127,-82 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e grn2/4971 passive-provider-chest 128,-82
+e grn2/4972 requester-chest 150,-103 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e grn2/4973 fast-inserter 149,-103 E
+e grn2/4974 assembling-machine-2 147,-103 recipe=copper-cable
+e grn2/4975 fast-inserter 145,-104 E
+e grn2/4976 fast-inserter 145,-102 E
+e grn2/4977 assembling-machine-2 143,-103 recipe=electronic-circuit
+e grn2/4978 fast-inserter 141,-104 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e grn2/4979 requester-chest 140,-104 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e grn2/4980 fast-inserter 141,-102 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e grn2/4981 passive-provider-chest 140,-102
+e grn2/4982 requester-chest 150,-99 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e grn2/4983 fast-inserter 149,-99 E
+e grn2/4984 assembling-machine-2 147,-99 recipe=copper-cable
+e grn2/4985 fast-inserter 145,-100 E
+e grn2/4986 fast-inserter 145,-98 E
+e grn2/4987 assembling-machine-2 143,-99 recipe=electronic-circuit
+e grn2/4988 fast-inserter 141,-100 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e grn2/4989 requester-chest 140,-100 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e grn2/4990 fast-inserter 141,-98 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e grn2/4991 passive-provider-chest 140,-98
+e grn2/4992 requester-chest 150,-95 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e grn2/4993 fast-inserter 149,-95 E
+e grn2/4994 assembling-machine-2 147,-95 recipe=copper-cable
+e grn2/4995 fast-inserter 145,-96 E
+e grn2/4996 fast-inserter 145,-94 E
+e grn2/4997 assembling-machine-2 143,-95 recipe=electronic-circuit
+e grn2/4998 fast-inserter 141,-96 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e grn2/4999 requester-chest 140,-96 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e grn2/5000 fast-inserter 141,-94 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e grn2/5001 passive-provider-chest 140,-94
+e grn2/5002 requester-chest 150,-91 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e grn2/5003 fast-inserter 149,-91 E
+e grn2/5004 assembling-machine-2 147,-91 recipe=copper-cable
+e grn2/5005 fast-inserter 145,-92 E
+e grn2/5006 fast-inserter 145,-90 E
+e grn2/5007 assembling-machine-2 143,-91 recipe=electronic-circuit
+e grn2/5008 fast-inserter 141,-92 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e grn2/5009 requester-chest 140,-92 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e grn2/5010 fast-inserter 141,-90 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e grn2/5011 passive-provider-chest 140,-90
+e grn2/5012 requester-chest 150,-87 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e grn2/5013 fast-inserter 149,-87 E
+e grn2/5014 assembling-machine-2 147,-87 recipe=copper-cable
+e grn2/5015 fast-inserter 145,-88 E
+e grn2/5016 fast-inserter 145,-86 E
+e grn2/5017 assembling-machine-2 143,-87 recipe=electronic-circuit
+e grn2/5018 fast-inserter 141,-88 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e grn2/5019 requester-chest 140,-88 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e grn2/5020 fast-inserter 141,-86 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e grn2/5021 passive-provider-chest 140,-86
+e grn2/5022 requester-chest 150,-83 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e grn2/5023 fast-inserter 149,-83 E
+e grn2/5024 assembling-machine-2 147,-83 recipe=copper-cable
+e grn2/5025 fast-inserter 145,-84 E
+e grn2/5026 fast-inserter 145,-82 E
+e grn2/5027 assembling-machine-2 143,-83 recipe=electronic-circuit
+e grn2/5028 fast-inserter 141,-84 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e grn2/5029 requester-chest 140,-84 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e grn2/5030 fast-inserter 141,-82 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e grn2/5031 passive-provider-chest 140,-82
+e grn2/5032 medium-electric-pole 124,-85
+e grn2/5033 medium-electric-pole 124,-93
+e grn2/5034 medium-electric-pole 124,-101
+e grn2/5035 medium-electric-pole 122,-101
+e grn2/5036 medium-electric-pole 122,-93
+e grn2/5037 medium-electric-pole 122,-85
+e grn2/5038 medium-electric-pole 129,-85
+e grn2/5039 medium-electric-pole 138,-85
+e grn2/5040 medium-electric-pole 143,-89
+e grn2/5041 medium-electric-pole 143,-97
+e grn2/5042 medium-electric-pole 143,-101
+e grn2/5043 medium-electric-pole 146,-85
+e grn2/5044 medium-electric-pole 146,-97
+e grn2/5045 medium-electric-pole 146,-89
+e grn2/5046 medium-electric-pole 146,-101

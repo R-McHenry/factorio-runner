@@ -1,0 +1,26 @@
+fkp 3 eff
+w 0 copper eff/4908 prod/4891
+w 0 copper eff/4909 prod/4890
+w 0 copper eff/4909 eff/4910
+w 0 copper eff/4910 prod/4887
+e prod/4887 medium-electric-pole 104,-26
+e prod/4890 medium-electric-pole 116,-26
+e prod/4891 medium-electric-pole 125,-21
+e eff/4893 requester-chest 102,-16 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e eff/4894 fast-inserter 103,-16 W filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"}]' use_filters=true
+e eff/4895 assembling-machine-2 105,-16 recipe=efficiency-module
+e eff/4896 fast-inserter 107,-16 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"efficiency-module","type":"item"}}'
+e eff/4897 passive-provider-chest 108,-16
+e eff/4898 requester-chest 112,-16 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e eff/4899 fast-inserter 113,-16 W filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"}]' use_filters=true
+e eff/4900 assembling-machine-2 115,-16 recipe=efficiency-module
+e eff/4901 fast-inserter 117,-16 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"efficiency-module","type":"item"}}'
+e eff/4902 passive-provider-chest 118,-16
+e eff/4903 requester-chest 122,-16 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e eff/4904 fast-inserter 123,-16 W filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"}]' use_filters=true
+e eff/4905 assembling-machine-2 125,-16 recipe=efficiency-module
+e eff/4906 fast-inserter 127,-16 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"efficiency-module","type":"item"}}'
+e eff/4907 passive-provider-chest 128,-16
+e eff/4908 medium-electric-pole 125,-19
+e eff/4909 medium-electric-pole 114,-19
+e eff/4910 medium-electric-pole 106,-19

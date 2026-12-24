@@ -1,0 +1,4 @@
+fkp 3 job_logb
+e j1 inserter 34,-4 W use_filters=true filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","index":2,"name":"flying-robot-frame","quality":"normal"}]'
+e j3 assembling-machine-2 36,-4 recipe=logistic-robot
+e j5 inserter 38,-4 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"logistic-robot","type":"item"}}'

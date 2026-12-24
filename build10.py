@@ -62,3 +62,17 @@ for i, (rc, out, n, r) in enumerate((('rail', 'rail', 1000, dict(stone=100, stee
 W.add(g, 'requester-chest', 122, -24, **reqs(stone=100)); hand(g, 123, -24, 'W'); W.add(g, 'electric-furnace', 125, -24); hand(g, 127, -24, 'W', **limit('stone-brick', 2000)); W.add(g, 'passive-provider-chest', 128, -24)
 W.autopole(g); W.connect(g); trim(g)
 g = 'cuport'; W.add(g, 'roboport', 102, -61); W.autopole(g); W.connect(g); trim(g)      # the copper furnaces' chests lay outside every port's logistic range
+g = 'eff'
+for i in range(3): cell(g, 102 + 10 * i, -16, 'efficiency-module', 'efficiency-module', 150, advanced_circuit=40, electronic_circuit=40)
+W.autopole(g); W.connect(g); trim(g)
+g = 'grn2'      # circuits from robots' plates: a cable machine hands straight to a circuit machine, 60 a minute a pair
+W.add(g, 'roboport', 134, -86)
+for cx, m in ((118, 1), (150, -1)):
+    for k in range(6):
+        y = -103 + 4 * k; X = lambda d: cx + m * d; w, e_ = ('W', 'E') if m == 1 else ('E', 'W')
+        W.add(g, 'requester-chest', X(0), y, **reqs(copper_plate=200)); hand(g, X(1), y, w, 'fast-inserter'); W.add(g, A2, X(3), y, recipe='copper-cable')
+        hand(g, X(5), y - 1, w, 'fast-inserter'); hand(g, X(5), y + 1, w, 'fast-inserter'); W.add(g, A2, X(7), y, recipe='electronic-circuit')
+        hand(g, X(9), y - 1, e_, 'fast-inserter', **filt('iron-plate')); W.add(g, 'requester-chest', X(10), y - 1, **reqs(iron_plate=200)); hand(g, X(9), y + 1, w, 'fast-inserter', **limit('electronic-circuit', 6000)); W.add(g, 'passive-provider-chest', X(10), y + 1)
+W.autopole(g); W.connect(g); trim(g)
+job('job_asm2c', R4, 'S', 'assembling-machine-2', 40); W.flush()
+job('job_fastb', R4, 'W', 'fast-inserter', 80, mach=A2); job('job_logb', R4, 'E', 'logistic-robot', 200, mach=A2); W.flush()
