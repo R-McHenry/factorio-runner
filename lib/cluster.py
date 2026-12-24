@@ -86,6 +86,7 @@ def bridge(g, rounds=6, box=None, kind='medium-electric-pole'):
             if ps is big: continue
             a, b = min(((a, b) for a in big for b in ps), key=lambda ab: math.dist(ab[0][:2], ab[1][:2]))
             r = POLE[kind][1]; cur = a
+            if math.dist(a[:2], b[:2]) > 45: continue      # far: feed() is for that
             while math.dist(cur[:2], b[:2]) > min(r, POLE[b[2]][1]):
                 opt = [(x, y) for x in range(int(cur[0])-9, int(cur[0])+10) for y in range(int(cur[1])-9, int(cur[1])+10) if (x, y) not in C and (x, y) not in W_ and (x, y) not in KEEP and math.dist((x+.5, y+.5), cur[:2]) <= min(r, POLE[cur[2]][1])]
                 n = min(opt, key=lambda c: math.dist((c[0]+.5, c[1]+.5), b[:2])); L.at(kind, *n); cur = (n[0]+.5, n[1]+.5, kind); C.add(n)
@@ -108,19 +109,25 @@ def dark(g):
     import json
     return json.loads(g.lua("""local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{force='player'}) do if e.name~='entity-ghost' and e.prototype.electric_energy_source_prototype and not e.is_connected_to_electric_network() then o[#o+1]={e.name,e.position.x,e.position.y} end end rcon.print(helpers.table_to_json(o))"""))
 def light(g):
-    """poles for everything dark"""
+    """poles for everything dark, a block's worth at a time"""
     D = dark(g)
     if not D: return 'none dark'
+    K = {}
+    for d in D: K.setdefault((int(d[1]-137)//96, int(d[2]+95)//96), []).append(d)
+    P, C = stands(g); r = [_light(g, k, P, C) for k in K.values()]
+    return f'{len(D)} dark in {len(K)} blocks, poles '+' '.join(r)
+def _light(g, D, P, C):
     L = Layout()
     for n, x, y in D: L.ents.append(dict(name=n, position=dict(x=x, y=y), entity_number=len(L.ents)+1))
-    P, C = stands(g); xs=[d[1] for d in D]; ys=[d[2] for d in D]
+    xs=[d[1] for d in D]; ys=[d[2] for d in D]
     near = [p for p in P if min(xs)-40 < p[0] < max(xs)+40 and min(ys)-40 < p[1] < max(ys)+40]
     M = Layout(); num = len(near)
     poles(L, 'medium-electric-pole', off=C | KEEP, standing=near, box=(int(min(xs))-12, int(min(ys))-12, int(max(xs))+12, int(max(ys))+12))
     keep = [e for e in L.ents if 'pole' in e['name']]
     M.ents = keep; M.wires = L.wires
     for e in keep: e['entity_number'] = e['entity_number']
-    return f'{len(D)} dark; ' + M.paste(g)
+    new = [e for e in keep if (e['position']['x'], e['position']['y']) not in {(p[0], p[1]) for p in near}]
+    M.paste(g); return str(len(new))
 ORDER = """automation logistics logistic-science-pack fast-inserter automation-2 logistics-2 engine electric-energy-distribution-1 railway fluid-handling oil-gathering
 automated-rail-transportation advanced-material-processing plastics sulfur-processing advanced-circuit chemical-science-pack
 advanced-oil-processing lubricant electric-engine battery robotics construction-robotics logistic-robotics electric-energy-distribution-2 bulk-inserter inserter-capacity-bonus-1 worker-robots-storage-1 worker-robots-speed-2
@@ -178,3 +185,21 @@ def guard(g):
     n = int(g.lua("local n=0 for _,c in pairs(game.surfaces.nauvis.find_entities_filtered{name='iron-chest',area={{137,-95},{233,-75}}}) do n=n+c.get_inventory(1).get_item_count('coal') end rcon.print(n)"))
     if n < 6000: print(f'!!! STEAM COAL LOW {n}', flush=True)
     return n
+def feed(g):
+    """dead roboports get a line of big poles from the nearest pole of the main net (a port must not wait for poles only it could build)"""
+    import json, math
+    t = json.loads(g.lua("""local s=game.surfaces.nauvis local c={} local P={} for _,p in pairs(s.find_entities_filtered{type='electric-pole',force='player'}) do local k=p.electric_network_id c[k]=(c[k] or 0)+1 P[#P+1]={p.position.x,p.position.y,k,p.name} end local b,bn=0 for k,v in pairs(c) do if v>b then b=v bn=k end end
+ local R={} for _,r in pairs(s.find_entities_filtered{name='roboport',force='player'}) do if r.energy<1e6 then R[#R+1]={r.position.x,r.position.y} end end rcon.print(helpers.table_to_json({P=P,R=R,m=bn}))"""))
+    if not t['R']: return 'no dead port'
+    M = [p for p in t['P'] if p[2] == t['m'] and p[3] == 'big-electric-pole']; P, C = stands(g); L = Layout(); n = 0
+    for r in t['R']:
+        a = min(M, key=lambda p: math.dist(p[:2], r)); cur = a[:2]
+        goal = min(((x, y) for x in range(int(r[0])-6, int(r[0])+6) for y in range(int(r[1])-6, int(r[1])+6) if all((x+i, y+j) not in C and (x+i, y+j) not in L.occ for i in (0, 1) for j in (0, 1)) and abs(x+1-r[0]) < 3.9 and abs(y+1-r[1]) < 3.9), key=lambda q: math.dist(q, cur), default=None)
+        if goal is None: continue
+        g_ = (goal[0]+1, goal[1]+1); k = 0
+        while math.dist(cur, g_) > 29 and k < 9:
+            u = [(g_[i]-cur[i])/math.dist(cur, g_) for i in (0, 1)]; q = (round(cur[0]+u[0]*27), round(cur[1]+u[1]*27))
+            q = min(((x, y) for x in range(q[0]-5, q[0]+5) for y in range(q[1]-5, q[1]+5) if all((x-1+i, y-1+j) not in C and (x-1+i, y-1+j) not in L.occ for i in (0, 1) for j in (0, 1)) and math.dist((x, y), cur) <= 29.5), key=lambda c: math.dist(c, g_))
+            L.add('big-electric-pole', *q, 0, 2, 2); cur = q; k += 1; n += 1
+        L.add('big-electric-pole', *g_, 0, 2, 2); n += 1
+    L.paste(g); run2(g, 1.5); autowire(g); return f"{len(t['R'])} dead ports, {n} big poles"

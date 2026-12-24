@@ -1,6 +1,6 @@
 """City building steps in the real game.  python challenge/step.py yard | ports | block i j | trains | check"""
 from city import *; from g import *
-PARKING = 0      # 1 once the depots are built and every train can reach one
+PARKING = 1      # 1 once the depots are built and every train can reach one
 FAR = [(2, 2), (2, 0), (0, 0)]      # blocks whose far quarter needs a fourth port
 PHASE = [(i, j) for i in range(BOX[0]+1) for j in range(BOX[1]+1)]
 def yard(g, cells=PHASE, segs=None):
@@ -44,7 +44,7 @@ def regroup(g, old, new):
 def settle(g, rounds=3, m=3):
     for i in range(rounds):
         run(g, m); n = ghosts(g)
-        print(f'{n} ghosts still', len(dark(g)), 'dark') if n > 80 else print(bridge(g), '|', light(g), '|', ghosts(g))      # poles are only added once nearly all stands
+        print(f'{n} ghosts still', len(dark(g)), 'dark |', autowire(g), '|', feed(g)) if n > 80 else print(bridge(g), '|', light(g), '|', ghosts(g))      # poles are only added once nearly all stands
 def trains(g, *plan):
     """plan: (stand cell, side, stops, group, filters): a train set on the rails at that block side's platform"""
     from trains import train
