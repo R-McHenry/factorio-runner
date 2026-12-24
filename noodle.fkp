@@ -7,10 +7,18 @@ inst b2 module origin 26,8 rot 1 box 0,-1,6,1
 inst b2/h literal origin 26,8 rot 1
 inst b2/m module origin 26,11 rot 1 box -1,-1,1,1
 inst b2/m/m literal origin 26,11 rot 1
-inst b3 module origin 33,14 rot 2 box 0,-1,6,1
-inst b3/h literal origin 33,14 rot 2
-inst b3/m module origin 30,14 rot 2 box -1,-1,1,1
-inst b3/m/m literal origin 30,14 rot 2
+inst b3 module origin 31,20 rot 2 box 0,-1,6,1
+inst b3/h literal origin 31,20 rot 2
+inst b3/m module origin 28,20 rot 2 box -1,-1,1,1
+inst b3/m/m literal origin 28,20 rot 2
+inst b4 module origin 24,26 rot 0 box 0,-1,6,1
+inst b4/h literal origin 24,26 rot 0
+inst b4/m module origin 27,26 rot 0 box -1,-1,1,1
+inst b4/m/m literal origin 27,26 rot 0
+inst b5 module origin 30,31 rot 2 box 0,-1,6,1
+inst b5/h literal origin 30,31 rot 2
+inst b5/m module origin 27,31 rot 2 box -1,-1,1,1
+inst b5/m/m literal origin 27,31 rot 2
 inst ccoal module origin -34,18 rot 0 box 0,0,0,0
 inst ccoal/m literal origin -34,18 rot 0
 inst cd1 module origin -41,32 rot 0 box -1,-1,0,0
@@ -157,31 +165,32 @@ net red0
 net water
 cover power
 cover stands
-w 0 copper +power/p0 +power/p4
-w 0 copper +power/p0 +power/p7
-w 0 copper +power/p0 +power/p16
-w 0 copper +power/p1 +power/p13
-w 0 copper +power/p2 +power/p5
-w 0 copper +power/p2 +stands/p1
-w 0 copper +power/p3 +power/p14
-w 0 copper +power/p3 +power/p20
-w 0 copper +power/p6 +power/p15
-w 0 copper +power/p6 +power/p23
-w 0 copper +power/p8 +power/p16
-w 0 copper +power/p8 +power/p22
-w 0 copper +power/p9 +power/p17
-w 0 copper +power/p10 +power/p13
-w 0 copper +power/p10 +power/p17
-w 0 copper +power/p11 +power/p18
-w 0 copper +power/p12 +power/p14
-w 0 copper +power/p15 +stands/p4
-w 0 copper +power/p17 +power/p24
-w 0 copper +power/p18 +power/p19
-w 0 copper +power/p19 +stands/p4
-w 0 copper +power/p20 +power/p21
-w 0 copper +power/p20 +power/p24
-w 0 copper +power/p21 +stands/p0
-w 0 copper +power/p22 +power/p23
+w 0 copper +power/p0 +power/p6
+w 0 copper +power/p0 +power/p8
+w 0 copper +power/p0 +power/p19
+w 0 copper +power/p1 +power/p16
+w 0 copper +power/p2 +power/p12
+w 0 copper +power/p2 +power/p14
+w 0 copper +power/p3 +power/p17
+w 0 copper +power/p3 +power/p21
+w 0 copper +power/p4 +stands/p1
+w 0 copper +power/p5 +power/p12
+w 0 copper +power/p5 +power/p18
+w 0 copper +power/p7 +stands/p1
+w 0 copper +power/p9 +power/p18
+w 0 copper +power/p9 +power/p24
+w 0 copper +power/p10 +power/p19
+w 0 copper +power/p10 +power/p23
+w 0 copper +power/p11 +power/p20
+w 0 copper +power/p13 +power/p16
+w 0 copper +power/p13 +power/p20
+w 0 copper +power/p15 +power/p17
+w 0 copper +power/p18 +stands/p4
+w 0 copper +power/p20 +power/p25
+w 0 copper +power/p21 +power/p22
+w 0 copper +power/p21 +power/p25
+w 0 copper +power/p22 +stands/p0
+w 0 copper +power/p23 +power/p24
 w 0 copper +stands/p0 +stands/p2
 w 0 copper +stands/p1 +stands/p3
 w 0 copper +stands/p1 +stands/p4
@@ -193,29 +202,30 @@ w 0 copper +stands/p5 +stands/p6
 w plant/temp red plant/c/feed plant/reactor/m/m
 e +power/p0 medium-electric-pole -4,58 power=0
 e +power/p1 medium-electric-pole -31,23 power=0
-e +power/p2 medium-electric-pole 29,12 power=0
+e +power/p2 medium-electric-pole 26,28 power=0
 e +power/p3 medium-electric-pole -12,1 power=0
-e +power/p4 medium-electric-pole -10,58 power=0
-e +power/p5 medium-electric-pole 26,6 power=0
-e +power/p6 medium-electric-pole 16,28 power=0
-e +power/p7 medium-electric-pole 3,60 power=0
-e +power/p8 medium-electric-pole 0,43 power=0
-e +power/p9 medium-electric-pole -19,28 power=0
-e +power/p10 medium-electric-pole -23,18 power=0
-e +power/p11 medium-electric-pole 33,33 power=0
-e +power/p12 medium-electric-pole -12,-11 power=0
-e +power/p13 medium-electric-pole -31,14 power=0
-e +power/p14 medium-electric-pole -16,-7 power=0
-e +power/p15 medium-electric-pole 18,20 power=0
-e +power/p16 medium-electric-pole -5,50 power=0
-e +power/p17 medium-electric-pole -19,19 power=0
-e +power/p18 medium-electric-pole 25,29 power=0
-e +power/p19 medium-electric-pole 25,20 power=0
-e +power/p20 medium-electric-pole -8,9 power=0
-e +power/p21 medium-electric-pole 0,7 power=0
-e +power/p22 medium-electric-pole 0,34 power=0
-e +power/p23 medium-electric-pole 8,30 power=0
-e +power/p24 medium-electric-pole -16,13 power=0
+e +power/p4 medium-electric-pole 26,6 power=0
+e +power/p5 medium-electric-pole 24,23 power=0
+e +power/p6 medium-electric-pole -10,58 power=0
+e +power/p7 medium-electric-pole 23,15 power=0
+e +power/p8 medium-electric-pole 3,60 power=0
+e +power/p9 medium-electric-pole 15,28 power=0
+e +power/p10 medium-electric-pole 0,43 power=0
+e +power/p11 medium-electric-pole -19,28 power=0
+e +power/p12 medium-electric-pole 27,23 power=0
+e +power/p13 medium-electric-pole -23,18 power=0
+e +power/p14 medium-electric-pole 33,33 power=0
+e +power/p15 medium-electric-pole -12,-11 power=0
+e +power/p16 medium-electric-pole -31,14 power=0
+e +power/p17 medium-electric-pole -16,-7 power=0
+e +power/p18 medium-electric-pole 18,20 power=0
+e +power/p19 medium-electric-pole -5,50 power=0
+e +power/p20 medium-electric-pole -19,19 power=0
+e +power/p21 medium-electric-pole -8,9 power=0
+e +power/p22 medium-electric-pole 0,7 power=0
+e +power/p23 medium-electric-pole 0,34 power=0
+e +power/p24 medium-electric-pole 6,28 power=0
+e +power/p25 medium-electric-pole -16,13 power=0
 e +stands/p0 medium-electric-pole 8,11
 e +stands/p1 medium-electric-pole 21,13
 e +stands/p2 medium-electric-pole 10,14
@@ -232,19 +242,29 @@ e +stands/s4 solar-panel 12,19
 e +stands/s5 solar-panel 16,19
 e b1/h/box passive-provider-chest 30,3
 e b1/h/in inserter 25,3 W
-e b1/h/out inserter 29,3 W
+e b1/h/out inserter 29,3 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
 e b1/h/req requester-chest 24,3
 e b1/m/m/m assembling-machine-1 27,3 recipe=stone-furnace
 e b2/h/box passive-provider-chest 26,14 E
 e b2/h/in inserter 26,9
-e b2/h/out inserter 26,13
+e b2/h/out inserter 26,13 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":90,"first_signal":{"name":"copper-cable","type":"item"}}'
 e b2/h/req requester-chest 26,8 E
 e b2/m/m/m assembling-machine-1 26,11 E recipe=copper-cable
-e b3/h/box passive-provider-chest 27,14 S
-e b3/h/in inserter 32,14 E
-e b3/h/out inserter 28,14 E
-e b3/h/req requester-chest 33,14 S
-e b3/m/m/m assembling-machine-1 30,14 S recipe=electronic-circuit
+e b3/h/box passive-provider-chest 25,20 S
+e b3/h/in inserter 30,20 E
+e b3/h/out inserter 26,20 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e b3/h/req requester-chest 31,20 S
+e b3/m/m/m assembling-machine-1 28,20 S recipe=electronic-circuit
+e b4/h/box passive-provider-chest 30,26
+e b4/h/in inserter 25,26 W
+e b4/h/out inserter 29,26 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e b4/h/req requester-chest 24,26
+e b4/m/m/m assembling-machine-1 27,26 recipe=inserter
+e b5/h/box passive-provider-chest 24,31 S
+e b5/h/in inserter 29,31 E
+e b5/h/out inserter 25,31 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"stone-furnace","type":"item"}}'
+e b5/h/req requester-chest 30,31 S
+e b5/m/m/m assembling-machine-1 27,31 S recipe=transport-belt
 e ccoal/m/m requester-chest -34,18 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
 e cd1/m/m burner-mining-drill -41,32 fuel=coal resource=copper-ore
 e cd2/m/m burner-mining-drill -44,32 fuel=coal resource=copper-ore
@@ -341,64 +361,20 @@ e pump/m/m offshore-pump -33,-33
 e rp_coal/m/m roboport 38,38
 e rp_cu/m/m roboport -27,14
 e rp_iron/m/m roboport -4,48
-e ~cuore|cucoal/b0 transport-belt -34,22 E net=cuore|cucoal
-e ~cuore|cucoal/b1 transport-belt -33,22 E net=cuore|cucoal
-e ~cuore|cucoal/lb0 transport-belt -35,30 net=cuore
-e ~cuore|cucoal/lb1 transport-belt -35,29 net=cuore
-e ~cuore|cucoal/lb2 transport-belt -35,28 net=cuore
-e ~cuore|cucoal/lb3 transport-belt -35,27 net=cuore
-e ~cuore|cucoal/lb4 transport-belt -35,26 net=cuore
-e ~cuore|cucoal/lb5 transport-belt -35,25 net=cuore
-e ~cuore|cucoal/lb6 transport-belt -35,24 net=cuore
-e ~cuore|cucoal/lb7 transport-belt -35,23 net=cuore
-e ~cuore|cucoal/lb8 transport-belt -35,22 E net=cuore
-e ~cuore|cucoal/lb9 transport-belt -42,30 E net=cuore
-e ~cuore|cucoal/lb10 transport-belt -41,30 E net=cuore
-e ~cuore|cucoal/lb11 transport-belt -40,30 E net=cuore
-e ~cuore|cucoal/lb12 transport-belt -39,30 E net=cuore
-e ~cuore|cucoal/lb13 transport-belt -38,30 E net=cuore
-e ~cuore|cucoal/lb14 transport-belt -37,30 E net=cuore
-e ~cuore|cucoal/lb15 transport-belt -36,30 E net=cuore
-e ~cuore|cucoal/lb16 transport-belt -45,30 E net=cuore
-e ~cuore|cucoal/lb17 transport-belt -44,30 E net=cuore
-e ~cuore|cucoal/lb18 transport-belt -43,30 E net=cuore
-e ~cuore|cucoal/ri0 long-handed-inserter -34,20 net=cucoal
-e ~cuore|cucoal/z0 transport-belt -35,31 net=cuore
+e ~cucoal/b0 transport-belt -34,22 E net=|cucoal
+e ~cucoal/b1 transport-belt -33,22 E net=|cucoal
+e ~cucoal/ri0 long-handed-inserter -34,20 net=cucoal
 e ~cuplate/b0 transport-belt -26,27 E net=cuplate
 e ~cuplate/b1 transport-belt -25,27 E net=cuplate
 e ~cuplate/b2 transport-belt -24,27 net=cuplate
 e ~cuplate/b3 transport-belt -24,26 net=cuplate
 e ~cuplate/i0 long-handed-inserter -22,26 W net=cuplate
-e ~feore|fecoal/b0 transport-belt -11,60 net=feore|fecoal
-e ~feore|fecoal/b1 transport-belt -11,59 net=feore|fecoal
-e ~feore|fecoal/b2 transport-belt -11,58 net=feore|fecoal
-e ~feore|fecoal/b3 transport-belt -11,57 E net=feore|fecoal
-e ~feore|fecoal/b4 transport-belt -10,57 E net=feore|fecoal
-e ~feore|fecoal/lb0 transport-belt -5,70 W net=feore
-e ~feore|fecoal/lb1 transport-belt -6,70 W net=feore
-e ~feore|fecoal/lb2 transport-belt -7,70 W net=feore
-e ~feore|fecoal/lb3 transport-belt -8,70 W net=feore
-e ~feore|fecoal/lb4 transport-belt -9,70 W net=feore
-e ~feore|fecoal/lb5 transport-belt -10,70 net=feore
-e ~feore|fecoal/lb6 transport-belt -10,69 W net=feore
-e ~feore|fecoal/lb7 transport-belt -11,69 net=feore
-e ~feore|fecoal/lb8 transport-belt -11,68 net=feore
-e ~feore|fecoal/lb9 transport-belt -11,67 net=feore
-e ~feore|fecoal/lb10 transport-belt -11,66 net=feore
-e ~feore|fecoal/lb11 transport-belt -11,65 E net=feore
-e ~feore|fecoal/lb12 transport-belt -10,65 net=feore
-e ~feore|fecoal/lb13 transport-belt -10,64 W net=feore
-e ~feore|fecoal/lb14 transport-belt -11,64 net=feore
-e ~feore|fecoal/lb15 transport-belt -11,63 net=feore
-e ~feore|fecoal/lb16 transport-belt -11,62 net=feore
-e ~feore|fecoal/lb17 transport-belt -11,61 net=feore
-e ~feore|fecoal/lb18 transport-belt -11,70 net=feore
-e ~feore|fecoal/lb19 transport-belt -14,70 E net=feore
-e ~feore|fecoal/lb20 transport-belt -13,70 E net=feore
-e ~feore|fecoal/lb21 transport-belt -12,70 net=feore
-e ~feore|fecoal/lb22 transport-belt -12,69 E net=feore
-e ~feore|fecoal/ri0 inserter -12,60 W net=fecoal
-e ~feore|fecoal/z0 transport-belt -9,64 W net=feore
+e ~fecoal/b0 transport-belt -11,60 net=|fecoal
+e ~fecoal/b1 transport-belt -11,59 net=|fecoal
+e ~fecoal/b2 transport-belt -11,58 net=|fecoal
+e ~fecoal/b3 transport-belt -11,57 E net=|fecoal
+e ~fecoal/b4 transport-belt -10,57 E net=|fecoal
+e ~fecoal/ri0 inserter -12,60 W net=fecoal
 e ~feplate/b0 transport-belt 1,62 E net=feplate
 e ~feplate/b1 transport-belt 2,62 E net=feplate
 e ~feplate/b2 transport-belt 3,62 E net=feplate

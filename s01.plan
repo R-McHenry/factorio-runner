@@ -12,24 +12,33 @@ on f8 repeat 5m when time >= 6m do carry coal 11 in @-44,32 --name burner-mining
 on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining-drill
 a: paste out/s01a.fkp @0,0 ghosts
 [ at 5m
-  all: paste out/s01.fkp @0,0 ghosts
+  all: paste out/s01b.fkp @0,0 ghosts
 ]
 [ at 1m
   request @24,3 requester-chest stone=40
   request @26,8 requester-chest copper-plate=20
-  request @33,14 requester-chest iron-plate=5 copper-cable=20
+  request @31,20 requester-chest iron-plate=5 copper-cable=20
   when made stone-furnace >= 8
   request @24,3 requester-chest iron-plate=20
   recipe @27,3 assembling-machine-1 iron-gear-wheel
   when made electronic-circuit >= 12
-  request @33,14 requester-chest electronic-circuit=10 iron-gear-wheel=10 transport-belt=4
-  recipe @30,14 assembling-machine-1 lab
+  decon 30,20,30,20
+  recipe @28,20 assembling-machine-1 lab
+  at +10s
+  h1: paste inserter @30,20 E ghosts
+  when built h1
+  request @31,20 requester-chest electronic-circuit=10 iron-gear-wheel=10 transport-belt=4
   when made lab >= 1
-  request @33,14 requester-chest copper-plate=5 iron-gear-wheel=5
-  recipe @30,14 assembling-machine-1 automation-science-pack
+  decon 30,20,30,20
+  recipe @28,20 assembling-machine-1 automation-science-pack
+  at +10s
+  h2: paste inserter @30,20 E ghosts
+  when built h2
+  request @31,20 requester-chest copper-plate=5 iron-gear-wheel=5
   when made automation-science-pack >= 3
   research automation electric-mining-drill
   when research automation
   save s01
+  stop
 ]
-end 30m
+end 24m

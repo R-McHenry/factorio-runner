@@ -11,9 +11,9 @@ net water: pump.out -> plant.water
 rp_iron = Port @(-4, 48)
 rp_cu = Port @(-27, 14)
 rp_coal = Port @(38, 38)
-b1 = Bench<recipe=stone-furnace> @(24, 3)
-b2 = Bench<recipe=copper-cable> @(26, 8, rot 1)
-b3 = Bench<recipe=electronic-circuit> @(33, 14, rot 2)
+b1 = Bench<recipe=stone-furnace, sig=iron-gear-wheel, limit=120> @(24, 3)
+b2 = Bench<recipe=copper-cable, sig=copper-cable, limit=90> @(26, 8, rot 1)
+b3 = Bench<recipe=electronic-circuit, sig=electronic-circuit, limit=100> @(31, 20, rot 2)
 lab1in = Requester<item=automation-science-pack, count=10> @(17, 27)
 lab1 = Lab @(20, 27)
 net red0: lab1in.take rate=0.2/s -> lab1.feed
@@ -46,3 +46,7 @@ cuout = Provider @(-20, 26)
 net cuore: cd1.out, cd2.out, cd3.out -> cs[0].ore_in
 net cucoal: ccoal.take rate=0.8/s -> cs[0].fuel_in
 net cuplate: cs[-1].p_out -> cuout.fill
+
+# --- day 2: two more benches, beside the lab
+b4 = Bench<recipe=inserter, sig=assembling-machine-1, limit=60> @(24, 26)
+b5 = Bench<recipe=transport-belt, sig=stone-furnace, limit=60> @(30, 31, rot 2)

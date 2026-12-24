@@ -2,7 +2,9 @@
 import Assembler, Furnace, BurnerDrill, Drill, Lab from "machines.fk"
 module Port box (-2, -2) (1, 1) { m = Literal<file="ents/roboport.ent"> @(0, 0) }
 # a bench fed by robots: chest, hand, machine, hand, chest. The plan writes what it asks for and makes.
-module Bench<recipe> box (0, -1) (6, 1) {
+module Bench<recipe, sig, limit> box (0, -1) (6, 1) {
   h = Literal<file="ents/bench.ent"> @(0, 0)
+  set out: connect_to_logistic_network = true
+  set out: logistic_condition = {first_signal: {type: item, name: $sig}, comparator: "<", constant: $limit}
   m = Assembler<entity=assembling-machine-1, recipe=$recipe> @(3, 0)
 }

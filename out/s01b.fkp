@@ -1,0 +1,162 @@
+fkp 3 noodle
+inst b1 module origin 24,3 rot 0 box 0,-1,6,1
+inst b1/h literal origin 24,3 rot 0
+inst b1/m module origin 27,3 rot 0 box -1,-1,1,1
+inst b1/m/m literal origin 27,3 rot 0
+inst b2 module origin 26,8 rot 1 box 0,-1,6,1
+inst b2/h literal origin 26,8 rot 1
+inst b2/m module origin 26,11 rot 1 box -1,-1,1,1
+inst b2/m/m literal origin 26,11 rot 1
+inst b3 module origin 31,20 rot 2 box 0,-1,6,1
+inst b3/h literal origin 31,20 rot 2
+inst b3/m module origin 28,20 rot 2 box -1,-1,1,1
+inst b3/m/m literal origin 28,20 rot 2
+inst ccoal module origin -34,18 rot 0 box 0,0,0,0
+inst ccoal/m literal origin -34,18 rot 0
+inst cd1 module origin -41,32 rot 0 box -1,-1,0,0
+inst cd1/m literal origin -41,32 rot 0
+inst cd2 module origin -44,32 rot 0 box -1,-1,0,0
+inst cd2/m literal origin -44,32 rot 0
+inst cd3 module origin -43,28 rot 2 box -1,-1,0,0
+inst cd3/m literal origin -43,28 rot 2
+inst coal0 module origin 44,48 rot 0 box 0,0,0,0
+inst coal0/m literal origin 44,48 rot 0
+inst cs stack origin -31,25 rot 0
+inst cs/0 module origin -31,25 rot 0 box -1,-3,0,2
+inst cs/0/c literal origin -31,25 rot 0
+inst cs/0/m module origin -31,25 rot 0 box -1,-1,0,0
+inst cs/0/m/m literal origin -31,25 rot 0
+inst cs/1 module origin -29,25 rot 0 box -1,-3,0,2
+inst cs/1/c literal origin -29,25 rot 0
+inst cs/1/m module origin -29,25 rot 0 box -1,-1,0,0
+inst cs/1/m/m literal origin -29,25 rot 0
+inst cs/2 module origin -27,25 rot 0 box -1,-3,0,2
+inst cs/2/c literal origin -27,25 rot 0
+inst cs/2/m module origin -27,25 rot 0 box -1,-1,0,0
+inst cs/2/m/m literal origin -27,25 rot 0
+inst cuout module origin -20,26 rot 0 box 0,0,0,0
+inst cuout/m literal origin -20,26 rot 0
+inst fcoal module origin -13,60 rot 0 box 0,0,0,0
+inst fcoal/m literal origin -13,60 rot 0
+inst fd1 module origin -13,72 rot 0 box -1,-1,0,0
+inst fd1/m literal origin -13,72 rot 0
+inst fd2 module origin -10,72 rot 0 box -1,-1,0,0
+inst fd2/m literal origin -10,72 rot 0
+inst fd3 module origin -7,72 rot 0 box -1,-1,0,0
+inst fd3/m literal origin -7,72 rot 0
+inst fd4 module origin -9,68 rot 2 box -1,-1,0,0
+inst fd4/m literal origin -9,68 rot 2
+inst fd5 module origin -6,68 rot 2 box -1,-1,0,0
+inst fd5/m literal origin -6,68 rot 2
+inst feout module origin 6,62 rot 0 box 0,0,0,0
+inst feout/m literal origin 6,62 rot 0
+inst fs stack origin -8,60 rot 0
+inst fs/0 module origin -8,60 rot 0 box -1,-3,0,2
+inst fs/0/c literal origin -8,60 rot 0
+inst fs/0/m module origin -8,60 rot 0 box -1,-1,0,0
+inst fs/0/m/m literal origin -8,60 rot 0
+inst fs/1 module origin -6,60 rot 0 box -1,-3,0,2
+inst fs/1/c literal origin -6,60 rot 0
+inst fs/1/m module origin -6,60 rot 0 box -1,-1,0,0
+inst fs/1/m/m literal origin -6,60 rot 0
+inst fs/2 module origin -4,60 rot 0 box -1,-3,0,2
+inst fs/2/c literal origin -4,60 rot 0
+inst fs/2/m module origin -4,60 rot 0 box -1,-1,0,0
+inst fs/2/m/m literal origin -4,60 rot 0
+inst fs/3 module origin -2,60 rot 0 box -1,-3,0,2
+inst fs/3/c literal origin -2,60 rot 0
+inst fs/3/m module origin -2,60 rot 0 box -1,-1,0,0
+inst fs/3/m/m literal origin -2,60 rot 0
+inst fs/4 module origin 0,60 rot 0 box -1,-3,0,2
+inst fs/4/c literal origin 0,60 rot 0
+inst fs/4/m module origin 0,60 rot 0 box -1,-1,0,0
+inst fs/4/m/m literal origin 0,60 rot 0
+inst kd1 module origin 43,46 rot 2 box -1,-1,0,0
+inst kd1/m literal origin 43,46 rot 2
+inst kd2 module origin 45,50 rot 0 box -1,-1,0,0
+inst kd2/m literal origin 45,50 rot 0
+inst lab1 module origin 20,27 rot 0 box -1,-1,1,1
+inst lab1/m literal origin 20,27 rot 0
+inst lab1in module origin 17,27 rot 0 box 0,0,0,0
+inst lab1in/m literal origin 17,27 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst rp_coal module origin 38,38 rot 0 box -2,-2,1,1
+inst rp_coal/m literal origin 38,38 rot 0
+inst rp_cu module origin -27,14 rot 0 box -2,-2,1,1
+inst rp_cu/m literal origin -27,14 rot 0
+inst rp_iron module origin -4,48 rot 0 box -2,-2,1,1
+inst rp_iron/m literal origin -4,48 rot 0
+net cs/0/fuel
+net cs/0/ore
+net cs/0/p
+net cs/1/fuel
+net cs/1/ore
+net cs/1/p
+net cs/2/fuel
+net cs/2/ore
+net cs/2/p
+net cs/mate0.0
+net cs/mate0.1
+net cs/mate1.0
+net cs/mate1.1
+net cs/mate2.0
+net cs/mate2.1
+net cucoal
+net cuore
+net cuplate
+net fecoal
+net feore
+net feplate
+net fs/0/fuel
+net fs/0/ore
+net fs/0/p
+net fs/1/fuel
+net fs/1/ore
+net fs/1/p
+net fs/2/fuel
+net fs/2/ore
+net fs/2/p
+net fs/3/fuel
+net fs/3/ore
+net fs/3/p
+net fs/4/fuel
+net fs/4/ore
+net fs/4/p
+net fs/mate0.0
+net fs/mate0.1
+net fs/mate0.2
+net fs/mate0.3
+net fs/mate1.0
+net fs/mate1.1
+net fs/mate1.2
+net fs/mate1.3
+net fs/mate2.0
+net fs/mate2.1
+net fs/mate2.2
+net fs/mate2.3
+net plant/steam_e
+net plant/steam_w
+net red0
+net water
+cover power
+cover stands
+e rp_coal/m/m roboport 38,38
+e rp_cu/m/m roboport -27,14
+e rp_iron/m/m roboport -4,48
