@@ -76,7 +76,7 @@ def bridge(g, rounds=6, box=None, kind='medium-electric-pole'):
     import json, math
     for _ in range(rounds):
         autowire(g)
-        t = json.loads(g.lua("local o={} for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{type='electric-pole',force='player'}) do o[#o+1]={p.position.x,p.position.y,p.name,p.electric_network_id} end rcon.print(helpers.table_to_json(o))"))
+        t = json.loads(g.lua("local o={} for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{type='electric-pole',force='player',to_be_deconstructed=false}) do o[#o+1]={p.position.x,p.position.y,p.name,p.electric_network_id} end rcon.print(helpers.table_to_json(o))"))
         nets = {}
         for p in t: nets.setdefault(p[3], []).append(p)
         if len(nets) <= 1: return 'one net'

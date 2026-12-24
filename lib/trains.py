@@ -3,6 +3,8 @@ from bp import *; from grid import *
 W_ITEM=[{'type':'full'}]
 def rec(st, kind, wait): return dict(station=st, wait_conditions=wait)
 FULL=[dict(type='full',compare_type='and')]; EMPTY=[dict(type='empty',compare_type='and')]
+def full(item, n=400, sec=120):      # full, or two minutes gone and something aboard
+    return FULL+[dict(type='time',compare_type='or',ticks=sec*60),dict(type='item_count',compare_type='and',condition=dict(first_signal=dict(name=item,type='item'),comparator='>=',constant=n))]
 def loaded(item, n): return [dict(type='item_count',compare_type='and',condition=dict(first_signal=dict(name=item,type='item'),comparator='>=',constant=n))]
 FUEL=dict(name='Fuel',conditions=[dict(type='fuel_item_count_any',compare_type='and',condition=dict(first_signal=dict(name='coal'),constant=30,comparator='<'))],targets=[dict(station='Fuel',wait_conditions=[dict(type='fuel_full',compare_type='and')])],inside_interrupt=False)
 def train(g_seg, side, stops, group, filters=None, coal=100):

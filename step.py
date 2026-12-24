@@ -31,12 +31,15 @@ def restop(g, *cells):
         for e in b.L.ents:
             if 'chest' in e['name'] or e['name'] == 'train-stop': M.ents.append(e); num[e['entity_number']] = len(M.ents); e['entity_number'] = len(M.ents)
         M.wires = [[num[p], q, num[r], t] for p, q, r, t in b.L.wires]; print(c, M.paste(g))
+def reline(g):
+    """every line's schedule written afresh from line()"""
+    for n in sorted(set(filter(None, g.lua("for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do rcon.print(t.group or '') end").split('\n')))): print(n, regroup(g, n, n))
 def regroup(g, old, new):
     """the trains of one line put on another line's schedule"""
     import json
     rec = [dict(station=s, wait_conditions=w) for s, w in line(new)]
     from trains import FUEL
-    return g.lua(f"""local n=0 for _,t in pairs(game.train_manager.get_trains{{surface='nauvis'}}) do if t.group=='{old}' then local s=t.get_schedule() s.group='{new}' if #(s.get_records() or {{}})==0 or n==0 then s.set_records(helpers.json_to_table([==[{json.dumps(rec)}]==])) if #(s.get_interrupts() or {{}})==0 then s.set_interrupts(helpers.json_to_table([==[{json.dumps([FUEL])}]==])) end end t.manual_mode=false n=n+1 end end rcon.print('regrouped '..n)""").strip()
+    return g.lua(f"""local n=0 for _,t in pairs(game.train_manager.get_trains{{surface='nauvis'}}) do if t.group=='{old}' then local s=t.get_schedule() s.group='{new}' if #(s.get_records() or {{}})==0 or n==0 then s.set_records(helpers.json_to_table([==[{json.dumps(rec)}]==])) if #(s.get_interrupts() or {{}})==0 then s.set_interrupts(helpers.json_to_table([==[{json.dumps([FUEL])}]==])) end end n=n+1 end end for _,t in pairs(game.train_manager.get_trains{{surface='nauvis'}}) do if t.group=='{new}' then t.manual_mode=true t.manual_mode=false end end rcon.print('regrouped '..n)""").strip()
 def settle(g, rounds=3, m=3):
     for i in range(rounds): run(g, m); print(bridge(g), '|', light(g), '|', ghosts(g))
 def trains(g, *plan):
@@ -46,10 +49,10 @@ def trains(g, *plan):
         k, a, b, sd = block(*c)[side]; L, xt = train(Seg(k, a, b), sd, stops, group, *f); print(group, L.paste(g, **xt))
 def line(it):
     """there and back: L it, U it; two things 'a+b': front wagon a, rear wagon b, each loaded where it is made"""
-    from trains import FULL, EMPTY, loaded
-    if it == 'iron store': return [('L iron-plate', FULL), ('U iron-plate+copper-plate', EMPTY)]
+    from trains import full, EMPTY, loaded
+    if it == 'iron store': return [('L iron-plate', full('iron-plate')), ('U iron-plate+copper-plate', EMPTY)]
     p = it.split('+')
-    if len(p) == 1 or ('L '+it) in ONE: return [('L '+it, FULL), ('U '+it, EMPTY)]
+    if len(p) == 1 or ('L '+it) in ONE: return [('L '+it, full(p[0])), ('U '+it, EMPTY)]
     return [('L '+p[0], loaded(p[0], some(p[0]))), ('L '+p[1], loaded(p[1], some(p[1]))), ('U '+it, EMPTY)]
 ONE = {'L automation-science-pack+logistic-science-pack'}; MIX = {}
 def some(it): return MIX.get(it, 38*STACK.get(it, 100))
@@ -68,6 +71,7 @@ if __name__ == '__main__':
     elif c == 'ports': ports(g)
     elif c == 'block': n = list(map(int, a)); blocks(g, *zip(n[::2], n[1::2])); settle(g, 2)
     elif c == 'restop': n = list(map(int, a)); restop(g, *zip(n[::2], n[1::2]))
+    elif c == 'reline': reline(g)
     elif c == 'regroup': print(regroup(g, *a))
     elif c == 'settle': settle(g, int(a[0]), float(a[1]))
     elif c == "tstat": drive(g); print(unjam(g)); print(tstat(g))
