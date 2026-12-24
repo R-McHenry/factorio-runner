@@ -10,7 +10,7 @@ on way repeat 1m when time < 400h do game --file lua/where.lua
   game --file lua/ask.lua hub=wren chemical-science-pack=300:200 productivity-module=20:10 asteroid-collector=1:1 gun-turret=2:2
 ]
 on wrens repeat 1m when time < 400h do game --file lua/shuttle.lua name=wren a=nauvis b=fulgora full=2500 low=1300 unless=chemical-science-pack carbon=60 ice=100
-on hopw repeat 1m when time < 400h do game --file lua/hop.lua name=wren from=nauvis to=vulcanus chemical-science-pack=200 firearm-magazine=2200 carbon=60 ice=80 open=1
+on hopw repeat 1m when time < 400h do game --file lua/hop.lua name=wren from=nauvis to=vulcanus chemical-science-pack=200 firearm-magazine=2000 carbon=60 ice=80 open=1
 on hopr repeat 1m when time < 400h do game --file lua/hop.lua name=robin from=nauvis to=vulcanus carbon=700 firearm-magazine=2100 ice=80
 on backr repeat 1m when time < 400h do game --file lua/away.lua name=robin from=vulcanus to=nauvis low=1000
 on backw repeat 1m when time < 400h do game --file lua/away.lua name=wren from=vulcanus to=nauvis low=1000

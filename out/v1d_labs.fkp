@@ -10,6 +10,7 @@ w 0 copper P_139_36 P_143_36
 w 0 copper P_143_36 P_147_36
 w 0 copper P_151_41 P_155_41
 w 0 copper P_102_-36 P_107_-36
+w 0 copper P_147_53 P_151_50
 w 0 copper P_151_45 P_151_50
 w 0 copper P_131_28 P_132_33
 w 0 copper P_154_36 P_155_41
@@ -160,3 +161,4 @@ e k123 lab 143,38
 e k124 inserter 142,36
 e k125 requester-chest 142,35 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":4,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":5,"name":"metallurgic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":6,"name":"utility-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":7,"name":"production-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":8,"name":"electromagnetic-science-pack","quality":"normal"}],"index":1}]}'
 e P_143_36 medium-electric-pole 143,36
+e P_147_53 medium-electric-pole 147,53
