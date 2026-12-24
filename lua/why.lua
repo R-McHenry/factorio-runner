@@ -1,0 +1,2 @@
+for _,p in pairs(game.forces.player.platforms) do local n for k,v in pairs(defines.space_platform_state) do if v==p.state then n=k end end rcon.print(p.name..' '..n..' '..serpent.line(p.schedule)..' paused '..tostring(p.paused)) end
+for _,s in pairs{'platform-1'} do for _,t in pairs(game.surfaces[s].find_entities_filtered{type='thruster'}) do local o={} for k,v in pairs(defines.entity_status) do if v==t.status then o[1]=k end end rcon.print(tostring(o[1])..' '..serpent.line(t.get_fluid(1))..serpent.line(t.get_fluid(2))) end end

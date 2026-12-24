@@ -1,0 +1,2 @@
+-- free 1x1 rows of N tiles inside a roboport's supply area near X,Y: ARGS surface= x= y= n=
+local k=ARGS.kv local s=game.surfaces[k.surface] local n=tonumber(k.n) for dy=-20,20 do for dx=-20,20 do local x,y=k.x+dx,k.y+dy local ok=s.find_logistic_network_by_position({x,y},'player')~=nil and s.find_logistic_network_by_position({x+n,y},'player')~=nil if ok then for i=0,n-1 do if not s.can_place_entity{name='steel-chest',position={x+i+.5,y+.5},force='player'} then ok=false break end end end if ok then rcon.print(x..','..y) return end end end rcon.print('none')

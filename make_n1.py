@@ -58,4 +58,5 @@ if __name__ == "__main__":
     C = Lay("n3_concrete"); C.add(A2, -44, -27, "E", recipe="concrete"); C.ins(-45, -25, "S"); C.add(REQ, -45, -24, **reqs(iron_ore=10, stone_brick=40)); C.ins(-43, -25, "N", **limit("concrete", 1000)); C.add(PASS, -43, -24); C.pole((-46, -27)); C.write()
     K = Lay("n4_bricks"); rows(K, [(-12, 56, EF, "stone-brick", {"stone": 100}, 1000), (-16, 56, EF, "stone-brick", {"stone": 100}, 1000)]); K.write()
     T = Lay("n2b_silo"); T.add("rocket-silo", 10, 15, recipe="rocket-part", use_transitional_requests="true"); T.ins(7, 20, "S"); T.add(REQ, 7, 21, **reqs(low_density_structure=60, processing_unit=60, rocket_fuel=60)); T.pole((8, 27), (5, 21), (5, 13)); T.write()
+    U = Lay("n5_store"); [U.add(REQ, 33 + i, 16, **reqs(**{k: n})) for i, (k, n) in enumerate([("iron_ore", 2000), ("carbon", 1000), ("space_science_pack", 4000), ("electronic_circuit", 1000)])]; U.write()  # what the ships let down goes on into these chests, so the pad has room
     lib.POLES.clear(); lib.POLES.update(keep); json.dump(keep, open(lib.REG, "w"))
