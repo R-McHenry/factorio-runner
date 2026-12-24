@@ -1,0 +1,30 @@
+fkp 3 taps
+e taps/1 fast-inserter -27,33 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e taps/2 passive-provider-chest -27,32
+e taps/3 fast-inserter -26,33 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e taps/4 passive-provider-chest -26,32
+e taps/5 fast-inserter -25,33 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e taps/6 passive-provider-chest -25,32
+e taps/7 fast-inserter -23,33 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e taps/8 passive-provider-chest -23,32
+e taps/9 fast-inserter -22,33 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e taps/10 passive-provider-chest -22,32
+e taps/11 fast-inserter -21,33 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e taps/12 passive-provider-chest -21,32
+e taps/13 fast-inserter -12,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e taps/14 passive-provider-chest -12,42
+e taps/15 fast-inserter -11,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e taps/16 passive-provider-chest -11,42
+e taps/17 fast-inserter -10,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e taps/18 passive-provider-chest -10,42
+e taps/19 fast-inserter -8,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e taps/20 passive-provider-chest -8,42
+e taps/21 fast-inserter -7,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e taps/22 passive-provider-chest -7,42
+e taps/23 fast-inserter -6,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e taps/24 passive-provider-chest -6,42
+e taps/25 medium-electric-pole -9,41
+e taps/26 medium-electric-pole -10,37
+e taps/27 medium-electric-pole -10,32
+w 0 copper taps/26 taps/27
+w 0 copper taps/25 taps/26

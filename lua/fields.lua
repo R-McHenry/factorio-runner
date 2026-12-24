@@ -1,0 +1,3 @@
+-- reads only: ore fields on Nauvis in generated ground: ARGS ore=NAME
+local s=game.surfaces.nauvis local g={} for _,e in pairs(s.find_entities_filtered{name=ARGS.kv.ore}) do local k=math.floor(e.position.x/64)..","..math.floor(e.position.y/64) local t=g[k] or {0,0,1e9,1e9,-1e9,-1e9} g[k]=t t[1]=t[1]+1 t[2]=t[2]+e.amount local x,y=e.position.x,e.position.y t[3]=math.min(t[3],x) t[4]=math.min(t[4],y) t[5]=math.max(t[5],x) t[6]=math.max(t[6],y) end
+local o={} for k,t in pairs(g) do o[#o+1]=string.format("%s cells %d amount %dk box %.0f,%.0f..%.0f,%.0f",k,t[1],t[2]/1000,t[3],t[4],t[5],t[6]) end table.sort(o) rcon.print(table.concat(o,"\n"))

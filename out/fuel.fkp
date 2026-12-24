@@ -1,0 +1,56 @@
+fkp 3 fuel
+e fuel/1 pipe 34,-34
+e fuel/2 pipe 34,-35
+e fuel/3 pipe 35,-35
+e fuel/4 pipe 36,-35
+e fuel/5 pipe 37,-35
+e fuel/6 pipe 38,-35
+e fuel/7 pipe 39,-35
+e fuel/8 pipe 40,-35
+e fuel/9 pipe 41,-35
+e fuel/10 pipe 42,-35
+e fuel/11 pipe 43,-35
+e fuel/12 pipe 44,-35
+e fuel/13 pipe 45,-35
+e fuel/14 pipe 46,-35
+e fuel/15 pipe 47,-35
+e fuel/16 pipe 48,-35
+e fuel/17 pipe 49,-35
+e fuel/18 pipe 50,-35
+e fuel/19 pipe 51,-35
+e fuel/20 pipe 52,-35
+e fuel/21 pipe 53,-35
+e fuel/22 chemical-plant 36,-37 S recipe=solid-fuel-from-light-oil
+e fuel/23 chemical-plant 44,-37 S recipe=solid-fuel-from-light-oil
+e fuel/24 chemical-plant 52,-37 S recipe=solid-fuel-from-light-oil
+e fuel/25 assembling-machine-2 40,-37 S recipe=rocket-fuel
+e fuel/26 inserter 40,-39 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e fuel/27 passive-provider-chest 40,-40
+e fuel/28 assembling-machine-2 48,-37 S recipe=rocket-fuel
+e fuel/29 inserter 48,-39 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e fuel/30 passive-provider-chest 48,-40
+e fuel/31 inserter 38,-37 W
+e fuel/32 medium-electric-pole 38,-39
+e fuel/33 inserter 42,-37 E
+e fuel/34 medium-electric-pole 42,-39
+e fuel/35 inserter 46,-37 W
+e fuel/36 medium-electric-pole 46,-39
+e fuel/37 inserter 50,-37 E
+e fuel/38 medium-electric-pole 50,-39
+e fuel/39 pipe 30,-25
+e fuel/40 pipe 31,-25
+e fuel/41 pipe 31,-24
+e fuel/42 pipe 31,-23
+e fuel/43 chemical-plant 32,-21 N recipe=solid-fuel-from-petroleum-gas
+e fuel/44 inserter 32,-19 N
+e fuel/45 passive-provider-chest 32,-18
+e fuel/46 medium-electric-pole 30,-19
+e fuel/47 medium-electric-pole 36,-33
+e fuel/48 medium-electric-pole 26,-19
+e fuel/49 medium-electric-pole 35,-28
+w 0 copper fuel/46 fuel/48
+w 0 copper fuel/47 fuel/49
+w 0 copper fuel/32 fuel/47
+w 0 copper fuel/34 fuel/32
+w 0 copper fuel/36 fuel/34
+w 0 copper fuel/38 fuel/36

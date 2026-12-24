@@ -1,0 +1,3 @@
+fkp 3 crack
+e crack/1 chemical-plant 17,-29 N recipe=light-oil-cracking connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":200,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e crack/2 chemical-plant 21,-29 N recipe=light-oil-cracking connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":200,"first_signal":{"name":"rocket-fuel","type":"item"}}'

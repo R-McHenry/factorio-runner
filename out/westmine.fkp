@@ -1,0 +1,70 @@
+fkp 3 westmine
+e westmine/1 electric-mining-drill -412,208 S
+e westmine/2 electric-furnace -412,211
+e westmine/3 inserter -412,213 N
+e westmine/4 electric-mining-drill -412,220 N
+e westmine/5 electric-furnace -412,217
+e westmine/6 inserter -412,215 S
+e westmine/7 electric-mining-drill -409,208 S
+e westmine/8 electric-furnace -409,211
+e westmine/9 inserter -409,213 N
+e westmine/10 electric-mining-drill -409,220 N
+e westmine/11 electric-furnace -409,217
+e westmine/12 inserter -409,215 S
+e westmine/13 medium-electric-pole -407,210
+e westmine/14 medium-electric-pole -407,218
+e westmine/15 electric-mining-drill -405,208 S
+e westmine/16 electric-furnace -405,211
+e westmine/17 inserter -405,213 N
+e westmine/18 electric-mining-drill -405,220 N
+e westmine/19 electric-furnace -405,217
+e westmine/20 inserter -405,215 S
+e westmine/21 electric-mining-drill -402,208 S
+e westmine/22 electric-furnace -402,211
+e westmine/23 inserter -402,213 N
+e westmine/24 electric-mining-drill -402,220 N
+e westmine/25 electric-furnace -402,217
+e westmine/26 inserter -402,215 S
+e westmine/27 medium-electric-pole -400,210
+e westmine/28 medium-electric-pole -400,218
+e westmine/29 electric-mining-drill -398,208 S
+e westmine/30 electric-furnace -398,211
+e westmine/31 inserter -398,213 N
+e westmine/32 electric-mining-drill -398,220 N
+e westmine/33 electric-furnace -398,217
+e westmine/34 inserter -398,215 S
+e westmine/35 electric-mining-drill -395,208 S
+e westmine/36 electric-furnace -395,211
+e westmine/37 inserter -395,213 N
+e westmine/38 electric-mining-drill -395,220 N
+e westmine/39 electric-furnace -395,217
+e westmine/40 inserter -395,215 S
+e westmine/41 medium-electric-pole -393,210
+e westmine/42 medium-electric-pole -393,218
+e westmine/43 electric-mining-drill -391,208 S
+e westmine/44 electric-furnace -391,211
+e westmine/45 inserter -391,213 N
+e westmine/46 electric-mining-drill -391,220 N
+e westmine/47 electric-furnace -391,217
+e westmine/48 inserter -391,215 S
+e westmine/49 electric-mining-drill -388,208 S
+e westmine/50 electric-furnace -388,211
+e westmine/51 inserter -388,213 N
+e westmine/52 electric-mining-drill -388,220 N
+e westmine/53 electric-furnace -388,217
+e westmine/54 inserter -388,215 S
+e westmine/55 medium-electric-pole -386,210
+e westmine/56 medium-electric-pole -386,218
+e westmine/57 medium-electric-pole -414,210
+e westmine/58 medium-electric-pole -414,218
+e westmine/59 big-electric-pole -381,218
+w 0 copper westmine/56 westmine/59
+w 0 copper westmine/42 westmine/56
+w 0 copper westmine/28 westmine/42
+w 0 copper westmine/14 westmine/28
+w 0 copper westmine/58 westmine/14
+w 0 copper westmine/13 westmine/14
+w 0 copper westmine/27 westmine/13
+w 0 copper westmine/41 westmine/27
+w 0 copper westmine/55 westmine/41
+w 0 copper westmine/57 westmine/13

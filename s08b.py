@@ -1,0 +1,65 @@
+"""Stage 8b: copper from the west field (7.5 million at -416..-385, 195..239) the way of 7b, taps on both plate trunks, and rocket fuel in earnest."""
+from gen import *
+from s04 import A2
+P="passive-provider-chest"; F="fast-inserter"; B="big-electric-pole"; CH="chemical-plant"
+if __name__=="__main__":
+    l=L("westline"); Y=214; X=-112
+    for x,y in ((-66,40),(-109,40),(-109,88),(-109,136),(-109,184),(-120,218),(-168,218),(-216,218),(-264,218),(-312,218),(-360,218),(-404,226)): l.add("roboport",x,y)
+    for y in range(40,185,24): l.pole(-106,y,B)
+    l.pole(-63,40,B); l.pole(-86,40,B); l.pole(-108,207,B)
+    for x in range(-117,-382,-24): l.pole(x,218,B)
+    l.pole(-401,226,B); l.pole(-59,31); l.pole(-60,37); l.save()
+    l=L("westbelt"); l.belt((-412,Y),(X-1,Y)); l.belt((X,Y),(X,35)); l.belt((X,34),(-57,34)); l.save()
+    l=L("westmine")
+    for x0 in (-413,-406,-399,-392):
+        for x in (x0+1,x0+4):
+            l.add("electric-mining-drill",x,Y-6,"S"); l.add("electric-furnace",x,Y-3); l.hand(x,Y-1,"N")
+            l.add("electric-mining-drill",x,Y+6,"N"); l.add("electric-furnace",x,Y+3); l.hand(x,Y+1,"S")
+        l.pole(x0+6,Y-4); l.pole(x0+6,Y+4)
+    l.pole(-414,Y-4); l.pole(-414,Y+4); l.save()
+    l=L("taps")
+    for x in (-27,-26,-25,-23,-22,-21): l.hand(x,33,"S",kind=F,limit=("copper-plate",5000)); l.add(P,x,32)
+    for x in (-12,-11,-10,-8,-7,-6): l.hand(x,41,"N",kind=F,limit=("iron-plate",8000)); l.add(P,x,42)
+    l.pole(-9,41); l.pole(-10,37); l.save()
+    l=L("fuel"); pipes(l,(34,-34),(34,-35),(53,-35))
+    for x in (36,44,52): l.add(CH,x,-37,"S",recipe="solid-fuel-from-light-oil")
+    for x in (40,48): l.add(A2,x,-37,"S",recipe="rocket-fuel"); l.hand(x,-39,"S",limit=("rocket-fuel",400)); l.add(P,x,-40)
+    for x,d in ((38,"W"),(42,"E"),(46,"W"),(50,"E")): l.hand(x,-37,d); l.pole(x,-39)
+    pipes(l,(30,-25),(31,-25),(31,-23)); l.add(CH,32,-21,"N",recipe="solid-fuel-from-petroleum-gas"); l.hand(32,-19,"N"); l.add(P,32,-18); l.pole(30,-19); l.pole(36,-33)
+    l.save()
+    l=L("crack")      # light oil is cracked only when there is rocket fuel enough
+    for x in (17,21): l.add(CH,x,-29,"N",recipe="light-oil-cracking",connect_to_logistic_network="true",logistic_condition=cond("rocket-fuel",">",200))
+    l.raw()
+    plan("s08b",'''# Stage 8b: copper from the far west field, taps on the trunks, rocket fuel.
+from s08
+on keep repeat 1m when alert no-research do research quality-module logistic-system gun-turret efficiency-module military military-2 stone-wall military-science-pack productivity-module physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 space-platform-thruster planet-discovery-fulgora
+on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
+on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
+[
+  {{mk('fast-inserter',12)}}
+  {{mk('passive-provider-chest',17)}}
+  {{mk('chemical-plant',4)}}
+  {{mk('assembling-machine-1',2)}}
+  {{mk('assembling-machine-2',2)}}
+  {{mk('medium-electric-pole',45,copper_cable=40)}}
+  f: paste out/fuel.fkp @0,0 ghosts force
+  paste out/taps.fkp @0,0 ghosts force
+  when built f
+  paste out/crack.fkp @0,0 ghosts
+  {{mk('iron-stick',200)}}
+  {{mk('big-electric-pole',23)}}
+  {{mk('roboport',12)}}
+  p: paste out/westline.fkp @0,0 ghosts force
+  {{mk('transport-belt',560)}}
+  b: paste out/westbelt.fkp @0,0 ghosts force
+  {{mk('electric-furnace',16)}}
+  {{mk('electric-mining-drill',16)}}
+  {{mk('inserter',30)}}
+  when built p
+  m: paste out/westmine.fkp @0,0 ghosts force
+  when built m and built b
+  save s08b
+  stop
+]
+end +600m
+''')
