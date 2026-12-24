@@ -24,3 +24,4 @@ for x in (118, 122):
     en_.put("assembling-machine-1", x, 5, recipe="steam-engine", force=True); en_.put("inserter", x, 3, "S", force=True, **below("steam-engine", 40)); en_.put("requester-chest", x + 1, 2, force=True, **want(pipe=30))
 en_.put("assembling-machine-1", 110, -1, recipe="boiler", force=True); en_.put("inserter", 110, 1, "N", force=True, **below("boiler", 20)); en_.put("requester-chest", 111, 2, force=True, **want(pipe=24, stone_furnace=6))
 en_.write()
+z5 = W.layer("lasers5"); guns_at(z5, [(-34, 28, 4), (-46, 46, 3), (-66, 20, 3), (-116, 90, 2), (-166, 90, 2), (-216, 90, 2), (-266, 90, 2), (-316, 90, 2), (-360, 90, 2)]); z5.cover(MP); z5.write()

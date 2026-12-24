@@ -1,0 +1,1 @@
+local f=game.forces.player rcon.print((f.current_research and f.current_research.name or "-").." "..math.floor(f.research_progress*1000)/10 .."% rockets "..f.rockets_launched.." evolution "..math.floor(game.forces.enemy.get_evolution_factor(game.surfaces.nauvis)*1000)/1000)

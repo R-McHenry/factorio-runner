@@ -1,0 +1,36 @@
+fkp 3 lasers5
+inst b literal origin 0,0 rot 0
+w 0 copper b/23 b/31
+w 0 copper b/24 b/32
+e b/1 laser-turret -37,28
+e b/2 laser-turret -40,22
+e b/3 laser-turret -37,22
+e b/4 laser-turret -37,34
+e b/5 laser-turret -46,46
+e b/6 laser-turret -49,43
+e b/7 laser-turret -49,46
+e b/8 laser-turret -66,20
+e b/9 laser-turret -69,17
+e b/10 laser-turret -69,20
+e b/11 laser-turret -116,90
+e b/12 laser-turret -119,87
+e b/13 laser-turret -166,90
+e b/14 laser-turret -169,87
+e b/15 laser-turret -216,90
+e b/16 laser-turret -219,87
+e b/17 laser-turret -266,90
+e b/18 laser-turret -269,87
+e b/19 laser-turret -316,90
+e b/20 laser-turret -319,87
+e b/21 laser-turret -360,90
+e b/22 laser-turret -363,87
+e b/23 medium-electric-pole -46,42
+e b/24 medium-electric-pole -66,18
+e b/25 medium-electric-pole -319,89
+e b/26 medium-electric-pole -169,90
+e b/27 medium-electric-pole -123,87
+e b/28 medium-electric-pole -222,84
+e b/29 medium-electric-pole -272,83
+e b/30 medium-electric-pole -367,84
+e b/31 medium-electric-pole -45,40
+e b/32 medium-electric-pole -64,21
