@@ -1,0 +1,5 @@
+# The kit's reactor and four of its turbines, 20 MW, with water from the marsh east of it
+import StarterPlant, OffshorePump from "power.fk"
+plant = StarterPlant @(80, 77)
+pump = OffshorePump @(94, 86, rot 1)
+net water: pump.out -> plant.water

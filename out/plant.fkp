@@ -1,0 +1,56 @@
+fkp 3 plant
+inst plant module origin 80,77 rot 0 box -4,-2,3,17
+inst plant/c literal origin 80,77 rot 0
+inst plant/e1 module origin 82,87 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin 82,87 rot 2
+inst plant/e2 module origin 82,92 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin 82,92 rot 2
+inst plant/east module origin 82,83 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin 82,83 rot 2
+inst plant/reactor module origin 80,77 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin 80,77 rot 0
+inst plant/w1 module origin 78,87 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin 78,87 rot 2
+inst plant/w2 module origin 78,92 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin 78,92 rot 2
+inst plant/west module origin 78,83 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin 78,83 rot 2
+inst pump module origin 94,86 rot 1 box 0,0,0,0
+inst pump/m literal origin 94,86 rot 1
+net plant/steam_e
+net plant/steam_w
+net water
+w plant/temp red plant/c/feed plant/reactor/m/m
+e plant/c/3 heat-pipe 78,80
+e plant/c/4 heat-pipe 78,81
+e plant/c/5 heat-pipe 78,82
+e plant/c/6 heat-pipe 79,82
+e plant/c/7 heat-pipe 80,82
+e plant/c/8 heat-pipe 81,82
+e plant/c/9 heat-pipe 82,80
+e plant/c/10 heat-pipe 82,81
+e plant/c/11 heat-pipe 82,82
+e plant/c/12 pipe 80,83
+e plant/c/feed inserter 77,77 W circuit_condition='{"comparator":"<","constant":650,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true
+e plant/c/req requester-chest 76,77 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"uranium-fuel-cell","quality":"normal"}],"index":1}]}'
+e plant/e1/m/m steam-turbine 82,87 S
+e plant/e2/m/m steam-turbine 82,92 S
+e plant/east/m/m heat-exchanger 82,83 S
+e plant/reactor/m/m nuclear-reactor 80,77 fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
+e plant/w1/m/m steam-turbine 78,87 S
+e plant/w2/m/m steam-turbine 78,92 S
+e plant/west/m/m heat-exchanger 78,83 S
+e pump/m/m offshore-pump 94,86 E
+e ~water/p0 pipe 84,83 net=water
+e ~water/p1 pipe 85,83 net=water
+e ~water/p2 pipe 86,83 net=water
+e ~water/p3 pipe 87,83 net=water
+e ~water/p4 pipe 88,83 net=water
+e ~water/p5 pipe 89,83 net=water
+e ~water/p6 pipe 90,83 net=water
+e ~water/p7 pipe 91,83 net=water
+e ~water/p8 pipe 92,83 net=water
+e ~water/p9 pipe 92,84 net=water
+e ~water/p10 pipe 92,85 net=water
+e ~water/p11 pipe 92,86 net=water
+e ~water/p12 pipe 93,86 net=water

@@ -1,0 +1,14 @@
+fkp 3 dock
+e dock0 long-handed-inserter 82,118 E filter_mode=blacklist use_filters=true filters='[{"index":1,"name":"construction-robot","quality":"normal","comparator":"="}]'
+e dock1 storage-chest 80,118
+e dock2 long-handed-inserter 82,119 E filter_mode=blacklist use_filters=true filters='[{"index":1,"name":"construction-robot","quality":"normal","comparator":"="}]'
+e dock3 storage-chest 80,119
+e dock4 long-handed-inserter 82,120 E filter_mode=blacklist use_filters=true filters='[{"index":1,"name":"construction-robot","quality":"normal","comparator":"="}]'
+e dock5 storage-chest 80,120
+e dock6 long-handed-inserter 83,121 filter_mode=blacklist use_filters=true filters='[{"index":1,"name":"construction-robot","quality":"normal","comparator":"="}]'
+e dock7 storage-chest 83,123
+e dock8 long-handed-inserter 84,121 filter_mode=blacklist use_filters=true filters='[{"index":1,"name":"construction-robot","quality":"normal","comparator":"="}]'
+e dock9 storage-chest 84,123
+e dock10 long-handed-inserter 85,121 filter_mode=blacklist use_filters=true filters='[{"index":1,"name":"construction-robot","quality":"normal","comparator":"="}]'
+e dock11 storage-chest 85,123
+e dock12 medium-electric-pole 83,118

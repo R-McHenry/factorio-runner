@@ -1,0 +1,26 @@
+# Stage 1: the reactor, the first smelters, a lab, the first ten red packs. The spider fetches iron.
+[ pl: paste out/plant.fkp @0,0 ghosts
+  pp: paste out/plantpoles.fkp @0,0 ghosts
+  a: paste out/s1a.fkp @0,0 ghosts
+  lb: paste out/labs1.fkp @0,0 ghosts
+  dk: paste out/dock.fkp @0,0 ghosts
+  game --file lua/wireup.lua
+  game --file lua/pick_base.lua copper-stromatolite 56,116,84,144
+]
+[ game --file lua/spider.lua go 132,-70
+  at +20s
+  game --file lua/pick.lua iron-stromatolite
+  at +7m
+  game --file lua/pick.lua iron-stromatolite
+  at +1m
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 84,117
+  at +20s
+  game --file lua/spider.lua go 84,119
+  at +10s
+  game --file lua/spider.lua go 84,119
+  game --file lua/spi.lua
+  at +3m
+  game --file lua/spi.lua
+]
+end +13m

@@ -1,0 +1,166 @@
+fkp 3 s1a
+e s1a0 requester-chest 67,82 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-ore","quality":"normal","comparator":"=","count":100},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":30}]}]}'
+e s1a1 fast-inserter 67,83 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]'
+e s1a2 inserter 66,82 E filter_mode=blacklist use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]'
+e s1a3 transport-belt 67,84 W
+e s1a4 transport-belt 66,84 W
+e s1a5 transport-belt 65,84 W
+e s1a6 transport-belt 64,84 W
+e s1a7 transport-belt 63,84 W
+e s1a8 transport-belt 62,84 W
+e s1a9 transport-belt 61,84 W
+e s1a10 transport-belt 60,84 W
+e s1a11 transport-belt 59,84 W
+e s1a12 transport-belt 58,84 W
+e s1a13 transport-belt 57,84 W
+e s1a14 transport-belt 56,84 W
+e s1a15 transport-belt 55,84 W
+e s1a16 transport-belt 54,84 W
+e s1a17 transport-belt 53,84 W
+e s1a18 transport-belt 52,84 W
+e s1a19 transport-belt 51,84 W
+e s1a20 transport-belt 65,82 S
+e s1a21 transport-belt 65,83 S
+e s1a22 transport-belt 63,79 W
+e s1a23 transport-belt 62,79 W
+e s1a24 transport-belt 61,79 W
+e s1a25 transport-belt 60,79 W
+e s1a26 transport-belt 59,79 W
+e s1a27 transport-belt 58,79 W
+e s1a28 transport-belt 57,79 W
+e s1a29 transport-belt 56,79 W
+e s1a30 transport-belt 55,79 W
+e s1a31 transport-belt 54,79 W
+e s1a32 transport-belt 53,79 W
+e s1a33 transport-belt 52,79 W
+e s1a34 transport-belt 51,79 W
+e s1a35 transport-belt 50,79 W
+e s1a36 transport-belt 49,79 W
+e s1a37 fast-inserter 48,79 E
+e s1a38 storage-chest 47,79
+e s1a39 transport-belt 63,89 W
+e s1a40 transport-belt 62,89 W
+e s1a41 transport-belt 61,89 W
+e s1a42 transport-belt 60,89 W
+e s1a43 transport-belt 59,89 W
+e s1a44 transport-belt 58,89 W
+e s1a45 transport-belt 57,89 W
+e s1a46 transport-belt 56,89 W
+e s1a47 transport-belt 55,89 W
+e s1a48 transport-belt 54,89 W
+e s1a49 transport-belt 53,89 W
+e s1a50 transport-belt 52,89 W
+e s1a51 transport-belt 51,89 W
+e s1a52 transport-belt 50,89 W
+e s1a53 transport-belt 49,89 W
+e s1a54 fast-inserter 48,89 E
+e s1a55 storage-chest 47,89
+e s1a56 inserter 63,83 S
+e s1a57 stone-furnace 63,82
+e s1a58 inserter 63,80 S
+e s1a59 inserter 63,85
+e s1a60 stone-furnace 63,87
+e s1a61 inserter 63,88
+e s1a62 inserter 61,83 S
+e s1a63 stone-furnace 61,82
+e s1a64 inserter 61,80 S
+e s1a65 inserter 61,85
+e s1a66 stone-furnace 61,87
+e s1a67 inserter 61,88
+e s1a68 inserter 59,83 S
+e s1a69 stone-furnace 59,82
+e s1a70 inserter 59,80 S
+e s1a71 inserter 59,85
+e s1a72 stone-furnace 59,87
+e s1a73 inserter 59,88
+e s1a74 requester-chest 67,115 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-ore","quality":"normal","comparator":"=","count":100},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":30}]}]}'
+e s1a75 fast-inserter 67,116 use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="}]'
+e s1a76 inserter 66,115 E filter_mode=blacklist use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="}]'
+e s1a77 transport-belt 67,117 W
+e s1a78 transport-belt 66,117 W
+e s1a79 transport-belt 65,117 W
+e s1a80 transport-belt 64,117 W
+e s1a81 transport-belt 63,117 W
+e s1a82 transport-belt 62,117 W
+e s1a83 transport-belt 61,117 W
+e s1a84 transport-belt 60,117 W
+e s1a85 transport-belt 59,117 W
+e s1a86 transport-belt 58,117 W
+e s1a87 transport-belt 57,117 W
+e s1a88 transport-belt 56,117 W
+e s1a89 transport-belt 55,117 W
+e s1a90 transport-belt 54,117 W
+e s1a91 transport-belt 53,117 W
+e s1a92 transport-belt 52,117 W
+e s1a93 transport-belt 51,117 W
+e s1a94 transport-belt 65,115 S
+e s1a95 transport-belt 65,116 S
+e s1a96 transport-belt 63,112 W
+e s1a97 transport-belt 62,112 W
+e s1a98 transport-belt 61,112 W
+e s1a99 transport-belt 60,112 W
+e s1a100 transport-belt 59,112 W
+e s1a101 transport-belt 58,112 W
+e s1a102 transport-belt 57,112 W
+e s1a103 transport-belt 56,112 W
+e s1a104 transport-belt 55,112 W
+e s1a105 transport-belt 54,112 W
+e s1a106 transport-belt 53,112 W
+e s1a107 transport-belt 52,112 W
+e s1a108 transport-belt 51,112 W
+e s1a109 transport-belt 50,112 W
+e s1a110 transport-belt 49,112 W
+e s1a111 fast-inserter 48,112 E
+e s1a112 storage-chest 47,112
+e s1a113 transport-belt 63,122 W
+e s1a114 transport-belt 62,122 W
+e s1a115 transport-belt 61,122 W
+e s1a116 transport-belt 60,122 W
+e s1a117 transport-belt 59,122 W
+e s1a118 transport-belt 58,122 W
+e s1a119 transport-belt 57,122 W
+e s1a120 transport-belt 56,122 W
+e s1a121 transport-belt 55,122 W
+e s1a122 transport-belt 54,122 W
+e s1a123 transport-belt 53,122 W
+e s1a124 transport-belt 52,122 W
+e s1a125 transport-belt 51,122 W
+e s1a126 transport-belt 50,122 W
+e s1a127 transport-belt 49,122 W
+e s1a128 fast-inserter 48,122 E
+e s1a129 storage-chest 47,122
+e s1a130 inserter 63,116 S
+e s1a131 stone-furnace 63,115
+e s1a132 inserter 63,113 S
+e s1a133 inserter 63,118
+e s1a134 stone-furnace 63,120
+e s1a135 inserter 63,121
+e s1a136 inserter 61,116 S
+e s1a137 stone-furnace 61,115
+e s1a138 inserter 61,113 S
+e s1a139 inserter 61,118
+e s1a140 stone-furnace 61,120
+e s1a141 inserter 61,121
+e s1a142 requester-chest 50,95 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":100},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":100}]}]}'
+e s1a143 fast-inserter 49,95 E
+e s1a144 assembling-machine-1 47,95 recipe=iron-gear-wheel
+e s1a145 inserter 47,97
+e s1a146 passive-provider-chest 47,98
+e s1a147 fast-inserter 51,95 W
+e s1a148 assembling-machine-1 53,95 recipe=copper-cable
+e s1a149 inserter 52,97
+e s1a150 long-handed-inserter 50,97
+e s1a151 assembling-machine-1 51,99 recipe=electronic-circuit
+e s1a152 inserter 53,99 W
+e s1a153 passive-provider-chest 54,99
+e s1a154 medium-electric-pole 64,114
+e s1a155 medium-electric-pole 60,121
+e s1a156 medium-electric-pole 51,121
+e s1a157 medium-electric-pole 47,113
+e s1a158 medium-electric-pole 71,80
+e s1a159 medium-electric-pole 64,85
+e s1a160 medium-electric-pole 60,83
+e s1a161 medium-electric-pole 56,91
+e s1a162 medium-electric-pole 50,96
+e s1a163 medium-electric-pole 48,87
+e s1a164 medium-electric-pole 48,78

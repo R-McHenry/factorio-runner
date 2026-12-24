@@ -1,0 +1,18 @@
+fkp 3 green
+e green0 requester-chest 60,105 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"inserter","quality":"normal","comparator":"=","count":20},{"index":2,"name":"transport-belt","quality":"normal","comparator":"=","count":20}]}]}'
+e green1 inserter 61,105 W
+e green2 assembling-machine-1 63,105 recipe=logistic-science-pack
+e green3 inserter 63,107
+e green4 inserter 60,106
+e green5 assembling-machine-1 60,108 recipe=logistic-science-pack
+e green6 inserter 62,108 W
+e green7 inserter 59,105 E
+e green8 assembling-machine-1 57,105 recipe=logistic-science-pack
+e green9 inserter 57,103 S
+e green10 inserter 60,104 S
+e green11 assembling-machine-1 60,102 recipe=logistic-science-pack
+e green12 inserter 58,102 E
+e green13 passive-provider-chest 63,108
+e green14 passive-provider-chest 57,102
+e green15 medium-electric-pole 61,106
+e green16 medium-electric-pole 56,101
