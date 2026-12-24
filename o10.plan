@@ -16,6 +16,6 @@ on again repeat 30m when time > 1m do paste out/full1.fkp @0,0 ghosts
 on guard repeat 30m when time > 1m do paste out/guard2.fkp @0,0 ghosts
 on saver repeat 30m when time > 1m do save o10now
 on tour repeat 10m when time > 1m do game --file lua/arm.lua x firearm-magazine=10 below=5
-on keep repeat 1m when alert no-research do research planet-discovery-fulgora logistic-system physical-projectile-damage-5 weapon-shooting-speed-5
-on keep2 repeat 1m when alert no-research do research research-speed-1 research-speed-2 mining-productivity-2 railway productivity-module advanced-material-processing-2 production-science-pack utility-science-pack
+on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack logistic-system physical-projectile-damage-5 weapon-shooting-speed-5 mining-productivity-2
+on keep2 repeat 1m when alert no-research do research research-speed-1 research-speed-2 research-speed-3 worker-robots-speed-3 mining-productivity-3 physical-projectile-damage-6
 end +1200m

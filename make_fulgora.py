@@ -95,7 +95,7 @@ L.pole(38, 72, tag="yard.sun")
 # and rods can be made nowhere else; so this loop, the pad, a port and the sun come first (fulgora_a, fulgora_b), the ring after them
 Z = Ring(L, "spark"); Z.run([(33, 79), (37, 79), (37, 83), (33, 83)], reader=(35, 83))
 Z.pole(38, 81); Z.pole(32, 83)
-for y, it, n in ((80, "steel-plate", 20), (81, "copper-cable", 30), (82, "stone-brick", 12)): Z.hand(32, y, "W", "fast-inserter", items=[it], limit=(it, n), tag="in")
+for y, it, n in ((80, "steel-plate", 14), (81, "copper-cable", 16), (82, "stone-brick", 5)): Z.hand(32, y, "W", "fast-inserter", items=[it], limit=(it, n), tag="in")
 Z.hand(38, 80, "W", items=["steel-plate", "stone-brick"], tag="take"); Z.hand(38, 82, "W", items=["copper-cable"], tag="take")
 L.put("assembling-machine-2", 40, 81, tag="spark.maker", recipe="lightning-rod"); Z.hand(40, 83, "N", stock=("lightning-rod", 12), tag="out"); L.put("passive-provider-chest", 40, 84, tag="spark.out")
 def rods():

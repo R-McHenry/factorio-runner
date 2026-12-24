@@ -1,7 +1,7 @@
 """Ring 2, "blue": the south of the iron field, the west of the copper field, and thirty machines to the north. Steel, engines,
 circuits, blue science, and the second mall. oil.fk brings it gas and water."""
 from make_black import *
-B = Ring(L, "blue", belt="fast-transport-belt")
+B = Ring(L, "blue", belt="fast-transport-belt"); B.quick = ("advanced-circuit", "electronic-circuit", "engine-unit", "chemical-science-pack", "copper-cable")
 BW, BE, BT, BU, BL, BX = -57, -51, -18, 85, 91, -7
 B.run([(BW, BT), (BE, BT), (BE, BU), (BX, BU), (BX, BL), (BW, BL)], reader=(BW, 21))
 bwo = ((BW, 0), S, W); bwi = ((BW, 0), S, E); beo = ((BE, 0), S, E); bei = ((BE, 0), S, W)

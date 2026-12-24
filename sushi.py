@@ -212,6 +212,7 @@ class Ring:
     def asm(s, side, u, recipe, limit=None, stock=None, machine="assembling-machine-1", tag=None, second=False, kind="inserter", outkind="inserter", over=None, **a):
         """A machine on cells u-1..u+1. limit: its product goes on the ring up to that count; stock: out at the far side onto the goods belt while the robots hold fewer."""
         out, inn = s.dirs(side); tag = tag or recipe
+        if recipe in getattr(s, "quick", ()): machine = "assembling-machine-2"
         if recipe in ("copper-cable", "iron-gear-wheel") and limit: outkind = "fast-inserter"        # a plain hand lifts 50 a minute
         s.l.put(machine, *s.place(side, u, 3), tag=f"{s.name}.{tag}", ring=s.name, recipe=recipe, **a)
         s.hand(*s.place(side, u - 1, 1), inn, kind, items=eats(recipe), over=over, tag=tag + ".h")

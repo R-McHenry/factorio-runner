@@ -83,6 +83,10 @@ w 0 copper gold.frame/medium-electric-pole@-16,95 gold.line/medium-electric-pole
 w 0 copper yard.acc/medium-electric-pole@20,67 yard.sun/medium-electric-pole@15,60
 w 0 copper yard.acc/medium-electric-pole@2,67 yard.acc/medium-electric-pole@11,67
 w 0 copper yard.acc/medium-electric-pole@2,73 yard.acc/medium-electric-pole@11,73
+w 0 red spark.frame/medium-electric-pole@38,81 spark.frame/medium-electric-pole@32,83
+w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,80
+w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,81
+w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,82
 w 0 red gold.frame/medium-electric-pole@38,89 gold.frame/medium-electric-pole@36,87
 w 0 red gold.frame/medium-electric-pole@36,87 gold.frame/medium-electric-pole@33,86
 w 0 red gold.frame/medium-electric-pole@35,91 gold.frame/medium-electric-pole@38,89
@@ -147,10 +151,6 @@ w 0 red gold.frame/medium-electric-pole@0,91 gold.in.lightning-rod.h/inserter@-1
 w 0 red gold.frame/medium-electric-pole@0,91 gold.in.electromagnetic-plant.h/inserter@3,93
 w 0 red gold.frame/medium-electric-pole@7,91 gold.in.recycler.h/inserter@6,93
 w 0 red gold.frame/medium-electric-pole@7,91 gold.in.rocket-silo.h/inserter@10,93
-w 0 red spark.frame/medium-electric-pole@38,81 spark.frame/medium-electric-pole@32,83
-w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,80
-w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,81
-w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,82
 w 0 green gold.rocket-fuel/inserter@-5,87 gold.belt/transport-belt@-5,88
 w 0 green gold.holmium-plate/inserter@-13,95 gold.belt/transport-belt@-13,94
 w 0 green gold.refined-concrete/inserter@-9,95 gold.belt/transport-belt@-9,94
@@ -648,9 +648,9 @@ e spark.belt/transport-belt@37,82 transport-belt 37,82 S circuit_read_hand_conte
 e spark.belt/transport-belt@37,83 transport-belt 37,83 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e spark.frame/medium-electric-pole@32,83 medium-electric-pole 32,83
 e spark.frame/medium-electric-pole@38,81 medium-electric-pole 38,81
-e spark.in/fast-inserter@32,80 fast-inserter 32,80 W use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":9}'
-e spark.in/fast-inserter@32,81 fast-inserter 32,81 W use_filters=true filters='[{"index":1,"name":"copper-cable","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-cable","type":"item"},"comparator":"<","constant":13}'
-e spark.in/fast-inserter@32,82 fast-inserter 32,82 W use_filters=true filters='[{"index":1,"name":"stone-brick","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"stone-brick","type":"item"},"comparator":"<","constant":5}'
+e spark.in/fast-inserter@32,80 fast-inserter 32,80 W use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":6}'
+e spark.in/fast-inserter@32,81 fast-inserter 32,81 W use_filters=true filters='[{"index":1,"name":"copper-cable","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-cable","type":"item"},"comparator":"<","constant":7}'
+e spark.in/fast-inserter@32,82 fast-inserter 32,82 W use_filters=true filters='[{"index":1,"name":"stone-brick","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"stone-brick","type":"item"},"comparator":"<","constant":2}'
 e spark.maker/assembling-machine-2@40,81 assembling-machine-2 40,81 recipe=lightning-rod
 e spark.out/inserter@40,83 inserter 40,83 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"lightning-rod","type":"item"},"comparator":"<","constant":12}'
 e spark.out/passive-provider-chest@40,84 passive-provider-chest 40,84

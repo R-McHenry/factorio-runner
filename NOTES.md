@@ -16,6 +16,9 @@ what lies on each ring and which machines wait.
 | `make_black.py` | ring 2: coal and stone, lifted onto the other rings |
 | `make_blue.py` | ring 3: iron and copper again, engines, red circuits, blue science, the second mall |
 | `oil.fk`, `make_oil.py` | pumpjacks, refineries, plastic and sulfur plants (routed by the toolkit) |
+| `make_white.py`, `make_rust.py` | ring 4: processing units, structures, the silo, purple and yellow; ring 5: the far iron field |
+| `make_north.py`, `make_east.py` | ore lines from two far fields to the blue ring, the sun field; no rings, their ore joins the sushi at a gate |
+| `make_guard.py`, `make_guard2.py` | turrets |
 | `make_all.py` | all of it as one file, `out/base.fkp`, pasted over itself as it grows |
 
 ## How a sushi ring works here
@@ -54,6 +57,15 @@ what lies on each ring and which machines wait.
 - Saving after `stop.sh` fails (a play takes its own planner down): `again.sh` saves first, then stops.
 - Resuming plays from checkpoints after a layout changed: the old layout stood in the game. An hour lost.
 
+- **A gate on one belt:** the copper line's last belt read a single tile, which never holds twelve ore; 1,200 ore flooded two rings. A gate reads seven joined belts, and the ring's guard as well.
+- **Relief hands at "one over"** pumped 1,050 structures and all the floor into chests, because makers stop at the same number. They now start at twelve over.
+- Collectors of a platform placed before the floor under them never work (`no_path`): floor, then hull, then collectors. `lua/uncatch.lua` takes them back.
+- The silo stood half a tile outside a port's logistic reach: nothing came. One more port.
+- Home's iron and copper ran dry at hour 24-28 (starting patches are small). `lua/walk.lua` sends the kit's spidertron out to chart; `lua/world.lua` draws what it found.
+- Turrets outside every port's reach (x=-171) stay ghosts for ever: `fk alerts` says "out-of-reach".
+- A loop's hands all drop on one lane: limits must stay under that lane, not under the belt (the rod loop on Fulgora stood still at 55 of 64).
+- Fulgora without rods: lightning takes ports, poles and every robot in the first nights; and a port's charging starves everything else on the same sun.
+
 ## What the game did (saves and game time)
 
 See the log at the end; "stands" means built by robots in the played save, "drawn" means a layout exists and nothing more.
@@ -67,3 +79,7 @@ See the log at the end; "stands" means built by robots in the played save, "draw
 | o5 | 5h35 | steel yields to circuits; 37 studies |
 | o5b, o5c | 10h51 | the rust ring (far iron, steel); the core link; six more copper drills; processing units, structures, rocket fuel, batteries on the white ring; **the rocket silo studied** |
 | o6now | 14h40 | the silo itself nearly made (waits for concrete); military science; 312 platform floor in stock |
+| o7now | 27h | silo at ~16h, first launch 19h40; **station over Nauvis from ~22h: white science**; the north copper line (190 tiles) at 24h40; 17 rockets |
+| o8now | 30h20 | turrets round the outer mines; relief for copper ore; thruster studied |
+| o9now | 31h05 | **the eastern iron line (16 drills, 430 belts), the sun field (200 panels)**; Fulgora discovered; 117 construction robots |
+| o10now | 31h47 | blue ring on fast belts; 490 iron plates, 250 copper plates, 25 red circuits a minute, the best so far; 6,100 white packs, 21 rockets |
