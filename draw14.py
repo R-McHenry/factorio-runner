@@ -51,7 +51,7 @@ for x in (-420, -413, -385):
     n, b, a, g, u = mine(c2, "copper-ore", "v", x, 194, 238, "N", least=2500); mine_poles(c2, "v", x, g, u); print("copper W2 col", x, n, a, b); ends.append((x, a, b))
 ends.sort(); top = Y - 3
 cb = W.layer("copperw2b")
-for x, a, b in ends:
+for x, a, b in ends[1:]:            # the lasers of lasersw stand in the westernmost column
     b = next(y for y in range(b, a, -1) if all((x, q) not in W.occ for q in (y, y - 1, y - 2)))
     wander(cb, (x, b), (x, a + 1), last="N", first="N", box=(x, a + 1, x, b))
 cb.write()
