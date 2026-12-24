@@ -30,11 +30,29 @@ def lights(r, sp, w, g, stop=0):
             laser_post(r, *todo.pop(0)); r.save("s17d")
         r.go(30 * SEC)
     r.say("ok: posts lit, left", todo)
-SHELF = {"laser-turret": 6, "medium-electric-pole": 12, "construction-robot": 4, "logistic-robot": 4, "repair-pack": 40}
-def minder(r, sp, w, g):
+SOUTH = (14, 54)
+def south(r, sp, w, g):
+    """The spider guards the south until lasers stand there; the batteries come from two plants."""
+    battery2(r); r.lay(stands(r), "four big stands"); w.B.set(101, "piercing-rounds-magazine", 1200, secs=60); r.say("guns ask", rounds(r, low=7, n=15, area=defence.HOME)); sentry(r, sp, g, at=SOUTH); hook = minder(r, sp, w, g, look=lambda: watch(r, sp, g, SOUTH)); w.want = {"laser-turret": 12, "medium-electric-pole": 16, "construction-robot": 6, "logistic-robot": 4}; t0 = r.tick
+    w.until(lambda: lit(r) >= 8, "eight posts lit", limit=120 * MIN, hook=hook); r.save("s17s")
+STANDS = [(8, 62), (28, 64), (-24, 64), (100, -108)]
+def stands(r, at=STANDS, n=24):
+    """Two dozen guns side by side. Posts of six fell one after another to a wave of fifty: only what stands together shoots together."""
+    no = power.taken(r, -80, -125, 185, 125); S = Sheet2()
+    for x, y in at:
+        q = defence.near(no, x, y, w=18, h=8)
+        if not q: r.say("no ground for a stand at", x, y); continue
+        T = turrets(cluster(q[0], q[1] - 3, n, 8)); S.merge(T); no |= {c for k in T.e for c in tiles(*k)}
+    return S
+def lit(r): return sum(r.lua(f"rcon.print(game.surfaces.nauvis.count_entities_filtered{{name='laser-turret',position={{{p[0]},{p[1]}}},radius=16}})") != "0" for p in LASERS)
+def watch(r, sp, g, at):
+    g.small(); g.tubes()
+    if sp.hp() < 1400 or g.rockets() < 120 and r.stock("rocket") > 200: g.heal(2500, limit=4 * MIN); sentry(r, sp, g, at=at)
+SHELF = {"rocket": 400, "laser-turret": 6, "medium-electric-pole": 12, "construction-robot": 4, "logistic-robot": 4, "repair-pack": 40}
+def minder(r, sp, w, g, look=None):
     """What goes on beside every stage: the guard's rounds, and a new laser post whenever six are in store."""
     def hook():
-        g.look()
+        (look or g.look)()
         if r.stock("laser-turret") >= 6:
             for p in LASERS:
                 if r.lua(f"rcon.print(game.surfaces.nauvis.count_entities_filtered{{name='laser-turret',position={{{p[0]},{p[1]}}},radius=16}}+game.surfaces.nauvis.count_entities_filtered{{name='entity-ghost',ghost_name='laser-turret',position={{{p[0]},{p[1]}}},radius=16}})") == "0": laser_post(r, *p); break
@@ -63,7 +81,8 @@ if __name__ == "__main__":
     if a == "s17a": yard(r, sp, w, g); a = "s17b"
     if a == "s17b": grey(r, sp, w, g); a = "s17c"
     if a == "loop": loop_end(r, sp, w, g); a = "s17d"
-    if a in ("s17c", "s17d"): lights(r, sp, w, g, 10); a = "s17e"
+    if a == "s17d": south(r, sp, w, g); loop_end(r, sp, w, g); a = "s17e"
+    if a in ("s17c",): lights(r, sp, w, g, 10); a = "s17e"
     if a == "s17e": fleet(r, g, 7); rocket_site(r, sp, w, g); a = "s17f"
     if a == "s17f": starter(r, sp, w, g); a = "s17g"
     if a.startswith("s17g") or a.startswith("s17h"): ship(r, sp, w, g, int(a[4:]) + 1 if a[3] == "h" else 0)

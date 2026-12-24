@@ -12,7 +12,12 @@ def battery(r):
     """The silo has its concrete, so its machine by the parts chest gives way to a battery plant: acid from the line to the space works."""
     r.decon(28, -33, 32, -32, ["pipe", "pipe-to-ground"]); r.decon(27, -32, 29, -30, ["assembling-machine-2"]); r.go(30 * SEC)
     S = Sheet2(); S.tile("chemical-plant", 27, -32, 0, recipe="battery"); no = power.taken(r, 20, -45, 65, -20); power.deep(S, no, (56, -27), (56, -34), (29, -34)); S.tile("pipe", 29, -33); r.lay(S, "a battery plant")
-    r.say(r.lua("""local q=game.surfaces.nauvis.find_entities_filtered{name='requester-chest',position={24.5,-30.5},radius=.4}[1] local p=q.get_requester_point() while p.sections_count>0 do p.remove_section(1) end local s=p.add_section() for i,k in ipairs{{'iron-plate',60},{'copper-plate',60},{'electronic-circuit',40},{'engine-unit',10}} do s.set_slot(i,{value={type='item',name=k[1],quality='normal',comparator='='},min=k[2]}) end p.trash_not_requested=true rcon.print('parts chest asks for plates')"""))
+    r.say(r.lua("""local q=game.surfaces.nauvis.find_entities_filtered{name='requester-chest',position={24.5,-30.5},radius=.4}[1] local p=q.get_requester_point() while p.sections_count>0 do p.remove_section(1) end local s=p.add_section() for i,k in ipairs{{'iron-plate',100},{'copper-plate',100},{'electronic-circuit',40},{'engine-unit',10}} do s.set_slot(i,{value={type='item',name=k[1],quality='normal',comparator='='},min=k[2]}) end p.trash_not_requested=true rcon.print('parts chest asks for plates')"""))
+def battery2(r):
+    """A second plant on the other side of the same chest."""
+    S = Sheet2(); S.tile("chemical-plant", 23, -35, 4, recipe="battery"); S.tile("inserter", 24, -32, 8); S.tile("inserter", 22, -34, 4); S.tile("passive-provider-chest", 21, -34)
+    for p in ((28, -34), (27, -34), (26, -34), (26, -33)): S.tile("pipe", *p)
+    r.lay(S, "a second battery plant")
 def hangar2(r):
     """The same for carriers: what the benches make goes into the air by itself."""
     S = Sheet2(); S.tile("storage-chest", 9, 11); S.tile("inserter", 9, 10, 8); r.lay(S, "a hangar for the carriers"); r.go(60 * SEC)
@@ -42,14 +47,14 @@ def again(r, sp, w, g):
     busy(r, w, lambda: r.stock("grenade") >= 78 and r.stock("stone-wall") >= 155, "grenades and walls", 30 * MIN, lambda: small(r, sp, g)); w.B.set(101, "military-science-pack", 160, secs=60); w.B.set(0, "repair-pack", 60, secs=60)
     busy(r, w, lambda: r.stock("military-science-pack") + r.in_labs("military-science-pack") >= 150, "150 grey packs", 40 * MIN, lambda: small(r, sp, g)); r.save("s16n0")
 SENTRY = (100, -92)
-def sentry(r, sp, g, n=650):
+def sentry(r, sp, g, n=650, at=SENTRY):
     """The spider as a guard: behind the northern post, in reach of the house's robots, its tubes fire at whatever comes within 36 tiles."""
-    sp.walk((14, 4)); have = g.rockets(); sp.load({"rocket": max(0, min(n, r.stock("rocket") + have) - have + sp.trunk().get("rocket", 0))}, limit=6 * MIN); g.tubes(); sp.walk((60, -40), SENTRY); r.say("the spider stands guard, rockets", g.rockets())
+    sp.walk((14, 4)); have = g.rockets(); sp.load({"rocket": max(0, min(n, r.stock("rocket") + have) - have + sp.trunk().get("rocket", 0))}, limit=6 * MIN); g.tubes(); sp.walk(at); r.say("the spider stands guard, rockets", g.rockets())
 def small(r, sp, g):
     """The household round with the guard: fresh tubes, home to load when they run low."""
     g.small(); g.tubes()
     if g.rockets() < 120 and r.stock("rocket") > 200 or sp.hp() < 900: sentry(r, sp, g)
-LASERS = [(100, -100), (80, -98), (128, -100), (160, 66), (190, 66), (18, -56), (60, -84), (12, 64), (36, 70), (-30, 64), (-52, 44), (-54, 4), (-30, -14), (240, 66), (176, -62)]          # the north first
+LASERS = [(100, -100), (80, -98), (128, -100), (12, 64), (36, 70), (-30, 64), (-52, 44), (166, 66), (190, 66), (18, -56), (60, -84), (-54, 4), (-30, -14), (148, 66), (60, 68), (240, 66), (176, -62), (-44, -40), (210, 66), (112, 50)]          # the north first, then the south: the two sides raids come from
 def laser_post(r, x, y, n=6):
     """Six laser turrets in two rows with a pole between, joined to the nearest pole by a chain of medium ones."""
     no = power.taken(r, x - 40, y - 40, x + 40, y + 40); q = defence.near(no, x, y, w=8, h=6)

@@ -100,7 +100,7 @@ class Guard:
         s.busy = True; s.last = s.r.tick; p = power.state(s.r); defence.fill(s.r); s.home(); pits(s.r); arms(s.r); armsblock.feed(s.r); drivers(s.r)
         if p["low"] or p["heat"] < 510 and not s.coal: s.r.say("LIGHTS LOW", p)
         try:
-            if s.foes() and s.shots() > 200: s.hunt(40); s.busy = True
+            if s.foes() and s.shots() > 450: s.hunt(40); s.busy = True
             n = sum(len(lost(s.r, S)) for S in s.drawn()) + len(asked(s.r)[1]) // 4; low = rounds(s.r)
             if (n > 3 or low >= 6) and s.heal(2000): mend(s.r, s.w, s.sp, s.sheets, s.road, limit=30 * MIN)
         finally: s.busy = False; s.last = s.r.tick

@@ -149,7 +149,7 @@ end
 local sp=m.crafting_speed local p=q.get_requester_point() p.trash_not_requested=true
 while p.sections_count>0 do p.remove_section(1) end local sec=p.add_section()
 local n=math.min({cap},math.max(1,math.ceil({secs}*sp/{t})))
-{''.join(f"sec.set_slot({k + 1},{{value={{type='item',name='{a}',quality='normal',comparator='='}},min=math.min({b}*n,2000)}}) " for k, (a, b) in enumerate(ing.items()))}
+{''.join(f"sec.set_slot({k + 1},{{value={{type='item',name='{a}',quality='normal',comparator='='}},min=math.max({b},math.min({b}*n,200))}}) " for k, (a, b) in enumerate(ing.items()))}
 local c=o.get_or_create_control_behavior() c.connect_to_logistic_network=true c.logistic_condition={{first_signal={{type='item',name='{item}'}},comparator='<',constant={target}}}
 rcon.print('bench {i}: '..(old or 'nothing')..' -> {item}, up to {target}')"""
         a = r.lua(code)
@@ -169,7 +169,7 @@ for _,h in pairs(S.find_entities_filtered{{type='inserter',area=A}}) do if (h.pi
 else local c=h.get_or_create_control_behavior() c.connect_to_logistic_network=true c.logistic_condition={{first_signal={{type='item',name='{item}'}},comparator='<',constant={target}}} end end
 local p=q.get_requester_point() p.trash_not_requested=true while p.sections_count>0 do p.remove_section(1) end local sec=p.add_section()
 local n=math.min({cap},math.max(1,math.ceil({secs}*#ms*ms[1].crafting_speed/{t})))
-{''.join(f"sec.set_slot({k + 1},{{value={{type='item',name='{a}',quality='normal',comparator='='}},min=math.min({b}*n,2000)}}) " for k, (a, b) in enumerate(ing.items()))}
+{''.join(f"sec.set_slot({k + 1},{{value={{type='item',name='{a}',quality='normal',comparator='='}},min=math.max({b},math.min({b}*n,200))}}) " for k, (a, b) in enumerate(ing.items()))}
 rcon.print('quad {i}: '..#ms..' machines -> {item}, up to {target}')"""
         s.job[i] = (item, target); r.say(r.lua(code))
 
@@ -212,7 +212,7 @@ local on={_=0} for n,x in pairs(game.forces.player.recipes) do if x.enabled then
         crafts = lambda i: min([need[i] / R.recipe(i)[1]] + [s.st.get(a, 0) / b for a, b in R.recipe(i)[2].items()])
         since = s.__dict__.setdefault("since", {}); now = R.tick
         # patience: a bench keeps what it makes for four minutes while it is still wanted; robots need that long to bring the parts
-        keep = {b: s.B.job[b][0] for b in benches if s.B.job.get(b, (None,))[0] in need and now - since.get(b, -10**9) < 4 * MIN}
+        keep = {b: s.B.job[b][0] for b in benches if s.B.job.get(b, (None,))[0] in need and now - since.get(b, -10**9) < 6 * MIN}
         for b, i in keep.items(): s.limit(b, i, need)
         free = [b for b in benches if b not in keep]
         if not cand or not free: return need
