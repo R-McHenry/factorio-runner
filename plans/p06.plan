@@ -9,6 +9,7 @@ KEEP
     when built ce
     carry uranium-fuel-cell 80 in @-16,-14 --name steel-chest
     paste out/parts.fkp @0,0 ghosts
+    paste out/fuel2.fkp @0,0 ghosts
     paste out/robots.fkp @0,0 ghosts
     paste out/concrete.fkp @0,0 ghosts
     at +3m
