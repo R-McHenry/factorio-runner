@@ -99,6 +99,6 @@ P(g, (45, -34), 'E', (52, -31), 'S', kind='pipe', avoid=[(46, -30), (46, -29)])
 hand(g, 52, -27, 'N', **limit('rocket-fuel', 1000)); W.add(g, 'passive-provider-chest', 52, -26); W.autopole(g)
 # the silo and its asking chest (taken from the first mall)
 g = 'silo'
-W.add(g, 'rocket-silo', 8, -70, recipe='rocket-part'); frame(g, (14, -70), processing_unit=60, low_density_structure=60, rocket_fuel=60)
+W.add(g, 'rocket-silo', 8, -70, recipe='rocket-part', use_transitional_requests=True); frame(g, (14, -70), processing_unit=60, low_density_structure=60, rocket_fuel=60)
 hand(g, 13, -70, 'E', 'fast-inserter'); W.autopole(g)
 W.add('pad', 'cargo-landing-pad', 45, -70, **reqs(space_science_pack=1000)) 

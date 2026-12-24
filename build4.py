@@ -56,6 +56,17 @@ def space_file(name, ents, wires=()):
     open(os.path.join(HERE, 'lua', name + '_floor.lua'), 'w').write(
         f'-- floor ghosts under {name}: surface=NAME\nlocal s = game.surfaces[ARGS.kv.surface] local n = 0\nfor y, r in pairs({{{data}}}) do for _, x in pairs(r) do local t = s.get_tile(x, y)\n'
         'if t.name == "empty-space" and not s.find_entity("tile-ghost", {x + 0.5, y + 0.5}) then s.create_entity{name = "tile-ghost", inner_name = "space-platform-foundation", position = {x + 0.5, y + 0.5}, force = "player"} n = n + 1 end end end\nrcon.print("floor ghosts " .. n)\n')
+    # the whole paste as one Lua file: fk's own paste lays floor under a collector's mouth, and the game then refuses the collector
+    from fk.layout import text, blueprint
+    from fk.game.write import _anchor
+    lay = text.loads('\n'.join(L + body) + '\n', name); bp = blueprint.encode(blueprint.to_blueprint(lay, CAT)); (_, (ax, ay)) = _anchor(lay, CAT)
+    ctr = [W.center(dict(cells=[tuple(c) for c in CAT.cells(n, (x, y), IDX[d])])) for n, x, y, d, a in ents if n not in ('asteroid-collector', 'thruster')]; mx = min(c[0] for c in ctr); my = min(c[1] for c in ctr)
+    open(os.path.join(HERE, 'lua', name + '.lua'), 'w').write(
+        f'-- {name} as ghosts on a platform whose floor stands: surface=NAME\nlocal s = game.surfaces[ARGS.kv.surface] local i = game.create_inventory(1) i.insert("blueprint") i[1].import_stack("{bp}")\n'
+        f'local function put(x, y) return i[1].build_blueprint{{surface = s, force = "player", position = {{x, y}}, build_mode = defines.build_mode.forced, skip_fog_of_war = false}} end\n'
+        f'local ax, ay = {ax}, {ay} local g = put(ax, ay) local mx, my = 1e9, 1e9 for _, e in pairs(g) do if e.ghost_name ~= "asteroid-collector" and e.ghost_name ~= "thruster" then mx = math.min(mx, e.position.x) my = math.min(my, e.position.y) end end\n'
+        f'local dx, dy = {mx} - mx, {my} - my if dx ~= 0 or dy ~= 0 then for _, e in pairs(g) do if e.valid then e.destroy() end end g = put(ax + dx, ay + dy) end\n'
+        f'i.destroy() rcon.print("ghosts " .. #g .. " of {len(ents)}, moved " .. dx .. "," .. dy)\n')
 def chunk(k): return {'chunk-filter': [{"index": 1, "name": k + '-asteroid-chunk'}]}
 def station():
     F = lambda *n: filt(*n)
