@@ -37,6 +37,8 @@ inst blue5 module origin 60,-32 rot 0 box -1,-1,1,1
 inst blue5/m literal origin 60,-32 rot 0
 inst blue6 module origin 53,-40 rot 0 box -1,-1,1,1
 inst blue6/m literal origin 53,-40 rot 0
+inst boom module origin 29,-95 rot 0 box -1,-1,1,1
+inst boom/m literal origin 29,-95 rot 0
 inst brick stack origin 46,-22 rot 0
 inst brick0 module origin 43,-13 rot 0 box 0,0,0,0
 inst brick0/m literal origin 43,-13 rot 0
@@ -3060,6 +3062,7 @@ e blue3/m/m assembling-machine-1 52,-35 recipe=chemical-science-pack
 e blue4/m/m assembling-machine-1 46,-34 recipe=chemical-science-pack
 e blue5/m/m assembling-machine-1 60,-32 recipe=chemical-science-pack
 e blue6/m/m assembling-machine-1 53,-40 recipe=chemical-science-pack
+e boom/m/m chemical-plant 29,-95 recipe=explosives
 e brick0/m/m storage-chest 43,-13
 e brick/0/c/3 transport-belt 45,-25 E
 e brick/0/c/4 transport-belt 46,-25 E

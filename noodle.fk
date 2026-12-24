@@ -414,10 +414,10 @@ gun16_16 = GunTurret @(30, -160)
 gun16_17 = GunTurret @(46, -124)
 gun16_18 = GunTurret @(28, -120)
 # --- day 17: a plant for explosives; robots bring its coal and sulfur and fetch what it makes
-boom = ChemPlant<recipe=explosives> @(29, -95)
+boom = ChemPlant<recipe=explosives> @(-49, -6)
 
 # the long nets
-net water: pump.out -> plant.water, boom.in1
+net water: pump.out -> plant.water
 net red0: lab1in.take rate=0.2/s -> lab1.feed
 net fecoal: fcoal.take rate=0.8/s -> fs[0].fuel_in
 net cucoal: ccoal.take rate=0.8/s -> cs[0].fuel_in
@@ -482,7 +482,7 @@ net feplate7: fs5[-1].p_out, fs8[-1].p_out -> ec3_1.feed, ec3_2.feed, gear7_1.fe
 net cable8: cab7_1.take, cab7_2.take, cab7_3.take -> ec3_1.feed, ec3_2.feed
 net circuit7: ec3_1.take, ec3_2.take -> gi.feed, rc1.feed, rc2.feed, rc3.feed, ee1.feed, ee2.feed, pu1.feed, pu2.feed
 net gear7: gear7_1.take -> gi.feed, gb.feed
-net water3: pump3.out -> rf1.in1, rf2.in1, rf3.in1, hc.in1, lc.in1, acid.in1
+net water3: pump3.out -> rf1.in1, rf2.in1, rf3.in1, hc.in1, lc.in1, acid.in1, boom.in1
 net heavy: rf1.out1, rf2.out1, rf3.out1 -> lub.in1, hc.in2, tank_h.fill
 net light: rf1.out2, rf2.out2, rf3.out2, hc.out1 -> lc.in2, tank_l.fill, solid.in1, rfu1.fin, rfu2.fin, solid2.in1, rfu3.fin, rfu4.fin, rfu5.fin, rfu6.fin
 net lube: lub.out1 -> ee1.fin, ee2.fin

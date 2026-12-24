@@ -1,7 +1,7 @@
 from prog import *
 import shop
 NEW = [l.strip() for l in open("guns6.txt")]; MINE = [l.strip() for l in open("guns4.txt")]
-P = lambda cs: "\n  ".join(f"paste gun-turret @{c} N" for c in cs)
+P = lambda cs: "\n  ".join(f"paste gun-turret @{c} N force" for c in cs)
 if __name__ == "__main__": open("s17b.plan", "w").write(f"""# the workshop without belts; a thousand rounds laid up, then the north taken back in one go
 from s17a
 {standing()}{shop.rules()}{shop.build()}game --file lua/queue.lua explosives space-platform-thruster planet-discovery-vulcanus logistic-system mining-productivity-2 landfill
