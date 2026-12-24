@@ -4,8 +4,8 @@ game --file spider.lua go 60,-40
 cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until the boilers burn, the benches have the solar panels to themselves
 [ k: paste out/op0.fkp @0,0 ghosts          # first of all: the kit's two spare turbines on two boilers
   bo: paste out/boil.fkp @0,0 ghosts
-  carry coal 45 in @-12,-43
-  carry coal 45 in @-8,-43
+  carry coal 32 in @-12,-43
+  carry coal 32 in @-8,-43
   paste out/power1.fkp @0,0 ghosts
   carry uranium-fuel-cell 50 in @-12,-14
   when made stone-furnace >= 2
@@ -33,24 +33,32 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   carry coal 4 in @30,19
   carry iron-ore 50 in @35,19
   carry coal 4 in @35,19
-  when made stone-furnace >= 23
+  carry copper-ore 50 in @23,22
+  carry coal 4 in @23,22
+  carry copper-ore 50 in @28,22
+  carry coal 4 in @28,22
+  carry copper-ore 50 in @30,22
+  carry coal 4 in @30,22
+  carry copper-ore 50 in @35,22
+  carry coal 4 in @35,22
+  when made stone-furnace >= 27
   decon 24,10,26,12
   paste out/op_ec.fkp @0,0 ghosts
-  when made electronic-circuit >= 30 and made iron-gear-wheel >= 45
+  when made electronic-circuit >= 24 and made iron-gear-wheel >= 40
   decon 22,-2,24,0                      # the gears' machine goes to the bench that builds; the lane holds what red packs need
   l: paste out/op_lab.fkp @0,0 ghosts
   paste out/op_labs.fkp @0,0 ghosts
   when built l
-  carry transport-belt 12 in @32,-1
-  when made lab >= 1 and made electronic-circuit >= 42
+  carry transport-belt 8 in @32,-1
+  when made lab >= 1 and made electronic-circuit >= 34
   decon 22,5,24,7
   decon 26,5,28,7
   paste out/op_r28.fkp @0,0 ghosts
   paste out/op_r25.fkp @0,0 ghosts
-  when made lab >= 3
+  when made lab >= 2
   decon 31,-2,33,0
   paste out/op_gear.fkp @0,0 ghosts
-  research automation electric-mining-drill logistics
+  research automation electric-mining-drill logistic-science-pack logistics
   when research automation
   decon 25,-2,27,0
   b: paste out/op_am.fkp @0,0 ghosts
@@ -61,9 +69,37 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   paste out/op_ec.fkp @0,0 ghosts
   when made assembling-machine-1 >= 4
   paste out/op_r25.fkp @0,0 ghosts
-  paste out/op_kiln.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 8
+  recipe @32,-1 assembling-machine-1 transport-belt
   when research electric-mining-drill
   recipe @32,-1 assembling-machine-1 electric-mining-drill
+  carry electronic-circuit 12 in @32,-1
+  i2d: paste out/iron2d.fkp @0,0 ghosts
+  when made electric-mining-drill >= 9
+  i2e: paste out/iron2e.fkp @0,0 ghosts
+  when made electric-mining-drill >= 13
+  recipe @32,-1 assembling-machine-1 transport-belt
+  m0: paste out/mall0.fkp @0,0 ghosts
+  ml: paste out/mall2l.fkp @0,0 ghosts
+  when built ml
+  carry inserter 6 in @46,6
+  when made long-handed-inserter >= 6
+  paste out/mall2a.fkp @0,0 ghosts
+  paste out/mall2d.fkp @0,0 ghosts
+  when built i2e
+  p3: paste out/port3.fkp @0,0 ghosts
+  q: paste out/quarry.fkp @0,0 ghosts
+  c1: paste out/coal1.fkp @0,0 ghosts
+  t2: paste out/trunk2.fkp @0,0 ghosts
+  cu: paste out/copper2.fkp @0,0 ghosts
+  pcu: paste out/platecu2.fkp @0,0 ghosts
+  cud: paste out/copper2d.fkp @0,0 ghosts
+  when built cud and built q and built cu
+  i2b: paste out/iron2b.fkp @0,0 ghosts
+  paste out/mall2b.fkp @0,0 ghosts
+  when built i2b
+  paste out/copper2b.fkp @0,0 ghosts
+  c2: paste out/coal2.fkp @0,0 ghosts
 ]
 [ when built bo                          # nothing else before this: a robot has a minute in the air, and the port nothing to charge it with
   wire @8,11 medium-electric-pole @10,14 medium-electric-pole copper
@@ -71,20 +107,132 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   port1: paste out/port1.fkp @0,0 ghosts
   when built port1
   paste out/burn.fkp @0,0 ghosts
-  carry coal 8 in @-14,68 --name burner-mining-drill
   carry coal 8 in @-10,67 --name burner-mining-drill
-  carry coal 8 in @-14,70 --name burner-mining-drill
   carry coal 8 in @-10,69 --name burner-mining-drill
-  carry coal 8 in @-14,72 --name burner-mining-drill
+  carry coal 8 in @-14,70 --name burner-mining-drill
   carry coal 8 in @-10,71 --name burner-mining-drill
-  carry coal 8 in @-14,74 --name burner-mining-drill
+  carry coal 8 in @-14,72 --name burner-mining-drill
   carry coal 8 in @-10,73 --name burner-mining-drill
+  carry coal 8 in @-14,74 --name burner-mining-drill
+  carry coal 8 in @39,60 --name burner-mining-drill
   carry coal 8 in @34,56 --name burner-mining-drill
   carry coal 8 in @36,56 --name burner-mining-drill
-  carry coal 14 in @34,57
-  carry coal 14 in @36,57
   paste out/trunk1.fkp @0,0 ghosts
   paste out/iron2.fkp @0,0 ghosts
   paste out/plate2.fkp @0,0 ghosts
+  at +90s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+  at +130s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+  at +130s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+  at +130s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+  at +130s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+  at +130s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+  at +130s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+  at +130s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+  at +130s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
 ]
-end 10m
+[ when built bo
+  at +300s
+  decon 22,15,38,24          # the kit's ore is smelted: its chests and furnaces go on
+]
+[ when built bo
+  at +210s
+  carry copper-ore 50 in @23,22
+  carry coal 4 in @23,22
+  carry copper-ore 50 in @28,22
+  carry coal 4 in @28,22
+  carry copper-ore 50 in @30,22
+  carry coal 4 in @30,22
+  carry copper-ore 50 in @35,22
+  carry coal 4 in @35,22
+]
+end 18m

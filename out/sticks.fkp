@@ -1,0 +1,158 @@
+fkp 3 sticks
+inst s module origin 0,0 rot 0 box -300,-300,300,300
+w 0 copper s/m0 s/m1
+w 0 copper s/m0 s/m2364
+w 0 copper s/m1 s/m2
+w 0 copper s/m1 s/m3
+w 0 copper s/m2 s/m4
+w 0 copper s/m3 s/m5
+w 0 copper s/m5 s/m6
+w 0 copper s/m5 s/m2376
+w 0 copper s/m6 s/m2389
+w 0 copper s/m79 s/m2385
+w 0 copper s/m196 s/m215
+w 0 copper s/m196 s/m2391
+w 0 copper s/m215 s/m234
+w 0 copper s/m234 s/m277
+w 0 copper s/m277 s/m296
+w 0 copper s/m277 s/m2377
+w 0 copper s/m277 s/m2378
+w 0 copper s/m296 s/m297
+w 0 copper s/m297 s/m2370
+w 0 copper s/m297 s/m2371
+w 0 copper s/m302 s/m307
+w 0 copper s/m302 s/m312
+w 0 copper s/m312 s/m2390
+w 0 copper s/m312 s/m2391
+w 0 copper s/m650 s/m655
+w 0 copper s/m650 s/m2400
+w 0 copper s/m655 s/m660
+w 0 copper s/m660 s/m2397
+w 0 copper s/m759 s/m778
+w 0 copper s/m778 s/m797
+w 0 copper s/m797 s/m816
+w 0 copper s/m797 s/m2396
+w 0 copper s/m816 s/m817
+w 0 copper s/m817 s/m2364
+w 0 copper s/m2359 s/m2360
+w 0 copper s/m2360 s/m2361
+w 0 copper s/m2361 s/m2362
+w 0 copper s/m2362 s/m2363
+w 0 copper s/m2362 s/m2366
+w 0 copper s/m2363 s/m2364
+w 0 copper s/m2365 s/m2366
+w 0 copper s/m2367 s/m2398
+w 0 copper s/m2368 s/m2369
+w 0 copper s/m2368 s/m2378
+w 0 copper s/m2368 s/m2398
+w 0 copper s/m2370 s/m2399
+w 0 copper s/m2371 s/m2372
+w 0 copper s/m2373 s/m2374
+w 0 copper s/m2373 s/m2375
+w 0 copper s/m2373 s/m2376
+w 0 copper s/m2374 s/m2408
+w 0 copper s/m2375 s/m2406
+w 0 copper s/m2379 s/m2401
+w 0 copper s/m2379 s/m2406
+w 0 copper s/m2380 s/m2381
+w 0 copper s/m2380 s/m2401
+w 0 copper s/m2380 s/m2407
+w 0 copper s/m2381 s/m2392
+w 0 copper s/m2382 s/m2383
+w 0 copper s/m2382 s/m2407
+w 0 copper s/m2383 s/m2384
+w 0 copper s/m2383 s/m2395
+w 0 copper s/m2384 s/m2402
+w 0 copper s/m2385 s/m2386
+w 0 copper s/m2386 s/m2387
+w 0 copper s/m2387 s/m2388
+w 0 copper s/m2388 s/m2389
+w 0 copper s/m2393 s/m2394
+w 0 copper s/m2394 s/m2404
+w 0 copper s/m2395 s/m2403
+w 0 copper s/m2395 s/m2404
+w 0 copper s/m2396 s/m2399
+w 0 copper s/m2397 s/m2398
+w 0 copper s/m2405 s/m2407
+e s/m0 medium-electric-pole 8,11
+e s/m1 medium-electric-pole 10,14
+e s/m2 medium-electric-pole 10,18
+e s/m3 medium-electric-pole 14,14
+e s/m4 medium-electric-pole 14,18
+e s/m5 medium-electric-pole 21,13
+e s/m6 medium-electric-pole 21,17
+e s/m79 medium-electric-pole 40,57
+e s/m196 medium-electric-pole -10,60
+e s/m215 medium-electric-pole -8,58
+e s/m234 medium-electric-pole -8,51
+e s/m277 medium-electric-pole -8,44
+e s/m296 medium-electric-pole -8,37
+e s/m297 medium-electric-pole -8,30
+e s/m302 medium-electric-pole -13,79
+e s/m307 medium-electric-pole -13,86
+e s/m312 medium-electric-pole -13,72
+e s/m553 inserter 31,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"copper-cable","type":"item"}}'
+e s/m554 passive-provider-chest 31,9
+e s/m555 requester-chest 32,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"wood","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"copper-cable","quality":"normal"}],"index":1}]}'
+e s/m556 inserter 33,11 W
+e s/m557 assembling-machine-1 35,11 recipe=small-electric-pole
+e s/m558 inserter 37,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"small-electric-pole","type":"item"}}'
+e s/m559 passive-provider-chest 38,11
+e s/m650 medium-electric-pole -49,36
+e s/m655 medium-electric-pole -42,36
+e s/m660 medium-electric-pole -35,36
+e s/m759 medium-electric-pole -29,11
+e s/m778 medium-electric-pole -22,11
+e s/m797 medium-electric-pole -15,11
+e s/m816 medium-electric-pole -8,11
+e s/m817 medium-electric-pole -1,11
+e s/m2359 medium-electric-pole -8,-34
+e s/m2360 medium-electric-pole -4,-26
+e s/m2361 medium-electric-pole 0,-18
+e s/m2362 medium-electric-pole 0,-9
+e s/m2363 medium-electric-pole 5,-2
+e s/m2364 medium-electric-pole 5,7
+e s/m2365 medium-electric-pole -12,-7
+e s/m2366 medium-electric-pole -3,-7
+e s/m2367 medium-electric-pole -25,51
+e s/m2368 medium-electric-pole -20,44
+e s/m2369 medium-electric-pole -17,37
+e s/m2370 medium-electric-pole -12,30
+e s/m2371 medium-electric-pole -4,26
+e s/m2372 medium-electric-pole 4,24
+e s/m2373 medium-electric-pole 24,4
+e s/m2374 medium-electric-pole 29,7
+e s/m2375 medium-electric-pole 24,1
+e s/m2376 medium-electric-pole 21,12
+e s/m2377 medium-electric-pole -5,44
+e s/m2378 medium-electric-pole -13,44
+e s/m2379 medium-electric-pole 34,0
+e s/m2380 medium-electric-pole 39,4
+e s/m2381 medium-electric-pole 39,8
+e s/m2382 medium-electric-pole 44,5
+e s/m2383 medium-electric-pole 47,4
+e s/m2384 medium-electric-pole 47,8
+e s/m2385 medium-electric-pole 39,54
+e s/m2386 medium-electric-pole 34,47
+e s/m2387 medium-electric-pole 31,39
+e s/m2388 medium-electric-pole 26,32
+e s/m2389 medium-electric-pole 26,23
+e s/m2390 medium-electric-pole -14,72
+e s/m2391 medium-electric-pole -10,64
+e s/m2392 medium-electric-pole 39,9
+e s/m2393 medium-electric-pole 64,-6
+e s/m2394 medium-electric-pole 56,-2
+e s/m2395 medium-electric-pole 49,1
+e s/m2396 medium-electric-pole -15,14
+e s/m2397 medium-electric-pole -29,36
+e s/m2398 medium-electric-pole -25,44
+e s/m2399 medium-electric-pole -14,22
+e s/m2400 medium-electric-pole -50,38
+e s/m2401 medium-electric-pole 36,4
+e s/m2402 medium-electric-pole 49,10
+e s/m2403 medium-electric-pole 49,0
+e s/m2404 medium-electric-pole 52,1
+e s/m2405 medium-electric-pole 42,0
+e s/m2406 medium-electric-pole 27,1
+e s/m2407 medium-electric-pole 41,1
+e s/m2408 medium-electric-pole 30,8

@@ -5,11 +5,12 @@ w 0 copper s/m0 s/m20
 w 0 copper s/m1 s/m2
 w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
-w 0 copper s/m2 s/m192
+w 0 copper s/m2 s/m204
 w 0 copper s/m3 s/m5
 w 0 copper s/m5 s/m6
 w 0 copper s/m5 s/m78
-w 0 copper s/m5 s/m182
+w 0 copper s/m5 s/m192
+w 0 copper s/m6 s/m198
 w 0 copper s/m15 s/m16
 w 0 copper s/m16 s/m17
 w 0 copper s/m17 s/m18
@@ -20,16 +21,17 @@ w 0 copper s/m73 s/m74
 w 0 copper s/m75 s/m76
 w 0 copper s/m75 s/m77
 w 0 copper s/m76 s/m125
-w 0 copper s/m76 s/m182
-w 0 copper s/m77 s/m183
-w 0 copper s/m77 s/m184
-w 0 copper s/m182 s/m186
-w 0 copper s/m185 s/m186
-w 0 copper s/m187 s/m188
-w 0 copper s/m188 s/m189
-w 0 copper s/m189 s/m190
-w 0 copper s/m190 s/m191
-w 0 copper s/m191 s/m192
+w 0 copper s/m76 s/m192
+w 0 copper s/m77 s/m193
+w 0 copper s/m77 s/m194
+w 0 copper s/m195 s/m197
+w 0 copper s/m196 s/m197
+w 0 copper s/m196 s/m198
+w 0 copper s/m199 s/m200
+w 0 copper s/m200 s/m201
+w 0 copper s/m201 s/m202
+w 0 copper s/m202 s/m203
+w 0 copper s/m203 s/m204
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -50,26 +52,30 @@ e s/m76 medium-electric-pole 29,7
 e s/m77 medium-electric-pole 24,1
 e s/m78 medium-electric-pole 21,12
 e s/m125 medium-electric-pole 31,4
-e s/m163 burner-mining-drill -14,68 E
-e s/m164 burner-mining-drill -10,67 W
-e s/m165 burner-mining-drill -14,70 E
-e s/m166 burner-mining-drill -10,69 W
-e s/m167 burner-mining-drill -14,72 E
-e s/m168 burner-mining-drill -10,71 W
-e s/m169 burner-mining-drill -14,74 E
-e s/m170 burner-mining-drill -10,73 W
-e s/m171 burner-mining-drill 34,56 S
-e s/m172 burner-mining-drill 36,56 S
-e s/m173 inserter -13,61 E
-e s/m174 passive-provider-chest -14,61
-e s/m182 medium-electric-pole 24,13
-e s/m183 medium-electric-pole 29,-5
-e s/m184 medium-electric-pole 19,1
-e s/m185 medium-electric-pole 30,17
-e s/m186 medium-electric-pole 29,17
-e s/m187 medium-electric-pole -10,58
-e s/m188 medium-electric-pole -5,51
-e s/m189 medium-electric-pole -1,43
-e s/m190 medium-electric-pole 3,35
-e s/m191 medium-electric-pole 7,27
-e s/m192 medium-electric-pole 10,19
+e s/m173 burner-mining-drill -10,67 W
+e s/m174 burner-mining-drill -10,69 W
+e s/m175 burner-mining-drill -14,70 E
+e s/m176 burner-mining-drill -10,71 W
+e s/m177 burner-mining-drill -14,72 E
+e s/m178 burner-mining-drill -10,73 W
+e s/m179 burner-mining-drill -14,74 E
+e s/m180 burner-mining-drill 39,60
+e s/m181 transport-belt 37,58 W
+e s/m182 transport-belt 38,58 W
+e s/m183 burner-mining-drill 34,56 S
+e s/m184 burner-mining-drill 36,56 S
+e s/m185 inserter -13,61 E
+e s/m186 passive-provider-chest -14,61
+e s/m192 medium-electric-pole 24,13
+e s/m193 medium-electric-pole 29,-5
+e s/m194 medium-electric-pole 19,1
+e s/m195 medium-electric-pole 30,17
+e s/m196 medium-electric-pole 29,20
+e s/m197 medium-electric-pole 30,20
+e s/m198 medium-electric-pole 27,20
+e s/m199 medium-electric-pole -10,58
+e s/m200 medium-electric-pole -5,51
+e s/m201 medium-electric-pole -1,43
+e s/m202 medium-electric-pole 3,35
+e s/m203 medium-electric-pole 7,27
+e s/m204 medium-electric-pole 10,19
