@@ -115,6 +115,7 @@ STEEL = ("steel-chest", {"steel-plate": 40}, 20)
 CHESTS = ("passive-provider-chest", {"steel-chest": 10, "electronic-circuit": 15, "advanced-circuit": 5}, 16)
 AM2 = {"assembling-machine-1": 4, "steel-plate": 10, "electronic-circuit": 15, "iron-gear-wheel": 25}
 ROBOPORT = ("roboport", {"steel-plate": 45, "iron-gear-wheel": 45, "advanced-circuit": 45}, 2)
+FRAMES = ("flying-robot-frame", {"steel-plate": 10, "battery": 20, "electronic-circuit": 30, "electric-engine-unit": 10}, 100)
 HEAVY = {"steel-plate": 10, "iron-gear-wheel": 20, "electronic-circuit": 20, "pipe": 20}
 
 
@@ -177,10 +178,11 @@ def steps():
         ("bench 4: tanks", Cell(), {4: ("storage-tank", {"iron-plate": 40, "steel-plate": 10}, 3)}),
         ("give up a bench", Cell(), {}, (-1, 25, 1, 1), {"storage-tank": 3}),        # the works need a requester chest
         ("robot works", Cell().merge(robots.works(), pre="rw_"), {}, HANDS0),
-        ("poles", Cell(), {0: POLES}, None, {"electric-engine-unit": 1, "battery": 2}),
+        ("poles", Cell(), {0: POLES}, HANDS4, {"electric-engine-unit": 1, "battery": 2}),
         # a roboport and its ten robots take 65 red circuits: growth goes before science now
         ("rest 4", Cell(), {}, (-15, 25, 1, 3, 1)),
-        ("bench 7: red circuits", Cell(), {7: ("advanced-circuit", REDS, 400), 2: ("advanced-circuit", REDS, 400)}),
+        ("bench 7: red circuits", Cell(), {7: ("advanced-circuit", REDS, 400), 2: ("advanced-circuit", REDS, 400),
+                                                  4: FRAMES}),      # frames take longest: they have a bench of their own beside the lap
         ("iron C", all_of(P["ciron"]), {}),          # the first row is dug out by minute 400
     ]
     return P, body, out
@@ -238,7 +240,7 @@ def benches(c, trade, bill, changed=(), rest=(), better=()):
 
 # After the tape the meristem goes round: trades for one bench, which makes poles otherwise, turn by turn, a rest after
 # each so that no hand is caught. (name, {bench: trade}, what must lie in stock before the next page)
-BETTER = (0, 1, 2, 5, 7)      # benches with assemblers 2 from page 28 on
+BETTER = (0, 1, 2, 4, 5, 7)      # benches with assemblers 2 from page 28 on
 LAP = [("rest", {}, {}),
        ("steel chests", {0: STEEL}, {"steel-chest": 16}),
        ("rest", {}, {}),
@@ -250,8 +252,6 @@ LAP = [("rest", {}, {}),
        ("rest", {}, {}),
        ("roboports", {0: (*ROBOPORT[:2], 8)}, {"roboport": 6}),
        ("rest", {}, {}),
-       ("robot frames", {0: ("flying-robot-frame", {"steel-plate": 10, "battery": 20, "electronic-circuit": 30, "electric-engine-unit": 10}, 60)}, {"flying-robot-frame": 50}),
-       ("rest", {}, {}),
        ("builders", {0: ("construction-robot", {"flying-robot-frame": 10, "electronic-circuit": 20}, 16)}, {"construction-robot": 14}),
        ("rest", {}, {}),
        ("robots", {0: ("logistic-robot", {"flying-robot-frame": 10, "advanced-circuit": 20}, 60)}, {"logistic-robot": 36}),
@@ -259,7 +259,7 @@ LAP = [("rest", {}, {}),
        ("poles", {0: POLES}, {"medium-electric-pole": 50}),
        ("wait", {}, {})]
 # what the territory takes may keep a stock from ever reaching its number: these pages also end when the raw thing is spent
-SPENT = {"provider chests": {"steel-chest": 1}, "builders": {"flying-robot-frame": 34}, "robots": {"flying-robot-frame": 1}}
+SPENT = {"provider chests": {"steel-chest": 1}, "builders": {"flying-robot-frame": 1}, "robots": {"flying-robot-frame": 1}}
 LOW = {"passive-provider-chest": 6, "gun-turret": 5, "logistic-robot": 5, "construction-robot": 2, "roboport": 1}
 
 
