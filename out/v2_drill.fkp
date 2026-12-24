@@ -1,0 +1,54 @@
+fkp 3 v2_drill
+w 0 copper P_101_-33 P_102_-36
+w 0 copper P_148_43 P_151_41
+w 0 copper P_148_43 P_151_45
+w 0 copper P_151_41 P_155_41
+w 0 copper P_102_-36 P_107_-36
+w 0 copper P_151_45 P_151_50
+w 0 copper P_131_28 P_132_33
+w 0 copper P_154_36 P_155_41
+w 0 copper P_166_69 P_167_64
+w 0 copper P_101_-27 P_101_-33
+w 0 copper P_131_22 P_131_28
+w 0 copper P_138_22 P_138_28
+w 0 copper P_147_36 P_151_41
+w 0 copper P_131_22 P_138_22
+w 0 copper P_138_22 P_145_22
+w 0 copper P_167_57 P_167_64
+w 0 copper P_155_41 P_162_40
+w 0 copper P_162_40 P_169_41
+w 0 copper P_166_50 P_167_57
+w 0 copper P_159_48 P_166_50
+w 0 copper P_155_41 P_159_48
+w 0 copper P_100_-4 P_101_-27
+w 0 copper P_100_-4 P_113_16
+w 0 copper P_113_16 P_132_33
+w 0 copper P_132_33 P_151_50
+e k1 foundry 158,38 recipe=big-mining-drill
+e k2 requester-chest 162,38 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":1,"index":4,"name":"electric-mining-drill","quality":"normal"}],"index":1}]}'
+e P_151_50 big-electric-pole 151,50
+e P_151_45 medium-electric-pole 151,45
+e P_151_41 medium-electric-pole 151,41
+e P_154_36 medium-electric-pole 154,36
+e P_147_36 medium-electric-pole 147,36
+e P_132_33 big-electric-pole 132,33
+e P_113_16 big-electric-pole 113,16
+e P_100_-4 big-electric-pole 100,-4
+e P_101_-27 big-electric-pole 101,-27
+e P_131_22 medium-electric-pole 131,22
+e P_131_28 medium-electric-pole 131,28
+e P_138_22 medium-electric-pole 138,22
+e P_138_28 medium-electric-pole 138,28
+e P_145_22 medium-electric-pole 145,22
+e P_159_48 medium-electric-pole 159,48
+e P_166_50 medium-electric-pole 166,50
+e P_101_-33 medium-electric-pole 101,-33
+e P_102_-36 medium-electric-pole 102,-36
+e P_107_-36 medium-electric-pole 107,-36
+e P_148_43 medium-electric-pole 148,43
+e P_166_69 medium-electric-pole 166,69
+e P_167_64 medium-electric-pole 167,64
+e P_167_57 medium-electric-pole 167,57
+e P_162_40 medium-electric-pole 162,40
+e P_155_41 medium-electric-pole 155,41
+e P_169_41 medium-electric-pole 169,41

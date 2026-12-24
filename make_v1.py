@@ -39,6 +39,8 @@ if __name__ == "__main__":
     N.add(REQ, 162, 43, **reqs(calcite=20)); N.ins(161, 43, "E"); N.ins(163, 43, "W"); N.ins(155, 43, "E"); N.add(PASS, 154, 43); N.ins(169, 43, "W"); N.add(PASS, 170, 43)
     N.add(REQ, 162, 38, **reqs(tungsten_ore=40)); N.ins(161, 38, "E"); N.ins(161, 37, "W"); N.add("steel-chest", 162, 37, bar=2); N.ins(163, 37, "W"); N.add(REQ, 162, 39, **reqs(tungsten_carbide=30)); N.ins(163, 39, "W")
     N.ins(169, 38, "W"); N.add(PASS, 170, 38); N.pole((162, 40), (155, 41), (169, 41)); N.write(); N.wires = []; N.name = "v1d_labs"
+    D = Lay("v2_drill"); D.add(FO, 158, 38, recipe="big-mining-drill"); D.add(REQ, 162, 38, **reqs(tungsten_carbide=20, advanced_circuit=10, electric_engine_unit=10, electric_mining_drill=1)); D.write()  # one big drill in the plate foundry opens the plate itself; then v2_plate gives it back its work
+    D = Lay("v2_plate"); D.add(FO, 158, 38, recipe="tungsten-plate"); D.add(REQ, 162, 38, **reqs(tungsten_ore=40)); D.write()
     rows(N, [(x, 38, "lab", None, {p + "-science-pack": 12 for p in ("automation", "logistic", "chemical", "space", "metallurgic", "utility", "production", "electromagnetic")}, 0) for x in (127, 131, 135, 139, 143)])
     N.write()
     n0 = collections.Counter(e[1] for e in L.ents); seen = {(e[1], e[2], e[3]): e for e in N.ents}; pol0 = {(e[2], e[3]) for e in L.ents if e[1] in (POLE, BIG)}
