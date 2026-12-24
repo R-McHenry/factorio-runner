@@ -1,5 +1,5 @@
-# Carrying on from the end of power.plan (24h08m). What was pasted live between p3 (12:48) and there is listed in live.txt.
-from end24
+# Carrying on from the end of power.plan (24h08m), and then from live3 (30h21m) after the spidertron was lost at the station. What was pasted live is in live.txt.
+from live3
 on ammo repeat 1m when time >= 1m do game --file lua/ammo.lua lo=12 hi=20
 on keep repeat 1m when alert no-research do game --file lua/study.lua red green blue white black yellow purple only=worker-robots-speed-4,research-speed-4,physical-projectile-damage-6,weapon-shooting-speed-6,productivity-module-2,mining-productivity-3,effect-transmission,inserter-capacity-bonus-4,braking-force-5,energy-weapons-damage-4
 end +3000m
