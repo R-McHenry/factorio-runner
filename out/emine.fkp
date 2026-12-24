@@ -1,91 +1,85 @@
 fkp 3 emine
 e emine1 big-mining-drill 231,-271 E
-e emine2 big-mining-drill 245,-271 W
-e emine3 big-mining-drill 231,-266 E
-e emine4 big-mining-drill 245,-266 W
-e emine5 big-mining-drill 231,-261 E
+e emine2 big-mining-drill 231,-266 E
+e emine3 big-mining-drill 231,-261 E
+e emine4 big-mining-drill 231,-256 E
+e emine5 big-mining-drill 245,-266 W
 e emine6 big-mining-drill 245,-261 W
-e emine7 big-mining-drill 231,-256 E
-e emine8 big-mining-drill 245,-256 W
-e emine9 transport-belt 234,-273 S
-e emine10 transport-belt 234,-272 S
-e emine11 transport-belt 234,-271 S
-e emine12 transport-belt 234,-270 S
-e emine13 transport-belt 234,-269 S
-e emine14 transport-belt 234,-268 S
-e emine15 transport-belt 234,-267 S
-e emine16 transport-belt 234,-266 S
-e emine17 transport-belt 234,-265 S
-e emine18 transport-belt 234,-264 S
-e emine19 transport-belt 234,-263 S
-e emine20 transport-belt 234,-262 S
-e emine21 transport-belt 234,-261 S
-e emine22 transport-belt 234,-260 S
-e emine23 transport-belt 234,-259 S
-e emine24 transport-belt 234,-258 S
-e emine25 transport-belt 234,-257 S
-e emine26 transport-belt 234,-256 S
-e emine27 transport-belt 234,-255 S
-e emine28 transport-belt 234,-254 S
-e emine29 transport-belt 234,-253 S
-e emine30 transport-belt 234,-252 S
-e emine31 transport-belt 234,-251 S
-e emine32 transport-belt 234,-250 S
-e emine33 transport-belt 234,-249 E
-e emine34 transport-belt 235,-249 E
-e emine35 transport-belt 236,-249 E
-e emine36 transport-belt 237,-249 E
-e emine37 transport-belt 242,-273 S
-e emine38 transport-belt 242,-272 S
-e emine39 transport-belt 242,-271 S
-e emine40 transport-belt 242,-270 S
-e emine41 transport-belt 242,-269 S
-e emine42 transport-belt 242,-268 S
-e emine43 transport-belt 242,-267 S
-e emine44 transport-belt 242,-266 S
-e emine45 transport-belt 242,-265 S
-e emine46 transport-belt 242,-264 S
-e emine47 transport-belt 242,-263 S
-e emine48 transport-belt 242,-262 S
-e emine49 transport-belt 242,-261 S
-e emine50 transport-belt 242,-260 S
-e emine51 transport-belt 242,-259 S
-e emine52 transport-belt 242,-258 S
-e emine53 transport-belt 242,-257 S
-e emine54 transport-belt 242,-256 S
-e emine55 transport-belt 242,-255 S
-e emine56 transport-belt 242,-254 S
-e emine57 transport-belt 242,-253 S
-e emine58 transport-belt 242,-252 S
-e emine59 transport-belt 242,-251 S
-e emine60 transport-belt 242,-250 S
-e emine61 transport-belt 242,-249 W
-e emine62 transport-belt 241,-249 W
-e emine63 transport-belt 240,-249 W
-e emine64 transport-belt 239,-249 W
-e emine65 transport-belt 238,-249 S
-e emine66 transport-belt 238,-248 S
-e emine67 transport-belt 238,-247 S
-e emine68 medium-electric-pole 228,-269
-e emine69 medium-electric-pole 248,-269
-e emine70 medium-electric-pole 228,-264
-e emine71 medium-electric-pole 248,-264
-e emine72 medium-electric-pole 228,-259
-e emine73 medium-electric-pole 248,-259
-e emine74 medium-electric-pole 228,-254
-e emine75 medium-electric-pole 248,-254
-e emine76 medium-electric-pole 236,-251
-e emine77 medium-electric-pole 244,-251
+e emine7 big-mining-drill 245,-256 W
+e emine8 transport-belt 234,-273 S
+e emine9 transport-belt 234,-272 S
+e emine10 transport-belt 234,-271 S
+e emine11 transport-belt 234,-270 S
+e emine12 transport-belt 234,-269 S
+e emine13 transport-belt 234,-268 S
+e emine14 transport-belt 234,-267 S
+e emine15 transport-belt 234,-266 S
+e emine16 transport-belt 234,-265 S
+e emine17 transport-belt 234,-264 S
+e emine18 transport-belt 234,-263 S
+e emine19 transport-belt 234,-262 S
+e emine20 transport-belt 234,-261 S
+e emine21 transport-belt 234,-260 S
+e emine22 transport-belt 234,-259 S
+e emine23 transport-belt 234,-258 S
+e emine24 transport-belt 234,-257 S
+e emine25 transport-belt 234,-256 S
+e emine26 transport-belt 234,-255 S
+e emine27 transport-belt 234,-254 S
+e emine28 transport-belt 234,-253 S
+e emine29 transport-belt 234,-252 S
+e emine30 transport-belt 234,-251 S
+e emine31 transport-belt 234,-250 S
+e emine32 transport-belt 234,-249 E
+e emine33 transport-belt 235,-249 E
+e emine34 transport-belt 236,-249 E
+e emine35 transport-belt 237,-249 E
+e emine36 transport-belt 242,-268 S
+e emine37 transport-belt 242,-267 S
+e emine38 transport-belt 242,-266 S
+e emine39 transport-belt 242,-265 S
+e emine40 transport-belt 242,-264 S
+e emine41 transport-belt 242,-263 S
+e emine42 transport-belt 242,-262 S
+e emine43 transport-belt 242,-261 S
+e emine44 transport-belt 242,-260 S
+e emine45 transport-belt 242,-259 S
+e emine46 transport-belt 242,-258 S
+e emine47 transport-belt 242,-257 S
+e emine48 transport-belt 242,-256 S
+e emine49 transport-belt 242,-255 S
+e emine50 transport-belt 242,-254 S
+e emine51 transport-belt 242,-253 S
+e emine52 transport-belt 242,-252 S
+e emine53 transport-belt 242,-251 S
+e emine54 transport-belt 242,-250 S
+e emine55 transport-belt 242,-249 W
+e emine56 transport-belt 241,-249 W
+e emine57 transport-belt 240,-249 W
+e emine58 transport-belt 239,-249 W
+e emine59 transport-belt 238,-249 S
+e emine60 transport-belt 238,-248 S
+e emine61 transport-belt 238,-247 S
+e emine62 medium-electric-pole 228,-269
+e emine63 medium-electric-pole 248,-269
+e emine64 medium-electric-pole 228,-264
+e emine65 medium-electric-pole 248,-264
+e emine66 medium-electric-pole 228,-259
+e emine67 medium-electric-pole 248,-259
+e emine68 medium-electric-pole 228,-254
+e emine69 medium-electric-pole 248,-254
+e emine70 medium-electric-pole 236,-251
+e emine71 medium-electric-pole 244,-251
 e eports217 medium-electric-pole 231,-246
-w 0 copper emine70 emine68
+w 0 copper emine64 emine62
+w 0 copper emine65 emine63
+w 0 copper emine66 emine64
+w 0 copper emine67 emine65
+w 0 copper emine68 emine66
+w 0 copper emine69 emine67
 w 0 copper emine71 emine69
-w 0 copper emine72 emine70
-w 0 copper emine73 emine71
-w 0 copper emine74 emine72
-w 0 copper emine75 emine73
-w 0 copper emine77 emine75
-w 0 copper emine76 eports217
-w 0 copper emine77 emine76
-w 0 copper emine74 eports217
-w 0 copper emine76 emine74
-w 0 copper emine77 emine73
+w 0 copper emine70 eports217
+w 0 copper emine71 emine70
+w 0 copper emine68 eports217
+w 0 copper emine70 emine68
+w 0 copper emine71 emine67

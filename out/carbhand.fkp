@@ -1,0 +1,2 @@
+fkp 3 carbhand
+e carbhand1 inserter 6,80 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"tungsten-carbide","type":"item"}}'

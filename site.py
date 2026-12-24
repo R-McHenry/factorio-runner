@@ -711,13 +711,15 @@ for w in ((192, -208), (229, -246)):
 q.write()
 EB = (56, -329, 298, -45)
 m = site.layer("emine")
-for y in (-271, -266, -261, -256): m.add("big-mining-drill", 231, y, "E"); m.add("big-mining-drill", 245, y, "W")
-m.belt([(234, -273), (234, -249), (237, -249)]); m.belt([(242, -273), (242, -249), (239, -249)]); m.belt([(238, -249), (238, -247)])
+for y in (-271, -266, -261, -256): m.add("big-mining-drill", 231, y, "E")
+for y in (-266, -261, -256): m.add("big-mining-drill", 245, y, "W")        # a cliff north of these
+m.belt([(234, -273), (234, -249), (237, -249)]); m.belt([(242, -268), (242, -249), (239, -249)]); m.belt([(238, -249), (238, -247)])
 for y in (-269, -264, -259, -254): m.pole(228, y); m.pole(248, y)
 m.pole(236, -251); m.pole(244, -251); m.write()
 r = site.layer("eroad"); H = hopway(site, (238, -246), (66, -78), first=1, box=EB); print("  east road", hoproad(r, H), sum(h[0] != "transport-belt" for h in H)); r.write()
-u = site.layer("estation"); u.belt([(66, -77), (66, -66)])      # the end of the east road: coal and calcite into the net
-for x, d, cx, ys in ((65, "E", 64, (-77, -75, -73)), (67, "W", 68, (-77, -75))):
+u = site.layer("estation"); u.belt([(66, -77), (66, -72)])      # the end of the east road: coal and calcite into the net
+for x, d, cx, ys in ((65, "E", 64, (-77, -75, -73)), (67, "W", 68, (-77,))):
     for y in ys: u.add("fast-inserter", x, y, d, **filters(["coal"]), **below("coal", 4000)); u.add("passive-provider-chest", cx, y)
-for y in (-71, -69, -67): u.add("fast-inserter", 65, y, "E", **filters(["calcite"]), **below("calcite", 4000)); u.add("passive-provider-chest", 64, y)
-u.pole(65, -74); u.pole(67, -74); u.pole(65, -70); u.write()
+for x, d, cx, ys in ((65, "E", 64, (-79, -81)), (67, "W", 68, (-79, -81))):
+    for y in ys: u.add("fast-inserter", x, y, d, **filters(["calcite"]), **below("calcite", 4000)); u.add("passive-provider-chest", cx, y)
+u.pole(65, -74); u.pole(67, -74); u.pole(67, -78); u.pole(65, -78); u.write()
