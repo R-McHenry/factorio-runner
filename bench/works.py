@@ -68,7 +68,7 @@ def fly(bench, string, at, limit, step, count, stat=0, hurt=1, know=KNOW):
     return "\n".join(out)
 def many(jobs, step, count, stat=0):
     """jobs: (start, limit, blueprint string); four at a time, a bench each"""
-    import queue; free = queue.Queue(); [free.put(b) for b in ("rig", "rig2", "rig3", "rig4")]
+    import queue; free = queue.Queue(); [free.put(b) for b in os.environ.get("RIGS", "rig,rig2,rig3,rig4").split(",")]
     def one(j):
         b = free.get()
         try: return fly(b, j[2], j[0], j[1], step, count, stat)

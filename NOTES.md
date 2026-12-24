@@ -17,8 +17,11 @@ Started 2026-12-24 19:57 UTC. **BENCH** = private test game with free items. **R
 - **REAL attempts 7 and 8** (`log/real7.txt`, `log/real8.txt`): the hub was packed to the last slot, no iron ore got aboard, so no oxidizer on the inner legs; both drifted back. Stopped.
 - **REAL attempt 9** (`.game/real9`, `log/real9.txt`, `log/real9b.txt`): lighter load, 432 iron and 1050 carbon aboard, rockets held at 1000 on the pad. The first departure order was swallowed
   (state "no schedule") and ~290,000 ticks passed on the pad for nothing until it was told to go to the station by name (tick 476,245). Inner legs flown at 250 without a stop, last leg from tick ~512,000.
-  Speed by distance: 300 to 15 %, 250 to 50 %, 225 to 70 %, then 200. **Flying**; see the last line of `log/real9b.txt`.
+  Speed by distance: 300 to 15 %, 250 to 40 %, 210 after. At 190 to 210 km/s past half way the carbon ran out (chunks come in as density times speed), rounds and rockets stopped,
+  **lost at 51.6 % of the last leg** (`log/real9b.txt`). Loaded again from its save at 48 % with a fourth carbonic collector put in by hand (`start/carbon4a.lua`, `carbon4b.lua`): **lost at 61.5 %** (`log/real9d.txt`; a first go from the same save, `real9c.txt`, 55.7 %).
 - **REAL attempt 10**: the same again beside it; out of iron on the inner legs, drifted. Stopped at tick ~326,000.
+- **REAL attempt 11** (`.game/real11`, `log/real11*.txt`): empty map, fourth carbonic collector drawn in. Left at about tick 150,000 (42 min), last leg from tick ~204,000 (57 min), **lost at 41.4 %**
+  (tick 601,945): a hit on the ore side stopped carbon and iron together, rounds were gone within 30 s.
 - BENCH: the same ship put at 95 % of the last leg at full throttle (337 km/s) arrived at the shattered planet; so did one from 97 %.
 - Real means: the kit (`start/kit.lua`) gave research and a counted stock once. After that robots built the pad, silos lifted everything, the platform's hub
   built the ship from ghosts. The script only did what a player does by hand: paste, order goods, wire the pumps, put coolant barrels in, set the route, save.
@@ -81,3 +84,10 @@ Started 2026-12-24 19:57 UTC. **BENCH** = private test game with free items. **R
 - Spares for a whole crossing at 250 km/s, counted from that: about 2500 floor, 500 walls, 160 railguns, 3300 repair packs. All of it fits the hub.
 - Drawn and flown on the BENCH only: a floor maker (`ship/floor_maker`), an assembler making floor from the works' steel and cable. The steel foundry has none to spare, so it made nearly nothing and slowed the rounds.
 - 16 silos send the whole ship and its spares up in about 25 min; 8 take 53.
+
+### Sixth round: why the real ships die
+- Always the same end: some hit stops part of the works for half a minute, rounds reach 0, the rails fall silent, the hull goes within a minute. 18 rails fire 12.7 rounds/s, five assemblers made 12.9: nothing to recover with.
+- Steel and cable foundries stand at "full output", all round and rocket assemblers work without pause: assemblers are the limit, not ore. The explosives' single belt lane (120/s) is the next one.
+- Speed has a lower limit too: rocks are the works' food. At 50 % of the way 210 km/s starved the carbon line with three carbonic collectors.
+- Four middle launchers taken out so that the corner ones get rockets: no better (BENCH, 250 km/s at 60 %: 1100 floor lost in 1000 s against 450).
+- `ship/ship.py` now has a sixth round assembler and four carbonic collectors.

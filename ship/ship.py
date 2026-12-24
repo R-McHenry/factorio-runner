@@ -63,7 +63,7 @@ def made(h, name, x, y, recipe, mods, d=N, **k):
     """a machine with its recipe; gives back its pipe ends by fluid"""
     h.put(name, x, y, d, recipe=recipe, recipe_quality="normal", mods=mods, **k); w, t = SIZE[name]
     return {f: h.ports(x, y, w, t, d, f, c) for f, c in ENDS.get("cryo" if name[:4] == "cryo" and recipe == "explosives" else recipe, [])}
-LIMIT = {"iron-ore": 400, "copper-ore": 150, "carbon": 400, "sulfur": 400, "ice": 300, "calcite": 200, RND: 300, RKT: 2000, MAG: 800}
+LIMIT = {"iron-ore": 400, "copper-ore": 150, "carbon": 400, "sulfur": 400, "ice": 300, "calcite": 200, RND: int(os.environ.get("RNDMAX", 300)), RKT: 2000, MAG: 800}
 def crusher(h, x, y, up, kind, gives, dump=()):
     """an advanced crusher (2 wide, 3 high) with its top left at x,y between a chunk belt and the product belt. up: the chunk belt is above it.
        gives: product, limit in the hub; dump: the by-product, thrown overboard when the hub is full of it; the crusher stops when the main product is full. Returned chunks always go overboard."""
@@ -79,6 +79,11 @@ def crusher(h, x, y, up, kind, gives, dump=()):
         for k in range(-25, -19): h.hand(k, e + f, t, name="bulk-inserter"); h.hole.add((k, e + 2 * f))
     h.hand(x + 2, y + 1, E, f"{kind}-asteroid-chunk")
     for i, g in enumerate(dump): h.hand(x + 2, y + 2 * i, E, g, (g, ">", LIMIT[g] - 1))
+def sixth(h):
+    """a sixth assembler of rounds: 18 rails fire 12.7 a second and five made 12.9, so after any interruption the store never came back and the ship died of it. Long hands reach over to the explosives' belt."""
+    made(h, "assembling-machine-3", 15, 4, RND, [(S3, 4)]); h.hand(18, 4, W); h.hand(18, 5, W)
+    h.hand(13, 6, E, "explosives", name="long-handed-inserter"); h.hand(13, 5, W, RND, (RND, "<", LIMIT[RND]), name="long-handed-inserter")
+    for x, y in ((20, 4), (15, 1), (18, 1)): beacon(h, x, y)
 def works(h):
     # ---- catching (four carbonic: with three the works starved past half way at 190 km/s, one metallic is plenty): collectors in the pocket west of the works, mouths west. chunk belts: carbon above (y -6), metal and oxide a lane each below (y 6)
     for y, k in ((-9, "carbonic"), (-6, "carbonic"), (-3, "carbonic"), (0, "carbonic"), (3, "metallic"), (6, "oxide")):
@@ -134,8 +139,8 @@ def works(h):
     beacon(h, 11, 24)
     P["cable"] = made(h, "foundry", 20, 16, "casting-copper-cable", F4, E); h.hand(21, 21, S, "copper-cable"); h.hand(23, 21, S, "copper-cable")
     for y in (16, 18): h.hand(19, y, W, "copper-cable")                    # a lane carries 120 a second and five assemblers want 150: more cable where the first ones have emptied it
-    P["steel"] = made(h, "foundry", 20, 24, "casting-steel", F4, E); h.hand(21, 23, N, "steel-plate"); h.hand(23, 23, N, "steel-plate"); beacon(h, 14, 24); beacon(h, 17, 24); beacon(h, 15, 27); beacon(h, 15, 4); beacon(h, 18, 4)
-    h.belt((23, 22), (18, 22), (18, 7)); beacon(h, 15, 21) if False else None
+    P["steel"] = made(h, "foundry", 20, 24, "casting-steel", F4, E); h.hand(21, 23, N, "steel-plate"); h.hand(23, 23, N, "steel-plate"); beacon(h, 14, 24); beacon(h, 17, 24); beacon(h, 15, 27); sixth(h)
+    h.belt((23, 22), (18, 22), (18, 6), (19, 6), (19, 4)); beacon(h, 15, 21) if False else None
     for y in range(14, 31): h.put("stone-wall", 26, y); h.put("stone-wall", 27, y)          # a rampart: what drifts in from starboard breaks on it and not on the foundries; the hub puts it up again
     for x, y0, y1 in ((-25, 24, 30), (-24, 24, 30), (-25, 34, 39), (-24, 34, 39), (-22, 40, 50), (-21, 40, 50), (21, 41, 50), (22, 41, 50)):       # the same at the port side and beside the outer engines, which are hit first of all
         for y in range(y0, y1 + 1): h.put("stone-wall", x, y)
