@@ -99,7 +99,7 @@ def raise_stage(g,shop,name,W,idle=None,wait=1500,parts=None):
     idle and idle(); k,st=lacking(g,es)
     m=g.build(es); t=0
     for turn in range(15):
-        k={i:n for i,(n,h) in g.short().items()}
+        k={i:n for i,(n,h) in g.short().items() if i!='rocket-silo'}
         if k: g.say(name,'to make',k); shop.make(k,idle=idle)
         n0=None; same=0
         while t<wait and same<60:

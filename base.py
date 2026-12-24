@@ -459,5 +459,27 @@ PRE.append(S15)
 def depot():
     """a store at the front: provider chests by the north-east port"""
     w.begin('depot'); [w.put('passive-provider-chest',x,-16) for x in (242,243,244,245)]
-S16=[depot]
+def port_wet():
+    w.begin('port_wet'); w.put('roboport',7,-31)
+S16=[depot,lambda:(port_wet(),w.poles(SP))]
 PRE.append(S16)
+RING5=[(262,-72),(286,-78),(306,-62),(308,-42),(286,-28),(258,-46)]
+def mine_ne():
+    """the north-east iron field: two pairs of drill lines, each pair one belt of ore, home to the two old smelters"""
+    w.begin('mine_ne'); w.reserved={c for c in w.reserved if not(c[0]>196)}
+    for b in (-63,-56,-49,-42): 
+        xs=[x for x in pitch(270,10)]
+        mine(b,xs,W,270,max(x for x in xs)+2,'iron-ore',least=6)
+def mine_ne_out():
+    # each pair merges on a splitter west of the field
+    for a,b in ((-63,-56),(-49,-42)):
+        m=(a+b)//2; w.split(266,m,W); w.route((269,a),W,(267,m),W); w.route((269,b),W,(267,m+1),W)
+def ore_home():
+    w.begin('ore_home')
+    T=[(19,74),IRON2]
+    for (x,y),m in zip(T,(-60,-46)):
+        w.take(x,y); w.split(x,y,N)
+        w.route((265,m),W,(x+1,y+1),N)
+IRON2=(21,66)
+S17=[lambda:(mine_ne(),mine_ne_out(),w.poles(SP)),lambda:stands('guns5',RING5),ore_home]
+PRE.append(S17)

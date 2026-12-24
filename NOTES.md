@@ -6,7 +6,7 @@ clicking items into a machine from the map). No requester chest is ever placed: 
 robots sit in the first roboport and have never had an order.
 
 Standard map and kit (seed of the toolkit's kickoff, 2.1.28, Space Age, biters on). Everything is ghosts, deconstruction orders, item requests,
-recipes and research. No item is made by script. No bench game has given the run anything (`.game/bench` was only used to read the ground).
+recipes and research. No item is made by script. No bench game has given the run anything: `.game/bench` was used to read the ground and, with free items, to try out the space station (`ship.py`) before it is built for real.
 
 ## How it is built
 - `fac.py`: a drawing library of its own (tiles, a belt router and a pipe router by A*, greedy poles). Pure drawing.
@@ -28,6 +28,14 @@ recipes and research. No item is made by script. No bench game has given the run
 | 3:40 | steel, bricks |
 | 3:54 | oil |
 | 4:21 | blue science, 26 a minute |
+| 5:25 | ring of 25 stands of four gun turrets (a first go without it lost the reactor and five ports at 4:46; reloaded from 4:21) |
+| 6:33 | new roboports from red circuits: iron rows, south, south-east, rocket works |
+| 7:58 | rocket silo researched |
+| 8:06 | advanced oil, cracking, lubricant, solid and rocket fuel; the wet workshop (concrete, electric engines) |
+| 8:24 | rocket works in the east: 4 machines of low density structure, 3 of processing units, acid |
+| 10:05 | western stands, batteries |
+| 10:52 | 160 military packs from the workshop |
+| 11:29 | first blocks of guns at the nests by the north-east iron (one spawner of seven dead) |
 
 ## What went wrong, and what it was
 - The spider's robots take things apart too and keep what they take: its trunk is a network of its own. The stock is read from the roboports' network only.
@@ -36,3 +44,8 @@ recipes and research. No item is made by script. No bench game has given the run
 - Provider chests need red circuits. Until then plain iron chests, which robots empty on request (`PULL`).
 - Two roboports 52 apart are two networks. New ports need blue science, so the port at the iron rows moved east.
 - A study without its packs at the head of the queue stops every lab: `Study` only takes what the packs in hand allow.
+- **Magazines ran out at about 9:20** and 37 turrets stood empty: 120 turrets and part of the works were lost. Three benches now do nothing but rounds, gears and spare
+  turrets (`Watch` in `bench.py`), and every minute of the game each turret under six rounds gets ten.
+- Red circuits drained into a chest and blue science starved for an hour: chests on a belt need a bar.
+- A chest outside every port's 25 cells of logistic range does not exist for the robots, though they built it: 60 electric engines lay unseen for an hour.
+- Home's iron ore is nearly gone at hour 11 (53,000 left of 279,000).

@@ -1,0 +1,5 @@
+# What of the toolkit got in the way
+- `fk sim ... carry` (lua/carry.lua) cannot take things out of the spidertron's trunk: "no inventory" (it takes `chest` for a container; the trunk is `spider_trunk`).
+- `lua/carry.lua` says `asked` even when the item lies in no network; `stock` 0 is in the answer, but a caller that reads `ok` alone waits for ever.
+- A chest that robots can build at 55 cells but not reach at 25 looks whole. A word in the answer of `carry`/`stock` ("lies outside every port's logistic range") would have saved an hour of game.
+- The toolkit's plans are written ahead; this run wanted a loop that looks and decides, so it drives the game by its own RCON client (`game.py`) and uses the toolkit for the server, saves, the map and `carry`.
