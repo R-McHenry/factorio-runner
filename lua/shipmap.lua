@@ -1,0 +1,4 @@
+-- the ship's floor and what stands on it, a letter a cell
+local s for _,p in pairs(game.forces.player.platforms) do if p.name==(ARGS.kv.name or 'ship') then s=p.surface end end
+local M={} for _,e in pairs(s.find_entities_filtered{force='player'}) do local n=e.name=='entity-ghost' and e.ghost_name or e.name local b=e.bounding_box for x=math.floor(b.left_top.x+.2),math.floor(b.right_bottom.x-.2) do for y=math.floor(b.left_top.y+.2),math.floor(b.right_bottom.y-.2) do M[x..','..y]=({['inserter']='i',['gun-turret']='G',['solar-panel']='S',['space-platform-hub']='H',['medium-electric-pole']='|',['asteroid-collector']='C',['pipe-to-ground']='u',['assembling-machine-2']='A'})[n] or n:sub(1,1) end end end
+for y=-14,26 do local r='' for x=-16,22 do local t=s.get_tile(x,y).name r=r..(M[x..','..y] or (t:find('foundation') and '.' or ' ')) end rcon.print(string.format('%4d ',y)..r) end

@@ -13,7 +13,7 @@ for k in range(8):
 W.autopole(g); W.connect(g)
 CY, BX = -143, 315; g = 'cu4p'; BY = -72
 for x, y in ((302, -86), (330, -132), (379, -156), (428, -156), (477, -156), (526, -156)): W.add(g, 'roboport', x, y)
-for x, y in ((270, -66), (292, -84), (310, -104), (322, -131), (348, -146), (377, -146), (406, -146), (435, -146), (464, -146), (493, -146), (518, -153)): W.add(g, 'big-electric-pole', x, y)
+for x, y in ((270, -66), (292, -84), (310, -104), (322, -131), (348, -146), (377, -146), (406, -146), (433, -146), (464, -146), (493, -146), (518, -153)): W.add(g, 'big-electric-pole', x, y)
 W.autopole(g); W.connect(g)
 g = 'cu4'
 W.belt(g, [(557, CY), (512, CY), (512, -150), (BX, -150), (BX, BY), (92, BY)])
@@ -40,3 +40,12 @@ g = 'stfeed'      # eastern plates by robot into the big steel row
 for x, y, d in ((-50, 70, 'W'), (-48, 70, 'E')):
     hand(g, x, y, d, 'fast-inserter'); W.add(g, 'requester-chest', x + D[d][0], y, **reqs(iron_plate=600))
 W.autopole(g); W.connect(g); trim(g)
+g = 'iron3'      # the rich middle of the eastern iron: a second belt that joins the first beside the patch
+W.belt(g, [(305, -56), (272, -56), (272, -47)])
+for k in range(10):
+    x = 277 + 3 * k
+    for y, d in ((-58, 'S'), (-54, 'N')):
+        try: W.add(g, 'electric-mining-drill', x, y, d)
+        except Clash: print('no drill', x, y)
+W.autopole(g); W.connect(g); trim(g)
+W.variants['pole433'] = ['fkp 3 pole433', 'e bp433 big-electric-pole 433,-146']; W.flush()
