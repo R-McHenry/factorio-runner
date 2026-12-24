@@ -398,6 +398,7 @@ f.write()
 # (found by trying every free 8x8 place around the labs)
 px, py, hx, hy, d, p = -68, 16, -64, 15, "W", [(-63, 15), (-58, 15)]     # a pad stands on even cells only: drawn on odd ones it snaps over its neighbours
 f = site.layer("pad"); f.add("cargo-landing-pad", px, py); f.add("inserter", hx, hy, d, **filters(["space-science-pack"])); f.belt(p)
+f.add("transport-belt", -64, 14, "E")       # an empty belt behind the blue packs' turn: they side-load, one lane, and leave the other to the white ones
 f.pole(*min(((math.dist((x, y), (hx, hy)), (x, y)) for x in range(hx - 3, hx + 4) for y in range(hy - 3, hy + 4) if (x, y) not in site.cells and (x, y) not in ground()))[1]); f.write()
 print("pad", px, py, "belt", p)
 # -- 21: a port beside the silo: it stood just past every net's logistic reach, and the platforms' orders are flown to the silo itself

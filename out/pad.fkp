@@ -7,10 +7,9 @@ e pad5 transport-belt -61,15 E
 e pad6 transport-belt -60,15 E
 e pad7 transport-belt -59,15 E
 e pad8 transport-belt -58,15 E
-e pad9 medium-electric-pole -64,14
-e scipw2 medium-electric-pole -58,9
+e pad9 transport-belt -64,14 E
+e pad10 medium-electric-pole -64,16
 e labrows77 medium-electric-pole -58,17
 e labrows79 medium-electric-pole -58,20
-w 0 copper pad9 labrows77
-w 0 copper pad9 scipw2
-w 0 copper pad9 labrows79
+w 0 copper pad10 labrows77
+w 0 copper pad10 labrows79
