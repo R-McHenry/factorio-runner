@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# The second half, after play_all.sh: the stone is spent and the ship gets its engines.  play_stone.sh FOLDER
+# Order matters: better modules stand in labs, packs and furnaces BEFORE a stone is touched. 775 stone stays for 1,410 rails; the rest becomes bricks.
+cd "$(dirname "$0")/.."; f=$1; g() { python -m fk game --sim --folder .game/$f --file challenge/lua/"$@"; }
+d() { python challenge/drive.py $f "$@" research=challenge/research_all.txt | tail -2; }; say() { echo "== $* ($(date +%H:%M))"; }
+B="pipe=60"; have() { python -m fk game --sim --folder .game/$f --file challenge/lua/have.lua go $1; }
+say bricks; g bill.lua u=1 $B productivity-module=8 productivity-module-2=6; d 30 20m until=productivity-module-2:4
+g smelt.lua go n=2 bricks=9999 modules=productivity-module-2; g bill.lua ring=S stone=30; g bill.lua u=1 $B
+for k in $(seq 60); do d 0.17 10m >/dev/null; [ "$(have stone)" -le 780 ] && break; done; g smelt.lua go steel=1 n=2; g bill.lua ring=S stone=0; have stone; have stone-brick
+say "packs of stone"; g bill.lua u=1 $B stone-wall=20 grenade=10 piercing-rounds-magazine=10 iron-stick=60; g bill.lua u=2 rail=20 electric-furnace=1 productivity-module=4 transport-belt=30 inserter=20 firearm-magazine=20
+g bill.lua ring=N stone=24 iron-stick=24 rail=30 stone-brick=18 stone-wall=8 grenade=8 >/dev/null; g limit.lua go military-science-pack=150 >/dev/null
+# walls stop when the bricks left are what the purple packs' furnaces want
+for k in $(seq 900); do d 0.17 10m >/dev/null; b=$(have stone-brick); p=$(have made:production-science-pack); [ $((k % 30)) = 0 ] && echo "bricks $b purple $p military $(have made:military-science-pack)"
+ [ "$b" -le $(( (158 - p) * 10 / 3 + 20 )) ] && [ -z "$w" ] && { w=1; say "walls end"; g bill.lua u=1 $B iron-stick=60; }
+ [ "$p" -ge 156 ] && [ -z "$r" ] && { r=1; say "rails end"; g bill.lua u=2 transport-belt=30 inserter=20; }
+ [ -n "$w" ] && [ -n "$r" ] && break; done
+python challenge/stone.py $f
