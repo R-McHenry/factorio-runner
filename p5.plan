@@ -18,12 +18,12 @@ from p4
   when built r2 or time >= 2400m
   when built r or time >= 2400m
   when built l or time >= 2400m
+  save p5
+  stop
 ]
 [ on kee1 repeat 1m when alert no-research do research electric-energy-distribution-1 plastics advanced-circuit sulfur-processing
   on kee2 repeat 1m when alert no-research do research chemical-science-pack advanced-oil-processing concrete lubricant electric-engine
   on kee3 repeat 1m when alert no-research do research advanced-material-processing battery robotics advanced-material-processing-2 logistic-robotics
   on kee4 repeat 1m when alert no-research do research processing-unit low-density-structure flammables rocket-fuel rocket-silo
-] )
-save p5
-stop ]
+] ) ]
 end +2500m

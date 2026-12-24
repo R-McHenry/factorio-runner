@@ -17,11 +17,11 @@ from p3
   w: paste out/wet.fkp @0,0 ghosts
   z: paste out/fnd3.fkp @0,0 ghosts
   when built z or time >= 1200m
+  save p4
+  stop
 ]
 [ on kee1 repeat 1m when alert no-research do research electric-energy-distribution-1 plastics advanced-circuit sulfur-processing
   on kee2 repeat 1m when alert no-research do research chemical-science-pack advanced-oil-processing concrete lubricant electric-engine
   on kee3 repeat 1m when alert no-research do research advanced-material-processing battery robotics advanced-material-processing-2 logistic-robotics
-] )
-save p4
-stop ]
+] ) ]
 end +1300m

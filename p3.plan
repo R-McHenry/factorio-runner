@@ -7,11 +7,12 @@ from p2
   when built k or time >= 420m
   when research foundry
   save steam
-  decon -26,-6,-7,2
+  decon -36,4,-28,12
   at +45s
   z: paste out/fnd1.fkp @0,0 ghosts
   when built z
   at +60s
+  decon -26,-6,-7,2
   decon -6,-6,2,2
   decon -6,4,2,12
   decon -36,4,-28,12
@@ -23,6 +24,9 @@ from p2
   when built f
   when built s
   when built e
+  when time >= 181m
+  save p3
+  stop
 ]
 [
   tg0: game --file ../fk/library/spider.lua go 100,-60
@@ -198,11 +202,8 @@ from p2
   when arrived kit-spider or time >= 400m
   tlr: game --file ../fk/library/spider.lua requests construction-robot=10:10
   tlx: game --file ../fk/library/spider.lua trash unrequested=yes
-  at +90s
 ]
 [ on kee1 repeat 1m when alert no-research do research electric-energy-distribution-1 plastics advanced-circuit sulfur-processing
   on kee2 repeat 1m when alert no-research do research chemical-science-pack advanced-oil-processing concrete
-] )
-save p3
-stop ]
+] ) ]
 end +500m

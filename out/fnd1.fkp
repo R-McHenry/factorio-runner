@@ -1,115 +1,135 @@
 fkp 3 fnd1
 e fnd11 offshore-pump -33,-76
-e fnd12 pipe-to-ground -33,-75
-e fnd13 pipe-to-ground -33,-65 S
-e fnd14 pipe-to-ground -33,-64
-e fnd15 pipe-to-ground -33,-54 S
-e fnd16 pipe-to-ground -33,-53
-e fnd17 pipe-to-ground -33,-50 S
-e fnd18 pipe -33,-49
-e fnd19 pipe -32,-49
-e fnd110 pipe -31,-49
-e fnd111 pipe -30,-49
-e fnd112 pipe -29,-49
-e fnd113 pipe -28,-49
-e fnd114 pipe -27,-49
-e fnd115 pipe -26,-49
-e fnd116 pipe -25,-49
-e fnd117 pipe -24,-49
-e fnd118 pipe -23,-49
-e fnd119 pipe -22,-49
-e fnd120 pipe -21,-49
-e fnd121 pipe -20,-49
-e fnd122 pipe -19,-49
-e fnd123 pipe -18,-49
-e fnd124 pipe -17,-49
-e fnd125 pipe -16,-49
-e fnd126 pipe -15,-49
-e fnd127 requester-chest -20,-46 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
-e fnd128 fast-inserter -21,-46 E
-e fnd129 fast-inserter -19,-46 W
-e fnd130 foundry -24,-46 S recipe=molten-iron-from-lava
-e fnd131 foundry -16,-46 S recipe=molten-copper-from-lava
-e fnd132 pipe -25,-43
-e fnd133 pipe -24,-43
-e fnd134 pipe -23,-43
-e fnd135 pipe -17,-43
-e fnd136 pipe -16,-43
-e fnd137 pipe -15,-43
-e fnd138 foundry -24,-40 S recipe=casting-iron
-e fnd139 foundry -16,-40 S recipe=casting-copper
-e fnd140 fast-inserter -21,-39 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
-e fnd141 storage-chest -20,-39 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e fnd142 fast-inserter -19,-39 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1200,"first_signal":{"name":"copper-plate","type":"item"}}'
-e fnd143 fast-inserter -27,-46 E
-e fnd144 fast-inserter -13,-46 W
-e fnd145 transport-belt -28,-45
-e fnd146 transport-belt -28,-46
-e fnd147 underground-belt -28,-47 ug=in
-e fnd148 underground-belt -28,-51 ug=out
-e fnd149 transport-belt -12,-45
-e fnd150 transport-belt -12,-46
-e fnd151 transport-belt -12,-47
-e fnd152 transport-belt -12,-48
-e fnd153 transport-belt -12,-49
-e fnd154 transport-belt -12,-50
-e fnd155 transport-belt -12,-51
-e fnd156 transport-belt -12,-52 W
-e fnd157 transport-belt -13,-52 W
-e fnd158 transport-belt -14,-52 W
-e fnd159 transport-belt -15,-52 W
-e fnd160 transport-belt -16,-52 W
-e fnd161 transport-belt -17,-52 W
-e fnd162 transport-belt -18,-52 W
-e fnd163 transport-belt -19,-52 W
-e fnd164 transport-belt -20,-52 W
-e fnd165 transport-belt -21,-52 W
-e fnd166 transport-belt -22,-52 W
-e fnd167 transport-belt -23,-52 W
-e fnd168 transport-belt -24,-52 W
-e fnd169 transport-belt -25,-52 W
-e fnd170 transport-belt -26,-52 W
-e fnd171 transport-belt -27,-52 W
-e fnd172 transport-belt -28,-52
-e fnd173 transport-belt -28,-53
-e fnd174 transport-belt -28,-54
-e fnd175 transport-belt -28,-55
-e fnd176 transport-belt -28,-56
-e fnd177 transport-belt -28,-57
-e fnd178 transport-belt -28,-58
-e fnd179 transport-belt -28,-59
-e fnd180 transport-belt -28,-60
-e fnd181 transport-belt -28,-61
-e fnd182 transport-belt -28,-62
-e fnd183 transport-belt -28,-63
-e fnd184 transport-belt -28,-64
-e fnd185 transport-belt -28,-65
-e fnd186 transport-belt -28,-66
-e fnd187 transport-belt -28,-67
-e fnd188 transport-belt -28,-68
-e fnd189 transport-belt -28,-69
-e fnd190 transport-belt -28,-70 E
-e fnd191 transport-belt -27,-70 E
-e fnd192 transport-belt -26,-70 E
-e fnd193 fast-inserter -28,-71 S
-e fnd194 fast-inserter -27,-71 S
-e fnd195 fast-inserter -26,-71 S
-e fnd196 medium-electric-pole -12,-29
-e fnd197 medium-electric-pole -16,-34
-e fnd198 medium-electric-pole -20,-37
-e fnd199 medium-electric-pole -20,-44
-e fnd1100 medium-electric-pole -28,-44
-e fnd1101 medium-electric-pole -11,-44
-e fnd1102 medium-electric-pole -29,-51
-e fnd1103 medium-electric-pole -29,-60
-e fnd1104 medium-electric-pole -29,-69
+e fnd12 pipe -33,-75
+e fnd13 pipe -33,-74
+e fnd14 pipe -33,-73
+e fnd15 pipe -33,-72
+e fnd16 pipe -33,-71
+e fnd17 pipe -33,-70
+e fnd18 pipe -33,-69
+e fnd19 pipe -33,-68
+e fnd110 pipe -33,-67
+e fnd111 pipe -33,-66
+e fnd112 pipe -33,-65
+e fnd113 pipe -33,-64
+e fnd114 pipe -33,-63
+e fnd115 pipe -33,-62
+e fnd116 pipe -33,-61
+e fnd117 pipe -33,-60
+e fnd118 pipe -33,-59
+e fnd119 pipe -33,-58
+e fnd120 pipe -33,-57
+e fnd121 pipe -33,-56
+e fnd122 pipe -33,-55
+e fnd123 pipe -33,-54
+e fnd124 pipe -33,-53
+e fnd125 pipe -33,-52
+e fnd126 pipe -33,-51
+e fnd127 pipe -33,-50
+e fnd128 pipe -33,-49
+e fnd129 pipe -32,-49
+e fnd130 pipe -31,-49
+e fnd131 pipe -30,-49
+e fnd132 pipe -29,-49
+e fnd133 pipe -28,-49
+e fnd134 pipe -27,-49
+e fnd135 pipe -26,-49
+e fnd136 pipe -25,-49
+e fnd137 pipe -24,-49
+e fnd138 pipe -23,-49
+e fnd139 pipe -22,-49
+e fnd140 pipe -21,-49
+e fnd141 pipe -20,-49
+e fnd142 pipe -19,-49
+e fnd143 pipe -18,-49
+e fnd144 pipe -17,-49
+e fnd145 pipe -16,-49
+e fnd146 pipe -15,-49
+e fnd147 requester-chest -20,-46 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
+e fnd148 fast-inserter -21,-46 E
+e fnd149 fast-inserter -19,-46 W
+e fnd150 foundry -24,-46 S recipe=molten-iron-from-lava
+e fnd151 foundry -16,-46 S recipe=molten-copper-from-lava
+e fnd152 pipe -25,-43
+e fnd153 pipe -24,-43
+e fnd154 pipe -23,-43
+e fnd155 pipe -17,-43
+e fnd156 pipe -16,-43
+e fnd157 pipe -15,-43
+e fnd158 foundry -24,-40 S recipe=casting-iron
+e fnd159 foundry -16,-40 S recipe=casting-copper
+e fnd160 fast-inserter -21,-39 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fnd161 storage-chest -20,-39 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e fnd162 fast-inserter -19,-39 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1200,"first_signal":{"name":"copper-plate","type":"item"}}'
+e fnd163 fast-inserter -27,-46 E
+e fnd164 fast-inserter -13,-46 W
+e fnd165 transport-belt -28,-45
+e fnd166 transport-belt -28,-46
+e fnd167 underground-belt -28,-47 ug=in
+e fnd168 underground-belt -28,-51 ug=out
+e fnd169 transport-belt -12,-45
+e fnd170 transport-belt -12,-46
+e fnd171 transport-belt -12,-47
+e fnd172 transport-belt -12,-48
+e fnd173 transport-belt -12,-49
+e fnd174 transport-belt -12,-50
+e fnd175 transport-belt -12,-51
+e fnd176 transport-belt -12,-52 W
+e fnd177 transport-belt -13,-52 W
+e fnd178 transport-belt -14,-52 W
+e fnd179 transport-belt -15,-52 W
+e fnd180 transport-belt -16,-52 W
+e fnd181 transport-belt -17,-52 W
+e fnd182 transport-belt -18,-52 W
+e fnd183 transport-belt -19,-52 W
+e fnd184 transport-belt -20,-52 W
+e fnd185 transport-belt -21,-52 W
+e fnd186 transport-belt -22,-52 W
+e fnd187 transport-belt -23,-52 W
+e fnd188 transport-belt -24,-52 W
+e fnd189 transport-belt -25,-52 W
+e fnd190 transport-belt -26,-52 W
+e fnd191 transport-belt -27,-52 W
+e fnd192 transport-belt -28,-52
+e fnd193 transport-belt -28,-53
+e fnd194 transport-belt -28,-54
+e fnd195 transport-belt -28,-55
+e fnd196 transport-belt -28,-56
+e fnd197 transport-belt -28,-57
+e fnd198 transport-belt -28,-58
+e fnd199 transport-belt -28,-59
+e fnd1100 transport-belt -28,-60
+e fnd1101 transport-belt -28,-61
+e fnd1102 transport-belt -28,-62
+e fnd1103 transport-belt -28,-63
+e fnd1104 transport-belt -28,-64
+e fnd1105 transport-belt -28,-65
+e fnd1106 transport-belt -28,-66
+e fnd1107 transport-belt -28,-67
+e fnd1108 transport-belt -28,-68
+e fnd1109 transport-belt -28,-69
+e fnd1110 transport-belt -28,-70 E
+e fnd1111 transport-belt -27,-70 E
+e fnd1112 transport-belt -26,-70 E
+e fnd1113 fast-inserter -28,-71 S
+e fnd1114 fast-inserter -27,-71 S
+e fnd1115 fast-inserter -26,-71 S
+e fnd1116 medium-electric-pole -12,-29
+e fnd1117 medium-electric-pole -16,-34
+e fnd1118 medium-electric-pole -20,-37
+e fnd1119 medium-electric-pole -20,-44
+e fnd1120 medium-electric-pole -28,-44
+e fnd1121 medium-electric-pole -11,-44
+e fnd1122 medium-electric-pole -29,-51
+e fnd1123 medium-electric-pole -29,-60
+e fnd1124 medium-electric-pole -29,-69
 e kit10 medium-electric-pole -12,-21
-w 0 copper fnd198 fnd197
-w 0 copper fnd197 fnd196
-w 0 copper fnd199 fnd198
-w 0 copper fnd1102 fnd1100
-w 0 copper fnd196 kit10
-w 0 copper fnd1100 fnd199
-w 0 copper fnd1101 fnd199
-w 0 copper fnd1103 fnd1102
-w 0 copper fnd1104 fnd1103
+w 0 copper fnd1118 fnd1117
+w 0 copper fnd1117 fnd1116
+w 0 copper fnd1119 fnd1118
+w 0 copper fnd1122 fnd1120
+w 0 copper fnd1116 kit10
+w 0 copper fnd1120 fnd1119
+w 0 copper fnd1121 fnd1119
+w 0 copper fnd1123 fnd1122
+w 0 copper fnd1124 fnd1123

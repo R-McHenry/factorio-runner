@@ -17,8 +17,8 @@ e c12 medium-electric-pole -9,23
 e c13 medium-electric-pole -9,32
 e p32 medium-electric-pole 16,-21
 e p33 medium-electric-pole 24,-23
-e fnd196 medium-electric-pole -12,-29
-e fnd197 medium-electric-pole -16,-34
+e fnd1116 medium-electric-pole -12,-29
+e fnd1117 medium-electric-pole -16,-34
 e wet16 medium-electric-pole 6,31
 e wet17 medium-electric-pole 10,35
 e wet47 medium-electric-pole 4,28
@@ -33,8 +33,8 @@ e mall368 medium-electric-pole -12,0
 w 0 copper c12 c13
 w 0 copper c12 labs13
 w 0 copper c12 mall350
-w 0 copper fnd196 fnd197
-w 0 copper fnd196 kit10
+w 0 copper fnd1116 fnd1117
+w 0 copper fnd1116 kit10
 w 0 copper kit10 kit11
 w 0 copper kit10 kit12
 w 0 copper kit10 kit13

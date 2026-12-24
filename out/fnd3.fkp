@@ -9,7 +9,7 @@ e fnd37 foundry -30,-40 S recipe=casting-steel
 e fnd38 fast-inserter -30,-37 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2400,"first_signal":{"name":"steel-plate","type":"item"}}'
 e fnd39 active-provider-chest -30,-36
 e fnd310 medium-electric-pole -27,-36
-e fnd198 medium-electric-pole -20,-37
-e fnd1100 medium-electric-pole -28,-44
-w 0 copper fnd310 fnd198
-w 0 copper fnd310 fnd1100
+e fnd1118 medium-electric-pole -20,-37
+e fnd1120 medium-electric-pole -28,-44
+w 0 copper fnd310 fnd1118
+w 0 copper fnd310 fnd1120

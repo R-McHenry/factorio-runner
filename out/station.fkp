@@ -1,53 +1,70 @@
 fkp 3 station
-e station1 asteroid-collector -3,-7 chunk-filter='["oxide-asteroid-chunk"]'
-e station2 inserter -3,-5
-e station3 asteroid-collector 1,-7 chunk-filter='["oxide-asteroid-chunk"]'
-e station4 inserter 1,-5
-e station5 asteroid-collector -7,0 W chunk-filter='["oxide-asteroid-chunk"]'
-e station6 inserter -5,0 W
-e station7 crusher 6,-2 recipe=oxide-asteroid-crushing
-e station8 inserter 4,-3 W filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
-e station9 inserter 4,-1 E
-e station10 assembling-machine-2 6,2 recipe=space-science-pack
-e station11 inserter 4,1 W
-e station12 inserter 4,3 E
-e station13 inserter 3,-5 S
-e station14 gun-turret 4,-6
-e station15 inserter -5,-3 E
-e station16 gun-turret -6,-3
-e station17 inserter -5,3 E
-e station18 gun-turret -6,4
-e station19 inserter 4,-4 W
-e station20 gun-turret 6,-4
-e station21 inserter 2,4
-e station22 gun-turret 3,6
-e station23 assembling-machine-2 -3,6 recipe=firearm-magazine
-e station24 inserter -2,4 S
-e station25 inserter -4,4 circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"firearm-magazine","type":"item"}}'
-e station26 solar-panel 0,6
-e station27 solar-panel 5,6
-e station28 solar-panel -1,9
-e station29 solar-panel 2,9
-e station30 solar-panel 5,9
-e station31 solar-panel -1,13
-e station32 solar-panel 2,13
-e station33 solar-panel 5,13
-e station34 medium-electric-pole -1,-5
-e station35 medium-electric-pole 2,-5
-e station36 medium-electric-pole -5,-2
-e station37 medium-electric-pole -5,2
-e station38 medium-electric-pole 0,4
-e station39 medium-electric-pole 4,0
-e station40 medium-electric-pole 2,7
-e station41 medium-electric-pole 2,11
-w 0 copper station35 station34
-w 0 copper station40 station38
-w 0 copper station37 station36
-w 0 copper station41 station40
-w 0 copper station36 station34
-w 0 copper station38 station37
-w 0 copper station39 station35
-w 0 copper station39 station38
-w 0 copper station39 station34
-w 0 copper station36 station35
-w 0 copper station40 station37
+e station1 inserter -4,4 circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e station2 asteroid-collector -3,-7 chunk-filter='["oxide-asteroid-chunk"]'
+e station3 inserter -3,-5 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}'
+e station4 asteroid-collector 1,-7 chunk-filter='["oxide-asteroid-chunk"]'
+e station5 inserter 1,-5 circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}'
+e station6 asteroid-collector -7,-1 W chunk-filter='["metallic-asteroid-chunk"]'
+e station7 inserter -5,-1 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"metallic-asteroid-chunk","type":"item"}}'
+e station8 crusher 6,-2 recipe=oxide-asteroid-crushing
+e station9 inserter 4,-3 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"ice","type":"item"}}' filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
+e station10 inserter 4,-1 E
+e station11 crusher 1,6 recipe=metallic-asteroid-crushing
+e station12 inserter 0,4 circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-ore","type":"item"}}' filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e station13 inserter 1,4 S
+e station14 electric-furnace -7,2
+e station15 inserter -5,1 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}' filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e station16 inserter -5,3 W
+e station17 assembling-machine-2 6,2 recipe=space-science-pack
+e station18 inserter 4,1 W
+e station19 inserter 4,3 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"space-science-pack","type":"item"}}'
+e station20 assembling-machine-2 -3,6 recipe=firearm-magazine
+e station21 inserter -2,4 S
+e station22 inserter 3,-5 S
+e station23 gun-turret 4,-6
+e station24 inserter -5,-4 E
+e station25 gun-turret -6,-4
+e station26 inserter -5,6 E
+e station27 gun-turret -6,6
+e station28 inserter 4,-4 W
+e station29 gun-turret 6,-4
+e station30 inserter 2,4
+e station31 gun-turret 3,6
+e station32 solar-panel 5,6
+e station33 solar-panel -1,9
+e station34 solar-panel 2,9
+e station35 solar-panel 5,9
+e station36 solar-panel -1,13
+e station37 solar-panel 2,13
+e station38 solar-panel 5,13
+e station39 solar-panel -1,17
+e station40 solar-panel 2,17
+e station41 solar-panel 5,17
+e station42 medium-electric-pole -1,-5
+e station43 medium-electric-pole 2,-5
+e station44 medium-electric-pole -5,-2
+e station45 medium-electric-pole -5,2
+e station46 medium-electric-pole -1,4
+e station47 medium-electric-pole 4,0
+e station48 medium-electric-pole 2,7
+e station49 medium-electric-pole 2,11
+e station50 medium-electric-pole 2,15
+w 0 copper station43 station42
+w 0 copper station45 station44
+w 0 copper station49 station48
+w 0 copper station50 station49
+w 0 copper station48 station46
+w 0 copper station46 station45
+w 0 copper station44 station42
+w 0 copper station47 station43
+w 0 copper station47 station46
+w 0 copper station47 station42
+w 0 copper station44 station43
+w 0 copper station50 station48
+w 1 red station1 station15
+w 2 red station15 station7
+w 3 red station1 station12
+w 4 red station12 station19
+w 5 red station7 station3
+w 6 red station3 station5
+w 7 red station5 station9

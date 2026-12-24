@@ -4,7 +4,7 @@ e brick2 electric-furnace -9,-51
 e brick3 inserter -9,-53 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"stone-brick","type":"item"}}'
 e brick4 passive-provider-chest -9,-54
 e brick5 medium-electric-pole -11,-53
-e fnd1101 medium-electric-pole -11,-44
+e fnd1121 medium-electric-pole -11,-44
 e silo25 medium-electric-pole -7,-46
 w 0 copper brick5 silo25
-w 0 copper brick5 fnd1101
+w 0 copper brick5 fnd1121

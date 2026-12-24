@@ -121,7 +121,7 @@ u.write()
 
 # -- 7: the first four foundries: lava down from the pool, one melter and one caster for each metal
 z = site.layer("fnd1")
-z.add("offshore-pump", -33, -76, "N"); z.pipe(-33, -75, -33, -50); z.line("pipe", -33, -49, -15, -49)
+z.add("offshore-pump", -33, -76, "N"); z.pipe(-33, -75, -33, -50, ug=False); z.line("pipe", -33, -49, -15, -49)
 z.add("requester-chest", -20, -46, **requests({"calcite": 40}))
 z.add("fast-inserter", -21, -46, "E"); z.add("fast-inserter", -19, -46, "W")
 z.add("foundry", -24, -46, "S", recipe="molten-iron-from-lava"); z.add("foundry", -16, -46, "S", recipe="molten-copper-from-lava")

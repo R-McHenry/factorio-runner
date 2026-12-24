@@ -33,7 +33,7 @@ from p5
   on kee2 repeat 1m when alert no-research do research chemical-science-pack advanced-oil-processing concrete lubricant electric-engine
   on kee3 repeat 1m when alert no-research do research advanced-material-processing battery robotics advanced-material-processing-2 logistic-robotics construction-robotics
   on kee4 repeat 1m when alert no-research do research processing-unit low-density-structure flammables rocket-fuel rocket-silo
-  on kee5 repeat 1m when alert no-research do research modules mining-productivity productivity-module electric-energy-accumulators
+  on kee5 repeat 1m when alert no-research do research gun-turret physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 electric-energy-accumulators modules productivity-module mining-productivity
 ] )
 ]
 end +4000m
