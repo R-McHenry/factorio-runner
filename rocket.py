@@ -20,9 +20,9 @@ def under(S, x0, y0, x1, y1, d): S._one("underground-belt", x0, y0, d); S.e[next
 def ports():
     S = Sheet2(); S.put("roboport", 70, -44); S.put("roboport", 120, -64)
     for y in (-34, -20): S.tile("inserter", 90, y, 4); S.tile("passive-provider-chest", 89, y, bar=9)          # circuits and cable of the blue works for the robots
-    S.chain(MP, [(95, -32), (90, -31)]); S.chain(MP, [(95, -21), (90, -22)])
-    k = S.chain(MP, [(118, -34), (118, -41), (117, -47), (110, -51)]); S.chain(MP, [(110, -61), (117, -62)])
-    S.chain(MP, [(92, -73), (84, -73), (78, -66), (71, -69), (63, -67), (57, -66)]); S.chain(MP, [(63, -67), (70, -62), (70, -55), (70, -47)]); return S
+    S.chain(MP, [(96, -32), (90, -31)]); S.chain(MP, [(96, -21), (90, -22)])
+    k = S.chain(MP, [(118, -34), (118, -41), (117, -47), (110, -51), (110, -58), (117, -61)]); S.chain(MP, [(81, -12), (80, -20), (80, -28), (80, -36), (79, -44), (72, -46)])
+    S.chain(MP, [(92, -73), (84, -72), (79, -66), (71, -69), (63, -67), (57, -66)]); S.chain(MP, [(63, -67), (70, -62), (71, -54), (72, -46)]); return S
 SPLITS = [(132, 11, 4), (156, 4, 4), (165, 4, 4)]
 def packs_hook():
     """Red and green packs (packs.fk): iron off the row to Load, copper off the column to the space works, robots for what it makes."""

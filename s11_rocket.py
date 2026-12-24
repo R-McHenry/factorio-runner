@@ -1,4 +1,5 @@
 """Stage 11: more labs, robots further out, the new chemistry, the space works, the silo."""
+import sys
 from s10_works import *
 import rocket
 from rocket import *
@@ -16,7 +17,7 @@ def ask_for(r, x, y, want):
     slots = " ".join(f"sec.set_slot({i + 1},{{value={{type='item',name='{k}',quality='normal',comparator='='}},min={n}}})" for i, (k, n) in enumerate(want.items()))
     return r.lua(f"local q=game.surfaces.nauvis.find_entities_filtered{{name='requester-chest',position={{{x}+.5,{y}+.5}},radius=0.4}}[1] if not q then rcon.print('no chest at {x},{y}') return end local p=q.get_requester_point() while p.sections_count>0 do p.remove_section(1) end local sec=p.add_section() {slots} rcon.print('asks')")
 def begin(name, want, sheets=None):
-    r = Run(); r.load(name); sp = Spider(r); w = Workshop(r, Yard(benches(r), Quads(r, QUAD)), want); w.benches = [0, 1, 100, 101]; w.speed = .75; g = Guard(r, w, sp); g.sheets = {**SHEETS, "town 1": works.town_now, **(sheets or {})}; return r, sp, w, g
+    r = Run(); r.load(name); sp = Spider(r); w = Workshop(r, Yard(benches(r), Quads(r, QUAD)), want); w.benches = [0, 1, 100, 101]; w.speed = .75; g = Guard(r, w, sp); g.sheets = {**SHEETS, "town 1": works.town_now, **(sheets or {})}; works.town_now.__defaults__[0][0] = name > "s11a"; return r, sp, w, g
 FIRST = ["research-speed-3", "advanced-oil-processing", "low-density-structure", "lubricant", "electric-engine", "processing-unit", "rocket-fuel", "advanced-material-processing-2", "robotics", "construction-robotics", "logistic-robotics", "rocket-silo", "worker-robots-speed-2", "laser", "research-speed-4"]
 def borrow(r):
     """Home's iron is gone, and without iron no provider chest can be made to tap the line's: three storage chests move there instead."""
@@ -25,13 +26,39 @@ def borrow(r):
     r.decon(121, 1, 123, 1); [S.tile("storage-chest", x, 1) for x in (121, 122, 123)]; r.lay(S, "chests at the iron taps"); r.go(60 * SEC); r.say(r.ghosts())
 def main(r, sp, w, g):
     r.agenda = list(FIRST); r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study()
-    borrow(r); r.lay(more_labs(), "nine more labs"); w.want = {"passive-provider-chest": 3, "inserter": 80, "transport-belt": 260, "roboport": 2, "electronic-circuit": 200, "iron-gear-wheel": 150, "copper-cable": 200}
+    ask_for(r, 78, -12, {"plastic-bar": 1})                         # 2,000 blue packs wait for red and green ones: the plastic goes to the benches first
+    borrow(r); r.lay(more_labs(), "nine more labs"); w.want = {"passive-provider-chest": 3, "advanced-circuit": 150, "inserter": 80, "transport-belt": 260, "roboport": 2, "electronic-circuit": 200, "iron-gear-wheel": 150, "copper-cable": 200}
     w.until(lambda: r.ghosts().get("lab", 0) == 0, "labs", limit=60 * MIN, hook=g.look)
     w.until(lambda: r.stock("roboport") >= 2, "roboports", limit=60 * MIN, hook=g.look); r.lay(ports(), "robots further out"); w.until(lambda: r.ghosts()["_"] == 0, "robots further out", limit=20 * MIN, hook=g.look); r.save("s11a")
 def chem(r, sp, w, g):
     """The parts are made first, so the old oil works stands still only while robots swap the pipes."""
-    B = {"pipe": 160, "pipe-to-ground": 60, "chemical-plant": 5, "assembling-machine-2": 39, "long-handed-inserter": 40, "inserter": 46, "fast-inserter": 46, "storage-tank": 1, "transport-belt": 1150, "underground-belt": 46, "splitter": 12, "medium-electric-pole": 66, "passive-provider-chest": 6, "roboport": 1}
+    B = {"advanced-circuit": 60, "pipe": 160, "pipe-to-ground": 60, "chemical-plant": 5, "assembling-machine-2": 39, "long-handed-inserter": 40, "inserter": 46, "fast-inserter": 46, "storage-tank": 1, "transport-belt": 1150, "underground-belt": 46, "splitter": 12, "medium-electric-pole": 66, "passive-provider-chest": 6, "roboport": 1}
     w.want = {**B, "electronic-circuit": 200, "iron-gear-wheel": 200}
     w.until(lambda: not {k for k in B if r.stock(k) < B[k]}, "parts of the rocket works", limit=180 * MIN, hook=g.look); r.save("s11b")
+def wires_ok(r):
+    """Machines without power, by place: a missing wire shows here."""
+    return r.js("local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{force='player',type={'assembling-machine','inserter','roboport','chemical-plant','oil-refinery','lab','mining-drill','radar','rocket-silo'}}) do if e.status==defines.entity_status.no_power or (e.type~='inserter' and not e.is_connected_to_electric_network()) then o[#o+1]=e.name..' '..math.floor(e.position.x)..','..math.floor(e.position.y) end end o[#o+1]='' return o")[:-1]
+def iron2(r, sp, w, g):
+    """The second row of the iron mine, by the spider; the loading hands become fast ones."""
+    works.town_now.__defaults__[0][0] = True; g.__dict__.pop("_d", None); S = works.second_row(Sheet2()); sp.crew_in(); need = {"fast-inserter": 12, "splitter": 1, **patch(S, lost(r, S)).bill()}; need.pop("rail", 0)
+    w.until(lambda: all(r.stock(k) >= n for k, n in need.items()), "parts of the second row", limit=60 * MIN, hook=g.look); sp.load({**need, "transport-belt": need["transport-belt"] + 4}); sp.walk((120, 24), (237, -30), (252, -48))
+    r.say(r.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name='inserter',area={{240,-46},{246,-24}}}) do if e.order_upgrade{target='fast-inserter',force='player'} then n=n+1 end end rcon.print(n..' hands to be faster')"))
+    r.lay(patch(S, [k for k in lost(r, S) if k[0] != "splitter"]), "second row"); r.splice((249, -45, 8)); sp.build([(252, -48), (252, -40), (262, -58), (284, -58), (300, -58)]); r.say("left", lost(r, S)); sp.walk((14, 4)); r.save("s11r")
+def lay_works(r, sp, w, g):
+    """Packs first, then the space works; the science quads give their chests to the chemistry."""
+    sp.unload(); r.lay(packs_hook(), "packs on the line"); r.built("a port for the packs", limit=20 * MIN, leave=0) ; r.paste("out/packs.fkp"); r.splice(SPLITS[2])
+    r.paste("out/space.fkp"); r.lay(feeds(), "feeds of the space works"); r.splice(SPLITS[0]); r.splice(SPLITS[1])
+    w.want = {"electronic-circuit": 100, "iron-gear-wheel": 100, "engine-unit": 150}
+    w.until(lambda: r.ghosts()["_"] == 0, "packs and space works", limit=60 * MIN, hook=g.look); r.go(60 * SEC); r.say("no power:", wires_ok(r)); r.save("s11c")
+def lay_chem(r, sp, w, g):
+    x, y = QUAD[1]; r.decon(x - 4, y - 4, x + 4, y + 4); w.benches.remove(101); w.B.job.pop(101, None); r.go(60 * SEC)
+    swap(r, "out/oil.fkp", "out/chem.fkp"); r.paste("out/chem.fkp"); w.until(lambda: r.ghosts()["_"] == 0, "the chemistry", limit=40 * MIN, hook=g.look)
+    r.say(ask_for(r, 29, -14, {"coal": 60, "iron-plate": 20}), ask_for(r, 24, -31, {"engine-unit": 10, "electronic-circuit": 40, "stone-brick": 50, "iron-ore": 20}), ask_for(r, 78, -12, {"plastic-bar": 200}), ask_for(r, 78, -9, {"steel-plate": 200}))
+    r.go(60 * SEC); r.say("no power:", wires_ok(r)); r.save("s11d")
 if __name__ == "__main__":
-    r, sp, w, g = begin("s10c", {}); main(r, sp, w, g); chem(r, sp, w, g)
+    a = sys.argv[1] if len(sys.argv) > 1 else "s10c"; r, sp, w, g = begin(a, {})
+    if a == "s10c": main(r, sp, w, g); a = "s11a"
+    if a == "s11a": iron2(r, sp, w, g); a = "s11r"
+    if a == "s11r": chem(r, sp, w, g); a = "s11b"
+    if a == "s11b": lay_works(r, sp, w, g); a = "s11c"
+    if a == "s11c": lay_chem(r, sp, w, g)

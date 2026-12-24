@@ -10,10 +10,15 @@ def hook():
     k = S.chain(MP, [(137, 14), (130, 14), (129, 8), (124, 2), (118, -3), (113, -4)]); S.wire(k[0], S.put(BIG, 137, 23))   # power, up to a pole of the works
     return S
 PLATES = (153, 8, 0)                                       # a splitter into the plate belt on its way to Load
-def town_now():
+def second_row(S):
+    """Sixteen more drills north of the first row; the two belts meet in a splitter, so the stop's belt runs full."""
+    mine(S, 277, -59, 4); S.belt((304, -59), (249, -59), (249, -46)); k = min((k for k in S.e if k[0] == MP and k[2] == -59.5), key=lambda k: k[1])
+    S.wire(k, S.put(MP, 276.5, -50.5)); S.splitter(249, -45, 8); return S
+def town_now(row2=[False]):
     """Town 1 as it stands once the works hangs on it: this, not the first drawing, is what gets mended."""
     S = whole(); stop = next(k for k in S.e if k[0] == "train-stop" and abs(k[1] - 111) < 1 and abs(k[2] - 15) < 1); S.e.pop(stop)
-    S.wires = [w for w in S.wires if stop not in (w[0], w[2])]; S.merge(hook()); S.splitter(*PLATES); S.splitter(200, 57, 4); return S
+    S.wires = [w for w in S.wires if stop not in (w[0], w[2])]; S.merge(hook()); S.splitter(*PLATES); S.splitter(200, 57, 4)
+    return second_row(S) if row2[0] else S
 def join(r, *pairs):
     """Copper wire by hand between two poles already standing, each named by a point near it."""
     for a, b in pairs:
