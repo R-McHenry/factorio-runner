@@ -1,0 +1,97 @@
+"""The north: oil, steel, engines, red circuits, blue packs, the rocket's goods. Imported by design.py's World after the home stages are drawn."""
+from design import *
+import design as D
+AM = AM1; STORE = "passive-provider-chest"; RC, PL, SU, ST = "advanced-circuit", "plastic-bar", "sulfur", "steel-plate"
+def tap(x, y, frm, item, n, kind="inserter"):
+    """A hand that keeps n of an item in a chest the robots reach."""
+    dx, dy = DV[frm]; w.hand(x, y, frm, kind, filt=item, cond=(item, n)); w.add(STORE, x - dx, y - dy)
+def cell(name, x, y, d=0, **a): return w.add(name, x, y, d, **a)
+def ptg(x0, y0, x1, y1):
+    """A pair of undergrounds between two cells on a line, both ends open away from each other."""
+    d = E if x1 > x0 else W if x1 < x0 else S if y1 > y0 else N
+    w.add("pipe-to-ground", x0, y0, (d + 2) % 4); w.add("pipe-to-ground", x1, y1, d)
+def pp(*cells): [w.add("pipe", *c) for c in cells]
+# ---------------------------------------------------------------- oil: three wells, two refineries
+w.begin("wells")
+for x in (6, 11, 16): w.mid("pumpjack", x, -10, N)
+pp((7, -12)); ptg(8, -12, 10, -12); pp((11, -12), (12, -12)); ptg(13, -12, 16, -12); pp((17, -12)); ptg(18, -12, 20, -12); pp((21, -12), (21, -13), (21, -14), (11, -13), (11, -14))
+w.begin("refine")
+for x in (10, 20): w.mid("oil-refinery", x, -17, N, recipe="basic-oil-processing")
+w.begin("gas")                                                 # gas y=-23, up x=12 to the header y=-30, west to x=6, north
+pp(*[(12, y) for y in range(-20, -31, -1)]); ptg(13, -23, 21, -23); pp(*[(22, y) for y in range(-20, -24, -1)])
+ptg(11, -30, 7, -30); pp((6, -30)); ptg(6, -31, 6, -40); ptg(6, -41, 6, -48); pp((6, -49), (7, -49), (8, -49)); ptg(6, -50, 6, -53); pp((6, -54), (7, -54), (7, -53)); ptg(8, -53, 10, -53); pp((11, -53), (11, -54))
+w.begin("water")
+pp((-6, -46), (-6, -47)); ptg(-5, -47, -3, -47); ptg(-2, -47, 8, -47)
+w.begin("crack")                                               # advanced oil: heavy to light, light to gas; water y=-13 and y=-24
+pp((9, -14), (9, -13)); ptg(10, -13, 18, -13); pp((19, -13), (19, -14))
+ptg(-5, -24, 5, -24); ptg(6, -24, 8, -24); pp((9, -24), (9, -25)); ptg(10, -24, 15, -24); pp((16, -24), (16, -25)); ptg(17, -24, 25, -24); pp((26, -24), (26, -25))
+ptg(5, -13, -5, -13); ptg(8, -13, 6, -13)
+pp((8, -20), (8, -21), (7, -21), *[(7, y) for y in range(-22, -26, -1)]); ptg(9, -21, 17, -21); pp((18, -20), (18, -21))
+pp((10, -20), (10, -21), (10, -22)); ptg(11, -22, 13, -22); pp(*[(14, y) for y in range(-22, -26, -1)]); ptg(15, -22, 19, -22); pp((20, -20), (20, -21), (20, -22)); ptg(21, -22, 23, -22); pp(*[(24, y) for y in range(-22, -26, -1)])
+w.mid("chemical-plant", 8, -27, S, recipe="heavy-oil-cracking"); [w.mid("chemical-plant", x, -27, S, recipe="light-oil-cracking") for x in (15, 25)]
+pp((9, -29), (10, -29)); ptg(10, -28, 10, -23)
+ptg(13, -30, 15, -30); pp((16, -29), (16, -30)); ptg(17, -30, 25, -30); pp((26, -29), (26, -30))
+w.begin("lube"); ptg(19, -21, 28, -21); ptg(29, -21, 32, -21); pp(*[(33, y) for y in range(-21, -26, -1)]); w.mid("chemical-plant", 32, -27, S, recipe="lubricant")
+pp((33, -29), (33, -30), *[(x, -31) for x in range(33, 40)])
+for x in (33, 39): w.mid(AM2, x, -33, S, recipe="electric-engine-unit")
+w.req(36, -33, engine_unit=8, electronic_circuit=16); w.hand(35, -33, E); w.hand(37, -33, W); w.hand(31, -33, E); w.add(STORE, 30, -33); w.hand(41, -33, W); w.add(STORE, 42, -33)
+w.begin("fuel"); ptg(25, -22, 34, -22); ptg(35, -22, 38, -22); pp(*[(39, y) for y in range(-22, -26, -1)]); ptg(40, -22, 41, -22); pp(*[(42, y) for y in range(-22, -26, -1)])
+w.mid("chemical-plant", 38, -27, S, recipe="solid-fuel-from-light-oil"); w.hand(40, -27, W, FAST); w.mid(AM2, 42, -27, S, recipe="rocket-fuel"); w.hand(44, -27, W); w.add(STORE, 45, -27)
+# ---------------------------------------------------------------- trunks
+w.begin("trunks")
+w.add("splitter", 3, -13, N); w.run([(3, -14), (3, -64), (46, -64)]); w.run([(4, -14), (4, -37)]); w.add("splitter", 4, -38, N)
+w.run([(4, -39), (4, -46), (10, -46), (10, -45)]); w.run([(1, -13), (1, -65), (46, -65)])
+w.run([(5, -39), (40, -39), (40, -42)]); 
+w.begin("coal3"); drills("coal", 50, 41, 3, vertical=False)
+w.run([(41, 50), (76, 50), (76, -36), (12, -36)]); w.add("splitter", 11, -37, W)
+w.run([(10, -37), (10, -43)]); w.run([(10, -36), (7, -36), (7, -52), (14, -52)])
+# ---------------------------------------------------------------- steel, then engines on the same two belts
+SY = -44
+w.begin("steel"); w.run([(10, SY), (38, SY)]); w.run([(12, SY + 1), (38, SY + 1)]); w.tunnel(39, SY + 1, E, 2); smelter(E, 11, SY, 4)
+w.begin("port4"); w.add("roboport", 46, -34)
+w.begin("engines"); w.run([(40, -43), (40, SY), (85, SY)]); w.run([(42, SY + 1), (85, SY + 1)]); w.run([(42, -37), (86, -37), (86, -50), (46, -50)])
+for k in range(11):
+    c = 43 + 4 * k; e = k % 2; r = "engine-unit" if e else (G_ if k % 4 == 0 else "pipe")
+    for y, near, lo, sd in ((-47, SY + 1 - 2, S, 1), (-40, SY + 2, N, -1)):
+        w.mid(AM2 if e else AM1, c, y, 0, recipe=r)
+        if sd > 0: w.hand(c, SY - 1, S, LONG if e else "inserter", filt=ST if e else F_)
+        else: w.hand(c, SY + 2, N, "inserter" if e else LONG, filt=ST if e else F_)
+        if e: w.hand(c - 2, y, W); w.hand(c + 2, y, E); w.hand(c, -49 if sd > 0 else -38, S if sd > 0 else N)
+# ---------------------------------------------------------------- circuits: cables and boards on copper (y=-65) and iron (y=-64)
+def cab(x, y, top): w.add(AM1, x, y, 0, recipe="copper-cable"); w.hand(x + 1, -66 if top else -63, S if top else N, FAST if top else LONG, filt=U_)
+def brd(x, y, top):
+    w.add(AM1, x, y, 0, recipe=C_); w.hand(x, -66 if top else -63, S if top else N, LONG if top else FAST, filt=F_)
+    for yy in (y, y + 1): w.hand(x - 1, yy, W); w.hand(x + 3, yy, E)
+    w.hand(x + 1, -70 if top else -59, S if top else N, FAST)
+w.begin("ec")
+[cab(x, -62, 0) for x in (8, 16, 24, 28, 31, 34)]; [brd(x, -62, 0) for x in (12, 20)]
+[w.hand(x + i, -59, N, LONG) for x in (28, 31, 34) for i in (0, 2)]
+w.run([(8, -58), (44, -58)]); w.run([(44, -57), (16, -57)])
+w.begin("plastic")
+for x in (9, 13): w.mid("chemical-plant", x, -55, W if x == 9 else W, recipe="plastic-bar"); w.hand(x, -57, S, FAST); w.hand(x, -53, S)
+w.begin("sulfur"); w.mid("chemical-plant", 10, -48, W, recipe="sulfur"); w.hand(10, -50, S)
+w.begin("rc"); w.run([(10, -51), (82, -51)])
+for k in range(9): x = 16 + 3 * k; w.add(AM2, x, -55, 0, recipe=RC); w.hand(x, -56, N); w.hand(x + 1, -56, N, LONG, filt=(C_, PL)); w.hand(x + 1, -52, N)
+w.begin("blue"); w.run([(46, -57), (88, -57), (88, 34), (38, 34)])
+for k in range(12): x = 46 + 3 * k; w.add(AM2, x, -55, 0, recipe="chemical-science-pack"); w.hand(x, -52, S, filt=(RC, SU)); w.hand(x + 1, -52, S, LONG); w.hand(x + 1, -56, S)
+w.begin("port5"); w.add("roboport", 50, -64)
+# ---------------------------------------------------------------- processing units
+w.begin("ec2"); [cab(x, -69, 1) for x in (8, 16, 24, 32)]; [brd(x, -69, 1) for x in (12, 20, 28)]; w.run([(12, -71), (44, -71)])
+w.begin("pu")
+for x in (35, 41): w.mid(AM2, x, -74, N, recipe="processing-unit"); w.hand(x, -72, S, FAST)
+w.req(38, -74, advanced_circuit=12); w.hand(37, -74, E); w.hand(39, -74, W)
+w.hand(33, -74, E); w.add(STORE, 32, -74); w.hand(43, -74, W); w.add(STORE, 44, -74)
+pp((35, -76), *[(x, -77) for x in range(35, 42)], (41, -76))
+w.mid("chemical-plant", 30, -77, W, recipe="sulfuric-acid"); pp((32, -76), (33, -76), (34, -76)); w.hand(30, -75, S); w.add("iron-chest", 30, -74)
+w.anc("offshore-pump", -6, -62, W); pp((-5, -62)); ptg(-5, -63, -5, -72); ptg(-5, -73, -5, -75); pp((-5, -76)); ptg(-4, -76, 6, -76); ptg(7, -76, 17, -76); ptg(18, -76, 28, -76)
+# ---------------------------------------------------------------- what the robots may take
+w.begin("taps0"); tap(45, -42, N, ST, 400)
+w.begin("taps")
+tap(49, -42, N, ST, 1200); tap(53, -42, N, ST, 1200); tap(45, -52, S, RC, 60); tap(47, -65, W, U_, 200); tap(47, -64, W, F_, 100); tap(45, -58, W, PL, 200); tap(45, -71, W, C_, 200); tap(45, -50, E, "engine-unit", 60); tap(12, -48, W, SU, 60)
+# ---------------------------------------------------------------- the rocket's goods
+w.begin("lds"); w.req(56, -18, copper_plate=80, steel_plate=8, plastic_bar=20)
+for x, a, b, c in ((53, 55, 51, 50), (59, 57, 61, 62)): w.mid(AM2, x, -18, 0, recipe="low-density-structure"); w.hand(a, -18, E if a < 56 else W, FAST); w.hand(b, -18, E if b < 56 else W); w.add(STORE, c, -18)
+w.begin("concrete"); ptg(27, -24, 37, -24); ptg(38, -24, 47, -24); w.mid(AM2, 49, -24, W, recipe="concrete"); w.req(49, -21, stone_brick=20, iron_ore=4); w.hand(49, -22, S); w.hand(49, -26, S); w.add(STORE, 49, -27)
+w.begin("brick"); w.req(70, -14, stone=40, coal=5); w.hand(70, -15, S); w.add("stone-furnace", 70, -17); w.hand(72, -17, W); w.add(STORE, 73, -17); w.hand(70, -13, N); w.add("stone-furnace", 70, -12); w.hand(72, -12, W); w.add(STORE, 73, -12)
+w.begin("silo"); w.mid("rocket-silo", 62, -28, 0, recipe="rocket-part"); w.req(62, -22, processing_unit=10, low_density_structure=10, rocket_fuel=10); w.hand(62, -23, S, FAST)
+NORTH = "wells refine gas water trunks coal3 port4 steel taps0 engines ec plastic sulfur rc blue port5 crack lube fuel ec2 pu taps lds concrete brick silo".split()

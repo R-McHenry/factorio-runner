@@ -1,19 +1,20 @@
 fkp 3 power1
 inst s module origin 0,0 rot 0 box -300,-300,300,300
+w 0 copper s/m0 s/m1
+w 0 copper s/m0 s/m4044
 w 0 copper s/m1 s/m2
 w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
 w 0 copper s/m3 s/m5
 w 0 copper s/m5 s/m6
-w port copper s/m0 s/m2364
-w port copper s/m2359 s/m2360
-w port copper s/m2360 s/m2361
-w port copper s/m2361 s/m2362
-w port copper s/m2362 s/m2363
-w port copper s/m2362 s/m2366
-w port copper s/m2363 s/m2364
-w port copper s/m2365 s/m2366
-e s/m0 medium-electric-pole 8,11 power=port
+w 0 copper s/m4039 s/m4040
+w 0 copper s/m4040 s/m4041
+w 0 copper s/m4041 s/m4042
+w 0 copper s/m4042 s/m4043
+w 0 copper s/m4042 s/m4046
+w 0 copper s/m4043 s/m4044
+w 0 copper s/m4045 s/m4046
+e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
 e s/m3 medium-electric-pole 14,14
@@ -72,11 +73,11 @@ e s/m55 pipe -6,-12
 e s/m56 pipe -6,-11
 e s/m57 pipe -7,-11
 e s/m58 pipe -8,-11
-e s/m2359 medium-electric-pole -8,-34 power=port
-e s/m2360 medium-electric-pole -4,-26 power=port
-e s/m2361 medium-electric-pole 0,-18 power=port
-e s/m2362 medium-electric-pole 0,-9 power=port
-e s/m2363 medium-electric-pole 5,-2 power=port
-e s/m2364 medium-electric-pole 5,7 power=port
-e s/m2365 medium-electric-pole -12,-7 power=port
-e s/m2366 medium-electric-pole -3,-7 power=port
+e s/m4039 medium-electric-pole -8,-34
+e s/m4040 medium-electric-pole -4,-26
+e s/m4041 medium-electric-pole 0,-18
+e s/m4042 medium-electric-pole 0,-9
+e s/m4043 medium-electric-pole 5,-2
+e s/m4044 medium-electric-pole 5,7
+e s/m4045 medium-electric-pole -12,-7
+e s/m4046 medium-electric-pole -3,-7

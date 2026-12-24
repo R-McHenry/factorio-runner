@@ -167,10 +167,11 @@ w.begin("labs3"); [labs(k) for k in range(8, 12)]
 iron(-26, -23, 67, 3, "iron4"); w.begin("plate4"); w.run([(-22, 58), (-22, 27), (3, 27), (3, -12)])
 iron(-19, -15, 67, 3, "iron3"); w.begin("plate3"); w.run([(-14, 58), (-14, 28), (4, 28), (4, -12)])
 
+exec(open(os.path.join(HERE, "north.py")).read().split("import design as D\n")[1])
 # the order the stages are built in: each one's poles stand on those of the stages before it
-ORDER = "kit boil power1 port1 mall1 trunk1 iron2 plate2 mall0 mall2a mall2l mall2d coal1 iron2d iron2e port3 trunk2 copper2 platecu2 copper2d iron2b coal2 sticks quarry mall2b mall2c mall3 copper2b power2 mall4 copper1 platecu1 iron1 iron1d plate1 sci0 red green labs0 labs1 labs2 labs3".split()
+ORDER = "kit boil power1 port1 mall1 trunk1 iron2 plate2 mall0 mall2a mall2l mall2d coal1 iron2d iron2e port3 trunk2 copper2 platecu2 copper2d iron2b coal2 sticks quarry mall2b mall2c mall3 copper2b power2 mall4 iron1 iron1d plate1 sci0 red green labs0 labs1 labs2 labs3 copper1 platecu1 iron4 iron4d plate4 iron3 iron3d plate3".split() + NORTH
 w.stages = ORDER + [s for s in w.stages if s not in ORDER]
-SMALL = "quarry mall2b mall2c mall3 mall4 power2 sci0 labs0 red green labs1 labs2 labs3".split()      # wired with small poles: the kit has 93 medium ones
+SMALL = "quarry mall2b mall2c mall3 mall4 power2 sci0 labs0 red green labs1 labs2 labs3 iron4d".split() + [s for s in NORTH if s not in ("wells", "port4", "steel")]      # wired with small poles: the kit has 93 medium ones
 def finish():
     for st in w.stages[1:]: w.begin(st); w.poles(SP if st in SMALL else MP)
 if __name__ == "__main__":
