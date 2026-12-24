@@ -213,8 +213,8 @@ SBILL = {"iron-ore": 90, "copper-ore": 45, "iron-plate": 60}
 CHUNK = {"metallic-asteroid-chunk": 18, "carbonic-asteroid-chunk": 16, "oxide-asteroid-chunk": 10}
 OVER = {"iron-ore": 300, "copper-ore": 150, "iron-plate": 600, "copper-plate": 400, "carbon": 500, "sulfur": 200, "ice": 300, "calcite": 150}
 # what the free builder keeps in the hub, by stage; it makes the first of these (in the game's order) that is short
-BUILD1 = {"lab": 4, "pipe": 60, "bulk-inserter": 4}
-BUILD2 = {"inserter": 30, "transport-belt": 40, "assembling-machine-1": 4}
+BUILD1 = {"lab": 4, "pipe": 60}
+BUILD2 = {"inserter": 30, "transport-belt": 40, "fast-inserter": 4, "bulk-inserter": 4}
 
 
 ROWS = {W: [16, 6, -4, -14, -24, -34], E: [36, 26, 16, 6, -4, -14, -24, -34]}
@@ -242,7 +242,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     M, C, O = ["iron-ore", "copper-ore"], ["carbon", "sulfur"], ["ice", "calcite"]
     crusher("cm1", W, Y[1], "advanced-metallic-asteroid-crushing", ("copper-plate", 250), M)
     crusher("cm2", E, Y[1], "advanced-metallic-asteroid-crushing", ("copper-plate", 250), M)
-    crusher("cc1", W, Y[3], "carbonic-asteroid-crushing", ("carbon", 450), C)
+    crusher("cc1", W, Y[3], "carbonic-asteroid-crushing", ("carbon", 150), C)
     crusher("cc2", E, Y[3], "advanced-carbonic-asteroid-crushing", ("sulfur", 200), C)
     crusher("co1", W, Y[5], "oxide-asteroid-crushing", ("ice", 300), O)
     crusher("co2", E, Y[5], "advanced-oxide-asteroid-crushing", ("calcite", 100), O)
@@ -283,6 +283,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     s.net("red", [K, D + ".in"]); s.net("green", [D + ".in", "Sfar", B.rdW, B.rdE] + ([] if fly else [B.rsW, B.rsE]))
     chunky = [f"{h}{q}{i}" for q in (W, E) for i in range(len(ROWS[q])) for h in ("hand", "col")] + ([] if fly else [f"{h}{q}{i}" for q in (W, E) for i in (0, 1) for h in ("hands", "cols")])
     if fly: engines(s, B); chunky += bow(s, B)
+    if stage >= 12: chunky += rim(s, B)
     s.net("red", [D + ".out"] + B.poles + chunky)
     # ---- north: assembly and fluids
     quick = not early and stage != 9      # stage 11: s9 with quick belts and big hands in the north
@@ -375,6 +376,23 @@ def bow(s, B):
             gun(f"s{side}{-y}", -23 if q < 0 else 18, y, -22 if q < 0 else 16, y, inward); pole(-22 if q < 0 else 16, y + 1)
     for side, q, inward in ((W, -1, E), (E, 1, W)):
         for i, y in enumerate(ROWS[side]): B.add(f"gung{side}{i}", "gun-turret", -17 if q < 0 else 18, y - 4); B.add(f"gung{side}{i}_in", "inserter", 16 * q, y - 4, inward)
+    return hear
+
+
+def rim(s, B):
+    """at rest: a belt from the bow round both sides of the north half, with eleven more collectors along it. Real cells. Returns what hears which chunks are wanted"""
+    def pole(x, y): k = s.add(f"rim{x}_{y}".replace("-", "m"), POLE, x, y); B.poles.append(k)
+    hear = []; F = -63
+    for side, q, inward in ((W, -1, E), (E, 1, W)):
+        edge = -21 if q < 0 else 15
+        run = [(x, F, side) for x in range(-1 if q < 0 else 0, edge, q)] + [(edge, y, S) for y in range(F, -19 if q < 0 else -37)]
+        if q < 0: run += [(x, -19, E) for x in range(-21, -15)] + [(-15, -19, S), (-15, -18, S)]
+        for i, (x, y, d) in enumerate(run): s.add(f"rim{side}{i}", "transport-belt", x, y, d)
+        def col(k, x, y, hx, hy, d): s.add(f"colr{k}", "asteroid-collector", x, y, d, circuit_set_filters=True); s.add(f"handr{k}", "inserter", hx, hy, d, use_filters=True, circuit_set_filters=True); hear.extend([f"colr{k}", f"handr{k}"])
+        for i, x in enumerate((-4, -14) if q < 0 else (5, 13)): col(f"f{side}{i}", x, F - 3, x, F - 1, N); pole(x + (1 if q > 0 else 2), F - 1)
+        if q < 0: pole(-9, F - 1); pole(-20, F - 1)
+        for i, y in enumerate((-58, -48, -38, -28) if q < 0 else (-57, -47)): col(f"s{side}{i}", -24 if q < 0 else 18, y, -22 if q < 0 else 16, y, side); pole(-22 if q < 0 else 16, y + 1)
+        for y in (-53, -43, -33, -23) if q < 0 else (-61, -52, -42): pole(-22 if q < 0 else 16, y)
     return hear
 
 
