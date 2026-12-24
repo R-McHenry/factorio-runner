@@ -14,7 +14,7 @@ def bridge(w, st, hands, net_from, net_to, belt, board_, k, a):
 
 PACKS = ["automation-science-pack", "logistic-science-pack", "chemical-science-pack"]
 def ring3(w):
-    st = "ring3_a"; r = Ring(w, 46, "ring3", n=13, st=st, x0=52); w.r3 = r
+    st = "ring3_a"; r = Ring(w, 46, "ring3", n=12, st=st, x0=52); w.r3 = r
     # from the first loop to the second: steel, and now the packs
     g = w.at[43, 33]; g.attrs = {}; w.todo = [t for t in w.todo if t[0] is not g]; g.stage = st
     bridge(w, st, [(35, 33, "W")], "ring", "ring2", w.at[42, 33], {"steel-plate": 30, PACKS[0]: 25, PACKS[1]: 25}, (42, 37), (42, 36))
@@ -23,7 +23,7 @@ def ring3(w):
     bridge(w, st, [(83, 37, "N"), (84, 37, "N")], "ring2", "ring3", b[3], {p: 50 for p in PACKS}, (85, 40), (86, 41))
     with w.stage(st): w.put("transport-belt", 84, 38, "W"); w.pole(88, 41, "main")
     for row in "TB":
-        for k in range(13):
+        for k in range(12):
             if row == "T" and k in (9, 10): continue
             r.lab(row, k, "labs3_" + ("a" if k < 7 else "b"), gate=("chemical-science-pack", ">", 2))
     return r
@@ -32,6 +32,12 @@ def labrow(w, r, row, ks, st):
     for k in ks:
         x = r.xc(k); u = row == "U"
         with w.stage(st): w.put("lab", x, r.y0 + (3 if u else 9)); w.put("inserter", x, r.y0 + (1 if u else 11), "N" if u else "S", on=("chemical-science-pack", ">", 2), wire="red:" + r.net)
+
+def iron1b(w):
+    """A second way in for iron, from the eastern smelter: the western one feeds the steel and the first loop and is not enough for both."""
+    with w.stage("iron1b"):
+        e = w.at.pop((40, 32)); del w.ents[e.key]; w.put("splitter", 40, 32, "N"); w.put("transport-belt", 39, 31, "W"); w.belt([(38, 31), (36, 31)])
+    w.r1.gate(35, 31, "W", "iron-plate", 170, "iron1b")
 
 def ring1c(w):
     """The loop on fast belts (yellow trunks can then never fill a lane, so what joins further on finds gaps); the cable and circuit makers of the first hour give way to packs."""
@@ -54,7 +60,7 @@ def fastring(w, r, name):
     w.retune(name, es); print(name, len(es))
 
 def all_labs():
-    w = all_blue(); guard(w); w.plan1c = ring1c(w); r = ring3(w); labrow(w, r, "U", range(13), "labs3_c"); labrow(w, r, "L", range(13), "labs3_c"); return w
+    w = all_blue(); guard(w); w.plan1c = ring1c(w); iron1b(w); r = ring3(w); labrow(w, r, "U", range(12), "labs3_c"); labrow(w, r, "L", range(12), "labs3_c"); return w
 
 if __name__ == "__main__":
     w = all_labs(); w.write(); recap(w); fastring(w, w.r1, "fast1"); fastring(w, w.r2, "fast2"); print("\n".join(w.plan1c))

@@ -10,6 +10,7 @@ decon 21,39,23,42
 decon -24,39,-23,39
 [ at +20s
   paste out/ring1c.fkp @0,0 ghosts
+  paste out/iron1b.fkp @0,0 ghosts
   paste out/cable40.fkp @0,0 ghosts
   save labs0
   when have fast-transport-belt >= 132
@@ -19,10 +20,12 @@ decon -24,39,-23,39
   paste out/fast2.fkp @0,0 ghosts
   save fast
 ]
-[ a: paste out/ring3_a.fkp @0,0 ghosts
+[ decon 35,33,35,33                      # this hand hung on the first loop's wire; as the bridge it must not
+  at +25s
+  a: paste out/ring3_a.fkp @0,0 ghosts
   b: paste out/labs3_a.fkp @0,0 ghosts
   when built a and built b
   save labs
   paste out/labs3_b.fkp @0,0 ghosts
 ]
-end +60m
+end +600m

@@ -1,0 +1,10 @@
+fkp 3 iron1b
+cover power
+w 0 red w/medium555 w/transport2639
+e w/medium555 medium-electric-pole 30,32
+e w/splitter2634 splitter 40,32
+e w/transport2635 transport-belt 39,31 W
+e w/transport2636 transport-belt 38,31 W
+e w/transport2637 transport-belt 37,31 W
+e w/transport2638 transport-belt 36,31 W
+e w/transport2639 transport-belt 35,31 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":170,"first_signal":{"name":"iron-plate","type":"item"}}'

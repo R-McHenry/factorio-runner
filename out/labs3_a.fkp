@@ -7,13 +7,13 @@ w 3 red w/medium2744 w/inserter2786
 w 4 red w/medium2744 w/inserter2788
 w 5 red w/medium2745 w/inserter2790
 w 6 red w/medium2745 w/inserter2792
-w 7 red w/medium2756 w/inserter2802
-w 8 red w/medium2757 w/inserter2804
-w 9 red w/medium2757 w/inserter2806
-w 10 red w/medium2758 w/inserter2808
-w 11 red w/medium2758 w/inserter2810
-w 12 red w/medium2759 w/inserter2812
-w 13 red w/medium2759 w/inserter2814
+w 7 red w/medium2756 w/inserter2800
+w 8 red w/medium2757 w/inserter2802
+w 9 red w/medium2757 w/inserter2804
+w 10 red w/medium2758 w/inserter2806
+w 11 red w/medium2758 w/inserter2808
+w 12 red w/medium2759 w/inserter2810
+w 13 red w/medium2759 w/inserter2812
 w 14 copper w/medium2743 w/medium2742
 w 15 copper w/medium2744 w/medium2743
 w 16 copper w/medium2745 w/medium2744
@@ -30,13 +30,13 @@ e w/inserter2786 inserter 64,45 S circuit_enabled=true circuit_condition='{"comp
 e w/inserter2788 inserter 67,45 S circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/inserter2790 inserter 70,45 S circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/inserter2792 inserter 73,45 S circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2802 inserter 55,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2804 inserter 58,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2806 inserter 61,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2808 inserter 64,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2810 inserter 67,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2812 inserter 70,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
-e w/inserter2814 inserter 73,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/inserter2800 inserter 55,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/inserter2802 inserter 58,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/inserter2804 inserter 61,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/inserter2806 inserter 64,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/inserter2808 inserter 67,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/inserter2810 inserter 70,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/inserter2812 inserter 73,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
 e w/lab2779 lab 55,43
 e w/lab2781 lab 58,43
 e w/lab2783 lab 61,43
@@ -44,13 +44,13 @@ e w/lab2785 lab 64,43
 e w/lab2787 lab 67,43
 e w/lab2789 lab 70,43
 e w/lab2791 lab 73,43
-e w/lab2801 lab 55,61
-e w/lab2803 lab 58,61
-e w/lab2805 lab 61,61
-e w/lab2807 lab 64,61
-e w/lab2809 lab 67,61
-e w/lab2811 lab 70,61
-e w/lab2813 lab 73,61
+e w/lab2799 lab 55,61
+e w/lab2801 lab 58,61
+e w/lab2803 lab 61,61
+e w/lab2805 lab 64,61
+e w/lab2807 lab 67,61
+e w/lab2809 lab 70,61
+e w/lab2811 lab 73,61
 e w/medium2742 medium-electric-pole 54,47
 e w/medium2743 medium-electric-pole 60,47
 e w/medium2744 medium-electric-pole 66,47
