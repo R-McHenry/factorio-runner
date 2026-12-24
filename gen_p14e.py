@@ -9,7 +9,7 @@ def track(name, hand, jobs, first="", last=""):
 have = lambda i, n: f"have {i} >= {n}"
 P = ["# all on the ground first: power that does not run out, a field of accumulators, the goods of the outpost, and the parts of twenty rockets by the silo; the ship is built last,\n# because over Fulgora her guns eat 1,800 magazines an hour (p14d)\nfrom p14c",
  "decon -55,-102,-55,-102                            # the floor shop stops: 570 are enough, and it eats all the steel",
- "paste out/s26_silochest.fkp @0,0 ghosts\ncarry uranium-fuel-cell 8 in @-31,-115 --name passive-provider-chest",
+ "paste out/s26_silochest.fkp @0,0 ghosts\n[\n  decon -27,-86,-27,-86\n  at +20s\n  paste out/s27_circuits.fkp @0,0 ghosts\n]\ncarry uranium-fuel-cell 8 in @-31,-115 --name passive-provider-chest",
  track("unit 4", "-23,-108", [("pipe", have("pipe", 60)), ("turret3", have("gun-turret", 25)), ("rchest", have("requester-chest", 25)), ("pchest", have("passive-provider-chest", 33)), ("stchest", have("storage-chest", 4)), ("pipe", have("pipe", 90)),
    ("!when done n_f", ""), ("crobot", have("construction-robot", 32)), ("am2", have("assembling-machine-2", 11))], last='  n_b: warn "turrets, chests, robots are in stock"'),
  track("unit 3", "-23,-113", [("!when have pipe >= 40", ""), ("!paste out/s24_solidfuel.fkp @0,0 ghosts", ""), ("boiler", have("boiler", 5)), ("!when have solid-fuel >= 20", ""),
@@ -18,5 +18,5 @@ P = ["# all on the ground first: power that does not run out, a field of accumul
  track("unit 2", "-23,-118", [("schest3", have("steel-chest", 40)), ("accu", have("accumulator", 20)), ("!paste out/s25_accus.fkp @0,0 ghosts", have("accumulator", 6)), ("schest3", have("steel-chest", 45)), ("pad", have("cargo-landing-pad", 1)), ("frame", have("flying-robot-frame", 12))],
    last='  n_f: warn "accumulators, pad and frames"'),
  "[ when done n_a and done n_b and done n_f\n  save p14d1\n  at +90m\n  save p14e\n]",
- "game --file lua/pause.lua research=off                 # science eats every electronic circuit; the workshops need them now\nend +2400m"]
+ "on study repeat 5m when alert no-research do game --file lua/auto.lua automation logistic chemical space production utility electromagnetic\nend +2400m"]
 open("p14e.plan", "w").write("\n".join(P) + "\n")

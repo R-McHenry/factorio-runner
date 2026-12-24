@@ -3,6 +3,11 @@
 from p14c
 decon -55,-102,-55,-102                            # the floor shop stops: 570 are enough, and it eats all the steel
 paste out/s26_silochest.fkp @0,0 ghosts
+[
+  decon -27,-86,-27,-86
+  at +20s
+  paste out/s27_circuits.fkp @0,0 ghosts
+]
 carry uranium-fuel-cell 8 in @-31,-115 --name passive-provider-chest
 [ # unit 4
   decon -23,-108,-23,-108
@@ -103,5 +108,5 @@ carry uranium-fuel-cell 8 in @-31,-115 --name passive-provider-chest
   at +90m
   save p14e
 ]
-game --file lua/pause.lua research=off                 # science eats every electronic circuit; the workshops need them now
+on study repeat 5m when alert no-research do game --file lua/auto.lua automation logistic chemical space production utility electromagnetic
 end +2400m

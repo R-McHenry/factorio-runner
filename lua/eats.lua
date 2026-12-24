@@ -1,0 +1,2 @@
+-- who eats ITEM: every machine whose recipe takes it, and how much it has made
+local it=ARGS.words[1] for _,a in pairs(game.surfaces.fulgora.find_entities_filtered{type={'assembling-machine','furnace','rocket-silo'}}) do local r=a.get_recipe() or (a.type=='furnace' and a.previous_recipe and a.previous_recipe.name) if type(r)=='string' then r=prototypes.recipe[r] end if r then for _,i in pairs(r.ingredients or {}) do if i.name==it then rcon.print(a.name..' '..r.name..' '..a.position.x..','..a.position.y..' takes '..i.amount..' made '..a.products_finished) end end end end

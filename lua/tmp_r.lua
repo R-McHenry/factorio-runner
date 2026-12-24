@@ -1,1 +1,2 @@
-local c=game.surfaces.fulgora.find_entities_filtered{name='requester-chest',limit=1}[1] rcon.print(tostring(c.request_from_buffers))
+local s=game.surfaces.fulgora for _,e in pairs(s.find_entities_filtered{area={{-28,-97},{-24,-80}},type={'inserter'}}) do local f='' for i=1,5 do local x=e.get_filter(i) if x then f=f..' '..(type(x.name)=='string' and x.name or x.name.name) end end local b=e.get_control_behavior() if b then f=f..' C:'..serpent.line(b.circuit_condition):sub(1,300) end rcon.print(e.name..' '..e.position.x..','..e.position.y..' d'..e.direction..' st'..e.status..f) end
+for _,t in ipairs{'electronic-circuit','iron-gear-wheel','copper-cable','inserter'} do rcon.print(t..' '..game.forces.player.find_logistic_network_by_position({-44,-87},s).get_item_count(t)) end
