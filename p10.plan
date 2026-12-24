@@ -1,0 +1,105 @@
+# coal, the north copper, more science; the ship's pieces and its launches
+from s08
+on keepc repeat 30s when alert no-research do research space-platform-thruster planet-discovery-vulcanus utility-science-pack worker-robots-speed-2 research-speed-2 mining-productivity-2 planet-discovery-gleba
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
+on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48,-40 --name steel-chest
+on robs repeat 1m when have logistic-robot >= 5 do carry logistic-robot 5 in @29,-21 --name roboport
+paste out/co_belt2.fkp @0,0 ghosts
+paste out/coal2.fkp @0,0 ghosts
+request @33,-4 requester-chest steel-plate=200 iron-plate=60 iron-gear-wheel=60 copper-plate=30 processing-unit=30 electric-engine-unit=20 low-density-structure=30 advanced-circuit=100 electronic-circuit=60 stone-brick=100 steel-chest=5 space-platform-foundation=60
+request @27,2 requester-chest iron-plate=40 copper-plate=60 copper-cable=200 steel-plate=200 iron-stick=40 iron-gear-wheel=20 pipe=20
+decon 27,1,27,1
+decon 26,-2,28,0
+decon 27,-3,27,-3
+paste out/job_floor2.fkp @0,0 ghosts
+paste out/job_labs.fkp @0,0 ghosts
+game --file platform.lua create name=ship
+( [ decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_portb.fkp @0,0 ghosts
+    when made roboport >= 1
+    paste out/port7.fkp @0,0 ghosts
+    paste out/cu_smelt.fkp @0,0 ghosts
+    paste out/labs4.fkp @0,0 ghosts
+    decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_pack.fkp @0,0 ghosts
+    when made space-platform-starter-pack >= 2
+    when research space-platform-thruster
+    decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_thr.fkp @0,0 ghosts
+  ]
+  [ decon 34,-4,34,-4
+    decon 35,-5,37,-3
+    decon 38,-4,38,-4
+    paste out/job_efurn2.fkp @0,0 ghosts
+    when have electric-furnace >= 2 and made electric-furnace >= 21
+    decon 34,-4,34,-4
+    decon 35,-5,37,-3
+    decon 38,-4,38,-4
+    paste out/job_bay.fkp @0,0 ghosts
+    when made cargo-bay >= 1
+    decon 34,-4,34,-4
+    decon 35,-5,37,-3
+    decon 38,-4,38,-4
+    paste out/job_chestb.fkp @0,0 ghosts
+    when made steel-chest >= 38
+    decon 34,-4,34,-4
+    decon 35,-5,37,-3
+    decon 38,-4,38,-4
+    paste out/job_give.fkp @0,0 ghosts
+  ]
+  [ decon 32,-4,32,-4
+    decon 29,-5,31,-3
+    decon 28,-4,28,-4
+    paste out/job_ask.fkp @0,0 ghosts
+    when made requester-chest >= 2
+    paste out/ldsworks.fkp @0,0 ghosts
+    when made requester-chest >= 5
+    paste out/engworks.fkp @0,0 ghosts
+    paste out/blueworks.fkp @0,0 ghosts
+  ]
+  [ at +4m
+    paste out/cu_north.fkp @0,0 ghosts
+  ]
+  [ game --file spider.lua go -60,68
+    when arrived kit-spider
+    at +2m
+    game --file spider.lua requests electric-mining-drill=16 transport-belt=100 medium-electric-pole=20 construction-robot=10 trash=no
+    at +5m
+    game --file spider.lua go 0,30 40,-40 36,-120 36,-152
+    when arrived kit-spider
+    at +3m
+    game --file spider.lua go 36,-172
+    at +4m
+    game --file spider.lua go 36,-192
+    at +4m
+    game --file spider.lua go 36,-206
+    at +6m
+    game --file spider.lua go 12,-206
+    at +5m
+    game --file spider.lua go 24,-222
+    at +4m
+    game --file spider.lua go 36,-196
+    at +3m
+    game --file lua/ghosts.lua
+  ]
+  [ when used space-platform-starter-pack >= 2
+    at +2m
+    game --file lua/ship_floor.lua surface=platform-2
+    save s10a
+    when made space-platform-foundation >= 751
+    at +20m
+    when made thruster >= 2 and made cargo-bay >= 1
+    game --file lua/ship.lua surface=platform-2
+    game --file lua/ask.lua hub=ship firearm-magazine=600
+    at +30m
+    save s10
+    stop
+  ]
+)
+end +700m
