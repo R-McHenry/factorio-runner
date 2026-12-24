@@ -1,0 +1,13 @@
+# bench (free): the ship alone, over nauvis, then to vulcanus and back
+[
+  game --file free.lua name=ship
+  at +1s
+  game --file shiphub.lua surface=platform-1
+  at +10s
+  game --file ../lua/ship_floor.lua surface=platform-1
+  at +12m
+  game --file ../lua/ship.lua surface=platform-1
+  at +40m
+  game --file platform.lua go name=ship to=vulcanus
+]
+end +80m

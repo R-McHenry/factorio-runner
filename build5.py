@@ -20,3 +20,4 @@ for x in (-57, -54, -51, -48, -45): W.add(g, 'electric-mining-drill', x, 25, 'S'
 W.autopole(g); W.connect(g)
 print('west drills', sum('drill' in W.ents[k]['name'] for k in W.groups['fe_west']), 'belts', sum(W.ents[k]['name'] == 'transport-belt' for k in W.groups['fe_west']), 'poles', sum('pole' in W.ents[k]['name'] for k in W.groups['fe_west']))
 job('job_turret', R4, 'W', 'gun-turret', 12, mach=A2); job('job_mag', R4, 'W', 'firearm-magazine', 600, mach=A2); job('job_thr', R4, 'S', 'thruster', 3, mach=A2)
+exec(open(os.path.join(HERE, "ship.py")).read())

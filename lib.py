@@ -12,7 +12,7 @@ IDX = dict(N=0, E=4, S=8, W=12)
 REACH = {'small-electric-pole': 7.5, 'medium-electric-pole': 9, 'big-electric-pole': 32, 'substation': 18}
 SUP = {'small-electric-pole': 2.5, 'medium-electric-pole': 3.5, 'big-electric-pole': 2, 'substation': 9}
 SIZE2 = {'big-electric-pole', 'substation'}
-POWERED = ('assembling', 'inserter', 'electric-mining', 'lab', 'roboport', 'pumpjack', 'refinery', 'chemical', 'pump', 'beacon', 'electric-furnace', 'rocket-silo', 'centrifuge', 'radar', 'foundry', 'electromagnetic', 'turbine', 'solar', 'accumulator', 'steam-engine', 'big-mining', 'crusher', 'biochamber', 'cryogenic', 'recycler', 'agricultural')
+POWERED = ('assembling', 'collector', 'inserter', 'electric-mining', 'lab', 'roboport', 'pumpjack', 'refinery', 'chemical', 'pump', 'beacon', 'electric-furnace', 'rocket-silo', 'centrifuge', 'radar', 'foundry', 'electromagnetic', 'turbine', 'solar', 'accumulator', 'steam-engine', 'big-mining', 'crusher', 'biochamber', 'cryogenic', 'recycler', 'agricultural')
 
 def q(v):
     if isinstance(v, bool): return 'true' if v else 'false'
