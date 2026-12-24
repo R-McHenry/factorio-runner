@@ -10,7 +10,7 @@ import FluidMaker from "lib.fk"
 import Tank from "power.fk"
 import GunTurret from "defence.fk"
 import Silo, Pad from "lib.fk"
-import Trunk from "lib.fk"
+import East1, East2 from "east.fk"
 
 # --- day 1: the kit
 plant = StarterPlant @(-12, -14)
@@ -357,38 +357,6 @@ rp_e2 = Port @(146, -26)
 rp_e3 = Port @(194, -36)
 rp_e4 = Port @(242, -46)
 rp_e5 = Port @(286, -72)
-fe_ea0 = Drill<item=iron-ore> @(280, -52, rot 2)
-fe_ea1 = Drill<item=iron-ore> @(280, -48)
-fe_ea2 = Drill<item=iron-ore> @(283, -52, rot 2)
-fe_ea3 = Drill<item=iron-ore> @(283, -48)
-fe_ea4 = Drill<item=iron-ore> @(286, -52, rot 2)
-fe_ea5 = Drill<item=iron-ore> @(286, -48)
-fe_ea6 = Drill<item=iron-ore> @(289, -52, rot 2)
-fe_ea7 = Drill<item=iron-ore> @(289, -48)
-fe_ea8 = Drill<item=iron-ore> @(292, -52, rot 2)
-fe_ea9 = Drill<item=iron-ore> @(292, -48)
-fe_ea10 = Drill<item=iron-ore> @(295, -52, rot 2)
-fe_ea11 = Drill<item=iron-ore> @(295, -48)
-fe_eb0 = Drill<item=iron-ore> @(280, -60, rot 2)
-fe_eb1 = Drill<item=iron-ore> @(280, -56)
-fe_eb2 = Drill<item=iron-ore> @(283, -60, rot 2)
-fe_eb3 = Drill<item=iron-ore> @(283, -56)
-fe_eb4 = Drill<item=iron-ore> @(286, -60, rot 2)
-fe_eb5 = Drill<item=iron-ore> @(286, -56)
-fe_eb6 = Drill<item=iron-ore> @(289, -60, rot 2)
-fe_eb7 = Drill<item=iron-ore> @(289, -56)
-fe_eb8 = Drill<item=iron-ore> @(292, -60, rot 2)
-fe_eb9 = Drill<item=iron-ore> @(292, -56)
-fe_eb10 = Drill<item=iron-ore> @(295, -60, rot 2)
-fe_eb11 = Drill<item=iron-ore> @(295, -56)
-fe_ec0 = Drill<item=iron-ore> @(287, -67, rot 2)
-fe_ec1 = Drill<item=iron-ore> @(287, -63)
-fe_ec2 = Drill<item=iron-ore> @(290, -67, rot 2)
-fe_ec3 = Drill<item=iron-ore> @(290, -63)
-fe_ec4 = Drill<item=iron-ore> @(293, -67, rot 2)
-fe_ec5 = Drill<item=iron-ore> @(293, -63)
-fe_ec6 = Drill<item=iron-ore> @(296, -67, rot 2)
-fe_ec7 = Drill<item=iron-ore> @(296, -63)
 co_v00 = Drill<item=coal> @(60, 50, rot 2)
 co_v01 = Drill<item=coal> @(60, 54)
 gun90 = GunTurret @(270, -72)
@@ -400,9 +368,9 @@ gun95 = GunTurret @(150, 6)
 fs9 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=16> @(126, -40, rot 2)
 fs10 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=16> @(126, -4, rot 2)
 fs11 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(122, 12, rot 2)
+east1 = East1 @(0, 0)
+east2 = East2 @(0, 0)
 
-trunk1 = Trunk<item=iron-ore> @(272, -44)
-trunk2 = Trunk<item=iron-ore> @(272, -42)
 steel3 = Stack<cell=SmeltCell, entity=steel-furnace, recipe=steel-plate, ore=iron-plate, fuel=coal, out=steel-plate, n=6> @(104, 22, rot 2)
 
 
@@ -498,9 +466,7 @@ net coal11: co_u0.out, co_u1.out -> fs7[0].fuel_in, fs8[0].fuel_in
 net feplate11: fs9[-1].p_out -> ec11_1.feed, ec11_2.feed
 net cable11: cab11_1.take, cab11_2.take, cab11_3.take -> ec11_1.feed, ec11_2.feed
 net circuit11: ec11_1.take, ec11_2.take -> pu3.feed rate=1.1/s, pu4.feed rate=1.1/s
-net feore12: fe_ea0.out, fe_ea1.out, fe_ea2.out, fe_ea3.out, fe_ea4.out, fe_ea5.out, fe_ea6.out, fe_ea7.out, fe_ea8.out, fe_ea9.out, fe_ea10.out, fe_ea11.out, fe_eb0.out, fe_eb1.out, fe_eb2.out, fe_eb3.out, fe_eb4.out, fe_eb5.out, fe_eb6.out, fe_eb7.out, fe_eb8.out, fe_eb9.out, fe_eb10.out, fe_eb11.out -> trunk1.a
-net feore13: fe_ec0.out, fe_ec1.out, fe_ec2.out, fe_ec3.out, fe_ec4.out, fe_ec5.out, fe_ec6.out, fe_ec7.out -> trunk2.a
-net feore14: trunk1.z -> fs9[0].ore_in, fs10[0].ore_in
-net feore15: trunk2.z -> fs11[0].ore_in
+net feore14: east1.z -> fs9[0].ore_in, fs10[0].ore_in
+net feore15: east2.z -> fs11[0].ore_in
 net coal12: co_v00.out, co_v01.out -> fs9[0].fuel_in, fs10[0].fuel_in, fs11[0].fuel_in, steel3[0].fuel_in
 net feplate13: fs11[-1].p_out -> steel3[0].ore_in

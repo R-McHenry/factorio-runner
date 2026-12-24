@@ -1,0 +1,44 @@
+# the mine in the far east, drawn by draw/11.py: rows of drills over straight belts and the long way home
+import Drill from "machines.fk"
+module East1 box (142, -70) (300, -40) {
+  c = Literal<file="ents/east1.ent"> @(0, 0)
+  fe_ea0 = Drill<item=iron-ore> @(280, -52, rot 2)
+  fe_ea1 = Drill<item=iron-ore> @(280, -48)
+  fe_ea2 = Drill<item=iron-ore> @(283, -52, rot 2)
+  fe_ea3 = Drill<item=iron-ore> @(283, -48)
+  fe_ea4 = Drill<item=iron-ore> @(286, -52, rot 2)
+  fe_ea5 = Drill<item=iron-ore> @(286, -48)
+  fe_ea6 = Drill<item=iron-ore> @(289, -52, rot 2)
+  fe_ea7 = Drill<item=iron-ore> @(289, -48)
+  fe_ea8 = Drill<item=iron-ore> @(292, -52, rot 2)
+  fe_ea9 = Drill<item=iron-ore> @(292, -48)
+  fe_ea10 = Drill<item=iron-ore> @(295, -52, rot 2)
+  fe_ea11 = Drill<item=iron-ore> @(295, -48)
+  fe_eb0 = Drill<item=iron-ore> @(280, -60, rot 2)
+  fe_eb1 = Drill<item=iron-ore> @(280, -56)
+  fe_eb2 = Drill<item=iron-ore> @(283, -60, rot 2)
+  fe_eb3 = Drill<item=iron-ore> @(283, -56)
+  fe_eb4 = Drill<item=iron-ore> @(286, -60, rot 2)
+  fe_eb5 = Drill<item=iron-ore> @(286, -56)
+  fe_eb6 = Drill<item=iron-ore> @(289, -60, rot 2)
+  fe_eb7 = Drill<item=iron-ore> @(289, -56)
+  fe_eb8 = Drill<item=iron-ore> @(292, -60, rot 2)
+  fe_eb9 = Drill<item=iron-ore> @(292, -56)
+  fe_eb10 = Drill<item=iron-ore> @(295, -60, rot 2)
+  fe_eb11 = Drill<item=iron-ore> @(295, -56)
+  port z: out iron-ore @(142, -44, w)
+  net t: fe_ea0.out, fe_ea1.out, fe_ea2.out, fe_ea3.out, fe_ea4.out, fe_ea5.out, fe_ea6.out, fe_ea7.out, fe_ea8.out, fe_ea9.out, fe_ea10.out, fe_ea11.out, fe_eb0.out, fe_eb1.out, fe_eb2.out, fe_eb3.out, fe_eb4.out, fe_eb5.out, fe_eb6.out, fe_eb7.out, fe_eb8.out, fe_eb9.out, fe_eb10.out, fe_eb11.out -> z
+}
+module East2 box (142, -70) (300, -40) {
+  c = Literal<file="ents/east2.ent"> @(0, 0)
+  fe_ec0 = Drill<item=iron-ore> @(287, -67, rot 2)
+  fe_ec1 = Drill<item=iron-ore> @(287, -63)
+  fe_ec2 = Drill<item=iron-ore> @(290, -67, rot 2)
+  fe_ec3 = Drill<item=iron-ore> @(290, -63)
+  fe_ec4 = Drill<item=iron-ore> @(293, -67, rot 2)
+  fe_ec5 = Drill<item=iron-ore> @(293, -63)
+  fe_ec6 = Drill<item=iron-ore> @(296, -67, rot 2)
+  fe_ec7 = Drill<item=iron-ore> @(296, -63)
+  port z: out iron-ore @(142, -42, w)
+  net t: fe_ec0.out, fe_ec1.out, fe_ec2.out, fe_ec3.out, fe_ec4.out, fe_ec5.out, fe_ec6.out, fe_ec7.out -> z
+}
