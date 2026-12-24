@@ -178,11 +178,11 @@ def steps():
         ("bench 4: tanks", Cell(), {4: ("storage-tank", {"iron-plate": 40, "steel-plate": 10}, 3)}),
         ("give up a bench", Cell(), {}, (-1, 25, 1, 1), {"storage-tank": 3}),        # the works need a requester chest
         ("robot works", Cell().merge(robots.works(), pre="rw_"), {}, HANDS0),
-        ("poles", Cell(), {0: POLES}, HANDS4, {"electric-engine-unit": 1, "battery": 2}),
+        ("poles", Cell(), {0: POLES}, (-5, 25, 1, 3, 1), {"electric-engine-unit": 1, "battery": 2}),
         # a roboport and its ten robots take 65 red circuits: growth goes before science now
         ("rest 4", Cell(), {}, (-15, 25, 1, 3, 1)),
-        ("red circuits, frames II", Cell(), {7: ("advanced-circuit", REDS, 400), 2: ("advanced-circuit", REDS, 400),
-                                                  4: FRAMES}),      # frames take longest: they have a bench of their own beside the lap
+        ("red circuits, frames", Cell(), {7: ("advanced-circuit", REDS, 400), 2: ("advanced-circuit", REDS, 400),
+                                                  5: FRAMES}),      # frames take longest: they get the bench of the blue packs. Growth goes before science here
         ("iron C", all_of(P["ciron"]), {}),          # the first row is dug out by minute 400
     ]
     return P, body, out
@@ -240,7 +240,7 @@ def benches(c, trade, bill, changed=(), rest=(), better=()):
 
 # After the tape the meristem goes round: trades for one bench, which makes poles otherwise, turn by turn, a rest after
 # each so that no hand is caught. (name, {bench: trade}, what must lie in stock before the next page)
-BETTER = (0, 1, 2, 4, 5, 7)      # benches with assemblers 2 from page 28 on
+BETTER = (0, 1, 2, 5, 7)      # benches with assemblers 2 from page 28 on
 LAP = [("rest", {}, {}),
        ("steel chests", {0: STEEL}, {"steel-chest": 16}),
        ("rest", {}, {}),
@@ -283,7 +283,7 @@ def program():
         p.merge(c, pre="o_")
         trade.update(trades)
         coming = B[k + 1:k + 3] if k < len(B) else (B + turns)[k + 1:k + 3]
-        benches(p, trade, nxt, trades, [i for b in coming for i in b[2]], [b for b in BETTER if FIRST + k > (40 if b == 4 else 28)])
+        benches(p, trade, nxt, trades, [i for b in coming for i in b[2]], BETTER if FIRST + k > 28 else ())
         if k + 1 < len(B):
             q = stem(FIRST + k + 1, nxt, cut, over=B[k + 1][0].endswith("II"), wait=1800 if cut else WAIT)      # the robots need a while with what is ordered out
         elif k + 1 == len(B):   # the lap begins

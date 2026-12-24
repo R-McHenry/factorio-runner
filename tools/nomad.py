@@ -1,7 +1,7 @@
 """A mine that moves: the flood tile (flood.py) with a fifth brain that looks at its own ground. When the ore is gone it orders
-the tile taken down, all but the pole, and what the robots bring home pays for the next tile. Free bench: python nomad.py [still]
+the tile taken down, all but the pole, and what the robots bring home pays for the next tile. Free bench: python nomad.py [TILES] [still]
 
-`still` leaves the fifth brain out: the same stock, spent once. Both get parts for eight tiles and thin ore.
+`still` leaves the fifth brain out: the same stock, spent once. Both get parts for TILES more tiles (8) and thin ore.
 """
 import json, os, sys
 from cells import *
@@ -45,8 +45,9 @@ def tile(parent=None, mortal=True):
 
 if __name__ == "__main__":
     from g import G
-    mortal = sys.argv[1:] != ["still"]
-    name = "nomad" if mortal else "nomad_still"
+    mortal = "still" not in sys.argv
+    TILES = next((int(a) for a in sys.argv[1:] if a.isdigit()), TILES)
+    name = ("nomad" if mortal else "nomad_still") + str(TILES)
     g = G(name, fresh=True)
     x0, y0 = -25, 72
     g.lua("""local S,F=game.surfaces.nauvis,game.forces.player F.research_all_technologies() S.request_to_generate_chunks({-60,80},6) S.force_generate_chunk_requests()
