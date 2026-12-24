@@ -1,0 +1,12 @@
+fkp 3 relief2
+e w/transport5459 transport-belt 90,34 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/transport2430 transport-belt 43,26 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/assembling2439 assembling-machine-2 50,21 recipe=pipe circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"pipe","type":"item"}}'
+e w/fast2441 fast-inserter 51,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"pipe","type":"item"}}'
+e w/assembling2442 assembling-machine-2 53,21 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/fast2444 fast-inserter 54,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/assembling2445 assembling-machine-2 56,21 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/fast2447 fast-inserter 57,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/assembling2448 assembling-machine-2 59,21 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/fast2450 fast-inserter 60,23 circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/constant2763 constant-combinator 42,37 sections='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"steel-plate","quality":"normal","type":"item"},{"comparator":"=","count":10,"index":2,"name":"automation-science-pack","quality":"normal","type":"item"},{"comparator":"=","count":10,"index":3,"name":"logistic-science-pack","quality":"normal","type":"item"},{"comparator":"=","count":12,"index":4,"name":"stone-brick","quality":"normal","type":"item"},{"comparator":"=","count":10,"index":5,"name":"military-science-pack","quality":"normal","type":"item"},{"comparator":"=","count":10,"index":6,"name":"utility-science-pack","quality":"normal","type":"item"},{"comparator":"=","count":32,"index":7,"name":"rail","quality":"normal","type":"item"}],"index":1}]}'

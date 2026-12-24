@@ -1,0 +1,11 @@
+fkp 3 iron_in
+cover power
+w 0 red w/medium2100 w/transport6267
+e w/fast6268 fast-inserter -20,45 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"iron-plate","type":"item"}}'
+e w/medium2100 medium-electric-pole 46,30
+e w/passive6269 passive-provider-chest -19,45
+e w/transport6265 transport-belt 46,32 N
+e w/transport6266 transport-belt 46,31 W
+e w/transport6267 transport-belt 45,31 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"iron-plate","type":"item"}}'
+e w/underground6263 underground-belt 43,32 E ug=in
+e w/underground6264 underground-belt 45,32 E ug=out

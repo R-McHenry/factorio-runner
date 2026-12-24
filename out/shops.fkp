@@ -1,0 +1,31 @@
+fkp 3 shops
+cover power
+w 0 copper w/medium6328 w/medium6081
+w 1 copper w/medium6329 w/medium6081
+w 2 copper w/big6076 w/medium6328
+w 3 copper w/medium6081 w/big6076
+w 4 red w/medium6081 w/big6076
+e w/assembling6310 assembling-machine-2 112,53 recipe=recycler connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":14,"first_signal":{"name":"recycler","type":"item"}}'
+e w/assembling6315 assembling-machine-2 116,53 recipe=lightning-rod connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":14,"first_signal":{"name":"lightning-rod","type":"item"}}'
+e w/assembling6320 assembling-machine-2 120,53 recipe=substation connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"substation","type":"item"}}'
+e w/assembling6325 assembling-machine-2 124,53 recipe=fast-splitter connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"fast-splitter","type":"item"}}'
+e w/big6076 big-electric-pole 121,46
+e w/fast6309 fast-inserter 112,51 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":14,"first_signal":{"name":"recycler","type":"item"}}'
+e w/fast6314 fast-inserter 116,51 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":14,"first_signal":{"name":"lightning-rod","type":"item"}}'
+e w/fast6319 fast-inserter 120,51 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"substation","type":"item"}}'
+e w/fast6324 fast-inserter 124,51 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"fast-splitter","type":"item"}}'
+e w/inserter6311 inserter 112,55 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":14,"first_signal":{"name":"recycler","type":"item"}}'
+e w/inserter6316 inserter 116,55 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":14,"first_signal":{"name":"lightning-rod","type":"item"}}'
+e w/inserter6321 inserter 120,55 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"substation","type":"item"}}'
+e w/inserter6326 inserter 124,55 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"fast-splitter","type":"item"}}'
+e w/medium6081 medium-electric-pole 118,54
+e w/medium6328 medium-electric-pole 122,52
+e w/medium6329 medium-electric-pole 113,48
+e w/passive6312 passive-provider-chest 112,56
+e w/passive6317 passive-provider-chest 116,56
+e w/passive6322 passive-provider-chest 120,56
+e w/passive6327 passive-provider-chest 124,56
+e w/requester6308 requester-chest 112,50 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":80,"index":3,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":40,"index":4,"name":"concrete","quality":"normal"}],"index":1}]}'
+e w/requester6313 requester-chest 116,50 request_filters='{"sections":[{"filters":[{"comparator":"=","count":16,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":24,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":8,"index":3,"name":"stone-brick","quality":"normal"}],"index":1}]}'
+e w/requester6318 requester-chest 120,50 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"copper-cable","quality":"normal"}],"index":1}]}'
+e w/requester6323 requester-chest 124,50 request_filters='{"sections":[{"filters":[{"comparator":"=","count":2,"index":1,"name":"splitter","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'

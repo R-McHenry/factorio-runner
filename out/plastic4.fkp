@@ -1,0 +1,42 @@
+fkp 3 plastic4
+cover power
+w 0 red w/medium3025 w/transport6307
+e w/medium3025 medium-electric-pole 86,-28
+e w/splitter6270 splitter 97,3 W
+e w/transport6271 transport-belt 96,3 N
+e w/transport6272 transport-belt 96,2 W
+e w/transport6273 transport-belt 95,2 W
+e w/transport6276 transport-belt 89,2 N
+e w/transport6277 transport-belt 89,1 N
+e w/transport6278 transport-belt 89,0 N
+e w/transport6279 transport-belt 89,-1 N
+e w/transport6280 transport-belt 89,-2 N
+e w/transport6281 transport-belt 89,-3 N
+e w/transport6282 transport-belt 89,-4 N
+e w/transport6283 transport-belt 89,-5 N
+e w/transport6284 transport-belt 89,-6 N
+e w/transport6285 transport-belt 89,-7 N
+e w/transport6286 transport-belt 89,-8 N
+e w/transport6287 transport-belt 89,-9 N
+e w/transport6288 transport-belt 89,-10 N
+e w/transport6289 transport-belt 89,-11 N
+e w/transport6290 transport-belt 89,-12 N
+e w/transport6291 transport-belt 89,-13 N
+e w/transport6292 transport-belt 89,-14 N
+e w/transport6293 transport-belt 89,-15 N
+e w/transport6294 transport-belt 89,-16 N
+e w/transport6295 transport-belt 89,-17 N
+e w/transport6296 transport-belt 89,-18 N
+e w/transport6297 transport-belt 89,-19 N
+e w/transport6298 transport-belt 89,-20 N
+e w/transport6299 transport-belt 89,-21 N
+e w/transport6300 transport-belt 89,-22 N
+e w/transport6301 transport-belt 89,-23 N
+e w/transport6302 transport-belt 89,-24 N
+e w/transport6303 transport-belt 89,-25 N
+e w/transport6304 transport-belt 89,-26 N
+e w/transport6305 transport-belt 89,-27 N
+e w/transport6306 transport-belt 89,-28 W
+e w/transport6307 transport-belt 88,-28 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":65,"first_signal":{"name":"plastic-bar","type":"item"}}'
+e w/underground6274 underground-belt 94,2 W ug=in
+e w/underground6275 underground-belt 90,2 W ug=out

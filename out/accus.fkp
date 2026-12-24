@@ -1,0 +1,3 @@
+fkp 3 accus
+e w/assembling3580 assembling-machine-2 66,-31 recipe=accumulator connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"accumulator","type":"item"}}'
+e w/inserter3582 inserter 66,-29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"accumulator","type":"item"}}'

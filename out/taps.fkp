@@ -1,0 +1,16 @@
+fkp 3 taps
+cover power
+e w/inserter6330 inserter 74,35 S use_filters=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"steel-plate","type":"item"}}'
+e w/inserter6332 inserter 83,35 S use_filters=true filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e w/inserter6334 inserter 86,35 S use_filters=true filters='[{"comparator":"=","index":1,"name":"copper-cable","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/inserter6336 inserter 48,-23 S use_filters=true filters='[{"comparator":"=","index":1,"name":"processing-unit","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"processing-unit","type":"item"}}'
+e w/inserter6338 inserter 54,-23 S use_filters=true filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e w/inserter6340 inserter 60,-23 S use_filters=true filters='[{"comparator":"=","index":1,"name":"low-density-structure","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/inserter6342 inserter 66,-23 S use_filters=true filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/storage6331 storage-chest 74,34
+e w/storage6333 storage-chest 83,34
+e w/storage6335 storage-chest 86,34
+e w/storage6337 storage-chest 48,-24
+e w/storage6339 storage-chest 54,-24
+e w/storage6341 storage-chest 60,-24
+e w/storage6343 storage-chest 66,-24
