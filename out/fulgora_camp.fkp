@@ -6,7 +6,7 @@ e fulgora_camp/4 lightning-rod -36,-128
 e fulgora_camp/5 lightning-rod -26,-128
 e fulgora_camp/6 lightning-rod -23,-116
 e fulgora_camp/7 lightning-rod -52,-128
-e fulgora_camp/8 lightning-rod -66,-110
+e fulgora_camp/8 lightning-rod -70,-114
 e fulgora_camp/9 lightning-rod -70,-96
 e fulgora_camp/10 lightning-rod -68,-84
 e fulgora_camp/11 lightning-rod -46,-74
@@ -74,15 +74,16 @@ e fulgora_camp/72 medium-electric-pole -43,-124
 e fulgora_camp/73 medium-electric-pole -51,-127
 e fulgora_camp/74 medium-electric-pole -58,-122
 e fulgora_camp/75 medium-electric-pole -64,-116
-e fulgora_camp/76 medium-electric-pole -68,-109
-e fulgora_camp/77 medium-electric-pole -70,-101
-e fulgora_camp/78 medium-electric-pole -68,-94
-e fulgora_camp/79 medium-electric-pole -61,-94
-e fulgora_camp/80 medium-electric-pole -48,-116
-e fulgora_camp/81 medium-electric-pole -41,-116
+e fulgora_camp/76 medium-electric-pole -70,-111
+e fulgora_camp/77 medium-electric-pole -71,-106
+e fulgora_camp/78 medium-electric-pole -72,-99
+e fulgora_camp/79 medium-electric-pole -68,-94
+e fulgora_camp/80 medium-electric-pole -61,-94
+e fulgora_camp/81 medium-electric-pole -48,-116
+e fulgora_camp/82 medium-electric-pole -41,-116
 w 0 copper fulgora_camp/69 fulgora_camp/64
-w 0 copper fulgora_camp/81 fulgora_camp/69
-w 0 copper fulgora_camp/80 fulgora_camp/81
+w 0 copper fulgora_camp/82 fulgora_camp/69
+w 0 copper fulgora_camp/81 fulgora_camp/82
 w 0 copper fulgora_camp/68 fulgora_camp/69
 w 0 copper fulgora_camp/66 fulgora_camp/68
 w 0 copper fulgora_camp/72 fulgora_camp/64
@@ -95,5 +96,6 @@ w 0 copper fulgora_camp/76 fulgora_camp/75
 w 0 copper fulgora_camp/77 fulgora_camp/76
 w 0 copper fulgora_camp/78 fulgora_camp/77
 w 0 copper fulgora_camp/79 fulgora_camp/78
+w 0 copper fulgora_camp/80 fulgora_camp/79
 w 0 copper fulgora_camp/65 fulgora_camp/64
 w 0 copper fulgora_camp/71 fulgora_camp/70

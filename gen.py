@@ -7,7 +7,8 @@ PF=H+"/out/poles.json"; WF=H+"/out/wires.json"
 FURN={"stone-furnace","steel-furnace"}
 def filt(name,q="normal",i=1): 
     d={"index":i,"name":name}
-    if q!="normal": d.update(quality=q,comparator="=")
+    if name.endswith("+"): d.update(name=name[:-1],quality="normal",comparator=">")      # "steel-plate+": anything better than normal
+    elif q!="normal": d.update(quality=q,comparator="=")
     return d
 class L:
     def __init__(s,name): s.name=name;s.e=[];s.poles=[];s.w=[];s.n=0;s.occ={}

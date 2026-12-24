@@ -3,7 +3,7 @@ Scrap works: drill -> recycler -> belt; the belt feeds a ring; hands lift what i
 from gen import *
 from s04 import A2
 P="passive-provider-chest"; F="fast-inserter"; CH="chemical-plant"; EM="electromagnetic-plant"; R="recycler"; REQ="requester-chest"; ST="storage-chest"
-PUMP="W"
+BX=-57; PUMP="W"
 Bl=-103                      # the scrap belt's row
 def hand(l,*a,**k): return l.hand(*a,kind=F,**k)
 def fresh():
@@ -11,14 +11,14 @@ def fresh():
 def camp():
     l=L("fulgora_camp"); l.add("cargo-landing-pad",-31,-124,"N")
     for x,y in ((-26,-100),(-62,-90)): l.add("roboport",x,y)
-    for x,y in ((-36,-128),(-26,-128),(-23,-116),(-52,-128),(-66,-110),(-70,-96),(-68,-84),(-46,-74),(-28,-92),(-30,-78),(-50,-88)): l.add("lightning-rod",x,y)
+    for x,y in ((-36,-128),(-26,-128),(-23,-116),(-52,-128),(-70,-114),(-70,-96),(-68,-84),(-46,-74),(-28,-92),(-30,-78),(-50,-88)): l.add("lightning-rod",x,y)
     for x,js in ((-30,range(7)),(-28,range(3,7))):
         for j in js: l.add("accumulator",x,-117+2*j)
     for x in range(-50,-37,2):
         for y in (-120,-118,-114,-112): l.add("accumulator",x,y)
     for y in (-119,-118,-117,-116): l.add(ST,-34,y); l.add(ST,-35,y)
     l.req(-30,-101,{"construction-robot":20}); hand(l,-29,-101,"W")      # robots into the port: a hand does it, a carry of builders by builders never came
-    for p in ((-36,-127),(-27,-127),(-25,-117),(-26,-109),(-28,-117),(-35,-120),(-28,-103),(-28,-94),(-43,-124),(-51,-127),(-58,-122),(-64,-116),(-68,-109),(-70,-101),(-68,-94),(-61,-94),(-48,-116),(-41,-116)): l.pole(*p)
+    for p in ((-36,-127),(-27,-127),(-25,-117),(-26,-109),(-28,-117),(-35,-120),(-28,-103),(-28,-94),(-43,-124),(-51,-127),(-58,-122),(-64,-116),(-70,-111),(-71,-106),(-70,-101) if 0 else (-72,-99),(-68,-94),(-61,-94),(-48,-116),(-41,-116)): l.pole(*p)
     l.save()
 UNITS=[-33-3*i for i in range(7)]
 def scrap():
@@ -31,9 +31,15 @@ def scrap():
     for i,(n,k) in enumerate(TOP): x=-56-i; hand(l,x,Bl-1,"S",only=[n],limit=(n,k) if k else None); l.add(P,x,Bl-2)
     for i,(n,k) in enumerate((("iron-plate",600),("copper-plate",300),("plastic-bar",300),("electronic-circuit",600))): x=-56-i; hand(l,x,b+1,"N",only=[n],limit=(n,k)); l.add(P,x,b+2)
     # a recycler's hands take only what the sorters upstream of them have had their pick of
+    JUNK=[["iron-gear-wheel+","stone+","ice+","concrete+","solid-fuel+"],["copper-cable+","stone-brick+","iron-ore+","iron-gear-wheel+","concrete+"]]
     V=[["iron-gear-wheel","stone-brick","iron-ore","iron-plate","copper-cable"],["iron-gear-wheel","advanced-circuit","electronic-circuit","copper-plate","plastic-bar"],["battery","steel-plate","ice","iron-gear-wheel","iron-plate"],
        ["stone","solid-fuel","concrete","ice","steel-plate"],["solid-fuel","concrete","iron-gear-wheel","stone","battery"]]
-    for i,v in enumerate(V): x=-57-3*i; hand(l,x,Bl+1,"N",only=v); hand(l,x-1,Bl+1,"N",only=v); l.add(R,x-1,Bl+3,"S"); l.pole(x+1,Bl+2)
+    for i,v in enumerate(V): x=-57-3*i; hand(l,x,Bl+1,"N",only=v); hand(l,x-1,Bl+1,"N",only=JUNK[i-3] if i>2 else v); l.add(R,x-1,Bl+3,"S"); l.pole(x+1,Bl+2)
+    # what came out better than normal: the useful into chests, the junk to the last recyclers
+    Q=[["processing-unit+","advanced-circuit+","electronic-circuit+","low-density-structure+","battery+"],["steel-plate+","iron-plate+","copper-plate+","plastic-bar+","holmium-ore+"]]
+    for i,x in enumerate((-68,-69,-70)): hand(l,x,Bl-1,"S",only=Q[i%2]); l.add(P,x,Bl-2)
+    for i,x in enumerate((-62,-63,-65,-66)): hand(l,x,b+1,"N",only=Q[i%2]); l.add(P,x,b+2)
+    l.pole(-64,b+1); l.pole(-71,Bl-2)
     for x in (-56,-62,-68): l.pole(x+1 if x==-56 else x,Bl-3)
     l.pole(-60,b+1); l.pole(-55,b+2); l.save()
 X0,Y=-58,-77; X1,X2,X3=X0+5,X0+10,X0+16
@@ -63,6 +69,20 @@ def works(plants=True):
         l.add(A2,x,y,recipe=r); box(x+3,y-1,"E",it,x+2,y-1); hand(l,x+2,y+1,"W",limit=(r,lim)); l.add(P,x+3,y+1)
     for p in ((X0+1,Y-3),(X1+1,Y-3),(X2+1,Y-3),(X0-5,Y-4),(X0+5,Y-11+1),(X0+5,Y-7),(X2+1,Y-9),(X2+8,Y-8),(X2+8,Y-3),(X2+13,Y-1),(X2+13,Y-6),(X2+13,Y-11),(X2+13,Y-16),(X0+5,Y-14)): l.pole(*p)
     l.save()
+def steam():
+    """the surplus solid fuel burnt under water from surplus ice: two boilers, four engines, 3.6 MW day and night"""
+    l=L("fulgora_steam"); l.add(CH,-56,-118,"N",recipe="ice-melting"); pipes(l,(-57,-116),(-57,-115)); hand(l,-56,-116,"S"); l.req(-56,-115,{"ice":30})
+    for y in (-113,-110):
+        l.add("boiler",BX,y,"W"); hand(l,-56,y,"E"); l.req(-55,y,{"solid-fuel":10})
+        for x in (-61,-66): l.add("steam-engine",x,y,"E")
+    for p in ((-55,-116),(-55,-111),(-59,-115),(-64,-108)): l.pole(*p)
+    l.save()
+    l=L("fulgora_accu")
+    for x in range(-48,-35,2):
+        for y in (-131,-129,-126): l.add("accumulator",x,y)
+    for y in range(-112,-103,2): l.add("accumulator",-23,y)
+    l.pole(-47,-125); l.pole(-39,-128) if 0 else l.pole(-44,-128); l.pole(-37,-125) if 0 else l.pole(-37,-128)
+    l.save()
 def silo():
     l=L("fulgora_silo"); x,y=-29,-87; l.add("rocket-silo",x,y,"N",recipe="rocket-part")
     for i,(n,k) in enumerate((("processing-unit",20),("low-density-structure",20),("rocket-fuel",20))): l.req(x-3+i,y+6,{n:k}); hand(l,x-3+i,y+5,"S")
@@ -70,5 +90,5 @@ def silo():
 if __name__=="__main__":
     import shutil
     for f in (PF,WF): shutil.copy(f,f+".keep")
-    fresh(); camp(); scrap(); works(); silo()
+    fresh(); camp(); scrap(); works(); silo(); steam()
     for f in (PF,WF): os.replace(f+".keep",f)

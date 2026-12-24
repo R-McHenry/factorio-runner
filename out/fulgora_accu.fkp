@@ -1,0 +1,36 @@
+fkp 3 fulgora_accu
+e fulgora_accu/1 accumulator -48,-131
+e fulgora_accu/2 accumulator -48,-129
+e fulgora_accu/3 accumulator -48,-126
+e fulgora_accu/4 accumulator -46,-131
+e fulgora_accu/5 accumulator -46,-129
+e fulgora_accu/6 accumulator -46,-126
+e fulgora_accu/7 accumulator -44,-131
+e fulgora_accu/8 accumulator -44,-129
+e fulgora_accu/9 accumulator -44,-126
+e fulgora_accu/10 accumulator -42,-131
+e fulgora_accu/11 accumulator -42,-129
+e fulgora_accu/12 accumulator -42,-126
+e fulgora_accu/13 accumulator -40,-131
+e fulgora_accu/14 accumulator -40,-129
+e fulgora_accu/15 accumulator -40,-126
+e fulgora_accu/16 accumulator -38,-131
+e fulgora_accu/17 accumulator -38,-129
+e fulgora_accu/18 accumulator -38,-126
+e fulgora_accu/19 accumulator -36,-131
+e fulgora_accu/20 accumulator -36,-129
+e fulgora_accu/21 accumulator -36,-126
+e fulgora_accu/22 accumulator -23,-112
+e fulgora_accu/23 accumulator -23,-110
+e fulgora_accu/24 accumulator -23,-108
+e fulgora_accu/25 accumulator -23,-106
+e fulgora_accu/26 accumulator -23,-104
+e fulgora_accu/27 medium-electric-pole -47,-125
+e fulgora_accu/28 medium-electric-pole -44,-128
+e fulgora_accu/29 medium-electric-pole -37,-128
+e fulgora_accu/30 medium-electric-pole -36,-127
+e fulgora_accu/31 medium-electric-pole -43,-124
+w 0 copper fulgora_accu/29 fulgora_accu/30
+w 0 copper fulgora_accu/27 fulgora_accu/31
+w 0 copper fulgora_accu/28 fulgora_accu/31
+w 0 copper fulgora_accu/31 fulgora_accu/30

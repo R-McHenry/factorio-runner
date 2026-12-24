@@ -152,40 +152,58 @@ e fulgora_scrap/150 fast-inserter -64,-102 N filters='[{"index":1,"name":"batter
 e fulgora_scrap/151 recycler -64,-100 S
 e fulgora_scrap/152 medium-electric-pole -62,-101
 e fulgora_scrap/153 fast-inserter -66,-102 N filters='[{"index":1,"name":"stone"},{"index":2,"name":"solid-fuel"},{"index":3,"name":"concrete"},{"index":4,"name":"ice"},{"index":5,"name":"steel-plate"}]' use_filters=true
-e fulgora_scrap/154 fast-inserter -67,-102 N filters='[{"index":1,"name":"stone"},{"index":2,"name":"solid-fuel"},{"index":3,"name":"concrete"},{"index":4,"name":"ice"},{"index":5,"name":"steel-plate"}]' use_filters=true
+e fulgora_scrap/154 fast-inserter -67,-102 N filters='[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":">"},{"index":2,"name":"stone","quality":"normal","comparator":">"},{"index":3,"name":"ice","quality":"normal","comparator":">"},{"index":4,"name":"concrete","quality":"normal","comparator":">"},{"index":5,"name":"solid-fuel","quality":"normal","comparator":">"}]' use_filters=true
 e fulgora_scrap/155 recycler -67,-100 S
 e fulgora_scrap/156 medium-electric-pole -65,-101
 e fulgora_scrap/157 fast-inserter -69,-102 N filters='[{"index":1,"name":"solid-fuel"},{"index":2,"name":"concrete"},{"index":3,"name":"iron-gear-wheel"},{"index":4,"name":"stone"},{"index":5,"name":"battery"}]' use_filters=true
-e fulgora_scrap/158 fast-inserter -70,-102 N filters='[{"index":1,"name":"solid-fuel"},{"index":2,"name":"concrete"},{"index":3,"name":"iron-gear-wheel"},{"index":4,"name":"stone"},{"index":5,"name":"battery"}]' use_filters=true
+e fulgora_scrap/158 fast-inserter -70,-102 N filters='[{"index":1,"name":"copper-cable","quality":"normal","comparator":">"},{"index":2,"name":"stone-brick","quality":"normal","comparator":">"},{"index":3,"name":"iron-ore","quality":"normal","comparator":">"},{"index":4,"name":"iron-gear-wheel","quality":"normal","comparator":">"},{"index":5,"name":"concrete","quality":"normal","comparator":">"}]' use_filters=true
 e fulgora_scrap/159 recycler -70,-100 S
 e fulgora_scrap/160 medium-electric-pole -68,-101
-e fulgora_scrap/161 medium-electric-pole -55,-106
-e fulgora_scrap/162 medium-electric-pole -62,-106
-e fulgora_scrap/163 medium-electric-pole -68,-106
-e fulgora_scrap/164 medium-electric-pole -60,-96
-e fulgora_scrap/165 medium-electric-pole -55,-95
-e fulgora_scrap/166 medium-electric-pole -70,-101
-e fulgora_scrap/167 medium-electric-pole -61,-94
-e fulgora_scrap/168 medium-electric-pole -68,-109
-e fulgora_scrap/169 medium-electric-pole -28,-103
-w 0 copper fulgora_scrap/160 fulgora_scrap/166
-w 0 copper fulgora_scrap/164 fulgora_scrap/167
+e fulgora_scrap/161 fast-inserter -68,-104 S filters='[{"index":1,"name":"processing-unit","quality":"normal","comparator":">"},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":">"},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":">"},{"index":4,"name":"low-density-structure","quality":"normal","comparator":">"},{"index":5,"name":"battery","quality":"normal","comparator":">"}]' use_filters=true
+e fulgora_scrap/162 passive-provider-chest -68,-105
+e fulgora_scrap/163 fast-inserter -69,-104 S filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":">"},{"index":2,"name":"iron-plate","quality":"normal","comparator":">"},{"index":3,"name":"copper-plate","quality":"normal","comparator":">"},{"index":4,"name":"plastic-bar","quality":"normal","comparator":">"},{"index":5,"name":"holmium-ore","quality":"normal","comparator":">"}]' use_filters=true
+e fulgora_scrap/164 passive-provider-chest -69,-105
+e fulgora_scrap/165 fast-inserter -70,-104 S filters='[{"index":1,"name":"processing-unit","quality":"normal","comparator":">"},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":">"},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":">"},{"index":4,"name":"low-density-structure","quality":"normal","comparator":">"},{"index":5,"name":"battery","quality":"normal","comparator":">"}]' use_filters=true
+e fulgora_scrap/166 passive-provider-chest -70,-105
+e fulgora_scrap/167 fast-inserter -62,-96 N filters='[{"index":1,"name":"processing-unit","quality":"normal","comparator":">"},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":">"},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":">"},{"index":4,"name":"low-density-structure","quality":"normal","comparator":">"},{"index":5,"name":"battery","quality":"normal","comparator":">"}]' use_filters=true
+e fulgora_scrap/168 passive-provider-chest -62,-95
+e fulgora_scrap/169 fast-inserter -63,-96 N filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":">"},{"index":2,"name":"iron-plate","quality":"normal","comparator":">"},{"index":3,"name":"copper-plate","quality":"normal","comparator":">"},{"index":4,"name":"plastic-bar","quality":"normal","comparator":">"},{"index":5,"name":"holmium-ore","quality":"normal","comparator":">"}]' use_filters=true
+e fulgora_scrap/170 passive-provider-chest -63,-95
+e fulgora_scrap/171 fast-inserter -65,-96 N filters='[{"index":1,"name":"processing-unit","quality":"normal","comparator":">"},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":">"},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":">"},{"index":4,"name":"low-density-structure","quality":"normal","comparator":">"},{"index":5,"name":"battery","quality":"normal","comparator":">"}]' use_filters=true
+e fulgora_scrap/172 passive-provider-chest -65,-95
+e fulgora_scrap/173 fast-inserter -66,-96 N filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":">"},{"index":2,"name":"iron-plate","quality":"normal","comparator":">"},{"index":3,"name":"copper-plate","quality":"normal","comparator":">"},{"index":4,"name":"plastic-bar","quality":"normal","comparator":">"},{"index":5,"name":"holmium-ore","quality":"normal","comparator":">"}]' use_filters=true
+e fulgora_scrap/174 passive-provider-chest -66,-95
+e fulgora_scrap/175 medium-electric-pole -64,-96
+e fulgora_scrap/176 medium-electric-pole -71,-105
+e fulgora_scrap/177 medium-electric-pole -55,-106
+e fulgora_scrap/178 medium-electric-pole -62,-106
+e fulgora_scrap/179 medium-electric-pole -68,-106
+e fulgora_scrap/180 medium-electric-pole -60,-96
+e fulgora_scrap/181 medium-electric-pole -55,-95
+e fulgora_scrap/182 medium-electric-pole -71,-106
+e fulgora_scrap/183 medium-electric-pole -61,-94
+e fulgora_scrap/184 medium-electric-pole -72,-99
+e fulgora_scrap/185 medium-electric-pole -28,-103
+w 0 copper fulgora_scrap/176 fulgora_scrap/182
+w 0 copper fulgora_scrap/180 fulgora_scrap/183
+w 0 copper fulgora_scrap/179 fulgora_scrap/182
+w 0 copper fulgora_scrap/175 fulgora_scrap/183
+w 0 copper fulgora_scrap/160 fulgora_scrap/184
 w 0 copper fulgora_scrap/156 fulgora_scrap/160
 w 0 copper fulgora_scrap/152 fulgora_scrap/156
 w 0 copper fulgora_scrap/148 fulgora_scrap/152
 w 0 copper fulgora_scrap/144 fulgora_scrap/148
-w 0 copper fulgora_scrap/163 fulgora_scrap/168
-w 0 copper fulgora_scrap/29 fulgora_scrap/169
-w 0 copper fulgora_scrap/30 fulgora_scrap/169
-w 0 copper fulgora_scrap/162 fulgora_scrap/152
-w 0 copper fulgora_scrap/161 fulgora_scrap/144
-w 0 copper fulgora_scrap/35 fulgora_scrap/161
+w 0 copper fulgora_scrap/29 fulgora_scrap/185
+w 0 copper fulgora_scrap/30 fulgora_scrap/185
+w 0 copper fulgora_scrap/178 fulgora_scrap/152
+w 0 copper fulgora_scrap/177 fulgora_scrap/144
+w 0 copper fulgora_scrap/35 fulgora_scrap/177
 w 0 copper fulgora_scrap/37 fulgora_scrap/35
-w 0 copper fulgora_scrap/165 fulgora_scrap/164
+w 0 copper fulgora_scrap/181 fulgora_scrap/180
 w 0 copper fulgora_scrap/31 fulgora_scrap/29
 w 0 copper fulgora_scrap/32 fulgora_scrap/30
 w 0 copper fulgora_scrap/33 fulgora_scrap/35
 w 0 copper fulgora_scrap/34 fulgora_scrap/32
 w 0 copper fulgora_scrap/36 fulgora_scrap/35
 w 0 copper fulgora_scrap/38 fulgora_scrap/36
-w 0 copper fulgora_scrap/166 fulgora_scrap/168
+w 0 copper fulgora_scrap/184 fulgora_scrap/182

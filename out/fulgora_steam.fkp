@@ -1,0 +1,26 @@
+fkp 3 fulgora_steam
+e fulgora_steam/1 chemical-plant -56,-118 N recipe=ice-melting
+e fulgora_steam/2 pipe -57,-116
+e fulgora_steam/3 pipe -57,-115
+e fulgora_steam/4 fast-inserter -56,-116 S
+e fulgora_steam/5 requester-chest -56,-115 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"ice","quality":"normal"}],"index":1}]}'
+e fulgora_steam/6 boiler -57,-113 W
+e fulgora_steam/7 fast-inserter -56,-113 E
+e fulgora_steam/8 requester-chest -55,-113 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
+e fulgora_steam/9 steam-engine -61,-113 E
+e fulgora_steam/10 steam-engine -66,-113 E
+e fulgora_steam/11 boiler -57,-110 W
+e fulgora_steam/12 fast-inserter -56,-110 E
+e fulgora_steam/13 requester-chest -55,-110 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
+e fulgora_steam/14 steam-engine -61,-110 E
+e fulgora_steam/15 steam-engine -66,-110 E
+e fulgora_steam/16 medium-electric-pole -55,-116
+e fulgora_steam/17 medium-electric-pole -55,-111
+e fulgora_steam/18 medium-electric-pole -59,-115
+e fulgora_steam/19 medium-electric-pole -64,-108
+e fulgora_steam/20 medium-electric-pole -62,-106
+e fulgora_steam/21 medium-electric-pole -55,-106
+w 0 copper fulgora_steam/19 fulgora_steam/20
+w 0 copper fulgora_steam/17 fulgora_steam/21
+w 0 copper fulgora_steam/16 fulgora_steam/17
+w 0 copper fulgora_steam/18 fulgora_steam/16
