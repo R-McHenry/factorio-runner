@@ -7,6 +7,11 @@ on keep repeat 1m when alert no-research do research processing-unit low-density
   paste out/ring2_a.fkp @0,0 ghosts
   paste out/ring2_c.fkp @0,0 ghosts
   paste out/labs3_b.fkp @0,0 ghosts
+  when have fast-transport-belt >= 132
+  paste out/fast1.fkp @0,0 ghosts
+  at +3m
+  when have fast-transport-belt >= 114
+  paste out/fast2.fkp @0,0 ghosts
   at +5m
   save north0
 ]

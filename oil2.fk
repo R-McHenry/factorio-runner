@@ -1,0 +1,48 @@
+# The oil works again, with what the third works need of it: lubricant, acid (each with a tank that measures it), rocket fuel, water for concrete.
+# The machines of ring 4's top row stand here too, so that the router brings them their pipes.
+import Refinery, ChemPlant, Pumpjack from "machines.fk"
+import OffshorePump, Tank from "power.fk"
+module Wet<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=$recipe> @(0, 0)
+  port in1: in @m.fluid1
+}
+j1 = Pumpjack @(6, -10, rot 0)
+j2 = Pumpjack @(11, -10, rot 0)
+j3 = Pumpjack @(16, -10, rot 0)
+sea = OffshorePump @(-10, -55, rot 3)
+r1 = Refinery<recipe=advanced-oil-processing> @(2, -22)
+r2 = Refinery<recipe=advanced-oil-processing> @(10, -22)
+r3 = Refinery<recipe=advanced-oil-processing> @(18, -22)
+th = Tank<fluid=heavy-oil> @(0, -30)
+tl = Tank<fluid=light-oil> @(9, -30)
+tg = Tank<fluid=petroleum-gas> @(18, -30)
+hc = ChemPlant<recipe=heavy-oil-cracking> @(2, -37, rot 2)
+lc1 = ChemPlant<recipe=light-oil-cracking> @(8, -37, rot 2)
+lc2 = ChemPlant<recipe=light-oil-cracking> @(13, -37, rot 2)
+pl = ChemPlant<recipe=plastic-bar> @(21, -37, rot 2)
+su = ChemPlant<recipe=sulfur> @(27, -37, rot 2)
+ac = ChemPlant<recipe=sulfuric-acid> @(32, -37, rot 2)
+con = Wet<recipe=concrete> @(38, -37)
+ta = Tank<fluid=sulfuric-acid> @(36, -44)
+lub = ChemPlant<recipe=lubricant> @(32, -32)
+tb = Tank<fluid=lubricant> @(35, -32)
+sfa = ChemPlant<recipe=solid-fuel-from-light-oil> @(32, -20)
+sfb = ChemPlant<recipe=solid-fuel-from-light-oil> @(32, -14, rot 2)
+rfa = Wet<recipe=rocket-fuel> @(28, -20)
+rfb = Wet<recipe=rocket-fuel> @(36, -20)
+rfc = Wet<recipe=rocket-fuel> @(28, -14, rot 2)
+rfd = Wet<recipe=rocket-fuel> @(36, -14, rot 2)
+ee1 = Wet<recipe=electric-engine-unit> @(45, -37)
+ee2 = Wet<recipe=electric-engine-unit> @(48, -37)
+pu1 = Wet<recipe=processing-unit> @(51, -37)
+pu2 = Wet<recipe=processing-unit> @(54, -37)
+pu3 = Wet<recipe=processing-unit> @(57, -37)
+pu4 = Wet<recipe=processing-unit> @(60, -37)
+bat = ChemPlant<recipe=battery> @(63, -37)
+net crude: j1.out, j2.out, j3.out -> r1.in2, r2.in2, r3.in2
+net water: sea.out -> r1.in1, r2.in1, r3.in1, hc.in1, lc1.in1, lc2.in1, su.in1, ac.in1, con.in1
+net heavy: r1.out1, r2.out1, r3.out1 -> hc.in2, th.fill, lub.in1
+net light: r1.out2, r2.out2, r3.out2, hc.out1 -> lc1.in2, lc2.in2, tl.fill, sfa.in1, sfb.in1, rfa.in1, rfb.in1, rfc.in1, rfd.in1
+net gas: r1.out3, r2.out3, r3.out3, lc1.out1, lc2.out1 -> pl.in1, su.in2, tg.fill
+net acid: ac.out1 -> ta.fill, pu1.in1, pu2.in1, pu3.in1, pu4.in1, bat.in1
+net lube: lub.out1 -> tb.fill, ee1.in1, ee2.in1

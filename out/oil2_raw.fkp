@@ -1,0 +1,378 @@
+fkp 3 oil2
+inst ac module origin 32,-37 rot 2 box -1,-1,1,1
+inst ac/m literal origin 32,-37 rot 2
+inst bat module origin 63,-37 rot 0 box -1,-1,1,1
+inst bat/m literal origin 63,-37 rot 0
+inst con module origin 38,-37 rot 0 box -1,-1,1,1
+inst con/m literal origin 38,-37 rot 0
+inst ee1 module origin 45,-37 rot 0 box -1,-1,1,1
+inst ee1/m literal origin 45,-37 rot 0
+inst ee2 module origin 48,-37 rot 0 box -1,-1,1,1
+inst ee2/m literal origin 48,-37 rot 0
+inst hc module origin 2,-37 rot 2 box -1,-1,1,1
+inst hc/m literal origin 2,-37 rot 2
+inst j1 module origin 6,-10 rot 0 box -1,-1,1,1
+inst j1/m literal origin 6,-10 rot 0
+inst j2 module origin 11,-10 rot 0 box -1,-1,1,1
+inst j2/m literal origin 11,-10 rot 0
+inst j3 module origin 16,-10 rot 0 box -1,-1,1,1
+inst j3/m literal origin 16,-10 rot 0
+inst lc1 module origin 8,-37 rot 2 box -1,-1,1,1
+inst lc1/m literal origin 8,-37 rot 2
+inst lc2 module origin 13,-37 rot 2 box -1,-1,1,1
+inst lc2/m literal origin 13,-37 rot 2
+inst lub module origin 32,-32 rot 0 box -1,-1,1,1
+inst lub/m literal origin 32,-32 rot 0
+inst pl module origin 21,-37 rot 2 box -1,-1,1,1
+inst pl/m literal origin 21,-37 rot 2
+inst pu1 module origin 51,-37 rot 0 box -1,-1,1,1
+inst pu1/m literal origin 51,-37 rot 0
+inst pu2 module origin 54,-37 rot 0 box -1,-1,1,1
+inst pu2/m literal origin 54,-37 rot 0
+inst pu3 module origin 57,-37 rot 0 box -1,-1,1,1
+inst pu3/m literal origin 57,-37 rot 0
+inst pu4 module origin 60,-37 rot 0 box -1,-1,1,1
+inst pu4/m literal origin 60,-37 rot 0
+inst r1 module origin 2,-22 rot 0 box -2,-2,2,2
+inst r1/m literal origin 2,-22 rot 0
+inst r2 module origin 10,-22 rot 0 box -2,-2,2,2
+inst r2/m literal origin 10,-22 rot 0
+inst r3 module origin 18,-22 rot 0 box -2,-2,2,2
+inst r3/m literal origin 18,-22 rot 0
+inst rfa module origin 28,-20 rot 0 box -1,-1,1,1
+inst rfa/m literal origin 28,-20 rot 0
+inst rfb module origin 36,-20 rot 0 box -1,-1,1,1
+inst rfb/m literal origin 36,-20 rot 0
+inst rfc module origin 28,-14 rot 2 box -1,-1,1,1
+inst rfc/m literal origin 28,-14 rot 2
+inst rfd module origin 36,-14 rot 2 box -1,-1,1,1
+inst rfd/m literal origin 36,-14 rot 2
+inst sea module origin -10,-55 rot 3 box 0,0,0,0
+inst sea/m literal origin -10,-55 rot 3
+inst sfa module origin 32,-20 rot 0 box -1,-1,1,1
+inst sfa/m literal origin 32,-20 rot 0
+inst sfb module origin 32,-14 rot 2 box -1,-1,1,1
+inst sfb/m literal origin 32,-14 rot 2
+inst su module origin 27,-37 rot 2 box -1,-1,1,1
+inst su/m literal origin 27,-37 rot 2
+inst ta module origin 36,-44 rot 0 box -1,-1,1,1
+inst ta/m literal origin 36,-44 rot 0
+inst tb module origin 35,-32 rot 0 box -1,-1,1,1
+inst tb/m literal origin 35,-32 rot 0
+inst tg module origin 18,-30 rot 0 box -1,-1,1,1
+inst tg/m literal origin 18,-30 rot 0
+inst th module origin 0,-30 rot 0 box -1,-1,1,1
+inst th/m literal origin 0,-30 rot 0
+inst tl module origin 9,-30 rot 0 box -1,-1,1,1
+inst tl/m literal origin 9,-30 rot 0
+net acid
+net crude
+net gas
+net heavy
+net light
+net lube
+net water
+e ac/m/m chemical-plant 32,-37 S recipe=sulfuric-acid
+e bat/m/m chemical-plant 63,-37 recipe=battery
+e con/m/m assembling-machine-2 38,-37 recipe=concrete
+e ee1/m/m assembling-machine-2 45,-37 recipe=electric-engine-unit
+e ee2/m/m assembling-machine-2 48,-37 recipe=electric-engine-unit
+e hc/m/m chemical-plant 2,-37 S recipe=heavy-oil-cracking
+e j1/m/m pumpjack 6,-10
+e j2/m/m pumpjack 11,-10
+e j3/m/m pumpjack 16,-10
+e lc1/m/m chemical-plant 8,-37 S recipe=light-oil-cracking
+e lc2/m/m chemical-plant 13,-37 S recipe=light-oil-cracking
+e lub/m/m chemical-plant 32,-32 recipe=lubricant
+e pl/m/m chemical-plant 21,-37 S recipe=plastic-bar
+e pu1/m/m assembling-machine-2 51,-37 recipe=processing-unit
+e pu2/m/m assembling-machine-2 54,-37 recipe=processing-unit
+e pu3/m/m assembling-machine-2 57,-37 recipe=processing-unit
+e pu4/m/m assembling-machine-2 60,-37 recipe=processing-unit
+e r1/m/m oil-refinery 2,-22 recipe=advanced-oil-processing
+e r2/m/m oil-refinery 10,-22 recipe=advanced-oil-processing
+e r3/m/m oil-refinery 18,-22 recipe=advanced-oil-processing
+e rfa/m/m assembling-machine-2 28,-20 recipe=rocket-fuel
+e rfb/m/m assembling-machine-2 36,-20 recipe=rocket-fuel
+e rfc/m/m assembling-machine-2 28,-14 S recipe=rocket-fuel
+e rfd/m/m assembling-machine-2 36,-14 S recipe=rocket-fuel
+e sea/m/m offshore-pump -10,-55 W
+e sfa/m/m chemical-plant 32,-20 recipe=solid-fuel-from-light-oil
+e sfb/m/m chemical-plant 32,-14 S recipe=solid-fuel-from-light-oil
+e su/m/m chemical-plant 27,-37 S recipe=sulfur
+e ta/m/m storage-tank 36,-44
+e tb/m/m storage-tank 35,-32
+e tg/m/m storage-tank 18,-30
+e th/m/m storage-tank 0,-30
+e tl/m/m storage-tank 9,-30
+e ~acid/g0 pipe-to-ground 35,-47 net=acid
+e ~acid/g1 pipe-to-ground 35,-39 S net=acid
+e ~acid/g2 pipe-to-ground 50,-39 E net=acid
+e ~acid/g3 pipe-to-ground 43,-39 W net=acid
+e ~acid/g4 pipe-to-ground 43,-37 S net=acid
+e ~acid/g5 pipe-to-ground 43,-42 net=acid
+e ~acid/p0 pipe 34,-45 net=acid
+e ~acid/p1 pipe 34,-46 net=acid
+e ~acid/p2 pipe 34,-47 net=acid
+e ~acid/p3 pipe 34,-48 net=acid
+e ~acid/p4 pipe 35,-48 net=acid
+e ~acid/p5 pipe 35,-38 net=acid
+e ~acid/p6 pipe 34,-38 net=acid
+e ~acid/p7 pipe 34,-39 net=acid
+e ~acid/p8 pipe 33,-39 net=acid
+e ~acid/p9 pipe 51,-39 net=acid
+e ~acid/p10 pipe 42,-39 net=acid
+e ~acid/p11 pipe 42,-38 net=acid
+e ~acid/p12 pipe 42,-37 net=acid
+e ~acid/p13 pipe 42,-36 net=acid
+e ~acid/p14 pipe 43,-36 net=acid
+e ~acid/p15 pipe 43,-43 net=acid
+e ~acid/p16 pipe 42,-43 net=acid
+e ~acid/p17 pipe 41,-43 net=acid
+e ~acid/p18 pipe 40,-43 net=acid
+e ~acid/p19 pipe 39,-43 net=acid
+e ~acid/p20 pipe 38,-43 net=acid
+e ~acid/p21 pipe 54,-39 net=acid
+e ~acid/p22 pipe 53,-39 net=acid
+e ~acid/p23 pipe 52,-39 net=acid
+e ~acid/p24 pipe 57,-39 net=acid
+e ~acid/p25 pipe 56,-39 net=acid
+e ~acid/p26 pipe 55,-39 net=acid
+e ~acid/p27 pipe 60,-39 net=acid
+e ~acid/p28 pipe 59,-39 net=acid
+e ~acid/p29 pipe 58,-39 net=acid
+e ~acid/p30 pipe 62,-39 net=acid
+e ~acid/p31 pipe 61,-39 net=acid
+e ~crude/g0 pipe-to-ground 11,-18 net=crude
+e ~crude/g1 pipe-to-ground 11,-13 S net=crude
+e ~crude/g2 pipe-to-ground 4,-18 net=crude
+e ~crude/g3 pipe-to-ground 4,-13 S net=crude
+e ~crude/g4 pipe-to-ground 19,-18 net=crude
+e ~crude/g5 pipe-to-ground 19,-13 S net=crude
+e ~crude/p0 pipe 12,-12 net=crude
+e ~crude/p1 pipe 11,-12 net=crude
+e ~crude/p2 pipe 10,-12 net=crude
+e ~crude/p3 pipe 9,-12 net=crude
+e ~crude/p4 pipe 8,-12 net=crude
+e ~crude/p5 pipe 7,-12 net=crude
+e ~crude/p6 pipe 17,-12 net=crude
+e ~crude/p7 pipe 16,-12 net=crude
+e ~crude/p8 pipe 15,-12 net=crude
+e ~crude/p9 pipe 14,-12 net=crude
+e ~crude/p10 pipe 13,-12 net=crude
+e ~crude/p11 pipe 11,-19 net=crude
+e ~crude/p12 pipe 3,-19 net=crude
+e ~crude/p13 pipe 4,-19 net=crude
+e ~crude/p14 pipe 4,-12 net=crude
+e ~crude/p15 pipe 5,-12 net=crude
+e ~crude/p16 pipe 6,-12 net=crude
+e ~crude/p17 pipe 19,-19 net=crude
+e ~crude/p18 pipe 19,-12 net=crude
+e ~crude/p19 pipe 18,-12 net=crude
+e ~gas/g0 pipe-to-ground 13,-39 E net=gas
+e ~gas/g1 pipe-to-ground 10,-39 W net=gas
+e ~gas/g2 pipe-to-ground 15,-31 S net=gas
+e ~gas/g3 pipe-to-ground 15,-38 net=gas
+e ~gas/g4 pipe-to-ground 13,-26 W net=gas
+e ~gas/g5 pipe-to-ground 19,-26 E net=gas
+e ~gas/g6 pipe-to-ground 5,-26 W net=gas
+e ~gas/g7 pipe-to-ground 11,-26 E net=gas
+e ~gas/p0 pipe 14,-39 net=gas
+e ~gas/p1 pipe 9,-39 net=gas
+e ~gas/p2 pipe 16,-31 net=gas
+e ~gas/p3 pipe 16,-30 net=gas
+e ~gas/p4 pipe 15,-30 net=gas
+e ~gas/p5 pipe 15,-39 net=gas
+e ~gas/p6 pipe 20,-25 net=gas
+e ~gas/p7 pipe 20,-26 net=gas
+e ~gas/p8 pipe 20,-27 net=gas
+e ~gas/p9 pipe 20,-28 net=gas
+e ~gas/p10 pipe 20,-29 net=gas
+e ~gas/p11 pipe 22,-35 net=gas
+e ~gas/p12 pipe 22,-34 net=gas
+e ~gas/p13 pipe 22,-33 net=gas
+e ~gas/p14 pipe 22,-32 net=gas
+e ~gas/p15 pipe 21,-32 net=gas
+e ~gas/p16 pipe 20,-32 net=gas
+e ~gas/p17 pipe 19,-32 net=gas
+e ~gas/p18 pipe 18,-32 net=gas
+e ~gas/p19 pipe 17,-32 net=gas
+e ~gas/p20 pipe 26,-35 net=gas
+e ~gas/p21 pipe 25,-35 net=gas
+e ~gas/p22 pipe 24,-35 net=gas
+e ~gas/p23 pipe 23,-35 net=gas
+e ~gas/p24 pipe 12,-25 net=gas
+e ~gas/p25 pipe 12,-26 net=gas
+e ~gas/p26 pipe 4,-25 net=gas
+e ~gas/p27 pipe 4,-26 net=gas
+e ~heavy/g0 pipe-to-ground 7,-27 E net=heavy
+e ~heavy/g1 pipe-to-ground 2,-27 W net=heavy
+e ~heavy/g2 pipe-to-ground 15,-27 E net=heavy
+e ~heavy/g3 pipe-to-ground 9,-27 W net=heavy
+e ~heavy/g4 pipe-to-ground 30,-34 E net=heavy
+e ~heavy/g5 pipe-to-ground 20,-34 W net=heavy
+e ~heavy/g6 pipe-to-ground 18,-33 net=heavy
+e ~heavy/g7 pipe-to-ground 18,-28 S net=heavy
+e ~heavy/p0 pipe 1,-28 net=heavy
+e ~heavy/p1 pipe 1,-27 net=heavy
+e ~heavy/p2 pipe 1,-26 net=heavy
+e ~heavy/p3 pipe 0,-26 net=heavy
+e ~heavy/p4 pipe 0,-25 net=heavy
+e ~heavy/p5 pipe 1,-35 net=heavy
+e ~heavy/p6 pipe 1,-34 net=heavy
+e ~heavy/p7 pipe 1,-33 net=heavy
+e ~heavy/p8 pipe 0,-33 net=heavy
+e ~heavy/p9 pipe -1,-33 net=heavy
+e ~heavy/p10 pipe -1,-32 net=heavy
+e ~heavy/p11 pipe 8,-25 net=heavy
+e ~heavy/p12 pipe 8,-26 net=heavy
+e ~heavy/p13 pipe 8,-27 net=heavy
+e ~heavy/p14 pipe 16,-25 net=heavy
+e ~heavy/p15 pipe 16,-26 net=heavy
+e ~heavy/p16 pipe 16,-27 net=heavy
+e ~heavy/p17 pipe 31,-34 net=heavy
+e ~heavy/p18 pipe 19,-34 net=heavy
+e ~heavy/p19 pipe 18,-34 net=heavy
+e ~heavy/p20 pipe 18,-27 net=heavy
+e ~heavy/p21 pipe 17,-27 net=heavy
+e ~light/g0 pipe-to-ground 10,-25 S net=light
+e ~light/g1 pipe-to-ground 10,-27 net=light
+e ~light/g2 pipe-to-ground 12,-35 net=light
+e ~light/g3 pipe-to-ground 12,-30 S net=light
+e ~light/g4 pipe-to-ground 2,-25 S net=light
+e ~light/g5 pipe-to-ground 2,-30 net=light
+e ~light/g6 pipe-to-ground 3,-31 W net=light
+e ~light/g7 pipe-to-ground 6,-31 E net=light
+e ~light/g8 pipe-to-ground 17,-25 E net=light
+e ~light/g9 pipe-to-ground 7,-25 W net=light
+e ~light/g10 pipe-to-ground 6,-26 S net=light
+e ~light/g11 pipe-to-ground 6,-34 net=light
+e ~light/g12 pipe-to-ground 28,-23 S net=light
+e ~light/g13 pipe-to-ground 28,-28 net=light
+e ~light/g14 pipe-to-ground 24,-29 E net=light
+e ~light/g15 pipe-to-ground 14,-29 W net=light
+e ~light/g16 pipe-to-ground 35,-22 E net=light
+e ~light/g17 pipe-to-ground 32,-22 W net=light
+e ~light/g18 pipe-to-ground 30,-13 S net=light
+e ~light/g19 pipe-to-ground 30,-21 net=light
+e ~light/p0 pipe 7,-35 net=light
+e ~light/p1 pipe 6,-35 net=light
+e ~light/p2 pipe 6,-36 net=light
+e ~light/p3 pipe 6,-37 net=light
+e ~light/p4 pipe 6,-38 net=light
+e ~light/p5 pipe 6,-39 net=light
+e ~light/p6 pipe 5,-39 net=light
+e ~light/p7 pipe 4,-39 net=light
+e ~light/p8 pipe 3,-39 net=light
+e ~light/p9 pipe 7,-31 net=light
+e ~light/p10 pipe 7,-32 net=light
+e ~light/p11 pipe 7,-33 net=light
+e ~light/p12 pipe 7,-34 net=light
+e ~light/p13 pipe 10,-28 net=light
+e ~light/p14 pipe 12,-29 net=light
+e ~light/p15 pipe 11,-29 net=light
+e ~light/p16 pipe 2,-31 net=light
+e ~light/p17 pipe 18,-25 net=light
+e ~light/p18 pipe 6,-25 net=light
+e ~light/p19 pipe 28,-22 net=light
+e ~light/p20 pipe 28,-29 net=light
+e ~light/p21 pipe 27,-29 net=light
+e ~light/p22 pipe 26,-29 net=light
+e ~light/p23 pipe 25,-29 net=light
+e ~light/p24 pipe 13,-29 net=light
+e ~light/p25 pipe 31,-22 net=light
+e ~light/p26 pipe 30,-22 net=light
+e ~light/p27 pipe 29,-22 net=light
+e ~light/p28 pipe 36,-22 net=light
+e ~light/p29 pipe 28,-12 net=light
+e ~light/p30 pipe 29,-12 net=light
+e ~light/p31 pipe 30,-12 net=light
+e ~light/p32 pipe 33,-12 net=light
+e ~light/p33 pipe 33,-11 net=light
+e ~light/p34 pipe 32,-11 net=light
+e ~light/p35 pipe 31,-11 net=light
+e ~light/p36 pipe 30,-11 net=light
+e ~light/p37 pipe 36,-12 net=light
+e ~light/p38 pipe 35,-12 net=light
+e ~light/p39 pipe 34,-12 net=light
+e ~lube/g0 pipe-to-ground 35,-30 E net=lube
+e ~lube/g1 pipe-to-ground 32,-30 W net=lube
+e ~lube/g2 pipe-to-ground 45,-39 S net=lube
+e ~lube/g3 pipe-to-ground 45,-43 net=lube
+e ~lube/g4 pipe-to-ground 44,-44 E net=lube
+e ~lube/g5 pipe-to-ground 34,-44 W net=lube
+e ~lube/g6 pipe-to-ground 34,-42 net=lube
+e ~lube/g7 pipe-to-ground 34,-35 S net=lube
+e ~lube/g8 pipe-to-ground 48,-39 S net=lube
+e ~lube/g9 pipe-to-ground 48,-43 net=lube
+e ~lube/p0 pipe 36,-30 net=lube
+e ~lube/p1 pipe 31,-30 net=lube
+e ~lube/p2 pipe 45,-44 net=lube
+e ~lube/p3 pipe 33,-44 net=lube
+e ~lube/p4 pipe 33,-43 net=lube
+e ~lube/p5 pipe 34,-43 net=lube
+e ~lube/p6 pipe 34,-34 net=lube
+e ~lube/p7 pipe 48,-44 net=lube
+e ~lube/p8 pipe 47,-44 net=lube
+e ~lube/p9 pipe 46,-44 net=lube
+e ~water/g0 pipe-to-ground 4,-36 S net=water
+e ~water/g1 pipe-to-ground 4,-46 net=water
+e ~water/g2 pipe-to-ground 4,-47 S net=water
+e ~water/g3 pipe-to-ground 4,-54 net=water
+e ~water/g4 pipe-to-ground 3,-55 E net=water
+e ~water/g5 pipe-to-ground -7,-55 W net=water
+e ~water/g6 pipe-to-ground 9,-34 E net=water
+e ~water/g7 pipe-to-ground 5,-34 W net=water
+e ~water/g8 pipe-to-ground 26,-33 E net=water
+e ~water/g9 pipe-to-ground 16,-33 W net=water
+e ~water/g10 pipe-to-ground 32,-35 E net=water
+e ~water/g11 pipe-to-ground 29,-35 W net=water
+e ~water/g12 pipe-to-ground 37,-39 E net=water
+e ~water/g13 pipe-to-ground 30,-39 W net=water
+e ~water/g14 pipe-to-ground 29,-38 net=water
+e ~water/g15 pipe-to-ground 29,-34 S net=water
+e ~water/g16 pipe-to-ground 5,-21 S net=water
+e ~water/g17 pipe-to-ground 5,-31 net=water
+e ~water/g18 pipe-to-ground 2,-18 W net=water
+e ~water/g19 pipe-to-ground 6,-18 E net=water
+e ~water/g20 pipe-to-ground 16,-18 E net=water
+e ~water/g21 pipe-to-ground 8,-18 W net=water
+e ~water/p0 pipe 3,-35 net=water
+e ~water/p1 pipe 4,-35 net=water
+e ~water/p2 pipe 4,-55 net=water
+e ~water/p3 pipe -8,-55 net=water
+e ~water/p4 pipe -9,-55 net=water
+e ~water/p5 pipe 9,-35 net=water
+e ~water/p6 pipe 10,-35 net=water
+e ~water/p7 pipe 10,-34 net=water
+e ~water/p8 pipe 4,-34 net=water
+e ~water/p9 pipe 14,-35 net=water
+e ~water/p10 pipe 14,-34 net=water
+e ~water/p11 pipe 14,-33 net=water
+e ~water/p12 pipe 13,-33 net=water
+e ~water/p13 pipe 12,-33 net=water
+e ~water/p14 pipe 11,-33 net=water
+e ~water/p15 pipe 10,-33 net=water
+e ~water/p16 pipe 28,-35 net=water
+e ~water/p17 pipe 28,-34 net=water
+e ~water/p18 pipe 28,-33 net=water
+e ~water/p19 pipe 27,-33 net=water
+e ~water/p20 pipe 15,-33 net=water
+e ~water/p21 pipe 33,-35 net=water
+e ~water/p22 pipe 38,-39 net=water
+e ~water/p23 pipe 29,-39 net=water
+e ~water/p24 pipe 29,-33 net=water
+e ~water/p25 pipe 9,-19 net=water
+e ~water/p26 pipe 8,-19 net=water
+e ~water/p27 pipe 7,-19 net=water
+e ~water/p28 pipe 7,-20 net=water
+e ~water/p29 pipe 6,-20 net=water
+e ~water/p30 pipe 5,-20 net=water
+e ~water/p31 pipe 5,-32 net=water
+e ~water/p32 pipe 5,-33 net=water
+e ~water/p33 pipe 4,-33 net=water
+e ~water/p34 pipe 1,-19 net=water
+e ~water/p35 pipe 1,-18 net=water
+e ~water/p36 pipe 7,-18 net=water
+e ~water/p37 pipe 17,-19 net=water
+e ~water/p38 pipe 17,-18 net=water
