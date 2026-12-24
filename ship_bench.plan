@@ -11,6 +11,6 @@ from start
   paste out/sails.fkp @0,0 ghosts on platform-1
   game --file ../spine/lua/meter.lua surface=platform-1
   at +90m
-  game --file /tmp/keystone/lua/route.lua name=raft nauvis:firearm-magazine>700,ice>100,quiet>60 vulcanus:quiet>120
+  game --file /tmp/keystone/lua/route.lua name=raft nauvis:firearm-magazine>700 vulcanus:firearm-magazine>500
 ]
 end 40h
