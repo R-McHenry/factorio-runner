@@ -365,7 +365,10 @@ from rg
   when made firearm-magazine >= 200
   recipe @32,-1 assembling-machine-1 iron-chest
   when made iron-chest >= 14
-  recipe @32,-1 assembling-machine-1 gun-turret
+  when have assembling-machine-2 >= 1
+  upgrade @32,-1 assembling-machine-1 assembling-machine-2
+  at +25s
+  recipe @32,-1 assembling-machine-2 gun-turret
   when built en
   p5: paste out/port5.fkp @0,0 ghosts
   when built p5
@@ -374,31 +377,34 @@ from rg
   when built gu and have firearm-magazine >= 160
 {GUNS}
 ]
-[ # the west's guard
-  when built gu and built cr
+[ # the guards of the north-west (the water) and of the west (the mines)
+  when built gu
+  g3: paste out/guard3.fkp @0,0 ghosts
   g2: paste out/guard2.fkp @0,0 ghosts
-  when built g2 and have firearm-magazine >= 80
-{GUNS2}
-  at +10m
+  when built g3 and have firearm-magazine >= 80
+{GUNS3}
+  when built g2
+  at +20s
   when have firearm-magazine >= 80
 {GUNS2}
   at +15m
-  when have firearm-magazine >= 80
+  when have firearm-magazine >= 160
 {GUNS2}
+{GUNS3}
 ]
 [ # more rounds: the arm lets go of the copper it holds, then iron alone
-  when made gun-turret >= 24
+  when made gun-turret >= 32
   remove 31,1,31,1
   at +20s
   paste out/t31b.fkp @0,0 force
-  recipe @32,-1 assembling-machine-1 pipe-to-ground
+  recipe @32,-1 assembling-machine-2 pipe-to-ground
   when have pipe >= 60
   carry pipe 60 in @32,-1
   at +60s
   when have pipe >= 60
   carry pipe 60 in @32,-1
   at +60s
-  recipe @32,-1 assembling-machine-1 firearm-magazine
+  recipe @32,-1 assembling-machine-2 firearm-magazine
   when built gu
   at +10m
   when have firearm-magazine >= 160

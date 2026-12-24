@@ -49,7 +49,7 @@ w.run([(10, -37), (10, -43)]); w.run([(10, -36), (7, -36), (7, -52), (14, -52)])
 SY = -44
 w.begin("steel"); w.run([(10, SY), (38, SY)]); w.run([(12, SY + 1), (38, SY + 1)]); w.tunnel(39, SY + 1, E, 2); smelter(E, 11, SY, 4)
 w.begin("port4"); w.add("roboport", 46, -34)
-w.begin("engines"); w.run([(40, -43), (40, SY), (93, SY)]); w.run([(47, SY + 1), (93, SY + 1)]); w.run([(42, -37), (94, -37), (94, -50), (46, -50)])
+w.begin("engines"); w.run([(40, -43), (40, SY), (92, SY)]); w.run([(47, SY + 1), (92, SY + 1)]); w.run([(42, -37), (94, -37), (94, -50), (46, -50)])
 for k in range(13):
     c = 43 + 4 * k; e = k % 2; r = "engine-unit" if e else (G_ if k % 4 == 0 else "pipe")
     for y, near, lo, sd in ((-47, SY + 1 - 2, S, 1), (-40, SY + 2, N, -1)):
@@ -112,4 +112,8 @@ for x in range(38, 98, 8):
     for dx in (0, 2): w.add("gun-turret", x + dx, -90); GUNS.append((x + dx + 1, -89))
 w.begin("guard2"); GUNS2 = []                                   # the nests to the west come for the mines later
 for x, y in ((-64, 22), (-64, 24), (-64, 38), (-64, 40), (-46, 66), (-46, 68), (-46, 84), (-46, 86)): w.add("gun-turret", x, y); GUNS2.append((x + 1, y + 1))
-NORTH = "wells refine gas water trunks coal3 port4 steel taps0 engines ec plastic sulfur rc blue port5 red2 guard guard2 crack lube fuel ec2 pu taps lds concrete brick silob found silo".split()
+w.begin("guard3"); GUNS3 = []                                   # and the one to the north-west for the water
+def free(x, y): return min(((abs(i) + abs(j), x + i, y + j) for i in range(-9, 10) for j in range(-9, 10) if not any((x + i + a, y + j + b) in w.blocked or (x + i + a, y + j + b) in w.grid for a in range(-1, 3) for b in range(-1, 3)) and y + j >= -47))[1:]
+for x, y in ((-32, -46), (-29, -46), (-22, -47), (-19, -47), (-32, -28), (-32, -25), (-32, -8), (-32, -5)): x, y = free(x, y); w.add("gun-turret", x, y); GUNS3.append((x + 1, y + 1))
+print("guard3", GUNS3)
+NORTH = "wells refine gas water trunks coal3 port4 steel taps0 engines ec plastic sulfur rc blue port5 red2 guard guard2 guard3 crack lube fuel ec2 pu taps lds concrete brick silob found silo".split()

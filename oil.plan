@@ -1,6 +1,6 @@
 # written by oil.py from oil.in
 from rg
-warn "opening 49dce4f88223"
+warn "opening c6bb9a3b0418"
 [ # iron for steel, the trunks north, coal
   paste out/red1b.fkp @0,0 ghosts
   i4: paste out/iron4.fkp @0,0 ghosts
@@ -931,7 +931,10 @@ warn "opening 49dce4f88223"
   when made firearm-magazine >= 200
   recipe @32,-1 assembling-machine-1 iron-chest
   when made iron-chest >= 14
-  recipe @32,-1 assembling-machine-1 gun-turret
+  when have assembling-machine-2 >= 1
+  upgrade @32,-1 assembling-machine-1 assembling-machine-2
+  at +25s
+  recipe @32,-1 assembling-machine-2 gun-turret
   when built en
   p5: paste out/port5.fkp @0,0 ghosts
   when built p5
@@ -955,19 +958,21 @@ warn "opening 49dce4f88223"
   carry firearm-magazine 10 in @95,-89
   carry firearm-magazine 10 in @97,-89
 ]
-[ # the west's guard
-  when built gu and built cr
+[ # the guards of the north-west (the water) and of the west (the mines)
+  when built gu
+  g3: paste out/guard3.fkp @0,0 ghosts
   g2: paste out/guard2.fkp @0,0 ghosts
-  when built g2 and have firearm-magazine >= 80
-  carry firearm-magazine 10 in @-63,23
-  carry firearm-magazine 10 in @-63,25
-  carry firearm-magazine 10 in @-63,39
-  carry firearm-magazine 10 in @-63,41
-  carry firearm-magazine 10 in @-45,67
-  carry firearm-magazine 10 in @-45,69
-  carry firearm-magazine 10 in @-45,85
-  carry firearm-magazine 10 in @-45,87
-  at +10m
+  when built g3 and have firearm-magazine >= 80
+  carry firearm-magazine 10 in @-23,-36
+  carry firearm-magazine 10 in @-21,-42
+  carry firearm-magazine 10 in @-18,-43
+  carry firearm-magazine 10 in @-18,-40
+  carry firearm-magazine 10 in @-31,-27
+  carry firearm-magazine 10 in @-31,-24
+  carry firearm-magazine 10 in @-31,-7
+  carry firearm-magazine 10 in @-31,-4
+  when built g2
+  at +20s
   when have firearm-magazine >= 80
   carry firearm-magazine 10 in @-63,23
   carry firearm-magazine 10 in @-63,25
@@ -978,7 +983,7 @@ warn "opening 49dce4f88223"
   carry firearm-magazine 10 in @-45,85
   carry firearm-magazine 10 in @-45,87
   at +15m
-  when have firearm-magazine >= 80
+  when have firearm-magazine >= 160
   carry firearm-magazine 10 in @-63,23
   carry firearm-magazine 10 in @-63,25
   carry firearm-magazine 10 in @-63,39
@@ -987,20 +992,28 @@ warn "opening 49dce4f88223"
   carry firearm-magazine 10 in @-45,69
   carry firearm-magazine 10 in @-45,85
   carry firearm-magazine 10 in @-45,87
+  carry firearm-magazine 10 in @-23,-36
+  carry firearm-magazine 10 in @-21,-42
+  carry firearm-magazine 10 in @-18,-43
+  carry firearm-magazine 10 in @-18,-40
+  carry firearm-magazine 10 in @-31,-27
+  carry firearm-magazine 10 in @-31,-24
+  carry firearm-magazine 10 in @-31,-7
+  carry firearm-magazine 10 in @-31,-4
 ]
 [ # more rounds: the arm lets go of the copper it holds, then iron alone
-  when made gun-turret >= 24
+  when made gun-turret >= 32
   remove 31,1,31,1
   at +20s
   paste out/t31b.fkp @0,0 force
-  recipe @32,-1 assembling-machine-1 pipe-to-ground
+  recipe @32,-1 assembling-machine-2 pipe-to-ground
   when have pipe >= 60
   carry pipe 60 in @32,-1
   at +60s
   when have pipe >= 60
   carry pipe 60 in @32,-1
   at +60s
-  recipe @32,-1 assembling-machine-1 firearm-magazine
+  recipe @32,-1 assembling-machine-2 firearm-magazine
   when built gu
   at +10m
   when have firearm-magazine >= 160
