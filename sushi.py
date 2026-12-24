@@ -1,7 +1,7 @@
 """Sushi rings: every machine eats from, and gives to, an endless belt of many items.
 
 The ring is cut, for counting only, into stretches of K tiles, their belts chained by a green wire. A hand or drill
-that puts an item on reads the stretch it drops on and stops while that holds its share: limit * K / ring length.
+that puts an item on reads the stretch it drops on and stops while that holds its share: limit * K / ring length. Near the end of a stretch it reads the next.
 So the mix is even all round. (The first version read the whole ring with one tile: the count was right, but the
 items went round in one slug, and machines starved until it came by again.) `limit` is still said for the whole ring.
 One tile (`reader`) still counts the whole ring, for looking at: lua/rings.lua.
@@ -115,6 +115,8 @@ class Lay:
             dx, dy = V[e["d"]]; m = 2 if "drill" in e["name"] else -1; c = (e["x"] + m * dx, e["y"] + m * dy)
             if c not in idx: print("  DROPS BESIDE THE RING:", k, c); continue
             i = idx[c]
+            if seg((i + 2) % n) != seg(i):                 # near a stretch's end it would never see what it puts down: it reads the next one
+                g = seg((i + 2) % n); i = next(j % n for j in range(i, i + K) if seg(j % n) == g)
             if tile(i): i = i - 1 if seg(i - 1) == seg(i) else i + 1
             cc = dict(e["a"]["circuit_condition"]); item = cc["first_signal"]["name"]; cc["constant"] = max(1, round(cc["constant"] * K / n)); dens[item] = max(dens[item], cc["constant"])
             e["a"]["circuit_condition"] = cc; used.add(seg(i)); s.w.append(f"w 0 green {k} {key[i]}")

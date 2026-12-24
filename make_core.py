@@ -69,12 +69,12 @@ pit(47, 49, 0); pit(47, 55, 1); L.pole(45, 47, tag="line"); L.pole(46, 52, tag="
 if __name__ == "__main__":
     from fk.api import read_terrain
     g = read_terrain(HERE + "/ground.txt"); L.wire_up(); L.even(R); L.powered(); L.check(g.blocking()); 
-    later = ("green", "red3", "circuit2", "cable2", "gear2", "core.goods/", "splitter", "underground-belt.h", "red2")
+    later = ("iron-stick", "medium-electric-pole.h", "fast-inserter.h", "core.link", "green", "red3", "circuit2", "cable2", "gear2", "core.goods/", "splitter", "underground-belt.h", "red2")
     machine = lambda e: e["name"].startswith("assembling") or e["name"] == "lab"
     full = L.write("core"); print("all:", dict(full))
     port = lambda k, e=None: k.startswith(("port", "line", "stands"))
     L.write("ports", port)
-    a = L.write("core_a", lambda k, e: not machine(e) and not (e["tag"] == "core.labs" and e["y"] < 21) and not (e["tag"] == "core.smelt" and (-41 >= e["x"] and e["y"] < 58 or e["x"] > -34 and e["y"] > 28 and e["y"] < 60)) and not any(t in k for t in later) and not port(k) or "electric-pole" in k); print("first:", dict(a))
+    a = L.write("core_a", lambda k, e: not machine(e) and not (e["tag"] == "core.labs" and e["y"] < 21) and not (e["tag"] == "core.smelt" and (-41 >= e["x"] and e["y"] < 58 or e["x"] > -34 and e["y"] > 28 and e["y"] < 60)) and not any(t in k for t in later) and not port(k) or "electric-pole" in e["name"]); print("first:", dict(a))
     b = L.write("core_o" if "--opening" in sys.argv else "core_b", lambda k, e: e["tag"] != "core.burners" and not machine(e)); print("then:", dict(b))
     for n in ("stone-furnace", "iron-gear-wheel", "copper-cable", "electronic-circuit", "lab", "automation-science-pack", "assembling-machine-1", "inserter", "transport-belt", "electric-mining-drill", "red2", "red3", "gear2", "cable2", "circuit2", "green1", "green2", "green3", "green4", "medium-electric-pole", "fast-inserter", "iron-stick"):
         c = L.write("m_" + n, lambda k, e: machine(e) and e["tag"] == "core." + n); assert sum(c.values()) == 1, (n, c)

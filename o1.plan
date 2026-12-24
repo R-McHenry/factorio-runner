@@ -15,7 +15,7 @@ from start
   carry coal 5 in @51,52 --name burner-mining-drill
   carry coal 5 in @47,55 --name burner-mining-drill
   carry coal 5 in @51,58 --name burner-mining-drill
-  when made electronic-circuit >= 23
+  when made electronic-circuit >= 24
   decon -38,27,-36,29
   paste out/m_lab.fkp @0,0 ghosts
   when made lab >= 1
@@ -24,12 +24,12 @@ from start
   paste out/lab1.fkp @0,0 ghosts
   research automation electric-mining-drill logistics
   when research automation
-  decon -38,30,-36,32
+  decon -38,44,-36,46
   paste out/m_assembling-machine-1.fkp @0,0 ghosts
   when made assembling-machine-1 >= 1
-  paste out/m_electronic-circuit.fkp @0,0 ghosts
-  when made assembling-machine-1 >= 2
   paste out/m_copper-cable.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 2
+  paste out/m_automation-science-pack.fkp @0,0 ghosts
   when made assembling-machine-1 >= 3
   paste out/m_transport-belt.fkp @0,0 ghosts
   when made assembling-machine-1 >= 4
@@ -58,4 +58,4 @@ on f2 repeat 90s when done fuel and time < 40m do carry coal 4 in @-23,74 --name
 on f3 repeat 90s when done fuel and time < 40m do carry coal 4 in @-21,74 --name burner-mining-drill
 on f4 repeat 90s when done fuel and time < 40m do carry coal 4 in @-18,74 --name burner-mining-drill
 on f5 repeat 90s when done fuel and time < 40m do carry coal 4 in @-16,74 --name burner-mining-drill
-end +50m
+end +45m

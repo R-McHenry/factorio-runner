@@ -12,10 +12,10 @@ from o1b
   paste out/m_green3.fkp @0,0 ghosts
   paste out/m_green4.fkp @0,0 ghosts
   paste out/labs.fkp @0,0 ghosts
-  at +20m
+  at +14m
   save o2
   stop
 ]
 research logistic-science-pack steel-processing fast-inserter gun-turret stone-wall
-on keep repeat 1m when alert no-research do research logistics-2 engine fluid-handling logistic-science-pack steel-processing fast-inserter automation-2 advanced-material-processing electric-energy-distribution-1 military
-end +40m
+on keep repeat 1m when alert no-research do research logistic-science-pack steel-processing fast-inserter electric-energy-distribution-1 advanced-material-processing automation-2 logistics-2
+end +30m
