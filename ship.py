@@ -14,6 +14,27 @@ class Deck(World):
         if only: kw.update(use_filters=True,filters=[{'index':1,'name':only,'quality':'normal','comparator':'='}])
         if when: kw['control_behavior']={'circuit_enabled':True,'circuit_condition':{'first_signal':{'type':'item','name':when[0]},'comparator':when[1],'constant':when[2]}}; w.wired.append((x+.5,y+.5,n))
         return w.ins(x,y,drop,n,**kw)
+def _whole(w):
+    '''floor laid between the pieces until all hang together'''
+    while True:
+        left=set(w.floor); comp=[]
+        while left:
+            q=[left.pop()]; c=set(q)
+            while q:
+                x,y=q.pop()
+                for v in V.values():
+                    n=(x+v[0],y+v[1])
+                    if n in left: left.discard(n); c.add(n); q.append(n)
+            comp.append(c)
+        if len(comp)==1: return
+        A=max(comp,key=len); B=min((c for c in comp if c is not A),key=lambda c:min(abs(a[0]-b[0])+abs(a[1]-b[1]) for a in A for b in c))
+        a,b=min(((a,b) for a in A for b in B),key=lambda t:abs(t[0][0]-t[1][0])+abs(t[0][1]-t[1][1]))
+        x,y=a
+        while (x,y)!=b:
+            if x!=b[0]: x+=1 if b[0]>x else -1
+            else: y+=1 if b[1]>y else -1
+            w.floor.add((x,y))
+Deck.whole=_whole
 def station():
     """white science over Nauvis: three collectors, three crushers, one furnace and one assembler, all round the hub, which is the only store"""
     w=Deck(); CH=lambda k:f'{k}-asteroid-chunk'
@@ -28,6 +49,43 @@ def station():
         for y in (9,13): w.put('solar-panel',x,y)
     w.floor|=box(-5,-5,4,4)|box(-1,5,0,8)|box(-1,12,1,12)|box(7,12,8,12)
     return w
+def ship():
+    """flies to the next planet: guns all round the hub with a hand each, chunks in by two short belts, fuel, oxidizer and rounds made aboard"""
+    w=Deck(); CH=lambda k:f'{k}-asteroid-chunk'; COL=lambda k:{'chunk-filter':[{'index':1,'name':CH(k)}]}; MAG='firearm-magazine'
+    # bow: four guns the hub feeds itself
+    for x in (-4,-2,0): w.put('gun-turret',x,-7,N); w.hand(x if x!=-2 else -1,-5,N,only=MAG)
+    # five more before them, off a belt of rounds
+    w.hand(3,-5,N,only=MAG); w.b(3,-6,N,3); w.b(3,-9,W,9)
+    for x in (-5,-3,-1,1,3): w.put('gun-turret',x,-12,N); w.hand(x,-10,N)
+    # chunks
+    w.put('asteroid-collector',-9,-9,N,**COL('metallic')); w.hand(-8,-6,S,(CH('metallic'),'<',4))
+    w.put('asteroid-collector',-12,-9,N,**COL('carbonic')); w.hand(-11,-6,S,(CH('carbonic'),'<',4))
+    w.b(-11,-5,E,5); w.b(-6,-5,S,2); w.hand(-5,-4,E)
+    w.put('asteroid-collector',6,-9,N,**COL('oxide')); w.hand(7,-6,S,(CH('oxide'),'<',4)); w.b(7,-5,W,2); w.b(5,-5,S,2); w.hand(4,-4,W)
+    # port side: plates, rounds
+    w.put('electric-furnace',-8,-3); w.hand(-5,-3,W,('iron-plate','<',400),only='iron-ore'); w.hand(-5,-2,E)
+    w.put('assembling-machine-2',-8,0,recipe=MAG); w.hand(-5,0,W,(MAG,'<',300)); w.hand(-5,1,E)
+    # stern
+    for x,k,o,n in ((-4,'metallic','iron-ore',400),(-2,'carbonic','carbon',200),(1,'oxide','ice',200)):
+        w.put('crusher',x,5,N,recipe=f'{k}-asteroid-crushing'); w.hand(x,4,S,(o,'<',n)); w.hand(x+1,4,N)
+    # starboard: water, fuel, oxidizer
+    w.put('chemical-plant',5,-3,N,recipe='ice-melting'); w.hand(4,-2,E,only='ice'); w.fport(5,0,'water'); w.fport(7,0,'nowa')
+    w.put('chemical-plant',5,2,N,recipe='thruster-fuel'); w.hand(4,2,E,only='carbon'); w.fport(5,1,'water'); w.fport(7,1,'nowb'); w.fport(5,5,'fuel'); w.fport(7,5,'nowc')
+    w.hand(3,4,S,only='iron-ore'); w.b(3,5,S,5)
+    w.put('chemical-plant',5,8,N,recipe='thruster-oxidizer'); w.hand(4,9,E); w.fport(5,7,'water'); w.fport(7,7,'nowd'); w.fport(5,11,'ox'); w.fport(7,11,'nowe')
+    # flank guns, fed over a tile
+    w.put('gun-turret',-9,3); w.hand(-6,3,W,only=MAG,n='long-handed-inserter')
+    for x in (9,13):
+        for y in (-4,-1,2,5): w.put('solar-panel',x,y)
+    for x in (-16,-12):
+        for y in (-3,0,3): w.put('solar-panel',x,y)
+    T1,T2=(-6,13),(2,13)
+    for x,y in (T1,T2): w.put('thruster',x,y,N); w.fport(x-1,y,'fuel'); w.fport(x+4,y,'ox'); w.fport(x+4,y+2,'fuel'); w.fport(x-1,y+2,'ox')
+    w.strict=True; B=(-12,-4,16,16)
+    w.pipe([(5,0),(5,1)],'water'); w.pipe([(5,1),(5,7)],'water',box=B)
+    w.pipe([(5,11),(6,13)],'ox',box=B); w.pipe([(5,11),(-2,13)],'ox',box=B); w.pipe([(5,5),(1,13)],'fuel',box=B); w.pipe([(1,13),(-2,15)],'fuel',box=B)
+    need=[e for e in w.ents if SIZE[e['n']][2] in ELECTRIC|{'asteroid-collector','solar-panel','furnace'}]
+    w.reserved|=box(-13,-13,-6,-10)|box(5,-13,9,-10); w.poles(MPO,targets=need); w.whole(); return w
 def bill(w,have=()):
     from collections import Counter
     c=Counter(SIZE[e['n']][3] for e in w.ents); c['space-platform-foundation']=len(w.floor-set(have)); return c
@@ -54,4 +112,5 @@ class Orbit:
 if __name__=='__main__':
     sys.path.insert(0,'/tmp')
     from draw import show
-    w=station(); show(w,-10,-10,16,17); print(bill(w))
+    w=globals()[sys.argv[1]](); show(w,-20,-13,20,19); print(bill(w))
+    for y in range(-13,19): print(y,''.join('#' if (x,y) in w.floor else '.' for x in range(-20,20)))
