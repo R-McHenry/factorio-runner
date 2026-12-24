@@ -3,7 +3,7 @@ python challenge/lib/mall.py MINUTES item=n ...      (the list is kept in challe
 from cluster import *; from g import *; import sys, json, time
 SHOPS = {(-12, 28): [(-12, 25), (-15, 28), (-12, 31)], (-12, 50): [(-12, 47), (-12, 53)], (-2, 50): [(1, 50), (-2, 53)], (-2, 28): [(-2, 31)]}
 FIXED = {(-12, 28): {'electronic-circuit': 12, 'copper-cable': 60, 'plastic-bar': 12}, (-12, 50): {'advanced-circuit': 12, 'engine-unit': 8, 'sulfur': 6}, (-2, 50): {'iron-plate': 60}, (-2, 28): {'iron-plate': 60, 'copper-plate': 30}}   # what the machines that never change need
-RUN = {(-9, 28): ('advanced-circuit', 1500), (5, 28): ('advanced-circuit', 1500), (11, 28): ('advanced-circuit', 1500), (-2, 25): ('copper-cable', 1500), (-5, 28): ('iron-stick', 800), (1, 28): ('iron-gear-wheel', 2500), (-2, 47): ('iron-gear-wheel', 2500), (-5, 50): ('iron-gear-wheel', 2500)}
+RUN = {(-9, 28): ('advanced-circuit', 1500), (5, 28): ('advanced-circuit', 1500), (11, 28): ('advanced-circuit', 1500), (-2, 25): ('copper-cable', 1500), (-5, 28): ('iron-stick', 800), (1, 28): ('iron-gear-wheel', 700), (-2, 47): ('iron-gear-wheel', 700), (-5, 50): ('iron-gear-wheel', 700)}
 F = 'challenge/mall.json'
 def recipes(g, items):
     return json.loads(g.lua("local o={} for _,n in ipairs{%s} do local r=game.forces.player.recipes[n] local t={} for _,i in pairs(r.ingredients) do t[i.name]=i.amount end o[n]={ing=t,out=r.products[1].amount,ok=r.enabled,t=r.energy} end rcon.print(helpers.table_to_json(o))" % ','.join(f"'{i}'" for i in items)))
