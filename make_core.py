@@ -14,17 +14,17 @@ R.pole(-43, 75)
 for x in (-34, -27, -20, -13, -6): R.pole(x, 75); R.pole(x, YU - 2) if x > -34 else None; R.pole(x, YL + 2)
 R.pole(-37, 19); R.pole(-37,14)
 # drills
-for y in (28, 31, 35, 38): R.drill(wo, y, "copper-ore", 90)
+for y in (28, 31, 35, 38): R.drill(wo, y, "copper-ore", 80)
 for a in (-27, -20, -13):
-    for x in (a + 2, a + 5): R.drill(uo, x, "iron-ore", 210, tag="drills" if a > -27 else "drills0"); R.drill(lo, x, "iron-ore", 210, tag="drills2")
-R.drill(uo, -29, "iron-ore", 210, tag="drills0"); R.drill(lo, -29, "iron-ore", 210, tag="drills2"); R.drill(lo, -32, "iron-ore", 210, tag="drills2")
+    for x in (a + 2, a + 5): R.drill(uo, x, "iron-ore", 155, tag="drills" if a > -27 else "drills0"); R.drill(lo, x, "iron-ore", 155, tag="drills2")
+R.drill(uo, -29, "iron-ore", 155, tag="drills0"); R.drill(lo, -29, "iron-ore", 155, tag="drills2"); R.drill(lo, -32, "iron-ore", 155, tag="drills2")
 # furnaces: iron on the way north, copper and brick after the copper drills
 for p in (47, 54, 61, 68):
-    for u in (p - 2, p + 1): R.furnace(wo, u, "iron-ore", "iron-plate", 330, kind="fast-inserter" if p > 57 else "inserter")
+    for u in (p - 2, p + 1): R.furnace(wo, u, "iron-ore", "iron-plate", 285, kind="fast-inserter" if p > 57 else "inserter")
 for p in (47, 54, 61):
-    R.furnace(wo, p + 3, "iron-ore", "iron-plate", 330)
+    R.furnace(wo, p + 3, "iron-ore", "iron-plate", 285)
 for p in (26, 33):
-    for u in (p - 2, p + 1): R.furnace(eo, u, "copper-ore", "copper-plate", 130)
+    for u in (p - 2, p + 1): R.furnace(eo, u, "copper-ore", "copper-plate", 110)
 R.furnace(eo, 29, "stone", "stone-brick", 20)
 # inside: parts and science
 i_ = [24, 28, 31, 35, 38, 42, 45, 49, 52, 56, 59, 63, 66]
@@ -68,14 +68,14 @@ def pit(x, y, k):
 pit(47, 49, 0); pit(47, 55, 1); L.pole(45, 47, tag="line"); L.pole(46, 52, tag="line"); L.pole(46,58,tag="line")
 if __name__ == "__main__":
     from fk.api import read_terrain
-    g = read_terrain(HERE + "/ground.txt"); L.wire_up(); L.powered(); L.check(g.blocking()); R.report()
+    g = read_terrain(HERE + "/ground.txt"); L.wire_up(); L.even(R); L.powered(); L.check(g.blocking()); 
     later = ("green", "red3", "circuit2", "cable2", "gear2", "core.goods/", "splitter", "underground-belt.h", "red2")
     machine = lambda e: e["name"].startswith("assembling") or e["name"] == "lab"
     full = L.write("core"); print("all:", dict(full))
     port = lambda k, e=None: k.startswith(("port", "line", "stands"))
     L.write("ports", port)
     a = L.write("core_a", lambda k, e: not machine(e) and not (e["tag"] == "core.labs" and e["y"] < 21) and not (e["tag"] == "core.smelt" and (-41 >= e["x"] and e["y"] < 58 or e["x"] > -34 and e["y"] > 28 and e["y"] < 60)) and not any(t in k for t in later) and not port(k) or "electric-pole" in k); print("first:", dict(a))
-    b = L.write("core_b", lambda k, e: e["tag"] != "core.burners" and not machine(e)); print("then:", dict(b))
+    b = L.write("core_o" if "--opening" in sys.argv else "core_b", lambda k, e: e["tag"] != "core.burners" and not machine(e)); print("then:", dict(b))
     for n in ("stone-furnace", "iron-gear-wheel", "copper-cable", "electronic-circuit", "lab", "automation-science-pack", "assembling-machine-1", "inserter", "transport-belt", "electric-mining-drill", "red2", "red3", "gear2", "cable2", "circuit2", "green1", "green2", "green3", "green4", "medium-electric-pole", "fast-inserter", "iron-stick"):
         c = L.write("m_" + n, lambda k, e: machine(e) and e["tag"] == "core." + n); assert sum(c.values()) == 1, (n, c)
     L.write("lab1", lambda k, e: e["name"] == "lab" and e["y"] == 19 and e["x"] == -39)

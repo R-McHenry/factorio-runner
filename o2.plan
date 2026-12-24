@@ -1,6 +1,6 @@
 # O2: the core ring whole: green science, all drills and labs
 from o1b
-[ paste out/core_b.fkp @0,0 ghosts
+[ paste out/core_o.fkp @0,0 ghosts
   paste out/m_gear2.fkp @0,0 ghosts
   paste out/m_cable2.fkp @0,0 ghosts
   paste out/m_circuit2.fkp @0,0 ghosts
@@ -12,7 +12,7 @@ from o1b
   paste out/m_green3.fkp @0,0 ghosts
   paste out/m_green4.fkp @0,0 ghosts
   paste out/labs.fkp @0,0 ghosts
-  at +30m
+  at +20m
   save o2
   stop
 ]

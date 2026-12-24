@@ -15,5 +15,5 @@ for p in (41, 48, 55):
 R.hand(-6, 74, "E", "fast-inserter", items=["coal"], limit=("coal", 100), tag="link"); R.hand(-6, 76, "E", "fast-inserter", items=["coal"], limit=("coal", 100), tag="link"); R.hand(-6, 77, "E", "fast-inserter", items=["stone"], limit=("stone", 40), tag="link")
 if __name__ == "__main__":
     from fk.api import read_terrain
-    g = read_terrain(HERE + "/ground.txt"); L.wire_up(); L.powered(); L.check(g.blocking()); R.report(); K.report()
+    g = read_terrain(HERE + "/ground.txt"); L.wire_up(); [L.even(r) for r in (R, K)]; L.powered(); L.check(g.blocking())
     print(dict(L.write("black")))

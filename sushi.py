@@ -1,7 +1,10 @@
 """Sushi rings: every machine eats from, and gives to, an endless belt of many items.
 
-One belt tile of a ring counts the whole ring (circuit_contents_read_mode 2). A red wire along the ring's own
-poles carries that count to every hand and drill that puts something on, and each stops at its item's limit.
+The ring is cut, for counting only, into stretches of K tiles, their belts chained by a green wire. A hand or drill
+that puts an item on reads the stretch it drops on and stops while that holds its share: limit * K / ring length.
+So the mix is even all round. (The first version read the whole ring with one tile: the count was right, but the
+items went round in one slug, and machines starved until it came by again.) `limit` is still said for the whole ring.
+One tile (`reader`) still counts the whole ring, for looking at: lua/rings.lua.
 
 Geometry. A Ring is a closed run of belts. `ring.side(x, y, along, out)` names a place beside it: (x, y) is a belt
 cell, `out` the unit vector away from the belt. Counting v cells away from the belt:
@@ -89,7 +92,7 @@ class Lay:
             mine = [k for k in ks if s.poles[k] == r]; i = span(mine, "red", False)
             if len(i) > 1: print("  COUNT ISLANDS of", r, [v[0] for v in i])
             for k, e in s.e.items():
-                if e["ring"] == r and e["wired"]:
+                if e["ring"] == r and e["wired"] and "belt" in e["name"]:
                     m = mid(e["name"], e["x"], e["y"], e["d"]); b = min(mine, key=lambda p: math.dist(P[p], m))
                     if math.dist(P[b], m) > 9: print("  TOO FAR for the count:", k)
                     s.w.append(f"w 0 red {b} {k}")
@@ -103,6 +106,23 @@ class Lay:
             import re
             rest = re.sub(r"\s*\bnet=\S+", "", rest).strip()
             k = s.put(w[2], x, y, d, tag=tag); s.e[k]["raw"] = rest
+    def even(s, ring, K=7):
+        """Wire every limited hand and drill of a ring to the stretch it drops on."""
+        V = {"N": (0, -1), "E": (1, 0), "S": (0, 1), "W": (-1, 0)}; idx = {c: i for i, (c, _) in enumerate(ring.path)}; n = len(ring.path); used = set(); dens = collections.Counter()
+        cut = max(1, round(n / K)); seg = lambda i: i * cut // n; key = [s.at[c] for c, _ in ring.path]; tile = lambda i: "wired" in s.e[key[i]] and s.e[key[i]]["wired"]
+        for k, e in list(s.e.items()):
+            if e["ring"] != ring.name or "circuit_condition" not in e["a"] or "belt" in e["name"]: continue
+            dx, dy = V[e["d"]]; m = 2 if "drill" in e["name"] else -1; c = (e["x"] + m * dx, e["y"] + m * dy)
+            if c not in idx: print("  DROPS BESIDE THE RING:", k, c); continue
+            i = idx[c]
+            if tile(i): i = i - 1 if seg(i - 1) == seg(i) else i + 1
+            cc = dict(e["a"]["circuit_condition"]); item = cc["first_signal"]["name"]; cc["constant"] = max(1, round(cc["constant"] * K / n)); dens[item] = max(dens[item], cc["constant"])
+            e["a"]["circuit_condition"] = cc; used.add(seg(i)); s.w.append(f"w 0 green {k} {key[i]}")
+        for g in used:
+            mine = [i for i in range(n) if seg(i) == g and not tile(i)]
+            for i in mine: s.e[key[i]]["a"].update(circuit_read_hand_contents=True, circuit_contents_read_mode=1)
+            for i, j in zip(mine, mine[1:]): s.w.append(f"w 0 green {key[i]} {key[j]}")
+        print(f"  ring {ring.name}: {n} belts; a stretch of {K} holds {8 * K}, asked {sum(dens.values())}: {dict(dens)}")
     def powered(s):
         cov = set()
         for k in s.poles:

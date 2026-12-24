@@ -12,7 +12,7 @@ B.pole(BW - 3, 84); B.pole(BW + 3, 88)
 for x in (-48, -41, -34, -27, -20, -13): B.pole(x, 88)
 for x in (-34, -27, -20, -13): B.pole(x, BU - 2)
 B.pole(-6, 88)
-FE, CU, OF, OC = 420, 260, 290, 140
+FE, CU, OF, OC = 420, 230, 240, 140
 blo = ((0, BL), E, S)
 for x in (-48, -41, -34, -27, -20, -13): B.pole(x, BL + 3)
 for a in (-34, -27, -20, -13):
@@ -28,15 +28,15 @@ for p in (-48, -41, -34, -27, -20, -13): f3(blo, p, "iron-ore", "iron-plate", FE
 f3(bwo, 77, "iron-plate", "steel-plate", 100); [B.furnace(bwo, u, "iron-plate", "steel-plate", 100, kind="fast-inserter") for u in (71, 73)]
 for p in (49, 56, 63): f3(beo, p, "copper-ore", "copper-plate", CU)
 B.furnace(beo, 45, "stone", "stone-brick", 50)
-CABLE, CIRC, GEAR = 200, 130, 110
+CABLE, CIRC, GEAR = 190, 130, 130
 def outer(u, rec, lim, n, fast=False, **k): B.asm(bwo, u, rec, limit=lim, tag=f"{rec}{n}", second=True, kind="fast-inserter" if fast else "inserter", **k)
-outer(68, "iron-gear-wheel", GEAR, 1, True); outer(65, "pipe", 50, 1, True); outer(61, "iron-gear-wheel", GEAR, 2, True); outer(58, "iron-gear-wheel", GEAR, 3, True)
-for i, u in enumerate((54, 51, 47, 44, 40, 37)): outer(u, "engine-unit", 40, i + 1)
+outer(68, "iron-gear-wheel", GEAR, 1, True); outer(65, "pipe", 90, 1, True); outer(61, "iron-gear-wheel", GEAR, 2, True); outer(58, "iron-gear-wheel", GEAR, 3, True)
+for i, u in enumerate((54, 51, 47, 44, 40, 37)): outer(u, "engine-unit", 80, i + 1)
 # inside: circuits below the copper furnaces, on the way south; red circuits in the north
 def inner(u, rec, lim, n, fast=False, **k): B.asm(bei, u, rec, limit=lim, tag=f"{rec}{n}", second=True, kind="fast-inserter" if fast else "inserter", **k)
 for i, (c, e) in enumerate(((51, 54), (58, 61), (65, 68), (72, 75))): inner(c, "copper-cable", CABLE, i + 1, True); inner(e, "electronic-circuit", CIRC, i + 1, True)
 inner(-12, "copper-cable", CABLE, 5, True)
-for i, u in enumerate((-9, -5, -2, 2, 5)): inner(u, "advanced-circuit", 50, i + 1)
+for i, u in enumerate((-9, -5, -2, 2, 5)): inner(u, "advanced-circuit", 90, i + 1)
 for i, u in enumerate((33, 30, 26, 23)): B.asm(bwo, u, "chemical-science-pack", limit=16, tag=f"blue{i+1}", second=True)
 inner(19, "chemical-science-pack", 16, 5)
 # the second mall, both sides of the north
@@ -53,18 +53,18 @@ B.pole(BW - 7, 20)
 # what robots bring, on the pole rows
 B.ask(beo, 14, "assembling-machine-1", 5, 5); B.ask(beo, 7, "transport-belt", 50, 24)
 # coal and stone from the black ring; blue packs over to the core's labs
-for y in (86, 87, 89): B.hand(-6, y, "E", "fast-inserter", items=["coal"], limit=("coal", 130), tag="link")
-B.hand(-6, 90, "E", "fast-inserter", items=["stone"], limit=("stone", 60), tag="link")
+for y in (85, 86): B.hand(-6, y, "E", "fast-inserter", items=["coal"], limit=("coal", 130), tag="link")
+B.hand(-6, 87, "E", "fast-inserter", items=["stone"], limit=("stone", 60), tag="link")
 B.hand(BE + 1, 22, "W", items=["chemical-science-pack"], tag="link")
 for x in range(BE + 2, XW - 1): L.put("transport-belt", x, 22, "E", tag="blue.packs")
 R.hand(XW - 1, 22, "W", items=["chemical-science-pack"], limit=("chemical-science-pack", 24), tag="link"); R.pole(XW - 2, 21)
 # the chemical plants stand in oil.fk; their hands here
-CHEM = {-12: ("plastic-bar", 60), -9: ("plastic-bar", 60), -5: ("sulfur", 30)}
+CHEM = {-12: ("plastic-bar", 90), -9: ("plastic-bar", 90), -5: ("sulfur", 30)}
 for u, (rec, lim) in CHEM.items():
     if eats(rec): B.hand(*B.place(beo, u - 1, 1), "W", "fast-inserter", items=eats(rec), tag="chem")
     B.hand(*B.place(beo, u + 1, 1), "E", limit=(rec, lim), tag="chem")
 L.put("roboport", -41, 4, tag="port3"); L.line((-48, 0), (-42, 0), tag="line")
 if __name__ == "__main__":
     from fk.api import read_terrain
-    g = read_terrain(HERE + "/ground.txt"); L.wire_up(); L.powered(); L.check(g.blocking()); R.report(); K.report(); B.report()
-    print(dict(L.write("blue"))); 
+    g = read_terrain(HERE + "/ground.txt"); L.wire_up(); [L.even(r) for r in (R, K, B)]; L.powered(); L.check(g.blocking())
+    print(dict(L.write("blue", lambda k, e: not k.startswith("blue.ask"))))
