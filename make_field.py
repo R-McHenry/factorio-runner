@@ -32,6 +32,12 @@ for y in range(42, CY): L.put("transport-belt", CX, y, "S", tag="coal.belt")
 for x in range(CX, 53): L.put("transport-belt", x, CY, "E", tag="coal.belt")
 CG = (L.put("transport-belt", 53, CY, "E", tag="coal.gate", circuit_enabled=True, circuit_condition=cond("coal", "<", 14)), (54, CY))
 L.line((40, 56), (40, 63), tag="coal.line")
+# rocket fuel: one plant made 30 solid fuel a minute and a rocket wants 500. Two more from light oil and two more rocket fuel makers, west of the silo;
+# the light oil runs on from the first two makers' header, under the silo
+pipe([(-81, y) for y in (-34, -35, -36)]); under(-82, -36, -1, 0, 8); under(-90, -36, -1, 0, 11); pipe([(x, -36) for x in range(-101, -120, -1)])
+for x in (-110, -113, -116, -119): pipe([(x, y) for y in (-35, -34, -33)])
+for x in (-109, -112): L.put("chemical-plant", x, -31, tag="field.solid", recipe="solid-fuel-from-light-oil"); W.hand(x, -29, "N", "fast-inserter", limit=("solid-fuel", 60), tag="solid")
+for u in (-116, -119): L.put("assembling-machine-2", u, -31, tag="field.rfuel", recipe="rocket-fuel"); wet(u, "rocket-fuel", 24, "rfuel")
 # two ports for the turrets that no port reached (alerts: out-of-reach)
 for x, y in ((36, 92), (50, -42)):
     L.put("roboport", x, y, tag="field.port"); near = min(((e["x"], e["y"]) for k, e in L.e.items() if k in L.poles), key=lambda q: math.dist(q, (x, y - 3 if y > 0 else y + 3)))
