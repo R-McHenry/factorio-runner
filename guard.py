@@ -6,7 +6,7 @@ SITES = [(x, 23) for x in range(100, 310, 30)] + [(231, -10), (237, -40), (290, 
 HOMES = [(-30, 60), (12, 60), (50, 60), (95, 45), (-60, 10), (40, -50), (120, -100), (180, -60)]
 HOME_ROAD = [(-30, 56), (14, 60), (45, 70), (80, 60), (110, 50), (20, -52), (62, -74), (110, -100), (170, -62), (-54, 10)]
 KIT = {"gun-turret": 48, "piercing-rounds-magazine": 700}
-ARMS = {"rocketry": 60, "physical-projectile-damage-3": 220, "weapon-shooting-speed-3": 220, "physical-projectile-damage-4": 300, "weapon-shooting-speed-4": 300}
+ARMS = {"rocketry": 60, "laser-weapons-damage-1": 100, "laser-shooting-speed-1": 50, "physical-projectile-damage-3": 220, "weapon-shooting-speed-3": 220, "physical-projectile-damage-4": 300, "weapon-shooting-speed-4": 300}
 def arms(r):
     """Once the store holds enough grey packs, the next stronger round goes to the head of the queue."""
     left = [t for t in ARMS if not r.known(t)]

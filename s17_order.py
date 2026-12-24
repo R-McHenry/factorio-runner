@@ -1,7 +1,7 @@
 """Stage 17: the same goals as 15 and 16 in the order that holds. Builders and carriers first, the railway's flaws out, guns that need no rounds,
 and only then the silo, the platform and space science. Runs from s15a (33:01), when every gun was full and no nest stood near."""
 from s16_space import *
-LEARN17 = ["laser-turret", "inserter-capacity-bonus-2", "worker-robots-storage-1", "production-science-pack", "utility-science-pack", "physical-projectile-damage-4", "laser-weapons-damage-1", "laser-shooting-speed-1", "electric-energy-distribution-2", "braking-force-1", "logistic-system", "mining-productivity-2", "inserter-capacity-bonus-3", "research-speed-5", "worker-robots-speed-3", "low-density-structure", "effect-transmission", "automation-3"]
+LEARN17 = ["laser-turret", "inserter-capacity-bonus-2", "worker-robots-storage-1", "electric-energy-distribution-2", "logistic-system", "mining-productivity-2", "inserter-capacity-bonus-3", "braking-force-1", "effect-transmission", "automation-3", "low-density-structure", "braking-force-2", "energy-weapons-damage-1", "space-platform-thruster"]
 def begin17(name):
     r, sp, w, g = begin15(name); r.agenda = list(LEARN17); r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study(); g.every = 10 * MIN; Workshop.RAW = Workshop.RAW - {"piercing-rounds-magazine"}
     if name != "s15a": g.sheets["depots"] = depot_yard; g.road = g.road + ROAD_D; g.sites += [(375, 100), (375, 160)]
@@ -48,7 +48,7 @@ def lit(r): return sum(r.lua(f"rcon.print(game.surfaces.nauvis.count_entities_fi
 def watch(r, sp, g, at):
     g.small(); g.tubes()
     if sp.hp() < 1400 or g.rockets() < 120 and r.stock("rocket") > 200: g.heal(2500, limit=4 * MIN); sentry(r, sp, g, at=at)
-SHELF = {"rocket": 400, "piercing-rounds-magazine": 500, "laser-turret": 6, "medium-electric-pole": 12, "construction-robot": 4, "logistic-robot": 4, "repair-pack": 40}
+SHELF = {"rocket": 400, "piercing-rounds-magazine": 500, "laser-turret": 6, "medium-electric-pole": 12, "construction-robot": 4, "logistic-robot": 4, "repair-pack": 40, "military-science-pack": 100}
 def minder(r, sp, w, g, look=None):
     """What goes on beside every stage: the guard's rounds, and a new laser post whenever six are in store."""
     def hook():
