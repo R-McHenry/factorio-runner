@@ -27,7 +27,7 @@ def redcircuits(bi, bj):
     """100 a minute and more: cable, then red circuits; a second thing it makes nothing of"""
     b = Block(bi, bj)
     b.station_in('W', ['copper-plate', 'plastic-bar']); b.station_in('N', ['electronic-circuit'])
-    b.row('copper-cable', 5, ['copper-plate'], inserter='fast-inserter', outhand='fast-inserter')
+    b.row('copper-cable', 5, ['copper-plate'], inserter='fast-inserter', outhand='fast-inserter', out_tier=RED)
     b.row('advanced-circuit', 15, ['copper-cable', 'electronic-circuit', 'plastic-bar'], out='advanced-circuit')
     b.row('advanced-circuit', 15, ['copper-cable', 'electronic-circuit', 'plastic-bar'], out='advanced-circuit#2')
     return b.build(['advanced-circuit', 'advanced-circuit#2'])
@@ -35,7 +35,7 @@ def blue(bi, bj):
     """100 a minute: engines from steel and iron, packs from engines, red circuits and sulfur"""
     b = Block(bi, bj)
     b.station_in('W', ['advanced-circuit', 'sulfur']); b.station_in('N', ['iron-plate', 'steel-plate'])
-    b.row('iron-gear-wheel', 1, ['iron-plate'], inserter='fast-inserter', outhand='fast-inserter')
+    b.row('iron-gear-wheel', 2, ['iron-plate'], inserter='fast-inserter', outhand='fast-inserter')
     b.row('pipe', 2, ['iron-plate'], inserter='fast-inserter', outhand='fast-inserter')
     b.row('engine-unit', 15, ['steel-plate', 'iron-gear-wheel', 'pipe'])
     b.row('engine-unit', 9, ['steel-plate', 'iron-gear-wheel', 'pipe'])
@@ -48,7 +48,7 @@ def purple(bi, bj):
     b.station_in('W', ['stone', 'stone-brick']); b.station_in('N', ['steel-plate', 'iron-plate']); b.station_in('E', ['electronic-circuit', 'advanced-circuit'])
     b.row('iron-stick', 4, ['iron-plate'], inserter='fast-inserter', outhand='fast-inserter')
     b.row('rail', 8, ['stone', 'steel-plate', 'iron-stick'], inserter='fast-inserter')
-    b.row('electric-furnace', 4, ['steel-plate', 'stone-brick', 'advanced-circuit'])
+    b.row('electric-furnace', 6, ['steel-plate', 'stone-brick', 'advanced-circuit'])
     b.row('productivity-module', 12, ['electronic-circuit', 'advanced-circuit'])
     b.row('production-science-pack', 12, ['rail', 'electric-furnace', 'productivity-module'], inserter='fast-inserter')
     return b.build(['production-science-pack'])

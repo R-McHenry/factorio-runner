@@ -15,9 +15,11 @@ def coalmine(i, j):
 def copper0(i, j):
     b = mine(i, j, 'copper-ore', field('copper-ore'), ns=(36, 44), y0=11, y1=34); store(b, 'W', ['iron-plate', 'copper-plate'], 25)
     store(b, 'S', ['steel-plate']); store(b, 'E', ['electronic-circuit']); return b
+def steam0(i, j): b = steam(i, j); store(b, 'W', ['plastic-bar']); return b
+S_ = dict(furnace='stone-furnace', tier=YELLOW)
 PLAN = {      # (column, row): how the block is made
     (1, 0): ('oil', oil),
-    (0, 0): ('steam', lambda i, j: steam(i, j)),
+    (0, 0): ('steam', steam0),
     (2, 0): ('iron mine', lambda i, j: mine(i, j, 'iron-ore', field('iron-ore'), ns=(31, 59), ss=(50, 68))),
     (0, 1): ('copper mine', copper0),
     (1, 1): ('iron smelter', lambda i, j: smelter(i, j, 'iron-ore', 'iron-plate', furnace='stone-furnace', tier=YELLOW, pairs=2)),
@@ -26,6 +28,24 @@ PLAN = {      # (column, row): how the block is made
     (1, 2): ('circuits', lambda i, j: circuits(i, j)),
     (0, 2): ('steel', lambda i, j: smelter(i, j, 'iron-plate', 'steel-plate', furnace='stone-furnace', pairs=1, tier=YELLOW)),
 }
+PLAN.update({      # phase B: columns 3 and 4
+    (3, 0): ('copper mine 2', lambda i, j: mine(i, j, 'copper-ore', field('copper-ore'), ns=(50, 58), ss=(42, 66))),
+    (4, 1): ('iron mine 2', lambda i, j: mine(i, j, 'iron-ore', field('iron-ore'), ns=(72, 80), ss=(56, 64))),
+    (3, 1): ('copper smelter 2', lambda i, j: smelter(i, j, 'copper-ore', 'copper-plate', pairs=2, **S_)),
+    (4, 0): ('red circuits', redcircuits),
+    (3, 2): ('red and green', redgreen),
+    (4, 2): ('blue', blue),
+})
+PLAN.update({      # phase C: rows 3 and 4.  Blocks with many lanes stand on even rows, where the S station is on the right.
+    (0, 3): ('steel 2', lambda i, j: smelter(i, j, 'iron-plate', 'steel-plate', pairs=2, **S_)),
+    (1, 3): ('labs', labs),
+    (2, 3): ('circuits 2', circuits),
+    (3, 3): ('iron smelter 2', lambda i, j: smelter(i, j, 'iron-ore', 'iron-plate', pairs=2, **S_)),
+    (0, 4): ('purple', purple),
+    (1, 4): ('red circuits 2', redcircuits),
+    (3, 4): ('iron mine 3', lambda i, j: mine(i, j, 'iron-ore', field('iron-ore'), ns=(50, 58), ss=(42, 66))),
+})
+BOX = json.load(open('challenge/box.json')) if __import__('os').path.exists('challenge/box.json') else [2, 2]
 def clean(it): return it.split('#')[0]
 def stations(b):
     r = []
@@ -63,8 +83,8 @@ def make(cells, streets=None):
         stops(c, b)
     return Y, B
 if __name__ == '__main__':
-    cells = [(i, j) for i in range(3) for j in range(3)]
-    Y, B = make(cells, box_segs(0, 0, 2, 2)); L = Y.out(); T = dict(L.bill())
+    bx = list(map(int, sys.argv[1:3])) or BOX; cells = [(i, j) for i in range(bx[0]+1) for j in range(bx[1]+1)]
+    Y, B = make(cells, box_segs(0, 0, *bx)); L = Y.out(); T = dict(L.bill())
     print('yard', L.clash[:3], L.bill())
     for c, b in B.items():
         poles(b.L); print(c, PLAN[c][0], 'clash', b.L.clash[:4], 'dark', b.L.unpowered[:3], 'parts', b.L.pole_parts, b.notes, 'drills', getattr(b, 'drills', ''), stations(b))
