@@ -1,0 +1,1 @@
+local e=game.surfaces.fulgora.find_entities_filtered{name='roboport'}[1] local ok,r=pcall(function() local s=e.get_logistic_sections() return s and #s.sections or 'nil' end) rcon.print(tostring(ok)..' '..tostring(r)) for _,p in pairs(e.get_logistic_point() or {}) do rcon.print(p.mode..' '..tostring(p.sections_count)) end

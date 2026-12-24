@@ -8,6 +8,8 @@ game --file lua/first.lua repair-pack stone-wall military-2 military-science-pac
   at +2m
   paste out/_shop_floor.fkp @0,0 ghosts
   when have space-platform-foundation >= 470
+  decon -23,-118,-23,-118
+  at +1m
   paste out/_m_pack.fkp @0,0 ghosts
   floor: warn "the floor is in stock"
 ]
@@ -17,45 +19,81 @@ game --file lua/first.lua repair-pack stone-wall military-2 military-science-pac
   paste out/_m_pole.fkp @0,0 ghosts
   when have medium-electric-pole >= 30
   parts1: warn "panels and poles are in stock"
+  decon -23,-113,-23,-113
+  at +1m
   paste out/_m_drill.fkp @0,0 ghosts                # from here on for the outpost on Nauvis
   when have electric-mining-drill >= 21
+  decon -23,-113,-23,-113
+  at +1m
   paste out/_m_port.fkp @0,0 ghosts
   when have roboport >= 6
+  decon -23,-113,-23,-113
+  at +1m
   paste out/_m_pole2.fkp @0,0 ghosts
   when done w and have medium-electric-pole >= 60
+  decon -23,-113,-23,-113
+  at +1m
   paste out/_m_big.fkp @0,0 ghosts
   when have big-electric-pole >= 8
+  decon -23,-113,-23,-113
+  at +1m
   paste out/_m_boiler.fkp @0,0 ghosts
   when have boiler >= 3
+  decon -23,-113,-23,-113
+  at +1m
   paste out/_m_engine.fkp @0,0 ghosts
   when have steam-engine >= 6
+  decon -23,-113,-23,-113
+  at +1m
   paste out/_m_solar2.fkp @0,0 ghosts
   when have solar-panel >= 8
   n_a: warn "the outpost's power is in stock"
 ]
 [
+  decon -23,-108,-23,-108
+  at +1m
   paste out/_m_turret.fkp @0,0 ghosts
   when have gun-turret >= 16
+  decon -23,-108,-23,-108
+  at +1m
   paste out/_m_collector.fkp @0,0 ghosts
   when have asteroid-collector >= 3
+  decon -23,-108,-23,-108
+  at +1m
   paste out/_m_crusher.fkp @0,0 ghosts
   when have crusher >= 3
+  decon -23,-108,-23,-108
+  at +1m
   paste out/_m_repair.fkp @0,0 ghosts
   when have repair-pack >= 200
+  decon -23,-108,-23,-108
+  at +1m
   paste out/_m_pipe.fkp @0,0 ghosts
   when have pipe >= 110
+  decon -23,-108,-23,-108
+  at +1m
   paste out/_m_am2.fkp @0,0 ghosts
   when have assembling-machine-2 >= 4 and have electric-furnace >= 3 and have firearm-magazine >= 1500
   parts2: warn "guns and machines are in stock"
   when done w
+  decon -23,-108,-23,-108
+  at +1m
   paste out/_m_pierce.fkp @0,0 ghosts               # for the voyages: a benched flight on these arrived whole, on plain rounds she lost her bow
   when have piercing-rounds-magazine >= 600
+  decon -23,-108,-23,-108
+  at +1m
   paste out/_m_turret2.fkp @0,0 ghosts
   when have gun-turret >= 8 and have steel-chest >= 26
+  decon -23,-108,-23,-108
+  at +1m
   paste out/_m_rchest.fkp @0,0 ghosts
   when have requester-chest >= 24 and have steel-chest >= 34
+  decon -23,-108,-23,-108
+  at +1m
   paste out/_m_pchest.fkp @0,0 ghosts
   when have passive-provider-chest >= 30
+  decon -23,-108,-23,-108
+  at +1m
   paste out/_m_stchest.fkp @0,0 ghosts
   when have storage-chest >= 4
   n_b: warn "the outpost's chests are in stock"
@@ -65,6 +103,8 @@ game --file lua/first.lua repair-pack stone-wall military-2 military-science-pac
   save p14a
   game --file ../fk/library/platform.lua create name=wren planet=fulgora
   when used space-platform-starter-pack >= 2
+  decon -23,-118,-23,-118
+  at +1m
   paste out/_m_schest.fkp @0,0 ghosts
   at +1m
   game --file lua/wren_floor1.lua name=wren
@@ -82,4 +122,4 @@ on helm repeat 2m when used space-platform-starter-pack >= 2 and time < 60h do g
   save p14
 ]
 on keep repeat 1m when alert no-research do research research-speed-3 research-speed-4 mining-productivity-1 mining-productivity-2 worker-robots-speed-3
-end +900m
+end +2400m

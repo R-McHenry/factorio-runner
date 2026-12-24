@@ -1,0 +1,1 @@
+for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{name='item-request-proxy'}) do rcon.print(p.proxy_target.name..serpent.line(p.item_requests)..serpent.line(p.insert_plan)) end for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name='spidertron'}) do rcon.print(serpent.line(e.get_inventory(defines.inventory.spider_trunk).get_contents())) end

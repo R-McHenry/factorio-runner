@@ -1,0 +1,2 @@
+-- a workshop's feeding hand taken up and set down again by robots, so nothing of the old recipe stays in it: reading only, what each holds
+for _,w in ipairs(ARGS.words) do local x,y=w:match('(-?%d+),(-?%d+)') for _,e in pairs(game.surfaces.fulgora.find_entities_filtered{area={{x+.2,y+.2},{x+.8,y+.8}},type='inserter'}) do rcon.print(w..' holds '..(e.held_stack.valid_for_read and e.held_stack.name or 'nothing')) end end
