@@ -35,3 +35,14 @@ e = Lay("labs16", over=["labs8"]); x, y = L          # the field grows by eight:
 for dx, dy, d in ((1, 0, "E"), (0, 1, "S"), (-1, 0, "W"), (0, -1, "N")): e.ins(x + 9 * dx, y + 9 * dy, d); e.add("lab", x + 11 * dx, y + 11 * dy)
 e.ins(53, -18, "N"); e.add("lab", 53, -20); e.ins(53, -14, "S"); e.add("lab", 53, -12); e.ins(46, -18, "N"); e.add("lab", 46, -20); e.ins(46, -14, "S"); e.add("lab", 45, -12)
 e.cover("small-electric-pole", near=["labs8", "port_ne", "stone1", "sc_green"]); e.link("small-electric-pole", near=["labs8", "port_ne", "stone1", "sc_green"]); e.save()
+
+# the two robot-fed rings become shops: every side its own work, its own limit
+def mall(name, at, asks, works, near, skip=()):
+    x, y = at; l = Lay(name); hub_core(l, x, y, **asks)
+    for (hx, hy), (mx, my), d, (ox, oy, od) in (((1, 0), (3, 0), "E", (3, 2, "S")), ((0, 1), (0, 3), "S", (2, 3, "E")), ((-1, 0), (-3, 0), "W", (-3, -2, "N")), ((0, -1), (0, -3), "N", (-2, -3, "W"))):
+        r, n = works[d]
+        if d == "N" and r == "stone-brick": l.ins(x, y - 1, "N"); l.add("stone-furnace", x, y - 2); l.ins(x - 2, y - 3, "W", **upto(r, n)); continue
+        l.ins(x + hx, y + hy, d); l.add("assembling-machine-1" if r != "assembling-machine-2x" else "", x + mx, y + my, recipe=r); l.ins(x + ox, y + oy, od, **upto(r, n))
+    l.add(S, x + 3, y + 3); l.add(S, x - 3, y - 3); l.cover(near=near); l.link(near=near); l.save()
+mall("mall1", R, dict(iron_plate=60, steel_plate=20, iron_gear_wheel=40, electronic_circuit=30, assembling_machine_1=4, transport_belt=20, pipe=30), dict(E=("assembling-machine-2", 24), S=("underground-belt", 40), W=("pipe-to-ground", 30), N=("chemical-plant", 3)), ["kit", "op_frame"])
+mall("mall2", G, dict(steel_plate=30, iron_gear_wheel=30, electronic_circuit=20, pipe=30, stone_brick=20, stone=30, coal=10, iron_plate=20, inserter=10), dict(E=("oil-refinery", 2), S=("pumpjack", 3), W=("long-handed-inserter", 40), N=("stone-brick", 50)), ["h3a", "port_ne"])

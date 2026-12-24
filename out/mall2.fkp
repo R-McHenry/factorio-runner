@@ -1,0 +1,18 @@
+fkp 3 mall2
+e a0 requester-chest 51,4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":30,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":20,"index":5,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":30,"index":6,"name":"stone","quality":"normal"},{"comparator":"=","count":10,"index":7,"name":"coal","quality":"normal"},{"comparator":"=","count":20,"index":8,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":9,"name":"inserter","quality":"normal"}],"index":1}]}'
+e a1 medium-electric-pole 52,5
+e a2 inserter 52,4 W
+e a3 assembling-machine-1 54,4 recipe=oil-refinery
+e a4 inserter 54,6 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"oil-refinery","type":"item"}}'
+e a5 inserter 51,5
+e a6 assembling-machine-1 51,7 recipe=pumpjack
+e a7 inserter 53,7 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"pumpjack","type":"item"}}'
+e a8 inserter 50,4 E
+e a9 assembling-machine-1 48,4 recipe=long-handed-inserter
+e a10 inserter 48,2 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e a11 inserter 51,3 S
+e a12 stone-furnace 51,2
+e a13 inserter 49,1 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"stone-brick","type":"item"}}'
+e a14 storage-chest 54,7
+e a15 storage-chest 48,1
+e a16 medium-electric-pole 49,2
