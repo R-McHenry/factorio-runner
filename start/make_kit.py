@@ -15,7 +15,7 @@ SPARE = {"thruster": 40, "railgun-turret": 200, "rocket-turret": 80, "gun-turret
          "assembling-machine-3": 50, "crusher": 20, "foundry": 30, "stone-wall": 1500, "substation": 50, "pump": 10, "long-handed-inserter": 10, "chemical-plant": 10, "cryogenic-plant": 10, "solar-panel": 4}
 PLAIN = {"space-platform-foundation": 3500, "repair-pack": 3600, "turbo-transport-belt": 600, "pipe": 400, "pipe-to-ground": 100, "turbo-underground-belt": 10, "turbo-splitter": 10, "fusion-power-cell": 50}
 # raw goods for the first load of ammunition, fuel and oxidizer: Nauvis' orbit has too few asteroids. (what the hub keeps, what the base has, a rocketful)
-RAW = {"iron-ore": (600, 14000, 500), "copper-ore": (140, 900, 500), "carbon": (1100, 24000, 500), "sulfur": (380, 5000, 500), "ice": (280, 9000, 500), "calcite": (190, 3000, 500)}
+RAW = {"iron-ore": (1100, 14000, 500), "copper-ore": (140, 900, 500), "carbon": (1100, 24000, 500), "sulfur": (380, 5000, 500), "ice": (280, 9000, 500), "calcite": (190, 3000, 500)}
 def main():
     ship = bill(HERE + "/../ship/out/ship.txt"); one = bill(HERE + "/../ship/out/stage1.txt"); ground = bill(HERE + "/out/power.txt") + bill(HERE + "/out/silos.txt")
     more = Counter({(k, "legendary"): v for k, v in SPARE.items()}) + Counter({(k, "normal"): v for k, v in PLAIN.items()})
