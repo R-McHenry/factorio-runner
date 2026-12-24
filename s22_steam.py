@@ -5,10 +5,12 @@ from s21_far_coal import *
 BX, Y0, ROWS = 402, -202, 8     # belt column, top row of boilers, rows a side
 def steam_mine():
     p = Plan("steam mine"); xs = [378+3*i for i in range(8)]
-    for x in xs: p.add(DR, x, -149, S); p.add(DR, x, -145, N)
+    for x in xs:
+        p.add(DR, x, -149, S)
+        if x > 378: p.add(DR, x, -145, N)
     p.belt([(378, -146), (BX, -146), (BX, Y0)])
     poles(p, [(374, -150), (380, -142), (387, -142), (394, -142), (401, -142), (403, -150)]); return p
-def steam_plant(shore):
+def steam_plant(shore=-222, X=400):
     p = Plan("steam plant")
     for r in range(ROWS):
         y = Y0+3*r
@@ -18,9 +20,9 @@ def steam_plant(shore):
     poles(p, [(BX+7, Y0-1), (BX+14, Y0-1), (BX-7, Y0-1), (BX-14, Y0-1), (BX+14, Y0+3*ROWS), (396, -173), (400, -178)])
     for x in range(BX-2, BX+3): p.add("pipe", x, Y0-1)
     y = Y0-2
-    while y-10 > shore: p.add("pipe-to-ground", BX, y, 8); p.add("pipe-to-ground", BX, y-9, 0); y -= 10
-    while y > shore: p.add("pipe", BX, y); y -= 1
-    p.add("offshore-pump", BX, shore, N)
+    while y-10 > shore: p.add("pipe-to-ground", X, y, 8); p.add("pipe-to-ground", X, y-9, 0); y -= 10
+    while y > shore: p.add("pipe", X, y); y -= 1
+    p.add("offshore-pump", X, shore, N)
     return p
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)

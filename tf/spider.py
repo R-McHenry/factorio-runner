@@ -45,7 +45,7 @@ def wants(box):
     return b
 def stockup(b, home=(36, 26), maxmin=6, keep=True):
     """at home: asks for the bill b, waits till the trunk holds it or the store has no more"""
-    go(home); ask(**{**b, "construction-robot": 20}); t = 0
+    go(home); ask(**{"explosive-rocket": 400, **b, "construction-robot": 20}); t = 0   # rockets always: what is not asked for is thrown out, launchers included
     while t < maxmin*60:
         run(300); t += 5
         T, st = trunk(), stock()
