@@ -1,0 +1,15 @@
+"""The seed's workshops set to stock up for the city; AM1 to AM2."""
+from cluster import *; from g import *
+g=main()
+g.lua("local s=game.surfaces.nauvis for _,e in pairs(s.find_entities_filtered{name='assembling-machine-1',force='player'}) do e.order_upgrade{force='player',target={name='assembling-machine-2',quality='normal'}} end")
+for x,y,r,l in [(5,28,'advanced-circuit',2000),(11,28,'advanced-circuit',2000),(8,25,'engine-unit',400),(8,31,'engine-unit',400),      # W6 (8,28)
+  (1,28,'iron-gear-wheel',1000),(-2,25,'copper-cable',400),(-5,28,'iron-stick',400),(-2,31,'inserter',600),                     # W1 (-2,28)
+  (-9,28,'automation-science-pack',60),(-12,25,'assembling-machine-1',20),(-15,28,'electric-mining-drill',150),(-12,31,'transport-belt',3000),   # W2 (-12,28)
+  (1,50,'fast-inserter',600),(-2,47,'iron-gear-wheel',1000),(-5,50,'assembling-machine-2',120),(-2,53,'long-handed-inserter',200),   # W3 (-2,50)
+  (-9,50,'chemical-science-pack',100),(-12,47,'medium-electric-pole',300),(-15,50,'chemical-science-pack',100),(-12,53,'pipe',300)]:  # W5 (-12,50)
+    print(recipe(g,x,y,r,l), end=' | ')
+ask(g,8,28,steel_plate=10,iron_gear_wheel=15,pipe=20,electronic_circuit=20,copper_cable=40,plastic_bar=20)
+ask(g,-2,28,iron_plate=60,copper_plate=40,copper_cable=20,iron_gear_wheel=20,electronic_circuit=20)
+ask(g,-12,28,iron_plate=40,copper_plate=10,iron_gear_wheel=40,electronic_circuit=20)
+ask(g,-2,50,iron_plate=40,iron_gear_wheel=20,electronic_circuit=30,inserter=20,assembling_machine_1=5,steel_plate=10)
+ask(g,-12,50,steel_plate=10,copper_plate=10,iron_plate=20,iron_stick=20,sulfur=10,engine_unit=10,advanced_circuit=20)
