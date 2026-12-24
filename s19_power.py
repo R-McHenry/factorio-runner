@@ -32,6 +32,17 @@ def coal_home(r, sp, w, g):
     r.wait(lambda: r.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{force='player',area={{45,30},{135,58}},to_be_deconstructed=true}) do n=n+1 end rcon.print(n)") == "0", "the old coal line lifted", every=3 * SEC, limit=10 * MIN)
     S = coal_drop(); r.lay(S, "Drop coal at home"); COAL.append(over); g.sheets["town 1"] = town1_now; g.__dict__.pop("_d", None)
     r.wait(lambda: not lost(r, S) and not {k: v for k, v in bill_of_ghosts(r, 60, 30, 135, 60).items() if "turret" not in k}, "the coal bay stands", every=10 * SEC, limit=20 * MIN); r.go(2 * MIN); r.say(power.state(r), "lacks", lost(r, town1_now())[:5]); r.save("s19g")
+def shop(r, w):
+    """Two more quads. Requester chests cannot be made yet: one comes from the reactor that has had no cells for days, one from the line of blue packs that stands full."""
+    import s11_rocket; from parts import quad
+    r.decon(-16, -14, -16, -14, ["requester-chest"]); r.decon(78, -13, 78, -13, ["requester-chest"]); S = Sheet2()
+    for x, y, p in ((80, 9, None), (70, 0, (75.5, -7.5))):
+        k = quad(S, x, y, machine="assembling-machine-2")
+        if p: q = S.chain(MP, [(72, -2), (75, -8)])
+    r.lay(S, "two quads"); w.want = {"assembling-machine-2": 7, "fast-inserter": 10, "inserter": 14, "storage-chest": 2, "medium-electric-pole": 4}; w.only = True
+    w.until(lambda: not bill_of_ghosts(r, 64, -9, 88, 15), "two more quads", limit=40 * MIN); quads(w); r.save("s20b")
+def quads(w):
+    w.B.Q.plots = [(80, 9), (91, 10), (70, 0)]; w.benches = [0, 100, 101, 102]
 def staff_now(r, sp, w, g):
     """Builders first: with one robot in the air nothing that is drawn gets built."""
     defence.staff(r); w.want = {"construction-robot": 40, "pipe-to-ground": 30, "pipe": 40, "medium-electric-pole": 20, "laser-turret": 6}; t0 = r.tick
@@ -67,3 +78,4 @@ if __name__ == "__main__":
         coal_home(r, sp, w, g); poles(r, sp, w, g); north_coal(r, sp, w, g)
     if sys.argv[2] == "poles": COAL.append(over); poles(r, sp, w, g); north_coal(r, sp, w, g)
     if sys.argv[2] == "north": COAL.append(over); north_coal(r, sp, w, g)
+    if sys.argv[2] == "shop": shop(r, w)

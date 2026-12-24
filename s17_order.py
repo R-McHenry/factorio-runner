@@ -48,7 +48,7 @@ def lit(r): return sum(r.lua(f"rcon.print(game.surfaces.nauvis.count_entities_fi
 def watch(r, sp, g, at):
     g.small(); g.tubes()
     if sp.hp() < 1400 or g.rockets() < 120 and r.stock("rocket") > 200: g.heal(2500, limit=4 * MIN); sentry(r, sp, g, at=at)
-SHELF = {"rocket": 400, "piercing-rounds-magazine": 500, "laser-turret": 6, "medium-electric-pole": 12, "construction-robot": 4, "logistic-robot": 8, "transport-belt": 60, "repair-pack": 40, "military-science-pack": 100}
+SHELF = {"gun-turret": 20, "rocket": 400, "piercing-rounds-magazine": 500, "laser-turret": 6, "medium-electric-pole": 12, "construction-robot": 4, "logistic-robot": 8, "transport-belt": 60, "repair-pack": 40, "military-science-pack": 100}
 def minder(r, sp, w, g, look=None):
     """What goes on beside every stage: the guard's rounds, and a new laser post whenever six are in store."""
     def hook():
@@ -61,7 +61,7 @@ def rocket_site(r, sp, w, g):
     """The silo on the single bench, then the pad and the starter pack."""
     import rocket; hook = minder(r, sp, w, g)
     w.benches = [101]; w.want = {**SHELF, "pipe": 110}; w.until(lambda: r.stock("steel-plate") >= 1300 and r.stock("processing-unit") >= 200 and r.stock("pipe") >= 100, "what the silo needs", limit=200 * MIN, hook=hook)
-    w.B.set(0, "rocket-silo", 1, secs=1); w.until(lambda: r.stock("rocket-silo") > 0, "a rocket silo", limit=180 * MIN, hook=hook); r.lay(rocket.silo(), "the rocket silo"); w.benches = [0, 101]; frames(r); r.save("s17f")
+    w.B.set(0, "rocket-silo", 1, secs=1); w.until(lambda: r.stock("rocket-silo") > 0, "a rocket silo", limit=180 * MIN, hook=hook); r.lay(rocket.silo(), "the rocket silo"); w.benches = w.benches if len(w.benches) > 2 else [0, 101]; frames(r); r.save("s17f")
 def starter(r, sp, w, g):
     hook = minder(r, sp, w, g); w.want = {"space-platform-starter-pack": 1, "cargo-landing-pad": 1, **SHELF}
     w.until(lambda: r.stock("cargo-landing-pad") > 0 and r.stock("space-platform-starter-pack") > 0, "pad and starter pack", limit=300 * MIN, hook=hook); pad(r); w.until(lambda: crafted(r), "the first rocket", limit=300 * MIN, hook=hook); found(r); r.go(60 * SEC); r.save("s17g")

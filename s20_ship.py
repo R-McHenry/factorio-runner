@@ -4,7 +4,7 @@ from s19_power import *
 def begin20(name):
     r, sp, w, g = begin17(name); COAL.append(over); g.sheets["town 1"] = town1_now
     if name == "live": g.sheets["depots"] = depot_yard
-    fleet(r, g, 8); return r, sp, w, g
+    fleet(r, g, 8); quads(w); w.only = True; return r, sp, w, g
 if __name__ == "__main__":
     r, sp, w, g = begin20(sys.argv[1]); a = sys.argv[2]
     if a == "starter": starter(r, sp, w, g); a = "ship0"
