@@ -1,0 +1,30 @@
+fkp 3 flube
+e w/flube0 medium-electric-pole -66,-102
+e w/flube1 medium-electric-pole -70,-100
+e w/flube2 medium-electric-pole -67,-92
+w 4 copper w/flube0 w/flube1
+w 5 copper w/flube1 w/flube2
+e w/flube3 roboport -63,-108
+e w/flube4 offshore-pump -74,-98 W
+e w/flube5 pipe -73,-99
+e w/flube6 pipe -73,-98
+e w/flube7 pipe -73,-97
+e w/flube8 chemical-plant -71,-98 W recipe=lubricant connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-engine-unit"},"comparator":"<","constant":200}'
+e w/flube9 pipe -69,-99
+e w/flube10 pipe -69,-98
+e w/flube11 pipe -69,-97
+e w/flube12 pipe -69,-96
+e w/flube13 pipe -68,-96
+e w/flube14 pipe -67,-96
+e w/flube15 pipe -66,-96
+e w/flube16 pipe -65,-96
+e w/flube17 assembling-machine-2 -69,-94 N recipe=electric-engine-unit connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-engine-unit"},"comparator":"<","constant":200}'
+e w/flube18 fast-inserter -69,-92 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-engine-unit"},"comparator":"<","constant":200}'
+e w/flube19 requester-chest -69,-91 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"engine-unit","count":20,"comparator":"=","quality":"normal"},{"index":2,"name":"electronic-circuit","count":40,"comparator":"=","quality":"normal"}]}]}'
+e w/flube20 inserter -68,-92 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-engine-unit"},"comparator":"<","constant":200}'
+e w/flube21 storage-chest -68,-91
+e w/flube22 assembling-machine-2 -65,-94 N recipe=electric-engine-unit connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-engine-unit"},"comparator":"<","constant":200}'
+e w/flube23 fast-inserter -66,-92 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-engine-unit"},"comparator":"<","constant":200}'
+e w/flube24 requester-chest -66,-91 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"engine-unit","count":20,"comparator":"=","quality":"normal"},{"index":2,"name":"electronic-circuit","count":40,"comparator":"=","quality":"normal"}]}]}'
+e w/flube25 inserter -64,-92 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-engine-unit"},"comparator":"<","constant":200}'
+e w/flube26 storage-chest -64,-91

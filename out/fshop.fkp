@@ -1,0 +1,21 @@
+fkp 3 fshop
+e w/fshop0 requester-chest -49,-103 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","count":30,"comparator":"=","quality":"normal"},{"index":2,"name":"iron-gear-wheel","count":30,"comparator":"=","quality":"normal"},{"index":3,"name":"pipe","count":60,"comparator":"=","quality":"normal"}]}]}'
+e w/fshop1 fast-inserter -49,-102 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"engine-unit"},"comparator":"<","constant":60}'
+e w/fshop2 assembling-machine-2 -49,-100 recipe=engine-unit connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"engine-unit"},"comparator":"<","constant":60}'
+e w/fshop3 fast-inserter -49,-98 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"engine-unit"},"comparator":"<","constant":60}'
+e w/fshop4 storage-chest -49,-97
+e w/fshop5 requester-chest -43,-103 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","count":30,"comparator":"=","quality":"normal"},{"index":2,"name":"iron-gear-wheel","count":30,"comparator":"=","quality":"normal"},{"index":3,"name":"pipe","count":60,"comparator":"=","quality":"normal"}]}]}'
+e w/fshop6 fast-inserter -43,-102 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"engine-unit"},"comparator":"<","constant":60}'
+e w/fshop7 assembling-machine-2 -43,-100 recipe=engine-unit connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"engine-unit"},"comparator":"<","constant":60}'
+e w/fshop8 fast-inserter -43,-98 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"engine-unit"},"comparator":"<","constant":60}'
+e w/fshop9 storage-chest -43,-97
+e w/fshop10 requester-chest -37,-103 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","count":100,"comparator":"=","quality":"normal"}]}]}'
+e w/fshop11 fast-inserter -37,-102 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pipe"},"comparator":"<","constant":200}'
+e w/fshop12 assembling-machine-2 -37,-100 recipe=pipe connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pipe"},"comparator":"<","constant":200}'
+e w/fshop13 fast-inserter -37,-98 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pipe"},"comparator":"<","constant":200}'
+e w/fshop14 storage-chest -37,-97
+e w/fshop15 requester-chest -31,-103 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","count":1000,"comparator":"=","quality":"normal"},{"index":2,"name":"processing-unit","count":200,"comparator":"=","quality":"normal"},{"index":3,"name":"electric-engine-unit","count":200,"comparator":"=","quality":"normal"},{"index":4,"name":"pipe","count":100,"comparator":"=","quality":"normal"},{"index":5,"name":"concrete","count":1000,"comparator":"=","quality":"normal"}]}]}'
+e w/fshop16 fast-inserter -31,-102 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-silo"},"comparator":"<","constant":1}'
+e w/fshop17 assembling-machine-2 -31,-100 recipe=rocket-silo connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-silo"},"comparator":"<","constant":1}'
+e w/fshop18 fast-inserter -31,-98 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-silo"},"comparator":"<","constant":1}'
+e w/fshop19 storage-chest -31,-97

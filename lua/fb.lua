@@ -1,0 +1,6 @@
+-- fb RECIPE N ITEM=N ...: Fulgora's bench at (-55.5,-101.5) takes another order: recipe, gates, asks; what was in it goes to its chest
+local w=ARGS.words local s=game.surfaces.fulgora local m=s.find_entities_filtered{name="assembling-machine-2",position={-55.5,-101.5},radius=1}[1] local ch=s.find_entities_filtered{name="storage-chest",position={-52.5,-101.5},radius=1}[1]
+local lost=0 for _,i in pairs(m.set_recipe(w[1]) or {}) do local n=m.insert{name=i.name,count=i.count} n=n+(i.count>n and ch.insert{name=i.name,count=i.count-n} or 0) lost=lost+i.count-n end
+for _,e in pairs(s.find_entities_filtered{type={"inserter","assembling-machine"},position={-55.5,-101},radius=2.9}) do local b=e.get_control_behavior() if b and b.logistic_condition and b.logistic_condition.first_signal then local c=b.logistic_condition c.first_signal={type="item",name=w[1]} c.comparator="<" c.constant=tonumber(w[2]) b.logistic_condition=c end end
+local r=s.find_entities_filtered{name="requester-chest",position={-55.5,-98.5},radius=1}[1] local sec=r.get_logistic_sections().sections[1] for i=1,8 do sec.clear_slot(i) end local i=0 for k,v in pairs(ARGS.kv) do i=i+1 sec.set_slot(i,{value={type="item",name=k,quality="normal",comparator="="},min=tonumber(v)}) end sec.active=true
+rcon.print(w[1].." asks "..i.." lost "..lost.." held "..serpent.line(r.get_inventory(1).get_contents()))
