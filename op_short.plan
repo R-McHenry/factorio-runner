@@ -17,31 +17,16 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   recipe @25,11 assembling-machine-1 stone-furnace
   when made stone-furnace >= 7 and built bo
   paste out/op_melt.fkp @0,0 ghosts
-  carry iron-ore 50 in @23,16
-  carry coal 4 in @23,16
-  carry iron-ore 50 in @28,16
-  carry coal 4 in @28,16
-  carry iron-ore 50 in @30,16
-  carry coal 4 in @30,16
-  carry iron-ore 50 in @35,16
-  carry coal 4 in @35,16
-  carry iron-ore 50 in @23,19
-  carry coal 4 in @23,19
-  carry iron-ore 50 in @28,19
-  carry coal 4 in @28,19
-  carry iron-ore 50 in @30,19
-  carry coal 4 in @30,19
-  carry iron-ore 50 in @35,19
-  carry coal 4 in @35,19
-  carry copper-ore 50 in @23,22
-  carry coal 4 in @23,22
-  carry copper-ore 50 in @28,22
-  carry coal 4 in @28,22
-  carry copper-ore 50 in @30,22
-  carry coal 4 in @30,22
-  carry copper-ore 50 in @35,22
-  carry coal 4 in @35,22
-  when made stone-furnace >= 27
+  carry coal 5 in @2,4
+  carry coal 5 in @0,4
+  carry coal 5 in @-2,4
+  carry coal 5 in @-4,4
+  carry coal 5 in @-6,4
+  carry coal 8 in @-1,9
+  carry coal 8 in @-3,9
+  carry coal 8 in @-5,9
+  carry coal 8 in @-7,9
+  when made stone-furnace >= 24
   decon 24,10,26,12
   paste out/op_ec.fkp @0,0 ghosts
   when made electronic-circuit >= 24 and made iron-gear-wheel >= 40
@@ -49,6 +34,8 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   l: paste out/op_lab.fkp @0,0 ghosts
   paste out/op_labs.fkp @0,0 ghosts
   when built l
+  when made transport-belt >= 20
+  recipe @32,-1 assembling-machine-1 lab
   carry transport-belt 8 in @32,-1
   when made lab >= 1 and made electronic-circuit >= 34
   decon 22,5,24,7
@@ -58,7 +45,7 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   when made lab >= 2
   decon 31,-2,33,0
   paste out/op_gear.fkp @0,0 ghosts
-  research automation electric-mining-drill logistic-science-pack logistics
+  research automation electric-mining-drill
   when research automation
   decon 25,-2,27,0
   b: paste out/op_am.fkp @0,0 ghosts
@@ -78,22 +65,27 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   when made electric-mining-drill >= 9
   i2e: paste out/iron2e.fkp @0,0 ghosts
   when made electric-mining-drill >= 13
+  recipe @32,-1 assembling-machine-1 long-handed-inserter
+  carry inserter 6 in @32,-1
+  when made long-handed-inserter >= 6
   recipe @32,-1 assembling-machine-1 transport-belt
+  decon 26,-4,26,-3
+  paste out/mall1.fkp @0,0 ghosts
+  decon 28,-2,30,0                      # no more red packs until the copper mine runs: the kit's copper goes into circuits
+  p3: paste out/port3.fkp @0,0 ghosts
   m0: paste out/mall0.fkp @0,0 ghosts
   ml: paste out/mall2l.fkp @0,0 ghosts
   when built ml
   carry inserter 6 in @46,6
-  when made long-handed-inserter >= 6
-  paste out/mall2a.fkp @0,0 ghosts
-  paste out/mall2d.fkp @0,0 ghosts
-  when built i2e
-  p3: paste out/port3.fkp @0,0 ghosts
-  q: paste out/quarry.fkp @0,0 ghosts
-  c1: paste out/coal1.fkp @0,0 ghosts
-  t2: paste out/trunk2.fkp @0,0 ghosts
+  ma: paste out/mall2a.fkp @0,0 ghosts
+  md: paste out/mall2d.fkp @0,0 ghosts
+  when built ma and built md
   cu: paste out/copper2.fkp @0,0 ghosts
-  pcu: paste out/platecu2.fkp @0,0 ghosts
   cud: paste out/copper2d.fkp @0,0 ghosts
+  pcu: paste out/platecu2.fkp @0,0 ghosts
+  t2: paste out/trunk2.fkp @0,0 ghosts
+  when built cud
+  q: paste out/quarry.fkp @0,0 ghosts
   when built cud and built q and built cu
   i2b: paste out/iron2b.fkp @0,0 ghosts
   paste out/mall2b.fkp @0,0 ghosts
@@ -222,17 +214,8 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
 ]
 [ when built bo
   at +580s
-  decon 22,15,38,24          # the kit's ore is smelted: its chests and furnaces go on
+  decon -9,1,2,5          # the kit's ore is smelted: its chests and furnaces go on
+  at +200s
+  decon -9,6,2,11
 ]
-[ when built bo
-  at +210s
-  carry copper-ore 50 in @23,22
-  carry coal 4 in @23,22
-  carry copper-ore 50 in @28,22
-  carry coal 4 in @28,22
-  carry copper-ore 50 in @30,22
-  carry coal 4 in @30,22
-  carry copper-ore 50 in @35,22
-  carry coal 4 in @35,22
-]
-end 2s
+end 12m20s

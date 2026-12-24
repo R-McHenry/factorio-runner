@@ -50,7 +50,7 @@ e s/m506 inserter 48,4 filters='[{"comparator":"=","index":1,"name":"iron-gear-w
 e s/m507 long-handed-inserter 49,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e s/m508 long-handed-inserter 50,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e s/m509 inserter 49,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
-e s/m510 passive-provider-chest 49,9
+e s/m510 storage-chest 49,9
 e s/m2359 medium-electric-pole -8,-34
 e s/m2360 medium-electric-pole -4,-26
 e s/m2361 medium-electric-pole 0,-18

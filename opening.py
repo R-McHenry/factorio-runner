@@ -59,5 +59,5 @@ if __name__ == "__main__":
     for st in w.stages[1:]: w.write(st, split=PORT if st in ("boil", "power1") else None)
     [one_off(n, *q) for n, q in SINGLE.items()]
     o.show(14, -5, 45, 26); print(MELT)
-    melt = "\n".join(f"  carry coal 5 in @{x},{y}" for x, y in MELT)
+    melt = "\n".join(f"  carry coal {5 if y < 6 else 8} in @{x},{y}" for x, y in MELT)
     open(os.path.join(HERE, "opening.plan"), "w").write("# written by opening.py from opening.in\n" + open(os.path.join(HERE, "opening.in")).read().replace("{MELT}", melt).replace("{REFUEL}", "\n".join(f"  carry coal 5 in @{x},{y} --name burner-mining-drill" for x, y in BURN)).replace("{BURN}", "\n".join(f"  carry coal 8 in @{x},{y} --name burner-mining-drill" for x, y in BURN)))

@@ -86,7 +86,7 @@ def filt(recipe, *lanes):
     """What a hand of this recipe may take off the belt it reaches: without it a hand that stands before its machine picks up what the machine has no use for, and holds it for ever."""
     f = [i for i in NEED[recipe] if i in lanes]; return f or None
 LIM = {"transport-belt": 120, "inserter": 40, "long-handed-inserter": 30, "electric-mining-drill": 20, "stone-furnace": 60, "assembling-machine-1": 20, "assembling-machine-2": 20, "lab": 12, "pipe": 200,
-       "underground-belt": 40, "splitter": 10, "electronic-circuit": 200, "pipe-to-ground": 50, "fast-inserter": 30}
+       "underground-belt": 40, "splitter": 10, "electronic-circuit": 20, "pipe-to-ground": 50, "fast-inserter": 30}
 def out(item, x, top, chest="passive-provider-chest", kind="inserter", n=None):
     if top: w.hand(x, -3, S, kind, cond=(item, n or LIM[item])); w.add(chest, x, -4)
     else: w.hand(x, 8, N, kind, cond=(item, n or LIM[item])); w.add(chest, x, 9)
@@ -104,7 +104,7 @@ out("electronic-circuit", 27, False)
 w.begin("mall2a"); top(31, "transport-belt", nk=FAST); out("transport-belt", 32, True, kind=FAST)
 bot(41, "inserter"); out("inserter", 42, False)
 w.begin("mall2l"); w.hand(44, 6, W); bot(45, "long-handed-inserter"); out("long-handed-inserter", 46, False)
-w.begin("mall2d"); bot(48, "electric-mining-drill", 1, 2); out("electric-mining-drill", 49, False)
+w.begin("mall2d"); bot(48, "electric-mining-drill", 1, 2); out("electric-mining-drill", 49, False, "storage-chest")
 w.begin("mall2b"); top(46, "assembling-machine-1", 2, 1); out("assembling-machine-1", 47, True)
 [w.hand(33, y, W) for y in (5, 6)]; board(34); [w.hand(37, y, E) for y in (5, 6)]; cable(38)
 bot(51, "electric-mining-drill", 1, 2); out("electric-mining-drill", 52, False, "storage-chest")

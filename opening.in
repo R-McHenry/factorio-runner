@@ -56,7 +56,11 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   when made electric-mining-drill >= 9
   i2e: paste out/iron2e.fkp @0,0 ghosts
   when made electric-mining-drill >= 13
+  recipe @32,-1 assembling-machine-1 long-handed-inserter
+  carry inserter 6 in @32,-1
+  when made long-handed-inserter >= 6
   recipe @32,-1 assembling-machine-1 transport-belt
+  decon 26,-4,26,-3
   paste out/mall1.fkp @0,0 ghosts
   decon 28,-2,30,0                      # no more red packs until the copper mine runs: the kit's copper goes into circuits
   p3: paste out/port3.fkp @0,0 ghosts
@@ -66,7 +70,7 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   carry inserter 6 in @46,6
   ma: paste out/mall2a.fkp @0,0 ghosts
   md: paste out/mall2d.fkp @0,0 ghosts
-  when built ma and built md
+  when built ma
   cu: paste out/copper2.fkp @0,0 ghosts
   cud: paste out/copper2d.fkp @0,0 ghosts
   pcu: paste out/platecu2.fkp @0,0 ghosts
