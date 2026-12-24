@@ -80,19 +80,19 @@ class Brain:
         """signal-T counts 1..every on the red output: the valves' beat"""
         k = E(s.b, "constant-combinator", kx, ky, control_behavior=constant([("signal-T", 1)])); t = s.dec(x, y, [cond("signal-T", "<", every, G)], [out("signal-T")])
         s.b.wire(k, 2, t, 2); s.b.wire(t, 4, t, 2); return t
-    def furnace(s, c, recipes, speed, targets, name, size=2, fuel=True):
+    def furnace(s, c, recipes, speed, targets, name, size=2, fuel=True, ox=0):
         """a furnace: its hand's filter and its requests follow the choice. A run left half fed (steel takes 5 plates, brick 2 stone) is fed up first."""
-        b = s.b; m = s.row(c, recipes, speed, targets, smelt=True); o = -9 if size == 2 else -8
-        f = E(b, name, -11, c-1, w=size, h=size, control_behavior=dict(read_contents=True, include_in_crafting=False))
-        q = E(b, "requester-chest", REQ_X, c, **req(circuit=True)); i = E(b, "inserter", INS_X, c, 12, use_filters=True, control_behavior=dict(circuit_set_filters=True))
+        b = s.b; m = s.row(c, recipes, speed, targets, smelt=True, ox=ox); o = ox-9 if size == 2 else ox-8
+        f = E(b, name, ox-11, c-1, w=size, h=size, control_behavior=dict(read_contents=True, include_in_crafting=False))
+        q = E(b, "requester-chest", ox+REQ_X, c, **req(circuit=True)); i = E(b, "inserter", ox+INS_X, c, 12, use_filters=True, control_behavior=dict(circuit_set_filters=True))
         E(b, "inserter", o, c, 12); E(b, "passive-provider-chest", o+1, c); x = o+2
         a1 = s.ari(x, c-2, "iron-plate", "%", 5, "iron-plate"); a2 = s.ari(x+1, c-2, "stone", "%", 2, "stone")
         a3 = s.ari(x+2, c-2, "signal-each", "+", 0, "signal-M"); a4 = s.ari(x+3, c-2, "signal-each", "*", 5, "signal-each")
         z1 = s.dec(x+4, c-2, [cond("signal-M", "=", 0, R), cond("signal-each", ">", 0, G)], [out("signal-each", nets=G)])
         b.wire(f, 1, a1, 1); b.wire(a1, 1, a2, 1); b.wire(a1, 4, a2, 4); b.wire(a2, 4, a3, 2); b.wire(a3, 2, a4, 2); b.wire(a3, 3, z1, 1)
-        b.wire(z1, 3, a4, 3); b.wire(a4, 3, i, 1); b.wire(i, 1, q, 1)
-        if fuel: k = E(b, "constant-combinator", x, c, control_behavior=constant([("coal", 5)])); b.wire(k, 1, a4, 3)
-        p = E(b, "medium-electric-pole", x+2, c); j = E(b, "medium-electric-pole", -9, c+2); b.wire(m["K"], 4, m["pole"], 2); b.wire(m["pole"], 2, j, 2); b.wire(j, 2, p, 2); b.wire(p, 2, z1, 2); b.wire(j, 5, p, 5); b.wire(m["pole"], 5, j, 5)
+        b.wire(z1, 3, a4, 3); b.wire(i, 1, q, 1)
+        if fuel: k = E(b, "constant-combinator", x, c, control_behavior=constant([("solid-fuel", 5)])); b.wire(k, 1, a4, 3)
+        p = E(b, "medium-electric-pole", x+2, c); j = E(b, "medium-electric-pole", ox-9, c+2); b.wire(a4, 3, j, 1); b.wire(j, 1, i, 1); b.wire(m["K"], 4, m["pole"], 2); b.wire(m["pole"], 2, j, 2); b.wire(j, 2, p, 2); b.wire(p, 2, z1, 2); b.wire(j, 5, p, 5); b.wire(m["pole"], 5, j, 5)
         m["fpole"] = p; return m
 RECIPES = {}
 def learn(g):
@@ -104,7 +104,7 @@ o[n]={ing=i,fl=f,t=r.energy,out=(r.main_product and r.main_product.name) or (r.p
     RECIPES.update(d)
 def targets(g, c, **t):
     """edit the target combinator of row c, as its window lets a player do. Names with _ for -"""
-    x = -18.5 if c == 0 else -16.5               # the plant's block stands two tiles further west
+    x = {0: -18.5, -3: 23.5}.get(c, -16.5)       # the plant's block stands two tiles further west, the electric furnace's in the east
     for n, v in t.items():
         n = n.replace("_", "-")
         r = g.lua(f"local k=S.find_entity('constant-combinator',{{{x},{c+.5}}}) local s=k.get_or_create_control_behavior().get_section(1) local free for i=1,60 do local f=s.get_slot(i) if f.value and f.value.name=='{n}' then free=i break elseif not f.value and not free then free=i end end s.set_slot(free,{{value={{type='{sig(n).get('type','item')}',name='{n}',quality='normal'}},min={v}}}) rcon.print(free)")
@@ -127,12 +127,12 @@ def strip(g, b, area, kinds=("pipe", "pipe-to-ground", "pump", "inserter", "logi
     K = ",".join(f"'{k}'" for k in kinds)
     code = f"local K={{{keep}}} local n=0 for _,e in pairs(S.find_entities_filtered{{area={area},force=F,type={{{K}}}}}) do if e.name~='storage-chest' and not K[string.format('%s %g %g %d',e.name,e.position.x,e.position.y,e.direction)] and not K[string.format('%s %g %g 0',e.name,e.position.x,e.position.y)] then e.order_deconstruction(F) n=n+1 end end "
     n = g.lua(code+"rcon.print(n)"); ok = g.until("(function() "+code.replace("e.order_deconstruction(F) ", "")+"return n==0 end)()", 600, 5, "stripped"); print("stripped", n, ok, flush=True)
-def relay(g, b, rows=(0, 5, 10, 20, 25), everything=False, **new):
+def relay(g, b, rows=(-3, 0, 5, 10, 20, 25), everything=False, **new):
     """paste a changed drawing over what stands and keep the orders the target combinators hold now. new: rN={item: count} on top"""
-    at = lambda c: f"S.find_entity('constant-combinator',{{{-18.5 if c == 0 else -16.5},{c+.5}}})"
+    at = lambda c: f"S.find_entity('constant-combinator',{{{ {0: -18.5, -3: 23.5}.get(c, -16.5)},{c+.5}}})"
     old = {c: g.lua(f"local o={{}} local k={at(c)} if k then for _,f in pairs(k.get_or_create_control_behavior().get_section(1).filters) do if f.value then o[f.value.name]=f.min end end end rcon.print(helpers.table_to_json(o))", js=True) for c in rows}
     # only the control blocks: a paste over a live valve opens its pump for a moment and floods the shared pipe (it did at 33h32 and 40h24)
-    n = g.paste(b if everything else b.part(lambda x, y, name: x < -13.9)); tidy(g, b)
+    n = g.paste(b if everything else b.part(lambda x, y, name: x < -13.9 or x > 18)); tidy(g, b)
     for c in rows:
         o = {**(old[c] if isinstance(old[c], dict) else {}), **new.get(f"r{c}", {})}
         if o: targets(g, c, **o)

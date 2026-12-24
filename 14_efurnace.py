@@ -1,0 +1,16 @@
+"""Step 14: plates are short (iron 5, copper 0 at 51h): the electric furnace, in the east, with its own block."""
+import sys; sys.path.insert(0, 'challenge/lib'); sys.path.insert(0, 'challenge')
+import importlib; s13 = importlib.import_module("13_production"); s11 = s13.s11; s9 = s13.s9; from brain import *
+EL = ["iron-plate", "copper-plate", ("steel-plate", 10, 5), "stone-brick"]; TE = {"iron-plate": 400, "copper-plate": 300, "steel-plate": 150, "stone-brick": 40}
+old = s9.whole
+def whole():
+    b = old(); B = Brain(b); m = B.furnace(-3, EL, 2, TE, "electric-furnace", size=3, fuel=False, ox=40)
+    at = lambda x, y: next(e["entity_number"] for e in b.ents if e["position"] == dict(x=x+.5, y=y+.5)); p = E(b, "medium-electric-pole", 19, -2)
+    for k in (1, 5): b.wire(at(13, -1), k, p, k); b.wire(p, k, m["pole"], k)
+    return b
+s9.whole = whole
+if __name__ == "__main__":
+    g = Game(sys.argv[1]); learn(g); b = whole(); print(s9.s7.count(b))
+    targets(g, 5, decider_combinator=10, arithmetic_combinator=4, constant_combinator=2); print("ready", bring(g, {"electric-furnace": 1, "arithmetic-combinator": 4, "decider-combinator": 10}, 7200), g.clock())
+    relay(g, b); g.paste(b.part(lambda x, y, n: x > 12.9 and y < 0 and n in ("medium-electric-pole", "electric-furnace", "requester-chest", "passive-provider-chest", "inserter")))
+    built(g, 1800, "electric furnace"); targets(g, 5, decider_combinator=2, arithmetic_combinator=1, constant_combinator=1); g.run(60); print(Hand(g).status()[:600]); g.save("s14")
