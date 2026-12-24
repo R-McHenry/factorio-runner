@@ -50,7 +50,7 @@ def at(page, x, y):
 
 def stem(page=0, bill=None, cut=None, low=None, wait=WAIT, over=False):
     """the meristem as it stands while it waits for `bill` to lay `page`; `cut` is a box x, y, w, h (both sizes odd) its
-    second deployer, the knife, orders out; `low`: it waits until the stock of any of these has sunk under a number"""
+    second deployer, the knife, orders out (a fifth number: only the hands in it); `low`: it waits until the stock of any of these has sunk under a number"""
     c = Cell()
     x, y = STEM
     c.add("s_dep", "blueprint-deployer", x, y)
@@ -66,7 +66,7 @@ def stem(page=0, bill=None, cut=None, low=None, wait=WAIT, over=False):
     c.add("s_if", "decider-combinator", x + 2, y, E, **d)
     c.add("s_eye", "area-scanner", x, y + 2, **scanner(-46, -2, 71, 60))
     c.add("s_knife", "blueprint-deployer", x, y + 3)
-    order = dict(X=cut[0] + cut[2] // 2 - x, Y=cut[1] + cut[3] // 2 - y - 3, W=cut[2], H=cut[3]) if cut else {}
+    order = dict(X=cut[0] + cut[2] // 2 - x, Y=cut[1] + cut[3] // 2 - y - 3, W=cut[2], H=cut[3], **({"I": 1} if len(cut) > 4 else {})) if cut else {}
     c.add("s_cut", "constant-combinator", x + 1, y + 3, **constant({**order, "deconstruction-planner": 1} if cut else {}))
     c.green("s_knife", "s_cut")
     c.add("s_pole", M, x + 1, y + 1)
@@ -107,6 +107,8 @@ def nerve():
 REDS = {"plastic-bar": 20, "copper-cable": 40, "electronic-circuit": 20}
 ENGINE = ("engine-unit", {"steel-plate": 10, "iron-gear-wheel": 10, "pipe": 20}, 50)
 BLUE = ("chemical-science-pack", {"advanced-circuit": 12, "engine-unit": 8, "sulfur": 4}, 30)
+# the hands of the benches 0 and 4, that change their trade often: taken away before the change, laid anew with it
+HANDS, HANDS0, HANDS4 = (0, 22, 1, 5, 1), (0, 22, 1, 3, 1), (0, 25, 1, 3, 1)
 POLES = ("medium-electric-pole", {"steel-plate": 12, "iron-stick": 24, "copper-cable": 20}, 40)      # what the bench does between laps
 STEEL = ("steel-chest", {"steel-plate": 40}, 20)
 CHESTS = ("passive-provider-chest", {"steel-chest": 10, "electronic-circuit": 15, "advanced-circuit": 5}, 16)
@@ -156,20 +158,20 @@ def steps():
          {"advanced-circuit": 6, "engine-unit": 4, "sulfur": 2}),
         # both stocks full: one maker of each is enough, and the other bench is free. The recipe works once
         # construction-robotics is known
-        ("benches II", better, {}, None, {"advanced-circuit": 95, "engine-unit": 48, "assembling-machine-2": 4}),
+        ("benches II", better, {}, HANDS, {"advanced-circuit": 95, "engine-unit": 48, "assembling-machine-2": 4}),
         ("roboports", Cell(), {4: ROBOPORT, 0: POLES}),
         ("territory", all_of(P["territory"]), {}, None, {"decider-combinator": 9, "constant-combinator": 9, "area-scanner": 10}),
         # fifty robots of the kit carry everything: the base must make its own. A roboport of its own in stock is the sign
         # that construction-robotics is known
         ("a roboport is made", Cell(), {}, None, {"roboport": 1}),
-        ("rest 2", Cell(), {}),
+        ("rest 2", Cell(), {}, HANDS),
         ("chests and plants", Cell(), {0: STEEL, 4: ("chemical-plant", HEAVY, 3)}),
-        ("bench 4: refinery", Cell(), {4: ("oil-refinery", dict(HEAVY, **{"stone-brick": 10}), 1)}, None, {"steel-chest": 12, "chemical-plant": 3}),
-        ("provider chests, assembler", Cell(), {0: CHESTS, 4: ("assembling-machine-2", AM2, 2)}, None, {"oil-refinery": 1}),
-        ("rest 3", Cell(), {}, None, {"passive-provider-chest": 6, "assembling-machine-2": 1}),
+        ("bench 4: refinery", Cell(), {4: ("oil-refinery", dict(HEAVY, **{"stone-brick": 10}), 1)}, HANDS0, {"steel-chest": 12, "chemical-plant": 3}),
+        ("provider chests", Cell(), {0: CHESTS}, None, {"oil-refinery": 1}),
+        ("rest 3", Cell(), {}, HANDS4, {"passive-provider-chest": 6}),
         ("bench 4: tanks", Cell(), {4: ("storage-tank", {"iron-plate": 40, "steel-plate": 10}, 3)}),
         ("give up a bench", Cell(), {}, (-1, 25, 1, 1), {"storage-tank": 3}),        # the works need a requester chest
-        ("robot works", Cell().merge(robots.works(), pre="rw_"), {}),
+        ("robot works", Cell().merge(robots.works(), pre="rw_"), {}, HANDS0),
         ("poles", Cell(), {0: POLES}, None, {"electric-engine-unit": 1, "battery": 2}),
     ]
     return P, body, out
@@ -253,7 +255,7 @@ def program():
     pages = []
     loop = FIRST + len(B)
     assert loop == territory.LOOP, loop
-    turns = [(f"loop: {n}", Cell(), t, w, None) for n, t, w in LAP]
+    turns = [(f"loop: {n}", Cell(), t, w, HANDS0 if n == "rest" else None) for n, t, w in LAP]
     for k, (name, c, trades, _, cut) in enumerate(B + turns):
         nxt = B[k + 1][3] if k + 1 < len(B) else STANDING
         p = Cell()
@@ -262,11 +264,11 @@ def program():
         coming = B[k + 1:k + 3] if k < len(B) else (B + turns)[k + 1:k + 3]
         benches(p, trade, nxt, trades, [i for b in coming for i in b[2]])
         if k + 1 < len(B):
-            q = stem(FIRST + k + 1, nxt, cut, over=B[k + 1][0].endswith("II"))
+            q = stem(FIRST + k + 1, nxt, cut, over=B[k + 1][0].endswith("II"), wait=1800 if cut else WAIT)      # the robots need a while with what is ordered out
         elif k + 1 == len(B):   # the lap begins
             q = stem(loop, {}, cut)
         elif k + 1 < len(B) + len(turns):
-            q = stem(FIRST + k + 1, turns[k - len(B)][3])
+            q = stem(FIRST + k + 1, turns[k - len(B)][3], cut, wait=1800 if cut else WAIT)
         else:               # and the last of the lap names the first again, once something runs short
             q = stem(loop, low=LOW)
         for key, e in q.ents.items():           # the brain is drawn again whole

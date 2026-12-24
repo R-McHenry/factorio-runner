@@ -6,6 +6,8 @@
 --   signal-D > 0             patience: "true" means construction-robot >= D. A decider that adds one to itself while its
 --                            conditions hold makes the count, so a cell waits D ticks of lasting surplus
 --   deconstruction-planner>0 when this comes true: order out the box signal-W by signal-H about the target
+--   signal-I > 0             ... only the inserters in it: a bench that changes its trade gets new hands, for a hand that
+--                            holds the old thing never lets go
 --   signal-X, signal-Y       where, in tiles from the deployer (its tile is the blueprint's 0,0)
 --   signal-R                 quarter turns clockwise
 --   signal-P                 which page of a book (1 the first)
@@ -20,7 +22,7 @@
 --   signal-E enemy nests and worms (signal-E in its order: it looks for these alone), signal-N things of ours that stand there
 local R, G = defines.wire_connector_id.circuit_red, defines.wire_connector_id.circuit_green
 local V = {}
-for _, l in ipairs{"X", "Y", "R", "P", "C", "W", "H", "D", "S", "U"} do V[l] = {type = "virtual", name = "signal-" .. l} end
+for _, l in ipairs{"X", "Y", "R", "P", "C", "W", "H", "D", "S", "U", "I"} do V[l] = {type = "virtual", name = "signal-" .. l} end
 local BUILD, WRECK = {type = "item", name = "construction-robot"}, {type = "item", name = "deconstruction-planner"}
 local MODE = {defines.build_mode.forced, defines.build_mode.normal, defines.build_mode.superforced}
 
@@ -111,7 +113,9 @@ local function wreck(d)
   local x, y = e.position.x + e.get_signal(V.X, R, G), e.position.y + e.get_signal(V.Y, R, G)
   local w, h = e.get_signal(V.W, R, G) / 2, e.get_signal(V.H, R, G) / 2
   if w <= 0 or h <= 0 then return end
-  e.surface.deconstruct_area{area = {{x - w + .3, y - h + .3}, {x + w - .3, y + h - .3}}, force = e.force}
+  if e.get_signal(V.I, R, G) > 0 then   -- hands only
+    for _, o in pairs(e.surface.find_entities_filtered{type = "inserter", force = e.force, area = {{x - w + .3, y - h + .3}, {x + w - .3, y + h - .3}}}) do o.order_deconstruction(e.force) end
+  else e.surface.deconstruct_area{area = {{x - w + .3, y - h + .3}, {x + w - .3, y + h - .3}}, force = e.force} end
   note("wreck", e)
 end
 
