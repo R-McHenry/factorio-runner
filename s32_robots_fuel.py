@@ -113,3 +113,10 @@ def mendbox(b, *pts, extra={}, stay=14, maxmin=.8):
 def faster_ghosts(b):
     """belt ghosts in a box become fast belt ghosts, when plain belts are out of stock"""
     return lua(f"local n=0 for _,e in pairs(S.find_entities_filtered{{name='entity-ghost',area={{{{{b[0]},{b[1]}}},{{{b[2]},{b[3]}}}}}}}) do if e.ghost_name=='transport-belt' then local p,d=e.position,e.direction e.destroy() S.create_entity{{name='entity-ghost',inner_name='fast-transport-belt',position=p,direction=d,force=F}} n=n+1 end end P('belts',n)")
+def early_fuel(n=12):
+    """trains go for coal at under n pieces, not at under 3: one that ran dry on the ring at min 2188 held up every other"""
+    return lua(f"local k=0 local seen={{}} for _,t in pairs(game.train_manager.get_trains{{}}) do local s=t.get_schedule() if not seen[s.group] then seen[s.group]=true local L=s.get_interrupts() local ch=false for _,i in pairs(L) do if i.name=='fuel' then for _,c in pairs(i.conditions) do if c.condition and c.condition.constant and c.condition.first_signal and c.condition.first_signal.name=='coal' then c.condition.constant={n} ch=true end end end end if ch then s.set_interrupts(L) k=k+1 end end end P('groups',k)")
+def west_iron(iron=26):
+    """the west had 32,000 copper and no iron at all: every machine there stood still. Its train takes mostly iron now"""
+    print(calls("West plates", [("Iron", {"iron-plate": 3000}, 60), ("Copper", {"copper-plate": 500}, 20), ("West metals", "empty", 45)], "Iron"))
+    return lua(f"local n=0 for _,t in pairs(game.train_manager.get_trains{{}}) do if t.get_schedule().group=='West plates' then for _,c in pairs(t.cargo_wagons) do local i=c.get_inventory(defines.inventory.cargo_wagon) for k=1,#i do local cur=i[k].valid_for_read and i[k].name if not cur or cur=='coal' then if i.set_filter(k,k<={iron} and 'iron-plate' or 'copper-plate') then n=n+1 end end end end end end P('slots',n)")
