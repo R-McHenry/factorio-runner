@@ -3,7 +3,7 @@ import sys; sys.path.insert(0, 'challenge/lib')
 from brain import *
 AM1 = ["iron-gear-wheel", "copper-cable", "electronic-circuit", "iron-stick", "pipe", "decider-combinator", "arithmetic-combinator", "constant-combinator", "medium-electric-pole",
        "transport-belt", "inserter", "electric-mining-drill", "assembling-machine-2", "engine-unit", "pump", "pumpjack", "oil-refinery", "chemical-plant", "steel-furnace", "pipe-to-ground", "logistic-science-pack", "automation-science-pack"]
-T1 = {"iron-gear-wheel": 40, "copper-cable": 120, "electronic-circuit": 40, "iron-stick": 10, "pipe": 20, "transport-belt": 30, "inserter": 15, "decider-combinator": 6, "logistic-science-pack": 30, "automation-science-pack": 30}
+T1 = {"iron-gear-wheel": 40, "copper-cable": 120, "electronic-circuit": 40, "iron-stick": 10, "pipe": 20, "transport-belt": 30, "inserter": 15, "decider-combinator": 6, "constant-combinator": 2, "arithmetic-combinator": 2, "logistic-science-pack": 30, "automation-science-pack": 30}
 SMELT = ["copper-plate", "iron-plate", "stone-brick", "steel-plate"]
 TS = {"copper-plate": 150, "iron-plate": 200, "stone-brick": 0, "steel-plate": 0}
 def build():
@@ -20,8 +20,11 @@ for _,p in pairs{{-12.5,5.5},{-12.5,20.5}} do local r=S.find_entities_filtered{n
 if __name__ == "__main__":
     g = Game(sys.argv[1] if len(sys.argv) > 1 else "main"); h = Hand(g); learn(g); b = build(); n = {}
     for e in b.ents: n[e["name"]] = n.get(e["name"], 0)+1
-    st = h.stock(); miss = n["decider-combinator"]-st.get("decider-combinator", 0)
-    while miss > 0: k = min(miss, 12); h.craft("decider-combinator", k); miss -= k
+    for part in ("constant-combinator", "arithmetic-combinator", "decider-combinator"):
+        miss = n[part]-h.stock(part)[0]-int(g.lua(f"rcon.print(S.count_entities_filtered{{name='{part}'}})"))
+        while miss > 0: k = min(miss, 12); h.craft(part, k); miss -= k
     h.request(REQ_X, 5, {}); h.request(REQ_X, 20, {"coal": 5})
-    g.paste(b); print(g.until("S.count_entities_filtered{name='entity-ghost'}==0", 900, 10, "control block built"), g.clock()); g.save("s06b")
+    g.paste(b); built(g, what="control block")
+    for x in (INS_X, OUT_X): upgrade(g, x, 5, "inserter", "fast-inserter")
+    built(g, 120, "fast hands"); g.save("s06b")
     h.research("automation-2", "logistics", "advanced-material-processing", "engine", "fluid-handling", "oil-gathering", "research-speed-1")
