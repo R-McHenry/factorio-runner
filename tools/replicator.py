@@ -7,12 +7,13 @@ Goods go by robots, so nothing in the cell needs a belt.
 """
 import json, os, sys, math
 
+OLD = "old" in sys.argv     # the first cell: ore, plates and cable all by robot
 FAST = "fast" in sys.argv   # no lock on ghosts elsewhere, and three cells' worth of parts wanted in stock instead of one
 from cells import *
 from organs import bench, stock_below
 M, P = "medium-electric-pole", 48
 VITAMINS = ("roboport", "requester-chest", "passive-provider-chest")
-ROBOTS = {"logistic-robot": 40, "construction-robot": 10}
+ROBOTS = {"logistic-robot": 50}
 SIDES = dict(e=(P, 0), s=(0, P), w=(-P, 0), n=(0, -P))
 ORE = {}      # tile box of each field, relative to the middle pole
 
@@ -42,6 +43,33 @@ def smelt(c, key, x, y, ore, out, limit):
         c.add(key + k + "p", "passive-provider-chest", fx, y + 3, bar=6)
 
 
+def drop(c, key, x, y, ore, out, limit, poles=True):
+    """two drills that dig straight into their furnaces, 13 by 3: only coal comes and plates go by robot"""
+    c.add(key + "r", "requester-chest", x + 6, y, **requests({"coal": 6}))
+    c.add(key + "p", "passive-provider-chest", x + 6, y + 1, bar=8)
+    if poles:           # one row of them serves two units
+        c.add(key + "polew", M, x + 4, y + 2), c.add(key + "polee", M, x + 8, y + 2)
+    for k, dx, fx, ix, d in (("w", 0, 3, 5, E), ("e", 10, 8, 7, W)):
+        c.add(key + k + "d", "electric-mining-drill", x + dx, y, d)
+        c.add(key + k, "stone-furnace", x + fx, y)
+        c.add(key + k + "i", "inserter", x + ix, y, d)              # picks up from the middle column
+        c.add(key + k + "o", "inserter", x + ix, y + 1, W if d == E else E, **stock_below(out, limit))
+        ORE.setdefault(ore, []).append((x + dx, y, 3, 3))
+
+
+def twin(c, key, x, y, limit):
+    """cable machine handing on to a circuit machine, 11 by 3"""
+    c.add(key + "cr", "requester-chest", x, y, **requests({"copper-plate": 30})), c.add(key + "ci", "inserter", x + 1, y, W)
+    c.add(key + "c", "assembling-machine-1", x + 2, y, recipe="copper-cable")
+    for j in range(2):
+        c.add(key + f"h{j}", "inserter", x + 5, y + j, W)
+    for i, (a, b) in enumerate(((1, 1), (5, 2), (9, 2))):
+        c.add(key + f"pole{i}", M, x + a, y + b)
+    c.add(key + "e", "assembling-machine-1", x + 6, y, recipe="electronic-circuit")
+    c.add(key + "ir", "requester-chest", x + 10, y, **requests({"iron-plate": 20})), c.add(key + "ii", "inserter", x + 9, y, E)
+    c.add(key + "o", "inserter", x + 9, y + 1, W, **stock_below("electronic-circuit", limit)), c.add(key + "op", "passive-provider-chest", x + 10, y + 1, bar=4)
+
+
 D_ITEMS = ("assembling-machine-1", "electric-mining-drill", "inserter", "blueprint-deployer")
 E_ITEMS = ("constant-combinator", "decider-combinator", "area-scanner", "arithmetic-combinator")
 
@@ -55,18 +83,29 @@ def body(want):
             p = c.add(f"p{k}{r}", M, sx // P * r, sy // P * r)
             c.copper(last, p), c.red(last, p)
             last = p
-    # mines in the north-east, 21 by 21
-    kinds = ["iron-ore"] * 4 + ["copper-ore"] * 2 + ["coal", "stone", "iron-ore"]
-    for i, o in enumerate(kinds):
-        drills(c, f"d{i}", 2 + 7 * (i % 3), -22 + 4 * (i // 3), o)
-    # furnaces in the south-east
-    jobs = [("iron-ore", "iron-plate", 400)] * 6 + [("copper-ore", "copper-plate", 300)] * 3 + [("iron-plate", "steel-plate", 100)] * 3
-    for i, (o, out, lim) in enumerate(jobs):
-        smelt(c, f"f{i}", 2 + 7 * (i % 3), 6 + 4 * (i // 3), o, out, lim)
+    if OLD:
+        # mines in the north-east, 21 by 21
+        kinds = ["iron-ore"] * 4 + ["copper-ore"] * 2 + ["coal", "stone", "iron-ore"]
+        for i, o in enumerate(kinds):
+            drills(c, f"d{i}", 2 + 7 * (i % 3), -22 + 4 * (i // 3), o)
+        # furnaces in the south-east
+        jobs = [("iron-ore", "iron-plate", 400)] * 6 + [("copper-ore", "copper-plate", 300)] * 3 + [("iron-plate", "steel-plate", 100)] * 3
+        for i, (o, out, lim) in enumerate(jobs):
+            smelt(c, f"f{i}", 2 + 7 * (i % 3), 6 + 4 * (i // 3), o, out, lim)
+    else:
+        for i, (o, out) in enumerate([("iron-ore", "iron-plate")] * 5 + [("copper-ore", "copper-plate")] * 2):
+            drop(c, f"g{i}", 2, -22 + 3 * i, o, out, 600, i % 2 == 0)
+        drills(c, "coal", 16, -22, "coal"), drills(c, "stone", 16, -18, "stone")
+        for i in range(2):
+            smelt(c, f"f{i}", 2 + 7 * i, 6, "iron-plate", "steel-plate", 100)
+        for i in range(3):
+            twin(c, f"t{i}", 2, 11 + 4 * i, 150)
     # the mall in the south-west
     I, C, G_, X, K, S_, ST = "iron-plate", "copper-plate", "iron-gear-wheel", "electronic-circuit", "copper-cable", "steel-plate", "iron-stick"
     fixed = [({I: 40}, G_, 100), ({C: 40}, K, 200), ({I: 20, K: 60}, X, 100), ({I: 20, K: 60}, X, 100), ({"stone": 30}, "stone-furnace", want.get("stone-furnace", 1)),
              ({I: 20}, ST, 60), ({S_: 10, ST: 20, K: 10}, M, want.get(M, 1)), ({I: 40}, G_, 100)]
+    if not OLD:
+        fixed = [f for f in fixed if f[1] != X] + [({I: 40}, G_, 100)]
     n = 0
     for need, rec, lim in fixed:
         b = bench({}, need, rec, hand=True, bar=4, limit=(rec, lim))
@@ -82,7 +121,7 @@ def body(want):
         if last:
             c.red(last, *(["m7_pole", "m6_pole"] if n == 9 else []), f"m{n}_pole")
         else:
-            c.wire("neg", ORED, "m2_pole", RED), c.red("m2_pole", "m5_pole", f"m{n}_pole")
+            c.wire("neg", ORED, "m2_pole", RED), c.red("m2_pole", "m5_pole", *(["m8_pole"] if n > 8 else []), f"m{n}_pole") if n != 8 else c.red("m2_pole", "m5_pole", "m8_pole")
         last = f"m{n}_pole"
         n += 1
     for e in c.ents.values():
@@ -91,7 +130,7 @@ def body(want):
     # the middle: port, the eye that tells every cell of ghosts, and the gate from the long wire to the cell's own
     # a cell brings its own carriers: without them the 26 cells of the first try shared 200 robots, and none was ever free
     c.add("port", "roboport", 1, 1, control_behavior={"read_items_mode": 1}, items=[
-        {"id": {"name": n}, "items": {"in_inventory": [{"inventory": 1, "stack": i, "count": k}]}} for i, (n, k) in enumerate(ROBOTS.items())])
+        {"id": {"name": n}, "items": {"in_inventory": [{"inventory": 1, "stack": 6 - i, "count": k}]}} for i, (n, k) in enumerate(ROBOTS.items())])
     c.red("port", "neg")
     c.add("watch", "area-scanner", -2, -2, **scanner(-24, -24, P + 4, P + 4))
     c.red("watch", "mid")
