@@ -1,0 +1,12 @@
+fkp 3 keep2
+cover power
+e w/inserter470 inserter -50,-105 use_filters=true filters='[{"comparator":"=","index":1,"name":"ice","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"ice","type":"item"}}'
+e w/inserter472 inserter -48,-105 use_filters=true filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"stone","type":"item"}}'
+e w/inserter474 inserter -44,-105 use_filters=true filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/inserter476 inserter -42,-105 use_filters=true filters='[{"comparator":"=","index":1,"name":"plastic-bar","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"plastic-bar","type":"item"}}'
+e w/inserter478 inserter -36,-105 use_filters=true filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/storage471 storage-chest -50,-104
+e w/storage473 storage-chest -48,-104
+e w/storage475 storage-chest -44,-104
+e w/storage477 storage-chest -42,-104
+e w/storage479 storage-chest -36,-104

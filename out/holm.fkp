@@ -1,49 +1,29 @@
 fkp 3 holm
 cover power
-w 0 copper w/medium444 w/medium315
-w 1 copper w/medium446 w/medium317
-w 2 copper w/medium445 w/medium111
-w 3 copper w/medium441 w/medium301
-w 4 copper w/medium442 w/medium441
-w 5 copper w/medium443 w/medium442
-w 6 copper w/medium93 w/medium445
-w 7 copper w/medium110 w/medium445
-w 8 copper w/medium301 w/medium445
-w 9 copper w/medium314 w/medium444
-w 10 copper w/medium316 w/medium446
-w 11 red w/medium444 w/medium315
-w 12 red w/medium446 w/medium317
-w 13 red w/medium445 w/medium111
-w 14 red w/medium441 w/medium301
-w 15 red w/medium442 w/medium441
-w 16 red w/medium443 w/medium442
-w 17 green w/medium444 w/medium315
-w 18 green w/medium446 w/medium317
-w 19 green w/medium445 w/medium111
-w 20 green w/medium441 w/medium301
-w 21 green w/medium442 w/medium441
-w 22 green w/medium443 w/medium442
-w 23 copper w/medium93 w/medium111
-w 24 copper w/medium110 w/medium93
-w 25 copper w/medium301 w/medium110
-w 26 copper w/medium315 w/medium314
-w 27 copper w/medium316 w/medium315
-w 28 copper w/medium317 w/medium316
-w 29 copper w/medium110 w/medium111
-w 30 red w/medium93 w/medium111
-w 31 red w/medium110 w/medium93
-w 32 red w/medium301 w/medium110
-w 33 red w/medium315 w/medium314
-w 34 red w/medium316 w/medium315
-w 35 red w/medium317 w/medium316
-w 36 green w/medium93 w/medium111
-w 37 green w/medium110 w/medium93
-w 38 green w/medium301 w/medium110
-w 39 green w/medium315 w/medium314
-w 40 green w/medium316 w/medium315
-w 41 green w/medium317 w/medium316
+w 0 copper w/medium483 w/medium315
+w 1 copper w/medium485 w/medium317
+w 2 copper w/medium484 w/medium301
+w 3 copper w/medium480 w/medium301
+w 4 copper w/medium481 w/medium480
+w 5 copper w/medium482 w/medium481
+w 6 copper w/medium314 w/medium483
+w 7 red w/medium483 w/medium315
+w 8 red w/medium485 w/medium317
+w 9 red w/medium484 w/medium301
+w 10 red w/medium480 w/medium301
+w 11 red w/medium481 w/medium480
+w 12 red w/medium482 w/medium481
+w 13 green w/medium483 w/medium315
+w 14 green w/medium485 w/medium317
+w 15 green w/medium484 w/medium301
+w 16 green w/medium480 w/medium301
+w 17 green w/medium481 w/medium480
+w 18 green w/medium482 w/medium481
+w 19 copper w/medium315 w/medium314
+w 20 red w/medium315 w/medium314
+w 21 green w/medium315 w/medium314
 e w/Lholmcap_m_m electromagnetic-plant -29,-112 recipe=supercapacitor connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"supercapacitor","type":"item"}}'
-e w/Lholmcr_m_m chemical-plant -28,-128 recipe=heavy-oil-cracking connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"superconductor","type":"item"}}'
+e w/Lholmcr_m_m chemical-plant -28,-126 recipe=heavy-oil-cracking connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"superconductor","type":"item"}}'
 e w/Lholmel_m_m electromagnetic-plant -44,-112 recipe=electrolyte connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"electromagnetic-science-pack","type":"item"}}'
 e w/Lholmhs_m_m chemical-plant -35,-127 recipe=holmium-solution connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"holmium-ore","type":"item"}}'
 e w/Lholmpk_m_m electromagnetic-plant -22,-112 recipe=electromagnetic-science-pack connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"electromagnetic-science-pack","type":"item"}}'
@@ -54,16 +34,39 @@ e w/Lholmsea_m_m offshore-pump -20,-118 E
 e w/Lholmte_m_m storage-tank -24,-121
 e w/Lholmts_m_m storage-tank -34,-120
 e w/Lholmwm_m_m chemical-plant -42,-127 recipe=ice-melting connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"ice","type":"item"}}'
+e w/Lholm~heavy_g0 pipe-to-ground -25,-127
+e w/Lholm~heavy_g1 pipe-to-ground -25,-118 S
+e w/Lholm~heavy_g2 pipe-to-ground -46,-117 W
+e w/Lholm~heavy_g3 pipe-to-ground -36,-117 E
+e w/Lholm~heavy_g4 pipe-to-ground -35,-117 W
+e w/Lholm~heavy_g5 pipe-to-ground -26,-117 E
+e w/Lholm~heavy_p0 pipe -27,-128 W
+e w/Lholm~heavy_p1 pipe -26,-128 W
+e w/Lholm~heavy_p10 pipe -47,-113 W
+e w/Lholm~heavy_p11 pipe -47,-114 W
+e w/Lholm~heavy_p12 pipe -47,-115 W
+e w/Lholm~heavy_p13 pipe -47,-116 W
+e w/Lholm~heavy_p14 pipe -47,-117 W
+e w/Lholm~heavy_p2 pipe -25,-128 W
+e w/Lholm~heavy_p3 pipe -25,-117 W
+e w/Lholm~heavy_p4 pipe -24,-117 W
+e w/Lholm~heavy_p5 pipe -23,-117 W
+e w/Lholm~heavy_p6 pipe -22,-117 W
+e w/Lholm~heavy_p7 pipe -21,-117 W
+e w/Lholm~heavy_p8 pipe -21,-118 W
+e w/Lholm~heavy_p9 pipe -47,-112 W
 e w/Lholm~light_g0 pipe-to-ground -40,-113 S
 e w/Lholm~light_g1 pipe-to-ground -40,-118
 e w/Lholm~light_g2 pipe-to-ground -40,-119 S
-e w/Lholm~light_g3 pipe-to-ground -40,-125
-e w/Lholm~light_g4 pipe-to-ground -39,-126 W
-e w/Lholm~light_g5 pipe-to-ground -30,-126 E
+e w/Lholm~light_g3 pipe-to-ground -40,-124
+e w/Lholm~light_g4 pipe-to-ground -39,-125 W
+e w/Lholm~light_g5 pipe-to-ground -31,-125 E
 e w/Lholm~light_p0 pipe -39,-112 W
 e w/Lholm~light_p1 pipe -40,-112 W
-e w/Lholm~light_p2 pipe -40,-126 W
-e w/Lholm~light_p3 pipe -29,-126 W
+e w/Lholm~light_p2 pipe -40,-125 W
+e w/Lholm~light_p3 pipe -30,-125 W
+e w/Lholm~light_p4 pipe -30,-124 W
+e w/Lholm~light_p5 pipe -29,-124 W
 e w/Lholm~lyte_g0 pipe-to-ground -33,-110 E
 e w/Lholm~lyte_g1 pipe-to-ground -43,-110 W
 e w/Lholm~lyte_g2 pipe-to-ground -26,-110 E
@@ -115,67 +118,69 @@ e w/Lholm~sol_p6 pipe -30,-122 W
 e w/Lholm~sol_p7 pipe -31,-122 W
 e w/Lholm~sol_p8 pipe -32,-122 W
 e w/Lholm~sol_p9 pipe -33,-122 W
-e w/Lholm~water_g0 pipe-to-ground -38,-128
-e w/Lholm~water_g1 pipe-to-ground -38,-124 S
-e w/Lholm~water_g2 pipe-to-ground -30,-130 E
-e w/Lholm~water_g3 pipe-to-ground -35,-130 W
+e w/Lholm~water_g0 pipe-to-ground -38,-124 E
+e w/Lholm~water_g1 pipe-to-ground -42,-124 W
+e w/Lholm~water_g2 pipe-to-ground -37,-129 E
+e w/Lholm~water_g3 pipe-to-ground -45,-129 W
+e w/Lholm~water_g4 pipe-to-ground -30,-129 E
+e w/Lholm~water_g5 pipe-to-ground -35,-129 W
 e w/Lholm~water_p0 pipe -39,-123 W
-e w/Lholm~water_p1 pipe -40,-123 W
-e w/Lholm~water_p10 pipe -38,-123 W
-e w/Lholm~water_p11 pipe -29,-130 W
-e w/Lholm~water_p12 pipe -36,-130 W
-e w/Lholm~water_p2 pipe -41,-123 W
-e w/Lholm~water_p3 pipe -42,-123 W
-e w/Lholm~water_p4 pipe -43,-123 W
-e w/Lholm~water_p5 pipe -43,-124 W
-e w/Lholm~water_p6 pipe -43,-125 W
-e w/Lholm~water_p7 pipe -36,-129 W
-e w/Lholm~water_p8 pipe -37,-129 W
-e w/Lholm~water_p9 pipe -38,-129 W
-e w/assembling432 assembling-machine-2 -56,-102 recipe=electromagnetic-plant connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"electromagnetic-plant","type":"item"}}'
-e w/inserter408 inserter -44,-127 W connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"ice","type":"item"}}'
-e w/inserter410 inserter -37,-127 W connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"holmium-ore","type":"item"}}'
-e w/inserter412 inserter -41,-121 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"refined-concrete","type":"item"}}'
-e w/inserter414 inserter -46,-115 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"electromagnetic-science-pack","type":"item"}}'
-e w/inserter416 inserter -38,-115 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"superconductor","type":"item"}}'
-e w/inserter418 inserter -31,-115 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"supercapacitor","type":"item"}}'
-e w/inserter420 inserter -24,-115 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"electromagnetic-science-pack","type":"item"}}'
-e w/inserter422 inserter -39,-119 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"refined-concrete","type":"item"}}'
-e w/inserter424 inserter -29,-118 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"holmium-plate","type":"item"}}'
-e w/inserter426 inserter -35,-115 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"superconductor","type":"item"}}'
-e w/inserter428 inserter -28,-115 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"supercapacitor","type":"item"}}'
-e w/inserter430 inserter -21,-115 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"electromagnetic-science-pack","type":"item"}}'
-e w/inserter434 inserter -56,-100 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"electromagnetic-plant","type":"item"}}'
-e w/inserter435 inserter -54,-102 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"electromagnetic-plant","type":"item"}}'
-e w/lightning437 lightning-rod -37,-130
-e w/lightning438 lightning-rod -23,-125
-e w/lightning439 lightning-rod -31,-107
-e w/lightning440 lightning-rod -26,-107
-e w/medium110 medium-electric-pole -44,-108
-e w/medium111 medium-electric-pole -50,-108
+e w/Lholm~water_p1 pipe -38,-123 W
+e w/Lholm~water_p10 pipe -46,-126 W
+e w/Lholm~water_p11 pipe -46,-125 W
+e w/Lholm~water_p12 pipe -46,-124 W
+e w/Lholm~water_p13 pipe -45,-124 W
+e w/Lholm~water_p14 pipe -44,-124 W
+e w/Lholm~water_p15 pipe -29,-128 W
+e w/Lholm~water_p16 pipe -29,-129 W
+e w/Lholm~water_p2 pipe -37,-123 W
+e w/Lholm~water_p3 pipe -37,-124 W
+e w/Lholm~water_p4 pipe -43,-124 W
+e w/Lholm~water_p5 pipe -43,-125 W
+e w/Lholm~water_p6 pipe -36,-129 W
+e w/Lholm~water_p7 pipe -46,-129 W
+e w/Lholm~water_p8 pipe -46,-128 W
+e w/Lholm~water_p9 pipe -46,-127 W
+e w/assembling461 assembling-machine-2 -56,-102 recipe=electromagnetic-plant connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"electromagnetic-plant","type":"item"}}'
+e w/inserter437 inserter -44,-127 W connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"ice","type":"item"}}'
+e w/inserter439 inserter -37,-127 W connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"holmium-ore","type":"item"}}'
+e w/inserter441 inserter -41,-121 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"refined-concrete","type":"item"}}'
+e w/inserter443 inserter -46,-115 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"electromagnetic-science-pack","type":"item"}}'
+e w/inserter445 inserter -38,-115 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"superconductor","type":"item"}}'
+e w/inserter447 inserter -31,-115 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"supercapacitor","type":"item"}}'
+e w/inserter449 inserter -24,-115 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"electromagnetic-science-pack","type":"item"}}'
+e w/inserter451 inserter -39,-119 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"refined-concrete","type":"item"}}'
+e w/inserter453 inserter -29,-118 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"holmium-plate","type":"item"}}'
+e w/inserter455 inserter -35,-115 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"superconductor","type":"item"}}'
+e w/inserter457 inserter -28,-115 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"supercapacitor","type":"item"}}'
+e w/inserter459 inserter -21,-115 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"electromagnetic-science-pack","type":"item"}}'
+e w/inserter463 inserter -56,-100 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"electromagnetic-plant","type":"item"}}'
+e w/inserter464 inserter -54,-102 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"electromagnetic-plant","type":"item"}}'
+e w/lightning466 lightning-rod -37,-130
+e w/lightning467 lightning-rod -23,-125
+e w/lightning468 lightning-rod -31,-107
+e w/lightning469 lightning-rod -26,-107
 e w/medium301 medium-electric-pole -41,-112
 e w/medium314 medium-electric-pole -44,-125
 e w/medium315 medium-electric-pole -41,-131
-e w/medium316 medium-electric-pole -32,-131
 e w/medium317 medium-electric-pole -28,-130
-e w/medium441 medium-electric-pole -38,-118
-e w/medium442 medium-electric-pole -31,-118
-e w/medium443 medium-electric-pole -24,-118
-e w/medium444 medium-electric-pole -40,-130
-e w/medium445 medium-electric-pole -47,-112
-e w/medium446 medium-electric-pole -26,-128
-e w/medium93 medium-electric-pole -46,-105
-e w/passive431 passive-provider-chest -21,-116
-e w/requester409 requester-chest -45,-127 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"ice","quality":"normal"}],"index":1}]}'
-e w/requester411 requester-chest -38,-127 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"holmium-ore","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"stone","quality":"normal"}],"index":1}]}'
-e w/requester413 requester-chest -42,-121 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"iron-stick","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"concrete","quality":"normal"}],"index":1}]}'
-e w/requester415 requester-chest -46,-116 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
-e w/requester417 requester-chest -38,-116 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"holmium-plate","quality":"normal"}],"index":1}]}'
-e w/requester419 requester-chest -31,-116 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"battery","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"holmium-plate","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"superconductor","quality":"normal"}],"index":1}]}'
-e w/requester421 requester-chest -24,-116 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"supercapacitor","quality":"normal"},{"comparator":"=","count":5,"index":2,"name":"accumulator","quality":"normal"}],"index":1}]}'
-e w/requester433 requester-chest -56,-99 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":150,"index":3,"name":"holmium-plate","quality":"normal"},{"comparator":"=","count":50,"index":4,"name":"refined-concrete","quality":"normal"}],"index":1}]}'
-e w/storage423 storage-chest -39,-118
-e w/storage425 storage-chest -29,-117
-e w/storage427 storage-chest -35,-116
-e w/storage429 storage-chest -28,-116
-e w/storage436 storage-chest -53,-102
+e w/medium480 medium-electric-pole -38,-118
+e w/medium481 medium-electric-pole -31,-118
+e w/medium482 medium-electric-pole -24,-118
+e w/medium483 medium-electric-pole -40,-130
+e w/medium484 medium-electric-pole -45,-116
+e w/medium485 medium-electric-pole -26,-127
+e w/passive460 passive-provider-chest -21,-116
+e w/requester438 requester-chest -45,-127 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"ice","quality":"normal"}],"index":1}]}'
+e w/requester440 requester-chest -38,-127 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"holmium-ore","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"stone","quality":"normal"}],"index":1}]}'
+e w/requester442 requester-chest -42,-121 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"iron-stick","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"concrete","quality":"normal"}],"index":1}]}'
+e w/requester444 requester-chest -46,-116 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e w/requester446 requester-chest -38,-116 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"holmium-plate","quality":"normal"}],"index":1}]}'
+e w/requester448 requester-chest -31,-116 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"battery","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"holmium-plate","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"superconductor","quality":"normal"}],"index":1}]}'
+e w/requester450 requester-chest -24,-116 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"supercapacitor","quality":"normal"},{"comparator":"=","count":5,"index":2,"name":"accumulator","quality":"normal"}],"index":1}]}'
+e w/requester462 requester-chest -56,-99 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":150,"index":3,"name":"holmium-plate","quality":"normal"},{"comparator":"=","count":50,"index":4,"name":"refined-concrete","quality":"normal"}],"index":1}]}'
+e w/storage452 storage-chest -39,-118
+e w/storage454 storage-chest -29,-117
+e w/storage456 storage-chest -35,-116
+e w/storage458 storage-chest -28,-116
+e w/storage465 storage-chest -53,-102
