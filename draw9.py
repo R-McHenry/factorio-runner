@@ -15,3 +15,7 @@ o = W.layer("rc2out")
 swap(o, "splitter", 198, 86, "N"); o.path([(197, 85), (197, 84), (169, 84), (169, 44), (171, 44), (171, 20), (185, 20)])
 o.path([(185, 16), (164, 16), (164, 36)]); o.path([(185, 12), (167, 12), (167, 32)])
 o.write()
+jf = W.layer("jpole")                    # port j hung on iron3's poles, which only port j reaches: a pole of its own off ore3's chain
+c = min((c for c in ((x, y) for x in range(273, 276) for y in range(-34, -28)) if W.free(c)), key=lambda c: math.dist(c, (278, -23)))
+jf.put(MP, *c); jf.wires.append((c, (278, -23))); jf.write()
+pk = W.layer("port_k"); pk.put("roboport", 204, -33); pk.cover(MP); pk.write()      # the steel rows' western end lay out of every port's reach

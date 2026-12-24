@@ -1,10 +1,19 @@
-# the plant's second half, the eastern iron with its steel, product chests
+# the plant's second half, the eastern iron with its steel, more green and red circuits, product chests, guns on the north side
 from adv
 [ p2: paste ../layouts/plant2.fkp @0,0 ghosts
   game --file ../lua/hook.lua -18,-17:-12,-11
   sh: paste ../layouts/shelves.fkp @0,0 ghosts
   game --file ../lua/hook.lua 260,57:264,53 211,87:205,93 264,112:264,103
+  decon 191,133,193,135
+  decon 198,133,200,135
+  decon 205,133,207,135
   pj: paste ../layouts/port_j.fkp @0,0 ghosts
+  gd: paste ../layouts/guard.fkp @0,0 ghosts
+  g2: paste ../layouts/gc2.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 190,-3:181,-3
+  r2: paste ../layouts/rc2.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 237,13:243,16 206,3:206,-4 193,5:189,11 217,3:212,-4 200,6:196,12
+  ro: paste ../layouts/rc2out.fkp @0,0 ghosts
   when built pj
   o3: paste ../layouts/ore3.fkp @0,0 ghosts
   game --file ../lua/hook.lua 262,9:258,17
@@ -12,7 +21,6 @@ from adv
   i3: paste ../layouts/iron3.fkp @0,0 ghosts
   game --file ../lua/hook.lua 270,-49:278,-48
   io: paste ../layouts/iron3out.fkp @0,0 ghosts
-  gd: paste ../layouts/guard.fkp @0,0 ghosts
   when built gd
   carry firearm-magazine 20 in @-20,-40 --name gun-turret
   carry firearm-magazine 20 in @-16,-40 --name gun-turret
@@ -44,28 +52,11 @@ from adv
   carry firearm-magazine 20 in @-62,30 --name gun-turret
   carry firearm-magazine 20 in @-50,5 --name gun-turret
   carry firearm-magazine 20 in @-46,5 --name gun-turret
+  when built g2 and built r2 and built ro
+  save circ2
   when built o3 and built c3 and built i3 and built io
   save iron3
-  when research logistic-system
-  ck: paste ../layouts/chests.fkp @0,0 ghosts
-  game --file ../lua/hook.lua 140,8:140,15 155,7:154,15
-  bn: paste ../layouts/benches.fkp @0,0 ghosts
-  game --file ../lua/hook.lua 147,-4:151,3 128,-8:120,-6
-  cc: paste ../layouts/concrete.fkp @0,0 ghosts
-  game --file ../lua/hook.lua 158,115:161,107
-  save botfed
-  when research rocket-silo
-  sb: paste ../layouts/silobench.fkp @0,0 ghosts
-  game --file ../lua/hook.lua 273,38:264,38
-  save siloed
-  when have rocket-silo >= 1
-  sl: paste ../layouts/silo.fkp @0,0 ghosts
-  game --file ../lua/hook.lua 288,49:292,41
-  when built sl
-  save silo
-  when made space-science-pack >= 1
-  save launched
   stop
 ]
-on keep repeat 1m when alert no-research do research logistic-system productivity-module-3 speed-module-3 rocket-silo mining-productivity-1 mining-productivity-2 stronger-explosives-1 research-speed-1 research-speed-2 research-speed-3 research-speed-4 worker-robots-speed-1 worker-robots-speed-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2 laser radar
+on keep repeat 1m when alert no-research do research logistic-system productivity-module-3 speed-module-3 rocket-silo mining-productivity-1 mining-productivity-2 stronger-explosives-1 research-speed-1 research-speed-2 research-speed-3 research-speed-4 worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 worker-robots-storage-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2 laser radar
 end 3600m

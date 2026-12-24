@@ -1,0 +1,46 @@
+# iron stood still: port j hung on poles only it could construct. Saved by hand as ironx at 7h37 (fk sim stop; fk sim save ironx)
+from ironx
+[ jf: paste ../layouts/jpole.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 275,-30:278,-23 275,-30:282,-31
+  at +1m
+  game --file ../lua/hook.lua 262,9:258,17
+  game --file ../lua/hook.lua 270,-49:278,-48
+  when built jf
+  carry firearm-magazine 20 in @-20,-40 --name gun-turret
+  carry firearm-magazine 20 in @-16,-40 --name gun-turret
+  carry firearm-magazine 20 in @8,-52 --name gun-turret
+  carry firearm-magazine 20 in @12,-52 --name gun-turret
+  carry firearm-magazine 20 in @30,-52 --name gun-turret
+  carry firearm-magazine 20 in @34,-52 --name gun-turret
+  carry firearm-magazine 20 in @58,-46 --name gun-turret
+  carry firearm-magazine 20 in @62,-46 --name gun-turret
+  carry firearm-magazine 20 in @110,-33 --name gun-turret
+  carry firearm-magazine 20 in @114,-33 --name gun-turret
+  carry firearm-magazine 20 in @150,-33 --name gun-turret
+  carry firearm-magazine 20 in @154,-33 --name gun-turret
+  carry firearm-magazine 20 in @190,-30 --name gun-turret
+  carry firearm-magazine 20 in @194,-30 --name gun-turret
+  carry firearm-magazine 20 in @205,-72 --name gun-turret
+  carry firearm-magazine 20 in @209,-72 --name gun-turret
+  carry firearm-magazine 20 in @228,-72 --name gun-turret
+  carry firearm-magazine 20 in @232,-72 --name gun-turret
+  carry firearm-magazine 20 in @252,-72 --name gun-turret
+  carry firearm-magazine 20 in @256,-72 --name gun-turret
+  carry firearm-magazine 20 in @275,-76 --name gun-turret
+  carry firearm-magazine 20 in @279,-76 --name gun-turret
+  carry firearm-magazine 20 in @300,-76 --name gun-turret
+  carry firearm-magazine 20 in @304,-76 --name gun-turret
+  carry firearm-magazine 20 in @318,-60 --name gun-turret
+  carry firearm-magazine 20 in @322,-60 --name gun-turret
+  carry firearm-magazine 20 in @-66,30 --name gun-turret
+  carry firearm-magazine 20 in @-62,30 --name gun-turret
+  carry firearm-magazine 20 in @-50,5 --name gun-turret
+  carry firearm-magazine 20 in @-46,5 --name gun-turret
+  at +40m
+  game --file ../lua/hook.lua 262,9:258,17
+  game --file ../lua/hook.lua 270,-49:278,-48
+  save iron3
+  stop
+]
+on keep repeat 1m when alert no-research do research logistic-system productivity-module-3 speed-module-3 rocket-silo mining-productivity-1 mining-productivity-2 stronger-explosives-1 research-speed-1 research-speed-2 research-speed-3 research-speed-4 worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 worker-robots-storage-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2 laser radar
+end 5000m

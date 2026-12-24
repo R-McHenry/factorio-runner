@@ -24,8 +24,29 @@ Branch `run/20-base-game`. Started 24 December 2026, 19:57 UTC. Goal: 100 rocket
 | blue | 2h30 or so | mall's second line, kit's oil field (basic), red circuits, engines, blue packs |
 | bluer | 2h58 | 100 blue packs made; about 30 red, 30 green and 10-45 blue a minute |
 
+| grown2 | 5h03 | everything red, green and blue packs open on the way to the rocket |
+| ported / advx | 5h09 / 6h45 | roboport maker, 9 more roboports down the east side, bus east, purple and yellow blocks, southern oil (7 wells, 4 refineries) |
+| adv | 7h23 | first 21 purple and 33 yellow packs |
+
+Order of plans: open, mall, science, blue, grow, adv (stopped by hand at 6h45 and saved: `fk sim stop`, `fk sim save advx`), adv2, iron, bots, copper.
+
+Where things stand: bus rows 25 copper, 29 iron, 33 circuits, 34 steel, 37 red circuits, x 37 to 171. Purple/yellow block (172..262, 16..110), southern oil (172..262, 112..160),
+its wells (168..192, 234..244), eastern iron ore (276..303, -68..-42) with smelting at (196..270, -65..-20), labs (115..157, 66..80).
+
+## Only drawn so far (not yet played, unless the table above says so)
+- `plant2`: the reactor's other half, 20 to 40 MW. `iron3`: eastern iron, 15 plates/s to the bus and up to 3 steel/s.
+- `gc2`, `rc2`: 8 green and 1.5 red circuits a second more. `guard`: 30 gun turrets on the north side.
+- `benches`, `concrete`, `silobench`, `silo`: robot-fed, wait for logistic-system.
+- `draw8.py` / `copperw`: 8.6M copper field at (-406,216), one belt of ore to the home arrays.
+
 ## Lessons
 - A small pole needs wood: 11 missing small poles kept `built` waiting and cost two game hours. Medium poles from then on.
 - A belt that hops underground straight after a corner loses a lane; `World.path` refuses it.
+- Storage chests take anything robots put away: a product chest of that kind needs its filter set, or it fills with what was cleared.
+- A roboport must hang on poles within an OLDER port's reach, never on the poles of the block it is to construct.
+- A layer's hook wires need the other pole pasted already; `hook LAYER` in a .px runs them again.
+- The research queue holds seven: an `on ... repeat 1m when alert no-research` line fills it again.
+- `end` in a plan is a time on the game's clock, not from the plan's start.
+- With advanced oil and all light oil cracked, a full gas line stops the refineries and starves rocket fuel; three of the four light crackers were taken out.
 - The toolkit's router does a block of 700 pieces in 5 s; everything since blue is routed, only the bus is drawn by hand.
 - The kit's spidertron takes chests' content into its trunk; it is sent away at 30,-50 at second 5.
