@@ -32,6 +32,7 @@ on keep repeat 20s when alert no-research do research chemical-science-pack adva
   recipe @17,46 assembling-machine-2 steel-chest
   carry steel-plate 160 in @14,46 --name iron-chest
   when made steel-chest >= 20
+  decon 3,8,3,8
   recipe @17,46 assembling-machine-2 passive-provider-chest
   when have advanced-circuit >= 20 and have steel-chest >= 20
   carry steel-chest 20 in @14,45 --name iron-chest

@@ -1,0 +1,2 @@
+for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost'}) do rcon.print(e.ghost_name..' '..math.floor(e.position.x)..','..math.floor(e.position.y)) end
+rcon.print('AC '..serpent.line(game.forces.player.get_item_production_statistics('nauvis').get_flow_count{name='advanced-circuit',category='input',precision_index=defines.flow_precision_index.one_minute})..' blue '..game.forces.player.get_item_production_statistics('nauvis').get_flow_count{name='chemical-science-pack',category='input',precision_index=defines.flow_precision_index.one_minute})
