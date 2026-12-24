@@ -12,17 +12,33 @@ def load(name, soft=False):
         l.put(e.name, x, y, d, key=f"{name}:{k}")
     return l
 PLANT = os.path.exists(OUT + "/plant.fkp")
-if PLANT: load("plant")
+if PLANT:
+    plant = load("plant"); pp = W.layer("plantpoles"); pp.e = {}
+    # the turbines and the fuel hand onto the kit's grid
+    for k, v in plant.e.items():
+        if v[0] in ("steam-turbine", "inserter"): pp.e[k] = v
+    ghosts = set(pp.e); 
+    cover0 = pp.uncovered
+    pp.uncovered = lambda: [k for k in pp.e if (pp.e[k][0] == "steam-turbine" or k in ghosts) and pp.e[k][0] not in POLE and not any(Layer._sup(q, v[0], *pp.e[k][:4]) for q, v in W.poles.items())]
+    pp.cover()
+    for k in ghosts: del pp.e[k]
+    pp.uncovered = lambda: []
+    pp.write()
 
+# ground held for what comes later: no pole is set there by the machine
+for x in range(-34, 27):
+    for y in list(range(22, 36)) + list(range(37, 42)) + list(range(43, 63)): W.soft.add((x, y))
+for x in range(24, 260):
+    for y in range(22, 41): W.soft.add((x, y))
 # ---- robot-fed hubs: one asking chest, four sides
 def side(o, d, dist): dx, dy = D[d]; return o[0] + dx * dist, o[1] + dy * dist
-def bench_frame(l, o, d, item, limit, eats):
+def bench_frame(l, o, d, item, limit, eats, chest=True):
     l.put("inserter", *side(o, d, 1), OPP[d], **filt(*eats))
     l.put("inserter", *side(o, d, 5), OPP[d], **below(item, limit))
-    if side(o, d, 6) not in W.occ: l.put("passive-provider-chest", *side(o, d, 6))
+    if chest and side(o, d, 6) not in W.occ: l.put("passive-provider-chest", *side(o, d, 6))
 def machine(name, o, d, recipe, n="assembling-machine-1"):
     l = Layer(W, name); x, y = side(o, d, 3); l.put(n, x, y, force=True, **({"recipe": recipe} if recipe else {})); l.write()
-H1, H2, H3 = (26, 2), (26, -12), (-5, 14)
+H1, H2, H3, H4 = (26, 2), (26, -11), (-5, 14), (44, 7)
 frame = W.layer("hubs")
 frame.put("requester-chest", *H1, **want(iron_plate=30, copper_plate=20, copper_cable=30, stone=15))
 bench_frame(frame, H1, "N", "copper-cable", 60, ["copper-plate"])
@@ -31,17 +47,23 @@ bench_frame(frame, H1, "S", "iron-gear-wheel", 40, ["iron-plate"])
 bench_frame(frame, H1, "W", "stone-furnace", 16, ["stone"])
 frame.put("requester-chest", *H2, **want(iron_plate=30, copper_plate=10, iron_gear_wheel=20, electronic_circuit=20, transport_belt=8, automation_science_pack=6))
 bench_frame(frame, H2, "N", "lab", 1, ["electronic-circuit", "iron-gear-wheel", "transport-belt", "automation-science-pack"])
-bench_frame(frame, H2, "E", "automation-science-pack", 12, ["copper-plate", "iron-gear-wheel"])
+bench_frame(frame, H2, "E", "automation-science-pack", 30, ["copper-plate", "iron-gear-wheel"])
 bench_frame(frame, H2, "S", "assembling-machine-1", 4, ["electronic-circuit", "iron-gear-wheel", "iron-plate"])
 bench_frame(frame, H2, "W", "electric-mining-drill", 12, ["electronic-circuit", "iron-gear-wheel", "iron-plate"])
 # hub 3 smelts the kit's ore: four stone furnaces
-frame.put("requester-chest", *H3, **want(iron_ore=40, copper_ore=20, coal=10))
-for d in "NESW":
-    ore, plate = ("copper-ore", "copper-plate") if d == "N" else ("iron-ore", "iron-plate")
+frame.put("requester-chest", *H3, **want(iron_ore=20, copper_ore=30, coal=10))
+for d in "NSW":
+    ore, plate = ("copper-ore", "copper-plate") if d in "NW" else ("iron-ore", "iron-plate")
     frame.put("inserter", *side(H3, d, 1), OPP[d], **filt(ore, "coal"))
     fx, fy = {"N": (0, -2), "E": (3, 0), "S": (0, 3), "W": (-2, 0)}[d]
     frame.put("stone-furnace", H3[0] + fx, H3[1] + fy)
     frame.put("inserter", *side(H3, d, 4), OPP[d]); frame.put("storage-chest", *side(H3, d, 5))
+hub4 = W.layer("hub4")
+hub4.put("requester-chest", *H4, **want(iron_plate=60, iron_gear_wheel=20, electronic_circuit=20))
+bench_frame(hub4, H4, "N", "transport-belt", 300, ["iron-plate", "iron-gear-wheel"])
+bench_frame(hub4, H4, "E", "inserter", 60, ["electronic-circuit", "iron-gear-wheel", "iron-plate"])
+bench_frame(hub4, H4, "W", "iron-gear-wheel", 60, ["iron-plate"], chest=False); hub4.put("active-provider-chest", *side(H4, "W", 6))
+for d, r in (("N", "transport-belt"), ("E", "inserter"), ("W", "iron-gear-wheel")): hub4.put("assembling-machine-1", *side(H4, d, 3), recipe=r)
 for o in (H1, H2):          # the machines' cells are held for them
     for d in "NESW":
         x, y = side(o, d, 3)
@@ -50,13 +72,18 @@ for o in (H1, H2):          # the machines' cells are held for them
 frame.cover(); frame.write()
 for nm, o, d, r in (("cable", H1, "N", "copper-cable"), ("circuit", H1, "E", "electronic-circuit"), ("gear", H1, "S", "iron-gear-wheel"), ("kiln", H1, "W", "stone-furnace"),
                     ("labmake", H2, "N", "lab"), ("red", H2, "E", "automation-science-pack"), ("maker", H2, "S", "assembling-machine-1"), ("drills", H2, "W", "electric-mining-drill"),
-                    ("belts", H2, "N", "transport-belt"), ("hands", H2, "E", "inserter")): machine("m_" + nm, o, d, r)
+                    ): machine("m_" + nm, o, d, r)
 machine("m_lab", H2, "N", None, "lab")
 
 # ---- roboports: the kit's five
 ports = W.layer("ports1")
-ports.put("roboport", -2, 58); ports.put("roboport", 54, 18); ports.put("roboport", -40, 14); ports.cover(); ports.write()
+ports.put("roboport", 0, 58); ports.put("roboport", 54, 18); ports.put("roboport", -40, 14)
+for y in (22, 28, 36, 42, 48, 56): ports.put("medium-electric-pole", 3, y)
+for x in (-21, -13, -5, 11, 19): ports.put("medium-electric-pole", x, 28)
+for c in ((29, 14), (37, 14), (45, 14), (51, 15), (25, 27), (31, 27), (38, 32), (43, 39), (-21, 48), (-13, 48), (-5, 48), (-21, 56), (-21, 64)): ports.put("medium-electric-pole", *c)
+ports.cover(); ports.write()
 
+hub4.cover(); hub4.write()
 # ---- pits: burner drills over furnaces, on ground the mine takes last
 pits = W.layer("pits"); FUEL = []
 def pitpair(x, y):
@@ -65,10 +92,11 @@ def pitpair(x, y):
         pits.put("burner-mining-drill", fx - 1, y - 1, "S"); pits.put("stone-furnace", fx, y + 2)
         FUEL += [("burner-mining-drill", fx - 1, y - 1), ("stone-furnace", fx, y + 2)]
     pits.put("inserter", x + 1, y + 1, "W"); pits.put("storage-chest", x + 2, y + 1); pits.put("inserter", x + 3, y + 1, "E")
-for x, y in ((-36, 76), (-36, 82), (-28, 71), (-28, 77)): pitpair(x, y)
-pits.put("burner-mining-drill", 46, 46, "S"); pits.put("storage-chest", 47, 48); FUEL.append(("burner-mining-drill", 46, 46))
-pits.put("burner-mining-drill", 48, 50, "N"); FUEL.append(("burner-mining-drill", 48, 50))
+for x, y in ((-10, 67), (-10, 71), (-10, 75)): pitpair(x, y)
+pits.put("burner-mining-drill", 46, 40, "S"); pits.put("storage-chest", 47, 42); pits.put("burner-mining-drill", 49, 41, "W")
+FUEL += [("burner-mining-drill", 46, 40), ("burner-mining-drill", 49, 41)]
 pits.cover(); pits.write()
+c0 = W.layer("coal0"); c0.put("electric-mining-drill", 47, 44, "N"); c0.cover(); c0.write()
 
 # ---- mines: a belt with drills either side; a pole in the gap after every second drill reaches all four
 def richness(ore, x, y): return sum(ORE[ore].get((x + a, y + b), 0) for a in range(-2, 3) for b in range(-2, 3))
@@ -100,16 +128,17 @@ def array(l, x0, y, n, half, furnace="stone-furnace", belt="transport-belt", ins
         x = x0 + 2 * k
         if half == "n": l.put(ins, x, y + 1, "N"); l.put(furnace, x + 1, y + 3); l.put(ins, x, y + 4, "N")
         else: l.put(ins, x, y + 9, "S"); l.put(furnace, x + 1, y + 8); l.put(ins, x, y + 6, "S")
-    for k in range(3, 2 * n, 8): l.put(poles, x0 + k, y + 4 if half == "n" else y + 6)
+    for k in range(3, 2 * n, 8):
+        if (x0 + k, y + 4 if half == "n" else y + 6) in W.occ: continue
+        l.put(poles, x0 + k, y + 4 if half == "n" else y + 6)
     yy = y if half == "n" else y + 10
     l.path([(x0 - 1, yy), (x0 + 2 * n - 1, yy)], belt)
     if (x0, y + 5) not in W.occ: l.path([(x0, y + 5), (x0 + 2 * n, y + 5)], belt)
 X0, YI, YC, N = -24, 44, 24, 24
 # the pits' ground is taken last: mines may stand on it once they are gone
 for c, v in list(W.occ.items()):
-    if v[4] == "pits" and v[0] not in POLE and v[1] < 0: del W.occ[c]
-for p in [p for p, v in W.poles.items() if v[2] == "pits" and p[0] < 0]: W.occ.pop(p, None); W.poles.pop(p)
-for c in [(x, y) for x in range(-39, -30) for y in range(74, 87)]: W.soft.add(c)
+    if v[4] == "pits" and v[0] not in POLE and v[2] > 50: del W.occ[c]
+for p in [p for p, v in W.poles.items() if v[2] == "pits" and p[1] > 50]: W.occ.pop(p, None); W.poles.pop(p)
 
 fe1 = W.layer("iron1")
 array(fe1, X0, YI, N, "n")
@@ -125,7 +154,7 @@ co.path([(-25, 41), (-25, 43)])
 co.path([(-25, 38), (-25, 35)])                                  # to copper's southern in-belt
 co.path([(-25, 39), (-27, 39), (-27, 26), (-25, 26), (-25, 25)])   # and its northern one
 co.path([(-25, 40), (-29, 40), (-29, 52), (-25, 52), (-25, 53)])   # iron's southern one
-co.write()
+co.cover(); co.write()
 fe1.path([(25, 49), (28, 49), (28, 29), (36, 29)])
 fe1.put("fast-inserter", 32, 28, "S", **below("iron-plate", 400)); fe1.put("storage-chest", 32, 27)
 fe1.cover(); fe1.write()

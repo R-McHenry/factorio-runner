@@ -1,0 +1,83 @@
+# from the kit to the first iron and copper arrays. Three assemblers move from bench to bench.
+from start
+paste ../layouts/hubs.fkp @0,0 ghosts
+[ paste ../layouts/plantpoles.fkp @0,0 ghosts
+  heat: paste ../layouts/plant.fkp @0,0 ghosts
+  when built heat
+  at +5m
+  legs: paste ../layouts/ports1.fkp @0,0 ghosts
+  when built legs and made stone-furnace >= 12
+  pits: paste ../layouts/pits.fkp @0,0 ghosts
+  when built pits
+  carry coal 5 in @-11,66 --name burner-mining-drill
+  carry coal 3 in @-10,69 --name stone-furnace
+  carry coal 5 in @-6,66 --name burner-mining-drill
+  carry coal 3 in @-5,69 --name stone-furnace
+  carry coal 5 in @-11,70 --name burner-mining-drill
+  carry coal 3 in @-10,73 --name stone-furnace
+  carry coal 5 in @-6,70 --name burner-mining-drill
+  carry coal 3 in @-5,73 --name stone-furnace
+  carry coal 5 in @-11,74 --name burner-mining-drill
+  carry coal 3 in @-10,77 --name stone-furnace
+  carry coal 5 in @-6,74 --name burner-mining-drill
+  carry coal 3 in @-5,77 --name stone-furnace
+  carry coal 5 in @46,40 --name burner-mining-drill
+  carry coal 5 in @49,41 --name burner-mining-drill
+]
+[ paste ../layouts/m_cable.fkp @0,0 ghosts
+  paste ../layouts/m_circuit.fkp @0,0 ghosts
+  paste ../layouts/m_kiln.fkp @0,0 ghosts
+  when made stone-furnace >= 16
+  decon 22,1,24,3
+  paste ../layouts/m_gear.fkp @0,0 ghosts
+  when made electronic-circuit >= 14 and made iron-gear-wheel >= 11
+  decon 28,1,30,3
+  paste ../layouts/m_labmake.fkp @0,0 ghosts
+  when made lab >= 1
+  decon 25,-15,27,-13
+  paste ../layouts/m_lab.fkp @0,0 ghosts
+  paste ../layouts/m_red.fkp @0,0 ghosts
+  research automation electric-mining-drill
+  when research automation
+  decon 28,-12,30,-10
+  m1: paste ../layouts/m_maker.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 1
+  c1: paste ../layouts/m_circuit.fkp @0,0 ghosts
+  when built c1 and made assembling-machine-1 >= 2
+  c2: paste ../layouts/m_red.fkp @0,0 ghosts
+  when built c2 and research electric-mining-drill
+  research logistics steel-processing logistic-science-pack gun-turret military fast-inserter stone-wall
+  c3: paste ../layouts/m_drills.fkp @0,0 ghosts
+  when built c3
+  c4: paste ../layouts/m_kiln.fkp @0,0 ghosts
+  when built c4
+  h4: paste ../layouts/hub4.fkp @0,0 ghosts
+  e1: paste ../layouts/coal0.fkp @0,0 ghosts
+  when built e1
+  s1: paste ../layouts/stone1.fkp @0,0 ghosts
+  when built s1 and built h4
+  save opened
+  i1: paste ../layouts/iron1.fkp @0,0 ghosts
+  k1: paste ../layouts/coal1.fkp @0,0 ghosts
+  when built i1 and built k1
+  save ironed
+  u1: paste ../layouts/copper1.fkp @0,0 ghosts
+  when built u1
+  decon -11,8,1,20
+  save smelting
+]
+on r0 repeat 150s when time >= 9m do carry coal 6 in @-11,66 --name burner-mining-drill
+on r1 repeat 260s when time >= 10m do carry coal 6 in @-10,69 --name stone-furnace
+on r2 repeat 150s when time >= 9m do carry coal 6 in @-6,66 --name burner-mining-drill
+on r3 repeat 260s when time >= 10m do carry coal 6 in @-5,69 --name stone-furnace
+on r4 repeat 150s when time >= 9m do carry coal 6 in @-11,70 --name burner-mining-drill
+on r5 repeat 260s when time >= 10m do carry coal 6 in @-10,73 --name stone-furnace
+on r6 repeat 150s when time >= 9m do carry coal 6 in @-6,70 --name burner-mining-drill
+on r7 repeat 260s when time >= 10m do carry coal 6 in @-5,73 --name stone-furnace
+on r8 repeat 150s when time >= 9m do carry coal 6 in @-11,74 --name burner-mining-drill
+on r9 repeat 260s when time >= 10m do carry coal 6 in @-10,77 --name stone-furnace
+on r10 repeat 150s when time >= 9m do carry coal 6 in @-6,74 --name burner-mining-drill
+on r11 repeat 260s when time >= 10m do carry coal 6 in @-5,77 --name stone-furnace
+on r12 repeat 150s when time >= 9m do carry coal 6 in @46,40 --name burner-mining-drill
+on r13 repeat 150s when time >= 9m do carry coal 6 in @49,41 --name burner-mining-drill
+end 60m

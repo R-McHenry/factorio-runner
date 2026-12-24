@@ -1,12 +1,10 @@
 fkp 3 stone1
 inst b literal origin 0,0 rot 0
-w 0 copper b/4 b/6
+w 0 copper b/4 b/5
 w 0 copper b/5 b/6
-w 0 copper b/5 b/7
 e b/1 electric-mining-drill 64,-9 S
 e b/2 electric-mining-drill 64,-5
 e b/3 storage-chest 64,-7
 e b/4 medium-electric-pole 60,-5
-e b/5 medium-electric-pole 51,3
-e b/6 medium-electric-pole 57,-3
-e b/7 medium-electric-pole 44,8
+e b/5 medium-electric-pole 54,1
+e b/6 medium-electric-pole 46,5

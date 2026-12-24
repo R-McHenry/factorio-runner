@@ -1,0 +1,23 @@
+fkp 3 hub4
+inst b literal origin 0,0 rot 0
+w 0 copper b/14 b/15
+w 0 copper b/14 b/16
+w 0 copper b/15 b/16
+w 0 copper b/16 b/17
+e b/1 requester-chest 44,7 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":60},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":20},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":20}]}]}'
+e b/2 inserter 44,6 S filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="}]' use_filters=true
+e b/3 inserter 44,2 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"transport-belt"},"comparator":"<","constant":300}'
+e b/4 passive-provider-chest 44,1
+e b/5 inserter 45,7 W filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
+e b/6 inserter 49,7 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"inserter"},"comparator":"<","constant":60}'
+e b/7 passive-provider-chest 50,7
+e b/8 inserter 43,7 E filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
+e b/9 inserter 39,7 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-gear-wheel"},"comparator":"<","constant":60}'
+e b/10 active-provider-chest 38,7
+e b/11 assembling-machine-1 44,4 recipe=transport-belt
+e b/12 assembling-machine-1 47,7 recipe=inserter
+e b/13 assembling-machine-1 41,7 recipe=iron-gear-wheel
+e b/14 medium-electric-pole 46,5
+e b/15 medium-electric-pole 38,4
+e b/16 medium-electric-pole 45,6
+e b/17 medium-electric-pole 45,14
