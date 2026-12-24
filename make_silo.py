@@ -50,7 +50,7 @@ def silo(x=8, y=30):
     # the pad stands beside the blue packs' belt: one hand puts the white packs on its free lane, so they need no robot and no chest that asks
     PAD = Lay("pad"); PAD.put("cargo-landing-pad", -122, 41); PAD.ins(-118, 40, "S", kind="fast-inserter", use_filters=True, filters=[{"index": 1, "name": "space-science-pack", "quality": "normal", "comparator": "="}])
     PAD.save(pole=MED, stand=[p for p in poles_of("blue") if p[1] < -100 and p[2] > 36], off=cells_of("blue", "bus2") | {(x, y) for x in range(-112, -108) for y in range(43, 47)})
-    S = Lay("silo"); S.put("rocket-silo", 2, 30, recipe="rocket-part"); S.ask(12, 34, {"processing-unit": 20, "low-density-structure": 20, "rocket-fuel": 20}); S.ins(11, 34, "E", kind=FI)
+    S = Lay("silo"); S.put("rocket-silo", 2, 30, recipe="rocket-part", use_transitional_requests=True); S.ask(12, 34, {"processing-unit": 20, "low-density-structure": 20, "rocket-fuel": 20}); S.ins(11, 34, "E", kind=FI)
     return S, B
 if __name__ == "__main__":
     W = works(); F = lanes(); F.drop(*[c for c in F.at if c in W.at])

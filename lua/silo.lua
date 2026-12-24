@@ -1,0 +1,7 @@
+local s=game.surfaces.nauvis local names={} for k,v in pairs(defines.rocket_silo_status) do names[v]=k end
+for _,e in pairs(s.find_entities_filtered{type='rocket-silo'}) do rcon.print(e.position.x..','..e.position.y..' '..names[e.rocket_silo_status]..' parts '..e.rocket_parts..' fetch '..tostring(e.use_transitional_requests))
+ for i=1,12 do local v=e.get_inventory(i) if v and not v.is_empty() then rcon.print('inv '..i..' '..serpent.line(v.get_contents())) end end
+ if e.rocket and e.rocket.attached_cargo_pod then local v=e.rocket.attached_cargo_pod.get_inventory(defines.inventory.cargo_unit) rcon.print('pod '..serpent.line(v and v.get_contents())) end
+ for _,p in pairs(e.get_logistic_point() or {}) do for _,q in pairs(p.sections or {}) do local t={} for i=1,q.filters_count do local f=q.get_slot(i) if f.value then t[#t+1]=f.value.name..' '..tostring(f.min) end end rcon.print('asks '..table.concat(t,', ')) end end end
+for _,p in pairs(game.forces.player.platforms) do local q={} for _,l in pairs(p.hub and p.hub.get_logistic_sections().sections or {}) do for i=1,l.filters_count do local f=l.get_slot(i) if f.value then q[#q+1]=f.value.name..' '..tostring(f.min) end end end rcon.print(p.name..' asks '..table.concat(q,', ')) end
+local n=s.find_logistic_network_by_position({14,4},'player') for _,i in pairs{'space-platform-foundation','crusher','asteroid-collector','solar-panel','processing-unit','low-density-structure','rocket-fuel','steel-plate','concrete','electric-furnace','medium-electric-pole'} do rcon.print(i..' '..n.get_item_count(i)) end

@@ -1,5 +1,5 @@
 fkp 3 yard1
-inst m literal origin -34,90 rot 0 box 0,0,37,15
+inst m literal origin -34,90 rot 0 box 0,0,37,24
 e m/e1 medium-electric-pole -34,91
 e m/e2 medium-electric-pole -34,95
 e m/e3 assembling-machine-2 -32,93 recipe=flying-robot-frame
@@ -100,9 +100,38 @@ e m/e97 fast-inserter -8,104 S
 e m/e98 requester-chest -8,105 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"rail","quality":"normal","comparator":"=","count":60},{"index":2,"name":"electric-furnace","quality":"normal","comparator":"=","count":2},{"index":3,"name":"productivity-module","quality":"normal","comparator":"=","count":2}]}]}'
 e m/e99 medium-electric-pole -6,100
 e m/e100 medium-electric-pole -6,104
-e m/e101 roboport 2,96
-e m/e102 medium-electric-pole 0,92
+e m/e101 medium-electric-pole -34,109
+e m/e102 medium-electric-pole -34,113
+e m/e103 assembling-machine-2 -32,111 recipe=space-platform-foundation
+e m/e104 fast-inserter -32,109 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"space-platform-foundation"},"comparator":"<","constant":500}'
+e m/e105 passive-provider-chest -32,108
+e m/e106 fast-inserter -32,113 S
+e m/e107 requester-chest -32,114 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":100},{"index":2,"name":"copper-cable","quality":"normal","comparator":"=","count":100}]}]}'
+e m/e108 assembling-machine-2 -29,111 recipe=space-platform-foundation
+e m/e109 fast-inserter -29,109 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"space-platform-foundation"},"comparator":"<","constant":500}'
+e m/e110 passive-provider-chest -29,108
+e m/e111 fast-inserter -29,113 S
+e m/e112 requester-chest -29,114 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":100},{"index":2,"name":"copper-cable","quality":"normal","comparator":"=","count":100}]}]}'
+e m/e113 medium-electric-pole -27,109
+e m/e114 medium-electric-pole -27,113
+e m/e115 assembling-machine-2 -25,111 recipe=space-platform-foundation
+e m/e116 fast-inserter -25,109 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"space-platform-foundation"},"comparator":"<","constant":500}'
+e m/e117 passive-provider-chest -25,108
+e m/e118 fast-inserter -25,113 S
+e m/e119 requester-chest -25,114 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":100},{"index":2,"name":"copper-cable","quality":"normal","comparator":"=","count":100}]}]}'
+e m/e120 assembling-machine-2 -22,111 recipe=copper-cable
+e m/e121 fast-inserter -22,109 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-cable"},"comparator":"<","constant":800}'
+e m/e122 passive-provider-chest -22,108
+e m/e123 fast-inserter -22,113 S
+e m/e124 requester-chest -22,114 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":60}]}]}'
+e m/e125 medium-electric-pole -20,109
+e m/e126 medium-electric-pole -20,113
+e m/e127 roboport 2,96
+e m/e128 medium-electric-pole 0,92
 w 0 copper m/e1 m/e2
+w 0 copper m/e101 m/e102
+w 0 copper m/e113 m/e114
+w 0 copper m/e125 m/e126
 w 0 copper m/e13 m/e14
 w 0 copper m/e25 m/e26
 w 0 copper m/e37 m/e38
@@ -117,8 +146,11 @@ w 0 copper m/e2 m/e51
 w 0 copper m/e26 m/e75
 w 0 copper m/e38 m/e87
 w 0 copper m/e50 m/e99
-w 0 copper m/e49 m/e102
+w 0 copper m/e52 m/e101
+w 0 copper m/e64 m/e113
+w 0 copper m/e76 m/e125
+w 0 copper m/e49 m/e128
 w 0 copper m/e1 m/e13
-w 0 copper m/e13 m/e25
+w 0 copper m/e113 m/e125
 w 0 copper m/e25 m/e37
 w 0 copper m/e37 m/e49

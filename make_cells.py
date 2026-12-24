@@ -37,13 +37,15 @@ def battery():
     """batteries off the acid pipe's second joint, fed and emptied by robots; and iron for the acid by a chest that asks"""
     L = Lay("battery"); L.put("pipe-to-ground", -15, 36, "S"); L.pipe((-15, 37), (-14, 37)); L.pipe((-14, 36), (-14, 36))
     L.put("chemical-plant", -14, 33, "S", recipe="battery"); L.ins(-11, 34, "E", kind="fast-inserter"); L.ask(-10, 34, {"iron-plate": 40, "copper-plate": 40})
-    L.ins(-11, 33, "W", **limit("battery", 200)); L.put("passive-provider-chest", -10, 33); L.ask(-16, 59, {"iron-plate": 50})
+    L.ins(-11, 33, "W", **limit("battery", 200)); L.put("passive-provider-chest", -10, 33); L.ask(-16, 59, {"iron-plate": 50}); L.ask(-9, 57, {"engine-unit": 20, "electronic-circuit": 40})
     off = cells_of("works", "bus3", "chem_all", "chem2", "bench", "port6") ; print("clash", off & set(L.at)); L.save(pole="medium-electric-pole", stand=[p for p in poles_of("chem_all") if p[1] == -8 and p[2] == 36], off=off)
 if __name__ == "__main__":
     L = Lay("yard1")
     row1 = [("flying-robot-frame", 40, None, 3), ("logistic-robot", 40, None, 4), ("construction-robot", 30, None, 4), ("electric-furnace", 20, None, 2), ("productivity-module", 30, None, 3), ("rail", 200, None, 20), ("iron-stick", 200, None, 20), ("stone-wall", 100, None, 10)]
     row2 = [("piercing-rounds-magazine", 400, None, 6), ("grenade", 100, None, 6), ("military-science-pack", 200, None, 3), ("military-science-pack", 200, None, 3), ("utility-science-pack", 200, None, 2), ("utility-science-pack", 200, None, 2), ("production-science-pack", 200, None, 2), ("production-science-pack", 200, None, 2)]
-    e1 = cells(L, -34, 90, row1); e2 = cells(L, -34, 99, row2); L.put("roboport", 0, 94); L.put("medium-electric-pole", 0, 92)
+    e1 = cells(L, -34, 90, row1); e2 = cells(L, -34, 99, row2); 
+    row3 = [("space-platform-foundation", 500, None, 5)] * 3 + [("copper-cable", 800, None, 60)]
+    cells(L, -34, 108, row3); L.put("roboport", 0, 94); L.put("medium-electric-pole", 0, 92)
     L.wire_poles(); dark(L); L.save(); show(L)
     from collections import Counter
     lab_side(); battery()

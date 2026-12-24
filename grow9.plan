@@ -24,6 +24,7 @@ on keep repeat 20s when alert no-research do research space-platform space-scien
   carry steel-plate 20 in @14,54 --name iron-chest
   carry processing-unit 20 in @20,52 --name iron-chest
   when made space-platform-starter-pack >= 1
+  paste out/silo.fkp @0,0 ghosts          # with the silo's own fetching switched on
   when used space-platform-starter-pack >= 1
   save pack
   at +2m
