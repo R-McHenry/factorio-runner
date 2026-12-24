@@ -34,8 +34,10 @@ works.put("w", "requester-chest", -44, -97, attrs=asks_attr({"holmium-ore": 40, 
 for x in (-31, -29, -26, -24):
     for y in range(-102, -91, 2): core.put("c", "accumulator", x, y)
 for x, y in ((-69, -112), (-48, -119), (-69, -100), (-32, -105), (-29, -86), (-50, -106)): core.put("c", "lightning-rod", x, y)
-core.put("c", "roboport", -51, -98); core.put("c", "roboport", -51, -93); core.put("c", "storage-chest", -48, -90); core.put("c", "storage-chest", -48, -89)
-CARGO = {}
+core.put("c", "roboport", -51, -98); core.put("c", "roboport", -53, -90); core.put("c", "inserter", -56, -90, "W", "use_filters=true filters=" + js([{"index": 1, "name": "logistic-robot", "quality": "normal", "comparator": "="}, {"index": 2, "name": "construction-robot", "quality": "normal", "comparator": "="}])); core.put("c", "storage-chest", -48, -90); core.put("c", "storage-chest", -48, -89)
+PAD = Draw("gp_"); PAD.put("p", "cargo-landing-pad", -60, -88, attrs=asks_attr({"roboport": 1, "logistic-robot": 15, "construction-robot": 10, "concrete": 60, "steel-plate": 60, "iron-gear-wheel": 150, "processing-unit": 36, "substation": 7, "inserter": 32,
+    "passive-provider-chest": 22, "big-mining-drill": 3, "requester-chest": 6, "storage-chest": 2, "transport-belt": 42, "chemical-plant": 2, "assembling-machine-2": 4, "boiler": 1, "steam-engine": 2, "pipe": 25, "pipe-to-ground": 8, "solar-panel": 4, "rocket-fuel": 10,
+    "lightning-rod": 6, "accumulator": 24, "ice": 80}))
 hub(works, "w", -42, -81, {"steel-plate": 40, "iron-gear-wheel": 80, "processing-unit": 12, "concrete": 40}); arm(works, "w", -42, -81, "E", "recycler", 6, machine="assembling-machine-2")
 for x in range(-66, -52, 4): core.put("s", "solar-panel", x, -83 + 0)
 if __name__ == "__main__":
@@ -45,7 +47,7 @@ if __name__ == "__main__":
     if c := cells(allh) & isle.HARD: print("IN THE SEA", sorted(c)[:9])
     pipes = routed("isle2.fk", "gz_", allh, window=(-48, -106, -28, -85), reserve=False)
     if c := cells(allh) & cells(pipes): print("CLASH pipes", sorted(c)[:9])
-    padbox = {(x, y) for x in range(-64, -56) for y in range(-92, -84)}
+    save(PAD.layout(), "isle2_pad"); padbox = cells(PAD.layout())
     if c := padbox & (cells(allh) | cells(pipes) | isle.HARD): print("CLASH pad", sorted(c)[:9])
     w = merge(allh, pipes); c = place_poles(w, pole="substation", standing=[], keep_off=frozenset(isle.HARD | padbox))
     for f in c.findings: print("   ", "warn" if f.warning else "POLE", f.code, f.where, f.msg[:200])

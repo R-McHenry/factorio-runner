@@ -1,0 +1,13 @@
+# BENCH: does the camp fit our Fulgora
+from start
+[ game --file lua/bench_isle.lua -84 -140 -20 -66
+  at +2s
+  paste out/isle2_pad.fkp @0,0 ghosts force on fulgora
+  paste out/isle2_poles.fkp @0,0 ghosts force on fulgora
+  paste out/isle2_core.fkp @0,0 ghosts force on fulgora
+  paste out/isle2_ring.fkp @0,0 ghosts force on fulgora
+  paste out/isle2_works.fkp @0,0 ghosts force on fulgora
+  at +10s
+  stop
+]
+end 1h

@@ -62,9 +62,10 @@ e +w/h_c_31 lightning-rod -32,-105
 e +w/h_c_32 lightning-rod -29,-86
 e +w/h_c_33 lightning-rod -50,-106
 e +w/h_c_34 roboport -51,-98
-e +w/h_c_35 roboport -51,-93
-e +w/h_c_36 storage-chest -48,-90
-e +w/h_c_37 storage-chest -48,-89
+e +w/h_c_35 roboport -53,-90
+e +w/h_c_36 inserter -56,-90 W filters='[{"index":1,"name":"logistic-robot","quality":"normal","comparator":"="},{"index":2,"name":"construction-robot","quality":"normal","comparator":"="}]' use_filters=true
+e +w/h_c_37 storage-chest -48,-90
+e +w/h_c_38 storage-chest -48,-89
 e +w/h_s_0 solar-panel -66,-83
 e +w/h_s_1 solar-panel -62,-83
 e +w/h_s_2 solar-panel -58,-83
