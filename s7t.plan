@@ -397,9 +397,10 @@ research advanced-oil-processing battery lubricant electric-engine low-density-s
   request @50,105 requester-chest copper-plate=30 iron-gear-wheel=30 electronic-circuit=20 plastic-bar=20 copper-cable=40
   decon 64,101,64,101
 ]
-on stee repeat 3m when have steel-plate < 200 do request @67,115 requester-chest iron-plate=100 spoilage=100
-on stno repeat 3m when have steel-plate >= 300 do request @67,115 requester-chest copper-ore=100 spoilage=100
-request @67,82 requester-chest iron-ore=100 spoilage=100
+on stee repeat 3m when have steel-plate < 200 do request @67,115 requester-chest iron-plate=100 rocket-fuel=10
+on stno repeat 3m when have steel-plate >= 300 do request @67,115 requester-chest copper-ore=100 rocket-fuel=10
+request @67,82 requester-chest spoilage=20 rocket-fuel=10
+paste out/rfs.fkp @0,0 ghosts
 [ # the breeder's chamber turns to plastic and sulfur
   decon 14,70,14,70
   decon 17,75,17,75

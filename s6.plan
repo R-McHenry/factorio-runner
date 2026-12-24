@@ -238,7 +238,7 @@ on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,1
   when have steel-plate >= 60
   request @67,115 requester-chest copper-ore=100 rocket-fuel=10
 ]
-request @67,115 requester-chest iron-plate=100 spoilage=100
+request @67,115 requester-chest iron-plate=100 rocket-fuel=10
 [ # oil: one well, to open its processing
   when research oil-gathering
   request @50,95 requester-chest iron-plate=100 copper-plate=60 steel-plate=5 iron-gear-wheel=10 electronic-circuit=5 pipe=10

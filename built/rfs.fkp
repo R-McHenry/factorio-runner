@@ -1,0 +1,4 @@
+fkp 3 rfs
+e rfs0 inserter 32,69 W use_filters=true filters='[{"index":1,"name":"rocket-fuel","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e rfs1 inserter 32,70 W use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e rfs2 iron-chest 33,70

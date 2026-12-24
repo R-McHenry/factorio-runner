@@ -159,12 +159,13 @@ l = Lay("mine")      # six drills on the stone north of the base, a belt south; 
 for y in (-3, 0, 3): l.put(ED, 43, y, "E"); l.put(ED, 47, y, "W")
 l.belt((45, -4), (45, 60)); l.put(FI, 46, 60, "W", **when("stone", "<", 1500)); l.put(SC, 47, 60, **ask(stone=1))
 for y in range(6, 60, 8): l.put("medium-electric-pole", 44, y)
-for q in ((45, -5), (49, 2), (41, -1), (49, -2), (41, 5)): l.put("medium-electric-pole", *q)
+for q in ((46, 68), (45, -5), (49, 2), (41, -1), (49, -2), (41, 5)): l.put("medium-electric-pole", *q)
 l.put("roboport", 57, 58); l.poles(); l.save()
 l = Lay("chem1")      # one chamber beside the yumako pulper, turn about bioplastic and biosulfur (the plan changes its recipe by what is short)
 l.put("medium-electric-pole", 16, 71); l.put("medium-electric-pole", 16, 67); l.put("medium-electric-pole", 12, 70)
 l.put(BC, 14, 69, recipe="bioplastic"); l.put(FI, 16, 69, "E", **filt("yumako-mash"), **when("plastic-bar", "<", 600)); l.put(IN, 14, 71, "S", **filt("bioflux", "nutrients"), **when("bioflux", ">", 20)); l.put(IN, 15, 71, "S", **filt("spoilage"), **when("sulfur", "<", 300))
 l.put(IN, 12, 69, "E", **filt("plastic-bar", "sulfur", "spoilage")); l.put(SC, 11, 69, **ask(plastic_bar=1)); l.poles(); l.split("bp", BC, 14, 69); l.save()
+l = Lay("rfs"); l.put(IN, 32, 69, "W", over=True, **filt("rocket-fuel"), **when("rocket-fuel", "<", 200)); l.put(IN, 32, 70, "W", **filt("spoilage")); l.put(IC, 33, 70); l.save()      # rocket fuel to 200, and the rot out whatever the stock
 l = Lay("f12")      # the first two benches turned to engines, pipe and blue packs: their hands look at other goods now
 for x, y, s, n, k in ((63, 97, "N", "engine-unit", 60), (58, 92, "E", "engine-unit", 60), (78, 121, "N", "chemical-science-pack", 100), (77, 122, "W", "chemical-science-pack", 100), (73, 116, "E", "pipe", 100), (72, 117, "S", "landfill", 20), (47, 103, "S", "advanced-circuit", 200), (48, 102, "E", "advanced-circuit", 200), (57, 103, "S", "copper-cable", 400)): l.put(IN, x, y, s, over=True, **when(n, "<", k))
 l.save()
