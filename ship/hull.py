@@ -78,7 +78,7 @@ class Hull:
             n = (c[0] + STEP[d][0], c[1] + STEP[d][1])
             if n in s.net and BACK[d] in s.open[n] and s.net[n] != fluid: return False
         return True
-    def join(s, fluid, *ends, box=(-25, -10, 24, 60), new=3.0, avoid=()):
+    def join(s, fluid, *ends, box=(-25, -10, 27, 60), new=3.0, avoid=()):
         """ties machine ends (lists from ports(), or a plain cell) into one net of the fluid, nearest way first; dives where it must"""
         def cost(c): return 1 if c in s.tiles else new
         def free(c): return c not in s.cell and c not in s.hole and c not in avoid and box[0] <= c[0] <= box[2] and box[1] <= c[1] <= box[3]
@@ -162,6 +162,24 @@ class Hull:
                     if (x + dx, y + dy) in todo: todo.discard((x + dx, y + dy)); q.append((x + dx, y + dy)); k += 1
             out.append(k)
         return sorted(out, reverse=True)
+    def bridge(s):
+        """floor from every loose island to the nearest other floor"""
+        while True:
+            todo = set(s.tiles); parts = []
+            while todo:
+                q = [todo.pop()]; part = set(q)
+                while q:
+                    x, y = q.pop()
+                    for dx, dy in STEP.values():
+                        if (x + dx, y + dy) in todo: todo.discard((x + dx, y + dy)); q.append((x + dx, y + dy)); part.add((x + dx, y + dy))
+                parts.append(part)
+            if len(parts) < 2: return
+            a = min(parts, key=len); b = s.tiles - a; p, q = min(((p, q) for p in a for q in b), key=lambda z: abs(z[0][0] - z[1][0]) + abs(z[0][1] - z[1][1])); x, y = p
+            while (x, y) != q:
+                if x != q[0]: x += (q[0] > x) - (q[0] < x)
+                else: y += (q[1] > y) - (q[1] < y)
+                if (x, y) in s.hole: raise SystemExit("bridge over a hole")
+                s.tiles.add((x, y))
     def blueprint(s, tiles=True, label=None):
         for i, e in enumerate(s.ents): e["entity_number"] = i + 1
         b = dict(item="blueprint", label=label or s.name, icons=[dict(signal=dict(name="thruster"), index=1)], entities=s.ents, version=562954250223620)

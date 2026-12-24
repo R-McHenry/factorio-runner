@@ -37,7 +37,7 @@ def fly(bench, string, at, limit, step, count, stat=0, hurt=os.environ.get('HURT
     log = open(f"/tmp/run.{bench}", "w", buffering=1)                                  # lines as they come; the caller prints them again at the end
     class Out(list):
         def append(s, x): list.append(s, x); log.write(x + "\n")
-    out = Out(); out.append(f"== {bench} from {at} limit {limit}: " + launch(bench, string, STOCK, know, 0)); out.append(lua(bench, START % (json.dumps(SPARE), limit, "24,28", "5e6" if os.environ.get("TOP") else "0"), "st"))
+    out = Out(); out.append(f"== {bench} from {at} limit {limit}: " + launch(bench, string, STOCK, know, 0)); out.append(lua(bench, START % (json.dumps(SPARE), limit, "27,-14", "5e6" if os.environ.get("TOP") else "0"), "st"))
     for i in range(6): topup(bench, STOCK); go(bench, "10s")                  # loading in orbit: belts, guns and tanks fill before it leaves
     topup(bench, STOCK); depart(bench, at); old = look(bench)[0]; pw = float((lua(bench, MW, "mw").split() or [0])[0])
     for i in range(count):
