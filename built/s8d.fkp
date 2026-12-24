@@ -1,0 +1,6 @@
+fkp 3 s8d
+e s8d0 inserter 50,84 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e s8d1 iron-chest 49,84
+e s8d2 inserter 18,87 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e s8d3 iron-chest 17,87
+e s8d4 inserter 32,69 W use_filters=true filters='[{"index":1,"name":"rocket-fuel","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":450,"first_signal":{"name":"rocket-fuel","type":"item"}}'

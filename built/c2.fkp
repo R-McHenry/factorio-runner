@@ -1,0 +1,18 @@
+fkp 3 c2
+e c20 requester-chest 33,101 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":100},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":200}]}]}'
+e c21 fast-inserter 32,101 E use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="}]'
+e c22 fast-inserter 34,101 W use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="}]'
+e c23 assembling-machine-1 30,101 recipe=copper-cable
+e c24 assembling-machine-1 36,101 recipe=copper-cable
+e c25 fast-inserter 35,103
+e c26 fast-inserter 31,99 S
+e c27 long-handed-inserter 33,103 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
+e c28 long-handed-inserter 33,99 S use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
+e c29 assembling-machine-1 34,105 recipe=electronic-circuit
+e c210 assembling-machine-1 32,97 recipe=electronic-circuit
+e c211 inserter 36,105 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e c212 storage-chest 37,105 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":1}]}]}'
+e c213 inserter 30,97 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e c214 storage-chest 29,97 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":1}]}]}'
+e c215 medium-electric-pole 37,104
+e c216 medium-electric-pole 32,100

@@ -1,0 +1,6 @@
+fkp 3 s8b
+e s8b0 fast-inserter 2,76 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":800,"first_signal":{"name":"spoilage","type":"item"}}'
+e s8b1 fast-inserter 48,79 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e s8b2 fast-inserter 48,89 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e s8b3 inserter 49,88 S use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]'
+e s8b4 passive-provider-chest 49,87

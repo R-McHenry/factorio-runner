@@ -1,0 +1,7 @@
+fkp 3 ytap
+e ytap0 inserter 42,112 W use_filters=true filters='[{"index":1,"name":"yumako","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"yumako","type":"item"}}'
+e ytap1 transport-belt 43,112 E
+e ytap2 transport-belt 44,112 E
+e ytap3 transport-belt 45,112 E
+e ytap4 inserter 46,112 W
+e ytap5 medium-electric-pole 43,109
