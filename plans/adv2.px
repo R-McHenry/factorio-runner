@@ -1,0 +1,18 @@
+# adv stood still: port d hung on poles that only port d could construct. Saved by hand as advx at 6h15 (fk sim stop; fk sim save advx)
+from advx
+[ hook oil2
+  put dp dpoles
+  put pd port_d
+  when built pd
+  hook oil2
+  put ep epoles
+  put pe port_e
+  when built pe
+  hook oil2
+  save oiled
+  when made utility-science-pack >= 30 and made production-science-pack >= 20
+  save adv
+  stop
+]
+on keep repeat 1m when alert no-research do research productivity-module-3 speed-module-3 rocket-silo logistic-system mining-productivity-1 mining-productivity-2 stronger-explosives-1 research-speed-1 research-speed-2 research-speed-3 research-speed-4 worker-robots-speed-1 worker-robots-speed-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2 laser radar
+end 1200m

@@ -4,6 +4,8 @@ H = os.path.dirname(os.path.abspath(__file__))
 for n in sys.argv[1:]:
     out = []
     for l in open(f"{H}/plans/{n}.px"):
+        m = re.match(r"(\s*\[?\s*)hook (\S+)\s*$", l)      # a layer's wires once more, when what it hangs on came after it
+        if m: out.append(f"{m[1]}game --file ../lua/hook.lua {open(f'{H}/layouts/{m[2]}.hook').read().strip()}"); continue
         if l.strip().startswith("include "): out += open(f"{H}/plans/{l.split()[1]}").read().rstrip().split("\n"); continue
         m = re.match(r"(\s*\[?\s*)put (\S+)(?: (\S+))?\s*$", l)
         if not m: out.append(l.rstrip("\n")); continue

@@ -1,0 +1,10 @@
+  carry firearm-magazine 20 in @-412,236 --name gun-turret
+  carry firearm-magazine 20 in @-408,236 --name gun-turret
+  carry firearm-magazine 20 in @-396,240 --name gun-turret
+  carry firearm-magazine 20 in @-392,240 --name gun-turret
+  carry firearm-magazine 20 in @-416,214 --name gun-turret
+  carry firearm-magazine 20 in @-412,214 --name gun-turret
+  carry firearm-magazine 20 in @-416,200 --name gun-turret
+  carry firearm-magazine 20 in @-412,200 --name gun-turret
+  carry firearm-magazine 20 in @-380,232 --name gun-turret
+  carry firearm-magazine 20 in @-376,232 --name gun-turret

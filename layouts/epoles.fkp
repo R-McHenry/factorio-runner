@@ -1,0 +1,13 @@
+fkp 3 epoles
+inst b literal origin 0,0 rot 0
+w 0 copper b/1 b/2
+w 0 copper b/2 b/3
+w 0 copper b/3 b/4
+w 0 copper b/4 b/5
+w 0 copper b/5 b/6
+e b/1 medium-electric-pole 264,61
+e b/2 medium-electric-pole 264,69
+e b/3 medium-electric-pole 264,77
+e b/4 medium-electric-pole 264,86
+e b/5 medium-electric-pole 264,95
+e b/6 medium-electric-pole 264,103
