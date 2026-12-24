@@ -1,0 +1,6 @@
+-- floor ghosts over every underground run (pipe or belt) of a platform: with open space above, the two ends do not join
+local s=game.surfaces[ARGS.words[1]] local n,o=0,{} local V={[0]={0,-1},[4]={1,0},[8]={0,1},[12]={-1,0}}
+for _,e in pairs(s.find_entities_filtered{name={"pipe-to-ground","underground-belt"}}) do local d=e.direction if e.type=="pipe-to-ground" then d=(d+8)%16 elseif e.belt_to_ground_type=="output" then d=(d+8)%16 end local v=V[d] local R=e.type=="pipe-to-ground" and 10 or 5
+ for k=1,R do local p={e.position.x+v[1]*k,e.position.y+v[2]*k} local q=s.find_entities_filtered{name=e.name,position=p,radius=.3}[1]
+  if q and q.direction==(e.type=="pipe-to-ground" and (e.direction+8)%16 or e.direction) then for j=1,k-1 do local c={math.floor(e.position.x+v[1]*j),math.floor(e.position.y+v[2]*j)} if s.get_tile(c[1],c[2]).name=="empty-space" and not s.find_entities_filtered{type="tile-ghost",position={c[1]+.5,c[2]+.5},radius=.3}[1] then s.create_entity{name="tile-ghost",inner_name="space-platform-foundation",position={c[1]+.5,c[2]+.5},force="player"} n=n+1 o[#o+1]=c[1]..","..c[2] end end break end end end
+rcon.print(n.." cells: "..table.concat(o," ").." hub has "..s.platform.hub.get_item_count("space-platform-foundation"))
