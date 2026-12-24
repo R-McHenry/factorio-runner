@@ -1,0 +1,2 @@
+-- what lies on the deck of platform NAME is marked, and the hub takes it in once it has room
+for _,p in pairs(game.forces.player.platforms) do if p.name==ARGS.kv.name then local n=0 for _,e in pairs(p.surface.find_entities_filtered{type='item-entity'}) do if e.stack.name==(ARGS.kv.item or e.stack.name) then e.order_deconstruction('player') n=n+1 rcon.print(e.valid and (e.stack.name..' at '..e.position.x..','..e.position.y) or 'taken') end end rcon.print(n..' marked') end end

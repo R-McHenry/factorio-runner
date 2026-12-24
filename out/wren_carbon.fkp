@@ -1,0 +1,5 @@
+fkp 3 wren_carbon
+e k1 crusher 1,-7 recipe=carbonic-asteroid-crushing
+e k2 asteroid-collector 1,-11 chunk-filter='["carbonic-asteroid-chunk"]'
+e k3 inserter 0,-9 circuit_condition='{"first_signal":{"name":"carbon"},"comparator":"<","constant":700}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e k4 inserter 1,-5 S circuit_condition='{"first_signal":{"name":"carbon"},"comparator":"<","constant":700}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true

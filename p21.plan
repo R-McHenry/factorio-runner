@@ -5,9 +5,13 @@ on helm2 repeat 5m when time < 400h do game --file lua/helm.lua name=robin -2,-9
 on way repeat 1m when time < 400h do game --file lua/where.lua
 game --file lua/ask.lua hub=robin pumpjack=1:1 assembling-machine-2=6:6 electric-mining-drill=2:2 offshore-pump=1:1 steel-chest=1:1 lab=5:5 efficiency-module=24:24 steel-plate=200:200 electronic-circuit=150:150 refined-concrete=80:80 lubricant-barrel=2:2 low-density-structure=60:60 rocket-fuel=60:60 pipe=40:40 logistic-robot=40:40 requester-chest=6:6 passive-provider-chest=8:8 automation-science-pack=400:400 logistic-science-pack=400:400 chemical-science-pack=400:400 inserter=20:20
 on robins repeat 1m when time < 400h do game --file lua/shuttle.lua name=robin a=nauvis b=fulgora full=2700 low=1200 unless=pipe
-request @22,45 cargo-landing-pad space-science-pack=4000 on nauvis          # room in the holds for rounds
+request @22,45 cargo-landing-pad space-science-pack=4000 steel-plate=200 iron-ore=200 transport-belt=60 low-density-structure=50 rocket-fuel=10 gun-turret=2 fast-inserter=4 space-platform-foundation=200 asteroid-collector=2 long-handed-inserter=2 on nauvis          # room in the holds for rounds
 paste out/n4_bricks.fkp @0,0 ghosts force on nauvis                 # concrete eats bricks faster than one furnace makes them
 n2b: paste out/n2b_silo.fkp @0,0 ghosts force on nauvis
+[ when built n2b
+  at +1m
+  decon -5,33,-3,37 on nauvis                      # the silo maker holds the last hundred processors
+]
 on trash repeat 2m when time < 400h do game --file spider.lua trash unrequested=yes
 on near repeat 2m when built n2b do game --file spider.lua go 10,23
 on board repeat 1m when built n2b do game --file spider.lua board x=10 y=15 surface=nauvis ship=wren

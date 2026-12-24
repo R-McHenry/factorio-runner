@@ -44,6 +44,10 @@ if __name__ == "__main__":
     print("guns:", [e[1:4] for e in L.ents]); L.wires = []; G2 = {k for k, *_ in L.ents}; gone = {k: v for k, v in lib.POLES.items() if k not in G2}; [lib.POLES.pop(k) for k in gone]; L.name = "wren_guns"; L.write(); lib.POLES.update(gone); L.name = "wren"; L.ents = whole_ents
     # in the quiet orbit of Nauvis she presses for a whole round trip
     lib.POLES.clear(); R = Lay("wren_rounds"); R.ins(-4, -5, "S", kind="fast-inserter", only="iron-plate", **when(M, 3200)); R.write()
+    # and ice instead of carbon, once carbon enough is aboard: ice is water, water is fuel
+    for nm, chunk, rec, sig, n in (("wren_ice", "oxide-asteroid-chunk", "oxide-asteroid-crushing", "ice", 300), ("wren_carbon", C, "carbonic-asteroid-crushing", "carbon", 700)):
+        lib.POLES.clear(); I = Lay(nm); I.add("crusher", 1, -7, recipe=rec); I.add("asteroid-collector", 1, -11, **{"chunk-filter": json.dumps([chunk])})
+        I.ins(0, -9, "N", only=chunk, **when(sig, n)); I.ins(1, -5, "S", only=chunk, **when(sig, n)); I.write()
     lib.POLES.clear(); lib.POLES.update(keep); json.dump(keep, open(lib.REG, "w"))
     pack = {(x, y) for x in range(-5, 5) for y in range(-5, 5)}; whole = set(L.used) | pack
     out, st = set(), [(-20, -20)]

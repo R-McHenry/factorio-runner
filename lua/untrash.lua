@@ -1,0 +1,2 @@
+-- the spidertron takes back what lies in its trash, as a hand would: nothing is made
+for _,s in pairs(game.surfaces) do for _,e in pairs(s.find_entities_filtered{name='spidertron'}) do local t,k=e.get_inventory(defines.inventory.spider_trash),e.get_inventory(defines.inventory.spider_trunk) for _,c in pairs(t.get_contents()) do local n=k.insert{name=c.name,count=c.count} if n>0 then t.remove{name=c.name,count=n} end rcon.print(c.name..' '..n) end end end
