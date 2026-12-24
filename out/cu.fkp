@@ -1,0 +1,118 @@
+fkp 3 flat
+cover w
+e +w/b__cuo_b0 transport-belt -1,-40 E host=coal
+e +w/b__cuo_b1 transport-belt 0,-40 E host=coal
+e +w/b__cuo_b2 transport-belt 1,-40 E host=coal
+e +w/b__cuo_b3 transport-belt 2,-40 E host=coal
+e +w/b__cuo_b4 transport-belt 3,-40 E host=coal
+e +w/b__cuo_b5 transport-belt 4,-40 S host=coal
+e +w/b_cu_0_c_3 transport-belt 5,-39 E
+e +w/b_cu_0_c_4 transport-belt 6,-39 E
+e +w/b_cu_0_c_5 transport-belt 5,-34 E
+e +w/b_cu_0_c_6 transport-belt 6,-34 E
+e +w/b_cu_0_c_feed inserter 5,-38
+e +w/b_cu_0_c_take inserter 5,-35
+e +w/b_cu_0_m_m_m stone-furnace 6,-36 recipe=copper-plate fuel=coal
+e +w/b_cu_1_c_3 transport-belt 7,-39 E
+e +w/b_cu_1_c_4 transport-belt 8,-39 E
+e +w/b_cu_1_c_5 transport-belt 7,-34 E
+e +w/b_cu_1_c_6 transport-belt 8,-34 E
+e +w/b_cu_1_c_feed inserter 7,-38
+e +w/b_cu_1_c_take inserter 7,-35
+e +w/b_cu_1_m_m_m stone-furnace 8,-36 recipe=copper-plate fuel=coal
+e +w/b_cu_2_c_3 transport-belt 9,-39 E
+e +w/b_cu_2_c_4 transport-belt 10,-39 E
+e +w/b_cu_2_c_5 transport-belt 9,-34 E
+e +w/b_cu_2_c_6 transport-belt 10,-34 E
+e +w/b_cu_2_c_feed inserter 9,-38
+e +w/b_cu_2_c_take inserter 9,-35
+e +w/b_cu_2_m_m_m stone-furnace 10,-36 recipe=copper-plate fuel=coal
+e +w/b_cu_3_c_3 transport-belt 11,-39 E
+e +w/b_cu_3_c_4 transport-belt 12,-39 E
+e +w/b_cu_3_c_5 transport-belt 11,-34 E
+e +w/b_cu_3_c_6 transport-belt 12,-34 E
+e +w/b_cu_3_c_feed inserter 11,-38
+e +w/b_cu_3_c_take inserter 11,-35
+e +w/b_cu_3_m_m_m stone-furnace 12,-36 recipe=copper-plate fuel=coal
+e +w/b_cu_4_c_3 transport-belt 13,-39 E
+e +w/b_cu_4_c_4 transport-belt 14,-39 E
+e +w/b_cu_4_c_5 transport-belt 13,-34 E
+e +w/b_cu_4_c_6 transport-belt 14,-34 E
+e +w/b_cu_4_c_feed inserter 13,-38
+e +w/b_cu_4_c_take inserter 13,-35
+e +w/b_cu_4_m_m_m stone-furnace 14,-36 recipe=copper-plate fuel=coal
+e +w/b_cu_5_c_3 transport-belt 15,-39 E
+e +w/b_cu_5_c_4 transport-belt 16,-39 E
+e +w/b_cu_5_c_5 transport-belt 15,-34 E
+e +w/b_cu_5_c_6 transport-belt 16,-34 E
+e +w/b_cu_5_c_feed inserter 15,-38
+e +w/b_cu_5_c_take inserter 15,-35
+e +w/b_cu_5_m_m_m stone-furnace 16,-36 recipe=copper-plate fuel=coal
+e +w/b_cu_6_c_3 transport-belt 17,-39 E
+e +w/b_cu_6_c_4 transport-belt 18,-39 E
+e +w/b_cu_6_c_5 transport-belt 17,-34 E
+e +w/b_cu_6_c_6 transport-belt 18,-34 E
+e +w/b_cu_6_c_feed inserter 17,-38
+e +w/b_cu_6_c_take inserter 17,-35
+e +w/b_cu_6_m_m_m stone-furnace 18,-36 recipe=copper-plate fuel=coal
+e +w/b_cu_7_c_3 transport-belt 19,-39 E
+e +w/b_cu_7_c_4 transport-belt 20,-39 E
+e +w/b_cu_7_c_5 transport-belt 19,-34 E
+e +w/b_cu_7_c_6 transport-belt 20,-34 E
+e +w/b_cu_7_c_feed inserter 19,-38
+e +w/b_cu_7_c_take inserter 19,-35
+e +w/b_cu_7_m_m_m stone-furnace 20,-36 recipe=copper-plate fuel=coal
+e +w/b_cu_8_c_3 transport-belt 21,-39 E
+e +w/b_cu_8_c_4 transport-belt 22,-39 E
+e +w/b_cu_8_c_5 transport-belt 21,-34 E
+e +w/b_cu_8_c_6 transport-belt 22,-34 E
+e +w/b_cu_8_c_feed inserter 21,-38
+e +w/b_cu_8_c_take inserter 21,-35
+e +w/b_cu_8_m_m_m stone-furnace 22,-36 recipe=copper-plate fuel=coal
+e +w/b_cu_9_c_3 transport-belt 23,-39 E
+e +w/b_cu_9_c_4 transport-belt 24,-39 E
+e +w/b_cu_9_c_5 transport-belt 23,-34 E
+e +w/b_cu_9_c_6 transport-belt 24,-34 E
+e +w/b_cu_9_c_feed inserter 23,-38
+e +w/b_cu_9_c_take inserter 23,-35
+e +w/b_cu_9_m_m_m stone-furnace 24,-36 recipe=copper-plate fuel=coal
+e +w/b_cu_10_c_3 transport-belt 25,-39 E
+e +w/b_cu_10_c_4 transport-belt 26,-39 E
+e +w/b_cu_10_c_5 transport-belt 25,-34 E
+e +w/b_cu_10_c_6 transport-belt 26,-34 E
+e +w/b_cu_10_c_feed inserter 25,-38
+e +w/b_cu_10_c_take inserter 25,-35
+e +w/b_cu_10_m_m_m stone-furnace 26,-36 recipe=copper-plate fuel=coal
+e +w/b_cu_11_c_3 transport-belt 27,-39 E
+e +w/b_cu_11_c_4 transport-belt 28,-39 E
+e +w/b_cu_11_c_5 transport-belt 27,-34 E
+e +w/b_cu_11_c_6 transport-belt 28,-34 E
+e +w/b_cu_11_c_feed inserter 27,-38
+e +w/b_cu_11_c_take inserter 27,-35
+e +w/b_cu_11_m_m_m stone-furnace 28,-36 recipe=copper-plate fuel=coal
+e +w/b_cumine_0_c_1 transport-belt -16,-40 E
+e +w/b_cumine_0_c_2 transport-belt -15,-40 E
+e +w/b_cumine_0_c_3 transport-belt -14,-40 E
+e +w/b_cumine_0_n_m_m electric-mining-drill -15,-42 S resource=copper-ore
+e +w/b_cumine_0_s_m_m electric-mining-drill -15,-38 resource=copper-ore
+e +w/b_cumine_1_c_1 transport-belt -13,-40 E
+e +w/b_cumine_1_c_2 transport-belt -12,-40 E
+e +w/b_cumine_1_c_3 transport-belt -11,-40 E
+e +w/b_cumine_1_n_m_m electric-mining-drill -12,-42 S resource=copper-ore
+e +w/b_cumine_1_s_m_m electric-mining-drill -12,-38 resource=copper-ore
+e +w/b_cumine_2_c_1 transport-belt -10,-40 E
+e +w/b_cumine_2_c_2 transport-belt -9,-40 E
+e +w/b_cumine_2_c_3 transport-belt -8,-40 E
+e +w/b_cumine_2_n_m_m electric-mining-drill -9,-42 S resource=copper-ore
+e +w/b_cumine_2_s_m_m electric-mining-drill -9,-38 resource=copper-ore
+e +w/b_cumine_3_c_1 transport-belt -7,-40 E
+e +w/b_cumine_3_c_2 transport-belt -6,-40 E
+e +w/b_cumine_3_c_3 transport-belt -5,-40 E
+e +w/b_cumine_3_n_m_m electric-mining-drill -6,-42 S resource=copper-ore
+e +w/b_cumine_3_s_m_m electric-mining-drill -6,-38 resource=copper-ore
+e +w/b_cumine_4_c_1 transport-belt -4,-40 E
+e +w/b_cumine_4_c_2 transport-belt -3,-40 E
+e +w/b_cumine_4_c_3 transport-belt -2,-40 E
+e +w/b_cumine_4_n_m_m electric-mining-drill -3,-42 S resource=copper-ore
+e +w/b_cumine_4_s_m_m electric-mining-drill -3,-38 resource=copper-ore
+e +w/b_cutap_m_m passive-provider-chest 19,-28

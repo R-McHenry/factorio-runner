@@ -1,0 +1,243 @@
+fkp 3 flat
+cover w
+e +w/b__g2_b0 transport-belt 31,33
+e +w/b__g2_b1 transport-belt 31,32
+e +w/b__g2_b2 transport-belt 31,31 E
+e +w/b__g2_b3 transport-belt 32,31 E
+e +w/b__g2_b4 transport-belt 33,31 E
+e +w/b__g2_b5 transport-belt 34,31 E
+e +w/b__g2_b6 transport-belt 35,31 E
+e +w/b__g2_b7 transport-belt 36,31 E
+e +w/b__g2_b8 transport-belt 37,31 E
+e +w/b__g2_b9 transport-belt 38,31 E
+e +w/b__g2_b10 transport-belt 39,31 E
+e +w/b__g2_b11 transport-belt 40,31 E
+e +w/b__g2_b12 transport-belt 41,31 E
+e +w/b__g2_b13 transport-belt 42,31 S
+e +w/b__g2_b14 transport-belt 42,32 S
+e +w/b__g2_b15 transport-belt 42,33 E
+e +w/b__g2_i0 long-handed-inserter 43,31 W
+e +w/b__g2_i1 long-handed-inserter 49,33 W
+e +w/b__g2_i2 long-handed-inserter 29,33 W
+e +w/b__g2_u0 underground-belt 43,33 E ug=in
+e +w/b__g2_u1 underground-belt 47,33 E ug=out
+e +w/b__g_cup_b0 transport-belt 35,20 E
+e +w/b__g_cup_i0 long-handed-inserter 30,33
+e +w/b__g_cup_i1 long-handed-inserter 21,-28 E
+e +w/b__g_cup_lb0 transport-belt 35,19 S
+e +w/b__g_cup_li0 long-handed-inserter 29,21 S
+e +w/b__g_cup_lu0 underground-belt 29,19 E ug=in
+e +w/b__g_cup_lu1 underground-belt 34,19 E ug=out
+e +w/b__g_cup_rb0 transport-belt 32,-1 S
+e +w/b__g_cup_rb1 transport-belt 32,0 S
+e +w/b__g_cup_rb2 transport-belt 32,1 S
+e +w/b__g_cup_rb3 transport-belt 32,2 S
+e +w/b__g_cup_rb4 transport-belt 32,3 S
+e +w/b__g_cup_rb5 transport-belt 32,4 S
+e +w/b__g_cup_rb6 transport-belt 32,5 S
+e +w/b__g_cup_rb7 transport-belt 32,6 S
+e +w/b__g_cup_rb8 transport-belt 32,7 S
+e +w/b__g_cup_rb9 transport-belt 32,8 S
+e +w/b__g_cup_rb10 transport-belt 32,15 S
+e +w/b__g_cup_rb11 transport-belt 32,16 S
+e +w/b__g_cup_rb12 transport-belt 32,17 S
+e +w/b__g_cup_rb13 transport-belt 32,18 S
+e +w/b__g_cup_rb14 transport-belt 32,20 E
+e +w/b__g_cup_rb15 transport-belt 33,20 E
+e +w/b__g_cup_rb16 transport-belt 34,20 E
+e +w/b__g_cup_rb17 transport-belt 31,20 S
+e +w/b__g_cup_rb18 transport-belt 31,21 S
+e +w/b__g_cup_rb19 transport-belt 31,22 S
+e +w/b__g_cup_rb20 transport-belt 31,23 S
+e +w/b__g_cup_rb21 transport-belt 31,24 S
+e +w/b__g_cup_rb22 transport-belt 31,25 S
+e +w/b__g_cup_rb23 transport-belt 31,26 S
+e +w/b__g_cup_rb24 transport-belt 31,27 S
+e +w/b__g_cup_rb25 transport-belt 31,28 S
+e +w/b__g_cup_rb26 transport-belt 31,29 S
+e +w/b__g_cup_rb27 transport-belt 31,30 W
+e +w/b__g_cup_rb28 transport-belt 30,30 S
+e +w/b__g_cup_rb29 transport-belt 30,31 S
+e +w/b__g_cup_rb30 transport-belt 29,-34 S
+e +w/b__g_cup_rb31 transport-belt 29,-33 S
+e +w/b__g_cup_rb32 transport-belt 29,-32 S
+e +w/b__g_cup_rb33 transport-belt 29,-31 S
+e +w/b__g_cup_rb34 transport-belt 29,-30 S
+e +w/b__g_cup_rb35 transport-belt 29,-28 S
+e +w/b__g_cup_rb36 transport-belt 29,-27 S
+e +w/b__g_cup_rb37 transport-belt 29,-26 S
+e +w/b__g_cup_rb38 transport-belt 29,-25 S
+e +w/b__g_cup_rb39 transport-belt 29,-24 S
+e +w/b__g_cup_rb40 transport-belt 29,-23 S
+e +w/b__g_cup_rb41 transport-belt 29,-22 S
+e +w/b__g_cup_rb42 transport-belt 29,-21 S
+e +w/b__g_cup_rb43 transport-belt 29,-20 S
+e +w/b__g_cup_rb44 transport-belt 29,-19 S
+e +w/b__g_cup_rb45 transport-belt 29,-18 S
+e +w/b__g_cup_rb46 transport-belt 29,-17 S
+e +w/b__g_cup_rb47 transport-belt 29,-16 S
+e +w/b__g_cup_rb48 transport-belt 29,-15 S
+e +w/b__g_cup_rb49 transport-belt 29,-14 S
+e +w/b__g_cup_rb50 transport-belt 29,-13 S
+e +w/b__g_cup_rb51 transport-belt 29,-12 S
+e +w/b__g_cup_rb52 transport-belt 29,-11 S
+e +w/b__g_cup_rb53 transport-belt 29,-10 S
+e +w/b__g_cup_rb54 transport-belt 29,-9 S
+e +w/b__g_cup_rb55 transport-belt 29,-8 S
+e +w/b__g_cup_rb56 transport-belt 29,-7 S
+e +w/b__g_cup_rb57 transport-belt 29,-6 S
+e +w/b__g_cup_rb58 transport-belt 29,-5 S
+e +w/b__g_cup_rb59 transport-belt 29,-4 S
+e +w/b__g_cup_rb60 transport-belt 29,-3 S
+e +w/b__g_cup_rb61 transport-belt 29,-2 S
+e +w/b__g_cup_rb62 transport-belt 29,-1 E
+e +w/b__g_cup_rb63 transport-belt 30,-1 E
+e +w/b__g_cup_rb64 transport-belt 31,-1 E
+e +w/b__g_cup_rb65 transport-belt 28,-28 W
+e +w/b__g_cup_rb66 transport-belt 27,-28 W
+e +w/b__g_cup_rb67 transport-belt 26,-28 W
+e +w/b__g_cup_rb68 transport-belt 25,-28 W
+e +w/b__g_cup_rb69 transport-belt 24,-28 W
+e +w/b__g_cup_rb70 transport-belt 23,-28 W
+e +w/b__g_cup_rs0 splitter 31,19 S
+e +w/b__g_cup_rs1 splitter 28,-29 S
+e +w/b__g_cup_ru0 underground-belt 32,9 S ug=in
+e +w/b__g_cup_ru1 underground-belt 32,14 S ug=out
+e +w/b__g_cup_z0 transport-belt 32,-2 S
+e +w/b__gc_b0 transport-belt 42,34 E
+e +w/b__gc_b1 transport-belt 43,34 E
+e +w/b__gc_b2 transport-belt 44,34 E
+e +w/b__gc_i0 long-handed-inserter 44,32 S
+e +w/b__gc_i1 long-handed-inserter 40,34 W
+e +w/b__i_b_b0 transport-belt 44,35 W
+e +w/b__i_b_b1 transport-belt 43,35 W
+e +w/b__i_b_b2 transport-belt 42,35 W
+e +w/b__i_b_b3 transport-belt 41,35 W
+e +w/b__i_b_b4 transport-belt 40,35 W
+e +w/b__i_b_b5 transport-belt 33,35 W
+e +w/b__i_b_b6 transport-belt 32,35 S
+e +w/b__i_b_b7 transport-belt 32,36 S
+e +w/b__i_b_b8 transport-belt 32,37 E
+e +w/b__i_b_li0 long-handed-inserter 44,33
+e +w/b__i_b_rb0 transport-belt 46,35 W
+e +w/b__i_b_rb1 transport-belt 45,35 W
+e +w/b__i_b_ri0 long-handed-inserter 48,35 E
+e +w/b__i_b_u0 underground-belt 39,35 W ug=in
+e +w/b__i_b_u1 underground-belt 34,35 W ug=out
+e +w/b__kb_b0 transport-belt 33,34 E
+e +w/b__kb_b1 transport-belt 34,34
+e +w/b__kb_b2 transport-belt 34,33
+e +w/b__kb_b3 transport-belt 34,32 E
+e +w/b__kb_b4 transport-belt 35,32 E
+e +w/b__kb_b5 transport-belt 36,32 E
+e +w/b__kb_b6 transport-belt 37,32 E
+e +w/b__kb_i0 inserter 35,34 W
+e +w/b__kb_i1 inserter 36,33
+e +w/b__kb_i2 inserter 37,33
+e +w/b__kb_i3 long-handed-inserter 32,34 W
+e +w/b__kb_i4 long-handed-inserter 31,34 W
+e +w/b_blt_m_m assembling-machine-1 51,34 recipe=transport-belt
+e +w/b_cab_m_m assembling-machine-1 29,35 recipe=copper-cable
+e +w/b_cir_m_m assembling-machine-1 37,35 recipe=electronic-circuit
+e +w/b_ge1_m_m assembling-machine-1 28,24 recipe=iron-gear-wheel
+e +w/b_ge2_m_m assembling-machine-1 26,34 recipe=iron-gear-wheel
+e +w/b_greens_0_c_3 transport-belt 33,37 E
+e +w/b_greens_0_c_4 transport-belt 34,37 E
+e +w/b_greens_0_c_5 transport-belt 35,37 E
+e +w/b_greens_0_c_6 transport-belt 33,43 E
+e +w/b_greens_0_c_7 transport-belt 34,43 E
+e +w/b_greens_0_c_8 transport-belt 35,43 E
+e +w/b_greens_0_c_feed inserter 33,38
+e +w/b_greens_0_c_take inserter 34,42
+e +w/b_greens_0_m_m_m assembling-machine-1 34,40 recipe=logistic-science-pack
+e +w/b_greens_1_c_3 transport-belt 36,37 E
+e +w/b_greens_1_c_4 transport-belt 37,37 E
+e +w/b_greens_1_c_5 transport-belt 38,37 E
+e +w/b_greens_1_c_6 transport-belt 36,43 E
+e +w/b_greens_1_c_7 transport-belt 37,43 E
+e +w/b_greens_1_c_8 transport-belt 38,43 E
+e +w/b_greens_1_c_feed inserter 36,38
+e +w/b_greens_1_c_take inserter 37,42
+e +w/b_greens_1_m_m_m assembling-machine-1 37,40 recipe=logistic-science-pack
+e +w/b_greens_2_c_3 transport-belt 39,37 E
+e +w/b_greens_2_c_4 transport-belt 40,37 E
+e +w/b_greens_2_c_5 transport-belt 41,37 E
+e +w/b_greens_2_c_6 transport-belt 39,43 E
+e +w/b_greens_2_c_7 transport-belt 40,43 E
+e +w/b_greens_2_c_8 transport-belt 41,43 E
+e +w/b_greens_2_c_feed inserter 39,38
+e +w/b_greens_2_c_take inserter 40,42
+e +w/b_greens_2_m_m_m assembling-machine-1 40,40 recipe=logistic-science-pack
+e +w/b_greens_3_c_3 transport-belt 42,37 E
+e +w/b_greens_3_c_4 transport-belt 43,37 E
+e +w/b_greens_3_c_5 transport-belt 44,37 E
+e +w/b_greens_3_c_6 transport-belt 42,43 E
+e +w/b_greens_3_c_7 transport-belt 43,43 E
+e +w/b_greens_3_c_8 transport-belt 44,43 E
+e +w/b_greens_3_c_feed inserter 42,38
+e +w/b_greens_3_c_take inserter 43,42
+e +w/b_greens_3_m_m_m assembling-machine-1 43,40 recipe=logistic-science-pack
+e +w/b_greens_4_c_3 transport-belt 45,37 E
+e +w/b_greens_4_c_4 transport-belt 46,37 E
+e +w/b_greens_4_c_5 transport-belt 47,37 E
+e +w/b_greens_4_c_6 transport-belt 45,43 E
+e +w/b_greens_4_c_7 transport-belt 46,43 E
+e +w/b_greens_4_c_8 transport-belt 47,43 E
+e +w/b_greens_4_c_feed inserter 45,38
+e +w/b_greens_4_c_take inserter 46,42
+e +w/b_greens_4_m_m_m assembling-machine-1 46,40 recipe=logistic-science-pack
+e +w/b_greens_5_c_3 transport-belt 48,37 E
+e +w/b_greens_5_c_4 transport-belt 49,37 E
+e +w/b_greens_5_c_5 transport-belt 50,37 E
+e +w/b_greens_5_c_6 transport-belt 48,43 E
+e +w/b_greens_5_c_7 transport-belt 49,43 E
+e +w/b_greens_5_c_8 transport-belt 50,43 E
+e +w/b_greens_5_c_feed inserter 48,38
+e +w/b_greens_5_c_take inserter 49,42
+e +w/b_greens_5_m_m_m assembling-machine-1 49,40 recipe=logistic-science-pack
+e +w/b_ins_m_m assembling-machine-1 45,30 recipe=inserter
+e +w/b_reds_0_c_3 transport-belt 36,20 E
+e +w/b_reds_0_c_4 transport-belt 37,20 E
+e +w/b_reds_0_c_5 transport-belt 38,20 E
+e +w/b_reds_0_c_6 transport-belt 36,26 E
+e +w/b_reds_0_c_7 transport-belt 37,26 E
+e +w/b_reds_0_c_8 transport-belt 38,26 E
+e +w/b_reds_0_c_feed inserter 36,21
+e +w/b_reds_0_c_take inserter 37,25
+e +w/b_reds_0_m_m_m assembling-machine-1 37,23 recipe=automation-science-pack
+e +w/b_reds_1_c_3 transport-belt 39,20 E
+e +w/b_reds_1_c_4 transport-belt 40,20 E
+e +w/b_reds_1_c_5 transport-belt 41,20 E
+e +w/b_reds_1_c_6 transport-belt 39,26 E
+e +w/b_reds_1_c_7 transport-belt 40,26 E
+e +w/b_reds_1_c_8 transport-belt 41,26 E
+e +w/b_reds_1_c_feed inserter 39,21
+e +w/b_reds_1_c_take inserter 40,25
+e +w/b_reds_1_m_m_m assembling-machine-1 40,23 recipe=automation-science-pack
+e +w/b_reds_2_c_3 transport-belt 42,20 E
+e +w/b_reds_2_c_4 transport-belt 43,20 E
+e +w/b_reds_2_c_5 transport-belt 44,20 E
+e +w/b_reds_2_c_6 transport-belt 42,26 E
+e +w/b_reds_2_c_7 transport-belt 43,26 E
+e +w/b_reds_2_c_8 transport-belt 44,26 E
+e +w/b_reds_2_c_feed inserter 42,21
+e +w/b_reds_2_c_take inserter 43,25
+e +w/b_reds_2_m_m_m assembling-machine-1 43,23 recipe=automation-science-pack
+e +w/b_reds_3_c_3 transport-belt 45,20 E
+e +w/b_reds_3_c_4 transport-belt 46,20 E
+e +w/b_reds_3_c_5 transport-belt 47,20 E
+e +w/b_reds_3_c_6 transport-belt 45,26 E
+e +w/b_reds_3_c_7 transport-belt 46,26 E
+e +w/b_reds_3_c_8 transport-belt 47,26 E
+e +w/b_reds_3_c_feed inserter 45,21
+e +w/b_reds_3_c_take inserter 46,25
+e +w/b_reds_3_m_m_m assembling-machine-1 46,23 recipe=automation-science-pack
+e +w/b_reds_4_c_3 transport-belt 48,20 E
+e +w/b_reds_4_c_4 transport-belt 49,20 E
+e +w/b_reds_4_c_5 transport-belt 50,20 E
+e +w/b_reds_4_c_6 transport-belt 48,26 E
+e +w/b_reds_4_c_7 transport-belt 49,26 E
+e +w/b_reds_4_c_8 transport-belt 50,26 E
+e +w/b_reds_4_c_feed inserter 48,21
+e +w/b_reds_4_c_take inserter 49,25
+e +w/b_reds_4_m_m_m assembling-machine-1 49,23 recipe=automation-science-pack

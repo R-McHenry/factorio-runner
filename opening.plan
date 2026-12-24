@@ -14,8 +14,8 @@ paste out/open_poles.fkp @0,0 ghosts
 ]
 [ c: paste out/coal.fkp @0,0 ghosts
   when built c
+  carry coal 5 in @-34,-15 --name burner-mining-drill
   carry coal 5 in @-30,-12 --name burner-mining-drill
-  carry coal 5 in @-26,-9 --name burner-mining-drill
 ]
 [ paste out/h1.fkp @0,0 ghosts
   paste out/h1e_kiln.fkp @0,0 ghosts

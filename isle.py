@@ -41,6 +41,9 @@ def arm(dr, part, cx, cy, side, recipe, limit, machine="assembling-machine-1", i
     dr.put(part, "inserter", cx + x, cy + y, f, limit_attr(item or recipe, limit))
 def hub_poles(cx, cy): return [(cx + 2, cy + 2), (cx - 2, cy - 2)]
 
+HUBS = {1: (-7, 7), 2: (-7, 17), 3: (-7, 27), 4: (27, 4), 5: (27, 13)}
+RESERVED = set().union(*(rect(x - 4, y - 4, x + 4, y + 4) for x, y in HUBS.values()))
+def hubs_ground(): return RESERVED - {(x + 2 * s, y + 2 * s) for x, y in HUBS.values() for s in (1, -1)}
 def is_pole(e): return e.name.endswith("electric-pole") or e.name == "substation"
 def cells(lay): return {tuple(c) for e in lay.entities.values() for c in lay.cells(CAT, e)}
 def bill(lay): return ", ".join(f"{l.item} {l.count:g}" for l in bill_of(lay).lines)
@@ -89,7 +92,7 @@ def finish(stage, before, new, parts, keep=(), pole="medium-electric-pole", wire
     write_layout(w, os.path.join(OUT, f"world_{stage}.fkp")); trees = cells(new) & (TREES | ROCKS)
     print(f"{stage}: world {len(w.entities)}, trees/rocks under it {len(trees)}"); return w
 
-def routed(src, pre, before, tier="transport-belt", hands=("inserter", "long-handed-inserter"), ground=True, lanes=True, keep=(), research="none", window=None, params=None):
+def routed(src, pre, before, tier="transport-belt", hands=("inserter", "long-handed-inserter"), ground=True, lanes=True, keep=(), research="none", window=None, params=None, plain=(), reserve=True):
     """Compile a .fk whose nets the router lays, round everything the world holds. -> its layout"""
     force(research=research); d = elaborate(os.path.join(HERE, src), params)
     for f in d.findings:
@@ -97,8 +100,8 @@ def routed(src, pre, before, tier="transport-belt", hands=("inserter", "long-han
     base = standing_layout(d); mine = cells(base); taken = cells(before) if before is not None else set()
     hit = mine & (taken | HARD)
     if hit: print("  OVERLAP", sorted(hit)[:15])
-    x0, y0, x1, y1 = window; off = frozenset(((rect(x0 - 10, y0 - 10, x1 + 10, y1 + 10) - rect(*window)) | taken | HARD | ROCKS | set(keep)) - mine)
-    t = asks(d); r = route(d, base, t, options=Options(keep_off=off, effort=Scoped(Effort(lanes=lanes, ground=ground, inserters=hands, tier=tier))))
+    x0, y0, x1, y1 = window; off = frozenset(((rect(x0 - 10, y0 - 10, x1 + 10, y1 + 10) - rect(*window)) | taken | HARD | ROCKS | set(keep) | (RESERVED if reserve else set())) - mine)
+    t = asks(d); r = route(d, base, t, options=Options(keep_off=off, effort=Scoped(Effort(lanes=lanes, ground=ground, inserters=hands, tier=tier), nets=tuple((n, Effort(lanes=False, ground=ground, inserters=hands, tier=tier)) for n in plain))))
     j = judge(d, r.layout, t, routed=r); print(" ", src, j.verdict)
     for f in j.findings:
         if not f.warning: print("   ", f.code, f.where, f.msg[:230])
@@ -106,3 +109,8 @@ def routed(src, pre, before, tier="transport-belt", hands=("inserter", "long-han
     for f in w.findings:
         if not f.warning: print("   ", f.code, f.where, f.msg[:200])
     return flat(w.layout, pre)
+
+def stands_on(src, pad=0):
+    """The cells a design's own machines take, for an earlier stage's poles to keep off."""
+    force(research="none"); c = cells(standing_layout(elaborate(os.path.join(HERE, src))))
+    return {(x + a, y + b) for x, y in c for a in range(-pad, pad + 1) for b in range(-pad, pad + 1)}

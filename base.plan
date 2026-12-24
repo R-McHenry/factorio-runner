@@ -1,0 +1,29 @@
+# Stage 2. Two more hubs, then the electric base.
+from opening
+[ paste out/base_poles.fkp @0,0 ghosts
+  paste out/h2.fkp @0,0 ghosts
+  paste out/h3.fkp @0,0 ghosts
+  a: paste out/h2e.fkp @0,0 ghosts
+  b: paste out/h2s.fkp @0,0 ghosts
+  c: paste out/h2w.fkp @0,0 ghosts
+  d: paste out/h2n.fkp @0,0 ghosts
+  when built a and built b and built c and built d
+  e: paste out/h3n.fkp @0,0 ghosts
+  f: paste out/h3e.fkp @0,0 ghosts
+  g: paste out/h3s.fkp @0,0 ghosts
+  h: paste out/h3w.fkp @0,0 ghosts
+  when built e and built f and built g and built h
+  fe: paste out/fe.fkp @0,0 ghosts
+  when built fe
+  cu: paste out/cu.fkp @0,0 ghosts
+  when built cu
+  rg: paste out/rg.fkp @0,0 ghosts
+  labs: paste out/labs.fkp @0,0 ghosts
+  research logistic-science-pack steel-processing
+  when built rg and built labs
+  save base
+  when made logistic-science-pack >= 100
+  save base_runs
+  stop
+]
+end 200m

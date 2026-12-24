@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/h2_0 requester-chest -7,17 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":100},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":60},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":40},{"index":4,"name":"stone","quality":"normal","comparator":"=","count":50}]}]}'
+e +w/h2_1 passive-provider-chest -4,20
+e +w/h2_2 passive-provider-chest -10,14

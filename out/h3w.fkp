@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/h3w_0 inserter -8,27 E
+e +w/h3w_1 assembling-machine-1 -10,27 recipe=long-handed-inserter
+e +w/h3w_2 inserter -10,25 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"long-handed-inserter"},"comparator":"<","constant":30}'

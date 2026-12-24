@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/h3e_0 inserter -6,27 W
+e +w/h3e_1 assembling-machine-1 -4,27 recipe=underground-belt
+e +w/h3e_2 inserter -4,29 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"underground-belt"},"comparator":"<","constant":40}'

@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/h3s_0 inserter -7,28
+e +w/h3s_1 assembling-machine-1 -7,30 recipe=splitter
+e +w/h3s_2 inserter -5,30 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"splitter"},"comparator":"<","constant":10}'
