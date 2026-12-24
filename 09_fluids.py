@@ -13,7 +13,7 @@ T2 = {"advanced-circuit": 15, "engine-unit": 6, "inserter": 15, "chemical-scienc
 def ptg(b, x, y, d): return E(b, "pipe-to-ground", x, y, d)       # d: the side its open end looks to
 def rows(b):
     B = Brain(b); B.crafter(5, s7.AM1, .5, s7.T1, "assembling-machine-1"); a2 = B.crafter(10, AM2, 1.05, T2, "assembling-machine-2", dwell_s=40, reads=True, direction=4, out_y=1)      # turned: its fluid port looks east
-    B.furnace(25, s7.STEEL, 2, s7.TF, "steel-furnace"); B.furnace(20, s7.STONE, 1, s7.TS, "stone-furnace"); s7.stockwire(b, B); return B, a2
+    B.furnace(25, s7.STEEL, 3, s7.TF, "steel-furnace"); B.furnace(20, s7.STONE, 1, s7.TS, "stone-furnace"); s7.stockwire(b, B); return B, a2
 def fluids(b, B, a2):
     P = {}
     def pole(*p):

@@ -80,9 +80,9 @@ class Brain:
         """signal-T counts 1..every on the red output: the valves' beat"""
         k = E(s.b, "constant-combinator", kx, ky, control_behavior=constant([("signal-T", 1)])); t = s.dec(x, y, [cond("signal-T", "<", every, G)], [out("signal-T")])
         s.b.wire(k, 2, t, 2); s.b.wire(t, 4, t, 2); return t
-    def furnace(s, c, recipes, speed, targets, name, size=2, fuel=True, ox=0):
+    def furnace(s, c, recipes, speed, targets, name, size=2, fuel=True, ox=0, dwell_s=20):
         """a furnace: its hand's filter and its requests follow the choice. A run left half fed (steel takes 5 plates, brick 2 stone) is fed up first."""
-        b = s.b; m = s.row(c, recipes, speed, targets, smelt=True, ox=ox); o = ox-9 if size == 2 else ox-8
+        b = s.b; m = s.row(c, recipes, speed, targets, smelt=True, ox=ox, dwell_s=dwell_s); o = ox-9 if size == 2 else ox-8
         f = E(b, name, ox-11, c-1, w=size, h=size, control_behavior=dict(read_contents=True, include_in_crafting=False))
         q = E(b, "requester-chest", ox+REQ_X, c, **req(circuit=True)); i = E(b, "inserter", ox+INS_X, c, 12, use_filters=True, control_behavior=dict(circuit_set_filters=True))
         (E(b, "inserter", o, c, 12), E(b, "passive-provider-chest", o+1, c)) if size == 2 else (E(b, "inserter", o-3, c+2, 0), E(b, "passive-provider-chest", o-3, c+3)); x = o+2      # size 3 gives downwards: east of it the logistic ground ends
