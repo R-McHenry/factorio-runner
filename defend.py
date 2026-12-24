@@ -35,7 +35,9 @@ if __name__=='__main__':
         if i%2==0: subprocess.run([sys.executable,'challenge/lib/flush.py'],stdout=subprocess.DEVNULL)
         print(g.lua(STEP%('false' if os.environ.get('KEEP') else 'true',json.dumps(D),w)).strip(),flush=True)
         if i%2==0: print(pierce.swap(g,PIERCE)); queue(g)
-        if i%4==3: print(bridge(g))
+        if i%4==3:
+            try: print(bridge(g))
+            except ValueError: print('bridge: no room for a pole')
         rocket.feed_silo(g,20); balance.ask(g)
         if i%2: print(stardo.step(g)[:250]); milpacks.deal(g,8,"space-science-pack",6,3)
         run(g,1)
