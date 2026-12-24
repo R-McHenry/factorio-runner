@@ -41,3 +41,28 @@ def empty_requester(x, y):
         run(60)
         if not jl(f"R={{#S.find_entities_filtered{{name='requester-chest',position={{{x+.5},{y+.5}}},radius=.5}}}}")[0]: break
     p = Plan("chest again"); p.chest(x, y, "requester-chest", req=q); p.place(); return q
+def watts():
+    """megawatts the steam plant really gave in the last minute"""
+    return jl("local p=S.find_entities_filtered{type='electric-pole',position={300,-3},radius=2}[1] R={math.floor(p.electric_network_statistics.get_flow_count{name='steam-engine',category='output',precision_index=defines.flow_precision_index.one_minute}*60/1e5)/10}")[0]
+PLANT = (370, -230, 430, -140)
+def round33():
+    """chores, stranded engines, and the plant: parts missing there are put back at once"""
+    round30(); W = wants(PLANT); key = {"pipe", "pipe-to-ground", "boiler", "transport-belt", "fast-transport-belt", "underground-belt", "inserter", "fast-inserter", "offshore-pump", "medium-electric-pole", "big-electric-pole"}
+    if watts() < 25 or key & set(W):
+        print(f"  !! plant {watts()} MW, missing", W)
+        mendbox(PLANT, (396, -185), (398, -200), (398, -212), (385, -155), extra={"piercing-rounds-magazine": 100}, stay=8)
+def rocket_shop():
+    """four machines on explosive rockets, two on plain ones"""
+    also(57, 12, explosives=12)
+    return recipe(39.5, 15.5, "explosive-rocket", 37.5, 15.5, 600), recipe(30.5, 18.5, "explosive-rocket", 32.5, 18.5, 600), recipe(57.5, 9.5, "rocket", 59.5, 9.5, 200)
+NW = [(388, -211), (384, -211), (376, -203), (376, -197), (376, -190), (392, -212), (396, -211)]
+def rounds(low=8, n=20):
+    """the spider walks round the guns out of the robots' reach that run low, with rounds for all of them"""
+    L = [tuple(v) for v in rearm(low, n)]
+    if not L: return 0
+    stockup({"piercing-rounds-magazine": min(400, n*len(L)), "explosive-rocket": 600, "repair-pack": 50}, maxmin=.7)
+    x, y = pos()[:2]
+    while L:
+        b = min(L, key=lambda v: math.hypot(v[0]-x, v[1]-y)); near_ = [v for v in L if math.hypot(v[0]-b[0], v[1]-b[1]) < 18]; L = [v for v in L if v not in near_]
+        x, y = b; go((round(x)+3, round(y))); run(420)
+    return 1
