@@ -1,0 +1,18 @@
+# the north-west oil block: heavy oil from the sea, lubricant, light oil, rocket fuel, electric engines. Pipes only; hands and chests come from make_s9.py
+import OffshorePump from "power.fk"
+import ChemPlant from "machines.fk"
+module FluidAsm<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=$recipe> @(0, 0)
+  port in1: in @m.fluid1
+}
+pump = OffshorePump @(-55, -129)
+lub = ChemPlant<recipe=lubricant> @(-53, -126, rot 3)
+crk = ChemPlant<recipe=heavy-oil-cracking> @(-57, -124)
+ice = ChemPlant<recipe=ice-melting> @(-62, -123, rot 3)
+rf1 = FluidAsm<recipe=rocket-fuel> @(-52, -122)
+rf2 = FluidAsm<recipe=rocket-fuel> @(-46, -122)
+eeu = FluidAsm<recipe=electric-engine-unit> @(-48, -130, rot 3)
+net heavy: pump.out -> lub.in1, crk.in2
+net water: ice.out1 -> crk.in1
+net light: crk.out1 -> rf1.in1, rf2.in1
+net lube: lub.out1 -> eeu.in1
