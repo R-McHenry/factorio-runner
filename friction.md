@@ -6,3 +6,4 @@
 - **`fk game` without extra words leaves `ARGS` nil** in the Lua file; a script that reads `ARGS.kv` needs one dummy word.
 - **A paste sets every setting back to the drawing**, also on pieces already there. Right, but easy to forget: numbers changed by hand in the running game are gone after the next paste.
 - (Mine, not the toolkit's.) **A ring belt whose bill adds up to more than it holds stops dead**, and nothing on it can ever move again: about 860 things on 130 belts. Taking up 36 belts by the hub and laying them again freed it.
+- **`fk sim stop` ends a game without saving it, and says nothing**; `fk sim start` on the same folder then begins a new one at tick 0. It cost this run its first replay (75 game hours). `fk sim save NAME` first.
