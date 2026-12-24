@@ -1,0 +1,260 @@
+fkp 3 chem
+inst p1 module origin 112,-5 rot 0 box -1,-1,1,1
+inst p1/m literal origin 112,-5 rot 0
+inst p2 module origin 118,-5 rot 0 box -1,-1,1,1
+inst p2/m literal origin 118,-5 rot 0
+inst r1 module origin 98,-20 rot 2 box -2,-2,2,2
+inst r1/m literal origin 98,-20 rot 2
+inst r2 module origin 106,-20 rot 2 box -2,-2,2,2
+inst r2/m literal origin 106,-20 rot 2
+inst r3 module origin 114,-20 rot 2 box -2,-2,2,2
+inst r3/m literal origin 114,-20 rot 2
+inst r4 module origin 122,-20 rot 2 box -2,-2,2,2
+inst r4/m literal origin 122,-20 rot 2
+inst s1 module origin 127,-5 rot 0 box -1,-1,1,1
+inst s1/m literal origin 127,-5 rot 0
+inst sea module origin -21,-45 rot 0 box 0,0,0,0
+inst sea/m literal origin -21,-45 rot 0
+inst w1 module origin 6,-10 rot 0 box -1,-1,1,1
+inst w1/m literal origin 6,-10 rot 0
+inst w2 module origin 11,-10 rot 0 box -1,-1,1,1
+inst w2/m literal origin 11,-10 rot 0
+inst w3 module origin 16,-10 rot 0 box -1,-1,1,1
+inst w3/m literal origin 16,-10 rot 0
+net c
+net crude
+net gas
+net p
+net s
+net water
+cover power
+w 0 copper +power/p0 +power/p6
+w 0 copper +power/p0 +power/p9
+w 0 copper +power/p1 +power/p5
+w 0 copper +power/p2 +power/p7
+w 0 copper +power/p3 +power/p8
+w 0 copper +power/p3 +power/p9
+w 0 copper +power/p4 +power/p8
+w 0 copper +power/p5 +power/p10
+w 0 copper +power/p6 +power/p11
+w 0 copper +power/p7 +power/p9
+w 0 copper +power/p10 +stands/p57
+w 0 copper +power/p11 +power/p12
+w 0 copper +power/p12 +power/p13
+w 0 copper +power/p13 +stands/p132
+e +power/p0 medium-electric-pole 114,-3 power=0
+e +power/p1 medium-electric-pole 15,-6 power=0
+e +power/p2 medium-electric-pole 101,-15 power=0
+e +power/p3 medium-electric-pole 117,-15 power=0
+e +power/p4 medium-electric-pole 125,-1 power=0
+e +power/p5 medium-electric-pole 10,-6 power=0
+e +power/p6 medium-electric-pole 116,0 power=0
+e +power/p7 medium-electric-pole 109,-19 power=0
+e +power/p8 medium-electric-pole 121,-9 power=0
+e +power/p9 medium-electric-pole 114,-12 power=0
+e +power/p10 medium-electric-pole 7,-5 power=0
+e +power/p11 medium-electric-pole 114,8 power=0
+e +power/p12 medium-electric-pole 110,16 power=0
+e +power/p13 medium-electric-pole 109,24 power=0
+e p1/m/m chemical-plant 112,-5 recipe=plastic-bar
+e p2/m/m chemical-plant 118,-5 recipe=plastic-bar
+e r1/m/m oil-refinery 98,-20 S recipe=basic-oil-processing
+e r2/m/m oil-refinery 106,-20 S recipe=basic-oil-processing
+e r3/m/m oil-refinery 114,-20 S recipe=basic-oil-processing
+e r4/m/m oil-refinery 122,-20 S recipe=basic-oil-processing
+e s1/m/m chemical-plant 127,-5 recipe=sulfur
+e sea/m/m offshore-pump -21,-45
+e w1/m/m pumpjack 6,-10
+e w2/m/m pumpjack 11,-10
+e w3/m/m pumpjack 16,-10
+e ~c/b0 transport-belt 106,6 net=c
+e ~c/b1 transport-belt 106,5 net=c
+e ~c/b2 transport-belt 106,4 net=c
+e ~c/b3 transport-belt 106,3 net=c
+e ~c/b4 transport-belt 106,2 net=c
+e ~c/b5 transport-belt 106,1 net=c
+e ~c/b6 transport-belt 106,0 net=c
+e ~c/b7 transport-belt 106,-1 E net=c
+e ~c/b8 transport-belt 107,-1 E net=c
+e ~c/b9 transport-belt 108,-1 E net=c
+e ~c/b10 transport-belt 109,-1 E net=c
+e ~c/b11 transport-belt 110,-1 E net=c
+e ~c/b12 transport-belt 111,-1 E net=c
+e ~c/b13 transport-belt 112,-1 E net=c
+e ~c/b14 transport-belt 113,-1 E net=c
+e ~c/b15 transport-belt 114,-1 E net=c
+e ~c/b16 transport-belt 115,-1 E net=c
+e ~c/b17 transport-belt 116,-1 E net=c
+e ~c/b18 transport-belt 117,-1 E net=c
+e ~c/i0 long-handed-inserter 111,-3 S net=c
+e ~c/i1 long-handed-inserter 117,-3 S net=c
+e ~crude/g0 pipe-to-ground 96,-23 E net=crude
+e ~crude/g1 pipe-to-ground 86,-23 W net=crude
+e ~crude/g2 pipe-to-ground 85,-23 E net=crude
+e ~crude/g3 pipe-to-ground 75,-23 W net=crude
+e ~crude/g4 pipe-to-ground 74,-23 E net=crude
+e ~crude/g5 pipe-to-ground 64,-23 W net=crude
+e ~crude/g6 pipe-to-ground 63,-23 E net=crude
+e ~crude/g7 pipe-to-ground 53,-23 W net=crude
+e ~crude/g8 pipe-to-ground 52,-23 E net=crude
+e ~crude/g9 pipe-to-ground 42,-23 W net=crude
+e ~crude/g10 pipe-to-ground 41,-23 E net=crude
+e ~crude/g11 pipe-to-ground 31,-23 W net=crude
+e ~crude/g12 pipe-to-ground 30,-23 E net=crude
+e ~crude/g13 pipe-to-ground 20,-23 W net=crude
+e ~crude/g14 pipe-to-ground 18,-22 net=crude
+e ~crude/g15 pipe-to-ground 18,-13 S net=crude
+e ~crude/g16 pipe-to-ground 104,-23 E net=crude
+e ~crude/g17 pipe-to-ground 98,-23 W net=crude
+e ~crude/g18 pipe-to-ground 112,-23 E net=crude
+e ~crude/g19 pipe-to-ground 106,-23 W net=crude
+e ~crude/g20 pipe-to-ground 120,-23 E net=crude
+e ~crude/g21 pipe-to-ground 114,-23 W net=crude
+e ~crude/p0 pipe 12,-12 S net=crude
+e ~crude/p1 pipe 11,-12 S net=crude
+e ~crude/p2 pipe 10,-12 S net=crude
+e ~crude/p3 pipe 9,-12 S net=crude
+e ~crude/p4 pipe 8,-12 S net=crude
+e ~crude/p5 pipe 7,-12 S net=crude
+e ~crude/p6 pipe 17,-12 S net=crude
+e ~crude/p7 pipe 16,-12 S net=crude
+e ~crude/p8 pipe 15,-12 S net=crude
+e ~crude/p9 pipe 14,-12 S net=crude
+e ~crude/p10 pipe 13,-12 S net=crude
+e ~crude/p11 pipe 97,-23 S net=crude
+e ~crude/p12 pipe 19,-23 S net=crude
+e ~crude/p13 pipe 18,-23 S net=crude
+e ~crude/p14 pipe 18,-12 S net=crude
+e ~crude/p15 pipe 105,-23 S net=crude
+e ~crude/p16 pipe 113,-23 S net=crude
+e ~crude/p17 pipe 121,-23 S net=crude
+e ~gas/g0 pipe-to-ground 103,-17 E net=gas
+e ~gas/g1 pipe-to-ground 97,-17 W net=gas
+e ~gas/g2 pipe-to-ground 111,-17 E net=gas
+e ~gas/g3 pipe-to-ground 105,-17 W net=gas
+e ~gas/g4 pipe-to-ground 119,-17 E net=gas
+e ~gas/g5 pipe-to-ground 113,-17 W net=gas
+e ~gas/g6 pipe-to-ground 112,-8 S net=gas
+e ~gas/g7 pipe-to-ground 112,-16 net=gas
+e ~gas/g8 pipe-to-ground 116,-8 E net=gas
+e ~gas/g9 pipe-to-ground 111,-8 W net=gas
+e ~gas/g10 pipe-to-ground 127,-8 E net=gas
+e ~gas/g11 pipe-to-ground 118,-8 W net=gas
+e ~gas/p0 pipe 104,-17 S net=gas
+e ~gas/p1 pipe 96,-17 S net=gas
+e ~gas/p2 pipe 112,-17 S net=gas
+e ~gas/p3 pipe 120,-17 S net=gas
+e ~gas/p4 pipe 111,-7 S net=gas
+e ~gas/p5 pipe 112,-7 S net=gas
+e ~gas/p6 pipe 117,-7 S net=gas
+e ~gas/p7 pipe 117,-8 S net=gas
+e ~gas/p8 pipe 110,-8 S net=gas
+e ~gas/p9 pipe 110,-7 S net=gas
+e ~gas/p10 pipe 128,-7 S net=gas
+e ~gas/p11 pipe 128,-8 S net=gas
+e ~p/b0 transport-belt 113,-2 E net=p
+e ~p/b1 transport-belt 114,-2 E net=p
+e ~p/b2 transport-belt 115,-2 E net=p
+e ~p/b3 transport-belt 116,-2 E net=p
+e ~p/b4 transport-belt 117,-2 E net=p
+e ~p/b5 transport-belt 118,-2 E net=p
+e ~p/b6 transport-belt 119,-2 E net=p
+e ~p/b7 transport-belt 120,-2 E net=p
+e ~p/b8 transport-belt 121,-2 E net=p
+e ~p/b9 transport-belt 122,-2 E net=p
+e ~p/b10 transport-belt 123,-2 E net=p
+e ~p/b11 transport-belt 124,-2 E net=p
+e ~p/b12 transport-belt 125,-2 E net=p
+e ~p/b13 transport-belt 126,-2 E net=p
+e ~p/b14 transport-belt 127,-2 S net=p
+e ~p/b15 transport-belt 127,-1 S net=p
+e ~p/b16 transport-belt 127,0 S net=p
+e ~p/b17 transport-belt 127,1 S net=p
+e ~p/b18 transport-belt 127,2 S net=p
+e ~p/b19 transport-belt 127,3 S net=p
+e ~p/b20 transport-belt 127,4 S net=p
+e ~p/b21 transport-belt 127,5 S net=p
+e ~p/b22 transport-belt 127,6 E net=p
+e ~p/b23 transport-belt 128,6 E net=p
+e ~p/b24 transport-belt 129,6 E net=p
+e ~p/b25 transport-belt 130,6 E net=p
+e ~p/b26 transport-belt 131,6 E net=p
+e ~p/b27 transport-belt 132,6 E net=p
+e ~p/b28 transport-belt 133,6 E net=p
+e ~p/b29 transport-belt 134,6 E net=p
+e ~p/b30 transport-belt 135,6 E net=p
+e ~p/b31 transport-belt 136,6 E net=p
+e ~p/b32 transport-belt 137,6 E net=p
+e ~p/b33 transport-belt 138,6 S net=p
+e ~p/i0 fast-inserter 113,-3 net=p
+e ~p/i1 fast-inserter 119,-3 net=p
+e ~s/b0 transport-belt 128,-2 E net=s
+e ~s/b1 transport-belt 129,-2 E net=s
+e ~s/b2 transport-belt 130,-2 E net=s
+e ~s/b3 transport-belt 131,-2 E net=s
+e ~s/b4 transport-belt 132,-2 E net=s
+e ~s/b5 transport-belt 133,-2 E net=s
+e ~s/b6 transport-belt 134,-2 E net=s
+e ~s/b7 transport-belt 135,-2 E net=s
+e ~s/b8 transport-belt 136,-2 E net=s
+e ~s/b9 transport-belt 137,-2 E net=s
+e ~s/b10 transport-belt 138,-2 E net=s
+e ~s/b11 transport-belt 139,-2 E net=s
+e ~s/b12 transport-belt 140,-2 E net=s
+e ~s/b13 transport-belt 141,-2 E net=s
+e ~s/b14 transport-belt 142,-2 E net=s
+e ~s/b15 transport-belt 143,-2 E net=s
+e ~s/b16 transport-belt 144,-2 E net=s
+e ~s/b17 transport-belt 145,-2 E net=s
+e ~s/b18 transport-belt 146,-2 E net=s
+e ~s/b19 transport-belt 147,-2 S net=s
+e ~s/b20 transport-belt 147,-1 S net=s
+e ~s/b21 transport-belt 147,0 S net=s
+e ~s/b22 transport-belt 147,1 S net=s
+e ~s/b23 transport-belt 147,2 S net=s
+e ~s/b24 transport-belt 147,3 S net=s
+e ~s/b25 transport-belt 147,4 S net=s
+e ~s/b26 transport-belt 147,5 S net=s
+e ~s/b27 transport-belt 147,6 S net=s
+e ~s/i0 fast-inserter 128,-3 net=s
+e ~water/g0 pipe-to-ground 125,-7 E net=water
+e ~water/g1 pipe-to-ground 115,-7 W net=water
+e ~water/g2 pipe-to-ground 114,-7 E net=water
+e ~water/g3 pipe-to-ground 104,-7 W net=water
+e ~water/g4 pipe-to-ground 103,-7 E net=water
+e ~water/g5 pipe-to-ground 93,-7 W net=water
+e ~water/g6 pipe-to-ground 92,-7 E net=water
+e ~water/g7 pipe-to-ground 82,-7 W net=water
+e ~water/g8 pipe-to-ground 81,-7 E net=water
+e ~water/g9 pipe-to-ground 71,-7 W net=water
+e ~water/g10 pipe-to-ground 70,-7 E net=water
+e ~water/g11 pipe-to-ground 60,-7 W net=water
+e ~water/g12 pipe-to-ground 59,-7 E net=water
+e ~water/g13 pipe-to-ground 49,-7 W net=water
+e ~water/g14 pipe-to-ground 48,-7 E net=water
+e ~water/g15 pipe-to-ground 38,-7 W net=water
+e ~water/g16 pipe-to-ground 37,-7 E net=water
+e ~water/g17 pipe-to-ground 27,-7 W net=water
+e ~water/g18 pipe-to-ground 26,-7 E net=water
+e ~water/g19 pipe-to-ground 16,-7 W net=water
+e ~water/g20 pipe-to-ground 15,-7 E net=water
+e ~water/g21 pipe-to-ground 5,-7 W net=water
+e ~water/g22 pipe-to-ground 4,-7 E net=water
+e ~water/g23 pipe-to-ground -6,-7 W net=water
+e ~water/g24 pipe-to-ground -7,-7 E net=water
+e ~water/g25 pipe-to-ground -17,-7 W net=water
+e ~water/g26 pipe-to-ground -20,-8 S net=water
+e ~water/g27 pipe-to-ground -20,-18 net=water
+e ~water/g28 pipe-to-ground -20,-19 S net=water
+e ~water/g29 pipe-to-ground -20,-29 net=water
+e ~water/g30 pipe-to-ground -20,-30 S net=water
+e ~water/g31 pipe-to-ground -20,-40 net=water
+e ~water/p0 pipe 126,-7 S net=water
+e ~water/p1 pipe -18,-7 S net=water
+e ~water/p2 pipe -19,-7 S net=water
+e ~water/p3 pipe -20,-7 S net=water
+e ~water/p4 pipe -20,-41 S net=water
+e ~water/p5 pipe -20,-42 S net=water
+e ~water/p6 pipe -20,-43 S net=water
+e ~water/p7 pipe -20,-44 S net=water
+e ~water/p8 pipe -21,-44 S net=water

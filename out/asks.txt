@@ -1,11 +1,30 @@
-plant/steam_e            consumer plant/e1.steam                     60.000/s port
-plant/steam_e            consumer plant/e2.steam                     60.000/s port
-plant/steam_e            driver   plant/east.steam                  103.093/s port
-plant/steam_e            total    103.093/s
-plant/steam_w            consumer plant/w1.steam                     60.000/s port
-plant/steam_w            consumer plant/w2.steam                     60.000/s port
-plant/steam_w            driver   plant/west.steam                  103.093/s port
-plant/steam_w            total    103.093/s
-water                    consumer plant.water                       206.180/s port
-water                    driver   pump.out                          206.180/s port
-water                    total    206.180/s
+c                        driver   .coal                               1.500/s port
+c                        consumer p1.feed                             1.000/s port
+c                        consumer p2.feed                             1.000/s port
+c                        total    1.500/s
+crude                    consumer r1.in2                              0.000/s port
+crude                    consumer r2.in2                              0.000/s port
+crude                    consumer r3.in2                              0.000/s port
+crude                    consumer r4.in2                              0.000/s port
+crude                    driver   w1.out                              0.000/s port
+crude                    driver   w2.out                              0.000/s port
+crude                    driver   w3.out                              0.000/s port
+crude                    total    0.000/s
+gas                      consumer p1.in1                             20.000/s port
+gas                      consumer p2.in1                             20.000/s port
+gas                      driver   r1.out3                             9.000/s port
+gas                      driver   r2.out3                             9.000/s port
+gas                      driver   r3.out3                             9.000/s port
+gas                      driver   r4.out3                             9.000/s port
+gas                      consumer s1.in2                             30.000/s port
+gas                      total    36.000/s
+p                        consumer .plastic                            4.000/s policy
+p                        driver   p1.take                             2.000/s port
+p                        driver   p2.take                             2.000/s port
+p                        total    4.000/s
+s                        consumer .sulfur                             2.000/s policy
+s                        driver   s1.take                             2.000/s port
+s                        total    2.000/s
+water                    consumer s1.in1                             30.000/s port
+water                    driver   sea.out                            30.000/s port
+water                    total    30.000/s

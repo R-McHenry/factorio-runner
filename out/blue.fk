@@ -1,0 +1,59 @@
+import Assembler from "machines.fk"
+ca1 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(206, -5)
+ca2 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(214, -5)
+ca3 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(222, -5)
+gc1 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(210, -5)
+gc2 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(218, -5)
+ge1 = Assembler<entity=assembling-machine-2, recipe=iron-gear-wheel> @(228, -5)
+pi1 = Assembler<entity=assembling-machine-2, recipe=pipe> @(233, -5)
+cb1 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(203, -16)
+cb2 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(234, -16)
+rc1 = Assembler<entity=assembling-machine-2, recipe=advanced-circuit> @(207, -16)
+rc2 = Assembler<entity=assembling-machine-2, recipe=advanced-circuit> @(210, -16)
+rc3 = Assembler<entity=assembling-machine-2, recipe=advanced-circuit> @(213, -16)
+rc4 = Assembler<entity=assembling-machine-2, recipe=advanced-circuit> @(216, -16)
+rc5 = Assembler<entity=assembling-machine-2, recipe=advanced-circuit> @(219, -16)
+rc6 = Assembler<entity=assembling-machine-2, recipe=advanced-circuit> @(222, -16)
+rc7 = Assembler<entity=assembling-machine-2, recipe=advanced-circuit> @(225, -16)
+rc8 = Assembler<entity=assembling-machine-2, recipe=advanced-circuit> @(228, -16)
+rc9 = Assembler<entity=assembling-machine-2, recipe=advanced-circuit> @(231, -16)
+en1 = Assembler<entity=assembling-machine-2, recipe=engine-unit> @(204, -27)
+en2 = Assembler<entity=assembling-machine-2, recipe=engine-unit> @(207, -27)
+en3 = Assembler<entity=assembling-machine-2, recipe=engine-unit> @(210, -27)
+en4 = Assembler<entity=assembling-machine-2, recipe=engine-unit> @(213, -27)
+en5 = Assembler<entity=assembling-machine-2, recipe=engine-unit> @(216, -27)
+en6 = Assembler<entity=assembling-machine-2, recipe=engine-unit> @(219, -27)
+en7 = Assembler<entity=assembling-machine-2, recipe=engine-unit> @(222, -27)
+en8 = Assembler<entity=assembling-machine-2, recipe=engine-unit> @(225, -27)
+en9 = Assembler<entity=assembling-machine-2, recipe=engine-unit> @(228, -27)
+en10 = Assembler<entity=assembling-machine-2, recipe=engine-unit> @(231, -27)
+bl1 = Assembler<entity=assembling-machine-2, recipe=chemical-science-pack> @(202, -38)
+bl2 = Assembler<entity=assembling-machine-2, recipe=chemical-science-pack> @(205, -38)
+bl3 = Assembler<entity=assembling-machine-2, recipe=chemical-science-pack> @(208, -38)
+bl4 = Assembler<entity=assembling-machine-2, recipe=chemical-science-pack> @(211, -38)
+bl5 = Assembler<entity=assembling-machine-2, recipe=chemical-science-pack> @(214, -38)
+bl6 = Assembler<entity=assembling-machine-2, recipe=chemical-science-pack> @(217, -38)
+bl7 = Assembler<entity=assembling-machine-2, recipe=chemical-science-pack> @(220, -38)
+bl8 = Assembler<entity=assembling-machine-2, recipe=chemical-science-pack> @(223, -38)
+bl9 = Assembler<entity=assembling-machine-2, recipe=chemical-science-pack> @(226, -38)
+bl10 = Assembler<entity=assembling-machine-2, recipe=chemical-science-pack> @(229, -38)
+bl11 = Assembler<entity=assembling-machine-2, recipe=chemical-science-pack> @(232, -38)
+bl12 = Assembler<entity=assembling-machine-2, recipe=chemical-science-pack> @(235, -38)
+port iron: in iron-plate @(202, 4, s) rate=6/s
+port copper: in copper-plate @(211, 4, s) rate=6/s
+port plastic, sulfur: in plastic-bar | sulfur @(234, 4, s) rate=2.5/s
+port steel: in steel-plate @(243, 4, s) rate=1/s
+port blue: out chemical-science-pack @(196, -47, w)
+net fe: iron -> gc1.feed, gc2.feed, ge1.feed, pi1.feed
+net cu: copper -> ca1.feed, ca2.feed, ca3.feed, cb1.feed, cb2.feed
+net cable1: ca1.take, ca2.take, ca3.take -> gc1.feed, gc2.feed
+net cable2: cb1.take, cb2.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed, rc6.feed, rc7.feed, rc8.feed, rc9.feed
+net green: gc1.take, gc2.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed, rc6.feed, rc7.feed, rc8.feed, rc9.feed
+net pla: plastic -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed, rc6.feed, rc7.feed, rc8.feed, rc9.feed
+net gears: ge1.take -> en1.feed, en2.feed, en3.feed, en4.feed, en5.feed, en6.feed, en7.feed, en8.feed, en9.feed, en10.feed
+net pipes: pi1.take -> en1.feed, en2.feed, en3.feed, en4.feed, en5.feed, en6.feed, en7.feed, en8.feed, en9.feed, en10.feed
+net ste: steel -> en1.feed, en2.feed, en3.feed, en4.feed, en5.feed, en6.feed, en7.feed, en8.feed, en9.feed, en10.feed
+net eng: en1.take, en2.take, en3.take, en4.take, en5.take, en6.take, en7.take, en8.take, en9.take, en10.take -> bl1.feed, bl2.feed, bl3.feed, bl4.feed, bl5.feed, bl6.feed, bl7.feed, bl8.feed, bl9.feed, bl10.feed, bl11.feed, bl12.feed
+net redc: rc1.take, rc2.take, rc3.take, rc4.take, rc5.take, rc6.take, rc7.take, rc8.take, rc9.take -> bl1.feed, bl2.feed, bl3.feed, bl4.feed, bl5.feed, bl6.feed, bl7.feed, bl8.feed, bl9.feed, bl10.feed, bl11.feed, bl12.feed
+net sul: sulfur -> bl1.feed, bl2.feed, bl3.feed, bl4.feed, bl5.feed, bl6.feed, bl7.feed, bl8.feed, bl9.feed, bl10.feed, bl11.feed, bl12.feed
+net packs: bl1.take, bl2.take, bl3.take, bl4.take, bl5.take, bl6.take, bl7.take, bl8.take, bl9.take, bl10.take, bl11.take, bl12.take -> blue
