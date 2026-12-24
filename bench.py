@@ -53,14 +53,20 @@ class Shop:
                 m=min([200]+[STACK.get(a,50)//k for a,k,z in REC[r]['i'] if z=='item']+[max(1,STACK.get(r,50)//int(REC[r]['o'][0][1]))]); m=max(1,min(m,max(5,-(-c//max(1,len(s.p)//2)))))
                 while c>0: todo.append((r,min(c,m))); c-=m
             return todo
-        todo=split(jobs); stall=0
+        todo=split(jobs); stall=0; still={}; again=False
         run={}
         while todo or run:
             S=s.state(); st=g.stock()
             for i,n in g.owed().items(): st[i]=st.get(i,0)-n
             for k,(r,c,f0) in list(run.items()):
                 q=S[k]
-                if q and q['f']-f0>=c and q['o']==0 and not q['c']: del run[k]
+                if q and q['f']-f0>=c and q['o']==0 and not q['c']: del run[k]; still.pop(k,None)
+                elif not q or q['f']<f0 or not(q['c'] or q['o'] or q['i'] or q['p']):      # smashed and rebuilt, or robbed: 20 s of grace, then the rest is planned again
+                    still[k]=still.get(k,0)+tick
+                    if still[k]>=(20 if q and q['f']>=f0 else 4): del run[k]; still.pop(k); again=True
+                else: still.pop(k,None)
+            if again and not run:
+                again=False; jobs,lack=s.plan(want,g.stock()); todo=split([j for j in jobs if j[0] not in gone])
             for k in range(len(s.p)):
                 if k in run or not S[k] or S[k]['o'] or S[k]['c'] or S[k]['i'] or S[k]['p']: continue
                 for j,(r,c) in enumerate(todo):
