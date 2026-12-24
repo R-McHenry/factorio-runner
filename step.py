@@ -1,23 +1,23 @@
 """City building steps in the real game.  python challenge/step.py yard | ports | block i j | trains | check"""
 from city import *; from g import *
 PARKING = 1      # 1 once the depots are built and every train can reach one
-FAR = [(2, 2), (2, 0), (0, 0)]      # blocks whose far quarter needs a fourth port
+FAR = [(2, 2), (2, 0), (0, 0), (4, 4), (4, 3)]      # blocks whose far quarter needs a fourth port
 PHASE = [(i, j) for i in range(BOX[0]+1) for j in range(BOX[1]+1)]
 def yard(g, cells=PHASE, segs=None):
     Y, B = make(cells, segs or box_segs(0, 0, *BOX)); L = Y.out(); print('yard', L.clash[:4], L.bill()); print(L.paste(g)); return L
 def ports(g, cells=PHASE):
     """a roboport on (or by) every pad of the blocks; those that stand stay"""
     L = Layout(); P, C = stands(g); have_ = [tuple(map(float, l.split(','))) for l in g.lua("for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{force='player'}) do if e.name=='roboport' or e.name=='entity-ghost' and e.ghost_name=='roboport' then rcon.print(e.position.x..','..e.position.y) end end").split() if l]
-    import math
+    import math; ROAD = make(PHASE, box_segs(0, 0, *BOX))[0].out().occ      # no port on a street, built or not
     for c in cells:
         b = PLAN[c][1](*c) if c in PLAN else Block(*c)
         for px, py in PADS + [(58, 61)]*(c in FAR):
             X, Y = b.c(px, py)
             if any(math.dist((X+2, Y+2), h) < 14 for h in have_): continue
-            ok = [(x, y) for x in range(X-12, X+13) for y in range(Y-12, Y+13) if all((x+i, y+j) not in C and (b.L.occ.get((x+i, y+j)) or 'roboport') == 'roboport' for i in range(4) for j in range(4))]
+            ok = [(x, y) for x in range(X-12, X+13) for y in range(Y-12, Y+13) if all((x+i, y+j) not in C and (x+i, y+j) not in ROAD and (b.L.occ.get((x+i, y+j)) or 'roboport') == 'roboport' for i in range(4) for j in range(4))]
             if not ok: print('no room', c, px, py); continue
             q = min(ok, key=lambda o: math.dist(o, (X, Y))); L.at('roboport', *q, 4, 4); print(c, 'port at', q)
-    lay(g, L)
+    if L.ents: lay(g, L)
 def blocks(g, *cells):
     for c in cells:
         b = PLAN[c][1](*c); stops(c, b); M = Layout(); num = {}

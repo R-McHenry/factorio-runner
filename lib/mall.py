@@ -44,6 +44,11 @@ def mall(g, want, minutes, step=3, hook=None):
     guard(g); S = contents(g); print('short:', {k: f'{S.get(k, 0)}/{v}' for k, v in want.items() if S.get(k, 0) < v}); print({k: S.get(k, 0) for k in ('iron-plate', 'copper-plate', 'steel-plate', 'iron-gear-wheel', 'copper-cable', 'iron-stick', 'electronic-circuit', 'advanced-circuit', 'engine-unit', 'stone', 'stone-brick')})
 if __name__ == '__main__':
     g = main(); W = json.load(open(F)) if os.path.exists(F) else {}
-    for a in sys.argv[2:]: k, n = a.split('='); W[k] = int(n)
+    only = [a[5:].split(',') for a in sys.argv[2:] if a.startswith('only=')]
+    for a in sys.argv[2:]:
+        k, n = a.split('=')
+        if k != 'only': W[k] = int(n)
     json.dump(W, open(F, 'w'), indent=0); t = time.time()
-    mall(g, W, float(sys.argv[1]), hook=lambda: queue(g)); print(round(time.time()-t), 's'); print(stock(g))
+    if only: W = {k: v for k, v in W.items() if k in only[0]}
+    mall(g, W, float(sys.argv[1]), hook=lambda: queue(g)); print(round(time.time()-t), 's')
+    from drain import drain; print(drain(g)); print(stock(g))
