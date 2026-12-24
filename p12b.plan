@@ -22,7 +22,7 @@ from p12c
   game --file lua/ask.lua hub=ember firearm-magazine=800:100 iron-plate=600:200 ice=200:200
   request @-44,-116 requester-chest automation-science-pack=20 logistic-science-pack=20 chemical-science-pack=20 space-science-pack=20
   request @-64,-100 cargo-landing-pad space-science-pack=2000
-  when made space-science-pack >= 1000
+  when have space-science-pack >= 1000
   save p12e
 ]
 on helm repeat 2m when used space-platform-starter-pack >= 1 and time < 40h do game --file lua/helm.lua surface=platform-1 -1,-5 4,-3 4,2 -5,-3 -5,2 -4,4 -1,4 2,4
