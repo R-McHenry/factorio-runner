@@ -1,0 +1,6 @@
+# --- day 16: more steel, without coal: ten electric furnaces on the plates the ninth iron row cannot sell
+import ESteel from "lib.fk"
+steel4 = Stack<cell=ESteel, n=10> @(107, -48, rot 2)
+more feplate11: -> steel4[0].a_in
+more steel9: steel4[-1].p_out ->
+

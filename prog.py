@@ -34,7 +34,7 @@ def standing():
     return ONS + KEEP + "\n".join(GUNS + g2) + """
 on spent repeat 60m when time >= 5h do carry depleted-uranium-fuel-cell 40 out @-12,-14 --name nuclear-reactor
 on crew repeat 5m when have construction-robot >= 5 do carry construction-robot 5 in @8,8 --name roboport
-on irona repeat 3m when time >= 11h do carry iron-plate 100 in @2,44 --name assembling-machine-2
+on irona repeat 1m when time >= 11h do carry iron-plate 100 in @2,44 --name assembling-machine-2
 on ironb repeat 6m when time >= 11h do carry iron-plate 50 in @0,33 --name assembling-machine-1
 on ironc repeat 6m when time >= 11h do carry iron-plate 50 in @3,36 --name assembling-machine-1
 on irond repeat 20m when time >= 11h do carry iron-plate 50 in @0,39 --name assembling-machine-1
