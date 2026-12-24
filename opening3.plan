@@ -1,0 +1,334 @@
+# written by opening.py from opening.in
+from start
+game --file spider.lua go 60,-40
+cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until the boilers burn, the benches have the solar panels to themselves
+[ k: paste out/op0.fkp @0,0 ghosts          # first of all: the kit's two spare turbines on two boilers
+  bo: paste out/boil.fkp @0,0 ghosts
+  carry coal 32 in @-12,-43
+  carry coal 32 in @-8,-43
+  paste out/power1.fkp @0,0 ghosts
+  carry uranium-fuel-cell 50 in @-12,-14
+  when made stone-furnace >= 2
+  recipe @25,11 assembling-machine-1 boiler
+  carry stone-furnace 2 in @25,11
+  carry pipe 8 in @25,11
+  when made boiler >= 2
+  at +4s
+  recipe @25,11 assembling-machine-1 stone-furnace
+  when made stone-furnace >= 7 and built bo
+  paste out/op_melt.fkp @0,0 ghosts
+  carry coal 5 in @2,4
+  carry coal 5 in @0,4
+  carry coal 5 in @-2,4
+  carry coal 5 in @-4,4
+  carry coal 5 in @-6,4
+  carry coal 8 in @-1,9
+  carry coal 8 in @-3,9
+  carry coal 8 in @-5,9
+  carry coal 8 in @-7,9
+  when made stone-furnace >= 24
+  decon 24,10,26,12
+  paste out/op_ec.fkp @0,0 ghosts
+  when made electronic-circuit >= 24 and made iron-gear-wheel >= 40
+  decon 22,-2,24,0                      # the gears' machine goes to the bench that builds; the lane holds what red packs need
+  l: paste out/op_lab.fkp @0,0 ghosts
+  paste out/op_labs.fkp @0,0 ghosts
+  when built l
+  when made transport-belt >= 20
+  recipe @32,-1 assembling-machine-1 lab
+  carry transport-belt 8 in @32,-1
+  when made lab >= 1 and made electronic-circuit >= 34
+  decon 22,5,24,7
+  decon 26,5,28,7
+  paste out/op_r28.fkp @0,0 ghosts
+  paste out/op_r25.fkp @0,0 ghosts
+  when made lab >= 2
+  decon 31,-2,33,0
+  paste out/op_gear.fkp @0,0 ghosts
+  research automation electric-mining-drill
+  when research automation
+  decon 25,-2,27,0
+  b: paste out/op_am.fkp @0,0 ghosts
+  when built b
+  carry electronic-circuit 18 in @32,-1      # what the bench held when it made labs came back to the chests
+  when made assembling-machine-1 >= 2
+  paste out/op_cable.fkp @0,0 ghosts
+  paste out/op_ec.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 4
+  paste out/op_r25.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 8
+  recipe @32,-1 assembling-machine-1 transport-belt
+  when research electric-mining-drill
+  recipe @32,-1 assembling-machine-1 electric-mining-drill
+  carry electronic-circuit 12 in @32,-1
+  i2d: paste out/iron2d.fkp @0,0 ghosts
+  when made electric-mining-drill >= 9
+  i2e: paste out/iron2e.fkp @0,0 ghosts
+  when made electric-mining-drill >= 13
+  recipe @32,-1 assembling-machine-1 long-handed-inserter
+  carry inserter 6 in @32,-1
+  when made long-handed-inserter >= 6
+  recipe @32,-1 assembling-machine-1 transport-belt
+  decon 26,-4,26,-3
+  paste out/mall1.fkp @0,0 ghosts
+  decon 28,-2,30,0                      # no more red packs until the copper mine runs: the kit's copper goes into circuits
+  p3: paste out/port3.fkp @0,0 ghosts
+  m0: paste out/mall0.fkp @0,0 ghosts
+  ml: paste out/mall2l.fkp @0,0 ghosts
+  when built ml
+  carry inserter 6 in @46,6
+  ma: paste out/mall2a.fkp @0,0 ghosts
+  md: paste out/mall2d.fkp @0,0 ghosts
+  when built ma
+  paste out/op_kiln.fkp @0,0 ghosts
+  cu: paste out/copper2.fkp @0,0 ghosts
+  cud: paste out/copper2d.fkp @0,0 ghosts
+  pcu: paste out/platecu2.fkp @0,0 ghosts
+  t2: paste out/trunk2.fkp @0,0 ghosts
+  st: paste out/sticks.fkp @0,0 ghosts
+  decon 3,9,4,9                         # the kit's empty chests: every chest that robots reach is needed elsewhere
+  decon 4,8,4,8
+  when built cu
+  paste out/op_r28.fkp @0,0 ghosts       # copper again: one bench of red packs for the first techs
+  research logistics logistic-science-pack steel-processing
+  i2b: paste out/iron2b.fkp @0,0 ghosts
+  recipe @32,-1 assembling-machine-1 assembling-machine-1
+  when made assembling-machine-1 >= 18
+  recipe @32,-1 assembling-machine-1 transport-belt
+  when built cud
+  c1: paste out/coal1.fkp @0,0 ghosts
+  c2: paste out/coal2.fkp @0,0 ghosts
+  q: paste out/quarry.fkp @0,0 ghosts
+  mb: paste out/mall2b.fkp @0,0 ghosts
+  when built mb
+  mc: paste out/mall2c.fkp @0,0 ghosts
+  m3: paste out/mall3.fkp @0,0 ghosts
+  when built i2b
+  i3: paste out/iron3.fkp @0,0 ghosts       # iron first: a line pays for itself in three minutes
+  i3d: paste out/iron3d.fkp @0,0 ghosts
+  when built i3
+  pl3: paste out/plate3.fkp @0,0 ghosts
+  gf: paste out/gearfeed.fkp @0,0 ghosts
+  when built gf and built pl3
+  decon 22,1,22,1
+  decon 25,1,25,1
+  cu2: paste out/copper2b.fkp @0,0 ghosts
+  p2: paste out/power2.fkp @0,0 ghosts
+  when built c2 and built cu2
+  decon 21,0,21,1                       # the smelters feed the mall now
+  decon 21,3,21,4
+  decon 22,10,28,12
+  paste out/coaltap.fkp @0,0 ghosts
+  i1: paste out/iron1.fkp @0,0 ghosts
+  i1d: paste out/iron1d.fkp @0,0 ghosts
+  p1: paste out/plate1.fkp @0,0 ghosts
+  s0: paste out/sci0.fkp @0,0 ghosts
+  l0: paste out/labs0.fkp @0,0 ghosts
+  when built s0
+  red: paste out/red.fkp @0,0 ghosts
+  l1: paste out/labs1.fkp @0,0 ghosts
+  when built red
+  decon 22,-12,31,-6
+  research logistics logistic-science-pack steel-processing fast-inserter automation-2 fluid-handling oil-gathering
+  gr: paste out/green.fkp @0,0 ghosts
+  s0t: paste out/st0.fkp @0,0 ghosts
+  gb: paste out/gearbox.fkp @0,0 ghosts
+  m4: paste out/mall4.fkp @0,0 ghosts
+  paste out/mallfeed.fkp @0,0 ghosts
+  paste out/gearhands.fkp @0,0 ghosts
+  when built gr
+  l2: paste out/labs2.fkp @0,0 ghosts
+]
+[ when built bo                          # nothing else before this: a robot has a minute in the air, and the port nothing to charge it with
+  wire @8,11 medium-electric-pole @10,14 medium-electric-pole copper
+  paste out/op1.fkp @0,0 ghosts
+  port1: paste out/port1.fkp @0,0 ghosts
+  when built port1
+  paste out/burn.fkp @0,0 ghosts
+  carry coal 8 in @-10,67 --name burner-mining-drill
+  carry coal 8 in @-10,69 --name burner-mining-drill
+  carry coal 8 in @-14,70 --name burner-mining-drill
+  carry coal 8 in @-10,71 --name burner-mining-drill
+  carry coal 8 in @-14,72 --name burner-mining-drill
+  carry coal 8 in @-10,73 --name burner-mining-drill
+  carry coal 8 in @-14,74 --name burner-mining-drill
+  carry coal 8 in @39,60 --name burner-mining-drill
+  carry coal 8 in @34,56 --name burner-mining-drill
+  carry coal 8 in @36,56 --name burner-mining-drill
+  paste out/trunk1.fkp @0,0 ghosts
+  paste out/iron2.fkp @0,0 ghosts
+  paste out/plate2.fkp @0,0 ghosts
+  at +90s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+  at +130s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+  at +130s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+  at +130s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+  at +130s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+  at +130s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+  at +130s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+  at +130s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+  at +130s
+  carry coal 5 in @-10,67 --name burner-mining-drill
+  carry coal 5 in @-10,69 --name burner-mining-drill
+  carry coal 5 in @-14,70 --name burner-mining-drill
+  carry coal 5 in @-10,71 --name burner-mining-drill
+  carry coal 5 in @-14,72 --name burner-mining-drill
+  carry coal 5 in @-10,73 --name burner-mining-drill
+  carry coal 5 in @-14,74 --name burner-mining-drill
+  carry coal 5 in @39,60 --name burner-mining-drill
+  carry coal 5 in @34,56 --name burner-mining-drill
+  carry coal 5 in @36,56 --name burner-mining-drill
+]
+[ when built bo
+  at +580s
+  decon -9,1,2,5          # the kit's ore is smelted: its chests and furnaces go on
+  at +200s
+  decon -9,6,2,11
+]
+[ at 32m
+  save rg
+]
+[ when research logistics      # the lone red bench makes gears instead: two gear machines are full, and the science line brings red later
+  decon 28,1,29,1
+  decon 29,-4,29,-3
+  recipe @29,-1 assembling-machine-1 iron-gear-wheel
+  at +10s
+  paste out/gearbox.fkp @0,0 ghosts
+]
+[ at 22m42s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 22m52s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 23m02s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 23m12s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 23m22s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 23m32s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 23m42s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 23m52s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 24m02s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 24m12s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 24m22s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 24m32s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 24m42s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 24m52s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 25m02s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 25m12s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 25m22s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 25m32s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 25m42s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 25m52s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 26m02s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 26m12s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 26m22s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 26m32s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 26m42s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 26m52s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 27m02s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 27m12s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 27m22s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 27m32s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 27m42s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 27m52s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 28m02s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 28m12s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 28m22s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 28m32s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 28m42s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 28m52s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 29m02s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 29m12s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 29m22s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 29m32s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 29m42s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 29m52s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 30m02s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 30m12s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 30m22s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 30m32s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 30m42s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 30m52s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 31m02s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 31m12s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 31m22s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 31m32s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 31m42s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 31m52s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+[ at 32m02s, game --file sp.lua transport-belt=120 inserter=40 long-handed-inserter=20 stone-furnace=24 small-electric-pole=20 underground-belt=6 splitter=2 ]
+end 32m10s
