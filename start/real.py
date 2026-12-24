@@ -70,7 +70,7 @@ rcon.print((n==0 and lo>0.8 and i.get_item_count("explosive-rocket")>=%d and "RE
 @step
 def ready():
     """FOLDER ready ROCKETS MINUTES: waits until the spares are aboard, the engines' tanks full and so many rockets made"""
-    want = [dict(name=n, quality=q, want=w) for n, q, w in (("space-platform-foundation", "normal", 3400), ("stone-wall", "legendary", 2100), ("asteroid-collector", "legendary", 110), ("railgun-turret", "legendary", 190), ("repair-pack", "normal", 3500), ("carbon", "normal", 250), ("iron-ore", "normal", 550), ("railgun-ammo", "normal", 200), ("thruster", "legendary", 40))]
+    want = [dict(name=n, quality=q, want=w) for n, q, w in (("space-platform-foundation", "normal", 3400), ("stone-wall", "legendary", 1450), ("asteroid-collector", "legendary", 95), ("ice", "normal", 1), ("railgun-turret", "legendary", 190), ("repair-pack", "normal", 3200), ("carbon", "normal", 250), ("iron-ore", "normal", 550), ("railgun-ammo", "normal", 200), ("thruster", "legendary", 40))]
     for i in range(int(sys.argv[4])):
         go("60s"); a = lua(READY % (json.dumps(want), int(sys.argv[3]))); print(a, flush=True)
         if a.startswith("READY"): break

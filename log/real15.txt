@@ -21,3 +21,39 @@ tick 42145 at nauvis tiles 3583 left 0 {}
   hub free 281: pipe2 fluoroketone-cold-barrel180 fusion-power-cell1 firearm-magazine800
 asked for 34 things
 pasted over: 1070 ghosts
+tick 106945 at nauvis tiles 3583 left 0 {}
+  {["assembling-machine-3 full_output"] = 1, ["assembling-machine-3 item_ingredient_shortage"] = 14, ["cryogenic-plant fluid_ingredient_shortage"] = 1, ["cryogenic-plant item_ingredient_shortage"] = 1, ["fusion-generator working"] = 8, ["fusion-reactor full_output"] = 1, ["fusion-reactor low_input_fluid"] = 1, ["solar-panel working"] = 4}
+  hub free 149: turbo-transport-belt606 turbo-underground-belt11 turbo-splitter12 long-handed-inserter12 fast-inserter30 bulk-inserter140 stack-inserter51 substation50 pipe421 pipe-to-ground104 pump12 solar-panel8 fusion-reactor4 fusion-generator15 foundry44 assembling-machine-336 chemical-plant6 cryogenic-plant9 beacon57 speed-module-3156 efficiency-module-312 productivity-module-3100 iron-ore32 copper-ore16 fluoroketone-cold-barrel191 fusion-power-cell50 space-platform-foundation3400 asteroid-collector124 crusher16 thruster41 stone-wall98 gun-turret30 rocket-turret90 railgun-turret218
+tick 106945 left 0 {} | {["fusion-generator full_output"] = 1, ["fusion-generator working"] = 3, ["fusion-reactor working"] = 1, ["rocket-silo launching_rocket"] = 5, ["rocket-silo preparing_rocket_for_launch"] = 1, ["rocket-silo waiting_to_launch_rocket"] = 10} launched 515
+changed 6
+rockets below 1000: 4 hands
+speed limit 250, wires that did not reach: 0
+asked for 40 things
+waiting 110545 tanks 1.00 rockets 0 rounds 0 mags 0 free 129 short {carbon = "0/250", ["iron-ore"] = "88/550", ["railgun-ammo"] = "0/200", ["repair-pack"] = "0/3500"}
+waiting 114145 tanks 1.00 rockets 0 rounds 0 mags 0 free 121 short {carbon = "0/250", ["iron-ore"] = "0/550", ["railgun-ammo"] = "0/200", ["repair-pack"] = "100/3500"}
+waiting 117745 tanks 1.00 rockets 0 rounds 0 mags 328 free 89 short {["iron-ore"] = "180/550", ["railgun-ammo"] = "0/200", ["repair-pack"] = "1300/3500"}
+waiting 121345 tanks 1.00 rockets 0 rounds 0 mags 928 free 61 short {["iron-ore"] = "0/550", ["railgun-ammo"] = "0/200", ["repair-pack"] = "1500/3500"}
+waiting 124945 tanks 1.00 rockets 0 rounds 0 mags 928 free 27 short {["iron-ore"] = "0/550", ["railgun-ammo"] = "0/200", ["repair-pack"] = "2900/3500"}
+waiting 128545 tanks 1.00 rockets 0 rounds 0 mags 928 free 54 short {carbon = "48/250", ["iron-ore"] = "0/550", ["railgun-ammo"] = "0/200"}
+waiting 132145 tanks 1.00 rockets 16 rounds 0 mags 928 free 62 short {["iron-ore"] = "0/550", ["railgun-ammo"] = "0/200"}
+waiting 135745 tanks 1.00 rockets 380 rounds 0 mags 928 free 42 short {["iron-ore"] = "216/550", ["railgun-ammo"] = "0/200"}
+waiting 139345 tanks 1.00 rockets 1024 rounds 0 mags 928 free 30 short {["iron-ore"] = "0/550", ["railgun-ammo"] = "0/200"}
+waiting 142945 tanks 1.00 rockets 1024 rounds 0 mags 928 free 46 short {["iron-ore"] = "0/550", ["railgun-ammo"] = "0/200"}
+waiting 146545 tanks 1.00 rockets 1024 rounds 356 mags 928 free 7 short {["iron-ore"] = "0/550"}
+waiting 150145 tanks 1.00 rockets 1024 rounds 356 mags 928 free 0 short {["iron-ore"] = "0/550"}
+waiting 153745 tanks 1.00 rockets 1024 rounds 356 mags 928 free 0 short {["iron-ore"] = "0/550"}
+waiting 157345 tanks 1.00 rockets 1024 rounds 356 mags 928 free 0 short {["iron-ore"] = "0/550"}
+rockets below 0: 4 hands
+route set; 2
+tick 159145 on_the_path at nil on nauvis-gleba d 0.5008 v 252 tiles 3583 lost 0+0 hub 5000 rounds 356 rockets 976 mags 928 Fe 0 C 1150 Cu 0 floor 3400 walls 2198 coll 124 rails 218 S 250 free 0 repair 3600 dry {}
+tick 160945 on_the_path at nil on nauvis-gleba d 0.7794 v 45 tiles 3583 lost 0+0 hub 5000 rounds 356 rockets 752 mags 928 Fe 0 C 1250 Cu 0 floor 3400 walls 2198 coll 124 rails 218 S 250 free 0 repair 3600 dry {}
+tick 162745 on_the_path at nil on nauvis-gleba d 0.8271 v 10 tiles 3583 lost 0+0 hub 5000 rounds 356 rockets 704 mags 928 Fe 0 C 1250 Cu 0 floor 3400 walls 2198 coll 124 rails 218 S 250 free 0 repair 3600 dry {}
+tick 164545 on_the_path at nil on nauvis-gleba d 0.8471 v 10 tiles 3583 lost 0+0 hub 5000 rounds 356 rockets 704 mags 928 Fe 0 C 1250 Cu 0 floor 3400 walls 2198 coll 124 rails 218 S 250 free 0 repair 3600 dry {}
+tick 166345 on_the_path at nil on nauvis-gleba d 0.8671 v 10 tiles 3583 lost 0+0 hub 5000 rounds 356 rockets 704 mags 928 Fe 0 C 1250 Cu 0 floor 3400 walls 2198 coll 124 rails 218 S 250 free 0 repair 3600 dry {}
+tick 168145 on_the_path at nil on nauvis-gleba d 0.8871 v 10 tiles 3583 lost 0+0 hub 5000 rounds 356 rockets 688 mags 928 Fe 0 C 1300 Cu 0 floor 3400 walls 2198 coll 124 rails 218 S 250 free 0 repair 3600 dry {}
+tick 169945 on_the_path at nil on nauvis-gleba d 0.9071 v 10 tiles 3583 lost 0+0 hub 5000 rounds 356 rockets 688 mags 928 Fe 0 C 1300 Cu 0 floor 3400 walls 2198 coll 124 rails 218 S 250 free 0 repair 3600 dry {}
+tick 171745 on_the_path at nil on nauvis-gleba d 0.9271 v 10 tiles 3583 lost 0+0 hub 5000 rounds 356 rockets 688 mags 928 Fe 0 C 1300 Cu 0 floor 3400 walls 2198 coll 124 rails 218 S 250 free 0 repair 3600 dry {}
+tick 173545 on_the_path at nil on nauvis-gleba d 0.9471 v 10 tiles 3583 lost 0+0 hub 5000 rounds 356 rockets 688 mags 928 Fe 0 C 1300 Cu 0 floor 3400 walls 2198 coll 124 rails 218 S 250 free 0 repair 3600 dry {}
+tick 175345 on_the_path at nil on nauvis-gleba d 0.9671 v 10 tiles 3583 lost 0+0 hub 5000 rounds 356 rockets 688 mags 928 Fe 0 C 1300 Cu 0 floor 3400 walls 2198 coll 124 rails 218 S 250 free 0 repair 3600 dry {}
+tick 177145 on_the_path at nil on nauvis-gleba d 0.9871 v 10 tiles 3583 lost 0+0 hub 5000 rounds 356 rockets 688 mags 928 Fe 0 C 1300 Cu 0 floor 3400 walls 2198 coll 124 rails 218 S 250 free 0 repair 3600 dry {}
+tick 178945 waiting_for_departure at gleba on nil d 0.0000 v 1 tiles 3583 lost 0+0 hub 5000 rounds 356 rockets 688 mags 928 Fe 0 C 1300 Cu 0 floor 3400 walls 2198 coll 124 rails 218 S 250 free 0 repair 3600 dry {}
