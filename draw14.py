@@ -54,7 +54,9 @@ for i, (x, a, b) in enumerate(ends):
     wander(c2, (x, a), (x, top + (1 if i else 0)), last="N" if i else "E", first="N")
     if i == 0: head = x
 c2.path([(head + 1, top), (-374, top)])
-wander(c2, (-373, top), (-31, 57), last="E", first="E", box=(-440, 60 - 10, 0, 200))
+wander(c2, (-373, top), (-373, 103), last="N", first="E")
+wander(c2, (-373, 102), (-61, 102), last="E", first="N")
+wander(c2, (-60, 102), (-31, 57), last="E", first="E")
 c2.put("splitter", -30, 57, "E"); c2.path([(-29, 57), (-28, 57)]); c2.path([(-29, 56), (-26, 56)])
 c2.cover(MP); c2.write()
 # the iron array's plates are copper from now on: its way to the bus's iron row is cut, a new one goes to the copper row's far end

@@ -36,14 +36,25 @@ The eastern mine ran, its smoke reached nests at (384,-128), (192,-288) and (480
 home's two iron columns ran out at about 8h20, so the mall made no rounds, no guns, no drills; and the first paste of guns had been refused because the map there was not made yet.
 `hold` starts again from 7h37: iron to the head of the bus, rounds and 55 guns first.
 
+### The line that stands (each row is a save the next plan starts from; all of it played)
+| plan → save | game time | what it did |
+|---|---|---|
+| hold → held, westports | 8h28 | iron to the head of the bus, 55 guns, roboport chain to the far west |
+| stand → manned | 8h35 | gc2, rc2 |
+| war → (hand) warx | 10h12 | military packs, laser-turret researched 9h30, 42 lasers east, others following |
+| after → west | 10h33 | western copper mined (900 plates a minute), western lasers |
+| after2 | from west | lasers3 (east wall x=276), second belt of western copper into the idle iron array, then logistic-system and on |
+
+Given up on the way: stand's later saves, `bots`, `bots2` (gun-only defence in the west ran out of rounds, home's grid was cut at 11h);
+`after` beyond `west` (a raid came in between x=272, y -10 and 60 at 11h40 and took 1260 entities).
+
 Where things stand: bus rows 25 copper, 29 iron, 33 circuits, 34 steel, 37 red circuits, x 37 to 171. Purple/yellow block (172..262, 16..110), southern oil (172..262, 112..160),
-its wells (168..192, 234..244), eastern iron ore (276..303, -68..-42) with smelting at (196..270, -65..-20), labs (115..157, 66..80).
+its wells (168..192, 234..244), eastern iron ore (276..303, -68..-42) with smelting at (196..270, -65..-20), labs (115..157, 66..80),
+western copper (-428..-384, 194..238), its ore along y 101 and 102 to the home arrays.
 
 ## Only drawn so far (not yet played, unless the table above says so)
-- `plant2`: the reactor's other half, 20 to 40 MW. `iron3`: eastern iron, 15 plates/s to the bus and up to 3 steel/s.
-- `gc2`, `rc2`: 8 green and 1.5 red circuits a second more. `guard`: 30 gun turrets on the north side.
-- `benches`, `concrete`, `silobench`, `silo`: robot-fed, wait for logistic-system.
-- `draw8.py` / `copperw`: 8.6M copper field at (-406,216), one belt of ore to the home arrays.
+- `chests` again, `coalshelf`, `benches`, `concrete`, `better`, `bat2`, `sunmake`, `silobench`, `silo`: robot-fed, wait for logistic-system.
+- `sun0..sun23`: solar tiles, about 1 MW each on average; the 48 fuel cells left last to about game hour 15.
 
 ## Lessons
 - A small pole needs wood: 11 missing small poles kept `built` waiting and cost two game hours. Medium poles from then on.
@@ -59,3 +70,5 @@ its wells (168..192, 234..244), eastern iron ore (276..303, -68..-42) with smelt
 - The home iron patch (279k) lasts about eight hours at 15 a second with only two mining columns on it; watch it by 6h.
 - The toolkit's router does a block of 700 pieces in 5 s; everything since blue is routed, only the bus is drawn by hand.
 - The kit's spidertron takes chests' content into its trunk; it is sent away at 30,-50 at second 5.
+- Guns alone lose to steady raids; lasers with guns in front hold where they stand, and raids then find the gap: close the whole side.
+- `challenge/look.sh SECONDS [REGEX]` is one page on how the game stands (alerts, power, ghosts, machines, output).
