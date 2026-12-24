@@ -4,7 +4,8 @@ on beat repeat 1m when ghosts >= 0 do game --file lua/beat.lua
 on look repeat 12m when ghosts >= 0 do game --file lua/state.lua
 on sky repeat 12m when ghosts >= 0 do game --file lua/space.lua
 on keep repeat 1m when alert no-research do research speed-module planet-discovery-vulcanus planet-discovery-gleba automation-3 worker-robots-speed-3 electric-energy-distribution-2 circuit-network mining-productivity-3 research-speed-1 research-speed-2
-[ paste out/yardjoin.fkp @0,0 ghosts
+[ game --file lua/asks.lua off -22,96 -18,96 -15,96 -11,96 -11,105 -8,105 -33,114,-20,114 -29,123 -25,123 -22,123 -15,123 -8,123 -33,132,-6,132          # fifty carriers cannot feed two yards at once: what makes carriers, weapons and chests comes first
+  paste out/yardjoin.fkp @0,0 ghosts
   first: paste out/guard4a.fkp @0,0 ghosts
   game --file lua/research.lua planet-discovery-fulgora speed-module planet-discovery-vulcanus electric-energy-distribution-2 worker-robots-speed-3 planet-discovery-gleba
   when built first
@@ -53,6 +54,16 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   paste out/way_copper.fkp @0,0 ghosts
 ]
 [ # the second bench: the freighter's pack and parts
+  recipe @17,53 assembling-machine-2 flying-robot-frame
+  carry battery 70 in @14,52 --name iron-chest
+  carry electric-engine-unit 35 in @14,53 --name iron-chest
+  carry steel-plate 35 in @14,54 --name iron-chest
+  carry electronic-circuit 105 in @20,52 --name iron-chest
+  carry advanced-circuit 72 in @20,53 --name iron-chest
+  when made flying-robot-frame >= 36
+  recipe @17,53 assembling-machine-2 logistic-robot
+  carry flying-robot-frame 36 in @14,52 --name iron-chest
+  when made logistic-robot >= 40
   when have copper-cable >= 60
   recipe @17,53 assembling-machine-2 substation
   carry copper-cable 40 in @14,52 --name iron-chest
@@ -116,26 +127,21 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   carry logistic-robot 12 in @-34,55 --name roboport
 ]
 [ # and builders
-  when have construction-robot >= 10
-  carry construction-robot 10 in @4,49 --name roboport
-  at +30s
+  when made construction-robot >= 12
   when have construction-robot >= 10
   carry construction-robot 10 in @-34,55 --name roboport
   at +30s
   when have construction-robot >= 10
-  carry construction-robot 10 in @8,8 --name roboport
+  carry construction-robot 10 in @4,49 --name roboport
   at +30s
   when have construction-robot >= 10
   carry construction-robot 10 in @2,96 --name roboport
   at +30s
   when have construction-robot >= 10
-  carry construction-robot 10 in @4,122 --name roboport
-  at +30s
-  when have construction-robot >= 10
   carry construction-robot 10 in @8,-42 --name roboport
   at +30s
   when have construction-robot >= 10
-  carry construction-robot 10 in @-38,8 --name roboport
+  carry construction-robot 10 in @-88,8 --name roboport
 ]
 [ when made utility-science-pack >= 3 and made production-science-pack >= 3 and made military-science-pack >= 100
   save yard2
@@ -230,6 +236,9 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   when made recycler >= 16
   game --file out/cargo_fulgora.lua pad=-172,-64 trip=3
   game --file out/cargo_fulgora.lua hub=swallow trip=3
+]
+[ when made logistic-robot >= 90
+  game --file lua/asks.lua on -22,96 -18,96 -15,96 -11,96 -11,105 -8,105 -29,123 -25,123 -22,123 -15,123 -8,123 -33,132,-6,132
 ]
 on boardf repeat 5m when done foldf and stands spidertron >= 1 do game --file lua/spider.lua board x=6 y=34 ship=swallow aboard=cargo-landing-pad:1,roboport:3,lightning-rod:14,accumulator:48,storage-chest:40,medium-electric-pole:58,construction-robot:50,logistic-robot:100
 on upf repeat 10m when done foldf and stands burner-mining-drill < 1 do game --file lua/spider.lua launch x=6 y=34 platform=swallow with=spidertron
