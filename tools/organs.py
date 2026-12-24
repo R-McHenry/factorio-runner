@@ -162,7 +162,7 @@ def bench(want, need, recipe=None, am="assembling-machine-1", hand=False, bar=12
     c = Cell()
     c.add("rq", "requester-chest", 0, 0, request_filters={"sections": [{"index": 1, "filters": [
         {"index": i + 1, "name": n, "quality": "normal", "comparator": "=", "count": k} for i, (n, k) in enumerate(need.items())]}]})
-    c.add("in", "inserter", 1, 0, W)
+    c.add("in", "fast-inserter", 1, 0, W)
     if hand:   # before there are combinators: the recipe is set by hand
         c.add("am", am, 2, 0, recipe=recipe)
     else:
@@ -174,6 +174,27 @@ def bench(want, need, recipe=None, am="assembling-machine-1", hand=False, bar=12
         c.add("want", "constant-combinator", 0, 1, **constant(want))
         c.green("want", "am")
         c.red("pole", "am")
+    return c
+
+
+def wafer(am="assembling-machine-1"):
+    """Circuits from a belt of iron | copper (y=0, east), out on y=1 (west): two pairs of cable and circuit machines,
+    three arms between them. About 1.6 a second. 8 long; stands at the head of a line, does not grow."""
+    c = Cell()
+    for i in range(8):
+        c.add(f"f{i}", "transport-belt", i, 0, E), c.add(f"p{i}", "transport-belt", i, 1, W)
+    for k, y in (("n", -4), ("s", 3)):
+        c.add(k + "w", am, 0, y, recipe="copper-cable"), c.add(k + "c", am, 4, y, recipe="electronic-circuit")
+        for j in range(3):
+            c.add(f"{k}h{j}", "inserter", 3, y + j, W)
+    for k, x in (("a", 0), ("b", 1), ("i", 4)):
+        c.add("n" + k, "inserter", x, -1, S)
+    c.add("no", "long-handed-inserter", 5, -1, N)
+    for k, x in (("a", 0), ("b", 1), ("i", 4)):
+        c.add("s" + k, "long-handed-inserter", x, 2, N)
+    c.add("so", "inserter", 5, 2, S)
+    c.add("pa", "medium-electric-pole", 3, -1), c.add("pole", "medium-electric-pole", 3, 2)
+    c.copper("pa", "pole")
     return c
 
 

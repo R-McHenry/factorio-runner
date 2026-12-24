@@ -61,7 +61,7 @@ BENCHES = [  # want, need, first recipe, slots of the chest. All recipes of one 
     ({}, {"iron-plate": 50}, "iron-gear-wheel", 1),                                                         # 0 until the gear works stand
     ({}, {"copper-plate": 50}, "copper-cable", 1),                                                          # 1 until the cable works stands
     ({}, {"iron-plate": 30, "copper-cable": 90}, "electronic-circuit", 1),                                  # 2
-    ({"assembling-machine-1": 7, "electric-mining-drill": 8, "inserter": 30, "blueprint-deployer": 3},
+    ({"assembling-machine-1": 9, "electric-mining-drill": 8, "inserter": 30, "blueprint-deployer": 3},
      {"iron-plate": 60, "iron-gear-wheel": 40, "electronic-circuit": 30}, "assembling-machine-1", 12),      # 3
     ({}, {"iron-plate": 30, "iron-gear-wheel": 30}, "transport-belt", 2),                                   # 4
     ({}, {"copper-plate": 20, "iron-gear-wheel": 20}, "automation-science-pack", 1),                        # 5 until the packs organ runs
@@ -73,7 +73,7 @@ BENCHES = [  # want, need, first recipe, slots of the chest. All recipes of one 
     ({}, {"iron-plate": 20, "transport-belt": 10}, "underground-belt", 1),                                  # 10
     ({}, {"steel-plate": 6, "iron-stick": 12, "copper-cable": 10}, "medium-electric-pole", 1),              # 11
 ]
-LIMIT = {0: 30, 1: 60, 2: 100, 4: 150, 5: 20, 7: 25, 9: 4, 10: 8, 11: 12}   # out-hands stop at this stock
+LIMIT = {0: 30, 1: 60, 2: 90, 3: 2, 4: 60, 5: 20, 7: 25, 9: 4, 10: 8, 11: 12}   # out-hands stop at this stock
 AUTO = (3, 6)   # benches whose recipe the wires choose
 
 
@@ -238,11 +238,17 @@ def parts():
     kl.add("m", "assembling-machine-1", 59, -9, recipe="stone-furnace")
     kl.add("o", "inserter", 60, -6, N), kl.add("c", "passive-provider-chest", 60, -5, bar=1)
     # -- science
+    wf = part("wafer")   # circuits first, then the packs line goes on from its end
+    wf.merge(wafer(), 14, 36, "w_")
+    wf.add("tp", M, 11, 33, again=True), wf.copper("tp", "w_pa")
+    wf.run("head", [(12, 36), (13, 36)])
+    wf.run("out", [(13, 37), (13, 38)])
+    wf.add("ci", "fast-inserter", 13, 39, N), chest(wf, "cc", 13, 40, "electronic-circuit", 4)
     f = part("packs")
     c, o, _ = flower(6, linked=False)
-    f.merge(c, 14, 36, "f_")
-    f.add("tp", M, 11, 33, again=True), f.copper("tp", "f_p1")
-    f.run("head", [(12, 36), (13, 36)])
+    f.merge(c, 22, 36, "f_")
+    f.add("tp", M, 17, 35, again=True), f.copper("tp", "f_p1")
+    f.run("gl", [(21, 26), (14, 26)]), f.run("rl", [(21, 42), (14, 42)])
     f.under("g", 13, 26, 9, 26, W)
     f.run("gb", [(8, 26), (8, 35)])
     b = part("labs")

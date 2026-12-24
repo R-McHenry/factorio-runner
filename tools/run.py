@@ -128,7 +128,7 @@ class Run:
         self.say(f"know {r['known']} {r['tech']} {r['prog']:.0%} | {n} | {h} | red {r['made']['automation-science-pack']} green {r['made']['logistic-science-pack']} | log {r['deploys']}")
 
 
-ROOT_OF = {"iron": [(-7, 50), (-8, 68)], "coal": [(40, 48)], "copper": [(-7, 12)], "copperore": [(-40, 29)], "packs": [(28, 37)], "labs": [(1, 34)]}
+ROOT_OF = {"iron": [(-7, 50), (-8, 68)], "coal": [(40, 48)], "copper": [(-7, 12)], "copperore": [(-40, 29)], "packs": [(36, 37)], "labs": [(1, 34)]}
 
 
 def opening(folder):
@@ -157,7 +157,7 @@ def opening(folder):
     t1 = g.g.tick()
     r.lay("trunk", "west", "yolk")
     when((lambda: r.ghosts("yolk") == 0, fuel))
-    r.every(3, lambda: fuel(7) if "yolk" in r.laid and have("coal") > 20 else None)
+    r.every(3, lambda: fuel(min(8, have("coal") // 10)) if "yolk" in r.laid and have("coal") >= 40 else None)
     when((lambda: g.g.tick() > t1 + 3 * 3600, again))
     r.until("furnaces", lambda: made("stone-furnace") >= 26)
     r.decon("bench8"), r.lay("bench0")
@@ -174,7 +174,8 @@ def opening(folder):
     r.lay("bench2", "bench1")
     r.until("machines", lambda: made("assembling-machine-1") >= 3)
     r.lay("bench4")
-    when((lambda: r.known("electric-mining-drill"), lambda: (r.recipe(3, "electric-mining-drill", 4), r.lay("coal"), r.lay("iron"), r.lay("stone", "coalnorth"), r.lay("copper"), r.lay("copperore"))))
+    when((lambda: r.known("electric-mining-drill"), lambda: (r.recipe(3, "electric-mining-drill", 4), r.lay("coal"))))
+    when((lambda: "coal" in r.laid and r.ghosts("coal") <= 4, lambda: (r.lay("iron"), r.lay("coalnorth"), r.lay("copper"), r.lay("copperore"), r.lay("stone"))))
     when((lambda: r.known("electric-mining-drill"), lambda: r.lay("bench7")))
     r.until("recursion", lambda: r.known("recursive-blueprints"), 14)
     r.glance()
@@ -199,6 +200,7 @@ def growth(r, minutes):
         root(n, False)
     when((lambda: r.ghosts("yolk") < 0 or have("iron-plate") > 150, lambda: r.decon("yolk")))
     r.recipe(3, "inserter", 30)
+    r.recipe(2, "electronic-circuit", 150), r.recipe(4, "transport-belt", 150)
     r.lay("bench6")
     r.research("electric-energy-distribution-1", "research-speed-1", "automation-2")
     when((lambda: made("arithmetic-combinator") >= 1, lambda: r.recipe(6, "constant-combinator", 2)))
@@ -206,6 +208,7 @@ def growth(r, minutes):
     when((lambda: r.ghosts("yolk") > 20, lambda: r.lay("makers", "cablemaker", "kiln")))
     when((lambda: "makers" in r.laid and r.ghosts("makers") == 0, lambda: r.decon("bench0")))
     when((lambda: "cablemaker" in r.laid and r.ghosts("cablemaker") == 0, lambda: r.decon("bench1")))
+    when((lambda: made("blueprint-deployer") >= 9, lambda: r.lay("wafer")))
     when((lambda: known("steel-processing"), lambda: r.lay("steel")))
     when((lambda: known("logistic-science-pack"), lambda: (root("packs"), r.lay("bench9", "bench10"))))
     when((lambda: known("electric-energy-distribution-1"), lambda: r.lay("bench11")))
