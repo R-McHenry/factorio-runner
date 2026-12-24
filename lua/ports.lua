@@ -1,0 +1,2 @@
+for _,n in pairs(ARGS.words) do local p=prototypes.entity[n] rcon.print(n..' '..p.tile_width..'x'..p.tile_height..' energy '..tostring(p.get_max_energy_usage and p.get_max_energy_usage()*60/1000)..'kW speed '..tostring(p.get_crafting_speed and p.get_crafting_speed()))
+ for i,f in pairs(p.fluidbox_prototypes) do for _,c in pairs(f.pipe_connections) do rcon.print('  box '..i..' '..f.production_type..' at '..serpent.line(c.positions and c.positions[1])..' dir '..tostring(c.direction)..' '..tostring(c.flow_direction)) end end end
