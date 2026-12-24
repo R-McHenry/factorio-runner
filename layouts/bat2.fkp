@@ -1,0 +1,38 @@
+fkp 3 bat2
+inst b literal origin 0,0 rot 0
+w 0 copper b/29 b/30
+w 0 copper b/29 b/31
+w 0 copper b/29 b/32
+w 0 copper b/30 b/32
+e b/1 pipe 200,100
+e b/2 pipe 200,101
+e b/3 pipe 200,102
+e b/4 pipe 201,102
+e b/5 pipe 202,102
+e b/6 pipe 203,102
+e b/7 pipe 204,102
+e b/8 pipe 205,102
+e b/9 pipe 206,102
+e b/10 pipe 207,102
+e b/11 pipe 208,102
+e b/12 pipe 209,102
+e b/13 pipe 210,102
+e b/14 chemical-plant 201,104 recipe=battery
+e b/15 fast-inserter 200,106 S
+e b/16 requester-chest 200,107 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":20},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":20}]}]}'
+e b/17 fast-inserter 202,106 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"battery"},"comparator":"<","constant":2000}'
+e b/18 passive-provider-chest 202,107 bar=11
+e b/19 chemical-plant 205,104 recipe=battery
+e b/20 fast-inserter 204,106 S
+e b/21 requester-chest 204,107 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":20},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":20}]}]}'
+e b/22 fast-inserter 206,106 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"battery"},"comparator":"<","constant":2000}'
+e b/23 passive-provider-chest 206,107 bar=11
+e b/24 chemical-plant 209,104 recipe=battery
+e b/25 fast-inserter 208,106 S
+e b/26 requester-chest 208,107 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":20},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":20}]}]}'
+e b/27 fast-inserter 210,106 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"battery"},"comparator":"<","constant":2000}'
+e b/28 passive-provider-chest 210,107 bar=11
+e b/29 medium-electric-pole 205,106
+e b/30 medium-electric-pole 197,109
+e b/31 medium-electric-pole 213,103
+e b/32 medium-electric-pole 203,104

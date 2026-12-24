@@ -1,0 +1,58 @@
+# bots went on from a hand save at 10h15 (botsx). logistic-system: benches fed by robots, arms, concrete, the silo, sunlight
+from botsx
+[ when research logistic-system
+  put ck chests
+  put cs coalshelf
+  put bn benches
+  put ar arms
+  put cc concrete
+  put be better
+  save botfed
+  put b2 bat2
+  put sm sunmake
+  when have military-science-pack >= 168
+  include mil.inc
+  save armed
+  when research laser-turret and have laser-turret >= 15
+  put w9 wport9
+  put zw lasersw
+  put cw copperw
+  when have laser-turret >= 20
+  put z1 lasers1
+  put cw2 copperw
+  when built z1
+  put z2 lasers2
+  save lasers
+]
+[ when research rocket-silo
+  put sb silobench
+  save siloed
+  when have rocket-silo >= 1
+  put sl silo
+  when built sl
+  save silo
+  when made space-science-pack >= 1
+  save launched
+  stop
+]
+[ when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s0 sun0
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s1 sun1
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s2 sun2
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s3 sun3
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s4 sun4
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s5 sun5
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s6 sun6
+  when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
+  put s7 sun7
+]
+on fix repeat 15m when time >= 8h40m do paste ../layouts/guard.fkp @0,0 ghosts
+include research.inc
+include refill.inc
+end 5000m
