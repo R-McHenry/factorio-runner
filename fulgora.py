@@ -71,6 +71,8 @@ g = 'f_steam'      # the scrap's solid fuel burnt, on its ice
 F.add(g, 'chemical-plant', -51, -80, 'N', recipe='ice-melting'); ask(g, -48, -80, ice=100); hand(g, -49, -80, 'E'); F.add(g, 'pipe', -52, -78)
 for y in (-76, -73):
     ask(g, -54, y, solid_fuel=50); hand(g, -53, y, 'W'); F.add(g, 'boiler', -52, y, 'E'); F.add(g, 'steam-engine', -48, y, 'E'); F.add(g, 'steam-engine', -43, y, 'E')
+g = 'f_rf'      # rocket fuel for the silo
+F.add(g, A2, -60, -77, 'N', recipe='rocket-fuel'); F.add(g, 'pipe', -60, -79); ask(g, -57, -77, solid_fuel=100); hand(g, -58, -77, 'E'); hand(g, -58, -76, 'W', **limit('rocket-fuel', 100)); give(g, -57, -76)
 # ---- power: accumulators, rods, a few panels to start with
 g = 'f_acc'; n = 0
 for y in range(-90, -72, 2):
@@ -107,7 +109,7 @@ for a, x, y in best:
         try: F.add(f'f_drill{k + 1}', 'electric-mining-drill', x, y, d)
         except Clash: break
         give(f'f_drill{k + 1}', *c); k += 1; print('drill', x, y, d, -a); break
-GR = ['f_mall', 'f_boot', 'f_base', 'f_pad', 'f_polemaker', 'f_empmaker'] + RECS + ['f_rplas', 'f_rgear'] + ['f_sol', 'f_oil', 'f_el', 'f_pk', 'f_sp', 'f_sc', 'f_mall2', 'f_steam', 'f_silo', 'f_acc', 'f_acc2', 'f_rods'] + [f'f_drill{i + 1}' for i in range(k)]
+GR = ['f_mall', 'f_boot', 'f_base', 'f_pad', 'f_polemaker', 'f_empmaker'] + RECS + ['f_rplas', 'f_rgear'] + ['f_sol', 'f_oil', 'f_el', 'f_pk', 'f_sp', 'f_sc', 'f_mall2', 'f_steam', 'f_rf', 'f_silo', 'f_acc', 'f_acc2', 'f_rods'] + [f'f_drill{i + 1}' for i in range(k)]
 for g in GR: F.autopole(g); 
 for g in GR: F.connect(g)
 for g in GR: F.write(g); u = F.unpowered(g); print(g, dict(Counter(F.ents[e]['name'] for e in F.groups[g])), 'UNPOWERED ' + str(u) if u else '')

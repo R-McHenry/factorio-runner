@@ -102,3 +102,9 @@ for k in range(6):
     for y, d in ((-141, 'N'), (-145, 'S')): W.add(g, 'electric-mining-drill', x, y, d)
     W.add(g, 'passive-provider-chest', x, -143)
 W.autopole(g); W.connect(g); trim(g)
+g = 'stone2'      # seven more drills on the near stone (200k), four electric furnaces for bricks: rails, furnaces and walls had stopped the purple and grey packs
+for x in (64, 67, 70, 73): W.add(g, 'electric-mining-drill', x, -15, 'S'); W.add(g, 'passive-provider-chest', x, -13)
+for x in (70, 73): W.add(g, 'electric-mining-drill', x, -11, 'N')
+for x in (56, 60, 64, 68):
+    W.add(g, 'requester-chest', x, -5, **reqs(stone=100)); hand(g, x, -4, 'N'); W.add(g, 'electric-furnace', x, -2); hand(g, x, 0, 'N', **limit('stone-brick', 1500)); W.add(g, 'passive-provider-chest', x, 1)
+W.autopole(g); W.connect(g); trim(g)
