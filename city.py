@@ -11,7 +11,7 @@ def field(ore):
             n, x, y = ln.split(); FIELD.setdefault(n, set()).add((int(x), int(y)))
     return FIELD[ore]
 def coalmine(i, j):
-    b = mine(i, j, 'coal', field('coal'), ss=(69, 77), y0=33, y1=82, tier=RED); fuel(b, 87, field('coal'), 'N', 14, 25); third_shaft(b); split_feed(b); return b
+    b = mine(i, j, 'coal', field('coal'), ss=(69, 77), y0=33, y1=82, tier=RED); fuel(b, 87, field('coal'), 'N', 14, 25); north_load(b); split_feed(b); return b
 def third_shaft(b, c=87, y0=26, y1=68, yb=87, to=78):
     """the lower half of the fuel shaft and more drills under it run south, into the second shaft's turn"""
     F = field('coal'); ys = []
@@ -21,6 +21,22 @@ def third_shaft(b, c=87, y0=26, y1=68, yb=87, to=78):
             if sum((X+i, Y+j) in F for i in range(-1, 4) for j in range(-1, 4)) < 8 or any(q in b.L.occ for q in [(X+i, Y+j) for i in range(3) for j in range(3)]): continue
             b.L.at('electric-mining-drill', X, Y, 3, 3, d); ys.append(y); b.drills += 1
     b.path([(c, min(ys)), (c, yb), (to, yb)], tier=RED)
+def north_load(b, c=87, y0=26, y1=68):
+    """the shaft goes on south under the fuel shaft's drills and all of it runs north, past the wagons of the train at the fuel stop: the second loading platform"""
+    F = field('coal'); ys = []
+    for y in range(y0, y1, 3):
+        for sx, d in ((-3, E), (1, W)):
+            X, Y = b.c(c+sx, y)
+            if sum((X+i, Y+j) in F for i in range(-1, 4) for j in range(-1, 4)) < 8 or any(q in b.L.occ for q in [(X+i, Y+j) for i in range(3) for j in range(3)]): continue
+            b.L.at('electric-mining-drill', X, Y, 3, 3, d); ys.append(y); b.drills += 1
+    top = min(y for x, y in ((x-b.ox, y-b.oy) for (x, y), v in b.L.occ.items() if 'belt' in str(v)) if x == c); low = max(y for (x, y) in ((x-b.ox, y-b.oy) for (x, y), v in b.L.occ.items() if 'belt' in str(v)) if x == c)
+    b.path([(c, max(ys)+2), (c, low+1)], last=N, tier=RED)
+    for e in b.L.ents:
+        if 'transport-belt' in e['name'] and int(e['position']['y']//1)-b.oy <= low and (int(e['position']['x']//1)-b.ox == c or int(e['position']['y']//1)-b.oy == top): e['name'] = 'fast-transport-belt'
+    w, inn = b.cells('N'); dx, dy = VEC[inn]
+    e0 = min(x-b.ox for (x, y), v in b.L.occ.items() if 'belt' in str(v) and y-b.oy == top); b.path([(e0-1, top), (min(x for cs in w for x, _ in cs), top)], tier=RED)
+    for cs in w:
+        for x, y in cs: b.at(b.hand, x, y, d=inn); b.at(b.chest, x+dx, y+dy, bar=13); b.at(b.hand, x+2*dx, y+2*dy, d=inn)
 def split_feed(b, l=57, x0=50, mid=53, yb=87):
     """the first shaft goes round to the front wagon's far end on a belt of its own: one belt for all three shafts was the limit"""
     X = lambda x: x + b.ox + .5; Y = lambda y: y + b.oy + .5

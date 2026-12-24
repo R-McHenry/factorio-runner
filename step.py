@@ -49,11 +49,14 @@ def trains(g, *plan):
     """plan: (stand cell, side, stops, group, filters): a train set on the rails at that block side's platform"""
     from trains import train
     for c, side, stops, group, *f in plan:
+        it = group.split('+'); it = [{'coal2': 'coal'}.get(q, q) for q in it]
+        if not f or not f[0]: f = [it*2 if len(it) == 1 else it]      # every wagon is locked to its item: no hand can fill it with another
         k, a, b, sd = block(*c)[side]; L, xt = train(Seg(k, a, b), sd, stops, group, *f); print(group, L.paste(g, **xt))
 def line(it):
     """there and back: L it, U it; two things 'a+b': front wagon a, rear wagon b, each loaded where it is made"""
     from trains import full, EMPTY, loaded
     if it == 'iron store': return [('L iron-plate', full('iron-plate')), ('U iron-plate+copper-plate', EMPTY)]
+    if it == 'coal2': return [('Fuel', full('coal')), ('U coal', EMPTY)]      # the fuel stop's platform is the coal mine's second one
     p = it.split('+')
     if len(p) == 1 or ('L '+it) in ONE: return [('L '+it, full(p[0], 100 if 'pack' in it else 400)), ('U '+it, EMPTY)]
     return [('L '+p[0], loaded(p[0], some(p[0]))), ('L '+p[1], loaded(p[1], some(p[1]))), ('U '+it, EMPTY)]

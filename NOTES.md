@@ -47,6 +47,7 @@ Research done: 70+ technologies, among them laser turrets, automation 3, logisti
 7. 50 h -> 48.2 h: robots spread over a long ghost list while raids came; flamethrower research had not been put first.
 8. 52.05 h -> 51.13 h: forts out of magazines and overrun, power falling.
 9. 55.2 h -> 54.93 h: blackout again from trains waiting on each other. The guard had printed its coal warning; my own output filter hid it.
+10. 65.43 h -> 65.27 h: blackout. New coal trains were set down on other items' platforms, were loaded with circuits there and unloaded them on the steam plant's belts.
 
 ## What went wrong and what answered it
 - The kit's spidertron was lost in a raid at (507,103): `raid.py` has no rule for turning back.

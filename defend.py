@@ -1,7 +1,7 @@
 """The robots get a short list: only the first things missing of the defence, nearest the oil first; all other ghosts wait (repair lays them again).
 python challenge/defend.py MINUTES [WIDTH]     the drawing is taken from s42, s43, s44's own code and kept in challenge/defence.json"""
 import sys; sys.path[:0]=['challenge/seed','challenge/lib','challenge','.']
-from cluster import *; from g import *; import os, json, math
+from cluster import *; from g import *; import os, json, math, milpacks
 import pierce, mall, rocket, stardo
 PIERCE=int(os.environ.get("PIERCE","70"))
 F='challenge/defence.json'
@@ -37,6 +37,6 @@ if __name__=='__main__':
         if i%2==0: print(pierce.swap(g,PIERCE)); queue(g)
         if i%4==3: print(bridge(g))
         rocket.feed_silo(g,20)
-        if i%2: print(stardo.step(g)[:250])
+        if i%2: print(stardo.step(g)[:250]); milpacks.deal(g,8,"space-science-pack",6,3)
         run(g,1)
         if guard(g)<1500: print('!!! coal: stopped'); break
