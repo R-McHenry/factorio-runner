@@ -4,8 +4,8 @@ import railkit, math, os, sys
 from checks import clashes, tiles
 def picture(s, w=110):
     """A small text picture: one letter a cell of 2 tiles."""
-    L = {"straight-rail": "#", "curved-rail-a": "#", "curved-rail-b": "#", "half-diagonal-rail": "#", "rail-signal": "o", "rail-chain-signal": "c", "train-stop": "T", "steel-chest": "C", "fast-inserter": "i", "inserter": "i", "transport-belt": "=", "radar": "R", "arithmetic-combinator": "a", "decider-combinator": "d", "constant-combinator": "k", "medium-electric-pole": "+"}
-    rank = "#=+iCadkRocT"; g = {}
+    L = {"straight-rail": "#", "curved-rail-a": "#", "curved-rail-b": "#", "half-diagonal-rail": "#", "rail-signal": "o", "rail-chain-signal": "c", "train-stop": "T", "steel-chest": "C", "fast-inserter": "i", "inserter": "i", "transport-belt": "=", "radar": "R", "arithmetic-combinator": "a", "decider-combinator": "d", "pump": "p", "storage-tank": "O", "pipe": "-", "constant-combinator": "k", "medium-electric-pole": "+"}
+    rank = "#=-+ipOCadkRocT"; g = {}
     for k in s.e:
         c = L.get(k[0], "?"); 
         for p in {(a // 2, b // 2) for a, b in tiles(*k)}:
@@ -22,13 +22,18 @@ def pieces():
     s, t = T0(); shift(t, 1, 6); out["shift-6"] = (s, "Moves a lane 24 tiles sideways round a lake or a cliff.")
     for kind in ("load", "drop"):
         s, t = T0(); n = layby(t); station(s, n[0], "iron-plate", kind, **({"keep": 2} if kind == "drop" else {})); out[f"station-{kind}"] = (s, {"load": "Pickup: always called `Load`. Its belt runs into twelve chests of twelve slots. It opens only when a full trainload waits and some Drop wants one. For another good change the item in its combinators.", "drop": "Delivery of one good: `Drop [item=...]`. Empties two wagons onto two joined belts (a full belt) and tells the radars how many trains it can take."}[kind])
+    for kind in ("load", "drop"):
+        s, t = T0(); n = layby(t); station(s, n[0], "crude-oil", kind); out[f"tank-station-{kind}"] = (s, {"load": "The same stop for a fluid: pumps, six tanks, the same combinators. Always called `Load fluid`.", "drop": "`Drop [fluid=...]`: takes 100,000 off two tank wagons in forty seconds."}[kind])
     s, t = T0(); n = layby(t); fuel_stop(s, n[0]); out["fuel-stop"] = (s, "`Fuel`: coal off a belt into the locomotive; trains come by themselves below 25 pieces.")
     s = Sheet()
     for i in range(12): s.put("straight-rail", 1 + 2 * i, 1, 4)
     train(s, (24, 1, 4)); out["cargo-train"] = (s, "The one kind of train: group `Cargo`, timetable `Load` (full), `Depot`; interrupts Deliver (wildcard) and Refuel. Copy it as often as you like.")
+    s = Sheet()
+    for i in range(12): s.put("straight-rail", 1 + 2 * i, 1, 4)
+    train(s, (24, 1, 4), wagon="fluid-wagon"); out["tank-train"] = (s, "The other kind: group `Tank`, the same timetable with the fluid wildcard. Interrupts are shared by NAME in the whole game: hence `Deliver fluid` beside `Deliver`.")
     return out
 if __name__ == "__main__":
-    H = os.path.join(HERE, "designs"); md = ["# The railway pieces", "", "Right-hand traffic, lanes four tiles apart, one locomotive and two wagons. Each `.txt` is a blueprint string for Factorio 2.1.", "Pictures: a letter stands for 2 by 2 tiles (`#` rail, `c` chain signal, `o` signal, `T` stop, `C` chest, `i` hand, `=` belt, `R` radar, `a d k` combinators).", ""]
+    H = os.path.join(HERE, "designs"); md = ["# The railway pieces", "", "Right-hand traffic, lanes four tiles apart, one locomotive and two wagons. Each `.txt` is a blueprint string for Factorio 2.1.", "Pictures: a letter stands for 2 by 2 tiles (`#` rail, `c` chain signal, `o` signal, `T` stop, `C` chest, `i` hand, `=` belt, `R` radar, `a d k` combinators, `O` tank, `p` pump).", ""]
     for n, (s, why) in pieces().items():
         c = [q for q in clashes(s)]; xs = [k[1] for k in s.e]; ys = [k[2] for k in s.e]
         open(f"{H}/{n}.txt", "w").write(s.string() + "\n")

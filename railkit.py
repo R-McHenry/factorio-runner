@@ -136,9 +136,12 @@ def tee(s, x, y, h=4):
 
 # ---- stations: everything stands on the outer (right-hand) side of an outermost stopping track
 LOAD, DEPOT, FUEL = "Load", "Depot", "Fuel"
-def drop_name(item): return f"Drop [item={item}]"
+FLUIDS = {"crude-oil", "water", "light-oil", "heavy-oil", "petroleum-gas", "sulfuric-acid", "lubricant"}
+LOAD_F = "Load fluid"
+def load_name(item): return LOAD_F if item in FLUIDS else LOAD
+def drop_name(item): return f"Drop [{'fluid' if item in FLUIDS else 'item'}={item}]"
 STACK = {"iron-ore": 50, "copper-ore": 50, "coal": 50, "stone": 50, "iron-plate": 100, "copper-plate": 100, "steel-plate": 100}
-def trainload(item): return STACK.get(item, 100) * 40 * (CARS - 1)
+def trainload(item): return 50000 * (CARS - 1) if item in FLUIDS else STACK.get(item, 100) * 40 * (CARS - 1)
 
 class Frame:
     """Local places beside a nose: a tiles back from the nose, b tiles to the right of the track's middle (tile centres)."""
@@ -147,7 +150,7 @@ class Frame:
     def put(s, name, a, b, d=0, **kw): return s.s.put(name, *s.at(a, b), (s.h + d) % 16, **kw)
 
 RED, GREEN, OUT_RED, OUT_GREEN, COPPER = 1, 2, 3, 4, 5
-def sig(n): return {"type": "virtual", "name": n} if n.startswith("signal-") else {"type": "item", "name": n}
+def sig(n): return {"type": "virtual", "name": n} if n.startswith("signal-") else {"type": "fluid" if n in FLUIDS else "item", "name": n}
 def arith(a, op, b, out, a_nets=None, b_nets=None):
     c = {"operation": op, "output_signal": sig(out)}
     c["first_signal" if isinstance(a, str) else "first_constant"] = sig(a) if isinstance(a, str) else a
@@ -161,17 +164,22 @@ def decide(sign, take):
     return {"control_behavior": {"decider_conditions": {"conditions": [{"first_signal": L, "second_signal": L, "comparator": sign, "first_signal_networks": one(True), "second_signal_networks": one(False)}],
             "outputs": [{"signal": L, "copy_count_from_input": True, "networks": one(take == "r")}]}}}
 def const(**items):
-    return {"control_behavior": {"sections": {"sections": [{"index": 1, "filters": [{"index": i + 1, "type": "item" if not k.startswith("signal") else "virtual", "name": k, "quality": "normal", "comparator": "=", "count": n} for i, (k, n) in enumerate(items.items())]}]}}}
+    return {"control_behavior": {"sections": {"sections": [{"index": 1, "filters": [{"index": i + 1, "type": sig(k)["type"], "name": k, "quality": "normal", "comparator": "=", "count": n} for i, (k, n) in enumerate(items.items())]}]}}}
 
+PUMP_AT = 9.5            # a wagon's pump: measured on the bench
 def station(s, nose, item, kind, hand="fast-inserter", belt_hand="inserter", chest="steel-chest", belt="transport-belt", belt_dir=0, pole="medium-electric-pole", keep=1, limit=None, radar=True):
     """kind 'load': belt -> hands -> chests -> hands -> wagons, open when a full train waits here AND somebody wants one.
     kind 'drop': the way back, and tells the radars how many trains it can still take.
     belt_dir 0: the belt runs the way the train faces; 8: against it. Rows: 1.5 hand, 2.5 chest, 3.5 hand, 4.5 belt.
     Returns the belt's two ends (first, last) as game positions."""
     F = Frame(s, nose); TL = trainload(item)
-    inward, outward = (12, 4) if kind == "load" else (4, 12)      # an inserter's direction is the side it picks from
-    chests = []
-    for w in range(CARS - 1):
+    chests = []; fluid = item in FLUIDS
+    if fluid:
+        # pumps at the wagons, a row of pipes, six tanks of 25,000 on it; the pipe's far end is what the caller connects to
+        for w in range(CARS - 1): F.put("pump", PUMP_AT + 7 * w, 2, 12 if kind == "load" else 4)
+        for a in range(18): F.put("pipe", 7.5 + a, 3.5)
+        for i in range(6): chests.append(F.put("storage-tank", 8.5 + 3 * i, 5.5))
+    for w in range(0 if fluid else CARS - 1):
         for c in range(6):
             a = 7.5 + 7 * w + c
             # the direction names where the hand picks: load picks from the right (4), drop from the left (12)
@@ -184,7 +192,8 @@ def station(s, nose, item, kind, hand="fast-inserter", belt_hand="inserter", che
     poles = [s.put(p[0], p[1], p[2], 0, **s.e.pop(p)) for p in poles]
     for a, b in zip(poles, poles[1:]): s.wires.append((a, COPPER, b, COPPER))
     ends = []
-    if kind == "drop" and CARS == 3:
+    if fluid: ends = [F.at(24.5, 3.5)]
+    elif kind == "drop" and CARS == 3:
         # hands fill only the far lane, so each wagon has its own belt and the two meet head on from both sides: a full belt of two lanes
         for a in range(6): F.put(belt, 7.5 + a, 4.5, 8); F.put(belt, 14.5 + a, 4.5, 8)
         F.put(belt, 13.5, 4.5, 4)
@@ -198,7 +207,7 @@ def station(s, nose, item, kind, hand="fast-inserter", belt_hand="inserter", che
     W = s.wires
     for a, b in zip(s_chests, s_chests[1:]): W.append((a, GREEN, b, GREEN))
     # the cabinet beside the locomotive: combinators in a row at 4..5 to the right, the radar behind them
-    st = Turtle(s, *nose).stop(LOAD if kind == "load" else drop_name(item), control_behavior={"set_trains_limit": True, "trains_limit_signal": sig("signal-L"), "read_trains_count": True, "trains_count_signal": sig("signal-T")}, manual_trains_limit=1)
+    st = Turtle(s, *nose).stop(load_name(item) if kind == "load" else drop_name(item), control_behavior={"set_trains_limit": True, "trains_limit_signal": sig("signal-L"), "read_trains_count": True, "trains_count_signal": sig("signal-T")}, manual_trains_limit=1)
     def comb(i, name, **kw): return F.put(name, .5 + i, 5, 4, **kw)      # input on the track's side
     cab = F.put(pole, 5.5, 3.5); cab = s.put(cab[0], cab[1], cab[2], 0, **s.e.pop(cab)); W.append((cab, COPPER, poles[0], COPPER))
     cab2 = F.put(pole, 3.5, 7.5); cab2 = s.put(cab2[0], cab2[1], cab2[2], 0, **s.e.pop(cab2)); W.append((cab2, COPPER, cab, COPPER))   # one pole alone misses the radar
@@ -228,22 +237,24 @@ def fuel_stop(s, nose, hand="fast-inserter", belt="transport-belt", pole="medium
     p = F.put(pole, 5.5, 1.5); return s.put(p[0], p[1], p[2], 0, **s.e.pop(p)), F.at(7.5, 2.5)
 
 # ---- the one schedule every cargo train has
-PARAM = "signal-item-parameter"
+PARAM, PARAM_F = "signal-item-parameter", "signal-fluid-parameter"
 def cargo_schedule(group="Cargo"):
+    """Cargo and Tank trains keep the same timetable; only the wildcard and the name of the pickup differ."""
+    LOAD, PARAM = (LOAD_F, PARAM_F) if group == "Tank" else (globals()["LOAD"], globals()["PARAM"])
     return {"group": group, "records": [
         {"station": LOAD, "wait_conditions": [{"compare_type": "or", "type": "full"}]},
         {"station": DEPOT, "wait_conditions": [{"compare_type": "or", "type": "inactivity", "ticks": 120}]}],
-        "interrupts": [{"name": "Deliver", "conditions": [{"compare_type": "or", "type": "item_count", "condition": {"first_signal": sig(PARAM), "comparator": ">", "constant": 0}}],
+        "interrupts": [{"name": "Deliver fluid" if group == "Tank" else "Deliver", "conditions": [{"compare_type": "or", "type": "fluid_count" if group == "Tank" else "item_count", "condition": {"first_signal": sig(PARAM), "comparator": ">", "constant": 0}}],
                         "targets": [{"station": f"Drop [virtual-signal={PARAM}]", "wait_conditions": [{"compare_type": "or", "type": "empty"}]}], "inside_interrupt": False},
                        {"name": "Refuel", "conditions": [{"compare_type": "or", "type": "fuel_item_count_any", "condition": {"first_signal": sig("coal"), "comparator": "<", "constant": 25}}],
                         "targets": [{"station": FUEL, "wait_conditions": [{"compare_type": "or", "type": "fuel_item_count_all", "condition": {"first_signal": sig("coal"), "comparator": ">", "constant": 80}}]}], "inside_interrupt": False}]}
 
-def train(s, nose, schedule=None, fuel="coal", fuel_n=20):
+def train(s, nose, schedule=None, fuel="coal", fuel_n=20, wagon="cargo-wagon"):
     """A train standing with its nose at the rail end, given as (x, y, h). Rolling stock centres are 7 apart."""
     x, y, h = nose; f = unit(h); ids = []
     for i in range(CARS):
-        a = 3 + 7 * i; name = "locomotive" if i == 0 else "cargo-wagon"
+        a = 3 + 7 * i; name = "locomotive" if i == 0 else wagon
         kw = {"orientation": h / 16}
         if i == 0: kw["items"] = [{"id": {"name": fuel}, "items": {"in_inventory": [{"inventory": 1, "stack": 0, "count": fuel_n}]}}]
         ids.append(s.put(name, x - f[0] * a, y - f[1] * a, 0, **kw))
-    s.trains.append(([ids[0]], schedule or cargo_schedule())); return ids
+    s.trains.append(([ids[0]], schedule or cargo_schedule("Tank" if wagon == "fluid-wagon" else "Cargo"))); return ids

@@ -1,7 +1,7 @@
 # The railway pieces
 
 Right-hand traffic, lanes four tiles apart, one locomotive and two wagons. Each `.txt` is a blueprint string for Factorio 2.1.
-Pictures: a letter stands for 2 by 2 tiles (`#` rail, `c` chain signal, `o` signal, `T` stop, `C` chest, `i` hand, `=` belt, `R` radar, `a d k` combinators).
+Pictures: a letter stands for 2 by 2 tiles (`#` rail, `c` chain signal, `o` signal, `T` stop, `C` chest, `i` hand, `=` belt, `R` radar, `a d k` combinators, `O` tank, `p` pump).
 
 ## layby
 
@@ -133,6 +133,40 @@ c#######o############c#######o
                     RR
 ```
 
+## tank-station-load
+
+The same stop for a fluid: pumps, six tanks, the same combinators. Always called `Load fluid`.
+
+94 pieces, 60 by 15 tiles. 60 rail, 18 pipe, 6 storage-tank, 5 medium-electric-pole, 3 rail-chain-signal, 3 rail-signal, 3 arithmetic-combinator, 2 pump.
+
+```
+ #############################
+c#######o############c#######o
+   #########################
+      ##o####p###p###Tc##
+         --+-p-+-p++ T
+         OOOOOOOOOOada
+         OOOOOOOOOO RR
+                    RR
+```
+
+## tank-station-drop
+
+`Drop [fluid=...]`: takes 100,000 off two tank wagons in forty seconds.
+
+93 pieces, 60 by 15 tiles. 60 rail, 18 pipe, 6 storage-tank, 5 medium-electric-pole, 3 rail-chain-signal, 3 rail-signal, 3 arithmetic-combinator, 2 pump.
+
+```
+ #############################
+c#######o############c#######o
+   #########################
+      ##o####p###p###Tc##
+         --+-p-+-p+k T
+         OOOOOOOOOO aa
+         OOOOOOOOOO RR
+                    RR
+```
+
 ## fuel-stop
 
 `Fuel`: coal off a belt into the locomotive; trains come by themselves below 25 pieces.
@@ -152,6 +186,18 @@ c#######o############c#######o
 The one kind of train: group `Cargo`, timetable `Load` (full), `Depot`; interrupts Deliver (wildcard) and Refuel. Copy it as often as you like.
 
 15 pieces, 24 by 2 tiles. 12 rail, 2 cargo-wagon, 1 locomotive.
+
+```
+   ?  ??  ?
+############
+   ?  ??  ?
+```
+
+## tank-train
+
+The other kind: group `Tank`, the same timetable with the fluid wildcard. Interrupts are shared by NAME in the whole game: hence `Deliver fluid` beside `Deliver`.
+
+15 pieces, 24 by 2 tiles. 12 rail, 2 fluid-wagon, 1 locomotive.
 
 ```
    ?  ??  ?
