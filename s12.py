@@ -3,20 +3,27 @@ make the towers and the chambers on the spot; then the works of gleba.py. Writte
 from gen import *
 import re
 KEEP=re.search(r'KEEP="([^"]+)"',open(H+"/s10.py").read()).group(1)+" recycling electromagnetic-science-pack planet-discovery-gleba quality-module-2 epic-quality"
-CAMP="construction-robot=50 cargo-landing-pad=1 roboport=4 storage-chest=4 boiler=2 burner-inserter=4 steam-engine=4 offshore-pump=2 pipe=30 requester-chest=5 fast-inserter=1 medium-electric-pole=32 big-electric-pole=5 logistic-robot=40 solid-fuel=200 landfill=100"
+CAMP="construction-robot=50 cargo-landing-pad=1 roboport=4 storage-chest=4 boiler=2 burner-inserter=4 offshore-pump=2 landfill=100 medium-electric-pole=32"
+CAMPB="steam-engine=4 pipe=30 requester-chest=5 fast-inserter=1 big-electric-pole=5 logistic-robot=40 solid-fuel=150"      # a pod holds ten stacks: two pods
 LATER="gun-turret=28 firearm-magazine=600 iron-chest=2 inserter=8 assembling-machine-2=2 fast-inserter=26 passive-provider-chest=10 requester-chest=13 medium-electric-pole=30 iron-plate=300 electronic-circuit=100 steel-plate=100 landfill=200 solid-fuel=200 repair-pack=50 construction-robot=20"
 def land(k):
     """the lines after the spidertron stands at (-36,-310); k: how many minutes the bench may cut nothing"""
     def learn(tech,e,x,y,r): return f"game --file lua/mined.lua on=gleba tech={tech} entity={e} x={x} y={y} r={r}"
-    return "\n  ".join(f'''at +1m
+    return "\n  ".join(f'''game --file lua/spider.lua drop platform=swift over=gleba x=-31 y=-306 spiders=0 {CAMPB}
+at +1m
 game --file spider.lua empty x=-33 y=-312 radius=12 unit=scout
 at +1m
 game --file spider.lua empty x=-33 y=-312 radius=12 unit=scout
 at +1m
 c: paste out/gleba_camp.fkp @0,0 ghosts force on gleba
+game --file spider.lua go -52,-301 unit=scout
 at +6m
-game --file spider.lua go -50,-306 unit=scout
-at +3m
+game --file spider.lua go -47,-292 unit=scout
+at +5m
+game --file spider.lua go -50,-309 unit=scout
+at +5m
+game --file spider.lua go -53,-298 unit=scout
+at +2m
 carry solid-fuel 50 in @-54,-306 --name requester-chest on gleba
 carry solid-fuel 50 in @-54,-309 --name requester-chest on gleba
 carry logistic-robot 40 in @-55,-297 --name roboport on gleba
@@ -66,12 +73,12 @@ on down repeat 5m when stands agricultural-tower < 1 do game --file lua/spider.l
 on land repeat 1m when stands agricultural-tower < 1 do game --file spider.lua deploy surface=gleba x=-36 y=-310 radius=8 label=scout
 {{ON}}
 [
-  game --file lua/gbland.lua {{CAMP}}
+  game --file lua/gbland.lua {{CAMP}} {{CAMPB}}
   when arrived scout
   {{land(1)}}
-  at +40m
   save gland2
+  at +40m
   stop
 ]
 end +4h
-''',CAMP=CAMP,AB=AB,ON=ON,land=land)
+''',CAMP=CAMP,CAMPB=CAMPB,AB=AB,ON=ON,land=land)

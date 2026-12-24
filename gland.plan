@@ -1,21 +1,27 @@
 # bench: the landing on Gleba alone (the ship moved there by hand, its hold filled free)
 from bland
-on down repeat 5m when stands agricultural-tower < 1 do game --file lua/spider.lua drop platform=swift over=gleba aboard=construction-robot:50,cargo-landing-pad:1,roboport:4,storage-chest:4,boiler:2,burner-inserter:4,steam-engine:4,offshore-pump:2,pipe:30,requester-chest:5,fast-inserter:1,medium-electric-pole:32,big-electric-pole:5,logistic-robot:40,solid-fuel:200,landfill:100,spidertron:1 x=-36 y=-310 construction-robot=50 cargo-landing-pad=1 roboport=4 storage-chest=4 boiler=2 burner-inserter=4 steam-engine=4 offshore-pump=2 pipe=30 requester-chest=5 fast-inserter=1 medium-electric-pole=32 big-electric-pole=5 logistic-robot=40 solid-fuel=200 landfill=100
+on down repeat 5m when stands agricultural-tower < 1 do game --file lua/spider.lua drop platform=swift over=gleba aboard=construction-robot:50,cargo-landing-pad:1,roboport:4,storage-chest:4,boiler:2,burner-inserter:4,offshore-pump:2,landfill:100,medium-electric-pole:32,spidertron:1 x=-36 y=-310 construction-robot=50 cargo-landing-pad=1 roboport=4 storage-chest=4 boiler=2 burner-inserter=4 offshore-pump=2 landfill=100 medium-electric-pole=32
 on land repeat 1m when stands agricultural-tower < 1 do game --file spider.lua deploy surface=gleba x=-36 y=-310 radius=8 label=scout
 on fort repeat 2m when done na do game --file lua/fort.lua on=gleba n=60 low=20
 on arm repeat 3m when done g do game --file lua/arm.lua on=gleba n=10 low=5
 [
-  game --file lua/gbland.lua construction-robot=50 cargo-landing-pad=1 roboport=4 storage-chest=4 boiler=2 burner-inserter=4 steam-engine=4 offshore-pump=2 pipe=30 requester-chest=5 fast-inserter=1 medium-electric-pole=32 big-electric-pole=5 logistic-robot=40 solid-fuel=200 landfill=100
+  game --file lua/gbland.lua construction-robot=50 cargo-landing-pad=1 roboport=4 storage-chest=4 boiler=2 burner-inserter=4 offshore-pump=2 landfill=100 medium-electric-pole=32 steam-engine=4 pipe=30 requester-chest=5 fast-inserter=1 big-electric-pole=5 logistic-robot=40 solid-fuel=150
   when arrived scout
+  game --file lua/spider.lua drop platform=swift over=gleba x=-31 y=-306 spiders=0 steam-engine=4 pipe=30 requester-chest=5 fast-inserter=1 big-electric-pole=5 logistic-robot=40 solid-fuel=150
   at +1m
   game --file spider.lua empty x=-33 y=-312 radius=12 unit=scout
   at +1m
   game --file spider.lua empty x=-33 y=-312 radius=12 unit=scout
   at +1m
   c: paste out/gleba_camp.fkp @0,0 ghosts force on gleba
+  game --file spider.lua go -52,-301 unit=scout
   at +6m
-  game --file spider.lua go -50,-306 unit=scout
-  at +3m
+  game --file spider.lua go -47,-292 unit=scout
+  at +5m
+  game --file spider.lua go -50,-309 unit=scout
+  at +5m
+  game --file spider.lua go -53,-298 unit=scout
+  at +2m
   carry solid-fuel 50 in @-54,-306 --name requester-chest on gleba
   carry solid-fuel 50 in @-54,-309 --name requester-chest on gleba
   carry logistic-robot 40 in @-55,-297 --name roboport on gleba
@@ -55,8 +61,8 @@ on arm repeat 3m when done g do game --file lua/arm.lua on=gleba n=10 low=5
   when stands biochamber >= 4
   at +6m
   e: paste out/gleba_eggs.fkp @0,0 ghosts force on gleba
-  at +40m
   save gland2
+  at +40m
   stop
 ]
 end +4h
