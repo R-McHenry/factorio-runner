@@ -1,0 +1,35 @@
+fkp 3 coal3
+inst b literal origin 0,0 rot 0
+e b/1 splitter 170,-14 E
+e b/2 splitter 172,-15 E filter='{"name":"coal","quality":"normal","comparator":"="}' output_priority=left
+e b/3 transport-belt 171,-15 E
+e b/4 transport-belt 173,-15 E
+e b/5 transport-belt 173,-16 E
+e b/6 transport-belt 174,-16 E
+e b/7 transport-belt 175,-16 E
+e b/8 transport-belt 176,-16 E
+e b/9 transport-belt 177,-16 E
+e b/10 transport-belt 178,-16 E
+e b/11 transport-belt 179,-16 E
+e b/12 transport-belt 180,-16
+e b/13 transport-belt 180,-17
+e b/14 transport-belt 180,-18
+e b/15 transport-belt 180,-19
+e b/16 transport-belt 180,-20
+e b/17 transport-belt 180,-21
+e b/18 transport-belt 180,-22 E
+e b/19 transport-belt 181,-22 E
+e b/20 transport-belt 182,-22 E
+e b/21 transport-belt 183,-22 E
+e b/22 transport-belt 184,-22 E
+e b/23 transport-belt 185,-22 E
+e b/24 transport-belt 186,-22 E
+e b/25 transport-belt 187,-22 E
+e b/26 transport-belt 188,-22 E
+e b/27 transport-belt 189,-22 E
+e b/28 transport-belt 190,-22 E
+e b/29 transport-belt 191,-22 E
+e b/30 transport-belt 192,-22 E
+e b/31 transport-belt 193,-22 E
+e b/32 transport-belt 194,-22 E
+e b/33 transport-belt 195,-22 E

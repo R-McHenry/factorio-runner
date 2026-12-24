@@ -1,0 +1,24 @@
+# the eastern iron: two belts of ore, one made to plates for the bus, one on to steel
+import SmeltCell from "rows.fk"
+port o1: in iron-ore @(279, -36, n) rate=7.5/s
+port o2: in iron-ore @(286, -36, n) rate=7.5/s
+port o3: in iron-ore @(293, -36, n) rate=7.5/s
+port o4: in iron-ore @(300, -36, n) rate=7.5/s
+port coal: in coal @(196, -22, w) rate=3/s
+port plates: out iron-plate @(196, -26, w)
+port steel: out steel-plate @(196, -18, w)
+a1 = Stack<cell=SmeltCell, entity=steel-furnace, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(266, -61, rot 2)
+a2 = Stack<cell=SmeltCell, entity=steel-furnace, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(266, -51, rot 2)
+b1 = Stack<cell=SmeltCell, entity=steel-furnace, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(266, -41, rot 2)
+b2 = Stack<cell=SmeltCell, entity=steel-furnace, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(266, -31, rot 2)
+s1 = Stack<cell=SmeltCell, entity=steel-furnace, recipe=steel-plate, ore=iron-plate, fuel=coal, out=steel-plate, n=12> @(236, -59, rot 2)
+s2 = Stack<cell=SmeltCell, entity=steel-furnace, recipe=steel-plate, ore=iron-plate, fuel=coal, out=steel-plate, n=12> @(236, -47, rot 2)
+net n1: o1 -> a1[0].ore_in
+net n2: o2 -> a2[0].ore_in
+net n3: o3 -> b1[0].ore_in
+net n4: o4 -> b2[0].ore_in
+net nc: coal -> a1[0].fuel_in, a2[0].fuel_in, b1[0].fuel_in, b2[0].fuel_in, s1[0].fuel_in, s2[0].fuel_in
+net p1: a1[-1].p_out -> s1[0].ore_in
+net p2: a2[-1].p_out -> s2[0].ore_in
+net p3: b1[-1].p_out, b2[-1].p_out -> plates
+net st: s1[-1].p_out, s2[-1].p_out -> steel

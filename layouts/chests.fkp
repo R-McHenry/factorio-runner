@@ -1,0 +1,72 @@
+fkp 3 chests
+inst b literal origin 0,0 rot 0
+w 0 copper b/64 b/66
+w 0 copper b/65 b/67
+w 0 copper b/66 b/67
+e b/1 assembling-machine-2 144,9 recipe=passive-provider-chest
+e b/2 assembling-machine-2 151,9 recipe=storage-chest
+e b/3 assembling-machine-2 158,9 recipe=requester-chest
+e b/4 storage-chest 144,4 bar=2
+e b/5 storage-chest 151,4 bar=2
+e b/6 storage-chest 158,4 bar=2
+e b/7 assembling-machine-2 136,9 recipe=steel-chest
+e b/8 fast-inserter 137,11 S
+e b/9 underground-belt 137,16 ug=in
+e b/10 underground-belt 137,12 ug=out
+e b/11 transport-belt 137,6 E
+e b/12 transport-belt 138,6 E
+e b/13 transport-belt 139,6 E
+e b/14 transport-belt 140,6 E
+e b/15 transport-belt 141,6 E
+e b/16 transport-belt 142,6 E
+e b/17 transport-belt 149,6 E
+e b/18 transport-belt 156,6 E
+e b/19 transport-belt 157,6 E
+e b/20 fast-inserter 143,7
+e b/21 fast-inserter 150,7
+e b/22 fast-inserter 157,7
+e b/23 fast-inserter 137,7 S
+e b/24 underground-belt 143,6 E ug=in
+e b/25 underground-belt 148,6 E ug=out
+e b/26 underground-belt 150,6 E ug=in
+e b/27 underground-belt 155,6 E ug=out
+e b/28 transport-belt 133,16
+e b/29 transport-belt 133,15
+e b/30 transport-belt 133,14
+e b/31 transport-belt 133,13 E
+e b/32 transport-belt 134,13 E
+e b/33 transport-belt 135,13 E
+e b/34 transport-belt 136,13 E
+e b/35 transport-belt 137,13 E
+e b/36 transport-belt 138,13 E
+e b/37 transport-belt 139,13 E
+e b/38 transport-belt 140,13
+e b/39 transport-belt 140,12
+e b/40 transport-belt 140,11
+e b/41 transport-belt 140,10
+e b/42 transport-belt 140,9 E
+e b/43 transport-belt 147,9 E
+e b/44 transport-belt 154,9 E
+e b/45 long-handed-inserter 142,9 W
+e b/46 long-handed-inserter 149,9 W
+e b/47 long-handed-inserter 156,9 W
+e b/48 underground-belt 141,9 E ug=in
+e b/49 underground-belt 146,9 E ug=out
+e b/50 underground-belt 148,9 E ug=in
+e b/51 underground-belt 153,9 E ug=out
+e b/52 transport-belt 141,16
+e b/53 transport-belt 141,15
+e b/54 transport-belt 141,14
+e b/55 transport-belt 141,13
+e b/56 transport-belt 141,12
+e b/57 transport-belt 141,11
+e b/58 fast-inserter 142,10 W
+e b/59 underground-belt 141,10 ug=in
+e b/60 underground-belt 141,7 ug=out
+e b/61 long-handed-inserter 144,6 S
+e b/62 long-handed-inserter 151,6 S
+e b/63 long-handed-inserter 158,6 S
+e b/64 medium-electric-pole 140,8
+e b/65 medium-electric-pole 155,7
+e b/66 medium-electric-pole 147,6
+e b/67 medium-electric-pole 151,3

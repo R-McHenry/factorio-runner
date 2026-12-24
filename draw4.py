@@ -2,14 +2,20 @@
 from draw3 import *
 import compile as C
 MP = "medium-electric-pole"
-def routed(name, box, src="draw", pole=MP, **k):
+def routed(name, box, src="draw", pole=MP, bar=None, chest=None, **k):
     """a design routed on the board as it stands (kept in layouts/NAME_raw.fkp; again when the design or the box changed), taken in and given poles"""
     import hashlib
     txt = open(f"{H}/designs/{name}.fk").read() + open(f"{H}/designs/cells.fk").read() + repr((box, sorted(k.items()), sorted(c for c in W.occ if box[0] <= c[0] <= box[2] and box[1] <= c[1] <= box[3])))
     h = hashlib.sha1(txt.encode()).hexdigest(); f = f"{OUT}/{name}_raw.fkp"; m = f + ".sha"
     if not (os.path.exists(f) and os.path.exists(m) and open(m).read() == h):
         C.compile_(name, box, W, HARD, **k); open(m, "w").write(h)
-    l = take(name + "_raw"); l.cover(pole); l.write(); return l
+    l = take(name + "_raw")
+    if bar:
+        for key, (n, x, y, d, a) in l.e.items():
+            if n == "passive-provider-chest":
+                a["bar"] = bar
+                if chest: l.e[key] = (chest, x, y, d, a); W.occ[(x, y)] = (chest, x, y, d, l.name)
+    l.cover(pole); l.write(); return l
 def swap(l, n, x, y, d, **a):
     """a splitter put over a standing belt"""
     for c in foot(n, x, y, d):

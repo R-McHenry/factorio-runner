@@ -1,19 +1,24 @@
 # roboports down the east side, then purple and yellow packs on the southern oil
 from grown2
-[ lm: paste ../layouts/limits.fkp @0,0 ghosts
+[ decon 20,2,20,2
+  decon 3,8,4,9
+  lm: paste ../layouts/limits.fkp @0,0 ghosts
   rl: paste ../layouts/rport_in.fkp @0,0 ghosts
   rp: paste ../layouts/rport.fkp @0,0 ghosts
   game --file ../lua/hook.lua 108,21:101,21 123,21:124,14 115,21:116,14
   when have roboport >= 1
   pa: paste ../layouts/port_a.fkp @0,0 ghosts
-  game --file ../lua/hook.lua 149,15:157,16
+  game --file ../lua/hook.lua 131,15:124,14
   when built pa
   wl: paste ../layouts/water2.fkp @0,0 ghosts
   b3: paste ../layouts/bus3.fkp @0,0 ghosts
   tr: paste ../layouts/trunk.fkp @0,0 ghosts
   game --file ../lua/hook.lua 56,-13:60,-5
   pb: paste ../layouts/port_b.fkp @0,0 ghosts
-  game --file ../lua/hook.lua 157,16:149,15
+  game --file ../lua/hook.lua 154,15:145,15
+  ci: paste ../layouts/chest_in.fkp @0,0 ghosts
+  ck: paste ../layouts/chests.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 140,8:140,15 155,7:154,15
   pf: paste ../layouts/port_f.fkp @0,0 ghosts
   game --file ../lua/hook.lua 163,63:158,58
   when built pb and built pf

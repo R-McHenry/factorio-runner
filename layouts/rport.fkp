@@ -1,7 +1,7 @@
 fkp 3 rport
 inst b literal origin 0,0 rot 0
 w 0 copper b/23 b/25
-e b/1 passive-provider-chest 127,19
+e b/1 storage-chest 127,19 bar=2
 e b/2 assembling-machine-2 112,19 recipe=iron-gear-wheel
 e b/3 assembling-machine-2 119,19 recipe=roboport
 e b/4 transport-belt 110,23 E

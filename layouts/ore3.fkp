@@ -1,0 +1,224 @@
+fkp 3 ore3
+inst b literal origin 0,0 rot 0
+w 0 copper b/12 b/13
+w 0 copper b/12 b/59
+w 0 copper b/13 b/14
+w 0 copper b/13 b/60
+w 0 copper b/14 b/61
+w 0 copper b/59 b/109
+w 0 copper b/59 b/191
+w 0 copper b/60 b/110
+w 0 copper b/61 b/62
+w 0 copper b/61 b/111
+w 0 copper b/62 b/200
+w 0 copper b/109 b/156
+w 0 copper b/110 b/157
+w 0 copper b/111 b/158
+w 0 copper b/156 b/192
+w 0 copper b/193 b/194
+w 0 copper b/194 b/195
+w 0 copper b/195 b/196
+w 0 copper b/196 b/197
+w 0 copper b/197 b/198
+w 0 copper b/198 b/199
+w 0 copper b/199 b/200
+e b/1 electric-mining-drill 281,-64 W
+e b/2 electric-mining-drill 277,-60 E
+e b/3 electric-mining-drill 281,-60 W
+e b/4 electric-mining-drill 277,-57 E
+e b/5 electric-mining-drill 281,-57 W
+e b/6 electric-mining-drill 277,-53 E
+e b/7 electric-mining-drill 281,-53 W
+e b/8 electric-mining-drill 277,-50 E
+e b/9 electric-mining-drill 281,-50 W
+e b/10 electric-mining-drill 277,-46 E
+e b/11 electric-mining-drill 281,-46 W
+e b/12 medium-electric-pole 278,-62
+e b/13 medium-electric-pole 278,-55
+e b/14 medium-electric-pole 278,-48
+e b/15 transport-belt 279,-65 S
+e b/16 transport-belt 279,-64 S
+e b/17 transport-belt 279,-63 S
+e b/18 transport-belt 279,-62 S
+e b/19 transport-belt 279,-61 S
+e b/20 transport-belt 279,-60 S
+e b/21 transport-belt 279,-59 S
+e b/22 transport-belt 279,-58 S
+e b/23 transport-belt 279,-57 S
+e b/24 transport-belt 279,-56 S
+e b/25 transport-belt 279,-55 S
+e b/26 transport-belt 279,-54 S
+e b/27 transport-belt 279,-53 S
+e b/28 transport-belt 279,-52 S
+e b/29 transport-belt 279,-51 S
+e b/30 transport-belt 279,-50 S
+e b/31 transport-belt 279,-49 S
+e b/32 transport-belt 279,-48 S
+e b/33 transport-belt 279,-47 S
+e b/34 transport-belt 279,-46 S
+e b/35 transport-belt 279,-45 S
+e b/36 transport-belt 279,-44 S
+e b/37 transport-belt 279,-43 S
+e b/38 transport-belt 279,-42 S
+e b/39 transport-belt 279,-41 S
+e b/40 transport-belt 279,-40 S
+e b/41 transport-belt 279,-39 S
+e b/42 transport-belt 279,-38 S
+e b/43 transport-belt 279,-37 S
+e b/44 electric-mining-drill 284,-67 E
+e b/45 electric-mining-drill 288,-67 W
+e b/46 electric-mining-drill 284,-64 E
+e b/47 electric-mining-drill 288,-64 W
+e b/48 electric-mining-drill 284,-60 E
+e b/49 electric-mining-drill 288,-60 W
+e b/50 electric-mining-drill 284,-57 E
+e b/51 electric-mining-drill 288,-57 W
+e b/52 electric-mining-drill 284,-53 E
+e b/53 electric-mining-drill 288,-53 W
+e b/54 electric-mining-drill 284,-50 E
+e b/55 electric-mining-drill 288,-50 W
+e b/56 electric-mining-drill 284,-46 E
+e b/57 electric-mining-drill 288,-46 W
+e b/58 electric-mining-drill 284,-43 E
+e b/59 medium-electric-pole 285,-62
+e b/60 medium-electric-pole 285,-55
+e b/61 medium-electric-pole 285,-48
+e b/62 medium-electric-pole 285,-41
+e b/63 transport-belt 286,-68 S
+e b/64 transport-belt 286,-67 S
+e b/65 transport-belt 286,-66 S
+e b/66 transport-belt 286,-65 S
+e b/67 transport-belt 286,-64 S
+e b/68 transport-belt 286,-63 S
+e b/69 transport-belt 286,-62 S
+e b/70 transport-belt 286,-61 S
+e b/71 transport-belt 286,-60 S
+e b/72 transport-belt 286,-59 S
+e b/73 transport-belt 286,-58 S
+e b/74 transport-belt 286,-57 S
+e b/75 transport-belt 286,-56 S
+e b/76 transport-belt 286,-55 S
+e b/77 transport-belt 286,-54 S
+e b/78 transport-belt 286,-53 S
+e b/79 transport-belt 286,-52 S
+e b/80 transport-belt 286,-51 S
+e b/81 transport-belt 286,-50 S
+e b/82 transport-belt 286,-49 S
+e b/83 transport-belt 286,-48 S
+e b/84 transport-belt 286,-47 S
+e b/85 transport-belt 286,-46 S
+e b/86 transport-belt 286,-45 S
+e b/87 transport-belt 286,-44 S
+e b/88 transport-belt 286,-43 S
+e b/89 transport-belt 286,-42 S
+e b/90 transport-belt 286,-41 S
+e b/91 transport-belt 286,-40 S
+e b/92 transport-belt 286,-39 S
+e b/93 transport-belt 286,-38 S
+e b/94 transport-belt 286,-37 S
+e b/95 electric-mining-drill 291,-67 E
+e b/96 electric-mining-drill 295,-67 W
+e b/97 electric-mining-drill 291,-64 E
+e b/98 electric-mining-drill 295,-64 W
+e b/99 electric-mining-drill 291,-60 E
+e b/100 electric-mining-drill 295,-60 W
+e b/101 electric-mining-drill 291,-57 E
+e b/102 electric-mining-drill 295,-57 W
+e b/103 electric-mining-drill 291,-53 E
+e b/104 electric-mining-drill 295,-53 W
+e b/105 electric-mining-drill 291,-50 E
+e b/106 electric-mining-drill 295,-50 W
+e b/107 electric-mining-drill 291,-46 E
+e b/108 electric-mining-drill 295,-46 W
+e b/109 medium-electric-pole 292,-62
+e b/110 medium-electric-pole 292,-55
+e b/111 medium-electric-pole 292,-48
+e b/112 transport-belt 293,-68 S
+e b/113 transport-belt 293,-67 S
+e b/114 transport-belt 293,-66 S
+e b/115 transport-belt 293,-65 S
+e b/116 transport-belt 293,-64 S
+e b/117 transport-belt 293,-63 S
+e b/118 transport-belt 293,-62 S
+e b/119 transport-belt 293,-61 S
+e b/120 transport-belt 293,-60 S
+e b/121 transport-belt 293,-59 S
+e b/122 transport-belt 293,-58 S
+e b/123 transport-belt 293,-57 S
+e b/124 transport-belt 293,-56 S
+e b/125 transport-belt 293,-55 S
+e b/126 transport-belt 293,-54 S
+e b/127 transport-belt 293,-53 S
+e b/128 transport-belt 293,-52 S
+e b/129 transport-belt 293,-51 S
+e b/130 transport-belt 293,-50 S
+e b/131 transport-belt 293,-49 S
+e b/132 transport-belt 293,-48 S
+e b/133 transport-belt 293,-47 S
+e b/134 transport-belt 293,-46 S
+e b/135 transport-belt 293,-45 S
+e b/136 transport-belt 293,-44 S
+e b/137 transport-belt 293,-43 S
+e b/138 transport-belt 293,-42 S
+e b/139 transport-belt 293,-41 S
+e b/140 transport-belt 293,-40 S
+e b/141 transport-belt 293,-39 S
+e b/142 transport-belt 293,-38 S
+e b/143 transport-belt 293,-37 S
+e b/144 electric-mining-drill 298,-67 E
+e b/145 electric-mining-drill 298,-64 E
+e b/146 electric-mining-drill 302,-64 W
+e b/147 electric-mining-drill 298,-60 E
+e b/148 electric-mining-drill 302,-60 W
+e b/149 electric-mining-drill 298,-57 E
+e b/150 electric-mining-drill 302,-57 W
+e b/151 electric-mining-drill 298,-53 E
+e b/152 electric-mining-drill 302,-53 W
+e b/153 electric-mining-drill 298,-50 E
+e b/154 electric-mining-drill 302,-50 W
+e b/155 electric-mining-drill 298,-46 E
+e b/156 medium-electric-pole 299,-62
+e b/157 medium-electric-pole 299,-55
+e b/158 medium-electric-pole 299,-48
+e b/159 transport-belt 300,-68 S
+e b/160 transport-belt 300,-67 S
+e b/161 transport-belt 300,-66 S
+e b/162 transport-belt 300,-65 S
+e b/163 transport-belt 300,-64 S
+e b/164 transport-belt 300,-63 S
+e b/165 transport-belt 300,-62 S
+e b/166 transport-belt 300,-61 S
+e b/167 transport-belt 300,-60 S
+e b/168 transport-belt 300,-59 S
+e b/169 transport-belt 300,-58 S
+e b/170 transport-belt 300,-57 S
+e b/171 transport-belt 300,-56 S
+e b/172 transport-belt 300,-55 S
+e b/173 transport-belt 300,-54 S
+e b/174 transport-belt 300,-53 S
+e b/175 transport-belt 300,-52 S
+e b/176 transport-belt 300,-51 S
+e b/177 transport-belt 300,-50 S
+e b/178 transport-belt 300,-49 S
+e b/179 transport-belt 300,-48 S
+e b/180 transport-belt 300,-47 S
+e b/181 transport-belt 300,-46 S
+e b/182 transport-belt 300,-45 S
+e b/183 transport-belt 300,-44 S
+e b/184 transport-belt 300,-43 S
+e b/185 transport-belt 300,-42 S
+e b/186 transport-belt 300,-41 S
+e b/187 transport-belt 300,-40 S
+e b/188 transport-belt 300,-39 S
+e b/189 transport-belt 300,-38 S
+e b/190 transport-belt 300,-37 S
+e b/191 medium-electric-pole 288,-70
+e b/192 medium-electric-pole 297,-70
+e b/193 medium-electric-pole 247,8
+e b/194 medium-electric-pole 251,0
+e b/195 medium-electric-pole 255,-8
+e b/196 medium-electric-pole 259,-16
+e b/197 medium-electric-pole 265,-22
+e b/198 medium-electric-pole 271,-28
+e b/199 medium-electric-pole 277,-34
+e b/200 medium-electric-pole 283,-40

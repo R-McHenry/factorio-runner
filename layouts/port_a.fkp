@@ -1,4 +1,8 @@
 fkp 3 port_a
 inst b literal origin 0,0 rot 0
+w 0 copper b/2 b/4
+w 0 copper b/3 b/4
 e b/1 roboport 150,20
-e b/2 medium-electric-pole 149,15
+e b/2 medium-electric-pole 145,15
+e b/3 medium-electric-pole 131,15
+e b/4 medium-electric-pole 140,15

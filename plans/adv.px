@@ -1,6 +1,8 @@
 # roboports down the east side, then purple and yellow packs on the southern oil
 from grown2
-[ put lm limits
+[ decon 20,2,20,2
+  decon 3,8,4,9
+  put lm limits
   put rl rport_in
   put rp rport
   when have roboport >= 1
@@ -10,6 +12,8 @@ from grown2
   put b3 bus3
   put tr trunk
   put pb port_b
+  put ci chest_in
+  put ck chests
   put pf port_f
   when built pb and built pf
   save ported

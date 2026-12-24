@@ -1,0 +1,85 @@
+fkp 3 chests
+inst a module origin 144,9 rot 0 box -1,-1,1,1
+inst a/m literal origin 144,9 rot 0
+inst b module origin 151,9 rot 0 box -1,-1,1,1
+inst b/m literal origin 151,9 rot 0
+inst c module origin 158,9 rot 0 box -1,-1,1,1
+inst c/m literal origin 158,9 rot 0
+inst pa module origin 144,4 rot 0 box 0,0,0,0
+inst pa/m literal origin 144,4 rot 0
+inst pb module origin 151,4 rot 0 box 0,0,0,0
+inst pb/m literal origin 151,4 rot 0
+inst pc module origin 158,4 rot 0 box 0,0,0,0
+inst pc/m literal origin 158,4 rot 0
+inst s module origin 136,9 rot 0 box -1,-1,1,1
+inst s/m literal origin 136,9 rot 0
+net n1
+net n2
+net n3
+net n4
+net n5
+net n6
+net n7
+e a/m/m assembling-machine-2 144,9 recipe=passive-provider-chest
+e b/m/m assembling-machine-2 151,9 recipe=storage-chest
+e c/m/m assembling-machine-2 158,9 recipe=requester-chest
+e pa/m/m passive-provider-chest 144,4
+e pb/m/m passive-provider-chest 151,4
+e pc/m/m passive-provider-chest 158,4
+e s/m/m assembling-machine-2 136,9 recipe=steel-chest
+e ~n1/i0 fast-inserter 137,11 S net=n1
+e ~n1/u0 underground-belt 137,16 net=n1 ug=in
+e ~n1/u1 underground-belt 137,12 net=n1 ug=out
+e ~n2/b0 transport-belt 137,6 E net=n2
+e ~n2/b1 transport-belt 138,6 E net=n2
+e ~n2/b2 transport-belt 139,6 E net=n2
+e ~n2/b3 transport-belt 140,6 E net=n2
+e ~n2/b4 transport-belt 141,6 E net=n2|n4
+e ~n2/b5 transport-belt 142,6 E net=n2|n4
+e ~n2/b6 transport-belt 149,6 E net=n2|n4
+e ~n2/b7 transport-belt 156,6 E net=n2|n4
+e ~n2/b8 transport-belt 157,6 E net=n2|n4
+e ~n2/i0 fast-inserter 143,7 net=n2+n4
+e ~n2/i1 fast-inserter 150,7 net=n2+n4
+e ~n2/i2 fast-inserter 157,7 net=n2+n4
+e ~n2/i3 fast-inserter 137,7 S net=n2
+e ~n2/u0 underground-belt 143,6 E net=n2|n4 ug=in
+e ~n2/u1 underground-belt 148,6 E net=n2|n4 ug=out
+e ~n2/u2 underground-belt 150,6 E net=n2|n4 ug=in
+e ~n2/u3 underground-belt 155,6 E net=n2|n4 ug=out
+e ~n3/b0 transport-belt 133,16 net=n3
+e ~n3/b1 transport-belt 133,15 net=n3
+e ~n3/b2 transport-belt 133,14 net=n3
+e ~n3/b3 transport-belt 133,13 E net=n3
+e ~n3/b4 transport-belt 134,13 E net=n3
+e ~n3/b5 transport-belt 135,13 E net=n3
+e ~n3/b6 transport-belt 136,13 E net=n3
+e ~n3/b7 transport-belt 137,13 E net=n3
+e ~n3/b8 transport-belt 138,13 E net=n3
+e ~n3/b9 transport-belt 139,13 E net=n3
+e ~n3/b10 transport-belt 140,13 net=n3
+e ~n3/b11 transport-belt 140,12 net=n3
+e ~n3/b12 transport-belt 140,11 net=n3
+e ~n3/b13 transport-belt 140,10 net=n3
+e ~n3/b14 transport-belt 140,9 E net=n3
+e ~n3/b15 transport-belt 147,9 E net=n3
+e ~n3/b16 transport-belt 154,9 E net=n3
+e ~n3/i0 long-handed-inserter 142,9 W net=n3
+e ~n3/i1 long-handed-inserter 149,9 W net=n3
+e ~n3/i2 long-handed-inserter 156,9 W net=n3
+e ~n3/u0 underground-belt 141,9 E net=n3 ug=in
+e ~n3/u1 underground-belt 146,9 E net=n3 ug=out
+e ~n3/u2 underground-belt 148,9 E net=n3 ug=in
+e ~n3/u3 underground-belt 153,9 E net=n3 ug=out
+e ~n4/b0 transport-belt 141,16 net=n4 host=n2
+e ~n4/b1 transport-belt 141,15 net=n4 host=n2
+e ~n4/b2 transport-belt 141,14 net=n4 host=n2
+e ~n4/b3 transport-belt 141,13 net=n4 host=n2
+e ~n4/b4 transport-belt 141,12 net=n4 host=n2
+e ~n4/b5 transport-belt 141,11 net=n4 host=n2
+e ~n4/i0 fast-inserter 142,10 W net=n4 host=n2
+e ~n4/u0 underground-belt 141,10 net=n4 ug=in host=n2
+e ~n4/u1 underground-belt 141,7 net=n4 ug=out host=n2
+e ~n5/i0 long-handed-inserter 144,6 S net=n5
+e ~n6/i0 long-handed-inserter 151,6 S net=n6
+e ~n7/i0 long-handed-inserter 158,6 S net=n7

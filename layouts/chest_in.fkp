@@ -1,0 +1,53 @@
+fkp 3 chest_in
+inst b literal origin 0,0 rot 0
+e b/1 splitter 132,33 E
+e b/2 transport-belt 133,32
+e b/3 transport-belt 133,31
+e b/4 underground-belt 133,30 ug=in
+e b/5 underground-belt 133,28 ug=out
+e b/6 transport-belt 133,27
+e b/7 underground-belt 133,26 ug=in
+e b/8 underground-belt 133,24 ug=out
+e b/9 transport-belt 133,23
+e b/10 transport-belt 133,22
+e b/11 transport-belt 133,21
+e b/12 transport-belt 133,20
+e b/13 transport-belt 133,19
+e b/14 transport-belt 133,18
+e b/15 transport-belt 133,17
+e b/16 splitter 135,35 E
+e b/17 transport-belt 136,35 S
+e b/18 transport-belt 136,36 E
+e b/19 transport-belt 137,36
+e b/20 underground-belt 137,35 ug=in
+e b/21 underground-belt 137,32 ug=out
+e b/22 transport-belt 137,31
+e b/23 underground-belt 137,30 ug=in
+e b/24 underground-belt 137,28 ug=out
+e b/25 transport-belt 137,27
+e b/26 underground-belt 137,26 ug=in
+e b/27 underground-belt 137,24 ug=out
+e b/28 transport-belt 137,23
+e b/29 transport-belt 137,22
+e b/30 transport-belt 137,21
+e b/31 transport-belt 137,20
+e b/32 transport-belt 137,19
+e b/33 transport-belt 137,18
+e b/34 transport-belt 137,17
+e b/35 splitter 140,37 E
+e b/36 transport-belt 141,36
+e b/37 underground-belt 141,35 ug=in
+e b/38 underground-belt 141,32 ug=out
+e b/39 transport-belt 141,31
+e b/40 underground-belt 141,30 ug=in
+e b/41 underground-belt 141,28 ug=out
+e b/42 transport-belt 141,27
+e b/43 underground-belt 141,26 ug=in
+e b/44 underground-belt 141,24 ug=out
+e b/45 transport-belt 141,23
+e b/46 transport-belt 141,22
+e b/47 transport-belt 141,21
+e b/48 transport-belt 141,20
+e b/49 transport-belt 141,19
+e b/50 transport-belt 141,18
+e b/51 transport-belt 141,17

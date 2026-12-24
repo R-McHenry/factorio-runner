@@ -1,0 +1,19 @@
+# steel chests, and from them the logistic ones: providers, storage, and askers once logistic-system is known
+import Assembler, Provider from "machines.fk"
+port gc: in electronic-circuit @(133, 16, s) rate=2/s
+port st: in steel-plate @(137, 16, s) rate=4/s
+port rc: in advanced-circuit @(141, 16, s) rate=1/s
+s = Assembler<recipe=steel-chest> @(136, 9)
+a = Assembler<recipe=passive-provider-chest> @(144, 9)
+b = Assembler<recipe=storage-chest> @(151, 9)
+c = Assembler<recipe=requester-chest> @(158, 9)
+pa = Provider @(144, 4)
+pb = Provider @(151, 4)
+pc = Provider @(158, 4)
+net n1: st -> s.feed
+net n2: s.take -> a.feed, b.feed, c.feed
+net n3: gc -> a.feed, b.feed, c.feed
+net n4: rc -> a.feed, b.feed, c.feed
+net n5: a.take -> pa.fill
+net n6: b.take -> pb.fill
+net n7: c.take -> pc.fill

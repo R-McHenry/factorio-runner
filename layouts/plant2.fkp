@@ -1,0 +1,34 @@
+fkp 3 plant2
+inst b literal origin 0,0 rot 0
+w 0 copper b/26 b/29
+w 0 copper b/27 b/28
+w 0 copper b/28 b/29
+e b/1 heat-pipe -14,-17
+e b/2 heat-pipe -14,-18
+e b/3 heat-pipe -14,-19
+e b/4 heat-exchanger -14,-20
+e b/5 steam-turbine -14,-24
+e b/6 pipe -14,-27
+e b/7 heat-pipe -10,-17
+e b/8 heat-pipe -10,-18
+e b/9 heat-pipe -10,-19
+e b/10 heat-exchanger -10,-20
+e b/11 steam-turbine -10,-24
+e b/12 pipe -10,-27
+e b/13 heat-pipe -13,-19
+e b/14 pipe -13,-27
+e b/15 heat-pipe -12,-19
+e b/16 pipe -12,-27
+e b/17 heat-pipe -11,-19
+e b/18 pipe -11,-27
+e b/19 pipe -12,-20
+e b/20 pipe -15,-27
+e b/21 pipe -16,-27
+e b/22 steam-turbine -19,-27 E
+e b/23 steam-turbine -24,-27 E
+e b/24 inserter -15,-15 E
+e b/25 iron-chest -16,-15
+e b/26 medium-electric-pole -14,-28
+e b/27 medium-electric-pole -18,-17
+e b/28 medium-electric-pole -24,-23
+e b/29 medium-electric-pole -16,-26
