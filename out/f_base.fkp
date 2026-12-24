@@ -1,16 +1,16 @@
 fkp 3 f_base
 w 0 copper f_mall/1 f_mall/312
-w 0 copper f_boot/313 f_boot/314
 w 0 copper f_boot/313 f_mall/312
 w 0 copper f_boot/313 f_mall/1
+w 0 copper f_boot/313 f_boot/314
 w 0 copper f_boot/314 f_boot/315
 w 0 copper f_boot/315 f_boot/316
-w 0 copper f_boot/315 f_boot/318
 w 0 copper f_boot/315 f_boot/317
+w 0 copper f_boot/315 f_boot/318
 w 0 copper f_boot/316 f_boot/317
 w 0 copper f_boot/317 f_boot/318
-w 0 copper f_base/319 f_base/320
 w 0 copper f_base/319 f_boot/316
+w 0 copper f_base/319 f_base/320
 w 0 copper f_base/319 f_boot/317
 w 0 copper f_base/320 f_base/321
 w 0 copper f_base/321 f_base/322

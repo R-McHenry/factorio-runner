@@ -32,7 +32,7 @@ g = 'f_boot'; n = 0      # the first power: panels beside the maker, before any 
 for y in (-127, -130):
     for x in range(-49, -28, 3): F.add(g, 'solar-panel', x, y); n += 1
 print('first panels', n)
-g = 'f_polemaker'; ask(g, -31, -106, steel_plate=50, copper_plate=50, iron_stick=100); hand(g, -30, -106, 'W'); F.add(g, A2, -28, -106, recipe='medium-electric-pole')
+g = 'f_polemaker'; ask(g, -31, -106, steel_plate=50, copper_cable=50, iron_stick=100); hand(g, -30, -106, 'W'); F.add(g, A2, -28, -106, recipe='medium-electric-pole')
 hand(g, -26, -106, 'W', **limit('medium-electric-pole', 50)); give(g, -25, -106)
 g = 'f_empmaker'; hand(g, MX, MY - 1, 'S', **ing('electromagnetic-plant')); F.add(g, A2, MX, MY - 3, recipe='electromagnetic-plant'); hand(g, MX, MY - 5, 'S', **limit('electromagnetic-plant', 1)); give(g, MX, MY - 6)
 # ---- recyclers: robots bring scrap, what comes out goes to the stores

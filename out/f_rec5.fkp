@@ -1,25 +1,25 @@
 fkp 3 f_rec5
 w 0 copper f_mall/1 f_mall/312
-w 0 copper f_mall/312 f_polemaker/324
 w 0 copper f_mall/312 f_rec5/327
-w 0 copper f_boot/313 f_rec5/327
-w 0 copper f_boot/313 f_boot/314
+w 0 copper f_mall/312 f_polemaker/324
 w 0 copper f_boot/313 f_mall/312
 w 0 copper f_boot/313 f_mall/1
+w 0 copper f_boot/313 f_boot/314
+w 0 copper f_boot/313 f_rec5/327
 w 0 copper f_boot/314 f_boot/315
 w 0 copper f_boot/315 f_boot/316
-w 0 copper f_boot/315 f_boot/318
 w 0 copper f_boot/315 f_boot/317
+w 0 copper f_boot/315 f_boot/318
 w 0 copper f_boot/316 f_boot/317
 w 0 copper f_boot/317 f_boot/318
-w 0 copper f_base/319 f_base/320
 w 0 copper f_base/319 f_boot/316
-w 0 copper f_base/319 f_rec1/325
+w 0 copper f_base/319 f_base/320
 w 0 copper f_base/319 f_boot/317
 w 0 copper f_base/319 f_rec4/326
-w 0 copper f_base/320 f_rec1/325
-w 0 copper f_base/320 f_base/321
+w 0 copper f_base/319 f_rec1/325
 w 0 copper f_base/320 f_rec4/326
+w 0 copper f_base/320 f_base/321
+w 0 copper f_base/320 f_rec1/325
 w 0 copper f_base/321 f_base/322
 w 0 copper f_base/322 f_base/323
 e f_mall/1 medium-electric-pole -26,-120
