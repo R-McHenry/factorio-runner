@@ -1,0 +1,90 @@
+fkp 3 copper3
+cover power
+w 0 copper medium1401 medium375
+w 1 copper medium1417 medium1401
+w 2 copper medium1433 medium1417
+w 3 copper medium1444 medium1433
+w 4 red medium1401 medium375
+w 5 red medium1417 medium1401
+w 6 red medium1433 medium1417
+w 7 red medium1444 medium1433
+w 8 red medium1401 stone1399
+w 9 red medium1401 stone1405
+w 10 red medium1417 stone1410
+w 11 red medium1417 stone1415
+w 12 red medium1417 stone1421
+w 13 red medium1433 stone1426
+w 14 red medium1433 stone1431
+w 15 red medium1433 stone1437
+w 16 red medium1444 stone1442
+e inserter1398 inserter -31,14 W
+e inserter1400 inserter -28,14 W
+e inserter1404 inserter -31,12 W
+e inserter1406 inserter -28,12 W
+e inserter1409 inserter -31,10 W
+e inserter1411 inserter -28,10 W
+e inserter1414 inserter -31,8 W
+e inserter1416 inserter -28,8 W
+e inserter1420 inserter -31,6 W
+e inserter1422 inserter -28,6 W
+e inserter1425 inserter -31,4 W
+e inserter1427 inserter -28,4 W
+e inserter1430 inserter -31,2 W
+e inserter1432 inserter -28,2 W
+e inserter1436 inserter -31,0 W
+e inserter1438 inserter -28,0 W
+e inserter1441 inserter -31,-2 W
+e inserter1443 inserter -28,-2 W
+e medium1401 medium-electric-pole -31,13
+e medium1417 medium-electric-pole -31,7
+e medium1433 medium-electric-pole -31,1
+e medium1444 medium-electric-pole -31,-3
+e medium375 medium-electric-pole -31,19
+e stone1399 stone-furnace -29,14 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone1405 stone-furnace -29,12 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone1410 stone-furnace -29,10 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone1415 stone-furnace -29,8 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone1421 stone-furnace -29,6 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone1426 stone-furnace -29,4 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone1431 stone-furnace -29,2 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone1437 stone-furnace -29,0 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone1442 stone-furnace -29,-2 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e transport1396 transport-belt -32,14 N
+e transport1397 transport-belt -32,13 N
+e transport1402 transport-belt -32,12 N
+e transport1403 transport-belt -32,11 N
+e transport1407 transport-belt -32,10 N
+e transport1408 transport-belt -32,9 N
+e transport1412 transport-belt -32,8 N
+e transport1413 transport-belt -32,7 N
+e transport1418 transport-belt -32,6 N
+e transport1419 transport-belt -32,5 N
+e transport1423 transport-belt -32,4 N
+e transport1424 transport-belt -32,3 N
+e transport1428 transport-belt -32,2 N
+e transport1429 transport-belt -32,1 N
+e transport1434 transport-belt -32,0 N
+e transport1435 transport-belt -32,-1 N
+e transport1439 transport-belt -32,-2 N
+e transport1440 transport-belt -32,-3 N
+e transport1445 transport-belt -32,16 N
+e transport1446 transport-belt -32,15 N
+e transport1447 transport-belt -27,-3 S
+e transport1448 transport-belt -27,-2 S
+e transport1449 transport-belt -27,-1 S
+e transport1450 transport-belt -27,0 S
+e transport1451 transport-belt -27,1 S
+e transport1452 transport-belt -27,2 S
+e transport1453 transport-belt -27,3 S
+e transport1454 transport-belt -27,4 S
+e transport1455 transport-belt -27,5 S
+e transport1456 transport-belt -27,6 S
+e transport1457 transport-belt -27,7 S
+e transport1458 transport-belt -27,8 S
+e transport1459 transport-belt -27,9 S
+e transport1460 transport-belt -27,10 S
+e transport1461 transport-belt -27,11 S
+e transport1462 transport-belt -27,12 S
+e transport1463 transport-belt -27,13 S
+e transport1464 transport-belt -27,14 S
+e transport1465 transport-belt -27,15 S

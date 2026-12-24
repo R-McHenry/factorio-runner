@@ -19,16 +19,16 @@ w 15 copper medium559 medium550
 w 16 copper medium540 medium541
 w 17 copper medium549 medium550
 w 18 copper medium558 medium559
-w 19 green medium550 medium541
-w 20 green medium559 medium550
-w 21 green medium540 medium541
-w 22 green medium549 medium540
-w 23 green medium558 medium549
-w 24 red medium550 medium541
-w 25 red medium559 medium550
-w 26 red medium540 medium541
-w 27 red medium549 medium540
-w 28 red medium558 medium549
+w 19 red medium550 medium541
+w 20 red medium559 medium550
+w 21 red medium540 medium541
+w 22 red medium549 medium540
+w 23 red medium558 medium549
+w 24 green medium550 medium541
+w 25 green medium559 medium550
+w 26 green medium540 medium541
+w 27 green medium549 medium540
+w 28 green medium558 medium549
 e assembling652 assembling-machine-1 -8,29 recipe=underground-belt circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"underground-belt","type":"item"}}'
 e assembling656 assembling-machine-1 -8,35 recipe=splitter circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"splitter","type":"item"}}'
 e assembling659 assembling-machine-1 -5,29 recipe=long-handed-inserter circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"long-handed-inserter","type":"item"}}'

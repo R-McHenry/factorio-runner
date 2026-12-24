@@ -1,0 +1,39 @@
+fkp 3 ring_e
+cover power
+w 0 red medium560 assembling879
+w 1 red medium560 inserter881
+w 2 red medium561 assembling882
+w 3 red medium561 inserter884
+w 4 red medium561 assembling885
+w 5 red medium561 inserter887
+w 6 red medium562 assembling888
+w 7 red medium562 inserter890
+w 8 red medium562 assembling891
+w 9 red medium562 inserter893
+w 10 red medium563 assembling894
+w 11 red medium563 inserter896
+w 12 copper medium560 medium561
+w 13 copper medium561 medium562
+w 14 copper medium562 medium563
+e assembling879 assembling-machine-1 7,41 recipe=iron-gear-wheel circuit_enabled=true circuit_condition='{"comparator":"<","constant":70,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e assembling882 assembling-machine-1 10,41 recipe=iron-gear-wheel circuit_enabled=true circuit_condition='{"comparator":"<","constant":70,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e assembling885 assembling-machine-1 13,41 recipe=iron-gear-wheel circuit_enabled=true circuit_condition='{"comparator":"<","constant":70,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e assembling888 assembling-machine-1 16,41 recipe=inserter circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"inserter","type":"item"}}'
+e assembling891 assembling-machine-1 19,41 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
+e assembling894 assembling-machine-1 22,41 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e inserter880 inserter 6,39
+e inserter881 inserter 8,39 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":70,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e inserter883 inserter 9,39
+e inserter884 inserter 11,39 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":70,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e inserter886 inserter 12,39
+e inserter887 inserter 14,39 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":70,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e inserter889 inserter 15,39
+e inserter890 inserter 17,39 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"inserter","type":"item"}}'
+e inserter892 inserter 18,39
+e inserter893 inserter 20,39 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
+e inserter895 inserter 21,39
+e inserter896 inserter 23,39 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e medium560 medium-electric-pole 6,37
+e medium561 medium-electric-pole 12,37
+e medium562 medium-electric-pole 18,37
+e medium563 medium-electric-pole 24,37

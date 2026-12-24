@@ -1,0 +1,532 @@
+fkp 3 iron4
+cover power
+w 0 copper medium1079 medium930
+w 1 copper medium1095 medium1079
+w 2 copper medium1111 medium1095
+w 3 copper medium1127 medium1111
+w 4 copper medium1143 medium1127
+w 5 copper medium1154 medium1143
+w 6 copper medium1346 medium843
+w 7 copper medium1344 medium1346
+w 8 copper medium1345 medium1344
+w 9 copper medium1068 medium1345
+w 10 copper medium1057 medium1068
+w 11 copper medium1041 medium1057
+w 12 copper medium1025 medium1041
+w 13 copper medium1009 medium1025
+w 14 copper medium993 medium1009
+w 15 copper medium1371 medium1068
+w 16 copper medium1347 medium844
+w 17 copper medium1359 medium856
+w 18 copper medium1372 medium1371
+w 19 copper medium1384 medium1359
+w 20 copper medium932 medium1154
+w 21 copper medium934 medium1111
+w 22 copper medium935 medium1095
+w 23 copper medium1057 medium1345
+w 24 copper medium1068 medium1344
+w 25 copper medium1154 medium1345
+w 26 copper medium1345 medium1371
+w 27 copper medium1346 medium1347
+w 28 copper medium1346 medium1371
+w 29 copper medium1347 medium1359
+w 30 copper medium1347 medium1372
+w 31 copper medium1372 medium1384
+w 32 red medium1009 medium993
+w 33 red medium1025 medium1009
+w 34 red medium1041 medium1025
+w 35 red medium1057 medium1041
+w 36 red medium1068 medium1057
+w 37 red medium1345 medium1068
+w 38 red medium1344 medium1345
+w 39 red medium1346 medium1344
+w 40 red medium1371 medium1068
+w 41 red medium1347 medium1346
+w 42 red medium1359 medium1347
+w 43 red medium1372 medium1371
+w 44 red medium1384 medium1359
+w 45 red medium1154 medium1345
+w 46 red medium1143 medium1154
+w 47 red medium1127 medium1143
+w 48 red medium1111 medium1127
+w 49 red medium1095 medium1111
+w 50 red medium1079 medium1095
+w 51 red medium993 stone986
+w 52 red medium993 stone991
+w 53 red medium993 stone997
+w 54 red medium1009 stone1002
+w 55 red medium1009 stone1007
+w 56 red medium1009 stone1013
+w 57 red medium1025 stone1018
+w 58 red medium1025 stone1023
+w 59 red medium1025 stone1029
+w 60 red medium1041 stone1034
+w 61 red medium1041 stone1039
+w 62 red medium1041 stone1045
+w 63 red medium1057 stone1050
+w 64 red medium1057 stone1055
+w 65 red medium1057 stone1061
+w 66 red medium1068 stone1066
+w 67 red medium1079 stone1072
+w 68 red medium1079 stone1077
+w 69 red medium1079 stone1083
+w 70 red medium1095 stone1088
+w 71 red medium1095 stone1093
+w 72 red medium1095 stone1099
+w 73 red medium1111 stone1104
+w 74 red medium1111 stone1109
+w 75 red medium1111 stone1115
+w 76 red medium1127 stone1120
+w 77 red medium1127 stone1125
+w 78 red medium1127 stone1131
+w 79 red medium1143 stone1136
+w 80 red medium1143 stone1141
+w 81 red medium1143 stone1147
+w 82 red medium1154 stone1152
+w 83 red medium1079 transport1156
+w 84 red medium993 transport1158
+w 85 red medium1057 transport1164
+w 86 red medium1346 electric1355
+w 87 red medium1346 electric1356
+w 88 red medium1347 electric1357
+w 89 red medium1347 electric1358
+w 90 red medium1347 electric1367
+w 91 red medium1347 electric1368
+w 92 red medium1359 electric1369
+w 93 red medium1359 electric1370
+w 94 red medium1371 electric1380
+w 95 red medium1371 electric1381
+w 96 red medium1372 electric1382
+w 97 red medium1372 electric1383
+w 98 red medium1372 electric1392
+w 99 red medium1372 electric1393
+w 100 red medium1384 electric1394
+w 101 red medium1384 electric1395
+w 102 copper medium935 medium934
+w 103 copper medium930 medium935
+w 104 copper medium843 medium844
+w 105 copper medium844 medium856
+w 106 red medium844 medium843
+w 107 red medium856 medium844
+w 108 green medium844 medium843
+w 109 green medium856 medium844
+e electric1355 electric-mining-drill -11,69 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":240,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric1356 electric-mining-drill -15,69 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":240,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric1357 electric-mining-drill -11,72 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":240,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric1358 electric-mining-drill -15,72 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":240,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric1367 electric-mining-drill -11,76 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":240,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric1368 electric-mining-drill -15,76 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":240,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric1369 electric-mining-drill -11,79 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":240,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric1370 electric-mining-drill -15,79 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":240,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric1380 electric-mining-drill -4,69 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":240,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric1381 electric-mining-drill -8,69 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":240,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric1382 electric-mining-drill -4,72 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":240,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric1383 electric-mining-drill -8,72 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":240,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric1392 electric-mining-drill -4,76 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":240,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric1393 electric-mining-drill -8,76 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":240,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric1394 electric-mining-drill -4,79 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":240,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e electric1395 electric-mining-drill -8,79 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":240,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
+e inserter1001 inserter 21,61 S
+e inserter1003 inserter 21,58 S
+e inserter1006 inserter 19,61 S
+e inserter1008 inserter 19,58 S
+e inserter1012 inserter 17,61 S
+e inserter1014 inserter 17,58 S
+e inserter1017 inserter 15,61 S
+e inserter1019 inserter 15,58 S
+e inserter1022 inserter 13,61 S
+e inserter1024 inserter 13,58 S
+e inserter1028 inserter 11,61 S
+e inserter1030 inserter 11,58 S
+e inserter1033 inserter 9,61 S
+e inserter1035 inserter 9,58 S
+e inserter1038 inserter 7,61 S
+e inserter1040 inserter 7,58 S
+e inserter1044 inserter 5,61 S
+e inserter1046 inserter 5,58 S
+e inserter1049 inserter 3,61 S
+e inserter1051 inserter 3,58 S
+e inserter1054 inserter 1,61 S
+e inserter1056 inserter 1,58 S
+e inserter1060 inserter -1,61 S
+e inserter1062 inserter -1,58 S
+e inserter1065 inserter -3,61 S
+e inserter1067 inserter -3,58 S
+e inserter1071 inserter 27,53
+e inserter1073 inserter 27,56
+e inserter1076 inserter 25,53
+e inserter1078 inserter 25,56
+e inserter1082 inserter 23,53
+e inserter1084 inserter 23,56
+e inserter1087 inserter 21,53
+e inserter1089 inserter 21,56
+e inserter1092 inserter 19,53
+e inserter1094 inserter 19,56
+e inserter1098 inserter 17,53
+e inserter1100 inserter 17,56
+e inserter1103 inserter 15,53
+e inserter1105 inserter 15,56
+e inserter1108 inserter 13,53
+e inserter1110 inserter 13,56
+e inserter1114 inserter 11,53
+e inserter1116 inserter 11,56
+e inserter1119 inserter 9,53
+e inserter1121 inserter 9,56
+e inserter1124 inserter 7,53
+e inserter1126 inserter 7,56
+e inserter1130 inserter 5,53
+e inserter1132 inserter 5,56
+e inserter1135 inserter 3,53
+e inserter1137 inserter 3,56
+e inserter1140 inserter 1,53
+e inserter1142 inserter 1,56
+e inserter1146 inserter -1,53
+e inserter1148 inserter -1,56
+e inserter1151 inserter -3,53
+e inserter1153 inserter -3,56
+e inserter985 inserter 27,61 S
+e inserter987 inserter 27,58 S
+e inserter990 inserter 25,61 S
+e inserter992 inserter 25,58 S
+e inserter996 inserter 23,61 S
+e inserter998 inserter 23,58 S
+e medium1009 medium-electric-pole 18,61
+e medium1025 medium-electric-pole 12,61
+e medium1041 medium-electric-pole 6,61
+e medium1057 medium-electric-pole 0,61
+e medium1068 medium-electric-pole -4,61
+e medium1079 medium-electric-pole 24,53
+e medium1095 medium-electric-pole 18,53
+e medium1111 medium-electric-pole 12,53
+e medium1127 medium-electric-pole 6,53
+e medium1143 medium-electric-pole 0,53
+e medium1154 medium-electric-pole -4,53
+e medium1344 medium-electric-pole -11,61
+e medium1345 medium-electric-pole -5,60
+e medium1346 medium-electric-pole -12,67
+e medium1347 medium-electric-pole -12,74
+e medium1359 medium-electric-pole -12,81
+e medium1371 medium-electric-pole -5,67
+e medium1372 medium-electric-pole -5,74
+e medium1384 medium-electric-pole -5,81
+e medium843 medium-electric-pole -19,67
+e medium844 medium-electric-pole -19,74
+e medium856 medium-electric-pole -19,81
+e medium930 medium-electric-pole 24,46
+e medium932 medium-electric-pole -4,46
+e medium934 medium-electric-pole 12,46
+e medium935 medium-electric-pole 18,46
+e medium993 medium-electric-pole 24,61
+e stone1002 stone-furnace 21,60 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1007 stone-furnace 19,60 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1013 stone-furnace 17,60 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1018 stone-furnace 15,60 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1023 stone-furnace 13,60 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1029 stone-furnace 11,60 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1034 stone-furnace 9,60 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1039 stone-furnace 7,60 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1045 stone-furnace 5,60 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1050 stone-furnace 3,60 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1055 stone-furnace 1,60 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1061 stone-furnace -1,60 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1066 stone-furnace -3,60 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1072 stone-furnace 27,55 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1077 stone-furnace 25,55 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1083 stone-furnace 23,55 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1088 stone-furnace 21,55 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1093 stone-furnace 19,55 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1099 stone-furnace 17,55 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1104 stone-furnace 15,55 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1109 stone-furnace 13,55 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1115 stone-furnace 11,55 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1120 stone-furnace 9,55 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1125 stone-furnace 7,55 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1131 stone-furnace 5,55 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1136 stone-furnace 3,55 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1141 stone-furnace 1,55 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1147 stone-furnace -1,55 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone1152 stone-furnace -3,55 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone986 stone-furnace 27,60 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone991 stone-furnace 25,60 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e stone997 stone-furnace 23,60 circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"iron-plate","type":"item"}}'
+e transport1000 transport-belt 20,62 W
+e transport1004 transport-belt 19,62 W
+e transport1005 transport-belt 18,62 W
+e transport1010 transport-belt 17,62 W
+e transport1011 transport-belt 16,62 W
+e transport1015 transport-belt 15,62 W
+e transport1016 transport-belt 14,62 W
+e transport1020 transport-belt 13,62 W
+e transport1021 transport-belt 12,62 W
+e transport1026 transport-belt 11,62 W
+e transport1027 transport-belt 10,62 W
+e transport1031 transport-belt 9,62 W
+e transport1032 transport-belt 8,62 W
+e transport1036 transport-belt 7,62 W
+e transport1037 transport-belt 6,62 W
+e transport1042 transport-belt 5,62 W
+e transport1043 transport-belt 4,62 W
+e transport1047 transport-belt 3,62 W
+e transport1048 transport-belt 2,62 W
+e transport1052 transport-belt 1,62 W
+e transport1053 transport-belt 0,62 W
+e transport1058 transport-belt -1,62 W
+e transport1059 transport-belt -2,62 W
+e transport1063 transport-belt -3,62 W
+e transport1064 transport-belt -4,62 W
+e transport1069 transport-belt 27,52 W
+e transport1070 transport-belt 26,52 W
+e transport1074 transport-belt 25,52 W
+e transport1075 transport-belt 24,52 W
+e transport1080 transport-belt 23,52 W
+e transport1081 transport-belt 22,52 W
+e transport1085 transport-belt 21,52 W
+e transport1086 transport-belt 20,52 W
+e transport1090 transport-belt 19,52 W
+e transport1091 transport-belt 18,52 W
+e transport1096 transport-belt 17,52 W
+e transport1097 transport-belt 16,52 W
+e transport1101 transport-belt 15,52 W
+e transport1102 transport-belt 14,52 W
+e transport1106 transport-belt 13,52 W
+e transport1107 transport-belt 12,52 W
+e transport1112 transport-belt 11,52 W
+e transport1113 transport-belt 10,52 W
+e transport1117 transport-belt 9,52 W
+e transport1118 transport-belt 8,52 W
+e transport1122 transport-belt 7,52 W
+e transport1123 transport-belt 6,52 W
+e transport1128 transport-belt 5,52 W
+e transport1129 transport-belt 4,52 W
+e transport1133 transport-belt 3,52 W
+e transport1134 transport-belt 2,52 W
+e transport1138 transport-belt 1,52 W
+e transport1139 transport-belt 0,52 W
+e transport1144 transport-belt -1,52 W
+e transport1145 transport-belt -2,52 W
+e transport1149 transport-belt -3,52 W
+e transport1150 transport-belt -4,52 W
+e transport1155 transport-belt 29,52 W
+e transport1156 transport-belt 28,52 W circuit_read_hand_contents=true circuit_contents_read_mode=2
+e transport1157 transport-belt 29,62 W
+e transport1158 transport-belt 28,62 W circuit_read_hand_contents=true circuit_contents_read_mode=2
+e transport1159 transport-belt -4,57 E
+e transport1160 transport-belt -3,57 E
+e transport1161 transport-belt -2,57 E
+e transport1162 transport-belt -1,57 E
+e transport1163 transport-belt 0,57 E
+e transport1164 transport-belt 1,57 E circuit_read_hand_contents=true circuit_contents_read_mode=2
+e transport1165 transport-belt 2,57 E
+e transport1166 transport-belt 3,57 E
+e transport1167 transport-belt 4,57 E
+e transport1168 transport-belt 5,57 E
+e transport1169 transport-belt 6,57 E
+e transport1170 transport-belt 7,57 E
+e transport1171 transport-belt 8,57 E
+e transport1172 transport-belt 9,57 E
+e transport1173 transport-belt 10,57 E
+e transport1174 transport-belt 11,57 E
+e transport1175 transport-belt 12,57 E
+e transport1176 transport-belt 13,57 E
+e transport1177 transport-belt 14,57 E
+e transport1178 transport-belt 15,57 E
+e transport1179 transport-belt 16,57 E
+e transport1180 transport-belt 17,57 E
+e transport1181 transport-belt 18,57 E
+e transport1182 transport-belt 19,57 E
+e transport1183 transport-belt 20,57 E
+e transport1184 transport-belt 21,57 E
+e transport1185 transport-belt 22,57 E
+e transport1186 transport-belt 23,57 E
+e transport1187 transport-belt 24,57 E
+e transport1188 transport-belt 25,57 E
+e transport1189 transport-belt 26,57 E
+e transport1190 transport-belt 27,57 E
+e transport1191 transport-belt 28,57 E
+e transport1192 transport-belt 29,57 E
+e transport1193 transport-belt 30,57 E
+e transport1194 transport-belt 31,57 N
+e transport1195 transport-belt 31,56 N
+e transport1196 transport-belt 31,55 N
+e transport1197 transport-belt 31,54 N
+e transport1198 transport-belt 31,53 N
+e transport1199 transport-belt 31,52 N
+e transport1200 transport-belt 31,51 N
+e transport1201 transport-belt 31,50 N
+e transport1202 transport-belt 31,49 N
+e transport1203 transport-belt 31,48 N
+e transport1204 transport-belt 31,47 N
+e transport1205 transport-belt 31,46 N
+e transport1206 transport-belt 31,45 N
+e transport1207 transport-belt 31,44 E
+e transport1208 transport-belt 32,44 E
+e transport1209 transport-belt 33,44 E
+e transport1210 transport-belt 34,44 E
+e transport1211 transport-belt 35,44 E
+e transport1212 transport-belt 36,44 E
+e transport1213 transport-belt 37,44 E
+e transport1214 transport-belt 38,44 E
+e transport1215 transport-belt 39,44 E
+e transport1216 transport-belt 40,44 N
+e transport1217 transport-belt 40,43 N
+e transport1218 transport-belt 40,42 N
+e transport1219 transport-belt 40,41 N
+e transport1220 transport-belt 40,40 N
+e transport1221 transport-belt 40,39 N
+e transport1222 transport-belt 40,38 N
+e transport1223 transport-belt 40,37 N
+e transport1224 transport-belt 40,36 N
+e transport1225 transport-belt 40,35 N
+e transport1226 transport-belt 40,34 N
+e transport1227 transport-belt 40,33 N
+e transport1228 transport-belt 40,32 N
+e transport1229 transport-belt 40,31 N
+e transport1230 transport-belt 40,30 N
+e transport1231 transport-belt 40,29 N
+e transport1232 transport-belt 40,28 N
+e transport1233 transport-belt 40,27 N
+e transport1234 transport-belt 40,26 N
+e transport1235 transport-belt 40,25 N
+e transport1236 transport-belt 40,24 N
+e transport1237 transport-belt 40,23 N
+e transport1238 transport-belt 40,22 N
+e transport1239 transport-belt 40,21 N
+e transport1240 transport-belt 40,20 N
+e transport1241 transport-belt 40,19 N
+e transport1242 transport-belt 40,18 N
+e transport1243 transport-belt 40,17 N
+e transport1244 transport-belt 40,16 N
+e transport1245 transport-belt 40,15 N
+e transport1246 transport-belt 40,14 E
+e transport1247 transport-belt -6,66 N
+e transport1248 transport-belt -6,65 N
+e transport1249 transport-belt -6,64 E
+e transport1250 transport-belt -5,64 E
+e transport1251 transport-belt -4,64 E
+e transport1252 transport-belt -3,64 E
+e transport1253 transport-belt -2,64 E
+e transport1254 transport-belt -1,64 E
+e transport1255 transport-belt 0,64 E
+e transport1256 transport-belt 1,64 E
+e transport1257 transport-belt 2,64 E
+e transport1258 transport-belt 3,64 E
+e transport1259 transport-belt 4,64 E
+e transport1260 transport-belt 5,64 E
+e transport1261 transport-belt 6,64 E
+e transport1262 transport-belt 7,64 E
+e transport1263 transport-belt 8,64 E
+e transport1264 transport-belt 9,64 E
+e transport1265 transport-belt 10,64 E
+e transport1266 transport-belt 11,64 E
+e transport1267 transport-belt 12,64 E
+e transport1268 transport-belt 13,64 E
+e transport1269 transport-belt 14,64 E
+e transport1270 transport-belt 15,64 E
+e transport1271 transport-belt 16,64 E
+e transport1272 transport-belt 17,64 E
+e transport1273 transport-belt 18,64 E
+e transport1274 transport-belt 19,64 E
+e transport1275 transport-belt 20,64 E
+e transport1276 transport-belt 21,64 E
+e transport1277 transport-belt 22,64 E
+e transport1278 transport-belt 23,64 E
+e transport1279 transport-belt 24,64 E
+e transport1280 transport-belt 25,64 E
+e transport1281 transport-belt 26,64 E
+e transport1282 transport-belt 27,64 E
+e transport1283 transport-belt 28,64 N
+e transport1284 transport-belt 28,63 N
+e transport1285 transport-belt -13,66 N
+e transport1286 transport-belt -13,65 N
+e transport1287 transport-belt -13,64 N
+e transport1288 transport-belt -13,63 N
+e transport1289 transport-belt -13,62 N
+e transport1290 transport-belt -13,61 N
+e transport1291 transport-belt -13,60 N
+e transport1292 transport-belt -13,59 N
+e transport1293 transport-belt -13,58 N
+e transport1294 transport-belt -13,57 N
+e transport1295 transport-belt -13,56 N
+e transport1296 transport-belt -13,55 N
+e transport1297 transport-belt -13,54 N
+e transport1298 transport-belt -13,53 N
+e transport1299 transport-belt -13,52 N
+e transport1300 transport-belt -13,51 N
+e transport1301 transport-belt -13,50 E
+e transport1302 transport-belt -12,50 E
+e transport1303 transport-belt -11,50 E
+e transport1304 transport-belt -10,50 E
+e transport1305 transport-belt -9,50 E
+e transport1306 transport-belt -8,50 E
+e transport1307 transport-belt -7,50 E
+e transport1308 transport-belt -6,50 E
+e transport1309 transport-belt -5,50 E
+e transport1310 transport-belt -4,50 E
+e transport1311 transport-belt -3,50 E
+e transport1312 transport-belt -2,50 E
+e transport1313 transport-belt -1,50 E
+e transport1314 transport-belt 0,50 E
+e transport1315 transport-belt 1,50 E
+e transport1316 transport-belt 2,50 E
+e transport1317 transport-belt 3,50 E
+e transport1318 transport-belt 4,50 E
+e transport1319 transport-belt 5,50 E
+e transport1320 transport-belt 6,50 E
+e transport1321 transport-belt 7,50 E
+e transport1322 transport-belt 8,50 E
+e transport1323 transport-belt 9,50 E
+e transport1324 transport-belt 10,50 E
+e transport1325 transport-belt 11,50 E
+e transport1326 transport-belt 12,50 E
+e transport1327 transport-belt 13,50 E
+e transport1328 transport-belt 14,50 E
+e transport1329 transport-belt 15,50 E
+e transport1330 transport-belt 16,50 E
+e transport1331 transport-belt 17,50 E
+e transport1332 transport-belt 18,50 E
+e transport1333 transport-belt 19,50 E
+e transport1334 transport-belt 20,50 E
+e transport1335 transport-belt 21,50 E
+e transport1336 transport-belt 22,50 E
+e transport1337 transport-belt 23,50 E
+e transport1338 transport-belt 24,50 E
+e transport1339 transport-belt 25,50 E
+e transport1340 transport-belt 26,50 E
+e transport1341 transport-belt 27,50 E
+e transport1342 transport-belt 28,50 S
+e transport1343 transport-belt 28,51 S
+e transport1348 transport-belt -13,67 N
+e transport1349 transport-belt -13,68 N
+e transport1350 transport-belt -13,69 N
+e transport1351 transport-belt -13,70 N
+e transport1352 transport-belt -13,71 N
+e transport1353 transport-belt -13,72 N
+e transport1354 transport-belt -13,73 N
+e transport1360 transport-belt -13,74 N
+e transport1361 transport-belt -13,75 N
+e transport1362 transport-belt -13,76 N
+e transport1363 transport-belt -13,77 N
+e transport1364 transport-belt -13,78 N
+e transport1365 transport-belt -13,79 N
+e transport1366 transport-belt -13,80 N
+e transport1373 transport-belt -6,67 N
+e transport1374 transport-belt -6,68 N
+e transport1375 transport-belt -6,69 N
+e transport1376 transport-belt -6,70 N
+e transport1377 transport-belt -6,71 N
+e transport1378 transport-belt -6,72 N
+e transport1379 transport-belt -6,73 N
+e transport1385 transport-belt -6,74 N
+e transport1386 transport-belt -6,75 N
+e transport1387 transport-belt -6,76 N
+e transport1388 transport-belt -6,77 N
+e transport1389 transport-belt -6,78 N
+e transport1390 transport-belt -6,79 N
+e transport1391 transport-belt -6,80 N
+e transport983 transport-belt 27,62 W
+e transport984 transport-belt 26,62 W
+e transport988 transport-belt 25,62 W
+e transport989 transport-belt 24,62 W
+e transport994 transport-belt 23,62 W
+e transport995 transport-belt 22,62 W
+e transport999 transport-belt 21,62 W

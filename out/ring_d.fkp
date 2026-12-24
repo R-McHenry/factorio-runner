@@ -17,14 +17,14 @@ w 13 copper medium542 medium565
 w 14 copper medium541 medium542
 w 15 copper medium544 medium543
 w 16 copper medium542 medium543
-w 17 green medium543 medium565
-w 18 green medium542 medium565
-w 19 green medium541 medium542
-w 20 green medium544 medium543
-w 21 red medium543 medium565
-w 22 red medium542 medium565
-w 23 red medium541 medium542
-w 24 red medium544 medium543
+w 17 red medium543 medium565
+w 18 red medium542 medium565
+w 19 red medium541 medium542
+w 20 red medium544 medium543
+w 21 green medium543 medium565
+w 22 green medium542 medium565
+w 23 green medium541 medium542
+w 24 green medium544 medium543
 e assembling587 assembling-machine-1 1,23 recipe=transport-belt circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"transport-belt","type":"item"}}'
 e assembling590 assembling-machine-1 4,23 recipe=inserter circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"inserter","type":"item"}}'
 e assembling593 assembling-machine-1 7,23 recipe=automation-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'

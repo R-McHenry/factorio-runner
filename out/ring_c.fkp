@@ -17,16 +17,16 @@ w 13 copper medium538 medium547
 w 14 copper medium547 medium548
 w 15 copper medium547 medium556
 w 16 copper medium556 medium557
-w 17 green medium548 medium539
-w 18 green medium557 medium548
-w 19 green medium538 medium539
-w 20 green medium547 medium538
-w 21 green medium556 medium547
-w 22 red medium548 medium539
-w 23 red medium557 medium548
-w 24 red medium538 medium539
-w 25 red medium547 medium538
-w 26 red medium556 medium547
+w 17 red medium548 medium539
+w 18 red medium557 medium548
+w 19 red medium538 medium539
+w 20 red medium547 medium538
+w 21 red medium556 medium547
+w 22 green medium548 medium539
+w 23 green medium557 medium548
+w 24 green medium538 medium539
+w 25 green medium547 medium538
+w 26 green medium556 medium547
 e assembling605 assembling-machine-1 -17,29 recipe=assembling-machine-1 circuit_enabled=true circuit_condition='{"comparator":"<","constant":12,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
 e assembling609 assembling-machine-1 -17,35 recipe=electric-mining-drill circuit_enabled=true circuit_condition='{"comparator":"<","constant":12,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
 e assembling612 assembling-machine-1 -14,29 recipe=transport-belt circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"transport-belt","type":"item"}}'

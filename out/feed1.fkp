@@ -2,10 +2,10 @@ fkp 3 feed1
 cover power
 w 0 red medium565 arithmetic878.in
 w 1 green arithmetic878.out constant877
-w 2 green constant877 inserter876
+w 2 green constant877 fast876
 w 3 red constant877 requester875
 e arithmetic878 arithmetic-combinator 11,24 arithmetic_conditions='{"first_signal":{"name":"signal-each","type":"virtual"},"operation":"*","output_signal":{"name":"signal-each","type":"virtual"},"second_constant":-1}'
-e constant877 constant-combinator 11,22 sections='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"stone-brick","quality":"normal","type":"item"},{"comparator":"=","count":20,"index":2,"name":"stone","quality":"normal","type":"item"},{"comparator":"=","count":20,"index":3,"name":"coal","quality":"normal","type":"item"}],"index":1}]}'
-e inserter876 inserter 9,25 circuit_set_filters=true use_filters=true
+e constant877 constant-combinator 11,22 sections='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"stone-brick","quality":"normal","type":"item"},{"comparator":"=","count":20,"index":2,"name":"stone","quality":"normal","type":"item"},{"comparator":"=","count":10,"index":3,"name":"coal","quality":"normal","type":"item"},{"comparator":"=","count":30,"index":4,"name":"iron-stick","quality":"normal","type":"item"}],"index":1}]}'
+e fast876 fast-inserter 9,25 circuit_set_filters=true use_filters=true circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"signal-anything","type":"virtual"}}'
 e medium565 medium-electric-pole 10,23
-e requester875 requester-chest 9,24 set_requests=true request_filters='{"sections":[{"filters":[],"index":1}]}'
+e requester875 requester-chest 9,24 set_requests=true read_contents=false request_filters='{"sections":[{"filters":[],"index":1}]}'

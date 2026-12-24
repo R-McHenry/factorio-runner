@@ -20,6 +20,7 @@ D = {"N": 0, "E": 4, "S": 8, "W": 12}; V = {"N": (0, -1), "E": (1, 0), "S": (0, 
 VIRTUAL = ("signal-",)
 def sig(n):
     if n.startswith("signal-"): return {"type": "virtual", "name": n}
+    if n in ("signal-anything",): return {"type": "virtual", "name": n}
     if n in ("water", "crude-oil", "petroleum-gas", "light-oil", "heavy-oil", "steam", "sulfuric-acid", "lubricant"): return {"type": "fluid", "name": n}
     return {"type": "item", "name": n}
 def cond(c):
@@ -34,6 +35,8 @@ class E:
     def wh(s):
         w, h = size(s.name); return (h, w) if s.d in ("E", "W") else (w, h)
     def box(s):
+        if s.name.endswith("splitter") and s.d == "S": return s.x, s.y, s.x + 1, s.y       # a splitter's anchor turns with it
+        if s.name.endswith("splitter") and s.d == "W": return s.x, s.y, s.x, s.y + 1
         w, h = s.wh(); return s.x - w // 2, s.y - h // 2, s.x - w // 2 + w - 1, s.y - h // 2 + h - 1
     def cells(s):
         x0, y0, x1, y1 = s.box(); return [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]
@@ -111,14 +114,15 @@ class World:
             for b in poles[i + 1:]:
                 if s._dist(a, b) <= min(REACH[a.name], REACH[b.name], 9) - .01 and frozenset((a.key, b.key)) not in have:
                     if s._dist(a, b) <= 7.1: s.done.append(("copper", a.key, b.key, a, b))
-        used = {}
-        for e, colour, net, *_ in s.todo: used.setdefault(net, set()).add(colour)
+        used, order, s.since = {}, {st: i for i, st in enumerate(s.stages)}, {}
+        for e, colour, net, *_ in s.todo: used.setdefault(net, {}).setdefault(colour, order[e.stage]); used[net][colour] = min(used[net][colour], order[e.stage])
         for net, ps in s.nets.items():
             cs = used.get(net, ())
             if not cs: continue
             tree, left = s._tree(ps)
             if left: print(f"  SIGNAL ISLAND in {net}:", [(p.x, p.y) for p in left][:10])
-            for c in cs: s.done += [(c, a.key, b.key, a, b) for a, b in tree]
+            for c in cs:
+                for a, b in tree: s.since[len(s.done)] = cs[c]; s.done.append((c, a.key, b.key, a, b))      # a wire comes with the first stage that uses its net
         order = {st: i for i, st in enumerate(s.stages)}
         for e, colour, net, *c in s.todo:
             c = c[0] if c else ""; ps = [p for p in s.nets.get(net, []) if order[p.stage] <= order[e.stage]]
@@ -137,10 +141,11 @@ class World:
         s.finish(); os.makedirs(OUT, exist_ok=True); order = {st: i for i, st in enumerate(s.stages)}
         for st in s.stages:
             if st.startswith("="): continue
-            ws = [w for w in s.done if max(order[w[3].stage], order[w[4].stage]) == order[st]]
+            when = lambda i, w: max(order[w[3].stage], order[w[4].stage], s.since.get(i, 0))
+            ws = [w for i, w in enumerate(s.done) if when(i, w) == order[st]]
             keys = {k for k, e in s.ents.items() if e.stage == st}; keys |= {e.key for w in ws for e in w[3:5]}
             ends = {e.key for w in ws for e in w[3:5]}
-            ws += [w for w in s.done if w not in ws and w[3].key in keys and w[4].key in keys and order[w[3].stage] <= order[st] and order[w[4].stage] <= order[st]]
+            got = set(map(id, ws)); ws += [w for i, w in enumerate(s.done) if id(w) not in got and w[3].key in keys and w[4].key in keys and when(i, w) <= order[st]]
             L = ["fkp 3 " + st, "cover power"] + [f"w {i} {c} {a} {b}" for i, (c, a, b, *_) in enumerate(ws)]
             for k in sorted(keys):
                 e = s.ents[k]; at = " ".join(f"{p}={q(v)}" for p, v in e.attrs.items())

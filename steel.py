@@ -32,11 +32,11 @@ def kilns(w):
 
 def board(items): return {"sections": [{"index": 1, "filters": [{"index": i + 1, "type": sig(k)["type"], "name": k, "quality": "normal", "comparator": "=", "count": v} for i, (k, v) in enumerate(items.items())]}]}
 EACH = {"type": "virtual", "name": "signal-each"}
-FEED1 = {"stone-brick": 30, "stone": 20, "coal": 20}
+FEED1 = {"stone-brick": 20, "stone": 20, "coal": 10, "iron-stick": 30}
 def feeder(w, st, x, y, net, items):
     """At x..x+2, y-2..y with the loop's belt at y+2. The board K says what the loop should hold; minus what it holds, that is the hand's filter; and K is what the chest asks the robots for."""
     with w.stage(st):
-        c = w.put("requester-chest", x, y, set_requests=True, request_filters=request()); h = w.put("inserter", x, y + 1, "N", circuit_set_filters=True, use_filters=True)
+        c = w.put("requester-chest", x, y, set_requests=True, read_contents=False, request_filters=request()); h = w.put("fast-inserter", x, y + 1, "N", circuit_set_filters=True, use_filters=True, on=("signal-anything", ">", 0))      # nothing lacking: an empty filter would let everything through
         k = w.put("constant-combinator", x + 2, y - 2, sections=board(items))
         a = w.put("arithmetic-combinator", x + 2, y, arithmetic_conditions={"first_signal": EACH, "second_constant": -1, "operation": "*", "output_signal": EACH})
         w.hang(a, "red", net, "in"); w.link(a, k, "green", "out"); w.link(k, h, "green"); w.link(k, c, "red")

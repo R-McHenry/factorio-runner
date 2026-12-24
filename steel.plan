@@ -1,0 +1,19 @@
+# The benches go home, their chests go to the steel works; gears, combinators.
+from green
+on keep repeat 1m when alert no-research do research circuit-network automation-2 engine electric-energy-distribution-1 fluid-handling advanced-material-processing oil-gathering
+[ decon 24,1,30,3
+  decon 24,5,30,7
+  decon 24,9,34,11
+  decon 24,-3,30,-1
+  decon 24,13,30,15
+  e: paste out/ring_e.fkp @0,0 ghosts
+  when built e
+  paste out/steel1.fkp @0,0 ghosts
+  when research circuit-network
+  paste out/mall_c.fkp @0,0 ghosts
+  paste out/feed1.fkp @0,0 ghosts
+  when research electric-energy-distribution-1
+  paste out/mall_d.fkp @0,0 ghosts
+  save steel
+]
+end +60m

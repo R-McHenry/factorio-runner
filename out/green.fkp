@@ -16,8 +16,8 @@ w 12 red medium564 assembling649
 w 13 red medium564 inserter651
 w 14 copper medium546 medium545
 w 15 copper medium563 medium564
-w 16 green medium546 medium545
-w 17 red medium546 medium545
+w 16 red medium546 medium545
+w 17 green medium546 medium545
 e assembling631 assembling-machine-1 22,23 recipe=logistic-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
 e assembling634 assembling-machine-1 25,23 recipe=logistic-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
 e assembling637 assembling-machine-1 28,23 recipe=logistic-science-pack circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'

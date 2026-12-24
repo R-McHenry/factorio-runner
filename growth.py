@@ -17,7 +17,7 @@ def chestpit(w, st, item, cx, cy, n, dirs="NSEW", limit=400):
         for d in dirs[:n]:
             dx, dy = V[d]; w.put("electric-mining-drill", cx + 2 * dx, cy + 2 * dy, OPP[d], logi=(item, "<", limit))
 
-def smelter(w, st, plate, ore, at, flow, pdir, rows, net, cap_p, cap_o=200, item_coal="coal"):
+def smelter(w, st, plate, ore, at, flow, pdir, rows, net, cap_p, furnace="stone-furnace"):
     """at(u, v) -> cell. Feeds run +u on v=0 and v=10 (ore one lane, coal the other), plates on v=5 towards `pdir`.
     rows: {v0: [(stage, first k, last k)]}. Furnace k stands at u = 2k+1, 2k+2."""
     A = lambda v: "+v" == v
@@ -31,7 +31,7 @@ def smelter(w, st, plate, ore, at, flow, pdir, rows, net, cap_p, cap_o=200, item
                     for du in (0, 1): w.put("transport-belt", *at(u + du, v0), dirs["+u"])
                     w.put("inserter", *at(u, v0 + s), dirs[back])                 # picks from the feed
                     cs = [at(u + a, v0 + s * b) for a in (0, 1) for b in (2, 3)]
-                    w.put("stone-furnace", max(c[0] for c in cs), max(c[1] for c in cs), on=(plate, "<", cap_p), wire="red:" + net)
+                    w.put(furnace, max(c[0] for c in cs), max(c[1] for c in cs), on=(plate, "<", cap_p), wire="red:" + net)
                     w.put("inserter", *at(u, v0 + s * 4), dirs[back])              # picks from the furnace
                     if k % 3 == 1 or k == k1 - 1 and k % 3 == 0 and k1 == parts[-1][2]: w.pole(*at(u + 1, v0 + s), net)
 
