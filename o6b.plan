@@ -1,13 +1,6 @@
 # O6b: o6 went on by hand (saves o6now); more copper to the white ring
 from o6now
-decon -30,79,-27,85        # an idle core drill and a dry blue one: the first turns round, the second goes
-decon -26,79,-23,85        # an idle core drill and a dry blue one: the first turns round, the second goes
-decon -23,79,-20,85        # an idle core drill and a dry blue one: the first turns round, the second goes
-decon -19,79,-16,85        # an idle core drill and a dry blue one: the first turns round, the second goes
-decon -16,79,-13,85        # an idle core drill and a dry blue one: the first turns round, the second goes
-[ at +2m
-  paste out/full1.fkp @0,0 ghosts
-]
+paste out/full1.fkp @0,0 ghosts
 [ when used space-platform-starter-pack >= 1
   at +2m
   save o6a

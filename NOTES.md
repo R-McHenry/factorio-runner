@@ -31,11 +31,27 @@ what lies on each ring and which machines wait.
 - Drills need `circuit_read_resources=false`, or the ore under them counts as items on the belt.
 - Hands that must not deadlock: makers of cable and gears have fast output hands.
 
+## Planets and ships (drawn and tried on free test benches, unless the table below says otherwise)
+
+- `make_station.py`: the station over Nauvis, one sushi ring: chunks, crushers, a furnace and the white-pack maker. Bench: 435 white packs in 30 minutes.
+- `make_ship.py`: the freighter, one sushi ring that also carries its own magazines to the guns. Bench (`b9*.plan`): with bullet damage and
+  speed at level 4 and 800 magazines in the hold it reaches Fulgora with nothing lost; the way back wants as many again. With level 2 and 400 it was lost.
+- `make_fulgora.py`, `fulgora.fk`: ring "gold" on Fulgora, sushi straight out of scrap. Bench (`b8.plan`): 84 electromagnetic packs an hour.
+  What is over goes through two voiding recyclers inside the ring. 24 rods and 72 accumulators carry it. A landing pad beside the ring feeds the first machines from cargo.
+- Benches are free: goods given, studies given. Nothing of them is in the real run.
+
 ## Tried and failed
 
 - A count of the whole ring only: slugs, starvation.
 - Robots taking a full belt up to empty it: slow, and it fills every store.
 - Taking away the robots' coal before the black ring turned: the furnaces went out.
+- **Two counting tiles in one ring:** the guard was wired to the far one, 68 tiles off; the game dropped the wire without a word and the white ring jammed. `wires.py` finds such wires now.
+- **A chest as relief for a ring that is fed by mistake** hides the mistake: three chests swallowed 1,400 circuits, 2,700 copper and 1,900 steel before they were full.
+- A lane that is quite full does not turn. Lift ten belts out of it (`decon`) and it goes again.
+- "Leave some" thresholds are read per stretch: 150 for a ring meant 3 on a stretch, and steel ate the circuits' iron.
+- Coal is an item like the others: at a limit of 90 it was gone before the copper furnaces, and eight of nine went out.
+- Looking after one item at a time moves the shortage on: circuits, then copper, iron, coal, bricks. `item.sh x X,Y ITEM` shows an item along a ring with its makers and eaters; it found every one of these.
+- Saving after `stop.sh` fails (a play takes its own planner down): `again.sh` saves first, then stops.
 - Resuming plays from checkpoints after a layout changed: the old layout stood in the game. An hour lost.
 
 ## What the game did (saves and game time)
@@ -48,3 +64,6 @@ See the log at the end; "stands" means built by robots in the played save, "draw
 | o2 | 0h39 | the whole core ring: 19 electric drills, 16 furnaces, 6 labs, red and green |
 | o3 | 1h05 | steel and poles on the core; the black ring (coal, stone); the blue ring's belts and most of its machines |
 | o4 | 3h44 | the blue ring whole, 3 wells, 2 refineries, plastic, sulfur, red circuits; **blue science** made and studied; 127 turrets in stock |
+| o5 | 5h35 | steel yields to circuits; 37 studies |
+| o5b, o5c | 10h51 | the rust ring (far iron, steel); the core link; six more copper drills; processing units, structures, rocket fuel, batteries on the white ring; **the rocket silo studied** |
+| o6now | 14h40 | the silo itself nearly made (waits for concrete); military science; 312 platform floor in stock |
