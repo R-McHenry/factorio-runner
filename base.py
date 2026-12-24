@@ -551,3 +551,25 @@ def shop2():
             if w.free((x,BUS[lane]-1)) or (x,BUS[lane]-1) in w.reserved: w.reserved-={(x,BUS[lane]-1),(x,BUS[lane]-2)}; w.ins(x,BUS[lane]-1,N,'fast-inserter'); w.put('passive-provider-chest',x,BUS[lane]-2,bar=13)
 S27=[lambda:(shop2(),w.poles(SP))]
 PRE.insert(PRE.index(S26),S27)
+
+# the northern copper: ports up a corridor, the field, its ore home down the same corridor to the old copper smelters
+PN=[(12,-79),(14,-127),(16,-175),(36,-212)]
+def north(k):
+    def f():
+        w.begin(f'north{k}'); w.reserved=set() if k==1 else w.reserved; w.put('roboport',PN[k-1][0]-2,PN[k-1][1]-2)
+    return f
+def cu_mine():
+    w.begin('cu_mine')
+    Y=[y for (x,y),r in w.res.items() if r[0]=='copper-ore' and y<-100]; X=[x for (x,y),r in w.res.items() if r[0]=='copper-ore' and y<-100]
+    bs=[min(Y)+3+7*i for i in range(4) if min(Y)+3+7*i<=max(Y)+3]
+    xs=pitch(min(X)-1,6)
+    for b in bs: mine(b,xs,W,min(X)-3,max(xs)+2,'copper-ore',least=5)
+    x=min(X)-4; w.b(x,bs[0],S,bs[-1]-bs[0]+1)
+    return x,bs[-1]
+def cu_home():
+    w.begin('cu_home'); x,y=[e['t'] for e in w.stages['cu_mine'] if e['n']=='transport-belt'][-1]
+    for q in [e['t'] for e in list(w.ents) if e['n']=='electric-mining-drill' and e['t'][0] in (-40,-41,-39,-42,-43,-44) and 22<=e['t'][1]<=30]: w.take(*q)
+    w.route((x,y+1),S,(-38,24),S)
+RING7=[(6,-222),(44,-224),(48,-200),(8,-196),(30,-180),(30,-150),(28,-118),(-4,-150),(26,-92)]
+S28=[lambda:(north(1)(),w.poles(SP)),lambda:(north(2)(),w.poles(SP)),lambda:(north(3)(),w.poles(SP)),lambda:(north(4)(),w.poles(SP)),lambda:(cu_mine(),w.poles(SP)),cu_home,lambda:stands('guns7',RING7)]
+PRE.append(S28)
