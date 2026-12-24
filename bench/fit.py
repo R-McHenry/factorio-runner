@@ -46,6 +46,13 @@ for _,w in ipairs(want) do local old=s.find_entities_filtered{position={w[1]+0.5
 if %s then local e=s.create_entity{name="electric-energy-interface",position={%d,%d},force=F} e.power_production=1e9 e.electric_buffer_size=1e10 e.energy=1e10 end rcon.print("lent")'''
 def lend(bench, pipes, power=None, name="ship"): return lua(bench, LEND % (name, json.dumps(pipes), "true" if power else "false", *(power or (0, 0))), "lend")
 TOP = r'''for _,p in pairs(game.forces.player.platforms) do if p.hub then local h=p.hub.get_inventory(1) for k,v in pairs(helpers.json_to_table('%s')) do local c=h.get_item_count(k) if c<v then h.insert{name=k,count=v-c} end end end end'''
+MEND = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="%s" then p=q end end if not (p and p.hub) then rcon.print("LOST") return end local s=p.surface local F=game.forces.player
+local n=0 for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) do if e.type=="tile-ghost" or e.ghost_name~="electric-energy-interface" then n=n+1 end e.destroy() end
+local inv=game.create_inventory(1) inv.insert("blueprint") inv[1].import_stack([==[%s]==]) inv[1].build_blueprint{surface=s,force=F,position={%s},build_mode=defines.build_mode.forced,skip_fog_of_war=false} inv.destroy()
+local m=0 local o={} for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) do m=m+1 end rcon.print("ghosts "..n.." -> "..m)'''
+def mend(bench, string, at="0,12", name="ship"):
+    """what a player does with the blueprint in hand: takes the stale ghosts away and pastes the ship over itself"""
+    return lua(bench, MEND % (name, string, at), "mend")
 GO = r'''for _,p in pairs(game.forces.player.platforms) do if p.name=="%s" then p.schedule={current=1,records={{station="shattered-planet",wait_conditions={{type="inactivity",compare_type="and",ticks=3600}}}}} p.paused=false p.space_connection="solar-system-edge-shattered-planet" p.distance=%s end end'''
 def depart(bench, at, name="ship"): return lua(bench, GO % (name, at), "go")
 def topup(bench, stock): return lua(bench, TOP % json.dumps(stock), "top")

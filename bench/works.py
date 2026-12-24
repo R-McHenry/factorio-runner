@@ -43,7 +43,12 @@ def fly(bench, string, at, limit, step, count, stat=0, hurt=os.environ.get('HURT
     topup(bench, STOCK); depart(bench, at); old = look(bench)[0]; pw = float((lua(bench, MW, "mw").split() or [0])[0])
     for i in range(count):
         if os.environ.get("TOP"): topup(bench, STOCK)                              # ammunition and power lent: only the hull is on trial
-        go(bench, f"{step}s"); L = look(bench)
+        if os.environ.get("MEND"):
+            m = int(os.environ["MEND"]); said = []
+            for j in range(step // m): go(bench, f"{m}s"); said.append(mend(bench, string).replace("ghosts ", ""))
+            out.append("mended " + ", ".join(said))
+        else: go(bench, f"{step}s")
+        L = look(bench)
         if not L: out.append("no ship"); break
         r = L[0]
         if "d" not in r: out.append("off the leg: " + str({k: r.get(k) for k in ("at", "v", "lost")})); break
