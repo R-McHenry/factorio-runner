@@ -1,0 +1,51 @@
+fkp 3 wet
+e wet1 requester-chest 8,33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":40,"index":4,"name":"refined-concrete","quality":"normal"},{"comparator":"=","count":10,"index":5,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":10,"index":6,"name":"iron-ore","quality":"normal"},{"comparator":"=","count":40,"index":7,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":40,"index":8,"name":"iron-stick","quality":"normal"},{"comparator":"=","count":60,"index":9,"name":"concrete","quality":"normal"}],"index":1}]}'
+e wet2 assembling-machine-2 8,30 recipe=foundry
+e wet3 assembling-machine-2 11,33 E recipe=electric-engine-unit
+e wet4 assembling-machine-2 8,36 S recipe=refined-concrete
+e wet5 assembling-machine-2 5,33 W recipe=concrete
+e wet6 inserter 8,32 S
+e wet7 inserter 9,33 W
+e wet8 inserter 8,34
+e wet9 inserter 7,33 E
+e wet10 inserter 6,30 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"foundry","type":"item"}}'
+e wet11 inserter 11,35 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"electric-engine-unit","type":"item"}}'
+e wet12 inserter 10,36 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"refined-concrete","type":"item"}}'
+e wet13 inserter 5,31 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"concrete","type":"item"}}'
+e wet14 passive-provider-chest 11,36
+e wet15 passive-provider-chest 5,30
+e wet16 medium-electric-pole 6,31
+e wet17 medium-electric-pole 10,35
+e wet18 pipe 13,33
+e wet19 pipe-to-ground 13,34
+e wet20 pipe-to-ground 13,43 S
+e wet21 pipe 13,44
+e wet22 pipe 14,44
+e wet23 pipe 15,44
+e wet24 pipe 8,28
+e wet25 pipe-to-ground 9,28 W
+e wet26 pipe-to-ground 12,28 E
+e wet27 pipe 13,28
+e wet28 pipe 13,29
+e wet29 pipe 13,30
+e wet30 pipe 13,31
+e wet31 pipe 13,32
+e wet32 pipe 8,38
+e wet33 pipe-to-ground 9,38 W
+e wet34 pipe-to-ground 17,38 E
+e wet35 pipe 18,38
+e wet36 pipe-to-ground 18,39
+e wet37 pipe-to-ground 18,43 S
+e wet38 pipe 18,44
+e wet39 pipe 3,33
+e wet40 pipe-to-ground 3,34
+e wet41 pipe-to-ground 3,37 S
+e wet42 pipe 3,38
+e wet43 pipe 4,38
+e wet44 pipe 5,38
+e wet45 pipe 6,38
+e wet46 pipe 7,38
+e wet47 medium-electric-pole 6,28
+w 0 copper wet47 wet16
+w 0 copper wet17 wet16
+w 0 copper wet47 wet17

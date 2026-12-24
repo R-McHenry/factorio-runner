@@ -185,3 +185,24 @@ c = site.layer("feed2")
 drills(c, 151, 3, 90, 0); c.belt([(158, 90), (149, 90)]); p = way(site, (148, 90), (39, 66), first=2, keep=[(x, y) for x in range(39, 46) for y in range(71, 80)]); print("  calcite", road(c, p), p)
 polechain(c, (149, 78), (152, 86))
 c.write()
+
+# -- 10: the first blue packs, slowly, from one bench
+b = site.layer("qblue")
+b.quad(-32, 8, {"N": ("engine-unit", 40), "E": ("advanced-circuit", 60), "S": ("chemical-science-pack", 200), "W": ("chemical-science-pack", 200)},
+       {"steel-plate": 10, "iron-gear-wheel": 10, "pipe": 20, "plastic-bar": 20, "copper-cable": 40, "electronic-circuit": 20, "engine-unit": 10, "advanced-circuit": 10, "sulfur": 10}, asm="assembling-machine-2")
+b.write()
+# -- 11: what wants lubricant or water: foundries, electric engines, both concretes
+CX, CY = 8, 33
+w = site.layer("wet")
+A = "assembling-machine-2"
+w.add("requester-chest", CX, CY, **requests({"steel-plate": 100, "electronic-circuit": 60, "tungsten-carbide": 100, "refined-concrete": 40, "engine-unit": 10, "iron-ore": 10, "stone-brick": 40, "iron-stick": 40, "concrete": 60}))
+for (dx, dy), d, r in (((0, -3), "N", "foundry"), ((3, 0), "E", "electric-engine-unit"), ((0, 3), "S", "refined-concrete"), ((-3, 0), "W", "concrete")): w.add(A, CX + dx, CY + dy, d, recipe=r)
+for x, y, d in ((0, -1, "S"), (1, 0, "W"), (0, 1, "N"), (-1, 0, "E")): w.add("inserter", CX + x, CY + y, d)
+for x, y, d, it, n in ((-2, -3, "E", "foundry", 6), (3, 2, "N", "electric-engine-unit", 100), (2, 3, "W", "refined-concrete", 200), (-3, -2, "S", "concrete", 400)): w.add("inserter", CX + x, CY + y, d, **below(it, n))
+w.add("passive-provider-chest", CX + 3, CY + 3); w.add("passive-provider-chest", CX - 3, CY - 3)
+w.pole(CX - 2, CY - 2); w.pole(CX + 2, CY + 2)
+def tube(L, a, b, **k): p = way(site, a, b, fluid=True, **k); main(L, p); return p
+tube(w, (CX + 5, CY), (15, 44)); tube(w, (CX, CY - 5), (CX + 5, CY - 1))
+tube(w, (CX, CY + 5), (18, 44)); tube(w, (CX - 5, CY), (CX - 1, CY + 5))
+polechain(w, (2, 20), (CX - 2, CY - 2))
+w.write()

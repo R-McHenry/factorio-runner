@@ -61,9 +61,11 @@ class Layer:
     def pipe(s, x0, y0, x1, y1, ug=True):
         """a straight run of pipe; undergrounds (10 apart) where it is long. Both ends are open"""
         dx, dy = (x1 > x0) - (x1 < x0), (y1 > y0) - (y1 < y0)
+        if (dx, dy) == (0, 0): s.add("pipe", x0, y0); return
         n = max(abs(x1 - x0), abs(y1 - y0)) + 1
         back = {(1, 0): W, (-1, 0): E, (0, 1): N, (0, -1): S}[(dx, dy)]; fwd = {W: E, E: W, N: S, S: N}[back]
         i = 0
+        if n == 1: s.add("pipe", x0, y0); return
         while i < n:
             if ug and n - i >= 4:
                 g = min(11, n - i)
@@ -142,13 +144,16 @@ def ground():
             for y in range(-28, -10): _G.discard((x, y))
         for x in range(-18, -14): _G -= {(x, -24), (x, -23)}
     return _G
-def way(site, a, b, keep=(), bend=6, box=(-63, -89, 199, 129), first=None):
+def way(site, a, b, keep=(), bend=6, box=(-63, -89, 199, 129), first=None, fluid=False):
     """cells from a to b, both free, as corner points. keep: cells to stay off"""
     bad = ground(); keep = set(keep)
     ok = lambda c: box[0] <= c[0] <= box[2] and box[1] <= c[1] <= box[3] and c not in bad and c not in site.cells and c not in keep
     for c in (a, b):
         if not ok(c): raise SystemExit(f"way: {c} is taken: {site.cells.get(c, 'ground')}")
     D = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+    if fluid:       # stay off cells beside other pipes: they would join
+        for c, e in site.cells.items():
+            if e.startswith("pipe"): keep |= {(c[0] + i, c[1] + j) for i, j in D if (c[0] + i, c[1] + j) not in (a, b)}
     q = [(0, 0, a, d) for d in range(4) if first is None or d == first]; best, frm = {}, {}
     n = 0
     for x in q: best[(a, x[3])] = 0
