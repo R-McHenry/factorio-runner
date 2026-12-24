@@ -1,11 +1,11 @@
-# Stage 7f: the nests round home taken by the spidertron's turrets.
+# Stage 7f: turrets round home.
 from s07e
 on arm repeat 3m when free firearm-magazine >= 1 do game --file lua/fort.lua n=80 low=40
 on keep repeat 1m when alert no-research do research repair-pack quality-module rocket-silo electric-energy-accumulators solar-energy research-speed-1 research-speed-2 advanced-material-processing-2 modules
 on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
-on hunt repeat 15s when done go do game --file lua/hunt.lua on=nauvis unit=kit-spider home=14,4 at=-40,40 r=330 n=20 free=60 done=hunter
+on arm2 repeat 1m when done h1 do game --file lua/arm.lua n=15 low=6
 [
   research repair-pack
   request @18,28 requester-chest copper-plate=40 iron-plate=80 iron-gear-wheel=40
@@ -15,9 +15,29 @@ on hunt repeat 15s when done go do game --file lua/hunt.lua on=nauvis unit=kit-s
   paste fast-inserter @18,29 N ghosts
   at +1m
   paste fast-inserter @18,29 N ghosts
-  paste out/mk_gun-turret_34.fkp @0,0 ghosts
-  when have gun-turret >= 34
-  game --file spider.lua requests construction-robot=20 gun-turret=26 firearm-magazine=500 repair-pack=20 unit=kit-spider
+  paste out/mk_gun-turret_32.fkp @0,0 ghosts
+  when have gun-turret >= 32
+  h1: paste out/homeguard1.fkp @0,0 ghosts force
+  request @18,28 requester-chest copper-plate=40 iron-plate=80 iron-gear-wheel=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 gun-turret
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_gun-turret_33.fkp @0,0 ghosts
+  when have gun-turret >= 33
+  h2: paste out/homeguard2.fkp @0,0 ghosts force
+  request @18,28 requester-chest copper-plate=40 iron-plate=80 iron-gear-wheel=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 gun-turret
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_gun-turret_20.fkp @0,0 ghosts
+  when have gun-turret >= 20
+  h3: paste out/homeguard3.fkp @0,0 ghosts force
   request @18,28 requester-chest copper-plate=40 iron-plate=60
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 firearm-magazine
@@ -27,25 +47,6 @@ on hunt repeat 15s when done go do game --file lua/hunt.lua on=nauvis unit=kit-s
   paste fast-inserter @18,29 N ghosts
   paste out/mk_firearm-magazine_900.fkp @0,0 ghosts
   when have firearm-magazine >= 900
-  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=10 electronic-circuit=10
-  decon 18,29,18,29
-  recipe @19,31 assembling-machine-2 repair-pack
-  at +8s
-  paste fast-inserter @18,29 N ghosts
-  at +1m
-  paste fast-inserter @18,29 N ghosts
-  paste out/mk_repair-pack_60.fkp @0,0 ghosts
-  when have repair-pack >= 60
-  go: game --file spider.lua state unit=kit-spider
-  request @18,28 requester-chest copper-plate=40 iron-plate=80 iron-gear-wheel=40
-  decon 18,29,18,29
-  recipe @19,31 assembling-machine-2 gun-turret
-  at +8s
-  paste fast-inserter @18,29 N ghosts
-  at +1m
-  paste fast-inserter @18,29 N ghosts
-  paste out/mk_gun-turret_60.fkp @0,0 ghosts
-  when have gun-turret >= 50
   request @18,28 requester-chest copper-plate=40 iron-plate=60
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 firearm-magazine
@@ -55,24 +56,6 @@ on hunt repeat 15s when done go do game --file lua/hunt.lua on=nauvis unit=kit-s
   paste fast-inserter @18,29 N ghosts
   paste out/mk_firearm-magazine_901.fkp @0,0 ghosts
   when have firearm-magazine >= 901
-  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=10 flying-robot-frame=10
-  decon 18,29,18,29
-  recipe @19,31 assembling-machine-2 construction-robot
-  at +8s
-  paste fast-inserter @18,29 N ghosts
-  at +1m
-  paste fast-inserter @18,29 N ghosts
-  paste out/mk_construction-robot_20.fkp @0,0 ghosts
-  when have construction-robot >= 20
-  request @18,28 requester-chest copper-plate=40 iron-plate=80 iron-gear-wheel=40
-  decon 18,29,18,29
-  recipe @19,31 assembling-machine-2 gun-turret
-  at +8s
-  paste fast-inserter @18,29 N ghosts
-  at +1m
-  paste fast-inserter @18,29 N ghosts
-  paste out/mk_gun-turret_60.fkp @0,0 ghosts
-  when have gun-turret >= 51
   request @18,28 requester-chest copper-plate=40 iron-plate=60
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 firearm-magazine
@@ -82,7 +65,8 @@ on hunt repeat 15s when done go do game --file lua/hunt.lua on=nauvis unit=kit-s
   paste fast-inserter @18,29 N ghosts
   paste out/mk_firearm-magazine_902.fkp @0,0 ghosts
   when have firearm-magazine >= 902
-  when arrived hunter
+  when built h1 and built h2 and built h3
+  at +10m
   save s07f
   stop
 ]

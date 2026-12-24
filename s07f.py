@@ -1,27 +1,34 @@
-"""Stage 7f: the spidertron hunts the nests round home and the west mine (lua/hunt.lua), after biters ate a third of the home base at 18 h."""
+"""Stage 7f: turrets round home and along the copper belt, after biters ate a third of the home base at 18 h.
+The spidertron hunting nests with its own turrets (lua/hunt.lua) was tried first: five nests taken in one try, the spidertron lost in three others."""
 from gen import *
 if __name__=="__main__":
-    plan("s07f",'''# Stage 7f: the nests round home taken by the spidertron's turrets.
+    for nm,pts in (("homeguard1",((-78,-8),(-80,28),(-78,60),(-15,62),(20,72),(52,70),(72,62),(98,60))),("homeguard2",((-50,72),(-65,-48),(-16,-41),(20,-60),(75,-50),(-125,60),(-125,120),(-95,150))),("homeguard3",((-150,205),(-200,226),(-250,206),(-300,226),(-340,206)))):
+        l=L(nm)
+        for x,y in pts:
+            for a in (-2,1):
+                for b in (-2,1): l.add("gun-turret",x+a,y+b,"N")
+        l.raw()
+    plan("s07f",'''# Stage 7f: turrets round home.
 from s07e
 on arm repeat 3m when free firearm-magazine >= 1 do game --file lua/fort.lua n=80 low=40
 on keep repeat 1m when alert no-research do research repair-pack quality-module rocket-silo electric-energy-accumulators solar-energy research-speed-1 research-speed-2 advanced-material-processing-2 modules
 on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
-on hunt repeat 15s when done go do game --file lua/hunt.lua on=nauvis unit=kit-spider home=14,4 at=-40,40 r=330 n=20 free=60 done=hunter
+on arm2 repeat 1m when done h1 do game --file lua/arm.lua n=15 low=6
 [
   research repair-pack
-  {{mk('gun-turret',34,hand='fast-inserter')}}
-  game --file spider.lua requests construction-robot=20 gun-turret=26 firearm-magazine=500 repair-pack=20 unit=kit-spider
+  {{mk('gun-turret',32,hand='fast-inserter')}}
+  h1: paste out/homeguard1.fkp @0,0 ghosts force
+  {{mk('gun-turret',33,hand='fast-inserter')}}
+  h2: paste out/homeguard2.fkp @0,0 ghosts force
+  {{mk('gun-turret',20,hand='fast-inserter')}}
+  h3: paste out/homeguard3.fkp @0,0 ghosts force
   {{mk('firearm-magazine',900,hand='fast-inserter')}}
-  {{mk('repair-pack',60,hand='fast-inserter')}}
-  go: game --file spider.lua state unit=kit-spider
-  {{mk('gun-turret',50,stop=60,hand='fast-inserter')}}
   {{mk('firearm-magazine',901,hand='fast-inserter')}}
-  {{mk('construction-robot',20,hand='fast-inserter')}}
-  {{mk('gun-turret',51,stop=60,hand='fast-inserter')}}
   {{mk('firearm-magazine',902,hand='fast-inserter')}}
-  when arrived hunter
+  when built h1 and built h2 and built h3
+  at +10m
   save s07f
   stop
 ]

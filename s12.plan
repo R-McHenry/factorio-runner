@@ -5,8 +5,10 @@ on keep repeat 1m when alert no-research do research quality-module logistic-sys
 on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on down repeat 5m when done sail do game --file lua/spider.lua drop platform=swift over=gleba aboard=construction-robot:50,cargo-landing-pad:1,roboport:4,storage-chest:4,burner-inserter:4,offshore-pump:2,landfill:100,medium-electric-pole:32,solid-fuel:50,spidertron:1 x=-36 y=-310 construction-robot=50 cargo-landing-pad=1 roboport=4 storage-chest=4 burner-inserter=4 offshore-pump=2 landfill=100 medium-electric-pole=32 solid-fuel=50
 on land repeat 1m when done sail do game --file spider.lua deploy surface=gleba x=-36 y=-310 radius=8 label=glider
-on f1 repeat 1m when done w do game --file lua/flag.lua on=gleba need=agricultural-tower:2 from=glider label=g-towers
-on f2 repeat 1m when done nb do game --file lua/flag.lua on=gleba need=biochamber:4 from=g-towers label=g-chambers
+on hunt1 repeat 10s when done k2 do game --file lua/hunt.lua on=gleba unit=glider home=-44,-304 at=-113,-262 r=25 n=14 done=g-1
+on hunt2 repeat 10s when done nb do game --file lua/hunt.lua on=gleba unit=g-towers home=-44,-304 at=-100,-358 r=25 n=14 done=g-clear
+on f1 repeat 1m when done w do game --file lua/flag.lua on=gleba need=agricultural-tower:2 from=g-1 label=g-towers
+on f2 repeat 1m when done nb do game --file lua/flag.lua on=gleba need=biochamber:4 from=g-clear label=g-chambers
 on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5
 [
   when research planet-discovery-gleba
@@ -198,16 +200,12 @@ on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5
   game --file lua/spider.lua drop platform=swift over=gleba x=-31 y=-306 spiders=0 boiler=2 steam-engine=4 pipe=30 requester-chest=5 fast-inserter=1 big-electric-pole=5 logistic-robot=40 solid-fuel=150
   game --file lua/spider.lua drop platform=swift over=gleba x=-40 y=-306 spiders=0 gun-turret=16 firearm-magazine=400 landfill=300 repair-pack=50
   at +1m
-  game --file spider.lua empty x=-33 y=-312 radius=12 unit=glider
+  game --file spider.lua empty x=-33 y=-312 radius=12 unit=scout
   at +1m
-  game --file spider.lua empty x=-33 y=-312 radius=12 unit=glider
+  game --file spider.lua empty x=-33 y=-312 radius=12 unit=scout
   at +1m
-  game --file spider.lua go -89,-262 unit=glider
-  at +1m
-  k2: paste out/gleba_strike2.fkp @0,0 ghosts force on gleba
-  at +5m
-  decon -104,-276,-94,-248 on gleba
-  at +2m
+  k2: game --file spider.lua state unit=scout
+  when arrived g-1
   game --file spider.lua go -44,-304 unit=glider
   at +1m
   c: paste out/gleba_camp.fkp @0,0 ghosts force on gleba
@@ -253,10 +251,8 @@ on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5
   at +5m
   game --file spider.lua requests construction-robot=30 gun-turret=14 firearm-magazine=300 landfill=60 repair-pack=20 unit=g-towers
   at +3m
-  game --file spider.lua go -78,-359 unit=g-towers
-  at +1m
-  nb: paste out/gleba_strike1.fkp @0,0 ghosts force on gleba
-  at +5m
+  nb: game --file spider.lua state unit=g-towers
+  when arrived g-clear
   game --file lua/clear.lua on=gleba box=-115,-372,-86,-342
   at +6m
   when arrived g-chambers

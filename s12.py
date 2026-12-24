@@ -22,29 +22,25 @@ game --file spider.lua empty x=-33 y=-312 radius=12 unit=scout
 at +1m
 game --file spider.lua empty x=-33 y=-312 radius=12 unit=scout
 at +1m
-game --file spider.lua go -89,-262 unit=scout
-at +1m
-k2: paste out/gleba_strike2.fkp @0,0 ghosts force on gleba
-at +5m
-{strike(-104,-276,-94,-248)}
-at +2m
-game --file spider.lua go -44,-304 unit=scout
+k2: game --file spider.lua state unit=scout
+when arrived g-1
+game --file spider.lua go -44,-304 unit=g-1
 at +1m
 c: paste out/gleba_camp.fkp @0,0 ghosts force on gleba
-game --file spider.lua go -52,-301 unit=scout
+game --file spider.lua go -52,-301 unit=g-1
 at +6m
-game --file spider.lua go -47,-292 unit=scout
+game --file spider.lua go -47,-292 unit=g-1
 at +5m
-game --file spider.lua go -50,-309 unit=scout
+game --file spider.lua go -50,-309 unit=g-1
 at +5m
-game --file spider.lua go -53,-298 unit=scout
+game --file spider.lua go -53,-298 unit=g-1
 at +2m
 carry solid-fuel 50 in @-54,-306 --name requester-chest on gleba
 carry solid-fuel 50 in @-54,-309 --name requester-chest on gleba
 carry logistic-robot 40 in @-55,-297 --name roboport on gleba
 at +3m
-game --file spider.lua requests construction-robot=30 unit=scout
-game --file spider.lua trash unrequested=yes unit=scout
+game --file spider.lua requests construction-robot=30 unit=g-1
+game --file spider.lua trash unrequested=yes unit=g-1
 game --file lua/cargo.lua pad=gleba list=1 {LATER}
 f: paste out/gleba_far.fkp @0,0 ghosts force on gleba
 at +2m
@@ -73,18 +69,18 @@ paste fast-inserter @-35,-305 E ghosts on gleba
 at +5m
 game --file spider.lua requests construction-robot=30 gun-turret=14 firearm-magazine=300 landfill=60 repair-pack=20 unit=g-towers
 at +3m
-game --file spider.lua go -78,-359 unit=g-towers
-at +1m
-nb: paste out/gleba_strike1.fkp @0,0 ghosts force on gleba
-at +5m
+nb: game --file spider.lua state unit=g-towers
+when arrived g-clear
 game --file lua/clear.lua on=gleba box=-115,-372,-86,-342
 at +6m
 when arrived g-chambers
 at +6m
 g2: paste out/gleba_guard2.fkp @0,0 ghosts force on gleba
 e: paste out/gleba_eggs.fkp @0,0 ghosts force on gleba'''.split("\n"))
-ON='''on f1 repeat 1m when done w do game --file lua/flag.lua on=gleba need=agricultural-tower:2 from=UNIT label=g-towers
-on f2 repeat 1m when done nb do game --file lua/flag.lua on=gleba need=biochamber:4 from=g-towers label=g-chambers
+ON='''on hunt1 repeat 10s when done k2 do game --file lua/hunt.lua on=gleba unit=UNIT home=-44,-304 at=-113,-262 r=25 n=14 done=g-1
+on hunt2 repeat 10s when done nb do game --file lua/hunt.lua on=gleba unit=g-towers home=-44,-304 at=-100,-358 r=25 n=14 done=g-clear
+on f1 repeat 1m when done w do game --file lua/flag.lua on=gleba need=agricultural-tower:2 from=g-1 label=g-towers
+on f2 repeat 1m when done nb do game --file lua/flag.lua on=gleba need=biochamber:4 from=g-clear label=g-chambers
 on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5'''
 if __name__=="__main__":
     AB=",".join(w.replace("=",":") for w in CAMP.split())+",spidertron:1"
@@ -108,7 +104,7 @@ on land repeat 1m when done sail do game --file spider.lua deploy surface=gleba 
   sail: game --file lua/route.lua name=swift nauvis:loaded,firearm-magazine>1500 gleba:spidertron<1,quiet>1800
   save s12a
   when arrived glider
-  {{land(1).replace("unit=scout","unit=glider")}}
+  {{land(1).replace("unit=g-1","unit=glider")}}
   save s12b
   at +1h
   save s12
