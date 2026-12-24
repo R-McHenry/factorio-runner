@@ -1,0 +1,29 @@
+import re; s=open('boot28.py').read(); exec(compile(s[:s.index("calm();")],'boot28','exec'))
+s=open('boot27.py').read(); exec(s[s.index("def miss("):s.index("def quietly")])
+from launch import *
+import bench as _b; sbill=bill; bill=_b.bill
+def patch():
+    """what biters broke, both networks"""
+    m=miss(); so=[e for e in m if e['y']>-104]; n=[e for e in m if e['y']<=-104]
+    if so: shop.make({i:c for i,c in bill(so).items() if g.stock().get(i,0)<c},idle=st,limit=600)
+    if n:
+        have=N_.all(); c={i:v-have.get(i,0) for i,v in bill(n).items() if v>have.get(i,0)}
+        if c: shop.make({i:v for i,v in c.items() if g.stock().get(i,0)<v},idle=st,limit=600); N_.send({i:min(v,g.stock().get(i,0)) for i,v in c.items()})
+    if m: g.lua("for _,e in pairs(s.find_entities_filtered{type='entity-ghost',force=f}) do if e.ghost_name~='spidertron' then e.destroy() end end"); g.build(m)
+    info('patched',bill(m))
+def big(item,parts,k=0):
+    shop.make({i:n for i,n in parts.items() if i in('concrete','space-platform-foundation')},idle=st); x,y=BIG[k]; g.recipe(x+1,y+1,item); load(g,x-2,y+1,parts,st)
+    for _ in range(80):
+        g.run(5)
+        if g.stock().get(item): break
+    info(item,g.stock().get(item))
+si=Silo(g,SILO[0]+4,SILO[1]+4)
+if __name__=='__main__' and not globals().get('LIB'):
+    big('cargo-landing-pad',{'steel-plate':25,'processing-unit':10,'concrete':200}); raise_stage(g,shop,'pad',w,st,wait=600)
+    g.say(g.lua(f"local e=s.find_entities_filtered{{name='cargo-landing-pad'}}[1] if not e then rcon.print('no pad') return end local lp=e.get_logistic_point(defines.logistic_member_index.cargo_landing_pad_requester) local c=lp.sections_count>0 and lp.get_section(1) or lp.add_section() c.set_slot(1,{{value={{type='item',name='space-science-pack',quality='normal',comparator='='}},min=1600}}) rcon.print('asked')"))
+    for _ in range(40):
+        g.run(15); st()
+        if g.stock().get('space-science-pack',0)>=1500: break
+    g.say('white packs down',g.stock().get('space-science-pack')); labpacks(g,'space-science-pack',min(1500,g.stock().get('space-science-pack',0))); g.run(120)
+    st.st=Study(g,['space-platform-thruster','planet-discovery-vulcanus'],('automation','logistic','chemical','space')); st.st(); g.save('b34a')
+    patch(); info(g.queue(),{k:g.stock().get(k,0) for k in('steel-plate','rocket-fuel','processing-unit','low-density-structure','electric-engine-unit')}); g.save('b34')

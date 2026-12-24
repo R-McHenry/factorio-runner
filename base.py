@@ -580,3 +580,9 @@ def cu_last():
     w.begin('cu_last'); w.put('electric-mining-drill',-38,35,E)
 S29=[lambda:(cu_last(),w.poles(SP))]
 PRE.append(S29)
+PADAT=(128,-26)
+def pad():
+    """white science comes down here; robots carry it to the labs"""
+    w.begin('pad'); w.put('cargo-landing-pad',*PADAT)
+S30=[lambda:(pad(),w.poles(SP))]
+PRE.append(S30)
