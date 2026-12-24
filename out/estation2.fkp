@@ -1,0 +1,25 @@
+fkp 3 estation2
+e estation21 transport-belt 60,94 W
+e estation22 transport-belt 59,94 W
+e estation23 transport-belt 58,94 W
+e estation24 transport-belt 57,94 W
+e estation25 fast-inserter 58,93 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"coal","type":"item"}}'
+e estation26 passive-provider-chest 58,92
+e estation27 fast-inserter 59,93 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"coal","type":"item"}}'
+e estation28 passive-provider-chest 59,92
+e estation29 fast-inserter 61,93 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"coal","type":"item"}}'
+e estation210 passive-provider-chest 61,92
+e estation211 fast-inserter 62,93 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"coal","type":"item"}}'
+e estation212 passive-provider-chest 62,92
+e estation213 fast-inserter 58,95 filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"coal","type":"item"}}'
+e estation214 passive-provider-chest 58,96
+e estation215 fast-inserter 59,95 filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"coal","type":"item"}}'
+e estation216 passive-provider-chest 59,96
+e estation217 fast-inserter 61,95 filters='[{"comparator":"=","index":1,"name":"calcite","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"calcite","type":"item"}}'
+e estation218 passive-provider-chest 61,96
+e estation219 medium-electric-pole 60,93
+e estation220 medium-electric-pole 60,95
+e oil3218 medium-electric-pole 53,90
+w 0 copper estation220 estation219
+w 0 copper estation219 oil3218
+w 0 copper estation220 oil3218

@@ -723,3 +723,11 @@ for x, d, cx, ys in ((65, "E", 64, (-77, -75, -73)), (67, "W", 68, (-77,))):
 for x, d, cx, ys in ((65, "E", 64, (-79, -81)), (67, "W", 68, (-79, -81))):
     for y in ys: u.add("fast-inserter", x, y, d, **filters(["calcite"]), **below("calcite", 4000)); u.add("passive-provider-chest", cx, y)
 u.pole(65, -74); u.pole(67, -74); u.pole(67, -78); u.pole(65, -78); u.write()
+v = site.layer("eroad2"); H = hopway(site, (66, -71), (61, 94), box=(40, -80, 140, 110)); print("  east road on", hoproad(v, H), sum(h[0] != "transport-belt" for h in H), H[-1])
+v.write()
+v = site.layer("estation2"); v.belt([(60, 94), (57, 94)])
+for x in (58, 59, 61, 62):
+    v.add("fast-inserter", x, 93, "S", **filters(["coal"]), **below("coal", 9000)); v.add("passive-provider-chest", x, 92)
+for x in (58, 59): v.add("fast-inserter", x, 95, "N", **filters(["coal"]), **below("coal", 9000)); v.add("passive-provider-chest", x, 96)
+v.add("fast-inserter", 61, 95, "N", **filters(["calcite"]), **below("calcite", 6000)); v.add("passive-provider-chest", 61, 96)
+v.pole(60, 93); v.pole(60, 95); v.write()

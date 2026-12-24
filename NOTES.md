@@ -41,10 +41,17 @@ All pastes are ghosts built by robots from stock; packs are paid in labs; rocks 
 | **118.5 h** | **Nauvis reached**, hull whole, twelve guns (save `nauvis`) |
 | **119.3 h** | **Fulgora reached**, hull whole, twelve guns (save `fulgora`, taken as it turned for home) |
 | 119.6 h | on the way back to Nauvis the rounds ran out and the ship was destroyed |
+| 120-127 h | lab, blue, red, green, module blocks; then a **second blackout** at 127 h: calcite at nothing in the store, coal and calcite fields nearly dug out |
+| 128-130 h | black start on two solar arrays' worth of light and calcite off belts; **true coal liquefaction** (no calcite, twice the gas a coal) in the eastern oil block; last cores of both fields under big drills |
+| 131-137 h | speed modules in melters, casters, circuits, refineries; 24 more steam engines; four fresh acid wells |
+| 137.5 h | **a solar field of 528 panels** (126 MW at noon) out of surplus circuits, laid in under one game hour |
+| 139.8 h | 100 guns at the border kill **demolisher number three** (30,000 health; three guns lost). The north-east is free (save `free8`) |
+| 141 h | **the east mine**: coal and calcite side by side at 213..280,-275..-240, 321 belts home with a lane of each, 169 more to the refineries |
+| 143 h | sixteen labs at work without a break on packs of seven kinds, 1,800 of each an hour |
 
 ## Played by hand between the plans
 `p11` only keeps the game running and the labs busy; since save `free4` the base is changed live while it plays. To build it again: `python site.py; python station.py; python skip.py; python engines.py; python mods.py`,
-then paste in this order what stands: ... `battery("battle4")` and `battle3` (guns; taken up after the kill), `tungports`, `tungroad`, `tungmine`, `tung`, `tungpipe`, `waste`, `yard`, `yard2`, `calc3`, `caltap`, `plas`, `advs`, `qchip2`, `circ2`, `modo1`, `modo2`, `mods1`-`mods3`, `oil3`, `acid3`, `eng` (then `python island.py`, which keeps the well pumps on a net of their own), `calc4`, `calc5`, `coal4`, `coal5`, `blu2`, `eng2`, `blu3`, `prod2`, `grn2`, `red2`, `chunks`, `cable`, `iron2`.
+then paste in this order what stands: ... `battery("battle4")` and `battle3` (guns; taken up after the kill), `tungports`, `tungroad`, `tungmine`, `tung`, `tungpipe`, `waste`, `yard`, `yard2`, `calc3`, `caltap`, `plas`, `advs`, `qchip2`, `circ2`, `modo1`, `modo2`, `mods1`-`mods3`, `oil3`, `acid3`, `eng` (then `python island.py`, which keeps the well pumps on a net of their own), `calc4`, `calc5`, `coal4`, `coal5`, `blu2`, `eng2`, `blu3`, `prod2`, `grn2`, `red2`, `chunks`, `cable`, `iron2`, `coal6`, `coal6p`, `coal7`, `calc6`, `lightlink`, `advs3`, `advs4`, `link4`, `blu4`, `fr2`, `mod2`, `stonehands`, `acid4`, `eng2nd` (`island.py` again), `steel2`, `steelport`, `sun`, `solar.py` + `sun1`, `sun2`, `eport0`, `eports`, `battle8`, `eports2`, `emine`, `eroad`, `estation`, `eroad2`, `estation2`; modules: `python mods.py`, `mods4`, `mods5`, `fast1`-`fast10`.
 `skip2.sh FOLDER NAME` builds the ship from nothing; `parked.fkp` lets its hands touch only plain rounds, `underway.fkp` piercing ones too.
 `swap.sh OLDDIR LAYER` takes up what a redrawn layer no longer has and pastes the new one. `engines.py` names every bench turned over to something else for a while, with the `recipe` line it needs.
 Rockets by hand: `station.sh`, `station2.sh`, `feed.sh` (supplies), `skip.sh` (the ship). After any paste of `pad.fkp`: `fk request @-68,16 cargo-landing-pad space-science-pack=9000`.
@@ -67,6 +74,13 @@ Rockets by hand: `station.sh`, `station2.sh`, `feed.sh` (supplies), `skip.sh` (t
 - A feed from the side fills one lane. Two dead belt stubs halved the coal of the base for thirty hours; taking them up made the corner a curve.
 - A deck laid rocket by rocket is shot away before its guns have a floor. Fill the bare hub's hold first (it stands an hour), then lay everything at once.
 - Script files that are running must not be edited: bash reads them as it goes.
+- **Neutralisation gives 1,000 steam for a calcite, not ten thousand**: a turbine burns 216 calcite an hour, an engine 108 for a sixth of the power. The steam plants, not the melters, dug the field out. Vulcanus sun is four times Nauvis's: panels first, steam for the night.
+- Simple liquefaction eats two calcite a batch: seven refineries, 10,000 an hour. The true one needs heavy oil to start (the old block's was there) and never asked for more.
+- A speed module gives 20 % for 50 % more power. In the one machine a whole chain waits on it is the cheapest building there is; paste over productivity modules swaps them.
+- A melter at 180 % makes ten stones a second; one hand takes five, and the melter then says `full_output` with no metal in it.
+- A chest half a tile outside the logistic square held 4,800 steel while the base had none.
+- Two benches given the same place by a changed script order overwrote each other. New blocks go to the end of `site.py`.
+- When no carrier is free, look at how far they fly: coal from a station 140 tiles off took them all.
 - **A ship in orbit over Vulcanus eats ~300 magazines an hour doing nothing** (652 tiles draw a lot of rock). Over Nauvis it eats none. Load, go, and do the waiting there.
   Rounds used: Vulcanus to Nauvis ~170, Nauvis to Fulgora ~200, over Fulgora ~100 an hour. A round trip wants 1,000 rounds, or a furnace aboard: it came home with 450 iron ore and nothing to melt it.
 - A rocket carries 50 piercing magazines, or iron for 225 plain ones. The press aboard needs plates: ore from the crusher is no use without a furnace.
@@ -74,7 +88,7 @@ Rockets by hand: `station.sh`, `station2.sh`, `feed.sh` (supplies), `skip.sh` (t
 - New oil works need their acid and calcite counted first: seven refineries with 2,000 steam/s of turbines on the same wells put the lights out for three hours.
 - Finished logistic robots do nothing in a chest: 42 of them lay there while not one of 184 was free.
 - After a block is fixed, look for the next one along the same chain: calcite, then coal, then a missing belt tile, then cable, then iron, each hid behind the one before.
-- Coal is the end of this place: about 480,000 left at 95 h, 420,000 at 108 h, the next field 400 tiles off behind demolishers. Productivity modules in refineries, crackers, plastic, silo and hull foundry stretch it.
+- The first coal field (about 900,000) and the first calcite field (500,000) lasted 140 hours; big drills use up half of what they dig. Productivity modules in refineries, crackers, plastic, silo and hull foundry stretch it.
 
 ## Benches (free parts, another game, nothing of it enters the run)
 - `bench_station.py`: the station over Vulcanus, 80 minutes at a time. What it taught:
