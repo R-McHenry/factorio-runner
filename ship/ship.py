@@ -148,7 +148,7 @@ def ship(n=9, y0=41):
     h = Hull("Dart"); bow(h, -25, 24, -25); P = works(h)
     for f in ("fuel", "ox"):                             # the chemical plants' side of the pumps is a net of its own
         for q in P["fu" if f == "fuel" else "ox"][f]: h.port[q] = f + "0"
-    lines(h, P, y0, n); h.power(); h.bridge(); return h
+    lines(h, P, y0, n); h.put("substation", 0, 10); h.power(); h.bridge(); return h
 if __name__ == "__main__":
     h = ship(); print(h.show()); print(len(h.tiles), "tiles", h.islands(), "\n" + ", ".join(f"{q[:3] + ' ' if q != 'normal' else ''}{k} {v}" for (k, q), v in sorted(h.bill().items())))
     os.makedirs("out", exist_ok=True); open("out/ship.txt", "w").write(h.string())

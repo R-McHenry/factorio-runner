@@ -142,14 +142,22 @@ class Hull:
         cover = lambda c, p: abs(c[0] - p[0]) < reach and abs(c[1] - p[1]) < reach
         left = {i for i, p in want.items() if not any(cover(c, p) for c in subs)}
         spots = [(x, y) for x in range(box[0], box[2]) for y in range(box[1], box[3]) if all((x + i, y + j) not in s.cell and (x + i, y + j) not in s.hole for i in (0, 1) for j in (0, 1)) and any((x + i, y + j) in s.tiles for i in range(-1, 3) for j in range(-1, 3))]
-        while left:
-            def gain(q):
-                c = (q[0] + 1, q[1] + 1)
-                if subs and not any((c[0] - a) ** 2 + (c[1] - b) ** 2 <= far ** 2 for a, b in subs): return -1
-                return sum(cover(c, want[i]) for i in left) - 2 * sum((q[0] + i, q[1] + j) not in s.tiles for i in (0, 1) for j in (0, 1))
-            q = max(spots, key=gain)
-            if gain(q) <= 0: print("no power for", [s.ents[i]["name"] + str(want[i]) for i in left]); break
+        def put(q):
+            nonlocal spots, left
             s.put("substation", *q); c = (q[0] + 1, q[1] + 1); subs.append(c); left = {i for i in left if not cover(c, want[i])}; spots = [p for p in spots if abs(p[0] - q[0]) > 1 or abs(p[1] - q[1]) > 1]
+        bare = lambda q: sum((q[0] + i, q[1] + j) not in s.tiles for i in (0, 1) for j in (0, 1))
+        while left:
+            q = max(spots, key=lambda q: sum(cover((q[0] + 1, q[1] + 1), want[i]) for i in left) - .5 * bare(q))
+            if not any(cover((q[0] + 1, q[1] + 1), want[i]) for i in left): print("no power for", [s.ents[i]["name"] + str(want[i]) for i in left]); break
+            put(q)
+        near = lambda a, b: (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
+        while True:                                       # then one net of them all
+            main, todo = [subs[0]], subs[1:]; grew = True
+            while grew:
+                grew = [c for c in todo if any(near(c, m) <= far ** 2 for m in main)]; main += grew; todo = [c for c in todo if c not in grew]
+            if not todo: break
+            ok = [q for q in spots if any(near((q[0] + 1, q[1] + 1), m) <= far ** 2 for m in main)]
+            put(min(ok, key=lambda q: (max(far ** 2, min(near((q[0] + 1, q[1] + 1), c) for c in todo)), bare(q))))
     # ---- what comes out
     def floor(s, x0, y0, x1, y1): s.tiles |= {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1) if (x, y) not in s.hole}
     def islands(s):
