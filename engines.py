@@ -14,3 +14,10 @@ s = Site(); f = s.layer("bigdrill"); P = {"advanced-circuit": 40, "electric-engi
 f.add("requester-chest", 0, -49, **requests({"processing-unit": 20, "rocket-fuel": 20, "plastic-bar": 60, "low-density-structure": 20, **P}))
 f.add("inserter", -1, -49, "E", **filters(["plastic-bar", "advanced-circuit", "electric-engine-unit", "tungsten-carbide", "electric-mining-drill"]))
 f.add("fast-inserter", -3, -50, "S", **filters(["low-density-structure"])); f.write()
+# robots: the space bench's turret machine makes construction robots after the demolishers took ours. `recipe @-25,8 assembling-machine-2 construction-robot`
+s = Site(); f = s.layer("robots")
+f.quad(-22, 8, {"N": ("asteroid-collector", 3), "E": ("space-platform-foundation", 600), "S": ("crusher", 2), "W": ("construction-robot", 60)},
+       {"steel-plate": 100, "processing-unit": 20, "electric-engine-unit": 20, "copper-cable": 100, "low-density-structure": 40, "electronic-circuit": 40, "flying-robot-frame": 20, "iron-plate": 60}, asm="assembling-machine-2"); f.write()
+# sticks: the pole bench's north machine (drills) makes iron sticks for the poles. `recipe @-14,-5 assembling-machine-2 iron-stick`
+s = Site(); f = s.layer("sticks")
+f.add("inserter", -14, -3, "S"); f.add("inserter", -16, -5, "E", **below("iron-stick", 300)); f.write()

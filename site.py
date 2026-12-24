@@ -447,3 +447,8 @@ for x in (-33, -38, -43, -48):
 m.belt([(-50, -230), (-29, -230)]); 
 polechain(m, last, (-30, -231)); m.pole(-30, -231)
 m.write()
+# -- 26: the acid wells and the acid plant on a small grid of their own (panels and a share of two turbines): twice the wells slowed with the grid
+# and the grid with the wells, until everything stood. With the three wires in `island.cuts` cut, they can always start again
+v = site.layer("island"); v.add("pumpjack", 73, -37, "N"); v.line("pipe", 74, -39, 74, -41)
+for x, y in ((78, -38), (81, -38), (83, -34), (80, -34), (70, -38), (66, -38), (66, -41), (61, -43)): v.add("solar-panel", x, y)
+v.write()
