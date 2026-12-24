@@ -151,10 +151,17 @@ e w/tran148 transport-belt -325,134 N
 e w/tran149 transport-belt -325,133 N
 e w/tran150 transport-belt -325,132 N
 e w/tran151 transport-belt -325,131 N
-e w/big-152 big-electric-pole -328,158
-e w/big-153 big-electric-pole -328,182
-e w/big-154 big-electric-pole -328,210
-e w/big-155 big-electric-pole -352,212
-e w/big-156 big-electric-pole -380,212
-e w/robo157 roboport -331,182
-e w/robo158 roboport -383,212
+e w/big-152 big-electric-pole -313,133
+e w/big-153 big-electric-pole -328,158
+w 154 copper w/big-152 w/big-153
+e w/big-154 big-electric-pole -328,182
+w 155 copper w/big-153 w/big-154
+e w/big-155 big-electric-pole -328,210
+w 156 copper w/big-154 w/big-155
+e w/big-156 big-electric-pole -352,212
+w 157 copper w/big-155 w/big-156
+e w/big-157 big-electric-pole -380,212
+w 158 copper w/big-156 w/big-157
+e w/robo158 roboport -331,182
+e w/robo159 roboport -355,212
+e w/robo160 roboport -383,212

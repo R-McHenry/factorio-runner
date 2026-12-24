@@ -210,15 +210,26 @@ e w/tran207 transport-belt -166,82 E
 e w/tran208 transport-belt -165,82 E
 e w/tran209 transport-belt -164,82 E
 e w/tran210 transport-belt -163,82 E
-e w/big-211 big-electric-pole -172,84
-e w/big-212 big-electric-pole -172,104
-e w/big-213 big-electric-pole -178,132
-e w/big-214 big-electric-pole -207,133
-e w/big-215 big-electric-pole -236,133
-e w/big-216 big-electric-pole -263,133
-e w/big-217 big-electric-pole -291,133
-e w/big-218 big-electric-pole -313,133
-e w/robo219 roboport -169,104
-e w/robo220 roboport -210,133
-e w/robo221 roboport -260,133
-e w/robo222 roboport -310,133
+e w/medi211 medium-electric-pole -163,83
+e w/medi212 medium-electric-pole -167,84
+w 213 copper w/medi211 w/medi212
+e w/big-213 big-electric-pole -172,84
+w 214 copper w/medi212 w/big-213
+e w/big-214 big-electric-pole -172,104
+w 215 copper w/big-213 w/big-214
+e w/big-215 big-electric-pole -178,132
+w 216 copper w/big-214 w/big-215
+e w/big-216 big-electric-pole -207,133
+w 217 copper w/big-215 w/big-216
+e w/big-217 big-electric-pole -236,133
+w 218 copper w/big-216 w/big-217
+e w/big-218 big-electric-pole -263,133
+w 219 copper w/big-217 w/big-218
+e w/big-219 big-electric-pole -291,133
+w 220 copper w/big-218 w/big-219
+e w/big-220 big-electric-pole -313,133
+w 221 copper w/big-219 w/big-220
+e w/robo221 roboport -169,104
+e w/robo222 roboport -210,133
+e w/robo223 roboport -260,133
+e w/robo224 roboport -310,133

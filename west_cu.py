@@ -7,6 +7,10 @@ GATE = "connect_to_logistic_network=true logistic_condition=" + J({"first_signal
 class S:
     def __init__(s, name): s.name, s.L, s.n, s.last = name, [f"fkp 3 {name}"], 0, None
     def e(s, name, x, y, rest=""): s.L.append(f"e w/{name[:4]}{s.n} {name} {x},{y} {rest}".rstrip()); s.n += 1; return f"w/{name[:4]}{s.n - 1}"
+    def pole(s, x, y, name="big-electric-pole"):
+        k = s.e(name, x, y)
+        if s.last: s.L.append(f"w {s.n} copper {s.last} {k}")
+        s.last = k; return k
     def belt(s, pts, name="transport-belt"):
         for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
             d = "E" if x1 > x0 else "W" if x1 < x0 else "S" if y1 > y0 else "N"; dx, dy = (x1 > x0) - (x1 < x0), (y1 > y0) - (y1 < y0)
@@ -15,18 +19,22 @@ class S:
         for a in (0, 3):
             for b in (0, 3): s.e("gun-turret", x + a, y + b)
     def write(s): open(f"out/{s.name}.fkp", "w").write("\n".join(s.L) + "\n"); print(s.name, s.n)
-b = S("wcu_bridge"); b.belt([(-59, 81), (-59, 68), (-60, 68), (-60, 29), (-56, 29)]); b.write()
+b = S("wcu_bridge"); b.belt([(-59, 81), (-59, 68), (-60, 68), (-60, 59)]); b.e("underground-belt", -60, 59, "N ug=in"); b.e("underground-belt", -60, 57, "N ug=out")          # under the end of the old fuel line
+b.belt([(-60, 56), (-60, 29), (-56, 29)]); b.write()
 a = S("wcu_a"); a.belt([(-325, 130), (-175, 130), (-175, 82), (-162, 82)])
-for x, y in ((-172, 84), (-172, 104), (-178, 132), (-207, 133), (-236, 133), (-263, 133), (-291, 133), (-313, 133)): a.e("big-electric-pole", x, y)
+for x, y in ((-172, 84), (-172, 104), (-178, 132), (-207, 133), (-236, 133), (-263, 133), (-291, 133), (-313, 133)):
+    if not a.last: a.pole(-163, 83, "medium-electric-pole"); a.pole(-167, 84, "medium-electric-pole")          # the old line's last pole is 9.5 from the first big one
+    a.pole(x, y)
 for x, y in ((-169, 104), (-210, 133), (-260, 133), (-310, 133)): a.e("roboport", x, y)
 a.write()
 c = S("wcu_b"); c.belt([(-391, 216), (-325, 216), (-325, 130)])
-for x, y in ((-328, 158), (-328, 182), (-328, 210), (-352, 212), (-380, 212)): c.e("big-electric-pole", x, y)
-for x, y in ((-331, 182), (-383, 212)): c.e("roboport", x, y)
+c.pole(-313, 133)
+for x, y in ((-328, 158), (-328, 182), (-328, 210), (-352, 212), (-380, 212)): c.pole(x, y)
+for x, y in ((-331, 182), (-355, 212), (-383, 212)): c.e("roboport", x, y)
 c.write()
-m = S("wcu_mine"); m.belt([(-426, 216), (-391, 216)]); m.e("medium-electric-pole", -386, 215)
+m = S("wcu_mine"); m.belt([(-426, 216), (-391, 216)]); m.pole(-380, 212); m.pole(-386, 215, "medium-electric-pole")
 for k in range(6):
-    g = -392 - 7 * k; m.e("medium-electric-pole", g, 215)
+    g = -392 - 7 * k; m.pole(g, 215, "medium-electric-pole")
     if k < 5:
         for x in (g - 2, g - 5): m.e("electric-mining-drill", x, 214, "S " + GATE); m.e("electric-mining-drill", x, 218, "N " + GATE)
 m.write()
@@ -39,3 +47,8 @@ g.write()
 g = S("wcu_gm")
 for x, y in ((-402, 206), (-418, 206), (-434, 214), (-408, 224)): g.clump(x, y)
 g.write()
+# a forward depot: builders take rounds and turrets only from open chests, and the store is 330 cells away; turrets stood dry for a minute and died
+d = S("wcu_depot"); Q = lambda **k: "request_filters=" + J({"sections": [{"index": 1, "filters": [{"index": i + 1, "name": n.replace("_", "-"), "count": c, "comparator": "=", "quality": "normal"} for i, (n, c) in enumerate(k.items())]}]})
+d.pole(-386, 215, "medium-electric-pole"); d.pole(-380, 218, "medium-electric-pole")
+d.e("requester-chest", -382, 219, Q(firearm_magazine=400, gun_turret=24)); d.e("fast-inserter", -381, 219, "W"); d.e("storage-chest", -380, 219); d.e("requester-chest", -382, 220, Q(firearm_magazine=400)); d.e("fast-inserter", -381, 220, "W"); d.e("storage-chest", -380, 220)
+d.write()

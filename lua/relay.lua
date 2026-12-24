@@ -1,0 +1,4 @@
+-- relay X0,Y0,X1,Y1 ...: the belts of these boxes lifted with what lies on them and laid again as they were: orders out, ghosts in their places (a way to empty a fouled belt; its load goes to the store)
+local s=game.surfaces.nauvis local n=0 for _,w in ipairs(ARGS.words) do local a,b,c,d=w:match("([%-%d]+),([%-%d]+),([%-%d]+),([%-%d]+)") a,b,c,d=tonumber(a),tonumber(b),tonumber(c),tonumber(d)
+ local L={} for _,e in pairs(s.find_entities_filtered{type="transport-belt",area={{a+.1,b+.1},{c+.9,d+.9}}}) do local t={name=e.name,dir=e.direction,pos=e.position} local cb=e.get_control_behavior() if not cb or not cb.circuit_enable_disable and not cb.read_contents then L[#L+1]=t e.order_deconstruction("player") end end
+ for _,t in pairs(L) do local g=s.create_entity{name="entity-ghost",inner_name=t.name,position=t.pos,direction=t.dir,force="player"} if g then n=n+1 end end end rcon.print(n.." belts to be laid again")

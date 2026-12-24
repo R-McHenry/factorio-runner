@@ -1,0 +1,10 @@
+fkp 3 wcu_depot
+e w/medi0 medium-electric-pole -386,215
+e w/medi1 medium-electric-pole -380,218
+w 2 copper w/medi0 w/medi1
+e w/requ2 requester-chest -382,219 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"firearm-magazine","count":400,"comparator":"=","quality":"normal"},{"index":2,"name":"gun-turret","count":24,"comparator":"=","quality":"normal"}]}]}'
+e w/fast3 fast-inserter -381,219 W
+e w/stor4 storage-chest -380,219
+e w/requ5 requester-chest -382,220 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"firearm-magazine","count":400,"comparator":"=","quality":"normal"}]}]}'
+e w/fast6 fast-inserter -381,220 W
+e w/stor7 storage-chest -380,220
