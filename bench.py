@@ -74,8 +74,11 @@ def raise_stage(g,shop,name,W,idle=None,wait=900,parts=None):
     if W.gone.get(name) and parts is None:
         for e in W.gone[name]:
             if e['n'] not in [q['n'] for q in es if q['t']==e['t']]: g.lua(f"local e=s.find_entity('{e['n']}',{{{e['x']},{e['y']}}}) if e then e.order_deconstruction(f) end")
-        g.run(20)
-    g.build(es); t=0
+        for _ in range(30):
+            g.run(5)
+            if g.lua("local n=0 for _,e in pairs(s.find_entities_filtered{to_be_deconstructed=true,force=f}) do n=n+1 end rcon.print(n)")=='0': break
+    m=g.build(es); t=0
+    if m: g.run(60); g.build([e for e in es if f"{e['n']}@{e['x']},{e['y']}" in m])
     n0=None; same=0
     while t<wait and same<90:
         gh=g.ghosts()
