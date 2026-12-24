@@ -21,7 +21,6 @@ def main(r):
     r.lay(bricks(), "brick pits"); r.built("brick pits", limit=3 * MIN)
     r.carry(58, -12, "coal", 50, "stone-furnace"); r.carry(62, -11, "coal", 50, "stone-furnace")
     w = Workshop(r, benches(r), WANT); w.benches.remove(6)
-        w.until(lambda: all(r.stock(k) >= n for k, n in (("oil-refinery", 2), ("pumpjack", 3), ("chemical-plant", 2), ("pipe-to-ground", 16))), "oil machines", limit=60 * MIN) if False else None
     r.paste("out/oil.fkp"); r.agenda = "oil-processing plastics sulfur-processing advanced-circuit chemical-science-pack battery flammables modules speed-module productivity-module bulk-inserter inserter-capacity-bonus-1 explosives".split()
     w.until(lambda: not {k for k in w.needs() if k in w.on}, "parts for the way east", limit=170 * MIN); r.save("s7a"); r.say({k: v for k, v in r.stock().items() if v > 0})
 if __name__ == "__main__":
