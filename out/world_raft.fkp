@@ -1273,8 +1273,8 @@ e +w/d_lds2_3 fast-inserter 21,-31 W
 e +w/d_lds2_4 inserter 23,-29 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":200}'
 e +w/d_lds2_5 storage-chest 23,-28
 e +w/d_pad_0 cargo-landing-pad 40,-38 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"space-science-pack","quality":"normal","comparator":"=","count":1000}]}]}'
-e +w/d_whitein_0 requester-chest 33,-30 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"space-science-pack","quality":"normal","comparator":"=","count":100}]}]}'
-e +w/d_whitein_1 inserter 32,-30 E
+e +w/d_whitein_0 requester-chest 36,-33 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"space-science-pack","quality":"normal","comparator":"=","count":100}]}]}'
+e +w/d_whitein_1 inserter 36,-32
 e +w/h1_0 requester-chest -7,7 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":30},{"index":2,"name":"iron-plate","quality":"normal","comparator":"=","count":60},{"index":3,"name":"copper-plate","quality":"normal","comparator":"=","count":40},{"index":4,"name":"copper-cable","quality":"normal","comparator":"=","count":60},{"index":5,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":30},{"index":6,"name":"electronic-circuit","quality":"normal","comparator":"=","count":30},{"index":7,"name":"transport-belt","quality":"normal","comparator":"=","count":4}]}]}'
 e +w/h1_1 passive-provider-chest -4,10
 e +w/h1_2 passive-provider-chest -10,4
@@ -2578,7 +2578,7 @@ e +w/r_taps_3 passive-provider-chest 57,-40
 e +w/r_taps_4 inserter 13,-13 connect_to_logistic_network=true filters='[{"index":1,"name":"plastic-bar","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"plastic-bar"},"comparator":"<","constant":400}' use_filters=true
 e +w/r_taps_5 storage-chest 13,-12
 e +w/raft__power_p0 medium-electric-pole 18,-28 power=0
-e +w/raft__power_p1 medium-electric-pole 29,-27 power=0
+e +w/raft__power_p1 medium-electric-pole 33,-29 power=0
 e +w/rocket__power_p0 medium-electric-pole -32,-32 power=0
 e +w/rocket__power_p1 medium-electric-pole 82,-41 power=0
 e +w/rocket__power_p2 medium-electric-pole -63,-27 power=0

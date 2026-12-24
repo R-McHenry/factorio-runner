@@ -27,7 +27,7 @@ class Ship:
 h = Ship("f_")      # the hull. The hub covers x -4..3, y -4..3
 for x, chunk, recipe, product, n in ((-3, "metallic-asteroid-chunk", "metallic-asteroid-crushing", "iron-ore", 300), (0, "carbonic-asteroid-chunk", "carbonic-asteroid-crushing", "carbon", 200), (3, "oxide-asteroid-chunk", "oxide-asteroid-crushing", "ice", 200)):
     h.put("asteroid-collector", x, -11, None, "chunk-filter=" + js([chunk])); h.put("inserter", x, -9, None, only_(chunk) + " " + when(product, "<", n), True)
-    h.put("crusher", x, -7, attrs=f"recipe={recipe}"); h.put("inserter", x, -5)
+    h.put("crusher", x, -7, attrs=f"recipe={recipe}"); h.put("inserter", x, -5); h.put("inserter", x - 1, -5, "S", only_(chunk))      # a crusher gives one chunk in five back: the second hand feeds it in again, or they fill the hub a slot each
 for x in (-3, 0):
     h.put("inserter", x - 1, 4, None, when("space-science-pack", "<", 1500), True); h.put("inserter", x, 4, "S"); h.put("assembling-machine-2", x, 6, attrs="recipe=space-science-pack")
 h.put("inserter", 2, 4, None, only_("iron-ore") + " " + when("iron-plate", "<", 400), True); h.put("inserter", 3, 4, "S"); h.put("electric-furnace", 3, 6)
@@ -88,7 +88,11 @@ isle.HARD, isle.ROCKS, isle.RESERVED = land
 # ---- raft.plan
 from make_rocket import works, P, A7
 dn = Draw("d_"); dn.put("pad", "cargo-landing-pad", 40, -38, attrs="request_filters=" + js({"sections": [{"index": 1, "filters": [{"index": 1, "name": "space-science-pack", "quality": "normal", "comparator": "=", "count": 1000}]}]}))
-dn.put("whitein", "requester-chest", 33, -30, attrs=asks_attr({"space-science-pack": 100})); dn.put("whitein", "inserter", 32, -30, "E")
+# the hand stands north of the belt: it drops on the far lane, the south one, and blue keeps the other
+dn.put("whitein", "requester-chest", 36, -33, attrs=asks_attr({"space-science-pack": 100})); dn.put("whitein", "inserter", 36, -32, "N")
+turn = Draw("t_")      # the west half of the first mine turned round: its ore goes to the second line, whose own mines are dug out
+for x in range(-52, -42): turn.put("mine_turn", "transport-belt", x, 42, "W")
+save(turn.layout(), "mine_turn")
 # a second maker of low density structure beside the copper furnaces' chest: twenty plates a piece need no robot; hub 2's requester brings steel and plastic
 dn.put("lds2", "assembling-machine-2", 23, -31, attrs="recipe=low-density-structure"); dn.put("lds2", "fast-inserter", 25, -31, "E")
 dn.put("lds2", "requester-chest", 20, -31, attrs=asks_attr({"steel-plate": 40, "plastic-bar": 100})); dn.put("lds2", "fast-inserter", 21, -31, "W")
@@ -97,7 +101,7 @@ W2 = finish("raft", drop(world("rocket"), {(-7, 27), (-7, 17)}), dn.layout(), {"
 plan = ["# Stage 5 (written by make_raft.py): the raft over Nauvis, white packs down to the labs.", "from pack_made",
  "on study repeat 1m when alert no-research do research mining-productivity-1 research-speed-2 worker-robots-speed-2 worker-robots-storage-1 mining-productivity-2 physical-projectile-damage-2 weapon-shooting-speed-2",
  "on white repeat 1m when alert no-research and research space-science-pack do research logistic-system space-platform-thruster planet-discovery-vulcanus",
- "[ paste out/raft_poles.fkp @0,0 ghosts", "  paste out/pad.fkp @0,0 ghosts",
+ "[ paste out/raft_poles.fkp @0,0 ghosts", "  paste out/pad.fkp @0,0 ghosts", "  paste out/mine_turn.fkp @0,0 ghosts force",
  "  decon -7,17,-7,17      # hub 2 too: its requester goes to the new maker of low density structure", "  decon -7,27,-7,27      # hub 3 has done its work: its requester hands the labs their white packs", "  at +1m", "  paste out/whitein.fkp @0,0 ghosts", "  paste out/lds2.fkp @0,0 ghosts",
  "  game --file platform.lua create name=raft", "  when used space-platform-starter-pack >= 1", "  at +2m", "  save raft_begun",
  "  game --file out/hull_floor.lua surface=platform-1", "  when made space-platform-foundation >= 250", "  at +25m      # floor first: a collector that stands while floor is laid round it can jam", "  paste out/hull.fkp @0,0 ghosts on platform-1", "  game --file ../spine/lua/meter.lua surface=platform-1", "]",

@@ -1,16 +1,16 @@
 fkp 3 draw
 cover w
-e +w/f_a_33 medium-electric-pole -2,-5
-e +w/f_a_34 medium-electric-pole 1,-9
-e +w/f_a_35 medium-electric-pole -5,-8
-e +w/f_a_36 medium-electric-pole 1,4
-e +w/f_a_37 medium-electric-pole -2,4
-e +w/f_a_38 medium-electric-pole -5,4
-e +w/f_a_39 medium-electric-pole 4,4
-e +w/f_a_40 medium-electric-pole -5,10
-e +w/f_a_41 medium-electric-pole 2,10
-e +w/f_a_42 medium-electric-pole -5,15
-e +w/f_a_43 medium-electric-pole 2,15
+e +w/f_a_36 medium-electric-pole -2,-5
+e +w/f_a_37 medium-electric-pole 1,-9
+e +w/f_a_38 medium-electric-pole -5,-8
+e +w/f_a_39 medium-electric-pole 1,4
+e +w/f_a_40 medium-electric-pole -2,4
+e +w/f_a_41 medium-electric-pole -5,4
+e +w/f_a_42 medium-electric-pole 4,4
+e +w/f_a_43 medium-electric-pole -5,10
+e +w/f_a_44 medium-electric-pole 2,10
+e +w/f_a_45 medium-electric-pole -5,15
+e +w/f_a_46 medium-electric-pole 2,15
 e +w/s_a_0 inserter -5,-4 E
 e +w/s_a_1 inserter -5,-1 E
 e +w/s_a_2 inserter -5,3 E
@@ -79,20 +79,20 @@ e +w/s_a_64 medium-electric-pole 5,5
 e +w/s_a_65 medium-electric-pole 9,12
 e +w/s_a_66 medium-electric-pole -9,10
 e +w/s_a_67 medium-electric-pole -7,-11
-w stock red +w/f_a_39 +w/s_a_64
-w 0 copper +w/f_a_39 +w/s_a_64
-w stock red +w/f_a_35 +w/s_a_67
-w 0 copper +w/f_a_35 +w/s_a_67
-w stock red +w/f_a_40 +w/s_a_66
-w 0 copper +w/f_a_40 +w/s_a_66
-w stock red +w/f_a_34 +w/s_a_60
-w 0 copper +w/f_a_34 +w/s_a_60
+w stock red +w/f_a_42 +w/s_a_64
+w 0 copper +w/f_a_42 +w/s_a_64
+w stock red +w/f_a_38 +w/s_a_67
+w 0 copper +w/f_a_38 +w/s_a_67
+w stock red +w/f_a_43 +w/s_a_66
+w 0 copper +w/f_a_43 +w/s_a_66
+w stock red +w/f_a_37 +w/s_a_60
+w 0 copper +w/f_a_37 +w/s_a_60
 w stock red +w/s_a_60 +w/s_a_61
 w 0 copper +w/s_a_60 +w/s_a_61
 w stock red +w/s_a_67 +w/s_a_62
 w 0 copper +w/s_a_67 +w/s_a_62
 w stock red +w/s_a_62 +w/s_a_63
 w 0 copper +w/s_a_62 +w/s_a_63
-w stock red +w/f_a_41 +w/s_a_65
-w 0 copper +w/f_a_41 +w/s_a_65
-w stock red +w/s_a_57 +w/f_a_39
+w stock red +w/f_a_44 +w/s_a_65
+w 0 copper +w/f_a_44 +w/s_a_65
+w stock red +w/s_a_57 +w/f_a_42

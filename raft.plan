@@ -4,6 +4,7 @@ on study repeat 1m when alert no-research do research mining-productivity-1 rese
 on white repeat 1m when alert no-research and research space-science-pack do research logistic-system space-platform-thruster planet-discovery-vulcanus
 [ paste out/raft_poles.fkp @0,0 ghosts
   paste out/pad.fkp @0,0 ghosts
+  paste out/mine_turn.fkp @0,0 ghosts force
   decon -7,17,-7,17      # hub 2 too: its requester goes to the new maker of low density structure
   decon -7,27,-7,27      # hub 3 has done its work: its requester hands the labs their white packs
   at +1m
