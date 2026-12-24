@@ -28,7 +28,7 @@ if __name__ == "__main__":
     write_layout(merge(only(W3, set(W3.entities) - camp_poles), w), os.path.join(OUT, "world_packs.fkp")); print("rocks", len(cells(lay) & rock))
     print(bill(only(w, set(w.entities) - camp_poles)))
     # the plan: the third trip carries the quarter, the parts of the town's last foundries and of the first big mining drill; the raft's own crushers give the carbon
-    S = {"electronic-circuit": 200, "refined-concrete": 60, "lab": 8, "assembling-machine-2": 8, "inserter": 24, "requester-chest": 4, "passive-provider-chest": 4, "roboport": 1, "medium-electric-pole": 10,
+    S = {"electronic-circuit": 200, "refined-concrete": 60, "lab": 8, "assembling-machine-2": 8, "inserter": 40, "requester-chest": 4, "passive-provider-chest": 4, "roboport": 1, "medium-electric-pole": 10,
          "plastic-bar": 600, "sulfur": 100, "advanced-circuit": 60, "electric-engine-unit": 50, "electric-mining-drill": 5}
     KEEP = {"space-platform-foundation": 12}      # her own: an asteroid took two tiles from over the fuel pipe and she could not leave Vulcanus
     save(st.layout(), "sulfur_tap")
