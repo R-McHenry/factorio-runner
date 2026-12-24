@@ -54,6 +54,8 @@ Drawings: `python make_ship.py s1|s9|s11|s12|s13` (in `challenge/`), written to 
 | 78.7–79.0 | **Nauvis → Vulcanus → Nauvis**, home but hurt: 6 guns, 4 collectors and 35 floor lost on the way out (`flight2.txt`). A hole in the bow cut the west ammunition belt, and the hold had no floor left to mend it with. The hub had mended nearly all of it an hour later |
 | 85–110 | the stone: 880 military and 171 purple packs, twelve technologies |
 | 97–101 | **stood still again**: the north ring's bill added up to more than the belt holds (rounds left from the flights, plus rails, stone and walls), and a full ring does not turn. Taking up 36 belts and laying them again freed it |
+| 125 | **every technology that can be had in space without stone is studied**: 123 in all, counting the five known at the start |
+| 125.6–125.8 | **Nauvis → Fulgora → Nauvis, nothing lost** (`flight3.txt`). Before it I lowered the ring's bill for plates and carbon so that 240 rounds had room on it: the guns stayed full the whole way |
 
 ## The replay (game `again`): is the run rebuildable?
 `play_all.sh` ran from an empty start at 21:21. I put right four things by hand while it ran, and each is now in the script: the last assemblers were never ordered, poles and pipes ran out twice, and floor ghosts were forgotten. It stood at stage `s12` at game hour 34 (first run: 25) with the better modules in by about hour 43 (first run: 50).
