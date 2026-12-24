@@ -1,24 +1,65 @@
-# Stage 7d: a thicker guard and a rest.
+# Stage 7d: the west mine doubled.
 from s07c
-on keep repeat 1m when alert no-research do research physical-projectile-damage-2 weapon-shooting-speed-2 military-2 worker-robots-speed-2 rocket-silo electric-energy-accumulators solar-energy modules quality-module efficiency-module stone-wall research-speed-1 research-speed-2 advanced-material-processing-2
 on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
-on arm repeat 1m when free firearm-magazine >= 1 do game --file lua/arm.lua n=20 low=10
 [
-  request @18,28 requester-chest copper-plate=40 iron-plate=80 iron-gear-wheel=40
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=12
   decon 18,29,18,29
-  recipe @19,31 assembling-machine-2 gun-turret
+  recipe @19,31 assembling-machine-2 electric-mining-drill
   at +8s
   paste fast-inserter @18,29 N ghosts
   at +1m
   paste fast-inserter @18,29 N ghosts
-  paste out/mk_gun-turret_26.fkp @0,0 ghosts
-  when have gun-turret >= 26
-  g: paste out/guard2.fkp @0,0 ghosts force
-  when built g
-  at +30m
-  game --file lua/net.lua
+  paste out/mk_electric-mining-drill_16.fkp @0,0 ghosts
+  when have electric-mining-drill >= 16
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=40 advanced-circuit=20 stone-brick=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 electric-furnace
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_electric-furnace_17.fkp @0,0 ghosts
+  when have electric-furnace >= 17
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=10 electronic-circuit=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 inserter
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_inserter_17.fkp @0,0 ghosts
+  when have inserter >= 17
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 transport-belt
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_transport-belt_50.fkp @0,0 ghosts
+  when have transport-belt >= 50
+  request @18,28 requester-chest copper-plate=40 iron-plate=60
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 iron-stick
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_iron-stick_40.fkp @0,0 ghosts
+  when have iron-stick >= 40
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=10 iron-stick=16 copper-cable=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 medium-electric-pole
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_medium-electric-pole_9.fkp @0,0 ghosts
+  when have medium-electric-pole >= 9
+  m: paste out/westmine2.fkp @0,0 ghosts force
+  when built m
   save s07d
   stop
 ]

@@ -1,0 +1,35 @@
+fkp 3 fortA_a
+e fortA_a/1 medium-electric-pole -414,184
+e fortA_a/2 medium-electric-pole -415,179
+e fortA_a/3 medium-electric-pole -420,179
+e fortA_a/4 medium-electric-pole -424,179
+e fortA_a/5 medium-electric-pole -410,179
+e fortA_a/6 medium-electric-pole -406,179
+e fortA_a/7 requester-chest -425,178 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"firearm-magazine","quality":"normal"}],"index":1}]}'
+e fortA_a/8 medium-electric-pole -424,179
+e fortA_a/9 inserter -424,178 W
+e fortA_a/10 inserter -426,178 E
+e fortA_a/11 inserter -425,179 N
+e fortA_a/12 inserter -425,177 S
+e fortA_a/13 requester-chest -416,178 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"firearm-magazine","quality":"normal"}],"index":1}]}'
+e fortA_a/14 medium-electric-pole -415,179
+e fortA_a/15 inserter -415,178 W
+e fortA_a/16 inserter -417,178 E
+e fortA_a/17 inserter -416,179 N
+e fortA_a/18 inserter -416,177 S
+e fortA_a/19 requester-chest -407,178 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"firearm-magazine","quality":"normal"}],"index":1}]}'
+e fortA_a/20 medium-electric-pole -406,179
+e fortA_a/21 inserter -406,178 W
+e fortA_a/22 inserter -408,178 E
+e fortA_a/23 inserter -407,179 N
+e fortA_a/24 inserter -407,177 S
+e fortA_a/25 medium-electric-pole -414,190
+w 0 copper fortA_a/1 fortA_a/25
+w 0 copper fortA_a/2 fortA_a/1
+w 0 copper fortA_a/14 fortA_a/2
+w 0 copper fortA_a/3 fortA_a/2
+w 0 copper fortA_a/4 fortA_a/3
+w 0 copper fortA_a/8 fortA_a/4
+w 0 copper fortA_a/5 fortA_a/2
+w 0 copper fortA_a/6 fortA_a/5
+w 0 copper fortA_a/20 fortA_a/6

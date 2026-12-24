@@ -2,10 +2,17 @@
 from gen import *
 from s04 import A2
 P="passive-provider-chest"; F="fast-inserter"; B="big-electric-pole"; CH="chemical-plant"
-def clump(n,pts):
-    l=L(n)
-    for x,y in pts: l.add("gun-turret",x,y,"N")
-    l.raw()
+def fort(n,at,links,mags=60):
+    """n_a: at each point a chest that asks for rounds, a pole and four hands; n_b: the four turrets round it, laid when the chests are full. links: runs of poles"""
+    a=L(n+"_a"); b=L(n+"_b")
+    for (x,y),(X,Y) in links:
+        k=math.ceil(math.dist((x,y),(X,Y))/8.4)
+        for i in range(1,k+1): a.pole(round(x+(X-x)*i/k),round(y+(Y-y)*i/k))
+    for x,y in at:
+        a.req(x,y,{"firearm-magazine":mags}); a.pole(x+1,y+1)
+        for dx,dy,d in ((1,0,"W"),(-1,0,"E"),(0,1,"N"),(0,-1,"S")): a.hand(x+dx,y+dy,d)
+        for dx,dy in ((3,0),(-2,0),(0,-2),(0,3)): b.add("gun-turret",x+dx,y+dy,"N")
+    a.save(); b.raw()
 if __name__=="__main__":
     l=L("westline"); Y=214; X=-112
     for x,y in ((-66,40),(-109,40),(-109,88),(-109,136),(-109,184),(-120,218),(-168,218),(-216,218),(-264,218),(-312,218),(-360,218),(-404,226)): l.add("roboport",x,y)
@@ -14,9 +21,13 @@ if __name__=="__main__":
     for x in range(-117,-382,-24): l.pole(x,218,B)
     l.pole(-401,226,B); l.pole(-59,31); l.pole(-60,37); l.save()
     l=L("westbelt"); l.belt((-412,Y),(X-1,Y)); l.belt((X,Y),(X,35)); l.belt((X,34),(-57,34)); l.save()
-    l=L("ports7d"); l.add("roboport",-410,190); l.add("roboport",-436,250); l.pole(-414,198); l.pole(-413,193)
+    l=L("ports7d"); l.add("roboport",-410,186); l.add("roboport",-436,250); l.pole(-414,198); l.pole(-414,190)
     for x,y in ((-408,223),(-416,223),(-416,215),(-416,207),(-415,202),(-424,227),(-427,231),(-430,235),(-433,242),(-434,247)): l.pole(x,y)
     l.save()
+    fort("fortG",[(-423,190),(-402,188),(-390,188),(-424,216),(-376,210),(-376,224),(-424,234),(-402,236)],[((-414,190),(-422,191)),((-422,191),(-423,215)),((-423,215),(-416,215)),((-414,190),(-407,188)),((-407,188),(-389,189)),((-389,189),(-379,200)),((-379,200),(-375,211)),((-375,211),(-375,225)),((-427,231),(-423,235)),((-423,235),(-401,237))])
+    fort("fortA",[(-425,178),(-416,178),(-407,178)],[((-414,190),(-415,179)),((-415,179),(-424,179)),((-415,179),(-406,179))])
+    fort("fortB",[(-425,166),(-416,166),(-407,166)],[((-415,179),(-415,167)),((-415,167),(-424,167)),((-415,167),(-406,167))])
+    fort("fortC",[(-457,256),(-457,265),(-457,274)],[((-434,247),(-456,257)),((-456,257),(-456,275))])
     l=L("westmine")
     for x0 in (-413,-406,-399,-392):
         for x in (x0+1,x0+4):
@@ -28,12 +39,6 @@ if __name__=="__main__":
     for x in (-50,-47,-44,-41): l.add("electric-mining-drill",x,40,"N"); l.add("electric-furnace",x,37); l.hand(x,35,"S")
     for x in (-49,-43): l.pole(x,35); l.pole(x,42)
     l.save()
-    l=L("westguard")      # biters came at the mine from nests twenty cells north within minutes: turrets first
-    for x in (-414,-408,-402,-396,-390,-384): l.add("gun-turret",x,202,"N"); l.add("gun-turret",x,232,"N")
-    for y in (208,214,220,226): l.add("gun-turret",-420,y,"N"); l.add("gun-turret",-380,y+1,"N")
-    l.raw()
-    clump("clumpA",[(x,y) for y in (183,186) for x in range(-428,-400,4)]); clump("clumpB",[(x,y) for y in (168,171) for x in range(-428,-400,4)])
-    clump("clumpC",[(x,y) for x in (-452,-449) for y in range(258,286,4)]); clump("clumpD",[(x,y) for x in (-464,-461) for y in range(258,286,4)])
     l=L("taps")
     for x in (-27,-26,-25,-23,-22,-21): l.hand(x,33,"S",kind=F,limit=("copper-plate",5000)); l.add(P,x,32)
     for x in (-12,-11,-10,-8,-7,-6): l.hand(x,41,"N",kind=F,limit=("iron-plate",8000)); l.add(P,x,42)
@@ -53,7 +58,6 @@ on keep repeat 1m when alert no-research do research gun-turret physical-project
 on hand repeat 5m when free inserter >= 1 do paste inserter @18,29 N ghosts
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
-on arm repeat 1m when done q do game --file lua/arm.lua n=20 low=10
 [
   {{mk('electric-furnace',4)}}
   {{mk('electric-mining-drill',4)}}
@@ -78,32 +82,39 @@ on arm repeat 1m when done q do game --file lua/arm.lua n=20 low=10
   {{mk('electric-furnace',16)}}
   {{mk('electric-mining-drill',16)}}
   {{mk('inserter',30)}}
-  when research military-2
-  {{mk('gun-turret',28)}}
-  {{mk('firearm-magazine',400)}}
+  when research weapon-shooting-speed-2
+  {{mk('firearm-magazine',1000)}}
+  {{mk('gun-turret',32)}}
+  {{mk('inserter',68)}}
+  {{mk('requester-chest',17)}}
   {{mk('roboport',2)}}
-  {{mk('iron-stick',40)}}
-  {{mk('medium-electric-pole',10,copper_cable=40)}}
+  {{mk('iron-stick',240)}}
+  {{mk('medium-electric-pole',58,copper_cable=40)}}
   when built p
   q: paste out/ports7d.fkp @0,0 ghosts force
-  when built q
-  ca: paste out/clumpA.fkp @0,0 ghosts force
-  {{mk('gun-turret',15)}}
+  g1: paste out/fortG_a.fkp @0,0 ghosts force
+  when built g1
+  at +4m
+  g2: paste out/fortG_b.fkp @0,0 ghosts force
+  {{mk('gun-turret',12)}}
+  {{mk('firearm-magazine',1001)}}
+  when built g2
+  save s07c0
+  a1: paste out/fortA_a.fkp @0,0 ghosts force
+  when built a1
+  at +4m
+  a2: paste out/fortA_b.fkp @0,0 ghosts force
+  {{mk('gun-turret',13)}}
   at +3m
-  cb: paste out/clumpB.fkp @0,0 ghosts force
-  {{mk('gun-turret',16)}}
-  {{mk('firearm-magazine',401)}}
+  b1: paste out/fortB_a.fkp @0,0 ghosts force
+  at +8m
+  b2: paste out/fortB_b.fkp @0,0 ghosts force
+  {{mk('gun-turret',14)}}
   at +3m
-  cc: paste out/clumpC.fkp @0,0 ghosts force
-  decon -430,182,-400,188
-  {{mk('gun-turret',17)}}
+  c1: paste out/fortC_a.fkp @0,0 ghosts force
+  at +8m
+  c2: paste out/fortC_b.fkp @0,0 ghosts force
   at +5m
-  cd: paste out/clumpD.fkp @0,0 ghosts force
-  {{mk('gun-turret',20)}}
-  {{mk('firearm-magazine',402)}}
-  guard: paste out/westguard.fkp @0,0 ghosts force
-  when built guard
-  at +3m
   save s07c1
   m: paste out/westmine.fkp @0,0 ghosts force
   when built m and built b
