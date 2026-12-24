@@ -252,6 +252,13 @@ e +w/w_c_67 pipe 106,-33
 e +w/w_c_68 pipe 105,-33
 e +w/w_c_69 pipe 104,-33
 e +w/w_c_70 assembling-machine-2 117,30 S recipe=processing-unit
+e +w/w_lava_0 offshore-pump 170,32 E
+e +w/w_lava_1 pipe-to-ground 169,32 E
+e +w/w_lava_2 pipe-to-ground 160,32 W
+e +w/w_lava_3 pipe-to-ground 159,32 E
+e +w/w_lava_4 pipe-to-ground 150,32 W
+e +w/w_lava_5 pipe-to-ground 149,32 E
+e +w/w_lava_6 pipe-to-ground 144,32 W
 e +w/w_pad_0 cargo-landing-pad 164,24
 e +w/w_silo_0 rocket-silo 108,26 recipe=rocket-part use_transitional_requests=true
 e +w/w_silo_1 requester-chest 108,32 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"=","count":20},{"index":2,"name":"processing-unit","quality":"normal","comparator":"=","count":20},{"index":3,"name":"rocket-fuel","quality":"normal","comparator":"=","count":20}]}]}'
@@ -293,12 +300,12 @@ e +w/wp__iron_p3 pipe 137,31
 e +w/wp__iron_p4 pipe 125,31
 e +w/wp__iron_p5 pipe 125,32
 e +w/wp__iron_p6 pipe 135,32
-e +w/wp__lava_g0 pipe-to-ground 143,30 S
-e +w/wp__lava_g1 pipe-to-ground 143,26
-e +w/wp__lava_p0 pipe 142,24
-e +w/wp__lava_p1 pipe 143,24
-e +w/wp__lava_p2 pipe 143,25
-e +w/wp__lava_p3 pipe 143,31
+e +w/wp__lava_g0 pipe-to-ground 143,25
+e +w/wp__lava_g1 pipe-to-ground 143,30 S
+e +w/wp__lava_p0 pipe 143,31
+e +w/wp__lava_p1 pipe 143,32
+e +w/wp__lava_p2 pipe 142,24
+e +w/wp__lava_p3 pipe 143,24
 e +w/wp__steam_g0 pipe-to-ground 125,35 E
 e +w/wp__steam_g1 pipe-to-ground 119,35 W
 e +w/wp__steam_g2 pipe-to-ground 119,39 W
@@ -325,7 +332,6 @@ e +w/wp_kb_m_m foundry 122,23 W recipe=casting-copper-cable
 e +w/wp_kc_m_m foundry 122,30 W recipe=concrete-from-molten-iron
 e +w/wp_np_m_m chemical-plant 131,37 recipe=acid-neutralisation
 e +w/wp_sc_m_m foundry 131,30 W recipe=casting-steel
-e +w/wp_sea_m_m offshore-pump 144,25 E
 e +w/wp_wc_m_m chemical-plant 127,37 recipe=steam-condensation
 e +w/wq__power_p0 medium-electric-pole 114,37 power=0
 e +w/wq__power_p1 medium-electric-pole 120,26 power=0

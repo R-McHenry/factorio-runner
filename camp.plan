@@ -5,11 +5,12 @@ from landed
   game --file spider.lua empty x=144 y=62 radius=10
   at +20s
   game --file spider.lua drop platform=raft x=144 y=62 spiders=0 pipe-to-ground=36 assembling-machine-2=3 electric-mining-drill=2 medium-electric-pole=26 solar-panel=6 steel-chest=5 transport-belt=20 electronic-circuit=70 lubricant-barrel=2 carbon=150
-  at +40s
+  at +10s
+  game --file lua/ask.lua hub=raft
+  game --file lua/route.lua name=raft nauvis:quiet>36000      # at once: over Vulcanus she fires 38 rounds a minute and makes 19
+  at +30s
   game --file spider.lua empty x=144 y=62 radius=10
   at +1m
-  game --file lua/ask.lua hub=raft
-  game --file lua/route.lua name=raft vulcanus:firearm-magazine>1500 nauvis:quiet>36000
   game --file spider.lua go 144,62
   at +5s
   when arrived kit-spider

@@ -39,8 +39,7 @@ half = lambda i: kv(dict(list(goods.items())[i::2]))
 go = lambda x, y, m, then=(): [f"  game --file spider.lua go {x},{y}", "  at +5s", "  when arrived kit-spider", *then, f"  at +{m}s"]
 rocks = ["  game --file lua/rocks.lua r=20"]
 plan = ["# Stage 8 (written by make_voyage.py): the camp on Vulcanus. The spider unloads the raft's pods, clears rocks for their tungsten, builds the camp and its long acid pipe, and feeds the carbide plant.", "from landed",
- "[ game --file spider.lua drop platform=raft %s spiders=0 %s" % (LX, half(0)), "  at +40s", "  game --file spider.lua empty %s radius=10" % LX, "  at +20s", "  game --file spider.lua drop platform=raft %s spiders=0 %s" % (LX, half(1)), "  at +40s", "  game --file spider.lua empty %s radius=10" % LX, "  at +1m"]
-plan += ["  game --file lua/ask.lua hub=raft", "  game --file lua/route.lua name=raft vulcanus:firearm-magazine>1500 nauvis:quiet>36000"]
+ "[ game --file spider.lua drop platform=raft %s spiders=0 %s" % (LX, half(0)), "  at +40s", "  game --file spider.lua empty %s radius=10" % LX, "  at +20s", "  game --file spider.lua drop platform=raft %s spiders=0 %s" % (LX, half(1)), "  at +10s", "  game --file lua/ask.lua hub=raft", "  game --file lua/route.lua name=raft nauvis:quiet>36000      # at once: over Vulcanus she fires 38 rounds a minute and makes 19", "  at +30s", "  game --file spider.lua empty %s radius=10" % LX, "  at +1m"]
 for p in ((144, 62), (130, 72), (120, 55), (124, 36), (150, 34), (163, 38), (172, 50), (150, 76)): plan += go(*p, 90, rocks)
 plan += ["  game --file lua/rocks.lua r=1", "  save rocks_cleared", "  c: paste out/camp.fkp @0,0 ghosts on vulcanus"]
 for p in ((165, 60), (158, 48), (143, 42), (148, 34), (126, 32), (106, 30), (106, 10), (106, -10), (106, -30), (106, -12), (106, 10), (106, 30), (126, 32), (143, 42), (165, 60), (150, 48)): plan += go(*p, 60)

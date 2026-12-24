@@ -11,6 +11,7 @@ from start
   decon 172,58,172,58 on vulcanus
   game --file lua/bench_vulcan.lua build
   at +10s
+  paste out/town_poles.fkp @0,0 ghosts on vulcanus
   paste out/town.fkp @0,0 ghosts on vulcanus
   paste out/town_open.fkp @0,0 ghosts on vulcanus
   paste out/town_pad.fkp @0,0 ghosts on vulcanus

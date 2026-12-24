@@ -43,6 +43,10 @@ FOUND = {(x + a, y + b) for x, y in ((139, 23), (140, 30), (131, 23), (131, 30),
 LIFT |= {k for k in at(CAMP, FOUND | cells(d.layout())) if is_pole(CAMP.entities[k])}
 print("lifted:", sorted((CAMP.entities[k].name, min(tuple(c) for c in CAMP.cells(CAT, CAMP.entities[k]))) for k in LIFT))
 W = only(CAMP, set(CAMP.entities) - LIFT)
+# lava comes from the east shore: what looks like a pool at (145,27) on the map is cliffs
+d.put("lava", "offshore-pump", 170, 32, "E")
+RUN = [(169, 160), (159, 150), (149, 144)]
+for a, b in RUN: d.put("lava", "pipe-to-ground", a, 32, "E"); d.put("lava", "pipe-to-ground", b, 32, "W")
 hand = d.layout()
 if f := list(invariant_clash(hand)): print("CLASH inside", f[:8])
 if c := cells(hand) & cells(W): print("CLASH with the camp", sorted(c)[:12])
@@ -59,7 +63,7 @@ if __name__ == "__main__":
     for f in c.findings: print("   ", "warn" if f.warning else "POLE", f.code, f.where, f.msg[:200])
     w = merge(merge(merge(w, flat(c.layout, "wq_")), aside), J.layout()); old = set(W.entities); new = only(w, set(w.entities) - old)
     part = lambda p: {k for k in new.entities if k.startswith(f"+w/w_{p}_")}
-    si, pa = part("silo"), part("pad"); save(only(new, si), "town_silo"); save(only(new, pa), "town_pad"); save(only(new, set(new.entities) - si - pa), "town"); write_layout(w, os.path.join(OUT, "world_town.fkp"))
+    si, pa = part("silo"), part("pad"); save(only(new, si), "town_silo"); save(only(new, pa), "town_pad"); pw = {k for k, e in w.entities.items() if is_pole(e)} - set(J.layout().entities) - {k for k in w.entities if k.startswith("+w/vj_")}; save(only(w, pw), "town_poles"); save(only(new, set(new.entities) - si - pa - pw), "town"); write_layout(w, os.path.join(OUT, "world_town.fkp"))
     print("rocks under it", len(cells(new) & rock))
     # ---- the orders of the two plans
     lifts = [f"decon {x},{y},{x},{y} on vulcanus" for x, y in sorted(min(tuple(c) for c in CAMP.cells(CAT, CAMP.entities[k])) for k in LIFT)]
@@ -70,5 +74,5 @@ if __name__ == "__main__":
     BILL = {l.item: int(l.count) for l in bill_of(merge(new, pv.layout())).lines}; json.dump(BILL, open(os.path.join(OUT, "town_bill.json"), "w"))
     open(os.path.join(HERE, "town_bench.plan"), "w").write("\n".join(["# BENCH, free: the camp and the town on our own Vulcanus, everything given; do the works run?", "from start",
         "[ game --file lua/bench_vulcan.lua make", "  at +10s", "  paste out/camp.fkp @0,0 ghosts on vulcanus", "  game --file lua/bench_vulcan.lua build", "  at +1m"] + ["  " + l for l in lifts] + [f"  decon {x},{y},{x},{y} on vulcanus" for x, y in chests] +
-        ["  game --file lua/bench_vulcan.lua build", "  at +10s"] + [f"  paste out/{f}.fkp @0,0 ghosts on vulcanus" for f in ("town", "town_open", "town_pad", "town_silo")] +
+        ["  game --file lua/bench_vulcan.lua build", "  at +10s"] + [f"  paste out/{f}.fkp @0,0 ghosts on vulcanus" for f in ("town_poles", "town", "town_open", "town_pad", "town_silo")] +
         ["  game --file lua/bench_vulcan.lua build", "  game --file lua/bench_vulcan.lua fill", "  game --file lua/bench_vulcan.lua town", "]", "end 40h", ""]))

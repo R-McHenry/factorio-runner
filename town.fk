@@ -1,16 +1,12 @@
 # The town on Vulcanus: a second works at the small lava pool north of the acid pipe. Fluids only; everything solid is set by hand in make_town.py.
 import ChemPlant from "machines.fk"
-module LavaPump box (0, 0) (0, 0) {
-  m = Literal<file="ents/lavapump.ent"> @(0, 0)
-  port out: out lava @m.fluid1
-}
 module Foundry<recipe> box (-2, -2) (2, 2) {
   m = Literal<file="ents/crafter.ent", entity=foundry, recipe=$recipe> @(0, 0)
   port in1: in @m.fluid1
   port in2: in @m.fluid2
   port out1: out @m.fluid3
 }
-sea = LavaPump @(144, 25, rot 1)
+port lava: in lava @(143, 32, e) rate=250/s
 cm = Foundry<recipe=molten-copper-from-lava> @(139, 23, rot 3)
 fm = Foundry<recipe=molten-iron-from-lava> @(140, 30, rot 3)
 cc = Foundry<recipe=casting-copper> @(131, 23, rot 3)
@@ -21,6 +17,6 @@ np = ChemPlant<recipe=acid-neutralisation> @(131, 37)
 wc = ChemPlant<recipe=steam-condensation> @(127, 37)
 net steam: np.out1 -> wc.in1
 net water: wc.out1 -> kc.in2
-net lava: sea.out -> cm.in1, fm.in1
+net lava: lava -> cm.in1, fm.in1
 net iron: fm.out1 -> sc.in1, kc.in1
 net copper: cm.out1 -> cc.in1, kb.in1
