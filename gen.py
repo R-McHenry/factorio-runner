@@ -1,0 +1,79 @@
+"""My own pieces, written straight to .fkp files (no router). See NOTES.md, "The wheel".
+A wheel is one requester chest with up to four machines round it; neighbours can hand goods straight on; outputs go to
+chests at the outer corners. Every output hand has a stock limit (logistic condition)."""
+import json,math,os
+H=os.path.dirname(os.path.abspath(__file__))
+PF=H+"/out/poles.json"
+FURN={"stone-furnace","steel-furnace"}
+def filt(name,q="normal",i=1): 
+    d={"index":i,"name":name}
+    if q!="normal": d.update(quality=q,comparator="=")
+    return d
+class L:
+    def __init__(s,name): s.name=name;s.e=[];s.poles=[];s.w=[];s.n=0;s.occ={}
+    def add(s,n,x,y,d="",**kw):
+        s.n+=1;k=f"{s.name}/{s.n}"
+        a=" ".join(f"{q}={v}" if not isinstance(v,(dict,list)) else f"{q}='{json.dumps(v,separators=(',',':'))}'" for q,v in kw.items())
+        s.e.append(f"e {k} {n} {x},{y} {d} {a}".replace("  "," ").rstrip()); 
+        if "pole" in n or n=="substation": s.poles.append((k,x,y,n))
+        return k
+    def pole(s,x,y,n="medium-electric-pole"): return s.add(n,x,y)
+    def req(s,x,y,items,**kw):
+        f=[{"comparator":"=","count":c,"index":i+1,"name":n.split("@")[0],"quality":(n.split("@")+["normal"])[1]} for i,(n,c) in enumerate(items.items())]
+        return s.add("requester-chest",x,y,request_filters={"sections":[{"filters":f,"index":1}]},**kw)
+    def hand(s,x,y,d,limit=None,kind="inserter",only=None,**kw):
+        if limit: kw.update(connect_to_logistic_network="true",logistic_condition={"comparator":"<","constant":limit[1],"first_signal":{"name":limit[0],"type":"item"}})
+        if only: kw.update(filters=[filt(n,i=i+1) for i,n in enumerate(only)],use_filters="true")
+        return s.add(kind,x,y,d,**kw)
+    def belt(s,cells_from,to,kind="transport-belt"):
+        (x,y),(X,Y)=cells_from,to
+        dx=(X>x)-(X<x);dy=(Y>y)-(Y<y);d={(1,0):"E",(-1,0):"W",(0,1):"S",(0,-1):"N"}[(dx,dy)]
+        while True:
+            s.add(kind,x,y,d)
+            if (x,y)==(X,Y):break
+            x+=dx;y+=dy
+    def save(s,reach={"medium-electric-pole":9,"small-electric-pole":7.5,"big-electric-pole":32,"substation":18}):
+        stand=[tuple(p) for p in json.load(open(PF))] if os.path.exists(PF) else []
+        seen={(p[0],p[1]) for p in stand}
+        new=[p for p in s.poles if (p[1],p[2]) not in seen]
+        # join: grow a tree from what stands
+        tree=[(None,x,y,n) for x,y,n in stand]; todo=list(new); used={}
+        lines=[]
+        if not tree and todo: tree=[todo.pop(0)]
+        while todo:
+            best=None
+            for p in todo:
+                for q in tree:
+                    dd=math.dist(p[1:3],q[1:3])
+                    if dd<=min(reach[p[3]],reach[q[3]]) and (best is None or dd<best[0]): best=(dd,p,q)
+            if not best: print(s.name,"POLES NOT JOINED",[(p[1],p[2]) for p in todo]);break
+            _,p,q=best;todo.remove(p);tree.append(p)
+            if q[0] is None:
+                if (q[1],q[2]) not in used: used[(q[1],q[2])]=s.add(q[3],q[1],q[2]) 
+                qk=used[(q[1],q[2])]
+            else: qk=q[0]
+            lines.append(f"w 0 copper {p[0]} {qk}")
+        open(f"{H}/out/{s.name}.fkp","w").write(f"fkp 3 {s.name}\n"+"\n".join(s.e+lines)+"\n")
+        json.dump(stand+[(p[1],p[2],p[3]) for p in new],open(PF,"w"))
+# arms: centre of a 3x3 machine; centre key of a 2x2 (its higher cell); arm hand; its pick-up side
+ARM={"E":((3,-1),(3,0),(1,0),"W"),"S":((1,3),(1,3),(0,1),"N"),"W":((-3,1),(-2,1),(-1,0),"E"),"N":((-1,-3),(0,-2),(0,-1),"S")}
+# hand-over between neighbours: cell, pick-up side
+GIVE={"NE":((1,-2),"W"),"EN":((1,-2),"E"),"ES":((2,1),"N"),"SE":((2,1),"S"),"SW":((-1,2),"E"),"WS":((-1,2),"W"),"WN":((-2,-1),"S"),"NW":((-2,-1),"N")}
+# output: machine and corner -> hand cell, pick-up side, chest
+OUT={"Ea":((4,1),"N",(4,2)),"Sa":((3,2),"W",(4,2)),"Wb":((-4,-1),"S",(-4,-2)),"Nb":((-3,-2),"E",(-4,-2)),
+     "Nc":((1,-4),"W",(2,-4)),"Ec":((2,-3),"S",(2,-4)),"Sd":((-1,4),"E",(-2,4)),"Wd":((-2,3),"N",(-2,4))}
+def wheel(l,cx,cy,req,arms,give=(),out={},chest="storage-chest",feed="inserter",nofeed=(),poles=True):
+    """arms {side:(machine,recipe)}; out {'Ea':(item,limit)}"""
+    if req is not None: l.req(cx,cy,req)
+    for a,(m,r) in arms.items():
+        c=ARM[a][1 if m in FURN else 0]
+        kw={"recipe":r} if r else {}
+        l.add(m,cx+c[0],cy+c[1],**kw)
+        if a not in nofeed: l.hand(cx+ARM[a][2][0],cy+ARM[a][2][1],ARM[a][3],kind=feed)
+    for g in give:
+        (x,y),d=GIVE[g]; l.hand(cx+x,cy+y,d)
+    seen=set()
+    for o,lim in out.items():
+        (x,y),d,c=OUT[o]; l.hand(cx+x,cy+y,d,limit=lim)
+        if c not in seen: seen.add(c); l.add(chest,cx+c[0],cy+c[1])
+    if poles: l.pole(cx+1,cy+1); l.pole(cx-1,cy-1)

@@ -1,0 +1,14 @@
+# Stage 1: the reactor plant, the first wheel and the furnace wheel, from the kit alone.
+from start
+[
+  p: paste out/plant.fkp @0,0 ghosts
+  a: paste out/wA.fkp @0,0 ghosts
+  when built p and built a
+  save s01a
+  when have stone-furnace >= 4
+  f: paste out/wF.fkp @0,0 ghosts
+  when built f
+  when made iron-plate >= 20
+  save s01
+]
+end +20m

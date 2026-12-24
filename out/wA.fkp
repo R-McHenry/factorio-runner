@@ -1,0 +1,19 @@
+fkp 3 wA
+e wA/1 requester-chest 18,28 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"stone","quality":"normal"}],"index":1}]}'
+e wA/2 assembling-machine-1 17,25 recipe=copper-cable
+e wA/3 inserter 18,27 S
+e wA/4 assembling-machine-1 21,27 recipe=electronic-circuit
+e wA/5 inserter 19,28 W
+e wA/6 assembling-machine-1 19,31 recipe=stone-furnace
+e wA/7 inserter 18,29 N
+e wA/8 inserter 19,26 W
+e wA/9 inserter 22,29 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e wA/10 storage-chest 22,30
+e wA/11 inserter 21,30 W
+e wA/12 medium-electric-pole 19,29
+e wA/13 medium-electric-pole 17,27
+e wA/14 medium-electric-pole 15,22
+e wA/15 medium-electric-pole 14,18
+w 0 copper wA/14 wA/15
+w 0 copper wA/13 wA/14
+w 0 copper wA/12 wA/13
