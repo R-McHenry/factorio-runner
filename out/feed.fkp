@@ -1,10 +1,15 @@
 fkp 3 feed
 cover power
-w 0 red w/roboport56 w/inserter6493
-w 1 red w/roboport6490 w/inserter6495
+w 0 copper w/medium6497 w/medium1741
+w 1 copper w/medium52 w/medium6497
+w 2 red w/roboport56 w/inserter6493
+w 3 red w/roboport6490 w/inserter6495
 e w/inserter6493 inserter 54,-2 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"signal-T","type":"virtual"}}'
 e w/inserter6495 inserter 102,-2 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e w/medium1741 medium-electric-pole 54,5
+e w/medium52 medium-electric-pole 49,-5
 e w/medium6496 medium-electric-pole 102,0
+e w/medium6497 medium-electric-pole 54,0
 e w/requester6492 requester-chest 55,-2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"construction-robot","quality":"normal"}],"index":1}]}'
 e w/requester6494 requester-chest 103,-2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"construction-robot","quality":"normal"}],"index":1}]}'
 e w/roboport56 roboport 52,-2 read_items_mode=0 read_robot_stats=true total_construction_output_signal='{"name":"signal-T","type":"virtual"}'
