@@ -3,3 +3,4 @@
 - `lua/carry.lua` says `asked` even when the item lies in no network; `stock` 0 is in the answer, but a caller that reads `ok` alone waits for ever.
 - A chest that robots can build at 55 cells but not reach at 25 looks whole. A word in the answer of `carry`/`stock` ("lies outside every port's logistic range") would have saved an hour of game.
 - The toolkit's plans are written ahead; this run wanted a loop that looks and decides, so it drives the game by its own RCON client (`game.py`) and uses the toolkit for the server, saves, the map and `carry`.
+- A platform's floor: a tile ghost that would enclose empty space is never built and never refused. A drawing check ("this floor has a hole at x,y"; "this underground pair crosses empty space") would have saved an hour.

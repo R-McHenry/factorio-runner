@@ -13,6 +13,7 @@ recipes and research. No item is made by script. No bench game has given the run
 - `base.py`: the base, one function a stage, always drawn in the same order, so a stage can be routed round what stands.
 - `game.py`: the game by RCON: ghosts, orders, requests, stock, flow. Time only moves when a script asks for it.
 - `bench.py`: the workshop (assemblers fed by item requests), `raise_stage` (make what is missing, order, wait), `Study` (research list).
+- `raid.py` (nests by blocks of guns), `dark.py` (poles for what has no power), `launch.py` (silo and cargo), `ship.py` (station and ship).
 - `boot*.py`: the play itself, in order: `boot boot1 boot2 boot3 boot4 ...`; each loads nothing and saves a state (`b1`..).
 - Rebuild: `python -m fk sim start --kickoff --folder .game/main`, then the boot scripts in order. About four minutes of real time to blue science.
 - `data/`: the ground (from a survey), recipes, technologies, sizes, read from the game.
@@ -36,8 +37,28 @@ recipes and research. No item is made by script. No bench game has given the run
 | 10:05 | western stands, batteries |
 | 10:52 | 160 military packs from the workshop |
 | 11:29 | first blocks of guns at the nests by the north-east iron (one spawner of seven dead) |
+| 12:56 | the rocket silo stands |
+| 15:19 | the nests by the north-east iron are gone (blocks of 24 to 28 guns, `raid.py`; the first tries with small blocks lost some 700 turrets) |
+| 16:00 | north-east ore runs home over 250 cells of belt, 960 a minute now |
+| 18:47 | **platform "Alder" founded over Nauvis**; six cargo rockets more by 19:38, each loaded by construction robots through item requests on the silo's cargo |
+| 19:48 | **white science made in orbit**, 64 packs aboard |
+| 20:41 | second workshop, sixteen benches off the bus's east end |
+| 22:46 | the south was broken into (24 furnaces, 6 labs, 21 guns, the poles of two ports); mended in five minutes of game |
+| 22:46 | the kit's 50 logistic robots taken out of the first port: none was ever used, none is in a port now |
+
+The run went back to a save four times where a play had gone wrong (b14 after the first raids, b18 when the iron stopped, b20/b21 around the ore belt): the clock is that of
+the line that was kept.
+
+## Drawn or tried only, not in the real run
+- `ship.py ship()`: a ship of 508 floor tiles, 9 guns, 2 thrusters, its fuel and rounds made aboard. On the free bench (items by script there) it flew Nauvis to Vulcanus
+  in 140 s with nothing hurt, on 300 magazines, at this run's own gun bonuses. The real one needs about 15 rockets.
+- The landing pad (white packs down to the labs) was tried on the bench and works.
 
 ## What went wrong, and what it was
+- A platform refuses the floor tile that would close a ring round empty space, for ever and without a word: `Deck.solid` fills the holes.
+- Underground pipes do not join under empty space: `Deck.roof` lays floor over every pair.
+- Home's copper ran out near 23:00 and circuits, packs and rocket parts stopped with it; the next field is 170 cells north.
+- The southern raid (22:04 to 24:05) cost some 40 robots and won 4 of 15 nests: its two ports had lost their power, then its robots flew over the nests.
 - The spider's robots take things apart too and keep what they take: its trunk is a network of its own. The stock is read from the roboports' network only.
 - Refineries cannot be made before a pumpjack has pumped (a trigger technology); the workshop now asks which recipes are known.
 - A splitter cannot be ordered over a belt: the belt goes first, then the splitter.
