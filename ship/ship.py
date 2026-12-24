@@ -16,12 +16,15 @@ def bow(h, x0, x1, top, mag="firearm-magazine", skip=(), side=True):
         for i, c in enumerate(two):
             if i in (3, 8): h.put("substation", c, top + 11)
             else: h.put("gun-turret", c, top + 11, **aim(*AIM["gun"])); h.hand(c, top + 13, N, name="fast-inserter")
-    out = 3 if side else 0
+    out = 6 if side else 0
     if side:                                             # bench/hits.py: what tears the hull open are big rocks drifting in from 34 tiles beside it, out of the front rails' arc
         # a rail turns only 36 degrees each way, so it looks AFT along the flank from the bow's corner: 40 tiles of lane beside the hull
         for b in (x0 - 3, x1 + 1):
             h.put("railgun-turret", b, top + 8, S, **aim(*AIM["flank"])); h.hand(b + 1, top + 7, S, name="bulk-inserter")
             h.put("rocket-turret", b, top + 2, **aim(*AIM["corner"])); h.hand(b + 1, top + 5, N, name="bulk-inserter")
+        for a, d in ((x0 - 8, W), (x1 + 4, E)):          # and one looks out sideways for what is still far off
+            h.put("railgun-turret", a, top + 8, d, **aim(*AIM["flank"])); h.hand(a + 2, top + 7, S, name="bulk-inserter")
+            h.put("rocket-turret", a + 1, top + 2, **aim(*AIM["corner"])); h.hand(a + 2, top + 5, N, name="bulk-inserter")
     h.belt((-1, top + 7), (-1, top + 6), (x0 - out, top + 6)); h.belt((0, top + 7), (0, top + 6), (x1 + out, top + 6)); h.split(-1, top + 8, N)
     h.belt((-1, top + 11), (-1, top + 9)); h.dive(-1, top + 18, N, 6)
     h.belt((-1, top + 15), (-1, top + 14), (x0, top + 14)); h.belt((0, top + 15), (0, top + 14), (x1, top + 14)); h.split(-1, top + 16, N)
