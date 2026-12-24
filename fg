@@ -1,0 +1,9 @@
+#!/bin/bash
+# shorthand: fg WORD ... = python -m fk WORD ... --sim --folder .game/main ; fg state
+cd "$(dirname "$0")/.."; F=${FG:-.game/main}
+case $1 in
+ state) python -m fk game --file challenge/lua/state.lua --sim --folder $F;;
+ lua) shift; python -m fk game --file challenge/lua/"$@" --sim --folder $F;;
+ sim) shift; python -m fk sim "$@" --folder $F;;
+ *) python -m fk "$@" --sim --folder $F;;
+esac
