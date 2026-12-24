@@ -110,3 +110,6 @@ def mendbox(b, *pts, extra={}, stay=14, maxmin=.8):
     if not W: return
     stockup({**{k:v+3 for k,v in W.items()},**extra,"explosive-rocket":600,"repair-pack":50,"construction-robot":20},maxmin=maxmin)
     build(*pts,stay=stay); print("left",wants(b),f"{tick()/3600:.1f}",arms_left(),raiders())
+def faster_ghosts(b):
+    """belt ghosts in a box become fast belt ghosts, when plain belts are out of stock"""
+    return lua(f"local n=0 for _,e in pairs(S.find_entities_filtered{{name='entity-ghost',area={{{{{b[0]},{b[1]}}},{{{b[2]},{b[3]}}}}}}}) do if e.ghost_name=='transport-belt' then local p,d=e.position,e.direction e.destroy() S.create_entity{{name='entity-ghost',inner_name='fast-transport-belt',position=p,direction=d,force=F}} n=n+1 end end P('belts',n)")
