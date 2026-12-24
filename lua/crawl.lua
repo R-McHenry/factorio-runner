@@ -1,0 +1,78 @@
+-- The far builder: what a player at the map view does with the spider, one look at a time. A plan line calls it every few seconds.
+-- Far work is every ghost, and everything ordered out, that no roboport's robots reach. At home the spider asks the network for what the far ghosts
+-- need; loaded, it walks to the nearest one it can build, stays while its robots work there, goes on to the next, and comes home when nothing is
+-- left that its trunk can build. It gives itself nothing. ARGS: home=X,Y (default 14,4) least=N (share of the need, in percent, that sends it off)
+local s, f = game.surfaces.nauvis, game.forces.player
+local A = ARGS or {} local kv = A.kv or {}
+local hx, hy = (kv.home or '14,4'):match('(-?%d+),(-?%d+)') hx, hy = tonumber(hx), tonumber(hy)
+local least = tonumber(kv.least or 60) / 100
+local e for _, u in pairs(s.find_entities_filtered{name = 'spidertron', force = f}) do if u.entity_label == (kv.unit or 'kit-spider') then e = u end end
+if not e then rcon.print('no spider') return end
+storage.crawl = storage.crawl or {} local st = storage.crawl[e.unit_number] or {mode = 'load', since = game.tick} storage.crawl[e.unit_number] = st
+local ports = {}
+for _, r in pairs(s.find_entities_filtered{type = 'roboport', force = f}) do if r.energy > 0 and r.logistic_network and r.logistic_network.all_construction_robots > 0 then ports[#ports + 1] = r.position end end
+local function far(p) for _, q in pairs(ports) do if math.abs(p.x - q.x) < 55 and math.abs(p.y - q.y) < 55 then return false end end return true end
+local ghosts, need, total = {}, {}, 0
+for _, g in pairs(s.find_entities_filtered{type = 'entity-ghost', force = f}) do
+  if far(g.position) then
+    local it = g.ghost_prototype.items_to_place_this[1]
+    ghosts[#ghosts + 1] = {g.position, it.name, it.count or 1}
+    need[it.name] = (need[it.name] or 0) + (it.count or 1) total = total + (it.count or 1)
+    for _, p in pairs(g.insert_plan or {}) do for _, i in pairs(p.items.in_inventory or {}) do need[p.id.name] = (need[p.id.name] or 0) + (i.count or 1) end end
+  end
+end
+local out = {} for _, d in pairs(s.find_entities_filtered{to_be_deconstructed = true, force = {f, 'neutral'}}) do if far(d.position) then out[#out + 1] = {d.position} end end
+local trunk = e.get_inventory(defines.inventory.spider_trunk)
+local net = s.find_logistic_network_by_position({hx, hy}, f)
+local cell = e.logistic_cell local own = cell and cell.logistic_network
+local function set(mode) if st.mode ~= mode then st.mode, st.since = mode, game.tick end end
+local function d2(a, b) return (a.x - b.x) ^ 2 + (a.y - b.y) ^ 2 end
+local function go(x, y) e.autopilot_destination = nil e.add_autopilot_destination{x, y} end
+local function ask(items)
+  local p = e.get_logistic_point(defines.logistic_member_index.spidertron_requester)
+  local sec for _, q in pairs(p.sections) do if q.is_manual then sec = q break end end sec = sec or p.add_section()
+  for i = sec.filters_count, 1, -1 do sec.clear_slot(i) end
+  local i = 0 for n, c in pairs(items) do i = i + 1 sec.set_slot(i, {value = {type = 'item', name = n, quality = 'normal', comparator = '='}, min = c, max = c}) end
+  p.trash_not_requested = true
+end
+local waited = (game.tick - st.since) / 60
+local home = d2(e.position, {x = hx, y = hy}) < 25
+if st.mode == 'load' then
+  if not home then if #e.autopilot_destinations == 0 then go(hx, hy) end
+  else
+    local items, slots = {}, 0
+    for n, c in pairs(need) do local k = math.min(c, prototypes.item[n].stack_size * 20) items[n] = k end
+    items['construction-robot'] = 20
+    if total + #out > 0 then
+      ask(items)
+      local has, could = 0, 0
+      for n, c in pairs(need) do local t = trunk.get_item_count(n) has = has + math.min(t, c) could = could + math.min(c, t + (net and net.get_item_count(n) or 0)) end
+      st.has, st.could = has, could
+      local idle = trunk.get_item_count('construction-robot')
+      if idle >= 8 and waited > 15 and ((has >= least * total and has >= 0.95 * could) or (#out > 0 and total == 0) or (has >= least * total and waited > 90)) then set('out') st.at = nil end
+    else items = {['construction-robot'] = 20} ask(items) end
+  end
+end
+if st.mode == 'out' then
+  local here, best, bd = 0, nil, 1e18
+  local bad = st.bad or {} local lack = {}
+  for _, g in pairs(ghosts) do
+    if trunk.get_item_count(g[2]) > 0 and not bad[math.floor(g[1].x / 16) .. ',' .. math.floor(g[1].y / 16)] then
+      local d = d2(e.position, g[1]) if math.abs(e.position.x - g[1].x) < 19 and math.abs(e.position.y - g[1].y) < 19 then here = here + 1 end
+      if d < bd then bd, best = d, g[1] end
+    end
+  end
+  for _, g in pairs(out) do local d = d2(e.position, g[1]) if math.abs(e.position.x - g[1].x) < 19 and math.abs(e.position.y - g[1].y) < 19 then here = here + 1 end if d < bd then bd, best = d, g[1] end end
+  local moving = #e.autopilot_destinations > 0
+  if not best then if own and own.available_construction_robots >= own.all_construction_robots - 1 or waited > 60 and here == 0 then set('home') st.bad = nil go(hx, hy) end
+  elseif not moving then
+    if st.here ~= here then st.here, st.when = here, game.tick end
+    if here > 0 and (game.tick - (st.when or 0)) < 60 * 40 then -- it works here
+    elseif here > 0 then st.bad = bad bad[math.floor(best.x / 16) .. ',' .. math.floor(best.y / 16)] = true st.when = game.tick
+    elseif own and own.available_construction_robots < own.all_construction_robots * 0.6 and (game.tick - (st.when or 0)) < 60 * 25 then -- its robots come back
+    else local dx, dy = best.x - e.position.x, best.y - e.position.y local d = math.sqrt(dx * dx + dy * dy) local k = (d + 9) / d if d < 1 then k = 1 end go(e.position.x + dx * k, e.position.y + dy * k) st.when = game.tick end
+  end
+elseif st.mode == 'home' then
+  if #e.autopilot_destinations == 0 then if home then set('load') ask{['construction-robot'] = 20} else go(hx, hy) end end
+end
+rcon.print(st.mode .. ' at ' .. math.floor(e.position.x) .. ',' .. math.floor(e.position.y) .. ' far ghosts ' .. #ghosts .. ' out ' .. #out .. ' has ' .. tostring(st.has) .. ' of ' .. total)

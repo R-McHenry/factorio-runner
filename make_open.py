@@ -10,6 +10,7 @@ on keep repeat 20s when alert no-research do research automation electric-mining
 [ paste out/boot_frame.fkp @0,0 ghosts
   paste out/plant.fkp @0,0 ghosts
   paste out/hubs.fkp @0,0 ghosts
+  carry construction-robot 10 out @8,8 --name roboport
   paste out/a_kiln.fkp @0,0 ghosts
   paste out/a_gear.fkp @0,0 ghosts
   paste out/a_cable.fkp @0,0 ghosts
@@ -75,17 +76,10 @@ on keep repeat 20s when alert no-research do research automation electric-mining
   {SP} requests clear construction-robot=10 trash=yes
   request @-6,-4 requester-chest iron-ore=20 copper-ore=10 coal=10
   when have transport-belt >= 445 and have electric-mining-drill >= 4
-  {ask({'transport-belt': 460, 'electric-mining-drill': 4, 'medium-electric-pole': 46, 'construction-robot': 10})}
-  at +40s
-  l1: paste out/line_iron.fkp @0,0 ghosts
-  """ + "\n  ".join(walk([(XO + 3, CI[0]), (XO + 3, LINE_Y + 3), (418, LINE_Y + 3)])) + f"""
-  at +15s
+  paste out/line_iron.fkp @0,0 ghosts
   decon 400,-6,412,10
-  at +70s
-  {go((200, -40), (14, 4))}
-  {SP} requests clear construction-robot=10 trash=yes
-  save iron
+  on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
 ]
-end 26m
+end 24m
 """
 open("open.plan", "w").write(P)
