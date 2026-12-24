@@ -1,0 +1,21 @@
+fkp 3 mall4
+e mall41 requester-chest -22,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"steel-chest","quality":"normal"},{"comparator":"=","count":60,"index":5,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":40,"index":6,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e mall42 assembling-machine-2 -22,5 recipe=electric-furnace
+e mall43 inserter -22,7 S
+e mall44 inserter -24,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"electric-furnace","type":"item"}}'
+e mall45 assembling-machine-2 -19,8 recipe=steel-chest
+e mall46 inserter -21,8 W
+e mall47 inserter -19,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"steel-chest","type":"item"}}'
+e mall48 assembling-machine-2 -22,11 recipe=solar-panel
+e mall49 inserter -22,9
+e mall410 inserter -20,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"solar-panel","type":"item"}}'
+e mall411 assembling-machine-2 -25,8 recipe=passive-provider-chest
+e mall412 inserter -23,8 E
+e mall413 inserter -25,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+e mall414 passive-provider-chest -19,11
+e mall415 passive-provider-chest -25,5
+e mall416 medium-electric-pole -24,6
+e mall417 medium-electric-pole -20,10
+e mall316 medium-electric-pole -14,6
+w 0 copper mall417 mall416
+w 0 copper mall417 mall316

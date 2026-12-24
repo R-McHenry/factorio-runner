@@ -139,7 +139,7 @@ z.write()
 # -- 7b: with plates from lava the ore furnaces go; three of the last four make steel, and both packs come from one bench
 site.free(-26, -6, -7, 2); site.free(-6, -6, 2, 2)
 f = site.layer("fq3b")
-f.furnaces(-2, -2, {"N": ("iron-plate", "steel-plate", 400), "W": ("iron-plate", "steel-plate", 400)}, {"iron-plate": 60, "coal": 20}, ("steel-plate",))
+f.furnaces(-2, -2, {"N": ("iron-plate", "steel-plate", 400), "W": ("stone", "stone-brick", 600)}, {"iron-plate": 60, "stone": 60, "coal": 20}, ("steel-plate",))
 f.write()
 site.free(-6, 4, 2, 12); site.free(-36, 4, -28, 12)
 f = site.layer("qsci")
@@ -308,3 +308,35 @@ def mall3():
            {"iron-plate": 100, "copper-cable": 40, "steel-plate": 40, "pipe": 60, "iron-stick": 40, "transport-belt": 20}, asm=A, chest="storage-chest")
     f.write()
 mall3()
+
+# -- 17 (p6): the hand-fed benches of the start go: their chests carry chips, fuel and the silo. What poles they held up is wired again
+def mend(name, x0, y0, x1, y1):
+    """wires between every standing pole of a box and its neighbours, for when poles between them were taken"""
+    P = [p for p in site.poles if x0 <= p[1] <= x1 and y0 <= p[2] <= y1]; E = []
+    for i, a in enumerate(P):
+        near = sorted((math.dist(a[1:3], b[1:3]), b[0]) for b in P if b[0] != a[0] and math.dist(a[1:3], b[1:3]) <= 9)
+        E += [tuple(sorted((a[0], b))) for _, b in near[:3]]
+    seen, todo, adj = {P[0][0]}, [P[0][0]], {}
+    for a, b in E: adj.setdefault(a, []).append(b); adj.setdefault(b, []).append(a)
+    while todo:
+        for b in adj.get(todo.pop(), []):
+            if b not in seen: seen.add(b); todo.append(b)
+    open(os.path.join(OUT, name + ".fkp"), "w").write(f"fkp 3 {name}\n" + "".join(f"e {p[0]} {p[3]} {p[1]},{p[2]}\n" for p in P) + "".join(f"w 0 copper {a} {b}\n" for a, b in sorted(set(E))))
+    print(f"{name}: {len(P)} poles, {len(set(E))} wires", "" if len(seen) == len(P) else "NOT joined: " + str([p[1:3] for p in P if p[0] not in seen]))
+site.free(-38, 19, -22, 35); site.free(-6, 4, 2, 12); site.free(-36, 4, -28, 12); site.free(-6, -6, 2, 2)
+mend("mend", -40, -34, 24, 40)
+# -- 17b: bricks: an electric furnace that picks stone off the belt to the lava
+site.free(-26, 4, -18, 12)
+f = site.layer("mall4")
+f.quad(-22, 8, {"N": ("electric-furnace", 2), "E": ("steel-chest", 10), "S": ("solar-panel", 60), "W": ("passive-provider-chest", 10)},
+       {"steel-plate": 60, "advanced-circuit": 20, "stone-brick": 20, "steel-chest": 10, "electronic-circuit": 60, "copper-plate": 40}, asm="assembling-machine-2")
+f.write()
+f = site.layer("brick")
+f.add("inserter", -11, -51, "W"); f.add("electric-furnace", -9, -51); f.add("inserter", -9, -53, "S", **below("stone-brick", 1000)); f.add("passive-provider-chest", -9, -54); f.pole(-11, -53)
+f.write()
+# -- 18: the bench that makes the silo, the pad and the platform
+site.free(-26, 4, -18, 12)
+f = site.layer("qsilo")
+f.quad(-22, 8, {"N": ("rocket-silo", 1), "E": ("space-platform-foundation", 160), "S": ("space-platform-starter-pack", 1), "W": ("cargo-landing-pad", 1)},
+       {"steel-plate": 400, "processing-unit": 40, "electric-engine-unit": 50, "pipe": 100, "concrete": 200, "copper-cable": 200, "space-platform-foundation": 60}, asm="assembling-machine-2")
+f.write()

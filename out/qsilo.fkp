@@ -1,0 +1,21 @@
+fkp 3 qsilo
+e qsilo1 requester-chest -22,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":400,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":200,"index":5,"name":"concrete","quality":"normal"},{"comparator":"=","count":200,"index":6,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":60,"index":7,"name":"space-platform-foundation","quality":"normal"}],"index":1}]}'
+e qsilo2 assembling-machine-2 -22,5 recipe=rocket-silo
+e qsilo3 inserter -22,7 S
+e qsilo4 inserter -24,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"rocket-silo","type":"item"}}'
+e qsilo5 assembling-machine-2 -19,8 recipe=space-platform-foundation
+e qsilo6 inserter -21,8 W
+e qsilo7 inserter -19,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e qsilo8 assembling-machine-2 -22,11 recipe=space-platform-starter-pack
+e qsilo9 inserter -22,9
+e qsilo10 inserter -20,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
+e qsilo11 assembling-machine-2 -25,8 recipe=cargo-landing-pad
+e qsilo12 inserter -23,8 E
+e qsilo13 inserter -25,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
+e qsilo14 passive-provider-chest -19,11
+e qsilo15 passive-provider-chest -25,5
+e qsilo16 medium-electric-pole -24,6
+e qsilo17 medium-electric-pole -20,10
+e mall316 medium-electric-pole -14,6
+w 0 copper qsilo17 qsilo16
+w 0 copper qsilo17 mall316

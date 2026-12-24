@@ -1,0 +1,73 @@
+fkp 3 mend
+e kit10 medium-electric-pole -12,-21
+e kit11 medium-electric-pole -10,-18
+e kit12 medium-electric-pole -6,-18
+e kit13 medium-electric-pole -10,-14
+e kit14 medium-electric-pole -6,-14
+e kit15 medium-electric-pole 1,-19
+e kit16 medium-electric-pole 1,-15
+e s115 medium-electric-pole 8,-26
+e s116 medium-electric-pole 8,-20
+e s117 medium-electric-pole 8,-14
+e s118 medium-electric-pole 8,-9
+e s120 medium-electric-pole -10,-8
+e qa1 medium-electric-pole -9,14
+e labs13 medium-electric-pole -16,19
+e c12 medium-electric-pole -9,23
+e c13 medium-electric-pole -9,32
+e p32 medium-electric-pole 16,-21
+e p33 medium-electric-pole 24,-23
+e fnd196 medium-electric-pole -12,-29
+e fnd197 medium-electric-pole -16,-34
+e wet16 medium-electric-pole 6,31
+e wet17 medium-electric-pole 10,35
+e wet47 medium-electric-pole 4,28
+e mall316 medium-electric-pole -14,6
+e mall317 medium-electric-pole -10,10
+e mall333 medium-electric-pole -24,6
+e mall334 medium-electric-pole -20,10
+e mall350 medium-electric-pole -4,16
+e mall351 medium-electric-pole 0,20
+e mall367 medium-electric-pole -16,-4
+e mall368 medium-electric-pole -12,0
+w 0 copper c12 c13
+w 0 copper c12 labs13
+w 0 copper c12 mall350
+w 0 copper fnd196 fnd197
+w 0 copper fnd196 kit10
+w 0 copper kit10 kit11
+w 0 copper kit10 kit12
+w 0 copper kit10 kit13
+w 0 copper kit11 kit12
+w 0 copper kit11 kit13
+w 0 copper kit11 kit14
+w 0 copper kit12 kit13
+w 0 copper kit12 kit14
+w 0 copper kit12 kit15
+w 0 copper kit13 kit14
+w 0 copper kit13 s120
+w 0 copper kit14 kit16
+w 0 copper kit14 s120
+w 0 copper kit15 kit16
+w 0 copper kit15 s116
+w 0 copper kit16 s117
+w 0 copper labs13 qa1
+w 0 copper mall316 mall317
+w 0 copper mall316 mall334
+w 0 copper mall316 mall368
+w 0 copper mall317 mall350
+w 0 copper mall317 qa1
+w 0 copper mall333 mall334
+w 0 copper mall350 mall351
+w 0 copper mall350 qa1
+w 0 copper mall351 wet47
+w 0 copper mall367 mall368
+w 0 copper mall367 s120
+w 0 copper mall368 s120
+w 0 copper p32 p33
+w 0 copper p32 s116
+w 0 copper s115 s116
+w 0 copper s116 s117
+w 0 copper s117 s118
+w 0 copper wet16 wet17
+w 0 copper wet16 wet47
