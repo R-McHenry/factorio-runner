@@ -31,6 +31,13 @@ def trains(g, *plan):
     from trains import train
     for c, side, stops, group, *f in plan:
         k, a, b, sd = block(*c)[side]; L, xt = train(Seg(k, a, b), sd, stops, group, *f); print(group, L.paste(g, **xt))
+def line(it):
+    """there and back: L it, U it; two things 'a+b': front wagon a, rear wagon b, each loaded where it is made"""
+    from trains import FULL, EMPTY, loaded
+    p = it.split('+')
+    if len(p) == 1 or ('L '+it) in ONE: return [('L '+it, FULL), ('U '+it, EMPTY)]
+    return [('L '+p[0], loaded(p[0], MIX.get(p[0], 4000))), ('L '+p[1], loaded(p[1], MIX.get(p[1], 4000))), ('U '+it, EMPTY)]
+ONE = {'L automation-science-pack+logistic-science-pack'}; MIX = {}
 def drive(g): return g.lua("local n=0 for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do if t.manual_mode and #t.carriages==3 then t.manual_mode=false n=n+1 end end rcon.print('driving '..n)")
 def tstat(g):
     return g.lua("""local N={} for k,v in pairs(defines.train_state) do N[v]=k end for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do local l=t.front_stock local s=t.schedule local c={} for _,i in pairs(t.get_contents()) do c[#c+1]=i.name..'='..i.count end
@@ -44,4 +51,5 @@ if __name__ == '__main__':
     elif c == 'settle': settle(g, int(a[0]), float(a[1]))
     elif c == "tstat": drive(g); print(tstat(g))
     elif c == 'ghosted': print(ghosted(g))
-    elif c == 'coal': from trains import FULL, EMPTY; trains(g, ((2, 2), 'S', [('L coal', FULL), ('U coal', EMPTY)], 'coal'))
+    elif c == 'go':        # go GROUP i j SIDE ...: one more train of a line of LINES, set down at that platform
+        for k in range(0, len(a), 4): trains(g, ((int(a[k+1]), int(a[k+2])), a[k+3], line(a[k]), a[k]))

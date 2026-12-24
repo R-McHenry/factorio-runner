@@ -12,10 +12,12 @@ def field(ore):
     return FIELD[ore]
 def coalmine(i, j):
     b = mine(i, j, 'coal', field('coal'), ss=(69, 77), y0=33, y1=82); fuel(b, 87, field('coal'), 'N', 14, 48); return b
+def copper0(i, j):
+    b = mine(i, j, 'copper-ore', field('copper-ore'), ns=(36, 44), y0=11, y1=34); store(b, 'W', ['iron-plate', 'copper-plate']); return b
 PLAN = {      # (column, row): how the block is made
     (0, 0): ('steam', lambda i, j: steam(i, j)),
     (2, 0): ('iron mine', lambda i, j: mine(i, j, 'iron-ore', field('iron-ore'), ns=(31, 59), ss=(50, 68))),
-    (0, 1): ('copper mine', lambda i, j: mine(i, j, 'copper-ore', field('copper-ore'), ns=(36, 44), y0=11, y1=34)),
+    (0, 1): ('copper mine', copper0),
     (1, 1): ('iron smelter', lambda i, j: smelter(i, j, 'iron-ore', 'iron-plate', furnace='stone-furnace', tier=YELLOW, pairs=2)),
     (2, 1): ('copper smelter', lambda i, j: smelter(i, j, 'copper-ore', 'copper-plate', furnace='stone-furnace', tier=YELLOW, pairs=1)),
     (2, 2): ('coal mine', coalmine),
