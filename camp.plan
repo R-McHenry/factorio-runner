@@ -141,9 +141,11 @@ from landed
   carry electronic-circuit 60 in @147,45 --name steel-chest --slot 6 on vulcanus
   carry refined-concrete 40 in @147,45 --name steel-chest --slot 7 on vulcanus
   carry lubricant-barrel 2 in @135,45 --name steel-chest on vulcanus
-  when made foundry >= 2
-  at +1m
+  at +19m      # a condition reads the home surface only: the two foundries take 16 minutes
   carry foundry 2 out @141,45 --name storage-chest on vulcanus      # the spider's own robots set them
+  at +40s
+  game --file spider.lua go 165,58
+  when built c
   at +20m
   game --file lua/camp_state.lua
   save metal

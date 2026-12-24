@@ -5,3 +5,9 @@
 - `fk sim play` in the foreground holds the shell for the length of the play; `--background` with `fk sim status` is the way.
 - `fk alerts` said nothing while a mine ran dry and every lab starved: the only line was the reactor's "no fuel", which is normal while it is hot.
 - `python -m fk` works from the toolkit's root only.
+- A paste on another planet is refused whole when its bounding box holds a chunk nobody has generated, even where the drawing has nothing there; the play goes on without a word in its log.
+- Several items carried into one chest claim the same slots, and only some come. `--slot N` for each works.
+- A belt turned by a `ghosts force` paste across an older belt became a crossing: the old belt was put under it and went on flowing. Ordering the old cells out first works.
+- `have`, `made`, `finished` and `stands` read the home surface only; on another planet only `built LABEL` and times can be waited on.
+- The router does not join a long pipe run over broken ground (175 tiles round cliffs); undergrounds end to end, laid by a loop, did it.
+- A landing pad drawn at an odd tile is moved by the game to an even one, onto ground that was not checked.

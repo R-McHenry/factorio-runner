@@ -34,5 +34,5 @@ plan = (["# Stage 9 (written by make_growth.py): a wide tour for tungsten, the r
 plan += ["  at +10m"] + tour([(150, 48)], 5) + \
  [f"  carry tungsten-ore 50 in @153,45 --name steel-chest --slot {k} on vulcanus" for k in range(1, 13)] + [f"  carry carbon 50 in @153,45 --name steel-chest --slot {k} on vulcanus" for k in range(20, 26)] + \
  [f"  carry steel-plate 100 in @147,45 --name steel-chest --slot {k} on vulcanus" for k in (11, 12, 13)] + ["  carry electronic-circuit 180 in @147,45 --name steel-chest --slot 14 on vulcanus", "  carry refined-concrete 100 in @147,45 --name steel-chest --slot 15 on vulcanus", "  carry refined-concrete 20 in @147,45 --name steel-chest --slot 16 on vulcanus", "  carry lubricant-barrel 3 in @135,45 --name steel-chest on vulcanus"] + \
- ["  save town_laid", "  when made foundry >= 5", "  at +20m", "  game --file lua/camp_state.lua", "  save town_stands", "  stop", "]", "end 3000m", ""]
+ ["  save town_laid", "  at +60m", "  game --file lua/camp_state.lua", "  save town_stands", "  stop", "]", "end 3000m", ""]
 open(os.path.join(HERE, "town.plan"), "w").write("\n".join(plan))

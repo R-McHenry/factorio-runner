@@ -188,8 +188,7 @@ on empties repeat 1m when done loaded do game --file spider.lua empty x=150 y=21
   carry refined-concrete 20 in @147,45 --name steel-chest --slot 16 on vulcanus
   carry lubricant-barrel 3 in @135,45 --name steel-chest on vulcanus
   save town_laid
-  when made foundry >= 5
-  at +20m
+  at +60m
   game --file lua/camp_state.lua
   save town_stands
   stop
