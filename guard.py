@@ -1,7 +1,7 @@
 """guard: every few minutes a look over the line, as a player would at the map. A nest that has settled near it is struck with
 turret stands the spider sets up; then what was lost is laid again."""
 from mend import *
-import power
+import power, defence
 SITES = [(x, 23) for x in range(100, 310, 30)] + [(231, -10), (237, -40), (290, -48), (180, 50), (275, 50), (335, 40), (380, 47), (420, 47), (470, 40), (475, 0), (482, -45), (475, -90), (495, -130), (540, -143)]
 KIT = {"gun-turret": 48, "piercing-rounds-magazine": 700}
 class Guard:
@@ -34,9 +34,15 @@ class Guard:
         for x, y in used[1:]: r.decon(x - 8, y - 3, x + 8, y + 6, ["gun-turret"])
         for x, y in reversed(used[1:]): sp.walk((x, y + 6)); r.go(15 * SEC)
         sp.crew_in(); sp.walk((px, py)); ok = not s.around(*nest); r.say("struck" if ok else "the nest STANDS", nest); s.pause[nest] = r.tick + (0 if ok else 40 * MIN); return ok
+    posts = None
+    def home(s):
+        """The posts round home: what fell is laid again, and the robots build it."""
+        if s.posts is None: s.posts = Sheet2(); s.posts.merge(turrets([tuple(p) for p in s.r.js("local o={} for _,t in pairs(game.surfaces.nauvis.find_entities_filtered{force='player',area={{-80,-120},{185,125}}}) do if t.name=='gun-turret' or t.name=='entity-ghost' and t.ghost_name=='gun-turret' then o[#o+1]={t.position.x,t.position.y} end end return {o=o}")["o"] or []])); return
+        k = lost(s.r, s.posts)
+        if k: s.r.say("home posts lost", len(k), k[:3]); s.r.lay(patch(s.posts, k), "home posts")
     def look(s, force=False):
         if s.busy or not force and s.r.tick - s.last < s.every: return
-        s.busy = True; s.last = s.r.tick; p = power.state(s.r)
+        s.busy = True; s.last = s.r.tick; p = power.state(s.r); defence.fill(s.r); s.home()
         if p["low"] or p["heat"] < 510 and not s.coal: s.r.say("LIGHTS LOW", p)
         try:
             for _ in range(4):

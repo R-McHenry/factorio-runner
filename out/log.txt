@@ -6012,3 +6012,68 @@
 23:59:58  ok: eight boilers
 24:01:58  {'mw': 10.4, 'low': False, 'heat': 999, 'cells': 2} ['inserter 90,-12']
 24:01:58  saved s13p
+24:01:58  lay the second quad import 0 entities 18 ghosts 16 revived 0 bad 0
+24:01:58  the last cells are kept for a dark day
+24:01:58  the districts want {'locomotive': 5, 'cargo-wagon': 6, 'fluid-wagon': 4, 'gun-turret': 80, 'piercing-rounds-magazine': 1400, 'rail-chain-signal': 33, 'rail': 1163, 'rail-signal': 46, 'fast-inserter': 63, 'inserter': 36, 'steel-chest': 36, 'medium-electric-pole': 63, 'transport-belt': 433, 'train-stop': 10, 'arithmetic-combinator': 21, 'decider-combinator': 6, 'radar': 7, 'electric-mining-drill': 16, 'underground-belt': 4, 'big-electric-pole': 36, 'constant-combinator': 4, 'pump': 4, 'pipe': 197, 'storage-tank': 13, 'pipe-to-ground': 124, 'offshore-pump': 1, 'chemical-plant': 7, 'long-handed-inserter': 3, 'oil-refinery': 3, 'pumpjack': 7, 'passive-provider-chest': 24, 'roboport': 2}
+24:01:58  quad 0: 4 machines -> firearm-magazine, up to 559
+24:01:58  quad 1 is not there
+24:01:58  bench 0: pipe -> gun-turret, up to 82
+24:05:58  quad 0: 4 machines -> piercing-rounds-magazine, up to 1436
+24:05:58  quad 1: 4 machines -> firearm-magazine, up to 558
+24:05:58  bench 0: gun-turret -> pipe, up to 905
+24:13:58  quad 1: 4 machines -> rail, up to 1165
+24:17:58  quad 1: 4 machines -> firearm-magazine, up to 561
+24:17:58  bench 0: pipe -> gun-turret, up to 82
+24:20:38  quad 1: 4 machines -> storage-tank, up to 19
+24:24:38  quad 1: 4 machines -> transport-belt, up to 456
+24:25:58  quad 1: 4 machines -> gun-turret, up to 82
+24:25:58  bench 0: gun-turret -> storage-tank, up to 19
+24:29:58  bench 0: storage-tank -> pipe, up to 970
+24:32:38  bench 0: pipe -> storage-tank, up to 19
+24:33:58  quad 1: 4 machines -> pipe-to-ground, up to 126
+24:37:18  quad 1: 4 machines -> pipe, up to 355
+24:37:58  quad 1: 4 machines -> pumpjack, up to 9
+24:40:38  bench 0: storage-tank -> pipe, up to 355
+24:41:58  quad 1: 4 machines -> electric-mining-drill, up to 34
+24:42:38  bench 0: pipe -> storage-tank, up to 19
+24:43:18  quad 1: 4 machines -> medium-electric-pole, up to 76
+24:46:38  bench 0: storage-tank -> iron-stick, up to 325
+24:47:18  quad 1: 4 machines -> storage-tank, up to 19
+24:47:58  bench 0: iron-stick -> pumpjack, up to 9
+24:54:38  bench 0: pumpjack -> gun-turret, up to 82
+24:55:18  quad 1: 4 machines -> oil-refinery, up to 6
+24:57:18  bench 0: gun-turret -> pipe, up to 315
+25:00:38  bench 0: pipe -> medium-electric-pole, up to 69
+25:02:38  quad 1: 4 machines -> inserter, up to 75
+25:03:18  quad 1: 4 machines -> steel-chest, up to 49
+25:04:38  bench 0: medium-electric-pole -> transport-belt, up to 479
+25:06:38  bench 0: transport-belt -> fast-inserter, up to 65
+25:07:18  quad 1: 4 machines -> inserter, up to 58
+25:07:58  bench 0: fast-inserter -> steel-chest, up to 49
+25:08:38  quad 1: 4 machines -> medium-electric-pole, up to 69
+25:11:18  quad 0: 4 machines -> piercing-rounds-magazine, up to 1483
+25:11:58  bench 0: steel-chest -> iron-stick, up to 213
+25:12:38  quad 0: 4 machines -> electric-mining-drill, up to 35
+25:12:38  quad 1: 4 machines -> steel-chest, up to 50
+25:13:18  bench 0: iron-stick -> transport-belt, up to 556
+25:13:58  quad 0: 4 machines -> locomotive, up to 7
+25:16:38  quad 1: 4 machines -> engine-unit, up to 86
+25:17:18  bench 0: transport-belt -> iron-gear-wheel, up to 1712
+25:17:58  quad 0: 4 machines -> pipe, up to 1317
+25:20:38  quad 1: 4 machines -> firearm-magazine, up to 606
+25:49:58  quad 0 is not there
+26:19:58  strike at (470, 96) 5 foes from (458, 48)
+24:01:58  lay the second quad import 0 entities 18 ghosts 16 revived 0 bad 0
+24:01:58  the last cells are kept for a dark day
+24:01:58  flushed Cannot execute command. Error: value for required parameter 2 (fluid) is missing
+24:01:58  lay posts round home import 0 entities 90 ghosts 90 revived 0 bad 0
+24:01:58  quad 0: 4 machines -> gun-turret, up to 112
+24:01:58  quad 1 is not there
+24:01:58  bench 0: pipe -> gun-turret, up to 112
+24:05:58  quad 0: 4 machines -> firearm-magazine, up to 675
+24:05:58  bench 0: gun-turret -> firearm-magazine, up to 675
+24:09:58  quad 0: 4 machines -> piercing-rounds-magazine, up to 1028
+24:20:38  bench 0: firearm-magazine -> electric-mining-drill, up to 18
+24:21:18  bench 0: electric-mining-drill -> piercing-rounds-magazine, up to 854
+24:21:58  quad 0: 4 machines -> gun-turret, up to 46
+24:21:58  quad 1: 4 machines -> piercing-rounds-magazine, up to 854
