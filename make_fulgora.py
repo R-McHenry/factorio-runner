@@ -17,7 +17,8 @@ def works():
     F(6, -1, "N", 6, -2, {"supercapacitor": 4, "accumulator": 4}); O(9, -1, "S", 9, -2, "electromagnetic-science-pack", 2000)
     F(11, -1, "N", 11, -2, {"battery": 6, "electronic-circuit": 20, "holmium-plate": 10, "superconductor": 10}); O(14, -1, "S", 14, -2, "supercapacitor", 20)
     F(16, -1, "N", 16, -2, {"copper-plate": 10, "plastic-bar": 10, "holmium-plate": 10}); O(19, -1, "S", 19, -2, "superconductor", 40)
-    P((5, -6), (5, 2)); P((3, 4), (10, 4), (10, 1)); P((15, -6), (15, 2)); P((0, 2), (0, 6), (21, 6), (21, -10), (17, -10))
+    P((5, -6), (5, 2)); P((3, 4), (10, 4), (10, 1)); P((15, -6), (17, -6), (17, -1));          # light oil from above: the capacitor lets electrolyte out at its east side
+    P((0, 2), (0, 6), (21, 6), (21, -10), (17, -10))
     # holmium solution, plates of it, ice, light oil, refined concrete
     L.put(CP, X + 5, Y - 9, "N", recipe="holmium-solution"); F(8, -8, "E", 9, -8, {"holmium-ore": 20, "stone": 10})
     L.put(AM2, X + 1, Y - 5, "E", recipe="holmium-plate"); P((4, -4), (4, -4)); O(2, -6, "S", 2, -7, "holmium-plate", 160)
@@ -64,6 +65,12 @@ def sites(n, box, taken, least=2500):
 def wet():
     """cells no pole can stand on: oil, cliffs"""
     return {(-216 + i, int(l[:4])) for l in open("ground-fulgora.txt") for i, c in enumerate(l[5:].rstrip("\n")) if c in "~#C"}
+def steam(X, Y):
+    """ice to water, and the solid fuel the scrap gives burned under two boilers: power that does not wait for a storm"""
+    L = Lay("f_steam"); L.put(CP, X, Y, "N", recipe="ice-melting"); feed(L, X + 1, Y - 1, "N", X + 1, Y - 2, {"ice": 50}); L.pipe((X, Y + 3), (X, Y + 3)); L.pipe((X, Y + 7), (X, Y + 7))
+    for y in (Y + 4, Y + 8):
+        L.put("boiler", X, y, "E"); L.put("steam-engine", X + 2, y, "E"); L.put("steam-engine", X + 7, y, "E"); feed(L, X - 1, y + 1, "W", X - 2, y + 1, {"solid-fuel": 20})
+    return L
 def rods(all_, r=12):
     """rods set greedily till every piece is within r of one (they catch from 15), on dry ground free of everything"""
     G = {}
@@ -79,11 +86,12 @@ def rods(all_, r=12):
         if not L.at.keys() & {(b[0] + i, b[1] + j) for i in (0, 1) for j in (0, 1)}: L.put("lightning-rod", *b)
     return L
 if __name__ == "__main__":
-    W = works(); Yd = yard(); S = scrap("f_scrap", sites(10, (-158, -56, -134, -32), W.at.keys() | Yd.at.keys())); S2 = scrap("f_scrap2", sites(8, (-212, -76, -190, -56), Yd.at.keys())); M = makers(); A = [W, Yd, S, M, S2]
+    W = works(); Yd = yard(); S = scrap("f_scrap", sites(7, (-158, -56, -134, -32), W.at.keys() | Yd.at.keys())); S2 = scrap("f_scrap2", sites(10, (-212, -76, -190, -56), Yd.at.keys())); M = makers(); E = steam(-178, -50); A = [W, Yd, S, M, S2, E]
     for i, a in enumerate(A):
         for b in A[i + 1:]:
             if a.at.keys() & b.at.keys(): print("both", a.name, b.name, sorted(a.at.keys() & b.at.keys())[:5])
     all_ = set().union(*[a.at.keys() for a in A]); R = rods(all_); all_ |= R.at.keys(); print(sum(e[0] == "lightning-rod" for e in R.e.values()), "rods"); O = lambda *n: all_ | wet() | cells_of(*n)
     R.save(pole=MED, stand=[], off=O()); st = poles_of("f_rods"); Yd.save(pole=MED, stand=st, off=O("f_rods")); st = st + poles_of("f_yard")
     W.save(pole=MED, stand=st, off=O("f_rods", "f_yard")); S.save(pole=MED, stand=st + poles_of("f_works"), off=O("f_rods", "f_yard", "f_works")); S2.save(pole=MED, stand=st, off=O("f_rods", "f_yard", "f_works", "f_scrap")); M.save(pole=MED, stand=st, off=O("f_rods", "f_yard", "f_works", "f_scrap", "f_scrap2"))
+    E.save(pole=MED, stand=st + poles_of("f_makers"), off=O("f_rods", "f_yard", "f_works", "f_scrap", "f_scrap2", "f_makers"))
     show(W)

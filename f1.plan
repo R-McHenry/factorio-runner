@@ -6,6 +6,7 @@ on see repeat 5m when ghosts >= 0 do game --file lua/f_look.lua
   paste out/f_scrap.fkp @0,0 ghosts on fulgora
   paste out/f_scrap2.fkp @0,0 ghosts on fulgora
   paste out/f_makers.fkp @0,0 ghosts on fulgora
+  paste out/f_steam.fkp @0,0 ghosts on fulgora
   at +5s
   game --file lua/build.lua fulgora
   game --file lua/f_stock.lua

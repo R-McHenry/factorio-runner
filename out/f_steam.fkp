@@ -1,0 +1,95 @@
+fkp 3 f_steam
+inst m literal origin -206,-85 rot 0 box 0,0,67,45
+cover power
+w 0 copper +power/p0 m/e51
+w 0 copper m/e16 m/e17
+w 0 copper m/e17 m/e18
+w 0 copper m/e18 m/e19
+w 0 copper m/e19 m/e20
+w 0 copper m/e19 m/e45
+w 0 copper m/e21 m/e46
+w 0 copper m/e21 m/e48
+w 0 copper m/e21 m/e50
+w 0 copper m/e22 m/e40
+w 0 copper m/e22 m/e42
+w 0 copper m/e23 m/e49
+w 0 copper m/e23 m/e52
+w 0 copper m/e24 m/e42
+w 0 copper m/e24 m/e43
+w 0 copper m/e25 m/e27
+w 0 copper m/e25 m/e43
+w 0 copper m/e26 m/e29
+w 0 copper m/e26 m/e52
+w 0 copper m/e27 m/e28
+w 0 copper m/e27 m/e30
+w 0 copper m/e28 m/e29
+w 0 copper m/e29 m/e44
+w 0 copper m/e30 m/e31
+w 0 copper m/e31 m/e32
+w 0 copper m/e32 m/e33
+w 0 copper m/e32 m/e34
+w 0 copper m/e33 m/e35
+w 0 copper m/e34 m/e39
+w 0 copper m/e35 m/e36
+w 0 copper m/e36 m/e38
+w 0 copper m/e37 m/e38
+w 0 copper m/e40 m/e41
+w 0 copper m/e45 m/e46
+w 0 copper m/e47 m/e48
+w 0 copper m/e48 m/e51
+w 0 copper m/e49 m/e50
+w 0 copper m/e52 m/e53
+e +power/p0 medium-electric-pole -174,-43 power=0
+e m/e1 chemical-plant -177,-49 recipe=ice-melting
+e m/e2 fast-inserter -177,-51
+e m/e3 requester-chest -177,-52 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"ice","quality":"normal","comparator":"=","count":50}]}]}'
+e m/e4 pipe -178,-47
+e m/e5 pipe -178,-43
+e m/e6 boiler -178,-45 E
+e m/e7 steam-engine -174,-45 E
+e m/e8 steam-engine -169,-45 E
+e m/e9 fast-inserter -179,-45 W
+e m/e10 requester-chest -180,-45 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":20}]}]}'
+e m/e11 boiler -178,-41 E
+e m/e12 steam-engine -174,-41 E
+e m/e13 steam-engine -169,-41 E
+e m/e14 fast-inserter -179,-41 W
+e m/e15 requester-chest -180,-41 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":20}]}]}'
+e m/e16 medium-electric-pole -206,-76
+e m/e17 medium-electric-pole -198,-72
+e m/e18 medium-electric-pole -194,-70
+e m/e19 medium-electric-pole -194,-61
+e m/e20 medium-electric-pole -186,-63
+e m/e21 medium-electric-pole -184,-51
+e m/e22 medium-electric-pole -180,-85
+e m/e23 medium-electric-pole -179,-58
+e m/e24 medium-electric-pole -177,-78
+e m/e25 medium-electric-pole -177,-69
+e m/e26 medium-electric-pole -172,-53
+e m/e27 medium-electric-pole -168,-69
+e m/e28 medium-electric-pole -168,-63
+e m/e29 medium-electric-pole -168,-54
+e m/e30 medium-electric-pole -162,-74
+e m/e31 medium-electric-pole -156,-68
+e m/e32 medium-electric-pole -151,-74
+e m/e33 medium-electric-pole -147,-66
+e m/e34 medium-electric-pole -146,-79
+e m/e35 medium-electric-pole -146,-66
+e m/e36 medium-electric-pole -146,-57
+e m/e37 medium-electric-pole -146,-44
+e m/e38 medium-electric-pole -143,-52
+e m/e39 medium-electric-pole -139,-74
+e m/e40 medium-electric-pole -186,-80
+e m/e41 medium-electric-pole -186,-77
+e m/e42 medium-electric-pole -177,-80
+e m/e43 medium-electric-pole -177,-77
+e m/e44 medium-electric-pole -163,-53
+e m/e45 medium-electric-pole -190,-55
+e m/e46 medium-electric-pole -190,-51
+e m/e47 medium-electric-pole -188,-44
+e m/e48 medium-electric-pole -184,-44
+e m/e49 medium-electric-pole -183,-55
+e m/e50 medium-electric-pole -183,-51
+e m/e51 medium-electric-pole -180,-44
+e m/e52 medium-electric-pole -176,-55
+e m/e53 medium-electric-pole -176,-51

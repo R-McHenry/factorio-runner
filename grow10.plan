@@ -5,8 +5,8 @@ on arm repeat 1m when ghosts >= 0 do game --file lua/arm.lua 25
 on bench repeat 10s when ghosts >= 0 do game --file lua/bench.lua
 on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
 on sky repeat 6m when ghosts >= 0 do game --file lua/space.lua
-on keep repeat 20s when alert no-research do research stone-wall military-2 modules productivity-module railway military-science-pack production-science-pack utility-science-pack planet-discovery-fulgora physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 circuit-network worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 speed-module
-[ game --file lua/research.lua logistic-system stone-wall military-2 military-science-pack modules productivity-module space-platform-thruster
+on keep repeat 20s when alert no-research do research stone-wall military-2 modules productivity-module railway military-science-pack production-science-pack utility-science-pack planet-discovery-fulgora physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 circuit-network worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 speed-module electric-energy-distribution-2
+[ game --file lua/research.lua logistic-system stone-wall military-2 military-science-pack modules productivity-module electric-energy-distribution-2 space-platform-thruster
   recipe @17,46 assembling-machine-2 stone-furnace
   carry stone 100 in @14,45 --name iron-chest
   when have stone-furnace >= 24
