@@ -2,9 +2,9 @@
 from gen import *
 from ship import swift
 KEEP="quality-module logistic-system construction-robotics gun-turret efficiency-module military military-2 stone-wall military-science-pack productivity-module physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 space-platform-thruster logistics-2 railway planet-discovery-fulgora production-science-pack utility-science-pack physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 worker-robots-storage-1 landfill planet-discovery-gleba research-speed-3 research-speed-4 quality-module-2 physical-projectile-damage-5 weapon-shooting-speed-5 automation-3 planet-discovery-vulcanus logistics-3 worker-robots-speed-3 worker-robots-storage-2 mining-productivity-1 mining-productivity-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2"
-CAMP="construction-robot=50 cargo-landing-pad=1 roboport=1 accumulator=39 lightning-rod=11 medium-electric-pole=50 logistic-robot=30 storage-chest=8"
+CAMP="construction-robot=50 cargo-landing-pad=1 roboport=2 accumulator=39 lightning-rod=11 medium-electric-pole=50 logistic-robot=30 storage-chest=8"
 AB=",".join(w.replace("=",":") for w in CAMP.split())+",spidertron:1"
-LATER="roboport=1 construction-robot=20 medium-electric-pole=15 electric-mining-drill=14 transport-belt=75 fast-inserter=55 passive-provider-chest=26 requester-chest=15 assembling-machine-2=7 chemical-plant=3 pipe=200 offshore-pump=1 refined-concrete=200 electric-engine-unit=200"
+LATER="construction-robot=20 medium-electric-pole=15 electric-mining-drill=14 transport-belt=75 fast-inserter=55 passive-provider-chest=26 requester-chest=15 assembling-machine-2=7 chemical-plant=3 pipe=200 offshore-pump=1 refined-concrete=200 electric-engine-unit=200"
 if __name__=="__main__":
     s=swift("swift",rounds=1500)
     def add(a,b):
@@ -65,10 +65,18 @@ on land repeat 1m when done sail do game --file spider.lua deploy surface=fulgor
   game --file spider.lua empty x=-34 y=-110 radius=12 unit=scout
   at +1m
   c: paste out/fulgora_camp.fkp @0,0 ghosts force on fulgora
-  when built c
-  game --file lua/cargo.lua pad=fulgora list=1 {{LATER}}
-  at +3m
+  at +4m
+  game --file spider.lua go -54,-106 unit=scout
+  at +5m
+  game --file spider.lua go -36,-104 unit=scout
+  at +1m
   carry construction-robot 20 in @-26,-100 --name roboport on fulgora
+  at +1m
+  carry logistic-robot 25 in @-26,-100 --name roboport on fulgora
+  at +2m
+  game --file spider.lua requests construction-robot=30 unit=scout
+  game --file spider.lua trash unrequested=yes unit=scout
+  game --file lua/cargo.lua pad=fulgora list=1 {{LATER}}
   paste out/fulgora_scrap.fkp @0,0 ghosts force on fulgora
   when research recycling
   save s10
