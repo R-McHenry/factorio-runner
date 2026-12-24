@@ -51,10 +51,10 @@ W.autopole(g); W.connect(g); trim(g)
 W.variants['pole433'] = ['fkp 3 pole433', 'e bp433 big-electric-pole 433,-146']; W.flush()
 # ==== p34: production science from robots: rails, furnaces, modules, packs; each a machine between an asking and a giving chest
 g = 'prod'
-def cell(g, x, y, recipe, out, n, **r):
+def cell(g, x, y, recipe, out, n, hnd='fast-inserter', **r):
     """asking chest x,y; hand; machine at x+3; hand; giving chest x+6"""
-    ask_ = W.add(g, 'requester-chest', x, y, **reqs(**r)); hand(g, x + 1, y, 'W', 'fast-inserter', **ing(recipe)); W.add(g, A2, x + 3, y, recipe=recipe)
-    hand(g, x + 5, y, 'W', 'fast-inserter', **limit(out, n)); W.add(g, 'passive-provider-chest', x + 6, y)
+    ask_ = W.add(g, 'requester-chest', x, y, **reqs(**r)); hand(g, x + 1, y, 'W', hnd, **ing(recipe)); W.add(g, A2, x + 3, y, recipe=recipe)
+    hand(g, x + 5, y, 'W', hnd, **limit(out, n)); W.add(g, 'passive-provider-chest', x + 6, y)
 for i, (rc, out, n, r) in enumerate((('rail', 'rail', 1000, dict(stone=100, steel_plate=100, iron_stick=100)), ('iron-stick', 'iron-stick', 500, dict(iron_plate=100)), ('electric-furnace', 'electric-furnace', 20, dict(steel_plate=40, advanced_circuit=20, stone_brick=40)),
         ('productivity-module', 'productivity-module', 20, dict(advanced_circuit=40, electronic_circuit=40)), ('productivity-module', 'productivity-module', 20, dict(advanced_circuit=40, electronic_circuit=40)),
         ('production-science-pack', 'production-science-pack', 1000, dict(rail=200, electric_furnace=4, productivity_module=4)), ('production-science-pack', 'production-science-pack', 1000, dict(rail=200, electric_furnace=4, productivity_module=4)), ('production-science-pack', 'production-science-pack', 1000, dict(rail=200, electric_furnace=4, productivity_module=4)))):
@@ -76,8 +76,10 @@ for cx, m in ((118, 1), (150, -1)):
 W.autopole(g); W.connect(g); trim(g)
 job('job_asm2c', R4, 'S', 'assembling-machine-2', 40); W.flush()
 job('job_fastb', R4, 'W', 'fast-inserter', 80, mach=A2); job('job_logb', R4, 'E', 'logistic-robot', 200, mach=A2); W.flush()
+W.flush(); W.rm(13, 27, 35, 35); W.rm(-29, 31, -19, 57)      # the south circuit lines and the south copper smelters come down for their hands: their field is dug out
+g = 'westlink'; W.connect(g); trim(g)
 g = 'gears2'
-for y in (-60, -56): cell(g, 88, y, 'iron-gear-wheel', 'iron-gear-wheel', 2000, iron_plate=200)
+for y in (-60, -56): cell(g, 88, y, 'iron-gear-wheel', 'iron-gear-wheel', 2000, hnd='inserter', iron_plate=200)
 W.autopole(g); W.connect(g); trim(g)
 g = 'mil'      # military packs, for the damage studies: the ship's guns spend a third of the magazines after them
 cell(g, 106, -57, 'piercing-rounds-magazine', 'piercing-rounds-magazine', 400, firearm_magazine=100, steel_plate=50, copper_plate=50); cell(g, 114, -57, 'grenade', 'grenade', 100, coal=100, iron_plate=100)

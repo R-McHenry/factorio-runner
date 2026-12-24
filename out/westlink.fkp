@@ -1,0 +1,8 @@
+fkp 3 westlink
+w 0 copper st2_a/1926 westlink/5047
+w 0 copper st2_mine/2277 westlink/5047
+w 0 copper st2_mine/2278 westlink/5047
+e st2_a/1926 medium-electric-pole -45,77
+e st2_mine/2277 medium-electric-pole -31,74
+e st2_mine/2278 medium-electric-pole -31,80
+e westlink/5047 medium-electric-pole -39,77

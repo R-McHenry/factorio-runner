@@ -1,16 +1,16 @@
 fkp 3 gears2
-w 0 copper cu4/4745 gears2/5057
-w 0 copper gears2/5057 iron2/3978
+w 0 copper cu4/4745 gears2/5058
+w 0 copper gears2/5058 iron2/3978
 e iron2/3978 medium-electric-pole 97,-51
 e cu4/4745 medium-electric-pole 96,-65
-e gears2/5047 requester-chest 88,-60 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e gears2/5048 fast-inserter 89,-60 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e gears2/5049 assembling-machine-2 91,-60 recipe=iron-gear-wheel
-e gears2/5050 fast-inserter 93,-60 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
-e gears2/5051 passive-provider-chest 94,-60
-e gears2/5052 requester-chest 88,-56 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e gears2/5053 fast-inserter 89,-56 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e gears2/5054 assembling-machine-2 91,-56 recipe=iron-gear-wheel
-e gears2/5055 fast-inserter 93,-56 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
-e gears2/5056 passive-provider-chest 94,-56
-e gears2/5057 medium-electric-pole 92,-58
+e gears2/5048 requester-chest 88,-60 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e gears2/5049 inserter 89,-60 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e gears2/5050 assembling-machine-2 91,-60 recipe=iron-gear-wheel
+e gears2/5051 inserter 93,-60 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e gears2/5052 passive-provider-chest 94,-60
+e gears2/5053 requester-chest 88,-56 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e gears2/5054 inserter 89,-56 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e gears2/5055 assembling-machine-2 91,-56 recipe=iron-gear-wheel
+e gears2/5056 inserter 93,-56 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e gears2/5057 passive-provider-chest 94,-56
+e gears2/5058 medium-electric-pole 92,-58

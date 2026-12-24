@@ -1,0 +1,37 @@
+# (goes on from p34 stopped and saved as s34a) the fourth trip: carbon down, the first metallurgic packs and the spider up
+from s34a
+on keepc repeat 30s when alert no-research do research automation-3 effect-transmission worker-robots-storage-2 military-science-pack physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 inserter-capacity-bonus-4 research-speed-5 mining-productivity-3
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 900 do carry iron-ore 50 in @48,-40 --name steel-chest
+on mods repeat 10m when have efficiency-module >= 6 do game --file lua/mods.lua item=efficiency-module of=electric-furnace,electric-mining-drill
+( [ game --file lua/shippierce.lua step=3
+    game --file lua/ask.lua hub=ship from=vulcanus least=100 metallurgic-science-pack=1000
+    game --file platform.lua go name=ship to=vulcanus
+    game --file spider.lua go -88,-260 unit=vspider
+    at +2m
+    game --file spider.lua requests clear trash=yes unit=vspider
+    at +6m
+    game --file lua/shipwatch.lua x=1
+    game --file spider.lua drop platform=ship x=-92 y=-227 spiders=0 carbon=500
+    at +40s
+    game --file spider.lua drop platform=ship x=-96 y=-229 spiders=0 carbon=500
+    at +40s
+    paste out/v_solar2.fkp @0,0 ghosts on vulcanus
+    game --file lua/vst.lua surface=vulcanus
+    game --file lua/shipwatch.lua x=1
+    at +30s
+    game --file lua/ask.lua hub=ship
+    at +1m
+    game --file lua/vst.lua surface=vulcanus
+    at +3m
+    game --file lua/vst.lua surface=vulcanus
+    game --file spider.lua board x=-88 y=-252 unit=vspider
+    at +1m
+    game --file spider.lua board x=-88 y=-252 unit=vspider
+    at +1m
+    game --file spider.lua launch x=-88 y=-252 platform=ship surface=vulcanus
+    at +1m
+    game --file lua/hub.lua surface=platform-2
+    save s35v
+  ]
+)
+end +700m
