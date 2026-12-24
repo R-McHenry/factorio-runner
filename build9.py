@@ -88,9 +88,28 @@ g = 'solid'
 for c in [c for c, v in W.reserve.items() if v == 'chem' or v == 'pipes']: W.reserve.pop(c)
 for x in (18, 22, 33, 37):
     W.add(g, 'chemical-plant', x, -24, 'N', recipe='solid-fuel-from-light-oil')
-    for s_ in (-1, 1): dive(g, x + s_, -31, -26)
+    for s_ in (-1, 1):
+        if x + s_ != 34: dive(g, x + s_, -31, -26)      # in column 34 the cracker's gas dives already: a pair there joined light oil to the gas
     hand(g, x, -22, 'N', **limit('solid-fuel', 2000)); W.add(g, 'passive-provider-chest', x, -21)
 W.add(g, 'requester-chest', 18, 55, **reqs(solid_fuel=200)); hand(g, 19, 55, 'W', 'fast-inserter')
 W.add(g, 'requester-chest', 18, 56, **reqs(rocket_fuel=40)); hand(g, 19, 56, 'W')
 W.autopole(g); W.connect(g); W.flush()
 p = os.path.join(HERE, 'out', 'solid.fkp'); L = [l for l in open(p) if 'oil2/' not in l]; open(p, 'w').writelines(L)
+# ==== p29: the steam plant doubled along the same belt
+W.flush()
+g = 'steam2'; B = 20
+W.rm(14, 76, 14, 76)
+W.belt(g, [(B, 76), (B, 93)])
+for k in range(6, 12):
+    y = 59 + 3 * k
+    hand(g, B + 1, y, 'W'); W.add(g, 'boiler', B + 2, y, 'E'); W.add(g, 'steam-engine', B + 6, y, 'E'); W.add(g, 'steam-engine', B + 11, y, 'E')
+    hand(g, B - 1, y, 'E'); W.add(g, 'boiler', B - 2, y, 'W'); W.add(g, 'steam-engine', B - 6, y, 'W'); W.add(g, 'steam-engine', B - 11, y, 'W')
+W.autopole(g); W.connect(g); W.flush()
+p = os.path.join(HERE, 'out', 'steam2.fkp'); L = [l for l in open(p) if 'oil2/' not in l]; open(p, 'w').writelines(L)
+job('job_boilb', R4, 'E', 'boiler', 12); job('job_sengb', R4, 'S', 'steam-engine', 24)
+g = 'pu2'
+for x in (27, 34):
+    W.add(g, A2, x, -43, 'N', recipe='processing-unit'); W.add(g, 'requester-chest', x - 3, -43, **reqs(electronic_circuit=120, advanced_circuit=20)); hand(g, x - 2, -43, 'W', 'fast-inserter')
+    hand(g, x + 2, -43, 'W', **limit('processing-unit', 1000)); W.add(g, 'passive-provider-chest', x + 3, -43)
+W.autopole(g); W.flush()
+p = os.path.join(HERE, 'out', 'pu2.fkp'); L = [l for l in open(p) if 'oil2/' not in l]; open(p, 'w').writelines(L)

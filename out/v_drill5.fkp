@@ -1,13 +1,13 @@
 fkp 3 v_drill5
-w 0 copper v_base/1 v_base/126
-w 0 copper v_base/1 v_pack/132
 w 0 copper v_base/1 v_melt/128
+w 0 copper v_base/1 v_base/126
 w 0 copper v_base/1 v_base/125
+w 0 copper v_base/1 v_pack/132
+w 0 copper v_base/125 v_melt/128
 w 0 copper v_base/125 v_base/126
 w 0 copper v_base/125 v_pack/132
-w 0 copper v_base/125 v_melt/128
-w 0 copper v_base/126 v_base/127
 w 0 copper v_base/126 v_drillmaker/134
+w 0 copper v_base/126 v_base/127
 w 0 copper v_base/127 v_drillmaker/134
 w 0 copper v_base/127 v_drill1/139
 w 0 copper v_melt/128 v_melt/129
@@ -22,8 +22,8 @@ w 0 copper v_foundrymaker/137 v_foundrymaker/138
 w 0 copper v_drill1/139 v_drillmaker/134
 w 0 copper v_drill1/139 v_drill3/141
 w 0 copper v_drill1/139 v_drill2/140
-w 0 copper v_drill2/140 v_drill3/141
 w 0 copper v_drill2/140 v_drillmaker/134
+w 0 copper v_drill2/140 v_drill3/141
 w 0 copper v_drill3/141 v_drill5/142
 e v_base/1 medium-electric-pole -80,-240
 e v_base/125 medium-electric-pole -80,-241

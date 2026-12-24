@@ -1,0 +1,26 @@
+# (goes on from p28 stopped and saved as s28a) twice the processing units, the steam plant doubled, shop jobs in turn
+from s28a
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
+on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48,-40 --name steel-chest
+on keepc repeat 30s when alert no-research do research laser railway production-science-pack nuclear-power uranium-mining electric-energy-accumulators advanced-material-processing-2 stack-inserter
+( [ paste out/pu2.fkp @0,0 ghosts
+    decon 14,76,14,76
+    paste out/steam2.fkp @0,0 ghosts
+    request @33,-4 requester-chest iron-plate=100 iron-gear-wheel=100 electronic-circuit=100 steel-plate=100 pipe=100 iron-stick=60 copper-cable=60 copper-plate=40 advanced-circuit=60 stone-brick=20 assembling-machine-1=4 flying-robot-frame=6 steel-chest=4 inserter=10 battery=10 electric-engine-unit=10 low-density-structure=10 engine-unit=4 stone-furnace=12
+  ]
+  [ swap R4 S job_asm2b
+    when have assembling-machine-2 >= 6
+    swap R4 S job_sengb
+    when made steam-engine >= 39
+    swap R4 S job_ptgb
+  ]
+  [ swap R4 W job_askb
+    when have requester-chest >= 8
+    swap R4 W job_solarc
+  ]
+  [ swap R4 E job_boilb
+    when have boiler >= 12
+    swap R4 E job_giveb
+  ]
+)
+end +700m

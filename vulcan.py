@@ -71,3 +71,28 @@ for k in V.groups:
     if k != 'kit': V.write(k); print(k, dict(Counter(V.ents[e]['name'] for e in V.groups[k])), V.unpowered(k) or '')
 print('nets', [len(v) for v in V.nets().values()])
 if len(sys.argv) > 1: V.draw(*map(int, sys.argv[1].split(',')))
+# ---- the acid line: pumpjacks on three geysers in the south-east, undergrounds to the carbide makers
+if os.environ.get('ACID'):
+    g = 'v_acid'; V.poles_first = False
+    for x, y in ((88, -38), (93, -44), (96, -49)): V.add(g, 'pumpjack', x, y, 'N')
+    V.path(g, (97, -51), 'N', (94, -46), 'W', kind='pipe', pad=15); V.path(g, (94, -47) if V.at(94, -47) is None else (93, -46), 'W', (89, -40), 'S', kind='pipe', pad=15)
+    V.path(g, (88, -40), 'W', (-83, -234), 'W', kind='pipe', pad=50, ugcost=2)
+    def bury(V, g):
+        """straight runs of plain pipe become pairs of pipe-to-ground"""
+        cells = {(V.ents[e]['x'], V.ents[e]['y']) for e in V.groups[g] if V.ents[e]['name'] == 'pipe'}; ends = {(V.ents[e]['x'], V.ents[e]['y']) for e in V.groups[g] if V.ents[e]['name'] == 'pipe-to-ground'}
+        near = lambda c: [d for d, (dx, dy) in D.items() if (c[0] + dx, c[1] + dy) in cells | ends or V.at(c[0] + dx, c[1] + dy) is not None]
+        for dx, dy, a, b in ((1, 0, 'W', 'E'), (0, 1, 'N', 'S')):
+            flat = {c for c in cells if set(near(c)) == {a, b}}
+            for c in sorted(flat):
+                if c not in flat or (c[0] - dx, c[1] - dy) in flat: continue
+                run = [c]
+                while (run[-1][0] + dx, run[-1][1] + dy) in flat: run.append((run[-1][0] + dx, run[-1][1] + dy))
+                while len(run) >= 4:
+                    k = run[:11]; run = run[11:]
+                    V.rm(k[0][0], k[0][1], k[-1][0], k[-1][1]); V.add(g, 'pipe-to-ground', *k[0], a); V.add(g, 'pipe-to-ground', *k[-1], b)
+                    for q in k: cells.discard(q); flat.discard(q)
+                    ends |= {k[0], k[-1]}
+    bury(V, g)
+    for x, y in ((100, -44), (100, -41), (96, -41)): V.add(g, 'solar-panel', x, y)
+    for q in ((91, -41), (98, -43), (98, -47)): V.add(g, 'medium-electric-pole', *q)
+    V.write(g); c = Counter(V.ents[e]['name'] for e in V.groups[g]); print(g, dict(c)); print([(V.ents[e]['x'], V.ents[e]['y']) for e in V.groups[g] if V.ents[e]['name'] == 'pipe'][::6])

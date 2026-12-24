@@ -1,0 +1,210 @@
+fkp 3 v_acid
+w 0 copper v_base/1 v_melt/128
+w 0 copper v_base/1 v_base/126
+w 0 copper v_base/1 v_base/125
+w 0 copper v_base/1 v_pack/132
+w 0 copper v_base/125 v_melt/128
+w 0 copper v_base/125 v_base/126
+w 0 copper v_base/125 v_pack/132
+w 0 copper v_base/126 v_drillmaker/134
+w 0 copper v_base/126 v_base/127
+w 0 copper v_base/127 v_drillmaker/134
+w 0 copper v_base/127 v_drill1/139
+w 0 copper v_melt/128 v_melt/129
+w 0 copper v_melt/128 v_pack/133
+w 0 copper v_melt/128 v_solar/191
+w 0 copper v_melt/129 v_melt/130
+w 0 copper v_melt/129 v_solar/191
+w 0 copper v_melt/129 v_pack/133
+w 0 copper v_melt/130 v_solar/186
+w 0 copper v_melt/130 v_melt/131
+w 0 copper v_melt/131 v_solar/186
+w 0 copper v_carbide/135 v_carbide/136
+w 0 copper v_carbide/135 v_pack/132
+w 0 copper v_carbide/136 v_foundrymaker/137
+w 0 copper v_foundrymaker/137 v_foundrymaker/138
+w 0 copper v_drill1/139 v_drillmaker/134
+w 0 copper v_drill1/139 v_drill3/141
+w 0 copper v_drill1/139 v_drill2/140
+w 0 copper v_drill2/140 v_drillmaker/134
+w 0 copper v_drill2/140 v_drill3/141
+w 0 copper v_drill3/141 v_drill5/142
+w 0 copper v_solar/186 v_solar/187
+w 0 copper v_solar/187 v_solar/188
+w 0 copper v_solar/188 v_solar/192
+w 0 copper v_solar/188 v_solar/189
+w 0 copper v_solar/189 v_solar/193
+w 0 copper v_solar/189 v_solar/190
+w 0 copper v_solar/189 v_solar/194
+w 0 copper v_solar/190 v_solar/196
+w 0 copper v_solar/190 v_solar/195
+w 0 copper v_solar/192 v_solar/193
+w 0 copper v_solar/193 v_solar/195
+w 0 copper v_solar/194 v_solar/196
+w 0 copper v_acid/648 v_acid/649
+w 0 copper v_acid/649 v_acid/650
+e v_base/1 medium-electric-pole -80,-240
+e v_base/125 medium-electric-pole -80,-241
+e v_base/126 medium-electric-pole -72,-242
+e v_base/127 medium-electric-pole -65,-242
+e v_melt/128 medium-electric-pole -76,-233
+e v_melt/129 medium-electric-pole -75,-231
+e v_melt/130 medium-electric-pole -67,-228
+e v_melt/131 medium-electric-pole -66,-227
+e v_pack/132 medium-electric-pole -80,-239
+e v_pack/133 medium-electric-pole -75,-234
+e v_drillmaker/134 medium-electric-pole -65,-239
+e v_carbide/135 medium-electric-pole -86,-233
+e v_carbide/136 medium-electric-pole -89,-235
+e v_foundrymaker/137 medium-electric-pole -96,-235
+e v_foundrymaker/138 medium-electric-pole -99,-235
+e v_drill1/139 medium-electric-pole -63,-239
+e v_drill2/140 medium-electric-pole -63,-238
+e v_drill3/141 medium-electric-pole -55,-238
+e v_drill5/142 medium-electric-pole -55,-232
+e v_solar/186 medium-electric-pole -69,-225
+e v_solar/187 medium-electric-pole -69,-216
+e v_solar/188 medium-electric-pole -78,-216
+e v_solar/189 medium-electric-pole -87,-216
+e v_solar/190 medium-electric-pole -96,-216
+e v_solar/191 medium-electric-pole -78,-225
+e v_solar/192 medium-electric-pole -78,-209
+e v_solar/193 medium-electric-pole -87,-209
+e v_solar/194 medium-electric-pole -87,-223
+e v_solar/195 medium-electric-pole -96,-209
+e v_solar/196 medium-electric-pole -96,-223
+e v_acid/197 pumpjack 88,-38
+e v_acid/198 pumpjack 93,-44
+e v_acid/199 pumpjack 96,-49
+e v_acid/200 pipe 97,-51
+e v_acid/201 pipe 98,-51
+e v_acid/202 pipe 99,-51
+e v_acid/207 pipe 99,-46
+e v_acid/212 pipe 94,-46
+e v_acid/213 pipe 94,-47
+e v_acid/218 pipe 89,-47
+e v_acid/225 pipe 89,-40
+e v_acid/226 pipe-to-ground 88,-40 E
+e v_acid/227 pipe-to-ground 78,-40 W
+e v_acid/228 pipe 77,-40
+e v_acid/229 pipe 76,-40
+e v_acid/263 pipe 42,-40
+e v_acid/281 pipe 42,-58
+e v_acid/341 pipe -18,-58
+e v_acid/440 pipe -18,-157
+e v_acid/441 pipe -19,-157
+e v_acid/442 pipe -20,-157
+e v_acid/443 pipe -21,-157
+e v_acid/444 pipe -22,-157
+e v_acid/482 pipe -22,-195
+e v_acid/483 pipe -23,-195
+e v_acid/484 pipe -24,-195
+e v_acid/507 pipe -47,-195
+e v_acid/537 pipe -47,-225
+e v_acid/538 pipe -47,-226
+e v_acid/539 pipe -47,-227
+e v_acid/540 pipe -47,-228
+e v_acid/541 pipe -47,-229
+e v_acid/542 pipe -47,-230
+e v_acid/543 pipe -47,-231
+e v_acid/544 pipe -47,-232
+e v_acid/545 pipe -47,-233
+e v_acid/546 pipe -47,-234
+e v_acid/547 pipe -47,-235
+e v_acid/548 pipe -47,-236
+e v_acid/549 pipe -48,-236
+e v_acid/550 pipe -49,-236
+e v_acid/551 pipe -50,-236
+e v_acid/552 pipe -51,-236
+e v_acid/553 pipe -52,-236
+e v_acid/554 pipe -53,-236
+e v_acid/555 pipe -54,-236
+e v_acid/556 pipe -54,-237
+e v_acid/557 pipe -54,-238
+e v_acid/558 pipe -54,-239
+e v_acid/559 pipe -54,-240
+e v_acid/560 pipe-to-ground -55,-240 E
+e v_acid/561 pipe-to-ground -65,-240 W
+e v_acid/568 pipe-to-ground -72,-240 E
+e v_acid/569 pipe-to-ground -82,-240 W
+e v_acid/570 pipe -83,-240
+e v_acid/571 pipe -83,-239
+e v_acid/572 pipe -83,-238
+e v_acid/573 pipe -83,-237
+e v_acid/574 pipe -83,-236
+e v_acid/575 pipe -83,-235
+e v_acid/576 pipe -83,-234
+e v_acid/577 pipe-to-ground -71,-240 W
+e v_acid/578 pipe-to-ground -66,-240 E
+e v_acid/579 pipe-to-ground -46,-195 W
+e v_acid/580 pipe-to-ground -36,-195 E
+e v_acid/581 pipe-to-ground -35,-195 W
+e v_acid/582 pipe-to-ground -25,-195 E
+e v_acid/583 pipe-to-ground -17,-58 W
+e v_acid/584 pipe-to-ground -7,-58 E
+e v_acid/585 pipe-to-ground -6,-58 W
+e v_acid/586 pipe-to-ground 4,-58 E
+e v_acid/587 pipe-to-ground 5,-58 W
+e v_acid/588 pipe-to-ground 15,-58 E
+e v_acid/589 pipe-to-ground 16,-58 W
+e v_acid/590 pipe-to-ground 26,-58 E
+e v_acid/591 pipe-to-ground 27,-58 W
+e v_acid/592 pipe-to-ground 37,-58 E
+e v_acid/593 pipe-to-ground 38,-58 W
+e v_acid/594 pipe-to-ground 41,-58 E
+e v_acid/595 pipe-to-ground 43,-40 W
+e v_acid/596 pipe-to-ground 53,-40 E
+e v_acid/597 pipe-to-ground 54,-40 W
+e v_acid/598 pipe-to-ground 64,-40 E
+e v_acid/599 pipe-to-ground 65,-40 W
+e v_acid/600 pipe-to-ground 75,-40 E
+e v_acid/601 pipe-to-ground 90,-47 W
+e v_acid/602 pipe-to-ground 93,-47 E
+e v_acid/603 pipe-to-ground 95,-46 W
+e v_acid/604 pipe-to-ground 98,-46 E
+e v_acid/605 pipe-to-ground -47,-224
+e v_acid/606 pipe-to-ground -47,-214 S
+e v_acid/607 pipe-to-ground -47,-213
+e v_acid/608 pipe-to-ground -47,-203 S
+e v_acid/609 pipe-to-ground -47,-202
+e v_acid/610 pipe-to-ground -47,-196 S
+e v_acid/611 pipe-to-ground -22,-194
+e v_acid/612 pipe-to-ground -22,-184 S
+e v_acid/613 pipe-to-ground -22,-183
+e v_acid/614 pipe-to-ground -22,-173 S
+e v_acid/615 pipe-to-ground -22,-172
+e v_acid/616 pipe-to-ground -22,-162 S
+e v_acid/617 pipe-to-ground -22,-161
+e v_acid/618 pipe-to-ground -22,-158 S
+e v_acid/619 pipe-to-ground -18,-156
+e v_acid/620 pipe-to-ground -18,-146 S
+e v_acid/621 pipe-to-ground -18,-145
+e v_acid/622 pipe-to-ground -18,-135 S
+e v_acid/623 pipe-to-ground -18,-134
+e v_acid/624 pipe-to-ground -18,-124 S
+e v_acid/625 pipe-to-ground -18,-123
+e v_acid/626 pipe-to-ground -18,-113 S
+e v_acid/627 pipe-to-ground -18,-112
+e v_acid/628 pipe-to-ground -18,-102 S
+e v_acid/629 pipe-to-ground -18,-101
+e v_acid/630 pipe-to-ground -18,-91 S
+e v_acid/631 pipe-to-ground -18,-90
+e v_acid/632 pipe-to-ground -18,-80 S
+e v_acid/633 pipe-to-ground -18,-79
+e v_acid/634 pipe-to-ground -18,-69 S
+e v_acid/635 pipe-to-ground -18,-68
+e v_acid/636 pipe-to-ground -18,-59 S
+e v_acid/637 pipe-to-ground 42,-57
+e v_acid/638 pipe-to-ground 42,-47 S
+e v_acid/639 pipe-to-ground 42,-46
+e v_acid/640 pipe-to-ground 42,-41 S
+e v_acid/641 pipe-to-ground 89,-46
+e v_acid/642 pipe-to-ground 89,-41 S
+e v_acid/643 pipe-to-ground 99,-50
+e v_acid/644 pipe-to-ground 99,-47 S
+e v_acid/645 solar-panel 100,-44
+e v_acid/646 solar-panel 100,-41
+e v_acid/647 solar-panel 96,-41
+e v_acid/648 medium-electric-pole 91,-41
+e v_acid/649 medium-electric-pole 98,-43
+e v_acid/650 medium-electric-pole 98,-47
