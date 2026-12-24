@@ -1,0 +1,37 @@
+# Growth, part eleven: home's ring closed, the yards lit, robots, the freighter's parts.
+from mid3          # grow10 as it stood at 15h18 (its yards built and dark, biters in the second copper smelter)
+on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
+on arm repeat 1m when ghosts >= 0 do game --file lua/arm.lua 25
+on bench repeat 10s when ghosts >= 0 do game --file lua/bench.lua
+on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
+on sky repeat 6m when ghosts >= 0 do game --file lua/space.lua
+on keep repeat 20s when alert no-research do research speed-module planet-discovery-vulcanus military-3 physical-projectile-damage-4 weapon-shooting-speed-4 automation-3 worker-robots-speed-3 electric-energy-distribution-2 circuit-network mining-productivity-3 research-speed-1 research-speed-2
+[ paste out/yardjoin.fkp @0,0 ghosts
+  paste out/guard4.fkp @0,0 ghosts
+  game --file lua/research.lua planet-discovery-fulgora physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 planet-discovery-vulcanus
+]
+[ recipe @17,46 assembling-machine-2 passive-provider-chest
+  carry steel-chest 8 in @14,45 --name iron-chest
+  carry electronic-circuit 24 in @14,46 --name iron-chest
+  carry advanced-circuit 8 in @14,47 --name iron-chest
+  at +5m
+  recipe @17,46 assembling-machine-2 roboport
+  carry steel-plate 180 in @14,45 --name iron-chest
+  carry iron-gear-wheel 180 in @14,46 --name iron-chest
+  carry advanced-circuit 180 in @14,47 --name iron-chest
+]
+[ when have copper-cable >= 40
+  carry copper-cable 40 in @14,52 --name iron-chest
+  when made substation >= 1
+  recipe @17,53 assembling-machine-2 thruster
+  when have electric-engine-unit >= 30
+  carry electric-engine-unit 30 in @20,53 --name iron-chest
+  carry steel-plate 60 in @14,54 --name iron-chest
+  carry processing-unit 60 in @14,53 --name iron-chest
+]
+[ when made logistic-robot >= 60
+  save lit
+  when made utility-science-pack >= 3 and made production-science-pack >= 3 and made military-science-pack >= 100
+  save yard2
+]
+end +400m
