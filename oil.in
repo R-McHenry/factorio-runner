@@ -42,6 +42,8 @@ from rg
 [ # medium poles as soon as they are known
   when research electric-energy-distribution-1
   recipe @35,11 assembling-machine-1 medium-electric-pole
+  when made medium-electric-pole >= 60
+  recipe @35,11 assembling-machine-1 small-electric-pole
 ]
 [ # red and green faster: the second assembler
   when research automation-2 and made assembling-machine-2 >= 8
@@ -64,6 +66,8 @@ from rg
   r: paste out/refine.fkp @0,0 ghosts
   when made oil-refinery >= 2
   recipe @58,-1 assembling-machine-1 chemical-plant
+  when made chemical-plant >= 9
+  recipe @58,-1 assembling-machine-1 roboport      # a recipe it has no red circuits for: the bench rests
 ]
 [ # circuits, engines, blue packs
   when built p4 and built st
@@ -157,4 +161,4 @@ from rg
   when made space-platform-starter-pack >= 1
   warn "the pack is made"
 ]
-end 1h20m
+end 2h30m
