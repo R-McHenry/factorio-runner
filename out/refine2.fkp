@@ -1,0 +1,46 @@
+fkp 3 refine2
+inst m literal origin -9,68 rot 0 box 0,0,17,15
+cover power
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 m/e39
+e +power/p0 medium-electric-pole -2,77 power=0
+e +power/p1 medium-electric-pole 3,72 power=0
+e m/e1 oil-refinery -7,77 recipe=advanced-oil-processing
+e m/e2 pipe-to-ground -7,81 E
+e m/e3 pipe -6,80
+e m/e4 pipe -6,81
+e m/e5 pipe-to-ground -8,80
+e m/e6 pipe-to-ground -8,82 S
+e m/e7 pipe-to-ground -9,83 E
+e m/e8 pipe -8,83
+e m/e9 pipe-to-ground -7,83 W
+e m/e10 pipe-to-ground -9,74 S
+e m/e11 pipe-to-ground -9,69
+e m/e12 pipe-to-ground -7,74 S
+e m/e13 pipe-to-ground -7,71
+e m/e14 pipe -5,74
+e m/e15 oil-refinery 5,77 recipe=advanced-oil-processing
+e m/e16 pipe-to-ground 7,81 W
+e m/e17 pipe 6,80
+e m/e18 pipe 6,81
+e m/e19 pipe-to-ground 4,80
+e m/e20 pipe-to-ground 4,82 S
+e m/e21 pipe-to-ground 3,83 E
+e m/e22 pipe 4,83
+e m/e23 pipe-to-ground 5,83 W
+e m/e24 pipe-to-ground 3,74 S
+e m/e25 pipe-to-ground 3,69
+e m/e26 pipe-to-ground 5,74 S
+e m/e27 pipe-to-ground 5,71
+e m/e28 pipe 7,74
+e m/e29 pipe -6,68
+e m/e30 pipe -5,68
+e m/e31 pipe -4,68
+e m/e32 pipe -3,68
+e m/e33 pipe -2,68
+e m/e34 pipe -1,68
+e m/e35 pipe 0,68
+e m/e36 pipe 1,68
+e m/e37 pipe 2,68
+e m/e38 pipe 3,68
+e m/e39 medium-electric-pole 8,79

@@ -36,11 +36,17 @@ on sky repeat 5m when ghosts >= 0 do game --file lua/space.lua
   fyard: paste out/f_yard.fkp @0,0 ghosts on fulgora
   at +2m
   game --file lua/spider.lua go -178,-66 unit=spider-f
-  when built fyard
+  at +6m
   carry logistic-robot 50 in @-159,-76 --name roboport on fulgora
-  at +2m
   carry logistic-robot 50 in @-188,-62 --name roboport on fulgora
+  at +1m
   carry construction-robot 25 in @-159,-76 --name roboport on fulgora
+  at +2m
+  game --file lua/spider.lua requests construction-robot=25:50 unit=spider-f
+  game --file lua/spider.lua trash unrequested=yes unit=spider-f          # what she carries goes into the yard's chests: the ports' robots reach farther than hers
+  at +4m
+  game --file lua/spider.lua trash unrequested=no unit=spider-f
+  when built fyard and built frods
   save rcamp
   fworks: paste out/f_works.fkp @0,0 ghosts on fulgora
   fscrap: paste out/f_scrap.fkp @0,0 ghosts on fulgora
