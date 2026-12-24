@@ -18,13 +18,14 @@ class Brain:
         """recipes: names, best first (or (name, floor, batch)); c the machine's centre row. Returns ids."""
         b, n, oc = s.b, len(recipes), 4 if smelt else 3; R1, R2, p1, p2 = [], [], None, None
         for i, rec in enumerate(recipes):
-            name, floor, batch = rec if isinstance(rec, tuple) else (rec, 1, 1) if rec in ONES else (rec, 2, None)
+            extra = rec[3] if isinstance(rec, tuple) and len(rec) > 3 else []        # further conditions of stage 1
+            name, floor, batch = rec[:3] if isinstance(rec, tuple) else (rec, 1, 1) if rec in ONES else (rec, 2, None)
             r = RECIPES[name]; k = n-1-i; x = ox-17-i
             if batch is None: batch = max(2, min(40, int(dwell_s*1.0*speed/r["t"])+1))
-            batch = min([batch]+[max(1, 200//q) for q in r["ing"].values()])
-            a = s.dec(x, c-2, [cond(r["out"], "<", r["out"], R, G)]+[cond(p, ">=", max(1, q*floor), R) for p, q in r["ing"].items()], [out("signal-P", 2**k)])
+            batch = min([batch]+[max(1, 200//q) for q in r["ing"].values()]) if name not in ONES else 1
+            a = s.dec(x, c-2, [cond(r["out"], "<", r["out"], R, G)]+[cond(p, ">=", max(1, q*floor), R) for p, q in r["ing"].items()]+extra, [out("signal-P", 2**k)])
             top = [cond("signal-P", ">=", 2**k, G)]+([cond("signal-P", "<", 2**(k+1), G)] if k < 30 else [])
-            z = s.dec(x, c+1, top, ([] if smelt else [out(name, BIG)])+[out(p, q*batch) for p, q in r["ing"].items()])
+            z = s.dec(x, c+1, top, ([] if smelt else [out(dict(name=name, type="recipe"), BIG)])+[out(p, q*batch) for p, q in r["ing"].items()]+[out(p, int(q)) for p, q in r["fl"].items()])
             if R1: b.wire(R1[-1], 1, a, 1); b.wire(R1[-1], 2, a, 2); b.wire(R1[-1], 3, a, 3); b.wire(R2[-1], 2, z, 2); b.wire(R2[-1], oc, z, oc)
             R1.append(a); R2.append(z)
         la = s.dec(ox-15, c-2, [cond("signal-C", "=", 1, G)], [out("signal-P", nets=R)])      # green shows the clock a tick after red does,
@@ -33,7 +34,7 @@ class Brain:
         ps = [E(b, "medium-electric-pole", x, c) for x in range(ox-15, ox-17-n-2, -7)]
         for p, q in zip(ps, ps[1:]): b.wire(p, 5, q, 5)
         # its own clock (signal-C, 1..dwell) and targets, in the pole row
-        one = E(b, "constant-combinator", ox-16, c, control_behavior=constant([("signal-C", 1)])); tgt = E(b, "constant-combinator", ox-17, c, control_behavior=constant([(RECIPES[k]["out"], v) for k, v in targets.items()]))
+        one = E(b, "constant-combinator", ox-16, c, control_behavior=constant([("signal-C", 1)])); tgt = E(b, "constant-combinator", ox-17, c, control_behavior=constant([(RECIPES.get(k, {}).get("out", k), v) for k, v in targets.items()]))
         clk = b.add("decider-combinator", ox-18, c+.5, 4, control_behavior=decider([cond("signal-C", "<", dwell_s*60)], [out("signal-C")]))
         b.wire(one, 1, clk, 1); b.wire(clk, 3, clk, 1); b.wire(clk, 3, lb, 1); b.wire(clk, 4, la, 2); b.wire(tgt, 2, R1[0], 2)
         # the stock comes down the row of first poles on red
@@ -45,13 +46,26 @@ class Brain:
             f1 = s.dec(ox-15, c+1, [cond("signal-each", ">=", BIG)], [out("signal-each", 1)])
             f2 = s.dec(ox-16, c+1, [cond("signal-each", "<", BIG), cond("signal-each", ">", 0)], [out("signal-each")])
             b.wire(R2[0], 3, f2, 1); b.wire(f2, 1, f1, 1); me.update(recipe=f1, parts=f2)
+            if any(RECIPES[x[0] if isinstance(x, tuple) else x]["fl"] for x in recipes):        # signal-S beside the parts: the last seconds before a switch, valves shut
+                sh = b.add("decider-combinator", ox-20, c+.5, 4, control_behavior=decider([cond("signal-C", ">", dwell_s*60-360)], [out("signal-S", 1)]))
+                b.wire(clk, 3, sh, 1); b.wire(sh, 4, f2, 4)
         return me
-    def crafter(s, c, recipes, speed, targets, name, chest="requester-chest", hand="fast-inserter", **kw):
+    def crafter(s, c, recipes, speed, targets, name, chest="requester-chest", hand="fast-inserter", reads=False, **kw):
         """a 3x3 crafter at column -10 with its request chest, wired to its block. kw: more entity fields"""
         m = s.row(c, recipes, speed, targets)
-        a = E(s.b, name, -11, c-1, w=3, h=3, control_behavior=dict(set_recipe=True), **kw)
-        q = E(s.b, chest, REQ_X, c, **req(circuit=True)); s.b.wire(m["recipe"], 4, a, 2); s.b.wire(m["parts"], 4, q, 2)
+        a = E(s.b, name, -11, c-1, w=3, h=3, control_behavior=dict(set_recipe=True, **(dict(read_contents=True, include_in_crafting=False) if reads else {})), **kw)
+        q = E(s.b, chest, REQ_X, c, **req(circuit=True)); s.b.wire(m["recipe"], 4, a, 2); s.b.wire(m["parts"], 4, q, 2); m.update(machine=a, chest=q)
         E(s.b, hand, INS_X, c, 12); E(s.b, hand, OUT_X, c, 12); E(s.b, "passive-provider-chest", PRV_X, c); return m
+    def valve(s, pump_xy, d, fluid, dec_xy, hold):
+        """a pump that lets its fluid to a shared port one pulse (a tick, 20 units) at a time: while the recipe asks for it (green), the machine
+        holds less than `hold` of it (red) and no switch is near. A machine's box takes four runs; hold + 20 must fit in it, so that
+        the shared pipe is empty again before the next fluid's turn. Returns the decider to wire."""
+        p = s.b.add("pump", *pump_xy, d, fluid_filter=fluid, control_behavior=dict(circuit_enabled=True, circuit_condition=dict(first_signal=sig("signal-V"), comparator=">", constant=0)))
+        z = s.dec(*dec_xy, [cond(fluid, ">", 0, G), cond(fluid, "<", hold, R), cond("signal-S", "=", 0, G), cond("signal-T", "=", 1, R)], [out("signal-V", 1)]); s.b.wire(z, 3, p, 1); return z
+    def pulse(s, x, y, kx, ky, every=30):
+        """signal-T counts 1..every on the red output: the valves' beat"""
+        k = E(s.b, "constant-combinator", kx, ky, control_behavior=constant([("signal-T", 1)])); t = s.dec(x, y, [cond("signal-T", "<", every, G)], [out("signal-T")])
+        s.b.wire(k, 2, t, 2); s.b.wire(t, 4, t, 2); return t
     def furnace(s, c, recipes, speed, targets, name, size=2, fuel=True):
         """a furnace: its hand's filter and its requests follow the choice. A run left half fed (steel takes 5 plates, brick 2 stone) is fed up first."""
         b = s.b; m = s.row(c, recipes, speed, targets, smelt=True); o = -9 if size == 2 else -8
@@ -78,7 +92,7 @@ def targets(g, c, **t):
     """edit the target combinator of row c, as its window lets a player do. Names with _ for -"""
     for n, v in t.items():
         n = n.replace("_", "-")
-        r = g.lua(f"local k=S.find_entity('constant-combinator',{{-16.5,{c+.5}}}) local s=k.get_or_create_control_behavior().get_section(1) local free for i=1,60 do local f=s.get_slot(i) if f.value and f.value.name=='{n}' then free=i break elseif not f.value and not free then free=i end end s.set_slot(free,{{value={{type='item',name='{n}',quality='normal'}},min={v}}}) rcon.print(free)")
+        r = g.lua(f"local k=S.find_entity('constant-combinator',{{-16.5,{c+.5}}}) local s=k.get_or_create_control_behavior().get_section(1) local free for i=1,60 do local f=s.get_slot(i) if f.value and f.value.name=='{n}' then free=i break elseif not f.value and not free then free=i end end s.set_slot(free,{{value={{type='{sig(n).get('type','item')}',name='{n}',quality='normal'}},min={v}}}) rcon.print(free)")
 def table(g, secs, keys, step=600):
     h = Hand(g)
     for _ in range(int(secs//step)):

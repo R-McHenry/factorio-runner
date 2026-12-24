@@ -33,3 +33,4 @@ if __name__ == "__main__":
     g.paste(b, free=free); order(pumpjack=0, oil_refinery=1, chemical_plant=1); built(g, 9000, "oil works")
     targets(g, 10, oil_refinery=0, chemical_plant=0); targets(g, 5, decider_combinator=2, constant_combinator=1); targets(g, 20, stone_brick=0, steel_plate=0); targets(g, 5, steel_furnace=0)
     h.research("plastics", "sulfur-processing", "advanced-circuit", "chemical-science-pack", "research-speed-1", "research-speed-2"); g.save("s08"); table(g, 3000, s7.KEYS+["plastic-bar", "sulfur"])
+    h.research("chemical-science-pack", "research-speed-1", "research-speed-2", "concrete", "battery", "flammables", "modules"); table(g, 36000, s7.KEYS+["plastic-bar", "sulfur"], 1800); g.save("s08b")

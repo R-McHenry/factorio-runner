@@ -1,0 +1,21 @@
+"""play.py GAME HOURS: let time run, keep the research queue filled from RESEARCH, a line every half hour of game time, a save every five hours.
+Stops early when /tmp/stop_GAME exists (so a next step can be laid in)."""
+import sys, os; sys.path.insert(0, 'challenge/lib')
+from brain import *
+RESEARCH = """plastics sulfur-processing advanced-circuit chemical-science-pack advanced-oil-processing processing-unit flammables lubricant electric-engine concrete low-density-structure battery
+modules speed-module productivity-module robotics rocket-fuel advanced-material-processing-2 logistic-robotics rocket-silo research-speed-3 mining-productivity-1 research-speed-4 mining-productivity-2""".split()
+KEYS = "iron-ore copper-ore coal stone iron-plate copper-plate steel-plate electronic-circuit advanced-circuit engine-unit plastic-bar sulfur automation-science-pack logistic-science-pack chemical-science-pack".split()
+def fill(g, names):
+    g.lua("if #F.research_queue<5 then for _,n in pairs{" + ",".join(f"'{n}'" for n in names) + "} do local t=F.technologies[n] if t and not t.researched and #F.research_queue<7 then local q=false for _,k in pairs(F.research_queue) do if k.name==n then q=true end end if not q then F.add_research(n) end end end end")
+def play(g, hours, names=RESEARCH, step=1800, keys=KEYS):
+    h = Hand(g); stop = f"/tmp/stop_{g.name}"; n = 0
+    if os.path.exists(stop): os.remove(stop)
+    while n < hours*3600:
+        fill(g, names); g.run(600); n += 600
+        if n % step == 0:
+            st = h.stock(); print(g.clock(), ' '.join(f"{k.replace('-science-pack','').replace('electronic-circuit','ec')}={st.get(k,0)}" for k in keys), g.lua("rcon.print(F.current_research and F.current_research.name..' '..string.format('%.2f',F.research_progress) or 'NO RESEARCH')"), flush=True)
+        if n % 18000 == 0: g.save("auto")
+        if os.path.exists(stop): os.remove(stop); break
+    g.save("auto"); print("ended", g.clock(), flush=True)
+if __name__ == "__main__":
+    g = Game(sys.argv[1]); h = Hand(g); h.request(-1, 27, {f"{k}-science-pack": 6 for k in ("automation", "logistic", "chemical")}); play(g, float(sys.argv[2]))
