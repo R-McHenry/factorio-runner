@@ -33,7 +33,7 @@ L.put("rocket-silo", -95, -34, tag="white.silo", recipe="rocket-part")
 for u, it in ((-96, "processing-unit"), (-95, "low-density-structure"), (-92, "rocket-fuel")): W.hand(u, -29, "S", "fast-inserter", items=[it], tag="silo.h")
 # from the blue ring: hands told by wire what to take
 take = [("copper-plate", "copper-cable", "iron-gear-wheel"), ("electronic-circuit", "sulfur"), ("steel-plate", "engine-unit"), ("iron-plate", "advanced-circuit", "stone", "pipe"), ("plastic-bar", "iron-ore", "stone-brick")]
-eye = L.at[WE, -25]; L.e[eye]["wired"] = True; L.e[eye]["a"].update(circuit_read_hand_contents=True, circuit_contents_read_mode=2)
+eye = L.at[WE, -25]; L.e[eye]["a"].update(circuit_read_hand_contents=True, circuit_contents_read_mode=2)
 neg = L.put("arithmetic-combinator", -49, -25, tag="white.need", arithmetic_conditions={"first_signal": {"type": "virtual", "name": "signal-each"}, "second_constant": -1, "operation": "*", "output_signal": {"type": "virtual", "name": "signal-each"}})
 L.w.append(f"w 0 green {eye} {neg}#in")
 # the hands drop on a short belt of their own, which joins the ring from the side: so all of it lies on the outer lane, and what the ring makes on the inner
@@ -46,6 +46,9 @@ for x, items, c in zip((-51, -52, -53, -55, -56), take, ((-52, -16), (-52, -17),
     k = L.put("constant-combinator", *c, tag="white.need", sections={"sections": [{"index": 1, "filters": [dict(f, type="item", count=HOLD[f["name"]]) for f in filt(items)]}]})
     L.w += [f"w 0 green {last} {h}", f"w 0 red {k} {h}"]; last = h
 W.guard(-119, -25)
+# relief: what the guard counts as over goes into chests (their filters are the guard's own wire)
+for u in (-113, -112, -111):
+    L.put("fast-inserter", *W.place(ws, u, 1), W.dirs(ws)[1], tag="white.relief", ring="white", wired=True, circuit_set_filters=True, use_filters=True); L.put("steel-chest", *W.place(ws, u, 2), tag="white.relief")
 L.put("roboport", -80, -8, tag="white.port4"); L.line((-79, -19), (-77, -9), tag="white.line")
 if __name__ == "__main__":
     from fk.api import read_terrain

@@ -22,12 +22,12 @@ for a in (-34, -27, -20, -13):
 for u in (26, 30, 33, 37, 40): B.drill(beo, u, "copper-ore", OC)
 for u in (30, 33, 37, 40): B.drill(bei, u, "copper-ore", OC)
 def f3(side, p, ore, out, lim, n=3):
-    over = 150 if ore == "iron-plate" else None
+    over = 330 if ore == "iron-plate" else None
     for u in (p - 2, p + 1, p + 3)[:n]: B.furnace(side, u, ore, out, lim, name="steel-furnace", kind="fast-inserter" if ore == "iron-plate" else "inserter", over=over)
 # iron melts under the bottom run, right after the drills; steel and what is made of iron stand on the way north
 for p in (-48, -41, -34, -27, -20, -13): f3(blo, p, "iron-ore", "iron-plate", FE, 3 if p < -13 else 2)
-f3(bwo, 77, "iron-plate", "steel-plate", 80); [B.furnace(bwo, u, "iron-plate", "steel-plate", 80, name="steel-furnace", kind="fast-inserter", over=150) for u in (71, 73)]
-for u in (-53, -51, -47, -45, -43): B.furnace(((0, BL), E, N), u, "iron-plate", "steel-plate", 80, name="steel-furnace", kind="fast-inserter", over=150)      # five more on the inside of the bottom run
+f3(bwo, 77, "iron-plate", "steel-plate", 80); [B.furnace(bwo, u, "iron-plate", "steel-plate", 80, name="steel-furnace", kind="fast-inserter", over=330) for u in (71, 73)]
+for u in (-53, -51, -47, -45, -43): B.furnace(((0, BL), E, N), u, "iron-plate", "steel-plate", 80, name="steel-furnace", kind="fast-inserter", over=330)      # five more on the inside of the bottom run
 for p in (49, 56, 63): f3(beo, p, "copper-ore", "copper-plate", CU)
 B.furnace(beo, 45, "stone", "stone-brick", 50, name="steel-furnace")
 CABLE, CIRC, GEAR = 150, 100, 70
@@ -56,7 +56,7 @@ for gx, ys, d in ((BE + 6, range(-3, 22), 1), (BW - 6, range(-13, 24), -1)):
 B.pole(BW - 7, 20)
 # what robots bring, on the pole rows
 B.ask(beo, 14, "assembling-machine-1", 5, 5); B.ask(beo, 7, "transport-belt", 50, 14)
-if GUARD: B.guard(-56, 22); B.dense.update({"iron-ore": 17, "iron-plate": 8, "copper-ore": 6, "copper-plate": 5, "copper-cable": 6, "electronic-circuit": 4, "iron-gear-wheel": 4, "pipe": 2, "engine-unit": 2, "steel-plate": 3})
+if GUARD: B.guard(-56, 22); B.dense.update({"iron-ore": 17, "iron-plate": 14, "copper-ore": 6, "copper-plate": 5, "copper-cable": 6, "electronic-circuit": 4, "iron-gear-wheel": 4, "pipe": 2, "engine-unit": 2, "steel-plate": 3})
 # coal and stone from the black ring; blue packs over to the core's labs
 for y in (85, 86): B.hand(-6, y, "E", "fast-inserter", items=["coal"], limit=("coal", 90), tag="link")
 B.hand(-6, 87, "E", "fast-inserter", items=["stone"], limit=("stone", 60), tag="link")

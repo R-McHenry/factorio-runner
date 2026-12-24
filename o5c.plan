@@ -1,0 +1,25 @@
+# O5c: o5b was saved by hand at about 6h18m; the white ring gets a guard that is really wired to it, and chests for what lay over
+from o5b
+[ paste out/full.fkp @0,0 ghosts
+  when research low-density-structure and research processing-unit and research electric-engine and research rocket-fuel and research concrete and research logistic-robotics
+  at +10s
+  paste out/full.fkp @0,0 ghosts         # recipes that were locked when the machines were set
+  when research rocket-silo
+  at +10s
+  paste out/full1.fkp @0,0 ghosts
+  at +5m
+  save o5c
+  stop
+]
+[ at +5m
+  paste out/full0.fkp @0,0 ghosts        # the rust ring's belts first; its second roboport comes when the white ring can make one
+  when stands transport-belt >= 1343
+  at +2m
+  paste out/full1.fkp @0,0 ghosts
+  paste out/guard_far.fkp @0,0 ghosts
+  game --file lua/arm.lua x firearm-magazine=10 below=5
+]
+on tour repeat 20m when time > 300m do game --file lua/arm.lua x firearm-magazine=10 below=5
+on keep repeat 1m when alert no-research do research advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics processing-unit low-density-structure flammables rocket-fuel concrete battery modules advanced-material-processing-2 rocket-silo solar-energy research-speed-1 research-speed-2
+on keep2 repeat 1m when alert no-research do research railway stone-wall military military-2 military-science-pack steel-axe productivity-module mining-productivity-1 mining-productivity-2 physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2
+end +900m

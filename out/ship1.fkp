@@ -101,7 +101,7 @@ w 0 green ship.melt/inserter@-8,-5 ship.belt/transport-belt@-6,-6
 w 0 green ship.hub/inserter@-5,0 ship.belt/transport-belt@-6,0
 w 0 green ship.hub/inserter@-5,-1 ship.belt/transport-belt@-6,0
 w 0 green ship.hub/inserter@-5,-2 ship.belt/transport-belt@-6,0
-w 0 red ship.belt/transport-belt@-6,-3 ship.guard/decider-combinator@-28,2.in
+w 0 red ship.belt/transport-belt@-27,-3 ship.guard/decider-combinator@-28,2.in
 w 0 red ship.guard/constant-combinator@-28,3 ship.guard/decider-combinator@-28,2.in
 w 0 red ship.guard/decider-combinator@-28,2.out ship.frame/medium-electric-pole@-28,0
 w 0 green ship.belt/transport-belt@-27,-6 ship.belt/transport-belt@-26,-6
@@ -124,7 +124,8 @@ w 0 green ship.belt/transport-belt@-9,-6 ship.belt/transport-belt@-8,-6
 w 0 green ship.belt/transport-belt@-8,-6 ship.belt/transport-belt@-7,-6
 w 0 green ship.belt/transport-belt@-6,-6 ship.belt/transport-belt@-6,-5
 w 0 green ship.belt/transport-belt@-6,-5 ship.belt/transport-belt@-6,-4
-w 0 green ship.belt/transport-belt@-6,-4 ship.belt/transport-belt@-6,-2
+w 0 green ship.belt/transport-belt@-6,-4 ship.belt/transport-belt@-6,-3
+w 0 green ship.belt/transport-belt@-6,-3 ship.belt/transport-belt@-6,-2
 w 0 green ship.belt/transport-belt@-6,-2 ship.belt/transport-belt@-6,-1
 w 0 green ship.belt/transport-belt@-6,0 ship.belt/transport-belt@-7,0
 w 0 green ship.belt/transport-belt@-7,0 ship.belt/transport-belt@-8,0
@@ -171,14 +172,14 @@ e ship.belt/transport-belt@-26,-6 transport-belt -26,-6 E circuit_read_hand_cont
 e ship.belt/transport-belt@-26,0 transport-belt -26,0 W
 e ship.belt/transport-belt@-27,-1 transport-belt -27,-1
 e ship.belt/transport-belt@-27,-2 transport-belt -27,-2
-e ship.belt/transport-belt@-27,-3 transport-belt -27,-3
+e ship.belt/transport-belt@-27,-3 transport-belt -27,-3 circuit_read_hand_contents=true circuit_contents_read_mode=2
 e ship.belt/transport-belt@-27,-4 transport-belt -27,-4
 e ship.belt/transport-belt@-27,-5 transport-belt -27,-5
 e ship.belt/transport-belt@-27,-6 transport-belt -27,-6 E circuit_read_hand_contents=true circuit_contents_read_mode=1
 e ship.belt/transport-belt@-27,0 transport-belt -27,0
 e ship.belt/transport-belt@-6,-1 transport-belt -6,-1 S circuit_read_hand_contents=true circuit_contents_read_mode=1
 e ship.belt/transport-belt@-6,-2 transport-belt -6,-2 S circuit_read_hand_contents=true circuit_contents_read_mode=1
-e ship.belt/transport-belt@-6,-3 transport-belt -6,-3 S circuit_read_hand_contents=true circuit_contents_read_mode=2
+e ship.belt/transport-belt@-6,-3 transport-belt -6,-3 S circuit_read_hand_contents=true circuit_contents_read_mode=1
 e ship.belt/transport-belt@-6,-4 transport-belt -6,-4 S circuit_read_hand_contents=true circuit_contents_read_mode=1
 e ship.belt/transport-belt@-6,-5 transport-belt -6,-5 S circuit_read_hand_contents=true circuit_contents_read_mode=1
 e ship.belt/transport-belt@-6,-6 transport-belt -6,-6 S circuit_read_hand_contents=true circuit_contents_read_mode=1

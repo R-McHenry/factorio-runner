@@ -4,7 +4,7 @@ thruster, so there is not one pipe. Writes out/ship.fkp, out/ship1.fkp (no colle
 from sushi import *
 SIZE.update({"crusher": (2, 3), "asteroid-collector": (3, 3), "electric-furnace": (3, 3), "thruster": (4, 5)})
 L = Lay(); O = Ring(L, "ship"); X0, X1, YT, YL = -27, -6, -6, 0
-O.run([(X0, YT), (X1, YT), (X1, YL), (X0, YL)], reader=(X1, -3))
+O.run([(X0, YT), (X1, YT), (X1, YL), (X0, YL)], reader=(X0, -3))
 CH = ["metallic-asteroid-chunk", "carbonic-asteroid-chunk", "oxide-asteroid-chunk"]; AM = "firearm-magazine"
 # the front
 for x in (-23, -16, -9):
