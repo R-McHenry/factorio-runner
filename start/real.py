@@ -66,11 +66,11 @@ def limit(): v = int(sys.argv[3]); print(lua(WIRE % (v, v)))
 ROUTE = SHIP + r'''p.schedule={current=1,records={{station="shattered-planet",wait_conditions={{type="time",compare_type="and",ticks=3600}}}}} p.paused=false rcon.print("route set; "..tostring(p.state))'''
 READY = SHIP + r'''local i=p.hub.get_inventory(1) local lo=1 for _,e in pairs(p.surface.find_entities_filtered{name="thruster"}) do for _,k in pairs{"thruster-fuel","thruster-oxidizer"} do lo=math.min(lo,e.get_fluid_count(k)/1000) end end local short={} local n=0
 for _,w in ipairs(helpers.json_to_table('%s')) do local a=i.get_item_count{name=w.name,quality=w.quality} if a<w.want*0.95 then short[w.name]=a.."/"..w.want n=n+1 end end
-rcon.print((n==0 and lo>0.8 and i.get_item_count("explosive-rocket")>=%d and "READY " or "waiting ")..game.tick.." tanks "..string.format("%%.2f",lo).." rockets "..i.get_item_count("explosive-rocket").." rounds "..i.get_item_count("railgun-ammo").." mags "..i.get_item_count("firearm-magazine").." short "..serpent.line(short,{comment=false}))'''
+rcon.print((n==0 and lo>0.8 and i.get_item_count("explosive-rocket")>=%d and "READY " or "waiting ")..game.tick.." tanks "..string.format("%%.2f",lo).." rockets "..i.get_item_count("explosive-rocket").." rounds "..i.get_item_count("railgun-ammo").." mags "..i.get_item_count("firearm-magazine").." free "..i.count_empty_stacks().." short "..serpent.line(short,{comment=false}))'''
 @step
 def ready():
     """FOLDER ready ROCKETS MINUTES: waits until the spares are aboard, the engines' tanks full and so many rockets made"""
-    want = [dict(name=n, quality=q, want=w) for n, q, w in (("space-platform-foundation", "normal", 3900), ("stone-wall", "legendary", 2900), ("railgun-turret", "legendary", 190), ("repair-pack", "normal", 4400), ("carbon", "normal", 1000), ("thruster", "legendary", 40))]
+    want = [dict(name=n, quality=q, want=w) for n, q, w in (("space-platform-foundation", "normal", 3400), ("stone-wall", "legendary", 1450), ("railgun-turret", "legendary", 190), ("repair-pack", "normal", 3500), ("carbon", "normal", 1100), ("iron-ore", "normal", 700), ("railgun-ammo", "normal", 200), ("thruster", "legendary", 40))]
     for i in range(int(sys.argv[4])):
         go("60s"); a = lua(READY % (json.dumps(want), int(sys.argv[3]))); print(a, flush=True)
         if a.startswith("READY"): break

@@ -49,3 +49,41 @@ waiting 175345 tanks 1.00 rockets 2048 rounds 260 mags 864 short {carbon = "400/
 waiting 178945 tanks 1.00 rockets 2048 rounds 260 mags 864 short {carbon = "400/1000"}
 waiting 182545 tanks 1.00 rockets 2048 rounds 260 mags 864 short {carbon = "400/1000"}
 waiting 186145 tanks 1.00 rockets 2048 rounds 260 mags 864 short {carbon = "400/1000"}
+waiting 189745 tanks 1.00 rockets 2048 rounds 260 mags 864 short {carbon = "400/1000"}
+waiting 193345 tanks 1.00 rockets 2048 rounds 260 mags 864 short {carbon = "400/1000"}
+waiting 196945 tanks 1.00 rockets 2048 rounds 260 mags 864 short {carbon = "400/1000"}
+waiting 200545 tanks 1.00 rockets 2048 rounds 260 mags 864 short {carbon = "400/1000"}
+waiting 204145 tanks 1.00 rockets 2048 rounds 260 mags 864 short {carbon = "400/1000"}
+waiting 207745 tanks 1.00 rockets 2048 rounds 260 mags 864 short {carbon = "400/1000"}
+waiting 211345 tanks 1.00 rockets 2048 rounds 260 mags 864 short {carbon = "400/1000"}
+waiting 214945 tanks 1.00 rockets 2048 rounds 260 mags 864 short {carbon = "400/1000"}
+waiting 218545 tanks 1.00 rockets 2048 rounds 260 mags 864 short {carbon = "400/1000"}
+rockets below 100: 4 hands
+route set; 2
+tick 220345 on_the_path at nil on nauvis-gleba d 0.5029 v 254 tiles 3451 lost 0+0 hub 5000 rounds 260 rockets 1952 mags 864 Fe 0 C 500 Cu 0 floor 3900 walls 2998 rails 218 S 350 free 0 repair 4500 dry {}
+tick 222145 on_the_path at nil on gleba-aquilo d 0.0032 v 251 tiles 3451 lost 0+0 hub 5000 rounds 290 rockets 1488 mags 864 Fe 0 C 600 Cu 0 floor 3900 walls 2998 rails 218 S 378 free 0 repair 4500 dry {}
+tick 223945 on_the_path at nil on gleba-aquilo d 0.1512 v 36 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1312 mags 864 Fe 0 C 600 Cu 0 floor 3900 walls 2998 rails 218 S 378 free 0 repair 4500 dry {}
+tick 225745 on_the_path at nil on gleba-aquilo d 0.1591 v -9 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1248 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 227545 on_the_path at nil on gleba-aquilo d 0.1491 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1248 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 229345 on_the_path at nil on gleba-aquilo d 0.1391 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1248 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 231145 on_the_path at nil on gleba-aquilo d 0.1291 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1248 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 232945 on_the_path at nil on gleba-aquilo d 0.1191 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1232 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 234745 on_the_path at nil on gleba-aquilo d 0.1091 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1232 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 236545 on_the_path at nil on gleba-aquilo d 0.0991 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1232 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 238345 on_the_path at nil on gleba-aquilo d 0.0891 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1232 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 240145 on_the_path at nil on gleba-aquilo d 0.0791 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1232 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 241945 on_the_path at nil on gleba-aquilo d 0.0691 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1232 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 243745 on_the_path at nil on gleba-aquilo d 0.0591 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1216 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 245545 on_the_path at nil on gleba-aquilo d 0.0491 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1216 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 247345 on_the_path at nil on gleba-aquilo d 0.0391 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1216 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 249145 on_the_path at nil on gleba-aquilo d 0.0291 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1216 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 250945 on_the_path at nil on gleba-aquilo d 0.0191 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1216 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 252745 on_the_path at nil on gleba-aquilo d 0.0091 v -10 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1216 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 254545 waiting_for_departure at gleba on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1216 mags 864 Fe 0 C 650 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 256345 waiting_for_departure at gleba on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1200 mags 864 Fe 0 C 700 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 258145 waiting_for_departure at gleba on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1184 mags 864 Fe 0 C 700 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 259945 waiting_for_departure at gleba on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1184 mags 864 Fe 0 C 700 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 261745 waiting_for_departure at gleba on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1168 mags 864 Fe 0 C 700 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 263545 waiting_for_departure at gleba on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1152 mags 864 Fe 0 C 700 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+tick 265345 waiting_for_departure at gleba on nil d 0.0000 v 0 tiles 3451 lost 0+0 hub 5000 rounds 304 rockets 1152 mags 864 Fe 0 C 700 Cu 0 floor 3900 walls 2998 rails 218 S 400 free 0 repair 4500 dry {}
+Terminated                 $R fly 30s 900 20 leg
