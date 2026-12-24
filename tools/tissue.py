@@ -105,13 +105,13 @@ def port(bills):
         noore = [(o, "=", 0, "green") for o in flood.ORES]
         brain("O" + k, -9 - i, (x, y, 21, 16), 0, (x, y), [("P", ">", 0, "red")] + free + noore, 600 + 60 * i)
     # what is short: at most one of these is true
-    low = dict(iron=(I, 800), copper=(C_, 1500), steel=(ST, 50))
+    low = dict(iron=(I, 800), copper=(C_, 1200), steel=(ST, 50))
     enough = lambda *w: [(low[k][0], ">=", low[k][1], "red") for k in w]
     short = lambda k: [(low[k][0], "<", low[k][1], "red")]
     need = dict(iron=(2, short("iron") + [("iron-ore", ">=", 600, "red"), ("coal", ">=", 100, "red")]),
                 copper=(3, enough("iron") + short("copper") + [("copper-ore", ">=", 300, "red"), ("coal", ">=", 100, "red")]),
                 steel=(4, [(C_, ">=", 500, "red")] + short("steel") + [(I, ">=", 1600, "red"), ("coal", ">=", 100, "red")]),
-                mall=(5, enough("iron", "copper", "steel") + [(I, ">=", 2500, "red"), (C_, ">=", 2000, "red"), (X, ">=", 200, "red")]))
+                mall=(5, enough("iron", "copper", "steel") + [(I, ">=", 2500, "red"), (C_, ">=", 1500, "red")]))
     last = None
     for i, (k, (page, conds)) in enumerate(need.items()):
         f = c.add("need_" + k, "decider-combinator", -4, -13 - i, E, **decider(conds + pay(bills[k]), out="P", n=page))

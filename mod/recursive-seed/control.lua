@@ -10,6 +10,7 @@
 --   signal-R                 quarter turns clockwise
 --   signal-P                 which page of a book (1 the first)
 --   signal-S                 shy: see below
+--   signal-U > 0             the page may be laid over what stands: better things of the same kind become upgrade orders
 --   signal-C > 0             an empty deployer copies what another one on a wire with it holds:
 --                            a blueprint cannot hold itself, so the wire hands it down
 -- area-scanner (a constant combinator; its first section, switched off, holds X, Y, W, H:
@@ -19,7 +20,7 @@
 --   signal-E enemy nests and worms (signal-E in its order: it looks for these alone), signal-N things of ours that stand there
 local R, G = defines.wire_connector_id.circuit_red, defines.wire_connector_id.circuit_green
 local V = {}
-for _, l in ipairs{"X", "Y", "R", "P", "C", "W", "H", "D", "S"} do V[l] = {type = "virtual", name = "signal-" .. l} end
+for _, l in ipairs{"X", "Y", "R", "P", "C", "W", "H", "D", "S", "U"} do V[l] = {type = "virtual", name = "signal-" .. l} end
 local BUILD, WRECK = {type = "item", name = "construction-robot"}, {type = "item", name = "deconstruction-planner"}
 local MODE = {defines.build_mode.forced, defines.build_mode.normal, defines.build_mode.superforced}
 
@@ -88,7 +89,7 @@ local function deploy(d, mode)
   local x, y, r = e.get_signal(V.X, R, G), e.get_signal(V.Y, R, G), e.get_signal(V.R, R, G) % 4
   local at = {e.position.x + x, e.position.y + y}
   local made = s.build_blueprint{surface = e.surface, force = e.force, position = at, direction = r * 4,
-    build_mode = MODE[mode] or MODE[1], skip_fog_of_war = false, raise_built = true}
+    build_mode = e.get_signal(V.U, R, G) > 0 and MODE[3] or MODE[mode] or MODE[1], skip_fog_of_war = false, raise_built = true}
   local r1 = network(e, R)
   if r1 then storage.last = storage.last or {} storage.last[r1] = game.tick end
   if #made > 0 or e.get_signal(V.C, R, G) == 0 then note("deploy", e, {p = page, dx = x, dy = y, r = r, n = #made, l = s.label}) else storage.again = (storage.again or 0) + 1 end

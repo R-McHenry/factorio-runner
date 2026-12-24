@@ -48,13 +48,13 @@ def at(page, x, y):
     return Cell().merge(c, x - o[0], y - o[1], f"p{page}_")
 
 
-def stem(page=0, bill=None, cut=None, low=None, wait=WAIT):
+def stem(page=0, bill=None, cut=None, low=None, wait=WAIT, over=False):
     """the meristem as it stands while it waits for `bill` to lay `page`; `cut` is a box x, y, w, h (both sizes odd) its
     second deployer, the knife, orders out; `low`: it waits until the stock of any of these has sunk under a number"""
     c = Cell()
     x, y = STEM
     c.add("s_dep", "blueprint-deployer", x, y)
-    c.add("s_say", "constant-combinator", x + 1, y, **constant(dict(P=page, D=wait)))
+    c.add("s_say", "constant-combinator", x + 1, y, **constant(dict(P=page, D=wait, **({"U": 1} if over else {}))))
     # each condition looks at the stock's green wire; the count comes back on the red one
     conds = [(i, ">=", n, "green") for i, n in sorted((bill or {}).items())] or ([("G", ">", 100000, "green")] if bill is None else [])
     calm = [("G", "<", 60, "green")]
@@ -140,7 +140,9 @@ def steps():
         ("wells, bricks", all_of(P["wells"], P["bricks"]), {2: ("chemical-plant", HEAVY, 2)}, (9, 43, 1, 3)),   # the red packs' requester goes to the oil
         ("bench 2: refinery", Cell(), {2: ("oil-refinery", dict(HEAVY, **{"stone-brick": 10}), 1)}, None, {"chemical-plant": 2}),
         ("oil", all_of(P["oil"]), {}),
-        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", REDS, 100), 1: ENGINE}, None, {"plastic-bar": 10}),
+        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", REDS, 100), 1: ENGINE, 7: ("assembling-machine-2", {"assembling-machine-1": 4, "steel-plate": 10, "electronic-circuit": 15, "iron-gear-wheel": 25}, 28)}, None, {"plastic-bar": 10}),
+        # the second generation of the packs organ: laid over its first cell, and from there cell by cell
+        ("packs II", Cell().merge(flower2(territory.PACKS2, linked=False)[0], 22, 36, "ii_"), {}, None, {"assembling-machine-2": 24}),
         ("blue packs", all_of(P["blue"]), {5: BLUE, 7: BLUE, 4: ("advanced-circuit", REDS, 100), 0: ENGINE}, None,
          {"advanced-circuit": 6, "engine-unit": 4, "sulfur": 2}),
         # packs lie about when the labs have nothing left to do with them: then there is a tech for roboports, or never
@@ -201,14 +203,15 @@ def benches(c, trade, bill, changed=(), rest=()):
 
 # After the tape the meristem goes round: four trades for one bench, turn by turn, a rest after each so that no hand is
 # caught. (name, {bench: trade}, what must lie in stock before the next page)
-LAP = [("steel chests", {1: ("steel-chest", {"steel-plate": 40}, 20)}, {"steel-chest": 16}),
+LAP = [("rest", {}, {}),
+       ("steel chests", {1: ("steel-chest", {"steel-plate": 40}, 20)}, {"steel-chest": 16}),
        ("rest", {}, {}),
        ("provider chests", {1: ("passive-provider-chest", {"steel-chest": 10, "electronic-circuit": 15, "advanced-circuit": 5}, 16)}, {"passive-provider-chest": 12}),
        ("rest", {}, {}),
        ("turrets", {1: ("gun-turret", {"iron-plate": 40, "copper-plate": 20, "iron-gear-wheel": 20}, 12)}, {"gun-turret": 8}),
        ("rest", {}, {}),
        ("engines", {1: ENGINE}, {"engine-unit": 40}),
-       ("rest", {}, {})]
+       ("wait", {}, {})]
 LOW = {"passive-provider-chest": 6, "gun-turret": 5, "engine-unit": 6}
 
 
@@ -225,10 +228,10 @@ def program():
         p = Cell()
         p.merge(c, pre="o_")
         trade.update(trades)
-        coming = (B + turns + turns)[k + 1:k + 3] if k < len(B) else (B + turns)[k + 1:k + 3]
+        coming = B[k + 1:k + 3] if k < len(B) else (B + turns)[k + 1:k + 3]
         benches(p, trade, nxt, trades, [i for b in coming for i in b[2]])
         if k + 1 < len(B):
-            q = stem(FIRST + k + 1, nxt, cut)
+            q = stem(FIRST + k + 1, nxt, cut, over=B[k + 1][0].endswith("II"))
         elif k + 1 == len(B):   # the lap needs construction-robotics: it waits for the first roboport of our own, and quickly,
             q = stem(loop, {"roboport": 1}, cut, wait=60)      # for the territory takes it
         elif k + 1 < len(B) + len(turns):

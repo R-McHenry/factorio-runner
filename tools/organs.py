@@ -90,6 +90,27 @@ def smelter(page, ore, plate, fuel="coal", tip=-1, linked=True, furnace="stone-f
     return c, (0, -2), (s * L, 0)
 
 
+def second(organ, page, better, probe):
+    """the next generation of a cell: the same drawing with better machines, and the rule *if a cell stands behind me, lay
+    my page on it* (signal-U: over what stands). A wave that ends at the last cell. organ: what a cell function gives;
+    probe: a tile of the cell behind, seen from the eye"""
+    c, o, step = organ
+    u = Cell()
+    for k, e in c.ents.items():
+        u.add(k, better.get(e["name"], e["name"]), e["x"], e["y"], e["d"], **e["kw"])
+    u.wires = list(c.wires)
+    u.ents["say"]["kw"] = constant(dict(X=step[0], Y=step[1], P=page, C=1, D=300, U=1))
+    u.ents["if"]["kw"] = decider([("A", ">", 0), ("G", "=", 0)], count=True)
+    f = {q["index"]: q for q in u.ents["eye"]["kw"]["control_behavior"]["sections"]["sections"][0]["filters"]}
+    box = {q["name"][-1]: q["count"] for q in f.values()}
+    u.ents["eye"]["kw"] = scanner(box["X"], box["Y"], box["W"], box["H"], box.get("M", 0), probe)
+    return u, o, step
+
+
+def flower2(page, linked=True):
+    return second(flower(page, linked), page, {"assembling-machine-1": "assembling-machine-2"}, (12, -4))
+
+
 def filt(*items):
     return {"use_filters": True, "filters": [{"index": i + 1, "name": n, "quality": "normal", "comparator": "="} for i, n in enumerate(items)]}
 
