@@ -15,3 +15,4 @@
 - A plan resumed after live orders goes back to a checkpoint before them. Copying the last checkpoint's save under a name and writing a plan `from` it is the way on.
 - The bench's planet and the played one share a map but not where the demolishers walk: they stand still until the land round them is charted and used.
 - The game's own silo loading (`ask`) will not send less than a full tonne of one item.
+- `decon` over a box that holds the spider orders the spider itself down: its robots stop and it stands still, and nothing says why.

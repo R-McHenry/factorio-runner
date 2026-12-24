@@ -23,7 +23,7 @@ OIL = ["# oil from coal (make_works.py): the raft brings what the island no long
      "[ at +5s"] + vjob("E", "advanced-circuit", 400, {}, base=V5) + POLE + ["]", "[ at +25s"] + vjob("S", "pipe", 300, {}, base=V5) + ["]",
      "[ at +15s"] + vjob("W", "chemical-plant", 6, {}, base=V5) + POLE + ["  at +30m"] + vjob("W", "roboport", 3, {}, base=V5) + POLE + ["]"]
 if __name__ == "__main__":
-    plan = ["# Stage 12 (written by make_metal.py): tungsten by the cartload, and metallurgic science.", "from hunted_three",
+    plan = ["# Stage 12 (written by make_metal.py): tungsten by the cartload, and metallurgic science.", "from hunted_four",
      "paste out/metal_feed.fkp @0,0 ghosts on vulcanus", "recipe @122,30 foundry tungsten-plate on vulcanus", "request @126,30 requester-chest tungsten-ore=100 on vulcanus",
      "upgrade @153,45 steel-chest requester-chest on vulcanus", "upgrade @147,45 steel-chest passive-provider-chest on vulcanus", "[ at +2m", "  request @153,45 requester-chest tungsten-ore=200 carbon=100 on vulcanus", "]",
      "request @117,20 requester-chest iron-plate=100 copper-cable=200 on vulcanus", "request @119,18 requester-chest iron-plate=100 copper-cable=200 on vulcanus",
@@ -37,3 +37,11 @@ if __name__ == "__main__":
     h = open(os.path.join(HERE, "hunt4.plan")).read().split("\n"); h[0] = "# The third demolisher, and the oil works meanwhile (written by make_metal.py)."; h[1] = "from hunted_two"
     h = [l.replace("at +60m", "at +10s") for l in h if "save hunted_two" not in l]; k = h.index("  stop"); h[k:k] = [l for _ in range(30) for l in ("  at +10m", "  game --file lua/lands.lua -10 -14 8 0")] + ["  save hunted_three"]
     open(os.path.join(HERE, "hunt5.plan"), "w").write("\n".join(h[:2] + OIL + h[2:]))
+    # hunt6.plan: the owner of the field comes to whatever is built on its land. The old block is taken up and set again on the dead one's land just south of the ore (places from map/hunt_ground.txt), three guns on the live one's land for bait
+    G2_ = [tuple(q) for q in json.load(open(os.path.join(HERE, "map", "hunt_guns2.json")))]; bait = [(-44, -212), (-40, -206), (-36, -200), (-32, -196)]
+    b2 = Draw("u_"); [b2.put("u", "gun-turret", x, y, "N") for x, y in G2_]; save(b2.layout(), "hunt_block2"); b3 = Draw("v_"); [b3.put("v", "gun-turret", x, y, "N") for x, y in bait]; save(b3.layout(), "hunt_bait")
+    fill10 = [f"  carry piercing-rounds-magazine 10 in @{x - 1},{y - 1} --name gun-turret on vulcanus" for x, y in G2_]
+    open(os.path.join(HERE, "hunt6.plan"), "w").write("\n".join(["# The third demolisher, on whose land the tungsten lies.", "from hunted_three", "on watch repeat 10s when done lured do game --file lua/hunt.lua", "[ at +2s"] + tour([(51, -166)], 1) +
+      ["  decon %s on vulcanus" % r for r in ("17,-210,74,-171", "17,-161,74,-152", "17,-170,46,-162", "56,-170,74,-162")] + [ "  at +12m"] + tour([(62, -108), (62, -84), (74, -40), (102, -42), (102, 14), (146, 24)], 1) + ["  game --file spider.lua requests gun-turret=240 piercing-rounds-magazine=3400", "  at +10m", "  game --file spider.lua list"] +
+      tour([(102, 14), (102, -42), (74, -40), (62, -84), (62, -108), (10, -148), (-20, -166), (-22, -174)], 1) + ["  paste out/hunt_block2.fkp @0,0 ghosts force on vulcanus"] + fill10 + ["  at +16m", "  game --file lua/hunt.lua", "  save block_two"] + tour([(-24, -186)], 1) +
+      ["  lured: paste out/hunt_bait.fkp @0,0 ghosts force on vulcanus"] + AMMO(bait) + ["  at +40s"] + tour([(-20, -166), (10, -148)], 1) + [l for _ in range(12) for l in ("  at +5m", "  game --file lua/lands.lua -10 -14 8 0")] + ["  save hunted_four", "  stop", "]", "end 3000m", ""]))

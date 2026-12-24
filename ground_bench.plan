@@ -1,10 +1,6 @@
-# BENCH: whose land is whose round the tungsten
+# BENCH: the ground south of the tungsten
 from start
-[ game --file lua/bench_ground.lua 0 -200 1 -199
-  game --file lua/bench_ground.lua 0 -360 1 -359
-  game --file lua/bench_ground.lua -200 -200 -199 -199
-  game --file lua/bench_ground.lua 200 -250 201 -249
-  game --file lua/lands.lua -12 -16 10 -1
+[ game --file lua/bench_ground.lua -76 -224 12 -150
   stop
 ]
 end 1h
