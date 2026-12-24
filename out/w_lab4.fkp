@@ -1,0 +1,29 @@
+fkp 3 w_lab4
+e w_lab4/1 medium-electric-pole 109,28
+e w_lab4/2 requester-chest 114,22 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":5,"name":"production-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":6,"name":"utility-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":7,"name":"agricultural-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":8,"name":"electromagnetic-science-pack","quality":"normal"}],"index":1}]}'
+e w_lab4/3 lab 117,21
+e w_lab4/4 fast-inserter 115,22 W
+e w_lab4/5 lab 115,25
+e w_lab4/6 fast-inserter 114,23 N
+e w_lab4/7 lab 111,23
+e w_lab4/8 fast-inserter 113,22 E
+e w_lab4/9 lab 113,19
+e w_lab4/10 fast-inserter 114,21 S
+e w_lab4/11 medium-electric-pole 115,23
+e w_lab4/12 medium-electric-pole 113,21
+e w_lab4/13 lab 121,21
+e w_lab4/14 inserter 119,21 W
+e w_lab4/15 lab 115,29
+e w_lab4/16 inserter 115,27 N
+e w_lab4/17 lab 113,15
+e w_lab4/18 inserter 113,17 S
+e w_lab4/19 medium-electric-pole 119,23
+e w_lab4/20 medium-electric-pole 117,27
+e w_lab4/21 medium-electric-pole 111,17
+e w_lab4/22 medium-electric-pole 110,34
+w 0 copper w_lab4/1 w_lab4/22
+w 0 copper w_lab4/11 w_lab4/1
+w 0 copper w_lab4/12 w_lab4/11
+w 0 copper w_lab4/19 w_lab4/11
+w 0 copper w_lab4/20 w_lab4/11
+w 0 copper w_lab4/21 w_lab4/12

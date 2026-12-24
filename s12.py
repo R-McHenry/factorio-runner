@@ -2,7 +2,7 @@
 make the towers and the chambers on the spot; then the works of gleba.py. Written so the bench can play the same lines (gland.plan)."""
 from gen import *
 import re
-KEEP=re.search(r'KEEP="([^"]+)"',open(H+"/s10.py").read()).group(1)+" recycling electromagnetic-science-pack planet-discovery-gleba quality-module-2 epic-quality"
+KEEP=re.search(r'KEEP="([^"]+)"',open(H+"/s10.py").read()).group(1)+" recycling electromagnetic-science-pack planet-discovery-gleba repair-pack quality-module-2 epic-quality"
 CAMP="construction-robot=50 cargo-landing-pad=1 roboport=4 storage-chest=4 burner-inserter=4 offshore-pump=2 landfill=200 medium-electric-pole=32"
 CAMPB="boiler=2 steam-engine=4 pipe=30 requester-chest=5 fast-inserter=1 big-electric-pole=5 logistic-robot=40 solid-fuel=150"      # a pod holds ten stacks: two pods
 LATER="gun-turret=36 firearm-magazine=1000 iron-chest=2 inserter=8 assembling-machine-2=2 fast-inserter=26 passive-provider-chest=10 requester-chest=13 medium-electric-pole=30 iron-plate=300 electronic-circuit=100 steel-plate=100 landfill=200 solid-fuel=200 repair-pack=50 construction-robot=20"
@@ -53,7 +53,7 @@ na: paste out/gleba_nest_a.fkp @0,0 ghosts force on gleba
 at +1m
 request @-34,-305 requester-chest steel-plate=20 electronic-circuit=6 spoilage=40 landfill=2 on gleba
 recipe @-37,-304 assembling-machine-2 agricultural-tower on gleba
-when stands agricultural-tower >= 2
+when arrived g-towers
 decon -35,-305,-35,-305 on gleba
 recipe @-37,-304 assembling-machine-2 biochamber on gleba
 at +10s
@@ -65,17 +65,47 @@ nb: paste out/gleba_nest_b.fkp @0,0 ghosts force on gleba
 at +4m
 game --file lua/clear.lua on=gleba box=-115,-372,-86,-342
 at +6m
-when stands biochamber >= 4
+when arrived g-chambers
 at +6m
 e: paste out/gleba_eggs.fkp @0,0 ghosts force on gleba'''.split("\n"))
 ON='''on fort repeat 1m when done na do game --file lua/fort.lua on=gleba n=60 low=20
+on f1 repeat 1m when done w do game --file lua/flag.lua on=gleba need=agricultural-tower:2 from=UNIT label=g-towers
+on f2 repeat 1m when done nb do game --file lua/flag.lua on=gleba need=biochamber:4 from=g-towers label=g-chambers
 on arm repeat 30s when done g do game --file lua/arm.lua on=gleba n=10 low=5'''
 if __name__=="__main__":
     AB=",".join(w.replace("=",":") for w in CAMP.split())+",spidertron:1"
+    GOODS=add(CAMP,CAMPB,LATER)
+    made="\n  ".join(mk(n,k,hand="fast-inserter",**x) for n,k,x in (("roboport",4,{}),("steam-engine",4,{}),("boiler",2,{}),("burner-inserter",4,{}),("offshore-pump",2,{}),("cargo-landing-pad",1,{}),("iron-stick",260,{}),
+        ("medium-electric-pole",70,{"copper_cable":40}),("big-electric-pole",5,{}),("landfill",400,{}),("logistic-robot",40,{}),("construction-robot",70,{}),("requester-chest",18,{}),("passive-provider-chest",10,{}),("fast-inserter",30,{}),
+        ("inserter",12,{}),("iron-chest",2,{}),("repair-pack",50,{}),("gun-turret",36,{}),("firearm-magazine",1500,{}),("assembling-machine-1",3,{}),("assembling-machine-2",3,{})))
+    plan("s12",'''# Stage 12: the landing on Gleba.
+from s11
+on fort0 repeat 3m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=40
+on keep repeat 1m when alert no-research do research {{KEEP}}
+on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+on down repeat 5m when done sail do game --file lua/spider.lua drop platform=swift over=gleba aboard={{AB}} x=-36 y=-310 {{CAMP}}
+on land repeat 1m when done sail do game --file spider.lua deploy surface=gleba x=-36 y=-310 radius=8 label=glider
+{{ON}}
+[
+  when research planet-discovery-gleba
+  {{made}}
+  when have solid-fuel >= 350
+  game --file lua/cargo.lua on=swift list=2 from=nauvis {{GOODS}}
+  sail: game --file lua/route.lua name=swift nauvis:loaded,firearm-magazine>1500 gleba:spidertron<1,quiet>1800
+  save s12a
+  when arrived glider
+  {{land(1).replace("unit=scout","unit=glider")}}
+  save s12b
+  at +1h
+  save s12
+  stop
+]
+end +600m
+''',GOODS=GOODS,made=made,KEEP=KEEP,CAMP=CAMP,AB=AB,ON=ON.replace('UNIT','glider'),land=land)
     plan("gland",'''# bench: the landing on Gleba alone (the ship moved there by hand, its hold filled free)
 from bland
-on down repeat 5m when stands agricultural-tower < 1 do game --file lua/spider.lua drop platform=swift over=gleba aboard={{AB}} x=-36 y=-310 {{CAMP}}
-on land repeat 1m when stands agricultural-tower < 1 do game --file spider.lua deploy surface=gleba x=-36 y=-310 radius=8 label=scout
+on down repeat 5m when stands radar < 2 do game --file lua/spider.lua drop platform=swift over=gleba aboard={{AB}} x=-36 y=-310 {{CAMP}}
+on land repeat 1m when stands radar < 2 do game --file spider.lua deploy surface=gleba x=-36 y=-310 radius=8 label=scout
 {{ON}}
 [
   game --file lua/gbland.lua {{add(CAMP,CAMPB,LATER)}}
@@ -86,4 +116,4 @@ on land repeat 1m when stands agricultural-tower < 1 do game --file spider.lua d
   stop
 ]
 end +4h
-''',CAMP=CAMP,add=add,CAMPB=CAMPB,LATER=LATER,AB=AB,ON=ON,land=land)
+''',CAMP=CAMP,add=add,CAMPB=CAMPB,LATER=LATER,AB=AB,ON=ON.replace('UNIT','scout'),land=land)

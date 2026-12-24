@@ -6,6 +6,7 @@ on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N g
 on mq repeat 5m when done pq do game --file lua/modules.lua on=fulgora in=recycler item=quality-module n=4 box=-54,-108,-28,-96
 on me repeat 5m when done pq do game --file lua/modules.lua on=fulgora in=electric-mining-drill item=efficiency-module n=3
 on mr repeat 5m when done pq do game --file lua/modules.lua on=fulgora in=recycler item=efficiency-module n=3 box=-72,-108,-55,-96
+on f1 repeat 5m when done pq do game --file lua/flag.lua on=fulgora need=rocket-silo:1 from=scout label=silo-ready
 on back repeat 5m when done si do game --file lua/spider.lua board surface=fulgora x=-29 y=-87
 on back2 repeat 5m when done si do game --file lua/spider.lua launch surface=fulgora x=-29 y=-87 platform=swift with=spidertron
 [
@@ -135,9 +136,10 @@ on back2 repeat 5m when done si do game --file lua/spider.lua launch surface=ful
   paste out/fulgora_accu.fkp @0,0 ghosts force on fulgora
   at +3h
   save s11a
-  when made rocket-silo >= 2
+  when arrived silo-ready
   si: paste out/fulgora_silo.fkp @0,0 ghosts force on fulgora
   at +10m
+  game --file spider.lua go -36,-94 unit=silo-ready
   recipe @-37,-93 assembling-machine-2 accumulator
   game --file lua/cargo.lua on=swift list=3 from=fulgora electromagnetic-science-pack=1000 holmium-plate=200
   game --file lua/cargo.lua pad=nauvis list=2 electromagnetic-science-pack=2000 holmium-plate=400

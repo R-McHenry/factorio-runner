@@ -1,0 +1,277 @@
+# Stage 12: the landing on Gleba.
+from s11
+on fort0 repeat 3m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=40
+on keep repeat 1m when alert no-research do research quality-module logistic-system construction-robotics gun-turret efficiency-module military military-2 stone-wall military-science-pack productivity-module physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 space-platform-thruster logistics-2 railway planet-discovery-fulgora production-science-pack utility-science-pack physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 worker-robots-storage-1 landfill planet-discovery-gleba research-speed-3 research-speed-4 quality-module-2 physical-projectile-damage-5 weapon-shooting-speed-5 automation-3 planet-discovery-vulcanus logistics-3 worker-robots-speed-3 worker-robots-storage-2 mining-productivity-1 mining-productivity-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2 recycling electromagnetic-science-pack planet-discovery-gleba repair-pack quality-module-2 epic-quality
+on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+on down repeat 5m when done sail do game --file lua/spider.lua drop platform=swift over=gleba aboard=construction-robot:50,cargo-landing-pad:1,roboport:4,storage-chest:4,burner-inserter:4,offshore-pump:2,landfill:200,medium-electric-pole:32,spidertron:1 x=-36 y=-310 construction-robot=50 cargo-landing-pad=1 roboport=4 storage-chest=4 burner-inserter=4 offshore-pump=2 landfill=200 medium-electric-pole=32
+on land repeat 1m when done sail do game --file spider.lua deploy surface=gleba x=-36 y=-310 radius=8 label=glider
+on fort repeat 1m when done na do game --file lua/fort.lua on=gleba n=60 low=20
+on f1 repeat 1m when done w do game --file lua/flag.lua on=gleba need=agricultural-tower:2 from=glider label=g-towers
+on f2 repeat 1m when done nb do game --file lua/flag.lua on=gleba need=biochamber:4 from=g-towers label=g-chambers
+on arm repeat 30s when done g do game --file lua/arm.lua on=gleba n=10 low=5
+[
+  when research planet-discovery-gleba
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=180 iron-gear-wheel=180 advanced-circuit=180
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 roboport
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_roboport_4.fkp @0,0 ghosts
+  when have roboport >= 4
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=32 pipe=20
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 steam-engine
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_steam-engine_4.fkp @0,0 ghosts
+  when have steam-engine >= 4
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 pipe=16 stone-furnace=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 boiler
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_boiler_2.fkp @0,0 ghosts
+  when have boiler >= 2
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 burner-inserter
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_burner-inserter_4.fkp @0,0 ghosts
+  when have burner-inserter >= 4
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=10 pipe=12
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 offshore-pump
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_offshore-pump_2.fkp @0,0 ghosts
+  when have offshore-pump >= 2
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=100 processing-unit=40 concrete=200
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 cargo-landing-pad
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_cargo-landing-pad_1.fkp @0,0 ghosts
+  when have cargo-landing-pad >= 1
+  request @18,28 requester-chest copper-plate=40 iron-plate=60
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 iron-stick
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_iron-stick_260.fkp @0,0 ghosts
+  when have iron-stick >= 260
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=10 iron-stick=16 copper-cable=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 medium-electric-pole
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_medium-electric-pole_70.fkp @0,0 ghosts
+  when have medium-electric-pole >= 70
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=20 iron-stick=32 copper-cable=16
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 big-electric-pole
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_big-electric-pole_5.fkp @0,0 ghosts
+  when have big-electric-pole >= 5
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 stone=200
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 landfill
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_landfill_400.fkp @0,0 ghosts
+  when have landfill >= 400
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 advanced-circuit=10 flying-robot-frame=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 logistic-robot
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_logistic-robot_40.fkp @0,0 ghosts
+  when have logistic-robot >= 40
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=10 flying-robot-frame=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 construction-robot
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_construction-robot_70.fkp @0,0 ghosts
+  when have construction-robot >= 70
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=12 advanced-circuit=10 steel-chest=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 requester-chest
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_requester-chest_18.fkp @0,0 ghosts
+  when have requester-chest >= 18
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=12 advanced-circuit=10 steel-chest=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 passive-provider-chest
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_passive-provider-chest_10.fkp @0,0 ghosts
+  when have passive-provider-chest >= 10
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=10 inserter=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 fast-inserter
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_fast-inserter_30.fkp @0,0 ghosts
+  when have fast-inserter >= 30
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=10 electronic-circuit=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 inserter
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_inserter_12.fkp @0,0 ghosts
+  when have inserter >= 12
+  request @18,28 requester-chest copper-plate=40 iron-plate=60
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 iron-chest
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_iron-chest_2.fkp @0,0 ghosts
+  when have iron-chest >= 2
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=10 electronic-circuit=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 repair-pack
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_repair-pack_50.fkp @0,0 ghosts
+  when have repair-pack >= 50
+  request @18,28 requester-chest copper-plate=40 iron-plate=80 iron-gear-wheel=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 gun-turret
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_gun-turret_36.fkp @0,0 ghosts
+  when have gun-turret >= 36
+  request @18,28 requester-chest copper-plate=40 iron-plate=60
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 firearm-magazine
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_firearm-magazine_1500.fkp @0,0 ghosts
+  when have firearm-magazine >= 1500
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=12
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 assembling-machine-1
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_assembling-machine-1_3.fkp @0,0 ghosts
+  when have assembling-machine-1 >= 3
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=10 iron-gear-wheel=20 electronic-circuit=12 assembling-machine-1=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 assembling-machine-2
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_assembling-machine-2_3.fkp @0,0 ghosts
+  when have assembling-machine-2 >= 3
+  when have solid-fuel >= 350
+  game --file lua/cargo.lua on=swift list=2 from=nauvis construction-robot=70 cargo-landing-pad=1 roboport=4 storage-chest=4 burner-inserter=4 offshore-pump=2 landfill=400 medium-electric-pole=62 boiler=2 steam-engine=4 pipe=30 requester-chest=18 fast-inserter=27 big-electric-pole=5 logistic-robot=40 solid-fuel=350 gun-turret=36 firearm-magazine=1000 iron-chest=2 inserter=8 assembling-machine-2=2 passive-provider-chest=10 iron-plate=300 electronic-circuit=100 steel-plate=100 repair-pack=50
+  sail: game --file lua/route.lua name=swift nauvis:loaded,firearm-magazine>1500 gleba:spidertron<1,quiet>1800
+  save s12a
+  when arrived glider
+  game --file lua/spider.lua drop platform=swift over=gleba x=-31 y=-306 spiders=0 boiler=2 steam-engine=4 pipe=30 requester-chest=5 fast-inserter=1 big-electric-pole=5 logistic-robot=40 solid-fuel=150
+  at +1m
+  game --file spider.lua empty x=-33 y=-312 radius=12 unit=glider
+  at +1m
+  game --file spider.lua empty x=-33 y=-312 radius=12 unit=glider
+  at +1m
+  c: paste out/gleba_camp.fkp @0,0 ghosts force on gleba
+  game --file spider.lua go -52,-301 unit=glider
+  at +6m
+  game --file spider.lua go -47,-292 unit=glider
+  at +5m
+  game --file spider.lua go -50,-309 unit=glider
+  at +5m
+  game --file spider.lua go -53,-298 unit=glider
+  at +2m
+  carry solid-fuel 50 in @-54,-306 --name requester-chest on gleba
+  carry solid-fuel 50 in @-54,-309 --name requester-chest on gleba
+  carry logistic-robot 40 in @-55,-297 --name roboport on gleba
+  at +3m
+  game --file spider.lua requests construction-robot=30 unit=glider
+  game --file spider.lua trash unrequested=yes unit=glider
+  game --file lua/cargo.lua pad=gleba list=1 gun-turret=36 firearm-magazine=1000 iron-chest=2 inserter=8 assembling-machine-2=2 fast-inserter=26 passive-provider-chest=10 requester-chest=13 medium-electric-pole=30 iron-plate=300 electronic-circuit=100 steel-plate=100 landfill=200 solid-fuel=200 repair-pack=50 construction-robot=20
+  f: paste out/gleba_far.fkp @0,0 ghosts force on gleba
+  at +2m
+  g: paste out/gleba_guard.fkp @0,0 ghosts force on gleba
+  at +4m
+  game --file lua/clear.lua on=gleba box=-100,-340,-8,-270
+  game --file lua/clear.lua on=gleba box=-84,-392,-62,-373
+  game --file lua/clear.lua on=gleba box=-8,-296,-3,-290
+  game --file lua/clear.lua on=gleba box=-18,-252,0,-228
+  at +10m
+  game --file lua/mined.lua on=gleba tech=agriculture entity=iron-stromatolite x=-6 y=-293 r=4
+  game --file lua/mined.lua on=gleba tech=yumako entity=yumako-tree x=-71 y=-375 r=4
+  game --file lua/mined.lua on=gleba tech=jellynut entity=jellystem x=-4 y=-230 r=3
+  t: paste out/gleba_towers.fkp @0,0 ghosts force on gleba
+  w: paste out/gleba_works.fkp @0,0 ghosts force on gleba
+  na: paste out/gleba_nest_a.fkp @0,0 ghosts force on gleba
+  at +1m
+  request @-34,-305 requester-chest steel-plate=20 electronic-circuit=6 spoilage=40 landfill=2 on gleba
+  recipe @-37,-304 assembling-machine-2 agricultural-tower on gleba
+  when arrived g-towers
+  decon -35,-305,-35,-305 on gleba
+  recipe @-37,-304 assembling-machine-2 biochamber on gleba
+  at +10s
+  at +20s
+  request @-34,-305 requester-chest iron-plate=120 electronic-circuit=30 nutrients=30 pentapod-egg=6 landfill=6 on gleba
+  paste fast-inserter @-35,-305 E ghosts on gleba
+  at +5m
+  nb: paste out/gleba_nest_b.fkp @0,0 ghosts force on gleba
+  at +4m
+  game --file lua/clear.lua on=gleba box=-115,-372,-86,-342
+  at +6m
+  when arrived g-chambers
+  at +6m
+  e: paste out/gleba_eggs.fkp @0,0 ghosts force on gleba
+  save s12b
+  at +1h
+  save s12
+  stop
+]
+end +600m

@@ -10,6 +10,9 @@ def filt(name,q="normal",i=1):
     if name.endswith("+"): d.update(name=name[:-1],quality="normal",comparator=">")      # "steel-plate+": anything better than normal
     elif q!="normal": d.update(quality=q,comparator="=")
     return d
+def sig(n):
+    """a signal, "NAME@QUALITY" as well"""
+    a,_,q=n.partition("@"); return {"name":a,"type":"item",**({"quality":q} if q else {})}
 class L:
     def __init__(s,name): s.name=name;s.e=[];s.poles=[];s.w=[];s.n=0;s.occ={}
     def add(s,n,x,y,d="",**kw):
@@ -23,7 +26,7 @@ class L:
         f=[{"comparator":"=","count":c,"index":i+1,"name":n.split("@")[0],"quality":(n.split("@")+["normal"])[1]} for i,(n,c) in enumerate(items.items())]
         return s.add("requester-chest",x,y,request_filters={"sections":[{"filters":f,"index":1}]},**kw)
     def hand(s,x,y,d,limit=None,kind="inserter",only=None,**kw):
-        if limit: kw.update(connect_to_logistic_network="true",logistic_condition={"comparator":"<","constant":limit[1],"first_signal":{"name":limit[0],"type":"item"}})
+        if limit: kw.update(connect_to_logistic_network="true",logistic_condition={"comparator":"<","constant":limit[1],"first_signal":sig(limit[0])})
         if only: kw.update(filters=[filt(n,i=i+1) for i,n in enumerate(only)],use_filters="true")
         return s.add(kind,x,y,d,**kw)
     def belt(s,cells_from,to,kind="transport-belt"):

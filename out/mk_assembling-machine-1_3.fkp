@@ -1,0 +1,2 @@
+fkp 3 mk_assembling-machine-1_3
+e mk_assembling-machine-1_3/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"assembling-machine-1","type":"item"}}'

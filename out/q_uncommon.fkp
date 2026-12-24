@@ -1,0 +1,21 @@
+fkp 3 q_uncommon
+e q_uncommon/1 requester-chest 62,13 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"electronic-circuit","quality":"uncommon"},{"comparator":"=","count":20,"index":2,"name":"advanced-circuit","quality":"uncommon"},{"comparator":"=","count":10,"index":3,"name":"processing-unit","quality":"uncommon"},{"comparator":"=","count":8,"index":4,"name":"quality-module","quality":"uncommon"}],"index":1}]}'
+e q_uncommon/2 assembling-machine-2 61,10 recipe=quality-module:uncommon
+e q_uncommon/3 fast-inserter 62,12 S
+e q_uncommon/4 assembling-machine-2 65,12 recipe=quality-module:uncommon
+e q_uncommon/5 fast-inserter 63,13 W
+e q_uncommon/6 assembling-machine-2 63,16 recipe=quality-module-2:uncommon
+e q_uncommon/7 fast-inserter 62,14 N
+e q_uncommon/8 assembling-machine-2 59,14 recipe=speed-module:uncommon
+e q_uncommon/9 fast-inserter 61,13 E
+e q_uncommon/10 inserter 59,11 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"quality-module","type":"item","quality":"uncommon"}}'
+e q_uncommon/11 passive-provider-chest 58,11
+e q_uncommon/12 inserter 66,14 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"quality-module","type":"item","quality":"uncommon"}}'
+e q_uncommon/13 passive-provider-chest 66,15
+e q_uncommon/14 inserter 65,15 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"quality-module-2","type":"item","quality":"uncommon"}}'
+e q_uncommon/15 inserter 58,12 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"speed-module","type":"item","quality":"uncommon"}}'
+e q_uncommon/16 medium-electric-pole 63,14
+e q_uncommon/17 medium-electric-pole 61,12
+e q_uncommon/18 medium-electric-pole 66,18
+w 0 copper q_uncommon/16 q_uncommon/18
+w 0 copper q_uncommon/17 q_uncommon/16

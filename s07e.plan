@@ -6,6 +6,7 @@ on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N g
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
 [
+  paste out/batt.fkp @0,0 ghosts
   when research solar-energy
   request @18,28 requester-chest copper-plate=40 iron-plate=60
   decon 18,29,18,29

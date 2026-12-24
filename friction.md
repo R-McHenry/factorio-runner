@@ -9,3 +9,5 @@
 - `trigger technologies` (2.1.28, bench and run): "mine-entity" (recycling by a ruin vault, tungsten carbide by a rock, and Gleba's) does not fire when construction robots take the thing down; there is no player character here to do it by hand. `lua/mined.lua` marks the technology known once the thing is really gone and we stand there.
 - Two `carry` lines into one entity: the later replaces the earlier while that is under way. A spidertron's robots never carry construction robots out of its own trunk into a roboport; a requester chest and a hand beside the port do.
 - A layout file used by two plan lines with different contents: the later write wins, and a play resumed from a checkpoint keeps the ghosts of the old file. New name for a changed layout.
+- Plan conditions (`stands`, `made`, `have` ...) see the home surface only, with no way to name another; a plan for a landing waits by time, or by a
+  spidertron renamed by a script (`arrived LABEL` is the one condition that looks everywhere; see lua/flag.lua).

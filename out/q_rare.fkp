@@ -1,0 +1,21 @@
+fkp 3 q_rare
+e q_rare/1 requester-chest 72,13 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"electronic-circuit","quality":"rare"},{"comparator":"=","count":20,"index":2,"name":"advanced-circuit","quality":"rare"},{"comparator":"=","count":10,"index":3,"name":"processing-unit","quality":"rare"},{"comparator":"=","count":8,"index":4,"name":"quality-module","quality":"rare"}],"index":1}]}'
+e q_rare/2 assembling-machine-2 71,10 recipe=quality-module:rare
+e q_rare/3 fast-inserter 72,12 S
+e q_rare/4 assembling-machine-2 75,12 recipe=quality-module:rare
+e q_rare/5 fast-inserter 73,13 W
+e q_rare/6 assembling-machine-2 73,16 recipe=quality-module-2:rare
+e q_rare/7 fast-inserter 72,14 N
+e q_rare/8 assembling-machine-2 69,14 recipe=speed-module:rare
+e q_rare/9 fast-inserter 71,13 E
+e q_rare/10 inserter 69,11 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"quality-module","type":"item","quality":"rare"}}'
+e q_rare/11 passive-provider-chest 68,11
+e q_rare/12 inserter 76,14 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"quality-module","type":"item","quality":"rare"}}'
+e q_rare/13 passive-provider-chest 76,15
+e q_rare/14 inserter 75,15 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"quality-module-2","type":"item","quality":"rare"}}'
+e q_rare/15 inserter 68,12 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"speed-module","type":"item","quality":"rare"}}'
+e q_rare/16 medium-electric-pole 73,14
+e q_rare/17 medium-electric-pole 71,12
+e q_rare/18 medium-electric-pole 66,18
+w 0 copper q_rare/17 q_rare/18
+w 0 copper q_rare/16 q_rare/17

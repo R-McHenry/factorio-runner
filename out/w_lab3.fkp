@@ -1,0 +1,23 @@
+fkp 3 w_lab3
+e w_lab3/1 medium-electric-pole 104,36
+e w_lab3/2 medium-electric-pole 110,34
+e w_lab3/3 requester-chest 114,40 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":5,"name":"production-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":6,"name":"utility-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":7,"name":"agricultural-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":8,"name":"electromagnetic-science-pack","quality":"normal"}],"index":1}]}'
+e w_lab3/4 lab 117,39
+e w_lab3/5 fast-inserter 115,40 W
+e w_lab3/6 lab 115,43
+e w_lab3/7 fast-inserter 114,41 N
+e w_lab3/8 lab 111,41
+e w_lab3/9 fast-inserter 113,40 E
+e w_lab3/10 lab 113,37
+e w_lab3/11 fast-inserter 114,39 S
+e w_lab3/12 medium-electric-pole 115,41
+e w_lab3/13 medium-electric-pole 113,39
+e w_lab3/14 lab 121,39
+e w_lab3/15 inserter 119,39 W
+e w_lab3/16 lab 115,47
+e w_lab3/17 inserter 115,45 N
+e w_lab3/18 lab 113,33
+e w_lab3/19 inserter 113,35 S
+e w_lab3/20 medium-electric-pole 119,41
+e w_lab3/21 medium-electric-pole 117,45
+e w_lab3/22 medium-electric-pole 111,35

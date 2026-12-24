@@ -1,0 +1,30 @@
+fkp 3 east2
+e east2/1 medium-electric-pole 66,18
+e east2/2 medium-electric-pole 67,20
+e east2/3 medium-electric-pole 93,17
+e east2/4 medium-electric-pole 103,22
+e east2/5 requester-chest 98,14 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":5,"name":"battery","quality":"normal"},{"comparator":"=","count":6,"index":6,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":4,"index":7,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+e east2/6 assembling-machine-2 101,13 recipe=flying-robot-frame
+e east2/7 fast-inserter 99,14 W
+e east2/8 assembling-machine-2 99,17 recipe=utility-science-pack
+e east2/9 fast-inserter 98,15 N
+e east2/10 assembling-machine-2 97,11 recipe=utility-science-pack
+e east2/11 fast-inserter 98,13 S
+e east2/12 assembling-machine-2 95,15 recipe=flying-robot-frame
+e east2/13 fast-inserter 97,14 E
+e east2/14 inserter 100,15 N
+e east2/15 inserter 96,13 S
+e east2/16 inserter 101,16 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e east2/17 passive-provider-chest 102,16
+e east2/18 inserter 95,12 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e east2/19 passive-provider-chest 94,12
+e east2/20 medium-electric-pole 99,15
+e east2/21 medium-electric-pole 97,13
+e east2/22 medium-electric-pole 67,25
+e east2/23 big-electric-pole 90,12
+w 0 copper east2/2 east2/22
+w 0 copper east2/1 east2/2
+w 0 copper east2/3 east2/23
+w 0 copper east2/21 east2/3
+w 0 copper east2/20 east2/21
+w 0 copper east2/4 east2/20

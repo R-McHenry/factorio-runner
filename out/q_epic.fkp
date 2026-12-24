@@ -1,0 +1,21 @@
+fkp 3 q_epic
+e q_epic/1 requester-chest 82,13 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"electronic-circuit","quality":"epic"},{"comparator":"=","count":20,"index":2,"name":"advanced-circuit","quality":"epic"},{"comparator":"=","count":10,"index":3,"name":"processing-unit","quality":"epic"},{"comparator":"=","count":8,"index":4,"name":"quality-module","quality":"epic"}],"index":1}]}'
+e q_epic/2 assembling-machine-2 81,10 recipe=quality-module:epic
+e q_epic/3 fast-inserter 82,12 S
+e q_epic/4 assembling-machine-2 85,12 recipe=quality-module:epic
+e q_epic/5 fast-inserter 83,13 W
+e q_epic/6 assembling-machine-2 83,16 recipe=quality-module-2:epic
+e q_epic/7 fast-inserter 82,14 N
+e q_epic/8 assembling-machine-2 79,14 recipe=speed-module:epic
+e q_epic/9 fast-inserter 81,13 E
+e q_epic/10 inserter 79,11 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"quality-module","type":"item","quality":"epic"}}'
+e q_epic/11 passive-provider-chest 78,11
+e q_epic/12 inserter 86,14 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"quality-module","type":"item","quality":"epic"}}'
+e q_epic/13 passive-provider-chest 86,15
+e q_epic/14 inserter 85,15 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"quality-module-2","type":"item","quality":"epic"}}'
+e q_epic/15 inserter 78,12 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"speed-module","type":"item","quality":"epic"}}'
+e q_epic/16 medium-electric-pole 83,14
+e q_epic/17 medium-electric-pole 81,12
+e q_epic/18 big-electric-pole 90,12
+w 0 copper q_epic/16 q_epic/18
+w 0 copper q_epic/17 q_epic/16
