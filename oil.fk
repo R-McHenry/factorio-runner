@@ -1,0 +1,16 @@
+# The fluid side: three wells, two refineries, water from the lake, and the chemical plants that stand on the blue ring.
+# Their solids go by the ring's own hands (make_blue.py).
+import Pumpjack, Refinery, ChemPlant from "machines.fk"
+import OffshorePump from "power.fk"
+w1 = Pumpjack @(6, -10)
+w2 = Pumpjack @(11, -10)
+w3 = Pumpjack @(16, -10)
+r1 = Refinery<recipe=basic-oil-processing> @(-34, -21)
+r2 = Refinery<recipe=basic-oil-processing> @(-26, -21)
+sea = OffshorePump @(-42, -29, rot 0)
+p1 = ChemPlant<recipe=plastic-bar> @(-48, -12, rot 1)
+p2 = ChemPlant<recipe=plastic-bar> @(-48, -9, rot 1)
+s1 = ChemPlant<recipe=sulfur> @(-48, -5, rot 1)
+net crude: w1.out, w2.out, w3.out -> r1.in2, r2.in2
+net gas: r1.out3, r2.out3 -> p1.in1, p2.in1, s1.in2
+net water: sea.out -> s1.in1

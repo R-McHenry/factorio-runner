@@ -93,6 +93,16 @@ class Lay:
                     m = mid(e["name"], e["x"], e["y"], e["d"]); b = min(mine, key=lambda p: math.dist(P[p], m))
                     if math.dist(P[b], m) > 9: print("  TOO FAR for the count:", k)
                     s.w.append(f"w 0 red {b} {k}")
+    def take_in(s, file, tag):
+        """What the toolkit's router compiled, entity by entity, as it wrote it."""
+        for l in open(file):
+            w = l.rstrip("\n").split(" ", 4)
+            if w[0] != "e": continue
+            x, y = map(int, w[3].split(",")); rest = (w[4] if len(w) > 4 else ""); d = "N"
+            if rest[:2].strip() in ("E", "S", "W"): d, rest = rest[0], rest[2:]
+            import re
+            rest = re.sub(r"\s*\bnet=\S+", "", rest).strip()
+            k = s.put(w[2], x, y, d, tag=tag); s.e[k]["raw"] = rest
     def powered(s):
         cov = set()
         for k in s.poles:
@@ -111,6 +121,7 @@ class Lay:
         L += [w for w in s.w if w.split()[3].split("#")[0] in keep and w.split()[4].split("#")[0] in keep]
         for k in sorted(keep):
             e = s.e[k]; a = "".join(f" {n}={v if isinstance(v, (int, str)) and not isinstance(v, bool) else (str(v).lower() if isinstance(v, bool) else chr(39) + js(v) + chr(39))}" for n, v in e["a"].items())
+            a += " " + e["raw"] if e.get("raw") else ""
             L.append(f"e {k} {e['name']} {e['x']},{e['y']}{'' if e['d'] == 'N' else ' ' + e['d']}{a}")
         open(f"{OUT}/{name}.fkp", "w").write("\n".join(L) + "\n")
         return collections.Counter(s.e[k]["name"] for k in keep)

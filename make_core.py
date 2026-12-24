@@ -48,9 +48,10 @@ R.pole(GX + 1, 64);
 # labs at the top
 R.labs(to, -39, 3); R.labs(to, -35, 3); R.pole(-37, 9)
 # what robots bring
-for k, (it, n, lim) in enumerate([("coal", 100, 60), ("coal", 100, 60)]): R.ask(li, -37 + k, it, n, lim)
-for k, (it, n, lim) in enumerate([("iron-plate", 50, 150), ("copper-plate", 50, 100), ("copper-ore", 50, 60), ("iron-ore", 50, 100)]): R.ask(ui, -33 + (0 if k < 0 else k + 2), it, n, lim, tag="lend")
-R.ask(eo, 36, "stone", 50, 40); R.ask(li, -33, "transport-belt", 5, 6, tag="lend"); R.limits["transport-belt"] = 14
+if '--opening' in sys.argv:
+    for k, (it, n, lim) in enumerate([("coal", 100, 60), ("coal", 100, 60)]): R.ask(li, -37 + k, it, n, lim)
+    for k, (it, n, lim) in enumerate([("iron-plate", 50, 150), ("copper-plate", 50, 100), ("copper-ore", 50, 60), ("iron-ore", 50, 100)]): R.ask(ui, -33 + (0 if k < 0 else k + 2), it, n, lim, tag="lend")
+    R.ask(eo, 36, "stone", 50, 40); R.ask(li, -33, "transport-belt", 5, 6, tag="lend"); R.limits["transport-belt"] = 14
 # ports
 L.put("roboport", -23, 54, tag="port1"); L.put("roboport", 33, 47, tag="port2"); L.pole(-24, 51, tag="line")
 L.line((-31, 47), (-24, 51)); 

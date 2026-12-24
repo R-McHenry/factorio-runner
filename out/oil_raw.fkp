@@ -1,0 +1,90 @@
+fkp 3 oil
+inst p1 module origin -48,-12 rot 1 box -1,-1,1,1
+inst p1/m literal origin -48,-12 rot 1
+inst p2 module origin -48,-9 rot 1 box -1,-1,1,1
+inst p2/m literal origin -48,-9 rot 1
+inst r1 module origin -34,-21 rot 0 box -2,-2,2,2
+inst r1/m literal origin -34,-21 rot 0
+inst r2 module origin -26,-21 rot 0 box -2,-2,2,2
+inst r2/m literal origin -26,-21 rot 0
+inst s1 module origin -48,-5 rot 1 box -1,-1,1,1
+inst s1/m literal origin -48,-5 rot 1
+inst sea module origin -42,-29 rot 0 box 0,0,0,0
+inst sea/m literal origin -42,-29 rot 0
+inst w1 module origin 6,-10 rot 0 box -1,-1,1,1
+inst w1/m literal origin 6,-10 rot 0
+inst w2 module origin 11,-10 rot 0 box -1,-1,1,1
+inst w2/m literal origin 11,-10 rot 0
+inst w3 module origin 16,-10 rot 0 box -1,-1,1,1
+inst w3/m literal origin 16,-10 rot 0
+net crude
+net gas
+net water
+e p1/m/m chemical-plant -48,-12 E recipe=plastic-bar
+e p2/m/m chemical-plant -48,-9 E recipe=plastic-bar
+e r1/m/m oil-refinery -34,-21 recipe=basic-oil-processing
+e r2/m/m oil-refinery -26,-21 recipe=basic-oil-processing
+e s1/m/m chemical-plant -48,-5 E recipe=sulfur
+e sea/m/m offshore-pump -42,-29
+e w1/m/m pumpjack 6,-10
+e w2/m/m pumpjack 11,-10
+e w3/m/m pumpjack 16,-10
+e ~crude/g0 pipe-to-ground -24,-12 W net=crude
+e ~crude/g1 pipe-to-ground -16,-12 E net=crude
+e ~crude/g2 pipe-to-ground -15,-12 W net=crude
+e ~crude/g3 pipe-to-ground -5,-12 E net=crude
+e ~crude/g4 pipe-to-ground -4,-12 W net=crude
+e ~crude/g5 pipe-to-ground 6,-12 E net=crude
+e ~crude/g6 pipe-to-ground -32,-18 W net=crude
+e ~crude/g7 pipe-to-ground -26,-18 E net=crude
+e ~crude/p0 pipe 12,-12 W net=crude
+e ~crude/p1 pipe 11,-12 W net=crude
+e ~crude/p2 pipe 10,-12 W net=crude
+e ~crude/p3 pipe 9,-12 W net=crude
+e ~crude/p4 pipe 8,-12 W net=crude
+e ~crude/p5 pipe 7,-12 W net=crude
+e ~crude/p6 pipe 17,-12 W net=crude
+e ~crude/p7 pipe 16,-12 W net=crude
+e ~crude/p8 pipe 15,-12 W net=crude
+e ~crude/p9 pipe 14,-12 W net=crude
+e ~crude/p10 pipe 13,-12 W net=crude
+e ~crude/p11 pipe -25,-18 W net=crude
+e ~crude/p12 pipe -25,-17 W net=crude
+e ~crude/p13 pipe -25,-16 W net=crude
+e ~crude/p14 pipe -25,-15 W net=crude
+e ~crude/p15 pipe -25,-14 W net=crude
+e ~crude/p16 pipe -25,-13 W net=crude
+e ~crude/p17 pipe -25,-12 W net=crude
+e ~crude/p18 pipe -33,-18 W net=crude
+e ~gas/g0 pipe-to-ground -25,-24 E net=gas
+e ~gas/g1 pipe-to-ground -31,-24 W net=gas
+e ~gas/g2 pipe-to-ground -46,-14 S net=gas
+e ~gas/g3 pipe-to-ground -46,-23 net=gas
+e ~gas/g4 pipe-to-ground -45,-24 W net=gas
+e ~gas/g5 pipe-to-ground -35,-24 E net=gas
+e ~gas/g6 pipe-to-ground -45,-5 S net=gas
+e ~gas/g7 pipe-to-ground -45,-9 net=gas
+e ~gas/p0 pipe -24,-24 W net=gas
+e ~gas/p1 pipe -32,-24 W net=gas
+e ~gas/p2 pipe -46,-13 W net=gas
+e ~gas/p3 pipe -46,-24 W net=gas
+e ~gas/p4 pipe -34,-24 W net=gas
+e ~gas/p5 pipe -33,-24 W net=gas
+e ~gas/p6 pipe -46,-10 W net=gas
+e ~gas/p7 pipe -45,-10 W net=gas
+e ~gas/p8 pipe -45,-11 W net=gas
+e ~gas/p9 pipe -45,-12 W net=gas
+e ~gas/p10 pipe -45,-13 W net=gas
+e ~gas/p11 pipe -46,-4 W net=gas
+e ~gas/p12 pipe -45,-4 W net=gas
+e ~water/g0 pipe-to-ground -42,-8 S net=water
+e ~water/g1 pipe-to-ground -42,-17 net=water
+e ~water/g2 pipe-to-ground -42,-18 S net=water
+e ~water/g3 pipe-to-ground -42,-27 net=water
+e ~water/p0 pipe -46,-6 W net=water
+e ~water/p1 pipe -46,-7 W net=water
+e ~water/p2 pipe -45,-7 W net=water
+e ~water/p3 pipe -44,-7 W net=water
+e ~water/p4 pipe -43,-7 W net=water
+e ~water/p5 pipe -42,-7 W net=water
+e ~water/p6 pipe -42,-28 W net=water
