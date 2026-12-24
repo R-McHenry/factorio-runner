@@ -157,9 +157,9 @@ def steps():
         ("wells, bricks", all_of(P["wells"], P["bricks"]), {2: ("chemical-plant", HEAVY, 2)}, (9, 43, 1, 3)),   # the red packs' requester goes to the oil
         ("bench 2: refinery", Cell(), {2: ("oil-refinery", dict(HEAVY, **{"stone-brick": 10}), 1)}, None, {"chemical-plant": 2}),
         ("oil", all_of(P["oil"]), {}),
-        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", REDS, 100), 1: ENGINE, 7: ("assembling-machine-2", AM2, 43)}, None, {"plastic-bar": 10}),
+        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", REDS, 100), 1: ENGINE, 7: ("assembling-machine-2", AM2, 54)}, None, {"plastic-bar": 10}),
         # the second generation of the packs organ: laid over its first cell, and from there cell by cell
-        ("packs II", Cell().merge(flower2(territory.PACKS2, linked=False)[0], 22, 36, "ii_"), {}, None, {"assembling-machine-2": 39}),
+        ("packs II", Cell().merge(flower2(territory.PACKS2, linked=False)[0], 22, 36, "ii_"), {}, None, {"assembling-machine-2": 50}),       # 39 for the packs, 10 for the benches after
         ("blue packs", all_of(P["blue"]), {5: BLUE, 7: BLUE, 4: ("advanced-circuit", REDS, 100), 0: ENGINE}, None,
          {"advanced-circuit": 6, "engine-unit": 4, "sulfur": 2}),
         # both stocks full: one maker of each is enough, and the other bench is free. The recipe works once

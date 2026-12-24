@@ -15,8 +15,8 @@ def tile(parent=None, mortal=True):
         c.add(f"w{i}", "electric-mining-drill", 0, y, E), c.add(f"e{i}", "electric-mining-drill", 4, y, W)
         c.add(f"c{i}", "passive-provider-chest", 3, y + 1)
     c.add("pole", M, 3, 3)
-    spots = [(0, 6, E), (2, 6, E), (4, 6, E), (6, 6, S)]
-    small = [(x, y) for x in range(5) for y in (7, 8)] + [(3, 5), (3, 2)]
+    spots = [(x, 6, S) for x in range(4)]        # row 6 is the last the pole gives power to
+    small = [(5, 6), (6, 6), (5, 7), (6, 7)] + [(x, 8) for x in range(6)] + [(3, 5), (3, 2)]
     bill = {"electric-mining-drill": 4, M: 1, "blueprint-deployer": 5, "constant-combinator": 4, "decider-combinator": 5, "area-scanner": 5, "passive-provider-chest": 2}
     for i, (k, dx, dy) in enumerate(SIDES):
         (ax, ay), (bx, by), (ex, ey) = small[3 * i:3 * i + 3]
@@ -33,8 +33,8 @@ def tile(parent=None, mortal=True):
         c.wire(f, OGREEN, k + "dep", GREEN), c.green(k + "dep", k + "say")
         c.red(f, "pole"), c.red(k + "dep", "pole")
     if mortal:      # N is there once the eye has looked: then no ore means no ore
-        c.add("knife", "blueprint-deployer", 6, 8), c.add("self", "area-scanner", 3, 0, **scanner(-3, 0, TW, TH))
-        c.add("end", "decider-combinator", 5, 7, S, **decider([(o, "=", 0) for o in ORES] + [("N", ">", 20)],
+        c.add("knife", "blueprint-deployer", 6, 8), c.add("self", "area-scanner", 3, 0, **scanner(-3, 0, TW, TH - 2))     # the two last rows are the neighbour's to dig
+        c.add("end", "decider-combinator", 4, 6, S, **decider([(o, "=", 0) for o in ORES] + [("N", ">", 20)],
               out=[("deconstruction-planner", 1), ("X", -3), ("Y", -4), ("W", TW), ("H", TH), ("I", 2)]))
         c.wire("end", GREEN, "self", GREEN), c.wire("end", OGREEN, "knife", GREEN)
     if parent is not None:
@@ -68,7 +68,7 @@ if __name__ == "__main__":
       local q=S.find_entities_filtered{{name='storage-chest',position={{{x0}+11.5,{y0}-14.5}}}}[1]
       for n,k in pairs{{{','.join(f"['{n}']={v * (TILES if n != M else 60)}" for n, v in bill.items())}}} do q.insert{{name=n,count=k}} end
       rcon.print(#S.find_entities_filtered{{name='electric-mining-drill'}})"""))
-    g.genome(x0, y0 + 7, encode(book([tile(i, mortal).page(SIDES[i][0]) for i in range(4)], "nomad")))
+    g.genome(x0 + 5, y0 + 6, encode(book([tile(i, mortal).page(SIDES[i][0]) for i in range(4)], "nomad")))
     rows = []
     for m in range(0, 240, 2):
         g.run(2)
