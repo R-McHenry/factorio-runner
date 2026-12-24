@@ -21,3 +21,10 @@ if __name__ == "__main__":
 def load(n=12, prec="one_minute"):
     """MW made and used on the main grid, by machine"""
     return jl(f"""local p=S.find_entities_filtered{{name='roboport'}}[1] local q=S.find_entities_filtered{{type='electric-pole',position=p.position,radius=30}}[1] local st=q.electric_network_statistics local r={{}} for _,c in pairs{{'input','output'}} do local t={{}} for k in pairs(c=='input' and st.input_counts or st.output_counts) do local n=type(k)=='string' and k or k t[#t+1]={{n,math.floor(st.get_flow_count{{name=n,category=c,precision_index=defines.flow_precision_index.{prec},count=false}}*60/1e4)/100}} end table.sort(t,function(a,b) return a[2]>b[2] end) local o={{}} for i=1,math.min({n},#t) do o[i]=t[i][1]..' '..t[i][2] end r[c]=o end R=r""")
+def stores(*names):
+    """what the chests of these stations hold"""
+    q = "{" + ",".join(f"['{n}']=1" for n in names) + "}"
+    for r in jl(f"R={{}} local Q={q} for _,s in pairs(S.find_entities_filtered{{name='train-stop'}}) do if Q[s.backer_name] then local t={{}} for _,c in pairs(S.find_entities_filtered{{type={{'container','logistic-container'}},area={{{{s.position.x-9,s.position.y-32}},{{s.position.x+13,s.position.y+32}}}}}}) do for _,i in pairs(c.get_inventory(1).get_contents()) do t[i.name]=(t[i.name] or 0)+i.count end end R[#R+1]={{s.backer_name,t}} end end"): print("  ", *r)
+def round_(word=""):
+    """trains whose group holds the word: state, goal, place, load"""
+    for r in jl(f"R={{}} for _,t in pairs(game.train_manager.get_trains{{}}) do local s=t.get_schedule() if s.group:find('{word}') then local c={{}} for _,i in pairs(t.get_contents()) do c[#c+1]=i.name..' '..i.count end R[#R+1]={{s.group,t.state,s.get_records()[s.current].station,math.floor(t.front_stock.position.x),table.concat(c,', ')}} end end"): print("  ", *r)

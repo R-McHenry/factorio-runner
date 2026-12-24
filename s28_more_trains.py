@@ -60,6 +60,13 @@ NORTH_L = [(200, -48), (206, -48), (232, -48), (238, -44), (188, -52), (180, -52
 def laser_posts(pts, name="laser posts"):
     """lasers, each with its own medium pole beside it"""
     p = lasers(pts, name); poles(p, [(x+2, y+1) for x, y in pts]); return p
+def west_to_blue():
+    """the second copper train of the west leaves its group and brings copper to the blue works; it keeps its load and its interrupts"""
+    print(lua("""local best for _,t in pairs(game.train_manager.get_trains{}) do local s=t.get_schedule() if s.group=='West plates' and (not best or t.get_item_count('copper-plate')>best.get_item_count('copper-plate')) then best=t end end best.get_schedule().group='Copper to blue' P(best.id,best.get_schedule().group,best.get_schedule().interrupt_count)"""))
+    return calls("Copper to blue", [("Copper", {"copper-plate": 3900}, 60), ("Blue works metals", "empty", 90)], "Blue works metals")
+def quick_hands(x0, y0, x1, y1, to="fast-inserter"):
+    """plain hands in a box go up to fast ones; their filters stay"""
+    return lua(f"local k=0 for _,e in pairs(S.find_entities_filtered{{name='inserter',force=F,area={{{{{x0},{y0}}},{{{x1},{y1}}}}}}}) do if e.order_upgrade{{target='{to}',force=F}} then k=k+1 end end P(k)")
 def more_steam(rows=range(8, 12), side="E"):
     """further boiler rows on the steam plant's own belt, south of the first eight; each half row is 1.8 MW"""
     from s22_steam import BX, Y0
