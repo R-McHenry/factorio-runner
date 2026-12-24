@@ -97,4 +97,83 @@ from rg
   bl: paste out/blue.fkp @0,0 ghosts
   p5: paste out/port5.fkp @0,0 ghosts
 ]
-end 52m
+[ # blue studies
+  when research chemical-science-pack
+  research advanced-oil-processing lubricant electric-engine processing-unit robotics logistic-robotics low-density-structure
+  when research robotics
+  research advanced-material-processing-2 rocket-fuel rocket-silo
+]
+[ # the second half of the oil
+  when built bl and made chemical-plant >= 3
+  when research advanced-oil-processing
+  cr: paste out/crack.fkp @0,0 ghosts
+  when built cr
+  recipe @10,-17 oil-refinery advanced-oil-processing
+  recipe @20,-17 oil-refinery advanced-oil-processing
+  when research electric-engine
+  lu: paste out/lube.fkp @0,0 ghosts
+  tp: paste out/taps.fkp @0,0 ghosts
+  when research processing-unit
+  e2: paste out/ec2.fkp @0,0 ghosts
+  pu: paste out/pu.fkp @0,0 ghosts
+  when built pu
+  carry iron-plate 40 in @30,-74 --name iron-chest
+  carry sulfur 200 in @30,-74 --name iron-chest
+]
+[ # concrete all the while
+  when research concrete and built bl
+  co: paste out/concrete.fkp @0,0 ghosts
+]
+[ # chests of our own, once they are known
+  when research logistic-robotics and made chemical-plant >= 9
+  recipe @58,-1 assembling-machine-1 steel-chest
+  when made steel-chest >= 14
+  recipe @58,-1 assembling-machine-1 passive-provider-chest
+  carry steel-chest 14 in @58,-1
+  carry advanced-circuit 14 in @58,-1
+]
+[ # the rocket's goods
+  when research low-density-structure
+  ld: paste out/lds.fkp @0,0 ghosts
+  when research rocket-fuel
+  fu: paste out/fuel.fkp @0,0 ghosts
+]
+[ # the silo's bench and the platform's floor, filled while the last study runs
+  when research robotics
+  recipe @32,-1 assembling-machine-1 iron-chest
+  when made iron-chest >= 14
+  recipe @32,-1 assembling-machine-1 transport-belt
+  when research rocket-fuel
+  fo: paste out/found.fkp @0,0 ghosts
+  sb: paste out/silob.fkp @0,0 ghosts
+  when built sb
+  carry steel-plate 334 in @50,-29 --name iron-chest
+  carry steel-plate 334 in @50,-28 --name iron-chest
+  carry steel-plate 334 in @50,-27 --name iron-chest
+  carry concrete 334 in @56,-29 --name iron-chest
+  carry concrete 334 in @56,-28 --name iron-chest
+  carry concrete 334 in @56,-27 --name iron-chest
+  carry processing-unit 200 in @50,-28 --name iron-chest
+  carry pipe 100 in @50,-29 --name iron-chest
+  carry electric-engine-unit 200 in @56,-28 --name iron-chest
+  when built fo
+  carry steel-plate 200 in @30,-14 --name iron-chest
+  carry steel-plate 200 in @34,-14 --name iron-chest
+  carry steel-plate 200 in @38,-14 --name iron-chest
+  carry steel-plate 200 in @42,-14 --name iron-chest
+  carry steel-plate 200 in @46,-14 --name iron-chest
+  carry steel-plate 200 in @50,-14 --name iron-chest
+  carry copper-cable 200 in @30,-14 --name iron-chest
+  carry copper-cable 200 in @34,-14 --name iron-chest
+  carry copper-cable 200 in @38,-14 --name iron-chest
+  carry copper-cable 200 in @42,-14 --name iron-chest
+  carry copper-cable 200 in @46,-14 --name iron-chest
+  carry copper-cable 200 in @50,-14 --name iron-chest
+  carry steel-plate 20 in @56,-11 --name iron-chest
+  carry processing-unit 20 in @56,-11 --name iron-chest
+  when made rocket-silo >= 1
+  si: paste out/silo.fkp @0,0 ghosts
+  when made space-platform-starter-pack >= 1
+  warn "the pack is made"
+]
+end 1h20m
