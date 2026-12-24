@@ -31,6 +31,15 @@ ac = W.layer("acidhands")               # one long hand of sulfur held all acid,
 W.occ.pop((192, 96), None)
 for y in (96, 97): ac.put("transport-belt", 192, y, "S", force=True)
 ac.put("long-handed-inserter", 190, 97, "E"); ac.cover(MP); ac.write()
+l3 = W.layer("lasermake")              # two makers gave four lasers a minute
+LM = []
+for x, y in spots(3, 6, 139, 100, 190, 176):
+    if len(LM) < 3 and abs(x + 1 - 166) < 24 and all(abs(x + 1 - a) > 3 or abs(y + 1 - b) > 6 for a, b in LM): LM.append((x + 1, y + 1))
+print("laser makers", LM)
+for x, y in LM: bench(l3, x, y, "laser-turret", 100, dict(steel_plate=60, battery=36, electronic_circuit=60), bar=5)
+l3.cover(MP); l3.write()
+nf = W.layer("lasers11")                # the raids on the western copper come from the north, over (-384,140)
+guns_at(nf, [(-392, 166, 9), (-376, 166, 9), (-366, 176, 6), (-406, 170, 6)]); nf.cover(MP); nf.write()
 wa = Layer(W, "westall")                # all that stands in the west but the poles (a pasted pole loses wires): laid again when a raid has passed
 for l in list(W.layers.values()):
     for k, (n, x, y, d, a) in list(l.e.items()):
@@ -38,3 +47,12 @@ for l in list(W.layers.values()):
 wa.write()
 c1 = W.layer("creep1")                  # nine spawners stand 40 tiles east of the western copper: lasers within reach of the first four
 guns_at(c1, [(-353, 194, 9)]); c1.cover(MP); c1.write()
+for y in (98,):                         # a third hand of sulfur
+    ac.put("transport-belt", 192, y, "S"); ac.put("long-handed-inserter", 190, y, "E")
+ac.cover(MP); ac.write()
+hr = W.layer("lasers12")                # home's own ring: a raid went through the arrays at 17h55
+guns_at(hr, [(-40, 2, 4), (-36, 66, 4), (-50, 84, 4), (-6, 72, 4), (-46, -20, 3), (30, -42, 3), (100, -26, 3)]); hr.cover(MP); hr.write()
+r5 = Layer(W, "row54")
+for (x, y), v in list(W.occ.items()):
+    if y == 54 and -25 <= x <= 24 and v[0] == "transport-belt": r5.put("transport-belt", x, y, v[3], force=True)
+r5.write(); g5 = Layer(W, "gate55"); g5.put("transport-belt", -25, 55, "N", force=True); g5.write()

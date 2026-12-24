@@ -1,0 +1,20 @@
+fkp 3 lasermake
+inst b literal origin 0,0 rot 0
+w 0 copper b/16 b/17
+e b/1 assembling-machine-2 143,101 recipe=laser-turret
+e b/2 fast-inserter 142,103 S
+e b/3 requester-chest 142,104 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":60},{"index":2,"name":"battery","quality":"normal","comparator":"=","count":36},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":60}]}]}'
+e b/4 fast-inserter 144,103 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"laser-turret"},"comparator":"<","constant":100}'
+e b/5 passive-provider-chest 144,104 bar=5
+e b/6 assembling-machine-2 147,101 recipe=laser-turret
+e b/7 fast-inserter 146,103 S
+e b/8 requester-chest 146,104 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":60},{"index":2,"name":"battery","quality":"normal","comparator":"=","count":36},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":60}]}]}'
+e b/9 fast-inserter 148,103 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"laser-turret"},"comparator":"<","constant":100}'
+e b/10 passive-provider-chest 148,104 bar=5
+e b/11 assembling-machine-2 151,101 recipe=laser-turret
+e b/12 fast-inserter 150,103 S
+e b/13 requester-chest 150,104 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":60},{"index":2,"name":"battery","quality":"normal","comparator":"=","count":36},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":60}]}]}'
+e b/14 fast-inserter 152,103 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"laser-turret"},"comparator":"<","constant":100}'
+e b/15 passive-provider-chest 152,104 bar=5
+e b/16 medium-electric-pole 149,100
+e b/17 medium-electric-pole 145,102
