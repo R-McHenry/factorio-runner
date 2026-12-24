@@ -1,0 +1,18 @@
+# bench, free goods and free tungsten: the seat on Vulcanus
+from start
+[
+  game --file lua/bench_vulc.lua step=ground
+  paste out/v0_seed.fkp @0,0 ghosts force on vulcanus
+  at +5s
+  game --file lua/bench_vulc.lua bill={"big-electric-pole":4,"roboport":2,"solar-panel":18,"medium-electric-pole":22,"accumulator":6,"pumpjack":1,"assembling-machine-2":3,"inserter":20,"requester-chest":11,"passive-provider-chest":8,"pipe":18,"electric-mining-drill":2,"offshore-pump":1,"foundry":4,"steel-chest":1,"lab":5}
+  a: paste out/v1a_power.fkp @0,0 ghosts force on vulcanus
+  when built a
+  b: paste out/v1b_carbide.fkp @0,0 ghosts force on vulcanus
+  when built b
+  c: paste out/v1c_foundries.fkp @0,0 ghosts force on vulcanus
+  d: paste out/v1d_labs.fkp @0,0 ghosts force on vulcanus
+  when built c
+  at +40m
+  save v1
+]
+end +120m

@@ -45,6 +45,12 @@ from p14a
   n_b: warn "the outpost's chests are in stock"
 ]
 [
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_floor2.fkp @0,0 ghosts               # the starter pack is made: the workshop goes back to floor
+  paste out/_shop_floor.fkp @0,0 ghosts
+  when have space-platform-foundation >= 570
+  save p14c
   game --file ../fk/library/platform.lua create name=wren planet=fulgora
   when used space-platform-starter-pack >= 2
   decon -23,-118,-23,-118

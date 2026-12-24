@@ -68,6 +68,6 @@ w 0 copper P_-57_-113 P_-63_-109
 w 0 copper P_-46_-98 P_-47_-90
 e k1 assembling-machine-2 -22,-111 recipe=solar-panel
 e k2 inserter -23,-113
-e k3 requester-chest -23,-114 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e k3 requester-chest -23,-114 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}],"trash_not_requested":true}'
 e k4 inserter -21,-113 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"solar-panel"},"constant":10,"comparator":"<"}'
 e k5 passive-provider-chest -21,-114 bar=20

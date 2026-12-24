@@ -1,0 +1,7 @@
+-- BENCH ONLY: the seat on Vulcanus: ARGS step=ground | bill=JSON : revives the ghosts there, gives robots and the bill free
+local f=game.forces.player local pl=game.planets.vulcanus
+if ARGS.kv.step=='ground' then for _,t in pairs{'planet-discovery-vulcanus','metallurgic-science-pack','foundry','tungsten-carbide','logistic-system','efficiency-module','fluid-handling','lubricant','calcite-processing','electromagnetic-science-pack','utility-science-pack','production-science-pack','physical-projectile-damage-2'} do if f.technologies[t] then f.technologies[t].research_recursive() end end local s=pl.surface or pl.create_surface() s.request_to_generate_chunks({110,10},4) s.force_generate_chunk_requests() rcon.print('ground') return end
+local s=pl.surface for i=1,3 do for _,g in pairs(s.find_entities_filtered{name='entity-ghost'}) do g.revive() end end
+for _,r in pairs(s.find_entities_filtered{name='roboport'}) do r.insert{name='logistic-robot',count=50} r.insert{name='construction-robot',count=50} end
+local bill=helpers.json_to_table(ARGS.kv.bill) bill['tungsten-ore']=1500 bill['carbon']=600 bill['lubricant-barrel']=2 bill['steel-plate']=200 bill['electronic-circuit']=120 bill['refined-concrete']=80 bill['efficiency-module']=30 bill.foundry=nil
+local c=s.find_entities_filtered{name='storage-chest'} local i=0 for k,n in pairs(bill) do i=i%#c+1 local got=c[i].insert{name=k,count=n} if got<n then rcon.print('short '..k) end end rcon.print('stocked')

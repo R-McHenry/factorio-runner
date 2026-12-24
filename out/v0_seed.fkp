@@ -1,0 +1,20 @@
+fkp 3 v0_seed
+w 0 copper P_151_41 P_151_45
+w 0 copper P_151_45 P_151_50
+w 0 copper P_151_41 P_154_36
+w 0 copper P_147_36 P_151_41
+e k1 cargo-landing-pad 140,45
+e P_151_50 big-electric-pole 151,50
+e k3 roboport 154,50
+e k4 storage-chest 156,47
+e k5 storage-chest 156,48
+e k6 storage-chest 156,49
+e k7 storage-chest 151,47
+e P_151_45 medium-electric-pole 151,45
+e P_151_41 medium-electric-pole 151,41
+e P_154_36 medium-electric-pole 154,36
+e P_147_36 medium-electric-pole 147,36
+e k12 solar-panel 152,38
+e k13 solar-panel 149,38
+e k14 solar-panel 152,35
+e k15 solar-panel 149,35

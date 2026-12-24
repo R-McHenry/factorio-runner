@@ -1,0 +1,162 @@
+fkp 3 v1d_labs
+w 0 copper P_101_-33 P_102_-36
+w 0 copper P_131_36 P_132_33
+w 0 copper P_148_43 P_151_41
+w 0 copper P_148_43 P_151_45
+w 0 copper P_127_36 P_131_36
+w 0 copper P_131_36 P_135_36
+w 0 copper P_135_36 P_139_36
+w 0 copper P_139_36 P_143_36
+w 0 copper P_143_36 P_147_36
+w 0 copper P_151_41 P_155_41
+w 0 copper P_102_-36 P_107_-36
+w 0 copper P_151_45 P_151_50
+w 0 copper P_131_28 P_132_33
+w 0 copper P_154_36 P_155_41
+w 0 copper P_166_69 P_167_64
+w 0 copper P_101_-27 P_101_-33
+w 0 copper P_131_22 P_131_28
+w 0 copper P_138_22 P_138_28
+w 0 copper P_147_36 P_151_41
+w 0 copper P_131_22 P_138_22
+w 0 copper P_138_22 P_145_22
+w 0 copper P_167_57 P_167_64
+w 0 copper P_155_41 P_162_40
+w 0 copper P_162_40 P_169_41
+w 0 copper P_166_50 P_167_57
+w 0 copper P_159_48 P_166_50
+w 0 copper P_155_41 P_159_48
+w 0 copper P_100_-4 P_101_-27
+w 0 copper P_100_-4 P_113_16
+w 0 copper P_113_16 P_132_33
+e P_132_33 big-electric-pole 132,33
+e P_113_16 big-electric-pole 113,16
+e P_100_-4 big-electric-pole 100,-4
+e P_101_-27 big-electric-pole 101,-27
+e k5 roboport 116,16
+e k6 roboport 104,-27
+e k7 solar-panel 129,21
+e k8 solar-panel 129,24
+e k9 solar-panel 129,27
+e k10 solar-panel 129,30
+e k11 solar-panel 133,21
+e k12 solar-panel 133,24
+e k13 solar-panel 133,27
+e k14 solar-panel 133,30
+e k15 solar-panel 136,21
+e k16 solar-panel 136,24
+e k17 solar-panel 136,27
+e k18 solar-panel 136,30
+e k19 solar-panel 140,21
+e k20 solar-panel 140,24
+e k21 solar-panel 140,27
+e k22 solar-panel 140,30
+e k23 solar-panel 143,21
+e k24 solar-panel 143,24
+e P_131_22 medium-electric-pole 131,22
+e P_131_28 medium-electric-pole 131,28
+e P_138_22 medium-electric-pole 138,22
+e P_138_28 medium-electric-pole 138,28
+e P_145_22 medium-electric-pole 145,22
+e k30 accumulator 161,50
+e k31 accumulator 161,52
+e k32 accumulator 163,50
+e k33 accumulator 163,52
+e k34 accumulator 165,50
+e k35 accumulator 165,52
+e P_159_48 medium-electric-pole 159,48
+e P_166_50 medium-electric-pole 166,50
+e P_151_50 big-electric-pole 151,50
+e P_151_45 medium-electric-pole 151,45
+e P_151_41 medium-electric-pole 151,41
+e P_154_36 medium-electric-pole 154,36
+e P_147_36 medium-electric-pole 147,36
+e k38 pumpjack 104,-35
+e k39 assembling-machine-2 105,-38 S recipe=tungsten-carbide
+e k40 inserter 103,-38 W
+e k41 requester-chest 102,-38 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"tungsten-ore","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"carbon","quality":"normal"}],"index":1}]}'
+e k42 inserter 107,-38 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"tungsten-carbide"},"constant":400,"comparator":"<"}'
+e k43 passive-provider-chest 108,-38 bar=10
+e P_101_-33 medium-electric-pole 101,-33
+e P_102_-36 medium-electric-pole 102,-36
+e P_107_-36 medium-electric-pole 107,-36
+e k47 assembling-machine-2 146,45 recipe=foundry
+e k48 assembling-machine-2 146,41 recipe=empty-lubricant-barrel
+e k49 pipe 146,43
+e k50 inserter 148,45 E
+e k51 requester-chest 149,45 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"refined-concrete","quality":"normal"}],"index":1}]}'
+e k52 inserter 148,46 W
+e k53 passive-provider-chest 149,46
+e k54 inserter 148,41 E
+e k55 requester-chest 149,41 request_filters='{"sections":[{"filters":[{"comparator":"=","count":2,"index":1,"name":"lubricant-barrel","quality":"normal"}],"index":1}]}'
+e k56 inserter 148,40 W
+e k57 passive-provider-chest 149,40
+e P_148_43 medium-electric-pole 148,43
+e k59 electric-mining-drill 163,71 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]'
+e k60 passive-provider-chest 165,71 bar=10
+e k61 electric-mining-drill 169,71 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]'
+e k62 passive-provider-chest 167,71 bar=10
+e P_166_69 medium-electric-pole 166,69
+e P_167_64 medium-electric-pole 167,64
+e P_167_57 medium-electric-pole 167,57
+e k66 offshore-pump 174,46 E
+e k67 pipe 173,46
+e k68 pipe 172,46
+e k69 pipe 171,46
+e k70 pipe 170,46
+e k71 pipe 169,46
+e k72 pipe 168,46
+e k73 pipe 167,46
+e k74 pipe 166,46
+e k75 pipe 165,46
+e k76 pipe 164,46
+e k77 pipe 163,46
+e k78 pipe 162,46
+e k79 pipe 161,46
+e k80 pipe 160,46
+e k81 pipe 159,46
+e k82 pipe 158,46
+e k83 pipe 157,46
+e k84 foundry 158,43 items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]' recipe=molten-iron-from-lava
+e k85 foundry 158,38 items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]' recipe=tungsten-plate
+e k86 foundry 166,43 items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]' recipe=molten-copper-from-lava
+e k87 foundry 166,38 items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]' recipe=metallurgic-science-pack
+e k88 requester-chest 162,43 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
+e k89 inserter 161,43 E
+e k90 inserter 163,43 W
+e k91 inserter 155,43 E
+e k92 passive-provider-chest 154,43
+e k93 inserter 169,43 W
+e k94 passive-provider-chest 170,43
+e k95 requester-chest 162,38 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"tungsten-ore","quality":"normal"}],"index":1}]}'
+e k96 inserter 161,38 E
+e k97 inserter 161,37 W
+e k98 steel-chest 162,37 bar=2
+e k99 inserter 163,37 W
+e k100 requester-chest 162,39 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"tungsten-carbide","quality":"normal"}],"index":1}]}'
+e k101 inserter 163,39 W
+e k102 inserter 169,38 W
+e k103 passive-provider-chest 170,38
+e P_162_40 medium-electric-pole 162,40
+e P_155_41 medium-electric-pole 155,41
+e P_169_41 medium-electric-pole 169,41
+e k107 lab 127,38
+e k108 inserter 126,36
+e k109 requester-chest 126,35 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":4,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":5,"name":"metallurgic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":6,"name":"utility-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":7,"name":"production-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":8,"name":"electromagnetic-science-pack","quality":"normal"}],"index":1}]}'
+e P_127_36 medium-electric-pole 127,36
+e k111 lab 131,38
+e k112 inserter 130,36
+e k113 requester-chest 130,35 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":4,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":5,"name":"metallurgic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":6,"name":"utility-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":7,"name":"production-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":8,"name":"electromagnetic-science-pack","quality":"normal"}],"index":1}]}'
+e P_131_36 medium-electric-pole 131,36
+e k115 lab 135,38
+e k116 inserter 134,36
+e k117 requester-chest 134,35 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":4,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":5,"name":"metallurgic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":6,"name":"utility-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":7,"name":"production-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":8,"name":"electromagnetic-science-pack","quality":"normal"}],"index":1}]}'
+e P_135_36 medium-electric-pole 135,36
+e k119 lab 139,38
+e k120 inserter 138,36
+e k121 requester-chest 138,35 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":4,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":5,"name":"metallurgic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":6,"name":"utility-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":7,"name":"production-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":8,"name":"electromagnetic-science-pack","quality":"normal"}],"index":1}]}'
+e P_139_36 medium-electric-pole 139,36
+e k123 lab 143,38
+e k124 inserter 142,36
+e k125 requester-chest 142,35 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":4,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":5,"name":"metallurgic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":6,"name":"utility-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":7,"name":"production-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":8,"name":"electromagnetic-science-pack","quality":"normal"}],"index":1}]}'
+e P_143_36 medium-electric-pole 143,36

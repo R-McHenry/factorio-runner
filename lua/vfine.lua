@@ -1,0 +1,4 @@
+local s=game.planets.vulcanus.surface local w=ARGS.words local x0,y0,x1,y1=w[1]+0,w[2]+0,w[3]+0,w[4]+0 local g={}
+for _,t in pairs(s.find_tiles_filtered{area={{x0,y0},{x1+1,y1+1}},name={'lava','lava-hot'}}) do g[t.position.x..','..t.position.y]='~' end
+for _,e in pairs(s.find_entities_filtered{area={{x0,y0},{x1+1,y1+1}}}) do local ch if e.type=='cliff' then ch='%' elseif e.type=='resource' then ch=({calcite='c',coal='k',['sulfuric-acid-geyser']='S'})[e.name] elseif e.type=='simple-entity' then ch='r' elseif e.type=='tree' then ch='t' end if ch then local b=e.bounding_box if e.type=='resource' then g[math.floor(e.position.x)..','..math.floor(e.position.y)]=ch else for x=math.floor(b.left_top.x),math.ceil(b.right_bottom.x)-1 do for y=math.floor(b.left_top.y),math.ceil(b.right_bottom.y)-1 do g[x..','..y]=ch end end end end end
+for y=y0,y1 do local r='' for x=x0,x1 do r=r..(g[x..','..y] or '.') end rcon.print(string.format('%5d ',y)..r) end

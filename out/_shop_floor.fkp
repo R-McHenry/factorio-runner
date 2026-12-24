@@ -68,7 +68,7 @@ w 0 copper P_-57_-113 P_-63_-109
 w 0 copper P_-46_-98 P_-47_-90
 e k1 assembling-machine-2 -56,-99 recipe=space-platform-foundation
 e k2 inserter -56,-97 S
-e k3 inserter -57,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"space-platform-foundation"},"constant":500,"comparator":"<"}'
-e k4 passive-provider-chest -57,-102 bar=11
+e k3 inserter -57,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"space-platform-foundation"},"constant":700,"comparator":"<"}'
+e k4 passive-provider-chest -57,-102 bar=16
 e k5 inserter -55,-101
 e k6 requester-chest -55,-102 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
