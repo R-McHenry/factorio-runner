@@ -34,7 +34,7 @@ def works(c=None):
     c.add("qe", "long-handed-inserter", -5, -12, S)            # over the water
     c.add("qa", "inserter", -4, -10, W), c.add("qb", "inserter", -5, -9, N)
     c.add("bo", "inserter", -5, -5, N), c.add("bc", "passive-provider-chest", -5, -4, bar=2)
-    c.add("eo", "inserter", -6, -17, S), c.add("ec", "passive-provider-chest", -6, -18, bar=2)
+    c.add("eo", "long-handed-inserter", -7, -12, N), c.add("ec", "passive-provider-chest", -7, -10, bar=2)      # the robots reach no further north than -17
     for k, x, y in (("a", -4, -12), ("b", -6, -5), ("c", -5, -18), ("d", 0, -17), ("e", 3, -10)):
         c.add("pole" + k, M, x, y)
     c.copper("poleb", "polea", "polec", "poled"), c.copper("polea", "polee")

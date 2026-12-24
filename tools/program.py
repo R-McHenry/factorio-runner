@@ -173,6 +173,9 @@ def steps():
         ("give up a bench", Cell(), {}, (-1, 25, 1, 1), {"storage-tank": 3}),        # the works need a requester chest
         ("robot works", Cell().merge(robots.works(), pre="rw_"), {}, HANDS0),
         ("poles", Cell(), {0: POLES}, None, {"electric-engine-unit": 1, "battery": 2}),
+        # a roboport and its ten robots take 65 red circuits: growth goes before science now
+        ("rest 4", Cell(), {}, (-15, 25, 1, 3, 1)),
+        ("bench 7: red circuits", Cell(), {7: ("advanced-circuit", REDS, 100)}),
     ]
     return P, body, out
 
@@ -219,7 +222,7 @@ def benches(c, trade, bill, changed=(), rest=()):
         if i in rest and i not in changed:   # about to change its trade: it stops, so that no hand is caught holding the old thing
             c.add(f"out{i}", "inserter", x + 1, y + 2, E, **stock_below(rec, -1000))
         elif i in changed:
-            b = bench({}, need, rec, hand=True, bar=8, limit=(rec, n))   # room beside the leftovers of the old trade
+            b = bench({}, need, rec, hand=True, bar=8, limit=(rec, n), am="assembling-machine-2" if (i, rec) == (7, "advanced-circuit") else "assembling-machine-1")   # room beside the leftovers of the old trade
             del b.ents["pole"]
             c.merge(b, x, y, f"bench{i}_")
         else:
