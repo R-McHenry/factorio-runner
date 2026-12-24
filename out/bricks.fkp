@@ -1,0 +1,25 @@
+fkp 3 bricks
+cover power
+w 0 copper w/medium3678 w/medium3029
+w 1 copper w/medium3677 w/medium64
+w 2 copper w/medium3678 w/medium3030
+w 3 copper w/medium3029 w/medium3030
+e w/electric3663 electric-furnace 66,-20 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"stone-brick","type":"item"}}'
+e w/electric3664 electric-mining-drill 63,-20 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"stone-brick","type":"item"}}'
+e w/electric3665 electric-mining-drill 69,-20 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"stone-brick","type":"item"}}'
+e w/electric3668 electric-furnace 66,-14 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"stone-brick","type":"item"}}'
+e w/electric3669 electric-mining-drill 63,-14 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"stone-brick","type":"item"}}'
+e w/electric3670 electric-mining-drill 69,-14 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"stone-brick","type":"item"}}'
+e w/electric3672 electric-furnace 66,-7 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"stone-brick","type":"item"}}'
+e w/electric3673 electric-mining-drill 63,-7 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"stone-brick","type":"item"}}'
+e w/electric3674 electric-mining-drill 69,-7 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"stone-brick","type":"item"}}'
+e w/inserter3666 inserter 66,-18
+e w/inserter3671 inserter 66,-16 S
+e w/inserter3675 inserter 66,-9 S
+e w/medium3029 medium-electric-pole 62,-23
+e w/medium3030 medium-electric-pole 68,-23
+e w/medium3677 medium-electric-pole 65,-11
+e w/medium3678 medium-electric-pole 63,-18
+e w/medium64 medium-electric-pole 58,-12
+e w/passive3667 passive-provider-chest 66,-17
+e w/passive3676 passive-provider-chest 66,-10

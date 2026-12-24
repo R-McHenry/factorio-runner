@@ -103,7 +103,7 @@ def tops(w):
     for k in range(9, 14): r.outer("T", k, "low-density-structure", 30, st, inp="fast-inserter", **A)
     # the silo, and who makes it
     with w.stage("silo"):
-        w.put("rocket-silo", 53, -16, recipe="rocket-part", on=("processing-unit", ">", 1), wire="red:ring4")
+        w.put("rocket-silo", 53, -16, recipe="rocket-part", use_transitional_requests=True, on=("processing-unit", ">", 1), wire="red:ring4")
         for x, i in ((51, "low-density-structure"), (53, "processing-unit"), (55, "rocket-fuel")): w.put("fast-inserter", x, -21, "N", use_filters=True, filters=[{"index": 1, "name": i, "quality": "normal", "comparator": "="}], on=(i, ">", 2), wire="red:ring4")
     P = dict(chest="passive-provider-chest", **A)
     r.inner("U", 0, "rocket-silo", 1, st, **P)
@@ -155,5 +155,5 @@ if __name__ == "__main__":
     print(len(lines), "pipes dropped"); open("drop.inc", "w").write("\n".join(lines) + "\n")
     es = [e for e in w.ents.values() if e.name == "oil-refinery"]
     for e in es: e.attrs["recipe"] = "advanced-oil-processing"
-    w.retune("advanced", es); padmaker(w)
+    w.retune("advanced", es); padmaker(w); w.retune("siloauto", [w.at[53, -16]])
     for s in w.stages[w.stages.index("hands"):]: print(s, w.bill(s))

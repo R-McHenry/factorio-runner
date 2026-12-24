@@ -1,0 +1,61 @@
+fkp 3 copper4
+cover power
+w 0 copper w/medium3625 w/medium1501
+w 1 copper w/medium3626 w/medium1511
+w 2 copper w/medium3637 w/medium1523
+w 3 copper w/medium3625 w/medium3626
+w 4 copper w/medium3626 w/medium3637
+w 5 red w/medium3625 w/medium1501
+w 6 red w/medium3626 w/medium1511
+w 7 red w/medium3637 w/medium1523
+w 8 red w/medium3625 w/electric3634
+w 9 red w/medium3626 w/electric3635
+w 10 red w/medium3626 w/electric3636
+w 11 red w/medium3626 w/electric3645
+w 12 red w/medium3626 w/electric3646
+w 13 red w/medium3637 w/electric3647
+w 14 red w/medium3637 w/electric3648
+w 15 copper w/medium1523 w/medium1511
+w 16 copper w/medium1501 w/medium1511
+w 17 red w/medium1523 w/medium1511
+e w/electric3634 electric-mining-drill -45,24 circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3635 electric-mining-drill -48,24 circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3636 electric-mining-drill -48,20 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3645 electric-mining-drill -52,24 circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3646 electric-mining-drill -52,20 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3647 electric-mining-drill -55,24 circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e w/electric3648 electric-mining-drill -55,20 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e w/medium1501 medium-electric-pole -43,30
+e w/medium1511 medium-electric-pole -50,30
+e w/medium1523 medium-electric-pole -57,30
+e w/medium3625 medium-electric-pole -43,23
+e w/medium3626 medium-electric-pole -50,23
+e w/medium3637 medium-electric-pole -57,23
+e w/transport3627 transport-belt -43,22 E
+e w/transport3628 transport-belt -44,22 E
+e w/transport3629 transport-belt -45,22 E
+e w/transport3630 transport-belt -46,22 E
+e w/transport3631 transport-belt -47,22 E
+e w/transport3632 transport-belt -48,22 E
+e w/transport3633 transport-belt -49,22 E
+e w/transport3638 transport-belt -50,22 E
+e w/transport3639 transport-belt -51,22 E
+e w/transport3640 transport-belt -52,22 E
+e w/transport3641 transport-belt -53,22 E
+e w/transport3642 transport-belt -54,22 E
+e w/transport3643 transport-belt -55,22 E
+e w/transport3644 transport-belt -56,22 E
+e w/transport3649 transport-belt -42,22 E
+e w/transport3650 transport-belt -41,22 E
+e w/transport3651 transport-belt -40,22 E
+e w/transport3652 transport-belt -39,22 E
+e w/transport3653 transport-belt -38,22 E
+e w/transport3654 transport-belt -37,22 E
+e w/transport3655 transport-belt -36,22 E
+e w/transport3656 transport-belt -35,22 S
+e w/transport3657 transport-belt -35,23 S
+e w/transport3658 transport-belt -35,24 S
+e w/transport3659 transport-belt -35,25 S
+e w/transport3660 transport-belt -35,26 S
+e w/transport3661 transport-belt -35,27 S
+e w/transport3662 transport-belt -35,28 S
