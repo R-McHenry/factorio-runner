@@ -13,7 +13,7 @@ H(76, 81, "S"); H(92, 81, "S")                                          # coal
 ask(76, 74, calcite=20); H(76, 75, "N")                                 # calcite for the refinery
 ask(98, 59, calcite=20); H(98, 60, "N")                                 # and for the steam
 H(94, 79, "W"); d.put("k", "passive-provider-chest", 95, 79)            # plastic
-H(100, 72, "W"); d.put("k", "passive-provider-chest", 101, 72)          # sulfur
+H(100, 72, "W", limit_attr("sulfur", 400)); d.put("k", "passive-provider-chest", 101, 72)          # sulfur
 for x, y in ((104, 66), (54, 77), (8, 77)): d.put("k", "roboport", x, y)      # the belt runs past the reach of the town's
 # acid from the corner of the main at (103,33), under everything
 for a in (34, 45, 56): pass

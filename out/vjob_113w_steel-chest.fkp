@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/vW_steel_chest_0 inserter 112,38 E
+e +w/vW_steel_chest_1 assembling-machine-2 110,38 recipe=steel-chest
+e +w/vW_steel_chest_2 inserter 110,36 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-chest"},"comparator":"<","constant":40}'

@@ -8,8 +8,24 @@ upgrade @147,45 steel-chest passive-provider-chest on vulcanus
 [ at +2m
   request @153,45 requester-chest tungsten-ore=200 carbon=100 on vulcanus
 ]
+[ at +2h      # the first plate has unlocked it
+  recipe @122,23 foundry metallurgic-science-pack on vulcanus
+]
 request @117,20 requester-chest iron-plate=100 copper-cable=200 on vulcanus
 request @119,18 requester-chest iron-plate=100 copper-cable=200 on vulcanus
+[ at +10s
+  decon 109,37,112,39 on vulcanus
+  at +40s
+  request @113,38 requester-chest iron-plate=100 copper-plate=100 steel-plate=60 electronic-circuit=100 copper-cable=160 plastic-bar=100 stone-brick=20 iron-gear-wheel=60 advanced-circuit=60 pipe=40 steel-chest=10 on vulcanus
+  paste out/vjob_113w_steel-chest.fkp @0,0 ghosts on vulcanus
+  paste out/town_poles_b.fkp @0,0 ghosts on vulcanus      # a pole stood in the box the old arm was ordered out of
+]
+[ at +50s
+  decon 112,39,114,42 on vulcanus
+  at +40s
+  request @113,38 requester-chest iron-plate=100 copper-plate=100 steel-plate=60 electronic-circuit=100 copper-cable=160 plastic-bar=100 stone-brick=20 iron-gear-wheel=60 advanced-circuit=60 pipe=40 steel-chest=10 on vulcanus
+  paste out/vjob_113s_passive-provider-chest.fkp @0,0 ghosts on vulcanus
+]
 [ at +5s
   game --file spider.lua go 62,-108
   at +5s

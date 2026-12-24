@@ -2,3 +2,7 @@ fkp 3 flat
 cover w
 e +w/t_t_0 requester-chest 120,19 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"tungsten-carbide","quality":"normal","comparator":"=","count":60},{"index":2,"name":"tungsten-plate","quality":"normal","comparator":"=","count":40}]}]}'
 e +w/t_t_1 inserter 120,20
+e +w/t_t_2 inserter 119,25 E
+e +w/t_t_3 passive-provider-chest 118,25
+e +w/t_t_4 inserter 119,28 E
+e +w/t_t_5 passive-provider-chest 118,28

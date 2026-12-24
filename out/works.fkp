@@ -132,7 +132,7 @@ e +w/k_k_128 requester-chest 98,59 request_filters='{"sections":[{"index":1,"fil
 e +w/k_k_129 inserter 98,60
 e +w/k_k_130 inserter 94,79 W
 e +w/k_k_131 passive-provider-chest 95,79
-e +w/k_k_132 inserter 100,72 W
+e +w/k_k_132 inserter 100,72 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"sulfur"},"comparator":"<","constant":400}'
 e +w/k_k_133 passive-provider-chest 101,72
 e +w/k_k_134 roboport 104,66
 e +w/k_k_135 roboport 54,77

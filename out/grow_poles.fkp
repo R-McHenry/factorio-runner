@@ -1,0 +1,11 @@
+fkp 3 flat
+cover w
+w 0 copper +w/kq__power_p26 +w/nq__power_p0
+w 0 copper +w/kq__power_p26 +w/nq__power_p1
+w 0 copper +w/nq__power_p0 +w/nq__power_p2
+w 0 copper +w/nq__power_p1 +w/nq__power_p3
+e +w/kq__power_p26 medium-electric-pole 108,70 power=0
+e +w/nq__power_p0 medium-electric-pole 107,77 power=0
+e +w/nq__power_p1 medium-electric-pole 108,63 power=0
+e +w/nq__power_p2 medium-electric-pole 109,79 power=0
+e +w/nq__power_p3 medium-electric-pole 106,61 power=0

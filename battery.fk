@@ -1,0 +1,5 @@
+# batteries beside the oil works' acid line
+import ChemPlant from "machines.fk"
+ba = ChemPlant<recipe=battery> @(108, 60)
+port acid: in sulfuric-acid @(104, 58, w) rate=5/s
+net acid: acid -> ba.in1

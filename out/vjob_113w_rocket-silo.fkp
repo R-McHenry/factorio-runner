@@ -1,5 +1,5 @@
 fkp 3 flat
 cover w
-e +w/vW_rocket_silo_0 fast-inserter 112,38 E
+e +w/vW_rocket_silo_0 inserter 112,38 E
 e +w/vW_rocket_silo_1 assembling-machine-2 110,38 recipe=rocket-silo
 e +w/vW_rocket_silo_2 inserter 110,36 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-silo"},"comparator":"<","constant":1}'

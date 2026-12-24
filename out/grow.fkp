@@ -1,0 +1,28 @@
+fkp 3 flat
+cover w
+e +w/n_n_0 requester-chest 108,78 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"plastic-bar","quality":"normal","comparator":"=","count":100},{"index":2,"name":"copper-cable","quality":"normal","comparator":"=","count":200},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":100},{"index":4,"name":"battery","quality":"normal","comparator":"=","count":20},{"index":5,"name":"electric-engine-unit","quality":"normal","comparator":"=","count":20},{"index":6,"name":"steel-plate","quality":"normal","comparator":"=","count":20},{"index":7,"name":"flying-robot-frame","quality":"normal","comparator":"=","count":5},{"index":8,"name":"advanced-circuit","quality":"normal","comparator":"=","count":10}]}]}'
+e +w/n_n_1 passive-provider-chest 111,81
+e +w/n_n_2 passive-provider-chest 105,75
+e +w/n_n_3 inserter 109,78 W
+e +w/n_n_4 assembling-machine-2 111,78 recipe=advanced-circuit
+e +w/n_n_5 inserter 111,80 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":1000}'
+e +w/n_n_6 inserter 107,78 E
+e +w/n_n_7 assembling-machine-2 105,78 recipe=advanced-circuit
+e +w/n_n_8 inserter 105,76 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":1000}'
+e +w/n_n_9 inserter 108,79
+e +w/n_n_10 assembling-machine-2 108,81 recipe=flying-robot-frame
+e +w/n_n_11 inserter 110,81 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"flying-robot-frame"},"comparator":"<","constant":10}'
+e +w/n_n_12 inserter 108,77 S
+e +w/n_n_13 assembling-machine-2 108,75 recipe=logistic-robot
+e +w/n_n_14 inserter 106,75 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"logistic-robot"},"comparator":"<","constant":20}'
+e +w/n_n_15 requester-chest 107,65 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"logistic-robot","quality":"normal","comparator":"=","count":10}]}]}'
+e +w/n_n_16 inserter 106,65 E
+e +w/n_n_17 requester-chest 108,57 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":50},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":50}]}]}'
+e +w/n_n_18 inserter 108,58
+e +w/n_n_19 inserter 110,60 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"battery"},"comparator":"<","constant":200}'
+e +w/n_n_20 passive-provider-chest 111,60
+e +w/nb__acid_p0 pipe 107,58
+e +w/nb__acid_p1 pipe 106,58
+e +w/nb__acid_p2 pipe 105,58
+e +w/nb__acid_p3 pipe 104,58
+e +w/nb_ba_m_m chemical-plant 108,60 recipe=battery
