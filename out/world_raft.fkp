@@ -105,6 +105,7 @@ w 0 copper +w/north__power_p13 +w/north__power_p29
 w 0 copper +w/north__power_p16 +w/north__power_p24
 w 0 copper +w/north__power_p17 +w/north__power_p19
 w 0 copper +w/north__power_p18 +w/north__power_p25
+w 0 copper +w/north__power_p21 +w/rocket__power_p1
 w 0 copper +w/north__power_p22 +w/north__power_p27
 w 0 copper +w/north__power_p23 +w/open__power_p12
 w 0 copper +w/north__power_p28 +w/o__lw_p1
@@ -128,22 +129,22 @@ w 0 copper +w/open__power_p9 +w/open__power_p10
 w 0 copper +w/open__power_p10 +w/open__power_p13
 w 0 copper +w/open__power_p12 +w/open__power_p13
 w 0 copper +w/open__power_p14 +w/open__power_p15
-w 0 copper +w/open__power_p15 +w/rocket__power_p3
+w 0 copper +w/open__power_p15 +w/rocket__power_p4
 w 0 copper +w/open__power_p16 +w/open__power_p17
 w 0 copper +w/open__power_p17 +w/open__power_p18
 w 0 copper +w/open__power_p19 +w/open__power_p20
 w 0 copper +w/polesx_0 +w/polesx_1
 w 0 copper +w/r_hpoles_0 +w/r_hpoles_1
-w 0 copper +w/r_hpoles_1 +w/rocket__power_p5
+w 0 copper +w/r_hpoles_1 +w/rocket__power_p6
 w 0 copper +w/r_hpoles_2 +w/r_hpoles_3
-w 0 copper +w/r_hpoles_2 +w/rocket__power_p6
-w 0 copper +w/r_hpoles_3 +w/rocket__power_p4
+w 0 copper +w/r_hpoles_2 +w/rocket__power_p7
+w 0 copper +w/r_hpoles_3 +w/rocket__power_p5
 w 0 copper +w/raft__power_p0 +w/raft_iron2__power_p14
-w 0 copper +w/rocket__power_p0 +w/rocket__power_p3
-w 0 copper +w/rocket__power_p0 +w/rocket__power_p5
+w 0 copper +w/rocket__power_p0 +w/rocket__power_p4
 w 0 copper +w/rocket__power_p0 +w/rocket__power_p6
-w 0 copper +w/rocket__power_p1 +w/rocket__power_p2
-w 0 copper +w/rocket__power_p2 +w/rocket__power_p4
+w 0 copper +w/rocket__power_p0 +w/rocket__power_p7
+w 0 copper +w/rocket__power_p2 +w/rocket__power_p3
+w 0 copper +w/rocket__power_p3 +w/rocket__power_p5
 w hw red +w/o__hw_p1 +w/o_hc_m_m
 w hw red +w/o__hw_p1 +w/o_heavy_m_m
 w lw red +w/o__lw_p1 +w/o__lw_p2
@@ -2550,6 +2551,16 @@ e +w/r_hpoles_1 medium-electric-pole -36,-23
 e +w/r_hpoles_2 medium-electric-pole -48,-34
 e +w/r_hpoles_3 medium-electric-pole -52,-38
 e +w/r_port5_0 roboport -58,-22
+e +w/r_pus_0 transport-belt 78,-47 S
+e +w/r_pus_1 transport-belt 78,-46 S
+e +w/r_pus_2 transport-belt 78,-45 S
+e +w/r_pus_3 fast-inserter 79,-45 W filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="}]' use_filters=true
+e +w/r_pus_4 inserter 79,-43 W filters='[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"="}]' use_filters=true
+e +w/r_pus_5 inserter 80,-42 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":260}'
+e +w/r_pus_6 storage-chest 80,-41
+e +w/r_pus_7 inserter 80,-40 W filters='[{"index":1,"name":"sulfur","quality":"normal","comparator":"="}]' use_filters=true
+e +w/r_pus_8 inserter 84,-39 E
+e +w/r_pus_9 steel-chest 85,-39
 e +w/r_silo_0 rocket-silo -70,-34 recipe=rocket-part use_transitional_requests=true
 e +w/r_silofeed_0 requester-chest -64,-34 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"=","count":20},{"index":2,"name":"processing-unit","quality":"normal","comparator":"=","count":20},{"index":3,"name":"rocket-fuel","quality":"normal","comparator":"=","count":20}]}]}'
 e +w/r_silofeed_1 fast-inserter -65,-34 E
@@ -2559,16 +2570,15 @@ e +w/r_taps_2 inserter 58,-40 E connect_to_logistic_network=true filters='[{"ind
 e +w/r_taps_3 passive-provider-chest 57,-40
 e +w/r_taps_4 inserter 13,-13 connect_to_logistic_network=true filters='[{"index":1,"name":"plastic-bar","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"plastic-bar"},"comparator":"<","constant":400}' use_filters=true
 e +w/r_taps_5 storage-chest 13,-12
-e +w/r_taps_6 inserter 78,-47 W connect_to_logistic_network=true filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":1200}' use_filters=true
-e +w/r_taps_7 storage-chest 79,-47
 e +w/raft__power_p0 medium-electric-pole 29,-27 power=0
 e +w/rocket__power_p0 medium-electric-pole -32,-32 power=0
-e +w/rocket__power_p1 medium-electric-pole -63,-27 power=0
-e +w/rocket__power_p2 medium-electric-pole -62,-31 power=0
-e +w/rocket__power_p3 medium-electric-pole -26,-38 power=0
-e +w/rocket__power_p4 medium-electric-pole -60,-35 power=0
-e +w/rocket__power_p5 medium-electric-pole -32,-28 power=0
-e +w/rocket__power_p6 medium-electric-pole -40,-36 power=0
+e +w/rocket__power_p1 medium-electric-pole 82,-41 power=0
+e +w/rocket__power_p2 medium-electric-pole -63,-27 power=0
+e +w/rocket__power_p3 medium-electric-pole -62,-31 power=0
+e +w/rocket__power_p4 medium-electric-pole -26,-38 power=0
+e +w/rocket__power_p5 medium-electric-pole -60,-35 power=0
+e +w/rocket__power_p6 medium-electric-pole -32,-28 power=0
+e +w/rocket__power_p7 medium-electric-pole -40,-36 power=0
 e +w/u__ad_en_b0 transport-belt 71,-52 W
 e +w/u__ad_en_b1 transport-belt 70,-52 W
 e +w/u__ad_en_b2 transport-belt 69,-52 W
@@ -3030,6 +3040,25 @@ e +w/u_engines_4_c_take inserter 69,-54
 e +w/u_engines_4_m_m_m assembling-machine-1 69,-56 recipe=engine-unit
 e +w/u_ge_m_m assembling-machine-1 46,-52 recipe=iron-gear-wheel
 e +w/u_pi_m_m assembling-machine-1 46,-56 recipe=pipe
+e +w/v__a_g0 pipe-to-ground 83,-43
+e +w/v__a_g1 pipe-to-ground 83,-36 S
+e +w/v__a_p0 pipe 83,-44 E
+e +w/v__a_p1 pipe 83,-35 E
+e +w/v__a_p2 pipe 82,-35 E
+e +w/v__a_p3 pipe 82,-36 E
+e +w/v__a_p4 pipe 82,-37 E
+e +w/v__a_p5 pipe 81,-37 E
+e +w/v__w_g0 pipe-to-ground 82,-42 W
+e +w/v__w_g1 pipe-to-ground 84,-42 E
+e +w/v__w_p0 pipe 81,-41 E
+e +w/v__w_p1 pipe 81,-42 E
+e +w/v__w_p2 pipe 85,-42 E
+e +w/v__w_p3 pipe 85,-43 E
+e +w/v__w_p4 pipe 85,-44 E
+e +w/v__w_p5 pipe 85,-45 E
+e +w/v_ac_m_m chemical-plant 82,-39 recipe=sulfuric-acid
+e +w/v_pu_m_m assembling-machine-2 81,-44 E recipe=processing-unit
+e +w/v_sea_m_m offshore-pump 85,-46
 e +w/w__a_g0 pipe-to-ground -28,-21 W
 e +w/w__a_g1 pipe-to-ground -21,-21 E
 e +w/w__a_p0 pipe -29,-21 E

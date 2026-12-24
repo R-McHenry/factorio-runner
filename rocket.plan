@@ -39,6 +39,12 @@ on study repeat 1m when alert no-research do research inserter-capacity-bonus-2 
   when built w and made concrete >= 1300
   decon 1,24,11,25      # its requester goes to the silo
 ]
+[ when made steel-chest >= 12
+  pus: paste out/pus.fkp @0,0 ghosts
+  paste out/puw.fkp @0,0 ghosts
+  when built pus
+  carry iron-plate 200 in @85,-39 --name steel-chest
+]
 [ when made electric-engine-unit >= 200 and made processing-unit >= 200 and made concrete >= 1000
   request @-50,-36 requester-chest copper-plate=120 steel-plate=1000 plastic-bar=30 copper-cable=80 concrete=1000 pipe=100 processing-unit=200 electric-engine-unit=200
   paste out/job_h7w_rocket-silo.fkp @0,0 ghosts

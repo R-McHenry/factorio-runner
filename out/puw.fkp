@@ -1,0 +1,21 @@
+fkp 3 flat
+cover w
+e +w/v__a_g0 pipe-to-ground 83,-43
+e +w/v__a_g1 pipe-to-ground 83,-36 S
+e +w/v__a_p0 pipe 83,-44 E
+e +w/v__a_p1 pipe 83,-35 E
+e +w/v__a_p2 pipe 82,-35 E
+e +w/v__a_p3 pipe 82,-36 E
+e +w/v__a_p4 pipe 82,-37 E
+e +w/v__a_p5 pipe 81,-37 E
+e +w/v__w_g0 pipe-to-ground 82,-42 W
+e +w/v__w_g1 pipe-to-ground 84,-42 E
+e +w/v__w_p0 pipe 81,-41 E
+e +w/v__w_p1 pipe 81,-42 E
+e +w/v__w_p2 pipe 85,-42 E
+e +w/v__w_p3 pipe 85,-43 E
+e +w/v__w_p4 pipe 85,-44 E
+e +w/v__w_p5 pipe 85,-45 E
+e +w/v_ac_m_m chemical-plant 82,-39 recipe=sulfuric-acid
+e +w/v_pu_m_m assembling-machine-2 81,-44 E recipe=processing-unit
+e +w/v_sea_m_m offshore-pump 85,-46

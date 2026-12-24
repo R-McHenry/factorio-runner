@@ -6,5 +6,3 @@ e +w/r_taps_2 inserter 58,-40 E connect_to_logistic_network=true filters='[{"ind
 e +w/r_taps_3 passive-provider-chest 57,-40
 e +w/r_taps_4 inserter 13,-13 connect_to_logistic_network=true filters='[{"index":1,"name":"plastic-bar","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"plastic-bar"},"comparator":"<","constant":400}' use_filters=true
 e +w/r_taps_5 storage-chest 13,-12
-e +w/r_taps_6 inserter 78,-47 W connect_to_logistic_network=true filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":1200}' use_filters=true
-e +w/r_taps_7 storage-chest 79,-47

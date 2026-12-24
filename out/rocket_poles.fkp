@@ -104,6 +104,7 @@ w 0 copper +w/north__power_p13 +w/north__power_p29
 w 0 copper +w/north__power_p16 +w/north__power_p24
 w 0 copper +w/north__power_p17 +w/north__power_p19
 w 0 copper +w/north__power_p18 +w/north__power_p25
+w 0 copper +w/north__power_p21 +w/rocket__power_p1
 w 0 copper +w/north__power_p22 +w/north__power_p27
 w 0 copper +w/north__power_p23 +w/open__power_p12
 w 0 copper +w/north__power_p28 +w/o__lw_p1
@@ -127,21 +128,21 @@ w 0 copper +w/open__power_p9 +w/open__power_p10
 w 0 copper +w/open__power_p10 +w/open__power_p13
 w 0 copper +w/open__power_p12 +w/open__power_p13
 w 0 copper +w/open__power_p14 +w/open__power_p15
-w 0 copper +w/open__power_p15 +w/rocket__power_p3
+w 0 copper +w/open__power_p15 +w/rocket__power_p4
 w 0 copper +w/open__power_p16 +w/open__power_p17
 w 0 copper +w/open__power_p17 +w/open__power_p18
 w 0 copper +w/open__power_p19 +w/open__power_p20
 w 0 copper +w/polesx_0 +w/polesx_1
 w 0 copper +w/r_hpoles_0 +w/r_hpoles_1
-w 0 copper +w/r_hpoles_1 +w/rocket__power_p5
+w 0 copper +w/r_hpoles_1 +w/rocket__power_p6
 w 0 copper +w/r_hpoles_2 +w/r_hpoles_3
-w 0 copper +w/r_hpoles_2 +w/rocket__power_p6
-w 0 copper +w/r_hpoles_3 +w/rocket__power_p4
-w 0 copper +w/rocket__power_p0 +w/rocket__power_p3
-w 0 copper +w/rocket__power_p0 +w/rocket__power_p5
+w 0 copper +w/r_hpoles_2 +w/rocket__power_p7
+w 0 copper +w/r_hpoles_3 +w/rocket__power_p5
+w 0 copper +w/rocket__power_p0 +w/rocket__power_p4
 w 0 copper +w/rocket__power_p0 +w/rocket__power_p6
-w 0 copper +w/rocket__power_p1 +w/rocket__power_p2
-w 0 copper +w/rocket__power_p2 +w/rocket__power_p4
+w 0 copper +w/rocket__power_p0 +w/rocket__power_p7
+w 0 copper +w/rocket__power_p2 +w/rocket__power_p3
+w 0 copper +w/rocket__power_p3 +w/rocket__power_p5
 w lw red +w/o__lw_p1 +w/o__lw_p2
 e +w/a_polesx_0 medium-electric-pole -5,19
 e +w/a_polesx_1 medium-electric-pole -5,29
@@ -278,9 +279,10 @@ e +w/r_hpoles_1 medium-electric-pole -36,-23
 e +w/r_hpoles_2 medium-electric-pole -48,-34
 e +w/r_hpoles_3 medium-electric-pole -52,-38
 e +w/rocket__power_p0 medium-electric-pole -32,-32 power=0
-e +w/rocket__power_p1 medium-electric-pole -63,-27 power=0
-e +w/rocket__power_p2 medium-electric-pole -62,-31 power=0
-e +w/rocket__power_p3 medium-electric-pole -26,-38 power=0
-e +w/rocket__power_p4 medium-electric-pole -60,-35 power=0
-e +w/rocket__power_p5 medium-electric-pole -32,-28 power=0
-e +w/rocket__power_p6 medium-electric-pole -40,-36 power=0
+e +w/rocket__power_p1 medium-electric-pole 82,-41 power=0
+e +w/rocket__power_p2 medium-electric-pole -63,-27 power=0
+e +w/rocket__power_p3 medium-electric-pole -62,-31 power=0
+e +w/rocket__power_p4 medium-electric-pole -26,-38 power=0
+e +w/rocket__power_p5 medium-electric-pole -60,-35 power=0
+e +w/rocket__power_p6 medium-electric-pole -32,-28 power=0
+e +w/rocket__power_p7 medium-electric-pole -40,-36 power=0

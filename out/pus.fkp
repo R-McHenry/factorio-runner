@@ -1,0 +1,12 @@
+fkp 3 flat
+cover w
+e +w/r_pus_0 transport-belt 78,-47 S
+e +w/r_pus_1 transport-belt 78,-46 S
+e +w/r_pus_2 transport-belt 78,-45 S
+e +w/r_pus_3 fast-inserter 79,-45 W filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="}]' use_filters=true
+e +w/r_pus_4 inserter 79,-43 W filters='[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"="}]' use_filters=true
+e +w/r_pus_5 inserter 80,-42 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":260}'
+e +w/r_pus_6 storage-chest 80,-41
+e +w/r_pus_7 inserter 80,-40 W filters='[{"index":1,"name":"sulfur","quality":"normal","comparator":"="}]' use_filters=true
+e +w/r_pus_8 inserter 84,-39 E
+e +w/r_pus_9 steel-chest 85,-39

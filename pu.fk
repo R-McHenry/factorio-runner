@@ -1,0 +1,12 @@
+# Stage 4: processing units beside the belts that carry their circuits, with an acid plant of their own (hands and chests are drawn in make_rocket.py).
+import ChemPlant from "machines.fk"
+import OffshorePump from "power.fk"
+module Wet<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=$recipe> @(0, 0)
+  port fin: in @m.fluid1
+}
+pu = Wet<recipe=processing-unit> @(81, -44, rot 1)
+ac = ChemPlant<recipe=sulfuric-acid> @(82, -39)
+sea = OffshorePump @(85, -46, rot 0)
+net w: sea.out -> ac.in1
+net a: ac.out1 -> pu.fin
