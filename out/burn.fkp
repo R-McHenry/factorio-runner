@@ -1,0 +1,12 @@
+fkp 3 burn
+e burn0 heating-tower -1,74
+e burn1 inserter 1,75 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":5000,"first_signal":{"name":"spoilage","type":"item"}}'
+e burn2 assembling-machine-2 33,64 recipe=jellynut-processing
+e burn3 inserter 31,64 W use_filters=true filters='[{"index":1,"name":"jellynut","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":150,"first_signal":{"name":"jellynut","type":"item"}}'
+e burn4 fast-inserter 35,64 W use_filters=true filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]'
+e burn5 iron-chest 36,64
+e burn6 fast-inserter 37,64 W
+e burn7 heating-tower 39,64
+e burn8 inserter 35,63 W use_filters=true filters='[{"index":1,"name":"jellynut-seed","quality":"normal","comparator":"="}]'
+e burn9 storage-chest 36,63 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"jellynut-seed","quality":"normal","comparator":"=","count":1}]}]}'
+e burn10 medium-electric-pole 37,65

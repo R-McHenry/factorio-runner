@@ -1322,16 +1322,16 @@ on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h40: paste fast-inserter @49,95 E ghosts
-  when built h40
+  h50: paste fast-inserter @49,95 E ghosts
+  when built h50
   recipe @47,95 assembling-machine-1 rocket-silo
   when have rocket-silo >= 1
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h41: paste fast-inserter @49,95 E ghosts
-  when built h41
+  h51: paste fast-inserter @49,95 E ghosts
+  when built h51
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   si: paste out/silo.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba

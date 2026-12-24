@@ -215,6 +215,10 @@ l.put(IN, 32, 69, "W", over=True, **filt("rocket-fuel"), **when("rocket-fuel", "
 
 l = Lay("ytap"); l.put(IN, 42, 112, "W", **filt("yumako"), **when("yumako", "<", 60)); l.belt((43, 112), (45, 112)); l.put(IN, 46, 112, "W"); l.poles(); l.save()      # a little yumako off the belt into the store: the copper seeder is fed by robots
 
+l = Lay("burn")      # two heating towers: the ring's rejects burn before the stores choke on them; and one press works whatever fruit nobody wants, for its SEEDS (unprocessed fruit rots and the farm runs out of trees), its jelly burns
+l.put("heating-tower", -1, 74); l.put(IN, 1, 75, "E", **filt("spoilage"), **when("spoilage", ">", 5000))
+l.put(A2, 33, 64, recipe="jellynut-processing"); l.put(IN, 31, 64, "W", **filt("jellynut"), **when("jellynut", ">", 150))
+l.put(FI, 35, 64, "W", **filt("jelly", "spoilage")); l.put(IC, 36, 64); l.put(FI, 37, 64, "W"); l.put("heating-tower", 39, 64); l.put(IN, 35, 63, "W", **filt("jellynut-seed")); l.put(SC, 36, 63, **ask(jellynut_seed=1)); l.poles(); l.save()
 l = Lay("packs")      # five hundred and more of each pack laid by for logistic-system, before the benches' request chests go to the silo's workshops
 for x, y, s, n in ((53, 107, "N", "automation"), (52, 108, "W", "automation"), (63, 107, "N", "logistic"), (62, 108, "W", "logistic"), (58, 102, "E", "logistic"), (78, 121, "N", "chemical"), (77, 122, "W", "chemical"), (72, 117, "S", "chemical")): l.put(IN, x, y, s, over=True, **when(f"{n}-science-pack", "<", 540))
 l.save()
