@@ -14,7 +14,7 @@ from replicator import smelt, P
 M = "medium-electric-pole"
 PAGES = ["port", "iron", "copper", "steel", "mall", "ore e", "ore s", "ore w", "ore n", "find e", "find s", "find w", "find n", "find e2", "find s2", "find w2", "find n2"]
 PLOTS = dict(ne=(2, -16), se=(2, 6), sw=(-22, 6))
-NEEDS = {"iron-ore": 4000, "copper-ore": 2500, "coal": 1000, "stone": 600}     # an ore is dug for only while less than this lies in stock
+NEEDS = {"iron-ore": 4000, "copper-ore": 6000, "coal": 1000, "stone": 600}     # an ore is dug for only while less than this lies in stock
 SOCKET = (10, -1)          # a pole of the cell, seen from each plot's corner
 SITES = dict(e=(13, 1, (16, 0)), s=(1, 13, (0, 16)), w=(-19, 1, (-16, 0)), n=(1, -19, (0, -16)),
              e2=(13, -9, (16, 0)), s2=(-7, 13, (0, 16)), w2=(-19, -9, (-16, 0)), n2=(-14, -23, (-6, -21)))   # both sides of each arm, for an arm cuts a patch in two
@@ -105,13 +105,13 @@ def port(bills):
         noore = [(o, "=", 0, "green") for o in flood.ORES]
         brain("O" + k, -9 - i, (x, y, 21, 16), 0, (x, y), [("P", ">", 0, "red")] + free + noore, 600 + 60 * i)
     # what is short: at most one of these is true
-    low = dict(iron=(I, 800), copper=(C_, 400), steel=(ST, 50))
+    low = dict(iron=(I, 800), copper=(C_, 1500), steel=(ST, 50))
     enough = lambda *w: [(low[k][0], ">=", low[k][1], "red") for k in w]
     short = lambda k: [(low[k][0], "<", low[k][1], "red")]
     need = dict(iron=(2, short("iron") + [("iron-ore", ">=", 600, "red"), ("coal", ">=", 100, "red")]),
-                copper=(3, enough("iron") + short("copper") + [("copper-ore", ">=", 400, "red"), ("coal", ">=", 100, "red")]),
-                steel=(4, enough("copper") + short("steel") + [(I, ">=", 1600, "red"), ("coal", ">=", 100, "red")]),
-                mall=(5, enough("iron", "copper", "steel") + [(I, ">=", 2500, "red"), (C_, ">=", 1000, "red")]))
+                copper=(3, enough("iron") + short("copper") + [("copper-ore", ">=", 300, "red"), ("coal", ">=", 100, "red")]),
+                steel=(4, [(C_, ">=", 500, "red")] + short("steel") + [(I, ">=", 1600, "red"), ("coal", ">=", 100, "red")]),
+                mall=(5, enough("iron", "copper", "steel") + [(I, ">=", 2500, "red"), (C_, ">=", 2000, "red"), (X, ">=", 200, "red")]))
     last = None
     for i, (k, (page, conds)) in enumerate(need.items()):
         f = c.add("need_" + k, "decider-combinator", -4, -13 - i, E, **decider(conds + pay(bills[k]), out="P", n=page))

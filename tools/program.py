@@ -48,13 +48,13 @@ def at(page, x, y):
     return Cell().merge(c, x - o[0], y - o[1], f"p{page}_")
 
 
-def stem(page=0, bill=None, cut=None, low=None):
+def stem(page=0, bill=None, cut=None, low=None, wait=WAIT):
     """the meristem as it stands while it waits for `bill` to lay `page`; `cut` is a box x, y, w, h (both sizes odd) its
     second deployer, the knife, orders out; `low`: it waits until the stock of any of these has sunk under a number"""
     c = Cell()
     x, y = STEM
     c.add("s_dep", "blueprint-deployer", x, y)
-    c.add("s_say", "constant-combinator", x + 1, y, **constant(dict(P=page, D=WAIT)))
+    c.add("s_say", "constant-combinator", x + 1, y, **constant(dict(P=page, D=wait)))
     # each condition looks at the stock's green wire; the count comes back on the red one
     conds = [(i, ">=", n, "green") for i, n in sorted((bill or {}).items())] or ([("G", ">", 100000, "green")] if bill is None else [])
     calm = [("G", "<", 60, "green")]
@@ -227,8 +227,10 @@ def program():
         trade.update(trades)
         coming = (B + turns + turns)[k + 1:k + 3] if k < len(B) else (B + turns)[k + 1:k + 3]
         benches(p, trade, nxt, trades, [i for b in coming for i in b[2]])
-        if k < len(B):      # the last page of the tape waits for nothing but the territory's first cell
-            q = stem(FIRST + k + 1, nxt if k + 1 < len(B) else {}, cut)
+        if k + 1 < len(B):
+            q = stem(FIRST + k + 1, nxt, cut)
+        elif k + 1 == len(B):   # the lap needs construction-robotics: it waits for the first roboport of our own, and quickly,
+            q = stem(loop, {"roboport": 1}, cut, wait=60)      # for the territory takes it
         elif k + 1 < len(B) + len(turns):
             q = stem(FIRST + k + 1, turns[k - len(B)][3])
         else:               # and the last of the lap names the first again, once something runs short
