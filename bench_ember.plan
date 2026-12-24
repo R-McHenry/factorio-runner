@@ -1,0 +1,16 @@
+# bench, free goods: Ember alone over Fulgora
+from start
+[
+  game --file lua/bench_ember.lua
+  at +5s
+  game --file lua/ember_floor.lua surface=platform-1
+  paste out/ember.fkp @0,0 ghosts on platform-1
+  at +10m
+  wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-1
+  game --file lua/orbit.lua
+  at +60m
+  game --file lua/orbit.lua
+  at +180m
+  game --file lua/orbit.lua
+]
+end +255m

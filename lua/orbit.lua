@@ -1,0 +1,8 @@
+-- reading: every platform: hub's stock, ghosts, what stands, power, asteroids near
+for _,p in pairs(game.forces.player.platforms) do local s=p.surface if s and p.hub then local g,b,a={},{},{} for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) do g[e.ghost_name]=(g[e.ghost_name] or 0)+1 end
+ for _,e in pairs(s.find_entities_filtered{force="player"}) do if e.type~="entity-ghost" and e.type~="tile-ghost" then local k=e.name if e.type=='assembling-machine' or e.type=='asteroid-collector' or e.type=='furnace' or e.type=='thruster' then for n,v in pairs(defines.entity_status) do if v==e.status then k=k..':'..n end end end b[k]=(b[k] or 0)+1 end end
+ for _,e in pairs(s.find_entities_filtered{type='asteroid'}) do a[e.name]=(a[e.name] or 0)+1 end
+ local h={} for _,c in pairs(p.hub.get_inventory(defines.inventory.hub_main).get_contents()) do h[#h+1]=c.name.."="..c.count end
+ rcon.print(p.name.." on "..s.name.." at "..tostring(p.space_location and p.space_location.name).." | hub "..table.concat(h," ").." | ghosts "..serpent.line(g).." | stands "..serpent.line(b)..' | asteroids '..serpent.line(a)) end end
+for _,e in pairs(game.surfaces.fulgora.find_entities_filtered{name="rocket-silo"}) do for k,v in pairs(defines.rocket_silo_status) do if v==e.rocket_silo_status then rcon.print("silo "..k.." parts "..e.rocket_parts.." launched "..game.forces.player.rockets_launched) end end end
+local st=game.forces.player.get_item_production_statistics for _,p in pairs(game.forces.player.platforms) do if p.surface then local x=st(p.surface) local o={} for k,v in pairs(x.input_counts) do o[#o+1]=k..'+'..v end for k,v in pairs(x.output_counts) do o[#o+1]=k..'-'..v end rcon.print(table.concat(o,' ')) end end

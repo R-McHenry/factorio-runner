@@ -1,0 +1,74 @@
+fkp 3 ember
+net gate
+w gate red P_-2_-5 k2
+w gate red P_-2_-5 k5
+w gate red P_-2_-5 k7
+w gate red P_-2_-5 k9
+w gate red P_-2_-5 k11
+w gate red P_-2_-5 k13
+w gate red P_-2_-5 k16
+w gate red P_-2_-5 k19
+w 0 copper P_-2_-5 P_-5_-5
+w 0 copper P_-2_-5 P_1_-5
+w 0 copper P_-2_4 P_-5_4
+w 0 copper P_-2_4 P_1_4
+w 0 copper P_1_-5 P_4_-5
+w 0 copper P_1_4 P_4_4
+w 0 copper P_-5_-1 P_-5_-5
+w 0 copper P_4_0 P_4_4
+w 0 copper P_0_8 P_1_4
+w 0 copper P_-5_4 P_-7_8
+w 0 copper P_-5_-1 P_-5_4
+w 0 copper P_4_4 P_7_8
+e k1 crusher 0,-7 recipe=carbonic-asteroid-crushing
+e k2 inserter -1,-5 S circuit_condition='{"first_signal":{"name":"carbon"},"comparator":"<","constant":400}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e k3 inserter 0,-5
+e k4 asteroid-collector 6,-3 E chunk-filter='["carbonic-asteroid-chunk"]'
+e k5 inserter 4,-3 E circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk"},"comparator":"<","constant":5}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e k6 asteroid-collector 6,2 E chunk-filter='["carbonic-asteroid-chunk"]'
+e k7 inserter 4,2 E circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk"},"comparator":"<","constant":5}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e k8 asteroid-collector -7,-3 W chunk-filter='["carbonic-asteroid-chunk"]'
+e k9 inserter -5,-3 W circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk"},"comparator":"<","constant":5}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e k10 asteroid-collector -7,2 W chunk-filter='["carbonic-asteroid-chunk"]'
+e k11 inserter -5,2 W circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk"},"comparator":"<","constant":5}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e k12 assembling-machine-2 -3,6 recipe=space-science-pack
+e k13 inserter -4,4 circuit_condition='{"first_signal":{"name":"space-science-pack"},"comparator":"<","constant":2000}' circuit_enabled=true
+e k14 inserter -3,4 S
+e k15 assembling-machine-2 0,6 recipe=space-science-pack
+e k16 inserter -1,4 circuit_condition='{"first_signal":{"name":"space-science-pack"},"comparator":"<","constant":2000}' circuit_enabled=true
+e k17 inserter 0,4 S
+e k18 assembling-machine-2 3,6 recipe=space-science-pack
+e k19 inserter 2,4 circuit_condition='{"first_signal":{"name":"space-science-pack"},"comparator":"<","constant":2000}' circuit_enabled=true
+e k20 inserter 3,4 S
+e k21 gun-turret -3,-6
+e k22 inserter -3,-5 S filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"}]' use_filters=true
+e k23 gun-turret 4,-6
+e k24 inserter 3,-5 S filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"}]' use_filters=true
+e k25 gun-turret 6,0
+e k26 inserter 4,-1 W filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"}]' use_filters=true
+e k27 gun-turret -6,0
+e k28 inserter -5,0 E filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"}]' use_filters=true
+e k29 solar-panel -9,6
+e k30 solar-panel -6,6
+e k31 solar-panel 6,6
+e k32 solar-panel 9,6
+e k33 solar-panel -9,10
+e k34 solar-panel -6,10
+e k35 solar-panel -3,10
+e k36 solar-panel 0,10
+e k37 solar-panel 3,10
+e k38 solar-panel 6,10
+e k39 solar-panel 9,10
+e P_-2_-5 medium-electric-pole -2,-5
+e P_1_-5 medium-electric-pole 1,-5
+e P_-5_-5 medium-electric-pole -5,-5
+e P_4_-5 medium-electric-pole 4,-5
+e P_-5_-1 medium-electric-pole -5,-1
+e P_4_0 medium-electric-pole 4,0
+e P_-5_4 medium-electric-pole -5,4
+e P_-2_4 medium-electric-pole -2,4
+e P_1_4 medium-electric-pole 1,4
+e P_4_4 medium-electric-pole 4,4
+e P_0_8 medium-electric-pole 0,8
+e P_-7_8 medium-electric-pole -7,8
+e P_7_8 medium-electric-pole 7,8
