@@ -8,7 +8,7 @@
 --                            waits D ticks from the last one laid
 --   deconstruction-planner>0 when this comes true: order out the box signal-W by signal-H about the target
 --   signal-I > 0             ... only the inserters in it: a bench that changes its trade gets new hands, for a hand that
---                            holds the old thing never lets go
+--                            holds the old thing never lets go. 2 = all but the poles: an organ that dies and leaves its wires
 --   signal-X, signal-Y       where, in tiles from the deployer (its tile is the blueprint's 0,0)
 --   signal-R                 quarter turns clockwise
 --   signal-P                 which page of a book (1 the first)
@@ -114,7 +114,11 @@ local function wreck(d)
   local x, y = e.position.x + e.get_signal(V.X, R, G), e.position.y + e.get_signal(V.Y, R, G)
   local w, h = e.get_signal(V.W, R, G) / 2, e.get_signal(V.H, R, G) / 2
   if w <= 0 or h <= 0 then return end
-  if e.get_signal(V.I, R, G) > 0 then   -- hands only
+  if e.get_signal(V.I, R, G) == 2 then   -- all but the poles: the wires over the place live on
+    for _, o in pairs(e.surface.find_entities_filtered{force = e.force, area = {{x - w + .3, y - h + .3}, {x + w - .3, y + h - .3}}}) do
+      if o.type ~= "electric-pole" and o.type ~= "entity-ghost" and o.type ~= "construction-robot" and o.type ~= "logistic-robot" then o.order_deconstruction(e.force) end
+    end
+  elseif e.get_signal(V.I, R, G) > 0 then   -- hands only
     for _, o in pairs(e.surface.find_entities_filtered{type = "inserter", force = e.force, area = {{x - w + .3, y - h + .3}, {x + w - .3, y + h - .3}}}) do o.order_deconstruction(e.force) end
   else e.surface.deconstruct_area{area = {{x - w + .3, y - h + .3}, {x + w - .3, y + h - .3}}, force = e.force} end
   note("wreck", e)

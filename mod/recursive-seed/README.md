@@ -13,7 +13,7 @@ A small mod for Factorio 2.1 (played here with Space Age on; not tried without) 
 | C > 0 | while empty: copy the book of any deployer on the same wire. A blueprint cannot hold itself, so the wire hands it down |
 | S | shy: keep still for S ticks after any other deployer on the same red wire has laid something |
 | U > 0 | lay over what stands: better machines become upgrade orders |
-| deconstruction-planner > 0 | order out the box W by H about X, Y; with I > 0 only the inserters in it |
+| deconstruction-planner > 0 | order out the box W by H about X, Y; with I = 1 only the inserters in it, with I = 2 all but the poles |
 
 **Area scanner**: a constant combinator whose first section (switched off) holds the box: X, Y the north-west tile from the scanner, W, H its size.
 Once a second it puts out the ore in the box by name, G ghosts (M: also so many tiles round the box), B water and cliffs,
