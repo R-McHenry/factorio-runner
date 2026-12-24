@@ -181,7 +181,7 @@ def steps():
         ("poles", Cell(), {0: POLES}, HANDS4, {"electric-engine-unit": 1, "battery": 2}),
         # a roboport and its ten robots take 65 red circuits: growth goes before science now
         ("rest 4", Cell(), {}, (-15, 25, 1, 3, 1)),
-        ("bench 7: red circuits", Cell(), {7: ("advanced-circuit", REDS, 400), 2: ("advanced-circuit", REDS, 400),
+        ("red circuits, frames II", Cell(), {7: ("advanced-circuit", REDS, 400), 2: ("advanced-circuit", REDS, 400),
                                                   4: FRAMES}),      # frames take longest: they have a bench of their own beside the lap
         ("iron C", all_of(P["ciron"]), {}),          # the first row is dug out by minute 400
     ]
@@ -283,7 +283,7 @@ def program():
         p.merge(c, pre="o_")
         trade.update(trades)
         coming = B[k + 1:k + 3] if k < len(B) else (B + turns)[k + 1:k + 3]
-        benches(p, trade, nxt, trades, [i for b in coming for i in b[2]], BETTER if FIRST + k > 28 else ())
+        benches(p, trade, nxt, trades, [i for b in coming for i in b[2]], [b for b in BETTER if FIRST + k > (40 if b == 4 else 28)])
         if k + 1 < len(B):
             q = stem(FIRST + k + 1, nxt, cut, over=B[k + 1][0].endswith("II"), wait=1800 if cut else WAIT)      # the robots need a while with what is ordered out
         elif k + 1 == len(B):   # the lap begins

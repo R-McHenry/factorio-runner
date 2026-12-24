@@ -8,7 +8,7 @@ import json, os
 from cells import *
 import lattice
 SUB, PAN, ACC, M = "substation", "solar-panel", "accumulator", lattice.M
-LOW, PATIENCE = 30, dict(e=600, s=1500, w=2400, n=3300)
+LOW, PATIENCE = 30, dict(e=600, s=5000, w=9400, n=13800)
 
 
 def cell(first=False):
