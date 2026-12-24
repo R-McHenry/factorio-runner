@@ -74,7 +74,7 @@ if __name__ == "__main__":
     w = merge(merge(merge(c1, only(W, JK)), c2), merge(wells, J.layout())); old = set(W.entities); new = only(w, set(w.entities) - old)
     save(pa_, "town_poles_a"); save(pb_, "town_poles_b"); pw = set(pa_.entities) | set(pb_.entities)
     part = lambda p: {k for k in new.entities if k.startswith(f"+w/w_{p}_")}
-    si, pa = part("silo"), part("pad"); save(only(new, si), "town_silo"); save(only(new, pa), "town_pad"); save(only(new, set(new.entities) - si - pa - pw), "town"); write_layout(w, os.path.join(OUT, "world_town.fkp"))
+    si, pa = part("silo"), part("pad"); save(only(new, si), "town_silo"); save(only(new, pa), "town_pad"); wl = {k for k, e in new.entities.items() if min(tuple(c)[1] for c in new.cells(CAT, e)) < 10}; save(only(new, wl), "town_well"); save(only(new, set(new.entities) - si - pa - pw - wl), "town"); write_layout(w, os.path.join(OUT, "world_town.fkp"))
     print("rocks under it", len(cells(new) & rock))
     # ---- the orders of the two plans
     lifts = [f"decon {x},{y},{x},{y} on vulcanus" for x, y in sorted(min(tuple(c) for c in CAMP.cells(CAT, CAMP.entities[k])) for k in LIFT)]
@@ -84,6 +84,6 @@ if __name__ == "__main__":
     save(pv.layout(), "town_open")
     BILL = {l.item: int(l.count) for l in bill_of(merge(new, pv.layout())).lines}; json.dump(BILL, open(os.path.join(OUT, "town_bill.json"), "w"))
     open(os.path.join(HERE, "town_bench.plan"), "w").write("\n".join(["# BENCH, free: the camp and the town on our own Vulcanus, everything given; do the works run?", "from start",
-        "[ game --file lua/bench_vulcan.lua make", "  at +10s", "  paste out/camp.fkp @0,0 ghosts on vulcanus", "  game --file lua/bench_vulcan.lua build", "  game --file lua/bench_vulcan.lua fill", "  at +20m"] + ["  " + l for l in lifts] + [f"  decon {x},{y},{x},{y} on vulcanus" for x, y in chests] +
-        ["  game --file lua/bench_vulcan.lua build", "  at +10s"] + [f"  paste out/{f}.fkp @0,0 ghosts on vulcanus" for f in ("town_poles_a", "town_poles_b", "town", "town_open", "town_pad", "town_silo")] +
+        "[ game --file lua/bench_vulcan.lua make", "  at +10s", "  paste out/camp.fkp @0,0 ghosts on vulcanus", "  paste out/camp_well.fkp @0,0 ghosts on vulcanus", "  game --file lua/bench_vulcan.lua build", "  game --file lua/bench_vulcan.lua fill", "  at +20m"] + ["  " + l for l in lifts] + [f"  decon {x},{y},{x},{y} on vulcanus" for x, y in chests] +
+        ["  game --file lua/bench_vulcan.lua build", "  at +10s"] + [f"  paste out/{f}.fkp @0,0 ghosts on vulcanus" for f in ("town_poles_a", "town_poles_b", "town", "town_well", "town_open", "town_pad", "town_silo")] +
         ["  game --file lua/bench_vulcan.lua build", "  game --file lua/bench_vulcan.lua town", "]", "end 40h", ""]))

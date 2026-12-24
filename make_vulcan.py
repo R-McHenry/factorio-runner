@@ -49,4 +49,5 @@ if __name__ == "__main__":
     # the pumpjack lives on panels of its own, on no other wire: acid makes the steam, so a grid that sags would stop the acid and never come back (the town's bench did that)
     j = Draw("vj_"); j.put("c", "medium-electric-pole", 102, -35)
     for y in (-38, -35, -32): j.put("c", "solar-panel", 100, y)
-    lay = merge(merge(rest, only(lay, jack)), j.layout()); print("jack in hard:", sorted(cells(j.layout()) & hard)); save(lay, "camp"); write_layout(lay, os.path.join(OUT, "world_camp.fkp"))
+    lay = merge(merge(rest, only(lay, jack)), j.layout()); print("jack in hard:", sorted(cells(j.layout()) & hard)); up = {k for k, e in lay.entities.items() if min(tuple(c)[1] for c in lay.cells(CAT, e)) < 20}      # a paste is refused whole when its bounding box holds a chunk nobody has seen
+    save(only(lay, up), "camp_well"); save(only(lay, set(lay.entities) - up), "camp"); write_layout(lay, os.path.join(OUT, "world_camp.fkp"))

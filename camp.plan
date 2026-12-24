@@ -1,5 +1,6 @@
 # Stage 8 (written by make_voyage.py): the camp on Vulcanus. The spider unloads the raft's pods, clears rocks for their tungsten, builds the camp and its long acid pipe, and feeds the carbide plant.
 from landed
+paste out/ore_turn.fkp @0,0 ghosts force      # the last ore goes to plates
 [ game --file spider.lua drop platform=raft x=144 y=62 spiders=0 pumpjack=1 pipe=70 chemical-plant=1 inserter=11 offshore-pump=1 steam-turbine=3 storage-chest=2 steel-plate=150 refined-concrete=40 roboport=1
   at +40s
   game --file spider.lua empty x=144 y=62 radius=10
@@ -54,6 +55,7 @@ from landed
   game --file lua/rocks.lua r=1
   save rocks_cleared
   c: paste out/camp.fkp @0,0 ghosts on vulcanus
+  paste out/camp_well.fkp @0,0 ghosts on vulcanus
   game --file spider.lua go 165,60
   at +5s
   when arrived kit-spider

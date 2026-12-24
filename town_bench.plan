@@ -3,6 +3,7 @@ from start
 [ game --file lua/bench_vulcan.lua make
   at +10s
   paste out/camp.fkp @0,0 ghosts on vulcanus
+  paste out/camp_well.fkp @0,0 ghosts on vulcanus
   game --file lua/bench_vulcan.lua build
   game --file lua/bench_vulcan.lua fill
   at +20m
@@ -15,6 +16,7 @@ from start
   paste out/town_poles_a.fkp @0,0 ghosts on vulcanus
   paste out/town_poles_b.fkp @0,0 ghosts on vulcanus
   paste out/town.fkp @0,0 ghosts on vulcanus
+  paste out/town_well.fkp @0,0 ghosts on vulcanus
   paste out/town_open.fkp @0,0 ghosts on vulcanus
   paste out/town_pad.fkp @0,0 ghosts on vulcanus
   paste out/town_silo.fkp @0,0 ghosts on vulcanus
