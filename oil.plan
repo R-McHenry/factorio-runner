@@ -1,6 +1,6 @@
 # written by oil.py from oil.in
 from rg
-warn "opening d235b824e059"
+warn "opening ca6a7f1acb99"
 [ # iron for steel, the trunks north, coal
   i4: paste out/iron4.fkp @0,0 ghosts
   i4d: paste out/iron4d.fkp @0,0 ghosts
@@ -53,9 +53,26 @@ warn "opening d235b824e059"
   upgrade @13,34 assembling-machine-1 assembling-machine-2
   upgrade @10,34 assembling-machine-1 assembling-machine-2
   upgrade @7,34 assembling-machine-1 assembling-machine-2
+  upgrade @21,27 assembling-machine-1 assembling-machine-2
+  upgrade @29,27 assembling-machine-1 assembling-machine-2
 ]
 [ # blue packs and engines on the second assembler as they come
-  when built bl
+  when built rc
+  when have assembling-machine-2 >= 3
+  upgrade @17,-54 assembling-machine-1 assembling-machine-2
+  upgrade @20,-54 assembling-machine-1 assembling-machine-2
+  upgrade @23,-54 assembling-machine-1 assembling-machine-2
+  at +20s
+  when have assembling-machine-2 >= 3
+  upgrade @26,-54 assembling-machine-1 assembling-machine-2
+  upgrade @29,-54 assembling-machine-1 assembling-machine-2
+  upgrade @32,-54 assembling-machine-1 assembling-machine-2
+  at +20s
+  when have assembling-machine-2 >= 3
+  upgrade @35,-54 assembling-machine-1 assembling-machine-2
+  upgrade @38,-54 assembling-machine-1 assembling-machine-2
+  upgrade @41,-54 assembling-machine-1 assembling-machine-2
+  at +20s
   when have assembling-machine-2 >= 3
   upgrade @47,-54 assembling-machine-1 assembling-machine-2
   upgrade @50,-54 assembling-machine-1 assembling-machine-2
@@ -82,6 +99,21 @@ warn "opening d235b824e059"
   upgrade @89,-54 assembling-machine-1 assembling-machine-2
   at +20s
   when have assembling-machine-2 >= 3
+  upgrade @9,-61 assembling-machine-1 assembling-machine-2
+  upgrade @17,-61 assembling-machine-1 assembling-machine-2
+  upgrade @25,-61 assembling-machine-1 assembling-machine-2
+  at +20s
+  when have assembling-machine-2 >= 3
+  upgrade @29,-61 assembling-machine-1 assembling-machine-2
+  upgrade @32,-61 assembling-machine-1 assembling-machine-2
+  upgrade @35,-61 assembling-machine-1 assembling-machine-2
+  at +20s
+  when have assembling-machine-2 >= 3
+  upgrade @41,-61 assembling-machine-1 assembling-machine-2
+  upgrade @13,-61 assembling-machine-1 assembling-machine-2
+  upgrade @21,-61 assembling-machine-1 assembling-machine-2
+  at +20s
+  when have assembling-machine-2 >= 3
   upgrade @47,-47 assembling-machine-1 assembling-machine-2
   upgrade @47,-40 assembling-machine-1 assembling-machine-2
   upgrade @55,-47 assembling-machine-1 assembling-machine-2
@@ -101,7 +133,20 @@ warn "opening d235b824e059"
   upgrade @87,-47 assembling-machine-1 assembling-machine-2
   upgrade @87,-40 assembling-machine-1 assembling-machine-2
   at +20s
-  when made assembling-machine-2 >= 45
+  when have assembling-machine-2 >= 3
+  upgrade @9,-68 assembling-machine-1 assembling-machine-2
+  upgrade @17,-68 assembling-machine-1 assembling-machine-2
+  upgrade @25,-68 assembling-machine-1 assembling-machine-2
+  at +20s
+  when have assembling-machine-2 >= 3
+  upgrade @33,-68 assembling-machine-1 assembling-machine-2
+  upgrade @13,-68 assembling-machine-1 assembling-machine-2
+  upgrade @21,-68 assembling-machine-1 assembling-machine-2
+  at +20s
+  when have assembling-machine-2 >= 1
+  upgrade @29,-68 assembling-machine-1 assembling-machine-2
+  at +20s
+  when have assembling-machine-2 >= 8
   upgrade @25,34 assembling-machine-1 assembling-machine-2
   upgrade @27,41 assembling-machine-1 assembling-machine-2
   upgrade @20,41 assembling-machine-1 assembling-machine-2

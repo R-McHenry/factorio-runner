@@ -5,12 +5,12 @@ w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
 w 0 copper s/m3 s/m5
 w 0 copper s/m5 s/m6
-w port copper s/m0 s/m4482
-w port copper s/m4477 s/m4478
-w port copper s/m4478 s/m4479
-w port copper s/m4479 s/m4480
-w port copper s/m4480 s/m4481
-w port copper s/m4481 s/m4482
+w port copper s/m0 s/m4492
+w port copper s/m4487 s/m4488
+w port copper s/m4488 s/m4489
+w port copper s/m4489 s/m4490
+w port copper s/m4490 s/m4491
+w port copper s/m4491 s/m4492
 e s/m0 medium-electric-pole 8,11 power=port
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -26,9 +26,9 @@ e s/m63 boiler -12,-43 S
 e s/m64 boiler -8,-43 S
 e s/m65 steam-turbine -12,-39 S
 e s/m66 steam-turbine -8,-39 S
-e s/m4477 medium-electric-pole -8,-34 power=port
-e s/m4478 medium-electric-pole -4,-26 power=port
-e s/m4479 medium-electric-pole 0,-18 power=port
-e s/m4480 medium-electric-pole 0,-9 power=port
-e s/m4481 medium-electric-pole 5,-2 power=port
-e s/m4482 medium-electric-pole 5,7 power=port
+e s/m4487 medium-electric-pole -8,-34 power=port
+e s/m4488 medium-electric-pole -4,-26 power=port
+e s/m4489 medium-electric-pole 0,-18 power=port
+e s/m4490 medium-electric-pole 0,-9 power=port
+e s/m4491 medium-electric-pole 5,-2 power=port
+e s/m4492 medium-electric-pole 5,7 power=port

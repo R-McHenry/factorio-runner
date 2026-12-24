@@ -152,6 +152,8 @@ def sred(x): w.add(AM1, x, 33, 0, recipe="automation-science-pack"); w.hand(x, 3
 def scable(x): w.add(AM1, x, 40, 0, recipe="copper-cable"); w.hand(x, 39, N, LONG, filt=U_)
 w.begin("red")
 sgear(30); sgear(27); [sred(x) for x in (21, 18, 15, 12, 9, 6)]; w.run([(6, 31), (36, 31), (36, 32)])
+w.begin("red1b"); w.add(AM1, 24, 26, 0, recipe=G_); w.hand(25, 29, S, filt=F_); w.hand(23, 27, E); w.hand(27, 27, W)      # two more between the copper belt and the iron one
+for x in (20, 28): w.add(AM1, x, 26, 0, recipe="automation-science-pack"); w.hand(x + 1, 25, N, filt=U_); w.hand(x + 1, 29, N, LONG)
 w.begin("green"); sgear(24)
 scable(30); scable(22); w.add(AM1, 26, 40, 0, recipe="electronic-circuit"); w.hand(26, 39, N, LONG, filt=F_); w.hand(27, 39, S); w.hand(28, 39, S)
 [w.hand(29, y, E) for y in (40, 41)]; [w.hand(25, y, W) for y in (40, 41)]
@@ -181,9 +183,9 @@ w.begin("iron4e"); drills("iron-ore", -33, 70, 2); w.run([(-33, 82), (-33, 64), 
 
 exec(open(os.path.join(HERE, "north.py")).read().split("import design as D\n")[1])
 # the order the stages are built in: each one's poles stand on those of the stages before it
-ORDER = "kit boil power1 port1 mall1 trunk1 iron2 plate2 mall0 mall2a mall2l mall2d coal1 iron2d iron2e port3 trunk2 copper2 platecu2 copper2d iron2b coaltap coal2 sticks quarry mall2b iron3 iron3d plate3 gearfeed mallfeed mall2c mall3 copper2b power2 mall4 iron1 iron1d plate1 sci0 red green labs0 labs1 labs2 labs3 st0 gearbox port4 trunks coal3 steel taps0 copper1 platecu1 iron4 iron4d plate4 iron4e".split(); ORDER += [s for s in NORTH if s not in ORDER]
+ORDER = "kit boil power1 port1 mall1 trunk1 iron2 plate2 mall0 mall2a mall2l mall2d coal1 iron2d iron2e port3 trunk2 copper2 platecu2 copper2d iron2b coaltap coal2 sticks quarry mall2b iron3 iron3d plate3 gearfeed mallfeed mall2c mall3 copper2b power2 mall4 iron1 iron1d plate1 sci0 red red1b green labs0 labs1 labs2 labs3 st0 gearbox port4 trunks coal3 steel taps0 copper1 platecu1 iron4 iron4d plate4 iron4e".split(); ORDER += [s for s in NORTH if s not in ORDER]
 w.stages = ORDER + [s for s in w.stages if s not in ORDER]
-SMALL = "gearfeed mallfeed quarry mall2b mall2c mall3 mall4 st0 gearbox power2 sci0 labs0 red green labs1 labs2 labs3 iron3 iron3d copper2b coal3 steel iron4 iron4d iron4e copper1 iron1 iron1d".split() + [s for s in NORTH if s not in ("port4",)]      # wired with small poles: the kit has 93 medium ones
+SMALL = "gearfeed mallfeed quarry mall2b mall2c mall3 mall4 st0 gearbox power2 sci0 labs0 red red1b green labs1 labs2 labs3 iron3 iron3d copper2b coal3 steel iron4 iron4d iron4e copper1 iron1 iron1d".split() + [s for s in NORTH if s not in ("port4",)]      # wired with small poles: the kit has 93 medium ones
 def finish():
     for st in w.stages[1:]: w.begin(st); w.poles(SP if st in SMALL else MP)
 if __name__ == "__main__":

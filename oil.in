@@ -48,9 +48,9 @@ from rg
 {RED2}
 ]
 [ # blue packs and engines on the second assembler as they come
-  when built bl
-{BLUE2}
-  when made assembling-machine-2 >= 45
+  when built rc
+{NORTH2}
+  when have assembling-machine-2 >= 8
 {GREEN2}
 ]
 [ # oil and what stands on it
