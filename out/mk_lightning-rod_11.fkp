@@ -1,0 +1,2 @@
+fkp 3 mk_lightning-rod_11
+e mk_lightning-rod_11/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":11,"first_signal":{"name":"lightning-rod","type":"item"}}'

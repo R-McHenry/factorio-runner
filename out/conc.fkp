@@ -1,0 +1,18 @@
+fkp 3 conc
+e conc/1 requester-chest 44,-27 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"stone-brick","quality":"normal"}],"index":1}]}'
+e conc/2 requester-chest 45,-27 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-ore","quality":"normal"}],"index":1}]}'
+e conc/3 inserter 46,-28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"concrete","type":"item"}}'
+e conc/4 pipe 46,-32
+e conc/5 pipe 47,-32
+e conc/6 pipe 48,-32
+e conc/7 pipe 49,-32
+e conc/8 assembling-machine-2 49,-30 N recipe=refined-concrete
+e conc/9 inserter 49,-28 S
+e conc/10 requester-chest 49,-27 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"concrete","quality":"normal"},{"comparator":"=","count":16,"index":2,"name":"iron-stick","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+e conc/11 inserter 50,-28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"refined-concrete","type":"item"}}'
+e conc/12 passive-provider-chest 50,-27
+e conc/13 requester-chest 42,-29 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e conc/14 requester-chest 42,-28 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"sulfur","quality":"normal"}],"index":1}]}'
+e conc/15 medium-electric-pole 48,-28
+e conc/16 medium-electric-pole 43,-28
+w 0 copper conc/15 conc/16

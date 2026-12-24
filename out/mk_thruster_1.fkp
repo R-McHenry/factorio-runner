@@ -1,0 +1,2 @@
+fkp 3 mk_thruster_1
+e mk_thruster_1/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"thruster","type":"item"}}'

@@ -1,0 +1,2 @@
+fkp 3 mk_requester-chest_19
+e mk_requester-chest_19/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":19,"first_signal":{"name":"requester-chest","type":"item"}}'

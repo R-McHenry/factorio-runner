@@ -1,0 +1,2 @@
+fkp 3 mk_inserter_55
+e mk_inserter_55/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":55,"first_signal":{"name":"inserter","type":"item"}}'

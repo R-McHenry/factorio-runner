@@ -1,0 +1,2 @@
+fkp 3 mk_accumulator_39
+e mk_accumulator_39/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":39,"first_signal":{"name":"accumulator","type":"item"}}'

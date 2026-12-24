@@ -34,28 +34,33 @@ if __name__=="__main__":
     for (x,y),(hx,hy),d in (((7,-1),(5,-1),"W"),((1,7),(1,5),"N"),((-1,-7),(-1,-5),"S")): l.add("lab",cx+x,cy+y); l.hand(cx+hx,cy+hy,d); 
     l.pole(cx+5,cy+1); l.pole(cx+3,cy+5); l.pole(cx-3,cy-5); l.save()
     print({n:len([e for e in open(f"{H}/out/w_{n}.fkp") if e.startswith("e ")]) for n in SITE})
+    l=L("conc"); l.req(44,-27,{"stone-brick":40}); l.req(45,-27,{"iron-ore":20}); l.hand(46,-28,"N",limit=("concrete",1500))
+    pipes(l,(46,-32),(49,-32)); l.add(A2,49,-30,"N",recipe="refined-concrete"); l.hand(49,-28,"S"); l.req(49,-27,{"concrete":40,"iron-stick":16,"steel-plate":4}); l.hand(50,-28,"N",limit=("refined-concrete",200)); l.add(P,50,-27)
+    l.req(42,-29,{"iron-plate":20}); l.req(42,-28,{"sulfur":50}); l.pole(48,-28); l.save()
+    l=L("fuelin"); l.req(49,-40,{"solid-fuel":30}); l.hand(49,-39,"N"); l.raw()
     l=L("silofeed")
     for y,i in ((10,"low-density-structure"),(12,"processing-unit"),(14,"rocket-fuel")): l.req(44,y,{i:50})
     l.raw()
     plan("s09",'''# Stage 9: requester chests, the east street, quality modules, rounds and the packs behind them.
 from s08b
-on keep repeat 1m when alert no-research do research quality-module logistic-system gun-turret efficiency-module military military-2 stone-wall military-science-pack productivity-module physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 space-platform-thruster logistics-2 railway planet-discovery-fulgora production-science-pack utility-science-pack physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 worker-robots-storage-1 landfill planet-discovery-gleba research-speed-3 research-speed-4 quality-module-2 physical-projectile-damage-5 weapon-shooting-speed-5 automation-3
+on keep repeat 1m when alert no-research do research quality-module logistic-system construction-robotics gun-turret efficiency-module military military-2 stone-wall military-science-pack productivity-module physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 space-platform-thruster logistics-2 railway planet-discovery-fulgora production-science-pack utility-science-pack physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 worker-robots-storage-1 landfill planet-discovery-gleba research-speed-3 research-speed-4 quality-module-2 physical-projectile-damage-5 weapon-shooting-speed-5 automation-3
 on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
-on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
-on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
+on acid repeat 20m when free sulfur >= 200 and stands requester-chest < 12 do carry sulfur 200 in @42,-28
+on acid2 repeat 3h when free iron-plate >= 200 and stands requester-chest < 12 do carry iron-plate 200 in @42,-29
 [
   request @20,2 cargo-landing-pad space-science-pack=1000
   {{mk('assembling-machine-1',26)}}
-  {{mk('assembling-machine-2',35)}}
-  {{mk('inserter',50)}}
+  {{mk('assembling-machine-2',36)}}
+  {{mk('inserter',55)}}
   {{mk('fast-inserter',45)}}
   {{mk('medium-electric-pole',45,copper_cable=40)}}
   {{mk('passive-provider-chest',15)}}
   {{mk('logistic-robot',50)}}
   carry logistic-robot 50 in @18,48
   when research logistic-system
-  {{mk('steel-chest',30)}}
-  {{mk('requester-chest',13)}}
+  {{mk('iron-stick',300)}}
+  {{mk('steel-chest',40)}}
+  {{mk('requester-chest',19)}}
   paste out/east.fkp @0,0 ghosts force
   paste out/w_rc2.fkp @0,0 ghosts force
   paste out/w_mods.fkp @0,0 ghosts force
@@ -63,8 +68,12 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   paste out/w_b3.fkp @0,0 ghosts force
   paste out/w_mil.fkp @0,0 ghosts force
   decon 44,10,44,14
+  decon 44,-27,45,-27
+  decon 42,-29,42,-28
   at +20s
   paste out/silofeed.fkp @0,0 ghosts
+  paste out/conc.fkp @0,0 ghosts force
+  paste out/fuelin.fkp @0,0 ghosts
   paste out/w_lds2.fkp @0,0 ghosts force
   paste out/w_parts.fkp @0,0 ghosts force
   paste out/w_purple.fkp @0,0 ghosts force

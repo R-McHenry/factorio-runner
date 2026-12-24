@@ -26,7 +26,7 @@ e swift/24 electric-furnace -7,3
 e swift/25 inserter -5,2 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-plate","type":"item"}}' filters='[{"index":1,"name":"iron-ore"}]' use_filters=true
 e swift/26 inserter -5,3 W
 e swift/27 assembling-machine-2 6,3 recipe=firearm-magazine
-e swift/28 inserter 4,2 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"firearm-magazine","type":"item"}}' filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e swift/28 inserter 4,2 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"firearm-magazine","type":"item"}}' filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
 e swift/29 inserter 4,3 E
 e swift/30 chemical-plant -1,7 S recipe=ice-melting
 e swift/31 long-handed-inserter -1,4 N filters='[{"index":1,"name":"ice"}]' use_filters=true
