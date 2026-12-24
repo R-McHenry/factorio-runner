@@ -38,3 +38,12 @@ def station():
      *[('solar-panel', x, y, 'N', {}) for x, y in ((0, -6), (-3, -6), (0, -9), (-3, -9), (0, 5), (-3, 5), (0, 8), (-3, 8))],
      *[('medium-electric-pole', x, y, 'N', {}) for x, y in ((4, -5), (8, -2), (4, 2), (8, 2), (4, 6), (15, -2), (-5, -8), (-5, 7), (2, -8), (2, 7))]]
 space_file('station', station())
+# a third column of drills on the home iron, into the main line
+g = 'fe_mine3'
+W.belt(g, [(-18, 86), (-18, 62), (-11, 62)])
+for y in (67, 70, 73, 76, 79, 82, 85):
+    for dx, d in ((-2, 'E'), (2, 'W')):
+        if any(W.ore.get((-18 + dx + a, y + b)) for a in (-1, 0, 1) for b in (-1, 0, 1)):
+            try: W.add(g, 'electric-mining-drill', -18 + dx, y, d)
+            except Clash as e: print('left out', e)
+W.autopole(g)

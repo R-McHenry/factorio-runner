@@ -1,6 +1,7 @@
 # the silo out of the job shop, then the station's pieces and its first launches
 from s06
 KEEP
+paste out/fe_mine3.fkp @0,0 ghosts
 on robs repeat 1m when have logistic-robot >= 5 do carry logistic-robot 5 in @29,-21 --name roboport
 ( [ when research rocket-silo and have processing-unit >= 200 and have electric-engine-unit >= 200 and have concrete >= 1000
     request @33,-4 requester-chest steel-plate=1000 concrete=1000 processing-unit=200 electric-engine-unit=200 pipe=100
