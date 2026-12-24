@@ -77,9 +77,9 @@ def body(want):
         b = bench({k: want[k] for k in items if want.get(k)}, need, bar=8)
         c.merge(b, -22 + 6 * (n % 3), 2 + 4 * (n // 3), f"m{n}_")
         if last:
-            c.red(last, f"m{n}_pole")
+            c.red(last, *(["m7_pole", "m6_pole"] if n == 9 else []), f"m{n}_pole")
         else:
-            c.wire("neg", ORED, f"m{n}_pole", RED)
+            c.wire("neg", ORED, "m2_pole", RED), c.red("m2_pole", "m5_pole", f"m{n}_pole")
         last = f"m{n}_pole"
         n += 1
     for e in c.ents.values():
@@ -93,6 +93,9 @@ def body(want):
     c.add("busy", "decider-combinator", -4, -2, W, **decider([("G", ">", 0)], out="L"))
     c.red("busy", "mid")
     c.wire("busy", ORED, "port", RED)
+    for a, ca, b, cb in c.wires:       # a wire that is too long is silently left out by the game
+        d = math.dist(*[(c.ents[k]["x"], c.ents[k]["y"]) for k in (a, b)])
+        assert d <= 9.5, (a, b, d)
     return c
 
 
@@ -145,7 +148,7 @@ if __name__ == "__main__":
       local m=i[1].build_blueprint{{surface=S,force='player',position={{.5,.5}},build_mode=defines.build_mode.forced,raise_built=true}}
       for pass=1,3 do for _,q in pairs(m) do if q.valid then q.silent_revive{{raise_revive=true}} end end end
       local w=0 for _,t in pairs(S.find_tiles_filtered{{area={{{{-170,-170}},{{170,170}}}},collision_mask='water_tile'}}) do w=w+1 end
-      S.create_entity{{name='electric-energy-interface',position={{-6,-14}},force='player'}}
+      S.create_entity{{name='electric-energy-interface',position={{-2,-11}},force='player'}}
       local r=S.find_entities_filtered{{name='roboport'}}[1] r.insert{{name='construction-robot',count=150}} r.insert{{name='logistic-robot',count=350}}
       F=game.forces.player F.worker_robots_speed_modifier=2 F.worker_robots_storage_bonus=3
       for i,n in ipairs{{'roboport','requester-chest','passive-provider-chest'}} do for k=0,3 do local b=S.create_entity{{name='passive-provider-chest',position={{-14.5+i,-10.5-k}},force='player'}} b.insert{{name=n,count=2400}} end end
