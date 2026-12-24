@@ -67,11 +67,16 @@ def coal_drop():
     from railkit import OUT_RED, RED, Turtle, Frame
     S = Sheet2(); nose = town1.N["fuel"][0]; F = Frame(S, nose); x, y, h = nose
     a, b = station(S, nose, "coal", "drop", keep=1, radar=False, cab_a=(1.5, 2.5), pole_b=3.5); count = next(k for k in S.e if k[0] == "arithmetic-combinator" and k[1] == x - .5)
-    Turtle(S, x - 2, y, h).stop("Fuel", manual_trains_limit=1); F.put("fast-inserter", 4.5, 1.5, 4); F.put("fast-inserter", 6.5, 2.5, 8); F.put("transport-belt", 5.5, 2.5, 0); F.put("transport-belt", 4.5, 2.5, 0)
+    from railkit import arith, sig, OUT_GREEN
+    fuel = Turtle(S, x - 2, y, h).stop("Fuel", manual_trains_limit=1, control_behavior={"set_trains_limit": True, "trains_limit_signal": sig("signal-L")}); F.put("fast-inserter", 4.5, 1.5, 4); F.put("fast-inserter", 6.5, 2.5, 8); F.put("transport-belt", 5.5, 2.5, 0); F.put("transport-belt", 4.5, 2.5, 0)
     from railkit import GREEN                      # a train at Fuel stands two tiles short of the nose: the hands at its locomotive's tail emptied it as fast as the other filled it (44:52). Two chests fewer; the third is the locomotives' own
     off = {("fast-inserter", 122.5, 34.5), ("fast-inserter", 121.5, 34.5), ("inserter", 122.5, 36.5), ("inserter", 121.5, 36.5), ("inserter", 120.5, 36.5), ("steel-chest", 122.5, 35.5), ("steel-chest", 121.5, 35.5), ("fast-inserter", 123.5, 35.5)}
     S.e = {k: v for k, v in S.e.items() if k[:3] not in off}; S.wires = [w for w in S.wires if w[0][:3] not in off and w[2][:3] not in off]; own = next(k for k in S.e if k[:3] == ("steel-chest", 120.5, 35.5))
     S.wires.append((own, GREEN, next(k for k in S.e if k[0] == "constant-combinator"), GREEN)); F.put("fast-inserter", 8.5, 2.5, 8); F.put("transport-belt", 7.5, 2.5, 0); F.put("transport-belt", 6.5, 2.5, 0)
+    from railkit import const                      # the chest of the locomotives never empties, so a target of one trainload was never a whole trainload short: 38 coal kept both smelters dark for hours (46:50). The target is a trainload over that chest's fill
+    S.e[next(k for k in S.e if k[0] == "constant-combinator")].update(const(coal=-6400))
+    gate = S.put("decider-combinator", 122, 36.5, 12, control_behavior={"decider_conditions": {"conditions": [{"first_signal": sig("coal"), "comparator": "≥", "constant": 200}], "outputs": [{"signal": sig("signal-L"), "copy_count_from_input": False}]}})          # Fuel opens only while that chest holds a filling: an empty locomotive on this track keeps out the coal it waits for
+    S.wires += [(own, RED, gate, RED), (gate, OUT_GREEN, fuel, GREEN)]
     R = S.put("radar", 125.5, 37.5); S.wires.append((count, OUT_RED, R, RED)); f = S.put(MP, 124.5, 34.5); tie(S, (124.5, 34.5), (123.5, 36.5))
     S.belt((107, 38), (106, 38), (106, 41), (121, 41), (121, 54)); S.splitter(120, 55, 8); S._one("transport-belt", 120, 56, 8); S._one("transport-belt", 121, 56, 8); S.merge(coal_main()); return S
 def coal_main():

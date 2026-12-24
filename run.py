@@ -201,6 +201,9 @@ local on={_=0} for n,x in pairs(game.forces.player.recipes) do if x.enabled then
             if n <= 0 or item in s.RAW or item not in _recipes(): return
             need[item] = need.get(item, 0) + n; t, out, ing = s.r.recipe(item)
             for a, b in ing.items(): ask(a, b * n / out, depth + 1)
+        s.prio = set()
+        for i, n in getattr(s, "first", {}).items(): ask(i, n)
+        s.prio = set(need)                                            # `first`: these and their parts go before everything else, whatever work is left elsewhere
         for i, n in (list(g.items()) if not getattr(s, "only", False) else []) + list(s.want.items()):          # only: what is wanted, ghosts wait
             if i != "_": ask(i, n)
         s.g = g; return need
@@ -212,6 +215,7 @@ local on={_=0} for n,x in pairs(game.forces.player.recipes) do if x.enabled then
         crafts = lambda i: min([need[i] / R.recipe(i)[1]] + [s.st.get(a, 0) / b for a, b in R.recipe(i)[2].items()])
         since = s.__dict__.setdefault("since", {}); now = R.tick
         # patience: a bench keeps what it makes for four minutes while it is still wanted; robots need that long to bring the parts
+        if s.prio & set(cand): since.update({b: -10**9 for b in benches[-2:] if s.B.job.get(b, (None,))[0] not in s.prio})
         keep = {b: s.B.job[b][0] for b in benches if s.B.job.get(b, (None,))[0] in need and now - since.get(b, -10**9) < 6 * MIN}
         for b, i in keep.items(): s.limit(b, i, need)
         free = [b for b in benches if b not in keep]
@@ -221,7 +225,7 @@ local on={_=0} for n,x in pairs(game.forces.player.recipes) do if x.enabled then
         for b in sorted(free, key=lambda b: -(b >= 100)):
             open_ = [i for i in cand if give[i] < most[i]]
             if not open_: break
-            i = max(open_, key=lambda i: cand[i] / (give[i] + 1) + (1e6 if give[i] == 0 else 0)); give[i] += 1
+            i = max(open_, key=lambda i: cand[i] / (give[i] + 1) + (1e6 if give[i] == 0 else 0) + (1e7 if i in s.prio else 0)); give[i] += 1
             if s.B.job.get(b, (None,))[0] == i: s.limit(b, i, need)
             else: s.limit(b, i, need, True)
             since[b] = now

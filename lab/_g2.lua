@@ -1,0 +1,1 @@
+local e=game.surfaces.nauvis.find_entities_filtered{name='constant-combinator',position={127.5,36.5},radius=.6}[1] local c=e.get_control_behavior() local sec=c.get_section(1) sec.set_slot(1,{value={type='item',name='coal',quality='normal',comparator='='},min=-6400}) rcon.print(serpent.line(sec.get_slot(1)))

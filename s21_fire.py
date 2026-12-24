@@ -15,7 +15,7 @@ def tidy(r, n=8):
     for x, y in [(86, y) for y in range(8, 15)] + [(76, y) for y in range(-6, 6)] + [(65, y) for y in range(-5, 5)]:
         if (x, y) not in no and len(S.e) < n: S.tile("storage-chest", x, y)
     r.lay(S, "storage by the benches")
-def beads(S, no, start, run, groups, n=2):
+def beads(S, no, start, run, groups, n=2, north=False):
     """A pipe under everything from start along run (corner points), and in it, at the given places, n flame turrets that face outwards.
     groups: {leg number: [coordinate along the leg]}; the turrets of a leg face away from the house: west for a leg going up or down, south for one going across."""
     pts = [start] + run
@@ -23,18 +23,22 @@ def beads(S, no, start, run, groups, n=2):
         up = a[0] == b[0]; q = 1 if up else 0; s = 1 if b[q] > a[q] else -1; at = a
         for c in sorted(groups.get(i, []), key=lambda c: s * c):
             for off in range(0, 14):                                    # the nearest free ground
-                lo = c + off * (1 if off % 2 else -1) // 1; line = a[1 - q]; cells = {((line - k, lo + j) if up else (lo + j, line + k)) for j in range(2 * n) for k in range(3)}; ends = [(line, lo - 1), (line, lo + 2 * n)] if up else [(lo - 1, line), (lo + 2 * n, line)]
+                lo = c + off * (1 if off % 2 else -1) // 1; line = a[1 - q]; cells = {((line - k, lo + j) if up else (lo + j, line - k if north else line + k)) for j in range(2 * n) for k in range(3)}; ends = [(line, lo - 1), (line, lo + 2 * n)] if up else [(lo - 1, line), (lo + 2 * n, line)]
                 if not (cells | set(ends)) & no and not {(x + dx, y + dy) for x, y in ends for dx, dy in ((0, 0),)} & no: break
             else: print("no ground for fire at", i, c); continue
             for j in range(n):
                 if up: S.put("flamethrower-turret", line - .5, lo + 2 * j + 1, 12)
-                else: S.put("flamethrower-turret", lo + 2 * j + 1, line + 1.5, 8)
+                else: S.put("flamethrower-turret", lo + 2 * j + 1, line - .5 if north else line + 1.5, 0 if north else 8)
             near, far = (ends if s > 0 else ends[::-1]); power.deep(S, no | cells, at, near); at = far; S.tile("pipe", *far); no |= cells
         if i < len(pts) - 2 or not groups.get(i): power.deep(S, no, at, b)
     return S
 def ring21(r):
     no = power.taken(r, -75, -60, 215, 100); S = Sheet2()
     beads(S, no, (62, 60), [(62, 75), (-46, 75), (-46, -34)], {1: [36, 4, -30], 2: [44, 18, -4, -30]}); beads(S, no, (63, 75), [(192, 75)], {0: [80, 108, 136, 164, 186]}); return S
+def ring_n(r):
+    """The north, over the landing pad and the labs: a pump on the line's eastern corner, for one pipeline may span 320 tiles and this one is long enough."""
+    no = power.taken(r, 100, -110, 240, 90); S = Sheet2(); S.tile("pipe", 187, 59); S.put("pump", 189, 59.5, 4); f = S.put(MP, 190.5, 65.5); q = S.tile(MP, 189, 61); S.wire(f, q)
+    beads(S, no | {c for k in S.e for c in tiles(*k)}, (190, 59), [(215, 59), (215, -72), (150, -72)], {2: [200, 180, 163]}, n=3, north=True); return S
 def fuel_fix(r):
     """The bay as it is drawn now: s19f still has the one whose hands empty the locomotives."""
     S = coal_drop(); r.decon(121, 34, 122, 36, ["fast-inserter", "inserter", "steel-chest"]); r.decon(120, 36, 120, 36, ["inserter"]); r.decon(123, 35, 123, 35, ["fast-inserter"])
@@ -59,14 +63,17 @@ def post(r, sp, w, g, at=(284, -55)):
         if sp.hp() < 1500: sp.bold = 90; sp.crew_in(); sp.walk((237, -20), (224, 40), (120, 24)); g.heal(2800); sp.walk((120, 24), (224, 40), (237, -20), at)
     return hook
 def fire(r, sp, w, g):
-    tidy(r); w.want = {"military-science-pack": 60, "storage-chest": 8, "pipe-to-ground": 20}; w.until(lambda: r.known("flamethrower"), "flamethrower turrets known", limit=150 * MIN, hook=post(r, sp, w, g)); r.save("s21a")
+    """Fifty packs and nothing else. Four hundred guns took every piercing round the moment it was made (45:48), so for these minutes they do not ask."""
+    r.say("requests of guns put off", r.lua("local n=0 for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{type='item-request-proxy'}) do if p.proxy_target and p.proxy_target.name=='gun-turret' then p.destroy() n=n+1 end end for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost',ghost_name='gun-turret'}) do e.destroy() end rcon.print(n)"))
+    w.first = {"military-science-pack": 60}; w.want = {}; w.farx = -999; w.B.job = {}
+    w.until(lambda: r.known("flamethrower"), "flamethrower turrets known", limit=60 * MIN, hook=lambda: (g.tubes(), r.say({k: r.stock(k) for k in ("piercing-rounds-magazine", "grenade", "stone-wall", "military-science-pack")})), every=60 * SEC); w.farx = 330; w.first = {}; r.save("s21a")
 def lay21(r, sp, w, g):
     """The pipe first, whole: a turret that has no crude is a wall that bites nobody."""
     S = ring21(r) if r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name=\"flamethrower-turret\"})") == "0" else None
     if S: r.say("the ring of fire wants", dict(bill(S))); r.lay(S, "the ring of fire")
     left = lambda: {k: v for k, v in bill_of_ghosts(r, -75, -60, 215, 100).items() if k in ("pipe", "pipe-to-ground", "flamethrower-turret")}
-    w.want = {k: v for k, v in left().items() if k != "flamethrower-turret"}; w.until(lambda: not any(k[:4] == "pipe" for k in left()), "the pipe is whole", limit=60 * MIN, hook=post(r, sp, w, g))
-    w.want = {**left(), "military-science-pack": 60, "laser-turret": 6}; w.until(lambda: not left(), "the ring burns", limit=100 * MIN, hook=post(r, sp, w, g)); r.save("s21b")
+    w.want = {}; w.first = {k: v for k, v in left().items() if k != "flamethrower-turret"}; w.until(lambda: not any(k[:4] == "pipe" for k in left()), "the pipe is whole", limit=60 * MIN, hook=post(r, sp, w, g))
+    w.first = {"flamethrower-turret": left().get("flamethrower-turret", 0)}; w.want = {"military-science-pack": 60, "laser-turret": 6}; w.until(lambda: not left(), "the ring burns", limit=100 * MIN, hook=post(r, sp, w, g)); w.first = {}; r.save("s21b")
 if __name__ == "__main__":
     r, sp, w, g = begin21(sys.argv[1]); a = sys.argv[2]
     if a == "all": fuel_fix(r); tidy(r); shop(r, w); hold(r, sp, w, g); a = "fire"

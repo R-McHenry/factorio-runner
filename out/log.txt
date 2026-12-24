@@ -9319,3 +9319,135 @@
 45:12:14  quad 1: 4 machines -> laser-turret, up to 18
 45:12:14  bench 0: laser-turret -> underground-belt, up to 13
 45:12:54  bench 0: underground-belt -> electronic-circuit, up to 177
+45:15:34  bench 0: electronic-circuit -> roboport, up to 4
+45:16:54  bench 0: roboport -> advanced-circuit, up to 13
+45:17:34  bench 0: advanced-circuit -> medium-electric-pole, up to 11
+45:18:14  bench 0: medium-electric-pole -> electronic-circuit, up to 117
+45:19:34  quad 1: 4 machines -> storage-chest, up to 10
+45:19:34  bench 0: electronic-circuit -> assembling-machine-2, up to 7
+45:20:14  bench 0: assembling-machine-2 -> electronic-circuit, up to 85
+45:22:14  quad 0: 4 machines -> laser-turret, up to 18
+45:24:53  quad 0: 4 machines -> piercing-rounds-magazine, up to 775
+45:24:53  quad 1: 4 machines -> piercing-rounds-magazine, up to 775
+45:24:53  quad 2: 4 machines -> piercing-rounds-magazine, up to 775
+45:24:53  bench 0: electronic-circuit -> piercing-rounds-magazine, up to 775
+45:36:54  quad 0: 4 machines -> firearm-magazine, up to 413
+45:36:54  quad 1: 4 machines -> firearm-magazine, up to 413
+45:36:54  quad 2: 4 machines -> firearm-magazine, up to 413
+45:36:54  bench 0: piercing-rounds-magazine -> firearm-magazine, up to 413
+45:37:34  quad 1: 4 machines -> piercing-rounds-magazine, up to 267
+45:37:34  quad 2: 4 machines -> piercing-rounds-magazine, up to 267
+45:42:54  quad 0: 4 machines -> piercing-rounds-magazine, up to 263
+45:42:54  bench 0: firearm-magazine -> piercing-rounds-magazine, up to 263
+45:43:34  quad 1: 4 machines -> firearm-magazine, up to 367
+45:43:34  quad 2: 4 machines -> firearm-magazine, up to 367
+45:44:14  quad 1: 4 machines -> piercing-rounds-magazine, up to 239
+45:44:14  quad 2: 4 machines -> piercing-rounds-magazine, up to 239
+45:48:54  quad 0: 4 machines -> firearm-magazine, up to 303
+45:48:54  bench 0: piercing-rounds-magazine -> firearm-magazine, up to 303
+45:50:14  quad 1: 4 machines -> firearm-magazine, up to 303
+45:50:14  quad 2: 4 machines -> firearm-magazine, up to 303
+45:51:34  quad 1: 4 machines -> piercing-rounds-magazine, up to 181
+45:51:34  quad 2: 4 machines -> piercing-rounds-magazine, up to 181
+45:54:54  requests of guns put off 38
+45:54:54  quad 0: 4 machines -> firearm-magazine, up to 33
+45:54:54  quad 1: 4 machines -> firearm-magazine, up to 33
+45:54:54  quad 2: 4 machines -> firearm-magazine, up to 33
+45:54:54  {'piercing-rounds-magazine': 0, 'grenade': 48, 'stone-wall': 76, 'military-science-pack': 0}
+45:55:54  quad 0: 4 machines -> military-science-pack, up to 63
+45:55:54  quad 1: 4 machines -> piercing-rounds-magazine, up to 32
+45:55:54  quad 2: 4 machines -> military-science-pack, up to 63
+45:55:54  bench 0: firearm-magazine -> military-science-pack, up to 63
+45:55:54  {'piercing-rounds-magazine': 8, 'grenade': 48, 'stone-wall': 76, 'military-science-pack': 0}
+45:56:54  {'piercing-rounds-magazine': 0, 'grenade': 0, 'stone-wall': 0, 'military-science-pack': 0}
+45:57:54  ok: flamethrower turrets known
+45:57:54  saved s21a
+45:57:54  the ring of fire wants {'pipe': 29, 'pipe-to-ground': 62, 'flamethrower-turret': 24}
+45:57:54  lay the ring of fire import 0 entities 115 ghosts 115 revived 0 bad 0
+45:57:54  quad 0: 4 machines -> pipe, up to 970
+45:57:54  quad 1: 4 machines -> pipe, up to 970
+45:57:54  quad 2: 4 machines -> pipe, up to 970
+46:01:54  quad 1: 4 machines -> pipe-to-ground, up to 89
+46:01:54  quad 2: 4 machines -> pipe-to-ground, up to 89
+46:02:34  bench 0: military-science-pack -> pipe, up to 879
+46:04:34  quad 1: 4 machines -> pipe, up to 530
+46:04:34  quad 2: 4 machines -> pipe, up to 530
+46:07:14  quad 0: 4 machines -> engine-unit, up to 123
+46:07:14  quad 1: 4 machines -> laser-turret, up to 31
+46:07:14  quad 2: 4 machines -> firearm-magazine, up to 245
+46:07:14  bench 0: pipe -> electronic-circuit, up to 564
+46:13:14  quad 0: 4 machines -> piercing-rounds-magazine, up to 255
+46:13:14  quad 1: 4 machines -> engine-unit, up to 122
+46:13:14  quad 2: 4 machines -> flamethrower-turret, up to 27
+46:13:14  bench 0: electronic-circuit -> firearm-magazine, up to 254
+46:15:54  quad 1: 4 machines -> pipe, up to 369
+46:15:54  quad 2: 4 machines -> pipe, up to 369
+46:19:14  quad 0: 4 machines -> engine-unit, up to 72
+46:21:54  quad 1: 4 machines -> piercing-rounds-magazine, up to 361
+46:21:54  quad 2: 4 machines -> laser-turret, up to 23
+46:24:34  quad 0: 4 machines -> engine-unit, up to 92
+46:25:14  quad 0: 4 machines -> firearm-magazine, up to 380
+46:25:14  bench 0: firearm-magazine -> flamethrower-turret, up to 21
+46:27:54  quad 1: 4 machines -> electronic-circuit, up to 325
+46:27:54  quad 2: 4 machines -> iron-gear-wheel, up to 268
+46:31:14  quad 0: 4 machines -> piercing-rounds-magazine, up to 329
+46:31:14  bench 0: flamethrower-turret -> firearm-magazine, up to 328
+46:33:54  quad 1: 4 machines -> engine-unit, up to 72
+46:33:54  quad 2: 4 machines -> electronic-circuit, up to 444
+46:35:14  quad 1: 4 machines -> pipe, up to 322
+46:35:14  quad 2: 4 machines -> pipe, up to 322
+46:37:14  quad 0: 4 machines -> engine-unit, up to 77
+46:41:14  quad 1: 4 machines -> piercing-rounds-magazine, up to 332
+46:41:14  quad 2: 4 machines -> electronic-circuit, up to 465
+46:43:14  quad 0: 4 machines -> firearm-magazine, up to 322
+46:43:14  bench 0: firearm-magazine -> iron-gear-wheel, up to 353
+46:47:14  quad 1: 4 machines -> engine-unit, up to 88
+46:47:14  quad 2: 4 machines -> laser-turret, up to 27
+46:49:14  quad 0: 4 machines -> piercing-rounds-magazine, up to 310
+46:49:14  bench 0: iron-gear-wheel -> firearm-magazine, up to 309
+46:53:14  quad 1: 4 machines -> electronic-circuit, up to 485
+46:53:14  quad 2: 4 machines -> iron-gear-wheel, up to 334
+46:55:14  quad 0: 4 machines -> engine-unit, up to 87
+46:58:34  GAVE UP the pipe is whole needs {'laser-turret': 27, 'electronic-circuit': 494, 'medium-electric-pole': 8, 'flamethrower-turret': 17, 'iron-gear-wheel': 316, 'engine-unit': 51, 'pipe': 286, 'transport-belt': 20, 'fast-inserter': 1, 'pipe-to-ground': 9, 'piercing-rounds-magazine': 275, 'firearm-magazine': 257} ghosts {'_': 108, 'laser-turret': 27, 'medium-electric-pole': 8, 'flamethrower-turret': 17, 'gun-turret': 11, 'transport-belt': 20, 'fast-inserter': 1, 'pipe-to-ground': 16, 'pipe': 8, 'piercing-rounds-magazine': 275, 'construction-robot': 11}
+46:58:34  quad 1: 4 machines -> pipe, up to 622
+47:01:14  quad 0: 4 machines -> iron-gear-wheel, up to 643
+47:01:14  bench 0: firearm-magazine -> pipe, up to 590
+47:04:34  quad 1: 4 machines -> engine-unit, up to 172
+47:05:14  quad 2: 4 machines -> flamethrower-turret, up to 37
+47:10:34  quad 1: 4 machines -> iron-gear-wheel, up to 633
+47:11:14  quad 2: 4 machines -> pipe, up to 630
+47:11:54  quad 2: 4 machines -> engine-unit, up to 152
+47:13:14  quad 0: 4 machines -> pipe, up to 476
+47:13:14  bench 0: pipe -> engine-unit, up to 152
+47:14:34  quad 2: 4 machines -> iron-gear-wheel, up to 521
+47:16:34  quad 1: 4 machines -> flamethrower-turret, up to 33
+47:19:14  bench 0: engine-unit -> iron-gear-wheel, up to 580
+47:22:34  quad 1: 4 machines -> pipe, up to 488
+47:23:14  quad 1: 4 machines -> flamethrower-turret, up to 29
+47:29:14  quad 1: 4 machines -> iron-gear-wheel, up to 433
+47:31:14  quad 0: 4 machines -> engine-unit, up to 107
+47:31:14  bench 0: iron-gear-wheel -> flamethrower-turret, up to 27
+47:32:34  quad 2: 4 machines -> pipe, up to 432
+47:37:14  quad 0: 4 machines -> iron-gear-wheel, up to 460
+47:37:14  bench 0: flamethrower-turret -> iron-gear-wheel, up to 460
+47:37:54  quad 2: 4 machines -> engine-unit, up to 122
+47:38:34  quad 2: 4 machines -> iron-gear-wheel, up to 437
+47:41:14  quad 1: 4 machines -> engine-unit, up to 142
+47:41:54  quad 1: 4 machines -> flamethrower-turret, up to 31
+47:43:14  quad 0: 4 machines -> pipe, up to 570
+47:47:54  quad 1: 4 machines -> pipe, up to 350
+47:48:34  quad 1: 4 machines -> engine-unit, up to 87
+47:49:14  quad 0: 4 machines -> engine-unit, up to 87
+47:49:14  bench 0: iron-gear-wheel -> engine-unit, up to 87
+47:49:54  quad 1: 4 machines -> pipe, up to 258
+47:51:54  quad 0: 4 machines -> iron-gear-wheel, up to 349
+47:51:54  bench 0: engine-unit -> iron-gear-wheel, up to 349
+47:52:34  quad 1: 4 machines -> flamethrower-turret, up to 27
+47:56:34  quad 2: 4 machines -> pipe, up to 251
+47:58:34  quad 1: 4 machines -> pipe, up to 191
+47:59:14  quad 1: 4 machines -> flamethrower-turret, up to 27
+47:59:14  quad 2: 4 machines -> flamethrower-turret, up to 27
+48:03:54  quad 0: 4 machines -> piercing-rounds-magazine, up to 514
+48:03:54  bench 0: iron-gear-wheel -> firearm-magazine, up to 513
+48:05:14  quad 1: 4 machines -> electronic-circuit, up to 770
+48:05:14  quad 2: 4 machines -> iron-gear-wheel, up to 214
