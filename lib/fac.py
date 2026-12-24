@@ -69,6 +69,10 @@ class BP:
         if d: e["direction"] = d
         s.ents.append(e); return e["entity_number"]
     def wire(s, a, ca, b, cb): s.wires.append([a, ca, b, cb])
+    def part(s, pred):
+        """the entities pred(x, y, name) picks, and the wires between them"""
+        o = BP(); o.ents = [e for e in s.ents if pred(e["position"]["x"], e["position"]["y"], e["name"])]; ids = {e["entity_number"] for e in o.ents}
+        o.wires = [w for w in s.wires if w[0] in ids and w[2] in ids]; return o
     def check(s):
         """a wire longer than nine tiles is dropped without a word when pasted: say so here"""
         at = {e["entity_number"]: e for e in s.ents}
