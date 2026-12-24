@@ -1,9 +1,13 @@
 # O4: the black ring: coal and stone by belt
 from o3
-[ paste out/black.fkp @0,0 ghosts
-  at +20m
+[ a: paste out/black.fkp @0,0 ghosts
+  when built a
+  at +3m
+  decon -37,76,-36,77                    # the robots' coal and stone, now that the belt brings them
+  decon -33,36,-32,36
+  at +4m
   save o4
   stop
 ]
-on keep repeat 1m when alert no-research do research logistics-2 engine fluid-handling military military-2 oil-gathering steel-axe
-end +40m
+on keep repeat 1m when alert no-research do research electric-energy-distribution-1 advanced-material-processing automation-2 logistics-2 engine fluid-handling military military-2 oil-gathering steel-axe
+end +50m

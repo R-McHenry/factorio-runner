@@ -16,8 +16,8 @@ R.pole(-37, 19); R.pole(-37,14)
 # drills
 for y in (28, 31, 35, 38): R.drill(wo, y, "copper-ore", 80)
 for a in (-27, -20, -13):
-    for x in (a + 2, a + 5): R.drill(uo, x, "iron-ore", 155, tag="drills" if a > -27 else "drills0"); R.drill(lo, x, "iron-ore", 155, tag="drills2")
-R.drill(uo, -29, "iron-ore", 155, tag="drills0"); R.drill(lo, -29, "iron-ore", 155, tag="drills2"); R.drill(lo, -32, "iron-ore", 155, tag="drills2")
+    for x in (a + 2, a + 5): R.drill(uo, x, "iron-ore", 255, tag="drills" if a > -27 else "drills0"); R.drill(lo, x, "iron-ore", 255, tag="drills2")
+R.drill(uo, -29, "iron-ore", 255, tag="drills0"); R.drill(lo, -29, "iron-ore", 255, tag="drills2"); R.drill(lo, -32, "iron-ore", 255, tag="drills2")
 # furnaces: iron on the way north, copper and brick after the copper drills
 for p in (47, 54, 61, 68):
     for u in (p - 2, p + 1): R.furnace(wo, u, "iron-ore", "iron-plate", 285, kind="fast-inserter" if p > 57 else "inserter")
@@ -29,9 +29,9 @@ R.furnace(eo, 29, "stone", "stone-brick", 20)
 # inside: parts and science
 i_ = [24, 28, 31, 35, 38, 42, 45, 49, 52, 56, 59, 63, 66]
 def inside(u, rec, lim, **k): R.asm(ei, u, rec, limit=lim, **k)
-inside(28, "copper-cable", 90); inside(31, "electronic-circuit", 60, second=True); inside(35, "iron-gear-wheel", 90, kind="fast-inserter", second=True); inside(38, "copper-cable", 90, tag="cable2"); inside(42, "electronic-circuit", 60, second=True, tag="circuit2")
+inside(28, "copper-cable", 90); inside(31, "electronic-circuit", 60, second=True); inside(35, "iron-gear-wheel", 80, kind="fast-inserter", second=True); inside(38, "copper-cable", 90, tag="cable2"); inside(42, "electronic-circuit", 60, second=True, tag="circuit2")
 inside(45, "automation-science-pack", 24); inside(49, "automation-science-pack", 24, tag="red2"); inside(52, "automation-science-pack", 24, tag="red3")
-inside(56, "logistic-science-pack", 24, tag="green1"); inside(59, "logistic-science-pack", 24, tag="green2"); inside(63, "logistic-science-pack", 24, tag="green3"); inside(66, "logistic-science-pack", 24, tag="green4"); inside(24, "iron-gear-wheel", 90, tag="gear2", kind="fast-inserter", second=True)
+inside(56, "logistic-science-pack", 24, tag="green1"); inside(59, "logistic-science-pack", 24, tag="green2"); inside(63, "logistic-science-pack", 24, tag="green3"); inside(66, "logistic-science-pack", 24, tag="green4"); inside(24, "iron-gear-wheel", 80, tag="gear2", kind="fast-inserter", second=True)
 # outside, east: the first mall, its goods on a mixed belt to two chests
 def mall(u, rec, stock, ring=None, **k): R.asm(eo, u, rec, limit=ring, stock=stock, **k)
 mall(63, "lab", 6, second=True); mall(59, "stone-furnace", 40); mall(56, "assembling-machine-1", 12, second=True); mall(52, "transport-belt", 200, ring=14)
@@ -40,7 +40,7 @@ GX = XE + 6
 R.asm(wo, 43, "iron-stick", limit=24)
 for p in (-27, -20, -13) if "--opening" not in sys.argv else ():
     for u in (p + 1, p + 3, p + 5): 
-        if u < -9: R.furnace(ui, u, "iron-plate", "steel-plate", 60)
+        if u < -9: R.furnace(ui, u, "iron-plate", "steel-plate", 30)
 for y in range(38, 68): L.put("transport-belt", GX, y, "S", tag="core.goods0" if y > 52 else "core.goods")
 for y, c in ((65, "a"), (66, "b"), (67, "c")):
     L.put("inserter", GX + 1, y, "W", tag="core.goods0"); L.put("passive-provider-chest", GX + 2, y, tag="core.goods0")
@@ -49,9 +49,9 @@ R.pole(GX + 1, 64);
 R.labs(to, -39, 3); R.labs(to, -35, 3); R.pole(-37, 9)
 # what robots bring
 if '--opening' in sys.argv:
-    for k, (it, n, lim) in enumerate([("coal", 100, 60), ("coal", 100, 60)]): R.ask(li, -37 + k, it, n, lim)
+    for k, (it, n, lim) in enumerate([("coal", 100, 80), ("coal", 100, 80)]): R.ask(li, -37 + k, it, n, lim)
     for k, (it, n, lim) in enumerate([("iron-plate", 50, 150), ("copper-plate", 50, 100), ("copper-ore", 50, 60), ("iron-ore", 50, 100)]): R.ask(ui, -33 + (0 if k < 0 else k + 2), it, n, lim, tag="lend")
-    R.ask(eo, 36, "stone", 50, 40); R.ask(li, -33, "transport-belt", 5, 6, tag="lend"); R.limits["transport-belt"] = 14
+    R.ask(eo, 36, "stone", 50, 30); R.ask(li, -33, "transport-belt", 5, 6, tag="lend"); R.limits["transport-belt"] = 14
 # ports
 L.put("roboport", -23, 54, tag="port1"); L.put("roboport", 33, 47, tag="port2"); L.pole(-24, 51, tag="line")
 L.line((-31, 47), (-24, 51)); 

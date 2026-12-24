@@ -2,7 +2,6 @@
 from o2
 [ decon -26,73,-16,74
   decon -15,73,-15,74
-  decon -37,76,-35,77
   decon -31,73,-28,74
   decon -33,76,-33,77
   at +20s
@@ -14,5 +13,5 @@ from o2
   save o3
   stop
 ]
-on keep repeat 1m when alert no-research do research logistics-2 engine fluid-handling military military-2 oil-gathering
+on keep repeat 1m when alert no-research do research electric-energy-distribution-1 advanced-material-processing automation-2 logistics-2 engine fluid-handling military military-2 oil-gathering
 end +40m
