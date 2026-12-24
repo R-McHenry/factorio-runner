@@ -10,7 +10,7 @@ ARMS = {"rocketry": 60, "physical-projectile-damage-3": 220, "weapon-shooting-sp
 def arms(r):
     """Once the store holds enough grey packs, the next stronger round goes to the head of the queue."""
     left = [t for t in ARMS if not r.known(t)]
-    if left and r.agenda and r.agenda[0] not in ARMS and r.stock("military-science-pack") >= ARMS[left[0]]:
+    if left and r.agenda and r.agenda[0] not in ARMS and r.stock("military-science-pack") + r.in_labs("military-science-pack") >= ARMS[left[0]]:
         r.agenda.insert(0, left[0]); r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study(); r.say("learning", left[0])
 def pits(r):
     """The two brick furnaces of the stone pit have no belt of coal: robots bring them fifty now and then."""

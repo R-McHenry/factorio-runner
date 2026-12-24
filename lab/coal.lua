@@ -1,0 +1,5 @@
+local o={} local names={} for k,v in pairs(defines.entity_status) do names[v]=k end local S=game.surfaces.nauvis for _,e in pairs(S.find_entities_filtered{name={'boiler'},force='player'}) do o[#o+1]='B'..e.position.x..','..e.position.y..' '..(names[e.status] or '?')..' c'..e.get_fuel_inventory().get_item_count()..' w'..math.floor(e.get_fluid_count('water')) end
+for _,e in pairs(S.find_entities_filtered{type='mining-drill',area={{30,45},{64,64}}}) do o[#o+1]='D'..e.position.x..','..e.position.y..' '..names[e.status] end
+local function belt(x,y) local e=S.find_entities_filtered{type={'transport-belt','underground-belt','splitter'},position={x+.5,y+.5}}[1] local c={} if e then for i=1,2 do for _,t in pairs(e.get_transport_line(i).get_contents()) do c[#c+1]=t.name..t.count end end end return e and (e.direction..':'..table.concat(c,'+')) or 'NO' end
+for x=60,34,-3 do o[#o+1]='b51 '..x..' '..belt(x,51) end for y=57,47,-2 do o[#o+1]='b33 '..y..' '..belt(33,y) end for x=33,0,-3 do o[#o+1]='b47 '..x..' '..belt(x,47) end
+rcon.print(table.concat(o,'\n'))

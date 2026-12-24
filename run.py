@@ -64,6 +64,9 @@ class Run(G):
         c = s.js("local o={} for _,n in pairs(game.forces.player.logistic_networks.nauvis or {}) do for _,i in pairs(n.get_contents()) do o[i.name]=(o[i.name] or 0)+i.count end end o._=0 return o")
         return c if item is None else c.get(item, 0)
     def made(s, item): return int(s.lua(f"rcon.print(game.forces.player.get_item_production_statistics('nauvis').get_input_count('{item}'))"))
+    def in_labs(s, item):
+        """What the labs' own chest holds: it is asked for, so no store lists it."""
+        return int(s.lua(f"local n=0 for _,c in pairs(game.surfaces.nauvis.find_entities_filtered{{name='requester-chest',position={{181.5,-49.5}},radius=0.6}}) do n=n+c.get_item_count('{item}') end rcon.print(n)"))
     def ghosts(s): return s.js("local o={_=0} for _,g in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost'}) do o[g.ghost_name]=(o[g.ghost_name] or 0)+1 o._=o._+1 end return o")
     def known(s, tech): return s.lua(f"rcon.print(tostring(game.forces.player.technologies['{tech}'].researched))") == "true"
     # ---- what a player does
@@ -196,7 +199,7 @@ local on={_=0} for n,x in pairs(game.forces.player.recipes) do if x.enabled then
             if n <= 0 or item in s.RAW or item not in _recipes(): return
             need[item] = need.get(item, 0) + n; t, out, ing = s.r.recipe(item)
             for a, b in ing.items(): ask(a, b * n / out, depth + 1)
-        for i, n in list(g.items()) + list(s.want.items()):
+        for i, n in (list(g.items()) if not getattr(s, "only", False) else []) + list(s.want.items()):          # only: what is wanted, ghosts wait
             if i != "_": ask(i, n)
         s.g = g; return need
     def step(s, benches=None):

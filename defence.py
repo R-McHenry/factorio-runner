@@ -3,6 +3,7 @@ from mend import *
 from power import taken
 HOME = (-80, -120, 185, 125)
 POSTS = [(-28, 62), (12, 62), (-6, 64), (-52, 44), (36, 68), (-54, 4), (18, -54), (64, -78), (100, -106), (48, -54), (-44, 60), (58, 68), (140, -104), (176, -58), (-30, -12)]
+FIRST = [(-28, 62), (-44, 60), (12, 62), (36, 68), (18, -54), (-30, -12), (64, -86), (100, -108), (134, -106)]          # where the first raids came from: south-west and north
 def near(no, x, y, w=8, h=6):
     """The free ground nearest to a wanted spot: a border of one tile stays open round the turrets."""
     c = sorted(((dx * dx + dy * dy, x + dx, y + dy) for dx in range(-14, 15) for dy in range(-14, 15)))

@@ -13,11 +13,19 @@ def coal(r, sp, w, g):
 def anew(r, w, g):
     """The hours from 21:01 played again. The first time the reactor choked on its spent cells before 22:00, two dark hours followed, settlers came close on
     every side and from 24:30 on ate home, mine and smelter faster than robots could mend. Now the lights, the labs and the arms come first."""
-    r.lay(power.spent(), "a hand for the spent cells"); second_quad(r, w); flush(r); r.lay(labs.north_port(), "a port for the chemistry"); r.lay(rocket.explosives(), "explosives"); r.lay(armsblock.block(), "arms on the belts"); armsblock.on_belts()
+    r.lay(power.spent(), "a hand for the spent cells"); r.lay(defence.posts(r, defence.FIRST), "the first posts"); second_quad(r, w); flush(r); r.lay(labs.north_port(), "a port for the chemistry"); r.lay(rocket.explosives(), "explosives"); r.lay(armsblock.block(), "arms on the belts"); armsblock.on_belts()
     for f in (packs_hook, feeds, ports): S = f(); k = lost(r, S); r.lay(patch(S, k), "still to stand") if k else None
     r.say(ask_for(r, 78, -12, {"plastic-bar": 200}), ask_for(r, 29, -14, {"coal": 60, "iron-plate": 20, "sulfur": 40})); power.seam_by_day(r); r.lay(power.south_row(r), "six boilers"); labs.move(r)
-    r.agenda = [t for t in LEARN if t != "rocket-silo"]; w.want = {"passive-provider-chest": 6, "military-science-pack": 120, "repair-pack": 20}
-    w.until(lambda: r.known("rocketry"), "rocketry", limit=180 * MIN, hook=g.small); r.save("s13r")
+    r.agenda = [t for t in LEARN if t != "rocket-silo"]; w.want = {"boiler": 6, "assembling-machine-2": 5}; w.only = True; w.until(lambda: not {"boiler", "assembling-machine-2"} & set(r.ghosts()), "boilers and arms block", limit=40 * MIN, hook=g.small); r.go(MIN); r.say(power.state(r)); no_cells(r)
+    r.save("s13q"); grey(r, w, g)
+def grey(r, w, g, n=135):
+    """Every bench keeps one trade until the grey packs are made: changing recipes every four minutes had given 46 in an hour."""
+    B = w.B; B.set(100, "grenade", 70, secs=90); B.set(101, "military-science-pack", 200, secs=90); B.set(0, "stone-wall", 140, secs=90); t0 = r.tick; r.agenda = ["rocketry"] + [t for t in LEARN if t != "rocket-silo"]
+    r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study()
+    while not r.known("rocketry") and r.tick - t0 < 90 * MIN:
+        r.go(60 * SEC); g.small()
+        if (r.tick - t0) // MIN % 5 == 0: r.say("grey packs", r.made("military-science-pack"), "grenades", r.made("grenade"), "walls", r.made("stone-wall"))
+    r.say("rocketry", r.known("rocketry")); w.only = False; r.save("s13r")
 def war(r, w, g):
     """Rockets; the spider then clears what lives within a hundred tiles of anything of ours, and guns go round home."""
     r.decon(5, 36, 31, 41, ["stone-furnace", "inserter", "fast-inserter", "transport-belt", "medium-electric-pole", "long-handed-inserter", "splitter", "burner-inserter"])
@@ -28,6 +36,7 @@ def war(r, w, g):
 def second_quad(r, w):
     """The kit's last requester chest brings the second quad back."""
     if r.stock("requester-chest") > 0: S = Sheet2(); k = quad(S, *NEWQUAD[1], machine="assembling-machine-2"); S.wire(k[0], S.tile(MP, 97, 9)); r.lay(S, "the second quad"); w.benches = [0, 100, 101]
+def no_cells(r):
     r.lua("local q=game.surfaces.nauvis.find_entities_filtered{name='requester-chest',position={-15.5,-13.5},radius=0.4}[1] local p=q.get_requester_point() while p.sections_count>0 do p.remove_section(1) end rcon.print(1)"); r.say("the last cells are kept for a dark day"); g_coal()
 def flush(r):
     """Water of the old plumbing sat in the heavy oil pipes and stopped both refineries: the flush button of the pipe's window."""
@@ -36,6 +45,7 @@ def g_coal(): Guard.coal = True
 if __name__ == "__main__":
     a = sys.argv[1] if len(sys.argv) > 1 else "s11d"; r, sp, w, g = begin(a, {}); r.agenda = list(LEARN)
     if a == "s11d": anew(r, w, g); a = "s13r"
+    if a == "s13q": armsblock.on_belts(); w.benches = [0, 100, 101]; grey(r, w, g); a = "s13r"
     armsblock.on_belts(); w.benches = [0, 100, 101]; g_coal()
     if a == "s13r": war(r, w, g); a = "s13w"
     if a == "s13w": parts(r, sp, w, g)
