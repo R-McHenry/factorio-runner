@@ -4,8 +4,8 @@ import ChemPlant, Refinery from "machines.fk"
 import Tank from "power.fk"
 box (316, 84) (366, 180)
 port coal: in coal @(366, 84, e) rate=2/s
-port crude: in crude-oil @(366, 170, e)
-port water: in water @(366, 174, e)
+port crude: in crude-oil @(366, 174, e)
+port water: in water @(366, 170, e)
 port plastic: out plastic-bar @(366, 130, e) rate=4/s
 r1 = Refinery<recipe=advanced-oil-processing> @(330, 158)
 r2 = Refinery<recipe=advanced-oil-processing> @(342, 158)

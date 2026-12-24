@@ -167,7 +167,7 @@ def const(**items):
     return {"control_behavior": {"sections": {"sections": [{"index": 1, "filters": [{"index": i + 1, "type": sig(k)["type"], "name": k, "quality": "normal", "comparator": "=", "count": n} for i, (k, n) in enumerate(items.items())]}]}}}
 
 PUMP_AT = 9.5            # a wagon's pump: measured on the bench
-def station(s, nose, item, kind, hand="fast-inserter", belt_hand="inserter", chest="steel-chest", belt="transport-belt", belt_dir=0, pole="medium-electric-pole", keep=1, limit=None, radar=True):
+def station(s, nose, item, kind, hand="fast-inserter", belt_hand="inserter", chest="steel-chest", belt="transport-belt", belt_dir=0, pole="medium-electric-pole", keep=1, limit=None, radar=True, unload=True):
     """kind 'load': belt -> hands -> chests -> hands -> wagons, open when a full train waits here AND somebody wants one.
     kind 'drop': the way back, and tells the radars how many trains it can still take.
     belt_dir 0: the belt runs the way the train faces; 8: against it. Rows: 1.5 hand, 2.5 chest, 3.5 hand, 4.5 belt.
@@ -184,6 +184,7 @@ def station(s, nose, item, kind, hand="fast-inserter", belt_hand="inserter", che
             a = 7.5 + 7 * w + c
             # the direction names where the hand picks: load picks from the right (4), drop from the left (12)
             F.put(hand, a, 1.5, 4 if kind == "load" else 12); F.put(belt_hand, a, 3.5, 4 if kind == "load" else 12)
+            if not unload: s.e.pop((belt_hand,) + F.at(a, 3.5) + ((F.h + (4 if kind == "load" else 12)) % 16,), None)       # provider chests: the robots empty them
             chests.append(F.put(chest, a, 2.5, **({"bar": 12} if kind == "load" else {})))        # a bar, or the first chests on the belt hoard and the last wagon waits
     s_chests = []
     for k in chests:                                              # chests have no direction
@@ -193,6 +194,7 @@ def station(s, nose, item, kind, hand="fast-inserter", belt_hand="inserter", che
     for a, b in zip(poles, poles[1:]): s.wires.append((a, COPPER, b, COPPER))
     ends = []
     if fluid: ends = [F.at(24.5, 3.5)]
+    elif not unload: ends = [F.at(7.5, 2.5)]
     elif kind == "drop" and CARS == 3:
         # hands fill only the far lane, so each wagon has its own belt and the two meet head on from both sides: a full belt of two lanes
         for a in range(6): F.put(belt, 7.5 + a, 4.5, 8); F.put(belt, 14.5 + a, 4.5, 8)

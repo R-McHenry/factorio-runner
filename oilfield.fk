@@ -1,0 +1,12 @@
+# Seven wells of the far field on one pipe to the tank stop.
+import Pumpjack from "machines.fk"
+box (160, 224) (204, 250)
+w1 = Pumpjack @(168, 239)
+w2 = Pumpjack @(173, 244)
+w3 = Pumpjack @(176, 236)
+w4 = Pumpjack @(176, 241)
+w5 = Pumpjack @(186, 234)
+w6 = Pumpjack @(186, 240)
+w7 = Pumpjack @(192, 238)
+port out: out crude-oil @(204, 226, e)
+net c: w1.out, w2.out, w3.out, w4.out, w5.out, w6.out, w7.out -> out

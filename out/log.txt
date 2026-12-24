@@ -5738,3 +5738,200 @@
 16:14:44  spider: asked 1
 16:15:54  ok: spider loaded
 16:15:54  no road to [(266.5, -58.5), (267.5, -58.5), (268.5, -58.5), (269.5, -58.5), (270.5, -58.5), (271.5, -58.5), (272.5, -58.5), (273.5, -58.5)]
+16:18:33  after mending {'electric-mining-drill': 8, 'transport-belt': 20, 'medium-electric-pole': 3}
+16:19:13  ok: parts of the second row
+16:19:16  spider: asked 1
+16:20:46  ok: spider loaded
+16:21:07  12 hands to be faster
+16:21:07  lay second row import 0 entities 0 ghosts 0 revived 0 bad 0
+16:21:15  lay 1 splitters import 0 entities 1 ghosts 1 revived 0 bad 0
+16:22:01  left []
+16:22:25  saved s11r
+16:22:25  quad 0: 4 machines -> advanced-circuit, up to 109
+16:22:25  quad 1: 4 machines -> transport-belt, up to 1267
+16:22:25  bench 0: transport-belt -> pipe, up to 377
+16:25:05  town 1 lacks 12 {'inserter': 12}
+16:25:05  lay town 1 import 0 entities 12 ghosts 0 revived 0 bad 0
+16:25:05    REFUSED by the ground: 12 [('inserter', 240.5, -38.5, 4), ('inserter', 240.5, -37.5, 4), ('inserter', 240.5, -36.5, 4), ('inserter', 240.5, -35.5, 4), ('inserter', 240.5, -34.5, 4), ('inserter', 240.5, -33.5, 4), ('inserter', 240.5, -31.5, 4), ('inserter', 240.5, -30.5, 4)]
+16:25:05  turrets ask for rounds: 0
+16:25:05  to bring {'piercing-rounds-magazine': 32}
+16:25:05  ok: parts to mend
+16:25:08  spider: asked 1
+16:27:08  ok: spider loaded
+16:28:40  after mending {}
+16:29:20  quad 0: 4 machines -> inserter, up to 108
+16:29:20  quad 1: 4 machines -> medium-electric-pole, up to 68
+16:29:20  bench 0: pipe -> underground-belt, up to 48
+16:32:00  bench 0: underground-belt -> iron-stick, up to 231
+16:33:20  quad 0: 4 machines -> assembling-machine-1, up to 38
+16:33:20  quad 1: 4 machines -> copper-cable, up to 116
+16:34:00  quad 1: 4 machines -> medium-electric-pole, up to 68
+16:34:00  bench 0: iron-stick -> assembling-machine-2, up to 41
+16:34:40  town 1 lacks 12 {'inserter': 12}
+16:34:40  lay town 1 import 0 entities 12 ghosts 0 revived 0 bad 0
+16:34:40    REFUSED by the ground: 12 [('inserter', 240.5, -38.5, 4), ('inserter', 240.5, -37.5, 4), ('inserter', 240.5, -36.5, 4), ('inserter', 240.5, -35.5, 4), ('inserter', 240.5, -34.5, 4), ('inserter', 240.5, -33.5, 4), ('inserter', 240.5, -31.5, 4), ('inserter', 240.5, -30.5, 4)]
+16:34:40  turrets ask for rounds: 0
+16:37:20  quad 0: 4 machines -> iron-stick, up to 231
+16:38:00  quad 1: 4 machines -> assembling-machine-1, up to 37
+16:38:00  bench 0: assembling-machine-2 -> long-handed-inserter, up to 42
+16:38:40  quad 0: 4 machines -> inserter, up to 80
+16:39:20  bench 0: long-handed-inserter -> medium-electric-pole, up to 68
+16:40:40  town 1 lacks 12 {'inserter': 12}
+16:40:40  lay town 1 import 0 entities 12 ghosts 0 revived 0 bad 0
+16:40:40    REFUSED by the ground: 12 [('inserter', 240.5, -38.5, 4), ('inserter', 240.5, -37.5, 4), ('inserter', 240.5, -36.5, 4), ('inserter', 240.5, -35.5, 4), ('inserter', 240.5, -34.5, 4), ('inserter', 240.5, -33.5, 4), ('inserter', 240.5, -31.5, 4), ('inserter', 240.5, -30.5, 4)]
+16:40:40  turrets ask for rounds: 0
+16:40:40  to bring {'piercing-rounds-magazine': 18}
+16:40:40  ok: parts to mend
+16:40:43  spider: asked 1
+16:46:13  ok: spider loaded
+16:47:42  after mending {}
+16:48:22  quad 0: 4 machines -> medium-electric-pole, up to 68
+16:48:22  quad 1: 4 machines -> assembling-machine-2, up to 41
+16:48:22  bench 0: medium-electric-pole -> chemical-plant, up to 7
+16:52:22  quad 0: 4 machines -> iron-stick, up to 159
+16:52:22  quad 1: 4 machines -> assembling-machine-1, up to 37
+16:52:22  bench 0: chemical-plant -> fast-inserter, up to 48
+16:53:02  quad 0: 4 machines -> medium-electric-pole, up to 68
+16:53:02  quad 1: 4 machines -> assembling-machine-2, up to 41
+16:53:42  town 1 lacks 12 {'inserter': 12}
+16:53:42  lay town 1 import 0 entities 12 ghosts 0 revived 0 bad 0
+16:53:42    REFUSED by the ground: 12 [('inserter', 240.5, -38.5, 4), ('inserter', 240.5, -37.5, 4), ('inserter', 240.5, -36.5, 4), ('inserter', 240.5, -35.5, 4), ('inserter', 240.5, -34.5, 4), ('inserter', 240.5, -33.5, 4), ('inserter', 240.5, -31.5, 4), ('inserter', 240.5, -30.5, 4)]
+16:53:42  turrets ask for rounds: 0
+16:54:22  bench 0: fast-inserter -> iron-stick, up to 143
+16:57:02  quad 0: 4 machines -> pipe-to-ground, up to 62
+16:57:02  quad 1: 4 machines -> chemical-plant, up to 7
+16:57:42  bench 0: iron-stick -> medium-electric-pole, up to 68
+16:59:42  town 1 lacks 12 {'inserter': 12}
+16:59:42  lay town 1 import 0 entities 12 ghosts 0 revived 0 bad 0
+16:59:42    REFUSED by the ground: 12 [('inserter', 240.5, -38.5, 4), ('inserter', 240.5, -37.5, 4), ('inserter', 240.5, -36.5, 4), ('inserter', 240.5, -35.5, 4), ('inserter', 240.5, -34.5, 4), ('inserter', 240.5, -33.5, 4), ('inserter', 240.5, -31.5, 4), ('inserter', 240.5, -30.5, 4)]
+16:59:42  turrets ask for rounds: 0
+17:01:02  quad 0: 4 machines -> pipe, up to 372
+17:01:02  quad 1: 4 machines -> pipe-to-ground, up to 62
+17:01:42  quad 0: 4 machines -> chemical-plant, up to 7
+17:01:42  bench 0: medium-electric-pole -> assembling-machine-2, up to 41
+17:05:02  quad 1: 4 machines -> splitter, up to 14
+17:05:42  quad 0: 4 machines -> transport-belt, up to 1172
+17:05:42  bench 0: assembling-machine-2 -> chemical-plant, up to 7
+17:05:42  town 1 lacks 12 {'inserter': 12}
+17:05:42  lay town 1 import 0 entities 12 ghosts 0 revived 0 bad 0
+17:05:42    REFUSED by the ground: 12 [('inserter', 240.5, -38.5, 4), ('inserter', 240.5, -37.5, 4), ('inserter', 240.5, -36.5, 4), ('inserter', 240.5, -35.5, 4), ('inserter', 240.5, -34.5, 4), ('inserter', 240.5, -33.5, 4), ('inserter', 240.5, -31.5, 4), ('inserter', 240.5, -30.5, 4)]
+17:05:42  turrets ask for rounds: 0
+17:06:22  quad 1: 4 machines -> roboport, up to 4
+17:06:22  bench 0: chemical-plant -> storage-tank, up to 4
+17:07:02  quad 0: 4 machines -> advanced-circuit, up to 110
+17:07:02  bench 0: storage-tank -> pipe-to-ground, up to 62
+17:10:22  quad 1: 4 machines -> assembling-machine-2, up to 41
+17:10:22  bench 0: pipe-to-ground -> medium-electric-pole, up to 68
+17:11:02  quad 0: 4 machines -> roboport, up to 4
+17:11:02  quad 1: 4 machines -> passive-provider-chest, up to 8
+17:11:42  quad 1: 4 machines -> advanced-circuit, up to 107
+17:11:42  bench 0: medium-electric-pole -> advanced-circuit, up to 107
+17:11:42  town 1 lacks 12 {'inserter': 12}
+17:11:42  lay town 1 import 0 entities 12 ghosts 0 revived 0 bad 0
+17:11:42    REFUSED by the ground: 12 [('inserter', 240.5, -38.5, 4), ('inserter', 240.5, -37.5, 4), ('inserter', 240.5, -36.5, 4), ('inserter', 240.5, -35.5, 4), ('inserter', 240.5, -34.5, 4), ('inserter', 240.5, -33.5, 4), ('inserter', 240.5, -31.5, 4), ('inserter', 240.5, -30.5, 4)]
+17:11:42  turrets ask for rounds: 0
+16:22:25  quad 0: 4 machines -> advanced-circuit, up to 109
+16:22:25  quad 1: 4 machines -> transport-belt, up to 1267
+16:22:25  bench 0: transport-belt -> pipe, up to 377
+16:22:25  turrets ask for rounds: 0
+16:22:25  to bring {'piercing-rounds-magazine': 32}
+16:22:25  ok: parts to mend
+16:22:28  spider: asked 1
+16:22:58  ok: spider loaded
+16:24:30  after mending {}
+16:25:10  quad 0: 4 machines -> electronic-circuit, up to 584
+16:25:50  quad 0: 4 machines -> inserter, up to 108
+16:26:30  bench 0: pipe -> medium-electric-pole, up to 68
+16:27:50  quad 0: 4 machines -> iron-stick, up to 222
+16:27:50  quad 1: 4 machines -> underground-belt, up to 48
+16:29:50  quad 0: 4 machines -> transport-belt, up to 1172
+16:29:50  quad 1: 4 machines -> assembling-machine-1, up to 38
+16:30:30  quad 0: 4 machines -> medium-electric-pole, up to 68
+16:30:30  bench 0: medium-electric-pole -> assembling-machine-2, up to 41
+16:33:50  quad 1: 4 machines -> iron-stick, up to 223
+16:34:30  quad 0: 4 machines -> pipe, up to 377
+16:34:30  bench 0: assembling-machine-2 -> assembling-machine-1, up to 37
+16:35:10  quad 0: 4 machines -> medium-electric-pole, up to 68
+16:35:10  quad 1: 4 machines -> assembling-machine-2, up to 41
+16:38:30  bench 0: assembling-machine-1 -> iron-stick, up to 207
+16:39:10  quad 0: 4 machines -> long-handed-inserter, up to 42
+16:39:10  quad 1: 4 machines -> chemical-plant, up to 7
+16:39:50  bench 0: iron-stick -> inserter, up to 90
+16:40:30  quad 0: 4 machines -> medium-electric-pole, up to 68
+16:41:10  bench 0: inserter -> iron-stick, up to 191
+16:43:10  quad 1: 4 machines -> pipe, up to 367
+16:43:50  quad 1: 4 machines -> fast-inserter, up to 48
+16:44:30  quad 0: 4 machines -> inserter, up to 48
+16:44:30  quad 1: 4 machines -> assembling-machine-2, up to 41
+16:45:10  quad 0: 4 machines -> assembling-machine-1, up to 31
+16:45:10  bench 0: iron-stick -> medium-electric-pole, up to 68
+16:48:30  quad 1: 4 machines -> pipe-to-ground, up to 62
+16:49:10  quad 0: 4 machines -> pipe, up to 367
+16:49:10  bench 0: medium-electric-pole -> assembling-machine-2, up to 41
+16:49:50  quad 0: 4 machines -> assembling-machine-1, up to 31
+16:49:50  quad 1: 4 machines -> medium-electric-pole, up to 68
+16:53:10  bench 0: assembling-machine-2 -> iron-stick, up to 103
+16:53:50  quad 0: 4 machines -> assembling-machine-2, up to 41
+16:53:50  quad 1: 4 machines -> assembling-machine-1, up to 30
+16:54:30  bench 0: iron-stick -> medium-electric-pole, up to 68
+16:57:50  quad 0: 4 machines -> assembling-machine-1, up to 31
+16:57:50  quad 1: 4 machines -> chemical-plant, up to 7
+16:58:30  quad 0: 4 machines -> assembling-machine-2, up to 41
+17:01:50  quad 1: 4 machines -> assembling-machine-1, up to 31
+17:02:30  quad 0: 4 machines -> medium-electric-pole, up to 68
+17:02:30  bench 0: medium-electric-pole -> chemical-plant, up to 7
+17:03:10  quad 1: 4 machines -> assembling-machine-2, up to 41
+17:06:30  quad 0: 4 machines -> iron-stick, up to 63
+17:06:30  bench 0: chemical-plant -> assembling-machine-1, up to 31
+17:07:10  quad 0: 4 machines -> medium-electric-pole, up to 68
+17:07:10  quad 1: 4 machines -> chemical-plant, up to 7
+17:07:50  bench 0: assembling-machine-1 -> assembling-machine-2, up to 41
+17:11:10  quad 0: 4 machines -> iron-stick, up to 55
+17:11:10  quad 1: 4 machines -> pipe, up to 167
+17:11:50  quad 0: 4 machines -> assembling-machine-1, up to 16
+17:11:50  quad 1: 4 machines -> medium-electric-pole, up to 68
+17:11:50  bench 0: assembling-machine-2 -> splitter, up to 14
+17:12:30  quad 0: 4 machines -> assembling-machine-2, up to 41
+17:12:30  bench 0: splitter -> roboport, up to 4
+17:15:50  quad 1: 4 machines -> advanced-circuit, up to 110
+17:16:30  quad 0: 4 machines -> iron-gear-wheel, up to 378
+17:16:30  bench 0: roboport -> medium-electric-pole, up to 68
+17:17:10  quad 0: 4 machines -> assembling-machine-2, up to 41
+17:17:10  quad 1: 4 machines -> roboport, up to 4
+17:20:30  bench 0: medium-electric-pole -> advanced-circuit, up to 110
+17:21:10  quad 0: 4 machines -> iron-gear-wheel, up to 338
+17:21:10  quad 1: 4 machines -> medium-electric-pole, up to 68
+17:21:50  quad 0: 4 machines -> roboport, up to 4
+17:21:50  quad 1: 4 machines -> assembling-machine-2, up to 41
+17:21:50  bench 0: advanced-circuit -> storage-tank, up to 4
+17:23:10  quad 1: 4 machines -> advanced-circuit, up to 110
+17:25:50  quad 0: 4 machines -> advanced-circuit, up to 110
+17:25:50  bench 0: storage-tank -> advanced-circuit, up to 110
+17:26:30  quad 0: 4 machines -> roboport, up to 4
+17:26:30  quad 1: 4 machines -> passive-provider-chest, up to 8
+17:27:50  quad 1: 4 machines -> advanced-circuit, up to 108
+17:30:30  quad 0: 4 machines -> advanced-circuit, up to 108
+17:31:10  quad 0: 4 machines -> roboport, up to 4
+17:35:10  quad 0: 4 machines -> advanced-circuit, up to 108
+17:35:50  quad 0: 4 machines -> roboport, up to 4
+17:39:50  quad 0: 4 machines -> advanced-circuit, up to 108
+17:40:30  quad 0: 4 machines -> roboport, up to 4
+17:44:30  quad 0: 4 machines -> advanced-circuit, up to 108
+17:45:10  quad 0: 4 machines -> roboport, up to 4
+17:49:10  quad 0: 4 machines -> advanced-circuit, up to 108
+17:49:50  quad 0: 4 machines -> roboport, up to 4
+17:53:50  quad 0: 4 machines -> advanced-circuit, up to 108
+17:54:30  quad 0: 4 machines -> roboport, up to 4
+17:56:30  quad 0: 4 machines -> advanced-circuit, up to 62
+17:57:10  ok: parts of the rocket works
+17:57:10  saved s11b
+18:00:43  lay packs on the line import 0 entities 9 ghosts 9 revived 0 bad 0
+18:01:43  ok: built a port for the packs
+18:01:43  paste out/packs.fkp
+18:04:51  GAVE UP waiting: 
+18:04:51  lay 1 splitters import 0 entities 1 ghosts 1 revived 0 bad 0
+18:04:51  paste out/space.fkp
+18:04:51  lay feeds of the space works import 0 entities 304 ghosts 303 revived 0 bad 0
+18:04:51    REFUSED by the ground: 1 [('medium-electric-pole', 79.5, -14.5, 0)]
+18:07:59  GAVE UP waiting: 
+18:07:59  lay 1 splitters import 0 entities 1 ghosts 1 revived 0 bad 0

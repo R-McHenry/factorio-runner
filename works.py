@@ -14,7 +14,9 @@ PLATES = (153, 8, 0)                                       # a splitter into the
 def second_row(S):
     """Sixteen more drills north of the first row; the two belts meet in a splitter, so the stop's belt runs full."""
     mine(S, 277, -59, 4); S.belt((304, -59), (249, -59), (249, -46)); k = min((k for k in S.e if k[0] == MP and k[2] == -59.5), key=lambda k: k[1])
-    S.wire(k, S.put(MP, 276.5, -50.5)); S.splitter(249, -45, 8); return S
+    S.wire(k, S.put(MP, 276.5, -50.5)); S.splitter(249, -45, 8)
+    for k in [k for k in S.e if k[0] == "inserter" and k[1] == 240.5 and -47 < k[2] < -23]: S.e[("fast-inserter",) + k[1:]] = S.e.pop(k)      # the loading hands were made faster
+    return S
 def town_now(row2=[False]):
     """Town 1 as it stands once the works hangs on it: this, not the first drawing, is what gets mended."""
     S = whole(); stop = next(k for k in S.e if k[0] == "train-stop" and abs(k[1] - 111) < 1 and abs(k[2] - 15) < 1); S.e.pop(stop)
