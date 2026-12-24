@@ -22,12 +22,7 @@ from start
   game --file lua/ship_floor.lua surface=platform-1
   paste out/ember_ship.fkp @0,0 ghosts on platform-1
   at +10m
+  game --file lua/helm.lua surface=platform-1 -3,10 -1,-5 -5,-3 4,-3
   save e2
-  game --file ../fk/library/platform.lua go name=ember to=nauvis
-  at +25m
-  save e3
-  game --file ../fk/library/platform.lua go name=ember to=fulgora
-  at +25m
-  save e4
 ]
-end +90m
+end +25m

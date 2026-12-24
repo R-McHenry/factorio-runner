@@ -10,7 +10,8 @@ if __name__ == "__main__":
     L.pipe((5, 4), (-3, 4)); L.pipe((-3, 5), (-3, 5)); L.pipe((3, 5), (3, 5))
     L.add(CHEM, -2, 7, recipe="thruster-fuel"); L.add(LONG, -2, 5, "N", use_filters="true", filters=flt("carbon"))
     L.add(CHEM, 2, 7, recipe="thruster-oxidizer"); L.add(LONG, 2, 5, "N", use_filters="true", filters=flt("iron-ore"))
-    L.add("thruster", 0, 14); L.pipe((-3, 9), (-3, 12)); L.pipe((3, 9), (3, 12)); L.pipe((2, 12), (2, 12))
+    L.add("thruster", 0, 14); L.pipe((-3, 9), (-3, 9)); L.pipe((-3, 12), (-3, 12)); L.tl("pump", -3, 10, "S", key="valve", **when("signal-S", 15));      # the valve on the fuel: the hub sends her speed as signal S
+    L.pipe((3, 9), (3, 12)); L.pipe((2, 12), (2, 12))
     for x in (-6, 6): L.add("solar-panel", x, 13)
     L.pole((0, 5)); L.write()
     lib.POLES.clear(); lib.POLES.update(keep); json.dump(keep, open(lib.REG, "w"))

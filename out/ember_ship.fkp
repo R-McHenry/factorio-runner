@@ -31,16 +31,15 @@ e k19 chemical-plant 2,7 recipe=thruster-oxidizer
 e k20 long-handed-inserter 2,5 filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
 e k21 thruster 0,14
 e k22 pipe -3,9
-e k23 pipe -3,10
-e k24 pipe -3,11
-e k25 pipe -3,12
-e k26 pipe 3,9
-e k27 pipe 3,10
-e k28 pipe 3,11
-e k29 pipe 3,12
-e k30 pipe 2,12
-e k31 solar-panel -6,13
-e k32 solar-panel 6,13
+e k23 pipe -3,12
+e valve pump -3,10 S circuit_condition='{"first_signal":{"type":"virtual","name":"signal-S"},"comparator":"<","constant":15}' circuit_enabled=true
+e k25 pipe 3,9
+e k26 pipe 3,10
+e k27 pipe 3,11
+e k28 pipe 3,12
+e k29 pipe 2,12
+e k30 solar-panel -6,13
+e k31 solar-panel 6,13
 e P_0_5 medium-electric-pole 0,5
 e P_-2_-5 medium-electric-pole -2,-5
 e P_1_-5 medium-electric-pole 1,-5
