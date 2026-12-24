@@ -19,11 +19,24 @@ def ports(g, cells=PHASE):
     lay(g, L)
 def blocks(g, *cells):
     for c in cells:
-        b = PLAN[c][1](*c); M = Layout()
+        b = PLAN[c][1](*c); stops(c, b); M = Layout(); num = {}
         for e in b.L.ents:
-            if e['name'] != 'roboport': M.ents.append(e); e['entity_number'] = len(M.ents)
-        P, C = stands(g); M.occ = {k: v for k, v in b.L.occ.items() if v != 'roboport'}
-        M.wires = []; print(c, PLAN[c][0]); evict(g, M); lay(g, M)
+            if e['name'] != 'roboport': M.ents.append(e); num[e['entity_number']] = len(M.ents); e['entity_number'] = len(M.ents)
+        M.occ = {k: v for k, v in b.L.occ.items() if v != 'roboport'}
+        M.wires = [[num[p], q, num[r], t] for p, q, r, t in b.L.wires]; print(c, PLAN[c][0]); evict(g, M); lay(g, M)
+def restop(g, *cells):
+    """only the chests and stops of standing blocks, laid over them: names, limits, the counting wires"""
+    for c in cells:
+        b = PLAN[c][1](*c); stops(c, b); M = Layout(); num = {}
+        for e in b.L.ents:
+            if 'chest' in e['name'] or e['name'] == 'train-stop': M.ents.append(e); num[e['entity_number']] = len(M.ents); e['entity_number'] = len(M.ents)
+        M.wires = [[num[p], q, num[r], t] for p, q, r, t in b.L.wires]; print(c, M.paste(g))
+def regroup(g, old, new):
+    """the trains of one line put on another line's schedule"""
+    import json
+    rec = [dict(station=s, wait_conditions=w) for s, w in line(new)]
+    from trains import FUEL
+    return g.lua(f"""local n=0 for _,t in pairs(game.train_manager.get_trains{{surface='nauvis'}}) do if t.group=='{old}' then local s=t.get_schedule() s.group='{new}' if #(s.get_records() or {{}})==0 or n==0 then s.set_records(helpers.json_to_table([==[{json.dumps(rec)}]==])) if #(s.get_interrupts() or {{}})==0 then s.set_interrupts(helpers.json_to_table([==[{json.dumps([FUEL])}]==])) end end t.manual_mode=false n=n+1 end end rcon.print('regrouped '..n)""").strip()
 def settle(g, rounds=3, m=3):
     for i in range(rounds): run(g, m); print(bridge(g), '|', light(g), '|', ghosts(g))
 def trains(g, *plan):
@@ -34,13 +47,17 @@ def trains(g, *plan):
 def line(it):
     """there and back: L it, U it; two things 'a+b': front wagon a, rear wagon b, each loaded where it is made"""
     from trains import FULL, EMPTY, loaded
-    if it == 'coal power': return [('L coal', FULL), ('U coal power', EMPTY)]
     if it == 'iron store': return [('L iron-plate', FULL), ('U iron-plate+copper-plate', EMPTY)]
     p = it.split('+')
     if len(p) == 1 or ('L '+it) in ONE: return [('L '+it, FULL), ('U '+it, EMPTY)]
-    return [('L '+p[0], loaded(p[0], MIX.get(p[0], 4000))), ('L '+p[1], loaded(p[1], MIX.get(p[1], 4000))), ('U '+it, EMPTY)]
+    return [('L '+p[0], loaded(p[0], some(p[0]))), ('L '+p[1], loaded(p[1], some(p[1]))), ('U '+it, EMPTY)]
 ONE = {'L automation-science-pack+logistic-science-pack'}; MIX = {}
+def some(it): return MIX.get(it, 38*STACK.get(it, 100))
 def drive(g): return g.lua("local n=0 for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do if t.manual_mode and #t.carriages==3 then t.manual_mode=false n=n+1 end end rcon.print('driving '..n)")
+def unjam(g):
+    """a train set down on a platform does not count as arrived; if another holds the stop's one place, it is sent on by its schedule"""
+    return g.lua("""local s=game.surfaces.nauvis for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do if t.state==defines.train_state.destination_full and t.schedule then local l=t.front_stock local c=t.schedule.current local nm=t.schedule.records[c].station
+ for _,e in pairs(s.find_entities_filtered{name='train-stop',position=l.position,radius=6}) do if e.backer_name==nm and math.abs(e.position.x-l.position.x)+math.abs(e.position.y-l.position.y)<=5.5 and e.get_train_stop_trains then local nx=c%#t.schedule.records+1 t.go_to_station(nx) rcon.print('sent on '..(t.group or '')..' to '..t.schedule.records[nx].station) end end end end""").strip()
 def tstat(g):
     return g.lua("""local N={} for k,v in pairs(defines.train_state) do N[v]=k end for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do local l=t.front_stock local s=t.schedule local c={} for _,i in pairs(t.get_contents()) do c[#c+1]=i.name..'='..i.count end
  local f=0 for _,x in pairs(t.locomotives.front_movers) do f=f+x.get_fuel_inventory().get_item_count() end rcon.print((t.group or '')..' '..math.floor(l.position.x)..','..math.floor(l.position.y)..' '..(t.manual_mode and 'MANUAL ' or '')..N[t.state]..' -> '..(s and s.records[s.current].station or 'none')..' fuel '..f..' '..table.concat(c,' ')) end""")
@@ -50,11 +67,13 @@ if __name__ == '__main__':
     if c == 'yard': yard(g)
     elif c == 'ports': ports(g)
     elif c == 'block': n = list(map(int, a)); blocks(g, *zip(n[::2], n[1::2])); settle(g, 2)
+    elif c == 'restop': n = list(map(int, a)); restop(g, *zip(n[::2], n[1::2]))
+    elif c == 'regroup': print(regroup(g, *a))
     elif c == 'settle': settle(g, int(a[0]), float(a[1]))
-    elif c == "tstat": drive(g); print(tstat(g))
+    elif c == "tstat": drive(g); print(unjam(g)); print(tstat(g))
     elif c == 'ghosted': print(ghosted(g))
     elif c == 'go':        # go GROUP i j SIDE ...: one more train of a line of LINES, set down at that platform
-        for k in range(0, len(a), 4): trains(g, ((int(a[k+1]), int(a[k+2])), a[k+3], line(a[k]), a[k]))
+        for k in range(0, len(a), 4): trains(g, ((int(a[k+1]), int(a[k+2])), a[k+3], line(a[k]), a[k], a[k].split('+') if '+' in a[k] else None))
     elif c == 'railcheck':       # what of the yard's rails and signals does not stand
         import json
         Y, B = make(PHASE, box_segs(0, 0, 2, 2)); L = Y.out()

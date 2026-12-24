@@ -91,11 +91,11 @@ def mine(bi, bj, ore, field, ns=(), ss=(), y0=14, y1=82, hand='fast-inserter', t
         if all(b.c(px+i, py+j) not in b.L.occ for i in range(4) for j in range(4)): b.at('roboport', px, py, 4, 4)
         else: b.notes.append(f'no room for the port at {px},{py}')
     return b
-def store(b, side, items):
+def store(b, side, items, bar=9):
     """a station whose chests are the robots' own (provider chests): what comes by rail is there for every workshop"""
     w, inn = b.cells(side); dx, dy = VEC[inn]; b.st.append((side, 'U', items))
     for cs in w:
-        for x, y in cs: b.at(b.hand, x, y, d=(inn+8) % 16); b.at('passive-provider-chest', x+dx, y+dy)
+        for x, y in cs: b.at(b.hand, x, y, d=(inn+8) % 16); b.at('passive-provider-chest', x+dx, y+dy, bar=bar)
 def labs(bi, bj, doubles=2):
     """N: red and green (a wagon each), W: blue, E: purple, S: yellow. A lane of the bus carries two kinds, one a side."""
     b = Block(bi, bj); t = YELLOW

@@ -55,7 +55,7 @@ class Yard:
         p = T.lay(g.loc(S1, OFF*side), g.loc(S2, OFF*side)); T.signal(p, len(p)-1)
         T.lay(g.loc(S2, OFF*side), g.loc(S3))
         x, y = g.at(STOP, OFF*side + 2)
-        self.L.add('train-stop', x, y, g.d, 2, 2, station=name, manual_trains_limit=limit)
+        if stop: self.L.add('train-stop', x, y, g.d, 2, 2, station=name, manual_trains_limit=limit)
         st = Station(g, side, name); self.stations.append(st); return st
     def out(self):
         L = self.L; self.T.put(L)

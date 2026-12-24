@@ -13,7 +13,8 @@ def field(ore):
 def coalmine(i, j):
     b = mine(i, j, 'coal', field('coal'), ss=(69, 77), y0=33, y1=82); fuel(b, 87, field('coal'), 'N', 14, 48); return b
 def copper0(i, j):
-    b = mine(i, j, 'copper-ore', field('copper-ore'), ns=(36, 44), y0=11, y1=34); store(b, 'W', ['iron-plate', 'copper-plate']); return b
+    b = mine(i, j, 'copper-ore', field('copper-ore'), ns=(36, 44), y0=11, y1=34); store(b, 'W', ['iron-plate', 'copper-plate'], 25)
+    store(b, 'S', ['steel-plate']); store(b, 'E', ['electronic-circuit']); return b
 PLAN = {      # (column, row): how the block is made
     (0, 0): ('steam', lambda i, j: steam(i, j)),
     (2, 0): ('iron mine', lambda i, j: mine(i, j, 'iron-ore', field('iron-ore'), ns=(31, 59), ss=(50, 68))),
@@ -22,7 +23,7 @@ PLAN = {      # (column, row): how the block is made
     (2, 1): ('copper smelter', lambda i, j: smelter(i, j, 'copper-ore', 'copper-plate', furnace='stone-furnace', tier=YELLOW, pairs=1)),
     (2, 2): ('coal mine', coalmine),
     (1, 2): ('circuits', lambda i, j: circuits(i, j)),
-    (0, 2): ('red and green', lambda i, j: redgreen(i, j)),
+    (0, 2): ('steel', lambda i, j: smelter(i, j, 'iron-plate', 'steel-plate', furnace='stone-furnace', pairs=1, tier=YELLOW)),
 }
 def clean(it): return it.split('#')[0]
 def stations(b):
@@ -33,7 +34,23 @@ def stations(b):
             if clean(q) not in its: its.append(clean(q))
         r.append((side, 'Fuel' if k == 'F' else ('L ' if k == 'L' else 'U ') + '+'.join(its)))
     return r
-OWN = {('steam', 'U coal'): 'U coal power'}      # the power stations' coal has trains of its own
+STACK = {'iron-ore': 50, 'copper-ore': 50, 'coal': 50, 'stone': 50, 'sulfur': 50, 'electronic-circuit': 200, 'advanced-circuit': 200, 'processing-unit': 100, 'engine-unit': 50}
+def stops(c, b):
+    """the block's train stops.  A stop where one item is unloaded counts its chests and is open only while a whole train's load has room."""
+    for (side, name), (s_, k, items) in zip(stations(b), b.st):
+        g = Seg(*b.sides[side][:3]); sd = b.sides[side][3]; x, y = g.at(STOP, OFF*sd + 2)
+        kw = dict(station=name, manual_trains_limit=1); its = {clean(q) for q in items}
+        w, inn = b.cells(side); dx, dy = VEC[inn]; cs = {b.c(cx+dx, cy+dy) for q in w for cx, cy in q}
+        ch = [e for e in b.L.ents if 'chest' in e['name'] and (int(e['position']['x']//1), int(e['position']['y']//1)) in cs]
+        if k == 'U' and len(its) == 1:
+            it = next(iter(its)); room = sum((e.get('bar') or (48 if 'provider' in e['name'] else 32)) - (1 if e.get('bar') else 0) for e in ch)*STACK.get(it, 100)
+            n = max(room - 90*STACK.get(it, 100), room//3)
+            kw['control_behavior'] = dict(circuit_enabled=True, circuit_condition=dict(first_signal=dict(name=it, type='item'), constant=n, comparator='<'))
+        t = b.L.add('train-stop', x, y, g.d, 2, 2, **kw)
+        if 'control_behavior' in kw:
+            ch.sort(key=lambda e: (e['position']['x'], e['position']['y']))
+            for p, q in zip(ch, ch[1:]): b.L.wires.append([p['entity_number'], 1, q['entity_number'], 1])
+            near = min(ch, key=lambda e: abs(e['position']['x']-x)+abs(e['position']['y']-y)); b.L.wires.append([near['entity_number'], 1, t['entity_number'], 1])
 def make(cells, streets=None):
     """the yard (rails, stops, street poles) round `cells` and the blocks themselves"""
     B = {c: PLAN[c][1](*c) for c in cells if c in PLAN}
@@ -41,7 +58,8 @@ def make(cells, streets=None):
     for s in streets or [s for c in cells for s in box_segs(*c, *c)]: Y.seg(*s)
     Y.streets()
     for c, b in B.items():
-        for side, name in stations(b): Y.station(*b.sides[side], OWN.get((PLAN[c][0], name), name))
+        for side, name in stations(b): Y.station(*b.sides[side], name, stop=False)
+        stops(c, b)
     return Y, B
 if __name__ == '__main__':
     cells = [(i, j) for i in range(3) for j in range(3)]
