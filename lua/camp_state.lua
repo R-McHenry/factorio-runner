@@ -1,0 +1,4 @@
+-- the camps on Vulcanus: each machine, its state; each chest; the power
+local s=game.surfaces.vulcanus local N={} for k,v in pairs(defines.entity_status) do N[v]=k end
+for _,e in pairs(s.find_entities_filtered{force="player",type={"assembling-machine","mining-drill","generator","offshore-pump","container","logistic-container","entity-ghost","rocket-silo"}}) do local o={} local i=(e.type:find("container")) and e.get_inventory(1) if i then for _,c in pairs(i.get_contents()) do o[#o+1]=c.name.."="..c.count end end local ok,f=pcall(function() return serpent.line(e.get_fluid_contents()) end)
+ rcon.print((e.type=="entity-ghost" and "GHOST "..e.ghost_name or e.name).." "..math.floor(e.position.x)..","..math.floor(e.position.y).." "..(N[e.status or 0] or "").." "..table.concat(o," ").." "..(ok and f~="{}" and f or "")) end

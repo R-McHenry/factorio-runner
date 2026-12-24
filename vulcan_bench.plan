@@ -1,0 +1,9 @@
+# BENCH, free: the two camps on our own Vulcanus
+from start
+[ game --file lua/bench_vulcan.lua make
+  at +10s
+  paste out/camp.fkp @0,0 ghosts on vulcanus
+  game --file lua/bench_vulcan.lua build
+  game --file lua/bench_vulcan.lua fill
+]
+end 40h

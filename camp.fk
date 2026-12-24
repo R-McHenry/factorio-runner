@@ -1,0 +1,33 @@
+# Vulcanus: one camp at the lava. A geyser's acid comes down a long pipe; calcite comes on a belt; steam, carbide, the first foundries, molten iron and plates.
+import ChemPlant, Pumpjack from "machines.fk"
+import SteamTurbine from "power.fk"
+module Wet<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=$recipe> @(0, 0)
+  port fin: in @m.fluid1
+  port fout: out @m.fluid2
+}
+module LavaPump box (0, 0) (0, 0) {
+  m = Literal<file="ents/lavapump.ent"> @(0, 0)
+  port out: out lava @m.fluid1
+}
+module Foundry<recipe> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=foundry, recipe=$recipe> @(0, 0)
+  port in1: in @m.fluid1
+  port out1: out @m.fluid3
+}
+pj = Pumpjack<fluid=sulfuric-acid> @(104, -34)
+cp = ChemPlant<recipe=acid-neutralisation> @(165, 55)
+t1 = SteamTurbine @(155, 46)
+t2 = SteamTurbine @(158, 46)
+t3 = SteamTurbine @(161, 46)
+ca = Wet<recipe=tungsten-carbide> @(150, 45)
+fm = Wet<recipe=foundry> @(144, 45)
+em = Wet<recipe=empty-lubricant-barrel> @(138, 45)
+sea = LavaPump @(174, 47, rot 1)
+f1 = Foundry<recipe=molten-iron-from-lava> @(172, 62, rot 3)
+f2 = Foundry<recipe=casting-iron> @(163, 62, rot 3)
+net acid: pj.out -> cp.in1, ca.fin
+net steam: cp.out1 -> t1.steam, t2.steam, t3.steam
+net lube: em.fout -> fm.fin
+net lava: sea.out -> f1.in1
+net iron: f1.out1 -> f2.in1

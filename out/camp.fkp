@@ -1,0 +1,139 @@
+fkp 3 flat
+cover w
+w 0 copper +w/vc__power_p0 +w/vc__power_p3
+w 0 copper +w/vc__power_p0 +w/vc__power_p8
+w 0 copper +w/vc__power_p1 +w/vc__power_p8
+w 0 copper +w/vc__power_p2 +w/vc__power_p4
+w 0 copper +w/vc__power_p2 +w/vc__power_p18
+w 0 copper +w/vc__power_p3 +w/vc__power_p9
+w 0 copper +w/vc__power_p4 +w/vc__power_p5
+w 0 copper +w/vc__power_p6 +w/vc__power_p9
+w 0 copper +w/vc__power_p7 +w/vc__power_p10
+w 0 copper +w/vc__power_p8 +w/vc__power_p17
+w 0 copper +w/vc__power_p9 +w/vc__power_p18
+w 0 copper +w/vc__power_p10 +w/vc__power_p11
+w 0 copper +w/vc__power_p11 +w/vc__power_p12
+w 0 copper +w/vc__power_p12 +w/vc__power_p13
+w 0 copper +w/vc__power_p13 +w/vc__power_p14
+w 0 copper +w/vc__power_p14 +w/vc__power_p15
+w 0 copper +w/vc__power_p15 +w/vc__power_p16
+w 0 copper +w/vc__power_p16 +w/vc__power_p17
+e +w/v_c_0 electric-mining-drill 170,70 W resource=calcite
+e +w/v_c_1 electric-mining-drill 166,70 E resource=calcite
+e +w/v_c_2 transport-belt 168,71
+e +w/v_c_3 transport-belt 168,70
+e +w/v_c_4 transport-belt 168,69
+e +w/v_c_5 transport-belt 168,68
+e +w/v_c_6 transport-belt 168,67
+e +w/v_c_7 transport-belt 168,66
+e +w/v_c_8 transport-belt 168,65
+e +w/v_c_9 transport-belt 168,64
+e +w/v_c_10 transport-belt 168,63
+e +w/v_c_11 transport-belt 168,62
+e +w/v_c_12 transport-belt 168,61
+e +w/v_c_13 transport-belt 168,60
+e +w/v_c_14 transport-belt 168,59
+e +w/v_c_15 transport-belt 168,58
+e +w/v_c_16 transport-belt 168,57
+e +w/v_c_17 transport-belt 168,56
+e +w/v_c_18 transport-belt 168,55
+e +w/v_c_19 transport-belt 168,54
+e +w/v_c_20 inserter 169,62 W
+e +w/v_c_21 inserter 167,55 E
+e +w/v_c_22 inserter 172,59 S
+e +w/v_c_23 steel-chest 172,58
+e +w/v_c_24 inserter 160,62 E
+e +w/v_c_25 steel-chest 159,62
+e +w/v_c_26 steel-chest 153,45
+e +w/v_c_27 inserter 152,45 E
+e +w/v_c_28 inserter 148,45 E
+e +w/v_c_29 steel-chest 147,45
+e +w/v_c_30 inserter 146,45 E
+e +w/v_c_31 inserter 142,45 E
+e +w/v_c_32 steel-chest 141,45
+e +w/v_c_33 inserter 136,45 W
+e +w/v_c_34 steel-chest 135,45
+e +w/v_c_35 solar-panel 150,41
+e +w/v_c_36 solar-panel 147,41
+e +w/v_c_37 solar-panel 144,41
+e +w/v_c_38 solar-panel 141,41
+e +w/v_c_39 solar-panel 138,41
+e +w/v_c_40 solar-panel 135,41
+e +w/vc__power_p0 medium-electric-pole 148,44 power=0
+e +w/vc__power_p1 medium-electric-pole 139,43 power=0
+e +w/vc__power_p2 medium-electric-pole 167,57 power=0
+e +w/vc__power_p3 medium-electric-pole 154,43 power=0
+e +w/vc__power_p4 medium-electric-pole 169,59 power=0
+e +w/vc__power_p5 medium-electric-pole 166,67 power=0
+e +w/vc__power_p6 medium-electric-pole 157,59 power=0
+e +w/vc__power_p7 medium-electric-pole 108,-30 power=0
+e +w/vc__power_p8 medium-electric-pole 144,36 power=0
+e +w/vc__power_p9 medium-electric-pole 157,50 power=0
+e +w/vc__power_p10 medium-electric-pole 112,-22 power=0
+e +w/vc__power_p11 medium-electric-pole 116,-14 power=0
+e +w/vc__power_p12 medium-electric-pole 120,-6 power=0
+e +w/vc__power_p13 medium-electric-pole 124,2 power=0
+e +w/vc__power_p14 medium-electric-pole 128,10 power=0
+e +w/vc__power_p15 medium-electric-pole 132,18 power=0
+e +w/vc__power_p16 medium-electric-pole 136,26 power=0
+e +w/vc__power_p17 medium-electric-pole 144,27 power=0
+e +w/vc__power_p18 medium-electric-pole 163,49 power=0
+e +w/vp__iron_g0 pipe-to-ground 167,66 W
+e +w/vp__iron_g1 pipe-to-ground 169,66 E
+e +w/vp__iron_p0 pipe 166,63
+e +w/vp__iron_p1 pipe 166,64
+e +w/vp__iron_p2 pipe 166,65
+e +w/vp__iron_p3 pipe 166,66
+e +w/vp__iron_p4 pipe 170,66
+e +w/vp__iron_p5 pipe 170,65
+e +w/vp__iron_p6 pipe 169,65
+e +w/vp__iron_p7 pipe 169,64
+e +w/vp__iron_p8 pipe 169,63
+e +w/vp__lava_g0 pipe-to-ground 173,58 S
+e +w/vp__lava_g1 pipe-to-ground 173,48
+e +w/vp__lava_p0 pipe 175,63
+e +w/vp__lava_p1 pipe 176,63
+e +w/vp__lava_p2 pipe 176,62
+e +w/vp__lava_p3 pipe 176,61
+e +w/vp__lava_p4 pipe 176,60
+e +w/vp__lava_p5 pipe 176,59
+e +w/vp__lava_p6 pipe 175,59
+e +w/vp__lava_p7 pipe 174,59
+e +w/vp__lava_p8 pipe 173,59
+e +w/vp__lava_p9 pipe 173,47
+e +w/vp__lube_p0 pipe 144,43
+e +w/vp__lube_p1 pipe 143,43
+e +w/vp__lube_p2 pipe 142,43
+e +w/vp__lube_p3 pipe 141,43
+e +w/vp__lube_p4 pipe 140,43
+e +w/vp__lube_p5 pipe 140,44
+e +w/vp__lube_p6 pipe 140,45
+e +w/vp__lube_p7 pipe 140,46
+e +w/vp__lube_p8 pipe 140,47
+e +w/vp__lube_p9 pipe 139,47
+e +w/vp__lube_p10 pipe 138,47
+e +w/vp__steam_g0 pipe-to-ground 161,50
+e +w/vp__steam_g1 pipe-to-ground 161,56 S
+e +w/vp__steam_p0 pipe 161,49
+e +w/vp__steam_p1 pipe 161,57
+e +w/vp__steam_p2 pipe 162,57
+e +w/vp__steam_p3 pipe 163,57
+e +w/vp__steam_p4 pipe 164,57
+e +w/vp__steam_p5 pipe 158,43
+e +w/vp__steam_p6 pipe 159,43
+e +w/vp__steam_p7 pipe 160,43
+e +w/vp__steam_p8 pipe 161,43
+e +w/vp__steam_p9 pipe 155,43
+e +w/vp__steam_p10 pipe 156,43
+e +w/vp__steam_p11 pipe 157,43
+e +w/vp_ca_m_m assembling-machine-2 150,45 recipe=tungsten-carbide
+e +w/vp_cp_m_m chemical-plant 165,55 recipe=acid-neutralisation
+e +w/vp_em_m_m assembling-machine-2 138,45 recipe=empty-lubricant-barrel
+e +w/vp_f1_m_m foundry 172,62 W recipe=molten-iron-from-lava
+e +w/vp_f2_m_m foundry 163,62 W recipe=casting-iron
+e +w/vp_fm_m_m assembling-machine-2 144,45 recipe=foundry
+e +w/vp_pj_m_m pumpjack 104,-34
+e +w/vp_sea_m_m offshore-pump 174,47 E
+e +w/vp_t1_m_m steam-turbine 155,46
+e +w/vp_t2_m_m steam-turbine 158,46
+e +w/vp_t3_m_m steam-turbine 161,46
