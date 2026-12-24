@@ -304,6 +304,8 @@ def parts():
         y.add(f"i{n}", "inserter", x, 77, S), y.add(f"f{n}", "stone-furnace", x, 78), y.add(f"d{n}", "burner-mining-drill", x, 80, N)
     for c in [c for c, o in Part.everything.items() if o.startswith(("yolk/", "coaltap/"))]:   # gone before the rest comes
         del Part.everything[c]
+    t2 = part("coaltap2")   # coal for the plastic; the kit's one active chest, for the storage chests are all used
+    t2.add("ci", "inserter", 21, 51, N, **stock_below("coal", 200)), t2.add("cc", "active-provider-chest", 21, 52, bar=4)
     # -- the second line: iron B south of the first row, a coal row for it, steel at the end
     w2 = part("westport")   # the western port's second place, clear of the lines to come
     w2.poles((-1, 47), (-8, 47), (-16, 47), start=(0, 51))

@@ -19,7 +19,7 @@ MAKES = {3: ("assembling-machine-1", "electric-mining-drill", "inserter", "bluep
          6: ("constant-combinator", "decider-combinator", "area-scanner", "arithmetic-combinator")}
 KEEP = {"assembling-machine-1": 2, "electric-mining-drill": 4, "inserter": 20, "blueprint-deployer": 1,
         "constant-combinator": 1, "decider-combinator": 1, "area-scanner": 1}
-KIT = {"splitter", "fast-inserter", "storage-chest", "requester-chest", "passive-provider-chest", "roboport", "medium-electric-pole", "pipe", "gun-turret", "steel-chest"}
+KIT = {"active-provider-chest", "splitter", "fast-inserter", "storage-chest", "requester-chest", "passive-provider-chest", "roboport", "medium-electric-pole", "pipe", "gun-turret", "steel-chest"}
 
 
 def split(part):
@@ -132,7 +132,7 @@ def steps():
         ("wells, bricks", all_of(P["wells"], P["bricks"]), {2: ("chemical-plant", HEAVY, 2)}, (9, 43, 1, 3)),   # the red packs' requester goes to the oil
         ("bench 2: refinery", Cell(), {2: ("oil-refinery", dict(HEAVY, **{"stone-brick": 10}), 1)}, None, {"chemical-plant": 2}),
         ("oil", all_of(P["oil"]), {}),
-        ("red circuits, engines", Cell(), {2: ("advanced-circuit", {"plastic-bar": 20, "copper-cable": 40, "electronic-circuit": 20}, 100),
+        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", {"plastic-bar": 20, "copper-cable": 40, "electronic-circuit": 20}, 100),
                                            1: ("engine-unit", {"steel-plate": 10, "iron-gear-wheel": 10, "pipe": 20}, 50)}, None, {"plastic-bar": 10}),
         ("blue packs", all_of(P["blue"]), {5: ("chemical-science-pack", {"advanced-circuit": 12, "engine-unit": 8, "sulfur": 4}, 30)}, None,
          {"advanced-circuit": 6, "engine-unit": 4, "sulfur": 2}),
