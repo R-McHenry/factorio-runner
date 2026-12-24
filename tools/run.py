@@ -48,8 +48,13 @@ class Run:
         self.say("research", *t, *[f.msg for f in r.findings])
 
     def study(self):
-        """the first of LATER that can be begun now, with packs that are made already"""
-        t = self.g.lua("local o={} local F=game.forces.player for _,n in ipairs{%s} do local t=F.technologies[n] if t and not t.researched and (F.technologies['construction-robotics'].researched or not n:find('worker')) and #o<3 and not t.prototype.research_trigger then local ok=true for _,p in pairs(t.prerequisites) do ok=ok and p.researched end for _,i in pairs(t.research_unit_ingredients) do ok=ok and F.get_item_production_statistics('nauvis').get_input_count(i.name)>0 end if ok then o[#o+1]=n end end end rcon.print(table.concat(o,' '))" % ",".join(f"'{t}'" for t in LATER))
+        """what can be begun now on the way to the first goal that is not reached; then LATER; with packs that are made already"""
+        lua = """local F=game.forces.player local st=F.get_item_production_statistics('nauvis') local o,seen={},{}
+          local function can(t) if t.prototype.research_trigger then return false end for _,p in pairs(t.prerequisites) do if not p.researched then return false end end
+            for _,i in pairs(t.research_unit_ingredients) do if st.get_input_count(i.name)==0 then return false end end return true end
+          local function walk(t) if t.researched or seen[t.name] then return end seen[t.name]=true if can(t) then o[#o+1]=t.name return end for _,p in pairs(t.prerequisites) do walk(p) end end
+          for _,n in ipairs{%s} do if F.technologies[n] then walk(F.technologies[n]) end if #o>0 then break end end rcon.print(table.concat(o,' ',1,math.min(#o,3)))"""
+        t = self.g.lua(lua % ",".join(f"'{t}'" for t in GOALS + LATER))
         if not t.strip():     # the list is done: the cheapest that red, green and blue packs can still buy
             t = self.g.lua("""local F=game.forces.player local b local k={['automation-science-pack']=1,['logistic-science-pack']=1,['chemical-science-pack']=1}
               for n,t in pairs(F.technologies) do if not t.researched and t.enabled and not t.prototype.research_trigger then local ok=true for _,p in pairs(t.prerequisites) do ok=ok and p.researched end
@@ -310,9 +315,10 @@ def stuck(r, pages, left):
     return pages[k]["blueprint"]["label"], {n: (r.have(n), v) for n, v in bill.items() if r.have(n) < v}
 
 
+GOALS = ["electric-energy-distribution-1", "automation-2", "research-speed-1", "chemical-science-pack", "gun-turret", "construction-robotics", "logistic-robotics",
+         "worker-robots-speed-1", "worker-robots-storage-1", "worker-robots-speed-2", "mining-productivity-1", "mining-productivity-2"]      # robots carry everything: they come first
 LATER = ["electric-energy-distribution-1", "automation-2", "research-speed-1", "engine", "fluid-handling", "oil-gathering", "oil-processing", "plastics", "advanced-circuit",
          "sulfur-processing", "chemical-science-pack", "battery", "advanced-oil-processing", "lubricant", "electric-engine", "robotics", "construction-robotics",
-         "logistic-robotics", "worker-robots-speed-1", "worker-robots-speed-2", "worker-robots-storage-1", "mining-productivity-1", "mining-productivity-2",      # fifty robots carry everything: this is the bottleneck
          "fast-inserter", "logistics-2", "advanced-material-processing", "stone-wall", "gun-turret", "military", "research-speed-2", "toolbelt", "solar-energy",
          "physical-projectile-damage-1", "weapon-shooting-speed-1", "military-2", "physical-projectile-damage-2", "weapon-shooting-speed-2", "circuit-network", "railway", "landfill", "concrete"]
 
