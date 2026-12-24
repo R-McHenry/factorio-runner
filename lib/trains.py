@@ -2,7 +2,7 @@
 from bp import *; from grid import *
 W_ITEM=[{'type':'full'}]
 def rec(st, kind, wait): return dict(station=st, wait_conditions=wait)
-FULL=[dict(type='full',compare_type='and')]; EMPTY=[dict(type='empty',compare_type='and')]
+FULL=[dict(type='full',compare_type='and')]; EMPTY=[dict(type='empty',compare_type='and'),dict(type='inactivity',compare_type='or',ticks=900)]      # or nothing moved for 15 s: the chests are full, so the stop is given free
 def full(item, n=400, sec=120):      # full, or two minutes gone and something aboard
     return FULL+[dict(type='time',compare_type='or',ticks=sec*60),dict(type='item_count',compare_type='and',condition=dict(first_signal=dict(name=item,type='item'),comparator='>=',constant=n))]
 def loaded(item, n): return [dict(type='item_count',compare_type='and',condition=dict(first_signal=dict(name=item,type='item'),comparator='>=',constant=n))]
