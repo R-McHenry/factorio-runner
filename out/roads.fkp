@@ -118,133 +118,140 @@ e roads116 transport-belt -76,18
 e roads117 transport-belt -76,17
 e roads118 transport-belt -76,16
 e roads119 transport-belt -76,15
-e roads120 inserter 4,60 E
-e roads121 transport-belt 3,60
-e roads122 transport-belt 3,59
-e roads123 transport-belt 3,58
-e roads124 transport-belt 3,57
-e roads125 transport-belt 3,56
-e roads126 transport-belt 3,55
-e roads127 transport-belt 3,54
-e roads128 transport-belt 3,53 E
-e roads129 transport-belt 4,53 E
-e roads130 transport-belt 5,53 E
-e roads131 transport-belt 6,53
-e roads132 transport-belt 6,52
-e roads133 transport-belt 6,51
-e roads134 transport-belt 6,50
-e roads135 transport-belt 6,49
-e roads136 transport-belt 6,48
-e roads137 transport-belt 6,47
-e roads138 transport-belt 6,46
-e roads139 transport-belt 6,45
-e roads140 transport-belt 6,44
-e roads141 transport-belt 6,43
-e roads142 transport-belt 6,42
-e roads143 transport-belt 6,41
-e roads144 transport-belt 6,40
-e roads145 transport-belt 6,39 W
-e roads146 transport-belt 5,39 W
-e roads147 transport-belt 4,39 W
-e roads148 transport-belt 3,39 W
-e roads149 transport-belt 2,39 W
-e roads150 transport-belt 1,39 W
-e roads151 transport-belt 0,39 W
-e roads152 transport-belt -1,39 W
-e roads153 transport-belt -2,39 W
-e roads154 transport-belt -3,39 W
-e roads155 transport-belt -4,39 W
-e roads156 transport-belt -5,39 W
-e roads157 transport-belt -6,39 W
-e roads158 transport-belt -7,39 W
-e roads159 transport-belt -8,39 W
-e roads160 transport-belt -9,39 W
-e roads161 transport-belt -10,39 W
-e roads162 transport-belt -11,39 W
-e roads163 transport-belt -12,39 W
-e roads164 transport-belt -13,39 W
-e roads165 transport-belt -14,39 W
-e roads166 transport-belt -15,39 W
-e roads167 transport-belt -16,39 W
-e roads168 transport-belt -17,39 W
-e roads169 transport-belt -18,39 W
-e roads170 transport-belt -19,39 W
-e roads171 transport-belt -20,39 W
-e roads172 transport-belt -21,39 W
-e roads173 transport-belt -22,39 W
-e roads174 transport-belt -23,39 W
-e roads175 transport-belt -24,39 W
-e roads176 transport-belt -25,39 W
-e roads177 transport-belt -26,39 W
-e roads178 transport-belt -27,39 W
-e roads179 transport-belt -28,39 W
-e roads180 transport-belt -29,39 W
-e roads181 transport-belt -30,39 W
-e roads182 transport-belt -31,39 W
-e roads183 transport-belt -32,39 W
-e roads184 transport-belt -33,39 W
-e roads185 transport-belt -34,39 W
-e roads186 transport-belt -35,39 W
-e roads187 transport-belt -36,39 W
-e roads188 transport-belt -37,39 W
-e roads189 transport-belt -38,39 W
-e roads190 transport-belt -39,39 W
-e roads191 transport-belt -40,39 W
-e roads192 transport-belt -41,39 W
-e roads193 transport-belt -42,39 W
-e roads194 transport-belt -43,39 W
-e roads195 transport-belt -44,39 W
-e roads196 transport-belt -45,39 W
-e roads197 transport-belt -46,39 W
-e roads198 transport-belt -47,39 W
-e roads199 transport-belt -48,39 W
-e roads200 transport-belt -49,39 W
-e roads201 transport-belt -50,39 W
-e roads202 transport-belt -51,39 W
-e roads203 transport-belt -52,39 W
-e roads204 transport-belt -53,39 W
-e roads205 transport-belt -54,39 W
-e roads206 transport-belt -55,39 W
-e roads207 transport-belt -56,39 W
-e roads208 transport-belt -57,39 W
-e roads209 transport-belt -58,39 W
-e roads210 transport-belt -59,39 W
-e roads211 transport-belt -60,39
-e roads212 transport-belt -60,38
-e roads213 transport-belt -60,37
-e roads214 transport-belt -60,36
-e roads215 transport-belt -60,35
-e roads216 transport-belt -60,34 W
-e roads217 transport-belt -61,34 W
-e roads218 transport-belt -62,34 W
-e roads219 transport-belt -63,34 W
-e roads220 transport-belt -64,34 W
-e roads221 transport-belt -65,34 W
-e roads222 transport-belt -66,34 W
-e roads223 transport-belt -67,34 W
-e roads224 transport-belt -68,34 W
-e roads225 transport-belt -69,34 W
-e roads226 transport-belt -70,34 W
-e roads227 transport-belt -71,34 W
-e roads228 transport-belt -72,34 W
-e roads229 transport-belt -73,34 W
-e roads230 transport-belt -74,34
-e roads231 transport-belt -74,33
-e roads232 transport-belt -74,32
-e roads233 transport-belt -74,31
-e roads234 transport-belt -74,30
-e roads235 transport-belt -74,29
-e roads236 transport-belt -74,28
-e roads237 transport-belt -74,27
-e roads238 transport-belt -74,26
-e roads239 transport-belt -74,25
-e roads240 transport-belt -74,24
-e roads241 transport-belt -74,23
-e roads242 transport-belt -74,22
-e roads243 transport-belt -74,21
-e roads244 transport-belt -74,20
-e roads245 transport-belt -74,19
-e roads246 transport-belt -74,18
-e roads247 transport-belt -74,17
-e roads248 transport-belt -74,16
-e roads249 transport-belt -74,15
+e roads120 medium-electric-pole 3,53
+e roads121 inserter 4,60 E
+e roads122 transport-belt 3,60
+e roads123 transport-belt 3,59
+e roads124 transport-belt 3,58
+e roads125 transport-belt 3,57
+e roads126 transport-belt 3,56
+e roads127 transport-belt 3,55
+e roads128 transport-belt 3,54 E
+e roads129 transport-belt 4,54 E
+e roads130 transport-belt 5,54 E
+e roads131 transport-belt 6,54
+e roads132 transport-belt 6,53
+e roads133 transport-belt 6,52
+e roads134 transport-belt 6,51
+e roads135 transport-belt 6,50
+e roads136 transport-belt 6,49
+e roads137 transport-belt 6,48
+e roads138 transport-belt 6,47
+e roads139 transport-belt 6,46
+e roads140 transport-belt 6,45
+e roads141 transport-belt 6,44
+e roads142 transport-belt 6,43
+e roads143 transport-belt 6,42
+e roads144 transport-belt 6,41
+e roads145 transport-belt 6,40
+e roads146 transport-belt 6,39 W
+e roads147 transport-belt 5,39 W
+e roads148 transport-belt 4,39 W
+e roads149 transport-belt 3,39 W
+e roads150 transport-belt 2,39 W
+e roads151 transport-belt 1,39 W
+e roads152 transport-belt 0,39 W
+e roads153 transport-belt -1,39 W
+e roads154 transport-belt -2,39 W
+e roads155 transport-belt -3,39 W
+e roads156 transport-belt -4,39 W
+e roads157 transport-belt -5,39 W
+e roads158 transport-belt -6,39 W
+e roads159 transport-belt -7,39 W
+e roads160 transport-belt -8,39 W
+e roads161 transport-belt -9,39 W
+e roads162 transport-belt -10,39 W
+e roads163 transport-belt -11,39 W
+e roads164 transport-belt -12,39 W
+e roads165 transport-belt -13,39 W
+e roads166 transport-belt -14,39 W
+e roads167 transport-belt -15,39 W
+e roads168 transport-belt -16,39 W
+e roads169 transport-belt -17,39 W
+e roads170 transport-belt -18,39 W
+e roads171 transport-belt -19,39 W
+e roads172 transport-belt -20,39 W
+e roads173 transport-belt -21,39 W
+e roads174 transport-belt -22,39 W
+e roads175 transport-belt -23,39 W
+e roads176 transport-belt -24,39 W
+e roads177 transport-belt -25,39 W
+e roads178 transport-belt -26,39 W
+e roads179 transport-belt -27,39 W
+e roads180 transport-belt -28,39 W
+e roads181 transport-belt -29,39 W
+e roads182 transport-belt -30,39 W
+e roads183 transport-belt -31,39 W
+e roads184 transport-belt -32,39 W
+e roads185 transport-belt -33,39 W
+e roads186 transport-belt -34,39 W
+e roads187 transport-belt -35,39 W
+e roads188 transport-belt -36,39 W
+e roads189 transport-belt -37,39 W
+e roads190 transport-belt -38,39 W
+e roads191 transport-belt -39,39 W
+e roads192 transport-belt -40,39 W
+e roads193 transport-belt -41,39 W
+e roads194 transport-belt -42,39 W
+e roads195 transport-belt -43,39 W
+e roads196 transport-belt -44,39 W
+e roads197 transport-belt -45,39 W
+e roads198 transport-belt -46,39 W
+e roads199 transport-belt -47,39 W
+e roads200 transport-belt -48,39 W
+e roads201 transport-belt -49,39 W
+e roads202 transport-belt -50,39 W
+e roads203 transport-belt -51,39 W
+e roads204 transport-belt -52,39 W
+e roads205 transport-belt -53,39 W
+e roads206 transport-belt -54,39 W
+e roads207 transport-belt -55,39 W
+e roads208 transport-belt -56,39 W
+e roads209 transport-belt -57,39 W
+e roads210 transport-belt -58,39 W
+e roads211 transport-belt -59,39 W
+e roads212 transport-belt -60,39
+e roads213 transport-belt -60,38
+e roads214 transport-belt -60,37
+e roads215 transport-belt -60,36
+e roads216 transport-belt -60,35
+e roads217 transport-belt -60,34 W
+e roads218 transport-belt -61,34 W
+e roads219 transport-belt -62,34 W
+e roads220 transport-belt -63,34 W
+e roads221 transport-belt -64,34 W
+e roads222 transport-belt -65,34 W
+e roads223 transport-belt -66,34 W
+e roads224 transport-belt -67,34 W
+e roads225 transport-belt -68,34 W
+e roads226 transport-belt -69,34 W
+e roads227 transport-belt -70,34 W
+e roads228 transport-belt -71,34 W
+e roads229 transport-belt -72,34 W
+e roads230 transport-belt -73,34 W
+e roads231 transport-belt -74,34
+e roads232 transport-belt -74,33
+e roads233 transport-belt -74,32
+e roads234 transport-belt -74,31
+e roads235 transport-belt -74,30
+e roads236 transport-belt -74,29
+e roads237 transport-belt -74,28
+e roads238 transport-belt -74,27
+e roads239 transport-belt -74,26
+e roads240 transport-belt -74,25
+e roads241 transport-belt -74,24
+e roads242 transport-belt -74,23
+e roads243 transport-belt -74,22
+e roads244 transport-belt -74,21
+e roads245 transport-belt -74,20
+e roads246 transport-belt -74,19
+e roads247 transport-belt -74,18
+e roads248 transport-belt -74,17
+e roads249 transport-belt -74,16
+e roads250 transport-belt -74,15
+e oilpw1 medium-electric-pole 0,59
+e oilpw2 medium-electric-pole 7,58
+e oil:10,53 medium-electric-pole 10,53
+w 0 copper roads120 oilpw2
+w 0 copper roads120 oilpw1
+w 0 copper roads120 oil:10,53

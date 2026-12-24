@@ -255,7 +255,7 @@ for x, r in ((-36, "casting-iron"), (-42, "casting-steel"), (-48, "casting-iron"
 for x, y in ((-31, -46), (-31, -53), (-38, -53), (-38, -61), (-38, -69), (-37, -73), (-40 - 1, -45), (-49, -48), (-55, -51), (-62 - 1, -46), (-61, -42), (-53, -45), (-45, -45)): g.pole(x, y)
 for x, y in ((-37, -37), (-36, -37), (-48, -37), (-47, -37), (-58, -37), (-59, -37), (-64, -37), (-63, -37)): g.add("fast-inserter", x, y, "N")
 g.add("long-handed-inserter", -42, -37, "N")          # steel, straight onto the science block's belt
-g.belt([(-42, -35), (-56, -35)]); 
+g.belt([(-42, -35), (-55, -35)]); g.add("transport-belt", -56, -35, "S") 
 g.belt([(-49, -36), (-34, -36), (-34, -28), (-40, -28)]); g.belt([(-57, -36), (-78, -36), (-78, -20), (-77, -20)])
 for x, y in ((-39, -37), (-45, -37), (-53, -37), (-61, -37)): g.pole(x, y)
 g.write()
@@ -315,12 +315,12 @@ h.pole(-7, -46); h.pole(-1, -50); h.write()
 r = site.layer("roads")
 KEEP = [(x, y) for x in range(-38, -12) for y in range(3, 35)] + [(x, y) for x in range(2, 16) for y in range(77, 90)]
 r.add("inserter", 4, 51, "E"); print("  sulfur", road(r, way(site, (3, 51), (-76, 15), keep=KEEP + GAP), end="N"))
-r.add("inserter", 4, 60, "E"); print("  plastic", road(r, way(site, (3, 60), (-74, 15), keep=KEEP + GAP), end="N"))
+r.pole(3, 53); r.add("inserter", 4, 60, "E"); print("  plastic", road(r, way(site, (3, 60), (-74, 15), keep=KEEP + GAP), end="N"))
 r.write()
 site.free(46, 62, 46, 62)
 r = site.layer("road2")
-r.add("splitter", 46, 63, "W")
-p = way(site, (45, 63), (-72, -53), first=2, keep=KEEP + GAP); print("  calcite to metal2", road(r, p[:-1] + [(-72, -54)]), p); r.add("transport-belt", -72, -53, "S")
+r.add("splitter", 46, 62, "W")     # it stands on 62 and 63
+p = way(site, (45, 63), (-72, -53), first=2, keep=KEEP + GAP + [(8, 63)]); print("  calcite to metal2", road(r, p[:-1] + [(-72, -54)]), p); r.add("transport-belt", -72, -53, "S")
 r.write()
 # -- 17 (p6): the hand-fed benches of the start go: their chests carry chips, fuel and the silo. What poles they held up is wired again
 def mend(name, x0, y0, x1, y1):

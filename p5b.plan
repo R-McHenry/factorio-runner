@@ -1,0 +1,29 @@
+# repairs to p5 as it was played (coal on the calcite road, a splitter that never went in, steel past its port). The layouts are right since: a rebuild may go from p5 to p6 straight
+from p5
+[
+  decon -79,-55,-79,53
+  decon -78,-55,-72,-55
+  decon -78,53,-10,53
+  decon -72,-54,-72,-53
+  decon -10,54,-10,63
+  decon -9,63,13,63
+  decon 13,64,13,76
+  decon 14,76,30,76
+  decon 30,70,40,70
+  decon 30,71,30,75
+  decon 40,63,46,63
+  decon 40,64,40,69
+  decon 46,62,46,62
+  decon -73,-52,-36,-52
+  decon -36,-75,-36,-53
+  decon -35,-75,-34,-75
+  decon -56,-35,-56,-35
+  at +3m
+  r2: paste out/road2.fkp @0,0 ghosts
+  g: paste out/metal2.fkp @0,0 ghosts
+  r: paste out/roads.fkp @0,0 ghosts
+  at +45m
+  save p5b
+  stop
+]
+end +300m
