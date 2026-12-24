@@ -1,0 +1,51 @@
+# Stage 7 (written by make_voyage.py): loading the raft, the spider's ride, the landing on Vulcanus and its rocks.
+from sails_up
+on study repeat 1m when alert no-research do research electric-energy-accumulators worker-robots-storage-1 low-density-structure-productivity laser
+[ request @-34,-21 requester-chest electronic-circuit=100 advanced-circuit=10 engine-unit=10 stone-brick=40 iron-ore=10 solid-fuel=40 concrete=80 iron-stick=40 steel-plate=10 barrel=2
+  paste out/h6rc.fkp @0,0 ghosts force
+  recipe @-37,-21 assembling-machine-2 refined-concrete
+  when made refined-concrete >= 40
+  recipe @-34,-24 assembling-machine-2 lubricant-barrel
+  paste out/h6lb.fkp @0,0 ghosts force
+  when made lubricant-barrel >= 2
+  recipe @-34,-24 assembling-machine-2 electric-engine-unit
+  paste out/h6ee.fkp @0,0 ghosts force
+]
+[
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80
+  paste out/job_h7w_barrel.fkp @0,0 ghosts
+  when made barrel >= 2
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 iron-gear-wheel=45 advanced-circuit=45
+  paste out/job_h7w_roboport.fkp @0,0 ghosts
+  when made roboport >= 1
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 processing-unit=10 concrete=200
+  paste out/job_h7w_cargo-landing-pad.fkp @0,0 ghosts
+  when made cargo-landing-pad >= 1
+]
+[ game --file spider.lua requests clear
+  game --file spider.lua go -20,0 -40,-24 -63,-26
+  at +3m
+  game --file spider.lua trash unrequested=yes
+  at +5m
+  game --file spider.lua trash unrequested=no
+  when have pumpjack >= 1 and have pipe-to-ground >= 36 and have pipe >= 70 and have assembling-machine-2 >= 3 and have chemical-plant >= 1 and have electric-mining-drill >= 2 and have inserter >= 11 and have medium-electric-pole >= 26 and have offshore-pump >= 1 and have solar-panel >= 6 and have steam-turbine >= 3 and have steel-chest >= 5 and have storage-chest >= 2 and have transport-belt >= 20 and have steel-plate >= 150 and have electronic-circuit >= 70 and have refined-concrete >= 40 and have lubricant-barrel >= 2 and have roboport >= 1
+  asked: game --file lua/ask.lua hub=raft least=1 pumpjack=1 pipe-to-ground=36 pipe=70 assembling-machine-2=3 chemical-plant=1 electric-mining-drill=2 inserter=11 medium-electric-pole=26 offshore-pump=1 solar-panel=6 steam-turbine=3 steel-chest=5 storage-chest=2 transport-belt=20 steel-plate=150 electronic-circuit=70 refined-concrete=40 lubricant-barrel=2 roboport=1 construction-robot=10
+  at +20m
+  game --file lua/route.lua name=raft nauvis:spidertron>0,firearm-magazine>1700 vulcanus:quiet>36000
+]
+on boards repeat 1m when done asked and stands spidertron >= 1 do game --file lua/spider.lua board x=-70 y=-34 ship=raft aboard=pumpjack:1,pipe-to-ground:36,pipe:70,assembling-machine-2:3,chemical-plant:1,electric-mining-drill:2,inserter:11,medium-electric-pole:26,offshore-pump:1,solar-panel:6,steam-turbine:3,steel-chest:5,storage-chest:2,transport-belt:20,steel-plate:150,electronic-circuit:70,refined-concrete:40,lubricant-barrel:2,roboport:1,construction-robot:10
+on rides repeat 1m when done asked and stands spidertron < 1 do game --file lua/spider.lua launch x=-70 y=-34 platform=raft with=spidertron
+on drops repeat 1m when done asked and stands spidertron < 1 do game --file lua/spider.lua drop platform=raft over=vulcanus x=144 y=62 construction-robot=10
+on lands repeat 1m when done asked and stands spidertron < 1 do game --file spider.lua deploy surface=vulcanus x=144 y=62 radius=8 label=kit-spider
+[ when done asked and stands spidertron < 1
+  when arrived kit-spider
+  save landed
+  stop
+]
+end 3000m

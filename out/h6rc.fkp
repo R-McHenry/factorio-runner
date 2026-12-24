@@ -1,0 +1,4 @@
+fkp 3 flat
+cover w
+e +w/h6rc_h6rc_0 inserter -35,-21 E
+e +w/h6rc_h6rc_1 inserter -37,-23 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"refined-concrete"},"comparator":"<","constant":40}'
