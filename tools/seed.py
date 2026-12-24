@@ -274,6 +274,14 @@ def parts():
     e = part("east")   # the fifth port, for the packs to come
     e.poles((33, 44), (41, 44), (50, 44), (58, 44), start=(33, 49))
     e.add("r5", "roboport", 60, 43)
+    # -- the yolk: burner drills that drop into furnaces, taken away again
+    y = part("yolk")
+    y.poles((-15, 67), (-15, 75), (-7, 75), start=(-16, 60))
+    for n, x in enumerate((-17, -14, -11, -8, -5)):
+        chest(y, f"c{n}", x, 76, "iron-plate", 10)
+        y.add(f"i{n}", "inserter", x, 77, S), y.add(f"f{n}", "stone-furnace", x, 78), y.add(f"d{n}", "burner-mining-drill", x, 80, N)
+    for c in [c for c, o in Part.everything.items() if o.startswith(("yolk/", "coaltap/"))]:   # gone before the rest comes
+        del Part.everything[c]
     # -- the second line: iron B south of the first row, a coal row for it, steel at the end
     w2 = part("westport")   # the western port's second place, clear of the lines to come
     w2.poles((-1, 47), (-8, 47), (-16, 47), start=(0, 51))
@@ -313,12 +321,6 @@ def parts():
     bs.add("ci", "inserter", 10, 64, N), chest(bs, "c", 10, 65, "steel-plate", 10)
     bs.poles((8, 61), (15, 58), (20, 61), start=(4, 58)), bs.red("pole4,58", "pole8,61", "pole15,58", "s_pole")
     bs.poles((9, 64), start=(8, 61))
-    # -- the yolk: burner drills that drop into furnaces, taken away again
-    y = part("yolk")
-    y.poles((-15, 67), (-15, 75), (-7, 75), start=(-16, 60))
-    for n, x in enumerate((-17, -14, -11, -8, -5)):
-        chest(y, f"c{n}", x, 76, "iron-plate", 10)
-        y.add(f"i{n}", "inserter", x, 77, S), y.add(f"f{n}", "stone-furnace", x, 78), y.add(f"d{n}", "burner-mining-drill", x, 80, N)
     return P
 
 

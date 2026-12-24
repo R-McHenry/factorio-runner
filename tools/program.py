@@ -152,7 +152,7 @@ def bills():
     return out
 
 
-def benches(c, trade, bill, changed=()):
+def benches(c, trade, bill, changed=(), rest=()):
     """redraw the mall for a bill: the wants of the wired benches, the stock limits of the others"""
     for i, items in MAKES.items():
         x, y = bench_at(i)
@@ -164,7 +164,9 @@ def benches(c, trade, bill, changed=()):
         x, y = bench_at(i)
         n = max({r: LIMIT.get(k, 0) for k, (_, _, r, _) in enumerate(BENCHES)}.get(rec, 0), int(bill.get(rec, 0) * 1.2))
         n = {"electronic-circuit": 150, "transport-belt": max(150, n)}.get(rec, n)
-        if i in changed:
+        if i in rest and i not in changed:   # about to change its trade: it stops, so that no hand is caught holding the old thing
+            c.add(f"out{i}", "inserter", x + 1, y + 2, E, **stock_below(rec, -1000))
+        elif i in changed:
             b = bench({}, need, rec, hand=True, bar=2, limit=(rec, n))
             del b.ents["pole"]
             c.merge(b, x, y, f"bench{i}_")
@@ -182,7 +184,7 @@ def program():
         p = Cell()
         p.merge(c, pre="o_")
         trade.update(trades)
-        benches(p, trade, nxt, trades)
+        benches(p, trade, nxt, trades, [i for b in B[k + 1:k + 3] for i in b[2]])
         q = stem(FIRST + k + 1 if nxt else 0, nxt, cut)
         for key, e in q.ents.items():           # the brain is drawn again whole
             same = p.taken.get((e["x"], e["y"]))

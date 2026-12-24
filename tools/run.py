@@ -254,31 +254,42 @@ def zygote(r, minutes):
     r.until("bench6", lambda: r.ghosts("bench6") == 0)
     r.recipe(2, "electronic-circuit", 150), r.recipe(4, "transport-belt", 150)
     r.until("arithmetic", lambda: made("arithmetic-combinator") >= 1)
-    r.recipe(6, "constant-combinator", 4)
-    r.until("constants", lambda: made("constant-combinator") >= 3)
+    r.recipe(6, "constant-combinator", 6)
+    r.until("constants", lambda: made("constant-combinator") >= 5)   # two benches, the meristem, its knife
     r.lay("stock", "auto3", "auto6")
     c = Cell()
     program.benches(c, {}, first)
     s = program.stem(program.FIRST, first)
     r.say("meristem", g.lay(encode(s.page("meristem")), 0, 0), g.lay(encode(c.page("wants")), 0, 0))
-    r.until("the meristem", lambda: r.stands("blueprint-deployer", *program.STEM), 15)
+    r.until("the meristem", lambda: r.short() == "" or all(r.stands(e["name"], e["x"], e["y"]) for k, e in s.ents.items() if e["name"] in ("blueprint-deployer", "constant-combinator", "area-scanner")), 15)
     r.say("genome into the meristem", g.genome(*program.STEM, gen), len(gen), "characters. From here on the wires decide")
     r.glance()
     g.g.save("zygote")
     r.research("logistics", "steel-processing", "logistic-science-pack")
     r.every(3, lambda: r.research(*[t for t in LATER if not known(t)][:6]) if g.lua("rcon.print(#game.forces.player.research_queue)") == "0" else None)
-    seen = 0
+    seen, last, left = 0, g.g.tick(), len(pages)
     while g.g.tick() < minutes * 3600:
         r.step(.5)
         for l in g.j(f"remote.call('seed','log',{seen + 1})") or []:
             seen += 1
             if l["k"] == "deploy" and l["p"] >= program.FIRST:
+                last, left = l["t"], left - 1
                 r.say("THE MERISTEM LAYS", l["p"], pages[l["p"] - program.FIRST]["blueprint"]["label"], "things", l["n"])
         if g.g.tick() >= r.told:
             r.glance()
             r.told += 5 * 3600
+        if left and g.g.tick() - last > 45 * 3600:
+            r.say("STUCK: the bill of the next page is not met; missing", stuck(r, pages, left))
+            break
     r.say("ghosts", r.short())
     g.g.save("end")
+
+
+def stuck(r, pages, left):
+    """what the waiting page asks for and the stock does not hold"""
+    k = len(pages) - left
+    bill = program.bills()[k][3]
+    return pages[k]["blueprint"]["label"], {n: (r.have(n), v) for n, v in bill.items() if r.have(n) < v}
 
 
 LATER = ["electric-energy-distribution-1", "automation-2", "research-speed-1", "engine", "fluid-handling", "oil-gathering", "oil-processing", "plastics", "advanced-circuit",
