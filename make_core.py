@@ -34,18 +34,19 @@ inside(45, "automation-science-pack", 24); inside(49, "automation-science-pack",
 inside(56, "logistic-science-pack", 24, tag="green1"); inside(59, "logistic-science-pack", 24, tag="green2"); inside(63, "logistic-science-pack", 24, tag="green3"); inside(66, "logistic-science-pack", 24, tag="green4"); inside(24, "iron-gear-wheel", 50, tag="gear2")
 # outside, east: the first mall, its goods on a mixed belt to two chests
 def mall(u, rec, stock, ring=None, **k): R.asm(eo, u, rec, limit=ring, stock=stock, **k)
-mall(63, "stone-furnace", 40); mall(59, "transport-belt", 200, ring=14); mall(56, "assembling-machine-1", 12, second=True); mall(52, "inserter", 60, ring=14, second=True)
-mall(49, "electric-mining-drill", 12, second=True); mall(45, "lab", 6, second=True); mall(42, "splitter", 10, second=True); mall(38, "underground-belt", 30)
+mall(63, "lab", 6, second=True); mall(59, "stone-furnace", 40); mall(56, "assembling-machine-1", 12, second=True); mall(52, "transport-belt", 200, ring=14)
+mall(49, "inserter", 60, ring=14, second=True); mall(45, "electric-mining-drill", 12, second=True); mall(42, "splitter", 10, second=True); mall(38, "underground-belt", 30)
 GX = XE + 6
-for y in range(38, 68): L.put("transport-belt", GX, y, "S", tag="core.goods0" if y > 58 else "core.goods")
+for y in range(38, 68): L.put("transport-belt", GX, y, "S", tag="core.goods0" if y > 52 else "core.goods")
 for y, c in ((65, "a"), (66, "b"), (67, "c")):
     L.put("inserter", GX + 1, y, "W", tag="core.goods0"); L.put("passive-provider-chest", GX + 2, y, tag="core.goods0")
 R.pole(GX + 1, 64); 
 # labs at the top
 R.labs(to, -39, 3); R.labs(to, -35, 3); R.pole(-37, 9)
 # what robots bring
-for k, (it, n, lim) in enumerate([("coal", 100, 90), ("coal", 100, 90), ("stone", 50, 24)]): R.ask(li, -37 + k, it, n, lim)
+for k, (it, n, lim) in enumerate([("coal", 100, 90), ("coal", 100, 90)]): R.ask(li, -37 + k, it, n, lim)
 for k, (it, n, lim) in enumerate([("iron-plate", 50, 150), ("copper-plate", 50, 100), ("copper-ore", 50, 110), ("iron-ore", 50, 190)]): R.ask(ui, -33 + (0 if k < 0 else k + 2), it, n, lim, tag="lend")
+R.ask(eo, 36, "stone", 50, 60); R.ask(li, -33, "transport-belt", 5, 6, tag="lend"); R.limits["transport-belt"] = 14
 # ports
 L.put("roboport", -23, 54, tag="port1"); L.put("roboport", 33, 47, tag="port2"); L.pole(-24, 51, tag="line")
 L.line((-31, 47), (-24, 51)); 
@@ -67,7 +68,7 @@ if __name__ == "__main__":
     full = L.write("core"); print("all:", dict(full))
     port = lambda k, e=None: k.startswith(("port", "line", "stands"))
     L.write("ports", port)
-    a = L.write("core_a", lambda k, e: not machine(e) and not (e["tag"] == "core.labs" and e["y"] < 21) and not (e["tag"] == "core.smelt" and (-41 >= e["x"] and e["y"] < 58 or e["x"] > -34 and e["y"] > 28)) and not any(t in k for t in later) and not port(k) or "electric-pole" in k); print("first:", dict(a))
+    a = L.write("core_a", lambda k, e: not machine(e) and not (e["tag"] == "core.labs" and e["y"] < 21) and not (e["tag"] == "core.smelt" and (-41 >= e["x"] and e["y"] < 58 or e["x"] > -34 and e["y"] > 28 and e["y"] < 60)) and not any(t in k for t in later) and not port(k) or "electric-pole" in k); print("first:", dict(a))
     b = L.write("core_b", lambda k, e: e["tag"] != "core.burners" and not machine(e) and "core.lend" not in k); print("then:", dict(b))
     for n in ("stone-furnace", "iron-gear-wheel", "copper-cable", "electronic-circuit", "lab", "automation-science-pack", "assembling-machine-1", "inserter", "transport-belt", "electric-mining-drill", "red2", "red3", "gear2", "cable2", "circuit2", "green1", "green2", "green3", "green4", "splitter", "underground-belt"):
         c = L.write("m_" + n, lambda k, e: machine(e) and e["tag"] == "core." + n); assert sum(c.values()) == 1, (n, c)
