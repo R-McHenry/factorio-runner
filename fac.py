@@ -17,7 +17,7 @@ SUPPLY={'small-electric-pole':(2.5,7.5),'medium-electric-pole':(3.5,9),'substati
 
 class World:
     def __init__(w,ground=HERE+'/data/ground.txt',home=True):
-        w.occ={}; w.ents=[]; w.wires=[]; w.pointed=set(); w.spans=defaultdict(set); w.fluid={}; w.stage=None; w.stages={}; w.order=[]; w.reserved=set()
+        w.occ={}; w.ents=[]; w.wires=[]; w.pointed=set(); w.spans=defaultdict(set); w.fluid={}; w.stage=None; w.stages={}; w.order=[]; w.gone=defaultdict(list); w.reserved=set()
         w.res={}
         if ground:
             g=read_terrain(ground); w.g=g
@@ -51,10 +51,9 @@ class World:
         """Drop what stands on a tile from the drawing (a later stage removes it)."""
         e=w.occ[(x,y)]
         for c in [c for c,q in w.occ.items() if q is e]: del w.occ[c]
-        w.ents.remove(e); dx,dy=V[e['d']]if e['d'] in V else (0,0)
+        w.ents.remove(e); w.gone[w.stage].append(e); dx,dy=V[e['d']]if e['d'] in V else (0,0)
         if 'belt' in e['n']: w.pointed.discard((x+dx,y+dy))
-        for s in w.stages.values():
-            if e in s: s.remove(e)
+        if e in w.stages.get(w.stage,[]): w.stages[w.stage].remove(e); w.gone[w.stage].remove(e)
         return e
     # ---- belts
     def b(w,x,y,d,n=1,k='yellow'):

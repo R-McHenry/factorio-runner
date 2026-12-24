@@ -29,7 +29,7 @@ BENCH=[(x,y) for y in (1,-6) for x in (-7,-3,1,5,9)]
 def benches(a,b):
     w.begin(f'bench{a}')
     for x,y in BENCH[a:b]:
-        w.put('assembling-machine-1',x,y); w.ins(x+1,y+3,S); w.put('passive-provider-chest',x+1,y+4)
+        w.put('assembling-machine-1',x,y); w.ins(x+1,y+3,S); w.put('passive-provider-chest' if a==0 else 'storage-chest',x+1,y+4)
     w.poles()
 def ports():
     w.begin('ports'); w.reserved|=rows_to_be(); w.put('roboport',-16,48); w.put('roboport',24,41); w.poles()
@@ -93,6 +93,7 @@ def pitch(a,n,p=7):
 def coal1():
     w.begin('coal1'); mine(58,pitch(36,4),W,24,42,'coal'); 
     w.b(23,58,W,4)                               # to x 20
+    w.ins(31,57,N); chest(31,56,'coal',bar=6)
     w.split(19,57,W); # outputs at 18,57 and 18,58
 def iron1():
     """the first iron line and the upper half of its smelter row"""
@@ -126,4 +127,14 @@ def cu1():
     w.route((-33,32),E,(-28,23),S); w.route((-33,33),E,(-28,35),N)
     w.b(BX,BUS['cu1'],E,16); w.route((22,29),E,(BX-1,BUS['cu1']),E)
     for x in (32,34): tapchest(x,'cu1','copper-plate',bar=11)
-S2=[lambda:benches(3,7),lambda:(coal1(),iron1(),w.poles()),lambda:(fe_out(),w.poles()),lambda:(cu1(),w.poles())]
+def stone1():
+    w.begin('stone1'); w.put('roboport',42,-10)
+    for x in (60,63): w.put('electric-mining-drill',x,-14,S); w.put('electric-mining-drill',x,-10,N); chest(x+1,-11,'stone',bar=30)
+def pits_out():
+    w.begin('pits_out')
+    for a,b in PIT[:6]: w.take(*a); w.take(*b); w.take(b[0],b[1]-1); w.take(b[0],b[1]-2)
+def pits_out2():
+    w.begin('pits_out2')
+    for y in (36,39): w.take(-38,y); w.take(-36,y); w.take(-34,y); w.take(-33,y)
+    w.take(38,52); w.take(41,51); w.take(40,52)
+S2=[lambda:benches(3,7),lambda:(coal1(),w.poles(),iron1(),w.poles()),lambda:(fe_out(),w.poles()),pits_out,lambda:(stone1(),w.poles()),lambda:(cu1(),w.poles()),pits_out2]
