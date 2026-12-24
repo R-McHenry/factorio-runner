@@ -37,6 +37,10 @@ from rg
   carry coal 20 in @69,0
   carry coal 20 in @71,0
 ]
+[ # poles enough
+  when made small-electric-pole >= 300
+  recipe @35,11 assembling-machine-1 roboport
+]
 [ # red and green faster: the second assembler
   when research automation-2 and made assembling-machine-2 >= 8
   upgrade @22,34 assembling-machine-1 assembling-machine-2
