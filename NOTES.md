@@ -23,7 +23,7 @@ The base then laid itself, in run `m3` (`out/m3.log`, `out/m3.svg`):
 
 At minute 410: 47 technologies, 4379 red and 3921 green packs, 83 drills, 32 furnaces, 44 assemblers, 24 labs, 165 deployers.
 Not done there: no turrets, though the territory comes near nests (none has attacked). No science beyond blue.
-Run `m4` is the same tape with shorter waits; see its log.
+Run `m4` is the same tape with shorter waits (resumed once from its own save): blue packs laid at minute 137, 59 technologies and 21 roboports at 420 (`out/m4.svg`).
 
 ### On free benches (things, research or a map given by script)
 
@@ -33,8 +33,12 @@ Run `m4` is the same tape with shorter waits; see its log.
 | `flood.py` | a mining tile that copies itself wherever there is ore | 4 to 46 drills in 2 min, in the shape of the patch |
 | `prospect.py` | both: a territory that finds ore and plants mines | 95 ports, mines on iron, copper and coal in 7 min |
 | `carpet.py` | **no mod at all**: ghosts laid once, each roboport behind a power switch that closes when the stock can pay | one cell for each delivery, 6 of 6 |
-| `replicator.py` | a cell that makes a cell: mines, smelts, assembles and lays its own copy | second cell after 14 min, 34 after 150 min (first design) |
+| `replicator.py` | a cell that makes a cell: mines, smelts, assembles and lays its own copy | second cell after 14 min; first design 34 cells at 150 min; with its own robots in every cell 36 at 84 to 90 min, all the ground there was (`out/replicator.svg`) |
 | `tissue.py` | on the real map, one genome, cells that become what the stock is short of | mines, iron, copper, steel furnaces and malls by need; slow after an hour, copper is short |
+| `upgrade.py` | the second generation: a page laid *over* a cell with steel furnaces, red belts, fast arms, that then lays itself on the next cell | six smelter cells rebuilt in 45 s from one page on the first |
+| `platform.py` | a space platform whose raft copies itself to every side, out of the hub's stock, no robots | 1 to 45 rafts in 6 min, every one paid for |
+| `sierpinski.py` | a rule in place of a plan: lay a child only if its other parent is missing (rule 90) | Sierpinski's triangle, 32 rows, 243 rafts, exact (`out/sierpinski.svg`) |
+| `t_robots.py` | the robot works on a save of the main run, given ready built | batteries, lubricant and 4 electric engines a minute |
 | `guard.py` | two turret posts that watch and rebuild each other, brain and genome too | a post destroyed whole is back in 30 s; 120 medium biters left no loss |
 
 `replicator.py` is given roboports, requester and provider chests, robots, electricity, and a made world with the same ore under each site.
