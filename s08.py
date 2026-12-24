@@ -22,7 +22,7 @@ if __name__=="__main__":
     s.save()
     plan("s08",'''# Stage 8: the silo, the first platform and white packs.
 from s07
-on keep repeat 1m when alert no-research do research rocket-silo electric-energy-accumulators solar-energy modules quality-module research-speed-1 research-speed-2 advanced-material-processing-2
+on keep repeat 1m when alert no-research do research worker-robots-speed-2 rocket-silo electric-energy-accumulators solar-energy modules quality-module research-speed-1 research-speed-2 advanced-material-processing-2
 on acid repeat 1h when alert no-material chemical-plant do carry sulfur 200 in @42,-28
 [ when used space-platform-starter-pack >= 1
   on l1 repeat 5m when free low-density-structure >= 50 do carry low-density-structure 50 in @44,10
@@ -34,6 +34,11 @@ on acid repeat 1h when alert no-material chemical-plant do carry sulfur 200 in @
   on l3 repeat 5m when free rocket-fuel >= 50 do carry rocket-fuel 50 in @44,14
 ]
 [
+  {{mk('logistic-robot',25)}}
+  carry logistic-robot 25 in @8,8
+  at +1m
+  {{mk('logistic-robot',25)}}
+  carry logistic-robot 25 in @18,48
   when research rocket-silo
   {{mk('rocket-silo',1,hand='fast-inserter')}}
   a: paste out/silo.fkp @0,0 ghosts force
