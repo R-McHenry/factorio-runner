@@ -72,3 +72,4 @@ western copper (-428..-384, 194..238), its ore along y 101 and 102 to the home a
 - The kit's spidertron takes chests' content into its trunk; it is sent away at 30,-50 at second 5.
 - Guns alone lose to steady raids; lasers with guns in front hold where they stand, and raids then find the gap: close the whole side.
 - `challenge/look.sh SECONDS [REGEX]` is one page on how the game stands (alerts, power, ghosts, machines, output).
+- Pasting an old layer again undoes what later layers put on it (a splitter back to a belt): paste the later one after it. It cost the oil's coal for 25 game minutes.
