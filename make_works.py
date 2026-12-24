@@ -29,6 +29,7 @@ if __name__ == "__main__":
     new = merge(hand, pipes); near = {k for k, e in WP.entities.items() if is_pole(e)}
     c = place_poles(merge(only(WP, near), new), pole="medium-electric-pole", standing=sorted(near), keep_off=frozenset(cells(WP)))
     for f in c.findings: print("   ", "warn" if f.warning else "POLE", f.code, f.where, f.msg[:200])
-    w = merge(only(WP, near), merge(new, flat(c.layout, "kq_"))); w = only(w, set(w.entities) - near)
-    pl_ = {k for k, e in w.entities.items() if is_pole(e)}; save(only(w, pl_), "works_poles"); save(only(w, set(w.entities) - pl_), "works")
+    w = merge(only(WP, near), merge(new, flat(c.layout, "kq_"))); at_ = lambda k: min(tuple(q) for q in w.cells(CAT, w.entities[k])); mine = {k for k, e in w.entities.items() if is_pole(e)} - near
+    door = {k for k in near if any((at_(k)[0] - at_(m)[0]) ** 2 + (at_(k)[1] - at_(m)[1]) ** 2 <= 81 for m in mine)}; print("joined at", sorted(map(at_, door)))      # a wire to a pole outside the paste is cut by it
+    save(only(w, mine | door), "works_poles"); w = only(w, set(w.entities) - near); pl_ = mine; save(only(w, set(w.entities) - pl_), "works")
     write_layout(merge(WP, w), os.path.join(OUT, "world_works.fkp")); print(bill(w))
