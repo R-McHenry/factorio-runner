@@ -15,6 +15,7 @@ for n in ("blue", "plant", "op_frame"):
     for e in l.entities.values():
         if any(k in e.name for k in ("pipe", "pump", "refinery", "chemical", "exchanger", "turbine", "boiler", "engine", "assembling-machine-2")): PIPE |= {tuple(c) for c in l.cells(CAT, e)}
 UND = {tuple(c) for n in ("blue",) for l in [read_layout(f"{OUT}/{n}.fkp")] for e in l.entities.values() if e.name == "pipe-to-ground" for c in l.cells(CAT, e)}
+SHUT = set()          # cells before the pipe mouths of machines: only their own line may stand there
 MINE = {}             # our own pieces: cell -> what
 L = Lay("ring"); END = (999, 999)
 def near(c, S): return any((c[0] + a, c[1] + b) in S for a, b in D.values())
@@ -33,19 +34,19 @@ def path(src, sport, dst, dport, ok_touch=()):
             out = []; k = (c, d)
             while came[k]: p, piece = came[k]; out.append(piece); k = p
             return [x for p in reversed(out) for x in p]
-        if not free(c) or not box(c): continue
+        if not free(c) or not box(c) or (c in SHUT and c not in (src, dst)): continue
         def push(c2, d2, cost, piece):
             if (c2, d2) not in came:
                 h = 0 if c2 == END else (abs(c2[0] - dst[0]) + abs(c2[1] - dst[1])) * .28
                 nonlocal n; n += 1; heapq.heappush(H, (g + cost + h, g + cost, c2, d2, n, ((c, d), piece)))
-        plain = not (near(c, PIPE - set(ok_touch)) or any((c[0] + a, c[1] + b) in MINE and (c[0] + a, c[1] + b) not in (sport, dport) for a, b in D.values()))
+        plain = not (near(c, PIPE - set(ok_touch)) or any(MINE.get((c[0] + a, c[1] + b)) in ("p", "t") and (c[0] + a, c[1] + b) not in (sport, dport) for a, b in D.values()))
         if plain:
             if c == dst: push(END, d, 1, [("pipe", c, None)])
             for d2 in D:
                 if d2 != OPP[d]: push(N(c, d2), d2, 1, [("pipe", c, None)])
         for k in range(10, 1, -1):
             e = N(c, d, k)
-            if not free(e) or any(N(c, d, i) in UND or MINE.get(N(c, d, i)) == "ug" for i in range(1, k)): continue
+            if not free(e) or (e in SHUT and e != dst) or any(N(c, d, i) in UND or MINE.get(N(c, d, i)) == "ug" for i in range(1, k)): continue
             pc = [("pipe-to-ground", c, OPP[d]), ("pipe-to-ground", e, d)]
             if e == dst and d == d1: push(END, d, 2.6, pc)
             push(N(e, d), d, 2.6, pc)

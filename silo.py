@@ -17,7 +17,9 @@ def put(name, x, y, d=None, **a):
     for c in S.cells(name, x, y, d):
         if c in T or c in MINE: raise SystemExit(f"{name} {x},{y}: {c} is taken")
         MINE[c] = "m"
-    S.add(name, x, y, d, **a); return (name, x, y, d or "N")
+    S.add(name, x, y, d, **a); m = (name, x, y, d or "N")
+    for k in MOUTH.get(name, ()): SHUT.add(mouth(m, k)[0])
+    return m
 def mouth(m, k):
     n, x, y, d = m; i = P4.index(d); a, b = MOUTH[n][k][i]; w = WAY[n][k][i]; own = (x + a, y + b); return (own[0] + D[w][0], own[1] + D[w][1]), own
 def ins(x, y, to, kind="inserter", **a): MINE[x, y] = "m"; S.ins(x, y, to, kind, **a)
@@ -33,17 +35,21 @@ def net(first, *rest):
             except SystemExit: continue
             cost = sum(1 if n == "pipe" else 1.3 for n, *_ in r)
             if best is None or cost < best[0]: best = (cost, r)
-        if best is None: raise SystemExit(f"no pipe to {c}")
+        if best is None:
+            for y in range(-40, -14): print(f"{y:4d} " + "".join("*" if (x, y) == c else {"p": "+", "ug": "u", "m": "M", "t": "t"}[MINE[x, y]] if (x, y) in MINE else "#" if (x, y) in T else "." for x in range(38, 66)))
+            raise SystemExit(f"no pipe to {c}")
         # the first cell of the first run stays a plain pipe, so that later lines can start there
+        if '-v' in sys.argv: print(c, best[1])
         lay(best[1]); laid += [q for n, q, _ in best[1] if n == "pipe"]
         if not laid: laid = []
     for q in list(MINE):
         if MINE[q] in ("p", "ug"): PIPE.add(q)
 A2 = "assembling-machine-2"
-def hub(cx, cy, W=None, N=None, E=None, So=None):
+def hub(cx, cy,  W=None, N=None, E=None, So=None):
     """A requester and four machines round it, each (kind, recipe, direction)."""
     out = {}
     for k, v, dx, dy in (("W", W, -1, 0), ("N", N, 0, -1), ("E", E, 1, 0), ("S", So, 0, 1)):
+        if not v: continue
         ins(cx + dx, cy + dy, k, "fast-inserter" if v[1] in ("processing-unit",) else "inserter"); out[k] = put(v[0], cx + 3 * dx, cy + 3 * dy, v[2], recipe=v[1])
     MINE[cx + 1, cy + 1] = "m"; S.pole(cx + 1, cy + 1); return out
 if __name__ == "__main__":
@@ -53,30 +59,34 @@ if __name__ == "__main__":
     P = "passive-provider-chest"
     def chest(x, y, **a): MINE[x, y] = "m"; S.add(P, x, y)
     ins(49, -27, "E", **upto("solid-fuel", 1500)); chest(50, -27); ins(51, -27, "W", **upto("solid-fuel", 1500))
+    for x in range(50, 59):
+        for y in range(-47, -38): MINE[x, y] = "m"          # the silo's own ground: rocket parts go in by hand from the two chests under it
     MINE[53, -34] = "m"; S.add("requester-chest", 53, -34, request_filters=req(electronic_circuit=80, advanced_circuit=12, engine_unit=8, solid_fuel=30, copper_plate=80, steel_plate=12, plastic_bar=30))
-    a = hub(53, -34, W=(A2, "electric-engine-unit", "S"), N=(A2, "low-density-structure", None), E=(A2, "processing-unit", "S"), So=(A2, "rocket-fuel", "W"))
-    ins(50, -36, "N", **upto("electric-engine-unit", 260)); chest(50, -37)
-    ins(55, -37, "E", **upto("low-density-structure", 120)); chest(56, -37); ins(56, -36, "N", **upto("processing-unit", 280))
-    ins(55, -31, "E", **upto("rocket-fuel", 100)); chest(56, -31)
-    MINE[59, -26] = "m"; S.add("requester-chest", 59, -26, request_filters=req(sulfur=20, iron_plate=30, copper_plate=20, electronic_circuit=80, advanced_circuit=12, iron_ore=10, stone_brick=40))
-    b = hub(59, -26, W=("chemical-plant", "sulfuric-acid", "N"), N=(A2, "processing-unit", "N"), E=("chemical-plant", "battery", "N"), So=(A2, "concrete", "S"))
-    ins(61, -29, "E", **upto("processing-unit", 280)); chest(62, -29)
+    a = hub(53, -34, W=(A2, "low-density-structure", None), N=(A2, "rocket-fuel", "N"), E=(A2, "processing-unit", "S"), So=(A2, "electric-engine-unit", "W"))
+    ins(50, -36, "N", **upto("low-density-structure", 120)); chest(50, -37); ins(50, -38, "N")
+    ins(55, -37, "E", **upto("rocket-fuel", 100))
+    ins(56, -36, "N", **upto("processing-unit", 280)); chest(56, -37); ins(56, -38, "N")
+    ins(55, -31, "E", **upto("electric-engine-unit", 260)); chest(56, -31)
+    MINE[59, -26] = "m"; S.add("requester-chest", 59, -26, request_filters=req(sulfur=20, iron_plate=30, copper_plate=20, iron_ore=10, stone_brick=40, stone=40, coal=10))
+    b = hub(59, -26, W=("chemical-plant", "sulfuric-acid", "N"), E=("chemical-plant", "battery", "N"), So=(A2, "concrete", "S"))
+    ins(59, -27, "N", **filt("stone", "coal")); put("steel-furnace", 60, -28); ins(61, -29, "E", **upto("stone-brick", 400)); chest(62, -29)
     ins(61, -23, "E", **upto("concrete", 1100)); chest(62, -23); ins(62, -24, "S", **upto("battery", 300))
-    net(mouth(lube, "out1"), mouth(a["W"], "in"))
-    net(mouth(r, "heavy"), mouth(lube, "in1"))
-    net(mouth(r, "light"), mouth(sl, "in1"), mouth(a["S"], "in"))
-    net(mouth(r, "gas"), mouth(sg, "in1"))
-    net(mouth(b["W"], "out1"), mouth(a["E"], "in"), mouth(b["N"], "in"), mouth(b["E"], "in1"))
-    # crude from the ring's first pipe, water from a pump of its own
-    CR = {(33, -6)}; net(((33, -5), (33, -6)), mouth(r, "crude")) if free((33, -5)) else None
     pumps = [(c, d) for c, d in pump_places(GROUND) if -20 <= c[0] <= -8 and -60 <= c[1] <= -47 and free(c)]
     print("pumps", pumps[:6])
     w0 = next((c, d) for c, d in sorted(pumps, key=lambda q: -q[0][0]) if d in (0, 12)); c, d = w0
     MINE[c] = "m"; S.add("offshore-pump", c[0], c[1], P4[d // 4]); o = OPP[P4[d // 4]]; out = (c[0] + D[o][0], c[1] + D[o][1])
     net((out, c), mouth(r, "water"), mouth(b["W"], "in1"), mouth(b["S"], "in"))
+    # crude from the ring's first pipe, water from a pump of its own
+    CR = {(33, -6)}; net(((33, -5), (33, -6)), mouth(r, "crude")) if free((33, -5)) else None
+    net(mouth(lube, "out1"), mouth(a["S"], "in"))
+    net(mouth(r, "heavy"), mouth(lube, "in1"))
+    net(mouth(r, "gas"), mouth(sg, "in1"))
+    net(mouth(r, "light"), mouth(sl, "in1"), mouth(a["N"], "in"))
+    net(mouth(b["W"], "out1"), mouth(a["E"], "in"), mouth(b["E"], "in1"))
     fac.STANDING[:] = []; FREE0 = Lay.free
     Lay.free = lambda s, n, x, y, d=None, extra=(): all(c not in T and c not in MINE for c in s.cells(n, x, y, d)) and FREE0(s, n, x, y, d, extra)
     S.cover(near=["blue", "blue_port", "port_ne"]); S.link(near=["blue", "blue_port", "port_ne", "stone1"]); S.save()
     print("decon", *[f"{x},{y}" for x, y in OLD])
     t = Lay("taps"); t.ins(36, -43, "E", **upto("advanced-circuit", 200)); t.add(P, 37, -43); t.ins(40, -34, "S", **upto("plastic-bar", 200)); t.add(P, 40, -33)
-    t.ins(-1, -42, "S", **upto("sulfur", 200)); t.add(P, -1, -41); t.cover(near=["blue"]); t.link(near=["blue"]); t.save()
+    t.ins(-1, -42, "S", **upto("sulfur", 200)); t.add(P, -1, -41)
+    t.ins(24, 34, "E", **{**filt("iron-ore"), **upto("iron-ore", 100)}); t.add(P, 25, 34); t.cover(near=["blue", "steel", "steel_b", "sc_red"]); t.link(near=["blue", "steel", "steel_b"]); t.save()

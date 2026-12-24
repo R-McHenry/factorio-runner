@@ -46,10 +46,10 @@ from h145
   save shops
   when have assembling-machine-1 >= 21 and have underground-belt >= 44 and have pipe-to-ground >= 22 and have long-handed-inserter >= 39 and have medium-electric-pole >= 26 and have pipe >= 40 and have inserter >= 49
   save ready
-  when research sulfur-processing            # iron and labs first: the works have nothing to do before
+  when research sulfur-processing and have assembling-machine-2 >= 25           # iron and labs first: the works have nothing to do before
   paste out/blue_port.fkp @0,0 ghosts
   at +20s
-  paste out/blue1.fkp @0,0 ghosts
+  paste out/blue.fkp @0,0 ghosts
   game --file lua/poles.lua
   decon 50,-16,50,-16                    # the first labs' chest goes to the works
   when have gun-turret >= 16 and have firearm-magazine >= 300
@@ -183,9 +183,9 @@ from h145
 on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=advanced-material-processing,military-science-pack,sulfur-processing,plastics,flammables,flamethrower,advanced-circuit,chemical-science-pack,military-science-pack,physical-projectile-damage-2,weapon-shooting-speed-2,physical-projectile-damage-3,research-speed-1,research-speed-2,weapon-shooting-speed-3,battery,concrete
 on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=7 to=13
 on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=80,30 keep=40
-on up repeat 30s when have assembling-machine-2 >= 6 do game --file lua/upg.lua box=26,20,63,36 from=assembling-machine-1 to=assembling-machine-2
-on up2 repeat 30s when have assembling-machine-2 >= 10 do game --file lua/upg.lua box=5,-56,42,-14 from=assembling-machine-1 to=assembling-machine-2
-on up3 repeat 30s when have assembling-machine-2 >= 1 do game --file lua/upg.lua box=-9,10,3,35 from=assembling-machine-1 to=assembling-machine-2
+on up repeat 30s when have assembling-machine-2 >= 6 do game --file lua/upg.lua box=26,20,63,36 from=assembling-machine-1 to=assembling-machine-2 keep=26
+on up2 repeat 30s when have assembling-machine-2 >= 10 do game --file lua/upg.lua box=5,-56,42,-14 from=assembling-machine-1 to=assembling-machine-2 keep=26
+on up3 repeat 30s when have assembling-machine-2 >= 1 do game --file lua/upg.lua box=-9,10,3,35 from=assembling-machine-1 to=assembling-machine-2 keep=26
 on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
 on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
 [ at 2h45m

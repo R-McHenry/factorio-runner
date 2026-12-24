@@ -10,7 +10,7 @@ for x in LX:
         l.add("lab", x, y); l.ins(x - 1, o, out); l.ins(x + 1, o, back); l.ins(x, 19 if y == 21 else 37, back)
 l.cover(near=["block_labs", "block"]); l.link(near=["block_labs", "block"]); l.save(); fac.STANDING.append("labs_b")
 m = Lay("mil"); x, y = 58, 13; hub_core(m, x, y, coal=40, iron_plate=30, stone_brick=30, firearm_magazine=20, steel_plate=10, copper_plate=20, piercing_rounds_magazine=6, grenade=6, stone_wall=12)
-A = "assembling-machine-1"
+A = "assembling-machine-2"
 m.ins(x + 1, y, "E"); m.add(A, x + 3, y, recipe="military-science-pack"); m.ins(x + 5, y, "E")
 m.ins(x, y + 1, "S"); m.add(A, x, y + 3, recipe="piercing-rounds-magazine"); m.ins(x + 2, y + 3, "E", **upto("piercing-rounds-magazine", 400)); m.add("storage-chest", x + 3, y + 3)
 m.ins(x - 1, y, "W"); m.add(A, x - 3, y, recipe="grenade"); m.ins(x - 3, y - 2, "N", **upto("grenade", 40)); m.add("passive-provider-chest", x - 3, y - 3)

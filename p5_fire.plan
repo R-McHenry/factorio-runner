@@ -22,9 +22,9 @@ from h245
 on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=physical-projectile-damage-2,weapon-shooting-speed-2,physical-projectile-damage-3,research-speed-1,research-speed-2,weapon-shooting-speed-3,battery,refined-flammables-1,laser,advanced-oil-processing,lubricant,electric-engine,robotics,construction-robotics,logistic-robotics,worker-robots-speed-2,refined-flammables-2,physical-projectile-damage-4,low-density-structure,concrete,processing-unit,advanced-material-processing-2,rocket-fuel,rocket-silo
 on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=7 to=13
 on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=80,30 keep=40
-on up repeat 30s when have assembling-machine-2 >= 6 do game --file lua/upg.lua box=26,20,63,36 from=assembling-machine-1 to=assembling-machine-2
-on up2 repeat 30s when have assembling-machine-2 >= 10 do game --file lua/upg.lua box=5,-56,42,-14 from=assembling-machine-1 to=assembling-machine-2
-on up3 repeat 30s when have assembling-machine-2 >= 1 do game --file lua/upg.lua box=-9,10,3,35 from=assembling-machine-1 to=assembling-machine-2
+on up repeat 30s when have assembling-machine-2 >= 6 do game --file lua/upg.lua box=26,20,63,36 from=assembling-machine-1 to=assembling-machine-2 keep=6
+on up2 repeat 30s when have assembling-machine-2 >= 10 do game --file lua/upg.lua box=5,-56,42,-14 from=assembling-machine-1 to=assembling-machine-2 keep=6
+on up3 repeat 30s when have assembling-machine-2 >= 1 do game --file lua/upg.lua box=-9,10,3,35 from=assembling-machine-1 to=assembling-machine-2 keep=6
 on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
 on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
 [ at 3h15m
