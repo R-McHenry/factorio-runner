@@ -1,0 +1,56 @@
+# iron again: the west field by the spider's robots, the last home copper; pad, asking chests, the ship's pieces
+from s08a
+on keep repeat 30s when alert no-research do research military gun-turret stone-wall physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 military-2 weapon-shooting-speed-2 electric-energy-accumulators landfill
+on keepb repeat 30s when alert no-research do research utility-science-pack
+on keepc repeat 30s when alert no-research and research space-science-pack do research logistic-system space-platform-thruster planet-discovery-vulcanus utility-science-pack
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
+decon -13,66,-11,86
+decon -9,66,-7,86
+decon -30,66,-28,86
+decon -26,66,-24,86
+decon -57,29,-37,31
+decon -57,33,-37,35
+decon 26,-2,28,0
+request @33,-4 requester-chest steel-plate=60 iron-plate=60 iron-gear-wheel=40 copper-plate=30 processing-unit=30 electric-engine-unit=40 low-density-structure=60 concrete=200
+( [ when made cargo-landing-pad >= 1
+    paste out/pad.fkp @0,0 ghosts
+  ]
+  [ at +3m
+    paste out/cu_top.fkp @0,0 ghosts
+    paste out/fe_west.fkp @0,0 ghosts
+  ]
+  [ game --file spider.lua go 60,-20 0,30 -60,68
+    when arrived kit-spider
+    game --file spider.lua requests electric-mining-drill=17 transport-belt=130 medium-electric-pole=16 trash=yes
+    at +5m
+    game --file lua/spider.lua
+    game --file spider.lua go -84,84
+    at +3m
+    game --file spider.lua go -106,96
+    at +4m
+    game --file spider.lua go -128,94
+    at +4m
+    game --file spider.lua go -138,90
+    at +6m
+    game --file spider.lua go -160,90
+    at +5m
+    game --file spider.lua go -160,72
+    at +4m
+    game --file spider.lua go -138,70
+    at +4m
+    game --file lua/ghosts.lua
+  ]
+  [ swap R4 E job_coll
+    when made asteroid-collector >= 7
+    swap R4 E job_crush
+  ]
+  [ swap R4 W job_turret
+    when made gun-turret >= 12
+    swap R4 W job_mag
+  ]
+  [ when research logistic-system
+    save s08
+    stop
+  ]
+)
+end +400m

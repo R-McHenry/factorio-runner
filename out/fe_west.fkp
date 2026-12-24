@@ -1,0 +1,627 @@
+fkp 3 fe_west
+w 0 copper kit/10 kit/12
+w 0 copper kit/10 plant/87
+w 0 copper kit/10 kit/11
+w 0 copper kit/11 kit/13
+w 0 copper kit/11 kit/12
+w 0 copper kit/12 kit/14
+w 0 copper kit/12 kit/15
+w 0 copper kit/12 kit/13
+w 0 copper kit/13 ports/157
+w 0 copper kit/13 kit/14
+w 0 copper kit/14 kit/16
+w 0 copper kit/14 ports/157
+w 0 copper kit/14 kit/15
+w 0 copper kit/15 kit/16
+w 0 copper kit/15 mall_a/117
+w 0 copper plant/87 plant/88
+w 0 copper plant/88 plant/89
+w 0 copper plant/89 plant/90
+w 0 copper plant/90 plant/91
+w 0 copper mall_a/117 mall_a/118
+w 0 copper mall_a/117 mall_a/120
+w 0 copper mall_a/118 shop/971
+w 0 copper mall_a/118 mall_a/119
+w 0 copper mall_a/118 mall_a/120
+w 0 copper mall_a/119 sci1/749
+w 0 copper mall_a/119 ports/155
+w 0 copper mall_a/120 shop/971
+w 0 copper kiln/137 lab1/152
+w 0 copper kiln/137 port5/1187
+w 0 copper kiln/137 kiln/138
+w 0 copper kiln/137 mall_a/120
+w 0 copper kiln/138 port5/1187
+w 0 copper lab1/152 lab1/154
+w 0 copper lab1/152 lab1/153
+w 0 copper lab1/153 lab1/154
+w 0 copper lab1/153 mall_b/447
+w 0 copper lab1/154 labs2/732
+w 0 copper lab1/154 mall_b/447
+w 0 copper lab1/154 m_belt/451
+w 0 copper ports/155 sci1/749
+w 0 copper ports/155 ports/156
+w 0 copper ports/155 sci1/750
+w 0 copper ports/156 sci1/750
+w 0 copper ports/157 ports/158
+w 0 copper ports/158 ports/159
+w 0 copper fe1/170 fe1/171
+w 0 copper fe1/170 fe_mine1/432
+w 0 copper fe1/170 fe2/786
+w 0 copper co1/410 steel/982
+w 0 copper co1/410 ports/159
+w 0 copper co1/410 fe_main/436
+w 0 copper co1/410 co1/411
+w 0 copper co1/411 steel/983
+w 0 copper co1/411 co1/412
+w 0 copper co1/411 pipebelt/963
+w 0 copper co1/412 co1/413
+w 0 copper co1/413 co2/416
+w 0 copper co1/414 ports/159
+w 0 copper co1/414 co1/415
+w 0 copper co1/415 fe1/170
+w 0 copper co1/415 fe2/787
+w 0 copper co1/415 fe1/171
+w 0 copper co2/416 co3/1172
+w 0 copper co2/416 co3/1171
+w 0 copper fe_m1/431 ports/159
+w 0 copper fe_m1/431 ports/158
+w 0 copper fe_mine1/432 fe_mine1/433
+w 0 copper fe_mine1/432 fe_mine1/434
+w 0 copper fe_mine1/433 fe_mine1/435
+w 0 copper fe_mine1/433 fe_mine1/434
+w 0 copper fe_mine1/434 fe_mine2/762
+w 0 copper fe_mine1/434 fe_mine1/435
+w 0 copper fe_mine1/435 fe_mine2/761
+w 0 copper fe_main/436 steel/982
+w 0 copper fe_main/436 ports/159
+w 0 copper fe_main/436 pipebelt/963
+w 0 copper mall_b/446 ports/156
+w 0 copper mall_b/446 ports/155
+w 0 copper mall_b/447 stone/715
+w 0 copper m_belt/451 mall_b/447
+w 0 copper m_belt/451 stone/715
+w 0 copper cu1/521 cu1/705
+w 0 copper cu1/521 cu2/856
+w 0 copper cu1/521 cu_mine1/706
+w 0 copper cu1/521 cu1/522
+w 0 copper cu1/522 cu1/705
+w 0 copper cu1/522 cu2/857
+w 0 copper cu1/705 fe1/170
+w 0 copper cu_mine1/706 cu_mine1/707
+w 0 copper cu_mine1/706 port4/752
+w 0 copper cu_mine1/707 cu_mine1/709
+w 0 copper cu_mine1/707 cu_mine1/708
+w 0 copper cu_mine1/707 port4/752
+w 0 copper cu_mine1/708 cu_mine1/709
+w 0 copper cu_mine1/708 cu_mine2/773
+w 0 copper cu_mine1/709 cu_mine1/710
+w 0 copper cu_mine1/710 cu_mine2/774
+w 0 copper cu_main/711 kit/16
+w 0 copper cu_main/711 kit/15
+w 0 copper stone/715 stone/716
+w 0 copper stone/716 stone/717
+w 0 copper labs2/732 labs3/2288
+w 0 copper labs2/732 stone/715
+w 0 copper labs2/732 labs2/733
+w 0 copper labs2/733 labs3/2288
+w 0 copper labs2/733 stone/715
+w 0 copper fe_mine2/761 fe_mine2/762
+w 0 copper fe_mine2/761 fe_mine2/764
+w 0 copper fe_mine2/761 fe_mine2/763
+w 0 copper fe_mine2/762 st2_mine/2275
+w 0 copper fe_mine2/762 fe_mine2/763
+w 0 copper fe_mine2/763 fe_mine2/764
+w 0 copper fe_mine2/763 st2_mine/2275
+w 0 copper fe_mine2/763 st2_mine/2279
+w 0 copper cu_mine2/773 st2_c/2100
+w 0 copper cu_mine2/773 st2_c/2101
+w 0 copper cu_mine2/773 cu_mine2/776
+w 0 copper cu_mine2/774 cu_mine2/775
+w 0 copper cu_mine2/776 st2_c/2100
+w 0 copper fe2/786 fe2/787
+w 0 copper fe2/786 fe3/821
+w 0 copper fe2/787 fe3/822
+w 0 copper fe3/821 fe3/822
+w 0 copper cu2/856 cu2/857
+w 0 copper cu2/856 cu_mine1/706
+w 0 copper cu2/857 cu3/892
+w 0 copper cu3/891 cu_mine1/709
+w 0 copper cu3/891 cu3/892
+w 0 copper cu3/891 cu_mine1/707
+w 0 copper circ1/925 circ2/934
+w 0 copper circ1/925 circ3/943
+w 0 copper circ1/925 fe_main/436
+w 0 copper circ1/925 ports/158
+w 0 copper circ1/926 ports/157
+w 0 copper circ1/926 kit/13
+w 0 copper circ2/934 circ3/943
+w 0 copper circ2/934 cu_main/711
+w 0 copper circ3/943 circ3/944
+w 0 copper circ3/943 circ4/952
+w 0 copper circ3/944 circ4/952
+w 0 copper circ3/944 circ4/953
+w 0 copper circ4/952 circ4/953
+w 0 copper gearbelt/962 ports/159
+w 0 copper gearbelt/962 ports/158
+w 0 copper steel/982 steel/983
+w 0 copper co3/1171 co3/1172
+w 0 copper co3/1171 co3/1173
+w 0 copper co3/1172 co3/1173
+w 0 copper co3/1173 co3/1174
+w 0 copper co3/1174 co3/1175
+w 0 copper brick/1185 stone/716
+w 0 copper brick/1185 stone/717
+w 0 copper crude/1391 crude/1392
+w 0 copper crude/1391 kiln/138
+w 0 copper crude/1392 crude/1393
+w 0 copper crude/1393 sulfur/1394
+w 0 copper sulfur/1394 sulfur/1395
+w 0 copper sulfur/1395 sulfur/1396
+w 0 copper sulfur/1395 sulfur/1397
+w 0 copper sulfur/1396 sulfur/1397
+w 0 copper plastic/1398 plastic/1399
+w 0 copper plastic/1398 sulfur/1397
+w 0 copper redc/1429 sci1/749
+w 0 copper redc/1429 redc/1430
+w 0 copper redc/1429 sci1/750
+w 0 copper adv/1597 plastic/1399
+w 0 copper adv/1597 concrete/1773
+w 0 copper adv/1598 sulfur/1396
+w 0 copper adv/1598 sulfur/1394
+w 0 copper fuel/1609 sulfur/1396
+w 0 copper fuel/1609 port6/1618
+w 0 copper fuel/1609 sulfur/1397
+w 0 copper acid/1616 sulfur/1395
+w 0 copper acid/1616 sulfur/1396
+w 0 copper port6/1618 port6/1619
+w 0 copper port6/1619 port6/1620
+w 0 copper port6/1619 robots/1677
+w 0 copper port6/1620 silo/2311
+w 0 copper port6/1620 robots/1677
+w 0 copper parts/1676 port6/1619
+w 0 copper parts/1676 port6/1618
+w 0 copper robots/1677 robots/1678
+w 0 copper robots/1678 robots/1679
+w 0 copper robots/1678 robots/1680
+w 0 copper robots/1679 robots/1680
+w 0 copper concrete/1773 concrete/1775
+w 0 copper concrete/1773 concrete/1774
+w 0 copper concrete/1774 concrete/1775
+w 0 copper concrete/1774 fuel2/2307
+w 0 copper concrete/1775 fuel2/2307
+w 0 copper st2_a/1855 st2_a/1890
+w 0 copper st2_a/1855 st2_a/1856
+w 0 copper st2_a/1856 st2_a/1891
+w 0 copper st2_a/1890 st2_a/1891
+w 0 copper st2_a/1890 st2_a/1925
+w 0 copper st2_a/1891 st2_a/1926
+w 0 copper st2_a/1925 st2_a/1926
+w 0 copper st2_a/1925 st2_mine/2280
+w 0 copper st2_a/1926 st2_mine/2280
+w 0 copper st2_c/2030 st2_c/2065
+w 0 copper st2_c/2030 st2_c/2031
+w 0 copper st2_c/2030 st2_mine/2280
+w 0 copper st2_c/2031 st2_c/2066
+w 0 copper st2_c/2065 st2_c/2066
+w 0 copper st2_c/2065 st2_c/2100
+w 0 copper st2_c/2100 st2_c/2101
+w 0 copper st2_mine/2275 st2_mine/2279
+w 0 copper st2_mine/2277 st2_mine/2278
+w 0 copper silo/2311 silo/2312
+w 0 copper silo/2311 silo/2313
+w 0 copper silo/2312 silo/2313
+w 0 copper fe_mine3/2361 st2_mine/2279
+w 0 copper fe_mine3/2361 st2_mine/2275
+w 0 copper fe_mine3/2361 fe_west/2607
+w 0 copper fe_west/2590 st2_a/1925
+w 0 copper fe_west/2590 fe_west/2591
+w 0 copper fe_west/2591 fe_west/2592
+w 0 copper fe_west/2592 fe_west/2593
+w 0 copper fe_west/2593 fe_west/2594
+w 0 copper fe_west/2594 fe_west/2595
+w 0 copper fe_west/2595 fe_west/2596
+w 0 copper fe_west/2596 fe_west/2597
+w 0 copper fe_west/2597 fe_west/2598
+w 0 copper fe_west/2598 fe_west/2599
+w 0 copper fe_west/2599 fe_west/2600
+w 0 copper fe_west/2600 fe_west/2601
+w 0 copper fe_west/2601 fe_west/2602
+w 0 copper fe_west/2602 fe_west/2604
+w 0 copper fe_west/2602 fe_west/2603
+w 0 copper fe_west/2602 fe_west/2605
+w 0 copper fe_west/2603 fe_west/2606
+w 0 copper fe_west/2604 fe_west/2605
+w 0 copper fe_west/2605 fe_west/2606
+w 0 copper fe_west/2607 st2_mine/2278
+w 0 copper fe_west/2607 st2_mine/2277
+e kit/10 medium-electric-pole 8,11
+e kit/11 medium-electric-pole 10,14
+e kit/12 medium-electric-pole 14,14
+e kit/13 medium-electric-pole 10,18
+e kit/14 medium-electric-pole 14,18
+e kit/15 medium-electric-pole 21,13
+e kit/16 medium-electric-pole 21,17
+e plant/87 medium-electric-pole 0,8
+e plant/88 medium-electric-pole -6,6
+e plant/89 medium-electric-pole -12,1
+e plant/90 medium-electric-pole -12,-7
+e plant/91 medium-electric-pole -12,-11
+e mall_a/117 medium-electric-pole 25,5
+e mall_a/118 medium-electric-pole 31,5
+e mall_a/119 medium-electric-pole 35,10
+e mall_a/120 medium-electric-pole 25,0
+e kiln/137 medium-electric-pole 25,-9
+e kiln/138 medium-electric-pole 22,-13
+e lab1/152 medium-electric-pole 33,-8
+e lab1/153 medium-electric-pole 38,-8
+e lab1/154 medium-electric-pole 41,-8
+e ports/155 medium-electric-pole 43,10
+e ports/156 medium-electric-pole 47,10
+e ports/157 medium-electric-pole 10,25
+e ports/158 medium-electric-pole 10,33
+e ports/159 medium-electric-pole 10,39
+e fe1/170 medium-electric-pole -11,53
+e fe1/171 medium-electric-pole -6,53
+e co1/410 medium-electric-pole 18,42
+e co1/411 medium-electric-pole 26,45
+e co1/412 medium-electric-pole 32,48
+e co1/413 medium-electric-pole 32,52
+e co1/414 medium-electric-pole 3,44
+e co1/415 medium-electric-pole -3,50
+e co2/416 medium-electric-pole 41,52
+e fe_m1/431 medium-electric-pole 4,33
+e fe_mine1/432 medium-electric-pole -11,61
+e fe_mine1/433 medium-electric-pole -11,63
+e fe_mine1/434 medium-electric-pole -14,69
+e fe_mine1/435 medium-electric-pole -6,69
+e fe_main/436 medium-electric-pole 18,40
+e mall_b/446 medium-electric-pole 42,4
+e mall_b/447 medium-electric-pole 41,-6
+e m_belt/451 medium-electric-pole 41,-5
+e cu1/521 medium-electric-pole -26,53
+e cu1/522 medium-electric-pole -21,53
+e cu1/705 medium-electric-pole -18,53
+e cu_mine1/706 medium-electric-pole -31,46
+e cu_mine1/707 medium-electric-pole -34,38
+e cu_mine1/708 medium-electric-pole -40,38
+e cu_mine1/709 medium-electric-pole -34,34
+e cu_mine1/710 medium-electric-pole -40,28
+e cu_main/711 medium-electric-pole 21,22
+e stone/715 medium-electric-pole 49,-6
+e stone/716 medium-electric-pole 58,-6
+e stone/717 medium-electric-pole 62,-6
+e labs2/732 medium-electric-pole 48,-12
+e labs2/733 medium-electric-pole 48,-13
+e sci1/749 medium-electric-pole 37,16
+e sci1/750 medium-electric-pole 42,11
+e port4/752 medium-electric-pole -36,46
+e fe_mine2/761 medium-electric-pole -6,78
+e fe_mine2/762 medium-electric-pole -14,78
+e fe_mine2/763 medium-electric-pole -14,81
+e fe_mine2/764 medium-electric-pole -6,81
+e cu_mine2/773 medium-electric-pole -49,38
+e cu_mine2/774 medium-electric-pole -49,28
+e cu_mine2/775 medium-electric-pole -52,28
+e cu_mine2/776 medium-electric-pole -52,38
+e fe2/786 medium-electric-pole -11,44
+e fe2/787 medium-electric-pole -6,44
+e fe3/821 medium-electric-pole -11,35
+e fe3/822 medium-electric-pole -6,35
+e cu2/856 medium-electric-pole -26,44
+e cu2/857 medium-electric-pole -21,44
+e cu3/891 medium-electric-pole -26,35
+e cu3/892 medium-electric-pole -21,35
+e circ1/925 medium-electric-pole 17,34
+e circ1/926 medium-electric-pole 11,25
+e circ2/934 medium-electric-pole 18,30
+e circ3/943 medium-electric-pole 24,30
+e circ3/944 medium-electric-pole 28,32
+e circ4/952 medium-electric-pole 30,32
+e circ4/953 medium-electric-pole 30,30
+e gearbelt/962 medium-electric-pole 11,39
+e pipebelt/963 medium-electric-pole 26,40
+e shop/971 medium-electric-pole 31,-1
+e steel/982 medium-electric-pole 17,48
+e steel/983 medium-electric-pole 22,48
+e co3/1171 medium-electric-pole 47,54
+e co3/1172 medium-electric-pole 47,57
+e co3/1173 medium-electric-pole 51,50
+e co3/1174 medium-electric-pole 57,54
+e co3/1175 medium-electric-pole 57,57
+e brick/1185 medium-electric-pole 58,-12
+e port5/1187 medium-electric-pole 24,-17
+e crude/1391 medium-electric-pole 15,-12
+e crude/1392 medium-electric-pole 10,-12
+e crude/1393 medium-electric-pole 7,-19
+e sulfur/1394 medium-electric-pole 9,-27
+e sulfur/1395 medium-electric-pole 15,-33
+e sulfur/1396 medium-electric-pole 15,-35
+e sulfur/1397 medium-electric-pole 15,-37
+e plastic/1398 medium-electric-pole 24,-37
+e plastic/1399 medium-electric-pole 26,-35
+e redc/1429 medium-electric-pole 43,18
+e redc/1430 medium-electric-pole 47,22
+e adv/1597 medium-electric-pole 34,-35
+e adv/1598 medium-electric-pole 6,-35
+e fuel/1609 medium-electric-pole 15,-41
+e acid/1616 medium-electric-pole 16,-35
+e port6/1618 medium-electric-pole 18,-49
+e port6/1619 medium-electric-pole 23,-56
+e port6/1620 medium-electric-pole 24,-58
+e parts/1676 medium-electric-pole 18,-50
+e robots/1677 medium-electric-pole 31,-56
+e robots/1678 medium-electric-pole 37,-54
+e robots/1679 medium-electric-pole 40,-55
+e robots/1680 medium-electric-pole 36,-51
+e concrete/1773 medium-electric-pole 42,-35
+e concrete/1774 medium-electric-pole 44,-35
+e concrete/1775 medium-electric-pole 45,-36
+e st2_a/1855 medium-electric-pole -50,95
+e st2_a/1856 medium-electric-pole -45,95
+e st2_a/1890 medium-electric-pole -50,86
+e st2_a/1891 medium-electric-pole -45,86
+e st2_a/1925 medium-electric-pole -50,77
+e st2_a/1926 medium-electric-pole -45,77
+e st2_c/2030 medium-electric-pole -50,64
+e st2_c/2031 medium-electric-pole -45,64
+e st2_c/2065 medium-electric-pole -50,55
+e st2_c/2066 medium-electric-pole -45,55
+e st2_c/2100 medium-electric-pole -50,46
+e st2_c/2101 medium-electric-pole -45,46
+e st2_mine/2275 medium-electric-pole -21,78
+e st2_mine/2277 medium-electric-pole -31,74
+e st2_mine/2278 medium-electric-pole -31,80
+e st2_mine/2279 medium-electric-pole -21,80
+e st2_mine/2280 medium-electric-pole -50,71
+e labs3/2288 medium-electric-pole 48,-17
+e fuel2/2307 medium-electric-pole 50,-30
+e silo/2311 medium-electric-pole 17,-63
+e silo/2312 medium-electric-pole 15,-63
+e silo/2313 medium-electric-pole 15,-67
+e fe_mine3/2361 medium-electric-pole -22,81
+e fe_west/2362 transport-belt -153,72 S
+e fe_west/2363 transport-belt -153,73 S
+e fe_west/2364 transport-belt -153,74 S
+e fe_west/2365 transport-belt -153,75 S
+e fe_west/2366 transport-belt -153,76 S
+e fe_west/2367 transport-belt -153,77 S
+e fe_west/2368 transport-belt -153,78 S
+e fe_west/2369 transport-belt -153,79 S
+e fe_west/2370 transport-belt -153,80 S
+e fe_west/2371 transport-belt -153,81 S
+e fe_west/2372 transport-belt -153,82 S
+e fe_west/2373 transport-belt -153,83 S
+e fe_west/2374 transport-belt -153,84 S
+e fe_west/2375 transport-belt -153,85 S
+e fe_west/2376 transport-belt -153,86 S
+e fe_west/2377 transport-belt -153,87 S
+e fe_west/2378 transport-belt -153,88 S
+e fe_west/2379 transport-belt -153,89 E
+e fe_west/2380 transport-belt -152,89 E
+e fe_west/2381 transport-belt -151,89 E
+e fe_west/2382 transport-belt -150,89 E
+e fe_west/2383 transport-belt -149,89 E
+e fe_west/2384 transport-belt -148,89 E
+e fe_west/2385 transport-belt -147,89 E
+e fe_west/2386 transport-belt -146,89 E
+e fe_west/2387 transport-belt -145,89 E
+e fe_west/2388 transport-belt -144,89 E
+e fe_west/2389 transport-belt -143,89 E
+e fe_west/2390 transport-belt -142,89 E
+e fe_west/2391 transport-belt -141,89 E
+e fe_west/2392 transport-belt -140,89 E
+e fe_west/2393 transport-belt -139,89 E
+e fe_west/2394 transport-belt -138,89 E
+e fe_west/2395 transport-belt -137,89 E
+e fe_west/2396 transport-belt -136,89 E
+e fe_west/2397 transport-belt -135,89 E
+e fe_west/2398 transport-belt -134,89 E
+e fe_west/2399 transport-belt -133,89 E
+e fe_west/2400 transport-belt -132,89 E
+e fe_west/2401 transport-belt -131,89 E
+e fe_west/2402 transport-belt -130,89 E
+e fe_west/2403 transport-belt -129,89 E
+e fe_west/2404 transport-belt -128,89 E
+e fe_west/2405 transport-belt -127,89 E
+e fe_west/2406 transport-belt -126,89 E
+e fe_west/2407 transport-belt -125,89 E
+e fe_west/2408 transport-belt -124,89 E
+e fe_west/2409 transport-belt -123,89 E
+e fe_west/2410 transport-belt -122,89 E
+e fe_west/2411 transport-belt -121,89 E
+e fe_west/2412 transport-belt -120,89 E
+e fe_west/2413 transport-belt -119,89 E
+e fe_west/2414 transport-belt -118,89 E
+e fe_west/2415 transport-belt -117,89 E
+e fe_west/2416 transport-belt -116,89 E
+e fe_west/2417 transport-belt -115,89 E
+e fe_west/2418 transport-belt -114,89 E
+e fe_west/2419 transport-belt -113,89 E
+e fe_west/2420 transport-belt -112,89 E
+e fe_west/2421 transport-belt -111,89 E
+e fe_west/2422 transport-belt -110,89 E
+e fe_west/2423 transport-belt -109,89 E
+e fe_west/2424 transport-belt -108,89 E
+e fe_west/2425 transport-belt -107,89 E
+e fe_west/2426 transport-belt -106,89 E
+e fe_west/2427 transport-belt -105,89 E
+e fe_west/2428 transport-belt -104,89 E
+e fe_west/2429 transport-belt -103,89 E
+e fe_west/2430 transport-belt -102,89 E
+e fe_west/2431 transport-belt -101,89 E
+e fe_west/2432 transport-belt -100,89 E
+e fe_west/2433 transport-belt -99,89 E
+e fe_west/2434 transport-belt -98,89 E
+e fe_west/2435 transport-belt -97,89 E
+e fe_west/2436 transport-belt -96,89 E
+e fe_west/2437 transport-belt -95,89 E
+e fe_west/2438 transport-belt -94,89 E
+e fe_west/2439 transport-belt -93,89 E
+e fe_west/2440 transport-belt -92,89 E
+e fe_west/2441 transport-belt -91,89 E
+e fe_west/2442 transport-belt -90,89 E
+e fe_west/2443 transport-belt -89,89 E
+e fe_west/2444 transport-belt -88,89 E
+e fe_west/2445 transport-belt -87,89 E
+e fe_west/2446 transport-belt -86,89 E
+e fe_west/2447 transport-belt -85,89 E
+e fe_west/2448 transport-belt -84,89 E
+e fe_west/2449 transport-belt -83,89 E
+e fe_west/2450 transport-belt -82,89 E
+e fe_west/2451 transport-belt -81,89 E
+e fe_west/2452 transport-belt -80,89 E
+e fe_west/2453 transport-belt -79,89 E
+e fe_west/2454 transport-belt -78,89 E
+e fe_west/2455 transport-belt -77,89 E
+e fe_west/2456 transport-belt -76,89 E
+e fe_west/2457 transport-belt -75,89 E
+e fe_west/2458 transport-belt -74,89 E
+e fe_west/2459 transport-belt -73,89 E
+e fe_west/2460 transport-belt -72,89 E
+e fe_west/2461 transport-belt -71,89 E
+e fe_west/2462 transport-belt -70,89 E
+e fe_west/2463 transport-belt -69,89 E
+e fe_west/2464 transport-belt -68,89 E
+e fe_west/2465 transport-belt -67,89 E
+e fe_west/2466 transport-belt -66,89 E
+e fe_west/2467 transport-belt -65,89 E
+e fe_west/2468 transport-belt -64,89 E
+e fe_west/2469 transport-belt -63,89 E
+e fe_west/2470 transport-belt -62,89 E
+e fe_west/2471 transport-belt -61,89 E
+e fe_west/2472 transport-belt -60,89 S
+e fe_west/2473 transport-belt -60,90 S
+e fe_west/2474 transport-belt -60,91 S
+e fe_west/2475 transport-belt -60,92 S
+e fe_west/2476 transport-belt -60,93 S
+e fe_west/2477 transport-belt -60,94 S
+e fe_west/2478 transport-belt -60,95 S
+e fe_west/2479 transport-belt -60,96 S
+e fe_west/2480 transport-belt -60,97 S
+e fe_west/2481 transport-belt -60,98 S
+e fe_west/2482 transport-belt -60,99 S
+e fe_west/2483 transport-belt -60,100 S
+e fe_west/2484 transport-belt -60,101 S
+e fe_west/2485 transport-belt -60,102 S
+e fe_west/2486 transport-belt -60,103 S
+e fe_west/2487 transport-belt -60,104 E
+e fe_west/2488 transport-belt -59,104 E
+e fe_west/2489 transport-belt -58,104 E
+e fe_west/2490 transport-belt -57,104 E
+e fe_west/2491 transport-belt -56,104 E
+e fe_west/2492 transport-belt -55,104 E
+e fe_west/2493 transport-belt -54,104 E
+e fe_west/2494 transport-belt -53,104 E
+e fe_west/2495 transport-belt -146,72 S
+e fe_west/2496 transport-belt -146,73 S
+e fe_west/2497 transport-belt -146,74 S
+e fe_west/2498 transport-belt -146,75 S
+e fe_west/2499 transport-belt -146,76 S
+e fe_west/2500 transport-belt -146,77 S
+e fe_west/2501 transport-belt -146,78 S
+e fe_west/2502 transport-belt -146,79 S
+e fe_west/2503 transport-belt -146,80 S
+e fe_west/2504 transport-belt -146,81 S
+e fe_west/2505 transport-belt -146,82 S
+e fe_west/2506 transport-belt -146,83 S
+e fe_west/2507 transport-belt -146,84 S
+e fe_west/2508 transport-belt -146,85 S
+e fe_west/2509 transport-belt -146,86 S
+e fe_west/2510 transport-belt -146,87 S
+e fe_west/2511 transport-belt -146,88 S
+e fe_west/2512 splitter -52,104 E
+e fe_west/2513 transport-belt -51,103 E
+e fe_west/2514 transport-belt -50,103
+e fe_west/2515 transport-belt -51,104 E
+e fe_west/2516 transport-belt -50,104 E
+e fe_west/2517 transport-belt -49,104 E
+e fe_west/2518 transport-belt -48,104 E
+e fe_west/2519 transport-belt -47,104 E
+e fe_west/2520 transport-belt -46,104 E
+e fe_west/2521 transport-belt -45,104 E
+e fe_west/2522 transport-belt -44,104 E
+e fe_west/2523 transport-belt -43,104 E
+e fe_west/2524 transport-belt -42,104 E
+e fe_west/2525 transport-belt -41,104 E
+e fe_west/2526 transport-belt -40,104 E
+e fe_west/2527 transport-belt -39,104 E
+e fe_west/2528 transport-belt -38,104 E
+e fe_west/2529 transport-belt -37,104 E
+e fe_west/2530 transport-belt -36,104 E
+e fe_west/2531 transport-belt -35,104 E
+e fe_west/2532 transport-belt -34,104 E
+e fe_west/2533 transport-belt -33,104 E
+e fe_west/2534 transport-belt -32,104 E
+e fe_west/2535 transport-belt -31,104 E
+e fe_west/2536 transport-belt -30,104 E
+e fe_west/2537 transport-belt -29,104 E
+e fe_west/2538 transport-belt -28,104 E
+e fe_west/2539 transport-belt -27,104 E
+e fe_west/2540 transport-belt -26,104 E
+e fe_west/2541 transport-belt -25,104 E
+e fe_west/2542 transport-belt -24,104 E
+e fe_west/2543 transport-belt -23,104 E
+e fe_west/2544 transport-belt -22,104 E
+e fe_west/2545 transport-belt -21,104 E
+e fe_west/2546 transport-belt -20,104 E
+e fe_west/2547 transport-belt -19,104 E
+e fe_west/2548 transport-belt -18,104 E
+e fe_west/2549 transport-belt -17,104 E
+e fe_west/2550 transport-belt -16,104 E
+e fe_west/2551 transport-belt -15,104 E
+e fe_west/2552 transport-belt -14,104 E
+e fe_west/2553 transport-belt -13,104 E
+e fe_west/2554 transport-belt -12,104 E
+e fe_west/2555 transport-belt -11,104 E
+e fe_west/2556 transport-belt -10,104
+e fe_west/2557 transport-belt -10,103
+e fe_west/2558 transport-belt -10,102
+e fe_west/2559 transport-belt -10,101
+e fe_west/2560 transport-belt -10,100
+e fe_west/2561 transport-belt -10,99
+e fe_west/2562 transport-belt -10,98
+e fe_west/2563 transport-belt -10,97
+e fe_west/2564 transport-belt -10,96
+e fe_west/2565 transport-belt -10,95
+e fe_west/2566 transport-belt -10,94
+e fe_west/2567 transport-belt -10,93
+e fe_west/2568 transport-belt -10,92
+e fe_west/2569 transport-belt -10,91
+e fe_west/2570 transport-belt -10,90
+e fe_west/2571 transport-belt -10,89
+e fe_west/2572 transport-belt -10,88
+e fe_west/2573 electric-mining-drill -155,73 E
+e fe_west/2574 electric-mining-drill -151,73 W
+e fe_west/2575 electric-mining-drill -155,76 E
+e fe_west/2576 electric-mining-drill -151,76 W
+e fe_west/2577 electric-mining-drill -155,80 E
+e fe_west/2578 electric-mining-drill -151,80 W
+e fe_west/2579 electric-mining-drill -155,83 E
+e fe_west/2580 electric-mining-drill -151,83 W
+e fe_west/2581 electric-mining-drill -151,87 W
+e fe_west/2582 electric-mining-drill -148,73 E
+e fe_west/2583 electric-mining-drill -148,76 E
+e fe_west/2584 electric-mining-drill -144,76 W
+e fe_west/2585 electric-mining-drill -148,80 E
+e fe_west/2586 electric-mining-drill -144,80 W
+e fe_west/2587 electric-mining-drill -148,83 E
+e fe_west/2588 electric-mining-drill -144,83 W
+e fe_west/2589 electric-mining-drill -148,87 E
+e fe_west/2590 medium-electric-pole -58,77
+e fe_west/2591 medium-electric-pole -66,77
+e fe_west/2592 medium-electric-pole -74,77
+e fe_west/2593 medium-electric-pole -82,77
+e fe_west/2594 medium-electric-pole -90,77
+e fe_west/2595 medium-electric-pole -98,77
+e fe_west/2596 medium-electric-pole -106,77
+e fe_west/2597 medium-electric-pole -114,77
+e fe_west/2598 medium-electric-pole -122,77
+e fe_west/2599 medium-electric-pole -130,77
+e fe_west/2600 medium-electric-pole -138,77
+e fe_west/2601 medium-electric-pole -140,77
+e fe_west/2602 medium-electric-pole -147,78
+e fe_west/2603 medium-electric-pole -147,85
+e fe_west/2604 medium-electric-pole -151,71
+e fe_west/2605 medium-electric-pole -151,78
+e fe_west/2606 medium-electric-pole -151,85
+e fe_west/2607 medium-electric-pole -30,80
