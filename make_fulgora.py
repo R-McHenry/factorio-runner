@@ -32,6 +32,7 @@ def yard():
     """what comes first: the pad, two ports, rods and accumulators, forty chests to store what the scrap gives"""
     L = Lay("f_yard"); L.put("cargo-landing-pad", -176, -68)
     for x, y in ((-161, -78), (-160, -50), (-190, -64)): L.put("roboport", x, y)
+    L.ask(-163, -76, {"construction-robot": 40}); L.ins(-162, -76, "W", kind=FI)          # builders into the first port by a hand: a spider's robots carry none of their own kind
     for i in range(8):
         for j in range(6): L.put("accumulator", -190 + 2 * i + (i + 2) // 4, -84 + 2 * j)          # a column free for poles after every four
     for i in range(10):

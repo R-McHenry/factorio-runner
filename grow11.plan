@@ -84,24 +84,63 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   sw: paste ../spine/out/swallow.fkp @0,0 ghosts on platform-2
   game --file ../spine/lua/meter.lua surface=platform-2
 ]
-[ # robots into the ports as the yard makes them
-  when have logistic-robot >= 36
-  carry logistic-robot 36 in @4,49 --name roboport
-  when have construction-robot >= 26
-  carry construction-robot 26 in @4,49 --name roboport
-  at +3m
-  when have logistic-robot >= 36
-  carry logistic-robot 36 in @-34,55 --name roboport
-  when have construction-robot >= 26
-  carry construction-robot 26 in @-34,55 --name roboport
+[ # carriers into the ports as the yard makes them
+  when have logistic-robot >= 12
+  carry logistic-robot 12 in @4,49 --name roboport
+  at +30s
+  when have logistic-robot >= 12
+  carry logistic-robot 12 in @-34,55 --name roboport
+  at +30s
   save lit
-  at +3m
-  when have logistic-robot >= 36
-  carry logistic-robot 36 in @8,8 --name roboport
-  at +3m
-  when have logistic-robot >= 36
-  carry logistic-robot 36 in @2,96 --name roboport
-  when made utility-science-pack >= 3 and made production-science-pack >= 3 and made military-science-pack >= 100
+  when have logistic-robot >= 12
+  carry logistic-robot 12 in @8,8 --name roboport
+  at +30s
+  when have logistic-robot >= 12
+  carry logistic-robot 12 in @2,96 --name roboport
+  at +30s
+  when have logistic-robot >= 12
+  carry logistic-robot 12 in @4,49 --name roboport
+  at +30s
+  when have logistic-robot >= 12
+  carry logistic-robot 12 in @-34,55 --name roboport
+  at +30s
+  when have logistic-robot >= 12
+  carry logistic-robot 12 in @8,8 --name roboport
+  at +30s
+  when have logistic-robot >= 12
+  carry logistic-robot 12 in @2,96 --name roboport
+  at +30s
+  when have logistic-robot >= 12
+  carry logistic-robot 12 in @4,49 --name roboport
+  at +30s
+  when have logistic-robot >= 12
+  carry logistic-robot 12 in @-34,55 --name roboport
+  at +30s
+]
+[ # and builders
+  when have construction-robot >= 10
+  carry construction-robot 10 in @4,49 --name roboport
+  at +30s
+  when have construction-robot >= 10
+  carry construction-robot 10 in @-34,55 --name roboport
+  at +30s
+  when have construction-robot >= 10
+  carry construction-robot 10 in @8,8 --name roboport
+  at +30s
+  when have construction-robot >= 10
+  carry construction-robot 10 in @2,96 --name roboport
+  at +30s
+  when have construction-robot >= 10
+  carry construction-robot 10 in @4,122 --name roboport
+  at +30s
+  when have construction-robot >= 10
+  carry construction-robot 10 in @8,-42 --name roboport
+  at +30s
+  when have construction-robot >= 10
+  carry construction-robot 10 in @-38,8 --name roboport
+  at +30s
+]
+[ when made utility-science-pack >= 3 and made production-science-pack >= 3 and made military-science-pack >= 100
   save yard2
 ]
 [ # the second yard's robots: a few lots more than its own stock, from the first bench's red circuits
@@ -157,7 +196,7 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   when arrived spider-f
   paste out/mark.fkp @0,0 ghosts          # a burner drill as a mark: it ends the beats below
   game --file out/cargo_fulgora.lua hub=swallow trip=0
-  game --file lua/spider.lua drop platform=swallow x=-172 y=-73 spiders=0 cargo-landing-pad=1 roboport=3 lightning-rod=14 medium-electric-pole=58
+  game --file lua/spider.lua drop platform=swallow x=-172 y=-73 spiders=0 cargo-landing-pad=1 roboport=3 lightning-rod=14 medium-electric-pole=58 requester-chest=1 fast-inserter=1
   at +30s
   game --file lua/spider.lua drop platform=swallow x=-168 y=-73 spiders=0 accumulator=48 storage-chest=40 logistic-robot=100
   at +40s
@@ -170,10 +209,8 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   at +6m
   carry logistic-robot 50 in @-159,-76 --name roboport on fulgora
   carry logistic-robot 50 in @-188,-62 --name roboport on fulgora
-  at +1m
-  carry construction-robot 25 in @-159,-76 --name roboport on fulgora
   at +2m
-  game --file lua/spider.lua requests construction-robot=25:50 unit=spider-f
+  game --file lua/spider.lua requests construction-robot=20:20 unit=spider-f
   game --file lua/spider.lua trash unrequested=yes unit=spider-f          # what she carries goes into the yard's chests: the ports' robots reach farther than hers
   at +4m
   game --file lua/spider.lua trash unrequested=no unit=spider-f
