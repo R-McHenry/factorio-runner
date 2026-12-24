@@ -1,6 +1,6 @@
 # written by plans.py
 from s3
-[ # yumako close by, then iron and stone from the far stromatolites (a lake lies between: round by the jellynut hills)
+[ # yumako close by (a trip to the iron at 221,-199 brought something home that wrecked the base)
   game --file lua/spider.lua go 180,125
   at +25s
   game --file lua/spider.lua go 180,125
@@ -17,63 +17,49 @@ from s3
   game --file lua/spider.lua go 84,119
   at +6s
   game --file lua/unload.lua
-  at +3m
-  game --file lua/spider.lua go 301,-190
-  at +25s
-  game --file lua/spider.lua go 301,-190
-  at +6s
-  game --file lua/spider.lua go 221,-199
-  at +25s
-  game --file lua/spider.lua go 221,-199
-  at +6s
-  game --file lua/pick.lua iron-stromatolite
-  at +5m
-  game --file lua/pick.lua iron-stromatolite
-  at +5m
-  game --file lua/spi.lua
-  game --file lua/spider.lua go 301,-190
-  at +25s
-  game --file lua/spider.lua go 301,-190
-  at +6s
-  game --file lua/spider.lua go 84,119
-  at +25s
-  game --file lua/spider.lua go 84,119
-  at +6s
-  game --file lua/spider.lua go 84,119
-  at +25s
-  game --file lua/spider.lua go 84,119
-  at +6s
-  game --file lua/unload.lua
 ]
 [ # six more chambers, then the breeding ends: the last eggs go into packs
   paste out/nbloop.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
+  paste out/reserve.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
   paste out/s_open.fkp @0,0 ghosts
   request @50,95 requester-chest iron-plate=100 electronic-circuit=20 landfill=3 nutrients=10 spoilage=100
   game --file lua/putin.lua item=pentapod-egg n=3 at=51,99
-  ag: paste out/agri.fkp @0,0 ghosts
-  game --file lua/wireup.lua surface=gleba
+  when have biochamber >= 2
+  paste out/gates.fkp @0,0 ghosts
+  decon 18,69,18,69
+  decon 26,69,26,69
+  at +10s
+  pu: paste out/pulp.fkp @0,0 ghosts
+  when built pu
+  carry nutrients 5 in @18,69
+  carry nutrients 5 in @26,69
+  game --file lua/putin.lua item=pentapod-egg n=1 at=51,99
   i1: paste out/iron1.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   il: paste out/ironline.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   carry jellynut 60 in @20,94
-  when built ag
   when built i1
-  decon 18,69,18,69
-  decon 26,69,26,69
-  game --file lua/putin.lua item=pentapod-egg n=3 at=51,99
-  at +10s
-  pu: paste out/pulp.fkp @0,0 ghosts
-  when built pu
+  game --file lua/putin.lua item=pentapod-egg n=2 at=51,99
+  ag: paste out/agri.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  when built ag
+  when made biochamber >= 9
+  decon 22,75,22,75
+  decon 19,76,19,76
+  at +20s
+  game --file lua/putin.lua item=pentapod-egg n=3 at=26,75
+  at +40s
+  game --file lua/putin.lua item=pentapod-egg n=4 at=26,75
   c1: paste out/copper1.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   cl: paste out/copperline.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   carry yumako 60 in @4,94
   when built c1
-  decon 19,75,19,75
-  decon 22,75,22,75
+  request @67,115 requester-chest iron-plate=100 spoilage=50 bioflux=5
   request @50,95 requester-chest iron-plate=50 electronic-circuit=20 landfill=3 steel-plate=20 spoilage=40
   when robots construction idle >= 15
   decon 49,95,49,95
@@ -95,55 +81,59 @@ from s3
   at +1m
   save s4
 ]
-[ # steel in the second smelter, spoilage as fuel
-  request @67,82 requester-chest iron-ore=100 spoilage=100 wood=20
-  request @67,115 requester-chest iron-plate=100 spoilage=100
+[ # spoilage and bioflux as fuel
+  paste out/fuelb.fkp @0,0 ghosts
+  request @67,82 requester-chest iron-ore=100 spoilage=50 bioflux=5
 ]
 research automation-2 engine advanced-material-processing fluid-handling oil-gathering plastics electric-energy-distribution-1
 [
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
   game --file lua/pulse.lua
-  at +120s
+  at +100s
+  game --file lua/pulse.lua
+  at +100s
+  game --file lua/pulse.lua
+  at +100s
   game --file lua/pulse.lua
 ]
 end +45m

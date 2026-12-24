@@ -1,6 +1,6 @@
 fkp 3 iron1
 e iron10 biochamber 22,81 recipe=iron-bacteria-cultivation
-e iron11 inserter 21,79 use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]'
+e iron11 inserter 21,79 use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":20,"first_signal":{"name":"bioflux","type":"item"}}'
 e iron12 inserter 23,79 S use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
 e iron13 fast-inserter 21,83 use_filters=true filters='[{"index":1,"name":"iron-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"iron-ore","quality":"normal","comparator":"="}]'
 e iron14 inserter 23,83 S use_filters=true filters='[{"index":1,"name":"iron-bacteria","quality":"normal","comparator":"="}]'

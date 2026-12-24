@@ -78,8 +78,8 @@ def fruit_works(l, x, F, pulp="biochamber"):
     for i in (5, 6): l.put(FI, x + i, F + 5, "N", **filt("bioflux"))
 def ore_chamber(l, x, R, metal):
     """Bacteria on bioflux: x the chamber's middle, R the ring's row above it; the ore belt runs east at R+6."""
-    l.put(BC, x, R + 3, recipe=f"{metal}-bacteria-cultivation"); l.put(IN, x - 1, R + 1, "N", **filt("bioflux", "nutrients")); l.put(IN, x + 1, R + 1, "S", **filt("spoilage"))
-    l.put(FI, x - 1, R + 5, "N", **filt(f"{metal}-bacteria", f"{metal}-ore")); l.put(IN, x + 1, R + 5, "S", **filt(f"{metal}-bacteria"))
+    l.put(BC, x, R + 3, recipe=f"{metal}-bacteria-cultivation"); l.put(IN, x - 1, R + 1, "N", **filt("bioflux", "nutrients"), **when("bioflux", ">", 20)); l.put(IN, x + 1, R + 1, "S", **filt("spoilage"))
+    l.put(FI if metal == "iron" else IN, x - 1, R + 5, "N", **filt(f"{metal}-bacteria", f"{metal}-ore")); l.put(IN, x + 1, R + 5, "S", **filt(f"{metal}-bacteria"))
 def smelter_v(l, x, y0, rows, first=0, kind="stone-furnace", belts=True):
     """A smelter running south: ore and fuel come down column x, plates go up the columns x-5 and x+5 into a chest each. Rows `first`..`rows` are drawn."""
     for i in range(first, rows):
@@ -113,7 +113,7 @@ l = Lay("eggs")      # breeder at 17,75: its eggs go round a short belt back to 
 l.put(BC, 17, 75, recipe="pentapod-egg"); l.put(FI, 17, 73, "N", **filt("nutrients")); l.put(FI, 17, 77, "S", **filt("nutrients")); l.put(IN, 18, 77, "N", **filt("spoilage"))
 l.put(FI, 19, 75, "W", **filt("pentapod-egg")); l.put(IN, 19, 76, "E", **filt("pentapod-egg")); l.belt((20, 75), (20, 76), (23, 76))
 l.put(IN, 22, 75, "S", **filt("pentapod-egg"), **when("pentapod-egg", "<", 3)); l.put(SC, 22, 74, **ask(pentapod_egg=1)); l.poles(); l.save()
-l = Lay("agri"); l.put(BC, 26, 75, recipe="agricultural-science-pack"); l.put(IN, 24, 76, "W", **filt("pentapod-egg")); l.put(FI, 26, 73, "N", **filt("bioflux", "nutrients")); l.put(IN, 27, 77, "N", **filt("spoilage"))
+l = Lay("agri"); l.put(BC, 26, 75, recipe="agricultural-science-pack"); l.put(IN, 24, 76, "W", **filt("pentapod-egg")); l.put(FI, 26, 73, "N", **filt("bioflux", "nutrients"), **when("bioflux", ">", 40)); l.put(IN, 27, 77, "N", **filt("spoilage"))
 l.put(IN, 28, 75, "W", **filt("agricultural-science-pack")); l.put(SC, 29, 75); l.poles(); l.save()
 l = Lay("ironline")      # ore and bacteria east, north past the labs and into the first smelter's head
 l.belt((20, 84), (39, 84), (39, 72), (70, 72), (70, 84), (68, 84)); seeder(l, 20, 84, 1, "jellynut", "jelly", "iron"); l.poles(); l.save()
@@ -125,3 +125,9 @@ l = Lay("guard"); l.put("gun-turret", 34, 76); l.put("gun-turret", 13, 76); l.sa
 l = Lay("tap"); l.put(IN, 31, 77, "S", **filt("nutrients"), **when("nutrients", "<", 25)); l.put(SC, 31, 76, **ask(nutrients=1)); l.poles(); l.save()      # a few nutrients off the ring for the bench that makes chambers
 l = Lay("nbloop"); l.put(FI, 10, 74, "W", **filt("nutrients")); l.belt((11, 74), (11, 76)); l.put(FI, 10, 75, "E", **filt("nutrients")); l.put(IN, 11, 77, "N", **filt("spoilage")); l.poles(); l.save()      # the nutrient chamber feeds itself first
 l = Lay("pulp"); l.put(BC, 18, 69, over=True, recipe="yumako-processing"); l.put(BC, 26, 69, over=True, recipe="jellynut-processing"); l.save()      # half again as much out of every fruit, seeds too
+l = Lay("reserve"); l.put(FI, 10, 71, "S", **filt("bioflux"), **when("bioflux", "<", 100)); l.put(SC, 10, 70, **ask(bioflux=1)); l.poles(); l.save()      # just behind the nutrient chamber's own hand: what lies here says that it has enough, and everything that only spends looks at it
+l = Lay("gates"); [l.put(FI, 17, y, d, over=True, **filt("nutrients"), **when("nutrients", ">", 12)) for y, d in ((73, "N"), (77, "S"))]; l.save()      # the breeder gets nutrients once the makers of bioflux have theirs
+F2 = ("coal", "wood", "spoilage", "carbon", "bioflux")
+l = Lay("fuelb")      # bioflux burns too (6 MJ): the smelters' fuel hands know it
+for y0 in (84, 117): l.put("fast-inserter", 67, y0 - 1, "N", over=True, **notfilt(*F2)); l.put("inserter", 66, y0 - 2, "E", over=True, **filt(*F2))
+l.save()

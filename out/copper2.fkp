@@ -1,6 +1,6 @@
 fkp 3 copper2
 e copper20 biochamber 10,81 recipe=copper-bacteria-cultivation
-e copper21 inserter 9,79 use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]'
+e copper21 inserter 9,79 use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":20,"first_signal":{"name":"bioflux","type":"item"}}'
 e copper22 inserter 11,79 S use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
-e copper23 fast-inserter 9,83 use_filters=true filters='[{"index":1,"name":"copper-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"copper-ore","quality":"normal","comparator":"="}]'
+e copper23 inserter 9,83 use_filters=true filters='[{"index":1,"name":"copper-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"copper-ore","quality":"normal","comparator":"="}]'
 e copper24 inserter 11,83 S use_filters=true filters='[{"index":1,"name":"copper-bacteria","quality":"normal","comparator":"="}]'

@@ -1,0 +1,3 @@
+fkp 3 gates
+e gates0 fast-inserter 17,73 use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":12,"first_signal":{"name":"nutrients","type":"item"}}'
+e gates1 fast-inserter 17,77 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":12,"first_signal":{"name":"nutrients","type":"item"}}'
