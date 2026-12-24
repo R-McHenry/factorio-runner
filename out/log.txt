@@ -7115,3 +7115,37 @@
 25:39:51  bench 0: arithmetic-combinator -> fluid-wagon, up to 7
 25:40:31  quad 1: 4 machines -> pipe, up to 231
 25:41:38  quad 1: 4 machines -> storage-tank, up to 18
+25:42:18  bench 0: fluid-wagon -> rail-signal, up to 48
+25:42:58  quad 1: 4 machines -> cargo-wagon, up to 8
+25:43:38  bench 0: rail-signal -> big-electric-pole, up to 38
+25:50:18  quad 0: 4 machines -> iron-gear-wheel, up to 118
+25:50:58  quad 1: 4 machines -> steel-chest, up to 38
+25:51:38  quad 0: 4 machines -> cargo-wagon, up to 8
+25:51:38  bench 0: big-electric-pole -> roboport, up to 4
+25:54:58  quad 1: 4 machines -> iron-gear-wheel, up to 118
+25:55:38  quad 0: 4 machines -> steel-chest, up to 38
+25:55:38  bench 0: roboport -> constant-combinator, up to 7
+25:56:18  quad 1: 4 machines -> cargo-wagon, up to 8
+25:56:18  bench 0: constant-combinator -> radar, up to 9
+25:57:38  bench 0: radar -> medium-electric-pole, up to 65
+25:59:38  quad 0: 4 machines -> iron-gear-wheel, up to 53
+26:00:18  quad 1: 4 machines -> steel-chest, up to 38
+26:00:18  bench 0: medium-electric-pole -> big-electric-pole, up to 38
+26:00:58  quad 0: 4 machines -> cargo-wagon, up to 8
+26:02:18  strike at (430, 119) 2 spawners and worms, rockets 211 health 3000
+26:02:58  struck (430, 119) rockets 183 health 3000 in 40 s
+26:03:31  hunt over: 1 nests struck, 0 spawners left in reach, rockets 1471
+26:03:31  trains: set to automatic 0 cars of broken ones taken away 2
+26:04:11  saved s13z
+26:04:11  the districts want {'locomotive': 5, 'cargo-wagon': 6, 'fluid-wagon': 4, 'gun-turret': 40, 'piercing-rounds-magazine': 800, 'rocket': 600, 'repair-pack': 60, 'military-science-pack': 220, 'rail-chain-signal': 33, 'rail': 1163, 'rail-signal': 46, 'fast-inserter': 63, 'inserter': 36, 'steel-chest': 36, 'medium-electric-pole': 63, 'transport-belt': 433, 'train-stop': 10, 'arithmetic-combinator': 21, 'decider-combinator': 6, 'radar': 7, 'electric-mining-drill': 16, 'underground-belt': 4, 'big-electric-pole': 36, 'constant-combinator': 4, 'pump': 4, 'pipe': 197, 'storage-tank': 13, 'pipe-to-ground': 124, 'offshore-pump': 1, 'chemical-plant': 7, 'long-handed-inserter': 3, 'oil-refinery': 3, 'pumpjack': 7, 'passive-provider-chest': 24, 'roboport': 2}
+26:04:11  quad 0: 4 machines -> iron-gear-wheel, up to 43
+26:04:11  quad 1: 4 machines -> steel-chest, up to 38
+26:04:11  bench 0: big-electric-pole -> decider-combinator, up to 8
+26:04:51  quad 0: 4 machines -> cargo-wagon, up to 8
+26:05:31  bench 0: decider-combinator -> iron-gear-wheel, up to 43
+26:08:11  quad 1: 4 machines -> iron-gear-wheel, up to 43
+26:10:11  lay a train at (130, 29, 4) import 0 entities 3 ghosts 3 revived 0 bad 0
+26:10:11  a new train for the fleet
+26:51:31  quad 0: 4 machines -> repair-pack, up to 62
+26:52:11  quad 0: 4 machines -> cargo-wagon, up to 8
+26:52:11  quad 1: 4 machines -> big-electric-pole, up to 38

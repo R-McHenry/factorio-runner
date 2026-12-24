@@ -63,4 +63,4 @@ if __name__ == "__main__":
     if a == "s13r": war(r, w, g); a = "s13w"
     if a == "s13w": light(r, w, g); a = "s13x"
     if a == "s13x": sorties(r, w, g); a = "s13y"
-    if a == "s13y": parts(r, sp, w, g)
+    if a in ("s13y", "s13z"): parts(r, sp, w, g)
