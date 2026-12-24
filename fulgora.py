@@ -38,6 +38,9 @@ g = 'f_empmaker'; hand(g, MX, MY - 1, 'S', **ing('electromagnetic-plant')); F.ad
 # ---- recyclers: robots bring scrap, what comes out goes to the stores
 def rec(i, x, y): g = f'f_rec{i}'; F.add(g, 'recycler', x, y, 'N'); ask(g, x - 1, y + 3, scrap=300); hand(g, x - 1, y + 2, 'S', 'fast-inserter'); F.add(g, 'active-provider-chest', x - 1, y - 3); return g
 RECS = [rec(i + 1, -47 + 3 * i, -120) for i in range(5)]
+def rec2(g, x, y, **rq): F.add(g, 'recycler', x, y, 'N'); ask(g, x - 1, y + 3, **rq); hand(g, x - 1, y + 2, 'S', 'fast-inserter'); F.add(g, 'active-provider-chest', x - 1, y - 3)      # the same, for another thing than scrap
+rec2('f_rplas', -36, -95, advanced_circuit=200)
+rec2('f_rgear', -32, -96, iron_gear_wheel=400)
 # ---- the fluids: heavy oil at the row OY, solution down x+2, electrolyte down x-3, water down x-9
 g = 'f_sol'
 F.add(g, 'chemical-plant', OX + 3, OY - 14, 'N', recipe='ice-melting'); ask(g, OX + 6, OY - 14, ice=50); hand(g, OX + 5, OY - 14, 'E')
@@ -57,6 +60,10 @@ def two(g, cy, r, n, **rq):
 two('f_pk', 8, 'electromagnetic-science-pack', 3000, supercapacitor=20, accumulator=20)
 two('f_sp', 16, 'supercapacitor', 100, battery=20, electronic_circuit=80, holmium_plate=40, superconductor=40)
 two('f_sc', 24, 'superconductor', 200, copper_plate=40, plastic_bar=40, holmium_plate=40)
+# ---- the silo and its maker
+g = 'f_silo'; F.add(g, 'rocket-silo', -69, -92, recipe='rocket-part', use_transitional_requests=True)
+g = 'f_silomaker'; ask(g, -34, -111, steel_plate=200, concrete=200, pipe=100, processing_unit=100, electric_engine_unit=100); hand(g, -33, -111, 'W', 'fast-inserter', **ing('rocket-silo')); F.add(g, A2, -31, -111, recipe='rocket-silo'); hand(g, -29, -111, 'W', **limit('rocket-silo', 1)); give(g, -28, -111)
+g = 'f_pipe'; ask(g, -40, -111, iron_plate=100); hand(g, -39, -111, 'W'); F.add(g, A2, -37, -111, recipe='pipe'); hand(g, -35, -111, 'W', **limit('pipe', 100))
 # ---- power: accumulators, rods, a few panels to start with
 g = 'f_acc'; n = 0
 for y in range(-90, -72, 2):
@@ -65,8 +72,16 @@ for y in range(-90, -72, 2):
             try: F.add(g, 'accumulator', x, y); n += 1
             except Clash: pass
 print('accumulators', n)
+g = 'f_acc2'; n = 0
+for x0, x1, y0, y1 in ((-72, -65, -118, -106), (-72, -65, -102, -97), (-24, -21, -108, -92), (-47, -40, -116, -113), (-40, -22, -74, -72), (-60, -56, -74, -72)):
+    for y in range(y0, y1, 2):
+        for x in range(x0, x1, 2):
+            if n < 100:
+                try: F.add(g, 'accumulator', x, y); n += 1
+                except Clash: pass
+print('accumulators more', n)
 g = 'f_rods'; n = 0
-for x, y in ((-68, -112), (-52, -128), (-40, -128), (-28, -126), (-26, -110), (-26, -98), (-26, -78), (-41, -79), (-52, -76), (-64, -84), (-69, -96), (-50, -104), (-44, -106), (-62, -118), (-42, -92), (-36, -114)):
+for x, y in ((-68, -112), (-52, -128), (-40, -128), (-28, -126), (-26, -110), (-26, -98), (-26, -78), (-41, -79), (-52, -76), (-64, -84), (-50, -104), (-44, -106), (-62, -118), (-42, -92), (-36, -114)):
     for q in ((0, 0), (1, 0), (0, 1), (1, 1), (-1, 0), (2, 2)):
         try: F.add(g, 'lightning-rod', x + q[0], y + q[1]); n += 1; break
         except Clash: pass
@@ -91,7 +106,7 @@ for a, x, y in best:
         try: F.add(f'f_drill{k + 1}', 'electric-mining-drill', x, y, d)
         except Clash: break
         give(f'f_drill{k + 1}', *c); k += 1; print('drill', x, y, d, -a); break
-GR = ['f_mall', 'f_boot', 'f_base', 'f_pad', 'f_polemaker', 'f_empmaker'] + RECS + ['f_sol', 'f_oil', 'f_el', 'f_pk', 'f_sp', 'f_sc', 'f_acc', 'f_rods', 'f_sun'] + [f'f_drill{i + 1}' for i in range(k)]
+GR = ['f_mall', 'f_boot', 'f_base', 'f_pad', 'f_polemaker', 'f_empmaker'] + RECS + ['f_rplas', 'f_rgear'] + ['f_sol', 'f_oil', 'f_el', 'f_pk', 'f_sp', 'f_sc', 'f_silomaker', 'f_pipe', 'f_silo', 'f_acc', 'f_acc2', 'f_rods', 'f_sun'] + [f'f_drill{i + 1}' for i in range(k)]
 for g in GR: F.autopole(g); 
 for g in GR: F.connect(g)
 for g in GR: F.write(g); u = F.unpowered(g); print(g, dict(Counter(F.ents[e]['name'] for e in F.groups[g])), 'UNPOWERED ' + str(u) if u else '')
