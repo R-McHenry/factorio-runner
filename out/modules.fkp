@@ -1,0 +1,19 @@
+fkp 3 modules
+e modules1 requester-chest -23,-5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"stone","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"iron-stick","quality":"normal"},{"comparator":"=","count":40,"index":4,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":40,"index":5,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":40,"index":6,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":60,"index":7,"name":"rail","quality":"normal"},{"comparator":"=","count":4,"index":8,"name":"electric-furnace","quality":"normal"},{"comparator":"=","count":4,"index":9,"name":"productivity-module","quality":"normal"}],"index":1}]}'
+e modules2 assembling-machine-2 -23,-8 recipe=rail
+e modules3 inserter -23,-6 S
+e modules4 inserter -25,-8 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"rail","type":"item"}}'
+e modules5 assembling-machine-2 -20,-5 recipe=productivity-module
+e modules6 inserter -22,-5 W
+e modules7 inserter -20,-3 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"productivity-module","type":"item"}}'
+e modules8 assembling-machine-2 -23,-2 recipe=productivity-module
+e modules9 inserter -23,-4
+e modules10 inserter -21,-2 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"productivity-module","type":"item"}}'
+e modules11 assembling-machine-2 -26,-5 recipe=production-science-pack
+e modules12 inserter -24,-5 E
+e modules13 inserter -26,-7 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"production-science-pack","type":"item"}}'
+e modules14 passive-provider-chest -20,-2
+e modules15 passive-provider-chest -26,-8
+e modules16 medium-electric-pole -25,-7
+e modules17 medium-electric-pole -21,-3
+w 0 copper modules17 modules16

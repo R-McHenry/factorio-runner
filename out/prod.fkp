@@ -8,7 +8,7 @@ e prod6 inserter -22,-5 W
 e prod7 inserter -20,-3 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"electric-furnace","type":"item"}}'
 e prod8 assembling-machine-2 -23,-2 recipe=productivity-module
 e prod9 inserter -23,-4
-e prod10 inserter -21,-2 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"productivity-module","type":"item"}}'
+e prod10 inserter -21,-2 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"productivity-module","type":"item"}}'
 e prod11 assembling-machine-2 -26,-5 recipe=production-science-pack
 e prod12 inserter -24,-5 E
 e prod13 inserter -26,-7 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"production-science-pack","type":"item"}}'

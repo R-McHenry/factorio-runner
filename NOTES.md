@@ -25,6 +25,23 @@ All pastes are ghosts built by robots from stock; packs are paid in labs; rocks 
 | 2h31 | the kit's four foundries stand on the lava. 4,400 iron plates in the 2.5 hours before, 5,000 in the 40 minutes after |
 | 4h06 | save `p3`: benches again with lava's limits |
 
+| ~27 h | `p4`-`p7`: oil from coal, blue packs, silo; **first launch**, platform `spark` |
+| ~43 h | the second station (the first and one before it were shot to pieces for want of rounds): white packs land at the pad |
+| ~49-53 h | logistic system, thruster |
+| ~57-59 h | military, production and utility packs from benches of their own; 28 labs, 16 of them taking all kinds out of chests |
+| ~60 h | station two dies: plastic, coal and acid had run out below it. About 1,600 white packs in its life |
+| 62-69 h | gun damage 4, firing speed 4; demolisher 4 killed at 63 h (save `free4`), demolisher 3 at 69.4 h with 27 guns lost (save `free3`): the tungsten field north is ours |
+| 75 h | the tungsten road (288 belts) runs: plates, carbide and **metallurgic packs**; damage 5, speed 5 (save `metal`) |
+| 76.8 h | **station three** complete in one game hour (save `station3`); it nearly died three times (see below) and has given over 3,500 white packs since |
+| 84.5 h | Fulgora known (save `fulg` at 89 h); by 92 h also Gleba, asteroid reprocessing, cliff explosives, robot speed 4, damage 6 |
+
+## Played by hand between the plans
+`p11` only keeps the game running and the labs busy; since save `free4` the base is changed live while it plays. To build it again: `python site.py; python station.py; python skip.py; python engines.py; python mods.py`,
+then paste in this order what stands: ... `battery("battle4")` and `battle3` (guns; taken up after the kill), `tungports`, `tungroad`, `tungmine`, `tung`, `tungpipe`, `waste`, `yard`, `yard2`, `calc3`, `caltap`, `plas`, `advs`, `qchip2`, `circ2`, `modo1`, `modo2`, `mods1`-`mods3`.
+`swap.sh OLDDIR LAYER` takes up what a redrawn layer no longer has and pastes the new one. `engines.py` names every bench turned over to something else for a while, with the `recipe` line it needs.
+Rockets by hand: `station.sh`, `station2.sh`, `feed.sh` (supplies), `skip.sh` (the ship). After any paste of `pad.fkp`: `fk request @-68,16 cargo-landing-pad space-science-pack=1000`.
+**Saves gone back to**: `arms` twice (battery 4 was lost with its guns on the animal's ground, then once with guns unloaded; the third try stood). Everything else ran forward.
+
 ## What went wrong, what tends to work
 - **Iron before the foundries is the whole start.** Every early stop was iron: 294 inserters for green packs ate more than all the buildings.
 - A spider on a nine-stop tour fills its trunk with stone by the fourth stop, and its robots drop the rest: 1,560 iron ore lay on the ground.
@@ -34,6 +51,16 @@ All pastes are ghosts built by robots from stock; packs are paid in labs; rocks 
 - A block of `on ... repeat` rules never ends, so what follows its `( )` never runs: save and stop belong in the building track.
 - A hand keeps what the last recipe left in it: take it up, change the recipe, lay it again.
 
+- **Stone comes only with molten metal.** Full iron and copper stores melt nothing, so bricks, walls and military packs stopped with 1,500 plates in store. Surplus steel now rides into the lava on the stone belt (`waste`), only while stone is short.
+- **A hold without a free slot is a dead station.** Asteroid chunks take a slot each: fifty of them, and rockets could not unload, nor any hand put back. Hands now stop at eight chunks. The landing pad can ask for what the ground does not hold (ore, ice, chunks): pods bring it down and free the slots.
+- A loader that waits for an item the store has not got stands still while the station starves: `ship.sh` now launches when the load stops growing.
+- Calcite is what the whole base hangs on (melters, refineries, steam). A tap that filled a chest with 4,800 starved the refineries of it; taps stop at 400 now.
+- Nothing goes under lava: a belt pair across it stands and does not join, and nothing says so.
+- A feed from the side fills one lane. Two dead belt stubs halved the coal of the base for thirty hours; taking them up made the corner a curve.
+- A deck laid rocket by rocket is shot away before its guns have a floor. Fill the bare hub's hold first (it stands an hour), then lay everything at once.
+- Script files that are running must not be edited: bash reads them as it goes.
+- Coal is the end of this place: about 480,000 left at 95 h, the next field 400 tiles off behind demolishers. Productivity modules in refineries, crackers, plastic, silo and hull foundry stretch it.
+
 ## Benches (free parts, another game, nothing of it enters the run)
 - `bench_station.py`: the station over Vulcanus, 80 minutes at a time. What it taught:
   - Medium asteroids come to a station that stands still. Unarmed it is gone within the hour; a bare hub loses 650 of 5,000 health in 30 minutes.
@@ -41,3 +68,7 @@ All pastes are ghosts built by robots from stock; packs are paid in labs; rocks 
   - A medium asteroid costs about six yellow magazines after two damage upgrades; the station eats 52 iron plates a minute: a rocket of iron each 20 minutes.
   - Hands that take from the hold must name what they take. One whose machine is shot away throws the hold overboard.
   - Lost machines leave ghosts only once construction robotics is known. With spares and repair packs aboard it mends itself: 300 white packs in 50 minutes, nothing lost for good.
+- `bench_guns.py`, `bench_mines.py`: mines do nothing to a small demolisher (30,000 health, heals 2,400 a second); a hundred guns with piercing rounds at damage 4 and speed 4 kill it in 6.5 seconds. Forty lose.
+- `bench_skip.py`: the ship of `skip.py`, all parts given. With plain rounds it was torn apart half way to Nauvis at 90 km/s. With piercing rounds it reached Nauvis and then **Fulgora** (30,000 km; there is no lane from Vulcanus) with twelve guns of twelve, about 760 rounds from first tile to arrival.
+  What is put in the hub's drop slots there lands in a container near 0,0 and stays in it: with no person on the ground nobody can stand a spidertron or a port up. Fulgora can be reached from here and supplied, not settled.
+- The bench map, with chunks made by script, was also asked where the next ores are (coal, calcite, tungsten within 450 tiles). The real game has not seen them.

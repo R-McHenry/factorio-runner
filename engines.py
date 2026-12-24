@@ -49,3 +49,6 @@ f.quad(-2, 18, {"N": ("assembling-machine-1", 8), "E": ("repair-pack", 80), "S":
 f.write()
 # providers: the pole bench's west machine makes provider chests. `recipe @-17,-2 assembling-machine-2 passive-provider-chest`
 s = Site(); f = s.layer("providers"); f.add("inserter", -17, -4, "S", **below("passive-provider-chest", 12)); f.write()
+# modules: the production bench's east machine (electric furnaces, ten in store) makes productivity modules too. `recipe @-20,-5 assembling-machine-2 productivity-module`; back with prod.fkp and the old recipe
+s = Site(); f = s.layer("modules")
+f.quad(-23, -5, {"N": ("rail", 300), "E": ("productivity-module", 40), "S": ("productivity-module", 40), "W": ("production-science-pack", 200)}, {"stone": 50, "steel-plate": 60, "iron-stick": 50, "advanced-circuit": 40, "stone-brick": 40, "electronic-circuit": 40, "rail": 60, "electric-furnace": 4, "productivity-module": 4}, asm="assembling-machine-2"); f.write()

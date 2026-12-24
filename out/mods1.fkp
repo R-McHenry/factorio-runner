@@ -1,0 +1,3 @@
+fkp 3 mods1
+e silo1 rocket-silo 0,-55 use_transitional_requests=true items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e silo6 foundry -4,-47 recipe=casting-low-density-structure items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'

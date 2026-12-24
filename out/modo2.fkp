@@ -1,0 +1,5 @@
+fkp 3 modo2
+e lc1/m/m chemical-plant 27,52 recipe=light-oil-cracking items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e lc2/m/m chemical-plant 21,52 recipe=light-oil-cracking items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e hc1/m/m chemical-plant 27,60 recipe=heavy-oil-cracking items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e hc2/m/m chemical-plant 21,60 recipe=heavy-oil-cracking items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'

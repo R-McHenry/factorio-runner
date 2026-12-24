@@ -505,7 +505,7 @@ c.add("inserter", -55, 34, "W", **filters(["logistic-science-pack"]), **below("l
 c.pole(-55, 35); c.write()
 bench("mil1", {"N": ("firearm-magazine", 100), "E": ("piercing-rounds-magazine", 1400), "S": ("grenade", 60), "W": ("grenade", 60)}, {"iron-plate": 100, "copper-plate": 40, "steel-plate": 20, "coal": 80, "firearm-magazine": 20})
 bench("mil2", {"N": ("military-science-pack", 500), "E": ("military-science-pack", 500), "S": ("military-science-pack", 500), "W": ("stone-wall", 100)}, {"piercing-rounds-magazine": 10, "grenade": 10, "stone-wall": 20, "stone-brick": 50})
-bench("prod", {"N": ("rail", 300), "E": ("electric-furnace", 10), "S": ("productivity-module", 10), "W": ("production-science-pack", 200)}, {"stone": 50, "steel-plate": 60, "iron-stick": 50, "advanced-circuit": 40, "stone-brick": 40, "electronic-circuit": 40, "rail": 60, "electric-furnace": 4, "productivity-module": 4})
+bench("prod", {"N": ("rail", 300), "E": ("electric-furnace", 10), "S": ("productivity-module", 40), "W": ("production-science-pack", 200)}, {"stone": 50, "steel-plate": 60, "iron-stick": 50, "advanced-circuit": 40, "stone-brick": 40, "electronic-circuit": 40, "rail": 60, "electric-furnace": 4, "productivity-module": 4})
 bench("util", {k: ("utility-science-pack", 200) for k in "NESW"}, {"processing-unit": 16, "flying-robot-frame": 8, "low-density-structure": 24})
 ALLPACKS = {k + "-science-pack": 12 for k in ("automation", "logistic", "chemical", "space", "military", "production", "utility", "metallurgic")}
 for i in range(1, 5): labquad(f"labq{i}", ALLPACKS, (-28, 14))

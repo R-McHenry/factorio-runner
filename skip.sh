@@ -11,22 +11,23 @@ python -m fk carry space-platform-starter-pack 1 in $X $S
 for i in $(seq 60); do g fk/library/platform.lua launch name=$P x=0 y=-55 | tee /tmp/l.out | grep -q '"ok":true' && break; sleep 0.5; done; cut -c1-160 /tmp/l.out
 U=$(grep -o "\"surface\":\"[^\"]*" /tmp/l.out | cut -d\" -f4); echo "on $U"; echo $U > /tmp/ship.surface
 g fk/library/platform.lua go name=$P to=vulcanus | cut -c1-60
-g challenge/out/skip1_floor.lua name=$P
-python -m fk paste challenge/out/skip1.fkp @0,0 ghosts on $U $S
+# the hold first, the plans after: a deck laid rocket by rocket was shot away before its guns had a floor. The bare hub stands an hour
+[ "$3" = more ] || true
+loads() {
+s repair-pack=40 gun-turret=12 solar-panel=5 inserter=8
+s medium-electric-pole=8 inserter=10 transport-belt=24 piercing-rounds-magazine=20
+s medium-electric-pole=8 piercing-rounds-magazine=40 assembling-machine-2=1
+for i in 1 2 3 4 5 6 7 8 9 10 11 12; do s space-platform-foundation=50; done
+for i in 1 2; do s piercing-rounds-magazine=50; done
+}
+loads
+g challenge/out/skip1_floor.lua name=$P; python -m fk paste challenge/out/skip1.fkp @0,0 ghosts on $U $S
 python -m fk wire @-1,-1 space-platform-hub @-1,-5 inserter red on $U $S
-s space-platform-foundation=50
-s gun-turret=6 inserter=10 medium-electric-pole=8 solar-panel=5 piercing-rounds-magazine=20
-s space-platform-foundation=50
-s transport-belt=24 gun-turret=6 inserter=8 medium-electric-pole=8 piercing-rounds-magazine=16
-for i in 1 2 3 4 5 6; do s space-platform-foundation=50; done
-s piercing-rounds-magazine=30 repair-pack=30 assembling-machine-2=1
-s space-platform-foundation=50
-g challenge/out/skip_floor.lua name=$P; python -m fk paste challenge/out/skip.fkp @0,0 ghosts on $U $S
-s space-platform-foundation=50
 s inserter=12 solar-panel=11 crusher=2 pipe=44 repair-pack=10
 s space-platform-foundation=40 asteroid-collector=2
 s chemical-plant=3 storage-tank=2 thruster=2 pipe-to-ground=6 carbon=200
-for i in 1 2 3; do s piercing-rounds-magazine=50; done
+g challenge/out/skip_floor.lua name=$P; python -m fk paste challenge/out/skip.fkp @0,0 ghosts on $U $S
+s piercing-rounds-magazine=50
 s carbon=800 repair-pack=20
 for i in 1 2 3 4 5 6; do s piercing-rounds-magazine=50; done
 g challenge/lua/plat.lua

@@ -1,0 +1,6 @@
+fkp 3 modo1
+e pl/m/m chemical-plant 9,60 recipe=plastic-bar items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e oil228 oil-refinery 25,80 S recipe=simple-coal-liquefaction items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e oil229 oil-refinery 34,80 S recipe=simple-coal-liquefaction items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e r1/m/m oil-refinery 27,72 recipe=simple-coal-liquefaction items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e r2/m/m oil-refinery 17,72 recipe=simple-coal-liquefaction items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'

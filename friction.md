@@ -8,3 +8,12 @@
 - In a plan, whatever follows a `( )` that holds a track of only `on ... repeat` rules never runs, and `--check` says nothing.
 - `when built m` never comes true when `m` lays the same belt again on cells an earlier `decon` of the plan cleared: they count as "ordered out still standing". Wait by time there.
 - My own board, not the toolkit: a splitter facing W at X,Y stands on Y and Y+1.
+- `carry` orders given together all pick the first empty slot of the silo's cargo and collide: give each its own `--slot`.
+- A `decon` box takes the spidertron with it when it stands inside; it then stops moving (`lua/unmark.lua`).
+- A paste over a standing landing pad wipes its requests (the layout has none), without a word.
+- A cargo landing pad stands on even cells only: at an odd cell the game shifts it by one, no finding.
+- `paste ... ghosts` says how many pieces the game refuses a player, not which ones or why.
+- No finding when a silo or requester chest stands outside every port's logistic square.
+- Belts and pipes drawn under lava are accepted by paste; the pair never joins. A finding on ground with lava in it would have saved an hour.
+- A pole pasted again by itself comes up with no wire, as its layout file asks: easy to miss, since the pole stands.
+- `sim start` on a folder whose planner had been running for long gave `attempt to index global 'storage' (a nil value)` on every platform paste; stop and `start --fresh` cured it.
