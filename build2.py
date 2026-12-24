@@ -25,8 +25,8 @@ W.belt('fe_belt', [(-10, 82), (-10, 58)], 'E'); W.belt('fe_belt2', [(-10, 87), (
 smelt_out('fe_belt', -9, 58, 3, 30)
 W.belt('fe_m1', [(-9, 29), (0, 29), (0, 33)])
 hand('fe_m1', 1, 31, 'W', 'fast-inserter', **limit('iron-plate', 300)); W.add('fe_m1', 'passive-provider-chest', 2, 31)
-W.belt('fe_main', [(0, 34), (0, 36), (30, 36)])
-for x in (18, 24):
+W.belt('fe_main', [(0, 34), (0, 36), (32, 36)])
+for x in (18,):
     hand('fe_main', x, 37, 'N', 'fast-inserter', **limit('iron-plate', 400)); W.add('fe_main', 'passive-provider-chest', x, 38)
 # coal: mine row y=54
 W.belt('co_belt', [(41, 54), (33, 54)]); W.belt('co_belt2', [(59, 54), (42, 54)])
@@ -56,7 +56,7 @@ def mine_h(g, y, xs):
 W.belt('cu_belt2', [(-57, 32), (-46, 32)]); W.belt('cu_belt', [(-45, 32), (-35, 32), (-35, 58), (-25, 58)])
 smelter('cu1', -24, 58, [0], 'copper-plate')
 smelt_out('cu_belt', -24, 58, 3, 30)
-W.belt('cu_main', [(-24, 29), (-24, 26), (30, 26)])
+W.belt('cu_main', [(-24, 29), (-24, 26), (32, 26)])
 for x in (18, 24):
     hand('cu_main', x, 25, 'S', 'fast-inserter', **limit('copper-plate', 400)); W.add('cu_main', 'passive-provider-chest', x, 24)
 P('co_cu', (1, 60), 'W', (-23, 58), 'W', avoid=[(x, 59) for x in range(-22, 2)])
@@ -76,7 +76,7 @@ W.autopole('labs2')
 S1 = (39, 14)
 def sci(g='sci1', m='assembling-machine-1'):
     frame(g, S1, iron_gear_wheel=30, copper_plate=30, inserter=20, transport_belt=20)
-    for d, n in (('N', 'logistic-science-pack'), ('E', 'automation-science-pack'), ('S', 'logistic-science-pack'), ('W', 'automation-science-pack')): site(g, *S1, d, n, 40, mach=m, out='passive-provider-chest')
+    for d, n in (('N', 'logistic-science-pack'), ('E', 'automation-science-pack'), ('S', 'logistic-science-pack'), ('W', 'automation-science-pack')): site(g, *S1, d, n, 40, mach=m)
     W.autopole(g)
 sci()
 # ==== p03: growth
@@ -102,15 +102,16 @@ def circ_unit(g, x, mach='assembling-machine-1'):
     hand(g, x, 27, 'N', 'fast-inserter'); W.add(g, mach, x, 29, recipe='copper-cable')
     hand(g, x - 1, 31, 'N', 'fast-inserter'); hand(g, x + 1, 31, 'N', 'fast-inserter')
     W.add(g, mach, x, 33, recipe='electronic-circuit'); hand(g, x, 35, 'S')
-    hand(g, x + 2, 33, 'W', **limit('electronic-circuit', 1000)); W.add(g, 'passive-provider-chest', x + 3, 33)
-for i, x in enumerate((14, 19, 24, 29)):
-    for c in [c for c, v in W.reserve.items() if v == 'circuits' and x - 1 <= c[0] <= x + 3 and 27 <= c[1] <= 35]: W.reserve.pop(c)
+    if x % 12 == 2: hand(g, x + 2, 33, 'W', **limit('electronic-circuit', 1000)); W.add(g, 'passive-provider-chest', x + 3, 33)
+    else: hand(g, x - 2, 33, 'E', **limit('electronic-circuit', 1000))
+for i, x in enumerate((14, 20, 26, 32)):
+    for c in [c for c, v in W.reserve.items() if v == 'circuits' and x - 2 <= c[0] <= x + 3 and 27 <= c[1] <= 35]: W.reserve.pop(c)
     circ_unit(f'circ{i+1}', x); W.autopole(f'circ{i+1}')
 # gears and pipes straight off the iron main
 def offbelt(g, x, recipe, n, mach='assembling-machine-1', chest='passive-provider-chest'):
     hand(g, x, 37, 'N', 'fast-inserter' if recipe == 'iron-gear-wheel' else 'inserter'); W.add(g, mach, x, 39, recipe=recipe)
     hand(g, x, 41, 'N', **limit(recipe, n)); W.add(g, chest, x, 42)
-offbelt('gearbelt', 14, 'iron-gear-wheel', 300); offbelt('pipebelt', 28, 'pipe', 200)
+offbelt('gearbelt', 14, 'iron-gear-wheel', 300, chest='storage-chest'); offbelt('pipebelt', 28, 'pipe', 200, chest='storage-chest')
 W.autopole('gearbelt'); W.autopole('pipebelt')
 # ---- the job shop: one chest, four sides, each side gets one product after another
 def job(g, R, d, recipe, n, mach='assembling-machine-1', product=None):

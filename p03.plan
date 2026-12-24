@@ -1,7 +1,9 @@
 # growth: 24 furnaces a metal, circuits, steel, eleven labs, red and green science
 from s02
-on keep repeat 30s when alert no-research do research logistic-science-pack logistics steel-processing automation-2 fluid-handling engine advanced-material-processing oil-gathering
+on keep repeat 30s when alert no-research do research logistic-science-pack steel-processing automation-2 logistics fluid-handling electric-energy-distribution-1 engine oil-gathering advanced-material-processing
 paste out/mall_a2.fkp @0,0 ghosts
+paste out/m_furnace.fkp @0,0 ghosts
+paste out/m_lab.fkp @0,0 ghosts
 decon 15,-18,20,-6
 decon 21,-18,29,-7
 ( [ request @27,2 requester-chest iron-plate=60 copper-plate=60 copper-cable=60 stone=40
@@ -14,6 +16,7 @@ decon 21,-18,29,-7
     when research logistic-science-pack
     paste out/m_green.fkp @0,0 ghosts
     paste out/sci1.fkp @0,0 ghosts
+    request @45,-10 requester-chest automation-science-pack=30 logistic-science-pack=30
     paste out/labs2.fkp @0,0 ghosts
     paste out/cu_belt2.fkp @0,0 ghosts
     paste out/cu2.fkp @0,0 ghosts
@@ -35,4 +38,4 @@ decon 21,-18,29,-7
     stop
   ]
 )
-end +60m
+end +35m

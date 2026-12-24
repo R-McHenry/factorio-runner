@@ -1,17 +1,17 @@
 fkp 3 steel
+w 0 copper kit/10 kit/12
 w 0 copper kit/10 kit/11
 w 0 copper kit/10 plant/87
-w 0 copper kit/10 kit/12
 w 0 copper kit/11 kit/13
 w 0 copper kit/11 kit/12
 w 0 copper kit/12 kit/14
-w 0 copper kit/12 kit/13
 w 0 copper kit/12 kit/15
-w 0 copper kit/13 ports/157
+w 0 copper kit/12 kit/13
 w 0 copper kit/13 kit/14
+w 0 copper kit/13 ports/157
 w 0 copper kit/14 ports/157
-w 0 copper kit/14 kit/16
 w 0 copper kit/14 kit/15
+w 0 copper kit/14 kit/16
 w 0 copper kit/15 kit/16
 w 0 copper kit/15 mall_a/117
 w 0 copper plant/87 plant/88
@@ -20,112 +20,118 @@ w 0 copper plant/89 plant/90
 w 0 copper plant/90 plant/91
 w 0 copper mall_a/117 mall_a/118
 w 0 copper mall_a/117 mall_a/120
-w 0 copper mall_a/118 shop/982
+w 0 copper mall_a/118 shop/984
 w 0 copper mall_a/118 mall_a/120
 w 0 copper mall_a/118 mall_a/119
-w 0 copper mall_a/119 sci1/760
+w 0 copper mall_a/119 sci1/762
 w 0 copper mall_a/119 ports/155
-w 0 copper mall_a/120 shop/982
+w 0 copper mall_a/120 shop/984
 w 0 copper kiln/137 lab1/152
-w 0 copper kiln/137 kiln/138
 w 0 copper kiln/137 mall_a/120
+w 0 copper kiln/137 kiln/138
 w 0 copper lab1/152 lab1/153
 w 0 copper lab1/152 lab1/154
-w 0 copper lab1/153 mall_b/460
 w 0 copper lab1/153 lab1/154
+w 0 copper lab1/153 mall_b/460
 w 0 copper lab1/154 mall_b/460
-w 0 copper lab1/154 labs2/743
+w 0 copper lab1/154 labs2/745
 w 0 copper lab1/154 m_belt/464
-w 0 copper ports/155 sci1/761
-w 0 copper ports/155 sci1/760
+w 0 copper ports/155 sci1/763
 w 0 copper ports/155 ports/156
-w 0 copper ports/156 sci1/761
+w 0 copper ports/155 sci1/762
+w 0 copper ports/156 sci1/763
 w 0 copper ports/157 ports/158
 w 0 copper ports/158 ports/159
 w 0 copper fe1/170 fe1/171
-w 0 copper fe1/170 fe2/797
 w 0 copper fe1/170 fe_mine1/445
-w 0 copper co1/423 ports/159
-w 0 copper co1/423 steel/993
-w 0 copper co1/423 fe_main/449
+w 0 copper fe1/170 fe2/799
 w 0 copper co1/423 co1/424
-w 0 copper co1/424 pipebelt/974
-w 0 copper co1/424 fe_main/449
-w 0 copper co1/424 steel/994
+w 0 copper co1/423 fe_main/449
+w 0 copper co1/423 steel/995
+w 0 copper co1/423 ports/159
 w 0 copper co1/424 co1/425
+w 0 copper co1/424 pipebelt/976
+w 0 copper co1/424 steel/996
 w 0 copper co1/425 co1/426
 w 0 copper co1/426 co2/429
-w 0 copper co1/427 ports/159
 w 0 copper co1/427 co1/428
-w 0 copper co1/428 fe1/171
+w 0 copper co1/427 ports/159
 w 0 copper co1/428 fe1/170
-w 0 copper co1/428 fe2/798
-w 0 copper fe_m1/444 ports/159
+w 0 copper co1/428 fe2/800
+w 0 copper co1/428 fe1/171
 w 0 copper fe_m1/444 ports/158
+w 0 copper fe_m1/444 ports/159
 w 0 copper fe_mine1/445 fe_mine1/446
 w 0 copper fe_mine1/445 fe_mine1/447
-w 0 copper fe_mine1/446 fe_mine1/448
 w 0 copper fe_mine1/446 fe_mine1/447
-w 0 copper fe_mine1/447 fe_mine2/773
+w 0 copper fe_mine1/446 fe_mine1/448
+w 0 copper fe_mine1/447 fe_mine2/775
 w 0 copper fe_mine1/447 fe_mine1/448
-w 0 copper fe_mine1/448 fe_mine2/772
-w 0 copper fe_main/449 pipebelt/974
-w 0 copper fe_main/449 steel/993
+w 0 copper fe_mine1/448 fe_mine2/774
+w 0 copper fe_main/449 ports/159
+w 0 copper fe_main/449 pipebelt/976
+w 0 copper fe_main/449 steel/995
 w 0 copper mall_b/459 ports/156
 w 0 copper mall_b/459 ports/155
-w 0 copper mall_b/460 stone/726
+w 0 copper mall_b/460 stone/728
 w 0 copper m_belt/464 mall_b/460
-w 0 copper m_belt/464 stone/726
-w 0 copper cu1/534 cu1/716
+w 0 copper m_belt/464 stone/728
+w 0 copper cu1/534 cu2/869
 w 0 copper cu1/534 cu1/535
-w 0 copper cu1/534 cu_mine1/717
-w 0 copper cu1/534 cu2/867
-w 0 copper cu1/535 cu1/716
-w 0 copper cu1/535 cu2/868
-w 0 copper cu1/716 fe1/170
-w 0 copper cu_mine1/717 port4/763
-w 0 copper cu_mine1/717 cu_mine1/718
-w 0 copper cu_mine1/718 cu_mine1/720
-w 0 copper cu_mine1/718 port4/763
-w 0 copper cu_mine1/718 cu_mine1/719
+w 0 copper cu1/534 cu1/718
+w 0 copper cu1/534 cu_mine1/719
+w 0 copper cu1/535 cu2/870
+w 0 copper cu1/535 cu1/718
+w 0 copper cu1/718 fe1/170
+w 0 copper cu_mine1/719 port4/765
 w 0 copper cu_mine1/719 cu_mine1/720
-w 0 copper cu_mine1/719 cu_mine2/784
 w 0 copper cu_mine1/720 cu_mine1/721
-w 0 copper cu_mine1/721 cu_mine2/785
-w 0 copper cu_main/722 kit/16
-w 0 copper cu_main/722 kit/15
-w 0 copper stone/726 stone/727
-w 0 copper stone/727 stone/728
-w 0 copper labs2/743 labs2/744
-w 0 copper labs2/743 stone/726
-w 0 copper labs2/744 stone/726
-w 0 copper fe_mine2/772 fe_mine2/773
-w 0 copper fe_mine2/772 fe_mine2/775
-w 0 copper fe_mine2/772 fe_mine2/774
-w 0 copper fe_mine2/773 fe_mine2/774
+w 0 copper cu_mine1/720 port4/765
+w 0 copper cu_mine1/720 cu_mine1/722
+w 0 copper cu_mine1/721 cu_mine2/786
+w 0 copper cu_mine1/721 cu_mine1/722
+w 0 copper cu_mine1/722 cu_mine1/723
+w 0 copper cu_mine1/723 cu_mine2/787
+w 0 copper cu_main/724 kit/15
+w 0 copper cu_main/724 kit/16
+w 0 copper stone/728 stone/729
+w 0 copper stone/729 stone/730
+w 0 copper labs2/745 labs2/746
+w 0 copper labs2/745 stone/728
+w 0 copper labs2/746 stone/728
+w 0 copper fe_mine2/774 fe_mine2/777
 w 0 copper fe_mine2/774 fe_mine2/775
-w 0 copper cu_mine2/784 cu_mine2/787
-w 0 copper cu_mine2/785 cu_mine2/786
-w 0 copper fe2/797 fe3/832
-w 0 copper fe2/797 fe2/798
-w 0 copper fe2/798 fe3/833
-w 0 copper fe3/832 fe3/833
-w 0 copper cu2/867 cu2/868
-w 0 copper cu2/867 cu_mine1/717
-w 0 copper cu2/868 cu3/903
-w 0 copper cu3/902 cu3/903
-w 0 copper cu3/902 cu_mine1/720
-w 0 copper cu3/902 cu_mine1/718
-w 0 copper circ1/936 circ2/946
-w 0 copper circ1/936 ports/158
-w 0 copper circ1/937 ports/157
-w 0 copper circ1/937 kit/13
-w 0 copper circ2/946 circ3/955
-w 0 copper circ2/946 cu_main/722
-w 0 copper circ3/955 circ4/964
-w 0 copper gearbelt/973 ports/159
-w 0 copper gearbelt/973 ports/158
-w 0 copper steel/993 steel/994
+w 0 copper fe_mine2/774 fe_mine2/776
+w 0 copper fe_mine2/775 fe_mine2/776
+w 0 copper fe_mine2/776 fe_mine2/777
+w 0 copper cu_mine2/786 cu_mine2/789
+w 0 copper cu_mine2/787 cu_mine2/788
+w 0 copper fe2/799 fe3/834
+w 0 copper fe2/799 fe2/800
+w 0 copper fe2/800 fe3/835
+w 0 copper fe3/834 fe3/835
+w 0 copper cu2/869 cu2/870
+w 0 copper cu2/869 cu_mine1/719
+w 0 copper cu2/870 cu3/905
+w 0 copper cu3/904 cu3/905
+w 0 copper cu3/904 cu_mine1/720
+w 0 copper cu3/904 cu_mine1/722
+w 0 copper circ1/938 circ3/956
+w 0 copper circ1/938 ports/158
+w 0 copper circ1/938 circ2/947
+w 0 copper circ1/938 fe_main/449
+w 0 copper circ1/939 kit/13
+w 0 copper circ1/939 ports/157
+w 0 copper circ2/947 circ3/956
+w 0 copper circ2/947 cu_main/724
+w 0 copper circ3/956 circ4/965
+w 0 copper circ3/956 circ3/957
+w 0 copper circ3/957 circ4/965
+w 0 copper circ3/957 circ4/966
+w 0 copper circ4/965 circ4/966
+w 0 copper gearbelt/975 ports/158
+w 0 copper gearbelt/975 ports/159
+w 0 copper steel/995 steel/996
 e kit/10 medium-electric-pole 8,11
 e kit/11 medium-electric-pole 10,14
 e kit/12 medium-electric-pole 14,14
@@ -166,116 +172,118 @@ e fe_mine1/445 medium-electric-pole -11,61
 e fe_mine1/446 medium-electric-pole -11,63
 e fe_mine1/447 medium-electric-pole -14,69
 e fe_mine1/448 medium-electric-pole -6,69
-e fe_main/449 medium-electric-pole 21,40
+e fe_main/449 medium-electric-pole 18,40
 e mall_b/459 medium-electric-pole 42,4
 e mall_b/460 medium-electric-pole 41,-6
 e m_belt/464 medium-electric-pole 41,-5
 e cu1/534 medium-electric-pole -26,53
 e cu1/535 medium-electric-pole -21,53
-e cu1/716 medium-electric-pole -18,53
-e cu_mine1/717 medium-electric-pole -31,46
-e cu_mine1/718 medium-electric-pole -34,38
-e cu_mine1/719 medium-electric-pole -40,38
-e cu_mine1/720 medium-electric-pole -34,34
-e cu_mine1/721 medium-electric-pole -40,28
-e cu_main/722 medium-electric-pole 21,22
-e stone/726 medium-electric-pole 49,-6
-e stone/727 medium-electric-pole 58,-6
-e stone/728 medium-electric-pole 62,-6
-e labs2/743 medium-electric-pole 48,-12
-e labs2/744 medium-electric-pole 48,-13
-e sci1/760 medium-electric-pole 37,16
-e sci1/761 medium-electric-pole 42,11
-e port4/763 medium-electric-pole -36,46
-e fe_mine2/772 medium-electric-pole -6,78
-e fe_mine2/773 medium-electric-pole -14,78
-e fe_mine2/774 medium-electric-pole -14,81
-e fe_mine2/775 medium-electric-pole -6,81
-e cu_mine2/784 medium-electric-pole -49,38
-e cu_mine2/785 medium-electric-pole -49,28
-e cu_mine2/786 medium-electric-pole -52,28
-e cu_mine2/787 medium-electric-pole -52,38
-e fe2/797 medium-electric-pole -11,44
-e fe2/798 medium-electric-pole -6,44
-e fe3/832 medium-electric-pole -11,35
-e fe3/833 medium-electric-pole -6,35
-e cu2/867 medium-electric-pole -26,44
-e cu2/868 medium-electric-pole -21,44
-e cu3/902 medium-electric-pole -26,35
-e cu3/903 medium-electric-pole -21,35
-e circ1/936 medium-electric-pole 16,32
-e circ1/937 medium-electric-pole 11,25
-e circ2/946 medium-electric-pole 21,30
-e circ3/955 medium-electric-pole 26,32
-e circ4/964 medium-electric-pole 31,30
-e gearbelt/973 medium-electric-pole 11,39
-e pipebelt/974 medium-electric-pole 25,40
-e shop/982 medium-electric-pole 31,-1
-e steel/983 transport-belt 19,53
-e steel/984 transport-belt 19,52
-e steel/985 transport-belt 19,51
-e steel/986 transport-belt 19,50
-e steel/987 transport-belt 19,49
-e steel/988 transport-belt 19,48
-e steel/989 transport-belt 19,47
-e steel/990 transport-belt 19,46
-e steel/991 transport-belt 19,45
-e steel/993 medium-electric-pole 17,48
-e steel/994 medium-electric-pole 22,48
-e steel/995 inserter 18,51 E
-e steel/996 stone-furnace 17,52
-e steel/997 inserter 15,51 E
-e steel/998 inserter 20,51 W
-e steel/999 stone-furnace 22,52
-e steel/1000 inserter 23,51 W
-e steel/1001 inserter 18,49 E
-e steel/1002 stone-furnace 17,50
-e steel/1003 inserter 15,49 E
-e steel/1004 inserter 20,49 W
-e steel/1005 stone-furnace 22,50
-e steel/1006 inserter 23,49 W
-e steel/1007 inserter 18,47 E
-e steel/1008 stone-furnace 17,47
-e steel/1009 inserter 15,47 E
-e steel/1010 inserter 20,47 W
-e steel/1011 stone-furnace 22,47
-e steel/1012 inserter 23,47 W
-e steel/1013 inserter 18,45 E
-e steel/1014 stone-furnace 17,45
-e steel/1015 inserter 15,45 E
-e steel/1016 inserter 20,45 W
-e steel/1017 stone-furnace 22,45
-e steel/1018 inserter 23,45 W
-e steel/1019 transport-belt 14,52
-e steel/1020 transport-belt 14,51
-e steel/1021 transport-belt 14,50
-e steel/1022 transport-belt 14,49
-e steel/1023 transport-belt 14,48
-e steel/1024 transport-belt 14,47
-e steel/1025 transport-belt 14,46
-e steel/1026 transport-belt 14,45
-e steel/1027 transport-belt 14,44
-e steel/1028 transport-belt 14,43 E
-e steel/1029 transport-belt 15,43 E
-e steel/1030 transport-belt 16,43 E
-e steel/1031 transport-belt 17,43 E
-e steel/1032 transport-belt 18,43 E
-e steel/1033 transport-belt 24,52
-e steel/1034 transport-belt 24,51
-e steel/1035 transport-belt 24,50
-e steel/1036 transport-belt 24,49
-e steel/1037 transport-belt 24,48
-e steel/1038 transport-belt 24,47
-e steel/1039 transport-belt 24,46
-e steel/1040 transport-belt 24,45
-e steel/1041 transport-belt 24,44
-e steel/1042 transport-belt 24,43 W
-e steel/1043 transport-belt 23,43 W
-e steel/1044 transport-belt 22,43 W
-e steel/1045 transport-belt 21,43 W
-e steel/1046 transport-belt 20,43 W
-e steel/1047 transport-belt 19,43
-e steel/1048 transport-belt 19,42
-e steel/1049 transport-belt 19,41
-e steel/1050 fast-inserter 20,42 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel/1051 passive-provider-chest 21,42
+e cu1/718 medium-electric-pole -18,53
+e cu_mine1/719 medium-electric-pole -31,46
+e cu_mine1/720 medium-electric-pole -34,38
+e cu_mine1/721 medium-electric-pole -40,38
+e cu_mine1/722 medium-electric-pole -34,34
+e cu_mine1/723 medium-electric-pole -40,28
+e cu_main/724 medium-electric-pole 21,22
+e stone/728 medium-electric-pole 49,-6
+e stone/729 medium-electric-pole 58,-6
+e stone/730 medium-electric-pole 62,-6
+e labs2/745 medium-electric-pole 48,-12
+e labs2/746 medium-electric-pole 48,-13
+e sci1/762 medium-electric-pole 37,16
+e sci1/763 medium-electric-pole 42,11
+e port4/765 medium-electric-pole -36,46
+e fe_mine2/774 medium-electric-pole -6,78
+e fe_mine2/775 medium-electric-pole -14,78
+e fe_mine2/776 medium-electric-pole -14,81
+e fe_mine2/777 medium-electric-pole -6,81
+e cu_mine2/786 medium-electric-pole -49,38
+e cu_mine2/787 medium-electric-pole -49,28
+e cu_mine2/788 medium-electric-pole -52,28
+e cu_mine2/789 medium-electric-pole -52,38
+e fe2/799 medium-electric-pole -11,44
+e fe2/800 medium-electric-pole -6,44
+e fe3/834 medium-electric-pole -11,35
+e fe3/835 medium-electric-pole -6,35
+e cu2/869 medium-electric-pole -26,44
+e cu2/870 medium-electric-pole -21,44
+e cu3/904 medium-electric-pole -26,35
+e cu3/905 medium-electric-pole -21,35
+e circ1/938 medium-electric-pole 17,34
+e circ1/939 medium-electric-pole 11,25
+e circ2/947 medium-electric-pole 18,30
+e circ3/956 medium-electric-pole 24,30
+e circ3/957 medium-electric-pole 28,32
+e circ4/965 medium-electric-pole 30,32
+e circ4/966 medium-electric-pole 30,30
+e gearbelt/975 medium-electric-pole 11,39
+e pipebelt/976 medium-electric-pole 26,40
+e shop/984 medium-electric-pole 31,-1
+e steel/985 transport-belt 19,53
+e steel/986 transport-belt 19,52
+e steel/987 transport-belt 19,51
+e steel/988 transport-belt 19,50
+e steel/989 transport-belt 19,49
+e steel/990 transport-belt 19,48
+e steel/991 transport-belt 19,47
+e steel/992 transport-belt 19,46
+e steel/993 transport-belt 19,45
+e steel/995 medium-electric-pole 17,48
+e steel/996 medium-electric-pole 22,48
+e steel/997 inserter 18,51 E
+e steel/998 stone-furnace 17,52
+e steel/999 inserter 15,51 E
+e steel/1000 inserter 20,51 W
+e steel/1001 stone-furnace 22,52
+e steel/1002 inserter 23,51 W
+e steel/1003 inserter 18,49 E
+e steel/1004 stone-furnace 17,50
+e steel/1005 inserter 15,49 E
+e steel/1006 inserter 20,49 W
+e steel/1007 stone-furnace 22,50
+e steel/1008 inserter 23,49 W
+e steel/1009 inserter 18,47 E
+e steel/1010 stone-furnace 17,47
+e steel/1011 inserter 15,47 E
+e steel/1012 inserter 20,47 W
+e steel/1013 stone-furnace 22,47
+e steel/1014 inserter 23,47 W
+e steel/1015 inserter 18,45 E
+e steel/1016 stone-furnace 17,45
+e steel/1017 inserter 15,45 E
+e steel/1018 inserter 20,45 W
+e steel/1019 stone-furnace 22,45
+e steel/1020 inserter 23,45 W
+e steel/1021 transport-belt 14,52
+e steel/1022 transport-belt 14,51
+e steel/1023 transport-belt 14,50
+e steel/1024 transport-belt 14,49
+e steel/1025 transport-belt 14,48
+e steel/1026 transport-belt 14,47
+e steel/1027 transport-belt 14,46
+e steel/1028 transport-belt 14,45
+e steel/1029 transport-belt 14,44
+e steel/1030 transport-belt 14,43 E
+e steel/1031 transport-belt 15,43 E
+e steel/1032 transport-belt 16,43 E
+e steel/1033 transport-belt 17,43 E
+e steel/1034 transport-belt 18,43 E
+e steel/1035 transport-belt 24,52
+e steel/1036 transport-belt 24,51
+e steel/1037 transport-belt 24,50
+e steel/1038 transport-belt 24,49
+e steel/1039 transport-belt 24,48
+e steel/1040 transport-belt 24,47
+e steel/1041 transport-belt 24,46
+e steel/1042 transport-belt 24,45
+e steel/1043 transport-belt 24,44
+e steel/1044 transport-belt 24,43 W
+e steel/1045 transport-belt 23,43 W
+e steel/1046 transport-belt 22,43 W
+e steel/1047 transport-belt 21,43 W
+e steel/1048 transport-belt 20,43 W
+e steel/1049 transport-belt 19,43
+e steel/1050 transport-belt 19,42
+e steel/1051 transport-belt 19,41
+e steel/1052 fast-inserter 20,42 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel/1053 passive-provider-chest 21,42

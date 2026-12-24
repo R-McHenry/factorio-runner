@@ -1,17 +1,17 @@
 fkp 3 sci1
+w 0 copper kit/10 kit/12
 w 0 copper kit/10 kit/11
 w 0 copper kit/10 plant/87
-w 0 copper kit/10 kit/12
 w 0 copper kit/11 kit/13
 w 0 copper kit/11 kit/12
 w 0 copper kit/12 kit/14
-w 0 copper kit/12 kit/13
 w 0 copper kit/12 kit/15
-w 0 copper kit/13 ports/157
+w 0 copper kit/12 kit/13
 w 0 copper kit/13 kit/14
+w 0 copper kit/13 ports/157
 w 0 copper kit/14 ports/157
-w 0 copper kit/14 kit/16
 w 0 copper kit/14 kit/15
+w 0 copper kit/14 kit/16
 w 0 copper kit/15 kit/16
 w 0 copper kit/15 mall_a/117
 w 0 copper plant/87 plant/88
@@ -22,66 +22,66 @@ w 0 copper mall_a/117 mall_a/118
 w 0 copper mall_a/117 mall_a/120
 w 0 copper mall_a/118 mall_a/120
 w 0 copper mall_a/118 mall_a/119
-w 0 copper mall_a/119 sci1/760
+w 0 copper mall_a/119 sci1/762
 w 0 copper mall_a/119 ports/155
 w 0 copper kiln/137 lab1/152
-w 0 copper kiln/137 kiln/138
 w 0 copper kiln/137 mall_a/120
+w 0 copper kiln/137 kiln/138
 w 0 copper lab1/152 lab1/153
 w 0 copper lab1/152 lab1/154
-w 0 copper lab1/153 mall_b/460
 w 0 copper lab1/153 lab1/154
+w 0 copper lab1/153 mall_b/460
 w 0 copper lab1/154 mall_b/460
-w 0 copper lab1/154 labs2/743
+w 0 copper lab1/154 labs2/745
 w 0 copper lab1/154 m_belt/464
-w 0 copper ports/155 sci1/761
-w 0 copper ports/155 sci1/760
+w 0 copper ports/155 sci1/763
 w 0 copper ports/155 ports/156
-w 0 copper ports/156 sci1/761
+w 0 copper ports/155 sci1/762
+w 0 copper ports/156 sci1/763
 w 0 copper ports/157 ports/158
 w 0 copper ports/158 ports/159
-w 0 copper fe1/170 fe1/171
 w 0 copper fe1/170 fe_mine1/445
-w 0 copper co1/423 ports/159
-w 0 copper co1/423 fe_main/449
+w 0 copper fe1/170 fe1/171
 w 0 copper co1/423 co1/424
+w 0 copper co1/423 fe_main/449
+w 0 copper co1/423 ports/159
 w 0 copper co1/424 co1/425
-w 0 copper co1/424 fe_main/449
 w 0 copper co1/425 co1/426
 w 0 copper co1/426 co2/429
-w 0 copper co1/427 ports/159
 w 0 copper co1/427 co1/428
-w 0 copper co1/428 fe1/171
+w 0 copper co1/427 ports/159
 w 0 copper co1/428 fe1/170
-w 0 copper fe_m1/444 ports/159
+w 0 copper co1/428 fe1/171
 w 0 copper fe_m1/444 ports/158
+w 0 copper fe_m1/444 ports/159
 w 0 copper fe_mine1/445 fe_mine1/446
 w 0 copper fe_mine1/445 fe_mine1/447
-w 0 copper fe_mine1/446 fe_mine1/448
 w 0 copper fe_mine1/446 fe_mine1/447
+w 0 copper fe_mine1/446 fe_mine1/448
 w 0 copper fe_mine1/447 fe_mine1/448
+w 0 copper fe_main/449 ports/159
 w 0 copper mall_b/459 ports/156
 w 0 copper mall_b/459 ports/155
-w 0 copper mall_b/460 stone/726
+w 0 copper mall_b/460 stone/728
 w 0 copper m_belt/464 mall_b/460
-w 0 copper m_belt/464 stone/726
-w 0 copper cu1/534 cu1/716
+w 0 copper m_belt/464 stone/728
 w 0 copper cu1/534 cu1/535
-w 0 copper cu1/534 cu_mine1/717
-w 0 copper cu1/535 cu1/716
-w 0 copper cu1/716 fe1/170
-w 0 copper cu_mine1/717 cu_mine1/718
-w 0 copper cu_mine1/718 cu_mine1/719
-w 0 copper cu_mine1/718 cu_mine1/720
+w 0 copper cu1/534 cu1/718
+w 0 copper cu1/534 cu_mine1/719
+w 0 copper cu1/535 cu1/718
+w 0 copper cu1/718 fe1/170
 w 0 copper cu_mine1/719 cu_mine1/720
 w 0 copper cu_mine1/720 cu_mine1/721
-w 0 copper cu_main/722 kit/16
-w 0 copper cu_main/722 kit/15
-w 0 copper stone/726 stone/727
-w 0 copper stone/727 stone/728
-w 0 copper labs2/743 labs2/744
-w 0 copper labs2/743 stone/726
-w 0 copper labs2/744 stone/726
+w 0 copper cu_mine1/720 cu_mine1/722
+w 0 copper cu_mine1/721 cu_mine1/722
+w 0 copper cu_mine1/722 cu_mine1/723
+w 0 copper cu_main/724 kit/15
+w 0 copper cu_main/724 kit/16
+w 0 copper stone/728 stone/729
+w 0 copper stone/729 stone/730
+w 0 copper labs2/745 labs2/746
+w 0 copper labs2/745 stone/728
+w 0 copper labs2/746 stone/728
 e kit/10 medium-electric-pole 8,11
 e kit/11 medium-electric-pole 10,14
 e kit/12 medium-electric-pole 14,14
@@ -122,38 +122,38 @@ e fe_mine1/445 medium-electric-pole -11,61
 e fe_mine1/446 medium-electric-pole -11,63
 e fe_mine1/447 medium-electric-pole -14,69
 e fe_mine1/448 medium-electric-pole -6,69
-e fe_main/449 medium-electric-pole 21,40
+e fe_main/449 medium-electric-pole 18,40
 e mall_b/459 medium-electric-pole 42,4
 e mall_b/460 medium-electric-pole 41,-6
 e m_belt/464 medium-electric-pole 41,-5
 e cu1/534 medium-electric-pole -26,53
 e cu1/535 medium-electric-pole -21,53
-e cu1/716 medium-electric-pole -18,53
-e cu_mine1/717 medium-electric-pole -31,46
-e cu_mine1/718 medium-electric-pole -34,38
-e cu_mine1/719 medium-electric-pole -40,38
-e cu_mine1/720 medium-electric-pole -34,34
-e cu_mine1/721 medium-electric-pole -40,28
-e cu_main/722 medium-electric-pole 21,22
-e stone/726 medium-electric-pole 49,-6
-e stone/727 medium-electric-pole 58,-6
-e stone/728 medium-electric-pole 62,-6
-e labs2/743 medium-electric-pole 48,-12
-e labs2/744 medium-electric-pole 48,-13
-e sci1/745 requester-chest 39,14 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"inserter","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"transport-belt","quality":"normal"}],"index":1}]}'
-e sci1/746 inserter 39,13 S filters='[{"comparator":"=","index":1,"name":"transport-belt","quality":"normal"},{"comparator":"=","index":2,"name":"inserter","quality":"normal"}]' use_filters=true
-e sci1/747 assembling-machine-1 39,11 recipe=logistic-science-pack
-e sci1/748 inserter 39,9 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
-e sci1/749 inserter 40,14 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
-e sci1/750 assembling-machine-1 42,14 recipe=automation-science-pack
-e sci1/751 inserter 44,14 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
-e sci1/752 passive-provider-chest 45,14
-e sci1/753 inserter 39,15 filters='[{"comparator":"=","index":1,"name":"transport-belt","quality":"normal"},{"comparator":"=","index":2,"name":"inserter","quality":"normal"}]' use_filters=true
-e sci1/754 assembling-machine-1 39,17 recipe=logistic-science-pack
-e sci1/755 inserter 39,19 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
-e sci1/756 passive-provider-chest 39,20
-e sci1/757 inserter 38,14 E filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
-e sci1/758 assembling-machine-1 36,14 recipe=automation-science-pack
-e sci1/759 inserter 34,14 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
-e sci1/760 medium-electric-pole 37,16
-e sci1/761 medium-electric-pole 42,11
+e cu1/718 medium-electric-pole -18,53
+e cu_mine1/719 medium-electric-pole -31,46
+e cu_mine1/720 medium-electric-pole -34,38
+e cu_mine1/721 medium-electric-pole -40,38
+e cu_mine1/722 medium-electric-pole -34,34
+e cu_mine1/723 medium-electric-pole -40,28
+e cu_main/724 medium-electric-pole 21,22
+e stone/728 medium-electric-pole 49,-6
+e stone/729 medium-electric-pole 58,-6
+e stone/730 medium-electric-pole 62,-6
+e labs2/745 medium-electric-pole 48,-12
+e labs2/746 medium-electric-pole 48,-13
+e sci1/747 requester-chest 39,14 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"inserter","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"transport-belt","quality":"normal"}],"index":1}]}'
+e sci1/748 inserter 39,13 S filters='[{"comparator":"=","index":1,"name":"transport-belt","quality":"normal"},{"comparator":"=","index":2,"name":"inserter","quality":"normal"}]' use_filters=true
+e sci1/749 assembling-machine-1 39,11 recipe=logistic-science-pack
+e sci1/750 inserter 39,9 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e sci1/751 inserter 40,14 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
+e sci1/752 assembling-machine-1 42,14 recipe=automation-science-pack
+e sci1/753 inserter 44,14 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e sci1/754 storage-chest 45,14
+e sci1/755 inserter 39,15 filters='[{"comparator":"=","index":1,"name":"transport-belt","quality":"normal"},{"comparator":"=","index":2,"name":"inserter","quality":"normal"}]' use_filters=true
+e sci1/756 assembling-machine-1 39,17 recipe=logistic-science-pack
+e sci1/757 inserter 39,19 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e sci1/758 storage-chest 39,20
+e sci1/759 inserter 38,14 E filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
+e sci1/760 assembling-machine-1 36,14 recipe=automation-science-pack
+e sci1/761 inserter 34,14 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e sci1/762 medium-electric-pole 37,16
+e sci1/763 medium-electric-pole 42,11

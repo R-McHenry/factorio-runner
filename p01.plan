@@ -1,5 +1,6 @@
 # from the kit: its reactor, three assemblers, one lab, then the first electric drills on iron and coal
 from start
+game --file lua/spider_off.lua
 plant: paste out/plant.fkp @0,0 ghosts
 mall: paste out/mall_a.fkp @0,0 ghosts
 paste out/m_furnace.fkp @0,0 ghosts
