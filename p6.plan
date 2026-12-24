@@ -1,0 +1,8 @@
+from bs
+[
+  at +10s
+  game --file lua/maker.lua fill=1000
+  at +1m
+  game --file lua/maker.lua x=1
+]
+end +2m
