@@ -5,3 +5,8 @@
 - `route()` on a layout where every net is `keep` (plan_routes says so) drops nets that share a belt one a lane (`cuore|cucoal`) and reports them unrouted. Way round: `skip=` every net plan_routes keeps.
 - `paste X ghosts` + `when built` right after a `decon` of the same cell counts the old, marked entity as built; then the robot takes it. Wait 30 s between.
 - A paste over a belt that is ordered out and not yet fetched cancels the order (the belt stays, with what is on it), and `built` then never comes true: "10 ordered out still standing". Wait until they are gone.
+- A paste into ground the game has not generated yet is refused whole, and in a play nothing says so: the line reads "paste" as if done. `force` generates it. The `ghosts` line in the record should say `refused` in the table.
+- `alert ...` in a condition (`on study when alert no-research`) makes every look read the whole base: with ghosts standing a play ran at a fifth of its speed. A timed rule does the same work.
+- An underlying net grown from one end drops its paired net on the same belt without a finding until the whole is judged (coal beside plates in a furnace row).
+- The router took over five minutes for one ore strand of 230 cells and none at all for the same strand from sixteen drills; hand-drawn trunks (a module with straight belts) cut it to seconds.
+- `hop` race: an entity ordered out and pasted again before a robot has come is "built" at once, and then the robot takes it away.

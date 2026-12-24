@@ -2,7 +2,7 @@ from prog import *
 from stock import held
 if __name__ == "__main__": open("s12.plan", "w").write(f"""# day 12: a mine far in the east; its plates go into the old strands
 from silo
-{standing()}{LIM}[ # four hundred steel lay on a belt that nobody drew from, and the benches had none
+{standing()}{LIM}{limits(a=(17,-69,"processing-unit",60))}[ # four hundred steel lay on a belt that nobody drew from, and the benches had none
 {open('out/steelgrab.decon').read()}
   at +60s
   {hop('b2', 'roboport', steel_plate=45, iron_gear_wheel=45, advanced_circuit=45).strip()}
