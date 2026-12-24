@@ -14,14 +14,14 @@ def works():
     # circuits: E along row 13, down to the head at -33,20: circuits on the N lane, advanced ones on the S lane
     x = tap_e(L, "circuit", 12); L.belt((x, 13), (-33, 13), (-33, 19)); L.belt((-33, 20), (-14, 20))
     for i, u in enumerate((-31, -25, -19)):
-        L.ins(u, 19, "S", kind=FI); L.put(AM2, u, 16, recipe="processing-unit"); L.ins(u + 3, 17, "W"); L.put("passive-provider-chest", u + 4, 17); L.pipe((u + 1, 15), (u + 1, 14))
+        L.ins(u, 19, "S", kind=FI); L.put(AM2, u, 16, recipe="processing-unit"); L.ins(u + 3, 17, "W", **limit("processing-unit", 260)); L.put("passive-provider-chest", u + 4, 17); L.pipe((u + 1, 15), (u + 1, 14))
     L.pipe((-30, 14), (-15, 14)); far(L, [(-15, 15), (-15, 59)])
     # low-density structure: belt 44 copper, belt 45 plastic | steel
     x = tap_e(L, "steel", 42); L.belt((x, 43), (-41, 43)) if x < -41 else L.put("transport-belt", -41, 43, "E"); L.ug((-40, 43), (-36, 43)); L.belt((-35, 43), (-35, 44))
     x = tap_e(L, "copper2", 40); L.put("transport-belt", -41, 41, "E"); L.ug((-40, 41), (-36, 41)); L.belt((-35, 41), (-33, 41), (-33, 44), (-22, 44))
     L.put("splitter", -39, 47, "N"); L.belt((-38, 46), (-35, 46), last="N"); L.belt((-35, 45), (-22, 45))
     for i in range(3):
-        u = -32 + 4 * i; L.ins(u, 46, "N"); L.ins(u + 1, 46, "N", kind=LI); L.ins(u + 2, 46, "N", kind=LI); L.put(AM2, u, 47, recipe="low-density-structure"); L.ins(u + 1, 50, "N"); L.put("passive-provider-chest", u + 1, 51)
+        u = -32 + 4 * i; L.ins(u, 46, "N"); L.ins(u + 1, 46, "N", kind=LI); L.ins(u + 2, 46, "N", kind=LI); L.put(AM2, u, 47, recipe="low-density-structure"); L.ins(u + 1, 50, "N", **limit("low-density-structure", 160)); L.put("passive-provider-chest", u + 1, 51)
     L.ins(-13, 20, "W", use_filters=True, filters=[{"index": 1, "name": "advanced-circuit", "quality": "normal", "comparator": "="}], **limit("advanced-circuit", 400)); L.put("storage-chest", -12, 20)
     return L
 def lanes():

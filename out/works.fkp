@@ -94,19 +94,19 @@ e m/e71 transport-belt -15,20 E
 e m/e72 transport-belt -14,20 E
 e m/e73 fast-inserter -31,19 S
 e m/e74 assembling-machine-2 -30,17 recipe=processing-unit
-e m/e75 inserter -28,17 W
+e m/e75 inserter -28,17 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":260}'
 e m/e76 passive-provider-chest -27,17
 e m/e77 pipe -30,15
 e m/e78 pipe -30,14
 e m/e79 fast-inserter -25,19 S
 e m/e80 assembling-machine-2 -24,17 recipe=processing-unit
-e m/e81 inserter -22,17 W
+e m/e81 inserter -22,17 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":260}'
 e m/e82 passive-provider-chest -21,17
 e m/e83 pipe -24,15
 e m/e84 pipe -24,14
 e m/e85 fast-inserter -19,19 S
 e m/e86 assembling-machine-2 -18,17 recipe=processing-unit
-e m/e87 inserter -16,17 W
+e m/e87 inserter -16,17 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":260}'
 e m/e88 passive-provider-chest -15,17
 e m/e89 pipe -18,15
 e m/e90 pipe -18,14
@@ -197,19 +197,19 @@ e m/e174 inserter -32,46
 e m/e175 long-handed-inserter -31,46
 e m/e176 long-handed-inserter -30,46
 e m/e177 assembling-machine-2 -31,48 recipe=low-density-structure
-e m/e178 inserter -31,50
+e m/e178 inserter -31,50 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":160}'
 e m/e179 passive-provider-chest -31,51
 e m/e180 inserter -28,46
 e m/e181 long-handed-inserter -27,46
 e m/e182 long-handed-inserter -26,46
 e m/e183 assembling-machine-2 -27,48 recipe=low-density-structure
-e m/e184 inserter -27,50
+e m/e184 inserter -27,50 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":160}'
 e m/e185 passive-provider-chest -27,51
 e m/e186 inserter -24,46
 e m/e187 long-handed-inserter -23,46
 e m/e188 long-handed-inserter -22,46
 e m/e189 assembling-machine-2 -23,48 recipe=low-density-structure
-e m/e190 inserter -23,50
+e m/e190 inserter -23,50 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":160}'
 e m/e191 passive-provider-chest -23,51
 e m/e192 inserter -13,20 W connect_to_logistic_network=true filters='[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":400}' use_filters=true
 e m/e193 storage-chest -12,20

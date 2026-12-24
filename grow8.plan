@@ -6,6 +6,9 @@ on bench repeat 10s when ghosts >= 0 do game --file lua/bench.lua
 on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
 on adv when research advanced-oil-processing do game --file lua/recipe.lua oil-refinery basic-oil-processing advanced-oil-processing
 on keep repeat 20s when alert no-research do research chemical-science-pack advanced-oil-processing concrete lubricant electric-engine low-density-structure processing-unit rocket-fuel rocket-silo military-2 stone-wall logistic-robotics worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 advanced-material-processing-2 mining-productivity-1 mining-productivity-2
+[ paste out/works.fkp @0,0 ghosts
+  paste out/press.fkp @0,0 ghosts
+]
 [ recipe @17,46 assembling-machine-2 firearm-magazine
   carry iron-plate 900 in @14,45 --name iron-chest
   at +4m

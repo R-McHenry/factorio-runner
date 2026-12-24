@@ -30,3 +30,7 @@ import glob
 H = set().union(*[cells_of(os.path.basename(p)[:-4]) for p in glob.glob("out/*.fkp") if "guard" not in p and "station" not in p])
 HOME = [(-135, -16), (-128, 24), (-118, 66), (-112, -106), (-60, -112), (-6, -64), (44, -40), (66, -18), (112, 30), (62, 92), (-60, 124), (-20, 132)]
 G = block("guard_home", HOME, [(0, 0), (3, 0), (0, 3), (3, 3)], H)
+# the magazine press: iron straight off the first lane, held at 400 in stock
+from make_boot import limit
+P = Lay("press"); P.put("assembling-machine-2", -41, -14, recipe="firearm-magazine"); P.ins(-42, -13, "W", kind="fast-inserter"); P.ins(-38, -13, "W", **limit("firearm-magazine", 400)); P.put("passive-provider-chest", -37, -13)
+q = P.put("medium-electric-pole", -42, -15); print("press clash", H & set(P.at)); P.save(pole="medium-electric-pole", stand=[p for n in ("port3", "smelt_i0", "bus1", "joins", "mall_w") for p in poles_of(n) if abs(p[1] + 38) < 3 and abs(p[2] + 14) < 3], off=H)

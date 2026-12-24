@@ -1,0 +1,10 @@
+fkp 3 press
+inst m literal origin -42,-15 rot 0 box 0,0,5,3
+cover power
+w 0 copper m/e5 m/e6
+e m/e1 assembling-machine-2 -40,-13 recipe=firearm-magazine
+e m/e2 fast-inserter -42,-13 W
+e m/e3 inserter -38,-13 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":400}'
+e m/e4 passive-provider-chest -37,-13
+e m/e5 medium-electric-pole -42,-15
+e m/e6 small-electric-pole -38,-14
