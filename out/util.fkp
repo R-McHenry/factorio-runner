@@ -1,0 +1,24 @@
+fkp 3 util
+e util1 requester-chest -21,17 request_filters='{"sections":[{"filters":[{"comparator":"=","count":16,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":8,"index":2,"name":"flying-robot-frame","quality":"normal"},{"comparator":"=","count":24,"index":3,"name":"low-density-structure","quality":"normal"}],"index":1}]}'
+e util2 assembling-machine-2 -21,14 recipe=utility-science-pack
+e util3 inserter -21,16 S
+e util4 inserter -23,14 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e util5 assembling-machine-2 -18,17 recipe=utility-science-pack
+e util6 inserter -20,17 W
+e util7 inserter -18,19 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e util8 assembling-machine-2 -21,20 recipe=utility-science-pack
+e util9 inserter -21,18
+e util10 inserter -19,20 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e util11 assembling-machine-2 -24,17 recipe=utility-science-pack
+e util12 inserter -22,17 E
+e util13 inserter -24,15 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e util14 passive-provider-chest -18,20
+e util15 passive-provider-chest -24,14
+e util16 medium-electric-pole -23,15
+e util17 medium-electric-pole -19,19
+e labs13 medium-electric-pole -16,19
+e qspace17 medium-electric-pole -20,10
+w 0 copper util17 labs13
+w 0 copper util17 util16
+w 0 copper util16 qspace17
+w 0 copper util16 labs13

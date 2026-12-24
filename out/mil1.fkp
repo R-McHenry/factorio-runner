@@ -1,0 +1,23 @@
+fkp 3 mil1
+e mil11 requester-chest -5,2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":80,"index":4,"name":"coal","quality":"normal"},{"comparator":"=","count":20,"index":5,"name":"firearm-magazine","quality":"normal"}],"index":1}]}'
+e mil12 assembling-machine-2 -5,-1 recipe=firearm-magazine
+e mil13 inserter -5,1 S
+e mil14 inserter -7,-1 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e mil15 assembling-machine-2 -2,2 recipe=piercing-rounds-magazine
+e mil16 inserter -4,2 W
+e mil17 inserter -2,4 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e mil18 assembling-machine-2 -5,5 recipe=grenade
+e mil19 inserter -5,3
+e mil110 inserter -3,5 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"grenade","type":"item"}}'
+e mil111 assembling-machine-2 -8,2 recipe=grenade
+e mil112 inserter -6,2 E
+e mil113 inserter -8,0 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"grenade","type":"item"}}'
+e mil114 passive-provider-chest -2,5
+e mil115 passive-provider-chest -8,-1
+e mil116 medium-electric-pole -7,0
+e mil117 medium-electric-pole -3,4
+e s120 medium-electric-pole -10,-8
+e mall368 medium-electric-pole -12,0
+w 0 copper mil116 mall368
+w 0 copper mil117 mil116
+w 0 copper mil116 s120

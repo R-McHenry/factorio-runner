@@ -21,3 +21,16 @@ f.quad(-22, 8, {"N": ("asteroid-collector", 3), "E": ("space-platform-foundation
 # sticks: the pole bench's north machine (drills) makes iron sticks for the poles. `recipe @-14,-5 assembling-machine-2 iron-stick`
 s = Site(); f = s.layer("sticks")
 f.add("inserter", -14, -3, "S"); f.add("inserter", -16, -5, "E", **below("iron-stick", 300)); f.write()
+# requesters: the pole bench's west machine makes requester chests. `recipe @-17,-2 assembling-machine-2 requester-chest`
+s = Site(); f = s.layer("requesters")
+f.add("inserter", -17, -4, "S", **below("requester-chest", 12)); f.write()
+# labs: the asm bench's east machine (repair packs) makes labs for a while. `recipe @1,18 assembling-machine-1 lab`
+s = Site(); f = s.layer("labs")
+f.quad(-2, 18, {"N": ("pipe", 200), "E": ("lab", 14), "S": ("assembling-machine-2", 20), "W": ("roboport", 3)},
+       {"iron-plate": 100, "steel-plate": 90, "iron-gear-wheel": 90, "electronic-circuit": 50, "advanced-circuit": 90, "pipe": 30, "assembling-machine-1": 6, "transport-belt": 20}, asm="assembling-machine-1", chest=("passive-provider-chest", "storage-chest"))
+f.write()
+# carriers: the robots' bench makes logistic robots, straight into the port behind it. `recipe @-25,8 assembling-machine-2 logistic-robot`
+s = Site(); f = s.layer("carriers")
+f.quad(-22, 8, {"N": ("asteroid-collector", 3), "E": ("space-platform-foundation", 600), "S": ("crusher", 2), "W": ("logistic-robot", 60)},
+       {"steel-plate": 100, "processing-unit": 20, "electric-engine-unit": 20, "copper-cable": 100, "low-density-structure": 40, "electronic-circuit": 40, "flying-robot-frame": 20, "iron-plate": 60, "advanced-circuit": 40}, asm="assembling-machine-2")
+f.add("inserter", -25, 4, "S", **filters(["logistic-robot"])); f.write()

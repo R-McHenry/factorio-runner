@@ -1,0 +1,15 @@
+fkp 3 labq2
+e labq21 requester-chest -28,23 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":4,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":5,"name":"military-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":6,"name":"production-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":7,"name":"utility-science-pack","quality":"normal"},{"comparator":"=","count":12,"index":8,"name":"metallurgic-science-pack","quality":"normal"}],"index":1}]}'
+e labq22 lab -28,20
+e labq23 fast-inserter -28,22 S
+e labq24 lab -25,23
+e labq25 fast-inserter -27,23 W
+e labq26 lab -28,26
+e labq27 fast-inserter -28,24
+e labq28 lab -31,23
+e labq29 fast-inserter -29,23 E
+e labq210 medium-electric-pole -30,21
+e labq211 medium-electric-pole -26,25
+e labq111 medium-electric-pole -28,16
+w 0 copper labq210 labq111
+w 0 copper labq211 labq210

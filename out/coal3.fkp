@@ -1,0 +1,119 @@
+fkp 3 coal3
+e coal31 big-mining-drill -58,94 S
+e coal32 big-mining-drill -58,100
+e coal33 big-mining-drill -53,94 S
+e coal34 big-mining-drill -53,100
+e coal35 big-mining-drill -48,94 S
+e coal36 big-mining-drill -48,100
+e coal37 big-mining-drill -43,94 S
+e coal38 big-mining-drill -43,100
+e coal39 big-mining-drill -38,94 S
+e coal310 big-mining-drill -38,100
+e coal311 big-mining-drill -29,94 S
+e coal312 big-mining-drill -29,100
+e coal313 big-mining-drill -24,94 S
+e coal314 big-mining-drill -24,100
+e coal315 big-mining-drill -19,94 S
+e coal316 big-mining-drill -19,100
+e coal317 big-mining-drill -14,94 S
+e coal318 big-mining-drill -14,100
+e coal319 transport-belt -60,97 E
+e coal320 transport-belt -59,97 E
+e coal321 transport-belt -58,97 E
+e coal322 transport-belt -57,97 E
+e coal323 transport-belt -56,97 E
+e coal324 transport-belt -55,97 E
+e coal325 transport-belt -54,97 E
+e coal326 transport-belt -53,97 E
+e coal327 transport-belt -52,97 E
+e coal328 transport-belt -51,97 E
+e coal329 transport-belt -50,97 E
+e coal330 transport-belt -49,97 E
+e coal331 transport-belt -48,97 E
+e coal332 transport-belt -47,97 E
+e coal333 transport-belt -46,97 E
+e coal334 transport-belt -45,97 E
+e coal335 transport-belt -44,97 E
+e coal336 transport-belt -43,97 E
+e coal337 transport-belt -42,97 E
+e coal338 transport-belt -41,97 E
+e coal339 transport-belt -40,97 E
+e coal340 transport-belt -39,97 E
+e coal341 transport-belt -38,97 E
+e coal342 transport-belt -37,97 E
+e coal343 transport-belt -36,97 E
+e coal344 transport-belt -35,97 E
+e coal345 transport-belt -34,97 E
+e coal346 transport-belt -12,97 W
+e coal347 transport-belt -13,97 W
+e coal348 transport-belt -14,97 W
+e coal349 transport-belt -15,97 W
+e coal350 transport-belt -16,97 W
+e coal351 transport-belt -17,97 W
+e coal352 transport-belt -18,97 W
+e coal353 transport-belt -19,97 W
+e coal354 transport-belt -20,97 W
+e coal355 transport-belt -21,97 W
+e coal356 transport-belt -22,97 W
+e coal357 transport-belt -23,97 W
+e coal358 transport-belt -24,97 W
+e coal359 transport-belt -25,97 W
+e coal360 transport-belt -26,97 W
+e coal361 transport-belt -27,97 W
+e coal362 transport-belt -28,97 W
+e coal363 transport-belt -29,97 W
+e coal364 transport-belt -30,97 W
+e coal365 transport-belt -31,97 W
+e coal366 transport-belt -32,97 W
+e coal367 transport-belt -33,97
+e coal368 transport-belt -33,96
+e coal369 transport-belt -33,95
+e coal370 transport-belt -33,94
+e coal371 transport-belt -33,93
+e coal372 transport-belt -33,92
+e coal373 underground-belt -33,91 ug=in
+e coal374 underground-belt -33,89 ug=out
+e coal375 transport-belt -33,88
+e coal376 transport-belt -33,87
+e coal377 transport-belt -33,86
+e coal378 transport-belt -33,85
+e coal379 medium-electric-pole -56,91
+e coal380 medium-electric-pole -48,91
+e coal381 medium-electric-pole -40,91
+e coal382 medium-electric-pole -32,91
+e coal383 medium-electric-pole -27,91
+e coal384 medium-electric-pole -19,91
+e coal385 medium-electric-pole -56,103
+e coal386 medium-electric-pole -48,103
+e coal387 medium-electric-pole -40,103
+e coal388 medium-electric-pole -32,103
+e coal389 medium-electric-pole -27,103
+e coal390 medium-electric-pole -19,103
+e coal391 medium-electric-pole -32,98
+e feed112 medium-electric-pole -32,84
+e feed114 medium-electric-pole -26,84
+e feed116 medium-electric-pole -20,84
+e coal2b18 medium-electric-pole -57,88
+e coal2b20 medium-electric-pole -51,88
+e coal2b22 medium-electric-pole -45,88
+e coal2b24 medium-electric-pole -39,88
+w 0 copper coal379 coal2b18
+w 0 copper coal381 coal2b24
+w 0 copper coal380 coal2b20
+w 0 copper coal380 coal2b22
+w 0 copper coal383 coal382
+w 0 copper coal389 coal388
+w 0 copper coal391 coal388
+w 0 copper coal379 coal2b20
+w 0 copper coal381 coal2b22
+w 0 copper coal382 feed112
+w 0 copper coal391 coal382
+w 0 copper coal383 feed114
+w 0 copper coal384 feed116
+w 0 copper coal391 coal389
+w 0 copper coal380 coal379
+w 0 copper coal384 coal383
+w 0 copper coal386 coal385
+w 0 copper coal387 coal386
+w 0 copper coal388 coal387
+w 0 copper coal390 coal389

@@ -1,0 +1,16 @@
+fkp 3 taps
+e taps1 fast-inserter -3,81 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"coal","type":"item"}}'
+e taps2 passive-provider-chest -3,82
+e taps3 inserter -57,35 filters='[{"comparator":"=","index":1,"name":"chemical-science-pack","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e taps4 passive-provider-chest -57,36
+e taps5 inserter -56,35 filters='[{"comparator":"=","index":1,"name":"automation-science-pack","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e taps6 passive-provider-chest -56,36
+e taps7 inserter -55,34 W filters='[{"comparator":"=","index":1,"name":"logistic-science-pack","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e taps8 passive-provider-chest -54,34
+e taps9 medium-electric-pole -55,35
+e ports11 medium-electric-pole -59,40
+e labrows83 medium-electric-pole -58,32
+e labrows84 medium-electric-pole -55,32
+w 0 copper taps9 labrows84
+w 0 copper taps9 labrows83
+w 0 copper taps9 ports11

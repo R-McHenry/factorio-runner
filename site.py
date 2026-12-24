@@ -464,7 +464,44 @@ r.add("pipe-to-ground", 27, 83, "N"); r.add("pipe-to-ground", 27, 85, "S"); r.li
 for x, y in ((22, 75), (22, 82), (29, 80), (33, 83)): r.pole(x, y)
 r.write()
 # -- 28: a port right behind the chest the construction robots are made into, fed by a hand: the net refills itself even when it has no robot left to carry one
-q = site.layer("robport"); q.add("roboport", -25, 2); q.add("inserter", -25, 4, "S", **filters(["construction-robot"])); q.pole(-23, 3); q.write()
+q = site.layer("robport"); q.add("roboport", -25, 2); q.add("inserter", -25, 4, "S", **filters(["construction-robot"]));   # take the hand up at a hundred or so: it never stops by itself
+q.pole(-23, 3); q.write()
 # -- 29: carbon for the station. The carbide bench has no ore: its place becomes a belt from the carbon plant onto the buried belt, whose chest stands inside a port's reach
 site.free(64, -54, 66, -52); site.free(65, -51, 65, -51); site.free(65, -55, 65, -55); site.free(63, -52, 63, -52); site.free(59, -48, 59, -47)
 u = site.layer("carbon"); u.belt([(64, -54), (65, -54), (65, -51)]); u.add("fast-inserter", 59, -48, "N", **below("carbon", 1500)); u.add("passive-provider-chest", 59, -47); u.write()
+# -- 30: every other pack from chests: benches wherever nine by nine cells are free inside a port's reach, and labs that take all kinds from a chest
+PORTS = [(-12, -24), (-12, 17), (-12, 62), (-62, 39), (-62, -60), (38, -28), (-25, 2)]
+def slot(near=(-12, 5), r=4):
+    """the free place for a bench nearest to a point: wholly inside one port's logistic square"""
+    best = None
+    for px, py in PORTS:
+        for x in range(px - 25 + r, px + 25 - r):
+            for y in range(py - 25 + r, py + 25 - r):
+                d = math.dist((x, y), near)
+                if (best is None or d < best[0]) and all((u, v) not in site.cells and (u, v) not in ground() for u in range(x - r, x + r + 1) for v in range(y - r, y + r + 1)): best = (d, x, y)
+    return best[1:]
+def bench(name, m, ask, near=(-12, 5), **k):
+    x, y = slot(near); b = site.layer(name); b.quad(x, y, m, ask, asm="assembling-machine-2", **k); b.write(); print("   ", name, x, y); return x, y
+def labquad(name, ask, near):
+    x, y = slot(near); b = site.layer(name); b.add("requester-chest", x, y, **requests(ask))
+    for dx, dy, d in ((0, -1, "S"), (1, 0, "W"), (0, 1, "N"), (-1, 0, "E")): b.add("lab", x + 3 * dx, y + 3 * dy); b.add("fast-inserter", x + dx, y + dy, d)
+    b.pole(x - 2, y - 2); b.pole(x + 2, y + 2); b.write(); print("   ", name, x, y)
+c = site.layer("taps")     # coal, and red, green and blue packs off the ends of the lab belts, into the net
+c.add("fast-inserter", -3, 81, "N", **below("coal", 1000)); c.add("passive-provider-chest", -3, 82)
+c.add("inserter", -57, 35, "N", **filters(["chemical-science-pack"]), **below("chemical-science-pack", 200)); c.add("passive-provider-chest", -57, 36)
+c.add("inserter", -56, 35, "N", **filters(["automation-science-pack"]), **below("automation-science-pack", 200)); c.add("passive-provider-chest", -56, 36)
+c.add("inserter", -55, 34, "W", **filters(["logistic-science-pack"]), **below("logistic-science-pack", 200)); c.add("passive-provider-chest", -54, 34)
+c.pole(-55, 35); c.write()
+bench("mil1", {"N": ("firearm-magazine", 60), "E": ("piercing-rounds-magazine", 60), "S": ("grenade", 60), "W": ("grenade", 60)}, {"iron-plate": 100, "copper-plate": 40, "steel-plate": 20, "coal": 80, "firearm-magazine": 20})
+bench("mil2", {"N": ("military-science-pack", 500), "E": ("military-science-pack", 500), "S": ("military-science-pack", 500), "W": ("stone-wall", 100)}, {"piercing-rounds-magazine": 10, "grenade": 10, "stone-wall": 20, "stone-brick": 50})
+bench("prod", {"N": ("rail", 300), "E": ("electric-furnace", 10), "S": ("productivity-module", 10), "W": ("production-science-pack", 200)}, {"stone": 50, "steel-plate": 60, "iron-stick": 50, "advanced-circuit": 40, "stone-brick": 40, "electronic-circuit": 40, "rail": 60, "electric-furnace": 4, "productivity-module": 4})
+bench("util", {k: ("utility-science-pack", 200) for k in "NESW"}, {"processing-unit": 16, "flying-robot-frame": 8, "low-density-structure": 24})
+ALLPACKS = {k + "-science-pack": 12 for k in ("automation", "logistic", "chemical", "space", "military", "production", "utility", "metallurgic")}
+for i in range(1, 5): labquad(f"labq{i}", ALLPACKS, (-28, 14))
+# -- 31: coal in earnest: nine pairs of big drills (they use up half of what they dig), south of the calcite belt, into the foot of the old coal road
+c = site.layer("coal3")
+for x in (-58, -53, -48, -43, -38, -29, -24, -19, -14): c.add("big-mining-drill", x, 94, "S"); c.add("big-mining-drill", x, 100, "N")
+c.belt([(-60, 97), (-34, 97)]); c.belt([(-12, 97), (-32, 97)]); c.belt([(-33, 97), (-33, 92)]); c.add("underground-belt", -33, 91, "N", ug="in"); c.add("underground-belt", -33, 89, "N", ug="out"); c.belt([(-33, 88), (-33, 85)])
+for y in (91, 103):
+    for x in (-56, -48, -40, -32, -27, -19): c.pole(x, y)
+c.pole(-32, 98); c.write()

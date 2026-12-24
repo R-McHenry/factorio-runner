@@ -1,0 +1,26 @@
+fkp 3 mil2
+e mil21 requester-chest -5,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"grenade","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"stone-wall","quality":"normal"},{"comparator":"=","count":50,"index":4,"name":"stone-brick","quality":"normal"}],"index":1}]}'
+e mil22 assembling-machine-2 -5,-10 recipe=military-science-pack
+e mil23 inserter -5,-8 S
+e mil24 inserter -7,-10 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"military-science-pack","type":"item"}}'
+e mil25 assembling-machine-2 -2,-7 recipe=military-science-pack
+e mil26 inserter -4,-7 W
+e mil27 inserter -2,-5 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"military-science-pack","type":"item"}}'
+e mil28 assembling-machine-2 -5,-4 recipe=military-science-pack
+e mil29 inserter -5,-6
+e mil210 inserter -3,-4 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"military-science-pack","type":"item"}}'
+e mil211 assembling-machine-2 -8,-7 recipe=stone-wall
+e mil212 inserter -6,-7 E
+e mil213 inserter -8,-9 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"stone-wall","type":"item"}}'
+e mil214 passive-provider-chest -2,-4
+e mil215 passive-provider-chest -8,-10
+e mil216 medium-electric-pole -7,-9
+e mil217 medium-electric-pole -3,-5
+e kit14 medium-electric-pole -6,-14
+e s120 medium-electric-pole -10,-8
+e mil116 medium-electric-pole -7,0
+w 0 copper mil216 s120
+w 0 copper mil216 kit14
+w 0 copper mil217 mil216
+w 0 copper mil217 mil116
+w 0 copper mil217 s120
