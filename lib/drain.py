@@ -1,7 +1,7 @@
 """A workshop's provider chest that is full stops it.  Such a chest is taken up by the robots (what is in it goes to the storage chests) and set down again empty."""
 from g import *; from cluster import *; import json
 def drain(g, free=4, m=2):
-    t=json.loads(g.lua("local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name='passive-provider-chest',area={{-22,18},{16,58}}}) do local i=e.get_inventory(1) if i.count_empty_stacks()<%d and e.order_deconstruction('player') then o[#o+1]={e.position.x,e.position.y} end end rcon.print(#o>0 and helpers.table_to_json(o) or '[]')"%free))
+    t=json.loads(g.lua("local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name='passive-provider-chest'}) do local p=e.position if p.x>-22 and p.x<16 and p.y>18 and p.y<58 or p.x>158 and p.x<212 and p.y>46 and p.y<76 then local i=e.get_inventory(1) if i.count_empty_stacks()<%d and e.order_deconstruction('player') then o[#o+1]={e.position.x,e.position.y} end end end rcon.print(#o>0 and helpers.table_to_json(o) or '[]')"%free))
     if not t: return 'chests have room'
     for k in range(12):
         run(g,m/2,stop=False); L=Layout(); n=0

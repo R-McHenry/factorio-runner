@@ -14,7 +14,7 @@ def coalmine(i, j):
     b = mine(i, j, 'coal', field('coal'), ss=(69, 77), y0=33, y1=82); fuel(b, 87, field('coal'), 'N', 14, 48); return b
 def copper0(i, j):
     b = mine(i, j, 'copper-ore', field('copper-ore'), ns=(36, 44), y0=11, y1=34); store(b, 'W', ['iron-plate', 'copper-plate'], 25)
-    store(b, 'S', ['steel-plate']); store(b, 'E', ['electronic-circuit']); return b
+    store(b, 'S', ['steel-plate']); store(b, 'E', ['electronic-circuit', 'advanced-circuit']); return b
 def steam0(i, j): b = steam(i, j); store(b, 'W', ['plastic-bar']); return b
 S_ = dict(furnace='stone-furnace', tier=YELLOW)
 PLAN = {      # (column, row): how the block is made

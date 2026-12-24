@@ -1,9 +1,12 @@
 """The seed's workshops worked from one list: every machine takes the next thing that is short, its requester chest asks for what it needs.
 python challenge/lib/mall.py MINUTES item=n ...      (the list is kept in challenge/mall.json)"""
 from cluster import *; from g import *; import sys, json, time
-SHOPS = {(-12, 28): [(-12, 25), (-15, 28), (-12, 31)], (-12, 50): [(-12, 47), (-12, 53)], (-2, 50): [(1, 50), (-2, 53)], (-2, 28): [(-2, 31)]}
-FIXED = {(-12, 28): {'electronic-circuit': 12, 'copper-cable': 60, 'plastic-bar': 12}, (-12, 50): {'advanced-circuit': 12, 'engine-unit': 8, 'sulfur': 6}, (-2, 50): {'iron-plate': 60}, (-2, 28): {'iron-plate': 60, 'copper-plate': 30}}   # what the machines that never change need
-RUN = {(-9, 28): ('advanced-circuit', 1500), (5, 28): ('advanced-circuit', 1500), (11, 28): ('advanced-circuit', 1500), (-2, 25): ('copper-cable', 1500), (-5, 28): ('iron-stick', 800), (1, 28): ('iron-gear-wheel', 700), (-2, 47): ('iron-gear-wheel', 700), (-5, 50): ('iron-gear-wheel', 700)}
+CITY = [(178, 54), (190, 54), (202, 54), (166, 68), (178, 68), (190, 68), (202, 68)]      # s38.py: the workshops stand in the city, by the rail-fed stores
+around = lambda x, y: [(x+3, y), (x, y-3), (x-3, y), (x, y+3)]
+SHOPS = {c: around(*c) for c in CITY}; SHOPS[(202, 68)] = SHOPS[(202, 68)][1:]
+FIXED = {(202, 68): {'steel-plate': 10, 'iron-gear-wheel': 15, 'pipe': 20}, (166, 54): {'iron-plate': 200, 'copper-plate': 60}}   # what the machines that never change need
+RUN = {(169, 54): ('iron-gear-wheel', 2500), (166, 51): ('iron-gear-wheel', 2500), (163, 54): ('copper-cable', 1500), (166, 57): ('iron-stick', 800), (205, 68): ('engine-unit', 300)}
+SHOPS[(166, 54)] = []
 F = 'challenge/mall.json'
 def recipes(g, items):
     return json.loads(g.lua("local o={} for _,n in ipairs{%s} do local r=game.forces.player.recipes[n] local t={} for _,i in pairs(r.ingredients) do t[i.name]=i.amount end o[n]={ing=t,out=r.products[1].amount,ok=r.enabled,t=r.energy} end rcon.print(helpers.table_to_json(o))" % ','.join(f"'{i}'" for i in items)))
@@ -31,13 +34,14 @@ def mall(g, want, minutes, step=3, hook=None):
                 if n != k or m not in now:
                     now[m] = n; changed.add(chest)
                     if n: recipe(g, *m, n, want[n]+R[n]['out'])
-        for chest in changed:
+        for chest in changed | ({(166, 54)} if idle == 0 else set()):
             d = dict(FIXED.get(chest, {}))
             for m in SHOPS[chest]:
                 if now.get(m):
                     r = R[now[m]]; f = max(2, min(12, int(8/r['t']))) if max(r['ing'].values()) < 15 else 2
                     for i, a in r['ing'].items(): d[i] = d.get(i, 0) + a*f
             request(g, chest, d)
+        idle = 1
         if g.tick() >= end: break
         if hook: hook()
         run(g, step)
