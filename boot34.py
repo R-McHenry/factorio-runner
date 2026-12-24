@@ -2,11 +2,12 @@ import re; s=open('boot28.py').read(); exec(compile(s[:s.index("calm();")],'boot
 s=open('boot27.py').read(); exec(s[s.index("def miss("):s.index("def quietly")])
 from launch import *
 import bench as _b; sbill=bill; bill=_b.bill
+DROP=lambda e:False
 def patch():
     """what biters broke, both networks"""
     for q in w.gone.get('island',[]): g.lua(f"local e=s.find_entity('{q['n']}',{{{q['x']},{q['y']}}}) if e then e.order_deconstruction(f) end")
     if int(g.power().split()[-1])<60: g.say('POWER LOST'); raise SystemExit
-    m=[e for e in miss() if e['n']!='chemical-plant' and not (e['x']<2 and e['y']>63) and not (e['x']<-34 and 18<e['y']<46)]; k={i:c for i,c in bill(m).items() if g.stock().get(i,0)<c}
+    m=[e for e in miss() if e['n']!='chemical-plant' and not (e['x']<2 and e['y']>63) and not (e['x']<-34 and 18<e['y']<46) and not DROP(e)]; k={i:c for i,c in bill(m).items() if g.stock().get(i,0)<c}
     S=g.stock(); now=[]                                   # what storage holds goes up at once, benches before all else
     for e in sorted(m,key=lambda e:(e['n'] not in('assembling-machine-2','passive-provider-chest','inserter','roboport','medium-electric-pole','small-electric-pole'),e['n']=='gun-turret')):
         i=SIZE[e['n']][3]
