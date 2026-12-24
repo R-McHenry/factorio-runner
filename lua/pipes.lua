@@ -1,0 +1,3 @@
+-- the pipes in a box and what runs in them: x,y=fluid amount (g: goes under ground)
+local a,b,c,d=ARGS.kv.box:match("(-?%d+),(-?%d+),(-?%d+),(-?%d+)") local g={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type={"pipe","pipe-to-ground"},area={{tonumber(a),tonumber(b)},{tonumber(c)+1,tonumber(d)+1}}}) do local f for k,v in pairs(e.get_fluid_contents()) do f={name=k,amount=v} end local n=f and f.name or "none" g[n]=g[n] or {} table.insert(g[n],math.floor(e.position.x)..","..math.floor(e.position.y)..(e.type=="pipe" and "" or "g"..e.direction)..(f and "="..math.floor(f.amount) or "")) end
+local o={} for n,v in pairs(g) do o[#o+1]=n..": "..table.concat(v," ") end rcon.print(table.concat(o,"\n"))

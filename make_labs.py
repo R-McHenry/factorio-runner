@@ -21,4 +21,4 @@ t = Lay("coal_tap"); t.pole(51, 56); t.ins(35, 55, "N", **upto("coal", 800)); t.
 # the first shop's later work: piercing rounds twice, labs, better machines (new hands with new limits; the old ones hold the old goods)
 v = Lay("mall1_b", over=["mall1", "sc_red"])
 for x, y, d in ((17, 27, "E"), (16, 28, "S"), (15, 27, "W"), (16, 26, "N")): v.ins(x, y, d)
-v.ins(19, 29, "S", **upto("assembling-machine-2", 40)); v.ins(18, 30, "E", **upto("piercing-rounds-magazine", 800)); v.ins(13, 25, "N", **upto("piercing-rounds-magazine", 800)); v.ins(14, 24, "W", **upto("lab", 8)); v.save()
+v.ins(19, 29, "S", **upto("assembling-machine-2", 40)); v.ins(18, 30, "E", **upto("piercing-rounds-magazine", 800)); v.ins(13, 25, "N", **upto("pipe-to-ground", 120)); v.ins(14, 24, "W", **upto("lab", 8)); v.save()

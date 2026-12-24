@@ -1,0 +1,2 @@
+-- the pipe mouths of pieces, from the game's own prototypes.  fbox.lua of=a,b
+local o={} for n in ARGS.kv.of:gmatch("[^,]+") do local p=prototypes.entity[n] o[#o+1]=n.." "..p.tile_width.."x"..p.tile_height for _,f in pairs(p.fluidbox_prototypes) do for _,c in pairs(f.pipe_connections) do o[#o+1]="  "..f.production_type.." "..(c.connection_type or "").." "..(c.flow_direction or "").." max "..tostring(c.max_underground_distance).." "..serpent.line(c.positions) end end end rcon.print(table.concat(o,"\n"))
