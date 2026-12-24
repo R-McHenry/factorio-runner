@@ -620,3 +620,20 @@ def steam():
 LAKE=(-10,-56)
 S34=[steam]
 PRE.append(S34)
+def coalplant():
+    """thirteen boilers on coal, east of the smelters; burner hands, so that it starts again by itself after a blackout"""
+    w.begin('coalplant'); w.reserved=set(); w.strict=False; need=[]
+    w.take(60,51); w.split(60,50,E); 
+    for x,t in ((61,'input'),(65,'output'),(66,'input'),(69,'output')): w.put('fast-underground-belt',x,50,E,type=t)
+    for x in range(100,125,4):
+        w.put('boiler',x,48,N); w.ins(x+1,50,N,'burner-inserter'); need+=[w.put('steam-engine',x,y,N) for y in (43,38)]
+        w.put('pipe',x-1,49); w.fluid[(x-1,49)]='water'
+    for x in range(100,121,4):
+        w.put('boiler',x,53,S); w.ins(x+1,52,S,'burner-inserter'); need+=[w.put('steam-engine',x,y,N) for y in (55,60)]
+        w.put('pipe',x-1,53); w.fluid[(x-1,53)]='water'
+    w.pug(99,50,99,52,'water'); w.b(99,51,E,28); w.reserved|=box(96,47,98,48)|box(98,49,98,50)
+    w.route((70,50),E,(98,51),E); w.reserved=set()
+    w.pipe([(96,-4),(99,49)],'water')
+    w.poles(SP,targets=need)
+S35=[coalplant]
+PRE.append(S35)
