@@ -330,36 +330,6 @@ w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,74
 w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,76
 w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,77
 w 0 red core.frame/medium-electric-pole@-42,21 core.link/inserter@-41,22
-w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
-w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
-w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
-w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
-w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
-w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
-w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
-w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
-w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
-w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@57,62
-w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
-w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
-w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
-w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
-w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
-w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
 w 0 red blue.frame/medium-electric-pole@-60,21 blue.frame/medium-electric-pole@-64,20
 w 0 red blue.frame/medium-electric-pole@-13,88 blue.frame/medium-electric-pole@-13,83
 w 0 red blue.frame/medium-electric-pole@-20,88 blue.frame/medium-electric-pole@-20,83
@@ -511,7 +481,11 @@ w 0 red blue.frame/medium-electric-pole@-60,28 blue.blue2.h/inserter@-58,31
 w 0 red blue.frame/medium-electric-pole@-60,28 blue.blue3.h/inserter@-58,27
 w 0 red blue.frame/medium-electric-pole@-60,21 blue.blue4.h/inserter@-58,24
 w 0 red blue.frame/medium-electric-pole@-54,21 blue.chemical-science-pack5.h/inserter@-52,20
+w 0 red blue.frame/medium-electric-pole@-54,7 blue.piercing-rounds-magazine1.h/inserter@-52,10
+w 0 red blue.frame/medium-electric-pole@-54,14 blue.grenade1.h/inserter@-52,13
+w 0 red blue.frame/medium-electric-pole@-54,14 blue.military-science-pack1.h/inserter@-52,17
 w 0 red blue.frame/medium-electric-pole@-60,7 blue.firearm-magazine.h/inserter@-58,10
+w 0 red blue.frame/medium-electric-pole@-60,21 blue.stone-wall.h/inserter@-58,20
 w 0 red blue.frame/medium-electric-pole@-48,14 blue.steel-chest.h/inserter@-50,13
 w 0 red blue.frame/medium-electric-pole@-48,14 blue.ask/fast-inserter@-50,14
 w 0 red blue.frame/medium-electric-pole@-48,7 blue.ask/fast-inserter@-50,7
@@ -521,6 +495,36 @@ w 0 red blue.frame/medium-electric-pole@-6,88 blue.link/fast-inserter@-6,87
 w 0 red blue.frame/medium-electric-pole@-48,-14 blue.chem/inserter@-50,-11
 w 0 red blue.frame/medium-electric-pole@-48,-7 blue.chem/inserter@-50,-8
 w 0 red blue.frame/medium-electric-pole@-48,-7 blue.chem/inserter@-50,-4
+w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
+w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
+w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
+w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
+w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
+w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
+w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
+w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
+w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
+w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@57,62
+w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
+w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
+w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
+w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
+w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
+w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
 w 0 green core.drills/electric-mining-drill@-42,28 core.belt/transport-belt@-40,28
 w 0 green core.drills/electric-mining-drill@-42,31 core.belt/transport-belt@-40,29
 w 0 green core.drills/electric-mining-drill@-42,35 core.belt/transport-belt@-40,35
@@ -880,7 +884,11 @@ w 0 green blue.blue2.h/inserter@-58,31 blue.belt/transport-belt@-57,31
 w 0 green blue.blue3.h/inserter@-58,27 blue.belt/transport-belt@-57,27
 w 0 green blue.blue4.h/inserter@-58,24 blue.belt/transport-belt@-57,24
 w 0 green blue.chemical-science-pack5.h/inserter@-52,20 blue.belt/transport-belt@-51,20
+w 0 green blue.piercing-rounds-magazine1.h/inserter@-52,10 blue.belt/transport-belt@-51,12
+w 0 green blue.grenade1.h/inserter@-52,13 blue.belt/transport-belt@-51,13
+w 0 green blue.military-science-pack1.h/inserter@-52,17 blue.belt/transport-belt@-51,19
 w 0 green blue.firearm-magazine.h/inserter@-58,10 blue.belt/transport-belt@-57,10
+w 0 green blue.stone-wall.h/inserter@-58,20 blue.belt/transport-belt@-57,20
 w 0 green blue.steel-chest.h/inserter@-50,13 blue.belt/transport-belt@-51,13
 w 0 green blue.ask/fast-inserter@-50,14 blue.belt/transport-belt@-51,14
 w 0 green blue.ask/fast-inserter@-50,7 blue.belt/transport-belt@-51,7
@@ -2093,7 +2101,11 @@ e blue.goods/transport-belt@-63,6 transport-belt -63,6 S
 e blue.goods/transport-belt@-63,7 transport-belt -63,7 S
 e blue.goods/transport-belt@-63,8 transport-belt -63,8 S
 e blue.goods/transport-belt@-63,9 transport-belt -63,9 S
-e blue.guard/constant-combinator@-56,23 constant-combinator -56,23 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"=","type":"item","count":-70},{"index":2,"name":"assembling-machine-1","quality":"normal","comparator":"=","type":"item","count":-5},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"=","type":"item","count":-16},{"index":4,"name":"coal","quality":"normal","comparator":"=","type":"item","count":-90},{"index":5,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":-150},{"index":6,"name":"copper-ore","quality":"normal","comparator":"=","type":"item","count":-100},{"index":7,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":-130},{"index":8,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":-100},{"index":9,"name":"engine-unit","quality":"normal","comparator":"=","type":"item","count":-40},{"index":10,"name":"firearm-magazine","quality":"normal","comparator":"=","type":"item","count":-16},{"index":11,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":-70},{"index":12,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-290},{"index":13,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-220},{"index":14,"name":"pipe","quality":"normal","comparator":"=","type":"item","count":-40},{"index":15,"name":"plastic-bar","quality":"normal","comparator":"=","type":"item","count":-90},{"index":16,"name":"steel-chest","quality":"normal","comparator":"=","type":"item","count":-6},{"index":17,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":-80},{"index":18,"name":"stone","quality":"normal","comparator":"=","type":"item","count":-60},{"index":19,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":-50},{"index":20,"name":"sulfur","quality":"normal","comparator":"=","type":"item","count":-30},{"index":21,"name":"transport-belt","quality":"normal","comparator":"=","type":"item","count":-14}]}]}'
+e blue.grenade1.h/inserter@-52,11 inserter -52,11 E use_filters=true filters='[{"index":1,"name":"coal","quality":"normal","comparator":"="},{"index":2,"name":"iron-plate","quality":"normal","comparator":"="}]'
+e blue.grenade1.h/inserter@-52,12 inserter -52,12 E use_filters=true filters='[{"index":1,"name":"coal","quality":"normal","comparator":"="},{"index":2,"name":"iron-plate","quality":"normal","comparator":"="}]'
+e blue.grenade1.h/inserter@-52,13 inserter -52,13 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"grenade","type":"item"},"comparator":"<","constant":1}'
+e blue.grenade1/assembling-machine-1@-54,12 assembling-machine-1 -54,12 recipe=grenade
+e blue.guard/constant-combinator@-56,23 constant-combinator -56,23 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"=","type":"item","count":-70},{"index":2,"name":"assembling-machine-1","quality":"normal","comparator":"=","type":"item","count":-5},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"=","type":"item","count":-16},{"index":4,"name":"coal","quality":"normal","comparator":"=","type":"item","count":-90},{"index":5,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":-150},{"index":6,"name":"copper-ore","quality":"normal","comparator":"=","type":"item","count":-100},{"index":7,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":-130},{"index":8,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":-100},{"index":9,"name":"engine-unit","quality":"normal","comparator":"=","type":"item","count":-40},{"index":10,"name":"firearm-magazine","quality":"normal","comparator":"=","type":"item","count":-16},{"index":11,"name":"grenade","quality":"normal","comparator":"=","type":"item","count":-8},{"index":12,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":-70},{"index":13,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-290},{"index":14,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-220},{"index":15,"name":"military-science-pack","quality":"normal","comparator":"=","type":"item","count":-10},{"index":16,"name":"piercing-rounds-magazine","quality":"normal","comparator":"=","type":"item","count":-8},{"index":17,"name":"pipe","quality":"normal","comparator":"=","type":"item","count":-40},{"index":18,"name":"plastic-bar","quality":"normal","comparator":"=","type":"item","count":-90},{"index":19,"name":"steel-chest","quality":"normal","comparator":"=","type":"item","count":-6},{"index":20,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":-80},{"index":21,"name":"stone","quality":"normal","comparator":"=","type":"item","count":-60},{"index":22,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":-50},{"index":23,"name":"stone-wall","quality":"normal","comparator":"=","type":"item","count":-8},{"index":24,"name":"sulfur","quality":"normal","comparator":"=","type":"item","count":-30},{"index":25,"name":"transport-belt","quality":"normal","comparator":"=","type":"item","count":-14}]}]}'
 e blue.guard/decider-combinator@-56,22 decider-combinator -56,22 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","constant":0}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":true}]}'
 e blue.gun-turret.h/inserter@-58,4 inserter -58,4 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-plate","quality":"normal","comparator":"="},{"index":3,"name":"iron-gear-wheel","quality":"normal","comparator":"="}]'
 e blue.gun-turret.h/inserter@-58,5 inserter -58,5 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-plate","quality":"normal","comparator":"="},{"index":3,"name":"iron-gear-wheel","quality":"normal","comparator":"="}]'
@@ -2115,6 +2127,10 @@ e blue.link/fast-inserter@-6,85 fast-inserter -6,85 E use_filters=true filters='
 e blue.link/fast-inserter@-6,86 fast-inserter -6,86 E use_filters=true filters='[{"index":1,"name":"coal","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"coal","type":"item"},"comparator":"<","constant":2}'
 e blue.link/fast-inserter@-6,87 fast-inserter -6,87 E use_filters=true filters='[{"index":1,"name":"stone","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"stone","type":"item"},"comparator":"<","constant":1}'
 e blue.link/inserter@-50,22 inserter -50,22 W use_filters=true filters='[{"index":1,"name":"chemical-science-pack","quality":"normal","comparator":"="}]'
+e blue.military-science-pack1.h/inserter@-52,15 inserter -52,15 E use_filters=true filters='[{"index":1,"name":"piercing-rounds-magazine","quality":"normal","comparator":"="},{"index":2,"name":"grenade","quality":"normal","comparator":"="},{"index":3,"name":"stone-wall","quality":"normal","comparator":"="}]'
+e blue.military-science-pack1.h/inserter@-52,16 inserter -52,16 E use_filters=true filters='[{"index":1,"name":"piercing-rounds-magazine","quality":"normal","comparator":"="},{"index":2,"name":"grenade","quality":"normal","comparator":"="},{"index":3,"name":"stone-wall","quality":"normal","comparator":"="}]'
+e blue.military-science-pack1.h/inserter@-52,17 inserter -52,17 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"military-science-pack","type":"item"},"comparator":"<","constant":1}'
+e blue.military-science-pack1/assembling-machine-1@-54,16 assembling-machine-1 -54,16 recipe=military-science-pack
 e blue.oil-refinery.h/inserter@-58,-5 inserter -58,-5 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":4,"name":"pipe","quality":"normal","comparator":"="},{"index":5,"name":"stone-brick","quality":"normal","comparator":"="}]'
 e blue.oil-refinery.h/inserter@-58,-6 inserter -58,-6 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":4,"name":"pipe","quality":"normal","comparator":"="},{"index":5,"name":"stone-brick","quality":"normal","comparator":"="}]'
 e blue.oil-refinery.h/inserter@-62,-4 inserter -62,-4 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"oil-refinery","type":"item"},"comparator":"<","constant":2}'
@@ -2131,6 +2147,10 @@ e blue.passive-provider-chest.h/inserter@-58,15 inserter -58,15 E use_filters=tr
 e blue.passive-provider-chest.h/inserter@-58,16 inserter -58,16 E use_filters=true filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"="},{"index":3,"name":"steel-chest","quality":"normal","comparator":"="}]'
 e blue.passive-provider-chest.h/inserter@-62,17 inserter -62,17 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"passive-provider-chest","type":"item"},"comparator":"<","constant":20}'
 e blue.passive-provider-chest/assembling-machine-1@-60,16 assembling-machine-1 -60,16 recipe=passive-provider-chest
+e blue.piercing-rounds-magazine1.h/inserter@-52,10 inserter -52,10 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"piercing-rounds-magazine","type":"item"},"comparator":"<","constant":1}'
+e blue.piercing-rounds-magazine1.h/inserter@-52,8 inserter -52,8 E use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"steel-plate","quality":"normal","comparator":"="},{"index":3,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
+e blue.piercing-rounds-magazine1.h/inserter@-52,9 inserter -52,9 E use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"steel-plate","quality":"normal","comparator":"="},{"index":3,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
+e blue.piercing-rounds-magazine1/assembling-machine-1@-54,9 assembling-machine-1 -54,9 recipe=piercing-rounds-magazine
 e blue.pipe-to-ground.h/fast-inserter@-50,-2 fast-inserter -50,-2 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"pipe","quality":"normal","comparator":"="}]'
 e blue.pipe-to-ground.h/fast-inserter@-50,-3 fast-inserter -50,-3 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"pipe","quality":"normal","comparator":"="}]'
 e blue.pipe-to-ground.h/inserter@-46,-1 inserter -46,-1 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"pipe-to-ground","type":"item"},"comparator":"<","constant":90}'
@@ -2277,8 +2297,11 @@ e blue.steel-furnace.h/inserter@-62,-1 inserter -62,-1 E connect_to_logistic_net
 e blue.steel-furnace/assembling-machine-1@-60,-2 assembling-machine-1 -60,-2 recipe=steel-furnace
 e blue.stone-wall.h/inserter@-58,18 inserter -58,18 E use_filters=true filters='[{"index":1,"name":"stone-brick","quality":"normal","comparator":"="}]'
 e blue.stone-wall.h/inserter@-58,19 inserter -58,19 E use_filters=true filters='[{"index":1,"name":"stone-brick","quality":"normal","comparator":"="}]'
+e blue.stone-wall.h/inserter@-58,20 inserter -58,20 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"stone-wall","type":"item"},"comparator":"<","constant":1}'
 e blue.stone-wall.h/inserter@-62,20 inserter -62,20 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"stone-wall","type":"item"},"comparator":"<","constant":100}'
 e blue.stone-wall/assembling-machine-1@-60,19 assembling-machine-1 -60,19 recipe=stone-wall
+e blue.tap/inserter@-50,0 inserter -50,0 W use_filters=true filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"military-science-pack","type":"item"},"comparator":"<","constant":60}'
+e blue.tap/passive-provider-chest@-49,0 passive-provider-chest -49,0
 e blue.underground-belt.h/inserter@-46,10 inserter -46,10 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"underground-belt","type":"item"},"comparator":"<","constant":20}'
 e blue.underground-belt.h/inserter@-50,8 inserter -50,8 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"transport-belt","quality":"normal","comparator":"="}]'
 e blue.underground-belt.h/inserter@-50,9 inserter -50,9 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"transport-belt","quality":"normal","comparator":"="}]'
@@ -2628,7 +2651,7 @@ e core.green3/assembling-machine-1@-37,63 assembling-machine-1 -37,63 recipe=log
 e core.green4.h/inserter@-35,65 inserter -35,65 E use_filters=true filters='[{"index":1,"name":"transport-belt","quality":"normal","comparator":"="},{"index":2,"name":"inserter","quality":"normal","comparator":"="}]'
 e core.green4.h/inserter@-35,67 inserter -35,67 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"logistic-science-pack","type":"item"},"comparator":"<","constant":1}'
 e core.green4/assembling-machine-1@-37,66 assembling-machine-1 -37,66 recipe=logistic-science-pack
-e core.guard/constant-combinator@-44,62 constant-combinator -44,62 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":2,"name":"chemical-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":3,"name":"coal","quality":"normal","comparator":"=","type":"item","count":-80},{"index":4,"name":"constant-combinator","quality":"normal","comparator":"=","type":"item","count":-6},{"index":5,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":-90},{"index":6,"name":"copper-ore","quality":"normal","comparator":"=","type":"item","count":-80},{"index":7,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":-110},{"index":8,"name":"decider-combinator","quality":"normal","comparator":"=","type":"item","count":-6},{"index":9,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":-60},{"index":10,"name":"inserter","quality":"normal","comparator":"=","type":"item","count":-14},{"index":11,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":-80},{"index":12,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-180},{"index":13,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-250},{"index":14,"name":"iron-stick","quality":"normal","comparator":"=","type":"item","count":-24},{"index":15,"name":"logistic-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":16,"name":"production-science-pack","quality":"normal","comparator":"=","type":"item","count":-14},{"index":17,"name":"space-science-pack","quality":"normal","comparator":"=","type":"item","count":-14},{"index":18,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":-40},{"index":19,"name":"stone","quality":"normal","comparator":"=","type":"item","count":-25},{"index":20,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":-20},{"index":21,"name":"transport-belt","quality":"normal","comparator":"=","type":"item","count":-14},{"index":22,"name":"utility-science-pack","quality":"normal","comparator":"=","type":"item","count":-14}]}]}'
+e core.guard/constant-combinator@-44,62 constant-combinator -44,62 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":2,"name":"chemical-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":3,"name":"coal","quality":"normal","comparator":"=","type":"item","count":-80},{"index":4,"name":"constant-combinator","quality":"normal","comparator":"=","type":"item","count":-6},{"index":5,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":-90},{"index":6,"name":"copper-ore","quality":"normal","comparator":"=","type":"item","count":-80},{"index":7,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":-110},{"index":8,"name":"decider-combinator","quality":"normal","comparator":"=","type":"item","count":-6},{"index":9,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":-60},{"index":10,"name":"inserter","quality":"normal","comparator":"=","type":"item","count":-14},{"index":11,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":-80},{"index":12,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-180},{"index":13,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-250},{"index":14,"name":"iron-stick","quality":"normal","comparator":"=","type":"item","count":-24},{"index":15,"name":"logistic-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":16,"name":"military-science-pack","quality":"normal","comparator":"=","type":"item","count":-14},{"index":17,"name":"production-science-pack","quality":"normal","comparator":"=","type":"item","count":-14},{"index":18,"name":"space-science-pack","quality":"normal","comparator":"=","type":"item","count":-14},{"index":19,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":-40},{"index":20,"name":"stone","quality":"normal","comparator":"=","type":"item","count":-25},{"index":21,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":-20},{"index":22,"name":"transport-belt","quality":"normal","comparator":"=","type":"item","count":-14},{"index":23,"name":"utility-science-pack","quality":"normal","comparator":"=","type":"item","count":-14}]}]}'
 e core.guard/decider-combinator@-44,61 decider-combinator -44,61 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","constant":0}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":true}]}'
 e core.inserter.h/inserter@-29,50 inserter -29,50 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"inserter","type":"item"},"comparator":"<","constant":60}'
 e core.inserter.h/inserter@-33,48 inserter -33,48 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="}]'

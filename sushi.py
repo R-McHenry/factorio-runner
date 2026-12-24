@@ -160,7 +160,7 @@ class Lay:
             e = s.e[k]; r = SUPPLY[e["name"]]
             for a in range(-r, r + 1):
                 for b in range(-r, r + 1): cov.add((e["x"] + a, e["y"] + b))
-        need = ("inserter", "assembling", "lab", "electric-mining", "chemical", "electric-furnace", "roboport", "laser", "pump", "beacon", "refinery", "silo", "radar", "centrifuge")
+        need = ("inserter", "assembling", "lab", "electric-mining", "chemical", "electric-furnace", "roboport", "laser", "pump", "beacon", "refinery", "silo", "radar", "centrifuge", "decider", "arithmetic")
         for k, e in s.e.items():
             if any(n in e["name"] for n in need) and "burner" not in e["name"] and e["name"] != "offshore-pump" and not any(c in cov for c in cells_of(e["name"], e["x"], e["y"], e["d"])): print("  NO POLE reaches", k)
     def check(s, off=()):

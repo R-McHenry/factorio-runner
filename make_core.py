@@ -62,7 +62,7 @@ if '--opening' in sys.argv:
     R.ask(eo, 36, "stone", 50, 30); R.ask(li, -33, "transport-belt", 5, 6, tag="lend"); R.limits["transport-belt"] = 14
 # packs that come from orbit and from the white ring: robots bring them to the pole rows
 if "--opening" not in sys.argv:
-    for p, it in ((47, "space-science-pack"), (54, "production-science-pack"), (61, "utility-science-pack")): R.ask(eo, p, it, 20, 14, tag="far")
+    for p, it in ((47, "space-science-pack"), (54, "production-science-pack"), (61, "utility-science-pack"), (26, "military-science-pack")): R.ask(eo, p, it, 20, 14, tag="far")
 # the guard, once circuit networks are known. Its parts are made on the ring; two hands tap them off for the robots
 if "--opening" not in sys.argv:
     R.asm(ui, -32, "decider-combinator", limit=6, second=True); R.asm(ui, -29, "constant-combinator", limit=6, second=True)
