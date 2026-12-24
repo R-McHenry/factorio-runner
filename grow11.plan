@@ -5,8 +5,10 @@ on look repeat 12m when ghosts >= 0 do game --file lua/state.lua
 on sky repeat 12m when ghosts >= 0 do game --file lua/space.lua
 on keep repeat 1m when alert no-research do research speed-module planet-discovery-vulcanus military-3 physical-projectile-damage-4 weapon-shooting-speed-4 automation-3 worker-robots-speed-3 electric-energy-distribution-2 circuit-network mining-productivity-3 research-speed-1 research-speed-2
 [ paste out/yardjoin.fkp @0,0 ghosts
-  paste out/guard4.fkp @0,0 ghosts
+  first: paste out/guard4a.fkp @0,0 ghosts
   game --file lua/research.lua planet-discovery-fulgora physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 planet-discovery-vulcanus
+  when built first
+  paste out/guard4.fkp @0,0 ghosts
 ]
 [ # the first bench: furnaces for what the biters broke, then chests, then ports for the highways to the two metal mines
   recipe @17,46 assembling-machine-2 stone-furnace
@@ -31,10 +33,12 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   carry iron-gear-wheel 400 in @14,46 --name iron-chest
 ]
 [ # a launch every four minutes
+  at +2m
   paste out/fuel8.fkp @0,0 ghosts
   paste out/lds5.fkp @0,0 ghosts
 ]
-[ paste out/way_iron.fkp @0,0 ghosts
+[ at +4m
+  paste out/way_iron.fkp @0,0 ghosts
   when made roboport >= 18
   paste out/way_copper.fkp @0,0 ghosts
 ]

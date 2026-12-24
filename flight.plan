@@ -1,0 +1,19 @@
+# BENCH, free: the freighter to Fulgora and back with damage and firing speed 4, 10 spare turrets
+from mid3
+on sky repeat 2m when ghosts >= 0 do game --file lua/shipsee.lua name=swallow
+[ game --file lua/bench_ride.lua
+  game --file lua/bench_know.lua physical-projectile-damage 4
+  game --file lua/bench_know.lua weapon-shooting-speed 4
+  at +5s
+  game --file ../spine/out/swallow_floor.lua surface=platform-2
+  at +5s
+  game --file lua/bench_floor.lua platform-2
+  sw: paste ../spine/out/swallow.fkp @0,0 ghosts on platform-2
+  at +5s
+  game --file lua/build.lua platform-2
+  game --file ../spine/lua/meter.lua surface=platform-2
+  game --file lua/bench_hold.lua name=swallow speed-module=2 firearm-magazine=1700 ice=150 iron-plate=1500 gun-turret=10 transport-belt=50 inserter=10 fast-inserter=10 long-handed-inserter=6 space-platform-foundation=100 pipe=20 repair-pack=100
+  at +8m
+  game --file ../spine/lua/route.lua name=swallow nauvis:ice>100,quiet>300 fulgora:quiet>60
+]
+end +50m

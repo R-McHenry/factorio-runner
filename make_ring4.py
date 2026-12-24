@@ -30,7 +30,11 @@ while True:                                            # the spot farthest from 
     if d < 21: break
     stands.append((x, y)); new.append((x + X0, y + Y0))
 new = [p for p in new if p not in ((28, 69), (0, 86))]          # the fuel works and the yards' poles stand there
-L = Lay("guard4")
-for x, y in new:
-    for a, b in ((0, 0), (3, 0), (0, 3), (3, 3)): L.put("gun-turret", x + a, y + b)
-L.save(); print(len(new), new)
+first = [p for p in new if p in ((-35, -106), (-13, -106), (-52, -79))] + [(-46, -98), (-7, -97)]          # where they come in
+for name, spots in (("guard4a", first), ("guard4", [p for p in new if p not in first])):
+    L = Lay(name)
+    for x, y in spots:
+        for a, b in ((0, 0), (3, 0), (0, 3), (3, 3)):
+            if all(R[y + b + j - Y0][x + a + i - X0] == "." for i in (0, 1) for j in (0, 1)): L.put("gun-turret", x + a, y + b)
+    L.save()
+print(len(new), new)
