@@ -32,7 +32,7 @@ def kilns(w):
 
 def board(items): return {"sections": [{"index": 1, "filters": [{"index": i + 1, "type": sig(k)["type"], "name": k, "quality": "normal", "comparator": "=", "count": v} for i, (k, v) in enumerate(items.items())]}]}
 EACH = {"type": "virtual", "name": "signal-each"}
-FEED1 = {"stone-brick": 20, "stone": 20, "coal": 10, "iron-stick": 30}
+FEED1 = {"stone-brick": 20, "stone": 20, "coal": 10, "iron-stick": 30, "pipe": 20, "assembling-machine-1": 4}
 def feeder(w, st, x, y, net, items):
     """At x..x+2, y-2..y with the loop's belt at y+2. The board K says what the loop should hold; minus what it holds, that is the hand's filter; and K is what the chest asks the robots for."""
     with w.stage(st):

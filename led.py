@@ -155,6 +155,36 @@ class World:
                 try: read_layout(f)
                 except Exception as x: print("  BAD", st, str(x)[:300])
         s.audit()
+    def load(s, stage, path, gates=None, skip=()):
+        """A layout the toolkit's router made, as entities of this world. gates(entity) gives put's words for it."""
+        l = read_layout(path); out = []; way = {0: "N", 4: "E", 8: "S", 12: "W", None: "N"}
+        with s.stage(stage):
+            for k, e in sorted(l.entities.items()):
+                if e.name in skip: continue
+                a = {p: v for p, v in dict(e.attrs).items() if p in ("ug", "recipe", "filter", "input_priority", "output_priority", "request_filters", "count")}
+                if isinstance(a.get("recipe"), str): a["recipe"] = a["recipe"].split("@")[0]
+                x, y = l.xy(e); kw = (gates(k, e) if gates else None) or {}; a.update(kw)
+                out.append(s.put(e.name, x, y, way[l.dir(e)], key="L" + stage + k.replace("/", "_").replace("+", "").replace("=", ""), **a))
+        return out
+    def autopoles(s, stage, net, ents, name="medium-electric-pole", start=None, keep=()):
+        """Poles on free ground until every machine of `ents` that draws is in reach of one, each joined to one before it. `start`: poles they may hang on (else this net's)."""
+        need = [e for e in ents if e.name not in NOPOWER and e.name not in REACH or e.name in ("requester-chest",) and 0]; have = list(start or s.nets.get(net, [])); R, Sup = min(9, REACH[name]) if REACH[name] < 18 else 18, SUPPLY[name]; made = []
+        def hit(x, y, e): x0, y0, x1, y1 = e.box(); return x + .5 - Sup < x1 + 1 and x + .5 + Sup > x0 and y + .5 - Sup < y1 + 1 and y + .5 + Sup > y0
+        need = [e for e in need if not any(p.name == name and hit(p.x, p.y, e) for v in s.nets.values() for p in v)]
+        with s.stage(stage):
+            while need:
+                best = None
+                for p in have:
+                    px, py = p.mid(); n = int(R)
+                    for x in range(p.x - n, p.x + n + 1):
+                        for y in range(p.y - n, p.y + n + 1):
+                            if (x, y) in s.at or (x, y) in s.hard or (x, y) in keep or math.hypot(x + .5 - px, y + .5 - py) > min(R, REACH[p.name]): continue
+                            c = sum(hit(x, y, e) for e in need); far = 0 if c else min(math.hypot(x + .5 - e.mid()[0], y + .5 - e.mid()[1]) for e in need)
+                            k = (-c, far)
+                            if best is None or k < best[0]: best = (k, x, y)
+                if best is None: print("  NO ROOM for a pole"); break
+                _, x, y = best; p = s.pole(x, y, net, name); have.append(p); made.append(p); need = [e for e in need if not hit(x, y, e)]
+        return made
     def retune(s, name, ents):
         """The same machines with new settings: a file of their own, no wires (a paste over what stands changes the settings and leaves the wires)."""
         L = ["fkp 3 " + name]

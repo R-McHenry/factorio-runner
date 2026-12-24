@@ -1,0 +1,13 @@
+fkp 3 fasthands
+e inserter573 fast-inserter -15,25 S 
+e inserter574 fast-inserter -13,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
+e inserter576 fast-inserter -12,25 S 
+e inserter577 fast-inserter -10,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e inserter579 fast-inserter -9,25 S 
+e inserter580 fast-inserter -7,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
+e inserter582 fast-inserter -6,25 S 
+e inserter583 fast-inserter -4,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e inserter892 fast-inserter 18,39 
+e inserter893 fast-inserter 20,39 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-cable","type":"item"}}'
+e inserter895 fast-inserter 21,39 
+e inserter896 fast-inserter 23,39 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"electronic-circuit","type":"item"}}'

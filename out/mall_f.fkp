@@ -1,0 +1,22 @@
+fkp 3 mall_f
+cover power
+w 0 green medium562 assembling936
+w 1 green medium553 inserter938
+w 2 green medium544 assembling939
+w 3 green medium553 inserter941
+w 4 copper medium553 medium544
+w 5 copper medium562 medium553
+w 6 red medium553 medium544
+w 7 red medium562 medium553
+w 8 green medium553 medium544
+w 9 green medium562 medium553
+e assembling936 assembling-machine-1 16,35 recipe=chemical-plant circuit_enabled=true circuit_condition='{"comparator":"<","constant":6,"first_signal":{"name":"chemical-plant","type":"item"}}'
+e assembling939 assembling-machine-1 19,29 recipe=oil-refinery circuit_enabled=true circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"oil-refinery","type":"item"}}'
+e inserter937 inserter 16,37 S
+e inserter938 inserter 16,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":6,"first_signal":{"name":"chemical-plant","type":"item"}}'
+e inserter940 inserter 19,27
+e inserter941 inserter 19,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"oil-refinery","type":"item"}}'
+e medium544 medium-electric-pole 18,27
+e medium553 medium-electric-pole 18,32
+e medium562 medium-electric-pole 18,37
+e storage942 storage-chest 19,32

@@ -1,44 +1,44 @@
 fkp 3 copper3
 cover power
-w 0 copper medium1466 medium343
-w 1 copper medium1401 medium375
-w 2 copper medium1417 medium1401
-w 3 copper medium1433 medium1417
-w 4 copper medium1444 medium1433
-w 5 copper medium1467 medium382
-w 6 copper medium1477 medium394
-w 7 copper medium1489 medium1477
-w 8 copper medium359 medium1466
-w 9 copper medium381 medium1466
-w 10 copper medium1466 medium1467
-w 11 copper medium1467 medium1477
-w 12 red medium1466 medium343
-w 13 red medium1401 medium375
-w 14 red medium1417 medium1401
-w 15 red medium1433 medium1417
-w 16 red medium1444 medium1433
-w 17 red medium1467 medium382
-w 18 red medium1477 medium394
-w 19 red medium1489 medium1477
-w 20 red medium1401 stone1399
-w 21 red medium1401 stone1405
-w 22 red medium1417 stone1410
-w 23 red medium1417 stone1415
-w 24 red medium1417 stone1421
-w 25 red medium1433 stone1426
-w 26 red medium1433 stone1431
-w 27 red medium1433 stone1437
-w 28 red medium1444 stone1442
-w 29 red medium1466 electric1475
-w 30 red medium1467 electric1476
-w 31 red medium1467 electric1485
-w 32 red medium1467 electric1486
-w 33 red medium1477 electric1487
-w 34 red medium1477 electric1488
-w 35 red medium1477 electric1497
-w 36 red medium1477 electric1498
-w 37 red medium1489 electric1499
-w 38 red medium1489 electric1500
+w 0 copper medium1500 medium343
+w 1 copper medium1435 medium375
+w 2 copper medium1451 medium1435
+w 3 copper medium1467 medium1451
+w 4 copper medium1478 medium1467
+w 5 copper medium1501 medium382
+w 6 copper medium1511 medium394
+w 7 copper medium1523 medium1511
+w 8 copper medium359 medium1500
+w 9 copper medium381 medium1500
+w 10 copper medium1500 medium1501
+w 11 copper medium1501 medium1511
+w 12 red medium1500 medium343
+w 13 red medium1435 medium375
+w 14 red medium1451 medium1435
+w 15 red medium1467 medium1451
+w 16 red medium1478 medium1467
+w 17 red medium1501 medium382
+w 18 red medium1511 medium394
+w 19 red medium1523 medium1511
+w 20 red medium1435 stone1433
+w 21 red medium1435 stone1439
+w 22 red medium1451 stone1444
+w 23 red medium1451 stone1449
+w 24 red medium1451 stone1455
+w 25 red medium1467 stone1460
+w 26 red medium1467 stone1465
+w 27 red medium1467 stone1471
+w 28 red medium1478 stone1476
+w 29 red medium1500 electric1509
+w 30 red medium1501 electric1510
+w 31 red medium1501 electric1519
+w 32 red medium1501 electric1520
+w 33 red medium1511 electric1521
+w 34 red medium1511 electric1522
+w 35 red medium1511 electric1531
+w 36 red medium1511 electric1532
+w 37 red medium1523 electric1533
+w 38 red medium1523 electric1534
 w 39 copper medium382 medium381
 w 40 copper medium359 medium343
 w 41 copper medium375 medium359
@@ -47,121 +47,121 @@ w 43 red medium382 medium381
 w 44 red medium359 medium343
 w 45 red medium375 medium359
 w 46 red medium394 medium382
-e electric1475 electric-mining-drill -38,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric1476 electric-mining-drill -41,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric1485 electric-mining-drill -45,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric1486 electric-mining-drill -45,27 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric1487 electric-mining-drill -48,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric1488 electric-mining-drill -48,27 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric1497 electric-mining-drill -52,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric1498 electric-mining-drill -52,27 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric1499 electric-mining-drill -55,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e electric1500 electric-mining-drill -55,27 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
-e inserter1398 inserter -31,14 W
-e inserter1400 inserter -28,14 W
-e inserter1404 inserter -31,12 W
-e inserter1406 inserter -28,12 W
-e inserter1409 inserter -31,10 W
-e inserter1411 inserter -28,10 W
-e inserter1414 inserter -31,8 W
-e inserter1416 inserter -28,8 W
-e inserter1420 inserter -31,6 W
-e inserter1422 inserter -28,6 W
-e inserter1425 inserter -31,4 W
-e inserter1427 inserter -28,4 W
-e inserter1430 inserter -31,2 W
-e inserter1432 inserter -28,2 W
-e inserter1436 inserter -31,0 W
-e inserter1438 inserter -28,0 W
-e inserter1441 inserter -31,-2 W
-e inserter1443 inserter -28,-2 W
-e medium1401 medium-electric-pole -31,13
-e medium1417 medium-electric-pole -31,7
-e medium1433 medium-electric-pole -31,1
-e medium1444 medium-electric-pole -31,-3
-e medium1466 medium-electric-pole -36,30
-e medium1467 medium-electric-pole -43,30
-e medium1477 medium-electric-pole -50,30
-e medium1489 medium-electric-pole -57,30
+e electric1509 electric-mining-drill -38,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e electric1510 electric-mining-drill -41,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e electric1519 electric-mining-drill -45,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e electric1520 electric-mining-drill -45,27 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e electric1521 electric-mining-drill -48,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e electric1522 electric-mining-drill -48,27 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e electric1531 electric-mining-drill -52,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e electric1532 electric-mining-drill -52,27 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e electric1533 electric-mining-drill -55,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e electric1534 electric-mining-drill -55,27 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-ore","type":"item"}}' circuit_read_resources=false
+e inserter1432 inserter -31,14 W
+e inserter1434 inserter -28,14 W
+e inserter1438 inserter -31,12 W
+e inserter1440 inserter -28,12 W
+e inserter1443 inserter -31,10 W
+e inserter1445 inserter -28,10 W
+e inserter1448 inserter -31,8 W
+e inserter1450 inserter -28,8 W
+e inserter1454 inserter -31,6 W
+e inserter1456 inserter -28,6 W
+e inserter1459 inserter -31,4 W
+e inserter1461 inserter -28,4 W
+e inserter1464 inserter -31,2 W
+e inserter1466 inserter -28,2 W
+e inserter1470 inserter -31,0 W
+e inserter1472 inserter -28,0 W
+e inserter1475 inserter -31,-2 W
+e inserter1477 inserter -28,-2 W
+e medium1435 medium-electric-pole -31,13
+e medium1451 medium-electric-pole -31,7
+e medium1467 medium-electric-pole -31,1
+e medium1478 medium-electric-pole -31,-3
+e medium1500 medium-electric-pole -36,30
+e medium1501 medium-electric-pole -43,30
+e medium1511 medium-electric-pole -50,30
+e medium1523 medium-electric-pole -57,30
 e medium343 medium-electric-pole -31,31
 e medium359 medium-electric-pole -31,25
 e medium375 medium-electric-pole -31,19
 e medium381 medium-electric-pole -36,37
 e medium382 medium-electric-pole -43,37
 e medium394 medium-electric-pole -50,37
-e stone1399 stone-furnace -29,14 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
-e stone1405 stone-furnace -29,12 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
-e stone1410 stone-furnace -29,10 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
-e stone1415 stone-furnace -29,8 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
-e stone1421 stone-furnace -29,6 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
-e stone1426 stone-furnace -29,4 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
-e stone1431 stone-furnace -29,2 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
-e stone1437 stone-furnace -29,0 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
-e stone1442 stone-furnace -29,-2 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
-e transport1396 transport-belt -32,14 N
-e transport1397 transport-belt -32,13 N
-e transport1402 transport-belt -32,12 N
-e transport1403 transport-belt -32,11 N
-e transport1407 transport-belt -32,10 N
-e transport1408 transport-belt -32,9 N
-e transport1412 transport-belt -32,8 N
-e transport1413 transport-belt -32,7 N
-e transport1418 transport-belt -32,6 N
-e transport1419 transport-belt -32,5 N
-e transport1423 transport-belt -32,4 N
-e transport1424 transport-belt -32,3 N
-e transport1428 transport-belt -32,2 N
-e transport1429 transport-belt -32,1 N
-e transport1434 transport-belt -32,0 N
-e transport1435 transport-belt -32,-1 N
-e transport1439 transport-belt -32,-2 N
-e transport1440 transport-belt -32,-3 N
-e transport1445 transport-belt -32,16 N
-e transport1446 transport-belt -32,15 N
-e transport1447 transport-belt -27,-3 S
-e transport1448 transport-belt -27,-2 S
-e transport1449 transport-belt -27,-1 S
-e transport1450 transport-belt -27,0 S
-e transport1451 transport-belt -27,1 S
-e transport1452 transport-belt -27,2 S
-e transport1453 transport-belt -27,3 S
-e transport1454 transport-belt -27,4 S
-e transport1455 transport-belt -27,5 S
-e transport1456 transport-belt -27,6 S
-e transport1457 transport-belt -27,7 S
-e transport1458 transport-belt -27,8 S
-e transport1459 transport-belt -27,9 S
-e transport1460 transport-belt -27,10 S
-e transport1461 transport-belt -27,11 S
-e transport1462 transport-belt -27,12 S
-e transport1463 transport-belt -27,13 S
-e transport1464 transport-belt -27,14 S
-e transport1465 transport-belt -27,15 S
-e transport1468 transport-belt -36,29 E
-e transport1469 transport-belt -37,29 E
-e transport1470 transport-belt -38,29 E
-e transport1471 transport-belt -39,29 E
-e transport1472 transport-belt -40,29 E
-e transport1473 transport-belt -41,29 E
-e transport1474 transport-belt -42,29 E
-e transport1478 transport-belt -43,29 E
-e transport1479 transport-belt -44,29 E
-e transport1480 transport-belt -45,29 E
-e transport1481 transport-belt -46,29 E
-e transport1482 transport-belt -47,29 E
-e transport1483 transport-belt -48,29 E
-e transport1484 transport-belt -49,29 E
-e transport1490 transport-belt -50,29 E
-e transport1491 transport-belt -51,29 E
-e transport1492 transport-belt -52,29 E
-e transport1493 transport-belt -53,29 E
-e transport1494 transport-belt -54,29 E
-e transport1495 transport-belt -55,29 E
-e transport1496 transport-belt -56,29 E
-e transport1501 transport-belt -35,29 S
-e transport1502 transport-belt -35,30 S
-e transport1503 transport-belt -35,31 S
-e transport1504 transport-belt -35,32 S
-e transport1505 transport-belt -35,33 S
-e transport1506 transport-belt -35,34 S
-e transport1507 transport-belt -35,35 S
+e stone1433 stone-furnace -29,14 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone1439 stone-furnace -29,12 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone1444 stone-furnace -29,10 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone1449 stone-furnace -29,8 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone1455 stone-furnace -29,6 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone1460 stone-furnace -29,4 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone1465 stone-furnace -29,2 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone1471 stone-furnace -29,0 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e stone1476 stone-furnace -29,-2 circuit_enabled=true circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"copper-plate","type":"item"}}'
+e transport1430 transport-belt -32,14 N
+e transport1431 transport-belt -32,13 N
+e transport1436 transport-belt -32,12 N
+e transport1437 transport-belt -32,11 N
+e transport1441 transport-belt -32,10 N
+e transport1442 transport-belt -32,9 N
+e transport1446 transport-belt -32,8 N
+e transport1447 transport-belt -32,7 N
+e transport1452 transport-belt -32,6 N
+e transport1453 transport-belt -32,5 N
+e transport1457 transport-belt -32,4 N
+e transport1458 transport-belt -32,3 N
+e transport1462 transport-belt -32,2 N
+e transport1463 transport-belt -32,1 N
+e transport1468 transport-belt -32,0 N
+e transport1469 transport-belt -32,-1 N
+e transport1473 transport-belt -32,-2 N
+e transport1474 transport-belt -32,-3 N
+e transport1479 transport-belt -32,16 N
+e transport1480 transport-belt -32,15 N
+e transport1481 transport-belt -27,-3 S
+e transport1482 transport-belt -27,-2 S
+e transport1483 transport-belt -27,-1 S
+e transport1484 transport-belt -27,0 S
+e transport1485 transport-belt -27,1 S
+e transport1486 transport-belt -27,2 S
+e transport1487 transport-belt -27,3 S
+e transport1488 transport-belt -27,4 S
+e transport1489 transport-belt -27,5 S
+e transport1490 transport-belt -27,6 S
+e transport1491 transport-belt -27,7 S
+e transport1492 transport-belt -27,8 S
+e transport1493 transport-belt -27,9 S
+e transport1494 transport-belt -27,10 S
+e transport1495 transport-belt -27,11 S
+e transport1496 transport-belt -27,12 S
+e transport1497 transport-belt -27,13 S
+e transport1498 transport-belt -27,14 S
+e transport1499 transport-belt -27,15 S
+e transport1502 transport-belt -36,29 E
+e transport1503 transport-belt -37,29 E
+e transport1504 transport-belt -38,29 E
+e transport1505 transport-belt -39,29 E
+e transport1506 transport-belt -40,29 E
+e transport1507 transport-belt -41,29 E
+e transport1508 transport-belt -42,29 E
+e transport1512 transport-belt -43,29 E
+e transport1513 transport-belt -44,29 E
+e transport1514 transport-belt -45,29 E
+e transport1515 transport-belt -46,29 E
+e transport1516 transport-belt -47,29 E
+e transport1517 transport-belt -48,29 E
+e transport1518 transport-belt -49,29 E
+e transport1524 transport-belt -50,29 E
+e transport1525 transport-belt -51,29 E
+e transport1526 transport-belt -52,29 E
+e transport1527 transport-belt -53,29 E
+e transport1528 transport-belt -54,29 E
+e transport1529 transport-belt -55,29 E
+e transport1530 transport-belt -56,29 E
+e transport1535 transport-belt -35,29 S
+e transport1536 transport-belt -35,30 S
+e transport1537 transport-belt -35,31 S
+e transport1538 transport-belt -35,32 S
+e transport1539 transport-belt -35,33 S
+e transport1540 transport-belt -35,34 S
+e transport1541 transport-belt -35,35 S

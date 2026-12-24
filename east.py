@@ -74,5 +74,5 @@ def east():
     w = all_(); eastports(w); coalmine(w); ironeast(w); coppermore(w); coppertrunk(w); circuits(w); return w
 
 if __name__ == "__main__":
-    w = east(); w.write(); recap(w)
+    w = east(); w.write(); recap(w); fasthands(w)
     for s in ("east0", "coal2", "iron4", "copper3", "cutrunk", "circuits"): print(s, w.bill(s))
