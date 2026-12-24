@@ -12,6 +12,8 @@ from s1
   pw: paste out/portw.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   when built pw
+  at +1m
+  game --file lua/pick_base.lua trees 1,36,81,144
   paste out/water1.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   paste out/bio1.fkp @0,0 ghosts
@@ -133,8 +135,6 @@ from s1
   at +6s
   game --file lua/unload.lua
   at +9m
-  carry spoilage 400 in @2,75
-  at +2m
   ready: game --file lua/load.lua gun-turret=4 firearm-magazine=40
   at +2m
   game --file lua/spi.lua
@@ -169,6 +169,7 @@ from s1
 ]
 [ # the first three chambers
   when done gb
+  paste out/w_open.fkp @0,0 ghosts
   request @50,95 requester-chest iron-plate=100 copper-plate=50 spoilage=170
   when robots construction idle >= 15
   decon 49,95,49,95
@@ -176,8 +177,9 @@ from s1
   h8: paste fast-inserter @49,95 E ghosts
   when built h8
   recipe @47,95 assembling-machine-1 nutrients-from-spoilage
-  when have nutrients >= 15
-  request @50,95 requester-chest iron-plate=100 copper-plate=50 nutrients=15 electronic-circuit=15 landfill=3 pentapod-egg=3
+  when have nutrients >= 20
+  carry spoilage 400 in @2,75
+  request @50,95 requester-chest iron-plate=100 copper-plate=50 nutrients=20 electronic-circuit=15 landfill=3 pentapod-egg=3
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
@@ -193,6 +195,7 @@ from s1
   h10: paste fast-inserter @49,95 E ghosts
   when built h10
   recipe @47,95 assembling-machine-1 iron-gear-wheel
+  paste out/w_gear.fkp @0,0 ghosts
   at +5m
   save s2
 ]
