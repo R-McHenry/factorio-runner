@@ -1082,6 +1082,44 @@ inst gun12 module origin 62,-48 rot 0 box -1,-1,0,0
 inst gun12/m literal origin 62,-48 rot 0
 inst gun13 module origin 66,-48 rot 0 box -1,-1,0,0
 inst gun13/m literal origin 66,-48 rot 0
+inst gun16_0 module origin 50,-110 rot 0 box -1,-1,0,0
+inst gun16_0/m literal origin 50,-110 rot 0
+inst gun16_1 module origin 54,-110 rot 0 box -1,-1,0,0
+inst gun16_1/m literal origin 54,-110 rot 0
+inst gun16_2 module origin 60,-110 rot 0 box -1,-1,0,0
+inst gun16_2/m literal origin 60,-110 rot 0
+inst gun16_3 module origin 66,-110 rot 0 box -1,-1,0,0
+inst gun16_3/m literal origin 66,-110 rot 0
+inst gun16_4 module origin 72,-108 rot 0 box -1,-1,0,0
+inst gun16_4/m literal origin 72,-108 rot 0
+inst gun16_5 module origin 76,-105 rot 0 box -1,-1,0,0
+inst gun16_5/m literal origin 76,-105 rot 0
+inst gun16_6 module origin 82,-98 rot 0 box -1,-1,0,0
+inst gun16_6/m literal origin 82,-98 rot 0
+inst gun16_7 module origin 82,-92 rot 0 box -1,-1,0,0
+inst gun16_7/m literal origin 82,-92 rot 0
+inst gun16_8 module origin 80,-86 rot 0 box -1,-1,0,0
+inst gun16_8/m literal origin 80,-86 rot 0
+inst gun16_9 module origin 46,-108 rot 0 box -1,-1,0,0
+inst gun16_9/m literal origin 46,-108 rot 0
+inst gun16_10 module origin 44,-100 rot 0 box -1,-1,0,0
+inst gun16_10/m literal origin 44,-100 rot 0
+inst gun16_11 module origin 69,-78 rot 0 box -1,-1,0,0
+inst gun16_11/m literal origin 69,-78 rot 0
+inst gun16_12 module origin 75,-78 rot 0 box -1,-1,0,0
+inst gun16_12/m literal origin 75,-78 rot 0
+inst gun16_13 module origin 44,-160 rot 0 box -1,-1,0,0
+inst gun16_13/m literal origin 44,-160 rot 0
+inst gun16_14 module origin 46,-140 rot 0 box -1,-1,0,0
+inst gun16_14/m literal origin 46,-140 rot 0
+inst gun16_15 module origin 28,-140 rot 0 box -1,-1,0,0
+inst gun16_15/m literal origin 28,-140 rot 0
+inst gun16_16 module origin 30,-160 rot 0 box -1,-1,0,0
+inst gun16_16/m literal origin 30,-160 rot 0
+inst gun16_17 module origin 46,-124 rot 0 box -1,-1,0,0
+inst gun16_17/m literal origin 46,-124 rot 0
+inst gun16_18 module origin 28,-120 rot 0 box -1,-1,0,0
+inst gun16_18/m literal origin 28,-120 rot 0
 inst gun20 module origin -58,-26 rot 0 box -1,-1,0,0
 inst gun20/m literal origin -58,-26 rot 0
 inst gun21 module origin -54,-26 rot 0 box -1,-1,0,0
@@ -5953,6 +5991,25 @@ e gun10/m/m gun-turret 62,-51
 e gun11/m/m gun-turret 66,-52
 e gun12/m/m gun-turret 62,-48
 e gun13/m/m gun-turret 66,-48
+e gun16_0/m/m gun-turret 50,-110
+e gun16_1/m/m gun-turret 54,-110
+e gun16_2/m/m gun-turret 60,-110
+e gun16_3/m/m gun-turret 66,-110
+e gun16_4/m/m gun-turret 72,-108
+e gun16_5/m/m gun-turret 76,-105
+e gun16_6/m/m gun-turret 82,-98
+e gun16_7/m/m gun-turret 82,-92
+e gun16_8/m/m gun-turret 80,-86
+e gun16_9/m/m gun-turret 46,-108
+e gun16_10/m/m gun-turret 44,-100
+e gun16_11/m/m gun-turret 69,-78
+e gun16_12/m/m gun-turret 75,-78
+e gun16_13/m/m gun-turret 44,-160
+e gun16_14/m/m gun-turret 46,-140
+e gun16_15/m/m gun-turret 28,-140
+e gun16_16/m/m gun-turret 30,-160
+e gun16_17/m/m gun-turret 46,-124
+e gun16_18/m/m gun-turret 28,-120
 e gun20/m/m gun-turret -58,-26
 e gun21/m/m gun-turret -54,-26
 e gun22/m/m gun-turret -58,-22
