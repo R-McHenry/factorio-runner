@@ -26,8 +26,13 @@ O.hand(0, YT - 1, "S", items=["space-science-pack"], tag="hub"); O.hand(1, YT - 
 for s, xs, p in ((-1, (-6, -10), -8), (1, (5, 9), 7)):
     for x in xs:
         for y in (-7, -4, -1): L.put("solar-panel", x, y, tag="orb.sun")
-    O.pole(p, -4); O.pole(p, 2 if s > 0 else 2)
+    O.pole(p, -4); O.pole(p, 4)
 if __name__ == "__main__":
     L.wire_up(); L.even(O); L.check()
     # a hand that throws overboard reads the belt it takes from: `even` gives it the one it "drops" on
     n = L.write("station"); print(dict(n), sum(len(cells_of(e["name"], e["x"], e["y"], e["d"])) for e in L.e.values()), "cells")
+    # every cell has to touch the rest along an edge, or the hub never lays it
+    floor = {(x, y) for x in range(-5, 5) for y in range(-5, 5)}; todo = set(L.at); more = True
+    while more:
+        more = {c for c in todo if any((c[0] + a, c[1] + b) in floor for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))}; floor |= more; todo -= more
+    print("cut off:", sorted(todo), {L.at[c] for c in todo})

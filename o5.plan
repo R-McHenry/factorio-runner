@@ -15,7 +15,7 @@ from o4
   save o5b
   stop
 ]
-[ when have gun-turret >= 60
+[ when have gun-turret >= 120
   paste out/guard.fkp @0,0 ghosts
   game --file lua/arm.lua x firearm-magazine=10 below=1
 ]

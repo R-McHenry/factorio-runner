@@ -52,7 +52,7 @@ for gx, ys, d in ((BE + 6, range(-3, 22), 1), (BW - 6, range(-13, 24), -1)):
 B.pole(BW - 7, 20)
 # what robots bring, on the pole rows
 B.ask(beo, 14, "assembling-machine-1", 5, 5); B.ask(beo, 7, "transport-belt", 50, 14)
-if GUARD: B.guard(-56, 22); B.dense.update({"iron-ore": 17, "iron-plate": 8, "copper-ore": 6, "copper-plate": 5, "copper-cable": 6, "electronic-circuit": 4, "iron-gear-wheel": 4})
+if GUARD: B.guard(-56, 22); B.dense.update({"iron-ore": 17, "iron-plate": 8, "copper-ore": 6, "copper-plate": 5, "copper-cable": 6, "electronic-circuit": 4, "iron-gear-wheel": 4, "pipe": 2, "engine-unit": 2})
 # coal and stone from the black ring; blue packs over to the core's labs
 for y in (85, 86): B.hand(-6, y, "E", "fast-inserter", items=["coal"], limit=("coal", 90), tag="link")
 B.hand(-6, 87, "E", "fast-inserter", items=["stone"], limit=("stone", 60), tag="link")

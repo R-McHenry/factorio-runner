@@ -41,3 +41,10 @@ what lies on each ring and which machines wait.
 ## What the game did (saves and game time)
 
 See the log at the end; "stands" means built by robots in the played save, "drawn" means a layout exists and nothing more.
+
+| save | game time | what stands |
+|---|---|---|
+| o1 | 0h25 | the kit's reactor; the core ring closed; red science |
+| o2 | 0h39 | the whole core ring: 19 electric drills, 16 furnaces, 6 labs, red and green |
+| o3 | 1h05 | steel and poles on the core; the black ring (coal, stone); the blue ring's belts and most of its machines |
+| o4 | 3h44 | the blue ring whole, 3 wells, 2 refineries, plastic, sulfur, red circuits; **blue science** made and studied; 127 turrets in stock |

@@ -4,6 +4,7 @@ game --file lua/bench.lua name=bench techs=all space-platform-foundation:600 tra
 [ at +5s
   paste out/station.fkp @0,0 ghosts on platform-1
   at +30m
+  game --file lua/orbit.lua x
   save b1
   stop
 ]

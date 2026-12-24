@@ -330,36 +330,6 @@ w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,74
 w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,76
 w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,77
 w 0 red core.frame/medium-electric-pole@-42,21 core.link/inserter@-41,22
-w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
-w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
-w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
-w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
-w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
-w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
-w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
-w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
-w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
-w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@57,62
-w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
-w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
-w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
-w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
-w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
-w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
 w 0 red blue.frame/medium-electric-pole@-60,21 blue.frame/medium-electric-pole@-64,20
 w 0 red blue.frame/medium-electric-pole@-13,88 blue.frame/medium-electric-pole@-13,83
 w 0 red blue.frame/medium-electric-pole@-20,88 blue.frame/medium-electric-pole@-20,83
@@ -513,6 +483,36 @@ w 0 red blue.frame/medium-electric-pole@-6,88 blue.link/fast-inserter@-6,87
 w 0 red blue.frame/medium-electric-pole@-48,-14 blue.chem/inserter@-50,-11
 w 0 red blue.frame/medium-electric-pole@-48,-7 blue.chem/inserter@-50,-8
 w 0 red blue.frame/medium-electric-pole@-48,-7 blue.chem/inserter@-50,-4
+w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
+w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
+w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
+w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
+w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
+w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
+w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
+w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
+w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
+w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@57,62
+w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
+w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
+w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
+w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
+w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
+w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
 w 0 green core.drills/electric-mining-drill@-42,28 core.belt/transport-belt@-40,28
 w 0 green core.drills/electric-mining-drill@-42,31 core.belt/transport-belt@-40,29
 w 0 green core.drills/electric-mining-drill@-42,35 core.belt/transport-belt@-40,35
@@ -1900,27 +1900,27 @@ e blue.electronic-circuit4.h/inserter@-52,76 inserter -52,76 W circuit_enabled=t
 e blue.electronic-circuit4/assembling-machine-1@-54,75 assembling-machine-1 -54,75 recipe=electronic-circuit
 e blue.engine-unit1.h/inserter@-58,53 inserter -58,53 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"pipe","quality":"normal","comparator":"="}]'
 e blue.engine-unit1.h/inserter@-58,54 inserter -58,54 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"pipe","quality":"normal","comparator":"="}]'
-e blue.engine-unit1.h/inserter@-58,55 inserter -58,55 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"engine-unit","type":"item"},"comparator":"<","constant":1}'
+e blue.engine-unit1.h/inserter@-58,55 inserter -58,55 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"engine-unit","type":"item"},"comparator":"<","constant":2}'
 e blue.engine-unit1/assembling-machine-1@-60,54 assembling-machine-1 -60,54 recipe=engine-unit
 e blue.engine-unit2.h/inserter@-58,50 inserter -58,50 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"pipe","quality":"normal","comparator":"="}]'
 e blue.engine-unit2.h/inserter@-58,51 inserter -58,51 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"pipe","quality":"normal","comparator":"="}]'
-e blue.engine-unit2.h/inserter@-58,52 inserter -58,52 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"engine-unit","type":"item"},"comparator":"<","constant":1}'
+e blue.engine-unit2.h/inserter@-58,52 inserter -58,52 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"engine-unit","type":"item"},"comparator":"<","constant":2}'
 e blue.engine-unit2/assembling-machine-1@-60,51 assembling-machine-1 -60,51 recipe=engine-unit
 e blue.engine-unit3.h/inserter@-58,46 inserter -58,46 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"pipe","quality":"normal","comparator":"="}]'
 e blue.engine-unit3.h/inserter@-58,47 inserter -58,47 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"pipe","quality":"normal","comparator":"="}]'
-e blue.engine-unit3.h/inserter@-58,48 inserter -58,48 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"engine-unit","type":"item"},"comparator":"<","constant":1}'
+e blue.engine-unit3.h/inserter@-58,48 inserter -58,48 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"engine-unit","type":"item"},"comparator":"<","constant":2}'
 e blue.engine-unit3/assembling-machine-1@-60,47 assembling-machine-1 -60,47 recipe=engine-unit
 e blue.engine-unit4.h/inserter@-58,43 inserter -58,43 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"pipe","quality":"normal","comparator":"="}]'
 e blue.engine-unit4.h/inserter@-58,44 inserter -58,44 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"pipe","quality":"normal","comparator":"="}]'
-e blue.engine-unit4.h/inserter@-58,45 inserter -58,45 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"engine-unit","type":"item"},"comparator":"<","constant":1}'
+e blue.engine-unit4.h/inserter@-58,45 inserter -58,45 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"engine-unit","type":"item"},"comparator":"<","constant":2}'
 e blue.engine-unit4/assembling-machine-1@-60,44 assembling-machine-1 -60,44 recipe=engine-unit
 e blue.engine-unit5.h/inserter@-58,39 inserter -58,39 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"pipe","quality":"normal","comparator":"="}]'
 e blue.engine-unit5.h/inserter@-58,40 inserter -58,40 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"pipe","quality":"normal","comparator":"="}]'
-e blue.engine-unit5.h/inserter@-58,41 inserter -58,41 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"engine-unit","type":"item"},"comparator":"<","constant":1}'
+e blue.engine-unit5.h/inserter@-58,41 inserter -58,41 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"engine-unit","type":"item"},"comparator":"<","constant":2}'
 e blue.engine-unit5/assembling-machine-1@-60,40 assembling-machine-1 -60,40 recipe=engine-unit
 e blue.engine-unit6.h/inserter@-58,36 inserter -58,36 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"pipe","quality":"normal","comparator":"="}]'
 e blue.engine-unit6.h/inserter@-58,37 inserter -58,37 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"pipe","quality":"normal","comparator":"="}]'
-e blue.engine-unit6.h/inserter@-58,38 inserter -58,38 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"engine-unit","type":"item"},"comparator":"<","constant":1}'
+e blue.engine-unit6.h/inserter@-58,38 inserter -58,38 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"engine-unit","type":"item"},"comparator":"<","constant":2}'
 e blue.engine-unit6/assembling-machine-1@-60,37 assembling-machine-1 -60,37 recipe=engine-unit
 e blue.fast-transport-belt.h/fast-inserter@-58,11 fast-inserter -58,11 E use_filters=true filters='[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":2,"name":"transport-belt","quality":"normal","comparator":"="}]'
 e blue.fast-transport-belt.h/fast-inserter@-58,12 fast-inserter -58,12 E use_filters=true filters='[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":2,"name":"transport-belt","quality":"normal","comparator":"="}]'
@@ -2107,7 +2107,7 @@ e blue.pipe-to-ground.h/inserter@-46,-1 inserter -46,-1 W connect_to_logistic_ne
 e blue.pipe-to-ground/assembling-machine-1@-48,-2 assembling-machine-1 -48,-2 recipe=pipe-to-ground
 e blue.pipe1.h/fast-inserter@-58,64 fast-inserter -58,64 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
 e blue.pipe1.h/fast-inserter@-58,65 fast-inserter -58,65 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
-e blue.pipe1.h/inserter@-58,66 inserter -58,66 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"pipe","type":"item"},"comparator":"<","constant":1}'
+e blue.pipe1.h/inserter@-58,66 inserter -58,66 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"pipe","type":"item"},"comparator":"<","constant":2}'
 e blue.pipe1/assembling-machine-1@-60,65 assembling-machine-1 -60,65 recipe=pipe
 e blue.pipes.h/inserter@-46,3 inserter -46,3 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"pipe","type":"item"},"comparator":"<","constant":200}'
 e blue.pipes.h/inserter@-50,1 inserter -50,1 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
