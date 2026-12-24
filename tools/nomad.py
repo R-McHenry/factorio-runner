@@ -34,7 +34,7 @@ def tile(parent=None, mortal=True):
         c.red(f, "pole"), c.red(k + "dep", "pole")
     if mortal:      # N is there once the eye has looked: then no ore means no ore
         c.add("knife", "blueprint-deployer", 6, 8), c.add("self", "area-scanner", 3, 0, **scanner(-3, 0, TW, TH - 2))     # the two last rows are the neighbour's to dig
-        c.add("end", "decider-combinator", 4, 6, S, **decider([(o, "=", 0) for o in ORES] + [("N", ">", 20)],
+        c.add("end", "decider-combinator", 4, 6, S, **decider([(o, "=", 0) for o in ORES] + [("N", ">", 8)],
               out=[("deconstruction-planner", 1), ("X", -3), ("Y", -4), ("W", TW), ("H", TH), ("I", 2)]))
         c.wire("end", GREEN, "self", GREEN), c.wire("end", OGREEN, "knife", GREEN)
     if parent is not None:
@@ -68,7 +68,8 @@ if __name__ == "__main__":
       local q=S.find_entities_filtered{{name='storage-chest',position={{{x0}+11.5,{y0}-14.5}}}}[1]
       for n,k in pairs{{{','.join(f"['{n}']={v * (TILES if n != M else 60)}" for n, v in bill.items())}}} do q.insert{{name=n,count=k}} end
       rcon.print(#S.find_entities_filtered{{name='electric-mining-drill'}})"""))
-    g.genome(x0 + 5, y0 + 6, encode(book([tile(i, mortal).page(SIDES[i][0]) for i in range(4)], "nomad")))
+    g.run(1)     # a tree stood in the way of one ghost
+    print("genome", g.genome(x0 + 5, y0 + 6, encode(book([tile(i, mortal).page(SIDES[i][0]) for i in range(4)], "nomad"))))
     rows = []
     for m in range(0, 240, 2):
         g.run(2)
