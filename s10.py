@@ -19,6 +19,8 @@ on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N 
 on west repeat 2h when free firearm-magazine >= 300 do carry firearm-magazine 200 in @-105,139 --name steel-chest
 on west2 repeat 4h when free gun-turret >= 6 do carry gun-turret 5 in @-105,139 --name steel-chest
 on west3 repeat 4h when free construction-robot >= 6 do carry construction-robot 5 in @-105,139 --name steel-chest
+on q1 repeat 1h when have quality-module >= 50 do game --file lua/modules.lua in=assembling-machine-2 item=quality-module n=2 box=72,20,84,32
+on q2 repeat 1h when have quality-module >= 55 do game --file lua/modules.lua in=assembling-machine-2 item=quality-module n=2 box=62,34,74,46
 on board repeat 10m when done ship do game --file lua/spider.lua board x=50 y=12
 on up repeat 10m when done ship do game --file lua/spider.lua launch x=50 y=12 platform=swift with=spidertron
 on down repeat 5m when done sail do game --file lua/spider.lua drop platform=swift over=fulgora aboard={{AB}} x=-34 y=-110 {{CAMP}}
@@ -33,6 +35,7 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   {{mk('electric-furnace',2)}}
   {{mk('long-handed-inserter',4)}}
   {{mk('space-platform-starter-pack',1)}}
+  {{mk('space-platform-foundation',265)}}
   game --file platform.lua create name=swift
   when used space-platform-starter-pack >= 2
   at +2m

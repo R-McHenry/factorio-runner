@@ -8,7 +8,7 @@ on f1 repeat 1m when done w do game --file lua/flag.lua on=gleba need=agricultur
 on f2 repeat 20s when done nb do game --file lua/flag.lua on=gleba need=biochamber:4 from=g-clear label=g-chambers
 on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5
 [
-  game --file lua/gbland.lua construction-robot=70 cargo-landing-pad=1 roboport=4 storage-chest=4 burner-inserter=4 offshore-pump=2 landfill=600 medium-electric-pole=62 solid-fuel=300 boiler=2 steam-engine=4 pipe=30 requester-chest=18 fast-inserter=27 big-electric-pole=5 logistic-robot=140 gun-turret=46 firearm-magazine=1800 repair-pack=100 iron-plate=300 electronic-circuit=100 steel-plate=100 assembling-machine-2=2 passive-provider-chest=10
+  game --file lua/gbland.lua construction-robot=70 cargo-landing-pad=1 roboport=4 storage-chest=4 burner-inserter=4 offshore-pump=2 landfill=600 medium-electric-pole=62 solid-fuel=300 boiler=2 steam-engine=4 pipe=30 requester-chest=18 fast-inserter=27 big-electric-pole=13 logistic-robot=140 gun-turret=46 firearm-magazine=1800 repair-pack=100 iron-plate=300 electronic-circuit=100 steel-plate=100 assembling-machine-2=2 passive-provider-chest=10
   when arrived scout
   game --file lua/spider.lua drop platform=swift over=gleba x=-31 y=-306 spiders=0 boiler=2 steam-engine=4 pipe=30 requester-chest=5 fast-inserter=1 big-electric-pole=5 logistic-robot=40 solid-fuel=150
   game --file lua/spider.lua drop platform=swift over=gleba x=-40 y=-306 spiders=0 gun-turret=16 firearm-magazine=400 landfill=300 repair-pack=50
@@ -37,7 +37,7 @@ on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5
   at +3m
   game --file spider.lua requests construction-robot=30 unit=g-1
   game --file spider.lua trash unrequested=yes unit=g-1
-  game --file lua/cargo.lua pad=gleba list=1 gun-turret=30 firearm-magazine=800 medium-electric-pole=30 landfill=200 solid-fuel=100 repair-pack=50 construction-robot=20 logistic-robot=100
+  game --file lua/cargo.lua pad=gleba list=1 gun-turret=30 firearm-magazine=800 medium-electric-pole=30 landfill=200 solid-fuel=100 repair-pack=50 construction-robot=20 logistic-robot=100 big-electric-pole=8
   f: paste out/gleba_far.fkp @0,0 ghosts force on gleba
   at +2m
   g: paste out/gleba_guard.fkp @0,0 ghosts force on gleba

@@ -14,15 +14,21 @@ green (quality-module), epic needs Gleba's packs too.
 | s06 | blue research to logistic robotics, provider chests | 5h50 |
 | s07 | advanced oil, lubricant, acid, rocket fuel, processing units, robot frames, low density structure, steel, circuit block | done |
 | s07b | iron from the east field (the home iron was running out) | 8h23 |
-| s07c | copper from the far west field, taps, rocket fuel; the forts that guard the mine | being replayed (see "The west mine") |
+| s07c | copper from the far west field, taps, rocket fuel; ten forts guard the mine | 15h15 |
+| s07d | second mining row in the west | 15h37 |
+| s07e | 240 solar panels (the reactor's cells were running down; 54 left since, steady) | 17h07 |
+| s07f | 60 turrets round home after an attack that cost 236 pieces; the west has its own robots and its own depot | 18h47 |
+| s08 | silo; first rocket launched at about 22h40; the station stands in orbit | being played |
 
-No quality item has been made in the real run yet.
+No quality item has been made in the real run yet. Quality modules are researched.
 
 ## Drawn, and partly tried on a free bench (`.game/bench`: goods given, technologies known)
-- s07d the west mine doubled; s08 silo and station; s09 requester chests and the east street; s10 ship and Fulgora; s11 Fulgora at work; s12 Gleba. None of these has been finished in the real run.
+- s09 requester chests and the east street; s10 ship and Fulgora; s11 Fulgora at work; s12 Gleba; s13 Gleba's packs home and epic quality. None of these has been finished in the real run.
 - Fulgora works, one hour on the bench: 141 electromagnetic packs, 3 electromagnetic plants, 100 rocket parts; quality modules in the scrap recyclers gave
   uncommon and rare goods, a few epic, one legendary processing unit.
 - Fulgora landing (`bland.plan`): the drop, the camp, the robots, the scrap works, all built from the ship's cargo.
+- Gleba landing (`gland.plan`: real nests, real robots, the hold given free): the camp stands, the nest is taken, the technologies up to the agricultural pack are learnt, six chambers stand.
+  No agricultural pack has come out of the whole landing yet: the last try lost two big poles on the north line, so the yumako tower had no power. Spares and four turrets were added; being tried again.
 - Gleba works (`gleba.py`), 40 minutes on the bench: 720 agricultural packs. It needs: whole plots of soil (3x3 of the right tile, not just its centre), jelly and mash
   burnt in the boilers so that every fruit is processed for its seeds, the breeder's eggs led back to its own chest first, and the egg machines laid only when bioflux flows.
 
@@ -30,7 +36,8 @@ No quality item has been made in the real run yet.
 - Home copper wore out at about 14 h. The far west field (8.6 million) lies between nests at (-415,160) and (-470,270).
 - Without guard: lost in minutes. With 20 turrets loaded by hand orders: stood about an hour, 360 killed, then lost.
 - Turrets set ever nearer to the nests: small worms reach further (25) than gun turrets (18) and killed all forty construction robots.
-- Now: ten forts (iron chest, four hands, four turrets) out of the worms' reach, chests filled before the mine runs. Whether that holds is not yet known.
+- Now: ten forts (iron chest, four hands, four turrets) out of the worms' reach, chests filled before the mine runs. It has held for eight game hours: at least 748 killed, one turret lost.
+- Builders flying home to west died over the nests (40, then 80). So the port that joined the two networks was taken out; a belt carries rounds, turrets and robots to a depot there.
 
 ## A decision to know about
 Some technologies on Fulgora and Gleba are learnt by a player's own hands taking a thing down. This run has no player character, and robots taking it down
@@ -66,7 +73,12 @@ before logistic-system, which costs white packs, so each one feeds up to four ma
 - Recipes in 2.1 differ from memory (medium poles take cable): the mall helper reads them from the game's data.
 - The kit's reactor burns a cell in 200 s whatever is drawn; with 3 MW used much of its heat is lost. Steam tanks are drawn for that (s07).
 
+- The silo takes a platform's starter pack, and later all its cargo, only with its "automatic requests from space platforms" switch on
+  (`lua/autosilo.lua`). In the first run it was switched on by hand between two plan lines; for a rebuild the line belongs before `platform.lua create`.
+- A starter pack takes 60 floor tiles to make, and the ship needs 258 more at 20 steel each: floor is the ship's biggest cost.
+
 ## Not strictly by hand
-- Everything is placed as ghosts and built by robots; nothing is created by script. `lua/` files read the game only, `fluidports.lua` and
-  tests run on a separate bench (`.game/bench`).
+- Everything is placed as ghosts and built by robots; no item is created by script in the real run. The `lua/` files marked "bench only" run on a separate
+  game (`.game/bench`). The others read, or write what a player's windows would: requests, timetables, a decon with a filter, the silo's switch, a spidertron's orders and name.
+- `lua/mined.lua` marks a technology known (see "A decision to know about"). `lua/spider.lua` puts the spidertron into and out of rocket and ship.
 - Output hands use logistic conditions, some before circuit-network was researched (in stages 1 to 4): the toolkit pastes them, a player's screen may not offer them yet.

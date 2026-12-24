@@ -69,7 +69,7 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   save s08b
   # a rebuild says `game --file lua/autosilo.lua` before `create`: the first run did it by hand, and only then did the silo take the starter pack
   game --file lua/autosilo.lua
-  {{mk('space-platform-foundation',70,hand='fast-inserter')}}
+  {{mk('space-platform-foundation',90,hand='fast-inserter')}}
   {{mk('assembling-machine-2',4,hand='fast-inserter')}}
   {{mk('medium-electric-pole',12,hand='fast-inserter',copper_cable=40)}}
   research efficiency-module stone-wall productivity-module logistics-2 utility-science-pack research-speed-3 speed-module

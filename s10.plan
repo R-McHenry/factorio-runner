@@ -6,6 +6,8 @@ on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N 
 on west repeat 2h when free firearm-magazine >= 300 do carry firearm-magazine 200 in @-105,139 --name steel-chest
 on west2 repeat 4h when free gun-turret >= 6 do carry gun-turret 5 in @-105,139 --name steel-chest
 on west3 repeat 4h when free construction-robot >= 6 do carry construction-robot 5 in @-105,139 --name steel-chest
+on q1 repeat 1h when have quality-module >= 50 do game --file lua/modules.lua in=assembling-machine-2 item=quality-module n=2 box=72,20,84,32
+on q2 repeat 1h when have quality-module >= 55 do game --file lua/modules.lua in=assembling-machine-2 item=quality-module n=2 box=62,34,74,46
 on board repeat 10m when done ship do game --file lua/spider.lua board x=50 y=12
 on up repeat 10m when done ship do game --file lua/spider.lua launch x=50 y=12 platform=swift with=spidertron
 on down repeat 5m when done sail do game --file lua/spider.lua drop platform=swift over=fulgora aboard=construction-robot:50,cargo-landing-pad:1,roboport:2,accumulator:39,lightning-rod:11,medium-electric-pole:50,logistic-robot:30,storage-chest:8,spidertron:1 x=-34 y=-110 construction-robot=50 cargo-landing-pad=1 roboport=2 accumulator=39 lightning-rod=11 medium-electric-pole=50 logistic-robot=30 storage-chest=8
@@ -84,6 +86,15 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   paste fast-inserter @18,29 N ghosts
   paste out/mk_space-platform-starter-pack_1.fkp @0,0 ghosts
   when have space-platform-starter-pack >= 1
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=80 copper-cable=80
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 space-platform-foundation
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_space-platform-foundation_265.fkp @0,0 ghosts
+  when have space-platform-foundation >= 265
   game --file platform.lua create name=swift
   when used space-platform-starter-pack >= 2
   at +2m

@@ -94,8 +94,8 @@ on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5
   paste fast-inserter @18,29 N ghosts
   at +1m
   paste fast-inserter @18,29 N ghosts
-  paste out/mk_big-electric-pole_5.fkp @0,0 ghosts
-  when have big-electric-pole >= 5
+  paste out/mk_big-electric-pole_13.fkp @0,0 ghosts
+  when have big-electric-pole >= 13
   request @18,28 requester-chest copper-plate=40 iron-plate=60 stone=200
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 landfill
@@ -166,8 +166,8 @@ on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5
   paste fast-inserter @18,29 N ghosts
   at +1m
   paste fast-inserter @18,29 N ghosts
-  paste out/mk_gun-turret_46.fkp @0,0 ghosts
-  when have gun-turret >= 46
+  paste out/mk_gun-turret_50.fkp @0,0 ghosts
+  when have gun-turret >= 50
   request @18,28 requester-chest copper-plate=40 iron-plate=60
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 firearm-magazine
@@ -196,7 +196,7 @@ on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5
   paste out/mk_assembling-machine-2_3.fkp @0,0 ghosts
   when have assembling-machine-2 >= 3
   when have solid-fuel >= 350
-  game --file lua/cargo.lua on=swift list=2 from=nauvis construction-robot=70 cargo-landing-pad=1 roboport=4 storage-chest=4 burner-inserter=4 offshore-pump=2 landfill=600 medium-electric-pole=62 solid-fuel=300 boiler=2 steam-engine=4 pipe=30 requester-chest=18 fast-inserter=27 big-electric-pole=5 logistic-robot=140 gun-turret=46 firearm-magazine=1200 repair-pack=100 iron-plate=1200 electronic-circuit=100 steel-plate=100 assembling-machine-2=2 passive-provider-chest=10
+  game --file lua/cargo.lua on=swift list=2 from=nauvis construction-robot=70 cargo-landing-pad=1 roboport=4 storage-chest=4 burner-inserter=4 offshore-pump=2 landfill=600 medium-electric-pole=62 solid-fuel=300 boiler=2 steam-engine=4 pipe=30 requester-chest=18 fast-inserter=27 big-electric-pole=13 logistic-robot=140 gun-turret=46 firearm-magazine=1200 repair-pack=100 iron-plate=1200 electronic-circuit=100 steel-plate=100 assembling-machine-2=2 passive-provider-chest=10
   sail: game --file lua/route.lua name=swift nauvis:loaded,firearm-magazine>1500 gleba:spidertron<1,quiet>1800
   save s12a
   when arrived glider
@@ -227,7 +227,7 @@ on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5
   at +3m
   game --file spider.lua requests construction-robot=30 unit=glider
   game --file spider.lua trash unrequested=yes unit=glider
-  game --file lua/cargo.lua pad=gleba list=1 gun-turret=30 firearm-magazine=800 medium-electric-pole=30 landfill=200 solid-fuel=100 repair-pack=50 construction-robot=20 logistic-robot=100
+  game --file lua/cargo.lua pad=gleba list=1 gun-turret=30 firearm-magazine=800 medium-electric-pole=30 landfill=200 solid-fuel=100 repair-pack=50 construction-robot=20 logistic-robot=100 big-electric-pole=8
   f: paste out/gleba_far.fkp @0,0 ghosts force on gleba
   at +2m
   g: paste out/gleba_guard.fkp @0,0 ghosts force on gleba

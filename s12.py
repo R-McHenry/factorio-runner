@@ -7,7 +7,7 @@ CAMP="construction-robot=50 cargo-landing-pad=1 roboport=4 storage-chest=4 burne
 CAMPB="boiler=2 steam-engine=4 pipe=30 requester-chest=5 fast-inserter=1 big-electric-pole=5 logistic-robot=40 solid-fuel=150"      # a pod holds ten stacks: two pods
 CAMPC="gun-turret=16 firearm-magazine=400 landfill=300 repair-pack=50"
 CAMPD="iron-plate=300 electronic-circuit=100 steel-plate=100 assembling-machine-2=2 fast-inserter=26 requester-chest=13 passive-provider-chest=10"
-LATER="gun-turret=30 firearm-magazine=800 medium-electric-pole=30 landfill=200 solid-fuel=100 repair-pack=50 construction-robot=20 logistic-robot=100"
+LATER="gun-turret=30 firearm-magazine=800 medium-electric-pole=30 landfill=200 solid-fuel=100 repair-pack=50 construction-robot=20 logistic-robot=100 big-electric-pole=8"
 def add(*a):
     d={}
     for w in " ".join(a).split(): k,v=w.split("="); d[k]=d.get(k,0)+int(v)
@@ -104,8 +104,8 @@ if __name__=="__main__":
     AB=",".join(w.replace("=",":") for w in CAMP.split())+",spidertron:1"
     GOODS=add(CAMP,CAMPB,CAMPC,CAMPD,LATER,"iron-plate=900")      # the ship turns iron into rounds on the way
     made="\n  ".join(mk(n,k,hand="fast-inserter",**x) for n,k,x in (("roboport",4,{}),("steam-engine",4,{}),("boiler",2,{}),("burner-inserter",4,{}),("offshore-pump",2,{}),("cargo-landing-pad",1,{}),("iron-stick",260,{}),
-        ("medium-electric-pole",70,{"copper_cable":40}),("big-electric-pole",5,{}),("landfill",650,{}),("logistic-robot",140,{}),("construction-robot",70,{}),("requester-chest",18,{}),("passive-provider-chest",10,{}),("fast-inserter",30,{}),
-        ("repair-pack",100,{}),("gun-turret",46,{}),("firearm-magazine",2000,{}),("assembling-machine-1",3,{}),("assembling-machine-2",3,{})))
+        ("medium-electric-pole",70,{"copper_cable":40}),("big-electric-pole",13,{}),("landfill",650,{}),("logistic-robot",140,{}),("construction-robot",70,{}),("requester-chest",18,{}),("passive-provider-chest",10,{}),("fast-inserter",30,{}),
+        ("repair-pack",100,{}),("gun-turret",50,{}),("firearm-magazine",2000,{}),("assembling-machine-1",3,{}),("assembling-machine-2",3,{})))
     plan("s12",'''# Stage 12: the landing on Gleba.
 from s11
 on fort0 repeat 10m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
