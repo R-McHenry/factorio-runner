@@ -43,7 +43,7 @@ from west
   when have solar-panel >= 24 and have accumulator >= 26 and have substation >= 1
   put s7 sun7
 ]
-on fix repeat 40m when time >= 8h40m do paste ../layouts/guard.fkp @0,0 ghosts
+on fix repeat 15m when time >= 8h40m do paste ../layouts/guard.fkp @0,0 ghosts
 include research.inc
 include refill.inc
 end 5000m

@@ -20,7 +20,8 @@ from westports
   when have construction-robot >= 10
   carry construction-robot 10 in @248,12 --name roboport
 ]
-[ when time >= 8h55m
+[ game --file ../lua/spent.lua
+  when time >= 8h55m
   put cw copperw
   put gw guardw
   include guardw.inc
