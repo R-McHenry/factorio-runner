@@ -1,0 +1,8 @@
+fkp 3 nbloop
+e nbloop0 fast-inserter 10,74 W use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
+e nbloop1 transport-belt 11,74 S
+e nbloop2 transport-belt 11,75 S
+e nbloop3 transport-belt 11,76 S
+e nbloop4 fast-inserter 10,75 E use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
+e nbloop5 inserter 11,77 use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e nbloop6 medium-electric-pole 12,74

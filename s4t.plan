@@ -62,6 +62,7 @@ from s3
   when built h9
   recipe @47,95 assembling-machine-1 agricultural-tower
   when made agricultural-tower >= 2
+  request @67,115 requester-chest copper-ore=100 spoilage=100
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
@@ -73,11 +74,16 @@ from s3
   recipe @51,99 assembling-machine-1 electronic-circuit
   paste out/s_circ.fkp @0,0 ghosts
   at +1m
+  i2: paste out/iron2.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  carry jellynut 30 in @20,94
+  when built i2
   c1: paste out/copper1.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   cl: paste out/copperline.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   carry yumako 60 in @4,94
+  when built c1
   save s4
 ]
 [ # spoilage and bioflux as fuel

@@ -1,0 +1,95 @@
+fkp 3 ironline
+e ironline0 transport-belt 20,84 E
+e ironline1 transport-belt 21,84 E
+e ironline2 transport-belt 22,84 E
+e ironline3 transport-belt 23,84 E
+e ironline4 transport-belt 24,84 E
+e ironline5 transport-belt 25,84 E
+e ironline6 transport-belt 26,84 E
+e ironline7 transport-belt 27,84 E
+e ironline8 transport-belt 28,84 E
+e ironline9 transport-belt 29,84 E
+e ironline10 transport-belt 30,84 E
+e ironline11 transport-belt 31,84 E
+e ironline12 transport-belt 32,84 E
+e ironline13 transport-belt 33,84 E
+e ironline14 transport-belt 34,84 E
+e ironline15 transport-belt 35,84 E
+e ironline16 transport-belt 36,84 E
+e ironline17 transport-belt 37,84 E
+e ironline18 transport-belt 38,84 E
+e ironline19 transport-belt 39,84
+e ironline20 transport-belt 39,83
+e ironline21 transport-belt 39,82
+e ironline22 transport-belt 39,81
+e ironline23 transport-belt 39,80
+e ironline24 transport-belt 39,79
+e ironline25 transport-belt 39,78
+e ironline26 transport-belt 39,77
+e ironline27 transport-belt 39,76
+e ironline28 transport-belt 39,75
+e ironline29 transport-belt 39,74
+e ironline30 transport-belt 39,73
+e ironline31 transport-belt 39,72 E
+e ironline32 transport-belt 40,72 E
+e ironline33 transport-belt 41,72 E
+e ironline34 transport-belt 42,72 E
+e ironline35 transport-belt 43,72 E
+e ironline36 transport-belt 44,72 E
+e ironline37 transport-belt 45,72 E
+e ironline38 transport-belt 46,72 E
+e ironline39 transport-belt 47,72 E
+e ironline40 transport-belt 48,72 E
+e ironline41 transport-belt 49,72 E
+e ironline42 transport-belt 50,72 E
+e ironline43 transport-belt 51,72 E
+e ironline44 transport-belt 52,72 E
+e ironline45 transport-belt 53,72 E
+e ironline46 transport-belt 54,72 E
+e ironline47 transport-belt 55,72 E
+e ironline48 transport-belt 56,72 E
+e ironline49 transport-belt 57,72 E
+e ironline50 transport-belt 58,72 E
+e ironline51 transport-belt 59,72 E
+e ironline52 transport-belt 60,72 E
+e ironline53 transport-belt 61,72 E
+e ironline54 transport-belt 62,72 E
+e ironline55 transport-belt 63,72 E
+e ironline56 transport-belt 64,72 E
+e ironline57 transport-belt 65,72 E
+e ironline58 transport-belt 66,72 E
+e ironline59 transport-belt 67,72 E
+e ironline60 transport-belt 68,72 E
+e ironline61 transport-belt 69,72 E
+e ironline62 transport-belt 70,72 S
+e ironline63 transport-belt 70,73 S
+e ironline64 transport-belt 70,74 S
+e ironline65 transport-belt 70,75 S
+e ironline66 transport-belt 70,76 S
+e ironline67 transport-belt 70,77 S
+e ironline68 transport-belt 70,78 S
+e ironline69 transport-belt 70,79 S
+e ironline70 transport-belt 70,80 S
+e ironline71 transport-belt 70,81 S
+e ironline72 transport-belt 70,82 S
+e ironline73 transport-belt 70,83 S
+e ironline74 transport-belt 70,84 S
+e ironline75 transport-belt 70,85 S
+e ironline76 transport-belt 70,86 W
+e ironline77 transport-belt 69,86 W
+e ironline78 transport-belt 68,86 W
+e ironline79 transport-belt 67,86 W
+e ironline80 transport-belt 66,86
+e ironline81 transport-belt 66,85
+e ironline82 inserter 20,85 S use_filters=true filters='[{"index":1,"name":"iron-bacteria","quality":"normal","comparator":"="},{"index":2,"name":"iron-ore","quality":"normal","comparator":"="}]'
+e ironline83 assembling-machine-1 20,87 recipe=iron-bacteria
+e ironline84 inserter 20,89 S use_filters=true filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="}]'
+e ironline85 assembling-machine-1 20,91 recipe=jellynut-processing
+e ironline86 inserter 20,93 S use_filters=true filters='[{"index":1,"name":"jellynut","quality":"normal","comparator":"="}]'
+e ironline87 iron-chest 20,94
+e ironline88 inserter 22,87 W use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+e ironline89 iron-chest 23,87
+e ironline90 inserter 22,91 W use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="},{"index":2,"name":"jellynut-seed","quality":"normal","comparator":"="}]'
+e ironline91 iron-chest 23,91
+e ironline92 medium-electric-pole 23,90
+e ironline93 medium-electric-pole 17,85

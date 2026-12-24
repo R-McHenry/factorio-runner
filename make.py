@@ -79,7 +79,7 @@ def fruit_works(l, x, F, pulp="biochamber"):
 def ore_chamber(l, x, R, metal):
     """Bacteria on bioflux: x the chamber's middle, R the ring's row above it; the ore belt runs east at R+6."""
     l.put(BC, x, R + 3, recipe=f"{metal}-bacteria-cultivation"); l.put(IN, x - 1, R + 1, "N", **filt("bioflux", "nutrients"), **when("bioflux", ">", 20)); l.put(IN, x + 1, R + 1, "S", **filt("spoilage"))
-    l.put(FI if metal == "iron" else IN, x - 1, R + 5, "N", **filt(f"{metal}-bacteria", f"{metal}-ore")); l.put(IN, x + 1, R + 5, "S", **filt(f"{metal}-bacteria"))
+    l.put(IN, x - 1, R + 5, "N", **filt(f"{metal}-bacteria", f"{metal}-ore")); l.put(IN, x + 1, R + 5, "S", **filt(f"{metal}-bacteria"))
 def smelter_v(l, x, y0, rows, first=0, kind="stone-furnace", belts=True):
     """A smelter running south: ore and fuel come down column x, plates go up the columns x-5 and x+5 into a chest each. Rows `first`..`rows` are drawn."""
     for i in range(first, rows):
