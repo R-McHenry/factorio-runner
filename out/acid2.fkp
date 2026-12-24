@@ -1,0 +1,37 @@
+fkp 3 acid2
+e acid21 pumpjack 93,-44 S
+e acid22 pipe 90,-42
+e acid23 pipe 91,-42
+e acid24 pipe 92,-42
+e acid25 pipe 93,-42
+e acid26 pipe 94,-42
+e acid27 pipe 95,-42
+e acid28 pumpjack 94,-33
+e acid29 pipe 95,-41
+e acid210 pipe 95,-40
+e acid211 pipe 95,-39
+e acid212 pipe 95,-38
+e acid213 pipe 95,-37
+e acid214 pipe 95,-36
+e acid215 pipe 95,-35
+e acid216 pumpjack 80,-28
+e acid217 pipe 81,-30
+e acid218 pipe-to-ground 80,-30 E
+e acid219 pipe-to-ground 77,-30 W
+e acid220 pipe 76,-30
+e acid221 pipe-to-ground 76,-31 S
+e acid222 pipe-to-ground 76,-40
+e acid223 pipe 76,-41
+e acid224 medium-electric-pole 90,-40
+e acid225 medium-electric-pole 92,-36
+e acid226 medium-electric-pole 83,-31
+e acid90 medium-electric-pole 83,-37
+e acid91 medium-electric-pole 85,-37
+e calc8 medium-electric-pole 85,-25
+w 0 copper acid225 acid224
+w 0 copper acid224 acid91
+w 0 copper acid226 acid90
+w 0 copper acid226 acid91
+w 0 copper acid226 calc8
+w 0 copper acid225 acid91
+w 0 copper acid224 acid90

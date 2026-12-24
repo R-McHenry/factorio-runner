@@ -505,3 +505,10 @@ c.belt([(-60, 97), (-34, 97)]); c.belt([(-12, 97), (-32, 97)]); c.belt([(-33, 97
 for y in (91, 103):
     for x in (-56, -48, -40, -32, -27, -19): c.pole(x, y)
 c.pole(-32, 98); c.write()
+# -- 32: more acid: a well falls to a third in fifty hours, and twenty fresh ones stand beside them
+v = site.layer("acid2"); v.add("pumpjack", 93, -44, "S"); v.line("pipe", 90, -42, 95, -42); v.add("pumpjack", 94, -33, "N"); v.line("pipe", 95, -41, 95, -35)
+v.add("pumpjack", 80, -28, "N"); tube(v, (81, -30), (76, -41))
+for x, y in ((90, -40), (92, -36), (83, -31)): v.pole(x, y)
+v.write()
+# -- 33: bricks for walls and furnaces, out of the net's stone
+x, y = slot((-10, 27)); b = site.layer("brick2"); b.furnaces(x, y, {z: ("stone", "stone-brick", 1200) for z in "NESW"}, {"stone": 100, "coal": 20}, ("stone-brick", "stone-brick"), chest="passive-provider-chest"); b.write(); print("    brick2", x, y)
