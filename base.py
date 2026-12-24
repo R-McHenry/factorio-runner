@@ -603,3 +603,20 @@ def port_join():
     w.begin('port_join'); w.reserved=set(); w.put('roboport',28,-108)
 S33=[lambda:(port_join(),w.poles(SP))]
 PRE.append(S33)
+def steam():
+    """the reactor's cells run out: boilers on solid fuel from the surplus gas, by the lake north of the base"""
+    w.begin('steam'); w.reserved=set(); w.strict=False
+    w.put('offshore-pump',*LAKE,W); w.fport(LAKE[0]+1,LAKE[1],'water')
+    need=[w.ins(27,-49,E)]; w.route((28,-49),N,(10,-55),W); w.b(9,-55,W,11)
+    T=[]
+    for x in (-1,3,7,11):                       # north bank: water along its south edge
+        w.put('boiler',x,-58,N); need.append(w.ins(x+1,-56,N)); need+=[w.put('steam-engine',x,y,N) for y in (-63,-68)]
+        w.put('pipe',x-1,-57); w.fluid[(x-1,-57)]='water'
+    for x in (-1,3,7):                          # south bank
+        w.put('boiler',x,-53,S); need.append(w.ins(x+1,-54,S)); need+=[w.put('steam-engine',x,y,N) for y in (-51,-46)]
+        w.put('pipe',x-1,-53); w.fluid[(x-1,-53)]='water'
+    w.pipe([(-2,-57),(-2,-53)],'water'); w.pipe([(LAKE[0]+1,LAKE[1]),(-2,-57)],'water')
+    w.poles(SP,targets=need)
+LAKE=(-10,-56)
+S34=[steam]
+PRE.append(S34)
