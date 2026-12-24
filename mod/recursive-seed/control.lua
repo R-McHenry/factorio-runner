@@ -4,7 +4,8 @@
 --   construction-robot > 0   on the green wire (on a red one it may be the stock speaking of real robots): when this comes true: lay what it holds, as ghosts, once. 1 = forced build
 --                            (trees and rocks are ordered out), 2 = plain, 3 = superforce
 --   signal-D > 0             patience: "true" means construction-robot >= D. A decider that adds one to itself while its
---                            conditions hold makes the count, so a cell waits D ticks of lasting surplus
+--                            conditions hold makes the count, so a cell waits D ticks of lasting surplus. Another page also
+--                            waits D ticks from the last one laid
 --   deconstruction-planner>0 when this comes true: order out the box signal-W by signal-H about the target
 --   signal-I > 0             ... only the inserters in it: a bench that changes its trade gets new hands, for a hand that
 --                            holds the old thing never lets go
@@ -177,7 +178,9 @@ script.on_nth_tick(15, function(ev)
       local n = e.get_signal(BUILD, G)
       if n > 0 and n >= e.get_signal(V.D, R, G) then
         local page = e.get_signal(V.P, R, G)   -- another page is another order: a page may rewrite the brain that laid it
-        if d.on ~= page and not shy(d) and deploy(d, n) then d.on = page end
+        -- the count goes on over the change of pages, so patience is also kept from the last laying
+        local rested = not d.at or game.tick - d.at >= e.get_signal(V.D, R, G)
+        if d.on ~= page and rested and not shy(d) and deploy(d, n) then d.on, d.at = page, game.tick end
       else d.on = false end
       local w = e.get_signal(WRECK, R, G) > 0
       if w then   -- another box is another order

@@ -7,7 +7,7 @@ A small mod for Factorio 2.1 (played here with Space Age on; not tried without) 
 | signal | meaning |
 |---|---|
 | construction-robot > 0 | when this comes true: lay the blueprint as ghosts, once. Another page is another order |
-| D | patience: "true" means the robot signal is at least D (a decider that counts up while its conditions hold) |
+| D | patience: "true" means the robot signal is at least D (a decider that counts up while its conditions hold); another page also waits D ticks from the last one laid |
 | P | the page of a book, 1 is the first |
 | X, Y, R | where, in tiles from the deployer, and quarter turns |
 | C > 0 | while empty: copy the book of any deployer on the same wire. A blueprint cannot hold itself, so the wire hands it down |

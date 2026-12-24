@@ -35,7 +35,8 @@ By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. T
   ate the oil works, the roboport beside them and every pole there: the base had guns only at the edge of the territory. And the lap was waiting for eight
   roboports, which need red circuits, which need the oil, which needed poles, which the lap would only have made some pages later.
 - What a lap costs, measured there: 67 minutes for eight roboports (one red-circuit stock of 100, 360 needed) and 27 for fifty robot frames.
-- `m9`: red circuits stocked to 400, assemblers 2 on the lap bench, builders as well as carriers: 15 ports at 300 instead of 325.
+- `m9` (535 minutes, `out/m9.log`): red circuits stocked to 400, assemblers 2 on the lap bench, builders as well as carriers: 15 ports at 300 instead of 325, 25 at 365
+  instead of 430. It stood still from 460: two pages of the lap had been laid within a second and the bench kept its rest order, so no more robots were made.
 - `m10`, the tape in this folder: frames on a bench of their own beside the lap; four posts of four turrets round the home, a page of the lap, so that each
   round draws again what biters took; the roboport page ends as well when red circuits run dry.
 
@@ -49,6 +50,7 @@ By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. T
 | `carpet.py` | **no mod at all**: ghosts laid once, each roboport behind a power switch that closes when the stock can pay | one cell for each delivery, 6 of 6 |
 | `replicator.py` | a cell that makes a cell: mines, smelts, assembles and lays its own copy | second cell after 14 min; first design 34 cells at 150 min; with its own robots in every cell 36 at 84 to 90 min, all the ground there was (`out/replicator.svg`) |
 | `tissue.py` | on the real map, one genome, cells that become what the stock is short of | 58 cells after 90 min: 80 drills on three ores, 114 furnaces, 6 malls, each where it was needed; when the stocks were full only the territory grew on (`out/map_tis.svg`) |
+| `solar.py` | power that follows the need: a territory cell full of panels and accumulators that copies itself only while its own batteries stand under 30 % | load raised by hand from 1.9 to 9.6 to 28.8 MW: it stood still when there was enough, and answered each rise within 2 to 4 minutes, 1 to 4 to 9 cells. For one or two minutes after each rise the load was starved (a fifth of its power). It grows too far, 51 MW for 28.8; with less patient sides 75 (`out/solar.svg`) |
 | `upgrade.py` | the second generation: a page laid *over* a cell with steel furnaces, red belts, fast arms, that then lays itself on the next cell | six smelter cells rebuilt in 45 s from one page on the first |
 | `regrow.py` | a block of nine territory cells destroyed whole, no ghosts left | the neighbours lay them again: 9 of 9 back after 7.5 min, while the edge went on growing |
 | `platform_raft.py` | a space platform whose raft copies itself to every side, out of the hub's stock, no robots | 1 to 45 rafts in 6 min, every one paid for |
@@ -111,6 +113,7 @@ What stops growth, in the order it was met
 |---|---|---|
 | lattice, flood | the stock, then construction robots | grows along its edge only |
 | replicator | logistic robots, all in the air | each cell brings 50: twice as fast |
+| main lap | pages laid 15 ticks apart when their goals were met already: the counter runs on over the change of pages; a bench kept the order of its rest page and `m9` stood still at 460 | the deployer itself keeps the patience from the last page it laid |
 | tissue | circuits held by too many malls; robots; cable; stone | malls only when circuits are short |
 | main run | poles, then packs, then the kit's 50 robots | robot works |
 | main run, later | red circuits; then the first iron row was dug out | two benches for red circuits; a third row |
