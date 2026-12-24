@@ -1,5 +1,5 @@
 # day 17: a belt of iron for the red packs' gears, a plate store by the workshop, a plant for explosives; modules for the copper drills
-from s21y
+from s21c
 on f0 repeat 5m when time >= 6m do carry coal 11 in @43,46 --name burner-mining-drill
 on f1 repeat 5m when time >= 6m do carry coal 11 in @45,50 --name burner-mining-drill
 on f2 repeat 5m when time >= 6m do carry coal 11 in @-13,72 --name burner-mining-drill

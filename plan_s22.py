@@ -7,7 +7,7 @@ DR = "18,-217 21,-217 27,-217 18,-213 21,-213 27,-213 20,-210 26,-210 29,-210 20
 MOD = "".join(f"  when have speed-module >= 3\n  carry speed-module 3 in @{c} --name electric-mining-drill\n  at +2m\n" for c in DR)
 FR = S(steel_plate=10, battery=20, electronic_circuit=30, electric_engine_unit=10); LR = S(flying_robot_frame=20, advanced_circuit=40); FL = S(steel_plate=200, copper_cable=200)
 if __name__ == "__main__": open("s22.plan", "w").write(f"""# day 17: a belt of iron for the red packs' gears, a plate store by the workshop, a plant for explosives; modules for the copper drills
-from s21y
+from s21c
 {standing()}{shop.rules()}{guns()}{LIM}{SHELF}[ when {held('s17', 's16')}
   warn "the parts are there"
 {open('out/s17.decon').read()}
