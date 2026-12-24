@@ -98,20 +98,23 @@ def raise_stage(g,shop,name,W,idle=None,wait=1500,parts=None):
             if g.lua("local n=0 for _,e in pairs(s.find_entities_filtered{to_be_deconstructed=true,force=f}) do n=n+1 end rcon.print(n)")=='0': break
     idle and idle(); k,st=lacking(g,es)
     m=g.build(es); t=0
-    for turn in range(15):
-        k={i:n for i,(n,h) in g.short().items() if i!='rocket-silo'}
+    def left():
+        k=set(g.check(es,real=True)); return [e for e in es if f"{e['n']}@{e['x']},{e['y']}" in k and e['n']!='rocket-silo']
+    for turn in range(8):
+        L=left()
+        if not L: break
+        st=g.stock(); k={i:n for i,n in bill(L).items() if st.get(i,0)<n}
         if k: g.say(name,'to make',k); shop.make(k,idle=idle)
         n0=None; same=0
         while t<wait and same<60:
-            gh={k:v for k,v in g.ghosts().items() if k!='rocket-silo'}
-            if not gh: break
-            same=same+5 if gh==n0 else 0; n0=gh
+            L=left()
+            if not L: break
+            same=same+5 if len(L)==n0 else 0; n0=len(L)
             g.run(5); t+=5; idle and idle()
         m=g.check(es) if turn<2 else []
         if m: g.build([e for e in es if f"{e['n']}@{e['x']},{e['y']}" in m]); g.run(20)
-        if not set(g.ghosts())-{'rocket-silo'}: break
-    gh=g.ghosts(); g.say(name,'stands' if not gh else f'waits on {g.short() or gh}')
-    return not gh
+    L=left(); g.say(name,'stands' if not L else f'waits on {bill(L)}')
+    return not L
 
 class Study:
     """keeps the research queue full from a list; names whose groundwork is missing wait"""
@@ -157,7 +160,7 @@ def load(g,x,y,items,idle=None,wait=900):
     return False
 class Watch:
     """what runs beside every play: research, rounds for the turrets, spares off three benches of its own; called every few seconds of the game"""
-    KEEP=[('firearm-magazine',50,700),('iron-gear-wheel',50,150),('gun-turret',5,20)]
+    KEEP=[('firearm-magazine',50,500),('iron-gear-wheel',50,200),('gun-turret',5,30),('piercing-rounds-magazine',25,600),('piercing-rounds-magazine',25,600),('gun-turret',5,30),('repair-pack',20,100)]
     def __init__(s,g,st,places,every=60): s.g=g; s.st=st; s.p=places; s.t=0; s.every=every; s.keep=list(s.KEEP); s.lab=0
     def __call__(s):
         t=s.g.tick/60
@@ -175,10 +178,11 @@ class Watch:
     def rounds(s,least=10):
         g=s.g
         a=g.lua("for _,e in pairs(s.find_entities_filtered{name='gun-turret',force=f}) do local v=e.get_inventory(defines.inventory.turret_ammo) local n=v.get_item_count() if n<6 and #s.find_entities_filtered{type='item-request-proxy',position=e.position}==0 then rcon.print(math.floor(e.position.x)..' '..math.floor(e.position.y)..' '..n) end end").split('\n')
-        st=g.stock().get('firearm-magazine',0)
+        S=g.stock(); st=S.get('firearm-magazine',0); pr=S.get('piercing-rounds-magazine',0)
         for l in sorted((l for l in a if l.strip()),key=lambda l:int(l.split()[2])):
             x,y,n=map(int,l.split())
-            if st<least-n: break
+            if n==0 and pr>=least: g.carry('piercing-rounds-magazine',least,x,y); pr-=least; continue
+            if st<least-n: continue
             g.carry('firearm-magazine',least-n,x,y); st-=least-n
         s.empty=len(a)
 SPARES={'repair-pack':200,'small-electric-pole':20,'medium-electric-pole':6}

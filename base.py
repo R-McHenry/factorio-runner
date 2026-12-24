@@ -540,3 +540,14 @@ def port_south():
     w.begin('port_south'); w.put('roboport',84,80)
 S26=[lambda:(port_south(),w.poles(SP))]
 PRE.append(S26)
+
+BENCH2=[(x,y) for y in (54,62) for x in range(130,162,4)]
+def shop2():
+    """the second workshop: sixteen faster benches under the middle port, and taps off the bus's east end beside it"""
+    w.begin('shop2')
+    for x,y in BENCH2: w.put('assembling-machine-2',x,y); w.ins(x+1,y+3,S); w.put('passive-provider-chest',x+1,y+4)
+    for lane,item,xs in (('fe1','iron-plate',(150,152,154,156,158)),('cu1','copper-plate',(150,152,154)),('gc','electronic-circuit',(150,152)),('steel','steel-plate',(150,152,154,156))):
+        for x in xs: 
+            if w.free((x,BUS[lane]-1)) or (x,BUS[lane]-1) in w.reserved: w.reserved-={(x,BUS[lane]-1),(x,BUS[lane]-2)}; w.ins(x,BUS[lane]-1,N,'fast-inserter'); w.put('passive-provider-chest',x,BUS[lane]-2,bar=13)
+S27=[lambda:(shop2(),w.poles(SP))]
+PRE.insert(PRE.index(S26),S27)
