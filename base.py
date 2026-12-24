@@ -642,3 +642,31 @@ def gas_back():
     w.begin('gas_back'); w.take(27,-49)
 S36=[gas_back]
 PRE.append(S36)
+
+ISLE=[]
+def island():
+    """a grid of its own for the coal drills: the first boiler's two engines feed nothing else, so that an overload elsewhere never slows the coal"""
+    w.begin('island'); w.reserved=set(); w.take(103,41); ISLE.clear()
+    want=[(49,50),(43,50),(55,50),(62,50)]; a=(62,50); b=(99,42); import heapq
+    d=lambda p,q:((p[0]-q[0])**2+(p[1]-q[1])**2)**.5
+    free=[(x,y) for x in range(56,101) for y in range(30,68) if w.free((x,y)) and (x,y) not in w.pointed and (x,y) not in w.fluid]
+    use=[(e['x'],e['y'],SIZE[e['n']][0]/2,SIZE[e['n']][1]/2,e['n']) for e in w.ents if SIZE[e['n']][2] in ELECTRIC]
+    def load(p):
+        c=[n for x,y,i,j,n in use if abs(p[0]+.5-x)<2.5+i and abs(p[1]+.5-y)<2.5+j]
+        return 99 if any(n in('roboport','assembling-machine-2') for n in c) else sum(.5 if n=='lab' else .1 for n in c)
+    cost={n:load(n) for n in free+[b]}
+    q=[(0,a,(a,))]; seen=set(); path=None
+    while q:
+        c,p,h=heapq.heappop(q)
+        if p==b: path=h; break
+        if p in seen: continue
+        seen.add(p)
+        for n in free+[b]:
+            if n not in seen and d(n,p)<=7.3: heapq.heappush(q,(c+1+cost[n]+.01*(7.3-d(n,p)),n,h+(n,)))
+    for x,y in [(43,50),(49,50),(55,50)]+list(path): w.put(SP,x,y,isle=True); ISLE.append((x,y))
+S37=[island]
+PRE.append(S37)
+def isle_wires(g):
+    """the island's wire, pole to pole, and none to the rest"""
+    P='{'+','.join(f'{{{x}+0.5,{y}+0.5}}' for x,y in ISLE)+'}'
+    return g.lua(f"local P={P} local c=defines.wire_connector_id.pole_copper local L=nil local n=0 for _,p in pairs(P) do local e=s.find_entity('small-electric-pole',p) if e then e.get_wire_connector(c,true).disconnect_all() end end for _,p in pairs(P) do local e=s.find_entity('small-electric-pole',p) if e and L then if e.get_wire_connector(c,true).connect_to(L.get_wire_connector(c,true)) then n=n+1 end end L=e end rcon.print(n..' of '..#P-1)")

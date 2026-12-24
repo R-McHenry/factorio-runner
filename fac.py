@@ -197,7 +197,7 @@ class World:
     # ---- poles
     def poles(w,pole='medium-electric-pole',targets=None,box=None,avoid=()):
         """Greedy: poles so that every electric thing of this stage is supplied, all joined to the poles that stand."""
-        sup,reach=SUPPLY[pole]; P=[(e['x'],e['y'],e['n']) for e in w.ents if e['n'] in SUPPLY]
+        sup,reach=SUPPLY[pole]; P=[(e['x'],e['y'],e['n']) for e in w.ents if e['n'] in SUPPLY and not e.get('isle')]
         cons=targets if targets is not None else [e for e in w.stages[w.stage] if SIZE[e['n']][2] in ELECTRIC or e['n'] in('steam-engine','steam-turbine','solar-panel')]
         def hit(px,py,s,e):
             a,b=SIZE[e['n']][:2]
@@ -228,7 +228,7 @@ class World:
             c=best[1]
             if near(c)>0 and P: made+=w.chain(c,pole)
             if w.free(c): w.put(pole,*c); made.append(c)
-            P=[(e['x'],e['y'],e['n']) for e in w.ents if e['n'] in SUPPLY]
+            P=[(e['x'],e['y'],e['n']) for e in w.ents if e['n'] in SUPPLY and not e.get('isle')]
             left_-={i for i in left_ if any(hit(x,y,SUPPLY[n][0],todo[i]) for x,y,n in P[-(len(made)):])}
         return made
     def chain(w,c,pole='medium-electric-pole'):
@@ -236,7 +236,7 @@ class World:
         reach=SUPPLY[pole][1]; made=[]
         a0,b0=SIZE[pole][:2]; off=a0/2
         for _ in range(200):
-            P=[(e['x'],e['y'],e['n']) for e in w.ents if e['n'] in SUPPLY]
+            P=[(e['x'],e['y'],e['n']) for e in w.ents if e['n'] in SUPPLY and not e.get('isle')]
             t=(c[0]+off,c[1]+off); D=lambda p,q:((p[0]-q[0])**2+(p[1]-q[1])**2)**.5
             x,y,n=min(P,key=lambda p:D(p,t)-min(reach,SUPPLY[p[2]][1])); R=min(reach,SUPPLY[n][1])
             if D((x,y),t)<=R: return made

@@ -31,7 +31,7 @@ class Game:
         def ser(e,i):
             q={'entity_number':i,'name':e['n'],'position':{'x':e['x'],'y':e['y']},'direction':e['d']}
             for k,v in e.items():
-                if k not in('n','x','y','d','t','wire','items'): q[k]=v
+                if k not in('n','x','y','d','t','wire','items','isle'): q[k]=v
             if 'items' in e: q['items']=e['items']
             return q
         bad=[]
