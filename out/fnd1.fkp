@@ -100,7 +100,7 @@ e fnd198 medium-electric-pole -12,-29
 e fnd199 medium-electric-pole -16,-34
 e fnd1100 medium-electric-pole -20,-37
 e fnd1101 medium-electric-pole -20,-44
-e fnd1102 medium-electric-pole -28,-43
+e fnd1102 medium-electric-pole -28,-44
 e fnd1103 medium-electric-pole -11,-44
 e fnd1104 medium-electric-pole -29,-51
 e fnd1105 medium-electric-pole -29,-60
@@ -109,9 +109,9 @@ e kit10 medium-electric-pole -12,-21
 w 0 copper fnd1100 fnd199
 w 0 copper fnd199 fnd198
 w 0 copper fnd1101 fnd1100
+w 0 copper fnd1104 fnd1102
 w 0 copper fnd198 kit10
 w 0 copper fnd1102 fnd1101
-w 0 copper fnd1104 fnd1102
 w 0 copper fnd1103 fnd1101
 w 0 copper fnd1105 fnd1104
 w 0 copper fnd1106 fnd1105

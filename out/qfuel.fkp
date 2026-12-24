@@ -1,0 +1,44 @@
+fkp 3 qfuel
+e qfuel1 requester-chest -5,46 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":5,"name":"battery","quality":"normal"},{"comparator":"=","count":20,"index":6,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":7,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":5,"index":8,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+e qfuel2 chemical-plant -5,43 recipe=battery
+e qfuel3 inserter -5,45 S
+e qfuel4 inserter -7,43 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"battery","type":"item"}}'
+e qfuel5 chemical-plant -2,46 E recipe=solid-fuel-from-light-oil
+e qfuel6 inserter -4,46 W
+e qfuel7 inserter -2,48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"solid-fuel","type":"item"}}'
+e qfuel8 assembling-machine-2 -5,49 S recipe=rocket-fuel
+e qfuel9 inserter -5,47
+e qfuel10 inserter -3,49 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e qfuel11 assembling-machine-2 -8,46 W recipe=flying-robot-frame
+e qfuel12 inserter -6,46 E
+e qfuel13 inserter -8,44 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+e qfuel14 passive-provider-chest -2,49
+e qfuel15 passive-provider-chest -8,43
+e qfuel16 medium-electric-pole -7,44
+e qfuel17 medium-electric-pole -3,48
+e qfuel18 pipe-to-ground 0,46 E
+e qfuel19 pipe-to-ground -10,46 W
+e qfuel20 pipe -11,46
+e qfuel21 pipe-to-ground -11,45 S
+e qfuel22 pipe-to-ground -11,41
+e qfuel23 pipe -11,40
+e qfuel24 pipe-to-ground -10,40 W
+e qfuel25 pipe-to-ground -7,40 E
+e qfuel26 pipe -6,40
+e qfuel27 pipe -6,41
+e qfuel28 pipe 0,47
+e qfuel29 pipe 0,48
+e qfuel30 pipe 0,49
+e qfuel31 pipe -1,50
+e qfuel32 pipe -1,51
+e qfuel33 pipe -2,51
+e qfuel34 pipe -3,51
+e qfuel35 pipe -4,51
+e qfuel36 pipe -5,51
+e qfuel37 pipe 0,50
+e c14 medium-electric-pole -9,41
+e c15 medium-electric-pole -9,50
+w 0 copper qfuel16 c14
+w 0 copper qfuel17 qfuel16
+w 0 copper qfuel16 c15
+w 0 copper qfuel17 c15

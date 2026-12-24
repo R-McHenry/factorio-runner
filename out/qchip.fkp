@@ -1,0 +1,34 @@
+fkp 3 qchip
+e qchip1 requester-chest 8,83 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":80,"index":4,"name":"copper-cable","quality":"normal"}],"index":1}]}'
+e qchip2 assembling-machine-2 8,80 recipe=processing-unit
+e qchip3 inserter 8,82 S
+e qchip4 inserter 6,80 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"processing-unit","type":"item"}}'
+e qchip5 assembling-machine-2 5,83 W recipe=processing-unit
+e qchip6 inserter 7,83 E
+e qchip7 inserter 5,81 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"processing-unit","type":"item"}}'
+e qchip8 assembling-machine-2 11,83 E recipe=advanced-circuit
+e qchip9 inserter 9,83 W
+e qchip10 inserter 11,85 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e qchip11 assembling-machine-2 8,86 S recipe=advanced-circuit
+e qchip12 inserter 8,84
+e qchip13 inserter 10,86 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e qchip14 passive-provider-chest 11,86
+e qchip15 passive-provider-chest 5,80
+e qchip16 medium-electric-pole 6,81
+e qchip17 medium-electric-pole 10,85
+e qchip18 pipe 8,78
+e qchip19 pipe 3,83
+e qchip20 pipe-to-ground 3,82 S
+e qchip21 pipe-to-ground 3,79
+e qchip22 pipe 3,78
+e qchip23 pipe 4,78
+e qchip24 pipe 5,78
+e qchip25 pipe 6,78
+e qchip26 pipe 7,78
+e qchip27 medium-electric-pole -11,84
+e qchip28 medium-electric-pole -2,84
+e feed116 medium-electric-pole -20,84
+w 0 copper qchip17 qchip16
+w 0 copper qchip28 qchip16
+w 0 copper qchip27 feed116
+w 0 copper qchip28 qchip27

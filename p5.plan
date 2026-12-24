@@ -1,0 +1,29 @@
+# iron without end: more foundries of our own, the science block on belts, twelve labs
+from p4
+[ (
+[ decon -22,9,-22,9
+  decon -23,8,-23,8
+  decon -3,18,-3,18
+  decon -14,-1,-14,-1
+  at +15s
+  m: paste out/mall3.fkp @0,0 ghosts
+  l: paste out/labrows.fkp @0,0 ghosts
+  g: paste out/metal2.fkp @0,0 ghosts
+  r2: paste out/road2.fkp @0,0 ghosts
+  s: paste out/sci.fkp @0,0 ghosts
+  sp: paste out/scipw.fkp @0,0 ghosts
+  r: paste out/roads.fkp @0,0 ghosts
+  when built s or time >= 2400m
+  when built g or time >= 2400m
+  when built r2 or time >= 2400m
+  when built r or time >= 2400m
+  when built l or time >= 2400m
+]
+[ on kee1 repeat 1m when alert no-research do research electric-energy-distribution-1 plastics advanced-circuit sulfur-processing
+  on kee2 repeat 1m when alert no-research do research chemical-science-pack advanced-oil-processing concrete lubricant electric-engine
+  on kee3 repeat 1m when alert no-research do research advanced-material-processing battery robotics advanced-material-processing-2 logistic-robotics
+  on kee4 repeat 1m when alert no-research do research processing-unit low-density-structure flammables rocket-fuel rocket-silo
+] )
+save p5
+stop ]
+end +2500m

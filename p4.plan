@@ -14,7 +14,8 @@ from p3
   q: paste out/qblue.fkp @0,0 ghosts
   when research concrete
   w: paste out/wet.fkp @0,0 ghosts
-  when made foundry >= 2 or time >= 1200m
+  z: paste out/fnd3.fkp @0,0 ghosts
+  when built z or time >= 1200m
 ]
 [ on kee1 repeat 1m when alert no-research do research electric-energy-distribution-1 plastics advanced-circuit sulfur-processing
   on kee2 repeat 1m when alert no-research do research chemical-science-pack advanced-oil-processing concrete lubricant electric-engine

@@ -135,7 +135,7 @@ z.belt([(-28, -45), (-28, -46)]); z.add("underground-belt", -28, -47, "N", ug="i
 z.belt([(-12, -45), (-12, -52), (-27, -52)]); z.belt([(-28, -52), (-28, -70), (-26, -70)])
 for x in (-28, -27, -26): z.add("fast-inserter", x, -71, "S")
 z.add("inserter", -29, -46, "E", **below("stone", 1000)); z.add("storage-chest", -30, -46, **requests({"stone": 1}))
-for x, y in ((-12, -29), (-16, -34), (-20, -37), (-20, -44), (-28, -43), (-11, -44), (-29, -51), (-29, -60), (-29, -69)): z.pole(x, y)
+for x, y in ((-12, -29), (-16, -34), (-20, -37), (-20, -44), (-28, -44), (-11, -44), (-29, -51), (-29, -60), (-29, -69)): z.pole(x, y)
 z.write()
 # -- 7b: with plates from lava the ore furnaces go; three of the last four make steel, and both packs come from one bench
 site.free(-26, -6, -7, 2); site.free(-6, -6, 2, 2)
@@ -158,7 +158,7 @@ def benches(name, asm, k):
     f = site.layer(name)
     f.quad(-12, 8, {"N": ("iron-gear-wheel", 200), "E": ("copper-cable", 300), "S": ("electronic-circuit", 300), "W": ("transport-belt", 300 * k)},
            {"iron-plate": 100, "copper-plate": 80, "copper-cable": 100, "iron-gear-wheel": 30}, asm=asm)
-    f.quad(-22, 8, {"N": ("assembling-machine-1", 6), "E": ("inserter", 60), "S": ("lab", 4), "W": ("electric-mining-drill", 10)},
+    f.quad(-22, 8, {"N": ("assembling-machine-1", 6), "E": ("inserter", 60), "S": ("lab", 12), "W": ("electric-mining-drill", 10)},
            {"iron-plate": 60, "iron-gear-wheel": 40, "electronic-circuit": 40, "transport-belt": 8, "inserter": 4}, asm=asm)
     f.quad(-2, 18, {"N": ("pipe", 150), "E": ("chemical-plant", 6), "S": ("assembling-machine-2", 8), "W": ("pumpjack", 1)},
            {"iron-plate": 60, "steel-plate": 40, "iron-gear-wheel": 40, "electronic-circuit": 40, "pipe": 30, "assembling-machine-1": 4}, asm=asm)
@@ -172,7 +172,9 @@ m.add("electric-mining-drill", 151, 77, "S"); m.add("electric-mining-drill", 151
 m.write()
 
 OILTECH = ["fluid-handling", "logistics", "automation-2", "fast-inserter", "plastics", "sulfur-processing", "advanced-oil-processing", "lubricant", "calcite-processing", "oil-processing", "logistic-science-pack", "steel-processing", "engine", "advanced-circuit"]
+for c in ((3, 60), (4, 60), (2, 60), (3, 51), (4, 51), (2, 51)): site.cells[c] = "kept for the roads"
 oil = district(site, "oil", (0, 44, 40, 78), OILTECH)
+for c in [c for c, e in site.cells.items() if e == 'kept for the roads']: del site.cells[c]
 j = Layer(site, "oilpw"); polechain(j, (-9, 59), (10, 58)); j.newp += oil.newp; j.rows += [f"e {q[0]} {q[3]} {q[1]},{q[2]}" for q in oil.newp]; j.write()
 # -- 9: what the oil works eat: coal along y 80, calcite along y 90 and across the plain, acid down from the wells
 c = site.layer("feed1")
@@ -206,6 +208,11 @@ tube(w, (CX + 5, CY), (15, 44)); tube(w, (CX, CY - 5), (CX + 5, CY - 1))
 tube(w, (CX, CY + 5), (18, 44)); tube(w, (CX - 5, CY), (CX - 1, CY + 5))
 polechain(w, (0, 20), (CX - 2, CY - 2))
 w.write()
+# -- 11b: a steel caster on the first iron melter
+z = site.layer("fnd3")
+z.line("pipe", -31, -43, -26, -43); z.add("foundry", -30, -40, "S", recipe="casting-steel")
+z.add("fast-inserter", -30, -37, "N", **below("steel-plate", 2400)); z.add("passive-provider-chest", -30, -36); z.pole(-27, -36)
+z.write()
 # -- 12: the second metal works, west along the same lava pipe: calcite comes and stone goes on one belt, a lane each
 g = site.layer("metal2")
 A2 = [(-36, "molten-iron-from-lava"), (-58, "molten-copper-from-lava")]
@@ -246,9 +253,41 @@ for i in range(6):
     l.add("inserter", -55, y - 1, "W"); l.add("long-handed-inserter", -55, y + 1, "W")
 for y in (17, 20, 26, 32): l.pole(-58, y); l.pole(-55, y)
 l.write()
+# -- 14b: chips beside the oil works (acid), and rocket fuel, batteries and robots (acid, light oil)
+A = "assembling-machine-2"
+def hub(L, cx, cy, ask, m):
+    """a quad whose machines may take a fluid at their outer side. m: {side: (machine, recipe, limit)}"""
+    L.add("requester-chest", cx, cy, **requests(ask))
+    P = {"N": (0, -3), "E": (3, 0), "S": (0, 3), "W": (-3, 0)}; I = {"N": (0, -1, "S"), "E": (1, 0, "W"), "S": (0, 1, "N"), "W": (-1, 0, "E")}
+    O = {"N": (-2, -3, "E"), "E": (3, 2, "N"), "S": (2, 3, "W"), "W": (-3, -2, "S")}
+    for k, (ent, r, lim) in m.items():
+        L.add(ent, cx + P[k][0], cy + P[k][1], k, recipe=r); i = I[k]; L.add("inserter", cx + i[0], cy + i[1], i[2]); i = O[k]
+        L.add("inserter", cx + i[0], cy + i[1], i[2], **below(r if r != "solid-fuel-from-light-oil" else "solid-fuel", lim))
+    L.add("passive-provider-chest", cx + 3, cy + 3); L.add("passive-provider-chest", cx - 3, cy - 3); L.pole(cx - 2, cy - 2); L.pole(cx + 2, cy + 2)
+h = site.layer("qchip")
+hub(h, 8, 83, {"electronic-circuit": 200, "advanced-circuit": 20, "plastic-bar": 40, "copper-cable": 80},
+    {"N": (A, "processing-unit", 300), "W": (A, "processing-unit", 300), "E": (A, "advanced-circuit", 200), "S": (A, "advanced-circuit", 200)})
+h.pipe(8, 78, 8, 78); p = way(site, (3, 83), (7, 78), fluid=True); main(h, p)
+polechain(h, (-20, 84), (6, 81)); h.write()
+h = site.layer("qfuel")
+hub(h, -5, 46, {"solid-fuel": 40, "iron-plate": 20, "copper-plate": 20, "steel-plate": 10, "battery": 20, "electronic-circuit": 20, "electric-engine-unit": 10, "flying-robot-frame": 5},
+    {"N": ("chemical-plant", "battery", 100), "E": ("chemical-plant", "solid-fuel-from-light-oil", 200), "S": (A, "rocket-fuel", 150), "W": (A, "flying-robot-frame", 40)})
+h.add("pipe-to-ground", 0, 46, "E"); h.add("pipe-to-ground", -10, 46, "W"); tube(h, (-11, 46), (-6, 41))
+h.line("pipe", 0, 47, 0, 49); tube(h, (-1, 50), (-5, 51)); h.add("pipe", 0, 50)
+polechain(h, (-9, 41), (-7, 44)); h.write()
+# -- 14c: the silo, its chest, and a foundry beside it that casts low density structures out of both metals
+h = site.layer("silo")
+h.add("rocket-silo", 0, -55)
+h.add("requester-chest", 0, -49, **requests({"processing-unit": 20, "rocket-fuel": 20, "plastic-bar": 60}))
+h.add("fast-inserter", 0, -50, "S"); h.add("inserter", -1, -49, "E", **filters(["plastic-bar"])); h.add("fast-inserter", -3, -50, "S")
+h.add("foundry", -4, -47, "N", recipe="casting-low-density-structure")
+h.add("inserter", -7, -48, "E", **below("low-density-structure", 150)); h.add("passive-provider-chest", -8, -48)
+h.pipe(-22, -43, -12, -43); h.pipe(-11, -43, -6, -43); h.line("pipe", -5, -43, -5, -44)
+h.line("pipe", -14, -43, -13, -43); h.line("pipe", -13, -42, -13, -41); h.pipe(-12, -41, -4, -41); h.line("pipe", -3, -41, -3, -44)
+h.pole(-7, -46); h.pole(-1, -50); h.write()
 # -- 15: calcite for the second metal works; plastic and sulfur for the science block
 r = site.layer("roads")
-KEEP = [(x, y) for x in range(-38, -12) for y in range(3, 35)]
+KEEP = [(x, y) for x in range(-38, -12) for y in range(3, 35)] + [(x, y) for x in range(2, 16) for y in range(77, 90)]
 r.add("inserter", 4, 51, "E"); print("  sulfur", road(r, way(site, (3, 51), (-76, 15), keep=KEEP)))
 r.add("inserter", 4, 60, "E"); print("  plastic", road(r, way(site, (3, 60), (-74, 15), keep=KEEP)))
 r.write()
@@ -257,3 +296,17 @@ r = site.layer("road2")
 r.add("splitter", 46, 72, "N")
 p = way(site, (45, 71), (-72, -53), first=3, keep=KEEP); print("  calcite to metal2", road(r, p[:-1] + [(-72, -54)]), p); r.add("transport-belt", -72, -53, "S")
 r.write()
+# -- 16: the benches once more, on second-tier machines, for belts, hands and poles by the hundred
+def mall3():
+    site.free(-16, 4, -8, 12); site.free(-26, 4, -18, 12); site.free(-6, 14, 2, 22); site.free(-18, -6, -10, 2)
+    f = site.layer("mall3"); A = "assembling-machine-2"
+    f.quad(-12, 8, {"N": ("iron-gear-wheel", 300), "E": ("copper-cable", 400), "S": ("electronic-circuit", 400), "W": ("transport-belt", 900)},
+           {"iron-plate": 200, "copper-plate": 100, "copper-cable": 200, "iron-gear-wheel": 60}, asm=A)
+    f.quad(-22, 8, {"N": ("assembling-machine-1", 6), "E": ("inserter", 100), "S": ("fast-inserter", 60), "W": ("long-handed-inserter", 40)},
+           {"iron-plate": 100, "iron-gear-wheel": 50, "electronic-circuit": 60, "inserter": 20}, asm=A)
+    f.quad(-2, 18, {"N": ("pipe", 200), "E": ("chemical-plant", 6), "S": ("assembling-machine-2", 12), "W": ("electric-mining-drill", 8)},
+           {"iron-plate": 100, "steel-plate": 40, "iron-gear-wheel": 50, "electronic-circuit": 50, "pipe": 30, "assembling-machine-1": 6}, asm=A)
+    f.quad(-14, -2, {"N": ("pipe-to-ground", 100), "E": ("medium-electric-pole", 80), "S": ("underground-belt", 60), "W": ("iron-stick", 200)},
+           {"iron-plate": 100, "copper-cable": 40, "steel-plate": 40, "pipe": 60, "iron-stick": 40, "transport-belt": 20}, asm=A, chest="storage-chest")
+    f.write()
+mall3()

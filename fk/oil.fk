@@ -18,14 +18,17 @@ port acid: in sulfuric-acid @(38, 75, e) rate=120/s
 port coal: in coal @(2, 66, w) rate=5/s
 port calcite: in calcite @(38, 66, e) rate=2/s
 port lube: out lubricant @(15, 45, n)
+port acidchip: out sulfuric-acid @(8, 77, s) rate=5/s
+port acidbat: out sulfuric-acid @(1, 46, w) rate=5/s
+port lightout: out light-oil @(1, 49, w) rate=10/s
 port waterout: out water @(18, 45, n) rate=20/s
-net acid: acid -> r1.in1, r2.in1, sp.in1
+net acid: acid -> r1.in1, r2.in1, sp.in1, acidchip, acidbat
 net coal: coal -> r1.feed, r2.feed, pl.feed
 net calcite: calcite -> r1.feed, r2.feed, sp.feed
 net steam: sp.out1 -> wc.in1
 net water: wc.out1 -> hc1.in1, hc2.in1, lc1.in1, lc2.in1, su.in1, waterout
 net heavy: r1.out1, r2.out1 -> hc1.in2, hc2.in2, lu.in1
-net light: hc1.out1, hc2.out1 -> lc1.in2, lc2.in2
+net light: hc1.out1, hc2.out1 -> lc1.in2, lc2.in2, lightout
 net gas: lc1.out1, lc2.out1 -> pl.in1, su.in2
 net lube: lu.out1 -> lube
 net p: pl.take rate=1/s -> cp.fill
