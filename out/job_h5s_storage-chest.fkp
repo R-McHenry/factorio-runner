@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/j5S_storage_chest_0 fast-inserter 26,14
+e +w/j5S_storage_chest_1 assembling-machine-1 26,16 recipe=storage-chest
+e +w/j5S_storage_chest_2 inserter 28,16 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"storage-chest"},"comparator":"<","constant":12}'

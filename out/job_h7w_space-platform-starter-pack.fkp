@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/j7W_space_platform_starter_pack_0 fast-inserter -51,-36 E
+e +w/j7W_space_platform_starter_pack_1 assembling-machine-2 -53,-36 recipe=space-platform-starter-pack
+e +w/j7W_space_platform_starter_pack_2 inserter -53,-38 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"space-platform-starter-pack"},"comparator":"<","constant":1}'

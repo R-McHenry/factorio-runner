@@ -36,12 +36,13 @@ def hub(dr, name, cx, cy, asks, chest="passive-provider-chest"):
 def arm(dr, part, cx, cy, side, recipe, limit, machine="assembling-machine-1", item=None, hand="inserter"):
     x, y = TURN[side](1, 0); f = {"E": "W", "S": "N", "W": "E", "N": "S"}[side]
     dr.put(part, hand, cx + x, cy + y, f)
-    x, y = TURN[side](3, 0); dr.put(part, machine, cx + x, cy + y, attrs=f"recipe={recipe}")
+    x, y = TURN[side](3, 0)
+    if machine: dr.put(part, machine, cx + x, cy + y, attrs=f"recipe={recipe}")
     x, y, f = {"E": (3, 2, "N"), "S": (2, 3, "W"), "W": (-3, -2, "S"), "N": (-2, -3, "E")}[side]
     dr.put(part, "inserter", cx + x, cy + y, f, limit_attr(item or recipe, limit))
 def hub_poles(cx, cy): return [(cx + 2, cy + 2), (cx - 2, cy - 2)]
 
-HUBS = {1: (-7, 7), 2: (-7, 17), 3: (-7, 27), 4: (26, 4), 5: (26, 13)}
+HUBS = {1: (-7, 7), 2: (-7, 17), 3: (-7, 27), 4: (26, 4), 5: (26, 13), 6: (-34, -21), 7: (-50, -36)}
 RESERVED = set().union(*(rect(x - 4, y - 4, x + 4, y + 4) for x, y in HUBS.values()))
 def hubs_ground(): return RESERVED - {(x + 2 * s, y + 2 * s) for x, y in HUBS.values() for s in (1, -1)}
 FRONTS = frozenset({(-21, -2), (-20, -2), (-37, 50), (-36, 50), (-35, 50)} | rect(-29, 44, -26, 45) | rect(-27, 54, -24, 55))      # where the second line's belts leave the mines and enter the rows
@@ -123,3 +124,18 @@ def stands_on(src, pad=0):
     """The cells a design's own machines take, for an earlier stage's poles to keep off."""
     force(research="none"); c = cells(standing_layout(elaborate(os.path.join(HERE, src))))
     return {(x + a, y + b) for x, y in c for a in range(-pad, pad + 1) for b in range(-pad, pad + 1)}
+
+def armbox(h, side):
+    """The cells of one arm but for its output hand: what a plan orders out before the arm changes its work."""
+    cx, cy = HUBS[h]; c = [TURN[side](x, y) for x in range(1, 5) for y in (-1, 0, 1)]; xs = [cx + a for a, _ in c]; ys = [cy + b for _, b in c]
+    if side in "EW": return (min(xs), min(ys), max(xs), max(ys)) if 0 else ((cx + 1 if side == "E" else cx - 4), cy - 1, (cx + 4 if side == "E" else cx - 1), cy + 1)
+    return (cx - 1, (cy + 1 if side == "S" else cy - 4), cx + 1, (cy + 4 if side == "S" else cy - 1))
+def asked(asks): return " ".join(f"{n}={c}" for n, c in asks.items())
+class Jobs:
+    """One arm of one hub that makes one thing after another: each job is a part file, and the plan lines that swap it in."""
+    def __init__(self, h, side, base, machine="assembling-machine-2", chest="requester-chest"): self.h, self.side, self.base, self.machine, self.n = h, side, base, machine, 0
+    def job(self, item, count, asks, limit=None, fresh=False, wait=True):
+        dr = Draw(f"j{self.h}{self.side}_"); arm(dr, item, *HUBS[self.h], self.side, item, limit or count, machine=self.machine, hand="fast-inserter"); f = f"job_h{self.h}{self.side.lower()}_{item}"; save(dr.layout(), f)
+        x, y = HUBS[self.h]; out = []; self.n += 1
+        if self.n > 1 or fresh: out += ["  decon %d,%d,%d,%d" % armbox(self.h, self.side), "  at +40s"]
+        return out + [f"  request @{x},{y} requester-chest {asked({**self.base, **asks})}", f"  paste out/{f}.fkp @0,0 ghosts"] + ([f"  when made {item} >= {count}"] if wait else [])

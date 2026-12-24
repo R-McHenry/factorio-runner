@@ -1,0 +1,57 @@
+# Stage 4 (written by make_rocket.py). The wet hub, the works hub, the silo and its first rockets.
+from silo_known
+on study repeat 1m when alert no-research do research research-speed-1 research-speed-2 solar-energy worker-robots-speed-2 mining-productivity-1 landfill mining-productivity-2
+[ paste out/rocket_poles.fkp @0,0 ghosts
+  paste out/taps.fkp @0,0 ghosts
+  paste out/port5.fkp @0,0 ghosts
+  when made advanced-circuit >= 1
+  at +1m
+  paste out/h1w.fkp @0,0 ghosts
+  paste out/h1s.fkp @0,0 ghosts
+  paste out/brick2.fkp @0,0 ghosts
+  upgrade @-10,7 assembling-machine-1 assembling-machine-2
+  upgrade @-7,10 assembling-machine-1 assembling-machine-2
+]
+[ at +1m      # logistic chests can be made now: steel chests at hub 5's east arm, storage chests at its south
+  decon 27,12,30,14
+  at +40s
+  request @26,13 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 pipe=40 stone-brick=20
+  paste out/job_h5e_steel-chest.fkp @0,0 ghosts
+  when made steel-chest >= 12
+  decon 25,14,27,17
+  at +40s
+  request @26,13 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 pipe=40 stone-brick=20 steel-chest=5 advanced-circuit=5
+  paste out/job_h5s_storage-chest.fkp @0,0 ghosts
+]
+[ at +2m
+  paste out/h6.fkp @0,0 ghosts
+  w: paste out/wet.fkp @0,0 ghosts
+  paste out/h6a.fkp @0,0 ghosts
+  paste out/h7.fkp @0,0 ghosts
+  paste out/h7e.fkp @0,0 ghosts
+  when built w and made concrete >= 1300
+  decon 1,24,11,25      # its requester goes to the silo
+]
+[ when made electric-engine-unit >= 200 and made processing-unit >= 200 and made concrete >= 1000
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=1000 plastic-bar=30 copper-cable=80 concrete=1000 pipe=100 processing-unit=200 electric-engine-unit=200
+  paste out/job_h7w_rocket-silo.fkp @0,0 ghosts
+  when made rocket-silo >= 1
+  s: paste out/silo.fkp @0,0 ghosts
+  when built s
+  paste out/silofeed.fkp @0,0 ghosts
+  paste out/h7s.fkp @0,0 ghosts
+  save silo_stands
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 processing-unit=10 concrete=200
+  paste out/job_h7w_cargo-landing-pad.fkp @0,0 ghosts
+  when made cargo-landing-pad >= 1
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 processing-unit=20 space-platform-foundation=60
+  paste out/job_h7w_space-platform-starter-pack.fkp @0,0 ghosts
+  when made space-platform-starter-pack >= 1
+  save pack_made
+  stop
+]
+end 3000m

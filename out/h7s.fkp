@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/r_h7s_0 fast-inserter -50,-35
+e +w/r_h7s_1 assembling-machine-2 -50,-33 recipe=space-platform-foundation
+e +w/r_h7s_2 inserter -48,-33 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"space-platform-foundation"},"comparator":"<","constant":200}'

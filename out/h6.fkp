@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/r_h6_0 requester-chest -34,-21 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":100},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":10},{"index":3,"name":"engine-unit","quality":"normal","comparator":"=","count":10},{"index":4,"name":"stone-brick","quality":"normal","comparator":"=","count":40},{"index":5,"name":"iron-ore","quality":"normal","comparator":"=","count":10},{"index":6,"name":"solid-fuel","quality":"normal","comparator":"=","count":40}]}]}'
+e +w/r_h6_1 storage-chest -31,-18
+e +w/r_h6_2 storage-chest -37,-24

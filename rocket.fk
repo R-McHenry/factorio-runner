@@ -1,0 +1,21 @@
+# Stage 4: the four fluid-fed machines of the wet hub (robots bring the rest), and solid fuel. Fluids come from the stubs the oil works left on its west side.
+import ChemPlant, Chest from "machines.fk"
+module Wet<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=$recipe> @(0, 0)
+  port fin: in @m.fluid1
+}
+pu = Wet<recipe=processing-unit> @(-31, -21, rot 1)
+rf = Wet<recipe=rocket-fuel> @(-34, -18, rot 2)
+co = Wet<recipe=concrete> @(-37, -21, rot 3)
+ee = Wet<recipe=electric-engine-unit> @(-34, -24)
+so = ChemPlant<recipe=solid-fuel-from-light-oil> @(-30, -34)
+box1 = Chest<entity=storage-chest> @(-34, -34)
+port acid: in sulfuric-acid @(-20, -20, e) rate=3/s
+port lube: in lubricant @(-20, -25, e) rate=3/s
+port light: in light-oil @(-20, -32, e) rate=15/s
+port water: in water @(-20, -28, e) rate=20/s
+net a: acid -> pu.fin
+net l: lube -> ee.fin
+net o: light -> rf.fin, so.in1
+net w: water -> co.fin
+net s: so.take -> box1.fill

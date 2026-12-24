@@ -1,0 +1,10 @@
+fkp 3 flat
+cover w
+e +w/r_h6a_0 fast-inserter -33,-21 W
+e +w/r_h6a_1 inserter -31,-19 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":260}'
+e +w/r_h6a_2 inserter -34,-20
+e +w/r_h6a_3 inserter -32,-18 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":100}'
+e +w/r_h6a_4 inserter -35,-21 E
+e +w/r_h6a_5 inserter -37,-23 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"concrete"},"comparator":"<","constant":1400}'
+e +w/r_h6a_6 inserter -34,-22 S
+e +w/r_h6a_7 inserter -36,-24 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-engine-unit"},"comparator":"<","constant":260}'

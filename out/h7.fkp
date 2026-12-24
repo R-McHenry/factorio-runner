@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/r_h7_0 requester-chest -50,-36 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":120},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":100},{"index":3,"name":"plastic-bar","quality":"normal","comparator":"=","count":30},{"index":4,"name":"copper-cable","quality":"normal","comparator":"=","count":80}]}]}'
+e +w/r_h7_1 storage-chest -47,-33
+e +w/r_h7_2 storage-chest -53,-39

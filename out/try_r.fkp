@@ -1,0 +1,61 @@
+fkp 3 flat
+cover w
+e +w/r__a_g0 pipe-to-ground -28,-21 W
+e +w/r__a_g1 pipe-to-ground -21,-21 E
+e +w/r__a_p0 pipe -29,-21 E
+e +w/r__a_p1 pipe -20,-21 E
+e +w/r__a_p2 pipe -20,-20 E
+e +w/r__l_g0 pipe-to-ground -33,-26 W
+e +w/r__l_g1 pipe-to-ground -23,-26 E
+e +w/r__l_p0 pipe -34,-26 E
+e +w/r__l_p1 pipe -22,-26 E
+e +w/r__l_p2 pipe -21,-26 E
+e +w/r__l_p3 pipe -20,-26 E
+e +w/r__l_p4 pipe -20,-25 E
+e +w/r__o_g0 pipe-to-ground -30,-36 W
+e +w/r__o_g1 pipe-to-ground -21,-36 E
+e +w/r__o_g2 pipe-to-ground -33,-16 W
+e +w/r__o_g3 pipe-to-ground -23,-16 E
+e +w/r__o_g4 pipe-to-ground -21,-19 S
+e +w/r__o_g5 pipe-to-ground -21,-29
+e +w/r__o_p0 pipe -31,-36 E
+e +w/r__o_p1 pipe -20,-36 E
+e +w/r__o_p2 pipe -20,-35 E
+e +w/r__o_p3 pipe -20,-34 E
+e +w/r__o_p4 pipe -20,-33 E
+e +w/r__o_p5 pipe -20,-32 E
+e +w/r__o_p6 pipe -34,-16 E
+e +w/r__o_p7 pipe -22,-16 E
+e +w/r__o_p8 pipe -21,-16 E
+e +w/r__o_p9 pipe -21,-17 E
+e +w/r__o_p10 pipe -21,-18 E
+e +w/r__o_p11 pipe -21,-30 E
+e +w/r__o_p12 pipe -21,-31 E
+e +w/r__o_p13 pipe -21,-32 E
+e +w/r__s_b0 transport-belt -33,-35
+e +w/r__s_b1 transport-belt -33,-36 W
+e +w/r__s_b2 transport-belt -34,-36 W
+e +w/r__s_b3 transport-belt -35,-36 W
+e +w/r__s_b4 transport-belt -36,-36 S
+e +w/r__s_b5 transport-belt -36,-35 S
+e +w/r__s_b6 transport-belt -36,-34 S
+e +w/r__s_b7 transport-belt -33,-34
+e +w/r__s_i0 inserter -34,-35
+e +w/r__s_i1 inserter -35,-34 W
+e +w/r__s_i2 inserter -32,-35 E
+e +w/r__s_i3 inserter -32,-34 E
+e +w/r__w_g0 pipe-to-ground -39,-22 S
+e +w/r__w_g1 pipe-to-ground -39,-27
+e +w/r__w_g2 pipe-to-ground -38,-28 W
+e +w/r__w_g3 pipe-to-ground -29,-28 E
+e +w/r__w_g4 pipe-to-ground -28,-28 W
+e +w/r__w_g5 pipe-to-ground -21,-28 E
+e +w/r__w_p0 pipe -39,-21 E
+e +w/r__w_p1 pipe -39,-28 E
+e +w/r__w_p2 pipe -20,-28 E
+e +w/r_box1_m_m storage-chest -34,-34
+e +w/r_co_m_m assembling-machine-2 -37,-21 W recipe=concrete
+e +w/r_ee_m_m assembling-machine-2 -34,-24 recipe=electric-engine-unit
+e +w/r_pu_m_m assembling-machine-2 -31,-21 E recipe=processing-unit
+e +w/r_rf_m_m assembling-machine-2 -34,-18 S recipe=rocket-fuel
+e +w/r_so_m_m chemical-plant -30,-34 recipe=solid-fuel-from-light-oil
