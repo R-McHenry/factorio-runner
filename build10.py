@@ -130,3 +130,21 @@ g = 'sci3'      # blue packs stopped every study: eight more makers, seven of en
 _c = [('chemical-science-pack', 1500, dict(advanced_circuit=30, engine_unit=20, sulfur=20))] * 8 + [('engine-unit', 400, dict(steel_plate=30, iron_gear_wheel=30, pipe=60))] * 7
 for i, (rc, n, r) in enumerate(_c): cell(g, 137 + 9 * (i % 5), (-60, -64, -48)[i // 5], rc, rc, n, **r)
 W.autopole(g); W.connect(g); trim(g)
+g = 'coalw'      # the eastern coal goes on by belt to the plastic plants: joins coal_n at 54,-19
+W.path(g, (147, -73), 'W', (55, -19), 'W', pad=20); W.flush(); trim(g)
+print('coalw', __import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g]))
+# ==== a second steam plant at the eastern coal: ten boilers, twenty engines (18 MW), its own ten drills, water from the lake at y=-222
+g = 'steam2'; B = 360
+best = (394, -220)      # read off the live map: the lake's south shore
+W.add(g, 'offshore-pump', *best, 'N')
+W.belt(g, [(402, -135), (B, -135), (B, -117)])
+for k in range(5):
+    x = 387 + 3 * k; W.add(g, 'electric-mining-drill', x, -137, 'S'); W.add(g, 'electric-mining-drill', x, -133, 'N')
+    y = -131 + 3 * k
+    for m, a, b in ((1, 'W', 'E'), (-1, 'E', 'W')):
+        hand(g, B + m, y, a); W.add(g, 'boiler', B + 2 * m, y, b); W.add(g, 'steam-engine', B + 6 * m, y, b); W.add(g, 'steam-engine', B + 11 * m, y, b)
+ug = lambda x, y, d: W.add(g, 'pipe-to-ground', x, y, d)
+W.add(g, 'pipe', B + 2, -133); ug(B + 1, -133, 'E'); ug(B - 1, -133, 'W'); W.add(g, 'pipe', B - 2, -133)
+W.path(g, (best[0], best[1] + 1), 'S', (B + 3, -133), 'W', kind='pipe', pad=20)
+W.autopole(g); W.connect(g); W.flush(); trim(g)
+print('steam2', __import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g]), W.unpowered(g))
