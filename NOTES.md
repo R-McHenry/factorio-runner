@@ -37,8 +37,10 @@
 | p14b | Wren went up whole (36h30) and made about 1,900 space packs; at 39h the kit's uranium ended, the base was dark for three hours, no rockets flew, and asteroids took half the ship. Saves `p14c` (570 floor in stock, nothing launched) and `p14h` (hub full) stay | given up at 49h |
 | p14d | from `p14h`, Wren again with power that lasts (solid fuel): whole within the hour, but her ten guns ate about 1,800 magazines an hour and stood empty at 39h | given up at 42h |
 | p14e | from `p14c`: power, 40 accumulators, every item of the outpost, 1,000 low density structures laid by; saves `p14d1`, `p14e` | 52h33 |
-| p14f | the bare hub takes in ship, outpost and rounds (59 slots, all used) | in work |
-| p15, p16, p17 | ship built in one go and off to Nauvis; landing and outpost; shuttle and silo there | next |
+| p14f | the bare hub takes in ship, outpost, spidertron and 1,400 magazines: 53 rockets in two and a quarter hours, 40 floor tiles lost | 56h19 |
+| p15 | the ship built in one minute from the full hub, off to Nauvis two minutes later; 1,150 magazines at the start, about 90 left at the other end, no tile and no gun lost | 56h23 |
+| p16 | the spidertron dropped, pad and port out of its trunk, the whole outpost built in 23 minutes; **military science, the eighth, made on Nauvis**; save `p16a` | 56h53 |
+| p17 | the second freighter, Robin: parts of a silo and science packs for Nauvis | in work |
 
 Rebuild order: p01 .. p11, p12, p12c, p12b, p13, p14, p14b (to its save `p14c`), p14e, p14f, p15, p16, p17.
 
@@ -65,5 +67,5 @@ A medium asteroid takes eight plain magazines. Ten guns fire at all that comes n
 The robots' stock of electronic circuits came from the loot and ran out at 40h; everything the ring made went into the recycler at its end (150,000 of them). `s27_circuits` turns the copper cable's shelf on the ring into one for circuits: 1,500 in half an hour.
 
 ## Drawn and benched, not yet played for real
-- `make_n1.py`: an outpost on Nauvis (coal, iron, copper, stone by drills into chests, the rest by robots; steam by the lake at -42,-29; military science, six labs). Bench with free goods over Nauvis: the spidertron dropped, pad and port out of its trunk, everything built, power up, packs start. `p15` loads the ship and boards the spidertron, `p16` lands.
+- (now real) `make_n1.py`: an outpost on Nauvis (coal, iron, copper, stone by drills into chests, the rest by robots; steam by the lake at -42,-29; military science, six labs). Bench with free goods over Nauvis: the spidertron dropped, pad and port out of its trunk, everything built, power up, packs start. `p15` loads the ship and boards the spidertron, `p16` lands.
 - `lua/handover.lua` moves robots from the spidertron's trunk into the first roboport by script, as a hand would: nothing is made, but it is not a robot's work.
