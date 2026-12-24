@@ -118,3 +118,19 @@ def hunt(x0, y0, x1, y1, tries=6, low=1000):
         if d > 30: go((round(bx+(X-bx)*28/d), round(by+(Y-by)*28/d)))
         fire(True); run(420)
     print("  hunt: left", len(units(x0, y0, x1, y1)), arms_left())
+def raiders(reach=45):
+    """loose biters within `reach` of our machines, grouped by 40-tile squares: [(x, y, how many)]"""
+    return jl(f"""R={{}} local g={{}} for _,u in pairs(S.find_entities_filtered{{type='unit',force='enemy'}}) do local k=math.floor(u.position.x/40)..','..math.floor(u.position.y/40) if not g[k] then g[k]={{u.position.x,u.position.y,0,u}} end g[k][3]=g[k][3]+1 end
+      for _,v in pairs(g) do if S.count_entities_filtered{{force=F,position={{v[1],v[2]}},radius={reach},type={{'assembling-machine','furnace','mining-drill','boiler','generator','chemical-plant','oil-refinery','lab','roboport','transport-belt','straight-rail','electric-pole'}},limit=1}}>0 then R[#R+1]={{math.floor(v[1]),math.floor(v[2]),v[3]}} end end""") or []
+def guard(minutes, need=40, idle=None):
+    """time moves on; whenever raiders come near, the spider goes out, shoots them and comes home for rockets"""
+    t0 = tick()
+    while tick()-t0 < minutes*3600:
+        g = sorted(raiders(), key=lambda v: -v[2])
+        g = [v for v in g if not (-30 < v[0] < 90 and -25 < v[1] < 50)] or g
+        if g and arms_left()[1] >= need and arms_left()[0] > 900:
+            print(f"  [{tick()/3600:.0f}m] raiders", g[:4]); x, y, n = g[0]; hunt(x-45, y-45, x+45, y+45, 4)
+        elif arms_left()[1] < 300 or arms_left()[0] < 2300:
+            stockup({"explosive-rocket": 500, "repair-pack": 20}, maxmin=.5); run(1200)
+        else: run(1800)
+        if idle: idle()

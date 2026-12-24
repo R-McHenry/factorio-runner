@@ -14,5 +14,47 @@ def pods():
     parts_pod(66,12,{"N":("rocket",300),"E":("explosive-rocket",400),"S":("chemical-plant",4)},{"explosives":90,"rocket":60,"iron-gear-wheel":10,"iron-plate":60,"steel-plate":40,"electronic-circuit":20,"pipe":20,"piercing-rounds-magazine":10})
 def ac_tap(n=600):
     p = Plan("advanced circuit tap"); p.ins(202, -33, W, "fast-inserter", **{**fl("advanced-circuit"), **K("advanced-circuit", n)}); p.chest(201, -33, "passive-provider-chest"); poles(p, [(202, -34)]); return p
+PL = "local pl for _,q in pairs(F.platforms) do pl=q end local s=pl.surface "
+KEEL_TILES = [(-5,-9,4,-6), (5,-5,7,6), (-8,-2,-6,3), (-5,5,4,7)]          # added to the hub's own 10x10
+KEEL = [  # name, top-left tile, way (0 N 4 E 8 S 12 W; hands: the raw way, that is where they take from), recipe
+    ("asteroid-collector",-4,-8,0,None), ("asteroid-collector",1,-8,0,None), ("inserter",-3,-5,0,None), ("inserter",2,-5,0,None),
+    ("assembling-machine-2",5,-5,0,"space-science-pack"), ("inserter",4,-4,12,None), ("inserter",4,-3,4,None),
+    ("crusher",5,0,0,"carbonic-asteroid-crushing"), ("inserter",4,0,12,None), ("inserter",4,2,4,None),
+    ("crusher",-7,0,0,"oxide-asteroid-crushing"), ("inserter",-5,0,4,None), ("inserter",-5,2,12,None),
+    ("solar-panel",-5,5,0,None), ("solar-panel",-2,5,0,None), ("solar-panel",1,5,0,None), ("solar-panel",5,4,0,None),
+    ("medium-electric-pole",-1,-5,0,None), ("medium-electric-pole",4,-1,0,None), ("medium-electric-pole",-5,1,0,None), ("medium-electric-pole",-3,4,0,None), ("medium-electric-pole",2,4,0,None)]
+WH = {"asteroid-collector":(3,3),"inserter":(1,1),"fast-inserter":(1,1),"assembling-machine-2":(3,3),"crusher":(2,3),"solar-panel":(3,3),"medium-electric-pole":(1,1)}
+def keel_tiles():
+    """the floor, as ghosts; the hub lays what the rockets bring up"""
+    return lua(PL + "local n=0 " + "".join(f"for x={a},{c} do for y={b},{d} do if s.get_tile(x,y).name~='space-platform-foundation' and #s.find_entities_filtered{{name='tile-ghost',position={{x+.5,y+.5}},radius=.4}}==0 then s.create_entity{{name='tile-ghost',inner_name='space-platform-foundation',position={{x+.5,y+.5}},force=F}} n=n+1 end end end " for a, b, c, d in KEEL_TILES) + "P(n)")
+def keel_build():
+    out = []
+    for n, x, y, d, r in KEEL:
+        w, h = WH[n]; q = f"{{{x+w/2},{y+h/2}}}"
+        out.append(lua(PL + f"if #s.find_entities_filtered{{name='{n}',position={q},radius=.3}}+#s.find_entities_filtered{{ghost_name='{n}',position={q},radius=.3}}>0 then P('is') return end local g=s.create_entity{{name='entity-ghost',inner_name='{n}',position={q},direction={d},force=F" + (f",recipe='{r}'" if r else "") + "} " + (f"if g then g.set_recipe('{r}') end " if r else "") + "P(g and 'ok' or 'no')"))
+    return out
+def keel_rules():
+    """collectors take one kind each; hands stop by the hub's count, wired red to the hub"""
+    return lua(PL + """local hub=pl.hub local C=defines.wire_connector_id.circuit_red
+      local function rule(x,y,name,k) local e=s.find_entities_filtered{name='inserter',position={x,y},radius=.4}[1] if not e then return end
+        e.get_wire_connector(C,true).connect_to(hub.get_wire_connector(C,true)) local b=e.get_or_create_control_behavior() b.circuit_enable_disable=true
+        b.circuit_condition={first_signal={type='item',name=name},comparator='<',constant=k} end
+      local L=s.find_entities_filtered{name='asteroid-collector'}
+      for _,e in pairs(L) do if #L==1 then e.set_filter(1,'carbonic-asteroid-chunk') e.set_filter(2,'oxide-asteroid-chunk') else e.set_filter(1,e.position.x<0 and 'carbonic-asteroid-chunk' or 'oxide-asteroid-chunk') e.set_filter(2,nil) end end
+      rule(-2.5,-4.5,'carbonic-asteroid-chunk',40) rule(2.5,-4.5,'oxide-asteroid-chunk',40) rule(4.5,.5,'carbon',400) rule(-4.5,.5,'ice',400) P(#L)""")
+def keel():
+    return jl(PL + "local r={hub={},ghosts={},state={},tiles=s.count_tiles_filtered{name='space-platform-foundation'}} for _,c in pairs(pl.hub.get_inventory(defines.inventory.hub_main).get_contents()) do r.hub[c.name]=c.count end for _,e in pairs(s.find_entities_filtered{type={'entity-ghost','tile-ghost'}}) do r.ghosts[e.ghost_name]=(r.ghosts[e.ghost_name] or 0)+1 end for _,e in pairs(s.find_entities_filtered{force=F}) do if e.type~='entity-ghost' and e.type~='tile-ghost' then local k=e.name..':'..(e.status or '') r.state[k]=(r.state[k] or 0)+1 end end R=r")
+def launch():
+    """the ready rocket goes to the platform with what is in it"""
+    return lua("local e=S.find_entities_filtered{name='rocket-silo'}[1] local pl for _,q in pairs(F.platforms) do pl=q end P(e.launch_rocket({type=defines.cargo_destination.station,station=pl.hub}))")
+def silo():
+    return jl("local e=S.find_entities_filtered{name='rocket-silo'}[1] local r={parts=e.rocket_parts,st=e.rocket_silo_status,ready=defines.rocket_silo_status.rocket_ready,cargo={},inp={}} local v=e.get_inventory(defines.inventory.rocket_silo_rocket) if v then for _,c in pairs(v.get_contents()) do r.cargo[c.name]=c.count end end for _,c in pairs(e.get_inventory(defines.inventory.crafter_input).get_contents()) do r.inp[c.name]=c.count end R=r")
+def war_pods():
+    parts_pod(57,12,{"N":("rocket",400),"W":("rocket",400),"E":("piercing-rounds-magazine",400),"S":("firearm-magazine",300)},{"explosives":100,"iron-plate":200,"firearm-magazine":40,"copper-plate":60,"steel-plate":40,"copper-cable":0,"electronic-circuit":0,"iron-gear-wheel":0,"iron-stick":0,"pipe":0})
+    parts_pod(66,12,{"N":("rocket",300),"E":("explosive-rocket",600),"S":("fast-inserter",30)},{"explosives":150,"rocket":60,"iron-plate":80,"iron-gear-wheel":0,"steel-plate":0,"advanced-circuit":0,"iron-stick":0,"stone":0,"stone-brick":0,"electronic-circuit":10,"inserter":10})
+    parts_pod(30,21,{"N":("explosive-rocket",600),"W":("explosive-rocket",600),"E":("construction-robot",60),"S":("explosive-rocket",600)},{"explosives":200,"rocket":120,"iron-plate":0,"flying-robot-frame":10,"electronic-circuit":20,"assembling-machine-1":0,"iron-gear-wheel":0,"steel-plate":0,"pipe":0,"inserter":0,"copper-plate":0,"transport-belt":0,"stone-brick":0,"advanced-circuit":0})
+def plain_pods():
+    """what the pods with plain chests get, asked anew"""
+    feed(30,12,{"explosives":200,"iron-plate":500,"steel-plate":50,"firearm-magazine":100,"copper-plate":100,"electronic-circuit":10}); feed(39,12,{"steel-plate":20,"processing-unit":10,"electric-engine-unit":16,"low-density-structure":20,"explosives":120,"rocket":60})
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)
