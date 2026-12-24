@@ -1,0 +1,2 @@
+fkp 3 rounds2
+e rounds2/1 inserter 24,27 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2500,"first_signal":{"name":"firearm-magazine","type":"item"}}'
