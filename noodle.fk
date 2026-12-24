@@ -214,6 +214,7 @@ cab7_2 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(-53, 18)
 cab7_3 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(5, 0)
 gear7_1 = Assembler<entity=assembling-machine-2, recipe=iron-gear-wheel> @(47, 35)
 
+labs2 = Stack<cell=LabCell4, p1=automation-science-pack, p2=logistic-science-pack, p3=military-science-pack, p4=chemical-science-pack, p5=production-science-pack, p6=utility-science-pack, p7=space-science-pack, p8=metallurgic-science-pack, n=8> @(8, -51)
 fs5 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(-66, 52)
 
 
@@ -273,6 +274,10 @@ net steel6: stq.take rate=1/s -> eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng
 net engines: eng1.take, eng2.take, eng3.take, eng4.take, eng5.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed
 net sulfur: sulf.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed
 net blue: blue1.take, blue2.take, blue3.take, blue4.take, blue5.take, blue6.take -> labs[0].i4
+net red2: labs[-1].o1 -> labs2[0].i1
+net green2: labs[-1].o2 -> labs2[0].i2
+net blue2: labs[-1].o4 -> labs2[0].i4
+net mil2: labs[-1].o3 -> labs2[0].i3
 net feore7: fe_k0.out, fe_k1.out, fe_l0.out, fe_l1.out, fe_m0.out, fe_m1.out, fe_n0.out, fe_n1.out -> fs5[0].ore_in
 net coal7: co_r0.out, co_r1.out -> fs5[0].fuel_in
 net feplate7: fs5[-1].p_out -> ec3_1.feed, ec3_2.feed, gear7_1.feed, ec1.feed

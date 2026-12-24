@@ -8,7 +8,13 @@ print("# --- day 7: circuits were starving at 16 a minute. A fourth iron row, mo
 fe = ", ".join(S.mine(f"fe_{q}", "iron-ore", 1, p, least=12) for q, p in (("k", (-34, 80)), ("l", (-34, 87)), ("m", (-26, 88)), ("n", (-14, 86))))
 ck = S.mine("co_r", "coal", 1, (42, 60), least=16)
 f5 = S.stack(12, (-22, 52)); ec = ams("ec3_", "electronic-circuit", 2, (-18, 22)); cb = ams("cab7_", "copper-cable", 3, (-16, 18)); g = ams("gear7_", "iron-gear-wheel", 1, (32, 24))
+l2 = S.stack(8, (30, -50), cell="lab", m=2)
 print(f"""
+labs2 = Stack<cell=LabCell4, p1=automation-science-pack, p2=logistic-science-pack, p3=military-science-pack, p4=chemical-science-pack, p5=production-science-pack, p6=utility-science-pack, p7=space-science-pack, p8=metallurgic-science-pack, n=8> @({l2[0]}, {l2[1]})
+more red2: labs[-1].o1 -> labs2[0].i1
+more green2: labs[-1].o2 -> labs2[0].i2
+more blue2: labs[-1].o4 -> labs2[0].i4
+more mil2: labs[-1].o3 -> labs2[0].i3
 fs5 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @({f5[0]}, {f5[1]})
 more feore7: {fe} -> fs5[0].ore_in
 more coal7: {ck} -> fs5[0].fuel_in
