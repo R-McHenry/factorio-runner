@@ -43,7 +43,7 @@ def ports():
     line = [(8, 11)]
     poles(p, [(26, 23), (31, 29), (37, 32), (45, 33), (53, 33), (61, 33), (69, 33), (77, 33), (85, 33)])          # home to 86,28
     poles(p, [(93, 33), (101, 33), (109, 33), (117, 33), (125, 33), (131, 33)])
-    poles(p, [(42, 27), (42, 20), (46, 13), (46, 5), (46, -3), (49, -11)])          # to the stone port
+    poles(p, [(42, 27), (42, 20), (46, 14), (46, 5), (46, -3), (49, -11)])          # to the stone port
     p.place()
 def smelter_frame():
     """row A: iron ore on belt y 34, 18 furnaces; row B: copper ore on belt y 44; both plates on belt y 39 (iron south lane, copper north)"""
@@ -109,5 +109,47 @@ def stone_mine():
 def fuel(n=5, item="coal"):
     for x, y in jl("R={} for _,e in pairs(S.find_entities_filtered{name='burner-mining-drill'}) do if (e.get_fuel_inventory().get_item_count())<3 then R[#R+1]={math.floor(e.position.x),math.floor(e.position.y)} end end") or []:
         fk("carry", item, str(n), "in", f"@{x},{y}")
+K = limit_kw
+def podD(w="assembling-machine-1", wreq=None):
+    """parts: inserters, belts, gears, and a second bench"""
+    p = Plan("pod D")
+    r = {"iron-plate": 60, "iron-gear-wheel": 20, "electronic-circuit": 15}; r.update(wreq or {})
+    pod(p, 30, 21, {"S": "iron-gear-wheel", "W": w, "N": "inserter", "E": "transport-belt"}, r,
+        [(-2, 3, "W", "passive-provider-chest", K("iron-gear-wheel", 100)), (-3, 2, "S", None),
+         (2, -3, "E", "passive-provider-chest", K("inserter", 60)), (3, -2, "N", None, K("transport-belt", 150))])
+    p.place()
+def podB():
+    """red packs: gears and copper by robot"""
+    p = Plan("pod B")
+    pod(p, 39, 12, {q: "automation-science-pack" for q in "NESW"}, {"copper-plate": 20, "iron-gear-wheel": 20},
+        [(2, -3, "E", "storage-chest"), (3, -2, "N", None), (-2, 3, "W", "storage-chest"), (-3, 2, "S", None)])
+    p.place()
+def podC():
+    """green packs: belts and inserters by robot"""
+    p = Plan("pod C")
+    pod(p, 48, 12, {q: "logistic-science-pack" for q in "NESW"}, {"inserter": 12, "transport-belt": 12},
+        [(2, -3, "E", "storage-chest"), (3, -2, "N", None), (-2, 3, "W", "storage-chest"), (-3, 2, "S", None)])
+    p.place()
+def labs(req):
+    return request(48, 21, req)
+def dbench(rec, n, req, maxmin=20):
+    """pod D's west machine makes n of rec"""
+    r = {"iron-plate": 60, "iron-gear-wheel": 20, "electronic-circuit": 15}; r.update(req)
+    recipe(27, 21, rec); request(30, 21, r); unstick(29, 21, rec); b = made(rec)
+    return wait(lambda: made(rec) - b >= n, maxmin, 300, f"{n} {rec}")
+def need(*items): print("  need", {i: v for i, v in stock(*items).items()})
+def copper_belt():
+    p = Plan("copper belt")
+    p.belt([(-53, 33), (-37, 33)]); p.ug(-36, 33, -31, 33)
+    p.belt([(-30, 33), (-16, 33), (-16, 47), (2, 47), (2, 45)])
+    poles(p, [(-17, 36), (-24, 34), (-30, 34), (-37, 34), (-43, 32), (-50, 32)]); p.place()
+def copper_drills(n=4):
+    p = Plan("copper drills")
+    for x, y, d in [(-42, 30, S), (-42, 34, N), (-46, 30, S), (-46, 34, N), (-49, 30, S), (-49, 34, N), (-53, 30, S), (-53, 34, N)][:n]: p.add(DR, x, y, d)
+    p.place()
+def stone_electric():
+    decon(60, -13, 65, -10); run(900)
+    p = Plan("stone")
+    p.add(DR, 59, -13, E); p.add(DR, 63, -13, W); poles(p, [(56, -9), (62, -10)]); p.place()
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); eval(a)
