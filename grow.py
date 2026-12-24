@@ -44,8 +44,10 @@ def grow_by(d, lay, t, skip, groups, off, eff, surface, work, state):
     if r is None: r = route(d, lay, t, options=Options(skip=tuple(skip), keep_off=off))
     return dataclasses.replace(r, layout=lay)
 
-def main(step, day, groups=(), research="none", tier="transport-belt", hands=("inserter", "long-handed-inserter"), pole="medium-electric-pole", fresh=False, src="noodle.fk", state="noodle.fkp", stands="kit.json", extra=(), work=None, surface=("water",)):
-    t0 = time.time(); force(research=research); write(day)
+def main(step, day, groups=(), research="none", tier="transport-belt", hands=("inserter", "long-handed-inserter"), pole="medium-electric-pole", fresh=False, src="noodle.fk", state="noodle.fkp", stands="kit.json", extra=(), work=None, surface=("water",), start=None):
+    t0 = time.time()
+    if start and "--keep" not in sys.argv: import shutil; shutil.copy(P(f"out/{start}.fkp"), P(state))      # --keep: go on from what the last try laid
+    force(research=research); write(day)
     d = elaborate(P(src)); g = read_terrain(P("ground.txt"))
     for f in d.findings:
         if not f.warning: print("  design:", f.code, f.where, f.msg[:200])
