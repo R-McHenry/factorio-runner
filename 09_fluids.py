@@ -25,8 +25,12 @@ def fluids(b, B, a2):
     rf = E(b, "oil-refinery", 7, -19, 8, w=5, h=5, recipe="advanced-oil-processing", control_behavior=dict(read_contents=True, include_in_crafting=False))
     pipes(b, [(-12, -8), (-1, -8), (-1, -3)]); pipes(b, [(-7, -9), (-7, -20), (6, -20)]); ptg(b, 7, -20, 12); ptg(b, 9, -20, 4); pipes(b, [(10, -20), (10, -20)])
     # mains: gas x 7, light x 9, heavy x 11
-    pipes(b, [(7, -14), (7, -5), (4, -5)]); pipes(b, [(9, -14), (9, -6)]); pipes(b, [(11, -14), (11, -9)])
-    ptg(b, 4, -7, 12); ptg(b, 8, -7, 4); ptg(b, 4, -9, 12); ptg(b, 10, -9, 4)
+    pipes(b, [(9, -14), (9, -6)])
+    pipes(b, [(7, -14), (7, -13)]); ptg(b, 7, -12, 0); ptg(b, 7, -8, 8); pipes(b, [(7, -7), (7, -5), (4, -5)])                    # gas dives under the western pumpjack
+    pipes(b, [(11, -14), (11, -13)]); ptg(b, 10, -13, 4); ptg(b, 5, -13, 12); pipes(b, [(4, -13), (4, -9)])                         # heavy goes west above it
+    E(b, "pumpjack", 10, -11, w=3, h=3); pipes(b, [(12, -12), (16, -12)])
+    E(b, "pumpjack", 5, -11, 8, w=3, h=3); pipes(b, [(5, -8), (5, -8)]); ptg(b, 6, -8, 12); ptg(b, 13, -8, 4); pipes(b, [(14, -8), (14, -11)])
+    ptg(b, 4, -7, 12); ptg(b, 8, -7, 4); 
     # the chemical plant
     m = B.row(0, CHEM, 1, TC, ox=-2)
     c = E(b, "chemical-plant", -1, -2, w=3, h=3, control_behavior=dict(set_recipe=True, read_contents=True, include_in_crafting=False, read_ingredients=True, **WORK))
