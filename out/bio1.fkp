@@ -116,7 +116,7 @@ e bio1113 inserter 17,71 S use_filters=true filters='[{"index":1,"name":"nutrien
 e bio1114 fast-inserter 17,67 use_filters=true filters='[{"index":1,"name":"yumako","quality":"normal","comparator":"="}]'
 e bio1115 biochamber 22,69 recipe=bioflux
 e bio1116 long-handed-inserter 23,67 S use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
-e bio1117 iron-chest 23,65
+e bio1117 storage-chest 23,65 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"spoilage","quality":"normal","comparator":"=","count":1}]}]}'
 e bio1118 inserter 21,71 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
 e bio1119 assembling-machine-1 26,69 recipe=jellynut-processing
 e bio1120 long-handed-inserter 27,67 S use_filters=true filters='[{"index":1,"name":"jellynut-seed","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]'
@@ -134,7 +134,7 @@ e bio1131 inserter 7,73 use_filters=true filters='[{"index":1,"name":"bioflux","
 e bio1132 fast-inserter 9,73 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
 e bio1133 inserter 8,77 use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
 e bio1134 fast-inserter 3,75 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
-e bio1135 iron-chest 2,75
+e bio1135 storage-chest 2,75 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"spoilage","quality":"normal","comparator":"=","count":1}]}]}'
 e bio1136 inserter 2,76
 e bio1137 assembling-machine-1 1,78 recipe=nutrients-from-spoilage
 e bio1138 inserter 3,78 W use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]'

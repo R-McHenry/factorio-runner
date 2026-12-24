@@ -71,7 +71,7 @@ def fruit_works(l, x, F, pulp="biochamber"):
     """Yumako and jellynut into one bioflux chamber between them: x..x+10, the fruit belt at F, the ring at F+6."""
     for cx, r, seed in ((x + 1, "yumako-processing", "yumako-seed"), (x + 5, "bioflux", None), (x + 9, "jellynut-processing", "jellynut-seed")):
         l.put(pulp if seed else BC, cx, F + 3, recipe=r)
-        l.put(LI, cx + 1, F + 1, "S", **filt(*([seed] if seed else []), "spoilage")); l.put(SC if seed else IC, cx + 1, F - 1, **(ask(**{seed: 1}) if seed else {}))
+        l.put(LI, cx + 1, F + 1, "S", **filt(*([seed] if seed else []), "spoilage")); l.put(SC, cx + 1, F - 1, **ask(**{seed or 'spoilage': 1}))
         l.put(IN, cx - 1, F + 5, "S", **filt("nutrients"))
         if seed: l.put(FI, cx - 1, F + 1, "N", **filt("yumako" if seed == "yumako-seed" else "jellynut"))
     for i in (F + 2, F + 4): l.put(FI, x + 3, i, "W", **filt("yumako-mash")); l.put(FI, x + 7, i, "E", **filt("jelly"))
@@ -102,7 +102,7 @@ l.belt((4, B), (36, B), (36, R), (4, R), (4, B + 1), last="N")
 fruit_works(l, 17, F, pulp=A1)
 l.put(BC, 8, 75, recipe="nutrients-from-bioflux"); l.put(IN, 7, 73, "N", **filt("bioflux", "nutrients")); l.put(FI, 9, 73, "S", **filt("nutrients")); l.put(IN, 8, 77, "N", **filt("spoilage"))
 # spoilage off the ring into a chest, one assembler turns it back into nutrients: also how the ring is started (spoilage carried into that chest)
-l.put(FI, 3, 75, "E", **filt("spoilage")); l.put(IC, 2, 75); l.put(IN, 2, 76, "N"); l.put(A1, 1, 78, recipe="nutrients-from-spoilage"); l.put(IN, 3, 78, "W", **filt("nutrients", "spoilage"))
+l.put(FI, 3, 75, "E", **filt("spoilage")); l.put(SC, 2, 75, **ask(spoilage=1)); l.put(IN, 2, 76, "N"); l.put(A1, 1, 78, recipe="nutrients-from-spoilage"); l.put(IN, 3, 78, "W", **filt("nutrients", "spoilage"))
 l.poles(); l.save()
 l = Lay("water1")      # from the plant's pipe, north round everything, into the ring from above
 for y in range(82, 61, -1): l.put("pipe", 86, y)

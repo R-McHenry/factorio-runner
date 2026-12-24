@@ -24,4 +24,5 @@ from s2
   save s3
 ]
 bio: paste out/bio1.fkp @0,0 ghosts
+game --file lua/wireup.lua surface=gleba
 end +25m
