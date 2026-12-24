@@ -34,7 +34,7 @@ Run `m4` is the same tape with shorter waits (resumed once from its own save): b
 | `prospect.py` | both: a territory that finds ore and plants mines | 95 ports, mines on iron, copper and coal in 7 min |
 | `carpet.py` | **no mod at all**: ghosts laid once, each roboport behind a power switch that closes when the stock can pay | one cell for each delivery, 6 of 6 |
 | `replicator.py` | a cell that makes a cell: mines, smelts, assembles and lays its own copy | second cell after 14 min; first design 34 cells at 150 min; with its own robots in every cell 36 at 84 to 90 min, all the ground there was (`out/replicator.svg`) |
-| `tissue.py` | on the real map, one genome, cells that become what the stock is short of | mines, iron, copper, steel furnaces and malls by need; slow after an hour, copper is short |
+| `tissue.py` | on the real map, one genome, cells that become what the stock is short of | 58 cells after 90 min: 80 drills on three ores, 114 furnaces, 6 malls, each where it was needed; when the stocks were full only the territory grew on (`out/map_tis.svg`) |
 | `upgrade.py` | the second generation: a page laid *over* a cell with steel furnaces, red belts, fast arms, that then lays itself on the next cell | six smelter cells rebuilt in 45 s from one page on the first |
 | `regrow.py` | a block of nine territory cells destroyed whole, no ghosts left | the neighbours lay them again: 9 of 9 back after 7.5 min, while the edge went on growing |
 | `platform.py` | a space platform whose raft copies itself to every side, out of the hub's stock, no robots | 1 to 45 rafts in 6 min, every one paid for |
