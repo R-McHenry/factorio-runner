@@ -16,6 +16,7 @@ on robs repeat 1m when have logistic-robot >= 5 do carry logistic-robot 5 in @29
     carry uranium-fuel-cell 80 in @-16,-14 --name steel-chest
     paste out/fuel2.fkp @0,0 ghosts
     paste out/fluids2.fkp @0,0 ghosts
+    paste out/fuel.fkp @0,0 ghosts
     paste out/robots.fkp @0,0 ghosts
     paste out/concrete.fkp @0,0 ghosts
     when made assembling-machine-2 >= 30
@@ -29,4 +30,4 @@ on robs repeat 1m when have logistic-robot >= 5 do carry logistic-robot 5 in @29
     stop
   ]
 )
-end +90m
+end +200m

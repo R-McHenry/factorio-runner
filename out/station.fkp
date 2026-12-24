@@ -1,0 +1,56 @@
+fkp 3 station
+w 0 copper e27 e28
+w 0 copper e27 e29
+w 0 copper e28 e29
+w 0 copper e27 e30
+w 0 copper e28 e30
+w 0 copper e29 e30
+w 0 copper e28 e31
+w 0 copper e29 e31
+w 0 copper e30 e31
+w 0 copper e28 e32
+w 0 copper e30 e32
+w 0 copper e27 e35
+w 0 copper e28 e35
+w 0 copper e33 e35
+w 0 copper e29 e36
+w 0 copper e30 e36
+w 0 copper e31 e36
+w 0 copper e34 e36
+e e0 inserter 4,0 E
+e e1 assembling-machine-2 6,0 recipe=space-science-pack
+e e2 inserter 6,-2
+e e3 crusher 7,-4 recipe=carbonic-asteroid-crushing
+e e4 inserter 6,-6
+e e5 asteroid-collector 6,-8 chunk-filter='[{"index":1,"name":"carbonic-asteroid-chunk"}]'
+e e6 inserter 8,-4 W filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e e7 inserter 6,2 S
+e e8 crusher 7,4 recipe=oxide-asteroid-crushing
+e e9 inserter 6,6 S
+e e10 asteroid-collector 6,8 S chunk-filter='[{"index":1,"name":"oxide-asteroid-chunk"}]'
+e e11 inserter 8,4 W filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
+e e12 inserter 8,0 E
+e e13 electric-furnace 10,0
+e e14 inserter 12,0 E
+e e15 crusher 14,0 recipe=metallic-asteroid-crushing
+e e16 inserter 15,0 E
+e e17 asteroid-collector 17,0 E chunk-filter='[{"index":1,"name":"metallic-asteroid-chunk"}]'
+e e18 inserter 13,-2 S filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e e19 solar-panel 0,-6
+e e20 solar-panel -3,-6
+e e21 solar-panel 0,-9
+e e22 solar-panel -3,-9
+e e23 solar-panel 0,5
+e e24 solar-panel -3,5
+e e25 solar-panel 0,8
+e e26 solar-panel -3,8
+e e27 medium-electric-pole 4,-5
+e e28 medium-electric-pole 8,-2
+e e29 medium-electric-pole 4,2
+e e30 medium-electric-pole 8,2
+e e31 medium-electric-pole 4,6
+e e32 medium-electric-pole 15,-2
+e e33 medium-electric-pole -5,-8
+e e34 medium-electric-pole -5,7
+e e35 medium-electric-pole 2,-8
+e e36 medium-electric-pole 2,7

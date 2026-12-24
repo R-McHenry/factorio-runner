@@ -1,0 +1,57 @@
+# the silo out of the job shop, then the station's pieces and its first launches
+from s06
+on keep repeat 30s when alert no-research do research logistic-science-pack fast-inserter steel-processing automation-2 logistics electric-energy-distribution-1 fluid-handling engine oil-gathering oil-processing plastics advanced-circuit sulfur-processing chemical-science-pack
+on keepb repeat 30s when alert no-research and research chemical-science-pack do research flammables battery advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics processing-unit advanced-material-processing concrete rocket-fuel low-density-structure solar-energy advanced-material-processing-2 research-speed-1 rocket-silo research-speed-2 worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 research-speed-3 mining-productivity-2 inserter-capacity-bonus-2 uranium-mining research-speed-2 mining-productivity-1 modules logistics-2 productivity-module speed-module efficiency-module electric-energy-accumulators solar-energy landfill bulk-inserter inserter-capacity-bonus-1
+on robs repeat 1m when have logistic-robot >= 5 do carry logistic-robot 5 in @29,-21 --name roboport
+( [ when research rocket-silo and have processing-unit >= 200 and have electric-engine-unit >= 200 and have concrete >= 1000
+    request @33,-4 requester-chest steel-plate=1000 concrete=1000 processing-unit=200 electric-engine-unit=200 pipe=100
+    decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_silo.fkp @0,0 ghosts
+    when made rocket-silo >= 1
+    decon 33,8,33,8
+    si: paste out/silo.fkp @0,0 ghosts
+    request @33,-4 requester-chest steel-plate=100 processing-unit=40 electric-engine-unit=60 low-density-structure=60 copper-plate=60 electronic-circuit=100 advanced-circuit=20 stone-brick=30 concrete=200 space-platform-foundation=60
+    request @27,2 requester-chest iron-plate=40 copper-plate=60 copper-cable=200 steel-plate=200 iron-stick=40 iron-gear-wheel=20 pipe=20
+    decon 27,1,27,1
+    decon 26,-2,28,0
+    decon 27,-3,27,-3
+    paste out/job_floor.fkp @0,0 ghosts
+    decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_pack.fkp @0,0 ghosts
+    decon 32,-4,32,-4
+    decon 29,-5,31,-3
+    decon 28,-4,28,-4
+    paste out/job_solar.fkp @0,0 ghosts
+    decon 34,-4,34,-4
+    decon 35,-5,37,-3
+    decon 38,-4,38,-4
+    paste out/job_coll.fkp @0,0 ghosts
+    when built si
+    save s07a
+    game --file platform.lua create name=station
+    when made space-platform-starter-pack >= 1
+    decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_pad.fkp @0,0 ghosts
+    when made asteroid-collector >= 3
+    decon 34,-4,34,-4
+    decon 35,-5,37,-3
+    decon 38,-4,38,-4
+    paste out/job_crush.fkp @0,0 ghosts
+    when made crusher >= 3
+    decon 34,-4,34,-4
+    decon 35,-5,37,-3
+    decon 38,-4,38,-4
+    paste out/job_efurn.fkp @0,0 ghosts
+    when used space-platform-starter-pack >= 1
+    at +2m
+    save s07
+    stop
+  ]
+)
+end +200m
