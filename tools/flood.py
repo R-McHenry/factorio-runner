@@ -12,7 +12,8 @@ ORES = ("iron-ore", "copper-ore", "coal", "stone")
 BILL = {"electric-mining-drill": 4, M: 1, "blueprint-deployer": 4, "constant-combinator": 4, "decider-combinator": 4, "area-scanner": 4, "passive-provider-chest": 2}
 
 
-def tile(parent=None, least=3000, base=1, before=None):
+def tile(parent=None, least=3000, base=1, before=None, needs=None):
+    """needs: {ore: stock} mines an ore only while the network holds less than that"""
     c = Cell()
     for i, y in enumerate((0, 3)):
         c.add(f"w{i}", "electric-mining-drill", 0, y, E), c.add(f"e{i}", "electric-mining-drill", 4, y, W)
@@ -28,6 +29,8 @@ def tile(parent=None, least=3000, base=1, before=None):
         conds = []
         for j, o in enumerate(ORES):
             g = [(o, ">=", least, "green"), ("N", "=", 0), ("B", "=", 0)] + [(n, ">=", v, "red") for n, v in BILL.items()]
+            if needs:
+                g.append((o, "<", needs[o], "red"))
             conds += [("or",) + g[0]] + g[1:] if j else g
         f = c.add(k + "if", "decider-combinator", *spots[i], **decider(conds, count=True))
         c.ents[f]["kw"]["control_behavior"]["decider_conditions"]["outputs"][0]["networks"] = {"red": False, "green": True}
