@@ -16,7 +16,9 @@ def run(g, minutes, wait=600, stop=True):
         if stop and (low > n*.4 or _lost is not None and lost > _lost+40): print(f'!!! STOPPED: {low} of {n} roboports without power, lost {lost} in all', flush=True); sys.exit(3)
         _lost = lost; t = g.tick()
         if t >= end: return t
-        g.run_to(min(end, t+10800), wait_s=wait)
+        g.run_to(min(end, t+3600), wait_s=wait)
+        import park; o = park.park(g)
+        if o and os.environ.get('SAY'): print(o)
 MAP = """local s=game.surfaces['%s'] local st=%d local L={}
 local R={['iron-ore']='i',['copper-ore']='c',coal='k',stone='s',['uranium-ore']='u',['crude-oil']='o'}
 for y=%d,%d,st do local r='' for x=%d,%d,st do local a={{x,y},{x+st,y+st}} local c='.'

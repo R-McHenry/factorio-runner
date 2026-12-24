@@ -63,7 +63,7 @@ NORTH = [(0, -1), (0, -2)]      # phase E: north of the steam plant, one column:
 PLAN.update({(0, -1): ('processing units', chem), (0, -2): ('yellow', yellow)})
 BOX = json.load(open('challenge/box.json')) if __import__('os').path.exists('challenge/box.json') else [2, 2]
 DEPOTS = 60
-OUTER = [(i, 5, 'N') for i in range(5)] + [(-1, j, 'E') for j in (0, 2, 3, 4)] + [(5, j, 'W') for j in range(5)]      # depots on the outer side of the ring street: with 21 for 47 trains an empty train held the steam plant's stop and the city went dark
+OUTER = [(i, 5, 'N') for i in range(5)] + [(-1, j, 'E') for j in (0, 2, 3, 4)] + [(5, j, 'W') for j in range(5)] + [(-1, -1, 'E'), (-1, -2, 'E'), (1, -1, 'W'), (1, -2, 'W'), (0, -3, 'S')]      # depots on the outer side of the ring street: with 21 for 47 trains an empty train held the steam plant's stop and the city went dark
 def segs(): return box_segs(0, 0, *BOX) + [q for q in box_segs(0, -2, 0, -1) if q not in box_segs(0, 0, *BOX)]
 def phase(): return [(i, j) for i in range(BOX[0]+1) for j in range(BOX[1]+1)] + NORTH
 def clean(it): return it.split('#')[0]
@@ -77,7 +77,7 @@ def stations(b):
     return r
 STACK = {'iron-ore': 50, 'copper-ore': 50, 'coal': 50, 'stone': 50, 'sulfur': 50, 'electronic-circuit': 200, 'advanced-circuit': 200, 'processing-unit': 100, 'engine-unit': 50}
 ENOUGH = {'advanced-circuit+sulfur': ('advanced-circuit', 2000), 'electronic-circuit+advanced-circuit': ('advanced-circuit', 3000), 'copper-plate+electronic-circuit': ('copper-plate', 8000), 'steel-plate+iron-plate': ('steel-plate', 5000),
-    'iron-plate+steel-plate': ('steel-plate', 5000), 'copper-plate+plastic-bar': ('plastic-bar', 6000), 'stone+stone-brick': ('stone', 5000), 'iron-plate+sulfur': ('sulfur', 1500), 'steel-plate+plastic-bar': ('steel-plate', 3000)}      # two items to a stop: it is open while the scarce one is below this
+    'iron-plate+steel-plate': ('iron-plate', 5000), 'copper-plate+plastic-bar': ('plastic-bar', 6000), 'stone+stone-brick': ('stone', 5000), 'iron-plate+sulfur': ('sulfur', 1500), 'steel-plate+plastic-bar': ('steel-plate', 3000)}      # two items to a stop: it is open while the scarce one is below this
 def stops(c, b):
     """the block's train stops.  A stop where one item is unloaded counts its chests and is open only while a whole train's load has room."""
     for (side, name), (s_, k, items) in zip(stations(b), b.st):
