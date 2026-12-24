@@ -2,8 +2,8 @@
 from lib import *
 from make_s1 import slot
 a = Lay("s11a_stock")
-TAKE = [("processing-unit", 500), ("low-density-structure", 600), ("steel-plate", 1300), ("concrete", 1300), ("holmium-ore", 400), None, ("battery", 400), ("stone", 200), ("advanced-circuit", 500), ("copper-cable", 1500),
-        ("solid-fuel", 1000), ("ice", 400), ("copper-plate", 400), ("iron-plate", 200)]
+TAKE = [("processing-unit", 1500), ("low-density-structure", 1500), ("steel-plate", 1300), ("concrete", 1300), ("holmium-ore", 400), None, ("battery", 400), ("stone", 200), ("advanced-circuit", 500), ("copper-cable", 1500),
+        ("solid-fuel", 1000), ("ice", 400), ("copper-plate", 400), ("iron-plate", 800)]
 for i, t in enumerate(TAKE):
     if t: a.ins(-27, -95 + i, "W", FAST, only=t[0], **limit(*t)); a.add(PASS, -26, -95 + i)
 a.pole((-25, -93), (-25, -86)); a.write()

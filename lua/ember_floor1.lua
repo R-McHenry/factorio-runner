@@ -1,0 +1,4 @@
+-- the floor of Ember as foundation ghosts, before its paste (written by make_s14.py): ARGS surface=platform-N
+local s, n = game.surfaces[ARGS.kv.surface], 0
+for _, c in ipairs{{-10,5},{-10,6},{-10,7},{-9,5},{-9,6},{-9,7},{-8,5},{-8,6},{-8,7},{-7,-1},{-7,0},{-7,5},{-7,6},{-7,7},{-7,8},{-6,-1},{-6,0},{-6,5},{-6,6},{-6,7},{-5,5},{-5,6},{-5,7},{-4,-7},{-4,-6},{-4,5},{-3,-7},{-3,-6},{-3,5},{-2,5},{-1,5},{0,5},{0,6},{0,7},{0,8},{1,5},{2,5},{3,-7},{3,-6},{3,5},{4,-7},{4,-6},{4,5},{5,-1},{5,0},{5,5},{5,6},{5,7},{6,-1},{6,0},{6,5},{6,6},{6,7},{7,5},{7,6},{7,7},{7,8},{8,5},{8,6},{8,7},{9,5},{9,6},{9,7},{10,5},{10,6},{10,7}} do if s.get_tile(c[1], c[2]).name == 'empty-space' then s.create_entity{name='tile-ghost', inner_name='space-platform-foundation', position={c[1]+0.5, c[2]+0.5}, force='player'} n = n + 1 end end
+rcon.print(n .. ' floor ghosts')

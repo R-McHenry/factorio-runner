@@ -67,5 +67,5 @@ w 0 copper P_-25_-93 P_-32_-90
 w 0 copper P_-46_-98 P_-47_-90
 e k1 assembling-machine-2 -52,-99 recipe=firearm-magazine
 e k2 inserter -52,-97 S
-e k3 inserter -53,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"firearm-magazine"},"constant":100,"comparator":"<"}'
-e k4 passive-provider-chest -53,-102 bar=2
+e k3 inserter -53,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"firearm-magazine"},"constant":1200,"comparator":"<"}'
+e k4 passive-provider-chest -53,-102 bar=14

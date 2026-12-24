@@ -1,0 +1,38 @@
+fkp 3 ember_guns
+w 0 copper P_-2_-5 P_-5_-5
+w 0 copper P_-2_-5 P_1_-5
+w 0 copper P_-2_4 P_-5_4
+w 0 copper P_-2_4 P_1_4
+w 0 copper P_1_-5 P_4_-5
+w 0 copper P_1_4 P_4_4
+w 0 copper P_-5_-1 P_-5_-5
+w 0 copper P_4_0 P_4_4
+w 0 copper P_0_8 P_1_4
+w 0 copper P_-5_4 P_-7_8
+w 0 copper P_-5_-1 P_-5_4
+w 0 copper P_4_4 P_7_8
+e k21 gun-turret -3,-6
+e k22 inserter -3,-5 S filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e k23 gun-turret 4,-6
+e k24 inserter 3,-5 S filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e k25 gun-turret 6,0
+e k26 inserter 4,-1 W filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e k27 gun-turret -6,0
+e k28 inserter -5,0 E filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e k29 solar-panel -9,6
+e k30 solar-panel -6,6
+e k31 solar-panel 6,6
+e k32 solar-panel 9,6
+e P_-2_-5 medium-electric-pole -2,-5
+e P_1_-5 medium-electric-pole 1,-5
+e P_-5_-5 medium-electric-pole -5,-5
+e P_4_-5 medium-electric-pole 4,-5
+e P_-5_-1 medium-electric-pole -5,-1
+e P_4_0 medium-electric-pole 4,0
+e P_-5_4 medium-electric-pole -5,4
+e P_-2_4 medium-electric-pole -2,4
+e P_1_4 medium-electric-pole 1,4
+e P_4_4 medium-electric-pole 4,4
+e P_0_8 medium-electric-pole 0,8
+e P_-7_8 medium-electric-pole -7,8
+e P_7_8 medium-electric-pole 7,8

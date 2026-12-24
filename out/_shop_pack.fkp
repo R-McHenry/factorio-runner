@@ -65,9 +65,9 @@ w 0 copper P_-50_-80 P_-54_-74
 w 0 copper P_-57_-113 P_-63_-109
 w 0 copper P_-25_-93 P_-32_-90
 w 0 copper P_-46_-98 P_-47_-90
-e k1 assembling-machine-2 -40,-99 recipe=space-platform-starter-pack
-e k2 inserter -40,-97 S
-e k3 inserter -41,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"space-platform-starter-pack"},"constant":1,"comparator":"<"}'
-e k4 passive-provider-chest -41,-102 bar=2
-e k5 inserter -39,-101
-e k6 requester-chest -39,-102 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"space-platform-foundation","quality":"normal"}],"index":1}]}'
+e k1 assembling-machine-2 -36,-99 recipe=space-platform-starter-pack
+e k2 inserter -36,-97 S
+e k3 inserter -37,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"space-platform-starter-pack"},"constant":1,"comparator":"<"}'
+e k4 passive-provider-chest -37,-102 bar=2
+e k5 inserter -35,-101
+e k6 requester-chest -35,-102 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"space-platform-foundation","quality":"normal"}],"index":1}]}'

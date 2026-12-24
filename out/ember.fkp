@@ -1,13 +1,12 @@
 fkp 3 ember
 net gate
-w gate red P_-2_-5 k2
-w gate red P_-2_-5 k5
-w gate red P_-2_-5 k7
-w gate red P_-2_-5 k9
-w gate red P_-2_-5 k11
-w gate red P_-2_-5 k13
-w gate red P_-2_-5 k16
-w gate red P_-2_-5 k19
+w gate red k2 k9
+w gate red k9 k11
+w gate red k11 k13
+w gate red k13 k16
+w gate red k16 k19
+w gate red k19 k7
+w gate red k7 k5
 w 0 copper P_-2_-5 P_-5_-5
 w 0 copper P_-2_-5 P_1_-5
 w 0 copper P_-2_4 P_-5_4
@@ -41,13 +40,13 @@ e k18 assembling-machine-2 3,6 recipe=space-science-pack
 e k19 inserter 2,4 circuit_condition='{"first_signal":{"name":"space-science-pack"},"comparator":"<","constant":2000}' circuit_enabled=true
 e k20 inserter 3,4 S
 e k21 gun-turret -3,-6
-e k22 inserter -3,-5 S filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"}]' use_filters=true
+e k22 inserter -3,-5 S filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
 e k23 gun-turret 4,-6
-e k24 inserter 3,-5 S filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"}]' use_filters=true
+e k24 inserter 3,-5 S filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
 e k25 gun-turret 6,0
-e k26 inserter 4,-1 W filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"}]' use_filters=true
+e k26 inserter 4,-1 W filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
 e k27 gun-turret -6,0
-e k28 inserter -5,0 E filters='[{"comparator":"=","index":1,"name":"piercing-rounds-magazine","quality":"normal"}]' use_filters=true
+e k28 inserter -5,0 E filters='[{"comparator":"=","index":1,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
 e k29 solar-panel -9,6
 e k30 solar-panel -6,6
 e k31 solar-panel 6,6

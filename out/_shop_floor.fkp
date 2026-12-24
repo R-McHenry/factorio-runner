@@ -67,5 +67,5 @@ w 0 copper P_-25_-93 P_-32_-90
 w 0 copper P_-46_-98 P_-47_-90
 e k1 assembling-machine-2 -60,-99 recipe=space-platform-foundation
 e k2 inserter -60,-97 S
-e k3 inserter -61,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"space-platform-foundation"},"constant":300,"comparator":"<"}'
-e k4 passive-provider-chest -61,-102 bar=6
+e k3 inserter -61,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"space-platform-foundation"},"constant":500,"comparator":"<"}'
+e k4 passive-provider-chest -61,-102 bar=8

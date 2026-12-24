@@ -62,9 +62,9 @@ w 0 copper P_-63_-115 P_-64_-122
 w 0 copper P_-50_-80 P_-54_-74
 w 0 copper P_-25_-93 P_-32_-90
 w 0 copper P_-32_-90 P_-34_-98
-e k1 fast-inserter -27,-95 W connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"processing-unit","quality":"normal"}]' logistic_condition='{"first_signal":{"name":"processing-unit"},"constant":500,"comparator":"<"}' use_filters=true
+e k1 fast-inserter -27,-95 W connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"processing-unit","quality":"normal"}]' logistic_condition='{"first_signal":{"name":"processing-unit"},"constant":1500,"comparator":"<"}' use_filters=true
 e k2 passive-provider-chest -26,-95
-e k3 fast-inserter -27,-94 W connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"low-density-structure","quality":"normal"}]' logistic_condition='{"first_signal":{"name":"low-density-structure"},"constant":600,"comparator":"<"}' use_filters=true
+e k3 fast-inserter -27,-94 W connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"low-density-structure","quality":"normal"}]' logistic_condition='{"first_signal":{"name":"low-density-structure"},"constant":1500,"comparator":"<"}' use_filters=true
 e k4 passive-provider-chest -26,-94
 e k5 fast-inserter -27,-93 W connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' logistic_condition='{"first_signal":{"name":"steel-plate"},"constant":1300,"comparator":"<"}' use_filters=true
 e k6 passive-provider-chest -26,-93
@@ -86,7 +86,7 @@ e k21 fast-inserter -27,-84 W connect_to_logistic_network=true filters='[{"compa
 e k22 passive-provider-chest -26,-84
 e k23 fast-inserter -27,-83 W connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' logistic_condition='{"first_signal":{"name":"copper-plate"},"constant":400,"comparator":"<"}' use_filters=true
 e k24 passive-provider-chest -26,-83
-e k25 fast-inserter -27,-82 W connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' logistic_condition='{"first_signal":{"name":"iron-plate"},"constant":200,"comparator":"<"}' use_filters=true
+e k25 fast-inserter -27,-82 W connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' logistic_condition='{"first_signal":{"name":"iron-plate"},"constant":800,"comparator":"<"}' use_filters=true
 e k26 passive-provider-chest -26,-82
 e P_-25_-93 medium-electric-pole -25,-93
 e P_-25_-86 medium-electric-pole -25,-86
