@@ -1,0 +1,13 @@
+fkp 3 steamshop
+inst b literal origin 0,0 rot 0
+e b/1 assembling-machine-2 139,131 recipe=steam-engine
+e b/2 fast-inserter 138,133 S
+e b/3 requester-chest 138,134 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":48},{"index":2,"name":"iron-plate","quality":"normal","comparator":"=","count":60},{"index":3,"name":"pipe","quality":"normal","comparator":"=","count":30}]}]}'
+e b/4 fast-inserter 140,133 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steam-engine"},"comparator":"<","constant":40}'
+e b/5 passive-provider-chest 140,134 bar=5
+e b/6 assembling-machine-2 135,131 recipe=boiler
+e b/7 fast-inserter 134,133 S
+e b/8 requester-chest 134,134 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone-furnace","quality":"normal","comparator":"=","count":6},{"index":2,"name":"pipe","quality":"normal","comparator":"=","count":24}]}]}'
+e b/9 fast-inserter 136,133 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"boiler"},"comparator":"<","constant":20}'
+e b/10 passive-provider-chest 136,134 bar=2
+e b/11 medium-electric-pole 133,132

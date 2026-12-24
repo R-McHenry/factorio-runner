@@ -1,0 +1,184 @@
+fkp 3 steam
+inst b literal origin 0,0 rot 0
+w 0 copper b/83 b/84
+w 0 copper b/83 b/89
+w 0 copper b/83 b/112
+w 0 copper b/84 b/85
+w 0 copper b/84 b/90
+w 0 copper b/85 b/86
+w 0 copper b/86 b/92
+w 0 copper b/89 b/95
+w 0 copper b/90 b/91
+w 0 copper b/90 b/96
+w 0 copper b/92 b/98
+w 0 copper b/95 b/101
+w 0 copper b/95 b/157
+w 0 copper b/96 b/97
+w 0 copper b/96 b/102
+w 0 copper b/98 b/104
+w 0 copper b/101 b/113
+w 0 copper b/102 b/103
+w 0 copper b/102 b/115
+w 0 copper b/104 b/119
+w 0 copper b/112 b/114
+w 0 copper b/114 b/116
+w 0 copper b/115 b/117
+w 0 copper b/116 b/118
+w 0 copper b/156 b/157
+e b/1 fast-inserter 19,91 S
+e b/2 boiler 19,90
+e b/3 steam-engine 19,86
+e b/4 steam-engine 19,81
+e b/5 fast-inserter 19,93
+e b/6 boiler 19,94 S
+e b/7 steam-engine 19,98
+e b/8 steam-engine 19,103
+e b/9 fast-inserter 22,91 S
+e b/10 boiler 22,90
+e b/11 steam-engine 22,86
+e b/12 steam-engine 22,81
+e b/13 fast-inserter 22,93
+e b/14 boiler 22,94 S
+e b/15 steam-engine 22,98
+e b/16 steam-engine 22,103
+e b/17 fast-inserter 26,91 S
+e b/18 boiler 26,90
+e b/19 steam-engine 26,86
+e b/20 steam-engine 26,81
+e b/21 fast-inserter 26,93
+e b/22 boiler 26,94 S
+e b/23 steam-engine 26,98
+e b/24 steam-engine 26,103
+e b/25 fast-inserter 29,91 S
+e b/26 boiler 29,90
+e b/27 steam-engine 29,86
+e b/28 steam-engine 29,81
+e b/29 fast-inserter 29,93
+e b/30 boiler 29,94 S
+e b/31 steam-engine 29,98
+e b/32 steam-engine 29,103
+e b/33 fast-inserter 33,91 S
+e b/34 boiler 33,90
+e b/35 steam-engine 33,86
+e b/36 steam-engine 33,81
+e b/37 fast-inserter 33,93
+e b/38 boiler 33,94 S
+e b/39 steam-engine 33,98
+e b/40 steam-engine 33,103
+e b/41 fast-inserter 36,91 S
+e b/42 boiler 36,90
+e b/43 steam-engine 36,86
+e b/44 steam-engine 36,81
+e b/45 fast-inserter 36,93
+e b/46 boiler 36,94 S
+e b/47 steam-engine 36,98
+e b/48 steam-engine 36,103
+e b/49 fast-inserter 40,91 S
+e b/50 boiler 40,90
+e b/51 steam-engine 40,86
+e b/52 steam-engine 40,81
+e b/53 fast-inserter 40,93
+e b/54 boiler 40,94 S
+e b/55 steam-engine 40,98
+e b/56 steam-engine 40,103
+e b/57 fast-inserter 43,91 S
+e b/58 boiler 43,90
+e b/59 steam-engine 43,86
+e b/60 steam-engine 43,81
+e b/61 fast-inserter 43,93
+e b/62 boiler 43,94 S
+e b/63 steam-engine 43,98
+e b/64 steam-engine 43,103
+e b/65 fast-inserter 47,91 S
+e b/66 boiler 47,90
+e b/67 steam-engine 47,86
+e b/68 steam-engine 47,81
+e b/69 fast-inserter 47,93
+e b/70 boiler 47,94 S
+e b/71 steam-engine 47,98
+e b/72 steam-engine 47,103
+e b/73 fast-inserter 50,91 S
+e b/74 boiler 50,90
+e b/75 steam-engine 50,86
+e b/76 steam-engine 50,81
+e b/77 fast-inserter 50,93
+e b/78 boiler 50,94 S
+e b/79 steam-engine 50,98
+e b/80 steam-engine 50,103
+e b/81 pipe 24,90
+e b/82 pipe 24,94
+e b/83 medium-electric-pole 24,84
+e b/84 medium-electric-pole 24,91
+e b/85 medium-electric-pole 24,93
+e b/86 medium-electric-pole 24,100
+e b/87 pipe 31,90
+e b/88 pipe 31,94
+e b/89 medium-electric-pole 31,84
+e b/90 medium-electric-pole 31,91
+e b/91 medium-electric-pole 31,93
+e b/92 medium-electric-pole 31,100
+e b/93 pipe 38,90
+e b/94 pipe 38,94
+e b/95 medium-electric-pole 38,84
+e b/96 medium-electric-pole 38,91
+e b/97 medium-electric-pole 38,93
+e b/98 medium-electric-pole 38,100
+e b/99 pipe 45,90
+e b/100 pipe 45,94
+e b/101 medium-electric-pole 45,84
+e b/102 medium-electric-pole 45,91
+e b/103 medium-electric-pole 45,93
+e b/104 medium-electric-pole 45,100
+e b/105 pipe 17,90
+e b/106 pipe 16,90
+e b/107 pipe 16,91
+e b/108 pipe 16,92
+e b/109 pipe 16,93
+e b/110 pipe 16,94
+e b/111 pipe 17,94
+e b/112 medium-electric-pole 17,84
+e b/113 medium-electric-pole 52,84
+e b/114 medium-electric-pole 17,91
+e b/115 medium-electric-pole 52,91
+e b/116 medium-electric-pole 17,93
+e b/117 medium-electric-pole 52,93
+e b/118 medium-electric-pole 17,100
+e b/119 medium-electric-pole 52,100
+e b/120 transport-belt 53,92 W
+e b/121 transport-belt 52,92 W
+e b/122 transport-belt 51,92 W
+e b/123 transport-belt 50,92 W
+e b/124 transport-belt 49,92 W
+e b/125 transport-belt 48,92 W
+e b/126 transport-belt 47,92 W
+e b/127 transport-belt 46,92 W
+e b/128 transport-belt 45,92 W
+e b/129 transport-belt 44,92 W
+e b/130 transport-belt 43,92 W
+e b/131 transport-belt 42,92 W
+e b/132 transport-belt 41,92 W
+e b/133 transport-belt 40,92 W
+e b/134 transport-belt 39,92 W
+e b/135 transport-belt 38,92 W
+e b/136 transport-belt 37,92 W
+e b/137 transport-belt 36,92 W
+e b/138 transport-belt 35,92 W
+e b/139 transport-belt 34,92 W
+e b/140 transport-belt 33,92 W
+e b/141 transport-belt 32,92 W
+e b/142 transport-belt 31,92 W
+e b/143 transport-belt 30,92 W
+e b/144 transport-belt 29,92 W
+e b/145 transport-belt 28,92 W
+e b/146 transport-belt 27,92 W
+e b/147 transport-belt 26,92 W
+e b/148 transport-belt 25,92 W
+e b/149 transport-belt 24,92 W
+e b/150 transport-belt 23,92 W
+e b/151 transport-belt 22,92 W
+e b/152 transport-belt 21,92 W
+e b/153 transport-belt 20,92 W
+e b/154 transport-belt 19,92 W
+e b/155 transport-belt 18,92 W
+e b/156 medium-electric-pole 36,71
+e b/157 medium-electric-pole 38,79

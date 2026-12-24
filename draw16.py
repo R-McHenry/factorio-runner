@@ -1,0 +1,21 @@
+"""draw16.py: 36 MW of steam on home's coal, for the day the fuel cells run out (about 14h50): twenty boilers, forty engines, one coal belt between."""
+from draw15 import *
+sh_ = W.layer("steamshop")
+bench(sh_, 139, 131, "steam-engine", 40, dict(iron_gear_wheel=48, iron_plate=60, pipe=30), bar=5)
+bench(sh_, 135, 131, "boiler", 20, dict(stone_furnace=6, pipe=24), bar=2)
+sh_.cover(MP); sh_.write()
+sp = W.layer("steam"); B = 92; COL = [19, 22, 26, 29, 33, 36, 40, 43, 47, 50]; GAP = [24, 31, 38, 45]
+for x in COL:
+    sp.put("fast-inserter", x, B - 1, "S"); sp.put("boiler", x, B - 2, "N"); sp.put("steam-engine", x, B - 6, "N"); sp.put("steam-engine", x, B - 11, "N")
+    sp.put("fast-inserter", x, B + 1, "N"); sp.put("boiler", x, B + 2, "S"); sp.put("steam-engine", x, B + 6, "N"); sp.put("steam-engine", x, B + 11, "N")
+for g in GAP:
+    for y in (B - 2, B + 2): sp.put("pipe", g, y)
+    for y in (B - 8, B - 1, B + 1, B + 8): sp.put(MP, g, y)
+for x, y in ((17, B - 2), (16, B - 2), (16, B - 1), (16, B), (16, B + 1), (16, B + 2), (17, B + 2)): sp.put("pipe", x, y)
+for y in (B - 8, B - 1, B + 1, B + 8): sp.put(MP, 17 if abs(y - B) > 1 else 17, y); sp.put(MP, 52, y)
+sp.path([(53, B), (18, B)])
+sp.cover(MP); sp.write()
+pp = W.layer("steamport"); pp.put("roboport", 57, 100); pp.cover(MP); pp.write()
+sf = W.layer("steamfeed")
+swap(sf, "splitter", 62, 54, "N"); wander(sf, (62, 53), (54, B), last="W", box=(36, 50, 100, 110)); sf.write()
+sw = W.layer("steamwater"); pipes(sw, [(168, 146), (168, 162), (16, 162), (16, B + 3)]); sw.write()
