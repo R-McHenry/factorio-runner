@@ -1,0 +1,47 @@
+# oil, bricks, red circuits, blue packs
+from s03
+on keep repeat 30s when alert no-research do research oil-processing plastics advanced-circuit sulfur-processing chemical-science-pack research-speed-1 concrete flammables battery research-speed-2 mining-productivity-1 modules
+( [ request @33,-4 requester-chest iron-plate=60 iron-gear-wheel=40 electronic-circuit=40 pipe=40 steel-plate=60 stone-brick=30 copper-plate=20 inserter=10 assembling-machine-1=6
+    request @27,2 requester-chest iron-plate=60 copper-plate=60 copper-cable=60 stone=40 steel-plate=20 iron-stick=40
+    paste out/coal_n.fkp @0,0 ghosts
+    paste out/co3.fkp @0,0 ghosts
+    paste out/brick.fkp @0,0 ghosts
+    paste out/port5.fkp @0,0 ghosts
+    paste out/water.fkp @0,0 ghosts
+    decon 2,8,3,9
+    decon 1,31,2,31
+    decon 26,2,26,2
+    decon 23,1,25,3
+    decon 22,2,22,2
+    paste out/job_stick.fkp @0,0 ghosts
+    decon 27,3,27,3
+    decon 26,4,28,6
+    decon 27,7,27,7
+    paste out/job_pole.fkp @0,0 ghosts
+    paste out/job_asm2.fkp @0,0 ghosts
+    paste out/job_jack.fkp @0,0 ghosts
+    paste out/job_refinery.fkp @0,0 ghosts
+    when made pumpjack >= 3
+    paste out/crude.fkp @0,0 ghosts
+    paste out/gas.fkp @0,0 ghosts
+    paste out/redc.fkp @0,0 ghosts
+    paste out/blue1.fkp @0,0 ghosts
+    decon 34,-4,34,-4
+    decon 35,-5,37,-3
+    decon 38,-4,38,-4
+    paste out/job_tank.fkp @0,0 ghosts
+    when made assembling-machine-2 >= 12
+    when research oil-processing
+    decon 32,-4,32,-4
+    decon 29,-5,31,-3
+    decon 28,-4,28,-4
+    paste out/job_chem.fkp @0,0 ghosts
+    paste out/sulfur.fkp @0,0 ghosts
+    paste out/plastic.fkp @0,0 ghosts
+    request @45,-10 requester-chest automation-science-pack=30 logistic-science-pack=30 chemical-science-pack=30
+    when made chemical-science-pack >= 10
+    save s04
+    stop
+  ]
+)
+end +60m

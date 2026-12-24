@@ -1,127 +1,127 @@
 fkp 3 circ4
 w 0 copper kit/10 kit/12
-w 0 copper kit/10 kit/11
 w 0 copper kit/10 plant/87
-w 0 copper kit/11 kit/13
+w 0 copper kit/10 kit/11
 w 0 copper kit/11 kit/12
+w 0 copper kit/11 kit/13
 w 0 copper kit/12 kit/14
 w 0 copper kit/12 kit/15
 w 0 copper kit/12 kit/13
 w 0 copper kit/13 kit/14
 w 0 copper kit/13 ports/157
+w 0 copper kit/14 kit/16
 w 0 copper kit/14 ports/157
 w 0 copper kit/14 kit/15
-w 0 copper kit/14 kit/16
-w 0 copper kit/15 kit/16
 w 0 copper kit/15 mall_a/117
+w 0 copper kit/15 kit/16
 w 0 copper plant/87 plant/88
 w 0 copper plant/88 plant/89
 w 0 copper plant/89 plant/90
 w 0 copper plant/90 plant/91
-w 0 copper mall_a/117 mall_a/118
 w 0 copper mall_a/117 mall_a/120
+w 0 copper mall_a/117 mall_a/118
 w 0 copper mall_a/118 mall_a/120
 w 0 copper mall_a/118 mall_a/119
-w 0 copper mall_a/119 sci1/762
+w 0 copper mall_a/119 sci1/749
 w 0 copper mall_a/119 ports/155
-w 0 copper kiln/137 lab1/152
-w 0 copper kiln/137 mall_a/120
 w 0 copper kiln/137 kiln/138
+w 0 copper kiln/137 mall_a/120
+w 0 copper kiln/137 lab1/152
 w 0 copper lab1/152 lab1/153
 w 0 copper lab1/152 lab1/154
+w 0 copper lab1/153 mall_b/447
 w 0 copper lab1/153 lab1/154
-w 0 copper lab1/153 mall_b/460
-w 0 copper lab1/154 mall_b/460
-w 0 copper lab1/154 labs2/745
-w 0 copper lab1/154 m_belt/464
-w 0 copper ports/155 sci1/763
+w 0 copper lab1/154 mall_b/447
+w 0 copper lab1/154 labs2/732
+w 0 copper lab1/154 m_belt/451
+w 0 copper ports/155 sci1/749
+w 0 copper ports/155 sci1/750
 w 0 copper ports/155 ports/156
-w 0 copper ports/155 sci1/762
-w 0 copper ports/156 sci1/763
+w 0 copper ports/156 sci1/750
 w 0 copper ports/157 ports/158
 w 0 copper ports/158 ports/159
+w 0 copper fe1/170 fe_mine1/432
 w 0 copper fe1/170 fe1/171
-w 0 copper fe1/170 fe_mine1/445
-w 0 copper fe1/170 fe2/799
-w 0 copper co1/423 co1/424
-w 0 copper co1/423 fe_main/449
-w 0 copper co1/423 ports/159
-w 0 copper co1/424 co1/425
-w 0 copper co1/425 co1/426
-w 0 copper co1/426 co2/429
-w 0 copper co1/427 co1/428
-w 0 copper co1/427 ports/159
-w 0 copper co1/428 fe1/170
-w 0 copper co1/428 fe2/800
-w 0 copper co1/428 fe1/171
-w 0 copper fe_m1/444 ports/158
-w 0 copper fe_m1/444 ports/159
-w 0 copper fe_mine1/445 fe_mine1/446
-w 0 copper fe_mine1/445 fe_mine1/447
-w 0 copper fe_mine1/446 fe_mine1/447
-w 0 copper fe_mine1/446 fe_mine1/448
-w 0 copper fe_mine1/447 fe_mine2/775
-w 0 copper fe_mine1/447 fe_mine1/448
-w 0 copper fe_mine1/448 fe_mine2/774
-w 0 copper fe_main/449 ports/159
-w 0 copper mall_b/459 ports/156
-w 0 copper mall_b/459 ports/155
-w 0 copper mall_b/460 stone/728
-w 0 copper m_belt/464 mall_b/460
-w 0 copper m_belt/464 stone/728
-w 0 copper cu1/534 cu2/869
-w 0 copper cu1/534 cu1/535
-w 0 copper cu1/534 cu1/718
-w 0 copper cu1/534 cu_mine1/719
-w 0 copper cu1/535 cu2/870
-w 0 copper cu1/535 cu1/718
-w 0 copper cu1/718 fe1/170
-w 0 copper cu_mine1/719 port4/765
-w 0 copper cu_mine1/719 cu_mine1/720
-w 0 copper cu_mine1/720 cu_mine1/721
-w 0 copper cu_mine1/720 port4/765
-w 0 copper cu_mine1/720 cu_mine1/722
-w 0 copper cu_mine1/721 cu_mine2/786
-w 0 copper cu_mine1/721 cu_mine1/722
-w 0 copper cu_mine1/722 cu_mine1/723
-w 0 copper cu_mine1/723 cu_mine2/787
-w 0 copper cu_main/724 kit/15
-w 0 copper cu_main/724 kit/16
-w 0 copper stone/728 stone/729
-w 0 copper stone/729 stone/730
-w 0 copper labs2/745 labs2/746
-w 0 copper labs2/745 stone/728
-w 0 copper labs2/746 stone/728
-w 0 copper fe_mine2/774 fe_mine2/777
-w 0 copper fe_mine2/774 fe_mine2/775
-w 0 copper fe_mine2/774 fe_mine2/776
-w 0 copper fe_mine2/775 fe_mine2/776
-w 0 copper fe_mine2/776 fe_mine2/777
-w 0 copper cu_mine2/786 cu_mine2/789
-w 0 copper cu_mine2/787 cu_mine2/788
-w 0 copper fe2/799 fe3/834
-w 0 copper fe2/799 fe2/800
-w 0 copper fe2/800 fe3/835
-w 0 copper fe3/834 fe3/835
-w 0 copper cu2/869 cu2/870
-w 0 copper cu2/869 cu_mine1/719
-w 0 copper cu2/870 cu3/905
-w 0 copper cu3/904 cu3/905
-w 0 copper cu3/904 cu_mine1/720
-w 0 copper cu3/904 cu_mine1/722
-w 0 copper circ1/938 circ3/956
-w 0 copper circ1/938 ports/158
-w 0 copper circ1/938 circ2/947
-w 0 copper circ1/938 fe_main/449
-w 0 copper circ1/939 kit/13
-w 0 copper circ1/939 ports/157
-w 0 copper circ2/947 circ3/956
-w 0 copper circ2/947 cu_main/724
-w 0 copper circ3/956 circ4/965
-w 0 copper circ3/956 circ3/957
-w 0 copper circ3/957 circ4/965
-w 0 copper circ3/957 circ4/966
-w 0 copper circ4/965 circ4/966
+w 0 copper fe1/170 fe2/786
+w 0 copper co1/410 ports/159
+w 0 copper co1/410 fe_main/436
+w 0 copper co1/410 co1/411
+w 0 copper co1/411 co1/412
+w 0 copper co1/412 co1/413
+w 0 copper co1/413 co2/416
+w 0 copper co1/414 ports/159
+w 0 copper co1/414 co1/415
+w 0 copper co1/415 fe1/170
+w 0 copper co1/415 fe1/171
+w 0 copper co1/415 fe2/787
+w 0 copper fe_m1/431 ports/159
+w 0 copper fe_m1/431 ports/158
+w 0 copper fe_mine1/432 fe_mine1/433
+w 0 copper fe_mine1/432 fe_mine1/434
+w 0 copper fe_mine1/433 fe_mine1/435
+w 0 copper fe_mine1/433 fe_mine1/434
+w 0 copper fe_mine1/434 fe_mine2/762
+w 0 copper fe_mine1/434 fe_mine1/435
+w 0 copper fe_mine1/435 fe_mine2/761
+w 0 copper fe_main/436 ports/159
+w 0 copper mall_b/446 ports/156
+w 0 copper mall_b/446 ports/155
+w 0 copper mall_b/447 stone/715
+w 0 copper m_belt/451 mall_b/447
+w 0 copper m_belt/451 stone/715
+w 0 copper cu1/521 cu2/856
+w 0 copper cu1/521 cu1/522
+w 0 copper cu1/521 cu_mine1/706
+w 0 copper cu1/521 cu1/705
+w 0 copper cu1/522 cu2/857
+w 0 copper cu1/522 cu1/705
+w 0 copper cu1/705 fe1/170
+w 0 copper cu_mine1/706 port4/752
+w 0 copper cu_mine1/706 cu_mine1/707
+w 0 copper cu_mine1/707 cu_mine1/708
+w 0 copper cu_mine1/707 cu_mine1/709
+w 0 copper cu_mine1/707 port4/752
+w 0 copper cu_mine1/708 cu_mine1/709
+w 0 copper cu_mine1/708 cu_mine2/773
+w 0 copper cu_mine1/709 cu_mine1/710
+w 0 copper cu_mine1/710 cu_mine2/774
+w 0 copper cu_main/711 kit/16
+w 0 copper cu_main/711 kit/15
+w 0 copper stone/715 stone/716
+w 0 copper stone/716 stone/717
+w 0 copper labs2/732 stone/715
+w 0 copper labs2/732 labs2/733
+w 0 copper labs2/733 stone/715
+w 0 copper fe_mine2/761 fe_mine2/762
+w 0 copper fe_mine2/761 fe_mine2/763
+w 0 copper fe_mine2/761 fe_mine2/764
+w 0 copper fe_mine2/762 fe_mine2/763
+w 0 copper fe_mine2/763 fe_mine2/764
+w 0 copper cu_mine2/773 cu_mine2/776
+w 0 copper cu_mine2/774 cu_mine2/775
+w 0 copper fe2/786 fe2/787
+w 0 copper fe2/786 fe3/821
+w 0 copper fe2/787 fe3/822
+w 0 copper fe3/821 fe3/822
+w 0 copper cu2/856 cu_mine1/706
+w 0 copper cu2/856 cu2/857
+w 0 copper cu2/857 cu3/892
+w 0 copper cu3/891 cu_mine1/709
+w 0 copper cu3/891 cu3/892
+w 0 copper cu3/891 cu_mine1/707
+w 0 copper circ1/925 circ2/934
+w 0 copper circ1/925 circ3/943
+w 0 copper circ1/925 ports/158
+w 0 copper circ1/925 fe_main/436
+w 0 copper circ1/926 ports/157
+w 0 copper circ1/926 kit/13
+w 0 copper circ2/934 circ3/943
+w 0 copper circ2/934 cu_main/711
+w 0 copper circ3/943 circ3/944
+w 0 copper circ3/943 circ4/952
+w 0 copper circ3/944 circ4/952
+w 0 copper circ3/944 circ4/953
+w 0 copper circ4/952 circ4/953
 e kit/10 medium-electric-pole 8,11
 e kit/11 medium-electric-pole 10,14
 e kit/12 medium-electric-pole 14,14
@@ -150,66 +150,66 @@ e ports/158 medium-electric-pole 10,33
 e ports/159 medium-electric-pole 10,39
 e fe1/170 medium-electric-pole -11,53
 e fe1/171 medium-electric-pole -6,53
-e co1/423 medium-electric-pole 18,42
-e co1/424 medium-electric-pole 26,45
-e co1/425 medium-electric-pole 32,48
-e co1/426 medium-electric-pole 32,52
-e co1/427 medium-electric-pole 3,44
-e co1/428 medium-electric-pole -3,50
-e co2/429 medium-electric-pole 41,52
-e fe_m1/444 medium-electric-pole 4,33
-e fe_mine1/445 medium-electric-pole -11,61
-e fe_mine1/446 medium-electric-pole -11,63
-e fe_mine1/447 medium-electric-pole -14,69
-e fe_mine1/448 medium-electric-pole -6,69
-e fe_main/449 medium-electric-pole 18,40
-e mall_b/459 medium-electric-pole 42,4
-e mall_b/460 medium-electric-pole 41,-6
-e m_belt/464 medium-electric-pole 41,-5
-e cu1/534 medium-electric-pole -26,53
-e cu1/535 medium-electric-pole -21,53
-e cu1/718 medium-electric-pole -18,53
-e cu_mine1/719 medium-electric-pole -31,46
-e cu_mine1/720 medium-electric-pole -34,38
-e cu_mine1/721 medium-electric-pole -40,38
-e cu_mine1/722 medium-electric-pole -34,34
-e cu_mine1/723 medium-electric-pole -40,28
-e cu_main/724 medium-electric-pole 21,22
-e stone/728 medium-electric-pole 49,-6
-e stone/729 medium-electric-pole 58,-6
-e stone/730 medium-electric-pole 62,-6
-e labs2/745 medium-electric-pole 48,-12
-e labs2/746 medium-electric-pole 48,-13
-e sci1/762 medium-electric-pole 37,16
-e sci1/763 medium-electric-pole 42,11
-e port4/765 medium-electric-pole -36,46
-e fe_mine2/774 medium-electric-pole -6,78
-e fe_mine2/775 medium-electric-pole -14,78
-e fe_mine2/776 medium-electric-pole -14,81
-e fe_mine2/777 medium-electric-pole -6,81
-e cu_mine2/786 medium-electric-pole -49,38
-e cu_mine2/787 medium-electric-pole -49,28
-e cu_mine2/788 medium-electric-pole -52,28
-e cu_mine2/789 medium-electric-pole -52,38
-e fe2/799 medium-electric-pole -11,44
-e fe2/800 medium-electric-pole -6,44
-e fe3/834 medium-electric-pole -11,35
-e fe3/835 medium-electric-pole -6,35
-e cu2/869 medium-electric-pole -26,44
-e cu2/870 medium-electric-pole -21,44
-e cu3/904 medium-electric-pole -26,35
-e cu3/905 medium-electric-pole -21,35
-e circ1/938 medium-electric-pole 17,34
-e circ1/939 medium-electric-pole 11,25
-e circ2/947 medium-electric-pole 18,30
-e circ3/956 medium-electric-pole 24,30
-e circ3/957 medium-electric-pole 28,32
-e circ4/958 fast-inserter 32,27
-e circ4/959 assembling-machine-1 32,29 recipe=copper-cable
-e circ4/960 fast-inserter 31,31
-e circ4/961 fast-inserter 33,31
-e circ4/962 assembling-machine-1 32,33 recipe=electronic-circuit
-e circ4/963 inserter 32,35 S
-e circ4/964 inserter 30,33 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e circ4/965 medium-electric-pole 30,32
-e circ4/966 medium-electric-pole 30,30
+e co1/410 medium-electric-pole 18,42
+e co1/411 medium-electric-pole 26,45
+e co1/412 medium-electric-pole 32,48
+e co1/413 medium-electric-pole 32,52
+e co1/414 medium-electric-pole 3,44
+e co1/415 medium-electric-pole -3,50
+e co2/416 medium-electric-pole 41,52
+e fe_m1/431 medium-electric-pole 4,33
+e fe_mine1/432 medium-electric-pole -11,61
+e fe_mine1/433 medium-electric-pole -11,63
+e fe_mine1/434 medium-electric-pole -14,69
+e fe_mine1/435 medium-electric-pole -6,69
+e fe_main/436 medium-electric-pole 18,40
+e mall_b/446 medium-electric-pole 42,4
+e mall_b/447 medium-electric-pole 41,-6
+e m_belt/451 medium-electric-pole 41,-5
+e cu1/521 medium-electric-pole -26,53
+e cu1/522 medium-electric-pole -21,53
+e cu1/705 medium-electric-pole -18,53
+e cu_mine1/706 medium-electric-pole -31,46
+e cu_mine1/707 medium-electric-pole -34,38
+e cu_mine1/708 medium-electric-pole -40,38
+e cu_mine1/709 medium-electric-pole -34,34
+e cu_mine1/710 medium-electric-pole -40,28
+e cu_main/711 medium-electric-pole 21,22
+e stone/715 medium-electric-pole 49,-6
+e stone/716 medium-electric-pole 58,-6
+e stone/717 medium-electric-pole 62,-6
+e labs2/732 medium-electric-pole 48,-12
+e labs2/733 medium-electric-pole 48,-13
+e sci1/749 medium-electric-pole 37,16
+e sci1/750 medium-electric-pole 42,11
+e port4/752 medium-electric-pole -36,46
+e fe_mine2/761 medium-electric-pole -6,78
+e fe_mine2/762 medium-electric-pole -14,78
+e fe_mine2/763 medium-electric-pole -14,81
+e fe_mine2/764 medium-electric-pole -6,81
+e cu_mine2/773 medium-electric-pole -49,38
+e cu_mine2/774 medium-electric-pole -49,28
+e cu_mine2/775 medium-electric-pole -52,28
+e cu_mine2/776 medium-electric-pole -52,38
+e fe2/786 medium-electric-pole -11,44
+e fe2/787 medium-electric-pole -6,44
+e fe3/821 medium-electric-pole -11,35
+e fe3/822 medium-electric-pole -6,35
+e cu2/856 medium-electric-pole -26,44
+e cu2/857 medium-electric-pole -21,44
+e cu3/891 medium-electric-pole -26,35
+e cu3/892 medium-electric-pole -21,35
+e circ1/925 medium-electric-pole 17,34
+e circ1/926 medium-electric-pole 11,25
+e circ2/934 medium-electric-pole 18,30
+e circ3/943 medium-electric-pole 24,30
+e circ3/944 medium-electric-pole 28,32
+e circ4/945 fast-inserter 32,27
+e circ4/946 assembling-machine-1 32,29 recipe=copper-cable
+e circ4/947 fast-inserter 31,31
+e circ4/948 fast-inserter 33,31
+e circ4/949 assembling-machine-1 32,33 recipe=electronic-circuit
+e circ4/950 inserter 32,35 S
+e circ4/951 inserter 30,33 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e circ4/952 medium-electric-pole 30,32
+e circ4/953 medium-electric-pole 30,30

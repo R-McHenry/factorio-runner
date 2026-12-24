@@ -29,7 +29,7 @@ W.belt('fe_main', [(0, 34), (0, 36), (32, 36)])
 for x in (18,):
     hand('fe_main', x, 37, 'N', 'fast-inserter', **limit('iron-plate', 400)); W.add('fe_main', 'passive-provider-chest', x, 38)
 # coal: mine row y=54
-W.belt('co_belt', [(41, 54), (33, 54)]); W.belt('co_belt2', [(59, 54), (42, 54)])
+W.belt('co_belt', [(41, 54), (33, 54)]); W.belt('co_belt2', [(46, 54), (42, 54)])
 for x in (36, 39):
     for y, d in ((52, 'S'), (56, 'N')): W.add('co1' if x == 36 else 'co2', 'electric-mining-drill', x, y, d)
 COALSPLIT = (2, 60)
@@ -128,19 +128,22 @@ frame('shop', R4, iron_plate=40, iron_gear_wheel=40, electronic_circuit=40, pipe
 for d in 'WSE':
     site('shop', *R4, d, 'pipe', 1, build=False, out='passive-provider-chest')
 W.autopole('shop')
+for k in list(W.groups['kiln']):
+    if 'pole' not in W.ents[k]['name']: pass
 
-JOBS = {'job_long': ('W', 'long-handed-inserter', 20), 'job_under': ('S', 'underground-belt', 20), 'job_split': ('E', 'splitter', 10),
+JOBS = {'job_fast': ('W', 'fast-inserter', 40), 'job_tank': ('E', 'storage-tank', 3), 'job_steelfurnace': ('E', 'steel-furnace', 24), 'job_long': ('W', 'long-handed-inserter', 20), 'job_under': ('S', 'underground-belt', 20), 'job_split': ('E', 'splitter', 10),
  'job_asm2': ('W', 'assembling-machine-2', 10), 'job_ptg': ('S', 'pipe-to-ground', 30), 'job_chest': ('E', 'steel-chest', 10),
  'job_chem': ('W', 'chemical-plant', 5), 'job_refinery': ('S', 'oil-refinery', 2), 'job_jack': ('E', 'pumpjack', 3)}
 for n, (d, r, k) in JOBS.items(): job(n, R4, d, r, k)
+job('job_stick', R1, 'W', 'iron-stick', 100); job('job_pole', R1, 'S', 'medium-electric-pole', 60)
 def clear3(R, d):
     """plan lines that order out the two hands and the machine of one side"""
     rx, ry = R; dx, dy = D[d]
     return [f'decon {rx+k*dx},{ry+k*dy},{rx+k*dx},{ry+k*dy}' if k != 3 else f'decon {rx+3*dx-1},{ry+3*dy-1},{rx+3*dx+1},{ry+3*dy+1}' for k in (1, 3, 5)]
 def swap(R, d, new): return clear3(R, d) + [f'paste out/{new}.fkp @0,0 ghosts']
+W.flush()
 # steel: plates off the iron main, coal off the coal belt
 
-W.flush()
 def steel(X=19, Y=53):
     g = 'steel'
     smelter(g, X, Y, [0], 'steel-plate'); W.rm(X, Y - 9, X, Y - 9)
@@ -153,3 +156,79 @@ def steel(X=19, Y=53):
     W.belt('steel_s', [(26, 53), (X + 1, 53)])
     W.autopole(g)
 steel()
+W.flush()
+# ==== p04: a coal line north, bricks, oil
+for k in [k for k in W.groups['kiln'] if 'pole' not in W.ents[k]['name']]: W.rmkey(k)
+for c in [c for c, v in W.reserve.items() if v == 'mains' and c[0] > 40]: W.reserve.pop(c)
+g = 'coal_n'
+W.belt(g, [(53, 62), (53, 43)])
+for y in (61, 58, 55, 52): 
+    for dx, d in ((-2, 'E'), (2, 'W')): W.add('co3', 'electric-mining-drill', 53 + dx, y, d)
+P(g, (53, 42), 'N', (54, -7), 'N'); W.belt(g, [(54, -8), (54, -17)])
+W.autopole('co3')
+g = 'brick'
+for dy, oy, od, y in ((-15, -14, 'N', -15), (-10, -12, 'S', -10)):
+    W.add(g, 'electric-mining-drill', 59, y, 'W'); W.add(g, 'stone-furnace', 57, y); hand(g, 55, y, 'W'); hand(g, 56, oy, od, **limit('stone-brick', 1000))
+W.add(g, 'storage-chest', 56, -13); W.autopole(g)
+W.add('port5', 'roboport', 29, -21); W.autopole('port5')
+# crude, refineries, the four pipes over them
+g = 'crude'
+for x in (6, 11, 16): 
+    for a in range(-1, 2):
+        for b in range(-1, 2): W.reserve.pop((x + a, -10 + b), None)
+    W.add(g, 'pumpjack', x, -10); W.add(g, 'pipe', x + 1, -12)
+def pipes(g, x0, y0, x1, y1):
+    for x in range(min(x0, x1), max(x0, x1) + 1):
+        for y in range(min(y0, y1), max(y0, y1) + 1):
+            if W.at(x, y) is None: W.add(g, 'pipe', x, y)
+def dive(g, x, y0, y1):
+    """a pipe-to-ground pair up or down a column: open ends at y0 and y1, looking outward"""
+    lo, hi = min(y0, y1), max(y0, y1); W.add(g, 'pipe-to-ground', x, lo, 'N'); W.add(g, 'pipe-to-ground', x, hi, 'S')
+pipes(g, 7, -13, 17, -13); dive(g, 12, -14, -19)
+RX = (2, 12)
+pipes(g, RX[0] + 1, -20, RX[-1] + 11, -20)
+BUS = dict(gas=-28, heavy=-30, light=-32, water=-34)
+for x in RX: W.add(g, 'oil-refinery', x, -24, recipe='basic-oil-processing'); W.add(g, 'pipe', x + 1, -21); W.add(g, 'pipe', x + 2, -27)
+pipes('gas', 4, -28, 34, -28)
+# water
+W.add('water', 'offshore-pump', -11, -49, 'W')
+P('water', (-10, -49), 'E', (-5, -34), 'S', kind='pipe')
+pipes('water', -5, -34, 34, -34)
+def plant2(g, x, recipe, ins, out=None, mach='chemical-plant', **a):
+    """a chemical plant at x over the pipes, fluids from below: ins = [(side, bus)], out = (side, bus)"""
+    W.add(g, mach, x, -38, 'S', recipe=recipe, **a)
+    for sx, b in ins:
+        if b == 'water': pipes(g, x + sx, -36, x + sx, -35)
+        else: dive(g, x + sx, -36, BUS[b] - 1)
+    if out: W.add(g, 'pipe', x + 1, -40); W.add(g, 'pipe', x + 2, -40); dive(g, x + 2, -39, BUS[out] - 1)
+plant2('sulfur', 17, 'sulfur', [(1, 'water'), (-1, 'gas')])
+hand('sulfur', 17, -40, 'S', **limit('sulfur', 300)); W.add('sulfur', 'storage-chest', 17, -41)
+plant2('plastic', 27, 'plastic-bar', [(-1, 'gas')])
+hand('plastic', 27, -40, 'N'); hand('plastic', 29, -38, 'W', **limit('plastic-bar', 600)); W.add('plastic', 'storage-chest', 30, -38)
+for x in (2, 7, 12, 21, 32):       # room kept for the crackers, the acid and the lubricant
+    for a in range(-1, 3):
+        for b in range(-41, -34): W.reserve[(x + a, b)] = 'chem'
+P('coal_n', (54, -18), 'N', (34, -41), 'W', avoid=[(x, y) for x in range(-5, 44) for y in range(-36, -26)]); W.belt('coal_n', [(33, -41), (26, -41)])
+for q_ in ('crude', 'sulfur', 'plastic'): W.autopole(q_)
+# red circuits and blue packs
+RC, B1 = (45, 20), (45, 8)
+g = 'redc'
+frame(g, RC, copper_cable=120, electronic_circuit=60, plastic_bar=60)
+for d in 'WNES': site(g, *RC, d, 'advanced-circuit', 300, mach='assembling-machine-2', inn='fast-inserter', out='passive-provider-chest')
+g = 'blue1'
+frame(g, B1, sulfur=20, advanced_circuit=60, engine_unit=30, steel_plate=30, iron_gear_wheel=30, pipe=40)
+for d, r in (('W', 'engine-unit'), ('N', 'chemical-science-pack'), ('S', 'chemical-science-pack'), ('E', 'engine-unit')): site(g, *B1, d, r, 60, mach='assembling-machine-2')
+W.autopole('redc'); W.autopole('blue1')
+
+
+import re
+def expand(text):
+    """plan shorthand: `swap R1 W job` = order out that side's hands and machine and paste the new one"""
+    out = []
+    for l in text.split('\n'):
+        m = re.match(r'(\s*)swap (\w+) (\w) (\w+)', l)
+        if m: out += [m[1] + z for z in swap(globals()[m[2]], m[3], m[4])]
+        else: out.append(l)
+    return '\n'.join(out)
+import glob
+for f in glob.glob(os.path.join(HERE, 'plans', '*.plan')): open(os.path.join(HERE, os.path.basename(f)), 'w').write(expand(open(f).read()))
