@@ -1,0 +1,47 @@
+# --- day 11: iron from the far west, for the home field is running dry; and more blue circuits
+rp_w1 = Port @(-52, 62)
+rp_w2 = Port @(-100, 74)
+rp_w3 = Port @(-140, 92)
+fe_wa0 = Drill<item=iron-ore> @(-156, 75, rot 1)
+fe_wa1 = Drill<item=iron-ore> @(-152, 75, rot 3)
+fe_wa2 = Drill<item=iron-ore> @(-156, 78, rot 1)
+fe_wa3 = Drill<item=iron-ore> @(-152, 78, rot 3)
+fe_wa4 = Drill<item=iron-ore> @(-156, 81, rot 1)
+fe_wa5 = Drill<item=iron-ore> @(-152, 81, rot 3)
+fe_wa6 = Drill<item=iron-ore> @(-156, 84, rot 1)
+fe_wa7 = Drill<item=iron-ore> @(-152, 84, rot 3)
+fe_wb0 = Drill<item=iron-ore> @(-149, 76, rot 1)
+fe_wb1 = Drill<item=iron-ore> @(-145, 76, rot 3)
+fe_wb2 = Drill<item=iron-ore> @(-149, 79, rot 1)
+fe_wb3 = Drill<item=iron-ore> @(-145, 79, rot 3)
+fe_wb4 = Drill<item=iron-ore> @(-149, 82, rot 1)
+fe_wb5 = Drill<item=iron-ore> @(-145, 82, rot 3)
+fe_wb6 = Drill<item=iron-ore> @(-149, 85, rot 1)
+fe_wb7 = Drill<item=iron-ore> @(-145, 85, rot 3)
+co_u0 = Drill<item=coal> @(53, 59, rot 2)
+co_u1 = Drill<item=coal> @(53, 63)
+ec11_1 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(37, -70)
+ec11_2 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(30, -81)
+cab11_1 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(23, -70)
+cab11_2 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(24, -81)
+cab11_3 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(24, -86)
+pu3 = FluidMaker<recipe=processing-unit, entity=assembling-machine-2> @(39, -65)
+pu4 = FluidMaker<recipe=processing-unit, entity=assembling-machine-2> @(48, -66)
+gun80 = GunTurret @(-162, 70)
+gun81 = GunTurret @(-162, 88)
+gun82 = GunTurret @(-140, 66)
+gun83 = GunTurret @(-138, 100)
+
+fs7 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(-100, 92)
+fs8 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(-72, 92)
+more feore11: fe_wa0.out, fe_wa1.out, fe_wa2.out, fe_wa3.out, fe_wa4.out, fe_wa5.out, fe_wa6.out, fe_wa7.out, fe_wb0.out, fe_wb1.out, fe_wb2.out, fe_wb3.out, fe_wb4.out, fe_wb5.out, fe_wb6.out, fe_wb7.out -> fs7[0].ore_in, fs8[0].ore_in
+more coal11: co_u0.out, co_u1.out -> fs7[0].fuel_in, fs8[0].fuel_in
+more feplate4: fs7[-1].p_out ->
+more feplate11: fs8[-1].p_out -> ec11_1.feed, ec11_2.feed
+more cuplate9: -> cab11_1.feed, cab11_2.feed, cab11_3.feed
+more cable11: cab11_1.take, cab11_2.take, cab11_3.take -> ec11_1.feed, ec11_2.feed
+more circuit11: ec11_1.take, ec11_2.take -> pu3.feed, pu4.feed, pu1.feed, pu2.feed
+more rcirc: -> pu3.feed, pu4.feed
+more acid: -> pu3.fin, pu4.fin
+more pu: pu3.take, pu4.take ->
+

@@ -313,6 +313,43 @@ rp_se = Port @(38, 87)
 rcbox = Chest<entity=storage-chest> @(33, -52)
 
 
+# --- day 11: iron from the far west, for the home field is running dry; and more blue circuits
+rp_w1 = Port @(-52, 62)
+rp_w2 = Port @(-100, 74)
+rp_w3 = Port @(-140, 92)
+fe_wa0 = Drill<item=iron-ore> @(-156, 75, rot 1)
+fe_wa1 = Drill<item=iron-ore> @(-152, 75, rot 3)
+fe_wa2 = Drill<item=iron-ore> @(-156, 78, rot 1)
+fe_wa3 = Drill<item=iron-ore> @(-152, 78, rot 3)
+fe_wa4 = Drill<item=iron-ore> @(-156, 81, rot 1)
+fe_wa5 = Drill<item=iron-ore> @(-152, 81, rot 3)
+fe_wa6 = Drill<item=iron-ore> @(-156, 84, rot 1)
+fe_wa7 = Drill<item=iron-ore> @(-152, 84, rot 3)
+fe_wb0 = Drill<item=iron-ore> @(-149, 76, rot 1)
+fe_wb1 = Drill<item=iron-ore> @(-145, 76, rot 3)
+fe_wb2 = Drill<item=iron-ore> @(-149, 79, rot 1)
+fe_wb3 = Drill<item=iron-ore> @(-145, 79, rot 3)
+fe_wb4 = Drill<item=iron-ore> @(-149, 82, rot 1)
+fe_wb5 = Drill<item=iron-ore> @(-145, 82, rot 3)
+fe_wb6 = Drill<item=iron-ore> @(-149, 85, rot 1)
+fe_wb7 = Drill<item=iron-ore> @(-145, 85, rot 3)
+co_u0 = Drill<item=coal> @(53, 59, rot 2)
+co_u1 = Drill<item=coal> @(53, 63)
+ec11_1 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(37, -70)
+ec11_2 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(30, -81)
+cab11_1 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(23, -70)
+cab11_2 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(24, -81)
+cab11_3 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(24, -86)
+pu3 = FluidMaker<recipe=processing-unit, entity=assembling-machine-2> @(39, -65)
+pu4 = FluidMaker<recipe=processing-unit, entity=assembling-machine-2> @(48, -66)
+gun80 = GunTurret @(-162, 70)
+gun81 = GunTurret @(-162, 88)
+gun82 = GunTurret @(-140, 66)
+gun83 = GunTurret @(-138, 100)
+
+fs7 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(-100, 92)
+fs8 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(-72, 92)
+
 
 # the long nets
 net water: pump.out -> plant.water
@@ -345,7 +382,7 @@ net coal4: co_g0.out, co_g1.out -> fs4[0].fuel_in
 net coal5: co_h0.out, co_h1.out -> brick[0].fuel_in
 net stone5: stone_g0.out, stone_g1.out, stone_g2.out, stone_g3.out -> brick[0].ore_in
 net brick: brick[-1].p_out -> brick0.fill, ke_n.feed rate=0.1/s, ke_w.feed rate=0.2/s
-net feplate4: fs4[-1].p_out -> gear3.feed, stick.feed rate=0.2/s, kc_n.feed rate=0.5/s, kc_e.feed rate=0.1/s, kc_w.feed rate=0.1/s, kd_n.feed rate=0.2/s, kd_e.feed rate=0.4/s, ke_s.feed rate=0.1/s, gear4.feed rate=0.4/s, geng1.feed, peng1.feed, ec2_1.feed
+net feplate4: fs4[-1].p_out, fs7[-1].p_out -> gear3.feed, stick.feed rate=0.2/s, kc_n.feed rate=0.5/s, kc_e.feed rate=0.1/s, kc_w.feed rate=0.1/s, kd_n.feed rate=0.2/s, kd_e.feed rate=0.4/s, ke_s.feed rate=0.1/s, gear4.feed rate=0.4/s, geng1.feed, peng1.feed, ec2_1.feed
 net sticks: stick.take -> kc_s.feed rate=0.3/s
 net gear3: gear3.take -> kc_w.feed rate=0.1/s, kd_n.feed rate=0.1/s, kd_s.feed rate=0.1/s, kd_w.feed rate=0.1/s
 net gear4: gear4.take -> ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s
@@ -363,7 +400,7 @@ net cable6: cab3_1.take, cab3_2.take -> ec2_1.feed
 net cable7: crc1.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed
 net circuit6: ec2_1.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed
 net plastic: plas.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed, lds1.feed rate=0.13/s, lds2.feed rate=0.13/s, lds3.feed rate=0.13/s, lds4.feed rate=0.13/s
-net rcirc: rc1.take, rc2.take, rc3.take, rc4.take, rc5.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, pu1.feed, pu2.feed, rcbox.fill rate=0.1/s
+net rcirc: rc1.take, rc2.take, rc3.take, rc4.take, rc5.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, pu1.feed, pu2.feed, rcbox.fill rate=0.1/s, pu3.feed, pu4.feed
 net gear6: geng1.take -> eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng5.feed
 net pipe6: peng1.take -> eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng5.feed
 net steel6: stq.take rate=1/s -> eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng5.feed
@@ -384,20 +421,25 @@ net water3: pump3.out -> rf1.in1, rf2.in1, rf3.in1, hc.in1, lc.in1, acid.in1
 net heavy: rf1.out1, rf2.out1, rf3.out1 -> lub.in1, hc.in2, tank_h.fill
 net light: rf1.out2, rf2.out2, rf3.out2, hc.out1 -> lc.in2, tank_l.fill, solid.in1, rfu1.fin, rfu2.fin
 net lube: lub.out1 -> ee1.fin, ee2.fin
-net acid: acid.out1 -> pu1.fin, pu2.fin
+net acid: acid.out1 -> pu1.fin, pu2.fin, pu3.fin, pu4.fin
 net feore9: fe_r0_0.out, fe_r0_1.out, fe_r1_0.out, fe_r1_1.out, fe_r2_0.out, fe_r2_1.out, fe_r3_0.out, fe_r3_1.out -> fs6[0].ore_in
 net coal9: co_s0_0.out, co_s0_1.out -> fs6[0].fuel_in, steel2[0].fuel_in
 net feplate9: fs6[-1].p_out -> steel2[0].ore_in
 net steel9: steel2[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed, steel0.fill
 net cuore9: cu_r0_0.out, cu_r0_1.out, cu_r1_0.out, cu_r1_1.out, cu_r2_0.out, cu_r2_1.out -> cs4[0].ore_in
 net coal10: co_t0_0.out, co_t0_1.out -> cs4[0].fuel_in
-net cuplate9: cs4[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed
+net cuplate9: cs4[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed, cab11_1.feed, cab11_2.feed, cab11_3.feed
 net solid: solid.take -> rfu1.feed, rfu2.feed
 net rocketstuff: lds1.take, lds2.take, lds3.take, lds4.take -> rocket.fill, silo.feed
 net rfuel: rfu1.take, rfu2.take -> rocket.fill, silo.feed
-net pu: pu1.take, pu2.take -> pubox.fill, silo.feed
+net pu: pu1.take, pu2.take, pu3.take, pu4.take -> pubox.fill, silo.feed
 net ee: ee1.take, ee2.take -> eebox.fill
 net water9: pump4.out -> conc.fin
 net conc: conc.take -> cbox.fill
 net white: pad.take -> labs2[0].i7
 net metal: pad.take2 -> labs2[0].i8
+net feore11: fe_wa0.out, fe_wa1.out, fe_wa2.out, fe_wa3.out, fe_wa4.out, fe_wa5.out, fe_wa6.out, fe_wa7.out, fe_wb0.out, fe_wb1.out, fe_wb2.out, fe_wb3.out, fe_wb4.out, fe_wb5.out, fe_wb6.out, fe_wb7.out -> fs7[0].ore_in, fs8[0].ore_in
+net coal11: co_u0.out, co_u1.out -> fs7[0].fuel_in, fs8[0].fuel_in
+net feplate11: fs8[-1].p_out -> ec11_1.feed, ec11_2.feed
+net cable11: cab11_1.take, cab11_2.take, cab11_3.take -> ec11_1.feed, ec11_2.feed
+net circuit11: ec11_1.take, ec11_2.take -> pu3.feed, pu4.feed, pu1.feed, pu2.feed
