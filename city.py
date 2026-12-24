@@ -11,7 +11,7 @@ def field(ore):
             n, x, y = ln.split(); FIELD.setdefault(n, set()).add((int(x), int(y)))
     return FIELD[ore]
 def coalmine(i, j):
-    b = mine(i, j, 'coal', field('coal'), ss=(69, 77), y0=33, y1=82, tier=RED); fuel(b, 87, field('coal'), 'N', 14, 25); third_shaft(b); return b
+    b = mine(i, j, 'coal', field('coal'), ss=(69, 77), y0=33, y1=82, tier=RED); fuel(b, 87, field('coal'), 'N', 14, 25); third_shaft(b); split_feed(b); return b
 def third_shaft(b, c=87, y0=26, y1=68, yb=87, to=78):
     """the lower half of the fuel shaft and more drills under it run south, into the second shaft's turn"""
     F = field('coal'); ys = []
@@ -21,6 +21,15 @@ def third_shaft(b, c=87, y0=26, y1=68, yb=87, to=78):
             if sum((X+i, Y+j) in F for i in range(-1, 4) for j in range(-1, 4)) < 8 or any(q in b.L.occ for q in [(X+i, Y+j) for i in range(3) for j in range(3)]): continue
             b.L.at('electric-mining-drill', X, Y, 3, 3, d); ys.append(y); b.drills += 1
     b.path([(c, min(ys)), (c, yb), (to, yb)], tier=RED)
+def split_feed(b, l=57, x0=50, mid=53, yb=87):
+    """the first shaft goes round to the front wagon's far end on a belt of its own: one belt for all three shafts was the limit"""
+    X = lambda x: x + b.ox + .5; Y = lambda y: y + b.oy + .5
+    for e in b.L.ents:
+        p = e['position']
+        if 'belt' in e['name'] and p['y'] == Y(yb) and X(x0+1) <= p['x'] <= X(mid): e['direction'] = E
+        if 'belt' in e['name'] and p['y'] == Y(yb) and p['x'] == X(l): e['direction'] = W
+        if 'belt' in e['name'] and p['y'] == Y(yb-1) and p['x'] == X(l): e['direction'] = W
+    b.path([(l-1, yb-1), (x0, yb-1), (x0, yb)], last=E, tier=RED)
 def copper0(i, j):
     b = mine(i, j, 'copper-ore', field('copper-ore'), ns=(36, 44), y0=11, y1=34); store(b, 'W', ['iron-plate', 'copper-plate'], 25)
     store(b, 'S', ['steel-plate']); store(b, 'E', ['electronic-circuit', 'advanced-circuit']); return b
@@ -78,7 +87,7 @@ def stations(b):
 STACK = {'iron-ore': 50, 'copper-ore': 50, 'coal': 50, 'stone': 50, 'sulfur': 50, 'electronic-circuit': 200, 'advanced-circuit': 200, 'processing-unit': 100, 'engine-unit': 50}
 ENOUGH = {'advanced-circuit+sulfur': ('advanced-circuit', 2000), 'electronic-circuit+advanced-circuit': ('advanced-circuit', 3000), 'copper-plate+electronic-circuit': ('copper-plate', 8000), 'steel-plate+iron-plate': ('steel-plate', 5000),
     'iron-plate+steel-plate': ('iron-plate', 5000), 'copper-plate+plastic-bar': ('plastic-bar', 6000), 'stone+stone-brick': ('stone', 5000), 'iron-plate+sulfur': ('sulfur', 1500), 'steel-plate+plastic-bar': ('steel-plate', 3000)}      # two items to a stop: it is open while the scarce one is below this
-SCARCE = {'electronic-circuit': 15000, 'advanced-circuit': 2500, 'processing-unit': 2000}      # one-item stops that would swallow what others wait for
+SCARCE = {'electronic-circuit': 15000, 'advanced-circuit': 2500, 'processing-unit': 600}      # one-item stops that would swallow what others wait for
 def stops(c, b):
     """the block's train stops.  A stop where one item is unloaded counts its chests and is open only while a whole train's load has room."""
     for (side, name), (s_, k, items) in zip(stations(b), b.st):

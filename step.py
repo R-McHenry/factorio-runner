@@ -57,7 +57,7 @@ def line(it):
     p = it.split('+')
     if len(p) == 1 or ('L '+it) in ONE: return [('L '+it, full(p[0], 100 if 'pack' in it else 400)), ('U '+it, EMPTY)]
     return [('L '+p[0], loaded(p[0], some(p[0]))), ('L '+p[1], loaded(p[1], some(p[1]))), ('U '+it, EMPTY)]
-ONE = {'L automation-science-pack+logistic-science-pack', 'L stone+stone-brick'}; MIX = {'electronic-circuit': 3000, 'steel-plate': 1500, 'iron-plate': 2000, 'copper-plate': 3500, 'plastic-bar': 3500, 'advanced-circuit': 1000, 'sulfur': 1000, 'stone': 1500, 'stone-brick': 1500}
+ONE = {'L automation-science-pack+logistic-science-pack', 'L stone+stone-brick'}; MIX = {'electronic-circuit': 3000, 'steel-plate': 3500, 'iron-plate': 2000, 'copper-plate': 3500, 'plastic-bar': 3500, 'advanced-circuit': 1000, 'sulfur': 1000, 'stone': 1500, 'stone-brick': 1500}
 def some(it): return MIX.get(it, 38*STACK.get(it, 100))
 def drive(g): return g.lua("local n=0 for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do if t.manual_mode and #t.carriages==3 then t.manual_mode=false n=n+1 end end rcon.print('driving '..n)")
 def unjam(g):

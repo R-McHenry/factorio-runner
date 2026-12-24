@@ -1,7 +1,7 @@
 """The seed's workshops worked from one list: every machine takes the next thing that is short, its requester chest asks for what it needs.
 python challenge/lib/mall.py MINUTES item=n ...      (the list is kept in challenge/mall.json)"""
 from cluster import *; from g import *; import sys, json, time
-CITY = [(178, 54), (190, 54), (202, 54), ]      # s38.py: the workshops stand in the city, by the rail-fed stores; the other groups' requester chests went to the forward depots and the yellow block
+CITY = [(178, 54), (190, 54), ]      # s38.py: the workshops stand in the city, by the rail-fed stores; the other groups' requester chests went to the forward depots and the yellow block
 around = lambda x, y: [(x+3, y), (x, y-3), (x-3, y), (x, y+3)]
 SHOPS = {c: around(*c) for c in CITY}
 FIXED = {(166, 54): {'iron-plate': 200, 'copper-plate': 60, 'steel-plate': 10, 'iron-gear-wheel': 15, 'pipe': 20}}   # what the machines that never change need
