@@ -15,7 +15,7 @@ P = ["# all on the ground first: power that does not run out, a field of accumul
  track("unit 3", "-23,-113", [("!when have pipe >= 40", ""), ("!paste out/s24_solidfuel.fkp @0,0 ghosts", ""), ("boiler", have("boiler", 5)), ("!when have solid-fuel >= 20", ""),
    *[("!decon " + d, "") for d in ("-30,-110,-28,-108", "-26,-110,-24,-108", "-28,-110,-27,-110", "-29,-112,-29,-111", "-25,-112,-25,-111")], ("!at +20s", ""), ("!paste out/_s22_boilers.fkp @0,0 ghosts", ""),
    ("big", have("big-electric-pole", 8)), ("engine", have("steam-engine", 6)), ("solar3", have("solar-panel", 21)), ("pole2", have("medium-electric-pole", 75))], last='  n_a: warn "the outpost\'s power is in stock"'),
- track("unit 2", "-23,-118", [("schest3", have("steel-chest", 40)), ("accu", have("accumulator", 20)), ("!paste out/s25_accus.fkp @0,0 ghosts", have("accumulator", 6)), ("schest3", have("steel-chest", 45)), ("pad", have("cargo-landing-pad", 1)), ("frame", have("flying-robot-frame", 12))],
+ track("unit 2", "-23,-118", [("schest3", have("steel-chest", 40)), ("accu", have("accumulator", 20)), ("!acc: paste out/s25_accus.fkp @0,0 ghosts", "built acc and have accumulator >= 3"), ("schest3", have("steel-chest", 45)), ("pad", have("cargo-landing-pad", 1)), ("frame", have("flying-robot-frame", 12))],
    last='  n_f: warn "accumulators, pad and frames"'),
  "[ when done n_a and done n_b and done n_f\n  save p14d1\n  at +90m\n  save p14e\n]",
  "on study repeat 5m when alert no-research do game --file lua/auto.lua automation logistic chemical space production utility electromagnetic\nend +2400m"]

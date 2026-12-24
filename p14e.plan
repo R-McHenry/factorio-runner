@@ -87,8 +87,8 @@ carry uranium-fuel-cell 8 in @-31,-115 --name passive-provider-chest
   at +1m
   paste out/_m_accu.fkp @0,0 ghosts
   when have accumulator >= 20
-  paste out/s25_accus.fkp @0,0 ghosts
-  when have accumulator >= 6
+  acc: paste out/s25_accus.fkp @0,0 ghosts
+  when built acc and have accumulator >= 3
   decon -23,-118,-23,-118
   at +1m
   paste out/_m_schest3.fkp @0,0 ghosts

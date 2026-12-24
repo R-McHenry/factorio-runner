@@ -34,9 +34,13 @@
 | p12b | **Ember** launched (from p12c): 1,465 space packs in 50 minutes, 1,078 on the ground at the save `p12e`; then given up | 16h52 |
 | p13 | request chests; yellow, purple and electromagnetic science; Ember scuttled. **All seven sciences of Fulgora made in the real game** | 20h47 |
 | p14 | three workshops fed by robots alone; floor, guns and parts for the second ship; save `p14a` | 28h41 |
-| p14b | Wren, the second ship, goes up; goods for the outpost on Nauvis; save `p14` | in work |
+| p14b | Wren went up whole (36h30) and made about 1,900 space packs; at 39h the kit's uranium ended, the base was dark for three hours, no rockets flew, and asteroids took half the ship. Saves `p14c` (570 floor in stock, nothing launched) and `p14h` (hub full) stay | given up at 49h |
+| p14d | from `p14h`, Wren again with power that lasts (solid fuel): whole within the hour, but her ten guns ate about 1,800 magazines an hour and stood empty at 39h | given up at 42h |
+| p14e | from `p14c`: power, 40 accumulators, every item of the outpost, 1,000 low density structures laid by; saves `p14d1`, `p14e` | 52h33 |
+| p14f | the bare hub takes in ship, outpost and rounds (59 slots, all used) | in work |
+| p15, p16, p17 | ship built in one go and off to Nauvis; landing and outpost; shuttle and silo there | next |
 
-Rebuild order: p01 .. p11, p12, p12c, p12b, p13, p14, p14b, p15, p16.
+Rebuild order: p01 .. p11, p12, p12c, p12b, p13, p14, p14b (to its save `p14c`), p14e, p14f, p15, p16, p17.
 
 ## The second ship, Wren (make_s20.py)
 - Ember burned 25 rounds a minute over Fulgora and the base lifts about 13 (low density structure, 6.5 a minute out of the scrap, is the limit). So Wren catches **metallic** chunks as well, smelts the ore in two electric furnaces and presses her own magazines. On the bench (free goods) she stood 28 minutes over Fulgora without a scratch and made 400 packs.
@@ -52,7 +56,13 @@ Rebuild order: p01 .. p11, p12, p12c, p12b, p13, p14, p14b, p15, p16.
 - The surface of a new platform takes the first free number: after Ember was scuttled Wren stands on platform-1 again.
 
 ## Power
-The kit's 100 cells: 25 left at 25h, with efficiency modules in drills and recyclers about 1.2 an hour. `_s22_boilers`: two boilers on rocket fuel (1,900 in stock, more is made than burned) in the places of the two heat exchangers. Benched on a copy of the run's own save: 2.1 MW, everything running.
+The kit's 100 cells were gone at 39h. Since then (played for real, p14e): `s24_solidfuel` makes solid fuel from the petroleum the refinery could not get rid of, `_s22_boilers` burns it in two boilers in the places of the two heat exchangers, and `s25_accus` adds 40 accumulators. Steam of a boiler takes three times the water a joule that the reactor's took, and water is ice out of scrap (about 14 a minute): the accumulators matter more than the boilers, for the rods catch more than they could hold. With both, no dark minute, and scrap went from 277 to 490 a minute.
+
+## A ship over Fulgora costs more than she makes
+A medium asteroid takes eight plain magazines. Ten guns fire at all that comes near and burn 30 magazines a minute; a rocket every four to five minutes brings 100 magazines, or plates for 250. So the hub is filled first, without a gun on it, the ship is built last, and she leaves for Nauvis, where only small chunks fly.
+
+## Circuits
+The robots' stock of electronic circuits came from the loot and ran out at 40h; everything the ring made went into the recycler at its end (150,000 of them). `s27_circuits` turns the copper cable's shelf on the ring into one for circuits: 1,500 in half an hour.
 
 ## Drawn and benched, not yet played for real
 - `make_n1.py`: an outpost on Nauvis (coal, iron, copper, stone by drills into chests, the rest by robots; steam by the lake at -42,-29; military science, six labs). Bench with free goods over Nauvis: the spidertron dropped, pad and port out of its trunk, everything built, power up, packs start. `p15` loads the ship and boards the spidertron, `p16` lands.
