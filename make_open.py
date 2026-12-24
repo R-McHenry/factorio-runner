@@ -59,7 +59,7 @@ side("h2e", H2, "E", "gun-turret", 14)
 
 fac.STANDING.append("h2e")
 q = Lay("cuA")          # two pairs of electric drills on copper, chests where the belt will run; robots haul to the kit's smelting hub
-for x, ch in ((-46, "storage-chest"),):
+for x, ch in ((-46, "storage-chest"), (-49, "storage-chest")):
     q.add("electric-mining-drill", x, 29, "S"); q.add("electric-mining-drill", x, 33, "N"); q.add(ch, x, 31)
 q.pole(-44, 30); fac.LATER.append("cu1_d0"); q.link(near=["ports1"]); q.save()
 

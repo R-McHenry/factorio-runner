@@ -1,0 +1,5 @@
+-- each assembling machine: its recipe, what it says, what is inside; and the plates and gears in store
+local N={} for k,v in pairs(defines.entity_status) do N[v]=k end local o={}
+for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type="assembling-machine",force="player"}) do local r=e.get_recipe() local inv={} for _,x in pairs(e.get_inventory(2).get_contents()) do inv[#inv+1]=x.name:sub(1,6).."="..x.count end o[#o+1]=(r and r.name:sub(1,10) or "?").." "..math.floor(e.position.x)..","..math.floor(e.position.y).." "..(N[e.status]):sub(1,12).."["..table.concat(inv,",").."]" end
+local n for _,w in pairs(game.forces.player.logistic_networks.nauvis or {}) do if not n or #w.cells>#n.cells then n=w end end local s={} for _,i in pairs{"iron-plate","copper-plate","iron-gear-wheel","electronic-circuit","copper-cable","gun-turret","firearm-magazine","coal","iron-ore","copper-ore"} do s[#s+1]=i.."="..n.get_item_count(i) end
+rcon.print("M "..("%.1f"):format(game.tick/3600).." "..table.concat(o,"; ").." || "..table.concat(s," ").." log "..n.available_logistic_robots.."/"..n.all_logistic_robots)

@@ -1,6 +1,7 @@
 # Opening: kit to electric drills, turrets, automation. Smoke brings biters six minutes later, and burner drills smoke 2.4 times as much for a plate:
 # the kit's own ore pays for the first electric drills, and burner drills stand only on the coal, far from the nests.
 from start
+game --file spider.lua go -20,40      # out of the yard, where its robots pocket every piece taken down
 paste out/op_frame.fkp @0,0 ghosts
 [ heat: paste out/plant.fkp @0,0 ghosts
   when made copper-cable >= 20
@@ -70,58 +71,34 @@ paste out/op_frame.fkp @0,0 ghosts
   when made assembling-machine-1 >= 7
   paste out/h2e.fkp @0,0 ghosts
   paste out/h2b.fkp @0,0 ghosts
-  when made assembling-machine-1 >= 9
-  paste out/h3a.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 8
+  paste out/arm1e.fkp @0,0 ghosts
   decon 30,13,32,13                      # the bench's chest and hand
   paste out/cuA.fkp @0,0 ghosts
-  game --file lua/poles.lua
-  when made assembling-machine-1 >= 10
-  decon 2,8,3,8                          # two of the kit's six chests: every chest of the ten in stock is spoken for
-  paste out/h3c.fkp @0,0 ghosts
-  paste out/h3b.fkp @0,0 ghosts
-  request @22,4 requester-chest copper-plate=20 iron-plate=60 iron-gear-wheel=30 copper-cable=60 stone=45
-  recipe @19,4 assembling-machine-1 stone-furnace
+  request @22,4 requester-chest copper-plate=60 iron-plate=80 iron-gear-wheel=60 copper-cable=60
+  recipe @19,4 assembling-machine-1 gun-turret
   decon 21,4,21,4
   at +4s
   paste out/handW.fkp @0,0 ghosts
-  save machines
+  game --file lua/poles.lua
+  when made electric-mining-drill >= 16
   paste out/fe1_d2.fkp @0,0 ghosts
-  when have electric-mining-drill >= 4 and have transport-belt >= 64
-  paste out/coal_line.fkp @0,0 ghosts
-  game --file lua/poles.lua
-  when have stone-furnace >= 18
-  request @22,4 requester-chest copper-plate=20 iron-plate=60 iron-gear-wheel=30 copper-cable=60 electronic-circuit=9
-  recipe @19,4 assembling-machine-1 electric-mining-drill
-  decon 21,4,21,4
-  at +4s
-  paste out/handW.fkp @0,0 ghosts
-  when have long-handed-inserter >= 18 and have inserter >= 18 and have transport-belt >= 130 and have electric-mining-drill >= 6      # its belt takes the place of the chest the robots empty: all of it or none
-  paste out/coalfeed2.fkp @0,0 ghosts
-  paste out/cu1.fkp @0,0 ghosts
-  paste out/cu1_d0.fkp @0,0 ghosts
-  game --file lua/poles.lua
-  save copper
+  save machines
+  when made electric-mining-drill >= 20
   paste out/fe1_d3.fkp @0,0 ghosts
-  when have electric-mining-drill >= 4
-  paste out/arm1e.fkp @0,0 ghosts
-  paste out/coal_more.fkp @0,0 ghosts
-  when have electric-mining-drill >= 5
-  paste out/cu1_d1.fkp @0,0 ghosts
-  game --file lua/poles.lua
-  save copper2
 ]
-[ when have gun-turret >= 8 and have firearm-magazine >= 72      # none stands before eight can: a turret within sight of the nest starts the war
-  game --file lua/stand.lua at=-34,69 n=8 rounds=9
+# the rush: everything the belt gives goes into guns and rounds, and the nest beside the iron goes before its waves are many
+[ when have gun-turret >= 4 and have firearm-magazine >= 20      # a first raid of forty may come at 18
+  game --file lua/stand.lua at=-34,69 n=4 rounds=6
+  when have gun-turret >= 4 and have firearm-magazine >= 40
+  game --file lua/stand.lua at=-34,69 n=4 rounds=9
   save guns8
-  at 25m30s                               # till now the iron went to drills; the first great waves come at 30
-  when have gun-turret >= 12 and have firearm-magazine >= 72
-  game --file lua/stand.lua at=57,59 n=4 rounds=10
-  game --file lua/stand.lua at=-30,-26 n=8 rounds=12       # the pump: the western nests come this way
-  when have gun-turret >= 8 and have firearm-magazine >= 72
-  game --file lua/stand.lua at=-34,69 n=8 rounds=10
-  when have gun-turret >= 6 and have firearm-magazine >= 48
-  game --file lua/stand.lua at=-30,-26 n=6 rounds=12
-  save guns34
+  when have gun-turret >= 16 and have firearm-magazine >= 220
+  save rush
+  game --file spider.lua go -46,60 -46,84
+  at +12s
+  game --file lua/stand.lua at=-40,88 n=16 rounds=12
+  save rush1
 ]
 [ when made electronic-circuit >= 72
   request @26,13 requester-chest automation-science-pack=10      # its chest is full of the labs' parts: no second load
@@ -135,6 +112,7 @@ paste out/op_frame.fkp @0,0 ghosts
   paste out/h1_red.fkp @0,0 ghosts
   research electric-mining-drill gun-turret automation
 ]
-on refill repeat 30s when made gun-turret >= 5 do game --file lua/refill.lua min=6 to=12
-on watch repeat 30s when made gun-turret >= 1 do game --file lua/watch.lua
-end 36m
+on refill repeat 10s when made gun-turret >= 5 do game --file lua/refill.lua min=6 to=12
+on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
+on look repeat 20s when made gun-turret >= 1 do game --file lua/spid.lua
+end 28m
