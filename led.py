@@ -46,6 +46,10 @@ class E:
     def mid(s):
         x0, y0, x1, y1 = s.box(); return (x0 + x1 + 1) / 2, (y0 + y1 + 1) / 2
 
+PCOAL = {(38, 48), (38, 52), (41, 45), (47, 42), (44, 50), (33, 48), (38, 46), (42, 44)}
+def priority(p):
+    """A pole of the coal station's own grid?"""
+    return p.name in REACH and (98 <= p.x <= 140 and -36 <= p.y <= 1 or (p.x, p.y) in PCOAL or getattr(p, "net", "") == "power")
 class World:
     def __init__(s, grounds=()):
         s.at, s.ents, s.wires, s.cur, s.n, s.stages, s.todo, s.nets = {}, {}, [], None, 0, [], [], {}
@@ -141,7 +145,8 @@ class World:
             x0, y0, x1, y1 = e.box()
             if not any(p.mid()[0] - SUPPLY[p.name] < x1 + 1 and p.mid()[0] + SUPPLY[p.name] > x0 and p.mid()[1] - SUPPLY[p.name] < y1 + 1 and p.mid()[1] + SUPPLY[p.name] > y0 and order[p.stage] <= order[e.stage] for p in poles): print(f"  DARK {e.name} {e.x},{e.y} ({e.stage})")
     def write(s, only=None):
-        s.finish(); os.makedirs(OUT, exist_ok=True); order = {st: i for i, st in enumerate(s.stages)}
+        s.finish(); kept = [(i, d) for i, d in enumerate(s.done) if d[0] != "copper" or priority(d[3]) == priority(d[4])]; s.done = [d for _, d in kept]; s.since = {k: s.since[i] for k, (i, _) in enumerate(kept) if i in s.since}      # two grids (grid.py): no copper between them but the switch
+        os.makedirs(OUT, exist_ok=True); order = {st: i for i, st in enumerate(s.stages)}
         for st in s.stages:
             if st.startswith("=") or only and st not in only: continue
             when = lambda i, w: max(order[w[3].stage], order[w[4].stage], s.since.get(i, 0))

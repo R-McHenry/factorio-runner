@@ -1,0 +1,15 @@
+fkp 3 coal3
+cover power
+w 0 red w/medium6434 w/medium5643
+w 1 red w/medium6434 w/electric6426
+w 2 red w/medium6434 w/electric6427
+e w/electric6426 electric-mining-drill 49,48 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":900,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/electric6427 electric-mining-drill 49,51 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":900,"first_signal":{"name":"coal","type":"item"}}' circuit_read_resources=false
+e w/medium5643 medium-electric-pole 41,45
+e w/medium6434 medium-electric-pole 45,50
+e w/transport6428 transport-belt 51,52 N
+e w/transport6429 transport-belt 51,51 N
+e w/transport6430 transport-belt 51,50 N
+e w/transport6431 transport-belt 51,49 N
+e w/transport6432 transport-belt 51,48 N
+e w/transport6433 transport-belt 51,47 N

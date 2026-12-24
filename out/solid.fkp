@@ -1,0 +1,104 @@
+fkp 3 solid
+cover power
+w 0 copper w/medium6425 w/medium5568
+w 1 copper w/medium6424 w/medium6425
+w 2 copper w/medium6423 w/medium6424
+w 3 copper w/medium6422 w/medium6423
+w 4 copper w/medium5567 w/medium6425
+w 5 red w/medium6425 w/medium5568
+w 6 red w/medium6424 w/medium6425
+w 7 red w/medium6423 w/medium6424
+w 8 red w/medium6422 w/medium6423
+w 9 red w/Loil3tg_m_m w/chemical6362
+w 10 red w/chemical6362 w/inserter6363
+w 11 red w/chemical6362 w/chemical6364
+w 12 red w/chemical6364 w/inserter6365
+w 13 red w/chemical6364 w/chemical6366
+w 14 red w/chemical6366 w/inserter6367
+w 15 copper w/medium5568 w/medium5567
+w 16 red w/medium5568 w/medium5567
+e w/Loil3tg_m_m storage-tank 130,24
+e w/chemical6362 chemical-plant 137,20 W recipe=solid-fuel-from-petroleum-gas circuit_enabled=true circuit_condition='{"comparator":">","constant":3000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/chemical6364 chemical-plant 137,16 W recipe=solid-fuel-from-petroleum-gas circuit_enabled=true circuit_condition='{"comparator":">","constant":3000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/chemical6366 chemical-plant 137,12 W recipe=solid-fuel-from-petroleum-gas circuit_enabled=true circuit_condition='{"comparator":">","constant":3000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/inserter6363 inserter 139,20 W circuit_enabled=true circuit_condition='{"comparator":">","constant":3000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/inserter6365 inserter 139,16 W circuit_enabled=true circuit_condition='{"comparator":">","constant":3000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/inserter6367 inserter 139,12 W circuit_enabled=true circuit_condition='{"comparator":">","constant":3000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/medium5567 medium-electric-pole 133,-9
+e w/medium5568 medium-electric-pole 133,-5
+e w/medium6422 medium-electric-pole 139,18
+e w/medium6423 medium-electric-pole 139,10
+e w/medium6424 medium-electric-pole 139,2
+e w/medium6425 medium-electric-pole 139,-6
+e w/pipe6344 pipe 132,25
+e w/pipe6345 pipe 133,25
+e w/pipe6346 pipe 134,25
+e w/pipe6347 pipe 135,25
+e w/pipe6348 pipe 135,24
+e w/pipe6349 pipe 135,23
+e w/pipe6350 pipe 135,22
+e w/pipe6351 pipe 135,21
+e w/pipe6352 pipe 135,20
+e w/pipe6353 pipe 135,19
+e w/pipe6354 pipe 135,18
+e w/pipe6355 pipe 135,17
+e w/pipe6356 pipe 135,16
+e w/pipe6357 pipe 135,15
+e w/pipe6358 pipe 135,14
+e w/pipe6359 pipe 135,13
+e w/pipe6360 pipe 135,12
+e w/pipe6361 pipe 135,11
+e w/transport6368 transport-belt 140,21 N
+e w/transport6369 transport-belt 140,20 N
+e w/transport6370 transport-belt 140,19 N
+e w/transport6371 transport-belt 140,18 N
+e w/transport6372 transport-belt 140,17 N
+e w/transport6373 transport-belt 140,16 N
+e w/transport6374 transport-belt 140,15 N
+e w/transport6375 transport-belt 140,14 N
+e w/transport6376 transport-belt 140,13 N
+e w/transport6377 transport-belt 140,12 N
+e w/transport6378 transport-belt 140,11 N
+e w/transport6379 transport-belt 140,10 N
+e w/transport6380 transport-belt 140,9 N
+e w/transport6381 transport-belt 140,8 N
+e w/transport6382 transport-belt 140,7 N
+e w/transport6383 transport-belt 140,6 N
+e w/transport6384 transport-belt 140,5 N
+e w/transport6385 transport-belt 140,4 N
+e w/transport6386 transport-belt 140,3 N
+e w/transport6387 transport-belt 140,2 N
+e w/transport6388 transport-belt 140,1 N
+e w/transport6389 transport-belt 140,0 N
+e w/transport6390 transport-belt 140,-1 N
+e w/transport6391 transport-belt 140,-2 N
+e w/transport6392 transport-belt 140,-3 N
+e w/transport6393 transport-belt 140,-4 N
+e w/transport6394 transport-belt 140,-5 N
+e w/transport6395 transport-belt 140,-6 N
+e w/transport6396 transport-belt 140,-7 N
+e w/transport6397 transport-belt 140,-8 N
+e w/transport6398 transport-belt 140,-9 N
+e w/transport6399 transport-belt 140,-10 N
+e w/transport6400 transport-belt 140,-11 N
+e w/transport6401 transport-belt 140,-12 N
+e w/transport6402 transport-belt 140,-13 N
+e w/transport6403 transport-belt 140,-14 W
+e w/transport6406 transport-belt 136,-14 W
+e w/transport6407 transport-belt 135,-14 W
+e w/transport6410 transport-belt 120,-14 W
+e w/transport6411 transport-belt 121,-14 W
+e w/transport6412 transport-belt 122,-14 W
+e w/transport6413 transport-belt 123,-14 W
+e w/transport6414 transport-belt 124,-14 W
+e w/transport6415 transport-belt 125,-14 W
+e w/transport6416 transport-belt 126,-14 W
+e w/transport6417 transport-belt 127,-14 W
+e w/transport6418 transport-belt 128,-14 W
+e w/transport6419 transport-belt 129,-14 W
+e w/transport6420 transport-belt 130,-14 W
+e w/transport6421 transport-belt 131,-14 W
+e w/underground6404 underground-belt 139,-14 W ug=in
+e w/underground6405 underground-belt 137,-14 W ug=out
+e w/underground6408 underground-belt 134,-14 W ug=in
+e w/underground6409 underground-belt 132,-14 W ug=out
