@@ -89,7 +89,9 @@ e acid87 medium-electric-pole 64,-50
 e acid88 medium-electric-pole 70,-40
 e acid89 medium-electric-pole 77,-40
 e acid90 medium-electric-pole 83,-37
+e acid91 medium-electric-pole 85,-37
 e e32 medium-electric-pole 42,-30
+w 0 copper acid91 acid90
 w 0 copper acid87 acid83
 w 0 copper acid87 acid81
 w 0 copper acid87 acid82
@@ -107,3 +109,4 @@ w 0 copper acid77 e32
 w 0 copper acid79 acid77
 w 0 copper acid88 acid81
 w 0 copper acid81 acid80
+w 0 copper acid91 acid89

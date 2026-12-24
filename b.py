@@ -176,7 +176,12 @@ def way(site, a, b, keep=(), bend=6, box=(-129, -89, 199, 129), first=None, flui
                 best[(m, e)] = g; frm[(m, e)] = (c, d); n += 1
                 heapq.heappush(q, (g + abs(m[0] - b[0]) + abs(m[1] - b[1]), n, m, e))
     raise SystemExit(f"no way from {a} to {b}")
-def road(L, pts, ent="transport-belt"): L.belt(pts, ent); return sum(abs(p[0] - q[0]) + abs(p[1] - q[1]) for p, q in zip(pts, pts[1:])) + 1
+def road(L, pts, ent="transport-belt", end=None):
+    """end: the way the last belt faces, where it must turn into a port"""
+    L.belt(pts, ent)
+    if end:
+        w = L.rows[-1].split(); w = w[:4] + ([end] if end != "N" else []); L.rows[-1] = " ".join(w)
+    return sum(abs(p[0] - q[0]) + abs(p[1] - q[1]) for p, q in zip(pts, pts[1:])) + 1
 def main(L, pts):
     """a long pipe along corner points: pipes at the corners, undergrounds between"""
     for i, (p, q) in enumerate(zip(pts, pts[1:])):

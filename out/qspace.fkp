@@ -1,17 +1,17 @@
 fkp 3 qspace
-e qspace1 requester-chest -22,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":40,"index":5,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":200,"index":6,"name":"concrete","quality":"normal"}],"index":1}]}'
+e qspace1 requester-chest -22,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":40,"index":5,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":60,"index":6,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":7,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":40,"index":8,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
 e qspace2 assembling-machine-2 -22,5 recipe=asteroid-collector
 e qspace3 inserter -22,7 S
 e qspace4 inserter -24,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"asteroid-collector","type":"item"}}'
 e qspace5 assembling-machine-2 -19,8 recipe=space-platform-foundation
 e qspace6 inserter -21,8 W
-e qspace7 inserter -19,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e qspace7 inserter -19,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
 e qspace8 assembling-machine-2 -22,11 recipe=crusher
 e qspace9 inserter -22,9
-e qspace10 inserter -20,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"crusher","type":"item"}}'
-e qspace11 assembling-machine-2 -25,8 recipe=cargo-landing-pad
+e qspace10 inserter -20,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"crusher","type":"item"}}'
+e qspace11 assembling-machine-2 -25,8 recipe=gun-turret
 e qspace12 inserter -23,8 E
-e qspace13 inserter -25,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
+e qspace13 inserter -25,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"gun-turret","type":"item"}}'
 e qspace14 passive-provider-chest -19,11
 e qspace15 passive-provider-chest -25,5
 e qspace16 medium-electric-pole -24,6

@@ -3,6 +3,7 @@ from p3
 [ (
 [ request @-30,27 requester-chest automation-science-pack=20 logistic-science-pack=20 chemical-science-pack=20
   decon -27,60,-27,64
+  paste out/acid.fkp @0,0 ghosts
   f1: paste out/feed1.fkp @0,0 ghosts
   am: paste out/acidmain.fkp @0,0 ghosts
   o: paste out/oil.fkp @0,0 ghosts
@@ -15,6 +16,9 @@ from p3
   when research chemical-science-pack
   q: paste out/qblue.fkp @0,0 ghosts
   when research concrete
+  when have stone-brick >= 500 and have steel-plate >= 400
+  decon -6,-6,2,2
+  at +45s
   w: paste out/wet.fkp @0,0 ghosts
   z: paste out/fnd3.fkp @0,0 ghosts
   when built z or time >= 1200m

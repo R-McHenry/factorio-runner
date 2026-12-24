@@ -5,7 +5,7 @@ e qsilo3 inserter -22,7 S
 e qsilo4 inserter -24,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"rocket-silo","type":"item"}}'
 e qsilo5 assembling-machine-2 -19,8 recipe=space-platform-foundation
 e qsilo6 inserter -21,8 W
-e qsilo7 inserter -19,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e qsilo7 inserter -19,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
 e qsilo8 assembling-machine-2 -22,11 recipe=space-platform-starter-pack
 e qsilo9 inserter -22,9
 e qsilo10 inserter -20,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'

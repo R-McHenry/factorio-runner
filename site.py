@@ -107,7 +107,7 @@ v.add("fast-inserter", 62, -51, "N"); v.add("chemical-plant", 61, -49, "E", reci
 v.line("pipe", 45, -50, 59, -50)                       # the steam header
 for x in (45, 48, 51, 54, 57): v.add("steam-turbine", x, -53); v.add("steam-turbine", x, -47)
 for x, y in ((45, -37), (43, -43), (50, -43), (56, -43), (64, -46), (60, -52), (66, -51), (43, -57), (50, -57), (57, -57), (64, -50),
-             (70, -40), (77, -40), (83, -37), (87, -42 + 1)): v.pole(x, y) if (x, y) != (87, -41) else None
+             (70, -40), (77, -40), (83, -37), (85, -37), (87, -42 + 1)): v.pole(x, y) if (x, y) != (87, -41) else None
 v.write()
 u = site.layer("carb")
 u.add("fast-inserter", 62, -53, "S"); u.add("chemical-plant", 61, -55, "N", recipe="carbon")
@@ -176,14 +176,14 @@ for c in [c for c, e in site.cells.items() if e == 'kept for the roads']: del si
 j = Layer(site, "oilpw"); polechain(j, (-9, 59), (10, 58)); j.newp += oil.newp; j.rows += [f"e {q[0]} {q[3]} {q[1]},{q[2]}" for q in oil.newp]; j.write()
 # -- 9: what the oil works eat: coal along y 80, calcite along y 90 and across the plain, acid down from the wells
 c = site.layer("feed1")
-drills(c, -33, 5, 80, 0); c.belt([(-34, 80), (-19, 80)]); p = way(site, (-18, 80), (1, 66), first=0); print("  coal", road(c, p))
+drills(c, -33, 5, 80, 0); c.belt([(-34, 80), (-19, 80)]); p = way(site, (-18, 80), (1, 66), first=0); print("  coal", road(c, p, end="E"))
 polechain(c, (-16, 64), (-20, 76))
 c.write()
 c = site.layer("acidmain")
 GAP = [(x, y) for x in range(43, 84) for y in range(65, 101)]        # no port reaches here
 p = way(site, (68, -41), (39, 75), first=1, keep=GAP + [(x, y) for x in range(36, 42) for y in range(58, 74)]); print("  acid", p); main(c, p); c.write()
 c = site.layer("feed2")
-drills(c, 151, 3, 90, 0); c.belt([(158, 90), (149, 90)]); p = way(site, (148, 90), (39, 66), first=2, keep=GAP + [(x, y) for x in range(39, 46) for y in range(71, 80)]); print("  calcite", road(c, p), p)
+drills(c, 151, 3, 90, 0); c.belt([(158, 90), (149, 90)]); p = way(site, (148, 90), (39, 66), first=2, keep=GAP + [(x, y) for x in range(39, 46) for y in range(71, 80)]); print("  calcite", road(c, p, end="W"), p)
 polechain(c, (149, 78), (152, 86))
 c.write()
 
@@ -307,8 +307,8 @@ h.pole(-7, -46); h.pole(-1, -50); h.write()
 # -- 15: calcite for the second metal works; plastic and sulfur for the science block
 r = site.layer("roads")
 KEEP = [(x, y) for x in range(-38, -12) for y in range(3, 35)] + [(x, y) for x in range(2, 16) for y in range(77, 90)]
-r.add("inserter", 4, 51, "E"); print("  sulfur", road(r, way(site, (3, 51), (-76, 15), keep=KEEP + GAP)))
-r.add("inserter", 4, 60, "E"); print("  plastic", road(r, way(site, (3, 60), (-74, 15), keep=KEEP + GAP)))
+r.add("inserter", 4, 51, "E"); print("  sulfur", road(r, way(site, (3, 51), (-76, 15), keep=KEEP + GAP), end="N"))
+r.add("inserter", 4, 60, "E"); print("  plastic", road(r, way(site, (3, 60), (-74, 15), keep=KEEP + GAP), end="N"))
 r.write()
 site.free(46, 62, 46, 62)
 r = site.layer("road2")
@@ -343,12 +343,18 @@ f.write()
 # -- 18: the bench that makes the silo, the pad and the platform
 site.free(-26, 4, -18, 12)
 f = site.layer("qsilo")
-f.quad(-22, 8, {"N": ("rocket-silo", 1), "E": ("space-platform-foundation", 160), "S": ("space-platform-starter-pack", 1), "W": ("cargo-landing-pad", 1)},
+f.quad(-22, 8, {"N": ("rocket-silo", 1), "E": ("space-platform-foundation", 200), "S": ("space-platform-starter-pack", 1), "W": ("cargo-landing-pad", 1)},
        {"steel-plate": 400, "processing-unit": 40, "electric-engine-unit": 50, "pipe": 100, "concrete": 200, "copper-cable": 200, "space-platform-foundation": 60}, asm="assembling-machine-2")
 f.write()
 # -- 19: the same bench for the station's parts
 site.free(-26, 4, -18, 12)
 f = site.layer("qspace")
-f.quad(-22, 8, {"N": ("asteroid-collector", 3), "E": ("space-platform-foundation", 160), "S": ("crusher", 1), "W": ("cargo-landing-pad", 1)},
-       {"steel-plate": 100, "processing-unit": 20, "electric-engine-unit": 20, "copper-cable": 100, "low-density-structure": 40, "concrete": 200}, asm="assembling-machine-2")
+f.quad(-22, 8, {"N": ("asteroid-collector", 3), "E": ("space-platform-foundation", 200), "S": ("crusher", 2), "W": ("gun-turret", 6)},
+       {"steel-plate": 100, "processing-unit": 20, "electric-engine-unit": 20, "copper-cable": 100, "low-density-structure": 40, "iron-plate": 60, "copper-plate": 40, "iron-gear-wheel": 40}, asm="assembling-machine-2")
 f.write()
+# -- 20: the landing pad, as near the labs as the ground lets it, and a belt from it to the free lane beside the blue packs
+# (found by trying every free 8x8 place around the labs)
+px, py, hx, hy, d, p = -67, 15, -63, 15, "W", [(-62, 15), (-58, 15)]
+f = site.layer("pad"); f.add("cargo-landing-pad", px, py); f.add("inserter", hx, hy, d, **filters(["space-science-pack"])); f.belt(p)
+f.pole(*min(((math.dist((x, y), (hx, hy)), (x, y)) for x in range(hx - 3, hx + 4) for y in range(hy - 3, hy + 4) if (x, y) not in site.cells and (x, y) not in ground()))[1]); f.write()
+print("pad", px, py, "belt", p)
