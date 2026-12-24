@@ -1,38 +1,44 @@
 fkp 3 f_scrap
-inst m literal origin -191,-85 rot 0 box 0,0,59,49
+inst m literal origin -206,-85 rot 0 box 0,0,74,49
 cover power
-w 0 copper +power/p0 m/e5
-w 0 copper +power/p0 m/e15
-w 0 copper +power/p0 m/e20
-w 0 copper +power/p0 m/e25
-w 0 copper +power/p1 m/e20
-w 0 copper +power/p1 m/e52
-w 0 copper m/e5 m/e10
-w 0 copper m/e5 m/e30
+w 0 copper m/e5 m/e51
+w 0 copper m/e5 m/e52
+w 0 copper m/e10 m/e50
+w 0 copper m/e10 m/e52
+w 0 copper m/e15 m/e51
+w 0 copper m/e20 m/e25
+w 0 copper m/e20 m/e52
+w 0 copper m/e30 m/e51
 w 0 copper m/e31 m/e32
 w 0 copper m/e32 m/e33
-w 0 copper m/e33 m/e34
-w 0 copper m/e33 m/e38
+w 0 copper m/e33 m/e55
 w 0 copper m/e34 m/e35
-w 0 copper m/e35 m/e39
+w 0 copper m/e35 m/e36
 w 0 copper m/e36 m/e37
-w 0 copper m/e37 m/e38
-w 0 copper m/e37 m/e41
-w 0 copper m/e39 m/e40
-w 0 copper m/e40 m/e44
-w 0 copper m/e41 m/e42
-w 0 copper m/e42 m/e43
-w 0 copper m/e42 m/e45
-w 0 copper m/e45 m/e46
-w 0 copper m/e46 m/e48
-w 0 copper m/e47 m/e48
-w 0 copper m/e47 m/e49
-w 0 copper m/e49 m/e51
-w 0 copper m/e50 m/e51
-w 0 copper m/e51 m/e52
-w 0 copper m/e52 m/e53
-e +power/p0 medium-electric-pole -138,-49 power=0
-e +power/p1 medium-electric-pole -138,-58 power=0
+w 0 copper m/e36 m/e39
+w 0 copper m/e38 m/e54
+w 0 copper m/e38 m/e56
+w 0 copper m/e39 m/e41
+w 0 copper m/e39 m/e42
+w 0 copper m/e40 m/e56
+w 0 copper m/e40 m/e57
+w 0 copper m/e41 m/e43
+w 0 copper m/e43 m/e44
+w 0 copper m/e43 m/e57
+w 0 copper m/e44 m/e45
+w 0 copper m/e44 m/e46
+w 0 copper m/e45 m/e58
+w 0 copper m/e46 m/e47
+w 0 copper m/e47 m/e59
+w 0 copper m/e48 m/e49
+w 0 copper m/e48 m/e60
+w 0 copper m/e49 m/e62
+w 0 copper m/e49 m/e63
+w 0 copper m/e50 m/e60
+w 0 copper m/e53 m/e63
+w 0 copper m/e54 m/e55
+w 0 copper m/e59 m/e60
+w 0 copper m/e61 m/e62
 e m/e1 electric-mining-drill -147,-46 E
 e m/e2 electric-mining-drill -142,-46 W
 e m/e3 recycler -144,-46
@@ -63,26 +69,36 @@ e m/e27 electric-mining-drill -145,-41 W
 e m/e28 recycler -147,-41
 e m/e29 active-provider-chest -148,-44
 e m/e30 medium-electric-pole -147,-44
-e m/e31 medium-electric-pole -191,-77
-e m/e32 medium-electric-pole -186,-80
-e m/e33 medium-electric-pole -183,-72
-e m/e34 medium-electric-pole -183,-63
-e m/e35 medium-electric-pole -180,-61
-e m/e36 medium-electric-pole -179,-85
-e m/e37 medium-electric-pole -177,-80
-e m/e38 medium-electric-pole -177,-77
-e m/e39 medium-electric-pole -176,-53
-e m/e40 medium-electric-pole -171,-55
-e m/e41 medium-electric-pole -169,-81
-e m/e42 medium-electric-pole -164,-82
-e m/e43 medium-electric-pole -164,-73
-e m/e44 medium-electric-pole -163,-53
-e m/e45 medium-electric-pole -156,-82
-e m/e46 medium-electric-pole -149,-77
-e m/e47 medium-electric-pole -154,-68
-e m/e48 medium-electric-pole -150,-74
-e m/e49 medium-electric-pole -150,-65
-e m/e50 medium-electric-pole -147,-67
-e m/e51 medium-electric-pole -147,-66
-e m/e52 medium-electric-pole -141,-65
-e m/e53 medium-electric-pole -138,-66
+e m/e31 medium-electric-pole -206,-76
+e m/e32 medium-electric-pole -198,-72
+e m/e33 medium-electric-pole -194,-74
+e m/e34 medium-electric-pole -194,-61
+e m/e35 medium-electric-pole -190,-66
+e m/e36 medium-electric-pole -184,-60
+e m/e37 medium-electric-pole -184,-51
+e m/e38 medium-electric-pole -180,-85
+e m/e39 medium-electric-pole -178,-61
+e m/e40 medium-electric-pole -177,-78
+e m/e41 medium-electric-pole -177,-69
+e m/e42 medium-electric-pole -174,-53
+e m/e43 medium-electric-pole -171,-73
+e m/e44 medium-electric-pole -167,-65
+e m/e45 medium-electric-pole -164,-61
+e m/e46 medium-electric-pole -162,-72
+e m/e47 medium-electric-pole -156,-66
+e m/e48 medium-electric-pole -147,-66
+e m/e49 medium-electric-pole -146,-66
+e m/e50 medium-electric-pole -146,-57
+e m/e51 medium-electric-pole -146,-44
+e m/e52 medium-electric-pole -143,-52
+e m/e53 medium-electric-pole -138,-68
+e m/e54 medium-electric-pole -186,-80
+e m/e55 medium-electric-pole -186,-77
+e m/e56 medium-electric-pole -177,-80
+e m/e57 medium-electric-pole -177,-77
+e m/e58 medium-electric-pole -163,-53
+e m/e59 medium-electric-pole -154,-68
+e m/e60 medium-electric-pole -150,-65
+e m/e61 medium-electric-pole -146,-74
+e m/e62 medium-electric-pole -146,-71
+e m/e63 medium-electric-pole -138,-65

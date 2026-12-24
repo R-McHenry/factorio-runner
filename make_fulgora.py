@@ -31,7 +31,6 @@ def yard():
     """what comes first: the pad, two ports, rods and accumulators, forty chests to store what the scrap gives"""
     L = Lay("f_yard"); L.put("cargo-landing-pad", -176, -68)
     for x, y in ((-161, -78), (-160, -50)): L.put("roboport", x, y)
-    for x, y in ((-194, -76), (-181, -69), (-166, -70), (-166, -84), (-181, -86), (-176, -50), (-166, -52), (-146, -80), (-186, -60)): L.put("lightning-rod", x, y)
     for i in range(8):
         for j in range(6): L.put("accumulator", -190 + 2 * i + (i + 2) // 4, -84 + 2 * j)          # a column free for poles after every four
     for i in range(10):
@@ -62,12 +61,29 @@ def sites(n, box, taken, least=2500):
         cs = {(x + i, y + j) for i in range(8) for j in range(-1, 4)}
         if v >= least and len(out) < n and not cs & used: out.append((x, y)); used |= {(a + i, b + j) for a, b in cs for i in (-1, 0, 1) for j in (0,)}
     return out
+def wet():
+    """cells no pole can stand on: oil, cliffs"""
+    return {(-216 + i, int(l[:4])) for l in open("ground-fulgora.txt") for i, c in enumerate(l[5:].rstrip("\n")) if c in "~#C"}
+def rods(all_, r=12):
+    """rods set greedily till every piece is within r of one (they catch from 15), on dry ground free of everything"""
+    G = {}
+    for l in open("ground-fulgora.txt"):
+        y, row = int(l[:4]), l[5:].rstrip("\n")
+        for i, c in enumerate(row): G[-216 + i, y] = c
+    L = Lay("f_rods"); left = set(all_); free = lambda x, y: all(G.get((x + i, y + j)) in tuple(".SR") and (x + i, y + j) not in all_ for i in (0, 1) for j in (0, 1))
+    C = [c for c in G if free(*c)]
+    while left:
+        b = max(C, key=lambda c: sum((c[0] - x) ** 2 + (c[1] - y) ** 2 <= r * r for x, y in left)); got = {(x, y) for x, y in left if (b[0] - x) ** 2 + (b[1] - y) ** 2 <= r * r}
+        if not got: print("no rod near", sorted(left)[:6]); break
+        left -= got
+        if not L.at.keys() & {(b[0] + i, b[1] + j) for i in (0, 1) for j in (0, 1)}: L.put("lightning-rod", *b)
+    return L
 if __name__ == "__main__":
     W = works(); Yd = yard(); S = scrap("f_scrap", sites(10, (-158, -56, -134, -32), W.at.keys() | Yd.at.keys())); S2 = scrap("f_scrap2", sites(8, (-212, -76, -190, -56), Yd.at.keys())); M = makers(); A = [W, Yd, S, M, S2]
     for i, a in enumerate(A):
         for b in A[i + 1:]:
             if a.at.keys() & b.at.keys(): print("both", a.name, b.name, sorted(a.at.keys() & b.at.keys())[:5])
-    all_ = set().union(*[a.at.keys() for a in A])
-    Yd.save(pole=MED, stand=[], off=all_ - Yd.at.keys()); st = poles_of("f_yard")
-    W.save(pole=MED, stand=st, off=all_ | cells_of("f_yard")); S.save(pole=MED, stand=st + poles_of("f_works"), off=all_ | cells_of("f_yard", "f_works")); S2.save(pole=MED, stand=st, off=all_ | cells_of("f_yard", "f_works", "f_scrap")); M.save(pole=MED, stand=st, off=all_ | cells_of("f_yard", "f_works", "f_scrap", "f_scrap2"))
+    all_ = set().union(*[a.at.keys() for a in A]); R = rods(all_); all_ |= R.at.keys(); print(sum(e[0] == "lightning-rod" for e in R.e.values()), "rods"); O = lambda *n: all_ | wet() | cells_of(*n)
+    R.save(pole=MED, stand=[], off=O()); st = poles_of("f_rods"); Yd.save(pole=MED, stand=st, off=O("f_rods")); st = st + poles_of("f_yard")
+    W.save(pole=MED, stand=st, off=O("f_rods", "f_yard")); S.save(pole=MED, stand=st + poles_of("f_works"), off=O("f_rods", "f_yard", "f_works")); S2.save(pole=MED, stand=st, off=O("f_rods", "f_yard", "f_works", "f_scrap")); M.save(pole=MED, stand=st, off=O("f_rods", "f_yard", "f_works", "f_scrap", "f_scrap2"))
     show(W)

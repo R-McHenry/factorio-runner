@@ -1,0 +1,24 @@
+# Growth, part nine again, from the state grow9 stood in at 10h18 (play-261604bd4cda, kept as `mid`): two tiles short of a full rocket of floor. Steel for them, concrete for the pad, white packs down.
+from mid
+on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
+on arm repeat 1m when ghosts >= 0 do game --file lua/arm.lua 25
+on bench repeat 10s when ghosts >= 0 do game --file lua/bench.lua
+on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
+on sky repeat 6m when ghosts >= 0 do game --file lua/space.lua
+[ carry steel-plate 100 in @14,45 --name iron-chest ]
+[ carry stone-brick 125 in @20,60 --name iron-chest
+  at +2m
+  carry iron-ore 25 in @20,60 --name iron-chest
+  when have concrete >= 200 and have processing-unit >= 10
+  carry concrete 200 in @14,53 --name iron-chest
+  carry processing-unit 10 in @20,52 --name iron-chest
+  carry steel-plate 25 in @20,53 --name iron-chest
+  when have cargo-landing-pad >= 1
+  pad: paste out/pad.fkp @0,0 ghosts
+  when built pad
+  request @-118,45 cargo-landing-pad space-science-pack=2000
+  at +12m
+  save white
+  stop
+]
+end +120m

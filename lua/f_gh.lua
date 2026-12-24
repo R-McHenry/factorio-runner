@@ -1,0 +1,2 @@
+local s=game.surfaces.fulgora local o={} for _,e in pairs(s.find_entities_filtered{type='entity-ghost'}) do o[#o+1]=e.ghost_name..'@'..e.position.x..','..e.position.y end rcon.print(table.concat(o,' '))
+local n={} for _,p in pairs(s.find_entities_filtered{type='electric-pole',force='player'}) do local i=p.electric_network_id n[i]=n[i] or {} table.insert(n[i],p.position.x..','..p.position.y) end for i,l in pairs(n) do rcon.print(i..' '..#l..': '..table.concat(l,' ',1,math.min(#l,12))) end

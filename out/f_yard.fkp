@@ -1,134 +1,149 @@
 fkp 3 f_yard
-inst m literal origin -194,-86 rot 0 box 0,0,48,39
+inst m literal origin -206,-85 rot 0 box 0,0,68,41
 cover power
-w 0 copper +power/p0 +power/p3
-w 0 copper +power/p0 +power/p13
-w 0 copper +power/p1 +power/p3
-w 0 copper +power/p2 +power/p7
-w 0 copper +power/p2 +power/p13
-w 0 copper +power/p3 +power/p6
-w 0 copper +power/p4 +power/p11
-w 0 copper +power/p5 +power/p12
-w 0 copper +power/p6 +power/p11
-w 0 copper +power/p8 +power/p13
-w 0 copper +power/p8 +power/p15
-w 0 copper +power/p9 +power/p12
-w 0 copper +power/p9 +power/p15
-w 0 copper +power/p10 +power/p14
-w 0 copper +power/p11 +power/p14
-e +power/p0 medium-electric-pole -177,-77 power=0
-e +power/p1 medium-electric-pole -179,-85 power=0
-e +power/p2 medium-electric-pole -186,-80 power=0
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 m/e94
+w 0 copper +power/p1 m/e99
+w 0 copper +power/p2 m/e101
+w 0 copper +power/p2 m/e104
+w 0 copper +power/p3 m/e99
+w 0 copper +power/p3 m/e101
+w 0 copper +power/p4 m/e106
+w 0 copper m/e92 m/e93
+w 0 copper m/e93 m/e94
+w 0 copper m/e95 m/e96
+w 0 copper m/e96 m/e97
+w 0 copper m/e97 m/e98
+w 0 copper m/e97 m/e100
+w 0 copper m/e100 m/e102
+w 0 copper m/e100 m/e103
+w 0 copper m/e102 m/e104
+w 0 copper m/e104 m/e105
+w 0 copper m/e105 m/e106
+w 0 copper m/e105 m/e107
+w 0 copper m/e107 m/e108
+w 0 copper m/e108 m/e109
+w 0 copper m/e109 m/e110
+w 0 copper m/e110 m/e111
+w 0 copper m/e110 m/e114
+w 0 copper m/e111 m/e113
+w 0 copper m/e112 m/e113
+e +power/p0 medium-electric-pole -186,-77 power=0
+e +power/p1 medium-electric-pole -186,-80 power=0
+e +power/p2 medium-electric-pole -177,-77 power=0
 e +power/p3 medium-electric-pole -177,-80 power=0
-e +power/p4 medium-electric-pole -164,-73 power=0
-e +power/p5 medium-electric-pole -163,-53 power=0
-e +power/p6 medium-electric-pole -169,-81 power=0
-e +power/p7 medium-electric-pole -191,-77 power=0
-e +power/p8 medium-electric-pole -183,-63 power=0
-e +power/p9 medium-electric-pole -176,-53 power=0
-e +power/p10 medium-electric-pole -149,-77 power=0
-e +power/p11 medium-electric-pole -164,-82 power=0
-e +power/p12 medium-electric-pole -171,-55 power=0
-e +power/p13 medium-electric-pole -183,-72 power=0
-e +power/p14 medium-electric-pole -156,-82 power=0
-e +power/p15 medium-electric-pole -180,-61 power=0
+e +power/p4 medium-electric-pole -163,-53 power=0
 e m/e1 cargo-landing-pad -172,-64
 e m/e2 roboport -159,-76
 e m/e3 roboport -158,-48
-e m/e4 lightning-rod -194,-76
-e m/e5 lightning-rod -181,-69
-e m/e6 lightning-rod -166,-70
-e m/e7 lightning-rod -166,-84
-e m/e8 lightning-rod -181,-86
-e m/e9 lightning-rod -176,-50
-e m/e10 lightning-rod -166,-52
-e m/e11 lightning-rod -146,-80
-e m/e12 lightning-rod -186,-60
-e m/e13 accumulator -189,-83
-e m/e14 accumulator -189,-81
-e m/e15 accumulator -189,-79
-e m/e16 accumulator -189,-77
-e m/e17 accumulator -189,-75
-e m/e18 accumulator -189,-73
-e m/e19 accumulator -187,-83
-e m/e20 accumulator -187,-81
-e m/e21 accumulator -187,-79
-e m/e22 accumulator -187,-77
-e m/e23 accumulator -187,-75
-e m/e24 accumulator -187,-73
-e m/e25 accumulator -184,-83
-e m/e26 accumulator -184,-81
-e m/e27 accumulator -184,-79
-e m/e28 accumulator -184,-77
-e m/e29 accumulator -184,-75
-e m/e30 accumulator -184,-73
-e m/e31 accumulator -182,-83
-e m/e32 accumulator -182,-81
-e m/e33 accumulator -182,-79
-e m/e34 accumulator -182,-77
-e m/e35 accumulator -182,-75
-e m/e36 accumulator -182,-73
-e m/e37 accumulator -180,-83
-e m/e38 accumulator -180,-81
-e m/e39 accumulator -180,-79
-e m/e40 accumulator -180,-77
-e m/e41 accumulator -180,-75
-e m/e42 accumulator -180,-73
-e m/e43 accumulator -178,-83
-e m/e44 accumulator -178,-81
-e m/e45 accumulator -178,-79
-e m/e46 accumulator -178,-77
-e m/e47 accumulator -178,-75
-e m/e48 accumulator -178,-73
-e m/e49 accumulator -175,-83
-e m/e50 accumulator -175,-81
-e m/e51 accumulator -175,-79
-e m/e52 accumulator -175,-77
-e m/e53 accumulator -175,-75
-e m/e54 accumulator -175,-73
-e m/e55 accumulator -173,-83
-e m/e56 accumulator -173,-81
-e m/e57 accumulator -173,-79
-e m/e58 accumulator -173,-77
-e m/e59 accumulator -173,-75
-e m/e60 accumulator -173,-73
-e m/e61 storage-chest -176,-59
-e m/e62 storage-chest -176,-58
-e m/e63 storage-chest -176,-57
-e m/e64 storage-chest -176,-56
-e m/e65 storage-chest -175,-59
-e m/e66 storage-chest -175,-58
-e m/e67 storage-chest -175,-57
-e m/e68 storage-chest -175,-56
-e m/e69 storage-chest -174,-59
-e m/e70 storage-chest -174,-58
-e m/e71 storage-chest -174,-57
-e m/e72 storage-chest -174,-56
-e m/e73 storage-chest -173,-59
-e m/e74 storage-chest -173,-58
-e m/e75 storage-chest -173,-57
-e m/e76 storage-chest -173,-56
-e m/e77 storage-chest -172,-59
-e m/e78 storage-chest -172,-58
-e m/e79 storage-chest -172,-57
-e m/e80 storage-chest -172,-56
-e m/e81 storage-chest -171,-59
-e m/e82 storage-chest -171,-58
-e m/e83 storage-chest -171,-57
-e m/e84 storage-chest -171,-56
-e m/e85 storage-chest -170,-59
-e m/e86 storage-chest -170,-58
-e m/e87 storage-chest -170,-57
-e m/e88 storage-chest -170,-56
-e m/e89 storage-chest -169,-59
-e m/e90 storage-chest -169,-58
-e m/e91 storage-chest -169,-57
-e m/e92 storage-chest -169,-56
-e m/e93 storage-chest -168,-59
-e m/e94 storage-chest -168,-58
-e m/e95 storage-chest -168,-57
-e m/e96 storage-chest -168,-56
-e m/e97 storage-chest -167,-59
-e m/e98 storage-chest -167,-58
-e m/e99 storage-chest -167,-57
-e m/e100 storage-chest -167,-56
+e m/e4 accumulator -189,-83
+e m/e5 accumulator -189,-81
+e m/e6 accumulator -189,-79
+e m/e7 accumulator -189,-77
+e m/e8 accumulator -189,-75
+e m/e9 accumulator -189,-73
+e m/e10 accumulator -187,-83
+e m/e11 accumulator -187,-81
+e m/e12 accumulator -187,-79
+e m/e13 accumulator -187,-77
+e m/e14 accumulator -187,-75
+e m/e15 accumulator -187,-73
+e m/e16 accumulator -184,-83
+e m/e17 accumulator -184,-81
+e m/e18 accumulator -184,-79
+e m/e19 accumulator -184,-77
+e m/e20 accumulator -184,-75
+e m/e21 accumulator -184,-73
+e m/e22 accumulator -182,-83
+e m/e23 accumulator -182,-81
+e m/e24 accumulator -182,-79
+e m/e25 accumulator -182,-77
+e m/e26 accumulator -182,-75
+e m/e27 accumulator -182,-73
+e m/e28 accumulator -180,-83
+e m/e29 accumulator -180,-81
+e m/e30 accumulator -180,-79
+e m/e31 accumulator -180,-77
+e m/e32 accumulator -180,-75
+e m/e33 accumulator -180,-73
+e m/e34 accumulator -178,-83
+e m/e35 accumulator -178,-81
+e m/e36 accumulator -178,-79
+e m/e37 accumulator -178,-77
+e m/e38 accumulator -178,-75
+e m/e39 accumulator -178,-73
+e m/e40 accumulator -175,-83
+e m/e41 accumulator -175,-81
+e m/e42 accumulator -175,-79
+e m/e43 accumulator -175,-77
+e m/e44 accumulator -175,-75
+e m/e45 accumulator -175,-73
+e m/e46 accumulator -173,-83
+e m/e47 accumulator -173,-81
+e m/e48 accumulator -173,-79
+e m/e49 accumulator -173,-77
+e m/e50 accumulator -173,-75
+e m/e51 accumulator -173,-73
+e m/e52 storage-chest -176,-59
+e m/e53 storage-chest -176,-58
+e m/e54 storage-chest -176,-57
+e m/e55 storage-chest -176,-56
+e m/e56 storage-chest -175,-59
+e m/e57 storage-chest -175,-58
+e m/e58 storage-chest -175,-57
+e m/e59 storage-chest -175,-56
+e m/e60 storage-chest -174,-59
+e m/e61 storage-chest -174,-58
+e m/e62 storage-chest -174,-57
+e m/e63 storage-chest -174,-56
+e m/e64 storage-chest -173,-59
+e m/e65 storage-chest -173,-58
+e m/e66 storage-chest -173,-57
+e m/e67 storage-chest -173,-56
+e m/e68 storage-chest -172,-59
+e m/e69 storage-chest -172,-58
+e m/e70 storage-chest -172,-57
+e m/e71 storage-chest -172,-56
+e m/e72 storage-chest -171,-59
+e m/e73 storage-chest -171,-58
+e m/e74 storage-chest -171,-57
+e m/e75 storage-chest -171,-56
+e m/e76 storage-chest -170,-59
+e m/e77 storage-chest -170,-58
+e m/e78 storage-chest -170,-57
+e m/e79 storage-chest -170,-56
+e m/e80 storage-chest -169,-59
+e m/e81 storage-chest -169,-58
+e m/e82 storage-chest -169,-57
+e m/e83 storage-chest -169,-56
+e m/e84 storage-chest -168,-59
+e m/e85 storage-chest -168,-58
+e m/e86 storage-chest -168,-57
+e m/e87 storage-chest -168,-56
+e m/e88 storage-chest -167,-59
+e m/e89 storage-chest -167,-58
+e m/e90 storage-chest -167,-57
+e m/e91 storage-chest -167,-56
+e m/e92 medium-electric-pole -206,-76
+e m/e93 medium-electric-pole -198,-72
+e m/e94 medium-electric-pole -194,-74
+e m/e95 medium-electric-pole -194,-61
+e m/e96 medium-electric-pole -190,-66
+e m/e97 medium-electric-pole -184,-60
+e m/e98 medium-electric-pole -184,-51
+e m/e99 medium-electric-pole -180,-85
+e m/e100 medium-electric-pole -178,-61
+e m/e101 medium-electric-pole -177,-78
+e m/e102 medium-electric-pole -177,-69
+e m/e103 medium-electric-pole -174,-53
+e m/e104 medium-electric-pole -171,-73
+e m/e105 medium-electric-pole -167,-65
+e m/e106 medium-electric-pole -164,-61
+e m/e107 medium-electric-pole -162,-72
+e m/e108 medium-electric-pole -156,-66
+e m/e109 medium-electric-pole -147,-66
+e m/e110 medium-electric-pole -146,-66
+e m/e111 medium-electric-pole -146,-57
+e m/e112 medium-electric-pole -146,-44
+e m/e113 medium-electric-pole -143,-52
+e m/e114 medium-electric-pole -138,-68

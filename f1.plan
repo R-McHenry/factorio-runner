@@ -1,6 +1,7 @@
 from ful0
 on see repeat 5m when ghosts >= 0 do game --file lua/f_look.lua
-[ paste out/f_yard.fkp @0,0 ghosts on fulgora
+[ paste out/f_rods.fkp @0,0 ghosts on fulgora
+  paste out/f_yard.fkp @0,0 ghosts on fulgora
   paste out/f_works.fkp @0,0 ghosts on fulgora
   paste out/f_scrap.fkp @0,0 ghosts on fulgora
   paste out/f_scrap2.fkp @0,0 ghosts on fulgora
