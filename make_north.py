@@ -7,6 +7,11 @@ SIZE.setdefault("splitter", (2, 1))
 NY, NX, N1, N2 = -211, 4, -17, -15
 for x in (18, 21, 25, 28, 32):
     L.put("electric-mining-drill", x, NY - 2, "S", tag="north.drills"); L.put("electric-mining-drill", x, NY + 2, "N", tag="north.drills")
+def third_row():
+    """Hour 38: a third row of drills south of the two, its own belt, joining the long one from the side."""
+    for x in (18, 21, 25, 28, 32): L.put("electric-mining-drill", x, NY + 5, "S", tag="north.drills")
+    for x in (16, 23, 30): L.pole(x, NY + 5, tag="north.line")
+    belts([(x, NY + 7) for x in range(33, NX, -1)], "W")
 def belts(cells, d):
     for x, y in cells: L.put("transport-belt", x, y, d, tag="north.belt")
 def dive(x, y, d, over):
@@ -20,6 +25,7 @@ belts([(x, N2) for x in range(-20, -24, -1)], "W"); dive(-24, N2, "W", (-1, 0));
 belts([(-20, y) for y in range(N2 + 1, 22)], "S"); belts([(x, 22) for x in range(-20, -33, -1)], "W"); belts([(-33, 22)], "S")
 GATES = [(L.put("transport-belt", -50, N2, "W", tag="north.gate", circuit_enabled=True, circuit_condition=cond("copper-ore", "<", 25)), (-51, N2 + 1)),
          (L.put("transport-belt", -33, 23, "W", tag="north.gate", circuit_enabled=True, circuit_condition=cond("copper-ore", "<", 5)), (-34, 24))]
+third_row()
 def gates(rings=(B, R)):
     """After the stretches are wired: each gate reads seven belts of the ring from where it joins (one belt never holds as many as it waits for)."""
     for (g, c), ring in zip(GATES, rings):
