@@ -15,7 +15,7 @@ def whole2():
     S.belt((556, -147), (525, -147)); S.belt((556, -140), (526, -140), (526, -146), (525, -146)); S.splitter(524, -147, 12)
     S.belt((523, -147), (491, -147), (491, -140)); S.tile("underground-belt", 491, -139, 8, type="input"); S.tile("underground-belt", 491, -135, 8, type="output")   # under the cliff
     S.belt((491, -134), (491, -43), (486, -43)); posts(S); return S, M
-POSTS = [(306, 48, 6), (290, 0, 4), (262, 68, 6), (312, -58, 6), (404, 62, 4), (562, -143, 6), (500, -34, 6), (500, -12, 6), (214, 66, 4), (252, -66, 4)]
+POSTS = [(306, 48, 6), (290, 0, 4), (262, 68, 6), (312, -58, 6), (404, 62, 4), (562, -143, 6), (522, -156, 6), (532, -156, 6), (546, -156, 6), (500, -34, 6), (500, -12, 6), (214, 66, 4), (252, -66, 4)]
 def posts(S, which=None):
     """Guard posts: turrets in threes, twelve piercing magazines each."""
     for x, y, n in which or POSTS:

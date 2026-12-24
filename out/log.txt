@@ -3676,3 +3676,24 @@
 11:37:47  wire medium-electric-pole{x = 130.5, y = 14.5} big-electric-pole{x = 137, y = 23} false
 11:37:47  wire no pole
 11:37:47  saved s10a
+11:37:47  lay poles of the works import 0 entities 90 ghosts 4 revived 0 bad 0
+11:38:32  ok: built poles
+11:39:32  bench 1: piercing-rounds-magazine -> piercing-rounds-magazine, up to 702
+11:39:32  bench 0: piercing-rounds-magazine -> firearm-magazine, up to 699
+11:40:12  bench 0: firearm-magazine -> piercing-rounds-magazine, up to 702
+11:45:32  town 1 lacks 2 {'transport-belt': 2}
+11:45:32  lay town 1 import 0 entities 1477 ghosts 0 revived 0 bad 0
+11:45:32    REFUSED by the ground: 2 [('transport-belt', 154.5, 8.5, 0), ('transport-belt', 200.5, 57.5, 4)]
+11:45:32  town 2 lacks 62 {'big-electric-pole': 1, 'electric-mining-drill': 12, 'medium-electric-pole': 4, 'splitter': 1, 'transport-belt': 44}
+11:45:32  lay town 2 import 0 entities 1596 ghosts 62 revived 0 bad 0
+11:45:32  turrets ask for rounds: 0
+11:45:32  to bring {'big-electric-pole': 1, 'electric-mining-drill': 12, 'transport-belt': 44, 'medium-electric-pole': 4, 'splitter': 1, 'piercing-rounds-magazine': 520}
+12:16:12  GAVE UP parts to mend needs {'transport-belt': 44, 'piercing-rounds-magazine': 1215, 'firearm-magazine': 1017, 'iron-gear-wheel': 98, 'roboport': 2, 'advanced-circuit': 36} ghosts {'_': 62, 'transport-belt': 44, 'big-electric-pole': 1, 'splitter': 1, 'electric-mining-drill': 12, 'medium-electric-pole': 4, 'piercing-rounds-magazine': 520}
+12:16:15  spider: asked 1
+12:31:15  GAVE UP waiting: spider loaded
+12:31:15  spider lacks {'transport-belt': 44, 'piercing-rounds-magazine': 515}
+12:32:41  spider leaves 4 orders at (284, 6)
+12:33:52  spider leaves 6 orders at (312, 48)
+12:35:06  spider leaves 4 orders at (208, 58)
+12:36:35  spider leaves 6 orders at (494, -40)
+12:38:14  spider leaves 6 orders at (552, -144)

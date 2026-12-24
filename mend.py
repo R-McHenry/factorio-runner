@@ -7,6 +7,11 @@ SHEETS = {"town 1": lambda: town1.whole(), "town 2": lambda: town2.whole2()[0]}
 def lost(r, S):
     have = {(a, b, c) for a, b, c in r.js("local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{force='player'}) do o[#o+1]={e.type=='entity-ghost' and e.ghost_name or e.name,e.position.x,e.position.y} end return o")}
     return sorted(k for k in S.e if k[:3] not in have and k[0] not in ("locomotive", "cargo-wagon"))
+def patch(S, k):
+    """Only the missing pieces of a drawing, with whatever they are wired to: what stands keeps its settings."""
+    P = Sheet2(); miss = set(k); P.wires = [w for w in S.wires if w[0] in miss or w[2] in miss]
+    for q in miss | {a for w in P.wires for a in (w[0], w[2])}: P.e[q] = S.e[q]
+    return P
 def rounds(r, low=6, n=10, area=FAR):
     """Turrets short of rounds ask for more, as a player's click on their ammunition slot does."""
     return int(r.lua(f"""local S=game.surfaces.nauvis local n=0 for _,t in pairs(S.find_entities_filtered{{name='gun-turret',force='player',area={{{{{area[0]},{area[1]}}},{{{area[2]},{area[3]}}}}}}}) do
@@ -41,7 +46,7 @@ def crew(r, sp, port=(52, 0), n=25):
 def mend(r, w, sp, sheets=SHEETS, road=ROAD, extra=(), limit=60 * MIN):
     for n, f in sheets.items():
         S = f(); k = lost(r, S)
-        if k: r.say(n, "lacks", len(k), dict(__import__("collections").Counter(a[0] for a in k))); r.lay(S, n)
+        if k: r.say(n, "lacks", len(k), dict(__import__("collections").Counter(a[0] for a in k))); r.lay(patch(S, k), n)
     r.say("turrets ask for rounds:", rounds(r)); g, at = asked(r)
     for a, b in extra: g[a] = g.get(a, 0) + b
     if not g: return True

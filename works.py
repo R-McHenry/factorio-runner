@@ -3,8 +3,14 @@ from town1 import *
 def hook():
     S = Sheet2(); station(S, N["depot"][1], "copper-plate", "drop", keep=1)
     S.belt((132, 11), (133, 11), (133, 7)); S.belt((153, 7), (153, 3)); S._one("transport-belt", 153, 3, 12)
+    for y in (-4, -12): S.tile("inserter", 90, y, 4); S.tile("passive-provider-chest", 89, y, bar=9)      # gears and pipes for the robots
+    k = S.chain(MP, [(137, 14), (130, 14), (129, 8), (124, 2), (118, -3), (113, -4)]); S.wire(k[0], S.put(BIG, 137, 23))   # power, up to a pole of the works
     return S
 PLATES = (153, 8, 0)                                       # a splitter into the plate belt on its way to Load
+def town_now():
+    """Town 1 as it stands once the works hangs on it: this, not the first drawing, is what gets mended."""
+    S = whole(); stop = next(k for k in S.e if k[0] == "train-stop" and abs(k[1] - 111) < 1 and abs(k[2] - 15) < 1); S.e.pop(stop)
+    S.wires = [w for w in S.wires if stop not in (w[0], w[2])]; S.merge(hook()); S.splitter(*PLATES); S.splitter(200, 57, 4); return S
 def join(r, *pairs):
     """Copper wire by hand between two poles already standing, each named by a point near it."""
     for a, b in pairs:
