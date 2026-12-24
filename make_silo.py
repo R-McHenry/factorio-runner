@@ -42,7 +42,13 @@ def silo(x=8, y=30):
     for k in range(3): B.ins(15, 45 + k, "W"); B.put("iron-chest", 14, 45 + k)
     for k in range(2): B.ins(19, 45 + k, "E"); B.put("iron-chest", 20, 45 + k)
     B.ins(19, 47, "W"); B.put("storage-chest", 20, 47)
-    S = Lay("silo"); S.put("rocket-silo", 2, 30, recipe="rocket-part"); S.put("iron-chest", 12, 34); S.ins(11, 34, "E", kind=FI)
+    B2 = Lay("bench2"); B2.put(AM2, 16, 52, recipe="iron-chest")
+    for k in range(3): B2.ins(15, 52 + k, "W"); B2.put("iron-chest", 14, 52 + k)
+    for k in range(2): B2.ins(19, 52 + k, "E"); B2.put("iron-chest", 20, 52 + k)
+    B2.ins(19, 54, "W"); B2.put("passive-provider-chest", 20, 54)
+    B2.save(pole=MED, stand=[(MED, -8, 52)], off=cells_of("chem_all", "wells") | B.at.keys() | {(x, y) for x in range(2, 6) for y in range(46, 52)})
+    PAD = Lay("pad"); PAD.put("cargo-landing-pad", -26, 26); PAD.save()
+    S = Lay("silo"); S.put("rocket-silo", 2, 30, recipe="rocket-part"); S.ask(12, 34, {"processing-unit": 20, "low-density-structure": 20, "rocket-fuel": 20}); S.ins(11, 34, "E", kind=FI)
     return S, B
 if __name__ == "__main__":
     W = works(); F = lanes(); F.drop(*[c for c in F.at if c in W.at])

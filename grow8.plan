@@ -29,13 +29,11 @@ on keep repeat 20s when alert no-research do research chemical-science-pack adva
   carry electric-engine-unit 200 in @20,45 --name iron-chest
   carry pipe 100 in @20,46 --name iron-chest
   when made rocket-silo >= 1
+  decon 13,-12,13,-12
+  at +20s
   paste out/silo.fkp @0,0 ghosts
   when ghosts <= 0
   save silo
-  when have processing-unit >= 50 and have low-density-structure >= 50 and have rocket-fuel >= 50
-  carry processing-unit 50 in @12,34 --name iron-chest
-  carry low-density-structure 50 in @12,34 --name iron-chest
-  carry rocket-fuel 50 in @12,34 --name iron-chest
   when made rocket-part >= 50
   save rocket
   stop

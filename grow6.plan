@@ -7,6 +7,11 @@ on bar repeat 20s when ghosts >= 0 do game --file lua/bar.lua 1_-44=48
 [ paste out/kiln.fkp @0,0 ghosts
   carry coal 60 in @14,40 --name iron-chest
   carry stone 300 in @14,40 --name iron-chest
+  recipe @17,46 assembling-machine-2 pipe
+  carry iron-plate 700 in @14,45 --name iron-chest
+  at +9m
+  recipe @17,46 assembling-machine-2 copper-cable
+  carry copper-plate 500 in @14,46 --name iron-chest
 ]
 [ when have medium-electric-pole >= 60
   paste out/bus2.fkp @0,0 ghosts

@@ -1,0 +1,23 @@
+fkp 3 bench2
+inst m literal origin -8,52 rot 0 box 0,0,28,2
+cover power
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p2 m/e14
+e +power/p0 medium-electric-pole 17,51 power=0
+e +power/p1 medium-electric-pole 8,51 power=0
+e +power/p2 medium-electric-pole 0,48 power=0
+e m/e1 assembling-machine-2 17,53 recipe=iron-chest
+e m/e2 inserter 15,52 W
+e m/e3 iron-chest 14,52
+e m/e4 inserter 15,53 W
+e m/e5 iron-chest 14,53
+e m/e6 inserter 15,54 W
+e m/e7 iron-chest 14,54
+e m/e8 inserter 19,52 E
+e m/e9 iron-chest 20,52
+e m/e10 inserter 19,53 E
+e m/e11 iron-chest 20,53
+e m/e12 inserter 19,54 W
+e m/e13 passive-provider-chest 20,54
+e m/e14 medium-electric-pole -8,52

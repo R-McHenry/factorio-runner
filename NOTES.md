@@ -19,11 +19,17 @@
 | `north` | grow1 | 1:03 | coal and stone on one line from the north (6 and 8 drills), 4th roboport ground |
 | `metal` | grow2 | 1:21 | 24 stone furnaces each on iron and copper, the copper line from the west |
 | `mall` | grow3 | 1:36 | the mall's west half: belts, undergrounds, splitters, inserters, long hands, assemblers, drills, pipe |
+| `steel` | grow4 | 1:47 | iron mine at 28 drills, second iron smelter, 24 furnaces of steel, the mall's east half |
+| `rg` | grow4 | 2:04 | red and green science (48 and 40 a minute drawn), 32 labs, eight pairs of circuit makers |
+| `circ` | grow5 | 2:19 | the plant at 40 MW, second copper smelter, copper mine at 26 drills, a workbench |
 
-## What is only drawn (not yet built in the game)
-- grow4: iron and copper mines at full belt width, second smelters, steel, the mall's east half. grow5: red and green science, 32 labs, circuits.
-- grow6: `make_oil.py` (six wells, 350 tiles of pipe with one pump, three refineries, chemistry), `make_blue.py` (blue science).
-- `make_silo.py`: processing units, low-density structure, bricks, concrete, the silo.
+## What is only drawn or under way
+- grow6 (running): six wells, 350 tiles of pipe with one pump, three refineries, chemistry (`make_oil.py`), blue science (`make_blue.py`).
+- grow7: processing units, low-density structure, concrete (`make_silo.py`); second iron and copper lines with four smelters (`make_second.py`).
+- grow8: the silo. grow9: the first platform (`make_station.py`).
+
+## How to look
+- `python look.py grow6 1`: the last look a play recorded, and what it did. `now.sh` loads the newest state into a second game, `lk.sh lua/idle.lua` asks it why machines stand.
 
 ## What went wrong and what it cost
 - Chests that take ore from a line filled up (2,400 pieces each). Ordering one out sent all forty robots carrying ore two at a time for half an hour, and nothing was built.
@@ -31,3 +37,8 @@
 - A logistic chest is the scarce thing until advanced circuits: 10 requesters, 10 passive, 10 storage, 1 active. A ghost that waits for one stops a plan at `ghosts <= 0`.
 - `research A B` adds to the queue; it does not move A before what is running. `lua/research.lua` sets the queue anew.
 - A pole pasted without a wire to the net stays dark: `wire_poles` now refuses an empty list of poles to join.
+- Everything a stage needs has to have a maker before the stage: furnaces, bricks, cable and pipe each stopped a stage once. The workbench (`make_silo.py`, five plain
+  chests, one assembler, `recipe` and `carry` lines in the plan) makes odd lots without a requester chest.
+- A lane with one cell missing (-49,-31) starved green science for an hour of game time; `make_*` now prints the gaps of a lane when asked (`cells_of`).
+- Chest output of a mall slot is held by a network count: a slot at its limit gives nothing out, so an odd lot must not be made in a full slot.
+- Refineries and chemical plants cannot even be made before the first crude is pumped (a trigger study): wells first, chemistry after.
