@@ -17,9 +17,9 @@ def alive(g,T): return int(g.lua("local n=0 for _,p in pairs{"+','.join(f'{{{x},
 def clear(g,T):
     """the block's ghosts go: a lost gun is not to be built again under fire"""
     g.lua("for _,p in pairs{"+','.join(f'{{{x},{y}}}' for x,y in T)+"} do for _,e in pairs(s.find_entities_filtered{position=p,ghost_name='gun-turret'}) do e.destroy() end end")
-def raid(g,box,home,step=12,hold=14,n=14,idle=None,turns=60,stock=30,shop=None,quiet=60,depot=None):
+def raid(g,box,home,step=12,hold=14,n=14,idle=None,turns=60,stock=30,shop=None,quiet=60,depot=None,camp=True,keep=4):
     """a camp at home, then blocks each `step` beyond the last that held, until every nest is within `hold` of one and dead"""
-    mine=[]; adv=step; P=home; first=True
+    mine=[]; adv=step; P=home; first=camp
     for k in range(turns):
         F=foes(g,box)
         if not F: g.say('nothing left of the nests'); break
@@ -28,6 +28,9 @@ def raid(g,box,home,step=12,hold=14,n=14,idle=None,turns=60,stock=30,shop=None,q
             shop.make({'gun-turret':stock,'firearm-magazine':1200},idle=idle)
             if depot: front(g,depot,stock-5,900,idle)
             st=g.stock()
+        for _ in range(24):
+            if st.get('gun-turret',0)>=n: break
+            g.run(10); idle and idle(); st=g.stock()
         t=min(F,key=lambda q:(q[1]-P[0])**2+(q[2]-P[1])**2); d=max(1e-6,((t[1]-P[0])**2+(t[2]-P[1])**2)**.5)
         m=0 if first else max(0,min(adv,d-hold+2)); c=(P[0]+(t[1]-P[0])*m/d,P[1]+(t[2]-P[1])*m/d)
         T=block(g,*c,n,12)
@@ -43,6 +46,6 @@ def raid(g,box,home,step=12,hold=14,n=14,idle=None,turns=60,stock=30,shop=None,q
         if a>=n*.4: P=c; first=False; adv=step; mine.append(T)
         else: adv=max(4,adv*.7); mine.append(T)
         idle and idle()
-        if len(mine)>4:
-            for x,y in mine.pop(1): g.lua(f"local e=s.find_entity('gun-turret',{{{x},{y}}}) if e then e.order_deconstruction(f) end")
+        if len(mine)>keep:
+            for x,y in mine.pop(1 if camp else 0): g.lua(f"local e=s.find_entity('gun-turret',{{{x},{y}}}) if e then e.order_deconstruction(f) end")
     return mine
