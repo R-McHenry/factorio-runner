@@ -282,12 +282,13 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     K = B.add("chunkK", "constant-combinator", -5, STOP + 1, N, **const({k: 4 * v for k, v in CHUNK.items()} if fly else CHUNK)); D = B.add("chunkD", "decider-combinator", -4, STOP + 1, N, **WANT)
     s.net("red", [K, D + ".in"]); s.net("green", [D + ".in", "Sfar", B.rdW, B.rdE] + ([] if fly else [B.rsW, B.rsE]))
     chunky = [f"{h}{q}{i}" for q in (W, E) for i in range(len(ROWS[q])) for h in ("hand", "col")] + ([] if fly else [f"{h}{q}{i}" for q in (W, E) for i in (0, 1) for h in ("hands", "cols")])
-    if fly: engines(s, B); chunky += bow(s, B)
-    if stage == 12: chunky += rim(s, B)
+    if fly: engines(s, B)
+    if stage == 10: chunky += bow(s, B)
+    if stage in (12, 13): chunky += rim(s, B, stage == 13)
     s.net("red", [D + ".out"] + B.poles + chunky)
     # ---- north: assembly and fluids
     quick = not early and stage != 9      # stage 11: s9 with quick belts and big hands in the north
-    A = Spine(s, "N", -65 if fly else -61, {**NBILL, **(MORE if more else {}), **({"firearm-magazine": 120} if fly else {})}, belt="fast-transport-belt" if quick else "transport-belt"); A.bulk = quick
+    A = Spine(s, "N", -65 if stage == 10 else -61, {**NBILL, **(MORE if more else {}), **({"firearm-magazine": 120} if fly else {})}, belt="fast-transport-belt" if quick else "transport-belt"); A.bulk = quick
     def asm(key, side, c, recipe, lim, item=None, entity=None, **kw):
         A.cell(side, c, key, entity or am, (item or recipe, lim), recipe=recipe, **kw)
     asm("gear", E, -11, "iron-gear-wheel", 100)
@@ -337,7 +338,9 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
         gate = A.add("coalgate", "decider-combinator", -7, -9, N, decider_conditions={"conditions": [{"first_signal": sig("coal"), "comparator": "<", "constant": 30}, {"first_signal": sig("sulfur"), "comparator": ">", "constant": 15, "compare_type": "and"}], "outputs": [{"signal": g, "copy_count_from_input": False}]})
         A.hubnet.append(gate + ".in"); s.net("red", [gate + ".out", "c1", "c2"])
         for k in ("c1", "c2"): s.e[k][4].update(circuit_enabled=True, circuit_condition={"first_signal": g, "comparator": ">", "constant": 0})
-    if fly:      # rounds: two makers fill the hold, and from the ring's tip hands lay them on the belts that run round the ship
+    if stage == 13:      # rounds are made by u1; from the ring's tip a hand a side lays them on the belts that run round the ship
+        for side, x0 in ((W, -1), (E, 1)): A.add(f"mag{side}", "bulk-inserter", 2 * x0, -61, W if x0 > 0 else E, **flt("firearm-magazine")); A.pole(2 * x0, -60)
+    if stage == 10:      # rounds: two makers fill the hold, and from the ring's tip hands lay them on the belts that run round the ship
         for side, x0 in ((W, -1), (E, 1)):
             A.cell(side, -61, f"mag{side}", am, ("firearm-magazine", 3000), recipe="firearm-magazine", hand="fast-inserter"); A.pole(2 * x0, -63)
             for y in (-65, -64): A.add(f"mag{side}{y + 65}", "bulk-inserter", 2 * x0, y, W if x0 > 0 else E, **flt("firearm-magazine"))
@@ -386,20 +389,27 @@ def bow(s, B):
     return hear
 
 
-def rim(s, B):
-    """at rest: a belt from the bow round both sides of the north half, with eleven more collectors along it. Real cells. Returns what hears which chunks are wanted"""
+def rim(s, B, armed=False):
+    """a belt from the bow round both sides of the north half, with ten more collectors along it; armed: rounds on its other lane and guns between the collectors. Real cells. Returns what hears which chunks are wanted"""
     def pole(x, y): k = s.add(f"rim{x}_{y}".replace("-", "m"), POLE, x, y); B.poles.append(k)
+    def gun(k, x, y, hx, hy, d): s.add(f"gun{k}".replace("-", "m"), "gun-turret", x, y); s.add(f"gun{k}_in".replace("-", "m"), "inserter", hx, hy, d)
     hear = []; F = -63
     for side, q, inward in ((W, -1, E), (E, 1, W)):
-        edge = -21 if q < 0 else 15
-        run = [(x, F, side) for x in range(-1 if q < 0 else 0, edge, q)] + [(edge, y, S) for y in range(F, -19 if q < 0 else -37)]
+        edge = -21 if q < 0 else 15; m = -1 if q < 0 else 0; run = []
+        if armed: run = [(3 * q, -61, S), (3 * q, -60, side), (4 * q, -60, side), (5 * q, -60, side), (6 * q, -60, N), (6 * q, -61, N)] + [(x, F + 1, inward) for x in range(6 * q, m, -q)] + [(m, F + 1, N)]
+        run += [(x, F, side) for x in range(m, edge, q)] + [(edge, y, S) for y in range(F, -19 if q < 0 else -37)]
         if q < 0: run += [(x, -19, E) for x in range(-21, -15)] + [(-15, -19, S), (-15, -18, S)]
-        for i, (x, y, d) in enumerate(run): s.add(f"rim{side}{i}", "transport-belt", x, y, d)
+        for i, (x, y, d) in enumerate(run): s.add(f"rim{side}{x}_{y}".replace("-", "m"), "transport-belt", x, y, d)
         def col(k, x, y, hx, hy, d): s.add(f"colr{k}", "asteroid-collector", x, y, d, circuit_set_filters=True); s.add(f"handr{k}", "inserter", hx, hy, d, use_filters=True, circuit_set_filters=True); hear.extend([f"colr{k}", f"handr{k}"])
-        for i, x in enumerate((-4, -14) if q < 0 else (5, 13)): col(f"f{side}{i}", x, F - 3, x, F - 1, N); pole(x + (1 if q > 0 else 2), F - 1)
+        for i, x in enumerate((-4, -14) if q < 0 else (5,) if armed else (5, 13)): col(f"f{side}{i}", x, F - 3, x, F - 1, N); pole(x + (1 if q > 0 else 2), F - 1)
+        if armed and q > 0: pole(14, F - 1)
         if q < 0: pole(-9, F - 1); pole(-20, F - 1)
         for i, y in enumerate((-58, -48, -38, -28) if q < 0 else (-57, -47)): col(f"s{side}{i}", -24 if q < 0 else 18, y, -22 if q < 0 else 16, y, side); pole(-22 if q < 0 else 16, y + 1)
         for y in (-53, -43, -33, -23) if q < 0 else (-61, -52, -42): pole(-22 if q < 0 else 16, y)
+        if armed:
+            for x, hx in ((-1, -1), (-7, -7), (-10, -10), (-17, -17), (-20, -21)) if q < 0 else ((2, 2), (8, 8), (10, 10), (12, 12), (14, 13), (16, 15)): gun(f"f{x}", x, F - 2, hx, F - 1, S)
+            for y in (-61, -55, -45, -35, -25) if q < 0 else (-60, -54, -50, -44): gun(f"s{side}{y}", -23 if q < 0 else 18, y, -22 if q < 0 else 16, y, inward)
+            for i, y in enumerate(ROWS[side]): B.add(f"gung{side}{i}", "gun-turret", -17 if q < 0 else 18, y - 4); B.add(f"gung{side}{i}_in", "inserter", 16 * q, y - 4, inward)
     return hear
 
 
