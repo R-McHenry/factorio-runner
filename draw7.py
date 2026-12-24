@@ -21,7 +21,7 @@ sh.cover(MP); sh.write()
 # ---- benches north of the chest makers
 bn = W.layer("benches")
 B = [("construction-robot", 60, dict(flying_robot_frame=2, electronic_circuit=4)), ("logistic-robot", 60, dict(flying_robot_frame=12, advanced_circuit=24)),
-     ("accumulator", 120, dict(iron_plate=16, battery=40)), ("solar-panel", 120, dict(copper_plate=20, steel_plate=20, electronic_circuit=60)),
+     ("accumulator", 120, dict(iron_plate=16, battery=40)), ("solar-panel", 120, dict(copper_plate=80, steel_plate=80, electronic_circuit=240)),
      ("big-electric-pole", 40, dict(iron_stick=16, steel_plate=10, copper_cable=20)), ("substation", 40, dict(steel_plate=20, advanced_circuit=10, copper_cable=12)),
      ("iron-stick", 200, dict(iron_plate=10)), ("copper-cable", 400, dict(copper_plate=20)),
      ("fast-transport-belt", 400, dict(iron_gear_wheel=20, transport_belt=8)), ("iron-gear-wheel", 400, dict(iron_plate=40)), ("speed-module", 40, dict(advanced_circuit=10, electronic_circuit=10))]
