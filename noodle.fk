@@ -1,0 +1,48 @@
+# The noodle: read it as a diary. Pieces stand where there was room on the day.
+import StarterPlant, OffshorePump from "power.fk"
+import Assembler, BurnerDrill, Drill, Furnace, Lab, Requester, Provider, Chest from "machines.fk"
+import SmeltCell from "rows.fk"
+import Port, Bench from "lib.fk"
+
+# --- day 1: the kit
+plant = StarterPlant @(-12, -14)
+pump = OffshorePump @(-33, -33, rot 0)
+net water: pump.out -> plant.water
+rp_iron = Port @(-4, 48)
+rp_cu = Port @(-27, 14)
+rp_coal = Port @(38, 38)
+b1 = Bench<recipe=stone-furnace> @(24, 3)
+b2 = Bench<recipe=copper-cable> @(26, 8, rot 1)
+b3 = Bench<recipe=electronic-circuit> @(33, 14, rot 2)
+lab1in = Requester<item=automation-science-pack, count=10> @(17, 27)
+lab1 = Lab @(20, 27)
+net red0: lab1in.take rate=0.2/s -> lab1.feed
+
+# coal straight into a chest, two burner drills over it
+coal0 = Provider @(44, 48)
+kd1 = BurnerDrill<item=coal, fuel=coal> @(43, 46, rot 2)
+kd2 = BurnerDrill<item=coal, fuel=coal> @(45, 50)
+
+# iron: five burner drills round a belt, a short row of furnaces
+fd1 = BurnerDrill<item=iron-ore, fuel=coal> @(-13, 72)
+fd2 = BurnerDrill<item=iron-ore, fuel=coal> @(-10, 72)
+fd3 = BurnerDrill<item=iron-ore, fuel=coal> @(-7, 72)
+fd4 = BurnerDrill<item=iron-ore, fuel=coal> @(-9, 68, rot 2)
+fd5 = BurnerDrill<item=iron-ore, fuel=coal> @(-6, 68, rot 2)
+fs = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=5> @(-8, 60)
+fcoal = Requester<item=coal, count=40> @(-13, 60)
+feout = Provider @(6, 62)
+net feore: fd1.out, fd2.out, fd3.out, fd4.out, fd5.out -> fs[0].ore_in
+net fecoal: fcoal.take rate=0.8/s -> fs[0].fuel_in
+net feplate: fs[-1].p_out -> feout.fill
+
+# copper: three more
+cd1 = BurnerDrill<item=copper-ore, fuel=coal> @(-41, 32)
+cd2 = BurnerDrill<item=copper-ore, fuel=coal> @(-44, 32)
+cd3 = BurnerDrill<item=copper-ore, fuel=coal> @(-43, 28, rot 2)
+cs = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=3> @(-31, 25)
+ccoal = Requester<item=coal, count=40> @(-34, 18)
+cuout = Provider @(-20, 26)
+net cuore: cd1.out, cd2.out, cd3.out -> cs[0].ore_in
+net cucoal: ccoal.take rate=0.8/s -> cs[0].fuel_in
+net cuplate: cs[-1].p_out -> cuout.fill

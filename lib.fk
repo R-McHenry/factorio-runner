@@ -1,0 +1,8 @@
+# the noodle's own pieces
+import Assembler, Furnace, BurnerDrill, Drill, Lab from "machines.fk"
+module Port box (-2, -2) (1, 1) { m = Literal<file="ents/roboport.ent"> @(0, 0) }
+# a bench fed by robots: chest, hand, machine, hand, chest. The plan writes what it asks for and makes.
+module Bench<recipe> box (0, -1) (6, 1) {
+  h = Literal<file="ents/bench.ent"> @(0, 0)
+  m = Assembler<entity=assembling-machine-1, recipe=$recipe> @(3, 0)
+}

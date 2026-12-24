@@ -1,0 +1,69 @@
+"""Grow the noodle. One design (noodle.fk) only ever gets longer; every compile starts from the layout of the last one,
+so what stands stays, and each new net finds its own way through it. No plan, no grid: a piece goes where there is room.
+  python grow.py STEP [--free x0,y0,x1,y1] writes out/STEP.fkp (the whole noodle) and noodle.fkp (the state)."""
+import os, sys, time, json, dataclasses
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(HERE), HERE]
+from fk.api import *
+from scripts.bill import bill_of
+os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
+CAT = Catalog.load()
+P = lambda f: os.path.join(HERE, f)
+def rect(x0, y0, x1, y1): return {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
+def cells(l): return {tuple(c) for e in l.entities.values() for c in l.cells(CAT, e)}
+KIT = rect(6, 6, 9, 9) | rect(7, 14, 17, 20) | rect(20, 14, 21, 19) | rect(2, 8, 4, 9) | {(8, 11)} | rect(5, -11, 17, -8) | {(21,13),(21,17)}
+KITPOLES = [(8, 11), (10, 14), (14, 14), (10, 18), (14, 18), (21, 13), (21, 17)]
+
+def split(lay, name, pick):
+    """out/NAME.fkp: the part of a layout whose keys start with one of `pick`."""
+    ks = {k for k in lay.entities if any(k == p or k.startswith(p + "/") for p in pick)}
+    s = lay.with_entities(remove=[k for k in lay.entities if k not in ks])
+    s = dataclasses.replace(s, wires=tuple(w for w in lay.wires if w.a in ks and w.b in ks))
+    print("  ", name, write_layout(s, P(f"out/{name}.fkp")).entities)
+def without(lay, name, pick):
+    ks = {k for k in lay.entities if any(k == p or k.startswith(p + "/") for p in pick)}
+    s = lay.with_entities(remove=ks); s = dataclasses.replace(s, wires=tuple(w for w in lay.wires if w.a not in ks and w.b not in ks))
+    print("  ", name, write_layout(s, P(f"out/{name}.fkp")).entities)
+
+def main(step, research="none", tier="transport-belt", hands=("inserter", "long-handed-inserter"), pole="medium-electric-pole", fresh=False, src="noodle.fk", state="noodle.fkp", stands="kit.json", extra=(), work=None, surface=("water",)):
+    t0 = time.time(); force(research=research)
+    d = elaborate(P(src)); g = read_terrain(P("ground.txt"))
+    for f in d.findings:
+        if not f.warning: print("  design:", f.code, f.where, f.msg[:200])
+    stand = read_reading(P(stands))
+    prior = None if fresh or not os.path.exists(P(state)) else P(state)
+    base = standing_layout(d, prior) if prior else standing_layout(d)
+    mine = cells(base)
+    hard = set(g.blocking()) | g.cliffs | KIT | set(extra)
+    bad = mine & hard
+    if bad: print("  ON HARD GROUND", sorted(bad)[:10])
+    seen = {}
+    for k, e in base.entities.items():
+        for c in base.cells(CAT, e):
+            if tuple(c) in seen: print("  OVERLAP", tuple(c), k, seen[tuple(c)])
+            seen[tuple(c)] = k
+    off = frozenset(hard - mine)
+    t = asks(d)
+    eff = Effort(lanes=True, ground=True, inserters=hands, tier=tier)
+    r = route(d, base, t, options=Options(keep_off=off, effort=Scoped(eff, nets=tuple((n, dataclasses.replace(eff, ground=False)) for n in surface)), work=work))
+    t1 = time.time()
+    j = judge(d, r.layout, t, routed=r); t2 = time.time()
+    say = [f for f in j.findings if not f.warning]
+    w = place_wires(d, r.layout, keep_off=off); say += [f for f in w.findings if not f.warning]
+    lay, poles, ports = join_standing(w.layout, stand)
+    own = [k for k, e in w.layout.entities.items() if "electric-pole" in e.name]
+    c = place_poles(lay, pole=pole, standing=list(poles) + own, keep_off=off); say += [f for f in c.findings if not f.warning]
+    lay = merge(lay, c.layout)
+    ore = {o: set(m) for o, m in g.resources.items()}
+    for k, e in lay.entities.items():
+        if "mining-drill" in e.name:
+            it = dict(e.attrs).get("item") or dict(e.attrs).get("resource"); n = {o: len(set(map(tuple, lay.cells(CAT, e))) & m) for o, m in ore.items()}
+            if not any(n.values()): print("  DRILL ON NOTHING", k)
+    write_layout(lay, P(state)); n = write_layout(lay, P(f"out/{step}.fkp")).entities
+    print(f"{step}: {n} pieces, route {t1-t0:.0f}s judge {t2-t1:.0f}s all {time.time()-t0:.0f}s verdict {j.verdict.complete if hasattr(j.verdict,'complete') else j.verdict}")
+    print("  ", ", ".join(f"{l.item} {l.count:g}" for l in bill_of(lay).lines))
+    for f in say[:40]: print("  ", f.code, f.where, f.msg[:230])
+    return d, lay, j
+if __name__ == "__main__":
+    import argparse
+    a = argparse.ArgumentParser(); a.add_argument("step"); a.add_argument("--research", default="none"); a.add_argument("--fresh", action="store_true"); a.add_argument("--tier", default="transport-belt")
+    v = a.parse_args(); main(v.step, research=v.research, fresh=v.fresh, tier=v.tier)
