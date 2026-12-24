@@ -1,0 +1,38 @@
+# growth: 24 furnaces a metal, circuits, steel, eleven labs, red and green science
+from s02
+on keep repeat 30s when alert no-research do research logistic-science-pack logistics steel-processing automation-2 fluid-handling engine advanced-material-processing oil-gathering
+paste out/mall_a2.fkp @0,0 ghosts
+decon 15,-18,20,-6
+decon 21,-18,29,-7
+( [ request @27,2 requester-chest iron-plate=60 copper-plate=60 copper-cable=60 stone=40
+    request @33,8 requester-chest iron-plate=80 copper-plate=40 iron-gear-wheel=60 electronic-circuit=60 transport-belt=12
+    request @39,2 requester-chest iron-plate=60 iron-gear-wheel=60 electronic-circuit=30 transport-belt=20 inserter=20
+    p4: paste out/port4.fkp @0,0 ghosts
+    c1: paste out/circ1.fkp @0,0 ghosts
+    c2: paste out/circ2.fkp @0,0 ghosts
+    paste out/gearbelt.fkp @0,0 ghosts
+    when research logistic-science-pack
+    paste out/m_green.fkp @0,0 ghosts
+    paste out/sci1.fkp @0,0 ghosts
+    paste out/labs2.fkp @0,0 ghosts
+    paste out/cu_belt2.fkp @0,0 ghosts
+    paste out/cu2.fkp @0,0 ghosts
+    paste out/fe2.fkp @0,0 ghosts
+    decon -13,74,-11,82
+    decon -9,74,-7,82
+    paste out/fe_mine2.fkp @0,0 ghosts
+    paste out/cu_mine2.fkp @0,0 ghosts
+    c3: paste out/circ3.fkp @0,0 ghosts
+    c4: paste out/circ4.fkp @0,0 ghosts
+    paste out/cu3.fkp @0,0 ghosts
+    paste out/fe3.fkp @0,0 ghosts
+    paste out/pipebelt.fkp @0,0 ghosts
+    when research steel-processing
+    st: paste out/steel.fkp @0,0 ghosts
+    st2: paste out/steel_s.fkp @0,0 ghosts
+    when built st and built st2 and built c4
+    save s03
+    stop
+  ]
+)
+end +60m

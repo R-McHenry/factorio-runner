@@ -24,7 +24,7 @@ class Clash(Exception): pass
 class World:
     def __init__(s, ground=None):
         s.occ = {}; s.ents = {}; s.wires = []; s.cw = {}; s.poles = []; s.reserve = {}
-        s.groups = {}; s.n = 0; s.variants = {}; s.removed = []
+        s.groups = {}; s.n = 0; s.variants = {}; s.done = set(); s.removed = []
         g = _tl(os.path.join(HERE, ground or 'ground.txt')); s.g = g
         s.block = set(g.blocking()) | set(g.cliffs)
         s.trees = set(g.trees)
@@ -229,6 +229,14 @@ class World:
         e = s.at(*c)
         return bool(e and e['name'] == ug and e['d'] in (d, OPP[d]))
     # output
+    def flush(s):
+        """write every group as it is now: what later stages take out stays in the earlier files"""
+        for g in list(s.groups):
+            if g != 'kit' and s.groups[g] and g not in s.done:
+                s.write(g); s.done.add(g); u = s.unpowered(g)
+                print(g, len(s.groups[g]), 'UNPOWERED ' + str(u) if u and not g.startswith('m_') else '')
+        for n, L in s.variants.items(): open(os.path.join(HERE, 'out', n + '.fkp'), 'w').write('\n'.join(L) + '\n')
+        s.variants = {}
     def write(s, g, others=True):
         """out/<g>.fkp: the group's entities, with every pole that stands and its wires"""
         L = [f'fkp 3 {g}']; keys = list(s.groups[g]); mine = set(keys)

@@ -1,0 +1,9 @@
+fkp 3 mall_a2
+e mall_a/95 inserter 27,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"stone-furnace","type":"item"}}'
+e mall_a/98 inserter 32,2 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"copper-cable","type":"item"}}'
+e mall_a/101 inserter 27,7 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e mall_a/104 inserter 22,2 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e mall_a/107 inserter 28,8 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"lab","type":"item"}}'
+e mall_a/109 inserter 33,3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e mall_a/111 inserter 38,8 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":14,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e mall_a/114 inserter 33,13 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"assembling-machine-1","type":"item"}}'

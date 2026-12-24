@@ -86,10 +86,5 @@ W.autopole('lab1'); W.autopole('ports')
 exec(open(os.path.join(HERE, 'build2.py')).read()) if os.path.exists(os.path.join(HERE, 'build2.py')) else None
 if __name__ == '__main__':
     os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
-    for g in W.groups:
-        if g == 'kit': continue
-        if not W.groups[g]: continue
-        n = W.write(g); u = W.unpowered(g)
-        print(g, n, dict(W.bill(g)) if len(sys.argv) > 1 and sys.argv[1] in (g, 'all') else '', 'UNPOWERED ' + str(u) if u and not g.startswith('m_') else '')
+    W.flush()
     print('nets', [len(v) for v in W.nets().values()])
-    for n, L in W.variants.items(): open(os.path.join(HERE, 'out', n + '.fkp'), 'w').write('\n'.join(L) + '\n')

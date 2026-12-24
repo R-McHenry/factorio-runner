@@ -1,0 +1,4 @@
+fkp 3 job_under
+e j1 inserter 33,-3 use_filters=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","index":2,"name":"transport-belt","quality":"normal"}]'
+e j3 assembling-machine-1 33,-1 recipe=underground-belt
+e j5 inserter 33,1 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"underground-belt","type":"item"}}'

@@ -4,28 +4,28 @@ w 0 copper kit/10 plant/87
 w 0 copper kit/10 kit/12
 w 0 copper kit/11 kit/13
 w 0 copper kit/11 kit/12
-w 0 copper kit/12 kit/15
 w 0 copper kit/12 kit/14
 w 0 copper kit/12 kit/13
+w 0 copper kit/12 kit/15
 w 0 copper kit/13 ports/157
 w 0 copper kit/13 kit/14
-w 0 copper kit/14 kit/15
 w 0 copper kit/14 ports/157
 w 0 copper kit/14 kit/16
-w 0 copper kit/15 mall_a/117
+w 0 copper kit/14 kit/15
 w 0 copper kit/15 kit/16
+w 0 copper kit/15 mall_a/117
 w 0 copper plant/87 plant/88
 w 0 copper plant/88 plant/89
 w 0 copper plant/89 plant/90
 w 0 copper plant/90 plant/91
-w 0 copper mall_a/117 mall_a/120
 w 0 copper mall_a/117 mall_a/118
+w 0 copper mall_a/117 mall_a/120
 w 0 copper mall_a/118 mall_a/120
 w 0 copper mall_a/118 mall_a/119
 w 0 copper mall_a/119 ports/155
-w 0 copper kiln/137 mall_a/120
-w 0 copper kiln/137 kiln/138
 w 0 copper kiln/137 lab1/152
+w 0 copper kiln/137 kiln/138
+w 0 copper kiln/137 mall_a/120
 w 0 copper lab1/152 lab1/153
 w 0 copper lab1/152 lab1/154
 w 0 copper lab1/153 lab1/154
@@ -34,8 +34,8 @@ w 0 copper ports/157 ports/158
 w 0 copper ports/158 ports/159
 w 0 copper fe1/170 fe1/171
 w 0 copper fe1/170 fe_mine1/445
-w 0 copper co1/423 co1/424
 w 0 copper co1/423 ports/159
+w 0 copper co1/423 co1/424
 w 0 copper co1/424 co1/425
 w 0 copper co1/425 co1/426
 w 0 copper co1/426 co2/429
@@ -45,10 +45,10 @@ w 0 copper co1/428 fe1/171
 w 0 copper co1/428 fe1/170
 w 0 copper fe_m1/444 ports/159
 w 0 copper fe_m1/444 ports/158
-w 0 copper fe_mine1/445 fe_mine1/447
 w 0 copper fe_mine1/445 fe_mine1/446
-w 0 copper fe_mine1/446 fe_mine1/447
+w 0 copper fe_mine1/445 fe_mine1/447
 w 0 copper fe_mine1/446 fe_mine1/448
+w 0 copper fe_mine1/446 fe_mine1/447
 w 0 copper fe_mine1/447 fe_mine1/448
 e kit/10 medium-electric-pole 8,11
 e kit/11 medium-electric-pole 10,14
