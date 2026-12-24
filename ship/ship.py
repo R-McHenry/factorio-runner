@@ -73,9 +73,11 @@ def crusher(h, x, y, up, kind, gives, dump=()):
     X = x + 3; h.belt((X, y), (X, y + 2))
     if up: h.dive(X, y + 3, S, 2)                                                                        # under the product belt, onto the lower crusher's column
     else:
-        h.dive(X, y + 3, S, 5); e = y + 8
-        if x < -16: h.hand(X - 1, e, W, name="bulk-inserter")                                          # onto the outlet, which comes from the other column and ends at one hand
-        else: h.hand(X - 1, e, W, name="bulk-inserter"); h.dive(X - 2, e, W, 4); h.hand(X - 7, e, W, name="bulk-inserter"); h.hole |= {(k, e) for k in range(-26, X - 7)}
+        h.dive(X, y + 3, S, 5); e = y + 8; h.hand(X - 1, e, W, name="bulk-inserter")                    # onto the outlet; it lies open beside the hull between hands that throw everything off
+        if x > -16:
+            h.dive(X - 2, e, W, 4); h.belt((X - 7, e), (-28, e))
+            for k, d in [(k, S) for k in range(-28, -22)] + [(k, N) for k in range(-28, -25)]:
+                t = e + (1 if d == S else -1); h.hand(k, t, d, name="bulk-inserter"); h.hole.add((k, t + (1 if d == S else -1)))
     h.hand(x + 2, y + 1, E, f"{kind}-asteroid-chunk")
     for i, g in enumerate(dump): h.hand(x + 2, y + 2 * i, E, g, (g, ">", LIMIT[g] - 100))
 def works(h):
