@@ -66,3 +66,8 @@ f.write()
 g = S("wcu_gc")          # the bridgehead: twenty at once round the port at (-355,212)
 for x, y in ((-362, 200), (-354, 200), (-346, 200), (-362, 206), (-364, 219)): g.clump(x, y)
 g.write()
+
+e = S("far_depot")          # the same at the far iron's port (267,-44)
+e.pole(274, -44, "medium-electric-pole"); e.pole(271, -40, "medium-electric-pole")
+for y in (-41, -40): e.e("requester-chest", 268, y, Q(piercing_rounds_magazine=100)); e.e("fast-inserter", 269, y, "W"); e.e("storage-chest", 270, y)
+e.write()

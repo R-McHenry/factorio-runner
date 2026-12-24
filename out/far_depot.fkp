@@ -1,0 +1,10 @@
+fkp 3 far_depot
+e w/medi0 medium-electric-pole 274,-44
+e w/medi1 medium-electric-pole 271,-40
+w 2 copper w/medi0 w/medi1
+e w/requ2 requester-chest 268,-41 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"piercing-rounds-magazine","count":100,"comparator":"=","quality":"normal"}]}]}'
+e w/fast3 fast-inserter 269,-41 W
+e w/stor4 storage-chest 270,-41
+e w/requ5 requester-chest 268,-40 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"piercing-rounds-magazine","count":100,"comparator":"=","quality":"normal"}]}]}'
+e w/fast6 fast-inserter 269,-40 W
+e w/stor7 storage-chest 270,-40
