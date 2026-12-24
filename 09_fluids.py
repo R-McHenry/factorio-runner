@@ -3,7 +3,7 @@ import sys; sys.path.insert(0, 'challenge/lib'); sys.path.insert(0, 'challenge')
 import importlib; s7 = importlib.import_module("07_second"); s8 = importlib.import_module("08_oil")
 from brain import *
 jam = lambda f, n: [cond(f, ">=", n, R)]                    # the refinery's own box fills only when its pipe is full: that reads as a level
-CHEM = ["sulfur", "plastic-bar", ("solid-fuel-from-heavy-oil", 1, 1, jam("heavy-oil", 60)), ("solid-fuel-from-light-oil", 1, 1, jam("light-oil", 90)), "sulfuric-acid", "lubricant"]
+CHEM = ["sulfur", "plastic-bar", ("solid-fuel-from-heavy-oil", 1, 1, jam("heavy-oil", 60)), ("solid-fuel-from-light-oil", 1, 1, jam("light-oil", 90)), ("solid-fuel-from-petroleum-gas", 1, 1, jam("petroleum-gas", 100)), "sulfuric-acid", "lubricant"]
 TC = {"sulfur": 20, "plastic-bar": 60, "solid-fuel": 2000, "sulfuric-acid": 3000, "lubricant": 1}
 AM2 = ["advanced-circuit", "engine-unit", "pump", "storage-tank", "electric-furnace", "processing-unit", "electric-engine-unit", "rocket-fuel", "concrete", "low-density-structure", "inserter", "fast-inserter", "chemical-science-pack", "logistic-science-pack", "automation-science-pack"]
 T2 = {"advanced-circuit": 15, "engine-unit": 6, "inserter": 15, "chemical-science-pack": 30, "logistic-science-pack": 30, "automation-science-pack": 20}
@@ -26,10 +26,10 @@ def fluids(b, B, a2):
     ptg(b, 4, -6, 12); ptg(b, 8, -6, 4); ptg(b, 4, -8, 12); ptg(b, 10, -8, 4)
     # the chemical plant
     m = B.row(0, CHEM, 1, TC, ox=-2)
-    c = E(b, "chemical-plant", -1, -2, w=3, h=3, control_behavior=dict(set_recipe=True, read_contents=True, include_in_crafting=False))
+    c = E(b, "chemical-plant", -1, -2, w=3, h=3, control_behavior=dict(set_recipe=True, read_contents=True, include_in_crafting=False, read_ingredients=True))
     q = E(b, "requester-chest", -3, -1, **req(circuit=True)); E(b, "inserter", -2, -1, 12); E(b, "inserter", 2, -1, 12); E(b, "passive-provider-chest", 3, -1)
     pipes(b, [(1, -3), (1, -8)])
-    v = [B.valve((3, y+.5), 12, f, (0, dy), h) for y, f, dy, h in ((-4, "petroleum-gas", -4, 40), (-6, "light-oil", -6, 10), (-8, "heavy-oil", -8, 10))]
+    v = [B.valve((3, y+.5), 12, f, (0, dy), h) for y, f, dy, h in ((-4, "petroleum-gas", -4, 60), (-6, "light-oil", -6, 20), (-8, "heavy-oil", -8, 30))]
     t = B.pulse(4, -3, 3, -2); b.wire(t, 3, v[0], 1)
     b.wire(m["recipe"], 3, pole(-13, 1), 1); b.wire(m["parts"], 4, pole(-13, 1), 2)
     for u, w in (((-13, 1), (-9, -1)), ((-9, -1), (-4, 1))):
@@ -41,8 +41,8 @@ def fluids(b, B, a2):
     b.add("pump", 1.5, 2, 8, fluid_filter="lubricant"); pipes(b, [(1, 3), (1, 5), (11, 5)])
     # assembler 2's port at -10,8 and its row of valves: water, acid, lubricant from the north, light oil from the south
     pipes(b, [(-10, 8), (1, 8)]); pipes(b, [(-6, -7), (-6, 5)]); pipes(b, [(-2, 5), (-2, 5)])
-    w = [B.valve((x+.5, 7), 8, f, dxy, 5 if f == "sulfuric-acid" else 200 if f == "water" else 15) for x, f, dxy in ((-6, "water", (-5, 6)), (-2, "sulfuric-acid", (-3, 6)), (1, "lubricant", (0, 6)))]
-    w.append(B.valve((-3.5, 10), 0, "light-oil", (-2, 9), 10)); t = B.pulse(0, 9, 1, 9); b.wire(t, 3, w[3], 1)
+    w = [B.valve((x+.5, 7), 8, f, dxy, 10 if f == "sulfuric-acid" else 300 if f == "water" else 30) for x, f, dxy in ((-6, "water", (-5, 6)), (-2, "sulfuric-acid", (-3, 6)), (1, "lubricant", (0, 6)))]
+    w.append(B.valve((-3.5, 10), 0, "light-oil", (-2, 9), 20)); t = B.pulse(0, 9, 1, 9); b.wire(t, 3, w[3], 1)
     # an acid box holds only one pulse, so what is left goes back to the tank, which always has room
     bk = b.add("pump", -.5, 7, 0, fluid_filter="sulfuric-acid", control_behavior=dict(circuit_enabled=True, circuit_condition=dict(first_signal=sig("sulfuric-acid"), comparator="=", constant=0))); pipes(b, [(-1, 5), (-1, 5)]); b.wire(bk, 2, w[2], 2)
     pipes(b, [(-4, 11), (-4, 11)]); ptg(b, -3, 11, 12); ptg(b, 6, 11, 4); ptg(b, 7, 11, 12); ptg(b, 11, 11, 4); pipes(b, [(12, 11), (12, 11)])
@@ -61,4 +61,18 @@ def whole():
         if k in cells: print("  !! twice at", k, cells[k], e["name"])
         cells[k] = e["name"]
     return b
-if __name__ == "__main__": learn(Game(sys.argv[1])); b = whole(); print(s7.count(b))
+OLD = [(1, -3), (1, -4), (2, -4), (3, -4)]                       # step 8's gas pipes at the port: out first, a shared pipe must start empty
+def orders(g, b, **k):
+    """what the building needs, said after the paste"""
+    n = s7.count(b); have = lambda x: int(g.lua(f"rcon.print(S.count_entities_filtered{{name='{x}'}})")); st = Hand(g).stock()
+    lack = {x: n[x]-have(x)-0 for x in ("pump", "storage-tank", "pipe-to-ground", "pipe", "decider-combinator", "constant-combinator", "medium-electric-pole", "inserter")}
+    print("lack", lack, flush=True)
+    targets(g, 5, decider_combinator=max(2, lack["decider-combinator"]), constant_combinator=max(1, lack["constant-combinator"]), pipe_to_ground=lack["pipe-to-ground"], pipe=max(20, lack["pipe"]))
+    targets(g, 10, pump=lack["pump"], storage_tank=lack["storage-tank"], **k)
+if __name__ == "__main__":
+    g = Game(sys.argv[1]); h = Hand(g); learn(g); b = whole(); print(s7.count(b))
+    if len(sys.argv) > 2 and sys.argv[2] == "go":
+        g.until("F.technologies['advanced-oil-processing'].researched and F.technologies['lubricant'].researched and F.technologies['processing-unit'].researched", 36000, 60, "studies for the fluids")
+        for x, y in OLD: g.lua(f"local e=S.find_entity('pipe',{{{x+.5},{y+.5}}}) if e then e.order_deconstruction(F) end")
+        g.until("(function() for _,p in pairs{{1.5,-2.5},{1.5,-3.5},{2.5,-3.5},{3.5,-3.5}} do if S.find_entity('pipe',p) then return false end end return true end)()", 600, 5, "old pipes out")
+        g.paste(b); tidy(g, b); orders(g, b); built(g, 14400, "fluid works"); g.save("s09")

@@ -53,15 +53,15 @@ class Brain:
     def crafter(s, c, recipes, speed, targets, name, chest="requester-chest", hand="fast-inserter", reads=False, **kw):
         """a 3x3 crafter at column -10 with its request chest, wired to its block. kw: more entity fields"""
         m = s.row(c, recipes, speed, targets)
-        a = E(s.b, name, -11, c-1, w=3, h=3, control_behavior=dict(set_recipe=True, **(dict(read_contents=True, include_in_crafting=False) if reads else {})), **kw)
+        a = E(s.b, name, -11, c-1, w=3, h=3, control_behavior=dict(set_recipe=True, **(dict(read_contents=True, include_in_crafting=False, read_ingredients=True) if reads else {})), **kw)
         q = E(s.b, chest, REQ_X, c, **req(circuit=True)); s.b.wire(m["recipe"], 4, a, 2); s.b.wire(m["parts"], 4, q, 2); m.update(machine=a, chest=q)
         E(s.b, hand, INS_X, c, 12); E(s.b, hand, OUT_X, c, 12); E(s.b, "passive-provider-chest", PRV_X, c); return m
-    def valve(s, pump_xy, d, fluid, dec_xy, hold):
-        """a pump that lets its fluid to a shared port one pulse (a tick, 20 units) at a time: while the recipe asks for it (green), the machine
-        holds less than `hold` of it (red) and no switch is near. A machine's box takes four runs; hold + 20 must fit in it, so that
-        the shared pipe is empty again before the next fluid's turn. Returns the decider to wire."""
+    def valve(s, pump_xy, d, fluid, dec_xy, below):
+        """a pump that lets its fluid to a shared port one pulse (a tick, 20 units) at a time. The machine writes what its recipe takes and what
+        it holds on one wire (red): the sum is 0 while it has another recipe, else one run's worth + its box. Open below `below`, shut near a
+        switch (signal-S, green). A box takes four runs, and the pulse must fit in it, so the shared pipe is empty before the next fluid's turn."""
         p = s.b.add("pump", *pump_xy, d, fluid_filter=fluid, control_behavior=dict(circuit_enabled=True, circuit_condition=dict(first_signal=sig("signal-V"), comparator=">", constant=0)))
-        z = s.dec(*dec_xy, [cond(fluid, ">", 0, G), cond(fluid, "<", hold, R), cond("signal-S", "=", 0, G), cond("signal-T", "=", 1, R)], [out("signal-V", 1)]); s.b.wire(z, 3, p, 1); return z
+        z = s.dec(*dec_xy, [cond(fluid, ">", 0, R), cond(fluid, "<", below, R), cond("signal-S", "=", 0, G), cond("signal-T", "=", 1, R)], [out("signal-V", 1)]); s.b.wire(z, 3, p, 1); return z
     def pulse(s, x, y, kx, ky, every=30):
         """signal-T counts 1..every on the red output: the valves' beat"""
         k = E(s.b, "constant-combinator", kx, ky, control_behavior=constant([("signal-T", 1)])); t = s.dec(x, y, [cond("signal-T", "<", every, G)], [out("signal-T")])
