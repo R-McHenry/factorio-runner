@@ -1,0 +1,10 @@
+fkp 3 mall2
+cover power
+e w/assembling3567 assembling-machine-2 56,33 recipe=roboport connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"roboport","type":"item"}}'
+e w/assembling3571 assembling-machine-2 62,33 recipe=space-platform-foundation connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e w/fast3568 fast-inserter 56,35 S
+e w/fast3572 fast-inserter 62,35 S
+e w/inserter3569 inserter 56,31 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"roboport","type":"item"}}'
+e w/inserter3573 inserter 62,31 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e w/passive3570 passive-provider-chest 56,30
+e w/passive3574 passive-provider-chest 62,30

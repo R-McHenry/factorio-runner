@@ -1,0 +1,250 @@
+fkp 3 oil2
+cover power
+w 0 copper w/medium3578 w/medium1970
+w 1 copper w/medium3576 w/medium3578
+w 2 copper w/medium3575 w/medium2546
+w 3 copper w/medium3577 w/medium1972
+w 4 copper w/medium1970 w/medium3576
+w 5 red w/medium3578 w/medium1970
+w 6 red w/medium3576 w/medium3578
+w 7 red w/medium3575 w/medium2546
+w 8 red w/medium3577 w/medium1972
+w 9 red w/medium1970 w/Loil2rfa_m_m
+w 10 red w/medium3578 w/Loil2rfc_m_m
+w 11 red w/medium3576 w/Loil2rfb_m_m
+w 12 red w/medium3576 w/Loil2rfd_m_m
+w 13 red w/medium3577 w/Loil2ac_m_m
+w 14 red w/medium3577 w/Loil2lub_m_m
+w 15 red w/medium3576 w/Loil2sfa_m_m
+w 16 red w/medium3578 w/Loil2sfb_m_m
+w 17 red w/medium3577 w/Loil2tb_m_m
+w 18 red w/medium3575 w/Loil2ta_m_m
+w 19 red w/medium3576 w/inserter3238
+w 20 red w/medium3576 w/inserter3239
+w 21 red w/medium3578 w/inserter3242
+w 22 red w/medium3578 w/inserter3243
+w 23 red w/medium3578 w/transport3249
+w 24 red w/medium3010 w/transport3274
+w 25 copper w/medium2546 w/medium1972
+w 26 red w/medium2546 w/medium1972
+e w/Loil2ac_m_m chemical-plant 32,-37 S recipe=sulfuric-acid circuit_enabled=true circuit_condition='{"comparator":"<","constant":15000,"first_signal":{"name":"sulfuric-acid","type":"fluid"}}'
+e w/Loil2con_m_m assembling-machine-2 38,-37 recipe=concrete connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"concrete","type":"item"}}'
+e w/Loil2lub_m_m chemical-plant 32,-32 recipe=lubricant circuit_enabled=true circuit_condition='{"comparator":"<","constant":15000,"first_signal":{"name":"lubricant","type":"fluid"}}'
+e w/Loil2rfa_m_m assembling-machine-2 28,-20 recipe=rocket-fuel circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e w/Loil2rfb_m_m assembling-machine-2 36,-20 recipe=rocket-fuel circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e w/Loil2rfc_m_m assembling-machine-2 28,-14 S recipe=rocket-fuel circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e w/Loil2rfd_m_m assembling-machine-2 36,-14 S recipe=rocket-fuel circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e w/Loil2sfa_m_m chemical-plant 32,-20 recipe=solid-fuel-from-light-oil circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e w/Loil2sfb_m_m chemical-plant 32,-14 S recipe=solid-fuel-from-light-oil circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e w/Loil2ta_m_m storage-tank 36,-44
+e w/Loil2tb_m_m storage-tank 35,-32
+e w/Loil2~acid_g0 pipe-to-ground 35,-47
+e w/Loil2~acid_g1 pipe-to-ground 35,-39 S
+e w/Loil2~acid_g2 pipe-to-ground 50,-39 E
+e w/Loil2~acid_g3 pipe-to-ground 43,-39 W
+e w/Loil2~acid_g4 pipe-to-ground 43,-37 S
+e w/Loil2~acid_g5 pipe-to-ground 43,-42
+e w/Loil2~acid_p0 pipe 34,-45
+e w/Loil2~acid_p1 pipe 34,-46
+e w/Loil2~acid_p10 pipe 42,-39
+e w/Loil2~acid_p11 pipe 42,-38
+e w/Loil2~acid_p12 pipe 42,-37
+e w/Loil2~acid_p13 pipe 42,-36
+e w/Loil2~acid_p14 pipe 43,-36
+e w/Loil2~acid_p15 pipe 43,-43
+e w/Loil2~acid_p16 pipe 42,-43
+e w/Loil2~acid_p17 pipe 41,-43
+e w/Loil2~acid_p18 pipe 40,-43
+e w/Loil2~acid_p19 pipe 39,-43
+e w/Loil2~acid_p2 pipe 34,-47
+e w/Loil2~acid_p20 pipe 38,-43
+e w/Loil2~acid_p21 pipe 54,-39
+e w/Loil2~acid_p22 pipe 53,-39
+e w/Loil2~acid_p23 pipe 52,-39
+e w/Loil2~acid_p24 pipe 57,-39
+e w/Loil2~acid_p25 pipe 56,-39
+e w/Loil2~acid_p26 pipe 55,-39
+e w/Loil2~acid_p27 pipe 60,-39
+e w/Loil2~acid_p28 pipe 59,-39
+e w/Loil2~acid_p29 pipe 58,-39
+e w/Loil2~acid_p3 pipe 34,-48
+e w/Loil2~acid_p30 pipe 62,-39
+e w/Loil2~acid_p31 pipe 61,-39
+e w/Loil2~acid_p4 pipe 35,-48
+e w/Loil2~acid_p5 pipe 35,-38
+e w/Loil2~acid_p6 pipe 34,-38
+e w/Loil2~acid_p7 pipe 34,-39
+e w/Loil2~acid_p8 pipe 33,-39
+e w/Loil2~acid_p9 pipe 51,-39
+e w/Loil2~crude_g2 pipe-to-ground 4,-18
+e w/Loil2~crude_g3 pipe-to-ground 4,-13 S
+e w/Loil2~crude_p13 pipe 4,-19
+e w/Loil2~gas_g2 pipe-to-ground 15,-31 S
+e w/Loil2~gas_p14 pipe 22,-32
+e w/Loil2~gas_p15 pipe 21,-32
+e w/Loil2~gas_p16 pipe 20,-32
+e w/Loil2~gas_p17 pipe 19,-32
+e w/Loil2~gas_p18 pipe 18,-32
+e w/Loil2~gas_p3 pipe 16,-30
+e w/Loil2~gas_p4 pipe 15,-30
+e w/Loil2~heavy_g4 pipe-to-ground 30,-34 E
+e w/Loil2~heavy_g5 pipe-to-ground 20,-34 W
+e w/Loil2~heavy_g6 pipe-to-ground 18,-33
+e w/Loil2~heavy_g7 pipe-to-ground 18,-28 S
+e w/Loil2~heavy_p17 pipe 31,-34
+e w/Loil2~heavy_p18 pipe 19,-34
+e w/Loil2~heavy_p19 pipe 18,-34
+e w/Loil2~heavy_p20 pipe 18,-27
+e w/Loil2~heavy_p21 pipe 17,-27
+e w/Loil2~light_g10 pipe-to-ground 6,-26 S
+e w/Loil2~light_g11 pipe-to-ground 6,-34
+e w/Loil2~light_g12 pipe-to-ground 28,-23 S
+e w/Loil2~light_g13 pipe-to-ground 28,-28
+e w/Loil2~light_g14 pipe-to-ground 24,-29 E
+e w/Loil2~light_g15 pipe-to-ground 14,-29 W
+e w/Loil2~light_g16 pipe-to-ground 35,-22 E
+e w/Loil2~light_g17 pipe-to-ground 32,-22 W
+e w/Loil2~light_g18 pipe-to-ground 30,-13 S
+e w/Loil2~light_g19 pipe-to-ground 30,-21
+e w/Loil2~light_g2 pipe-to-ground 12,-35
+e w/Loil2~light_g3 pipe-to-ground 12,-30 S
+e w/Loil2~light_g6 pipe-to-ground 3,-31 W
+e w/Loil2~light_g7 pipe-to-ground 6,-31 E
+e w/Loil2~light_g8 pipe-to-ground 17,-25 E
+e w/Loil2~light_g9 pipe-to-ground 7,-25 W
+e w/Loil2~light_p17 pipe 18,-25
+e w/Loil2~light_p18 pipe 6,-25
+e w/Loil2~light_p19 pipe 28,-22
+e w/Loil2~light_p2 pipe 6,-36
+e w/Loil2~light_p22 pipe 26,-29
+e w/Loil2~light_p23 pipe 25,-29
+e w/Loil2~light_p24 pipe 13,-29
+e w/Loil2~light_p25 pipe 31,-22
+e w/Loil2~light_p26 pipe 30,-22
+e w/Loil2~light_p27 pipe 29,-22
+e w/Loil2~light_p28 pipe 36,-22
+e w/Loil2~light_p29 pipe 28,-12
+e w/Loil2~light_p3 pipe 6,-37
+e w/Loil2~light_p30 pipe 29,-12
+e w/Loil2~light_p31 pipe 30,-12
+e w/Loil2~light_p32 pipe 33,-12
+e w/Loil2~light_p33 pipe 33,-11
+e w/Loil2~light_p34 pipe 32,-11
+e w/Loil2~light_p35 pipe 31,-11
+e w/Loil2~light_p36 pipe 30,-11
+e w/Loil2~light_p37 pipe 36,-12
+e w/Loil2~light_p38 pipe 35,-12
+e w/Loil2~light_p39 pipe 34,-12
+e w/Loil2~light_p4 pipe 6,-38
+e w/Loil2~light_p5 pipe 6,-39
+e w/Loil2~lube_g0 pipe-to-ground 35,-30 E
+e w/Loil2~lube_g1 pipe-to-ground 32,-30 W
+e w/Loil2~lube_g2 pipe-to-ground 45,-39 S
+e w/Loil2~lube_g3 pipe-to-ground 45,-43
+e w/Loil2~lube_g4 pipe-to-ground 44,-44 E
+e w/Loil2~lube_g5 pipe-to-ground 34,-44 W
+e w/Loil2~lube_g6 pipe-to-ground 34,-42
+e w/Loil2~lube_g7 pipe-to-ground 34,-35 S
+e w/Loil2~lube_g8 pipe-to-ground 48,-39 S
+e w/Loil2~lube_g9 pipe-to-ground 48,-43
+e w/Loil2~lube_p0 pipe 36,-30
+e w/Loil2~lube_p1 pipe 31,-30
+e w/Loil2~lube_p2 pipe 45,-44
+e w/Loil2~lube_p3 pipe 33,-44
+e w/Loil2~lube_p4 pipe 33,-43
+e w/Loil2~lube_p5 pipe 34,-43
+e w/Loil2~lube_p6 pipe 34,-34
+e w/Loil2~lube_p7 pipe 48,-44
+e w/Loil2~lube_p8 pipe 47,-44
+e w/Loil2~lube_p9 pipe 46,-44
+e w/Loil2~water_g0 pipe-to-ground 4,-36 S
+e w/Loil2~water_g1 pipe-to-ground 4,-46
+e w/Loil2~water_g10 pipe-to-ground 32,-35 E
+e w/Loil2~water_g11 pipe-to-ground 29,-35 W
+e w/Loil2~water_g12 pipe-to-ground 37,-39 E
+e w/Loil2~water_g13 pipe-to-ground 30,-39 W
+e w/Loil2~water_g14 pipe-to-ground 29,-38
+e w/Loil2~water_g15 pipe-to-ground 29,-34 S
+e w/Loil2~water_g16 pipe-to-ground 5,-21 S
+e w/Loil2~water_g17 pipe-to-ground 5,-31
+e w/Loil2~water_g18 pipe-to-ground 2,-18 W
+e w/Loil2~water_g19 pipe-to-ground 6,-18 E
+e w/Loil2~water_g2 pipe-to-ground 4,-47 S
+e w/Loil2~water_g20 pipe-to-ground 16,-18 E
+e w/Loil2~water_g21 pipe-to-ground 8,-18 W
+e w/Loil2~water_g6 pipe-to-ground 9,-34 E
+e w/Loil2~water_g7 pipe-to-ground 5,-34 W
+e w/Loil2~water_g8 pipe-to-ground 26,-33 E
+e w/Loil2~water_g9 pipe-to-ground 16,-33 W
+e w/Loil2~water_p1 pipe 4,-35
+e w/Loil2~water_p10 pipe 14,-34
+e w/Loil2~water_p11 pipe 14,-33
+e w/Loil2~water_p12 pipe 13,-33
+e w/Loil2~water_p14 pipe 11,-33
+e w/Loil2~water_p19 pipe 27,-33
+e w/Loil2~water_p20 pipe 15,-33
+e w/Loil2~water_p21 pipe 33,-35
+e w/Loil2~water_p22 pipe 38,-39
+e w/Loil2~water_p23 pipe 29,-39
+e w/Loil2~water_p24 pipe 29,-33
+e w/Loil2~water_p26 pipe 8,-19
+e w/Loil2~water_p27 pipe 7,-19
+e w/Loil2~water_p28 pipe 7,-20
+e w/Loil2~water_p29 pipe 6,-20
+e w/Loil2~water_p30 pipe 5,-20
+e w/Loil2~water_p31 pipe 5,-32
+e w/Loil2~water_p32 pipe 5,-33
+e w/Loil2~water_p36 pipe 7,-18
+e w/Loil2~water_p6 pipe 10,-35
+e w/Loil2~water_p8 pipe 4,-34
+e w/Loil2~water_p9 pipe 14,-35
+e w/inserter3234 inserter 34,-37 E
+e w/inserter3235 inserter 36,-37 W
+e w/inserter3236 inserter 38,-35
+e w/inserter3238 inserter 30,-20 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e w/inserter3239 inserter 34,-20 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e w/inserter3240 inserter 28,-18
+e w/inserter3241 inserter 36,-18
+e w/inserter3242 inserter 30,-14 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e w/inserter3243 inserter 34,-14 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e w/inserter3244 inserter 28,-16 S
+e w/inserter3245 inserter 36,-16 S
+e w/medium1970 medium-electric-pole 26,-18
+e w/medium1972 medium-electric-pole 26,-34
+e w/medium2546 medium-electric-pole 24,-42
+e w/medium3010 medium-electric-pole 44,-33
+e w/medium3575 medium-electric-pole 32,-43
+e w/medium3576 medium-electric-pole 33,-18
+e w/medium3577 medium-electric-pole 35,-34
+e w/medium3578 medium-electric-pole 31,-16
+e w/passive3237 passive-provider-chest 38,-34
+e w/requester3233 requester-chest 35,-37 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"sulfur","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":50,"index":4,"name":"iron-ore","quality":"normal"}],"index":1}]}'
+e w/transport3246 transport-belt 27,-17 E
+e w/transport3247 transport-belt 28,-17 E
+e w/transport3248 transport-belt 29,-17 E
+e w/transport3249 transport-belt 30,-17 E circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport3250 transport-belt 31,-17 E
+e w/transport3251 transport-belt 32,-17 E
+e w/transport3252 transport-belt 33,-17 E
+e w/transport3253 transport-belt 34,-17 E
+e w/transport3254 transport-belt 35,-17 E
+e w/transport3255 transport-belt 36,-17 E
+e w/transport3256 transport-belt 37,-17 E
+e w/transport3257 transport-belt 38,-17 N
+e w/transport3258 transport-belt 38,-18 N
+e w/transport3259 transport-belt 38,-19 N
+e w/transport3260 transport-belt 38,-20 N
+e w/transport3261 transport-belt 38,-21 N
+e w/transport3262 transport-belt 38,-22 N
+e w/transport3263 transport-belt 38,-23 N
+e w/transport3264 transport-belt 38,-24 N
+e w/transport3265 transport-belt 38,-25 N
+e w/transport3266 transport-belt 38,-26 N
+e w/transport3267 transport-belt 38,-27 N
+e w/transport3268 transport-belt 38,-28 N
+e w/transport3269 transport-belt 38,-29 N
+e w/transport3270 transport-belt 38,-30 N
+e w/transport3271 transport-belt 38,-31 E
+e w/transport3272 transport-belt 39,-31 E
+e w/transport3273 transport-belt 40,-31 E
+e w/transport3274 transport-belt 41,-31 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"rocket-fuel","type":"item"}}'

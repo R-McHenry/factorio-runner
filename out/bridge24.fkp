@@ -1,0 +1,129 @@
+fkp 3 bridge24
+cover power
+w 0 copper w/medium3513 w/medium51
+w 1 copper w/medium3512 w/medium1716
+w 2 copper w/medium3509 w/medium46
+w 3 copper w/medium3511 w/medium1716
+w 4 copper w/medium3510 w/medium2092
+w 5 copper w/medium3514 w/medium3513
+w 6 copper w/medium3515 w/medium3514
+w 7 copper w/medium3275 w/medium3515
+w 8 copper w/medium44 w/medium3511
+w 9 copper w/medium45 w/medium3509
+w 10 copper w/medium45 w/medium3510
+w 11 copper w/medium47 w/medium3509
+w 12 copper w/medium50 w/medium3512
+w 13 copper w/medium50 w/medium3513
+w 14 copper w/medium52 w/medium3513
+w 15 copper w/medium1715 w/medium3512
+w 16 copper w/medium1724 w/medium3512
+w 17 copper w/medium1725 w/medium3511
+w 18 copper w/medium1725 w/medium3512
+w 19 copper w/medium1726 w/medium3511
+w 20 copper w/medium2092 w/medium3509
+w 21 copper w/medium3026 w/medium3515
+w 22 copper w/medium3510 w/medium3511
+w 23 copper w/medium3511 w/medium3512
+w 24 copper w/medium3512 w/medium3513
+w 25 red w/medium3515 w/medium3275
+w 26 red w/medium3514 w/medium3515
+w 27 red w/medium3513 w/medium3514
+w 28 red w/medium3512 w/medium3513
+w 29 red w/medium3511 w/medium3512
+w 30 red w/medium3510 w/medium3511
+w 31 red w/medium3509 w/medium3510
+w 32 red w/medium3509 w/transport3463
+w 33 red w/medium3509 w/arithmetic3517.in
+w 34 green w/arithmetic3517.out w/constant3516
+w 35 green w/constant3516 w/fast3518
+w 36 green w/fast3518 w/fast3519
+w 37 copper w/medium51 w/medium50
+w 38 copper w/medium52 w/medium51
+w 39 copper w/medium45 w/medium44
+w 40 copper w/medium46 w/medium45
+w 41 copper w/medium47 w/medium46
+w 42 copper w/medium1715 w/medium44
+w 43 copper w/medium1716 w/medium1715
+w 44 copper w/medium1725 w/medium1716
+w 45 copper w/medium1726 w/medium1725
+w 46 copper w/medium1724 w/medium1725
+w 47 copper w/medium3026 w/medium3275
+w 48 copper w/medium50 w/medium1715
+w 49 copper w/medium1716 w/medium1724
+w 50 copper w/medium1716 w/medium1726
+w 51 red w/medium1725 w/medium1724
+w 52 red w/medium1726 w/medium1725
+w 53 red w/medium3275 w/medium3026
+e w/arithmetic3517 arithmetic-combinator 39,28 arithmetic_conditions='{"first_signal":{"name":"signal-each","type":"virtual"},"operation":"*","output_signal":{"name":"signal-each","type":"virtual"},"second_constant":-1}'
+e w/constant3516 constant-combinator 39,30 sections='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"steel-plate","quality":"normal","type":"item"},{"comparator":"=","count":40,"index":2,"name":"advanced-circuit","quality":"normal","type":"item"},{"comparator":"=","count":20,"index":3,"name":"engine-unit","quality":"normal","type":"item"}],"index":1}]}'
+e w/fast3518 fast-inserter 43,30 E circuit_set_filters=true use_filters=true circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"signal-anything","type":"virtual"}}'
+e w/fast3519 fast-inserter 43,29 E circuit_set_filters=true use_filters=true circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"signal-anything","type":"virtual"}}'
+e w/medium1715 medium-electric-pole 37,8
+e w/medium1716 medium-electric-pole 44,8
+e w/medium1724 medium-electric-pole 48,5
+e w/medium1725 medium-electric-pole 46,9
+e w/medium1726 medium-electric-pole 47,13
+e w/medium2092 medium-electric-pole 46,25
+e w/medium3026 medium-electric-pole 44,-23
+e w/medium3275 medium-electric-pole 43,-21
+e w/medium3509 medium-electric-pole 39,26
+e w/medium3510 medium-electric-pole 43,19
+e w/medium3511 medium-electric-pole 43,12
+e w/medium3512 medium-electric-pole 43,5
+e w/medium3513 medium-electric-pole 43,-2
+e w/medium3514 medium-electric-pole 43,-9
+e w/medium3515 medium-electric-pole 43,-16
+e w/medium44 medium-electric-pole 36,12
+e w/medium45 medium-electric-pole 36,20
+e w/medium46 medium-electric-pole 36,28
+e w/medium47 medium-electric-pole 36,32
+e w/medium50 medium-electric-pole 38,1
+e w/medium51 medium-electric-pole 45,-2
+e w/medium52 medium-electric-pole 49,-5
+e w/transport3462 transport-belt 42,30 N
+e w/transport3463 transport-belt 42,29 W circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport3464 transport-belt 41,29 N
+e w/transport3465 transport-belt 41,28 N
+e w/transport3470 transport-belt 41,17 N
+e w/transport3473 transport-belt 41,11 N
+e w/transport3474 transport-belt 41,10 N
+e w/transport3475 transport-belt 41,9 N
+e w/transport3476 transport-belt 41,8 N
+e w/transport3477 transport-belt 41,7 N
+e w/transport3478 transport-belt 41,6 N
+e w/transport3479 transport-belt 41,5 N
+e w/transport3480 transport-belt 41,4 N
+e w/transport3481 transport-belt 41,3 N
+e w/transport3482 transport-belt 41,2 N
+e w/transport3483 transport-belt 41,1 N
+e w/transport3484 transport-belt 41,0 N
+e w/transport3485 transport-belt 41,-1 N
+e w/transport3486 transport-belt 41,-2 N
+e w/transport3487 transport-belt 41,-3 N
+e w/transport3488 transport-belt 41,-4 N
+e w/transport3489 transport-belt 41,-5 N
+e w/transport3490 transport-belt 41,-6 N
+e w/transport3491 transport-belt 41,-7 N
+e w/transport3492 transport-belt 41,-8 N
+e w/transport3493 transport-belt 41,-9 N
+e w/transport3494 transport-belt 41,-10 N
+e w/transport3495 transport-belt 41,-11 N
+e w/transport3496 transport-belt 41,-12 N
+e w/transport3497 transport-belt 41,-13 N
+e w/transport3498 transport-belt 41,-14 N
+e w/transport3499 transport-belt 41,-15 N
+e w/transport3500 transport-belt 41,-16 N
+e w/transport3501 transport-belt 41,-17 N
+e w/transport3502 transport-belt 41,-18 N
+e w/transport3503 transport-belt 41,-19 N
+e w/transport3504 transport-belt 41,-20 N
+e w/transport3505 transport-belt 41,-21 N
+e w/transport3506 transport-belt 41,-22 N
+e w/transport3507 transport-belt 41,-23 N
+e w/transport3508 transport-belt 41,-24 E
+e w/underground3466 underground-belt 41,27 N ug=in
+e w/underground3467 underground-belt 41,23 N ug=out
+e w/underground3468 underground-belt 41,22 N ug=in
+e w/underground3469 underground-belt 41,18 N ug=out
+e w/underground3471 underground-belt 41,16 N ug=in
+e w/underground3472 underground-belt 41,12 N ug=out

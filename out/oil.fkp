@@ -31,8 +31,6 @@ e w/Loilth_m_m storage-tank 0,-30
 e w/Loiltl_m_m storage-tank 9,-30
 e w/Loil~crude_g0 pipe-to-ground 11,-18
 e w/Loil~crude_g1 pipe-to-ground 11,-13 S
-e w/Loil~crude_g2 pipe-to-ground 3,-18
-e w/Loil~crude_g3 pipe-to-ground 3,-13 S
 e w/Loil~crude_g4 pipe-to-ground 19,-18
 e w/Loil~crude_g5 pipe-to-ground 19,-13 S
 e w/Loil~crude_p0 pipe 12,-12
@@ -40,7 +38,6 @@ e w/Loil~crude_p1 pipe 11,-12
 e w/Loil~crude_p10 pipe 13,-12
 e w/Loil~crude_p11 pipe 11,-19
 e w/Loil~crude_p12 pipe 3,-19
-e w/Loil~crude_p13 pipe 3,-12
 e w/Loil~crude_p14 pipe 4,-12
 e w/Loil~crude_p15 pipe 5,-12
 e w/Loil~crude_p16 pipe 6,-12
@@ -57,7 +54,6 @@ e w/Loil~crude_p8 pipe 15,-12
 e w/Loil~crude_p9 pipe 14,-12
 e w/Loil~gas_g0 pipe-to-ground 13,-39 E
 e w/Loil~gas_g1 pipe-to-ground 10,-39 W
-e w/Loil~gas_g2 pipe-to-ground 15,-32 S
 e w/Loil~gas_g3 pipe-to-ground 15,-38
 e w/Loil~gas_g4 pipe-to-ground 13,-26 W
 e w/Loil~gas_g5 pipe-to-ground 19,-26 E
@@ -68,11 +64,6 @@ e w/Loil~gas_p1 pipe 9,-39
 e w/Loil~gas_p10 pipe 22,-35
 e w/Loil~gas_p11 pipe 22,-34
 e w/Loil~gas_p12 pipe 22,-33
-e w/Loil~gas_p13 pipe 21,-33
-e w/Loil~gas_p14 pipe 20,-33
-e w/Loil~gas_p15 pipe 19,-33
-e w/Loil~gas_p16 pipe 18,-33
-e w/Loil~gas_p17 pipe 17,-33
 e w/Loil~gas_p18 pipe 17,-32
 e w/Loil~gas_p19 pipe 26,-35
 e w/Loil~gas_p2 pipe 16,-31
@@ -83,7 +74,6 @@ e w/Loil~gas_p23 pipe 12,-25
 e w/Loil~gas_p24 pipe 12,-26
 e w/Loil~gas_p25 pipe 4,-25
 e w/Loil~gas_p26 pipe 4,-26
-e w/Loil~gas_p3 pipe 15,-31
 e w/Loil~gas_p4 pipe 15,-39
 e w/Loil~gas_p5 pipe 20,-25
 e w/Loil~gas_p6 pipe 20,-26
@@ -115,97 +105,40 @@ e w/Loil~light_g0 pipe-to-ground 10,-25 S
 e w/Loil~light_g1 pipe-to-ground 10,-27
 e w/Loil~light_g2 pipe-to-ground 2,-25 S
 e w/Loil~light_g3 pipe-to-ground 2,-30
-e w/Loil~light_g4 pipe-to-ground 18,-25 S
-e w/Loil~light_g5 pipe-to-ground 18,-34
-e w/Loil~light_g6 pipe-to-ground 17,-35 E
-e w/Loil~light_g7 pipe-to-ground 13,-35 W
 e w/Loil~light_p0 pipe 7,-35
 e w/Loil~light_p1 pipe 6,-35
 e w/Loil~light_p10 pipe 7,-32
 e w/Loil~light_p11 pipe 7,-33
 e w/Loil~light_p12 pipe 7,-34
 e w/Loil~light_p13 pipe 10,-28
-e w/Loil~light_p14 pipe 12,-35
-e w/Loil~light_p15 pipe 12,-34
 e w/Loil~light_p16 pipe 12,-33
-e w/Loil~light_p17 pipe 12,-32
-e w/Loil~light_p18 pipe 12,-31
-e w/Loil~light_p19 pipe 12,-30
-e w/Loil~light_p2 pipe 5,-35
 e w/Loil~light_p20 pipe 12,-29
 e w/Loil~light_p21 pipe 11,-29
 e w/Loil~light_p22 pipe 2,-31
-e w/Loil~light_p23 pipe 3,-31
-e w/Loil~light_p24 pipe 4,-31
-e w/Loil~light_p25 pipe 5,-31
-e w/Loil~light_p26 pipe 6,-31
-e w/Loil~light_p27 pipe 18,-35
-e w/Loil~light_p3 pipe 5,-36
-e w/Loil~light_p4 pipe 5,-37
-e w/Loil~light_p5 pipe 5,-38
 e w/Loil~light_p6 pipe 5,-39
 e w/Loil~light_p7 pipe 4,-39
 e w/Loil~light_p8 pipe 3,-39
 e w/Loil~light_p9 pipe 7,-31
-e w/Loil~water_g0 pipe-to-ground 4,-34 S
-e w/Loil~water_g1 pipe-to-ground 4,-44
-e w/Loil~water_g10 pipe-to-ground 13,-29 E
-e w/Loil~water_g11 pipe-to-ground 5,-29 W
-e w/Loil~water_g12 pipe-to-ground 4,-30 S
-e w/Loil~water_g13 pipe-to-ground 4,-32
-e w/Loil~water_g14 pipe-to-ground 2,-17 W
-e w/Loil~water_g15 pipe-to-ground 12,-17 E
-e w/Loil~water_g16 pipe-to-ground 14,-18 S
-e w/Loil~water_g17 pipe-to-ground 14,-28
-e w/Loil~water_g18 pipe-to-ground 26,-29 E
-e w/Loil~water_g19 pipe-to-ground 16,-29 W
-e w/Loil~water_g2 pipe-to-ground 4,-45 S
 e w/Loil~water_g3 pipe-to-ground 4,-54
 e w/Loil~water_g4 pipe-to-ground 3,-55 E
 e w/Loil~water_g5 pipe-to-ground -7,-55 W
-e w/Loil~water_g6 pipe-to-ground 9,-33 E
-e w/Loil~water_g7 pipe-to-ground 5,-33 W
-e w/Loil~water_g8 pipe-to-ground 14,-35
-e w/Loil~water_g9 pipe-to-ground 14,-30 S
 e w/Loil~water_p0 pipe 3,-35
-e w/Loil~water_p1 pipe 3,-34
 e w/Loil~water_p10 pipe 10,-33
-e w/Loil~water_p11 pipe 14,-29
-e w/Loil~water_p12 pipe 4,-29
 e w/Loil~water_p13 pipe 1,-19
 e w/Loil~water_p14 pipe 1,-18
-e w/Loil~water_p15 pipe 1,-17
-e w/Loil~water_p16 pipe 13,-17
-e w/Loil~water_p17 pipe 14,-17
 e w/Loil~water_p18 pipe 17,-19
 e w/Loil~water_p19 pipe 17,-18
-e w/Loil~water_p2 pipe 3,-33
-e w/Loil~water_p20 pipe 17,-17
-e w/Loil~water_p21 pipe 16,-17
-e w/Loil~water_p22 pipe 15,-17
 e w/Loil~water_p23 pipe 9,-19
-e w/Loil~water_p24 pipe 9,-18
-e w/Loil~water_p25 pipe 9,-17
-e w/Loil~water_p26 pipe 9,-16
-e w/Loil~water_p27 pipe 10,-16
-e w/Loil~water_p28 pipe 11,-16
-e w/Loil~water_p29 pipe 12,-16
 e w/Loil~water_p3 pipe 4,-33
-e w/Loil~water_p30 pipe 13,-16
 e w/Loil~water_p31 pipe 28,-35
 e w/Loil~water_p32 pipe 28,-34
 e w/Loil~water_p33 pipe 28,-33
-e w/Loil~water_p34 pipe 28,-32
-e w/Loil~water_p35 pipe 28,-31
-e w/Loil~water_p36 pipe 28,-30
 e w/Loil~water_p37 pipe 28,-29
 e w/Loil~water_p38 pipe 27,-29
-e w/Loil~water_p39 pipe 15,-29
 e w/Loil~water_p4 pipe 4,-55
 e w/Loil~water_p5 pipe -8,-55
 e w/Loil~water_p6 pipe -9,-55
 e w/Loil~water_p7 pipe 9,-35
-e w/Loil~water_p8 pipe 9,-34
 e w/Loil~water_p9 pipe 10,-34
 e w/inserter1963 inserter 19,-37 W
 e w/inserter1964 inserter 23,-37 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"plastic-bar","type":"item"}}'

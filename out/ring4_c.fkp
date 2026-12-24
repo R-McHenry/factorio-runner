@@ -1,0 +1,69 @@
+fkp 3 ring4_c
+cover power
+w 0 red w/medium3014 w/assembling3520
+w 1 red w/medium3014 w/inserter3522
+w 2 red w/medium3014 w/assembling3523
+w 3 red w/medium3014 w/inserter3525
+w 4 red w/medium3015 w/assembling3526
+w 5 red w/medium3015 w/inserter3528
+w 6 red w/medium3015 w/assembling3529
+w 7 red w/medium3015 w/inserter3531
+w 8 red w/medium3016 w/assembling3532
+w 9 red w/medium3016 w/inserter3534
+w 10 red w/medium3016 w/assembling3535
+w 11 red w/medium3016 w/inserter3537
+w 12 red w/medium3017 w/assembling3538
+w 13 red w/medium3017 w/inserter3540
+w 14 copper w/medium3015 w/medium3014
+w 15 copper w/medium3016 w/medium3015
+w 16 copper w/medium3017 w/medium3016
+w 17 red w/medium3015 w/medium3014
+w 18 red w/medium3016 w/medium3015
+w 19 red w/medium3017 w/medium3016
+e w/assembling3520 assembling-machine-2 66,-37 recipe=flying-robot-frame circuit_enabled=true circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+e w/assembling3523 assembling-machine-2 69,-37 recipe=flying-robot-frame circuit_enabled=true circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+e w/assembling3526 assembling-machine-2 72,-37 recipe=low-density-structure circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/assembling3529 assembling-machine-2 75,-37 recipe=low-density-structure circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/assembling3532 assembling-machine-2 78,-37 recipe=low-density-structure circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/assembling3535 assembling-machine-2 81,-37 recipe=low-density-structure circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/assembling3538 assembling-machine-2 84,-37 recipe=low-density-structure circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/assembling3545 assembling-machine-2 45,-31 recipe=rocket-silo connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"rocket-silo","type":"item"}}'
+e w/assembling3552 assembling-machine-2 51,-31 recipe=space-platform-starter-pack connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
+e w/assembling3556 assembling-machine-2 57,-25 recipe=logistic-robot connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"logistic-robot","type":"item"}}'
+e w/assembling3560 assembling-machine-2 57,-31 recipe=construction-robot connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"construction-robot","type":"item"}}'
+e w/assembling3563 assembling-machine-2 60,-31 recipe=solar-panel connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"solar-panel","type":"item"}}'
+e w/fast3527 fast-inserter 71,-35 S
+e w/fast3530 fast-inserter 74,-35 S
+e w/fast3533 fast-inserter 77,-35 S
+e w/fast3536 fast-inserter 80,-35 S
+e w/fast3539 fast-inserter 83,-35 S
+e w/inserter3521 inserter 65,-35 S
+e w/inserter3522 inserter 67,-35 circuit_enabled=true circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+e w/inserter3524 inserter 68,-35 S
+e w/inserter3525 inserter 70,-35 circuit_enabled=true circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+e w/inserter3528 inserter 73,-35 circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/inserter3531 inserter 76,-35 circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/inserter3534 inserter 79,-35 circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/inserter3537 inserter 82,-35 circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/inserter3540 inserter 85,-35 circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/inserter3546 inserter 45,-33
+e w/inserter3547 inserter 45,-29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"rocket-silo","type":"item"}}'
+e w/inserter3550 inserter 47,-31 E
+e w/inserter3551 inserter 49,-31 W
+e w/inserter3553 inserter 51,-33
+e w/inserter3554 inserter 51,-29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
+e w/inserter3557 inserter 57,-23 S
+e w/inserter3558 inserter 57,-27 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"logistic-robot","type":"item"}}'
+e w/inserter3561 inserter 57,-33
+e w/inserter3562 inserter 57,-29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"construction-robot","type":"item"}}'
+e w/inserter3564 inserter 60,-33
+e w/inserter3565 inserter 60,-29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"solar-panel","type":"item"}}'
+e w/medium3014 medium-electric-pole 68,-33
+e w/medium3015 medium-electric-pole 74,-33
+e w/medium3016 medium-electric-pole 80,-33
+e w/medium3017 medium-electric-pole 86,-33
+e w/passive3548 passive-provider-chest 45,-28
+e w/passive3555 passive-provider-chest 51,-28
+e w/passive3559 passive-provider-chest 57,-28
+e w/passive3566 passive-provider-chest 60,-28
+e w/requester3549 requester-chest 48,-31 request_filters='{"sections":[{"filters":[{"comparator":"=","count":500,"index":1,"name":"concrete","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"pipe","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":60,"index":4,"name":"space-platform-foundation","quality":"normal"}],"index":1}]}'

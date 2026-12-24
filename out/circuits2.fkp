@@ -1,0 +1,247 @@
+fkp 3 circuits2
+cover power
+w 0 copper w/medium3428 w/medium1713
+w 1 copper w/medium3429 w/medium1714
+w 2 copper w/medium3427 w/medium3428
+w 3 copper w/medium3445 w/medium3427
+w 4 copper w/medium3446 w/medium3445
+w 5 copper w/medium3444 w/medium3445
+w 6 copper w/medium3419 w/medium3446
+w 7 copper w/medium3418 w/medium3419
+w 8 copper w/medium1713 w/medium3427
+w 9 copper w/medium1713 w/medium3429
+w 10 copper w/medium1713 w/medium3445
+w 11 copper w/medium1714 w/medium3428
+w 12 copper w/medium1758 w/medium3427
+w 13 copper w/medium1758 w/medium3428
+w 14 copper w/medium1759 w/medium3428
+w 15 copper w/medium1760 w/medium3429
+w 16 copper w/medium3418 w/medium3444
+w 17 copper w/medium3418 w/medium3445
+w 18 copper w/medium3418 w/medium3446
+w 19 copper w/medium3427 w/medium3444
+w 20 copper w/medium3428 w/medium3429
+w 21 copper w/medium3428 w/medium3445
+w 22 copper w/medium3429 w/medium3445
+w 23 copper w/medium3429 w/medium3446
+w 24 red w/medium3419 w/medium3418
+w 25 red w/medium3446 w/medium3419
+w 26 red w/medium3445 w/medium3446
+w 27 red w/medium3444 w/medium3445
+w 28 red w/medium3427 w/medium3445
+w 29 red w/medium3428 w/medium3427
+w 30 red w/medium3429 w/medium3428
+w 31 red w/medium3429 w/transport3368
+w 32 red w/medium3427 w/assembling3421
+w 33 red w/medium3429 w/assembling3424
+w 34 red w/medium3427 w/assembling3431
+w 35 red w/medium3445 w/assembling3434
+w 36 red w/medium3444 w/assembling3438
+w 37 red w/medium3446 w/assembling3441
+w 38 red w/medium3418 w/assembling3448
+w 39 red w/medium3418 w/assembling3451
+w 40 red w/medium3032 w/transport3459
+w 41 red w/medium3032 w/transport3460
+w 42 red w/medium3032 w/transport3461
+w 43 copper w/medium1760 w/medium1759
+w 44 copper w/medium1758 w/medium1759
+w 45 copper w/medium1714 w/medium1760
+w 46 copper w/medium1713 w/medium1714
+w 47 copper w/medium1713 w/medium1758
+w 48 copper w/medium1713 w/medium1759
+w 49 copper w/medium1713 w/medium1760
+w 50 red w/medium1714 w/medium1713
+w 51 red w/medium1760 w/medium1714
+w 52 red w/medium1759 w/medium1760
+w 53 red w/medium1758 w/medium1759
+e w/assembling3421 assembling-machine-2 66,7 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling3424 assembling-machine-2 66,11 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling3431 assembling-machine-2 69,7 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling3434 assembling-machine-2 69,11 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling3438 assembling-machine-2 72,7 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling3441 assembling-machine-2 72,11 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling3448 assembling-machine-2 75,7 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/assembling3451 assembling-machine-2 75,11 recipe=electronic-circuit circuit_enabled=true circuit_condition='{"comparator":"<","constant":160,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/fast3420 fast-inserter 66,5
+e w/fast3422 fast-inserter 66,9
+e w/fast3425 fast-inserter 65,13 S
+e w/fast3430 fast-inserter 69,5
+e w/fast3432 fast-inserter 69,9
+e w/fast3435 fast-inserter 68,13 S
+e w/fast3437 fast-inserter 72,5
+e w/fast3439 fast-inserter 72,9
+e w/fast3442 fast-inserter 71,13 S
+e w/fast3447 fast-inserter 75,5
+e w/fast3449 fast-inserter 75,9
+e w/fast3452 fast-inserter 74,13 S
+e w/inserter3423 inserter 67,9
+e w/inserter3433 inserter 70,9
+e w/inserter3440 inserter 73,9
+e w/inserter3450 inserter 76,9
+e w/long3426 long-handed-inserter 67,13
+e w/long3436 long-handed-inserter 70,13
+e w/long3443 long-handed-inserter 73,13
+e w/long3453 long-handed-inserter 76,13
+e w/medium1713 medium-electric-pole 64,9
+e w/medium1714 medium-electric-pole 64,13
+e w/medium1758 medium-electric-pole 60,5
+e w/medium1759 medium-electric-pole 58,9
+e w/medium1760 medium-electric-pole 59,13
+e w/medium3032 medium-electric-pole 80,-23
+e w/medium3418 medium-electric-pole 77,9
+e w/medium3419 medium-electric-pole 77,13
+e w/medium3427 medium-electric-pole 67,5
+e w/medium3428 medium-electric-pole 65,9
+e w/medium3429 medium-electric-pole 66,13
+e w/medium3444 medium-electric-pole 73,5
+e w/medium3445 medium-electric-pole 71,9
+e w/medium3446 medium-electric-pole 72,13
+e w/transport3277 transport-belt 64,4 E
+e w/transport3278 transport-belt 65,4 E
+e w/transport3279 transport-belt 66,4 E
+e w/transport3280 transport-belt 67,4 E
+e w/transport3281 transport-belt 68,4 E
+e w/transport3282 transport-belt 69,4 E
+e w/transport3283 transport-belt 70,4 E
+e w/transport3284 transport-belt 71,4 E
+e w/transport3285 transport-belt 72,4 E
+e w/transport3286 transport-belt 73,4 E
+e w/transport3287 transport-belt 74,4 E
+e w/transport3288 transport-belt 75,4 E
+e w/transport3289 transport-belt 76,4 E
+e w/transport3290 transport-belt 77,4 E
+e w/transport3291 transport-belt 78,4 N
+e w/transport3292 transport-belt 78,3 N
+e w/transport3293 transport-belt 78,2 N
+e w/transport3294 transport-belt 78,1 N
+e w/transport3295 transport-belt 78,0 N
+e w/transport3296 transport-belt 78,-1 N
+e w/transport3297 transport-belt 78,-2 N
+e w/transport3298 transport-belt 78,-3 N
+e w/transport3299 transport-belt 78,-4 N
+e w/transport3300 transport-belt 78,-5 N
+e w/transport3301 transport-belt 78,-6 N
+e w/transport3302 transport-belt 78,-7 N
+e w/transport3303 transport-belt 78,-8 N
+e w/transport3304 transport-belt 78,-9 N
+e w/transport3305 transport-belt 78,-10 N
+e w/transport3306 transport-belt 78,-11 N
+e w/transport3307 transport-belt 78,-12 N
+e w/transport3308 transport-belt 78,-13 N
+e w/transport3309 transport-belt 78,-14 N
+e w/transport3310 transport-belt 78,-15 N
+e w/transport3311 transport-belt 78,-16 N
+e w/transport3312 transport-belt 78,-17 N
+e w/transport3313 transport-belt 78,-18 N
+e w/transport3314 transport-belt 78,-19 N
+e w/transport3315 transport-belt 78,-20 N
+e w/transport3316 transport-belt 64,14 E
+e w/transport3317 transport-belt 65,14 E
+e w/transport3318 transport-belt 66,14 E
+e w/transport3319 transport-belt 67,14 E
+e w/transport3320 transport-belt 68,14 E
+e w/transport3321 transport-belt 69,14 E
+e w/transport3322 transport-belt 70,14 E
+e w/transport3323 transport-belt 71,14 E
+e w/transport3324 transport-belt 72,14 E
+e w/transport3325 transport-belt 73,14 E
+e w/transport3326 transport-belt 74,14 E
+e w/transport3327 transport-belt 75,14 E
+e w/transport3328 transport-belt 76,14 E
+e w/transport3329 transport-belt 77,14 E
+e w/transport3330 transport-belt 78,14 E
+e w/transport3331 transport-belt 79,14 N
+e w/transport3332 transport-belt 79,13 N
+e w/transport3333 transport-belt 79,12 N
+e w/transport3334 transport-belt 79,11 N
+e w/transport3335 transport-belt 79,10 N
+e w/transport3336 transport-belt 79,9 N
+e w/transport3337 transport-belt 79,8 N
+e w/transport3338 transport-belt 79,7 N
+e w/transport3339 transport-belt 79,6 N
+e w/transport3340 transport-belt 79,5 N
+e w/transport3341 transport-belt 79,4 N
+e w/transport3342 transport-belt 79,3 N
+e w/transport3343 transport-belt 79,2 N
+e w/transport3344 transport-belt 79,1 N
+e w/transport3345 transport-belt 79,0 N
+e w/transport3346 transport-belt 79,-1 N
+e w/transport3347 transport-belt 79,-2 N
+e w/transport3348 transport-belt 79,-3 N
+e w/transport3349 transport-belt 79,-4 N
+e w/transport3350 transport-belt 79,-5 N
+e w/transport3351 transport-belt 79,-6 N
+e w/transport3352 transport-belt 79,-7 N
+e w/transport3353 transport-belt 79,-8 N
+e w/transport3354 transport-belt 79,-9 N
+e w/transport3355 transport-belt 79,-10 N
+e w/transport3356 transport-belt 79,-11 N
+e w/transport3357 transport-belt 79,-12 N
+e w/transport3358 transport-belt 79,-13 N
+e w/transport3359 transport-belt 79,-14 N
+e w/transport3360 transport-belt 79,-15 N
+e w/transport3361 transport-belt 79,-16 N
+e w/transport3362 transport-belt 79,-17 N
+e w/transport3363 transport-belt 79,-18 N
+e w/transport3364 transport-belt 79,-19 N
+e w/transport3365 transport-belt 79,-20 N
+e w/transport3366 transport-belt 65,15 E
+e w/transport3367 transport-belt 66,15 E
+e w/transport3368 transport-belt 67,15 E circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport3369 transport-belt 68,15 E
+e w/transport3370 transport-belt 69,15 E
+e w/transport3371 transport-belt 70,15 E
+e w/transport3372 transport-belt 71,15 E
+e w/transport3373 transport-belt 72,15 E
+e w/transport3374 transport-belt 73,15 E
+e w/transport3375 transport-belt 74,15 E
+e w/transport3376 transport-belt 75,15 E
+e w/transport3377 transport-belt 76,15 E
+e w/transport3378 transport-belt 77,15 E
+e w/transport3379 transport-belt 78,15 E
+e w/transport3380 transport-belt 79,15 E
+e w/transport3381 transport-belt 80,15 E
+e w/transport3382 transport-belt 81,15 N
+e w/transport3383 transport-belt 81,14 N
+e w/transport3384 transport-belt 81,13 N
+e w/transport3385 transport-belt 81,12 N
+e w/transport3386 transport-belt 81,11 N
+e w/transport3387 transport-belt 81,10 N
+e w/transport3388 transport-belt 81,9 N
+e w/transport3389 transport-belt 81,8 N
+e w/transport3390 transport-belt 81,7 N
+e w/transport3391 transport-belt 81,6 N
+e w/transport3392 transport-belt 81,5 N
+e w/transport3393 transport-belt 81,4 N
+e w/transport3394 transport-belt 81,3 N
+e w/transport3395 transport-belt 81,2 N
+e w/transport3396 transport-belt 81,1 N
+e w/transport3397 transport-belt 81,0 N
+e w/transport3398 transport-belt 81,-1 N
+e w/transport3399 transport-belt 81,-2 N
+e w/transport3400 transport-belt 81,-3 N
+e w/transport3401 transport-belt 81,-4 N
+e w/transport3402 transport-belt 81,-5 N
+e w/transport3403 transport-belt 81,-6 N
+e w/transport3404 transport-belt 81,-7 N
+e w/transport3405 transport-belt 81,-8 N
+e w/transport3406 transport-belt 81,-9 N
+e w/transport3407 transport-belt 81,-10 N
+e w/transport3408 transport-belt 81,-11 N
+e w/transport3409 transport-belt 81,-12 N
+e w/transport3410 transport-belt 81,-13 N
+e w/transport3411 transport-belt 81,-14 N
+e w/transport3412 transport-belt 81,-15 N
+e w/transport3413 transport-belt 81,-16 N
+e w/transport3414 transport-belt 81,-17 N
+e w/transport3415 transport-belt 81,-18 N
+e w/transport3416 transport-belt 81,-19 N
+e w/transport3417 transport-belt 81,-20 N
+e w/transport3456 transport-belt 81,-24 W
+e w/transport3457 transport-belt 80,-24 W
+e w/transport3458 transport-belt 79,-24 S
+e w/transport3459 transport-belt 78,-21 N circuit_enabled=true circuit_condition='{"comparator":"<","constant":110,"first_signal":{"name":"copper-plate","type":"item"}}'
+e w/transport3460 transport-belt 79,-21 N circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"iron-plate","type":"item"}}'
+e w/transport3461 transport-belt 79,-23 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e w/underground3454 underground-belt 81,-21 N ug=in
+e w/underground3455 underground-belt 81,-23 N ug=out

@@ -22,9 +22,10 @@ class Ring:
         """A maker for the store: it runs while the robots' network holds fewer than n. `chain`: it also takes what the chest of its column holds, and puts out beside it."""
         w, x = s.w, s.xc(k); u = row == "U"; y = s.y0 + (3 if u else 9); i = item or recipe; a, b = ("N", "S") if u else ("S", "N")
         with w.stage(st):
-            m = w.put(am, x, y, recipe=recipe, on=(i, "<", n), wire="green:" + s.net)
+            c = dict(on=(i, "<", n), wire="green:ring") if s.net == "ring" else dict(logi=(i, "<", n))       # only ring 1's poles carry the store's ledger; the others ask the robots' network itself
+            m = w.put(am, x, y, recipe=recipe, **c)
             w.put(inp, x, s.y0 + (1 if u else 11), a); ox = x + 1 if chain else x
-            w.put("inserter", ox, s.y0 + (5 if u else 7), a, on=(i, "<", n), wire="green:" + s.net)
+            w.put("inserter", ox, s.y0 + (5 if u else 7), a, **c)
             if (ox, s.y0 + 6) not in w.at: w.put(chest, ox, s.y0 + 6)
             if chain: w.put("inserter", x, s.y0 + (5 if u else 7), b)
         return m

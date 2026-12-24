@@ -67,7 +67,7 @@ def ring4in(w):
     N, X, Y, n = "circ2", 65, 4, 4; r2 = "circuits2"
     with w.stage(r2):
         w.belt([(64, 4), (78, 4), (78, -20)]); w.belt([(64, 14), (79, 14), (79, -20)])
-        o = w.belt([(65, 15), (80, 15), (80, -20)]); read_belt(o[2]); w.hang(o[2], "red", N)
+        o = w.belt([(65, 15), (81, 15), (81, -20)]); read_belt(o[2]); w.hang(o[2], "red", N)
         w.pole(77, 9, N); w.pole(77, 13, N)
         for k in range(n):
             x = X + 1 + 3 * k; c = dict(on=("electronic-circuit", "<", 160), wire="red:" + N)
@@ -76,7 +76,7 @@ def ring4in(w):
             w.put("fast-inserter", x - 1, Y + 9, "S"); w.put("long-handed-inserter", x + 1, Y + 9, "N")
             if k % 2 == 0:
                 for y in (Y + 1, Y + 5, Y + 9): w.pole(x + (1 if y != Y + 5 else -1), y, N) if y != Y + 9 else w.pole(x, y, N)
-        w.ug(80, -21, "N", 2); w.belt([(80, -24), (79, -24)]); w.belt([(79, -24), (79, -24)]) if False else None
+        w.ug(81, -21, "N", 2); w.belt([(81, -24), (79, -24)]); w.belt([(79, -24), (79, -24)]) if False else None
     r.gate(78, -21, "N", "copper-plate", 110, r2); r.gate(79, -21, "N", "iron-plate", 60, r2)
     e = w.at[79, -24]; e.d = "S"
     r.gate(79, -23, "S", "electronic-circuit", 120, r2)
@@ -90,7 +90,7 @@ def bridge24(w):
         for y in (26, 19, 12, 5, -2, -9, -16): 
             x = next(x for x in (43, 39, 40, 42, 37) if (x, y) not in w.at); w.pole(x, y, "ring4")
     w._b = b
-    bridge(w, st, [(43, 30, "E"), (43, 29, "E")], "ring2", "ring4", a[1], {"steel-plate": 50, "advanced-circuit": 40, "engine-unit": 20}, (42, 38), (43, 41))
+    bridge(w, st, [(43, 30, "E"), (43, 29, "E")], "ring2", "ring4", a[1], {"steel-plate": 50, "advanced-circuit": 40, "engine-unit": 20}, (39, 30), (39, 28))
 
 def tops(w):
     r = w.r4; A = dict(am="assembling-machine-2"); st = "ring4_c"
@@ -110,11 +110,12 @@ def tops(w):
 
 def mall2(w):
     r = w.r2; P = dict(chest="passive-provider-chest", am="assembling-machine-2")
-    for k, i, n in ((0, "roboport", 2), (1, "space-platform-foundation", 100), (2, "steel-furnace", 50), (3, "electric-mining-drill", 20)): 
+    for k, i, n in ((3, "roboport", 2), (5, "space-platform-foundation", 100)): 
         if i in ("roboport", "space-platform-foundation"): r.inner("L", k, i, n, "mall2", inp="fast-inserter", **P)
 
 def all_north():
     w = all_labs(); coalhand(w); chests(w); ring4(w); lines = chem(w); ring4in(w); bridge24(w); tops(w); mall2(w)
+    with w.stage("oil2"): w.pole(32, -43, "oil")
     w.autopoles("oil2", "oil", [e for e in w.ents.values() if e.stage == "oil2"])
     w.autopoles("silo", "ring4", [e for e in w.ents.values() if e.stage == "silo"])
     return w, lines

@@ -1,0 +1,47 @@
+fkp 3 ring4_b
+cover power
+w 0 red w/medium3010 w/assembling3046
+w 1 red w/medium3010 w/inserter3048
+w 2 red w/medium3011 w/assembling3049
+w 3 red w/medium3011 w/inserter3051
+w 4 red w/medium3011 w/assembling3052
+w 5 red w/medium3011 w/inserter3054
+w 6 red w/medium3012 w/assembling3055
+w 7 red w/medium3012 w/inserter3057
+w 8 red w/medium3012 w/assembling3058
+w 9 red w/medium3012 w/inserter3060
+w 10 red w/medium3013 w/assembling3061
+w 11 red w/medium3013 w/inserter3063
+w 12 red w/medium3013 w/chemical3068
+w 13 red w/medium3013 w/inserter3070
+w 14 copper w/medium3011 w/medium3010
+w 15 copper w/medium3012 w/medium3011
+w 16 copper w/medium3013 w/medium3012
+w 17 red w/medium3011 w/medium3010
+w 18 red w/medium3012 w/medium3011
+w 19 red w/medium3013 w/medium3012
+e w/assembling3046 assembling-machine-2 45,-37 recipe=electric-engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"electric-engine-unit","type":"item"}}'
+e w/assembling3049 assembling-machine-2 48,-37 recipe=electric-engine-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"electric-engine-unit","type":"item"}}'
+e w/assembling3052 assembling-machine-2 51,-37 recipe=processing-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"processing-unit","type":"item"}}'
+e w/assembling3055 assembling-machine-2 54,-37 recipe=processing-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"processing-unit","type":"item"}}'
+e w/assembling3058 assembling-machine-2 57,-37 recipe=processing-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"processing-unit","type":"item"}}'
+e w/assembling3061 assembling-machine-2 60,-37 recipe=processing-unit circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"processing-unit","type":"item"}}'
+e w/chemical3068 chemical-plant 63,-37 recipe=battery circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"battery","type":"item"}}'
+e w/fast3047 fast-inserter 44,-35 S
+e w/fast3050 fast-inserter 47,-35 S
+e w/fast3053 fast-inserter 50,-35 S
+e w/fast3056 fast-inserter 53,-35 S
+e w/fast3059 fast-inserter 56,-35 S
+e w/fast3062 fast-inserter 59,-35 S
+e w/fast3069 fast-inserter 62,-35 S
+e w/inserter3048 inserter 46,-35 circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"electric-engine-unit","type":"item"}}'
+e w/inserter3051 inserter 49,-35 circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"electric-engine-unit","type":"item"}}'
+e w/inserter3054 inserter 52,-35 circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"processing-unit","type":"item"}}'
+e w/inserter3057 inserter 55,-35 circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"processing-unit","type":"item"}}'
+e w/inserter3060 inserter 58,-35 circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"processing-unit","type":"item"}}'
+e w/inserter3063 inserter 61,-35 circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"processing-unit","type":"item"}}'
+e w/inserter3070 inserter 64,-35 circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"battery","type":"item"}}'
+e w/medium3010 medium-electric-pole 44,-33
+e w/medium3011 medium-electric-pole 50,-33
+e w/medium3012 medium-electric-pole 56,-33
+e w/medium3013 medium-electric-pole 62,-33

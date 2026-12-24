@@ -1,0 +1,19 @@
+# The northern works: chests, oil grown, circuits, ring 4, the silo.
+from north0
+on keep repeat 1m when alert no-research do research construction-robotics logistic-robotics research-speed-1 research-speed-2 advanced-oil-processing flammables rocket-fuel processing-unit low-density-structure battery electric-engine robotics advanced-material-processing-2 concrete rocket-silo electric-energy-distribution-2 worker-robots-speed-2 mining-productivity-1 physical-projectile-damage-3 weapon-shooting-speed-3 solar-energy electric-energy-accumulators space-platform mining-productivity-2 research-speed-3 research-speed-4 productivity-module speed-module efficiency-module bulk-inserter advanced-combinators physical-projectile-damage-4 weapon-shooting-speed-4 worker-robots-storage-2 low-density-structure-productivity
+[ carry passive-provider-chest 2 out @14,4
+  carry storage-chest 2 out @14,4
+  when research construction-robotics and research logistic-robotics
+  c: paste out/chests.fkp @0,0 ghosts
+  when have passive-provider-chest >= 5
+  paste out/hands.fkp @0,0 ghosts
+  when research advanced-oil-processing
+  paste out/advanced.fkp @0,0 ghosts
+  paste out/crack.fkp @0,0 ghosts
+]
+[ paste out/circuits2.fkp @0,0 ghosts
+  paste out/ring4_a.fkp @0,0 ghosts
+  paste out/bridge24.fkp @0,0 ghosts
+  save north1
+]
+end +600m
