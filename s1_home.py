@@ -151,5 +151,77 @@ def stone_electric():
     decon(60, -13, 65, -10); run(900)
     p = Plan("stone")
     p.add(DR, 59, -13, E); p.add(DR, 63, -13, W); poles(p, [(56, -9), (62, -10)]); p.place()
+BASE = {"A": {"copper-plate": 50, "iron-plate": 50}, "D": {"iron-plate": 60, "iron-gear-wheel": 20, "electronic-circuit": 15}}
+def keep(b, rec, n, req=None, maxmin=0):
+    """bench b (A or D: that pod's west machine) keeps n of rec in stock; waits for it when maxmin is given"""
+    x, y = {"A": A, "D": (30, 21), "F": F_}[b]
+    r = dict(BASE[b])
+    ing = REC[rec]["i"]
+    for k, v in ing.items(): r[k] = max(r.get(k, 0), 2*v)
+    r.update(req or {})
+    hand_limit(x-3, y+2, rec, n); recipe(x-3, y, rec); request(x, y, r); unstick(x-1, y, rec)
+    if maxmin: return wait(lambda: stock(rec)[rec] >= n, maxmin, 300, f"{n} {rec} in stock")
+def fast_hands(pts):
+    """plain hands ordered up to fast ones"""
+    for x, y in pts: fk("upgrade", f"@{x},{y}", "inserter", "fast-inserter")
+def more_labs():
+    p = Plan("more labs")
+    for x, y in ((55, 21), (59, 21), (48, 28), (52, 28), (56, 28), (48, 32)): p.add("lab", x-1, y-1)
+    for x, y, d in ((53, 21, E), (57, 21, E), (48, 26, S), (50, 28, E), (54, 28, E), (48, 30, S)): p.ins(x, y, d)
+    poles(p, [(53, 19), (57, 19), (50, 26), (54, 26), (50, 30)]); p.place()
+FL = lambda *n: dict(filters=[{"index": i+1, "name": q, "quality": "normal", "comparator": "="} for i, q in enumerate(n)], use_filters=True)
+def steel(n=8, below=0):
+    """one requester feeds a belt, plates on its north lane and coal on its south lane; furnaces above and below"""
+    p = Plan("steel")
+    p.chest(62, 39, "requester-chest", req={"iron-plate": 200, "coal": 50})
+    p.ins(63, 39, E, "fast-inserter", **FL("iron-plate")); p.ins(62, 40, S, **FL("coal"))
+    p.belt([(64, 39), (64, 40)]); p.belt([(62, 41), (81, 41)])
+    for i in range(n):
+        x = 66 + 2*i
+        p.ins(x, 40, N); p.add("stone-furnace", x, 38); p.ins(x, 37, N)
+    p.belt([(81, 36), (65, 36)]); p.ins(64, 36, W); p.chest(63, 36, "storage-chest")
+    for i in range(below):
+        x = 66 + 2*i
+        p.ins(x, 42, S); p.add("stone-furnace", x, 43); p.ins(x, 45, S)
+    if below: p.belt([(81, 46), (65, 46)]); p.ins(64, 46, W); p.chest(63, 46, "storage-chest"); poles(p, [(65, 45), (71, 45), (77, 45)])
+    poles(p, [(61, 38), (67, 40), (73, 40), (79, 40)]); p.place()
+def iron_line():
+    """the plate belt goes on: a splitter keeps the copper back, iron runs past two gear machines to the steel row"""
+    for x in (33, 35): hand_limit(x, 40, "iron-plate", 800)
+    hand_limit(34, 38, "copper-plate", 1500)
+    decon(63, 39, 64, 40); run(300)
+    p = Plan("iron line")
+    p.belt([(36, 39), (37, 39)]); p.add("splitter", 38, 39, E, filter={"name": "iron-plate", "quality": "normal", "comparator": "="}, output_priority="left")
+    p.belt([(39, 39), (59, 39)]); p.ug(60, 39, 63, 39)
+    for x in (40, 44):
+        p.ins(x+1, 40, S, "fast-inserter"); p.asm(x, 41, "iron-gear-wheel"); p.ins(x+1, 44, S, **K("iron-gear-wheel", 200)); p.chest(x+1, 45, "storage-chest")
+    poles(p, [(43, 40), (43, 44)]); p.place()
+    request(62, 39, {"coal": 50})
+def podE():
+    """engines"""
+    p = Plan("pod E")
+    pod(p, 57, 12, {q: "engine-unit" for q in "NESW"}, {"steel-plate": 12, "iron-gear-wheel": 12, "pipe": 24},
+        [(2, -3, "E", "storage-chest"), (3, -2, "N", None), (-2, 3, "W", "storage-chest"), (-3, 2, "S", None)]); p.place()
+F_ = (57, 3)
+def podF():
+    """rail works: rails, locomotives, wagons, and a west machine for stops and signals"""
+    p = Plan("pod F")
+    pod(p, *F_, {"N": "rail", "E": "locomotive", "S": "cargo-wagon", "W": "train-stop"},
+        {"steel-plate": 60, "stone": 20, "iron-stick": 20, "electronic-circuit": 20, "engine-unit": 40, "iron-gear-wheel": 20, "iron-plate": 40},
+        [(2, -3, "E", "storage-chest", K("rail", 400)), (3, -2, "N", None, K("locomotive", 8)),
+         (-2, 3, "W", "storage-chest", K("cargo-wagon", 8)), (-3, 2, "S", None, K("train-stop", 10))],
+        poles=((2, -2), (-2, 2), (2, 2))); p.place()
+BASE["F"] = {"steel-plate": 60, "stone": 20, "iron-stick": 20, "electronic-circuit": 20, "engine-unit": 40, "iron-gear-wheel": 20, "iron-plate": 40}
+def iron_more():
+    """the burner drills give way to four electric ones; eight more furnaces on the north side of row A"""
+    decon(-8, 79.5, -5, 88, [BD]); decon(-4, 79.5, -1, 88, [BD]); run(1200)
+    p = Plan("iron more")
+    for y in (80, 84): p.add(DR, -8, y, E); p.add(DR, -4, y, W)
+    poles(p, [(-6, 83)])
+    for k in range(8):
+        x = 4 + 2*k
+        p.ins(x, 33, N); p.add("stone-furnace", x, 31); p.ins(x, 30, N)
+    p.belt([(4, 29), (21, 29)]); p.ins(22, 29, E); p.chest(23, 29, "passive-provider-chest")
+    poles(p, [(5, 33), (11, 33), (17, 33), (22, 30)]); p.place()
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); eval(a)

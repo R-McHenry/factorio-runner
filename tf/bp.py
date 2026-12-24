@@ -209,3 +209,8 @@ def recipe(x, y, r):
       local g=S.find_entities_filtered{{position={{{x+.5},{y+.5}}},name='entity-ghost'}}[1] if g then g.set_recipe('{r}') P('ghost set') else P('no machine') end return end
       local back=e.set_recipe('{r}') local c=S.find_entities_filtered{{name='storage-chest',force=F,limit=1}}[1] for _,b in pairs(back) do c.insert{{name=b.name,count=b.count}} end P('ok')""")
 def made(item): return int(float(lua(f"P(F.get_item_production_statistics(S).get_input_count('{item}'))")))
+
+def hand_limit(x, y, item, n):
+    """the hand on tile x,y works only while the network holds fewer than n of item (its own window's logistic condition)"""
+    return lua(f"""local e=S.find_entities_filtered{{position={{{x+.5},{y+.5}}},type='inserter'}}[1] if not e then P('no hand') return end
+      local b=e.get_or_create_control_behavior() b.connect_to_logistic_network=true b.logistic_condition={{first_signal={{type='item',name='{item}'}},constant={n},comparator='<'}} P('ok')""")
