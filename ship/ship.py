@@ -71,13 +71,14 @@ def works(h):
     # ---- crushing: product belt y 0 runs east to the hub's west side
     crusher(h, -19, -4, True, "carbonic", ("carbon", "sulfur"), ("carbon",)); crusher(h, -15, -4, True, "carbonic", ("carbon", "sulfur"), ("carbon",))
     crusher(h, -19, 2, False, "metallic", ("iron-ore", "copper-ore"), ("copper-ore", "iron-ore")); crusher(h, -15, 2, False, "oxide", ("ice", "calcite"), ("calcite", "ice"))
-    h.belt((-19, 0), (-6, 0), (-6, 3))
-    for y in range(4): h.hand(-5, y, E)
+    h.belt((-19, 0), (-6, 0), (-6, 2))
+    for y in range(3): h.hand(-5, y, E, name="bulk-inserter")          # not stack hands: those wait for a full hand of one thing and jam a mixed belt
     for x in (-19, -16, -13): beacon(h, x, -9); beacon(h, x, 7)
     P = {}
     # ---- fuel and oxidizer, off the product belt
-    P["ox"] = made(h, "chemical-plant", -9, -4, "advanced-thruster-oxidizer", [(P3, 3)]); h.hand(-8, -1, N, ("iron-ore", "calcite"))
-    P["fu"] = made(h, "chemical-plant", -9, 2, "advanced-thruster-fuel", [(P3, 3)]); h.hand(-8, 1, S, ("carbon", "calcite"))
+    P["ox"] = made(h, "chemical-plant", -9, -4, "advanced-thruster-oxidizer", [(P3, 3)]); h.hand(-8, -1, N, ("iron-ore", "calcite"), name="bulk-inserter")
+    P["fu"] = made(h, "chemical-plant", -9, 2, "advanced-thruster-fuel", [(P3, 3)]); h.hand(-8, 1, S, ("carbon", "calcite"), name="bulk-inserter")
+    for y, a in ((-3, "iron-ore"), (3, "carbon")): h.hand(-5, y, W, (a, "calcite"), name="long-handed-inserter")      # both also straight from the store
     h.put("cargo-bay", -6, -8)
     # ---- water, coal, explosives (east)
     P["ice"] = made(h, "chemical-plant", 2, -8, "ice-melting", [(P3, 3)]); h.hand(3, -5, N, "ice"); beacon(h, 6, -7); beacon(h, 9, -7); beacon(h, 12, -7)
@@ -99,7 +100,7 @@ def works(h):
         h.hand(x + 3, 13, W, "rocket"); h.hand(x + 7, 13, E, "rocket"); h.hand(x + 4, 15, N, "iron-plate"); h.hand(x + 5, 15, N, "explosives")
         for a in (x, x + 8): h.hand(a + 1, 15, N, "explosives"); h.hand(a + 1, 11, N, RKT, (RKT, "<", LIMIT[RKT]))
     for x in (-21, -18, -15, -12, -7, -4, -1): beacon(h, x, 17)
-    h.belt((-22, 10), (-2, 10)); h.belt((-1, 10), (-1, 5), (-2, 5)); h.hand(-1, 4, N); h.hand(-2, 4, N)
+    h.belt((-22, 10), (-2, 10)); h.belt((-1, 10), (-1, 5), (-2, 5)); h.hand(-1, 4, N, name="bulk-inserter"); h.hand(-2, 4, N, name="bulk-inserter")
     # ---- metal: melters at the hub, casters in the south east
     F4 = [(P3, 4)]
     P["cu"] = made(h, "foundry", -7, 5, "copper-ore-melting", F4, E); h.hand(-4, 4, S, "copper-ore"); h.hand(-3, 4, S, "calcite")
@@ -119,7 +120,7 @@ def lines(h, P, y0, n):
     lane = {(-9, -1), (-7, -1), (-8, 5), *((-8, y) for y in range(5, 10)), *((-9, y) for y in (-2, 0, 2, 5, 6, 7, 8, 9))}      # kept for what the chemical plants give
     h.join("water", P["ice"]["water"], P["exp"]["water"], P["coal"]["water"], P["ox"]["water"], avoid=lane); h.join("water", (-11, 2), avoid=lane | {(-10, 1)}); h.join("water", P["fu"]["water"], avoid=lane)
     h.join("copper", P["cu"]["copper"], P["cable"]["copper"]); h.join("iron", P["fe"]["iron"], P["plate"]["iron"], P["steel"]["iron"])
-    x0 = -2 * n; x1 = x0 + 4 * n - 1; engine(h, n, x0, y0); OX, FU = (x1 + 1, y0 - 1), (-7, y0 - 2)
+    x0 = -2 * n; x1 = x0 + 4 * n - 1; engine(h, n, x0, y0); OX, FU = (x1 + 1, y0 - 1), (-11, y0 - 2)
     h.pipes("ox", [(x1 + 1, y0 + 1)])
     for (x, y), a in ((OX, "ox"), (FU, "fuel")): h.put("pump", x, y, S, pump=a) ; h.ents[-1].pop("pump")
     h.join("fuel0", P["fu"]["fuel"], [((FU[0], FU[1] - 1), S)]); h.join("ox0", P["ox"]["ox"], [((OX[0], OX[1] - 1), S)], box=(-25, -10, 24, y0 - 1))

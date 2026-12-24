@@ -22,17 +22,25 @@ local b=s.find_entities_filtered{type="beacon"}[1] local e=s.create_entity{name=
 STAT = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="ship" then p=q end end if not (p and p.hub) then rcon.print("LOST") return end local s=p.surface local n={} for k,v in pairs(defines.entity_status) do n[v]=k end
 local o={} for _,e in pairs(s.find_entities_filtered{type={"assembling-machine","furnace","fusion-generator","fusion-reactor","thruster","pump","asteroid-collector","beacon"}}) do local ok,r=pcall(function() return e.get_recipe() end) local k=e.name..(ok and r and (":"..r.name) or "").." "..(n[e.status] or e.status) o[k]=(o[k] or 0)+1 end
 local t={} for k,v in pairs(o) do t[#t+1]=k.." x"..v end table.sort(t) rcon.print(table.concat(t,"\n"))
-local q=s.find_entities_filtered{name="substation"}[1].electric_network_statistics for _,d in ipairs{"input","output"} do local l=0 local w={} for k,v in pairs(q[d.."_counts"]) do local f=q.get_flow_count{name=k,category=d,precision_index=defines.flow_precision_index.five_seconds} if f>1e4 then w[#w+1]=(type(k)=="table" and k.name or k).." "..math.floor(f*60/1e6+.5) end l=l+f end table.sort(w) rcon.print("MW "..d.." "..math.floor(l*60/1e6).." : "..table.concat(w,", ")) end
+local co={} for _,e in pairs(s.find_entities_filtered{name="asteroid-collector"}) do local a=0 for i=1,3 do local v=e.get_inventory(i) if v then a=a+v.get_item_count() end end co[#co+1]=math.floor(e.position.y)..":"..a end rcon.print("chunks held "..table.concat(co," "))
+for _,e in pairs(s.find_entities_filtered{name="crusher"}) do local i=e.get_inventory(defines.inventory.crafter_input) rcon.print(e.get_recipe().name.." speed "..e.crafting_speed.." prod "..e.productivity_bonus.." made "..e.products_finished.." in "..serpent.line(i.get_contents())) end
+local bl={} for _,e in pairs(s.find_entities_filtered{type="transport-belt",area={{-22,-10},{-13,11}}}) do for _,l in pairs(e.get_transport_line(1).get_contents()) do bl[l.name]=(bl[l.name] or 0)+l.count end for _,l in pairs(e.get_transport_line(2).get_contents()) do bl[l.name]=(bl[l.name] or 0)+l.count end end rcon.print("on west belts "..serpent.line(bl))
 for _,e in pairs(s.find_entities_filtered{name={"thruster"}}) do local c=e.get_fluid_contents() rcon.print("thruster "..serpent.line(c)) break end
 rcon.print("v "..math.floor(p.speed*60).." d "..p.distance.." damaged "..#p.damaged_tiles)'''
+MW = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="ship" then p=q end end if not (p and p.hub) then return end local n=0 local lo=1 local b
+for _,e in pairs(p.surface.find_entities_filtered{name="substation"}) do b=b or e end for k,v in pairs(b.electric_network_statistics.output_counts) do n=n+v end
+for _,e in pairs(p.surface.find_entities_filtered{type={"beacon","assembling-machine"}}) do if e.electric_buffer_size>0 then lo=math.min(lo,e.energy/e.electric_buffer_size) end end rcon.print(string.format("%.0f %.3f",n,lo))'''
 def fly(bench, string, at, limit, step, count, stat=0, know=KNOW):
-    out = [f"== {bench} from {at} limit {limit}: " + launch(bench, string, STOCK, know, at)]; out.append(lua(bench, START % (json.dumps(SPARE), limit, "24,34"), "st")); old = None
+    out = [f"== {bench} from {at} limit {limit}: " + launch(bench, string, STOCK, know, at)]; out.append(lua(bench, START % (json.dumps(SPARE), limit, "24,34"), "st")); old = None; pw = 0
     for i in range(count):
-        go(bench, f"{step}s"); r = look(bench)[0]
+        go(bench, f"{step}s"); L = look(bench)
+        if not L: out.append("no ship"); break
+        r = L[0]
         if r.get("lost"): out.append(f"{(i + 1) * step}s LOST"); break
         H = r["hold"]; f = lambda d, k: d.get(k, 0) if isinstance(d, dict) else 0
         U = lambda k: (f(r["used"], k) - (f(old["used"], k) if old else 0)) / step; M = lambda k: (f(r["made"], k) - (f(old["made"], k) if old else 0)) / step
-        out.append(f"{(i + 1) * step}s d {r['d']:.4f} v {r['v']:.0f} hub {r['hub']:.0f} tiles {r['tiles']} ghosts {sum(r['ghost'].values()) if r['ghost'] else 0} dry {r['dry'] or 0} free {r['free']} | " + " ".join(f"{a}:{f(H, k)}(+{M(k):.1f}-{U(k):.1f})" for a, k in (("rnd", "railgun-ammo"), ("rkt", "explosive-rocket"), ("mag", "firearm-magazine"), ("Fe", "iron-ore"), ("Cu", "copper-ore"), ("C", "carbon"), ("S", "sulfur"), ("ice", "ice"), ("ca", "calcite"), ("exp", "explosives"), ("coal", "coal"), ("plate", "iron-plate"), ("st", "steel-plate"), ("cab", "copper-cable"), ("rk0", "rocket"))))
+        out.append(f"{(i + 1) * step}s d {r['d']:.4f} v {r['v']:.0f} hub {r['hub']:.0f} tiles {r['tiles']} ghosts {sum(r['ghost'].values()) if r['ghost'] else 0} dry {r['dry'] or 0} free {r['free']} | " + " ".join(f"{a}:{f(H, k)}(+{M(k):.1f}-{U(k):.1f})" for a, k in (("rnd", "railgun-ammo"), ("rkt", "explosive-rocket"), ("mag", "firearm-magazine"), ("Fe", "iron-ore"), ("Cu", "copper-ore"), ("C", "carbon"), ("S", "sulfur"), ("ice", "ice"), ("ca", "calcite"), ("exp", "explosives"), ("coal", "coal"), ("plate", "iron-plate"), ("st", "steel-plate"), ("cab", "copper-cable"))))
+        q = lua(bench, MW, "mw").split(); q = [float(x) for x in q] if len(q) == 2 else [0, 0]; out[-1] += f" | {(q[0] - pw) / step / 1e6:.0f} MW, sat {q[1]:.2f}"; pw = q[0]
         old = r
         if stat and (i + 1) % stat == 0: out.append(lua(bench, STAT, "stat"))
     return "\n".join(out)
