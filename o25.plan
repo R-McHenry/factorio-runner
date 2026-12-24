@@ -1,9 +1,10 @@
 # O25: the real flight to Fulgora and the landing, as rehearsed in f6 and f7. Home goes on beside it.
-from o25start
+from o25go
 game --file lua/unask.lua name=ship
 game --file lua/nofloor.lua platform-2
 game --file platform.lua go name=ship to=fulgora
 [ at +9m
+  game --file lua/at.lua name=ship fulgora
   save o25orbit
   game --file spider.lua drop platform=ship x=-171 y=-36 spiders=1 construction-robot=20 solar-panel=30 medium-electric-pole=20 cargo-landing-pad=1 inserter=8 transport-belt=20 fast-inserter=5 assembling-machine-2=1 passive-provider-chest=3
   at +5s

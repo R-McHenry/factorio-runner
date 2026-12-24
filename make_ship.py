@@ -8,8 +8,9 @@ O.run([(X0, YT), (X1, YT), (X1, YL), (X0, YL)], reader=(X0, -3))
 CH = ["metallic-asteroid-chunk", "carbonic-asteroid-chunk", "oxide-asteroid-chunk"]; AM = "firearm-magazine"
 # the front
 for x in (-23, -16, -9):
-    L.put("asteroid-collector", x, YT - 3, tag="ship.catch")
-    for d, c in zip((-1, 0, 1), CH): O.hand(x + d, YT - 1, "N", items=[c], limit=(c, 16), tag="catch")
+    # the middle one takes metal only: all three filled up with ice and carbon in orbit, no ore, no oxidizer, and the ship fell back (hour 47)
+    L.put("asteroid-collector", x, YT - 3, tag="ship.catch", **({"chunk-filter": [{"index": 1, "name": CH[0]}]} if x == -16 else {}))
+    for d, c in zip((-1, 0, 1), CH): O.hand(x + d, YT - 1, "N", items=[c], limit=(c, 28), tag="catch")
 def gun(x, y, hx, hy, d): L.put("gun-turret", x, y, tag="ship.gun"); O.hand(hx, hy, d, items=[AM], tag="gun")
 for x in (-26, -19, -12, -5): gun(x, YT - 2, x - 1, YT - 1, "S")
 for x in (-25, -21, -18, -14, -11, -7): O.pole(x, YT - 1)
@@ -47,6 +48,6 @@ O.hand(-5, -2, "W", "inserter", items=[AM], over=(AM, 150), tag="hub")
 O.dense.update({AM: 15})
 if __name__ == "__main__":
     L.wire_up(); L.even(O); L.powered(); L.check()
-    n = L.write("ship"); L.write("ship1", lambda k, e: e["name"] != "asteroid-collector")
+    n = L.write("ship"); L.write("ship_catch", lambda k, e: "catch" in e["tag"] or "collector" in e["name"] or "electric-pole" in e["name"] or "combinator" in e["name"]); L.write("ship1", lambda k, e: e["name"] != "asteroid-collector")
     hull = {(x, y) for x in range(X0, X1 + 1) for y in range(YT, YL + 1)} | {(x, y) for x in range(X0, X1 + 1) for y in (YT - 1, YL + 1)} | set(L.at) | {(x, y) for x in range(-4, 7) for y in (-5, 4)}
     print(dict(n)); floor_lua(hull, "ship", "the ship")

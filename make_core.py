@@ -65,7 +65,7 @@ if '--opening' in sys.argv:
     R.ask(eo, 36, "stone", 50, 30); R.ask(li, -33, "transport-belt", 5, 6, tag="lend"); R.limits["transport-belt"] = 14
 # packs that come from orbit and from the white ring: robots bring them to the pole rows
 if "--opening" not in sys.argv:
-    for p, it in ((47, "space-science-pack"), (54, "production-science-pack"), (61, "utility-science-pack"), (26, "military-science-pack")): R.ask(eo, p, it, 20, 14, tag="far")
+    for p, it in ((47, "space-science-pack"), (54, "production-science-pack"), (61, "utility-science-pack"), (26, "military-science-pack"), (36, "electromagnetic-science-pack"), (68, "space-science-pack")): R.ask(eo, p, it, 60 if it[0] == "s" else 20, 34 if it[0] == "s" else 14, tag="far")
 # the guard, once circuit networks are known. Its parts are made on the ring; two hands tap them off for the robots
 if "--opening" not in sys.argv:
     R.asm(ui, -32, "decider-combinator", limit=6, second=True); R.asm(ui, -29, "constant-combinator", limit=6, second=True)
@@ -76,7 +76,7 @@ L.put("roboport", -23, 54, tag="port1"); L.put("roboport", 33, 47, tag="port2");
 L.line((-31, 47), (-24, 51)); 
 L.line((10, 18), (-31, 26), step=7.8); L.line((21, 17), (34, 44)); L.line((34, 44), (45, 47))
 if '--opening' not in sys.argv:
-    L.put("cargo-landing-pad", 18, 42, tag="pad", request_filters={"sections": [{"index": 1, "filters": [dict(f, count=200) for f in filt(["space-science-pack"])]}]})
+    L.put("cargo-landing-pad", 18, 42, tag="pad", request_filters={"sections": [{"index": 1, "filters": [dict(f, count=200) for f in filt(["space-science-pack", "electromagnetic-science-pack"])]}]})
     L.put("fast-inserter", 22, 42, "W", tag="pad"); L.put("passive-provider-chest", 23, 42, tag="pad"); L.line((22, 41), (34, 44), tag="pad")
 # burner drills while there are no others
 BURN = [(-25, 74), (-23, 74), (-21, 74), (-18, 74), (-16, 74)]

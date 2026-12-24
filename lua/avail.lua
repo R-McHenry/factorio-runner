@@ -1,0 +1,2 @@
+-- techs that can be studied now, with packs and count. ARGS x
+local f = game.forces.player for n, t in pairs(f.technologies) do if not t.researched and t.enabled then local ok = true for _, p in pairs(t.prerequisites) do if not p.researched then ok = false end end if ok then local o = {} for _, q in pairs(t.research_unit_ingredients) do o[#o + 1] = q.name:gsub("%-science%-pack", ""):sub(1, 6) end rcon.print(n .. " x" .. t.research_unit_count .. " " .. table.concat(o, "+")) end end end
