@@ -5,7 +5,8 @@ L = open(os.path.join(HERE, "map", "vulcanus.txt")).read().split("\n"); X0, Y0 =
 hard, rock, calc = set(), set(), set()
 for j, r in enumerate(L[1:]):
     for i, c in enumerate(r):
-        if c in "~^": hard.add((X0 + i, Y0 + j))
+        if c == "~": hard.add((X0 + i, Y0 + j))
+        elif c == "^": hard |= {(X0 + i + a, Y0 + j + b) for a in (-1, 0, 1) for b in (-1, 0, 1)}      # a cliff refuses the cell beside it too
         elif c in "ra": rock.add((X0 + i, Y0 + j))
         elif c == "s": calc.add((X0 + i, Y0 + j))
 def on_vulcanus(): isle.HARD, isle.ROCKS, isle.RESERVED = frozenset(hard), frozenset(rock), frozenset()
@@ -26,6 +27,21 @@ if __name__ == "__main__":
     H(172, 59, "S"); d.put("c", C, 172, 58); H(160, 62, "E"); d.put("c", C, 159, 62)      # stone; plates
     d.put("c", C, 153, 45); H(152, 45, "E"); H(148, 45, "E"); d.put("c", C, 147, 45); H(146, 45, "E"); H(142, 45, "E"); d.put("c", C, 141, 45)      # ore and carbon > carbide > foundries
     H(136, 45, "W"); d.put("c", C, 135, 45)                             # barrels
-    for x in (150, 147, 144, 141, 138, 135): d.put("c", "solar-panel", x, 41)
-    lay = camp("camp.fk", "vp_", d, (98, -40, 177, 72)); hit = cells(lay) & rock; print("on rocks:", sorted(hit)[:12])
+    for x, y in ((144, 41), (141, 41), (138, 41), (135, 41), (144, 38), (141, 38)): d.put("c", "solar-panel", x, y)
+    # the acid's trunk: undergrounds end to end from the geyser, south and then east; the router joins its end to the camp
+    d.put("c", "pumpjack", 104, -35, "S"); bad = hard | rock
+    def run(a, b, along):      # along: +1 step on y ("S") or x ("E"), pairs as long as they reach, ends on free ground
+        cell = (lambda k: (a[0], k)) if along == "S" else (lambda k: (k, a[1])); k, end = (a[1], b[1]) if along == "S" else (a[0], b[0]); back, on = ("N", "S") if along == "S" else ("W", "E")
+        while k <= end:
+            j = next((j for j in range(min(k + 10, end), k, -1) if cell(j) not in bad and (j == end or cell(j + 1) not in bad)), None)
+            if j is None: assert k == end; d.put("c", "pipe", *cell(k)); return
+            d.put("c", "pipe-to-ground", *cell(k), back); d.put("c", "pipe-to-ground", *cell(j), on); k = j + 1
+    keep_ = len(d.parts["c"])
+    for row in range(33, 20, -1):      # the first row the eastward run can take
+        try:
+            assert not any((x, row) in bad for x in (103, 104, 147, 148)) and (103, row - 1) not in bad; run((103, -33), (103, row - 1), "S"); d.put("c", "pipe", 103, row); run((104, row), (147, row), "E")
+            for y in range(row, 34): d.put("c", "pipe", 148, y)
+            print("acid along y =", row); break
+        except AssertionError: del d.parts["c"][keep_:]
+    lay = camp("camp.fk", "vp_", d, (132, 34, 177, 72)); hit = cells(lay) & rock; print("on rocks:", sorted(hit)[:12])
     lay = poles(lay, "vc", keep=rect(103, -35, 105, -33)); save(lay, "camp"); write_layout(lay, os.path.join(OUT, "world_camp.fkp"))
