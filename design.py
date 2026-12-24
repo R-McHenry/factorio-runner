@@ -122,9 +122,10 @@ bot(57, "iron-stick", 0, 1); out("iron-stick", 58, False, "storage-chest", n=100
 w.begin("st0"); w.run([(60, 2), (71, 2)])                       # the first steel: six furnaces at the end of the mall's iron
 for x in range(60, 72, 2): w.add("stone-furnace", x, -1); w.hand(x, 1, S, filt=F_); w.hand(x, -2, S)
 w.run([(71, -3), (61, -3)]); w.hand(60, -3, E); w.add("storage-chest", 59, -3)
+w.begin("coaltap"); w.hand(-8, 62, N, cond=("coal", 200)); w.add("storage-chest", -8, 63)
 w.begin("gearbox"); w.hand(29, -3, S, cond=("iron-gear-wheel", 80)); w.add("storage-chest", 29, -4)
 w.begin("quarry")
-for y in (-10, -7): w.mid("electric-mining-drill", 62, y, E); w.add("passive-provider-chest", 64, y); w.mid("electric-mining-drill", 66, y, W)
+for y in (-10,): w.mid("electric-mining-drill", 62, y, E); w.add("passive-provider-chest", 64, y); w.mid("electric-mining-drill", 66, y, W)
 w.begin("port3"); w.add("roboport", 40, 12)
 w.begin("port1"); w.add("roboport", -31, 52)
 
@@ -174,7 +175,7 @@ iron(-19, -15, 67, 3, "iron3"); w.begin("plate3"); w.run([(-14, 58), (-14, 28), 
 
 exec(open(os.path.join(HERE, "north.py")).read().split("import design as D\n")[1])
 # the order the stages are built in: each one's poles stand on those of the stages before it
-ORDER = "kit boil power1 port1 mall1 trunk1 iron2 plate2 mall0 mall2a mall2l mall2d coal1 iron2d iron2e port3 trunk2 copper2 platecu2 copper2d iron2b coal2 sticks quarry mall2b mall2c mall3 copper2b power2 mall4 iron1 iron1d plate1 sci0 red green labs0 labs1 labs2 labs3 st0 gearbox copper1 platecu1 iron4 iron4d plate4 iron3 iron3d plate3".split() + NORTH
+ORDER = "kit boil power1 port1 mall1 trunk1 iron2 plate2 mall0 mall2a mall2l mall2d coal1 iron2d iron2e port3 trunk2 copper2 platecu2 copper2d iron2b coaltap coal2 sticks quarry mall2b mall2c mall3 copper2b power2 mall4 iron1 iron1d plate1 sci0 red green labs0 labs1 labs2 labs3 st0 gearbox copper1 platecu1 iron4 iron4d plate4 iron3 iron3d plate3".split() + NORTH
 w.stages = ORDER + [s for s in w.stages if s not in ORDER]
 SMALL = "quarry mall2b mall2c mall3 mall4 st0 gearbox power2 sci0 labs0 red green labs1 labs2 labs3 iron4d".split() + [s for s in NORTH if s not in ("wells", "port4", "steel")]      # wired with small poles: the kit has 93 medium ones
 def finish():

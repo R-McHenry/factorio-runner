@@ -86,6 +86,8 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   pcu: paste out/platecu2.fkp @0,0 ghosts
   t2: paste out/trunk2.fkp @0,0 ghosts
   st: paste out/sticks.fkp @0,0 ghosts
+  decon 3,9,4,9                         # the kit's empty chests: every chest that robots reach is needed elsewhere
+  decon 4,8,4,8
   when built cu
   i2b: paste out/iron2b.fkp @0,0 ghosts
   recipe @32,-1 assembling-machine-1 assembling-machine-1
@@ -104,6 +106,10 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   cu2: paste out/copper2b.fkp @0,0 ghosts
   p2: paste out/power2.fkp @0,0 ghosts
   when built c2 and built cu2
+  decon 20,0,21,1                       # the smelters feed the mall now
+  decon 21,3,21,4
+  decon 22,10,28,12
+  paste out/coaltap.fkp @0,0 ghosts
   i1: paste out/iron1.fkp @0,0 ghosts
   i1d: paste out/iron1d.fkp @0,0 ghosts
   p1: paste out/plate1.fkp @0,0 ghosts
@@ -112,6 +118,7 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   when built s0
   red: paste out/red.fkp @0,0 ghosts
   l1: paste out/labs1.fkp @0,0 ghosts
+  decon 22,-12,31,-6
   when built red
   research logistic-science-pack steel-processing electric-energy-distribution-1 automation-2 fluid-handling oil-gathering logistics
   gr: paste out/green.fkp @0,0 ghosts
@@ -119,12 +126,12 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   gb: paste out/gearbox.fkp @0,0 ghosts
   m4: paste out/mall4.fkp @0,0 ghosts
   when built s0t
-  carry coal 12 in @61,0
-  carry coal 12 in @63,0
-  carry coal 12 in @65,0
-  carry coal 12 in @67,0
-  carry coal 12 in @69,0
-  carry coal 12 in @71,0
+  carry coal 20 in @61,0
+  carry coal 20 in @63,0
+  carry coal 20 in @65,0
+  carry coal 20 in @67,0
+  carry coal 20 in @69,0
+  carry coal 20 in @71,0
   when built gr
   l2: paste out/labs2.fkp @0,0 ghosts
 ]
