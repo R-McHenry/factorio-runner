@@ -6,29 +6,29 @@ w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
 w 0 copper s/m5 s/m6
 w 0 copper s/m3 s/m5
-w 0 copper s/m4492 s/m0
-w 0 copper s/m4490 s/m4491
-w 0 copper s/m4487 s/m4488
-w 0 copper s/m4488 s/m4489
-w 0 copper s/m4489 s/m4490
+w 0 copper s/m4496 s/m0
+w 0 copper s/m4494 s/m4495
 w 0 copper s/m4491 s/m4492
-w 0 copper s/m4494 s/m4490
+w 0 copper s/m4492 s/m4493
 w 0 copper s/m4493 s/m4494
-w 0 copper s/m4500 s/m2
-w 0 copper s/m4496 s/m4497
 w 0 copper s/m4495 s/m4496
+w 0 copper s/m4498 s/m4494
 w 0 copper s/m4497 s/m4498
-w 0 copper s/m4498 s/m4499
+w 0 copper s/m4504 s/m2
+w 0 copper s/m4500 s/m4501
 w 0 copper s/m4499 s/m4500
-w 0 copper s/m4504 s/m5
-w 0 copper s/m4501 s/m4503
 w 0 copper s/m4501 s/m4502
-w 0 copper s/m4501 s/m4504
-w 0 copper s/m196 s/m215
-w 0 copper s/m4506 s/m4497
-w 0 copper s/m215 s/m234
-w 0 copper s/m234 s/m4505
+w 0 copper s/m4502 s/m4503
+w 0 copper s/m4503 s/m4504
+w 0 copper s/m4508 s/m5
+w 0 copper s/m4505 s/m4507
 w 0 copper s/m4505 s/m4506
+w 0 copper s/m4505 s/m4508
+w 0 copper s/m196 s/m215
+w 0 copper s/m4510 s/m4501
+w 0 copper s/m215 s/m234
+w 0 copper s/m234 s/m4509
+w 0 copper s/m4509 s/m4510
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -118,23 +118,23 @@ e s/m388 transport-belt 19,5
 e s/m389 transport-belt 19,4
 e s/m390 transport-belt 19,3 E
 e s/m391 transport-belt 20,3
-e s/m4487 medium-electric-pole -8,-34
-e s/m4488 medium-electric-pole -4,-26
-e s/m4489 medium-electric-pole 0,-18
-e s/m4490 medium-electric-pole 0,-9
-e s/m4491 medium-electric-pole 5,-2
-e s/m4492 medium-electric-pole 5,7
-e s/m4493 medium-electric-pole -12,-7
-e s/m4494 medium-electric-pole -3,-7
-e s/m4495 medium-electric-pole -25,51
-e s/m4496 medium-electric-pole -20,44
-e s/m4497 medium-electric-pole -16,37
-e s/m4498 medium-electric-pole -11,30
-e s/m4499 medium-electric-pole -3,26
-e s/m4500 medium-electric-pole 5,22
-e s/m4501 medium-electric-pole 24,4
-e s/m4502 medium-electric-pole 29,7
-e s/m4503 medium-electric-pole 24,1
-e s/m4504 medium-electric-pole 21,12
-e s/m4505 medium-electric-pole -5,44
-e s/m4506 medium-electric-pole -10,37
+e s/m4491 medium-electric-pole -8,-34
+e s/m4492 medium-electric-pole -4,-26
+e s/m4493 medium-electric-pole 0,-18
+e s/m4494 medium-electric-pole 0,-9
+e s/m4495 medium-electric-pole 5,-2
+e s/m4496 medium-electric-pole 5,7
+e s/m4497 medium-electric-pole -12,-7
+e s/m4498 medium-electric-pole -3,-7
+e s/m4499 medium-electric-pole -25,51
+e s/m4500 medium-electric-pole -20,44
+e s/m4501 medium-electric-pole -16,37
+e s/m4502 medium-electric-pole -11,30
+e s/m4503 medium-electric-pole -3,26
+e s/m4504 medium-electric-pole 5,22
+e s/m4505 medium-electric-pole 24,4
+e s/m4506 medium-electric-pole 29,7
+e s/m4507 medium-electric-pole 24,1
+e s/m4508 medium-electric-pole 21,12
+e s/m4509 medium-electric-pole -5,44
+e s/m4510 medium-electric-pole -10,37

@@ -81,7 +81,7 @@ for x in (48, 60, 72, 84):
     w.add(AM1, x + 4, -62, 0, recipe=G_); w.hand(x + 5, -63, N, filt=F_); w.hand(x + 3, -61, E); w.hand(x + 7, -61, W)
     for r in (x, x + 8): w.add(AM1, r, -62, 0, recipe="automation-science-pack"); w.hand(r + 1, -63, N, LONG, filt=U_); w.hand(r + 1, -59, N, LONG)
 # ---------------------------------------------------------------- processing units
-w.begin("ec2"); [cab(x, -69, 1) for x in (8, 16, 24, 32)]; [brd(x, -69, 1) for x in (12, 20, 28)]; w.run([(12, -71), (44, -71)])
+w.begin("ec2"); [cab(x, -69, 1, AM2) for x in (8, 16, 24, 32)]; [brd(x, -69, 1, AM2) for x in (12, 20, 28)]; w.run([(12, -71), (44, -71)])
 w.begin("pu")
 for x in (35, 41): w.mid(AM2, x, -74, N, recipe="processing-unit"); w.hand(x, -72, S, FAST)
 w.req(38, -74, advanced_circuit=12); w.hand(37, -74, E); w.hand(39, -74, W)

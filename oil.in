@@ -47,12 +47,11 @@ from rg
   upgrade @26,-1 assembling-machine-1 assembling-machine-2
   upgrade @29,-1 assembling-machine-1 assembling-machine-2
 {RED2}
+{GREEN2}
 ]
 [ # blue packs and engines on the second assembler as they come
   when built rc
 {NORTH2}
-  when have assembling-machine-2 >= 8
-{GREEN2}
 ]
 [ # oil and what stands on it
   when made pipe-to-ground >= 40 and research oil-gathering

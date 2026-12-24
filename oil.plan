@@ -1,6 +1,6 @@
 # written by oil.py from oil.in
 from rg
-warn "opening e61589fd95bd"
+warn "opening b40fcfd5eafb"
 [ # iron for steel, the trunks north, coal
   paste out/red1b.fkp @0,0 ghosts
   i4: paste out/iron4.fkp @0,0 ghosts
@@ -56,6 +56,36 @@ warn "opening e61589fd95bd"
   upgrade @7,34 assembling-machine-1 assembling-machine-2
   upgrade @21,27 assembling-machine-1 assembling-machine-2
   upgrade @29,27 assembling-machine-1 assembling-machine-2
+  when have assembling-machine-2 >= 3
+  upgrade @25,34 assembling-machine-1 assembling-machine-2
+  upgrade @31,41 assembling-machine-1 assembling-machine-2
+  upgrade @23,41 assembling-machine-1 assembling-machine-2
+  at +20s
+  when have assembling-machine-2 >= 3
+  upgrade @27,41 assembling-machine-1 assembling-machine-2
+  upgrade @20,41 assembling-machine-1 assembling-machine-2
+  upgrade @17,41 assembling-machine-1 assembling-machine-2
+  at +20s
+  when have assembling-machine-2 >= 3
+  upgrade @16,49 assembling-machine-1 assembling-machine-2
+  upgrade @16,56 assembling-machine-1 assembling-machine-2
+  upgrade @19,49 assembling-machine-1 assembling-machine-2
+  at +20s
+  when have assembling-machine-2 >= 3
+  upgrade @19,56 assembling-machine-1 assembling-machine-2
+  upgrade @22,49 assembling-machine-1 assembling-machine-2
+  upgrade @22,56 assembling-machine-1 assembling-machine-2
+  at +20s
+  when have assembling-machine-2 >= 3
+  upgrade @25,49 assembling-machine-1 assembling-machine-2
+  upgrade @25,56 assembling-machine-1 assembling-machine-2
+  upgrade @28,49 assembling-machine-1 assembling-machine-2
+  at +20s
+  when have assembling-machine-2 >= 3
+  upgrade @28,56 assembling-machine-1 assembling-machine-2
+  upgrade @31,49 assembling-machine-1 assembling-machine-2
+  upgrade @31,56 assembling-machine-1 assembling-machine-2
+  at +20s
 ]
 [ # blue packs and engines on the second assembler as they come
   when built rc
@@ -147,23 +177,6 @@ warn "opening e61589fd95bd"
   when have assembling-machine-2 >= 1
   upgrade @29,-68 assembling-machine-1 assembling-machine-2
   at +20s
-  when have assembling-machine-2 >= 8
-  upgrade @25,34 assembling-machine-1 assembling-machine-2
-  upgrade @27,41 assembling-machine-1 assembling-machine-2
-  upgrade @20,41 assembling-machine-1 assembling-machine-2
-  upgrade @17,41 assembling-machine-1 assembling-machine-2
-  upgrade @16,49 assembling-machine-1 assembling-machine-2
-  upgrade @16,56 assembling-machine-1 assembling-machine-2
-  upgrade @19,49 assembling-machine-1 assembling-machine-2
-  upgrade @19,56 assembling-machine-1 assembling-machine-2
-  upgrade @22,49 assembling-machine-1 assembling-machine-2
-  upgrade @22,56 assembling-machine-1 assembling-machine-2
-  upgrade @25,49 assembling-machine-1 assembling-machine-2
-  upgrade @25,56 assembling-machine-1 assembling-machine-2
-  upgrade @28,49 assembling-machine-1 assembling-machine-2
-  upgrade @28,56 assembling-machine-1 assembling-machine-2
-  upgrade @31,49 assembling-machine-1 assembling-machine-2
-  upgrade @31,56 assembling-machine-1 assembling-machine-2
 ]
 [ # oil and what stands on it
   when made pipe-to-ground >= 40 and research oil-gathering
@@ -306,6 +319,13 @@ warn "opening e61589fd95bd"
   carry speed-module 2 in @11,-10
   when made speed-module >= 24
   carry speed-module 2 in @16,-10
+  when built pu and have speed-module >= 4
+  carry speed-module 2 in @35,-74
+  carry speed-module 2 in @41,-74
+  when built sb and have speed-module >= 2
+  carry speed-module 2 in @53,-28
+  when built si and have speed-module >= 4
+  carry speed-module 4 in @62,-28
 ]
 [ # the rocket's goods
   when research low-density-structure
