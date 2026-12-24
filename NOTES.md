@@ -14,7 +14,11 @@ Started 2026-12-24 19:57 UTC. **BENCH** = private test game with free items. **R
 - **REAL attempt 5** (`.game/real5`, `log/real5.txt`): as attempt 4 with 1050 carbon aboard. The rocket works ate the carbon on the inner legs (370 in 30 s), engines starved, drifted back to Aquilo. Stopped.
 - **REAL attempt 6** (`.game/real6`, `log/real6*.txt`): rocket making switched off on the inner legs, 250 km/s there. Left at tick ~205,000, last leg reached at tick ~270,000 (75 min) with full tanks.
   **Lost at 13.8 % at 337 km/s**, my mistake: the carbon and sulfur limits stood at 2500, the hub filled up, finished rounds and magazines could not come in, the guns ran dry with 3800 floor unused.
-- **REAL attempt 7** (`.game/real7`, `log/real7.txt`): flown design (`ship/flown`), 250 km/s all the way, limits put back at the edge. Running.
+- **REAL attempts 7 and 8** (`log/real7.txt`, `log/real8.txt`): the hub was packed to the last slot, no iron ore got aboard, so no oxidizer on the inner legs; both drifted back. Stopped.
+- **REAL attempt 9** (`.game/real9`, `log/real9.txt`, `log/real9b.txt`): lighter load, 432 iron and 1050 carbon aboard, rockets held at 1000 on the pad. The first departure order was swallowed
+  (state "no schedule") and ~290,000 ticks passed on the pad for nothing until it was told to go to the station by name (tick 476,245). Inner legs flown at 250 without a stop, last leg from tick ~512,000.
+  Speed by distance: 300 to 15 %, 250 to 50 %, 225 to 70 %, then 200. **Flying**; see the last line of `log/real9b.txt`.
+- **REAL attempt 10**: the same again beside it; out of iron on the inner legs, drifted. Stopped at tick ~326,000.
 - BENCH: the same ship put at 95 % of the last leg at full throttle (337 km/s) arrived at the shattered planet; so did one from 97 %.
 - Real means: the kit (`start/kit.lua`) gave research and a counted stock once. After that robots built the pad, silos lifted everything, the platform's hub
   built the ship from ghosts. The script only did what a player does by hand: paste, order goods, wire the pumps, put coolant barrels in, set the route, save.
