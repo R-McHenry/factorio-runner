@@ -6715,3 +6715,86 @@
 22:40:19  bench 0: stone-wall -> steam-engine, up to 18
 22:42:59  quad 0: 4 machines -> pipe, up to 47
 22:59:39  quad 0: 4 machines -> electric-mining-drill, up to 24
+22:40:19  quad 0: 4 machines -> rocket, up to 700
+22:40:19  quad 1: 4 machines -> rocket, up to 700
+22:40:19  bench 0: stone-wall -> electric-mining-drill, up to 24
+22:46:19  rockets 356
+22:46:19  saved s13s
+22:46:22  spider: asked 1
+22:52:22  GAVE UP waiting: spider loaded
+22:52:22  spider lacks {'rocket': 356}
+22:52:22  strike at (-8, -129) 15 spawners and worms, rockets 356 health 1796
+22:52:49  the nest STANDS (-8, -129) rockets 316 health 980 in 27 s
+22:52:49  the spider is hurt and goes home 980.49694824219 {'x': -10.43359375, 'y': -96.28125}
+22:53:16  town 1 lacks 3 {'transport-belt': 3}
+22:53:16  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+22:53:16    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+22:53:16  mine posts lacks 18 {'gun-turret': 18}
+22:53:16  lay mine posts import 0 entities 18 ghosts 18 revived 0 bad 0
+22:53:16  turrets ask for rounds: 0
+22:53:16  to bring {'gun-turret': 18, 'piercing-rounds-magazine': 220, 'electric-mining-drill': 21, 'transport-belt': 49, 'medium-electric-pole': 6, 'big-electric-pole': 1}
+22:53:16  ok: parts to mend
+22:53:19  spider: asked 1
+22:54:49  ok: spider loaded
+22:54:49  spider keeps away from (510, -147) 5 foes
+22:57:45  after mending {}
+22:57:45  lay posts round home import 0 entities 90 ghosts 90 revived 0 bad 0
+22:57:45  quad 0: 4 machines -> pipe, up to 77
+22:57:45  quad 1: 4 machines -> steam-engine, up to 18
+22:57:45  bench 0: electric-mining-drill -> pipe, up to 77
+22:58:25  ok: engines
+22:58:25  lay eight boilers more import 0 entities 45 ghosts 40 revived 0 bad 0
+22:58:25    REFUSED by the ground: 1 [('steam-engine', 25.5, 41.5, 0)]
+22:59:05  quad 1: 4 machines -> steam-engine, up to 31
+23:05:05  quad 0: 4 machines -> iron-gear-wheel, up to 83
+23:05:05  quad 1: 4 machines -> iron-gear-wheel, up to 83
+23:05:05  bench 0: pipe -> iron-gear-wheel, up to 83
+23:05:45  ok: whole again
+23:05:45  -120,360:2+2 -160,-200:2+4 -160,120:7+2 -160,160:1+1 -160,360:1+2 -200,-40:2+5 -200,120:1+0 -240,-160:2+0 -240,280:1+2 -280,-280:1+4 -280,-440:6+8 -280,280:7+4 -280,80:5+3 -320,-280:5+4 -320,360:1+0 -320,40:1+1 -320,80:1+3 -40,-160:7+6 -40,-400:3+1 -80,-360:1+2 -80,-400:5+1 -80,200:1+1 -80,240:3+5 120,200:1+6 200,-280:2+1 200,280:2+2 240,280:5+1 320,-160:3+6 320,-200:2+1 320,200:1+2 400,280:1+0 440,-280:4+1 440,280:1+1 480,-200:1+5 480,-240:1+0 480,-280:2+0 520,240:12+5 560,0:3+1 600,0:3+1 600,320:1+1 600,360:2+1 640,-320:1+0 640,320:1+0 640,360:3+4 680,-320:2+5 680,40:1+0 720,-160:14+7 720,-200:1+0 720,40:2+1 720,80:3+0 80,-160:1+2 80,-280:3+1 80,-320:4+2 80,280:4+7 80,400:1+1 {'mw': 11.7, 'low': False, 'heat': 504, 'cells': 0} ['inserter 90,-12']
+23:05:45  saved s13w
+23:05:45  the districts want {'locomotive': 5, 'cargo-wagon': 6, 'fluid-wagon': 4, 'gun-turret': 40, 'piercing-rounds-magazine': 800, 'rocket': 600, 'repair-pack': 40, 'military-science-pack': 220, 'rail-chain-signal': 33, 'rail': 1163, 'rail-signal': 46, 'fast-inserter': 63, 'inserter': 36, 'steel-chest': 36, 'medium-electric-pole': 63, 'transport-belt': 433, 'train-stop': 10, 'arithmetic-combinator': 21, 'decider-combinator': 6, 'radar': 7, 'electric-mining-drill': 16, 'underground-belt': 4, 'big-electric-pole': 36, 'constant-combinator': 4, 'pump': 4, 'pipe': 197, 'storage-tank': 13, 'pipe-to-ground': 124, 'offshore-pump': 1, 'chemical-plant': 7, 'long-handed-inserter': 3, 'oil-refinery': 3, 'pumpjack': 7, 'passive-provider-chest': 24, 'roboport': 2}
+23:05:45  quad 0: 4 machines -> grenade, up to 113
+23:05:45  quad 1: 4 machines -> engine-unit, up to 87
+23:05:45  bench 0: iron-gear-wheel -> rail, up to 1165
+23:13:45  quad 0: 4 machines -> military-science-pack, up to 223
+23:13:45  quad 1: 4 machines -> grenade, up to 112
+23:13:45  bench 0: rail -> engine-unit, up to 86
+23:17:45  quad 0: 4 machines -> grenade, up to 113
+23:17:45  quad 1: 4 machines -> engine-unit, up to 86
+23:17:45  bench 0: engine-unit -> pipe, up to 1037
+23:21:45  quad 0: 4 machines -> military-science-pack, up to 223
+23:21:45  quad 1: 4 machines -> grenade, up to 112
+23:21:45  bench 0: pipe -> transport-belt, up to 436
+23:21:45  town 1 lacks 3 {'transport-belt': 3}
+23:21:45  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+23:21:45    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+23:21:45  turrets ask for rounds: 0
+23:21:45  to bring {'piercing-rounds-magazine': 37}
+23:05:45  asks
+23:05:45  lay thirteen drills on the coal import 0 entities 34 ghosts 33 revived 0 bad 0
+23:07:45  ok: more coal
+23:10:45  {'mw': 12.2, 'low': False, 'heat': 919, 'cells': 4}
+23:10:45  saved s13x
+23:10:45  the districts want {'locomotive': 5, 'cargo-wagon': 6, 'fluid-wagon': 4, 'gun-turret': 40, 'piercing-rounds-magazine': 800, 'rocket': 600, 'repair-pack': 40, 'military-science-pack': 220, 'rail-chain-signal': 33, 'rail': 1163, 'rail-signal': 46, 'fast-inserter': 63, 'inserter': 36, 'steel-chest': 36, 'medium-electric-pole': 63, 'transport-belt': 433, 'train-stop': 10, 'arithmetic-combinator': 21, 'decider-combinator': 6, 'radar': 7, 'electric-mining-drill': 16, 'underground-belt': 4, 'big-electric-pole': 36, 'constant-combinator': 4, 'pump': 4, 'pipe': 197, 'storage-tank': 13, 'pipe-to-ground': 124, 'offshore-pump': 1, 'chemical-plant': 7, 'long-handed-inserter': 3, 'oil-refinery': 3, 'pumpjack': 7, 'passive-provider-chest': 24, 'roboport': 2}
+23:10:45  quad 0: 4 machines -> grenade, up to 113
+23:10:45  quad 1: 4 machines -> engine-unit, up to 87
+23:10:45  bench 0: iron-gear-wheel -> rail, up to 1165
+23:18:45  quad 0: 4 machines -> military-science-pack, up to 223
+23:18:45  quad 1: 4 machines -> grenade, up to 112
+23:18:45  bench 0: rail -> engine-unit, up to 86
+23:22:45  quad 0: 4 machines -> grenade, up to 113
+23:22:45  quad 1: 4 machines -> engine-unit, up to 86
+23:22:45  bench 0: engine-unit -> pipe, up to 1023
+23:26:45  bench 0: pipe -> advanced-circuit, up to 114
+23:30:05  town 1 lacks 3 {'transport-belt': 3}
+23:30:05  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+23:30:05    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+23:30:05  turrets ask for rounds: 0
+23:30:05  to bring {'piercing-rounds-magazine': 33}
+23:30:05  ok: parts to mend
+23:30:08  spider: asked 1
+23:45:08  GAVE UP waiting: spider loaded
+23:45:08  spider lacks {'piercing-rounds-magazine': 33}
+23:45:56  after mending {'gun-turret': 6}
+23:46:36  quad 1 is not there
+23:46:36  bench 0: advanced-circuit -> iron-gear-wheel, up to 1194

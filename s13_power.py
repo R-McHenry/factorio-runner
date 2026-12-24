@@ -28,11 +28,19 @@ def grey(r, w, g, n=135):
     r.say("rocketry", r.known("rocketry")); w.only = False; r.save("s13r")
 def war(r, w, g):
     """Rockets; the spider then clears what lives within a hundred tiles of anything of ours, and guns go round home."""
+    for q in (100, 101): w.B.set(q, "rocket", 700, secs=90)
+    w.B.set(0, "electric-mining-drill", 24, secs=90); t0 = r.tick
+    while g.shots() < 300 and r.tick - t0 < 60 * MIN: r.go(60 * SEC); g.small()
+    r.say("rockets", g.shots()); r.save("s13s"); w.only = False; w.want = {"rocket": 700}
+    g.last = -10 ** 9; g.look(True); r.lay(defence.posts(r), "posts round home"); g.posts = None
     r.decon(5, 36, 31, 41, ["stone-furnace", "inserter", "fast-inserter", "transport-belt", "medium-electric-pole", "long-handed-inserter", "splitter", "burner-inserter"])
-    w.want = {"rocket": 500, "steam-engine": 15, "boiler": 8, "repair-pack": 40}; w.until(lambda: g.shots() >= 300, "rockets", limit=90 * MIN, hook=g.small); r.lay(power.north_row(), "eight boilers more"); r.save("s13s")
-    r.lay(defence.posts(r), "posts round home"); g.posts = None
-    for _ in range(3): g.last = -10 ** 9; g.look(True); w.until(lambda: g.shots() >= 300, "rockets", limit=30 * MIN, hook=g.small)
+    w.want = {"rocket": 700, "steam-engine": 15, "boiler": 8, "repair-pack": 40}; w.until(lambda: r.stock("steam-engine") >= 12 and r.stock("boiler") >= 8, "engines", limit=60 * MIN, hook=g.look); r.lay(power.north_row(), "eight boilers more")
+    w.until(lambda: g.shots() >= 500 and r.ghosts()["_"] < 5, "whole again", limit=60 * MIN, hook=g.look)
     r.say(r.lua(open("lab/nests.lua").read()), power.state(r), wires_ok(r)); r.save("s13w")
+def light(r, w, g):
+    """More coal, and the reactor behind it: cells are asked for again, they last fifteen hours at half load."""
+    r.say(ask_for(r, -16, -14, {"uranium-fuel-cell": 3})); S = power.more_coal(); r.lay(S, "thirteen drills on the coal"); w.want = {}
+    w.until(lambda: r.ghosts().get("electric-mining-drill", 0) == 0, "more coal", limit=30 * MIN, hook=g.small); r.go(3 * MIN); r.say(power.state(r)); r.save("s13x")
 def second_quad(r, w):
     """The kit's last requester chest brings the second quad back."""
     if r.stock("requester-chest") > 0: S = Sheet2(); k = quad(S, *NEWQUAD[1], machine="assembling-machine-2"); S.wire(k[0], S.tile(MP, 97, 9)); r.lay(S, "the second quad"); w.benches = [0, 100, 101]
@@ -48,4 +56,5 @@ if __name__ == "__main__":
     if a == "s13q": armsblock.on_belts(); w.benches = [0, 100, 101]; grey(r, w, g); a = "s13r"
     armsblock.on_belts(); w.benches = [0, 100, 101]; g_coal()
     if a == "s13r": war(r, w, g); a = "s13w"
-    if a == "s13w": parts(r, sp, w, g)
+    if a == "s13w": light(r, w, g); a = "s13x"
+    if a == "s13x": parts(r, sp, w, g)

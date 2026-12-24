@@ -43,6 +43,15 @@ def seam():
 def seam_by_day(r):
     """The same with the house's own robots, while there is light."""
     r.decon(46, 51, 56, 51, ["transport-belt"]); r.wait(lambda: r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name='transport-belt',area={{46,51},{57,52}}})") == "0", "", every=3 * SEC, limit=8 * MIN); r.lay(seam(), "the seam's belt goes west")
+def more_coal():
+    """Thirteen more drills on the home coal: a grid that outgrows its coal slows the very drills that dig it, and goes dark for good."""
+    S = Sheet2(); D = "electric-mining-drill"
+    for x in (36, 39, 42): S.tile(D, x, 48, 8)
+    for x in (34, 43): S.tile(D, x, 52, 0)
+    S.chain(MP, [(45, 50), (40, 47), (35, 50)])
+    S.belt((57, 58), (43, 58), (43, 57)); S._one("transport-belt", 43, 57, 12)
+    for x in (44, 48, 51, 55): S.tile(D, x, 55, 8); S.tile(D, x, 59, 0)
+    S.chain(MP, [(45, 50), (47, 56), (54, 56)]); return S
 BOILERS = [(x + 1, 49) for x in (8, 11, 14, 17, 20, 24)] + [(x + 1, 44) for x in (5, 8, 11, 14, 17, 20, 24, 27)]
 def black_start(r, sp, each=40):
     """A dead grid moves no robot of the house: the spider's crew takes the coal chest apart and carries its coal to the boilers."""
