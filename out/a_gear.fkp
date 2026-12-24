@@ -1,0 +1,6 @@
+fkp 3 a_gear
+inst m literal origin -12,11 rot 0 box 0,0,5,2
+e m/e1 inserter -7,12 E
+e m/e2 assembling-machine-1 -9,12 recipe=iron-gear-wheel
+e m/e3 inserter -11,12 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-gear-wheel"},"comparator":"<","constant":60}'
+e m/e4 passive-provider-chest -12,12

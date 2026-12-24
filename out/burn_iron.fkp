@@ -1,0 +1,11 @@
+fkp 3 burn_iron
+inst m literal origin 404,-3 rot 0 box 0,0,4,10
+e m/e1 burner-mining-drill 405,-1 E
+e m/e2 storage-chest 406,-2
+e m/e3 burner-mining-drill 408,-2 W
+e m/e4 burner-mining-drill 405,3 E
+e m/e5 storage-chest 406,2
+e m/e6 burner-mining-drill 408,2 W
+e m/e7 burner-mining-drill 405,7 E
+e m/e8 storage-chest 406,6
+e m/e9 burner-mining-drill 408,6 W

@@ -1,0 +1,111 @@
+"""What every make script of one-patch shares: a drawing (`Lay`) kept as cells, written as the toolkit's .fkp, with the toolkit's pole cover.
+Positions are given by a piece's top-left cell; the file wants the toolkit's origin cell, which `put` works out."""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+sys.path[:0] = [p for p in (HERE, ROOT) if p not in sys.path]
+from fk.api import *
+import json
+OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
+CAT = Catalog.load()
+D = {"N": (0, -1), "E": (1, 0), "S": (0, 1), "W": (-1, 0)}
+BACK = {"N": "S", "S": "N", "E": "W", "W": "E"}
+REACH = {"small-electric-pole": 7.5, "medium-electric-pole": 9, "big-electric-pole": 30, "substation": 18}
+
+def size(name, d="N"):
+    if name.endswith("splitter"): return (2, 1) if d in "NS" else (1, 2)
+    w, h = CAT.size(name)
+    return (h, w) if d in ("E", "W") and w != h else (w, h)
+
+class Clash(Exception): pass
+
+class Lay:
+    def __init__(self, name): self.name, self.e, self.at, self.w, self.n = name, {}, {}, [], 0
+    def put(self, name, x, y, d="N", **kw):
+        """`name` with its top-left cell at x,y"""
+        w, h = size(name, d)
+        if name.endswith("splitter"): ax, ay = {"N": (x + 1, y), "S": (x, y), "E": (x, y + 1), "W": (x, y)}[d]
+        else: ax, ay = x + w // 2, y + h // 2
+        cs = [(x + i, y + j) for i in range(w) for j in range(h)]
+        for c in cs:
+            if c in self.at: raise Clash(f"{self.name}: {name} at {x},{y} on {c}: {self.e[self.at[c]][:4]}")
+        self.n += 1; k = f"m/e{self.n}"
+        self.e[k] = (name, ax, ay, d, kw, cs)
+        for c in cs: self.at[c] = k
+        return k
+    def drop(self, *cells):
+        for c in cells:
+            k = self.at.get(c)
+            if k:
+                for q in self.e[k][5]: del self.at[q]
+                del self.e[k]
+    def belt(self, *pts, kind="transport-belt", last=None):
+        """belts through the corner points, the last cell included (its direction the last leg's, or `last`)"""
+        d = last
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            s = ((x1 > x0) - (x1 < x0), (y1 > y0) - (y1 < y0)); assert 0 in s and s != (0, 0), (self.name, x0, y0, x1, y1)
+            d = next(k for k, v in D.items() if v == s)
+            while (x0, y0) != (x1, y1): self.put(kind, x0, y0, d); x0 += s[0]; y0 += s[1]
+        self.put(kind, *pts[-1], last or d)
+    def ug(self, a, b, kind="underground-belt"):
+        """an underground pair from cell a to cell b"""
+        s = ((b[0] > a[0]) - (b[0] < a[0]), (b[1] > a[1]) - (b[1] < a[1])); d = next(k for k, v in D.items() if v == s)
+        far = {"underground-belt": 5, "fast-underground-belt": 7}[kind]
+        assert abs(b[0] - a[0]) + abs(b[1] - a[1]) <= far, (self.name, a, b)
+        self.put(kind, *a, d, ug="in"); self.put(kind, *b, d, ug="out")
+    def ins(self, x, y, frm, kind="inserter", **kw):
+        """a hand at x,y that picks from the side `frm`"""
+        return self.put(kind, x, y, frm, **kw)
+    def pipe_ug(self, a, b):
+        s = ((b[0] > a[0]) - (b[0] < a[0]), (b[1] > a[1]) - (b[1] < a[1])); d = next(k for k, v in D.items() if v == s)
+        assert abs(b[0] - a[0]) + abs(b[1] - a[1]) <= 10, (a, b)
+        self.put("pipe-to-ground", *a, BACK[d]); self.put("pipe-to-ground", *b, d)
+    def pipe(self, *pts):
+        x0, y0 = pts[0]
+        for x1, y1 in pts[1:]:
+            s = ((x1 > x0) - (x1 < x0), (y1 > y0) - (y1 < y0))
+            while (x0, y0) != (x1, y1):
+                if (x0, y0) not in self.at: self.put("pipe", x0, y0)
+                x0 += s[0]; y0 += s[1]
+        if (x0, y0) not in self.at: self.put("pipe", x0, y0)
+    def ask(self, x, y, items, kind="requester-chest", bar=None):
+        f = [{"index": i + 1, "name": n, "quality": "normal", "comparator": "=", "count": c} for i, (n, c) in enumerate(items.items())]
+        return self.put(kind, x, y, request_filters={"sections": [{"index": 1, "filters": f}]})
+    def wire(self, a, b, colour="red"): self.w.append((colour, a, b))
+    def text(self):
+        xs, ys = [c[0] for c in self.at] or [0], [c[1] for c in self.at] or [0]
+        out = [f"fkp 3 {self.name}", f"inst m literal origin {min(xs)},{min(ys)} rot 0 box 0,0,{max(xs) - min(xs)},{max(ys) - min(ys)}"]
+        for k, (n, x, y, d, kw, _) in self.e.items():
+            a = "".join(f" {q}={v if isinstance(v, str) and ' ' not in v else chr(39) + json.dumps(v, separators=(',', ':')) + chr(39)}" if not isinstance(v, (int, bool)) else f" {q}={json.dumps(v)}" for q, v in kw.items())
+            out.append(f"e {k} {n} {x},{y}" + ("" if d == "N" else f" {d}") + a)
+        for c, a, b in self.w: out.append(f"w 0 {c} {a} {b}")
+        return "\n".join(out) + "\n"
+    def save(self, pole=None, stand=(), off=(), file=None, targets=None):
+        """Writes out/NAME.fkp. `pole`: the toolkit's cover places poles of this kind (or list) so that all is powered and joined to the poles of `stand`
+        ([(name, x, y)], they are written too, so that the wires to them are made)."""
+        path = os.path.join(OUT, (file or self.name) + ".fkp")
+        open(path, "w").write(self.text())
+        lay = read_layout(path)
+        if pole:
+            st = Lay("st"); keys = []
+            for n, x, y in stand:
+                if (x, y) in self.at: continue
+                self.put(n, x - size(n)[0] // 2, y - size(n)[1] // 2); keys.append(f"m/e{self.n}")
+            open(path, "w").write(self.text()); lay = read_layout(path)
+            own = [k for k, e in self.e.items() if e[0] in REACH]
+            c = place_poles(lay, pole=pole, standing=own, keep_off=frozenset(off))
+            for f in c.findings:
+                if not f.warning: print("   ", self.name, f.code, f.where, f.msg[:200])
+            lay = merge(lay, c.layout)
+            write_layout(lay, path)
+        self.lay = lay
+        from collections import Counter
+        n = Counter(e.name for e in lay.entities.values())
+        print(f"{self.name}: {sum(n.values())} | " + ", ".join(f"{k} {v}" for k, v in n.most_common()))
+        return lay
+
+def join(a, b):
+    """copper wire between two poles of a drawing"""
+    return ("copper", a, b)
+
+def chain(lay, keys):
+    for a, b in zip(keys, keys[1:]): lay.w.append(("copper", a, b))

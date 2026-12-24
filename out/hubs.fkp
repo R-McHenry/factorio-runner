@@ -1,0 +1,26 @@
+fkp 3 hubs
+inst m literal origin -6,12 rot 0 box 0,0,25,21
+e m/e1 requester-chest -6,12 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":60},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":40},{"index":3,"name":"copper-cable","quality":"normal","comparator":"=","count":60},{"index":4,"name":"stone","quality":"normal","comparator":"=","count":20},{"index":5,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":20}]}]}'
+e m/e2 requester-chest -6,26 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":40},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":40},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":30},{"index":4,"name":"copper-plate","quality":"normal","comparator":"=","count":10},{"index":5,"name":"transport-belt","quality":"normal","comparator":"=","count":4}]}]}'
+e m/e3 requester-chest 14,28 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-ore","quality":"normal","comparator":"=","count":60},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
+e m/e4 inserter 13,28 E
+e m/e5 stone-furnace 12,29 recipe=iron-plate
+e m/e6 inserter 10,28 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":100000}'
+e m/e7 storage-chest 9,28
+e m/e8 inserter 15,28 W
+e m/e9 stone-furnace 17,29 recipe=iron-plate
+e m/e10 inserter 18,28 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":100000}'
+e m/e11 storage-chest 19,28
+e m/e12 inserter 14,27 S
+e m/e13 stone-furnace 15,26 recipe=iron-plate
+e m/e14 inserter 14,24 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":100000}'
+e m/e15 storage-chest 14,23
+e m/e16 inserter 14,29
+e m/e17 stone-furnace 15,31 recipe=iron-plate
+e m/e18 inserter 14,32 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":100000}'
+e m/e19 storage-chest 14,33
+e m/e20 requester-chest 4,28 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","count":10}]}]}'
+e m/e21 inserter 3,28 E
+e m/e22 lab 1,28
+e m/e23 inserter 5,28 W
+e m/e24 lab 7,28

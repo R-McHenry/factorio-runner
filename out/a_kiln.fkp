@@ -1,0 +1,6 @@
+fkp 3 a_kiln
+inst m literal origin -7,13 rot 0 box 0,0,2,5
+e m/e1 inserter -6,13
+e m/e2 assembling-machine-1 -6,15 recipe=stone-furnace
+e m/e3 inserter -6,17 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-furnace"},"comparator":"<","constant":30}'
+e m/e4 passive-provider-chest -6,18

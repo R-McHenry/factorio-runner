@@ -1,0 +1,6 @@
+fkp 3 a_circuit
+inst m literal origin -7,6 rot 0 box 0,0,2,5
+e m/e1 fast-inserter -6,11 S
+e m/e2 assembling-machine-1 -6,9 recipe=electronic-circuit
+e m/e3 inserter -6,7 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":60}'
+e m/e4 passive-provider-chest -6,6

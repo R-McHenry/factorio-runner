@@ -1,0 +1,6 @@
+fkp 3 a_lab
+inst m literal origin -12,25 rot 0 box 0,0,5,2
+e m/e1 inserter -7,26 E
+e m/e2 assembling-machine-1 -9,26 recipe=lab
+e m/e3 inserter -11,26 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lab"},"comparator":"<","constant":2}'
+e m/e4 passive-provider-chest -12,26

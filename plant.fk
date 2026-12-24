@@ -1,0 +1,5 @@
+# the kit's reactor by the lake's west shore, its fuel chest inside the first roboport's reach
+import StarterPlant, OffshorePump from "power.fk"
+plant = StarterPlant @(30, 10)
+pump = OffshorePump @(43, 28, rot 1)
+net water: pump.out -> plant.water
