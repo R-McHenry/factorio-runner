@@ -4,25 +4,25 @@ g.lua("local e=s.find_entities_filtered{name='splitter',position={60.5,51}}[1] e
 shop.fetch({'processing-unit':700,'low-density-structure':700})
 st.st=Study(g,['space-platform-thruster','planet-discovery-vulcanus'],('automation','logistic','chemical','space')); st.st()
 LIB2=True; t=open('boot37.py').read(); exec(t[t.index('from lasers'):t.index('st.st=Study')]); exec(t[t.index('def back'):t.index('if not globals')])
-POSTS=[(-1,-74,1),(17,-62,1),(142,74,2),(-3,-49,1),(170,52,1),(110,86,1),(76,92,2),(50,96,1),(-66,20,2),(-68,58,2),(-44,-14,1),(286,-80,2),(318,-54,2),(262,-62,1),(28,-92,1),(-56,82,1),(-30,98,1),(112,-38,1),(160,-38,1),(262,-38,1),(222,48,1),(252,42,1),(255,16,1),(195,38,1),(60,-42,1),(-2,-150,1),(100,96,1)]
+POSTS=[(-1,-74,1),(17,-62,1),(142,74,2),(150,72,1),(126,66,1),(-3,-49,1),(170,52,1),(110,86,1),(76,92,2),(50,96,1),(-66,20,2),(-68,58,2),(-44,-14,1),(286,-80,2),(318,-54,2),(262,-62,1),(28,-92,1),(-56,82,1),(-30,98,1),(112,-38,1),(160,-38,1),(262,-38,1),(222,48,1),(252,42,1),(255,16,1),(195,38,1),(60,-42,1),(-2,-150,1),(100,96,1)]
 def posts(n):
     '''the next n posts that have no lasers yet get theirs'''
     done=0
     for x,y,k_ in POSTS:
         if done>=n: break
         if int(g.lua(f"rcon.print(#s.find_entities_filtered{{name='laser-turret',force=f,position={{{x},{y}}},radius=9}})"))>=3*k_: continue
-        if g.stock().get('laser-turret',0)<4*k_: shop.make({'laser-turret':16,'small-electric-pole':30},idle=st,limit=900)
+        if g.stock().get('laser-turret',0)<4*k_: shop.make({'laser-turret':16,'small-electric-pole':30},idle=st,limit=700)
         guard([(x,y,k_)]); done+=1
-W=ship(); o=Orbit(g,SH); k=0; os.environ.get('GO') or posts(5); g.save('b36p')
+W=ship(); o=Orbit(g,SH); k=0; patch(); os.environ.get('ROB') and more_robots(g,shop,int(os.environ['ROB']),st); posts(3); g.save('b36p')
 W=ship()
 while True:
-    h=o.hold(); n=len(W.floor-o.floor())-h.get('space-platform-foundation',0)
+    patch(); h=o.hold(); n=len(W.floor-o.floor())-h.get('space-platform-foundation',0)
     if n<=0: break
     m=min(50,n); a=g.stock().get('space-platform-foundation',0)
     if a<m: shop.fetch({'steel-plate':(m-a)*20}); shop.make({'space-platform-foundation':m},idle=st,limit=2400)
     m=min(m,g.stock().get('space-platform-foundation',0))
     if not m: g.say('no floor made',{i:g.stock().get(i,0) for i in KEYS}); g.run(300); st(); continue
     rocket({'space-platform-foundation':m}); k+=1; g.say('floor left',n-m,{i:g.stock().get(i,0) for i in KEYS})
-    posts(3)
+    patch(); posts(2)
     if k%2==0: patch(); g.save('b36'+'abcdefgh'[k//2-1])
 g.save('b36')
