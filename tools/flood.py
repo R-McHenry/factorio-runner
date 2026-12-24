@@ -12,7 +12,7 @@ ORES = ("iron-ore", "copper-ore", "coal", "stone")
 BILL = {"electric-mining-drill": 4, M: 1, "blueprint-deployer": 4, "constant-combinator": 4, "decider-combinator": 4, "area-scanner": 4, "passive-provider-chest": 2}
 
 
-def tile(parent=None, least=3000, base=1, before=None, needs=None):
+def tile(parent=None, least=3000, base=1, before=None, needs=None, shy=0):
     """needs: {ore: stock} mines an ore only while the network holds less than that"""
     c = Cell()
     for i, y in enumerate((0, 3)):
@@ -24,7 +24,7 @@ def tile(parent=None, least=3000, base=1, before=None, needs=None):
     for i, (k, dx, dy) in enumerate(SIDES):
         (ax, ay), (bx, by), (ex, ey) = small[3 * i:3 * i + 3]
         c.add(k + "dep", "blueprint-deployer", ax, ay)
-        c.add(k + "say", "constant-combinator", bx, by, **constant(dict(X=dx - ax, Y=dy - ay, P=base + i, C=1, D=300)))
+        c.add(k + "say", "constant-combinator", bx, by, **constant(dict(X=dx - ax, Y=dy - ay, P=base + i, C=1, D=300, **({"S": shy} if shy else {}))))
         c.add(k + "eye", "area-scanner", ex, ey, **scanner(dx - ex, dy - ey, TW, TH))
         conds = []
         for j, o in enumerate(ORES):

@@ -134,7 +134,7 @@ def port(bills):
     low = dict(iron=(I, 800), copper=(C_, 1200), steel=(ST, 50))
     enough = lambda *w: [(low[k][0], ">=", low[k][1], "red") for k in w]
     short = lambda k: [(low[k][0], "<", low[k][1], "red")]
-    need = dict(iron=(2, short("iron") + [("iron-ore", ">=", 600, "red"), ("coal", ">=", 100, "red")]),
+    need = dict(iron=(2, short("iron") + [("iron-ore", ">=", 300, "red"), ("coal", ">=", 100, "red")]),
                 copper=(3, enough("iron") + short("copper") + [("copper-ore", ">=", 300, "red"), ("coal", ">=", 100, "red")]),
                 steel=(4, [(C_, ">=", 500, "red")] + short("steel") + [(I, ">=", 1600, "red"), ("coal", ">=", 100, "red")]),
                 mall=(5, enough("iron", "copper", "steel") + [(I, ">=", 2500, "red"), (C_, ">=", 1500, "red"), (X, "<", 100, "red")]),
@@ -146,9 +146,9 @@ def port(bills):
         c.wire(f, ORED, last or "One" + "if", ORED if last else RED)
         last = f
     c.wire("Oneif", RED, "Oseif", RED), c.wire("Oseif", RED, "Oswif", RED)
-    # the cell's watch: ghosts anywhere about it make signal-L on the long wire
+    # the cell's watch: more than a dozen ghosts about it (a few may wait long for a thing that is not made) make signal-L on the long wire
     c.add("watch", "area-scanner", -5, -17, **scanner(-24 + 5, -24 + 17, P, P))
-    c.add("busy", "decider-combinator", -4, -17, E, **decider([("G", ">", 0)], out="L"))
+    c.add("busy", "decider-combinator", -4, -17, E, **decider([("G", ">", 12)], out="L"))
     c.wire("watch", GREEN, "busy", GREEN), c.wire("busy", ORED, "k_h2", RED)
     for a, ca, b, cb in c.wires:
         d = math.dist(*[(c.ents[k]["x"], c.ents[k]["y"]) for k in (a, b)])
@@ -169,7 +169,7 @@ def genome():
         for k in cells:
             if k != "port":
                 bills[k][M] -= 1
-    tiles = [flood.tile(i, base=6, needs=NEEDS) for i in range(4)] + [flood.tile(base=6, needs=NEEDS, before=(p[0] - x, p[1] - y)) for x, y, p in SITES.values()]
+    tiles = [flood.tile(i, base=6, needs=NEEDS, shy=600) for i in range(4)] + [flood.tile(base=6, needs=NEEDS, shy=600, before=(p[0] - x, p[1] - y)) for x, y, p in SITES.values()]
     return book([c.page(n) for n, c in zip(PAGES + ["science"], [cells[k] for k in PAGES[:5]] + tiles + [cells["science"]])], "tissue"), cells, bills
 
 
@@ -206,7 +206,7 @@ if __name__ == "__main__":
             kit[n] = kit.get(n, 0) + v * m
     for n, m in flood.BILL.items():
         kit[n] = kit.get(n, 0) + 4 * m
-    kit.update({I: 2000, C_: 2500, X: 400, "coal": 2000, "stone": 4000, "iron-ore": 500, "copper-ore": 500})
+    kit.update({I: 4000, C_: 2500, X: 400, ST: 200, "coal": 2000, "stone": 4000, "iron-ore": 2000, "copper-ore": 500})
     vit = {"roboport": 200, "logistic-robot": 4000, "requester-chest": 2000, "passive-provider-chest": 4000}
     kit.update(vit)
     print(g.lua(f"""local S=game.surfaces.nauvis local x,y={x0},{y0} S.create_entity{{name='electric-energy-interface',position={{x-10,y-3}},force='player'}}
