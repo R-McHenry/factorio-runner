@@ -4,7 +4,7 @@ import json, os, subprocess, sys; ROOT = "/home/runner/factorio-toolkit"; HERE =
 F = sys.argv[1]
 def fk(*w): r = subprocess.run([sys.executable, "-m", "fk", *w], cwd=ROOT, capture_output=True, text=True); return (r.stdout + r.stderr).strip()
 def lua(t):
-    f = f"/tmp/real.{os.path.basename(F)}.lua"; open(f, "w").write(t); return fk("game", "--file", f, "x", "--sim", "--folder", F)
+    f = f"/tmp/real.{os.path.basename(F)}.{os.getpid()}.lua"; open(f, "w").write(t); return fk("game", "--file", f, "x", "--sim", "--folder", F)
 def go(t): fk("sim", "run", t, "--folder", F)
 PASTE = r'''local s=%s local F=game.forces.player local inv=game.create_inventory(1) inv.insert("blueprint") local b=inv[1] b.import_stack([==[%s]==]) local dx,dy=0,0
 local function put(at) return b.build_blueprint{surface=s,force=F,position=at,build_mode=defines.build_mode.forced,skip_fog_of_war=false} end

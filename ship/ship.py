@@ -2,7 +2,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hull import *
 AIM = {"front": ("huge", "big"), "launch": ("medium", "small"), "gun": ("medium", "small"), "flank": ("big", "huge"), "corner": ("big", "medium", "small")}      # who shoots at what
-ENGINES = int(os.environ.get("ENGINES", 9))
 BARE = tuple(int(x) for x in os.environ.get("BARE", "2").split(",") if x)      # front columns (from the middle) with no rail: rounds are made at 13 a second, a rail fires 0.7
 ROCK = ("metallic", "carbonic", "oxide", "promethium")
 def aim(*sizes): return {"priority-list": [dict(index=i + 1, name=f"{z}-{k}-asteroid") for i, (z, k) in enumerate((z, k) for z in sizes for k in ROCK)], "ignore-unprioritised": True}
@@ -136,9 +135,9 @@ def works(h):
     for y in (16, 18): h.hand(19, y, W, "copper-cable")                    # a lane carries 120 a second and five assemblers want 150: more cable where the first ones have emptied it
     P["steel"] = made(h, "foundry", 20, 24, "casting-steel", F4, E); h.hand(21, 23, N, "steel-plate"); h.hand(23, 23, N, "steel-plate"); beacon(h, 14, 24); beacon(h, 17, 24); beacon(h, 15, 27); beacon(h, 15, 4); beacon(h, 18, 4)
     h.belt((23, 22), (18, 22), (18, 7)); beacon(h, 15, 21) if False else None
-    # both rear flanks: guns shoulder to shoulder outside everything that is dear. No belt reaches them; the player hands them magazines from the store (start/tend.lua)
-    for x, ys in ((26, range(14, 30, 2)), (-25, (24, 26, 28, 34, 36, 38)), (-2 * ENGINES - 4, range(40, 50, 2)), (2 * ENGINES + 3, range(41, 51, 2))):
-        for y in ys: h.put("gun-turret", x, y, **aim(*AIM["gun"]))
+    for y in range(14, 31): h.put("stone-wall", 26, y); h.put("stone-wall", 27, y)          # a rampart: what drifts in from starboard breaks on it and not on the foundries; the hub puts it up again
+    for x, y0, y1 in ((-25, 24, 30), (-24, 24, 30), (-25, 34, 39), (-24, 34, 39), (-22, 40, 50), (-21, 40, 50), (21, 41, 50), (22, 41, 50)):       # the same at the port side and beside the outer engines, which are hit first of all
+        for y in range(y0, y1 + 1): h.put("stone-wall", x, y)
     # ---- power: two fusion sets lying west to east, one plant cools for both
     P["cool"] = made(h, "cryogenic-plant", -4, 27, "fluoroketone-cooling", [(S3, 4), (E3, 4)], S); P["hot"] = []; P["cold"] = []
     for X, Y in ((-11, 33), (7, 31)):
@@ -167,7 +166,7 @@ def build(n, y0, order):
     for f in ("fuel", "ox"):                             # the chemical plants' side of the pumps is a net of its own
         for q in P["fu" if f == "fuel" else "ox"][f]: h.port[q] = f + "0"
     lines(h, P, y0, n, order); h.put("substation", 0, 10); h.power(); h.bridge(); h.fill(); return h
-def ship(n=ENGINES, y0=41, tries=30):
+def ship(n=9, y0=41, tries=30):
     """the lightest of many orders of laying the pipes; the order found is kept beside the script"""
     import random; memo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "order.txt"); R = random.Random(int(os.environ.get("SEED", 1)))
     if os.path.exists(memo):

@@ -3,8 +3,12 @@
 Started 2026-12-24 19:57 UTC. **BENCH** = private test game with free items. **REAL** = the run's own game (`.game/main`).
 
 ## Where it stands
-- **REAL (`.game/main`): the ship is built and on the last leg.** Game time from an empty map: pad and eight silos 1.5 min, whole floor and bays 19 min,
-  ship complete 26 min (198 rockets), left Nauvis at 37 min, solar system edge at about 55 min. Its state since then is in `log/` and further down.
+- **REAL attempt 1** (`log/real1.txt`): whole ship at 26 min of game time, left Nauvis at 37 min, last leg from about 55 min at 250 km/s,
+  **wrecked at 12.3 % of the last leg** (spare foundries and a reactor used up, rounds ran dry). Its folder is `.game/real1`.
+- **REAL attempt 2** (`.game/main`, `log/real2.txt`, `log/real2b.txt`): from an empty map again, not from a save. Floor whole at tick 34,225, ship and stores full at
+  tick 301,345 (84 min; much of it was waiting for a full hold of spares), left at once, last leg from about tick 335,000 at 300 km/s, from 25 % on at full throttle (336 km/s).
+  **Flying; see the last line of `log/real2b.txt`.**
+- BENCH: the same ship put at 95 % of the last leg at full throttle (337 km/s) arrived at the shattered planet; so did one from 97 %.
 - Real means: the kit (`start/kit.lua`) gave research and a counted stock once. After that robots built the pad, silos lifted everything, the platform's hub
   built the ship from ghosts. The script only did what a player does by hand: paste, order goods, wire the pumps, put coolant barrels in, set the route, save.
 - What the first real flight taught: (1) ordering more than the bare hub can hold stops all launches, so order nothing before the bays stand;
@@ -50,3 +54,12 @@ Started 2026-12-24 19:57 UTC. **BENCH** = private test game with free items. **R
 - Outriggers beyond the bow's shade are shot away and eat the spare parts. The foundries at the starboard edge are the next weak spot.
 - 250 km/s at 80 % of the way: more than 700 s unhurt. 300 to 350 km/s: lost after 100 to 600 s.
 - The plants wake from four solar panels and about 100 barrels of coolant.
+
+### Fourth round (what the real flights and the long benches say)
+- Research given once at the start: physical and explosive damage 16, laser 13, railgun damage 1, railgun speed 8 (`start/know.json`). It is a chosen, strong level, not one earned in the run.
+- Walls along the engines' flanks and gun-less stern beat everything else there. BENCH, both at full throttle: hand-fed gun turrets instead of walls ran dry and were lost within 50 s.
+- 13 engines (BENCH): the ship came to a stop (reported speed -10) within 300 s; not looked into. 9 engines give 337 km/s.
+- Nine engines at full throttle draw no more fuel than the works make, for at least 500 s (BENCH).
+- REAL: harm is per rock met, not per second, so slower is not safer. In the first 25 % of the last leg the ship used about 500 of 1427 spare floor tiles, 150 of 300 spare walls, 600 of 3000 repair packs.
+- REAL: launchers use every rocket the works make (29/s); 4 to 20 of them stand empty at any time.
+- Fusion sets lose coolant whenever a part of them is hit; a player's order for barrels and cells puts it back (`start/tend.lua`, requests filled by the hub).
