@@ -1,0 +1,17 @@
+# O19: the freighter's collectors and sun; the cargo for Fulgora asked up to it; steel tap; copper out of the stock into structures
+from o18now
+game --file lua/swap.lua x -55,80 -56,80 -116,-20
+[ at +40s
+  paste out/full1.fkp @0,0 ghosts
+  paste out/ship.fkp @0,0 ghosts on platform-2
+  game --file lua/ask.lua name=ship firearm-magazine:1000 electric-furnace:0 inserter:30 transport-belt:300 medium-electric-pole:110 gun-turret:5 space-platform-foundation:60 solar-panel:52
+  at +40m
+  game --file lua/ask.lua name=ship long-handed-inserter:4 fast-inserter:44 assembling-machine-2:13 chemical-plant:5 offshore-pump:1 pipe-to-ground:44 pipe:130 electric-mining-drill:15 arithmetic-combinator:2 constant-combinator:4 decider-combinator:1 passive-provider-chest:9 storage-chest:3 accumulator:32 steel-plate:800 iron-gear-wheel:400 processing-unit:100 concrete:200 copper-cable:900 stone-brick:320 roboport:2 cargo-landing-pad:1 construction-robot:40 logistic-robot:15
+]
+game --file lua/arm.lua x firearm-magazine=10 below=5
+on again repeat 30m when time > 5m do paste out/full1.fkp @0,0 ghosts
+on guard repeat 30m when time > 5m do paste out/guard2.fkp @0,0 ghosts
+on saver repeat 30m when time > 5m do save o19now
+on tour repeat 20m when time > 5m do game --file lua/arm.lua x firearm-magazine=10 below=5
+on keep repeat 60m when time > 5m do research production-science-pack utility-science-pack inserter-capacity-bonus-3 logistic-system physical-projectile-damage-5 weapon-shooting-speed-5 mining-productivity-2 physical-projectile-damage-6 weapon-shooting-speed-6 mining-productivity-3 research-speed-3 worker-robots-speed-3
+end +1200m

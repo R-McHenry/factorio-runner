@@ -1,0 +1,2 @@
+-- tile ghosts and entity ghosts of a platform. ARGS name=P
+for _, p in pairs(game.forces.player.platforms) do if p.name == ARGS.kv.name then local s, t = p.surface, {} for _, g in pairs(s.find_entities_filtered{type = {"tile-ghost", "entity-ghost"}}) do t[#t + 1] = g.ghost_name:sub(1, 12) .. " " .. g.position.x .. "," .. g.position.y .. (g.type == "tile-ghost" and " on " .. s.get_tile(g.position.x, g.position.y).name or "") end rcon.print(table.concat(t, "; ")) end end

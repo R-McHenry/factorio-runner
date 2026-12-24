@@ -23,7 +23,7 @@ def dry(u, rec, lim=None, stock=None, chest=False, **k):
     if stock: L.put("passive-provider-chest", *W.place(ws, u + 1, 6), tag="white.goods")
 for i, u in enumerate((-63, -60, -70, -81, -88)): dry(u, "low-density-structure", 30, tag=f"lds{i}")
 W.ask(ws, -77, "low-density-structure", 100, 30, tag="ask")        # a silo's maker stood here
-for u, it, n in ((-115, "steel-plate", 50), (-116, "rocket-fuel", 30)): W.ask(ws, u, it, 100, n, tag="ask")
+for u, it, n in ((-115, "steel-plate", 50), (-116, "copper-plate", 130)): W.ask(ws, u, it, 100, n, tag="ask")
 dry(-74, "space-platform-foundation", 24, stock=100); dry(-84, "space-platform-foundation", stock=100, tag="floor2")
 for u, rec, n in ((-67, "solar-panel", 40), (-91, "crusher", 6), (-98, "logistic-robot", 30), (-95, "thruster", 3), (-105, "accumulator", 40), (-102, "roboport", 4)): dry(u, rec, stock=n)
 # inside: what the purple and yellow packs are made of, and the packs; robots carry those to the core ring
@@ -58,7 +58,7 @@ for u in (-108, -109, -110):
     h = L.put("fast-inserter", *W.place(ws, u, 1), W.dirs(ws)[1], tag="white.relief", circuit_set_filters=True, use_filters=True); L.put("steel-chest", *W.place(ws, u, 2), tag="white.relief")
     L.w.append(f"w 0 green {near} {h}"); near = h
 # for the landing on Fulgora: what the first recyclers and rods there are made of
-for u, it, n in ((-119, "iron-gear-wheel", 300), (-118, "processing-unit", 60), (-117, "steel-plate", 400), (-113, "stone-brick", 120), (-112, "concrete", 160), (-111, "copper-cable", 300)): W.tap(ws, u, it, n)
+for u, it, n in ((-119, "iron-gear-wheel", 300), (-118, "processing-unit", 130), (-117, "steel-plate", 400), (-113, "stone-brick", 120), (-112, "concrete", 160), (-111, "copper-cable", 300)): W.tap(ws, u, it, n)
 # construction robots went from their chest into the port below by themselves (hour 31-33); the maker makes structures now
 L.put("inserter", -80, -15, "N", tag="white.toport", connect_to_logistic_network=True, logistic_condition=cond("construction-robot", ">", 100)); [L.put("transport-belt", -80, y, "S", tag="white.toport") for y in (-14, -13, -12)]; L.put("inserter", -80, -11, "N", tag="white.toport")
 # what the first relief chests had swallowed went to the robots' stock; three requester chests bring it back (above)

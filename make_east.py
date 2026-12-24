@@ -14,15 +14,15 @@ for x, y in EPORTS: L.put("roboport", x, y, tag="east.port")
 way = [(62, 45), (78, 47), (127, 3), (175, -22), (223, -42), (267, -46), (275, -53)]
 L.pole(303, EY - 1, tag="east.line")
 for a, b in zip(way, way[1:]): L.line(a, b, tag="east.line", step=7.8)
-# the sun field: 42 fuel cells are left at hour 30, and none can be made here. By day four hundred panels carry the base; the reactor keeps the nights
+# the sun field: 42 fuel cells are left at hour 30, and none can be made here. By day three hundred panels carry the base; the reactor keeps the nights
 L.pole(133, 8, tag="sun")
 for i in range(5):
-    for j in range(10):
+    for j in range(7):
         x, y = 134 + 9 * i, 9 + 9 * j; L.pole(x - 1, y - 1, tag="sun"); L.put("accumulator", x + 1, y + 1, tag="sun")
         for a in (-3, 0, 3):
             for b in (-3, 0, 3):
                 if a or b: L.put("solar-panel", x + a, y + b, tag="sun")
-EG = (L.put("transport-belt", -9, 92, "N", tag="east.gate", circuit_enabled=True, circuit_condition=cond("iron-ore", "<", 18)), (-9, 91))
+EG = (L.put("transport-belt", -9, 92, "N", tag="east.gate", circuit_enabled=True, circuit_condition=cond("iron-ore", "<", 23)), (-9, 91))
 def gates_all():
     GATES.append(EG); more = globals().get("CGATE") or getattr(sys.modules.get("make_field") or sys.modules["__main__"], "CG", None)
     if more: GATES.append(more)
