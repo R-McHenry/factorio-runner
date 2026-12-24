@@ -1,0 +1,9 @@
+fkp 3 whiteway
+inst m literal origin -112,40 rot 0 box 0,0,10,6
+cover power
+w 0 copper +power/p0 m/e4
+e +power/p0 medium-electric-pole -109,42 power=0
+e m/e1 roboport -110,45
+e m/e2 requester-chest -107,41 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"space-science-pack","quality":"normal","comparator":"=","count":100}]}]}'
+e m/e3 fast-inserter -107,40 S
+e m/e4 medium-electric-pole -102,46

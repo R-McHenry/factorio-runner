@@ -73,9 +73,10 @@ if st.mode == 'out' then
   if not best then st.idle = st.idle or game.tick if own and own.available_construction_robots >= own.all_construction_robots or game.tick - st.idle > 3600 then st.idle = nil set('home') st.bad = nil go(hx, hy) end
   elseif not moving then st.idle = nil
     if st.here ~= here then st.here, st.when = here, game.tick end
-    if here > 0 and (game.tick - (st.when or 0)) < 60 * 40 then -- it works here
+    local out_ = own and own.available_construction_robots < own.all_construction_robots * 0.5
+    if here > 0 and (game.tick - (st.when or 0)) < 60 * (out_ and 400 or 40) then -- it works here, or its robots are still on the way
     elseif here > 0 then st.bad = bad bad[math.floor(best.x / 16) .. ',' .. math.floor(best.y / 16)] = true st.when = game.tick
-    elseif own and own.available_construction_robots < own.all_construction_robots * 0.85 and (game.tick - (st.when or 0)) < 60 * 25 then -- its robots come back
+    elseif own and own.available_construction_robots < own.all_construction_robots * 0.85 and (game.tick - (st.when or 0)) < 60 * 100 then -- its robots come back
     else local dx, dy = best.x - e.position.x, best.y - e.position.y local d = math.sqrt(dx * dx + dy * dy) local k = (d + 9) / d if d < 1 then k = 1 end go(e.position.x + dx * k, e.position.y + dy * k) st.when = game.tick end
   end
 elseif st.mode == 'home' then

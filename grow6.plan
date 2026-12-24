@@ -28,7 +28,7 @@ on arm repeat 1m when ghosts >= 0 do game --file lua/arm.lua 12
   when have pumpjack >= 6 and have pipe-to-ground >= 78
   wells: paste out/wells.fkp @0,0 ghosts
   paste out/blue.fkp @0,0 ghosts
-  when made petroleum-gas >= 100
+  when made plastic-bar >= 10
   save oil
   when made chemical-science-pack >= 20
   save blue
