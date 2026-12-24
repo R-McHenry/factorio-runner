@@ -1,11 +1,9 @@
 # Growth, part eleven: home's ring closed, the yards lit, robots, the freighter's parts.
 from mid3          # grow10 as it stood at 15h18 (its yards built and dark, biters in the second copper smelter)
-on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
-on arm repeat 1m when ghosts >= 0 do game --file lua/arm.lua 25
-on bench repeat 10s when ghosts >= 0 do game --file lua/bench.lua
-on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
-on sky repeat 6m when ghosts >= 0 do game --file lua/space.lua
-on keep repeat 20s when alert no-research do research speed-module planet-discovery-vulcanus military-3 physical-projectile-damage-4 weapon-shooting-speed-4 automation-3 worker-robots-speed-3 electric-energy-distribution-2 circuit-network mining-productivity-3 research-speed-1 research-speed-2
+on beat repeat 20s when ghosts >= 0 do game --file lua/beat.lua
+on look repeat 12m when ghosts >= 0 do game --file lua/state.lua
+on sky repeat 12m when ghosts >= 0 do game --file lua/space.lua
+on keep repeat 1m when alert no-research do research speed-module planet-discovery-vulcanus military-3 physical-projectile-damage-4 weapon-shooting-speed-4 automation-3 worker-robots-speed-3 electric-energy-distribution-2 circuit-network mining-productivity-3 research-speed-1 research-speed-2
 [ paste out/yardjoin.fkp @0,0 ghosts
   paste out/guard4.fkp @0,0 ghosts
   game --file lua/research.lua planet-discovery-fulgora physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 planet-discovery-vulcanus
