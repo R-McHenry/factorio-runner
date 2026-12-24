@@ -1,0 +1,87 @@
+# day 2: more benches; they make assemblers, hands, belts and drills for the first real noodle
+from s01
+on f0 repeat 5m when time >= 6m do carry coal 11 in @43,46 --name burner-mining-drill
+on f1 repeat 5m when time >= 6m do carry coal 11 in @45,50 --name burner-mining-drill
+on f2 repeat 5m when time >= 6m do carry coal 11 in @-13,72 --name burner-mining-drill
+on f3 repeat 5m when time >= 6m do carry coal 11 in @-10,72 --name burner-mining-drill
+on f4 repeat 5m when time >= 6m do carry coal 11 in @-7,72 --name burner-mining-drill
+on f5 repeat 5m when time >= 6m do carry coal 11 in @-9,68 --name burner-mining-drill
+on f6 repeat 5m when time >= 6m do carry coal 11 in @-6,68 --name burner-mining-drill
+on f7 repeat 5m when time >= 6m do carry coal 11 in @-41,32 --name burner-mining-drill
+on f8 repeat 5m when time >= 6m do carry coal 11 in @-44,32 --name burner-mining-drill
+on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining-drill
+[ game --file lua/limit.lua 29 3 iron-gear-wheel 200
+  when made automation-science-pack >= 36
+  decon 30,20,30,20
+  recipe @28,20 assembling-machine-1 electronic-circuit
+  at +8s
+  h1: paste inserter @30,20 E ghosts
+  when built h1
+  request @31,20 requester-chest iron-plate=10 copper-cable=30
+
+  when have electronic-circuit >= 20 and have iron-gear-wheel >= 60
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 assembling-machine-1
+  at +8s
+  h2: paste inserter @25,3 W ghosts
+  when built h2
+  request @24,3 requester-chest iron-plate=18 iron-gear-wheel=10 electronic-circuit=6
+
+  game --file lua/limit.lua 29 3 assembling-machine-1 20
+  when made assembling-machine-1 >= 2
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 iron-gear-wheel
+  at +8s
+  h3: paste inserter @25,3 W ghosts
+  when built h3
+  request @24,3 requester-chest iron-plate=30
+
+  game --file lua/limit.lua 29 3 iron-gear-wheel 200
+  b45: paste out/b45.fkp @0,0 ghosts
+  when built b45
+  recipe @27,26 assembling-machine-1 assembling-machine-1
+  request @24,26 requester-chest iron-plate=18 iron-gear-wheel=10 electronic-circuit=6
+  recipe @27,31 assembling-machine-1 automation-science-pack
+  request @30,31 requester-chest copper-plate=5 iron-gear-wheel=5
+  research logistics
+  when made assembling-machine-1 >= 16
+  decon 25,26,25,26
+  recipe @27,26 assembling-machine-1 electric-mining-drill
+  at +8s
+  h4: paste inserter @25,26 W ghosts
+  when built h4
+  request @24,26 requester-chest iron-plate=20 iron-gear-wheel=10 electronic-circuit=6
+
+  game --file lua/limit.lua 29 26 electric-mining-drill 20
+  when made automation-science-pack >= 58
+  decon 29,31,29,31
+  recipe @27,31 assembling-machine-1 transport-belt
+  at +8s
+  h5: paste inserter @29,31 E ghosts
+  when built h5
+  request @30,31 requester-chest iron-plate=10 iron-gear-wheel=10
+
+  game --file lua/limit.lua 25 31 transport-belt 300
+  when made electric-mining-drill >= 12
+  decon 25,26,25,26
+  recipe @27,26 assembling-machine-1 inserter
+  at +8s
+  h6: paste inserter @25,26 W ghosts
+  when built h6
+  request @24,26 requester-chest iron-plate=10 iron-gear-wheel=10 electronic-circuit=10
+
+  game --file lua/limit.lua 29 26 inserter 80
+  when have transport-belt >= 290
+  decon 29,31,29,31
+  recipe @27,31 assembling-machine-1 stone-furnace
+  at +8s
+  h7: paste inserter @29,31 E ghosts
+  when built h7
+  request @30,31 requester-chest stone=20
+
+  game --file lua/limit.lua 25 31 stone-furnace 24
+  when made stone-furnace >= 30 and have inserter >= 78
+  save s02
+  stop
+]
+end 100m

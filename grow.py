@@ -44,7 +44,9 @@ def main(step, research="none", tier="transport-belt", hands=("inserter", "long-
     off = frozenset(hard - mine)
     t = asks(d)
     eff = Effort(lanes=True, ground=True, inserters=hands, tier=tier)
-    r = route(d, base, t, options=Options(keep_off=off, effort=Scoped(eff, nets=tuple((n, dataclasses.replace(eff, ground=False)) for n in surface)), work=work))
+    skip = [] if not prior else [n for n, how, _ in plan_routes(d, base, t).nets if how in ("keep", "carried")]
+    print("  to route:", [n for n in d.nets if n not in skip and "/" not in n])
+    r = route(d, base, t, options=Options(skip=tuple(skip), keep_off=off, effort=Scoped(eff, nets=tuple((n, dataclasses.replace(eff, ground=False)) for n in surface)), work=work))
     t1 = time.time()
     j = judge(d, r.layout, t, routed=r); t2 = time.time()
     say = [f for f in j.findings if not f.warning]
