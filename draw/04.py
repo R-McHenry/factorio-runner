@@ -9,7 +9,7 @@ f4 = S.stack(10, (-44, 82), 3); br = S.stack(2, (46, -22)); kc = S.knot((-24, 3)
 print(f"""
 fs4 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=10> @({f4[0]}, {f4[1]}, rot 3)
 brick = Stack<cell=SmeltCell, recipe=stone-brick, ore=stone, fuel=coal, out=stone-brick, n=2> @({br[0]}, {br[1]})
-brick0 = Provider @(43, -13)
+brick0 = Chest<entity=storage-chest> @(43, -13)
 gear3 = {A}iron-gear-wheel> @({g3[0]}, {g3[1]})
 gear4 = {A}iron-gear-wheel> @({g4[0]}, {g4[1]})
 stick = {A}iron-stick> @({sk[0]}, {sk[1]})

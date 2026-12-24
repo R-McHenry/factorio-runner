@@ -13,7 +13,7 @@ def boxes(c):
         out.append(f"  decon {x0},{y0},{x1},{y1}"); c -= rect(x0, y0, x1, y1)
     return out
 if __name__ == "__main__":
-    force(research="none"); r = read_reading(reading); d = elaborate(P("noodle.fk")); l = read_layout(P(f"out/{step}.fkp"), d)
+    force(research="none"); r = read_reading(reading); d = elaborate(P(sys.argv[4] if len(sys.argv) > 4 else "noodle.fk")); l = read_layout(P(f"out/{step}.fkp"), d)
     f = fresh(r, l, d, at=(0, 0, 0), paste=f"out/{step}a.fkp"); bench = ("b1", "b2", "b3", "b4", "b5")
     inbench = set()
     for k, e in l.entities.items():

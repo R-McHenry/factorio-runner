@@ -18,7 +18,7 @@ stone_g3 = Drill<item=stone> @(69, -12)
 
 fs4 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=10> @(-44, 82, rot 3)
 brick = Stack<cell=SmeltCell, recipe=stone-brick, ore=stone, fuel=coal, out=stone-brick, n=2> @(46, -22)
-brick0 = Provider @(43, -13)
+brick0 = Chest<entity=storage-chest> @(43, -13)
 gear3 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(-31, 0)
 gear4 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(34, -9)
 stick = Assembler<entity=assembling-machine-1, recipe=iron-stick> @(-31, 7)
