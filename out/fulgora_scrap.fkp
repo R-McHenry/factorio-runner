@@ -1,30 +1,30 @@
 fkp 3 fulgora_scrap
 e fulgora_scrap/1 electric-mining-drill -34,-109 S
-e fulgora_scrap/2 recycler -34,-105 S
+e fulgora_scrap/2 recycler -35,-106 S
 e fulgora_scrap/3 electric-mining-drill -34,-97 N
 e fulgora_scrap/4 recycler -34,-100 N
 e fulgora_scrap/5 electric-mining-drill -37,-109 S
-e fulgora_scrap/6 recycler -37,-105 S
+e fulgora_scrap/6 recycler -38,-106 S
 e fulgora_scrap/7 electric-mining-drill -37,-97 N
 e fulgora_scrap/8 recycler -37,-100 N
 e fulgora_scrap/9 electric-mining-drill -40,-109 S
-e fulgora_scrap/10 recycler -40,-105 S
+e fulgora_scrap/10 recycler -41,-106 S
 e fulgora_scrap/11 electric-mining-drill -40,-97 N
 e fulgora_scrap/12 recycler -40,-100 N
 e fulgora_scrap/13 electric-mining-drill -43,-109 S
-e fulgora_scrap/14 recycler -43,-105 S
+e fulgora_scrap/14 recycler -44,-106 S
 e fulgora_scrap/15 electric-mining-drill -43,-97 N
 e fulgora_scrap/16 recycler -43,-100 N
 e fulgora_scrap/17 electric-mining-drill -46,-109 S
-e fulgora_scrap/18 recycler -46,-105 S
+e fulgora_scrap/18 recycler -47,-106 S
 e fulgora_scrap/19 electric-mining-drill -46,-97 N
 e fulgora_scrap/20 recycler -46,-100 N
 e fulgora_scrap/21 electric-mining-drill -49,-109 S
-e fulgora_scrap/22 recycler -49,-105 S
+e fulgora_scrap/22 recycler -50,-106 S
 e fulgora_scrap/23 electric-mining-drill -49,-97 N
 e fulgora_scrap/24 recycler -49,-100 N
 e fulgora_scrap/25 electric-mining-drill -52,-109 S
-e fulgora_scrap/26 recycler -52,-105 S
+e fulgora_scrap/26 recycler -53,-106 S
 e fulgora_scrap/27 electric-mining-drill -52,-97 N
 e fulgora_scrap/28 recycler -52,-100 N
 e fulgora_scrap/29 medium-electric-pole -33,-106
@@ -138,42 +138,47 @@ e fulgora_scrap/136 passive-provider-chest -58,-95
 e fulgora_scrap/137 fast-inserter -59,-96 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"electronic-circuit","type":"item"}}' filters='[{"index":1,"name":"electronic-circuit"}]' use_filters=true
 e fulgora_scrap/138 passive-provider-chest -59,-95
 e fulgora_scrap/139 fast-inserter -57,-102 N filters='[{"index":1,"name":"iron-gear-wheel"},{"index":2,"name":"solid-fuel"},{"index":3,"name":"concrete"},{"index":4,"name":"ice"},{"index":5,"name":"steel-plate"}]' use_filters=true
-e fulgora_scrap/140 recycler -57,-99 S
+e fulgora_scrap/140 recycler -58,-100 S
 e fulgora_scrap/141 medium-electric-pole -56,-101
 e fulgora_scrap/142 fast-inserter -60,-102 N filters='[{"index":1,"name":"iron-gear-wheel"},{"index":2,"name":"battery"},{"index":3,"name":"stone"},{"index":4,"name":"copper-cable"},{"index":5,"name":"advanced-circuit"}]' use_filters=true
-e fulgora_scrap/143 recycler -60,-99 S
+e fulgora_scrap/143 recycler -61,-100 S
 e fulgora_scrap/144 medium-electric-pole -59,-101
 e fulgora_scrap/145 fast-inserter -63,-102 N filters='[{"index":1,"name":"iron-gear-wheel"},{"index":2,"name":"iron-plate"},{"index":3,"name":"copper-plate"},{"index":4,"name":"plastic-bar"},{"index":5,"name":"electronic-circuit"}]' use_filters=true
-e fulgora_scrap/146 recycler -63,-99 S
+e fulgora_scrap/146 recycler -64,-100 S
 e fulgora_scrap/147 medium-electric-pole -62,-101
 e fulgora_scrap/148 fast-inserter -66,-102 N filters='[{"index":1,"name":"solid-fuel"},{"index":2,"name":"concrete"},{"index":3,"name":"ice"},{"index":4,"name":"stone"},{"index":5,"name":"copper-cable"}]' use_filters=true
-e fulgora_scrap/149 recycler -66,-99 S
+e fulgora_scrap/149 recycler -67,-100 S
 e fulgora_scrap/150 medium-electric-pole -65,-101
 e fulgora_scrap/151 fast-inserter -69,-102 N filters='[{"index":1,"name":"steel-plate"},{"index":2,"name":"battery"},{"index":3,"name":"iron-plate"},{"index":4,"name":"electronic-circuit"},{"index":5,"name":"copper-plate"}]' use_filters=true
-e fulgora_scrap/152 recycler -69,-99 S
+e fulgora_scrap/152 recycler -70,-100 S
 e fulgora_scrap/153 medium-electric-pole -68,-101
 e fulgora_scrap/154 medium-electric-pole -55,-106
 e fulgora_scrap/155 medium-electric-pole -62,-106
 e fulgora_scrap/156 medium-electric-pole -68,-106
 e fulgora_scrap/157 medium-electric-pole -60,-96
-e fulgora_scrap/158 medium-electric-pole -66,-109
-e fulgora_scrap/159 medium-electric-pole -28,-103
-w 0 copper fulgora_scrap/156 fulgora_scrap/158
-w 0 copper fulgora_scrap/153 fulgora_scrap/156
+e fulgora_scrap/158 medium-electric-pole -55,-95
+e fulgora_scrap/159 medium-electric-pole -70,-101
+e fulgora_scrap/160 medium-electric-pole -61,-94
+e fulgora_scrap/161 medium-electric-pole -68,-109
+e fulgora_scrap/162 medium-electric-pole -28,-103
+w 0 copper fulgora_scrap/153 fulgora_scrap/159
+w 0 copper fulgora_scrap/157 fulgora_scrap/160
 w 0 copper fulgora_scrap/150 fulgora_scrap/153
 w 0 copper fulgora_scrap/147 fulgora_scrap/150
 w 0 copper fulgora_scrap/144 fulgora_scrap/147
 w 0 copper fulgora_scrap/141 fulgora_scrap/144
-w 0 copper fulgora_scrap/155 fulgora_scrap/158
+w 0 copper fulgora_scrap/156 fulgora_scrap/161
+w 0 copper fulgora_scrap/155 fulgora_scrap/147
 w 0 copper fulgora_scrap/36 fulgora_scrap/141
 w 0 copper fulgora_scrap/38 fulgora_scrap/36
 w 0 copper fulgora_scrap/154 fulgora_scrap/141
 w 0 copper fulgora_scrap/35 fulgora_scrap/154
 w 0 copper fulgora_scrap/37 fulgora_scrap/35
-w 0 copper fulgora_scrap/157 fulgora_scrap/144
-w 0 copper fulgora_scrap/29 fulgora_scrap/159
-w 0 copper fulgora_scrap/30 fulgora_scrap/159
+w 0 copper fulgora_scrap/158 fulgora_scrap/157
+w 0 copper fulgora_scrap/29 fulgora_scrap/162
+w 0 copper fulgora_scrap/30 fulgora_scrap/162
 w 0 copper fulgora_scrap/31 fulgora_scrap/29
 w 0 copper fulgora_scrap/32 fulgora_scrap/30
 w 0 copper fulgora_scrap/33 fulgora_scrap/35
 w 0 copper fulgora_scrap/34 fulgora_scrap/36
+w 0 copper fulgora_scrap/159 fulgora_scrap/161

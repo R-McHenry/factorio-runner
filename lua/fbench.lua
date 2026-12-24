@@ -1,0 +1,12 @@
+-- bench only: ARGS on=PLANET robots=N ITEM=N (into the pad); or `look`: what was made, power, what stands still
+local k,F=ARGS.kv,game.forces.player local s=game.surfaces[k.on]
+if ARGS.words[1]~="look" then local pad=s.find_entities_filtered{type={"cargo-landing-pad","storage-chest"},force="player"}[1] or s.find_entities_filtered{name="storage-chest"}[1]
+ local r=s.find_entities_filtered{name="roboport"} for _,e in pairs(r) do e.insert{name="logistic-robot",count=tonumber(k.robots or 25)} e.insert{name="construction-robot",count=10} end
+ for n,v in pairs(k) do if n~="on" and n~="robots" then pad.insert{name=n,count=tonumber(v)} end end rcon.print("ok") return end
+local st=F.get_item_production_statistics(s) local P=defines.flow_precision_index.one_hour local o={} for n in pairs(st.input_counts) do local a,b=st.get_flow_count{name=n,category="input",precision_index=P,count=true},st.get_flow_count{name=n,category="output",precision_index=P,count=true} o[#o+1]=n.." "..a.."/"..b end table.sort(o) rcon.print("made/used last hour: "..table.concat(o,"  "))
+local fs=F.get_fluid_production_statistics(s) o={} for n in pairs(fs.input_counts) do o[#o+1]=string.format("%s %.0f/%.0f",n,fs.input_counts[n],fs.output_counts[n] or 0) end rcon.print("fluids all: "..table.concat(o,"  "))
+local N={} for a,b in pairs(defines.entity_status) do N[b]=a end local g={}
+for _,e in pairs(s.find_entities_filtered{force="player",type={"assembling-machine","furnace","mining-drill","rocket-silo","roboport","offshore-pump"}}) do local r=(e.type=="assembling-machine" or e.type=="rocket-silo") and e.get_recipe() local q=e.name.." "..(r and r.name or "").." "..(N[e.status] or "?") g[q]=(g[q] or 0)+1 end o={} for a,b in pairs(g) do o[#o+1]=b.."x "..a end table.sort(o) rcon.print(table.concat(o,"\n"))
+local c,n=0,0 for _,e in pairs(s.find_entities_filtered{name="accumulator"}) do c=c+e.energy n=n+1 end rcon.print("accumulators "..n.." hold "..math.floor(c/1e6).." MJ")
+local w=s.find_entities_filtered{type="logistic-container",force="player"} local t={} for _,e in pairs(w) do for _,i in pairs(e.get_inventory(1).get_contents()) do local q=i.name..(i.quality~="normal" and "@"..i.quality or "") t[q]=(t[q] or 0)+i.count end end o={} for a,b in pairs(t) do o[#o+1]=a.." "..b end table.sort(o) rcon.print("chests: "..table.concat(o,"  "))
+local nt=s.find_entities_filtered{name="roboport"} for _,r in pairs(nt) do rcon.print("robots "..r.logistic_network.available_logistic_robots.."/"..r.logistic_network.all_logistic_robots.." net "..r.logistic_network.network_id) end

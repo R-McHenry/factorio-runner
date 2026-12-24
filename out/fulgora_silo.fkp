@@ -1,0 +1,11 @@
+fkp 3 fulgora_silo
+e fulgora_silo/1 rocket-silo -29,-87 N recipe=rocket-part
+e fulgora_silo/2 requester-chest -32,-81 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"processing-unit","quality":"normal"}],"index":1}]}'
+e fulgora_silo/3 fast-inserter -32,-82 S
+e fulgora_silo/4 requester-chest -31,-81 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"low-density-structure","quality":"normal"}],"index":1}]}'
+e fulgora_silo/5 fast-inserter -31,-82 S
+e fulgora_silo/6 requester-chest -30,-81 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e fulgora_silo/7 fast-inserter -30,-82 S
+e fulgora_silo/8 medium-electric-pole -28,-82
+e fulgora_silo/9 medium-electric-pole -35,-83
+w 0 copper fulgora_silo/8 fulgora_silo/9

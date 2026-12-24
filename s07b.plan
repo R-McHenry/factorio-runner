@@ -81,7 +81,7 @@ on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
   paste inserter @18,29 N ghosts
   when have fast-inserter >= 30
   when built p
-  m: paste out/eastmine.fkp @0,0 ghosts force
+  m: paste out/eastmine2.fkp @0,0 ghosts force
   when built m and built b
   save s07b
   stop
