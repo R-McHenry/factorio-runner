@@ -26,3 +26,15 @@ def port_feed():
     p = Plan("robot feed")
     p.chest(43, 29, "requester-chest", req={"construction-robot": 10}); p.ins(42, 29, W, "fast-inserter")
     return p
+def want(x, y, **items):
+    """changes how many of an item the requester chest on tile x,y asks for"""
+    t = "{"+",".join(f"['{k.replace('_', '-')}']={v}" for k, v in items.items())+"}"
+    return lua(f"local T={t} local e=S.find_entities_filtered{{name='requester-chest',position={{{x+.5},{y+.5}}},radius=.6}}[1] local c=e.get_logistic_sections().get_section(1) for i=1,c.filters_count do local s=c.get_slot(i) if s.value and T[s.value.name] then c.set_slot(i,{{value=s.value,min=T[s.value.name]}}) end end P('ok')")
+STORE = ['steel-plate','rail','iron-stick','train-stop','electric-mining-drill','steel-furnace','fast-inserter','medium-electric-pole','big-electric-pole','rail-signal','transport-belt','iron-chest','steel-chest','laser-turret','gun-turret','explosive-rocket','explosives','piercing-rounds-magazine','plastic-bar','construction-robot','logistic-robot','coal','iron-plate','copper-plate','repair-pack']
+def stock(*names):
+    q = "{"+",".join(f"'{i}'" for i in (names or STORE))+"}"
+    return jl(f"local n for _,k in pairs(F.logistic_networks.nauvis) do if not n or #k.cells>#n.cells then n=k end end R={{}} for _,i in pairs({q}) do R[i]=n.get_item_count(i) end")
+def link31():
+    """the poles that tie the new smelter and the two drill rows to the big line"""
+    p = Plan("links 31"); p.add("big-electric-pole", 357, 62); p.add("big-electric-pole", 524, -67)
+    p.add("medium-electric-pole", 525, -72); p.add("medium-electric-pole", 525, -60); return p
