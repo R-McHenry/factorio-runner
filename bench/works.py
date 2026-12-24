@@ -31,7 +31,9 @@ MW = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="s
 for _,e in pairs(p.surface.find_entities_filtered{name="substation"}) do b=b or e end for k,v in pairs(b.electric_network_statistics.output_counts) do n=n+v end
 for _,e in pairs(p.surface.find_entities_filtered{type={"beacon","assembling-machine"}}) do if e.electric_buffer_size>0 then lo=math.min(lo,e.energy/e.electric_buffer_size) end end rcon.print(string.format("%.0f %.3f",n,lo))'''
 def fly(bench, string, at, limit, step, count, stat=0, know=KNOW):
-    out = [f"== {bench} from {at} limit {limit}: " + launch(bench, string, STOCK, know, at)]; out.append(lua(bench, START % (json.dumps(SPARE), limit, "24,34"), "st")); old = None; pw = 0
+    out = [f"== {bench} from {at} limit {limit}: " + launch(bench, string, STOCK, know, 0)]; out.append(lua(bench, START % (json.dumps(SPARE), limit, "24,34"), "st"))
+    for i in range(6): topup(bench, STOCK); go(bench, "10s")                  # loading in orbit: belts, guns and tanks fill before it leaves
+    topup(bench, STOCK); depart(bench, at); old = look(bench)[0]; pw = float((lua(bench, MW, "mw").split() or [0])[0])
     for i in range(count):
         go(bench, f"{step}s"); L = look(bench)
         if not L: out.append("no ship"); break

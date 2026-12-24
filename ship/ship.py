@@ -71,8 +71,9 @@ def works(h):
     # ---- crushing: product belt y 0 runs east to the hub's west side
     crusher(h, -19, -4, True, "carbonic", ("carbon", "sulfur"), ("carbon",)); crusher(h, -15, -4, True, "carbonic", ("carbon", "sulfur"), ("carbon",))
     crusher(h, -19, 2, False, "metallic", ("iron-ore", "copper-ore"), ("copper-ore", "iron-ore")); crusher(h, -15, 2, False, "oxide", ("ice", "calcite"), ("calcite", "ice"))
-    h.belt((-19, 0), (-6, 0), (-6, 2))
-    for y in range(3): h.hand(-5, y, E, name="bulk-inserter")          # not stack hands: those wait for a full hand of one thing and jam a mixed belt
+    h.belt((-19, 0), (-8, 0)); h.split(-7, -1, E); h.belt((-6, 0), (-6, 2)); h.belt((-6, -1), (-6, -2)); h.ents[-1]["direction"] = N
+    # five hands into the store. A stack hand waits for a full hand of one thing, so it gets one thing only; each branch ends at a bulk hand that takes anything
+    for y, w in ((-2, None), (-1, "carbon"), (0, "carbon"), (1, "iron-ore"), (2, None)): h.hand(-5, y, E, w, name="stack-inserter" if w else "bulk-inserter")
     for x in (-19, -16, -13): beacon(h, x, -9); beacon(h, x, 7)
     P = {}
     # ---- fuel and oxidizer, off the product belt
