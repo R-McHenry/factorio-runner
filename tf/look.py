@@ -18,3 +18,6 @@ if __name__ == "__main__":
     print("a minute made/used:", flow("iron-ore","copper-ore","coal","stone","iron-plate","copper-plate","steel-plate","iron-gear-wheel","electronic-circuit","automation-science-pack","logistic-science-pack","chemical-science-pack"))
     bad(); print("ghosts", ghosts()); print("stock", stock())
     print("enemies killed/lost:", lua("local k=F.get_kill_count_statistics(S) local n=0 for a,b in pairs(k.input_counts) do n=n+b end local m=0 for a,b in pairs(k.output_counts) do m=m+b end P(n,m,'evolution',game.forces.enemy.get_evolution_factor(S))"))
+def load(n=12, prec="one_minute"):
+    """MW made and used on the main grid, by machine"""
+    return jl(f"""local p=S.find_entities_filtered{{name='roboport'}}[1] local q=S.find_entities_filtered{{type='electric-pole',position=p.position,radius=30}}[1] local st=q.electric_network_statistics local r={{}} for _,c in pairs{{'input','output'}} do local t={{}} for k in pairs(c=='input' and st.input_counts or st.output_counts) do local n=type(k)=='string' and k or k t[#t+1]={{n,math.floor(st.get_flow_count{{name=n,category=c,precision_index=defines.flow_precision_index.{prec},count=false}}*60/1e4)/100}} end table.sort(t,function(a,b) return a[2]>b[2] end) local o={{}} for i=1,math.min({n},#t) do o[i]=t[i][1]..' '..t[i][2] end r[c]=o end R=r""")

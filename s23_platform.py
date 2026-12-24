@@ -40,8 +40,8 @@ def keel_rules():
         e.get_wire_connector(C,true).connect_to(hub.get_wire_connector(C,true)) local b=e.get_or_create_control_behavior() b.circuit_enable_disable=true
         b.circuit_condition={first_signal={type='item',name=name},comparator='<',constant=k} end
       local L=s.find_entities_filtered{name='asteroid-collector'}
-      for _,e in pairs(L) do if #L==1 then e.set_filter(1,'carbonic-asteroid-chunk') e.set_filter(2,'oxide-asteroid-chunk') else e.set_filter(1,e.position.x<0 and 'carbonic-asteroid-chunk' or 'oxide-asteroid-chunk') e.set_filter(2,nil) end end
-      rule(-2.5,-4.5,'carbonic-asteroid-chunk',40) rule(2.5,-4.5,'oxide-asteroid-chunk',40) rule(4.5,.5,'carbon',400) rule(-4.5,.5,'ice',400) P(#L)""")
+      for _,e in pairs(L) do if #L==1 then e.set_filter(1,'oxide-asteroid-chunk') else e.set_filter(1,e.position.x<0 and 'carbonic-asteroid-chunk' or 'oxide-asteroid-chunk') e.set_filter(2,nil) end end
+      rule(-2.5,-4.5,'carbonic-asteroid-chunk',4) rule(2.5,-4.5,'oxide-asteroid-chunk',8) rule(4.5,.5,'carbon',150) rule(-4.5,.5,'ice',300) P(#L)""")
 def keel():
     return jl(PL + "local r={hub={},ghosts={},state={},tiles=s.count_tiles_filtered{name='space-platform-foundation'}} for _,c in pairs(pl.hub.get_inventory(defines.inventory.hub_main).get_contents()) do r.hub[c.name]=c.count end for _,e in pairs(s.find_entities_filtered{type={'entity-ghost','tile-ghost'}}) do r.ghosts[e.ghost_name]=(r.ghosts[e.ghost_name] or 0)+1 end for _,e in pairs(s.find_entities_filtered{force=F}) do if e.type~='entity-ghost' and e.type~='tile-ghost' then local k=e.name..':'..(e.status or '') r.state[k]=(r.state[k] or 0)+1 end end R=r")
 def launch():
@@ -56,6 +56,10 @@ def war_pods():
 def plain_pods():
     """what the pods with plain chests get, asked anew"""
     feed(30,12,{"explosives":200,"iron-plate":500,"steel-plate":50,"firearm-magazine":100,"copper-plate":100,"electronic-circuit":10}); feed(39,12,{"steel-plate":20,"processing-unit":10,"electric-engine-unit":16,"low-density-structure":20,"explosives":120,"rocket":60})
+def pad_asks(items):
+    """what the landing pad calls down from Keel. Chunks take a hub slot each, so a surplus is called down too"""
+    L = " ".join(f"c.set_slot({i+1},{{value={{type='item',name='{k}',quality='normal',comparator='='}},min={n}}})" for i, (k, n) in enumerate(items.items()))
+    return lua("local e=S.find_entities_filtered{name='cargo-landing-pad'}[1] local pt for _,q in pairs(e.get_logistic_point()) do if q.mode==defines.logistic_mode.requester or q.mode==defines.logistic_mode.buffer then pt=q end end local c=pt.get_section(1) or pt.add_section() for i=c.filters_count,1,-1 do c.clear_slot(i) end " + L + " P('asks')")
 def rocket_with(items):
     """the spider's robots load the ready rocket {item: count} (a slot for every stack) and it goes up"""
     L, slot = [], 0
