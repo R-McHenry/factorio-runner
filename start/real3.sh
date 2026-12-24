@@ -5,5 +5,5 @@ cd "$(dirname "$0")/.."; F=${1:-.game/real3}; R="python start/real.py $F"; T=$(c
 $R power; $R until pad 5; $R silos; $R until pad 6; $R platform; $R run 60s
 $R hull stage1; $R until ship 40
 $R order wake; $R run 90s; $R barrels 12
-$R order wake+rest; $R hull ship; $R until ship 60; $R sulfur; $R limit 250
-$R order wake+rest+raw; $R ready 1500 30; $R rockets 100; $R ready 1500 6; $R depart; $R fly 30s 900 20 leg
+$R order wake+rest; $R hull ship; $R until ship 60; $R sulfur 700 2500; $R limit 250
+$R order wake+rest+raw; $R ready 1500 30; $R rockets 100; $R depart; $R fly 30s 900 20 leg

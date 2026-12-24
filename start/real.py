@@ -70,25 +70,25 @@ rcon.print((n==0 and lo>0.8 and i.get_item_count("explosive-rocket")>=%d and "RE
 @step
 def ready():
     """FOLDER ready ROCKETS MINUTES: waits until the spares are aboard, the engines' tanks full and so many rockets made"""
-    want = [dict(name=n, quality=q, want=w) for n, q, w in (("space-platform-foundation", "normal", 3900), ("stone-wall", "legendary", 3900), ("railgun-turret", "legendary", 120), ("repair-pack", "normal", 3000), ("carbon", "normal", 2850), ("thruster", "legendary", 40))]
+    want = [dict(name=n, quality=q, want=w) for n, q, w in (("space-platform-foundation", "normal", 3900), ("stone-wall", "legendary", 2900), ("railgun-turret", "legendary", 190), ("repair-pack", "normal", 4400), ("carbon", "normal", 1000), ("thruster", "legendary", 40))]
     for i in range(int(sys.argv[4])):
         go("60s"); a = lua(READY % (json.dumps(want), int(sys.argv[3]))); print(a, flush=True)
         if a.startswith("READY"): break
 @step
 def rockets(): print(lua(open(HERE + '/rockets.lua').read() % int(sys.argv[3])))
 @step
-def sulfur(): print(lua(open(HERE + '/sulfur.lua').read()))      # carbon and sulfur come from one crusher: a full sulfur store must not stop the carbon
+def sulfur(): print(lua(open(HERE + '/sulfur.lua').read() % (int(sys.argv[3]), int(sys.argv[4]))))      # FOLDER sulfur S C: the two limits of the carbon crushers
 @step
 def depart(): print(lua(ROUTE))
 FLY = SHIP + r'''local s=p.surface local g,t=0,0 for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) do if e.type=="tile-ghost" then t=t+1 else g=g+1 end end local i=p.hub.get_inventory(1) local dry={} for _,e in pairs(s.find_entities_filtered{type="ammo-turret"}) do if e.get_inventory(defines.inventory.turret_ammo).is_empty() then dry[e.name]=(dry[e.name] or 0)+1 end end local c=p.space_connection
-local st={} for k,v in pairs(defines.space_platform_state) do st[v]=k end rcon.print("tick "..game.tick.." "..st[p.state].." at "..tostring(p.space_location and p.space_location.name).." on "..tostring(c and c.name).." d "..string.format("%%.4f",p.distance or 0).." v "..math.floor(p.speed*60).." tiles "..s.count_tiles_filtered{name="space-platform-foundation"}.." lost "..g.."+"..t.." hub "..p.hub.health.." rounds "..i.get_item_count("railgun-ammo").." rockets "..i.get_item_count("explosive-rocket").." mags "..i.get_item_count("firearm-magazine").." Fe "..i.get_item_count("iron-ore").." C "..i.get_item_count("carbon").." Cu "..i.get_item_count("copper-ore").." floor "..i.get_item_count("space-platform-foundation").." walls "..i.get_item_count{name="stone-wall",quality="legendary"}.." rails "..i.get_item_count{name="railgun-turret",quality="legendary"}.." repair "..i.get_item_count("repair-pack").." dry "..serpent.line(dry,{comment=false}))'''
+local st={} for k,v in pairs(defines.space_platform_state) do st[v]=k end rcon.print("tick "..game.tick.." "..st[p.state].." at "..tostring(p.space_location and p.space_location.name).." on "..tostring(c and c.name).." d "..string.format("%%.4f",p.distance or 0).." v "..math.floor(p.speed*60).." tiles "..s.count_tiles_filtered{name="space-platform-foundation"}.." lost "..g.."+"..t.." hub "..p.hub.health.." rounds "..i.get_item_count("railgun-ammo").." rockets "..i.get_item_count("explosive-rocket").." mags "..i.get_item_count("firearm-magazine").." Fe "..i.get_item_count("iron-ore").." C "..i.get_item_count("carbon").." Cu "..i.get_item_count("copper-ore").." floor "..i.get_item_count("space-platform-foundation").." walls "..i.get_item_count{name="stone-wall",quality="legendary"}.." rails "..i.get_item_count{name="railgun-turret",quality="legendary"}.." S "..i.get_item_count("sulfur").." free "..i.count_empty_stacks().." repair "..i.get_item_count("repair-pack").." dry "..serpent.line(dry,{comment=false}))'''
 @step
 def fly():
     """FOLDER fly STEP COUNT: lets the game run and writes a line a step to log.txt"""
     edge = False
     for i in range(int(sys.argv[4])):
         go(sys.argv[3]); lua(open(HERE + '/tend.lua').read()); a = lua(FLY.replace("%%", "%")); print(a, flush=True); open(f"/tmp/fly.{os.path.basename(F)}", "a").write(a + "\n")
-        if not edge and "on solar-system-edge-shattered-planet" in a: edge = True; print(lua(open(HERE + '/rockets.lua').read() % 2000), lua(WIRE % (1000, 1000)), flush=True)      # rocks enough from here on: make rockets again, full throttle
+        if not edge and "on solar-system-edge-shattered-planet" in a: edge = True; print(lua(open(HERE + '/rockets.lua').read() % 2000), lua(open(HERE + '/sulfur.lua').read() % (1000, 400)), flush=True)      # rocks enough from here on: make rockets again; carbon back to its limit, or it fills the hub and the ammunition can not come in
         if "no hub" in a or "at shattered" in a: break
         if len(sys.argv) > 5 and i % int(sys.argv[5]) == int(sys.argv[5]) - 1 and " lost 0+" in a: fk("sim", "save", sys.argv[6] + "abc"[i // int(sys.argv[5]) % 3], "--folder", F)      # a player's own saves, three in turn
 HUB = SHIP + r'''local s=p.surface local c={} local n=0 for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost","item-request-proxy"}}) do local k=e.type=="item-request-proxy" and "requests" or e.ghost_name c[k]=(c[k] or 0)+1 n=n+1 end
