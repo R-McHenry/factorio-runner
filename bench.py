@@ -49,6 +49,7 @@ class Shop:
         run={}
         while todo or run:
             S=s.state(); st=g.stock()
+            for i,n in g.owed().items(): st[i]=st.get(i,0)-n
             for k,(r,c,f0) in list(run.items()):
                 q=S[k]
                 if q and q['f']-f0>=c and q['o']==0 and not q['c']: del run[k]

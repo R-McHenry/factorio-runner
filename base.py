@@ -305,6 +305,7 @@ def blue(B=166,n=11,m=10):
     a=tap('steel',B-10); lanes(B-4,-8,E,L=((B-8,-7),E),R=(a,E)); w.route((B-17,-7),E,(B-2,-9),E)
     # packs
     w.route((B-1,-2),W,(B-2,3),S); w.b(B-2,4,E,1); w.route((160,11),E,(B-3,4),E)
+    w.take(LX-1,LY+5); w.put(SP,LX-2,LY+4)                  # a lab pole makes room for the second belt
     w.route((B-1,11),W,(LX-1,LY+5),E)
 S7=[port_moved,lambda:(redcirc(),w.poles(SP)),lambda:(blue(),w.poles(SP))]
 S6=[lambda:(oil(),w.poles(SP))]
