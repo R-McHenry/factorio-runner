@@ -1,0 +1,23 @@
+fkp 3 fr2
+e fr21 requester-chest -21,33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"battery","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":12,"index":4,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":40,"index":5,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":60,"index":6,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":120,"index":7,"name":"rail","quality":"normal"},{"comparator":"=","count":6,"index":8,"name":"electric-furnace","quality":"normal"},{"comparator":"=","count":6,"index":9,"name":"productivity-module","quality":"normal"}],"index":1}]}'
+e fr22 assembling-machine-2 -21,30 recipe=flying-robot-frame
+e fr23 inserter -21,32 S
+e fr24 inserter -23,30 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+e fr25 assembling-machine-2 -18,33 recipe=flying-robot-frame
+e fr26 inserter -20,33 W
+e fr27 inserter -18,35 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+e fr28 assembling-machine-2 -21,36 recipe=electric-furnace
+e fr29 inserter -21,34
+e fr210 inserter -19,36 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"electric-furnace","type":"item"}}'
+e fr211 assembling-machine-2 -24,33 recipe=production-science-pack
+e fr212 inserter -22,33 E
+e fr213 inserter -24,31 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"production-science-pack","type":"item"}}'
+e fr214 passive-provider-chest -18,36
+e fr215 passive-provider-chest -24,30
+e fr216 medium-electric-pole -23,31
+e fr217 medium-electric-pole -19,35
+e labq211 medium-electric-pole -26,25
+e advs317 medium-electric-pole -28,34
+w 0 copper fr217 fr216
+w 0 copper fr216 advs317
+w 0 copper fr216 labq211

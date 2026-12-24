@@ -1,2 +1,5 @@
 fkp 3 chests
-e chests1 inserter -16,-5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"steel-chest","type":"item"}}'
+e chests1 inserter -14,-3 S
+e chests2 inserter -16,-5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"steel-chest","type":"item"}}'
+e chests3 inserter -15,-2 E
+e chests4 inserter -17,-4 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"passive-provider-chest","type":"item"}}'

@@ -52,3 +52,6 @@ s = Site(); f = s.layer("providers"); f.add("inserter", -17, -4, "S", **below("p
 # modules: the production bench's east machine (electric furnaces, ten in store) makes productivity modules too. `recipe @-20,-5 assembling-machine-2 productivity-module`; back with prod.fkp and the old recipe
 s = Site(); f = s.layer("modules")
 f.quad(-23, -5, {"N": ("rail", 300), "E": ("productivity-module", 40), "S": ("productivity-module", 40), "W": ("production-science-pack", 200)}, {"stone": 50, "steel-plate": 60, "iron-stick": 50, "advanced-circuit": 40, "stone-brick": 40, "electronic-circuit": 40, "rail": 60, "electric-furnace": 4, "productivity-module": 4}, asm="assembling-machine-2"); f.write()
+
+# speeds: the second production block's west machine makes speed modules for the melters. `recipe @-44,-8 assembling-machine-2 speed-module`
+s = Site(); f = s.layer("speeds"); f.add("inserter", -44, -10, "S", **below("speed-module", 16)); f.write()

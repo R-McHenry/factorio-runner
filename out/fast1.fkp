@@ -1,0 +1,3 @@
+fkp 3 fast1
+e circ244 foundry -55,-72 S recipe=casting-copper-cable items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e fnd151 foundry -16,-46 S recipe=molten-copper-from-lava items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'

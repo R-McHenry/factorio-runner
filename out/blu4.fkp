@@ -1,0 +1,19 @@
+fkp 3 blu4
+e blu41 requester-chest -32,44 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"sulfur","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"engine-unit","quality":"normal"}],"index":1}]}'
+e blu42 assembling-machine-2 -32,41 recipe=chemical-science-pack
+e blu43 inserter -32,43 S
+e blu44 inserter -34,41 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e blu45 assembling-machine-2 -29,44 recipe=chemical-science-pack
+e blu46 inserter -31,44 W
+e blu47 inserter -29,46 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e blu48 assembling-machine-2 -32,47 recipe=chemical-science-pack
+e blu49 inserter -32,45
+e blu410 inserter -30,47 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e blu411 assembling-machine-2 -35,44 recipe=chemical-science-pack
+e blu412 inserter -33,44 E
+e blu413 inserter -35,42 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e blu414 passive-provider-chest -29,47
+e blu415 passive-provider-chest -35,41
+e blu416 medium-electric-pole -34,42
+e blu417 medium-electric-pole -30,46
+w 0 copper blu417 blu416

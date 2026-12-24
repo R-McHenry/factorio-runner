@@ -11,9 +11,13 @@ def every(layer, ent): return [(layer, " ".join(r.split()[2:4])) for r in open(o
 SETS["mods4"] = [x for q in ("labq1", "labq2", "labq3", "labq4") for x in every(q, "lab")]      # a lab with two gives 8% more science for the same packs
 SETS["mods5"] = every("labrows", "lab")
 SETS["mods6"] = [x for q in ("blu2", "blu3") for x in every(q, "assembling-machine-2") if "chemical" in next(r for r in open(os.path.join(OUT, x[0] + ".fkp")) if f" {x[1]} " in r)] + [x for q in ("advs3", "advs4") for x in every(q, "assembling-machine-2")]
+SETS["fast1"] = [("circ2", "foundry -55,-72"), ("fnd1", "foundry -16,-46")]      # speed modules: the cable of the west and the copper of the east ran flat out
+SETS["fast2"] = [("circ", "foundry 20,-56"), ("fnd1", "foundry -24,-46")]
+SETS["fast3"] = [(q, k) for q in ("circ", "circ2") for l, k in every(q, "assembling-machine-2")]
+SETS["fast4"] = [("metal2", "foundry -36,-46")]
 for n, L in SETS.items():
     R = []
     for l, k in L:
         r = next(r.rstrip("\n") for r in open(os.path.join(OUT, l + ".fkp")) if r.startswith("e ") and k in r and len(r.split()) > 3 and " ".join(r.split()[2:4]) == k)
-        e = k.split()[0]; R.append(r + " items=" + J(CAT.module_requests(e, ["productivity-module"] * CAT.module_slots(e))))
+        e = k.split()[0]; R.append(r + " items=" + J(CAT.module_requests(e, ["speed-module" if n.startswith("fast") else "productivity-module"] * CAT.module_slots(e))))
     open(os.path.join(OUT, n + ".fkp"), "w").write(f"fkp 3 {n}\n" + "\n".join(R) + "\n"); print(n, len(R))
