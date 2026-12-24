@@ -1,0 +1,276 @@
+# robots first, the ship goes on: its starter pack, its engine and its pieces from the benches; the floor by rocket
+from s19
+on f0 repeat 5m when time >= 6m do carry coal 11 in @43,46 --name burner-mining-drill
+on f1 repeat 5m when time >= 6m do carry coal 11 in @45,50 --name burner-mining-drill
+on f2 repeat 5m when time >= 6m do carry coal 11 in @-13,72 --name burner-mining-drill
+on f3 repeat 5m when time >= 6m do carry coal 11 in @-10,72 --name burner-mining-drill
+on f4 repeat 5m when time >= 6m do carry coal 11 in @-7,72 --name burner-mining-drill
+on f5 repeat 5m when time >= 6m do carry coal 11 in @-9,68 --name burner-mining-drill
+on f6 repeat 5m when time >= 6m do carry coal 11 in @-6,68 --name burner-mining-drill
+on f7 repeat 5m when time >= 6m do carry coal 11 in @-41,32 --name burner-mining-drill
+on f8 repeat 5m when time >= 6m do carry coal 11 in @-44,32 --name burner-mining-drill
+on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining-drill
+on study repeat 6m when time >= 6m do research logistics logistic-science-pack steel-processing automation-2 electric-energy-distribution-1 engine fluid-handling oil-gathering advanced-material-processing gun-turret plastics sulfur-processing advanced-circuit chemical-science-pack stone-wall military explosives space-platform-thruster planet-discovery-vulcanus logistic-system weapon-shooting-speed-1 weapon-shooting-speed-2 fast-inserter flammables battery concrete research-speed-1 advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel advanced-material-processing-2 rocket-silo research-speed-2 mining-productivity-1 solar-energy modules speed-module worker-robots-speed-2 military-2 military-science-pack logistics-2 bulk-inserter research-speed-3 productivity-module mining-productivity-2 electric-energy-accumulators uranium-mining utility-science-pack landfill inserter-capacity-bonus-1 electric-energy-distribution-2 radar laser
+on g0 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @28,-66 --name gun-turret
+on g1 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @31,-66 --name gun-turret
+on g2 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @28,-62 --name gun-turret
+on g3 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @31,-62 --name gun-turret
+on g4 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @62,-51 --name gun-turret
+on g5 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @66,-52 --name gun-turret
+on g6 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @62,-48 --name gun-turret
+on g7 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @66,-48 --name gun-turret
+on g8 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @-58,-26 --name gun-turret
+on g9 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @-54,-26 --name gun-turret
+on g10 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @-58,-22 --name gun-turret
+on g11 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @-54,-22 --name gun-turret
+on g12 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @-76,22 --name gun-turret
+on g13 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @-72,22 --name gun-turret
+on g14 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @-76,26 --name gun-turret
+on g15 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @-72,26 --name gun-turret
+on g16 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @82,-14 --name gun-turret
+on g17 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @86,-14 --name gun-turret
+on g18 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @82,-10 --name gun-turret
+on g19 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @86,-10 --name gun-turret
+on g20 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @74,58 --name gun-turret
+on g21 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @78,58 --name gun-turret
+on g22 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @74,62 --name gun-turret
+on g23 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @78,62 --name gun-turret
+on g24 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @-76,66 --name gun-turret
+on g25 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @-72,66 --name gun-turret
+on g26 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @-78,66 --name gun-turret
+on g27 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @-72,64 --name gun-turret
+on g28 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @-12,98 --name gun-turret
+on g29 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @-8,98 --name gun-turret
+on g30 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @-12,100 --name gun-turret
+on g31 repeat 20m when time >= 4h45m do carry firearm-magazine 10 in @-7,100 --name gun-turret
+on gw0 repeat 10m when time >= 10h do carry firearm-magazine 10 in @-162,70 --name gun-turret
+on gw1 repeat 10m when time >= 10h do carry firearm-magazine 10 in @-162,88 --name gun-turret
+on gw2 repeat 10m when time >= 10h do carry firearm-magazine 10 in @-140,66 --name gun-turret
+on gw3 repeat 10m when time >= 10h do carry firearm-magazine 10 in @-138,100 --name gun-turret
+on gw4 repeat 10m when time >= 10h do carry firearm-magazine 10 in @270,-72 --name gun-turret
+on gw5 repeat 10m when time >= 10h do carry firearm-magazine 10 in @310,-66 --name gun-turret
+on gw6 repeat 10m when time >= 10h do carry firearm-magazine 10 in @308,-38 --name gun-turret
+on gw7 repeat 10m when time >= 10h do carry firearm-magazine 10 in @270,-36 --name gun-turret
+on gw8 repeat 10m when time >= 10h do carry firearm-magazine 10 in @150,-46 --name gun-turret
+on gw9 repeat 10m when time >= 10h do carry firearm-magazine 10 in @150,6 --name gun-turret
+on gw10 repeat 10m when time >= 10h do carry firearm-magazine 10 in @50,-110 --name gun-turret
+on gw11 repeat 10m when time >= 10h do carry firearm-magazine 10 in @54,-110 --name gun-turret
+on gw12 repeat 10m when time >= 10h do carry firearm-magazine 10 in @60,-110 --name gun-turret
+on gw13 repeat 10m when time >= 10h do carry firearm-magazine 10 in @66,-110 --name gun-turret
+on gw14 repeat 10m when time >= 10h do carry firearm-magazine 10 in @72,-108 --name gun-turret
+on gw15 repeat 10m when time >= 10h do carry firearm-magazine 10 in @76,-105 --name gun-turret
+on gw16 repeat 10m when time >= 10h do carry firearm-magazine 10 in @82,-98 --name gun-turret
+on gw17 repeat 10m when time >= 10h do carry firearm-magazine 10 in @82,-92 --name gun-turret
+on gw18 repeat 10m when time >= 10h do carry firearm-magazine 10 in @80,-86 --name gun-turret
+on gw19 repeat 10m when time >= 10h do carry firearm-magazine 10 in @46,-108 --name gun-turret
+on gw20 repeat 10m when time >= 10h do carry firearm-magazine 10 in @44,-100 --name gun-turret
+on gw21 repeat 10m when time >= 10h do carry firearm-magazine 10 in @69,-78 --name gun-turret
+on gw22 repeat 10m when time >= 10h do carry firearm-magazine 10 in @75,-78 --name gun-turret
+on gw23 repeat 10m when time >= 10h do carry firearm-magazine 10 in @44,-160 --name gun-turret
+on gw24 repeat 10m when time >= 10h do carry firearm-magazine 10 in @46,-140 --name gun-turret
+on gw25 repeat 10m when time >= 10h do carry firearm-magazine 10 in @28,-140 --name gun-turret
+on gw26 repeat 10m when time >= 10h do carry firearm-magazine 10 in @30,-160 --name gun-turret
+on gw27 repeat 10m when time >= 10h do carry firearm-magazine 10 in @46,-124 --name gun-turret
+on gw28 repeat 10m when time >= 10h do carry firearm-magazine 10 in @28,-120 --name gun-turret
+on spent repeat 15m when time >= 5h do carry depleted-uranium-fuel-cell 50 out @-12,-14 --name nuclear-reactor --inventory burnt_result
+on crew repeat 5m when have construction-robot >= 5 do carry construction-robot 5 in @8,8 --name roboport
+on irona repeat 1m when have iron-plate >= 100 do carry iron-plate 100 in @2,44 --name assembling-machine-2
+on ironf repeat 1m when have iron-plate >= 800 do carry iron-plate 100 in @-23,-10 --name assembling-machine-1
+on ironb repeat 6m when have iron-plate >= 300 do carry iron-plate 50 in @0,33 --name assembling-machine-1
+on ironc repeat 6m when have iron-plate >= 300 do carry iron-plate 50 in @3,36 --name assembling-machine-1
+on irond repeat 20m when have iron-plate >= 300 do carry iron-plate 50 in @0,39 --name assembling-machine-1
+on irone repeat 20m when have iron-plate >= 300 do carry iron-plate 50 in @-3,36 --name assembling-machine-1
+on white repeat 10m when have space-science-pack >= 20 do game --file lua/first.lua space-platform-thruster logistic-system planet-discovery-vulcanus
+on cabl0 repeat 1m when have copper-cable >= 2500 do carry copper-cable 200 in @-48,19 --name assembling-machine-2
+on cabl1 repeat 1m when have copper-cable >= 2500 do carry copper-cable 200 in @-39,2 --name assembling-machine-2
+on cabl2 repeat 1m when have copper-cable >= 2500 do carry copper-cable 200 in @-18,21 --name assembling-machine-2
+on cabl3 repeat 1m when have copper-cable >= 2500 do carry copper-cable 200 in @23,-70 --name assembling-machine-2
+on conc1 repeat 6m when time >= 7h55m do carry iron-ore 20 in @-4,-68 --name assembling-machine-2
+on conc2 repeat 6m when time >= 7h55m do carry stone-brick 100 in @-4,-68 --name assembling-machine-2
+on sh_f10 repeat 1m when have iron-plate >= 800 do carry iron-plate 100 in @58,12 --name assembling-machine-2
+on sh_f1o repeat 1m when time >= 11h do carry firearm-magazine 40 out @58,12 --name assembling-machine-2
+on sh_f20 repeat 2m when have iron-plate >= 800 do carry iron-plate 100 in @62,12 --name assembling-machine-2
+on sh_f21 repeat 2m when time >= 11h do carry copper-plate 50 in @62,12 --name assembling-machine-2
+on sh_f22 repeat 2m when time >= 11h do carry iron-gear-wheel 50 in @62,12 --name assembling-machine-2
+on sh_f2o repeat 2m when time >= 11h do carry gun-turret 10 out @62,12 --name assembling-machine-2
+on sh_f30 repeat 1m when have iron-plate >= 800 do carry iron-plate 100 in @62,9 --name assembling-machine-2
+on sh_f3o repeat 1m when time >= 11h do carry iron-gear-wheel 50 out @62,9 --name assembling-machine-2
+on sh_pi0 repeat 3m when time >= 11h do carry copper-plate 45 in @58,16 --name assembling-machine-2
+on sh_pi1 repeat 3m when time >= 11h do carry steel-plate 25 in @58,16 --name assembling-machine-2
+on sh_pi2 repeat 3m when time >= 11h do carry firearm-magazine 45 in @58,16 --name assembling-machine-2
+on sh_pio repeat 3m when time >= 11h do carry piercing-rounds-magazine 45 out @58,16 --name assembling-machine-2
+on sh_g10 repeat 3m when time >= 11h do carry coal 50 in @62,16 --name assembling-machine-2
+on sh_g11 repeat 3m when have iron-plate >= 800 do carry iron-plate 25 in @62,16 --name assembling-machine-2
+on sh_g1o repeat 3m when time >= 11h do carry grenade 10 out @62,16 --name assembling-machine-2
+on sh_g20 repeat 3m when time >= 11h do carry copper-plate 45 in @58,5 --name assembling-machine-2
+on sh_g21 repeat 3m when time >= 11h do carry steel-plate 25 in @58,5 --name assembling-machine-2
+on sh_g22 repeat 3m when time >= 11h do carry firearm-magazine 45 in @58,5 --name assembling-machine-2
+on sh_g2o repeat 3m when time >= 11h do carry piercing-rounds-magazine 45 out @58,5 --name assembling-machine-2
+on sh_wa0 repeat 3m when time >= 11h do carry stone-brick 100 in @62,5 --name assembling-machine-2
+on sh_wao repeat 3m when time >= 11h do carry stone-wall 40 out @62,5 --name assembling-machine-2
+on sh_m10 repeat 2m when time >= 11h do carry piercing-rounds-magazine 10 in @58,9 --name assembling-machine-2
+on sh_m11 repeat 2m when time >= 11h do carry grenade 10 in @58,9 --name assembling-machine-2
+on sh_m12 repeat 2m when time >= 11h do carry stone-wall 20 in @58,9 --name assembling-machine-2
+on sh_m1o repeat 2m when time >= 11h do carry military-science-pack 20 out @58,9 --name assembling-machine-2
+on lab0 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @8,-51 --name lab
+on lab1 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @11,-51 --name lab
+on lab2 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @14,-51 --name lab
+on lab3 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @17,-51 --name lab
+on lab4 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @20,-51 --name lab
+on lab5 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @23,-51 --name lab
+on lab6 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @26,-51 --name lab
+on lab7 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @29,-51 --name lab
+on lab8 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @4,-21 --name lab
+on lab9 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @7,-21 --name lab
+on lab10 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @10,-21 --name lab
+on lab11 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @13,-21 --name lab
+on lab12 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @16,-21 --name lab
+on lab13 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @19,-21 --name lab
+on lab14 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @22,-21 --name lab
+on lab15 repeat 5m when have military-science-pack >= 100 do carry military-science-pack 5 in @25,-21 --name lab
+on arm0 repeat 10m when have piercing-rounds-magazine >= 60 do game --file ../spine/lua/arm.lua 5,-230,65,-145 piercing-rounds-magazine=30
+on arm1 repeat 10m when have piercing-rounds-magazine >= 60 do game --file ../spine/lua/arm.lua 26,-125,90,-70 piercing-rounds-magazine=30
+on arm2 repeat 10m when have piercing-rounds-magazine >= 60 do game --file ../spine/lua/arm.lua 262,-80,320,-28 piercing-rounds-magazine=30
+on arm3 repeat 10m when have piercing-rounds-magazine >= 60 do game --file ../spine/lua/arm.lua 145,-50,155,12 piercing-rounds-magazine=30
+on arm4 repeat 10m when have piercing-rounds-magazine >= 60 do game --file ../spine/lua/arm.lua 60,-76,140,-42 piercing-rounds-magazine=30
+on arm5 repeat 10m when have piercing-rounds-magazine >= 60 do game --file ../spine/lua/arm.lua 196,-55,250,-30 piercing-rounds-magazine=30
+game --file lua/limit.lua 0 35 transport-belt 2000
+game --file lua/limit.lua 24 43 underground-belt 300
+game --file lua/limit.lua 24 41 splitter 50
+game --file lua/limit.lua 1 36 inserter 300
+game --file lua/limit.lua -24 2 pipe 300
+game --file lua/limit.lua -23 3 pipe-to-ground 150
+game --file lua/limit.lua -25 3 long-handed-inserter 100
+game --file lua/limit.lua 0 37 assembling-machine-1 40
+game --file lua/limit.lua -1 36 electric-mining-drill 40
+game --file lua/limit.lua 23 42 stone-furnace 48
+game --file lua/limit.lua -26 -9 assembling-machine-2 50
+game --file lua/limit.lua 17 -69 processing-unit 60
+game --file lua/limit.lua -48 -12 electric-engine-unit 400
+game --file lua/limit.lua 30 -59 rocket-fuel 200
+game --file lua/limit.lua 31 -58 low-density-structure 200
+game --file lua/limit.lua 0 -61 concrete 1500
+game --file lua/limit.lua 33 -51 advanced-circuit 300
+recipe @62,12 assembling-machine-2 gun-turret
+recipe @58,5 assembling-machine-2 piercing-rounds-magazine
+
+[ decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 flying-robot-frame
+  at +90s
+  h1: paste inserter @25,3 W ghosts
+  when built h1
+  request @24,3 requester-chest steel-plate=10 battery=20 electronic-circuit=30 electric-engine-unit=10
+  game --file lua/limit.lua 29 3 flying-robot-frame 100
+  when made flying-robot-frame >= 100
+  warn "b1: 100 flying-robot-frame"
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 logistic-robot
+  at +90s
+  h2: paste inserter @25,3 W ghosts
+  when built h2
+  request @24,3 requester-chest flying-robot-frame=20 advanced-circuit=40
+  game --file lua/limit.lua 29 3 logistic-robot 40
+  when made logistic-robot >= 40
+  warn "b1: 40 logistic-robot"
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 solar-panel
+  at +90s
+  h3: paste inserter @25,3 W ghosts
+  when built h3
+  request @24,3 requester-chest copper-plate=50 steel-plate=50 electronic-circuit=150
+  game --file lua/limit.lua 29 3 solar-panel 30
+  when made solar-panel >= 30
+  warn "b1: 30 solar-panel"
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 flying-robot-frame
+  at +90s
+  h4: paste inserter @25,3 W ghosts
+  when built h4
+  request @24,3 requester-chest steel-plate=10 battery=20 electronic-circuit=30 electric-engine-unit=10
+  game --file lua/limit.lua 29 3 flying-robot-frame 160
+  when made flying-robot-frame >= 160
+  warn "b1: 160 flying-robot-frame"
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 logistic-robot
+  at +90s
+  h5: paste inserter @25,3 W ghosts
+  when built h5
+  request @24,3 requester-chest flying-robot-frame=20 advanced-circuit=40
+  game --file lua/limit.lua 29 3 logistic-robot 100
+  when made logistic-robot >= 100
+  warn "b1: 100 logistic-robot"
+]
+
+[ decon 26,9,26,9
+  recipe @26,11 assembling-machine-1 space-platform-foundation
+  at +90s
+  h6: paste inserter @26,9 N ghosts
+  when built h6
+  request @26,8 requester-chest steel-plate=200 copper-cable=200
+  game --file lua/limit.lua 26 13 space-platform-foundation 400000
+  when made space-platform-foundation >= 400000
+  warn "b2: 400000 space-platform-foundation"
+]
+[ decon 30,20,30,20
+  recipe @28,20 assembling-machine-1 roboport
+  at +90s
+  h7: paste inserter @30,20 E ghosts
+  when built h7
+  request @31,20 requester-chest steel-plate=45 iron-gear-wheel=45 advanced-circuit=45
+  game --file lua/limit.lua 26 20 roboport 15
+  when made roboport >= 15
+  warn "b3: 15 roboport"
+  decon 30,20,30,20
+  recipe @28,20 assembling-machine-1 space-platform-foundation
+  at +90s
+  h8: paste inserter @30,20 E ghosts
+  when built h8
+  request @31,20 requester-chest steel-plate=200 copper-cable=200
+  game --file lua/limit.lua 26 20 space-platform-foundation 400000
+  when made space-platform-foundation >= 400000
+  warn "b3: 400000 space-platform-foundation"
+]
+[ decon 25,26,25,26
+  recipe @27,26 assembling-machine-1 space-platform-foundation
+  at +90s
+  h9: paste inserter @25,26 W ghosts
+  when built h9
+  request @24,26 requester-chest steel-plate=200 copper-cable=200
+  game --file lua/limit.lua 29 26 space-platform-foundation 400000
+  when made space-platform-foundation >= 400000
+  warn "b4: 400000 space-platform-foundation"
+]
+[ decon 29,31,29,31
+  recipe @27,31 assembling-machine-1 copper-cable
+  at +90s
+  h10: paste inserter @29,31 E ghosts
+  when built h10
+  request @30,31 requester-chest copper-plate=200
+  game --file lua/limit.lua 25 31 copper-cable 1500
+]
+[ at +1m
+  paste out/mini.fkp @0,0 ghosts force
+  at +30s
+  game --file lua/queue.lua electric-energy-distribution-2 physical-projectile-damage-3 weapon-shooting-speed-3 logistic-system
+]
+
+[ when research electric-energy-distribution-2
+  recipe @62,12 assembling-machine-2 substation
+  at +1m
+  carry steel-plate 10 in @62,12 --name assembling-machine-2
+  carry copper-cable 6 in @62,12 --name assembling-machine-2
+  carry advanced-circuit 5 in @62,12 --name assembling-machine-2
+  when made substation >= 1
+  carry substation 1 out @62,12 --name assembling-machine-2
+  at +2m
+  recipe @62,12 assembling-machine-2 gun-turret
+]
+on robs repeat 5m when have logistic-robot >= 5 do carry logistic-robot 5 in @8,8 --name roboport
+on mail repeat 10m when time >= 11h do game --file lua/cancel.lua
+[ at +60m
+  save s19a
+  at +120m
+  save s19b
+  at +180m
+  save s19c ]
+end +181m

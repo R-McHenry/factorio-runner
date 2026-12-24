@@ -1,0 +1,13 @@
+import GunTurret from "defence.fk"
+g0 = GunTurret @(300, -74)
+g1 = GunTurret @(304, -74)
+g2 = GunTurret @(296, -74)
+g3 = GunTurret @(290, -74)
+g4 = GunTurret @(312, -70)
+g5 = GunTurret @(312, -62)
+g6 = GunTurret @(312, -56)
+g7 = GunTurret @(312, -50)
+g8 = GunTurret @(312, -44)
+g9 = GunTurret @(302, -36)
+g10 = GunTurret @(296, -36)
+g11 = GunTurret @(280, -74)

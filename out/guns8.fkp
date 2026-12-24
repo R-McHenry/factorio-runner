@@ -1,0 +1,37 @@
+fkp 3 guns8
+inst g0 module origin 300,-74 rot 0 box -1,-1,0,0
+inst g0/m literal origin 300,-74 rot 0
+inst g1 module origin 304,-74 rot 0 box -1,-1,0,0
+inst g1/m literal origin 304,-74 rot 0
+inst g2 module origin 296,-74 rot 0 box -1,-1,0,0
+inst g2/m literal origin 296,-74 rot 0
+inst g3 module origin 290,-74 rot 0 box -1,-1,0,0
+inst g3/m literal origin 290,-74 rot 0
+inst g4 module origin 312,-70 rot 0 box -1,-1,0,0
+inst g4/m literal origin 312,-70 rot 0
+inst g5 module origin 312,-62 rot 0 box -1,-1,0,0
+inst g5/m literal origin 312,-62 rot 0
+inst g6 module origin 312,-56 rot 0 box -1,-1,0,0
+inst g6/m literal origin 312,-56 rot 0
+inst g7 module origin 312,-50 rot 0 box -1,-1,0,0
+inst g7/m literal origin 312,-50 rot 0
+inst g8 module origin 312,-44 rot 0 box -1,-1,0,0
+inst g8/m literal origin 312,-44 rot 0
+inst g9 module origin 302,-36 rot 0 box -1,-1,0,0
+inst g9/m literal origin 302,-36 rot 0
+inst g10 module origin 296,-36 rot 0 box -1,-1,0,0
+inst g10/m literal origin 296,-36 rot 0
+inst g11 module origin 280,-74 rot 0 box -1,-1,0,0
+inst g11/m literal origin 280,-74 rot 0
+e g0/m/m gun-turret 300,-74
+e g1/m/m gun-turret 304,-74
+e g2/m/m gun-turret 296,-74
+e g3/m/m gun-turret 290,-74
+e g4/m/m gun-turret 312,-70
+e g5/m/m gun-turret 312,-62
+e g6/m/m gun-turret 312,-56
+e g7/m/m gun-turret 312,-50
+e g8/m/m gun-turret 312,-44
+e g9/m/m gun-turret 302,-36
+e g10/m/m gun-turret 296,-36
+e g11/m/m gun-turret 280,-74

@@ -190,10 +190,10 @@ e gh16/m/m gun-turret 244,-52
 e gh17/m/m gun-turret 67,-70
 e gh18/m/m gun-turret 64,-66
 e sh_f1/m/m assembling-machine-2 58,12 recipe=firearm-magazine
-e sh_f2/m/m assembling-machine-2 62,12 recipe=firearm-magazine
+e sh_f2/m/m assembling-machine-2 62,12 recipe=gun-turret
 e sh_f3/m/m assembling-machine-2 62,9 recipe=iron-gear-wheel
 e sh_g1/m/m assembling-machine-2 62,16 recipe=grenade
-e sh_g2/m/m assembling-machine-2 58,5 recipe=grenade
+e sh_g2/m/m assembling-machine-2 58,5 recipe=piercing-rounds-magazine
 e sh_m1/m/m assembling-machine-2 58,9 recipe=military-science-pack
 e sh_pi/m/m assembling-machine-2 58,16 recipe=piercing-rounds-magazine
 e sh_wa/m/m assembling-machine-2 62,5 recipe=stone-wall

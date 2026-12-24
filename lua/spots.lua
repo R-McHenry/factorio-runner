@@ -1,0 +1,1 @@
+local o={} for _,d in pairs(game.surfaces.nauvis.find_entities_filtered{name=ARGS.words[1],area={{tonumber(ARGS.kv.x0),tonumber(ARGS.kv.y0)},{tonumber(ARGS.kv.x1),tonumber(ARGS.kv.y1)}}}) do o[#o+1]=math.floor(d.position.x)..','..math.floor(d.position.y) end rcon.print(table.concat(o,' '))

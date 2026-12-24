@@ -414,7 +414,9 @@ gun16_16 = GunTurret @(30, -160)
 gun16_17 = GunTurret @(46, -124)
 gun16_18 = GunTurret @(28, -120)
 # --- day 17: a plant for explosives; robots bring its coal and sulfur and fetch what it makes
-boom = ChemPlant<recipe=explosives> @(-49, -6)
+boom = ChemPlant<recipe=explosives> @(12, -100)
+# the tenth iron row has plates to spare: to the gears of the red packs, and into a chest beside the workshop
+ironbox2 = Provider @(66, 12)
 
 # the long nets
 net water: pump.out -> plant.water
@@ -435,7 +437,7 @@ net red: red1.take, red2.take -> lab1.feed
 net stone: stone_d1.out, stone_d2.out -> kb_w.feed rate=0.4/s, stone0.fill rate=0.3/s
 net feore3: fe_e0.out, fe_f0.out, fe_e1.out, fe_f1.out, fe_e2.out, fe_f2.out, fe_e3.out, fe_f3.out -> fs3[0].ore_in
 net coal3: co_d3.out -> fs3[0].fuel_in, steel[0].fuel_in
-net feplate3: fs3[-1].p_out, fs10[-1].p_out -> steel[0].ore_in, gear2.feed, gi.feed rate=0.5/s, gb.feed rate=0.25/s, kb_n.feed rate=0.1/s, kb_s.feed rate=0.3/s
+net feplate3: fs3[-1].p_out, fs10[-1].p_out -> steel[0].ore_in, gear2.feed, gi.feed rate=0.5/s, gb.feed rate=0.25/s, kb_n.feed rate=0.1/s, kb_s.feed rate=0.3/s, gear1.feed, ironbox2.fill rate=3/s
 net steel: steel[-1].p_out -> steel0.fill, kc_s.feed rate=0.1/s, kd_s.feed rate=0.1/s, kd_w.feed rate=0.1/s, ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s, ke_s.feed rate=0.05/s, ke_w.feed rate=0.1/s
 net gear2: gear2.take -> gi.feed rate=0.5/s, gb.feed rate=0.25/s, kb_e.feed rate=0.1/s
 net gib: gi.take -> green1.feed, green2.feed, green3.feed, green4.feed, green5.feed, green6.feed
@@ -482,7 +484,7 @@ net feplate7: fs5[-1].p_out, fs8[-1].p_out -> ec3_1.feed, ec3_2.feed, gear7_1.fe
 net cable8: cab7_1.take, cab7_2.take, cab7_3.take -> ec3_1.feed, ec3_2.feed
 net circuit7: ec3_1.take, ec3_2.take -> gi.feed, rc1.feed, rc2.feed, rc3.feed, ee1.feed, ee2.feed, pu1.feed, pu2.feed
 net gear7: gear7_1.take -> gi.feed, gb.feed
-net water3: pump3.out -> rf1.in1, rf2.in1, rf3.in1, hc.in1, lc.in1, acid.in1, boom.in1
+net water3: pump3.out -> rf1.in1, rf2.in1, rf3.in1, hc.in1, lc.in1, acid.in1
 net heavy: rf1.out1, rf2.out1, rf3.out1 -> lub.in1, hc.in2, tank_h.fill
 net light: rf1.out2, rf2.out2, rf3.out2, hc.out1 -> lc.in2, tank_l.fill, solid.in1, rfu1.fin, rfu2.fin, solid2.in1, rfu3.fin, rfu4.fin, rfu5.fin, rfu6.fin
 net lube: lub.out1 -> ee1.fin, ee2.fin
@@ -496,7 +498,7 @@ net rocketstuff: lds1.take, lds2.take, lds3.take, lds4.take -> rocket.fill, silo
 net rfuel: rfu1.take, rfu2.take, rfu3.take, rfu4.take, rfu5.take, rfu6.take -> rocket.fill, silo.feed
 net pu: pu1.take, pu2.take, pu3.take, pu4.take -> pubox.fill, silo.feed
 net ee: ee1.take, ee2.take -> eebox.fill
-net water9: pump4.out -> conc.fin
+net water9: pump4.out -> conc.fin, boom.in1
 net conc: conc.take -> cbox.fill
 net white: pad.take -> labs2[0].i7
 net metal: pad.take2 -> labs2[0].i8

@@ -37,8 +37,8 @@ inst blue5 module origin 60,-32 rot 0 box -1,-1,1,1
 inst blue5/m literal origin 60,-32 rot 0
 inst blue6 module origin 53,-40 rot 0 box -1,-1,1,1
 inst blue6/m literal origin 53,-40 rot 0
-inst boom module origin 29,-95 rot 0 box -1,-1,1,1
-inst boom/m literal origin 29,-95 rot 0
+inst boom module origin 12,-100 rot 0 box -1,-1,1,1
+inst boom/m literal origin 12,-100 rot 0
 inst brick stack origin 46,-22 rot 0
 inst brick0 module origin 43,-13 rot 0 box 0,0,0,0
 inst brick0/m literal origin 43,-13 rot 0
@@ -3062,7 +3062,7 @@ e blue3/m/m assembling-machine-1 52,-35 recipe=chemical-science-pack
 e blue4/m/m assembling-machine-1 46,-34 recipe=chemical-science-pack
 e blue5/m/m assembling-machine-1 60,-32 recipe=chemical-science-pack
 e blue6/m/m assembling-machine-1 53,-40 recipe=chemical-science-pack
-e boom/m/m chemical-plant 29,-95 recipe=explosives
+e boom/m/m chemical-plant 12,-100 recipe=explosives
 e brick0/m/m storage-chest 43,-13
 e brick/0/c/3 transport-belt 45,-25 E
 e brick/0/c/4 transport-belt 46,-25 E
@@ -13133,18 +13133,31 @@ e ~water3/p32 pipe 19,-30 E net=water3
 e ~water3/p33 pipe 18,-30 E net=water3
 e ~water3/p34 pipe 17,-30 E net=water3
 e ~water3/p35 pipe 17,-42 E net=water3
-e ~water9/g0 pipe-to-ground -9,-68 net=water9
-e ~water9/g1 pipe-to-ground -9,-58 S net=water9
-e ~water9/p0 pipe -4,-70 E net=water9
-e ~water9/p1 pipe -5,-70 E net=water9
-e ~water9/p2 pipe -6,-70 E net=water9
-e ~water9/p3 pipe -7,-70 E net=water9
-e ~water9/p4 pipe -8,-70 E net=water9
-e ~water9/p5 pipe -9,-70 E net=water9
-e ~water9/p6 pipe -9,-69 E net=water9
-e ~water9/p7 pipe -9,-57 E net=water9
-e ~water9/p8 pipe -9,-56 E net=water9
-e ~water9/p9 pipe -9,-55 E net=water9
+e ~water9/g0 pipe-to-ground -8,-69 net=water9
+e ~water9/g1 pipe-to-ground -8,-59 S net=water9
+e ~water9/g2 pipe-to-ground 10,-102 E net=water9
+e ~water9/g3 pipe-to-ground 0,-102 W net=water9
+e ~water9/g4 pipe-to-ground -4,-101 net=water9
+e ~water9/g5 pipe-to-ground -4,-91 S net=water9
+e ~water9/g6 pipe-to-ground -4,-90 net=water9
+e ~water9/g7 pipe-to-ground -4,-81 S net=water9
+e ~water9/g8 pipe-to-ground -4,-80 net=water9
+e ~water9/g9 pipe-to-ground -4,-71 S net=water9
+e ~water9/p0 pipe -4,-70 W net=water9
+e ~water9/p1 pipe -5,-70 W net=water9
+e ~water9/p2 pipe -6,-70 W net=water9
+e ~water9/p3 pipe -7,-70 W net=water9
+e ~water9/p4 pipe -8,-70 W net=water9
+e ~water9/p5 pipe -8,-58 W net=water9
+e ~water9/p6 pipe -8,-57 W net=water9
+e ~water9/p7 pipe -8,-56 W net=water9
+e ~water9/p8 pipe -8,-55 W net=water9
+e ~water9/p9 pipe -9,-55 W net=water9
+e ~water9/p10 pipe 11,-102 W net=water9
+e ~water9/p11 pipe -1,-102 W net=water9
+e ~water9/p12 pipe -2,-102 W net=water9
+e ~water9/p13 pipe -3,-102 W net=water9
+e ~water9/p14 pipe -4,-102 W net=water9
 e ~water/p0 pipe -8,-8 S net=water
 e ~water/p1 pipe -8,-9 S net=water
 e ~water/p2 pipe -8,-10 S net=water

@@ -34,13 +34,17 @@ def standing():
     return ONS + KEEP + "\n".join(GUNS + g2) + """
 on spent repeat 15m when time >= 5h do carry depleted-uranium-fuel-cell 50 out @-12,-14 --name nuclear-reactor --inventory burnt_result
 on crew repeat 5m when have construction-robot >= 5 do carry construction-robot 5 in @8,8 --name roboport
-on irona repeat 1m when time >= 11h do carry iron-plate 100 in @2,44 --name assembling-machine-2
-on ironf repeat 1m when time >= 11h do carry iron-plate 100 in @-23,-10 --name assembling-machine-1
-on ironb repeat 6m when time >= 11h do carry iron-plate 50 in @0,33 --name assembling-machine-1
-on ironc repeat 6m when time >= 11h do carry iron-plate 50 in @3,36 --name assembling-machine-1
-on irond repeat 20m when time >= 11h do carry iron-plate 50 in @0,39 --name assembling-machine-1
-on irone repeat 20m when time >= 11h do carry iron-plate 50 in @-3,36 --name assembling-machine-1
+on irona repeat 1m when have iron-plate >= 100 do carry iron-plate 100 in @2,44 --name assembling-machine-2
+on ironf repeat 1m when have iron-plate >= 800 do carry iron-plate 100 in @-23,-10 --name assembling-machine-1
+on ironb repeat 6m when have iron-plate >= 300 do carry iron-plate 50 in @0,33 --name assembling-machine-1
+on ironc repeat 6m when have iron-plate >= 300 do carry iron-plate 50 in @3,36 --name assembling-machine-1
+on irond repeat 20m when have iron-plate >= 300 do carry iron-plate 50 in @0,39 --name assembling-machine-1
+on irone repeat 20m when have iron-plate >= 300 do carry iron-plate 50 in @-3,36 --name assembling-machine-1
 on white repeat 10m when have space-science-pack >= 20 do game --file lua/first.lua space-platform-thruster logistic-system planet-discovery-vulcanus
+on cabl0 repeat 1m when have copper-cable >= 2500 do carry copper-cable 200 in @-48,19 --name assembling-machine-2
+on cabl1 repeat 1m when have copper-cable >= 2500 do carry copper-cable 200 in @-39,2 --name assembling-machine-2
+on cabl2 repeat 1m when have copper-cable >= 2500 do carry copper-cable 200 in @-18,21 --name assembling-machine-2
+on cabl3 repeat 1m when have copper-cable >= 2500 do carry copper-cable 200 in @23,-70 --name assembling-machine-2
 on conc1 repeat 6m when time >= 7h55m do carry iron-ore 20 in @-4,-68 --name assembling-machine-2
 on conc2 repeat 6m when time >= 7h55m do carry stone-brick 100 in @-4,-68 --name assembling-machine-2
 """

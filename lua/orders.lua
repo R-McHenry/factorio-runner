@@ -1,0 +1,1 @@
+local o={} local n=0 for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{name='item-request-proxy'}) do n=n+1 local t=p.proxy_target local s='' for _,x in pairs(p.item_requests) do s=s..x.name..'='..x.count..' ' end o[#o+1]=(t and t.name or '?')..' '..math.floor(p.position.x)..','..math.floor(p.position.y)..' '..s end rcon.print(n..'\n'..table.concat(o,'\n'))

@@ -1,3 +1,6 @@
 # --- day 17: a plant for explosives; robots bring its coal and sulfur and fetch what it makes
-boom = ChemPlant<recipe=explosives> @(-49, -6)
-more water3: -> boom.in1
+boom = ChemPlant<recipe=explosives> @(12, -100)
+more water9: -> boom.in1
+# the tenth iron row has plates to spare: to the gears of the red packs, and into a chest beside the workshop
+ironbox2 = Provider @(66, 12)
+more feplate3: -> gear1.feed, ironbox2.fill rate=3/s
