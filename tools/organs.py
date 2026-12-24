@@ -8,12 +8,12 @@ from cells import *
 L = 7
 
 
-def brain(c, spots, page, step, conds, reads=(), scan=None, pole="pole"):
+def brain(c, spots, page, step, conds, reads=(), scan=None, pole="pole", patience=0):
     """deployer, constant, decider (2 tiles, southwards) and perhaps a scanner, wired: green is the cell's own thought,
     red runs from pole to pole along the whole organ and hands the genome down"""
     c.add("dep", "blueprint-deployer", *spots["dep"])
-    c.add("say", "constant-combinator", *spots["say"], **constant(dict(X=step[0], Y=step[1], P=page, C=1)))
-    c.add("if", "decider-combinator", *spots["if"], spots.get("ifd", S), **decider(conds))
+    c.add("say", "constant-combinator", *spots["say"], **constant(dict(X=step[0], Y=step[1], P=page, C=1, **({"D": patience} if patience else {}))))
+    c.add("if", "decider-combinator", *spots["if"], spots.get("ifd", S), **decider(conds, count=patience > 0))
     c.green("dep", "say", "if", *reads)
     c.wire("if", OGREEN, "dep", GREEN)
     if scan:
@@ -79,7 +79,7 @@ def smelter(page, ore, plate, fuel="coal", tip=-1, linked=True, furnace="stone-f
         c.add(f"is{i}", "long-handed-inserter", x + 1, 2, N)    # feed -> south furnace
     c.add("pole", "medium-electric-pole", 0, -1)
     brain(c, dict(dep=(0, -2), say=(0, -3), eye=(0, 4), **{"if": (0, 2)}), page, (s * L, 0),
-          [("G", "=", 0), (ore, ">=", pile), (fuel, ">=", pile), (plate, "<", 4)], reads=("f0", "p6"), scan=(0 if s < 0 else -6, -7, 7, 8, 1))
+          [("G", "=", 0), (ore, ">=", pile), (fuel, ">=", pile), (plate, "<", 4)], reads=("f0", "p6"), scan=(0 if s < 0 else -6, -7, 7, 8, 1), patience=1800)
     if linked:
         # the parent's plates: where they stand still, a new cell's own empty belt must not say "more"
         c.add("theirs", "transport-belt", X(1) - s * L, 1, home, **READ)
@@ -125,7 +125,7 @@ def flower(page, linked=True, am="assembling-machine-1", length=15):
     A = [("iron-plate", ">=", 4), ("copper-plate", ">=", 4)]
     brain(c, dict(dep=(14, 1), say=(14, 2), eye=(14, 3), **{"if": (13, 1)}), page, (length, 0),
           A + [("G", "=", 0), ("logistic-science-pack", "<", 4)] + [("or",) + A[0], A[1], ("G", "=", 0), ("automation-science-pack", "<", 4)],
-          reads=(f"f{length-1}",), scan=(-14, -13, 15, 17, 0))
+          reads=(f"f{length-1}",), scan=(-14, -13, 15, 17, 0), patience=1800)
     c.green("if", "pole", "p3", "go10")
     c.green("pole", "p4", "ro5")
     if linked:
@@ -148,7 +148,7 @@ def labs(page, linked=True, fast=False):
         c.add(f"is{i}", "inserter", x + 1, 1, N)
     c.add("pole", "medium-electric-pole", 0, -1)
     brain(c, dict(dep=(0, -2), say=(0, -3), eye=(0, 3), **{"if": (0, 1)}), page, (-L, 0),
-          [("G", "=", 0), ("automation-science-pack", ">=", 4), ("logistic-science-pack", ">=", 4)], reads=("f0",), scan=(0, -7, 7, 9, 0))
+          [("G", "=", 0), ("automation-science-pack", ">=", 4), ("logistic-science-pack", ">=", 4)], reads=("f0",), scan=(0, -7, 7, 9, 0), patience=1800)
     if linked:
         link(c, "pole", L, 0)
     return c, (0, -2), (-L, 0)

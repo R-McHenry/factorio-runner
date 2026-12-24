@@ -121,7 +121,7 @@ def scanner(x, y, w, h, m=0):
     return {"control_behavior": {"sections": {"sections": [section(1, dict(X=x, Y=y, W=w, H=h, **({'M': m} if m else {})), active=False)]}}}
 
 
-def decider(conds, out="construction-robot", n=1):
+def decider(conds, out="construction-robot", n=1, count=False):
     """conds: (signal, comparator, number or signal), all of them true together; a leading "or" starts another group"""
     c = []
     for q in conds:
@@ -137,6 +137,9 @@ def decider(conds, out="construction-robot", n=1):
             o["constant"] = q[2]
         c.append(o)
     outs = out if isinstance(out, list) else [(out, n)]
+    if count:   # its own output comes back in: one more every tick while the conditions hold
+        return {"control_behavior": {"decider_conditions": {"conditions": c, "outputs": [
+            {"signal": sig(out), "copy_count_from_input": True}, {"signal": sig(out), "copy_count_from_input": False, "constant": 1}]}}}
     return {"control_behavior": {"decider_conditions": {"conditions": c, "outputs": [
         {"signal": sig(s), "copy_count_from_input": False, "constant": v} for s, v in outs]}}}
 

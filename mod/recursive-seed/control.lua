@@ -3,6 +3,8 @@
 -- blueprint-deployer (a chest of one slot; a blueprint, a book or a deconstruction planner in it)
 --   construction-robot > 0   when this comes true: lay what it holds, as ghosts, once. 1 = forced build
 --                            (trees and rocks are ordered out), 2 = plain, 3 = superforce
+--   signal-D > 0             patience: "true" means construction-robot >= D. A decider that adds one to itself while its
+--                            conditions hold makes the count, so a cell waits D ticks of lasting surplus
 --   deconstruction-planner>0 when this comes true: order out the box signal-W by signal-H about the target
 --   signal-X, signal-Y       where, in tiles from the deployer (its tile is the blueprint's 0,0)
 --   signal-R                 quarter turns clockwise
@@ -15,7 +17,7 @@
 --   signal-E enemy nests and worms, signal-N things of ours that stand there
 local R, G = defines.wire_connector_id.circuit_red, defines.wire_connector_id.circuit_green
 local V = {}
-for _, l in ipairs{"X", "Y", "R", "P", "C", "W", "H"} do V[l] = {type = "virtual", name = "signal-" .. l} end
+for _, l in ipairs{"X", "Y", "R", "P", "C", "W", "H", "D"} do V[l] = {type = "virtual", name = "signal-" .. l} end
 local BUILD, WRECK = {type = "item", name = "construction-robot"}, {type = "item", name = "deconstruction-planner"}
 local MODE = {defines.build_mode.forced, defines.build_mode.normal, defines.build_mode.superforced}
 
@@ -144,7 +146,7 @@ script.on_nth_tick(15, function(ev)
     else
       if e.get_signal(V.C, R, G) > 0 and e.get_inventory(defines.inventory.chest).is_empty() then copy(d) end
       local n = e.get_signal(BUILD, R, G)
-      if n > 0 then
+      if n > 0 and n >= e.get_signal(V.D, R, G) then
         if not d.on then d.on = deploy(d, n) end
       else d.on = false end
       local w = e.get_signal(WRECK, R, G) > 0
