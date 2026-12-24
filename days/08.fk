@@ -1,0 +1,53 @@
+# --- day 9: what a rocket is made of
+fe_r0_0 = Drill<item=iron-ore> @(-27, 69, rot 1)
+fe_r0_1 = Drill<item=iron-ore> @(-23, 69, rot 3)
+fe_r1_0 = Drill<item=iron-ore> @(-3, 76, rot 2)
+fe_r1_1 = Drill<item=iron-ore> @(-3, 80)
+fe_r2_0 = Drill<item=iron-ore> @(-9, 86, rot 1)
+fe_r2_1 = Drill<item=iron-ore> @(-5, 86, rot 3)
+fe_r3_0 = Drill<item=iron-ore> @(-34, 69, rot 1)
+fe_r3_1 = Drill<item=iron-ore> @(-30, 69, rot 3)
+cu_r0_0 = Drill<item=copper-ore> @(-39, 35, rot 2)
+cu_r0_1 = Drill<item=copper-ore> @(-39, 39)
+cu_r1_0 = Drill<item=copper-ore> @(-57, 28, rot 2)
+cu_r1_1 = Drill<item=copper-ore> @(-57, 32)
+cu_r2_0 = Drill<item=copper-ore> @(-35, 36, rot 2)
+cu_r2_1 = Drill<item=copper-ore> @(-35, 40)
+co_s0_0 = Drill<item=coal> @(47, 45, rot 2)
+co_s0_1 = Drill<item=coal> @(47, 49)
+co_t0_0 = Drill<item=coal> @(42, 62, rot 1)
+co_t0_1 = Drill<item=coal> @(46, 62, rot 3)
+lds1 = Assembler<entity=assembling-machine-2, recipe=low-density-structure> @(57, -23)
+lds2 = Assembler<entity=assembling-machine-2, recipe=low-density-structure> @(40, -50)
+lds3 = Assembler<entity=assembling-machine-2, recipe=low-density-structure> @(63, -23)
+lds4 = Assembler<entity=assembling-machine-2, recipe=low-density-structure> @(49, -45)
+solid = ChemPlant<recipe=solid-fuel-from-light-oil> @(5, -68)
+rfu1 = FluidMaker<recipe=rocket-fuel, entity=assembling-machine-2> @(6, -73)
+rfu2 = FluidMaker<recipe=rocket-fuel, entity=assembling-machine-2> @(12, -70)
+conc = FluidMaker<recipe=concrete, entity=assembling-machine-2> @(-4, -68)
+pubox = Chest<entity=storage-chest> @(16, -69)
+eebox = Chest<entity=storage-chest> @(-48, -10)
+rocket = Chest<entity=storage-chest> @(30, -58)
+cbox = Chest<entity=storage-chest> @(0, -60)
+
+fs6 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(-40, 92)
+steel2 = Stack<cell=SmeltCell, entity=steel-furnace, recipe=steel-plate, ore=iron-plate, fuel=coal, out=steel-plate, n=8> @(-29, 99)
+cs4 = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=10> @(-78, 14)
+pump4 = OffshorePump @(-11, -55, rot 3)
+more feore9: fe_r0_0.out, fe_r0_1.out, fe_r1_0.out, fe_r1_1.out, fe_r2_0.out, fe_r2_1.out, fe_r3_0.out, fe_r3_1.out -> fs6[0].ore_in
+more coal9: co_s0_0.out, co_s0_1.out -> fs6[0].fuel_in, steel2[0].fuel_in
+more feplate9: fs6[-1].p_out -> steel2[0].ore_in
+more steel9: steel2[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed, steel0.fill
+more cuore9: cu_r0_0.out, cu_r0_1.out, cu_r1_0.out, cu_r1_1.out, cu_r2_0.out, cu_r2_1.out -> cs4[0].ore_in
+more coal10: co_t0_0.out, co_t0_1.out -> cs4[0].fuel_in
+more cuplate9: cs4[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed
+more plastic: -> lds1.feed rate=0.13/s, lds2.feed rate=0.13/s, lds3.feed rate=0.13/s, lds4.feed rate=0.13/s
+more light: -> solid.in1, rfu1.fin, rfu2.fin
+more solid: solid.take -> rfu1.feed, rfu2.feed
+more rocketstuff: lds1.take, lds2.take, lds3.take, lds4.take -> rocket.fill
+more rfuel: rfu1.take, rfu2.take -> rocket.fill
+more pu: pu1.take, pu2.take -> pubox.fill
+more ee: ee1.take, ee2.take -> eebox.fill
+more water9: pump4.out -> conc.fin
+more conc: conc.take -> cbox.fill
+
