@@ -594,3 +594,12 @@ def batteries2():
     w.pipe([(215,24),(216,26),(221,26),(226,26),(231,26)],'acid'); w.strict=False
 S31=[lambda:(batteries2(),w.poles(SP))]
 PRE.append(S31)
+def port_mid():
+    w.begin('port_mid'); w.reserved=set(); w.put('roboport',56,-74)
+S32=[lambda:(port_mid(),w.poles(SP))]
+PRE.append(S32)
+def port_join():
+    """the nests between are gone: north and base are one network again"""
+    w.begin('port_join'); w.reserved=set(); w.put('roboport',28,-108)
+S33=[lambda:(port_join(),w.poles(SP))]
+PRE.append(S33)
