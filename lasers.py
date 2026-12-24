@@ -58,5 +58,5 @@ def sweep(g,B,foes,store,idle=None,k=3,turns=20,reach=20,skip=(),keep=2,make=Non
             g.run(10); t+=10; a=alive(g,L); F2=foes(g,B); same=same+10 if len(F2)==f0 else 0; f0=len(F2)
             if idle and t%60==0: idle()
             if not F2 or (same>=quiet and a>=4*q-1) or same>=150: break
-        ghosts_off(g,L); g.say('lasers',[round(x),round(y)],f'{d:.0f} from {n}','alive',a,'of',4*q,'foes',len(F),'->',len(F2),'store',store().get('laser-turret',0)); past.append(L); bad=0 if len(F2)<len(F) else bad+1
+        g.lua("for _,e in pairs(s.find_entities_filtered{type={'entity-ghost','item-request-proxy'},area={{20,-130},{130,-60}}}) do e.destroy() end"); g.say('lasers',[round(x),round(y)],f'{d:.0f} from {n}','alive',a,'of',4*q,'foes',len(F),'->',len(F2),'store',store().get('laser-turret',0),g.robots(),g.clock()); past.append(L); bad=0 if len(F2)<len(F) else bad+1
     return False
