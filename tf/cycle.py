@@ -39,3 +39,5 @@ def revive():
     W = wants(PLANT); print("  dead plant", W)
     stockup({**{k: v+1 for k, v in W.items() if k != "piercing-rounds-magazine"}, "explosive-rocket": 600, "repair-pack": 50, "construction-robot": 20}, maxmin=.5)
     print("  coal", coal_from_chests()); build((398, -150), (398, -162), stay=8); kick(18); go((398, -172)); run(420); go((398, -196)); run(480); print("  plant", watts(), wants(PLANT), f"{tick()/3600:.1f}")
+def nest_near(px,py):
+    c=min(clusters(400),key=lambda c:math.hypot(c[0]-px,c[1]-py)); X,Y,k,d,(ox,oy)=c; q=max(1,math.hypot(ox-X,oy-Y)); return siege(X,Y,round(X+45*(ox-X)/q),round(Y+45*(oy-Y)/q))
