@@ -32,6 +32,7 @@ class L:
             s.add(kind,x,y,d)
             if (x,y)==(X,Y):break
             x+=dx;y+=dy
+    def raw(s): open(f"{H}/out/{s.name}.fkp","w").write(f"fkp 3 {s.name}\n"+"\n".join(s.e)+"\n")
     def power_check(s,stand):
         """names every electric piece no pole's square touches"""
         R={"medium-electric-pole":3.5,"small-electric-pole":2.5,"big-electric-pole":2,"substation":9}
@@ -125,10 +126,11 @@ def under(l,a,b):
     o={"W":"E","E":"W","N":"S","S":"N"}[d]
     l.add("pipe-to-ground",x,y,d); l.add("pipe-to-ground",X,Y,o)
 BASE={"copper-plate":40,"iron-plate":60,"iron-gear-wheel":20,"electronic-circuit":20}
-def mk(item,n,machine="assembling-machine-2",cum=False,**extra):
-    """plan lines: the mall's free arm (M1 S) makes an item until n are in store"""
+def mk(item,n,machine="assembling-machine-2",stop=None,**extra):
+    """plan lines: the mall's free arm (M1 S) makes an item until n are in store; its output hand stops there too"""
     r=dict(BASE); r.update({k.replace("_","-"):v for k,v in extra.items()})
-    return "request @18,28 requester-chest "+" ".join(f"{k}={v}" for k,v in r.items())+"\n  "+swap(18,28,"S",machine,item)+f"\n  when have {item} >= {n}"
+    l=L("mk_"+item); l.hand(21,30,"W",limit=(item,stop or n)); l.raw()
+    return "request @18,28 requester-chest "+" ".join(f"{k}={v}" for k,v in r.items())+"\n  "+swap(18,28,"S",machine,item)+f"\n  paste out/mk_{item}.fkp @0,0 ghosts\n  when have {item} >= {n}"
 # each stage starts from the registers the stage before it left, so a script may be run again
 import sys,atexit,glob,re as _re,shutil
 STAGE=_re.match(r"(s\d+[a-z]?)",os.path.basename(sys.argv[0] or ""))

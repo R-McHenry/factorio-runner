@@ -1,0 +1,2 @@
+fkp 3 pipelimit
+e pipelimit/1 inserter 24,27 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"pipe","type":"item"}}'

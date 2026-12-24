@@ -6,11 +6,16 @@ on keep2 repeat 1m when alert no-research and research concrete do research rese
   upgrade @21,27 assembling-machine-1 assembling-machine-2
   upgrade @17,25 assembling-machine-1 assembling-machine-2
   recipe @25,29 assembling-machine-1 pipe
+  paste out/pipelimit.fkp @0,0 ghosts
+  decon 0,69,0,70                          # the mines' own chests are filled no more; what they hold is still used
+  decon -32,35,-31,35
+  paste out/trunks.fkp @0,0 ghosts force
   request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=20 steel-plate=20 pipe=20
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 pumpjack
   at +8s
   paste inserter @18,29 N ghosts
+  paste out/mk_pumpjack.fkp @0,0 ghosts
   when have pumpjack >= 3
   w: paste out/wells.fkp @0,0 ghosts force
   request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=20 pipe=40
@@ -18,6 +23,7 @@ on keep2 repeat 1m when alert no-research and research concrete do research rese
   recipe @19,31 assembling-machine-2 pipe-to-ground
   at +8s
   paste inserter @18,29 N ghosts
+  paste out/mk_pipe-to-ground.fkp @0,0 ghosts
   when have pipe-to-ground >= 10
   when research oil-processing
   request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=20 steel-plate=30 pipe=20 stone-brick=20
@@ -25,20 +31,21 @@ on keep2 repeat 1m when alert no-research and research concrete do research rese
   recipe @19,31 assembling-machine-2 oil-refinery
   at +8s
   paste inserter @18,29 N ghosts
+  paste out/mk_oil-refinery.fkp @0,0 ghosts
   when have oil-refinery >= 2
   request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=20 steel-plate=20 pipe=20
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 chemical-plant
   at +8s
   paste inserter @18,29 N ghosts
+  paste out/mk_chemical-plant.fkp @0,0 ghosts
   when have chemical-plant >= 6
   r: paste out/refine.fkp @0,0 ghosts force
   when research advanced-circuit
   c: paste out/c1.fkp @0,0 ghosts force
   b: paste out/b1.fkp @0,0 ghosts force
-  d: paste out/b2.fkp @0,0 ghosts force
   request @28,8 requester-chest automation-science-pack=12 logistic-science-pack=12 chemical-science-pack=12
-  when built w and built r and built c and built b and built d
+  when built w and built r and built c and built b
   save s05a
   when made chemical-science-pack >= 6
   save s05

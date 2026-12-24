@@ -4,20 +4,14 @@ e c1/2 chemical-plant 27,-14 recipe=plastic-bar
 e c1/3 inserter 28,-12 S
 e c1/4 assembling-machine-2 31,-12 recipe=advanced-circuit
 e c1/5 inserter 29,-11 W
-e c1/6 assembling-machine-2 25,-10 recipe=advanced-circuit
-e c1/7 inserter 27,-11 E
-e c1/8 assembling-machine-2 29,-8 recipe=copper-cable
-e c1/9 inserter 28,-10 N
-e c1/10 inserter 29,-13 W
-e c1/11 inserter 26,-12 N
-e c1/12 inserter 30,-10 S
-e c1/13 inserter 27,-9 E
-e c1/14 inserter 32,-10 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"advanced-circuit","type":"item"}}'
-e c1/15 passive-provider-chest 32,-9
-e c1/16 inserter 24,-12 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"advanced-circuit","type":"item"}}'
-e c1/17 passive-provider-chest 24,-13
-e c1/18 medium-electric-pole 29,-10
-e c1/19 medium-electric-pole 27,-12
-e c1/20 medium-electric-pole 24,-14
-w 0 copper c1/19 c1/20
-w 0 copper c1/18 c1/19
+e c1/6 assembling-machine-2 29,-8 recipe=copper-cable
+e c1/7 inserter 28,-10 N
+e c1/8 inserter 29,-13 W
+e c1/9 inserter 30,-10 S
+e c1/10 inserter 32,-10 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e c1/11 passive-provider-chest 32,-9
+e c1/12 medium-electric-pole 29,-10
+e c1/13 medium-electric-pole 27,-12
+e c1/14 medium-electric-pole 24,-14
+w 0 copper c1/13 c1/14
+w 0 copper c1/12 c1/13
