@@ -34,3 +34,7 @@ fx.write()
 fr = W.layer("frames")                  # robot frames were what yellow packs waited for: four more makers, robot-fed, next to the port at 94,95
 for x, y in ((73, 98), (77, 98), (73, 106), (77, 106)): bench(fr, x, y, "flying-robot-frame", 60, dict(electric_engine_unit=8, battery=16, steel_plate=8, electronic_circuit=24), bar=3)
 fr.cover(MP); fr.write()
+rl_ = W.layer("rails")                  # one long hand took 50 rails a minute off their maker, a pack in five seconds needs 200: the rest goes by robot
+for x in (204, 206): rl_.put("fast-inserter", x, 34, "N", **below("rail", 600)); rl_.put("passive-provider-chest", x, 35)
+rl_.cover(MP); rl_.write()
+sq = W.layer("sunport"); sq.put("roboport", 97, 300); sq.cover(MP); sq.write()

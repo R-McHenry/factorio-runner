@@ -43,7 +43,12 @@ home's two iron columns ran out at about 8h20, so the mall made no rounds, no gu
 | stand → manned | 8h35 | gc2, rc2 |
 | war → (hand) warx | 10h12 | military packs, laser-turret researched 9h30, 42 lasers east, others following |
 | after → west | 10h33 | western copper mined (900 plates a minute), western lasers |
-| after2 | from west | lasers3 (east wall x=276), second belt of western copper into the idle iron array, then logistic-system and on |
+| after2 → (hand) h12 | 12h04 | east wall x=276 of lasers (lasers3), second belt of western copper into the idle iron array, military packs on coal again |
+| on → (hand) h14 | 14h24 | lasers4 south, logistic-system 12h43, benches, 3 more plastic plants, red circuits by robot to the blue packs, 36 MW of coal steam |
+| go → g15, g16 ... | from h14 | rocket-silo research from 13h30 on, 24 solar tiles, frames, rails and modules by robot to the pack makers, then silo, satellite, pad |
+
+Between saves much was laid by hand into the running game with `challenge/lay.sh LAYER ...` (paste ghosts + hook wires); the order is in the head of `go.px`
+and in the git log. For a rebuild from the plans alone, `lay` them in that order when the plan before has ended.
 
 Given up on the way: stand's later saves, `bots`, `bots2` (gun-only defence in the west ran out of rounds, home's grid was cut at 11h);
 `after` beyond `west` (a raid came in between x=272, y -10 and 60 at 11h40 and took 1260 entities).
@@ -53,8 +58,7 @@ its wells (168..192, 234..244), eastern iron ore (276..303, -68..-42) with smelt
 western copper (-428..-384, 194..238), its ore along y 101 and 102 to the home arrays.
 
 ## Only drawn so far (not yet played, unless the table above says so)
-- `chests` again, `coalshelf`, `benches`, `concrete`, `better`, `bat2`, `sunmake`, `silobench`, `silo`: robot-fed, wait for logistic-system.
-- `sun0..sun23`: solar tiles, about 1 MW each on average; the 48 fuel cells left last to about game hour 15.
+- `silo` waits for the research.
 
 ## Lessons
 - A small pole needs wood: 11 missing small poles kept `built` waiting and cost two game hours. Medium poles from then on.
@@ -73,3 +77,9 @@ western copper (-428..-384, 194..238), its ore along y 101 and 102 to the home a
 - Guns alone lose to steady raids; lasers with guns in front hold where they stand, and raids then find the gap: close the whole side.
 - `challenge/look.sh SECONDS [REGEX]` is one page on how the game stands (alerts, power, ghosts, machines, output).
 - Pasting an old layer again undoes what later layers put on it (a splitter back to a belt): paste the later one after it. It cost the oil's coal for 25 game minutes.
+- A rocket needs a satellite in it AND a cargo landing pad on the ground, or it waits for ever with 100 parts made (bench test, 2.1.28, `bench/launch.lua`). The pad gets the 1000 space packs.
+- `on ... carry` rules, a hundred of them, cost nine tenths of the game's speed; one `game --file ../lua/supply.lua` rule does the same.
+- A splitter whose spare output faces a foreign belt feeds it: copper got onto the red circuits' lane twice and stopped purple and yellow for an hour. `lua/stray.lua`, `lua/where.lua` and `unclog.py` find and clear such lanes.
+- Look at the hands: a long-handed inserter gives 72 items a minute. Plastic (one long hand per plant) and rails (one per maker) were held back by just that.
+- A chest filled "while the network holds under N" in front of a consumer starves it until N is reached.
+- Requesters' asks must cover the robots' round trip (2 minutes here), not one craft.
