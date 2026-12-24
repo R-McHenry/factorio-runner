@@ -54,7 +54,7 @@ def stem(page=0, bill=None, cut=None):
     c.add("s_dep", "blueprint-deployer", x, y)
     c.add("s_say", "constant-combinator", x + 1, y, **constant(dict(P=page, D=WAIT)))
     # each condition looks at the stock's green wire; the count comes back on the red one
-    conds = [(i, ">=", n, "green") for i, n in sorted((bill or {}).items())] or [("G", ">", 100000, "green")]
+    conds = [(i, ">=", n, "green") for i, n in sorted((bill or {}).items())] or ([("G", ">", 100000, "green")] if bill is None else [])
     d = decider(conds + [("G", "<", 60, "green")], count=True)
     for o in d["control_behavior"]["decider_conditions"]["outputs"][:1]:
         o["networks"] = {"red": True, "green": False}
@@ -201,7 +201,8 @@ def program():
         p.merge(c, pre="o_")
         trade.update(trades)
         benches(p, trade, nxt, trades, [i for b in B[k + 1:k + 3] for i in b[2]])
-        q = stem(FIRST + k + 1 if nxt else 0, nxt, cut)
+        more = k + 1 < len(B)
+        q = stem(FIRST + k + 1 if more else 0, nxt if more else None, cut)
         for key, e in q.ents.items():           # the brain is drawn again whole
             same = p.taken.get((e["x"], e["y"]))
             assert same is None or p.ents[same]["name"] == e["name"], (name, key, same)

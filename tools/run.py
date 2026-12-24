@@ -269,7 +269,7 @@ def zygote(r, minutes):
     r.every(3, lambda: r.research(*[t for t in LATER if not known(t)][:6]) if g.lua("rcon.print(#game.forces.player.research_queue)") == "0" else None)
     seen, last, left = 0, g.g.tick(), len(pages)
     while g.g.tick() < minutes * 3600:
-        r.step(.5)
+        r.step(1)
         for l in g.j(f"remote.call('seed','log',{seen + 1})") or []:
             seen += 1
             if l["k"] == "deploy" and l["p"] >= program.FIRST:
