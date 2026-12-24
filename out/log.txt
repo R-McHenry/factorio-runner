@@ -8310,3 +8310,110 @@
 39:29:41  lay depots import 0 entities 2 ghosts 2 revived 0 bad 0
 39:29:41  turrets ask for rounds: 0
 39:29:41  to bring {'rail': 16, 'transport-belt': 93, 'big-electric-pole': 1, 'inserter': 6, 'medium-electric-pole': 17, 'electric-furnace': 21, 'fast-inserter': 21, 'electric-mining-drill': 8, 'gun-turret': 1, 'piercing-rounds-magazine': 33}
+39:29:41  quad 1: 4 machines -> laser-turret, up to 14
+39:29:41  bench 0: pipe -> transport-belt, up to 188
+39:31:01  bench 0: transport-belt -> advanced-circuit, up to 188
+39:33:41  quad 1: 4 machines -> electric-mining-drill, up to 18
+39:35:01  quad 1: 4 machines -> electric-furnace, up to 44
+39:37:01  bench 0: advanced-circuit -> medium-electric-pole, up to 37
+39:41:01  quad 1: 4 machines -> laser-turret, up to 13
+39:42:21  quad 1: 4 machines -> fast-inserter, up to 48
+39:43:01  quad 1: 4 machines -> medium-electric-pole, up to 37
+39:49:01  quad 1: 4 machines -> laser-turret, up to 9
+39:49:41  bench 0: medium-electric-pole -> advanced-circuit, up to 167
+39:50:21  quad 1: 4 machines -> laser-turret, up to 13
+40:00:21  GAVE UP parts to mend needs {'electric-furnace': 33, 'advanced-circuit': 160} ghosts {'_': 187, 'laser-turret': 5, 'medium-electric-pole': 18, 'gun-turret': 6, 'rail': 16, 'transport-belt': 93, 'big-electric-pole': 1, 'electric-furnace': 21, 'inserter': 6, 'fast-inserter': 21, 'electric-mining-drill': 8, 'piercing-rounds-magazine': 248, 'coal': 268, 'steel-plate': 42, 'explosives': 24}
+40:00:24  spider: asked 1
+40:15:24  GAVE UP waiting: spider loaded
+40:15:24  spider lacks {'electric-furnace': 12}
+40:15:39  oil wants {'pipe': 44, 'pipe-to-ground': 80, 'big-electric-pole': 8, 'medium-electric-pole': 4, 'pumpjack': 7, 'gun-turret': 32, 'piercing-rounds-magazine': 320}
+40:15:39  ok: parts and rockets for the oil
+40:15:39  saved s18a
+40:15:57  spider: asked 1
+40:19:57  GAVE UP waiting: spider loaded
+40:19:57  spider lacks {'rocket': 23}
+40:19:57  no rockets for (139, 202)
+40:19:57  lay the pipe import 0 entities 83 ghosts 83 revived 0 bad 0
+40:19:57  lay its poles import 0 entities 9 ghosts 8 revived 0 bad 0
+40:19:57  paste out/oilfield2.fkp
+40:19:57  lay guns at the wells import 0 entities 32 ghosts 32 revived 0 bad 0
+40:20:00  spider: asked 1
+40:22:40  ok: spider loaded
+40:23:02  spider keeps away from (74, 84) 40 foes
+40:23:02  spider keeps away from (78, 106) 76 foes
+40:23:02  spider keeps away from (98, 108) 39 foes
+40:23:02  spider keeps away from (118, 108) 1 foes
+40:23:22  spider keeps away from (158, 108) 2 foes
+40:23:39  spider keeps away from (187, 124) 8 foes
+40:23:53  spider keeps away from (187, 164) 2 foes
+40:23:53  spider keeps away from (187, 184) 8 foes
+40:23:53  spider keeps away from (187, 204) 6 foes
+40:23:53  spider keeps away from (187, 222) 3 foes
+40:23:53  spider keeps away from (176, 240) 3 foes
+40:24:38  the spider is hurt and goes home 521.30047607422 {'x': 190.109375, 'y': 239.41796875}
+40:29:38  GAVE UP waiting: 
+40:29:38  left {'pipe-to-ground': 37, 'pipe': 38, 'laser-turret': 5, 'medium-electric-pole': 4, 'gun-turret': 40, 'big-electric-pole': 5, 'spidertron': 1, 'pumpjack': 7}
+40:29:38  wire no pole
+40:15:39  oil wants {'pipe': 43, 'pipe-to-ground': 80, 'big-electric-pole': 8, 'medium-electric-pole': 4, 'pumpjack': 7, 'gun-turret': 32, 'piercing-rounds-magazine': 320}
+40:15:39  quad 1: 4 machines -> rocket, up to 402
+40:15:39  bench 0: advanced-circuit -> electric-furnace, up to 23
+40:15:39  town 1 lacks 3 {'transport-belt': 3}
+40:15:39  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+40:15:39    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+40:15:39  north lacks 1 {'electric-mining-drill': 1}
+40:15:39  lay north import 0 entities 1 ghosts 0 revived 0 bad 0
+40:15:39    REFUSED by the ground: 1 [('electric-mining-drill', 521.5, -76.5, 8)]
+40:15:39  turrets ask for rounds: 0
+40:15:39  to bring {'rail': 16, 'transport-belt': 93, 'big-electric-pole': 1, 'inserter': 6, 'medium-electric-pole': 17, 'electric-furnace': 21, 'fast-inserter': 21, 'electric-mining-drill': 8, 'gun-turret': 1, 'piercing-rounds-magazine': 46}
+40:15:39  quad 1: 4 machines -> firearm-magazine, up to 270
+40:18:59  quad 1: 4 machines -> advanced-circuit, up to 167
+40:21:39  bench 0: electric-furnace -> piercing-rounds-magazine, up to 681
+40:24:59  quad 1: 4 machines -> electric-furnace, up to 41
+40:25:39  ok: parts to mend
+40:26:15  spider: asked 1
+40:26:55  ok: spider loaded
+40:30:56  after mending {}
+40:31:36  quad 1: 4 machines -> rocket, up to 402
+40:37:36  quad 1: 4 machines -> piercing-rounds-magazine, up to 839
+40:37:36  bench 0: piercing-rounds-magazine -> rocket, up to 402
+40:40:56  town 1 lacks 3 {'transport-belt': 3}
+40:40:56  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+40:40:56    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+40:40:56  north lacks 1 {'electric-mining-drill': 1}
+40:40:56  lay north import 0 entities 1 ghosts 0 revived 0 bad 0
+40:40:56    REFUSED by the ground: 1 [('electric-mining-drill', 521.5, -76.5, 8)]
+40:40:56  turrets ask for rounds: 0
+40:40:56  to bring {'piercing-rounds-magazine': 71}
+40:40:56  ok: parts to mend
+40:40:59  spider: asked 1
+40:40:59  ok: spider loaded
+40:43:01  after mending {}
+40:43:41  quad 1: 4 machines -> rocket, up to 402
+40:43:41  bench 0: rocket -> firearm-magazine, up to 505
+40:44:21  ok: parts and rockets for the oil
+40:44:21  saved s18a
+40:44:24  spider: asked 1
+40:48:24  GAVE UP waiting: spider loaded
+40:48:24  spider lacks {'rocket': 281}
+40:48:24  strike at (139, 202) 7 spawners and worms, rockets 247 health 3000
+40:48:44  the nest stands, 7 -> 7 (139, 202) rockets 214 health 1050 in 20 s
+40:48:44  the spider is hurt and goes home 1050.2131347656 {'x': 82.17578125, 'y': 119.7265625}
+40:53:44  GAVE UP waiting: 
+40:53:44  lay the pipe import 0 entities 82 ghosts 81 revived 0 bad 0
+40:53:44    REFUSED by the ground: 1 [('pipe-to-ground', 62.5, 14.5, 8)]
+40:53:44  lay its poles import 0 entities 9 ghosts 8 revived 0 bad 0
+40:53:44  paste out/oilfield2.fkp
+40:53:44  lay guns at the wells import 0 entities 32 ghosts 32 revived 0 bad 0
+40:44:21  oil wants {'pipe': 43, 'pipe-to-ground': 80, 'big-electric-pole': 8, 'medium-electric-pole': 4, 'pumpjack': 7, 'gun-turret': 32, 'piercing-rounds-magazine': 320}
+40:44:24  spider: asked 1
+40:48:24  GAVE UP waiting: spider loaded
+40:48:24  spider lacks {'rocket': 281}
+40:48:24  strike at (139, 202) 7 spawners and worms, rockets 240 health 3000
+40:48:46  the nest stands, 7 -> 7 (139, 202) rockets 204 health 1157 in 22 s
+40:48:46  the spider is hurt and goes home 1157.6038818359 {'x': 88.55078125, 'y': 130.68359375}
+40:53:46  GAVE UP waiting: 
+40:53:46  lay the pipe import 0 entities 82 ghosts 81 revived 0 bad 0
+40:53:46    REFUSED by the ground: 1 [('pipe-to-ground', 62.5, 14.5, 8)]
+40:53:46  lay its poles import 0 entities 9 ghosts 8 revived 0 bad 0
+40:53:46  paste out/oilfield2.fkp
+40:53:46  lay guns at the wells import 0 entities 32 ghosts 32 revived 0 bad 0

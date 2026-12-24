@@ -30,8 +30,8 @@ e w6/m/m pumpjack 186,240
 e w7/m/m pumpjack 192,238
 e ~c/g0 pipe-to-ground 186,238 E net=c
 e ~c/g1 pipe-to-ground 178,238 W net=c
-e ~c/g2 pipe-to-ground 161,230 W net=c
-e ~c/g3 pipe-to-ground 171,230 E net=c
+e ~c/g2 pipe-to-ground 186,225 net=c
+e ~c/g3 pipe-to-ground 186,231 S net=c
 e ~c/p0 pipe 174,242 net=c
 e ~c/p1 pipe 174,241 net=c
 e ~c/p2 pipe 174,240 net=c
@@ -67,10 +67,5 @@ e ~c/p31 pipe 192,236 net=c
 e ~c/p32 pipe 191,236 net=c
 e ~c/p33 pipe 190,236 net=c
 e ~c/p34 pipe 189,236 net=c
-e ~c/p35 pipe 160,230 net=c
-e ~c/p36 pipe 172,230 net=c
-e ~c/p37 pipe 173,230 net=c
-e ~c/p38 pipe 173,231 net=c
-e ~c/p39 pipe 173,232 net=c
-e ~c/p40 pipe 173,233 net=c
-e ~c/p41 pipe 173,234 net=c
+e ~c/p35 pipe 186,224 net=c
+e ~c/p36 pipe 186,232 net=c

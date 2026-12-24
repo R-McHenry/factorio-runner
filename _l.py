@@ -1,4 +1,3 @@
 from s18_oil import *
-r=Run(log=False); P=pipe(r); print(bill(P)); B=wires_out(r); print(bill(B)); no=power.taken(r,15,-15,215,260)
-print([ (k[:3]) for S in (P,B) for k in S.e for c in tiles(*k) if c in no][:10], clashes(P))
-print(g:=0, r.stock("pumpjack"), r.stock("pipe-to-ground"), r.stock("big-electric-pole"))
+r=Run(log=False); r.load("s18a"); print(r.clock(), Spider(r).hp(), g:=0); print(r.lua(open("lab/foe.lua").read())); print(r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] rcon.print(v.get_inventory(defines.inventory.spider_ammo).get_item_count('rocket'))"), {k:r.stock(k) for k in ("rocket","explosives","repair-pack","laser-turret","battery","advanced-circuit")})
+print(r.lua("local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type={'unit-spawner','turret'},force='enemy',area={{-60,60},{230,260}}}) do o[#o+1]=(e.type=='turret' and 'w' or 's')..math.floor(e.position.x)..','..math.floor(e.position.y) end rcon.print(#o..': '..table.concat(o,' '))"))

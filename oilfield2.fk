@@ -8,5 +8,5 @@ w4 = Pumpjack @(176, 241)
 w5 = Pumpjack @(186, 234)
 w6 = Pumpjack @(186, 240)
 w7 = Pumpjack @(192, 238)
-port out: out crude-oil @(160, 230, w)
+port out: out crude-oil @(186, 224, n)
 net c: w1.out, w2.out, w3.out, w4.out, w5.out, w6.out, w7.out -> out

@@ -47,7 +47,7 @@ class Spider:
         for x, y in pts:
             if s.fled: return False
             n = s.foes(x, y, 44)
-            if n: s.r.say("spider keeps away from", (x, y), n, "foes"); continue
+            if n > getattr(s, "bold", 0): s.r.say("spider keeps away from", (x, y), n, "foes"); continue
             s.crew_in(); s.walk((x, y)); last, t0 = None, s.r.tick
             while True:
                 n = int(s.r.lua(f"local t=game.surfaces.nauvis.find_entities_filtered{{type='spider-vehicle',force='player'}}[1].get_inventory(defines.inventory.spider_trunk) local n=0 for _,g in pairs(game.surfaces.nauvis.find_entities_filtered{{name='entity-ghost',area={{{{{x - radius},{y - radius}}},{{{x + radius},{y + radius}}}}}}}) do if t.get_item_count(g.ghost_prototype.items_to_place_this[1].name)>0 then n=n+1 end end rcon.print(n)"))
