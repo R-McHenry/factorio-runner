@@ -4,8 +4,10 @@ dc = lambda n: "decon %d,%d,%d,%d" % box[n]
 open("grow3.plan", "w").write(f"""# Growth, part three: copper into the network, the mall's west half, and the pits taken up.
 from metal
 on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
-on keep repeat 20s when alert no-research do research logistics logistic-science-pack steel-processing
-[ paste out/tap_cu.fkp @0,0 ghosts
+on bar repeat 20s when ghosts >= 0 do game --file lua/bar.lua -7_-46=4 -3_-46=4 -4_-44=4 1_-44=20 -72_-31=10 -8_-9=10
+on keep repeat 20s when alert no-research do research logistics steel-processing fast-inserter logistic-science-pack
+[ game --file lua/trees.lua 280,0,330,80 most=60
+  paste out/tap_cu.fkp @0,0 ghosts
   paste out/smelt_c0b.fkp @0,0 ghosts
   {dc('kiln2')}
   paste out/a_cable.fkp @0,0 ghosts
@@ -21,9 +23,11 @@ on keep repeat 20s when alert no-research do research logistics logistic-science
   {dc('hands')}
   {dc('maker')}
   {dc('circuit')}
-  game --file lua/takeup.lua -7,-46,-3,-44
+  paste out/a_red.fkp @0,0 ghosts
+  research steel-processing fast-inserter logistic-science-pack
+  decon -2,-5,-2,-5
   when ghosts <= 1
   save mall
 ]
-end +22m
+end +40m
 """)

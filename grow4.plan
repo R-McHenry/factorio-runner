@@ -1,17 +1,26 @@
-# Growth, part four: circuits, the bus, red and green science with labs, the mall's east half, then steel.
+# Growth, part four: the iron mine at full width, a second iron smelter that feeds steel, and the mall's east half.
 from mall
 on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
-on keep repeat 20s when alert no-research do research logistics logistic-science-pack steel-processing automation-2 fast-inserter electric-energy-distribution-1 engine advanced-material-processing logistics-2 railway fluid-handling automated-rail-transportation oil-gathering stone-wall gun-turret military
 on look repeat 4m when ghosts >= 0 do game --file lua/state.lua
-[ paste out/mall_tap.fkp @0,0 ghosts
+on bar repeat 20s when ghosts >= 0 do game --file lua/bar.lua -7_-46=4 -3_-46=4 -4_-44=4 1_-44=20 -72_-31=10 20_-9=10
+on keep repeat 20s when alert no-research do research steel-processing fast-inserter logistics logistic-science-pack
+[ research steel-processing fast-inserter logistic-science-pack
+  paste out/mine_iron2.fkp @0,0 ghosts
+  paste out/smelt_i1.fkp @0,0 ghosts
+  paste out/steel.fkp @0,0 ghosts
+  when ghosts <= 40
+  decon -9,-9,-8,-9
+  at +20s
+  paste out/mall_tap.fkp @0,0 ghosts
+  paste out/bus1.fkp @0,0 ghosts
   paste out/mall_e.fkp @0,0 ghosts
   paste out/port5.fkp @0,0 ghosts
-  paste out/bus1.fkp @0,0 ghosts
-  paste out/rg.fkp @0,0 ghosts
-  research logistics fast-inserter logistic-science-pack steel-processing
-  when have fast-inserter >= 30
-  paste out/circuits.fkp @0,0 ghosts
-  when made logistic-science-pack >= 20
-  save rg
+  when made steel-plate >= 60
+  save steel
+  when have medium-electric-pole >= 30
+  paste out/mine_copper2.fkp @0,0 ghosts
+  paste out/smelt_c1.fkp @0,0 ghosts
+  when ghosts <= 0
+  save east
 ]
-end +40m
+end +90m

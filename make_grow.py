@@ -25,7 +25,7 @@ def mall_w():
     L.ins(-9, YA, "W", kind="fast-inserter"); L.put("passive-provider-chest", -8, YA)      # what the mall leaves of the iron goes to the network
     for x in (-33, -30):                                          # gears onto A's south lane
         L.put("assembling-machine-1", x, YA - 4, recipe="iron-gear-wheel"); L.ins(x, YA - 1, "S", kind="fast-inserter"); L.ins(x + 2, YA - 1, "N")
-    for x, r, n, far in ((-27, "transport-belt", 500, 0), (-24, "inserter", 100, 1), (-21, "assembling-machine-1", 12, 1), (-18, "electric-mining-drill", 16, 1), (-15, "pipe", 100, 0)): up(L, x, r, n, far)
+    for x, r, n, far in ((-27, "transport-belt", 500, 0), (-24, "inserter", 150, 1), (-21, "assembling-machine-1", 24, 1), (-18, "electric-mining-drill", 44, 1), (-15, "pipe", 100, 0)): up(L, x, r, n, far)
     for x in (-33, -30):                                          # circuits onto B's north lane
         L.put("assembling-machine-1", x, YB + 2, recipe="electronic-circuit"); L.ins(x, YB + 1, "S"); L.ins(x + 1, YB + 1, "N", kind="long-handed-inserter")
         L.put("assembling-machine-1", x, YB + 6, recipe="copper-cable")
@@ -90,4 +90,4 @@ if __name__ == "__main__":
     M.save(pole=[SML, MED], stand=[(MED, -31, 5)] + [p for p in poles_of("line_copper") if p[1] > -39], off={(x, y) for x in range(-40, -6) for y in (3, 4, 5)} | cells_of("smelt_i0", "port3", "line_copper") | cells_of("pit2") | {(-34, y) for y in range(-8, 0)} | {(-8, y) for y in range(-9, 3)})
     line_north(); taps()
     T = Lay("tap_cu"); T.ins(-71, -31, "E", kind="fast-inserter"); T.put("storage-chest", -72, -31); T.belt((-70, -31), (-70, -30))
-    T.save(pole=MED, stand=[p for p in poles_of("line_copper") if -80 < p[1] < -60])
+    T.put(MED, -74, -32); T.wire_poles([p for p in poles_of('line_copper') if p[1:] == (-76, -25)]).save()

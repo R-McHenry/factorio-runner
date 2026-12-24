@@ -1,0 +1,299 @@
+fkp 3 smelt_i1
+inst m literal origin -46,-68 rot 0 box 0,0,44,37
+e m/e1 transport-belt -8,-63 W
+e m/e2 transport-belt -9,-63 W
+e m/e3 transport-belt -10,-63 W
+e m/e4 transport-belt -11,-63 W
+e m/e5 transport-belt -12,-63 W
+e m/e6 transport-belt -13,-63 W
+e m/e7 transport-belt -14,-63 W
+e m/e8 transport-belt -15,-63 W
+e m/e9 transport-belt -16,-63 W
+e m/e10 transport-belt -17,-63 W
+e m/e11 transport-belt -18,-63 W
+e m/e12 transport-belt -19,-63 W
+e m/e13 transport-belt -20,-63 W
+e m/e14 transport-belt -21,-63 W
+e m/e15 transport-belt -22,-63 W
+e m/e16 transport-belt -23,-63 W
+e m/e17 transport-belt -24,-63 W
+e m/e18 transport-belt -25,-63 W
+e m/e19 transport-belt -26,-63 W
+e m/e20 transport-belt -27,-63 W
+e m/e21 transport-belt -28,-63 W
+e m/e22 transport-belt -29,-63 W
+e m/e23 transport-belt -30,-63 W
+e m/e24 transport-belt -31,-63 W
+e m/e25 transport-belt -32,-63 W
+e m/e26 transport-belt -33,-63 W
+e m/e27 transport-belt -34,-63 W
+e m/e28 transport-belt -6,-61 W
+e m/e29 transport-belt -7,-61 W
+e m/e30 transport-belt -8,-61
+e m/e31 transport-belt -8,-62
+e m/e32 transport-belt -3,-65 W
+e m/e33 underground-belt -4,-65 W ug=in
+e m/e34 underground-belt -6,-65 W ug=out
+e m/e35 transport-belt -7,-65 W
+e m/e36 transport-belt -8,-65 S
+e m/e37 transport-belt -8,-64 S
+e m/e38 stone-furnace -11,-65
+e m/e39 inserter -12,-64 S
+e m/e40 inserter -12,-67 S
+e m/e41 stone-furnace -11,-60
+e m/e42 inserter -12,-62
+e m/e43 inserter -12,-59
+e m/e44 stone-furnace -13,-65
+e m/e45 inserter -14,-64 S
+e m/e46 inserter -14,-67 S
+e m/e47 stone-furnace -13,-60
+e m/e48 inserter -14,-62
+e m/e49 inserter -14,-59
+e m/e50 stone-furnace -15,-65
+e m/e51 inserter -16,-64 S
+e m/e52 inserter -16,-67 S
+e m/e53 stone-furnace -15,-60
+e m/e54 inserter -16,-62
+e m/e55 inserter -16,-59
+e m/e56 stone-furnace -17,-65
+e m/e57 inserter -18,-64 S
+e m/e58 inserter -18,-67 S
+e m/e59 stone-furnace -17,-60
+e m/e60 inserter -18,-62
+e m/e61 inserter -18,-59
+e m/e62 stone-furnace -19,-65
+e m/e63 inserter -20,-64 S
+e m/e64 inserter -20,-67 S
+e m/e65 stone-furnace -19,-60
+e m/e66 inserter -20,-62
+e m/e67 inserter -20,-59
+e m/e68 stone-furnace -21,-65
+e m/e69 inserter -22,-64 S
+e m/e70 inserter -22,-67 S
+e m/e71 stone-furnace -21,-60
+e m/e72 inserter -22,-62
+e m/e73 inserter -22,-59
+e m/e74 stone-furnace -23,-65
+e m/e75 inserter -24,-64 S
+e m/e76 inserter -24,-67 S
+e m/e77 stone-furnace -23,-60
+e m/e78 inserter -24,-62
+e m/e79 inserter -24,-59
+e m/e80 stone-furnace -25,-65
+e m/e81 inserter -26,-64 S
+e m/e82 inserter -26,-67 S
+e m/e83 stone-furnace -25,-60
+e m/e84 inserter -26,-62
+e m/e85 inserter -26,-59
+e m/e86 stone-furnace -27,-65
+e m/e87 inserter -28,-64 S
+e m/e88 inserter -28,-67 S
+e m/e89 stone-furnace -27,-60
+e m/e90 inserter -28,-62
+e m/e91 inserter -28,-59
+e m/e92 stone-furnace -29,-65
+e m/e93 inserter -30,-64 S
+e m/e94 inserter -30,-67 S
+e m/e95 stone-furnace -29,-60
+e m/e96 inserter -30,-62
+e m/e97 inserter -30,-59
+e m/e98 stone-furnace -31,-65
+e m/e99 inserter -32,-64 S
+e m/e100 inserter -32,-67 S
+e m/e101 stone-furnace -31,-60
+e m/e102 inserter -32,-62
+e m/e103 inserter -32,-59
+e m/e104 stone-furnace -33,-65
+e m/e105 inserter -34,-64 S
+e m/e106 inserter -34,-67 S
+e m/e107 stone-furnace -33,-60
+e m/e108 inserter -34,-62
+e m/e109 inserter -34,-59
+e m/e110 transport-belt -11,-68 W
+e m/e111 transport-belt -12,-68 W
+e m/e112 transport-belt -13,-68 W
+e m/e113 transport-belt -14,-68 W
+e m/e114 transport-belt -15,-68 W
+e m/e115 transport-belt -16,-68 W
+e m/e116 transport-belt -17,-68 W
+e m/e117 transport-belt -18,-68 W
+e m/e118 transport-belt -19,-68 W
+e m/e119 transport-belt -20,-68 W
+e m/e120 transport-belt -21,-68 W
+e m/e121 transport-belt -22,-68 W
+e m/e122 transport-belt -23,-68 W
+e m/e123 transport-belt -24,-68 W
+e m/e124 transport-belt -25,-68 W
+e m/e125 transport-belt -26,-68 W
+e m/e126 transport-belt -27,-68 W
+e m/e127 transport-belt -28,-68 W
+e m/e128 transport-belt -29,-68 W
+e m/e129 transport-belt -30,-68 W
+e m/e130 transport-belt -31,-68 W
+e m/e131 transport-belt -32,-68 W
+e m/e132 transport-belt -33,-68 W
+e m/e133 transport-belt -34,-68 W
+e m/e134 transport-belt -35,-68 W
+e m/e135 transport-belt -36,-68 S
+e m/e136 transport-belt -36,-67 S
+e m/e137 transport-belt -36,-66 S
+e m/e138 transport-belt -36,-65 S
+e m/e139 transport-belt -36,-64 S
+e m/e140 small-electric-pole -13,-64
+e m/e141 small-electric-pole -13,-67
+e m/e142 small-electric-pole -17,-64
+e m/e143 small-electric-pole -17,-67
+e m/e144 small-electric-pole -21,-64
+e m/e145 small-electric-pole -21,-67
+e m/e146 small-electric-pole -25,-64
+e m/e147 small-electric-pole -25,-67
+e m/e148 small-electric-pole -29,-64
+e m/e149 small-electric-pole -29,-67
+e m/e150 small-electric-pole -33,-64
+e m/e151 small-electric-pole -33,-67
+e m/e152 transport-belt -11,-58 W
+e m/e153 transport-belt -12,-58 W
+e m/e154 transport-belt -13,-58 W
+e m/e155 transport-belt -14,-58 W
+e m/e156 transport-belt -15,-58 W
+e m/e157 transport-belt -16,-58 W
+e m/e158 transport-belt -17,-58 W
+e m/e159 transport-belt -18,-58 W
+e m/e160 transport-belt -19,-58 W
+e m/e161 transport-belt -20,-58 W
+e m/e162 transport-belt -21,-58 W
+e m/e163 transport-belt -22,-58 W
+e m/e164 transport-belt -23,-58 W
+e m/e165 transport-belt -24,-58 W
+e m/e166 transport-belt -25,-58 W
+e m/e167 transport-belt -26,-58 W
+e m/e168 transport-belt -27,-58 W
+e m/e169 transport-belt -28,-58 W
+e m/e170 transport-belt -29,-58 W
+e m/e171 transport-belt -30,-58 W
+e m/e172 transport-belt -31,-58 W
+e m/e173 transport-belt -32,-58 W
+e m/e174 transport-belt -33,-58 W
+e m/e175 transport-belt -34,-58 W
+e m/e176 transport-belt -35,-58 W
+e m/e177 transport-belt -36,-58
+e m/e178 transport-belt -36,-59
+e m/e179 transport-belt -36,-60
+e m/e180 transport-belt -36,-61
+e m/e181 transport-belt -36,-62
+e m/e182 small-electric-pole -13,-62
+e m/e183 small-electric-pole -13,-59
+e m/e184 small-electric-pole -17,-62
+e m/e185 small-electric-pole -17,-59
+e m/e186 small-electric-pole -21,-62
+e m/e187 small-electric-pole -21,-59
+e m/e188 small-electric-pole -25,-62
+e m/e189 small-electric-pole -25,-59
+e m/e190 small-electric-pole -29,-62
+e m/e191 small-electric-pole -29,-59
+e m/e192 small-electric-pole -33,-62
+e m/e193 small-electric-pole -33,-59
+e m/e194 transport-belt -36,-63 W
+e m/e195 transport-belt -37,-63 W
+e m/e196 transport-belt -38,-63 W
+e m/e197 transport-belt -39,-63 W
+e m/e198 transport-belt -40,-63 W
+e m/e199 transport-belt -41,-63 W
+e m/e200 transport-belt -42,-63 W
+e m/e201 transport-belt -43,-63 W
+e m/e202 transport-belt -44,-63 W
+e m/e203 transport-belt -45,-63 W
+e m/e204 transport-belt -46,-63 S
+e m/e205 transport-belt -46,-62 S
+e m/e206 transport-belt -46,-61 S
+e m/e207 transport-belt -46,-60 S
+e m/e208 transport-belt -46,-59 S
+e m/e209 transport-belt -46,-58 S
+e m/e210 transport-belt -46,-57 S
+e m/e211 transport-belt -46,-56 S
+e m/e212 transport-belt -46,-55 S
+e m/e213 transport-belt -46,-54 S
+e m/e214 transport-belt -46,-53 S
+e m/e215 transport-belt -46,-52 S
+e m/e216 transport-belt -46,-51 S
+e m/e217 transport-belt -46,-50 S
+e m/e218 transport-belt -46,-49 S
+e m/e219 transport-belt -46,-48 S
+e m/e220 transport-belt -46,-47 S
+e m/e221 transport-belt -46,-46 S
+e m/e222 transport-belt -46,-45 S
+e m/e223 transport-belt -46,-44 S
+e m/e224 transport-belt -46,-43 S
+e m/e225 transport-belt -46,-42 S
+e m/e226 transport-belt -46,-41 S
+e m/e227 transport-belt -46,-40 S
+e m/e228 transport-belt -46,-39 S
+e m/e229 transport-belt -46,-38 S
+e m/e230 transport-belt -46,-37 S
+e m/e231 transport-belt -46,-36 S
+e m/e232 transport-belt -46,-35 S
+e m/e233 transport-belt -46,-34 S
+e m/e234 transport-belt -46,-33 S
+e m/e235 transport-belt -46,-32 S
+e m/e236 transport-belt -46,-31 S
+e m/e237 transport-belt -5,-48
+e m/e238 transport-belt -5,-49
+e m/e239 transport-belt -5,-50
+e m/e240 transport-belt -5,-51
+e m/e241 transport-belt -5,-52
+e m/e242 transport-belt -5,-53
+e m/e243 transport-belt -5,-54
+e m/e244 transport-belt -5,-55
+e m/e245 transport-belt -5,-56
+e m/e246 transport-belt -5,-57
+e m/e247 transport-belt -5,-58
+e m/e248 transport-belt -5,-59
+e m/e249 splitter -5,-60
+e m/e250 splitter -3,-66 S
+e m/e251 small-electric-pole -33,-54
+e m/e252 small-electric-pole -33,-51
+e m/e253 small-electric-pole -29,-54
+e m/e254 small-electric-pole -29,-51
+e m/e255 small-electric-pole -25,-54
+e m/e256 small-electric-pole -25,-51
+e m/e257 small-electric-pole -21,-54
+e m/e258 small-electric-pole -21,-51
+e m/e259 small-electric-pole -17,-54
+e m/e260 small-electric-pole -17,-51
+e m/e261 small-electric-pole -13,-54
+e m/e262 small-electric-pole -13,-51
+w 0 copper m/e140 m/e182
+w 0 copper m/e142 m/e184
+w 0 copper m/e144 m/e186
+w 0 copper m/e146 m/e188
+w 0 copper m/e148 m/e190
+w 0 copper m/e150 m/e192
+w 0 copper m/e140 m/e141
+w 0 copper m/e142 m/e143
+w 0 copper m/e144 m/e145
+w 0 copper m/e146 m/e147
+w 0 copper m/e148 m/e149
+w 0 copper m/e150 m/e151
+w 0 copper m/e182 m/e183
+w 0 copper m/e184 m/e185
+w 0 copper m/e186 m/e187
+w 0 copper m/e188 m/e189
+w 0 copper m/e190 m/e191
+w 0 copper m/e192 m/e193
+w 0 copper m/e251 m/e252
+w 0 copper m/e253 m/e254
+w 0 copper m/e255 m/e256
+w 0 copper m/e257 m/e258
+w 0 copper m/e259 m/e260
+w 0 copper m/e261 m/e262
+w 0 copper m/e140 m/e142
+w 0 copper m/e142 m/e144
+w 0 copper m/e144 m/e146
+w 0 copper m/e146 m/e148
+w 0 copper m/e148 m/e150
+w 0 copper m/e251 m/e253
+w 0 copper m/e253 m/e255
+w 0 copper m/e255 m/e257
+w 0 copper m/e257 m/e259
+w 0 copper m/e259 m/e261
+w 0 copper m/e183 m/e261

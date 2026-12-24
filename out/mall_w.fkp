@@ -107,17 +107,17 @@ e m/e65 passive-provider-chest -26,-15
 e m/e66 assembling-machine-1 -23,-12 recipe=inserter
 e m/e67 inserter -24,-10 S
 e m/e68 long-handed-inserter -23,-10 S
-e m/e69 inserter -23,-14 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"inserter"},"comparator":"<","constant":100}'
+e m/e69 inserter -23,-14 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"inserter"},"comparator":"<","constant":150}'
 e m/e70 passive-provider-chest -23,-15
 e m/e71 assembling-machine-1 -20,-12 recipe=assembling-machine-1
 e m/e72 inserter -21,-10 S
 e m/e73 long-handed-inserter -20,-10 S
-e m/e74 inserter -20,-14 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-1"},"comparator":"<","constant":12}'
+e m/e74 inserter -20,-14 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-1"},"comparator":"<","constant":24}'
 e m/e75 passive-provider-chest -20,-15
 e m/e76 assembling-machine-1 -17,-12 recipe=electric-mining-drill
 e m/e77 inserter -18,-10 S
 e m/e78 long-handed-inserter -17,-10 S
-e m/e79 inserter -17,-14 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-mining-drill"},"comparator":"<","constant":16}'
+e m/e79 inserter -17,-14 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-mining-drill"},"comparator":"<","constant":44}'
 e m/e80 passive-provider-chest -17,-15
 e m/e81 assembling-machine-1 -14,-12 recipe=pipe
 e m/e82 inserter -15,-10 S

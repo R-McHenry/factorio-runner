@@ -4,6 +4,7 @@ dc = lambda n: "decon %d,%d,%d,%d" % box[n]
 open("grow2.plan", "w").write(f"""# Growth, part two: the first smelter on iron and the first bus lane; the copper line and its smelter; then the mall's west half.
 from north
 on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
+on bar repeat 20s when ghosts >= 0 do game --file lua/bar.lua -7_-46=4 -3_-46=4 -4_-44=4 1_-44=20 -72_-31=10 -8_-9=10
 on keep repeat 20s when alert no-research do research logistics logistic-science-pack steel-processing
 [ {dc('kiln2')}
   {dc('drill')}

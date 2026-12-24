@@ -1,0 +1,66 @@
+fkp 3 mine_copper2
+inst m literal origin -443,-27 rot 0 box 0,0,33,6
+e m/e1 small-electric-pole -411,-25
+e m/e2 electric-mining-drill -413,-26 S
+e m/e3 electric-mining-drill -413,-22
+e m/e4 electric-mining-drill -416,-26 S
+e m/e5 electric-mining-drill -416,-22
+e m/e6 small-electric-pole -418,-25
+e m/e7 electric-mining-drill -420,-26 S
+e m/e8 electric-mining-drill -420,-22
+e m/e9 electric-mining-drill -423,-26 S
+e m/e10 electric-mining-drill -423,-22
+e m/e11 small-electric-pole -425,-25
+e m/e12 electric-mining-drill -427,-26 S
+e m/e13 electric-mining-drill -427,-22
+e m/e14 electric-mining-drill -430,-26 S
+e m/e15 electric-mining-drill -430,-22
+e m/e16 small-electric-pole -432,-25
+e m/e17 electric-mining-drill -434,-26 S
+e m/e18 electric-mining-drill -434,-22
+e m/e19 electric-mining-drill -437,-26 S
+e m/e20 electric-mining-drill -437,-22
+e m/e21 small-electric-pole -439,-25
+e m/e22 electric-mining-drill -441,-26 S
+e m/e23 electric-mining-drill -441,-22
+e m/e24 small-electric-pole -443,-25
+e m/e25 transport-belt -442,-24 E
+e m/e26 transport-belt -441,-24 E
+e m/e27 transport-belt -440,-24 E
+e m/e28 transport-belt -439,-24 E
+e m/e29 transport-belt -438,-24 E
+e m/e30 transport-belt -437,-24 E
+e m/e31 transport-belt -436,-24 E
+e m/e32 transport-belt -435,-24 E
+e m/e33 transport-belt -434,-24 E
+e m/e34 transport-belt -433,-24 E
+e m/e35 transport-belt -432,-24 E
+e m/e36 transport-belt -431,-24 E
+e m/e37 transport-belt -430,-24 E
+e m/e38 transport-belt -429,-24 E
+e m/e39 transport-belt -428,-24 E
+e m/e40 transport-belt -427,-24 E
+e m/e41 transport-belt -426,-24 E
+e m/e42 transport-belt -425,-24 E
+e m/e43 transport-belt -424,-24 E
+e m/e44 transport-belt -423,-24 E
+e m/e45 transport-belt -422,-24 E
+e m/e46 transport-belt -421,-24 E
+e m/e47 transport-belt -420,-24 E
+e m/e48 transport-belt -419,-24 E
+e m/e49 transport-belt -418,-24 E
+e m/e50 transport-belt -417,-24 E
+e m/e51 transport-belt -416,-24 E
+e m/e52 transport-belt -415,-24 E
+e m/e53 transport-belt -414,-24 E
+e m/e54 transport-belt -413,-24 E
+e m/e55 transport-belt -412,-24 E
+e m/e56 transport-belt -411,-24 E
+e m/e57 transport-belt -410,-24 E
+e m/e58 small-electric-pole -410,-25
+w 0 copper m/e1 m/e6
+w 0 copper m/e6 m/e11
+w 0 copper m/e11 m/e16
+w 0 copper m/e16 m/e21
+w 0 copper m/e21 m/e24
+w 0 copper m/e58 m/e1
