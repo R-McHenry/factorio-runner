@@ -45,7 +45,9 @@ home's two iron columns ran out at about 8h20, so the mall made no rounds, no gu
 | after → west | 10h33 | western copper mined (900 plates a minute), western lasers |
 | after2 → (hand) h12 | 12h04 | east wall x=276 of lasers (lasers3), second belt of western copper into the idle iron array, military packs on coal again |
 | on → (hand) h14 | 14h24 | lasers4 south, logistic-system 12h43, benches, 3 more plastic plants, red circuits by robot to the blue packs, 36 MW of coal steam |
-| go → g15, g16 ... | from h14 | rocket-silo research from 13h30 on, 24 solar tiles, frames, rails and modules by robot to the pack makers, then silo, satellite, pad |
+| go → (hand) h1630 | 16h29 | rocket-silo researched about 16h20, silo standing at (284,60), 24 solar tiles, 1st satellite made |
+| (fly, given up at 17h42) | | silo lost to a raid at 16h45 (it stood outside the wall), 12 steam engines at 17h20, western copper at 17h35 |
+| ring → r17h, r17h30 ... | from h1630 | `ring.sh`: lasers at silo, steam plant and western copper first; western iron (-150,80) into the south half of home's second array; purple and yellow paused, all processing units to the silo |
 
 Between saves much was laid by hand into the running game with `challenge/lay.sh LAYER ...` (paste ghosts + hook wires); the order is in the head of `go.px`
 and in the git log. For a rebuild from the plans alone, `lay` them in that order when the plan before has ended.
@@ -58,7 +60,7 @@ its wells (168..192, 234..244), eastern iron ore (276..303, -68..-42) with smelt
 western copper (-428..-384, 194..238), its ore along y 101 and 102 to the home arrays.
 
 ## Only drawn so far (not yet played, unless the table above says so)
-- `silo` waits for the research.
+- `silo2` (a silo inside the wall at 247,86), `lasers6` (some spots on chunks not made), `coalnorth`, `sun24`..`sun34`.
 
 ## Lessons
 - A small pole needs wood: 11 missing small poles kept `built` waiting and cost two game hours. Medium poles from then on.
@@ -84,3 +86,9 @@ western copper (-428..-384, 194..238), its ore along y 101 and 102 to the home a
 - A chest filled "while the network holds under N" in front of a consumer starves it until N is reached.
 - Requesters' asks must cover the robots' round trip (2 minutes here), not one craft.
 - An upgrade box that takes one end of an underground belt cuts it (`lua/lone.lua` lists such ends): it stopped the red circuits for 15 game minutes.
+- What guns do not cover is lost in time: the silo, the steam plant and the copper's far side each fell once. Guns first, then what costs a thousand steel.
+- `challenge/eaters.py SECONDS ITEM...` says who eats an item, per game minute. It showed yellow packs, robots, modules and rails taking what the rocket waited for; `lua/pause.lua on|off RECIPE...` holds them (a logistic condition no network ever meets).
+- Building at night costs power: four hundred robots charging took 16 MW, the accumulators ran flat, the coal belt's hands slowed and the boilers went cold. Big pastes by day.
+- A mining row wants its belt drawn from the FIRST drill on; drills without one say `waiting_for_space_in_destination`.
+- An array's two feeds each carry coal on one lane, ore on the other, from two sides: look at the lanes (`lua/tiles.lua`) before cutting one.
+- A requester chest a tile outside the ports' reach waits for ever without an alert (the landing pad's bench, five hours).
