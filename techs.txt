@@ -1,0 +1,277 @@
+advanced-asteroid-processing | agricultural-science-pack production-science-pack utility-science-pack | 2000x60 aut log che pro uti spa agr | advanced-metallic-asteroid-crushing advanced-carbonic-asteroid-crushing advanced-oxide-asteroid-crushing advanced-thruster-fuel advanced-thruster-oxidizer
+advanced-circuit | plastics | 200x15 aut log | advanced-circuit
+advanced-combinators | circuit-network chemical-science-pack | 50x30 aut log che | selector-combinator
+advanced-material-processing | steel-processing logistic-science-pack | 75x30 aut log | steel-furnace
+advanced-material-processing-2 | advanced-material-processing chemical-science-pack | 250x30 aut log che | electric-furnace
+advanced-oil-processing | chemical-science-pack | 75x30 aut log che | advanced-oil-processing heavy-oil-cracking light-oil-cracking solid-fuel-from-heavy-oil solid-fuel-from-light-oil
+agricultural-science-pack | bioflux-processing bacteria-cultivation artificial-soil | {count=100,item={name="bioflux"},type="craft-item"} | agricultural-science-pack
+agriculture | planet-discovery-gleba | {entities={"iron-stromatolite"},type="mine-entity"} | agricultural-tower nutrients-from-spoilage
+artificial-soil | yumako jellynut | {count=500,item={name="nutrients"},type="craft-item"} | artificial-yumako-soil artificial-jellynut-soil
+artillery | military-4 metallurgic-science-pack radar | 1500x30 aut log mil che uti spa met | artillery-wagon artillery-turret artillery-shell
+artillery-shell-damage-1 | artillery | 2^(L-1)*1000x60 aut log mil che uti spa met | 
+artillery-shell-range-1 | artillery | 2^(L-1)*1000x60 aut log mil che uti spa met | 
+artillery-shell-speed-1 | artillery | 2^(L-1)*1000x60 aut log mil che uti spa met | 
+asteroid-productivity | advanced-asteroid-processing | 1.5^L*1000x60 aut log che pro uti spa agr | carbonic-asteroid-crushing oxide-asteroid-crushing metallic-asteroid-crushing advanced-carbonic-asteroid-crushing advanced-oxide-asteroid-crushing advanced-metallic-asteroid-crushing
+asteroid-reprocessing | metallurgic-science-pack | 500x60 aut log che spa met | metallic-asteroid-reprocessing oxide-asteroid-reprocessing carbonic-asteroid-reprocessing
+atomic-bomb | military-4 kovarex-enrichment-process rocketry | 5000x45 aut log mil che uti spa | atomic-bomb
+automated-rail-transportation | railway | 200x30 aut log | train-stop rail-signal rail-chain-signal
+automation | automation-science-pack | 10x10 aut | assembling-machine-1 long-handed-inserter
+automation-2 | automation steel-processing logistic-science-pack | 40x15 aut log | assembling-machine-2
+automation-3 | speed-module production-science-pack electric-engine | 500x60 aut log che pro | assembling-machine-3
+automation-science-pack | steam-power electronics | {count=1,item={name="lab"},type="craft-item"} | automation-science-pack
+automobilism | logistics-2 engine | 100x30 aut log | car
+bacteria-cultivation | bioflux | {count=1,item={name="bioflux"},type="craft-item"} | copper-bacteria-cultivation iron-bacteria-cultivation
+battery | sulfur-processing | 150x30 aut log | battery
+battery-equipment | battery solar-panel-equipment | 50x15 aut log | battery-equipment
+battery-mk2-equipment | battery-equipment power-armor utility-science-pack | 100x30 aut log che uti | battery-mk2-equipment
+battery-mk3-equipment | battery-mk2-equipment electromagnetic-science-pack | 500x60 aut log che uti spa ele | battery-mk3-equipment
+belt-immunity-equipment | solar-panel-equipment | 50x15 aut log | belt-immunity-equipment
+big-mining-drill | foundry electric-mining-drill | {count=1,item={name="foundry"},type="craft-item"} | big-mining-drill
+biochamber | yumako jellynut | {count=10,item={name="nutrients"},type="craft-item"} | biochamber nutrients-from-yumako-mash burnt-spoilage pentapod-egg
+bioflux | biochamber | {count=1,item={name="biochamber"},type="craft-item"} | bioflux nutrients-from-bioflux
+bioflux-processing | bioflux | {count=25,item={name="bioflux"},type="craft-item"} | bioplastic rocket-fuel-from-jelly biosulfur biolubricant coal-synthesis
+biolab | biter-egg-handling production-science-pack utility-science-pack uranium-processing | 1000x60 aut log mil che pro uti spa agr | biolab
+biter-egg-handling | captivity | {type="capture-spawner"} | biter-egg nutrients-from-biter-egg
+braking-force-1 | railway chemical-science-pack | 100x30 aut log che | 
+braking-force-2 | braking-force-1 | 200x30 aut log che | 
+braking-force-3 | braking-force-2 production-science-pack | 250x30 aut log che pro | 
+braking-force-4 | braking-force-3 | 350x30 aut log che pro | 
+braking-force-5 | braking-force-4 | 450x35 aut log che pro | 
+braking-force-6 | braking-force-5 utility-science-pack | 550x45 aut log che pro uti | 
+braking-force-7 | braking-force-6 | 650x60 aut log che pro uti | 
+bulk-inserter | fast-inserter logistics-2 advanced-circuit | 150x30 aut log | bulk-inserter
+calcite-processing | planet-discovery-vulcanus | {entities={"calcite"},type="mine-entity"} | acid-neutralisation steam-condensation simple-coal-liquefaction
+captive-biter-spawner | cryogenic-science-pack biter-egg-handling kovarex-enrichment-process | 3000x60 aut log mil che pro uti spa met agr ele cry | captive-biter-spawner
+captivity | agricultural-science-pack military-3 rocketry | 1000x60 aut log mil che spa agr | capture-robot-rocket
+carbon-fiber | agricultural-science-pack | 500x60 aut log che spa agr | carbon-fiber
+chemical-science-pack | advanced-circuit sulfur-processing | 75x10 aut log | chemical-science-pack
+circuit-network | logistic-science-pack | 100x15 aut log | arithmetic-combinator decider-combinator constant-combinator power-switch programmable-speaker display-panel iron-stick
+cliff-explosives | explosives military-science-pack metallurgic-science-pack | 500x30 aut log che spa met | cliff-explosives
+coal-liquefaction | metallurgic-science-pack | 500x30 aut log che spa met | coal-liquefaction
+concrete | advanced-material-processing automation-2 | 250x30 aut log | concrete hazard-concrete refined-concrete refined-hazard-concrete iron-stick
+construction-robotics | robotics | 100x30 aut log che | roboport passive-provider-chest storage-chest construction-robot
+cryogenic-plant | lithium-processing | {count=1,item={name="lithium-plate"},type="craft-item"} | cryogenic-plant fluoroketone fluoroketone-cooling
+cryogenic-science-pack | cryogenic-plant | {count=1,item={name="cryogenic-plant"},type="craft-item"} | cryogenic-science-pack
+defender | military-science-pack | 100x30 aut log mil | defender-capsule
+destroyer | military-4 distractor speed-module | 300x30 aut log mil che uti | destroyer-capsule
+discharge-defense-equipment | laser-turret military-3 power-armor solar-panel-equipment | 100x30 aut log mil che | discharge-defense-equipment
+distractor | defender military-3 laser | 200x30 aut log mil che | distractor-capsule
+effect-transmission | processing-unit production-science-pack | 75x30 aut log che pro | beacon
+efficiency-module | modules | 50x30 aut log | efficiency-module
+efficiency-module-2 | efficiency-module space-science-pack | 200x30 aut log che spa | efficiency-module-2
+efficiency-module-3 | efficiency-module-2 agricultural-science-pack | 300x60 aut log che spa agr | efficiency-module-3
+electric-energy-accumulators | electric-energy-distribution-1 battery | 150x30 aut log | accumulator
+electric-energy-distribution-1 | steel-processing logistic-science-pack | 120x30 aut log | medium-electric-pole big-electric-pole iron-stick
+electric-energy-distribution-2 | electric-energy-distribution-1 chemical-science-pack | 100x45 aut log che | substation
+electric-engine | lubricant | 50x30 aut log che | electric-engine-unit
+electric-mining-drill | automation-science-pack | 25x10 aut | electric-mining-drill
+electric-weapons-damage-1 | destroyer | 250x30 aut log mil che uti | 
+electric-weapons-damage-2 | electric-weapons-damage-1 space-science-pack | 500x60 aut log mil che uti spa | 
+electric-weapons-damage-3 | electric-weapons-damage-2 tesla-weapons | 1000x60 aut log mil che uti spa ele | 
+electric-weapons-damage-4 | electric-weapons-damage-3 | 2^(L-3)*1000x60 aut log mil che uti spa ele | 
+electromagnetic-plant | holmium-processing | {count=50,item={name="holmium-plate"},type="craft-item"} | electromagnetic-plant superconductor supercapacitor electrolyte
+electromagnetic-science-pack | electromagnetic-plant | {count=1,item={name="supercapacitor"},type="craft-item"} | electromagnetic-science-pack
+electronics |  | {count=10,item={name="copper-plate"},type="craft-item"} | copper-cable electronic-circuit lab inserter small-electric-pole
+elevated-rail | concrete production-science-pack | 100x30 aut log che pro | rail-support rail-ramp
+energy-shield-equipment | solar-panel-equipment military-science-pack | 150x15 aut log mil | energy-shield-equipment
+energy-shield-mk2-equipment | energy-shield-equipment military-4 electromagnetic-science-pack power-armor | 750x30 aut log mil che uti spa ele | energy-shield-mk2-equipment
+engine | steel-processing logistic-science-pack | 100x15 aut log | engine-unit
+epic-quality | agricultural-science-pack utility-science-pack quality-module | 5000x60 aut log che uti spa agr | 
+exoskeleton-equipment | processing-unit electric-engine solar-panel-equipment | 50x30 aut log che | exoskeleton-equipment
+explosive-rocketry | rocketry military-3 | 100x30 aut log mil che | explosive-rocket
+explosives | sulfur-processing | 100x15 aut log | explosives
+fast-inserter | automation-science-pack | 30x15 aut | fast-inserter
+fish-breeding | tree-seeding | 500x60 aut log che spa agr | fish-breeding nutrients-from-fish
+fission-reactor-equipment | utility-science-pack power-armor military-science-pack nuclear-power | 200x30 aut log mil che uti | fission-reactor-equipment
+flamethrower | flammables military-science-pack | 50x30 aut log mil | flamethrower flamethrower-ammo flamethrower-turret
+flammables | oil-processing | 50x30 aut log | 
+fluid-handling | automation-2 engine | 50x15 aut log | storage-tank pump barrel water-barrel empty-water-barrel sulfuric-acid-barrel empty-sulfuric-acid-barrel crude-oil-barrel empty-crude-oil-barrel heavy-oil-barrel empty-heavy-oil-barrel light-oil-barrel empty-light-oil-barrel petroleum-gas-barrel empty-petroleum-gas-barrel lubricant-barrel empty-lubricant-barrel fluoroketone-cold-barrel empty-fluoroketone-cold-barrel fluoroketone-hot-barrel empty-fluoroketone-hot-barrel
+fluid-wagon | railway fluid-handling | 200x30 aut log | fluid-wagon
+follower-robot-count-1 | defender | 100x30 aut log mil | 
+follower-robot-count-2 | follower-robot-count-1 | 200x30 aut log mil | 
+follower-robot-count-3 | follower-robot-count-2 chemical-science-pack | 300x30 aut log mil che | 
+follower-robot-count-4 | follower-robot-count-3 destroyer | 400x30 aut log mil che uti | 
+follower-robot-count-5 | follower-robot-count-4 space-science-pack production-science-pack | 1000*(L-4)x30 aut log mil che pro uti spa | 
+foundation | cryogenic-science-pack | 2000x60 aut log che pro uti spa met agr ele cry | foundation
+foundry | calcite-processing tungsten-carbide | {count=1,item={name="tungsten-carbide"},type="craft-item"} | foundry molten-iron-from-lava molten-copper-from-lava concrete-from-molten-iron casting-low-density-structure iron-ore-melting copper-ore-melting casting-iron casting-steel casting-copper casting-iron-gear-wheel casting-iron-stick casting-pipe casting-pipe-to-ground casting-copper-cable
+fusion-reactor | quantum-processor | 2000x60 aut log che pro uti spa met agr ele cry | fusion-reactor fusion-generator fusion-power-cell
+fusion-reactor-equipment | fusion-reactor fission-reactor-equipment | 1000x60 aut log che pro uti spa met agr ele cry | fusion-reactor-equipment
+gate | stone-wall military-2 | 100x30 aut log | gate
+gun-turret | automation-science-pack | 10x10 aut | gun-turret
+health | agricultural-science-pack utility-science-pack | 2^L*50x60 aut log che uti spa agr | 
+heating-tower | planet-discovery-gleba | {entities={"copper-stromatolite"},type="mine-entity"} | heating-tower heat-pipe heat-exchanger steam-turbine
+heavy-armor | military steel-processing | 30x30 aut | heavy-armor
+holmium-processing | recycling | {count=1,item={name="holmium-ore"},type="craft-item"} | holmium-solution holmium-plate
+inserter-capacity-bonus-1 | bulk-inserter | 200x30 aut log | 
+inserter-capacity-bonus-2 | inserter-capacity-bonus-1 | 250x30 aut log | 
+inserter-capacity-bonus-3 | inserter-capacity-bonus-2 chemical-science-pack | 250x30 aut log che | 
+inserter-capacity-bonus-4 | inserter-capacity-bonus-3 production-science-pack | 250x30 aut log che pro | 
+inserter-capacity-bonus-5 | inserter-capacity-bonus-4 | 300x30 aut log che pro | 
+inserter-capacity-bonus-6 | inserter-capacity-bonus-5 | 400x30 aut log che pro | 
+inserter-capacity-bonus-7 | inserter-capacity-bonus-6 utility-science-pack | 600x30 aut log che pro uti | 
+jellynut | agriculture | {entities={"jellystem"},type="mine-entity"} | jellynut-processing iron-bacteria
+kovarex-enrichment-process | uranium-processing space-science-pack | 1000x30 aut log che spa | kovarex-enrichment-process nuclear-fuel
+lamp | automation-science-pack | 10x15 aut | small-lamp
+land-mine | explosives military-science-pack | 100x30 aut log mil | land-mine
+landfill | logistic-science-pack | 50x30 aut log | landfill
+landing-pad-unloading-bay | space-science-pack | 750x60 aut log che spa | landing-pad-unloading-bay
+laser | battery chemical-science-pack | 100x30 aut log che | 
+laser-shooting-speed-1 | laser military-science-pack | 50x30 aut log mil che | 
+laser-shooting-speed-2 | laser-shooting-speed-1 | 100x30 aut log mil che | 
+laser-shooting-speed-3 | laser-shooting-speed-2 | 200x60 aut log mil che | 
+laser-shooting-speed-4 | laser-shooting-speed-3 | 200x60 aut log mil che | 
+laser-shooting-speed-5 | laser-shooting-speed-4 utility-science-pack | 200x60 aut log mil che uti | 
+laser-shooting-speed-6 | laser-shooting-speed-5 | 350x60 aut log mil che uti | 
+laser-shooting-speed-7 | laser-shooting-speed-6 | 450x60 aut log mil che uti | 
+laser-turret | laser military-science-pack | 150x30 aut log mil che | laser-turret
+laser-weapons-damage-1 | laser military-science-pack | 100x30 aut log mil che | 
+laser-weapons-damage-2 | laser-weapons-damage-1 | 200x30 aut log mil che | 
+laser-weapons-damage-3 | laser-weapons-damage-2 | 300x60 aut log mil che | 
+laser-weapons-damage-4 | laser-weapons-damage-3 | 400x60 aut log mil che | 
+laser-weapons-damage-5 | laser-weapons-damage-4 utility-science-pack | 500x60 aut log mil che uti | 
+laser-weapons-damage-6 | laser-weapons-damage-5 | 600x60 aut log mil che uti | 
+laser-weapons-damage-7 | laser-weapons-damage-6 space-science-pack | 2^(L-7)*1000x60 aut log mil che uti spa | 
+legendary-quality | cryogenic-science-pack epic-quality | 5000x60 aut log che pro uti spa met agr ele cry | 
+lightning-collector | electromagnetic-science-pack | 1000x60 aut log che spa ele | lightning-collector
+lithium-processing | planet-discovery-aquilo | {entities={"lithium-iceberg-big","lithium-iceberg-huge"},type="mine-entity"} | lithium lithium-plate
+logistic-robotics | robotics | 250x30 aut log che | roboport passive-provider-chest storage-chest logistic-robot
+logistic-science-pack | automation-science-pack | 75x5 aut | logistic-science-pack
+logistic-system | space-science-pack | 500x30 aut log che spa | active-provider-chest requester-chest buffer-chest
+logistics | automation-science-pack | 20x15 aut | underground-belt splitter
+logistics-2 | logistics logistic-science-pack | 200x30 aut log | fast-transport-belt fast-underground-belt fast-splitter
+logistics-3 | production-science-pack lubricant | 300x15 aut log che pro | express-transport-belt express-underground-belt express-splitter
+low-density-structure | advanced-material-processing chemical-science-pack | 300x45 aut log che | low-density-structure
+low-density-structure-productivity | production-science-pack metallurgic-science-pack | 1.5^L*1000x60 aut log che pro met | low-density-structure casting-low-density-structure
+lubricant | advanced-oil-processing | 50x30 aut log che | lubricant
+mech-armor | electromagnetic-science-pack power-armor-mk2 | 5000x60 aut log mil che uti spa ele | mech-armor
+metallurgic-science-pack | tungsten-steel | {count=1,item={name="tungsten-plate"},type="craft-item"} | metallurgic-science-pack
+military | automation-science-pack | 10x15 aut | submachine-gun shotgun shotgun-shell
+military-2 | military steel-processing logistic-science-pack | 20x15 aut log | piercing-rounds-magazine grenade
+military-3 | chemical-science-pack military-science-pack | 100x30 aut log mil che | poison-capsule slowdown-capsule piercing-shotgun-shell
+military-4 | military-3 utility-science-pack explosives | 150x45 aut log mil che uti | cluster-grenade combat-shotgun
+military-science-pack | military-2 stone-wall | 30x15 aut log | military-science-pack
+mining-productivity-1 | advanced-circuit | 250x60 aut log | 
+mining-productivity-2 | mining-productivity-1 chemical-science-pack | 500x60 aut log che | 
+mining-productivity-3 | mining-productivity-2 production-science-pack | 1000*(L - 2)x60 aut log che pro | 
+modular-armor | heavy-armor advanced-circuit | 100x30 aut log | modular-armor
+modules | advanced-circuit | 100x30 aut log | 
+night-vision-equipment | solar-panel-equipment | 50x15 aut log | night-vision-equipment
+nuclear-fuel-reprocessing | nuclear-power production-science-pack | 50x30 aut log che pro | nuclear-fuel-reprocessing
+nuclear-power | uranium-processing | 800x30 aut log che | nuclear-reactor heat-exchanger heat-pipe steam-turbine uranium-fuel-cell
+oil-gathering | fluid-handling | 100x30 aut log | pumpjack
+oil-processing | oil-gathering | {entities={"crude-oil"},type="mine-entity"} | oil-refinery chemical-plant basic-oil-processing solid-fuel-from-petroleum-gas
+overgrowth-soil | biter-egg-handling production-science-pack utility-science-pack | 2000x60 aut log che pro uti spa agr | overgrowth-yumako-soil overgrowth-jellynut-soil
+personal-laser-defense-equipment | laser-turret military-3 low-density-structure power-armor solar-panel-equipment | 100x30 aut log mil che | personal-laser-defense-equipment
+personal-roboport-equipment | construction-robotics solar-panel-equipment | 50x30 aut log che | personal-roboport-equipment
+personal-roboport-mk2-equipment | personal-roboport-equipment electromagnetic-science-pack utility-science-pack | 750x30 aut log che uti spa ele | personal-roboport-mk2-equipment
+physical-projectile-damage-1 | military | 100x30 aut | 
+physical-projectile-damage-2 | physical-projectile-damage-1 logistic-science-pack | 200x30 aut log | 
+physical-projectile-damage-3 | physical-projectile-damage-2 military-science-pack | 300x60 aut log mil | 
+physical-projectile-damage-4 | physical-projectile-damage-3 | 400x60 aut log mil | 
+physical-projectile-damage-5 | physical-projectile-damage-4 chemical-science-pack | 500x60 aut log mil che | 
+physical-projectile-damage-6 | physical-projectile-damage-5 utility-science-pack | 600x60 aut log mil che uti | 
+physical-projectile-damage-7 | physical-projectile-damage-6 space-science-pack | 2^(L-7)*1000x60 aut log mil che uti spa | 
+planet-discovery-aquilo | rocket-turret advanced-asteroid-processing heating-tower asteroid-reprocessing electromagnetic-science-pack | 3000x60 aut log che pro uti spa met agr ele | ammoniacal-solution-separation solid-fuel-from-ammonia ammonia-rocket-fuel ice-platform
+planet-discovery-fulgora | space-platform-thruster electric-energy-accumulators | 1000x60 aut log che spa | lightning-rod
+planet-discovery-gleba | space-platform-thruster landfill | 1000x60 aut log che spa | 
+planet-discovery-vulcanus | space-platform-thruster | 1000x60 aut log che spa | 
+plastic-bar-productivity | agricultural-science-pack production-science-pack | 1.5^L*1000x60 aut log che pro agr | plastic-bar bioplastic
+plastics | oil-processing | 200x30 aut log | plastic-bar
+power-armor | modular-armor electric-engine processing-unit | 200x30 aut log che | power-armor
+power-armor-mk2 | power-armor military-4 speed-module efficiency-module | 400x30 aut log mil che uti | power-armor-mk2
+processing-unit | chemical-science-pack | 300x30 aut log che | processing-unit
+processing-unit-productivity | electromagnetic-science-pack production-science-pack | 1.5^L*1000x60 aut log che pro ele | processing-unit
+production-science-pack | productivity-module advanced-material-processing-2 railway | 100x30 aut log che | production-science-pack
+productivity-module | modules | 50x30 aut log | productivity-module
+productivity-module-2 | productivity-module space-science-pack | 200x30 aut log che spa | productivity-module-2
+productivity-module-3 | productivity-module-2 biter-egg-handling | 300x60 aut log che spa agr | productivity-module-3
+promethium-science-pack | biter-egg-handling stellar-discovery-solar-system-edge | 1000x60 aut log che pro uti spa met agr ele cry | promethium-science-pack
+quality-module | modules | 500x30 aut log | quality-module
+quality-module-2 | quality-module space-science-pack | 500x30 aut log che spa | quality-module-2
+quality-module-3 | quality-module-2 electromagnetic-science-pack | 2000x60 aut log che spa ele | quality-module-3
+quantum-processor | cryogenic-science-pack | 500x60 aut log che pro uti spa met agr ele cry | quantum-processor
+radar | automation-science-pack | 20x10 aut | radar
+rail-support-foundations | electromagnetic-science-pack utility-science-pack metallurgic-science-pack elevated-rail | 2000x30 aut log che pro uti spa met ele | 
+railgun | quantum-processor | 2000x60 aut log mil che uti spa met agr ele cry | railgun railgun-turret railgun-ammo
+railgun-damage-1 | railgun | 2^(L-1)*1000x60 aut log mil che uti spa met agr | 
+railgun-shooting-speed-1 | railgun | 2^(L-1)*1000x60 aut log mil che uti spa ele cry | 
+railway | logistics-2 engine | 75x30 aut log | rail locomotive cargo-wagon iron-stick
+recycling | planet-discovery-fulgora | {entities={"fulgoran-ruin-vault"},type="mine-entity"} | recycler scrap-recycling speed-module-recycling speed-module-2-recycling speed-module-3-recycling productivity-module-recycling productivity-module-2-recycling productivity-module-3-recycling efficiency-module-recycling efficiency-module-2-recycling efficiency-module-3-recycling bulk-inserter-recycling barrel-recycling night-vision-equipment-recycling belt-immunity-equipment-recycling energy-shield-equipment-recycling energy-shield-mk2-equipment-recycling battery-equipment-recycling battery-mk2-equipment-recycling solar-panel-equipment-recycling fission-reactor-equipment-recycling personal-laser-defense-equipment-recycling discharge-defense-equipment-recycling exoskeleton-equipment-recycling personal-roboport-equipment-recycling personal-roboport-mk2-equipment-recycling laser-turret-recycling flamethrower-turret-recycling artillery-turret-recycling gun-turret-recycling wooden-chest-recycling display-panel-recycling iron-stick-recycling stone-furnace-recycling boiler-recycling steam-engine-recycling iron-gear-wheel-recycling electronic-circuit-recycling transport-belt-recycling electric-mining-drill-recycling burner-mining-drill-recycling inserter-recycling fast-inserter-recycling long-handed-inserter-recycling burner-inserter-recycling pipe-recycling offshore-pump-recycling copper-cable-recycling small-electric-pole-recycling submachine-gun-recycling firearm-magazine-recycling light-armor-recycling radar-recycling small-lamp-recycling pipe-to-ground-recycling assembling-machine-1-recycling repair-pack-recycling lab-recycling stone-wall-recycling assembling-machine-2-recycling splitter-recycling underground-belt-recycling loader-recycling car-recycling engine-unit-recycling iron-chest-recycling big-electric-pole-recycling medium-electric-pole-recycling shotgun-recycling shotgun-shell-recycling piercing-rounds-magazine-recycling grenade-recycling steel-furnace-recycling gate-recycling heavy-armor-recycling steel-chest-recycling fast-underground-belt-recycling fast-splitter-recycling concrete-recycling hazard-concrete-recycling refined-concrete-recycling refined-hazard-concrete-recycling fast-transport-belt-recycling solar-panel-recycling rail-recycling locomotive-recycling cargo-wagon-recycling rail-signal-recycling rail-chain-signal-recycling train-stop-recycling arithmetic-combinator-recycling decider-combinator-recycling constant-combinator-recycling selector-combinator-recycling power-switch-recycling programmable-speaker-recycling poison-capsule-recycling slowdown-capsule-recycling cluster-grenade-recycling defender-capsule-recycling distractor-capsule-recycling destroyer-capsule-recycling cliff-explosives-recycling uranium-rounds-magazine-recycling rocket-recycling explosive-rocket-recycling atomic-bomb-recycling piercing-shotgun-shell-recycling cannon-shell-recycling explosive-cannon-shell-recycling uranium-cannon-shell-recycling explosive-uranium-cannon-shell-recycling artillery-shell-recycling express-transport-belt-recycling assembling-machine-3-recycling tank-recycling spidertron-recycling fluid-wagon-recycling artillery-wagon-recycling modular-armor-recycling power-armor-recycling power-armor-mk2-recycling flamethrower-recycling land-mine-recycling rocket-launcher-recycling combat-shotgun-recycling express-underground-belt-recycling fast-loader-recycling express-loader-recycling express-splitter-recycling advanced-circuit-recycling processing-unit-recycling logistic-robot-recycling construction-robot-recycling passive-provider-chest-recycling active-provider-chest-recycling storage-chest-recycling buffer-chest-recycling requester-chest-recycling rocket-silo-recycling cargo-landing-pad-recycling roboport-recycling substation-recycling accumulator-recycling electric-furnace-recycling beacon-recycling pumpjack-recycling oil-refinery-recycling electric-engine-unit-recycling flying-robot-frame-recycling battery-recycling storage-tank-recycling pump-recycling chemical-plant-recycling low-density-structure-recycling rocket-fuel-recycling nuclear-reactor-recycling centrifuge-recycling nuclear-fuel-recycling heat-exchanger-recycling heat-pipe-recycling steam-turbine-recycling rail-support-recycling rail-ramp-recycling recycler-recycling quality-module-recycling quality-module-2-recycling quality-module-3-recycling artificial-yumako-soil-recycling overgrowth-yumako-soil-recycling artificial-jellynut-soil-recycling overgrowth-jellynut-soil-recycling nutrients-recycling toolbelt-equipment-recycling battery-mk3-equipment-recycling space-platform-foundation-recycling stack-inserter-recycling rocket-turret-recycling infinity-chest-recycling infinity-pipe-recycling heat-interface-recycling space-platform-starter-pack-recycling cargo-bay-recycling landing-pad-unloading-bay-recycling asteroid-collector-recycling crusher-recycling thruster-recycling foundry-recycling turbo-transport-belt-recycling turbo-underground-belt-recycling turbo-splitter-recycling turbo-loader-recycling big-mining-drill-recycling mech-armor-recycling railgun-recycling railgun-turret-recycling railgun-ammo-recycling agricultural-tower-recycling biochamber-recycling capture-robot-rocket-recycling lightning-rod-recycling electromagnetic-plant-recycling supercapacitor-recycling lightning-collector-recycling teslagun-recycling tesla-turret-recycling tesla-ammo-recycling heating-tower-recycling cryogenic-plant-recycling quantum-processor-recycling fusion-reactor-equipment-recycling fusion-reactor-recycling fusion-generator-recycling ice-platform-recycling foundation-recycling water-barrel-recycling sulfuric-acid-barrel-recycling crude-oil-barrel-recycling heavy-oil-barrel-recycling light-oil-barrel-recycling petroleum-gas-barrel-recycling lubricant-barrel-recycling fluoroketone-cold-barrel-recycling fluoroketone-hot-barrel-recycling flamethrower-ammo-recycling blueprint-recycling blueprint-book-recycling raw-fish-recycling yumako-recycling jellynut-recycling yumako-mash-recycling jelly-recycling bioflux-recycling deconstruction-planner-recycling pistol-recycling item-unknown-recycling stone-brick-recycling wood-recycling coal-recycling stone-recycling iron-ore-recycling copper-ore-recycling iron-plate-recycling copper-plate-recycling automation-science-pack-recycling logistic-science-pack-recycling steel-plate-recycling solid-fuel-recycling landfill-recycling uranium-ore-recycling chemical-science-pack-recycling military-science-pack-recycling production-science-pack-recycling utility-science-pack-recycling space-science-pack-recycling lane-splitter-recycling coin-recycling sulfur-recycling plastic-bar-recycling explosives-recycling electric-energy-interface-recycling uranium-235-recycling uranium-238-recycling uranium-fuel-cell-recycling depleted-uranium-fuel-cell-recycling simple-entity-with-force-recycling simple-entity-with-owner-recycling infinity-cargo-wagon-recycling burner-generator-recycling linked-chest-recycling proxy-container-recycling bottomless-chest-recycling linked-belt-recycling one-way-valve-recycling overflow-valve-recycling top-up-valve-recycling empty-module-slot-recycling electric-energy-interface-equipment-recycling science-recycling metallurgic-science-pack-recycling agricultural-science-pack-recycling electromagnetic-science-pack-recycling cryogenic-science-pack-recycling promethium-science-pack-recycling metallic-asteroid-chunk-recycling carbonic-asteroid-chunk-recycling oxide-asteroid-chunk-recycling promethium-asteroid-chunk-recycling ice-recycling carbon-recycling calcite-recycling tungsten-ore-recycling tungsten-plate-recycling tungsten-carbide-recycling copper-bacteria-recycling iron-bacteria-recycling yumako-seed-recycling jellynut-seed-recycling biolab-recycling captive-biter-spawner-recycling biter-egg-recycling pentapod-egg-recycling carbon-fiber-recycling holmium-ore-recycling holmium-plate-recycling lithium-recycling lithium-plate-recycling superconductor-recycling fusion-power-cell-recycling spoilage-recycling space-platform-hub-recycling tree-seed-recycling selection-tool-recycling upgrade-planner-recycling
+refined-flammables-1 | flamethrower | 100x30 aut log mil | 
+refined-flammables-2 | refined-flammables-1 | 200x30 aut log mil | 
+refined-flammables-3 | refined-flammables-2 chemical-science-pack | 300x60 aut log mil che | 
+refined-flammables-4 | refined-flammables-3 utility-science-pack | 400x60 aut log mil che uti | 
+refined-flammables-5 | refined-flammables-4 | 500x60 aut log mil che uti | 
+refined-flammables-6 | refined-flammables-5 space-science-pack | 600x60 aut log mil che uti spa | 
+refined-flammables-7 | refined-flammables-6 agricultural-science-pack | 2^(L-7)*1000x60 aut log mil che uti spa agr | 
+repair-pack | automation-science-pack | 25x10 aut | repair-pack
+research-productivity | promethium-science-pack | 1.2^L*1000x120 aut log mil che pro uti spa met agr ele cry pro | 
+research-speed-1 | automation-2 | 100x30 aut log | 
+research-speed-2 | research-speed-1 | 200x30 aut log | 
+research-speed-3 | research-speed-2 chemical-science-pack | 250x30 aut log che | 
+research-speed-4 | research-speed-3 | 500x30 aut log che | 
+research-speed-5 | research-speed-4 production-science-pack | 500x30 aut log che pro | 
+research-speed-6 | research-speed-5 utility-science-pack | 500x30 aut log che pro uti | 
+robotics | electric-engine battery | 75x30 aut log che | flying-robot-frame
+rocket-fuel | flammables advanced-oil-processing | 300x45 aut log che | rocket-fuel
+rocket-fuel-productivity | agricultural-science-pack production-science-pack | 1.5^L*1000x60 aut log che pro agr | rocket-fuel rocket-fuel-from-jelly ammonia-rocket-fuel
+rocket-part-productivity | cryogenic-science-pack | 1.5^L*2000x60 aut log che pro cry | rocket-part
+rocket-silo | concrete rocket-fuel processing-unit logistic-robotics low-density-structure advanced-material-processing-2 | 1000x60 aut log che | rocket-silo rocket-part cargo-landing-pad space-platform-starter-pack space-platform-foundation
+rocket-turret | rocketry carbon-fiber stronger-explosives-2 | 1000x30 aut log mil che spa agr | rocket-turret
+rocketry | explosives flammables military-science-pack | 120x15 aut log mil | rocket-launcher rocket
+scrap-recycling-productivity | electromagnetic-science-pack production-science-pack | 1.5^L*500x60 aut log che pro ele | scrap-recycling
+solar-energy | steel-processing logistic-science-pack | 250x30 aut log | solar-panel
+solar-panel-equipment | modular-armor solar-energy | 100x15 aut log | solar-panel-equipment
+space-platform | rocket-silo | {type="create-space-platform"} | asteroid-collector crusher metallic-asteroid-crushing carbonic-asteroid-crushing oxide-asteroid-crushing cargo-bay
+space-platform-thruster | space-science-pack | 500x60 aut log che spa | thruster ice-melting thruster-fuel thruster-oxidizer
+space-science-pack | space-platform | {entity={name="asteroid-collector"},type="build-entity"} | space-science-pack
+speed-module | modules | 50x30 aut log | speed-module
+speed-module-2 | speed-module space-science-pack | 200x30 aut log che spa | speed-module-2
+speed-module-3 | speed-module-2 metallurgic-science-pack | 2000x60 aut log che spa met | speed-module-3
+spidertron | rocket-turret exoskeleton-equipment fission-reactor-equipment military-4 production-science-pack radar | 2500x30 aut log mil che pro uti spa agr | spidertron
+stack-inserter | carbon-fiber production-science-pack utility-science-pack bulk-inserter | 1000x60 aut log che pro uti spa agr | stack-inserter
+steam-power |  | {count=50,item={name="iron-plate"},type="craft-item"} | pipe pipe-to-ground offshore-pump boiler steam-engine
+steel-axe | steel-processing | {count=50,item={name="steel-plate"},type="craft-item"} | 
+steel-plate-productivity | production-science-pack | 1.5^L*1000x60 aut log che pro | steel-plate casting-steel
+steel-processing | automation-science-pack | 50x5 aut | steel-plate steel-chest
+stellar-discovery-solar-system-edge | fusion-reactor railgun | 1000x60 aut log che pro uti spa met agr ele cry | 
+stone-wall | automation-science-pack | 10x10 aut | stone-wall
+stronger-explosives-1 | military-2 | 100x30 aut log | 
+stronger-explosives-2 | stronger-explosives-1 military-science-pack | 200x30 aut log mil | 
+stronger-explosives-3 | stronger-explosives-2 chemical-science-pack | 300x60 aut log mil che | 
+stronger-explosives-4 | stronger-explosives-3 utility-science-pack | 400x60 aut log mil che uti | 
+stronger-explosives-5 | stronger-explosives-4 space-science-pack | 500x60 aut log mil che uti spa | 
+stronger-explosives-6 | stronger-explosives-5 | 600x60 aut log mil che uti spa | 
+stronger-explosives-7 | stronger-explosives-6 agricultural-science-pack | 2^(L-7)*1000x60 aut log mil che uti spa agr | 
+sulfur-processing | oil-processing | 150x30 aut log | sulfuric-acid sulfur
+tank | automobilism military-3 explosives | 250x30 aut log mil che | tank cannon-shell explosive-cannon-shell
+tesla-weapons | electromagnetic-science-pack military-4 | 1500x60 aut log mil che uti spa ele | teslagun tesla-turret tesla-ammo
+toolbelt | logistic-science-pack | 100x30 aut log | 
+toolbelt-equipment | power-armor toolbelt carbon-fiber | 300x30 aut log che spa agr | toolbelt-equipment
+transport-belt-capacity-1 | stack-inserter | 2000x60 aut log che pro uti spa agr | 
+transport-belt-capacity-2 | transport-belt-capacity-1 inserter-capacity-bonus-7 | 3000x60 aut log che pro uti spa agr | 
+tree-seeding | agricultural-science-pack | 50x60 aut log che spa agr | tree-seed
+tungsten-carbide | planet-discovery-vulcanus | {entities={"big-volcanic-rock","big-volcanic-rock-hot","huge-volcanic-rock","huge-volcanic-rock-hot","small-demolisher-corpse","medium-demolisher-corpse","big-demolisher-corpse"},type="mine-entity"} | carbon tungsten-carbide
+tungsten-steel | big-mining-drill | {count=1,item={name="big-mining-drill"},type="craft-item"} | tungsten-plate
+turbo-transport-belt | metallurgic-science-pack logistics-3 | 500x60 aut log che pro spa met | turbo-transport-belt turbo-underground-belt turbo-splitter
+uranium-ammo | uranium-processing military-4 tank | 1000x45 aut log mil che uti | uranium-rounds-magazine uranium-cannon-shell explosive-uranium-cannon-shell
+uranium-mining | chemical-science-pack concrete | 100x30 aut log che | 
+uranium-processing | uranium-mining | {entities={"uranium-ore"},type="mine-entity"} | centrifuge uranium-processing
+utility-science-pack | robotics processing-unit low-density-structure | 100x30 aut log che | utility-science-pack
+weapon-shooting-speed-1 | military | 100x30 aut | 
+weapon-shooting-speed-2 | weapon-shooting-speed-1 logistic-science-pack | 200x30 aut log | 
+weapon-shooting-speed-3 | weapon-shooting-speed-2 military-science-pack | 300x60 aut log mil | 
+weapon-shooting-speed-4 | weapon-shooting-speed-3 | 400x60 aut log mil | 
+weapon-shooting-speed-5 | weapon-shooting-speed-4 chemical-science-pack | 500x60 aut log mil che | 
+weapon-shooting-speed-6 | weapon-shooting-speed-5 utility-science-pack | 600x60 aut log mil che uti | 
+worker-robots-speed-1 | robotics | 50x30 aut log che | 
+worker-robots-speed-2 | worker-robots-speed-1 | 100x30 aut log che | 
+worker-robots-speed-3 | worker-robots-speed-2 utility-science-pack | 150x60 aut log che uti | 
+worker-robots-speed-4 | worker-robots-speed-3 | 250x60 aut log che uti | 
+worker-robots-speed-5 | worker-robots-speed-4 production-science-pack | 500x60 aut log che pro uti | 
+worker-robots-speed-6 | worker-robots-speed-5 space-science-pack | 1000x60 aut log che pro uti spa | 
+worker-robots-speed-7 | worker-robots-speed-6 electromagnetic-science-pack | 2^(L-6)*1000x60 aut log che pro uti spa ele | 
+worker-robots-storage-1 | robotics | 200x30 aut log che | 
+worker-robots-storage-2 | worker-robots-storage-1 production-science-pack | 300x60 aut log che pro | 
+worker-robots-storage-3 | worker-robots-storage-2 utility-science-pack | 450x60 aut log che pro uti | 
+yumako | agriculture | {entities={"yumako-tree"},type="mine-entity"} | yumako-processing copper-bacteria
