@@ -4,6 +4,7 @@ on ammo repeat 1m when time >= 1m do game --file lua/ammo.lua lo=12 hi=20
 on keep repeat 1m when alert no-research do game --file lua/study.lua red green blue white black yellow purple only=physical-projectile-damage-3,weapon-shooting-speed-3,logistic-system,mining-productivity-2,research-speed-3,research-speed-4,physical-projectile-damage-4,weapon-shooting-speed-4,electric-energy-distribution-2,worker-robots-speed-2,mining-productivity-3,physical-projectile-damage-5,weapon-shooting-speed-5
 paste out/relief.fkp @0,0 ghosts
 paste out/purge2.fkp @0,0 ghosts
+paste out/arms.fkp @0,0 ghosts
 [ game --file lua/station_floor.lua surface=platform-1
   o: paste out/station.fkp @0,0 ghosts on platform-1
   wire @-2,-5 medium-electric-pole @0,0 space-platform-hub red on platform-1

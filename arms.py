@@ -6,7 +6,7 @@ def arms(w):
     r.back("U", 16, "military-science-pack", 40, st, am="assembling-machine-2")
     # piercing rounds only out of what the turrets leave: the store's magazines have to be over 300
     x = r.xc(15)
-    for e in (w.at[x, 35], w.at[x, 33]): e.attrs.update(connect_to_logistic_network=True, logistic_condition=cond(("firearm-magazine", ">", 300)))
+    for e in (w.at[x, 35], w.at[x, 33]): e.attrs.update(connect_to_logistic_network=True, logistic_condition=cond(("firearm-magazine", ">", 80)))
     # magazines on ring 4, which has the iron
     for row, k in (("U", 12), ("U", 13), ("L", 13)): w.r4.inner(row, k, "firearm-magazine", 900, "arms4", am="assembling-machine-2", chest="passive-provider-chest", inp="fast-inserter")
     es = []

@@ -19,7 +19,7 @@ def steelb(w, n=24):
             w.put("inserter", x, 73, "N"); w.put("steel-furnace", x, 75, **c); w.put("inserter", x, 76, "N"); w.put("steel-furnace", x, 78, **c); w.put("inserter", x, 79, "N"); w.put("inserter", x - 1, 79, "S", on=("coal", ">", 0), wire="green:" + N)
             if k % 3 == 1: w.pole(x - 1, 73, N); w.pole(x - 1, 76, N)
         ex = X + 2 * n + 3
-        w.put("splitter", ex, 80, "E", filter="coal", output_priority="left"); w.put("transport-belt", ex + 1, 79, "E")
+        w.put("splitter", ex, 80, "E", filter="coal", output_priority="left"); w.put("transport-belt", ex + 1, 79, "N")
     with w.stage("steelb_out"):
         trail(w, (ex + 1, 80), (91, 34), "W", start="E", box=(88, 30, 118, 90))
     w.r2.gate(90, 34, "W", "steel-plate", 60, "steelb_out")
