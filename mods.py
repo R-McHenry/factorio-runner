@@ -3,7 +3,7 @@ import glob, re
 from b import *
 SETS = {"modo1": [("oil", "chemical-plant 9,60"), ("oil2", "oil-refinery 25,80"), ("oil2", "oil-refinery 34,80"), ("oil", "oil-refinery 27,72"), ("oil", "oil-refinery 17,72")],      # the coal field has to last
         "modo2": [("oil", f"chemical-plant {c}") for c in ("27,52", "21,52", "27,60", "21,60")],
-        "modo3": [("oil3", "chemical-plant 44,102")] + [("oil3", f"oil-refinery {x},80") for x in (42, 50, 58)] + [("oil3", f"chemical-plant {x},{y}") for x in (44, 50) for y in (90, 96)],
+        "modo3": [("oil3", "chemical-plant 44,102")] + [("oil3", f"chemical-plant {x},{y}") for x in (44, 50) for y in (90, 96)],
         "mods1": [("silo", "rocket-silo 0,-55"), ("silo", "foundry -4,-47")],
         "mods2": [("qchip", "assembling-machine-2 5,83"), ("qchip", "assembling-machine-2 8,80"), ("qchip2", "assembling-machine-2 45,-21"), ("qchip2", "assembling-machine-2 42,-18")],
         "mods3": [("qchip", "assembling-machine-2 11,83"), ("qchip", "assembling-machine-2 8,86"), ("qchip2", "assembling-machine-2 48,-18"), ("qchip2", "assembling-machine-2 45,-15")] + [("advs", f"assembling-machine-2 {c}") for c in ("-13,72", "-10,75", "-13,78", "-16,75")]}
@@ -15,6 +15,7 @@ SETS["fast1"] = [("circ2", "foundry -55,-72"), ("fnd1", "foundry -16,-46")]     
 SETS["fast2"] = [("circ", "foundry 20,-56"), ("fnd1", "foundry -24,-46")]
 SETS["fast3"] = [(q, k) for q in ("circ", "circ2") for l, k in every(q, "assembling-machine-2")]
 SETS["fast4"] = [("metal2", "foundry -36,-46")]
+SETS["fast5"] = [("oil3", f"oil-refinery {x},80") for x in (42, 50, 58)] + [("oil3", f"chemical-plant {x},96") for x in (44, 50)]      # over the productivity modules: gas is short, coal lasts
 for n, L in SETS.items():
     R = []
     for l, k in L:
