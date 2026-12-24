@@ -1,0 +1,8 @@
+fkp 3 robport
+e robport1 roboport -25,2
+e robport2 inserter -25,4 S filters='[{"comparator":"=","index":1,"name":"construction-robot","quality":"normal"}]' use_filters=true
+e robport3 medium-electric-pole -23,3
+e qspace16 medium-electric-pole -24,6
+e qspace17 medium-electric-pole -20,10
+w 0 copper robport3 qspace16
+w 0 copper robport3 qspace17

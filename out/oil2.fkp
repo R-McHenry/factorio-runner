@@ -1,0 +1,76 @@
+fkp 3 oil2
+e oil21 transport-belt 21,70 S
+e oil22 transport-belt 21,71 S
+e oil23 transport-belt 21,72 S
+e oil24 transport-belt 21,73 S
+e oil25 transport-belt 21,74 S
+e oil26 transport-belt 21,75 S
+e oil27 transport-belt 21,76 S
+e oil28 transport-belt 21,77 S
+e oil29 transport-belt 21,78 S
+e oil210 transport-belt 21,79 S
+e oil211 transport-belt 21,80 S
+e oil212 transport-belt 21,81 S
+e oil213 transport-belt 21,82 S
+e oil214 transport-belt 21,83 S
+e oil215 transport-belt 21,84 E
+e oil216 transport-belt 22,84 E
+e oil217 transport-belt 23,84 E
+e oil218 transport-belt 24,84 E
+e oil219 transport-belt 25,84 E
+e oil220 transport-belt 26,84 E
+e oil221 transport-belt 27,84 E
+e oil222 transport-belt 28,84 E
+e oil223 underground-belt 29,84 E ug=in
+e oil224 underground-belt 31,84 E ug=out
+e oil225 transport-belt 32,84 E
+e oil226 transport-belt 33,84 E
+e oil227 transport-belt 34,84 E
+e oil228 oil-refinery 25,80 S recipe=simple-coal-liquefaction
+e oil229 oil-refinery 34,80 S recipe=simple-coal-liquefaction
+e oil230 fast-inserter 22,80 W
+e oil231 fast-inserter 34,83 S
+e oil232 long-handed-inserter 28,79 E
+e oil233 inserter 31,79 W
+e oil234 pipe 26,76
+e oil235 pipe 26,77
+e oil236 pipe 35,77
+e oil237 pipe 36,77
+e oil238 pipe 37,77
+e oil239 pipe 38,77
+e oil240 pipe 38,76
+e oil241 pipe 36,83
+e oil242 pipe 36,84
+e oil243 pipe 36,85
+e oil244 pipe 36,86
+e oil245 pipe 32,86
+e oil246 pipe 33,86
+e oil247 pipe 34,86
+e oil248 pipe 35,86
+e oil249 pipe-to-ground 31,86 E
+e oil250 pipe-to-ground 29,86 W
+e oil251 pipe-to-ground 27,83
+e oil252 pipe-to-ground 27,85 S
+e oil253 pipe 27,86
+e oil254 pipe 28,86
+e oil255 pipe 26,86
+e oil256 pipe-to-ground 25,86 E
+e oil257 pipe-to-ground 15,86 W
+e oil258 pipe 14,86
+e oil259 pipe 13,86
+e oil260 pipe-to-ground 13,85 S
+e oil261 pipe-to-ground 13,75
+e oil262 pipe-to-ground 13,74 S
+e oil263 pipe-to-ground 13,70
+e oil264 pipe 13,69
+e oil265 pipe 14,69
+e oil266 medium-electric-pole 22,75
+e oil267 medium-electric-pole 22,82
+e oil268 medium-electric-pole 29,80
+e oil269 medium-electric-pole 33,83
+e oil:22,69 medium-electric-pole 22,69
+w 0 copper oil269 oil268
+w 0 copper oil266 oil:22,69
+w 0 copper oil267 oil266
+w 0 copper oil268 oil267
+w 0 copper oil268 oil266
