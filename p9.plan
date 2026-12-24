@@ -1,0 +1,12 @@
+# the station at work: white packs, then the studies they open. Runs on while the next district is drawn
+from station
+[ (
+[ h3: game --file lua/hub.lua hub=spark iron-plate=1000 repair-pack=100:50 gun-turret=3:3 space-platform-foundation=50:50 inserter=6:6 solar-panel=3:3 medium-electric-pole=3:3 asteroid-collector=1:1 crusher=1:1 electric-furnace=1:1 assembling-machine-2=1:1 carbon=300:100
+  at +5400m
+  save p9
+  stop
+]
+[ on kee1 repeat 1m when alert no-research do research logistic-system space-platform-thruster tungsten-steel metallurgic-science-pack utility-science-pack effect-transmission research-speed-3
+  on kee2 repeat 1m when alert no-research do research production-science-pack research-speed-4 mining-productivity-3 electric-energy-distribution-2 worker-robots-storage-2 bulk-inserter braking-force-1
+] ) ]
+end +6000m

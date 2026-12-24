@@ -402,3 +402,15 @@ f.pole(*min(((math.dist((x, y), (hx, hy)), (x, y)) for x in range(hx - 3, hx + 4
 print("pad", px, py, "belt", p)
 # -- 21: a port beside the silo: it stood just past every net's logistic reach, and the platforms' orders are flown to the silo itself
 h = site.layer("port4"); h.add("roboport", 3, -62); h.pole(4, -60); h.write()
+
+# -- 22: more rocket fuel without a requester: solid fuel plants hand straight to the machines that make rocket fuel, two rows on one light oil pipe
+def fuel2(X, Y):
+    h = site.layer("fuel2"); A = "assembling-machine-2"
+    for d, y in (("S", Y - 2), ("N", Y + 2)):
+        h.add("chemical-plant", X, y, d, recipe="solid-fuel-from-light-oil"); h.add("chemical-plant", X + 8, y, d, recipe="solid-fuel-from-light-oil")
+        h.add("inserter", X + 2, y, "W"); h.add("inserter", X + 6, y, "E"); h.add(A, X + 4, y, d, recipe="rocket-fuel")
+        k = -2 if d == "S" else 2
+        h.add("inserter", X + 4, y + k, "S" if d == "S" else "N", **below("rocket-fuel", 300)); h.add("passive-provider-chest", X + 4, y + k + (k > 0) - (k < 0))
+        h.pole(X + 2, y + k)
+    h.line("pipe", X - 1, Y, X + 9, Y)
+    return h
