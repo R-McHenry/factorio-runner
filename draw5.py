@@ -27,7 +27,7 @@ t = tap(rl, FE1, 109); rl.path([t, (110, 24)])
 t = tap(rl, ST, 113); rl.path([t, (114, 36), (115, 36), (115, 24)])
 t = tap(rl, PL, 121); rl.path([t, (122, 24)])
 rl.write()
-rp = routed("rport", (107, 16, 129, 23), bar=2, chest="storage-chest")
+rp = routed("rport", (107, 16, 129, 23), bar=2)
 # ---- roboports down the east side, each within reach of the last
 PORTS = {"a": (150, 20), "b": (200, 12), "c": (248, 12), "f": (166, 60), "g": (166, 106), "h": (166, 156), "i": (166, 204), "d": (267, 58), "e": (267, 106)}
 for k in "abcfghide":
@@ -46,7 +46,7 @@ t = tap(ch, GC, 132); ch.path([t, (133, 17)])
 t = tap(ch, ST, 135); ch.path([t, (136, 36), (137, 36), (137, 17)])
 t = tap(ch, PL, 140); ch.path([t, (141, 17)])
 ch.write()
-ck = routed("chests", (131, -9, 170, 16), bar=2, chest="storage-chest")
+ck = routed("chests", (131, -9, 170, 16), bar=2, chest="storage-chest", filters={(144, 4): "passive-provider-chest", (151, 4): "storage-chest", (158, 4): "requester-chest"})
 # ---- stone and coal, a lane each, along row -14 and down to the purple block
 tr = W.layer("trunk")
 swap(tr, "splitter", 35, -2, "N")                      # off the oil's coal; one lane of it is enough

@@ -1,0 +1,16 @@
+fkp 3 concrete
+inst b literal origin 0,0 rot 0
+e b/1 pipe 160,111
+e b/2 pipe 161,111
+e b/3 pipe 162,111
+e b/4 pipe 163,111
+e b/5 pipe 164,111
+e b/6 pipe 165,111
+e b/7 pipe 166,111
+e b/8 pipe 167,111
+e b/9 assembling-machine-2 160,113 recipe=concrete
+e b/10 fast-inserter 159,115 S
+e b/11 requester-chest 159,116 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone-brick","quality":"normal","comparator":"=","count":20},{"index":2,"name":"iron-ore","quality":"normal","comparator":"=","count":4}]}]}'
+e b/12 fast-inserter 161,115 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"concrete"},"comparator":"<","constant":1000}'
+e b/13 passive-provider-chest 161,116 bar=12
+e b/14 medium-electric-pole 158,115

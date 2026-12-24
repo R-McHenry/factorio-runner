@@ -4,6 +4,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 for n in sys.argv[1:]:
     out = []
     for l in open(f"{H}/plans/{n}.px"):
+        if l.strip().startswith("include "): out += open(f"{H}/plans/{l.split()[1]}").read().rstrip().split("\n"); continue
         m = re.match(r"(\s*\[?\s*)put (\S+)(?: (\S+))?\s*$", l)
         if not m: out.append(l.rstrip("\n")); continue
         lay = m[3] or m[2]; ind = " " * len(m[1])

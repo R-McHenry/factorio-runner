@@ -6,9 +6,9 @@ w 0 copper b/66 b/67
 e b/1 assembling-machine-2 144,9 recipe=passive-provider-chest
 e b/2 assembling-machine-2 151,9 recipe=storage-chest
 e b/3 assembling-machine-2 158,9 recipe=requester-chest
-e b/4 storage-chest 144,4 bar=2
-e b/5 storage-chest 151,4 bar=2
-e b/6 storage-chest 158,4 bar=2
+e b/4 storage-chest 144,4 bar=2 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"passive-provider-chest","quality":"normal","comparator":"=","count":1}]}]}'
+e b/5 storage-chest 151,4 bar=2 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"storage-chest","quality":"normal","comparator":"=","count":1}]}]}'
+e b/6 storage-chest 158,4 bar=2 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"requester-chest","quality":"normal","comparator":"=","count":1}]}]}'
 e b/7 assembling-machine-2 136,9 recipe=steel-chest
 e b/8 fast-inserter 137,11 S
 e b/9 underground-belt 137,16 ug=in

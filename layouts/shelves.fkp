@@ -1,0 +1,29 @@
+fkp 3 shelves
+inst b literal origin 0,0 rot 0
+w 0 copper b/21 b/22
+w 0 copper b/24 b/25
+e b/1 transport-belt 263,50 E
+e b/2 fast-inserter 263,49 S
+e b/3 passive-provider-chest 263,48 bar=20
+e b/4 transport-belt 263,58 E
+e b/5 fast-inserter 263,57 S
+e b/6 passive-provider-chest 263,56 bar=20
+e b/7 transport-belt 263,78 E
+e b/8 fast-inserter 263,77 S
+e b/9 passive-provider-chest 263,76 bar=20
+e b/10 transport-belt 263,120 E
+e b/11 fast-inserter 263,119 S
+e b/12 passive-provider-chest 263,118 bar=20
+e b/13 roboport 216,88
+e b/14 long-handed-inserter 212,78 W
+e b/15 passive-provider-chest 214,78 bar=10
+e b/16 inserter 233,79
+e b/17 passive-provider-chest 233,80 bar=6
+e b/18 inserter -19,63 W
+e b/19 passive-provider-chest -18,63 bar=5
+e b/20 medium-electric-pole 211,87
+e b/21 medium-electric-pole 265,54
+e b/22 medium-electric-pole 262,46
+e b/23 medium-electric-pole 265,118
+e b/24 medium-electric-pole 260,74
+e b/25 medium-electric-pole 258,73

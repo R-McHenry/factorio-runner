@@ -1,0 +1,33 @@
+# the plant's second half, the eastern iron with its steel, product chests
+from adv
+[ put p2 plant2
+  put sh shelves
+  put pj port_j
+  when built pj
+  put o3 ore3
+  put c3 coal3
+  put i3 iron3
+  put io iron3out
+  put gd guard
+  when built gd
+  include guard.inc
+  when built o3 and built c3 and built i3 and built io
+  save iron3
+  when research logistic-system
+  put ck chests
+  put bn benches
+  put cc concrete
+  save botfed
+  when research rocket-silo
+  put sb silobench
+  save siloed
+  when have rocket-silo >= 1
+  put sl silo
+  when built sl
+  save silo
+  when made space-science-pack >= 1
+  save launched
+  stop
+]
+on keep repeat 1m when alert no-research do research logistic-system productivity-module-3 speed-module-3 rocket-silo mining-productivity-1 mining-productivity-2 stronger-explosives-1 research-speed-1 research-speed-2 research-speed-3 research-speed-4 worker-robots-speed-1 worker-robots-speed-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2 laser radar
+end 3600m

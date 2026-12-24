@@ -1,0 +1,19 @@
+fkp 3 silobench
+inst b literal origin 0,0 rot 0
+w 0 copper b/11 b/12
+w 0 copper b/11 b/14
+w 0 copper b/13 b/14
+e b/1 assembling-machine-2 282,38 recipe=rocket-silo
+e b/2 fast-inserter 281,40 S
+e b/3 requester-chest 281,41 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":1000},{"index":2,"name":"concrete","quality":"normal","comparator":"=","count":1000},{"index":3,"name":"processing-unit","quality":"normal","comparator":"=","count":200},{"index":4,"name":"electric-engine-unit","quality":"normal","comparator":"=","count":200},{"index":5,"name":"pipe","quality":"normal","comparator":"=","count":100}]}]}'
+e b/4 fast-inserter 283,40 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-silo"},"comparator":"<","constant":1}'
+e b/5 passive-provider-chest 283,41 bar=2
+e b/6 assembling-machine-2 288,38 recipe=satellite
+e b/7 fast-inserter 287,40 S
+e b/8 requester-chest 287,41 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":100},{"index":2,"name":"low-density-structure","quality":"normal","comparator":"=","count":100},{"index":3,"name":"rocket-fuel","quality":"normal","comparator":"=","count":50},{"index":4,"name":"solar-panel","quality":"normal","comparator":"=","count":100},{"index":5,"name":"accumulator","quality":"normal","comparator":"=","count":100},{"index":6,"name":"radar","quality":"normal","comparator":"=","count":5}]}]}'
+e b/9 fast-inserter 289,40 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"satellite"},"comparator":"<","constant":1}'
+e b/10 passive-provider-chest 289,41 bar=2
+e b/11 medium-electric-pole 284,42
+e b/12 medium-electric-pole 292,39
+e b/13 medium-electric-pole 271,46
+e b/14 medium-electric-pole 279,42

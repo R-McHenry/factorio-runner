@@ -2,7 +2,7 @@
 from draw3 import *
 import compile as C
 MP = "medium-electric-pole"
-def routed(name, box, src="draw", pole=MP, bar=None, chest=None, **k):
+def routed(name, box, src="draw", pole=MP, bar=None, chest=None, filters={}, **k):
     """a design routed on the board as it stands (kept in layouts/NAME_raw.fkp; again when the design or the box changed), taken in and given poles"""
     import hashlib
     txt = open(f"{H}/designs/{name}.fk").read() + open(f"{H}/designs/cells.fk").read() + repr((box, sorted(k.items()), sorted(c for c in W.occ if box[0] <= c[0] <= box[2] and box[1] <= c[1] <= box[3])))
@@ -14,6 +14,7 @@ def routed(name, box, src="draw", pole=MP, bar=None, chest=None, **k):
         for key, (n, x, y, d, a) in l.e.items():
             if n == "passive-provider-chest":
                 a["bar"] = bar
+                if (x, y) in filters: a.update(want(**{filters[(x, y)].replace('-', '_'): 1}))
                 if chest: l.e[key] = (chest, x, y, d, a); W.occ[(x, y)] = (chest, x, y, d, l.name)
     l.cover(pole); l.write(); return l
 def swap(l, n, x, y, d, **a):
