@@ -1,0 +1,10 @@
+fkp 3 sfuel
+w 0 copper co1/412 sfuel/4769
+w 0 copper co1/413 sfuel/4769
+e co1/412 medium-electric-pole 32,48
+e co1/413 medium-electric-pole 32,52
+e sfuel/4765 requester-chest 24,56 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
+e sfuel/4766 inserter 24,55 S
+e sfuel/4767 requester-chest 27,56 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
+e sfuel/4768 inserter 27,55 S
+e sfuel/4769 medium-electric-pole 30,52
