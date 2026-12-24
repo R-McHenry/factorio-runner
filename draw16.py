@@ -47,3 +47,8 @@ for x in (118, 122):
 fc.write()
 s2 = W.layer("steamfeed2")              # the northern coal row stood while a dozen boilers were cold: half of it round the patch into the boilers' belt
 swap(s2, "splitter", 34, 50, "W"); wander(s2, (33, 51), (61, 64), last="E", box=(20, 46, 70, 78)); s2.write()
+cn = W.layer("coalnorth")               # a third row on home's coal, its northern edge
+n, a, b, g, u = 0, 99, 0, [], []
+for x in (37, 40, 43, 48, 51, 54, 57):
+    if richness("coal", x, 43) >= 1500 and all(q not in W.occ for q in foot("electric-mining-drill", x, 43)): cn.put("electric-mining-drill", x, 43, "S"); n += 1; u.append(x)
+print("coal north", n, u)

@@ -1,0 +1,2 @@
+-- lone.lua: underground belts with no partner (an upgrade that took one end only)
+local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type="underground-belt",force="player"}) do if not e.underground_belt_neighbour then o[#o+1]=e.name:sub(1,4).." "..math.floor(e.position.x)..","..math.floor(e.position.y).." d"..e.direction.." "..e.belt_to_ground_type end end rcon.print(#o.." alone\n"..table.concat(o,"\n"))

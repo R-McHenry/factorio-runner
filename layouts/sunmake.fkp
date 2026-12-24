@@ -3,12 +3,12 @@ inst b literal origin 0,0 rot 0
 e b/1 assembling-machine-2 143,140 recipe=solar-panel
 e b/2 fast-inserter 142,142 S
 e b/3 requester-chest 142,143 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":80},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":80},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":240}]}]}'
-e b/4 fast-inserter 144,142 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solar-panel"},"comparator":"<","constant":150}'
+e b/4 fast-inserter 144,142 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solar-panel"},"comparator":"<","constant":20}'
 e b/5 passive-provider-chest 144,143 bar=5
 e b/6 assembling-machine-2 147,140 recipe=solar-panel
 e b/7 fast-inserter 146,142 S
 e b/8 requester-chest 146,143 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":80},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":80},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":240}]}]}'
-e b/9 fast-inserter 148,142 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solar-panel"},"comparator":"<","constant":150}'
+e b/9 fast-inserter 148,142 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solar-panel"},"comparator":"<","constant":20}'
 e b/10 passive-provider-chest 148,143 bar=5
 e b/11 assembling-machine-2 151,140 recipe=accumulator
 e b/12 fast-inserter 150,142 S
@@ -18,7 +18,7 @@ e b/15 passive-provider-chest 152,143 bar=5
 e b/16 assembling-machine-2 155,140 recipe=solar-panel
 e b/17 fast-inserter 154,142 S
 e b/18 requester-chest 154,143 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":80},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":80},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":240}]}]}'
-e b/19 fast-inserter 156,142 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solar-panel"},"comparator":"<","constant":150}'
+e b/19 fast-inserter 156,142 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solar-panel"},"comparator":"<","constant":20}'
 e b/20 passive-provider-chest 156,143 bar=5
 e b/21 assembling-machine-2 159,140 recipe=laser-turret
 e b/22 fast-inserter 158,142 S

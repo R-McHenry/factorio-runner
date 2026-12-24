@@ -20,7 +20,7 @@ e b/10 passive-provider-chest 140,-4 bar=5
 e b/11 assembling-machine-2 143,-7 recipe=solar-panel
 e b/12 fast-inserter 142,-5 S
 e b/13 requester-chest 142,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":80},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":80},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":240}]}]}'
-e b/14 fast-inserter 144,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solar-panel"},"comparator":"<","constant":120}'
+e b/14 fast-inserter 144,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solar-panel"},"comparator":"<","constant":20}'
 e b/15 passive-provider-chest 144,-4 bar=5
 e b/16 assembling-machine-2 147,-7 recipe=big-electric-pole
 e b/17 fast-inserter 146,-5 S
@@ -54,8 +54,8 @@ e b/44 fast-inserter 179,-5 connect_to_logistic_network=true logistic_condition=
 e b/45 passive-provider-chest 179,-4 bar=5
 e b/46 assembling-machine-2 182,-7 recipe=speed-module
 e b/47 fast-inserter 181,-5 S
-e b/48 requester-chest 181,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"=","count":10},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"=","count":10}]}]}'
-e b/49 fast-inserter 183,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"speed-module"},"comparator":"<","constant":40}'
+e b/48 requester-chest 181,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"=","count":40},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"=","count":40}]}]}'
+e b/49 fast-inserter 183,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"speed-module"},"comparator":"<","constant":100}'
 e b/50 passive-provider-chest 183,-4 bar=5
 e b/51 medium-electric-pole 147,-4
 e b/52 medium-electric-pole 159,-3

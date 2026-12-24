@@ -10,10 +10,10 @@ e b/7 fast-inserter 146,133 S
 e b/8 requester-chest 146,134 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":20},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"=","count":20},{"index":3,"name":"splitter","quality":"normal","comparator":"=","count":2}]}]}'
 e b/9 fast-inserter 148,133 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"fast-splitter"},"comparator":"<","constant":60}'
 e b/10 passive-provider-chest 148,134 bar=9
-e b/11 assembling-machine-2 151,131 recipe=assembling-machine-3
+e b/11 assembling-machine-2 151,131 recipe=speed-module
 e b/12 fast-inserter 150,133 S
-e b/13 requester-chest 150,134 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"assembling-machine-2","quality":"normal","comparator":"=","count":4},{"index":2,"name":"speed-module","quality":"normal","comparator":"=","count":8}]}]}'
-e b/14 fast-inserter 152,133 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-3"},"comparator":"<","constant":60}'
+e b/13 requester-chest 150,134 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"=","count":40},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"=","count":40}]}]}'
+e b/14 fast-inserter 152,133 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"speed-module"},"comparator":"<","constant":100}'
 e b/15 passive-provider-chest 152,134 bar=9
 e b/16 assembling-machine-2 155,131 recipe=roboport
 e b/17 fast-inserter 154,133 S

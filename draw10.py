@@ -14,7 +14,7 @@ for k, (r, n, a) in enumerate(A): bench(a1 if r in ("piercing-rounds-magazine", 
 a1.cover(MP); a1.write(); ar.cover(MP); ar.write()
 be = W.layer("better")
 A = [("fast-underground-belt", 100, dict(iron_gear_wheel=80, underground_belt=4)), ("fast-splitter", 60, dict(iron_gear_wheel=20, electronic_circuit=20, splitter=2)),
-     ("assembling-machine-3", 60, dict(assembling_machine_2=4, speed_module=8)), ("roboport", 10, dict(steel_plate=90, iron_gear_wheel=90, advanced_circuit=90)), ("productivity-module", 80, dict(advanced_circuit=10, electronic_circuit=10))]
+     ("speed-module", 100, dict(advanced_circuit=40, electronic_circuit=40)), ("roboport", 10, dict(steel_plate=90, iron_gear_wheel=90, advanced_circuit=90)), ("productivity-module", 80, dict(advanced_circuit=10, electronic_circuit=10))]
 for k, (r, n, a) in enumerate(A): bench(be, 143 + 4 * k, 131, r, n, a, bar=9)
 be.cover(MP); be.write()
 bp = W.layer("buspoles")                 # the bus's rows are kept free of poles, so busshelf's hands got none

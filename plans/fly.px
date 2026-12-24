@@ -1,0 +1,182 @@
+# go went on from a hand save at 16h28 (h1630): the silo stands, rocket parts wait for processing units.
+# By hand into go: lasers5, engines, cumerge, steelfix, frames, rails, sunport, sunlink, silobench, orbit, landing, lasers6 (not taken: chunks), arms1, fastcells, fast.sh boxes, steamfeed2, coalnorth no,
+# sun8..22 (challenge/sunloop.sh), silobench's rocket-silo bench taken out again (it began a second silo with 1400 steel and 170 processing units).
+from h1630
+[ when made rocket-part >= 1
+  save parts
+  when have satellite >= 1
+  save satellite
+  when made space-science-pack >= 1
+  save launched
+  when made space-science-pack >= 2000
+  save launched2
+  when made space-science-pack >= 5000
+  save launched5
+]
+on fix repeat 15m when time >= 8h40m do paste ../layouts/guard.fkp @0,0 ghosts
+on fixl repeat 15m when time >= 8h40m do paste ../layouts/lasers1.fkp @0,0 ghosts
+on fix4 repeat 15m when time >= 8h40m do paste ../layouts/lasers4.fkp @0,0 ghosts
+on fix3 repeat 15m when time >= 8h40m do paste ../layouts/lasers3.fkp @0,0 ghosts
+include research.inc
+on sup repeat 3m when time >= 8h40m do game --file ../lua/supply.lua
+on spent repeat 20m when time >= 8h40m do game --file ../lua/spent.lua
+[ when time >= 17h
+  save g17
+]
+[ when time >= 18h
+  save g18
+]
+[ when time >= 19h
+  save g19
+]
+[ when time >= 20h
+  save g20
+]
+[ when time >= 21h
+  save g21
+]
+[ when time >= 22h
+  save g22
+]
+[ when time >= 23h
+  save g23
+]
+[ when time >= 24h
+  save g24
+]
+[ when time >= 25h
+  save g25
+]
+[ when time >= 26h
+  save g26
+]
+[ when time >= 27h
+  save g27
+]
+[ when time >= 28h
+  save g28
+]
+[ when time >= 29h
+  save g29
+]
+[ when time >= 30h
+  save g30
+]
+[ when time >= 31h
+  save g31
+]
+[ when time >= 32h
+  save g32
+]
+[ when time >= 33h
+  save g33
+]
+[ when time >= 34h
+  save g34
+]
+[ when time >= 35h
+  save g35
+]
+[ when time >= 36h
+  save g36
+]
+[ when time >= 37h
+  save g37
+]
+[ when time >= 38h
+  save g38
+]
+[ when time >= 39h
+  save g39
+]
+[ when time >= 40h
+  save g40
+]
+[ when time >= 41h
+  save g41
+]
+[ when time >= 42h
+  save g42
+]
+[ when time >= 43h
+  save g43
+]
+[ when time >= 44h
+  save g44
+]
+[ when time >= 45h
+  save g45
+]
+[ when time >= 46h
+  save g46
+]
+[ when time >= 47h
+  save g47
+]
+[ when time >= 48h
+  save g48
+]
+[ when time >= 49h
+  save g49
+]
+[ when time >= 50h
+  save g50
+]
+[ when time >= 51h
+  save g51
+]
+[ when time >= 52h
+  save g52
+]
+[ when time >= 53h
+  save g53
+]
+[ when time >= 54h
+  save g54
+]
+[ when time >= 55h
+  save g55
+]
+[ when time >= 56h
+  save g56
+]
+[ when time >= 57h
+  save g57
+]
+[ when time >= 58h
+  save g58
+]
+[ when time >= 59h
+  save g59
+]
+[ when time >= 60h
+  save g60
+]
+[ when time >= 61h
+  save g61
+]
+[ when time >= 62h
+  save g62
+]
+[ when time >= 63h
+  save g63
+]
+[ when time >= 64h
+  save g64
+]
+[ when time >= 65h
+  save g65
+]
+[ when time >= 66h
+  save g66
+]
+[ when time >= 67h
+  save g67
+]
+[ when time >= 68h
+  save g68
+]
+[ when time >= 69h
+  save g69
+]
+end 5000m

@@ -83,3 +83,4 @@ western copper (-428..-384, 194..238), its ore along y 101 and 102 to the home a
 - Look at the hands: a long-handed inserter gives 72 items a minute. Plastic (one long hand per plant) and rails (one per maker) were held back by just that.
 - A chest filled "while the network holds under N" in front of a consumer starves it until N is reached.
 - Requesters' asks must cover the robots' round trip (2 minutes here), not one craft.
+- An upgrade box that takes one end of an underground belt cuts it (`lua/lone.lua` lists such ends): it stopped the red circuits for 15 game minutes.
