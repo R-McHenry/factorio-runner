@@ -62,6 +62,13 @@ from rg
   carry coal 45 in @69,0
   carry coal 45 in @71,0
 ]
+[ # the second drill bench makes inserters: the north wants 500
+  at 36m
+  recipe @52,6 assembling-machine-1 inserter
+  remove 52,8,52,8
+  at +10s
+  paste out/t51.fkp @0,0 force
+]
 [ # poles enough
   when made small-electric-pole >= 300
   recipe @35,11 assembling-machine-1 roboport

@@ -6,26 +6,26 @@ w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
 w 0 copper s/m5 s/m6
 w 0 copper s/m3 s/m5
-w 0 copper s/m20 s/m0
-w 0 copper s/m18 s/m19
+w 0 copper s/m12 s/m0
+w 0 copper s/m10 s/m11
+w 0 copper s/m7 s/m8
+w 0 copper s/m8 s/m9
+w 0 copper s/m9 s/m10
+w 0 copper s/m11 s/m12
+w 0 copper s/m14 s/m10
+w 0 copper s/m13 s/m14
+w 0 copper s/m18 s/m5
+w 0 copper s/m15 s/m17
 w 0 copper s/m15 s/m16
-w 0 copper s/m16 s/m17
-w 0 copper s/m17 s/m18
-w 0 copper s/m19 s/m20
-w 0 copper s/m74 s/m18
-w 0 copper s/m73 s/m74
-w 0 copper s/m78 s/m5
-w 0 copper s/m75 s/m77
-w 0 copper s/m75 s/m76
-w 0 copper s/m75 s/m78
-w 0 copper s/m212 s/m5
-w 0 copper s/m125 s/m76
-w 0 copper s/m214 s/m77
-w 0 copper s/m213 s/m77
-w 0 copper s/m215 s/m217
-w 0 copper s/m216 s/m217
-w 0 copper s/m215 s/m20
-w 0 copper s/m218 s/m213
+w 0 copper s/m15 s/m18
+w 0 copper s/m25 s/m5
+w 0 copper s/m19 s/m16
+w 0 copper s/m27 s/m17
+w 0 copper s/m26 s/m17
+w 0 copper s/m28 s/m30
+w 0 copper s/m29 s/m30
+w 0 copper s/m28 s/m12
+w 0 copper s/m31 s/m26
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -33,28 +33,28 @@ e s/m3 medium-electric-pole 14,14
 e s/m4 medium-electric-pole 14,18
 e s/m5 medium-electric-pole 21,13
 e s/m6 medium-electric-pole 21,17
-e s/m15 medium-electric-pole -8,-34
-e s/m16 medium-electric-pole -4,-26
-e s/m17 medium-electric-pole 0,-18
-e s/m18 medium-electric-pole 0,-9
-e s/m19 medium-electric-pole 5,-2
-e s/m20 medium-electric-pole 5,7
-e s/m73 medium-electric-pole -12,-7
-e s/m74 medium-electric-pole -3,-7
-e s/m75 medium-electric-pole 24,4
-e s/m76 medium-electric-pole 29,7
-e s/m77 medium-electric-pole 24,1
-e s/m78 medium-electric-pole 21,12
-e s/m125 medium-electric-pole 31,4
-e s/m207 requester-chest 26,-8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":9,"index":1,"name":"automation-science-pack","quality":"normal"}],"index":1}]}'
-e s/m208 inserter 25,-8 E
-e s/m209 lab 23,-8
-e s/m210 inserter 27,-8 W
-e s/m211 lab 29,-8
-e s/m212 medium-electric-pole 24,13
-e s/m213 medium-electric-pole 29,-5
-e s/m214 medium-electric-pole 19,1
-e s/m215 medium-electric-pole -2,5
-e s/m216 medium-electric-pole -4,7
-e s/m217 medium-electric-pole -4,5
-e s/m218 medium-electric-pole 27,-5
+e s/m7 medium-electric-pole -8,-34
+e s/m8 medium-electric-pole -4,-26
+e s/m9 medium-electric-pole 0,-18
+e s/m10 medium-electric-pole 0,-9
+e s/m11 medium-electric-pole 5,-2
+e s/m12 medium-electric-pole 5,7
+e s/m13 medium-electric-pole -12,-7
+e s/m14 medium-electric-pole -3,-7
+e s/m15 medium-electric-pole 24,4
+e s/m16 medium-electric-pole 29,7
+e s/m17 medium-electric-pole 24,1
+e s/m18 medium-electric-pole 21,12
+e s/m19 medium-electric-pole 31,4
+e s/m20 requester-chest 26,-8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":9,"index":1,"name":"automation-science-pack","quality":"normal"}],"index":1}]}'
+e s/m21 inserter 25,-8 E
+e s/m22 lab 23,-8
+e s/m23 inserter 27,-8 W
+e s/m24 lab 29,-8
+e s/m25 medium-electric-pole 24,13
+e s/m26 medium-electric-pole 29,-5
+e s/m27 medium-electric-pole 19,1
+e s/m28 medium-electric-pole -2,5
+e s/m29 medium-electric-pole -4,7
+e s/m30 medium-electric-pole -4,5
+e s/m31 medium-electric-pole 27,-5

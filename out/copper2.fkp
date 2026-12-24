@@ -6,53 +6,53 @@ w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
 w 0 copper s/m5 s/m6
 w 0 copper s/m3 s/m5
-w 0 copper s/m4571 s/m0
-w 0 copper s/m4569 s/m4570
-w 0 copper s/m4566 s/m4567
-w 0 copper s/m4567 s/m4568
-w 0 copper s/m4568 s/m4569
-w 0 copper s/m4570 s/m4571
-w 0 copper s/m4573 s/m4569
-w 0 copper s/m4572 s/m4573
-w 0 copper s/m4579 s/m2
-w 0 copper s/m4575 s/m4576
-w 0 copper s/m4574 s/m4575
-w 0 copper s/m4576 s/m4577
-w 0 copper s/m4577 s/m4578
-w 0 copper s/m4578 s/m4579
-w 0 copper s/m4583 s/m5
-w 0 copper s/m4580 s/m4582
-w 0 copper s/m4580 s/m4581
-w 0 copper s/m4580 s/m4583
-w 0 copper s/m196 s/m215
-w 0 copper s/m4585 s/m4576
-w 0 copper s/m215 s/m234
-w 0 copper s/m234 s/m4584
-w 0 copper s/m4584 s/m4585
-w 0 copper s/m4587 s/m4588
-w 0 copper s/m4586 s/m4587
-w 0 copper s/m4586 s/m4581
-w 0 copper s/m4589 s/m4587
-w 0 copper s/m4590 s/m4589
-w 0 copper s/m4590 s/m4591
-w 0 copper s/m79 s/m4592
-w 0 copper s/m4596 s/m6
-w 0 copper s/m4593 s/m4594
-w 0 copper s/m4592 s/m4593
-w 0 copper s/m4594 s/m4595
-w 0 copper s/m4595 s/m4596
-w 0 copper s/m4598 s/m196
-w 0 copper s/m302 s/m307
-w 0 copper s/m302 s/m4597
-w 0 copper s/m4597 s/m4598
-w 0 copper s/m312 s/m4597
-w 0 copper s/m4599 s/m4588
-w 0 copper s/m4602 s/m4575
-w 0 copper s/m803 s/m822
-w 0 copper s/m822 s/m4600
-w 0 copper s/m4600 s/m4603
-w 0 copper s/m4603 s/m4577
-w 0 copper s/m4601 s/m4602
+w 0 copper s/m137 s/m0
+w 0 copper s/m135 s/m136
+w 0 copper s/m132 s/m133
+w 0 copper s/m133 s/m134
+w 0 copper s/m134 s/m135
+w 0 copper s/m136 s/m137
+w 0 copper s/m139 s/m135
+w 0 copper s/m138 s/m139
+w 0 copper s/m145 s/m2
+w 0 copper s/m141 s/m142
+w 0 copper s/m140 s/m141
+w 0 copper s/m142 s/m143
+w 0 copper s/m143 s/m144
+w 0 copper s/m144 s/m145
+w 0 copper s/m149 s/m5
+w 0 copper s/m146 s/m148
+w 0 copper s/m146 s/m147
+w 0 copper s/m146 s/m149
+w 0 copper s/m8 s/m9
+w 0 copper s/m151 s/m142
+w 0 copper s/m9 s/m10
+w 0 copper s/m10 s/m150
+w 0 copper s/m150 s/m151
+w 0 copper s/m153 s/m154
+w 0 copper s/m152 s/m153
+w 0 copper s/m152 s/m147
+w 0 copper s/m155 s/m153
+w 0 copper s/m156 s/m155
+w 0 copper s/m156 s/m157
+w 0 copper s/m7 s/m158
+w 0 copper s/m162 s/m6
+w 0 copper s/m159 s/m160
+w 0 copper s/m158 s/m159
+w 0 copper s/m160 s/m161
+w 0 copper s/m161 s/m162
+w 0 copper s/m164 s/m8
+w 0 copper s/m11 s/m12
+w 0 copper s/m11 s/m163
+w 0 copper s/m163 s/m164
+w 0 copper s/m13 s/m163
+w 0 copper s/m165 s/m154
+w 0 copper s/m168 s/m141
+w 0 copper s/m112 s/m131
+w 0 copper s/m131 s/m166
+w 0 copper s/m166 s/m169
+w 0 copper s/m169 s/m143
+w 0 copper s/m167 s/m168
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -60,166 +60,166 @@ e s/m3 medium-electric-pole 14,14
 e s/m4 medium-electric-pole 14,18
 e s/m5 medium-electric-pole 21,13
 e s/m6 medium-electric-pole 21,17
-e s/m79 medium-electric-pole 40,57
-e s/m196 medium-electric-pole -10,60
-e s/m215 medium-electric-pole -8,58
-e s/m234 medium-electric-pole -8,51
-e s/m302 medium-electric-pole -13,79
-e s/m307 medium-electric-pole -13,86
-e s/m312 medium-electric-pole -13,72
-e s/m705 transport-belt -55,37 E
-e s/m706 transport-belt -54,37 E
-e s/m707 transport-belt -53,37 E
-e s/m708 transport-belt -52,37 E
-e s/m709 transport-belt -51,37 E
-e s/m710 transport-belt -50,37 E
-e s/m711 transport-belt -49,37 E
-e s/m712 transport-belt -48,37 E
-e s/m713 transport-belt -47,37 E
-e s/m714 transport-belt -46,37 E
-e s/m715 transport-belt -45,37 E
-e s/m716 transport-belt -44,37 E
-e s/m717 transport-belt -43,37 E
-e s/m718 transport-belt -42,37 E
-e s/m719 transport-belt -41,37 E
-e s/m720 transport-belt -40,37 E
-e s/m721 transport-belt -39,37 E
-e s/m722 transport-belt -38,37 E
-e s/m723 transport-belt -37,37 E
-e s/m724 transport-belt -36,37 E
-e s/m725 transport-belt -35,37 E
-e s/m726 underground-belt -34,37 E ug=in
-e s/m727 underground-belt -32,37 E ug=out
-e s/m728 transport-belt -31,38
-e s/m729 transport-belt -31,37
-e s/m730 transport-belt -31,36
-e s/m731 transport-belt -31,35
-e s/m732 transport-belt -31,34
-e s/m733 transport-belt -31,33
-e s/m734 transport-belt -31,32
-e s/m735 transport-belt -31,31
-e s/m736 transport-belt -31,30
-e s/m737 transport-belt -31,29
-e s/m738 transport-belt -31,28
-e s/m739 transport-belt -31,27
-e s/m740 transport-belt -31,26
-e s/m741 transport-belt -31,25
-e s/m742 transport-belt -31,24
-e s/m743 transport-belt -31,23
-e s/m744 transport-belt -31,22
-e s/m745 transport-belt -31,21
-e s/m746 transport-belt -31,20
-e s/m747 transport-belt -31,19
-e s/m748 transport-belt -31,18
-e s/m749 transport-belt -31,17
-e s/m750 transport-belt -31,16
-e s/m751 transport-belt -31,15
-e s/m752 transport-belt -31,14
-e s/m753 transport-belt -31,13
-e s/m754 transport-belt -31,12 E
-e s/m755 transport-belt -30,12 E
-e s/m756 transport-belt -29,12 E
-e s/m757 transport-belt -28,12 E
-e s/m758 transport-belt -27,12 E
-e s/m759 transport-belt -26,12 E
-e s/m760 transport-belt -25,12 E
-e s/m761 transport-belt -24,12 E
-e s/m762 transport-belt -23,12 E
-e s/m763 transport-belt -22,12 E
-e s/m764 transport-belt -21,12 E
-e s/m765 transport-belt -20,12 E
-e s/m766 transport-belt -19,12 E
-e s/m767 transport-belt -18,12 E
-e s/m768 transport-belt -17,12 E
-e s/m769 transport-belt -16,12 E
-e s/m770 transport-belt -15,12 E
-e s/m771 transport-belt -14,12 E
-e s/m772 transport-belt -13,12 E
-e s/m773 transport-belt -12,12 E
-e s/m774 transport-belt -11,12 E
-e s/m775 transport-belt -10,12 E
-e s/m776 transport-belt -9,12 E
-e s/m777 transport-belt -8,12 E
-e s/m778 transport-belt -7,12 E
-e s/m779 transport-belt -6,12 E
-e s/m780 transport-belt -5,12 E
-e s/m781 transport-belt -4,12 E
-e s/m782 transport-belt -3,12 E
-e s/m783 inserter -32,35 W
-e s/m784 inserter -32,33 W
-e s/m785 stone-furnace -27,10
-e s/m786 stone-furnace -27,16
-e s/m787 inserter -28,11 S
-e s/m788 long-handed-inserter -27,11
-e s/m789 long-handed-inserter -28,14
-e s/m790 inserter -27,14 S
-e s/m791 stone-furnace -25,10
-e s/m792 stone-furnace -25,16
-e s/m793 inserter -26,11 S
-e s/m794 long-handed-inserter -25,11
-e s/m795 long-handed-inserter -26,14
-e s/m796 inserter -25,14 S
-e s/m797 stone-furnace -23,10
-e s/m798 stone-furnace -23,16
-e s/m799 inserter -24,11 S
-e s/m800 long-handed-inserter -23,11
-e s/m801 long-handed-inserter -24,14
-e s/m802 inserter -23,14 S
-e s/m803 medium-electric-pole -29,11
-e s/m804 stone-furnace -20,10
-e s/m805 stone-furnace -20,16
-e s/m806 inserter -21,11 S
-e s/m807 long-handed-inserter -20,11
-e s/m808 long-handed-inserter -21,14
-e s/m809 inserter -20,14 S
-e s/m810 stone-furnace -18,10
-e s/m811 stone-furnace -18,16
-e s/m812 inserter -19,11 S
-e s/m813 long-handed-inserter -18,11
-e s/m814 long-handed-inserter -19,14
-e s/m815 inserter -18,14 S
-e s/m816 stone-furnace -16,10
-e s/m817 stone-furnace -16,16
-e s/m818 inserter -17,11 S
-e s/m819 long-handed-inserter -16,11
-e s/m820 long-handed-inserter -17,14
-e s/m821 inserter -16,14 S
-e s/m822 medium-electric-pole -22,11
-e s/m4566 medium-electric-pole -8,-34
-e s/m4567 medium-electric-pole -4,-26
-e s/m4568 medium-electric-pole 0,-18
-e s/m4569 medium-electric-pole 0,-9
-e s/m4570 medium-electric-pole 5,-2
-e s/m4571 medium-electric-pole 5,7
-e s/m4572 medium-electric-pole -12,-7
-e s/m4573 medium-electric-pole -3,-7
-e s/m4574 medium-electric-pole -25,51
-e s/m4575 medium-electric-pole -20,44
-e s/m4576 medium-electric-pole -16,37
-e s/m4577 medium-electric-pole -11,30
-e s/m4578 medium-electric-pole -3,26
-e s/m4579 medium-electric-pole 5,22
-e s/m4580 medium-electric-pole 24,4
-e s/m4581 medium-electric-pole 29,7
-e s/m4582 medium-electric-pole 24,1
-e s/m4583 medium-electric-pole 21,12
-e s/m4584 medium-electric-pole -5,44
-e s/m4585 medium-electric-pole -10,37
-e s/m4586 medium-electric-pole 34,0
-e s/m4587 medium-electric-pole 39,4
-e s/m4588 medium-electric-pole 39,8
-e s/m4589 medium-electric-pole 44,5
-e s/m4590 medium-electric-pole 47,4
-e s/m4591 medium-electric-pole 47,8
-e s/m4592 medium-electric-pole 39,54
-e s/m4593 medium-electric-pole 34,47
-e s/m4594 medium-electric-pole 31,39
-e s/m4595 medium-electric-pole 26,32
-e s/m4596 medium-electric-pole 26,23
-e s/m4597 medium-electric-pole -14,72
-e s/m4598 medium-electric-pole -10,64
-e s/m4599 medium-electric-pole 39,9
-e s/m4600 medium-electric-pole -15,14
-e s/m4601 medium-electric-pole -29,36
-e s/m4602 medium-electric-pole -25,44
-e s/m4603 medium-electric-pole -14,22
+e s/m7 medium-electric-pole 40,57
+e s/m8 medium-electric-pole -10,60
+e s/m9 medium-electric-pole -8,58
+e s/m10 medium-electric-pole -8,51
+e s/m11 medium-electric-pole -13,79
+e s/m12 medium-electric-pole -13,86
+e s/m13 medium-electric-pole -13,72
+e s/m14 transport-belt -55,37 E
+e s/m15 transport-belt -54,37 E
+e s/m16 transport-belt -53,37 E
+e s/m17 transport-belt -52,37 E
+e s/m18 transport-belt -51,37 E
+e s/m19 transport-belt -50,37 E
+e s/m20 transport-belt -49,37 E
+e s/m21 transport-belt -48,37 E
+e s/m22 transport-belt -47,37 E
+e s/m23 transport-belt -46,37 E
+e s/m24 transport-belt -45,37 E
+e s/m25 transport-belt -44,37 E
+e s/m26 transport-belt -43,37 E
+e s/m27 transport-belt -42,37 E
+e s/m28 transport-belt -41,37 E
+e s/m29 transport-belt -40,37 E
+e s/m30 transport-belt -39,37 E
+e s/m31 transport-belt -38,37 E
+e s/m32 transport-belt -37,37 E
+e s/m33 transport-belt -36,37 E
+e s/m34 transport-belt -35,37 E
+e s/m35 underground-belt -34,37 E ug=in
+e s/m36 underground-belt -32,37 E ug=out
+e s/m37 transport-belt -31,38
+e s/m38 transport-belt -31,37
+e s/m39 transport-belt -31,36
+e s/m40 transport-belt -31,35
+e s/m41 transport-belt -31,34
+e s/m42 transport-belt -31,33
+e s/m43 transport-belt -31,32
+e s/m44 transport-belt -31,31
+e s/m45 transport-belt -31,30
+e s/m46 transport-belt -31,29
+e s/m47 transport-belt -31,28
+e s/m48 transport-belt -31,27
+e s/m49 transport-belt -31,26
+e s/m50 transport-belt -31,25
+e s/m51 transport-belt -31,24
+e s/m52 transport-belt -31,23
+e s/m53 transport-belt -31,22
+e s/m54 transport-belt -31,21
+e s/m55 transport-belt -31,20
+e s/m56 transport-belt -31,19
+e s/m57 transport-belt -31,18
+e s/m58 transport-belt -31,17
+e s/m59 transport-belt -31,16
+e s/m60 transport-belt -31,15
+e s/m61 transport-belt -31,14
+e s/m62 transport-belt -31,13
+e s/m63 transport-belt -31,12 E
+e s/m64 transport-belt -30,12 E
+e s/m65 transport-belt -29,12 E
+e s/m66 transport-belt -28,12 E
+e s/m67 transport-belt -27,12 E
+e s/m68 transport-belt -26,12 E
+e s/m69 transport-belt -25,12 E
+e s/m70 transport-belt -24,12 E
+e s/m71 transport-belt -23,12 E
+e s/m72 transport-belt -22,12 E
+e s/m73 transport-belt -21,12 E
+e s/m74 transport-belt -20,12 E
+e s/m75 transport-belt -19,12 E
+e s/m76 transport-belt -18,12 E
+e s/m77 transport-belt -17,12 E
+e s/m78 transport-belt -16,12 E
+e s/m79 transport-belt -15,12 E
+e s/m80 transport-belt -14,12 E
+e s/m81 transport-belt -13,12 E
+e s/m82 transport-belt -12,12 E
+e s/m83 transport-belt -11,12 E
+e s/m84 transport-belt -10,12 E
+e s/m85 transport-belt -9,12 E
+e s/m86 transport-belt -8,12 E
+e s/m87 transport-belt -7,12 E
+e s/m88 transport-belt -6,12 E
+e s/m89 transport-belt -5,12 E
+e s/m90 transport-belt -4,12 E
+e s/m91 transport-belt -3,12 E
+e s/m92 inserter -32,35 W
+e s/m93 inserter -32,33 W
+e s/m94 stone-furnace -27,10
+e s/m95 stone-furnace -27,16
+e s/m96 inserter -28,11 S
+e s/m97 long-handed-inserter -27,11
+e s/m98 long-handed-inserter -28,14
+e s/m99 inserter -27,14 S
+e s/m100 stone-furnace -25,10
+e s/m101 stone-furnace -25,16
+e s/m102 inserter -26,11 S
+e s/m103 long-handed-inserter -25,11
+e s/m104 long-handed-inserter -26,14
+e s/m105 inserter -25,14 S
+e s/m106 stone-furnace -23,10
+e s/m107 stone-furnace -23,16
+e s/m108 inserter -24,11 S
+e s/m109 long-handed-inserter -23,11
+e s/m110 long-handed-inserter -24,14
+e s/m111 inserter -23,14 S
+e s/m112 medium-electric-pole -29,11
+e s/m113 stone-furnace -20,10
+e s/m114 stone-furnace -20,16
+e s/m115 inserter -21,11 S
+e s/m116 long-handed-inserter -20,11
+e s/m117 long-handed-inserter -21,14
+e s/m118 inserter -20,14 S
+e s/m119 stone-furnace -18,10
+e s/m120 stone-furnace -18,16
+e s/m121 inserter -19,11 S
+e s/m122 long-handed-inserter -18,11
+e s/m123 long-handed-inserter -19,14
+e s/m124 inserter -18,14 S
+e s/m125 stone-furnace -16,10
+e s/m126 stone-furnace -16,16
+e s/m127 inserter -17,11 S
+e s/m128 long-handed-inserter -16,11
+e s/m129 long-handed-inserter -17,14
+e s/m130 inserter -16,14 S
+e s/m131 medium-electric-pole -22,11
+e s/m132 medium-electric-pole -8,-34
+e s/m133 medium-electric-pole -4,-26
+e s/m134 medium-electric-pole 0,-18
+e s/m135 medium-electric-pole 0,-9
+e s/m136 medium-electric-pole 5,-2
+e s/m137 medium-electric-pole 5,7
+e s/m138 medium-electric-pole -12,-7
+e s/m139 medium-electric-pole -3,-7
+e s/m140 medium-electric-pole -25,51
+e s/m141 medium-electric-pole -20,44
+e s/m142 medium-electric-pole -16,37
+e s/m143 medium-electric-pole -11,30
+e s/m144 medium-electric-pole -3,26
+e s/m145 medium-electric-pole 5,22
+e s/m146 medium-electric-pole 24,4
+e s/m147 medium-electric-pole 29,7
+e s/m148 medium-electric-pole 24,1
+e s/m149 medium-electric-pole 21,12
+e s/m150 medium-electric-pole -5,44
+e s/m151 medium-electric-pole -10,37
+e s/m152 medium-electric-pole 34,0
+e s/m153 medium-electric-pole 39,4
+e s/m154 medium-electric-pole 39,8
+e s/m155 medium-electric-pole 44,5
+e s/m156 medium-electric-pole 47,4
+e s/m157 medium-electric-pole 47,8
+e s/m158 medium-electric-pole 39,54
+e s/m159 medium-electric-pole 34,47
+e s/m160 medium-electric-pole 31,39
+e s/m161 medium-electric-pole 26,32
+e s/m162 medium-electric-pole 26,23
+e s/m163 medium-electric-pole -14,72
+e s/m164 medium-electric-pole -10,64
+e s/m165 medium-electric-pole 39,9
+e s/m166 medium-electric-pole -15,14
+e s/m167 medium-electric-pole -29,36
+e s/m168 medium-electric-pole -25,44
+e s/m169 medium-electric-pole -14,22

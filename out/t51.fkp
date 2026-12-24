@@ -1,0 +1,3 @@
+fkp 3 t51
+inst s module origin 0,0 rot 0 box -300,-300,300,300
+e s/m0 inserter 52,8 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"inserter","type":"item"}}'

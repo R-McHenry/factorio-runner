@@ -1,6 +1,6 @@
 # written by oil.py from oil.in
 from rg
-warn "opening 8013c4dbb873"
+warn "opening 1a76842b76c0"
 [ # iron for steel, the trunks north, coal
   paste out/red1b.fkp @0,0 ghosts
   i4: paste out/iron4.fkp @0,0 ghosts
@@ -63,6 +63,21 @@ warn "opening 8013c4dbb873"
   carry coal 45 in @67,0
   carry coal 45 in @69,0
   carry coal 45 in @71,0
+]
+[ # the second drill bench makes inserters: the north wants 500
+  at 36m
+  recipe @52,6 assembling-machine-1 inserter
+  remove 52,8,52,8
+  at +10s
+  paste out/t51.fkp @0,0 force
+]
+[ # basic oil is short of gas: sulfur stops at what the first packs want, circuits get the rest until the cracking runs
+  when made sulfur >= 140
+  remove 10,-50,10,-50
+  when research advanced-oil-processing
+  paste out/rctap.fkp @0,0 ghosts
+  at +90s
+  paste out/sulhand.fkp @0,0 ghosts
 ]
 [ # poles enough
   when made small-electric-pole >= 300

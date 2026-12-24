@@ -184,8 +184,8 @@ class World:
             mine = e.stage in stages
             if not mine and not (e.name in SUPPLY and e.stage in before): continue
             if e.name in skip or (not mine and (e.x, e.y) in nopoles): continue
-            x, y = s.anchor(e); ids[e.id] = f"s/m{e.id}"
-            t = f"e s/m{e.id} {e.name} {x},{y}" + (f" {DN[e.d]}" if e.d else "") + "".join(f" {k}='{v}'" if '"' in str(v) else f" {k}={v}" for k, v in e.attrs.items())
+            x, y = s.anchor(e); ids[e.id] = f"s/m{len(ids)}"      # numbered in the file, so that an edit elsewhere leaves it (and the checkpoints) alone
+            t = f"e {ids[e.id]} {e.name} {x},{y}" + (f" {DN[e.d]}" if e.d else "") + "".join(f" {k}='{v}'" if '"' in str(v) else f" {k}={v}" for k, v in e.attrs.items())
             if split and e.name in SUPPLY and split(e): t += " power=port"
             lines.append(t)
         for a, b, col in s.wires:

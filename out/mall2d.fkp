@@ -6,35 +6,35 @@ w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
 w 0 copper s/m5 s/m6
 w 0 copper s/m3 s/m5
-w 0 copper s/m4571 s/m0
-w 0 copper s/m4569 s/m4570
-w 0 copper s/m4566 s/m4567
-w 0 copper s/m4567 s/m4568
-w 0 copper s/m4568 s/m4569
-w 0 copper s/m4570 s/m4571
-w 0 copper s/m4573 s/m4569
-w 0 copper s/m4572 s/m4573
-w 0 copper s/m4579 s/m2
-w 0 copper s/m4575 s/m4576
-w 0 copper s/m4574 s/m4575
-w 0 copper s/m4576 s/m4577
-w 0 copper s/m4577 s/m4578
-w 0 copper s/m4578 s/m4579
-w 0 copper s/m4583 s/m5
-w 0 copper s/m4580 s/m4582
-w 0 copper s/m4580 s/m4581
-w 0 copper s/m4580 s/m4583
-w 0 copper s/m196 s/m215
-w 0 copper s/m4585 s/m4576
-w 0 copper s/m215 s/m234
-w 0 copper s/m234 s/m4584
-w 0 copper s/m4584 s/m4585
-w 0 copper s/m4587 s/m4588
-w 0 copper s/m4586 s/m4587
-w 0 copper s/m4586 s/m4581
-w 0 copper s/m4589 s/m4587
-w 0 copper s/m4590 s/m4589
-w 0 copper s/m4590 s/m4591
+w 0 copper s/m21 s/m0
+w 0 copper s/m19 s/m20
+w 0 copper s/m16 s/m17
+w 0 copper s/m17 s/m18
+w 0 copper s/m18 s/m19
+w 0 copper s/m20 s/m21
+w 0 copper s/m23 s/m19
+w 0 copper s/m22 s/m23
+w 0 copper s/m29 s/m2
+w 0 copper s/m25 s/m26
+w 0 copper s/m24 s/m25
+w 0 copper s/m26 s/m27
+w 0 copper s/m27 s/m28
+w 0 copper s/m28 s/m29
+w 0 copper s/m33 s/m5
+w 0 copper s/m30 s/m32
+w 0 copper s/m30 s/m31
+w 0 copper s/m30 s/m33
+w 0 copper s/m7 s/m8
+w 0 copper s/m35 s/m26
+w 0 copper s/m8 s/m9
+w 0 copper s/m9 s/m34
+w 0 copper s/m34 s/m35
+w 0 copper s/m37 s/m38
+w 0 copper s/m36 s/m37
+w 0 copper s/m36 s/m31
+w 0 copper s/m39 s/m37
+w 0 copper s/m40 s/m39
+w 0 copper s/m40 s/m41
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -42,38 +42,38 @@ e s/m3 medium-electric-pole 14,14
 e s/m4 medium-electric-pole 14,18
 e s/m5 medium-electric-pole 21,13
 e s/m6 medium-electric-pole 21,17
-e s/m196 medium-electric-pole -10,60
-e s/m215 medium-electric-pole -8,58
-e s/m234 medium-electric-pole -8,51
-e s/m506 assembling-machine-1 49,6 recipe=electric-mining-drill
-e s/m507 inserter 48,4 filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
-e s/m508 long-handed-inserter 49,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m509 long-handed-inserter 50,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m510 inserter 49,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
-e s/m511 storage-chest 49,9
-e s/m4566 medium-electric-pole -8,-34
-e s/m4567 medium-electric-pole -4,-26
-e s/m4568 medium-electric-pole 0,-18
-e s/m4569 medium-electric-pole 0,-9
-e s/m4570 medium-electric-pole 5,-2
-e s/m4571 medium-electric-pole 5,7
-e s/m4572 medium-electric-pole -12,-7
-e s/m4573 medium-electric-pole -3,-7
-e s/m4574 medium-electric-pole -25,51
-e s/m4575 medium-electric-pole -20,44
-e s/m4576 medium-electric-pole -16,37
-e s/m4577 medium-electric-pole -11,30
-e s/m4578 medium-electric-pole -3,26
-e s/m4579 medium-electric-pole 5,22
-e s/m4580 medium-electric-pole 24,4
-e s/m4581 medium-electric-pole 29,7
-e s/m4582 medium-electric-pole 24,1
-e s/m4583 medium-electric-pole 21,12
-e s/m4584 medium-electric-pole -5,44
-e s/m4585 medium-electric-pole -10,37
-e s/m4586 medium-electric-pole 34,0
-e s/m4587 medium-electric-pole 39,4
-e s/m4588 medium-electric-pole 39,8
-e s/m4589 medium-electric-pole 44,5
-e s/m4590 medium-electric-pole 47,4
-e s/m4591 medium-electric-pole 47,8
+e s/m7 medium-electric-pole -10,60
+e s/m8 medium-electric-pole -8,58
+e s/m9 medium-electric-pole -8,51
+e s/m10 assembling-machine-1 49,6 recipe=electric-mining-drill
+e s/m11 inserter 48,4 filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e s/m12 long-handed-inserter 49,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m13 long-handed-inserter 50,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m14 inserter 49,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e s/m15 storage-chest 49,9
+e s/m16 medium-electric-pole -8,-34
+e s/m17 medium-electric-pole -4,-26
+e s/m18 medium-electric-pole 0,-18
+e s/m19 medium-electric-pole 0,-9
+e s/m20 medium-electric-pole 5,-2
+e s/m21 medium-electric-pole 5,7
+e s/m22 medium-electric-pole -12,-7
+e s/m23 medium-electric-pole -3,-7
+e s/m24 medium-electric-pole -25,51
+e s/m25 medium-electric-pole -20,44
+e s/m26 medium-electric-pole -16,37
+e s/m27 medium-electric-pole -11,30
+e s/m28 medium-electric-pole -3,26
+e s/m29 medium-electric-pole 5,22
+e s/m30 medium-electric-pole 24,4
+e s/m31 medium-electric-pole 29,7
+e s/m32 medium-electric-pole 24,1
+e s/m33 medium-electric-pole 21,12
+e s/m34 medium-electric-pole -5,44
+e s/m35 medium-electric-pole -10,37
+e s/m36 medium-electric-pole 34,0
+e s/m37 medium-electric-pole 39,4
+e s/m38 medium-electric-pole 39,8
+e s/m39 medium-electric-pole 44,5
+e s/m40 medium-electric-pole 47,4
+e s/m41 medium-electric-pole 47,8

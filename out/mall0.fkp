@@ -6,29 +6,29 @@ w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
 w 0 copper s/m5 s/m6
 w 0 copper s/m3 s/m5
-w 0 copper s/m4571 s/m0
-w 0 copper s/m4569 s/m4570
-w 0 copper s/m4566 s/m4567
-w 0 copper s/m4567 s/m4568
-w 0 copper s/m4568 s/m4569
-w 0 copper s/m4570 s/m4571
-w 0 copper s/m4573 s/m4569
-w 0 copper s/m4572 s/m4573
-w 0 copper s/m4579 s/m2
-w 0 copper s/m4575 s/m4576
-w 0 copper s/m4574 s/m4575
-w 0 copper s/m4576 s/m4577
-w 0 copper s/m4577 s/m4578
-w 0 copper s/m4578 s/m4579
-w 0 copper s/m4583 s/m5
-w 0 copper s/m4580 s/m4582
-w 0 copper s/m4580 s/m4581
-w 0 copper s/m4580 s/m4583
-w 0 copper s/m196 s/m215
-w 0 copper s/m4585 s/m4576
-w 0 copper s/m215 s/m234
-w 0 copper s/m234 s/m4584
-w 0 copper s/m4584 s/m4585
+w 0 copper s/m93 s/m0
+w 0 copper s/m91 s/m92
+w 0 copper s/m88 s/m89
+w 0 copper s/m89 s/m90
+w 0 copper s/m90 s/m91
+w 0 copper s/m92 s/m93
+w 0 copper s/m95 s/m91
+w 0 copper s/m94 s/m95
+w 0 copper s/m101 s/m2
+w 0 copper s/m97 s/m98
+w 0 copper s/m96 s/m97
+w 0 copper s/m98 s/m99
+w 0 copper s/m99 s/m100
+w 0 copper s/m100 s/m101
+w 0 copper s/m105 s/m5
+w 0 copper s/m102 s/m104
+w 0 copper s/m102 s/m103
+w 0 copper s/m102 s/m105
+w 0 copper s/m7 s/m8
+w 0 copper s/m107 s/m98
+w 0 copper s/m8 s/m9
+w 0 copper s/m9 s/m106
+w 0 copper s/m106 s/m107
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -36,104 +36,104 @@ e s/m3 medium-electric-pole 14,14
 e s/m4 medium-electric-pole 14,18
 e s/m5 medium-electric-pole 21,13
 e s/m6 medium-electric-pole 21,17
-e s/m196 medium-electric-pole -10,60
-e s/m215 medium-electric-pole -8,58
-e s/m234 medium-electric-pole -8,51
-e s/m392 transport-belt 20,2 E
-e s/m393 transport-belt 21,2 E
-e s/m394 transport-belt 22,2 E
-e s/m395 transport-belt 23,2 E
-e s/m396 transport-belt 24,2 E
-e s/m397 transport-belt 25,2 E
-e s/m398 transport-belt 26,2 E
-e s/m399 transport-belt 27,2 E
-e s/m400 transport-belt 28,2 E
-e s/m401 transport-belt 29,2 E
-e s/m402 transport-belt 30,2 E
-e s/m403 transport-belt 31,2 E
-e s/m404 transport-belt 32,2 E
-e s/m405 transport-belt 33,2 E
-e s/m406 transport-belt 34,2 E
-e s/m407 transport-belt 35,2 E
-e s/m408 transport-belt 36,2 E
-e s/m409 transport-belt 37,2 E
-e s/m410 transport-belt 38,2 E
-e s/m411 transport-belt 39,2 E
-e s/m412 transport-belt 40,2 E
-e s/m413 transport-belt 41,2 E
-e s/m414 transport-belt 42,2 E
-e s/m415 transport-belt 43,2 E
-e s/m416 transport-belt 44,2 E
-e s/m417 transport-belt 45,2 E
-e s/m418 transport-belt 46,2 E
-e s/m419 transport-belt 47,2 E
-e s/m420 transport-belt 48,2 E
-e s/m421 transport-belt 49,2 E
-e s/m422 transport-belt 50,2 E
-e s/m423 transport-belt 51,2 E
-e s/m424 transport-belt 52,2 E
-e s/m425 transport-belt 53,2 E
-e s/m426 transport-belt 54,2 E
-e s/m427 transport-belt 55,2 E
-e s/m428 transport-belt 56,2 E
-e s/m429 transport-belt 57,2 E
-e s/m430 transport-belt 58,2 E
-e s/m431 transport-belt 59,2 E
-e s/m432 transport-belt 22,3 E
-e s/m433 transport-belt 23,3 E
-e s/m434 transport-belt 24,3 E
-e s/m435 transport-belt 25,3 E
-e s/m436 transport-belt 26,3 E
-e s/m437 transport-belt 27,3 E
-e s/m438 transport-belt 28,3 E
-e s/m439 transport-belt 29,3 E
-e s/m440 transport-belt 30,3 E
-e s/m441 transport-belt 31,3 E
-e s/m442 transport-belt 32,3 E
-e s/m443 transport-belt 33,3 E
-e s/m444 transport-belt 34,3 E
-e s/m445 transport-belt 35,3 E
-e s/m446 transport-belt 36,3 E
-e s/m447 transport-belt 37,3 E
-e s/m448 transport-belt 38,3 E
-e s/m449 transport-belt 39,3 E
-e s/m450 transport-belt 40,3 E
-e s/m451 transport-belt 41,3 E
-e s/m452 transport-belt 42,3 E
-e s/m453 transport-belt 43,3 E
-e s/m454 transport-belt 44,3 E
-e s/m455 transport-belt 45,3 E
-e s/m456 transport-belt 46,3 E
-e s/m457 transport-belt 47,3 E
-e s/m458 transport-belt 48,3 E
-e s/m459 transport-belt 49,3 E
-e s/m460 transport-belt 50,3 E
-e s/m461 transport-belt 51,3 E
-e s/m462 transport-belt 52,3 E
-e s/m463 transport-belt 53,3 E
-e s/m464 transport-belt 54,3 E
-e s/m465 transport-belt 55,3 E
-e s/m466 transport-belt 56,3 E
-e s/m467 transport-belt 57,3 E
-e s/m468 transport-belt 58,3 E
-e s/m469 transport-belt 59,3 E
-e s/m4566 medium-electric-pole -8,-34
-e s/m4567 medium-electric-pole -4,-26
-e s/m4568 medium-electric-pole 0,-18
-e s/m4569 medium-electric-pole 0,-9
-e s/m4570 medium-electric-pole 5,-2
-e s/m4571 medium-electric-pole 5,7
-e s/m4572 medium-electric-pole -12,-7
-e s/m4573 medium-electric-pole -3,-7
-e s/m4574 medium-electric-pole -25,51
-e s/m4575 medium-electric-pole -20,44
-e s/m4576 medium-electric-pole -16,37
-e s/m4577 medium-electric-pole -11,30
-e s/m4578 medium-electric-pole -3,26
-e s/m4579 medium-electric-pole 5,22
-e s/m4580 medium-electric-pole 24,4
-e s/m4581 medium-electric-pole 29,7
-e s/m4582 medium-electric-pole 24,1
-e s/m4583 medium-electric-pole 21,12
-e s/m4584 medium-electric-pole -5,44
-e s/m4585 medium-electric-pole -10,37
+e s/m7 medium-electric-pole -10,60
+e s/m8 medium-electric-pole -8,58
+e s/m9 medium-electric-pole -8,51
+e s/m10 transport-belt 20,2 E
+e s/m11 transport-belt 21,2 E
+e s/m12 transport-belt 22,2 E
+e s/m13 transport-belt 23,2 E
+e s/m14 transport-belt 24,2 E
+e s/m15 transport-belt 25,2 E
+e s/m16 transport-belt 26,2 E
+e s/m17 transport-belt 27,2 E
+e s/m18 transport-belt 28,2 E
+e s/m19 transport-belt 29,2 E
+e s/m20 transport-belt 30,2 E
+e s/m21 transport-belt 31,2 E
+e s/m22 transport-belt 32,2 E
+e s/m23 transport-belt 33,2 E
+e s/m24 transport-belt 34,2 E
+e s/m25 transport-belt 35,2 E
+e s/m26 transport-belt 36,2 E
+e s/m27 transport-belt 37,2 E
+e s/m28 transport-belt 38,2 E
+e s/m29 transport-belt 39,2 E
+e s/m30 transport-belt 40,2 E
+e s/m31 transport-belt 41,2 E
+e s/m32 transport-belt 42,2 E
+e s/m33 transport-belt 43,2 E
+e s/m34 transport-belt 44,2 E
+e s/m35 transport-belt 45,2 E
+e s/m36 transport-belt 46,2 E
+e s/m37 transport-belt 47,2 E
+e s/m38 transport-belt 48,2 E
+e s/m39 transport-belt 49,2 E
+e s/m40 transport-belt 50,2 E
+e s/m41 transport-belt 51,2 E
+e s/m42 transport-belt 52,2 E
+e s/m43 transport-belt 53,2 E
+e s/m44 transport-belt 54,2 E
+e s/m45 transport-belt 55,2 E
+e s/m46 transport-belt 56,2 E
+e s/m47 transport-belt 57,2 E
+e s/m48 transport-belt 58,2 E
+e s/m49 transport-belt 59,2 E
+e s/m50 transport-belt 22,3 E
+e s/m51 transport-belt 23,3 E
+e s/m52 transport-belt 24,3 E
+e s/m53 transport-belt 25,3 E
+e s/m54 transport-belt 26,3 E
+e s/m55 transport-belt 27,3 E
+e s/m56 transport-belt 28,3 E
+e s/m57 transport-belt 29,3 E
+e s/m58 transport-belt 30,3 E
+e s/m59 transport-belt 31,3 E
+e s/m60 transport-belt 32,3 E
+e s/m61 transport-belt 33,3 E
+e s/m62 transport-belt 34,3 E
+e s/m63 transport-belt 35,3 E
+e s/m64 transport-belt 36,3 E
+e s/m65 transport-belt 37,3 E
+e s/m66 transport-belt 38,3 E
+e s/m67 transport-belt 39,3 E
+e s/m68 transport-belt 40,3 E
+e s/m69 transport-belt 41,3 E
+e s/m70 transport-belt 42,3 E
+e s/m71 transport-belt 43,3 E
+e s/m72 transport-belt 44,3 E
+e s/m73 transport-belt 45,3 E
+e s/m74 transport-belt 46,3 E
+e s/m75 transport-belt 47,3 E
+e s/m76 transport-belt 48,3 E
+e s/m77 transport-belt 49,3 E
+e s/m78 transport-belt 50,3 E
+e s/m79 transport-belt 51,3 E
+e s/m80 transport-belt 52,3 E
+e s/m81 transport-belt 53,3 E
+e s/m82 transport-belt 54,3 E
+e s/m83 transport-belt 55,3 E
+e s/m84 transport-belt 56,3 E
+e s/m85 transport-belt 57,3 E
+e s/m86 transport-belt 58,3 E
+e s/m87 transport-belt 59,3 E
+e s/m88 medium-electric-pole -8,-34
+e s/m89 medium-electric-pole -4,-26
+e s/m90 medium-electric-pole 0,-18
+e s/m91 medium-electric-pole 0,-9
+e s/m92 medium-electric-pole 5,-2
+e s/m93 medium-electric-pole 5,7
+e s/m94 medium-electric-pole -12,-7
+e s/m95 medium-electric-pole -3,-7
+e s/m96 medium-electric-pole -25,51
+e s/m97 medium-electric-pole -20,44
+e s/m98 medium-electric-pole -16,37
+e s/m99 medium-electric-pole -11,30
+e s/m100 medium-electric-pole -3,26
+e s/m101 medium-electric-pole 5,22
+e s/m102 medium-electric-pole 24,4
+e s/m103 medium-electric-pole 29,7
+e s/m104 medium-electric-pole 24,1
+e s/m105 medium-electric-pole 21,12
+e s/m106 medium-electric-pole -5,44
+e s/m107 medium-electric-pole -10,37

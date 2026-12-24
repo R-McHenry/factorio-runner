@@ -5,19 +5,19 @@ w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
 w 0 copper s/m3 s/m5
 w 0 copper s/m5 s/m6
-w 0 copper s/m5 s/m78
-w 0 copper s/m5 s/m212
-w 0 copper s/m75 s/m76
-w 0 copper s/m75 s/m77
-w 0 copper s/m76 s/m212
-w port copper s/m0 s/m20
-w port copper s/m15 s/m16
-w port copper s/m16 s/m17
-w port copper s/m17 s/m18
-w port copper s/m18 s/m19
-w port copper s/m18 s/m74
-w port copper s/m19 s/m20
-w port copper s/m73 s/m74
+w 0 copper s/m5 s/m18
+w 0 copper s/m5 s/m24
+w 0 copper s/m15 s/m16
+w 0 copper s/m15 s/m17
+w 0 copper s/m16 s/m24
+w port copper s/m0 s/m12
+w port copper s/m7 s/m8
+w port copper s/m8 s/m9
+w port copper s/m9 s/m10
+w port copper s/m10 s/m11
+w port copper s/m10 s/m14
+w port copper s/m11 s/m12
+w port copper s/m13 s/m14
 e s/m0 medium-electric-pole 8,11 power=port
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -25,21 +25,21 @@ e s/m3 medium-electric-pole 14,14
 e s/m4 medium-electric-pole 14,18
 e s/m5 medium-electric-pole 21,13
 e s/m6 medium-electric-pole 21,17
-e s/m15 medium-electric-pole -8,-34 power=port
-e s/m16 medium-electric-pole -4,-26 power=port
-e s/m17 medium-electric-pole 0,-18 power=port
-e s/m18 medium-electric-pole 0,-9 power=port
-e s/m19 medium-electric-pole 5,-2 power=port
-e s/m20 medium-electric-pole 5,7 power=port
-e s/m73 medium-electric-pole -12,-7 power=port
-e s/m74 medium-electric-pole -3,-7 power=port
-e s/m75 medium-electric-pole 24,4
-e s/m76 medium-electric-pole 29,7
-e s/m77 medium-electric-pole 24,1
-e s/m78 medium-electric-pole 21,12
-e s/m79 requester-chest 22,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
-e s/m80 fast-inserter 23,11 W
-e s/m81 assembling-machine-1 25,11 recipe=stone-furnace
-e s/m82 inserter 27,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"stone-furnace","type":"item"}}'
-e s/m83 passive-provider-chest 28,11
-e s/m212 medium-electric-pole 24,13
+e s/m7 medium-electric-pole -8,-34 power=port
+e s/m8 medium-electric-pole -4,-26 power=port
+e s/m9 medium-electric-pole 0,-18 power=port
+e s/m10 medium-electric-pole 0,-9 power=port
+e s/m11 medium-electric-pole 5,-2 power=port
+e s/m12 medium-electric-pole 5,7 power=port
+e s/m13 medium-electric-pole -12,-7 power=port
+e s/m14 medium-electric-pole -3,-7 power=port
+e s/m15 medium-electric-pole 24,4
+e s/m16 medium-electric-pole 29,7
+e s/m17 medium-electric-pole 24,1
+e s/m18 medium-electric-pole 21,12
+e s/m19 requester-chest 22,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e s/m20 fast-inserter 23,11 W
+e s/m21 assembling-machine-1 25,11 recipe=stone-furnace
+e s/m22 inserter 27,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"stone-furnace","type":"item"}}'
+e s/m23 passive-provider-chest 28,11
+e s/m24 medium-electric-pole 24,13

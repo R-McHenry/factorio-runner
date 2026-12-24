@@ -72,7 +72,7 @@ for x in (9, 13): w.mid("chemical-plant", x, -55, W if x == 9 else W, recipe="pl
 w.begin("sulfur"); w.mid("chemical-plant", 10, -48, W, recipe="sulfur"); w.hand(10, -50, S)
 w.begin("rc"); w.run([(10, -51), (91, -51)])
 for k in range(9): x = 16 + 3 * k; w.add(AM1, x, -55, 0, recipe=RC); w.hand(x, -56, N); w.hand(x + 1, -56, N, LONG, filt=(C_, PL)); w.hand(x + 1, -52, N)
-tap(45, -52, S, RC, 60)
+w.begin("rctap"); tap(45, -52, S, RC, 40)       # for modules and processing units, once the first blue study is paid
 w.begin("blue"); w.run([(46, -57), (96, -57), (96, 34), (38, 34)])
 for k in range(15): x = 46 + 3 * k; w.add(AM1, x, -55, 0, recipe="chemical-science-pack"); w.hand(x, -52, S, filt=(RC, SU)); w.hand(x + 1, -52, S, LONG); w.hand(x + 1, -56, S)
 w.begin("port5"); w.add("roboport", 50, -70)
@@ -116,4 +116,4 @@ w.begin("guard3"); GUNS3 = []                                   # and the one to
 def free(x, y): return min(((abs(i) + abs(j), x + i, y + j) for i in range(-9, 10) for j in range(-9, 10) if not any((x + i + a, y + j + b) in w.blocked or (x + i + a, y + j + b) in w.grid for a in range(-1, 3) for b in range(-1, 3)) and y + j >= -47))[1:]
 for x, y in ((-32, -46), (-29, -46), (-22, -47), (-19, -47), (-32, -28), (-32, -25), (-32, -8), (-32, -5)): x, y = free(x, y); w.add("gun-turret", x, y); GUNS3.append((x + 1, y + 1))
 print("guard3", GUNS3)
-NORTH = "wells refine gas water trunks coal3 port4 steel taps0 engines ec plastic sulfur rc blue port5 red2 guard guard2 guard3 crack lube fuel ec2 pu taps lds concrete brick silob found silo".split()
+NORTH = "wells refine gas water trunks coal3 port4 steel taps0 engines ec plastic sulfur rc rctap blue port5 red2 guard guard2 guard3 crack lube fuel ec2 pu taps lds concrete brick silob found silo".split()

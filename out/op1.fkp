@@ -5,22 +5,22 @@ w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
 w 0 copper s/m3 s/m5
 w 0 copper s/m5 s/m6
-w 0 copper s/m5 s/m78
-w 0 copper s/m5 s/m212
-w 0 copper s/m75 s/m76
-w 0 copper s/m75 s/m77
-w 0 copper s/m76 s/m125
-w 0 copper s/m76 s/m212
-w 0 copper s/m77 s/m213
-w 0 copper s/m77 s/m214
-w port copper s/m0 s/m20
-w port copper s/m15 s/m16
-w port copper s/m16 s/m17
-w port copper s/m17 s/m18
-w port copper s/m18 s/m19
-w port copper s/m18 s/m74
-w port copper s/m19 s/m20
-w port copper s/m73 s/m74
+w 0 copper s/m5 s/m18
+w 0 copper s/m5 s/m74
+w 0 copper s/m15 s/m16
+w 0 copper s/m15 s/m17
+w 0 copper s/m16 s/m60
+w 0 copper s/m16 s/m74
+w 0 copper s/m17 s/m75
+w 0 copper s/m17 s/m76
+w port copper s/m0 s/m12
+w port copper s/m7 s/m8
+w port copper s/m8 s/m9
+w port copper s/m9 s/m10
+w port copper s/m10 s/m11
+w port copper s/m10 s/m14
+w port copper s/m11 s/m12
+w port copper s/m13 s/m14
 e s/m0 medium-electric-pole 8,11 power=port
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -28,73 +28,73 @@ e s/m3 medium-electric-pole 14,14
 e s/m4 medium-electric-pole 14,18
 e s/m5 medium-electric-pole 21,13
 e s/m6 medium-electric-pole 21,17
-e s/m15 medium-electric-pole -8,-34 power=port
-e s/m16 medium-electric-pole -4,-26 power=port
-e s/m17 medium-electric-pole 0,-18 power=port
-e s/m18 medium-electric-pole 0,-9 power=port
-e s/m19 medium-electric-pole 5,-2 power=port
-e s/m20 medium-electric-pole 5,7 power=port
-e s/m73 medium-electric-pole -12,-7 power=port
-e s/m74 medium-electric-pole -3,-7 power=port
-e s/m75 medium-electric-pole 24,4
-e s/m76 medium-electric-pole 29,7
-e s/m77 medium-electric-pole 24,1
-e s/m78 medium-electric-pole 21,12
-e s/m84 transport-belt 20,2 E
-e s/m85 transport-belt 21,2 E
-e s/m86 transport-belt 22,2 E
-e s/m87 transport-belt 23,2 E
-e s/m88 transport-belt 24,2 E
-e s/m89 transport-belt 25,2 E
-e s/m90 transport-belt 26,2 E
-e s/m91 transport-belt 27,2 E
-e s/m92 transport-belt 28,2 E
-e s/m93 transport-belt 29,2 E
-e s/m94 transport-belt 30,2 E
-e s/m95 transport-belt 31,2 E
-e s/m96 transport-belt 32,2 E
-e s/m97 transport-belt 33,2 E
-e s/m98 transport-belt 22,3 E
-e s/m99 transport-belt 23,3 E
-e s/m100 transport-belt 24,3 E
-e s/m101 transport-belt 25,3 E
-e s/m102 transport-belt 26,3 E
-e s/m103 transport-belt 27,3 E
-e s/m104 transport-belt 28,3 E
-e s/m105 transport-belt 29,3 E
-e s/m106 transport-belt 30,3 E
-e s/m107 transport-belt 31,3 E
-e s/m108 transport-belt 32,3 E
-e s/m109 transport-belt 33,3 E
-e s/m110 requester-chest 21,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e s/m111 requester-chest 20,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e s/m112 fast-inserter 20,1
-e s/m113 fast-inserter 21,1
-e s/m114 requester-chest 21,4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
-e s/m115 fast-inserter 21,3 S
-e s/m116 assembling-machine-1 23,-1 recipe=iron-gear-wheel
-e s/m117 fast-inserter 22,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m118 long-handed-inserter 23,1
-e s/m119 assembling-machine-1 23,6 recipe=copper-cable
-e s/m120 long-handed-inserter 22,4 filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
-e s/m121 fast-inserter 25,5 W
-e s/m122 fast-inserter 25,6 W
-e s/m123 long-handed-inserter 26,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m124 fast-inserter 27,4 S
-e s/m125 medium-electric-pole 31,4
-e s/m126 fast-inserter 31,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m127 long-handed-inserter 32,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
-e s/m128 long-handed-inserter 33,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
-e s/m129 inserter 25,1 S filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
-e s/m130 long-handed-inserter 26,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
-e s/m131 inserter 28,1 S filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
-e s/m132 long-handed-inserter 29,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
-e s/m133 inserter 26,-3 S
-e s/m134 passive-provider-chest 26,-4
-e s/m135 inserter 29,-3 S
-e s/m136 passive-provider-chest 29,-4
-e s/m137 inserter 32,-3 S
-e s/m138 passive-provider-chest 32,-4
-e s/m212 medium-electric-pole 24,13
-e s/m213 medium-electric-pole 29,-5
-e s/m214 medium-electric-pole 19,1
+e s/m7 medium-electric-pole -8,-34 power=port
+e s/m8 medium-electric-pole -4,-26 power=port
+e s/m9 medium-electric-pole 0,-18 power=port
+e s/m10 medium-electric-pole 0,-9 power=port
+e s/m11 medium-electric-pole 5,-2 power=port
+e s/m12 medium-electric-pole 5,7 power=port
+e s/m13 medium-electric-pole -12,-7 power=port
+e s/m14 medium-electric-pole -3,-7 power=port
+e s/m15 medium-electric-pole 24,4
+e s/m16 medium-electric-pole 29,7
+e s/m17 medium-electric-pole 24,1
+e s/m18 medium-electric-pole 21,12
+e s/m19 transport-belt 20,2 E
+e s/m20 transport-belt 21,2 E
+e s/m21 transport-belt 22,2 E
+e s/m22 transport-belt 23,2 E
+e s/m23 transport-belt 24,2 E
+e s/m24 transport-belt 25,2 E
+e s/m25 transport-belt 26,2 E
+e s/m26 transport-belt 27,2 E
+e s/m27 transport-belt 28,2 E
+e s/m28 transport-belt 29,2 E
+e s/m29 transport-belt 30,2 E
+e s/m30 transport-belt 31,2 E
+e s/m31 transport-belt 32,2 E
+e s/m32 transport-belt 33,2 E
+e s/m33 transport-belt 22,3 E
+e s/m34 transport-belt 23,3 E
+e s/m35 transport-belt 24,3 E
+e s/m36 transport-belt 25,3 E
+e s/m37 transport-belt 26,3 E
+e s/m38 transport-belt 27,3 E
+e s/m39 transport-belt 28,3 E
+e s/m40 transport-belt 29,3 E
+e s/m41 transport-belt 30,3 E
+e s/m42 transport-belt 31,3 E
+e s/m43 transport-belt 32,3 E
+e s/m44 transport-belt 33,3 E
+e s/m45 requester-chest 21,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e s/m46 requester-chest 20,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e s/m47 fast-inserter 20,1
+e s/m48 fast-inserter 21,1
+e s/m49 requester-chest 21,4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e s/m50 fast-inserter 21,3 S
+e s/m51 assembling-machine-1 23,-1 recipe=iron-gear-wheel
+e s/m52 fast-inserter 22,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m53 long-handed-inserter 23,1
+e s/m54 assembling-machine-1 23,6 recipe=copper-cable
+e s/m55 long-handed-inserter 22,4 filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
+e s/m56 fast-inserter 25,5 W
+e s/m57 fast-inserter 25,6 W
+e s/m58 long-handed-inserter 26,4 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m59 fast-inserter 27,4 S
+e s/m60 medium-electric-pole 31,4
+e s/m61 fast-inserter 31,1 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e s/m62 long-handed-inserter 32,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e s/m63 long-handed-inserter 33,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e s/m64 inserter 25,1 S filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
+e s/m65 long-handed-inserter 26,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
+e s/m66 inserter 28,1 S filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
+e s/m67 long-handed-inserter 29,1 S filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
+e s/m68 inserter 26,-3 S
+e s/m69 passive-provider-chest 26,-4
+e s/m70 inserter 29,-3 S
+e s/m71 passive-provider-chest 29,-4
+e s/m72 inserter 32,-3 S
+e s/m73 passive-provider-chest 32,-4
+e s/m74 medium-electric-pole 24,13
+e s/m75 medium-electric-pole 29,-5
+e s/m76 medium-electric-pole 19,1
