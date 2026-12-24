@@ -134,14 +134,12 @@ z.add("fast-inserter", -27, -46, "E"); z.add("fast-inserter", -13, -46, "W")
 z.belt([(-28, -45), (-28, -46)]); z.add("underground-belt", -28, -47, "N", ug="in"); z.add("underground-belt", -28, -51, "N", ug="out")
 z.belt([(-12, -45), (-12, -52), (-27, -52)]); z.belt([(-28, -52), (-28, -70), (-26, -70)])
 for x in (-28, -27, -26): z.add("fast-inserter", x, -71, "S")
-z.add("inserter", -29, -46, "E", **below("stone", 1000)); z.add("storage-chest", -30, -46, **requests({"stone": 1}))
 for x, y in ((-12, -29), (-16, -34), (-20, -37), (-20, -44), (-28, -44), (-11, -44), (-29, -51), (-29, -60), (-29, -69)): z.pole(x, y)
 z.write()
 # -- 7b: with plates from lava the ore furnaces go; three of the last four make steel, and both packs come from one bench
 site.free(-26, -6, -7, 2); site.free(-6, -6, 2, 2)
 f = site.layer("fq3b")
-f.furnaces(-2, -2, {"N": ("iron-plate", "steel-plate", 400), "W": ("iron-plate", "steel-plate", 400), "E": ("stone", "stone-brick", 600), "S": ("iron-plate", "steel-plate", 400)},
-           {"iron-plate": 60, "stone": 40, "coal": 20}, ("steel-plate", "steel-plate"))
+f.furnaces(-2, -2, {"N": ("iron-plate", "steel-plate", 400), "W": ("iron-plate", "steel-plate", 400)}, {"iron-plate": 60, "coal": 20}, ("steel-plate",))
 f.write()
 site.free(-6, 4, 2, 12); site.free(-36, 4, -28, 12)
 f = site.layer("qsci")
@@ -201,7 +199,7 @@ w.add("requester-chest", CX, CY, **requests({"steel-plate": 100, "electronic-cir
 for (dx, dy), d, r in (((0, -3), "N", "foundry"), ((3, 0), "E", "electric-engine-unit"), ((0, 3), "S", "refined-concrete"), ((-3, 0), "W", "concrete")): w.add(A, CX + dx, CY + dy, d, recipe=r)
 for x, y, d in ((0, -1, "S"), (1, 0, "W"), (0, 1, "N"), (-1, 0, "E")): w.add("inserter", CX + x, CY + y, d)
 for x, y, d, it, n in ((-2, -3, "E", "foundry", 6), (3, 2, "N", "electric-engine-unit", 100), (2, 3, "W", "refined-concrete", 200), (-3, -2, "S", "concrete", 400)): w.add("inserter", CX + x, CY + y, d, **below(it, n))
-w.add("passive-provider-chest", CX + 3, CY + 3); w.add("passive-provider-chest", CX - 3, CY - 3)
+w.add("storage-chest", CX + 3, CY + 3); w.add("storage-chest", CX - 3, CY - 3)
 w.pole(CX - 2, CY - 2); w.pole(CX + 2, CY + 2)
 def tube(L, a, b, **k): p = way(site, a, b, fluid=True, **k); main(L, p); return p
 tube(w, (CX + 5, CY), (15, 44)); tube(w, (CX, CY - 5), (CX + 5, CY - 1))
@@ -211,7 +209,7 @@ w.write()
 # -- 11b: a steel caster on the first iron melter
 z = site.layer("fnd3")
 z.line("pipe", -31, -43, -26, -43); z.add("foundry", -30, -40, "S", recipe="casting-steel")
-z.add("fast-inserter", -30, -37, "N", **below("steel-plate", 2400)); z.add("passive-provider-chest", -30, -36); z.pole(-27, -36)
+z.add("fast-inserter", -30, -37, "N", **below("steel-plate", 2400)); z.add("active-provider-chest", -30, -36); z.pole(-27, -36)
 z.write()
 # -- 12: the second metal works, west along the same lava pipe: calcite comes and stone goes on one belt, a lane each
 g = site.layer("metal2")

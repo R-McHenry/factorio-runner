@@ -18,8 +18,8 @@ e qsci16 medium-electric-pole -4,6
 e qsci17 medium-electric-pole 0,10
 e qa15 medium-electric-pole -10,10
 e qd16 medium-electric-pole -4,16
-e fq3b16 medium-electric-pole -1,-1
+e fq3b9 medium-electric-pole -1,-1
 w 0 copper qsci17 qsci16
 w 0 copper qsci16 qa15
 w 0 copper qsci17 qd16
-w 0 copper qsci16 fq3b16
+w 0 copper qsci16 fq3b9

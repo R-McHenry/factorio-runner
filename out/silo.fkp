@@ -25,6 +25,6 @@ e silo23 pipe -3,-43
 e silo24 pipe -3,-44
 e silo25 medium-electric-pole -7,-46
 e silo26 medium-electric-pole -1,-50
-e fnd1103 medium-electric-pole -11,-44
-w 0 copper silo25 fnd1103
+e fnd1101 medium-electric-pole -11,-44
+w 0 copper silo25 fnd1101
 w 0 copper silo26 silo25

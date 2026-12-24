@@ -12,8 +12,8 @@ e wet10 inserter 6,30 E connect_to_logistic_network=true logistic_condition='{"c
 e wet11 inserter 11,35 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"electric-engine-unit","type":"item"}}'
 e wet12 inserter 10,36 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"refined-concrete","type":"item"}}'
 e wet13 inserter 5,31 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"concrete","type":"item"}}'
-e wet14 passive-provider-chest 11,36
-e wet15 passive-provider-chest 5,30
+e wet14 storage-chest 11,36
+e wet15 storage-chest 5,30
 e wet16 medium-electric-pole 6,31
 e wet17 medium-electric-pole 10,35
 e wet18 pipe 13,33
