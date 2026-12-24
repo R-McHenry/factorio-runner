@@ -27,7 +27,7 @@ g = 'f_mall'; MX, MY = -28, -118
 ask(g, MX, MY, steel_plate=100, iron_gear_wheel=80, processing_unit=60, concrete=40, refined_concrete=60, copper_cable=60, stone_brick=20, holmium_plate=160, battery=20, iron_plate=20)
 for d, r, n in (('W', 'lightning-rod', 24), ('E', 'accumulator', 100), ('S', 'recycler', 2)):
     dx, dy = D[d]; hand(g, MX + dx, MY + dy, OPP[d], **ing(r)); F.add(g, A2, MX + 3 * dx, MY + 3 * dy, recipe=r)
-    hand(g, MX + 5 * dx, MY + 5 * dy, OPP[d], **(limit(r, n) if r != 'lightning-rod' else {})); give(g, MX + 6 * dx, MY + 6 * dy)
+    hand(g, MX + 5 * dx, MY + 5 * dy, OPP[d], **limit(r, n)); give(g, MX + 6 * dx, MY + 6 * dy)
 g = 'f_boot'; n = 0      # the first power: panels beside the maker, before any port draws on them
 for y in (-127, -130):
     for x in range(-49, -28, 3): F.add(g, 'solar-panel', x, y); n += 1
@@ -39,8 +39,8 @@ g = 'f_empmaker'; hand(g, MX, MY - 1, 'S', **ing('electromagnetic-plant')); F.ad
 def rec(i, x, y): g = f'f_rec{i}'; F.add(g, 'recycler', x, y, 'N'); ask(g, x - 1, y + 3, scrap=300); hand(g, x - 1, y + 2, 'S', 'fast-inserter'); F.add(g, 'active-provider-chest', x - 1, y - 3); return g
 RECS = [rec(i + 1, -47 + 3 * i, -120) for i in range(5)]
 def rec2(g, x, y, **rq): F.add(g, 'recycler', x, y, 'N'); ask(g, x - 1, y + 3, **rq); hand(g, x - 1, y + 2, 'S', 'fast-inserter'); F.add(g, 'active-provider-chest', x - 1, y - 3)      # the same, for another thing than scrap
-rec2('f_rplas', -36, -95, copper_cable=400, low_density_structure=60, iron_plate=100)
-rec2('f_rgear', -32, -96, solid_fuel=200, iron_gear_wheel=300, concrete=200)
+rec2('f_rplas', -36, -95, advanced_circuit=200, iron_plate=100)
+rec2('f_rgear', -32, -96, iron_gear_wheel=300, concrete=200)
 # ---- the fluids: heavy oil at the row OY, solution down x+2, electrolyte down x-3, water down x-9
 g = 'f_sol'
 F.add(g, 'chemical-plant', OX + 3, OY - 14, 'N', recipe='ice-melting'); ask(g, OX + 6, OY - 14, ice=50); hand(g, OX + 5, OY - 14, 'E')

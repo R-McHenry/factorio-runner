@@ -1,12 +1,12 @@
 fkp 3 f_boot
 w 0 copper f_mall/1 f_mall/411
 w 0 copper f_boot/412 f_mall/411
-w 0 copper f_boot/412 f_boot/413
 w 0 copper f_boot/412 f_mall/1
+w 0 copper f_boot/412 f_boot/413
 w 0 copper f_boot/413 f_boot/414
 w 0 copper f_boot/414 f_boot/417
-w 0 copper f_boot/414 f_boot/415
 w 0 copper f_boot/414 f_boot/416
+w 0 copper f_boot/414 f_boot/415
 w 0 copper f_boot/415 f_boot/416
 w 0 copper f_boot/416 f_boot/417
 e f_mall/1 medium-electric-pole -26,-120

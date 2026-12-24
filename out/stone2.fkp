@@ -1,42 +1,42 @@
 fkp 3 stone2
-w 0 copper stone/716 stone2/5152
-w 0 copper stone/716 stone2/5154
-w 0 copper stone/717 stone2/5152
-w 0 copper stone/717 stone2/5154
-w 0 copper oil2/3337 stone2/5153
+w 0 copper stone/716 stone2/5496
+w 0 copper stone/716 stone2/5498
+w 0 copper stone/717 stone2/5498
+w 0 copper stone/717 stone2/5496
+w 0 copper oil2/3337 stone2/5497
 e stone/716 medium-electric-pole 58,-6
 e stone/717 medium-electric-pole 62,-6
 e oil2/3337 medium-electric-pole 63,-19
-e stone2/5122 electric-mining-drill 64,-15 S
-e stone2/5123 passive-provider-chest 64,-13
-e stone2/5124 electric-mining-drill 67,-15 S
-e stone2/5125 passive-provider-chest 67,-13
-e stone2/5126 electric-mining-drill 70,-15 S
-e stone2/5127 passive-provider-chest 70,-13
-e stone2/5128 electric-mining-drill 73,-15 S
-e stone2/5129 passive-provider-chest 73,-13
-e stone2/5130 electric-mining-drill 70,-11
-e stone2/5131 electric-mining-drill 73,-11
-e stone2/5132 requester-chest 56,-5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
-e stone2/5133 inserter 56,-4
-e stone2/5134 electric-furnace 56,-2
-e stone2/5135 inserter 56,0 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"stone-brick","type":"item"}}'
-e stone2/5136 passive-provider-chest 56,1
-e stone2/5137 requester-chest 60,-5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
-e stone2/5138 inserter 60,-4
-e stone2/5139 electric-furnace 60,-2
-e stone2/5140 inserter 60,0 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"stone-brick","type":"item"}}'
-e stone2/5141 passive-provider-chest 60,1
-e stone2/5142 requester-chest 64,-5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
-e stone2/5143 inserter 64,-4
-e stone2/5144 electric-furnace 64,-2
-e stone2/5145 inserter 64,0 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"stone-brick","type":"item"}}'
-e stone2/5146 passive-provider-chest 64,1
-e stone2/5147 requester-chest 68,-5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
-e stone2/5148 inserter 68,-4
-e stone2/5149 electric-furnace 68,-2
-e stone2/5150 inserter 68,0 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"stone-brick","type":"item"}}'
-e stone2/5151 passive-provider-chest 68,1
-e stone2/5152 medium-electric-pole 66,-3
-e stone2/5153 medium-electric-pole 69,-13
-e stone2/5154 medium-electric-pole 58,-3
+e stone2/5466 electric-mining-drill 64,-15 S
+e stone2/5467 passive-provider-chest 64,-13
+e stone2/5468 electric-mining-drill 67,-15 S
+e stone2/5469 passive-provider-chest 67,-13
+e stone2/5470 electric-mining-drill 70,-15 S
+e stone2/5471 passive-provider-chest 70,-13
+e stone2/5472 electric-mining-drill 73,-15 S
+e stone2/5473 passive-provider-chest 73,-13
+e stone2/5474 electric-mining-drill 70,-11
+e stone2/5475 electric-mining-drill 73,-11
+e stone2/5476 requester-chest 56,-5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e stone2/5477 inserter 56,-4
+e stone2/5478 electric-furnace 56,-2
+e stone2/5479 inserter 56,0 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"stone-brick","type":"item"}}'
+e stone2/5480 passive-provider-chest 56,1
+e stone2/5481 requester-chest 60,-5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e stone2/5482 inserter 60,-4
+e stone2/5483 electric-furnace 60,-2
+e stone2/5484 inserter 60,0 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"stone-brick","type":"item"}}'
+e stone2/5485 passive-provider-chest 60,1
+e stone2/5486 requester-chest 64,-5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e stone2/5487 inserter 64,-4
+e stone2/5488 electric-furnace 64,-2
+e stone2/5489 inserter 64,0 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"stone-brick","type":"item"}}'
+e stone2/5490 passive-provider-chest 64,1
+e stone2/5491 requester-chest 68,-5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e stone2/5492 inserter 68,-4
+e stone2/5493 electric-furnace 68,-2
+e stone2/5494 inserter 68,0 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"stone-brick","type":"item"}}'
+e stone2/5495 passive-provider-chest 68,1
+e stone2/5496 medium-electric-pole 66,-3
+e stone2/5497 medium-electric-pole 69,-13
+e stone2/5498 medium-electric-pole 58,-3

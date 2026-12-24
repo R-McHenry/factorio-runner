@@ -96,11 +96,13 @@ W.add(g, 'electric-mining-drill', 47, 60, 'N'); W.add(g, 'passive-provider-chest
 for x in (43, 39): W.add(g, 'electric-mining-drill', x, 60, 'N'); W.add(g, 'passive-provider-chest', x, 58)
 for y in (33, 30): W.add(g, 'requester-chest', 51, y, **reqs(coal=300)); hand(g, 52, y, 'W', 'fast-inserter')
 W.autopole(g); W.connect(g); trim(g)
-g = 'coale'      # the eastern coal (4.8M at 352..416,-190..-130), beside the copper belt: robots carry it
+g = 'coalport'; W.add(g, 'roboport', 60, 57); W.autopole(g); W.connect(g); trim(g)
+g = 'coale'      # the eastern coal (4.8M at 352..416,-190..-130): twelve drills, a belt beside the copper one, chests at its end (first tried with robots: 350 tiles took all of them)
+W.belt(g, [(402, -157), (384, -157), (384, -151), (314, -151), (314, -73), (148, -73)])
 for k in range(6):
     x = 386 + 3 * k
-    for y, d in ((-141, 'N'), (-145, 'S')): W.add(g, 'electric-mining-drill', x, y, d)
-    W.add(g, 'passive-provider-chest', x, -143)
+    for y, d in ((-155, 'N'), (-159, 'S')): W.add(g, 'electric-mining-drill', x, y, d)
+for x in (148, 150, 152): hand(g, x, -74, 'S', 'fast-inserter', **limit('coal', 3000)); W.add(g, 'passive-provider-chest', x, -75)
 W.autopole(g); W.connect(g); trim(g)
 g = 'stone2'      # seven more drills on the near stone (200k), four electric furnaces for bricks: rails, furnaces and walls had stopped the purple and grey packs
 for x in (64, 67, 70, 73): W.add(g, 'electric-mining-drill', x, -15, 'S'); W.add(g, 'passive-provider-chest', x, -13)
@@ -115,4 +117,12 @@ _c = [('inserter', 400, dict(electronic_circuit=50, iron_gear_wheel=50, iron_pla
    + [('electric-furnace', 40, dict(steel_plate=40, advanced_circuit=20, stone_brick=40)), ('productivity-module', 40, dict(advanced_circuit=40, electronic_circuit=40))] \
    + [('production-science-pack', 1000, dict(rail=200, electric_furnace=4, productivity_module=4))] * 2
 for i, (rc, n, r) in enumerate(_c): cell(g, 137 + 9 * (i % 5), -35 + 4 * (i // 5), rc, rc, n, **r)
+W.autopole(g); W.connect(g); trim(g)
+g = 'iron4'      # a third row on the eastern iron (1.26M left): eleven drills onto a belt that joins iron3's at 275,-56
+W.belt(g, [(303, -64), (275, -64), (275, -57)])
+for x in (284, 287, 290, 293, 296, 299): W.add(g, 'electric-mining-drill', x, -66, 'S')
+x = 279
+while x < 301:
+    if all((x + q, -62) not in W.occ for q in (-1, 0, 1)) and x not in (281, 290): W.add(g, 'electric-mining-drill', x, -62, 'N'); x += 3
+    else: x += 1
 W.autopole(g); W.connect(g); trim(g)
