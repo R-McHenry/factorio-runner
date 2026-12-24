@@ -3,12 +3,13 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hull import *
 ROCK = ("metallic", "carbonic", "oxide", "promethium")
 def aim(*sizes): return {"priority-list": [dict(index=i + 1, name=f"{z}-{k}-asteroid") for i, (z, k) in enumerate((z, k) for z in sizes for k in ROCK)], "ignore-unprioritised": True}
-def bow(h, x0, x1, top, mag="piercing-rounds-magazine"):
+def bow(h, x0, x1, top, mag="firearm-magazine", skip=()):
     """rails, belt A (rounds and rockets a lane each), launchers, guns, belt B (magazines). Two middle columns -1 and 0 are left for the risers."""
     for side in (-1, 1):
         cols = [(-1 - 3 * (i + 1)) if side < 0 else (1 + 3 * i) for i in range(((-1 - x0) if side < 0 else (x1)) // 3)]
         for c in cols:
             h.put("railgun-turret", c, top, **aim("huge", "big")); h.hand(c + 1, top + 5, N, name="bulk-inserter")
+            if (cols.index(c) * side) in skip or cols.index(c) in skip: continue
             h.put("rocket-turret", c, top + 8, **aim("medium", "small")); h.hand(c + 1, top + 7, S, name="bulk-inserter")
         two = [(-1 - 2 * (i + 1)) if side < 0 else (1 + 2 * i) for i in range(((-1 - x0) if side < 0 else (x1)) // 2)]
         for i, c in enumerate(two):
