@@ -37,14 +37,14 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   research automation electric-mining-drill logistics
   when research automation
   decon 25,-2,27,0
-  paste out/op_am.fkp @0,0 ghosts
-  when made assembling-machine-1 >= 1
-  paste out/op_cable.fkp @0,0 ghosts
+  b: paste out/op_am.fkp @0,0 ghosts
+  when built b
+  carry electronic-circuit 18 in @32,-1      # what the bench held when it made labs came back to the chests
   when made assembling-machine-1 >= 2
+  paste out/op_cable.fkp @0,0 ghosts
   paste out/op_ec.fkp @0,0 ghosts
-  when made assembling-machine-1 >= 3
-  paste out/op_r25.fkp @0,0 ghosts
   when made assembling-machine-1 >= 4
+  paste out/op_r25.fkp @0,0 ghosts
   paste out/op_kiln.fkp @0,0 ghosts
   when research electric-mining-drill
   recipe @32,-1 assembling-machine-1 electric-mining-drill
