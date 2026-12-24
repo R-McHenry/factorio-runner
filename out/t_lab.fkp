@@ -1,0 +1,5 @@
+fkp 3 t_lab
+e a0 inserter 27,13 W
+e a1 assembling-machine-1 29,13 recipe=lab
+e a2 inserter 31,13 W
+e a3 passive-provider-chest 32,13

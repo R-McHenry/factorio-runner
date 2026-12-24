@@ -1,0 +1,9 @@
+fkp 3 coal0
+e a0 burner-mining-drill 44,46 S items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":5,"inventory":1,"stack":0}]}}]'
+e a1 storage-chest 45,48
+e a2 inserter 46,48 W
+e a3 burner-mining-drill 48,49 items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":5,"inventory":1,"stack":0}]}}]'
+e a4 storage-chest 47,47
+e a5 inserter 46,47 E
+e a6 medium-electric-pole 43,44
+e a7 medium-electric-pole 43,45

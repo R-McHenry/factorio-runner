@@ -23,6 +23,16 @@ def upto(item, n): return {"connect_to_logistic_network": "true", "logistic_cond
 def load(item, n, inv): return {"items": J([{"id": {"name": item}, "items": {"in_inventory": [{"inventory": inv, "stack": 0, "count": n}]}}])}
 AMMO = lambda n=10, item="firearm-magazine": load(item, n, 1)        # defines.inventory.turret_ammo
 
+_OFF = {}
+def off(name, d):
+    """The shift from this file's origin (always the higher middle cell of the turned box) to the toolkit's, whose origin turns with the piece."""
+    if (name, d) not in _OFF:
+        from fk.layout.text import loads
+        l = loads(f"fkp 3 t\ne a {name} 0,0 {d or 'N'}\n"); a = min(map(tuple, l.cells(CAT, next(iter(l.entities.values()))))); w, h = CAT.size(name)
+        if d in ("E", "W"): w, h = h, w
+        _OFF[name, d] = (-(w // 2) - a[0], -(h // 2) - a[1])
+    return _OFF[name, d]
+
 class Lay:
     def __init__(s, name, over=()):
         """over: names of drawings this one is allowed to stand on (it replaces them)."""
@@ -97,6 +107,7 @@ class Lay:
         with open(f"{OUT}/{s.name}.fkp", "w") as f:
             f.write(f"fkp 3 {s.name}\n")
             for i, (n, x, y, d, a) in enumerate(s.e):
+                ox, oy = off(n, d); x += ox; y += oy
                 f.write(f"e a{i} {n} {x},{y}" + (f" {d}" if d and d != "N" else "") + "".join(f" {k}='{v}'" if not str(v).replace("-", "").isalnum() else f" {k}={v}" for k, v in a.items()) + "\n")
         l = read_layout(f"{OUT}/{s.name}.fkp"); b = {}
         for e in l.entities.values(): b[e.name] = b.get(e.name, 0) + 1

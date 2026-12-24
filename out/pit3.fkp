@@ -1,0 +1,18 @@
+fkp 3 pit3
+e a0 requester-chest -47,36 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e a1 burner-mining-drill -50,35 S items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":6,"inventory":1,"stack":0}]}}]'
+e a2 stone-furnace -49,38 items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":6,"inventory":1,"stack":0}]}}]'
+e a3 inserter -48,36 E
+e a4 inserter -48,38 E
+e a5 inserter -49,39
+e a6 passive-provider-chest -49,40
+e a7 burner-mining-drill -45,35 S items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":6,"inventory":1,"stack":0}]}}]'
+e a8 stone-furnace -44,38 items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":6,"inventory":1,"stack":0}]}}]'
+e a9 inserter -46,36 W
+e a10 inserter -46,38 W
+e a11 inserter -45,39
+e a12 storage-chest -45,40
+e a13 inserter -47,37
+e a14 transport-belt -47,38 S
+e a15 medium-electric-pole -46,39
+e a16 medium-electric-pole -38,43

@@ -1,0 +1,5 @@
+fkp 3 h1_gear
+e a0 fast-inserter 23,4 W
+e a1 assembling-machine-1 25,4 recipe=iron-gear-wheel
+e a2 fast-inserter 25,6 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e a3 passive-provider-chest 25,7

@@ -1,0 +1,6 @@
+fkp 3 op_frame
+e a0 requester-chest 22,4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e a1 medium-electric-pole 23,5
+e a2 requester-chest 26,13 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e a3 medium-electric-pole 27,14
+e a4 medium-electric-pole 31,12
