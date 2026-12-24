@@ -1,0 +1,76 @@
+fkp 3 coal4
+e coal41 big-mining-drill -58,63 S
+e coal42 big-mining-drill -58,69
+e coal43 big-mining-drill -53,63 S
+e coal44 big-mining-drill -53,69
+e coal45 big-mining-drill -48,63 S
+e coal46 big-mining-drill -48,69
+e coal47 big-mining-drill -43,63 S
+e coal48 big-mining-drill -43,69
+e coal49 big-mining-drill -38,63 S
+e coal410 big-mining-drill -38,69
+e coal411 transport-belt -60,66 E
+e coal412 transport-belt -59,66 E
+e coal413 transport-belt -58,66 E
+e coal414 transport-belt -57,66 E
+e coal415 transport-belt -56,66 E
+e coal416 transport-belt -55,66 E
+e coal417 transport-belt -54,66 E
+e coal418 transport-belt -53,66 E
+e coal419 transport-belt -52,66 E
+e coal420 transport-belt -51,66 E
+e coal421 transport-belt -50,66 E
+e coal422 transport-belt -49,66 E
+e coal423 transport-belt -48,66 E
+e coal424 transport-belt -47,66 E
+e coal425 transport-belt -46,66 E
+e coal426 transport-belt -45,66 E
+e coal427 transport-belt -44,66 E
+e coal428 transport-belt -43,66 E
+e coal429 transport-belt -42,66 E
+e coal430 transport-belt -41,66 E
+e coal431 transport-belt -40,66 E
+e coal432 transport-belt -39,66 E
+e coal433 transport-belt -38,66 E
+e coal434 transport-belt -37,66 E
+e coal435 transport-belt -36,66 E
+e coal436 transport-belt -35,66 E
+e coal437 transport-belt -34,66 E
+e coal438 transport-belt -33,66 S
+e coal439 transport-belt -33,67 S
+e coal440 transport-belt -33,68 S
+e coal441 transport-belt -33,69 S
+e coal442 transport-belt -33,70 S
+e coal443 transport-belt -33,71 S
+e coal444 transport-belt -33,72 S
+e coal445 medium-electric-pole -56,60
+e coal446 medium-electric-pole -56,72
+e coal447 medium-electric-pole -48,60
+e coal448 medium-electric-pole -48,72
+e coal449 medium-electric-pole -40,60
+e coal450 medium-electric-pole -40,72
+e coal451 medium-electric-pole -35,63
+e coal452 medium-electric-pole -35,70
+e feed111 medium-electric-pole -32,76
+e ports7 medium-electric-pole -32,58
+e ports8 medium-electric-pole -40,54
+e coal2a18 medium-electric-pole -55,77
+e coal2a20 medium-electric-pole -49,77
+e coal2a22 medium-electric-pole -43,77
+e coal2a24 medium-electric-pole -37,77
+e coal2b17 medium-electric-pole -57,80
+w 0 copper coal446 coal2a18
+w 0 copper coal448 coal2a20
+w 0 copper coal452 coal450
+w 0 copper coal450 coal2a22
+w 0 copper coal450 coal2a24
+w 0 copper coal451 ports7
+w 0 copper coal451 coal449
+w 0 copper coal449 ports8
+w 0 copper coal452 feed111
+w 0 copper coal452 coal451
+w 0 copper coal448 coal2a22
+w 0 copper coal447 coal445
+w 0 copper coal448 coal446
+w 0 copper coal449 coal447
+w 0 copper coal446 coal2b17

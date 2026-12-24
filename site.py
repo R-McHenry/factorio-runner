@@ -533,6 +533,8 @@ h.pole(-18, -53)
 h.add("inserter", -17, -53, "N", **below("stone", 1500)); h.add("requester-chest", -17, -54, **requests({"steel-plate": 100}))     # a slow hand, and only for want of stone: a fast one filled the belt and the melters stood on their stone
 h.add("fast-inserter", -29, -46, "E", **filters(["stone"]), **below("stone", 3000)); h.add("passive-provider-chest", -30, -46)
 h.write()
+bench("eng2", {z: ("engine-unit", 400) for z in "NESW"}, {"steel-plate": 40, "iron-gear-wheel": 40, "pipe": 80}, near=(-28, -30))
+bench("prod2", {"N": ("production-science-pack", 400), "E": ("production-science-pack", 400), "S": ("rail", 400), "W": ("productivity-module", 80)}, {"stone": 50, "steel-plate": 60, "iron-stick": 50, "advanced-circuit": 40, "electronic-circuit": 40, "rail": 120, "electric-furnace": 6, "productivity-module": 6}, near=(-42, -12))
 # -- 34e: plastic left its plant by one slow hand
 c = site.layer("plas"); c.add("long-handed-inserter", 7, 61, "E"); c.add("passive-provider-chest", 5, 61); c.write()
 # -- 34f: chips: a rocket takes fifty processing units, and one machine made four a minute
@@ -603,6 +605,12 @@ t = site.layer("bigd"); t.add("requester-chest", 40, -50, **requests({"advanced-
 # -- 34c: blue packs from the robots: the first works' belts bring red circuits too slowly
 bench("blu2", {z: ("chemical-science-pack", 400) for z in "NESW"}, {"sulfur": 20, "advanced-circuit": 60, "engine-unit": 40}, near=(-38, -17))
 bench("blu3", {"N": ("chemical-science-pack", 400), "S": ("chemical-science-pack", 400), "E": ("engine-unit", 300), "W": ("engine-unit", 300)}, {"sulfur": 20, "advanced-circuit": 30, "engine-unit": 20, "steel-plate": 20, "iron-gear-wheel": 20, "pipe": 40}, near=(-28, -30))
+# -- 34e: coal once more: ten big drills over the rich middle of the field, down the old coal road
+site.free(-61, 60, -34, 72); c = site.layer("coal4")
+for x in (-58, -53, -48, -43, -38): c.add("big-mining-drill", x, 63, "S"); c.add("big-mining-drill", x, 69, "N")
+c.belt([(-60, 66), (-33, 66), (-33, 72)])
+for x in (-56, -48, -40): c.pole(x, 60); c.pole(x, 72)
+c.pole(-35, 63); c.pole(-35, 70); c.write()
 # -- 34d: and a second row on the calcite, where it is rich
 c = site.layer("calc3")
 for k in range(7): c.add("electric-mining-drill", 161 + 3 * k, 80, "S"); c.add("electric-mining-drill", 161 + 3 * k, 84, "N")
