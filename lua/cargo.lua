@@ -1,0 +1,7 @@
+-- a mixed load, as a hand at the silo's window would pack it: ARGS surface=S x=X y=Y platform=P ITEM=COUNT... takes the items out of the robots' chests round the silo into the waiting rocket (no more than it lifts) and sends it up. Nothing is made.
+local k=ARGS.kv local s=game.surfaces[k.surface] local silo=s.find_entities_filtered{name='rocket-silo',position={k.x+0,k.y+0},radius=6}[1] local inv=silo and silo.get_inventory(defines.inventory.rocket_silo_attached_cargo_unit)
+if not inv or not inv.is_empty() then rcon.print('no empty rocket is ready') return end
+local net for _,p in pairs(s.find_entities_filtered{name='roboport'}) do local n=p.logistic_network if n and (not net or #n.cells>#net.cells) then net=n end end
+local hub for _,p in pairs(game.forces.player.platforms) do if p.name==k.platform then hub=p.hub if not(p.space_location and p.space_location.name==k.surface) then rcon.print(p.name..' is not overhead') return end end end
+local w,o=0,{} for i,n in pairs(k) do local pr=prototypes.item[i] if pr then n=tonumber(n) n=math.min(n,net.get_item_count(i),math.floor((1000000-w)/pr.weight)) if n>0 then local got=net.remove_item{name=i,count=n} local put=inv.insert{name=i,count=got} if put<got then net.insert{name=i,count=got-put} end w=w+put*pr.weight o[#o+1]=i..' '..put end end end
+rcon.print(table.concat(o,', ')..' weighs '..w/1000 ..' kg, sent: '..tostring(silo.launch_rocket({type=defines.cargo_destination.station,station=hub})))

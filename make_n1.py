@@ -28,7 +28,7 @@ if __name__ == "__main__":
     # steam
     N.add("offshore-pump", -42, -29); N.pipe((-42, -28), (-42, -24), (-40, -24)); N.pipe((-36, -24), (-36, -24)); N.pipe((-32, -24), (-32, -24))
     for x in (-38, -34, -30):
-        N.add("boiler", x, -24, "S"); N.ins(x, -25, "N"); N.add(REQ, x, -26, **reqs(coal=50, rocket_fuel=12)); N.add("steam-engine", x, -20); N.add("steam-engine", x, -15)
+        N.add("boiler", x, -24, "S"); N.ins(x, -25, "N"); N.add(REQ, x, -26, **reqs(coal=50)); N.add("steam-engine", x, -20); N.add("steam-engine", x, -15)
     N.pole((-36, -25), (-32, -25), (-36, -17), (-32, -17), (-32, -9))
     N.name = "n1a_steam"; N.write(); first = len(N.ents); N.wires = []; ents0 = list(N.ents); N.name = "n1b_mines"
     def mine(x1, x2, ys):

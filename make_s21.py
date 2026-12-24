@@ -35,4 +35,5 @@ if __name__ == "__main__":
     shop("am1", 3, "assembling-machine-1", 12, times=4)
     shop("bay", 3, "cargo-bay", 3, times=1)
     shop("eff", 3, "efficiency-module", 28, times=2)
+    shop("lrobot", 2, "logistic-robot", 60); shop("pipe3", 3, "pipe", 120, times=20)
     shop("frame4", 4, "flying-robot-frame", 40)

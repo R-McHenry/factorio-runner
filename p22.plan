@@ -3,10 +3,15 @@ from p21v
 on helm1 repeat 5m when time < 400h do game --file lua/helm.lua name=wren -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
 on helm2 repeat 5m when time < 400h do game --file lua/helm.lua name=robin -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
 on way repeat 1m when time < 400h do game --file lua/where.lua
-paste out/wren_ice.fkp @0,0 ghosts on platform-1
-paste out/wren_ice.fkp @0,0 ghosts on platform-2
+[ # ice is water and water is fuel: the bow catches ice from now on, once the carbon in it is crushed
+  paste out/wren_drain.fkp @0,0 ghosts on platform-1
+  paste out/wren_drain.fkp @0,0 ghosts on platform-2
+  at +4m
+  paste out/wren_ice.fkp @0,0 ghosts on platform-1
+  paste out/wren_ice.fkp @0,0 ghosts on platform-2
+]
 request @22,45 cargo-landing-pad space-science-pack=4000 steel-plate=200 iron-ore=400 transport-belt=60 low-density-structure=50 rocket-fuel=50 gun-turret=2 fast-inserter=4 space-platform-foundation=200 asteroid-collector=2 long-handed-inserter=2 on nauvis
-on robins repeat 1m when time < 400h do game --file lua/shuttle.lua name=robin a=nauvis b=fulgora full=2500 low=1200 unless=requester-chest
+on robins repeat 1m when done goods do game --file lua/shuttle.lua name=robin a=nauvis b=fulgora full=2500 low=1200 unless=requester-chest
 on wrenb repeat 1m when time < 400h do game --file lua/away.lua name=wren from=vulcanus to=nauvis low=1300
 game --file lua/vground.lua planet=vulcanus x=140 y=20 r=6
 on dropa repeat 1m when time < 400h do game --file spider.lua drop platform=wren x=154 y=55 spiders=1 construction-robot=20 cargo-landing-pad=1 roboport=1 big-electric-pole=1 storage-chest=4 solar-panel=4 medium-electric-pole=4
@@ -21,7 +26,7 @@ on hopr repeat 1m when time < 400h do game --file lua/hop.lua name=robin from=na
   s0: paste out/v0_seed.fkp @0,0 ghosts force on vulcanus
   game --file spider.lua empty x=154 y=55 radius=5
   when built s0
-  request @140,45 cargo-landing-pad big-electric-pole=4 roboport=2 solar-panel=22 medium-electric-pole=24 accumulator=6 pumpjack=1 assembling-machine-2=6 inserter=24 requester-chest=12 passive-provider-chest=9 pipe=25 electric-mining-drill=2 offshore-pump=1 steel-chest=1 lab=5 efficiency-module=24 steel-plate=200 electronic-circuit=150 refined-concrete=80 lubricant-barrel=2 automation-science-pack=300 logistic-science-pack=300 chemical-science-pack=300 space-science-pack=300 carbon=600 logistic-robot=20 firearm-magazine=100 on vulcanus
+  request @140,45 cargo-landing-pad big-electric-pole=4 roboport=2 solar-panel=22 medium-electric-pole=24 accumulator=6 pumpjack=1 assembling-machine-2=6 inserter=24 requester-chest=12 passive-provider-chest=9 pipe=25 electric-mining-drill=2 offshore-pump=1 steel-chest=1 lab=5 efficiency-module=24 steel-plate=200 electronic-circuit=150 refined-concrete=80 lubricant-barrel=2 automation-science-pack=300 logistic-science-pack=300 chemical-science-pack=300 space-science-pack=300 logistic-robot=20 firearm-magazine=100 on vulcanus
   at +2m
   game --file lua/handover.lua surface=vulcanus x=154 y=50 item=logistic-robot count=20
   game --file lua/handover.lua surface=vulcanus x=154 y=50 item=construction-robot count=15
@@ -34,6 +39,24 @@ on hopr repeat 1m when time < 400h do game --file lua/hop.lua name=robin from=na
   vc: paste out/v1c_foundries.fkp @0,0 ghosts force on vulcanus
   vd: paste out/v1d_labs.fkp @0,0 ghosts force on vulcanus
   save p22a
+]
+[ # what Robin did not find on her first visit
+  decon -23,-118,-23,-118
+  decon -23,-113,-23,-113
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_lrobot.fkp @0,0 ghosts
+  paste out/_m_pipe3.fkp @0,0 ghosts
+  paste out/_m_rchest.fkp @0,0 ghosts
+  when have requester-chest >= 8
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_pchest.fkp @0,0 ghosts
+  when have passive-provider-chest >= 9 and have pipe >= 40 and have logistic-robot >= 41
+  game --file lua/ask.lua hub=robin pipe=40:20 logistic-robot=60:20 requester-chest=6:3 passive-provider-chest=8:4 low-density-structure=100:20 rocket-fuel=100:20 processing-unit=100:50 automation-science-pack=400:200 logistic-science-pack=400:200 chemical-science-pack=400:200 medium-electric-pole=30:10 inserter=30:10
+  goods: warn "Robin can fetch"
+  at +60m
+  request @140,45 cargo-landing-pad big-electric-pole=4 roboport=2 solar-panel=22 medium-electric-pole=24 accumulator=6 pumpjack=1 assembling-machine-2=6 inserter=24 requester-chest=12 passive-provider-chest=9 pipe=25 electric-mining-drill=2 offshore-pump=1 steel-chest=1 lab=5 efficiency-module=24 steel-plate=200 electronic-circuit=150 refined-concrete=80 lubricant-barrel=2 automation-science-pack=300 logistic-science-pack=300 chemical-science-pack=300 space-science-pack=300 logistic-robot=20 firearm-magazine=100 carbon=600 on vulcanus
 ]
 on rocks repeat 20m when time < 400h do game --file lua/vrocks.lua surface=vulcanus
 end +2400m

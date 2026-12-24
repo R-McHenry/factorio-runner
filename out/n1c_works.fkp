@@ -73,17 +73,17 @@ e k21 pipe -36,-24
 e k22 pipe -32,-24
 e k23 boiler -38,-24 S
 e k24 inserter -38,-25
-e k25 requester-chest -38,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e k25 requester-chest -38,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
 e k26 steam-engine -38,-20
 e k27 steam-engine -38,-15
 e k28 boiler -34,-24 S
 e k29 inserter -34,-25
-e k30 requester-chest -34,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e k30 requester-chest -34,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
 e k31 steam-engine -34,-20
 e k32 steam-engine -34,-15
 e k33 boiler -30,-24 S
 e k34 inserter -30,-25
-e k35 requester-chest -30,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e k35 requester-chest -30,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
 e k36 steam-engine -30,-20
 e k37 steam-engine -30,-15
 e P_-36_-25 medium-electric-pole -36,-25
