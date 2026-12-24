@@ -11,9 +11,9 @@ for i, p in enumerate(((-52, 62), (-100, 74), (-140, 92))):
 fe = S.mine("fe_wa", "iron-ore", 4, (-155, 75), flip=True, least=12) + ", " + S.mine("fe_wb", "iron-ore", 4, (-147, 76), flip=True, least=12)
 ck = S.mine("co_u", "coal", 1, (44, 56), least=10)
 a = S.stack(12, (-100, 92)); b = S.stack(12, (-72, 92))
-ec = ams("ec11_", "electronic-circuit", 2, (30, -72)); cb = ams("cab11_", "copper-cable", 3, (24, -74))
 for i in (3, 4):
-    x, y = S.am((16 + 4 * i, -66), 2); print(f"pu{i} = FluidMaker<recipe=processing-unit, entity=assembling-machine-2> @({x}, {y})")
+    x, y = S.am(((0, 0), (0, 0), (0, 0), (15, -72), (10, -66))[i], 1); print(f"pu{i} = FluidMaker<recipe=processing-unit, entity=assembling-machine-2> @({x}, {y})")
+ec = ams("ec11_", "electronic-circuit", 2, (24, -74)); cb = ams("cab11_", "copper-cable", 3, (30, -72))
 g = [S.fit((-1, -1, 0, 0), q, 1) for q in ((-162, 70), (-162, 88), (-140, 66), (-138, 100))]
 print("\n".join(f"gun8{i} = GunTurret @({x}, {y})" for i, (x, y) in enumerate(g))); open("guns2.txt", "w").write("\n".join(f"{x},{y}" for x, y in g))
 print(f"""
@@ -25,7 +25,7 @@ more feplate4: fs7[-1].p_out ->
 more feplate11: fs8[-1].p_out -> {f(ec)}
 more cuplate9: -> {f(cb)}
 more cable11: {f(cb, "take")} -> {f(ec)}
-more circuit11: {f(ec, "take")} -> pu3.feed, pu4.feed
+more circuit11: {f(ec, "take")} -> pu3.feed rate=1.1/s, pu4.feed rate=1.1/s
 more rcirc: -> pu3.feed, pu4.feed
 more acid: -> pu3.fin, pu4.fin
 more pu: pu3.take, pu4.take ->

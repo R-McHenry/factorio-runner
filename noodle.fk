@@ -335,13 +335,13 @@ fe_wb6 = Drill<item=iron-ore> @(-149, 85, rot 1)
 fe_wb7 = Drill<item=iron-ore> @(-145, 85, rot 3)
 co_u0 = Drill<item=coal> @(53, 59, rot 2)
 co_u1 = Drill<item=coal> @(53, 63)
-ec11_1 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(37, -70)
-ec11_2 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(30, -81)
-cab11_1 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(23, -70)
-cab11_2 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(24, -81)
-cab11_3 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(24, -86)
-pu3 = FluidMaker<recipe=processing-unit, entity=assembling-machine-2> @(39, -65)
-pu4 = FluidMaker<recipe=processing-unit, entity=assembling-machine-2> @(48, -66)
+pu3 = FluidMaker<recipe=processing-unit, entity=assembling-machine-2> @(15, -78)
+pu4 = FluidMaker<recipe=processing-unit, entity=assembling-machine-2> @(0, -68)
+ec11_1 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(23, -70)
+ec11_2 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(24, -81)
+cab11_1 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(37, -70)
+cab11_2 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(30, -81)
+cab11_3 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(30, -86)
 gun80 = GunTurret @(-162, 70)
 gun81 = GunTurret @(-162, 88)
 gun82 = GunTurret @(-140, 66)
@@ -442,4 +442,4 @@ net feore11: fe_wa0.out, fe_wa1.out, fe_wa2.out, fe_wa3.out, fe_wa4.out, fe_wa5.
 net coal11: co_u0.out, co_u1.out -> fs7[0].fuel_in, fs8[0].fuel_in
 net feplate11: fs8[-1].p_out -> ec11_1.feed, ec11_2.feed
 net cable11: cab11_1.take, cab11_2.take, cab11_3.take -> ec11_1.feed, ec11_2.feed
-net circuit11: ec11_1.take, ec11_2.take -> pu3.feed, pu4.feed
+net circuit11: ec11_1.take, ec11_2.take -> pu3.feed rate=1.1/s, pu4.feed rate=1.1/s

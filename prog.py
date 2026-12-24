@@ -1,0 +1,36 @@
+"""The five benches' programme for the station: what each makes, one thing after another. `made` counts from the kit on, so a new plan
+runs through what is already done and stops at what is not."""
+from hop import hop
+from common import limits, LIM
+OUT = {"b1": (29, 3), "b2": (26, 13), "b3": (26, 20), "b4": (29, 26), "b5": (25, 31)}
+B = lambda b, item, n: limits(x=(*OUT[b], item, n)).strip()
+SHELF = limits(a=(17,-69,'processing-unit',900), c=(-48,-12,'electric-engine-unit',400), d=(29,-58,'rocket-fuel',200), e=(31,-58,'low-density-structure',400), f=(0,-61,'concrete',1500), g=(33,-51,'advanced-circuit',300))
+AFTER = {"rocket-silo": "  paste out/s10silo.fkp @0,0 ghosts\n  save silo", "cargo-landing-pad": "  paste out/s10pad.fkp @0,0 ghosts"}
+def track(b, steps, skip=()):
+    out = []
+    for item, n, asks in steps:
+        if item in skip: continue
+        out.append(hop(b, item, **asks).rstrip() + f"\n  {B(b, item, n)}\n  when made {item} >= {n}\n  warn \"{b}: {n} {item}\"" + ("\n" + AFTER[item] if item in AFTER else ""))
+    return "[" + "\n".join(out)[1:] + "\n]\n"
+S = dict
+PROG = {
+    "b1": [("rocket-silo", 1, S(steel_plate=1000, concrete=1000, pipe=100, processing_unit=200, electric_engine_unit=200)), ("solar-panel", 14, S(copper_plate=50, steel_plate=50, electronic_circuit=150)),
+           ("electric-furnace", 2, S(steel_plate=20, advanced_circuit=10, stone_brick=20)), ("crusher", 4, S(steel_plate=30, electric_engine_unit=30, low_density_structure=60))],
+    "b2": [("space-platform-foundation", 400, S(steel_plate=200, copper_cable=200))],
+    "b3": [("cargo-landing-pad", 1, S(steel_plate=25, concrete=200, processing_unit=10)), ("space-platform-starter-pack", 1, S(space_platform_foundation=60, steel_plate=20, processing_unit=20)),
+           ("asteroid-collector", 5, S(processing_unit=10, electric_engine_unit=16, low_density_structure=40))],
+    "b4": [("space-platform-foundation", 400, S(steel_plate=200, copper_cable=200))],
+    "b5": [("copper-cable", 9999999, S(copper_plate=200))],
+}
+def programme(only=None, skip=()): return "".join(track(b, s, skip) for b, s in PROG.items() if not only or b in only)
+GUNS = [l for l in open("s08.plan").read().split("\n") if l.startswith("on g")]
+def standing():
+    """the rules every play carries: coal for the burner drills, the study list, rounds for the guns, spent cells, concrete's goods"""
+    from common import ONS, KEEP
+    import os
+    g2 = [f"on gw{i} repeat 40m when time >= 10h do carry firearm-magazine 10 in @{l.strip()} --name gun-turret" for i, l in enumerate(open("guns2.txt"))] if os.path.exists("guns2.txt") else []
+    return ONS + KEEP + "\n".join(GUNS + g2) + """
+on spent repeat 60m when time >= 5h do carry depleted-uranium-fuel-cell 40 out @-12,-14 --name nuclear-reactor
+on conc1 repeat 6m when time >= 7h55m do carry iron-ore 20 in @-4,-68 --name assembling-machine-2
+on conc2 repeat 6m when time >= 7h55m do carry stone-brick 100 in @-4,-68 --name assembling-machine-2
+"""
