@@ -5,7 +5,7 @@ local KIT={
  -- stone budget: 2,700 stone + 3,550 bricks (2 stone each) + 10 furnaces (10 bricks each) = 2700+7100+200 = 10,000
  {"stone",2700},{"stone-brick",3550},{"electric-furnace",10},
  -- what the first ship is built of
- {"space-platform-foundation",1600},{"transport-belt",420},{"underground-belt",4},{"inserter",60},{"long-handed-inserter",35},{"fast-inserter",20},{"bulk-inserter",2},
+ {"space-platform-foundation",2000},{"transport-belt",420},{"underground-belt",4},{"inserter",60},{"long-handed-inserter",35},{"fast-inserter",20},{"bulk-inserter",2},
  {"medium-electric-pole",80},{"solar-panel",48},{"assembling-machine-1",10},{"crusher",7},{"asteroid-collector",6},{"lab",5},
  {"decider-combinator",7},{"arithmetic-combinator",2},{"constant-combinator",5},{"pipe",50},{"pipe-to-ground",24},
  -- a little to begin with, and the red circuits for the blue packs that cracking costs (no gas can be made before it)

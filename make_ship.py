@@ -196,8 +196,8 @@ MORE = {"assembling-machine-1": 1, "electric-furnace": 1, "productivity-module":
 SBILL = {"iron-ore": 90, "copper-ore": 45, "iron-plate": 60}
 CHUNK = {"metallic-asteroid-chunk": 10, "carbonic-asteroid-chunk": 8, "oxide-asteroid-chunk": 8}
 # what the free builder keeps in the hub, by stage; it makes the first of these (in the game's order) that is short
-BUILD1 = {"lab": 1}
-BUILD2 = {"inserter": 20, "transport-belt": 40}
+BUILD1 = {"oil-refinery": 1, "chemical-plant": 10, "lab": 4, "long-handed-inserter": 20}
+BUILD2 = {"inserter": 30, "transport-belt": 40, "assembling-machine-1": 4, "pipe": 60}
 FY = -38
 
 
@@ -208,7 +208,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
     B = Spine(s, "S", -41, SBILL, rhand="bulk-inserter", south=True)
     def furnace(key, side, c, recipe):
         src = {"iron-plate": "iron-ore", "copper-plate": "copper-ore", "steel-plate": "iron-plate"}[recipe]
-        B.cell(side, c, key, "electric-furnace", (recipe, {"iron-plate": 1200, "copper-plate": 800, "steel-plate": 400}[recipe]), infilter=[src])
+        B.cell(side, c, key, "electric-furnace", (recipe, {"iron-plate": 800, "copper-plate": 600, "steel-plate": 400}[recipe]), infilter=[src])
     def crusher(key, side, c, recipe, lim, outs):
         chunk = recipe.replace("advanced-", "").replace("-crushing", "-chunk")
         k = B.cell(side, c, key, "crusher", lim, mx=-3 if side == W else 4, pole=False, infilter=[chunk], outfilter=outs, recipe=recipe)
@@ -220,13 +220,13 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
             furnace(f"fw{i}", W, c, ["iron-plate", None, "iron-plate", None, "copper-plate", None, "iron-plate", None, "steel-plate"][i])
             furnace(f"fe{i}", E, c, ["iron-plate", None, "copper-plate", None, "steel-plate", None, "iron-plate", None, "steel-plate"][i])
     M, C, O = ["iron-ore", "copper-ore"], ["carbon", "sulfur"], ["ice", "calcite"]
-    crusher("cm1", W, Y[1], "advanced-metallic-asteroid-crushing", ("copper-ore", 600), M)
-    crusher("cm2", E, Y[1], "advanced-metallic-asteroid-crushing", ("copper-ore", 600), M)
-    crusher("cc1", W, Y[3], "carbonic-asteroid-crushing", ("carbon", 600), C)
-    crusher("cc2", E, Y[3], "advanced-carbonic-asteroid-crushing", ("sulfur", 300), C)
-    crusher("co1", W, Y[5], "oxide-asteroid-crushing", ("ice", 600), O)
-    crusher("co2", E, Y[5], "advanced-oxide-asteroid-crushing", ("calcite", 200), O)
-    crusher("cm3", W, Y[7], "metallic-asteroid-crushing", ("iron-ore", 600), M)
+    crusher("cm1", W, Y[1], "advanced-metallic-asteroid-crushing", ("copper-ore", 300), M)
+    crusher("cm2", E, Y[1], "advanced-metallic-asteroid-crushing", ("copper-ore", 300), M)
+    crusher("cc1", W, Y[3], "carbonic-asteroid-crushing", ("carbon", 400), C)
+    crusher("cc2", E, Y[3], "advanced-carbonic-asteroid-crushing", ("sulfur", 200), C)
+    crusher("co1", W, Y[5], "oxide-asteroid-crushing", ("ice", 400), O)
+    crusher("co2", E, Y[5], "advanced-oxide-asteroid-crushing", ("calcite", 100), O)
+    crusher("cm3", W, Y[7], "metallic-asteroid-crushing", ("iron-ore", 300), M)
     # chunk feeders along both edges, joining the ring by its far end
     rows = [-14, -24, -34][:collectors // 2]
     for side, x0 in ((W, -1), (E, 1)):
@@ -284,8 +284,8 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
             A.pole(6, c + 1)
             if not early: A.pole(10, c + 1)
     # fluids: the pipes as routed, the machines gated
-    chem = {"w1": (-11, None, False), "w2": (-20, None, False), "c1": (-14, ("coal", 500), True), "c2": (-17, ("coal", 500), True), "s1": (-24, None, False), "r1": (-31, None, False), "pu": (-37, ("processing-unit", 100), True),
-            "b1": (-40, ("battery", 100), True), "p1": (-43, ("plastic-bar", 500), True), "ee": (-46, ("electric-engine-unit", 50), True)}
+    chem = {"w1": (-11, None, False), "w2": (-20, None, False), "c1": (-14, ("coal", 300), True), "c2": (-17, ("coal", 300), True), "s1": (-24, None, False), "r1": (-31, None, False), "pu": (-37, ("processing-unit", 100), True),
+            "b1": (-40, ("battery", 100), True), "p1": (-43, ("plastic-bar", 300), True), "ee": (-46, ("electric-engine-unit", 50), True)}
     if not early:
         for l in open(H + "/out/fluids.fkp"):
             p = l.split()

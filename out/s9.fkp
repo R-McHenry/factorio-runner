@@ -691,8 +691,8 @@ e ship/Ssrc3 fast-inserter 2,4 circuit_set_filters=true use_filters=true
 e ship/Ssrc4 fast-inserter 3,4 circuit_set_filters=true use_filters=true
 e ship/UD0 decider-combinator 13,-7 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","second_signal":{"type":"virtual","name":"signal-each"},"first_signal_networks":{"red":true,"green":false},"second_signal_networks":{"red":false,"green":true}}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":false}]}'
 e ship/UD1 decider-combinator -9,-7 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","second_signal":{"type":"virtual","name":"signal-each"},"first_signal_networks":{"red":true,"green":false},"second_signal_networks":{"red":false,"green":true}}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":false}]}'
-e ship/UK0 constant-combinator 12,-7 sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"lab","quality":"normal","comparator":"=","count":1}]}]}'
-e ship/UK1 constant-combinator -8,-7 sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"inserter","quality":"normal","comparator":"=","count":20},{"index":2,"type":"item","name":"transport-belt","quality":"normal","comparator":"=","count":40}]}]}'
+e ship/UK0 constant-combinator 12,-7 sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"oil-refinery","quality":"normal","comparator":"=","count":1},{"index":2,"type":"item","name":"chemical-plant","quality":"normal","comparator":"=","count":10},{"index":3,"type":"item","name":"lab","quality":"normal","comparator":"=","count":4},{"index":4,"type":"item","name":"long-handed-inserter","quality":"normal","comparator":"=","count":20}]}]}'
+e ship/UK1 constant-combinator -8,-7 sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"inserter","quality":"normal","comparator":"=","count":30},{"index":2,"type":"item","name":"transport-belt","quality":"normal","comparator":"=","count":40},{"index":3,"type":"item","name":"assembling-machine-1","quality":"normal","comparator":"=","count":4},{"index":4,"type":"item","name":"pipe","quality":"normal","comparator":"=","count":60}]}]}'
 e ship/adv assembling-machine-2 4,-33 recipe=advanced-circuit circuit_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":200}' circuit_enabled=true
 e ship/adv2 assembling-machine-2 4,-39 recipe=advanced-circuit circuit_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":200}' circuit_enabled=true
 e ship/adv2_in inserter 2,-40 W
@@ -711,10 +711,10 @@ e ship/bay5 cargo-bay -10,2
 e ship/blue assembling-machine-2 4,-27 recipe=chemical-science-pack circuit_condition='{"first_signal":{"type":"item","name":"chemical-science-pack"},"comparator":"<","constant":200}' circuit_enabled=true
 e ship/blue_in inserter 2,-28 W
 e ship/blue_out long-handed-inserter 2,-27 E
-e ship/c1 chemical-plant -4,-14 W recipe=coal-synthesis circuit_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":500}' circuit_enabled=true
+e ship/c1 chemical-plant -4,-14 W recipe=coal-synthesis circuit_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":300}' circuit_enabled=true
 e ship/c1_in inserter -2,-15 E
 e ship/c1_out long-handed-inserter -2,-14 W
-e ship/c2 chemical-plant -4,-17 W recipe=coal-synthesis circuit_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":500}' circuit_enabled=true
+e ship/c2 chemical-plant -4,-17 W recipe=coal-synthesis circuit_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":300}' circuit_enabled=true
 e ship/c2_in inserter -2,-18 E
 e ship/c2_out long-handed-inserter -2,-17 W
 e ship/cable assembling-machine-2 4,-14 recipe=copper-cable circuit_condition='{"first_signal":{"type":"item","name":"copper-cable"},"comparator":"<","constant":200}' circuit_enabled=true
@@ -722,33 +722,33 @@ e ship/cable_ec1 inserter 3,-16 S
 e ship/cable_ec2 inserter 4,-16 S
 e ship/cable_in inserter 2,-15 W
 e ship/cable_out long-handed-inserter 2,-14 E
-e ship/cc1 crusher -3,19 recipe=carbonic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":600}' circuit_enabled=true
+e ship/cc1 crusher -3,19 recipe=carbonic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":400}' circuit_enabled=true
 e ship/cc1_back inserter -2,18 W filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/cc1_in inserter -2,20 E filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/cc1_out long-handed-inserter -2,19 W filters='[{"index":1,"name":"carbon","quality":"normal","comparator":"="},{"index":2,"name":"sulfur","quality":"normal","comparator":"="}]' use_filters=true
-e ship/cc2 crusher 4,19 recipe=advanced-carbonic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"sulfur"},"comparator":"<","constant":300}' circuit_enabled=true
+e ship/cc2 crusher 4,19 recipe=advanced-carbonic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"sulfur"},"comparator":"<","constant":200}' circuit_enabled=true
 e ship/cc2_back inserter 2,18 E filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/cc2_in inserter 2,20 W filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/cc2_out long-handed-inserter 2,19 E filters='[{"index":1,"name":"carbon","quality":"normal","comparator":"="},{"index":2,"name":"sulfur","quality":"normal","comparator":"="}]' use_filters=true
 e ship/chunkD decider-combinator -4,40 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","second_signal":{"type":"virtual","name":"signal-each"},"first_signal_networks":{"red":true,"green":false},"second_signal_networks":{"red":false,"green":true}}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":false}]}'
 e ship/chunkK constant-combinator -5,39 S sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"metallic-asteroid-chunk","quality":"normal","comparator":"=","count":10},{"index":2,"type":"item","name":"carbonic-asteroid-chunk","quality":"normal","comparator":"=","count":8},{"index":3,"type":"item","name":"oxide-asteroid-chunk","quality":"normal","comparator":"=","count":8}]}]}'
-e ship/cm1 crusher -3,13 recipe=advanced-metallic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":600}' circuit_enabled=true
+e ship/cm1 crusher -3,13 recipe=advanced-metallic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":300}' circuit_enabled=true
 e ship/cm1_back inserter -2,12 W filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/cm1_in inserter -2,14 E filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/cm1_out long-handed-inserter -2,13 W filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"copper-ore","quality":"normal","comparator":"="}]' use_filters=true
-e ship/cm2 crusher 4,13 recipe=advanced-metallic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":600}' circuit_enabled=true
+e ship/cm2 crusher 4,13 recipe=advanced-metallic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":300}' circuit_enabled=true
 e ship/cm2_back inserter 2,12 E filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/cm2_in inserter 2,14 W filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/cm2_out long-handed-inserter 2,13 E filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"copper-ore","quality":"normal","comparator":"="}]' use_filters=true
-e ship/cm3 crusher -3,31 recipe=metallic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":600}' circuit_enabled=true
+e ship/cm3 crusher -3,31 recipe=metallic-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":300}' circuit_enabled=true
 e ship/cm3_back inserter -2,30 W filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/cm3_in inserter -2,32 E filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/cm3_out long-handed-inserter -2,31 W filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"copper-ore","quality":"normal","comparator":"="}]' use_filters=true
-e ship/co1 crusher -3,25 recipe=oxide-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":600}' circuit_enabled=true
+e ship/co1 crusher -3,25 recipe=oxide-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":400}' circuit_enabled=true
 e ship/co1_back inserter -2,24 W filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/co1_in inserter -2,26 E filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/co1_out long-handed-inserter -2,25 W filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="},{"index":2,"name":"calcite","quality":"normal","comparator":"="}]' use_filters=true
-e ship/co2 crusher 4,25 recipe=advanced-oxide-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"calcite"},"comparator":"<","constant":200}' circuit_enabled=true
+e ship/co2 crusher 4,25 recipe=advanced-oxide-asteroid-crushing circuit_condition='{"first_signal":{"type":"item","name":"calcite"},"comparator":"<","constant":100}' circuit_enabled=true
 e ship/co2_back inserter 2,24 E filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/co2_in inserter 2,26 W filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e ship/co2_out long-handed-inserter 2,25 E filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="},{"index":2,"name":"calcite","quality":"normal","comparator":"="}]' use_filters=true
@@ -865,16 +865,16 @@ e ship/f_water_p20 pipe -15,-36 E
 e ship/f_water_p21 pipe -19,-36 E
 e ship/f_water_p22 pipe -19,-29 E
 e ship/f_water_p23 pipe -18,-29 E
-e ship/fe0 electric-furnace 4,10 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":1200}' circuit_enabled=true
+e ship/fe0 electric-furnace 4,10 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":800}' circuit_enabled=true
 e ship/fe0_in inserter 2,11 W filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
 e ship/fe0_out long-handed-inserter 2,10 E
-e ship/fe2 electric-furnace 4,16 S circuit_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":800}' circuit_enabled=true
+e ship/fe2 electric-furnace 4,16 S circuit_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":600}' circuit_enabled=true
 e ship/fe2_in inserter 2,17 W filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="}]' use_filters=true
 e ship/fe2_out long-handed-inserter 2,16 E
 e ship/fe4 electric-furnace 4,22 S circuit_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":400}' circuit_enabled=true
 e ship/fe4_in inserter 2,23 W filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
 e ship/fe4_out long-handed-inserter 2,22 E
-e ship/fe6 electric-furnace 4,28 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":1200}' circuit_enabled=true
+e ship/fe6 electric-furnace 4,28 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":800}' circuit_enabled=true
 e ship/fe6_in inserter 2,29 W filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
 e ship/fe6_out long-handed-inserter 2,28 E
 e ship/fe8 electric-furnace 4,34 S circuit_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":400}' circuit_enabled=true
@@ -959,16 +959,16 @@ e ship/feedW37 transport-belt -2,37 E
 e ship/frame assembling-machine-2 4,-57 recipe=flying-robot-frame circuit_condition='{"first_signal":{"type":"item","name":"flying-robot-frame"},"comparator":"<","constant":20}' circuit_enabled=true
 e ship/frame_in inserter 2,-58 W
 e ship/frame_out long-handed-inserter 2,-57 E
-e ship/fw0 electric-furnace -4,10 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":1200}' circuit_enabled=true
+e ship/fw0 electric-furnace -4,10 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":800}' circuit_enabled=true
 e ship/fw0_in inserter -2,11 E filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
 e ship/fw0_out long-handed-inserter -2,10 W
-e ship/fw2 electric-furnace -4,16 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":1200}' circuit_enabled=true
+e ship/fw2 electric-furnace -4,16 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":800}' circuit_enabled=true
 e ship/fw2_in inserter -2,17 E filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
 e ship/fw2_out long-handed-inserter -2,16 W
-e ship/fw4 electric-furnace -4,22 S circuit_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":800}' circuit_enabled=true
+e ship/fw4 electric-furnace -4,22 S circuit_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":600}' circuit_enabled=true
 e ship/fw4_in inserter -2,23 E filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="}]' use_filters=true
 e ship/fw4_out long-handed-inserter -2,22 W
-e ship/fw6 electric-furnace -4,28 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":1200}' circuit_enabled=true
+e ship/fw6 electric-furnace -4,28 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":800}' circuit_enabled=true
 e ship/fw6_in inserter -2,29 E filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
 e ship/fw6_out long-handed-inserter -2,28 W
 e ship/fw8 electric-furnace -4,34 S circuit_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":400}' circuit_enabled=true
@@ -1014,7 +1014,7 @@ e ship/mid medium-electric-pole 8,0
 e ship/mil assembling-machine-2 -4,-58 recipe=military-science-pack circuit_condition='{"first_signal":{"type":"item","name":"military-science-pack"},"comparator":"<","constant":200}' circuit_enabled=true
 e ship/mil_in inserter -2,-59 E
 e ship/mil_out long-handed-inserter -2,-58 W
-e ship/p1 chemical-plant -4,-43 W recipe=plastic-bar circuit_condition='{"first_signal":{"type":"item","name":"plastic-bar"},"comparator":"<","constant":500}' circuit_enabled=true
+e ship/p1 chemical-plant -4,-43 W recipe=plastic-bar circuit_condition='{"first_signal":{"type":"item","name":"plastic-bar"},"comparator":"<","constant":300}' circuit_enabled=true
 e ship/p1_in inserter -2,-44 E
 e ship/p1_out long-handed-inserter -2,-43 W
 e ship/pu assembling-machine-2 -4,-37 W recipe=processing-unit circuit_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":100}' circuit_enabled=true
