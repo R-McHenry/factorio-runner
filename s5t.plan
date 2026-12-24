@@ -4,10 +4,17 @@ on seedi repeat 5m when have jellynut >= 40 do carry jellynut 15 in @20,94
 on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
 [ # the jellynut farm: panels off the base (the reactor carries it), tower, seeds, four guns; the spider waits for the first crop
   game --file lua/pick_base.lua solar-panel 69,105,80,113
-  when have solar-panel >= 6 and have inserter >= 2
+  decon 17,73,17,73
+  decon 17,77,17,77
+  decon 19,75,19,75
+  decon 18,77,18,77
+  decon 24,76,24,76
+  decon 28,75,28,75
+  decon 26,73,26,73
+  when have solar-panel >= 6 and have inserter >= 2 and have fast-inserter >= 2
   when robots construction idle >= 15
   game --file lua/load.lua solar-panel=6 agricultural-tower=1 inserter=2 fast-inserter=1 iron-chest=3 medium-electric-pole=5 jellynut-seed=20 gun-turret=4 firearm-magazine=40
-  at +2m
+  at +4m
   game --file lua/spi.lua
   game --file lua/spider.lua go 268,-108
   at +25s
@@ -34,8 +41,8 @@ on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
   game --file lua/spi.lua
 ]
 [ # the yumako farm, in robots' reach
-  when have inserter >= 3
-  decon 64,100,64,100
+  at +2m
+  decon 29,75,29,75
   at +30s
   fy: paste out/farmy.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
