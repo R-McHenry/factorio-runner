@@ -127,7 +127,7 @@ def steps():
         ("port east", all_of(P["east"]), {}),
         ("port west, pipes", all_of(P["westport"], P["pipes"]), {}),
         ("coal B", all_of(P["bcoal"]), {}, (-20, 58, 5, 5)),      # the old western port goes
-        ("iron B", all_of(P["biron"]), {5: T[9]})   # by now the packs organ feeds the labs,
+        ("iron B", all_of(P["biron"]), {5: T[9]}),   # by now the packs organ feeds the labs
         ("steel", all_of(P["bsteel"]), {}, (59, -10, 3, 7)),       # the furnace works go, bricks come there
         ("bench 2: jacks", Cell(), {2: ("pumpjack", HEAVY, 3)}, (15, 45, 1, 1)),   # the first steel chest goes to the plastic
         ("wells, bricks", all_of(P["wells"], P["bricks"]), {2: ("chemical-plant", HEAVY, 2)}, (9, 43, 1, 3)),   # the red packs' requester goes to the oil
