@@ -1,0 +1,6 @@
+local S=game.surfaces.nauvis local o={}
+for _,p in pairs(S.find_entities_filtered{type='roboport',force='player'}) do o[#o+1]='port '..p.position.x..','..p.position.y end
+for _,p in pairs(S.find_entities_filtered{name={'requester-chest','buffer-chest'},force='player'}) do o[#o+1]=p.name..' '..p.position.x..','..p.position.y..' '..serpent.line(p.get_requester_point().filters and p.get_requester_point().filters[1] and p.get_requester_point().filters[1].name) end
+for _,p in pairs(S.find_entities_filtered{type={'oil-refinery','chemical-plant','assembling-machine'},force='player'}) do if p.name~='assembling-machine-1' and p.name~='assembling-machine-2' then o[#o+1]=p.name..' '..p.position.x..','..p.position.y..' '..((p.get_recipe() or {}).name or '-') end end
+local T=game.forces.player.technologies for _,n in pairs{'logistic-system','laser-turret','laser','electric-energy-distribution-2','rocket-silo','utility-science-pack','production-science-pack','stone-wall','gate','flamethrower','construction-robotics'} do local t=T[n] if t then local c='' for _,i in pairs(t.research_unit_ingredients) do c=c..i.name..' ' end o[#o+1]=n..' '..tostring(t.researched)..' x'..t.research_unit_count..' '..c end end
+rcon.print(table.concat(o,'\n'))
