@@ -1,0 +1,26 @@
+# the rocket silo: 1000 steel, 1000 concrete, 200 electric engines and processing units off the ring; its ground; the first rocket's parts
+from p10
+[
+  paste out/s12b_eeu.fkp @0,0 ghosts         # more engines
+  decon -41,-100,-39,-97                     # the lab slot
+  decon -31,-115,-31,-115                    # the reactor's request chest goes to the silo; its cells lie in a chest of their own
+  at +30s
+  paste out/s12b_eeu.fkp @0,0 ghosts
+  at +30s
+  carry uranium-fuel-cell 50 in @-31,-115 --name passive-provider-chest
+  when research rocket-silo
+  paste out/_slot_silo.fkp @0,0 ghosts
+  when made rocket-silo >= 1
+  save p11a
+  decon -66,-121,-58,-116
+  decon -67,-114,-58,-111
+  at +1m
+  decon -63,-115,-63,-115
+  decon -39,-102,-39,-101                    # the slot's request chest feeds the silo
+  at +1m
+  paste out/s11b_silo.fkp @0,0 ghosts
+  when made rocket-part >= 50
+  save p11
+]
+on keep repeat 1m when alert no-research do research advanced-material-processing low-density-structure processing-unit rocket-fuel advanced-material-processing-2 rocket-silo
+end +500m

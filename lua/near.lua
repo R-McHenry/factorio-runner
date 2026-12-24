@@ -1,0 +1,2 @@
+local w=ARGS.words local a={{tonumber(w[1]),tonumber(w[2])},{tonumber(w[3])+1,tonumber(w[4])+1}}
+for _,e in pairs(game.surfaces[ARGS.kv.on or 'fulgora'].find_entities_filtered{area=a}) do if e.type~='resource' then rcon.print((e.name=='entity-ghost' and 'GHOST '..e.ghost_name or e.name)..' '..e.position.x..','..e.position.y..' '..tostring(e.unit_number and e.type~='entity-ghost' and e.status)) end end

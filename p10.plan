@@ -1,17 +1,26 @@
-# chests of our own; the oil block
+# chests of our own; chemical plants; the reactor burns by its heat; the oil block; stock off the ring
 from p09
 [
   paste out/_slot_steel.fkp @0,0 ghosts
+  wire @-27,-115 nuclear-reactor @-30,-115 inserter red     # a paste lays no red wire: without it the reactor burns a cell every 200 s
   decon -51,-101,-51,-101
   at +10s
   paste out/_slot_chests.fkp @0,0 ghosts
+  paste out/s12_limits.fkp @0,0 ghosts
   decon -72,-95,-71,-95                      # the loot is used: its request chest, and the pipe slot's
   decon -35,-102,-35,-101
-  when have passive-provider-chest >= 5
+  when have passive-provider-chest >= 26
+  paste out/s11a_stock.fkp @0,0 ghosts
+  decon -57,-102,-55,-101
+  at +1m
+  paste out/_slot_chem56.fkp @0,0 ghosts
+  when made chemical-plant >= 5
+  decon -55,-102,-55,-101
+  decon -51,-102,-51,-101
+  at +1m
   paste out/s9_oil.fkp @0,0 ghosts
-  research concrete advanced-material-processing low-density-structure processing-unit rocket-fuel advanced-material-processing-2 rocket-silo
   when made electric-engine-unit >= 5
   save p10
 ]
 on keep repeat 1m when alert no-research do research logistic-robotics flammables concrete advanced-material-processing low-density-structure processing-unit rocket-fuel advanced-material-processing-2 rocket-silo
-end +90m
+end +120m
