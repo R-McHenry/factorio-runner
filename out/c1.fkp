@@ -1,0 +1,24 @@
+fkp 3 c1
+e c11 roboport -12,62
+e c12 medium-electric-pole -9,23
+e c13 medium-electric-pole -9,32
+e c14 medium-electric-pole -9,41
+e c15 medium-electric-pole -9,50
+e c16 medium-electric-pole -9,59
+e c17 medium-electric-pole -16,64
+e c18 medium-electric-pole -24,62
+e c19 storage-chest -27,62 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e c110 electric-mining-drill -27,60 S
+e c111 electric-mining-drill -27,64
+e qa1 medium-electric-pole -9,14
+e labs25 medium-electric-pole -16,18
+e qd16 medium-electric-pole -4,16
+w 0 copper c18 c17
+w 0 copper c12 labs25
+w 0 copper c12 qd16
+w 0 copper c17 c16
+w 0 copper c12 qa1
+w 0 copper c13 c12
+w 0 copper c14 c13
+w 0 copper c15 c14
+w 0 copper c16 c15

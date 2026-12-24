@@ -9,26 +9,45 @@ from start
   a2: paste out/qa.fkp @0,0 ghosts
   when built a2
   when made stone-furnace >= 12
+  decon -12,9,-12,9
   recipe @-12,11 assembling-machine-1 electronic-circuit
+  at +8s
+  h1: paste out/hand.fkp @0,0 ghosts
   when made electronic-circuit >= 21
+  decon -12,9,-12,9
   recipe @-12,11 assembling-machine-1 lab
+  at +8s
+  h2: paste out/hand.fkp @0,0 ghosts
   when made lab >= 2
   l: paste out/labs.fkp @0,0 ghosts
+  decon -12,9,-12,9
   recipe @-12,11 assembling-machine-1 automation-science-pack
+  at +8s
+  h3: paste out/hand.fkp @0,0 ghosts
   when made automation-science-pack >= 10
-  research automation logistic-science-pack electric-mining-drill steel-processing logistics
+  research automation electric-mining-drill logistic-science-pack steel-processing logistics
+  decon -12,9,-12,9
   recipe @-12,11 assembling-machine-1 electronic-circuit
+  at +8s
+  h4: paste out/hand.fkp @0,0 ghosts
   when research automation
   when made electronic-circuit >= 60
   w: paste out/s1w.fkp @0,0 ghosts
   b: paste out/qb.fkp @0,0 ghosts
+  decon -12,9,-12,9
   recipe @-12,11 assembling-machine-1 assembling-machine-1
+  at +8s
+  h5: paste out/hand.fkp @0,0 ghosts
   when made assembling-machine-1 >= 4
+  decon -12,9,-12,9
   recipe @-12,11 assembling-machine-1 electronic-circuit
-  r: paste out/qred.fkp @0,0 ghosts
-  f: paste out/fq3.fkp @0,0 ghosts
+  at +8s
+  h6: paste out/hand.fkp @0,0 ghosts
   when built b
-  when built r
+  r: paste out/qred.fkp @0,0 ghosts
+  c: paste out/c1.fkp @0,0 ghosts
+  when built c
+  f: paste out/fq3.fkp @0,0 ghosts
   save p1
 ] )
 end +60m

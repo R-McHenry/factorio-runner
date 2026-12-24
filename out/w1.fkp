@@ -1,0 +1,13 @@
+fkp 3 w1
+e w11 roboport -62,-24
+e w12 medium-electric-pole -33,-8
+e w13 medium-electric-pole -41,-12
+e w14 medium-electric-pole -49,-16
+e w15 medium-electric-pole -57,-20
+e w16 medium-electric-pole -62,-21
+e fq117 medium-electric-pole -25,-5
+w 0 copper w16 w15
+w 0 copper w12 fq117
+w 0 copper w13 w12
+w 0 copper w14 w13
+w 0 copper w15 w14

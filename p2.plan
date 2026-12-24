@@ -1,0 +1,46 @@
+# the rocks age, second half: ports hop from field to field while the labs work up to the pumpjack
+from p1
+(
+[ w1: paste out/w1.fkp @0,0 ghosts
+  when built w1 or time >= 60m
+  w2: paste out/w2a.fkp @0,0 ghosts
+  when built w2 or time >= 60m
+  y1: game --file lua/rocks.lua -167 -79 -64 31
+  at +90s
+  when robots construction idle >= 30 or time >= 70m
+  decon -114,-26,-111,-23
+  w4: paste out/w2c.fkp @0,0 ghosts
+  when built w4 or time >= 80m
+  y3: game --file lua/rocks.lua -167 -29 -57 81
+  at +90s
+  when robots construction idle >= 30 or time >= 90m
+  decon -120,-76,-58,40
+  at +60s
+  decon -60,-22,-40,-10
+  decon -34,-9,-32,-7
+  p3: paste out/p3.fkp @0,0 ghosts
+  when built p3 or time >= 95m
+  y4: game --file lua/rocks.lua -17 -83 93 27
+  e1: paste out/e1.fkp @0,0 ghosts
+  when built e1 or time >= 100m
+  y5: game --file lua/rocks.lua 33 -83 143 27
+  at +90s
+  when robots construction idle >= 30 or time >= 110m
+  decon 86,-30,89,-27
+  e2: paste out/e2.fkp @0,0 ghosts
+  when built e2 or time >= 115m
+  y6: game --file lua/rocks.lua 33 -133 143 -23
+  at +90s
+  when robots construction idle >= 30 or time >= 125m
+  save p2
+]
+[ on keep repeat 1m when alert no-research do research automation electric-mining-drill logistic-science-pack steel-processing logistics automation-2 engine
+  on kee2 repeat 1m when alert no-research do research fluid-handling oil-gathering
+  when research logistic-science-pack
+  g: paste out/qgreen.fkp @0,0 ghosts
+  when research steel-processing
+  d: paste out/qd.fkp @0,0 ghosts
+  when research oil-gathering
+  save oil
+] )
+end +180m

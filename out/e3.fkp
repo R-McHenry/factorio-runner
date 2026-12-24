@@ -1,0 +1,19 @@
+fkp 3 e3
+e e31 roboport 38,-78
+e e32 medium-electric-pole 42,-30
+e e33 medium-electric-pole 45,-38
+e e34 medium-electric-pole 43,-46
+e e35 medium-electric-pole 40,-54
+e e36 medium-electric-pole 37,-62
+e e37 medium-electric-pole 36,-70
+e e38 medium-electric-pole 37,-75
+e p35 medium-electric-pole 36,-25
+e e12 medium-electric-pole 45,-25
+w 0 copper e38 e37
+w 0 copper e32 e12
+w 0 copper e32 p35
+w 0 copper e37 e36
+w 0 copper e34 e33
+w 0 copper e33 e32
+w 0 copper e35 e34
+w 0 copper e36 e35

@@ -1,0 +1,13 @@
+fkp 3 w2c
+e w2c1 roboport -112,26
+e w2c2 medium-electric-pole -112,-12
+e w2c3 medium-electric-pole -112,-3
+e w2c4 medium-electric-pole -112,6
+e w2c5 medium-electric-pole -112,15
+e w2c6 medium-electric-pole -112,23
+e w2a7 medium-electric-pole -112,-21
+w 0 copper w2c6 w2c5
+w 0 copper w2c2 w2a7
+w 0 copper w2c3 w2c2
+w 0 copper w2c4 w2c3
+w 0 copper w2c5 w2c4

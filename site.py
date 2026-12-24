@@ -46,7 +46,7 @@ l.pole(-22, 20); l.pole(-16, 18)
 l.write()
 # -- 3: the benches
 q = site.layer("qb")
-q.quad(-22, 8, {"N": ("assembling-machine-1", 12), "E": ("inserter", 80), "S": ("lab", 8), "W": ("long-handed-inserter", 30)},
+q.quad(-22, 8, {"N": ("assembling-machine-1", 12), "E": ("inserter", 80), "S": ("lab", 8), "W": ("electric-mining-drill", 6)},
        {"iron-plate": 60, "iron-gear-wheel": 40, "electronic-circuit": 40, "transport-belt": 8, "inserter": 4})
 q.write()
 q = site.layer("qred")
@@ -60,6 +60,37 @@ q = site.layer("qgreen")
 q.quad(-32, 8, {z: ("logistic-science-pack", 200) for z in "NESW"}, {"transport-belt": 20, "inserter": 20})
 q.write()
 q = site.layer("qd")
-q.quad(-2, 18, {"N": ("pipe", 100), "E": ("medium-electric-pole", 60), "S": ("electric-mining-drill", 10), "W": ("copper-cable", 200)},
-       {"iron-plate": 60, "copper-plate": 40, "steel-plate": 20, "iron-gear-wheel": 20, "electronic-circuit": 20, "copper-cable": 20, "iron-stick": 20})
+q.quad(-2, 18, {"N": ("pipe", 100), "E": ("chemical-plant", 4), "S": ("assembling-machine-2", 4), "W": ("pumpjack", 3)},
+       {"iron-plate": 60, "copper-plate": 40, "steel-plate": 20, "iron-gear-wheel": 20, "electronic-circuit": 20, "pipe": 20, "assembling-machine-1": 2})
 q.write()
+# -- the first bench's hand, laid again after each change of recipe (a hand keeps what the last recipe left in it)
+open(os.path.join(OUT, "hand.fkp"), "w").write("fkp 3 hand\ne hand inserter -12,9\n")
+# -- 4: coal, two electric drills into a chest, and the port that reaches them
+c = site.layer("c1")
+c.add("roboport", -12, 62)
+for x, y in ((-9, 23), (-9, 32), (-9, 41), (-9, 50), (-9, 59), (-16, 64), (-24, 62)): c.pole(x, y)
+c.add("storage-chest", -27, 62, **requests({"coal": 1}))
+c.add("electric-mining-drill", -27, 60, "S"); c.add("electric-mining-drill", -27, 64, "N")
+c.write()
+
+# -- 5: ports that hop from one field of rocks to the next, and come home again
+def hop(name, port, poles):
+    h = site.layer(name); h.add("roboport", *port)
+    for x, y in poles: h.pole(x, y)
+    h.write(); return h
+WEST = [(-33, -8), (-41, -12), (-49, -16), (-57, -20), (-62, -21)]
+hop("w1", (-62, -24), WEST)
+hop("w2a", (-112, -24), [(-71, -21), (-80, -21), (-89, -21), (-98, -21), (-107, -21), (-112, -21)])
+site.free(-114, -26, -111, -23)
+hop("w2c", (-112, 26), [(-112, -12), (-112, -3), (-112, 6), (-112, 15), (-112, 23)])
+site.free(-120, -76, -58, 40); site.free(-60, -22, -40, -10); site.free(-33, -8, -33, -8)
+# east: the port the acid field keeps, and one that hops
+hop("p3", (38, -28), [(16, -21), (24, -23), (32, -25), (36, -25)])
+hop("e1", (88, -28), [(45, -25), (54, -25), (63, -25), (71, -28), (79, -26), (85, -25)])
+site.free(86, -30, 89, -27)
+hop("e2", (88, -78), [(45, -31), (50, -38), (54, -46), (58, -54), (64, -60), (71, -65), (77, -71), (84, -75)])
+site.free(43, -32, 90, -31); site.free(43, -80, 90, -33)
+hop("e3", (38, -78), [(42, -30), (45, -38), (43, -46), (40, -54), (37, -62), (36, -70), (37, -75)])
+site.free(34, -80, 46, -30)
+hop("e4", (88, 22), [(87, -19), (87, -10), (87, -1), (87, 8), (87, 17)])
+site.free(80, -20, 95, 30)
