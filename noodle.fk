@@ -5,6 +5,7 @@ import SmeltCell from "rows.fk"
 import Port, Bench from "lib.fk"
 import Knot from "lib.fk"
 import LabCell4 from "lib.fk"
+import Refinery, ChemPlant, Pumpjack from "machines.fk"
 
 # --- day 1: the kit
 plant = StarterPlant @(-12, -14)
@@ -149,6 +150,51 @@ ke_s = Assembler<entity=assembling-machine-1, recipe=storage-tank> @(25, -5)
 ke_w = Assembler<entity=assembling-machine-1, recipe=steel-furnace> @(22, -8)
 am1 = Requester<item=assembling-machine-1, count=4> @(-26, -4)
 
+# --- day 6: oil under the solar panels' nose, blue packs behind the labs, engines by the lake
+pj1 = Pumpjack @(6, -10)
+pj2 = Pumpjack @(11, -10, rot 2)
+pj3 = Pumpjack @(16, -10)
+rf1 = Refinery<recipe=basic-oil-processing> @(2, -33)
+rf2 = Refinery<recipe=basic-oil-processing> @(11, -33)
+rf3 = Refinery<recipe=basic-oil-processing> @(20, -33)
+plas = ChemPlant<recipe=plastic-bar> @(27, -38, rot 2)
+sulf = ChemPlant<recipe=sulfur> @(2, -40, rot 2)
+eng1 = Assembler<entity=assembling-machine-1, recipe=engine-unit> @(-40, -14)
+eng2 = Assembler<entity=assembling-machine-1, recipe=engine-unit> @(-40, -9)
+eng3 = Assembler<entity=assembling-machine-1, recipe=engine-unit> @(-45, -14)
+eng4 = Assembler<entity=assembling-machine-1, recipe=engine-unit> @(-40, -19)
+eng5 = Assembler<entity=assembling-machine-1, recipe=engine-unit> @(-35, -19)
+geng1 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(-40, -4)
+peng1 = Assembler<entity=assembling-machine-1, recipe=pipe> @(-45, -6)
+rc1 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(36, -38)
+rc2 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(36, -43)
+rc3 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(36, -33)
+rc4 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(41, -38)
+rc5 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(41, -33)
+crc1 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(34, -28)
+blue1 = Assembler<entity=assembling-machine-1, recipe=chemical-science-pack> @(55, -30)
+blue2 = Assembler<entity=assembling-machine-1, recipe=chemical-science-pack> @(49, -29)
+blue3 = Assembler<entity=assembling-machine-1, recipe=chemical-science-pack> @(52, -35)
+blue4 = Assembler<entity=assembling-machine-1, recipe=chemical-science-pack> @(46, -34)
+blue5 = Assembler<entity=assembling-machine-1, recipe=chemical-science-pack> @(60, -32)
+blue6 = Assembler<entity=assembling-machine-1, recipe=chemical-science-pack> @(53, -40)
+cu_g0 = Drill<item=copper-ore> @(-44, 35, rot 2)
+cu_g1 = Drill<item=copper-ore> @(-44, 39)
+cu_h0 = Drill<item=copper-ore> @(-53, 31, rot 2)
+cu_h1 = Drill<item=copper-ore> @(-53, 35)
+cu_i0 = Drill<item=copper-ore> @(-52, 24, rot 2)
+cu_i1 = Drill<item=copper-ore> @(-52, 28)
+co_k0 = Drill<item=coal> @(54, 52, rot 2)
+co_k1 = Drill<item=coal> @(54, 56)
+co_p0 = Drill<item=coal> @(57, 49, rot 2)
+co_p1 = Drill<item=coal> @(57, 53)
+ec2_1 = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(-39, 2)
+cab3_1 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(-39, 13)
+cab3_2 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(-39, 17)
+
+pump2 = OffshorePump @(-14, -46, rot 0)
+cs3 = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=8> @(-54, 8)
+
 
 # the long nets
 net water: pump.out -> plant.water
@@ -170,7 +216,7 @@ net stone: stone_d1.out, stone_d2.out -> kb_w.feed rate=0.4/s, stone0.fill rate=
 net feore3: fe_e0.out, fe_f0.out, fe_e1.out, fe_f1.out, fe_e2.out, fe_f2.out, fe_e3.out, fe_f3.out -> fs3[0].ore_in
 net coal3: co_d3.out -> fs3[0].fuel_in, steel[0].fuel_in
 net feplate3: fs3[-1].p_out -> steel[0].ore_in, gear2.feed, gi.feed rate=0.5/s, gb.feed rate=0.25/s, kb_n.feed rate=0.1/s, kb_s.feed rate=0.3/s
-net steel: steel[-1].p_out -> steel0.fill, kc_s.feed rate=0.1/s, kd_s.feed rate=0.1/s, kd_w.feed rate=0.1/s, ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s, ke_s.feed rate=0.05/s, ke_w.feed rate=0.1/s
+net steel: steel[-1].p_out -> steel0.fill, kc_s.feed rate=0.1/s, kd_s.feed rate=0.1/s, kd_w.feed rate=0.1/s, ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s, ke_s.feed rate=0.05/s, ke_w.feed rate=0.1/s, eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng5.feed
 net gear2: gear2.take -> gi.feed rate=0.5/s, gb.feed rate=0.25/s, kb_e.feed rate=0.1/s
 net gib: gi.take -> green1.feed, green2.feed, green3.feed, green4.feed, green5.feed, green6.feed
 net gbb: gb.take -> green1.feed, green2.feed, green3.feed, green4.feed, green5.feed, green6.feed, kb_n.feed rate=0.1/s, kb_e.feed rate=0.05/s, kb_s.feed rate=0.1/s
@@ -181,10 +227,27 @@ net coal4: co_g0.out, co_g1.out -> fs4[0].fuel_in
 net coal5: co_h0.out, co_h1.out -> brick[0].fuel_in
 net stone5: stone_g0.out, stone_g1.out, stone_g2.out, stone_g3.out -> brick[0].ore_in
 net brick: brick[-1].p_out -> brick0.fill, ke_n.feed rate=0.1/s, ke_w.feed rate=0.2/s
-net feplate4: fs4[-1].p_out -> gear3.feed, stick.feed rate=0.2/s, kc_n.feed rate=0.5/s, kc_e.feed rate=0.1/s, kc_w.feed rate=0.1/s, kd_n.feed rate=0.2/s, kd_e.feed rate=0.4/s, ke_s.feed rate=0.1/s, gear4.feed rate=0.4/s
+net feplate4: fs4[-1].p_out -> gear3.feed, stick.feed rate=0.2/s, kc_n.feed rate=0.5/s, kc_e.feed rate=0.1/s, kc_w.feed rate=0.1/s, kd_n.feed rate=0.2/s, kd_e.feed rate=0.4/s, ke_s.feed rate=0.1/s, gear4.feed rate=0.4/s, geng1.feed, peng1.feed, ec2_1.feed
 net sticks: stick.take -> kc_s.feed rate=0.3/s
 net gear3: gear3.take -> kc_w.feed rate=0.1/s, kd_n.feed rate=0.1/s, kd_s.feed rate=0.1/s, kd_w.feed rate=0.1/s
 net gear4: gear4.take -> ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s
 net pipes: kc_n.take -> kc_e.feed rate=0.2/s, kd_w.feed rate=0.1/s, ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s
 net hands: ka_e.take -> kc_w.feed rate=0.1/s
 net am1: am1.take rate=0.2/s -> kd_s.feed rate=0.1/s
+net crude: pj1.out, pj2.out, pj3.out -> rf1.in2, rf2.in2, rf3.in2
+net gas: rf1.out3, rf2.out3, rf3.out3 -> plas.in1, sulf.in2
+net water2: pump2.out -> sulf.in1
+net cuore6: cu_g0.out, cu_g1.out, cu_h0.out, cu_h1.out, cu_i0.out, cu_i1.out -> cs3[0].ore_in
+net coal6: co_k0.out, co_k1.out -> cs3[0].fuel_in
+net coalp: co_p0.out, co_p1.out -> plas.feed
+net cuplate6: cs3[-1].p_out -> cab3_1.feed, cab3_2.feed, crc1.feed
+net cable6: cab3_1.take, cab3_2.take -> ec2_1.feed
+net cable7: crc1.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed
+net circuit6: ec2_1.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed
+net plastic: plas.take -> rc1.feed, rc2.feed, rc3.feed, rc4.feed, rc5.feed
+net rcirc: rc1.take, rc2.take, rc3.take, rc4.take, rc5.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed
+net gear6: geng1.take -> eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng5.feed
+net pipe6: peng1.take -> eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng5.feed
+net engines: eng1.take, eng2.take, eng3.take, eng4.take, eng5.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed
+net sulfur: sulf.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed
+net blue: blue1.take, blue2.take, blue3.take, blue4.take, blue5.take, blue6.take -> labs[0].i4

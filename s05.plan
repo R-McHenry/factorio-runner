@@ -11,7 +11,8 @@ on f7 repeat 5m when time >= 6m do carry coal 11 in @-41,32 --name burner-mining
 on f8 repeat 5m when time >= 6m do carry coal 11 in @-44,32 --name burner-mining-drill
 on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining-drill
 on study repeat 1m when alert no-research do research logistics logistic-science-pack steel-processing automation-2 electric-energy-distribution-1 engine fluid-handling oil-gathering advanced-material-processing gun-turret plastics sulfur-processing advanced-circuit chemical-science-pack stone-wall military fast-inserter flammables battery concrete research-speed-1 advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel rocket-silo
-[ decon 36,2,37,2
+[ when have transport-belt >= 160      # the belt maker's own feed is among what goes: no belts in stock, no belts ever
+  decon 36,2,37,2
   decon 36,3,36,3
   decon 36,8,36,8
   decon -16,13,-16,13
@@ -51,6 +52,7 @@ on study repeat 1m when alert no-research do research logistics logistic-science
   decon 5,64,5,64
   at +40s
   f04: paste out/s04a.fkp @0,0 ghosts
+
 game --file lua/limit.lua 0 35 transport-belt 1100
 game --file lua/limit.lua 1 36 inserter 200
 game --file lua/limit.lua 0 37 assembling-machine-1 40
@@ -58,7 +60,7 @@ game --file lua/limit.lua -1 36 electric-mining-drill 30
 game --file lua/limit.lua 24 43 underground-belt 80
 game --file lua/limit.lua 24 41 splitter 20
 game --file lua/limit.lua 25 42 lab 14
-  when built f04 or time >= 1h50m
+  when built f04
   save s05a
   when have assembling-machine-1 >= 15 and have electric-mining-drill >= 16 and have inserter >= 58 and have long-handed-inserter >= 56 and have small-electric-pole >= 54 and have splitter >= 4 and have stone-furnace >= 12 and have transport-belt >= 783 and have underground-belt >= 58
   warn "the parts are there"
@@ -94,26 +96,36 @@ game --file lua/limit.lua 25 42 lab 14
   game --file lua/limit.lua 29 26 long-handed-inserter 80
 ]
 [ decon 29,31,29,31
-  recipe @27,31 assembling-machine-1 small-electric-pole
+  recipe @27,31 assembling-machine-1 transport-belt
   at +30s
   h2: paste inserter @29,31 E ghosts
   when built h2
+  request @30,31 requester-chest iron-plate=20 iron-gear-wheel=20
+  game --file lua/limit.lua 25 31 transport-belt 400
+  when built f04
+  at +2m
+  decon 29,31,29,31
+  recipe @27,31 assembling-machine-1 small-electric-pole
+  at +30s
+  h3: paste inserter @29,31 E ghosts
+  when built h3
   request @30,31 requester-chest wood=20 copper-cable=20
+
   game --file lua/limit.lua 25 31 small-electric-pole 80
 ]
 [ decon 25,3,25,3
   recipe @27,3 assembling-machine-1 lab
   at +30s
-  h3: paste inserter @25,3 W ghosts
-  when built h3
+  h4: paste inserter @25,3 W ghosts
+  when built h4
   request @24,3 requester-chest electronic-circuit=10 iron-gear-wheel=10 transport-belt=8
   game --file lua/limit.lua 29 3 lab 8
   when made lab >= 9
   decon 25,3,25,3
   recipe @27,3 assembling-machine-1 iron-gear-wheel
   at +30s
-  h4: paste inserter @25,3 W ghosts
-  when built h4
+  h5: paste inserter @25,3 W ghosts
+  when built h5
   request @24,3 requester-chest iron-plate=30
 
   game --file lua/limit.lua 29 3 iron-gear-wheel 200

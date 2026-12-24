@@ -34,8 +34,7 @@ def grow_by(d, lay, t, skip, groups, off, eff, surface, work, state):
     for g in order:
         s = time.time()
         opt = Options(share=Scoped(len(g) > 1), skip=tuple(skip) + tuple(n for o in order if o != g for n in o), keep_off=off, work=work, effort=Scoped(eff, nets=tuple((n, dataclasses.replace(eff, ground=False)) for n in surface)))
-        r1 = route(d, lay, t, options=opt); j = judge(d, r1.layout, t, routed=r1)
-        whole = [f for f in j.findings if not f.warning]
+        r1 = route(d, lay, t, options=opt); whole = [f for n in g for f in judge(d, r1.layout, t, only=n).findings if not f.warning]      # the whole is judged once, at the end
         known = {n for o in order if o != g for n in o}; whole = [f for f in whole if f.where not in known and not any(f"net {n} " in f.msg for n in known)]; mine = whole
         others = []
         ok = not mine and not others
