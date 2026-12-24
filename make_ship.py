@@ -303,8 +303,8 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
         for y in (-10, -16, -22, -28, -34, -40, -45, -51): A.pole(-2, y)
     if not early:
         asm("blue", E, -27, "chemical-science-pack", 200)
-        asm("adv", E, -33, "advanced-circuit", 200)
-        asm("adv2", E, -39, "advanced-circuit", 200)
+        asm("adv", E, -33, "advanced-circuit", 100)
+        asm("adv2", E, -39, "advanced-circuit", 100)
         asm("lds", E, -42, "low-density-structure", 60)
         asm("white", E, -45, "space-science-pack", 200)
         asm("purple", W, -52, "production-science-pack", 200)
@@ -319,8 +319,8 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
             A.pole(6, c + 1)
             if not early: A.pole(10, c + 1)
     # fluids: the pipes as routed, the machines gated
-    chem = {"w1": (-11, None, False), "w2": (-20, None, False), "c1": (-14, ("coal", 60), True), "c2": (-17, ("coal", 60), True), "s1": (-24, None, False), "r1": (-31, None, False), "pu": (-37, ("processing-unit", 30), True),
-            "b1": (-40, ("battery", 100), True), "p1": (-43, ("plastic-bar", 300), True), "ee": (-46, ("electric-engine-unit", 50), True)}
+    chem = {"w1": (-11, None, False), "w2": (-20, None, False), "c1": (-14, ("coal", 30), True), "c2": (-17, ("coal", 30), True), "s1": (-24, None, False), "r1": (-31, None, False), "pu": (-37, ("processing-unit", 30), True),
+            "b1": (-40, ("battery", 100), True), "p1": (-43, ("plastic-bar", 100), True), "ee": (-46, ("electric-engine-unit", 50), True)}
     if not early:
         for l in open(H + "/out/fluids.fkp"):
             p = l.split()
