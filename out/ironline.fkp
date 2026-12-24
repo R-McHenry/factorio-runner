@@ -41,11 +41,11 @@ e ironline38 assembling-machine-1 4,87 recipe=iron-bacteria
 e ironline39 inserter 4,89 S use_filters=true filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="}]'
 e ironline40 assembling-machine-1 4,91 recipe=jellynut-processing
 e ironline41 inserter 4,93 S use_filters=true filters='[{"index":1,"name":"jellynut","quality":"normal","comparator":"="}]'
-e ironline42 storage-chest 4,94
+e ironline42 iron-chest 4,94
 e ironline43 inserter 2,87 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
-e ironline44 storage-chest 1,87
+e ironline44 iron-chest 1,87
 e ironline45 inserter 2,91 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="},{"index":2,"name":"jellynut-seed","quality":"normal","comparator":"="}]'
-e ironline46 storage-chest 1,91
+e ironline46 iron-chest 1,91
 e ironline47 inserter 16,98 E
 e ironline48 stone-furnace 15,99
 e ironline49 inserter 13,98 E
@@ -102,7 +102,7 @@ e ironline99 transport-belt 22,100
 e ironline100 transport-belt 22,99
 e ironline101 transport-belt 22,98
 e ironline102 transport-belt 22,97
-e ironline103 storage-chest 12,86
+e ironline103 iron-chest 12,86
 e ironline104 inserter 12,85 S
 e ironline105 medium-electric-pole 6,83
 e ironline106 medium-electric-pole 1,90

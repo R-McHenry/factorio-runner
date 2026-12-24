@@ -34,11 +34,11 @@ e copperline31 assembling-machine-1 20,87 recipe=copper-bacteria
 e copperline32 inserter 20,89 S use_filters=true filters='[{"index":1,"name":"yumako-mash","quality":"normal","comparator":"="}]'
 e copperline33 assembling-machine-1 20,91 recipe=yumako-processing
 e copperline34 inserter 20,93 S use_filters=true filters='[{"index":1,"name":"yumako","quality":"normal","comparator":"="}]'
-e copperline35 storage-chest 20,94
+e copperline35 iron-chest 20,94
 e copperline36 inserter 22,87 W use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
-e copperline37 storage-chest 23,87
+e copperline37 iron-chest 23,87
 e copperline38 inserter 22,91 W use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="},{"index":2,"name":"yumako-seed","quality":"normal","comparator":"="}]'
-e copperline39 storage-chest 23,91
+e copperline39 iron-chest 23,91
 e copperline40 inserter 35,90 E
 e copperline41 stone-furnace 34,91
 e copperline42 inserter 32,90 E
@@ -85,7 +85,7 @@ e copperline82 transport-belt 41,92
 e copperline83 transport-belt 41,91
 e copperline84 transport-belt 41,90
 e copperline85 transport-belt 41,89
-e copperline86 storage-chest 30,86
+e copperline86 iron-chest 30,86
 e copperline87 inserter 30,85 S
 e copperline88 medium-electric-pole 35,93
 e copperline89 medium-electric-pole 23,86

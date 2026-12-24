@@ -58,17 +58,18 @@ l = Lay("labs2"); l.put("inserter", x + 5, y, "W"); l.put("lab", x + 7, y); l.pu
 l = Lay("f1"); flower(l, 60, 95, recipes=dict(E="assembling-machine-1", S="inserter", W="transport-belt", N="lab"), limits=dict(E=6, S=60, W=150, N=2), iron_plate=50, iron_gear_wheel=30, electronic_circuit=30, transport_belt=8); l.poles(); l.save()
 l = Lay("red"); flower(l, 50, 105, recipes={s: "automation-science-pack" for s in "ESWN"}, limits={s: 60 for s in "ESWN"}, copper_plate=20, iron_gear_wheel=20); l.poles(); l.save()
 l = Lay("green"); flower(l, 60, 105, recipes={s: "logistic-science-pack" for s in "ESWN"}, limits={s: 60 for s in "ESWN"}, inserter=20, transport_belt=20); l.poles(); l.save()
-l = Lay("f2"); flower(l, 75, 119, recipes=dict(E="gun-turret", S="firearm-magazine", W="landfill", N="steel-chest"), limits=dict(E=12, S=200, W=20, N=4), iron_plate=80, iron_gear_wheel=30, copper_plate=30, stone=150, steel_plate=10); l.poles(); l.save()
+l = Lay("f2"); flower(l, 75, 119, recipes=dict(E="gun-turret", S="firearm-magazine", W="landfill", N="iron-chest"), limits=dict(E=8, S=100, W=8, N=14), iron_plate=80, iron_gear_wheel=30, copper_plate=30, stone=150); l.poles(); l.save()
 l = Lay("s2b"); smelter_cols(l, 117, (59, 57)); l.poles(); l.save()
 
 # ---- the living part, on the plateau's west: fruit belt, ring of bioflux and nutrients, bacteria under it
+IC = "iron-chest"      # what no robot needs to see
 BC, FI, IN, LI = "biochamber", "fast-inserter", "inserter", "long-handed-inserter"
 l = Lay("portw"); l.put("roboport", 27, 90); l.poles(); l.save()
 def fruit_works(l, x, F, pulp="biochamber"):
     """Yumako and jellynut into one bioflux chamber between them: x..x+10, the fruit belt at F, the ring at F+6."""
     for cx, r, seed in ((x + 1, "yumako-processing", "yumako-seed"), (x + 5, "bioflux", None), (x + 9, "jellynut-processing", "jellynut-seed")):
         l.put(pulp if seed else BC, cx, F + 3, recipe=r)
-        l.put(LI, cx + 1, F + 1, "S", **filt(*([seed] if seed else []), "spoilage")); l.put(SC if seed else PP, cx + 1, F - 1)
+        l.put(LI, cx + 1, F + 1, "S", **filt(*([seed] if seed else []), "spoilage")); l.put(SC if seed else IC, cx + 1, F - 1)
         l.put(IN, cx - 1, F + 5, "S", **filt("nutrients"))
         if seed: l.put(FI, cx - 1, F + 1, "N", **filt("yumako" if seed == "yumako-seed" else "jellynut"))
     for i in (F + 2, F + 4): l.put(FI, x + 3, i, "W", **filt("yumako-mash")); l.put(FI, x + 7, i, "E", **filt("jelly"))
@@ -88,32 +89,32 @@ def smelter_v(l, x, y0, rows, first=0, kind="stone-furnace", belts=True):
     for k in (-5, 5): l.belt((x + k, e), (x + k, s if first == 0 else s + 1), last="N")
 def seeder(l, x, y, side, fruit, pulp, metal):
     """Bacteria out of nothing but fruit: a chest, one assembler to pulp it, one that breeds a tenth of it; onto the ore belt at y."""
-    l.put(IN, x, y + 1, "S", **filt(f"{metal}-bacteria", f"{metal}-ore")); l.put(A1, x, y + 3, recipe=f"{metal}-bacteria"); l.put(IN, x, y + 5, "S", **filt(pulp)); l.put(A1, x, y + 7, recipe=f"{fruit}-processing"); l.put(IN, x, y + 9, "S", **filt(fruit)); l.put(SC, x, y + 10)
+    l.put(IN, x, y + 1, "S", **filt(f"{metal}-bacteria", f"{metal}-ore")); l.put(A1, x, y + 3, recipe=f"{metal}-bacteria"); l.put(IN, x, y + 5, "S", **filt(pulp)); l.put(A1, x, y + 7, recipe=f"{fruit}-processing"); l.put(IN, x, y + 9, "S", **filt(fruit)); l.put(IC, x, y + 10)
     d = "E" if side < 0 else "W"
-    l.put(IN, x + 2 * side, y + 3, d, **filt("spoilage")); l.put(SC, x + 3 * side, y + 3); l.put(IN, x + 2 * side, y + 7, d, **filt("spoilage", f"{fruit}-seed")); l.put(SC, x + 3 * side, y + 7)
+    l.put(IN, x + 2 * side, y + 3, d, **filt("spoilage")); l.put(IC, x + 3 * side, y + 3); l.put(IN, x + 2 * side, y + 7, d, **filt("spoilage", f"{fruit}-seed")); l.put(IC, x + 3 * side, y + 7)
 F, B, R = 66, 72, 78
 l = Lay("bio1")
 l.put(RQ, 30, F - 2, **ask(yumako=100, jellynut=60)); l.put(FI, 30, F - 1, "N", **filt("yumako")); l.put(FI, 29, F - 2, "E", **filt("jellynut"))
-l.belt((30, F), (4, F)); l.belt((28, F - 2), (28, F - 1), last="S"); l.put(IN, 3, F, "E", **filt("spoilage")); l.put(SC, 2, F)
+l.belt((30, F), (4, F)); l.belt((28, F - 2), (28, F - 1), last="S"); l.put(IN, 3, F, "E", **filt("spoilage")); l.put(IC, 2, F)
 l.belt((4, B), (36, B), (36, R), (4, R), (4, B + 1), last="N")
 fruit_works(l, 17, F, pulp=A1)
 l.put(BC, 8, 75, recipe="nutrients-from-bioflux"); l.put(IN, 7, 73, "N", **filt("bioflux", "nutrients")); l.put(FI, 9, 73, "S", **filt("nutrients")); l.put(IN, 8, 77, "N", **filt("spoilage"))
-for x, y, d, c in ((12, 73, "N", 74), (12, 77, "S", 76)): l.put(FI, x, y, d, **filt("spoilage")); l.put(SC, x, c)
+for x, y, d, c in ((12, 73, "N", 74), (12, 77, "S", 76)): l.put(FI, x, y, d, **filt("spoilage")); l.put(IC, x, c)
 l.poles(); l.save()
 l = Lay("water1")      # from the plant's pipe, north round everything, into the ring from above
-for y in range(82, 61, -1): l.put("pipe", 88, y)
-for x in range(87, 15, -1): l.put("pipe", x, 62)
+for y in range(82, 61, -1): l.put("pipe", 86, y)
+for x in range(85, 15, -1): l.put("pipe", x, 62)
 for y in (63, 64): l.put("pipe", 16, y)
 l.put("pipe-to-ground", 16, 65, "N"); l.put("pipe-to-ground", 16, 73, "S"); l.save()
 l = Lay("eggs")      # breeder at 17,75: its eggs go round a short belt back to itself, into a chest while fewer than three lie in stock, and into the packs
 l.put(BC, 17, 75, recipe="pentapod-egg"); l.put(FI, 17, 73, "N", **filt("nutrients")); l.put(FI, 17, 77, "S", **filt("nutrients")); l.put(IN, 18, 77, "N", **filt("spoilage"))
 l.put(FI, 19, 75, "W", **filt("pentapod-egg")); l.put(IN, 19, 76, "E", **filt("pentapod-egg")); l.belt((20, 75), (20, 76), (23, 76))
-l.put(IN, 22, 75, "S", **filt("pentapod-egg"), **when("pentapod-egg", "<", 3)); l.put(PP, 22, 74); l.poles(); l.save()
+l.put(IN, 22, 75, "S", **filt("pentapod-egg"), **when("pentapod-egg", "<", 3)); l.put(SC, 22, 74); l.poles(); l.save()
 l = Lay("agri"); l.put(BC, 26, 75, recipe="agricultural-science-pack"); l.put(IN, 24, 76, "W", **filt("pentapod-egg")); l.put(FI, 26, 73, "N", **filt("bioflux", "nutrients")); l.put(IN, 27, 77, "N", **filt("spoilage"))
 l.put(IN, 28, 75, "W", **filt("agricultural-science-pack")); l.put(SC, 29, 75); l.poles(); l.save()
 l = Lay("ironline")
-l.belt((4, 84), (17, 84), (17, 107)); seeder(l, 4, 84, -1, "jellynut", "jelly", "iron"); smelter_v(l, 17, 98, 5); l.put(SC, 12, 86); l.put(IN, 12, 85, "S"); l.poles(); l.save()
+l.belt((4, 84), (17, 84), (17, 107)); seeder(l, 4, 84, -1, "jellynut", "jelly", "iron"); smelter_v(l, 17, 98, 5); l.put(IC, 12, 86); l.put(IN, 12, 85, "S"); l.poles(); l.save()
 l = Lay("copperline")
-l.belt((20, 84), (36, 84), (36, 97)); seeder(l, 20, 84, 1, "yumako", "yumako-mash", "copper"); smelter_v(l, 36, 90, 4); l.put(SC, 30, 86); l.put(IN, 30, 85, "S"); l.poles(); l.save()
+l.belt((20, 84), (36, 84), (36, 97)); seeder(l, 20, 84, 1, "yumako", "yumako-mash", "copper"); smelter_v(l, 36, 90, 4); l.put(IC, 30, 86); l.put(IN, 30, 85, "S"); l.poles(); l.save()
 for i, x in enumerate((6, 10, 14)): l = Lay(f"iron{i + 1}"); ore_chamber(l, x, R, "iron"); l.poles(); l.save()
 for i, x in enumerate((22, 26)): l = Lay(f"copper{i + 1}"); ore_chamber(l, x, R, "copper"); l.poles(); l.save()

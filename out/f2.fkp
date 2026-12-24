@@ -1,17 +1,17 @@
 fkp 3 f2
-e f20 requester-chest 75,119 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":80},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":30},{"index":3,"name":"copper-plate","quality":"normal","comparator":"=","count":30},{"index":4,"name":"stone","quality":"normal","comparator":"=","count":150},{"index":5,"name":"steel-plate","quality":"normal","comparator":"=","count":10}]}]}'
+e f20 requester-chest 75,119 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":80},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":30},{"index":3,"name":"copper-plate","quality":"normal","comparator":"=","count":30},{"index":4,"name":"stone","quality":"normal","comparator":"=","count":150}]}]}'
 e f21 inserter 76,119 W
 e f22 assembling-machine-1 78,119 recipe=gun-turret
-e f23 inserter 78,121 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"gun-turret","type":"item"}}'
+e f23 inserter 78,121 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"gun-turret","type":"item"}}'
 e f24 inserter 75,120
 e f25 assembling-machine-1 75,122 recipe=firearm-magazine
-e f26 inserter 77,122 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e f26 inserter 77,122 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"firearm-magazine","type":"item"}}'
 e f27 inserter 74,119 E
 e f28 assembling-machine-1 72,119 recipe=landfill
-e f29 inserter 72,117 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"landfill","type":"item"}}'
+e f29 inserter 72,117 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"landfill","type":"item"}}'
 e f210 inserter 75,118 S
-e f211 assembling-machine-1 75,116 recipe=steel-chest
-e f212 inserter 73,116 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"steel-chest","type":"item"}}'
+e f211 assembling-machine-1 75,116 recipe=iron-chest
+e f212 inserter 73,116 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":14,"first_signal":{"name":"iron-chest","type":"item"}}'
 e f213 passive-provider-chest 78,122
 e f214 passive-provider-chest 72,116
 e f215 medium-electric-pole 74,118
