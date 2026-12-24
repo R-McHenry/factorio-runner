@@ -21,8 +21,8 @@ inst sci module origin 42,98 rot 0 box -2,-2,1,1
 inst sci/m literal origin 42,98 rot 0
 inst sea module origin -21,98 rot 3 box 0,0,0,0
 inst sea/m literal origin -21,98 rot 3
-inst sol module origin -5,97 rot 3 box -1,-1,1,1
-inst sol/m literal origin -5,97 rot 3
+inst sol module origin -6,97 rot 3 box -1,-1,1,1
+inst sol/m literal origin -6,97 rot 3
 net heavy
 net light
 net lyte
@@ -39,7 +39,7 @@ e refined/m/m assembling-machine-2 -10,97 S recipe=refined-concrete
 e rfuel/m/m assembling-machine-2 -6,85 recipe=rocket-fuel
 e sci/m/m electromagnetic-plant 42,98 recipe=electromagnetic-science-pack
 e sea/m/m offshore-pump -21,98 W
-e sol/m/m chemical-plant -5,97 W recipe=holmium-solution
+e sol/m/m chemical-plant -6,97 W recipe=holmium-solution
 e ~heavy/g0 pipe-to-ground -9,100 E net=heavy
 e ~heavy/g1 pipe-to-ground -19,100 W net=heavy
 e ~heavy/g2 pipe-to-ground 14,100 E net=heavy
@@ -97,10 +97,37 @@ e ~lyte/p4 pipe 18,100 S net=lyte
 e ~lyte/p5 pipe 39,98 S net=lyte
 e ~lyte/p6 pipe 39,99 S net=lyte
 e ~lyte/p7 pipe 39,100 S net=lyte
-e ~water/g0 pipe-to-ground -12,96 S net=water
-e ~water/g1 pipe-to-ground -12,86 net=water
-e ~water/g2 pipe-to-ground -8,98 E net=water
-e ~water/g3 pipe-to-ground -16,98 W net=water
+e ~solution/g0 pipe-to-ground -13,99 W net=solution
+e ~solution/g1 pipe-to-ground -5,99 E net=solution
+e ~solution/g2 pipe-to-ground 20,96 E net=solution
+e ~solution/g3 pipe-to-ground 14,96 W net=solution
+e ~solution/g4 pipe-to-ground 12,99 E net=solution
+e ~solution/g5 pipe-to-ground 6,99 W net=solution
+e ~solution/g6 pipe-to-ground 5,99 E net=solution
+e ~solution/g7 pipe-to-ground -3,99 W net=solution
+e ~solution/g8 pipe-to-ground 44,96 E net=solution
+e ~solution/g9 pipe-to-ground 37,96 W net=solution
+e ~solution/g10 pipe-to-ground 36,96 E net=solution
+e ~solution/g11 pipe-to-ground 30,96 W net=solution
+e ~solution/g12 pipe-to-ground 29,96 E net=solution
+e ~solution/g13 pipe-to-ground 22,96 W net=solution
+e ~solution/p0 pipe -14,99 S net=solution
+e ~solution/p1 pipe -4,99 S net=solution
+e ~solution/p2 pipe -4,98 S net=solution
+e ~solution/p3 pipe 20,97 S net=solution
+e ~solution/p4 pipe 21,97 S net=solution
+e ~solution/p5 pipe 21,96 S net=solution
+e ~solution/p6 pipe 13,96 S net=solution
+e ~solution/p7 pipe 13,97 S net=solution
+e ~solution/p8 pipe 13,98 S net=solution
+e ~solution/p9 pipe 13,99 S net=solution
+e ~solution/p10 pipe 44,97 S net=solution
+e ~solution/p11 pipe 45,97 S net=solution
+e ~solution/p12 pipe 45,96 S net=solution
+e ~water/g0 pipe-to-ground -8,98 E net=water
+e ~water/g1 pipe-to-ground -16,98 W net=water
+e ~water/g2 pipe-to-ground -17,97 S net=water
+e ~water/g3 pipe-to-ground -17,87 net=water
 e ~water/p0 pipe -9,83 S net=water
 e ~water/p1 pipe -9,82 S net=water
 e ~water/p2 pipe -10,82 S net=water
@@ -108,24 +135,25 @@ e ~water/p3 pipe -11,82 S net=water
 e ~water/p4 pipe -12,82 S net=water
 e ~water/p5 pipe -13,82 S net=water
 e ~water/p6 pipe -13,83 S net=water
-e ~water/p7 pipe -10,99 S net=water
-e ~water/p8 pipe -11,99 S net=water
-e ~water/p9 pipe -12,99 S net=water
-e ~water/p10 pipe -12,98 S net=water
-e ~water/p11 pipe -12,97 S net=water
-e ~water/p12 pipe -12,85 S net=water
-e ~water/p13 pipe -12,84 S net=water
-e ~water/p14 pipe -12,83 S net=water
-e ~water/p15 pipe -11,102 S net=water
-e ~water/p16 pipe -11,101 S net=water
-e ~water/p17 pipe -11,100 S net=water
-e ~water/p18 pipe -7,98 S net=water
-e ~water/p19 pipe -17,98 S net=water
-e ~water/p20 pipe -17,99 S net=water
-e ~water/p21 pipe -17,100 S net=water
-e ~water/p22 pipe -17,101 S net=water
-e ~water/p23 pipe -16,101 S net=water
-e ~water/p24 pipe -15,101 S net=water
-e ~water/p25 pipe -14,101 S net=water
-e ~water/p26 pipe -13,101 S net=water
-e ~water/p27 pipe -12,101 S net=water
+e ~water/p7 pipe -17,98 S net=water
+e ~water/p8 pipe -17,86 S net=water
+e ~water/p9 pipe -17,85 S net=water
+e ~water/p10 pipe -17,84 S net=water
+e ~water/p11 pipe -17,83 S net=water
+e ~water/p12 pipe -16,83 S net=water
+e ~water/p13 pipe -16,82 S net=water
+e ~water/p14 pipe -15,82 S net=water
+e ~water/p15 pipe -14,82 S net=water
+e ~water/p16 pipe -10,99 S net=water
+e ~water/p17 pipe -11,99 S net=water
+e ~water/p18 pipe -11,100 S net=water
+e ~water/p19 pipe -11,101 S net=water
+e ~water/p20 pipe -12,101 S net=water
+e ~water/p21 pipe -13,101 S net=water
+e ~water/p22 pipe -14,101 S net=water
+e ~water/p23 pipe -15,101 S net=water
+e ~water/p24 pipe -16,101 S net=water
+e ~water/p25 pipe -17,101 S net=water
+e ~water/p26 pipe -17,100 S net=water
+e ~water/p27 pipe -17,99 S net=water
+e ~water/p28 pipe -11,102 S net=water

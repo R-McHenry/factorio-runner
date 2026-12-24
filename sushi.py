@@ -209,13 +209,13 @@ class Ring:
     def sq(s, side, u, v):
         """Anchor of a 2x2 on cells u..u+1, v..v+1: its higher x, higher y cell."""
         a, b = s.place(side, u, v), s.place(side, u + 1, v + 1); return max(a[0], b[0]), max(a[1], b[1])
-    def asm(s, side, u, recipe, limit=None, stock=None, machine="assembling-machine-1", tag=None, second=False, kind="inserter", outkind="inserter", goods=None, take=None, **a):
+    def asm(s, side, u, recipe, limit=None, stock=None, machine="assembling-machine-1", tag=None, second=False, kind="inserter", outkind="inserter", over=None, **a):
         """A machine on cells u-1..u+1. limit: its product goes on the ring up to that count; stock: out at the far side onto the goods belt while the robots hold fewer."""
         out, inn = s.dirs(side); tag = tag or recipe
         if recipe in ("copper-cable", "iron-gear-wheel") and limit: outkind = "fast-inserter"        # a plain hand lifts 50 a minute
         s.l.put(machine, *s.place(side, u, 3), tag=f"{s.name}.{tag}", ring=s.name, recipe=recipe, **a)
-        s.hand(*s.place(side, u - 1, 1), inn, kind, items=eats(recipe), tag=tag + ".h")
-        if second: s.hand(*s.place(side, u, 1), inn, kind, items=eats(recipe), tag=tag + ".h")
+        s.hand(*s.place(side, u - 1, 1), inn, kind, items=eats(recipe), over=over, tag=tag + ".h")
+        if second: s.hand(*s.place(side, u, 1), inn, kind, items=eats(recipe), over=over, tag=tag + ".h")
         if limit: s.hand(*s.place(side, u + 1, 1), out, outkind, limit=(recipe, limit), tag=tag + ".h")
         if stock: s.hand(*s.place(side, u + 1, 5), inn, outkind, stock=(recipe, stock), tag=tag + ".h")
     def furnace(s, side, u, ore, product, limit, name="stone-furnace", fuel="coal", kind="inserter", over=None):

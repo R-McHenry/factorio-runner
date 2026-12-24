@@ -1,0 +1,12 @@
+# TEST BENCH, free: the Fulgora ring put down whole, to see whether it runs and balances itself
+from b6
+game --file lua/bench.lua name=x techs=all
+[ at +5s
+  paste out/fulgora.fkp @0,0 on fulgora
+  at +20m
+  save b8a
+  at +40m
+  save b8b
+  stop
+]
+end +100m

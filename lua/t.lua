@@ -1,4 +1,4 @@
-for _, p in pairs(game.forces.player.platforms) do local t = {} for _, e in pairs(p.surface.find_entities_filtered{type = {"tile-ghost", "entity-ghost"}}) do t[#t + 1] = e.ghost_name .. "@" .. math.floor(e.position.x) .. "," .. math.floor(e.position.y) end rcon.print(table.concat(t, " "))
- for _, e in pairs(p.surface.find_entities_filtered{type = "transport-belt", limit = 1}) do local t, seen, n = {}, {}, 0 while e and not seen[e.unit_number] do seen[e.unit_number] = true for i = 1, 2 do for _, q in pairs(e.get_transport_line(i).get_contents()) do t[q.name] = (t[q.name] or 0) + q.count n = n + q.count end end e = e.belt_neighbours.outputs[1] end rcon.print(" ring " .. n .. ": " .. serpent.line(t)) end
- local st = game.forces.player.get_item_production_statistics(p.surface) rcon.print(serpent.line(st.input_counts))
-end
+local s = game.surfaces.nauvis local x, y = -57, 95
+local e = s.find_entities_filtered{area = {{-57, 21}, {-56, 22}}, type = "transport-belt"}[1] local b, seen = e, {} local r = {}
+while b and not seen[b.unit_number] do seen[b.unit_number] = true for _, q in pairs(b.get_transport_line(2).get_contents()) do if q.name == "iron-plate" then r[#r + 1] = math.floor(b.position.x) .. "," .. math.floor(b.position.y) .. "x" .. q.count end end b = b.belt_neighbours.outputs[1] end
+rcon.print(game.tick .. " " .. table.concat(r, " "))

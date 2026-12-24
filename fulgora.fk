@@ -14,7 +14,7 @@ module Emp<recipe> box (-2, -2) (1, 1) {
 sea = OffshorePump @(-21, 98, rot 3)
 ice1 = ChemPlant<recipe=ice-melting> @(-14, 85, rot 2)
 ice2 = ChemPlant<recipe=ice-melting> @(-10, 85, rot 2)
-sol = ChemPlant<recipe=holmium-solution> @(-5, 97, rot 3)
+sol = ChemPlant<recipe=holmium-solution> @(-6, 97, rot 3)
 plate = Wet<recipe=holmium-plate> @(-14, 97, rot 2)
 refined = Wet<recipe=refined-concrete> @(-10, 97, rot 2)
 rfuel = Wet<recipe=rocket-fuel> @(-6, 85)

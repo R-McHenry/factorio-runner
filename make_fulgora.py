@@ -11,7 +11,7 @@ G.run([(X0, YT), (X1, YT), (X1, YL), (X0, YL)], reader=(X1, 91))
 no = ((0, YT), (1, 0), (0, -1)); so = ((0, YL), (1, 0), (0, 1)); ni = ((0, YT), (1, 0), (0, 1)); si = ((0, YL), (1, 0), (0, -1))
 G.limits.update({"iron-gear-wheel": 45, "solid-fuel": 40, "concrete": 60, "ice": 40, "steel-plate": 60, "battery": 40, "stone": 24, "advanced-circuit": 12, "copper-cable": 30, "processing-unit": 40, "low-density-structure": 12, "holmium-ore": 60,
     "electronic-circuit": 40, "plastic-bar": 16, "copper-plate": 16, "iron-plate": 24, "stone-brick": 8, "iron-ore": 6, "copper-ore": 4, "coal": 4, "recycler": 3, "pipe": 24, "electric-engine-unit": 10})
-FULL = 640
+FULL = 430
 def dig(side, r):
     """A recycler on cells r..r+1 with its mouth on the ring, and a drill on each side and one behind it."""
     out, inn = G.dirs(side); up = side[2][1] < 0
@@ -28,8 +28,7 @@ def void(side, u):
         L.put("fast-inserter", *G.place(side, u + k, 1), G.dirs(side)[1], tag="gold.void", ring="gold", wired=True, circuit_set_filters=True, use_filters=True)
     x0, y0 = G.place(side, u, 3); L.put("recycler", x0 + 1, y0 + 1, "E", tag="gold.void")
     for v in (3, 2, 1): L.put("transport-belt", *G.place(side, u + 4, v), G.dirs(side)[1], tag="gold.void")
-for u in (22, 28): void(no, u); G.pole(*G.place(no, u + 3, 1))
-void(no, 34 - 0) if "--three" in sys.argv else None
+for u in (22, 29): void(si, u)      # inside the ring: what they give back lies on the inner lane, what the scrap gives on the outer
 # hands of what stands in fulgora.fk
 def wet(side, u, rec, lim=0, item=None, n=1, dx=1, kind="fast-inserter", tag=None):
     out, inn = G.dirs(side)
@@ -37,12 +36,12 @@ def wet(side, u, rec, lim=0, item=None, n=1, dx=1, kind="fast-inserter", tag=Non
     if n > 1: G.hand(*G.place(side, u, 1), inn, kind, items=eats(rec), tag=tag or rec)
     if lim: G.hand(*G.place(side, u + dx, 1), out, limit=(item or rec, lim), tag=tag or rec)
 wet(no, -14, "ice-melting"); wet(no, -10, "ice-melting"); wet(no, -6, "rocket-fuel", 16)
-wet(so, -14, "holmium-plate", 24); wet(so, -10, "refined-concrete", 24); wet(so, -5, "holmium-solution", n=2)
+wet(so, -14, "holmium-plate", 24); wet(so, -10, "refined-concrete", 24); wet(so, -6, "holmium-solution", n=2)
 G.hand(18, YL + 1, "N", "inserter", items=["stone"], tag="lyte")
 for u, rec, lim in ((26, "superconductor", 14), (34, "supercapacitor", 6), (42, "electromagnetic-science-pack", 20)):
     G.hand(u - 2, YL + 1, "N", "fast-inserter", items=eats(rec), tag=rec); G.hand(u - 1, YL + 1, "N", "fast-inserter", items=eats(rec), tag=rec); G.hand(u + 1, YL + 1, "S", limit=(rec, lim), tag=rec)
 for x in (-16, -12, -8, -3): G.pole(x, YT - 1); G.pole(x, YL + 1)
-for x in (14, 22, 30, 38): G.pole(x, YL + 1)
+for x in (17, 26, 34, 42): G.pole(x, YL + 1)
 L.pole(-10, 101, tag="gold.line")
 # inside: the dry makers
 def dry(side, u, rec, lim, **k): G.asm(side, u, rec, limit=lim, machine=AM2, second=True, kind="fast-inserter", tag="in." + rec, **k)
@@ -51,14 +50,37 @@ dry(ni, -12, "iron-stick", 24); dry(ni, -9, "accumulator", 10);
 G.asm(ni, -5, "accumulator", limit=10, machine=AM2, second=True, kind="fast-inserter", tag="in.acc2")
 dry(ni, -2, "lightning-rod", 6)
 dry(si, 2, "electromagnetic-plant", 1); dry(si, 5, "recycler", 2); dry(si, 9, "rocket-silo", 1)
-dry(ni, 12, "electric-mining-drill", 3); dry(ni, 16, "low-density-structure", 14)
+
 G.guard(37, 91)
 total = L.put("arithmetic-combinator", 40, 91, tag="gold.guard", arithmetic_conditions={"first_signal": {"type": "virtual", "name": "signal-each"}, "second_constant": 0, "operation": "+", "output_signal": {"type": "virtual", "name": "signal-T"}})
 G.pole(38, 89)
 # out of the ring, into the robots' stock
 k0 = 0
-for u, it, n in ((40, "electromagnetic-science-pack", 2000), (41, "electromagnetic-plant", 5), (34, "recycler", 4), (35, "accumulator", 200), (37, "lightning-rod", 30), (38, "rocket-silo", 1), (39, "electric-mining-drill", 10)): G.tap(no, u, it, n)
+for u, it, n in ((40, "electromagnetic-science-pack", 2000), (41, "electromagnetic-plant", 5), (34, "recycler", 4), (35, "accumulator", 200), (37, "lightning-rod", 30), (38, "rocket-silo", 1)): G.tap(no, u, it, n)
 G.pole(36, YT - 1); G.pole(42, YT - 1)
+# the yard north of the ring: accumulators, twelve to a pole; ports, the landing pad
+for i, x in enumerate((-6, 3, 12)):
+    for y in (67, 73):
+        L.pole(x, y, tag="yard.acc")
+        for a in (-4, -2, 1, 3):
+            for b in (-3, -1, 1): L.put("accumulator", x + a + 1, y + b + 1, tag="yard.acc")
+PORTS = ((24, 77), (-2, 105))
+for x, y in PORTS: L.put("roboport", x, y, tag="yard.port")
+L.put("cargo-landing-pad", 26, 67, tag="yard.pad"); L.line((12, 73), (22, 78), tag="yard.line"); L.line((22, 78), (16, 83), tag="yard.line"); L.line((-10, 101), (-5, 105), tag="yard.line")
+for x, y in ((21, 74), (21, 72)): L.put("storage-chest", x, y, tag="yard.port")
+def rods():
+    """Lightning rods over all of it, each on a free cell that a pole feeds."""
+    cov = {}
+    for k in L.poles:
+        e = L.e[k]
+        for a in range(-3, 4):
+            for b in range(-3, 4): cov[e["x"] + a, e["y"] + b] = 1
+    n = 0
+    for x in range(-15, 46, 12):
+        for y in range(64, 107, 10):
+            c = [q for q in cov if q not in L.at and math.dist(q, (x, y)) < 9]
+            if c: L.put("lightning-rod", *min(c, key=lambda q: math.dist(q, (x, y))), tag="yard.rod"); n += 1
+    return n
 if __name__ == "__main__":
     raw = OUT + "/fulgora_raw.fkp"
     if "--route" in sys.argv:
@@ -69,9 +91,9 @@ if __name__ == "__main__":
         for f in j.findings:
             if not f.warning: print(f.code, f.where, f.msg[:200])
         write_layout(r.layout, raw)
-    L.take_in(raw, "gfluid"); L.wire_up(); L.even(G); L.powered()
+    L.take_in(raw, "gfluid"); print(rods(), "rods"); L.wire_up(); L.even(G); L.powered()
     rd = next(L.at[c] for c, _ in G.path if L.e[L.at[c]]["wired"])
     L.w += [f"w 0 red {rd} {total}#in", f"w 0 red {total}#out {L.at[38, 89]}"]
     from fk.api import read_terrain
     L.check(read_terrain(HERE + "/fulgora_ground.txt").blocking())
-    n = L.write("fulgora"); print(dict(n)); G.report()
+    n = L.write("fulgora"); L.write("fulgora0", lambda k, e: e["tag"].startswith("yard") or any(t in k for t in ("gold.belt", "electric-pole", "combinator"))); print(dict(n)); G.report()
