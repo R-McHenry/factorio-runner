@@ -81,9 +81,11 @@ def crusher(h, x, y, up, kind, gives, dump=()):
     for i, g in enumerate(dump): h.hand(x + 2, y + 2 * i, E, g, (g, ">", LIMIT[g] - 1))
 def sixth(h):
     """a sixth assembler of rounds: 18 rails fire 12.7 a second and five made 12.9, so after any interruption the store never came back and the ship died of it. Long hands reach over to the explosives' belt."""
-    made(h, "assembling-machine-3", 15, 4, RND, [(S3, 4)]); h.hand(18, 4, W); h.hand(18, 5, W)
-    h.hand(13, 6, E, "explosives", name="long-handed-inserter"); h.hand(13, 5, W, RND, (RND, "<", LIMIT[RND]), name="long-handed-inserter")
-    for x, y in ((20, 4), (15, 1), (18, 1)): beacon(h, x, y)
+    made(h, "assembling-machine-3", 15, 4, RND, [(S3, 4)]); h.hand(18, 4, W, "steel-plate"); h.hand(18, 5, W, "steel-plate")
+    h.hand(13, 6, E, "explosives", name="long-handed-inserter"); h.hand(14, 5, W, RND, (RND, "<", LIMIT[RND])); h.belt((13, 5), (12, 5))      # from the side: onto the lane the explosives leave free
+    cable = made(h, "foundry", 15, -2, "casting-copper-cable", [(P3, 2), (S3, 2)], E); h.hand(15, 3, S, "copper-cable"); h.hand(17, 3, S, "copper-cable")      # its own cable: the belt's lane is spent
+    for x, y in ((20, 4), (20, 1)): beacon(h, x, y)
+    return cable
 def works(h):
     # ---- catching (four carbonic: with three the works starved past half way at 190 km/s, one metallic is plenty): collectors in the pocket west of the works, mouths west. chunk belts: carbon above (y -6), metal and oxide a lane each below (y 6)
     for y, k in ((-9, "carbonic"), (-6, "carbonic"), (-3, "carbonic"), (0, "carbonic"), (3, "metallic"), (6, "oxide")):
@@ -139,7 +141,7 @@ def works(h):
     beacon(h, 11, 24)
     P["cable"] = made(h, "foundry", 20, 16, "casting-copper-cable", F4, E); h.hand(21, 21, S, "copper-cable"); h.hand(23, 21, S, "copper-cable")
     for y in (16, 18): h.hand(19, y, W, "copper-cable")                    # a lane carries 120 a second and five assemblers want 150: more cable where the first ones have emptied it
-    P["steel"] = made(h, "foundry", 20, 24, "casting-steel", F4, E); h.hand(21, 23, N, "steel-plate"); h.hand(23, 23, N, "steel-plate"); beacon(h, 14, 24); beacon(h, 17, 24); beacon(h, 15, 27); sixth(h)
+    P["steel"] = made(h, "foundry", 20, 24, "casting-steel", F4, E); h.hand(21, 23, N, "steel-plate"); h.hand(23, 23, N, "steel-plate"); beacon(h, 14, 24); beacon(h, 17, 24); beacon(h, 15, 27); P["cable2"] = sixth(h)
     h.belt((23, 22), (18, 22), (18, 6), (19, 6), (19, 4)); beacon(h, 15, 21) if False else None
     for y in range(14, 31): h.put("stone-wall", 26, y); h.put("stone-wall", 27, y)          # a rampart: what drifts in from starboard breaks on it and not on the foundries; the hub puts it up again
     for x, y0, y1 in ((-25, 24, 30), (-24, 24, 30), (-25, 34, 39), (-24, 34, 39), (-22, 40, 50), (-21, 40, 50), (21, 41, 50), (22, 41, 50)):       # the same at the port side and beside the outer engines, which are hit first of all
@@ -163,7 +165,7 @@ def lines(h, P, y0, n, order):
     h.put("substation", FU[0] + 2, FU[1]); h.put("substation", OX[0] + 1, OX[1])          # the pumps hang on a wire from the hub, which reaches no further
     lane = {(-9, -1), (-7, -1), (-8, 5), *((-8, y) for y in range(5, 10)), *((-9, y) for y in (-2, 0, 2, 5, 6, 7, 8, 9))}      # kept for what the chemical plants give
     def water(): h.join("water", P["ice"]["water"], P["exp"]["water"], P["coal"]["water"], P["ox"]["water"], avoid=lane); h.join("water", (-11, 2), avoid=lane | {(-10, 1)}); h.join("water", P["fu"]["water"], avoid=lane)
-    todo = dict(water=water, copper=lambda: h.join("copper", P["cu"]["copper"], P["cable"]["copper"]), iron=lambda: (h.join("iron", P["fe"]["iron"], (7, 11)), h.join("iron", P["plate"]["iron"], P["steel"]["iron"])),
+    todo = dict(water=water, copper=lambda: h.join("copper", P["cu"]["copper"], P["cable"]["copper"], P["cable2"]["copper"]), iron=lambda: (h.join("iron", P["fe"]["iron"], (7, 11)), h.join("iron", P["plate"]["iron"], P["steel"]["iron"])),
                 ox=lambda: h.join("ox0", P["ox"]["ox"], [((OX[0], OX[1] - 1), S)], box=(-25, -10, 27, y0 - 1)), fuel=lambda: h.join("fuel0", P["fu"]["fuel"], [((FU[0], FU[1] - 1), S)]),
                 cold=lambda: (h.join("cold", P["cool"]["cold"], *P["cold"], box=(-24, 25, 27, y0 - 1)), h.join("cold", P["barrel"], box=(-24, 25, 27, y0 - 1))), hot=lambda: h.join("hot", *P["hot"], P["cool"]["hot"], box=(-24, 23, 27, y0 - 1)))
     for k in order: todo[k]()
