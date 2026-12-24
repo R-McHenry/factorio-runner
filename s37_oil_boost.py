@@ -48,3 +48,14 @@ def rocket_stop():
     print(lua("for _,q in pairs{{102.5,91.5},{107.5,91.5}} do local e=S.find_entities_filtered{type='logistic-container',position=q,radius=.4}[1] P(e and e.name, e and e.order_upgrade{target='iron-chest',force=F}) end"))
     print(lua("local k=0 local seen={} for _,t in pairs(game.train_manager.get_trains{}) do local s=t.get_schedule() if not seen[s.group] then seen[s.group]=true local L=s.get_interrupts() for _,i in pairs(L) do if i.name=='fuel' then i.conditions={{type='fuel_item_count_any',compare_type='and',condition={first_signal={type='item',name='coal'},constant=12,comparator='<'}},{type='fuel_item_count_any',compare_type='and',condition={first_signal={type='item',name='rocket-fuel'},constant=3,comparator='<'}}} k=k+1 end end s.set_interrupts(L) end end P('groups',k)"))
     chores()
+def crude_home():
+    """the west has 25,000 petroleum and 18,000 light oil in its tanks: all crude goes to the oil works for now"""
+    return calls("Crude", [("Crude oil", "full", 120), ("Oil works", "empty", 60)])
+def beacons(n=2):
+    """beacons at the best places by the southern wells, two speed modules in each"""
+    got, hits = beacon_spots(n); p = Plan("well beacons")
+    for x, y in got: p.add("beacon", math.floor(x)-1, math.floor(y)-1)
+    print(got, standing(p)); p.place(); stockup({"beacon": n, "speed-module": 2*n, "medium-electric-pole": 3, "repair-pack": 50, "explosive-rocket": 600, "construction-robot": 20}, maxmin=1)
+    build((180, 243), stay=6)
+    lua("for _,e in pairs(S.find_entities_filtered{name='beacon'}) do local i=e.get_module_inventory() if i.is_empty() then S.create_entity{name='item-request-proxy',position=e.position,force=F,target=e,modules={{id={name='speed-module'},items={in_inventory={{inventory=i.index,stack=0,count=1},{inventory=i.index,stack=1,count=1}}}}}} end end P(1)"); run(600)
+    return jl("R={} for _,e in pairs(S.find_entities_filtered{name={'beacon','pumpjack'}}) do R[#R+1]={e.name,e.position.x,e.position.y,e.status,e.get_module_inventory().get_item_count(),e.type=='mining-drill' and e.speed_bonus or 0} end")

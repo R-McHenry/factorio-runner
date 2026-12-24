@@ -7,3 +7,17 @@ def flows(how="ten_minutes"): return jl("R={} for _,st in pairs{'iron-plate','co
 def goods(): return jl("R={} for _,st in pairs(game.train_manager.get_train_stops{surface=S}) do if not st.backer_name:find('Depot') then local c={} for _,d in pairs(S.find_entities_filtered{type={'container','logistic-container'},area={{st.position.x-6,st.position.y-24},{st.position.x+10,st.position.y+24}}}) do for _,v in pairs(d.get_inventory(1).get_contents()) do c[v.name]=(c[v.name] or 0)+v.count end end R[st.backer_name..' '..math.floor(st.position.x)]=c end end")
 def look():
     print(furnaces(), watts(), f"{tick()/3600:.0f}"); [print("  ", *t) for t in trains()]; print(lack()); print(flows())
+def missing(*recipes):
+    """what each stopped machine on these recipes lacks: recipe, place, status, {item: n}"""
+    q = "{" + ",".join(f"['{r}']=true" for r in recipes) + "}"
+    return jl(f"R={{}} local Q={q} for _,d in pairs(S.find_entities_filtered{{type='assembling-machine'}}) do local r=d.get_recipe() if r and Q[r.name] then local c={{}} local f=d.get_fluid_contents() for _,i in pairs(r.ingredients) do local n=i.type=='fluid' and math.floor(f[i.name] or 0) or d.get_inventory(defines.inventory.crafter_input).get_item_count(i.name) if n<i.amount then c[i.name]=n end end R[#R+1]={{r.name:sub(1,14),d.position.x,d.position.y,d.status,c}} end end")
+def chart(x0, y0, x1, y1):
+    """a small letter map: belts by direction, hands i, poles o, chests c, pipes p, the rest by first letter"""
+    E_ = jl(f"R={{}} for _,e in pairs(S.find_entities_filtered{{area={{{{{x0},{y0}}},{{{x1},{y1}}}}}}}) do if e.force==F or e.type=='cliff' then local b=e.bounding_box R[#R+1]={{e.type,math.floor(b.left_top.x+.3),math.floor(b.left_top.y+.3),math.ceil(b.right_bottom.x-.3),math.ceil(b.right_bottom.y-.3),e.direction,e.name}} end end")
+    G = [["."]*(x1-x0) for _ in range(y1-y0)]
+    A = {0: "^", 4: ">", 8: "v", 12: "<"}
+    for t, a, b, c, d, r, n in E_:
+        ch = {"transport-belt": A.get(r, "?"), "inserter": "i", "electric-pole": "o", "container": "c", "logistic-container": "c", "pipe": "p", "pipe-to-ground": "u", "underground-belt": "n", "splitter": "s", "straight-rail": "=", "curved-rail-a": "=", "curved-rail-b": "="}.get(t, n[0].upper())
+        for y in range(max(b, y0), min(d, y1)):
+            for x in range(max(a, x0), min(c, x1)): G[y-y0][x-x0] = ch
+    print("x", x0); [print(f"{y0+i:5d} "+"".join(r)) for i, r in enumerate(G)]
