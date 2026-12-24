@@ -41,3 +41,4 @@ for d in 'NESW':
     for k in range(3): hand(g, LR2[0] + dx * (1 + 4 * k), LR2[1] + dy * (1 + 4 * k), OPP[d]); W.add(g, 'lab', LR2[0] + dx * (3 + 4 * k), LR2[1] + dy * (3 + 4 * k))
 W.autopole(g)
 job('job_labs', R2, 'W', 'lab', 14)
+job('job_solarb', R4, 'W', 'solar-panel', 40, mach=A2)

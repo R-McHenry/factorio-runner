@@ -62,6 +62,11 @@ game --file platform.lua create name=ship
     when made requester-chest >= 5
     paste out/engworks.fkp @0,0 ghosts
     paste out/blueworks.fkp @0,0 ghosts
+    when made requester-chest >= 10
+    decon 32,-4,32,-4
+    decon 29,-5,31,-3
+    decon 28,-4,28,-4
+    paste out/job_solarb.fkp @0,0 ghosts
   ]
   [ at +4m
     paste out/cu_north.fkp @0,0 ghosts
