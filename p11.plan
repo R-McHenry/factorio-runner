@@ -1,0 +1,10 @@
+# with number 4 gone: the tungsten field. Runs on while things are drawn; what was done live is listed in NOTES.md
+from free4
+[ (
+[ at +5400m
+  save p11
+  stop
+]
+[ on kee1 repeat 1m when alert no-research do research weapon-shooting-speed-4 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 mining-productivity-3 research-speed-4 inserter-capacity-bonus-1 inserter-capacity-bonus-2 worker-robots-speed-3
+] ) ]
+end +6000m
