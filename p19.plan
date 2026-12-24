@@ -19,6 +19,10 @@ paste out/_shop_floor.fkp @0,0 ghosts
 [
   decon -23,-118,-23,-118
   at +1m
+  paste out/_m_pack.fkp @0,0 ghosts
+  when have space-platform-starter-pack >= 1
+  decon -23,-118,-23,-118
+  at +1m
   paste out/_m_floor2.fkp @0,0 ghosts
   when have space-platform-foundation >= 520
   decon -23,-118,-23,-118

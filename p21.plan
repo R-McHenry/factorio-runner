@@ -1,0 +1,16 @@
+# Swift is built in one go and flies to Nauvis; there the silo lifts the spidertron into her hub
+from p20
+game --file lua/ask.lua hub=swift ice=200:200
+game --file lua/wren_floor.lua name=swift
+paste out/wren.fkp @0,0 ghosts on platform-3
+n2b: paste out/n2b_silo.fkp @0,0 ghosts force on nauvis
+on helm repeat 2m when time < 300h do game --file lua/helm.lua name=swift -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+on way repeat 1m when time < 300h do game --file lua/where.lua
+on leave repeat 1m when time < 300h do game --file lua/depart.lua name=swift to=nauvis firearm-magazine=600 ice=20 ghosts=0
+on hands repeat 2m when time < 300h do game --file spider.lua requests clear unit=kit-spider
+on trash repeat 2m when time < 300h do game --file spider.lua trash unrequested=yes
+on near repeat 2m when built n2b do game --file spider.lua go 10,22
+on board repeat 1m when built n2b do game --file spider.lua board x=10 y=15 surface=nauvis ship=swift
+on up repeat 1m when built n2b do game --file lua/up.lua surface=nauvis x=10 y=15 platform=swift
+on hop repeat 1m when time < 300h do game --file lua/hop.lua name=swift from=nauvis to=vulcanus spidertron=1 firearm-magazine=1450 ice=40
+end +2400m
