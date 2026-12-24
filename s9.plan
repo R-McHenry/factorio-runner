@@ -8,6 +8,7 @@ on plas repeat 4m when have plastic-bar < 150 do recipe @14,69 biochamber biopla
 on sulf repeat 5m when have sulfur < 60 and have plastic-bar >= 150 do recipe @14,69 biochamber biosulfur
 request @60,95 requester-chest iron-plate=50 iron-gear-wheel=30 electronic-circuit=30 transport-belt=8 steel-plate=10 pipe=20
 [ # packs laid by
+  when built sm
   decon 58,76,58,76
   paste out/packs.fkp @0,0 ghosts
 ]
@@ -15,7 +16,7 @@ on fu49 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @49,92
 on fu51 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @51,92
 on fu53 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @53,92
 on fu55 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @55,92
-on keep repeat 1m when alert no-research do research research-speed-1 research-speed-2 worker-robots-speed-2 worker-robots-storage-2 mining-productivity-1
+on keep repeat 1m when alert no-research do research worker-robots-speed-2 research-speed-1 research-speed-2 worker-robots-speed-2 worker-robots-storage-2 mining-productivity-1
 on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
 [ # the jellynut round
   game --file lua/take.lua item=jellynut-seed box=23,91,23,91
@@ -1742,79 +1743,356 @@ on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
   game --file lua/spider.lua go 84,119
   at +6s
   game --file lua/unload.lua
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua
 ]
+on fs98 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,98
+on fs100 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,100
+on fs102 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,102
+on fs104 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,104
+on fs106 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,106
+on fs108 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,108
+on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
 [ # parts for the workshops, one after the other
+  request @50,95 requester-chest iron-plate=100 copper-plate=100 stone=50
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h34: paste fast-inserter @49,95 E ghosts
+  when built h34
+  recipe @47,95 assembling-machine-1 stone-furnace
+  when have stone-furnace >= 9
+  request @50,95 requester-chest iron-plate=100 copper-plate=100 steel-plate=60
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h35: paste fast-inserter @49,95 E ghosts
+  when built h35
+  recipe @47,95 assembling-machine-1 steel-chest
+  when have steel-chest >= 2
+  request @50,95 requester-chest iron-plate=100 copper-plate=100 steel-chest=2 electronic-circuit=10 advanced-circuit=2
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h36: paste fast-inserter @49,95 E ghosts
+  when built h36
+  recipe @47,95 assembling-machine-1 storage-chest
+  when have storage-chest >= 2
+  decon 17,84,18,84
+  at +1m
+  sm: paste out/smelt.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  request @50,95 requester-chest iron-plate=100 copper-plate=100
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h37: paste fast-inserter @49,95 E ghosts
+  when built h37
+  recipe @47,95 assembling-machine-1 iron-gear-wheel
+  when built sm
+  carry rocket-fuel 3 in @19,98
+  carry rocket-fuel 3 in @19,100
+  carry rocket-fuel 3 in @19,102
+  carry rocket-fuel 3 in @19,104
+  carry rocket-fuel 3 in @19,106
+  carry rocket-fuel 3 in @19,108
+  carry rocket-fuel 3 in @19,110
+  at +10m
+  decon 67,115,67,115
   when have iron-gear-wheel >= 150
   request @50,95 requester-chest iron-plate=100 copper-plate=100 iron-gear-wheel=30 electronic-circuit=20
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h20: paste fast-inserter @49,95 E ghosts
-  when built h20
+  h38: paste fast-inserter @49,95 E ghosts
+  when built h38
   recipe @47,95 assembling-machine-1 assembling-machine-1
   when have assembling-machine-1 >= 8
   request @50,95 requester-chest iron-plate=100 copper-plate=100 iron-gear-wheel=30 electronic-circuit=20 steel-plate=20 assembling-machine-1=7
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h21: paste fast-inserter @49,95 E ghosts
-  when built h21
+  h39: paste fast-inserter @49,95 E ghosts
+  when built h39
   recipe @47,95 assembling-machine-1 assembling-machine-2
   when have assembling-machine-2 >= 6
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h22: paste fast-inserter @49,95 E ghosts
-  when built h22
+  h40: paste fast-inserter @49,95 E ghosts
+  when built h40
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   when have iron-gear-wheel >= 100
   request @50,95 requester-chest iron-plate=100 copper-plate=100 iron-gear-wheel=10 electronic-circuit=10 steel-plate=10 pipe=10
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h23: paste fast-inserter @49,95 E ghosts
-  when built h23
+  h41: paste fast-inserter @49,95 E ghosts
+  when built h41
   recipe @47,95 assembling-machine-1 chemical-plant
   when have chemical-plant >= 1
   request @50,95 requester-chest iron-plate=100 copper-plate=100 steel-plate=60
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h24: paste fast-inserter @49,95 E ghosts
-  when built h24
+  h42: paste fast-inserter @49,95 E ghosts
+  when built h42
   recipe @47,95 assembling-machine-1 steel-chest
   when have steel-chest >= 7
   request @50,95 requester-chest iron-plate=100 copper-plate=100 steel-chest=7 electronic-circuit=30 advanced-circuit=7
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h25: paste fast-inserter @49,95 E ghosts
-  when built h25
+  h43: paste fast-inserter @49,95 E ghosts
+  when built h43
   recipe @47,95 assembling-machine-1 storage-chest
   when have storage-chest >= 7
   request @50,95 requester-chest iron-plate=100 copper-plate=100 pipe=20
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h26: paste fast-inserter @49,95 E ghosts
-  when built h26
+  h44: paste fast-inserter @49,95 E ghosts
+  when built h44
   recipe @47,95 assembling-machine-1 pipe-to-ground
   when have pipe-to-ground >= 2
   request @50,95 requester-chest iron-plate=100 copper-plate=100 inserter=8 electronic-circuit=20
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h27: paste fast-inserter @49,95 E ghosts
-  when built h27
+  h45: paste fast-inserter @49,95 E ghosts
+  when built h45
   recipe @47,95 assembling-machine-1 fast-inserter
   when have fast-inserter >= 10
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h28: paste fast-inserter @49,95 E ghosts
-  when built h28
+  h46: paste fast-inserter @49,95 E ghosts
+  when built h46
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   at +10s
   co: paste out/conc.fkp @0,0 ghosts
@@ -1825,40 +2103,40 @@ on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h29: paste fast-inserter @49,95 E ghosts
-  when built h29
+  h47: paste fast-inserter @49,95 E ghosts
+  when built h47
   recipe @47,95 assembling-machine-1 stone-furnace
   when have stone-furnace >= 6
   request @50,95 requester-chest iron-plate=100 copper-plate=100 stone-furnace=6 pipe=20
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h30: paste fast-inserter @49,95 E ghosts
-  when built h30
+  h48: paste fast-inserter @49,95 E ghosts
+  when built h48
   recipe @47,95 assembling-machine-1 boiler
   when have boiler >= 4
   request @50,95 requester-chest iron-plate=100 copper-plate=100 boiler=4 heat-pipe=10 concrete=40
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h31: paste fast-inserter @49,95 E ghosts
-  when built h31
+  h49: paste fast-inserter @49,95 E ghosts
+  when built h49
   recipe @47,95 assembling-machine-1 heating-tower
   when have heating-tower >= 2
   request @50,95 requester-chest iron-plate=100 copper-plate=100 iron-gear-wheel=30 electronic-circuit=20 steel-plate=10 assembling-machine-1=1
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h32: paste fast-inserter @49,95 E ghosts
-  when built h32
+  h50: paste fast-inserter @49,95 E ghosts
+  when built h50
   recipe @47,95 assembling-machine-1 assembling-machine-2
   when have assembling-machine-2 >= 1
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h33: paste fast-inserter @49,95 E ghosts
-  when built h33
+  h51: paste fast-inserter @49,95 E ghosts
+  when built h51
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   request @30,64 requester-chest jellynut=150
   bu: paste out/burn.fkp @0,0 ghosts
@@ -1879,20 +2157,22 @@ on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h34: paste fast-inserter @49,95 E ghosts
-  when built h34
+  h52: paste fast-inserter @49,95 E ghosts
+  when built h52
   recipe @47,95 assembling-machine-1 rocket-silo
   when have rocket-silo >= 1
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h35: paste fast-inserter @49,95 E ghosts
-  when built h35
+  h53: paste fast-inserter @49,95 E ghosts
+  when built h53
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   si: paste out/silo.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  fo: paste out/found.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   when built si
   save s9
 ]
-end +480m
+end +540m

@@ -217,11 +217,19 @@ l = Lay("ytap"); l.put(IN, 42, 112, "W", **filt("yumako"), **when("yumako", "<",
 
 l = Lay("burn")      # two heating towers: the ring's rejects burn before the stores choke on them; and one press works whatever fruit nobody wants, for its SEEDS (unprocessed fruit rots and the farm runs out of trees), its jelly burns
 l.put("heating-tower", -1, 74); l.put(IN, 1, 75, "E", **filt("spoilage"), **when("spoilage", ">", 5000))
-l.put(A2, 33, 64, recipe="jellynut-processing"); l.put(IN, 31, 64, "W", **filt("jellynut"), **when("jellynut", ">", 150))
+l.put(A2, 33, 64, recipe="jellynut-processing"); l.put(IN, 31, 64, "W", **filt("jellynut"), **when("jellynut", ">", 40))
 l.put(FI, 35, 64, "W", **filt("jelly", "spoilage")); l.put(IC, 36, 64); l.put(FI, 37, 64, "W"); l.put("heating-tower", 39, 64); l.put(IN, 35, 63, "W", **filt("jellynut-seed")); l.put(SC, 36, 63, **ask(jellynut_seed=1)); l.poles(); l.save()
 l = Lay("packs")      # five hundred and more of each pack laid by for logistic-system, before the benches' request chests go to the silo's workshops
 for x, y, s, n in ((53, 107, "N", "automation"), (52, 108, "W", "automation"), (63, 107, "N", "logistic"), (62, 108, "W", "logistic"), (58, 102, "E", "logistic"), (78, 121, "N", "chemical"), (77, 122, "W", "chemical"), (72, 117, "S", "chemical")): l.put(IN, x, y, s, over=True, **when(f"{n}-science-pack", "<", 540))
 l.save()
+l = Lay("smelt")      # copper melted beside its own chambers: the ore belt turns south past seven furnaces, robots fetch only plates, from a chest beside the circuit bench
+l.belt((16, 84), (16, 111), over=True); l.put(IN, 16, 112, "N", **filt("spoilage")); l.put(SC, 16, 113, **ask(spoilage=1)); l.belt((21, 97), (21, 112)); l.belt((21, 112), (32, 112), over=True)
+l.put(FI, 33, 112, "W"); l.put(SC, 34, 112, **ask(copper_plate=1))
+for q in range(98, 111, 2): l.put("stone-furnace", 19, q); l.put(IN, 17, q, "W", **filt("copper-ore")); l.put(IN, 20, q, "W", **when("copper-plate", "<", 3000))
+l.poles(); l.save()
+l = Lay("found")      # platform foundations: plates to cable to foundations, one requester for both
+l.put(RQ, 50, 49, **ask(copper_plate=100, steel_plate=100)); l.put(IN, 50, 48, "S", **filt("copper-plate")); l.put(A2, 49, 46, recipe="copper-cable"); l.put(FI, 51, 46, "W"); l.put(A2, 53, 46, recipe="space-platform-foundation")
+l.put(IN, 51, 49, "W", **filt("steel-plate")); l.put(IC, 52, 49); l.put(IN, 52, 48, "S"); l.put(IN, 55, 46, "W", **when("space-platform-foundation", "<", 300)); l.put(SC, 56, 46, **ask(space_platform_foundation=1)); l.poles(); l.save()
 l = Lay("pad"); l.put("cargo-landing-pad", 38, 46); l.save()
 l = Lay("labrq"); l.put(RQ, 58, 76, over=True, **ask(automation_science_pack=20, logistic_science_pack=20, chemical_science_pack=20, space_science_pack=20)); l.save()
 

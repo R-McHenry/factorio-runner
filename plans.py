@@ -134,18 +134,35 @@ plan("s8", "s7", stage8(H8), f"{int(H8 * 60)}m")
 
 def stage9(hours):
     return [FEED, CHEM, ["request @60,95 requester-chest iron-plate=50 iron-gear-wheel=30 electronic-circuit=30 transport-belt=8 steel-plate=10 pipe=20"],
-    block("packs laid by", ["  decon 58,76,58,76", "  paste out/packs.fkp @0,0 ghosts"]), [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)],
-    ["on keep repeat 1m when alert no-research do research research-speed-1 research-speed-2 worker-robots-speed-2 worker-robots-storage-2 mining-productivity-1", "on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65"],
+    block("packs laid by", ["  when built sm", "  decon 58,76,58,76", "  paste out/packs.fkp @0,0 ghosts"]), [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)],
+    ["on keep repeat 1m when alert no-research do research worker-robots-speed-2 research-speed-1 research-speed-2 worker-robots-speed-2 worker-robots-storage-2 mining-productivity-1", "on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65"],
     block("the jellynut round", courier(int(hours * 60 / 6.9))),
-    block("parts for the workshops, one after the other", ["  when have iron-gear-wheel >= 150"], mk("assembling-machine-1", 8, iron_gear_wheel=30, electronic_circuit=20), mk("assembling-machine-2", 6, iron_gear_wheel=30, electronic_circuit=20, steel_plate=20, assembling_machine_1=7), GEARS(), ["  when have iron-gear-wheel >= 100"],
+    [f"on fs{q} repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,{q}" for q in range(98, 111, 2)],
+    block("parts for the workshops, one after the other", mk("stone-furnace", 9, stone=50), mk("steel-chest", 2, steel_plate=60), mk("storage-chest", 2, steel_chest=2, electronic_circuit=10, advanced_circuit=2), ["  decon 17,84,18,84", "  at +1m"], paste("smelt", "sm"), GEARS(), ["  when built sm"] + [f"  carry rocket-fuel 3 in @19,{q}" for q in range(98, 111, 2)] + ["  at +10m", "  decon 67,115,67,115", "  when have iron-gear-wheel >= 150"], mk("assembling-machine-1", 8, iron_gear_wheel=30, electronic_circuit=20), mk("assembling-machine-2", 6, iron_gear_wheel=30, electronic_circuit=20, steel_plate=20, assembling_machine_1=7), GEARS(), ["  when have iron-gear-wheel >= 100"],
         mk("chemical-plant", 1, iron_gear_wheel=10, electronic_circuit=10, steel_plate=10, pipe=10), mk("steel-chest", 7, steel_plate=60), mk("storage-chest", 7, steel_chest=7, electronic_circuit=30, advanced_circuit=7), mk("pipe-to-ground", 2, pipe=20), mk("fast-inserter", 10, inserter=8, electronic_circuit=20), GEARS(),
         ["  at +10s"], paste("conc", "co"), ["  when built co", "  carry rocket-fuel 3 in @48,65"],
         mk("stone-furnace", 6, stone=30), mk("boiler", 4, stone_furnace=6, pipe=20), mk("heating-tower", 2, boiler=4, heat_pipe=10, concrete=40), mk("assembling-machine-2", 1, iron_gear_wheel=30, electronic_circuit=20, steel_plate=10, assembling_machine_1=1), GEARS(), ["  request @30,64 requester-chest jellynut=150"], paste("burn", "bu"), paste("yard", "ya"), ["  when have logistic-science-pack >= 520 and have chemical-science-pack >= 520", "  decon 60,105,60,105", "  decon 75,119,75,119", "  at +1m"], paste("lube"), paste("ee", "ee"), ["  when built ee",
         "  when have electric-engine-unit >= 230 and have processing-unit >= 200 and have concrete >= 1000 and have steel-plate >= 1050 and have iron-gear-wheel >= 150"],
-        mk("rocket-silo", 1, steel_plate=1000, processing_unit=200, electric_engine_unit=200, pipe=100, concrete=1000), GEARS(), paste("silo", "si"), ["  when built si", "  save s9"]),
+        mk("rocket-silo", 1, steel_plate=1000, processing_unit=200, electric_engine_unit=200, pipe=100, concrete=1000), GEARS(), paste("silo", "si"), paste("found", "fo"), ["  when built si", "  save s9"]),
     ]
 def stage9b(hours):      # goes on from t3: everything stands but the silo
     a = stage9(hours); b = a[-1]; j = next(k for k, x in enumerate(b) if x.strip().startswith("when have electric-engine-unit")); return a[:2] + a[3:-1] + [[b[0]] + b[j:]]
+def stage10(hours):      # real: the platform's goods, the flights, the pad, the packs down, the labs
+    M = "assembling-machine-1"
+    return [FEED, CHEM, [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)] + ["on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65"],
+    block("the jellynut round", courier(int(hours * 60 / 6.9))),
+    block("goods for the platform", mk("assembling-machine-1", 5, iron_gear_wheel=30, electronic_circuit=20), mk("assembling-machine-2", 5, iron_gear_wheel=30, electronic_circuit=20, steel_plate=20, assembling_machine_1=5), mk("fast-inserter", 4, inserter=8, electronic_circuit=20),
+        ["  when have electric-engine-unit >= 80", "  recipe @30,69 biochamber rocket-fuel"],
+        mk("cargo-landing-pad", 1, steel_plate=50, processing_unit=10, concrete=200), paste("pad", "pa"),
+        mk("asteroid-collector", 3, processing_unit=10, electric_engine_unit=16, low_density_structure=40), mk("crusher", 4, steel_plate=20, electric_engine_unit=20, low_density_structure=40), mk("solar-panel", 8, steel_plate=20, electronic_circuit=60), mk("electric-furnace", 2, steel_plate=20, advanced_circuit=10, stone_brick=20),
+        mk("gun-turret", 5, iron_gear_wheel=30), mk("iron-stick", 40), mk("medium-electric-pole", 12, iron_stick=20, steel_plate=20), GEARS(), ["  when have iron-gear-wheel >= 100", "  when have space-platform-foundation >= 60"], mk("space-platform-starter-pack", 1, steel_plate=40, processing_unit=20, space_platform_foundation=60), GEARS()),
+    ["on sup repeat 30s when made space-platform-starter-pack >= 1 do " + G("supply.lua").strip(), "on wir repeat 1m when research space-platform do " + G("wireup.lua surface=platform-1").strip(), "on col repeat 1m when research space-platform do " + G("collect.lua -3=carbonic+oxide 2=metallic").strip()],
+    block("the platform's layouts", ["  when research space-platform", "  at +1m"], PASTE),
+    block("packs down, labs", ["  when built pa", "  request @38,46 cargo-landing-pad space-science-pack=500", "  when have space-science-pack >= 100", "  save s10", "  decon 50,49,50,49", "  at +1m"], paste("labrq"), ["  research logistic-system", "  when research logistic-system", "  save s11"]),
+    ]
+PASTE = [f"  o{n}: paste out/orb{n}.fkp @0,0 ghosts on platform-1" for n in "gabc"]
+H10 = float(os.environ.get("H10", "14"))
+open(os.path.join(HERE, "s10.plan"), "w").write("\n".join(["from s9"] + sum(stage10(H10), []) + [f"end +{int(H10 * 60)}m", ""]))
 H9 = float(os.environ.get("H9", "7"))
 plan("s9", "s8", stage9(H9), f"{int(H9 * 60)}m")
 

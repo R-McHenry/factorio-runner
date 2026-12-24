@@ -6,6 +6,7 @@ on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,1
 on plas repeat 4m when have plastic-bar < 150 do recipe @14,69 biochamber bioplastic
 on sulf repeat 5m when have sulfur < 60 and have plastic-bar >= 150 do recipe @14,69 biochamber biosulfur
 [ # packs laid by
+  when built sm
   decon 58,76,58,76
   paste out/packs.fkp @0,0 ghosts
 ]
@@ -13,7 +14,7 @@ on fu49 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @49,92
 on fu51 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @51,92
 on fu53 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @53,92
 on fu55 repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @55,92
-on keep repeat 1m when alert no-research do research research-speed-1 research-speed-2 worker-robots-speed-2 worker-robots-storage-2 mining-productivity-1
+on keep repeat 1m when alert no-research do research worker-robots-speed-2 research-speed-1 research-speed-2 worker-robots-speed-2 worker-robots-storage-2 mining-productivity-1
 on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
 [ # the jellynut round
   game --file lua/take.lua item=jellynut-seed box=23,91,23,91
@@ -1316,24 +1317,33 @@ on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
   at +6s
   game --file lua/unload.lua
 ]
+on fs98 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,98
+on fs100 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,100
+on fs102 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,102
+on fs104 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,104
+on fs106 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,106
+on fs108 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,108
+on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
 [ # parts for the workshops, one after the other
   when have electric-engine-unit >= 230 and have processing-unit >= 200 and have concrete >= 1000 and have steel-plate >= 1050 and have iron-gear-wheel >= 150
   request @50,95 requester-chest iron-plate=100 copper-plate=100 steel-plate=1000 processing-unit=200 electric-engine-unit=200 pipe=100 concrete=1000
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h50: paste fast-inserter @49,95 E ghosts
-  when built h50
+  h72: paste fast-inserter @49,95 E ghosts
+  when built h72
   recipe @47,95 assembling-machine-1 rocket-silo
   when have rocket-silo >= 1
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h51: paste fast-inserter @49,95 E ghosts
-  when built h51
+  h73: paste fast-inserter @49,95 E ghosts
+  when built h73
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   si: paste out/silo.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  fo: paste out/found.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   when built si
   save s9
