@@ -27,7 +27,10 @@ d.put("c", "roboport", 122, 38); d.put("c", "roboport", 171, 41); d.put("c", "st
 SIL = (108, 26)
 d.put("silo", "rocket-silo", *SIL, attrs="recipe=rocket-part use_transitional_requests=true")
 d.put("silo", RQ, 108, 32, attrs=asks_attr({"low-density-structure": 20, "processing-unit": 20, "rocket-fuel": 20})); d.put("silo", "fast-inserter", 108, 31, "S")
-d.put("pad", "cargo-landing-pad", 165, 24)
+d.put("pad", "cargo-landing-pad", 164, 24)      # it snaps to even tiles
+# the second pumpjack, on a little grid of its own
+J = Draw("wj_"); J.put("j", "pumpjack", 107, -37, "S"); J.put("j", "medium-electric-pole", 105, -39); J.put("j", "solar-panel", 103, -39); J.put("j", "solar-panel", 106, -41)
+for x, y in ((106, -35), (106, -34), (106, -33), (105, -33), (104, -33)): d.put("c", "pipe", x, y)
 d.put("c", "assembling-machine-2", 117, 30, "S", "recipe=processing-unit")
 # the acid is tapped where two undergrounds of the trunk meet: the eastern one gives its cell to a pipe and moves one on
 for x in (115, 137): d.put("tap", "pipe", x, 33); d.put("tap", "pipe-to-ground", x + 1, 33, "W")
@@ -51,10 +54,21 @@ if __name__ == "__main__":
     if c := cells(only(pipes, {k for k, e in pipes.entities.items() if e.name == "pipe"})) & near: print("PIPES TOUCH", sorted(c))
     if c := cells(pipes) & (cells(hand) | cells(W)): print("CLASH pipes", sorted(c)[:9])
     if c := cells(pipes) & hard: print("PIPES IN LAVA", sorted(c)[:9])
-    new = merge(hand, pipes); w = merge(W, new)
+    new = merge(hand, pipes); w = merge(W, new); jacks = {k for k, e in w.entities.items() if min(tuple(c)[1] for c in w.cells(CAT, e)) < -30}; aside = only(w, jacks); w = only(w, set(w.entities) - jacks)      # nothing of the wells joins the works' wires
     c = place_poles(w, pole="medium-electric-pole", standing=[k for k, e in w.entities.items() if is_pole(e)], keep_off=frozenset(hard))
     for f in c.findings: print("   ", "warn" if f.warning else "POLE", f.code, f.where, f.msg[:200])
-    w = merge(w, flat(c.layout, "wq_")); old = set(W.entities); new = only(w, set(w.entities) - old)
+    w = merge(merge(merge(w, flat(c.layout, "wq_")), aside), J.layout()); old = set(W.entities); new = only(w, set(w.entities) - old)
     part = lambda p: {k for k in new.entities if k.startswith(f"+w/w_{p}_")}
     si, pa = part("silo"), part("pad"); save(only(new, si), "town_silo"); save(only(new, pa), "town_pad"); save(only(new, set(new.entities) - si - pa), "town"); write_layout(w, os.path.join(OUT, "world_town.fkp"))
     print("rocks under it", len(cells(new) & rock))
+    # ---- the orders of the two plans
+    lifts = [f"decon {x},{y},{x},{y} on vulcanus" for x, y in sorted(min(tuple(c) for c in CAMP.cells(CAT, CAMP.entities[k])) for k in LIFT)]
+    chests = [(159, 62), (172, 58)]      # plates and stone of the first camp: opened to the robots
+    pv = Draw("x_")
+    for x, y in chests: pv.put("c", PV, x, y)
+    save(pv.layout(), "town_open")
+    BILL = {l.item: int(l.count) for l in bill_of(merge(new, pv.layout())).lines}; json.dump(BILL, open(os.path.join(OUT, "town_bill.json"), "w"))
+    open(os.path.join(HERE, "town_bench.plan"), "w").write("\n".join(["# BENCH, free: the camp and the town on our own Vulcanus, everything given; do the works run?", "from start",
+        "[ game --file lua/bench_vulcan.lua make", "  at +10s", "  paste out/camp.fkp @0,0 ghosts on vulcanus", "  game --file lua/bench_vulcan.lua build", "  at +1m"] + ["  " + l for l in lifts] + [f"  decon {x},{y},{x},{y} on vulcanus" for x, y in chests] +
+        ["  game --file lua/bench_vulcan.lua build", "  at +10s"] + [f"  paste out/{f}.fkp @0,0 ghosts on vulcanus" for f in ("town", "town_open", "town_pad", "town_silo")] +
+        ["  game --file lua/bench_vulcan.lua build", "  game --file lua/bench_vulcan.lua fill", "  game --file lua/bench_vulcan.lua town", "]", "end 40h", ""]))

@@ -1,0 +1,22 @@
+# BENCH, free: the camp and the town on our own Vulcanus, everything given; do the works run?
+from start
+[ game --file lua/bench_vulcan.lua make
+  at +10s
+  paste out/camp.fkp @0,0 ghosts on vulcanus
+  game --file lua/bench_vulcan.lua build
+  at +1m
+  decon 115,33,115,33 on vulcanus
+  decon 137,33,137,33 on vulcanus
+  decon 159,62,159,62 on vulcanus
+  decon 172,58,172,58 on vulcanus
+  game --file lua/bench_vulcan.lua build
+  at +10s
+  paste out/town.fkp @0,0 ghosts on vulcanus
+  paste out/town_open.fkp @0,0 ghosts on vulcanus
+  paste out/town_pad.fkp @0,0 ghosts on vulcanus
+  paste out/town_silo.fkp @0,0 ghosts on vulcanus
+  game --file lua/bench_vulcan.lua build
+  game --file lua/bench_vulcan.lua fill
+  game --file lua/bench_vulcan.lua town
+]
+end 40h

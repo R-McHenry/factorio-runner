@@ -1,16 +1,19 @@
 fkp 3 flat
 cover w
 w 0 copper +w/wq__power_p0 +w/wq__power_p9
-w 0 copper +w/wq__power_p0 +w/wq__power_p10
+w 0 copper +w/wq__power_p0 +w/wq__power_p11
 w 0 copper +w/wq__power_p1 +w/wq__power_p2
-w 0 copper +w/wq__power_p1 +w/wq__power_p3
-w 0 copper +w/wq__power_p1 +w/wq__power_p14
-w 0 copper +w/wq__power_p4 +w/wq__power_p11
-w 0 copper +w/wq__power_p4 +w/wq__power_p13
+w 0 copper +w/wq__power_p1 +w/wq__power_p10
+w 0 copper +w/wq__power_p1 +w/wq__power_p15
+w 0 copper +w/wq__power_p3 +w/wq__power_p10
+w 0 copper +w/wq__power_p3 +w/wq__power_p16
+w 0 copper +w/wq__power_p4 +w/wq__power_p12
+w 0 copper +w/wq__power_p4 +w/wq__power_p14
 w 0 copper +w/wq__power_p5 +w/wq__power_p7
 w 0 copper +w/wq__power_p6 +w/wq__power_p7
 w 0 copper +w/wq__power_p6 +w/wq__power_p8
-w 0 copper +w/wq__power_p10 +w/wq__power_p14
+w 0 copper +w/wq__power_p8 +w/wq__power_p16
+w 0 copper +w/wq__power_p11 +w/wq__power_p15
 e +w/w_c_0 requester-chest 135,23 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"calcite","quality":"normal","comparator":"=","count":50}]}]}'
 e +w/w_c_1 inserter 136,23 W
 e +w/w_c_2 inserter 139,26
@@ -76,7 +79,12 @@ e +w/w_c_61 roboport 122,38
 e +w/w_c_62 roboport 171,41
 e +w/w_c_63 storage-chest 125,40
 e +w/w_c_64 storage-chest 125,39
-e +w/w_c_65 assembling-machine-2 117,30 S recipe=processing-unit
+e +w/w_c_65 pipe 106,-35
+e +w/w_c_66 pipe 106,-34
+e +w/w_c_67 pipe 106,-33
+e +w/w_c_68 pipe 105,-33
+e +w/w_c_69 pipe 104,-33
+e +w/w_c_70 assembling-machine-2 117,30 S recipe=processing-unit
 e +w/w_tap_0 pipe 115,33
 e +w/w_tap_1 pipe-to-ground 116,33 W
 e +w/w_tap_2 pipe 137,33
@@ -93,6 +101,10 @@ e +w/w_tap_12 pipe 135,34
 e +w/w_tap_13 pipe 136,34
 e +w/w_tap_14 pipe 137,34
 e +w/w_tap_15 pipe 130,35
+e +w/wj_j_0 pumpjack 107,-37 S
+e +w/wj_j_1 medium-electric-pole 105,-39
+e +w/wj_j_2 solar-panel 103,-39
+e +w/wj_j_3 solar-panel 106,-41
 e +w/wp__copper_g0 pipe-to-ground 126,25 W
 e +w/wp__copper_g1 pipe-to-ground 134,25 E
 e +w/wp__copper_p0 pipe 134,24
@@ -147,15 +159,17 @@ e +w/wp_wc_m_m chemical-plant 127,37 recipe=steam-condensation
 e +w/wq__power_p0 medium-electric-pole 114,37 power=0
 e +w/wq__power_p1 medium-electric-pole 120,26 power=0
 e +w/wq__power_p2 medium-electric-pole 124,33 power=0
-e +w/wq__power_p3 medium-electric-pole 120,20 power=0
+e +w/wq__power_p3 medium-electric-pole 123,20 power=0
 e +w/wq__power_p4 medium-electric-pole 164,38 power=0
-e +w/wq__power_p5 medium-electric-pole 133,37 power=0
+e +w/wq__power_p5 medium-electric-pole 134,39 power=0
 e +w/wq__power_p6 medium-electric-pole 138,26 power=0
 e +w/wq__power_p7 medium-electric-pole 134,30 power=0
 e +w/wq__power_p8 medium-electric-pole 134,23 power=0
 e +w/wq__power_p9 medium-electric-pole 118,40 power=0
-e +w/wq__power_p10 medium-electric-pole 111,34 power=0
-e +w/wq__power_p11 medium-electric-pole 166,38 power=0
-e +w/wq__power_p12 medium-electric-pole 165,50 power=0
-e +w/wq__power_p13 medium-electric-pole 156,35 power=0
-e +w/wq__power_p14 medium-electric-pole 114,28 power=0
+e +w/wq__power_p10 medium-electric-pole 119,24 power=0
+e +w/wq__power_p11 medium-electric-pole 111,34 power=0
+e +w/wq__power_p12 medium-electric-pole 166,38 power=0
+e +w/wq__power_p13 medium-electric-pole 165,50 power=0
+e +w/wq__power_p14 medium-electric-pole 156,35 power=0
+e +w/wq__power_p15 medium-electric-pole 114,28 power=0
+e +w/wq__power_p16 medium-electric-pole 126,20 power=0

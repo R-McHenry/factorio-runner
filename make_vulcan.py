@@ -27,7 +27,7 @@ if __name__ == "__main__":
     H(172, 59, "S"); d.put("c", C, 172, 58); H(160, 62, "E"); d.put("c", C, 159, 62)      # stone; plates
     d.put("c", C, 153, 45); H(152, 45, "E"); H(148, 45, "E"); d.put("c", C, 147, 45); H(146, 45, "E"); H(142, 45, "E"); d.put("c", "storage-chest", 141, 45)      # ore and carbon > carbide > foundries
     H(136, 45, "W"); d.put("c", C, 135, 45)                             # barrels
-    for x, y in ((144, 41), (141, 41), (138, 41), (135, 41), (144, 38), (141, 38)): d.put("c", "solar-panel", x, y)
+    for x, y in ((144, 41), (141, 41), (138, 41)): d.put("c", "solar-panel", x, y)
     # the acid's trunk: undergrounds end to end from the geyser, south and then east; the router joins its end to the camp
     d.put("c", "pumpjack", 104, -35, "S"); bad = hard | rock
     def run(a, b, along):      # along: +1 step on y ("S") or x ("E"), pairs as long as they reach, ends on free ground
@@ -39,10 +39,14 @@ if __name__ == "__main__":
     keep_ = len(d.parts["c"])
     for row in range(33, 20, -1):      # the first row the eastward run can take
         try:
-            assert not any((x, row) in bad for x in (103, 104, 147, 148)) and (103, row - 1) not in bad; run((103, -33), (103, row - 1), "S"); d.put("c", "pipe", 103, row); run((104, row), (147, row), "E")
+            assert not any((x, row) in bad for x in (103, 104, 147, 148)) and (103, row - 1) not in bad; d.put("c", "pipe", 103, -33); run((103, -32), (103, row - 1), "S"); d.put("c", "pipe", 103, row); run((104, row), (147, row), "E")
             for y in range(row, 34): d.put("c", "pipe", 148, y)
             print("acid along y =", row); break
         except AssertionError: del d.parts["c"][keep_:]
     d.put("c", "roboport", 136, 37); d.put("c", "storage-chest", 139, 36)      # the camp's own robots set the foundries, out of the chest they come into
     lay = camp("camp.fk", "vp_", d, (132, 34, 177, 72)); hit = cells(lay) & rock; print("on rocks:", sorted(hit)[:12])
-    lay = poles(lay, "vc", keep=rect(103, -35, 105, -33)); save(lay, "camp"); write_layout(lay, os.path.join(OUT, "world_camp.fkp"))
+    jack = {k for k, e in lay.entities.items() if e.name == "pumpjack"}; rest = poles(only(lay, set(lay.entities) - jack), "vc", keep=rect(98, -40, 110, -31))
+    # the pumpjack lives on panels of its own, on no other wire: acid makes the steam, so a grid that sags would stop the acid and never come back (the town's bench did that)
+    j = Draw("vj_"); j.put("c", "medium-electric-pole", 102, -35)
+    for y in (-38, -35, -32): j.put("c", "solar-panel", 100, y)
+    lay = merge(merge(rest, only(lay, jack)), j.layout()); print("jack in hard:", sorted(cells(j.layout()) & hard)); save(lay, "camp"); write_layout(lay, os.path.join(OUT, "world_camp.fkp"))

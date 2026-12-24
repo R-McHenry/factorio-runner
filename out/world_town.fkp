@@ -1,43 +1,36 @@
 fkp 3 flat
 cover w
+w 0 copper +w/vc__power_p0 +w/vc__power_p1
 w 0 copper +w/vc__power_p0 +w/vc__power_p3
-w 0 copper +w/vc__power_p0 +w/vc__power_p20
-w 0 copper +w/vc__power_p1 +w/vc__power_p4
-w 0 copper +w/vc__power_p2 +w/vc__power_p5
-w 0 copper +w/vc__power_p2 +w/vc__power_p19
-w 0 copper +w/vc__power_p3 +w/vc__power_p7
-w 0 copper +w/vc__power_p3 +w/wq__power_p13
-w 0 copper +w/vc__power_p4 +w/vc__power_p20
-w 0 copper +w/vc__power_p4 +w/wq__power_p5
-w 0 copper +w/vc__power_p5 +w/vc__power_p6
-w 0 copper +w/vc__power_p7 +w/vc__power_p10
-w 0 copper +w/vc__power_p7 +w/vc__power_p19
-w 0 copper +w/vc__power_p8 +w/vc__power_p10
-w 0 copper +w/vc__power_p9 +w/vc__power_p11
-w 0 copper +w/vc__power_p11 +w/vc__power_p12
-w 0 copper +w/vc__power_p12 +w/vc__power_p13
-w 0 copper +w/vc__power_p13 +w/vc__power_p14
-w 0 copper +w/vc__power_p14 +w/vc__power_p15
-w 0 copper +w/vc__power_p15 +w/vc__power_p16
-w 0 copper +w/vc__power_p16 +w/wq__power_p3
-w 0 copper +w/vc__power_p16 +w/wq__power_p8
-w 0 copper +w/vc__power_p19 +w/wq__power_p12
+w 0 copper +w/vc__power_p1 +w/vc__power_p6
+w 0 copper +w/vc__power_p1 +w/wq__power_p14
+w 0 copper +w/vc__power_p2 +w/vc__power_p4
+w 0 copper +w/vc__power_p2 +w/vc__power_p10
+w 0 copper +w/vc__power_p3 +w/vc__power_p8
+w 0 copper +w/vc__power_p4 +w/vc__power_p5
+w 0 copper +w/vc__power_p6 +w/vc__power_p9
+w 0 copper +w/vc__power_p6 +w/vc__power_p10
+w 0 copper +w/vc__power_p7 +w/vc__power_p9
+w 0 copper +w/vc__power_p8 +w/wq__power_p5
+w 0 copper +w/vc__power_p10 +w/wq__power_p13
+w 0 copper +w/vj_c_0 +w/wj_j_1
 w 0 copper +w/wq__power_p0 +w/wq__power_p9
-w 0 copper +w/wq__power_p0 +w/wq__power_p10
+w 0 copper +w/wq__power_p0 +w/wq__power_p11
 w 0 copper +w/wq__power_p1 +w/wq__power_p2
-w 0 copper +w/wq__power_p1 +w/wq__power_p3
-w 0 copper +w/wq__power_p1 +w/wq__power_p14
-w 0 copper +w/wq__power_p3 +w/wq_vc__power_p16
-w 0 copper +w/wq__power_p4 +w/wq__power_p11
-w 0 copper +w/wq__power_p4 +w/wq__power_p13
+w 0 copper +w/wq__power_p1 +w/wq__power_p10
+w 0 copper +w/wq__power_p1 +w/wq__power_p15
+w 0 copper +w/wq__power_p3 +w/wq__power_p10
+w 0 copper +w/wq__power_p3 +w/wq__power_p16
+w 0 copper +w/wq__power_p4 +w/wq__power_p12
+w 0 copper +w/wq__power_p4 +w/wq__power_p14
 w 0 copper +w/wq__power_p5 +w/wq__power_p7
-w 0 copper +w/wq__power_p5 +w/wq_vc__power_p4
+w 0 copper +w/wq__power_p5 +w/wq_vc__power_p8
 w 0 copper +w/wq__power_p6 +w/wq__power_p7
 w 0 copper +w/wq__power_p6 +w/wq__power_p8
-w 0 copper +w/wq__power_p8 +w/wq_vc__power_p16
-w 0 copper +w/wq__power_p10 +w/wq__power_p14
-w 0 copper +w/wq__power_p12 +w/wq_vc__power_p19
-w 0 copper +w/wq__power_p13 +w/wq_vc__power_p3
+w 0 copper +w/wq__power_p8 +w/wq__power_p16
+w 0 copper +w/wq__power_p11 +w/wq__power_p15
+w 0 copper +w/wq__power_p13 +w/wq_vc__power_p10
+w 0 copper +w/wq__power_p14 +w/wq_vc__power_p1
 e +w/v_c_0 electric-mining-drill 170,70 W resource=calcite
 e +w/v_c_1 electric-mining-drill 166,70 E resource=calcite
 e +w/v_c_2 transport-belt 168,71
@@ -76,51 +69,45 @@ e +w/v_c_34 steel-chest 135,45
 e +w/v_c_35 solar-panel 144,41
 e +w/v_c_36 solar-panel 141,41
 e +w/v_c_37 solar-panel 138,41
-e +w/v_c_38 solar-panel 135,41
-e +w/v_c_39 solar-panel 144,38
-e +w/v_c_40 solar-panel 141,38
-e +w/v_c_41 pumpjack 104,-35 S
-e +w/v_c_42 pipe-to-ground 103,-33
-e +w/v_c_43 pipe-to-ground 103,-23 S
-e +w/v_c_44 pipe-to-ground 103,-22
-e +w/v_c_45 pipe-to-ground 103,-12 S
-e +w/v_c_46 pipe-to-ground 103,-11
-e +w/v_c_47 pipe-to-ground 103,-1 S
-e +w/v_c_48 pipe-to-ground 103,0
-e +w/v_c_49 pipe-to-ground 103,10 S
-e +w/v_c_50 pipe-to-ground 103,11
-e +w/v_c_51 pipe-to-ground 103,21 S
-e +w/v_c_52 pipe-to-ground 103,22
-e +w/v_c_53 pipe-to-ground 103,32 S
-e +w/v_c_54 pipe 103,33
-e +w/v_c_55 pipe-to-ground 104,33 W
-e +w/v_c_56 pipe-to-ground 114,33 E
-e +w/v_c_58 pipe-to-ground 125,33 E
-e +w/v_c_59 pipe-to-ground 126,33 W
-e +w/v_c_60 pipe-to-ground 136,33 E
-e +w/v_c_62 pipe-to-ground 147,33 E
-e +w/v_c_63 pipe 148,33
-e +w/v_c_64 roboport 136,37
-e +w/v_c_65 storage-chest 139,36
-e +w/vc__power_p0 medium-electric-pole 148,42 power=0
-e +w/vc__power_p1 medium-electric-pole 139,43 power=0
+e +w/v_c_38 pumpjack 104,-35 S
+e +w/v_c_39 pipe 103,-33
+e +w/v_c_40 pipe-to-ground 103,-32
+e +w/v_c_41 pipe-to-ground 103,-22 S
+e +w/v_c_42 pipe-to-ground 103,-21
+e +w/v_c_43 pipe-to-ground 103,-11 S
+e +w/v_c_44 pipe-to-ground 103,-10
+e +w/v_c_45 pipe-to-ground 103,0 S
+e +w/v_c_46 pipe-to-ground 103,1
+e +w/v_c_47 pipe-to-ground 103,11 S
+e +w/v_c_48 pipe-to-ground 103,12
+e +w/v_c_49 pipe-to-ground 103,22 S
+e +w/v_c_50 pipe-to-ground 103,23
+e +w/v_c_51 pipe-to-ground 103,32 S
+e +w/v_c_52 pipe 103,33
+e +w/v_c_53 pipe-to-ground 104,33 W
+e +w/v_c_54 pipe-to-ground 114,33 E
+e +w/v_c_56 pipe-to-ground 125,33 E
+e +w/v_c_57 pipe-to-ground 126,33 W
+e +w/v_c_58 pipe-to-ground 136,33 E
+e +w/v_c_60 pipe-to-ground 147,33 E
+e +w/v_c_61 pipe 148,33
+e +w/v_c_62 roboport 136,37
+e +w/v_c_63 storage-chest 139,36
+e +w/vc__power_p0 medium-electric-pole 145,43 power=0
+e +w/vc__power_p1 medium-electric-pole 154,43 power=0
 e +w/vc__power_p2 medium-electric-pole 167,57 power=0
-e +w/vc__power_p3 medium-electric-pole 154,43 power=0
-e +w/vc__power_p4 medium-electric-pole 139,39 power=0
-e +w/vc__power_p5 medium-electric-pole 169,59 power=0
-e +w/vc__power_p6 medium-electric-pole 166,67 power=0
-e +w/vc__power_p7 medium-electric-pole 157,49 power=0
-e +w/vc__power_p8 medium-electric-pole 157,59 power=0
-e +w/vc__power_p9 medium-electric-pole 107,-31 power=0
-e +w/vc__power_p10 medium-electric-pole 153,51 power=0
-e +w/vc__power_p11 medium-electric-pole 107,-22 power=0
-e +w/vc__power_p12 medium-electric-pole 111,-14 power=0
-e +w/vc__power_p13 medium-electric-pole 115,-6 power=0
-e +w/vc__power_p14 medium-electric-pole 119,2 power=0
-e +w/vc__power_p15 medium-electric-pole 123,10 power=0
-e +w/vc__power_p16 medium-electric-pole 127,18 power=0
-e +w/vc__power_p19 medium-electric-pole 163,49 power=0
-e +w/vc__power_p20 medium-electric-pole 144,34 power=0
+e +w/vc__power_p3 medium-electric-pole 139,43 power=0
+e +w/vc__power_p4 medium-electric-pole 169,59 power=0
+e +w/vc__power_p5 medium-electric-pole 166,67 power=0
+e +w/vc__power_p6 medium-electric-pole 157,49 power=0
+e +w/vc__power_p7 medium-electric-pole 157,59 power=0
+e +w/vc__power_p8 medium-electric-pole 140,39 power=0
+e +w/vc__power_p9 medium-electric-pole 153,51 power=0
+e +w/vc__power_p10 medium-electric-pole 163,49 power=0
+e +w/vj_c_0 medium-electric-pole 102,-35
+e +w/vj_c_1 solar-panel 100,-38
+e +w/vj_c_2 solar-panel 100,-35
+e +w/vj_c_3 solar-panel 100,-32
 e +w/vp__acid_g0 pipe-to-ground 150,42 S
 e +w/vp__acid_g1 pipe-to-ground 150,35
 e +w/vp__acid_g2 pipe-to-ground 164,52 S
@@ -259,8 +246,13 @@ e +w/w_c_61 roboport 122,38
 e +w/w_c_62 roboport 171,41
 e +w/w_c_63 storage-chest 125,40
 e +w/w_c_64 storage-chest 125,39
-e +w/w_c_65 assembling-machine-2 117,30 S recipe=processing-unit
-e +w/w_pad_0 cargo-landing-pad 165,24
+e +w/w_c_65 pipe 106,-35
+e +w/w_c_66 pipe 106,-34
+e +w/w_c_67 pipe 106,-33
+e +w/w_c_68 pipe 105,-33
+e +w/w_c_69 pipe 104,-33
+e +w/w_c_70 assembling-machine-2 117,30 S recipe=processing-unit
+e +w/w_pad_0 cargo-landing-pad 164,24
 e +w/w_silo_0 rocket-silo 108,26 recipe=rocket-part use_transitional_requests=true
 e +w/w_silo_1 requester-chest 108,32 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"=","count":20},{"index":2,"name":"processing-unit","quality":"normal","comparator":"=","count":20},{"index":3,"name":"rocket-fuel","quality":"normal","comparator":"=","count":20}]}]}'
 e +w/w_silo_2 fast-inserter 108,31 S
@@ -280,6 +272,10 @@ e +w/w_tap_12 pipe 135,34
 e +w/w_tap_13 pipe 136,34
 e +w/w_tap_14 pipe 137,34
 e +w/w_tap_15 pipe 130,35
+e +w/wj_j_0 pumpjack 107,-37 S
+e +w/wj_j_1 medium-electric-pole 105,-39
+e +w/wj_j_2 solar-panel 103,-39
+e +w/wj_j_3 solar-panel 106,-41
 e +w/wp__copper_g0 pipe-to-ground 126,25 W
 e +w/wp__copper_g1 pipe-to-ground 134,25 E
 e +w/wp__copper_p0 pipe 134,24
@@ -334,15 +330,17 @@ e +w/wp_wc_m_m chemical-plant 127,37 recipe=steam-condensation
 e +w/wq__power_p0 medium-electric-pole 114,37 power=0
 e +w/wq__power_p1 medium-electric-pole 120,26 power=0
 e +w/wq__power_p2 medium-electric-pole 124,33 power=0
-e +w/wq__power_p3 medium-electric-pole 120,20 power=0
+e +w/wq__power_p3 medium-electric-pole 123,20 power=0
 e +w/wq__power_p4 medium-electric-pole 164,38 power=0
-e +w/wq__power_p5 medium-electric-pole 133,37 power=0
+e +w/wq__power_p5 medium-electric-pole 134,39 power=0
 e +w/wq__power_p6 medium-electric-pole 138,26 power=0
 e +w/wq__power_p7 medium-electric-pole 134,30 power=0
 e +w/wq__power_p8 medium-electric-pole 134,23 power=0
 e +w/wq__power_p9 medium-electric-pole 118,40 power=0
-e +w/wq__power_p10 medium-electric-pole 111,34 power=0
-e +w/wq__power_p11 medium-electric-pole 166,38 power=0
-e +w/wq__power_p12 medium-electric-pole 165,50 power=0
-e +w/wq__power_p13 medium-electric-pole 156,35 power=0
-e +w/wq__power_p14 medium-electric-pole 114,28 power=0
+e +w/wq__power_p10 medium-electric-pole 119,24 power=0
+e +w/wq__power_p11 medium-electric-pole 111,34 power=0
+e +w/wq__power_p12 medium-electric-pole 166,38 power=0
+e +w/wq__power_p13 medium-electric-pole 165,50 power=0
+e +w/wq__power_p14 medium-electric-pole 156,35 power=0
+e +w/wq__power_p15 medium-electric-pole 114,28 power=0
+e +w/wq__power_p16 medium-electric-pole 126,20 power=0
