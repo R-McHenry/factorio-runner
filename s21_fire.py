@@ -41,7 +41,7 @@ def ring_n(r):
     beads(S, no | {c for k in S.e for c in tiles(*k)}, (190, 59), [(215, 59), (215, -72), (150, -72)], {2: [200, 180, 163]}, n=3, north=True); return S
 def ring_m(r):
     """The iron mine: the northern line goes on over it and down its eastern side."""
-    no = power.taken(r, 205, -110, 345, -10); S = Sheet2(); beads(S, no, (216, -72), [(322, -72), (322, -42)], {0: [246, 266, 300], 1: [-62, -46]}, n=3, north=True, east=True); return S
+    no = power.taken(r, 205, -110, 345, -10); S = Sheet2(); beads(S, no, (216, -72), [(216, -77), (322, -77), (322, -42)], {1: [246, 266, 300], 2: [-62, -46]}, n=3, north=True, east=True); return S
 def fuel_fix(r):
     """The bay as it is drawn now: s19f still has the one whose hands empty the locomotives."""
     S = coal_drop(); r.decon(121, 34, 122, 36, ["fast-inserter", "inserter", "steel-chest"]); r.decon(120, 36, 120, 36, ["inserter"]); r.decon(123, 35, 123, 35, ["fast-inserter"])
