@@ -22,7 +22,7 @@ dr.put("stone", "requester-chest", sx, sy, attrs=asks_attr({"coal": 5}))
 dr.put("stone", "inserter", sx - 1, sy, "E"); dr.put("stone", "burner-mining-drill", sx - 3, sy, "S"); dr.put("stone", "storage-chest", sx - 2, sy + 2)
 dr.put("stone", "inserter", sx + 1, sy, "W"); dr.put("stone", "burner-mining-drill", sx + 2, sy, "S"); dr.put("stone", "storage-chest", sx + 3, sy + 2)
 H1 = (-7, 7)
-hub(dr, "h1", *H1, {"iron-plate": 60, "copper-plate": 40, "copper-cable": 60, "iron-gear-wheel": 30, "electronic-circuit": 30, "transport-belt": 4})
+hub(dr, "h1", *H1, {"stone": 30, "iron-plate": 60, "copper-plate": 40, "copper-cable": 60, "iron-gear-wheel": 30, "electronic-circuit": 30, "transport-belt": 4})
 arm(dr, "h1e_gear", *H1, "E", "iron-gear-wheel", 110); arm(dr, "h1s", *H1, "S", "copper-cable", 100); arm(dr, "h1w", *H1, "W", "electronic-circuit", 60)
 # the first lab
 dr.put("lab1", "requester-chest", 4, 4, attrs=asks_attr({"automation-science-pack": 6})); dr.put("lab1", "inserter", 3, 4, "E"); dr.put("lab1", "lab", 1, 4)
@@ -30,6 +30,6 @@ new = merge(plant, dr.layout()); w = {p: (lambda k, p=p: k.rsplit("_", 1)[0] == 
 # later faces of the east arm, and the north arm
 finish("open", W, new, {**w, "plant": lambda k: True})
 alt = Draw()
-for r, n in (("lab", 1), ("automation-science-pack", 20), ("assembling-machine-1", 8)): arm(alt, "h1e_" + r.split("-")[0], *H1, "E", r, n)
+for r, n in (("stone-furnace", 8), ("lab", 1), ("automation-science-pack", 20), ("assembling-machine-1", 8)): arm(alt, "h1e_" + {"stone-furnace": "kiln"}.get(r, r.split("-")[0]), *H1, "E", r, n)
 arm(alt, "h1n", *H1, "N", "iron-gear-wheel", 150)
 for p in alt.parts: save(alt.layout(p), p)

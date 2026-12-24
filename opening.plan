@@ -18,23 +18,31 @@ paste out/open_poles.fkp @0,0 ghosts
   carry coal 5 in @-26,-9 --name burner-mining-drill
 ]
 [ paste out/h1.fkp @0,0 ghosts
-  paste out/h1e_gear.fkp @0,0 ghosts
+  paste out/h1e_kiln.fkp @0,0 ghosts
   paste out/h1s.fkp @0,0 ghosts
   paste out/h1w.fkp @0,0 ghosts
-  when made iron-gear-wheel >= 60 and made electronic-circuit >= 20
+  when made stone-furnace >= 6
+  decon -6,6,-3,8                          # an arm that changes its work is taken down whole: no hand is left holding stone
+  at +30s
+  paste out/h1e_gear.fkp @0,0 ghosts
+  when made iron-gear-wheel >= 60 and made electronic-circuit >= 15
+  decon -6,6,-3,8
+  at +30s
   paste out/h1e_lab.fkp @0,0 ghosts
-  recipe @-4,7 assembling-machine-1 lab
   when made lab >= 1
   paste out/lab1.fkp @0,0 ghosts
-  paste out/h1e_automation.fkp @0,0 ghosts
-  recipe @-4,7 assembling-machine-1 automation-science-pack
   research automation electric-mining-drill logistics
+  decon -6,6,-3,8
+  at +30s
+  paste out/h1e_automation.fkp @0,0 ghosts
   when research automation
+  decon -6,6,-3,8
+  at +30s
   paste out/h1e_assembling.fkp @0,0 ghosts
-  recipe @-4,7 assembling-machine-1 assembling-machine-1
   when made assembling-machine-1 >= 1
   paste out/h1n.fkp @0,0 ghosts
   when made assembling-machine-1 >= 2
   save opening
+  stop
 ]
 end 60m

@@ -1,5 +1,5 @@
 fkp 3 flat
 cover w
-e +w/h1_0 requester-chest -7,7 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":60},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":40},{"index":3,"name":"copper-cable","quality":"normal","comparator":"=","count":60},{"index":4,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":30},{"index":5,"name":"electronic-circuit","quality":"normal","comparator":"=","count":30},{"index":6,"name":"transport-belt","quality":"normal","comparator":"=","count":4}]}]}'
+e +w/h1_0 requester-chest -7,7 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":30},{"index":2,"name":"iron-plate","quality":"normal","comparator":"=","count":60},{"index":3,"name":"copper-plate","quality":"normal","comparator":"=","count":40},{"index":4,"name":"copper-cable","quality":"normal","comparator":"=","count":60},{"index":5,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":30},{"index":6,"name":"electronic-circuit","quality":"normal","comparator":"=","count":30},{"index":7,"name":"transport-belt","quality":"normal","comparator":"=","count":4}]}]}'
 e +w/h1_1 passive-provider-chest -4,10
 e +w/h1_2 passive-provider-chest -10,4
