@@ -1,22 +1,7 @@
 # the outpost on Nauvis: the spidertron rides Wren over, sets up the landing pad, and robots build the rest: military science, the eighth
-from p14
+from p14d
 game --file lua/first.lua planet-discovery-vulcanus steel-plate-productivity
-[ # what is still missing, and the ship's hold
-  decon -23,-118,-23,-118
-  at +1m
-  paste out/_m_pad.fkp @0,0 ghosts
-  when have cargo-landing-pad >= 1
-  decon -23,-118,-23,-118
-  at +1m
-  paste out/_m_frame.fkp @0,0 ghosts
-  when have flying-robot-frame >= 30
-  decon -23,-108,-23,-108
-  at +1m
-  paste out/_m_crobot.fkp @0,0 ghosts
-  when have construction-robot >= 32
-  decon -23,-108,-23,-108
-  at +1m
-  paste out/_m_am2.fkp @0,0 ghosts
+[ # the ship's hold, and the spidertron
   game --file lua/ask.lua hub=wren firearm-magazine=1600:100 piercing-rounds-magazine=600:50 iron-ore=60:60 ice=150:50 cargo-landing-pad=1:1 roboport=6:1 big-electric-pole=8:1 medium-electric-pole=46:1 storage-chest=4:1 solar-panel=8:1 offshore-pump=1:1 pipe=10:1 boiler=3:1 steam-engine=6:1 inserter=44:1 requester-chest=24:1 passive-provider-chest=31:1 electric-mining-drill=21:1 gun-turret=10:1 electric-furnace=6:1 assembling-machine-2=6:1 lab=6:1 rocket-fuel=40:10 efficiency-module=78:1 logistic-robot=50:1 construction-robot=30:1 repair-pack=50:50
   asked: warn "the hold is asked for"
   game --file spider.lua requests clear
@@ -29,17 +14,5 @@ game --file lua/first.lua planet-discovery-vulcanus steel-plate-productivity
 on board repeat 1m when done asked and stands spidertron >= 1 do game --file spider.lua board x=-62 y=-115 surface=fulgora ship=wren
 on up repeat 1m when done asked and stands spidertron < 1 do game --file lua/up.lua surface=fulgora x=-62 y=-115 platform=wren
 on leave repeat 1m when done asked do game --file lua/depart.lua name=wren to=nauvis spidertron=1 firearm-magazine=1100 piercing-rounds-magazine=500 cargo-landing-pad=1 roboport=6 big-electric-pole=8 medium-electric-pole=43 storage-chest=4 solar-panel=8 offshore-pump=1 pipe=10 boiler=3 steam-engine=6 inserter=37 requester-chest=23 passive-provider-chest=30 electric-mining-drill=20 gun-turret=8 electric-furnace=5 assembling-machine-2=5 lab=6 rocket-fuel=40 efficiency-module=74 logistic-robot=50 construction-robot=30
-[ # the uranium runs out: two boilers on solid fuel take the places of the heat exchangers
-  paste out/s24_solidfuel.fkp @0,0 ghosts
-  carry uranium-fuel-cell 2 in @-31,-115 --name passive-provider-chest
-  when have solid-fuel >= 40
-  decon -30,-110,-28,-108
-  decon -26,-110,-24,-108
-  decon -28,-110,-27,-110
-  decon -29,-112,-29,-111
-  decon -25,-112,-25,-111
-  at +20s
-  paste out/_s22_boilers.fkp @0,0 ghosts
-]
 on study repeat 5m when alert no-research do game --file lua/auto.lua automation logistic chemical space production utility electromagnetic
 end +2400m

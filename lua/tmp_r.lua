@@ -1,0 +1,1 @@
+local s=game.surfaces.fulgora for _,e in pairs(s.find_entities_filtered{name={'roboport','accumulator','lightning-rod'},force='player'}) do rcon.print(e.name..' '..e.position.x..','..e.position.y) end

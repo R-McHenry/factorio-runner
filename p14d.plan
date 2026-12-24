@@ -1,0 +1,105 @@
+# Wren goes up again from the full hub, this time with power that does not run out: in p14b the uranium ended at 39h, no rockets flew for three hours and the asteroids ate the ship
+from p14h
+[ # the ship
+  game --file lua/wren_floor.lua name=wren
+  w: paste out/wren.fkp @0,0 ghosts on platform-1
+  at +5m
+  game --file lua/ask.lua hub=wren firearm-magazine=800:100 iron-plate=1000:500 ice=400:200 iron-ore=100:100 repair-pack=100:50 gun-turret=4:1 space-platform-foundation=50:50
+]
+on helm repeat 2m when time < 60h do game --file lua/helm.lua surface=platform-1 -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+[ # power: solid fuel out of the petroleum nobody burns, two boilers in the places of the heat exchangers
+  carry uranium-fuel-cell 8 in @-31,-115 --name passive-provider-chest
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_pipe.fkp @0,0 ghosts
+  when have pipe >= 60
+  paste out/s24_solidfuel.fkp @0,0 ghosts
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_boiler.fkp @0,0 ghosts
+  when have boiler >= 5
+  when have solid-fuel >= 20
+  decon -30,-110,-28,-108
+  decon -26,-110,-24,-108
+  decon -28,-110,-27,-110
+  decon -29,-112,-29,-111
+  decon -25,-112,-25,-111
+  at +20s
+  paste out/_s22_boilers.fkp @0,0 ghosts
+  pw: warn "the boilers burn solid fuel"
+]
+[ # unit 3
+  when done pw
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_big.fkp @0,0 ghosts
+  when have big-electric-pole >= 8
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_engine.fkp @0,0 ghosts
+  when have steam-engine >= 6
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_solar2.fkp @0,0 ghosts
+  when have solar-panel >= 8
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_pole2.fkp @0,0 ghosts
+  when have medium-electric-pole >= 50
+  n_a: warn "the outpost's power is in stock"
+]
+[ # unit 4
+  when done pw
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_pierce.fkp @0,0 ghosts
+  when have piercing-rounds-magazine >= 600
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_turret2.fkp @0,0 ghosts
+  when have gun-turret >= 10 and have steel-chest >= 26
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_rchest.fkp @0,0 ghosts
+  when have requester-chest >= 25 and have steel-chest >= 34
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_pchest.fkp @0,0 ghosts
+  when have passive-provider-chest >= 32
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_stchest.fkp @0,0 ghosts
+  when have storage-chest >= 4
+  when done n_f
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_crobot.fkp @0,0 ghosts
+  when have construction-robot >= 32
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_am2.fkp @0,0 ghosts
+  when have assembling-machine-2 >= 6
+  n_b: warn "the outpost's chests and robots are in stock"
+]
+[ # unit 2
+  when have steel-chest >= 60 and done pw
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_pad.fkp @0,0 ghosts
+  when have cargo-landing-pad >= 1
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_frame.fkp @0,0 ghosts
+  when have flying-robot-frame >= 10
+  n_f: warn "pad and frames"
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_accu.fkp @0,0 ghosts                 # added while it played, at 38h
+  when have accumulator >= 20
+  paste out/s25_accus.fkp @0,0 ghosts
+]
+[ when done n_a and done n_b and have space-science-pack >= 500
+  save p14d
+]
+on study repeat 5m when alert no-research do game --file lua/auto.lua automation logistic chemical space production utility electromagnetic
+end +2400m

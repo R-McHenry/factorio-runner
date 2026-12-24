@@ -1,0 +1,3 @@
+-- what platform NAME holds, and what it asks for and lacks
+for _,p in pairs(game.forces.player.platforms) do if p.name==ARGS.kv.name and p.hub then local t={} for _,i in pairs(p.hub.get_inventory(defines.inventory.hub_main).get_contents()) do t[#t+1]=i.name..' '..i.count end table.sort(t) rcon.print('holds '..table.concat(t,', '))
+ local m={} for _,sec in pairs(p.hub.get_logistic_sections().sections) do for _,f in pairs(sec.filters) do if f.value then local h=p.hub.get_inventory(defines.inventory.hub_main).get_item_count(f.value.name) if h<f.min then m[#m+1]=f.value.name..' '..h..'/'..f.min end end end end rcon.print('lacks '..table.concat(m,', ')) end end
