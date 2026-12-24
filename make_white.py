@@ -9,7 +9,7 @@ for p in (-107, -100, -86, -79, -72, -65, -58): W.pole(p, -29)
 W.pole(-51, -29); L.line((-72, -29), (-70, -37), tag="line")
 W.pole(-94, -27)
 for p in (-107, -100, -93, -86, -79, -72, -65, -58): W.pole(p, -17); W.pole(p, -23)
-W.pole(-54, -19); W.pole(-49, -21)
+W.pole(-54, -19); W.pole(-49, -21); L.pole(-44, -18, tag="line")
 AM2 = "assembling-machine-2"
 HOLD = {"copper-plate": 130, "copper-cable": 25, "electronic-circuit": 110, "sulfur": 20, "steel-plate": 70, "engine-unit": 14, "iron-plate": 25, "advanced-circuit": 25, "stone": 8, "pipe": 12, "plastic-bar": 50, "iron-ore": 8, "stone-brick": 25}
 W.limits.update(HOLD)

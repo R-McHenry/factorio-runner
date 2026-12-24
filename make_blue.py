@@ -42,8 +42,8 @@ inner(19, "chemical-science-pack", 16, 5)
 # the second mall, both sides of the north
 def mallw(u, rec, stock, ring=None, **k): B.asm(bwo, u, rec, limit=ring, stock=stock, second=True, **k)
 def malle(u, rec, stock, ring=None, **k): B.asm(beo, u, rec, limit=ring, stock=stock, second=True, **k)
-mallw(-12, "chemical-plant", 8); mallw(-9, "pumpjack", 3); mallw(-5, "oil-refinery", 2); mallw(-2, "steel-furnace", 30); mallw(2, "assembling-machine-2", 20); mallw(5, "gun-turret", 40)
-mallw(9, "firearm-magazine", 400, ring=16); mallw(12, "fast-transport-belt", 200, kind="fast-inserter"); mallw(16, "storage-tank", 4); mallw(19, "stone-wall", 100)
+mallw(-12, "chemical-plant", 8); mallw(-9, "pumpjack", 3); mallw(-5, "oil-refinery", 2); mallw(-2, "steel-furnace", 30); mallw(2, "assembling-machine-2", 20); mallw(5, "gun-turret", 130)
+mallw(9, "firearm-magazine", 800, ring=16); mallw(12, "fast-transport-belt", 200, kind="fast-inserter"); mallw(16, "storage-tank", 4); mallw(19, "stone-wall", 100)
 malle(-2, "pipe-to-ground", 40); malle(2, "pipe", 200, tag="pipes"); malle(5, "radar", 3); malle(9, "underground-belt", 20); malle(12, "steel-chest", 20); malle(16, "splitter", 10); malle(19, "big-electric-pole", 20)
 for gx, ys, d in ((BE + 6, range(-3, 22), 1), (BW - 6, range(-13, 24), -1)):
     for y in ys: L.put("transport-belt", gx, y, "S", tag="blue.goods")
