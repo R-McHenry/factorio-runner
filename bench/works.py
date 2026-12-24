@@ -18,7 +18,7 @@ for _,e in pairs(s.find_entities_filtered{name="pump"}) do local bb,bd for _,b i
  if not e.get_wire_connector(1,true).connect_to(bb.get_wire_connector(1,true)) then far=far+1 end
  local c=e.get_or_create_control_behavior() c.circuit_enable_disable=true c.circuit_condition={first_signal={type="virtual",name="signal-V"},comparator="<",constant=%d} end
 h.get_or_create_control_behavior().read_speed=true rcon.print("wires too long: "..far)
-local b=s.find_entities_filtered{type="beacon"}[1] local e=s.create_entity{name="electric-energy-interface",position={%s},force="player"} if e then e.power_production=0 e.power_usage=0 e.electric_buffer_size=3e9 e.energy=3e9 end'''
+local b=s.find_entities_filtered{type="beacon"}[1] local e=s.create_entity{name="electric-energy-interface",position={%s},force="player"} if e then e.power_production=%s e.power_usage=0 e.electric_buffer_size=3e9 e.energy=3e9 end'''
 STAT = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="ship" then p=q end end if not (p and p.hub) then rcon.print("LOST") return end local s=p.surface local n={} for k,v in pairs(defines.entity_status) do n[v]=k end
 local o={} for _,e in pairs(s.find_entities_filtered{type={"assembling-machine","furnace","fusion-generator","fusion-reactor","thruster","pump","asteroid-collector","beacon"}}) do local ok,r=pcall(function() return e.get_recipe() end) local k=e.name..(ok and r and (":"..r.name) or "").." "..(n[e.status] or e.status) o[k]=(o[k] or 0)+1 end
 local t={} for k,v in pairs(o) do t[#t+1]=k.." x"..v end table.sort(t) rcon.print(table.concat(t,"\n"))
@@ -37,10 +37,11 @@ def fly(bench, string, at, limit, step, count, stat=0, hurt=os.environ.get('HURT
     log = open(f"/tmp/run.{bench}", "w", buffering=1)                                  # lines as they come; the caller prints them again at the end
     class Out(list):
         def append(s, x): list.append(s, x); log.write(x + "\n")
-    out = Out(); out.append(f"== {bench} from {at} limit {limit}: " + launch(bench, string, STOCK, know, 0)); out.append(lua(bench, START % (json.dumps(SPARE), limit, "24,34"), "st"))
+    out = Out(); out.append(f"== {bench} from {at} limit {limit}: " + launch(bench, string, STOCK, know, 0)); out.append(lua(bench, START % (json.dumps(SPARE), limit, "24,28", "5e6" if os.environ.get("TOP") else "0"), "st"))
     for i in range(6): topup(bench, STOCK); go(bench, "10s")                  # loading in orbit: belts, guns and tanks fill before it leaves
     topup(bench, STOCK); depart(bench, at); old = look(bench)[0]; pw = float((lua(bench, MW, "mw").split() or [0])[0])
     for i in range(count):
+        if os.environ.get("TOP"): topup(bench, STOCK)                              # ammunition and power lent: only the hull is on trial
         go(bench, f"{step}s"); L = look(bench)
         if not L: out.append("no ship"); break
         r = L[0]
