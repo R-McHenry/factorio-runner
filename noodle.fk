@@ -272,14 +272,6 @@ gun73 = GunTurret @(-7, 100)
 pump3 = OffshorePump @(-11, -51, rot 3)
 
 # --- day 9: what a rocket is made of
-fe_r0_0 = Drill<item=iron-ore> @(-27, 69, rot 1)
-fe_r0_1 = Drill<item=iron-ore> @(-23, 69, rot 3)
-fe_r1_0 = Drill<item=iron-ore> @(-3, 76, rot 2)
-fe_r1_1 = Drill<item=iron-ore> @(-3, 80)
-fe_r2_0 = Drill<item=iron-ore> @(-9, 86, rot 1)
-fe_r2_1 = Drill<item=iron-ore> @(-5, 86, rot 3)
-fe_r3_0 = Drill<item=iron-ore> @(-34, 69, rot 1)
-fe_r3_1 = Drill<item=iron-ore> @(-30, 69, rot 3)
 cu_r0_0 = Drill<item=copper-ore> @(-39, 35, rot 2)
 cu_r0_1 = Drill<item=copper-ore> @(-39, 39)
 cu_r1_0 = Drill<item=copper-ore> @(-57, 28, rot 2)
@@ -303,8 +295,6 @@ eebox = Chest<entity=storage-chest> @(-48, -10)
 rocket = Chest<entity=storage-chest> @(30, -58)
 cbox = Chest<entity=storage-chest> @(0, -60)
 
-fs6 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(-40, 92)
-steel2 = Stack<cell=SmeltCell, entity=steel-furnace, recipe=steel-plate, ore=iron-plate, fuel=coal, out=steel-plate, n=8> @(-29, 99)
 cs4 = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=10> @(-78, 14)
 pump4 = OffshorePump @(-10, -55, rot 3)
 
@@ -358,8 +348,6 @@ rp_e2 = Port @(146, -26)
 rp_e3 = Port @(194, -36)
 rp_e4 = Port @(242, -46)
 rp_e5 = Port @(286, -72)
-co_v00 = Drill<item=coal> @(60, 50, rot 2)
-co_v01 = Drill<item=coal> @(60, 54)
 gun90 = GunTurret @(270, -72)
 gun91 = GunTurret @(310, -66)
 gun92 = GunTurret @(308, -38)
@@ -399,6 +387,7 @@ rfu5 = FluidMaker<recipe=rocket-fuel, entity=assembling-machine-2> @(18, -93)
 rfu6 = FluidMaker<recipe=rocket-fuel, entity=assembling-machine-2> @(22, -93)
 
 
+# --- day 15: the sixth iron row and the second steel row are dead, their coal goes east; the opening's iron strand hangs on the west's from now on
 
 # the long nets
 net water: pump.out -> plant.water
@@ -406,7 +395,6 @@ net red0: lab1in.take rate=0.2/s -> lab1.feed
 net fecoal: fcoal.take rate=0.8/s -> fs[0].fuel_in
 net cucoal: ccoal.take rate=0.8/s -> cs[0].fuel_in
 net feore: fd1.out, fd2.out, fd3.out, fd4.out, fd5.out -> fs[0].ore_in
-net feplate: fs[-1].p_out, fs2[-1].p_out -> feout.fill, gear1.feed, ec1.feed, ka_n.feed rate=0.2/s, ka_e.feed rate=0.1/s, ka_s.feed rate=0.2/s, ka_w.feed rate=0.2/s
 net cuore: cd1.out, cd2.out, cd3.out -> cs[0].ore_in
 net cuplate: cs[-1].p_out, cs2[-1].p_out -> cuout.fill, cab1.feed, cab2.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed, kd_n.feed rate=0.1/s, kc_s.feed rate=0.1/s
 net coal: co_d1.out, co_d2.out -> fs2[0].fuel_in, cs2[0].fuel_in
@@ -431,7 +419,7 @@ net coal4: co_g0.out, co_g1.out -> fs4[0].fuel_in
 net coal5: co_h0.out, co_h1.out -> brick[0].fuel_in, cs5[0].fuel_in, cs6[0].fuel_in
 net stone5: stone_g0.out, stone_g1.out, stone_g2.out, stone_g3.out -> brick[0].ore_in
 net brick: brick[-1].p_out -> brick0.fill, ke_n.feed rate=0.1/s, ke_w.feed rate=0.2/s
-net feplate4: fs4[-1].p_out, fs7[-1].p_out -> gear3.feed, stick.feed rate=0.2/s, kc_n.feed rate=0.5/s, kc_e.feed rate=0.1/s, kc_w.feed rate=0.1/s, kd_n.feed rate=0.2/s, kd_e.feed rate=0.4/s, ke_s.feed rate=0.1/s, gear4.feed rate=0.4/s, geng1.feed, peng1.feed, ec2_1.feed
+net feplate4: fs4[-1].p_out, fs7[-1].p_out, fs[-1].p_out, fs2[-1].p_out -> gear3.feed, stick.feed rate=0.2/s, kc_n.feed rate=0.5/s, kc_e.feed rate=0.1/s, kc_w.feed rate=0.1/s, kd_n.feed rate=0.2/s, kd_e.feed rate=0.4/s, ke_s.feed rate=0.1/s, gear4.feed rate=0.4/s, geng1.feed, peng1.feed, ec2_1.feed, feout.fill, gear1.feed, ec1.feed, ka_n.feed rate=0.2/s, ka_e.feed rate=0.1/s, ka_s.feed rate=0.2/s, ka_w.feed rate=0.2/s
 net sticks: stick.take -> kc_s.feed rate=0.3/s
 net gear3: gear3.take -> kc_w.feed rate=0.1/s, kd_n.feed rate=0.1/s, kd_s.feed rate=0.1/s, kd_w.feed rate=0.1/s
 net gear4: gear4.take -> ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s
@@ -471,10 +459,7 @@ net heavy: rf1.out1, rf2.out1, rf3.out1 -> lub.in1, hc.in2, tank_h.fill
 net light: rf1.out2, rf2.out2, rf3.out2, hc.out1 -> lc.in2, tank_l.fill, solid.in1, rfu1.fin, rfu2.fin, solid2.in1, rfu3.fin, rfu4.fin, rfu5.fin, rfu6.fin
 net lube: lub.out1 -> ee1.fin, ee2.fin
 net acid: acid.out1 -> pu1.fin, pu2.fin, pu3.fin, pu4.fin, batt.in1
-net feore9: fe_r0_0.out, fe_r0_1.out, fe_r1_0.out, fe_r1_1.out, fe_r2_0.out, fe_r2_1.out, fe_r3_0.out, fe_r3_1.out -> fs6[0].ore_in
-net coal9: co_s0_0.out, co_s0_1.out -> fs6[0].fuel_in, steel2[0].fuel_in
-net feplate9: fs6[-1].p_out -> steel2[0].ore_in
-net steel9: steel2[-1].p_out, steel3[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed, steel0.fill
+net steel9: steel3[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed, steel0.fill
 net cuore9: cu_r0_0.out, cu_r0_1.out, cu_r1_0.out, cu_r1_1.out, cu_r2_0.out, cu_r2_1.out -> cs4[0].ore_in
 net coal10: co_t0_0.out, co_t0_1.out -> cs4[0].fuel_in
 net cuplate9: cs4[-1].p_out, cs5[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed, cab11_1.feed, cab11_2.feed, cab11_3.feed
@@ -494,7 +479,7 @@ net cable11: cab11_1.take, cab11_2.take, cab11_3.take -> ec11_1.feed, ec11_2.fee
 net circuit11: ec11_1.take, ec11_2.take -> pu3.feed rate=1.1/s, pu4.feed rate=1.1/s
 net feore14: east1.z -> fs9[0].ore_in, fs10[0].ore_in
 net feore15: east2.z -> fs11[0].ore_in
-net coal12: co_v00.out, co_v01.out -> fs9[0].fuel_in, fs10[0].fuel_in, fs11[0].fuel_in, steel3[0].fuel_in
+net coal12: co_s0_0.out, co_s0_1.out -> fs9[0].fuel_in, fs10[0].fuel_in, fs11[0].fuel_in, steel3[0].fuel_in
 net feplate13: fs11[-1].p_out -> steel3[0].ore_in
 net cuore13: north.z -> cs5[0].ore_in, cs6[0].ore_in
 net solid2: solid2.take -> rfu3.feed, rfu4.feed, rfu5.feed, rfu6.feed

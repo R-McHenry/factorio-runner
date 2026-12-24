@@ -101,6 +101,8 @@ on bat3 repeat 3m when time >= 10h do carry battery 20 out @-10,-73 --name chemi
 ]
 [ when have assembling-machine-2 >= 4 and have chemical-plant >= 2 and have electric-mining-drill >= 16 and have gun-turret >= 8 and have inserter >= 55 and have long-handed-inserter >= 7 and have pipe-to-ground >= 8 and have small-electric-pole >= 58 and have splitter >= 3 and have stone-furnace >= 26 and have transport-belt >= 575 and have underground-belt >= 56
   warn "the parts are there"
+  decon 106,25,106,25
+  decon -38,54,-38,54
   decon 33,-79,33,-78
   decon 33,-73,33,-72
   decon 34,-72,40,-72

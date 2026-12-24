@@ -14,6 +14,8 @@ on bat3 repeat 3m when time >= 10h do carry battery 20 out @-10,-73 --name chemi
 ]
 [ when {held('s14', 's12')}
   warn "the parts are there"
+  decon 106,25,106,25
+  decon -38,54,-38,54
 {open('out/s13.decon').read()}
 {open('out/s14.decon').read()}
   at +110s
