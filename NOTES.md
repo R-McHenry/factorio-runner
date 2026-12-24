@@ -15,3 +15,25 @@ The library kit on Vulcanus is stuck: no water, no crude oil, no iron ore. `lua/
 ## Rules kept
 All pastes are ghosts built by robots from stock; packs are paid in labs; rocks are ordered out as a deconstruction planner would.
 `.game/look` is a second copy of the map with its rocks removed, used only to ask what the ground takes (`can.py`). Nothing from it enters the run.
+
+## What a real game did (main game, `.game/main`; game hours)
+| at | |
+|---|---|
+| 0h24 | `p1`: ore out of volcanic rocks, furnaces, benches, four labs on red packs |
+| 2h23 | `p2`: roboports hop from rock field to rock field, seven spider tours; green packs, electric drills on calcite; research to oil gathering |
+| 2h28 | `p3`: acid wells, 500 degree steam, carbon and tungsten carbide (which unlocks foundries) |
+| 2h31 | the kit's four foundries stand on the lava. 4,400 iron plates in the 2.5 hours before, 5,000 in the 40 minutes after |
+| 4h06 | save `p3`: benches again with lava's limits |
+
+## What went wrong, what tends to work
+- **Iron before the foundries is the whole start.** Every early stop was iron: 294 inserters for green packs ate more than all the buildings.
+- A spider on a nine-stop tour fills its trunk with stone by the fourth stop, and its robots drop the rest: 1,560 iron ore lay on the ground.
+  Two to four stops a trip, then home to unload (`tour.py`, trips g to l).
+- The spider's autopilot stops for good at a lava shore. Walk each stop first on the rock-free copy.
+- Do not take the ore furnaces down before the foundries cast: p3 once stood with 600 ore and nothing to melt it.
+- A block of `on ... repeat` rules never ends, so what follows its `( )` never runs: save and stop belong in the building track.
+- A hand keeps what the last recipe left in it: take it up, change the recipe, lay it again.
+
+## Benches (free parts, another game, nothing of it enters the run)
+- `bench_station.py`: the station over Vulcanus. Without guns medium asteroids took it apart within an hour. With five guns and 400 iron
+  it made 50 white packs in ten minutes and then ran out of rounds: a medium asteroid costs nine yellow magazines, 36 iron.
