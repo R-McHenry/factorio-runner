@@ -1,0 +1,8 @@
+from start
+[
+  p: paste out/s0_power.fkp @0,0 ghosts
+  game --file lua/ruins.lua -75,-135,-15,-60 keep=attractor
+  at +20m
+  save p01
+]
+end +20m

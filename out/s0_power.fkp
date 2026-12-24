@@ -1,0 +1,38 @@
+fkp 3 s0_power
+w 0 copper P_-63_-109 P_-63_-115
+w 0 copper P_-57_-118 P_-63_-115
+w 0 copper P_-55_-111 P_-57_-118
+w 0 copper P_-39_-90 P_-47_-90
+w 0 copper P_-47_-90 P_-55_-90
+w 0 copper P_-63_-101 P_-63_-109
+w 0 copper P_-63_-101 P_-63_-93
+w 0 copper P_-55_-90 P_-63_-93
+e k1 lightning-rod -60,-103
+e k2 lightning-rod -38,-88
+e k3 lightning-rod -54,-87
+e k4 lightning-rod -57,-115
+e P_-39_-90 medium-electric-pole -39,-90
+e P_-55_-111 medium-electric-pole -55,-111
+e k7 accumulator -66,-113
+e k8 accumulator -64,-113
+e k9 accumulator -61,-113
+e k10 accumulator -59,-113
+e k11 accumulator -66,-111
+e k12 accumulator -64,-111
+e k13 accumulator -61,-111
+e k14 accumulator -59,-111
+e k15 accumulator -66,-109
+e k16 accumulator -64,-109
+e k17 accumulator -61,-109
+e k18 accumulator -59,-109
+e k19 accumulator -56,-112
+e k20 accumulator -56,-109
+e k21 accumulator -53,-112
+e k22 accumulator -53,-109
+e P_-57_-118 medium-electric-pole -57,-118
+e P_-63_-115 medium-electric-pole -63,-115
+e P_-63_-109 medium-electric-pole -63,-109
+e P_-63_-101 medium-electric-pole -63,-101
+e P_-63_-93 medium-electric-pole -63,-93
+e P_-55_-90 medium-electric-pole -55,-90
+e P_-47_-90 medium-electric-pole -47,-90

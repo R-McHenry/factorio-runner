@@ -1,0 +1,17 @@
+# ring, loot through the first recyclers, bricks, more rods
+from p01
+[
+  r: paste out/s1_ring.fkp @0,0 ghosts
+  at +5m
+  recipe @-60,-99 assembling-machine-1 stone-furnace
+  request @-59,-102 requester-chest stone=20
+  recipe @-56,-99 assembling-machine-1 inserter
+  recipe @-52,-99 assembling-machine-1 iron-gear-wheel
+  when made stone-furnace >= 2
+  request @-36,-88 requester-chest coal=10 stone=100
+  request @-59,-102 requester-chest steel-plate=16 copper-cable=24 stone-brick=8
+  recipe @-60,-99 assembling-machine-1 lightning-rod
+  when made lightning-rod >= 6
+  save p02
+]
+end +60m

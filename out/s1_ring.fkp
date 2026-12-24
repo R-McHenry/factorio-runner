@@ -1,0 +1,180 @@
+fkp 3 s1_ring
+w 0 copper P_-58_-98 P_-63_-101
+w 0 copper P_-63_-109 P_-63_-115
+w 0 copper P_-63_-93 P_-69_-94
+w 0 copper P_-57_-118 P_-63_-115
+w 0 copper P_-32_-90 P_-39_-90
+w 0 copper P_-58_-98 P_-63_-93
+w 0 copper P_-55_-111 P_-57_-118
+w 0 copper P_-39_-90 P_-47_-90
+w 0 copper P_-47_-90 P_-55_-90
+w 0 copper P_-50_-98 P_-58_-98
+w 0 copper P_-63_-101 P_-63_-109
+w 0 copper P_-47_-90 P_-50_-98
+e k1 transport-belt -64,-79
+e k2 transport-belt -64,-80
+e k3 transport-belt -64,-81
+e k4 transport-belt -64,-82
+e k5 transport-belt -64,-83
+e k6 transport-belt -64,-84
+e k7 transport-belt -64,-85
+e k8 transport-belt -64,-86
+e k9 transport-belt -64,-87
+e k10 transport-belt -64,-88
+e k11 transport-belt -64,-89
+e k12 transport-belt -64,-90
+e k13 transport-belt -64,-91
+e k14 transport-belt -64,-92
+e k15 transport-belt -64,-93
+e k16 transport-belt -64,-94
+e k17 transport-belt -64,-95
+e k18 transport-belt -64,-96 E
+e k19 transport-belt -63,-96 E
+e k20 transport-belt -62,-96 E
+e k21 transport-belt -61,-96 E
+e k22 transport-belt -60,-96 E
+e k23 transport-belt -59,-96 E
+e k24 transport-belt -58,-96 E
+e k25 transport-belt -57,-96 E
+e k26 transport-belt -56,-96 E
+e k27 transport-belt -55,-96 E
+e k28 transport-belt -54,-96 E
+e k29 transport-belt -53,-96 E
+e k30 transport-belt -52,-96 E
+e k31 transport-belt -51,-96 E
+e k32 transport-belt -50,-96 E
+e k33 transport-belt -49,-96 E
+e k34 transport-belt -48,-96 E
+e k35 transport-belt -47,-96 E
+e k36 transport-belt -46,-96 E
+e k37 transport-belt -45,-96 E
+e k38 transport-belt -44,-96 E
+e k39 transport-belt -43,-96 E
+e k40 transport-belt -42,-96 E
+e k41 transport-belt -41,-96 E
+e k42 transport-belt -40,-96 E
+e k43 transport-belt -39,-96 E
+e k44 transport-belt -38,-96 E
+e k45 transport-belt -37,-96 E
+e k46 transport-belt -36,-96 E
+e k47 transport-belt -35,-96 E
+e k48 transport-belt -34,-96 E
+e k49 transport-belt -33,-96 E
+e k50 transport-belt -32,-96 E
+e k51 transport-belt -31,-96 E
+e k52 transport-belt -30,-96 E
+e k53 transport-belt -29,-96 E
+e k54 transport-belt -28,-96 S
+e k55 transport-belt -28,-95 S
+e k56 transport-belt -28,-94 S
+e k57 transport-belt -28,-93 S
+e k58 transport-belt -28,-92 S
+e k59 transport-belt -28,-91 S
+e k60 transport-belt -28,-90 S
+e k61 transport-belt -28,-89 S
+e k62 transport-belt -28,-88 S
+e k63 transport-belt -28,-87 S
+e k64 transport-belt -28,-86 S
+e k65 transport-belt -28,-85 S
+e k66 transport-belt -28,-84 S
+e k67 transport-belt -28,-83 S
+e k68 transport-belt -28,-82 S
+e k69 transport-belt -28,-81 S
+e k70 transport-belt -28,-80 S
+e k71 transport-belt -28,-79 W
+e k72 transport-belt -29,-79 W
+e k73 transport-belt -30,-79 W
+e k74 transport-belt -31,-79 W
+e k75 transport-belt -32,-79 W
+e k76 transport-belt -33,-79 W
+e k77 transport-belt -34,-79 W
+e k78 transport-belt -35,-79 W
+e k79 transport-belt -36,-79 W
+e k80 transport-belt -37,-79 W
+e k81 transport-belt -38,-79 W
+e k82 transport-belt -39,-79 W
+e k83 transport-belt -40,-79 W
+e k84 transport-belt -41,-79 W
+e k85 transport-belt -42,-79 W
+e k86 transport-belt -43,-79 W
+e k87 transport-belt -44,-79 W
+e k88 transport-belt -45,-79 W
+e k89 transport-belt -46,-79 W
+e k90 transport-belt -47,-79 W
+e k91 transport-belt -48,-79 W
+e k92 transport-belt -49,-79 W
+e k93 transport-belt -50,-79 W
+e k94 transport-belt -51,-79 W
+e k95 transport-belt -52,-79 W
+e k96 transport-belt -53,-79 W
+e k97 transport-belt -54,-79 W
+e k98 transport-belt -55,-79 W
+e k99 transport-belt -56,-79 W
+e k100 transport-belt -57,-79 W
+e k101 transport-belt -58,-79
+e k102 transport-belt -58,-80
+e k103 transport-belt -58,-81
+e k104 transport-belt -58,-82
+e k105 transport-belt -58,-83
+e k106 transport-belt -58,-84
+e k107 transport-belt -58,-85
+e k108 transport-belt -58,-86
+e k109 transport-belt -58,-87
+e k110 transport-belt -58,-88
+e k111 transport-belt -70,-95 S
+e k112 transport-belt -70,-94 S
+e k113 transport-belt -70,-93 S
+e k114 transport-belt -70,-92 S
+e k115 transport-belt -70,-91 S
+e k116 transport-belt -70,-90 S
+e k117 transport-belt -70,-89 S
+e k118 transport-belt -70,-88 S
+e k119 transport-belt -70,-87 S
+e k120 transport-belt -70,-86 S
+e k121 recycler -67,-94 E
+e k122 fast-inserter -69,-95 W
+e k123 recycler -67,-92 E
+e k124 fast-inserter -69,-93 W
+e k125 roboport -67,-103
+e k126 requester-chest -72,-95 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"scrap","quality":"normal"}],"index":1}]}'
+e k127 fast-inserter -71,-95 W
+e k128 fast-inserter -57,-88 W
+e k129 storage-chest -56,-88
+e k130 fast-inserter -57,-87 W
+e k131 storage-chest -56,-87
+e k132 assembling-machine-1 -60,-99
+e k133 inserter -60,-97 S
+e k134 inserter -61,-101 S
+e k135 storage-chest -61,-102 bar=4
+e k136 inserter -59,-101
+e k137 requester-chest -59,-102
+e k138 assembling-machine-1 -56,-99
+e k139 inserter -56,-97 S
+e k140 inserter -57,-101 S
+e k141 storage-chest -57,-102 bar=4
+e k142 inserter -55,-101
+e k143 requester-chest -55,-102
+e k144 assembling-machine-1 -52,-99
+e k145 inserter -52,-97 S
+e k146 inserter -53,-101 S
+e k147 storage-chest -53,-102 bar=4
+e k148 inserter -51,-101
+e k149 requester-chest -51,-102
+e k150 stone-furnace -33,-87
+e k151 inserter -35,-88 W
+e k152 requester-chest -36,-88
+e k153 inserter -32,-88 W
+e k154 storage-chest -31,-88
+e P_-69_-94 medium-electric-pole -69,-94
+e P_-58_-98 medium-electric-pole -58,-98
+e P_-50_-98 medium-electric-pole -50,-98
+e P_-32_-90 medium-electric-pole -32,-90
+e P_-57_-118 medium-electric-pole -57,-118
+e P_-63_-115 medium-electric-pole -63,-115
+e P_-63_-109 medium-electric-pole -63,-109
+e P_-63_-101 medium-electric-pole -63,-101
+e P_-63_-93 medium-electric-pole -63,-93
+e P_-55_-90 medium-electric-pole -55,-90
+e P_-47_-90 medium-electric-pole -47,-90
+e P_-39_-90 medium-electric-pole -39,-90
+e P_-55_-111 medium-electric-pole -55,-111
