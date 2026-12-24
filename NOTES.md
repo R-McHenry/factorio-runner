@@ -16,6 +16,16 @@ furnaces, 10 assemblers, 300 red circuits and small plates.
 ## The stone budget (stone-equivalent: brick 2, electric furnace 20, refinery 20, wall 10, rail 0.5)
 Start: 2,700 stone + 3,550 bricks + 10 electric furnaces = 10,000. `python challenge/stone.py main` reads what is left and what it went into.
 
+**Where it went in game `main` (read from the game at hour 110): 9,710 of the 10,000 used up in packs**; 220 stand in the ten furnaces and the refinery, 50 lie on belts, 20 are a spare refinery in the hold.
+| | packs | stone | technologies |
+|---|---|---|---|
+| military (2 walls make 2.24 packs) | 880 | about 7,860 | flamethrower, refined flammables 1, land mine, defender, follower count 1, laser speed 1 and 2, laser damage 1, military 3, rocketry (10) |
+| production (30 rails and a furnace make 3.36 packs) | 171 | about 1,850 | effect transmission, elevated rail (2) |
+
+- How they were chosen: only technologies bought with these packs cost stone. One military pack costs about 9 stone, one purple pack about 10.5, so the cheapest hundreds were bought first. The next cheapest would have been explosive rocketry (about 900 stone).
+- What was wasted: 55 military packs (about 490 stone) were left over. I ordered the last batch without seeing that rocketry was already finished. With them saved, explosive rocketry would have been within about 40 packs.
+- Smelting stone in plain furnaces gave 1 brick for 2 stone. With productivity modules in the furnace the same stone gives 12 % more. The replay does that.
+
 ## How the ship works
 - `make_ship.py` draws it: a north spine (assembly, fluids) and a south spine (crushers, furnaces). Each is a ring belt with a return belt inside.
 - What the ring carries is a bill in a constant combinator; hands at the hub lay on what is short *and* in the hold. Each machine
@@ -42,6 +52,8 @@ Drawings: `python make_ship.py s1|s9|s11|s12|s13` (in `challenge/`), written to 
 | 63 | engines and 34 guns on the real ship (`s13`) |
 | 67.8–68.1 | **Nauvis → Gleba → Nauvis, nothing lost**, about 2,750 magazines used (`flight1.txt`) |
 | 78.7–79.0 | **Nauvis → Vulcanus → Nauvis**, home but hurt: 6 guns, 4 collectors and 35 floor lost on the way out (`flight2.txt`). A hole in the bow cut the west ammunition belt, and the hold had no floor left to mend it with. The hub had mended nearly all of it an hour later |
+| 85–110 | the stone: 880 military and 171 purple packs, twelve technologies |
+| 97–101 | **stood still again**: the north ring's bill added up to more than the belt holds (rounds left from the flights, plus rails, stone and walls), and a full ring does not turn. Taking up 36 belts and laying them again freed it |
 
 ## What was learnt (measured in the game)
 - **A mixed ring hands things out in bunches.** 40 of one thing pass in five seconds, then none for a minute, so an ordinary hand takes a few and the machine starves beside a full hold. Big hands on what comes in bulk doubled the oil chain.
