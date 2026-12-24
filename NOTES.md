@@ -34,7 +34,7 @@ Start: 2,700 stone + 3,550 bricks + 10 electric furnaces = 10,000. `python chall
 - Chunks: collectors and their hands are told by a decider which kinds the ring is short of, so no kind clogs the others.
 
 ## Rebuild
-`challenge/play_all.sh FOLDER` plays the whole run from nothing with no hand on it. `play1.sh` is the first three hours alone. `drive.py` runs on and keeps the research queue; `sync.py FOLDER STAGE` brings a ship to a drawing.
+Three scripts in order: `challenge/play_all.sh FOLDER` (from nothing to every oil and module improvement), `play_stone.sh FOLDER` (spends the stone), `play_fly.sh FOLDER gleba|vulcanus|fulgora` (engines, rounds, there and home). `play1.sh` is the first three hours alone. `drive.py` runs on and keeps the research queue; `sync.py FOLDER STAGE` brings a ship to a drawing.
 Drawings: `python make_ship.py s1|s9|s11|s12|s13` (in `challenge/`), written to `out/`.
 
 ## What a real game did (game `main`, second start; no items by script, no player)
@@ -54,6 +54,10 @@ Drawings: `python make_ship.py s1|s9|s11|s12|s13` (in `challenge/`), written to 
 | 78.7–79.0 | **Nauvis → Vulcanus → Nauvis**, home but hurt: 6 guns, 4 collectors and 35 floor lost on the way out (`flight2.txt`). A hole in the bow cut the west ammunition belt, and the hold had no floor left to mend it with. The hub had mended nearly all of it an hour later |
 | 85–110 | the stone: 880 military and 171 purple packs, twelve technologies |
 | 97–101 | **stood still again**: the north ring's bill added up to more than the belt holds (rounds left from the flights, plus rails, stone and walls), and a full ring does not turn. Taking up 36 belts and laying them again freed it |
+
+## The replay (game `again`): is the run rebuildable?
+`play_all.sh` ran from an empty start at 21:21. I put right four things by hand while it ran, and each is now in the script: the last assemblers were never ordered, poles and pipes ran out twice, and floor ghosts were forgotten. It stood at stage `s12` at game hour 34 (first run: 25) with the better modules in by hour 48 (first run: 50).
+`play_stone.sh` then smelted too much stone, because it looked only every ten game minutes. It now looks every minute, but **the corrected version has not been played through**. From there the replay was steered by hand.
 
 ## What was learnt (measured in the game)
 - **A mixed ring hands things out in bunches.** 40 of one thing pass in five seconds, then none for a minute, so an ordinary hand takes a few and the machine starves beside a full hold. Big hands on what comes in bulk doubled the oil chain.
