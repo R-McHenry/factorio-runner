@@ -1,6 +1,15 @@
 fkp 3 full
-w 0 green white.belt/transport-belt@-51,-23 white.need/arithmetic-combinator@-49,-23.in
-w 0 green white.need/arithmetic-combinator@-49,-23.out white.link/fast-inserter@-51,-19
+w 0 green white.belt/transport-belt@-51,-25 white.need/arithmetic-combinator@-49,-25.in
+w 0 green white.need/arithmetic-combinator@-49,-25.in white.feed/transport-belt@-51,-20
+w 0 green white.feed/transport-belt@-51,-20 white.feed/transport-belt@-52,-20
+w 0 green white.feed/transport-belt@-52,-20 white.feed/transport-belt@-53,-20
+w 0 green white.feed/transport-belt@-53,-20 white.feed/transport-belt@-54,-20
+w 0 green white.feed/transport-belt@-54,-20 white.feed/transport-belt@-55,-20
+w 0 green white.feed/transport-belt@-55,-20 white.feed/transport-belt@-56,-20
+w 0 green white.feed/transport-belt@-56,-20 white.feed/transport-belt@-57,-20
+w 0 green white.feed/transport-belt@-57,-20 white.feed/transport-belt@-58,-20
+w 0 green white.feed/transport-belt@-58,-20 white.feed/transport-belt@-58,-21
+w 0 green white.need/arithmetic-combinator@-49,-25.out white.link/fast-inserter@-51,-19
 w 0 red white.need/constant-combinator@-52,-16 white.link/fast-inserter@-51,-19
 w 0 green white.link/fast-inserter@-51,-19 white.link/fast-inserter@-52,-19
 w 0 red white.need/constant-combinator@-52,-17 white.link/fast-inserter@-52,-19
@@ -15,24 +24,22 @@ w 0 copper core.frame/medium-electric-pole@-13,80 blue.frame/medium-electric-pol
 w 0 copper core.frame/medium-electric-pole@-20,80 blue.frame/medium-electric-pole@-20,83
 w 0 copper core.frame/medium-electric-pole@-27,80 blue.frame/medium-electric-pole@-27,83
 w 0 copper core.frame/medium-electric-pole@-34,80 blue.frame/medium-electric-pole@-34,83
-w 0 copper blue.frame/medium-electric-pole@-60,-14 white.frame/medium-electric-pole@-58,-17
 w 0 copper stands/medium-electric-pole@8,11 stands/medium-electric-pole@10,14
 w 0 copper stands/medium-electric-pole@10,14 stands/medium-electric-pole@10,18
 w 0 copper stands/medium-electric-pole@10,14 stands/medium-electric-pole@14,14
 w 0 copper stands/medium-electric-pole@10,18 stands/medium-electric-pole@14,18
 w 0 copper stands/medium-electric-pole@14,14 stands/medium-electric-pole@14,18
 w 0 copper stands/medium-electric-pole@21,13 stands/medium-electric-pole@21,17
+w 0 copper white.frame/medium-electric-pole@-58,-19 white.frame/medium-electric-pole@-54,-19
 w 0 copper blue.frame/medium-electric-pole@-60,21 blue.frame/medium-electric-pole@-64,20
-w 0 copper white.frame/medium-electric-pole@-94,-27 white.frame/medium-electric-pole@-93,-23
+w 0 copper white.frame/medium-electric-pole@-94,-29 white.frame/medium-electric-pole@-93,-25
 w 0 copper core.frame/medium-electric-pole@-31,68 core.frame/medium-electric-pole@-27,70
-w 0 copper white.frame/medium-electric-pole@-58,-17 white.frame/medium-electric-pole@-54,-19
 w 0 copper black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
 w 0 copper blue.frame/medium-electric-pole@-13,88 blue.frame/medium-electric-pole@-13,83
 w 0 copper blue.frame/medium-electric-pole@-20,88 blue.frame/medium-electric-pole@-20,83
 w 0 copper blue.frame/medium-electric-pole@-27,88 blue.frame/medium-electric-pole@-27,83
 w 0 copper blue.frame/medium-electric-pole@-34,88 blue.frame/medium-electric-pole@-34,83
 w 0 copper blue.frame/medium-electric-pole@-54,-14 white.frame/medium-electric-pole@-54,-19
-w 0 copper blue.frame/medium-electric-pole@-54,-14 white.frame/medium-electric-pole@-58,-17
 w 0 copper core.frame/medium-electric-pole@-13,75 core.frame/medium-electric-pole@-13,70
 w 0 copper core.frame/medium-electric-pole@-13,75 core.frame/medium-electric-pole@-13,80
 w 0 copper core.frame/medium-electric-pole@-20,75 core.frame/medium-electric-pole@-20,70
@@ -49,8 +56,11 @@ w 0 copper line/medium-electric-pole@-30,-17 line/medium-electric-pole@-26,-14
 w 0 copper line/medium-electric-pole@46,52 line/medium-electric-pole@46,47
 w 0 copper line/medium-electric-pole@9,-7 line/medium-electric-pole@14,-7
 w 0 copper core.frame/medium-electric-pole@-43,26 core.frame/medium-electric-pole@-42,21
+w 0 copper line/medium-electric-pole@-78,-14 line/medium-electric-pole@-77,-9
 w 0 copper line/medium-electric-pole@40,46 line/medium-electric-pole@45,47
 w 0 copper line/medium-electric-pole@45,47 line/medium-electric-pole@46,52
+w 0 copper white.frame/medium-electric-pole@-79,-19 line/medium-electric-pole@-78,-14
+w 0 copper blue.frame/medium-electric-pole@-60,-14 white.frame/medium-electric-pole@-58,-19
 w 0 copper core.frame/medium-electric-pole@-37,19 core.frame/medium-electric-pole@-42,21
 w 0 copper core.frame/medium-electric-pole@-43,26 blue.frame/medium-electric-pole@-48,28
 w 0 copper core.frame/medium-electric-pole@-43,33 blue.frame/medium-electric-pole@-48,35
@@ -61,16 +71,12 @@ w 0 copper core.frame/medium-electric-pole@-43,61 blue.frame/medium-electric-pol
 w 0 copper core.frame/medium-electric-pole@-43,68 blue.frame/medium-electric-pole@-48,70
 w 0 copper core.frame/medium-electric-pole@-43,75 blue.frame/medium-electric-pole@-48,77
 w 0 copper stands/medium-electric-pole@4,3 line/medium-electric-pole@6,-2
-w 0 copper white.frame/medium-electric-pole@-54,-19 white.frame/medium-electric-pole@-49,-21
 w 0 copper blue.frame/medium-electric-pole@-48,-14 line/medium-electric-pole@-44,-18
 w 0 copper core.frame/medium-electric-pole@-31,68 core.frame/medium-electric-pole@-27,64
 w 0 copper stands/medium-electric-pole@-12,-11 stands/medium-electric-pole@-16,-7
 w 0 copper stands/medium-electric-pole@14,14 stands/medium-electric-pole@10,18
-w 0 copper white.frame/medium-electric-pole@-58,-23 white.frame/medium-electric-pole@-54,-19
-w 0 copper blue.frame/medium-electric-pole@-60,-14 white.frame/medium-electric-pole@-65,-17
 w 0 copper line/medium-electric-pole@6,-2 line/medium-electric-pole@9,-7
 w 0 copper stands/medium-electric-pole@-16,-7 line/medium-electric-pole@-21,-10
-w 0 copper white.frame/medium-electric-pole@-49,-21 line/medium-electric-pole@-44,-18
 w 0 copper blue.frame/medium-electric-pole@-13,88 blue.frame/medium-electric-pole@-13,94
 w 0 copper blue.frame/medium-electric-pole@-20,88 blue.frame/medium-electric-pole@-20,94
 w 0 copper blue.frame/medium-electric-pole@-27,88 blue.frame/medium-electric-pole@-27,94
@@ -93,6 +99,7 @@ w 0 copper blue.frame/medium-electric-pole@-48,7 blue.frame/medium-electric-pole
 w 0 copper blue.frame/medium-electric-pole@-48,70 blue.frame/medium-electric-pole@-54,70
 w 0 copper blue.frame/medium-electric-pole@-48,77 blue.frame/medium-electric-pole@-54,77
 w 0 copper blue.frame/medium-electric-pole@-48,88 blue.frame/medium-electric-pole@-48,94
+w 0 copper blue.frame/medium-electric-pole@-54,-14 blue.frame/medium-electric-pole@-60,-14
 w 0 copper blue.frame/medium-electric-pole@-54,-7 blue.frame/medium-electric-pole@-60,-7
 w 0 copper blue.frame/medium-electric-pole@-54,0 blue.frame/medium-electric-pole@-60,0
 w 0 copper blue.frame/medium-electric-pole@-54,14 blue.frame/medium-electric-pole@-60,14
@@ -124,27 +131,29 @@ w 0 copper core.frame/medium-electric-pole@-37,61 core.frame/medium-electric-pol
 w 0 copper core.frame/medium-electric-pole@-37,68 core.frame/medium-electric-pole@-43,68
 w 0 copper line/medium-electric-pole@-30,-17 line/medium-electric-pole@-30,-23
 w 0 copper line/medium-electric-pole@46,52 line/medium-electric-pole@46,58
-w 0 copper white.frame/medium-electric-pole@-100,-17 white.frame/medium-electric-pole@-100,-23
-w 0 copper white.frame/medium-electric-pole@-100,-29 white.frame/medium-electric-pole@-100,-23
-w 0 copper white.frame/medium-electric-pole@-107,-17 white.frame/medium-electric-pole@-107,-23
-w 0 copper white.frame/medium-electric-pole@-107,-29 white.frame/medium-electric-pole@-107,-23
-w 0 copper white.frame/medium-electric-pole@-58,-29 white.frame/medium-electric-pole@-58,-23
-w 0 copper white.frame/medium-electric-pole@-65,-17 white.frame/medium-electric-pole@-65,-23
-w 0 copper white.frame/medium-electric-pole@-65,-29 white.frame/medium-electric-pole@-65,-23
-w 0 copper white.frame/medium-electric-pole@-72,-17 white.frame/medium-electric-pole@-72,-23
-w 0 copper white.frame/medium-electric-pole@-72,-29 white.frame/medium-electric-pole@-72,-23
-w 0 copper white.frame/medium-electric-pole@-79,-17 white.frame/medium-electric-pole@-79,-23
-w 0 copper white.frame/medium-electric-pole@-79,-29 white.frame/medium-electric-pole@-79,-23
-w 0 copper white.frame/medium-electric-pole@-86,-17 white.frame/medium-electric-pole@-86,-23
-w 0 copper white.frame/medium-electric-pole@-86,-29 white.frame/medium-electric-pole@-86,-23
-w 0 copper white.frame/medium-electric-pole@-93,-17 white.frame/medium-electric-pole@-93,-23
+w 0 copper white.frame/medium-electric-pole@-100,-19 white.frame/medium-electric-pole@-100,-25
+w 0 copper white.frame/medium-electric-pole@-100,-31 white.frame/medium-electric-pole@-100,-25
+w 0 copper white.frame/medium-electric-pole@-107,-19 white.frame/medium-electric-pole@-107,-25
+w 0 copper white.frame/medium-electric-pole@-107,-31 white.frame/medium-electric-pole@-107,-25
+w 0 copper white.frame/medium-electric-pole@-58,-19 white.frame/medium-electric-pole@-58,-25
+w 0 copper white.frame/medium-electric-pole@-58,-31 white.frame/medium-electric-pole@-58,-25
+w 0 copper white.frame/medium-electric-pole@-65,-19 white.frame/medium-electric-pole@-65,-25
+w 0 copper white.frame/medium-electric-pole@-65,-31 white.frame/medium-electric-pole@-65,-25
+w 0 copper white.frame/medium-electric-pole@-72,-19 white.frame/medium-electric-pole@-72,-25
+w 0 copper white.frame/medium-electric-pole@-72,-31 white.frame/medium-electric-pole@-72,-25
+w 0 copper white.frame/medium-electric-pole@-79,-19 white.frame/medium-electric-pole@-79,-25
+w 0 copper white.frame/medium-electric-pole@-79,-31 white.frame/medium-electric-pole@-79,-25
+w 0 copper white.frame/medium-electric-pole@-86,-19 white.frame/medium-electric-pole@-86,-25
+w 0 copper white.frame/medium-electric-pole@-86,-31 white.frame/medium-electric-pole@-86,-25
+w 0 copper white.frame/medium-electric-pole@-93,-19 white.frame/medium-electric-pole@-93,-25
 w 0 copper line/medium-electric-pole@-4,21 line/medium-electric-pole@-10,22
 w 0 copper line/medium-electric-pole@40,46 line/medium-electric-pole@46,47
 w 0 copper line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
 w 0 copper line/medium-electric-pole@34,44 line/medium-electric-pole@40,46
-w 0 copper white.frame/medium-electric-pole@-100,-29 white.frame/medium-electric-pole@-94,-27
+w 0 copper white.frame/medium-electric-pole@-100,-31 white.frame/medium-electric-pole@-94,-29
 w 0 copper line/medium-electric-pole@-26,-14 line/medium-electric-pole@-21,-10
 w 0 copper line/medium-electric-pole@-38,-6 line/medium-electric-pole@-34,-11
+w 0 copper white.frame/medium-electric-pole@-54,-19 white.frame/medium-electric-pole@-49,-23
 w 0 copper black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
 w 0 copper black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
 w 0 copper black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
@@ -216,26 +225,28 @@ w 0 copper core.frame/medium-electric-pole@-37,61 core.frame/medium-electric-pol
 w 0 copper core.frame/medium-electric-pole@-43,33 core.frame/medium-electric-pole@-43,40
 w 0 copper core.frame/medium-electric-pole@-43,47 core.frame/medium-electric-pole@-43,54
 w 0 copper core.frame/medium-electric-pole@-43,61 core.frame/medium-electric-pole@-43,68
-w 0 copper white.frame/medium-electric-pole@-100,-17 white.frame/medium-electric-pole@-93,-17
-w 0 copper white.frame/medium-electric-pole@-100,-23 white.frame/medium-electric-pole@-93,-23
-w 0 copper white.frame/medium-electric-pole@-107,-17 white.frame/medium-electric-pole@-100,-17
-w 0 copper white.frame/medium-electric-pole@-107,-29 white.frame/medium-electric-pole@-100,-29
-w 0 copper white.frame/medium-electric-pole@-58,-29 white.frame/medium-electric-pole@-51,-29
-w 0 copper white.frame/medium-electric-pole@-65,-23 white.frame/medium-electric-pole@-58,-23
-w 0 copper white.frame/medium-electric-pole@-65,-29 white.frame/medium-electric-pole@-58,-29
-w 0 copper white.frame/medium-electric-pole@-72,-17 white.frame/medium-electric-pole@-65,-17
-w 0 copper white.frame/medium-electric-pole@-72,-29 white.frame/medium-electric-pole@-65,-29
-w 0 copper white.frame/medium-electric-pole@-79,-17 white.frame/medium-electric-pole@-72,-17
-w 0 copper white.frame/medium-electric-pole@-79,-23 white.frame/medium-electric-pole@-72,-23
-w 0 copper white.frame/medium-electric-pole@-79,-29 white.frame/medium-electric-pole@-72,-29
-w 0 copper white.frame/medium-electric-pole@-86,-17 white.frame/medium-electric-pole@-79,-17
-w 0 copper white.frame/medium-electric-pole@-86,-29 white.frame/medium-electric-pole@-79,-29
-w 0 copper white.frame/medium-electric-pole@-93,-17 white.frame/medium-electric-pole@-86,-17
+w 0 copper white.frame/medium-electric-pole@-100,-19 white.frame/medium-electric-pole@-93,-19
+w 0 copper white.frame/medium-electric-pole@-100,-25 white.frame/medium-electric-pole@-93,-25
+w 0 copper white.frame/medium-electric-pole@-107,-19 white.frame/medium-electric-pole@-100,-19
+w 0 copper white.frame/medium-electric-pole@-107,-31 white.frame/medium-electric-pole@-100,-31
+w 0 copper white.frame/medium-electric-pole@-58,-31 white.frame/medium-electric-pole@-51,-31
+w 0 copper white.frame/medium-electric-pole@-65,-19 white.frame/medium-electric-pole@-58,-19
+w 0 copper white.frame/medium-electric-pole@-65,-25 white.frame/medium-electric-pole@-58,-25
+w 0 copper white.frame/medium-electric-pole@-65,-31 white.frame/medium-electric-pole@-58,-31
+w 0 copper white.frame/medium-electric-pole@-72,-19 white.frame/medium-electric-pole@-65,-19
+w 0 copper white.frame/medium-electric-pole@-72,-31 white.frame/medium-electric-pole@-65,-31
+w 0 copper white.frame/medium-electric-pole@-79,-19 white.frame/medium-electric-pole@-72,-19
+w 0 copper white.frame/medium-electric-pole@-79,-25 white.frame/medium-electric-pole@-72,-25
+w 0 copper white.frame/medium-electric-pole@-79,-31 white.frame/medium-electric-pole@-72,-31
+w 0 copper white.frame/medium-electric-pole@-86,-19 white.frame/medium-electric-pole@-79,-19
+w 0 copper white.frame/medium-electric-pole@-86,-31 white.frame/medium-electric-pole@-79,-31
+w 0 copper white.frame/medium-electric-pole@-93,-19 white.frame/medium-electric-pole@-86,-19
 w 0 copper core.frame/medium-electric-pole@-31,26 line/medium-electric-pole@-24,25
 w 0 copper line/medium-electric-pole@-10,22 line/medium-electric-pole@-17,23
 w 0 copper stands/medium-electric-pole@10,18 line/medium-electric-pole@3,19
 w 0 copper stands/medium-electric-pole@21,13 stands/medium-electric-pole@14,14
 w 0 copper stands/medium-electric-pole@21,17 stands/medium-electric-pole@14,18
+w 0 copper white.frame/medium-electric-pole@-49,-23 line/medium-electric-pole@-44,-18
 w 0 copper blue.frame/medium-electric-pole@-60,84 blue.frame/medium-electric-pole@-54,88
 w 0 copper line/medium-electric-pole@-30,-17 line/medium-electric-pole@-34,-11
 w 0 copper line/medium-electric-pole@-42,0 line/medium-electric-pole@-38,-6
@@ -249,10 +260,9 @@ w 0 copper stands/medium-electric-pole@21,17 line/medium-electric-pole@24,24
 w 0 copper core.frame/medium-electric-pole@-6,80 blue.frame/medium-electric-pole@-6,88
 w 0 copper black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
 w 0 copper stands/medium-electric-pole@-4,5 stands/medium-electric-pole@4,3
-w 0 copper white.frame/medium-electric-pole@-51,-29 white.frame/medium-electric-pole@-49,-21
-w 0 copper white.frame/medium-electric-pole@-72,-29 line/medium-electric-pole@-70,-37
-w 0 copper white.frame/medium-electric-pole@-79,-17 line/medium-electric-pole@-77,-9
-w 0 copper white.frame/medium-electric-pole@-86,-29 white.frame/medium-electric-pole@-94,-27
+w 0 copper white.frame/medium-electric-pole@-51,-31 white.frame/medium-electric-pole@-49,-23
+w 0 copper white.frame/medium-electric-pole@-72,-31 line/medium-electric-pole@-70,-39
+w 0 copper white.frame/medium-electric-pole@-86,-31 white.frame/medium-electric-pole@-94,-29
 w 0 copper blue.frame/medium-electric-pole@-54,88 blue.frame/medium-electric-pole@-48,94
 w 0 copper line/medium-electric-pole@-34,-11 line/medium-electric-pole@-26,-14
 w 0 copper black.frame/medium-electric-pole@57,41 line/medium-electric-pole@52,48
@@ -261,36 +271,6 @@ w 0 copper stands/medium-electric-pole@-12,1 stands/medium-electric-pole@-16,-7
 w 0 copper stands/medium-electric-pole@-12,1 stands/medium-electric-pole@-4,5
 w 0 copper stands/medium-electric-pole@4,3 stands/medium-electric-pole@8,11
 w 0 copper core.frame/medium-electric-pole@-43,75 core.frame/medium-electric-pole@-34,75
-w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
-w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
-w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
-w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
-w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
-w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
-w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
-w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
-w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
-w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@57,62
-w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
-w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
-w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
-w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
-w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
-w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
-w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
-w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
-w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
-w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
-w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
 w 0 red blue.frame/medium-electric-pole@-60,21 blue.frame/medium-electric-pole@-64,20
 w 0 red blue.frame/medium-electric-pole@-13,88 blue.frame/medium-electric-pole@-13,83
 w 0 red blue.frame/medium-electric-pole@-20,88 blue.frame/medium-electric-pole@-20,83
@@ -446,6 +426,74 @@ w 0 red blue.frame/medium-electric-pole@-6,88 blue.link/fast-inserter@-6,87
 w 0 red blue.frame/medium-electric-pole@-48,-14 blue.chem/inserter@-50,-11
 w 0 red blue.frame/medium-electric-pole@-48,-7 blue.chem/inserter@-50,-8
 w 0 red blue.frame/medium-electric-pole@-48,-7 blue.chem/inserter@-50,-4
+w 0 red black.frame/medium-electric-pole@57,48 line/medium-electric-pole@52,48
+w 0 red line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
+w 0 red black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
+w 0 red black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
+w 0 red black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
+w 0 red black.frame/medium-electric-pole@57,27 black.frame/medium-electric-pole@57,34
+w 0 red black.frame/medium-electric-pole@57,34 black.frame/medium-electric-pole@57,41
+w 0 red black.frame/medium-electric-pole@57,41 black.frame/medium-electric-pole@57,48
+w 0 red black.frame/medium-electric-pole@57,48 black.frame/medium-electric-pole@57,55
+w 0 red black.frame/medium-electric-pole@57,55 black.frame/medium-electric-pole@57,62
+w 0 red black.frame/medium-electric-pole@57,6 black.frame/medium-electric-pole@57,13
+w 0 red black.frame/medium-electric-pole@61,-15 black.frame/medium-electric-pole@61,-8
+w 0 red black.frame/medium-electric-pole@61,-22 black.frame/medium-electric-pole@61,-15
+w 0 red black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@58,-20
+w 0 red black.frame/medium-electric-pole@61,-22 black.drills/electric-mining-drill@62,-20
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-17
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@58,-13
+w 0 red black.frame/medium-electric-pole@61,-15 black.drills/electric-mining-drill@62,-13
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-10
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@58,-6
+w 0 red black.frame/medium-electric-pole@61,-8 black.drills/electric-mining-drill@62,-6
+w 0 red black.frame/medium-electric-pole@57,41 black.drills/electric-mining-drill@56,43
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,46
+w 0 red black.frame/medium-electric-pole@57,48 black.drills/electric-mining-drill@56,50
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,53
+w 0 red black.frame/medium-electric-pole@57,55 black.drills/electric-mining-drill@56,57
+w 0 red black.frame/medium-electric-pole@57,62 black.drills/electric-mining-drill@56,60
+w 0 red white.frame/medium-electric-pole@-58,-19 white.frame/medium-electric-pole@-54,-19
+w 0 red white.frame/medium-electric-pole@-94,-29 white.frame/medium-electric-pole@-93,-25
+w 0 red white.frame/medium-electric-pole@-100,-19 white.frame/medium-electric-pole@-100,-25
+w 0 red white.frame/medium-electric-pole@-100,-31 white.frame/medium-electric-pole@-100,-25
+w 0 red white.frame/medium-electric-pole@-107,-19 white.frame/medium-electric-pole@-107,-25
+w 0 red white.frame/medium-electric-pole@-107,-31 white.frame/medium-electric-pole@-107,-25
+w 0 red white.frame/medium-electric-pole@-58,-19 white.frame/medium-electric-pole@-58,-25
+w 0 red white.frame/medium-electric-pole@-58,-31 white.frame/medium-electric-pole@-58,-25
+w 0 red white.frame/medium-electric-pole@-65,-19 white.frame/medium-electric-pole@-65,-25
+w 0 red white.frame/medium-electric-pole@-65,-31 white.frame/medium-electric-pole@-65,-25
+w 0 red white.frame/medium-electric-pole@-72,-19 white.frame/medium-electric-pole@-72,-25
+w 0 red white.frame/medium-electric-pole@-72,-31 white.frame/medium-electric-pole@-72,-25
+w 0 red white.frame/medium-electric-pole@-79,-19 white.frame/medium-electric-pole@-79,-25
+w 0 red white.frame/medium-electric-pole@-79,-31 white.frame/medium-electric-pole@-79,-25
+w 0 red white.frame/medium-electric-pole@-86,-19 white.frame/medium-electric-pole@-86,-25
+w 0 red white.frame/medium-electric-pole@-86,-31 white.frame/medium-electric-pole@-86,-25
+w 0 red white.frame/medium-electric-pole@-93,-19 white.frame/medium-electric-pole@-93,-25
+w 0 red white.frame/medium-electric-pole@-100,-31 white.frame/medium-electric-pole@-94,-29
+w 0 red white.frame/medium-electric-pole@-54,-19 white.frame/medium-electric-pole@-49,-23
+w 0 red white.frame/medium-electric-pole@-107,-19 white.frame/medium-electric-pole@-100,-19
+w 0 red white.frame/medium-electric-pole@-58,-31 white.frame/medium-electric-pole@-51,-31
+w 0 red white.frame/medium-electric-pole@-65,-19 white.frame/medium-electric-pole@-58,-19
+w 0 red white.frame/medium-electric-pole@-72,-19 white.frame/medium-electric-pole@-65,-19
+w 0 red white.frame/medium-electric-pole@-79,-19 white.frame/medium-electric-pole@-72,-19
+w 0 red white.frame/medium-electric-pole@-86,-19 white.frame/medium-electric-pole@-79,-19
+w 0 red white.frame/medium-electric-pole@-93,-19 white.frame/medium-electric-pole@-86,-19
+w 0 red white.frame/medium-electric-pole@-58,-31 white.pu/inserter@-55,-29
+w 0 red white.frame/medium-electric-pole@-51,-31 white.pu/inserter@-52,-29
+w 0 red white.frame/medium-electric-pole@-72,-31 white.battery/inserter@-69,-29
+w 0 red white.frame/medium-electric-pole@-65,-31 white.ee/inserter@-66,-29
+w 0 red white.frame/medium-electric-pole@-72,-31 white.solid/inserter@-73,-29
+w 0 red white.frame/medium-electric-pole@-79,-31 white.rfuel/inserter@-76,-29
+w 0 red white.frame/medium-electric-pole@-79,-31 white.rfuel/inserter@-80,-29
+w 0 red white.frame/medium-electric-pole@-86,-31 white.concrete/inserter@-83,-29
+w 0 red white.frame/medium-electric-pole@-65,-19 white.lds0.h/inserter@-62,-21
+w 0 red white.frame/medium-electric-pole@-58,-19 white.lds1.h/inserter@-59,-21
+w 0 red white.frame/medium-electric-pole@-72,-19 white.lds2.h/inserter@-69,-21
+w 0 red white.frame/medium-electric-pole@-72,-19 white.space-platform-foundation.h/inserter@-73,-21
 w 0 red core.frame/medium-electric-pole@-31,68 core.frame/medium-electric-pole@-27,70
 w 0 red core.frame/medium-electric-pole@-13,75 core.frame/medium-electric-pole@-13,70
 w 0 red core.frame/medium-electric-pole@-13,75 core.frame/medium-electric-pole@-13,80
@@ -551,44 +599,6 @@ w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,74
 w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,76
 w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,77
 w 0 red core.frame/medium-electric-pole@-42,21 core.link/inserter@-41,22
-w 0 red white.frame/medium-electric-pole@-94,-27 white.frame/medium-electric-pole@-93,-23
-w 0 red white.frame/medium-electric-pole@-58,-17 white.frame/medium-electric-pole@-54,-19
-w 0 red white.frame/medium-electric-pole@-54,-19 white.frame/medium-electric-pole@-49,-21
-w 0 red white.frame/medium-electric-pole@-58,-23 white.frame/medium-electric-pole@-54,-19
-w 0 red white.frame/medium-electric-pole@-100,-17 white.frame/medium-electric-pole@-100,-23
-w 0 red white.frame/medium-electric-pole@-100,-29 white.frame/medium-electric-pole@-100,-23
-w 0 red white.frame/medium-electric-pole@-107,-17 white.frame/medium-electric-pole@-107,-23
-w 0 red white.frame/medium-electric-pole@-107,-29 white.frame/medium-electric-pole@-107,-23
-w 0 red white.frame/medium-electric-pole@-58,-29 white.frame/medium-electric-pole@-58,-23
-w 0 red white.frame/medium-electric-pole@-65,-17 white.frame/medium-electric-pole@-65,-23
-w 0 red white.frame/medium-electric-pole@-65,-29 white.frame/medium-electric-pole@-65,-23
-w 0 red white.frame/medium-electric-pole@-72,-17 white.frame/medium-electric-pole@-72,-23
-w 0 red white.frame/medium-electric-pole@-72,-29 white.frame/medium-electric-pole@-72,-23
-w 0 red white.frame/medium-electric-pole@-79,-17 white.frame/medium-electric-pole@-79,-23
-w 0 red white.frame/medium-electric-pole@-79,-29 white.frame/medium-electric-pole@-79,-23
-w 0 red white.frame/medium-electric-pole@-86,-17 white.frame/medium-electric-pole@-86,-23
-w 0 red white.frame/medium-electric-pole@-86,-29 white.frame/medium-electric-pole@-86,-23
-w 0 red white.frame/medium-electric-pole@-93,-17 white.frame/medium-electric-pole@-93,-23
-w 0 red white.frame/medium-electric-pole@-100,-29 white.frame/medium-electric-pole@-94,-27
-w 0 red white.frame/medium-electric-pole@-107,-17 white.frame/medium-electric-pole@-100,-17
-w 0 red white.frame/medium-electric-pole@-58,-29 white.frame/medium-electric-pole@-51,-29
-w 0 red white.frame/medium-electric-pole@-65,-17 white.frame/medium-electric-pole@-58,-17
-w 0 red white.frame/medium-electric-pole@-72,-17 white.frame/medium-electric-pole@-65,-17
-w 0 red white.frame/medium-electric-pole@-79,-17 white.frame/medium-electric-pole@-72,-17
-w 0 red white.frame/medium-electric-pole@-86,-17 white.frame/medium-electric-pole@-79,-17
-w 0 red white.frame/medium-electric-pole@-93,-17 white.frame/medium-electric-pole@-86,-17
-w 0 red white.frame/medium-electric-pole@-58,-29 white.pu/inserter@-55,-27
-w 0 red white.frame/medium-electric-pole@-51,-29 white.pu/inserter@-52,-27
-w 0 red white.frame/medium-electric-pole@-72,-29 white.battery/inserter@-69,-27
-w 0 red white.frame/medium-electric-pole@-65,-29 white.ee/inserter@-66,-27
-w 0 red white.frame/medium-electric-pole@-72,-29 white.solid/inserter@-73,-27
-w 0 red white.frame/medium-electric-pole@-79,-29 white.rfuel/inserter@-76,-27
-w 0 red white.frame/medium-electric-pole@-79,-29 white.rfuel/inserter@-80,-27
-w 0 red white.frame/medium-electric-pole@-86,-29 white.concrete/inserter@-83,-27
-w 0 red white.frame/medium-electric-pole@-65,-17 white.lds0.h/inserter@-62,-19
-w 0 red white.frame/medium-electric-pole@-58,-17 white.lds1.h/inserter@-59,-19
-w 0 red white.frame/medium-electric-pole@-72,-17 white.lds2.h/inserter@-69,-19
-w 0 red white.frame/medium-electric-pole@-72,-17 white.space-platform-foundation.h/inserter@-73,-19
 w 0 green core.drills/electric-mining-drill@-42,28 core.belt/transport-belt@-40,28
 w 0 green core.drills/electric-mining-drill@-42,31 core.belt/transport-belt@-40,29
 w 0 green core.drills/electric-mining-drill@-42,35 core.belt/transport-belt@-40,35
@@ -1158,74 +1168,74 @@ w 0 green blue.belt/transport-belt@-57,8 blue.belt/transport-belt@-57,7
 w 0 green blue.belt/transport-belt@-57,7 blue.belt/transport-belt@-57,6
 w 0 green blue.belt/transport-belt@-57,6 blue.belt/transport-belt@-57,5
 w 0 green blue.belt/transport-belt@-57,5 blue.belt/transport-belt@-57,4
-w 0 green white.pu/inserter@-55,-27 white.belt/transport-belt@-55,-26
-w 0 green white.pu/inserter@-52,-27 white.belt/transport-belt@-52,-26
-w 0 green white.battery/inserter@-69,-27 white.belt/transport-belt@-69,-26
-w 0 green white.ee/inserter@-66,-27 white.belt/transport-belt@-66,-26
-w 0 green white.solid/inserter@-73,-27 white.belt/transport-belt@-73,-26
-w 0 green white.rfuel/inserter@-76,-27 white.belt/transport-belt@-76,-26
-w 0 green white.rfuel/inserter@-80,-27 white.belt/transport-belt@-80,-26
-w 0 green white.concrete/inserter@-83,-27 white.belt/transport-belt@-83,-26
-w 0 green white.lds0.h/inserter@-62,-19 white.belt/transport-belt@-62,-20
-w 0 green white.lds1.h/inserter@-59,-19 white.belt/transport-belt@-59,-20
-w 0 green white.lds2.h/inserter@-69,-19 white.belt/transport-belt@-69,-20
-w 0 green white.space-platform-foundation.h/inserter@-73,-19 white.belt/transport-belt@-73,-20
-w 0 red white.belt/transport-belt@-51,-23 white.guard/decider-combinator@-105,-23.in
-w 0 red white.guard/constant-combinator@-105,-22 white.guard/decider-combinator@-105,-23.in
-w 0 red white.guard/decider-combinator@-105,-23.out white.frame/medium-electric-pole@-107,-23
-w 0 green white.belt/transport-belt@-87,-26 white.belt/transport-belt@-86,-26
-w 0 green white.belt/transport-belt@-86,-26 white.belt/transport-belt@-85,-26
-w 0 green white.belt/transport-belt@-85,-26 white.belt/transport-belt@-84,-26
-w 0 green white.belt/transport-belt@-84,-26 white.belt/transport-belt@-83,-26
-w 0 green white.belt/transport-belt@-83,-26 white.belt/transport-belt@-82,-26
-w 0 green white.belt/transport-belt@-82,-26 white.belt/transport-belt@-81,-26
-w 0 green white.belt/transport-belt@-80,-26 white.belt/transport-belt@-79,-26
-w 0 green white.belt/transport-belt@-79,-26 white.belt/transport-belt@-78,-26
-w 0 green white.belt/transport-belt@-78,-26 white.belt/transport-belt@-77,-26
-w 0 green white.belt/transport-belt@-77,-26 white.belt/transport-belt@-76,-26
-w 0 green white.belt/transport-belt@-76,-26 white.belt/transport-belt@-75,-26
-w 0 green white.belt/transport-belt@-75,-26 white.belt/transport-belt@-74,-26
-w 0 green white.belt/transport-belt@-73,-26 white.belt/transport-belt@-72,-26
-w 0 green white.belt/transport-belt@-72,-26 white.belt/transport-belt@-71,-26
-w 0 green white.belt/transport-belt@-71,-26 white.belt/transport-belt@-70,-26
-w 0 green white.belt/transport-belt@-70,-26 white.belt/transport-belt@-69,-26
-w 0 green white.belt/transport-belt@-69,-26 white.belt/transport-belt@-68,-26
-w 0 green white.belt/transport-belt@-68,-26 white.belt/transport-belt@-67,-26
-w 0 green white.belt/transport-belt@-66,-26 white.belt/transport-belt@-65,-26
-w 0 green white.belt/transport-belt@-65,-26 white.belt/transport-belt@-64,-26
-w 0 green white.belt/transport-belt@-64,-26 white.belt/transport-belt@-63,-26
-w 0 green white.belt/transport-belt@-63,-26 white.belt/transport-belt@-62,-26
-w 0 green white.belt/transport-belt@-62,-26 white.belt/transport-belt@-61,-26
-w 0 green white.belt/transport-belt@-61,-26 white.belt/transport-belt@-60,-26
-w 0 green white.belt/transport-belt@-59,-26 white.belt/transport-belt@-58,-26
-w 0 green white.belt/transport-belt@-58,-26 white.belt/transport-belt@-57,-26
-w 0 green white.belt/transport-belt@-57,-26 white.belt/transport-belt@-56,-26
-w 0 green white.belt/transport-belt@-56,-26 white.belt/transport-belt@-55,-26
-w 0 green white.belt/transport-belt@-55,-26 white.belt/transport-belt@-54,-26
-w 0 green white.belt/transport-belt@-54,-26 white.belt/transport-belt@-53,-26
-w 0 green white.belt/transport-belt@-52,-26 white.belt/transport-belt@-51,-26
-w 0 green white.belt/transport-belt@-51,-26 white.belt/transport-belt@-51,-25
-w 0 green white.belt/transport-belt@-51,-25 white.belt/transport-belt@-51,-24
-w 0 green white.belt/transport-belt@-51,-24 white.belt/transport-belt@-51,-22
-w 0 green white.belt/transport-belt@-51,-22 white.belt/transport-belt@-51,-21
-w 0 green white.belt/transport-belt@-59,-20 white.belt/transport-belt@-60,-20
-w 0 green white.belt/transport-belt@-60,-20 white.belt/transport-belt@-61,-20
-w 0 green white.belt/transport-belt@-61,-20 white.belt/transport-belt@-62,-20
-w 0 green white.belt/transport-belt@-62,-20 white.belt/transport-belt@-63,-20
-w 0 green white.belt/transport-belt@-63,-20 white.belt/transport-belt@-64,-20
-w 0 green white.belt/transport-belt@-64,-20 white.belt/transport-belt@-65,-20
-w 0 green white.belt/transport-belt@-66,-20 white.belt/transport-belt@-67,-20
-w 0 green white.belt/transport-belt@-67,-20 white.belt/transport-belt@-68,-20
-w 0 green white.belt/transport-belt@-68,-20 white.belt/transport-belt@-69,-20
-w 0 green white.belt/transport-belt@-69,-20 white.belt/transport-belt@-70,-20
-w 0 green white.belt/transport-belt@-70,-20 white.belt/transport-belt@-71,-20
-w 0 green white.belt/transport-belt@-71,-20 white.belt/transport-belt@-72,-20
-w 0 green white.belt/transport-belt@-73,-20 white.belt/transport-belt@-74,-20
-w 0 green white.belt/transport-belt@-74,-20 white.belt/transport-belt@-75,-20
-w 0 green white.belt/transport-belt@-75,-20 white.belt/transport-belt@-76,-20
-w 0 green white.belt/transport-belt@-76,-20 white.belt/transport-belt@-77,-20
-w 0 green white.belt/transport-belt@-77,-20 white.belt/transport-belt@-78,-20
-w 0 green white.belt/transport-belt@-78,-20 white.belt/transport-belt@-79,-20
+w 0 green white.pu/inserter@-55,-29 white.belt/transport-belt@-55,-28
+w 0 green white.pu/inserter@-52,-29 white.belt/transport-belt@-52,-28
+w 0 green white.battery/inserter@-69,-29 white.belt/transport-belt@-69,-28
+w 0 green white.ee/inserter@-66,-29 white.belt/transport-belt@-66,-28
+w 0 green white.solid/inserter@-73,-29 white.belt/transport-belt@-73,-28
+w 0 green white.rfuel/inserter@-76,-29 white.belt/transport-belt@-76,-28
+w 0 green white.rfuel/inserter@-80,-29 white.belt/transport-belt@-80,-28
+w 0 green white.concrete/inserter@-83,-29 white.belt/transport-belt@-83,-28
+w 0 green white.lds0.h/inserter@-62,-21 white.belt/transport-belt@-62,-22
+w 0 green white.lds1.h/inserter@-59,-21 white.belt/transport-belt@-59,-22
+w 0 green white.lds2.h/inserter@-69,-21 white.belt/transport-belt@-69,-22
+w 0 green white.space-platform-foundation.h/inserter@-73,-21 white.belt/transport-belt@-73,-22
+w 0 red white.belt/transport-belt@-51,-25 white.guard/decider-combinator@-105,-25.in
+w 0 red white.guard/constant-combinator@-105,-24 white.guard/decider-combinator@-105,-25.in
+w 0 red white.guard/decider-combinator@-105,-25.out white.frame/medium-electric-pole@-107,-25
+w 0 green white.belt/transport-belt@-87,-28 white.belt/transport-belt@-86,-28
+w 0 green white.belt/transport-belt@-86,-28 white.belt/transport-belt@-85,-28
+w 0 green white.belt/transport-belt@-85,-28 white.belt/transport-belt@-84,-28
+w 0 green white.belt/transport-belt@-84,-28 white.belt/transport-belt@-83,-28
+w 0 green white.belt/transport-belt@-83,-28 white.belt/transport-belt@-82,-28
+w 0 green white.belt/transport-belt@-82,-28 white.belt/transport-belt@-81,-28
+w 0 green white.belt/transport-belt@-80,-28 white.belt/transport-belt@-79,-28
+w 0 green white.belt/transport-belt@-79,-28 white.belt/transport-belt@-78,-28
+w 0 green white.belt/transport-belt@-78,-28 white.belt/transport-belt@-77,-28
+w 0 green white.belt/transport-belt@-77,-28 white.belt/transport-belt@-76,-28
+w 0 green white.belt/transport-belt@-76,-28 white.belt/transport-belt@-75,-28
+w 0 green white.belt/transport-belt@-75,-28 white.belt/transport-belt@-74,-28
+w 0 green white.belt/transport-belt@-73,-28 white.belt/transport-belt@-72,-28
+w 0 green white.belt/transport-belt@-72,-28 white.belt/transport-belt@-71,-28
+w 0 green white.belt/transport-belt@-71,-28 white.belt/transport-belt@-70,-28
+w 0 green white.belt/transport-belt@-70,-28 white.belt/transport-belt@-69,-28
+w 0 green white.belt/transport-belt@-69,-28 white.belt/transport-belt@-68,-28
+w 0 green white.belt/transport-belt@-68,-28 white.belt/transport-belt@-67,-28
+w 0 green white.belt/transport-belt@-66,-28 white.belt/transport-belt@-65,-28
+w 0 green white.belt/transport-belt@-65,-28 white.belt/transport-belt@-64,-28
+w 0 green white.belt/transport-belt@-64,-28 white.belt/transport-belt@-63,-28
+w 0 green white.belt/transport-belt@-63,-28 white.belt/transport-belt@-62,-28
+w 0 green white.belt/transport-belt@-62,-28 white.belt/transport-belt@-61,-28
+w 0 green white.belt/transport-belt@-61,-28 white.belt/transport-belt@-60,-28
+w 0 green white.belt/transport-belt@-59,-28 white.belt/transport-belt@-58,-28
+w 0 green white.belt/transport-belt@-58,-28 white.belt/transport-belt@-57,-28
+w 0 green white.belt/transport-belt@-57,-28 white.belt/transport-belt@-56,-28
+w 0 green white.belt/transport-belt@-56,-28 white.belt/transport-belt@-55,-28
+w 0 green white.belt/transport-belt@-55,-28 white.belt/transport-belt@-54,-28
+w 0 green white.belt/transport-belt@-54,-28 white.belt/transport-belt@-53,-28
+w 0 green white.belt/transport-belt@-52,-28 white.belt/transport-belt@-51,-28
+w 0 green white.belt/transport-belt@-51,-28 white.belt/transport-belt@-51,-27
+w 0 green white.belt/transport-belt@-51,-27 white.belt/transport-belt@-51,-26
+w 0 green white.belt/transport-belt@-51,-26 white.belt/transport-belt@-51,-24
+w 0 green white.belt/transport-belt@-51,-24 white.belt/transport-belt@-51,-23
+w 0 green white.belt/transport-belt@-59,-22 white.belt/transport-belt@-60,-22
+w 0 green white.belt/transport-belt@-60,-22 white.belt/transport-belt@-61,-22
+w 0 green white.belt/transport-belt@-61,-22 white.belt/transport-belt@-62,-22
+w 0 green white.belt/transport-belt@-62,-22 white.belt/transport-belt@-63,-22
+w 0 green white.belt/transport-belt@-63,-22 white.belt/transport-belt@-64,-22
+w 0 green white.belt/transport-belt@-64,-22 white.belt/transport-belt@-65,-22
+w 0 green white.belt/transport-belt@-66,-22 white.belt/transport-belt@-67,-22
+w 0 green white.belt/transport-belt@-67,-22 white.belt/transport-belt@-68,-22
+w 0 green white.belt/transport-belt@-68,-22 white.belt/transport-belt@-69,-22
+w 0 green white.belt/transport-belt@-69,-22 white.belt/transport-belt@-70,-22
+w 0 green white.belt/transport-belt@-70,-22 white.belt/transport-belt@-71,-22
+w 0 green white.belt/transport-belt@-71,-22 white.belt/transport-belt@-72,-22
+w 0 green white.belt/transport-belt@-73,-22 white.belt/transport-belt@-74,-22
+w 0 green white.belt/transport-belt@-74,-22 white.belt/transport-belt@-75,-22
+w 0 green white.belt/transport-belt@-75,-22 white.belt/transport-belt@-76,-22
+w 0 green white.belt/transport-belt@-76,-22 white.belt/transport-belt@-77,-22
+w 0 green white.belt/transport-belt@-77,-22 white.belt/transport-belt@-78,-22
+w 0 green white.belt/transport-belt@-78,-22 white.belt/transport-belt@-79,-22
 e black.belt/transport-belt@-1,73 transport-belt -1,73 E
 e black.belt/transport-belt@-1,88 transport-belt -1,88 W
 e black.belt/transport-belt@-2,73 transport-belt -2,73 E
@@ -2079,7 +2089,7 @@ e blue.fast-transport-belt/assembling-machine-1@-60,12 assembling-machine-1 -60,
 e blue.firearm-magazine.h/inserter@-58,10 inserter -58,10 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"firearm-magazine","type":"item"},"comparator":"<","constant":1}'
 e blue.firearm-magazine.h/inserter@-58,8 inserter -58,8 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
 e blue.firearm-magazine.h/inserter@-58,9 inserter -58,9 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
-e blue.firearm-magazine.h/inserter@-62,10 inserter -62,10 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"firearm-magazine","type":"item"},"comparator":"<","constant":400}'
+e blue.firearm-magazine.h/inserter@-62,10 inserter -62,10 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"firearm-magazine","type":"item"},"comparator":"<","constant":800}'
 e blue.firearm-magazine/assembling-machine-1@-60,9 assembling-machine-1 -60,9 recipe=firearm-magazine
 e blue.frame/medium-electric-pole@-13,83 medium-electric-pole -13,83
 e blue.frame/medium-electric-pole@-13,88 medium-electric-pole -13,88
@@ -2217,11 +2227,11 @@ e blue.goods/transport-belt@-63,6 transport-belt -63,6 S
 e blue.goods/transport-belt@-63,7 transport-belt -63,7 S
 e blue.goods/transport-belt@-63,8 transport-belt -63,8 S
 e blue.goods/transport-belt@-63,9 transport-belt -63,9 S
-e blue.guard/constant-combinator@-56,23 constant-combinator -56,23 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"=","type":"item","count":-70},{"index":2,"name":"assembling-machine-1","quality":"normal","comparator":"=","type":"item","count":-5},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"=","type":"item","count":-16},{"index":4,"name":"coal","quality":"normal","comparator":"=","type":"item","count":-110},{"index":5,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":-150},{"index":6,"name":"copper-ore","quality":"normal","comparator":"=","type":"item","count":-100},{"index":7,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":-200},{"index":8,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":-100},{"index":9,"name":"engine-unit","quality":"normal","comparator":"=","type":"item","count":-60},{"index":10,"name":"firearm-magazine","quality":"normal","comparator":"=","type":"item","count":-16},{"index":11,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":-100},{"index":12,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-290},{"index":13,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-440},{"index":14,"name":"pipe","quality":"normal","comparator":"=","type":"item","count":-70},{"index":15,"name":"plastic-bar","quality":"normal","comparator":"=","type":"item","count":-90},{"index":16,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":-100},{"index":17,"name":"stone","quality":"normal","comparator":"=","type":"item","count":-60},{"index":18,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":-50},{"index":19,"name":"sulfur","quality":"normal","comparator":"=","type":"item","count":-30},{"index":20,"name":"transport-belt","quality":"normal","comparator":"=","type":"item","count":-24}]}]}'
+e blue.guard/constant-combinator@-56,23 constant-combinator -56,23 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"=","type":"item","count":-70},{"index":2,"name":"assembling-machine-1","quality":"normal","comparator":"=","type":"item","count":-5},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"=","type":"item","count":-16},{"index":4,"name":"coal","quality":"normal","comparator":"=","type":"item","count":-90},{"index":5,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":-150},{"index":6,"name":"copper-ore","quality":"normal","comparator":"=","type":"item","count":-100},{"index":7,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":-130},{"index":8,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":-100},{"index":9,"name":"engine-unit","quality":"normal","comparator":"=","type":"item","count":-40},{"index":10,"name":"firearm-magazine","quality":"normal","comparator":"=","type":"item","count":-16},{"index":11,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":-70},{"index":12,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-290},{"index":13,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-220},{"index":14,"name":"pipe","quality":"normal","comparator":"=","type":"item","count":-40},{"index":15,"name":"plastic-bar","quality":"normal","comparator":"=","type":"item","count":-90},{"index":16,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":-80},{"index":17,"name":"stone","quality":"normal","comparator":"=","type":"item","count":-60},{"index":18,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":-50},{"index":19,"name":"sulfur","quality":"normal","comparator":"=","type":"item","count":-30},{"index":20,"name":"transport-belt","quality":"normal","comparator":"=","type":"item","count":-14}]}]}'
 e blue.guard/decider-combinator@-56,22 decider-combinator -56,22 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","constant":0}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":true}]}'
 e blue.gun-turret.h/inserter@-58,4 inserter -58,4 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-plate","quality":"normal","comparator":"="},{"index":3,"name":"iron-gear-wheel","quality":"normal","comparator":"="}]'
 e blue.gun-turret.h/inserter@-58,5 inserter -58,5 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-plate","quality":"normal","comparator":"="},{"index":3,"name":"iron-gear-wheel","quality":"normal","comparator":"="}]'
-e blue.gun-turret.h/inserter@-62,6 inserter -62,6 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"gun-turret","type":"item"},"comparator":"<","constant":40}'
+e blue.gun-turret.h/inserter@-62,6 inserter -62,6 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"gun-turret","type":"item"},"comparator":"<","constant":130}'
 e blue.gun-turret/assembling-machine-1@-60,5 assembling-machine-1 -60,5 recipe=gun-turret
 e blue.iron-gear-wheel1.h/fast-inserter@-58,67 fast-inserter -58,67 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
 e blue.iron-gear-wheel1.h/fast-inserter@-58,68 fast-inserter -58,68 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
@@ -2251,13 +2261,13 @@ e blue.packs/transport-belt@-46,22 transport-belt -46,22 E
 e blue.packs/transport-belt@-47,22 transport-belt -47,22 E
 e blue.packs/transport-belt@-48,22 transport-belt -48,22 E
 e blue.packs/transport-belt@-49,22 transport-belt -49,22 E
-e blue.pipe-to-ground.h/inserter@-46,-1 inserter -46,-1 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"pipe-to-ground","type":"item"},"comparator":"<","constant":40}'
-e blue.pipe-to-ground.h/inserter@-50,-2 inserter -50,-2 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"pipe","quality":"normal","comparator":"="}]'
-e blue.pipe-to-ground.h/inserter@-50,-3 inserter -50,-3 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"pipe","quality":"normal","comparator":"="}]'
+e blue.pipe-to-ground.h/fast-inserter@-50,-2 fast-inserter -50,-2 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"pipe","quality":"normal","comparator":"="}]'
+e blue.pipe-to-ground.h/fast-inserter@-50,-3 fast-inserter -50,-3 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"pipe","quality":"normal","comparator":"="}]'
+e blue.pipe-to-ground.h/inserter@-46,-1 inserter -46,-1 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"pipe-to-ground","type":"item"},"comparator":"<","constant":90}'
 e blue.pipe-to-ground/assembling-machine-1@-48,-2 assembling-machine-1 -48,-2 recipe=pipe-to-ground
 e blue.pipe1.h/fast-inserter@-58,64 fast-inserter -58,64 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
 e blue.pipe1.h/fast-inserter@-58,65 fast-inserter -58,65 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
-e blue.pipe1.h/inserter@-58,66 inserter -58,66 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"pipe","type":"item"},"comparator":"<","constant":2}'
+e blue.pipe1.h/inserter@-58,66 inserter -58,66 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"pipe","type":"item"},"comparator":"<","constant":1}'
 e blue.pipe1/assembling-machine-1@-60,65 assembling-machine-1 -60,65 recipe=pipe
 e blue.pipes.h/inserter@-46,3 inserter -46,3 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"pipe","type":"item"},"comparator":"<","constant":200}'
 e blue.pipes.h/inserter@-50,1 inserter -50,1 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
@@ -2276,59 +2286,59 @@ e blue.smelt/fast-inserter@-58,73 fast-inserter -58,73 E use_filters=true filter
 e blue.smelt/fast-inserter@-58,75 fast-inserter -58,75 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
 e blue.smelt/fast-inserter@-58,78 fast-inserter -58,78 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
 e blue.smelt/fast-inserter@-58,80 fast-inserter -58,80 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-11,92 inserter -11,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-11,92 inserter -11,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-12,92 inserter -12,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-14,92 inserter -14,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-14,92 inserter -14,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-15,92 inserter -15,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-16,92 inserter -16,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-16,92 inserter -16,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-17,92 inserter -17,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-18,92 inserter -18,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-18,92 inserter -18,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-19,92 inserter -19,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-21,92 inserter -21,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-21,92 inserter -21,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-22,92 inserter -22,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-23,92 inserter -23,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-23,92 inserter -23,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-24,92 inserter -24,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-25,92 inserter -25,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-25,92 inserter -25,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-26,92 inserter -26,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-28,92 inserter -28,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-28,92 inserter -28,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-29,92 inserter -29,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-30,92 inserter -30,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-30,92 inserter -30,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-31,92 inserter -31,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-32,92 inserter -32,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-32,92 inserter -32,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-33,92 inserter -33,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-35,92 inserter -35,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-35,92 inserter -35,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-36,92 inserter -36,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-37,92 inserter -37,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-37,92 inserter -37,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-38,92 inserter -38,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-39,92 inserter -39,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-39,92 inserter -39,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-40,92 inserter -40,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-42,92 inserter -42,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-42,92 inserter -42,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-43,92 inserter -43,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-44,92 inserter -44,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-44,92 inserter -44,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-45,92 inserter -45,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-46,92 inserter -46,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-46,92 inserter -46,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-47,92 inserter -47,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-49,92 inserter -49,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":14}'
+e blue.smelt/inserter@-49,92 inserter -49,92 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":8}'
 e blue.smelt/inserter@-50,45 inserter -50,45 W use_filters=true filters='[{"index":1,"name":"stone","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
 e blue.smelt/inserter@-50,46 inserter -50,46 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"stone-brick","type":"item"},"comparator":"<","constant":1}'
 e blue.smelt/inserter@-50,47 inserter -50,47 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-50,48 inserter -50,48 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":6}'
+e blue.smelt/inserter@-50,48 inserter -50,48 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":5}'
 e blue.smelt/inserter@-50,50 inserter -50,50 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-50,51 inserter -50,51 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":6}'
+e blue.smelt/inserter@-50,51 inserter -50,51 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":5}'
 e blue.smelt/inserter@-50,52 inserter -50,52 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-50,53 inserter -50,53 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":6}'
+e blue.smelt/inserter@-50,53 inserter -50,53 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":5}'
 e blue.smelt/inserter@-50,54 inserter -50,54 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-50,55 inserter -50,55 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":6}'
+e blue.smelt/inserter@-50,55 inserter -50,55 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":5}'
 e blue.smelt/inserter@-50,57 inserter -50,57 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-50,58 inserter -50,58 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":6}'
+e blue.smelt/inserter@-50,58 inserter -50,58 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":5}'
 e blue.smelt/inserter@-50,59 inserter -50,59 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-50,60 inserter -50,60 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":6}'
+e blue.smelt/inserter@-50,60 inserter -50,60 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":5}'
 e blue.smelt/inserter@-50,61 inserter -50,61 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-50,62 inserter -50,62 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":6}'
+e blue.smelt/inserter@-50,62 inserter -50,62 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":5}'
 e blue.smelt/inserter@-50,64 inserter -50,64 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-50,65 inserter -50,65 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":6}'
+e blue.smelt/inserter@-50,65 inserter -50,65 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":5}'
 e blue.smelt/inserter@-50,66 inserter -50,66 W use_filters=true filters='[{"index":1,"name":"copper-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
-e blue.smelt/inserter@-50,67 inserter -50,67 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":6}'
+e blue.smelt/inserter@-50,67 inserter -50,67 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"copper-plate","type":"item"},"comparator":"<","constant":5}'
 e blue.smelt/inserter@-50,92 inserter -50,92 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"coal","quality":"normal","comparator":"="}]'
 e blue.smelt/inserter@-58,72 inserter -58,72 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":2}'
 e blue.smelt/inserter@-58,74 inserter -58,74 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"steel-plate","type":"item"},"comparator":"<","constant":2}'
@@ -2606,25 +2616,25 @@ e core.decider-combinator.h/inserter@-31,73 inserter -31,73 S circuit_enabled=tr
 e core.decider-combinator.h/inserter@-32,73 inserter -32,73 use_filters=true filters='[{"index":1,"name":"copper-cable","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
 e core.decider-combinator.h/inserter@-33,73 inserter -33,73 use_filters=true filters='[{"index":1,"name":"copper-cable","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
 e core.decider-combinator/assembling-machine-1@-32,75 assembling-machine-1 -32,75 recipe=decider-combinator
-e core.drills/electric-mining-drill@-11,70 electric-mining-drill -11,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills/electric-mining-drill@-15,70 electric-mining-drill -15,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills/electric-mining-drill@-18,70 electric-mining-drill -18,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
+e core.drills/electric-mining-drill@-11,70 electric-mining-drill -11,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills/electric-mining-drill@-15,70 electric-mining-drill -15,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills/electric-mining-drill@-18,70 electric-mining-drill -18,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
 e core.drills/electric-mining-drill@-42,28 electric-mining-drill -42,28 E circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"copper-ore","type":"item"},"comparator":"<","constant":3}'
 e core.drills/electric-mining-drill@-42,31 electric-mining-drill -42,31 E circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"copper-ore","type":"item"},"comparator":"<","constant":3}'
 e core.drills/electric-mining-drill@-42,35 electric-mining-drill -42,35 E circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"copper-ore","type":"item"},"comparator":"<","constant":3}'
 e core.drills/electric-mining-drill@-42,38 electric-mining-drill -42,38 E circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"copper-ore","type":"item"},"comparator":"<","constant":3}'
-e core.drills/electric-mining-drill@-8,70 electric-mining-drill -8,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills0/electric-mining-drill@-22,70 electric-mining-drill -22,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills0/electric-mining-drill@-25,70 electric-mining-drill -25,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills0/electric-mining-drill@-29,70 electric-mining-drill -29,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills2/electric-mining-drill@-11,80 electric-mining-drill -11,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills2/electric-mining-drill@-15,80 electric-mining-drill -15,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills2/electric-mining-drill@-18,80 electric-mining-drill -18,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills2/electric-mining-drill@-22,80 electric-mining-drill -22,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills2/electric-mining-drill@-25,80 electric-mining-drill -25,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills2/electric-mining-drill@-29,80 electric-mining-drill -29,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills2/electric-mining-drill@-32,80 electric-mining-drill -32,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
-e core.drills2/electric-mining-drill@-8,80 electric-mining-drill -8,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":13}'
+e core.drills/electric-mining-drill@-8,70 electric-mining-drill -8,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills0/electric-mining-drill@-22,70 electric-mining-drill -22,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills0/electric-mining-drill@-25,70 electric-mining-drill -25,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills0/electric-mining-drill@-29,70 electric-mining-drill -29,70 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills2/electric-mining-drill@-11,80 electric-mining-drill -11,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills2/electric-mining-drill@-15,80 electric-mining-drill -15,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills2/electric-mining-drill@-18,80 electric-mining-drill -18,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills2/electric-mining-drill@-22,80 electric-mining-drill -22,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills2/electric-mining-drill@-25,80 electric-mining-drill -25,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills2/electric-mining-drill@-29,80 electric-mining-drill -29,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills2/electric-mining-drill@-32,80 electric-mining-drill -32,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
+e core.drills2/electric-mining-drill@-8,80 electric-mining-drill -8,80 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
 e core.electric-mining-drill.h/inserter@-29,46 inserter -29,46 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"electric-mining-drill","type":"item"},"comparator":"<","constant":12}'
 e core.electric-mining-drill.h/inserter@-33,44 inserter -33,44 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
 e core.electric-mining-drill.h/inserter@-33,45 inserter -33,45 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
@@ -2730,7 +2740,7 @@ e core.green3/assembling-machine-1@-37,63 assembling-machine-1 -37,63 recipe=log
 e core.green4.h/inserter@-35,65 inserter -35,65 E use_filters=true filters='[{"index":1,"name":"transport-belt","quality":"normal","comparator":"="},{"index":2,"name":"inserter","quality":"normal","comparator":"="}]'
 e core.green4.h/inserter@-35,67 inserter -35,67 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"logistic-science-pack","type":"item"},"comparator":"<","constant":1}'
 e core.green4/assembling-machine-1@-37,66 assembling-machine-1 -37,66 recipe=logistic-science-pack
-e core.guard/constant-combinator@-44,62 constant-combinator -44,62 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":2,"name":"chemical-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":3,"name":"coal","quality":"normal","comparator":"=","type":"item","count":-80},{"index":4,"name":"constant-combinator","quality":"normal","comparator":"=","type":"item","count":-6},{"index":5,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":-90},{"index":6,"name":"copper-ore","quality":"normal","comparator":"=","type":"item","count":-80},{"index":7,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":-110},{"index":8,"name":"decider-combinator","quality":"normal","comparator":"=","type":"item","count":-6},{"index":9,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":-60},{"index":10,"name":"inserter","quality":"normal","comparator":"=","type":"item","count":-14},{"index":11,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":-80},{"index":12,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-220},{"index":13,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-250},{"index":14,"name":"iron-stick","quality":"normal","comparator":"=","type":"item","count":-24},{"index":15,"name":"logistic-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":16,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":-40},{"index":17,"name":"stone","quality":"normal","comparator":"=","type":"item","count":-25},{"index":18,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":-20},{"index":19,"name":"transport-belt","quality":"normal","comparator":"=","type":"item","count":-14}]}]}'
+e core.guard/constant-combinator@-44,62 constant-combinator -44,62 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":2,"name":"chemical-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":3,"name":"coal","quality":"normal","comparator":"=","type":"item","count":-80},{"index":4,"name":"constant-combinator","quality":"normal","comparator":"=","type":"item","count":-6},{"index":5,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":-90},{"index":6,"name":"copper-ore","quality":"normal","comparator":"=","type":"item","count":-80},{"index":7,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":-110},{"index":8,"name":"decider-combinator","quality":"normal","comparator":"=","type":"item","count":-6},{"index":9,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":-60},{"index":10,"name":"inserter","quality":"normal","comparator":"=","type":"item","count":-14},{"index":11,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":-80},{"index":12,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-180},{"index":13,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-250},{"index":14,"name":"iron-stick","quality":"normal","comparator":"=","type":"item","count":-24},{"index":15,"name":"logistic-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":16,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":-40},{"index":17,"name":"stone","quality":"normal","comparator":"=","type":"item","count":-25},{"index":18,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":-20},{"index":19,"name":"transport-belt","quality":"normal","comparator":"=","type":"item","count":-14}]}]}'
 e core.guard/decider-combinator@-44,61 decider-combinator -44,61 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","constant":0}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":true}]}'
 e core.inserter.h/inserter@-29,50 inserter -29,50 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"inserter","type":"item"},"comparator":"<","constant":60}'
 e core.inserter.h/inserter@-33,48 inserter -33,48 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
@@ -2872,8 +2882,9 @@ e line/medium-electric-pole@-38,-6 medium-electric-pole -38,-6
 e line/medium-electric-pole@-4,21 medium-electric-pole -4,21
 e line/medium-electric-pole@-42,0 medium-electric-pole -42,0
 e line/medium-electric-pole@-44,-18 medium-electric-pole -44,-18
-e line/medium-electric-pole@-70,-37 medium-electric-pole -70,-37
+e line/medium-electric-pole@-70,-39 medium-electric-pole -70,-39
 e line/medium-electric-pole@-77,-9 medium-electric-pole -77,-9
+e line/medium-electric-pole@-78,-14 medium-electric-pole -78,-14
 e line/medium-electric-pole@14,-7 medium-electric-pole 14,-7
 e line/medium-electric-pole@24,24 medium-electric-pole 24,24
 e line/medium-electric-pole@28,30 medium-electric-pole 28,30
@@ -2888,21 +2899,21 @@ e line/medium-electric-pole@46,58 medium-electric-pole 46,58
 e line/medium-electric-pole@52,48 medium-electric-pole 52,48
 e line/medium-electric-pole@6,-2 medium-electric-pole 6,-2
 e line/medium-electric-pole@9,-7 medium-electric-pole 9,-7
-e oil/assembling-machine-2@-53,-29 assembling-machine-2 -53,-29 recipe=processing-unit
-e oil/assembling-machine-2@-56,-29 assembling-machine-2 -56,-29 recipe=processing-unit
-e oil/assembling-machine-2@-67,-29 assembling-machine-2 -67,-29 recipe=electric-engine-unit
-e oil/assembling-machine-2@-77,-29 assembling-machine-2 -77,-29 recipe=rocket-fuel
-e oil/assembling-machine-2@-81,-29 assembling-machine-2 -81,-29 recipe=rocket-fuel
-e oil/assembling-machine-2@-84,-29 assembling-machine-2 -84,-29 recipe=concrete
+e oil/assembling-machine-2@-53,-31 assembling-machine-2 -53,-31 recipe=processing-unit
+e oil/assembling-machine-2@-56,-31 assembling-machine-2 -56,-31 recipe=processing-unit
+e oil/assembling-machine-2@-67,-31 assembling-machine-2 -67,-31 recipe=electric-engine-unit
+e oil/assembling-machine-2@-77,-31 assembling-machine-2 -77,-31 recipe=rocket-fuel
+e oil/assembling-machine-2@-81,-31 assembling-machine-2 -81,-31 recipe=rocket-fuel
+e oil/assembling-machine-2@-84,-31 assembling-machine-2 -84,-31 recipe=concrete
 e oil/chemical-plant@-42,-21 chemical-plant -42,-21 W recipe=lubricant
 e oil/chemical-plant@-48,-12 chemical-plant -48,-12 E recipe=plastic-bar
 e oil/chemical-plant@-48,-5 chemical-plant -48,-5 E recipe=sulfur
 e oil/chemical-plant@-48,-9 chemical-plant -48,-9 E recipe=plastic-bar
-e oil/chemical-plant@-61,-29 chemical-plant -61,-29 W recipe=sulfuric-acid
-e oil/chemical-plant@-66,-37 chemical-plant -66,-37 recipe=heavy-oil-cracking
-e oil/chemical-plant@-70,-29 chemical-plant -70,-29 recipe=battery
-e oil/chemical-plant@-74,-29 chemical-plant -74,-29 recipe=solid-fuel-from-petroleum-gas
-e oil/chemical-plant@-74,-37 chemical-plant -74,-37 recipe=light-oil-cracking
+e oil/chemical-plant@-61,-31 chemical-plant -61,-31 W recipe=sulfuric-acid
+e oil/chemical-plant@-66,-39 chemical-plant -66,-39 recipe=heavy-oil-cracking
+e oil/chemical-plant@-70,-31 chemical-plant -70,-31 recipe=battery
+e oil/chemical-plant@-74,-31 chemical-plant -74,-31 recipe=solid-fuel-from-petroleum-gas
+e oil/chemical-plant@-74,-39 chemical-plant -74,-39 recipe=light-oil-cracking
 e oil/offshore-pump@-42,-29 offshore-pump -42,-29
 e oil/oil-refinery@-26,-21 oil-refinery -26,-21 recipe=advanced-oil-processing
 e oil/oil-refinery@-34,-21 oil-refinery -34,-21 recipe=advanced-oil-processing
@@ -2921,72 +2932,72 @@ e oil/pipe-to-ground@-33,-25 pipe-to-ground -33,-25 E
 e oil/pipe-to-ground@-34,-16 pipe-to-ground -34,-16 W
 e oil/pipe-to-ground@-35,-24 pipe-to-ground -35,-24 E
 e oil/pipe-to-ground@-35,-26 pipe-to-ground -35,-26 W
-e oil/pipe-to-ground@-38,-17 pipe-to-ground -38,-17
-e oil/pipe-to-ground@-38,-19 pipe-to-ground -38,-19 S
+e oil/pipe-to-ground@-36,-18 pipe-to-ground -36,-18 E
 e oil/pipe-to-ground@-38,-21 pipe-to-ground -38,-21 E
-e oil/pipe-to-ground@-38,-27 pipe-to-ground -38,-27
-e oil/pipe-to-ground@-38,-8 pipe-to-ground -38,-8 S
-e oil/pipe-to-ground@-39,-7 pipe-to-ground -39,-7 E
 e oil/pipe-to-ground@-4,-13 pipe-to-ground -4,-13 W
-e oil/pipe-to-ground@-41,-19 pipe-to-ground -41,-19 E
-e oil/pipe-to-ground@-42,-24 pipe-to-ground -42,-24 W
-e oil/pipe-to-ground@-43,-24 pipe-to-ground -43,-24 E
+e oil/pipe-to-ground@-41,-16 pipe-to-ground -41,-16 E
+e oil/pipe-to-ground@-41,-24 pipe-to-ground -41,-24 W
+e oil/pipe-to-ground@-42,-18 pipe-to-ground -42,-18 W
+e oil/pipe-to-ground@-42,-26 pipe-to-ground -42,-26 E
+e oil/pipe-to-ground@-43,-17 pipe-to-ground -43,-17
+e oil/pipe-to-ground@-43,-19 pipe-to-ground -43,-19 S
+e oil/pipe-to-ground@-43,-23 pipe-to-ground -43,-23 E
 e oil/pipe-to-ground@-43,-25 pipe-to-ground -43,-25 W
-e oil/pipe-to-ground@-43,-27 pipe-to-ground -43,-27 E
-e oil/pipe-to-ground@-44,-14 pipe-to-ground -44,-14 S
+e oil/pipe-to-ground@-43,-27 pipe-to-ground -43,-27
+e oil/pipe-to-ground@-43,-8 pipe-to-ground -43,-8 S
 e oil/pipe-to-ground@-44,-21 pipe-to-ground -44,-21 W
-e oil/pipe-to-ground@-44,-24 pipe-to-ground -44,-24
+e oil/pipe-to-ground@-44,-29 pipe-to-ground -44,-29 E
 e oil/pipe-to-ground@-45,-5 pipe-to-ground -45,-5 S
-e oil/pipe-to-ground@-45,-7 pipe-to-ground -45,-7 W
 e oil/pipe-to-ground@-45,-9 pipe-to-ground -45,-9
 e oil/pipe-to-ground@-46,-14 pipe-to-ground -46,-14 S
-e oil/pipe-to-ground@-46,-19 pipe-to-ground -46,-19 W
-e oil/pipe-to-ground@-46,-22 pipe-to-ground -46,-22 E
-e oil/pipe-to-ground@-46,-24 pipe-to-ground -46,-24
-e oil/pipe-to-ground@-46,-25 pipe-to-ground -46,-25 S
-e oil/pipe-to-ground@-46,-30 pipe-to-ground -46,-30
-e oil/pipe-to-ground@-48,-21 pipe-to-ground -48,-21 E
-e oil/pipe-to-ground@-49,-27 pipe-to-ground -49,-27 W
+e oil/pipe-to-ground@-46,-23 pipe-to-ground -46,-23
+e oil/pipe-to-ground@-47,-24 pipe-to-ground -47,-24 E
+e oil/pipe-to-ground@-49,-16 pipe-to-ground -49,-16 W
+e oil/pipe-to-ground@-49,-29 pipe-to-ground -49,-29 W
 e oil/pipe-to-ground@-5,-13 pipe-to-ground -5,-13 E
-e oil/pipe-to-ground@-50,-27 pipe-to-ground -50,-27 E
-e oil/pipe-to-ground@-51,-31 pipe-to-ground -51,-31 E
-e oil/pipe-to-ground@-52,-24 pipe-to-ground -52,-24 W
-e oil/pipe-to-ground@-53,-22 pipe-to-ground -53,-22 W
-e oil/pipe-to-ground@-53,-24 pipe-to-ground -53,-24 E
-e oil/pipe-to-ground@-54,-25 pipe-to-ground -54,-25 S
-e oil/pipe-to-ground@-54,-35 pipe-to-ground -54,-35
-e oil/pipe-to-ground@-55,-39 pipe-to-ground -55,-39 E
-e oil/pipe-to-ground@-56,-21 pipe-to-ground -56,-21 W
-e oil/pipe-to-ground@-57,-21 pipe-to-ground -57,-21 E
-e oil/pipe-to-ground@-59,-29 pipe-to-ground -59,-29 S
-e oil/pipe-to-ground@-59,-31 pipe-to-ground -59,-31
-e oil/pipe-to-ground@-60,-27 pipe-to-ground -60,-27 W
-e oil/pipe-to-ground@-60,-32 pipe-to-ground -60,-32 E
-e oil/pipe-to-ground@-61,-27 pipe-to-ground -61,-27 E
-e oil/pipe-to-ground@-61,-31 pipe-to-ground -61,-31 W
-e oil/pipe-to-ground@-63,-24 pipe-to-ground -63,-24 W
-e oil/pipe-to-ground@-63,-27 pipe-to-ground -63,-27 W
-e oil/pipe-to-ground@-63,-29 pipe-to-ground -63,-29 S
-e oil/pipe-to-ground@-63,-37 pipe-to-ground -63,-37
-e oil/pipe-to-ground@-63,-40 pipe-to-ground -63,-40 E
-e oil/pipe-to-ground@-64,-31 pipe-to-ground -64,-31 E
-e oil/pipe-to-ground@-64,-39 pipe-to-ground -64,-39 W
-e oil/pipe-to-ground@-66,-25 pipe-to-ground -66,-25 S
+e oil/pipe-to-ground@-50,-16 pipe-to-ground -50,-16 E
+e oil/pipe-to-ground@-50,-29 pipe-to-ground -50,-29 E
+e oil/pipe-to-ground@-52,-26 pipe-to-ground -52,-26 W
+e oil/pipe-to-ground@-53,-23 pipe-to-ground -53,-23 W
+e oil/pipe-to-ground@-53,-26 pipe-to-ground -53,-26 E
+e oil/pipe-to-ground@-54,-23 pipe-to-ground -54,-23 E
+e oil/pipe-to-ground@-57,-24 pipe-to-ground -57,-24 W
+e oil/pipe-to-ground@-58,-24 pipe-to-ground -58,-24 E
+e oil/pipe-to-ground@-59,-31 pipe-to-ground -59,-31 S
+e oil/pipe-to-ground@-59,-33 pipe-to-ground -59,-33
+e oil/pipe-to-ground@-60,-16 pipe-to-ground -60,-16 W
+e oil/pipe-to-ground@-60,-29 pipe-to-ground -60,-29 W
+e oil/pipe-to-ground@-60,-34 pipe-to-ground -60,-34 E
+e oil/pipe-to-ground@-61,-17 pipe-to-ground -61,-17 S
+e oil/pipe-to-ground@-61,-24 pipe-to-ground -61,-24
+e oil/pipe-to-ground@-61,-25 pipe-to-ground -61,-25 S
+e oil/pipe-to-ground@-61,-29 pipe-to-ground -61,-29 E
+e oil/pipe-to-ground@-61,-35 pipe-to-ground -61,-35
+e oil/pipe-to-ground@-62,-36 pipe-to-ground -62,-36 E
+e oil/pipe-to-ground@-63,-26 pipe-to-ground -63,-26 W
+e oil/pipe-to-ground@-63,-29 pipe-to-ground -63,-29 W
+e oil/pipe-to-ground@-64,-23 pipe-to-ground -64,-23 W
+e oil/pipe-to-ground@-64,-27 pipe-to-ground -64,-27 S
+e oil/pipe-to-ground@-64,-37 pipe-to-ground -64,-37
+e oil/pipe-to-ground@-65,-33 pipe-to-ground -65,-33 S
+e oil/pipe-to-ground@-65,-43 pipe-to-ground -65,-43
+e oil/pipe-to-ground@-66,-24 pipe-to-ground -66,-24 S
 e oil/pipe-to-ground@-66,-34 pipe-to-ground -66,-34
-e oil/pipe-to-ground@-66,-40 pipe-to-ground -66,-40 W
-e oil/pipe-to-ground@-67,-21 pipe-to-ground -67,-21 W
-e oil/pipe-to-ground@-68,-22 pipe-to-ground -68,-22 S
-e oil/pipe-to-ground@-68,-31 pipe-to-ground -68,-31
-e oil/pipe-to-ground@-68,-40 pipe-to-ground -68,-40 E
-e oil/pipe-to-ground@-70,-32 pipe-to-ground -70,-32 W
-e oil/pipe-to-ground@-70,-36 pipe-to-ground -70,-36 E
-e oil/pipe-to-ground@-74,-31 pipe-to-ground -74,-31 W
-e oil/pipe-to-ground@-74,-40 pipe-to-ground -74,-40 W
-e oil/pipe-to-ground@-76,-36 pipe-to-ground -76,-36 W
-e oil/pipe-to-ground@-76,-39 pipe-to-ground -76,-39 E
-e oil/pipe-to-ground@-83,-39 pipe-to-ground -83,-39 W
-e oil/pipe-to-ground@-84,-32 pipe-to-ground -84,-32 S
-e oil/pipe-to-ground@-84,-38 pipe-to-ground -84,-38
+e oil/pipe-to-ground@-68,-24 pipe-to-ground -68,-24 W
+e oil/pipe-to-ground@-68,-42 pipe-to-ground -68,-42 E
+e oil/pipe-to-ground@-69,-35 pipe-to-ground -69,-35 E
+e oil/pipe-to-ground@-70,-34 pipe-to-ground -70,-34 W
+e oil/pipe-to-ground@-70,-38 pipe-to-ground -70,-38 E
+e oil/pipe-to-ground@-72,-35 pipe-to-ground -72,-35 W
+e oil/pipe-to-ground@-72,-36 pipe-to-ground -72,-36 W
+e oil/pipe-to-ground@-74,-25 pipe-to-ground -74,-25 S
+e oil/pipe-to-ground@-74,-33 pipe-to-ground -74,-33
+e oil/pipe-to-ground@-74,-42 pipe-to-ground -74,-42 W
+e oil/pipe-to-ground@-76,-38 pipe-to-ground -76,-38 W
+e oil/pipe-to-ground@-76,-41 pipe-to-ground -76,-41 E
+e oil/pipe-to-ground@-83,-41 pipe-to-ground -83,-41 W
+e oil/pipe-to-ground@-84,-34 pipe-to-ground -84,-34 S
+e oil/pipe-to-ground@-84,-40 pipe-to-ground -84,-40
 e oil/pipe-to-ground@6,-13 pipe-to-ground 6,-13 E
 e oil/pipe@-24,-24 pipe -24,-24 S
 e oil/pipe@-24,-25 pipe -24,-25 S
@@ -3012,117 +3023,128 @@ e oil/pipe@-34,-24 pipe -34,-24 S
 e oil/pipe@-35,-16 pipe -35,-16 S
 e oil/pipe@-35,-17 pipe -35,-17 S
 e oil/pipe@-35,-18 pipe -35,-18 S
-e oil/pipe@-36,-18 pipe -36,-18 S
 e oil/pipe@-36,-24 pipe -36,-24 S
 e oil/pipe@-36,-25 pipe -36,-25 S
 e oil/pipe@-36,-26 pipe -36,-26 S
-e oil/pipe@-37,-18 pipe -37,-18 S
 e oil/pipe@-37,-21 pipe -37,-21 S
 e oil/pipe@-37,-22 pipe -37,-22 S
 e oil/pipe@-37,-23 pipe -37,-23 S
 e oil/pipe@-37,-24 pipe -37,-24 S
-e oil/pipe@-38,-18 pipe -38,-18 S
-e oil/pipe@-38,-28 pipe -38,-28 S
-e oil/pipe@-38,-7 pipe -38,-7 S
-e oil/pipe@-39,-28 pipe -39,-28 S
+e oil/pipe@-37,-26 pipe -37,-26 S
+e oil/pipe@-38,-26 pipe -38,-26 S
+e oil/pipe@-39,-26 pipe -39,-26 S
+e oil/pipe@-40,-16 pipe -40,-16 S
+e oil/pipe@-40,-17 pipe -40,-17 S
+e oil/pipe@-40,-18 pipe -40,-18 S
 e oil/pipe@-40,-19 pipe -40,-19 S
 e oil/pipe@-40,-20 pipe -40,-20 S
-e oil/pipe@-40,-28 pipe -40,-28 S
-e oil/pipe@-41,-28 pipe -41,-28 S
-e oil/pipe@-42,-27 pipe -42,-27 S
+e oil/pipe@-40,-26 pipe -40,-26 S
+e oil/pipe@-41,-26 pipe -41,-26 S
+e oil/pipe@-42,-23 pipe -42,-23 S
+e oil/pipe@-42,-24 pipe -42,-24 S
 e oil/pipe@-42,-28 pipe -42,-28 S
-e oil/pipe@-44,-13 pipe -44,-13 S
+e oil/pipe@-43,-18 pipe -43,-18 S
+e oil/pipe@-43,-28 pipe -43,-28 S
+e oil/pipe@-43,-29 pipe -43,-29 S
+e oil/pipe@-43,-7 pipe -43,-7 S
 e oil/pipe@-44,-20 pipe -44,-20 S
 e oil/pipe@-44,-25 pipe -44,-25 S
+e oil/pipe@-44,-7 pipe -44,-7 S
 e oil/pipe@-45,-10 pipe -45,-10 S
 e oil/pipe@-45,-11 pipe -45,-11 S
 e oil/pipe@-45,-12 pipe -45,-12 S
 e oil/pipe@-45,-13 pipe -45,-13 S
 e oil/pipe@-45,-20 pipe -45,-20 S
 e oil/pipe@-45,-21 pipe -45,-21 S
-e oil/pipe@-45,-22 pipe -45,-22 S
+e oil/pipe@-45,-25 pipe -45,-25 S
 e oil/pipe@-45,-4 pipe -45,-4 S
+e oil/pipe@-45,-7 pipe -45,-7 S
 e oil/pipe@-46,-10 pipe -46,-10 S
 e oil/pipe@-46,-13 pipe -46,-13 S
-e oil/pipe@-46,-31 pipe -46,-31 S
+e oil/pipe@-46,-24 pipe -46,-24 S
+e oil/pipe@-46,-25 pipe -46,-25 S
 e oil/pipe@-46,-4 pipe -46,-4 S
 e oil/pipe@-46,-6 pipe -46,-6 S
 e oil/pipe@-46,-7 pipe -46,-7 S
-e oil/pipe@-47,-19 pipe -47,-19 S
-e oil/pipe@-47,-20 pipe -47,-20 S
-e oil/pipe@-47,-21 pipe -47,-21 S
-e oil/pipe@-47,-31 pipe -47,-31 S
-e oil/pipe@-48,-31 pipe -48,-31 S
-e oil/pipe@-49,-31 pipe -49,-31 S
-e oil/pipe@-50,-31 pipe -50,-31 S
-e oil/pipe@-53,-31 pipe -53,-31 S
-e oil/pipe@-54,-22 pipe -54,-22 S
-e oil/pipe@-54,-23 pipe -54,-23 S
-e oil/pipe@-54,-24 pipe -54,-24 S
-e oil/pipe@-54,-31 pipe -54,-31 S
-e oil/pipe@-54,-36 pipe -54,-36 S
-e oil/pipe@-54,-37 pipe -54,-37 S
-e oil/pipe@-54,-38 pipe -54,-38 S
-e oil/pipe@-54,-39 pipe -54,-39 S
-e oil/pipe@-55,-31 pipe -55,-31 S
-e oil/pipe@-56,-31 pipe -56,-31 S
-e oil/pipe@-56,-32 pipe -56,-32 S
-e oil/pipe@-57,-32 pipe -57,-32 S
-e oil/pipe@-58,-32 pipe -58,-32 S
-e oil/pipe@-59,-28 pipe -59,-28 S
-e oil/pipe@-59,-32 pipe -59,-32 S
-e oil/pipe@-62,-31 pipe -62,-31 S
-e oil/pipe@-62,-38 pipe -62,-38 S
-e oil/pipe@-62,-39 pipe -62,-39 S
-e oil/pipe@-62,-40 pipe -62,-40 S
-e oil/pipe@-63,-28 pipe -63,-28 S
-e oil/pipe@-63,-31 pipe -63,-31 S
-e oil/pipe@-63,-38 pipe -63,-38 S
-e oil/pipe@-64,-24 pipe -64,-24 S
-e oil/pipe@-64,-27 pipe -64,-27 S
-e oil/pipe@-64,-28 pipe -64,-28 S
-e oil/pipe@-65,-24 pipe -65,-24 S
-e oil/pipe@-65,-39 pipe -65,-39 S
-e oil/pipe@-66,-24 pipe -66,-24 S
+e oil/pipe@-53,-33 pipe -53,-33 S
+e oil/pipe@-54,-33 pipe -54,-33 S
+e oil/pipe@-55,-33 pipe -55,-33 S
+e oil/pipe@-56,-33 pipe -56,-33 S
+e oil/pipe@-56,-34 pipe -56,-34 S
+e oil/pipe@-57,-34 pipe -57,-34 S
+e oil/pipe@-58,-34 pipe -58,-34 S
+e oil/pipe@-59,-30 pipe -59,-30 S
+e oil/pipe@-59,-34 pipe -59,-34 S
+e oil/pipe@-61,-16 pipe -61,-16 S
+e oil/pipe@-61,-36 pipe -61,-36 S
+e oil/pipe@-63,-30 pipe -63,-30 S
+e oil/pipe@-64,-26 pipe -64,-26 S
+e oil/pipe@-64,-29 pipe -64,-29 S
+e oil/pipe@-64,-30 pipe -64,-30 S
+e oil/pipe@-64,-31 pipe -64,-31 S
+e oil/pipe@-64,-32 pipe -64,-32 S
+e oil/pipe@-64,-38 pipe -64,-38 S
+e oil/pipe@-64,-39 pipe -64,-39 S
+e oil/pipe@-64,-40 pipe -64,-40 S
+e oil/pipe@-64,-41 pipe -64,-41 S
+e oil/pipe@-65,-23 pipe -65,-23 S
+e oil/pipe@-65,-32 pipe -65,-32 S
+e oil/pipe@-65,-41 pipe -65,-41 S
+e oil/pipe@-65,-44 pipe -65,-44 S
+e oil/pipe@-66,-23 pipe -66,-23 S
 e oil/pipe@-66,-35 pipe -66,-35 S
-e oil/pipe@-67,-31 pipe -67,-31 S
-e oil/pipe@-67,-32 pipe -67,-32 S
-e oil/pipe@-67,-35 pipe -67,-35 S
-e oil/pipe@-67,-39 pipe -67,-39 S
-e oil/pipe@-67,-40 pipe -67,-40 S
-e oil/pipe@-68,-21 pipe -68,-21 S
-e oil/pipe@-68,-32 pipe -68,-32 S
+e oil/pipe@-66,-36 pipe -66,-36 S
+e oil/pipe@-66,-37 pipe -66,-37 S
+e oil/pipe@-66,-44 pipe -66,-44 S
+e oil/pipe@-67,-33 pipe -67,-33 S
+e oil/pipe@-67,-37 pipe -67,-37 S
+e oil/pipe@-67,-41 pipe -67,-41 S
+e oil/pipe@-67,-42 pipe -67,-42 S
+e oil/pipe@-67,-43 pipe -67,-43 S
+e oil/pipe@-67,-44 pipe -67,-44 S
+e oil/pipe@-68,-33 pipe -68,-33 S
+e oil/pipe@-68,-34 pipe -68,-34 S
 e oil/pipe@-68,-35 pipe -68,-35 S
-e oil/pipe@-69,-35 pipe -69,-35 S
-e oil/pipe@-69,-36 pipe -69,-36 S
+e oil/pipe@-68,-37 pipe -68,-37 S
+e oil/pipe@-69,-24 pipe -69,-24 S
 e oil/pipe@-69,-37 pipe -69,-37 S
 e oil/pipe@-69,-38 pipe -69,-38 S
 e oil/pipe@-69,-39 pipe -69,-39 S
-e oil/pipe@-70,-39 pipe -70,-39 S
-e oil/pipe@-71,-31 pipe -71,-31 S
-e oil/pipe@-71,-32 pipe -71,-32 S
-e oil/pipe@-71,-39 pipe -71,-39 S
-e oil/pipe@-72,-39 pipe -72,-39 S
-e oil/pipe@-73,-39 pipe -73,-39 S
-e oil/pipe@-75,-31 pipe -75,-31 S
-e oil/pipe@-75,-32 pipe -75,-32 S
+e oil/pipe@-69,-40 pipe -69,-40 S
+e oil/pipe@-69,-41 pipe -69,-41 S
+e oil/pipe@-70,-24 pipe -70,-24 S
+e oil/pipe@-70,-41 pipe -70,-41 S
+e oil/pipe@-71,-24 pipe -71,-24 S
+e oil/pipe@-71,-33 pipe -71,-33 S
+e oil/pipe@-71,-34 pipe -71,-34 S
+e oil/pipe@-71,-41 pipe -71,-41 S
+e oil/pipe@-72,-24 pipe -72,-24 S
+e oil/pipe@-72,-41 pipe -72,-41 S
+e oil/pipe@-73,-24 pipe -73,-24 S
+e oil/pipe@-73,-35 pipe -73,-35 S
+e oil/pipe@-73,-36 pipe -73,-36 S
+e oil/pipe@-73,-41 pipe -73,-41 S
+e oil/pipe@-74,-24 pipe -74,-24 S
+e oil/pipe@-74,-34 pipe -74,-34 S
 e oil/pipe@-75,-33 pipe -75,-33 S
 e oil/pipe@-75,-34 pipe -75,-34 S
 e oil/pipe@-75,-35 pipe -75,-35 S
-e oil/pipe@-75,-39 pipe -75,-39 S
-e oil/pipe@-75,-40 pipe -75,-40 S
-e oil/pipe@-77,-31 pipe -77,-31 S
-e oil/pipe@-77,-32 pipe -77,-32 S
+e oil/pipe@-75,-36 pipe -75,-36 S
+e oil/pipe@-75,-37 pipe -75,-37 S
+e oil/pipe@-75,-41 pipe -75,-41 S
+e oil/pipe@-75,-42 pipe -75,-42 S
 e oil/pipe@-77,-33 pipe -77,-33 S
 e oil/pipe@-77,-34 pipe -77,-34 S
 e oil/pipe@-77,-35 pipe -77,-35 S
 e oil/pipe@-77,-36 pipe -77,-36 S
-e oil/pipe@-78,-31 pipe -78,-31 S
-e oil/pipe@-79,-31 pipe -79,-31 S
-e oil/pipe@-80,-31 pipe -80,-31 S
-e oil/pipe@-81,-31 pipe -81,-31 S
-e oil/pipe@-84,-31 pipe -84,-31 S
-e oil/pipe@-84,-39 pipe -84,-39 S
+e oil/pipe@-77,-37 pipe -77,-37 S
+e oil/pipe@-77,-38 pipe -77,-38 S
+e oil/pipe@-78,-33 pipe -78,-33 S
+e oil/pipe@-79,-33 pipe -79,-33 S
+e oil/pipe@-80,-33 pipe -80,-33 S
+e oil/pipe@-81,-33 pipe -81,-33 S
+e oil/pipe@-84,-33 pipe -84,-33 S
+e oil/pipe@-84,-41 pipe -84,-41 S
 e oil/pipe@10,-12 pipe 10,-12 S
 e oil/pipe@11,-12 pipe 11,-12 S
 e oil/pipe@12,-12 pipe 12,-12 S
@@ -3154,219 +3176,228 @@ e stands/medium-electric-pole@21,13 medium-electric-pole 21,13
 e stands/medium-electric-pole@21,17 medium-electric-pole 21,17
 e stands/medium-electric-pole@4,3 medium-electric-pole 4,3
 e stands/medium-electric-pole@8,11 medium-electric-pole 8,11
-e white.acid/fast-inserter@-62,-27 fast-inserter -62,-27 S use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"sulfur","quality":"normal","comparator":"="}]'
-e white.battery/fast-inserter@-71,-27 fast-inserter -71,-27 S use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-plate","quality":"normal","comparator":"="}]'
-e white.battery/inserter@-69,-27 inserter -69,-27 circuit_enabled=true circuit_condition='{"first_signal":{"name":"battery","type":"item"},"comparator":"<","constant":1}'
-e white.belt/transport-belt@-100,-20 transport-belt -100,-20 W
-e white.belt/transport-belt@-100,-26 transport-belt -100,-26 E
-e white.belt/transport-belt@-101,-20 transport-belt -101,-20 W
-e white.belt/transport-belt@-101,-26 transport-belt -101,-26 E
-e white.belt/transport-belt@-102,-20 transport-belt -102,-20 W
-e white.belt/transport-belt@-102,-26 transport-belt -102,-26 E
-e white.belt/transport-belt@-103,-20 transport-belt -103,-20 W
-e white.belt/transport-belt@-103,-26 transport-belt -103,-26 E
-e white.belt/transport-belt@-104,-20 transport-belt -104,-20 W
-e white.belt/transport-belt@-104,-26 transport-belt -104,-26 E
-e white.belt/transport-belt@-105,-20 transport-belt -105,-20 W
-e white.belt/transport-belt@-105,-26 transport-belt -105,-26 E
-e white.belt/transport-belt@-106,-20 transport-belt -106,-20 W
-e white.belt/transport-belt@-106,-26 transport-belt -106,-26 E
-e white.belt/transport-belt@-107,-20 transport-belt -107,-20 W
-e white.belt/transport-belt@-107,-26 transport-belt -107,-26 E
-e white.belt/transport-belt@-108,-20 transport-belt -108,-20 W
-e white.belt/transport-belt@-108,-26 transport-belt -108,-26 E
-e white.belt/transport-belt@-109,-20 transport-belt -109,-20
-e white.belt/transport-belt@-109,-21 transport-belt -109,-21
+e white.acid/fast-inserter@-62,-29 fast-inserter -62,-29 S use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"sulfur","quality":"normal","comparator":"="}]'
+e white.battery/fast-inserter@-71,-29 fast-inserter -71,-29 S use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-plate","quality":"normal","comparator":"="}]'
+e white.battery/inserter@-69,-29 inserter -69,-29 circuit_enabled=true circuit_condition='{"first_signal":{"name":"battery","type":"item"},"comparator":"<","constant":1}'
+e white.belt/transport-belt@-100,-22 transport-belt -100,-22 W
+e white.belt/transport-belt@-100,-28 transport-belt -100,-28 E
+e white.belt/transport-belt@-101,-22 transport-belt -101,-22 W
+e white.belt/transport-belt@-101,-28 transport-belt -101,-28 E
+e white.belt/transport-belt@-102,-22 transport-belt -102,-22 W
+e white.belt/transport-belt@-102,-28 transport-belt -102,-28 E
+e white.belt/transport-belt@-103,-22 transport-belt -103,-22 W
+e white.belt/transport-belt@-103,-28 transport-belt -103,-28 E
+e white.belt/transport-belt@-104,-22 transport-belt -104,-22 W
+e white.belt/transport-belt@-104,-28 transport-belt -104,-28 E
+e white.belt/transport-belt@-105,-22 transport-belt -105,-22 W
+e white.belt/transport-belt@-105,-28 transport-belt -105,-28 E
+e white.belt/transport-belt@-106,-22 transport-belt -106,-22 W
+e white.belt/transport-belt@-106,-28 transport-belt -106,-28 E
+e white.belt/transport-belt@-107,-22 transport-belt -107,-22 W
+e white.belt/transport-belt@-107,-28 transport-belt -107,-28 E
+e white.belt/transport-belt@-108,-22 transport-belt -108,-22 W
+e white.belt/transport-belt@-108,-28 transport-belt -108,-28 E
 e white.belt/transport-belt@-109,-22 transport-belt -109,-22
-e white.belt/transport-belt@-109,-23 transport-belt -109,-23 circuit_read_hand_contents=true circuit_contents_read_mode=2
+e white.belt/transport-belt@-109,-23 transport-belt -109,-23
 e white.belt/transport-belt@-109,-24 transport-belt -109,-24
-e white.belt/transport-belt@-109,-25 transport-belt -109,-25
-e white.belt/transport-belt@-109,-26 transport-belt -109,-26 E
-e white.belt/transport-belt@-51,-20 transport-belt -51,-20 W
-e white.belt/transport-belt@-51,-21 transport-belt -51,-21 S circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-51,-22 transport-belt -51,-22 S circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-51,-23 transport-belt -51,-23 S circuit_read_hand_contents=true circuit_contents_read_mode=2
+e white.belt/transport-belt@-109,-25 transport-belt -109,-25 circuit_read_hand_contents=true circuit_contents_read_mode=2
+e white.belt/transport-belt@-109,-26 transport-belt -109,-26
+e white.belt/transport-belt@-109,-27 transport-belt -109,-27
+e white.belt/transport-belt@-109,-28 transport-belt -109,-28 E
+e white.belt/transport-belt@-51,-22 transport-belt -51,-22 W
+e white.belt/transport-belt@-51,-23 transport-belt -51,-23 S circuit_read_hand_contents=true circuit_contents_read_mode=1
 e white.belt/transport-belt@-51,-24 transport-belt -51,-24 S circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-51,-25 transport-belt -51,-25 S circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-51,-25 transport-belt -51,-25 S circuit_read_hand_contents=true circuit_contents_read_mode=2
 e white.belt/transport-belt@-51,-26 transport-belt -51,-26 S circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-52,-20 transport-belt -52,-20 W
-e white.belt/transport-belt@-52,-26 transport-belt -52,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-53,-20 transport-belt -53,-20 W
-e white.belt/transport-belt@-53,-26 transport-belt -53,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-54,-20 transport-belt -54,-20 W
-e white.belt/transport-belt@-54,-26 transport-belt -54,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-55,-20 transport-belt -55,-20 W
-e white.belt/transport-belt@-55,-26 transport-belt -55,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-56,-20 transport-belt -56,-20 W
-e white.belt/transport-belt@-56,-26 transport-belt -56,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-57,-20 transport-belt -57,-20 W
-e white.belt/transport-belt@-57,-26 transport-belt -57,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-58,-20 transport-belt -58,-20 W
-e white.belt/transport-belt@-58,-26 transport-belt -58,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-59,-20 transport-belt -59,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-59,-26 transport-belt -59,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-60,-20 transport-belt -60,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-60,-26 transport-belt -60,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-61,-20 transport-belt -61,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-61,-26 transport-belt -61,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-62,-20 transport-belt -62,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-62,-26 transport-belt -62,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-63,-20 transport-belt -63,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-63,-26 transport-belt -63,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-64,-20 transport-belt -64,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-64,-26 transport-belt -64,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-65,-20 transport-belt -65,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-65,-26 transport-belt -65,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-66,-20 transport-belt -66,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-66,-26 transport-belt -66,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-67,-20 transport-belt -67,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-67,-26 transport-belt -67,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-68,-20 transport-belt -68,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-68,-26 transport-belt -68,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-69,-20 transport-belt -69,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-69,-26 transport-belt -69,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-70,-20 transport-belt -70,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-70,-26 transport-belt -70,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-71,-20 transport-belt -71,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-71,-26 transport-belt -71,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-72,-20 transport-belt -72,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-72,-26 transport-belt -72,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-73,-20 transport-belt -73,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-73,-26 transport-belt -73,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-74,-20 transport-belt -74,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-74,-26 transport-belt -74,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-75,-20 transport-belt -75,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-75,-26 transport-belt -75,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-76,-20 transport-belt -76,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-76,-26 transport-belt -76,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-77,-20 transport-belt -77,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-77,-26 transport-belt -77,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-78,-20 transport-belt -78,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-78,-26 transport-belt -78,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-79,-20 transport-belt -79,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-79,-26 transport-belt -79,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-80,-20 transport-belt -80,-20 W
-e white.belt/transport-belt@-80,-26 transport-belt -80,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-81,-20 transport-belt -81,-20 W
-e white.belt/transport-belt@-81,-26 transport-belt -81,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-82,-20 transport-belt -82,-20 W
-e white.belt/transport-belt@-82,-26 transport-belt -82,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-83,-20 transport-belt -83,-20 W
-e white.belt/transport-belt@-83,-26 transport-belt -83,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-84,-20 transport-belt -84,-20 W
-e white.belt/transport-belt@-84,-26 transport-belt -84,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-85,-20 transport-belt -85,-20 W
-e white.belt/transport-belt@-85,-26 transport-belt -85,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-86,-20 transport-belt -86,-20 W
-e white.belt/transport-belt@-86,-26 transport-belt -86,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-87,-20 transport-belt -87,-20 W
-e white.belt/transport-belt@-87,-26 transport-belt -87,-26 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e white.belt/transport-belt@-88,-20 transport-belt -88,-20 W
-e white.belt/transport-belt@-88,-26 transport-belt -88,-26 E
-e white.belt/transport-belt@-89,-20 transport-belt -89,-20 W
-e white.belt/transport-belt@-89,-26 transport-belt -89,-26 E
-e white.belt/transport-belt@-90,-20 transport-belt -90,-20 W
-e white.belt/transport-belt@-90,-26 transport-belt -90,-26 E
-e white.belt/transport-belt@-91,-20 transport-belt -91,-20 W
-e white.belt/transport-belt@-91,-26 transport-belt -91,-26 E
-e white.belt/transport-belt@-92,-20 transport-belt -92,-20 W
-e white.belt/transport-belt@-92,-26 transport-belt -92,-26 E
-e white.belt/transport-belt@-93,-20 transport-belt -93,-20 W
-e white.belt/transport-belt@-93,-26 transport-belt -93,-26 E
-e white.belt/transport-belt@-94,-20 transport-belt -94,-20 W
-e white.belt/transport-belt@-94,-26 transport-belt -94,-26 E
-e white.belt/transport-belt@-95,-20 transport-belt -95,-20 W
-e white.belt/transport-belt@-95,-26 transport-belt -95,-26 E
-e white.belt/transport-belt@-96,-20 transport-belt -96,-20 W
-e white.belt/transport-belt@-96,-26 transport-belt -96,-26 E
-e white.belt/transport-belt@-97,-20 transport-belt -97,-20 W
-e white.belt/transport-belt@-97,-26 transport-belt -97,-26 E
-e white.belt/transport-belt@-98,-20 transport-belt -98,-20 W
-e white.belt/transport-belt@-98,-26 transport-belt -98,-26 E
-e white.belt/transport-belt@-99,-20 transport-belt -99,-20 W
-e white.belt/transport-belt@-99,-26 transport-belt -99,-26 E
-e white.concrete/fast-inserter@-85,-27 fast-inserter -85,-27 S use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"stone-brick","quality":"normal","comparator":"="}]'
-e white.concrete/inserter@-83,-27 inserter -83,-27 circuit_enabled=true circuit_condition='{"first_signal":{"name":"concrete","type":"item"},"comparator":"<","constant":2}'
-e white.ee/fast-inserter@-68,-27 fast-inserter -68,-27 S use_filters=true filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":2,"name":"engine-unit","quality":"normal","comparator":"="}]'
-e white.ee/inserter@-66,-27 inserter -66,-27 circuit_enabled=true circuit_condition='{"first_signal":{"name":"electric-engine-unit","type":"item"},"comparator":"<","constant":1}'
-e white.frame/medium-electric-pole@-100,-17 medium-electric-pole -100,-17
-e white.frame/medium-electric-pole@-100,-23 medium-electric-pole -100,-23
-e white.frame/medium-electric-pole@-100,-29 medium-electric-pole -100,-29
-e white.frame/medium-electric-pole@-107,-17 medium-electric-pole -107,-17
-e white.frame/medium-electric-pole@-107,-23 medium-electric-pole -107,-23
-e white.frame/medium-electric-pole@-107,-29 medium-electric-pole -107,-29
-e white.frame/medium-electric-pole@-49,-21 medium-electric-pole -49,-21
-e white.frame/medium-electric-pole@-51,-29 medium-electric-pole -51,-29
+e white.belt/transport-belt@-51,-27 transport-belt -51,-27 S circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-51,-28 transport-belt -51,-28 S circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-52,-22 transport-belt -52,-22 W
+e white.belt/transport-belt@-52,-28 transport-belt -52,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-53,-22 transport-belt -53,-22 W
+e white.belt/transport-belt@-53,-28 transport-belt -53,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-54,-22 transport-belt -54,-22 W
+e white.belt/transport-belt@-54,-28 transport-belt -54,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-55,-22 transport-belt -55,-22 W
+e white.belt/transport-belt@-55,-28 transport-belt -55,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-56,-22 transport-belt -56,-22 W
+e white.belt/transport-belt@-56,-28 transport-belt -56,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-57,-22 transport-belt -57,-22 W
+e white.belt/transport-belt@-57,-28 transport-belt -57,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-58,-22 transport-belt -58,-22 W
+e white.belt/transport-belt@-58,-28 transport-belt -58,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-59,-22 transport-belt -59,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-59,-28 transport-belt -59,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-60,-22 transport-belt -60,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-60,-28 transport-belt -60,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-61,-22 transport-belt -61,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-61,-28 transport-belt -61,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-62,-22 transport-belt -62,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-62,-28 transport-belt -62,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-63,-22 transport-belt -63,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-63,-28 transport-belt -63,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-64,-22 transport-belt -64,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-64,-28 transport-belt -64,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-65,-22 transport-belt -65,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-65,-28 transport-belt -65,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-66,-22 transport-belt -66,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-66,-28 transport-belt -66,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-67,-22 transport-belt -67,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-67,-28 transport-belt -67,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-68,-22 transport-belt -68,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-68,-28 transport-belt -68,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-69,-22 transport-belt -69,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-69,-28 transport-belt -69,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-70,-22 transport-belt -70,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-70,-28 transport-belt -70,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-71,-22 transport-belt -71,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-71,-28 transport-belt -71,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-72,-22 transport-belt -72,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-72,-28 transport-belt -72,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-73,-22 transport-belt -73,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-73,-28 transport-belt -73,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-74,-22 transport-belt -74,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-74,-28 transport-belt -74,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-75,-22 transport-belt -75,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-75,-28 transport-belt -75,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-76,-22 transport-belt -76,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-76,-28 transport-belt -76,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-77,-22 transport-belt -77,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-77,-28 transport-belt -77,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-78,-22 transport-belt -78,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-78,-28 transport-belt -78,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-79,-22 transport-belt -79,-22 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-79,-28 transport-belt -79,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-80,-22 transport-belt -80,-22 W
+e white.belt/transport-belt@-80,-28 transport-belt -80,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-81,-22 transport-belt -81,-22 W
+e white.belt/transport-belt@-81,-28 transport-belt -81,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-82,-22 transport-belt -82,-22 W
+e white.belt/transport-belt@-82,-28 transport-belt -82,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-83,-22 transport-belt -83,-22 W
+e white.belt/transport-belt@-83,-28 transport-belt -83,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-84,-22 transport-belt -84,-22 W
+e white.belt/transport-belt@-84,-28 transport-belt -84,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-85,-22 transport-belt -85,-22 W
+e white.belt/transport-belt@-85,-28 transport-belt -85,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-86,-22 transport-belt -86,-22 W
+e white.belt/transport-belt@-86,-28 transport-belt -86,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-87,-22 transport-belt -87,-22 W
+e white.belt/transport-belt@-87,-28 transport-belt -87,-28 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.belt/transport-belt@-88,-22 transport-belt -88,-22 W
+e white.belt/transport-belt@-88,-28 transport-belt -88,-28 E
+e white.belt/transport-belt@-89,-22 transport-belt -89,-22 W
+e white.belt/transport-belt@-89,-28 transport-belt -89,-28 E
+e white.belt/transport-belt@-90,-22 transport-belt -90,-22 W
+e white.belt/transport-belt@-90,-28 transport-belt -90,-28 E
+e white.belt/transport-belt@-91,-22 transport-belt -91,-22 W
+e white.belt/transport-belt@-91,-28 transport-belt -91,-28 E
+e white.belt/transport-belt@-92,-22 transport-belt -92,-22 W
+e white.belt/transport-belt@-92,-28 transport-belt -92,-28 E
+e white.belt/transport-belt@-93,-22 transport-belt -93,-22 W
+e white.belt/transport-belt@-93,-28 transport-belt -93,-28 E
+e white.belt/transport-belt@-94,-22 transport-belt -94,-22 W
+e white.belt/transport-belt@-94,-28 transport-belt -94,-28 E
+e white.belt/transport-belt@-95,-22 transport-belt -95,-22 W
+e white.belt/transport-belt@-95,-28 transport-belt -95,-28 E
+e white.belt/transport-belt@-96,-22 transport-belt -96,-22 W
+e white.belt/transport-belt@-96,-28 transport-belt -96,-28 E
+e white.belt/transport-belt@-97,-22 transport-belt -97,-22 W
+e white.belt/transport-belt@-97,-28 transport-belt -97,-28 E
+e white.belt/transport-belt@-98,-22 transport-belt -98,-22 W
+e white.belt/transport-belt@-98,-28 transport-belt -98,-28 E
+e white.belt/transport-belt@-99,-22 transport-belt -99,-22 W
+e white.belt/transport-belt@-99,-28 transport-belt -99,-28 E
+e white.concrete/fast-inserter@-85,-29 fast-inserter -85,-29 S use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="},{"index":2,"name":"stone-brick","quality":"normal","comparator":"="}]'
+e white.concrete/inserter@-83,-29 inserter -83,-29 circuit_enabled=true circuit_condition='{"first_signal":{"name":"concrete","type":"item"},"comparator":"<","constant":2}'
+e white.ee/fast-inserter@-68,-29 fast-inserter -68,-29 S use_filters=true filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":2,"name":"engine-unit","quality":"normal","comparator":"="}]'
+e white.ee/inserter@-66,-29 inserter -66,-29 circuit_enabled=true circuit_condition='{"first_signal":{"name":"electric-engine-unit","type":"item"},"comparator":"<","constant":1}'
+e white.feed/transport-belt@-51,-20 transport-belt -51,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.feed/transport-belt@-52,-20 transport-belt -52,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.feed/transport-belt@-53,-20 transport-belt -53,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.feed/transport-belt@-54,-20 transport-belt -54,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.feed/transport-belt@-55,-20 transport-belt -55,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.feed/transport-belt@-56,-20 transport-belt -56,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.feed/transport-belt@-57,-20 transport-belt -57,-20 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.feed/transport-belt@-58,-20 transport-belt -58,-20 circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.feed/transport-belt@-58,-21 transport-belt -58,-21 circuit_read_hand_contents=true circuit_contents_read_mode=1
+e white.frame/medium-electric-pole@-100,-19 medium-electric-pole -100,-19
+e white.frame/medium-electric-pole@-100,-25 medium-electric-pole -100,-25
+e white.frame/medium-electric-pole@-100,-31 medium-electric-pole -100,-31
+e white.frame/medium-electric-pole@-107,-19 medium-electric-pole -107,-19
+e white.frame/medium-electric-pole@-107,-25 medium-electric-pole -107,-25
+e white.frame/medium-electric-pole@-107,-31 medium-electric-pole -107,-31
+e white.frame/medium-electric-pole@-49,-23 medium-electric-pole -49,-23
+e white.frame/medium-electric-pole@-51,-31 medium-electric-pole -51,-31
 e white.frame/medium-electric-pole@-54,-19 medium-electric-pole -54,-19
-e white.frame/medium-electric-pole@-58,-17 medium-electric-pole -58,-17
-e white.frame/medium-electric-pole@-58,-23 medium-electric-pole -58,-23
-e white.frame/medium-electric-pole@-58,-29 medium-electric-pole -58,-29
-e white.frame/medium-electric-pole@-65,-17 medium-electric-pole -65,-17
-e white.frame/medium-electric-pole@-65,-23 medium-electric-pole -65,-23
-e white.frame/medium-electric-pole@-65,-29 medium-electric-pole -65,-29
-e white.frame/medium-electric-pole@-72,-17 medium-electric-pole -72,-17
-e white.frame/medium-electric-pole@-72,-23 medium-electric-pole -72,-23
-e white.frame/medium-electric-pole@-72,-29 medium-electric-pole -72,-29
-e white.frame/medium-electric-pole@-79,-17 medium-electric-pole -79,-17
-e white.frame/medium-electric-pole@-79,-23 medium-electric-pole -79,-23
-e white.frame/medium-electric-pole@-79,-29 medium-electric-pole -79,-29
-e white.frame/medium-electric-pole@-86,-17 medium-electric-pole -86,-17
-e white.frame/medium-electric-pole@-86,-23 medium-electric-pole -86,-23
-e white.frame/medium-electric-pole@-86,-29 medium-electric-pole -86,-29
-e white.frame/medium-electric-pole@-93,-17 medium-electric-pole -93,-17
-e white.frame/medium-electric-pole@-93,-23 medium-electric-pole -93,-23
-e white.frame/medium-electric-pole@-94,-27 medium-electric-pole -94,-27
-e white.goods/passive-provider-chest@-73,-14 passive-provider-chest -73,-14
-e white.goods/passive-provider-chest@-76,-14 passive-provider-chest -76,-14
-e white.goods/passive-provider-chest@-83,-14 passive-provider-chest -83,-14
-e white.guard/constant-combinator@-105,-22 constant-combinator -105,-22 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"=","type":"item","count":-25},{"index":2,"name":"battery","quality":"normal","comparator":"=","type":"item","count":-12},{"index":3,"name":"concrete","quality":"normal","comparator":"=","type":"item","count":-40},{"index":4,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":-25},{"index":5,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":-130},{"index":6,"name":"electric-engine-unit","quality":"normal","comparator":"=","type":"item","count":-16},{"index":7,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":-110},{"index":8,"name":"engine-unit","quality":"normal","comparator":"=","type":"item","count":-14},{"index":9,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-8},{"index":10,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-25},{"index":11,"name":"low-density-structure","quality":"normal","comparator":"=","type":"item","count":-30},{"index":12,"name":"pipe","quality":"normal","comparator":"=","type":"item","count":-12},{"index":13,"name":"plastic-bar","quality":"normal","comparator":"=","type":"item","count":-50},{"index":14,"name":"processing-unit","quality":"normal","comparator":"=","type":"item","count":-24},{"index":15,"name":"rocket-fuel","quality":"normal","comparator":"=","type":"item","count":-12},{"index":16,"name":"solid-fuel","quality":"normal","comparator":"=","type":"item","count":-30},{"index":17,"name":"space-platform-foundation","quality":"normal","comparator":"=","type":"item","count":-24},{"index":18,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":-70},{"index":19,"name":"stone","quality":"normal","comparator":"=","type":"item","count":-8},{"index":20,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":-25},{"index":21,"name":"sulfur","quality":"normal","comparator":"=","type":"item","count":-20}]}]}'
-e white.guard/decider-combinator@-105,-23 decider-combinator -105,-23 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","constant":0}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":true}]}'
-e white.lds0.h/fast-inserter@-63,-19 fast-inserter -63,-19 use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"steel-plate","quality":"normal","comparator":"="},{"index":3,"name":"plastic-bar","quality":"normal","comparator":"="}]'
-e white.lds0.h/fast-inserter@-64,-19 fast-inserter -64,-19 use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"steel-plate","quality":"normal","comparator":"="},{"index":3,"name":"plastic-bar","quality":"normal","comparator":"="}]'
-e white.lds0.h/inserter@-62,-19 inserter -62,-19 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"low-density-structure","type":"item"},"comparator":"<","constant":2}'
-e white.lds0/assembling-machine-2@-63,-17 assembling-machine-2 -63,-17 recipe=low-density-structure
-e white.lds1.h/fast-inserter@-60,-19 fast-inserter -60,-19 use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"steel-plate","quality":"normal","comparator":"="},{"index":3,"name":"plastic-bar","quality":"normal","comparator":"="}]'
-e white.lds1.h/fast-inserter@-61,-19 fast-inserter -61,-19 use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"steel-plate","quality":"normal","comparator":"="},{"index":3,"name":"plastic-bar","quality":"normal","comparator":"="}]'
-e white.lds1.h/inserter@-59,-19 inserter -59,-19 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"low-density-structure","type":"item"},"comparator":"<","constant":2}'
-e white.lds1/assembling-machine-2@-60,-17 assembling-machine-2 -60,-17 recipe=low-density-structure
-e white.lds2.h/fast-inserter@-70,-19 fast-inserter -70,-19 use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"steel-plate","quality":"normal","comparator":"="},{"index":3,"name":"plastic-bar","quality":"normal","comparator":"="}]'
-e white.lds2.h/fast-inserter@-71,-19 fast-inserter -71,-19 use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"steel-plate","quality":"normal","comparator":"="},{"index":3,"name":"plastic-bar","quality":"normal","comparator":"="}]'
-e white.lds2.h/inserter@-69,-19 inserter -69,-19 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"low-density-structure","type":"item"},"comparator":"<","constant":2}'
-e white.lds2/assembling-machine-2@-70,-17 assembling-machine-2 -70,-17 recipe=low-density-structure
+e white.frame/medium-electric-pole@-58,-19 medium-electric-pole -58,-19
+e white.frame/medium-electric-pole@-58,-25 medium-electric-pole -58,-25
+e white.frame/medium-electric-pole@-58,-31 medium-electric-pole -58,-31
+e white.frame/medium-electric-pole@-65,-19 medium-electric-pole -65,-19
+e white.frame/medium-electric-pole@-65,-25 medium-electric-pole -65,-25
+e white.frame/medium-electric-pole@-65,-31 medium-electric-pole -65,-31
+e white.frame/medium-electric-pole@-72,-19 medium-electric-pole -72,-19
+e white.frame/medium-electric-pole@-72,-25 medium-electric-pole -72,-25
+e white.frame/medium-electric-pole@-72,-31 medium-electric-pole -72,-31
+e white.frame/medium-electric-pole@-79,-19 medium-electric-pole -79,-19
+e white.frame/medium-electric-pole@-79,-25 medium-electric-pole -79,-25
+e white.frame/medium-electric-pole@-79,-31 medium-electric-pole -79,-31
+e white.frame/medium-electric-pole@-86,-19 medium-electric-pole -86,-19
+e white.frame/medium-electric-pole@-86,-25 medium-electric-pole -86,-25
+e white.frame/medium-electric-pole@-86,-31 medium-electric-pole -86,-31
+e white.frame/medium-electric-pole@-93,-19 medium-electric-pole -93,-19
+e white.frame/medium-electric-pole@-93,-25 medium-electric-pole -93,-25
+e white.frame/medium-electric-pole@-94,-29 medium-electric-pole -94,-29
+e white.goods/passive-provider-chest@-73,-16 passive-provider-chest -73,-16
+e white.goods/passive-provider-chest@-76,-16 passive-provider-chest -76,-16
+e white.goods/passive-provider-chest@-83,-16 passive-provider-chest -83,-16
+e white.guard/constant-combinator@-105,-24 constant-combinator -105,-24 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"=","type":"item","count":-20},{"index":2,"name":"battery","quality":"normal","comparator":"=","type":"item","count":-12},{"index":3,"name":"concrete","quality":"normal","comparator":"=","type":"item","count":-40},{"index":4,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":-15},{"index":5,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":-100},{"index":6,"name":"electric-engine-unit","quality":"normal","comparator":"=","type":"item","count":-16},{"index":7,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":-80},{"index":8,"name":"engine-unit","quality":"normal","comparator":"=","type":"item","count":-10},{"index":9,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-6},{"index":10,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-20},{"index":11,"name":"low-density-structure","quality":"normal","comparator":"=","type":"item","count":-30},{"index":12,"name":"pipe","quality":"normal","comparator":"=","type":"item","count":-8},{"index":13,"name":"plastic-bar","quality":"normal","comparator":"=","type":"item","count":-40},{"index":14,"name":"processing-unit","quality":"normal","comparator":"=","type":"item","count":-24},{"index":15,"name":"rocket-fuel","quality":"normal","comparator":"=","type":"item","count":-12},{"index":16,"name":"solid-fuel","quality":"normal","comparator":"=","type":"item","count":-25},{"index":17,"name":"space-platform-foundation","quality":"normal","comparator":"=","type":"item","count":-24},{"index":18,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":-50},{"index":19,"name":"stone","quality":"normal","comparator":"=","type":"item","count":-6},{"index":20,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":-20},{"index":21,"name":"sulfur","quality":"normal","comparator":"=","type":"item","count":-15}]}]}'
+e white.guard/decider-combinator@-105,-25 decider-combinator -105,-25 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","constant":0}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":true}]}'
+e white.lds0.h/fast-inserter@-63,-21 fast-inserter -63,-21 use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"steel-plate","quality":"normal","comparator":"="},{"index":3,"name":"plastic-bar","quality":"normal","comparator":"="}]'
+e white.lds0.h/fast-inserter@-64,-21 fast-inserter -64,-21 use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"steel-plate","quality":"normal","comparator":"="},{"index":3,"name":"plastic-bar","quality":"normal","comparator":"="}]'
+e white.lds0.h/inserter@-62,-21 inserter -62,-21 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"low-density-structure","type":"item"},"comparator":"<","constant":2}'
+e white.lds0/assembling-machine-2@-63,-19 assembling-machine-2 -63,-19 recipe=low-density-structure
+e white.lds1.h/fast-inserter@-60,-21 fast-inserter -60,-21 use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"steel-plate","quality":"normal","comparator":"="},{"index":3,"name":"plastic-bar","quality":"normal","comparator":"="}]'
+e white.lds1.h/fast-inserter@-61,-21 fast-inserter -61,-21 use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"steel-plate","quality":"normal","comparator":"="},{"index":3,"name":"plastic-bar","quality":"normal","comparator":"="}]'
+e white.lds1.h/inserter@-59,-21 inserter -59,-21 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"low-density-structure","type":"item"},"comparator":"<","constant":2}'
+e white.lds1/assembling-machine-2@-60,-19 assembling-machine-2 -60,-19 recipe=low-density-structure
+e white.lds2.h/fast-inserter@-70,-21 fast-inserter -70,-21 use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"steel-plate","quality":"normal","comparator":"="},{"index":3,"name":"plastic-bar","quality":"normal","comparator":"="}]'
+e white.lds2.h/fast-inserter@-71,-21 fast-inserter -71,-21 use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"steel-plate","quality":"normal","comparator":"="},{"index":3,"name":"plastic-bar","quality":"normal","comparator":"="}]'
+e white.lds2.h/inserter@-69,-21 inserter -69,-21 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"low-density-structure","type":"item"},"comparator":"<","constant":2}'
+e white.lds2/assembling-machine-2@-70,-19 assembling-machine-2 -70,-19 recipe=low-density-structure
 e white.link/fast-inserter@-51,-19 fast-inserter -51,-19 S circuit_set_filters=true use_filters=true
 e white.link/fast-inserter@-52,-19 fast-inserter -52,-19 S circuit_set_filters=true use_filters=true
 e white.link/fast-inserter@-53,-19 fast-inserter -53,-19 S circuit_set_filters=true use_filters=true
 e white.link/fast-inserter@-55,-19 fast-inserter -55,-19 S circuit_set_filters=true use_filters=true
 e white.link/fast-inserter@-56,-19 fast-inserter -56,-19 S circuit_set_filters=true use_filters=true
-e white.need/arithmetic-combinator@-49,-23 arithmetic-combinator -49,-23 arithmetic_conditions='{"first_signal":{"type":"virtual","name":"signal-each"},"second_constant":-1,"operation":"*","output_signal":{"type":"virtual","name":"signal-each"}}'
-e white.need/constant-combinator@-52,-16 constant-combinator -52,-16 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":130},{"index":2,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":25}]}]}'
-e white.need/constant-combinator@-52,-17 constant-combinator -52,-17 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":110},{"index":2,"name":"sulfur","quality":"normal","comparator":"=","type":"item","count":20}]}]}'
-e white.need/constant-combinator@-53,-17 constant-combinator -53,-17 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":70},{"index":2,"name":"engine-unit","quality":"normal","comparator":"=","type":"item","count":14}]}]}'
-e white.need/constant-combinator@-55,-17 constant-combinator -55,-17 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":25},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","type":"item","count":25},{"index":3,"name":"stone","quality":"normal","comparator":"=","type":"item","count":8},{"index":4,"name":"pipe","quality":"normal","comparator":"=","type":"item","count":12}]}]}'
-e white.need/constant-combinator@-56,-17 constant-combinator -56,-17 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"plastic-bar","quality":"normal","comparator":"=","type":"item","count":50},{"index":2,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":8},{"index":3,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":25}]}]}'
-e white.pu/fast-inserter@-54,-27 fast-inserter -54,-27 S use_filters=true filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"="}]'
-e white.pu/fast-inserter@-57,-27 fast-inserter -57,-27 S use_filters=true filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"="}]'
-e white.pu/inserter@-52,-27 inserter -52,-27 circuit_enabled=true circuit_condition='{"first_signal":{"name":"processing-unit","type":"item"},"comparator":"<","constant":1}'
-e white.pu/inserter@-55,-27 inserter -55,-27 circuit_enabled=true circuit_condition='{"first_signal":{"name":"processing-unit","type":"item"},"comparator":"<","constant":1}'
-e white.rfuel/fast-inserter@-78,-27 fast-inserter -78,-27 S use_filters=true filters='[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"="}]'
-e white.rfuel/fast-inserter@-82,-27 fast-inserter -82,-27 S use_filters=true filters='[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"="}]'
-e white.rfuel/inserter@-76,-27 inserter -76,-27 circuit_enabled=true circuit_condition='{"first_signal":{"name":"rocket-fuel","type":"item"},"comparator":"<","constant":1}'
-e white.rfuel/inserter@-80,-27 inserter -80,-27 circuit_enabled=true circuit_condition='{"first_signal":{"name":"rocket-fuel","type":"item"},"comparator":"<","constant":1}'
-e white.rocket-silo.h/fast-inserter@-77,-19 fast-inserter -77,-19 use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"processing-unit","quality":"normal","comparator":"="},{"index":3,"name":"electric-engine-unit","quality":"normal","comparator":"="},{"index":4,"name":"pipe","quality":"normal","comparator":"="},{"index":5,"name":"concrete","quality":"normal","comparator":"="}]'
-e white.rocket-silo.h/fast-inserter@-78,-19 fast-inserter -78,-19 use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"processing-unit","quality":"normal","comparator":"="},{"index":3,"name":"electric-engine-unit","quality":"normal","comparator":"="},{"index":4,"name":"pipe","quality":"normal","comparator":"="},{"index":5,"name":"concrete","quality":"normal","comparator":"="}]'
-e white.rocket-silo.h/inserter@-76,-15 inserter -76,-15 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"rocket-silo","type":"item"},"comparator":"<","constant":1}'
-e white.rocket-silo/assembling-machine-2@-77,-17 assembling-machine-2 -77,-17 recipe=rocket-silo
-e white.silo.h/fast-inserter@-92,-27 fast-inserter -92,-27 S use_filters=true filters='[{"index":1,"name":"rocket-fuel","quality":"normal","comparator":"="}]'
-e white.silo.h/fast-inserter@-95,-27 fast-inserter -95,-27 S use_filters=true filters='[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"="}]'
-e white.silo.h/fast-inserter@-96,-27 fast-inserter -96,-27 S use_filters=true filters='[{"index":1,"name":"processing-unit","quality":"normal","comparator":"="}]'
-e white.silo/rocket-silo@-95,-32 rocket-silo -95,-32 recipe=rocket-part
-e white.solid/inserter@-73,-27 inserter -73,-27 circuit_enabled=true circuit_condition='{"first_signal":{"name":"solid-fuel","type":"item"},"comparator":"<","constant":2}'
-e white.space-platform-foundation.h/fast-inserter@-74,-19 fast-inserter -74,-19 use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-cable","quality":"normal","comparator":"="}]'
-e white.space-platform-foundation.h/fast-inserter@-75,-19 fast-inserter -75,-19 use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-cable","quality":"normal","comparator":"="}]'
-e white.space-platform-foundation.h/inserter@-73,-15 inserter -73,-15 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"space-platform-foundation","type":"item"},"comparator":"<","constant":100}'
-e white.space-platform-foundation.h/inserter@-73,-19 inserter -73,-19 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"space-platform-foundation","type":"item"},"comparator":"<","constant":1}'
-e white.space-platform-foundation/assembling-machine-2@-74,-17 assembling-machine-2 -74,-17 recipe=space-platform-foundation
-e white.space-platform-starter-pack.h/fast-inserter@-84,-19 fast-inserter -84,-19 use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"processing-unit","quality":"normal","comparator":"="},{"index":3,"name":"space-platform-foundation","quality":"normal","comparator":"="}]'
-e white.space-platform-starter-pack.h/fast-inserter@-85,-19 fast-inserter -85,-19 use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"processing-unit","quality":"normal","comparator":"="},{"index":3,"name":"space-platform-foundation","quality":"normal","comparator":"="}]'
-e white.space-platform-starter-pack.h/inserter@-83,-15 inserter -83,-15 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"space-platform-starter-pack","type":"item"},"comparator":"<","constant":1}'
-e white.space-platform-starter-pack/assembling-machine-2@-84,-17 assembling-machine-2 -84,-17 recipe=space-platform-starter-pack
+e white.need/arithmetic-combinator@-49,-25 arithmetic-combinator -49,-25 arithmetic_conditions='{"first_signal":{"type":"virtual","name":"signal-each"},"second_constant":-1,"operation":"*","output_signal":{"type":"virtual","name":"signal-each"}}'
+e white.need/constant-combinator@-52,-16 constant-combinator -52,-16 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":100},{"index":2,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":15}]}]}'
+e white.need/constant-combinator@-52,-17 constant-combinator -52,-17 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":80},{"index":2,"name":"sulfur","quality":"normal","comparator":"=","type":"item","count":15}]}]}'
+e white.need/constant-combinator@-53,-17 constant-combinator -53,-17 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":50},{"index":2,"name":"engine-unit","quality":"normal","comparator":"=","type":"item","count":10}]}]}'
+e white.need/constant-combinator@-55,-17 constant-combinator -55,-17 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":20},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","type":"item","count":20},{"index":3,"name":"stone","quality":"normal","comparator":"=","type":"item","count":6},{"index":4,"name":"pipe","quality":"normal","comparator":"=","type":"item","count":8}]}]}'
+e white.need/constant-combinator@-56,-17 constant-combinator -56,-17 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"plastic-bar","quality":"normal","comparator":"=","type":"item","count":40},{"index":2,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":6},{"index":3,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":20}]}]}'
+e white.pu/fast-inserter@-54,-29 fast-inserter -54,-29 S use_filters=true filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"="}]'
+e white.pu/fast-inserter@-57,-29 fast-inserter -57,-29 S use_filters=true filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"="}]'
+e white.pu/inserter@-52,-29 inserter -52,-29 circuit_enabled=true circuit_condition='{"first_signal":{"name":"processing-unit","type":"item"},"comparator":"<","constant":1}'
+e white.pu/inserter@-55,-29 inserter -55,-29 circuit_enabled=true circuit_condition='{"first_signal":{"name":"processing-unit","type":"item"},"comparator":"<","constant":1}'
+e white.rfuel/fast-inserter@-78,-29 fast-inserter -78,-29 S use_filters=true filters='[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"="}]'
+e white.rfuel/fast-inserter@-82,-29 fast-inserter -82,-29 S use_filters=true filters='[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"="}]'
+e white.rfuel/inserter@-76,-29 inserter -76,-29 circuit_enabled=true circuit_condition='{"first_signal":{"name":"rocket-fuel","type":"item"},"comparator":"<","constant":1}'
+e white.rfuel/inserter@-80,-29 inserter -80,-29 circuit_enabled=true circuit_condition='{"first_signal":{"name":"rocket-fuel","type":"item"},"comparator":"<","constant":1}'
+e white.rocket-silo.h/fast-inserter@-77,-21 fast-inserter -77,-21 use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"processing-unit","quality":"normal","comparator":"="},{"index":3,"name":"electric-engine-unit","quality":"normal","comparator":"="},{"index":4,"name":"pipe","quality":"normal","comparator":"="},{"index":5,"name":"concrete","quality":"normal","comparator":"="}]'
+e white.rocket-silo.h/fast-inserter@-78,-21 fast-inserter -78,-21 use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"processing-unit","quality":"normal","comparator":"="},{"index":3,"name":"electric-engine-unit","quality":"normal","comparator":"="},{"index":4,"name":"pipe","quality":"normal","comparator":"="},{"index":5,"name":"concrete","quality":"normal","comparator":"="}]'
+e white.rocket-silo.h/inserter@-76,-17 inserter -76,-17 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"rocket-silo","type":"item"},"comparator":"<","constant":1}'
+e white.rocket-silo/assembling-machine-2@-77,-19 assembling-machine-2 -77,-19 recipe=rocket-silo
+e white.silo.h/fast-inserter@-92,-29 fast-inserter -92,-29 S use_filters=true filters='[{"index":1,"name":"rocket-fuel","quality":"normal","comparator":"="}]'
+e white.silo.h/fast-inserter@-95,-29 fast-inserter -95,-29 S use_filters=true filters='[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"="}]'
+e white.silo.h/fast-inserter@-96,-29 fast-inserter -96,-29 S use_filters=true filters='[{"index":1,"name":"processing-unit","quality":"normal","comparator":"="}]'
+e white.silo/rocket-silo@-95,-34 rocket-silo -95,-34 recipe=rocket-part
+e white.solid/inserter@-73,-29 inserter -73,-29 circuit_enabled=true circuit_condition='{"first_signal":{"name":"solid-fuel","type":"item"},"comparator":"<","constant":1}'
+e white.space-platform-foundation.h/fast-inserter@-74,-21 fast-inserter -74,-21 use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-cable","quality":"normal","comparator":"="}]'
+e white.space-platform-foundation.h/fast-inserter@-75,-21 fast-inserter -75,-21 use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-cable","quality":"normal","comparator":"="}]'
+e white.space-platform-foundation.h/inserter@-73,-17 inserter -73,-17 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"space-platform-foundation","type":"item"},"comparator":"<","constant":100}'
+e white.space-platform-foundation.h/inserter@-73,-21 inserter -73,-21 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"space-platform-foundation","type":"item"},"comparator":"<","constant":1}'
+e white.space-platform-foundation/assembling-machine-2@-74,-19 assembling-machine-2 -74,-19 recipe=space-platform-foundation
+e white.space-platform-starter-pack.h/fast-inserter@-84,-21 fast-inserter -84,-21 use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"processing-unit","quality":"normal","comparator":"="},{"index":3,"name":"space-platform-foundation","quality":"normal","comparator":"="}]'
+e white.space-platform-starter-pack.h/fast-inserter@-85,-21 fast-inserter -85,-21 use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"processing-unit","quality":"normal","comparator":"="},{"index":3,"name":"space-platform-foundation","quality":"normal","comparator":"="}]'
+e white.space-platform-starter-pack.h/inserter@-83,-17 inserter -83,-17 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"space-platform-starter-pack","type":"item"},"comparator":"<","constant":1}'
+e white.space-platform-starter-pack/assembling-machine-2@-84,-19 assembling-machine-2 -84,-19 recipe=space-platform-starter-pack

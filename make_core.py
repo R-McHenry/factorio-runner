@@ -17,8 +17,8 @@ R.pole(-37, 19); R.pole(-37,14)
 # drills
 for y in (28, 31, 35, 38): R.drill(wo, y, "copper-ore", 80)
 for a in (-27, -20, -13):
-    for x in (a + 2, a + 5): R.drill(uo, x, "iron-ore", 220, tag="drills" if a > -27 else "drills0"); R.drill(lo, x, "iron-ore", 220, tag="drills2")
-R.drill(uo, -29, "iron-ore", 220, tag="drills0"); R.drill(lo, -29, "iron-ore", 220, tag="drills2"); R.drill(lo, -32, "iron-ore", 220, tag="drills2")
+    for x in (a + 2, a + 5): R.drill(uo, x, "iron-ore", 180, tag="drills" if a > -27 else "drills0"); R.drill(lo, x, "iron-ore", 180, tag="drills2")
+R.drill(uo, -29, "iron-ore", 180, tag="drills0"); R.drill(lo, -29, "iron-ore", 180, tag="drills2"); R.drill(lo, -32, "iron-ore", 180, tag="drills2")
 # furnaces: iron on the way north, copper and brick after the copper drills
 for p in (47, 54, 61, 68):
     for u in (p - 2, p + 1): R.furnace(wo, u, *(("iron-ore", "iron-plate", 250) if u > 52 or "--opening" in sys.argv else ("iron-plate", "steel-plate", 40)), kind="fast-inserter" if p > 57 else "inserter")
@@ -57,7 +57,7 @@ if '--opening' in sys.argv:
 if "--opening" not in sys.argv:
     R.asm(ui, -32, "decider-combinator", limit=6, second=True); R.asm(ui, -29, "constant-combinator", limit=6, second=True)
     R.tap(eo, 33, "decider-combinator", 6); R.tap(eo, 40, "constant-combinator", 6)
-if GUARD: R.guard(-44, 61); R.dense.update({"iron-ore": 13, "iron-plate": 13})
+if GUARD: R.guard(-44, 61); R.dense.update({"iron-ore": 9, "iron-plate": 13})
 # ports
 L.put("roboport", -23, 54, tag="port1"); L.put("roboport", 33, 47, tag="port2"); L.pole(-24, 51, tag="line")
 L.line((-31, 47), (-24, 51)); 
