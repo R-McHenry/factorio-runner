@@ -39,6 +39,7 @@ def smelt_pair(inn, outt, ore, sides=("w",), name="smelter", hand="inserter", fu
     if "e" in sides:
         p.belt([(c+10, y0+2), (c+10, yb-2)]); p.ug(c+10, yb-1, c+10, yb+1); p.belt([(c+10, yb+2), (c+11, yb+2), (c+11, yb+1)])
     load(p, outt, True, hand=hand)
+    if "e" not in sides: poles(p, [(c+2, 86), (c+2, 79)])       # the bridge from the pole at c+8 to the west platform
     p.add("big-electric-pole", c+15, 82); poles(p, [(c+8, 84), (c+24, 84)])
     return p
 def power3():

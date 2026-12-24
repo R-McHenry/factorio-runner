@@ -70,7 +70,7 @@ def unload(p, st, west, item=None, coal=False, hand="inserter", chest="wooden-ch
     for slots, pole in ((W1, 11), (W2, 18)):
         for t in slots:
             c = coal and t in (8, 20)
-            p.ins(*q.at(1, t), q.out, hand, **(fl("coal") if c else f)); p.chest(*q.at(2, t), chest)
+            p.ins(*q.at(1, t), q.out, hand, **(fl("coal") if c else f)); p.chest(*q.at(2, t), chest, bar=4 if c else None)
             if not c: p.ins(*q.at(3, t), q.out, hand2 or hand)
         p.add("medium-electric-pole", *q.at(2, pole))
     p.belt([q.at(4, belt_from), q.at(4, belt_to)])

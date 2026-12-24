@@ -88,5 +88,15 @@ def trains1():
     train(p, COAL, "coal", "Coal mine", "Fe smelter", cond=[{"type": "time", "compare_type": "or", "ticks": 7200}], group="Coal")
     for q in p.sched: q["schedule"]["records"][1]["wait_conditions"] = UN
     return p
+def mixed(p, st, a, b, src_a, src_b, dst, na=4000, nb=4000, group=None, fuel=("coal", 20), wait=20):
+    """a train with one wagon for a and one for b (their slots are filtered), which calls at both sources and then at dst"""
+    n0 = len(p.ents)
+    train(p, st, a, src_a, dst, group=group or f"{a}+{b}", fuel=fuel)
+    w = [e for e in p.ents[n0:] if e["name"] == "cargo-wagon"]
+    for e, it in zip(w, (a, b)):
+        e["inventory"] = {"filters": [{"index": i+1, "name": it, "quality": "normal", "comparator": "="} for i in range(40)]}
+    cnt = lambda it, n: [{"type": "item_count", "compare_type": "or", "condition": {"first_signal": {"type": "item", "name": it}, "constant": n, "comparator": ">="}}]
+    out = [{"type": "empty", "compare_type": "or"}, INACT(wait)]
+    p.sched[-1]["schedule"]["records"] = [{"station": src_a, "wait_conditions": cnt(a, na)}, {"station": src_b, "wait_conditions": cnt(b, nb)}, {"station": dst, "wait_conditions": out}]
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)
