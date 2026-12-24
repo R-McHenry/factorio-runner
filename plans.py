@@ -3,10 +3,10 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 G = lambda s: f"  game --file lua/{s}"
 DONE = {}      # crafts each machine has been told to do so far
-def job(x, y, recipe, n, asm="assembling-machine-1", wait=True):
+def job(x, y, recipe, n, asm="assembling-machine-1", wait=True, item=None):
     """The machine on that cell makes a recipe until N more of its item have been made in all; the next line waits for them."""
-    DONE[recipe] = DONE.get(recipe, 0) + n
-    return [f"  recipe @{x},{y} {asm} {recipe}"] + ([f"  when made {recipe} >= {DONE[recipe]}"] if wait else [])
+    item = item or recipe; DONE[item] = DONE.get(item, 0) + n
+    return [f"  recipe @{x},{y} {asm} {recipe}"] + ([f"  when made {item} >= {DONE[item]}"] if wait else [])
 def rehand(x, y, d, kind="fast-inserter"):
     """A hand that still holds what the last recipe wanted is taken up by robots and set down again."""
     return ["  when robots construction idle >= 15", f"  decon {x},{y},{x},{y}", "  at +30s", f"  h{x}_{y}_{len(DONE)}{sum(DONE.values())}: paste {kind} @{x},{y} {d} ghosts", f"  when built h{x}_{y}_{len(DONE)}{sum(DONE.values())}"]
@@ -42,9 +42,14 @@ plan("s1", None, [
 GUNS = "140,218 142,218 144,218 146,217"
 carry = lambda item, n, x, y: [f"  carry {item} {n} in @{x},{y}"]
 plan("s2", "s1", [
-    block("green packs, the second bench, more labs", paste("green"), paste("f2"), paste("labs2"), paste("s2b"), paste("portw", "pw"), ["  when built pw"], paste("water1"), paste("bio1"), paste("eggs")),
+    block("green packs, the second bench, more labs, the living part", paste("green"), paste("f2"), paste("labs2"), paste("s2b"), paste("portw", "pw"), ["  when built pw"], paste("water1"), paste("bio1"), paste("eggs"),
+        ask(50, 95, iron_plate=60, copper_plate=50, pipe=10), rehand(49, 95, "E"), job(47, 95, "pipe-to-ground", 2), ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), job(47, 95, "iron-gear-wheel", 1, wait=False)),
     block("studies", ["  research landfill"]),
-    block("the spider: more iron, then fruit off wild trees, then eggs", fetch(132, 44, "copper-stromatolite", 5, 1), fetch(204, -40, "iron-stromatolite", 5, 1), fetch(174, -34, "iron-stromatolite", 6), fetch(139, -151, "iron-stromatolite", 5, 1), home(), unload(4),
-        ["  when made gun-turret >= 4 and made firearm-magazine >= 40 and research landfill and made landfill >= 6"], fetch(155, 106, "yumako-tree", 2), fetch(272, -96, "jellystem", 3), home(), unload(3),
-        [G("load.lua gun-turret=4 firearm-magazine=40"), "  at +2m", G("spi.lua")], go(142, 200), ["  at +20s", G(f"guns.lua rounds=10 {GUNS}"), "  at +2m", G("loot.lua")], go(142, 219), [G("loot.lua"), "  at +1m", G("guns.lua back 138,213,148,220"), "  at +40s", G("spi.lua")], home(), unload(1), ["  save s2"]),
-], "95m")
+    block("the spider: more iron, then fruit off wild trees, then eggs",
+        fetch(132, 44, "copper-stromatolite", 5, 1), fetch(204, -40, "iron-stromatolite", 5, 1), fetch(174, -34, "iron-stromatolite", 6), fetch(139, -151, "iron-stromatolite", 5, 1), home(), unload(4),
+        ["  when made gun-turret >= 4 and made firearm-magazine >= 40 and research landfill and made landfill >= 6"], fetch(155, 106, "yumako-tree", 2), fetch(272, -96, "jellystem", 3), home(), unload(14), ["  carry spoilage 400 in @2,75", "  at +2m"],
+        ["  ready: " + G("load.lua gun-turret=4 firearm-magazine=40").strip(), "  at +2m", G("spi.lua")], go(142, 200), ["  at +20s", G(f"guns.lua rounds=10 {GUNS}"), "  at +2m", G("loot.lua")], go(142, 219), [G("loot.lua"), "  at +1m", "  gb: " + G("guns.lua back 138,213,148,220").strip(), "  at +40s", G("spi.lua")], home(), [G("unload.lua only=pentapod-egg"), "  at +1m", G("unload.lua")]),
+    block("the first three chambers", ["  when done gb"], ask(50, 95, iron_plate=50, copper_plate=50, spoilage=170), rehand(49, 95, "E"), job(47, 95, "nutrients-from-spoilage", 16, item="nutrients"),
+        ask(50, 95, iron_plate=60, copper_plate=50, nutrients=15, electronic_circuit=15, landfill=3, pentapod_egg=3), rehand(49, 95, "E"), job(47, 95, "biochamber", 3), ["  carry pentapod-egg 1 in @17,75"],
+        ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), job(47, 95, "iron-gear-wheel", 1, wait=False), ["  at +5m", "  save s2"]),
+], "85m")

@@ -101,5 +101,5 @@ def first_pass():
         import atexit; atexit.register(lambda: print("CELLS" + json.dumps([list(c) for c, w in WORLD.items()])))
     else:
         import subprocess
-        o = subprocess.run([sys.executable, sys.argv[0]], env={**os.environ, "LAY_DRY": "1"}, capture_output=True, text=True, cwd=HERE); assert o.returncode == 0, o.stderr
+        o = subprocess.run([sys.executable, os.path.abspath(sys.argv[0])], env={**os.environ, "LAY_DRY": "1"}, capture_output=True, text=True, cwd=HERE); assert o.returncode == 0, o.stderr
         FUTURE |= {tuple(c) for c in json.loads(o.stdout.split("CELLS")[1])}
