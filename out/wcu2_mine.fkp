@@ -1,0 +1,105 @@
+fkp 3 wcu2_mine
+e w/tran1 transport-belt -414,230 E
+e w/tran2 transport-belt -413,230 E
+e w/tran3 transport-belt -412,230 E
+e w/tran4 transport-belt -411,230 E
+e w/tran5 transport-belt -410,230 E
+e w/tran6 transport-belt -409,230 E
+e w/tran7 transport-belt -408,230 E
+e w/tran8 transport-belt -407,230 E
+e w/tran9 transport-belt -406,230 E
+e w/tran10 transport-belt -405,230 E
+e w/tran11 transport-belt -404,230 E
+e w/tran12 transport-belt -403,230 E
+e w/tran13 transport-belt -402,230 E
+e w/tran14 transport-belt -401,230 E
+e w/tran15 transport-belt -400,230 E
+e w/tran16 transport-belt -399,230 E
+e w/tran17 transport-belt -398,230 E
+e w/tran18 transport-belt -397,230 E
+e w/tran19 transport-belt -396,230 E
+e w/tran20 transport-belt -395,230 E
+e w/tran21 transport-belt -394,230 E
+e w/tran22 transport-belt -393,230 E
+e w/tran23 transport-belt -392,230 E
+e w/tran24 transport-belt -391,230 E
+e w/tran25 transport-belt -390,230 E
+e w/tran26 transport-belt -389,230 E
+e w/tran27 transport-belt -388,230 E
+e w/tran28 transport-belt -387,230 E
+e w/tran29 transport-belt -386,230 E
+e w/tran30 transport-belt -385,230 E
+e w/tran31 transport-belt -384,230 E
+e w/tran32 transport-belt -383,230 E
+e w/tran33 transport-belt -382,230 E
+e w/tran34 transport-belt -381,230 E
+e w/tran35 transport-belt -380,230 E
+e w/tran36 transport-belt -379,230 E
+e w/tran37 transport-belt -378,230 E
+e w/tran38 transport-belt -377,230 E
+e w/tran39 transport-belt -376,230 E
+e w/tran40 transport-belt -375,230 E
+e w/tran41 transport-belt -374,230 E
+e w/tran42 transport-belt -373,230 E
+e w/tran43 transport-belt -372,230 N
+e w/tran44 transport-belt -372,229 N
+e w/tran45 transport-belt -372,228 N
+e w/tran46 transport-belt -372,227 N
+e w/tran47 transport-belt -372,226 N
+e w/tran48 transport-belt -372,225 N
+e w/tran49 transport-belt -372,224 N
+e w/tran50 transport-belt -372,223 N
+e w/tran51 transport-belt -372,222 N
+e w/tran52 transport-belt -372,221 N
+e w/tran53 transport-belt -372,220 N
+e w/tran54 transport-belt -372,219 N
+e w/tran55 transport-belt -372,218 N
+e w/tran56 transport-belt -372,217 N
+e w/tran57 transport-belt -372,216 E
+e w/tran58 transport-belt -415,230 E circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/medi59 medium-electric-pole -385,229
+e w/elec60 electric-mining-drill -387,228 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 660 red w/medi59 w/elec60
+e w/elec61 electric-mining-drill -387,232 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 661 red w/medi59 w/elec61
+e w/elec62 electric-mining-drill -390,228 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 662 red w/medi59 w/elec62
+e w/elec63 electric-mining-drill -390,232 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 663 red w/medi59 w/elec63
+e w/medi64 medium-electric-pole -392,229
+w 65 copper w/medi59 w/medi64
+w 501 red w/medi59 w/medi64
+e w/elec65 electric-mining-drill -394,228 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 665 red w/medi64 w/elec65
+e w/elec66 electric-mining-drill -394,232 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 666 red w/medi64 w/elec66
+e w/elec67 electric-mining-drill -397,228 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 667 red w/medi64 w/elec67
+e w/elec68 electric-mining-drill -397,232 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 668 red w/medi64 w/elec68
+e w/medi69 medium-electric-pole -399,229
+w 70 copper w/medi64 w/medi69
+w 502 red w/medi64 w/medi69
+e w/elec70 electric-mining-drill -401,228 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 670 red w/medi69 w/elec70
+e w/elec71 electric-mining-drill -401,232 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 671 red w/medi69 w/elec71
+e w/elec72 electric-mining-drill -404,228 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 672 red w/medi69 w/elec72
+e w/elec73 electric-mining-drill -404,232 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 673 red w/medi69 w/elec73
+e w/medi74 medium-electric-pole -406,229
+w 75 copper w/medi69 w/medi74
+w 503 red w/medi69 w/medi74
+e w/elec75 electric-mining-drill -408,228 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 675 red w/medi74 w/elec75
+e w/elec76 electric-mining-drill -408,232 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 676 red w/medi74 w/elec76
+e w/elec77 electric-mining-drill -411,228 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 677 red w/medi74 w/elec77
+e w/elec78 electric-mining-drill -411,232 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 678 red w/medi74 w/elec78
+e w/medi79 medium-electric-pole -413,229
+w 80 copper w/medi74 w/medi79
+w 504 red w/medi74 w/medi79
+w 700 red w/medi79 w/tran58

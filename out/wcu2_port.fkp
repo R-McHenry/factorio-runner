@@ -1,0 +1,14 @@
+fkp 3 wcu2_port
+e w/big-0 big-electric-pole -352,212
+e w/big-1 big-electric-pole -353,232
+w 2 copper w/big-0 w/big-1
+e w/big-2 big-electric-pole -378,233
+w 3 copper w/big-1 w/big-2
+e w/robo3 roboport -357,228
+e w/robo4 roboport -372,236
+e w/medi5 medium-electric-pole -385,229
+w 6 copper w/big-2 w/medi5
+e w/medi6 medium-electric-pole -379,226
+w 7 copper w/big-2 w/medi6
+e w/medi7 medium-electric-pole -379,218
+w 8 copper w/medi6 w/medi7

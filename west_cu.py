@@ -75,3 +75,26 @@ o = S("of_depot")           # and at the southern oil's port (183,226)
 o.pole(181, 230); o.pole(186, 229, "medium-electric-pole")
 for y in (227, 228): o.e("requester-chest", 187, y, Q(piercing_rounds_magazine=100)); o.e("fast-inserter", 188, y, "W"); o.e("storage-chest", 189, y)
 o.write()
+
+# the second try: the mine at y=230, past every worm's reach (medium 30, the big one at (-385,187) 38), guns in a row between it and the nests, the old forward chests lit again as its depot
+def clump1(g, x, y):
+    for a in (0, 2): g.e("gun-turret", x + a, y)
+p = S("wcu2_port"); p.pole(-352, 212); p.pole(-353, 232); k = p.last; p.pole(-378, 233); far = p.last; p.e("roboport", -357, 228); p.e("roboport", -372, 236)
+p.last = far; p.pole(-385, 229, "medium-electric-pole"); p.last = far; p.pole(-379, 226, "medium-electric-pole"); p.pole(-379, 218, "medium-electric-pole"); p.write()
+g = S("wcu2_g1")            # the first guns, about the first port, and south of it
+for x, y in ((-361, 224), (-353, 224), (-361, 235), (-350, 236)): g.clump(x, y)
+g.write()
+g = S("wcu2_g2")            # the row north of the mine, its western end, its south
+for x in (-416, -412, -407, -402, -397, -392, -387, -382): g.e("gun-turret", x, 226 if x > -384 else 225)
+for x, y in ((-420, 228), (-420, 232), (-416, 235), (-408, 237), (-397, 237), (-388, 238), (-382, 236), (-376, 240)): g.e("gun-turret", x, y)
+g.write()
+m = S("wcu2_mine"); m.belt([(-415, 230), (-372, 230), (-372, 216)]); m.e("transport-belt", -372, 216, "E")
+m.L = [l for l in m.L if " transport-belt -415,230 " not in l]; m.e("transport-belt", -415, 230, "E circuit_read_hand_contents=true circuit_contents_read_mode=2"); read, was = f"w/tran{m.n - 1}", None
+for j in range(5):
+    gx = -385 - 7 * j; q = m.pole(gx, 229, "medium-electric-pole")
+    if was: m.L.append(f"w {500 + j} red {was} {q}")
+    was = q
+    if j < 4:
+        for x in (gx - 2, gx - 5):
+            for y, d in ((228, "S "), (232, "N ")): m.L.append(f"w {600 + m.n} red {q} {m.e('electric-mining-drill', x, y, d + GATE)}")
+m.L.append(f"w 700 red {was} {read}"); m.write()
