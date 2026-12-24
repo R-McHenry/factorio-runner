@@ -105,6 +105,7 @@ def swap(cx,cy,arm,machine,recipe,kind="inserter",hands=()):
     """plan lines that change an arm's recipe: the feed hand (and hand-overs) may hold what the new recipe does not take, so it is lifted and set again"""
     c=ARM[arm][0]; x,y=cx+ARM[arm][2][0],cy+ARM[arm][2][1]
     o=[f"decon {x},{y},{x},{y}",f"recipe @{cx+c[0]},{cy+c[1]} {machine} {recipe}","at +8s",f"paste {kind} @{x},{y} {ARM[arm][3]} ghosts"]
+    if STAGE and STAGE>="s07b": o+=["at +1m",o[-1]]      # robots with much to do lift the old hand late: said twice
     return "\n  ".join(o)
 def plan(name,src,**k):
     """a .plan from its text with {swap(...)} filled in"""
@@ -141,8 +142,9 @@ def asks(item,**extra):
     for n,a in ingredients(item).items(): r[n]=max(r.get(n,0),min(max(10,a*4),max(200,min(a,400))))
     r.update({k.replace("_","-"):v for k,v in extra.items()})
     return r
-def mk(item,n,machine="assembling-machine-2",stop=None,hand="inserter",**extra):
+def mk(item,n,machine="assembling-machine-2",stop=None,hand=None,**extra):
     """plan lines: the mall's free arm (M1 S) makes an item until n are in store; its output hand stops there too"""
+    hand=hand or ("fast-inserter" if STAGE and STAGE>="s08" else "inserter")
     nm=f"mk_{item}_{stop or n}"; l=L(nm); l.hand(21,30,"W",limit=(item,stop or n)); l.raw()
     return "request @18,28 requester-chest "+" ".join(f"{k}={v}" for k,v in asks(item,**extra).items())+"\n  "+swap(18,28,"S",machine,item,kind=hand)+f"\n  paste out/{nm}.fkp @0,0 ghosts\n  when have {item} >= {n}"
 # each stage starts from the registers the stage before it left, so a script may be run again

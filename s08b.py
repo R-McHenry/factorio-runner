@@ -33,6 +33,7 @@ if __name__=="__main__":
     plan("s08b",'''# Stage 8b: copper from the far west field, taps on the trunks, rocket fuel.
 from s08
 on keep repeat 1m when alert no-research do research quality-module logistic-system gun-turret efficiency-module military military-2 stone-wall military-science-pack productivity-module physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 space-platform-thruster planet-discovery-fulgora
+on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
 [

@@ -9,12 +9,16 @@ on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
   recipe @19,31 assembling-machine-2 iron-stick
   at +8s
   paste inserter @18,29 N ghosts
+  at +1m
+  paste inserter @18,29 N ghosts
   paste out/mk_iron-stick_110.fkp @0,0 ghosts
   when have iron-stick >= 110
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=20 iron-stick=32 copper-cable=16
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 big-electric-pole
   at +8s
+  paste inserter @18,29 N ghosts
+  at +1m
   paste inserter @18,29 N ghosts
   paste out/mk_big-electric-pole_13.fkp @0,0 ghosts
   when have big-electric-pole >= 13
@@ -23,12 +27,16 @@ on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
   recipe @19,31 assembling-machine-2 roboport
   at +8s
   paste inserter @18,29 N ghosts
+  at +1m
+  paste inserter @18,29 N ghosts
   paste out/mk_roboport_4.fkp @0,0 ghosts
   when have roboport >= 4
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=40 advanced-circuit=20 stone-brick=40
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 electric-furnace
   at +8s
+  paste inserter @18,29 N ghosts
+  at +1m
   paste inserter @18,29 N ghosts
   paste out/mk_electric-furnace_16.fkp @0,0 ghosts
   when have electric-furnace >= 16
@@ -38,12 +46,16 @@ on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
   recipe @19,31 assembling-machine-2 electric-mining-drill
   at +8s
   paste inserter @18,29 N ghosts
+  at +1m
+  paste inserter @18,29 N ghosts
   paste out/mk_electric-mining-drill_16.fkp @0,0 ghosts
   when have electric-mining-drill >= 16
   request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=10
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 transport-belt
   at +8s
+  paste inserter @18,29 N ghosts
+  at +1m
   paste inserter @18,29 N ghosts
   paste out/mk_transport-belt_450.fkp @0,0 ghosts
   when have transport-belt >= 450
@@ -53,12 +65,16 @@ on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
   recipe @19,31 assembling-machine-2 roboport
   at +8s
   paste inserter @18,29 N ghosts
+  at +1m
+  paste inserter @18,29 N ghosts
   paste out/mk_roboport_2.fkp @0,0 ghosts
   when have roboport >= 2
   request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=10 inserter=10
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 fast-inserter
   at +8s
+  paste inserter @18,29 N ghosts
+  at +1m
   paste inserter @18,29 N ghosts
   paste out/mk_fast-inserter_30.fkp @0,0 ghosts
   when have fast-inserter >= 30

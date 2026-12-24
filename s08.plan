@@ -1,6 +1,7 @@
 # Stage 8: the silo, the first platform and white packs.
 from s07b
 on keep repeat 1m when alert no-research do research worker-robots-speed-2 rocket-silo electric-energy-accumulators solar-energy modules quality-module research-speed-1 research-speed-2 advanced-material-processing-2
+on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
 [ when used space-platform-starter-pack >= 1
@@ -18,7 +19,9 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 logistic-robot
   at +8s
-  paste inserter @18,29 N ghosts
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
   paste out/mk_logistic-robot_25.fkp @0,0 ghosts
   when have logistic-robot >= 25
   carry logistic-robot 25 in @8,8
@@ -27,7 +30,9 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 logistic-robot
   at +8s
-  paste inserter @18,29 N ghosts
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
   paste out/mk_logistic-robot_25.fkp @0,0 ghosts
   when have logistic-robot >= 25
   carry logistic-robot 25 in @18,48
@@ -37,6 +42,8 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   recipe @19,31 assembling-machine-2 rocket-silo
   at +8s
   paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
   paste out/mk_rocket-silo_1.fkp @0,0 ghosts
   when have rocket-silo >= 1
   a: paste out/silo.fkp @0,0 ghosts force
@@ -45,6 +52,8 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   recipe @19,31 assembling-machine-2 space-platform-foundation
   at +8s
   paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
   paste out/mk_space-platform-foundation_170.fkp @0,0 ghosts
   when have space-platform-foundation >= 170
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=80 processing-unit=80 space-platform-foundation=200
@@ -52,13 +61,17 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   recipe @19,31 assembling-machine-2 space-platform-starter-pack
   at +8s
   paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
   paste out/mk_space-platform-starter-pack_1.fkp @0,0 ghosts
   when have space-platform-starter-pack >= 1
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=100 processing-unit=40 concrete=200
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 cargo-landing-pad
   at +8s
-  paste inserter @18,29 N ghosts
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
   paste out/mk_cargo-landing-pad_1.fkp @0,0 ghosts
   when have cargo-landing-pad >= 1
   when built a
@@ -75,14 +88,18 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 asteroid-collector
   at +8s
-  paste inserter @18,29 N ghosts
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
   paste out/mk_asteroid-collector_2.fkp @0,0 ghosts
   when have asteroid-collector >= 2
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=40 electric-engine-unit=40 low-density-structure=80
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 crusher
   at +8s
-  paste inserter @18,29 N ghosts
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
   paste out/mk_crusher_2.fkp @0,0 ghosts
   when have crusher >= 2
   decon 8,14,11,16
