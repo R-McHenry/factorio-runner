@@ -1,30 +1,9 @@
-"""a short look at the running game: python tf/look.py"""
-from bp import *
-def power():
-    return lua("""local d=S.find_entities_filtered{type='electric-pole',force=F,limit=1}[1] local st=d.electric_network_statistics local a={} local mk,us=0,0
-     for n,_ in pairs(st.output_counts) do local v=st.get_flow_count{name=n,category='output',precision_index=defines.flow_precision_index.one_minute}*60/1e6 mk=mk+v a[#a+1]=n..' '..string.format('%.2f',v) end
-     for n,_ in pairs(st.input_counts) do us=us+st.get_flow_count{name=n,category='input',precision_index=defines.flow_precision_index.one_minute}*60/1e6 end
-     local R=S.find_entities_filtered{name='nuclear-reactor'} for _,r in pairs(R) do a[#a+1]='reactor '..math.floor(r.temperature)..'C' end
-     P(string.format('MW made %.2f used %.2f ',mk,us)..table.concat(a,', '))""")
-def robots():
-    return lua("for _,n in pairs(F.logistic_networks.nauvis or {}) do P('net',#n.cells,'ports; builders',n.available_construction_robots..'/'..n.all_construction_robots,'carriers',n.available_logistic_robots..'/'..n.all_logistic_robots) end")
-def flow(*items, prec="one_minute"):
-    L = ",".join(f"'{i}'" for i in items)
-    return jl(f"R={{}} local s=F.get_item_production_statistics(S) for _,n in pairs{{{L}}} do R[n]=string.format('%.0f/%.0f',s.get_flow_count{{name=n,category='input',precision_index=defines.flow_precision_index.{prec}}},s.get_flow_count{{name=n,category='output',precision_index=defines.flow_precision_index.{prec}}}) end")
-def bad(types=("assembling-machine", "furnace", "mining-drill", "lab")):
-    for k, v in sorted(status(types=types).items()): print("   ", v, k)
-if __name__ == "__main__":
-    print(f"[{tick()/3600:.1f} min] research", queue()); print(power()); print(robots())
-    print("a minute made/used:", flow("iron-ore","copper-ore","coal","stone","iron-plate","copper-plate","steel-plate","iron-gear-wheel","electronic-circuit","automation-science-pack","logistic-science-pack","chemical-science-pack"))
-    bad(); print("ghosts", ghosts()); print("stock", stock())
-    print("enemies killed/lost:", lua("local k=F.get_kill_count_statistics(S) local n=0 for a,b in pairs(k.input_counts) do n=n+b end local m=0 for a,b in pairs(k.output_counts) do m=m+b end P(n,m,'evolution',game.forces.enemy.get_evolution_factor(S))"))
-def load(n=12, prec="one_minute"):
-    """MW made and used on the main grid, by machine"""
-    return jl(f"""local p=S.find_entities_filtered{{name='roboport'}}[1] local q=S.find_entities_filtered{{type='electric-pole',position=p.position,radius=30}}[1] local st=q.electric_network_statistics local r={{}} for _,c in pairs{{'input','output'}} do local t={{}} for k in pairs(c=='input' and st.input_counts or st.output_counts) do local n=type(k)=='string' and k or k t[#t+1]={{n,math.floor(st.get_flow_count{{name=n,category=c,precision_index=defines.flow_precision_index.{prec},count=false}}*60/1e4)/100}} end table.sort(t,function(a,b) return a[2]>b[2] end) local o={{}} for i=1,math.min({n},#t) do o[i]=t[i][1]..' '..t[i][2] end r[c]=o end R=r""")
-def stores(*names):
-    """what the chests of these stations hold"""
-    q = "{" + ",".join(f"['{n}']=1" for n in names) + "}"
-    for r in jl(f"R={{}} local Q={q} for _,s in pairs(S.find_entities_filtered{{name='train-stop'}}) do if Q[s.backer_name] then local t={{}} for _,c in pairs(S.find_entities_filtered{{type={{'container','logistic-container'}},area={{{{s.position.x-9,s.position.y-32}},{{s.position.x+13,s.position.y+32}}}}}}) do for _,i in pairs(c.get_inventory(1).get_contents()) do t[i.name]=(t[i.name] or 0)+i.count end end R[#R+1]={{s.backer_name,t}} end end"): print("  ", *r)
-def round_(word=""):
-    """trains whose group holds the word: state, goal, place, load"""
-    for r in jl(f"R={{}} for _,t in pairs(game.train_manager.get_trains{{}}) do local s=t.get_schedule() if s.group:find('{word}') then local c={{}} for _,i in pairs(t.get_contents()) do c[#c+1]=i.name..' '..i.count end R[#R+1]={{s.group,t.state,s.get_records()[s.current].station,math.floor(t.front_stock.position.x),table.concat(c,', ')}} end end"): print("  ", *r)
+"""How the base does, in a few lines: furnaces, trains that stand, works that lack, flows of the last ten minutes."""
+from s37_oil_boost import *
+def furnaces(): return jl("R={} for _,b in pairs{{'fe1',90,95,160,160},{'cu',160,95,225,160},{'st',226,95,290,160},{'fe2',320,95,400,160}} do local c={} for _,d in pairs(S.find_entities_filtered{type='furnace',area={{b[2],b[3]},{b[4],b[5]}}}) do local k=d.status c['s'..k]=(c['s'..k] or 0)+1 end R[b[1]]=c end")
+def trains(): return jl("R={} for _,t in pairs(game.train_manager.get_trains{surface=S}) do R[#R+1]={t.group,t.state,t.schedule.records[t.schedule.current].station,math.floor(t.front_stock.position.x),math.floor(t.front_stock.position.y),t.get_item_count(),t.carriages[1].get_fuel_inventory().get_item_count('coal'),t.carriages[1].get_fuel_inventory().get_item_count('rocket-fuel')} end")
+def lack(): return jl("R={} for _,d in pairs(S.find_entities_filtered{type={'assembling-machine'}}) do if d.status~=1 and d.status~=32 then local r=d.get_recipe() local k=(r and r.name or '-')..' '..math.floor(d.position.x/50)*50 ..' s'..d.status R[k]=(R[k] or 0)+1 end end")
+def flows(how="ten_minutes"): return jl("R={} for _,st in pairs{'iron-plate','copper-plate','steel-plate','electronic-circuit','advanced-circuit','processing-unit','low-density-structure','plastic-bar','iron-ore','copper-ore','coal','stone','chemical-science-pack','production-science-pack','utility-science-pack'} do local s=F.get_item_production_statistics(S) R[st]={math.floor(s.get_flow_count{name=st,category='input',precision_index=defines.flow_precision_index."+how+"}),math.floor(s.get_flow_count{name=st,category='output',precision_index=defines.flow_precision_index."+how+"})} end")
+def goods(): return jl("R={} for _,st in pairs(game.train_manager.get_train_stops{surface=S}) do if not st.backer_name:find('Depot') then local c={} for _,d in pairs(S.find_entities_filtered{type={'container','logistic-container'},area={{st.position.x-6,st.position.y-24},{st.position.x+10,st.position.y+24}}}) do for _,v in pairs(d.get_inventory(1).get_contents()) do c[v.name]=(c[v.name] or 0)+v.count end end R[st.backer_name..' '..math.floor(st.position.x)]=c end end")
+def look():
+    print(furnaces(), watts(), f"{tick()/3600:.0f}"); [print("  ", *t) for t in trains()]; print(lack()); print(flows())

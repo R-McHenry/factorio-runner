@@ -32,3 +32,19 @@ def iron_coal():
 def iron_coal_go():
     print(go_group("Coal 3", "coal"))
     return calls("Coal 3", [("Coal mine", "full", 120), ("Fe smelter 2", "empty", 60), ("Fe smelter", "empty", 60)], "Coal mine")
+def rocket_cart(n=10, low=12):
+    """as fuel_cart, but with rocket fuel: 10 pieces last as long as 250 coal"""
+    L = [tuple(v) for v in hungry(low)]
+    if not L: return 0
+    stockup({"rocket-fuel": n*len(L)+2, "repair-pack": 50, "explosive-rocket": 600, "construction-robot": 20}, maxmin=1); x, y = pos()[:2]
+    k = len(L)
+    while L:
+        b = min(L, key=lambda v: (v[0]-x)**2+(v[1]-y)**2); L.remove(b); x, y = b
+        go((x+4, y))
+        lua(f"for _,e in pairs(S.find_entities_filtered{{name='locomotive',position={{{x},{y}}},radius=30}}) do local i=e.get_fuel_inventory() if i.get_item_count('coal')<{low} and i.get_item_count('rocket-fuel')<3 then for _,q in pairs(S.find_entities_filtered{{name='item-request-proxy',position=e.position,radius=3}}) do q.destroy() end local slot for j=1,#i do if not slot and not i[j].valid_for_read then slot=j-1 end end if slot then S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{{id={{name='rocket-fuel'}},items={{in_inventory={{{{inventory=defines.inventory.fuel,stack=slot,count={n}}}}}}}}}}}}} end end end P(1)"); run(400)
+    return k
+def rocket_stop():
+    """the fuel stop and the engines go over to rocket fuel (1500 lay unused); the iron smelter keeps its coal: robots had drained it for the engines"""
+    print(lua("for _,q in pairs{{102.5,91.5},{107.5,91.5}} do local e=S.find_entities_filtered{type='logistic-container',position=q,radius=.4}[1] P(e and e.name, e and e.order_upgrade{target='iron-chest',force=F}) end"))
+    print(lua("local k=0 local seen={} for _,t in pairs(game.train_manager.get_trains{}) do local s=t.get_schedule() if not seen[s.group] then seen[s.group]=true local L=s.get_interrupts() for _,i in pairs(L) do if i.name=='fuel' then i.conditions={{type='fuel_item_count_any',compare_type='and',condition={first_signal={type='item',name='coal'},constant=12,comparator='<'}},{type='fuel_item_count_any',compare_type='and',condition={first_signal={type='item',name='rocket-fuel'},constant=3,comparator='<'}}} k=k+1 end end s.set_interrupts(L) end end P('groups',k)"))
+    chores()

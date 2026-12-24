@@ -16,7 +16,7 @@ def coal_tap():
     return lua("for _,q in pairs{{102.5,91.5},{107.5,91.5}} do local e=S.find_entities_filtered{type='container',position=q,radius=.4}[1] P(e and e.name, e and e.order_upgrade{target='passive-provider-chest',force=F}) end")
 def chores():
     """asked for again as time goes by: packs for the labs, coal for engines in the robots' reach and for the fuel stop"""
-    packs(); fuel_up("coal", 50, 30); feed(70, 91, {"coal": 400}); feed(70, 75, {"coal": 200})
+    packs(); fuel_up("rocket-fuel", 10, 5); [feed(70, y, {"rocket-fuel": 100}) for y in (91, 75, 87)]      # until minute 2420: coal, which robots took from the iron smelter
 def stone_taps():
     """two hands on the brickworks' belt give stone to the robots, for rails"""
     p = Plan("stone taps"); f = {**fl("stone"), **K("stone", 1500)}
