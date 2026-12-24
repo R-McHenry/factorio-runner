@@ -43,14 +43,15 @@ e coal441 transport-belt -33,69 S
 e coal442 transport-belt -33,70 S
 e coal443 transport-belt -33,71 S
 e coal444 transport-belt -33,72 S
-e coal445 medium-electric-pole -56,60
-e coal446 medium-electric-pole -56,72
-e coal447 medium-electric-pole -48,60
-e coal448 medium-electric-pole -48,72
-e coal449 medium-electric-pole -40,60
-e coal450 medium-electric-pole -40,72
-e coal451 medium-electric-pole -35,63
-e coal452 medium-electric-pole -35,70
+e coal445 transport-belt -33,79 S
+e coal446 medium-electric-pole -56,60
+e coal447 medium-electric-pole -56,72
+e coal448 medium-electric-pole -48,60
+e coal449 medium-electric-pole -48,72
+e coal450 medium-electric-pole -40,60
+e coal451 medium-electric-pole -40,72
+e coal452 medium-electric-pole -35,63
+e coal453 medium-electric-pole -35,70
 e feed111 medium-electric-pole -32,76
 e ports7 medium-electric-pole -32,58
 e ports8 medium-electric-pole -40,54
@@ -59,18 +60,18 @@ e coal2a20 medium-electric-pole -49,77
 e coal2a22 medium-electric-pole -43,77
 e coal2a24 medium-electric-pole -37,77
 e coal2b17 medium-electric-pole -57,80
-w 0 copper coal446 coal2a18
-w 0 copper coal448 coal2a20
+w 0 copper coal447 coal2a18
+w 0 copper coal449 coal2a20
+w 0 copper coal453 coal451
+w 0 copper coal451 coal2a22
+w 0 copper coal451 coal2a24
+w 0 copper coal452 ports7
 w 0 copper coal452 coal450
-w 0 copper coal450 coal2a22
-w 0 copper coal450 coal2a24
-w 0 copper coal451 ports7
-w 0 copper coal451 coal449
-w 0 copper coal449 ports8
-w 0 copper coal452 feed111
-w 0 copper coal452 coal451
-w 0 copper coal448 coal2a22
-w 0 copper coal447 coal445
+w 0 copper coal450 ports8
+w 0 copper coal453 feed111
+w 0 copper coal453 coal452
+w 0 copper coal449 coal2a22
 w 0 copper coal448 coal446
 w 0 copper coal449 coal447
-w 0 copper coal446 coal2b17
+w 0 copper coal450 coal448
+w 0 copper coal447 coal2b17

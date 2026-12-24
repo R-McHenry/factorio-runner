@@ -1,0 +1,14 @@
+fkp 3 coal5
+e coal51 big-mining-drill -30,83
+e coal52 big-mining-drill -25,83
+e coal53 big-mining-drill -20,83
+e coal54 medium-electric-pole -27,86
+e coal55 medium-electric-pole -20,86
+e coal382 medium-electric-pole -32,91
+e coal383 medium-electric-pole -27,91
+e coal384 medium-electric-pole -19,91
+w 0 copper coal54 coal383
+w 0 copper coal55 coal384
+w 0 copper coal55 coal54
+w 0 copper coal54 coal382
+w 0 copper coal55 coal383
