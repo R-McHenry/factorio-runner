@@ -18,7 +18,7 @@ def pack(folder):
 
 
 class G:
-    def __init__(self, folder, fresh=False, save=None, kit=None):
+    def __init__(self, folder, fresh=False, save=None, kit=None, seed=True):
         self.folder = os.path.join(ROOT, ".game", folder)
         os.makedirs(self.folder, exist_ok=True)
         st = pg.running(self.folder)
@@ -32,7 +32,7 @@ class G:
                     os.remove(os.path.join(self.folder, f))
         if not st:
             pack(self.folder)
-            self.g = pg.start(self.folder, kickoff=True, kit=kit)
+            self.g = pg.start(self.folder, kickoff=seed, kit=kit)
             if save:
                 self.g.load(save)
         else:

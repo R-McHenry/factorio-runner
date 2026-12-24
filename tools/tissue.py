@@ -183,7 +183,18 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         raise SystemExit
     minutes, folder, x0, y0 = int(sys.argv[1]), "tis", -40, 57
-    g = G(folder, fresh=True)
+    if len(sys.argv) > 2:       # another world: python tissue.py MINUTES SEED
+        folder = "tis" + sys.argv[2]
+    g = G(folder, fresh=True, seed=int(sys.argv[2]) if len(sys.argv) > 2 else True)
+    if len(sys.argv) > 2:       # the first cell goes to the open ground that has the four ores nearest
+        spot = g.j("""(function() local S=game.surfaces.nauvis S.request_to_generate_chunks({0,0},12) S.force_generate_chunk_requests()
+          local O={} for _,r in pairs(S.find_entities_filtered{type='resource',name={'iron-ore','copper-ore','coal','stone'}}) do local k=r.name..math.floor(r.position.x/16)..','..math.floor(r.position.y/16) local q=O[k] or {n=0,name=r.name,x=r.position.x,y=r.position.y} q.n=q.n+1 O[k]=q end
+          local best for x=-240,240,16 do for y=-240,240,16 do local A={{x-52,y-52},{x+52,y+52}} local B={{x-30,y-30},{x+30,y+30}}
+            if S.count_tiles_filtered{area=A,collision_mask='water_tile'}==0 and S.count_entities_filtered{area=A,force='player'}==0 and S.count_entities_filtered{area=B,type={'resource','cliff'}}==0 then
+              local d={} for _,q in pairs(O) do if q.n>60 then local l=math.sqrt((q.x-x)^2+(q.y-y)^2) d[q.name]=math.min(d[q.name] or 1e9,l) end end
+              local w=(d['iron-ore'] or 999)*2+(d['copper-ore'] or 999)*1.5+(d.coal or 999)+(d.stone or 999) if not best or w<best.w then best={w=w,x=x,y=y,d=d} end end end end return best or {} end)()""")
+        print("the seed", sys.argv[2], "the spot", spot, flush=True)
+        x0, y0 = spot["x"], spot["y"]
     g.lua(f"""local S,F=game.surfaces.nauvis,game.forces.player F.research_all_technologies() S.request_to_generate_chunks({{{x0},{y0}}},9) S.force_generate_chunk_requests()
       for _,e in pairs(S.find_entities_filtered{{force='enemy'}}) do e.destroy() end game.map_settings.enemy_expansion.enabled=false game.map_settings.pollution.enabled=false S.always_day=true
       F.worker_robots_speed_modifier=2 F.worker_robots_storage_bonus=3 rcon.print(1)""")
@@ -218,5 +229,5 @@ if __name__ == "__main__":
           if not F.current_research then for _,n in pairs(storage_t or {}) do F.add_research(n) end end local k=0 for _,n in pairs(storage_t or {}) do if F.technologies[n].researched then k=k+1 end end o.techs=k return o end)()""")
         rows.append(r)
         print(m + 3, "ports", r["roboport"], "drills", r["electric-mining-drill"], "furn", r["stone-furnace"], "am", r["assembling-machine-1"], "labs", r["lab"], "red", r["red"], "green", r["green"], "techs", r["techs"], "ghosts", r["ghosts"], r["pages"], " ".join(f"{k[:8]}{v}" for k, v in r["have"].items()), flush=True)
-        json.dump(rows, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out", "tissue.json"), "w"))
+        json.dump(rows, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out", "tissue.json" if folder == "tis" else folder + ".json"), "w"))
     g.g.save("end")
