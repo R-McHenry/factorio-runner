@@ -7,13 +7,14 @@ def tap(part, x, y, face, item, n, chest=S):
     dr.put(part, "inserter", x, y, face, "use_filters=true filters=" + js([{"index": 1, "name": item, "quality": "normal", "comparator": "="}]) + " " + limit_attr(item, n)); dr.put(part, chest, x + a, y + b)
 tap("taps", 58, -42, "E", "advanced-circuit", 300, chest="passive-provider-chest"); tap("taps", 58, -40, "E", "engine-unit", 100, chest="passive-provider-chest")
 tap("taps", 13, -13, "N", "plastic-bar", 400); tap("taps", 78, -47, "W", "electronic-circuit", 1200)
+tap("ectap", 41, 35, "W", "electronic-circuit", 1200)      # the green-science circuits, idle whenever the labs have enough
 A6 = {"electronic-circuit": 100, "advanced-circuit": 10, "engine-unit": 10, "stone-brick": 40, "iron-ore": 10, "solid-fuel": 40}
 A7 = {"copper-plate": 120, "steel-plate": 100, "plastic-bar": 30, "copper-cable": 80}
 hub(dr, "h6", *HUBS[6], A6, chest=S); hub(dr, "h7", *HUBS[7], A7, chest=S)
 arm(dr, "h6a", *HUBS[6], "E", "processing-unit", 260, machine=None, hand="fast-inserter"); arm(dr, "h6a", *HUBS[6], "S", "rocket-fuel", 100, machine=None)
 arm(dr, "h6a", *HUBS[6], "W", "concrete", 1400, machine=None); arm(dr, "h6a", *HUBS[6], "N", "electric-engine-unit", 260, machine=None)
 arm(dr, "h7e", *HUBS[7], "E", "low-density-structure", 150, machine="assembling-machine-2", hand="fast-inserter"); arm(dr, "h7s", *HUBS[7], "S", "space-platform-foundation", 200, machine="assembling-machine-2", hand="fast-inserter")
-arm(dr, "h1w", *HUBS[1], "W", "electronic-circuit", 1200); arm(dr, "h1s", *HUBS[1], "S", "copper-cable", 600)
+arm(dr, "h1w", *HUBS[1], "W", "electronic-circuit", 1200, hand="fast-inserter"); arm(dr, "h1s", *HUBS[1], "S", "copper-cable", 600)
 for h in (6, 7):
     for c in hub_poles(*HUBS[h]): dr.put("hpoles", "medium-electric-pole", *c)
 dr.put("port5", "roboport", -58, -22)
@@ -29,8 +30,9 @@ P = lambda *fs: [f"  paste out/{f}.fkp @0,0 ghosts" for f in fs]
 works = Jobs(7, "W", A7)
 five = Jobs(5, "S", {"iron-plate": 60, "steel-plate": 60, "iron-gear-wheel": 40, "electronic-circuit": 40, "pipe": 40, "stone-brick": 20}, machine="assembling-machine-1"); six = Jobs(5, "E", five.base, machine="assembling-machine-1")
 plan = ["# Stage 4 (written by make_rocket.py). The wet hub, the works hub, the silo and its first rockets.", "from silo_known",
-  "on study repeat 1m when alert no-research do research research-speed-1 research-speed-2 solar-energy worker-robots-speed-2 mining-productivity-1 landfill worker-robots-storage-1 mining-productivity-2",
-  "[ paste out/rocket_poles.fkp @0,0 ghosts"] + P("taps", "port5") + ["  when made advanced-circuit >= 1", "  at +1m"] + P("h1w", "h1s", "brick2") + ["  upgrade @-10,7 assembling-machine-1 assembling-machine-2", "  upgrade @-7,10 assembling-machine-1 assembling-machine-2",
+  "on study repeat 1m when alert no-research do research inserter-capacity-bonus-2 research-speed-1 research-speed-2 solar-energy worker-robots-speed-2 mining-productivity-1 landfill worker-robots-storage-1 mining-productivity-2",
+  "[ paste out/rocket_poles.fkp @0,0 ghosts"] + P("taps", "port5", "ectap") + ["  when made advanced-circuit >= 1", "  at +1m"] + P("h1w", "h1s", "brick2") + ["  upgrade @-10,7 assembling-machine-1 assembling-machine-2", "  upgrade @-7,10 assembling-machine-1 assembling-machine-2",
+  "  at +5m", *[f"  upgrade @{x},{y} assembling-machine-1 assembling-machine-2" for x, y in ((39, 35), (28, 37), (59, -47), (54, -48), (52, -45))],
   "]",
   "[ at +1m      # logistic chests can be made now: steel chests at hub 5's east arm, storage chests at its south"] + six.job("steel-chest", 12, {}, fresh=True) + five.job("storage-chest", 12, {"steel-chest": 5, "advanced-circuit": 5}, fresh=True, wait=False) + ["]",
   "[ at +2m"] + P("h6") + ["  w: paste out/wet.fkp @0,0 ghosts"] + P("h6a", "h7", "h7e") + ["  when built w and made concrete >= 1300", "  decon %d,%d,%d,%d      # its requester goes to the silo" % (1, 24, 11, 25), "]",

@@ -1,9 +1,10 @@
 # Stage 4 (written by make_rocket.py). The wet hub, the works hub, the silo and its first rockets.
 from silo_known
-on study repeat 1m when alert no-research do research research-speed-1 research-speed-2 solar-energy worker-robots-speed-2 mining-productivity-1 landfill mining-productivity-2
+on study repeat 1m when alert no-research do research inserter-capacity-bonus-2 research-speed-1 research-speed-2 solar-energy worker-robots-speed-2 mining-productivity-1 landfill worker-robots-storage-1 mining-productivity-2
 [ paste out/rocket_poles.fkp @0,0 ghosts
   paste out/taps.fkp @0,0 ghosts
   paste out/port5.fkp @0,0 ghosts
+  paste out/ectap.fkp @0,0 ghosts
   when made advanced-circuit >= 1
   at +1m
   paste out/h1w.fkp @0,0 ghosts
@@ -11,6 +12,12 @@ on study repeat 1m when alert no-research do research research-speed-1 research-
   paste out/brick2.fkp @0,0 ghosts
   upgrade @-10,7 assembling-machine-1 assembling-machine-2
   upgrade @-7,10 assembling-machine-1 assembling-machine-2
+  at +5m
+  upgrade @39,35 assembling-machine-1 assembling-machine-2
+  upgrade @28,37 assembling-machine-1 assembling-machine-2
+  upgrade @59,-47 assembling-machine-1 assembling-machine-2
+  upgrade @54,-48 assembling-machine-1 assembling-machine-2
+  upgrade @52,-45 assembling-machine-1 assembling-machine-2
 ]
 [ at +1m      # logistic chests can be made now: steel chests at hub 5's east arm, storage chests at its south
   decon 27,12,30,14

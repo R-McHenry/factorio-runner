@@ -1,0 +1,4 @@
+fkp 3 flat
+cover w
+e +w/r_ectap_0 inserter 41,35 W connect_to_logistic_network=true filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":1200}' use_filters=true
+e +w/r_ectap_1 storage-chest 42,35

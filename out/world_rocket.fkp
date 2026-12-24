@@ -2517,10 +2517,12 @@ e +w/polesx_0 medium-electric-pole -5,9
 e +w/polesx_1 medium-electric-pole -9,5
 e +w/ports_0 roboport -28,29
 e +w/ports_1 roboport -23,-28
+e +w/r_ectap_0 inserter 41,35 W connect_to_logistic_network=true filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":1200}' use_filters=true
+e +w/r_ectap_1 storage-chest 42,35
 e +w/r_h1s_0 inserter -7,8
 e +w/r_h1s_1 assembling-machine-1 -7,10 recipe=copper-cable
 e +w/r_h1s_2 inserter -5,10 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-cable"},"comparator":"<","constant":600}'
-e +w/r_h1w_0 inserter -8,7 E
+e +w/r_h1w_0 fast-inserter -8,7 E
 e +w/r_h1w_1 assembling-machine-1 -10,7 recipe=electronic-circuit
 e +w/r_h1w_2 inserter -10,5 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":1200}'
 e +w/r_h6_0 requester-chest -34,-21 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":100},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":10},{"index":3,"name":"engine-unit","quality":"normal","comparator":"=","count":10},{"index":4,"name":"stone-brick","quality":"normal","comparator":"=","count":40},{"index":5,"name":"iron-ore","quality":"normal","comparator":"=","count":10},{"index":6,"name":"solid-fuel","quality":"normal","comparator":"=","count":40}]}]}'

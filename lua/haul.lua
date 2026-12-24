@@ -1,0 +1,3 @@
+-- which loads the carrier robots are on, and where to
+local s=game.surfaces.nauvis local o={} for _,r in pairs(s.find_entities_filtered{type="logistic-robot"}) do local t=r.robot_order_queue and r.robot_order_queue[1] if t then local g=t.target or t.secondary_target local n=t.target_item and t.target_item.name n=type(n)=="table" and n.name or n or "?" local k=tostring(n).." > "..(g and g.valid and (g.name.." "..math.floor(g.position.x)..","..math.floor(g.position.y)) or "?") o[k]=(o[k] or 0)+1 end end
+local l={} for k,v in pairs(o) do l[#l+1]=v.." "..k end table.sort(l) rcon.print(table.concat(l,"\n"))
