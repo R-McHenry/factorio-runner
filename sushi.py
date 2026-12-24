@@ -153,7 +153,7 @@ class Lay:
             e["a"]["circuit_condition"] = cc; used.add(seg(i)); s.w.append(f"w 0 green {k} {key[i]}")
         if getattr(ring, "dec", None):
             s.e[ring.con]["a"]["sections"] = {"sections": [{"index": 1, "filters": [dict(f, type="item", count=-ring.limits[f["name"]]) for f in filt(sorted(ring.limits))]}]}
-            rd = next(k for k in key if s.e[k]["wired"]); P = {k: mid(s.e[k]["name"], s.e[k]["x"], s.e[k]["y"]) for k, r in s.poles.items() if r == ring.name}; m = (s.e[ring.dec]["x"], s.e[ring.dec]["y"])
+            P = {k: mid(s.e[k]["name"], s.e[k]["x"], s.e[k]["y"]) for k, r in s.poles.items() if r == ring.name}; m = (s.e[ring.dec]["x"], s.e[ring.dec]["y"]); rd = min((k for k in key if s.e[k]["wired"]), key=lambda k: math.dist((s.e[k]["x"], s.e[k]["y"]), m))
             s.w += [f"w 0 red {rd} {ring.dec}#in", f"w 0 red {ring.con} {ring.dec}#in", f"w 0 red {ring.dec}#out {min(P, key=lambda k: math.dist(P[k], m))}"]
         for g in used:
             mine = [i for i in range(n) if seg(i) == g and not tile(i)]

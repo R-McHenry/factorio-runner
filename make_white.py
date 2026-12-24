@@ -33,7 +33,7 @@ L.put("rocket-silo", -95, -34, tag="white.silo", recipe="rocket-part")
 for u, it in ((-96, "processing-unit"), (-95, "low-density-structure"), (-92, "rocket-fuel")): W.hand(u, -29, "S", "fast-inserter", items=[it], tag="silo.h")
 # from the blue ring: hands told by wire what to take
 take = [("copper-plate", "copper-cable", "iron-gear-wheel"), ("electronic-circuit", "sulfur"), ("steel-plate", "engine-unit"), ("iron-plate", "advanced-circuit", "stone", "pipe"), ("plastic-bar", "iron-ore", "stone-brick")]
-eye = L.at[WE, -25]; L.e[eye]["a"].update(circuit_read_hand_contents=True, circuit_contents_read_mode=2)
+eye = L.at[WE, -25]; L.e[eye]["wired"] = True; L.e[eye]["a"].update(circuit_read_hand_contents=True, circuit_contents_read_mode=2)
 neg = L.put("arithmetic-combinator", -49, -25, tag="white.need", arithmetic_conditions={"first_signal": {"type": "virtual", "name": "signal-each"}, "second_constant": -1, "operation": "*", "output_signal": {"type": "virtual", "name": "signal-each"}})
 L.w.append(f"w 0 green {eye} {neg}#in")
 # the hands drop on a short belt of their own, which joins the ring from the side: so all of it lies on the outer lane, and what the ring makes on the inner
