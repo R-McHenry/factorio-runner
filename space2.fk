@@ -1,0 +1,27 @@
+# The space works: processing units and low density structure, 0.3 and 0.2 a second. Copper and iron come up from the line,
+# steel and plastic by belt from the blue works' chests, acid by pipe from the oil works; what is made goes west to the silo.
+import Assembler from "machines.fk"
+import Asm3, AsmF, GreenCell from "cells.fk"
+box (80, -100) (158, -48)
+port iron: in iron-plate @(157, -48, s) rate=4/s
+port copper: in copper-plate @(158, -48, s) rate=11/s
+port steel: in steel-plate @(80, -56, w) rate=0.5/s
+port plastic: in plastic-bar @(80, -70, w) rate=1.8/s
+port acid: in sulfuric-acid @(80, -50, w)
+port units, lds: out processing-unit | low-density-structure @(80, -52, w)
+frame = Stack<cell=Asm3, recipe=low-density-structure, l=plastic-bar, r=steel-plate, far=copper-plate, out=low-density-structure, n=4> @(104, -56)
+cable = Assembler<recipe=copper-cable> @(116, -90)
+green = Stack<cell=GreenCell, n=4> @(146, -86)
+red = Stack<cell=Asm3, recipe=advanced-circuit, l=plastic-bar, r=electronic-circuit, far=copper-cable, out=advanced-circuit, n=3> @(112, -76)
+pu1 = AsmF<recipe=processing-unit> @(90, -74)
+pu2 = AsmF<recipe=processing-unit> @(90, -82)
+net cu: copper -> cable.feed, green[0].cu_in, frame[0].f_in
+net fe: iron -> green[0].fe_in
+net st: steel -> frame[0].r_in
+net pl: plastic -> frame[0].l_in, red[0].l_in
+net ca: cable.take -> red[0].f_in
+net gr: green[-1].p_out -> red[0].r_in, pu1.feed, pu2.feed
+net re: red[-1].p_out -> pu1.feed, pu2.feed
+net ac: acid -> pu1.in1, pu2.in1
+net pu: pu1.take, pu2.take -> units
+net ld: frame[-1].p_out -> lds

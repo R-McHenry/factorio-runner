@@ -1,23 +1,7 @@
 # The blue works, 22 packs a minute: iron off the smelter's line, copper off the Drop, plastic, sulfur and steel by robot from home.
 import Assembler, Provider, Requester from "machines.fk"
+import Asm3 from "cells.fk"
 box (76, -46) (153, 6)
-# One assembler with three goods: two on the near belt, one a lane, the third on the far belt, over which a long hand reaches.
-module Asm3<recipe, l, r, far, out> box (-1, -4) (1, 3) {
-  c = Literal<file="ents/asm3.ent"> @(0, 0)
-  m = Assembler<entity=assembling-machine-2, recipe=$recipe> @(0, 0)
-  port l_in, r_in: in $l | $r @(-1, -3, w)
-  port l_out, r_out: out $l | $r @(1, -3, e)
-  port f_in: in $far @(-1, -4, w)
-  port f_out: out $far @(1, -4, e)
-  port p_in: in $out @(-1, 3, w)
-  port p_out: out $out @(1, 3, e)
-  port fa: in @cells box (-1, -1) (1, 1)
-  port fb: in $far @cells box (-1, -1) (1, 1)
-  net l: l_in -> l_out, fa
-  net r: r_in -> r_out, fa
-  net f: f_in -> f_out, fb
-  net p: p_in, m.take -> p_out
-}
 engine = Stack<cell=Asm3, recipe=engine-unit, l=steel-plate, r=iron-gear-wheel, far=pipe, out=engine-unit, n=5> @(104, -8)
 red = Stack<cell=Asm3, recipe=advanced-circuit, l=plastic-bar, r=electronic-circuit, far=copper-cable, out=advanced-circuit, n=5> @(104, -24)
 blue = Stack<cell=Asm3, recipe=chemical-science-pack, l=engine-unit, r=advanced-circuit, far=sulfur, out=chemical-science-pack, n=6> @(130, -38)

@@ -3697,3 +3697,91 @@
 12:35:06  spider leaves 4 orders at (208, 58)
 12:36:35  spider leaves 6 orders at (494, -40)
 12:38:14  spider leaves 6 orders at (552, -144)
+10:20:33  bench 5: copper-cable -> advanced-circuit, up to 105
+10:20:33  bench 3: copper-cable -> engine-unit, up to 82
+10:20:33  bench 2: electronic-circuit -> copper-cable, up to 1411
+10:20:33  bench 1: electronic-circuit -> electronic-circuit, up to 481
+10:20:33  bench 0: train-stop -> gun-turret, up to 62
+10:20:33  strike at (320, 68) 9 foes from (312, 48)
+10:28:44  spider: asked 1
+10:31:24  ok: spider loaded
+10:31:51  lay stand 0 at 310,43 import 0 entities 12 ghosts 12 revived 0 bad 0
+10:32:36    left 9 health 1947
+10:32:39  lay stand 1 at 314,54 import 0 entities 12 ghosts 12 revived 0 bad 0
+10:33:25    left 6 health 1947
+10:33:28  lay stand 2 at 321,64 import 0 entities 12 ghosts 12 revived 0 bad 0
+10:34:11    left 4 health 1882
+10:34:14  lay stand 3 at 324,69 import 0 entities 12 ghosts 12 revived 0 bad 0
+10:35:34  struck (320, 68)
+10:35:34  town 1 lacks 1 {'transport-belt': 1}
+10:35:34  lay town 1 import 0 entities 1 ghosts 0 revived 0 bad 0
+10:35:34    REFUSED by the ground: 1 [('transport-belt', 200.5, 57.5, 4)]
+10:35:34  town 2 lacks 18 {'gun-turret': 18}
+10:35:34  lay town 2 import 0 entities 18 ghosts 18 revived 0 bad 0
+10:35:34  turrets ask for rounds: 0
+10:35:34  to bring {'gun-turret': 18, 'piercing-rounds-magazine': 290}
+10:35:34  ok: parts to mend
+10:35:58  spider: asked 1
+10:35:58  ok: spider loaded
+10:39:15  after mending {}
+10:39:55  bench 5: advanced-circuit -> piercing-rounds-magazine, up to 902
+10:39:55  bench 3: engine-unit -> piercing-rounds-magazine, up to 902
+10:39:55  bench 2: copper-cable -> chemical-science-pack, up to 43
+10:39:55  bench 1: electronic-circuit -> iron-gear-wheel, up to 576
+10:39:55  bench 0: gun-turret -> underground-belt, up to 42
+10:40:35  bench 5: piercing-rounds-magazine -> gun-turret, up to 62
+10:40:35  bench 0: underground-belt -> advanced-circuit, up to 104
+10:41:15  bench 5: gun-turret -> engine-unit, up to 82
+10:41:55  bench 0: advanced-circuit -> gun-turret, up to 62
+10:43:15  bench 5: engine-unit -> advanced-circuit, up to 104
+10:43:55  bench 5: advanced-circuit -> engine-unit, up to 82
+10:44:35  bench 5: engine-unit -> advanced-circuit, up to 104
+10:45:15  bench 5: advanced-circuit -> engine-unit, up to 82
+10:45:55  bench 0: gun-turret -> advanced-circuit, up to 104
+10:46:35  bench 1: iron-gear-wheel -> gun-turret, up to 62
+10:47:15  bench 1: gun-turret -> iron-gear-wheel, up to 450
+10:47:55  bench 1: iron-gear-wheel -> gun-turret, up to 62
+10:48:35  bench 1: gun-turret -> iron-gear-wheel, up to 440
+10:49:15  bench 1: iron-gear-wheel -> gun-turret, up to 62
+10:49:55  bench 1: gun-turret -> iron-gear-wheel, up to 428
+10:50:35  bench 1: iron-gear-wheel -> gun-turret, up to 62
+10:51:15  bench 1: gun-turret -> iron-gear-wheel, up to 416
+10:51:55  bench 1: iron-gear-wheel -> gun-turret, up to 62
+10:52:35  bench 5: engine-unit -> iron-gear-wheel, up to 400
+10:53:15  bench 0: advanced-circuit -> engine-unit, up to 72
+10:54:35  bench 1: gun-turret -> advanced-circuit, up to 83
+10:55:15  bench 5: iron-gear-wheel -> gun-turret, up to 62
+10:55:15  bench 1: advanced-circuit -> assembling-machine-2, up to 21
+10:55:15  bench 0: engine-unit -> long-handed-inserter, up to 26
+10:55:55  bench 5: gun-turret -> piercing-rounds-magazine, up to 914
+10:55:55  bench 1: assembling-machine-2 -> piercing-rounds-magazine, up to 914
+10:55:55  bench 0: long-handed-inserter -> piercing-rounds-magazine, up to 914
+10:56:35  bench 5: piercing-rounds-magazine -> gun-turret, up to 62
+10:56:35  bench 3: piercing-rounds-magazine -> assembling-machine-2, up to 20
+10:56:35  bench 1: piercing-rounds-magazine -> assembling-machine-1, up to 14
+10:57:15  bench 5: gun-turret -> iron-gear-wheel, up to 242
+10:57:15  bench 3: assembling-machine-2 -> electronic-circuit, up to 244
+10:57:55  bench 5: iron-gear-wheel -> piercing-rounds-magazine, up to 914
+10:57:55  bench 3: electronic-circuit -> piercing-rounds-magazine, up to 914
+10:57:55  bench 1: assembling-machine-1 -> piercing-rounds-magazine, up to 914
+10:58:35  bench 5: piercing-rounds-magazine -> assembling-machine-2, up to 20
+10:59:15  bench 5: assembling-machine-2 -> iron-gear-wheel, up to 203
+10:59:15  bench 3: piercing-rounds-magazine -> electronic-circuit, up to 220
+10:59:55  bench 5: iron-gear-wheel -> piercing-rounds-magazine, up to 914
+10:59:55  bench 3: electronic-circuit -> assembling-machine-2, up to 20
+11:00:35  bench 3: assembling-machine-2 -> electronic-circuit, up to 208
+11:01:15  bench 3: electronic-circuit -> piercing-rounds-magazine, up to 914
+11:01:15  bench 2: chemical-science-pack -> piercing-rounds-magazine, up to 914
+12:20:35  GAVE UP parts for the works needs {'passive-provider-chest': 2, 'gun-turret': 3} ghosts {'_': 0, 'piercing-rounds-magazine': 83}
+12:21:03  ok: a depot lifted
+12:21:43  paste out/blue.fkp
+12:21:43  lay the works on the line import 0 entities 94 ghosts 91 revived 0 bad 0
+12:24:51  GAVE UP waiting: 
+12:24:51  lay 1 splitters import 0 entities 1 ghosts 1 revived 0 bad 0
+12:24:51  bench 1: piercing-rounds-magazine -> medium-electric-pole, up to 37
+12:24:51  bench 0: piercing-rounds-magazine -> assembling-machine-2, up to 20
+12:25:31  bench 1: medium-electric-pole -> iron-gear-wheel, up to 165
+12:25:31  bench 0: assembling-machine-2 -> long-handed-inserter, up to 24
+12:55:31  ok: the works
+12:55:31  {'_': 0}
+12:55:31  saved s10a
