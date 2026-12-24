@@ -1,0 +1,17 @@
+"""Stage 25: production and utility science from one pod beside the landing pad; robots carry the packs into the labs."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from s24_west_goods import *
+def science_pod():
+    p = fast_pod(197, -19, {"N": ("utility-science-pack", 200), "E": ("production-science-pack", 200), "S": ("electric-furnace", 20), "W": ("productivity-module", 20)}, {"rail": 120})
+    p.name = "science pod"; p.ents = [e for e in p.ents if (e["position"]["x"], e["position"]["y"]) not in ((203.5, -18.5), (202.5, -18.5))]     # a belt runs there: the east machine gives north
+    p.ins(200, -21, N, "fast-inserter", **K("production-science-pack", 200)); p.chest(200, -22, "passive-provider-chest"); poles(p, [(200, -16)]); return p
+PACKS = ("space-science-pack", "production-science-pack", "utility-science-pack", "military-science-pack")
+def packs(each=8):
+    """robots top up the packs that no belt brings; one item request per lab can hold several kinds"""
+    return lua(f"""local slot={{}} for i,x in pairs(prototypes.entity.lab.lab_inputs) do slot[x]=i-1 end local need={{}} local t=F.current_research if not t then P('no research') return end for _,i in pairs(t.research_unit_ingredients) do need[i.name]=true end local n=0
+      for _,e in pairs(S.find_entities_filtered{{name='lab',force=F,area={{{{170,-50}},{{200,-20}}}}}}) do local inv=e.get_inventory(defines.inventory.lab_input) local m={{}}
+        for _,k in pairs{{{','.join(f"'{k}'" for k in PACKS)}}} do local c=inv.get_item_count(k) if need[k] and c<{each}/2 then m[#m+1]={{id={{name=k}},items={{in_inventory={{{{inventory=defines.inventory.lab_input,stack=slot[k],count={each}-c}}}}}}}} end end
+        if #m>0 then for _,q in pairs(S.find_entities_filtered{{name='item-request-proxy',position=e.position,radius=1}}) do q.destroy() end S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules=m}} n=n+1 end end P('labs asking',n)""")
+if __name__ == "__main__":
+    for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)

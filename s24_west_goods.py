@@ -4,10 +4,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from s23_platform import *
 GOODS = dict(c=-49, side="s", end=98, name="West goods")
 def goods_belt():
-    """low density structures ride the left lane, processing units the right one"""
+    """low density structures ride the right lane, processing units join from the side on to the left one"""
     p = Plan("west goods belt")
-    p.ins(-109, 160, E, "fast-inserter"); p.ins(-109, 158, E, "long-handed-inserter")
-    p.belt([(-108, 160), (-108, 161), (-107, 161), (-107, 152), (-103, 152)]); p.ug(-102, 152, -98, 152); p.belt([(-97, 152), (-97, 150), (-42, 150), (-42, 100), (-45, 100), (-45, 77)])
+    p.ins(-109, 160, E, "fast-inserter"); p.ins(-109, 158, E, "fast-inserter")
+    p.belt([(-108, 160), (-108, 159), (-107, 159), (-107, 152), (-103, 152)]); p.ug(-102, 152, -98, 152); p.belt([(-97, 152), (-97, 150), (-42, 150), (-42, 100), (-45, 100), (-45, 77)]); p.add("transport-belt", -108, 158, E)
     return p
 def goods_stub():
     p = Plan("west goods stub"); r = stub(p, GOODS["c"], "s", GOODS["name"], n=15); assert r["end"] == GOODS["end"], r
