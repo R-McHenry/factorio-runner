@@ -25,6 +25,11 @@ from copper2
   when have electric-mining-drill >= 5
   paste out/cu1_d1.fkp @0,0 ghosts
 ]
+[ decon 22,3,22,3                        # circuits come off the belt now: that machine makes machines
+  decon 24,2,24,2
+  at +4s
+  paste out/h1_amN.fkp @0,0 ghosts
+]
 [ decon -2,64,-1,64                      # the coal belts run by themselves: the two feeding chests come home
   decon 10,32,11,32
   at +5s

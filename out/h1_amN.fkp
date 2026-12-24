@@ -1,0 +1,5 @@
+fkp 3 h1_amN
+e a0 inserter 22,3 S
+e a1 assembling-machine-1 22,1 recipe=assembling-machine-1
+e a2 inserter 24,2 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e a3 passive-provider-chest 25,2
