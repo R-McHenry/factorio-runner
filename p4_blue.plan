@@ -46,6 +46,7 @@ from h145
   save shops
   when have assembling-machine-1 >= 21 and have underground-belt >= 44 and have pipe-to-ground >= 22 and have long-handed-inserter >= 39 and have medium-electric-pole >= 26 and have pipe >= 40 and have inserter >= 49
   save ready
+  when research sulfur-processing            # iron and labs first: the works have nothing to do before
   paste out/blue_port.fkp @0,0 ghosts
   at +20s
   paste out/blue1.fkp @0,0 ghosts
@@ -56,9 +57,23 @@ from h145
   game --file lua/stand.lua at=50,-50 n=8 rounds=12
   save laid
   when made oil-refinery >= 2 and made pumpjack >= 3 and have long-handed-inserter >= 12 and made stone-brick >= 200
-  at +90s
+  at +5s
   decon 51,4,51,4                        # the second shop is done: its chest goes to the works too
   save works
+  decon 54,4,54,7                        # the second shop has done its work
+  decon 53,7,53,7
+  decon 51,7,51,7
+  decon 48,1,49,1
+  decon 48,2,48,4
+  decon 51,2,51,2
+  decon 51,3,51,3
+  decon 51,5,51,5
+  decon 52,4,52,4
+  decon 50,4,50,4
+  at +20s
+  when research military-science-pack
+  paste out/mil.fkp @0,0 ghosts
+  game --file lua/poles.lua
 ]
 [ when have gun-turret >= 8 and have firearm-magazine >= 120
   game --file lua/stand.lua at=5,75 n=8 rounds=12          # the south: steel's belt and the coal line
@@ -113,7 +128,7 @@ from h145
   game --file lua/stand.lua at=72,-36 n=8 rounds=12
   save ring2
 ]
-[ when made steel-furnace >= 12 and made oil-refinery >= 2 and made pumpjack >= 3 and made stone-brick >= 200
+[ when made steel-furnace >= 12
   at +60s
   decon 53,-16,53,-16
   decon 47,-16,47,-16
@@ -131,16 +146,6 @@ from h145
   decon 53,-12,53,-12
   decon 46,-20,46,-20
   decon 45,-12,45,-12
-  decon 54,4,54,7                        # the second shop has done its work
-  decon 53,7,53,7
-  decon 51,7,51,7
-  decon 48,1,49,1
-  decon 48,2,48,4
-  decon 51,2,51,2
-  decon 51,3,51,3
-  decon 51,5,51,5
-  decon 52,4,52,4
-  decon 50,4,50,4
   decon 40,7,40,7
   decon -9,29,-9,29                      # its chest too
   decon 3,28,3,28
@@ -153,9 +158,6 @@ from h145
   paste out/labs_b.fkp @0,0 ghosts
   game --file lua/poles.lua
   save blue_labs
-  when research military-science-pack
-  paste out/mil.fkp @0,0 ghosts
-  game --file lua/poles.lua
 ]
 [ when made steel-furnace >= 12
   at +20s                                # the first shop takes up new work: piercing rounds, better machines, labs

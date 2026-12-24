@@ -1,0 +1,33 @@
+# The fire ring: flame turrets on crude oil at every guard, then the road to the silo
+from h245
+[ decon -9,33,-9,33
+  decon 16,26,16,26
+  decon 14,24,14,24
+  at +8s
+  paste out/eng_tap.fkp @0,0 ghosts
+  recipe @16,24 assembling-machine-1 flamethrower-turret
+  recipe @16,24 assembling-machine-2 flamethrower-turret
+  request @16,27 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 transport-belt=20 firearm-magazine=40 copper-plate=40 pipe=30 engine-unit=10 assembling-machine-1=4
+  paste out/mall1_fl.fkp @0,0 ghosts
+  when have pipe-to-ground >= 114 and have pipe >= 40
+  paste out/ring.fkp @0,0 ghosts
+  save ring_laid
+  decon 13,25,13,25
+  decon 15,27,15,27
+  at +8s
+  recipe @13,27 assembling-machine-1 piercing-rounds-magazine
+  recipe @13,27 assembling-machine-2 piercing-rounds-magazine
+  paste out/mall1_p2.fkp @0,0 ghosts
+]
+on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=physical-projectile-damage-2,weapon-shooting-speed-2,physical-projectile-damage-3,research-speed-1,research-speed-2,weapon-shooting-speed-3,battery,refined-flammables-1,laser,advanced-oil-processing,lubricant,electric-engine,robotics,construction-robotics,logistic-robotics,worker-robots-speed-2,refined-flammables-2,physical-projectile-damage-4,low-density-structure,concrete,processing-unit,advanced-material-processing-2,rocket-fuel,rocket-silo
+on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=7 to=13
+on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=80,30 keep=40
+on up repeat 30s when have assembling-machine-2 >= 6 do game --file lua/upg.lua box=26,20,63,36 from=assembling-machine-1 to=assembling-machine-2
+on up2 repeat 30s when have assembling-machine-2 >= 10 do game --file lua/upg.lua box=5,-56,42,-14 from=assembling-machine-1 to=assembling-machine-2
+on up3 repeat 30s when have assembling-machine-2 >= 1 do game --file lua/upg.lua box=-9,10,3,35 from=assembling-machine-1 to=assembling-machine-2
+on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
+on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
+[ at 3h15m
+  save h315
+]
+end 3h15m10s

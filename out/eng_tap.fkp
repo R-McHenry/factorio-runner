@@ -1,0 +1,4 @@
+fkp 3 eng_tap
+e a0 inserter 32,-26 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"engine-unit","type":"item"}}'
+e a1 storage-chest 33,-26
+e a2 medium-electric-pole 30,-29
