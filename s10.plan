@@ -1,12 +1,12 @@
 # Stage 10: the ship, and Fulgora.
 from s09
-on keep repeat 1m when alert no-research do research quality-module logistic-system construction-robotics gun-turret efficiency-module military military-2 stone-wall military-science-pack productivity-module physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 space-platform-thruster logistics-2 railway planet-discovery-fulgora production-science-pack utility-science-pack physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 worker-robots-storage-1 landfill planet-discovery-gleba research-speed-3 research-speed-4 quality-module-2 physical-projectile-damage-5 weapon-shooting-speed-5 automation-3 planet-discovery-vulcanus logistics-3 worker-robots-speed-3 worker-robots-storage-2 mining-productivity-1 mining-productivity-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2
-on arm repeat 3m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
-on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+on keep repeat 10m when alert no-research do research quality-module logistic-system construction-robotics gun-turret efficiency-module military military-2 stone-wall military-science-pack productivity-module physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 space-platform-thruster logistics-2 railway planet-discovery-fulgora production-science-pack utility-science-pack physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 worker-robots-storage-1 landfill planet-discovery-gleba research-speed-3 research-speed-4 quality-module-2 physical-projectile-damage-5 weapon-shooting-speed-5 automation-3 planet-discovery-vulcanus logistics-3 worker-robots-speed-3 worker-robots-storage-2 mining-productivity-1 mining-productivity-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2
+on arm repeat 10m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
+on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on board repeat 10m when done ship do game --file lua/spider.lua board x=50 y=12
 on up repeat 10m when done ship do game --file lua/spider.lua launch x=50 y=12 platform=swift with=spidertron
 on down repeat 5m when done sail do game --file lua/spider.lua drop platform=swift over=fulgora aboard=construction-robot:50,cargo-landing-pad:1,roboport:2,accumulator:39,lightning-rod:11,medium-electric-pole:50,logistic-robot:30,storage-chest:8,spidertron:1 x=-34 y=-110 construction-robot=50 cargo-landing-pad=1 roboport=2 accumulator=39 lightning-rod=11 medium-electric-pole=50 logistic-robot=30 storage-chest=8
-on land repeat 1m when done sail do game --file spider.lua deploy surface=fulgora x=-34 y=-110 radius=6 label=scout
+on land repeat 3m when done sail do game --file spider.lua deploy surface=fulgora x=-34 y=-110 radius=6 label=scout
 on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=recycling entity=fulgoran-ruin-vault x=-41 y=-100 r=9
 [ when research space-platform-thruster
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=20 electronic-circuit=60

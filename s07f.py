@@ -11,12 +11,12 @@ if __name__=="__main__":
     l=L("robotin"); l.add("steel-chest",54,-36); l.hand(55,-36,"W"); l.raw()      # new builders go through this chest into the port beside it
     plan("s07f",'''# Stage 7f: turrets round home.
 from s07e
-on arm repeat 3m when free firearm-magazine >= 1 do game --file lua/fort.lua n=80 low=15
-on keep repeat 1m when alert no-research do research construction-robotics repair-pack quality-module rocket-silo electric-energy-accumulators solar-energy research-speed-1 research-speed-2 advanced-material-processing-2 modules
-on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+on arm repeat 10m when free firearm-magazine >= 1 do game --file lua/fort.lua n=80 low=15
+on keep repeat 10m when alert no-research do research construction-robotics repair-pack quality-module rocket-silo electric-energy-accumulators solar-energy research-speed-1 research-speed-2 advanced-material-processing-2 modules
+on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
-on arm2 repeat 1m when done h1 do game --file lua/fort.lua n=80 low=15
+on arm2 repeat 10m when done h1 do game --file lua/fort.lua n=80 low=15
 [
   research repair-pack construction-robotics
   {{mk('gun-turret',32,hand='fast-inserter')}}

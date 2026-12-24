@@ -13,13 +13,13 @@ if __name__=="__main__":
         return " ".join(f"{k}={v}" for k,v in d.items())
     plan("s10",'''# Stage 10: the ship, and Fulgora.
 from s09
-on keep repeat 1m when alert no-research do research {{KEEP}}
-on arm repeat 3m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
-on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+on keep repeat 10m when alert no-research do research {{KEEP}}
+on arm repeat 10m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
+on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on board repeat 10m when done ship do game --file lua/spider.lua board x=50 y=12
 on up repeat 10m when done ship do game --file lua/spider.lua launch x=50 y=12 platform=swift with=spidertron
 on down repeat 5m when done sail do game --file lua/spider.lua drop platform=swift over=fulgora aboard={{AB}} x=-34 y=-110 {{CAMP}}
-on land repeat 1m when done sail do game --file spider.lua deploy surface=fulgora x=-34 y=-110 radius=6 label=scout
+on land repeat 3m when done sail do game --file spider.lua deploy surface=fulgora x=-34 y=-110 radius=6 label=scout
 on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=recycling entity=fulgoran-ruin-vault x=-41 y=-100 r=9
 [ when research space-platform-thruster
   {{mk('solar-panel',10)}}

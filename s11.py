@@ -8,9 +8,9 @@ NEW="recycler=19 quality-module=56 efficiency-module=100 boiler=2 steam-engine=4
 if __name__=="__main__":
     plan("s11",'''# Stage 11: Fulgora at work, quality modules in its recyclers, the spidertron back on the ship.
 from s10
-on arm repeat 3m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
-on keep repeat 1m when alert no-research do research {{KEEP}}
-on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+on arm repeat 10m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
+on keep repeat 10m when alert no-research do research {{KEEP}}
+on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on mq repeat 5m when done pq do game --file lua/modules.lua on=fulgora in=recycler item=quality-module n=4 box=-54,-108,-28,-96
 on me repeat 5m when done pq do game --file lua/modules.lua on=fulgora in=electric-mining-drill item=efficiency-module n=3
 on mr repeat 5m when done pq do game --file lua/modules.lua on=fulgora in=recycler item=efficiency-module n=3 box=-72,-108,-55,-96

@@ -6,7 +6,8 @@ KEEP=re.search(r'KEEP="([^"]+)"',open(H+"/s10.py").read()).group(1)+" recycling 
 CAMP="construction-robot=50 cargo-landing-pad=1 roboport=4 storage-chest=4 burner-inserter=4 offshore-pump=2 landfill=100 medium-electric-pole=32 solid-fuel=50"
 CAMPB="boiler=2 steam-engine=4 pipe=30 requester-chest=5 fast-inserter=1 big-electric-pole=5 logistic-robot=40 solid-fuel=150"      # a pod holds ten stacks: two pods
 CAMPC="gun-turret=16 firearm-magazine=400 landfill=300 repair-pack=50"
-LATER="gun-turret=30 firearm-magazine=1200 assembling-machine-2=2 fast-inserter=26 passive-provider-chest=10 requester-chest=13 medium-electric-pole=30 iron-plate=1000 electronic-circuit=100 steel-plate=100 landfill=200 solid-fuel=200 repair-pack=50 construction-robot=20"
+CAMPD="iron-plate=300 electronic-circuit=100 steel-plate=100 assembling-machine-2=2 fast-inserter=26 requester-chest=13 passive-provider-chest=10"
+LATER="gun-turret=30 firearm-magazine=800 medium-electric-pole=30 landfill=200 solid-fuel=100 repair-pack=50 construction-robot=20"
 def add(*a):
     d={}
     for w in " ".join(a).split(): k,v=w.split("="); d[k]=d.get(k,0)+int(v)
@@ -17,6 +18,7 @@ def land(k):
     def learn(tech,e,x,y,r): return f"game --file lua/mined.lua on=gleba tech={tech} entity={e} x={x} y={y} r={r}"
     return "\n  ".join(f'''game --file lua/spider.lua drop platform=swift over=gleba x=-31 y=-306 spiders=0 {CAMPB}
 game --file lua/spider.lua drop platform=swift over=gleba x=-40 y=-306 spiders=0 {CAMPC}
+game --file lua/spider.lua drop platform=swift over=gleba x=-36 y=-303 spiders=0 {CAMPD}
 at +1m
 game --file spider.lua empty x=-33 y=-312 radius=12 unit=scout
 at +1m
@@ -46,6 +48,8 @@ f: paste out/gleba_far.fkp @0,0 ghosts force on gleba
 at +2m
 g: paste out/gleba_guard.fkp @0,0 ghosts force on gleba
 at +4m
+request @-54,-306 requester-chest jellynut=20 solid-fuel=50 on gleba
+request @-54,-309 requester-chest jellynut=20 solid-fuel=50 on gleba
 game --file lua/clear.lua on=gleba box=-100,-340,-8,-270
 game --file lua/clear.lua on=gleba box=-84,-392,-62,-373
 game --file lua/clear.lua on=gleba box=-8,-296,-3,-290
@@ -80,7 +84,10 @@ game --file lua/clear.lua on=gleba box=-115,-372,-86,-342
 when arrived g-chambers
 at +3m
 g2: paste out/gleba_guard2.fkp @0,0 ghosts force on gleba
-e: paste out/gleba_eggs.fkp @0,0 ghosts force on gleba'''.split("\n"))
+e: paste out/gleba_eggs.fkp @0,0 ghosts force on gleba
+at +20m
+request @-54,-306 requester-chest jelly=100 yumako-mash=100 on gleba
+request @-54,-309 requester-chest jelly=100 yumako-mash=100 on gleba'''.split("\n"))
 ON='''on hunt1 repeat 10s when done k2 do game --file lua/hunt.lua on=gleba unit=UNIT home=-44,-304 at=-113,-262 r=25 free=34 n=14 done=g-1
 on hunt2 repeat 10s when done nb do game --file lua/hunt.lua on=gleba unit=g-towers home=-44,-304 at=-100,-358 r=25 free=34 n=14 done=g-clear
 on f1 repeat 1m when done w do game --file lua/flag.lua on=gleba need=agricultural-tower:2 from=g-1 label=g-towers
@@ -88,17 +95,17 @@ on f2 repeat 1m when done nb do game --file lua/flag.lua on=gleba need=biochambe
 on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5'''
 if __name__=="__main__":
     AB=",".join(w.replace("=",":") for w in CAMP.split())+",spidertron:1"
-    GOODS=add(CAMP,CAMPB,CAMPC,LATER)
+    GOODS=add(CAMP,CAMPB,CAMPC,CAMPD,LATER)
     made="\n  ".join(mk(n,k,hand="fast-inserter",**x) for n,k,x in (("roboport",4,{}),("steam-engine",4,{}),("boiler",2,{}),("burner-inserter",4,{}),("offshore-pump",2,{}),("cargo-landing-pad",1,{}),("iron-stick",260,{}),
         ("medium-electric-pole",70,{"copper_cable":40}),("big-electric-pole",5,{}),("landfill",650,{}),("logistic-robot",40,{}),("construction-robot",70,{}),("requester-chest",18,{}),("passive-provider-chest",10,{}),("fast-inserter",30,{}),
         ("repair-pack",100,{}),("gun-turret",46,{}),("firearm-magazine",2000,{}),("assembling-machine-1",3,{}),("assembling-machine-2",3,{})))
     plan("s12",'''# Stage 12: the landing on Gleba.
 from s11
-on fort0 repeat 3m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
-on keep repeat 1m when alert no-research do research {{KEEP}}
-on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+on fort0 repeat 10m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
+on keep repeat 10m when alert no-research do research {{KEEP}}
+on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on down repeat 5m when done sail do game --file lua/spider.lua drop platform=swift over=gleba aboard={{AB}} x=-36 y=-310 {{CAMP}}
-on land repeat 1m when done sail do game --file spider.lua deploy surface=gleba x=-36 y=-310 radius=8 label=glider
+on land repeat 3m when done sail do game --file spider.lua deploy surface=gleba x=-36 y=-310 radius=8 label=glider
 {{ON}}
 [
   when research planet-discovery-gleba
@@ -119,10 +126,10 @@ end +600m
     plan("gland",'''# bench: the landing on Gleba alone (the ship moved there by hand, its hold filled free)
 from bland
 on down repeat 5m when stands radar < 2 do game --file lua/spider.lua drop platform=swift over=gleba aboard={{AB}} x=-36 y=-310 {{CAMP}}
-on land repeat 1m when stands radar < 2 do game --file spider.lua deploy surface=gleba x=-36 y=-310 radius=8 label=scout
+on land repeat 3m when stands radar < 2 do game --file spider.lua deploy surface=gleba x=-36 y=-310 radius=8 label=scout
 {{ON}}
 [
-  game --file lua/gbland.lua {{add(CAMP,CAMPB,CAMPC,LATER)}}
+  game --file lua/gbland.lua {{add(CAMP,CAMPB,CAMPC,CAMPD,LATER,"firearm-magazine=600")}}
   when arrived scout
   {{land(1)}}
   save gland2
@@ -130,4 +137,4 @@ on land repeat 1m when stands radar < 2 do game --file spider.lua deploy surface
   stop
 ]
 end +4h
-''',CAMP=CAMP,add=add,CAMPB=CAMPB,CAMPC=CAMPC,LATER=LATER,AB=AB,ON=ON.replace('UNIT','scout'),land=land)
+''',CAMP=CAMP,add=add,CAMPB=CAMPB,CAMPC=CAMPC,CAMPD=CAMPD,LATER=LATER,AB=AB,ON=ON.replace('UNIT','scout'),land=land)

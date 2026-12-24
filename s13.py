@@ -31,10 +31,10 @@ if __name__=="__main__":
     QN=" ".join(f"{n}@{q}=400:20" for q in ("uncommon","rare","epic") for n in ("electronic-circuit","advanced-circuit","processing-unit","steel-plate","iron-plate","copper-plate","low-density-structure","battery","plastic-bar","holmium-ore"))
     plan("s13",'''# Stage 13: packs from Gleba, epic quality, better modules.
 from s12
-on fort0 repeat 3m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
-on arm repeat 1m when have firearm-magazine >= 20 do game --file lua/arm.lua on=gleba n=10 low=5
-on keep repeat 1m when alert no-research do research {{KEEP}}
-on hand repeat 5m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+on fort0 repeat 10m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
+on arm repeat 10m when have firearm-magazine >= 20 do game --file lua/arm.lua on=gleba n=10 low=5
+on keep repeat 10m when alert no-research do research {{KEEP}}
+on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on f1 repeat 1m when done rs do game --file lua/flag.lua on=gleba need=rocket-silo:1 from=g-chambers label=g-silo
 on qa repeat 30m when done qs do game --file lua/modules.lua in=assembling-machine-2 item=quality-module n=2 box=56,6,88,20
 [
