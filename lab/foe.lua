@@ -1,0 +1,2 @@
+local S=game.surfaces.nauvis local o={} local c={} for _,e in pairs(S.find_entities_filtered{force='enemy',type='unit',position={100,-20},radius=230}) do local k=e.name..' '..math.floor(e.position.x/40)*40 ..','..math.floor(e.position.y/40)*40 c[k]=(c[k] or 0)+1 end for k,v in pairs(c) do if v>2 then o[#o+1]=k..':'..v end end
+local v=S.find_entities_filtered{type='spider-vehicle',force='player'}[1] o[#o+1]='SPIDER '..(v and v.health..' '..v.position.x..','..v.position.y or 'dead') rcon.print(table.concat(o,'; '))
