@@ -1,0 +1,83 @@
+import Assembler, ChemPlant, Refinery, Chest from "machines.fk"
+import OffshorePump, Pump, Tank from "power.fk"
+module FluidAsm<entity = assembling-machine-2, recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port in1: in @m.fluid1
+}
+pu1 = Pump<fluid=crude-oil> @(-80, 86, rot 1)
+pu2 = Pump<fluid=crude-oil> @(-80, 80, rot 1)
+tc1 = Tank<fluid=crude-oil> @(-73, 92)
+r1 = Refinery<recipe=advanced-oil-processing> @(-74, 110, rot 2)
+r2 = Refinery<recipe=advanced-oil-processing> @(-66, 110, rot 2)
+r3 = Refinery<recipe=advanced-oil-processing> @(-58, 110, rot 2)
+hc1 = ChemPlant<recipe=heavy-oil-cracking> @(-80, 124)
+lc1 = ChemPlant<recipe=light-oil-cracking> @(-74, 124)
+lu1 = ChemPlant<recipe=lubricant> @(-68, 124)
+so1 = ChemPlant<recipe=sulfur> @(-62, 124)
+sg1 = ChemPlant<recipe=solid-fuel-from-petroleum-gas> @(-56, 124)
+sl1 = ChemPlant<recipe=solid-fuel-from-light-oil> @(-50, 124)
+th1 = Tank<fluid=heavy-oil> @(-84, 117)
+tl1 = Tank<fluid=light-oil> @(-50, 115)
+tg1 = Tank<fluid=petroleum-gas> @(-45, 115)
+cp1 = FluidAsm<recipe=processing-unit> @(-108, 138)
+cp2 = FluidAsm<recipe=processing-unit> @(-103, 138)
+ee1 = FluidAsm<recipe=electric-engine-unit> @(-97, 138)
+ee2 = FluidAsm<recipe=electric-engine-unit> @(-92, 138)
+ac1 = ChemPlant<recipe=sulfuric-acid> @(-85, 138)
+pl1 = ChemPlant<recipe=plastic-bar> @(-79, 138)
+rf1 = FluidAsm<recipe=rocket-fuel> @(-72, 138)
+rf2 = FluidAsm<recipe=rocket-fuel> @(-67, 138)
+rf3 = FluidAsm<recipe=rocket-fuel> @(-62, 138)
+ca1 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(-132, 111)
+ca2 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(-124, 111)
+ca3 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(-116, 111)
+ca4 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(-108, 111)
+gc1 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(-128, 111)
+gc2 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(-120, 111)
+gc3 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(-112, 111)
+cb1 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(-130, 124)
+rc1 = Assembler<entity=assembling-machine-2, recipe=advanced-circuit> @(-126, 124)
+rc2 = Assembler<entity=assembling-machine-2, recipe=advanced-circuit> @(-123, 124)
+rc3 = Assembler<entity=assembling-machine-2, recipe=advanced-circuit> @(-120, 124)
+ge1 = Assembler<entity=assembling-machine-2, recipe=iron-gear-wheel> @(-114, 124)
+pi1 = Assembler<entity=assembling-machine-2, recipe=pipe> @(-109, 124)
+en1 = Assembler<entity=assembling-machine-2, recipe=engine-unit> @(-103, 124)
+en2 = Assembler<entity=assembling-machine-2, recipe=engine-unit> @(-99, 124)
+ld1 = Assembler<entity=assembling-machine-2, recipe=low-density-structure> @(-128, 138)
+ld2 = Assembler<entity=assembling-machine-2, recipe=low-density-structure> @(-124, 138)
+ld3 = Assembler<entity=assembling-machine-2, recipe=low-density-structure> @(-120, 138)
+b_pu1 = Chest<entity=passive-provider-chest> @(-110, 158)
+b_ld1 = Chest<entity=passive-provider-chest> @(-110, 160)
+b_rf1 = Chest<entity=passive-provider-chest> @(-110, 162)
+b_ee1 = Chest<entity=passive-provider-chest> @(-110, 164)
+port iron: in iron-plate @(-118, 100, n) rate=6/s
+port copper: in copper-plate @(-109, 100, n) rate=11/s
+port coal, steel: in coal | steel-plate @(-86, 101, n)
+sea = OffshorePump @(-88, 153, rot 2)
+net crude: pu1.front, pu2.front -> tc1.fill, r1.in2, r2.in2, r3.in2
+net water: sea.out -> r1.in1, r2.in1, r3.in1, hc1.in1, lc1.in1, so1.in1, ac1.in1
+net heavy: r1.out1, r2.out1, r3.out1 -> hc1.in2, lu1.in1, th1.fill
+net light: r1.out2, r2.out2, r3.out2, hc1.out1 -> lc1.in2, sl1.in1, rf1.in1, rf2.in1, rf3.in1, tl1.fill
+net gas: r1.out3, r2.out3, r3.out3, lc1.out1 -> so1.in2, sg1.in1, pl1.in1, tg1.fill
+net lube: lu1.out1 -> ee1.in1, ee2.in1
+net acid: ac1.out1 -> cp1.in1, cp2.in1
+net solid: sg1.take, sl1.take -> rf1.feed, rf2.feed, rf3.feed
+net coals: coal -> pl1.feed
+net steels: steel -> ld1.feed, ld2.feed, ld3.feed, en1.feed, en2.feed
+net sul: so1.take -> ac1.feed
+net fe: iron -> gc1.feed, gc2.feed, gc3.feed, ge1.feed, pi1.feed, ac1.feed
+net cu: copper -> ca1.feed, ca2.feed, ca3.feed, ca4.feed, cb1.feed, ld1.feed, ld2.feed, ld3.feed
+net cable1: ca1.take, ca2.take, ca3.take, ca4.take -> gc1.feed, gc2.feed, gc3.feed
+net cable2: cb1.take -> rc1.feed, rc2.feed, rc3.feed
+net green: gc1.take, gc2.take, gc3.take -> rc1.feed, rc2.feed, rc3.feed, cp1.feed, cp2.feed, ee1.feed, ee2.feed
+net red: rc1.take, rc2.take, rc3.take -> cp1.feed, cp2.feed
+net plas: pl1.take -> rc1.feed, rc2.feed, rc3.feed, ld1.feed, ld2.feed, ld3.feed
+net gears: ge1.take -> en1.feed, en2.feed
+net pipes: pi1.take -> en1.feed, en2.feed
+net engs: en1.take, en2.take -> ee1.feed, ee2.feed
+net o_cp: cp1.take, cp2.take -> b_pu1.fill
+net o_ld: ld1.take, ld2.take, ld3.take -> b_ld1.fill
+net o_rf: rf1.take, rf2.take, rf3.take -> b_rf1.fill
+net o_ee: ee1.take, ee2.take -> b_ee1.fill

@@ -68,3 +68,11 @@ def gather():
         if not L: break
         x, y = L[0]; go((x, y)); run(600)
     print("  robots aboard:", trunk().get("construction-robot", 0))
+def clear(box, stay=60):
+    """walks to what is ordered out inside a box and stays until it is gone"""
+    q = f"R={{}} for _,e in pairs(S.find_entities_filtered{{to_be_deconstructed=true,area={{{{{box[0]},{box[1]}}},{{{box[2]},{box[3]}}}}}}}) do R[#R+1]={{e.position.x,e.position.y}} end"
+    for k in range(12):
+        L = jl(q) or []
+        if not L: break
+        x, y = L[0]; build((x+4, y), stay=stay)
+    print("  left to clear:", len(jl(q) or []))

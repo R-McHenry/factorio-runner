@@ -24,6 +24,7 @@ def compile_(name, text, box, ground="out/ground4.txt", keep=(), research=("auto
     for f in j.findings:
         if not f.warning and n < show: print(" ", f.code, f.where, f.msg[:230]); n += 1
     lay = r.layout
+    write_layout(lay, f"out/{name}_bare.fkp")
     if poles:
         l2, ps, _ = join_standing(r.layout, st)
         c = place_poles(l2, pole="medium-electric-pole", standing=ps, keep_off=frozenset(off))

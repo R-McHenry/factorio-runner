@@ -1,0 +1,164 @@
+fkp 3 crude
+inst p1 module origin 288,222 rot 1 box 0,-1,0,0
+inst p1/m literal origin 288,222 rot 1
+inst p2 module origin 288,216 rot 1 box 0,-1,0,0
+inst p2/m literal origin 288,216 rot 1
+inst t1 module origin 281,219 rot 0 box -1,-1,1,1
+inst t1/m literal origin 281,219 rot 0
+inst t2 module origin 277,219 rot 0 box -1,-1,1,1
+inst t2/m literal origin 277,219 rot 0
+inst w0 module origin 186,234 rot 0 box -1,-1,1,1
+inst w0/m literal origin 186,234 rot 0
+inst w1 module origin 176,236 rot 0 box -1,-1,1,1
+inst w1/m literal origin 176,236 rot 0
+inst w2 module origin 168,239 rot 0 box -1,-1,1,1
+inst w2/m literal origin 168,239 rot 0
+inst w3 module origin 192,238 rot 0 box -1,-1,1,1
+inst w3/m literal origin 192,238 rot 0
+inst w4 module origin 176,241 rot 0 box -1,-1,1,1
+inst w4/m literal origin 176,241 rot 0
+inst w5 module origin 186,240 rot 0 box -1,-1,1,1
+inst w5/m literal origin 186,240 rot 0
+inst w6 module origin 173,244 rot 0 box -1,-1,1,1
+inst w6/m literal origin 173,244 rot 0
+net crude
+cover power
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p1 +power/p14
+w 0 copper +power/p2 +power/p4
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p6 +power/p7
+w 0 copper +power/p7 +power/p8
+w 0 copper +power/p8 +power/p9
+w 0 copper +power/p9 +power/p10
+w 0 copper +power/p10 +power/p11
+w 0 copper +power/p11 +power/p12
+w 0 copper +power/p12 +power/p13
+w 0 copper +power/p13 +power/p14
+w 0 copper +power/p13 +power/p15
+w 0 copper +power/p15 +power/p16
+w 0 copper +power/p16 +power/p17
+w 0 copper +power/p17 +power/p18
+w 0 copper +power/p18 +power/p19
+w 0 copper +power/p19 +power/p20
+w 0 copper +power/p20 +power/p21
+w 0 copper +power/p21 +power/p22
+w 0 copper +power/p22 +power/p23
+w 0 copper +power/p23 +power/p24
+w 0 copper +power/p24 +power/p25
+w 0 copper +power/p25 +stands/p269
+e +power/p0 medium-electric-pole 172,240 power=0
+e +power/p1 medium-electric-pole 188,237 power=0
+e +power/p2 medium-electric-pole 285,219 power=0
+e +power/p3 medium-electric-pole 180,236 power=0
+e +power/p4 medium-electric-pole 277,221 power=0
+e +power/p5 medium-electric-pole 268,221 power=0
+e +power/p6 medium-electric-pole 259,221 power=0
+e +power/p7 medium-electric-pole 250,221 power=0
+e +power/p8 medium-electric-pole 241,221 power=0
+e +power/p9 medium-electric-pole 232,221 power=0
+e +power/p10 medium-electric-pole 223,221 power=0
+e +power/p11 medium-electric-pole 214,221 power=0
+e +power/p12 medium-electric-pole 205,221 power=0
+e +power/p13 medium-electric-pole 196,221 power=0
+e +power/p14 medium-electric-pole 192,229 power=0
+e +power/p15 medium-electric-pole 192,213 power=0
+e +power/p16 medium-electric-pole 188,205 power=0
+e +power/p17 medium-electric-pole 188,196 power=0
+e +power/p18 medium-electric-pole 184,188 power=0
+e +power/p19 medium-electric-pole 180,180 power=0
+e +power/p20 medium-electric-pole 176,172 power=0
+e +power/p21 medium-electric-pole 172,164 power=0
+e +power/p22 medium-electric-pole 168,156 power=0
+e +power/p23 medium-electric-pole 168,147 power=0
+e +power/p24 medium-electric-pole 168,138 power=0
+e +power/p25 medium-electric-pole 168,129 power=0
+e p1/m/m pump 288,222 E
+e p2/m/m pump 288,216 E
+e t1/m/m storage-tank 281,219
+e t2/m/m storage-tank 277,219
+e w0/m/m pumpjack 186,234
+e w1/m/m pumpjack 176,236
+e w2/m/m pumpjack 168,239
+e w3/m/m pumpjack 192,238
+e w4/m/m pumpjack 176,241
+e w5/m/m pumpjack 186,240
+e w6/m/m pumpjack 173,244
+e ~crude/g0 pipe-to-ground 178,232 W net=crude
+e ~crude/g1 pipe-to-ground 186,232 E net=crude
+e ~crude/g2 pipe-to-ground 278,222 net=crude
+e ~crude/g3 pipe-to-ground 278,231 S net=crude
+e ~crude/g4 pipe-to-ground 277,232 E net=crude
+e ~crude/g5 pipe-to-ground 267,232 W net=crude
+e ~crude/g6 pipe-to-ground 266,232 E net=crude
+e ~crude/g7 pipe-to-ground 256,232 W net=crude
+e ~crude/g8 pipe-to-ground 255,232 E net=crude
+e ~crude/g9 pipe-to-ground 245,232 W net=crude
+e ~crude/g10 pipe-to-ground 244,232 E net=crude
+e ~crude/g11 pipe-to-ground 234,232 W net=crude
+e ~crude/g12 pipe-to-ground 233,232 E net=crude
+e ~crude/g13 pipe-to-ground 223,232 W net=crude
+e ~crude/g14 pipe-to-ground 222,232 E net=crude
+e ~crude/g15 pipe-to-ground 212,232 W net=crude
+e ~crude/g16 pipe-to-ground 211,232 E net=crude
+e ~crude/g17 pipe-to-ground 201,232 W net=crude
+e ~crude/g18 pipe-to-ground 200,232 E net=crude
+e ~crude/g19 pipe-to-ground 190,232 W net=crude
+e ~crude/p0 pipe 187,238 E net=crude
+e ~crude/p1 pipe 187,237 E net=crude
+e ~crude/p2 pipe 187,236 E net=crude
+e ~crude/p3 pipe 188,236 E net=crude
+e ~crude/p4 pipe 188,235 E net=crude
+e ~crude/p5 pipe 188,234 E net=crude
+e ~crude/p6 pipe 188,233 E net=crude
+e ~crude/p7 pipe 188,232 E net=crude
+e ~crude/p8 pipe 187,232 E net=crude
+e ~crude/p9 pipe 193,236 E net=crude
+e ~crude/p10 pipe 192,236 E net=crude
+e ~crude/p11 pipe 191,236 E net=crude
+e ~crude/p12 pipe 190,236 E net=crude
+e ~crude/p13 pipe 189,236 E net=crude
+e ~crude/p14 pipe 177,234 E net=crude
+e ~crude/p15 pipe 177,233 E net=crude
+e ~crude/p16 pipe 177,232 E net=crude
+e ~crude/p17 pipe 177,239 E net=crude
+e ~crude/p18 pipe 177,238 E net=crude
+e ~crude/p19 pipe 178,238 E net=crude
+e ~crude/p20 pipe 178,237 E net=crude
+e ~crude/p21 pipe 178,236 E net=crude
+e ~crude/p22 pipe 178,235 E net=crude
+e ~crude/p23 pipe 178,234 E net=crude
+e ~crude/p24 pipe 174,242 E net=crude
+e ~crude/p25 pipe 174,241 E net=crude
+e ~crude/p26 pipe 174,240 E net=crude
+e ~crude/p27 pipe 174,239 E net=crude
+e ~crude/p28 pipe 175,239 E net=crude
+e ~crude/p29 pipe 176,239 E net=crude
+e ~crude/p30 pipe 169,237 E net=crude
+e ~crude/p31 pipe 170,237 E net=crude
+e ~crude/p32 pipe 171,237 E net=crude
+e ~crude/p33 pipe 172,237 E net=crude
+e ~crude/p34 pipe 173,237 E net=crude
+e ~crude/p35 pipe 174,237 E net=crude
+e ~crude/p36 pipe 174,238 E net=crude
+e ~crude/p37 pipe 278,221 E net=crude
+e ~crude/p38 pipe 278,232 E net=crude
+e ~crude/p39 pipe 189,232 E net=crude
+e ~crude/p40 pipe 279,218 E net=crude
+e ~crude/p41 pipe 279,219 E net=crude
+e ~crude/p42 pipe 279,220 E net=crude
+e ~crude/p43 pipe 287,222 E net=crude
+e ~crude/p44 pipe 286,222 E net=crude
+e ~crude/p45 pipe 285,222 E net=crude
+e ~crude/p46 pipe 284,222 E net=crude
+e ~crude/p47 pipe 283,222 E net=crude
+e ~crude/p48 pipe 282,222 E net=crude
+e ~crude/p49 pipe 282,221 E net=crude
+e ~crude/p50 pipe 287,216 E net=crude
+e ~crude/p51 pipe 287,217 E net=crude
+e ~crude/p52 pipe 287,218 E net=crude
+e ~crude/p53 pipe 287,219 E net=crude
+e ~crude/p54 pipe 287,220 E net=crude
+e ~crude/p55 pipe 287,221 E net=crude

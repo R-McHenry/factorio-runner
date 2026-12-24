@@ -1,0 +1,14 @@
+import Pumpjack from "machines.fk"
+import Pump, Tank from "power.fk"
+w0 = Pumpjack @(186, 234)
+w1 = Pumpjack @(176, 236)
+w2 = Pumpjack @(168, 239)
+w3 = Pumpjack @(192, 238)
+w4 = Pumpjack @(176, 241)
+w5 = Pumpjack @(186, 240)
+w6 = Pumpjack @(173, 244)
+p1 = Pump<fluid=crude-oil> @(288, 222, rot 1)
+p2 = Pump<fluid=crude-oil> @(288, 216, rot 1)
+t1 = Tank<fluid=crude-oil> @(281, 219)
+t2 = Tank<fluid=crude-oil> @(277, 219)
+net crude: w0.out, w1.out, w2.out, w3.out, w4.out, w5.out, w6.out -> t1.fill, t2.fill, p1.back, p2.back
