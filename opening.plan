@@ -4,10 +4,10 @@ game --file spider.lua go 60,-40
 cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until the boilers burn, the benches have the solar panels to themselves
 [ k: paste out/op0.fkp @0,0 ghosts          # first of all: the kit's two spare turbines on two boilers
   bo: paste out/boil.fkp @0,0 ghosts
-  carry coal 25 in @-12,-43
-  carry coal 25 in @-8,-43
-  when built k
-  paste out/op1.fkp @0,0 ghosts
+  carry coal 45 in @-12,-43
+  carry coal 45 in @-8,-43
+  paste out/power1.fkp @0,0 ghosts
+  carry uranium-fuel-cell 50 in @-12,-14
   when made stone-furnace >= 2
   recipe @25,11 assembling-machine-1 boiler
   carry stone-furnace 2 in @25,11
@@ -15,7 +15,7 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   when made boiler >= 2
   at +4s
   recipe @25,11 assembling-machine-1 stone-furnace
-  when made stone-furnace >= 7
+  when made stone-furnace >= 7 and built bo
   paste out/op_melt.fkp @0,0 ghosts
   carry iron-ore 50 in @23,16
   carry coal 4 in @23,16
@@ -65,12 +65,9 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   when research electric-mining-drill
   recipe @32,-1 assembling-machine-1 electric-mining-drill
 ]
-[ at 4m
+[ when built bo                          # nothing else before this: a robot has a minute in the air, and the port nothing to charge it with
   wire @8,11 medium-electric-pole @10,14 medium-electric-pole copper
-]
-[ when built bo
-  paste out/power1.fkp @0,0 ghosts
-  carry uranium-fuel-cell 50 in @-12,-14
+  paste out/op1.fkp @0,0 ghosts
   port1: paste out/port1.fkp @0,0 ghosts
   when built port1
   paste out/burn.fkp @0,0 ghosts

@@ -53,7 +53,7 @@ def one_off(name, x, y, recipe):
     with open(os.path.join(OUT, name + ".fkp"), "w") as f: f.write(f"fkp 3 {name}\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/x {AM} {x + 1},{y + 1} recipe={recipe}\n")
 if __name__ == "__main__":
     for st in o.stages[4:]: print(st, o.write(st, split=PORT if st in ("op0", "op1") else None), dict(o.count([st])))
-    for st in w.stages[1:]: w.write(st, split=PORT if st == "boil" else None)
+    for st in w.stages[1:]: w.write(st, split=PORT if st in ("boil", "power1") else None)
     [one_off(n, *q) for n, q in SINGLE.items()]
     o.show(14, -5, 45, 26); print(MELT)
     melt = "\n".join(f"  carry {ore} 50 in @{x},{y}\n  carry coal 4 in @{x},{y}" for x, y, ore in MELT)
