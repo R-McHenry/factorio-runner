@@ -23,10 +23,21 @@ a few combinators, a scanner) and puts one blueprint book into it, 40 thousand c
 | 375 / 442 | 15 / 25 roboports, 130 / 150 logistic robots, of which the kit gave 50 and the base made the rest (`out/map_m7.svg`) | m7 |
 
 `m6` and `m7` were played from the kit to minute 125 or so and then resumed from their own saves whenever the tape was mended, so no one of them
-is a run in one piece with the last tape. **`m8` is**: see below.
+is a run in one piece with the last tape. **`m8`, `m9` and `m10` are**: next heading.
 Earlier runs, kept for their curves: `m3` (one piece, first tape: blue packs 145, `construction-robotics` 300, 32 roboports at 410), `m4`.
 
 By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. The page "iron C" answers that in `m8`.
+
+### In one piece from the kit
+
+- `m8` (555 minutes, `out/m8.log`): `construction-robotics` 193, the lap from 215, 15 ports at 325, 25 at 430, 34 at 550 with the first four guns, 60 techs,
+  5450 red and 5080 green packs. Then it died of two things at once. At minute 515 some thirty small biters came over the water from the north-west and
+  ate the oil works, the roboport beside them and every pole there: the base had guns only at the edge of the territory. And the lap was waiting for eight
+  roboports, which need red circuits, which need the oil, which needed poles, which the lap would only have made some pages later.
+- What a lap costs, measured there: 67 minutes for eight roboports (one red-circuit stock of 100, 360 needed) and 27 for fifty robot frames.
+- `m9`: red circuits stocked to 400, assemblers 2 on the lap bench, builders as well as carriers: 15 ports at 300 instead of 325.
+- `m10`, the tape in this folder: frames on a bench of their own beside the lap; four posts of four turrets round the home, a page of the lap, so that each
+  round draws again what biters took; the roboport page ends as well when red circuits run dry.
 
 ### On free benches (things, research or a map given by script)
 

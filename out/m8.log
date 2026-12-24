@@ -1,0 +1,349 @@
+[   0.0m] paste plant.fkp
+[   0.0m] lay grid 13
+[   0.0m] lay hearth 22
+[   0.0m] lay bench8 5
+[   0.0m] lay bench1 5
+[   0.0m] lay bench2 5
+[   4.8m] the reactor is warm
+[   5.0m] ok: hearth
+[   5.0m] lay trunk 9
+[   5.0m] lay west 4
+[   5.0m] lay yolk 23
+[   5.1m] ok: furnaces
+[   5.1m] order out bench8
+[   5.1m] lay bench0 5
+[   9.5m] ok: gears
+[   9.5m] order out bench1
+[   9.5m] order out bench2
+[   9.5m] lay bench9 5
+[   9.5m] lay bench5 5
+[   9.5m] lay labs 25
+[   9.5m] lay labfeed 2
+[  10.1m] ok: a lab
+[  10.2m] research automation electric-mining-drill recursive-blueprints logistics steel-processing logistic-science-pack
+[  10.3m] ok: two labs
+[  10.3m] order out bench9
+[  10.3m] lay bench3 5
+[  12.6m] ok: automation
+[  12.6m] order out hearth
+[  12.6m] ok: machines
+[  12.6m] lay bench2 5
+[  12.6m] lay bench1 5
+[  12.6m] ok: machines
+[  12.6m] lay bench4 5
+[  16.6m] bench 3 makes electric-mining-drill to 4
+[  16.6m] lay coal 49
+[  16.6m] lay coaltap 2
+[  16.6m] lay bench7 5
+[  17.2m] lay iron 96
+[  17.2m] lay coalnorth 47
+[  17.2m] lay copper 70
+[  17.2m] lay copperore 65
+[  17.2m] lay stone 10
+[  24.9m] ok: recursion
+[  24.9m] know 8 logistics 0% | drill13 furn17 am7 lab2 roboport4 ghosts2 solar-panel6 | fe6 cu34 st0 iron-ore124 coal224 stone298 circ90 red0 green0 depl0 drill4 furn9 pole40 belt60 | red 88 green 0 | log 0
+[  24.9m] saved: opening
+[  24.9m] order out yolk
+[  24.9m] order out coaltap
+[  24.9m] bench 3 makes inserter to 30
+[  24.9m] lay bench6 5
+[  25.2m] ok: bench6
+[  25.2m] bench 2 makes electronic-circuit to 150
+[  25.2m] bench 4 makes transport-belt to 150
+[  25.3m] ok: arithmetic
+[  25.3m] bench 6 makes constant-combinator to 6
+[  25.6m] ok: constants
+[  25.6m] lay stock 1
+[  25.6m] lay auto3 1
+[  25.6m] lay auto6 1
+[  25.6m] meristem 7 0
+[  27.1m] ok: the meristem
+[  27.1m] genome into the meristem 0 39817 characters. From here on the wires decide
+[  27.1m] know 8 logistics 61% | drill13 furn14 am8 lab2 depl2 roboport4 ghosts2 solar-panel6 | fe0 cu94 st0 iron-ore127 coal298 stone430 circ37 red0 green0 depl0 drill4 furn11 pole42 belt134 | red 101 green 0 | log 0
+[  27.1m] research logistics steel-processing logistic-science-pack
+[  28.1m] know 8 logistics 94% | drill13 furn12 am8 lab2 depl2 roboport4 ghosts2 solar-panel6 | fe16 cu124 st0 iron-ore197 coal310 stone490 circ40 red0 green0 depl1 drill6 furn13 pole42 belt150 | red 107 green 0 | log 0
+[  29.1m] THE MERISTEM LAYS 10 10 ground things 57
+[  30.1m] know 9 steel-processing 26% | drill21 furn18 am8 lab2 depl2 roboport4 ghosts2 solar-panel6 | fe-1 cu188 st0 iron-ore197 coal340 stone640 circ51 red0 green0 depl1 drill4 furn8 pole39 belt150 | red 119 green 0 | log 1
+[  32.1m] THE MERISTEM LAYS 11 11 works things 60
+[  33.1m] THE MERISTEM LAYS 12 12 minds of the iron things 13
+[  35.1m] know 9 steel-processing 84% | drill28 furn18 am16 lab2 depl6 roboport4 ghosts3 solar-panel6 | fe167 cu400 st0 iron-ore197 coal340 stone784 circ63 red0 green0 depl3 drill0 furn38 pole28 belt150 | red 149 green 0 | log 9
+[  36.1m] THE MERISTEM LAYS 13 13 minds of the rest things 17
+[  40.1m] know 10 logistic-science-pack 29% | drill39 furn19 am16 lab4 depl13 roboport4 ghosts6 solar-panel6 | fe287 cu399 st13 iron-ore197 coal340 stone974 circ118 red0 green0 depl0 drill0 furn57 pole24 belt150 | red 179 green 0 | log 21
+[  45.1m] THE MERISTEM LAYS 14 14 packs things 101
+[  45.1m] THE MERISTEM LAYS 15 15 minds of the labs things 4
+[  45.1m] THE MERISTEM LAYS 16 16 port east things 5
+[  45.1m] know 10 logistic-science-pack 71% | drill49 furn19 am16 lab4 depl14 roboport4 ghosts102 solar-panel6 | fe405 cu400 st24 iron-ore197 coal340 stone1163 circ226 red0 green0 depl1 drill4 furn57 pole23 belt110 | red 209 green 0 | log 26
+[  49.1m] THE MERISTEM LAYS 17 17 port west, pipes things 8
+[  49.1m] THE MERISTEM LAYS 18 18 coal B things 52
+[  50.1m] know 11 logistic-science-pack 72% | drill53 furn19 am31 lab4 depl18 roboport5 ghosts52 solar-panel6 | fe527 cu400 st39 iron-ore197 coal340 stone1163 circ272 red0 green0 depl1 drill0 furn57 pole5 belt74 | red 214 green 0 | log 36
+[  55.1m] know 11 logistic-science-pack 75% | drill60 furn19 am32 lab4 depl22 roboport5 ghosts14 solar-panel6 | fe629 cu400 st58 iron-ore197 coal340 stone1163 circ294 red0 green0 depl2 drill0 furn57 pole0 belt150 | red 216 green 0 | log 42
+[  58.1m] research electric-energy-distribution-1
+[  60.1m] know 12 electric-energy-distribution-1 7% | drill61 furn19 am45 lab4 depl22 roboport5 solar-panel6 | fe648 cu400 st76 iron-ore197 coal340 stone1163 circ500 red0 green0 depl2 drill4 furn57 pole0 belt150 | red 258 green 22 | log 42
+[  65.1m] know 12 electric-energy-distribution-1 50% | drill61 furn19 am45 lab8 depl23 roboport5 ghosts1 solar-panel6 | fe648 cu400 st95 iron-ore197 coal340 stone1163 circ500 red0 green0 depl2 drill4 furn57 pole0 belt150 | red 355 green 109 | log 43
+[  70.1m] research automation-2
+[  70.1m] know 13 automation-2 0% | drill61 furn19 am45 lab8 depl23 roboport5 ghosts1 solar-panel6 | fe648 cu400 st114 iron-ore197 coal340 stone1163 circ500 red0 green0 depl2 drill4 furn57 pole0 belt150 | red 475 green 209 | log 43
+[  72.1m] research research-speed-1
+[  75.1m] research engine
+[  75.1m] THE MERISTEM LAYS 19 19 iron B things 92
+[  75.1m] know 15 engine 0% | drill63 furn19 am45 lab24 depl26 roboport5 ghosts84 solar-panel6 | fe615 cu400 st93 iron-ore197 coal340 stone1183 circ489 red0 green0 depl1 drill2 furn51 pole12 belt138 | red 575 green 303 | log 52
+[  78.1m] THE MERISTEM LAYS 20 20 steel things 47
+[  78.1m] THE MERISTEM LAYS 21 21 bench 2: jacks things 0
+[  80.1m] know 15 engine 35% | drill73 furn31 am44 lab24 depl32 roboport5 ghosts2 solar-panel6 | fe664 cu400 st92 iron-ore197 coal340 stone1206 circ508 red0 green0 depl1 drill0 furn48 pole12 belt150 | red 586 green 315 | log 65
+[  85.1m] know 15 engine 90% | drill83 furn31 am44 lab24 depl34 roboport5 solar-panel6 | fe672 cu400 st157 iron-ore197 coal340 stone1206 circ506 red0 green0 depl1 drill4 furn48 pole12 belt150 | red 648 green 375 | log 69
+[  86.1m] research fluid-handling
+[  89.1m] research oil-gathering
+[  90.1m] know 17 oil-gathering 27% | drill83 furn31 am44 lab24 depl34 roboport5 solar-panel6 | fe672 cu400 st213 iron-ore197 coal340 stone1206 circ506 red0 green0 depl1 drill4 furn48 pole12 belt150 | red 768 green 475 | log 69
+[  94.1m] research gun-turret
+[  95.1m] research plastics sulfur-processing
+[  95.1m] THE MERISTEM LAYS 22 22 wells, bricks things 23
+[  95.1m] know 20 plastics 0% | drill83 furn31 am44 lab24 depl34 roboport5 ghosts4 solar-panel6 | fe672 cu400 st237 iron-ore197 coal340 stone1206 circ500 red0 green0 depl1 drill4 furn47 pole12 belt150 | red 888 green 575 | log 71
+[  96.1m] THE MERISTEM LAYS 23 23 bench 2: refinery things 0
+[  97.1m] THE MERISTEM LAYS 24 24 oil things 71
+[ 100.1m] know 20 plastics 64% | drill83 furn32 am44 lab24 depl34 roboport5 solar-panel6 | fe672 cu400 st224 iron-ore197 coal311 stone1062 circ500 red0 green0 depl1 drill4 furn47 pole12 belt150 | red 1008 green 675 | log 73
+[ 105.1m] THE MERISTEM LAYS 25 25 red circuits, engines things 2
+[ 105.1m] know 21 sulfur-processing 19% | drill83 furn32 am44 lab24 depl34 roboport5 solar-panel6 | fe657 cu400 st245 iron-ore197 coal275 stone1062 circ500 red0 green0 depl1 drill4 furn47 pole12 belt150 | red 1128 green 775 | log 74
+[ 109.1m] THE MERISTEM LAYS 26 26 packs II things 0
+[ 110.1m] know 21 sulfur-processing 80% | drill83 furn32 am16 lab24 depl34 roboport5 solar-panel6 | fe673 cu400 st224 iron-ore197 coal193 stone1062 circ504 red0 green0 depl1 drill4 furn47 pole12 belt150 | red 1218 green 855 | log 75
+[ 113.1m] research advanced-circuit
+[ 115.1m] know 22 advanced-circuit 21% | drill83 furn32 am16 lab24 depl34 roboport5 solar-panel6 | fe673 cu400 st283 iron-ore197 coal216 stone1062 circ504 red0 green0 depl1 drill4 furn47 pole12 belt150 | red 1300 green 941 | log 75
+[ 120.1m] know 22 advanced-circuit 89% | drill83 furn32 am16 lab24 depl34 roboport5 solar-panel6 | fe673 cu400 st344 iron-ore197 coal216 stone1062 circ504 red0 green0 depl1 drill4 furn47 pole12 belt150 | red 1446 green 1073 | log 75
+[ 121.1m] research chemical-science-pack
+[ 123.1m] THE MERISTEM LAYS 27 27 blue packs things 37
+[ 124.1m] research battery
+[ 125.1m] know 24 battery 14% | drill83 furn32 am16 lab24 depl34 roboport5 solar-panel6 | fe673 cu400 st391 iron-ore197 coal204 stone1062 circ503 red0 green0 depl1 drill4 furn47 pole10 belt124 | red 1578 green 1193 | log 76
+[ 130.1m] know 24 battery 90% | drill83 furn32 am16 lab24 depl34 roboport5 solar-panel6 | fe673 cu400 st436 iron-ore197 coal202 stone1062 circ498 red0 green0 depl1 drill4 furn47 pole10 belt124 | red 1701 green 1310 | log 76
+[ 131.1m] research advanced-oil-processing
+[ 135.1m] know 25 advanced-oil-processing 51% | drill83 furn32 am16 lab24 depl34 roboport5 solar-panel6 | fe673 cu400 st481 iron-ore197 coal200 stone1062 circ498 red0 green0 depl1 drill4 furn47 pole10 belt124 | red 1829 green 1428 | log 76
+[ 140.1m] know 25 advanced-oil-processing 99% | drill83 furn32 am16 lab24 depl34 roboport5 solar-panel6 | fe673 cu400 st526 iron-ore197 coal202 stone1062 circ498 red0 green0 depl1 drill4 furn47 pole10 belt124 | red 1956 green 1546 | log 76
+[ 141.1m] research lubricant
+[ 145.1m] know 26 lubricant 56% | drill83 furn32 am16 lab24 depl34 roboport5 solar-panel6 | fe673 cu400 st571 iron-ore197 coal197 stone1062 circ498 red0 green0 depl1 drill4 furn47 pole10 belt124 | red 2047 green 1674 | log 76
+[ 150.1m] research electric-engine
+[ 150.1m] know 27 electric-engine 0% | drill83 furn32 am16 lab24 depl34 roboport5 solar-panel6 | fe673 cu400 st616 iron-ore197 coal206 stone1062 circ498 red0 green0 depl1 drill4 furn47 pole10 belt124 | red 2112 green 1809 | log 76
+[ 155.1m] know 27 electric-engine 56% | drill83 furn32 am16 lab24 depl34 roboport5 solar-panel6 | fe673 cu400 st669 iron-ore197 coal210 stone1062 circ498 red0 green0 depl1 drill4 furn47 pole10 belt124 | red 2169 green 1905 | log 76
+[ 160.1m] research robotics
+[ 160.1m] know 28 robotics 0% | drill83 furn32 am16 lab24 depl34 roboport5 solar-panel6 | fe673 cu400 st720 iron-ore197 coal202 stone1062 circ498 red0 green0 depl1 drill4 furn47 pole10 belt124 | red 2214 green 1968 | log 76
+[ 165.1m] know 28 robotics 37% | drill83 furn32 am16 lab24 depl34 roboport5 solar-panel6 | fe673 cu400 st767 iron-ore197 coal210 stone1062 circ498 red0 green0 depl1 drill4 furn47 pole10 belt124 | red 2259 green 2006 | log 76
+[ 170.1m] know 28 robotics 71% | drill83 furn32 am16 lab24 depl34 roboport5 solar-panel6 | fe673 cu400 st816 iron-ore197 coal197 stone1062 circ498 red0 green0 depl1 drill4 furn47 pole10 belt124 | red 2287 green 2043 | log 76
+[ 171.1m] THE MERISTEM LAYS 28 28 benches II things 0
+[ 171.1m] THE MERISTEM LAYS 29 29 roboports things 3
+[ 174.1m] research construction-robotics
+[ 174.1m] THE MERISTEM LAYS 30 30 territory things 60
+[ 175.1m] know 29 construction-robotics 12% | drill83 furn32 am7 lab24 depl42 roboport6 ghosts15 solar-panel6 | fe685 cu400 st751 iron-ore197 coal204 stone1062 circ506 red0 green0 depl1 drill4 furn47 pole26 belt124 | red 2319 green 2081 | log 80
+[ 180.1m] know 29 construction-robotics 42% | drill83 furn32 am7 lab24 depl45 roboport6 solar-panel6 | fe685 cu400 st568 iron-ore197 coal213 stone1062 circ505 red0 green0 depl1 drill4 furn47 pole90 belt124 | red 2353 green 2118 | log 91
+[ 185.1m] know 29 construction-robotics 59% | drill83 furn32 am7 lab24 depl45 roboport6 solar-panel6 | fe685 cu400 st621 iron-ore197 coal199 stone1062 circ505 red0 green0 depl1 drill4 furn47 pole90 belt124 | red 2370 green 2156 | log 91
+[ 190.1m] know 29 construction-robotics 76% | drill83 furn32 am7 lab24 depl45 roboport6 solar-panel6 | fe685 cu400 st674 iron-ore197 coal208 stone1062 circ501 red0 green0 depl1 drill4 furn47 pole90 belt124 | red 2386 green 2171 | log 91
+[ 195.1m] know 29 construction-robotics 98% | drill83 furn32 am7 lab24 depl45 roboport6 solar-panel6 | fe685 cu400 st725 iron-ore197 coal196 stone1062 circ503 red0 green0 depl1 drill4 furn47 pole90 belt124 | red 2409 green 2193 | log 91
+[ 196.1m] research logistic-robotics
+[ 196.1m] THE MERISTEM LAYS 31 31 a roboport is made things 0
+[ 196.1m] THE MERISTEM LAYS 32 32 rest 2 things 0
+[ 197.1m] THE MERISTEM LAYS 33 33 chests and plants things 3
+[ 198.1m] THE MERISTEM LAYS 34 34 bench 4: refinery things 0
+[ 200.1m] THE MERISTEM LAYS 35 35 provider chests things 2
+[ 200.1m] know 30 logistic-robotics 9% | drill83 furn32 am7 lab24 depl45 roboport6 solar-panel6 | fe685 cu400 st598 iron-ore197 coal198 stone1062 circ502 red0 green0 depl1 drill4 furn47 pole90 belt124 | red 2433 green 2218 | log 98
+[ 202.1m] THE MERISTEM LAYS 36 36 rest 3 things 0
+[ 203.1m] THE MERISTEM LAYS 37 37 bench 4: tanks things 2
+[ 203.1m] THE MERISTEM LAYS 38 38 give up a bench things 0
+[ 205.1m] THE MERISTEM LAYS 39 39 robot works things 56
+[ 205.1m] know 30 logistic-robotics 18% | drill83 furn32 am7 lab24 depl45 roboport6 solar-panel6 | fe681 cu398 st660 iron-ore197 coal208 stone1062 circ504 red0 green0 depl1 drill4 furn47 pole85 belt124 | red 2455 green 2241 | log 105
+[ 206.1m] THE MERISTEM LAYS 40 40 poles things 2
+[ 206.1m] THE MERISTEM LAYS 41 41 rest 4 things 0
+[ 206.1m] THE MERISTEM LAYS 42 42 bench 7: red circuits things 2
+[ 206.1m] THE MERISTEM LAYS 43 43 iron C things 32
+[ 206.1m] THE MERISTEM LAYS 44 44 loop: rest things 0
+[ 206.1m] THE MERISTEM LAYS 45 45 loop: steel chests things 0
+[ 210.1m] know 30 logistic-robotics 27% | drill98 furn32 am7 lab24 depl49 roboport6 ghosts1 solar-panel6 | fe679 cu400 st719 iron-ore197 coal200 stone1062 circ500 red0 green0 depl9 drill1 furn47 pole81 belt80 | red 2480 green 2264 | log 120
+[ 215.1m] know 30 logistic-robotics 35% | drill99 furn32 am7 lab24 depl49 roboport6 solar-panel6 | fe746 cu400 st750 iron-ore197 coal200 stone1062 circ500 red0 green0 depl9 drill8 furn47 pole81 belt80 | red 2498 green 2282 | log 120
+[ 219.1m] THE MERISTEM LAYS 46 46 loop: rest things 0
+[ 219.1m] THE MERISTEM LAYS 47 47 loop: provider chests things 2
+[ 220.1m] THE MERISTEM LAYS 48 48 loop: rest things 0
+[ 220.1m] THE MERISTEM LAYS 49 49 loop: turrets things 2
+[ 220.1m] know 30 logistic-robotics 42% | drill99 furn32 am7 lab24 depl49 roboport6 solar-panel6 | fe786 cu386 st679 iron-ore197 coal203 stone1062 circ500 red0 green0 depl9 drill8 furn47 pole81 belt80 | red 2516 green 2301 | log 126
+[ 223.1m] THE MERISTEM LAYS 50 50 loop: rest things 0
+[ 223.1m] THE MERISTEM LAYS 51 51 loop: poles things 2
+[ 223.1m] THE MERISTEM LAYS 52 52 loop: rest things 0
+[ 223.1m] THE MERISTEM LAYS 53 53 loop: roboports things 0
+[ 225.1m] THE MERISTEM LAYS 54 54 loop: rest things 0
+[ 225.1m] know 30 logistic-robotics 47% | drill99 furn32 am7 lab24 depl49 roboport6 solar-panel6 | fe792 cu400 st718 iron-ore197 coal200 stone1062 circ500 red0 green0 depl9 drill8 furn47 pole81 belt80 | red 2528 green 2312 | log 134
+[ 226.1m] THE MERISTEM LAYS 55 55 loop: robot frames things 2
+[ 230.1m] know 30 logistic-robotics 51% | drill99 furn32 am7 lab24 depl49 roboport6 solar-panel6 | fe790 cu398 st759 iron-ore197 coal208 stone1062 circ500 red0 green0 depl9 drill8 furn47 pole81 belt80 | red 2540 green 2324 | log 135
+[ 235.1m] know 30 logistic-robotics 55% | drill99 furn32 am7 lab24 depl49 roboport6 solar-panel6 | fe788 cu400 st802 iron-ore197 coal212 stone1062 circ500 red0 green0 depl9 drill8 furn47 pole81 belt80 | red 2549 green 2333 | log 135
+[ 240.1m] know 30 logistic-robotics 60% | drill99 furn32 am7 lab24 depl49 roboport6 solar-panel6 | fe790 cu398 st847 iron-ore197 coal204 stone1062 circ500 red0 green0 depl9 drill8 furn47 pole81 belt80 | red 2561 green 2345 | log 135
+[ 245.1m] know 30 logistic-robotics 64% | drill99 furn32 am7 lab24 depl49 roboport6 solar-panel6 | fe790 cu400 st892 iron-ore197 coal206 stone1062 circ500 red0 green0 depl9 drill8 furn47 pole81 belt80 | red 2573 green 2357 | log 135
+[ 250.1m] know 30 logistic-robotics 69% | drill99 furn32 am7 lab24 depl49 roboport6 solar-panel6 | fe792 cu398 st939 iron-ore197 coal214 stone1062 circ500 red0 green0 depl9 drill8 furn47 pole81 belt80 | red 2583 green 2368 | log 135
+[ 253.1m] THE MERISTEM LAYS 56 56 loop: rest things 0
+[ 253.1m] THE MERISTEM LAYS 57 57 loop: robots things 2
+[ 255.1m] know 30 logistic-robotics 73% | drill99 furn32 am7 lab24 depl49 roboport6 solar-panel6 | fe792 cu400 st986 iron-ore197 coal206 stone1062 circ500 red0 green0 depl9 drill8 furn47 pole81 belt80 | red 2594 green 2378 | log 138
+[ 260.1m] know 30 logistic-robotics 78% | drill99 furn32 am7 lab24 depl49 roboport6 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal214 stone1062 circ500 red0 green0 depl9 drill8 furn47 pole81 belt80 | red 2606 green 2390 | log 138
+[ 265.1m] know 30 logistic-robotics 82% | drill99 furn32 am7 lab24 depl49 roboport6 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal195 stone1062 circ500 red0 green0 depl9 drill8 furn47 pole81 belt80 | red 2618 green 2402 | log 138
+[ 270.1m] know 30 logistic-robotics 89% | drill99 furn32 am7 lab24 depl49 roboport6 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal200 stone1062 circ500 red0 green0 depl9 drill8 furn47 pole81 belt80 | red 2633 green 2419 | log 138
+[ 275.1m] know 30 logistic-robotics 97% | drill99 furn32 am7 lab24 depl49 roboport6 solar-panel6 | fe792 cu400 st998 iron-ore197 coal204 stone1062 circ500 red0 green0 depl9 drill8 furn47 pole81 belt80 | red 2653 green 2438 | log 138
+[ 278.1m] research worker-robots-speed-2
+[ 279.1m] THE MERISTEM LAYS 58 58 loop: rest things 0
+[ 279.1m] THE MERISTEM LAYS 59 59 loop: poles things 2
+[ 279.1m] THE MERISTEM LAYS 60 60 loop: wait things 0
+[ 280.1m] THE MERISTEM LAYS 44 44 loop: rest things 0
+[ 280.1m] THE MERISTEM LAYS 45 45 loop: steel chests things 2
+[ 280.1m] know 31 worker-robots-speed-2 10% | drill99 furn32 am7 lab24 depl56 roboport9 ghosts88 solar-panel6 | fe780 cu400 st996 iron-ore197 coal217 stone1122 circ497 red0 green0 depl2 drill8 furn47 pole39 belt80 | red 2670 green 2456 | log 154
+[ 283.1m] THE MERISTEM LAYS 46 46 loop: rest things 0
+[ 283.1m] THE MERISTEM LAYS 47 47 loop: provider chests things 2
+[ 283.1m] THE MERISTEM LAYS 48 48 loop: rest things 0
+[ 283.1m] THE MERISTEM LAYS 49 49 loop: turrets things 0
+[ 283.1m] THE MERISTEM LAYS 50 50 loop: rest things 0
+[ 283.1m] THE MERISTEM LAYS 51 51 loop: poles things 0
+[ 285.1m] THE MERISTEM LAYS 52 52 loop: rest things 0
+[ 285.1m] THE MERISTEM LAYS 53 53 loop: roboports things 2
+[ 285.1m] know 31 worker-robots-speed-2 29% | drill99 furn32 am7 lab24 depl76 roboport9 solar-panel6 | fe792 cu400 st998 iron-ore197 coal198 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole53 belt80 | red 2690 green 2474 | log 187
+[ 290.1m] know 31 worker-robots-speed-2 47% | drill99 furn32 am7 lab24 depl89 roboport12 ghosts208 solar-panel6 | fe792 cu400 st913 iron-ore197 coal203 stone1122 circ503 red0 green0 depl3 drill8 furn47 pole0 belt80 | red 2708 green 2494 | log 196
+[ 295.1m] know 31 worker-robots-speed-2 66% | drill99 furn32 am7 lab24 depl124 roboport13 ghosts98 solar-panel6 | fe792 cu400 st918 iron-ore197 coal214 stone1122 circ232 red0 green0 depl9 drill8 furn47 pole0 belt80 | red 2727 green 2513 | log 229
+[ 300.1m] know 31 worker-robots-speed-2 85% | drill99 furn32 am7 lab24 depl124 roboport14 ghosts57 solar-panel6 | fe792 cu400 st927 iron-ore197 coal202 stone1122 circ186 red0 green0 depl9 drill8 furn47 pole0 belt80 | red 2746 green 2530 | log 229
+[ 304.1m] research mining-productivity-1
+[ 305.1m] know 32 mining-productivity-1 12% | drill99 furn32 am7 lab24 depl124 roboport15 ghosts56 solar-panel6 | fe792 cu400 st934 iron-ore197 coal208 stone1122 circ318 red0 green0 depl9 drill8 furn47 pole0 belt80 | red 2768 green 2554 | log 229
+[ 310.1m] know 32 mining-productivity-1 69% | drill99 furn32 am7 lab24 depl124 roboport15 ghosts56 solar-panel6 | fe792 cu400 st943 iron-ore197 coal197 stone1122 circ465 red0 green0 depl9 drill8 furn47 pole0 belt80 | red 2814 green 2595 | log 229
+[ 313.1m] research mining-productivity-2
+[ 315.1m] know 33 mining-productivity-2 3% | drill99 furn32 am7 lab24 depl124 roboport15 ghosts56 solar-panel6 | fe792 cu400 st948 iron-ore197 coal197 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole0 belt80 | red 2822 green 2625 | log 229
+[ 317.1m] THE MERISTEM LAYS 54 54 loop: rest things 0
+[ 317.1m] THE MERISTEM LAYS 55 55 loop: robot frames things 2
+[ 320.1m] know 33 mining-productivity-2 9% | drill99 furn32 am7 lab24 depl124 roboport15 ghosts56 solar-panel6 | fe792 cu400 st997 iron-ore197 coal208 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole0 belt80 | red 2874 green 2688 | log 232
+[ 325.1m] know 33 mining-productivity-2 14% | drill99 furn32 am7 lab24 depl124 roboport15 ghosts56 solar-panel6 | fe790 cu400 st1000 iron-ore197 coal198 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole0 belt80 | red 2922 green 2746 | log 232
+[ 330.1m] know 33 mining-productivity-2 19% | drill99 furn32 am7 lab24 depl124 roboport15 ghosts56 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal204 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole0 belt80 | red 2994 green 2799 | log 232
+[ 335.1m] know 33 mining-productivity-2 22% | drill99 furn32 am7 lab24 depl124 roboport15 ghosts56 solar-panel6 | fe792 cu400 st998 iron-ore197 coal212 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole0 belt80 | red 3068 green 2863 | log 232
+[ 340.1m] know 33 mining-productivity-2 26% | drill99 furn32 am7 lab24 depl124 roboport15 ghosts56 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal204 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole0 belt80 | red 3113 green 2901 | log 232
+[ 344.1m] THE MERISTEM LAYS 56 56 loop: rest things 0
+[ 344.1m] THE MERISTEM LAYS 57 57 loop: robots things 2
+[ 345.1m] know 33 mining-productivity-2 30% | drill99 furn32 am7 lab24 depl124 roboport15 ghosts56 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal204 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole0 belt80 | red 3154 green 2938 | log 235
+[ 346.1m] THE MERISTEM LAYS 58 58 loop: rest things 0
+[ 346.1m] THE MERISTEM LAYS 59 59 loop: poles things 2
+[ 350.1m] THE MERISTEM LAYS 60 60 loop: wait things 0
+[ 350.1m] THE MERISTEM LAYS 44 44 loop: rest things 0
+[ 350.1m] know 33 mining-productivity-2 34% | drill99 furn32 am7 lab24 depl130 roboport15 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal200 stone1122 circ498 red0 green0 depl9 drill8 furn47 pole53 belt80 | red 3174 green 2973 | log 259
+[ 351.1m] THE MERISTEM LAYS 45 45 loop: steel chests things 2
+[ 351.1m] THE MERISTEM LAYS 46 46 loop: rest things 0
+[ 351.1m] THE MERISTEM LAYS 47 47 loop: provider chests things 2
+[ 351.1m] THE MERISTEM LAYS 48 48 loop: rest things 0
+[ 351.1m] THE MERISTEM LAYS 49 49 loop: turrets things 0
+[ 351.1m] THE MERISTEM LAYS 50 50 loop: rest things 0
+[ 351.1m] THE MERISTEM LAYS 51 51 loop: poles things 0
+[ 351.1m] THE MERISTEM LAYS 52 52 loop: rest things 0
+[ 351.1m] THE MERISTEM LAYS 53 53 loop: roboports things 0
+[ 351.1m] THE MERISTEM LAYS 54 54 loop: rest things 0
+[ 351.1m] THE MERISTEM LAYS 55 55 loop: robot frames things 0
+[ 355.1m] know 33 mining-productivity-2 37% | drill99 furn32 am7 lab24 depl130 roboport15 solar-panel6 | fe792 cu400 st998 iron-ore197 coal200 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole53 belt80 | red 3193 green 2992 | log 275
+[ 360.1m] know 33 mining-productivity-2 41% | drill99 furn32 am7 lab24 depl130 roboport15 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal200 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole53 belt80 | red 3212 green 3011 | log 275
+[ 365.1m] know 33 mining-productivity-2 45% | drill99 furn32 am7 lab24 depl130 roboport15 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal210 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole53 belt80 | red 3230 green 3029 | log 275
+[ 370.1m] know 33 mining-productivity-2 49% | drill99 furn32 am7 lab24 depl130 roboport15 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal214 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole53 belt80 | red 3249 green 3048 | log 275
+[ 375.1m] know 33 mining-productivity-2 52% | drill99 furn32 am7 lab24 depl130 roboport15 solar-panel6 | fe792 cu400 st998 iron-ore197 coal204 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole53 belt80 | red 3268 green 3067 | log 275
+[ 378.1m] THE MERISTEM LAYS 56 56 loop: rest things 0
+[ 379.1m] THE MERISTEM LAYS 57 57 loop: robots things 2
+[ 380.1m] THE MERISTEM LAYS 58 58 loop: rest things 0
+[ 380.1m] THE MERISTEM LAYS 59 59 loop: poles things 2
+[ 380.1m] know 33 mining-productivity-2 56% | drill99 furn32 am7 lab24 depl132 roboport18 ghosts484 solar-panel6 | fe792 cu400 st993 iron-ore197 coal204 stone1122 circ492 red0 green0 depl7 drill8 furn47 pole28 belt80 | red 3287 green 3086 | log 291
+[ 384.1m] THE MERISTEM LAYS 60 60 loop: wait things 0
+[ 384.1m] THE MERISTEM LAYS 44 44 loop: rest things 0
+[ 385.1m] THE MERISTEM LAYS 45 45 loop: steel chests things 2
+[ 385.1m] THE MERISTEM LAYS 46 46 loop: rest things 0
+[ 385.1m] THE MERISTEM LAYS 47 47 loop: provider chests things 0
+[ 385.1m] THE MERISTEM LAYS 48 48 loop: rest things 0
+[ 385.1m] THE MERISTEM LAYS 49 49 loop: turrets things 0
+[ 385.1m] THE MERISTEM LAYS 50 50 loop: rest things 0
+[ 385.1m] THE MERISTEM LAYS 51 51 loop: poles things 0
+[ 385.1m] know 33 mining-productivity-2 60% | drill99 furn32 am7 lab24 depl176 roboport18 ghosts300 solar-panel6 | fe782 cu400 st1000 iron-ore197 coal200 stone1122 circ364 red0 green0 depl0 drill8 furn47 pole35 belt80 | red 3304 green 3103 | log 309
+[ 388.1m] THE MERISTEM LAYS 52 52 loop: rest things 0
+[ 388.1m] THE MERISTEM LAYS 53 53 loop: roboports things 2
+[ 390.1m] know 33 mining-productivity-2 63% | drill99 furn32 am7 lab24 depl214 roboport18 ghosts182 solar-panel6 | fe792 cu400 st986 iron-ore197 coal210 stone1122 circ319 red0 green0 depl9 drill8 furn47 pole53 belt80 | red 3323 green 3122 | log 333
+[ 395.1m] know 33 mining-productivity-2 67% | drill99 furn32 am7 lab24 depl220 roboport21 ghosts152 solar-panel6 | fe792 cu400 st946 iron-ore197 coal200 stone1122 circ436 red0 green0 depl9 drill8 furn47 pole48 belt80 | red 3341 green 3140 | log 343
+[ 400.1m] know 33 mining-productivity-2 71% | drill99 furn32 am7 lab24 depl220 roboport22 ghosts133 solar-panel6 | fe792 cu400 st955 iron-ore197 coal197 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole48 belt80 | red 3360 green 3159 | log 361
+[ 405.1m] know 33 mining-productivity-2 74% | drill99 furn32 am7 lab24 depl220 roboport22 ghosts117 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal206 stone1122 circ503 red0 green0 depl9 drill8 furn47 pole48 belt80 | red 3378 green 3177 | log 377
+[ 410.1m] know 33 mining-productivity-2 77% | drill99 furn32 am7 lab24 depl220 roboport23 ghosts99 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal212 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole48 belt80 | red 3390 green 3191 | log 394
+[ 415.1m] know 33 mining-productivity-2 80% | drill99 furn32 am7 lab24 depl220 roboport23 ghosts91 solar-panel6 | fe792 cu400 st998 iron-ore197 coal208 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole48 belt80 | red 3404 green 3205 | log 397
+[ 420.1m] know 33 mining-productivity-2 83% | drill99 furn32 am7 lab24 depl220 roboport24 ghosts70 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal204 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole45 belt80 | red 3418 green 3219 | log 397
+[ 425.1m] know 33 mining-productivity-2 86% | drill99 furn32 am7 lab24 depl220 roboport24 ghosts52 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal207 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole45 belt80 | red 3435 green 3233 | log 397
+[ 430.1m] know 33 mining-productivity-2 89% | drill99 furn32 am7 lab24 depl220 roboport25 ghosts35 solar-panel6 | fe792 cu400 st998 iron-ore197 coal202 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole42 belt80 | red 3449 green 3248 | log 397
+[ 435.1m] know 33 mining-productivity-2 92% | drill99 furn32 am7 lab24 depl220 roboport25 ghosts14 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal202 stone1122 circ501 red0 green0 depl9 drill8 furn47 pole42 belt80 | red 3464 green 3263 | log 397
+[ 440.1m] know 33 mining-productivity-2 94% | drill99 furn32 am7 lab24 depl220 roboport25 solar-panel6 | fe792 cu400 st997 iron-ore197 coal200 stone1122 circ502 red0 green0 depl9 drill8 furn47 pole42 belt80 | red 3476 green 3277 | log 397
+[ 445.1m] know 33 mining-productivity-2 97% | drill99 furn32 am7 lab24 depl220 roboport25 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal208 stone1122 circ502 red0 green0 depl9 drill8 furn47 pole42 belt80 | red 3490 green 3291 | log 397
+[ 449.1m] research fast-inserter
+[ 450.1m] research logistics-2
+[ 450.1m] know 35 logistics-2 0% | drill99 furn32 am7 lab24 depl220 roboport25 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal204 stone1122 circ502 red0 green0 depl9 drill8 furn47 pole42 belt80 | red 3515 green 3305 | log 397
+[ 454.1m] research advanced-material-processing
+[ 455.1m] THE MERISTEM LAYS 54 54 loop: rest things 0
+[ 455.1m] THE MERISTEM LAYS 55 55 loop: robot frames things 2
+[ 455.1m] know 36 advanced-material-processing 77% | drill99 furn32 am7 lab24 depl220 roboport25 ghosts1 solar-panel6 | fe790 cu400 st998 iron-ore197 coal204 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole42 belt80 | red 3621 green 3384 | log 400
+[ 456.1m] research stone-wall
+[ 457.1m] research military
+[ 458.1m] research research-speed-2
+[ 460.1m] know 39 research-speed-2 58% | drill99 furn32 am7 lab24 depl220 roboport25 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal210 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole42 belt80 | red 3760 green 3496 | log 400
+[ 462.1m] research toolbelt
+[ 464.1m] research solar-energy
+[ 465.1m] know 41 solar-energy 29% | drill99 furn32 am7 lab24 depl220 roboport25 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal196 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole42 belt80 | red 3940 green 3648 | log 400
+[ 468.1m] research physical-projectile-damage-1
+[ 470.1m] research weapon-shooting-speed-1
+[ 470.1m] know 43 weapon-shooting-speed-1 0% | drill99 furn32 am7 lab24 depl220 roboport25 solar-panel6 | fe792 cu400 st998 iron-ore197 coal198 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole42 belt80 | red 4065 green 3780 | log 400
+[ 472.1m] research military-2
+[ 473.1m] research physical-projectile-damage-2
+[ 475.1m] know 45 physical-projectile-damage-2 35% | drill99 furn32 am7 lab24 depl220 roboport25 solar-panel6 | fe789 cu400 st1000 iron-ore197 coal210 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole42 belt80 | red 4180 green 3885 | log 400
+[ 480.1m] know 45 physical-projectile-damage-2 93% | drill99 furn32 am7 lab24 depl220 roboport25 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal202 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole42 belt80 | red 4292 green 3997 | log 400
+[ 481.1m] research weapon-shooting-speed-2
+[ 482.1m] THE MERISTEM LAYS 56 56 loop: rest things 0
+[ 482.1m] THE MERISTEM LAYS 57 57 loop: robots things 2
+[ 484.1m] THE MERISTEM LAYS 58 58 loop: rest things 0
+[ 484.1m] THE MERISTEM LAYS 59 59 loop: poles things 2
+[ 485.1m] THE MERISTEM LAYS 60 60 loop: wait things 0
+[ 485.1m] THE MERISTEM LAYS 44 44 loop: rest things 0
+[ 485.1m] THE MERISTEM LAYS 45 45 loop: steel chests things 2
+[ 485.1m] THE MERISTEM LAYS 46 46 loop: rest things 0
+[ 485.1m] THE MERISTEM LAYS 47 47 loop: provider chests things 0
+[ 485.1m] THE MERISTEM LAYS 48 48 loop: rest things 0
+[ 485.1m] THE MERISTEM LAYS 49 49 loop: turrets things 0
+[ 485.1m] THE MERISTEM LAYS 50 50 loop: rest things 0
+[ 485.1m] THE MERISTEM LAYS 51 51 loop: poles things 0
+[ 485.1m] THE MERISTEM LAYS 52 52 loop: rest things 0
+[ 485.1m] THE MERISTEM LAYS 53 53 loop: roboports things 0
+[ 485.1m] THE MERISTEM LAYS 54 54 loop: rest things 0
+[ 485.1m] THE MERISTEM LAYS 55 55 loop: robot frames things 0
+[ 485.1m] know 46 weapon-shooting-speed-2 45% | drill99 furn32 am7 lab24 depl220 roboport25 solar-panel6 | fe788 cu400 st989 iron-ore197 coal214 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole53 belt80 | red 4389 green 4096 | log 425
+[ 490.1m] know 46 weapon-shooting-speed-2 72% | drill99 furn32 am7 lab24 depl220 roboport25 solar-panel6 | fe792 cu400 st998 iron-ore197 coal208 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole53 belt80 | red 4435 green 4152 | log 425
+[ 495.1m] research circuit-network
+[ 495.1m] know 47 circuit-network 0% | drill99 furn32 am7 lab24 depl220 roboport25 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal216 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole53 belt80 | red 4524 green 4241 | log 425
+[ 498.1m] research railway
+[ 500.1m] know 48 railway 82% | drill99 furn32 am7 lab24 depl220 roboport25 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal216 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole53 belt80 | red 4688 green 4380 | log 425
+[ 501.1m] research landfill
+[ 502.1m] research concrete
+[ 505.1m] know 50 concrete 46% | drill99 furn32 am7 lab24 depl220 roboport25 solar-panel6 | fe790 cu399 st1000 iron-ore197 coal216 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole53 belt80 | red 4868 green 4532 | log 425
+[ 509.1m] research lamp
+[ 510.1m] research radar
+[ 510.1m] know 52 radar 0% | drill99 furn32 am7 lab24 depl220 roboport25 solar-panel6 | fe792 cu400 st1000 iron-ore197 coal216 stone1122 circ500 red0 green0 depl9 drill8 furn47 pole53 belt80 | red 5048 green 4680 | log 425
+[ 511.1m] research repair-pack
+[ 512.1m] research heavy-armor
+[ 512.1m] THE MERISTEM LAYS 56 56 loop: rest things 0
+[ 513.1m] research military-science-pack
+[ 513.1m] THE MERISTEM LAYS 57 57 loop: robots things 2
+[ 514.1m] research advanced-combinators
+[ 514.1m] THE MERISTEM LAYS 58 58 loop: rest things 0
+[ 514.1m] THE MERISTEM LAYS 59 59 loop: poles things 2
+[ 515.1m] know 56 advanced-combinators 42% | drill99 furn32 am7 lab24 depl221 roboport28 ghosts628 solar-panel6 | fe792 cu400 st992 iron-ore197 coal207 stone1122 circ499 red0 green0 depl8 drill8 furn47 pole30 belt80 | red 5224 green 4832 | log 445
+[ 517.1m] research flammables
+[ 518.1m] research automobilism
+[ 519.1m] THE MERISTEM LAYS 60 60 loop: wait things 0
+[ 519.1m] THE MERISTEM LAYS 44 44 loop: rest things 0
+[ 520.1m] THE MERISTEM LAYS 45 45 loop: steel chests things 2
+[ 520.1m] THE MERISTEM LAYS 46 46 loop: rest things 0
+[ 520.1m] THE MERISTEM LAYS 47 47 loop: provider chests things 0
+[ 520.1m] THE MERISTEM LAYS 48 48 loop: rest things 0
+[ 520.1m] THE MERISTEM LAYS 49 49 loop: turrets things 0
+[ 520.1m] THE MERISTEM LAYS 50 50 loop: rest things 0
+[ 520.1m] THE MERISTEM LAYS 51 51 loop: poles things 0
+[ 520.1m] know 58 automobilism 70% | drill99 furn32 am7 lab24 depl241 roboport28 ghosts496 solar-panel6 | fe780 cu400 st1000 iron-ore197 coal216 stone1146 circ401 red0 green0 depl2 drill8 furn47 pole45 belt80 | red 5275 green 4906 | log 459
+[ 521.1m] THE MERISTEM LAYS 52 52 loop: rest things 0
+[ 521.1m] THE MERISTEM LAYS 53 53 loop: roboports things 2
+[ 523.1m] research braking-force-1
+[ 525.1m] know 59 braking-force-1 0% | drill99 furn32 am7 lab24 depl293 roboport28 ghosts343 solar-panel6 | fe779 cu400 st994 iron-ore197 coal202 stone1146 circ133 red0 green0 depl0 drill8 furn47 pole2 belt80 | red 5291 green 4922 | log 473
+[ 530.1m] know 59 braking-force-1 1% | drill99 furn32 am7 lab24 depl331 roboport31 ghosts285 solar-panel6 | fe811 cu400 st968 iron-ore197 coal204 stone1146 circ0 red0 green0 depl9 drill8 furn47 pole2 belt80 | red 5300 green 4929 | log 474
+[ 535.1m] know 59 braking-force-1 31% | drill99 furn32 am7 lab24 depl337 roboport32 ghosts260 gun-turret4 solar-panel6 | fe888 cu400 st1000 iron-ore197 coal202 stone1146 circ86 red0 green0 depl9 drill8 furn47 pole0 belt80 | red 5352 green 4986 | log 475
+[ 540.1m] know 59 braking-force-1 90% | drill99 furn32 am7 lab24 depl337 roboport33 ghosts240 gun-turret4 solar-panel6 | fe1072 cu400 st1000 iron-ore197 coal202 stone1146 circ201 red0 green0 depl9 drill8 furn47 pole0 belt80 | red 5405 green 5038 | log 475
+[ 542.1m] research electric-energy-distribution-2
+[ 545.1m] know 60 electric-energy-distribution-2 17% | drill99 furn32 am7 lab24 depl337 roboport33 ghosts232 gun-turret4 solar-panel6 | fe1262 cu400 st1000 iron-ore197 coal195 stone1146 circ340 red0 green0 depl9 drill8 furn47 pole0 belt80 | red 5422 green 5045 | log 476
+[ 550.1m] know 60 electric-energy-distribution-2 17% | drill99 furn32 am7 lab24 depl337 roboport34 ghosts215 gun-turret4 solar-panel6 | fe1417 cu400 st1000 iron-ore197 coal212 stone1146 circ500 red0 green0 depl9 drill8 furn47 pole0 belt80 | red 5422 green 5045 | log 493
+[ 555.1m] know 60 electric-energy-distribution-2 26% | drill99 furn32 am7 lab24 depl337 roboport34 ghosts211 gun-turret4 solar-panel6 | fe1554 cu400 st1000 iron-ore197 coal210 stone1146 circ500 red0 green0 depl9 drill8 furn47 pole0 belt80 | red 5450 green 5078 | log 508
+[ 560.1m] know 60 electric-energy-distribution-2 26% | drill99 furn26 am7 lab24 depl337 roboport32 ghosts329 gun-turret4 solar-panel5 | fe1554 cu0 st1000 iron-ore0 coal0 stone940 circ500 red0 green0 depl8 drill8 furn0 pole0 belt32 | red 5450 green 5078 | log 509
+[ 565.1m] know 60 electric-energy-distribution-2 26% | drill99 furn26 am7 lab24 depl337 roboport32 ghosts323 gun-turret4 solar-panel5 | fe1554 cu0 st1000 iron-ore0 coal0 stone940 circ500 red0 green0 depl8 drill8 furn0 pole0 belt32 | red 5450 green 5078 | log 509
+[ 570.1m] know 60 electric-energy-distribution-2 26% | drill99 furn26 am7 lab24 depl337 roboport32 ghosts323 gun-turret4 solar-panel5 | fe1554 cu0 st1000 iron-ore0 coal0 stone940 circ500 red0 green0 depl8 drill8 furn0 pole0 belt32 | red 5450 green 5078 | log 509

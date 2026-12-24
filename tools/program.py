@@ -11,7 +11,7 @@ import seed
 from seed import BENCHES, LIMIT, AUTO, M, Part, bench_at
 
 ON = True                # False plays the older way: the player lays the organs (run.growth)
-import territory, robots
+import territory, robots, prospect
 STANDING = territory.STANDING    # what the mall goes on making when the tape has run out: the next cell of the territory
 FIRST = 10               # pages 1 to 9 are cells
 STEM = (10, 9)           # the meristem's deployer
@@ -246,7 +246,9 @@ LAP = [("rest", {}, {}),
        ("rest", {}, {}),
        ("provider chests", {0: CHESTS}, {"passive-provider-chest": 12}),
        ("rest", {}, {}),
-       ("turrets", {0: ("gun-turret", {"iron-plate": 40, "copper-plate": 20, "iron-gear-wheel": 20}, 12)}, {"gun-turret": 8}),
+       ("turrets", {0: ("gun-turret", {"iron-plate": 40, "copper-plate": 20, "iron-gear-wheel": 20}, 24)}, {"gun-turret": 20}),
+       ("rest", {}, {}),
+       ("home guard", {}, {}),      # drawn again every lap: what biters took comes back
        ("rest", {}, {}),
        ("poles", {0: POLES}, {"medium-electric-pole": 50}),
        ("rest", {}, {}),
@@ -259,7 +261,8 @@ LAP = [("rest", {}, {}),
        ("poles", {0: POLES}, {"medium-electric-pole": 50}),
        ("wait", {}, {})]
 # what the territory takes may keep a stock from ever reaching its number: these pages also end when the raw thing is spent
-SPENT = {"provider chests": {"steel-chest": 1}, "builders": {"flying-robot-frame": 1}, "robots": {"flying-robot-frame": 1}}
+GUARD = [(-25, -20), (10, -37), (-62, 18), (6, 84)]      # posts of four turrets round the home: the oil, the north, the west, the south
+SPENT = {"roboports": {"advanced-circuit": 1}, "provider chests": {"steel-chest": 1}, "builders": {"flying-robot-frame": 1}, "robots": {"flying-robot-frame": 1}}
 LOW = {"passive-provider-chest": 6, "gun-turret": 5, "logistic-robot": 5, "construction-robot": 2, "roboport": 1}
 
 
@@ -270,7 +273,10 @@ def program():
     pages = []
     loop = FIRST + len(B)
     assert loop == territory.LOOP, loop
-    turns = [(f"loop: {n}", Cell(), t, w, HANDS0 if n == "rest" else None) for n, t, w in LAP]
+    guard = Cell()
+    for i, (x, y) in enumerate(GUARD):
+        guard.merge(prospect.post(), x, y, f"guard{i}_")
+    turns = [(f"loop: {n}", guard if n == "home guard" else Cell(), t, w, HANDS0 if n == "rest" else None) for n, t, w in LAP]
     for k, (name, c, trades, _, cut) in enumerate(B + turns):
         nxt = B[k + 1][3] if k + 1 < len(B) else STANDING
         p = Cell()
