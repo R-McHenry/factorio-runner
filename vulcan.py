@@ -67,6 +67,18 @@ for y in (-221, -218, -214, -211):
             try: V.add(g, 'solar-panel', x, y); n += 1
             except Clash: pass
 V.autopole(g); print('panels', n)
+# ---- the silo there: its maker, the silo, the chest of its parts; more panels
+g = 'v_silomaker'; V.add(g, A2, -106, -254, recipe='rocket-silo'); ask(g, -102, -254, steel_plate=200, concrete=200, pipe=100, processing_unit=100, electric_engine_unit=100); hand(g, -104, -254, 'E', 'fast-inserter', **ing('rocket-silo'))
+hand(g, -108, -254, 'E', **limit('rocket-silo', 1)); give(g, -109, -254); V.autopole(g)
+g = 'v_silo'; V.add(g, 'rocket-silo', -88, -252, recipe='rocket-part', use_transitional_requests=True)
+ask(g, -82, -252, processing_unit=60, low_density_structure=60, rocket_fuel=60); hand(g, -83, -252, 'E', 'fast-inserter'); V.autopole(g)
+g = 'v_solar2'; n = 0
+for y in (-207, -204, -201, -198, -195):
+    for x in range(-118, -85, 3):
+        if n < 42:
+            try: V.add(g, 'solar-panel', x, y); n += 1
+            except Clash: pass
+V.autopole(g); print('panels2', n)
 for k in V.groups:
     if k != 'kit': V.write(k); print(k, dict(Counter(V.ents[e]['name'] for e in V.groups[k])), V.unpowered(k) or '')
 print('nets', [len(v) for v in V.nets().values()])

@@ -1,0 +1,1504 @@
+fkp 3 cu4
+w 0 copper kit/10 kit/12
+w 0 copper kit/10 plant/87
+w 0 copper kit/10 kit/11
+w 0 copper kit/11 kit/12
+w 0 copper kit/11 kit/13
+w 0 copper kit/12 kit/15
+w 0 copper kit/12 kit/13
+w 0 copper kit/12 kit/14
+w 0 copper kit/13 ports/157
+w 0 copper kit/13 kit/14
+w 0 copper kit/14 kit/16
+w 0 copper kit/14 kit/15
+w 0 copper kit/14 ports/157
+w 0 copper kit/15 kit/16
+w 0 copper kit/15 mall_a/117
+w 0 copper plant/87 plant/88
+w 0 copper plant/88 plant/89
+w 0 copper plant/89 plant/90
+w 0 copper plant/90 plant/91
+w 0 copper mall_a/117 mall_a/120
+w 0 copper mall_a/117 mall_a/118
+w 0 copper mall_a/118 shop/971
+w 0 copper mall_a/118 mall_a/119
+w 0 copper mall_a/118 mall_a/120
+w 0 copper mall_a/119 sci1/749
+w 0 copper mall_a/119 ports/155
+w 0 copper mall_a/120 shop/971
+w 0 copper kiln/137 mall_a/120
+w 0 copper kiln/137 lab1/152
+w 0 copper kiln/137 kiln/138
+w 0 copper kiln/137 port5/1187
+w 0 copper kiln/138 solid/3544
+w 0 copper kiln/138 port5/1187
+w 0 copper lab1/152 lab1/153
+w 0 copper lab1/152 lab1/154
+w 0 copper lab1/153 mall_b/447
+w 0 copper lab1/153 lab1/154
+w 0 copper lab1/154 m_belt/451
+w 0 copper lab1/154 labs2/732
+w 0 copper lab1/154 mall_b/447
+w 0 copper ports/155 sci1/749
+w 0 copper ports/155 sci1/750
+w 0 copper ports/155 ports/156
+w 0 copper ports/156 sci1/750
+w 0 copper ports/157 ports/158
+w 0 copper ports/158 ports/159
+w 0 copper fe1/170 fe1/171
+w 0 copper fe1/170 fe_mine1/432
+w 0 copper fe1/170 fe2/786
+w 0 copper co1/410 ports/159
+w 0 copper co1/410 steel/982
+w 0 copper co1/410 fe_main/436
+w 0 copper co1/410 co1/411
+w 0 copper co1/411 steel/983
+w 0 copper co1/411 co1/412
+w 0 copper co1/411 pipebelt/963
+w 0 copper co1/412 co1/413
+w 0 copper co1/412 coal2/2676
+w 0 copper co1/413 co2/416
+w 0 copper co1/414 ports/159
+w 0 copper co1/414 co1/415
+w 0 copper co1/415 fe1/171
+w 0 copper co1/415 fe1/170
+w 0 copper co1/415 fe2/787
+w 0 copper co2/416 co3/1171
+w 0 copper co2/416 coal2/2676
+w 0 copper co2/416 co3/1172
+w 0 copper fe_m1/431 ports/159
+w 0 copper fe_m1/431 ironout/3105
+w 0 copper fe_m1/431 ports/158
+w 0 copper fe_mine1/432 fe_mine1/434
+w 0 copper fe_mine1/432 fe_mine1/433
+w 0 copper fe_mine1/433 fe_mine1/434
+w 0 copper fe_mine1/433 fe_mine1/435
+w 0 copper fe_mine1/434 fe_mine2/762
+w 0 copper fe_mine1/434 fe_mine1/435
+w 0 copper fe_mine1/435 fe_mine2/761
+w 0 copper fe_main/436 pipebelt/963
+w 0 copper fe_main/436 ports/159
+w 0 copper fe_main/436 steel/982
+w 0 copper mall_b/446 ports/155
+w 0 copper mall_b/446 ports/156
+w 0 copper mall_b/447 stone/715
+w 0 copper m_belt/451 stone/715
+w 0 copper m_belt/451 mall_b/447
+w 0 copper cu1/521 cu_mine1/706
+w 0 copper cu1/521 cu2/856
+w 0 copper cu1/521 cu1/705
+w 0 copper cu1/521 cu1/522
+w 0 copper cu1/522 cu1/705
+w 0 copper cu1/522 cu2/857
+w 0 copper cu1/705 fe1/170
+w 0 copper cu_mine1/706 cu_mine1/707
+w 0 copper cu_mine1/706 port4/752
+w 0 copper cu_mine1/707 cu_mine1/709
+w 0 copper cu_mine1/707 cu_mine1/708
+w 0 copper cu_mine1/707 port4/752
+w 0 copper cu_mine1/708 cu_mine2/773
+w 0 copper cu_mine1/708 cu_mine1/709
+w 0 copper cu_mine1/709 cu_mine1/710
+w 0 copper cu_mine1/710 cu_mine2/774
+w 0 copper cu_main/711 kit/15
+w 0 copper cu_main/711 kit/16
+w 0 copper stone/715 stone/716
+w 0 copper stone/716 stone/717
+w 0 copper labs2/732 stone/715
+w 0 copper labs2/732 labs2/733
+w 0 copper labs2/732 labs3/2288
+w 0 copper labs2/733 stone/715
+w 0 copper labs2/733 labs3/2288
+w 0 copper fe_mine2/761 fe_mine2/764
+w 0 copper fe_mine2/761 fe_mine2/762
+w 0 copper fe_mine2/761 steam2/3622
+w 0 copper fe_mine2/761 fe_mine2/763
+w 0 copper fe_mine2/762 st2_mine/2275
+w 0 copper fe_mine2/762 fe_mine2/763
+w 0 copper fe_mine2/763 fe_mine2/764
+w 0 copper fe_mine2/763 st2_mine/2275
+w 0 copper fe_mine2/763 st2_mine/2279
+w 0 copper cu_mine2/773 st2_c/2101
+w 0 copper cu_mine2/773 cu_mine2/776
+w 0 copper cu_mine2/773 st2_c/2100
+w 0 copper cu_mine2/774 cu_mine2/775
+w 0 copper cu_mine2/774 cu_top/2640
+w 0 copper cu_mine2/775 cu_top/2640
+w 0 copper cu_mine2/776 st2_c/2100
+w 0 copper fe2/786 fe3/821
+w 0 copper fe2/786 fe2/787
+w 0 copper fe2/787 fe3/822
+w 0 copper fe3/821 fe3/822
+w 0 copper cu2/856 cu_mine1/706
+w 0 copper cu2/856 cu2/857
+w 0 copper cu2/857 cu3/892
+w 0 copper cu3/891 cu3/892
+w 0 copper cu3/891 cu_mine1/707
+w 0 copper cu3/891 cu_mine1/709
+w 0 copper circ1/925 circ3/943
+w 0 copper circ1/925 ports/158
+w 0 copper circ1/925 circ2/934
+w 0 copper circ1/925 fe_main/436
+w 0 copper circ1/926 kit/13
+w 0 copper circ1/926 ports/157
+w 0 copper circ2/934 circ3/943
+w 0 copper circ2/934 cu_main/711
+w 0 copper circ3/943 circ3/944
+w 0 copper circ3/943 circ4/952
+w 0 copper circ3/944 circ4/952
+w 0 copper circ3/944 circ4/953
+w 0 copper circ4/952 circ4/953
+w 0 copper gearbelt/962 ports/159
+w 0 copper gearbelt/962 ironout/3105
+w 0 copper gearbelt/962 ports/158
+w 0 copper steel/982 steel/983
+w 0 copper co3/1171 coal2/2675
+w 0 copper co3/1171 co3/1173
+w 0 copper co3/1171 co3/1172
+w 0 copper co3/1172 co3/1173
+w 0 copper co3/1173 coal2/2675
+w 0 copper co3/1173 co3/1174
+w 0 copper co3/1174 co3/1175
+w 0 copper brick/1185 stone/716
+w 0 copper brick/1185 stone/717
+w 0 copper port5/1187 solid/3544
+w 0 copper port5/1187 solid/3545
+w 0 copper crude/1391 kiln/138
+w 0 copper crude/1391 crude/1392
+w 0 copper crude/1392 crude/1393
+w 0 copper crude/1393 sulfur/1394
+w 0 copper sulfur/1394 sulfur/1395
+w 0 copper sulfur/1395 sulfur/1397
+w 0 copper sulfur/1395 sulfur/1396
+w 0 copper sulfur/1396 sulfur/1397
+w 0 copper plastic/1398 pu2/3635
+w 0 copper plastic/1398 sulfur/1397
+w 0 copper plastic/1398 plastic/1399
+w 0 copper plastic/1399 pu2/3635
+w 0 copper redc/1429 sci1/749
+w 0 copper redc/1429 sci1/750
+w 0 copper redc/1429 redc/1430
+w 0 copper adv/1597 concrete/1773
+w 0 copper adv/1597 plastic/1399
+w 0 copper adv/1598 sulfur/1394
+w 0 copper adv/1598 sulfur/1396
+w 0 copper fuel/1609 port6/1618
+w 0 copper fuel/1609 sulfur/1397
+w 0 copper fuel/1609 sulfur/1396
+w 0 copper acid/1616 sulfur/1395
+w 0 copper acid/1616 sulfur/1396
+w 0 copper port6/1618 port6/1619
+w 0 copper port6/1619 port6/1620
+w 0 copper port6/1619 robots/1677
+w 0 copper port6/1620 robots/1677
+w 0 copper port6/1620 silo/2311
+w 0 copper parts/1676 port6/1619
+w 0 copper parts/1676 port6/1618
+w 0 copper robots/1677 robots/1678
+w 0 copper robots/1678 robots/1680
+w 0 copper robots/1678 robots/1679
+w 0 copper robots/1679 robots/1680
+w 0 copper concrete/1773 concrete/1774
+w 0 copper concrete/1773 concrete/1775
+w 0 copper concrete/1774 fuel2/2307
+w 0 copper concrete/1774 concrete/1775
+w 0 copper concrete/1775 fuel2/2307
+w 0 copper concrete/1775 kitworks/3134
+w 0 copper concrete/1775 plastic2/3176
+w 0 copper st2_a/1855 st2_a/1890
+w 0 copper st2_a/1855 st2_a/1856
+w 0 copper st2_a/1856 st2_a/1891
+w 0 copper st2_a/1890 st2_a/1891
+w 0 copper st2_a/1890 st2_a/1925
+w 0 copper st2_a/1891 st2_a/1926
+w 0 copper st2_a/1925 st2_a/1926
+w 0 copper st2_a/1925 st2_mine/2280
+w 0 copper st2_a/1926 st2_mine/2280
+w 0 copper st2_c/2030 st2_c/2065
+w 0 copper st2_c/2030 st2_mine/2280
+w 0 copper st2_c/2030 st2_c/2031
+w 0 copper st2_c/2031 st2_c/2066
+w 0 copper st2_c/2065 st2_c/2066
+w 0 copper st2_c/2065 st2_c/2100
+w 0 copper st2_c/2100 st2_c/2101
+w 0 copper st2_mine/2275 st2_mine/2279
+w 0 copper st2_mine/2277 st2_mine/2278
+w 0 copper fuel2/2307 plastic2/3176
+w 0 copper silo/2311 silo/2312
+w 0 copper silo/2311 silo/2313
+w 0 copper silo/2312 silo/2313
+w 0 copper fe_mine3/2361 st2_mine/2279
+w 0 copper fe_mine3/2361 fe_west/2607
+w 0 copper fe_mine3/2361 st2_mine/2275
+w 0 copper fe_west/2590 st2_a/1925
+w 0 copper fe_west/2590 fe_west/2591
+w 0 copper fe_west/2591 fe_west/2592
+w 0 copper fe_west/2592 fe_west/2593
+w 0 copper fe_west/2593 fe_west/2594
+w 0 copper fe_west/2594 fe_west/2595
+w 0 copper fe_west/2595 fe_west/2596
+w 0 copper fe_west/2596 fe_west/2597
+w 0 copper fe_west/2597 fe_west/2598
+w 0 copper fe_west/2598 fe_west/2599
+w 0 copper fe_west/2599 fe_west/2600
+w 0 copper fe_west/2600 fe_west/2601
+w 0 copper fe_west/2601 fe_west/2602
+w 0 copper fe_west/2602 fe_west/2603
+w 0 copper fe_west/2602 fe_west/2604
+w 0 copper fe_west/2602 fe_west/2605
+w 0 copper fe_west/2603 fe_west/2606
+w 0 copper fe_west/2604 fe_west/2605
+w 0 copper fe_west/2605 fe_west/2606
+w 0 copper fe_west/2607 st2_mine/2278
+w 0 copper fe_west/2607 st2_mine/2277
+w 0 copper cu_smelt/2799 silo/2313
+w 0 copper cu_smelt/2799 cu_smelt/2800
+w 0 copper cu_smelt/2800 cu_smelt/2801
+w 0 copper cu_smelt/2800 greens/3030
+w 0 copper cu_smelt/2801 greens/3030
+w 0 copper cu_smelt/2801 cu_smelt/2808
+w 0 copper cu_smelt/2801 cu_smelt/2802
+w 0 copper cu_smelt/2801 cu_smelt/2807
+w 0 copper cu_smelt/2802 greens/3029
+w 0 copper cu_smelt/2802 cu_smelt/2803
+w 0 copper cu_smelt/2802 cu_smelt/2806
+w 0 copper cu_smelt/2803 cu_smelt/2810
+w 0 copper cu_smelt/2803 cu_smelt/2806
+w 0 copper cu_smelt/2803 greens/3028
+w 0 copper cu_smelt/2806 ldsworks/2952
+w 0 copper cu_smelt/2806 cu_smelt/2810
+w 0 copper cu_smelt/2806 cu_smelt/2807
+w 0 copper cu_north/2917 cu_smelt/2803
+w 0 copper cu_north/2917 cu_north/2918
+w 0 copper cu_north/2918 cu_north/2919
+w 0 copper cu_north/2919 cu_north/2920
+w 0 copper cu_north/2920 cu_north/2921
+w 0 copper cu_north/2921 cu_north/2922
+w 0 copper cu_north/2922 cu_north/2923
+w 0 copper cu_north/2923 cu_north/2924
+w 0 copper cu_north/2924 cu_north/2925
+w 0 copper cu_north/2925 cu_north/2926
+w 0 copper cu_north/2926 cu_north/2927
+w 0 copper cu_north/2927 cu_north/2928
+w 0 copper cu_north/2928 cu_north/2929
+w 0 copper cu_north/2928 cu_north/2933
+w 0 copper cu_north/2929 cu_north/2930
+w 0 copper cu_north/2929 cu_north/2933
+w 0 copper cu_north/2930 cu_north/2932
+w 0 copper cu_north/2930 cu_north/2931
+w 0 copper cu_north/2931 cu_north/2934
+w 0 copper cu_north/2931 cu_north/2932
+w 0 copper cu_north/2932 cu_north/2934
+w 0 copper ldsworks/2952 ldsworks/2953
+w 0 copper ldsworks/2953 ldsworks/2955
+w 0 copper ldsworks/2953 ldsworks/2954
+w 0 copper ldsworks/2954 ldsworks/2955
+w 0 copper engworks/2990 engworks/2991
+w 0 copper engworks/2990 ldsworks/2954
+w 0 copper engworks/2991 engworks/2993
+w 0 copper engworks/2991 engworks/2992
+w 0 copper engworks/2992 engworks/2993
+w 0 copper blueworks/2994 engworks/2993
+w 0 copper blueworks/2994 blueworks/2995
+w 0 copper labs4/3021 labs4/3022
+w 0 copper labs4/3021 ldsworks/2954
+w 0 copper labs4/3022 labs4/3023
+w 0 copper labs4/3023 labs4/3024
+w 0 copper labs4/3023 labs4/3025
+w 0 copper labs4/3024 labs4/3027
+w 0 copper labs4/3024 labs4/3026
+w 0 copper labs4/3026 labs4/3027
+w 0 copper greens/3028 greens/3029
+w 0 copper greens/3028 greens/3096
+w 0 copper greens/3028 greens/3092
+w 0 copper greens/3028 greens/3087
+w 0 copper greens/3029 greens/3094
+w 0 copper greens/3029 greens/3090
+w 0 copper greens/3029 greens/3087
+w 0 copper greens/3030 greens/3091
+w 0 copper greens/3030 greens/3095
+w 0 copper greens/3087 greens/3089
+w 0 copper greens/3087 greens/3090
+w 0 copper greens/3087 greens/3088
+w 0 copper greens/3088 greens/3091
+w 0 copper greens/3088 greens/3093
+w 0 copper greens/3089 port8/3140
+w 0 copper greens/3090 greens/3094
+w 0 copper greens/3090 greens/3092
+w 0 copper greens/3091 greens/3095
+w 0 copper greens/3091 greens/3093
+w 0 copper greens/3092 greens/3096
+w 0 copper greens/3092 port8/3140
+w 0 copper kitworks/3134 pu2/3634
+w 0 copper kitworks/3134 kitworks/3138
+w 0 copper kitworks/3134 kitworks/3137
+w 0 copper kitworks/3135 pu2/3633
+w 0 copper kitworks/3135 robots/1677
+w 0 copper kitworks/3135 robots/1680
+w 0 copper kitworks/3136 robots/1679
+w 0 copper kitworks/3136 robots/1678
+w 0 copper kitworks/3137 port9/3142
+w 0 copper kitworks/3137 kitworks/3138
+w 0 copper kitworks/3138 pu2/3634
+w 0 copper port9/3142 utility/3512
+w 0 copper port9/3142 port9/3143
+w 0 copper port9/3143 utility/3512
+w 0 copper plastic2/3176 plastic2/3177
+w 0 copper plastic2/3177 reds2/3488
+w 0 copper steam/3437 steel/983
+w 0 copper steam/3437 steam/3438
+w 0 copper steam/3438 steam/3440
+w 0 copper steam/3438 steam/3442
+w 0 copper steam/3438 steam/3439
+w 0 copper steam/3439 steam/3442
+w 0 copper steam/3439 steam/3441
+w 0 copper steam/3439 steam/3440
+w 0 copper steam/3439 steam2/3619
+w 0 copper steam/3440 steam/3441
+w 0 copper steam/3440 steam2/3613
+w 0 copper steam/3441 steam2/3619
+w 0 copper steam/3444 steam2/3622
+w 0 copper steam/3444 steam2/3616
+w 0 copper steam/3444 steam/3445
+w 0 copper reds2/3488 reds2/3489
+w 0 copper reds2/3489 reds2/3491
+w 0 copper reds2/3489 reds2/3490
+w 0 copper reds2/3490 reds2/3491
+w 0 copper reds2/3491 reds2/3492
+w 0 copper reds2/3492 reds2/3493
+w 0 copper reds2/3493 reds2/3494
+w 0 copper utility/3512 utility/3513
+w 0 copper solid/3545 solid/3546
+w 0 copper steam2/3613 steam2/3614
+w 0 copper steam2/3614 steam2/3618
+w 0 copper steam2/3614 steam2/3615
+w 0 copper steam2/3615 steam2/3618
+w 0 copper steam2/3616 steam2/3617
+w 0 copper steam2/3616 steam2/3622
+w 0 copper steam2/3619 steam2/3620
+w 0 copper steam2/3620 steam2/3621
+w 0 copper pu2/3633 robots/1680
+w 0 copper iron2p/3640 iron2p/3648
+w 0 copper iron2p/3640 iron2p/3651
+w 0 copper iron2p/3641 iron2p/3642
+w 0 copper iron2p/3642 iron2p/3650
+w 0 copper iron2p/3642 iron2p/3643
+w 0 copper iron2p/3643 iron2p/3644
+w 0 copper iron2p/3644 iron2p/3645
+w 0 copper iron2p/3644 iron2p/3652
+w 0 copper iron2p/3645 iron2p/3646
+w 0 copper iron2p/3646 iron2p/3647
+w 0 copper iron2p/3646 iron2p/3649
+w 0 copper iron2p/3648 iron2p/3651
+w 0 copper iron2/3967 iron2p/3640
+w 0 copper iron2/3967 iron2/3976
+w 0 copper iron2/3967 iron2/3968
+w 0 copper iron2/3967 iron2/3977
+w 0 copper iron2/3967 iron2/3969
+w 0 copper iron2/3968 iron2/3972
+w 0 copper iron2/3968 iron2/3975
+w 0 copper iron2/3968 iron2/3970
+w 0 copper iron2/3969 iron2/3978
+w 0 copper iron2/3969 iron2/3977
+w 0 copper iron2/3969 iron2/3973
+w 0 copper iron2/3969 iron2/3974
+w 0 copper iron2/3970 iron2/3972
+w 0 copper iron2/3970 iron2/3988
+w 0 copper iron2/3970 iron2/3987
+w 0 copper iron2/3970 iron2/3975
+w 0 copper iron2/3971 iron2p/3640
+w 0 copper iron2/3971 iron2p/3651
+w 0 copper iron2/3972 iron2/3987
+w 0 copper iron2/3974 iron2/3978
+w 0 copper iron2/3975 iron2/3976
+w 0 copper iron2/3975 iron2/3988
+w 0 copper iron2/3975 steel3/4029
+w 0 copper iron2/3979 iron2/3980
+w 0 copper iron2/3979 iron2p/3647
+w 0 copper iron2/3980 iron2/3981
+w 0 copper iron2/3981 iron2/3982
+w 0 copper iron2/3982 iron2/3986
+w 0 copper iron2/3982 iron2/3985
+w 0 copper iron2/3982 iron2/3983
+w 0 copper iron2/3983 iron2/3984
+w 0 copper iron2/3983 iron2/3986
+w 0 copper iron2/3984 iron2/3985
+w 0 copper iron2/3988 steel3/4029
+w 0 copper steel3/4029 steel3/4030
+w 0 copper steel3/4030 steel3/4031
+w 0 copper steel3/4031 steel3/4032
+w 0 copper steel3/4032 steel3/4033
+w 0 copper cu4p/4040 iron2p/3647
+w 0 copper cu4p/4040 cu4p/4041
+w 0 copper cu4p/4041 cu4p/4053
+w 0 copper cu4p/4041 cu4p/4042
+w 0 copper cu4p/4042 cu4p/4043
+w 0 copper cu4p/4043 cu4p/4052
+w 0 copper cu4p/4043 cu4p/4044
+w 0 copper cu4p/4044 cu4p/4045
+w 0 copper cu4p/4045 cu4p/4054
+w 0 copper cu4p/4045 cu4p/4046
+w 0 copper cu4p/4046 cu4p/4047
+w 0 copper cu4p/4047 cu4p/4048
+w 0 copper cu4p/4047 cu4p/4055
+w 0 copper cu4p/4048 cu4p/4049
+w 0 copper cu4p/4048 cu4p/4056
+w 0 copper cu4p/4049 cu4p/4050
+w 0 copper cu4p/4050 cu4p/4051
+w 0 copper cu4p/4056 cu4p/4057
+w 0 copper cu4/4729 cu4/4730
+w 0 copper cu4/4729 cu4p/4050
+w 0 copper cu4/4729 cu4/4733
+w 0 copper cu4/4729 cu4p/4051
+w 0 copper cu4/4730 cu4/4731
+w 0 copper cu4/4731 cu4/4732
+w 0 copper cu4/4733 cu4/4734
+w 0 copper cu4/4733 cu4p/4051
+w 0 copper cu4/4734 cu4/4735
+w 0 copper cu4/4735 cu4/4736
+w 0 copper cu4/4736 cu4/4737
+w 0 copper cu4/4738 iron2/3976
+w 0 copper cu4/4738 cu4/4739
+w 0 copper cu4/4739 cu4/4740
+w 0 copper cu4/4740 cu4/4749
+w 0 copper cu4/4740 cu4/4743
+w 0 copper cu4/4740 cu4/4741
+w 0 copper cu4/4740 cu4/4751
+w 0 copper cu4/4741 cu4/4746
+w 0 copper cu4/4741 cu4/4752
+w 0 copper cu4/4741 cu4/4750
+w 0 copper cu4/4741 cu4/4742
+w 0 copper cu4/4742 cu4/4753
+w 0 copper cu4/4742 cu4/4748
+w 0 copper cu4/4742 cu4/4744
+w 0 copper cu4/4743 cu4/4754
+w 0 copper cu4/4743 cu4/4747
+w 0 copper cu4/4743 cu4/4745
+w 0 copper cu4/4743 cu4/4751
+w 0 copper cu4/4744 cu4/4746
+w 0 copper cu4/4746 cu4/4752
+w 0 copper cu4/4749 cu4/4750
+w 0 copper cu4/4749 cu4/4754
+w 0 copper cu4/4750 cu4/4753
+e kit/10 medium-electric-pole 8,11
+e kit/11 medium-electric-pole 10,14
+e kit/12 medium-electric-pole 14,14
+e kit/13 medium-electric-pole 10,18
+e kit/14 medium-electric-pole 14,18
+e kit/15 medium-electric-pole 21,13
+e kit/16 medium-electric-pole 21,17
+e plant/87 medium-electric-pole 0,8
+e plant/88 medium-electric-pole -6,6
+e plant/89 medium-electric-pole -12,1
+e plant/90 medium-electric-pole -12,-7
+e plant/91 medium-electric-pole -12,-11
+e mall_a/117 medium-electric-pole 25,5
+e mall_a/118 medium-electric-pole 31,5
+e mall_a/119 medium-electric-pole 35,10
+e mall_a/120 medium-electric-pole 25,0
+e kiln/137 medium-electric-pole 25,-9
+e kiln/138 medium-electric-pole 22,-13
+e lab1/152 medium-electric-pole 33,-8
+e lab1/153 medium-electric-pole 38,-8
+e lab1/154 medium-electric-pole 41,-8
+e ports/155 medium-electric-pole 43,10
+e ports/156 medium-electric-pole 47,10
+e ports/157 medium-electric-pole 10,25
+e ports/158 medium-electric-pole 10,33
+e ports/159 medium-electric-pole 10,39
+e fe1/170 medium-electric-pole -11,53
+e fe1/171 medium-electric-pole -6,53
+e co1/410 medium-electric-pole 18,42
+e co1/411 medium-electric-pole 26,45
+e co1/412 medium-electric-pole 32,48
+e co1/413 medium-electric-pole 32,52
+e co1/414 medium-electric-pole 3,44
+e co1/415 medium-electric-pole -3,50
+e co2/416 medium-electric-pole 41,52
+e fe_m1/431 medium-electric-pole 4,33
+e fe_mine1/432 medium-electric-pole -11,61
+e fe_mine1/433 medium-electric-pole -11,63
+e fe_mine1/434 medium-electric-pole -14,69
+e fe_mine1/435 medium-electric-pole -6,69
+e fe_main/436 medium-electric-pole 18,40
+e mall_b/446 medium-electric-pole 42,4
+e mall_b/447 medium-electric-pole 41,-6
+e m_belt/451 medium-electric-pole 41,-5
+e cu1/521 medium-electric-pole -26,53
+e cu1/522 medium-electric-pole -21,53
+e cu1/705 medium-electric-pole -18,53
+e cu_mine1/706 medium-electric-pole -31,46
+e cu_mine1/707 medium-electric-pole -34,38
+e cu_mine1/708 medium-electric-pole -40,38
+e cu_mine1/709 medium-electric-pole -34,34
+e cu_mine1/710 medium-electric-pole -40,28
+e cu_main/711 medium-electric-pole 21,22
+e stone/715 medium-electric-pole 49,-6
+e stone/716 medium-electric-pole 58,-6
+e stone/717 medium-electric-pole 62,-6
+e labs2/732 medium-electric-pole 48,-12
+e labs2/733 medium-electric-pole 48,-13
+e sci1/749 medium-electric-pole 37,16
+e sci1/750 medium-electric-pole 42,11
+e port4/752 medium-electric-pole -36,46
+e fe_mine2/761 medium-electric-pole -6,78
+e fe_mine2/762 medium-electric-pole -14,78
+e fe_mine2/763 medium-electric-pole -14,81
+e fe_mine2/764 medium-electric-pole -6,81
+e cu_mine2/773 medium-electric-pole -49,38
+e cu_mine2/774 medium-electric-pole -49,28
+e cu_mine2/775 medium-electric-pole -52,28
+e cu_mine2/776 medium-electric-pole -52,38
+e fe2/786 medium-electric-pole -11,44
+e fe2/787 medium-electric-pole -6,44
+e fe3/821 medium-electric-pole -11,35
+e fe3/822 medium-electric-pole -6,35
+e cu2/856 medium-electric-pole -26,44
+e cu2/857 medium-electric-pole -21,44
+e cu3/891 medium-electric-pole -26,35
+e cu3/892 medium-electric-pole -21,35
+e circ1/925 medium-electric-pole 17,34
+e circ1/926 medium-electric-pole 11,25
+e circ2/934 medium-electric-pole 18,30
+e circ3/943 medium-electric-pole 24,30
+e circ3/944 medium-electric-pole 28,32
+e circ4/952 medium-electric-pole 30,32
+e circ4/953 medium-electric-pole 30,30
+e gearbelt/962 medium-electric-pole 11,39
+e pipebelt/963 medium-electric-pole 26,40
+e shop/971 medium-electric-pole 31,-1
+e steel/982 medium-electric-pole 17,48
+e steel/983 medium-electric-pole 22,48
+e co3/1171 medium-electric-pole 47,54
+e co3/1172 medium-electric-pole 47,57
+e co3/1173 medium-electric-pole 51,50
+e co3/1174 medium-electric-pole 57,54
+e co3/1175 medium-electric-pole 57,57
+e brick/1185 medium-electric-pole 58,-12
+e port5/1187 medium-electric-pole 24,-17
+e crude/1391 medium-electric-pole 15,-12
+e crude/1392 medium-electric-pole 10,-12
+e crude/1393 medium-electric-pole 7,-19
+e sulfur/1394 medium-electric-pole 9,-27
+e sulfur/1395 medium-electric-pole 15,-33
+e sulfur/1396 medium-electric-pole 15,-35
+e sulfur/1397 medium-electric-pole 15,-37
+e plastic/1398 medium-electric-pole 24,-37
+e plastic/1399 medium-electric-pole 26,-35
+e redc/1429 medium-electric-pole 43,18
+e redc/1430 medium-electric-pole 47,22
+e adv/1597 medium-electric-pole 34,-35
+e adv/1598 medium-electric-pole 6,-35
+e fuel/1609 medium-electric-pole 15,-41
+e acid/1616 medium-electric-pole 16,-35
+e port6/1618 medium-electric-pole 18,-49
+e port6/1619 medium-electric-pole 23,-56
+e port6/1620 medium-electric-pole 24,-58
+e parts/1676 medium-electric-pole 18,-50
+e robots/1677 medium-electric-pole 31,-56
+e robots/1678 medium-electric-pole 37,-54
+e robots/1679 medium-electric-pole 40,-55
+e robots/1680 medium-electric-pole 36,-51
+e concrete/1773 medium-electric-pole 42,-35
+e concrete/1774 medium-electric-pole 44,-35
+e concrete/1775 medium-electric-pole 45,-36
+e st2_a/1855 medium-electric-pole -50,95
+e st2_a/1856 medium-electric-pole -45,95
+e st2_a/1890 medium-electric-pole -50,86
+e st2_a/1891 medium-electric-pole -45,86
+e st2_a/1925 medium-electric-pole -50,77
+e st2_a/1926 medium-electric-pole -45,77
+e st2_c/2030 medium-electric-pole -50,64
+e st2_c/2031 medium-electric-pole -45,64
+e st2_c/2065 medium-electric-pole -50,55
+e st2_c/2066 medium-electric-pole -45,55
+e st2_c/2100 medium-electric-pole -50,46
+e st2_c/2101 medium-electric-pole -45,46
+e st2_mine/2275 medium-electric-pole -21,78
+e st2_mine/2277 medium-electric-pole -31,74
+e st2_mine/2278 medium-electric-pole -31,80
+e st2_mine/2279 medium-electric-pole -21,80
+e st2_mine/2280 medium-electric-pole -50,71
+e labs3/2288 medium-electric-pole 48,-17
+e fuel2/2307 medium-electric-pole 50,-30
+e silo/2311 medium-electric-pole 17,-63
+e silo/2312 medium-electric-pole 15,-63
+e silo/2313 medium-electric-pole 15,-67
+e fe_mine3/2361 medium-electric-pole -22,81
+e fe_west/2590 medium-electric-pole -58,77
+e fe_west/2591 medium-electric-pole -66,77
+e fe_west/2592 medium-electric-pole -74,77
+e fe_west/2593 medium-electric-pole -82,77
+e fe_west/2594 medium-electric-pole -90,77
+e fe_west/2595 medium-electric-pole -98,77
+e fe_west/2596 medium-electric-pole -106,77
+e fe_west/2597 medium-electric-pole -114,77
+e fe_west/2598 medium-electric-pole -122,77
+e fe_west/2599 medium-electric-pole -130,77
+e fe_west/2600 medium-electric-pole -138,77
+e fe_west/2601 medium-electric-pole -140,77
+e fe_west/2602 medium-electric-pole -147,78
+e fe_west/2603 medium-electric-pole -147,85
+e fe_west/2604 medium-electric-pole -151,71
+e fe_west/2605 medium-electric-pole -151,78
+e fe_west/2606 medium-electric-pole -151,85
+e fe_west/2607 medium-electric-pole -30,80
+e cu_top/2640 medium-electric-pole -53,28
+e coal2/2675 medium-electric-pole 49,49
+e coal2/2676 medium-electric-pole 40,46
+e cu_smelt/2799 medium-electric-pole 18,-75
+e cu_smelt/2800 medium-electric-pole 20,-83
+e cu_smelt/2801 medium-electric-pole 26,-89
+e cu_smelt/2802 medium-electric-pole 26,-98
+e cu_smelt/2803 medium-electric-pole 26,-103
+e cu_smelt/2806 medium-electric-pole 34,-99
+e cu_smelt/2807 medium-electric-pole 34,-90
+e cu_smelt/2808 medium-electric-pole 26,-91
+e cu_smelt/2810 medium-electric-pole 34,-102
+e cu_north/2917 medium-electric-pole 26,-111
+e cu_north/2918 medium-electric-pole 26,-119
+e cu_north/2919 medium-electric-pole 26,-127
+e cu_north/2920 medium-electric-pole 26,-135
+e cu_north/2921 medium-electric-pole 26,-143
+e cu_north/2922 medium-electric-pole 26,-151
+e cu_north/2923 medium-electric-pole 26,-159
+e cu_north/2924 medium-electric-pole 26,-167
+e cu_north/2925 medium-electric-pole 26,-175
+e cu_north/2926 medium-electric-pole 26,-183
+e cu_north/2927 medium-electric-pole 26,-191
+e cu_north/2928 medium-electric-pole 26,-199
+e cu_north/2929 medium-electric-pole 26,-202
+e cu_north/2930 medium-electric-pole 26,-211
+e cu_north/2931 medium-electric-pole 26,-218
+e cu_north/2932 medium-electric-pole 22,-211
+e cu_north/2933 medium-electric-pole 22,-202
+e cu_north/2934 medium-electric-pole 22,-218
+e ldsworks/2952 medium-electric-pole 43,-99
+e ldsworks/2953 medium-electric-pole 49,-97
+e ldsworks/2954 medium-electric-pole 52,-98
+e ldsworks/2955 medium-electric-pole 48,-94
+e engworks/2990 medium-electric-pole 52,-106
+e engworks/2991 medium-electric-pole 52,-112
+e engworks/2992 medium-electric-pole 53,-115
+e engworks/2993 medium-electric-pole 49,-111
+e blueworks/2994 medium-electric-pole 40,-111
+e blueworks/2995 medium-electric-pole 36,-115
+e labs4/3021 medium-electric-pole 58,-95
+e labs4/3022 medium-electric-pole 59,-87
+e labs4/3023 medium-electric-pole 59,-78
+e labs4/3024 medium-electric-pole 65,-77
+e labs4/3025 medium-electric-pole 55,-78
+e labs4/3026 medium-electric-pole 69,-77
+e labs4/3027 medium-electric-pole 65,-73
+e greens/3028 medium-electric-pole 20,-101
+e greens/3029 medium-electric-pole 20,-98
+e greens/3030 medium-electric-pole 20,-89
+e greens/3087 medium-electric-pole 12,-97
+e greens/3088 medium-electric-pole 10,-90
+e greens/3089 medium-electric-pole 10,-102
+e greens/3090 medium-electric-pole 16,-97
+e greens/3091 medium-electric-pole 16,-89
+e greens/3092 medium-electric-pole 16,-103
+e greens/3093 medium-electric-pole 10,-89
+e greens/3094 medium-electric-pole 16,-95
+e greens/3095 medium-electric-pole 20,-91
+e greens/3096 medium-electric-pole 20,-103
+e ironout/3105 medium-electric-pole 4,34
+e kitworks/3134 medium-electric-pole 45,-44
+e kitworks/3135 medium-electric-pole 32,-51
+e kitworks/3136 medium-electric-pole 42,-59
+e kitworks/3137 medium-electric-pole 47,-45
+e kitworks/3138 medium-electric-pole 41,-44
+e port8/3140 medium-electric-pole 8,-101
+e port9/3142 medium-electric-pole 55,-45
+e port9/3143 medium-electric-pole 59,-45
+e plastic2/3176 medium-electric-pole 53,-33
+e plastic2/3177 medium-electric-pole 59,-33
+e steam/3437 medium-electric-pole 22,56
+e steam/3438 medium-electric-pole 19,63
+e steam/3439 medium-electric-pole 21,69
+e steam/3440 medium-electric-pole 19,72
+e steam/3441 medium-electric-pole 21,70
+e steam/3442 medium-electric-pole 21,63
+e steam/3444 medium-electric-pole 6,72
+e steam/3445 medium-electric-pole 6,63
+e reds2/3488 medium-electric-pole 68,-33
+e reds2/3489 medium-electric-pole 74,-35
+e reds2/3490 medium-electric-pole 77,-34
+e reds2/3491 medium-electric-pole 73,-38
+e reds2/3492 medium-electric-pole 73,-47
+e reds2/3493 medium-electric-pole 73,-56
+e reds2/3494 medium-electric-pole 77,-56
+e utility/3512 medium-electric-pole 55,-52
+e utility/3513 medium-electric-pole 59,-56
+e solid/3544 medium-electric-pole 21,-21
+e solid/3545 medium-electric-pole 31,-20
+e solid/3546 medium-electric-pole 34,-20
+e steam2/3613 medium-electric-pole 19,79
+e steam2/3614 medium-electric-pole 21,84
+e steam2/3615 medium-electric-pole 19,90
+e steam2/3616 medium-electric-pole 6,79
+e steam2/3617 medium-electric-pole 6,88
+e steam2/3618 medium-electric-pole 21,90
+e steam2/3619 medium-electric-pole 29,73
+e steam2/3620 medium-electric-pole 34,79
+e steam2/3621 medium-electric-pole 34,88
+e steam2/3622 medium-electric-pole 2,79
+e pu2/3633 medium-electric-pole 31,-46
+e pu2/3634 medium-electric-pole 39,-44
+e pu2/3635 medium-electric-pole 24,-40
+e iron2p/3640 big-electric-pole 106,-36
+e iron2p/3641 big-electric-pole 133,-38
+e iron2p/3642 big-electric-pole 155,-38
+e iron2p/3643 big-electric-pole 182,-38
+e iron2p/3644 big-electric-pole 204,-38
+e iron2p/3645 big-electric-pole 231,-38
+e iron2p/3646 big-electric-pole 253,-38
+e iron2p/3647 big-electric-pole 270,-38
+e iron2p/3648 big-electric-pole 100,-28
+e iron2p/3649 medium-electric-pole 252,-40
+e iron2p/3650 medium-electric-pole 156,-38
+e iron2p/3651 medium-electric-pole 105,-35
+e iron2p/3652 medium-electric-pole 204,-37
+e iron2/3967 medium-electric-pole 106,-45
+e iron2/3968 medium-electric-pole 113,-45
+e iron2/3969 medium-electric-pole 97,-45
+e iron2/3970 medium-electric-pole 118,-45
+e iron2/3971 medium-electric-pole 105,-38
+e iron2/3972 medium-electric-pole 114,-39
+e iron2/3973 medium-electric-pole 96,-39
+e iron2/3974 medium-electric-pole 91,-48
+e iron2/3975 medium-electric-pole 114,-53
+e iron2/3976 medium-electric-pole 105,-53
+e iron2/3977 medium-electric-pole 104,-45
+e iron2/3978 medium-electric-pole 97,-51
+e iron2/3979 medium-electric-pole 273,-44
+e iron2/3980 medium-electric-pole 279,-42
+e iron2/3981 medium-electric-pole 282,-50
+e iron2/3982 medium-electric-pole 291,-50
+e iron2/3983 medium-electric-pole 291,-42
+e iron2/3984 medium-electric-pole 300,-42
+e iron2/3985 medium-electric-pole 300,-50
+e iron2/3986 medium-electric-pole 290,-42
+e iron2/3987 medium-electric-pole 117,-39
+e iron2/3988 medium-electric-pole 117,-53
+e steel3/4029 medium-electric-pole 123,-53
+e steel3/4030 medium-electric-pole 132,-53
+e steel3/4031 medium-electric-pole 140,-53
+e steel3/4032 medium-electric-pole 148,-53
+e steel3/4033 medium-electric-pole 152,-53
+e cu4p/4040 big-electric-pole 270,-66
+e cu4p/4041 big-electric-pole 292,-84
+e cu4p/4042 big-electric-pole 310,-104
+e cu4p/4043 big-electric-pole 322,-131
+e cu4p/4044 big-electric-pole 348,-146
+e cu4p/4045 big-electric-pole 377,-146
+e cu4p/4046 big-electric-pole 406,-146
+e cu4p/4047 big-electric-pole 435,-146
+e cu4p/4048 big-electric-pole 464,-146
+e cu4p/4049 big-electric-pole 493,-146
+e cu4p/4050 big-electric-pole 518,-153
+e cu4p/4051 medium-electric-pole 521,-153
+e cu4p/4052 medium-electric-pole 325,-131
+e cu4p/4053 medium-electric-pole 297,-84
+e cu4p/4054 medium-electric-pole 376,-152
+e cu4p/4055 medium-electric-pole 432,-152
+e cu4p/4056 medium-electric-pole 471,-151
+e cu4p/4057 medium-electric-pole 472,-152
+e cu4/4058 transport-belt 557,-143 W
+e cu4/4059 transport-belt 556,-143 W
+e cu4/4060 transport-belt 555,-143 W
+e cu4/4061 transport-belt 554,-143 W
+e cu4/4062 transport-belt 553,-143 W
+e cu4/4063 transport-belt 552,-143 W
+e cu4/4064 transport-belt 551,-143 W
+e cu4/4065 transport-belt 550,-143 W
+e cu4/4066 transport-belt 549,-143 W
+e cu4/4067 transport-belt 548,-143 W
+e cu4/4068 transport-belt 547,-143 W
+e cu4/4069 transport-belt 546,-143 W
+e cu4/4070 transport-belt 545,-143 W
+e cu4/4071 transport-belt 544,-143 W
+e cu4/4072 transport-belt 543,-143 W
+e cu4/4073 transport-belt 542,-143 W
+e cu4/4074 transport-belt 541,-143 W
+e cu4/4075 transport-belt 540,-143 W
+e cu4/4076 transport-belt 539,-143 W
+e cu4/4077 transport-belt 538,-143 W
+e cu4/4078 transport-belt 537,-143 W
+e cu4/4079 transport-belt 536,-143 W
+e cu4/4080 transport-belt 535,-143 W
+e cu4/4081 transport-belt 534,-143 W
+e cu4/4082 transport-belt 533,-143 W
+e cu4/4083 transport-belt 532,-143 W
+e cu4/4084 transport-belt 531,-143 W
+e cu4/4085 transport-belt 530,-143 W
+e cu4/4086 transport-belt 529,-143 W
+e cu4/4087 transport-belt 528,-143 W
+e cu4/4088 transport-belt 527,-143 W
+e cu4/4089 transport-belt 526,-143 W
+e cu4/4090 transport-belt 525,-143 W
+e cu4/4091 transport-belt 524,-143 W
+e cu4/4092 transport-belt 523,-143 W
+e cu4/4093 transport-belt 522,-143 W
+e cu4/4094 transport-belt 521,-143 W
+e cu4/4095 transport-belt 520,-143 W
+e cu4/4096 transport-belt 519,-143 W
+e cu4/4097 transport-belt 518,-143 W
+e cu4/4098 transport-belt 517,-143 W
+e cu4/4099 transport-belt 516,-143 W
+e cu4/4100 transport-belt 515,-143 W
+e cu4/4101 transport-belt 514,-143 W
+e cu4/4102 transport-belt 513,-143 W
+e cu4/4103 transport-belt 512,-143
+e cu4/4104 transport-belt 512,-144
+e cu4/4105 transport-belt 512,-145
+e cu4/4106 transport-belt 512,-146
+e cu4/4107 transport-belt 512,-147
+e cu4/4108 transport-belt 512,-148
+e cu4/4109 transport-belt 512,-149
+e cu4/4110 transport-belt 512,-150 W
+e cu4/4111 transport-belt 511,-150 W
+e cu4/4112 transport-belt 510,-150 W
+e cu4/4113 transport-belt 509,-150 W
+e cu4/4114 transport-belt 508,-150 W
+e cu4/4115 transport-belt 507,-150 W
+e cu4/4116 transport-belt 506,-150 W
+e cu4/4117 transport-belt 505,-150 W
+e cu4/4118 transport-belt 504,-150 W
+e cu4/4119 transport-belt 503,-150 W
+e cu4/4120 transport-belt 502,-150 W
+e cu4/4121 transport-belt 501,-150 W
+e cu4/4122 transport-belt 500,-150 W
+e cu4/4123 transport-belt 499,-150 W
+e cu4/4124 transport-belt 498,-150 W
+e cu4/4125 transport-belt 497,-150 W
+e cu4/4126 transport-belt 496,-150 W
+e cu4/4127 transport-belt 495,-150 W
+e cu4/4128 transport-belt 494,-150 W
+e cu4/4129 transport-belt 493,-150 W
+e cu4/4130 transport-belt 492,-150 W
+e cu4/4131 transport-belt 491,-150 W
+e cu4/4132 transport-belt 490,-150 W
+e cu4/4133 transport-belt 489,-150 W
+e cu4/4134 transport-belt 488,-150 W
+e cu4/4135 transport-belt 487,-150 W
+e cu4/4136 transport-belt 486,-150 W
+e cu4/4137 transport-belt 485,-150 W
+e cu4/4138 transport-belt 484,-150 W
+e cu4/4139 transport-belt 483,-150 W
+e cu4/4140 transport-belt 482,-150 W
+e cu4/4141 transport-belt 481,-150 W
+e cu4/4142 transport-belt 480,-150 W
+e cu4/4143 transport-belt 479,-150 W
+e cu4/4144 transport-belt 478,-150 W
+e cu4/4145 transport-belt 477,-150 W
+e cu4/4146 transport-belt 476,-150 W
+e cu4/4147 transport-belt 475,-150 W
+e cu4/4148 transport-belt 474,-150 W
+e cu4/4149 transport-belt 473,-150 W
+e cu4/4150 transport-belt 472,-150 W
+e cu4/4151 transport-belt 471,-150 W
+e cu4/4152 transport-belt 470,-150 W
+e cu4/4153 transport-belt 469,-150 W
+e cu4/4154 transport-belt 468,-150 W
+e cu4/4155 transport-belt 467,-150 W
+e cu4/4156 transport-belt 466,-150 W
+e cu4/4157 transport-belt 465,-150 W
+e cu4/4158 transport-belt 464,-150 W
+e cu4/4159 transport-belt 463,-150 W
+e cu4/4160 transport-belt 462,-150 W
+e cu4/4161 transport-belt 461,-150 W
+e cu4/4162 transport-belt 460,-150 W
+e cu4/4163 transport-belt 459,-150 W
+e cu4/4164 transport-belt 458,-150 W
+e cu4/4165 transport-belt 457,-150 W
+e cu4/4166 transport-belt 456,-150 W
+e cu4/4167 transport-belt 455,-150 W
+e cu4/4168 transport-belt 454,-150 W
+e cu4/4169 transport-belt 453,-150 W
+e cu4/4170 transport-belt 452,-150 W
+e cu4/4171 transport-belt 451,-150 W
+e cu4/4172 transport-belt 450,-150 W
+e cu4/4173 transport-belt 449,-150 W
+e cu4/4174 transport-belt 448,-150 W
+e cu4/4175 transport-belt 447,-150 W
+e cu4/4176 transport-belt 446,-150 W
+e cu4/4177 transport-belt 445,-150 W
+e cu4/4178 transport-belt 444,-150 W
+e cu4/4179 transport-belt 443,-150 W
+e cu4/4180 transport-belt 442,-150 W
+e cu4/4181 transport-belt 441,-150 W
+e cu4/4182 transport-belt 440,-150 W
+e cu4/4183 transport-belt 439,-150 W
+e cu4/4184 transport-belt 438,-150 W
+e cu4/4185 transport-belt 437,-150 W
+e cu4/4186 transport-belt 436,-150 W
+e cu4/4187 transport-belt 435,-150 W
+e cu4/4188 transport-belt 434,-150 W
+e cu4/4189 transport-belt 433,-150 W
+e cu4/4190 transport-belt 432,-150 W
+e cu4/4191 transport-belt 431,-150 W
+e cu4/4192 transport-belt 430,-150 W
+e cu4/4193 transport-belt 429,-150 W
+e cu4/4194 transport-belt 428,-150 W
+e cu4/4195 transport-belt 427,-150 W
+e cu4/4196 transport-belt 426,-150 W
+e cu4/4197 transport-belt 425,-150 W
+e cu4/4198 transport-belt 424,-150 W
+e cu4/4199 transport-belt 423,-150 W
+e cu4/4200 transport-belt 422,-150 W
+e cu4/4201 transport-belt 421,-150 W
+e cu4/4202 transport-belt 420,-150 W
+e cu4/4203 transport-belt 419,-150 W
+e cu4/4204 transport-belt 418,-150 W
+e cu4/4205 transport-belt 417,-150 W
+e cu4/4206 transport-belt 416,-150 W
+e cu4/4207 transport-belt 415,-150 W
+e cu4/4208 transport-belt 414,-150 W
+e cu4/4209 transport-belt 413,-150 W
+e cu4/4210 transport-belt 412,-150 W
+e cu4/4211 transport-belt 411,-150 W
+e cu4/4212 transport-belt 410,-150 W
+e cu4/4213 transport-belt 409,-150 W
+e cu4/4214 transport-belt 408,-150 W
+e cu4/4215 transport-belt 407,-150 W
+e cu4/4216 transport-belt 406,-150 W
+e cu4/4217 transport-belt 405,-150 W
+e cu4/4218 transport-belt 404,-150 W
+e cu4/4219 transport-belt 403,-150 W
+e cu4/4220 transport-belt 402,-150 W
+e cu4/4221 transport-belt 401,-150 W
+e cu4/4222 transport-belt 400,-150 W
+e cu4/4223 transport-belt 399,-150 W
+e cu4/4224 transport-belt 398,-150 W
+e cu4/4225 transport-belt 397,-150 W
+e cu4/4226 transport-belt 396,-150 W
+e cu4/4227 transport-belt 395,-150 W
+e cu4/4228 transport-belt 394,-150 W
+e cu4/4229 transport-belt 393,-150 W
+e cu4/4230 transport-belt 392,-150 W
+e cu4/4231 transport-belt 391,-150 W
+e cu4/4232 transport-belt 390,-150 W
+e cu4/4233 transport-belt 389,-150 W
+e cu4/4234 transport-belt 388,-150 W
+e cu4/4235 transport-belt 387,-150 W
+e cu4/4236 transport-belt 386,-150 W
+e cu4/4237 transport-belt 385,-150 W
+e cu4/4238 transport-belt 384,-150 W
+e cu4/4239 transport-belt 383,-150 W
+e cu4/4240 transport-belt 382,-150 W
+e cu4/4241 transport-belt 381,-150 W
+e cu4/4242 transport-belt 380,-150 W
+e cu4/4243 transport-belt 379,-150 W
+e cu4/4244 transport-belt 378,-150 W
+e cu4/4245 transport-belt 377,-150 W
+e cu4/4246 transport-belt 376,-150 W
+e cu4/4247 transport-belt 375,-150 W
+e cu4/4248 transport-belt 374,-150 W
+e cu4/4249 transport-belt 373,-150 W
+e cu4/4250 transport-belt 372,-150 W
+e cu4/4251 transport-belt 371,-150 W
+e cu4/4252 transport-belt 370,-150 W
+e cu4/4253 transport-belt 369,-150 W
+e cu4/4254 transport-belt 368,-150 W
+e cu4/4255 transport-belt 367,-150 W
+e cu4/4256 transport-belt 366,-150 W
+e cu4/4257 transport-belt 365,-150 W
+e cu4/4258 transport-belt 364,-150 W
+e cu4/4259 transport-belt 363,-150 W
+e cu4/4260 transport-belt 362,-150 W
+e cu4/4261 transport-belt 361,-150 W
+e cu4/4262 transport-belt 360,-150 W
+e cu4/4263 transport-belt 359,-150 W
+e cu4/4264 transport-belt 358,-150 W
+e cu4/4265 transport-belt 357,-150 W
+e cu4/4266 transport-belt 356,-150 W
+e cu4/4267 transport-belt 355,-150 W
+e cu4/4268 transport-belt 354,-150 W
+e cu4/4269 transport-belt 353,-150 W
+e cu4/4270 transport-belt 352,-150 W
+e cu4/4271 transport-belt 351,-150 W
+e cu4/4272 transport-belt 350,-150 W
+e cu4/4273 transport-belt 349,-150 W
+e cu4/4274 transport-belt 348,-150 W
+e cu4/4275 transport-belt 347,-150 W
+e cu4/4276 transport-belt 346,-150 W
+e cu4/4277 transport-belt 345,-150 W
+e cu4/4278 transport-belt 344,-150 W
+e cu4/4279 transport-belt 343,-150 W
+e cu4/4280 transport-belt 342,-150 W
+e cu4/4281 transport-belt 341,-150 W
+e cu4/4282 transport-belt 340,-150 W
+e cu4/4283 transport-belt 339,-150 W
+e cu4/4284 transport-belt 338,-150 W
+e cu4/4285 transport-belt 337,-150 W
+e cu4/4286 transport-belt 336,-150 W
+e cu4/4287 transport-belt 335,-150 W
+e cu4/4288 transport-belt 334,-150 W
+e cu4/4289 transport-belt 333,-150 W
+e cu4/4290 transport-belt 332,-150 W
+e cu4/4291 transport-belt 331,-150 W
+e cu4/4292 transport-belt 330,-150 W
+e cu4/4293 transport-belt 329,-150 W
+e cu4/4294 transport-belt 328,-150 W
+e cu4/4295 transport-belt 327,-150 W
+e cu4/4296 transport-belt 326,-150 W
+e cu4/4297 transport-belt 325,-150 W
+e cu4/4298 transport-belt 324,-150 W
+e cu4/4299 transport-belt 323,-150 W
+e cu4/4300 transport-belt 322,-150 W
+e cu4/4301 transport-belt 321,-150 W
+e cu4/4302 transport-belt 320,-150 W
+e cu4/4303 transport-belt 319,-150 W
+e cu4/4304 transport-belt 318,-150 W
+e cu4/4305 transport-belt 317,-150 W
+e cu4/4306 transport-belt 316,-150 W
+e cu4/4307 transport-belt 315,-150 S
+e cu4/4308 transport-belt 315,-149 S
+e cu4/4309 transport-belt 315,-148 S
+e cu4/4310 transport-belt 315,-147 S
+e cu4/4311 transport-belt 315,-146 S
+e cu4/4312 transport-belt 315,-145 S
+e cu4/4313 transport-belt 315,-144 S
+e cu4/4314 transport-belt 315,-143 S
+e cu4/4315 transport-belt 315,-142 S
+e cu4/4316 transport-belt 315,-141 S
+e cu4/4317 transport-belt 315,-140 S
+e cu4/4318 transport-belt 315,-139 S
+e cu4/4319 transport-belt 315,-138 S
+e cu4/4320 transport-belt 315,-137 S
+e cu4/4321 transport-belt 315,-136 S
+e cu4/4322 transport-belt 315,-135 S
+e cu4/4323 transport-belt 315,-134 S
+e cu4/4324 transport-belt 315,-133 S
+e cu4/4325 transport-belt 315,-132 S
+e cu4/4326 transport-belt 315,-131 S
+e cu4/4327 transport-belt 315,-130 S
+e cu4/4328 transport-belt 315,-129 S
+e cu4/4329 transport-belt 315,-128 S
+e cu4/4330 transport-belt 315,-127 S
+e cu4/4331 transport-belt 315,-126 S
+e cu4/4332 transport-belt 315,-125 S
+e cu4/4333 transport-belt 315,-124 S
+e cu4/4334 transport-belt 315,-123 S
+e cu4/4335 transport-belt 315,-122 S
+e cu4/4336 transport-belt 315,-121 S
+e cu4/4337 transport-belt 315,-120 S
+e cu4/4338 transport-belt 315,-119 S
+e cu4/4339 transport-belt 315,-118 S
+e cu4/4340 transport-belt 315,-117 S
+e cu4/4341 transport-belt 315,-116 S
+e cu4/4342 transport-belt 315,-115 S
+e cu4/4343 transport-belt 315,-114 S
+e cu4/4344 transport-belt 315,-113 S
+e cu4/4345 transport-belt 315,-112 S
+e cu4/4346 transport-belt 315,-111 S
+e cu4/4347 transport-belt 315,-110 S
+e cu4/4348 transport-belt 315,-109 S
+e cu4/4349 transport-belt 315,-108 S
+e cu4/4350 transport-belt 315,-107 S
+e cu4/4351 transport-belt 315,-106 S
+e cu4/4352 transport-belt 315,-105 S
+e cu4/4353 transport-belt 315,-104 S
+e cu4/4354 transport-belt 315,-103 S
+e cu4/4355 transport-belt 315,-102 S
+e cu4/4356 transport-belt 315,-101 S
+e cu4/4357 transport-belt 315,-100 S
+e cu4/4358 transport-belt 315,-99 S
+e cu4/4359 transport-belt 315,-98 S
+e cu4/4360 transport-belt 315,-97 S
+e cu4/4361 transport-belt 315,-96 S
+e cu4/4362 transport-belt 315,-95 S
+e cu4/4363 transport-belt 315,-94 S
+e cu4/4364 transport-belt 315,-93 S
+e cu4/4365 transport-belt 315,-92 S
+e cu4/4366 transport-belt 315,-91 S
+e cu4/4367 transport-belt 315,-90 S
+e cu4/4368 transport-belt 315,-89 S
+e cu4/4369 transport-belt 315,-88 S
+e cu4/4370 transport-belt 315,-87 S
+e cu4/4371 transport-belt 315,-86 S
+e cu4/4372 transport-belt 315,-85 S
+e cu4/4373 transport-belt 315,-84 S
+e cu4/4374 transport-belt 315,-83 S
+e cu4/4375 transport-belt 315,-82 S
+e cu4/4376 transport-belt 315,-81 S
+e cu4/4377 transport-belt 315,-80 S
+e cu4/4378 transport-belt 315,-79 S
+e cu4/4379 transport-belt 315,-78 S
+e cu4/4380 transport-belt 315,-77 S
+e cu4/4381 transport-belt 315,-76 S
+e cu4/4382 transport-belt 315,-75 S
+e cu4/4383 transport-belt 315,-74 S
+e cu4/4384 transport-belt 315,-73 S
+e cu4/4385 transport-belt 315,-72 W
+e cu4/4386 transport-belt 314,-72 W
+e cu4/4387 transport-belt 313,-72 W
+e cu4/4388 transport-belt 312,-72 W
+e cu4/4389 transport-belt 311,-72 W
+e cu4/4390 transport-belt 310,-72 W
+e cu4/4391 transport-belt 309,-72 W
+e cu4/4392 transport-belt 308,-72 W
+e cu4/4393 transport-belt 307,-72 W
+e cu4/4394 transport-belt 306,-72 W
+e cu4/4395 transport-belt 305,-72 W
+e cu4/4396 transport-belt 304,-72 W
+e cu4/4397 transport-belt 303,-72 W
+e cu4/4398 transport-belt 302,-72 W
+e cu4/4399 transport-belt 301,-72 W
+e cu4/4400 transport-belt 300,-72 W
+e cu4/4401 transport-belt 299,-72 W
+e cu4/4402 transport-belt 298,-72 W
+e cu4/4403 transport-belt 297,-72 W
+e cu4/4404 transport-belt 296,-72 W
+e cu4/4405 transport-belt 295,-72 W
+e cu4/4406 transport-belt 294,-72 W
+e cu4/4407 transport-belt 293,-72 W
+e cu4/4408 transport-belt 292,-72 W
+e cu4/4409 transport-belt 291,-72 W
+e cu4/4410 transport-belt 290,-72 W
+e cu4/4411 transport-belt 289,-72 W
+e cu4/4412 transport-belt 288,-72 W
+e cu4/4413 transport-belt 287,-72 W
+e cu4/4414 transport-belt 286,-72 W
+e cu4/4415 transport-belt 285,-72 W
+e cu4/4416 transport-belt 284,-72 W
+e cu4/4417 transport-belt 283,-72 W
+e cu4/4418 transport-belt 282,-72 W
+e cu4/4419 transport-belt 281,-72 W
+e cu4/4420 transport-belt 280,-72 W
+e cu4/4421 transport-belt 279,-72 W
+e cu4/4422 transport-belt 278,-72 W
+e cu4/4423 transport-belt 277,-72 W
+e cu4/4424 transport-belt 276,-72 W
+e cu4/4425 transport-belt 275,-72 W
+e cu4/4426 transport-belt 274,-72 W
+e cu4/4427 transport-belt 273,-72 W
+e cu4/4428 transport-belt 272,-72 W
+e cu4/4429 transport-belt 271,-72 W
+e cu4/4430 transport-belt 270,-72 W
+e cu4/4431 transport-belt 269,-72 W
+e cu4/4432 transport-belt 268,-72 W
+e cu4/4433 transport-belt 267,-72 W
+e cu4/4434 transport-belt 266,-72 W
+e cu4/4435 transport-belt 265,-72 W
+e cu4/4436 transport-belt 264,-72 W
+e cu4/4437 transport-belt 263,-72 W
+e cu4/4438 transport-belt 262,-72 W
+e cu4/4439 transport-belt 261,-72 W
+e cu4/4440 transport-belt 260,-72 W
+e cu4/4441 transport-belt 259,-72 W
+e cu4/4442 transport-belt 258,-72 W
+e cu4/4443 transport-belt 257,-72 W
+e cu4/4444 transport-belt 256,-72 W
+e cu4/4445 transport-belt 255,-72 W
+e cu4/4446 transport-belt 254,-72 W
+e cu4/4447 transport-belt 253,-72 W
+e cu4/4448 transport-belt 252,-72 W
+e cu4/4449 transport-belt 251,-72 W
+e cu4/4450 transport-belt 250,-72 W
+e cu4/4451 transport-belt 249,-72 W
+e cu4/4452 transport-belt 248,-72 W
+e cu4/4453 transport-belt 247,-72 W
+e cu4/4454 transport-belt 246,-72 W
+e cu4/4455 transport-belt 245,-72 W
+e cu4/4456 transport-belt 244,-72 W
+e cu4/4457 transport-belt 243,-72 W
+e cu4/4458 transport-belt 242,-72 W
+e cu4/4459 transport-belt 241,-72 W
+e cu4/4460 transport-belt 240,-72 W
+e cu4/4461 transport-belt 239,-72 W
+e cu4/4462 transport-belt 238,-72 W
+e cu4/4463 transport-belt 237,-72 W
+e cu4/4464 transport-belt 236,-72 W
+e cu4/4465 transport-belt 235,-72 W
+e cu4/4466 transport-belt 234,-72 W
+e cu4/4467 transport-belt 233,-72 W
+e cu4/4468 transport-belt 232,-72 W
+e cu4/4469 transport-belt 231,-72 W
+e cu4/4470 transport-belt 230,-72 W
+e cu4/4471 transport-belt 229,-72 W
+e cu4/4472 transport-belt 228,-72 W
+e cu4/4473 transport-belt 227,-72 W
+e cu4/4474 transport-belt 226,-72 W
+e cu4/4475 transport-belt 225,-72 W
+e cu4/4476 transport-belt 224,-72 W
+e cu4/4477 transport-belt 223,-72 W
+e cu4/4478 transport-belt 222,-72 W
+e cu4/4479 transport-belt 221,-72 W
+e cu4/4480 transport-belt 220,-72 W
+e cu4/4481 transport-belt 219,-72 W
+e cu4/4482 transport-belt 218,-72 W
+e cu4/4483 transport-belt 217,-72 W
+e cu4/4484 transport-belt 216,-72 W
+e cu4/4485 transport-belt 215,-72 W
+e cu4/4486 transport-belt 214,-72 W
+e cu4/4487 transport-belt 213,-72 W
+e cu4/4488 transport-belt 212,-72 W
+e cu4/4489 transport-belt 211,-72 W
+e cu4/4490 transport-belt 210,-72 W
+e cu4/4491 transport-belt 209,-72 W
+e cu4/4492 transport-belt 208,-72 W
+e cu4/4493 transport-belt 207,-72 W
+e cu4/4494 transport-belt 206,-72 W
+e cu4/4495 transport-belt 205,-72 W
+e cu4/4496 transport-belt 204,-72 W
+e cu4/4497 transport-belt 203,-72 W
+e cu4/4498 transport-belt 202,-72 W
+e cu4/4499 transport-belt 201,-72 W
+e cu4/4500 transport-belt 200,-72 W
+e cu4/4501 transport-belt 199,-72 W
+e cu4/4502 transport-belt 198,-72 W
+e cu4/4503 transport-belt 197,-72 W
+e cu4/4504 transport-belt 196,-72 W
+e cu4/4505 transport-belt 195,-72 W
+e cu4/4506 transport-belt 194,-72 W
+e cu4/4507 transport-belt 193,-72 W
+e cu4/4508 transport-belt 192,-72 W
+e cu4/4509 transport-belt 191,-72 W
+e cu4/4510 transport-belt 190,-72 W
+e cu4/4511 transport-belt 189,-72 W
+e cu4/4512 transport-belt 188,-72 W
+e cu4/4513 transport-belt 187,-72 W
+e cu4/4514 transport-belt 186,-72 W
+e cu4/4515 transport-belt 185,-72 W
+e cu4/4516 transport-belt 184,-72 W
+e cu4/4517 transport-belt 183,-72 W
+e cu4/4518 transport-belt 182,-72 W
+e cu4/4519 transport-belt 181,-72 W
+e cu4/4520 transport-belt 180,-72 W
+e cu4/4521 transport-belt 179,-72 W
+e cu4/4522 transport-belt 178,-72 W
+e cu4/4523 transport-belt 177,-72 W
+e cu4/4524 transport-belt 176,-72 W
+e cu4/4525 transport-belt 175,-72 W
+e cu4/4526 transport-belt 174,-72 W
+e cu4/4527 transport-belt 173,-72 W
+e cu4/4528 transport-belt 172,-72 W
+e cu4/4529 transport-belt 171,-72 W
+e cu4/4530 transport-belt 170,-72 W
+e cu4/4531 transport-belt 169,-72 W
+e cu4/4532 transport-belt 168,-72 W
+e cu4/4533 transport-belt 167,-72 W
+e cu4/4534 transport-belt 166,-72 W
+e cu4/4535 transport-belt 165,-72 W
+e cu4/4536 transport-belt 164,-72 W
+e cu4/4537 transport-belt 163,-72 W
+e cu4/4538 transport-belt 162,-72 W
+e cu4/4539 transport-belt 161,-72 W
+e cu4/4540 transport-belt 160,-72 W
+e cu4/4541 transport-belt 159,-72 W
+e cu4/4542 transport-belt 158,-72 W
+e cu4/4543 transport-belt 157,-72 W
+e cu4/4544 transport-belt 156,-72 W
+e cu4/4545 transport-belt 155,-72 W
+e cu4/4546 transport-belt 154,-72 W
+e cu4/4547 transport-belt 153,-72 W
+e cu4/4548 transport-belt 152,-72 W
+e cu4/4549 transport-belt 151,-72 W
+e cu4/4550 transport-belt 150,-72 W
+e cu4/4551 transport-belt 149,-72 W
+e cu4/4552 transport-belt 148,-72 W
+e cu4/4553 transport-belt 147,-72 W
+e cu4/4554 transport-belt 146,-72 W
+e cu4/4555 transport-belt 145,-72 W
+e cu4/4556 transport-belt 144,-72 W
+e cu4/4557 transport-belt 143,-72 W
+e cu4/4558 transport-belt 142,-72 W
+e cu4/4559 transport-belt 141,-72 W
+e cu4/4560 transport-belt 140,-72 W
+e cu4/4561 transport-belt 139,-72 W
+e cu4/4562 transport-belt 138,-72 W
+e cu4/4563 transport-belt 137,-72 W
+e cu4/4564 transport-belt 136,-72 W
+e cu4/4565 transport-belt 135,-72 W
+e cu4/4566 transport-belt 134,-72 W
+e cu4/4567 transport-belt 133,-72 W
+e cu4/4568 transport-belt 132,-72 W
+e cu4/4569 transport-belt 131,-72 W
+e cu4/4570 transport-belt 130,-72 W
+e cu4/4571 transport-belt 129,-72 W
+e cu4/4572 transport-belt 128,-72 W
+e cu4/4573 transport-belt 127,-72 W
+e cu4/4574 transport-belt 126,-72 W
+e cu4/4575 transport-belt 125,-72 W
+e cu4/4576 transport-belt 124,-72 W
+e cu4/4577 transport-belt 123,-72 W
+e cu4/4578 transport-belt 122,-72 W
+e cu4/4579 transport-belt 121,-72 W
+e cu4/4580 transport-belt 120,-72 W
+e cu4/4581 transport-belt 119,-72 W
+e cu4/4582 transport-belt 118,-72 W
+e cu4/4583 transport-belt 117,-72 W
+e cu4/4584 transport-belt 116,-72 W
+e cu4/4585 transport-belt 115,-72 W
+e cu4/4586 transport-belt 114,-72 W
+e cu4/4587 transport-belt 113,-72 W
+e cu4/4588 transport-belt 112,-72 W
+e cu4/4589 transport-belt 111,-72 W
+e cu4/4590 transport-belt 110,-72 W
+e cu4/4591 transport-belt 109,-72 W
+e cu4/4592 transport-belt 108,-72 W
+e cu4/4593 transport-belt 107,-72 W
+e cu4/4594 transport-belt 106,-72 W
+e cu4/4595 transport-belt 105,-72 W
+e cu4/4596 transport-belt 104,-72 W
+e cu4/4597 transport-belt 103,-72 W
+e cu4/4598 transport-belt 102,-72 W
+e cu4/4599 transport-belt 101,-72 W
+e cu4/4600 transport-belt 100,-72 W
+e cu4/4601 transport-belt 99,-72 W
+e cu4/4602 transport-belt 98,-72 W
+e cu4/4603 transport-belt 97,-72 W
+e cu4/4604 transport-belt 96,-72 W
+e cu4/4605 transport-belt 95,-72 W
+e cu4/4606 transport-belt 94,-72 W
+e cu4/4607 transport-belt 93,-72 W
+e cu4/4608 transport-belt 92,-72 W
+e cu4/4609 electric-mining-drill 523,-145 S
+e cu4/4610 electric-mining-drill 523,-141
+e cu4/4611 inserter 93,-73 S
+e cu4/4612 electric-furnace 93,-75
+e cu4/4613 inserter 93,-77 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4614 passive-provider-chest 93,-78
+e cu4/4615 inserter 93,-71
+e cu4/4616 electric-furnace 93,-69
+e cu4/4617 inserter 93,-67 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4618 passive-provider-chest 93,-66
+e cu4/4619 electric-mining-drill 526,-145 S
+e cu4/4620 electric-mining-drill 526,-141
+e cu4/4621 inserter 96,-73 S
+e cu4/4622 electric-furnace 96,-75
+e cu4/4623 inserter 96,-77 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4624 passive-provider-chest 96,-78
+e cu4/4625 inserter 96,-71
+e cu4/4626 electric-furnace 96,-69
+e cu4/4627 inserter 96,-67 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4628 passive-provider-chest 96,-66
+e cu4/4629 electric-mining-drill 529,-145 S
+e cu4/4630 electric-mining-drill 529,-141
+e cu4/4631 inserter 99,-73 S
+e cu4/4632 electric-furnace 99,-75
+e cu4/4633 inserter 99,-77 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4634 passive-provider-chest 99,-78
+e cu4/4635 inserter 99,-71
+e cu4/4636 electric-furnace 99,-69
+e cu4/4637 inserter 99,-67 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4638 passive-provider-chest 99,-66
+e cu4/4639 electric-mining-drill 532,-145 S
+e cu4/4640 electric-mining-drill 532,-141
+e cu4/4641 inserter 102,-73 S
+e cu4/4642 electric-furnace 102,-75
+e cu4/4643 inserter 102,-77 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4644 passive-provider-chest 102,-78
+e cu4/4645 inserter 102,-71
+e cu4/4646 electric-furnace 102,-69
+e cu4/4647 inserter 102,-67 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4648 passive-provider-chest 102,-66
+e cu4/4649 electric-mining-drill 535,-145 S
+e cu4/4650 electric-mining-drill 535,-141
+e cu4/4651 inserter 105,-73 S
+e cu4/4652 electric-furnace 105,-75
+e cu4/4653 inserter 105,-77 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4654 passive-provider-chest 105,-78
+e cu4/4655 inserter 105,-71
+e cu4/4656 electric-furnace 105,-69
+e cu4/4657 inserter 105,-67 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4658 passive-provider-chest 105,-66
+e cu4/4659 electric-mining-drill 538,-145 S
+e cu4/4660 electric-mining-drill 538,-141
+e cu4/4661 inserter 108,-73 S
+e cu4/4662 electric-furnace 108,-75
+e cu4/4663 inserter 108,-77 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4664 passive-provider-chest 108,-78
+e cu4/4665 inserter 108,-71
+e cu4/4666 electric-furnace 108,-69
+e cu4/4667 inserter 108,-67 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4668 passive-provider-chest 108,-66
+e cu4/4669 electric-mining-drill 541,-145 S
+e cu4/4670 electric-mining-drill 541,-141
+e cu4/4671 inserter 111,-73 S
+e cu4/4672 electric-furnace 111,-75
+e cu4/4673 inserter 111,-77 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4674 passive-provider-chest 111,-78
+e cu4/4675 inserter 111,-71
+e cu4/4676 electric-furnace 111,-69
+e cu4/4677 inserter 111,-67 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4678 passive-provider-chest 111,-66
+e cu4/4679 electric-mining-drill 544,-145 S
+e cu4/4680 electric-mining-drill 544,-141
+e cu4/4681 inserter 114,-73 S
+e cu4/4682 electric-furnace 114,-75
+e cu4/4683 inserter 114,-77 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4684 passive-provider-chest 114,-78
+e cu4/4685 inserter 114,-71
+e cu4/4686 electric-furnace 114,-69
+e cu4/4687 inserter 114,-67 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4688 passive-provider-chest 114,-66
+e cu4/4689 electric-mining-drill 547,-145 S
+e cu4/4690 electric-mining-drill 547,-141
+e cu4/4691 inserter 117,-73 S
+e cu4/4692 electric-furnace 117,-75
+e cu4/4693 inserter 117,-77 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4694 passive-provider-chest 117,-78
+e cu4/4695 inserter 117,-71
+e cu4/4696 electric-furnace 117,-69
+e cu4/4697 inserter 117,-67 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4698 passive-provider-chest 117,-66
+e cu4/4699 electric-mining-drill 550,-145 S
+e cu4/4700 electric-mining-drill 550,-141
+e cu4/4701 inserter 120,-73 S
+e cu4/4702 electric-furnace 120,-75
+e cu4/4703 inserter 120,-77 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4704 passive-provider-chest 120,-78
+e cu4/4705 inserter 120,-71
+e cu4/4706 electric-furnace 120,-69
+e cu4/4707 inserter 120,-67 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4708 passive-provider-chest 120,-66
+e cu4/4709 electric-mining-drill 553,-145 S
+e cu4/4710 electric-mining-drill 553,-141
+e cu4/4711 inserter 123,-73 S
+e cu4/4712 electric-furnace 123,-75
+e cu4/4713 inserter 123,-77 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4714 passive-provider-chest 123,-78
+e cu4/4715 inserter 123,-71
+e cu4/4716 electric-furnace 123,-69
+e cu4/4717 inserter 123,-67 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4718 passive-provider-chest 123,-66
+e cu4/4719 electric-mining-drill 556,-145 S
+e cu4/4720 electric-mining-drill 556,-141
+e cu4/4721 inserter 126,-73 S
+e cu4/4722 electric-furnace 126,-75
+e cu4/4723 inserter 126,-77 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4724 passive-provider-chest 126,-78
+e cu4/4725 inserter 126,-71
+e cu4/4726 electric-furnace 126,-69
+e cu4/4727 inserter 126,-67 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"copper-plate","type":"item"}}'
+e cu4/4728 passive-provider-chest 126,-66
+e cu4/4729 medium-electric-pole 525,-149
+e cu4/4730 medium-electric-pole 534,-149
+e cu4/4731 medium-electric-pole 543,-149
+e cu4/4732 medium-electric-pole 552,-149
+e cu4/4733 medium-electric-pole 521,-145
+e cu4/4734 medium-electric-pole 525,-139
+e cu4/4735 medium-electric-pole 534,-139
+e cu4/4736 medium-electric-pole 543,-139
+e cu4/4737 medium-electric-pole 552,-139
+e cu4/4738 medium-electric-pole 105,-61
+e cu4/4739 medium-electric-pole 105,-64
+e cu4/4740 medium-electric-pole 106,-71
+e cu4/4741 medium-electric-pole 113,-71
+e cu4/4742 medium-electric-pole 122,-71
+e cu4/4743 medium-electric-pole 97,-71
+e cu4/4744 medium-electric-pole 123,-65
+e cu4/4745 medium-electric-pole 96,-65
+e cu4/4746 medium-electric-pole 114,-65
+e cu4/4747 medium-electric-pole 91,-74
+e cu4/4748 medium-electric-pole 128,-74
+e cu4/4749 medium-electric-pole 105,-79
+e cu4/4750 medium-electric-pole 114,-79
+e cu4/4751 medium-electric-pole 104,-71
+e cu4/4752 medium-electric-pole 115,-71
+e cu4/4753 medium-electric-pole 120,-79
+e cu4/4754 medium-electric-pole 99,-79

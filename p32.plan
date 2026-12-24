@@ -1,0 +1,55 @@
+# (goes on from p31 stopped and saved as s31b) Vulcanus: packs, more drills, more sun, the silo's maker; home: copper onto the south main, steel off the eastern iron, the eastern copper line
+from s31b
+on keepc repeat 30s when alert no-research do research production-science-pack
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 900 do carry iron-ore 50 in @48,-40 --name steel-chest
+( [ game --file spider.lua go 70,-44 50,-46 34,-52 14,-54 -8,-58 -16,-76 -22,-95 -25,-115 -22,-130 -25,-149 -27,-172 -36,-190 -60,-206 -93,-223 unit=vspider
+    paste out/v_f4.fkp @0,0 ghosts on vulcanus
+    paste out/v_solar2.fkp @0,0 force ghosts on vulcanus
+    paste out/v_drill3.fkp @0,0 ghosts on vulcanus
+    paste out/v_drill4.fkp @0,0 ghosts on vulcanus
+    paste out/v_drill5.fkp @0,0 ghosts on vulcanus
+    when arrived vspider
+    game --file spider.lua requests clear construction-robot=10 trash=yes unit=vspider
+    at +4m
+    game --file spider.lua requests clear trash=no unit=vspider
+    game --file lua/vst.lua surface=vulcanus
+  ]
+  [ request @33,-4 requester-chest iron-plate=200 iron-gear-wheel=200 electronic-circuit=60 steel-plate=200 pipe=20 iron-stick=60 copper-cable=60 copper-plate=60 advanced-circuit=100 stone-brick=100 assembling-machine-1=4 steel-chest=6 inserter=10 battery=10 electric-engine-unit=10 low-density-structure=10 engine-unit=4 stone-furnace=12
+    paste out/cufeed.fkp @0,0 ghosts
+    paste out/steel3.fkp @0,0 ghosts
+    paste out/cu4p.fkp @0,0 force ghosts
+    at +5m
+    paste out/cu4.fkp @0,0 force ghosts
+  ]
+  [ decon 34,-4,34,-4
+    decon 35,-5,37,-3
+    decon 38,-4,38,-4
+    paste out/job_efurn4.fkp @0,0 ghosts
+    when made electric-furnace >= 69
+    decon 34,-4,34,-4
+    decon 35,-5,37,-3
+    decon 38,-4,38,-4
+    paste out/job_drill.fkp @0,0 ghosts
+  ]
+  [ decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_portf.fkp @0,0 ghosts
+    at +3h
+    decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_belt.fkp @0,0 ghosts
+  ]
+  [ decon 32,-4,32,-4
+    decon 29,-5,31,-3
+    decon 28,-4,28,-4
+    paste out/job_bigpolec.fkp @0,0 ghosts
+    at +2h
+    decon 32,-4,32,-4
+    decon 29,-5,31,-3
+    decon 28,-4,28,-4
+    paste out/job_pole2.fkp @0,0 ghosts
+  ]
+)
+end +700m

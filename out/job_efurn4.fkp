@@ -1,0 +1,4 @@
+fkp 3 job_efurn4
+e j1 inserter 34,-4 W use_filters=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","index":3,"name":"stone-brick","quality":"normal"}]'
+e j3 assembling-machine-2 36,-4 recipe=electric-furnace
+e j5 inserter 38,-4 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"electric-furnace","type":"item"}}'

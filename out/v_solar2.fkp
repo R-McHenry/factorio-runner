@@ -1,0 +1,148 @@
+fkp 3 v_solar2
+w 0 copper v_base/1 v_pack/132
+w 0 copper v_base/1 v_base/125
+w 0 copper v_base/1 v_melt/128
+w 0 copper v_base/1 v_base/126
+w 0 copper v_base/125 v_melt/128
+w 0 copper v_base/125 v_base/126
+w 0 copper v_base/125 v_pack/132
+w 0 copper v_base/125 v_silo/208
+w 0 copper v_base/126 v_drillmaker/134
+w 0 copper v_base/126 v_base/127
+w 0 copper v_base/127 v_drillmaker/134
+w 0 copper v_base/127 v_drill1/139
+w 0 copper v_melt/128 v_melt/129
+w 0 copper v_melt/128 v_pack/133
+w 0 copper v_melt/128 v_solar/191
+w 0 copper v_melt/129 v_pack/133
+w 0 copper v_melt/129 v_solar/191
+w 0 copper v_melt/129 v_melt/130
+w 0 copper v_melt/130 v_melt/131
+w 0 copper v_melt/130 v_solar/186
+w 0 copper v_melt/131 v_solar/186
+w 0 copper v_carbide/135 v_pack/132
+w 0 copper v_carbide/135 v_carbide/136
+w 0 copper v_carbide/136 v_foundrymaker/137
+w 0 copper v_foundrymaker/137 v_foundrymaker/138
+w 0 copper v_foundrymaker/138 v_silomaker/202
+w 0 copper v_drill1/139 v_drillmaker/134
+w 0 copper v_drill1/139 v_drill2/140
+w 0 copper v_drill1/139 v_drill3/141
+w 0 copper v_drill2/140 v_drillmaker/134
+w 0 copper v_drill2/140 v_drill3/141
+w 0 copper v_drill3/141 v_drill5/142
+w 0 copper v_solar/186 v_solar/187
+w 0 copper v_solar/187 v_solar/188
+w 0 copper v_solar/188 v_solar/189
+w 0 copper v_solar/188 v_solar/192
+w 0 copper v_solar/189 v_solar/193
+w 0 copper v_solar/189 v_solar/190
+w 0 copper v_solar/189 v_solar/194
+w 0 copper v_solar/190 v_solar/195
+w 0 copper v_solar/190 v_solar/196
+w 0 copper v_solar/192 v_solar/193
+w 0 copper v_solar/193 v_solar/195
+w 0 copper v_solar/193 v_solar2/253
+w 0 copper v_solar/194 v_solar/196
+w 0 copper v_solar/195 v_solar2/250
+w 0 copper v_solar/195 v_solar2/254
+w 0 copper v_silomaker/202 v_silomaker/203
+w 0 copper v_silomaker/202 v_silomaker/204
+w 0 copper v_silomaker/203 v_silomaker/204
+w 0 copper v_solar2/250 v_solar2/260
+w 0 copper v_solar2/250 v_solar2/251
+w 0 copper v_solar2/250 v_solar2/253
+w 0 copper v_solar2/251 v_solar2/259
+w 0 copper v_solar2/251 v_solar2/252
+w 0 copper v_solar2/252 v_solar2/259
+w 0 copper v_solar2/252 v_solar2/257
+w 0 copper v_solar2/253 v_solar2/260
+w 0 copper v_solar2/254 v_solar2/255
+w 0 copper v_solar2/255 v_solar2/256
+w 0 copper v_solar2/257 v_solar2/258
+e v_base/1 medium-electric-pole -80,-240
+e v_base/125 medium-electric-pole -80,-241
+e v_base/126 medium-electric-pole -72,-242
+e v_base/127 medium-electric-pole -65,-242
+e v_melt/128 medium-electric-pole -76,-233
+e v_melt/129 medium-electric-pole -75,-231
+e v_melt/130 medium-electric-pole -67,-228
+e v_melt/131 medium-electric-pole -66,-227
+e v_pack/132 medium-electric-pole -80,-239
+e v_pack/133 medium-electric-pole -75,-234
+e v_drillmaker/134 medium-electric-pole -65,-239
+e v_carbide/135 medium-electric-pole -86,-233
+e v_carbide/136 medium-electric-pole -89,-235
+e v_foundrymaker/137 medium-electric-pole -96,-235
+e v_foundrymaker/138 medium-electric-pole -99,-235
+e v_drill1/139 medium-electric-pole -63,-239
+e v_drill2/140 medium-electric-pole -63,-238
+e v_drill3/141 medium-electric-pole -55,-238
+e v_drill5/142 medium-electric-pole -55,-232
+e v_solar/186 medium-electric-pole -69,-225
+e v_solar/187 medium-electric-pole -69,-216
+e v_solar/188 medium-electric-pole -78,-216
+e v_solar/189 medium-electric-pole -87,-216
+e v_solar/190 medium-electric-pole -96,-216
+e v_solar/191 medium-electric-pole -78,-225
+e v_solar/192 medium-electric-pole -78,-209
+e v_solar/193 medium-electric-pole -87,-209
+e v_solar/194 medium-electric-pole -87,-223
+e v_solar/195 medium-electric-pole -96,-209
+e v_solar/196 medium-electric-pole -96,-223
+e v_silomaker/202 medium-electric-pole -102,-243
+e v_silomaker/203 medium-electric-pole -102,-250
+e v_silomaker/204 medium-electric-pole -105,-251
+e v_silo/208 medium-electric-pole -81,-249
+e v_solar2/209 solar-panel -118,-207
+e v_solar2/210 solar-panel -115,-207
+e v_solar2/211 solar-panel -112,-207
+e v_solar2/212 solar-panel -109,-207
+e v_solar2/213 solar-panel -106,-207
+e v_solar2/214 solar-panel -103,-207
+e v_solar2/215 solar-panel -100,-207
+e v_solar2/216 solar-panel -97,-207
+e v_solar2/217 solar-panel -94,-207
+e v_solar2/218 solar-panel -91,-207
+e v_solar2/219 solar-panel -88,-207
+e v_solar2/220 solar-panel -118,-204
+e v_solar2/221 solar-panel -115,-204
+e v_solar2/222 solar-panel -112,-204
+e v_solar2/223 solar-panel -109,-204
+e v_solar2/224 solar-panel -106,-204
+e v_solar2/225 solar-panel -103,-204
+e v_solar2/226 solar-panel -100,-204
+e v_solar2/227 solar-panel -94,-204
+e v_solar2/228 solar-panel -91,-204
+e v_solar2/229 solar-panel -88,-204
+e v_solar2/230 solar-panel -118,-201
+e v_solar2/231 solar-panel -115,-201
+e v_solar2/232 solar-panel -112,-201
+e v_solar2/233 solar-panel -109,-201
+e v_solar2/234 solar-panel -106,-201
+e v_solar2/235 solar-panel -103,-201
+e v_solar2/236 solar-panel -94,-201
+e v_solar2/237 solar-panel -91,-201
+e v_solar2/238 solar-panel -118,-198
+e v_solar2/239 solar-panel -115,-198
+e v_solar2/240 solar-panel -112,-198
+e v_solar2/241 solar-panel -109,-198
+e v_solar2/242 solar-panel -97,-198
+e v_solar2/243 solar-panel -94,-198
+e v_solar2/244 solar-panel -115,-195
+e v_solar2/245 solar-panel -112,-195
+e v_solar2/246 solar-panel -109,-195
+e v_solar2/247 solar-panel -100,-195
+e v_solar2/248 solar-panel -97,-195
+e v_solar2/249 solar-panel -94,-195
+e v_solar2/250 medium-electric-pole -96,-202
+e v_solar2/251 medium-electric-pole -99,-198
+e v_solar2/252 medium-electric-pole -105,-198
+e v_solar2/253 medium-electric-pole -87,-202
+e v_solar2/254 medium-electric-pole -105,-209
+e v_solar2/255 medium-electric-pole -114,-209
+e v_solar2/256 medium-electric-pole -120,-205
+e v_solar2/257 medium-electric-pole -111,-193
+e v_solar2/258 medium-electric-pole -117,-194
+e v_solar2/259 medium-electric-pole -101,-200
+e v_solar2/260 medium-electric-pole -90,-199

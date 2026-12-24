@@ -1,0 +1,2 @@
+-- what lies on belts: at=X,Y;X,Y
+for x,y in ARGS.kv.at:gmatch('(-?%d+),(-?%d+)') do for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{position={x+.5,y+.5},type={'transport-belt','underground-belt','splitter'}}) do local o={} for i=1,2 do local l=e.get_transport_line(i) for _,c in pairs(l.get_contents()) do o[#o+1]=i..':'..c.name..'='..c.count end end rcon.print(x..','..y..' '..e.name..' '..e.direction..' '..table.concat(o,' ')) end end

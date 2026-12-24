@@ -255,3 +255,5 @@ exec(open(os.path.join(HERE, "build8.py")).read())
 exec(open(os.path.join(HERE, "build9.py")).read())
 import glob
 for f in glob.glob(os.path.join(HERE, 'plans', '*.plan')): open(os.path.join(HERE, os.path.basename(f)), 'w').write(expand(open(f).read()))
+
+exec(open(os.path.join(HERE, "build10.py")).read())
