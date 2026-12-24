@@ -44,15 +44,15 @@ def smelter(flow, X, Y, mods, first=0, kind="stone-furnace", pole=MP, last=True)
         w.add(pole, *at(7 * k, -1))
     if last: w.add(pole, *at(7 * (first + mods), -1))
 
-def iron(xm, xb, top, units, trunk=61):
-    """Mine belt at xm flowing north, under the coal trunk, squeezed on one lane, coal on the other, then the smelter at xb (28 furnaces' length)."""
-    n = drills("iron-ore", xm, top, units)
-    w.run([(xm, top + 7 * units - 2), (xm, trunk + 2)]); w.tunnel(xm, trunk + 1, N, 2)
-    w.add("transport-belt", xm - 1, trunk - 2, E); w.run([(xm, trunk - 2), (xb, trunk - 2), (xb, trunk - 3 - 26)])
-    w.hand(xm + 1, trunk - 1, S)
-    w.add(MP, xm + 2, trunk - 1)
-    smelter(N, xb, trunk - 3, 4)
-    return n
+def iron(xm, xb, top, units, name, trunk=61, split=False):
+    """Mine belt at xm flowing north, under the coal trunk, squeezed on one lane, coal on the other, then the smelter at xb. Stages: NAME (belts and furnaces), NAMEd (drills);
+    with split, NAME is the short first half and NAMEb the rest."""
+    b, end, mid = xb, top + 7 * units - 2, top + 9; u = trunk - 3
+    w.begin(name); w.run([(xm, mid if split else end), (xm, trunk + 2)]); w.tunnel(xm, trunk + 1, N, 2)
+    w.add("transport-belt", xm - 1, trunk - 2, E); w.run([(xm, trunk - 2), (b, trunk - 2), (b, u - (12 if split else 26))])
+    w.hand(xm + 1, trunk - 1, S); w.add(MP, xm + 2, trunk - 1); smelter(N, b, u, 2 if split else 4, last=not split)
+    if split: w.begin(name + "b"); w.run([(xm, end), (xm, mid + 1)]); w.run([(b, u - 13), (b, u - 26)]); smelter(N, b, u, 2, first=2)
+    w.begin(name + "d"); return drills("iron-ore", xm, top, units)
 
 # ---------------------------------------------------------------- the kit's reactor: two exchangers and four turbines on each side of it
 RX, RY = -12, -14
@@ -62,17 +62,16 @@ def half(sg):
     w.add("pipe", RX, RY + sg * 3)
     for x in (-2, 2):
         w.anc("heat-exchanger", RX + sg * x, RY + sg * 3, d); w.anc("steam-turbine", RX + sg * x, RY + sg * 7, d); w.anc("steam-turbine", RX + sg * x, RY + sg * 12, d)
-w.begin("power1"); w.anc("nuclear-reactor", RX, RY); half(1); w.add("offshore-pump", -14, -46, N)
-w.pipe([(-14, -45), (-6, -45), (-6, -11), (-8, -11)])
+w.begin("power1"); w.anc("nuclear-reactor", RX, RY); half(1); w.pipe([(-13, -45), (-6, -45), (-6, -11), (-8, -11)])
 # two boilers on the kit's coal turn two of its turbines from the first minute, until the reactor is warm
-w.begin("boil"); w.pipe([(-14, -44), (-14, -43)]); w.add("boiler", -13, -43, S); w.pipe([(-10, -43)]); w.add("boiler", -9, -43, S); w.add("steam-turbine", -13, -41, S); w.add("steam-turbine", -9, -41, S)
+w.begin("boil"); w.add("offshore-pump", -14, -46, N); w.pipe([(-14, -45), (-14, -43)]); w.add("boiler", -13, -43, S); w.pipe([(-10, -43)]); w.add("boiler", -9, -43, S); w.add("steam-turbine", -13, -41, S); w.add("steam-turbine", -9, -41, S)
 w.begin("power2"); half(-1); w.pipe([(-7, -17), (-8, -17)])
 # ---------------------------------------------------------------- coal
-w.begin("coal1"); drills("coal", 58, 34, 1, vertical=False)
+w.begin("coal1"); drills("coal", 58, 34, 1, vertical=False); w.run([(39, 58), (37, 58)])
 w.begin("coal2"); drills("coal", 58, 41, 2, vertical=False); w.run([(54, 58), (40, 58)])
-w.begin("trunk1"); w.run([(39, 58), (33, 58), (33, 61), (-12, 61)])
+w.begin("trunk1"); w.run([(36, 58), (33, 58), (33, 61), (-12, 61)])
 # ---------------------------------------------------------------- iron 2: the mall's
-w.begin("iron2"); n2 = iron(-12, -7, 66, 3)
+n2 = iron(-12, -7, 66, 3, "iron2", split=True)
 w.begin("plate2"); w.run([(-6, 58), (-6, 31)]); w.tunnel(-6, 30, N, 4); w.run([(-6, 25), (19, 25), (19, 3), (20, 3)], end=N)
 # ---------------------------------------------------------------- mall
 w.begin("mall0")
@@ -127,7 +126,7 @@ w.run([(-58, 30), (-35, 30)]); w.tunnel(-34, 30, E, 4); w.add("transport-belt", 
 w.hand(-30, 26, W, filt="coal"); smelter(E, -28, 20, 4)
 w.begin("platecu1"); w.run([(-28, 21), (1, 21), (1, -12)])
 # ---------------------------------------------------------------- science: gears, circuits, inserters, belts; red above, green below
-w.begin("iron1"); iron(-5, 1, 65, 3); w.run([(2, 58), (2, 30), (33, 30), (33, 36)])
+iron(-5, 1, 65, 3, "iron1"); w.begin("plate1"); w.run([(2, 58), (2, 30), (33, 30), (33, 36)])
 w.begin("sci0"); w.run([(18, 24), (34, 24), (34, 39), (33, 39), (33, 38)]); w.run([(33, 37), (6, 37)]); w.run([(32, 38), (6, 38)])
 Y1, Y2 = 37, 38                                                 # M1 (iron | copper), M2 (gear | circuit); machines at 33..35 above and 40..42 below
 def sgear(x): w.add(AM1, x, 33, 0, recipe="iron-gear-wheel"); w.hand(x, 36, S, filt=F_); w.hand(x + 2, 36, S, filt=F_); w.hand(x + 1, 36, N, LONG)
@@ -156,14 +155,17 @@ w.begin("labs1"); [labs(k) for k in range(0, 4)]
 w.begin("labs2"); [labs(k) for k in range(4, 8)]
 w.begin("labs3"); [labs(k) for k in range(8, 12)]
 # ---------------------------------------------------------------- iron 3 and 4
-w.begin("iron4"); iron(-26, -23, 67, 3); w.run([(-22, 58), (-22, 27), (3, 27), (3, -12)])
-w.begin("iron3"); iron(-19, -15, 67, 3); w.run([(-14, 58), (-14, 28), (4, 28), (4, -12)])
+iron(-26, -23, 67, 3, "iron4"); w.begin("plate4"); w.run([(-22, 58), (-22, 27), (3, 27), (3, -12)])
+iron(-19, -15, 67, 3, "iron3"); w.begin("plate3"); w.run([(-14, 58), (-14, 28), (4, 28), (4, -12)])
 
+# the order the stages are built in: each one's poles stand on those of the stages before it
+ORDER = "kit boil power1 port1 mall0 mall1 trunk1 iron2 plate2 coal1 iron2d iron2b power2 coal2 trunk2 copper2 platecu2 mall2 mall3 mall4 port3 copper1 platecu1 iron1 iron1d plate1 sci0 red green labs0 labs1 labs2 labs3".split()
+w.stages = ORDER + [s for s in w.stages if s not in ORDER]
+def finish():
+    for st in w.stages[1:]: w.begin(st); w.poles()
 if __name__ == "__main__":
     print("drills", n2)
-    # the order the stages are built in: each one's poles stand on those of the stages before it
-    first = "kit power1 mall0 mall1 coal1 trunk1 iron2 plate2 power2 coal2 trunk2 copper2 platecu2 mall2 mall3 mall4 port3".split(); w.stages = first + [s for s in w.stages if s not in first]
-    for st in w.stages[1:]: w.begin(st); w.poles()
+    finish()
     for st in w.stages[1:]: print(st, w.write(st), dict(w.count([st])))
     w.show(-20, 20, 62, 92) if "-m" in sys.argv else None
     w.show(16, -6, 62, 14) if "-a" in sys.argv else None

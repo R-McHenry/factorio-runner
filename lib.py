@@ -158,7 +158,7 @@ class World:
         w, h = size(e.name); cs = [(i - w // 2, j - h // 2) for i in range(w) for j in range(h)]
         for _ in range(e.d): cs = [(-b, a) for a, b in cs]
         return (e.x - min(a for a, _ in cs), e.y - min(b for _, b in cs))
-    def write(s, name, stages=None, skip=(), nopoles=()):
+    def write(s, name, stages=None, skip=(), nopoles=(), split=None):
         stages = [stages] if isinstance(stages, str) else (stages or [name]); before = s.stages[:max(s.stages.index(q) for q in stages) + 1]
         lines = []; ids = {}
         for e in s.ents:
@@ -167,6 +167,7 @@ class World:
             if e.name in skip or (not mine and (e.x, e.y) in nopoles): continue
             x, y = s.anchor(e); ids[e.id] = f"s/m{e.id}"
             t = f"e s/m{e.id} {e.name} {x},{y}" + (f" {DN[e.d]}" if e.d else "") + "".join(f" {k}='{v}'" if '"' in str(v) else f" {k}={v}" for k, v in e.attrs.items())
+            if split and e.name in SUPPLY and split(e): t += " power=port"
             lines.append(t)
         for a, b, col in s.wires:
             if a.id in ids and b.id in ids: lines.insert(0, f"w sig {col} {ids[a.id]} {ids[b.id]}")

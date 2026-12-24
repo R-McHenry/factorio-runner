@@ -1,7 +1,7 @@
 fkp 3 power1
 inst s module origin 0,0 rot 0 box -300,-300,300,300
 w 0 copper s/m0 s/m1
-w 0 copper s/m0 s/m2348
+w 0 copper s/m0 s/m2351
 w 0 copper s/m1 s/m2
 w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
@@ -9,6 +9,11 @@ w 0 copper s/m3 s/m5
 w 0 copper s/m5 s/m6
 w 0 copper s/m2346 s/m2347
 w 0 copper s/m2347 s/m2348
+w 0 copper s/m2348 s/m2349
+w 0 copper s/m2349 s/m2350
+w 0 copper s/m2349 s/m2353
+w 0 copper s/m2350 s/m2351
+w 0 copper s/m2352 s/m2353
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -24,52 +29,55 @@ e s/m11 steam-turbine -14,-2 S
 e s/m12 heat-exchanger -10,-11 S
 e s/m13 steam-turbine -10,-7 S
 e s/m14 steam-turbine -10,-2 S
-e s/m15 offshore-pump -14,-46
-e s/m16 pipe -14,-45
-e s/m17 pipe -13,-45
-e s/m18 pipe -12,-45
-e s/m19 pipe -11,-45
-e s/m20 pipe -10,-45
-e s/m21 pipe -9,-45
-e s/m22 pipe -8,-45
-e s/m23 pipe -7,-45
-e s/m24 pipe -6,-45
-e s/m25 pipe -6,-44
-e s/m26 pipe -6,-43
-e s/m27 pipe -6,-42
-e s/m28 pipe -6,-41
-e s/m29 pipe -6,-40
-e s/m30 pipe -6,-39
-e s/m31 pipe -6,-38
-e s/m32 pipe -6,-37
-e s/m33 pipe -6,-36
-e s/m34 pipe -6,-35
-e s/m35 pipe -6,-34
-e s/m36 pipe -6,-33
-e s/m37 pipe -6,-32
-e s/m38 pipe -6,-31
-e s/m39 pipe -6,-30
-e s/m40 pipe -6,-29
-e s/m41 pipe -6,-28
-e s/m42 pipe -6,-27
-e s/m43 pipe -6,-26
-e s/m44 pipe -6,-25
-e s/m45 pipe -6,-24
-e s/m46 pipe -6,-23
-e s/m47 pipe -6,-22
-e s/m48 pipe -6,-21
-e s/m49 pipe -6,-20
-e s/m50 pipe -6,-19
-e s/m51 pipe -6,-18
-e s/m52 pipe -6,-17
-e s/m53 pipe -6,-16
-e s/m54 pipe -6,-15
-e s/m55 pipe -6,-14
-e s/m56 pipe -6,-13
-e s/m57 pipe -6,-12
-e s/m58 pipe -6,-11
-e s/m59 pipe -7,-11
-e s/m60 pipe -8,-11
-e s/m2346 medium-electric-pole -12,-2
-e s/m2347 medium-electric-pole -4,2
-e s/m2348 medium-electric-pole 2,7
+e s/m15 pipe -13,-45
+e s/m16 pipe -12,-45
+e s/m17 pipe -11,-45
+e s/m18 pipe -10,-45
+e s/m19 pipe -9,-45
+e s/m20 pipe -8,-45
+e s/m21 pipe -7,-45
+e s/m22 pipe -6,-45
+e s/m23 pipe -6,-44
+e s/m24 pipe -6,-43
+e s/m25 pipe -6,-42
+e s/m26 pipe -6,-41
+e s/m27 pipe -6,-40
+e s/m28 pipe -6,-39
+e s/m29 pipe -6,-38
+e s/m30 pipe -6,-37
+e s/m31 pipe -6,-36
+e s/m32 pipe -6,-35
+e s/m33 pipe -6,-34
+e s/m34 pipe -6,-33
+e s/m35 pipe -6,-32
+e s/m36 pipe -6,-31
+e s/m37 pipe -6,-30
+e s/m38 pipe -6,-29
+e s/m39 pipe -6,-28
+e s/m40 pipe -6,-27
+e s/m41 pipe -6,-26
+e s/m42 pipe -6,-25
+e s/m43 pipe -6,-24
+e s/m44 pipe -6,-23
+e s/m45 pipe -6,-22
+e s/m46 pipe -6,-21
+e s/m47 pipe -6,-20
+e s/m48 pipe -6,-19
+e s/m49 pipe -6,-18
+e s/m50 pipe -6,-17
+e s/m51 pipe -6,-16
+e s/m52 pipe -6,-15
+e s/m53 pipe -6,-14
+e s/m54 pipe -6,-13
+e s/m55 pipe -6,-12
+e s/m56 pipe -6,-11
+e s/m57 pipe -7,-11
+e s/m58 pipe -8,-11
+e s/m2346 medium-electric-pole -8,-34
+e s/m2347 medium-electric-pole -4,-26
+e s/m2348 medium-electric-pole 0,-18
+e s/m2349 medium-electric-pole 0,-9
+e s/m2350 medium-electric-pole 5,-2
+e s/m2351 medium-electric-pole 5,7
+e s/m2352 medium-electric-pole -12,-7
+e s/m2353 medium-electric-pole -3,-7

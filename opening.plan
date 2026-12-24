@@ -1,17 +1,21 @@
-# written by opening.py
+# written by opening.py from opening.in
 from start
 game --file spider.lua go 60,-40
-[ pw: paste out/power1.fkp @0,0 ghosts
-  carry uranium-fuel-cell 50 in @-12,-14
-]
-[ op: paste out/op1.fkp @0,0 ghosts
-  when built op and built pw
-  # until the reactor is warm the benches have the solar panels to themselves; the port lives on what it holds
-  cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper
-  at 3m
-  wire @8,11 medium-electric-pole @10,14 medium-electric-pole copper
-]
-[ when made stone-furnace >= 6
+cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until the boilers burn, the benches have the solar panels to themselves
+[ k: paste out/op0.fkp @0,0 ghosts          # first of all: the kit's two spare turbines on two boilers
+  bo: paste out/boil.fkp @0,0 ghosts
+  carry coal 25 in @-12,-43
+  carry coal 25 in @-8,-43
+  when built k
+  paste out/op1.fkp @0,0 ghosts
+  when made stone-furnace >= 2
+  recipe @25,11 assembling-machine-1 boiler
+  carry stone-furnace 2 in @25,11
+  carry pipe 8 in @25,11
+  when made boiler >= 2
+  at +4s
+  recipe @25,11 assembling-machine-1 stone-furnace
+  when made stone-furnace >= 7
   paste out/op_melt.fkp @0,0 ghosts
   carry iron-ore 50 in @23,16
   carry coal 4 in @23,16
@@ -29,16 +33,7 @@ game --file spider.lua go 60,-40
   carry coal 4 in @30,19
   carry iron-ore 50 in @35,19
   carry coal 4 in @35,19
-  carry copper-ore 50 in @23,22
-  carry coal 4 in @23,22
-  carry copper-ore 50 in @28,22
-  carry coal 4 in @28,22
-  carry copper-ore 50 in @30,22
-  carry coal 4 in @30,22
-  carry copper-ore 50 in @35,22
-  carry coal 4 in @35,22
-]
-[ when made stone-furnace >= 14
+  when made stone-furnace >= 23
   decon 24,10,26,12
   paste out/op_ec.fkp @0,0 ghosts
   when made electronic-circuit >= 30 and made iron-gear-wheel >= 45
@@ -70,13 +65,29 @@ game --file spider.lua go 60,-40
   when research electric-mining-drill
   recipe @32,-1 assembling-machine-1 electric-mining-drill
 ]
-[ at 3m
-  at +20s
+[ at 4m
+  wire @8,11 medium-electric-pole @10,14 medium-electric-pole copper
+]
+[ when built bo
+  paste out/power1.fkp @0,0 ghosts
+  carry uranium-fuel-cell 50 in @-12,-14
   port1: paste out/port1.fkp @0,0 ghosts
-  paste out/trunk1.fkp @0,0 ghosts
   when built port1
+  paste out/burn.fkp @0,0 ghosts
+  carry coal 8 in @-14,68 --name burner-mining-drill
+  carry coal 8 in @-10,67 --name burner-mining-drill
+  carry coal 8 in @-14,70 --name burner-mining-drill
+  carry coal 8 in @-10,69 --name burner-mining-drill
+  carry coal 8 in @-14,72 --name burner-mining-drill
+  carry coal 8 in @-10,71 --name burner-mining-drill
+  carry coal 8 in @-14,74 --name burner-mining-drill
+  carry coal 8 in @-10,73 --name burner-mining-drill
+  carry coal 8 in @34,56 --name burner-mining-drill
+  carry coal 8 in @36,56 --name burner-mining-drill
+  carry coal 14 in @34,57
+  carry coal 14 in @36,57
+  paste out/trunk1.fkp @0,0 ghosts
   paste out/iron2.fkp @0,0 ghosts
-  paste out/coal1.fkp @0,0 ghosts
   paste out/plate2.fkp @0,0 ghosts
 ]
-end 12m
+end 10m
