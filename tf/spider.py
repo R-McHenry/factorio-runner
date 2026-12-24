@@ -26,3 +26,31 @@ def build(*pts, stay=90, r=19):
             run(120); t += 2
         if n: print(f"  spider at {pt}: {n} left near by")
 if __name__ == "__main__": print(pos(), trunk())
+RAILS = {"straight-rail": 1, "half-diagonal-rail": 2, "curved-rail-a": 3, "curved-rail-b": 3}
+def wants(box):
+    """what the ghosts in a box take, as items"""
+    g = jl(f"R={{}} for _,e in pairs(S.find_entities_filtered{{name='entity-ghost',area={{{{{box[0]},{box[1]}}},{{{box[2]},{box[3]}}}}}}}) do R[e.ghost_name]=(R[e.ghost_name] or 0)+1 for _,r in pairs(e.insert_plan or {{}}) do local n=0 for _,q in pairs(r.items.in_inventory) do n=n+(q.count or 1) end R[r.id.name]=(R[r.id.name] or 0)+n end end") or {}
+    b = {}
+    for n, c in g.items():
+        k, m = ("rail", RAILS[n]) if n in RAILS else (n, 1)
+        b[k] = b.get(k, 0) + c*m
+    return b
+def stockup(b, home=(20, 3), maxmin=6, keep=True):
+    """at home: asks for the bill b, waits till the trunk holds it or the store has no more"""
+    go(home); ask(**{**b, "construction-robot": 20}); t = 0
+    while t < maxmin*60:
+        run(300); t += 5
+        T, st = trunk(), stock()
+        lack = {k: v-T.get(k, 0) for k, v in b.items() if T.get(k, 0) < v}
+        if not any(st.get(k, 0) > 0 for k in lack): break
+    if lack: print("  not to be had:", lack)
+    return lack
+def job(box, pts, rounds=3, stay=60, home=(20, 3), maxmin=6):
+    """the spider takes on what the ghosts in the box need, walks the points, and comes back for more until they stand"""
+    for r in range(rounds):
+        b = wants(box)
+        if not b: break
+        lack = stockup(b, home, maxmin)
+        if lack and all(lack.get(k, 0) >= v for k, v in b.items()): print("  nothing to be had"); break
+        build(*pts, stay=stay)
+    left = wants(box); print(f"  [{tick()/3600:.1f}m] job {box}: left {left}"); return left

@@ -29,5 +29,37 @@ def mine_fe():
         for y in (-63, -56, -49, -42, -35, -28, -21, -14, -7, 0): p.add("medium-electric-pole", b+1, y)
     load(p, FE_MINE, True); load(p, FE_MINE, False)
     return p
+def big(p, pts):
+    for x, y in pts: p.add("big-electric-pole", x, y)
+def power_line():
+    """big poles between the tracks to the mine, and south into the smelter ground"""
+    p = Plan("power line")
+    poles(p, [(131, 41), (131, 48)])
+    big(p, [(120, 52), (134, 52), (164, 52), (194, 52), (224, 52), (254, 52), (284, 52), (299, 25), (299, -4), (120, 82)])
+    poles(p, [(127, 52), (113, 84), (129, 84)])
+    return p
+def fe_in(sides=("w",)):
+    p = Plan("iron smelter")
+    for k in sides:
+        unload(p, FE_IN, k == "w", "iron-ore", coal=True)
+        p.add("medium-electric-pole", FE_IN["c"]+(-4 if k == "w" else 3), FE_IN["end"])
+    yb = smelter(p, FE_IN, sides); c = FE_IN["c"]; y0 = FE_IN["end"]
+    if "w" in sides: p.belt([(c-10, y0+2), (c-10, yb), (FE_OUT["c"]-5, yb), (FE_OUT["c"]-5, 76)]); p.belt([(c, y0+2), (c, yb-1)])
+    if "e" in sides:
+        p.belt([(c+10, y0+2), (c+10, yb-2)]); p.ug(c+10, yb-1, c+10, yb+1); p.belt([(c+10, yb+2), (c+11, yb+2), (c+11, yb+1)])
+    return p
+def fe_out(hand="inserter"):
+    p = Plan("iron load"); load(p, FE_OUT, True, hand=hand); return p
+def coal_far():
+    """four drills north of the line, a belt under both tracks to the coal stub"""
+    p = Plan("coal load"); c = COAL["c"]
+    for x in (52, 55):
+        p.add(DR, x, 43, S) if x != 0 else None
+        p.add(DR, x, 47, N)
+    p.belt([(52, 46), (58, 46), (58, 48)]); p.ug(58, 49, 58, 52); p.ug(58, 53, 58, 56); p.belt([(58, 57), (58, 75), (c-5, 75), (c-5, 89)])
+    load(p, COAL, True); poles(p, [(58, 44), (59, 49), (59, 53), (59, 60), (59, 68), (64, 74)])
+    return p
+def trains(n_fe=2):
+    """ore, coal and plate trains, each standing at a stub to begin with"""
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)

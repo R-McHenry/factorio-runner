@@ -183,7 +183,7 @@ def steel(n=8, below=0):
     for i in range(below):
         x = 66 + 2*i
         p.ins(x, 42, S); p.add("stone-furnace", x, 43); p.ins(x, 45, S)
-    if below: p.belt([(81, 46), (65, 46)]); p.ins(64, 46, W); p.chest(63, 46, "storage-chest"); poles(p, [(65, 45), (71, 45), (77, 45)])
+    if below: p.belt([(81, 46), (65, 46)]); p.ins(64, 46, W); p.chest(63, 46, "passive-provider-chest"); poles(p, [(65, 45), (71, 45), (77, 45)])
     poles(p, [(61, 38), (67, 40), (73, 40), (79, 40)]); p.place()
 def iron_line():
     """the plate belt goes on: a splitter keeps the copper back, iron runs past two gear machines to the steel row"""
@@ -233,5 +233,9 @@ def iron_west(n=8):
         for x, d in ((-15, E), (-11, W)):
             if k < n: p.add(DR, x, y, d); k += 1
     poles(p, [(-13, 69), (-13, 76), (-13, 83)]); p.place()
+def packs(n):
+    """the pack machines' hands stop when the store holds n of each"""
+    for cx, it in ((39, "automation-science-pack"), (48, "logistic-science-pack")):
+        for dx, dy in ((2, -3), (3, -2), (-2, 3), (-3, 2)): hand_limit(cx+dx, 12+dy, it, n)
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); eval(a)
