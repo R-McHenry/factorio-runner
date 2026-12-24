@@ -26,3 +26,10 @@ See the bottom of this file for the latest state.
 - A hand (inserter) that stands when its machine changes work may hold what the new recipe never wants: take it out (`decon`) and set it again.
 - The spider's robots pocket whatever is taken down near it: it leaves the yard in the first second.
 - Limits on every shop's last hand (stock below N) decide what grows; guns and rounds unlimited ate all the iron.
+
+## State (real game, from ghosts, on the base's own goods)
+- 0:23 the first great wave (115) dies with nothing lost. 0:38 copper on its belt. 0:44 red science, 0:57 green.
+- 0:58:40 to 1:02:50 **the strike: the whole south-west cluster (12 spawners, 2 worms) destroyed.** The spider walks to (-44,86) with 400
+  rounds and 20 turrets aboard, 24 turret ghosts at (-50,92), then 14 at (-60,102), then 14 at (-66,113); afterwards the turrets behind go back to store.
+  Before it: gun damage 1, firing speed 1, 5 makers of rounds, 350 rounds in stock.
+- 1:12 iron 450, copper 312, rounds 90 a minute, 72 turrets, 2800 kills, 62 pieces lost since the start.
