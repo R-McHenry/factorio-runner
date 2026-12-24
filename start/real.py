@@ -82,7 +82,8 @@ def sulfur(): print(lua(open(HERE + '/sulfur.lua').read() % (int(sys.argv[3]), i
 def depart(): print(lua(ROUTE))
 FLY = SHIP + r'''local s=p.surface local g,t=0,0 for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) do if e.type=="tile-ghost" then t=t+1 else g=g+1 end end local i=p.hub.get_inventory(1) local dry={} for _,e in pairs(s.find_entities_filtered{type="ammo-turret"}) do if e.get_inventory(defines.inventory.turret_ammo).is_empty() then dry[e.name]=(dry[e.name] or 0)+1 end end local c=p.space_connection
 local st={} for k,v in pairs(defines.space_platform_state) do st[v]=k end rcon.print("tick "..game.tick.." "..st[p.state].." at "..tostring(p.space_location and p.space_location.name).." on "..tostring(c and c.name).." d "..string.format("%%.4f",p.distance or 0).." v "..math.floor(p.speed*60).." tiles "..s.count_tiles_filtered{name="space-platform-foundation"}.." lost "..g.."+"..t.." hub "..p.hub.health.." rounds "..i.get_item_count("railgun-ammo").." rockets "..i.get_item_count("explosive-rocket").." mags "..i.get_item_count("firearm-magazine").." Fe "..i.get_item_count("iron-ore").." C "..i.get_item_count("carbon").." Cu "..i.get_item_count("copper-ore").." floor "..i.get_item_count("space-platform-foundation").." walls "..i.get_item_count{name="stone-wall",quality="legendary"}.." rails "..i.get_item_count{name="railgun-turret",quality="legendary"}.." S "..i.get_item_count("sulfur").." free "..i.count_empty_stacks().." repair "..i.get_item_count("repair-pack").." dry "..serpent.line(dry,{comment=false}))'''
-SPEED = json.loads(os.environ.get("SPEED", "[[0,300],[0.15,250],[0.5,225],[0.7,200]]"))
+SPEED = json.loads(os.environ.get("SPEED", "[[0,300],[0.15,250],[0.3,0]]"))
+LOW, HIGH = [int(x) for x in os.environ.get("BAND", "200,270").split(",")]
 @step
 def fly():
     """FOLDER fly STEP COUNT: lets the game run and writes a line a step to log.txt"""
@@ -92,6 +93,7 @@ def fly():
         if not edge and "on solar-system-edge-shattered-planet" in a: edge = True; print(lua(open(HERE + '/rockets.lua').read() % 2000), lua(open(HERE + '/sulfur.lua').read() % (1000, 400)), flush=True)      # rocks enough from here on: make rockets again; carbon back to its limit, or it fills the hub and the ammunition can not come in
         if "on solar-system-edge-shattered-planet" in a:        # slower where the rocks lie thicker: what the works make a second must be enough for what is met a second (NOTES, fifth round)
             d = float(a.split(" d ")[1].split()[0]); v = [s for at, s in SPEED if d >= at][-1]
+            if v == 0: S = int(a.split(" S ")[1].split()[0]); v = 5 * round((LOW + (HIGH - LOW) * max(0, min(1, (850 - S) / 700))) / 5)      # steer by the sulfur in store: rocks are food as well as harm
             if v != now: now = v; print(lua(WIRE % (v, v)), flush=True)
         if "no hub" in a or "at shattered" in a: break
         if len(sys.argv) > 5 and i % int(sys.argv[5]) == int(sys.argv[5]) - 1 and " lost 0+" in a: fk("sim", "save", sys.argv[6] + "abc"[i // int(sys.argv[5]) % 3], "--folder", F)      # a player's own saves, three in turn
