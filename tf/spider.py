@@ -7,7 +7,12 @@ def ask(**items):
     return lua(SP + f"local p for _,q in pairs(s.get_logistic_point()) do if q.mode==defines.logistic_mode.requester or q.mode==defines.logistic_mode.buffer then p=q end end local c=p.get_section(1) or p.add_section() for i=c.filters_count,1,-1 do c.clear_slot(i) end local i=0 for n,k in pairs({t}) do i=i+1 c.set_slot(i,{{value={{type='item',name=n,quality='normal',comparator='='}},min=k,max=k}}) end P('spider asks',i)")
 def trunk(): return jl(SP + "R={} for _,c in pairs(s.get_inventory(defines.inventory.spider_trunk).get_contents()) do R[c.name]=c.count end")
 def pos(): return jl(SP + "R={s.position.x,s.position.y,#s.autopilot_destinations}")
+def fire(on):
+    """automatic launchers. Off inside the base: explosive rockets hit our own buildings and robots too"""
+    return lua(SP + f"s.vehicle_automatic_targeting_parameters={{auto_target_without_gunner={str(on).lower()},auto_target_with_gunner={str(on).lower()}}} P(s.vehicle_automatic_targeting_parameters.auto_target_without_gunner)")
 def go(*pts, maxmin=4):
+    x, y = pts[-1]; p0 = pos(); home = lambda x, y: -30 < x < 100 and -30 < y < 60
+    fire(not (home(x, y) or home(p0[0], p0[1])))
     wait_robots(20)
     for i, (x, y) in enumerate(pts): lua(SP + (f"s.autopilot_destination={{{x},{y}}}" if i == 0 else f"s.add_autopilot_destination({{{x},{y}}})"))
     t = 0; q = None; still = 0

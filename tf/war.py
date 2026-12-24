@@ -67,7 +67,7 @@ def arms_left(): return jl(SP + "R={math.floor(s.health),s.get_inventory(defines
 def siege(nx, ny, sx, sy, r=30, keep_off=32, low=1300, maxmin=8, spare=6):
     """the spider shells a nest with rockets from beyond the worms' reach: it stands `keep_off` tiles from the nearest building of the nest,
     coming from the side of (sx,sy), moves on as they fall, and walks home when its health or its rockets run low. True when the nest is gone"""
-    q = f"nests({nx-r},{ny-r},{nx+r},{ny+r})"; last, stuck = None, 0
+    q = f"nests({nx-r},{ny-r},{nx+r},{ny+r})"; last, stuck = None, 0; fire(True)
     for k in range(maxmin*12):
         N = nests(nx-r, ny-r, nx+r, ny+r); h, a, x, y = arms_left()
         if (k % 6 == 0) or not N: print(f"  [{tick()/3600:.1f}m] siege {nx},{ny}: buildings {len(N)} health {h} rockets {a} at {x},{y} biters", len(units(nx-50, ny-50, nx+50, ny+50)))
@@ -108,3 +108,13 @@ def sweep(n=3, reach=130):
     for x, y, k, d, (ox, oy) in L[:n]:
         f = min(1, max(0, (d-60)/max(d, 1))); t.append((x, y, round(ox+(x-ox)*f), round(oy+(y-oy)*f)))
     return campaign(t) if t else []
+def hunt(x0, y0, x1, y1, tries=6, low=1000):
+    """walks to within launcher reach of loose biters in the box until none is left"""
+    fire(True)
+    for k in range(tries):
+        U = units(x0, y0, x1, y1)
+        if not U or arms_left()[1] < 4 or arms_left()[0] < low: break
+        X, Y = pos()[:2]; bx, by = min(U, key=lambda u: math.hypot(u[0]-X, u[1]-Y)); d = math.hypot(bx-X, by-Y)
+        if d > 30: go((round(bx+(X-bx)*28/d), round(by+(Y-by)*28/d)))
+        fire(True); run(420)
+    print("  hunt: left", len(units(x0, y0, x1, y1)), arms_left())

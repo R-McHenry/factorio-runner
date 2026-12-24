@@ -65,10 +65,18 @@ def staff(x, y, items):
     """robots carry new robots into the roboport at x,y: {robot: how many more}"""
     m = ",".join(f"{{id={{name='{k}'}},items={{in_inventory={{{{inventory=defines.inventory.roboport_robot,stack={i+3},count={n}}}}}}}}}" for i, (k, n) in enumerate(items.items()))
     return lua(f"local e=S.find_entities_filtered{{name='roboport',position={{{x},{y}}},radius=3}}[1] if not e then P('no port') return end S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{m}}}}} P('asked')")
-FILT = {"Steel": ["steel-plate"], "West plates": ["iron-plate", "copper-plate"], "Iron to steel": ["iron-plate"], "Plates to blue": ["iron-plate", "copper-plate"], "Plates to red-green": ["iron-plate", "copper-plate"],
+FILT = {"Steel": ["steel-plate"], "West plates": ["copper-plate"], "Iron to steel": ["iron-plate"], "Plates to blue": ["iron-plate", "copper-plate"], "Plates to red-green": ["copper-plate"],
         "Oil goods": ["plastic-bar", "sulfur"], "Iron ore": ["iron-ore"], "Copper ore": ["copper-ore"]}
 def wagon_filters():
     """each wagon's slots take only the train's own goods, so a stop for fuel does not fill it with coal"""
     for g, L in FILT.items():
         q = "{" + ",".join(f"'{i}'" for i in L) + "}"
         print("  ", g, lua(f"local n=0 local L={q} for _,t in pairs(game.train_manager.get_trains{{}}) do if t.get_schedule().group=='{g}' then for w,c in pairs(t.cargo_wagons) do local i=c.get_inventory(defines.inventory.cargo_wagon) for k=1,#i do local it=#L==1 and L[1] or L[(k<=#i/2) and 1 or 2] if i.set_filter(k,it) then n=n+1 end end end end end P(n)"))
+def feed(x, y, items):
+    """robots fill a plain chest on tile x,y up to {item: count}: a stand-in for a requester chest, asked anew each time"""
+    L = ",".join(f"{{'{k}',{n}}}" for k, n in items.items())
+    return lua(f"""local e=S.find_entities_filtered{{position={{{x+.5},{y+.5}}},force=F,type={{'container','logistic-container'}}}}[1] if not e then P('no chest') return end
+      for _,q in pairs(S.find_entities_filtered{{name='item-request-proxy',position=e.position,radius=1}}) do q.destroy() end local inv=e.get_inventory(defines.inventory.chest) local m={{}} local free={{}}
+      for i=1,#inv do if not inv[i].valid_for_read then free[#free+1]=i-1 end end local f=1
+      for _,r in pairs{{{L}}} do local c=inv.get_item_count(r[1]) local z=prototypes.item[r[1]].stack_size local need=r[2]-c local at={{}} while need>0 and free[f] do local k=math.min(need,z) at[#at+1]={{inventory=defines.inventory.chest,stack=free[f],count=k}} f=f+1 need=need-k end if #at>0 then m[#m+1]={{id={{name=r[1]}},items={{in_inventory=at}}}} end end
+      if #m>0 then S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules=m}} end P('asked',#m)""")
