@@ -188,6 +188,18 @@ class Hull:
                 else: y += (q[1] > y) - (q[1] < y)
                 if (x, y) in s.hole: raise SystemExit("bridge over a hole")
                 s.tiles.add((x, y))
+    def fill(s):
+        """floor in every empty cell the outside does not reach: the hub never lays a tile that would close a ring round empty space, so a hull with holes can not be built or mended"""
+        xs = [x for x, y in s.tiles]; ys = [y for x, y in s.tiles]; a, b, c, d = min(xs) - 1, min(ys) - 1, max(xs) + 1, max(ys) + 1
+        q = [(a, b)]; out = {(a, b)}
+        while q:
+            x, y = q.pop()
+            for dx, dy in STEP.values():
+                p = x + dx, y + dy
+                if a <= p[0] <= c and b <= p[1] <= d and p not in s.tiles and p not in out: out.add(p); q.append(p)
+        lost = s.hole - out
+        if lost: raise SystemExit("a kept hole is shut in: " + str(sorted(lost)[:4]))
+        new = {(x, y) for x in range(a, c + 1) for y in range(b, d + 1)} - out - s.tiles; s.tiles |= new; return len(new)
     def blueprint(s, tiles=True, label=None):
         for i, e in enumerate(s.ents): e["entity_number"] = i + 1
         b = dict(item="blueprint", label=label or s.name, icons=[dict(signal=dict(name="thruster"), index=1)], entities=s.ents, version=562954250223620)

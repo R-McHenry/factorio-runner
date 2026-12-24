@@ -4,7 +4,7 @@ import sys, os; sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__f
 from fit import *; import ship as S
 from concurrent.futures import ThreadPoolExecutor as TP
 STOCK = {"iron-ore": 400, "copper-ore": 150, "carbon": 400, "sulfur": 400, "ice": 300, "calcite": 200, "railgun-ammo": 300, "explosive-rocket": 2000, "firearm-magazine": 800,
-         "space-platform-foundation": 500, "repair-pack": 200, "turbo-transport-belt": 100, "pipe": 100, "pipe-to-ground": 50, "turbo-underground-belt": 10, "turbo-splitter": 10}
+         "space-platform-foundation": 500, "repair-pack": 1000, "turbo-transport-belt": 100, "pipe": 100, "pipe-to-ground": 50, "turbo-underground-belt": 10, "turbo-splitter": 10}
 SPARE = {"thruster": 10, "railgun-turret": 20, "rocket-turret": 20, "gun-turret": 50, "bulk-inserter": 50, "fast-inserter": 50, "stack-inserter": 50, "asteroid-collector": 20, "beacon": 20, "speed-module-3": 50, "productivity-module-3": 50, "fusion-generator": 5,
          "assembling-machine-3": 10, "crusher": 5, "foundry": 5, "substation": 50, "pump": 5, "long-handed-inserter": 10, "chemical-plant": 3, "cryogenic-plant": 1}
 START = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name=="ship" then p=q end end local s=p.surface local h=p.hub

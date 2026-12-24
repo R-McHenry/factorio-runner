@@ -69,7 +69,11 @@ def crusher(h, x, y, up, kind, gives, dump=()):
     inn, out = (y - 1, y + 3) if up else (y + 3, y - 1)
     h.hand(x, inn, S if up else N, f"{kind}-asteroid-chunk")
     for i, g in enumerate(gives): h.hand(x + i, out, S if up else N, g, (g, "<", LIMIT[g]))
-    h.hole |= {(x + 3, y + j) for j in range(3)}
+    # the waste runs in a column of its own, dives under the chunk belt and the beacons and goes overboard at the hull's edge (no holes inside the hull: Hull.fill tells why)
+    X, d = x + 3, N if up else S; a, b, c, e = (y + 2, y, y - 1, y - 6) if up else (y, y + 2, y + 3, y + 8)
+    h.belt((X, a), (X, b)); h.dive(X, c, d, 5)
+    if x < -16: h.hand(X - 1, e, W, name="bulk-inserter")                                              # onto the outlet, which comes from the other crusher and ends at one hand
+    else: h.dive(X - 1, e, W, 5); h.hand(X - 7, e, W, name="bulk-inserter"); h.hole |= {(k, e) for k in range(-26, X - 7)}
     h.hand(x + 2, y + 1, E, f"{kind}-asteroid-chunk")
     for i, g in enumerate(dump): h.hand(x + 2, y + 2 * i, E, g, (g, ">", LIMIT[g] - 100))
 def works(h):
@@ -150,7 +154,7 @@ def build(n, y0, order):
     h = Hull("Dart"); bow(h, -25, 24, -25); P = works(h)
     for f in ("fuel", "ox"):                             # the chemical plants' side of the pumps is a net of its own
         for q in P["fu" if f == "fuel" else "ox"][f]: h.port[q] = f + "0"
-    lines(h, P, y0, n, order); h.put("substation", 0, 10); h.power(); h.bridge(); return h
+    lines(h, P, y0, n, order); h.put("substation", 0, 10); h.power(); h.bridge(); h.fill(); return h
 def ship(n=9, y0=41, tries=30):
     """the lightest of many orders of laying the pipes; the order found is kept beside the script"""
     import random; memo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "order.txt"); R = random.Random(1)
