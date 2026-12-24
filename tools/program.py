@@ -184,7 +184,7 @@ def benches(c, trade, bill, changed=(), rest=()):
         if i in rest and i not in changed:   # about to change its trade: it stops, so that no hand is caught holding the old thing
             c.add(f"out{i}", "inserter", x + 1, y + 2, E, **stock_below(rec, -1000))
         elif i in changed:
-            b = bench({}, need, rec, hand=True, bar=2, limit=(rec, n))
+            b = bench({}, need, rec, hand=True, bar=8, limit=(rec, n))   # room beside the leftovers of the old trade
             del b.ents["pole"]
             c.merge(b, x, y, f"bench{i}_")
         else:
