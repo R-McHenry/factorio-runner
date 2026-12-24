@@ -1,0 +1,16 @@
+"""Stage 10: the blue works on the line: 22 blue packs a minute."""
+from s9_blue import *
+import works
+SHELF = {"transport-belt": 700, "underground-belt": 40, "inserter": 60, "fast-inserter": 50, "long-handed-inserter": 24, "medium-electric-pole": 50, "assembling-machine-2": 18, "splitter": 6, "steel-chest": 14, "arithmetic-combinator": 6, "constant-combinator": 1, "radar": 1, "electronic-circuit": 200, "iron-gear-wheel": 150, "copper-cable": 200, "chemical-science-pack": 40, "advanced-circuit": 40, "engine-unit": 40}
+def main(r):
+    w = Workshop(r, benches(r), SHELF); w.benches.remove(6); w.speed = .75; r.agenda = ["advanced-oil-processing", "construction-robotics", "low-density-structure", "laser", "laser-turret"]
+    P = {k: v for k, v in SHELF.items() if v and k not in ("chemical-science-pack", "advanced-circuit", "engine-unit", "electronic-circuit", "iron-gear-wheel", "copper-cable")}
+    w.until(lambda: not {k for k in P if r.stock(k) < P[k]}, "parts for the works", limit=90 * MIN)
+    for i in (2, 3, 5): x, y = w.B.plots[i]; r.decon(x, y, x + 6, y + 2); w.benches.remove(i); w.B.job.pop(i, None)
+    r.decon(110, 14, 112, 16, ["train-stop"]); r.wait(lambda: r.stock("requester-chest") >= 0 and r.stock("train-stop") >= 1, "a depot lifted", limit=5 * MIN)
+    r.go(40 * SEC); r.paste("out/blue.fkp"); r.lay(works.hook(), "the works on the line"); r.splice(works.PLATES)
+    w.want = {k: SHELF[k] for k in ("electronic-circuit", "iron-gear-wheel", "copper-cable")}
+    w.until(lambda: r.ghosts()["_"] == 0, "the works", limit=60 * MIN); r.say(r.ghosts())
+    works.join(r, ((130.5, 14.5), (137, 23)), ((133, 5), (130.5, 14.5))); return w
+if __name__ == "__main__":
+    r = Run(); r.load("s9a"); main(r); r.save("s10a")

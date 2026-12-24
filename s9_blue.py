@@ -10,5 +10,8 @@ def main(r):
     r.say(labs_ask(r, "automation-science-pack", "logistic-science-pack", "chemical-science-pack")); r.agenda = list(BLUE)
     for n in town2.net2.draw()[1]["depot"]: put_train(r, n)
     sp = Spider(r); mend(r, w, sp, extra=[("coal", 20)]); r.say(start_trains(r)); return w
+def works(r, w):
+    """Blue packs until the robots, the lasers and the refining are known."""
+    w.until(lambda: r.known("construction-robotics"), "robots", limit=150 * MIN)
 if __name__ == "__main__":
     r = Run(); r.load("s8c"); main(r); r.save("s9a")

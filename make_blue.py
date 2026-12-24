@@ -7,6 +7,8 @@ r = route(d, standing_layout(d), t, options=Options(keep_off=off, effort=Scoped(
 j = judge(d, r.layout, t, routed=r); print(j.verdict)
 for f in j.findings:
     if not f.warning: print(f.code, f.where, f.msg[:220])
-write_layout(r.layout, H + "/out/blue_raw.fkp")
+w = place_wires(d, r.layout, keep_off=off)
+c = place_poles(w.layout, pole="medium-electric-pole", standing=[], keep_off=off)
+L = merge(w.layout, c.layout); write_layout(L, H + "/out/blue.fkp")
 from scripts.bill import bill_of
-print({l.item: l.count for l in bill_of(r.layout).lines})
+print({l.item: l.count for l in bill_of(L).lines})

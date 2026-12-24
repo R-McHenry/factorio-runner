@@ -30,6 +30,14 @@ def stops(at, route, reach=14):
         pick.add(i); left -= seen
     return [route[i] for i in sorted(pick)], left
 ROAD = ROUTE + [(208, 30), (224, 40), (237, -20), (237, -44), (469, 12), (469, -4), (252, -66), (262, 70), (404, 66)]
+def crew(r, sp, port=(52, 0), n=25):
+    """The spider's robots wear out on the road. Idle ones sleep in a home roboport: lifting it frees them, and the port goes back."""
+    have = lambda: int(r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] rcon.print(v.logistic_cell.logistic_network.all_construction_robots)"))
+    if have() >= n // 2: return
+    if r.stock("construction-robot") < n:
+        x, y = port; r.decon(x - 1, y - 1, x + 1, y + 1, ["roboport"]); r.wait(lambda: r.stock("roboport") > 0, "a roboport lifted", every=3 * SEC, limit=3 * MIN)
+        S = Sheet2(); S.put("roboport", x, y); r.go(5 * SEC); r.lay(S, "the roboport again")
+    sp.load({"construction-robot": min(n, r.stock("construction-robot"))}, limit=3 * MIN); r.say("spider's crew:", have())
 def mend(r, w, sp, sheets=SHEETS, road=ROAD, extra=(), limit=60 * MIN):
     for n, f in sheets.items():
         S = f(); k = lost(r, S)
@@ -37,11 +45,11 @@ def mend(r, w, sp, sheets=SHEETS, road=ROAD, extra=(), limit=60 * MIN):
     r.say("turrets ask for rounds:", rounds(r)); g, at = asked(r)
     for a, b in extra: g[a] = g.get(a, 0) + b
     if not g: return True
+    crew(r, sp)
     r.say("to bring", g); w.until(lambda: not {k: 1 for k in g if r.stock(k) < g[k]}, "parts to mend", limit=limit)
     sp.load(g); go, out = stops(at, road)
     if out: r.say("no road to", sorted(out)[:8])
-    sp.build(go); 
-    for x, y in go[-1:]: r.wait(lambda: orders(r, x, y) == 0, "", every=3 * SEC, limit=40 * SEC)
-    sp.walk((14, 4)); g, at = asked(r); r.say("after mending", g); return not g
+    sp.build(go)
+    sp.crew_in(); sp.walk((14, 4)); g, at = asked(r); r.say("after mending", g); return not g
 if __name__ == "__main__":
     r = Run(); print(rounds(r, 0), asked(r)[0])

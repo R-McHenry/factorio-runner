@@ -1,6 +1,6 @@
-# The blue works, 22 packs a minute: iron off the smelter's line, copper off the Drop, plastic, sulfur and steel by belt from home.
-import Assembler, Provider from "machines.fk"
-box (84, -62) (153, 6)
+# The blue works, 22 packs a minute: iron off the smelter's line, copper off the Drop, plastic, sulfur and steel by robot from home.
+import Assembler, Provider, Requester from "machines.fk"
+box (76, -46) (153, 6)
 # One assembler with three goods: two on the near belt, one a lane, the third on the far belt, over which a long hand reaches.
 module Asm3<recipe, l, r, far, out> box (-1, -4) (1, 3) {
   c = Literal<file="ents/asm3.ent"> @(0, 0)
@@ -20,7 +20,7 @@ module Asm3<recipe, l, r, far, out> box (-1, -4) (1, 3) {
 }
 engine = Stack<cell=Asm3, recipe=engine-unit, l=steel-plate, r=iron-gear-wheel, far=pipe, out=engine-unit, n=5> @(104, -8)
 red = Stack<cell=Asm3, recipe=advanced-circuit, l=plastic-bar, r=electronic-circuit, far=copper-cable, out=advanced-circuit, n=5> @(104, -24)
-blue = Stack<cell=Asm3, recipe=chemical-science-pack, l=engine-unit, r=advanced-circuit, far=sulfur, out=chemical-science-pack, n=6> @(130, -40)
+blue = Stack<cell=Asm3, recipe=chemical-science-pack, l=engine-unit, r=advanced-circuit, far=sulfur, out=chemical-science-pack, n=6> @(130, -38)
 gear = Assembler<entity=assembling-machine-2, recipe=iron-gear-wheel> @(92, -4)
 pipes = Assembler<entity=assembling-machine-2, recipe=pipe> @(92, -12)
 cable1 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(92, -20)
@@ -28,15 +28,15 @@ cable2 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(92, -27)
 green = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(92, -34)
 port iron: in iron-plate @(153, 3, e) rate=5/s
 port copper: in copper-plate @(133, 6, s) rate=5/s
-port steel: in steel-plate @(84, -8, w) rate=0.6/s
-port plastic: in plastic-bar @(84, -22, w) rate=1.2/s
-port sulfur: in sulfur @(84, -44, w) rate=0.2/s
-out = Provider @(152, -37)
+st1 = Requester<item=steel-plate, count=100> @(78, -9)
+pl1 = Requester<item=plastic-bar, count=100> @(78, -12)
+su1 = Requester<item=sulfur, count=50> @(78, -13)
+out = Provider @(80, -12)
 net fe: iron -> gear.feed, pipes.feed, green.feed
 net cu: copper -> cable1.feed, cable2.feed
-net st: steel -> engine[0].l_in
-net pl: plastic -> red[0].l_in
-net su: sulfur -> blue[0].f_in
+net st: st1.take -> engine[0].l_in
+net pl: pl1.take -> red[0].l_in
+net su: su1.take -> blue[0].f_in
 net ge: gear.take -> engine[0].r_in
 net pi: pipes.take -> engine[0].f_in
 net ca: cable1.take, cable2.take -> red[0].f_in, green.feed
