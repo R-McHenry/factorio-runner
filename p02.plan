@@ -26,32 +26,26 @@ from s01
   when made assembling-machine-1 >= 5
   paste out/m_ins.fkp @0,0 ghosts
 ]
-[ paste out/fe_mine1.fkp @0,0 ghosts
+[ co: paste out/co1.fkp @0,0 ghosts
+  cob: paste out/co_belt.fkp @0,0 ghosts
   paste out/fe_belt.fkp @0,0 ghosts
   paste out/fe1.fkp @0,0 ghosts
-  co: paste out/co1.fkp @0,0 ghosts
-  cob: paste out/co_belt.fkp @0,0 ghosts
-  paste out/fe_m1.fkp @0,0 ghosts
-  when built cob
-  fem: paste out/fe_main.fkp @0,0 ghosts
-  when built fem and built co and built cob
+  f1: paste out/fe_m1.fkp @0,0 ghosts
+  when built cob and built co and built f1
   save s02a
-  carry coal 6 in @-12,76 --name burner-mining-drill
-  carry coal 6 in @-8,75 --name burner-mining-drill
-  carry coal 6 in @-12,78 --name burner-mining-drill
-  carry coal 6 in @-8,77 --name burner-mining-drill
-  carry coal 6 in @-12,80 --name burner-mining-drill
-  carry coal 6 in @-8,79 --name burner-mining-drill
-  carry coal 6 in @-12,82 --name burner-mining-drill
-  carry coal 6 in @-8,81 --name burner-mining-drill
+  paste out/fe_mine1.fkp @0,0 ghosts
+  paste out/co2.fkp @0,0 ghosts
+  when made electric-mining-drill >= 6
   cm: paste out/cu_mine1.fkp @0,0 ghosts
   c1: paste out/cu1.fkp @0,0 ghosts
-  c2: paste out/cu_main.fkp @0,0 ghosts
   c3: paste out/cu_belt.fkp @0,0 ghosts
   c4: paste out/co_cu.fkp @0,0 ghosts
+  c2: paste out/cu_main.fkp @0,0 ghosts
   s: paste out/stone.fkp @0,0 ghosts
-  when built cm and built c1 and built c2 and built c3 and built c4 and built s
+  fem: paste out/fe_main.fkp @0,0 ghosts
+  paste out/fe_belt2.fkp @0,0 ghosts
+  when built cm and built c1 and built c2 and built c3 and built c4 and built s and built fem
   save s02
   stop
 ]
-end 1h30m
+end +40m
