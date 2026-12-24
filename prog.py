@@ -20,7 +20,7 @@ PROG = {
            ("flying-robot-frame", 60, S(steel_plate=10, battery=20, electronic_circuit=30, electric_engine_unit=10)), ("construction-robot", 60, S(flying_robot_frame=20, electronic_circuit=40))],
     "b2": [("space-platform-foundation", 400, S(steel_plate=200, copper_cable=200))],
     "b3": [("cargo-landing-pad", 1, S(steel_plate=25, concrete=200, processing_unit=10)), ("space-platform-starter-pack", 1, S(space_platform_foundation=60, steel_plate=20, processing_unit=20)),
-           ("asteroid-collector", 5, S(processing_unit=10, electric_engine_unit=16, low_density_structure=40))],
+           ("asteroid-collector", 5, S(processing_unit=10, electric_engine_unit=16, low_density_structure=40)), ("firearm-magazine", 40000, S(iron_plate=200))],
     "b5": [("copper-cable", 9999999, S(copper_plate=200))],
 }
 def programme(only=None, skip=()): return "".join(track(b, s, skip) for b, s in PROG.items() if not only or b in only)
@@ -29,12 +29,13 @@ def standing():
     """the rules every play carries: coal for the burner drills, the study list, rounds for the guns, spent cells, concrete's goods"""
     from common import ONS, KEEP
     import os
-    g2 = [l.strip() for x in ("guns2.txt", "guns3.txt", "guns4.txt", "guns5.txt") if os.path.exists(x) for l in open(x)]
-    g2 = [f"on gw{i} repeat 20m when time >= 10h do carry firearm-magazine 10 in @{c} --name gun-turret" for i, c in enumerate(g2)]
+    g2 = [l.strip() for x in ("guns2.txt", "guns3.txt", "guns4.txt", "guns5.txt", "guns6.txt") if os.path.exists(x) for l in open(x)]
+    g2 = [f"on gw{i} repeat 10m when time >= 10h do carry firearm-magazine 10 in @{c} --name gun-turret" for i, c in enumerate(g2)]
     return ONS + KEEP + "\n".join(GUNS + g2) + """
 on spent repeat 60m when time >= 5h do carry depleted-uranium-fuel-cell 40 out @-12,-14 --name nuclear-reactor
 on crew repeat 5m when have construction-robot >= 5 do carry construction-robot 5 in @8,8 --name roboport
 on irona repeat 1m when time >= 11h do carry iron-plate 100 in @2,44 --name assembling-machine-2
+on ironf repeat 1m when time >= 11h do carry iron-plate 100 in @-23,-10 --name assembling-machine-1
 on ironb repeat 6m when time >= 11h do carry iron-plate 50 in @0,33 --name assembling-machine-1
 on ironc repeat 6m when time >= 11h do carry iron-plate 50 in @3,36 --name assembling-machine-1
 on irond repeat 20m when time >= 11h do carry iron-plate 50 in @0,39 --name assembling-machine-1
