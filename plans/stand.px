@@ -1,0 +1,34 @@
+# from hold's westports (8h28): all robots at home first: more robots, rounds, guns that stand; the west waits
+from westports
+[ put mg mags
+  put a1 arms1
+  put gd2 guard
+  include guard.inc
+  when have construction-robot >= 10
+  carry construction-robot 10 in @150,20 --name roboport
+  when have construction-robot >= 10
+  carry construction-robot 10 in @150,20 --name roboport
+  when have construction-robot >= 10
+  carry construction-robot 10 in @200,12 --name roboport
+  when have construction-robot >= 10
+  carry construction-robot 10 in @200,12 --name roboport
+  save manned
+  when have construction-robot >= 10
+  carry construction-robot 10 in @166,60 --name roboport
+  when have construction-robot >= 10
+  carry construction-robot 10 in @166,60 --name roboport
+  when have construction-robot >= 10
+  carry construction-robot 10 in @248,12 --name roboport
+]
+[ when time >= 8h55m
+  put cw copperw
+  put gw guardw
+  include guardw.inc
+  when built cw
+  save west
+  stop
+]
+on fix repeat 15m when time >= 8h40m do paste ../layouts/guard.fkp @0,0 ghosts
+include research.inc
+include refill.inc
+end 5000m

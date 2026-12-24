@@ -57,5 +57,5 @@ for x, y, n in ((-20, -40, 2), (8, -45, 2), (44, -45, 3), (110, -33, 2), (150, -
         while any(c in W.occ or c in HARD for c in foot("gun-turret", X, Y)): Y -= 1
         gd.put("gun-turret", X, Y); GUNS.append((X, Y))
 gd.write()
-open(H + "/plans/refill.inc", "w").write("".join(f"on g{i} repeat {25 + i % 7}m when time >= 8h{10 + i % 40:02d}m do carry firearm-magazine 10 in @{x},{y} --name gun-turret\n" for i, (x, y) in enumerate(GUNS)))
+open(H + "/plans/refill.inc", "w").write("".join(f"on g{i} repeat {12 + i % 5}m when time >= 8h{33 + i % 14:02d}m do carry firearm-magazine 8 in @{x},{y} --name gun-turret\n" for i, (x, y) in enumerate(GUNS)))
 open(H + "/plans/guard.inc", "w").write("".join(f"  carry firearm-magazine 20 in @{x},{y} --name gun-turret\n" for x, y in GUNS))

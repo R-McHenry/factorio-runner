@@ -1,0 +1,21 @@
+fkp 3 mags
+inst b literal origin 0,0 rot 0
+w 0 copper b/13 b/14
+w 0 copper b/13 b/16
+w 0 copper b/15 b/16
+e b/1 fast-inserter 182,-28 S
+e b/2 assembling-machine-2 182,-30 recipe=firearm-magazine
+e b/3 fast-inserter 182,-32 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1000}'
+e b/4 passive-provider-chest 182,-33
+e b/5 fast-inserter 186,-28 S
+e b/6 assembling-machine-2 186,-30 recipe=firearm-magazine
+e b/7 fast-inserter 186,-32 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1000}'
+e b/8 passive-provider-chest 186,-33
+e b/9 fast-inserter 190,-28 S
+e b/10 assembling-machine-2 190,-30 recipe=firearm-magazine
+e b/11 fast-inserter 190,-32 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1000}'
+e b/12 passive-provider-chest 190,-33
+e b/13 medium-electric-pole 188,-29
+e b/14 medium-electric-pole 180,-31
+e b/15 medium-electric-pole 190,-20
+e b/16 medium-electric-pole 188,-28
