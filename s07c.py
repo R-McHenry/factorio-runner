@@ -21,6 +21,10 @@ if __name__=="__main__":
     for x in (-50,-47,-44,-41): l.add("electric-mining-drill",x,40,"N"); l.add("electric-furnace",x,37); l.hand(x,35,"S")
     for x in (-49,-43): l.pole(x,35); l.pole(x,42)
     l.save()
+    l=L("westguard")      # biters came at the mine from nests twenty cells north within minutes: turrets first
+    for x in (-414,-408,-402,-396,-390,-384): l.add("gun-turret",x,202,"N"); l.add("gun-turret",x,232,"N")
+    for y in (208,214,220,226): l.add("gun-turret",-420,y,"N"); l.add("gun-turret",-380,y+1,"N")
+    l.raw()
     l=L("taps")
     for x in (-27,-26,-25,-23,-22,-21): l.hand(x,33,"S",kind=F,limit=("copper-plate",5000)); l.add(P,x,32)
     for x in (-12,-11,-10,-8,-7,-6): l.hand(x,41,"N",kind=F,limit=("iron-plate",8000)); l.add(P,x,42)
@@ -36,10 +40,11 @@ if __name__=="__main__":
     l.save()
     plan("s07c",'''# Stage 7c: copper from the far west field, taps on the trunks, rocket fuel.
 from s07b
-on keep repeat 1m when alert no-research do research worker-robots-speed-2 modules quality-module rocket-silo electric-energy-accumulators solar-energy research-speed-1 research-speed-2 advanced-material-processing-2
+on keep repeat 1m when alert no-research do research gun-turret physical-projectile-damage-1 weapon-shooting-speed-1 worker-robots-speed-2 modules quality-module rocket-silo electric-energy-accumulators solar-energy research-speed-1 research-speed-2 advanced-material-processing-2
 on hand repeat 5m when free inserter >= 1 do paste inserter @18,29 N ghosts
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
+on arm repeat 10m when done guard do game --file lua/arm.lua n=10
 [
   {{mk('electric-furnace',4)}}
   {{mk('electric-mining-drill',4)}}
@@ -64,7 +69,14 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   {{mk('electric-furnace',16)}}
   {{mk('electric-mining-drill',16)}}
   {{mk('inserter',30)}}
+  when research gun-turret
+  {{mk('gun-turret',20)}}
+  {{mk('firearm-magazine',300)}}
   when built p
+  guard: paste out/westguard.fkp @0,0 ghosts force
+  when built guard
+  game --file lua/arm.lua n=10
+  at +5m
   m: paste out/westmine.fkp @0,0 ghosts force
   when built m and built b
   save s07c

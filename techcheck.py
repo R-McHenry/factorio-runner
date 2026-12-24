@@ -5,7 +5,7 @@ from fk.api import technologies
 T=technologies(); un={}
 for n,t in T.items():
     for r in t.unlocks: un.setdefault(r,[]).append(n)
-KIT={"assembling-machine-1","fast-inserter","heat-exchanger","heat-pipe","medium-electric-pole","nuclear-reactor","requester-chest","roboport","solar-panel","steam-turbine","storage-chest","passive-provider-chest","underground-belt","offshore-pump"}   # the kit holds these; what the MALL makes of them is still named below
+KIT={"assembling-machine-1","fast-inserter","heat-exchanger","heat-pipe","firearm-magazine","medium-electric-pole","nuclear-reactor","requester-chest","roboport","solar-panel","steam-turbine","storage-chest","passive-provider-chest","underground-belt","offshore-pump"}   # the kit holds these; what the MALL makes of them is still named below
 known={"steam-power","electronics"}
 def add(n):
     if n in known or n not in T: return
