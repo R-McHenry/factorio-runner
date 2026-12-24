@@ -8417,3 +8417,50 @@
 40:53:46  lay its poles import 0 entities 9 ghosts 8 revived 0 bad 0
 40:53:46  paste out/oilfield2.fkp
 40:53:46  lay guns at the wells import 0 entities 32 ghosts 32 revived 0 bad 0
+40:44:21  oil wants {'pipe': 43, 'pipe-to-ground': 80, 'big-electric-pole': 8, 'medium-electric-pole': 4, 'pumpjack': 7, 'gun-turret': 32, 'piercing-rounds-magazine': 320}
+40:44:21  lay the pipe import 0 entities 82 ghosts 82 revived 0 bad 0
+40:44:21  lay its poles import 0 entities 9 ghosts 8 revived 0 bad 0
+40:44:21  paste out/oilfield2.fkp
+40:44:21  lay guns at the wells import 0 entities 32 ghosts 32 revived 0 bad 0
+40:44:24  spider: asked 1
+40:52:24  GAVE UP waiting: spider loaded
+40:52:24  spider lacks {'rocket': 281}
+40:52:39  rockets 281
+40:53:46  spider keeps away from (187, 172) 44 foes
+40:54:07  spider keeps away from (187, 207) 15 foes
+40:56:10  left {'pipe-to-ground': 29, 'fast-inserter': 2, 'gun-turret': 22, 'medium-electric-pole': 3, 'pipe': 1, 'laser-turret': 12, 'big-electric-pole': 3}
+40:56:10  wire medium-electric-pole{x = 180.5, y = 238.5} medium-electric-pole{x = 180.5, y = 238.5} false
+40:56:28  the spider is hurt and goes home 712.10046386719 {'x': 87.42578125, 'y': 112.08984375}
+40:56:49  saved s18b
+40:56:49  still to lay at the oil {'big-electric-pole': 3, 'gun-turret': 4}
+40:56:49  quad 1: 4 machines -> piercing-rounds-magazine, up to 539
+40:56:49  bench 0: firearm-magazine -> rocket, up to 502
+40:59:29  ok: parts, rockets and a whole spider
+40:59:32  spider: asked 1
+41:05:32  GAVE UP waiting: spider loaded
+41:05:32  spider lacks {'rocket': 400}
+41:05:32  rockets 435 health 3000.0
+41:07:02  saved s18c0
+41:07:02  still to lay at the oil {'gun-turret': 1}
+41:07:02  quad 1: 4 machines -> rocket, up to 502
+41:07:02  bench 0: rocket -> laser-turret, up to 23
+41:09:42  quad 1: 4 machines -> firearm-magazine, up to 363
+41:12:22  quad 1: 4 machines -> piercing-rounds-magazine, up to 697
+41:13:02  quad 1: 4 machines -> laser-turret, up to 24
+41:13:02  bench 0: laser-turret -> repair-pack, up to 62
+41:15:02  ok: parts, rockets and a whole spider
+41:15:05  spider: asked 1
+41:21:05  GAVE UP waiting: spider loaded
+41:21:05  spider lacks {'rocket': 400}
+41:21:05  rockets 500 health 3000.0
+41:22:20  saved s18c1
+41:22:20  still to lay at the oil {'gun-turret': 1}
+41:22:20  ok: parts, rockets and a whole spider
+41:22:23  spider: asked 1
+41:28:23  GAVE UP waiting: spider loaded
+41:28:23  spider lacks {'rocket': 400}
+41:28:23  rockets 461 health 2985.5998535156
+41:29:38  saved s18c2
+41:29:38  still to lay at the oil {}
+41:29:38  wire big-electric-pole{x = 181, y = 233} medium-electric-pole{x = 180.5, y = 238.5} true
+41:29:38  saved s18d
