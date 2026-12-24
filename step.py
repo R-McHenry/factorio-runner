@@ -1,19 +1,24 @@
 """City building steps in the real game.  python challenge/step.py yard | ports | block i j | trains | check"""
 from city import *; from g import *
+FAR = [(2, 2), (2, 0), (0, 0)]      # blocks whose far quarter needs a fourth port
 PHASE = [(i, j) for i in range(3) for j in range(3)]
 def yard(g, cells=PHASE, segs=None):
     Y, B = make(cells, segs or box_segs(0, 0, 2, 2)); L = Y.out(); print('yard', L.clash[:4], L.bill()); print(L.paste(g)); return L
 def ports(g, cells=PHASE):
-    L = Layout()
+    """a roboport on (or by) every pad of the blocks; those that stand stay"""
+    L = Layout(); P, C = stands(g); have_ = [tuple(map(float, l.split(','))) for l in g.lua("for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{force='player'}) do if e.name=='roboport' or e.name=='entity-ghost' and e.ghost_name=='roboport' then rcon.print(e.position.x..','..e.position.y) end end").split() if l]
+    import math
     for c in cells:
-        if c not in PLAN: b = Block(*c); [b.at("roboport", px, py, 4, 4) for px, py in PADS]
-        else: b = PLAN[c][1](*c)
-        for e in b.L.ents:
-            if e['name'] == 'roboport': L.add('roboport', e['position']['x'], e['position']['y'], 0, 4, 4)
+        b = PLAN[c][1](*c) if c in PLAN else Block(*c)
+        for px, py in PADS + [(58, 61)]*(c in FAR):
+            X, Y = b.c(px, py)
+            if any(math.dist((X+2, Y+2), h) < 14 for h in have_): continue
+            ok = [(x, y) for x in range(X-12, X+13) for y in range(Y-12, Y+13) if all((x+i, y+j) not in C and (b.L.occ.get((x+i, y+j)) or 'roboport') == 'roboport' for i in range(4) for j in range(4))]
+            if not ok: print('no room', c, px, py); continue
+            q = min(ok, key=lambda o: math.dist(o, (X, Y))); L.at('roboport', *q, 4, 4); print(c, 'port at', q)
     lay(g, L)
 def blocks(g, *cells):
     for c in cells:
-        if c not in PLAN: b = Block(*c); [b.at("roboport", px, py, 4, 4) for px, py in PADS]
         b = PLAN[c][1](*c); M = Layout()
         for e in b.L.ents:
             if e['name'] != 'roboport': M.ents.append(e); e['entity_number'] = len(M.ents)
@@ -21,9 +26,22 @@ def blocks(g, *cells):
         M.wires = []; print(c, PLAN[c][0]); evict(g, M); lay(g, M)
 def settle(g, rounds=3, m=3):
     for i in range(rounds): run(g, m); print(bridge(g), '|', light(g), '|', ghosts(g))
+def trains(g, *plan):
+    """plan: (stand cell, side, stops, group, filters): a train set on the rails at that block side's platform"""
+    from trains import train
+    for c, side, stops, group, *f in plan:
+        k, a, b, sd = block(*c)[side]; L, xt = train(Seg(k, a, b), sd, stops, group, *f); print(group, L.paste(g, **xt))
+def drive(g): return g.lua("local n=0 for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do if t.manual_mode and #t.carriages==3 then t.manual_mode=false n=n+1 end end rcon.print('driving '..n)")
+def tstat(g):
+    return g.lua("""local N={} for k,v in pairs(defines.train_state) do N[v]=k end for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do local l=t.front_stock local s=t.schedule local c={} for _,i in pairs(t.get_contents()) do c[#c+1]=i.name..'='..i.count end
+ local f=0 for _,x in pairs(t.locomotives.front_movers) do f=f+x.get_fuel_inventory().get_item_count() end rcon.print((t.group or '')..' '..math.floor(l.position.x)..','..math.floor(l.position.y)..' '..(t.manual_mode and 'MANUAL ' or '')..N[t.state]..' -> '..(s and s.records[s.current].station or 'none')..' fuel '..f..' '..table.concat(c,' ')) end""")
+def ghosted(g): return g.lua("for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name='entity-ghost',limit=40}) do rcon.print(e.ghost_name..' '..e.position.x..','..e.position.y) end")
 if __name__ == '__main__':
     g = main(); c, a = sys.argv[1], sys.argv[2:]
     if c == 'yard': yard(g)
     elif c == 'ports': ports(g)
     elif c == 'block': n = list(map(int, a)); blocks(g, *zip(n[::2], n[1::2])); settle(g, 2)
     elif c == 'settle': settle(g, int(a[0]), float(a[1]))
+    elif c == "tstat": drive(g); print(tstat(g))
+    elif c == 'ghosted': print(ghosted(g))
+    elif c == 'coal': from trains import FULL, EMPTY; trains(g, ((2, 2), 'S', [('L coal', FULL), ('U coal', EMPTY)], 'coal'))
