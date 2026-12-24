@@ -33,12 +33,13 @@ from p1
   y7: game --file lua/rocks.lua -17 -133 93 -23
   at +90s
   when robots construction idle >= 30 or time >= 140m
-  decon 34,-80,46,-30
+  decon 34,-80,46,-31
   at +60s
   m: paste out/calc.fkp @0,0 ghosts
   when built m or time >= 150m
   y8: game --file lua/rocks.lua 33 -45 143 65
   y9: game --file lua/rocks.lua 83 5 193 115
+  y10: game --file lua/rocks.lua -67 7 43 117
 ]
 [
   ta0: game --file ../fk/library/spider.lua go 50,159

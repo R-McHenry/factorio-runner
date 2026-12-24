@@ -45,7 +45,8 @@ e wet43 pipe 4,38
 e wet44 pipe 5,38
 e wet45 pipe 6,38
 e wet46 pipe 7,38
-e wet47 medium-electric-pole 6,28
+e wet47 medium-electric-pole 4,28
+e mall251 medium-electric-pole 0,20
 w 0 copper wet47 wet16
 w 0 copper wet17 wet16
-w 0 copper wet47 wet17
+w 0 copper wet47 mall251

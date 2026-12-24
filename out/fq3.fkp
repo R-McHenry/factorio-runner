@@ -11,7 +11,7 @@ e fq39 inserter -1,-2 W filters='[{"comparator":"=","index":1,"name":"stone","qu
 e fq310 inserter 0,-1 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"stone-brick","type":"item"}}'
 e fq311 stone-furnace -2,1
 e fq312 inserter -2,-1 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true
-e fq313 inserter -1,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"steel-plate","type":"item"}}'
+e fq313 inserter -1,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"steel-plate","type":"item"}}'
 e fq314 storage-chest -4,-4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
 e fq315 storage-chest 0,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
 e fq316 medium-electric-pole -1,-1

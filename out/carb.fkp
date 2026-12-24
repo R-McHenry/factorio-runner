@@ -17,9 +17,9 @@ e carb15 inserter 63,-54 W
 e carb16 inserter 65,-55 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"tungsten-carbide","type":"item"}}'
 e carb17 storage-chest 65,-56 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"tungsten-carbide","quality":"normal"}],"index":1}]}'
 e carb18 medium-electric-pole 63,-56
-e acid83 medium-electric-pole 60,-52
-e acid84 medium-electric-pole 66,-51
-e acid87 medium-electric-pole 57,-57
+e acid82 medium-electric-pole 60,-52
+e acid83 medium-electric-pole 66,-51
+e acid86 medium-electric-pole 57,-57
+w 0 copper carb18 acid82
 w 0 copper carb18 acid83
-w 0 copper carb18 acid84
-w 0 copper carb18 acid87
+w 0 copper carb18 acid86

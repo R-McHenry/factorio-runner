@@ -28,8 +28,8 @@ e calc26 electric-mining-drill 151,77 S
 e calc27 electric-mining-drill 151,81
 e calc28 storage-chest 151,79 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
 e p35 medium-electric-pole 36,-25
-e acid77 medium-electric-pole 42,-30
-w 0 copper calc3 acid77
+e e32 medium-electric-pole 42,-30
+w 0 copper calc3 e32
 w 0 copper calc8 calc7
 w 0 copper calc9 calc8
 w 0 copper calc21 calc20

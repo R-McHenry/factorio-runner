@@ -75,37 +75,35 @@ e acid73 steam-turbine 54,-53
 e acid74 steam-turbine 54,-47
 e acid75 steam-turbine 57,-53
 e acid76 steam-turbine 57,-47
-e acid77 medium-electric-pole 42,-30
-e acid78 medium-electric-pole 45,-37
-e acid79 medium-electric-pole 43,-43
-e acid80 medium-electric-pole 50,-43
-e acid81 medium-electric-pole 56,-43
-e acid82 medium-electric-pole 64,-46
-e acid83 medium-electric-pole 60,-52
-e acid84 medium-electric-pole 66,-51
-e acid85 medium-electric-pole 43,-57
-e acid86 medium-electric-pole 50,-57
-e acid87 medium-electric-pole 57,-57
-e acid88 medium-electric-pole 64,-50
-e acid89 medium-electric-pole 70,-40
-e acid90 medium-electric-pole 77,-40
-e acid91 medium-electric-pole 83,-37
-e p35 medium-electric-pole 36,-25
-w 0 copper acid88 acid84
-w 0 copper acid88 acid82
-w 0 copper acid88 acid83
-w 0 copper acid84 acid82
+e acid77 medium-electric-pole 45,-37
+e acid78 medium-electric-pole 43,-43
+e acid79 medium-electric-pole 50,-43
+e acid80 medium-electric-pole 56,-43
+e acid81 medium-electric-pole 64,-46
+e acid82 medium-electric-pole 60,-52
+e acid83 medium-electric-pole 66,-51
+e acid84 medium-electric-pole 43,-57
+e acid85 medium-electric-pole 50,-57
+e acid86 medium-electric-pole 57,-57
+e acid87 medium-electric-pole 64,-50
+e acid88 medium-electric-pole 70,-40
+e acid89 medium-electric-pole 77,-40
+e acid90 medium-electric-pole 83,-37
+e e32 medium-electric-pole 42,-30
 w 0 copper acid87 acid83
-w 0 copper acid81 acid80
-w 0 copper acid84 acid83
-w 0 copper acid79 acid78
-w 0 copper acid91 acid90
+w 0 copper acid87 acid81
+w 0 copper acid87 acid82
+w 0 copper acid83 acid81
+w 0 copper acid86 acid82
 w 0 copper acid80 acid79
-w 0 copper acid86 acid85
-w 0 copper acid87 acid86
-w 0 copper acid90 acid89
+w 0 copper acid83 acid82
 w 0 copper acid78 acid77
-w 0 copper acid77 p35
-w 0 copper acid80 acid78
-w 0 copper acid89 acid82
-w 0 copper acid82 acid81
+w 0 copper acid90 acid89
+w 0 copper acid79 acid78
+w 0 copper acid85 acid84
+w 0 copper acid86 acid85
+w 0 copper acid89 acid88
+w 0 copper acid77 e32
+w 0 copper acid79 acid77
+w 0 copper acid88 acid81
+w 0 copper acid81 acid80

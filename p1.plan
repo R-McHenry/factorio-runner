@@ -13,12 +13,12 @@ from start
   recipe @-12,11 assembling-machine-1 electronic-circuit
   at +8s
   h1: paste out/hand.fkp @0,0 ghosts
-  when made electronic-circuit >= 21
+  when made electronic-circuit >= 41
   decon -12,9,-12,9
   recipe @-12,11 assembling-machine-1 lab
   at +8s
   h2: paste out/hand.fkp @0,0 ghosts
-  when made lab >= 2
+  when made lab >= 4
   l: paste out/labs.fkp @0,0 ghosts
   decon -12,9,-12,9
   recipe @-12,11 assembling-machine-1 automation-science-pack
@@ -31,7 +31,7 @@ from start
   at +8s
   h4: paste out/hand.fkp @0,0 ghosts
   when research automation
-  when made electronic-circuit >= 60
+  when made electronic-circuit >= 80
   w: paste out/s1w.fkp @0,0 ghosts
   b: paste out/qb.fkp @0,0 ghosts
   decon -12,9,-12,9

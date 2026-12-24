@@ -32,7 +32,7 @@ a.quad(-12, 8, {"N": ("iron-gear-wheel", 50), "E": ("copper-cable", 200), "S": (
 a.write()
 aw = site.layer("s1w")
 aw.add("assembling-machine-1", -15, 8, recipe="transport-belt")
-aw.add("inserter", -13, 8, "E"); aw.add("inserter", -15, 6, "S", **below("transport-belt", 80))
+aw.add("inserter", -13, 8, "E"); aw.add("inserter", -15, 6, "S", **below("transport-belt", 20))
 aw.write()
 # -- 2: labs
 l = site.layer("labs")
@@ -50,14 +50,14 @@ for x, y in ((2, -5), (5, 2), (-2, 5), (-5, -2)): l.pole(X + x, Y + y)
 l.write()
 # -- 3: the benches
 q = site.layer("qb")
-q.quad(-22, 8, {"N": ("assembling-machine-1", 4), "E": ("inserter", 40), "S": ("lab", 1), "W": ("electric-mining-drill", 4)},
-       {"iron-plate": 60, "iron-gear-wheel": 40, "electronic-circuit": 40, "transport-belt": 8, "inserter": 4})
+q.quad(-22, 8, {"N": ("assembling-machine-1", 1), "E": ("inserter", 12), "W": ("electric-mining-drill", 1)},
+       {"iron-plate": 30, "iron-gear-wheel": 15, "electronic-circuit": 10})
 q.write()
 q = site.layer("qred")
 q.quad(-2, 8, {z: ("automation-science-pack", 200) for z in "NESW"}, {"copper-plate": 20, "iron-gear-wheel": 20})
 q.write()
 q = site.layer("fq3")
-q.furnaces(-2, -2, {"N": ("copper-ore", "copper-plate", 800), "W": ("copper-ore", "copper-plate", 800), "E": ("stone", "stone-brick", 200), "S": ("iron-plate", "steel-plate", 50)},
+q.furnaces(-2, -2, {"N": ("copper-ore", "copper-plate", 800), "W": ("copper-ore", "copper-plate", 800), "E": ("stone", "stone-brick", 200), "S": ("iron-plate", "steel-plate", 30)},
            {"iron-plate": 20, "copper-ore": 40, "stone": 20, "coal": 20}, ("copper-plate", "steel-plate"))
 q.write()
 q = site.layer("qgreen")
@@ -65,7 +65,7 @@ q.quad(-32, 8, {z: ("logistic-science-pack", 200) for z in "NESW"}, {"transport-
 q.write()
 q = site.layer("qd")
 q.quad(-2, 18, {"N": ("pipe", 100), "E": ("chemical-plant", 2), "S": ("assembling-machine-2", 1), "W": ("pumpjack", 2)},
-       {"iron-plate": 60, "copper-plate": 40, "steel-plate": 20, "iron-gear-wheel": 20, "electronic-circuit": 20, "pipe": 20, "assembling-machine-1": 2})
+       {"iron-plate": 20, "copper-plate": 10, "steel-plate": 10, "iron-gear-wheel": 20, "electronic-circuit": 20, "pipe": 20, "assembling-machine-1": 2})
 q.write()
 # -- the first bench's hand, laid again after each change of recipe (a hand keeps what the last recipe left in it)
 open(os.path.join(OUT, "hand.fkp"), "w").write("fkp 3 hand\ne hand inserter -12,9\n")
@@ -93,7 +93,7 @@ hop("p3", (38, -28), [(16, -21), (24, -23), (32, -25), (36, -25)])
 hop("e2", (88, -78), [(42, -30), (50, -34), (54, -42), (58, -50), (64, -56), (70, -62), (76, -68), (82, -73), (84, -75)])
 site.free(40, -80, 90, -29)
 hop("e3", (38, -78), [(42, -30), (45, -38), (43, -46), (40, -54), (37, -62), (38, -70), (41, -78)])
-site.free(34, -80, 46, -30)
+site.free(34, -80, 46, -31)
 
 # -- 6: acid power. Two pumpjacks, acid west along y -42, a chemical plant that makes steam, ten turbines on one header;
 #       beside it carbon and tungsten carbide, all three fed from one requester
@@ -106,7 +106,7 @@ v.add("requester-chest", 62, -52, **requests({"calcite": 30, "coal": 20, "tungst
 v.add("inserter", 62, -51, "N"); v.add("chemical-plant", 61, -49, "E", recipe="acid-neutralisation")
 v.line("pipe", 45, -50, 59, -50)                       # the steam header
 for x in (45, 48, 51, 54, 57): v.add("steam-turbine", x, -53); v.add("steam-turbine", x, -47)
-for x, y in ((42, -30), (45, -37), (43, -43), (50, -43), (56, -43), (64, -46), (60, -52), (66, -51), (43, -57), (50, -57), (57, -57), (64, -50),
+for x, y in ((45, -37), (43, -43), (50, -43), (56, -43), (64, -46), (60, -52), (66, -51), (43, -57), (50, -57), (57, -57), (64, -50),
              (70, -40), (77, -40), (83, -37), (87, -42 + 1)): v.pole(x, y) if (x, y) != (87, -41) else None
 v.write()
 u = site.layer("carb")
@@ -204,5 +204,5 @@ w.pole(CX - 2, CY - 2); w.pole(CX + 2, CY + 2)
 def tube(L, a, b, **k): p = way(site, a, b, fluid=True, **k); main(L, p); return p
 tube(w, (CX + 5, CY), (15, 44)); tube(w, (CX, CY - 5), (CX + 5, CY - 1))
 tube(w, (CX, CY + 5), (18, 44)); tube(w, (CX - 5, CY), (CX - 1, CY + 5))
-polechain(w, (2, 20), (CX - 2, CY - 2))
+polechain(w, (0, 20), (CX - 2, CY - 2))
 w.write()

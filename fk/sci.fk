@@ -1,0 +1,49 @@
+# red, green and blue packs from two plate belts: 15 of each a minute
+import Assembler from "machines.fk"
+import Store from "mine.fk"
+box (-62, -46) (-28, 0)
+gear = Assembler<recipe=iron-gear-wheel> @(-36, -36)
+cab1 = Assembler<recipe=copper-cable> @(-36, -28)
+cab2 = Assembler<recipe=copper-cable> @(-36, -22)
+circ = Assembler<recipe=electronic-circuit> @(-42, -25)
+pipe1 = Assembler<recipe=pipe> @(-42, -36)
+belt1 = Assembler<recipe=transport-belt> @(-42, -14)
+ins1 = Assembler<recipe=inserter> @(-36, -14)
+eng1 = Assembler<recipe=engine-unit> @(-48, -40)
+eng2 = Assembler<recipe=engine-unit> @(-48, -35)
+eng3 = Assembler<recipe=engine-unit> @(-48, -30)
+adv1 = Assembler<recipe=advanced-circuit> @(-48, -25)
+adv2 = Assembler<recipe=advanced-circuit> @(-48, -20)
+adv3 = Assembler<recipe=advanced-circuit> @(-48, -15)
+red1 = Assembler<recipe=automation-science-pack> @(-36, -7)
+red2 = Assembler<recipe=automation-science-pack> @(-36, -2)
+grn1 = Assembler<recipe=logistic-science-pack> @(-44, -7)
+grn2 = Assembler<recipe=logistic-science-pack> @(-44, -2)
+blu1 = Assembler<recipe=chemical-science-pack> @(-56, -36)
+blu2 = Assembler<recipe=chemical-science-pack> @(-56, -31)
+blu3 = Assembler<recipe=chemical-science-pack> @(-56, -26)
+blu4 = Assembler<recipe=chemical-science-pack> @(-56, -21)
+sr = Store<item=automation-science-pack> @(-32, -4)
+sg = Store<item=logistic-science-pack> @(-49, -4)
+sb = Store<item=chemical-science-pack> @(-60, -28)
+port iron: in iron-plate @(-29, -38, e) rate=4.5/s
+port copper: in copper-plate @(-29, -30, e) rate=4.5/s
+port steel: in steel-plate @(-29, -45, e) rate=0.4/s
+port plastic: in plastic-bar @(-58, -1, s) rate=1/s
+port sulfur: in sulfur @(-60, -1, s) rate=0.3/s
+net iron: iron -> gear.feed, circ.feed, pipe1.feed, belt1.feed, ins1.feed
+net copper: copper -> cab1.feed, cab2.feed, red1.feed, red2.feed
+net steel: steel -> eng1.feed, eng2.feed, eng3.feed
+net gears: gear.take -> eng1.feed, eng2.feed, eng3.feed, belt1.feed, ins1.feed, red1.feed, red2.feed
+net pipes: pipe1.take -> eng1.feed, eng2.feed, eng3.feed
+net cable: cab1.take, cab2.take -> circ.feed, adv1.feed, adv2.feed, adv3.feed
+net circs: circ.take -> ins1.feed, adv1.feed, adv2.feed, adv3.feed
+net plastic: plastic -> adv1.feed, adv2.feed, adv3.feed
+net sulfur: sulfur -> blu1.feed, blu2.feed, blu3.feed, blu4.feed
+net advs: adv1.take, adv2.take, adv3.take -> blu1.feed, blu2.feed, blu3.feed, blu4.feed
+net engs: eng1.take, eng2.take, eng3.take -> blu1.feed, blu2.feed, blu3.feed, blu4.feed
+net belts: belt1.take -> grn1.feed, grn2.feed
+net inserters: ins1.take -> grn1.feed, grn2.feed
+net red: red1.take, red2.take -> sr.fill
+net green: grn1.take, grn2.take -> sg.fill
+net blue: blu1.take, blu2.take, blu3.take, blu4.take -> sb.fill

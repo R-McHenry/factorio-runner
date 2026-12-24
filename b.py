@@ -218,6 +218,7 @@ def take(site, name):
         for i in range(w):
             for j in range(h):
                 c = (x - w // 2 + i, y - h // 2 + j)
+                if ent.endswith("splitter"): c = (x + i - (d == "N"), y + j - (d == "E"))     # its anchor moves as it turns
                 if c in site.cells: hit.append((ent, x, y, site.cells[c]))
                 site.cells[c] = f"{ent}@{x},{y}"
         if ent in REACH: L.newp.append((f"{name}:{x},{y}", x, y, ent, w))
