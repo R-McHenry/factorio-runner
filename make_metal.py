@@ -13,15 +13,27 @@ def fetch(minutes):
     """Wait, empty the chests into the trunk (robots take a chest down with all that is in it), set them again, and walk the ore home."""
     return ["  at +%dm" % minutes, "  decon -53,-236,-53,-236 on vulcanus", "  decon -41,-236,-41,-236 on vulcanus", "  at +3m", "  paste out/outpost_chests.fkp @0,0 ghosts on vulcanus", "  at +20s"] + tour(BACK_, 1) + \
         ["  game --file spider.lua trash tungsten-ore", "  at +15m", "  game --file spider.lua list", "  game --file spider.lua requests tungsten-ore=0", "  at +5s"] + tour(IN_ + OUT_, 1)
+S5 = {"oil-refinery": 1, "electric-mining-drill": 7, "medium-electric-pole": 40, "pipe-to-ground": 40, "pipe": 70, "requester-chest": 5, "passive-provider-chest": 4, "plastic-bar": 400, "sulfur": 400, "transport-belt": 120, "chemical-plant": 1}; K5 = {"space-platform-foundation": 12}
+V5 = {"iron-plate": 100, "copper-plate": 100, "steel-plate": 60, "electronic-circuit": 100, "copper-cable": 160, "plastic-bar": 100, "stone-brick": 20, "iron-gear-wheel": 60, "advanced-circuit": 60, "pipe": 40}
+OIL = ["# oil from coal (make_works.py): the raft brings what the island no longer needs, the town makes the plants and the roboport",
+     "fifth: game --file lua/route.lua name=raft nauvis:" + ABOARD({**S5, **K5}) + ",carbon>240,firearm-magazine>1750 vulcanus:quiet>36000",
+     "on topups repeat 1m when done fifth do game --file lua/topup.lua x=-70 y=-34 platform=raft " + kv({**S5, **K5}), vpad("works_pad", {**S5, "carbon": 260}).strip(),
+     "on unloads repeat 1m when done fifth do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=" + ",".join([*S5, "carbon"]),
+     "paste out/works_poles.fkp @0,0 ghosts force on vulcanus", "works: paste out/works.fkp @0,0 ghosts force on vulcanus", "[ when built works", "  save works_stand", "]",
+     "[ at +5s"] + vjob("E", "advanced-circuit", 400, {}, base=V5) + POLE + ["]", "[ at +25s"] + vjob("S", "pipe", 300, {}, base=V5) + ["]",
+     "[ at +15s"] + vjob("W", "chemical-plant", 6, {}, base=V5) + POLE + ["  at +30m"] + vjob("W", "roboport", 3, {}, base=V5) + POLE + ["]"]
 if __name__ == "__main__":
-    plan = ["# Stage 12 (written by make_metal.py): tungsten by the cartload, and metallurgic science.", "from hunted",
+    plan = ["# Stage 12 (written by make_metal.py): tungsten by the cartload, and metallurgic science.", "from hunted_three",
      "paste out/metal_feed.fkp @0,0 ghosts on vulcanus", "recipe @122,30 foundry tungsten-plate on vulcanus", "request @126,30 requester-chest tungsten-ore=100 on vulcanus",
      "upgrade @153,45 steel-chest requester-chest on vulcanus", "upgrade @147,45 steel-chest passive-provider-chest on vulcanus", "[ at +2m", "  request @153,45 requester-chest tungsten-ore=200 carbon=100 on vulcanus", "]",
      "request @117,20 requester-chest iron-plate=100 copper-cable=200 on vulcanus", "request @119,18 requester-chest iron-plate=100 copper-cable=200 on vulcanus",
      "[ when finished_metallurgic", "]",
-     "[ at +5s"] + vjob("E", "advanced-circuit", 400, {"plastic-bar": 100, "copper-cable": 100, "electronic-circuit": 100}) + POLE + ["]",
      "[ at +5s"] + tour(BACK_[4:], 1) + ["  game --file spider.lua trash gun-turret piercing-rounds-magazine", "  game --file spider.lua requests big-mining-drill=3 solar-panel=6 medium-electric-pole=6 steel-chest=4", "  at +8m", "  game --file spider.lua list"] + \
      tour(IN_ + OUT_, 1) + ["  outpost: paste out/outpost.fkp @0,0 ghosts on vulcanus", "  when built outpost", "  save outpost_stands"] + fetch(15) + ["  save first_ore"] + fetch(20) + ["  save second_ore"] + fetch(30) + \
      ["  save third_ore", "  stop", "]", "end 3000m", ""]
     plan = [l for l in plan if "finished_metallurgic" not in l]; i = plan.index("]", plan.index("request @119,18 requester-chest iron-plate=100 copper-cable=200 on vulcanus")); del plan[i]
     open(os.path.join(HERE, "metal.plan"), "w").write("\n".join(plan))
+    # hunt5.plan: the oil works while the spider fills the block again and waits for the owner of the tungsten's land
+    h = open(os.path.join(HERE, "hunt4.plan")).read().split("\n"); h[0] = "# The third demolisher, and the oil works meanwhile (written by make_metal.py)."; h[1] = "from hunted_two"
+    h = [l.replace("at +60m", "at +10s") for l in h if "save hunted_two" not in l]; k = h.index("  stop"); h[k:k] = [l for _ in range(30) for l in ("  at +10m", "  game --file lua/lands.lua -10 -14 8 0")] + ["  save hunted_three"]
+    open(os.path.join(HERE, "hunt5.plan"), "w").write("\n".join(h[:2] + OIL + h[2:]))

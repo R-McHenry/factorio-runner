@@ -1,5 +1,5 @@
 # Stage 12 (written by make_metal.py): tungsten by the cartload, and metallurgic science.
-from hunted
+from hunted_three
 paste out/metal_feed.fkp @0,0 ghosts on vulcanus
 recipe @122,30 foundry tungsten-plate on vulcanus
 request @126,30 requester-chest tungsten-ore=100 on vulcanus
@@ -10,13 +10,6 @@ upgrade @147,45 steel-chest passive-provider-chest on vulcanus
 ]
 request @117,20 requester-chest iron-plate=100 copper-cable=200 on vulcanus
 request @119,18 requester-chest iron-plate=100 copper-cable=200 on vulcanus
-[ at +5s
-  decon 114,37,117,39 on vulcanus
-  at +40s
-  request @113,38 requester-chest iron-plate=100 copper-plate=100 steel-plate=40 electronic-circuit=100 copper-cable=100 plastic-bar=100 stone-brick=20 iron-gear-wheel=30 advanced-circuit=20 on vulcanus
-  paste out/vjob_113e_advanced-circuit.fkp @0,0 ghosts on vulcanus
-  paste out/town_poles_b.fkp @0,0 ghosts on vulcanus      # a pole stood in the box the old arm was ordered out of
-]
 [ at +5s
   game --file spider.lua go 62,-108
   at +5s

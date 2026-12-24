@@ -13,6 +13,5 @@
 - A landing pad drawn at an odd tile is moved by the game to an even one, onto ground that was not checked.
 - `game --file spider.lua empty radius=30` is refused past the robots' reach, and the play's log does not show the refusal; only the record does.
 - A plan resumed after live orders goes back to a checkpoint before them. Copying the last checkpoint's save under a name and writing a plan `from` it is the way on.
-- `carry` fills a turret's slot to ten rounds only, one order at a time.
 - The bench's planet and the played one share a map but not where the demolishers walk: they stand still until the land round them is charted and used.
 - The game's own silo loading (`ask`) will not send less than a full tonne of one item.

@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/vW_roboport_0 inserter 112,38 E
+e +w/vW_roboport_1 assembling-machine-2 110,38 recipe=roboport
+e +w/vW_roboport_2 inserter 110,36 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"roboport"},"comparator":"<","constant":3}'

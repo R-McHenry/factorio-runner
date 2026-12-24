@@ -1,0 +1,16 @@
+# Oil from coal on Vulcanus: a coal belt along y=82, one refinery, both crackers, plastic and sulfur, and water of its own from acid and calcite.
+import Refinery, ChemPlant from "machines.fk"
+np = ChemPlant<recipe=acid-neutralisation> @(98, 62)
+wc = ChemPlant<recipe=steam-condensation> @(92, 62)
+rf = Refinery<recipe=simple-coal-liquefaction> @(76, 78, rot 1)
+hc = ChemPlant<recipe=heavy-oil-cracking> @(84, 70)
+lc = ChemPlant<recipe=light-oil-cracking> @(90, 70)
+pl = ChemPlant<recipe=plastic-bar> @(92, 79)
+su = ChemPlant<recipe=sulfur> @(98, 72)
+port acid: in sulfuric-acid @(103, 58, n) rate=35/s
+net acid: acid -> np.in1, rf.in1
+net steam: np.out1 -> wc.in1
+net water: wc.out1 -> hc.in1, lc.in1, su.in1
+net h: rf.out1 -> hc.in2
+net l: hc.out1 -> lc.in2
+net g: lc.out1 -> pl.in1, su.in2
