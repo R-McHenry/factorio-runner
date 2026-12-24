@@ -390,6 +390,15 @@ cs5 = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=
 cs6 = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=13> @(52, -92)
 north = North @(0, 0)
 
+# --- day 14: batteries for robots, more fuel for rockets
+batt = ChemPlant<recipe=battery> @(-10, -73)
+solid2 = ChemPlant<recipe=solid-fuel-from-light-oil> @(14, -92)
+rfu3 = FluidMaker<recipe=rocket-fuel, entity=assembling-machine-2> @(6, -92)
+rfu4 = FluidMaker<recipe=rocket-fuel, entity=assembling-machine-2> @(10, -92)
+rfu5 = FluidMaker<recipe=rocket-fuel, entity=assembling-machine-2> @(18, -93)
+rfu6 = FluidMaker<recipe=rocket-fuel, entity=assembling-machine-2> @(22, -93)
+
+
 
 # the long nets
 net water: pump.out -> plant.water
@@ -459,9 +468,9 @@ net circuit7: ec3_1.take, ec3_2.take -> gi.feed, rc1.feed, rc2.feed, rc3.feed, e
 net gear7: gear7_1.take -> gi.feed, gb.feed
 net water3: pump3.out -> rf1.in1, rf2.in1, rf3.in1, hc.in1, lc.in1, acid.in1
 net heavy: rf1.out1, rf2.out1, rf3.out1 -> lub.in1, hc.in2, tank_h.fill
-net light: rf1.out2, rf2.out2, rf3.out2, hc.out1 -> lc.in2, tank_l.fill, solid.in1, rfu1.fin, rfu2.fin
+net light: rf1.out2, rf2.out2, rf3.out2, hc.out1 -> lc.in2, tank_l.fill, solid.in1, rfu1.fin, rfu2.fin, solid2.in1, rfu3.fin, rfu4.fin, rfu5.fin, rfu6.fin
 net lube: lub.out1 -> ee1.fin, ee2.fin
-net acid: acid.out1 -> pu1.fin, pu2.fin, pu3.fin, pu4.fin
+net acid: acid.out1 -> pu1.fin, pu2.fin, pu3.fin, pu4.fin, batt.in1
 net feore9: fe_r0_0.out, fe_r0_1.out, fe_r1_0.out, fe_r1_1.out, fe_r2_0.out, fe_r2_1.out, fe_r3_0.out, fe_r3_1.out -> fs6[0].ore_in
 net coal9: co_s0_0.out, co_s0_1.out -> fs6[0].fuel_in, steel2[0].fuel_in
 net feplate9: fs6[-1].p_out -> steel2[0].ore_in
@@ -471,7 +480,7 @@ net coal10: co_t0_0.out, co_t0_1.out -> cs4[0].fuel_in
 net cuplate9: cs4[-1].p_out, cs5[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed, cab11_1.feed, cab11_2.feed, cab11_3.feed
 net solid: solid.take -> rfu1.feed, rfu2.feed
 net rocketstuff: lds1.take, lds2.take, lds3.take, lds4.take -> rocket.fill, silo.feed
-net rfuel: rfu1.take, rfu2.take -> rocket.fill, silo.feed
+net rfuel: rfu1.take, rfu2.take, rfu3.take, rfu4.take, rfu5.take, rfu6.take -> rocket.fill, silo.feed
 net pu: pu1.take, pu2.take, pu3.take, pu4.take -> pubox.fill, silo.feed
 net ee: ee1.take, ee2.take -> eebox.fill
 net water9: pump4.out -> conc.fin
@@ -488,3 +497,4 @@ net feore15: east2.z -> fs11[0].ore_in
 net coal12: co_v00.out, co_v01.out -> fs9[0].fuel_in, fs10[0].fuel_in, fs11[0].fuel_in, steel3[0].fuel_in
 net feplate13: fs11[-1].p_out -> steel3[0].ore_in
 net cuore13: north.z -> cs5[0].ore_in, cs6[0].ore_in
+net solid2: solid2.take -> rfu3.feed, rfu4.feed, rfu5.feed, rfu6.feed

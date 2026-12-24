@@ -1,0 +1,13 @@
+# --- day 14: batteries for robots, more fuel for rockets
+batt = ChemPlant<recipe=battery> @(-10, -73)
+solid2 = ChemPlant<recipe=solid-fuel-from-light-oil> @(14, -92)
+rfu3 = FluidMaker<recipe=rocket-fuel, entity=assembling-machine-2> @(6, -92)
+rfu4 = FluidMaker<recipe=rocket-fuel, entity=assembling-machine-2> @(10, -92)
+rfu5 = FluidMaker<recipe=rocket-fuel, entity=assembling-machine-2> @(18, -93)
+rfu6 = FluidMaker<recipe=rocket-fuel, entity=assembling-machine-2> @(22, -93)
+
+more acid: -> batt.in1
+more light: -> solid2.in1, rfu3.fin, rfu4.fin, rfu5.fin, rfu6.fin
+more solid2: solid2.take -> rfu3.feed, rfu4.feed, rfu5.feed, rfu6.feed
+more rfuel: rfu3.take, rfu4.take, rfu5.take, rfu6.take ->
+
