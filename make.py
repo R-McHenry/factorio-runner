@@ -235,6 +235,7 @@ l.put(RQ, 50, 49, **ask(copper_plate=100, steel_plate=100)); l.put(IN, 50, 48, "
 l.put(IN, 51, 49, "W", **filt("steel-plate"), **when("space-platform-foundation", "<", 300)); l.put(IC, 52, 49, bar=2); l.put(IN, 52, 48, "S"); l.put(IN, 55, 46, "W", **when("space-platform-foundation", "<", 300)); l.put(SC, 56, 46, **ask(space_platform_foundation=1)); l.poles(); l.save()
 l = Lay("pad"); l.put("cargo-landing-pad", 38, 46); l.save()
 l = Lay("rq2"); l.put(RQ, 75, 119, over=True, **ask(iron_plate=30, engine_unit=12, advanced_circuit=18, sulfur=8)); l.put(RQ, 58, 76, over=True, **ask(automation_science_pack=40, logistic_science_pack=40, chemical_science_pack=40, space_science_pack=40)); l.save()      # chests made after logistic-system
+l = Lay("eerq"); l.put(RQ, 38, 57, over=True, **ask(engine_unit=20, electronic_circuit=40)); l.save()      # the electric engines' chest again
 l = Lay("labrq"); l.put(RQ, 58, 76, over=True, **ask(automation_science_pack=20, logistic_science_pack=20, chemical_science_pack=20, space_science_pack=20)); l.save()
 
 # ---- in orbit: the starter pack's hub on ten by ten tiles (hub -4..3); everything hands in and out of the hub. Keep this last, it clears the map

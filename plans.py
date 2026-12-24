@@ -186,6 +186,19 @@ def stage10c(hours, save):      # the platform flies: only its rules, the packs 
         if "packs down" in s: b = [x for x in b if "built pa" not in x and "save s10" not in x and ">= 50" != x.strip()[-5:]]
         o += b
     return o + [f"end +{int(hours * 60)}m", ""]
+PARTS = dict(electronic_circuit=100, advanced_circuit=20, iron_plate=20, sulfur=20, copper_plate=100, steel_plate=20, plastic_bar=30)
+def ground(hours):      # the rules that keep the ground alive, whatever is built
+    return FEED + CHEM + ROT + ["on kic repeat 4m when have spoilage >= 100 do carry spoilage 50 in @1,78"] + [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)] + [f"on fs{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @19,{q}" for q in range(102, 111, 2)] + ["on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65"] + block("the jellynut round", courier(int(hours * 60 / 6.9)))
+def stage13(hours, save):      # the old platform is lost: the thruster's research from the packs on the ground, then a whole new platform's goods, engine and guns with them, then the bank of rocket parts; supply.lua founds the platform when all lies ready
+    o = ["from " + save] + ground(hours) + [G(f"cap.lua at={a} item=electric-engine-unit n=90").strip() for a in ("35,55", "41,55")] + [G("bar.lua at=52,49 slots=1").strip()]
+    o += block("electric engines", paste("eerq"))
+    o += block("goods for the new platform", ["  when research space-platform-thruster", "  save s13", "  request @75,119 requester-chest stone=1", G("cap.lua at=20,98 item=stone-brick n=60"), "  carry stone 50 in @19,98"],
+        mkx("chemical-plant", 3, 3, steel_plate=5, iron_gear_wheel=5, electronic_circuit=5, pipe=5), GEARS(), mkx("thruster", 1, 3, steel_plate=10, processing_unit=10, electric_engine_unit=5)[:0], ["  when have iron-gear-wheel >= 120"], mkx("gun-turret", 10, 4, iron_gear_wheel=10, copper_plate=10, iron_plate=20), GEARS(), ["  when have iron-gear-wheel >= 120"], mkx("gun-turret", 10, 4, iron_gear_wheel=10, copper_plate=10, iron_plate=20)[:-1], ["  when have gun-turret >= 19"], GEARS(),
+        mkx("assembling-machine-1", 4, 3, iron_plate=9, iron_gear_wheel=5, electronic_circuit=3), mkx("assembling-machine-2", 4, 3, assembling_machine_1=1, iron_gear_wheel=5, electronic_circuit=3, steel_plate=2),
+        mkx("iron-stick", 48, 1, iron_plate=1), mkx("medium-electric-pole", 14, 3, iron_stick=4, steel_plate=2, copper_cable=2), GEARS(), ["  when have stone-brick >= 20"], mkx("electric-furnace", 2, 3, steel_plate=10, advanced_circuit=5, stone_brick=10), ask(64, 55, **PARTS),
+        mkx("solar-panel", 10, 9, copper_plate=5, steel_plate=5, electronic_circuit=15), GEARS(), ["  request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20"],
+        mkx("asteroid-collector", 4, 5, processing_unit=5, electric_engine_unit=8, low_density_structure=20), mkx("crusher", 4, 5, steel_plate=10, electric_engine_unit=10, low_density_structure=20), mkx("thruster", 1, 3, steel_plate=10, processing_unit=10, electric_engine_unit=5), GEARS(), ["  save s14"])
+    return o + ["on sup repeat 30s when made thruster >= 1 do " + G("supply.lua").strip(), f"end +{int(hours * 60)}m", ""]
 def stage12(hours, save, tech="space-platform-thruster"):      # requester chests can be made once logistic-system is in: the blue bench and the labs get theirs back; the platform keeps flying
     o = ["from " + save]
     for b in stage10(hours):
@@ -205,6 +218,7 @@ B10 = os.environ.get("B10", "iron-gear-wheel >= 120,q3").split(",")
 open(os.path.join(HERE, "s10b.plan"), "w").write("\n".join(stage10b(H10, *B10)))
 open(os.path.join(HERE, "s10c.plan"), "w").write("\n".join(stage10c(H10, "r3")))
 open(os.path.join(HERE, "s12.plan"), "w").write("\n".join(stage12(H10, os.environ.get("B12", "m2"))))
+open(os.path.join(HERE, "s13.plan"), "w").write("\n".join(stage13(H10, os.environ.get("B13", "n2"))))
 open(os.path.join(HERE, "s10.plan"), "w").write("\n".join(["from s9"] + sum(stage10(H10), []) + [f"end +{int(H10 * 60)}m", ""]))
 H9 = float(os.environ.get("H9", "7"))
 plan("s9", "s8", stage9(H9), f"{int(H9 * 60)}m")
