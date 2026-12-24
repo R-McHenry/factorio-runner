@@ -205,7 +205,7 @@ class Spine:
         if limit: self.hubnet.append(k)
         return k
 
-NBILL = {"iron-plate": 160, "copper-plate": 80, "steel-plate": 20, "iron-gear-wheel": 40, "copper-cable": 80, "electronic-circuit": 60, "advanced-circuit": 14, "pipe": 8, "iron-stick": 6, "plastic-bar": 20, "coal": 40, "sulfur": 30,
+NBILL = {"iron-plate": 130, "copper-plate": 70, "steel-plate": 20, "iron-gear-wheel": 40, "copper-cable": 60, "electronic-circuit": 50, "advanced-circuit": 14, "pipe": 8, "iron-stick": 6, "plastic-bar": 20, "coal": 40, "sulfur": 30,
          "carbon": 110, "ice": 40, "calcite": 10, "stone-brick": 15, "stone": 3, "battery": 4, "processing-unit": 8, "engine-unit": 4, "electric-engine-unit": 8, "low-density-structure": 12, "inserter": 14, "transport-belt": 14,
          "automation-science-pack": 8, "logistic-science-pack": 8, "chemical-science-pack": 8, "space-science-pack": 8, "production-science-pack": 8, "utility-science-pack": 8, "military-science-pack": 8}
 MORE = {"assembling-machine-1": 1, "electric-furnace": 1, "productivity-module": 6, "rail": 12, "flying-robot-frame": 1, "stone-wall": 8, "grenade": 4, "firearm-magazine": 6, "piercing-rounds-magazine": 4, "fast-inserter": 1, "underground-belt": 2}
