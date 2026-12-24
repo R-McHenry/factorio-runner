@@ -1,0 +1,8 @@
+fkp 3 carbon
+e carbon1 transport-belt 64,-54 E
+e carbon2 transport-belt 65,-54 S
+e carbon3 transport-belt 65,-53 S
+e carbon4 transport-belt 65,-52 S
+e carbon5 transport-belt 65,-51 S
+e carbon6 fast-inserter 59,-48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"carbon","type":"item"}}'
+e carbon7 passive-provider-chest 59,-47

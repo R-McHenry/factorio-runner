@@ -465,3 +465,6 @@ for x, y in ((22, 75), (22, 82), (29, 80), (33, 83)): r.pole(x, y)
 r.write()
 # -- 28: a port right behind the chest the construction robots are made into, fed by a hand: the net refills itself even when it has no robot left to carry one
 q = site.layer("robport"); q.add("roboport", -25, 2); q.add("inserter", -25, 4, "S", **filters(["construction-robot"])); q.pole(-23, 3); q.write()
+# -- 29: carbon for the station. The carbide bench has no ore: its place becomes a belt from the carbon plant onto the buried belt, whose chest stands inside a port's reach
+site.free(64, -54, 66, -52); site.free(65, -51, 65, -51); site.free(65, -55, 65, -55); site.free(63, -52, 63, -52); site.free(59, -48, 59, -47)
+u = site.layer("carbon"); u.belt([(64, -54), (65, -54), (65, -51)]); u.add("fast-inserter", 59, -48, "N", **below("carbon", 1500)); u.add("passive-provider-chest", 59, -47); u.write()
