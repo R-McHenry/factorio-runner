@@ -34,3 +34,11 @@ if __name__ == "__main__":
      "[ at +3h"] + vjob("S", "rocket-silo", 1, big, base=V5) + ["  silo: paste out/town_silo.fkp @0,0 ghosts on vulcanus", "  when built silo", "  save second_silo", "]",
      "[ at +5s"] + [l for _ in range(8) for l in fetch(45)] + ["  save vita_ends", "  stop", "]", "end 3000m", ""]
     open(os.path.join(HERE, "vita.plan"), "w").write("\n".join(plan))
+    k = next(n for n, l in enumerate(plan) if l.startswith("[ at +3h"))
+    seq = [("pipe", 300, "3m"), ("assembling-machine-1", 20, "10m"), ("assembling-machine-2", 14, "16m"), ("chemical-plant", 2, "24m"), ("pipe", 400, "30m")]
+    plan2 = ["# vita.plan's second try, from the save vita_half: one arm of the workshop makes the parts in the right order, and the new sites open only when the assemblers lie in stock.", "from vita_half",
+     "decon 104,74,112,82 on vulcanus", "decon 109,37,112,39 on vulcanus", "decon 116,22,118,24 on vulcanus      # one of the two circuit makers: 17,000 circuits lie in the chests",
+     *[l for item, n, at_ in seq for l in M("S", item, n, at_)],
+     "[ at +36m", "  paste out/works2_poles.fkp @0,0 ghosts force on vulcanus", "  works2: paste out/works2.fkp @0,0 ghosts force on vulcanus", "  paste out/grow_poles.fkp @0,0 ghosts force on vulcanus", "  grown: paste out/grow.fkp @0,0 ghosts force on vulcanus", "  when built grown", "  when built works2", "  save grown", "]"] + \
+     ["[ at +3h"] + vjob("W", "rocket-silo", 1, big, base=V5) + plan[plan.index("  silo: paste out/town_silo.fkp @0,0 ghosts on vulcanus"):]
+    open(os.path.join(HERE, "vita2.plan"), "w").write("\n".join(plan2))
