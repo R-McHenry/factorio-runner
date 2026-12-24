@@ -155,8 +155,8 @@ from rg
   carry processing-unit 20 in @56,-11 --name iron-chest
   when made rocket-silo >= 1
   si: paste out/silo.fkp @0,0 ghosts
-  when made space-platform-starter-pack >= 1
-  warn "the pack is made"
+  when research rocket-silo
+  game --file ../fk/library/platform.lua create name=P
 ]
 [ # guns to the north
   when built rc
