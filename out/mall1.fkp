@@ -11,7 +11,7 @@ e a8 inserter 15,27 E
 e a9 assembling-machine-1 13,27 recipe=pipe-to-ground
 e a10 inserter 13,25 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
 e a11 inserter 16,26 S
-e a12 assembling-machine-1 16,24 recipe=chemical-plant
-e a13 inserter 14,24 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"chemical-plant","type":"item"}}'
+e a12 assembling-machine-1 16,24 recipe=splitter
+e a13 inserter 14,24 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"splitter","type":"item"}}'
 e a14 storage-chest 19,30
 e a15 storage-chest 13,24

@@ -44,6 +44,7 @@ def mall(name, at, asks, works, near, skip=()):
         if d == "N" and r == "stone-brick": l.ins(x, y - 1, "N", **filt("stone", "coal")); l.add("stone-furnace", x, y - 2); l.ins(x - 2, y - 3, "W", **upto(r, n)); continue
         l.ins(x + hx, y + hy, d); l.add("assembling-machine-1" if r != "assembling-machine-2x" else "", x + mx, y + my, recipe=r); l.ins(x + ox, y + oy, od, **upto(r, n))
     l.add(S, x + 3, y + 3); l.add(S, x - 3, y - 3); l.cover(near=near); l.link(near=near); l.save()
-mall("mall1", R, dict(iron_plate=60, steel_plate=20, iron_gear_wheel=40, electronic_circuit=30, transport_belt=20, pipe=30), dict(E=("assembling-machine-1", 34), S=("underground-belt", 60), W=("pipe-to-ground", 30), N=("chemical-plant", 3)), ["sc_red", "kit", "op_frame"])
+mall("mall1", R, dict(iron_plate=60, steel_plate=20, iron_gear_wheel=40, electronic_circuit=30, transport_belt=20, pipe=30), dict(E=("assembling-machine-1", 34), S=("underground-belt", 60), W=("pipe-to-ground", 30), N=("splitter", 16)), ["sc_red", "kit", "op_frame"])
 mall("mall2", G, dict(steel_plate=30, iron_gear_wheel=30, electronic_circuit=20, pipe=30, stone_brick=20, stone=30, coal=10, iron_plate=20, inserter=10), dict(E=("oil-refinery", 2), S=("pipe", 160), W=("long-handed-inserter", 40), N=("stone-brick", 50)), ["sc_green", "h3a", "port_ne"])
 m = Lay("mall2_jack", over=["sc_red", "sc_green"]); m.ins(53, 7, "E", **upto("pumpjack", 3)); m.ins(51, 5, "S"); m.save()
+m = Lay("mall1_chem", over=["sc_red", "sc_green"]); m.ins(16, 26, "N"); m.ins(14, 24, "W", **upto("chemical-plant", 3)); m.save()

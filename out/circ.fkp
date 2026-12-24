@@ -11,5 +11,13 @@ e a8 inserter -3,-5 E connect_to_logistic_network=true logistic_condition='{"com
 e a9 storage-chest -4,-5
 e a10 inserter -3,-9 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"copper-cable","type":"item"}}'
 e a11 storage-chest -4,-9
-e a12 medium-electric-pole 0,-3
-e a13 medium-electric-pole 0,-7
+e a12 inserter 4,-1 W
+e a13 assembling-machine-1 6,-1 recipe=copper-cable
+e a14 fast-inserter 6,-3 S
+e a15 long-handed-inserter 4,-5 W
+e a16 assembling-machine-1 6,-5 recipe=electronic-circuit
+e a17 inserter 8,-5 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e a18 storage-chest 9,-5
+e a19 medium-electric-pole 1,-4
+e a20 medium-electric-pole 0,-7
+e a21 medium-electric-pole 5,-3
