@@ -1,0 +1,5 @@
+local s=game.surfaces.nauvis local n={} for k,v in pairs(defines.entity_status) do n[v]=k end
+for _,e in pairs(s.find_entities_filtered{type='assembling-machine'}) do local r=e.get_recipe() if r and (r.name=='electronic-circuit' or r.name=='processing-unit') then local c={} for i=2,3 do for _,x in pairs(e.get_inventory(i) and e.get_inventory(i).get_contents() or {}) do c[#c+1]=x.name..'='..x.count end end
+ local near={} for _,q in pairs(s.find_entities_filtered{name='requester-chest',position=e.position,radius=5}) do local m={} for _,x in pairs(q.get_inventory(1).get_contents()) do m[#m+1]=x.name..'='..x.count end near[#near+1]=q.position.x..','..q.position.y..'['..table.concat(m,' ')..']' end
+ rcon.print(r.name..' '..e.position.x..','..e.position.y..' '..n[e.status]..' '..table.concat(c,' ')..' || '..table.concat(near,' ')..' done '..e.products_finished) end end
+local net=s.find_logistic_network_by_position({30,-3},'player') rcon.print('robots log '..net.available_logistic_robots..'/'..net.all_logistic_robots..' con '..net.available_construction_robots..'/'..net.all_construction_robots)

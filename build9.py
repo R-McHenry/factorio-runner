@@ -138,3 +138,6 @@ print({k: __import__('collections').Counter(W.ents[e]['name'] for e in W.groups[
 job('job_porte', R4, 'S', 'roboport', 4); job('job_efurn3', R4, 'E', 'electric-furnace', 20, mach=A2); job('job_pole2', R4, 'W', 'medium-electric-pole', 60)
 W.flush()
 job('job_pipe', R4, 'S', 'pipe', 160)
+W.variants['store2'] = ['fkp 3 store2'] + [f'e pt{i} storage-chest {x},{y}' for i, (x, y) in enumerate(((53, -73), (53, -72), (53, -71), (54, -73), (54, -72), (54, -71)))]
+W.variants['westchest'] = ['fkp 3 westchest', 'e wc storage-chest 27,-4']
+W.flush()

@@ -1,0 +1,81 @@
+# (goes on from p30 stopped at 53h19 and saved as s30a) the ship's second trip to Vulcanus: the acid line, foundries 3 to 5, the first steel and concrete of a silo
+from s30a
+on keepc repeat 30s when alert no-research do research production-science-pack
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 900 do carry iron-ore 50 in @48,-40 --name steel-chest
+( [ paste out/store2.fkp @0,0 ghosts
+    at +4m
+    decon 27,-4,27,-4
+    at +4m
+    paste out/westchest.fkp @0,0 ghosts
+    when have speed-module >= 6
+    carry speed-module 3 in @2,-24 --name oil-refinery
+    carry speed-module 3 in @12,-24 --name oil-refinery
+  ]
+  [ game --file platform.lua go name=ship to=vulcanus
+    at +8m
+    game --file lua/shipwatch.lua x=1
+    game --file spider.lua drop platform=ship x=-92 y=-227 spiders=0 pipe-to-ground=80 pipe=160 pumpjack=3 medium-electric-pole=30 lubricant-barrel=4
+    at +40s
+    game --file spider.lua drop platform=ship x=-86 y=-229 spiders=0 sulfuric-acid-barrel=80 refined-concrete=100
+    at +40s
+    game --file spider.lua drop platform=ship x=-96 y=-229 spiders=0 carbon=500
+    at +40s
+    game --file spider.lua drop platform=ship x=-100 y=-226 spiders=0 solar-panel=50 electric-engine-unit=250 low-density-structure=100
+    at +40s
+    game --file spider.lua drop platform=ship x=-92 y=-230 spiders=0 steel-plate=1000
+    at +40s
+    game --file spider.lua drop platform=ship x=-96 y=-226 spiders=0 concrete=700
+    at +40s
+    game --file spider.lua drop platform=ship x=-88 y=-226 spiders=0 rocket-fuel=100
+    at +40s
+    game --file lua/shipwatch.lua x=1
+    game --file platform.lua go name=ship to=nauvis
+    game --file spider.lua requests construction-robot=10 trash=no unit=vspider
+    game --file spider.lua go -93,-223 unit=vspider
+    at +20s
+    game --file spider.lua empty x=-93 y=-227 radius=14 unit=vspider
+    at +3m
+    game --file spider.lua empty x=-93 y=-227 radius=14 unit=vspider
+    game --file lua/spider.lua
+    at +2m
+    game --file spider.lua requests construction-robot=10 pipe-to-ground=80 pipe=60 pumpjack=3 medium-electric-pole=10 solar-panel=8 trash=yes unit=vspider
+    at +4m
+    game --file lua/spider.lua
+    game --file lua/vst.lua surface=vulcanus
+    game --file spider.lua requests construction-robot=10 pipe-to-ground=80 pipe=60 pumpjack=3 medium-electric-pole=10 solar-panel=8 trash=no unit=vspider
+    paste out/v_acid.fkp @0,0 force ghosts on vulcanus
+    at +1m
+    game --file spider.lua go -60,-206 unit=vspider
+    at +1m
+    game --file spider.lua go -36,-190 unit=vspider
+    at +1m
+    game --file spider.lua go -27,-172 unit=vspider
+    at +1m
+    game --file spider.lua go -25,-149 unit=vspider
+    at +1m
+    game --file spider.lua go -22,-130 unit=vspider
+    at +1m
+    game --file spider.lua go -25,-115 unit=vspider
+    at +1m
+    game --file spider.lua go -22,-95 unit=vspider
+    at +1m
+    game --file spider.lua go -16,-76 unit=vspider
+    at +1m
+    game --file spider.lua go -8,-58 unit=vspider
+    at +1m
+    game --file spider.lua go 14,-54 unit=vspider
+    at +1m
+    game --file spider.lua go 34,-52 unit=vspider
+    at +1m
+    game --file spider.lua go 50,-46 unit=vspider
+    at +1m
+    game --file spider.lua go 70,-44 unit=vspider
+    at +1m
+    game --file spider.lua go 90,-44 unit=vspider
+    at +3m
+    game --file lua/ghosts.lua x=1
+    game --file lua/spider.lua
+    save s31acid
+  ]
+)
+end +700m
