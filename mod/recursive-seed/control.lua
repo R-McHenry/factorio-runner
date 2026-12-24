@@ -147,7 +147,8 @@ script.on_nth_tick(15, function(ev)
       if e.get_signal(V.C, R, G) > 0 and e.get_inventory(defines.inventory.chest).is_empty() then copy(d) end
       local n = e.get_signal(BUILD, R, G)
       if n > 0 and n >= e.get_signal(V.D, R, G) then
-        if not d.on then d.on = deploy(d, n) end
+        local page = e.get_signal(V.P, R, G)   -- another page is another order: a page may rewrite the brain that laid it
+        if d.on ~= page and deploy(d, n) then d.on = page end
       else d.on = false end
       local w = e.get_signal(WRECK, R, G) > 0
       if w and not d.off then wreck(d) end

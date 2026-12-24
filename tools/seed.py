@@ -172,7 +172,7 @@ def parts():
     for n, y in enumerate((43, 45)):
         i.add(f"ci{n}", "fast-inserter", 13, y, W)
         chest(i, f"cc{n}", 14, y, "iron-plate", 3)
-    i.poles((2, 58), (2, 66), (-1, 69), start=(0, 51))
+    i.poles((4, 58), (4, 66), (-1, 69), start=(0, 51))
     c, o, _ = miner(1, "iron-ore", linked=False)
     i.merge(c, -8, 70, "m_")
     i.copper("pole-1,69", "m_pole")
@@ -182,6 +182,10 @@ def parts():
     w.poles((-12, 57), (-16, 60))
     w.copper("sp", "pole-12,57")
     w.add("r2", "roboport", -20, 58)
+    w2 = part("west2")   # its place once the burners are gone, clear of the lines to come
+    w2.add("sp", M, 0, 51, again=True)
+    w2.poles((-1, 47), (-8, 47), (-16, 47)), w2.copper("sp", "pole-1,47")
+    w2.add("r2", "roboport", -20, 43)
     # -- coal
     c5 = part("coal")
     c, o, _ = miner(5, "coal", tip=1, linked=False)
@@ -215,11 +219,11 @@ def parts():
     chest(q, "cc", 2, 18, "copper-plate", 4)
     # -- makers that eat from the belts, no requester: gears and sticks south of the iron plates, cable under the copper
     mk = part("makers")
-    mk.poles((6, 56), (10, 56), start=(4, 51))
-    for n, (x, rec) in enumerate(((3, "iron-gear-wheel"), (7, "iron-gear-wheel"), (11, "iron-stick"))):
+    mk.poles((8, 56), start=(4, 51))
+    for n, (x, rec) in enumerate(((5, "iron-gear-wheel"), (9, "iron-stick"))):
         mk.add(f"m{n}", "assembling-machine-1", x, 55, recipe=rec)
-        mk.add(f"i{n}", "inserter", min(x + 1, 11), 54, N), mk.add(f"o{n}", "inserter", x + 1, 58, N)
-        chest(mk, f"c{n}", x + 1, 59, rec, 1)
+        mk.add(f"i{n}", "fast-inserter", x + 1, 54, N), mk.add(f"o{n}", "inserter", x + 1, 58, N)
+        chest(mk, f"c{n}", x + 1, 59, rec, 2)
     cw = part("cablemaker")
     cw.add("b0", M, 0, 23, again=True), cw.add("p", M, 4, 26), cw.copper("b0", "p")
     cw.add("m", "assembling-machine-1", 5, 25, recipe="copper-cable")
@@ -271,6 +275,13 @@ def parts():
         h.add(f"a{n}", "stone-furnace", x, yy), h.add(f"b{n}", "stone-furnace", x + 5, yy)
         h.add(f"i{n}", "inserter", x + 2, yy, W), h.add(f"j{n}", "inserter", x + 4, yy, E)
         h.add(f"c{n}", "storage-chest", x + 3, yy)
+    g = part("genomewire")   # one red wire from the iron and coal roots to the packs and the labs
+    chain = [(4, 51), (11, 47), (11, 41), (11, 33), (9, 35), (1, 35)]
+    for a in chain + [(0, 51), (-7, 51), (4, 58), (4, 66), (-1, 69), (-8, 69), (13, 48), (20, 48), (26, 48), (33, 49), (40, 49), (17, 35), (26, 35)]:
+        g.add(f"{a[0]},{a[1]}", M, *a, again=True)
+    for line in (chain, [(4, 51), (0, 51), (-7, 51)], [(0, 51), (4, 58), (4, 66), (-1, 69), (-8, 69)], [(11, 47), (13, 48), (20, 48), (26, 48), (33, 49), (40, 49)],
+                 [(11, 33), (17, 35), (26, 35)]):
+        g.red(*[f"{a},{b}" for a, b in line])
     # -- the yolk: burner drills that drop into furnaces, taken away again
     y = part("yolk")
     y.poles((-15, 67), (-15, 75), (-7, 75), start=(-16, 60))

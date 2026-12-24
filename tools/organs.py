@@ -202,9 +202,10 @@ def wafer(am="assembling-machine-1"):
     return c
 
 
-def genome():
-    """the book: every cell carries all of it, its constant says which page it lays"""
+def genome(program=()):
+    """the book: every cell carries all of it, its constant says which page it lays. Pages 1 to 8 are cells;
+    `program` adds the pages of the meristem (program.py), each laid once."""
     pages = [miner(1, "iron-ore"), smelter(2, "iron-ore", "iron-plate"), miner(3, "copper-ore"),
-             smelter(4, "copper-ore", "copper-plate"), miner(5, "coal", tip=1), flower(6), labs(7)]
-    names = ["iron row", "iron smelter", "copper row", "copper smelter", "coal row", "packs", "labs"]
-    return book([c.page(n, o) for n, (c, o, _) in zip(names, pages)])
+             smelter(4, "copper-ore", "copper-plate"), miner(5, "coal", tip=1), flower(6), labs(7), smelter(8, "iron-plate", "steel-plate", tip=1)]
+    names = ["iron row", "iron smelter", "copper row", "copper smelter", "coal row", "packs", "labs", "steel"]
+    return book([c.page(n, o) for n, (c, o, _) in zip(names, pages)] + list(program))
