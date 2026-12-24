@@ -43,7 +43,7 @@ def eats(recipe):
         from fk.api import Catalog
         _cat = Catalog.load()
     return [i["name"] for i in _cat.recipe(recipe)["ingredients"] if i["type"] == "item"]
-PACKS = ["automation-science-pack", "logistic-science-pack", "chemical-science-pack", "military-science-pack", "production-science-pack"]
+PACKS = ["automation-science-pack", "logistic-science-pack", "chemical-science-pack", "military-science-pack", "space-science-pack"]
 def js(v): return json.dumps(v, separators=(",", ":"))
 def cond(item, cmp, n, typ="item"): return {"first_signal": {"name": item, "type": typ}, "comparator": cmp, "constant": n}
 def filt(items): return [{"index": i + 1, "name": n, "quality": "normal", "comparator": "="} for i, n in enumerate(items)]
@@ -112,7 +112,7 @@ class Lay:
         cut = max(1, round(n / K)); seg = lambda i: i * cut // n; key = [s.at[c] for c, _ in ring.path]; tile = lambda i: "wired" in s.e[key[i]] and s.e[key[i]]["wired"]
         for k, e in list(s.e.items()):
             if e["ring"] != ring.name or "circuit_condition" not in e["a"] or "belt" in e["name"]: continue
-            dx, dy = V[e["d"]]; m = 2 if "drill" in e["name"] else -1; c = (e["x"] + m * dx, e["y"] + m * dy)
+            dx, dy = V[e["d"]]; m = 2 if "drill" in e["name"] else 1 if e["a"]["circuit_condition"]["comparator"] == ">" else -1; c = (e["x"] + m * dx, e["y"] + m * dy)
             if c not in idx: print("  DROPS BESIDE THE RING:", k, c); continue
             i = idx[c]
             if seg((i + 2) % n) != seg(i):                 # near a stretch's end it would never see what it puts down: it reads the next one

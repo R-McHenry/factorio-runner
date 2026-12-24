@@ -1,0 +1,219 @@
+fkp 3 station
+w 0 copper orb.frame/medium-electric-pole@-4,8 orb.frame/medium-electric-pole@-1,8
+w 0 copper orb.frame/medium-electric-pole@-7,8 orb.frame/medium-electric-pole@-4,8
+w 0 copper orb.frame/medium-electric-pole@-1,8 orb.frame/medium-electric-pole@-1,4
+w 0 copper orb.frame/medium-electric-pole@-12,6 orb.frame/medium-electric-pole@-12,10
+w 0 copper orb.frame/medium-electric-pole@-4,12 orb.frame/medium-electric-pole@-4,8
+w 0 copper orb.frame/medium-electric-pole@3,12 orb.frame/medium-electric-pole@3,8
+w 0 copper orb.frame/medium-electric-pole@3,8 orb.frame/medium-electric-pole@-1,8
+w 0 copper orb.frame/medium-electric-pole@-4,12 orb.frame/medium-electric-pole@-7,8
+w 0 copper orb.frame/medium-electric-pole@3,12 orb.frame/medium-electric-pole@8,12
+w 0 copper orb.frame/medium-electric-pole@-7,8 orb.frame/medium-electric-pole@-12,10
+w 0 copper orb.frame/medium-electric-pole@-12,6 orb.frame/medium-electric-pole@-8,2
+w 0 copper orb.frame/medium-electric-pole@3,8 orb.frame/medium-electric-pole@-1,4
+w 0 copper orb.frame/medium-electric-pole@-8,-4 orb.frame/medium-electric-pole@-8,2
+w 0 copper orb.frame/medium-electric-pole@7,-4 orb.frame/medium-electric-pole@7,2
+w 0 copper orb.frame/medium-electric-pole@-4,12 orb.frame/medium-electric-pole@3,12
+w 0 copper orb.frame/medium-electric-pole@3,8 orb.frame/medium-electric-pole@7,2
+w 0 copper orb.frame/medium-electric-pole@-1,4 orb.frame/medium-electric-pole@-8,2
+w 0 red orb.frame/medium-electric-pole@-4,8 orb.frame/medium-electric-pole@-1,8
+w 0 red orb.frame/medium-electric-pole@-7,8 orb.frame/medium-electric-pole@-4,8
+w 0 red orb.frame/medium-electric-pole@-1,8 orb.frame/medium-electric-pole@-1,4
+w 0 red orb.frame/medium-electric-pole@-12,6 orb.frame/medium-electric-pole@-12,10
+w 0 red orb.frame/medium-electric-pole@-4,12 orb.frame/medium-electric-pole@-4,8
+w 0 red orb.frame/medium-electric-pole@3,12 orb.frame/medium-electric-pole@3,8
+w 0 red orb.frame/medium-electric-pole@3,8 orb.frame/medium-electric-pole@-1,8
+w 0 red orb.frame/medium-electric-pole@3,12 orb.frame/medium-electric-pole@8,12
+w 0 red orb.frame/medium-electric-pole@-7,8 orb.frame/medium-electric-pole@-12,10
+w 0 red orb.frame/medium-electric-pole@-12,6 orb.frame/medium-electric-pole@-8,2
+w 0 red orb.frame/medium-electric-pole@-8,-4 orb.frame/medium-electric-pole@-8,2
+w 0 red orb.frame/medium-electric-pole@7,-4 orb.frame/medium-electric-pole@7,2
+w 0 red orb.frame/medium-electric-pole@3,8 orb.frame/medium-electric-pole@7,2
+w 0 red orb.frame/medium-electric-pole@-4,12 orb.catch/inserter@-7,12
+w 0 red orb.frame/medium-electric-pole@-4,12 orb.catch/inserter@-6,12
+w 0 red orb.frame/medium-electric-pole@-4,12 orb.catch/inserter@-5,12
+w 0 red orb.frame/medium-electric-pole@-4,12 orb.catch/inserter@-1,12
+w 0 red orb.frame/medium-electric-pole@3,12 orb.catch/inserter@0,12
+w 0 red orb.frame/medium-electric-pole@3,12 orb.catch/inserter@1,12
+w 0 red orb.frame/medium-electric-pole@3,12 orb.catch/inserter@5,12
+w 0 red orb.frame/medium-electric-pole@8,12 orb.catch/inserter@6,12
+w 0 red orb.frame/medium-electric-pole@8,12 orb.catch/inserter@7,12
+w 0 red orb.frame/medium-electric-pole@-7,8 orb.crush/inserter@-8,6
+w 0 red orb.frame/medium-electric-pole@-4,8 orb.crush/inserter@-5,6
+w 0 red orb.frame/medium-electric-pole@-1,8 orb.crush/inserter@-2,6
+w 0 red orb.frame/medium-electric-pole@3,8 orb.melt/inserter@1,6
+w 0 red orb.frame/medium-electric-pole@3,8 orb.white/inserter@6,6
+w 0 red orb.frame/medium-electric-pole@-12,6 orb.over/inserter@-12,7
+w 0 red orb.frame/medium-electric-pole@-12,6 orb.over/inserter@-12,8
+w 0 red orb.frame/medium-electric-pole@-12,10 orb.over/inserter@-12,9
+w 0 green orb.catch/inserter@-7,12 orb.belt/transport-belt@-7,11
+w 0 green orb.catch/inserter@-6,12 orb.belt/transport-belt@-6,11
+w 0 green orb.catch/inserter@-5,12 orb.belt/transport-belt@-5,11
+w 0 green orb.catch/inserter@-1,12 orb.belt/transport-belt@-1,11
+w 0 green orb.catch/inserter@0,12 orb.belt/transport-belt@0,11
+w 0 green orb.catch/inserter@1,12 orb.belt/transport-belt@1,11
+w 0 green orb.catch/inserter@5,12 orb.belt/transport-belt@3,11
+w 0 green orb.catch/inserter@6,12 orb.belt/transport-belt@6,11
+w 0 green orb.catch/inserter@7,12 orb.belt/transport-belt@7,11
+w 0 green orb.crush/inserter@-8,6 orb.belt/transport-belt@-8,5
+w 0 green orb.crush/inserter@-5,6 orb.belt/transport-belt@-4,5
+w 0 green orb.crush/inserter@-2,6 orb.belt/transport-belt@-2,5
+w 0 green orb.melt/inserter@1,6 orb.belt/transport-belt@3,5
+w 0 green orb.white/inserter@6,6 orb.belt/transport-belt@6,5
+w 0 green orb.over/inserter@-12,7 orb.belt/transport-belt@-11,5
+w 0 green orb.over/inserter@-12,8 orb.belt/transport-belt@-11,8
+w 0 green orb.over/inserter@-12,9 orb.belt/transport-belt@-11,9
+w 0 green orb.belt/transport-belt@-11,5 orb.belt/transport-belt@-10,5
+w 0 green orb.belt/transport-belt@-10,5 orb.belt/transport-belt@-9,5
+w 0 green orb.belt/transport-belt@-9,5 orb.belt/transport-belt@-8,5
+w 0 green orb.belt/transport-belt@-8,5 orb.belt/transport-belt@-7,5
+w 0 green orb.belt/transport-belt@-7,5 orb.belt/transport-belt@-6,5
+w 0 green orb.belt/transport-belt@-6,5 orb.belt/transport-belt@-5,5
+w 0 green orb.belt/transport-belt@-4,5 orb.belt/transport-belt@-3,5
+w 0 green orb.belt/transport-belt@-3,5 orb.belt/transport-belt@-2,5
+w 0 green orb.belt/transport-belt@-2,5 orb.belt/transport-belt@-1,5
+w 0 green orb.belt/transport-belt@-1,5 orb.belt/transport-belt@0,5
+w 0 green orb.belt/transport-belt@0,5 orb.belt/transport-belt@1,5
+w 0 green orb.belt/transport-belt@1,5 orb.belt/transport-belt@2,5
+w 0 green orb.belt/transport-belt@3,5 orb.belt/transport-belt@4,5
+w 0 green orb.belt/transport-belt@4,5 orb.belt/transport-belt@5,5
+w 0 green orb.belt/transport-belt@5,5 orb.belt/transport-belt@6,5
+w 0 green orb.belt/transport-belt@6,5 orb.belt/transport-belt@7,5
+w 0 green orb.belt/transport-belt@7,5 orb.belt/transport-belt@8,5
+w 0 green orb.belt/transport-belt@8,5 orb.belt/transport-belt@9,5
+w 0 green orb.belt/transport-belt@10,11 orb.belt/transport-belt@9,11
+w 0 green orb.belt/transport-belt@9,11 orb.belt/transport-belt@8,11
+w 0 green orb.belt/transport-belt@8,11 orb.belt/transport-belt@7,11
+w 0 green orb.belt/transport-belt@7,11 orb.belt/transport-belt@6,11
+w 0 green orb.belt/transport-belt@6,11 orb.belt/transport-belt@5,11
+w 0 green orb.belt/transport-belt@5,11 orb.belt/transport-belt@4,11
+w 0 green orb.belt/transport-belt@3,11 orb.belt/transport-belt@2,11
+w 0 green orb.belt/transport-belt@2,11 orb.belt/transport-belt@1,11
+w 0 green orb.belt/transport-belt@1,11 orb.belt/transport-belt@0,11
+w 0 green orb.belt/transport-belt@0,11 orb.belt/transport-belt@-1,11
+w 0 green orb.belt/transport-belt@-1,11 orb.belt/transport-belt@-2,11
+w 0 green orb.belt/transport-belt@-2,11 orb.belt/transport-belt@-3,11
+w 0 green orb.belt/transport-belt@-4,11 orb.belt/transport-belt@-5,11
+w 0 green orb.belt/transport-belt@-5,11 orb.belt/transport-belt@-6,11
+w 0 green orb.belt/transport-belt@-6,11 orb.belt/transport-belt@-7,11
+w 0 green orb.belt/transport-belt@-7,11 orb.belt/transport-belt@-8,11
+w 0 green orb.belt/transport-belt@-8,11 orb.belt/transport-belt@-9,11
+w 0 green orb.belt/transport-belt@-9,11 orb.belt/transport-belt@-10,11
+w 0 green orb.belt/transport-belt@-11,11 orb.belt/transport-belt@-11,10
+w 0 green orb.belt/transport-belt@-11,10 orb.belt/transport-belt@-11,9
+w 0 green orb.belt/transport-belt@-11,9 orb.belt/transport-belt@-11,8
+w 0 green orb.belt/transport-belt@-11,8 orb.belt/transport-belt@-11,7
+w 0 green orb.belt/transport-belt@-11,7 orb.belt/transport-belt@-11,6
+e orb.belt/transport-belt@-1,11 transport-belt -1,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-1,5 transport-belt -1,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-10,11 transport-belt -10,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-10,5 transport-belt -10,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-11,10 transport-belt -11,10 circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-11,11 transport-belt -11,11 circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-11,5 transport-belt -11,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-11,6 transport-belt -11,6 circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-11,7 transport-belt -11,7 circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-11,8 transport-belt -11,8 circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-11,9 transport-belt -11,9 circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-2,11 transport-belt -2,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-2,5 transport-belt -2,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-3,11 transport-belt -3,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-3,5 transport-belt -3,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-4,11 transport-belt -4,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-4,5 transport-belt -4,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-5,11 transport-belt -5,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-5,5 transport-belt -5,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-6,11 transport-belt -6,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-6,5 transport-belt -6,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-7,11 transport-belt -7,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-7,5 transport-belt -7,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-8,11 transport-belt -8,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-8,5 transport-belt -8,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-9,11 transport-belt -9,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@-9,5 transport-belt -9,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@0,11 transport-belt 0,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@0,5 transport-belt 0,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@1,11 transport-belt 1,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@1,5 transport-belt 1,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@10,10 transport-belt 10,10 S
+e orb.belt/transport-belt@10,11 transport-belt 10,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@10,5 transport-belt 10,5 S
+e orb.belt/transport-belt@10,6 transport-belt 10,6 S
+e orb.belt/transport-belt@10,7 transport-belt 10,7 S
+e orb.belt/transport-belt@10,8 transport-belt 10,8 S
+e orb.belt/transport-belt@10,9 transport-belt 10,9 S
+e orb.belt/transport-belt@2,11 transport-belt 2,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@2,5 transport-belt 2,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@3,11 transport-belt 3,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@3,5 transport-belt 3,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@4,11 transport-belt 4,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@4,5 transport-belt 4,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@5,11 transport-belt 5,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@5,5 transport-belt 5,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@6,11 transport-belt 6,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@6,5 transport-belt 6,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@7,11 transport-belt 7,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@7,5 transport-belt 7,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@8,11 transport-belt 8,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@8,5 transport-belt 8,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@9,11 transport-belt 9,11 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.belt/transport-belt@9,5 transport-belt 9,5 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e orb.catch/asteroid-collector@-6,14 asteroid-collector -6,14 S
+e orb.catch/asteroid-collector@0,14 asteroid-collector 0,14 S
+e orb.catch/asteroid-collector@6,14 asteroid-collector 6,14 S
+e orb.catch/inserter@-1,12 inserter -1,12 S use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"metallic-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
+e orb.catch/inserter@-5,12 inserter -5,12 S use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"oxide-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
+e orb.catch/inserter@-6,12 inserter -6,12 S use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
+e orb.catch/inserter@-7,12 inserter -7,12 S use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"metallic-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
+e orb.catch/inserter@0,12 inserter 0,12 S use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
+e orb.catch/inserter@1,12 inserter 1,12 S use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"oxide-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
+e orb.catch/inserter@5,12 inserter 5,12 S use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"metallic-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
+e orb.catch/inserter@6,12 inserter 6,12 S use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
+e orb.catch/inserter@7,12 inserter 7,12 S use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"oxide-asteroid-chunk","type":"item"},"comparator":"<","constant":5}'
+e orb.crush/crusher@-2,8 crusher -2,8 recipe=oxide-asteroid-crushing
+e orb.crush/crusher@-5,8 crusher -5,8 recipe=carbonic-asteroid-crushing
+e orb.crush/crusher@-8,8 crusher -8,8 recipe=metallic-asteroid-crushing
+e orb.crush/inserter@-2,6 inserter -2,6 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"ice","type":"item"},"comparator":"<","constant":3}'
+e orb.crush/inserter@-3,6 inserter -3,6 use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]'
+e orb.crush/inserter@-5,6 inserter -5,6 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"carbon","type":"item"},"comparator":"<","constant":4}'
+e orb.crush/inserter@-6,6 inserter -6,6 use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]'
+e orb.crush/inserter@-8,6 inserter -8,6 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":8}'
+e orb.crush/inserter@-9,6 inserter -9,6 use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]'
+e orb.frame/medium-electric-pole@-1,4 medium-electric-pole -1,4
+e orb.frame/medium-electric-pole@-1,8 medium-electric-pole -1,8
+e orb.frame/medium-electric-pole@-12,10 medium-electric-pole -12,10
+e orb.frame/medium-electric-pole@-12,6 medium-electric-pole -12,6
+e orb.frame/medium-electric-pole@-4,12 medium-electric-pole -4,12
+e orb.frame/medium-electric-pole@-4,8 medium-electric-pole -4,8
+e orb.frame/medium-electric-pole@-7,8 medium-electric-pole -7,8
+e orb.frame/medium-electric-pole@-8,-4 medium-electric-pole -8,-4
+e orb.frame/medium-electric-pole@-8,2 medium-electric-pole -8,2
+e orb.frame/medium-electric-pole@3,12 medium-electric-pole 3,12
+e orb.frame/medium-electric-pole@3,8 medium-electric-pole 3,8
+e orb.frame/medium-electric-pole@7,-4 medium-electric-pole 7,-4
+e orb.frame/medium-electric-pole@7,2 medium-electric-pole 7,2
+e orb.frame/medium-electric-pole@8,12 medium-electric-pole 8,12
+e orb.hub/inserter@0,4 inserter 0,4 S use_filters=true filters='[{"index":1,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e orb.hub/inserter@1,4 inserter 1,4 S use_filters=true filters='[{"index":1,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e orb.melt/electric-furnace@1,8 electric-furnace 1,8
+e orb.melt/inserter@0,6 inserter 0,6 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]'
+e orb.melt/inserter@1,6 inserter 1,6 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":5}'
+e orb.over/inserter@-12,7 inserter -12,7 E use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"metallic-asteroid-chunk","type":"item"},"comparator":">","constant":3}'
+e orb.over/inserter@-12,8 inserter -12,8 E use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"},"comparator":">","constant":3}'
+e orb.over/inserter@-12,9 inserter -12,9 E use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"oxide-asteroid-chunk","type":"item"},"comparator":">","constant":3}'
+e orb.sun/solar-panel@-10,-1 solar-panel -10,-1
+e orb.sun/solar-panel@-10,-4 solar-panel -10,-4
+e orb.sun/solar-panel@-10,-7 solar-panel -10,-7
+e orb.sun/solar-panel@-6,-1 solar-panel -6,-1
+e orb.sun/solar-panel@-6,-4 solar-panel -6,-4
+e orb.sun/solar-panel@-6,-7 solar-panel -6,-7
+e orb.sun/solar-panel@5,-1 solar-panel 5,-1
+e orb.sun/solar-panel@5,-4 solar-panel 5,-4
+e orb.sun/solar-panel@5,-7 solar-panel 5,-7
+e orb.sun/solar-panel@9,-1 solar-panel 9,-1
+e orb.sun/solar-panel@9,-4 solar-panel 9,-4
+e orb.sun/solar-panel@9,-7 solar-panel 9,-7
+e orb.white/assembling-machine-2@5,8 assembling-machine-2 5,8 recipe=space-science-pack
+e orb.white/inserter@4,6 inserter 4,6 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"ice","quality":"normal","comparator":"="},{"index":3,"name":"carbon","quality":"normal","comparator":"="}]'
+e orb.white/inserter@5,6 inserter 5,6 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"ice","quality":"normal","comparator":"="},{"index":3,"name":"carbon","quality":"normal","comparator":"="}]'
+e orb.white/inserter@6,6 inserter 6,6 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"space-science-pack","type":"item"},"comparator":"<","constant":3}'

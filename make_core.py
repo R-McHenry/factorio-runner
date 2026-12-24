@@ -35,7 +35,7 @@ inside(45, "automation-science-pack", 24); inside(49, "automation-science-pack",
 inside(56, "logistic-science-pack", 24, tag="green1"); inside(59, "logistic-science-pack", 24, tag="green2"); inside(63, "logistic-science-pack", 24, tag="green3"); inside(66, "logistic-science-pack", 24, tag="green4"); inside(24, "iron-gear-wheel", 80, tag="gear2", kind="fast-inserter", second=True)
 # outside, east: the first mall, its goods on a mixed belt to two chests
 def mall(u, rec, stock, ring=None, **k): R.asm(eo, u, rec, limit=ring, stock=stock, **k)
-mall(63, "lab", 6, second=True); mall(59, "stone-furnace", 90) if "--opening" in sys.argv else mall(59, "steel-furnace", 40, second=True); mall(56, "assembling-machine-1", 12, second=True); mall(52, "transport-belt", 200, ring=14, second=True, kind="fast-inserter")
+mall(63, "lab", 10, second=True); mall(59, "stone-furnace", 90) if "--opening" in sys.argv else mall(59, "steel-furnace", 40, second=True); mall(56, "assembling-machine-1", 12, second=True); mall(52, "transport-belt", 200, ring=14, second=True, kind="fast-inserter")
 mall(49, "inserter", 60, ring=14, second=True); mall(45, "electric-mining-drill", 12, second=True); mall(42, "medium-electric-pole", 100, second=True); mall(38, "fast-inserter", 60, second=True)
 GX = XE + 6
 R.asm(wo, 43, "iron-stick", limit=24)
@@ -48,6 +48,12 @@ for y, c in ((65, "a"), (66, "b"), (67, "c")):
 R.pole(GX + 1, 64); 
 # labs at the top
 R.labs(to, -39, 3); R.labs(to, -35, 3); R.pole(-37, 9)
+# nine more labs, each fed by the one before it
+for y in (19, 15, 11):
+    for x in (-31, -27, -23): R.hand(x - 2, y, "W", items=PACKS, tag="more"); L.put("lab", x, y, tag="core.more")
+for x in (-29, -25):
+    for y in (17, 13): R.pole(x, y)
+R.pole(-33, 17)
 # what robots bring
 if '--opening' in sys.argv:
     for k, (it, n, lim) in enumerate([("coal", 100, 80), ("coal", 100, 80)]): R.ask(li, -37 + k, it, n, lim)
@@ -75,14 +81,14 @@ pit(47, 49, 0); pit(47, 55, 1); L.pole(45, 47, tag="line"); L.pole(46, 52, tag="
 if __name__ == "__main__":
     from fk.api import read_terrain
     g = read_terrain(HERE + "/ground.txt"); L.wire_up(); L.even(R); L.powered(); L.check(g.blocking()); 
-    later = ("iron-stick", "medium-electric-pole.h", "fast-inserter.h", "core.link", "green", "red3", "circuit2", "cable2", "gear2", "core.goods/", "splitter", "underground-belt.h", "red2")
+    later = ("core.more", "iron-stick", "medium-electric-pole.h", "fast-inserter.h", "core.link", "green", "red3", "circuit2", "cable2", "gear2", "core.goods/", "splitter", "underground-belt.h", "red2")
     machine = lambda e: e["name"].startswith("assembling") or e["name"] == "lab"
     full = L.write("core"); print("all:", dict(full))
     port = lambda k, e=None: k.startswith(("port", "line", "stands"))
     L.write("ports", port)
     if "--opening" not in sys.argv: port = None
     a = L.write("core_a" if port else "core_unused", lambda k, e: not machine(e) and not (e["tag"] == "core.labs" and e["y"] < 21) and not (e["tag"] == "core.smelt" and (-41 >= e["x"] and e["y"] < 58 or e["x"] > -34 and e["y"] > 28 and e["y"] < 60)) and not any(t in k for t in later) and not k.startswith(("port", "line", "stands")) or "electric-pole" in e["name"]); print("first:", dict(a))
-    b = L.write("core_o" if "--opening" in sys.argv else "core_b", lambda k, e: e["tag"] not in ("core.burners", "core.guard") and not machine(e)); print("then:", dict(b))
+    b = L.write("core_o" if "--opening" in sys.argv else "core_b", lambda k, e: e["tag"] not in ("core.burners", "core.guard", "core.more") and not machine(e)); print("then:", dict(b))
     if GUARD: L.write("core_g", lambda k, e: e["tag"] != "core.burners"); sys.exit()
     for n in ("stone-furnace" if "--opening" in sys.argv else "steel-furnace", "iron-gear-wheel", "copper-cable", "electronic-circuit", "lab", "automation-science-pack", "assembling-machine-1", "inserter", "transport-belt", "electric-mining-drill", "red2", "red3", "gear2", "cable2", "circuit2", "green1", "green2", "green3", "green4", "medium-electric-pole", "fast-inserter", "iron-stick") + (() if "--opening" in sys.argv else ("decider-combinator", "constant-combinator")):
         if port is None and os.path.exists(f"{OUT}/m_{n}.fkp") and n not in ("steel-furnace", "decider-combinator", "constant-combinator"): continue
