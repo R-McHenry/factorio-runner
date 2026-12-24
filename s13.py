@@ -35,6 +35,9 @@ on fort0 repeat 10m when have firearm-magazine >= 20 do game --file lua/fort.lua
 on arm repeat 10m when have firearm-magazine >= 20 do game --file lua/arm.lua on=gleba n=10 low=5
 on keep repeat 10m when alert no-research do research {{KEEP}}
 on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+on west repeat 2h when free firearm-magazine >= 300 do carry firearm-magazine 200 in @-105,139 --name steel-chest
+on west2 repeat 4h when free gun-turret >= 6 do carry gun-turret 5 in @-105,139 --name steel-chest
+on west3 repeat 4h when free construction-robot >= 6 do carry construction-robot 5 in @-105,139 --name steel-chest
 on f1 repeat 1m when done rs do game --file lua/flag.lua on=gleba need=rocket-silo:1 from=g-chambers label=g-silo
 on qa repeat 30m when done qs do game --file lua/modules.lua in=assembling-machine-2 item=quality-module n=2 box=56,6,88,20
 [

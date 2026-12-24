@@ -9,6 +9,10 @@ if __name__=="__main__":
                 for b in (-2,1): l.add("gun-turret",x+a,y+b,"N")
         l.raw()
     l=L("robotin"); l.add("steel-chest",54,-36); l.hand(55,-36,"W"); l.raw()      # new builders go through this chest into the port beside it
+    l=L("depot")      # the west gets a network and builders of its own (home's flew over nests and died, eighty of them): goods cross by a short belt
+    l.add("steel-chest",-105,139); l.hand(-105,140,"N"); l.belt((-105,141),(-105,164)); l.add("transport-belt",-105,165,"W"); l.add("transport-belt",-106,165,"W")
+    l.add("roboport",-109,166); l.hand(-107,165,"E"); l.hand(-106,166,"N",only=["firearm-magazine","gun-turret"]); l.add("storage-chest",-106,167)
+    l.pole(-104,140); l.pole(-107,163); l.save()
     plan("s07f",'''# Stage 7f: turrets round home.
 from s07e
 on arm repeat 10m when free firearm-magazine >= 1 do game --file lua/fort.lua n=80 low=15
@@ -31,7 +35,21 @@ on arm2 repeat 10m when done h1 do game --file lua/fort.lua n=80 low=15
   {{mk('firearm-magazine',900,hand='fast-inserter')}}
   {{mk('firearm-magazine',901,hand='fast-inserter')}}
   {{mk('firearm-magazine',902,hand='fast-inserter')}}
-  when built h1 and built h2
+  {{mk('roboport',1,hand='fast-inserter')}}
+  {{mk('gun-turret',21,hand='fast-inserter')}}
+  {{mk('storage-chest',1,hand='fast-inserter')}}
+  {{mk('steel-chest',2,hand='fast-inserter')}}
+  {{mk('iron-stick',8,hand='fast-inserter')}}
+  {{mk('medium-electric-pole',2,hand='fast-inserter',copper_cable=40)}}
+  dp: paste out/depot.fkp @0,0 ghosts force
+  when built h1 and built h2 and built dp
+  {{mk('construction-robot',20,hand='fast-inserter')}}
+  carry construction-robot 15 in @-105,139 --name steel-chest
+  at +10m
+  decon -111,134,-108,137
+  carry firearm-magazine 400 in @-105,139 --name steel-chest
+  carry gun-turret 10 in @-105,139 --name steel-chest
+  {{mk('firearm-magazine',903,hand='fast-inserter')}}
   at +10m
   save s07f
   stop

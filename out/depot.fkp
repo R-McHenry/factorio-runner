@@ -1,0 +1,40 @@
+fkp 3 depot
+e depot/1 steel-chest -105,139
+e depot/2 inserter -105,140 N
+e depot/3 transport-belt -105,141 S
+e depot/4 transport-belt -105,142 S
+e depot/5 transport-belt -105,143 S
+e depot/6 transport-belt -105,144 S
+e depot/7 transport-belt -105,145 S
+e depot/8 transport-belt -105,146 S
+e depot/9 transport-belt -105,147 S
+e depot/10 transport-belt -105,148 S
+e depot/11 transport-belt -105,149 S
+e depot/12 transport-belt -105,150 S
+e depot/13 transport-belt -105,151 S
+e depot/14 transport-belt -105,152 S
+e depot/15 transport-belt -105,153 S
+e depot/16 transport-belt -105,154 S
+e depot/17 transport-belt -105,155 S
+e depot/18 transport-belt -105,156 S
+e depot/19 transport-belt -105,157 S
+e depot/20 transport-belt -105,158 S
+e depot/21 transport-belt -105,159 S
+e depot/22 transport-belt -105,160 S
+e depot/23 transport-belt -105,161 S
+e depot/24 transport-belt -105,162 S
+e depot/25 transport-belt -105,163 S
+e depot/26 transport-belt -105,164 S
+e depot/27 transport-belt -105,165 W
+e depot/28 transport-belt -106,165 W
+e depot/29 roboport -109,166
+e depot/30 inserter -107,165 E
+e depot/31 inserter -106,166 N filters='[{"index":1,"name":"firearm-magazine"},{"index":2,"name":"gun-turret"}]' use_filters=true
+e depot/32 storage-chest -106,167
+e depot/33 medium-electric-pole -104,140
+e depot/34 medium-electric-pole -107,163
+e depot/35 big-electric-pole -106,160
+e depot/36 big-electric-pole -106,136
+w 0 copper depot/34 depot/35
+w 0 copper depot/33 depot/36
+w 0 copper depot/35 depot/36

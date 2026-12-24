@@ -16,6 +16,9 @@ from s09
 on keep repeat 10m when alert no-research do research {{KEEP}}
 on arm repeat 10m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
 on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+on west repeat 2h when free firearm-magazine >= 300 do carry firearm-magazine 200 in @-105,139 --name steel-chest
+on west2 repeat 4h when free gun-turret >= 6 do carry gun-turret 5 in @-105,139 --name steel-chest
+on west3 repeat 4h when free construction-robot >= 6 do carry construction-robot 5 in @-105,139 --name steel-chest
 on board repeat 10m when done ship do game --file lua/spider.lua board x=50 y=12
 on up repeat 10m when done ship do game --file lua/spider.lua launch x=50 y=12 platform=swift with=spidertron
 on down repeat 5m when done sail do game --file lua/spider.lua drop platform=swift over=fulgora aboard={{AB}} x=-34 y=-110 {{CAMP}}

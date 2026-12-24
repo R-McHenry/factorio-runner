@@ -26,6 +26,9 @@ from s07f
 on keep repeat 10m when alert no-research do research worker-robots-speed-2 rocket-silo electric-energy-accumulators solar-energy modules quality-module research-speed-1 research-speed-2 advanced-material-processing-2
 on arm repeat 10m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
 on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+on west repeat 2h when free firearm-magazine >= 300 do carry firearm-magazine 200 in @-105,139 --name steel-chest
+on west2 repeat 4h when free gun-turret >= 6 do carry gun-turret 5 in @-105,139 --name steel-chest
+on west3 repeat 4h when free construction-robot >= 6 do carry construction-robot 5 in @-105,139 --name steel-chest
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
 [ when used space-platform-starter-pack >= 1

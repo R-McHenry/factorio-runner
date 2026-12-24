@@ -68,7 +68,85 @@ on arm2 repeat 10m when done h1 do game --file lua/fort.lua n=80 low=15
   paste fast-inserter @18,29 N ghosts
   paste out/mk_firearm-magazine_902.fkp @0,0 ghosts
   when have firearm-magazine >= 902
-  when built h1 and built h2
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=180 iron-gear-wheel=180 advanced-circuit=180
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 roboport
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_roboport_1.fkp @0,0 ghosts
+  when have roboport >= 1
+  request @18,28 requester-chest copper-plate=40 iron-plate=80 iron-gear-wheel=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 gun-turret
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_gun-turret_21.fkp @0,0 ghosts
+  when have gun-turret >= 21
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=12 advanced-circuit=10 steel-chest=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 storage-chest
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_storage-chest_1.fkp @0,0 ghosts
+  when have storage-chest >= 1
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=32
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 steel-chest
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_steel-chest_2.fkp @0,0 ghosts
+  when have steel-chest >= 2
+  request @18,28 requester-chest copper-plate=40 iron-plate=60
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 iron-stick
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_iron-stick_8.fkp @0,0 ghosts
+  when have iron-stick >= 8
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=10 iron-stick=16 copper-cable=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 medium-electric-pole
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_medium-electric-pole_2.fkp @0,0 ghosts
+  when have medium-electric-pole >= 2
+  dp: paste out/depot.fkp @0,0 ghosts force
+  when built h1 and built h2 and built dp
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=10 flying-robot-frame=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 construction-robot
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_construction-robot_20.fkp @0,0 ghosts
+  when have construction-robot >= 20
+  carry construction-robot 15 in @-105,139 --name steel-chest
+  at +10m
+  decon -111,134,-108,137
+  carry firearm-magazine 400 in @-105,139 --name steel-chest
+  carry gun-turret 10 in @-105,139 --name steel-chest
+  request @18,28 requester-chest copper-plate=40 iron-plate=60
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 firearm-magazine
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_firearm-magazine_903.fkp @0,0 ghosts
+  when have firearm-magazine >= 903
   at +10m
   save s07f
   stop

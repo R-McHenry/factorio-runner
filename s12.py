@@ -88,7 +88,7 @@ e: paste out/gleba_eggs.fkp @0,0 ghosts force on gleba
 at +20m
 request @-54,-306 requester-chest jelly=100 yumako-mash=100 on gleba
 request @-54,-309 requester-chest jelly=100 yumako-mash=100 on gleba'''.split("\n"))
-ON='''on hunt1 repeat 10s when done k2 do game --file lua/hunt.lua on=gleba unit=UNIT home=-44,-304 at=-113,-262 r=25 free=34 n=14 done=g-1
+ON='''on hunt1 repeat 10s when done k2 do game --file lua/hunt.lua on=gleba unit=UNIT home=-44,-304 at=-45,-300 r=74 free=34 n=14 done=g-1
 on hunt2 repeat 10s when done nb do game --file lua/hunt.lua on=gleba unit=g-towers home=-44,-304 at=-100,-358 r=25 free=34 n=14 done=g-clear
 on f1 repeat 1m when done w do game --file lua/flag.lua on=gleba need=agricultural-tower:2 from=g-1 label=g-towers
 on f2 repeat 1m when done nb do game --file lua/flag.lua on=gleba need=biochamber:4 from=g-clear label=g-chambers
@@ -104,6 +104,9 @@ from s11
 on fort0 repeat 10m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
 on keep repeat 10m when alert no-research do research {{KEEP}}
 on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+on west repeat 2h when free firearm-magazine >= 300 do carry firearm-magazine 200 in @-105,139 --name steel-chest
+on west2 repeat 4h when free gun-turret >= 6 do carry gun-turret 5 in @-105,139 --name steel-chest
+on west3 repeat 4h when free construction-robot >= 6 do carry construction-robot 5 in @-105,139 --name steel-chest
 on down repeat 5m when done sail do game --file lua/spider.lua drop platform=swift over=gleba aboard={{AB}} x=-36 y=-310 {{CAMP}}
 on land repeat 3m when done sail do game --file spider.lua deploy surface=gleba x=-36 y=-310 radius=8 label=glider
 {{ON}}

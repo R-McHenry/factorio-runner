@@ -11,6 +11,9 @@ from s10
 on arm repeat 10m when have firearm-magazine >= 20 do game --file lua/fort.lua n=80 low=15
 on keep repeat 10m when alert no-research do research {{KEEP}}
 on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+on west repeat 2h when free firearm-magazine >= 300 do carry firearm-magazine 200 in @-105,139 --name steel-chest
+on west2 repeat 4h when free gun-turret >= 6 do carry gun-turret 5 in @-105,139 --name steel-chest
+on west3 repeat 4h when free construction-robot >= 6 do carry construction-robot 5 in @-105,139 --name steel-chest
 on mq repeat 5m when done pq do game --file lua/modules.lua on=fulgora in=recycler item=quality-module n=4 box=-54,-108,-28,-96
 on me repeat 5m when done pq do game --file lua/modules.lua on=fulgora in=electric-mining-drill item=efficiency-module n=3
 on mr repeat 5m when done pq do game --file lua/modules.lua on=fulgora in=recycler item=efficiency-module n=3 box=-72,-108,-55,-96
