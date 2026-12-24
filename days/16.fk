@@ -3,4 +3,4 @@ boom = ChemPlant<recipe=explosives> @(12, -100)
 more water9: -> boom.in1
 # the tenth iron row has plates to spare: to the gears of the red packs, and into a chest beside the workshop
 ironbox2 = Provider @(66, 12)
-more feplate3: -> gear1.feed, ironbox2.fill rate=1.3/s
+more feplate3: -> gear1.feed, ironbox2.fill rate=0.3/s

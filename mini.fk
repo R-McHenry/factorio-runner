@@ -1,7 +1,7 @@
 # pieces that robots set where trees stand: only a paste of a file orders the trees out
 import Assembler from "machines.fk"
 import GunTurret from "defence.fk"
-sh_f1 = Assembler<entity=assembling-machine-2, recipe=firearm-magazine> @(58, 12)
+sh_f1 = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(58, 12)
 sh_f2 = Assembler<entity=assembling-machine-2, recipe=gun-turret> @(62, 12)
 sh_pi = Assembler<entity=assembling-machine-2, recipe=piercing-rounds-magazine> @(58, 16)
 sh_g1 = Assembler<entity=assembling-machine-2, recipe=grenade> @(62, 16)
@@ -69,3 +69,5 @@ gh17 = GunTurret @(67, -70)
 gh18 = GunTurret @(64, -66)
 # the plastic's two coal drills are dug out: a hand lifts coal from the belt beside them onto their dead strand
 coalhand = Literal<file="ents/coalhand.ent"> @(58, 51)
+# coal for the robots: a chest beside the same belt
+coalbox = Literal<file="ents/coalbox.ent"> @(60, 48)

@@ -437,7 +437,7 @@ net red: red1.take, red2.take -> lab1.feed
 net stone: stone_d1.out, stone_d2.out -> kb_w.feed rate=0.4/s, stone0.fill rate=0.3/s
 net feore3: fe_e0.out, fe_f0.out, fe_e1.out, fe_f1.out, fe_e2.out, fe_f2.out, fe_e3.out, fe_f3.out -> fs3[0].ore_in
 net coal3: co_d3.out -> fs3[0].fuel_in, steel[0].fuel_in
-net feplate3: fs3[-1].p_out, fs10[-1].p_out -> steel[0].ore_in, gear2.feed, gi.feed rate=0.5/s, gb.feed rate=0.25/s, kb_n.feed rate=0.1/s, kb_s.feed rate=0.3/s, gear1.feed, ironbox2.fill rate=1.3/s
+net feplate3: fs3[-1].p_out, fs10[-1].p_out -> steel[0].ore_in, gear2.feed, gi.feed rate=0.5/s, gb.feed rate=0.25/s, kb_n.feed rate=0.1/s, kb_s.feed rate=0.3/s, gear1.feed, ironbox2.fill rate=0.3/s
 net steel: steel[-1].p_out -> steel0.fill, kc_s.feed rate=0.1/s, kd_s.feed rate=0.1/s, kd_w.feed rate=0.1/s, ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s, ke_s.feed rate=0.05/s, ke_w.feed rate=0.1/s
 net gear2: gear2.take -> gi.feed rate=0.5/s, gb.feed rate=0.25/s, kb_e.feed rate=0.1/s
 net gib: gi.take -> green1.feed, green2.feed, green3.feed, green4.feed, green5.feed, green6.feed

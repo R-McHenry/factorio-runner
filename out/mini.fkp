@@ -1,4 +1,5 @@
 fkp 3 mini
+inst coalbox literal origin 60,48 rot 0
 inst coalhand literal origin 58,51 rot 0
 inst gg0 module origin 38,-222 rot 0 box -1,-1,0,0
 inst gg0/m literal origin 38,-222 rot 0
@@ -132,6 +133,9 @@ inst sh_pi module origin 58,16 rot 0 box -1,-1,1,1
 inst sh_pi/m literal origin 58,16 rot 0
 inst sh_wa module origin 62,5 rot 0 box -1,-1,1,1
 inst sh_wa/m literal origin 62,5 rot 0
+e coalbox/1 fast-inserter 60,48 W
+e coalbox/2 passive-provider-chest 61,48
+e coalbox/3 small-electric-pole 60,50
 e coalhand/1 fast-inserter 58,51 E
 e gg0/m/m gun-turret 38,-222
 e gg1/m/m gun-turret 44,-216
@@ -191,7 +195,7 @@ e gh15/m/m gun-turret 240,-52
 e gh16/m/m gun-turret 244,-52
 e gh17/m/m gun-turret 67,-70
 e gh18/m/m gun-turret 64,-66
-e sh_f1/m/m assembling-machine-2 58,12 recipe=firearm-magazine
+e sh_f1/m/m assembling-machine-2 58,12 recipe=electronic-circuit
 e sh_f2/m/m assembling-machine-2 62,12 recipe=gun-turret
 e sh_f3/m/m assembling-machine-2 62,9 recipe=iron-gear-wheel
 e sh_g1/m/m assembling-machine-2 62,16 recipe=grenade
