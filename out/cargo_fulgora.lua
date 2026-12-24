@@ -2,7 +2,8 @@ local PLANET = "fulgora"
 local TRIPS = {["1"] = {["accumulator"] = 48, ["cargo-landing-pad"] = 1, ["construction-robot"] = 50, ["fast-inserter"] = 1, ["lightning-rod"] = 14, ["logistic-robot"] = 100, ["medium-electric-pole"] = 58, ["requester-chest"] = 1, ["roboport"] = 3, ["storage-chest"] = 40},
   ["2"] = {["active-provider-chest"] = 16, ["assembling-machine-2"] = 6, ["boiler"] = 2, ["chemical-plant"] = 4, ["construction-robot"] = 50, ["electric-mining-drill"] = 25, ["fast-inserter"] = 29, ["medium-electric-pole"] = 63, ["offshore-pump"] = 1, ["passive-provider-chest"] = 9, ["pipe"] = 91, ["pipe-to-ground"] = 2, ["requester-chest"] = 18, ["steam-engine"] = 4},
   ["3"] = {["recycler"] = 16, ["repair-pack"] = 50},
-  ["4"] = {["fast-inserter"] = 1, ["lightning-rod"] = 1, ["medium-electric-pole"] = 8, ["requester-chest"] = 1, ["rocket-fuel"] = 200, ["rocket-silo"] = 1}}
+  ["4"] = {["fast-inserter"] = 1, ["lightning-rod"] = 1, ["medium-electric-pole"] = 8, ["requester-chest"] = 1, ["rocket-fuel"] = 200, ["rocket-silo"] = 1},
+  ["own"] = {["asteroid-collector"] = 3, ["cargo-bay"] = 1, ["chemical-plant"] = 1, ["crusher"] = 1, ["fast-inserter"] = 10, ["firearm-magazine"] = 200, ["gun-turret"] = 30, ["inserter"] = 5, ["iron-plate"] = 1500, ["long-handed-inserter"] = 6, ["medium-electric-pole"] = 10, ["pipe"] = 10, ["repair-pack"] = 50, ["space-platform-foundation"] = 100, ["transport-belt"] = 40}}
 local FROM = {["electromagnetic-science-pack"] = "fulgora"}
 -- One list, as the hub's and the landing pad's own request screens set it (out/cargo_PLANET.lua has PLANET, TRIPS and FROM above this).
 --   hub=PLATFORM trip=N      the platform asks the planets that make them for the trip's items: Nauvis, or what FROM names
