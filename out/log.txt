@@ -7465,3 +7465,47 @@
 37:21:46  bench 0: fast-inserter -> space-platform-foundation, up to 63
 37:25:06  quad 1: 4 machines -> assembling-machine-2, up to 8
 37:25:46  bench 0: space-platform-foundation -> space-platform-starter-pack, up to 4
+37:26:26  quad 1: 4 machines -> space-platform-foundation, up to 63
+37:34:29  GAVE UP waiting: 
+37:34:32  hunt over: 0 nests struck, 58 spawners left in reach, rockets 732
+37:34:32  town 1 lacks 14 {'decider-combinator': 1, 'steel-chest': 10, 'transport-belt': 3}
+37:34:32  lay town 1 import 0 entities 20 ghosts 0 revived 0 bad 0
+37:34:32    REFUSED by the ground: 14 [('decider-combinator', 174.5, 12.0, 0), ('steel-chest', 179.5, 14.5, 0), ('steel-chest', 180.5, 14.5, 0), ('steel-chest', 181.5, 14.5, 0), ('steel-chest', 182.5, 14.5, 0), ('steel-chest', 183.5, 14.5, 0), ('steel-chest', 184.5, 14.5, 0), ('steel-chest', 186.5, 14.5, 0)]
+37:34:32  north lacks 1 {'electric-mining-drill': 1}
+37:34:32  lay north import 0 entities 1 ghosts 0 revived 0 bad 0
+37:34:32    REFUSED by the ground: 1 [('electric-mining-drill', 521.5, -76.5, 8)]
+37:34:32  turrets ask for rounds: 0
+37:34:56  ok: a roboport lifted
+37:35:01  lay the roboport again import 0 entities 1 ghosts 1 revived 0 bad 0
+37:35:04  spider: asked 1
+37:35:04  ok: spider loaded
+37:35:04  spider's crew: 0
+37:35:04  to bring {'gun-turret': 18, 'electric-mining-drill': 11, 'transport-belt': 22, 'medium-electric-pole': 3, 'piercing-rounds-magazine': 174}
+37:35:04  ok: parts to mend
+37:35:07  spider: asked 1
+37:35:07  ok: spider loaded
+37:35:30  the spider is hurt and goes home 746.36785888672 {'x': 210.09765625, 'y': 58.4140625}
+37:35:51  after mending {'gun-turret': 18, 'electric-mining-drill': 11, 'transport-belt': 22, 'medium-electric-pole': 3, 'piercing-rounds-magazine': 174}
+37:36:31  ok: starter pack and pad
+37:36:31  lay the landing pad import 0 entities 1 ghosts 1 revived 0 bad 0
+37:36:31  saved s16a
+37:37:01  lay a battery plant import 0 entities 13 ghosts 13 revived 0 bad 0
+37:37:01  parts chest asks for plates
+37:37:01  {'ok': True, 'platform': {'name': 'Ring', 'index': 1, 'at': 'nauvis', 'last': 'nauvis', 'speed': 0, 'paused': False, 'schedule': {}, 'hub_stock': {}, 'weight': 0}, 'waiting': 'its starter pack, launched by a rocket silo on nauvis'}
+37:37:01  cargo rocket-silo-rocket has no inventory for space-platform-starter-pack (rocket_silo_attached_cargo_unit)
+37:57:01  GAVE UP waiting: cargo aboard
+37:57:01  {'ok': False, 'why': "the rocket's cargo holds no space-platform-starter-pack (normal)"}
+37:57:01  saved s16b
+37:59:11  {'ok': True, 'platform': {'name': 'Ring', 'index': 1, 'surface': 'platform-1', 'at': 'nauvis', 'last': 'nauvis', 'speed': 0, 'paused': True, 'schedule': {}, 'hub': {'x': 0, 'y': 0}, 'hub_stock': {'space-platform-foundation': 10}, 'weight': 60000}}
+38:00:11  saved s16b
+38:00:14  spider's crew: 0 of 1 at home
+38:00:14  saved s16b
+38:01:47  GAVE UP waiting: 
+38:01:50  spider: asked 1
+38:04:50  GAVE UP waiting: spider loaded
+38:04:50  spider lacks {'construction-robot': 5}
+38:04:50  spider's crew: 0 of 18 at home
+38:04:50  saved s16b
+38:04:50  lay a hangar for the carriers import 0 entities 2 ghosts 2 revived 0 bad 0
+38:05:50  nil
+38:05:50  saved s16b

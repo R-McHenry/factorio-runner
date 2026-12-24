@@ -2,6 +2,7 @@
 ask for more, and the spider walks only to the places that wait for something."""
 from s8_east import *
 import town1, town2
+from fk.game import write as W
 FAR = (194, -260, 620, 400)
 SHEETS = {"town 1": lambda: town1.whole(), "town 2": lambda: town2.whole2()[0]}
 def lost(r, S):
@@ -35,14 +36,22 @@ def stops(at, route, reach=14):
         pick.add(i); left -= seen
     return [route[i] for i in sorted(pick)], left
 ROAD = ROUTE + [(266, -56), (284, -58), (300, -58), (208, 30), (224, 40), (237, -20), (237, -44), (469, 12), (469, -4), (252, -66), (262, 70), (404, 66)]
-def crew(r, sp, port=(52, 0), n=25):
-    """The spider's robots wear out on the road. Idle ones sleep in a home roboport: lifting it frees them, and the port goes back."""
+def crew(r, sp, n=10):
+    """The spider's crew: robots order some of their own kind out of the home port into store (the hangar's hand rests meanwhile), the rest stay
+    and keep the house. Never all of them: once every builder was in the trunk and nobody was left to mend the smelter."""
     have = lambda: int(r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] rcon.print(v.logistic_cell.logistic_network.all_construction_robots)"))
     if have() >= n // 2: return
+    hand = lambda on: r.lua(f"local e=game.surfaces.nauvis.find_entities_filtered{{name='inserter',position={{7.5,10.5}},radius=.4}}[1] if e then local c=e.get_or_create_control_behavior() c.connect_to_logistic_network={'false' if on else 'true'} c.logistic_condition={{first_signal={{type='item',name='construction-robot'}},comparator='<',constant=0}} end rcon.print(1)")
+    ports = sorted(((q["n"], q["x"], q["y"]) for q in r.js("local o={} for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{type='roboport',force='player'}) do o[#o+1]={n=p.get_inventory(defines.inventory.roboport_robot).get_item_count('construction-robot'),x=math.floor(p.position.x),y=math.floor(p.position.y)} end return o")), reverse=True)
+    home = sum(q[0] for q in ports); k = left = min(n, home * 2 // 3)
+    hand(False)
     if r.stock("construction-robot") < n:
-        x, y = port; r.decon(x - 1, y - 1, x + 1, y + 1, ["roboport"]); r.wait(lambda: r.stock("roboport") > 0, "a roboport lifted", every=3 * SEC, limit=3 * MIN)
-        S = Sheet2(); S.put("roboport", x, y); r.go(5 * SEC); r.lay(S, "the roboport again")
-    sp.load({"construction-robot": min(n, r.stock("construction-robot"))}, limit=3 * MIN); r.say("spider's crew:", have())
+        for q, x, y in ports:
+            if left > 0 and q > 0: t = min(q, left); left -= t; [r.say("crew", f.msg) for f in W.carry(r.g, (x, y), "construction-robot", t, "out", name="roboport").findings]
+        if k: r.wait(lambda: r.stock("construction-robot") >= k, "", every=5 * SEC, limit=90 * SEC)
+    m = min(n, r.stock("construction-robot"))
+    if m: sp.load({"construction-robot": m}, limit=3 * MIN)
+    hand(True); r.say("spider's crew:", have(), "of", home, "at home")
 def mend(r, w, sp, sheets=SHEETS, road=ROAD, extra=(), limit=60 * MIN):
     for n, f in sheets.items():
         S = f(); k = lost(r, S)
