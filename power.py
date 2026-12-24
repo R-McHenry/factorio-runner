@@ -64,3 +64,15 @@ def black_start(r, sp, each=40):
     S = seam(); S.tile("passive-provider-chest", 52, 53); r.lay(S, "the seam's belt goes west"); sp.build([(45, 62)])
     for x, y in BOILERS: r.carry(x, y, "coal", each, name="boiler")
     sp.build([(18, 58)]); r.go(MIN); r.say(state(r))
+def seam_split(r, x1=51):
+    """The seam shared: the drills west of x1 dig for the boilers, the rest for the smelters and the trains. A lit laser post costs 150 kW standing still and far more when it fires."""
+    r.decon(46, 51, x1, 51, ["transport-belt"]); r.wait(lambda: r.lua(f"rcon.print(game.surfaces.nauvis.count_entities_filtered{{name='transport-belt',area={{{{46,51}},{{{x1}.9,51.9}}}}}})") == "0", "", every=3 * SEC, limit=8 * MIN)
+    S = Sheet2(); S.belt((x1, 51), (45, 51)); r.lay(S, "the seam is split")
+def solid(r, n=4):
+    """Light oil is burnt: with the far field on the pipe there is more of it than cracking takes. n plants make solid fuel, and a belt of their own
+    brings it to the boilers' belt from the north, so coal keeps the one lane and solid fuel gets the other."""
+    S = Sheet2(); no = taken(r, -5, -50, 60, 60); deep(S, no, (3, -28), (3, -7), (29, -7), (29, -1))
+    for y in range(3 * n): S.tile("pipe", 29, y)
+    for i in range(n): S.tile("chemical-plant", 30, 3 * i, 12, recipe="solid-fuel-from-light-oil"); S.tile("fast-inserter", 33, 3 * i + 1, 12)
+    S.belt((34, 0), (34, 44)); S.tile("transport-belt", 34, 45, 12); S.tile("transport-belt", 33, 45, 8); S.tile("transport-belt", 33, 46, 8)
+    return S
