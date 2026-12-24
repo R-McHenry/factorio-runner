@@ -116,7 +116,6 @@ e w/electric866 electric-mining-drill -18,79 W circuit_enabled=true circuit_cond
 e w/electric867 electric-mining-drill -22,79 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":84,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_read_resources=false
 e w/inserter732 inserter -25,51 circuit_enabled=true circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"coal","type":"item"}}'
 e w/inserter734 inserter -48,43 circuit_enabled=true circuit_condition='{"comparator":"<","constant":130,"first_signal":{"name":"coal","type":"item"}}'
-e w/inserter775 inserter -23,39 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"steel-plate","type":"item"}}'
 e w/inserter777 inserter -28,51 S
 e w/inserter779 inserter -28,48 S
 e w/inserter781 inserter -28,45 S
@@ -181,7 +180,6 @@ e w/medium842 medium-electric-pole -47,43
 e w/medium843 medium-electric-pole -19,67
 e w/medium844 medium-electric-pole -19,74
 e w/medium856 medium-electric-pole -19,81
-e w/passive776 passive-provider-chest -24,39
 e w/requester731 requester-chest -25,50 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
 e w/requester733 requester-chest -48,42 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
 e w/splitter760 splitter -25,42 E filter=coal output_priority=left

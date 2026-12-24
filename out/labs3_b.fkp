@@ -1,0 +1,39 @@
+fkp 3 labs3_b
+cover power
+w 0 red w/medium2746 w/inserter2794
+w 1 red w/medium2746 w/inserter2796
+w 2 red w/medium2748 w/inserter2798
+w 3 red w/medium2748 w/inserter2800
+w 4 red w/medium2760 w/inserter2816
+w 5 red w/medium2760 w/inserter2818
+w 6 red w/medium2761 w/inserter2820
+w 7 red w/medium2761 w/inserter2822
+w 8 red w/medium2762 w/inserter2824
+w 9 red w/medium2762 w/inserter2826
+w 10 copper w/medium2760 w/medium2761
+w 11 copper w/medium2761 w/medium2762
+e w/inserter2794 inserter 76,45 S circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/inserter2796 inserter 79,45 S circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/inserter2798 inserter 88,45 S circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/inserter2800 inserter 91,45 S circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/inserter2816 inserter 76,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/inserter2818 inserter 79,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/inserter2820 inserter 82,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/inserter2822 inserter 85,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/inserter2824 inserter 88,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/inserter2826 inserter 91,59 circuit_enabled=true circuit_condition='{"comparator":">","constant":2,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e w/lab2793 lab 76,43
+e w/lab2795 lab 79,43
+e w/lab2797 lab 88,43
+e w/lab2799 lab 91,43
+e w/lab2815 lab 76,61
+e w/lab2817 lab 79,61
+e w/lab2819 lab 82,61
+e w/lab2821 lab 85,61
+e w/lab2823 lab 88,61
+e w/lab2825 lab 91,61
+e w/medium2746 medium-electric-pole 78,47
+e w/medium2748 medium-electric-pole 90,47
+e w/medium2760 medium-electric-pole 78,57
+e w/medium2761 medium-electric-pole 84,57
+e w/medium2762 medium-electric-pole 90,57

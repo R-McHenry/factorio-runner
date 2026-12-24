@@ -66,17 +66,16 @@ w 62 red w/medium2099 w/medium2098
 w 63 red w/medium2107 w/medium2099
 w 64 red w/medium2115 w/medium2107
 w 65 red w/medium2092 w/transport1980
-w 66 red w/medium555 w/fast2141
-w 67 red w/medium2546 w/fast2147
-w 68 red w/medium2546 w/long2148
-w 69 red w/medium2092 w/transport2430
-w 70 red w/medium2100 w/transport2431
-w 71 red w/medium2092 w/transport2432
-w 72 red w/medium2108 w/transport2433
-w 73 red w/medium2107 w/transport2434
-w 74 red w/medium2107 w/transport2435
-w 75 copper w/medium49 w/medium48
-e w/fast2141 fast-inserter 35,33 W use_filters=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' circuit_enabled=true circuit_condition='{"comparator":">","constant":10,"first_signal":{"name":"steel-plate","type":"item"}}'
+w 66 red w/medium2546 w/fast2147
+w 67 red w/medium2546 w/long2148
+w 68 red w/medium2092 w/transport2430
+w 69 red w/medium2100 w/transport2431
+w 70 red w/medium2092 w/transport2432
+w 71 red w/medium2107 w/transport2434
+w 72 red w/medium2107 w/transport2435
+w 73 red w/medium2108 w/underground2146
+w 74 copper w/medium49 w/medium48
+e w/fast2141 fast-inserter 35,33 W circuit_set_filters=true use_filters=true circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"signal-anything","type":"virtual"}}'
 e w/fast2147 fast-inserter 21,-39 S circuit_enabled=true circuit_condition='{"comparator":">","constant":100,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
 e w/long2148 long-handed-inserter 27,-39 S circuit_enabled=true circuit_condition='{"comparator":">","constant":100,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
 e w/medium1972 medium-electric-pole 26,-34
@@ -108,7 +107,6 @@ e w/medium2116 medium-electric-pole 43,38
 e w/medium2546 medium-electric-pole 24,-42
 e w/medium48 medium-electric-pole 39,38
 e w/medium49 medium-electric-pole 42,44
-e w/medium555 medium-electric-pole 30,32
 e w/splitter2117 splitter 34,22 E
 e w/splitter2127 splitter 41,34
 e w/transport1978 transport-belt 44,24 E
@@ -386,7 +384,7 @@ e w/transport2283 transport-belt 91,24 S
 e w/transport2284 transport-belt 91,25 S
 e w/transport2285 transport-belt 91,26 S
 e w/transport2286 transport-belt 91,27 S
-e w/transport2287 transport-belt 91,28 S
+e w/transport2287 transport-belt 91,28 W
 e w/transport2288 transport-belt 27,-41 E
 e w/transport2289 transport-belt 28,-41 E
 e w/transport2290 transport-belt 29,-41 E
@@ -532,10 +530,9 @@ e w/transport2429 transport-belt 91,32 W
 e w/transport2430 transport-belt 43,26 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"copper-plate","type":"item"}}'
 e w/transport2431 transport-belt 43,32 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-plate","type":"item"}}'
 e w/transport2432 transport-belt 43,25 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e w/transport2433 transport-belt 43,33 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"steel-plate","type":"item"}}'
 e w/transport2434 transport-belt 90,28 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"plastic-bar","type":"item"}}'
 e w/transport2435 transport-belt 90,32 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"sulfur","type":"item"}}'
 e w/underground2124 underground-belt 37,26 E ug=in
 e w/underground2125 underground-belt 41,26 E ug=out
 e w/underground2145 underground-belt 39,33 E ug=in
-e w/underground2146 underground-belt 42,33 E ug=out
+e w/underground2146 underground-belt 42,33 E ug=out circuit_read_hand_contents=true circuit_contents_read_mode=2

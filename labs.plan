@@ -1,0 +1,28 @@
+# Settings of the second loop put right, fast loops, the slots of ring 1 given to packs, the third loop and its labs.
+from blue
+paste out/ring2_a.fkp @0,0 ghosts
+on keep repeat 1m when alert no-research do research chemical-science-pack battery modules concrete advanced-oil-processing lubricant electric-engine robotics construction-robotics research-speed-1 research-speed-2 logistic-robotics
+decon -12,22,-10,25
+decon -9,22,-7,25
+decon -6,22,-4,25
+decon 18,39,20,42
+decon 21,39,23,42
+decon -24,39,-23,39
+[ at +20s
+  paste out/ring1c.fkp @0,0 ghosts
+  paste out/cable40.fkp @0,0 ghosts
+  save labs0
+  when have fast-transport-belt >= 132
+  paste out/fast1.fkp @0,0 ghosts
+  at +2m
+  when have fast-transport-belt >= 108
+  paste out/fast2.fkp @0,0 ghosts
+  save fast
+]
+[ a: paste out/ring3_a.fkp @0,0 ghosts
+  b: paste out/labs3_a.fkp @0,0 ghosts
+  when built a and built b
+  save labs
+  paste out/labs3_b.fkp @0,0 ghosts
+]
+end +60m

@@ -1,0 +1,3 @@
+fkp 3 cable40
+e w/assembling572 assembling-machine-1 -14,23 recipe=copper-cable circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"copper-cable","type":"item"}}'
+e w/inserter574 inserter -13,25 circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"copper-cable","type":"item"}}'

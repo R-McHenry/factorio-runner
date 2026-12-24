@@ -190,6 +190,14 @@ class World:
         L = ["fkp 3 " + name]
         for e in ents: L.append(f"e {e.key} {e.name} {e.x},{e.y}" + (f" {e.d}" if e.d != "N" or "belt" in e.name else "") + " " + " ".join(f"{p}={q(v)}" for p, v in e.attrs.items()))
         open(os.path.join(OUT, name + ".fkp"), "w").write("\n".join(L) + "\n")
+    def clear(s, x0, y0, x1, y1, keep=("medium-electric-pole",)):
+        """Forget what stands in a box (poles stay) and give the plan's line that has robots take it."""
+        gone = {s.at[x, y].key: s.at[x, y] for x in range(x0, x1 + 1) for y in range(y0, y1 + 1) if (x, y) in s.at and s.at[x, y].name not in keep}
+        for k, e in gone.items():
+            del s.ents[k]
+            for c in e.cells(): s.at.pop(c, None)
+        s.todo = [t for t in s.todo if t[0].key not in gone]; s.wires = [t for t in s.wires if t[3].key not in gone and t[4].key not in gone]
+        return f"decon {x0},{y0},{x1},{y1}"
     def gates(s, net, item):
         return [e for e in s.ents.values() if any(t[0] is e and t[2] == net for t in s.todo) and e.attrs.get("circuit_condition", {}).get("first_signal", {}).get("name") == item]
     def audit(s):

@@ -1,0 +1,216 @@
+fkp 3 ring3_a
+cover power
+w 0 copper w/medium2756 w/medium985
+w 1 copper w/medium2749 w/medium2756
+w 2 copper w/medium2742 w/medium2749
+w 3 copper w/medium2778 w/medium2115
+w 4 copper w/medium2743 w/medium2742
+w 5 copper w/medium2750 w/medium2743
+w 6 copper w/medium2757 w/medium2750
+w 7 copper w/medium2744 w/medium2743
+w 8 copper w/medium2751 w/medium2744
+w 9 copper w/medium2758 w/medium2751
+w 10 copper w/medium2745 w/medium2744
+w 11 copper w/medium2752 w/medium2745
+w 12 copper w/medium2759 w/medium2752
+w 13 copper w/medium2746 w/medium2745
+w 14 copper w/medium2753 w/medium2746
+w 15 copper w/medium2760 w/medium2753
+w 16 copper w/medium2747 w/medium2746
+w 17 copper w/medium2754 w/medium2747
+w 18 copper w/medium2761 w/medium2754
+w 19 copper w/medium2748 w/medium2747
+w 20 copper w/medium2755 w/medium2748
+w 21 copper w/medium2762 w/medium2755
+w 22 copper w/medium2778 w/medium2748
+w 23 copper w/medium2749 w/medium2750
+w 24 copper w/medium2750 w/medium2751
+w 25 copper w/medium2751 w/medium2752
+w 26 copper w/medium2752 w/medium2753
+w 27 copper w/medium2753 w/medium2754
+w 28 copper w/medium2754 w/medium2755
+w 29 copper w/medium2756 w/medium2757
+w 30 copper w/medium2757 w/medium2758
+w 31 copper w/medium2758 w/medium2759
+w 32 copper w/medium2759 w/medium2760
+w 33 copper w/medium2760 w/medium2761
+w 34 copper w/medium2761 w/medium2762
+w 35 red w/medium2749 w/medium2742
+w 36 red w/medium2756 w/medium2749
+w 37 red w/medium2743 w/medium2742
+w 38 red w/medium2750 w/medium2743
+w 39 red w/medium2757 w/medium2750
+w 40 red w/medium2744 w/medium2743
+w 41 red w/medium2751 w/medium2744
+w 42 red w/medium2758 w/medium2751
+w 43 red w/medium2745 w/medium2744
+w 44 red w/medium2752 w/medium2745
+w 45 red w/medium2759 w/medium2752
+w 46 red w/medium2746 w/medium2745
+w 47 red w/medium2753 w/medium2746
+w 48 red w/medium2760 w/medium2753
+w 49 red w/medium2747 w/medium2746
+w 50 red w/medium2754 w/medium2747
+w 51 red w/medium2761 w/medium2754
+w 52 red w/medium2748 w/medium2747
+w 53 red w/medium2755 w/medium2748
+w 54 red w/medium2762 w/medium2755
+w 55 red w/medium2742 w/transport2636
+w 56 red w/medium2108 w/arithmetic2764.in
+w 57 red w/medium2747 w/transport2768
+w 58 red w/medium2747 w/arithmetic2774.in
+w 59 green w/arithmetic2764.out w/constant2763
+w 60 green w/constant2763 w/fast2141
+w 61 green w/arithmetic2774.out w/constant2773
+w 62 green w/constant2773 w/fast2775
+w 63 green w/fast2775 w/fast2776
+e w/arithmetic2764 arithmetic-combinator 42,36 arithmetic_conditions='{"first_signal":{"name":"signal-each","type":"virtual"},"operation":"*","output_signal":{"name":"signal-each","type":"virtual"},"second_constant":-1}'
+e w/arithmetic2774 arithmetic-combinator 86,41 arithmetic_conditions='{"first_signal":{"name":"signal-each","type":"virtual"},"operation":"*","output_signal":{"name":"signal-each","type":"virtual"},"second_constant":-1}'
+e w/constant2763 constant-combinator 42,37 sections='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"steel-plate","quality":"normal","type":"item"},{"comparator":"=","count":25,"index":2,"name":"automation-science-pack","quality":"normal","type":"item"},{"comparator":"=","count":25,"index":3,"name":"logistic-science-pack","quality":"normal","type":"item"}],"index":1}]}'
+e w/constant2773 constant-combinator 85,40 sections='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"automation-science-pack","quality":"normal","type":"item"},{"comparator":"=","count":50,"index":2,"name":"logistic-science-pack","quality":"normal","type":"item"},{"comparator":"=","count":50,"index":3,"name":"chemical-science-pack","quality":"normal","type":"item"}],"index":1}]}'
+e w/fast2141 fast-inserter 35,33 W circuit_set_filters=true use_filters=true circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"signal-anything","type":"virtual"}}'
+e w/fast2775 fast-inserter 83,37 circuit_set_filters=true use_filters=true circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"signal-anything","type":"virtual"}}'
+e w/fast2776 fast-inserter 84,37 circuit_set_filters=true use_filters=true circuit_enabled=true circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"signal-anything","type":"virtual"}}'
+e w/medium2108 medium-electric-pole 46,35
+e w/medium2115 medium-electric-pole 88,35
+e w/medium2742 medium-electric-pole 54,47
+e w/medium2743 medium-electric-pole 60,47
+e w/medium2744 medium-electric-pole 66,47
+e w/medium2745 medium-electric-pole 72,47
+e w/medium2746 medium-electric-pole 78,47
+e w/medium2747 medium-electric-pole 84,47
+e w/medium2748 medium-electric-pole 90,47
+e w/medium2749 medium-electric-pole 54,52
+e w/medium2750 medium-electric-pole 60,52
+e w/medium2751 medium-electric-pole 66,52
+e w/medium2752 medium-electric-pole 72,52
+e w/medium2753 medium-electric-pole 78,52
+e w/medium2754 medium-electric-pole 84,52
+e w/medium2755 medium-electric-pole 90,52
+e w/medium2756 medium-electric-pole 54,57
+e w/medium2757 medium-electric-pole 60,57
+e w/medium2758 medium-electric-pole 66,57
+e w/medium2759 medium-electric-pole 72,57
+e w/medium2760 medium-electric-pole 78,57
+e w/medium2761 medium-electric-pole 84,57
+e w/medium2762 medium-electric-pole 90,57
+e w/medium2778 medium-electric-pole 88,41
+e w/medium985 medium-electric-pole 50,58
+e w/transport2433 transport-belt 43,33 E
+e w/transport2634 transport-belt 52,46 E
+e w/transport2635 transport-belt 53,46 E
+e w/transport2636 transport-belt 54,46 E circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport2637 transport-belt 55,46 E
+e w/transport2638 transport-belt 56,46 E
+e w/transport2639 transport-belt 57,46 E
+e w/transport2640 transport-belt 58,46 E
+e w/transport2641 transport-belt 59,46 E
+e w/transport2642 transport-belt 60,46 E
+e w/transport2643 transport-belt 61,46 E
+e w/transport2644 transport-belt 62,46 E
+e w/transport2645 transport-belt 63,46 E
+e w/transport2646 transport-belt 64,46 E
+e w/transport2647 transport-belt 65,46 E
+e w/transport2648 transport-belt 66,46 E
+e w/transport2649 transport-belt 67,46 E
+e w/transport2650 transport-belt 68,46 E
+e w/transport2651 transport-belt 69,46 E
+e w/transport2652 transport-belt 70,46 E
+e w/transport2653 transport-belt 71,46 E
+e w/transport2654 transport-belt 72,46 E
+e w/transport2655 transport-belt 73,46 E
+e w/transport2656 transport-belt 74,46 E
+e w/transport2657 transport-belt 75,46 E
+e w/transport2658 transport-belt 76,46 E
+e w/transport2659 transport-belt 77,46 E
+e w/transport2660 transport-belt 78,46 E
+e w/transport2661 transport-belt 79,46 E
+e w/transport2662 transport-belt 80,46 E
+e w/transport2663 transport-belt 81,46 E
+e w/transport2664 transport-belt 82,46 E
+e w/transport2665 transport-belt 83,46 E
+e w/transport2666 transport-belt 84,46 E
+e w/transport2667 transport-belt 85,46 E
+e w/transport2668 transport-belt 86,46 E
+e w/transport2669 transport-belt 87,46 E
+e w/transport2670 transport-belt 88,46 E
+e w/transport2671 transport-belt 89,46 E
+e w/transport2672 transport-belt 90,46 E
+e w/transport2673 transport-belt 91,46 E
+e w/transport2674 transport-belt 92,46 E
+e w/transport2675 transport-belt 93,46 E
+e w/transport2676 transport-belt 94,46 S
+e w/transport2677 transport-belt 94,47 S
+e w/transport2678 transport-belt 94,48 S
+e w/transport2679 transport-belt 94,49 S
+e w/transport2680 transport-belt 94,50 S
+e w/transport2681 transport-belt 94,51 S
+e w/transport2682 transport-belt 94,52 S
+e w/transport2683 transport-belt 94,53 S
+e w/transport2684 transport-belt 94,54 S
+e w/transport2685 transport-belt 94,55 S
+e w/transport2686 transport-belt 94,56 S
+e w/transport2687 transport-belt 94,57 S
+e w/transport2688 transport-belt 94,58 W
+e w/transport2689 transport-belt 93,58 W
+e w/transport2690 transport-belt 92,58 W
+e w/transport2691 transport-belt 91,58 W
+e w/transport2692 transport-belt 90,58 W
+e w/transport2693 transport-belt 89,58 W
+e w/transport2694 transport-belt 88,58 W
+e w/transport2695 transport-belt 87,58 W
+e w/transport2696 transport-belt 86,58 W
+e w/transport2697 transport-belt 85,58 W
+e w/transport2698 transport-belt 84,58 W
+e w/transport2699 transport-belt 83,58 W
+e w/transport2700 transport-belt 82,58 W
+e w/transport2701 transport-belt 81,58 W
+e w/transport2702 transport-belt 80,58 W
+e w/transport2703 transport-belt 79,58 W
+e w/transport2704 transport-belt 78,58 W
+e w/transport2705 transport-belt 77,58 W
+e w/transport2706 transport-belt 76,58 W
+e w/transport2707 transport-belt 75,58 W
+e w/transport2708 transport-belt 74,58 W
+e w/transport2709 transport-belt 73,58 W
+e w/transport2710 transport-belt 72,58 W
+e w/transport2711 transport-belt 71,58 W
+e w/transport2712 transport-belt 70,58 W
+e w/transport2713 transport-belt 69,58 W
+e w/transport2714 transport-belt 68,58 W
+e w/transport2715 transport-belt 67,58 W
+e w/transport2716 transport-belt 66,58 W
+e w/transport2717 transport-belt 65,58 W
+e w/transport2718 transport-belt 64,58 W
+e w/transport2719 transport-belt 63,58 W
+e w/transport2720 transport-belt 62,58 W
+e w/transport2721 transport-belt 61,58 W
+e w/transport2722 transport-belt 60,58 W
+e w/transport2723 transport-belt 59,58 W
+e w/transport2724 transport-belt 58,58 W
+e w/transport2725 transport-belt 57,58 W
+e w/transport2726 transport-belt 56,58 W
+e w/transport2727 transport-belt 55,58 W
+e w/transport2728 transport-belt 54,58 W
+e w/transport2729 transport-belt 53,58 W
+e w/transport2730 transport-belt 52,58 N
+e w/transport2731 transport-belt 52,57 N
+e w/transport2732 transport-belt 52,56 N
+e w/transport2733 transport-belt 52,55 N
+e w/transport2734 transport-belt 52,54 N
+e w/transport2735 transport-belt 52,53 N
+e w/transport2736 transport-belt 52,52 N
+e w/transport2737 transport-belt 52,51 N
+e w/transport2738 transport-belt 52,50 N
+e w/transport2739 transport-belt 52,49 N
+e w/transport2740 transport-belt 52,48 N
+e w/transport2741 transport-belt 52,47 N
+e w/transport2765 transport-belt 83,38 S
+e w/transport2766 transport-belt 83,39 S
+e w/transport2767 transport-belt 83,40 S
+e w/transport2768 transport-belt 83,41 S circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport2769 transport-belt 83,42 S
+e w/transport2770 transport-belt 83,43 S
+e w/transport2771 transport-belt 83,44 S
+e w/transport2772 transport-belt 83,45 S
+e w/transport2777 transport-belt 84,38 W

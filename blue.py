@@ -18,7 +18,7 @@ def ring2(w):
         w.belt([(36, 33), (38, 33)]); w.ug(39, 33, "E", 3)
         # plastic and sulfur, from the north round the east
         w.put("fast-inserter", 21, -39, "S", on=("petroleum-gas", ">", 100), wire="red:oil"); w.put("long-handed-inserter", 27, -39, "S", on=("petroleum-gas", ">", 100), wire="red:oil")
-        w.belt([(21, -40), (91, -40), (91, 28)]); w.belt([(27, -41), (93, -41), (93, 32), (91, 32)])
+        w.belt([(21, -40), (91, -40), (91, 28)])[-1].d = "W"; w.belt([(27, -41), (93, -41), (93, 32), (91, 32)])
     r.gate(43, 26, "E", "copper-plate", 100, st); r.gate(43, 32, "E", "iron-plate", 120, st); r.gate(43, 25, "E", "electronic-circuit", 60, st); r.gate(43, 33, "E", "steel-plate", 30, st)
     r.gate(90, 28, "W", "plastic-bar", 50, st); r.gate(90, 32, "W", "sulfur", 20, st)
     F = dict(inp="fast-inserter", out="fast-inserter"); A = dict(am="assembling-machine-2")
