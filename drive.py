@@ -8,7 +8,12 @@ def lua(t):
     return subprocess.run(["python", "-m", "fk", "game", "--sim", "--folder", D, "--file", f"/tmp/d_{fo}.lua"], capture_output=True, text=True).stdout.strip()
 def Q():
     order = [l.split("#")[0].strip() for l in open("challenge/research.txt")]; order = [l for l in order if l]
-    return """local F=game.forces.player local new={} local ok={} for w in ("%s"):gmatch("%%S+") do local t=F.technologies[w] if not t then rcon.print("NO TECH "..w) elseif #new<7 and not t.researched and not t.prototype.research_trigger then
+    # a pack that comes slowly (military, purple, yellow): its technologies wait until the hold has a batch, and give way when it is used up
+    return """local F=game.forces.player local hub for _,p in pairs(F.platforms) do hub=hub or p.hub end local cur=F.current_research
+ local function uses(t,k) for _,i in pairs(t.research_unit_ingredients) do if i.name==k then return true end end end local slow={}
+ for _,k in pairs{"military-science-pack","production-science-pack","utility-science-pack"} do local c=hub.get_item_count(k) if c<8 or (c<50 and not (cur and uses(cur,k))) then slow[#slow+1]=k end end
+ local function waits(t) for _,k in pairs(slow) do if uses(t,k) then return true end end end
+ local new={} local ok={} for w in ("%s"):gmatch("%%S+") do local t=F.technologies[w] if not t then rcon.print("NO TECH "..w) elseif #new<7 and not t.researched and not t.prototype.research_trigger and not waits(t) then
  local r=true for n,q in pairs(t.prerequisites) do if not q.researched and not ok[n] then r=false end end if r then new[#new+1]=w ok[w]=true end end end
  local same=#new==#F.research_queue for i,t in pairs(F.research_queue) do if t.name~=new[i] then same=false end end if not same then F.research_queue=new end """ % " ".join(order)
 P = """local h for _,p in pairs(F.platforms) do h=h or p.hub end local i=h.get_inventory(defines.inventory.hub_main) local r=F.current_research local c=0 for _,t in pairs(F.technologies) do if t.researched then c=c+1 end end

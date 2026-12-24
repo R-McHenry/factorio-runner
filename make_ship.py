@@ -310,7 +310,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
         asm("white", E, -45, "space-science-pack", 600)
         asm("purple", W, -52, "production-science-pack", 200)
         asm("yellow", W, -55, "utility-science-pack", 200)
-        asm("mil", W, -58, "military-science-pack", 60)
+        asm("mil", W, -58, "military-science-pack", 150)
         asm("frame", E, -57, "flying-robot-frame", 20)
     for i, c in enumerate((-48, -51, -54)):
         A.cell(E, c, f"lab{i}", "lab", out=False)
