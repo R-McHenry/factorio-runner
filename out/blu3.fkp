@@ -1,0 +1,22 @@
+fkp 3 blu3
+e blu31 requester-chest -28,-30 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"sulfur","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":5,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":40,"index":6,"name":"pipe","quality":"normal"}],"index":1}]}'
+e blu32 assembling-machine-2 -28,-33 recipe=chemical-science-pack
+e blu33 inserter -28,-31 S
+e blu34 inserter -30,-33 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e blu35 assembling-machine-2 -28,-27 recipe=chemical-science-pack
+e blu36 inserter -28,-29
+e blu37 inserter -26,-27 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"chemical-science-pack","type":"item"}}'
+e blu38 assembling-machine-2 -25,-30 recipe=engine-unit
+e blu39 inserter -27,-30 W
+e blu310 inserter -25,-28 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"engine-unit","type":"item"}}'
+e blu311 assembling-machine-2 -31,-30 recipe=engine-unit
+e blu312 inserter -29,-30 E
+e blu313 inserter -31,-32 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"engine-unit","type":"item"}}'
+e blu314 passive-provider-chest -25,-27
+e blu315 passive-provider-chest -31,-33
+e blu316 medium-electric-pole -30,-32
+e blu317 medium-electric-pole -26,-28
+e fnd310 medium-electric-pole -27,-36
+w 0 copper blu316 fnd310
+w 0 copper blu317 blu316
+w 0 copper blu317 fnd310

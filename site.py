@@ -600,6 +600,9 @@ for q in ((62, -60), (70, -60), (73, -68)): t.pole(*q)                          
 t.write()      # after pasting: `python challenge/island.py`
 # -- 34k: big drills from the plate foundry (a thousand plates lie in store): `recipe @40,-54 foundry big-mining-drill`
 t = site.layer("bigd"); t.add("requester-chest", 40, -50, **requests({"advanced-circuit": 30, "electric-engine-unit": 30, "tungsten-carbide": 60, "electric-mining-drill": 3})); t.add("fast-inserter", 40, -51, "S"); t.write()
+# -- 34c: blue packs from the robots: the first works' belts bring red circuits too slowly
+bench("blu2", {z: ("chemical-science-pack", 400) for z in "NESW"}, {"sulfur": 20, "advanced-circuit": 60, "engine-unit": 40}, near=(-38, -17))
+bench("blu3", {"N": ("chemical-science-pack", 400), "S": ("chemical-science-pack", 400), "E": ("engine-unit", 300), "W": ("engine-unit", 300)}, {"sulfur": 20, "advanced-circuit": 30, "engine-unit": 20, "steel-plate": 20, "iron-gear-wheel": 20, "pipe": 40}, near=(-28, -30))
 # -- 34d: and a second row on the calcite, where it is rich
 c = site.layer("calc3")
 for k in range(7): c.add("electric-mining-drill", 161 + 3 * k, 80, "S"); c.add("electric-mining-drill", 161 + 3 * k, 84, "N")
