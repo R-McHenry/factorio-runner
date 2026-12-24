@@ -871,8 +871,8 @@ inst pump2 module origin -14,-46 rot 0 box 0,0,0,0
 inst pump2/m literal origin -14,-46 rot 0
 inst pump3 module origin -11,-51 rot 3 box 0,0,0,0
 inst pump3/m literal origin -11,-51 rot 3
-inst pump4 module origin -11,-55 rot 3 box 0,0,0,0
-inst pump4/m literal origin -11,-55 rot 3
+inst pump4 module origin -10,-55 rot 3 box 0,0,0,0
+inst pump4/m literal origin -10,-55 rot 3
 inst pump/m literal origin -33,-33 rot 0
 inst rc1 module origin 36,-38 rot 0 box -1,-1,1,1
 inst rc1/m literal origin 36,-38 rot 0

@@ -871,8 +871,8 @@ inst pump2 module origin -14,-46 rot 0 box 0,0,0,0
 inst pump2/m literal origin -14,-46 rot 0
 inst pump3 module origin -11,-51 rot 3 box 0,0,0,0
 inst pump3/m literal origin -11,-51 rot 3
-inst pump4 module origin -11,-55 rot 3 box 0,0,0,0
-inst pump4/m literal origin -11,-55 rot 3
+inst pump4 module origin -10,-55 rot 3 box 0,0,0,0
+inst pump4/m literal origin -10,-55 rot 3
 inst pump/m literal origin -33,-33 rot 0
 inst rc1 module origin 36,-38 rot 0 box -1,-1,1,1
 inst rc1/m literal origin 36,-38 rot 0
@@ -3834,7 +3834,7 @@ e pu2/m/m assembling-machine-2 15,-64 recipe=processing-unit
 e pubox/m/m storage-chest 16,-69
 e pump2/m/m offshore-pump -14,-46
 e pump3/m/m offshore-pump -11,-51 W
-e pump4/m/m offshore-pump -11,-55 W
+e pump4/m/m offshore-pump -10,-55 W
 e pump/m/m offshore-pump -33,-33
 e rc1/m/m assembling-machine-1 36,-38 recipe=advanced-circuit
 e rc2/m/m assembling-machine-1 36,-43 recipe=advanced-circuit
@@ -9747,17 +9747,16 @@ e ~water3/p34 pipe 17,-30 E net=water3
 e ~water3/p35 pipe 17,-42 E net=water3
 e ~water9/g0 pipe-to-ground -9,-68 net=water9
 e ~water9/g1 pipe-to-ground -9,-58 S net=water9
-e ~water9/p0 pipe -4,-70 W net=water9
-e ~water9/p1 pipe -5,-70 W net=water9
-e ~water9/p2 pipe -6,-70 W net=water9
-e ~water9/p3 pipe -7,-70 W net=water9
-e ~water9/p4 pipe -8,-70 W net=water9
-e ~water9/p5 pipe -9,-70 W net=water9
-e ~water9/p6 pipe -9,-69 W net=water9
-e ~water9/p7 pipe -9,-57 W net=water9
-e ~water9/p8 pipe -9,-56 W net=water9
-e ~water9/p9 pipe -9,-55 W net=water9
-e ~water9/p10 pipe -10,-55 W net=water9
+e ~water9/p0 pipe -4,-70 E net=water9
+e ~water9/p1 pipe -5,-70 E net=water9
+e ~water9/p2 pipe -6,-70 E net=water9
+e ~water9/p3 pipe -7,-70 E net=water9
+e ~water9/p4 pipe -8,-70 E net=water9
+e ~water9/p5 pipe -9,-70 E net=water9
+e ~water9/p6 pipe -9,-69 E net=water9
+e ~water9/p7 pipe -9,-57 E net=water9
+e ~water9/p8 pipe -9,-56 E net=water9
+e ~water9/p9 pipe -9,-55 E net=water9
 e ~water/p0 pipe -8,-8 S net=water
 e ~water/p1 pipe -8,-9 S net=water
 e ~water/p2 pipe -8,-10 S net=water

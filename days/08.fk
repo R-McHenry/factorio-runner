@@ -33,7 +33,7 @@ cbox = Chest<entity=storage-chest> @(0, -60)
 fs6 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @(-40, 92)
 steel2 = Stack<cell=SmeltCell, entity=steel-furnace, recipe=steel-plate, ore=iron-plate, fuel=coal, out=steel-plate, n=8> @(-29, 99)
 cs4 = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=10> @(-78, 14)
-pump4 = OffshorePump @(-11, -55, rot 3)
+pump4 = OffshorePump @(-10, -55, rot 3)
 more feore9: fe_r0_0.out, fe_r0_1.out, fe_r1_0.out, fe_r1_1.out, fe_r2_0.out, fe_r2_1.out, fe_r3_0.out, fe_r3_1.out -> fs6[0].ore_in
 more coal9: co_s0_0.out, co_s0_1.out -> fs6[0].fuel_in, steel2[0].fuel_in
 more feplate9: fs6[-1].p_out -> steel2[0].ore_in

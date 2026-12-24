@@ -35,7 +35,7 @@ print(f"""
 fs6 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=12> @({fs[0]}, {fs[1]})
 steel2 = Stack<cell=SmeltCell, entity=steel-furnace, recipe=steel-plate, ore=iron-plate, fuel=coal, out=steel-plate, n=8> @({st[0]}, {st[1]})
 cs4 = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=10> @({cs[0]}, {cs[1]})
-pump4 = OffshorePump @(-11, -55, rot 3)
+pump4 = OffshorePump @(-10, -55, rot 3)
 more feore9: {fe} -> fs6[0].ore_in
 more coal9: {ck} -> fs6[0].fuel_in, steel2[0].fuel_in
 more feplate9: fs6[-1].p_out -> steel2[0].ore_in

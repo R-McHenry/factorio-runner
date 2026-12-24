@@ -1,0 +1,1 @@
+local o={} for _, e in pairs(game.surfaces.nauvis.find_entities_filtered{type="mining-drill"}) do if e.status==defines.entity_status.no_minable_resources then o[#o+1]=e.name:sub(1,3).."@"..math.floor(e.position.x)..","..math.floor(e.position.y) end end rcon.print(table.concat(o," "))
