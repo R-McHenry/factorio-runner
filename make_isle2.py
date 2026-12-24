@@ -53,4 +53,4 @@ if __name__ == "__main__":
     for f in c.findings: print("   ", "warn" if f.warning else "POLE", f.code, f.where, f.msg[:200])
     w = merge(w, flat(c.layout, "gq_")); poles = {k for k, e in w.entities.items() if is_pole(e)}
     save(only(w, poles), "isle2_poles"); parts = {n: set(h.entities) for n, h in hand.items()}; pk = set(pipes.entities)
-    save(only(w, parts["core"] | pk), "isle2_core"); save(only(w, parts["ring"]), "isle2_ring"); save(only(w, parts["works"]), "isle2_works"); write_layout(w, os.path.join(OUT, "world_isle2.fkp")); print(bill(w))
+    first = {k for k in parts["core"] if (w.entities[k].name, tuple(w.xy(w.entities[k]))) in (("roboport", (-53, -90)), ("inserter", (-56, -90)))}; print("first", first); save(only(w, first), "isle2_first"); save(only(w, (parts["core"] | pk) - first), "isle2_core"); save(only(w, parts["ring"]), "isle2_ring"); save(only(w, parts["works"]), "isle2_works"); write_layout(w, os.path.join(OUT, "world_isle2.fkp")); print(bill(w))

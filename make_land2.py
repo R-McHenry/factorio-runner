@@ -11,10 +11,14 @@ if __name__ == "__main__":
      "on drops repeat 1m when stands lab >= 0 do game --file lua/spider.lua drop platform=raft over=fulgora x=%d y=%d construction-robot=10" % (SX, SY),
      "on lands repeat 1m when stands lab >= 0 do game --file spider.lua deploy surface=fulgora x=%d y=%d radius=8 label=isle-spider" % (SX, SY),
      "[ when arrived isle-spider", P("trash unrequested=no unit=isle-spider") + "      # the last order at home rode along and it threw its robots out", P("requests clear unit=isle-spider"), "  at +2s", P("empty unit=isle-spider x=%d y=%d radius=8" % (SX, SY)), "  at +20s",
-     *pod(SX, SY + 1, FIRST), "  paste out/isle2_pad.fkp @0,0 ghosts force on fulgora", "  paste out/isle2_poles.fkp @0,0 ghosts force on fulgora", "  at +40s", "  save landed_fulgora", P("go unit=isle-spider -46,-94"), "  at +5s", "  when arrived isle-spider",
+     *pod(SX, SY + 1, FIRST), "  paste out/isle2_pad.fkp @0,0 ghosts force on fulgora", "  paste out/isle2_poles.fkp @0,0 ghosts force on fulgora", "  paste out/isle2_first.fkp @0,0 ghosts force on fulgora      # the port beside the pad, and the hand that puts the robots in", "  at +40s", "  save landed_fulgora", P("go unit=isle-spider -46,-94"), "  at +5s", "  when arrived isle-spider",
      "  paste out/isle2_core.fkp @0,0 ghosts force on fulgora", "  at +4m", "  save camp_fulgora", "  paste out/isle2_ring.fkp @0,0 ghosts force on fulgora", "  when research recycling", "  recycled: paste out/isle2_works.fkp @0,0 ghosts force on fulgora", "  save recycling_known", "]",
      f"on loadc repeat 1m when stands lab >= 0 do game --file lua/topup.lua on=vulcanus x=108 y=26 platform=raft leg=8 {kv({k: v for k, v in C.items() if k != 'refined-concrete'})}",
      "[ when done recycled      # the second load: the pad asks for it, the science block goes up as its technologies come", "  paste out/isle3_pad.fkp @0,0 ghosts force on fulgora", "  request @-42,-81 requester-chest steel-plate=60 iron-gear-wheel=80 processing-unit=62 concrete=60 holmium-plate=150 refined-concrete=50 iron-plate=60 battery=20 on fulgora",
      "  paste out/isle3_poles.fkp @0,0 ghosts force on fulgora", "  paste out/isle3a.fkp @0,0 ghosts force on fulgora", "  when research electromagnetic-plant", "  paste out/isle3b.fkp @0,0 ghosts force on fulgora", "  save plant_known", "]",
      "[ at +200h", "  stop", "]", "end 20000m", ""]
     open(os.path.join(HERE, "isle.plan"), "w").write("\n".join(plan))
+    # isle_b.plan: the same from the save landed_fulgora on, for the first try built the far port first and had no hand left for the near one
+    k = plan.index("  save landed_fulgora"); start = next(n for n, l in enumerate(plan) if l.startswith("[ when arrived isle-spider"))
+    b = [plan[0].replace("Fulgora. The spider lands", "Fulgora, from the landing on. The spider lands"), "from landed_fulgora"] + [l for l in plan[2:start] if "first_ground" not in l and "white_off" not in l and "carbon=150" not in l] + ["[ paste out/isle2_first.fkp @0,0 ghosts force on fulgora", "  at +30s"] + plan[k + 1:]
+    open(os.path.join(HERE, "isle_b.plan"), "w").write("\n".join(b))

@@ -1,0 +1,4 @@
+fkp 3 flat
+cover w
+e +w/h_c_35 roboport -53,-90
+e +w/h_c_36 inserter -56,-90 W filters='[{"index":1,"name":"logistic-robot","quality":"normal","comparator":"="},{"index":2,"name":"construction-robot","quality":"normal","comparator":"="}]' use_filters=true
