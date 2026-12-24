@@ -1,6 +1,6 @@
 fkp 3 copperout
 inst b literal origin 0,0 rot 0
-e b/1 splitter 163,26 E
+e b/1 splitter 162,26 E
 e b/2 transport-belt 28,49
 e b/3 transport-belt 28,48
 e b/4 transport-belt 28,47
@@ -158,4 +158,3 @@ e b/155 transport-belt 158,26 E
 e b/156 transport-belt 159,26 E
 e b/157 transport-belt 160,26 E
 e b/158 transport-belt 161,26 E
-e b/159 transport-belt 162,26 E

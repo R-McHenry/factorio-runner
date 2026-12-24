@@ -73,6 +73,6 @@ for y in range(30, 49):
     if y != 39: W.occ.pop((28, y), None)          # the coal trunk crosses at y 39
 W.occ.pop((28, 29), None); W.occ.pop((28, 49), None)
 cp = W.layer("copperout")
-swap(cp, "splitter", 163, 26, "E")
-wander(cp, (28, 49), (162, 26), last="E", first="E", box=(20, 20, 172, 100)); cp.write()
+swap(cp, "splitter", 162, 26, "E")      # not at 163: its other output would run into rc2's belt at 164,26
+wander(cp, (28, 49), (161, 26), last="E", first="E", box=(20, 20, 172, 100)); cp.write()
 z3 = W.layer("lasers3"); guns_at(z3, [(276, -8, 4), (276, 8, 5), (276, 24, 5), (276, 44, 5), (276, 80, 3), (276, 96, 3)]); z3.cover(MP); z3.write()

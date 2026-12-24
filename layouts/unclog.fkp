@@ -1,10 +1,92 @@
 fkp 3 unclog
 inst b literal origin 0,0 rot 0
-e b/1 transport-belt 208,33 E
-e b/2 transport-belt 215,33 E
-e b/3 underground-belt 209,33 E ug=in
-e b/4 underground-belt 214,33 E ug=out
-e b/5 underground-belt 216,33 E ug=in
-e b/6 underground-belt 221,33 E ug=out
-e b/7 underground-belt 222,33 E ug=in
-e b/8 underground-belt 227,33 E ug=out
+e b/1 transport-belt 179,42 S
+e b/2 transport-belt 179,43 S
+e b/3 transport-belt 179,44 S
+e b/4 transport-belt 179,45 S
+e b/5 transport-belt 179,46 S
+e b/6 transport-belt 179,47 S
+e b/7 transport-belt 179,48 S
+e b/8 transport-belt 179,49 S
+e b/9 transport-belt 179,50 S
+e b/10 transport-belt 179,51 S
+e b/11 underground-belt 179,35 S ug=out
+e b/12 underground-belt 179,36 S ug=in
+e b/13 underground-belt 179,41 S ug=out
+e b/14 transport-belt 172,37 E
+e b/15 transport-belt 173,37 E
+e b/16 transport-belt 174,37 E
+e b/17 transport-belt 175,37 E
+e b/18 transport-belt 176,37 E
+e b/19 transport-belt 177,37 E
+e b/20 transport-belt 178,37 E
+e b/21 transport-belt 179,37 E
+e b/22 transport-belt 180,37 E
+e b/23 transport-belt 181,37 E
+e b/24 transport-belt 182,37 E
+e b/25 transport-belt 183,37 E
+e b/26 transport-belt 184,37 E
+e b/27 transport-belt 185,37 E
+e b/28 transport-belt 186,37 E
+e b/29 transport-belt 187,37 E
+e b/30 transport-belt 188,37 E
+e b/31 transport-belt 189,37 E
+e b/32 transport-belt 190,37 E
+e b/33 transport-belt 191,37 E
+e b/34 transport-belt 192,37 E
+e b/35 transport-belt 193,37 E
+e b/36 transport-belt 194,37 E
+e b/37 transport-belt 195,37 E
+e b/38 transport-belt 196,37 E
+e b/39 transport-belt 197,37 E
+e b/40 transport-belt 198,37 E
+e b/41 transport-belt 199,37 E
+e b/42 transport-belt 200,37 E
+e b/43 transport-belt 201,37 E
+e b/44 transport-belt 202,37 E
+e b/45 transport-belt 203,37 E
+e b/46 transport-belt 204,37 E
+e b/47 transport-belt 206,37 E
+e b/48 transport-belt 207,37 E
+e b/49 transport-belt 208,37
+e b/50 transport-belt 208,36
+e b/51 transport-belt 208,35
+e b/52 transport-belt 208,34
+e b/53 transport-belt 208,33 E
+e b/54 transport-belt 215,33 E
+e b/55 transport-belt 206,38 S
+e b/56 transport-belt 206,39 S
+e b/57 transport-belt 206,40 S
+e b/58 transport-belt 206,41 S
+e b/59 transport-belt 206,42 S
+e b/60 transport-belt 206,43 S
+e b/61 transport-belt 206,44 S
+e b/62 transport-belt 206,45 S
+e b/63 transport-belt 206,46 E
+e b/64 transport-belt 207,46 E
+e b/65 transport-belt 208,46 E
+e b/66 transport-belt 209,46 E
+e b/67 transport-belt 210,46 E
+e b/68 transport-belt 211,46 E
+e b/69 transport-belt 212,46 E
+e b/70 transport-belt 213,46 E
+e b/71 transport-belt 214,46 E
+e b/72 transport-belt 215,46 E
+e b/73 transport-belt 216,46 E
+e b/74 transport-belt 217,46 E
+e b/75 transport-belt 218,46 E
+e b/76 transport-belt 219,46 E
+e b/77 transport-belt 220,46 E
+e b/78 transport-belt 221,46 E
+e b/79 transport-belt 222,46 E
+e b/80 transport-belt 223,46 E
+e b/81 transport-belt 224,46 E
+e b/82 transport-belt 225,46 E
+e b/83 transport-belt 226,46 E
+e b/84 splitter 205,38 E
+e b/85 underground-belt 209,33 E ug=in
+e b/86 underground-belt 214,33 E ug=out
+e b/87 underground-belt 216,33 E ug=in
+e b/88 underground-belt 221,33 E ug=out
+e b/89 underground-belt 222,33 E ug=in
+e b/90 underground-belt 227,33 E ug=out
