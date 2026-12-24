@@ -73,9 +73,8 @@ def crusher(h, x, y, up, kind, gives, dump=()):
     X, d, a, b, e = (x + 3, N, y + 2, y, y - 6) if up else (x + 3, S, y, y + 2, y + 8)
     h.belt((X, a), (X, b)); h.dive(X, b + (-1 if up else 1), d, 5); h.hand(X - 1, e, W, name="bulk-inserter")   # onto the outlet; it lies open beside the hull between hands that throw everything off
     if x > -16:
-        far = -32 if up else -28; h.dive(X - 2, e, W, 4); h.belt((X - 7, e), (far, e))
-        for k, t in [(k, q) for k in range(far, -25) for q in ((N,) if up else (N, S))] + ([] if up else [(k, S) for k in range(-25, -22)])                # nothing may stand before a collector's mouth:
-            f = e + (1 if t == S else -1); h.hand(k, f, t, name="bulk-inserter"); h.hole.add((k, f + (1 if t == S else -1)))
+        h.dive(X - 2, e, W, 4); h.belt((X - 7, e), (-25, e)); t = N if up else S; f = -1 if up else 1      # no further west: outside the bow's shade the arms are shot away
+        for k in range(-25, -19): h.hand(k, e + f, t, name="bulk-inserter"); h.hole.add((k, e + 2 * f))
     h.hand(x + 2, y + 1, E, f"{kind}-asteroid-chunk")
     for i, g in enumerate(dump): h.hand(x + 2, y + 2 * i, E, g, (g, ">", LIMIT[g]))
 def works(h):
@@ -153,7 +152,7 @@ def lines(h, P, y0, n, order):
                 cold=lambda: h.join("cold", P["cool"]["cold"], *P["cold"], box=(-24, 25, 27, y0 - 1)), hot=lambda: h.join("hot", *P["hot"], P["cool"]["hot"], box=(-24, 23, 27, y0 - 1)))
     for k in order: todo[k]()
 def build(n, y0, order):
-    h = Hull("Dart"); bow(h, -25, 24, -26); P = works(h)
+    h = Hull("Dart"); bow(h, -25, 24, -27); P = works(h)
     for f in ("fuel", "ox"):                             # the chemical plants' side of the pumps is a net of its own
         for q in P["fu" if f == "fuel" else "ox"][f]: h.port[q] = f + "0"
     lines(h, P, y0, n, order); h.put("substation", 0, 10); h.power(); h.bridge(); h.fill(); return h
