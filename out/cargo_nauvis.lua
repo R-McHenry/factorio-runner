@@ -1,5 +1,5 @@
 local PLANET = "nauvis"
-local TRIPS = {["all"] = {["space-science-pack"] = 4000, ["electromagnetic-science-pack"] = 2000}, ["em"] = {["electromagnetic-science-pack"] = 2000}}
+local TRIPS = {["all"] = {["space-science-pack"] = 4000, ["electromagnetic-science-pack"] = 2000}, ["em"] = {["electromagnetic-science-pack"] = 200}}
 local FROM = {["electromagnetic-science-pack"] = "fulgora"}
 -- One list, as the hub's and the landing pad's own request screens set it (out/cargo_PLANET.lua has PLANET, TRIPS and FROM above this).
 --   hub=PLATFORM trip=N      the platform asks the planets that make them for the trip's items: Nauvis, or what FROM names

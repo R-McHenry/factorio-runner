@@ -1,0 +1,2 @@
+-- what a platform's hub holds and where it stands: name=
+for _,p in pairs(game.forces.player.platforms) do if p.name==ARGS.kv.name then local o={} for _,i in pairs(p.hub.get_inventory(defines.inventory.hub_main).get_contents()) do o[#o+1]=i.name..'='..i.count end rcon.print((p.space_location and p.space_location.name or 'under way')..': '..table.concat(o,' ')) rcon.print('fuel '..serpent.line(p.surface.find_entities_filtered{name='thruster'}[1].get_fluid_contents and p.surface.find_entities_filtered{name='thruster'}[1].get_fluid_contents() or {})) end end

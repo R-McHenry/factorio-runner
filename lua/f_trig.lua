@@ -1,0 +1,2 @@
+-- what a technology wants: ARGS names
+for _,w in ipairs(ARGS.words) do local t=game.forces.player.technologies[w] if t then rcon.print(w..' done='..tostring(t.researched)..' enabled='..tostring(t.enabled)..' '..serpent.line(t.prototype.research_trigger or t.research_unit_ingredients,{comment=false})..' x'..t.research_unit_count) for n in pairs(t.prerequisites) do rcon.print('   after '..n..' '..tostring(game.forces.player.technologies[n].researched)) end end end
