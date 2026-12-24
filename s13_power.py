@@ -1,6 +1,6 @@
 """Stage 13: the lights. The reactor had stopped on its own spent cells; they leave by a hand now, and coal steam carries the load."""
 from s12_district import *
-import power, defence, labs, rocket
+import power, defence, labs, rocket, armsblock
 def relight(r, sp):
     """With the grid dead only the spider has power: it lifts a spare hand and a chest and sets them at the reactor."""
     sp.walk((-12, 2)); r.decon(-19, 11, -17, 13, ["fast-inserter"]); r.decon(-17, 18, -16, 19, ["passive-provider-chest"])
@@ -13,7 +13,7 @@ def coal(r, sp, w, g):
 def guard_home(r, w, g):
     """The boilers' smoke brought the south-western nest down on a home without a gun: at 25:50 it ate half of it and the spider. Played again
     from here, with guns round home, the coal seam on the boilers, the labs by the packs, and rockets for the spider."""
-    power.seam_by_day(r); r.lay(defence.posts(r), "posts round home"); r.lay(labs.north_port(), "a port for the chemistry"); r.lay(rocket.explosives(), "explosives")
+    power.seam_by_day(r); r.lay(defence.posts(r), "posts round home"); r.lay(labs.north_port(), "a port for the chemistry"); r.lay(rocket.explosives(), "explosives"); r.lay(armsblock.block(), "arms on the belts"); armsblock.on_belts()
     r.say(ask_for(r, 29, -14, {"coal": 60, "iron-plate": 20, "sulfur": 40})); labs.move(r)
     r.agenda = ["rocketry"] + [t for t in LEARN]; w.want = {"gun-turret": 24, "piercing-rounds-magazine": 500, "military-science-pack": 120}
     r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.agenda = list(LEARN); r.study()
@@ -35,6 +35,6 @@ if __name__ == "__main__":
     r.agenda = list(LEARN)
     if a == "s12p": coal(r, sp, w, g); a = "s13p"
     if a == "s13p": second_quad(r, w); flush(r); guard_home(r, w, g); a = "s13g"
-    if a != "s13p": g_coal(); w.benches = [0, 100, 101]
+    if a != "s13p": armsblock.on_belts(); g_coal(); w.benches = [0, 100, 101]
     if a in ("s13g", "s13r"): war(r, w, g); a = "s13w"
     if a == "s13w": parts(r, sp, w, g)

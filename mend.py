@@ -2,7 +2,7 @@
 ask for more, and the spider walks only to the places that wait for something."""
 from s8_east import *
 import town1, town2
-FAR = (190, -260, 620, 400)
+FAR = (194, -260, 620, 400)
 SHEETS = {"town 1": lambda: town1.whole(), "town 2": lambda: town2.whole2()[0]}
 def lost(r, S):
     have = {(a, b, c) for a, b, c in r.js("local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{force='player'}) do o[#o+1]={e.type=='entity-ghost' and e.ghost_name or e.name,e.position.x,e.position.y} end return o")}

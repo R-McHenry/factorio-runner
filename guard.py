@@ -1,7 +1,7 @@
 """guard: every few minutes a look over the line, as a player would at the map. A nest that has settled near it is struck with
 turret stands the spider sets up; then what was lost is laid again."""
 from mend import *
-import power, defence
+import power, defence, armsblock
 SITES = [(x, 23) for x in range(100, 310, 30)] + [(231, -10), (237, -40), (290, -48), (180, 50), (275, 50), (335, 40), (380, 47), (420, 47), (470, 40), (475, 0), (482, -45), (475, -90), (495, -130), (540, -143), (312, -57), (252, -66)]
 HOMES = [(-30, 60), (12, 60), (50, 60), (95, 45), (-60, 10), (40, -50), (120, -100), (180, -60)]
 HOME_ROAD = [(-30, 56), (14, 60), (45, 70), (80, 60), (110, 50), (20, -52), (62, -74), (110, -100), (170, -62), (-54, 10)]
@@ -54,7 +54,7 @@ class Guard:
         if k: s.r.say("home posts lost", len(k), k[:3]); s.r.lay(patch(s.posts, k), "home posts")
     def look(s, force=False):
         if s.busy or not force and s.r.tick - s.last < s.every: return
-        s.busy = True; s.last = s.r.tick; p = power.state(s.r); defence.fill(s.r); s.home(); pits(s.r); arms(s.r)
+        s.busy = True; s.last = s.r.tick; p = power.state(s.r); defence.fill(s.r); s.home(); pits(s.r); arms(s.r); armsblock.feed(s.r)
         if p["low"] or p["heat"] < 510 and not s.coal: s.r.say("LIGHTS LOW", p)
         try:
             done = False

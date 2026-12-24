@@ -6341,3 +6341,144 @@
 24:11:00  bench 0: gun-turret -> lab, up to 17
 24:13:00  bench 0: lab -> piercing-rounds-magazine, up to 692
 24:23:00  quad 1: 4 machines -> electric-mining-drill, up to 22
+24:35:00  quad 1: 4 machines -> firearm-magazine, up to 34
+24:35:40  quad 1: 4 machines -> inserter, up to 19
+24:36:20  quad 1: 4 machines -> transport-belt, up to 52
+24:37:00  quad 1: 4 machines -> piercing-rounds-magazine, up to 250
+24:37:00  bench 0: piercing-rounds-magazine -> medium-electric-pole, up to 19
+24:37:40  GAVE UP parts to mend needs {'gun-turret': 58, 'medium-electric-pole': 14, 'assembling-machine-2': 10, 'long-handed-inserter': 1, 'piercing-rounds-magazine': 32, 'firearm-magazine': 2} ghosts {'_': 96, 'gun-turret': 40, 'transport-belt': 24, 'medium-electric-pole': 12, 'fast-inserter': 1, 'assembling-machine-2': 10, 'long-handed-inserter': 1, 'electric-mining-drill': 8, 'piercing-rounds-magazine': 34}
+24:37:43  spider: asked 1
+24:01:58  lay the second quad import 0 entities 18 ghosts 16 revived 0 bad 0
+24:01:58  the last cells are kept for a dark day
+24:01:58  flushed 1
+24:02:40  lay the seam's belt goes west import 0 entities 23 ghosts 23 revived 0 bad 0
+24:02:40  lay posts round home import 0 entities 90 ghosts 90 revived 0 bad 0
+24:02:40  lay a port for the chemistry import 0 entities 3 ghosts 2 revived 0 bad 0
+24:02:40  lay explosives import 0 entities 17 ghosts 16 revived 0 bad 0
+24:02:40  asks
+24:02:40  labs lifted 19
+24:07:00  ok: labs in store
+24:07:00  CLASH in labs by the pack works [((173, -46), ('medium-electric-pole', 173.5, -45.5, 0), ('lab', 174.5, -45.5, 0))]
+24:07:00  lay labs by the pack works import 0 entities 49 ghosts 48 revived 0 bad 0
+24:07:00  quad 0: 4 machines -> gun-turret, up to 63
+24:07:00  quad 1: 4 machines -> grenade, up to 63
+24:07:00  bench 0: pipe -> firearm-magazine, up to 287
+24:07:00  town 1 lacks 3 {'transport-belt': 3}
+24:07:00  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+24:07:00    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+24:07:00  mine posts lacks 18 {'gun-turret': 18}
+24:07:00  lay mine posts import 0 entities 18 ghosts 18 revived 0 bad 0
+24:07:00  turrets ask for rounds: 0
+24:07:00  to bring {'gun-turret': 18, 'piercing-rounds-magazine': 214, 'electric-mining-drill': 8, 'transport-belt': 19, 'medium-electric-pole': 2}
+24:07:00  quad 1: 4 machines -> gun-turret, up to 75
+24:07:00  bench 0: firearm-magazine -> gun-turret, up to 75
+24:11:00  quad 1: 4 machines -> firearm-magazine, up to 31
+24:11:00  bench 0: gun-turret -> lab, up to 13
+24:11:40  quad 1: 4 machines -> piercing-rounds-magazine, up to 712
+24:12:20  bench 0: lab -> firearm-magazine, up to 55
+24:15:40  quad 1: 4 machines -> electric-mining-drill, up to 18
+24:16:20  bench 0: firearm-magazine -> piercing-rounds-magazine, up to 464
+24:35:40  quad 1: 4 machines -> firearm-magazine, up to 30
+24:37:40  GAVE UP parts to mend needs {'gun-turret': 56, 'inserter': 16, 'piercing-rounds-magazine': 46, 'firearm-magazine': 22, 'electric-mining-drill': 1, 'medium-electric-pole': 2} ghosts {'_': 85, 'gun-turret': 38, 'inserter': 16, 'transport-belt': 21, 'electric-mining-drill': 8, 'medium-electric-pole': 2, 'piercing-rounds-magazine': 34}
+24:37:43  spider: asked 1
+24:52:43  GAVE UP waiting: spider loaded
+24:52:43  spider lacks {'gun-turret': 17}
+24:52:43  spider keeps away from (510, -147) 5 foes
+24:53:30  spider keeps away from (252, -60) 6 foes
+24:54:04  spider keeps away from (284, -58) 4 foes
+24:54:28  after mending {'gun-turret': 17, 'piercing-rounds-magazine': 183, 'electric-mining-drill': 16, 'transport-belt': 42, 'medium-electric-pole': 4, 'big-electric-pole': 1}
+24:55:08  GAVE UP posts round home needs {'gun-turret': 54, 'transport-belt': 69, 'inserter': 32, 'assembling-machine-2': 4, 'medium-electric-pole': 10, 'stone-furnace': 11, 'electric-mining-drill': 1, 'piercing-rounds-magazine': 408, 'firearm-magazine': 376, 'military-science-pack': 120, 'grenade': 60, 'stone-wall': 120} ghosts {'_': 193, 'gun-turret': 30, 'transport-belt': 87, 'inserter': 32, 'assembling-machine-2': 4, 'medium-electric-pole': 12, 'stone-furnace': 11, 'big-electric-pole': 1, 'electric-mining-drill': 16, 'piercing-rounds-magazine': 31}
+24:55:08  saved s13g
+24:55:08  quad 0: 4 machines -> grenade, up to 63
+24:55:08  quad 1: 4 machines -> gun-turret, up to 33
+24:55:08  bench 0: piercing-rounds-magazine -> stone-wall, up to 123
+25:00:28  town 1 lacks 3 {'transport-belt': 3}
+25:00:28  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+25:00:28    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+25:00:28  turrets ask for rounds: 0
+25:00:28  to bring {'gun-turret': 17, 'piercing-rounds-magazine': 267, 'electric-mining-drill': 16, 'transport-belt': 42, 'medium-electric-pole': 4, 'big-electric-pole': 1}
+25:00:28  quad 0: 4 machines -> piercing-rounds-magazine, up to 478
+25:00:28  bench 0: stone-wall -> firearm-magazine, up to 295
+25:11:48  bench 0: firearm-magazine -> firearm-magazine, up to 311
+25:12:28  bench 0: firearm-magazine -> electric-mining-drill, up to 34
+25:15:08  bench 0: electric-mining-drill -> transport-belt, up to 131
+25:17:48  bench 0: transport-belt -> firearm-magazine, up to 281
+25:18:28  bench 0: firearm-magazine -> inserter, up to 35
+25:21:08  bench 0: inserter -> medium-electric-pole, up to 18
+25:25:08  bench 0: medium-electric-pole -> firearm-magazine, up to 230
+25:26:28  bench 0: firearm-magazine -> stone-furnace, up to 14
+25:27:48  bench 0: stone-furnace -> medium-electric-pole, up to 10
+25:30:28  bench 0: medium-electric-pole -> assembling-machine-2, up to 7
+25:31:08  GAVE UP parts to mend needs {'assembling-machine-2': 4, 'gun-turret': 17, 'piercing-rounds-magazine': 147} ghosts {'_': 84, 'assembling-machine-2': 4, 'gun-turret': 17, 'transport-belt': 42, 'big-electric-pole': 1, 'electric-mining-drill': 16, 'medium-electric-pole': 4, 'piercing-rounds-magazine': 97}
+25:31:11  spider: asked 1
+25:40:21  ok: spider loaded
+25:40:50  spider keeps away from (510, -147) 5 foes
+25:43:22  after mending {'piercing-rounds-magazine': 8}
+25:44:02  quad 0: 4 machines -> grenade, up to 63
+25:44:02  quad 1: 4 machines -> stone-wall, up to 122
+25:44:02  bench 0: assembling-machine-2 -> grenade, up to 63
+25:45:22  quad 1: 4 machines -> grenade, up to 62
+25:48:02  quad 0: 4 machines -> military-science-pack, up to 123
+25:48:02  bench 0: grenade -> military-science-pack, up to 123
+25:49:22  town 1 lacks 3 {'transport-belt': 3}
+25:49:22  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+25:49:22    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+25:49:22  turrets ask for rounds: 0
+25:49:22  to bring {'piercing-rounds-magazine': 71}
+25:49:22  quad 0: 4 machines -> piercing-rounds-magazine, up to 300
+25:49:22  quad 1: 4 machines -> firearm-magazine, up to 242
+25:49:22  bench 0: military-science-pack -> piercing-rounds-magazine, up to 300
+25:53:22  quad 1: 4 machines -> piercing-rounds-magazine, up to 170
+25:56:02  ok: parts to mend
+25:56:05  spider: asked 1
+25:56:55  ok: spider loaded
+25:56:55  spider keeps away from (510, -147) 5 foes
+25:58:44  after mending {'piercing-rounds-magazine': 8}
+25:59:24  quad 0: 4 machines -> military-science-pack, up to 123
+25:59:24  quad 1: 4 machines -> grenade, up to 62
+25:59:24  bench 0: piercing-rounds-magazine -> stone-wall, up to 122
+26:02:04  bench 0: stone-wall -> grenade, up to 63
+26:03:24  quad 0: 4 machines -> stone-wall, up to 122
+26:04:04  quad 0: 4 machines -> military-science-pack, up to 123
+26:06:04  bench 0: grenade -> piercing-rounds-magazine, up to 96
+26:08:04  quad 0: 4 machines -> firearm-magazine, up to 68
+26:09:24  quad 0: 4 machines -> military-science-pack, up to 123
+26:10:44  town 1 lacks 3 {'transport-belt': 3}
+26:10:44  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+26:10:44    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+26:10:44  turrets ask for rounds: 0
+26:10:44  to bring {'piercing-rounds-magazine': 39}
+26:10:44  ok: parts to mend
+26:10:47  spider: asked 1
+24:01:58  lay the second quad import 0 entities 18 ghosts 16 revived 0 bad 0
+24:01:58  the last cells are kept for a dark day
+24:01:58  flushed 1
+24:02:40  lay the seam's belt goes west import 0 entities 23 ghosts 23 revived 0 bad 0
+24:02:40  lay posts round home import 0 entities 90 ghosts 90 revived 0 bad 0
+24:02:40  lay a port for the chemistry import 0 entities 3 ghosts 2 revived 0 bad 0
+24:02:40  lay explosives import 0 entities 17 ghosts 16 revived 0 bad 0
+24:02:40  lay arms on the belts import 0 entities 25 ghosts 23 revived 0 bad 0
+24:02:40  asks
+24:02:40  labs lifted 19
+24:07:00  ok: labs in store
+24:07:00  CLASH in labs by the pack works [((173, -46), ('medium-electric-pole', 173.5, -45.5, 0), ('lab', 174.5, -45.5, 0))]
+24:07:00  lay labs by the pack works import 0 entities 49 ghosts 48 revived 0 bad 0
+24:07:00  quad 0: 4 machines -> grenade, up to 63
+24:07:00  quad 1: 4 machines -> stone-wall, up to 123
+24:07:00  bench 0: pipe -> assembling-machine-2, up to 8
+24:07:00  town 1 lacks 3 {'transport-belt': 3}
+24:07:00  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+24:07:00    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+24:07:00  mine posts lacks 18 {'gun-turret': 18}
+24:07:00  lay mine posts import 0 entities 18 ghosts 18 revived 0 bad 0
+24:07:00  turrets ask for rounds: 0
+24:07:00  to bring {'gun-turret': 18, 'piercing-rounds-magazine': 214, 'electric-mining-drill': 8, 'transport-belt': 19, 'medium-electric-pole': 2}
+24:07:40  quad 0: 4 machines -> lab, up to 20
+24:09:40  quad 0: 4 machines -> transport-belt, up to 40
+24:10:20  quad 0: 4 machines -> lab, up to 17
+24:10:20  quad 1: 4 machines -> medium-electric-pole, up to 15
+24:11:00  quad 1: 4 machines -> assembling-machine-2, up to 6
+24:28:20  quad 0: 4 machines -> transport-belt, up to 41
+24:33:00  quad 0: 4 machines -> inserter, up to 15
+24:37:40  GAVE UP parts to mend needs {} ghosts {'_': 48, 'gun-turret': 18, 'transport-belt': 20, 'electric-mining-drill': 8, 'medium-electric-pole': 2, 'piercing-rounds-magazine': 56}
+24:37:43  spider: asked 1
