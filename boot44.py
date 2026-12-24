@@ -1,4 +1,4 @@
-LIB3=True; exec(open('boot41.py').read())
+LIB3=True; exec(open('boot45.py').read())
 s=open('boot35.py').read(); exec(s[s.index("KEYS="):s.index("patch(); info")]); exec(s[s.index("def feed"):s.index("if g.lua(f\"local n=0")])
 g.lua("local e=s.find_entities_filtered{name='splitter',position={60.5,51}}[1] e.splitter_output_priority='left' rcon.print('coal first')")
 g.lua("local e=s.find_entity('inserter',{27.5,-48.5}) if e then e.order_deconstruction(f) end for _,p in pairs(s.find_entities_filtered{type='item-request-proxy',area={{0,-8},{14,6}}}) do p.destroy() end"); g.run(120)

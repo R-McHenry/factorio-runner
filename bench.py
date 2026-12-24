@@ -53,7 +53,7 @@ class Shop:
                 m=min([200]+[STACK.get(a,50)//k for a,k,z in REC[r]['i'] if z=='item']+[max(1,STACK.get(r,50)//int(REC[r]['o'][0][1]))]); m=max(1,min(m,max(5,-(-c//max(1,len(s.p)//2)))))
                 while c>0: todo.append((r,min(c,m))); c-=m
             return todo
-        todo=split(jobs); stall=0; still={}; again=False
+        todo=split(jobs); stall=0; still={}; again=False; plans=4
         run={}
         while todo or run:
             S=s.state(); st=g.stock()
@@ -65,8 +65,8 @@ class Shop:
                     still[k]=still.get(k,0)+tick
                     if still[k]>=(20 if q and q['f']>=f0 else 4): del run[k]; still.pop(k); again=True
                 else: still.pop(k,None)
-            if again and not run:
-                again=False; jobs,lack=s.plan(want,g.stock()); todo=split([j for j in jobs if j[0] not in gone])
+            if again and not run and plans>0:
+                again=False; plans-=1; jobs,lack=s.plan(want,g.stock()); todo=split([j for j in jobs if j[0] not in gone])
             for k in range(len(s.p)):
                 if k in run or not S[k] or S[k]['o'] or S[k]['c'] or S[k]['i'] or S[k]['p']: continue
                 for j,(r,c) in enumerate(todo):
@@ -80,8 +80,9 @@ class Shop:
                         run[k]=(r,c,S[k]['f']); todo.pop(j); break
             if todo and not run:
                 stall+=tick
+                if stall>=30 and plans<=0: break
                 if stall>=30:      # others took what the plan counted on: plan again from what lies there now
-                    stall=0; jobs,lack=s.plan(want,g.stock()); todo=split([j for j in jobs if j[0] not in gone])
+                    stall=0; plans-=1; jobs,lack=s.plan(want,g.stock()); todo=split([j for j in jobs if j[0] not in gone])
             else: stall=0
             g.run(tick); t+=tick
             if idle: idle()
