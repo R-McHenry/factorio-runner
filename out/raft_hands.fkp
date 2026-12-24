@@ -1,0 +1,8 @@
+fkp 3 flat
+cover w
+e +w/f_less_0 inserter -4,4 circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":400}' circuit_enabled=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
+e +w/f_less_1 inserter -1,4 circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":400}' circuit_enabled=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
+e +w/f_less_2 inserter 4,3 W circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":3000}' circuit_enabled=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
+e +w/f_less_3 inserter -3,-9 circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":150}' circuit_enabled=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e +w/f_less_4 inserter 0,-9 circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":200}' circuit_enabled=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
+e +w/f_less_5 inserter 3,-9 circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":120}' circuit_enabled=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true

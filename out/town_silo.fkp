@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/w_silo_0 rocket-silo 108,26 recipe=rocket-part use_transitional_requests=true
+e +w/w_silo_1 requester-chest 108,32 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"=","count":20},{"index":2,"name":"processing-unit","quality":"normal","comparator":"=","count":20},{"index":3,"name":"rocket-fuel","quality":"normal","comparator":"=","count":20}]}]}'
+e +w/w_silo_2 fast-inserter 108,31 S
