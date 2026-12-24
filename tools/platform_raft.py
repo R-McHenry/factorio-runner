@@ -1,4 +1,4 @@
-"""A space platform that lays its own next piece. Free bench: python platform.py [MINUTES]
+"""A space platform that lays its own next piece. Free bench: python platform_raft.py [MINUTES]
 
 On a platform there are no robots and no poles: the hub itself builds every ghost from what it holds, and power is everywhere.
 A cell is a raft of 8 by 8 foundation with a solar panel and four brains, one a side; the red wire, brain to brain, carries

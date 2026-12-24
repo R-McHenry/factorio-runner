@@ -20,7 +20,7 @@ a few combinators, a scanner) and puts one blueprint book into it, 40 thousand c
 | 213 | `construction-robotics` known; the base makes its first roboport | m6, m7 |
 | 222 | the robot works: heavy oil, lubricant, acid, batteries, electric engines | m6, m7 |
 | from 230 | the lap: chests, turrets, poles, roboports, frames, robots, round and round | m6, m7 |
-| 375 / 442 | 15 / 25 roboports, 130 / 150 logistic robots of the kit's 50, all made by itself (`out/map_m7.svg`) | m7 |
+| 375 / 442 | 15 / 25 roboports, 130 / 150 logistic robots, of which the kit gave 50 and the base made the rest (`out/map_m7.svg`) | m7 |
 
 `m6` and `m7` were played from the kit to minute 125 or so and then resumed from their own saves whenever the tape was mended, so no one of them
 is a run in one piece with the last tape. **`m8` is**: see below.
@@ -40,7 +40,8 @@ By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. T
 | `tissue.py` | on the real map, one genome, cells that become what the stock is short of | 58 cells after 90 min: 80 drills on three ores, 114 furnaces, 6 malls, each where it was needed; when the stocks were full only the territory grew on (`out/map_tis.svg`) |
 | `upgrade.py` | the second generation: a page laid *over* a cell with steel furnaces, red belts, fast arms, that then lays itself on the next cell | six smelter cells rebuilt in 45 s from one page on the first |
 | `regrow.py` | a block of nine territory cells destroyed whole, no ghosts left | the neighbours lay them again: 9 of 9 back after 7.5 min, while the edge went on growing |
-| `platform.py` | a space platform whose raft copies itself to every side, out of the hub's stock, no robots | 1 to 45 rafts in 6 min, every one paid for |
+| `platform_raft.py` | a space platform whose raft copies itself to every side, out of the hub's stock, no robots | 1 to 45 rafts in 6 min, every one paid for |
+| `rivals.py` | selection: a greedy and a careful raft on one platform with one stock for 44 | greedy 37 and 19 more it could not finish, careful 1: greed takes the ground and leaves ruins. Alone the careful kind paid for all of its 45 |
 | `sierpinski.py` | a rule in place of a plan: lay a child only if its other parent is missing (rule 90) | Sierpinski's triangle, 32 rows, 243 rafts, exact (`out/sierpinski.svg`) |
 | `t_robots.py` | the robot works on a save of the main run, given ready built | batteries, lubricant and 4 electric engines a minute |
 | `guard.py` | two turret posts that watch and rebuild each other, brain and genome too | a post destroyed whole is back in 30 s; 120 medium biters left no loss |
@@ -83,6 +84,7 @@ Growth
 - *Mine only what is short.* The first tissue spent all its drills on coal and stone and starved for iron.
 - *Growth moves the bottleneck to carrying.* 26 replicator cells shared 200 robots and none was ever free. Each cell must bring its own
   carriers, and heavy goods must go by hand: drill to furnace, cable to circuits.
+- *Care only pays among the careful.* One hasty kind on the same stock and the patient ones never get to lay (`rivals.py`): the rule of patience must be in the genome of all.
 - *What reaches the stock can be a wrong picture.* Brains that all see one full stock all spend it: a lock (ghosts anywhere) or shyness.
 
 - *A cell must draw the bond to its neighbours from its own side.* The regrown cells first came up without genome and power, because the last pole
