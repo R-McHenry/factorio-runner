@@ -28,6 +28,9 @@ Started 2026-12-24 19:57 UTC. **BENCH** = private test game with free items. **R
 - What the first real flight taught: (1) ordering more than the bare hub can hold stops all launches, so order nothing before the bays stand;
   (2) an oxidizer pipe touched a fuel pipe at the first thruster and mixed the lines (drawing corrected, real ship repaired by taking four pipes out and flushing);
   (3) more sulfur sent up than the works' limit jams the carbon crusher, so the ship reached the edge with empty rocket stores.
+- **REAL attempt 12** (`.game/real12`, `log/real12.txt`): empty map, sixth round assembler and its own cable foundry, research as before (explosives and physical 16). Last leg from tick ~223,000 (62 min). Flying.
+- **REAL attempt 13** (`.game/real13`, `log/real13.txt`, `log/real13b.txt`): the same ship, but **the start was changed once more: explosives and physical damage 25 instead of 16** (`start/know25.json`). Flying.
+- Speed of both is steered by hand (by script, every 30 s of game time) through the pumps' circuit limit, `real.py fly`.
 
 ## The plan
 1. Find by bench what a fast hull needs on the 4,000,000 km from the solar system edge to the shattered planet.
@@ -91,3 +94,6 @@ Started 2026-12-24 19:57 UTC. **BENCH** = private test game with free items. **R
 - Speed has a lower limit too: rocks are the works' food. At 50 % of the way 210 km/s starved the carbon line with three carbonic collectors.
 - Four middle launchers taken out so that the corner ones get rockets: no better (BENCH, 250 km/s at 60 %: 1100 floor lost in 1000 s against 450).
 - `ship/ship.py` now has a sixth round assembler and four carbonic collectors.
+- With the sixth assembler rounds stand at 450 to 640 in store instead of 0 to 300 (BENCH and REAL).
+- BENCH with research 25 at 300 km/s: 95 % **arrived** at the shattered planet with 3312 of 3500 floor left; 50 % sound after 1400 s; 80 % lost all front rails at once after 800 s, with full stores.
+- Inner legs: rocket making must be switched off entirely, not only limited; with an empty store even a limit of 100 eats all the carbon and the engines starve (REAL attempts 12 and 13).

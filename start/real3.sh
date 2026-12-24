@@ -6,4 +6,4 @@ $R power; $R until pad 5; $R silos; $R until pad 6; $R platform; $R run 60s
 $R hull stage1; $R until ship 40
 $R order wake; $R run 90s; $R barrels 12
 $R order care+rest; $R hull ship; $R until ship 60; $R sulfur 700 2500; $R rockets 1000; $R limit 250
-$R order care+rest+raw; $R ready 950 14; $R rockets 100; $R depart; $R fly 30s 900 20 leg
+$R order care+rest+raw; $R ready 950 14; $R rockets 0; $R depart; $R fly 30s 900 20 leg
