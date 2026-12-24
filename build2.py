@@ -128,6 +128,9 @@ frame('shop', R4, iron_plate=40, iron_gear_wheel=40, electronic_circuit=40, pipe
 for d in 'WSE':
     site('shop', *R4, d, 'pipe', 1, build=False, out='passive-provider-chest')
 W.autopole('shop')
+hs = [k for k in W.groups['shop'] if 'inserter' in W.ents[k]['name']]      # the jobs bring their own hands
+for k in hs: W.groups['shop'].remove(k); W.ents[k]['g'] = 'jobs'
+W.groups['jobs'] = hs; W.done.add('jobs')
 for k in list(W.groups['kiln']):
     if 'pole' not in W.ents[k]['name']: pass
 
@@ -150,7 +153,7 @@ def steel(X=19, Y=53):
     W.belt(g, [(X - 5, Y - 1), (X - 5, Y - 10), (X - 1, Y - 10)], 'E'); W.belt(g, [(X + 5, Y - 1), (X + 5, Y - 10), (X + 1, Y - 10)], 'W')
     W.belt(g, [(X, Y - 10), (X, Y - 12)]); hand(g, X + 1, Y - 11, 'W', 'fast-inserter', **limit('steel-plate', 600)); W.add(g, 'passive-provider-chest', X + 2, Y - 11)
     # plates and coal: splitters in the standing belts
-    W.rm(0, 34, 0, 34); W.add('steel_s', 'splitter', 1, 34, 'S')      # cells 0 and 1
+    W.rm(0, 34, 0, 34); W.add('steel_s', 'splitter', 0, 34, 'S')      # cells 0 and 1
     P('steel_s', (1, 35), 'S', (X - 1, Y), 'E')
     W.rm(27, 54, 27, 54); W.add('steel_s', 'splitter', 27, 53, 'W')
     W.belt('steel_s', [(26, 53), (X + 1, 53)])
@@ -222,9 +225,14 @@ W.autopole('redc'); W.autopole('blue1')
 
 
 import re
+TECHS = '''logistic-science-pack fast-inserter steel-processing automation-2 electric-energy-distribution-1 logistics fluid-handling engine oil-gathering
+ oil-processing plastics advanced-circuit sulfur-processing chemical-science-pack advanced-material-processing research-speed-1 concrete flammables battery research-speed-2
+ modules advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics advanced-material-processing-2 low-density-structure processing-unit rocket-fuel
+ worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 mining-productivity-1 research-speed-3 rocket-silo'''.split()
 def expand(text):
     """plan shorthand: `swap R1 W job` = order out that side's hands and machine and paste the new one"""
     out = []
+    text = text.replace('TECHS', ' '.join(TECHS))
     for l in text.split('\n'):
         m = re.match(r'(\s*)swap (\w+) (\w) (\w+)', l)
         if m: out += [m[1] + z for z in swap(globals()[m[2]], m[3], m[4])]

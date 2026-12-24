@@ -1,6 +1,6 @@
 # oil, bricks, red circuits, blue packs
 from s03
-on keep repeat 30s when alert no-research do research oil-processing plastics advanced-circuit sulfur-processing chemical-science-pack research-speed-1 concrete flammables battery research-speed-2 mining-productivity-1 modules
+on keep repeat 30s when alert no-research do research logistic-science-pack fast-inserter steel-processing automation-2 electric-energy-distribution-1 logistics fluid-handling engine oil-gathering oil-processing plastics advanced-circuit sulfur-processing chemical-science-pack advanced-material-processing research-speed-1 concrete flammables battery research-speed-2 modules advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics advanced-material-processing-2 low-density-structure processing-unit rocket-fuel worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 mining-productivity-1 research-speed-3 rocket-silo
 ( [ request @33,-4 requester-chest iron-plate=60 iron-gear-wheel=40 electronic-circuit=40 pipe=40 steel-plate=60 stone-brick=30 copper-plate=20 inserter=10 assembling-machine-1=6
     request @27,2 requester-chest iron-plate=60 copper-plate=60 copper-cable=60 stone=40 steel-plate=20 iron-stick=40
     paste out/coal_n.fkp @0,0 ghosts
