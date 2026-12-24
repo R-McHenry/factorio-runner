@@ -1,0 +1,12 @@
+fkp 3 s_drill
+e a0 fast-inserter -4,24 E
+e a1 assembling-machine-1 -6,24 recipe=iron-gear-wheel
+e a2 inserter -6,22 S
+e a3 fast-inserter -4,20 E
+e a4 assembling-machine-1 -6,20 recipe=electric-mining-drill
+e a5 inserter -8,20 W
+e a6 requester-chest -9,20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e a7 inserter -6,18 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e a8 passive-provider-chest -6,17
+e a9 medium-electric-pole -5,22
+e a10 medium-electric-pole -4,21

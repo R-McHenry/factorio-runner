@@ -24,11 +24,11 @@ print(sum(1 for e in c.e if e[0] == "transport-belt"), "coal belts")
 fac.STANDING.append("coal_line")
 cf = Lay("coalfeed", over=["coal_line"]); cf.belt((-3, 64), (-3, 64)) if 0 else cf.add("transport-belt", -3, 64, "W"); cf.ins(-2, 64, "W"); cf.add("requester-chest", -1, 64, request_filters=req(coal=30)); cf.save()      # robots bring the coal until the line stands
 s = Lay("fe1", over=["mine0", "mine1", "mine2"])
-s.belt((-33, 74), (-5, 74), (-5, 64), (-4, 64), (-4, 36)); s.belt((-3, 63), (-3, 24))
+s.belt((-33, 74), (-5, 74), (-5, 64), (-4, 64), (-4, 36)); s.belt((-3, 63), (-3, 10))
 print(smelter(s, -4, 36, 63), "furnaces")
-for y in (26, 28):
-    s.ins(-4, y, "W", "fast-inserter"); s.add("passive-provider-chest" if y == 26 else "storage-chest", -5, y)
-s.pole(-4, 27); s.link(near=["mine_poles", "plant", "op_frame", "ports1", "coal_line"]); done(s)
+# what no shop on the belt takes comes to its end, and the robots
+s.ins(-4, 11, "W", "fast-inserter"); s.add("passive-provider-chest", -5, 11); s.ins(-2, 11, "E", "fast-inserter"); s.add("storage-chest", -1, 11)
+s.pole(-4, 12); s.link(near=["mine_poles", "plant", "op_frame", "ports1", "coal_line"]); done(s)
 for i, xs in enumerate(((-18, -14), (-11, -21), (-25, -7), (-28, -32))):
     d = Lay(f"fe1_d{i}")
     for x in xs: d.add("electric-mining-drill", x, 72, "S"); d.add("electric-mining-drill", x, 76, "N")
@@ -44,3 +44,13 @@ def arms(name, rows):
     return m
 m = arms("arm1", ((-1, 33, "firearm-magazine", 150), (1, 28, "iron-gear-wheel", 80))); m.pole(-2, 30); m.pole(-5, 31); m.cover(near=["fe1", "plant"]); m.link(near=["fe1"]); done(m)
 done(arms("arm1e", ((1, 33, "firearm-magazine", 900),)))      # the second: only when twelve drills feed the belt, or it eats all the iron
+
+def cell(name, sx, y, recipe, limit, asks, chest="passive-provider-chest", over=()):
+    """A shop on the plate belt: a gear machine at Y hands its gears north to the machine; plates from the belt, the rest from a requester."""
+    m = Lay(name, over=over); to, back = ("E", "W") if sx > 0 else ("W", "E")
+    m.ins(-3 + sx, y, to, "fast-inserter"); m.add("assembling-machine-1", -3 + 3 * sx, y, recipe="iron-gear-wheel"); m.ins(-3 + 3 * sx, y - 2, "N")
+    m.ins(-3 + sx, y - 4, to, "fast-inserter"); m.add("assembling-machine-1", -3 + 3 * sx, y - 4, recipe=recipe)
+    if asks: m.ins(-3 + 5 * sx, y - 4, back); m.add("requester-chest", -3 + 6 * sx, y - 4, request_filters=req(**asks))
+    m.ins(-3 + 3 * sx, y - 6, "N", **upto(recipe, limit)); m.add(chest, -3 + 3 * sx, y - 7)
+    m.cover(near=["fe1", "arm1", "plant"]); m.link(near=["fe1"]); return done(m)
+cell("s_guns", 1, 24, "gun-turret", 30, dict(copper_plate=40)); cell("s_drill", -1, 24, "electric-mining-drill", 8, dict(electronic_circuit=12))

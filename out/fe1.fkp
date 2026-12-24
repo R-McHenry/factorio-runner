@@ -107,85 +107,99 @@ e a104 transport-belt -3,27
 e a105 transport-belt -3,26
 e a106 transport-belt -3,25
 e a107 transport-belt -3,24
-e a108 medium-electric-pole -5,63
-e a109 stone-furnace -6,62
-e a110 inserter -5,62 E
-e a111 long-handed-inserter -5,61 W
-e a112 stone-furnace 0,62
-e a113 long-handed-inserter -2,62 W
-e a114 inserter -2,61 E
-e a115 stone-furnace -6,60
-e a116 inserter -5,60 E
-e a117 long-handed-inserter -5,59 W
-e a118 stone-furnace 0,60
-e a119 long-handed-inserter -2,60 W
-e a120 inserter -2,59 E
-e a121 stone-furnace -6,58
-e a122 inserter -5,58 E
-e a123 long-handed-inserter -5,57 W
-e a124 stone-furnace 0,58
-e a125 long-handed-inserter -2,58 W
-e a126 inserter -2,57 E
-e a127 medium-electric-pole -5,56
-e a128 stone-furnace -6,55
-e a129 inserter -5,55 E
-e a130 long-handed-inserter -5,54 W
-e a131 stone-furnace 0,55
-e a132 long-handed-inserter -2,55 W
-e a133 inserter -2,54 E
-e a134 stone-furnace -6,53
-e a135 inserter -5,53 E
-e a136 long-handed-inserter -5,52 W
-e a137 stone-furnace 0,53
-e a138 long-handed-inserter -2,53 W
-e a139 inserter -2,52 E
-e a140 stone-furnace -6,51
-e a141 inserter -5,51 E
-e a142 long-handed-inserter -5,50 W
-e a143 stone-furnace 0,51
-e a144 long-handed-inserter -2,51 W
-e a145 inserter -2,50 E
-e a146 medium-electric-pole -5,49
-e a147 stone-furnace -6,48
-e a148 inserter -5,48 E
-e a149 long-handed-inserter -5,47 W
-e a150 stone-furnace 0,48
-e a151 long-handed-inserter -2,48 W
-e a152 inserter -2,47 E
-e a153 stone-furnace -6,46
-e a154 inserter -5,46 E
-e a155 long-handed-inserter -5,45 W
-e a156 stone-furnace 0,46
-e a157 long-handed-inserter -2,46 W
-e a158 inserter -2,45 E
-e a159 stone-furnace -6,44
-e a160 inserter -5,44 E
-e a161 long-handed-inserter -5,43 W
-e a162 stone-furnace 0,44
-e a163 long-handed-inserter -2,44 W
-e a164 inserter -2,43 E
-e a165 medium-electric-pole -5,42
-e a166 stone-furnace -6,41
-e a167 inserter -5,41 E
-e a168 long-handed-inserter -5,40 W
-e a169 stone-furnace 0,41
-e a170 long-handed-inserter -2,41 W
-e a171 inserter -2,40 E
-e a172 stone-furnace -6,39
-e a173 inserter -5,39 E
-e a174 long-handed-inserter -5,38 W
-e a175 stone-furnace 0,39
-e a176 long-handed-inserter -2,39 W
-e a177 inserter -2,38 E
-e a178 stone-furnace -6,37
-e a179 inserter -5,37 E
-e a180 long-handed-inserter -5,36 W
-e a181 stone-furnace 0,37
-e a182 long-handed-inserter -2,37 W
-e a183 inserter -2,36 E
-e a184 medium-electric-pole -5,35
-e a185 fast-inserter -4,26 E
-e a186 passive-provider-chest -5,26
-e a187 fast-inserter -4,28 E
-e a188 storage-chest -5,28
-e a189 medium-electric-pole -4,27
+e a108 transport-belt -3,23
+e a109 transport-belt -3,22
+e a110 transport-belt -3,21
+e a111 transport-belt -3,20
+e a112 transport-belt -3,19
+e a113 transport-belt -3,18
+e a114 transport-belt -3,17
+e a115 transport-belt -3,16
+e a116 transport-belt -3,15
+e a117 transport-belt -3,14
+e a118 transport-belt -3,13
+e a119 transport-belt -3,12
+e a120 transport-belt -3,11
+e a121 transport-belt -3,10
+e a122 medium-electric-pole -5,63
+e a123 stone-furnace -6,62
+e a124 inserter -5,62 E
+e a125 long-handed-inserter -5,61 W
+e a126 stone-furnace 0,62
+e a127 long-handed-inserter -2,62 W
+e a128 inserter -2,61 E
+e a129 stone-furnace -6,60
+e a130 inserter -5,60 E
+e a131 long-handed-inserter -5,59 W
+e a132 stone-furnace 0,60
+e a133 long-handed-inserter -2,60 W
+e a134 inserter -2,59 E
+e a135 stone-furnace -6,58
+e a136 inserter -5,58 E
+e a137 long-handed-inserter -5,57 W
+e a138 stone-furnace 0,58
+e a139 long-handed-inserter -2,58 W
+e a140 inserter -2,57 E
+e a141 medium-electric-pole -5,56
+e a142 stone-furnace -6,55
+e a143 inserter -5,55 E
+e a144 long-handed-inserter -5,54 W
+e a145 stone-furnace 0,55
+e a146 long-handed-inserter -2,55 W
+e a147 inserter -2,54 E
+e a148 stone-furnace -6,53
+e a149 inserter -5,53 E
+e a150 long-handed-inserter -5,52 W
+e a151 stone-furnace 0,53
+e a152 long-handed-inserter -2,53 W
+e a153 inserter -2,52 E
+e a154 stone-furnace -6,51
+e a155 inserter -5,51 E
+e a156 long-handed-inserter -5,50 W
+e a157 stone-furnace 0,51
+e a158 long-handed-inserter -2,51 W
+e a159 inserter -2,50 E
+e a160 medium-electric-pole -5,49
+e a161 stone-furnace -6,48
+e a162 inserter -5,48 E
+e a163 long-handed-inserter -5,47 W
+e a164 stone-furnace 0,48
+e a165 long-handed-inserter -2,48 W
+e a166 inserter -2,47 E
+e a167 stone-furnace -6,46
+e a168 inserter -5,46 E
+e a169 long-handed-inserter -5,45 W
+e a170 stone-furnace 0,46
+e a171 long-handed-inserter -2,46 W
+e a172 inserter -2,45 E
+e a173 stone-furnace -6,44
+e a174 inserter -5,44 E
+e a175 long-handed-inserter -5,43 W
+e a176 stone-furnace 0,44
+e a177 long-handed-inserter -2,44 W
+e a178 inserter -2,43 E
+e a179 medium-electric-pole -5,42
+e a180 stone-furnace -6,41
+e a181 inserter -5,41 E
+e a182 long-handed-inserter -5,40 W
+e a183 stone-furnace 0,41
+e a184 long-handed-inserter -2,41 W
+e a185 inserter -2,40 E
+e a186 stone-furnace -6,39
+e a187 inserter -5,39 E
+e a188 long-handed-inserter -5,38 W
+e a189 stone-furnace 0,39
+e a190 long-handed-inserter -2,39 W
+e a191 inserter -2,38 E
+e a192 stone-furnace -6,37
+e a193 inserter -5,37 E
+e a194 long-handed-inserter -5,36 W
+e a195 stone-furnace 0,37
+e a196 long-handed-inserter -2,37 W
+e a197 inserter -2,36 E
+e a198 medium-electric-pole -5,35
+e a199 fast-inserter -4,11 E
+e a200 passive-provider-chest -5,11
+e a201 fast-inserter -2,11 W
+e a202 storage-chest -1,11
+e a203 medium-electric-pole -4,12

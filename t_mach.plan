@@ -115,5 +115,5 @@ paste out/op_frame.fkp @0,0 ghosts
 on refill repeat 10s when made gun-turret >= 5 do game --file lua/refill.lua min=6 to=12
 on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
 on look repeat 20s when made gun-turret >= 1 do game --file lua/spid.lua
-on mach repeat 30s when made lab >= 1 do game --file lua/mach.lua
+on mach repeat 30s when made electric-mining-drill >= 1 do game --file lua/mach.lua
 end 22m
