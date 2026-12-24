@@ -62,7 +62,7 @@ if __name__ == "__main__":
     for x in range(50, 59):
         for y in range(-47, -38): MINE[x, y] = "m"          # the silo's own ground: rocket parts go in by hand from the two chests under it
     MINE[53, -34] = "m"; S.add("requester-chest", 53, -34, request_filters=req(electronic_circuit=80, advanced_circuit=12, engine_unit=8, solid_fuel=30, copper_plate=80, steel_plate=12, plastic_bar=30))
-    a = hub(53, -34, W=(A2, "low-density-structure", None), N=(A2, "rocket-fuel", "N"), E=(A2, "processing-unit", "S"), So=(A2, "electric-engine-unit", "W"))
+    a = hub(53, -34, W=(A2, "low-density-structure", None), N=(A2, "rocket-fuel", "W"), E=(A2, "processing-unit", "S"), So=(A2, "electric-engine-unit", "W"))
     ins(50, -36, "N", **upto("low-density-structure", 120)); chest(50, -37); ins(50, -38, "N")
     ins(55, -37, "E", **upto("rocket-fuel", 100))
     ins(56, -36, "N", **upto("processing-unit", 280)); chest(56, -37); ins(56, -38, "N")

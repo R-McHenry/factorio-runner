@@ -8,131 +8,134 @@ e a5 passive-provider-chest 50,-27
 e a6 inserter 51,-27 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"solid-fuel","type":"item"}}'
 e a7 requester-chest 53,-34 request_filters='{"sections":[{"filters":[{"comparator":"=","count":80,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":8,"index":3,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":30,"index":4,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":80,"index":5,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":12,"index":6,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":7,"name":"plastic-bar","quality":"normal"}],"index":1}]}'
 e a8 inserter 52,-34 E
-e a9 assembling-machine-2 50,-34 S recipe=electric-engine-unit
+e a9 assembling-machine-2 50,-34 recipe=low-density-structure
 e a10 inserter 53,-35 S
-e a11 assembling-machine-2 53,-37 recipe=low-density-structure
+e a11 assembling-machine-2 53,-37 W recipe=rocket-fuel
 e a12 fast-inserter 54,-34 W
 e a13 assembling-machine-2 56,-34 S recipe=processing-unit
 e a14 inserter 53,-33
-e a15 assembling-machine-2 53,-31 W recipe=rocket-fuel
+e a15 assembling-machine-2 53,-31 W recipe=electric-engine-unit
 e a16 medium-electric-pole 54,-33
-e a17 inserter 50,-36 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":260,"first_signal":{"name":"electric-engine-unit","type":"item"}}'
+e a17 inserter 50,-36 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"low-density-structure","type":"item"}}'
 e a18 passive-provider-chest 50,-37
-e a19 inserter 55,-37 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"low-density-structure","type":"item"}}'
-e a20 passive-provider-chest 56,-37
+e a19 inserter 50,-38 S
+e a20 inserter 55,-37 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"rocket-fuel","type":"item"}}'
 e a21 inserter 56,-36 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":280,"first_signal":{"name":"processing-unit","type":"item"}}'
-e a22 inserter 55,-31 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"rocket-fuel","type":"item"}}'
-e a23 passive-provider-chest 56,-31
-e a24 requester-chest 59,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"sulfur","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":80,"index":4,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":12,"index":5,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":10,"index":6,"name":"iron-ore","quality":"normal"},{"comparator":"=","count":40,"index":7,"name":"stone-brick","quality":"normal"}],"index":1}]}'
-e a25 inserter 58,-26 E
-e a26 chemical-plant 56,-26 recipe=sulfuric-acid
-e a27 fast-inserter 59,-27 S
-e a28 assembling-machine-2 59,-29 recipe=processing-unit
+e a22 passive-provider-chest 56,-37
+e a23 inserter 56,-38 S
+e a24 inserter 55,-31 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":260,"first_signal":{"name":"electric-engine-unit","type":"item"}}'
+e a25 passive-provider-chest 56,-31
+e a26 requester-chest 59,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"sulfur","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"iron-ore","quality":"normal"},{"comparator":"=","count":40,"index":5,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":40,"index":6,"name":"stone","quality":"normal"},{"comparator":"=","count":10,"index":7,"name":"coal","quality":"normal"}],"index":1}]}'
+e a27 inserter 58,-26 E
+e a28 chemical-plant 56,-26 recipe=sulfuric-acid
 e a29 inserter 60,-26 W
 e a30 chemical-plant 62,-26 recipe=battery
 e a31 inserter 59,-25
 e a32 assembling-machine-2 59,-23 S recipe=concrete
 e a33 medium-electric-pole 60,-25
-e a34 inserter 61,-29 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":280,"first_signal":{"name":"processing-unit","type":"item"}}'
-e a35 passive-provider-chest 62,-29
-e a36 inserter 61,-23 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1100,"first_signal":{"name":"concrete","type":"item"}}'
-e a37 passive-provider-chest 62,-23
-e a38 inserter 62,-24 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"battery","type":"item"}}'
-e a39 offshore-pump -10,-57 W
-e a40 pipe-to-ground -9,-57 W
-e a41 pipe-to-ground 1,-57 E
-e a42 pipe-to-ground 2,-57 W
-e a43 pipe-to-ground 12,-57 E
-e a44 pipe-to-ground 13,-57 W
-e a45 pipe-to-ground 23,-57 E
-e a46 pipe-to-ground 24,-57 W
-e a47 pipe-to-ground 34,-57 E
-e a48 pipe-to-ground 35,-57 W
-e a49 pipe-to-ground 42,-57 E
-e a50 pipe 43,-57
-e a51 pipe-to-ground 43,-56
-e a52 pipe-to-ground 43,-46 S
-e a53 pipe-to-ground 43,-45
-e a54 pipe-to-ground 43,-35 S
-e a55 pipe-to-ground 43,-34
-e a56 pipe-to-ground 43,-24 S
-e a57 pipe-to-ground 43,-23
-e a58 pipe-to-ground 43,-18 S
-e a59 pipe 43,-17
-e a60 pipe 44,-17
-e a61 pipe 45,-17
-e a62 pipe-to-ground 46,-17 W
-e a63 pipe-to-ground 55,-17 E
-e a64 pipe 56,-17
-e a65 pipe-to-ground 56,-18 S
-e a66 pipe-to-ground 56,-28
-e a67 pipe 56,-29
-e a68 pipe 55,-29
-e a69 pipe 55,-28
-e a70 pipe 57,-17
-e a71 pipe 58,-17
-e a72 pipe 59,-17
-e a73 pipe-to-ground 59,-18 S
-e a74 pipe-to-ground 59,-21
-e a75 pipe-to-ground 33,-5
-e a76 pipe-to-ground 33,-3 S
-e a77 pipe 33,-2
-e a78 pipe-to-ground 34,-2 W
-e a79 pipe-to-ground 44,-2 E
-e a80 pipe 45,-2
-e a81 pipe 46,-2
-e a82 pipe 47,-2
-e a83 pipe-to-ground 47,-3 S
-e a84 pipe-to-ground 47,-13
-e a85 pipe-to-ground 47,-14 S
-e a86 pipe-to-ground 47,-17
-e a87 pipe 44,-29
-e a88 pipe-to-ground 45,-29 W
-e a89 pipe-to-ground 49,-29 E
-e a90 pipe 50,-29
-e a91 pipe-to-ground 50,-30 S
-e a92 pipe-to-ground 50,-32
-e a93 pipe-to-ground 44,-23 S
-e a94 pipe-to-ground 44,-25
-e a95 pipe 48,-23
-e a96 pipe 48,-24
-e a97 pipe-to-ground 49,-24 W
-e a98 pipe-to-ground 53,-24 E
-e a99 pipe 54,-24
-e a100 pipe 54,-25
-e a101 pipe 46,-23
-e a102 pipe-to-ground 47,-23 W
-e a103 pipe-to-ground 49,-23 E
-e a104 pipe 50,-23
-e a105 pipe-to-ground 50,-22
-e a106 pipe-to-ground 50,-17 S
-e a107 pipe 50,-16
-e a108 pipe 49,-16
-e a109 pipe 48,-16
-e a110 pipe-to-ground 48,-17 S
-e a111 pipe-to-ground 48,-25
-e a112 pipe 51,-23
-e a113 pipe-to-ground 51,-24 S
-e a114 pipe-to-ground 51,-30
-e a115 pipe 51,-31
-e a116 pipe-to-ground 55,-24
-e a117 pipe-to-ground 55,-22 S
-e a118 pipe 55,-21
-e a119 pipe 56,-21
-e a120 pipe 57,-21
-e a121 pipe-to-ground 57,-22 S
-e a122 pipe-to-ground 57,-31
-e a123 pipe 57,-32
-e a124 pipe 56,-32
-e a125 pipe 58,-32
-e a126 pipe 58,-31
-e a127 pipe 59,-31
-e a128 pipe 60,-31
-e a129 pipe 61,-31
-e a130 pipe-to-ground 61,-30
-e a131 pipe-to-ground 61,-28 S
-e a132 medium-electric-pole 51,-25
-e a133 medium-electric-pole 52,-35
-e a134 medium-electric-pole 60,-27
-e a135 medium-electric-pole 47,-25
-e a136 medium-electric-pole 44,-38
+e a34 inserter 59,-27 S use_filters=true filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]'
+e a35 steel-furnace 60,-28
+e a36 inserter 61,-29 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"stone-brick","type":"item"}}'
+e a37 passive-provider-chest 62,-29
+e a38 inserter 61,-23 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1100,"first_signal":{"name":"concrete","type":"item"}}'
+e a39 passive-provider-chest 62,-23
+e a40 inserter 62,-24 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"battery","type":"item"}}'
+e a41 offshore-pump -10,-57 W
+e a42 pipe-to-ground -9,-57 W
+e a43 pipe-to-ground 1,-57 E
+e a44 pipe-to-ground 2,-57 W
+e a45 pipe-to-ground 12,-57 E
+e a46 pipe-to-ground 13,-57 W
+e a47 pipe-to-ground 23,-57 E
+e a48 pipe-to-ground 24,-57 W
+e a49 pipe-to-ground 34,-57 E
+e a50 pipe-to-ground 35,-57 W
+e a51 pipe-to-ground 42,-57 E
+e a52 pipe 43,-57
+e a53 pipe-to-ground 43,-56
+e a54 pipe-to-ground 43,-46 S
+e a55 pipe-to-ground 43,-45
+e a56 pipe-to-ground 43,-35 S
+e a57 pipe-to-ground 43,-34
+e a58 pipe-to-ground 43,-24 S
+e a59 pipe-to-ground 43,-23
+e a60 pipe-to-ground 43,-18 S
+e a61 pipe 43,-17
+e a62 pipe 44,-17
+e a63 pipe 45,-17
+e a64 pipe-to-ground 46,-17 W
+e a65 pipe-to-ground 55,-17 E
+e a66 pipe 56,-17
+e a67 pipe-to-ground 56,-18 S
+e a68 pipe-to-ground 56,-28
+e a69 pipe 56,-29
+e a70 pipe 55,-29
+e a71 pipe 55,-28
+e a72 pipe 57,-17
+e a73 pipe 58,-17
+e a74 pipe 59,-17
+e a75 pipe-to-ground 59,-18 S
+e a76 pipe-to-ground 59,-21
+e a77 pipe-to-ground 33,-5
+e a78 pipe-to-ground 33,-3 S
+e a79 pipe 33,-2
+e a80 pipe-to-ground 34,-2 W
+e a81 pipe-to-ground 44,-2 E
+e a82 pipe 45,-2
+e a83 pipe 46,-2
+e a84 pipe 47,-2
+e a85 pipe-to-ground 47,-3 S
+e a86 pipe-to-ground 47,-13
+e a87 pipe-to-ground 47,-14 S
+e a88 pipe-to-ground 47,-17
+e a89 pipe 44,-29
+e a90 pipe 44,-30
+e a91 pipe 44,-31
+e a92 pipe-to-ground 45,-31 W
+e a93 pipe-to-ground 51,-31 E
+e a94 pipe-to-ground 44,-23 S
+e a95 pipe-to-ground 44,-25
+e a96 pipe 48,-23
+e a97 pipe 48,-24
+e a98 pipe-to-ground 49,-24 W
+e a99 pipe-to-ground 53,-24 E
+e a100 pipe 54,-24
+e a101 pipe 54,-25
+e a102 pipe 46,-23
+e a103 pipe-to-ground 47,-23 W
+e a104 pipe-to-ground 49,-23 E
+e a105 pipe 50,-23
+e a106 pipe-to-ground 50,-22
+e a107 pipe-to-ground 50,-17 S
+e a108 pipe 50,-16
+e a109 pipe 49,-16
+e a110 pipe 48,-16
+e a111 pipe-to-ground 48,-17 S
+e a112 pipe-to-ground 48,-25
+e a113 pipe-to-ground 46,-24 S
+e a114 pipe-to-ground 46,-34
+e a115 pipe 46,-35
+e a116 pipe 46,-36
+e a117 pipe 46,-37
+e a118 pipe-to-ground 47,-37 W
+e a119 pipe-to-ground 51,-37 E
+e a120 pipe-to-ground 55,-24
+e a121 pipe-to-ground 55,-22 S
+e a122 pipe 55,-21
+e a123 pipe 56,-21
+e a124 pipe 57,-21
+e a125 pipe-to-ground 57,-22 S
+e a126 pipe-to-ground 57,-31
+e a127 pipe 57,-32
+e a128 pipe 56,-32
+e a129 pipe-to-ground 58,-32 W
+e a130 pipe-to-ground 60,-32 E
+e a131 pipe 61,-32
+e a132 pipe-to-ground 61,-31
+e a133 pipe-to-ground 61,-28 S
+e a134 medium-electric-pole 51,-25
+e a135 medium-electric-pole 52,-35
+e a136 medium-electric-pole 54,-35
+e a137 medium-electric-pole 60,-27
+e a138 medium-electric-pole 47,-25
+e a139 medium-electric-pole 44,-38
