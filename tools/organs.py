@@ -128,7 +128,7 @@ def flower(page, linked=True, am="assembling-machine-1", length=15):
     if linked:
         e = c.ents["pole"]
         c.add("before", M, e["x"] - length, e["y"])
-        c.red("pole", "before")
+        c.red("pole", "p1", "before")   # fifteen tiles are too far for one wire
         c.copper("p1", "before")
     return c, (14, 1), (length, 0)
 

@@ -85,7 +85,7 @@ local function deploy(d, mode)
   local at = {e.position.x + x, e.position.y + y}
   local made = s.build_blueprint{surface = e.surface, force = e.force, position = at, direction = r * 4,
     build_mode = MODE[mode] or MODE[1], skip_fog_of_war = false, raise_built = true}
-  note("deploy", e, {p = page, dx = x, dy = y, r = r, n = #made, l = s.label})
+  if #made > 0 then note("deploy", e, {p = page, dx = x, dy = y, r = r, n = #made, l = s.label}) else storage.again = (storage.again or 0) + 1 end
   return true
 end
 

@@ -11,9 +11,12 @@ class Part(Cell):
     def __init__(self, name):
         super().__init__()
         self.part = name
+        self.shared = set()   # what belongs to another part, drawn again for its wires
 
     def add(self, key, name, x, y, d=0, again=False, **kw):
         before = set(self.taken)
+        if again:
+            self.shared.add(key)
         k = super().add(key, name, x, y, d, **kw)
         for c in set(self.taken) - before:
             o = Part.everything.get(c)
@@ -258,6 +261,7 @@ def parts():
     b.add("tp", M, 9, 35, again=True), b.copper("tp", "l_pole")
     b.run("head", [(8, 36)] * 1 + [(8, 36)], last=W)
     b.under("r", 13, 42, 9, 42, W), b.run("rb", [(8, 42), (8, 37)])
+    b = part("labfeed")   # red packs by robot until the packs organ sends its own
     b.add("rq", "requester-chest", 9, 44, request_filters={"sections": [{"index": 1, "filters": [
         {"index": 1, "name": "automation-science-pack", "quality": "normal", "comparator": "=", "count": 20}]}]})
     b.add("ri", "inserter", 9, 43, S)

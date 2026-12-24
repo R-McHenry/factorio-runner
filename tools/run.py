@@ -52,7 +52,9 @@ class Run:
     def decon(self, n):
         self.laid.discard(n)
         c = self.P[n]
-        for e in c.ents.values():
+        for k, e in c.ents.items():
+            if k in c.shared:
+                continue
             self.g.lua(f"for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{position={{{e['x']}+.5,{e['y']}+.5}},force='player'}}) do if e.name=='{e['name']}' or e.name=='entity-ghost' then e.order_deconstruction('player') end end rcon.print(1)")
         self.say("order out", n)
 
@@ -215,9 +217,13 @@ def growth(r, minutes):
         when((lambda: made("constant-combinator") >= 8, lambda: r.lay("stock", "auto3", "auto6")))
     when((lambda: r.ghosts("wafer") + r.ghosts("makers") + r.ghosts("kiln") <= 1, brains))
     r.research("electric-energy-distribution-1", "research-speed-1", "automation-2")
+    LATER = ["fast-inserter", "logistics-2", "advanced-material-processing", "engine", "fluid-handling", "oil-gathering", "stone-wall", "gun-turret", "military",
+             "physical-projectile-damage-1", "weapon-shooting-speed-1", "military-2", "research-speed-2", "toolbelt", "solar-energy", "physical-projectile-damage-2",
+             "weapon-shooting-speed-2", "circuit-network", "railway", "landfill", "concrete"]
+    r.every(5, lambda: r.research(*[t for t in LATER if not known(t)][:6]) if g.lua("rcon.print(#game.forces.player.research_queue)") == "0" else None)
     when((lambda: known("steel-processing"), lambda: r.lay("steel")))
     when((lambda: known("logistic-science-pack"), lambda: (root("packs"), r.lay("bench10"))))
-    when((lambda: known("electric-energy-distribution-1"), lambda: r.lay("bench11")))
+    when((lambda: known("electric-energy-distribution-1"), lambda: (r.decon("bench5"), r.decon("labfeed"), r.lay("bench11"))))
     while g.g.tick() < minutes * 3600:
         r.step(.5)
         if not r.keep and "steady" not in g.g.saves():
@@ -228,6 +234,7 @@ def growth(r, minutes):
             r.glance()
             r.told += 5 * 3600
     r.say("ghosts", r.short())
+    g.g.save("end")
 
 
 if __name__ == "__main__":
