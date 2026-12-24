@@ -174,7 +174,7 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   warn "robots come"
 ]
 [ # weapons as soon as their packs are there: a study without packs at the head of the queue stops every lab
-  when have military-science-pack >= 150
+  when made military-science-pack >= 60
   game --file lua/research.lua physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 planet-discovery-vulcanus planet-discovery-gleba
 ]
 [ bricks: paste out/bricks.fkp @0,0 ghosts ]
