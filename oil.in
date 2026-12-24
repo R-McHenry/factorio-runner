@@ -43,7 +43,11 @@ from rg
 [ # red and green faster: the second assembler
   when research automation-2 and made assembling-machine-2 >= 8
 {RED2}
+]
+[ # blue packs and engines on the second assembler as they come
   when built bl
+{BLUE2}
+  when made assembling-machine-2 >= 45
 {GREEN2}
 ]
 [ # oil and what stands on it
@@ -57,16 +61,23 @@ from rg
   recipe @58,-1 assembling-machine-1 roboport      # the bench rests: a recipe it has no red circuits for
   when research oil-processing
   recipe @58,-1 assembling-machine-1 oil-refinery
+  when have stone-brick >= 10
+  carry stone-brick 10 in @58,-1
   game --file queue.lua gun-turret engine plastics advanced-circuit sulfur-processing chemical-science-pack flammables
   r: paste out/refine.fkp @0,0 ghosts
   when made oil-refinery >= 1
   recipe @58,-1 assembling-machine-1 chemical-plant
   when made chemical-plant >= 4
   recipe @58,-1 assembling-machine-1 oil-refinery
+  when have stone-brick >= 10
+  carry stone-brick 10 in @58,-1
   when made oil-refinery >= 2
   recipe @58,-1 assembling-machine-1 chemical-plant
   when made chemical-plant >= 9
   recipe @58,-1 assembling-machine-1 pipe-to-ground
+  remove 57,-3,57,-3
+  at +15s
+  paste out/t58.fkp @0,0 force
   when made pipe-to-ground >= 90
   recipe @58,-1 assembling-machine-1 roboport
 ]
@@ -135,13 +146,25 @@ from rg
   upgrade @58,-1 assembling-machine-1 assembling-machine-2
   at +60s
   recipe @58,-1 assembling-machine-2 speed-module
+  remove 57,-3,57,-3
+  at +15s
+  paste out/t58.fkp @0,0 force
   when research logistic-robotics
   recipe @58,-1 assembling-machine-2 steel-chest
+  remove 57,-3,57,-3
+  at +15s
+  paste out/t58.fkp @0,0 force
   when made steel-chest >= 16
   recipe @58,-1 assembling-machine-2 passive-provider-chest
+  remove 57,-3,57,-3
+  at +15s
+  paste out/t58.fkp @0,0 force
   carry steel-chest 16 in @58,-1
   when made passive-provider-chest >= 16
   recipe @58,-1 assembling-machine-2 speed-module
+  remove 57,-3,57,-3
+  at +15s
+  paste out/t58.fkp @0,0 force
 ]
 [ # and where they go
 {MODULES}

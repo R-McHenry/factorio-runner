@@ -502,12 +502,12 @@ e s/m3463 assembling-machine-1 43,-47 recipe=iron-gear-wheel
 e s/m3464 inserter 43,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e s/m3465 assembling-machine-1 43,-40 recipe=iron-gear-wheel
 e s/m3466 long-handed-inserter 43,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3467 assembling-machine-2 47,-47 recipe=engine-unit
+e s/m3467 assembling-machine-1 47,-47 recipe=engine-unit
 e s/m3468 long-handed-inserter 47,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e s/m3469 inserter 45,-47 W
 e s/m3470 inserter 49,-47 E
 e s/m3471 inserter 47,-49 S
-e s/m3472 assembling-machine-2 47,-40 recipe=engine-unit
+e s/m3472 assembling-machine-1 47,-40 recipe=engine-unit
 e s/m3473 inserter 47,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e s/m3474 inserter 45,-40 W
 e s/m3475 inserter 49,-40 E
@@ -516,12 +516,12 @@ e s/m3477 assembling-machine-1 51,-47 recipe=pipe
 e s/m3478 inserter 51,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e s/m3479 assembling-machine-1 51,-40 recipe=pipe
 e s/m3480 long-handed-inserter 51,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3481 assembling-machine-2 55,-47 recipe=engine-unit
+e s/m3481 assembling-machine-1 55,-47 recipe=engine-unit
 e s/m3482 long-handed-inserter 55,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e s/m3483 inserter 53,-47 W
 e s/m3484 inserter 57,-47 E
 e s/m3485 inserter 55,-49 S
-e s/m3486 assembling-machine-2 55,-40 recipe=engine-unit
+e s/m3486 assembling-machine-1 55,-40 recipe=engine-unit
 e s/m3487 inserter 55,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e s/m3488 inserter 53,-40 W
 e s/m3489 inserter 57,-40 E
@@ -530,12 +530,12 @@ e s/m3491 assembling-machine-1 59,-47 recipe=iron-gear-wheel
 e s/m3492 inserter 59,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e s/m3493 assembling-machine-1 59,-40 recipe=iron-gear-wheel
 e s/m3494 long-handed-inserter 59,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3495 assembling-machine-2 63,-47 recipe=engine-unit
+e s/m3495 assembling-machine-1 63,-47 recipe=engine-unit
 e s/m3496 long-handed-inserter 63,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e s/m3497 inserter 61,-47 W
 e s/m3498 inserter 65,-47 E
 e s/m3499 inserter 63,-49 S
-e s/m3500 assembling-machine-2 63,-40 recipe=engine-unit
+e s/m3500 assembling-machine-1 63,-40 recipe=engine-unit
 e s/m3501 inserter 63,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e s/m3502 inserter 61,-40 W
 e s/m3503 inserter 65,-40 E
@@ -544,12 +544,12 @@ e s/m3505 assembling-machine-1 67,-47 recipe=pipe
 e s/m3506 inserter 67,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e s/m3507 assembling-machine-1 67,-40 recipe=pipe
 e s/m3508 long-handed-inserter 67,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3509 assembling-machine-2 71,-47 recipe=engine-unit
+e s/m3509 assembling-machine-1 71,-47 recipe=engine-unit
 e s/m3510 long-handed-inserter 71,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e s/m3511 inserter 69,-47 W
 e s/m3512 inserter 73,-47 E
 e s/m3513 inserter 71,-49 S
-e s/m3514 assembling-machine-2 71,-40 recipe=engine-unit
+e s/m3514 assembling-machine-1 71,-40 recipe=engine-unit
 e s/m3515 inserter 71,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e s/m3516 inserter 69,-40 W
 e s/m3517 inserter 73,-40 E
@@ -558,12 +558,12 @@ e s/m3519 assembling-machine-1 75,-47 recipe=iron-gear-wheel
 e s/m3520 inserter 75,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e s/m3521 assembling-machine-1 75,-40 recipe=iron-gear-wheel
 e s/m3522 long-handed-inserter 75,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3523 assembling-machine-2 79,-47 recipe=engine-unit
+e s/m3523 assembling-machine-1 79,-47 recipe=engine-unit
 e s/m3524 long-handed-inserter 79,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e s/m3525 inserter 77,-47 W
 e s/m3526 inserter 81,-47 E
 e s/m3527 inserter 79,-49 S
-e s/m3528 assembling-machine-2 79,-40 recipe=engine-unit
+e s/m3528 assembling-machine-1 79,-40 recipe=engine-unit
 e s/m3529 inserter 79,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e s/m3530 inserter 77,-40 W
 e s/m3531 inserter 81,-40 E
@@ -572,12 +572,12 @@ e s/m3533 assembling-machine-1 83,-47 recipe=pipe
 e s/m3534 inserter 83,-45 S filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e s/m3535 assembling-machine-1 83,-40 recipe=pipe
 e s/m3536 long-handed-inserter 83,-42 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e s/m3537 assembling-machine-2 87,-47 recipe=engine-unit
+e s/m3537 assembling-machine-1 87,-47 recipe=engine-unit
 e s/m3538 long-handed-inserter 87,-45 S filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e s/m3539 inserter 85,-47 W
 e s/m3540 inserter 89,-47 E
 e s/m3541 inserter 87,-49 S
-e s/m3542 assembling-machine-2 87,-40 recipe=engine-unit
+e s/m3542 assembling-machine-1 87,-40 recipe=engine-unit
 e s/m3543 inserter 87,-42 filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e s/m3544 inserter 85,-40 W
 e s/m3545 inserter 89,-40 E

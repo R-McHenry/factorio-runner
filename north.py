@@ -53,7 +53,7 @@ w.begin("engines"); w.run([(40, -43), (40, SY), (93, SY)]); w.run([(47, SY + 1),
 for k in range(13):
     c = 43 + 4 * k; e = k % 2; r = "engine-unit" if e else (G_ if k % 4 == 0 else "pipe")
     for y, near, lo, sd in ((-47, SY + 1 - 2, S, 1), (-40, SY + 2, N, -1)):
-        w.mid(AM2 if e else AM1, c, y, 0, recipe=r)
+        w.mid(AM1, c, y, 0, recipe=r)
         if sd > 0: w.hand(c, SY - 1, S, LONG if e else "inserter", filt=ST if e else F_)
         else: w.hand(c, SY + 2, N, "inserter" if e else LONG, filt=ST if e else F_)
         if e: w.hand(c - 2, y, W); w.hand(c + 2, y, E); w.hand(c, -49 if sd > 0 else -38, S if sd > 0 else N)
@@ -74,7 +74,7 @@ w.begin("rc"); w.run([(10, -51), (91, -51)])
 for k in range(9): x = 16 + 3 * k; w.add(AM2, x, -55, 0, recipe=RC); w.hand(x, -56, N); w.hand(x + 1, -56, N, LONG, filt=(C_, PL)); w.hand(x + 1, -52, N)
 tap(45, -52, S, RC, 60)
 w.begin("blue"); w.run([(46, -57), (96, -57), (96, 34), (38, 34)])
-for k in range(15): x = 46 + 3 * k; w.add(AM2, x, -55, 0, recipe="chemical-science-pack"); w.hand(x, -52, S, filt=(RC, SU)); w.hand(x + 1, -52, S, LONG); w.hand(x + 1, -56, S)
+for k in range(15): x = 46 + 3 * k; w.add(AM1, x, -55, 0, recipe="chemical-science-pack"); w.hand(x, -52, S, filt=(RC, SU)); w.hand(x + 1, -52, S, LONG); w.hand(x + 1, -56, S)
 w.begin("port5"); w.add("roboport", 50, -70)
 w.begin("red2"); w.run([(47, -64), (94, -64)]); w.run([(47, -65), (94, -65)])      # eight more red benches; their packs ride on the blue belt's free lane
 for x in (48, 60, 72, 84):
