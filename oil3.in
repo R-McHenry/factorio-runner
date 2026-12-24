@@ -63,7 +63,7 @@ from rg
   carry coal 45 in @71,0
 ]
 [ # the second drill bench makes inserters: the north wants 500
-  at 36m
+  when made pipe-to-ground >= 40
   recipe @52,6 assembling-machine-1 inserter
   remove 52,8,52,8
   at +10s
@@ -109,6 +109,7 @@ from rg
 ]
 [ when research advanced-oil-processing
   paste out/rctap.fkp @0,0 ghosts
+  paste out/feshare.fkp @0,0 ghosts
 ]
 [ # poles enough
   when made small-electric-pole >= 300
@@ -178,7 +179,7 @@ from rg
   when made chemical-science-pack >= 30
   game --file queue.lua advanced-oil-processing modules speed-module lubricant battery advanced-material-processing concrete
   when research lubricant and research speed-module
-  research electric-engine robotics logistic-robotics      # the chests robots take from come before what goes into them
+  research electric-engine mining-productivity-1 robotics logistic-robotics      # the chests robots take from come before what goes into them
   when research robotics and research concrete
   research processing-unit flammables research-speed-1 rocket-fuel research-speed-2
   when research processing-unit
@@ -494,12 +495,16 @@ from rg
   carry pipe 60 in @32,-1
   at +60s
   recipe @32,-1 assembling-machine-2 firearm-magazine
+  when made firearm-magazine >= 460      # enough: rounds eat a sixth of the iron
+  recipe @32,-1 assembling-machine-2 wooden-chest
+  at +8m
+  when have firearm-magazine >= 160
+{GUNS}
+  recipe @32,-1 assembling-machine-2 firearm-magazine
   at +10m
   when have firearm-magazine >= 160
 {GUNS}
-  at +10m
-  when have firearm-magazine >= 160
-{GUNS}
+  recipe @32,-1 assembling-machine-2 wooden-chest
   at +10m
   when have firearm-magazine >= 160
 {GUNS}

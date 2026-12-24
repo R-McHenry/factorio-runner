@@ -144,6 +144,7 @@ w.run([(-58, 30), (-35, 30)]); w.tunnel(-34, 30, E, 4); w.add("transport-belt", 
 w.hand(-30, 26, W, filt="coal"); smelter(E, -28, 20, 4); SMALLP[0] = False
 SMALLP[0] = True; w.begin("copper1c"); drills("copper-ore", 23, -58, 3, vertical=False); w.run([(-58, 23), (-37, 23), (-37, 29)]); SMALLP[0] = False      # a third row fills the ore lane of copper1
 w.begin("cushare"); w.hand(0, 14, N, FAST); w.add("transport-belt", 0, 15, E)       # the home line's spare plates go north too
+w.begin("feshare"); [w.hand(x, 26, N, FAST) for x in (5, 6)]; w.run([(6, 27), (5, 27)], end=W)       # the mall's iron line has more than the mall eats once it is stocked
 w.begin("platecu1"); w.run([(-28, 21), (1, 21), (1, -12)])
 # ---------------------------------------------------------------- science: gears, circuits, inserters, belts; red above, green below
 SMALLP[0] = True; iron(-5, 1, 65, 3, "iron1"); SMALLP[0] = False; w.begin("plate1"); w.run([(2, 58), (2, 30), (33, 30), (33, 36)])
@@ -187,7 +188,7 @@ exec(open(os.path.join(HERE, "north.py")).read().split("import design as D\n")[1
 # the order the stages are built in: each one's poles stand on those of the stages before it
 ORDER = "kit boil power1 port1 mall1 trunk1 iron2 plate2 mall0 mall2a mall2l mall2d coal1 iron2d iron2e port3 trunk2 copper2 platecu2 copper2d iron2b coaltap coal2 sticks quarry mall2b iron3 iron3d plate3 gearfeed mallfeed mall2c mall3 copper2b power2 mall4 iron1 iron1d plate1 sci0 red red1b green labs0 labs1 labs2 labs3 st0 gearbox port4 trunks coal3 steel taps0 copper1 platecu1 iron4 iron4d plate4 iron4e".split(); ORDER += [s for s in NORTH if s not in ORDER]
 w.stages = ORDER + [s for s in w.stages if s not in ORDER]
-SMALL = "gearfeed mallfeed quarry mall2b mall2c mall3 mall4 st0 gearbox power2 sci0 labs0 red red1b green labs1 labs2 labs3 iron3 iron3d copper2b coal3 steel iron4 iron4d iron4e copper1 copper1c cushare iron1 iron1d".split() + [s for s in NORTH if s not in ("port4",)]      # wired with small poles: the kit has 93 medium ones
+SMALL = "gearfeed mallfeed quarry mall2b mall2c mall3 mall4 st0 gearbox power2 sci0 labs0 red red1b green labs1 labs2 labs3 iron3 iron3d copper2b coal3 steel iron4 iron4d iron4e copper1 copper1c cushare feshare iron1 iron1d".split() + [s for s in NORTH if s not in ("port4",)]      # wired with small poles: the kit has 93 medium ones
 def finish():
     for st in w.stages[1:]: w.begin(st); w.poles(SP if st in SMALL else MP)
 if __name__ == "__main__":
