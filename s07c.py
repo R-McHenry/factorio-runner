@@ -2,14 +2,14 @@
 from gen import *
 from s04 import A2
 P="passive-provider-chest"; F="fast-inserter"; B="big-electric-pole"; CH="chemical-plant"
-def fort(n,at,links,mags=60):
-    """n_a: at each point a chest that asks for rounds, a pole and four hands; n_b: the four turrets round it, laid when the chests are full. links: runs of poles"""
+def fort(n,at,links):
+    """n_a: at each point an iron chest (lua/fort.lua asks rounds for it), a pole and four hands; n_b: the four turrets round it, laid when the chests are full. links: runs of poles"""
     a=L(n+"_a"); b=L(n+"_b")
     for (x,y),(X,Y) in links:
         k=math.ceil(math.dist((x,y),(X,Y))/8.4)
         for i in range(1,k+1): a.pole(round(x+(X-x)*i/k),round(y+(Y-y)*i/k))
     for x,y in at:
-        a.req(x,y,{"firearm-magazine":mags}); a.pole(x+1,y+1)
+        a.add("iron-chest",x,y); a.pole(x+1,y+1)
         for dx,dy,d in ((1,0,"W"),(-1,0,"E"),(0,1,"N"),(0,-1,"S")): a.hand(x+dx,y+dy,d)
         for dx,dy in ((3,0),(-2,0),(0,-2),(0,3)): b.add("gun-turret",x+dx,y+dy,"N")
     a.save(); b.raw()
@@ -55,6 +55,7 @@ if __name__=="__main__":
     plan("s07c",'''# Stage 7c: copper from the far west field, taps on the trunks, rocket fuel.
 from s07b
 on keep repeat 1m when alert no-research do research gun-turret physical-projectile-damage-1 weapon-shooting-speed-1 military-2 physical-projectile-damage-2 weapon-shooting-speed-2 worker-robots-speed-2 modules quality-module rocket-silo electric-energy-accumulators solar-energy research-speed-1 research-speed-2 advanced-material-processing-2
+on arm repeat 3m when free firearm-magazine >= 1 do game --file lua/fort.lua
 on hand repeat 5m when free inserter >= 1 do paste inserter @18,29 N ghosts
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-29
@@ -83,10 +84,10 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   {{mk('electric-mining-drill',16)}}
   {{mk('inserter',30)}}
   when research weapon-shooting-speed-2
-  {{mk('firearm-magazine',1000)}}
+  {{mk('firearm-magazine',800)}}
   {{mk('gun-turret',32)}}
   {{mk('inserter',68)}}
-  {{mk('requester-chest',17)}}
+  {{mk('iron-chest',17)}}
   {{mk('roboport',2)}}
   {{mk('iron-stick',240)}}
   {{mk('medium-electric-pole',58,copper_cable=40)}}
@@ -94,25 +95,25 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   q: paste out/ports7d.fkp @0,0 ghosts force
   g1: paste out/fortG_a.fkp @0,0 ghosts force
   when built g1
-  at +4m
+  at +35m
   g2: paste out/fortG_b.fkp @0,0 ghosts force
   {{mk('gun-turret',12)}}
-  {{mk('firearm-magazine',1001)}}
+  {{mk('firearm-magazine',801)}}
   when built g2
   save s07c0
   a1: paste out/fortA_a.fkp @0,0 ghosts force
   when built a1
-  at +4m
+  at +15m
   a2: paste out/fortA_b.fkp @0,0 ghosts force
   {{mk('gun-turret',13)}}
   at +3m
   b1: paste out/fortB_a.fkp @0,0 ghosts force
-  at +8m
+  at +20m
   b2: paste out/fortB_b.fkp @0,0 ghosts force
   {{mk('gun-turret',14)}}
   at +3m
   c1: paste out/fortC_a.fkp @0,0 ghosts force
-  at +8m
+  at +20m
   c2: paste out/fortC_b.fkp @0,0 ghosts force
   at +5m
   save s07c1

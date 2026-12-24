@@ -1,0 +1,22 @@
+fkp 3 gleba_nest_a
+e gleba_nest_a/1 medium-electric-pole -66,-343
+e gleba_nest_a/2 medium-electric-pole -73,-347
+e gleba_nest_a/3 medium-electric-pole -79,-351
+e gleba_nest_a/4 iron-chest -85,-360
+e gleba_nest_a/5 medium-electric-pole -84,-359
+e gleba_nest_a/6 inserter -84,-360 W
+e gleba_nest_a/7 inserter -86,-360 E
+e gleba_nest_a/8 inserter -85,-359 N
+e gleba_nest_a/9 inserter -85,-361 S
+e gleba_nest_a/10 iron-chest -85,-351
+e gleba_nest_a/11 medium-electric-pole -84,-350
+e gleba_nest_a/12 inserter -84,-351 W
+e gleba_nest_a/13 inserter -86,-351 E
+e gleba_nest_a/14 inserter -85,-350 N
+e gleba_nest_a/15 inserter -85,-352 S
+e gleba_nest_a/16 big-electric-pole -60,-341
+w 0 copper gleba_nest_a/1 gleba_nest_a/16
+w 0 copper gleba_nest_a/2 gleba_nest_a/1
+w 0 copper gleba_nest_a/3 gleba_nest_a/2
+w 0 copper gleba_nest_a/11 gleba_nest_a/3
+w 0 copper gleba_nest_a/5 gleba_nest_a/11

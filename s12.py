@@ -1,0 +1,77 @@
+"""Stage 12: Gleba. The spidertron rides Swift there with a camp; robots build it, learn the trees by taking them down, take a nest for eggs,
+make the towers and the chambers on the spot; then the works of gleba.py. Written so the bench can play the same lines (gland.plan)."""
+from gen import *
+import re
+KEEP=re.search(r'KEEP="([^"]+)"',open(H+"/s10.py").read()).group(1)+" recycling electromagnetic-science-pack planet-discovery-gleba quality-module-2 epic-quality"
+CAMP="construction-robot=50 cargo-landing-pad=1 roboport=4 storage-chest=4 boiler=2 burner-inserter=4 steam-engine=4 offshore-pump=2 pipe=30 requester-chest=5 fast-inserter=1 medium-electric-pole=32 big-electric-pole=5 logistic-robot=40 solid-fuel=200 landfill=100"
+LATER="gun-turret=28 firearm-magazine=600 iron-chest=2 inserter=8 assembling-machine-2=2 fast-inserter=26 passive-provider-chest=10 requester-chest=13 medium-electric-pole=30 iron-plate=300 electronic-circuit=100 steel-plate=100 landfill=200 solid-fuel=200 repair-pack=50 construction-robot=20"
+def land(k):
+    """the lines after the spidertron stands at (-36,-310); k: how many minutes the bench may cut nothing"""
+    def learn(tech,e,x,y,r): return f"game --file lua/mined.lua on=gleba tech={tech} entity={e} x={x} y={y} r={r}"
+    return "\n  ".join(f'''at +1m
+game --file spider.lua empty x=-33 y=-312 radius=12 unit=scout
+at +1m
+game --file spider.lua empty x=-33 y=-312 radius=12 unit=scout
+at +1m
+c: paste out/gleba_camp.fkp @0,0 ghosts force on gleba
+at +6m
+game --file spider.lua go -50,-306 unit=scout
+at +3m
+carry solid-fuel 50 in @-54,-306 --name requester-chest on gleba
+carry solid-fuel 50 in @-54,-309 --name requester-chest on gleba
+carry logistic-robot 40 in @-55,-297 --name roboport on gleba
+at +3m
+game --file spider.lua requests construction-robot=30 unit=scout
+game --file spider.lua trash unrequested=yes unit=scout
+game --file lua/cargo.lua pad=gleba list=1 {LATER}
+f: paste out/gleba_far.fkp @0,0 ghosts force on gleba
+at +2m
+decon -100,-340,-8,-270 on gleba
+decon -84,-392,-62,-373 on gleba
+decon -8,-296,-3,-290 on gleba
+decon -18,-252,0,-228 on gleba
+at +10m
+{learn("agriculture","iron-stromatolite",-6,-293,4)}
+{learn("yumako","yumako-tree",-71,-375,4)}
+{learn("jellynut","jellystem",-4,-230,3)}
+t: paste out/gleba_towers.fkp @0,0 ghosts force on gleba
+w: paste out/gleba_works.fkp @0,0 ghosts force on gleba
+g: paste out/gleba_guard.fkp @0,0 ghosts force on gleba
+na: paste out/gleba_nest_a.fkp @0,0 ghosts force on gleba
+at +1m
+request @-34,-305 requester-chest steel-plate=20 electronic-circuit=6 spoilage=40 landfill=2 on gleba
+recipe @-37,-304 assembling-machine-2 agricultural-tower on gleba
+at +10m
+when stands agricultural-tower >= 2
+decon -35,-305,-35,-305 on gleba
+recipe @-37,-304 assembling-machine-2 biochamber on gleba
+at +10s
+request @-34,-305 requester-chest iron-plate=120 electronic-circuit=30 nutrients=30 pentapod-egg=6 landfill=6 on gleba
+paste fast-inserter @-35,-305 E ghosts on gleba
+at +5m
+nb: paste out/gleba_nest_b.fkp @0,0 ghosts force on gleba
+at +4m
+decon -115,-372,-86,-342 on gleba
+at +6m
+when stands biochamber >= 4
+at +6m
+e: paste out/gleba_eggs.fkp @0,0 ghosts force on gleba'''.split("\n"))
+ON='''on fort repeat 2m when done na do game --file lua/fort.lua on=gleba n=60 low=20
+on arm repeat 3m when done g do game --file lua/arm.lua on=gleba n=10 low=5'''
+if __name__=="__main__":
+    AB=",".join(w.replace("=",":") for w in CAMP.split())+",spidertron:1"
+    plan("gland",'''# bench: the landing on Gleba alone (the ship moved there by hand, its hold filled free)
+from bland
+on down repeat 5m when stands agricultural-tower < 1 do game --file lua/spider.lua drop platform=swift over=gleba aboard={{AB}} x=-36 y=-310 {{CAMP}}
+on land repeat 1m when stands agricultural-tower < 1 do game --file spider.lua deploy surface=gleba x=-36 y=-310 radius=8 label=scout
+{{ON}}
+[
+  game --file lua/gbland.lua {{CAMP}}
+  when arrived scout
+  {{land(1)}}
+  at +40m
+  save gland2
+  stop
+]
+end +4h
+''',CAMP=CAMP,AB=AB,ON=ON,land=land)

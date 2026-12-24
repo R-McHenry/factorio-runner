@@ -50,13 +50,22 @@ def works():
     l.hand(258,R0+3,"E",kind=F,only=["pentapod-egg"])
     l.add("offshore-pump",254,R0+5,"W"); pipes(l,(255,R0+5),(255,R0-2),(257,R0-2)); l.save(); l=lw
     # the start and every restart: nutrients out of spoilage; and the maker of the chambers themselves
-    for i,(r,it,lim) in enumerate((("nutrients-from-spoilage",{"spoilage":100},("nutrients",60)),("biochamber",{"iron-plate":20,"electronic-circuit":5,"nutrients":5,"pentapod-egg":1,"landfill":1},("biochamber",1)))):
+    for i,(r,it,lim) in enumerate((("nutrients-from-spoilage",{"spoilage":100},("nutrients",60)),("biochamber",{"iron-plate":20,"electronic-circuit":5,"nutrients":5,"pentapod-egg":1,"landfill":1},("biochamber",6)))):
         x=277; y=-243+5*i; l.add(A2,x,y,recipe=r); req(l,x+3,y-1,it); hand(l,x+2,y-1,"E"); hand(l,x+2,y+1,"W",limit=lim); l.add(P,x+3,y+1); l.pole(x+3,y)
     l.save()
 def guard():
     l=L("gleba_guard")
     for x,y in ((-66,-322),(-52,-326),(-36,-326),(-20,-312),(-16,-296),(-30,-284),(-66,-300),(-66,-284),(-50,-280),(-82,-392),(-66,-394),(-84,-376),(-82,-364),(-56,-388),(-54,-364),(-70,-350),(-24,-250),(-2,-256),(2,-236),(-18,-230)): l.add("gun-turret",x,y,"N")
     l.raw()
+def nest():
+    """the fort that takes the nest at (-102.5,-360.7),(-97,-354) for its eggs; iron chests, filled by lua/fort.lua before the turrets stand"""
+    a=L("gleba_nest_a"); b=L("gleba_nest_b")
+    for x,y in ((-66,-343),(-73,-347),(-79,-351)): a.pole(x,y)
+    for x,y in ((-85,-360),(-85,-351)):
+        a.add("iron-chest",x,y); a.pole(x+1,y+1)
+        for dx,dy,d in ((1,0,"W"),(-1,0,"E"),(0,1,"N"),(0,-1,"S")): a.hand(x+dx,y+dy,d)
+        for dx,dy in ((3,0),(-2,0),(0,-2),(0,3)): b.add("gun-turret",x+dx,y+dy,"N")
+    a.save(); b.raw()
 def silo():
     l=L("gleba_silo"); x,y=-25,-302; l.add("rocket-silo",x,y,"N",recipe="rocket-part")
     for i,(n,k) in enumerate((("processing-unit",50),("low-density-structure",50),("rocket-fuel",50))): req(l,x-1+i,y+6,{n:k}); hand(l,x-1+i,y+5,"S")
@@ -66,5 +75,5 @@ BX=262
 if __name__=="__main__":
     import shutil
     for f in (PF,WF): shutil.copy(f,f+".keep")
-    fresh(); camp(); far(); towers(); works(); guard(); silo()
+    fresh(); camp(); far(); towers(); works(); guard(); nest(); silo()
     for f in (PF,WF): os.replace(f+".keep",f)

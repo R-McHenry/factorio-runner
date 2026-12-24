@@ -1,0 +1,2 @@
+fkp 3 mk_boiler_2
+e mk_boiler_2/1 inserter 21,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"boiler","type":"item"}}'
