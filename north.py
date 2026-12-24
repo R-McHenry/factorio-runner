@@ -92,7 +92,7 @@ w.anc("offshore-pump", -10, -57, W); pp((-9, -57)); ptg(-8, -57, -6, -57); pp((-
 # ---------------------------------------------------------------- what the robots may take
 w.begin("taps0"); w.run([(42, SY + 1), (46, SY + 1)]); tap(45, -42, N, ST, 400)
 w.begin("taps")
-tap(49, -42, N, ST, 1200); tap(53, -42, N, ST, 1200); tap(45, -66, S, U_, 200); tap(45, -63, N, F_, 100); tap(45, -58, W, PL, 200); tap(45, -71, W, C_, 200); tap(45, -50, E, "engine-unit", 60); tap(12, -48, W, SU, 60)
+tap(49, -42, N, ST, 1200); tap(53, -42, N, ST, 1200); tap(45, -66, S, U_, 200); tap(45, -63, N, F_, 100); tap(45, -58, W, PL, 200); tap(45, -71, W, C_, 200); tap(45, -50, E, "engine-unit", 60); tap(36, -50, N, SU, 60); tap(-25, 64, W, "iron-ore", 120)
 # ---------------------------------------------------------------- the rocket's goods
 w.begin("lds"); w.req(56, -18, copper_plate=80, steel_plate=8, plastic_bar=20)
 for x, a, b, c in ((53, 55, 51, 50), (59, 57, 61, 62)): w.mid(AM2, x, -18, 0, recipe="low-density-structure"); w.hand(a, -18, E if a < 56 else W, FAST); w.hand(b, -18, E if b < 56 else W); w.add(STORE, c, -18)

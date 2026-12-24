@@ -154,22 +154,26 @@ from rg
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
+  when made speed-module >= 26
+  recipe @58,-1 assembling-machine-2 wooden-chest
   when research logistic-robotics
   recipe @58,-1 assembling-machine-2 steel-chest
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
-  when made steel-chest >= 16
+  when made steel-chest >= 20
   recipe @58,-1 assembling-machine-2 passive-provider-chest
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
-  carry steel-chest 16 in @58,-1
-  when made passive-provider-chest >= 16
+  carry steel-chest 20 in @58,-1
+  when made passive-provider-chest >= 20
   recipe @58,-1 assembling-machine-2 speed-module
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
+  when made speed-module >= 38
+  recipe @58,-1 assembling-machine-2 wooden-chest
 ]
 [ # and where they go
 {MODULES}
@@ -358,7 +362,10 @@ from rg
   at +30s
   when have inserter >= 15
   carry inserter 15 in @32,-1
-  when made fast-inserter >= 28
+  at +30s
+  when have inserter >= 15
+  carry inserter 15 in @32,-1
+  when made fast-inserter >= 43
   recipe @32,-1 assembling-machine-1 assembling-machine-1      # a second bench of assemblers until the guns are due
   when made assembling-machine-1 >= 100
   recipe @32,-1 assembling-machine-1 firearm-magazine      # iron only, before the arm ever holds copper
