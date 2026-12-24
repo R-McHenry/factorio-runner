@@ -622,6 +622,7 @@ h = site.layer("cable")     # cable for the robots: one small bench made it all,
 for x, d, c in ((-58, "E", -59), (-52, "W", -51)): h.add("fast-inserter", x, -74, d, **below("copper-cable", 4000)); h.add("passive-provider-chest", c, -74)
 h.write()
 h = site.layer("iron2"); h.add("fast-inserter", -50, -37, "N", **below("iron-plate", 2500)); h.add("passive-provider-chest", -50, -36); h.write()     # a second iron foundry gives to the robots too
+for n, at in (("advs3", (-30, 28)), ("advs4", (-46, 28))): bench(n, {z: ("advanced-circuit", 600) for z in "NESW"}, {"electronic-circuit": 60, "plastic-bar": 60, "copper-cable": 100}, near=at)
 # -- 34d: and a second row on the calcite, where it is rich
 c = site.layer("calc3")
 for k in range(7): c.add("electric-mining-drill", 161 + 3 * k, 80, "S"); c.add("electric-mining-drill", 161 + 3 * k, 84, "N")

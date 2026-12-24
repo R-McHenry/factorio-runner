@@ -7,6 +7,10 @@ SETS = {"modo1": [("oil", "chemical-plant 9,60"), ("oil2", "oil-refinery 25,80")
         "mods1": [("silo", "rocket-silo 0,-55"), ("silo", "foundry -4,-47")],
         "mods2": [("qchip", "assembling-machine-2 5,83"), ("qchip", "assembling-machine-2 8,80"), ("qchip2", "assembling-machine-2 45,-21"), ("qchip2", "assembling-machine-2 42,-18")],
         "mods3": [("qchip", "assembling-machine-2 11,83"), ("qchip", "assembling-machine-2 8,86"), ("qchip2", "assembling-machine-2 48,-18"), ("qchip2", "assembling-machine-2 45,-15")] + [("advs", f"assembling-machine-2 {c}") for c in ("-13,72", "-10,75", "-13,78", "-16,75")]}
+def every(layer, ent): return [(layer, " ".join(r.split()[2:4])) for r in open(os.path.join(OUT, layer + ".fkp")) if r.startswith("e ") and r.split()[2] == ent]
+SETS["mods4"] = [x for q in ("labq1", "labq2", "labq3", "labq4") for x in every(q, "lab")]      # a lab with two gives 8% more science for the same packs
+SETS["mods5"] = every("labrows", "lab")
+SETS["mods6"] = [x for q in ("blu2", "blu3") for x in every(q, "assembling-machine-2") if "chemical" in next(r for r in open(os.path.join(OUT, x[0] + ".fkp")) if f" {x[1]} " in r)] + [x for q in ("advs3", "advs4") for x in every(q, "assembling-machine-2")]
 for n, L in SETS.items():
     R = []
     for l, k in L:
