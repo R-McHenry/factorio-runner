@@ -71,18 +71,43 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   ma: paste out/mall2a.fkp @0,0 ghosts
   md: paste out/mall2d.fkp @0,0 ghosts
   when built ma
+  paste out/op_kiln.fkp @0,0 ghosts
   cu: paste out/copper2.fkp @0,0 ghosts
   cud: paste out/copper2d.fkp @0,0 ghosts
   pcu: paste out/platecu2.fkp @0,0 ghosts
   t2: paste out/trunk2.fkp @0,0 ghosts
+  when built cu
+  i2b: paste out/iron2b.fkp @0,0 ghosts
+  recipe @32,-1 assembling-machine-1 assembling-machine-1
+  when made assembling-machine-1 >= 18
+  recipe @32,-1 assembling-machine-1 transport-belt
   when built cud
   q: paste out/quarry.fkp @0,0 ghosts
-  when built cud and built q and built cu
-  i2b: paste out/iron2b.fkp @0,0 ghosts
-  paste out/mall2b.fkp @0,0 ghosts
+  mb: paste out/mall2b.fkp @0,0 ghosts
   when built i2b
-  paste out/copper2b.fkp @0,0 ghosts
   c2: paste out/coal2.fkp @0,0 ghosts
+  st: paste out/sticks.fkp @0,0 ghosts
+  when built mb
+  cu2: paste out/copper2b.fkp @0,0 ghosts
+  mc: paste out/mall2c.fkp @0,0 ghosts
+  m3: paste out/mall3.fkp @0,0 ghosts
+  p2: paste out/power2.fkp @0,0 ghosts
+  when built c2 and built cu2
+  i1: paste out/iron1.fkp @0,0 ghosts
+  i1d: paste out/iron1d.fkp @0,0 ghosts
+  p1: paste out/plate1.fkp @0,0 ghosts
+  s0: paste out/sci0.fkp @0,0 ghosts
+  l0: paste out/labs0.fkp @0,0 ghosts
+  when built s0
+  red: paste out/red.fkp @0,0 ghosts
+  l1: paste out/labs1.fkp @0,0 ghosts
+  when built red
+  research logistic-science-pack logistics steel-processing
+  gr: paste out/green.fkp @0,0 ghosts
+  when built gr
+  l2: paste out/labs2.fkp @0,0 ghosts
+  when built l2
+  l3: paste out/labs3.fkp @0,0 ghosts
 ]
 [ when built bo                          # nothing else before this: a robot has a minute in the air, and the port nothing to charge it with
   wire @8,11 medium-electric-pole @10,14 medium-electric-pole copper
@@ -119,4 +144,4 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   at +200s
   decon -9,6,2,11
 ]
-end 22m
+end 40m
