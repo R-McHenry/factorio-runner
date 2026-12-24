@@ -71,10 +71,9 @@ def seam_split(r, x1=51):
 def solid(r, n=4):
     """Light oil is burnt: with the far field on the pipe there is more of it than cracking takes. n plants make solid fuel, and a belt of their own
     brings it to the boilers' belt from the north, so coal keeps the one lane and solid fuel gets the other."""
-    S = Sheet2(); no = taken(r, -5, -50, 60, 60); deep(S, no, (3, -28), (3, -7), (29, -7), (29, -1))
-    for y in range(3 * n):
-        if y not in (2, 3, 4): S.tile("pipe", 29, y)
-    S.tile("pipe-to-ground", 29, 2, 0); S.tile("pipe-to-ground", 29, 4, 8)          # under the pole at 29,3; the ends are plain where a plant's mouth is
-    for i in range(n): S.tile("chemical-plant", 30, 3 * i, 12, recipe="solid-fuel-from-light-oil"); S.tile("fast-inserter", 33, 3 * i + 1, 12)
+    S = Sheet2(); no = taken(r, -5, -50, 60, 60); y0 = 4; deep(S, no, (3, -28), (3, -7), (29, -7), (29, y0 + 1))
+    for y in range(y0 + 1, y0 + 3 * n): S.tile("pipe", 29, y)
+    for i in range(n): S.tile("chemical-plant", 30, y0 + 3 * i, 12, recipe="solid-fuel-from-light-oil"); S.tile("fast-inserter", 33, y0 + 3 * i + 1, 12)
+    S.chain(MP, [(33, 9), (33, 15)])
     S.belt((34, 0), (34, 44)); S.tile("transport-belt", 34, 45, 12); S.tile("transport-belt", 33, 45, 8); S.tile("transport-belt", 33, 46, 8)
     return S

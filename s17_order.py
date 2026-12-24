@@ -52,7 +52,7 @@ SHELF = {"rocket": 400, "piercing-rounds-magazine": 500, "laser-turret": 6, "med
 def minder(r, sp, w, g, look=None):
     """What goes on beside every stage: the guard's rounds, and a new laser post whenever six are in store."""
     def hook():
-        (look or g.look)()
+        (look or g.look)(); defence.staff(r)
         if r.stock("laser-turret") >= 6:
             for p in LASERS:
                 if r.lua(f"rcon.print(game.surfaces.nauvis.count_entities_filtered{{name='laser-turret',position={{{p[0]},{p[1]}}},radius=16}}+game.surfaces.nauvis.count_entities_filtered{{name='entity-ghost',ghost_name='laser-turret',position={{{p[0]},{p[1]}}},radius=16}})") == "0": laser_post(r, *p); break

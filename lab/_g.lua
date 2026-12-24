@@ -1,1 +1,1 @@
-local o={} local p=prototypes.entity['chemical-plant'] for i,f in pairs(p.fluidbox_prototypes) do for _,c in pairs(f.pipe_connections) do o[#o+1]=f.production_type..' '..serpent.line(c.positions) end end rcon.print(table.concat(o,'\n'))
+local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost'}) do o[#o+1]=e.ghost_name..' '..e.position.x..','..e.position.y end rcon.print(table.concat(o,' ; '))
