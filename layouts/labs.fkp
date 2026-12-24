@@ -21,6 +21,7 @@ w 0 copper b/173 b/174
 w 0 copper b/173 b/184
 w 0 copper b/175 b/186
 w 0 copper b/184 b/185
+w 0 copper b/191 b/192
 e b/1 transport-belt 159,64 S
 e b/2 transport-belt 159,65 S
 e b/3 transport-belt 159,66 W
@@ -211,4 +212,5 @@ e b/187 lab 154,70
 e b/188 long-handed-inserter 155,68
 e b/189 lab 154,76
 e b/190 long-handed-inserter 155,78 S
-e b/191 small-electric-pole 118,61
+e b/191 small-electric-pole 117,67
+e b/192 small-electric-pole 110,65

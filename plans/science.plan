@@ -7,11 +7,12 @@ from mall
   when built l1
   save labs
 ]
-[ research automation-2 electric-energy-distribution-1 advanced-material-processing logistics-2 engine fluid-handling oil-gathering
+[ research automation-2 electric-energy-distribution-1
   when research electric-energy-distribution-1 and have medium-electric-pole >= 20
   f2: paste ../layouts/iron2.fkp @0,0 ghosts
   u2: paste ../layouts/copper2.fkp @0,0 ghosts
   when built f2 and built u2 and built l1 and built r1
   save science
 ]
-end 130m
+on keep repeat 1m when alert no-research do research engine fluid-handling oil-gathering oil-processing advanced-material-processing logistics-2 plastics sulfur-processing advanced-circuit chemical-science-pack
+end 120m

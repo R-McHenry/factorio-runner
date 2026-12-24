@@ -24,8 +24,6 @@ from smelting
   ms: paste ../layouts/mall1s.fkp @0,0 ghosts
   when built ml
   save mall
+  stop
 ]
-[ at 77m
-  save probe
-]
-end 78m
+end 110m

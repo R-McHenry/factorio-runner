@@ -66,6 +66,7 @@ class Layer:
                 while j < n and not self.w.free(cells[j]): j += 1
                 if j >= n or j - i > reach or len(set(dirs[i:j])) > 1 or dirs[i] != dirs[j - 1]:
                     raise SystemExit(f"{self.name}: no hop from {c} to {cells[min(j,n-1)]} over {self.w.occ.get(cells[i+1])}")
+                if i and dirs[i - 1] != dirs[i]: raise SystemExit(f"{self.name}: a hop straight after the corner at {c} loses a lane")
                 self.put(ug, *c, dirs[i], ug="in"); self.put(ug, *cells[j], dirs[i], ug="out")
                 if dirs[j] != dirs[i]: raise SystemExit(f"{self.name}: a corner right after the hop at {cells[j]}")
                 i = j + 1; continue
@@ -139,6 +140,7 @@ class Layer:
             self.put(kind, *c[1]); mine.append(c[1]); join(c[1], b)
             if math.dist(c[1], a) <= reach(c[1], a): join(c[1], a)
         # a few loops: any two of mine or a standing one well within reach keep a second wire
+        seen = {k for k in self.w.layers}
         if others and mine and guard >= 200: print(f"  {self.name}: poles not joined")
     def write(self, name=None):
         self.link()
@@ -178,6 +180,9 @@ def tap(l, lane, x, up=None, belt="transport-belt", side=None, prio=False):
         del W.occ[(x, lane)]
     a = {"output_priority": "left" if side < 0 else "right"} if prio else {}
     l.put(UG[belt][1], x, an, "E", **a); return x + 1, y
+def south(t, y):
+    """from a tap on a lane's north side round to the south: the column is one further east, and goes down to y"""
+    x, r = t; return [(x, r), (x, r - 1), (x + 1, r - 1), (x + 1, y)]
 # the bus: lane rows, and the free row a tap leaves by
 CU1, CU2, FE1, FE2, GC, ST, PL, RC = 25, 26, 29, 30, 33, 34, 37, 38
 SPARE = {25: -1, 26: 1, 29: -1, 30: 1, 33: -1, 34: 1, 37: -1, 38: 1}

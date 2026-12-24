@@ -35,7 +35,7 @@ g1.cover(); g1.write()
 s1 = W.layer("steel1"); NS = 8
 array(s1, 64, 42, NS, "n")
 s1.path([(62, 42)], last="E")                     # a rear belt, so what comes from the sides keeps to its lane
-s1.path([fe[60], (62, 28), (62, 40), (63, 40), (63, 41)])
+s1.path(south(fe[60], 40) + [(63, 40), (63, 41)])
 n, a, b, g, u = mine(s1, "coal", "h", 57, 36, 60, "E"); mine_poles(s1, "h", 57, g, u); print("coal row 57", n, a, b)
 s1.path([(a, 57), (61, 57), (61, 44), (63, 44), (63, 43)])
 s1.path([(64 + 2 * NS + 1, 47), (82, 47), (82, 35)])

@@ -1,10 +1,10 @@
 """draw3.py: red and green science, the labs, the arrays' second halves."""
 from draw2 import *
 r1 = W.layer("rg"); RX, RY = 108, 52; R = Mall(r1, RX, RY)
-T = {n: tap(r1, n, x) for n, x in ((FE1, 95), (GC, 97), (CU1, 99))}
-r1.path([T[FE1], (97, 28), (97, 50), (102, 50), (102, 51)])
-r1.path([T[GC], (99, 32), (99, 57), (102, 57)])
-r1.path([T[CU1], (100, 59), (105, 59), (105, 57), (104, 57)])
+T = {n: tap(r1, n, x) for n, x in ((FE1, 95), (GC, 97), (CU1, 98))}
+r1.path(south(T[FE1], 50) + [(102, 50), (102, 51)])
+r1.path(south(T[GC], 57) + [(102, 57)])
+r1.path(south(T[CU1], 59) + [(105, 59), (105, 57), (104, 57)])
 for y in (43, 47):
     r1.put("inserter", 96, y, "E"); r1.put("inserter", 96, y + 1, "E"); r1.put(AM, 94, y, recipe="iron-gear-wheel"); r1.put("inserter", 92, y, "E"); r1.put("inserter", 92, y + 1, "E")
 r1.path([(91, 42), (91, 55), (102, 55), (102, 53)])
@@ -28,9 +28,11 @@ def gone(*boxes):
 gone((38, 1, 50, 8), (20, -17, 32, -5), (26, -4, 26, 1), (27, 2, 32, 2), (26, 3, 26, 8), (45, 40, 49, 45), (-12, 65, -3, 79), (-5, 9, -5, 19), (-10, 14, -6, 14))
 SP_ = "small-electric-pole"
 R.poles(NRG, SP_)
-r1.path([(RX + 3, 46), (162, 46), (162, 61), (161, 61)])
+r1.path([(RX + 3, 46), (161, 46), (161, 61)], last="W")
 r1.path([(RX - 1, 59), (158, 59), (158, 61), (159, 61)])
 r1.path([(160, 60), (160, 62)]); r1.put("splitter", 159, 63, "S")
+for y in (28, 36, 41): r1.put("medium-electric-pole", 94, y)
+r1.cover(SP_); r1.write()
 lb = W.layer("labs"); NL = 14; LX = 115
 lb.path([(159, 64), (159, 66), (LX - 2, 66)]); lb.path([(160, 64), (160, 80), (LX - 2, 80)])
 for k in range(NL):
@@ -39,8 +41,6 @@ for k in range(NL):
         lb.put("lab", x, cy); lb.put("long-handed-inserter", *far)
     if k % 2 == 0:
         for y in (68, 72, 78): lb.put(SP_, x + 2, y)
-for y in (28, 36, 41): r1.put("medium-electric-pole", 94, y)
-r1.cover(SP_); r1.write()
 port3 = W.layer("port3"); port3.put("roboport", 107, 63); port3.cover(SP_); port3.write()
 lb.cover(SP_); lb.write()
 
