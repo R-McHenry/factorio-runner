@@ -38,3 +38,50 @@ def link31():
     """the poles that tie the new smelter and the two drill rows to the big line"""
     p = Plan("links 31"); p.add("big-electric-pole", 357, 62); p.add("big-electric-pole", 524, -67)
     p.add("medium-electric-pole", 525, -72); p.add("medium-electric-pole", 525, -60); return p
+def coal_east():
+    """the coal train goes on from the two old smelters to the new one"""
+    return calls("Coal", [("Coal mine", "full", 120), ("Fe smelter", "empty", 60), ("Cu smelter", "empty", 60), ("Fe smelter 2", "empty", 60)])
+def mine2_bars(slots=8):
+    """the first chests at the new mine must not swallow all the ore"""
+    return lua(f"for _,e in pairs(S.find_entities_filtered{{type='container',area={{{{440,-60}},{{455,-35}}}}}}) do e.get_inventory(1).set_bar({slots}+1) end P('bars')")
+def mine2_mid():
+    """poles between the two inner drill rows, which the outer poles do not reach"""
+    p = Plan("mine 2 mid"); [p.add("medium-electric-pole", x, -68) for x in (528, 535, 542, 549, 556)]; return p
+def recipe(x, y, name, hx, hy, limit):
+    """a robot pod's machine makes something else; its hand out keeps `limit` in stock"""
+    return lua(f"local m=S.find_entities_filtered{{type='assembling-machine',position={{{x},{y}}},radius=.6}}[1] m.set_recipe('{name}') local b=S.find_entities_filtered{{type='inserter',position={{{hx},{hy}}},radius=.4}}[1].get_or_create_control_behavior() b.connect_to_logistic_network=true b.logistic_condition={{comparator='<',constant={limit},first_signal={{type='item',name='{name}'}}}} P(m.get_recipe().name)")
+def redgreen_copper():
+    """red science had no copper: its train now takes iron and copper, half the slots each"""
+    print(calls("Iron to red-green", [("Iron", {"iron-plate": 1500}, 25), ("Copper", {"copper-plate": 3000}, 90), ("Red-green works", "empty", 60)], "Copper"))
+    return lua("for _,t in pairs(game.train_manager.get_trains{}) do if t.get_schedule().group=='Iron to red-green' then for _,c in pairs(t.cargo_wagons) do local i=c.get_inventory(defines.inventory.cargo_wagon) local n=0 for k=1,#i do local it=k<=12 and 'iron-plate' or 'copper-plate' if not i.set_filter(k,it) then n=n+1 end end P('kept',n) end end end")
+def rates(q=('automation-science-pack','logistic-science-pack','chemical-science-pack','space-science-pack','production-science-pack','utility-science-pack'), how='one_minute'):
+    t="{"+",".join(f"'{i}'" for i in q)+"}"
+    return jl(f"R={{}} for _,i in pairs({t}) do R[i:sub(1,5)]=math.floor(F.get_item_production_statistics(S).get_flow_count{{name=i,category='output',precision_index=defines.flow_precision_index.{how}}}*10)/10 end R.p=F.research_progress")
+def grid_add(name="energy-shield-equipment", spots=((0,4),(2,4),(4,4),(6,4),(8,4))):
+    """orders more equipment into the spidertron's grid as ghosts; robots bring it"""
+    return lua(SP+"local n=0 "+" ".join(f"if s.grid.put{{name='{name}',position={{{x},{y}}},ghost=true}} then n=n+1 end" for x, y in spots)+" P('ghosts',n)")
+def retreat(home=(36, 26)):
+    """walks off at once, launchers on, without waiting for robots; the launchers go quiet near home"""
+    fire(True); lua(SP+f"s.autopilot_destination={{{home[0]},{home[1]}}}")
+    for i in range(240):
+        run(60); x, y, k = pos()
+        if -30 < x < 100 and -30 < y < 60: fire(False)
+        if k == 0: break
+import war, s30_more_ore
+def siege(nx, ny, sx, sy, r=30, keep_off=33, low=2000, maxmin=3, spare=6):
+    """as war.siege, but looks every second, and leaves early: a spidertron at 2000 health is 1000 from dead with 40 biters on it.
+    While many biters are near and its shields are down it walks back the way it came and shoots them first"""
+    fire(True); k = 0; t0 = tick(); last = None; still = 0
+    while tick()-t0 < maxmin*3600:
+        N = nests(nx-r, ny-r, nx+r, ny+r); h, a, x, y = arms_left(); U = len(units(x-22, y-22, x+22, y+22))
+        if k % 30 == 0 or not N: print(f"  [{tick()/3600:.1f}m] siege {nx},{ny}: buildings {len(N)} health {h} rockets {a} at {x},{y} close {U}")
+        if not N: return True
+        if h < low or a <= spare: print(f"  falls back at health {h}, rockets {a}"); retreat(); return False
+        d, bx, by = min((math.hypot(b-x, c-y), b, c) for _, b, c in N)
+        if U > 10 or h < 2700:
+            L = math.hypot(sx-nx, sy-ny) or 1; lua(SP+f"s.autopilot_destination={{{x+(sx-nx)/L*14:.0f},{y+(sy-ny)/L*14:.0f}}}")
+        elif d > keep_off+2 or d < keep_off-5:
+            L = math.hypot(x-bx, y-by) or 1; lua(SP+f"s.autopilot_destination={{{bx+(x-bx)/L*keep_off:.0f},{by+(y-by)/L*keep_off:.0f}}}")
+        run(60); k += 1
+    print("  time over"); retreat(); return False
+war.siege = s30_more_ore.siege = siege
