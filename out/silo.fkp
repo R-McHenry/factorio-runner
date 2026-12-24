@@ -5,7 +5,7 @@ e silo3 fast-inserter 0,-50 S filters='[{"comparator":"=","index":1,"name":"proc
 e silo4 inserter -1,-49 E filters='[{"comparator":"=","index":1,"name":"plastic-bar","quality":"normal"}]' use_filters=true
 e silo5 fast-inserter -3,-50 S
 e silo6 foundry -4,-47 recipe=casting-low-density-structure
-e silo7 inserter -7,-48 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e silo7 inserter -7,-48 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"low-density-structure","type":"item"}}'
 e silo8 passive-provider-chest -8,-48
 e silo9 pipe-to-ground -22,-43 W
 e silo10 pipe-to-ground -12,-43 E

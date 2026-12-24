@@ -8,7 +8,7 @@ e qfuel6 inserter -4,46 W
 e qfuel7 inserter -2,48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"solid-fuel","type":"item"}}'
 e qfuel8 assembling-machine-2 -5,49 S recipe=rocket-fuel
 e qfuel9 inserter -5,47
-e qfuel10 inserter -3,49 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e qfuel10 inserter -3,49 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"rocket-fuel","type":"item"}}'
 e qfuel11 assembling-machine-2 -8,46 W recipe=flying-robot-frame
 e qfuel12 inserter -6,46 E
 e qfuel13 inserter -8,44 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"flying-robot-frame","type":"item"}}'

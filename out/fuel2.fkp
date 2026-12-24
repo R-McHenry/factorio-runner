@@ -1,0 +1,50 @@
+fkp 3 fuel2
+e fuel21 chemical-plant -10,65 S recipe=solid-fuel-from-light-oil
+e fuel22 chemical-plant -2,65 S recipe=solid-fuel-from-light-oil
+e fuel23 inserter -8,65 W
+e fuel24 inserter -4,65 E
+e fuel25 assembling-machine-2 -6,65 S recipe=rocket-fuel
+e fuel26 inserter -6,63 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e fuel27 passive-provider-chest -6,62
+e fuel28 medium-electric-pole -8,63
+e fuel29 chemical-plant -10,69 recipe=solid-fuel-from-light-oil
+e fuel210 chemical-plant -2,69 recipe=solid-fuel-from-light-oil
+e fuel211 inserter -8,69 W
+e fuel212 inserter -4,69 E
+e fuel213 assembling-machine-2 -6,69 recipe=rocket-fuel
+e fuel214 inserter -6,71 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e fuel215 passive-provider-chest -6,72
+e fuel216 medium-electric-pole -8,71
+e fuel217 pipe -11,67
+e fuel218 pipe -10,67
+e fuel219 pipe -9,67
+e fuel220 pipe -8,67
+e fuel221 pipe -7,67
+e fuel222 pipe -6,67
+e fuel223 pipe -5,67
+e fuel224 pipe -4,67
+e fuel225 pipe -3,67
+e fuel226 pipe -2,67
+e fuel227 pipe -1,67
+e fuel228 pipe -7,51
+e fuel229 pipe -6,51
+e fuel230 pipe -8,50
+e fuel231 pipe -7,50
+e fuel232 pipe-to-ground -8,51
+e fuel233 pipe-to-ground -8,53 S
+e fuel234 pipe -12,67
+e fuel235 pipe -13,67
+e fuel236 pipe -14,67
+e fuel237 pipe -15,67
+e fuel238 pipe-to-ground -15,66 S
+e fuel239 pipe-to-ground -15,56
+e fuel240 pipe -15,55
+e fuel241 pipe -15,54
+e fuel242 pipe-to-ground -14,54 W
+e fuel243 pipe-to-ground -9,54 E
+e fuel244 pipe -8,54
+e c16 medium-electric-pole -9,59
+e c17 medium-electric-pole -16,64
+w 0 copper fuel28 c16
+w 0 copper fuel216 fuel28
+w 0 copper fuel28 c17

@@ -292,12 +292,12 @@ def hub(L, cx, cy, ask, m, hand="inserter"):
     L.add("passive-provider-chest", cx + 3, cy + 3); L.add("passive-provider-chest", cx - 3, cy - 3); L.pole(cx - 2, cy - 2); L.pole(cx + 2, cy + 2)
 h = site.layer("qchip")
 hub(h, 8, 83, {"electronic-circuit": 200, "advanced-circuit": 20, "plastic-bar": 40, "copper-cable": 80},
-    {"N": (A, "processing-unit", 300), "W": (A, "processing-unit", 300), "E": (A, "advanced-circuit", 200), "S": (A, "advanced-circuit", 200)}, hand="fast-inserter")
+    {"N": (A, "processing-unit", 500), "W": (A, "processing-unit", 500), "E": (A, "advanced-circuit", 200), "S": (A, "advanced-circuit", 200)}, hand="fast-inserter")
 h.pipe(8, 78, 8, 78); p = way(site, (3, 83), (7, 78), fluid=True); main(h, p)
 polechain(h, (-20, 84), (6, 81)); h.write()
 h = site.layer("qfuel")
 hub(h, -5, 46, {"solid-fuel": 40, "iron-plate": 20, "copper-plate": 20, "steel-plate": 10, "battery": 20, "electronic-circuit": 20, "electric-engine-unit": 10, "flying-robot-frame": 5},
-    {"N": ("chemical-plant", "battery", 100), "E": ("chemical-plant", "solid-fuel-from-light-oil", 200), "S": (A, "rocket-fuel", 150), "W": (A, "flying-robot-frame", 40)})
+    {"N": ("chemical-plant", "battery", 100), "E": ("chemical-plant", "solid-fuel-from-light-oil", 200), "S": (A, "rocket-fuel", 400), "W": (A, "flying-robot-frame", 40)})
 h.add("pipe-to-ground", 0, 46, "E"); h.add("pipe-to-ground", -10, 46, "W"); tube(h, (-11, 46), (-6, 41))
 h.line("pipe", 0, 47, 0, 49); tube(h, (-1, 50), (-5, 51)); h.add("pipe", 0, 50)
 polechain(h, (-9, 41), (-7, 44)); h.write()
@@ -307,7 +307,7 @@ h.add("rocket-silo", 0, -55, use_transitional_requests="true")
 h.add("requester-chest", 0, -49, **requests({"processing-unit": 20, "rocket-fuel": 20, "plastic-bar": 60}))
 h.add("fast-inserter", 0, -50, "S", **filters(["processing-unit", "rocket-fuel"])); h.add("inserter", -1, -49, "E", **filters(["plastic-bar"])); h.add("fast-inserter", -3, -50, "S")
 h.add("foundry", -4, -47, "N", recipe="casting-low-density-structure")
-h.add("inserter", -7, -48, "E", **below("low-density-structure", 150)); h.add("passive-provider-chest", -8, -48)
+h.add("inserter", -7, -48, "E", **below("low-density-structure", 400)); h.add("passive-provider-chest", -8, -48)
 h.pipe(-22, -43, -12, -43); h.pipe(-11, -43, -6, -43); h.line("pipe", -5, -43, -5, -44)
 h.line("pipe", -14, -43, -13, -43); h.line("pipe", -13, -42, -13, -41); h.pipe(-12, -41, -4, -41); h.line("pipe", -3, -41, -3, -44)
 h.pole(-7, -46); h.pole(-1, -50); h.write()
@@ -410,7 +410,8 @@ def fuel2(X, Y):
         h.add("chemical-plant", X, y, d, recipe="solid-fuel-from-light-oil"); h.add("chemical-plant", X + 8, y, d, recipe="solid-fuel-from-light-oil")
         h.add("inserter", X + 2, y, "W"); h.add("inserter", X + 6, y, "E"); h.add(A, X + 4, y, d, recipe="rocket-fuel")
         k = -2 if d == "S" else 2
-        h.add("inserter", X + 4, y + k, "S" if d == "S" else "N", **below("rocket-fuel", 300)); h.add("passive-provider-chest", X + 4, y + k + (k > 0) - (k < 0))
+        h.add("inserter", X + 4, y + k, "S" if d == "S" else "N", **below("rocket-fuel", 400)); h.add("passive-provider-chest", X + 4, y + k + (k > 0) - (k < 0))
         h.pole(X + 2, y + k)
     h.line("pipe", X - 1, Y, X + 9, Y)
     return h
+h = fuel2(-10, 67); h.line("pipe", -7, 51, -6, 51); h.line("pipe", -8, 50, -7, 50); h.add("pipe-to-ground", -8, 51, "N"); h.add("pipe-to-ground", -8, 53, "S"); main(h, way(site, (-12, 67), (-8, 54), fluid=True)); polechain(h, (-9, 59), (-8, 63)); polechain(h, (-8, 63), (-8, 71)); h.write()
