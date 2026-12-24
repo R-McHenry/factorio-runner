@@ -20,7 +20,7 @@ e b/10 passive-provider-chest 140,-4 bar=5
 e b/11 assembling-machine-2 143,-7 recipe=solar-panel
 e b/12 fast-inserter 142,-5 S
 e b/13 requester-chest 142,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":80},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":80},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":240}]}]}'
-e b/14 fast-inserter 144,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solar-panel"},"comparator":"<","constant":20}'
+e b/14 fast-inserter 144,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solar-panel"},"comparator":"<","constant":60}'
 e b/15 passive-provider-chest 144,-4 bar=5
 e b/16 assembling-machine-2 147,-7 recipe=big-electric-pole
 e b/17 fast-inserter 146,-5 S

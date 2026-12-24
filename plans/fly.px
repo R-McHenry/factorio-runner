@@ -2,6 +2,14 @@
 # By hand into go: lasers5, engines, cumerge, steelfix, frames, rails, sunport, sunlink, silobench, orbit, landing, lasers6 (not taken: chunks), arms1, fastcells, fast.sh boxes, steamfeed2, coalnorth no,
 # sun8..22 (challenge/sunloop.sh), silobench's rocket-silo bench taken out again (it began a second silo with 1400 steel and 170 processing units).
 from h1630
+# first try: the second coal feed ended one tile short, night fell on thirteen cold boilers, and the grid went out altogether at 16h35
+[ put sf steamfeed2
+  put fc fastcells
+  game --file ../lua/boilercoal.lua 25
+  at +2m
+  game --file ../lua/boilercoal.lua 25
+]
+on cold repeat 4m when time >= 8h40m do game --file ../lua/boilercoal.lua 15
 [ when made rocket-part >= 1
   save parts
   when have satellite >= 1

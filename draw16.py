@@ -43,7 +43,7 @@ sk.put("substation", 157, 208); sk.wires += [((157, 208), (147, 205)), ((157, 20
 z6 = W.layer("lasers6"); guns_at(z6, [(-426, 212, 6), (-424, 236, 3), (296, -36, 8), (322, -56, 4), (192, -68, 4), (226, -76, 3), (-90, 108, 4)]); z6.cover(MP); z6.write()
 fc = Layer(W, "fastcells")              # later the same two cells make fast belts
 for x in (118, 122):
-    fc.put("assembling-machine-1", x, 5, recipe="fast-transport-belt", force=True); fc.put("inserter", x, 3, "S", force=True, **below("fast-transport-belt", 500)); fc.put("requester-chest", x + 1, 2, force=True, **want(transport_belt=60))
+    fc.put("assembling-machine-1", x, 5, recipe="fast-transport-belt", force=True); fc.put("inserter", x, 3, "S", force=True, **below("fast-transport-belt", 100)); fc.put("requester-chest", x + 1, 2, force=True, **want(transport_belt=60))
 fc.write()
 s2 = W.layer("steamfeed2")              # the northern coal row stood while a dozen boilers were cold: half of it round the patch into the boilers' belt
 swap(s2, "splitter", 34, 50, "W"); wander(s2, (33, 51), (62, 64), last="E", box=(20, 46, 70, 78)); s2.write()
@@ -52,3 +52,13 @@ n, a, b, g, u = 0, 99, 0, [], []
 for x in (37, 40, 43, 48, 51, 54, 57):
     if richness("coal", x, 43) >= 1500 and all(q not in W.occ for q in foot("electric-mining-drill", x, 43)): cn.put("electric-mining-drill", x, 43, "S"); n += 1; u.append(x)
 print("coal north", n, u)
+# more sun, west of the field: hung on the substations beside it
+k = 24
+for r in (3, 4, 5, 6):
+    for c in range(3):
+        x0, y0 = 84 - 18 * c, 196 + 18 * r
+        cells = [(x, y) for x in range(x0, x0 + 18) for y in range(y0, y0 + 18)]
+        if any(q in HARD for q in cells) or sum(q in W.occ for q in cells) > 0:
+            print("sun tile", x0, y0, "not free", [W.occ.get(q, 'hard')[0] for q in cells if q in HARD or q in W.occ][:3]); continue
+        l = W.layer(f"sun{k}"); suntile(l, x0, y0); l.write(); k += 1
+print("sun tiles to", k - 1)
