@@ -56,7 +56,7 @@ class Brain:
             f1 = s.dec(ox-15, c+1, [cond("signal-each", ">=", BIG)], [out("signal-each", 1)])
             f2 = s.dec(ox-16, c+1, [cond("signal-each", "<", BIG, R), cond("signal-each", ">", 0, R)]+([cond("signal-C", "<", dwell_s*54, G)] if hold else []), [out("signal-each", nets=R)])
             b.wire(R2[0], 3, f2, 1); b.wire(f2, 1, f1, 1); me.update(recipe=f1, parts=f2)
-            if hold: b.wire(lb, 2, f2, 2); b.wire(f1, 4, clk, 2)      # no more parts from nine tenths of the turn on: what is begun gets done, nothing is thrown out half made
+            if hold: b.wire(la, 2, f2, 2); b.wire(f1, 4, clk, 2)      # no more parts from nine tenths of the turn on: what is begun gets done, nothing is thrown out half made
             if any(RECIPES[x[0] if isinstance(x, tuple) else x]["fl"] for x in recipes):        # signal-S beside the parts: the last seconds before a switch and the first ticks after it, valves shut
                 sh = b.add("decider-combinator", ox-20, c+.5, 4, control_behavior=decider([cond("signal-C", ">", dwell_s*60-360), cond("signal-C", "<", 15, kind="or")], [out("signal-S", 1)]))
                 b.wire(clk, 3, sh, 1); b.wire(sh, 4, f2, 4)
