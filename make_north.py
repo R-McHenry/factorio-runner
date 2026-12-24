@@ -28,7 +28,7 @@ for x in (16, 23, 30): L.pole(x, NY - 1, tag="north.line")
 L.line((9, -7), (6, -20), tag="north.line"); L.line((6, -20), (6, -205), tag="north.line"); L.line((6, -205), (16, -212), tag="north.line")
 for y in (-42, -90, -138, -185): L.put("roboport", 9, y, tag="north.port")
 # the reactor keeps fifty spent cells and then stops: a hand takes them out
-L.put("inserter", -15, -15, "E", tag="north.spent", use_filters=True, filters=filt(["depleted-uranium-fuel-cell"])); L.put("steel-chest", -16, -15, tag="north.spent")
+L.pole(-16, -16, tag="north.spent"); L.put("inserter", -15, -15, "E", tag="north.spent", use_filters=True, filters=filt(["depleted-uranium-fuel-cell"])); L.put("steel-chest", -16, -15, tag="north.spent")
 if __name__ == "__main__":
     from fk.api import read_terrain
     b = set(read_terrain(HERE + "/ground.txt").blocking()) | set(read_terrain(HERE + "/ground_north.txt").blocking())
