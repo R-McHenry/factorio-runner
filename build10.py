@@ -90,3 +90,15 @@ cell(g, 96, -56, 'pipe', 'pipe', 1000, hnd='inserter', iron_plate=200)
 W.autopole(g); W.connect(g); trim(g)
 job('job_acc', R4, 'E', 'accumulator', 120, mach=A2); W.flush()
 job('job_act', R4, 'W', 'active-provider-chest', 10); W.flush()
+g = 'coal5'      # what coal is left beside the dead drills, and robots' coal onto the coal belt north
+for x, y, d in ((55, 45, 'W'), (55, 48, 'W')): W.add(g, 'electric-mining-drill', x, y, d)
+W.add(g, 'electric-mining-drill', 47, 60, 'N'); W.add(g, 'passive-provider-chest', 47, 58)
+for x in (43, 39): W.add(g, 'electric-mining-drill', x, 60, 'N'); W.add(g, 'passive-provider-chest', x, 58)
+for y in (33, 30): W.add(g, 'requester-chest', 51, y, **reqs(coal=300)); hand(g, 52, y, 'W', 'fast-inserter')
+W.autopole(g); W.connect(g); trim(g)
+g = 'coale'      # the eastern coal (4.8M at 352..416,-190..-130), beside the copper belt: robots carry it
+for k in range(6):
+    x = 386 + 3 * k
+    for y, d in ((-141, 'N'), (-145, 'S')): W.add(g, 'electric-mining-drill', x, y, d)
+    W.add(g, 'passive-provider-chest', x, -143)
+W.autopole(g); W.connect(g); trim(g)

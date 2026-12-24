@@ -1,0 +1,26 @@
+fkp 3 coal5
+w 0 copper co2/416 coal5/5101
+w 0 copper co3/1172 coal5/5101
+w 0 copper co3/1173 coal5/5100
+w 0 copper coal2/2675 coal5/5100
+w 0 copper coal5/5099 redc/1430
+e co2/416 medium-electric-pole 41,52
+e co3/1172 medium-electric-pole 47,57
+e co3/1173 medium-electric-pole 51,50
+e redc/1430 medium-electric-pole 47,22
+e coal2/2675 medium-electric-pole 49,49
+e coal5/5087 electric-mining-drill 55,45 W
+e coal5/5088 electric-mining-drill 55,48 W
+e coal5/5089 electric-mining-drill 47,60
+e coal5/5090 passive-provider-chest 47,58
+e coal5/5091 electric-mining-drill 43,60
+e coal5/5092 passive-provider-chest 43,58
+e coal5/5093 electric-mining-drill 39,60
+e coal5/5094 passive-provider-chest 39,58
+e coal5/5095 requester-chest 51,33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":300,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e coal5/5096 fast-inserter 52,33 W
+e coal5/5097 requester-chest 51,30 request_filters='{"sections":[{"filters":[{"comparator":"=","count":300,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e coal5/5098 fast-inserter 52,30 W
+e coal5/5099 medium-electric-pole 49,30
+e coal5/5100 medium-electric-pole 51,49
+e coal5/5101 medium-electric-pole 41,56

@@ -1,140 +1,146 @@
 fkp 3 f_acc
-w 0 copper f_mall/1 f_mall/367
-w 0 copper f_mall/367 f_rec5/382
-w 0 copper f_mall/367 f_silomaker/393
-w 0 copper f_mall/367 f_polemaker/379
-w 0 copper f_boot/368 f_mall/1
-w 0 copper f_boot/368 f_rec5/382
-w 0 copper f_boot/368 f_boot/369
-w 0 copper f_boot/368 f_mall/367
-w 0 copper f_boot/369 f_boot/370
-w 0 copper f_boot/370 f_boot/372
-w 0 copper f_boot/370 f_boot/371
-w 0 copper f_boot/370 f_boot/373
-w 0 copper f_boot/371 f_boot/372
-w 0 copper f_boot/372 f_boot/373
-w 0 copper f_base/374 f_boot/372
-w 0 copper f_base/374 f_boot/371
-w 0 copper f_base/374 f_base/375
-w 0 copper f_base/374 f_rec3/380
-w 0 copper f_base/374 f_rec4/381
-w 0 copper f_base/375 f_base/376
-w 0 copper f_base/375 f_rec3/380
-w 0 copper f_base/375 f_sol/385
-w 0 copper f_base/376 f_base/377
-w 0 copper f_base/376 f_sol/386
-w 0 copper f_base/376 f_el/389
-w 0 copper f_base/377 f_base/378
-w 0 copper f_base/378 f_rplas/383
-w 0 copper f_base/378 f_oil/387
-w 0 copper f_polemaker/379 f_silomaker/393
-w 0 copper f_rec3/380 f_sol/385
-w 0 copper f_rec3/380 f_rec4/381
-w 0 copper f_rgear/384 f_rplas/383
-w 0 copper f_sol/385 f_sol/386
-w 0 copper f_oil/387 f_silo/395
-w 0 copper f_oil/387 f_sp/391
-w 0 copper f_oil/387 f_pk/390
-w 0 copper f_oil/387 f_oil/388
-w 0 copper f_oil/388 f_pk/390
-w 0 copper f_oil/388 f_silo/395
-w 0 copper f_el/389 f_sol/386
-w 0 copper f_pk/390 f_sp/391
-w 0 copper f_sc/392 f_sp/391
-w 0 copper f_pipe/394 f_rec3/380
-w 0 copper f_pipe/394 f_rec4/381
-w 0 copper f_acc/396 f_rgear/384
-w 0 copper f_acc/396 f_acc/400
-w 0 copper f_acc/396 f_acc/397
-w 0 copper f_acc/396 f_acc/398
-w 0 copper f_acc/396 f_rplas/383
-w 0 copper f_acc/397 f_acc/399
-w 0 copper f_acc/398 f_rgear/384
-w 0 copper f_acc/398 f_acc/400
-w 0 copper f_acc/398 f_acc/399
+w 0 copper f_mall/1 f_mall/385
+w 0 copper f_mall/385 f_rec5/400
+w 0 copper f_mall/385 f_polemaker/397
+w 0 copper f_boot/386 f_mall/385
+w 0 copper f_boot/386 f_boot/387
+w 0 copper f_boot/386 f_mall/1
+w 0 copper f_boot/386 f_rec5/400
+w 0 copper f_boot/387 f_boot/388
+w 0 copper f_boot/388 f_boot/389
+w 0 copper f_boot/388 f_boot/391
+w 0 copper f_boot/388 f_boot/390
+w 0 copper f_boot/389 f_boot/390
+w 0 copper f_boot/390 f_boot/391
+w 0 copper f_base/392 f_rec4/399
+w 0 copper f_base/392 f_boot/390
+w 0 copper f_base/392 f_base/393
+w 0 copper f_base/392 f_boot/389
+w 0 copper f_base/392 f_rec3/398
+w 0 copper f_base/393 f_sol/403
+w 0 copper f_base/393 f_base/394
+w 0 copper f_base/393 f_rec3/398
+w 0 copper f_base/394 f_sol/404
+w 0 copper f_base/394 f_el/407
+w 0 copper f_base/394 f_base/395
+w 0 copper f_base/395 f_base/396
+w 0 copper f_base/396 f_rplas/401
+w 0 copper f_base/396 f_oil/405
+w 0 copper f_rec3/398 f_sol/403
+w 0 copper f_rec3/398 f_rec4/399
+w 0 copper f_rgear/402 f_rplas/401
+w 0 copper f_sol/403 f_sol/404
+w 0 copper f_oil/405 f_pk/408
+w 0 copper f_oil/405 f_sp/409
+w 0 copper f_oil/405 f_oil/406
+w 0 copper f_oil/406 f_pk/408
+w 0 copper f_oil/406 f_silo/416
+w 0 copper f_el/407 f_sol/404
+w 0 copper f_pk/408 f_sp/409
+w 0 copper f_sc/410 f_steam/413
+w 0 copper f_sc/410 f_sp/409
+w 0 copper f_sc/410 f_steam/414
+w 0 copper f_mall2/411 f_rec4/399
+w 0 copper f_mall2/411 f_rec3/398
+w 0 copper f_mall2/412 f_polemaker/397
+w 0 copper f_steam/413 f_steam/414
+w 0 copper f_steam/413 f_steam/415
+w 0 copper f_steam/414 f_steam/415
+w 0 copper f_acc/417 f_acc/421
+w 0 copper f_acc/417 f_rplas/401
+w 0 copper f_acc/417 f_acc/418
+w 0 copper f_acc/417 f_rgear/402
+w 0 copper f_acc/417 f_acc/419
+w 0 copper f_acc/418 f_acc/420
+w 0 copper f_acc/419 f_rgear/402
+w 0 copper f_acc/419 f_acc/421
+w 0 copper f_acc/419 f_acc/420
 e f_mall/1 medium-electric-pole -26,-120
-e f_mall/367 medium-electric-pole -30,-116
-e f_boot/368 medium-electric-pole -33,-123
-e f_boot/369 medium-electric-pole -33,-132
-e f_boot/370 medium-electric-pole -42,-132
-e f_boot/371 medium-electric-pole -42,-125
-e f_boot/372 medium-electric-pole -45,-125
-e f_boot/373 medium-electric-pole -45,-132
-e f_base/374 medium-electric-pole -46,-117
-e f_base/375 medium-electric-pole -46,-115
-e f_base/376 medium-electric-pole -47,-107
-e f_base/377 medium-electric-pole -47,-99
-e f_base/378 medium-electric-pole -47,-93
-e f_polemaker/379 medium-electric-pole -29,-109
-e f_rec3/380 medium-electric-pole -45,-115
-e f_rec4/381 medium-electric-pole -42,-116
-e f_rec5/382 medium-electric-pole -33,-121
-e f_rplas/383 medium-electric-pole -40,-93
-e f_rgear/384 medium-electric-pole -36,-93
-e f_sol/385 medium-electric-pole -48,-115
-e f_sol/386 medium-electric-pole -48,-107
-e f_oil/387 medium-electric-pole -55,-91
-e f_oil/388 medium-electric-pole -59,-88
-e f_el/389 medium-electric-pole -52,-107
-e f_pk/390 medium-electric-pole -55,-92
-e f_sp/391 medium-electric-pole -53,-89
-e f_sc/392 medium-electric-pole -53,-81
-e f_silomaker/393 medium-electric-pole -30,-109
-e f_pipe/394 medium-electric-pole -38,-114
-e f_silo/395 medium-electric-pole -63,-88
-e f_acc/239 accumulator -39,-90
-e f_acc/240 accumulator -37,-90
-e f_acc/241 accumulator -34,-90
-e f_acc/242 accumulator -32,-90
-e f_acc/243 accumulator -29,-90
-e f_acc/244 accumulator -27,-90
-e f_acc/245 accumulator -39,-88
-e f_acc/246 accumulator -37,-88
-e f_acc/247 accumulator -34,-88
-e f_acc/248 accumulator -32,-88
-e f_acc/249 accumulator -29,-88
-e f_acc/250 accumulator -27,-88
-e f_acc/251 accumulator -39,-86
-e f_acc/252 accumulator -37,-86
-e f_acc/253 accumulator -34,-86
-e f_acc/254 accumulator -32,-86
-e f_acc/255 accumulator -29,-86
-e f_acc/256 accumulator -27,-86
-e f_acc/257 accumulator -39,-84
-e f_acc/258 accumulator -37,-84
-e f_acc/259 accumulator -34,-84
-e f_acc/260 accumulator -32,-84
-e f_acc/261 accumulator -29,-84
-e f_acc/262 accumulator -27,-84
-e f_acc/263 accumulator -39,-82
-e f_acc/264 accumulator -37,-82
-e f_acc/265 accumulator -34,-82
-e f_acc/266 accumulator -32,-82
-e f_acc/267 accumulator -29,-82
-e f_acc/268 accumulator -27,-82
-e f_acc/269 accumulator -39,-80
-e f_acc/270 accumulator -37,-80
-e f_acc/271 accumulator -34,-80
-e f_acc/272 accumulator -32,-80
-e f_acc/273 accumulator -29,-80
-e f_acc/274 accumulator -27,-80
-e f_acc/275 accumulator -39,-78
-e f_acc/276 accumulator -37,-78
-e f_acc/277 accumulator -34,-78
-e f_acc/278 accumulator -32,-78
-e f_acc/279 accumulator -29,-78
-e f_acc/280 accumulator -27,-78
-e f_acc/281 accumulator -39,-76
-e f_acc/282 accumulator -37,-76
-e f_acc/283 accumulator -34,-76
-e f_acc/284 accumulator -32,-76
-e f_acc/285 accumulator -29,-76
-e f_acc/286 accumulator -39,-74
-e f_acc/287 accumulator -37,-74
-e f_acc/288 accumulator -34,-74
-e f_acc/289 accumulator -32,-74
-e f_acc/396 medium-electric-pole -36,-86
-e f_acc/397 medium-electric-pole -36,-78
-e f_acc/398 medium-electric-pole -31,-86
-e f_acc/399 medium-electric-pole -31,-78
-e f_acc/400 medium-electric-pole -31,-87
+e f_mall/385 medium-electric-pole -30,-116
+e f_boot/386 medium-electric-pole -33,-123
+e f_boot/387 medium-electric-pole -33,-132
+e f_boot/388 medium-electric-pole -42,-132
+e f_boot/389 medium-electric-pole -42,-125
+e f_boot/390 medium-electric-pole -45,-125
+e f_boot/391 medium-electric-pole -45,-132
+e f_base/392 medium-electric-pole -46,-117
+e f_base/393 medium-electric-pole -46,-115
+e f_base/394 medium-electric-pole -47,-107
+e f_base/395 medium-electric-pole -47,-99
+e f_base/396 medium-electric-pole -47,-93
+e f_polemaker/397 medium-electric-pole -29,-109
+e f_rec3/398 medium-electric-pole -45,-115
+e f_rec4/399 medium-electric-pole -42,-116
+e f_rec5/400 medium-electric-pole -33,-121
+e f_rplas/401 medium-electric-pole -40,-93
+e f_rgear/402 medium-electric-pole -36,-93
+e f_sol/403 medium-electric-pole -48,-115
+e f_sol/404 medium-electric-pole -48,-107
+e f_oil/405 medium-electric-pole -55,-91
+e f_oil/406 medium-electric-pole -59,-88
+e f_el/407 medium-electric-pole -52,-107
+e f_pk/408 medium-electric-pole -55,-92
+e f_sp/409 medium-electric-pole -53,-89
+e f_sc/410 medium-electric-pole -53,-81
+e f_mall2/411 medium-electric-pole -38,-115
+e f_mall2/412 medium-electric-pole -29,-104
+e f_steam/413 medium-electric-pole -53,-75
+e f_steam/414 medium-electric-pole -48,-79
+e f_steam/415 medium-electric-pole -48,-71
+e f_silo/416 medium-electric-pole -65,-87
+e f_acc/260 accumulator -39,-90
+e f_acc/261 accumulator -37,-90
+e f_acc/262 accumulator -34,-90
+e f_acc/263 accumulator -32,-90
+e f_acc/264 accumulator -29,-90
+e f_acc/265 accumulator -27,-90
+e f_acc/266 accumulator -39,-88
+e f_acc/267 accumulator -37,-88
+e f_acc/268 accumulator -34,-88
+e f_acc/269 accumulator -32,-88
+e f_acc/270 accumulator -29,-88
+e f_acc/271 accumulator -27,-88
+e f_acc/272 accumulator -39,-86
+e f_acc/273 accumulator -37,-86
+e f_acc/274 accumulator -34,-86
+e f_acc/275 accumulator -32,-86
+e f_acc/276 accumulator -29,-86
+e f_acc/277 accumulator -27,-86
+e f_acc/278 accumulator -39,-84
+e f_acc/279 accumulator -37,-84
+e f_acc/280 accumulator -34,-84
+e f_acc/281 accumulator -32,-84
+e f_acc/282 accumulator -29,-84
+e f_acc/283 accumulator -27,-84
+e f_acc/284 accumulator -39,-82
+e f_acc/285 accumulator -37,-82
+e f_acc/286 accumulator -34,-82
+e f_acc/287 accumulator -32,-82
+e f_acc/288 accumulator -29,-82
+e f_acc/289 accumulator -27,-82
+e f_acc/290 accumulator -39,-80
+e f_acc/291 accumulator -37,-80
+e f_acc/292 accumulator -34,-80
+e f_acc/293 accumulator -32,-80
+e f_acc/294 accumulator -29,-80
+e f_acc/295 accumulator -27,-80
+e f_acc/296 accumulator -39,-78
+e f_acc/297 accumulator -37,-78
+e f_acc/298 accumulator -34,-78
+e f_acc/299 accumulator -32,-78
+e f_acc/300 accumulator -29,-78
+e f_acc/301 accumulator -27,-78
+e f_acc/302 accumulator -39,-76
+e f_acc/303 accumulator -37,-76
+e f_acc/304 accumulator -34,-76
+e f_acc/305 accumulator -32,-76
+e f_acc/306 accumulator -29,-76
+e f_acc/307 accumulator -39,-74
+e f_acc/308 accumulator -37,-74
+e f_acc/309 accumulator -34,-74
+e f_acc/310 accumulator -32,-74
+e f_acc/417 medium-electric-pole -36,-86
+e f_acc/418 medium-electric-pole -36,-78
+e f_acc/419 medium-electric-pole -31,-86
+e f_acc/420 medium-electric-pole -31,-78
+e f_acc/421 medium-electric-pole -31,-87

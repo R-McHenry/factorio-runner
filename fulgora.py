@@ -61,9 +61,16 @@ two('f_pk', 8, 'electromagnetic-science-pack', 3000, supercapacitor=20, accumula
 two('f_sp', 16, 'supercapacitor', 100, battery=20, electronic_circuit=80, holmium_plate=40, superconductor=40)
 two('f_sc', 24, 'superconductor', 200, copper_plate=40, plastic_bar=40, holmium_plate=40)
 # ---- the silo and its maker
-g = 'f_silo'; F.add(g, 'rocket-silo', -69, -92, recipe='rocket-part', use_transitional_requests=True)
-g = 'f_silomaker'; ask(g, -34, -111, steel_plate=200, concrete=200, pipe=100, processing_unit=100, electric_engine_unit=100); hand(g, -33, -111, 'W', 'fast-inserter', **ing('rocket-silo')); F.add(g, A2, -31, -111, recipe='rocket-silo'); hand(g, -29, -111, 'W', **limit('rocket-silo', 1)); give(g, -28, -111)
-g = 'f_pipe'; ask(g, -40, -111, iron_plate=100); hand(g, -39, -111, 'W'); F.add(g, A2, -37, -111, recipe='pipe'); hand(g, -35, -111, 'W', **limit('pipe', 100))
+g = 'f_silo'; F.add(g, 'rocket-silo', -69, -92, recipe='rocket-part', use_transitional_requests=True); ask(g, -67, -86, processing_unit=60, low_density_structure=60, rocket_fuel=60); hand(g, -67, -87, 'S', 'fast-inserter')
+g = 'f_mall2'; MX, MY = -36, -112      # boilers and steam engines out of scrap
+ask(g, MX, MY, stone=40, iron_gear_wheel=60, iron_plate=60, pipe=80, stone_furnace=6)
+for d, r, n in (('W', 'steam-engine', 6), ('E', 'boiler', 4)):
+    dx, dy = D[d]; hand(g, MX + dx, MY + dy, OPP[d], **ing(r)); F.add(g, A2, MX + 3 * dx, MY + 3 * dy, recipe=r); hand(g, MX + 5 * dx, MY + 5 * dy, OPP[d], **limit(r, n)); give(g, MX + 6 * dx, MY + 6 * dy)
+ask(g, -32, -101, stone=50); hand(g, -31, -101, 'W'); F.add(g, A2, -29, -101, recipe='stone-furnace'); hand(g, -27, -101, 'W', **limit('stone-furnace', 10)); give(g, -26, -101)
+g = 'f_steam'      # the scrap's solid fuel burnt, on its ice
+F.add(g, 'chemical-plant', -51, -80, 'N', recipe='ice-melting'); ask(g, -48, -80, ice=100); hand(g, -49, -80, 'E'); F.add(g, 'pipe', -52, -78)
+for y in (-76, -73):
+    ask(g, -54, y, solid_fuel=50); hand(g, -53, y, 'W'); F.add(g, 'boiler', -52, y, 'E'); F.add(g, 'steam-engine', -48, y, 'E'); F.add(g, 'steam-engine', -43, y, 'E')
 # ---- power: accumulators, rods, a few panels to start with
 g = 'f_acc'; n = 0
 for y in range(-90, -72, 2):
@@ -81,17 +88,11 @@ for x0, x1, y0, y1 in ((-72, -65, -118, -106), (-72, -65, -102, -97), (-24, -21,
                 except Clash: pass
 print('accumulators more', n)
 g = 'f_rods'; n = 0
-for x, y in ((-68, -112), (-52, -128), (-40, -128), (-28, -126), (-26, -110), (-26, -98), (-26, -78), (-41, -79), (-52, -76), (-64, -84), (-50, -104), (-44, -106), (-62, -118), (-42, -92), (-36, -114)):
+for x, y in ((-68, -112), (-52, -128), (-40, -128), (-28, -126), (-26, -110), (-26, -98), (-26, -78), (-41, -79), (-64, -84), (-50, -104), (-44, -106), (-62, -118), (-42, -92), (-36, -114)):
     for q in ((0, 0), (1, 0), (0, 1), (1, 1), (-1, 0), (2, 2)):
         try: F.add(g, 'lightning-rod', x + q[0], y + q[1]); n += 1; break
         except Clash: pass
 print('rods', n)
-g = 'f_sun'; n = 0
-for y in (-77,):
-    for x in range(-54, -44, 3):
-        try: F.add(g, 'solar-panel', x, y); n += 1
-        except Clash: pass
-print('panels', n)
 # ---- drills where the most scrap lies under them
 best = []
 for x in range(-70, -26):
@@ -106,7 +107,7 @@ for a, x, y in best:
         try: F.add(f'f_drill{k + 1}', 'electric-mining-drill', x, y, d)
         except Clash: break
         give(f'f_drill{k + 1}', *c); k += 1; print('drill', x, y, d, -a); break
-GR = ['f_mall', 'f_boot', 'f_base', 'f_pad', 'f_polemaker', 'f_empmaker'] + RECS + ['f_rplas', 'f_rgear'] + ['f_sol', 'f_oil', 'f_el', 'f_pk', 'f_sp', 'f_sc', 'f_silomaker', 'f_pipe', 'f_silo', 'f_acc', 'f_acc2', 'f_rods', 'f_sun'] + [f'f_drill{i + 1}' for i in range(k)]
+GR = ['f_mall', 'f_boot', 'f_base', 'f_pad', 'f_polemaker', 'f_empmaker'] + RECS + ['f_rplas', 'f_rgear'] + ['f_sol', 'f_oil', 'f_el', 'f_pk', 'f_sp', 'f_sc', 'f_mall2', 'f_steam', 'f_silo', 'f_acc', 'f_acc2', 'f_rods'] + [f'f_drill{i + 1}' for i in range(k)]
 for g in GR: F.autopole(g); 
 for g in GR: F.connect(g)
 for g in GR: F.write(g); u = F.unpowered(g); print(g, dict(Counter(F.ents[e]['name'] for e in F.groups[g])), 'UNPOWERED ' + str(u) if u else '')
