@@ -1,0 +1,12 @@
+# the battery against demolisher 4, and the studies that follow. `arms` is the run saved with 133 guns and 1,300 rounds in store
+from arms
+[ (
+[ at +60s      # its patrol takes 340 s and crosses this corner; it has just left (it is back at +270 s)
+  b4: paste out/battle4.fkp @0,0 ghosts
+  at +5400m
+  save p10
+  stop
+]
+[ on kee1 repeat 1m when alert no-research do research weapon-shooting-speed-4 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 mining-productivity-3 research-speed-4
+] ) ]
+end +6000m

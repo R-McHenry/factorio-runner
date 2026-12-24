@@ -516,3 +516,14 @@ x, y = slot((-10, 27)); b = site.layer("brick2"); b.furnaces(x, y, {z: ("stone",
 h = site.layer("stonetap")
 for x in (-14, -40): h.add("fast-inserter", x, -53, "S", **filters(["stone"]), **below("stone", 3000)); h.add("passive-provider-chest", x, -54)
 h.write()
+# -- 35: a battery against the demolisher whose strip lies along our west side (number 4): guns at the border, each laid with its rounds. A hundred at damage 4 kill one in seven seconds (bench_guns.py)
+def battery(name, cells, n=10, ammo="piercing-rounds-magazine"):
+    b = Layer(Site(), name); plan = J([{"id": {"name": ammo}, "items": {"in_inventory": [{"count": n, "inventory": 1, "stack": 0}]}}])
+    for x, y in cells: b.add("gun-turret", x, y, items=plan)
+    b.write(); return b
+def flat(cx, cy, n, box):
+    """the n places on a grid of two nearest to cx,cy where a gun stands. Never on its ground: a first battery with thirty guns over the border called it before a round was loaded, and was lost"""
+    x0, y0, x1, y1 = box
+    c = [(x, y) for x in range(x0, x1, 2) for y in range(y0, y1, 2) if all((u, v) not in ground() and (u, v) not in site.cells for u in (x - 1, x) for v in (y - 1, y))]
+    return sorted(c, key=lambda q: math.dist(q, (cx, cy)))[:n]
+battery("battle4", flat(-88, -92, 131, (-94, -113, -72, -62)))
