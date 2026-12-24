@@ -28,7 +28,7 @@ M2.cell("b", 4, "steel-furnace", 100, near=False, far=True, ask=dict(stone_brick
 M2.cell("b", 5, "radar", 4, far=True)
 M2.cell("b", 6, "solar-panel", 20, far=True)
 M2.cell("b", 7, "fast-transport-belt", 200)
-M2.poles(8, SP_); m2.cover(SP_); m2.write()
+M2.poles(8, MP); m2.cover(MP); m2.write()
 # ---- bricks for the mall: one furnace on the stone chest
 bk = W.layer("brick1")
 bk.put("inserter", 63, -7, "E"); bk.put("stone-furnace", 62, -6); bk.put("inserter", 60, -7, "E", **below("stone-brick", 200)); bk.put("active-provider-chest", 59, -7)

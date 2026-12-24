@@ -1,7 +1,7 @@
 # the mall's second line, the kit's oil, red circuits and blue packs
 from science
 [ m2: paste ../layouts/mall2.fkp @0,0 ghosts
-  game --file ../lua/hook.lua 96,1:96,3 100,1:100,3 104,1:104,3 108,1:108,3 112,1:112,3 116,1:116,3 120,1:120,3 124,1:124,3 91,-1:91,5
+  game --file ../lua/hook.lua 96,1:96,3 104,1:104,3 112,1:112,3 120,1:120,3
   bk: paste ../layouts/brick1.fkp @0,0 ghosts
   of: paste ../layouts/oilfeed.fkp @0,0 ghosts
   bw: paste ../layouts/blueway.fkp @0,0 ghosts
