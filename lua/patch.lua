@@ -1,0 +1,5 @@
+-- the ore under the ground, one letter for each 2x2 cells (0-9: hundreds of ore a cell, +: over 900), D: a drill stands.  patch.lua box=X0,Y0,X1,Y1 of=iron-ore
+local kv,s=ARGS.kv,game.surfaces.nauvis local a,b,c,d=kv.box:match("(-?%d+),(-?%d+),(-?%d+),(-?%d+)") a,b,c,d=tonumber(a),tonumber(b),tonumber(c),tonumber(d) local g,D={},{}
+for _,e in pairs(s.find_entities_filtered{name=kv.of,area={{a,b},{c,d}}}) do local k=math.floor(e.position.x/2)..","..math.floor(e.position.y/2) g[k]=(g[k] or 0)+e.amount end
+for _,e in pairs(s.find_entities_filtered{type="mining-drill",area={{a,b},{c,d}}}) do for i=-1,1 do for j=-1,1 do D[math.floor((e.position.x+i)/2)..","..math.floor((e.position.y+j)/2)]=true end end end
+local o={} for y=math.floor(b/2),math.floor(d/2) do local r={} for x=math.floor(a/2),math.floor(c/2) do local k=x..","..y local v=g[k] r[#r+1]=v and (D[k] and "D" or (v/4>900 and "+" or tostring(math.floor(v/400)))) or (D[k] and "d" or ".") end o[#o+1]=("%4d "):format(y*2)..table.concat(r) end rcon.print(table.concat(o,"\n"))

@@ -29,6 +29,7 @@ from h245
   decon -13,27,-13,27                    # the belts feed the circuits now: this chest goes to the military ring
   decon 40,7,40,7
   decon -9,29,-9,29                      # its chest too
+  decon -9,33,-9,33
   decon 40,5,40,5
   decon 38,7,38,7
   paste out/lab_belt.fkp @0,0 ghosts
@@ -59,20 +60,10 @@ from h245
   at +8s
   paste out/mall1_b.fkp @0,0 ghosts
   when research military-2
-  recipe @16,30 assembling-machine-1 piercing-rounds-magazine
   recipe @13,27 assembling-machine-1 piercing-rounds-magazine
+  recipe @16,30 assembling-machine-1 piercing-rounds-magazine
 ]
-[ when have gun-turret >= 12 and have firearm-magazine >= 160
-  game --file lua/stand.lua at=92,22 n=10 rounds=12
-  when have gun-turret >= 12 and have firearm-magazine >= 160
-  game --file lua/stand.lua at=90,44 n=8 rounds=12
-  when have gun-turret >= 12 and have firearm-magazine >= 160
-  game --file lua/stand.lua at=72,-36 n=8 rounds=12
-  when have gun-turret >= 12 and have firearm-magazine >= 160
-  game --file lua/stand.lua at=-62,30 n=8 rounds=12
-  save ring2
-]
-on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=military-science-pack,research-speed-1,physical-projectile-damage-3,weapon-shooting-speed-3,flamethrower,research-speed-2,advanced-material-processing,battery,laser-turret,physical-projectile-damage-4,concrete,construction-robotics,logistic-robotics,worker-robots-speed-2,advanced-material-processing-2,processing-unit,low-density-structure,rocket-fuel,rocket-silo
+on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=advanced-material-processing,military-science-pack,research-speed-1,physical-projectile-damage-3,weapon-shooting-speed-3,flamethrower,research-speed-2,battery,laser-turret,physical-projectile-damage-4,concrete,construction-robotics,logistic-robotics,worker-robots-speed-2,advanced-material-processing-2,processing-unit,low-density-structure,rocket-fuel,rocket-silo
 on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=7 to=13
 on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=80,30 keep=40
 on up repeat 30s when have assembling-machine-2 >= 1 do game --file lua/upg.lua box=26,20,63,36 from=assembling-machine-1 to=assembling-machine-2

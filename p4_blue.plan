@@ -55,7 +55,7 @@ from h145
   game --file lua/stand.lua at=20,-62 n=8 rounds=12
   game --file lua/stand.lua at=50,-50 n=8 rounds=12
   save laid
-  when made oil-refinery >= 2 and made pumpjack >= 3 and have long-handed-inserter >= 12
+  when made oil-refinery >= 2 and made pumpjack >= 3 and have long-handed-inserter >= 12 and made stone-brick >= 200
   at +90s
   decon 51,4,51,4                        # the second shop is done: its chest goes to the works too
   save works
@@ -77,16 +77,43 @@ from h145
   paste out/jacks.fkp @0,0 ghosts        # the first crude opens oil-processing
   game --file lua/poles.lua
 ]
-[ when research oil-processing
-  at +10s
-  research sulfur-processing plastics advanced-circuit chemical-science-pack
+[ when research advanced-material-processing      # the second iron works
+  when have pipe-to-ground >= 28 and have stone-brick >= 130
+  decon 13,25,13,25
+  decon 15,27,15,27
+  at +8s
+  recipe @13,27 assembling-machine-1 steel-furnace
+  request @16,27 requester-chest pipe=30 iron-plate=60 steel-plate=40 iron-gear-wheel=40 electronic-circuit=40 transport-belt=20 stone-brick=40
+  paste out/mall1_sf.fkp @0,0 ghosts
+  when have steel-furnace >= 12 and have transport-belt >= 100
+  paste out/fe2.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  when have electric-mining-drill >= 6 and have transport-belt >= 61
+  paste out/fe2_d.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  save iron2
 ]
-on keep repeat 20s when alert no-research do research research-speed-1 advanced-material-processing military-science-pack
-on kee2 repeat 20s when alert no-research and research research-speed-1 do research logistics-2 electric-energy-accumulators solar-energy stone-wall toolbelt
+[ when made gun-turret >= 1
+  when have gun-turret >= 10 and have firearm-magazine >= 150
+  game --file lua/stand.lua at=90,24 n=10 rounds=12
+  when have gun-turret >= 10 and have firearm-magazine >= 150
+  game --file lua/stand.lua at=90,38 n=10 rounds=12
+  when have gun-turret >= 8 and have firearm-magazine >= 150
+  game --file lua/stand.lua at=-26,95 n=8 rounds=12
+  when have gun-turret >= 8 and have firearm-magazine >= 150
+  game --file lua/stand.lua at=90,8 n=8 rounds=12
+  when have gun-turret >= 8 and have firearm-magazine >= 150
+  game --file lua/stand.lua at=-6,92 n=8 rounds=12
+  when have gun-turret >= 8 and have firearm-magazine >= 150
+  game --file lua/stand.lua at=-62,30 n=8 rounds=12
+  when have gun-turret >= 8 and have firearm-magazine >= 150
+  game --file lua/stand.lua at=72,-36 n=8 rounds=12
+  save ring2
+]
+on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=advanced-material-processing,sulfur-processing,plastics,advanced-circuit,chemical-science-pack,military-science-pack,research-speed-1,research-speed-2,flammables,battery,concrete
 on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=7 to=13
 on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
 on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
-on keer repeat 20s when alert no-research and research chemical-science-pack do research flamethrower battery military-3 low-density-structure
 [ at 2h45m
   save h245
 ]
