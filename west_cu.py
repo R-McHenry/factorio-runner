@@ -88,7 +88,7 @@ g = S("wcu2_g2")            # the row north of the mine, its western end, its so
 for x in (-416, -412, -407, -402, -397, -392, -387, -382): g.e("gun-turret", x, 226 if x > -384 else 225)
 for x, y in ((-420, 228), (-420, 232), (-416, 235), (-408, 237), (-397, 237), (-388, 238), (-382, 236), (-376, 240)): g.e("gun-turret", x, y)
 g.write()
-m = S("wcu2_mine"); m.belt([(-415, 230), (-372, 230), (-372, 216)]); m.e("transport-belt", -372, 216, "E")
+m = S("wcu2_mine"); m.belt([(-415, 230), (-373, 230)])
 m.L = [l for l in m.L if " transport-belt -415,230 " not in l]; m.e("transport-belt", -415, 230, "E circuit_read_hand_contents=true circuit_contents_read_mode=2"); read, was = f"w/tran{m.n - 1}", None
 for j in range(5):
     gx = -385 - 7 * j; q = m.pole(gx, 229, "medium-electric-pole")
@@ -123,3 +123,4 @@ g = S("wcu_ra5")
 for x in range(-256, -230, 4): g.e("gun-turret", x, 178)
 g.write()
 r = S("wcu_road"); r.belt([(-372, 216), (-325, 216), (-325, 130)]); r.write()     # the belts alone, to mend them without the dead ports
+r = S("wcu2_road"); r.belt([(-373, 230), (-372, 230), (-372, 233), (-325, 233), (-325, 215)]); r.write()     # past the port's south side: the first join at (-372,216..223) lay in the big worm's acid
