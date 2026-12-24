@@ -7,3 +7,4 @@ sleep 10; challenge/lay.sh row54 oreweste ironsort; $G challenge/lua/upgrade.lua
 sleep 30; challenge/lay.sh ironsort gate55 row54 oreweste
 WAIT=9 timeout 100 python challenge/unclog.py copper-plate 0 49 24.9 50 | tail -1
 challenge/lay.sh lasers7 lasers8 lasers12
+$G challenge/lua/prio.lua 62,54 right 34,51 left   # coal to the boilers first

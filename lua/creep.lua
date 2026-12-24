@@ -14,7 +14,7 @@ local used={} local function free(x,y,r) for _,u in pairs(used) do if math.abs(u
 local function put(name,x,y,r,reach) for k=0,reach do for i=-k,k do for j=-k,k do if math.max(math.abs(i),math.abs(j))==k then local px,py=x+i,y+j if free(px,py,r) and s.can_place_entity{name=name,position={px,py},force=f,build_check_type=defines.build_check_type.blueprint_ghost,forced=true} and s.count_entities_filtered{area={{px-r,py-r},{px+r,py+r}},force=f}==0 then
  local g=s.create_entity{name="entity-ghost",inner_name=name,position={px,py},force=f} if g then used[#used+1]={px,py,r} return {x=px,y=py} end end end end end end end
 local goal=math.max(0,L-19) local n=0 local at=a
-if L<=22 then local st=0 for _,k in pairs(f.logistic_networks.nauvis or {}) do st=st+k.get_item_count("laser-turret") end if s.count_entities_filtered{ghost_name="laser-turret",position=pole.position,radius=20}>0 then rcon.print("guns under way at "..a.x..","..a.y) return end
+if L<=22 then local st=0 for _,k in pairs(f.logistic_networks.nauvis or {}) do st=st+k.get_item_count("laser-turret") end if s.count_entities_filtered{ghost_name="laser-turret",position=pole.position,radius=20}>5 then rcon.print("guns under way at "..a.x..","..a.y) return end
  local have=s.count_entities_filtered{name="laser-turret",force=f,position=pole.position,radius=14} if have>=N+4 then goal=L-10 elseif st<N then rcon.print("waits for lasers: "..st) return else
  local g=0 for i=1,N do local q=put("laser-turret",math.floor(a.x),math.floor(a.y),1,12) if q then g=g+1 end end rcon.print(#E.." foes, guns "..g.." at "..a.x..","..a.y.." near "..b.x..","..b.y) return end end
 if s.count_entities_filtered{ghost_name="medium-electric-pole",position=a,radius=L}>2 then rcon.print("poles under way") return end
