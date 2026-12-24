@@ -55,6 +55,10 @@ def explosives():
     S = Sheet2(); S.tile("inserter", 29, -13, 0); S.tile("chemical-plant", 28, -12, 8, recipe="explosives");
     upipe(S, (33, -22), (36, -22), (36, -9), (30, -9))                                                  # water, from the acid plant's
     S.tile("inserter", 31, -11, 12); S.tile("passive-provider-chest", 32, -11, bar=6); S.chain(MP, [(31, -17), (30, -13)]); return S
+def to_silo(r):
+    """The missing link: processing units and low density structures leave the space works at (80,-52), the silo's hands wait at the belt on row -68."""
+    r.decon(79, -68, 79, -68, ["transport-belt"]); r.go(15 * SEC); S = Sheet2(); S.belt((79, -52), (78, -52), (78, -54)); S._one("transport-belt", 78, -54, 0); under(S, 78, -55, 78, -57, 0); S.belt((78, -58), (78, -67)); S._one("transport-belt", 78, -67, 0)
+    r.lay(S, "the link to the silo")
 def silo():
     S = Sheet2(); S.tile("rocket-silo", 60, -66)
     for x in (61, 62, 64, 65): S.tile("fast-inserter", x, -67, 0)
