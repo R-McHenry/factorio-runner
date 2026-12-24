@@ -391,7 +391,7 @@ f.write()
 # -- 19: the same bench for the station's parts
 site.free(-26, 4, -18, 12)
 f = site.layer("qspace")
-f.quad(-22, 8, {"N": ("asteroid-collector", 3), "E": ("space-platform-foundation", 200), "S": ("crusher", 2), "W": ("gun-turret", 6)},
+f.quad(-22, 8, {"N": ("asteroid-collector", 3), "E": ("space-platform-foundation", 600), "S": ("crusher", 2), "W": ("gun-turret", 12)},
        {"steel-plate": 100, "processing-unit": 20, "electric-engine-unit": 20, "copper-cable": 100, "low-density-structure": 40, "iron-plate": 60, "copper-plate": 40, "iron-gear-wheel": 40}, asm="assembling-machine-2")
 f.write()
 # -- 20: the landing pad, as near the labs as the ground lets it, and a belt from it to the free lane beside the blue packs

@@ -5,13 +5,13 @@ e qspace3 inserter -22,7 S
 e qspace4 inserter -24,5 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"asteroid-collector","type":"item"}}'
 e qspace5 assembling-machine-2 -19,8 recipe=space-platform-foundation
 e qspace6 inserter -21,8 W
-e qspace7 inserter -19,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e qspace7 inserter -19,10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
 e qspace8 assembling-machine-2 -22,11 recipe=crusher
 e qspace9 inserter -22,9
 e qspace10 inserter -20,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"crusher","type":"item"}}'
 e qspace11 assembling-machine-2 -25,8 recipe=gun-turret
 e qspace12 inserter -23,8 E
-e qspace13 inserter -25,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"gun-turret","type":"item"}}'
+e qspace13 inserter -25,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"gun-turret","type":"item"}}'
 e qspace14 passive-provider-chest -19,11
 e qspace15 passive-provider-chest -25,5
 e qspace16 medium-electric-pole -24,6
