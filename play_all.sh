@@ -15,7 +15,7 @@ g bill.lua u=1 pipe=60 fast-inserter=6 bulk-inserter=8 lab=1; g bill.lua u=2 ins
 d 12 20m until=fast-transport-belt:185 until=fast-underground-belt:2 until=bulk-inserter:8; draw s11; challenge/build.sh $f s11 1m | grep paste
 say collectors; d 40 20m until=tech:low-density-structure until=tech:electric-energy-distribution-1
 g bill.lua u=1 pipe=60 asteroid-collector=10 iron-stick=60; g bill.lua u=2 pipe=80 inserter=50 transport-belt=160 medium-electric-pole=24 iron-stick=10; g bill.lua ring=N low-density-structure=20
-d 20 20m until=asteroid-collector:10 until=medium-electric-pole:20 until=transport-belt:125; draw s12; python challenge/sync.py $f s12 | grep paste
+d 20 20m until=asteroid-collector:10 until=medium-electric-pole:20 until=transport-belt:125; draw s12; python challenge/sync.py $f s12 | grep paste; d 0.2 6m; g floorfix.lua surface=platform-1
 say better modules; d 20 20m until=tech:productivity-module-2; g bill.lua u=1 pipe=60 productivity-module=8 productivity-module-2=8; g bill.lua ring=N productivity-module=8
 for job in lab:2:18 plastic-bar:3:3 simple-coal-liquefaction:3:3 heavy-oil-cracking:3:3 light-oil-cracking:3:3 coal-synthesis:3:6 chemical-science-pack:2:2 advanced-circuit:2:4 military-science-pack:2:2 production-science-pack:2:2; do
  IFS=: read r c n <<< "$job"; g bill.lua u=1 pipe=60 productivity-module=8 productivity-module-2=$((n+2)); d 30 20m until=productivity-module-2:$n; g putmods.lua module=productivity-module-2 $r:$c; done
