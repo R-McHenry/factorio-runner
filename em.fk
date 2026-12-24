@@ -1,0 +1,13 @@
+# the electromagnetic works: holmium solution, plates, electrolyte, superconductors, supercapacitors, the packs. Pipes only; hands and chests come from make_s15.py
+import ChemPlant from "machines.fk"
+module EMP<recipe> box (-2, -2) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=electromagnetic-plant, recipe=$recipe> @(0, 0)
+  port w: in @m.fluid1
+  port e: in @m.fluid2
+  port s: out @m.fluid3
+  port n: out @m.fluid4
+}
+module FluidAsm<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=$recipe> @(0, 0)
+  port in1: in @m.fluid1
+}

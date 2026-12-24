@@ -1,0 +1,2 @@
+local s=game.surfaces.fulgora local C=tonumber(ARGS.words[1] or 8) local R=tonumber(ARGS.words[2] or 30)
+for cy=-10-R/2,-10+R/2 do local r={} for cx=-5-R,-5+R do local x,y=cx*C,cy*C local ch='?' if s.is_chunk_generated({math.floor(x/32),math.floor(y/32)}) then local n=s.count_tiles_filtered{area={{x,y},{x+C,y+C}},collision_mask='water_tile'} local k=s.count_entities_filtered{area={{x,y},{x+C,y+C}},type='cliff'} ch=(n==0 and (k>0 and 'c' or '#')) or (n<C*C/3 and '+') or (n<C*C and '.') or ' ' end r[#r+1]=ch end rcon.print(string.format('%5d ',cy*C)..table.concat(r)) end

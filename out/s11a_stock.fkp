@@ -45,22 +45,21 @@ w 0 copper P_-47_-103 P_-50_-98
 w 0 copper P_-47_-90 P_-50_-85
 w 0 copper P_-55_-103 P_-58_-98
 w 0 copper P_-58_-98 P_-63_-101
-w 0 copper P_-63_-109 P_-63_-115
 w 0 copper P_-69_-88 P_-69_-94
 w 0 copper P_-45_-124 P_-46_-118
 w 0 copper P_-63_-93 P_-69_-94
 w 0 copper P_-30_-113 P_-36_-111
 w 0 copper P_-27_-107 P_-30_-113
 w 0 copper P_-54_-124 P_-57_-118
-w 0 copper P_-57_-118 P_-63_-115
 w 0 copper P_-25_-86 P_-25_-93
 w 0 copper P_-50_-85 P_-57_-85
 w 0 copper P_-27_-102 P_-34_-103
 w 0 copper P_-50_-98 P_-55_-103
 w 0 copper P_-58_-98 P_-63_-93
-w 0 copper P_-63_-115 P_-64_-122
 w 0 copper P_-50_-80 P_-54_-74
 w 0 copper P_-25_-93 P_-32_-90
+w 0 copper P_-58_-127 P_-64_-122
+w 0 copper P_-63_-101 P_-63_-109
 w 0 copper P_-32_-90 P_-34_-98
 e k1 fast-inserter -27,-95 W connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"processing-unit","quality":"normal"}]' logistic_condition='{"first_signal":{"name":"processing-unit"},"constant":1500,"comparator":"<"}' use_filters=true
 e k2 passive-provider-chest -26,-95
@@ -91,7 +90,6 @@ e k26 passive-provider-chest -26,-82
 e P_-25_-93 medium-electric-pole -25,-93
 e P_-25_-86 medium-electric-pole -25,-86
 e P_-57_-118 medium-electric-pole -57,-118
-e P_-63_-115 medium-electric-pole -63,-115
 e P_-63_-109 medium-electric-pole -63,-109
 e P_-63_-101 medium-electric-pole -63,-101
 e P_-63_-93 medium-electric-pole -63,-93

@@ -1,0 +1,5 @@
+-- draws what stands: ARGS x0 y0 x1 y1
+local w=ARGS.words local x0,y0,x1,y1=tonumber(w[1]),tonumber(w[2]),tonumber(w[3]),tonumber(w[4]) local s=game.surfaces.fulgora local g={}
+for _,e in pairs(s.find_entities_filtered{area={{x0,y0},{x1+1,y1+1}}}) do if e.type~='resource' and not e.type:find('robot') and e.type~='spider-leg' and e.type~='spider-vehicle' then local b=e.bounding_box for x=math.floor(b.left_top.x+.1),math.ceil(b.right_bottom.x-.1)-1 do for y=math.floor(b.left_top.y+.1),math.ceil(b.right_bottom.y-.1)-1 do local n=(e.name=='entity-ghost' and e.ghost_name or e.name) local c=({['pipe']='+',['pipe-to-ground']='u',['medium-electric-pole']='P',['inserter']='i',['fast-inserter']='i',cliff='c',['heat-pipe']='h',['transport-belt']='b'})[n] or n:sub(1,1):upper() if n:find('chest') then c='o' end g[x..','..y]=c end end end end
+local h='      ' for x=x0,x1 do h=h..(x%5==0 and tostring((-x)%100/5%2==0 and math.floor(-x/10)%10 or '^') or ' ') end rcon.print(h)
+for y=y0,y1 do local r='' for x=x0,x1 do local t=s.get_tile(x,y) r=r..(g[x..','..y] or (t.collides_with('water_tile') and '~') or '.') end rcon.print(string.format('%5d ',y)..r) end

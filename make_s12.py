@@ -7,3 +7,4 @@ for x in (-52, -48, -44, -40): a.ins(x, -84, "S", **limit("automation-science-pa
 a.pole((-46, -98)); a.write()
 s = Lay("_slot_chem56"); slot(s, -56, recipe="chemical-plant", stock=6, bar=3, out=STORE, pipe=20); s.write()
 b = Lay("s12b_eeu"); b.ins(-49, -128, "N", **limit("electric-engine-unit", 300)); b.add(PASS, -31, -115); b.write()
+c = Lay("s12c_rf"); c.add(PASS, -55, -122, bar=48); c.add(PASS, -43, -122, bar=48); c.write()

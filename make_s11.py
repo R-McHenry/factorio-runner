@@ -1,6 +1,7 @@
 """s11: a hands that take stock off the ring's east side, each up to its limit; b the rocket silo and its feeds; slot files for the silo."""
 from lib import *
 from make_s1 import slot
+POLES.pop("P_-63_-115", None)      # stands where the silo goes: a later paste that listed it would order the silo out
 a = Lay("s11a_stock")
 TAKE = [("processing-unit", 1500), ("low-density-structure", 1500), ("steel-plate", 1300), ("concrete", 1300), ("holmium-ore", 400), None, ("battery", 400), ("stone", 200), ("advanced-circuit", 500), ("copper-cable", 1500),
         ("solid-fuel", 1000), ("ice", 400), ("copper-plate", 400), ("iron-plate", 800)]
@@ -8,7 +9,6 @@ for i, t in enumerate(TAKE):
     if t: a.ins(-27, -95 + i, "W", FAST, only=t[0], **limit(*t)); a.add(PASS, -26, -95 + i)
 a.pole((-25, -93), (-25, -86)); a.write()
 # the silo stands where the kit's six solar panels and eight of the accumulators were: the plan takes those and one pole away first
-POLES.pop("P_-63_-115", None)
 b = Lay("s11b_silo"); X, Y = -62, -115
 for y in range(-118, -106, 2): b.add("accumulator", -68, y)
 b.pole((-67, -112), (-67, -118))
