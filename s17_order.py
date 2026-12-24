@@ -1,7 +1,7 @@
 """Stage 17: the same goals as 15 and 16 in the order that holds. Builders and carriers first, the railway's flaws out, guns that need no rounds,
 and only then the silo, the platform and space science. Runs from s15a (33:01), when every gun was full and no nest stood near."""
 from s16_space import *
-LEARN17 = ["laser-turret", "inserter-capacity-bonus-2", "worker-robots-storage-1", "electric-energy-distribution-2", "logistic-system", "mining-productivity-2", "inserter-capacity-bonus-3", "braking-force-1", "effect-transmission", "automation-3", "low-density-structure", "braking-force-2", "energy-weapons-damage-1", "space-platform-thruster"]
+LEARN17 = ["laser-turret", "inserter-capacity-bonus-2", "worker-robots-storage-1", "electric-energy-distribution-2", "inserter-capacity-bonus-3", "logistic-system", "mining-productivity-2", "braking-force-1", "effect-transmission", "automation-3", "low-density-structure", "braking-force-2", "space-platform-thruster"]
 def begin17(name):
     r, sp, w, g = begin15(name); r.agenda = list(LEARN17); r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study(); g.every = 10 * MIN; Workshop.RAW = Workshop.RAW - {"piercing-rounds-magazine"}
     if name != "s15a": g.sheets["depots"] = depot_yard; g.road = g.road + ROAD_D; g.sites += [(375, 100), (375, 160)]

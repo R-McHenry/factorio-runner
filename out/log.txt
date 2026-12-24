@@ -8174,3 +8174,88 @@
 36:56:11  quad 1: 4 machines -> fast-inserter, up to 26
 36:56:51  quad 1: 4 machines -> inserter, up to 13
 36:57:31  quad 1: 4 machines -> transport-belt, up to 144
+37:07:31  quad 1: 4 machines -> piercing-rounds-magazine, up to 812
+37:07:31  bench 0: transport-belt -> space-platform-foundation, up to 62
+37:07:31  town 1 lacks 3 {'transport-belt': 3}
+37:07:31  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+37:07:31    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+37:07:31  north lacks 1 {'electric-mining-drill': 1}
+37:07:31  lay north import 0 entities 1 ghosts 0 revived 0 bad 0
+37:07:31    REFUSED by the ground: 1 [('electric-mining-drill', 521.5, -76.5, 8)]
+37:07:31  turrets ask for rounds: 0
+37:07:31  to bring {'big-electric-pole': 2, 'transport-belt': 71, 'inserter': 5, 'medium-electric-pole': 13, 'electric-furnace': 12, 'fast-inserter': 12, 'electric-mining-drill': 13, 'piercing-rounds-magazine': 26}
+37:07:31  bench 0: space-platform-foundation -> piercing-rounds-magazine, up to 492
+37:09:31  quad 1: 4 machines -> advanced-circuit, up to 102
+37:09:31  bench 0: piercing-rounds-magazine -> advanced-circuit, up to 102
+37:15:31  quad 1: 4 machines -> electric-furnace, up to 26
+37:15:31  bench 0: advanced-circuit -> electric-furnace, up to 26
+37:21:31  quad 1: 4 machines -> laser-turret, up to 7
+37:21:31  bench 0: electric-furnace -> laser-turret, up to 7
+37:26:11  quad 1: 4 machines -> advanced-circuit, up to 87
+37:26:51  bench 0: laser-turret -> electric-furnace, up to 26
+37:30:11  ok: parts to mend
+37:30:14  spider: asked 1
+37:31:34  ok: spider loaded
+37:34:25  after mending {}
+37:35:05  quad 1: 4 machines -> piercing-rounds-magazine, up to 552
+37:35:05  bench 0: electric-furnace -> space-platform-foundation, up to 62
+37:41:05  quad 1: 4 machines -> grenade, up to 52
+37:41:05  bench 0: space-platform-foundation -> firearm-magazine, up to 240
+37:44:28  spider: asked 1
+37:54:28  GAVE UP waiting: spider loaded
+37:54:28  spider lacks {'rocket': 400}
+37:54:28  strike at (360, -180) 16 spawners and worms, rockets 402 health 3000
+37:54:54  lay a stand at 305,-162 import 0 entities 16 ghosts 16 revived 0 bad 0
+37:55:24  GAVE UP waiting: 
+37:56:34  struck (360, -180) rockets 153 health 2783 in 126 s
+37:57:29  too big for the spider: (54, 115) 26
+37:57:29  too big for the spider: (152, -158) 22
+37:57:29  too big for the spider: (-63, -67) 25
+37:57:32  spider: asked 1
+38:07:32  GAVE UP waiting: spider loaded
+38:07:32  spider lacks {'rocket': 203}
+38:07:32  strike at (622, -130) 15 spawners and worms, rockets 203 health 3000
+38:08:18  lay a stand at 579,-111 import 0 entities 16 ghosts 16 revived 0 bad 0
+38:08:48  GAVE UP waiting: 
+38:09:42  the nest stands, 15 -> 9 (622, -130) rockets 18 health 2015 in 130 s
+38:10:50  hunt over: 1 nests struck, 33 spawners left in reach, rockets 32
+38:10:50  town 1 lacks 3 {'transport-belt': 3}
+38:10:50  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+38:10:50    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+38:10:50  north lacks 1 {'electric-mining-drill': 1}
+38:10:50  lay north import 0 entities 1 ghosts 0 revived 0 bad 0
+38:10:50    REFUSED by the ground: 1 [('electric-mining-drill', 521.5, -76.5, 8)]
+38:10:50  turrets ask for rounds: 0
+38:10:50  to bring {'gun-turret': 2, 'electric-mining-drill': 9, 'transport-belt': 22, 'medium-electric-pole': 3, 'piercing-rounds-magazine': 42}
+38:10:50  ok: parts to mend
+38:10:53  spider: asked 1
+38:12:03  ok: spider loaded
+38:14:02  after mending {}
+38:14:42  quad 1: 4 machines -> rocket, up to 402
+38:14:42  bench 0: firearm-magazine -> piercing-rounds-magazine, up to 552
+38:20:42  quad 1: 4 machines -> piercing-rounds-magazine, up to 552
+38:20:42  bench 0: piercing-rounds-magazine -> military-science-pack, up to 103
+38:24:02  town 1 lacks 3 {'transport-belt': 3}
+38:24:02  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+38:24:02    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+38:24:02  north lacks 1 {'electric-mining-drill': 1}
+38:24:02  lay north import 0 entities 1 ghosts 0 revived 0 bad 0
+38:24:02    REFUSED by the ground: 1 [('electric-mining-drill', 521.5, -76.5, 8)]
+38:24:02  turrets ask for rounds: 0
+38:24:02  to bring {'piercing-rounds-magazine': 20}
+38:24:02  ok: parts to mend
+38:24:05  spider: asked 1
+38:24:35  ok: spider loaded
+38:26:10  after mending {}
+38:26:50  quad 1: 4 machines -> laser-turret, up to 20
+38:26:50  bench 0: military-science-pack -> firearm-magazine, up to 334
+38:32:50  quad 1: 4 machines -> rocket, up to 402
+38:34:50  quad 1: 4 machines -> space-platform-foundation, up to 62
+38:36:10  town 1 lacks 3 {'transport-belt': 3}
+38:36:10  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+38:36:10    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+38:36:10  north lacks 1 {'electric-mining-drill': 1}
+38:36:10  lay north import 0 entities 1 ghosts 0 revived 0 bad 0
+38:36:10    REFUSED by the ground: 1 [('electric-mining-drill', 521.5, -76.5, 8)]
+38:36:10  turrets ask for rounds: 0
+38:37:30  quad 1: 4 machines -> laser-turret, up to 17

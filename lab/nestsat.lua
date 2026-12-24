@@ -1,0 +1,1 @@
+local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type={'unit-spawner','turret'},force='enemy',area={{100,60},{460,320}}}) do o[#o+1]=(e.type=='turret' and 'w' or 's')..math.floor(e.position.x)..','..math.floor(e.position.y) end rcon.print(#o..': '..table.concat(o,' '))
