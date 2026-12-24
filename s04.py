@@ -35,7 +35,13 @@ on keep repeat 1m when alert no-research do research automation-2 logistics engi
   c: paste out/labs2.fkp @0,0 ghosts force
   d: paste out/red2.fkp @0,0 ghosts force
   e: paste out/stone.fkp @0,0 ghosts force
-  decon 5,25,11,31
+  decon 5,25,11,26
+  decon 5,27,6,27
+  decon 8,27,11,27
+  decon 5,28,11,28
+  decon 5,29,8,29
+  decon 10,29,11,29
+  decon 5,30,11,31
   at +30s
   f: paste out/steel.fkp @0,0 ghosts force
   when built a and built b and built c and built d and built e and built f
