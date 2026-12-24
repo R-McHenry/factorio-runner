@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/wW_cargo_landing_pad_0 inserter 112,38 E
+e +w/wW_cargo_landing_pad_1 assembling-machine-2 110,38 recipe=cargo-landing-pad
+e +w/wW_cargo_landing_pad_2 inserter 110,36 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"cargo-landing-pad"},"comparator":"<","constant":1}'

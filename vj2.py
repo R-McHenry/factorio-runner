@@ -7,6 +7,7 @@ root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 def fk(line):
     a = line.split(); a = [x.replace("out/", "challenge/out/") if x.startswith("out/") else x for x in a]
     print(line.strip()); print("  " + (subprocess.run([sys.executable, "-m", "fk", *a, "--sim", "--folder", ".game/replay"], cwd=root, capture_output=True, text=True).stdout.strip().splitlines() or ["-"])[-1][:150])
+FULL = {}
 for l in vjob(side, item, n, extra, base=V5, name="w", machine="assembling-machine-2") + ["  paste out/town_poles_b.fkp @0,0 ghosts on vulcanus"]:
     if l.strip().startswith("at "): time.sleep(2.5)
     else: fk(l)
