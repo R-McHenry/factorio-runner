@@ -3,7 +3,7 @@ python challenge/defend.py MINUTES [WIDTH]     the drawing is taken from s42, s4
 import sys; sys.path[:0]=['challenge/seed','challenge/lib','challenge','.']
 from cluster import *; from g import *; import os, json, math
 import pierce, mall
-PIERCE=int(os.environ.get("PIERCE","6"))
+PIERCE=int(os.environ.get("PIERCE","70"))
 F='challenge/defence.json'
 def drawing():
     """line and forts, drawn on bare ground as they were laid"""
@@ -34,7 +34,7 @@ if __name__=='__main__':
         import subprocess
         if i%2==0: subprocess.run([sys.executable,'challenge/lib/flush.py'],stdout=subprocess.DEVNULL)
         print(g.lua(STEP%('false' if os.environ.get('KEEP') else 'true',json.dumps(D),w)).strip(),flush=True)
-        if i%4==0: print(pierce.swap(g,PIERCE)); queue(g)
+        if i%2==0: print(pierce.swap(g,PIERCE)); queue(g)
         if i%4==3: print(bridge(g))
         run(g,1)
         if guard(g)<1500: print('!!! coal: stopped'); break
