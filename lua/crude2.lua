@@ -1,0 +1,2 @@
+local s = game.surfaces.nauvis local o = {} for _, e in pairs(s.find_entities_filtered{type = {"pipe", "pipe-to-ground"}, force = "player"}) do local f = e.get_fluid(1) if f and f.name == "crude-oil" then o[#o + 1] = {e.position.x, e.position.y, f.amount, e.get_fluid_segment_id(1)} end end
+table.sort(o, function(a, b) return a[1] + a[2] < b[1] + b[2] end) for i = 1, #o, 12 do local q = o[i] rcon.print(string.format("%.1f,%.1f %.2f seg %s", q[1], q[2], q[3], tostring(q[4]))) end

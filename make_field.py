@@ -19,8 +19,10 @@ pipe([(18, -12)]); under(18, -13, 0, -1, 20); pipe([(18, -33)]); under(19, -33, 
 for (x, y), d in (((176, 236), "E"), ((176, 241), "E"), ((186, 234), "W"), ((186, 240), "W"), ((192, 238), "W"), ((168, 239), "E"), ((173, 244), "N")): L.put("pumpjack", x, y, d, tag="field.well")
 pipe([(TX, y) for y in range(234, 242)]); pipe([(x, 235) for x in (178, 179, 180, 182, 183, 184)]); pipe([(x, 240) for x in (178, 179, 180)]); pipe([(x, 241) for x in (182, 183, 184)])
 pipe([(190, y) for y in (239, 238, 237)] + [(x, 237) for x in range(189, TX, -1)]); pipe([(x, 238) for x in range(170, TX)] + [(174, y) for y in (239, 240, 241, 242)])
+# an east or west pumpjack's mouth is at (2, 1) or (-2, -1) in this version, not at (2, -1) and (-2, 1): five wells stood full and gave nothing until hour 45
+pipe([(170, 239), (170, 240), (178, 237), (178, 241), (178, 242), (184, 234), (184, 233), (184, 240), (184, 239)])
 for y in (23, 71, 119, 167, 215): L.put("roboport", 177, y, tag="field.port")
-L.line((180, 20), (180, 232), tag="field.line"); L.line((169, 44), (180, 45), tag="field.line"); [L.pole(*q, tag="field.line") for q in ((178, 237), (183, 238), (189, 238 + 1), (171, 240))]
+L.line((180, 20), (180, 232), tag="field.line"); L.line((169, 44), (180, 45), tag="field.line"); [L.pole(*q, tag="field.line") for q in ((179, 237), (183, 238), (189, 238 + 1), (171, 240))]
 # coal: the strips beside the black ring are dug out at hour 33; twelve drills in the middle of the field, one belt, a gate onto the ring
 CX, CY = 41, 65
 for p in (42, 49, 56):

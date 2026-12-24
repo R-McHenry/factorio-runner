@@ -1,0 +1,1 @@
+local e = game.surfaces.nauvis.find_entities_filtered{name = ARGS.words[1], force = "player"}[1] local h = e.help() for l in h:gmatch("[^\n]+") do if l:lower():find(ARGS.words[2]) then rcon.print(l) end end
