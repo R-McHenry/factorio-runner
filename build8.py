@@ -1,0 +1,16 @@
+# ==== p12: what the first planet needs from home: barrels, refined concrete, carbon, robots
+W.flush()
+g = 'kitworks'
+W.add(g, 'pipe', 41, -57); W.add(g, A2, 43, -57, 'W', recipe='lubricant-barrel'); hand(g, 45, -57, 'E'); W.add(g, 'requester-chest', 46, -57, **reqs(barrel=5))
+hand(g, 43, -59, 'S', **limit('lubricant-barrel', 10)); W.add(g, 'passive-provider-chest', 43, -60)
+W.add(g, 'pipe', 41, -47); W.add(g, A2, 43, -47, 'W', recipe='sulfuric-acid-barrel'); hand(g, 45, -47, 'E'); W.add(g, 'requester-chest', 46, -47, **reqs(barrel=20))
+hand(g, 43, -45, 'N', **limit('sulfuric-acid-barrel', 150)); W.add(g, 'passive-provider-chest', 43, -44)
+hand(g, 38, -42, 'S', **limit('coal', 400)); W.add(g, 'passive-provider-chest', 38, -43)
+W.add(g, 'pipe', 28, -46); W.add(g, 'chemical-plant', 29, -48, 'S', recipe='carbon'); hand(g, 29, -50, 'N'); W.add(g, 'requester-chest', 29, -51, **reqs(coal=60))
+hand(g, 31, -48, 'W', **limit('carbon', 1000)); W.add(g, 'passive-provider-chest', 32, -48)
+W.add(g, 'pipe-to-ground', 46, -38, 'S'); W.add(g, 'pipe-to-ground', 46, -42, 'N'); W.add(g, 'pipe', 46, -43); W.add(g, A2, 48, -43, 'W', recipe='refined-concrete')
+hand(g, 50, -43, 'E'); W.add(g, 'requester-chest', 51, -43, **reqs(steel_plate=5, iron_stick=60, concrete=80)); hand(g, 48, -45, 'S', **limit('refined-concrete', 250)); W.add(g, 'passive-provider-chest', 48, -46)
+W.autopole(g)
+job('job_barrel', R4, 'S', 'barrel', 60, mach=A2); job('job_store', R4, 'S', 'storage-chest', 6); job('job_con', R4, 'S', 'construction-robot', 24, mach=A2); job('job_log', R4, 'E', 'logistic-robot', 30, mach=A2)
+job('job_solarc', R4, 'W', 'solar-panel', 60, mach=A2); job('job_askb', R4, 'W', 'requester-chest', 20); job('job_giveb', R4, 'E', 'passive-provider-chest', 30); job('job_bigpole', R4, 'E', 'big-electric-pole', 10)
+job('job_chestS', R4, 'S', 'steel-chest', 12, mach=A2)

@@ -1,0 +1,26 @@
+# (goes on from p11 stopped and saved as s11a) chests first, then what Vulcanus needs from home
+from s11a
+on keepc repeat 30s when alert no-research do research space-platform-thruster planet-discovery-vulcanus utility-science-pack worker-robots-speed-2 research-speed-2 mining-productivity-2 planet-discovery-gleba
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
+on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48,-40 --name steel-chest
+on robs repeat 1m when have logistic-robot >= 5 do carry logistic-robot 5 in @29,-21 --name roboport
+( [ swap R4 S job_chestS
+    when have passive-provider-chest >= 12 and have requester-chest >= 12
+    swap R4 S job_barrel
+    paste out/kitworks.fkp @0,0 ghosts
+    when made barrel >= 170
+    swap R4 S job_store
+    when made storage-chest >= 6
+    swap R4 S job_con
+    when made construction-robot >= 24
+    swap R4 S job_portb
+  ]
+  [ when have passive-provider-chest >= 25
+    swap R4 E job_log
+  ]
+  [ swap R4 W job_askb
+    when have requester-chest >= 14
+    swap R4 W job_solarc
+  ]
+)
+end +700m

@@ -1,0 +1,17 @@
+# (goes on from p10 stopped at 15h44m27s and saved as s10b) circuits off the north copper, the ship put together
+from s10b
+on keepc repeat 30s when alert no-research do research space-platform-thruster planet-discovery-vulcanus utility-science-pack worker-robots-speed-2 research-speed-2 mining-productivity-2 planet-discovery-gleba
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
+on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48,-40 --name steel-chest
+on robs repeat 1m when have logistic-robot >= 5 do carry logistic-robot 5 in @29,-21 --name roboport
+decon 20,-102,20,-102
+decon 20,-99,20,-99
+decon 20,-90,20,-90
+paste out/greens.fkp @0,0 ghosts
+paste out/ironout.fkp @0,0 ghosts
+( [ when made passive-provider-chest >= 45
+    at +1m
+    swap R4 E job_asm2b
+  ]
+)
+end +500m

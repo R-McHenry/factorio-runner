@@ -1,0 +1,50 @@
+# (goes on from p11 stopped and saved as s11a) chests first, then what Vulcanus needs from home
+from s11a
+on keepc repeat 30s when alert no-research do research space-platform-thruster planet-discovery-vulcanus utility-science-pack worker-robots-speed-2 research-speed-2 mining-productivity-2 planet-discovery-gleba
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
+on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48,-40 --name steel-chest
+on robs repeat 1m when have logistic-robot >= 5 do carry logistic-robot 5 in @29,-21 --name roboport
+( [ decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_chestS.fkp @0,0 ghosts
+    when have passive-provider-chest >= 12 and have requester-chest >= 12
+    decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_barrel.fkp @0,0 ghosts
+    paste out/kitworks.fkp @0,0 ghosts
+    when made barrel >= 170
+    decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_store.fkp @0,0 ghosts
+    when made storage-chest >= 6
+    decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_con.fkp @0,0 ghosts
+    when made construction-robot >= 24
+    decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_portb.fkp @0,0 ghosts
+  ]
+  [ when have passive-provider-chest >= 25
+    decon 34,-4,34,-4
+    decon 35,-5,37,-3
+    decon 38,-4,38,-4
+    paste out/job_log.fkp @0,0 ghosts
+  ]
+  [ decon 32,-4,32,-4
+    decon 29,-5,31,-3
+    decon 28,-4,28,-4
+    paste out/job_askb.fkp @0,0 ghosts
+    when have requester-chest >= 14
+    decon 32,-4,32,-4
+    decon 29,-5,31,-3
+    decon 28,-4,28,-4
+    paste out/job_solarc.fkp @0,0 ghosts
+  ]
+)
+end +700m

@@ -1,0 +1,585 @@
+fkp 3 kitworks
+w 0 copper kit/10 kit/11
+w 0 copper kit/10 kit/12
+w 0 copper kit/10 plant/87
+w 0 copper kit/11 kit/12
+w 0 copper kit/11 kit/13
+w 0 copper kit/12 kit/15
+w 0 copper kit/12 kit/13
+w 0 copper kit/12 kit/14
+w 0 copper kit/13 ports/157
+w 0 copper kit/13 kit/14
+w 0 copper kit/14 kit/15
+w 0 copper kit/14 ports/157
+w 0 copper kit/14 kit/16
+w 0 copper kit/15 mall_a/117
+w 0 copper kit/15 kit/16
+w 0 copper plant/87 plant/88
+w 0 copper plant/88 plant/89
+w 0 copper plant/89 plant/90
+w 0 copper plant/90 plant/91
+w 0 copper mall_a/117 mall_a/118
+w 0 copper mall_a/117 mall_a/120
+w 0 copper mall_a/118 shop/971
+w 0 copper mall_a/118 mall_a/119
+w 0 copper mall_a/118 mall_a/120
+w 0 copper mall_a/119 sci1/749
+w 0 copper mall_a/119 ports/155
+w 0 copper mall_a/120 shop/971
+w 0 copper kiln/137 port5/1187
+w 0 copper kiln/137 lab1/152
+w 0 copper kiln/137 kiln/138
+w 0 copper kiln/137 mall_a/120
+w 0 copper kiln/138 port5/1187
+w 0 copper lab1/152 lab1/153
+w 0 copper lab1/152 lab1/154
+w 0 copper lab1/153 lab1/154
+w 0 copper lab1/153 mall_b/447
+w 0 copper lab1/154 m_belt/451
+w 0 copper lab1/154 mall_b/447
+w 0 copper lab1/154 labs2/732
+w 0 copper ports/155 ports/156
+w 0 copper ports/155 sci1/750
+w 0 copper ports/155 sci1/749
+w 0 copper ports/156 sci1/750
+w 0 copper ports/157 ports/158
+w 0 copper ports/158 ports/159
+w 0 copper fe1/170 fe_mine1/432
+w 0 copper fe1/170 fe2/786
+w 0 copper fe1/170 fe1/171
+w 0 copper co1/410 fe_main/436
+w 0 copper co1/410 steel/982
+w 0 copper co1/410 ports/159
+w 0 copper co1/410 co1/411
+w 0 copper co1/411 pipebelt/963
+w 0 copper co1/411 steel/983
+w 0 copper co1/411 co1/412
+w 0 copper co1/412 coal2/2676
+w 0 copper co1/412 co1/413
+w 0 copper co1/413 co2/416
+w 0 copper co1/414 co1/415
+w 0 copper co1/414 ports/159
+w 0 copper co1/415 fe2/787
+w 0 copper co1/415 fe1/170
+w 0 copper co1/415 fe1/171
+w 0 copper co2/416 co3/1171
+w 0 copper co2/416 coal2/2676
+w 0 copper co2/416 co3/1172
+w 0 copper fe_m1/431 ports/158
+w 0 copper fe_m1/431 ironout/3105
+w 0 copper fe_m1/431 ports/159
+w 0 copper fe_mine1/432 fe_mine1/434
+w 0 copper fe_mine1/432 fe_mine1/433
+w 0 copper fe_mine1/433 fe_mine1/435
+w 0 copper fe_mine1/433 fe_mine1/434
+w 0 copper fe_mine1/434 fe_mine2/762
+w 0 copper fe_mine1/434 fe_mine1/435
+w 0 copper fe_mine1/435 fe_mine2/761
+w 0 copper fe_main/436 pipebelt/963
+w 0 copper fe_main/436 steel/982
+w 0 copper fe_main/436 ports/159
+w 0 copper mall_b/446 ports/156
+w 0 copper mall_b/446 ports/155
+w 0 copper mall_b/447 stone/715
+w 0 copper m_belt/451 stone/715
+w 0 copper m_belt/451 mall_b/447
+w 0 copper cu1/521 cu2/856
+w 0 copper cu1/521 cu1/705
+w 0 copper cu1/521 cu_mine1/706
+w 0 copper cu1/521 cu1/522
+w 0 copper cu1/522 cu2/857
+w 0 copper cu1/522 cu1/705
+w 0 copper cu1/705 fe1/170
+w 0 copper cu_mine1/706 port4/752
+w 0 copper cu_mine1/706 cu_mine1/707
+w 0 copper cu_mine1/707 cu_mine1/709
+w 0 copper cu_mine1/707 cu_mine1/708
+w 0 copper cu_mine1/707 port4/752
+w 0 copper cu_mine1/708 cu_mine2/773
+w 0 copper cu_mine1/708 cu_mine1/709
+w 0 copper cu_mine1/709 cu_mine1/710
+w 0 copper cu_mine1/710 cu_mine2/774
+w 0 copper cu_main/711 kit/15
+w 0 copper cu_main/711 kit/16
+w 0 copper stone/715 stone/716
+w 0 copper stone/716 stone/717
+w 0 copper labs2/732 stone/715
+w 0 copper labs2/732 labs2/733
+w 0 copper labs2/732 labs3/2288
+w 0 copper labs2/733 stone/715
+w 0 copper labs2/733 labs3/2288
+w 0 copper fe_mine2/761 fe_mine2/764
+w 0 copper fe_mine2/761 fe_mine2/762
+w 0 copper fe_mine2/761 fe_mine2/763
+w 0 copper fe_mine2/762 st2_mine/2275
+w 0 copper fe_mine2/762 fe_mine2/763
+w 0 copper fe_mine2/763 st2_mine/2275
+w 0 copper fe_mine2/763 fe_mine2/764
+w 0 copper fe_mine2/763 st2_mine/2279
+w 0 copper cu_mine2/773 cu_mine2/776
+w 0 copper cu_mine2/773 st2_c/2100
+w 0 copper cu_mine2/773 st2_c/2101
+w 0 copper cu_mine2/774 cu_top/2640
+w 0 copper cu_mine2/774 cu_mine2/775
+w 0 copper cu_mine2/775 cu_top/2640
+w 0 copper cu_mine2/776 st2_c/2100
+w 0 copper fe2/786 fe2/787
+w 0 copper fe2/786 fe3/821
+w 0 copper fe2/787 fe3/822
+w 0 copper fe3/821 fe3/822
+w 0 copper cu2/856 cu2/857
+w 0 copper cu2/856 cu_mine1/706
+w 0 copper cu2/857 cu3/892
+w 0 copper cu3/891 cu_mine1/707
+w 0 copper cu3/891 cu3/892
+w 0 copper cu3/891 cu_mine1/709
+w 0 copper circ1/925 ports/158
+w 0 copper circ1/925 fe_main/436
+w 0 copper circ1/925 circ3/943
+w 0 copper circ1/925 circ2/934
+w 0 copper circ1/926 kit/13
+w 0 copper circ1/926 ports/157
+w 0 copper circ2/934 cu_main/711
+w 0 copper circ2/934 circ3/943
+w 0 copper circ3/943 circ4/952
+w 0 copper circ3/943 circ3/944
+w 0 copper circ3/944 circ4/952
+w 0 copper circ3/944 circ4/953
+w 0 copper circ4/952 circ4/953
+w 0 copper gearbelt/962 ports/158
+w 0 copper gearbelt/962 ironout/3105
+w 0 copper gearbelt/962 ports/159
+w 0 copper steel/982 steel/983
+w 0 copper co3/1171 co3/1173
+w 0 copper co3/1171 co3/1172
+w 0 copper co3/1171 coal2/2675
+w 0 copper co3/1172 co3/1173
+w 0 copper co3/1173 co3/1174
+w 0 copper co3/1173 coal2/2675
+w 0 copper co3/1174 co3/1175
+w 0 copper brick/1185 stone/716
+w 0 copper brick/1185 stone/717
+w 0 copper crude/1391 crude/1392
+w 0 copper crude/1391 kiln/138
+w 0 copper crude/1392 crude/1393
+w 0 copper crude/1393 sulfur/1394
+w 0 copper sulfur/1394 sulfur/1395
+w 0 copper sulfur/1395 sulfur/1396
+w 0 copper sulfur/1395 sulfur/1397
+w 0 copper sulfur/1396 sulfur/1397
+w 0 copper plastic/1398 plastic/1399
+w 0 copper plastic/1398 sulfur/1397
+w 0 copper redc/1429 sci1/750
+w 0 copper redc/1429 redc/1430
+w 0 copper redc/1429 sci1/749
+w 0 copper adv/1597 plastic/1399
+w 0 copper adv/1597 concrete/1773
+w 0 copper adv/1598 sulfur/1396
+w 0 copper adv/1598 sulfur/1394
+w 0 copper fuel/1609 port6/1618
+w 0 copper fuel/1609 sulfur/1396
+w 0 copper fuel/1609 sulfur/1397
+w 0 copper acid/1616 sulfur/1395
+w 0 copper acid/1616 sulfur/1396
+w 0 copper port6/1618 port6/1619
+w 0 copper port6/1619 port6/1620
+w 0 copper port6/1619 robots/1677
+w 0 copper port6/1620 silo/2311
+w 0 copper port6/1620 robots/1677
+w 0 copper parts/1676 port6/1618
+w 0 copper parts/1676 port6/1619
+w 0 copper robots/1677 robots/1678
+w 0 copper robots/1678 robots/1680
+w 0 copper robots/1678 robots/1679
+w 0 copper robots/1679 robots/1680
+w 0 copper concrete/1773 concrete/1775
+w 0 copper concrete/1773 concrete/1774
+w 0 copper concrete/1774 concrete/1775
+w 0 copper concrete/1774 fuel2/2307
+w 0 copper concrete/1775 kitworks/3134
+w 0 copper concrete/1775 fuel2/2307
+w 0 copper st2_a/1855 st2_a/1856
+w 0 copper st2_a/1855 st2_a/1890
+w 0 copper st2_a/1856 st2_a/1891
+w 0 copper st2_a/1890 st2_a/1891
+w 0 copper st2_a/1890 st2_a/1925
+w 0 copper st2_a/1891 st2_a/1926
+w 0 copper st2_a/1925 st2_mine/2280
+w 0 copper st2_a/1925 st2_a/1926
+w 0 copper st2_a/1926 st2_mine/2280
+w 0 copper st2_c/2030 st2_c/2065
+w 0 copper st2_c/2030 st2_c/2031
+w 0 copper st2_c/2030 st2_mine/2280
+w 0 copper st2_c/2031 st2_c/2066
+w 0 copper st2_c/2065 st2_c/2100
+w 0 copper st2_c/2065 st2_c/2066
+w 0 copper st2_c/2100 st2_c/2101
+w 0 copper st2_mine/2275 st2_mine/2279
+w 0 copper st2_mine/2277 st2_mine/2278
+w 0 copper silo/2311 silo/2312
+w 0 copper silo/2311 silo/2313
+w 0 copper silo/2312 silo/2313
+w 0 copper fe_mine3/2361 st2_mine/2275
+w 0 copper fe_mine3/2361 fe_west/2607
+w 0 copper fe_mine3/2361 st2_mine/2279
+w 0 copper fe_west/2590 fe_west/2591
+w 0 copper fe_west/2590 st2_a/1925
+w 0 copper fe_west/2591 fe_west/2592
+w 0 copper fe_west/2592 fe_west/2593
+w 0 copper fe_west/2593 fe_west/2594
+w 0 copper fe_west/2594 fe_west/2595
+w 0 copper fe_west/2595 fe_west/2596
+w 0 copper fe_west/2596 fe_west/2597
+w 0 copper fe_west/2597 fe_west/2598
+w 0 copper fe_west/2598 fe_west/2599
+w 0 copper fe_west/2599 fe_west/2600
+w 0 copper fe_west/2600 fe_west/2601
+w 0 copper fe_west/2601 fe_west/2602
+w 0 copper fe_west/2602 fe_west/2603
+w 0 copper fe_west/2602 fe_west/2605
+w 0 copper fe_west/2602 fe_west/2604
+w 0 copper fe_west/2603 fe_west/2606
+w 0 copper fe_west/2604 fe_west/2605
+w 0 copper fe_west/2605 fe_west/2606
+w 0 copper fe_west/2607 st2_mine/2277
+w 0 copper fe_west/2607 st2_mine/2278
+w 0 copper cu_smelt/2799 cu_smelt/2800
+w 0 copper cu_smelt/2799 silo/2313
+w 0 copper cu_smelt/2800 greens/3030
+w 0 copper cu_smelt/2800 cu_smelt/2801
+w 0 copper cu_smelt/2801 cu_smelt/2807
+w 0 copper cu_smelt/2801 cu_smelt/2802
+w 0 copper cu_smelt/2801 cu_smelt/2808
+w 0 copper cu_smelt/2801 greens/3030
+w 0 copper cu_smelt/2802 greens/3029
+w 0 copper cu_smelt/2802 cu_smelt/2806
+w 0 copper cu_smelt/2802 cu_smelt/2803
+w 0 copper cu_smelt/2803 greens/3028
+w 0 copper cu_smelt/2803 cu_smelt/2806
+w 0 copper cu_smelt/2803 cu_smelt/2810
+w 0 copper cu_smelt/2806 cu_smelt/2807
+w 0 copper cu_smelt/2806 ldsworks/2952
+w 0 copper cu_smelt/2806 cu_smelt/2810
+w 0 copper cu_north/2917 cu_smelt/2803
+w 0 copper cu_north/2917 cu_north/2918
+w 0 copper cu_north/2918 cu_north/2919
+w 0 copper cu_north/2919 cu_north/2920
+w 0 copper cu_north/2920 cu_north/2921
+w 0 copper cu_north/2921 cu_north/2922
+w 0 copper cu_north/2922 cu_north/2923
+w 0 copper cu_north/2923 cu_north/2924
+w 0 copper cu_north/2924 cu_north/2925
+w 0 copper cu_north/2925 cu_north/2926
+w 0 copper cu_north/2926 cu_north/2927
+w 0 copper cu_north/2927 cu_north/2928
+w 0 copper cu_north/2928 cu_north/2933
+w 0 copper cu_north/2928 cu_north/2929
+w 0 copper cu_north/2929 cu_north/2933
+w 0 copper cu_north/2929 cu_north/2930
+w 0 copper cu_north/2930 cu_north/2931
+w 0 copper cu_north/2930 cu_north/2932
+w 0 copper cu_north/2931 cu_north/2932
+w 0 copper cu_north/2931 cu_north/2934
+w 0 copper cu_north/2932 cu_north/2934
+w 0 copper ldsworks/2952 ldsworks/2953
+w 0 copper ldsworks/2953 ldsworks/2954
+w 0 copper ldsworks/2953 ldsworks/2955
+w 0 copper ldsworks/2954 ldsworks/2955
+w 0 copper engworks/2990 ldsworks/2954
+w 0 copper engworks/2990 engworks/2991
+w 0 copper engworks/2991 engworks/2993
+w 0 copper engworks/2991 engworks/2992
+w 0 copper engworks/2992 engworks/2993
+w 0 copper blueworks/2994 engworks/2993
+w 0 copper blueworks/2994 blueworks/2995
+w 0 copper labs4/3021 ldsworks/2954
+w 0 copper labs4/3021 labs4/3022
+w 0 copper labs4/3022 labs4/3023
+w 0 copper labs4/3023 labs4/3025
+w 0 copper labs4/3023 labs4/3024
+w 0 copper labs4/3024 labs4/3027
+w 0 copper labs4/3024 labs4/3026
+w 0 copper labs4/3026 labs4/3027
+w 0 copper greens/3028 greens/3096
+w 0 copper greens/3028 greens/3029
+w 0 copper greens/3028 greens/3092
+w 0 copper greens/3028 greens/3087
+w 0 copper greens/3029 greens/3094
+w 0 copper greens/3029 greens/3087
+w 0 copper greens/3029 greens/3090
+w 0 copper greens/3030 greens/3095
+w 0 copper greens/3030 greens/3091
+w 0 copper greens/3087 greens/3089
+w 0 copper greens/3087 greens/3090
+w 0 copper greens/3087 greens/3088
+w 0 copper greens/3088 greens/3093
+w 0 copper greens/3088 greens/3091
+w 0 copper greens/3090 greens/3092
+w 0 copper greens/3090 greens/3094
+w 0 copper greens/3091 greens/3093
+w 0 copper greens/3091 greens/3095
+w 0 copper greens/3092 greens/3096
+w 0 copper kitworks/3134 kitworks/3138
+w 0 copper kitworks/3134 kitworks/3137
+w 0 copper kitworks/3135 robots/1680
+w 0 copper kitworks/3135 robots/1677
+w 0 copper kitworks/3136 robots/1678
+w 0 copper kitworks/3136 robots/1679
+w 0 copper kitworks/3137 kitworks/3138
+e kit/10 medium-electric-pole 8,11
+e kit/11 medium-electric-pole 10,14
+e kit/12 medium-electric-pole 14,14
+e kit/13 medium-electric-pole 10,18
+e kit/14 medium-electric-pole 14,18
+e kit/15 medium-electric-pole 21,13
+e kit/16 medium-electric-pole 21,17
+e plant/87 medium-electric-pole 0,8
+e plant/88 medium-electric-pole -6,6
+e plant/89 medium-electric-pole -12,1
+e plant/90 medium-electric-pole -12,-7
+e plant/91 medium-electric-pole -12,-11
+e mall_a/117 medium-electric-pole 25,5
+e mall_a/118 medium-electric-pole 31,5
+e mall_a/119 medium-electric-pole 35,10
+e mall_a/120 medium-electric-pole 25,0
+e kiln/137 medium-electric-pole 25,-9
+e kiln/138 medium-electric-pole 22,-13
+e lab1/152 medium-electric-pole 33,-8
+e lab1/153 medium-electric-pole 38,-8
+e lab1/154 medium-electric-pole 41,-8
+e ports/155 medium-electric-pole 43,10
+e ports/156 medium-electric-pole 47,10
+e ports/157 medium-electric-pole 10,25
+e ports/158 medium-electric-pole 10,33
+e ports/159 medium-electric-pole 10,39
+e fe1/170 medium-electric-pole -11,53
+e fe1/171 medium-electric-pole -6,53
+e co1/410 medium-electric-pole 18,42
+e co1/411 medium-electric-pole 26,45
+e co1/412 medium-electric-pole 32,48
+e co1/413 medium-electric-pole 32,52
+e co1/414 medium-electric-pole 3,44
+e co1/415 medium-electric-pole -3,50
+e co2/416 medium-electric-pole 41,52
+e fe_m1/431 medium-electric-pole 4,33
+e fe_mine1/432 medium-electric-pole -11,61
+e fe_mine1/433 medium-electric-pole -11,63
+e fe_mine1/434 medium-electric-pole -14,69
+e fe_mine1/435 medium-electric-pole -6,69
+e fe_main/436 medium-electric-pole 18,40
+e mall_b/446 medium-electric-pole 42,4
+e mall_b/447 medium-electric-pole 41,-6
+e m_belt/451 medium-electric-pole 41,-5
+e cu1/521 medium-electric-pole -26,53
+e cu1/522 medium-electric-pole -21,53
+e cu1/705 medium-electric-pole -18,53
+e cu_mine1/706 medium-electric-pole -31,46
+e cu_mine1/707 medium-electric-pole -34,38
+e cu_mine1/708 medium-electric-pole -40,38
+e cu_mine1/709 medium-electric-pole -34,34
+e cu_mine1/710 medium-electric-pole -40,28
+e cu_main/711 medium-electric-pole 21,22
+e stone/715 medium-electric-pole 49,-6
+e stone/716 medium-electric-pole 58,-6
+e stone/717 medium-electric-pole 62,-6
+e labs2/732 medium-electric-pole 48,-12
+e labs2/733 medium-electric-pole 48,-13
+e sci1/749 medium-electric-pole 37,16
+e sci1/750 medium-electric-pole 42,11
+e port4/752 medium-electric-pole -36,46
+e fe_mine2/761 medium-electric-pole -6,78
+e fe_mine2/762 medium-electric-pole -14,78
+e fe_mine2/763 medium-electric-pole -14,81
+e fe_mine2/764 medium-electric-pole -6,81
+e cu_mine2/773 medium-electric-pole -49,38
+e cu_mine2/774 medium-electric-pole -49,28
+e cu_mine2/775 medium-electric-pole -52,28
+e cu_mine2/776 medium-electric-pole -52,38
+e fe2/786 medium-electric-pole -11,44
+e fe2/787 medium-electric-pole -6,44
+e fe3/821 medium-electric-pole -11,35
+e fe3/822 medium-electric-pole -6,35
+e cu2/856 medium-electric-pole -26,44
+e cu2/857 medium-electric-pole -21,44
+e cu3/891 medium-electric-pole -26,35
+e cu3/892 medium-electric-pole -21,35
+e circ1/925 medium-electric-pole 17,34
+e circ1/926 medium-electric-pole 11,25
+e circ2/934 medium-electric-pole 18,30
+e circ3/943 medium-electric-pole 24,30
+e circ3/944 medium-electric-pole 28,32
+e circ4/952 medium-electric-pole 30,32
+e circ4/953 medium-electric-pole 30,30
+e gearbelt/962 medium-electric-pole 11,39
+e pipebelt/963 medium-electric-pole 26,40
+e shop/971 medium-electric-pole 31,-1
+e steel/982 medium-electric-pole 17,48
+e steel/983 medium-electric-pole 22,48
+e co3/1171 medium-electric-pole 47,54
+e co3/1172 medium-electric-pole 47,57
+e co3/1173 medium-electric-pole 51,50
+e co3/1174 medium-electric-pole 57,54
+e co3/1175 medium-electric-pole 57,57
+e brick/1185 medium-electric-pole 58,-12
+e port5/1187 medium-electric-pole 24,-17
+e crude/1391 medium-electric-pole 15,-12
+e crude/1392 medium-electric-pole 10,-12
+e crude/1393 medium-electric-pole 7,-19
+e sulfur/1394 medium-electric-pole 9,-27
+e sulfur/1395 medium-electric-pole 15,-33
+e sulfur/1396 medium-electric-pole 15,-35
+e sulfur/1397 medium-electric-pole 15,-37
+e plastic/1398 medium-electric-pole 24,-37
+e plastic/1399 medium-electric-pole 26,-35
+e redc/1429 medium-electric-pole 43,18
+e redc/1430 medium-electric-pole 47,22
+e adv/1597 medium-electric-pole 34,-35
+e adv/1598 medium-electric-pole 6,-35
+e fuel/1609 medium-electric-pole 15,-41
+e acid/1616 medium-electric-pole 16,-35
+e port6/1618 medium-electric-pole 18,-49
+e port6/1619 medium-electric-pole 23,-56
+e port6/1620 medium-electric-pole 24,-58
+e parts/1676 medium-electric-pole 18,-50
+e robots/1677 medium-electric-pole 31,-56
+e robots/1678 medium-electric-pole 37,-54
+e robots/1679 medium-electric-pole 40,-55
+e robots/1680 medium-electric-pole 36,-51
+e concrete/1773 medium-electric-pole 42,-35
+e concrete/1774 medium-electric-pole 44,-35
+e concrete/1775 medium-electric-pole 45,-36
+e st2_a/1855 medium-electric-pole -50,95
+e st2_a/1856 medium-electric-pole -45,95
+e st2_a/1890 medium-electric-pole -50,86
+e st2_a/1891 medium-electric-pole -45,86
+e st2_a/1925 medium-electric-pole -50,77
+e st2_a/1926 medium-electric-pole -45,77
+e st2_c/2030 medium-electric-pole -50,64
+e st2_c/2031 medium-electric-pole -45,64
+e st2_c/2065 medium-electric-pole -50,55
+e st2_c/2066 medium-electric-pole -45,55
+e st2_c/2100 medium-electric-pole -50,46
+e st2_c/2101 medium-electric-pole -45,46
+e st2_mine/2275 medium-electric-pole -21,78
+e st2_mine/2277 medium-electric-pole -31,74
+e st2_mine/2278 medium-electric-pole -31,80
+e st2_mine/2279 medium-electric-pole -21,80
+e st2_mine/2280 medium-electric-pole -50,71
+e labs3/2288 medium-electric-pole 48,-17
+e fuel2/2307 medium-electric-pole 50,-30
+e silo/2311 medium-electric-pole 17,-63
+e silo/2312 medium-electric-pole 15,-63
+e silo/2313 medium-electric-pole 15,-67
+e fe_mine3/2361 medium-electric-pole -22,81
+e fe_west/2590 medium-electric-pole -58,77
+e fe_west/2591 medium-electric-pole -66,77
+e fe_west/2592 medium-electric-pole -74,77
+e fe_west/2593 medium-electric-pole -82,77
+e fe_west/2594 medium-electric-pole -90,77
+e fe_west/2595 medium-electric-pole -98,77
+e fe_west/2596 medium-electric-pole -106,77
+e fe_west/2597 medium-electric-pole -114,77
+e fe_west/2598 medium-electric-pole -122,77
+e fe_west/2599 medium-electric-pole -130,77
+e fe_west/2600 medium-electric-pole -138,77
+e fe_west/2601 medium-electric-pole -140,77
+e fe_west/2602 medium-electric-pole -147,78
+e fe_west/2603 medium-electric-pole -147,85
+e fe_west/2604 medium-electric-pole -151,71
+e fe_west/2605 medium-electric-pole -151,78
+e fe_west/2606 medium-electric-pole -151,85
+e fe_west/2607 medium-electric-pole -30,80
+e cu_top/2640 medium-electric-pole -53,28
+e coal2/2675 medium-electric-pole 49,49
+e coal2/2676 medium-electric-pole 40,46
+e cu_smelt/2799 medium-electric-pole 18,-75
+e cu_smelt/2800 medium-electric-pole 20,-83
+e cu_smelt/2801 medium-electric-pole 26,-89
+e cu_smelt/2802 medium-electric-pole 26,-98
+e cu_smelt/2803 medium-electric-pole 26,-103
+e cu_smelt/2806 medium-electric-pole 34,-99
+e cu_smelt/2807 medium-electric-pole 34,-90
+e cu_smelt/2808 medium-electric-pole 26,-91
+e cu_smelt/2810 medium-electric-pole 34,-102
+e cu_north/2917 medium-electric-pole 26,-111
+e cu_north/2918 medium-electric-pole 26,-119
+e cu_north/2919 medium-electric-pole 26,-127
+e cu_north/2920 medium-electric-pole 26,-135
+e cu_north/2921 medium-electric-pole 26,-143
+e cu_north/2922 medium-electric-pole 26,-151
+e cu_north/2923 medium-electric-pole 26,-159
+e cu_north/2924 medium-electric-pole 26,-167
+e cu_north/2925 medium-electric-pole 26,-175
+e cu_north/2926 medium-electric-pole 26,-183
+e cu_north/2927 medium-electric-pole 26,-191
+e cu_north/2928 medium-electric-pole 26,-199
+e cu_north/2929 medium-electric-pole 26,-202
+e cu_north/2930 medium-electric-pole 26,-211
+e cu_north/2931 medium-electric-pole 26,-218
+e cu_north/2932 medium-electric-pole 22,-211
+e cu_north/2933 medium-electric-pole 22,-202
+e cu_north/2934 medium-electric-pole 22,-218
+e ldsworks/2952 medium-electric-pole 43,-99
+e ldsworks/2953 medium-electric-pole 49,-97
+e ldsworks/2954 medium-electric-pole 52,-98
+e ldsworks/2955 medium-electric-pole 48,-94
+e engworks/2990 medium-electric-pole 52,-106
+e engworks/2991 medium-electric-pole 52,-112
+e engworks/2992 medium-electric-pole 53,-115
+e engworks/2993 medium-electric-pole 49,-111
+e blueworks/2994 medium-electric-pole 40,-111
+e blueworks/2995 medium-electric-pole 36,-115
+e labs4/3021 medium-electric-pole 58,-95
+e labs4/3022 medium-electric-pole 59,-87
+e labs4/3023 medium-electric-pole 59,-78
+e labs4/3024 medium-electric-pole 65,-77
+e labs4/3025 medium-electric-pole 55,-78
+e labs4/3026 medium-electric-pole 69,-77
+e labs4/3027 medium-electric-pole 65,-73
+e greens/3028 medium-electric-pole 20,-101
+e greens/3029 medium-electric-pole 20,-98
+e greens/3030 medium-electric-pole 20,-89
+e greens/3087 medium-electric-pole 12,-97
+e greens/3088 medium-electric-pole 10,-90
+e greens/3089 medium-electric-pole 10,-102
+e greens/3090 medium-electric-pole 16,-97
+e greens/3091 medium-electric-pole 16,-89
+e greens/3092 medium-electric-pole 16,-103
+e greens/3093 medium-electric-pole 10,-89
+e greens/3094 medium-electric-pole 16,-95
+e greens/3095 medium-electric-pole 20,-91
+e greens/3096 medium-electric-pole 20,-103
+e ironout/3105 medium-electric-pole 4,34
+e kitworks/3106 pipe 41,-57
+e kitworks/3107 assembling-machine-2 43,-57 W recipe=lubricant-barrel
+e kitworks/3108 inserter 45,-57 E
+e kitworks/3109 requester-chest 46,-57 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"barrel","quality":"normal"}],"index":1}]}'
+e kitworks/3110 inserter 43,-59 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"lubricant-barrel","type":"item"}}'
+e kitworks/3111 passive-provider-chest 43,-60
+e kitworks/3112 pipe 41,-47
+e kitworks/3113 assembling-machine-2 43,-47 W recipe=sulfuric-acid-barrel
+e kitworks/3114 inserter 45,-47 E
+e kitworks/3115 requester-chest 46,-47 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"barrel","quality":"normal"}],"index":1}]}'
+e kitworks/3116 inserter 43,-45 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"sulfuric-acid-barrel","type":"item"}}'
+e kitworks/3117 passive-provider-chest 43,-44
+e kitworks/3118 inserter 38,-42 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"coal","type":"item"}}'
+e kitworks/3119 passive-provider-chest 38,-43
+e kitworks/3120 pipe 28,-46
+e kitworks/3121 chemical-plant 29,-48 S recipe=carbon
+e kitworks/3122 inserter 29,-50
+e kitworks/3123 requester-chest 29,-51 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e kitworks/3124 inserter 31,-48 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"carbon","type":"item"}}'
+e kitworks/3125 passive-provider-chest 32,-48
+e kitworks/3126 pipe-to-ground 46,-38 S
+e kitworks/3127 pipe-to-ground 46,-42
+e kitworks/3128 pipe 46,-43
+e kitworks/3129 assembling-machine-2 48,-43 W recipe=refined-concrete
+e kitworks/3130 inserter 50,-43 E
+e kitworks/3131 requester-chest 51,-43 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"iron-stick","quality":"normal"},{"comparator":"=","count":80,"index":3,"name":"concrete","quality":"normal"}],"index":1}]}'
+e kitworks/3132 inserter 48,-45 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"refined-concrete","type":"item"}}'
+e kitworks/3133 passive-provider-chest 48,-46
+e kitworks/3134 medium-electric-pole 45,-44
+e kitworks/3135 medium-electric-pole 32,-51
+e kitworks/3136 medium-electric-pole 42,-59
+e kitworks/3137 medium-electric-pole 47,-45
+e kitworks/3138 medium-electric-pole 41,-44

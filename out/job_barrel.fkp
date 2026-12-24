@@ -1,0 +1,4 @@
+fkp 3 job_barrel
+e j1 inserter 33,-3 use_filters=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]'
+e j3 assembling-machine-2 33,-1 recipe=barrel
+e j5 inserter 33,1 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"barrel","type":"item"}}'
