@@ -6,7 +6,7 @@ AM1 = ["iron-gear-wheel", "copper-cable", "electronic-circuit", "iron-stick", "p
 T1 = {"iron-gear-wheel": 40, "copper-cable": 120, "electronic-circuit": 50, "iron-stick": 10, "pipe": 20, "transport-belt": 30, "inserter": 15, "decider-combinator": 2, "constant-combinator": 1, "arithmetic-combinator": 1, "automation-science-pack": 30, "logistic-science-pack": 10}
 AM2 = ["advanced-circuit", "engine-unit", "pump", "pumpjack", "oil-refinery", "chemical-plant", "storage-tank", "electric-furnace", "inserter", "fast-inserter", "chemical-science-pack", "logistic-science-pack", "automation-science-pack"]
 T2 = {"advanced-circuit": 15, "engine-unit": 6, "inserter": 15, "chemical-science-pack": 30, "logistic-science-pack": 30, "automation-science-pack": 20}
-STONE = ["copper-plate", "iron-plate", "stone-brick", "steel-plate"]
+STONE = ["stone-brick", "steel-plate", "copper-plate", "iron-plate"]
 TS = {"copper-plate": 150, "iron-plate": 200, "stone-brick": 0, "steel-plate": 0}
 STEEL = ["steel-plate", "iron-plate", "copper-plate", "stone-brick"]
 TF = {"steel-plate": 40, "iron-plate": 200, "copper-plate": 150, "stone-brick": 10}
@@ -32,5 +32,5 @@ if __name__ == "__main__":
     targets(g, 20, stone_brick=10, steel_plate=20); b2 = BP(); B = rows(b2); stockwire(b2, B); n = count(b2)
     print(n); bring(g, {"steel-plate": 8, "stone-brick": 10}); targets(g, 5, steel_furnace=1); targets(g, 20, stone_brick=0)
     g.until("F.technologies['automation-2'].researched", 9000, 30); targets(g, 5, assembling_machine_2=1, decider_combinator=n["decider-combinator"]-int(g.lua("rcon.print(S.count_entities_filtered{name='decider-combinator'})")), constant_combinator=6, arithmetic_combinator=4)
-    g.paste(b2); tidy(g, b2); built(g, 14400, "second assembler and steel furnace"); targets(g, 5, steel_furnace=0, assembling_machine_2=0, decider_combinator=2, constant_combinator=1, arithmetic_combinator=1); targets(g, 20, steel_plate=0)
+    g.paste(b2); tidy(g, b2); targets(g, 5, steel_furnace=1, assembling_machine_2=1, decider_combinator=20, constant_combinator=4, arithmetic_combinator=4); targets(g, 20, steel_plate=20); built(g, 14400, "second assembler and steel furnace"); targets(g, 5, steel_furnace=0, assembling_machine_2=0, decider_combinator=2, constant_combinator=1, arithmetic_combinator=1); targets(g, 20, steel_plate=0)
     upgrade(g, INS_X, 20, "inserter", "fast-inserter"); g.save("s07b"); table(g, 3000, KEYS)

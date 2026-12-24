@@ -7,6 +7,9 @@ Between the two a latch passes P on once a clock turn, so a machine keeps a reci
 Behind stage 2 two filters part the recipe (to the machine) from the parts (to its request chest)."""
 from base import *
 BIG = 1000000
+# made one at a time: parts for a single run are enough to choose it, and no more are fetched
+ONES = {"assembling-machine-2", "assembling-machine-3", "steel-furnace", "electric-furnace", "pump", "pumpjack", "oil-refinery", "chemical-plant", "storage-tank", "electric-mining-drill", "beacon", "rocket-silo", "cargo-landing-pad",
+        "centrifuge", "asteroid-collector", "crusher", "thruster", "cargo-bay", "space-platform-starter-pack", "roboport", "gun-turret", "foundry", "electromagnetic-plant", "recycler", "big-mining-drill"}
 class Brain:
     def __init__(s, b): s.b, s.rows = b, {}
     def dec(s, x, y, conds, outs): return s.b.add("decider-combinator", x+.5, y+1, 0, control_behavior=decider(conds, outs))
@@ -15,7 +18,7 @@ class Brain:
         """recipes: names, best first (or (name, floor, batch)); c the machine's centre row. Returns ids."""
         b, n, oc = s.b, len(recipes), 4 if smelt else 3; R1, R2, p1, p2 = [], [], None, None
         for i, rec in enumerate(recipes):
-            name, floor, batch = rec if isinstance(rec, tuple) else (rec, 2, None)
+            name, floor, batch = rec if isinstance(rec, tuple) else (rec, 1, 1) if rec in ONES else (rec, 2, None)
             r = RECIPES[name]; k = n-1-i; x = ox-17-i
             if batch is None: batch = max(2, min(40, int(dwell_s*1.0*speed/r["t"])+1))
             batch = min([batch]+[max(1, 200//q) for q in r["ing"].values()])

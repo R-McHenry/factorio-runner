@@ -24,9 +24,12 @@ def whole():
 NEED = {"pumpjack": 1, "oil-refinery": 1, "chemical-plant": 1}
 if __name__ == "__main__":
     g = Game(sys.argv[1] if len(sys.argv) > 1 else "main"); h = Hand(g); learn(g); b = whole(); free = len(sys.argv) > 2
+    # a paste writes the target combinators anew, so what is ordered for the building is said after it
+    def order(**k): targets(g, 5, decider_combinator=10, constant_combinator=3, steel_furnace=0 if g.lua('rcon.print(S.count_entities_filtered{name="steel-furnace"})') == '1' else 1); targets(g, 20, stone_brick=20, steel_plate=25); targets(g, 10, **k)
     if not free:
-        h.research("oil-gathering", "research-speed-1", "research-speed-2"); targets(g, 5, decider_combinator=10, constant_combinator=3)
-        targets(g, 20, stone_brick=12); g.until("F.technologies['oil-gathering'].researched", 36000, 60); targets(g, 10, pumpjack=1)
-    g.paste(b, free=free); g.until("F.technologies['oil-processing'].researched", 7200, 30, "oil found"); targets(g, 10, pumpjack=0, oil_refinery=1, chemical_plant=1)
-    g.paste(b, free=free); built(g, 7200, "oil works"); targets(g, 10, oil_refinery=0, chemical_plant=0); targets(g, 5, decider_combinator=2, constant_combinator=1); targets(g, 20, stone_brick=0)
+        h.research("fluid-handling", "oil-gathering", "research-speed-1", "research-speed-2"); g.paste(b); tidy(g, b); order()
+        g.until("F.technologies['oil-gathering'].researched", 36000, 60)
+    g.paste(b, free=free); tidy(g, b); order(pumpjack=1); g.until("F.technologies['oil-processing'].researched", 7200, 30, "oil found")
+    g.paste(b, free=free); order(pumpjack=0, oil_refinery=1, chemical_plant=1); built(g, 9000, "oil works")
+    targets(g, 10, oil_refinery=0, chemical_plant=0); targets(g, 5, decider_combinator=2, constant_combinator=1); targets(g, 20, stone_brick=0, steel_plate=0); targets(g, 5, steel_furnace=0)
     h.research("plastics", "sulfur-processing", "advanced-circuit", "chemical-science-pack", "research-speed-1", "research-speed-2"); g.save("s08"); table(g, 3000, s7.KEYS+["plastic-bar", "sulfur"])
