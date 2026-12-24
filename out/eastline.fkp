@@ -1,0 +1,46 @@
+fkp 3 eastline
+e eastline/1 roboport 97,-20
+e eastline/2 roboport 106,-66
+e eastline/3 roboport 154,-66
+e eastline/4 roboport 202,-66
+e eastline/5 roboport 250,-66
+e eastline/6 roboport 97,30
+e eastline/7 big-electric-pole 55,-14
+e eastline/8 big-electric-pole 86,-18
+e eastline/9 big-electric-pole 108,-40
+e eastline/10 big-electric-pole 112,-66
+e eastline/11 big-electric-pole 143,-66
+e eastline/12 big-electric-pole 159,-66
+e eastline/13 big-electric-pole 190,-66
+e eastline/14 big-electric-pole 207,-66
+e eastline/15 big-electric-pole 238,-66
+e eastline/16 big-electric-pole 255,-66
+e eastline/17 big-electric-pole 276,-60
+e eastline/18 big-electric-pole 90,12
+e eastline/19 big-electric-pole 91,30
+e eastline/20 medium-electric-pole 93,-18
+e eastline/21 medium-electric-pole 110,-66
+e eastline/22 medium-electric-pole 157,-66
+e eastline/23 medium-electric-pole 205,-66
+e eastline/24 medium-electric-pole 253,-66
+e eastline/25 medium-electric-pole 94,30
+e eastline/26 medium-electric-pole 57,-10
+w 0 copper eastline/7 eastline/26
+w 0 copper eastline/8 eastline/7
+w 0 copper eastline/20 eastline/8
+w 0 copper eastline/18 eastline/8
+w 0 copper eastline/19 eastline/18
+w 0 copper eastline/25 eastline/19
+w 0 copper eastline/9 eastline/8
+w 0 copper eastline/10 eastline/9
+w 0 copper eastline/21 eastline/10
+w 0 copper eastline/11 eastline/10
+w 0 copper eastline/12 eastline/11
+w 0 copper eastline/22 eastline/12
+w 0 copper eastline/13 eastline/12
+w 0 copper eastline/14 eastline/13
+w 0 copper eastline/23 eastline/14
+w 0 copper eastline/15 eastline/14
+w 0 copper eastline/16 eastline/15
+w 0 copper eastline/24 eastline/16
+w 0 copper eastline/17 eastline/16

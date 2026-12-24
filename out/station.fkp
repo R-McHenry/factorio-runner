@@ -11,43 +11,41 @@ e station/9 inserter -3,4 S
 e station/10 inserter 0,4 N circuit_enabled=true circuit_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"space-science-pack","type":"item"}}'
 e station/11 assembling-machine-2 1,6 recipe=space-science-pack
 e station/12 inserter 1,4 S
-e station/13 asteroid-collector 6,-1 E chunk-filter='["carbonic-asteroid-chunk","oxide-asteroid-chunk"]'
-e station/14 inserter 4,-1 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":5,"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"carbonic-asteroid-chunk"}]' use_filters=true
-e station/15 inserter 4,0 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":5,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"oxide-asteroid-chunk"}]' use_filters=true
-e station/16 asteroid-collector -7,-1 W chunk-filter='["carbonic-asteroid-chunk","oxide-asteroid-chunk"]'
-e station/17 inserter -5,-1 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":5,"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"carbonic-asteroid-chunk"}]' use_filters=true
-e station/18 inserter -5,0 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":5,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"oxide-asteroid-chunk"}]' use_filters=true
-e station/19 solar-panel 5,-6
-e station/20 solar-panel -4,-7
-e station/21 solar-panel 5,6
-e station/22 solar-panel -6,6
-e station/23 medium-electric-pole 0,-5
-e station/24 medium-electric-pole 4,-4
-e station/25 medium-electric-pole -5,-4
-e station/26 medium-electric-pole 4,4
-e station/27 medium-electric-pole -1,4
-e station/28 medium-electric-pole -5,4
-e station/29 medium-electric-pole 4,1
-e station/30 medium-electric-pole -5,1
-w 0 copper station/24 station/23
-w stock red station/24 station/23
-w 0 copper station/29 station/24
-w stock red station/29 station/24
-w 0 copper station/26 station/29
-w stock red station/26 station/29
-w 0 copper station/27 station/26
-w stock red station/27 station/26
-w 0 copper station/28 station/27
-w stock red station/28 station/27
-w 0 copper station/30 station/28
-w stock red station/30 station/28
-w 0 copper station/25 station/30
-w stock red station/25 station/30
-w stock red station/1 station/23
-w stock red station/4 station/23
-w stock red station/7 station/28
-w stock red station/10 station/27
-w stock red station/14 station/29
-w stock red station/15 station/29
-w stock red station/17 station/30
-w stock red station/18 station/30
+e station/13 inserter 4,-1 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":5,"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"carbonic-asteroid-chunk"}]' use_filters=true
+e station/14 inserter 4,0 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":5,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"oxide-asteroid-chunk"}]' use_filters=true
+e station/15 inserter -5,-1 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":5,"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"carbonic-asteroid-chunk"}]' use_filters=true
+e station/16 inserter -5,0 W circuit_enabled=true circuit_condition='{"comparator":"<","constant":5,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' filters='[{"index":1,"name":"oxide-asteroid-chunk"}]' use_filters=true
+e station/17 solar-panel 5,-6
+e station/18 solar-panel -4,-7
+e station/19 solar-panel 5,6
+e station/20 solar-panel -6,6
+e station/21 medium-electric-pole 0,-5
+e station/22 medium-electric-pole 4,-4
+e station/23 medium-electric-pole -5,-4
+e station/24 medium-electric-pole 4,4
+e station/25 medium-electric-pole -1,4
+e station/26 medium-electric-pole -5,4
+e station/27 medium-electric-pole 4,1
+e station/28 medium-electric-pole -5,1
+w 0 copper station/22 station/21
+w stock red station/22 station/21
+w 0 copper station/27 station/22
+w stock red station/27 station/22
+w 0 copper station/24 station/27
+w stock red station/24 station/27
+w 0 copper station/25 station/24
+w stock red station/25 station/24
+w 0 copper station/26 station/25
+w stock red station/26 station/25
+w 0 copper station/28 station/26
+w stock red station/28 station/26
+w 0 copper station/23 station/28
+w stock red station/23 station/28
+w stock red station/1 station/21
+w stock red station/4 station/21
+w stock red station/7 station/26
+w stock red station/10 station/25
+w stock red station/13 station/27
+w stock red station/14 station/27
+w stock red station/15 station/28
+w stock red station/16 station/28

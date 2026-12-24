@@ -16,6 +16,6 @@ e w_parts/14 inserter 84,25 S connect_to_logistic_network=true logistic_conditio
 e w_parts/15 passive-provider-chest 84,24
 e w_parts/16 medium-electric-pole 89,27
 e w_parts/17 medium-electric-pole 87,25
-e w_parts/18 medium-electric-pole 79,27
-w 0 copper w_parts/17 w_parts/18
-w 0 copper w_parts/16 w_parts/17
+e w_parts/18 big-electric-pole 91,30
+w 0 copper w_parts/16 w_parts/18
+w 0 copper w_parts/17 w_parts/16

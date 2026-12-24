@@ -1,0 +1,57 @@
+# Stage 7b: iron from the east field, before the home field gives out.
+from s07
+on keep repeat 1m when alert no-research do research worker-robots-speed-2 modules quality-module rocket-silo
+on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
+[
+  paste out/cable2.fkp @0,0 ghosts
+  request @18,28 requester-chest copper-plate=40 iron-plate=60
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 iron-stick
+  at +8s
+  paste inserter @18,29 N ghosts
+  paste out/mk_iron-stick.fkp @0,0 ghosts
+  when have iron-stick >= 110
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=20 iron-stick=32 copper-cable=16
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 big-electric-pole
+  at +8s
+  paste inserter @18,29 N ghosts
+  paste out/mk_big-electric-pole.fkp @0,0 ghosts
+  when have big-electric-pole >= 13
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=180 iron-gear-wheel=180 advanced-circuit=180
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 roboport
+  at +8s
+  paste inserter @18,29 N ghosts
+  paste out/mk_roboport.fkp @0,0 ghosts
+  when have roboport >= 4
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=40 advanced-circuit=20 stone-brick=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 electric-furnace
+  at +8s
+  paste inserter @18,29 N ghosts
+  paste out/mk_electric-furnace.fkp @0,0 ghosts
+  when have electric-furnace >= 16
+  p: paste out/eastline.fkp @0,0 ghosts force
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=12
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 electric-mining-drill
+  at +8s
+  paste inserter @18,29 N ghosts
+  paste out/mk_electric-mining-drill.fkp @0,0 ghosts
+  when have electric-mining-drill >= 16
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 transport-belt
+  at +8s
+  paste inserter @18,29 N ghosts
+  paste out/mk_transport-belt.fkp @0,0 ghosts
+  when have transport-belt >= 450
+  b: paste out/eastbelt.fkp @0,0 ghosts force
+  when built p
+  m: paste out/eastmine.fkp @0,0 ghosts force
+  when built m and built b
+  save s07b
+  stop
+]
+end +300m

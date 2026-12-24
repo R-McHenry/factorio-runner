@@ -1,0 +1,3 @@
+fkp 3 cable2
+e cable2/1 fast-inserter -12,29 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cable2/2 passive-provider-chest -12,28

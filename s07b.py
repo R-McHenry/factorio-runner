@@ -15,7 +15,7 @@ if __name__=="__main__":
             l.add("electric-mining-drill",x,-63,"S"); l.add("electric-furnace",x,-60); l.hand(x,-58,"N")
             l.add("electric-mining-drill",x,-51,"N"); l.add("electric-furnace",x,-54); l.hand(x,-56,"S")
         l.pole(x0+6,-61); l.pole(x0+6,-53)
-    l.save()
+    l.pole(277,-61); l.pole(277,-53); l.save()
     l=L("cable2"); l.hand(-12,29,"S",kind=F,limit=("copper-cable",1000)); l.add(P,-12,28); l.save()
     plan("s07b",'''# Stage 7b: iron from the east field, before the home field gives out.
 from s07
@@ -23,6 +23,7 @@ on keep repeat 1m when alert no-research do research worker-robots-speed-2 modul
 on acid repeat 20m when free sulfur >= 200 do carry sulfur 200 in @42,-28
 [
   paste out/cable2.fkp @0,0 ghosts
+  {{mk('iron-stick',110)}}
   {{mk('big-electric-pole',13)}}
   {{mk('roboport',4)}}
   {{mk('electric-furnace',16)}}

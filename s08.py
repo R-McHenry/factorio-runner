@@ -14,9 +14,9 @@ if __name__=="__main__":
     s.hub(1,-5,"S",only=["oxide-asteroid-chunk"],when=("ice","<",100)); s.add("crusher",2,-7,"N",recipe="oxide-asteroid-crushing"); s.hub(2,-5,"N")
     for x in (-3,1):
         s.hub(x-1,4,"N",when=("space-science-pack","<",1500)); s.add(A2,x,6,recipe="space-science-pack"); s.hub(x,4,"S")
-    s.add("asteroid-collector",6,-1,"E",**{"chunk-filter":["carbonic-asteroid-chunk","oxide-asteroid-chunk"]})
+    CK=["carbonic-asteroid-chunk","oxide-asteroid-chunk"]; s.collector(6,-1,"E",CK)
     s.hub(4,-1,"E",only=["carbonic-asteroid-chunk"],when=("carbonic-asteroid-chunk","<",5)); s.hub(4,0,"E",only=["oxide-asteroid-chunk"],when=("oxide-asteroid-chunk","<",5))
-    s.add("asteroid-collector",-7,-1,"W",**{"chunk-filter":["carbonic-asteroid-chunk","oxide-asteroid-chunk"]})
+    s.collector(-7,-1,"W",CK)
     s.hub(-5,-1,"W",only=["carbonic-asteroid-chunk"],when=("carbonic-asteroid-chunk","<",5)); s.hub(-5,0,"W",only=["oxide-asteroid-chunk"],when=("oxide-asteroid-chunk","<",5))
     for x,y in ((5,-6),(-4,-7),(5,6),(-6,6)): s.add("solar-panel",x,y)
     for p in ((0,-5),(4,-4),(-5,-4),(4,4),(-1,4),(-5,4),(4,1),(-5,1)): s.pole(*p)
@@ -63,6 +63,7 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   decon 8,14,11,16
   decon 8,18,16,20
   paste out/station.fkp @0,0 ghosts on platform-1
+  {{coll}}
   request @0,0 space-platform-hub iron-plate=300 on platform-1
   request @20,2 cargo-landing-pad space-science-pack=1000
   request @28,8 requester-chest automation-science-pack=12 logistic-science-pack=12 chemical-science-pack=12 space-science-pack=12
@@ -71,4 +72,4 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   stop
 ]
 end +600m
-''')
+''',coll=s.coll_line("station"))
