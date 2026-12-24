@@ -31,7 +31,11 @@ d.put("c", "roboport", 122, 38); d.put("c", "roboport", 171, 41); d.put("c", "st
 SIL = (108, 26)
 d.put("silo", "rocket-silo", *SIL, attrs="recipe=rocket-part use_transitional_requests=true")
 d.put("silo", RQ, 108, 32, attrs=asks_attr({"low-density-structure": 20, "processing-unit": 20, "rocket-fuel": 20})); d.put("silo", "fast-inserter", 108, 31, "S")
-d.put("pad", "cargo-landing-pad", 164, 24)      # it snaps to even tiles
+EXTRA = {"refined-concrete": 120, "lubricant-barrel": 3, "steel-plate": 300, "electronic-circuit": 180, "logistic-robot": 30, "construction-robot": 10, "carbon": 300}
+FIRST = {"cargo-landing-pad": 1, "roboport": 1, "inserter": 1, "medium-electric-pole": 8}      # what the spider sets by hand; the rest the pad asks for itself
+G2 = json.load(open(os.path.join(OUT, "town_goods.json"))) if os.path.exists(os.path.join(OUT, "town_goods.json")) else EXTRA
+d.put("pad", "cargo-landing-pad", 164, 24, attrs=asks_attr(G2))      # it snaps to even tiles
+d.put("pad", "roboport", 157, 23); d.put("pad", "inserter", 159, 23, "E")      # robots come down as cargo: this hand puts them into their port
 # the second pumpjack, on a little grid of its own
 J = Draw("wj_"); J.put("j", "pumpjack", 107, -37, "S"); J.put("j", "medium-electric-pole", 105, -39); J.put("j", "solar-panel", 103, -39); J.put("j", "solar-panel", 106, -41)
 for x, y in ((106, -35), (106, -34), (106, -33), (105, -33), (104, -33)): d.put("c", "pipe", x, y)
@@ -63,14 +67,14 @@ if __name__ == "__main__":
     if c := cells(pipes) & (cells(hand) | cells(W)): print("CLASH pipes", sorted(c)[:9])
     if c := cells(pipes) & hard: print("PIPES IN LAVA", sorted(c)[:9])
     new = merge(hand, pipes); yy = lambda e: min(tuple(c)[1] for c in new.cells(CAT, e))
-    wells = only(new, {k for k, e in new.entities.items() if yy(e) < -30}); south = only(new, {k for k, e in new.entities.items() if yy(e) > 50}); works = only(new, set(new.entities) - set(wells.entities) - set(south.entities))
+    wells = only(new, {k for k, e in new.entities.items() if yy(e) < -30}); south = only(new, {k for k, e in new.entities.items() if yy(e) > 50}); gate = only(new, {k for k in new.entities if k.startswith("+w/w_pad_")}); works = only(new, set(new.entities) - set(wells.entities) - set(south.entities) - set(gate.entities))
     def poles_for(lay, off, stage):
         c = place_poles(lay, pole="medium-electric-pole", standing=[k for k, e in lay.entities.items() if is_pole(e)], keep_off=frozenset(hard | off))
         for f in c.findings: print("   ", "warn" if f.warning else "POLE", f.code, f.where, f.msg[:200])
         lay = merge(lay, flat(c.layout, stage)); return lay, only(lay, {k for k, e in lay.entities.items() if is_pole(e)})
     # two grids: the camp keeps its three turbines and makes the steam; the town has the new ones. On one grid the robots' charging pulled the calcite drills down, then the steam, then everything
     JK = {k for k in W.entities if k.startswith("+w/vj_") or W.entities[k].name == "pumpjack"}
-    c1, pa_ = poles_for(merge(only(W, set(W.entities) - JK), south), cells(works), "wq_"); c2, pb_ = poles_for(works, cells(c1), "wr_")
+    c1, pa_ = poles_for(merge(merge(only(W, set(W.entities) - JK), south), gate), cells(works), "wq_"); c2, pb_ = poles_for(works, cells(c1), "wr_")
     w = merge(merge(merge(c1, only(W, JK)), c2), merge(wells, J.layout())); old = set(W.entities); new = only(w, set(w.entities) - old)
     save(pa_, "town_poles_a"); save(pb_, "town_poles_b"); pw = set(pa_.entities) | set(pb_.entities)
     part = lambda p: {k for k in new.entities if k.startswith(f"+w/w_{p}_")}
@@ -83,6 +87,11 @@ if __name__ == "__main__":
     for x, y in chests: pv.put("c", PV, x, y)
     save(pv.layout(), "town_open")
     BILL = {l.item: int(l.count) for l in bill_of(merge(new, pv.layout())).lines}; json.dump(BILL, open(os.path.join(OUT, "town_bill.json"), "w"))
+    goods = {k: v for k, v in BILL.items() if k not in ("foundry", "rocket-silo", *FIRST)}
+    for k, v in FIRST.items():
+        if BILL[k] > v: goods[k] = BILL[k] - v
+    for k, v in EXTRA.items(): goods[k] = goods.get(k, 0) + v
+    json.dump(goods, open(os.path.join(OUT, "town_goods.json"), "w"))
     open(os.path.join(HERE, "town_bench.plan"), "w").write("\n".join(["# BENCH, free: the camp and the town on our own Vulcanus, everything given; do the works run?", "from start",
         "[ game --file lua/bench_vulcan.lua make", "  at +10s", "  paste out/camp.fkp @0,0 ghosts on vulcanus", "  paste out/camp_well.fkp @0,0 ghosts on vulcanus", "  game --file lua/bench_vulcan.lua build", "  game --file lua/bench_vulcan.lua fill", "  at +20m"] + ["  " + l for l in lifts] + [f"  decon {x},{y},{x},{y} on vulcanus" for x, y in chests] +
         ["  game --file lua/bench_vulcan.lua build", "  at +10s"] + [f"  paste out/{f}.fkp @0,0 ghosts on vulcanus" for f in ("town_poles_a", "town_poles_b", "town", "town_well", "town_open", "town_pad", "town_silo")] +

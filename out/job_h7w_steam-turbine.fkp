@@ -1,0 +1,5 @@
+fkp 3 flat
+cover w
+e +w/j7W_steam_turbine_0 fast-inserter -51,-36 E
+e +w/j7W_steam_turbine_1 assembling-machine-2 -53,-36 recipe=steam-turbine
+e +w/j7W_steam_turbine_2 inserter -53,-38 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steam-turbine"},"comparator":"<","constant":6}'

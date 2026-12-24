@@ -1,0 +1,4 @@
+fkp 3 flat
+cover w
+e +w/h6lb2_h6lb2_0 inserter -34,-22 S
+e +w/h6lb2_h6lb2_1 inserter -36,-24 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lubricant-barrel"},"comparator":"<","constant":3}'

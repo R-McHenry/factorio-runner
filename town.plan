@@ -1,0 +1,197 @@
+# Stage 9 (written by make_growth.py): a wide tour for tungsten, the raft's second trip, the town on Vulcanus.
+from metal
+paste out/raft_carbon.fkp @0,0 ghosts force on platform-1
+game --file lua/ask.lua hub=raft
+[ at +5s
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 advanced-circuit=10 stone-brick=20
+  paste out/job_h7w_electric-furnace.fkp @0,0 ghosts
+  when have electric-furnace >= 2
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 iron-gear-wheel=100 pipe=60
+  paste out/job_h7w_steam-turbine.fkp @0,0 ghosts
+  when have steam-turbine >= 6
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 processing-unit=10 concrete=200
+  paste out/job_h7w_cargo-landing-pad.fkp @0,0 ghosts
+  when have cargo-landing-pad >= 1
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 iron-gear-wheel=20 electronic-circuit=20 pipe=20
+  paste out/job_h7w_chemical-plant.fkp @0,0 ghosts
+  when have chemical-plant >= 2
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 iron-gear-wheel=10 electronic-circuit=10 pipe=10
+  paste out/job_h7w_offshore-pump.fkp @0,0 ghosts
+  when have offshore-pump >= 1
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 iron-gear-wheel=45 advanced-circuit=45
+  paste out/job_h7w_roboport.fkp @0,0 ghosts
+  when have roboport >= 3
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80
+  paste out/job_h7w_barrel.fkp @0,0 ghosts
+  when have barrel >= 3
+  game --file lua/now.lua
+]
+[ at +5s
+  decon 27,12,30,14
+  at +40s
+  request @26,13 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 pipe=40 stone-brick=20 steel-chest=10 advanced-circuit=10 assembling-machine-1=4
+  paste out/job_h5e_steel-chest.fkp @0,0 ghosts
+  when have steel-chest >= 40
+  game --file lua/now.lua
+]
+[ at +10s
+  decon 25,14,27,17
+  at +40s
+  request @26,13 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 pipe=40 stone-brick=20 steel-chest=10 advanced-circuit=10 assembling-machine-1=4
+  paste out/job_h5s_requester-chest.fkp @0,0 ghosts
+  when have requester-chest >= 12
+  decon 25,14,27,17
+  at +40s
+  request @26,13 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 pipe=40 stone-brick=20 steel-chest=10 advanced-circuit=10 assembling-machine-1=4
+  paste out/job_h5s_passive-provider-chest.fkp @0,0 ghosts
+  when have passive-provider-chest >= 16
+  game --file lua/now.lua
+]
+[ at +5s
+  request @-34,-21 requester-chest electronic-circuit=100 advanced-circuit=10 engine-unit=10 stone-brick=40 iron-ore=10 solid-fuel=40 concrete=80 iron-stick=40 steel-plate=10 barrel=3
+  paste out/h6rc2.fkp @0,0 ghosts force
+  paste out/h6lb2.fkp @0,0 ghosts force
+  when have lubricant-barrel >= 3
+  recipe @-34,-24 assembling-machine-2 electric-engine-unit
+  paste out/h6ee.fkp @0,0 ghosts force
+]
+carry logistic-robot 20 out @-28,29 --name roboport
+carry logistic-robot 10 out @8,8 --name roboport
+carry construction-robot 10 out @-23,-28 --name roboport
+[ when have assembling-machine-2 >= 7 and have chemical-plant >= 2 and have electric-furnace >= 1 and have electric-mining-drill >= 2 and have fast-inserter >= 6 and have offshore-pump >= 1 and have passive-provider-chest >= 15 and have pipe >= 49 and have pipe-to-ground >= 20 and have pumpjack >= 1 and have requester-chest >= 11 and have solar-panel >= 2 and have steam-turbine >= 6 and have storage-chest >= 2 and have transport-belt >= 3 and have roboport >= 3 and have inserter >= 26 and have medium-electric-pole >= 25 and have refined-concrete >= 120 and have lubricant-barrel >= 3 and have steel-plate >= 300 and have electronic-circuit >= 180 and have cargo-landing-pad >= 1
+  loaded: game --file lua/ask.lua hub=raft least=1 assembling-machine-2=7 chemical-plant=2 electric-furnace=1 electric-mining-drill=2 fast-inserter=6 offshore-pump=1 passive-provider-chest=15 pipe=49 pipe-to-ground=20 pumpjack=1 requester-chest=11 solar-panel=2 steam-turbine=6 storage-chest=2 transport-belt=3 roboport=3 inserter=26 medium-electric-pole=25 refined-concrete=120 lubricant-barrel=3 steel-plate=300 electronic-circuit=180 logistic-robot=30 construction-robot=10 cargo-landing-pad=1
+  game --file lua/route.lua name=raft nauvis:loaded,firearm-magazine>1900 vulcanus:quiet>36000
+]
+# the spider: rocks for tungsten first, then the town's ghosts, then it waits where the pods come down
+[ at +10s
+  game --file spider.lua go 102,14
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 102,-42
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 74,-22
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 74,-58
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 114,-54
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 158,-50
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 170,-26
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 128,24
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 112,32
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 118,38
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 140,28
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 160,28
+  at +5s
+  when arrived kit-spider
+  game --file lua/rocks.lua r=20
+  at +110s
+  game --file spider.lua go 146,24
+  at +5s
+  when arrived kit-spider
+  at +10s
+  paste out/town_poles_a.fkp @0,0 ghosts on vulcanus
+  paste out/town_poles_b.fkp @0,0 ghosts on vulcanus
+  paste out/town.fkp @0,0 ghosts on vulcanus
+  paste out/town_well.fkp @0,0 ghosts on vulcanus
+  padded: paste out/town_pad.fkp @0,0 ghosts on vulcanus
+  save toured
+]
+on unloads repeat 1m when done loaded do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=cargo-landing-pad:1,roboport:1,inserter:1,medium-electric-pole:8 goods=assembling-machine-2,chemical-plant,electric-furnace,electric-mining-drill,fast-inserter,offshore-pump,passive-provider-chest,pipe,pipe-to-ground,pumpjack,requester-chest,solar-panel,steam-turbine,storage-chest,transport-belt,roboport,inserter,medium-electric-pole,refined-concrete,lubricant-barrel,steel-plate,electronic-circuit,logistic-robot,construction-robot,cargo-landing-pad
+on empties repeat 1m when done loaded do game --file spider.lua empty x=150 y=21 radius=30
+[ when built padded
+  at +5m
+  decon 115,33,115,33 on vulcanus
+  decon 137,33,137,33 on vulcanus
+  upgrade @159,62 steel-chest passive-provider-chest on vulcanus
+  upgrade @172,58 steel-chest passive-provider-chest on vulcanus
+  at +10m
+  game --file spider.lua go 150,48
+  at +5s
+  when arrived kit-spider
+  at +5s
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 1 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 2 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 3 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 4 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 5 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 6 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 7 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 8 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 9 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 10 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 11 on vulcanus
+  carry tungsten-ore 50 in @153,45 --name steel-chest --slot 12 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 20 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 21 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 22 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 23 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 24 on vulcanus
+  carry carbon 50 in @153,45 --name steel-chest --slot 25 on vulcanus
+  carry steel-plate 100 in @147,45 --name steel-chest --slot 11 on vulcanus
+  carry steel-plate 100 in @147,45 --name steel-chest --slot 12 on vulcanus
+  carry steel-plate 100 in @147,45 --name steel-chest --slot 13 on vulcanus
+  carry electronic-circuit 180 in @147,45 --name steel-chest --slot 14 on vulcanus
+  carry refined-concrete 100 in @147,45 --name steel-chest --slot 15 on vulcanus
+  carry refined-concrete 20 in @147,45 --name steel-chest --slot 16 on vulcanus
+  carry lubricant-barrel 3 in @135,45 --name steel-chest on vulcanus
+  save town_laid
+  when made foundry >= 5
+  at +20m
+  game --file lua/camp_state.lua
+  save town_stands
+  stop
+]
+end 3000m

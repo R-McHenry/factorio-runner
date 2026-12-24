@@ -128,7 +128,6 @@ from landed
   when arrived kit-spider
   at +60s
   save camp_laid
-  carry construction-robot 5 in @136,37 --name roboport on vulcanus
   carry tungsten-ore 50 in @153,45 --name steel-chest --slot 1 on vulcanus
   carry tungsten-ore 50 in @153,45 --name steel-chest --slot 2 on vulcanus
   carry tungsten-ore 50 in @153,45 --name steel-chest --slot 3 on vulcanus
@@ -143,6 +142,8 @@ from landed
   carry refined-concrete 40 in @147,45 --name steel-chest --slot 7 on vulcanus
   carry lubricant-barrel 2 in @135,45 --name steel-chest on vulcanus
   when made foundry >= 2
+  at +1m
+  carry foundry 2 out @141,45 --name storage-chest on vulcanus      # the spider's own robots set them
   at +20m
   game --file lua/camp_state.lua
   save metal
