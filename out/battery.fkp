@@ -1,0 +1,16 @@
+fkp 3 battery
+inst m literal origin -16,33 rot 0 box 0,0,8,26
+cover power
+w 0 copper +power/p0 m/e11
+e +power/p0 medium-electric-pole -11,35 power=0
+e m/e1 pipe-to-ground -15,36 S
+e m/e2 pipe -15,37
+e m/e3 pipe -14,37
+e m/e4 pipe -14,36
+e m/e5 chemical-plant -13,34 S recipe=battery
+e m/e6 fast-inserter -11,34 E
+e m/e7 requester-chest -10,34 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":40},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":40}]}]}'
+e m/e8 inserter -11,33 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"battery"},"comparator":"<","constant":200}'
+e m/e9 passive-provider-chest -10,33
+e m/e10 requester-chest -16,59 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":50}]}]}'
+e m/e11 medium-electric-pole -8,36

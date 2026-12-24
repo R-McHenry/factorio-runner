@@ -69,3 +69,5 @@ if __name__ == "__main__":
     for i, n in enumerate(N):
         for m in N[i + 1:]:
             if i < 5 and a[n] & a[m]: print("both", n, m, sorted(a[n] & a[m])[:10])
+P7 = Lay("port7"); P7.put("roboport", -36, 53)              # the low-density works stood outside every robot's reach
+P7.save(pole=MED, stand=[p for p in poles_of("works") if abs(p[1] + 28) < 8 and abs(p[2] - 47) < 5], off=cells_of("works", "bus1", "bus2", "bus3", "chem_all", "chem2", "blue"))

@@ -40,7 +40,15 @@ on keep repeat 20s when alert no-research do research chemical-science-pack adva
   at +2m
   carry electronic-circuit 210 in @-9,57 --name iron-chest
 ]
-[ when made firearm-magazine >= 900 and research rocket-silo and have concrete >= 1000 and have steel-plate >= 1000 and have processing-unit >= 200 and have electric-engine-unit >= 200
+[ when made firearm-magazine >= 900 and research rocket-silo
+  carry electronic-circuit 200 in @-9,57 --name iron-chest
+  recipe @17,46 assembling-machine-2 roboport
+  carry steel-plate 90 in @14,45 --name iron-chest
+  carry iron-gear-wheel 90 in @14,46 --name iron-chest
+  carry advanced-circuit 90 in @14,47 --name iron-chest
+  when made roboport >= 2
+  paste out/port7.fkp @0,0 ghosts
+  when have concrete >= 1000 and have steel-plate >= 1000 and have processing-unit >= 200 and have electric-engine-unit >= 200
   recipe @17,46 assembling-machine-2 rocket-silo
   carry steel-plate 1000 in @14,45 --name iron-chest
   carry concrete 1000 in @14,46 --name iron-chest

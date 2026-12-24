@@ -21,10 +21,29 @@ def labs(L, x, y, n):
             L.ins(cx + dx, cy + dy, frm, kind="fast-inserter"); L.put("lab", cx + 3 * dx - 1, cy + 3 * dy - 1)
         L.put("medium-electric-pole", cx - 2, cy - 2); L.put("medium-electric-pole", cx + 2, cy + 2)
     return x + 9 * n
+NEW = ("military", "production", "utility", "electromagnetic", "metallurgic")
+def lab_side():
+    """the 32 labs take four packs off their belts; the others come to a chest outside each outer lab, and a second hand between the labs passes them inward"""
+    L = Lay("labs_side"); F = dict(use_filters=True, filters=[{"index": i + 1, "name": n + "-science-pack", "quality": "normal", "comparator": "="} for i, n in enumerate(NEW)])
+    for k in range(8):
+        x = -136 + 3 * k; free = x + 2
+        for outer, hand, chest, frm in ((-6, -10, -11, "N"), (5, 9, 10, "S")):
+            L.ins(x + 1, hand, frm, kind="fast-inserter"); L.ask(x + 1, chest, {n + "-science-pack": 6 for n in NEW}); L.ins(free, outer, frm, **F)
+    L.put("roboport", -127, 12)
+    off = cells_of("rg", "blue", "guard_home", "whiteway", "pad")
+    print("clash", off & set(L.at)); st = [p for p in poles_of("rg") if p[1] < -112 and -12 < p[2] < 12]
+    L.save(pole="medium-electric-pole", stand=st, off=off)
+def battery():
+    """batteries off the acid pipe's second joint, fed and emptied by robots; and iron for the acid by a chest that asks"""
+    L = Lay("battery"); L.put("pipe-to-ground", -15, 36, "S"); L.pipe((-15, 37), (-14, 37)); L.pipe((-14, 36), (-14, 36))
+    L.put("chemical-plant", -14, 33, "S", recipe="battery"); L.ins(-11, 34, "E", kind="fast-inserter"); L.ask(-10, 34, {"iron-plate": 40, "copper-plate": 40})
+    L.ins(-11, 33, "W", **limit("battery", 200)); L.put("passive-provider-chest", -10, 33); L.ask(-16, 59, {"iron-plate": 50})
+    off = cells_of("works", "bus3", "chem_all", "chem2", "bench", "port6") ; print("clash", off & set(L.at)); L.save(pole="medium-electric-pole", stand=[p for p in poles_of("chem_all") if p[1] == -8 and p[2] == 36], off=off)
 if __name__ == "__main__":
     L = Lay("yard1")
-    row1 = [("flying-robot-frame", 40, None, 3), ("logistic-robot", 40, None, 4), ("construction-robot", 20, None, 4), ("steel-chest", 30, None, 4), ("passive-provider-chest", 30, None, 6), ("requester-chest", 30, None, 6), ("electric-furnace", 20, None, 2), ("productivity-module", 30, None, 3)]
-    row2 = [("rail", 200, None, 20), ("iron-stick", 200, None, 20), ("copper-cable", 1000, None, 100), ("low-density-structure", 100, None, 3), ("utility-science-pack", 300, None, 2), ("utility-science-pack", 300, None, 2), ("production-science-pack", 300, None, 2), ("production-science-pack", 300, None, 2)]
-    labs(Q := Lay("labs2"), -34, 108, 4); labs(Q, -34, 117, 4); Q.wire_poles(); dark(Q); Q.save()
+    row1 = [("flying-robot-frame", 40, None, 3), ("logistic-robot", 40, None, 4), ("construction-robot", 30, None, 4), ("electric-furnace", 20, None, 2), ("productivity-module", 30, None, 3), ("rail", 200, None, 20), ("iron-stick", 200, None, 20), ("stone-wall", 100, None, 10)]
+    row2 = [("piercing-rounds-magazine", 400, None, 6), ("grenade", 100, None, 6), ("military-science-pack", 200, None, 3), ("military-science-pack", 200, None, 3), ("utility-science-pack", 200, None, 2), ("utility-science-pack", 200, None, 2), ("production-science-pack", 200, None, 2), ("production-science-pack", 200, None, 2)]
     e1 = cells(L, -34, 90, row1); e2 = cells(L, -34, 99, row2); L.put("roboport", 0, 94); L.put("medium-electric-pole", 0, 92)
     L.wire_poles(); dark(L); L.save(); show(L)
+    from collections import Counter
+    lab_side(); battery()

@@ -1,0 +1,97 @@
+fkp 3 labs_side
+inst m literal origin -135,-11 rot 0 box 0,0,22,26
+cover power
+w 0 copper +power/p0 m/e61
+w 0 copper +power/p1 m/e58
+w 0 copper +power/p2 m/e53
+w 0 copper +power/p3 +power/p6
+w 0 copper +power/p3 m/e54
+w 0 copper +power/p4 m/e65
+w 0 copper +power/p5 m/e62
+w 0 copper +power/p6 m/e50
+w 0 copper m/e50 m/e51
+w 0 copper m/e51 m/e52
+w 0 copper m/e52 m/e53
+w 0 copper m/e54 m/e55
+w 0 copper m/e54 m/e58
+w 0 copper m/e55 m/e56
+w 0 copper m/e56 m/e57
+w 0 copper m/e58 m/e59
+w 0 copper m/e58 m/e62
+w 0 copper m/e59 m/e60
+w 0 copper m/e60 m/e61
+w 0 copper m/e62 m/e63
+w 0 copper m/e63 m/e64
+w 0 copper m/e64 m/e65
+e +power/p0 medium-electric-pole -123,11 power=0
+e +power/p1 medium-electric-pole -123,-12 power=0
+e +power/p2 medium-electric-pole -132,11 power=0
+e +power/p3 medium-electric-pole -130,-10 power=0
+e +power/p4 medium-electric-pole -116,9 power=0
+e +power/p5 medium-electric-pole -116,-10 power=0
+e +power/p6 medium-electric-pole -133,-10 power=0
+e m/e1 fast-inserter -135,-10
+e m/e2 requester-chest -135,-11 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e3 inserter -134,-6 filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e4 fast-inserter -135,9 S
+e m/e5 requester-chest -135,10 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e6 inserter -134,5 S filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e7 fast-inserter -132,-10
+e m/e8 requester-chest -132,-11 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e9 inserter -131,-6 filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e10 fast-inserter -132,9 S
+e m/e11 requester-chest -132,10 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e12 inserter -131,5 S filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e13 fast-inserter -129,-10
+e m/e14 requester-chest -129,-11 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e15 inserter -128,-6 filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e16 fast-inserter -129,9 S
+e m/e17 requester-chest -129,10 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e18 inserter -128,5 S filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e19 fast-inserter -126,-10
+e m/e20 requester-chest -126,-11 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e21 inserter -125,-6 filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e22 fast-inserter -126,9 S
+e m/e23 requester-chest -126,10 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e24 inserter -125,5 S filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e25 fast-inserter -123,-10
+e m/e26 requester-chest -123,-11 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e27 inserter -122,-6 filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e28 fast-inserter -123,9 S
+e m/e29 requester-chest -123,10 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e30 inserter -122,5 S filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e31 fast-inserter -120,-10
+e m/e32 requester-chest -120,-11 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e33 inserter -119,-6 filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e34 fast-inserter -120,9 S
+e m/e35 requester-chest -120,10 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e36 inserter -119,5 S filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e37 fast-inserter -117,-10
+e m/e38 requester-chest -117,-11 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e39 inserter -116,-6 filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e40 fast-inserter -117,9 S
+e m/e41 requester-chest -117,10 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e42 inserter -116,5 S filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e43 fast-inserter -114,-10
+e m/e44 requester-chest -114,-11 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e45 inserter -113,-6 filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e46 fast-inserter -114,9 S
+e m/e47 requester-chest -114,10 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"=","count":6},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"=","count":6},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"=","count":6},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","count":6},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e48 inserter -113,5 S filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"metallurgic-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e49 roboport -125,14
+e m/e50 small-electric-pole -133,-6
+e m/e51 small-electric-pole -133,-2
+e m/e52 small-electric-pole -133,1
+e m/e53 small-electric-pole -133,5
+e m/e54 small-electric-pole -127,-6
+e m/e55 small-electric-pole -127,-2
+e m/e56 small-electric-pole -127,1
+e m/e57 small-electric-pole -127,5
+e m/e58 small-electric-pole -121,-6
+e m/e59 small-electric-pole -121,-2
+e m/e60 small-electric-pole -121,1
+e m/e61 small-electric-pole -121,5
+e m/e62 small-electric-pole -115,-6
+e m/e63 small-electric-pole -115,-2
+e m/e64 small-electric-pole -115,1
+e m/e65 small-electric-pole -115,5

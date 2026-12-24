@@ -15,86 +15,86 @@ e m/e12 requester-chest -29,96 request_filters='{"sections":[{"index":1,"filters
 e m/e13 medium-electric-pole -27,91
 e m/e14 medium-electric-pole -27,95
 e m/e15 assembling-machine-2 -25,93 recipe=construction-robot
-e m/e16 fast-inserter -25,91 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"construction-robot"},"comparator":"<","constant":20}'
+e m/e16 fast-inserter -25,91 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"construction-robot"},"comparator":"<","constant":30}'
 e m/e17 passive-provider-chest -25,90
 e m/e18 fast-inserter -25,95 S
 e m/e19 requester-chest -25,96 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":8},{"index":2,"name":"flying-robot-frame","quality":"normal","comparator":"=","count":4}]}]}'
-e m/e20 assembling-machine-2 -22,93 recipe=steel-chest
-e m/e21 fast-inserter -22,91 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-chest"},"comparator":"<","constant":30}'
+e m/e20 assembling-machine-2 -22,93 recipe=electric-furnace
+e m/e21 fast-inserter -22,91 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-furnace"},"comparator":"<","constant":20}'
 e m/e22 passive-provider-chest -22,90
 e m/e23 fast-inserter -22,95 S
-e m/e24 requester-chest -22,96 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":32}]}]}'
+e m/e24 requester-chest -22,96 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":20},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":10},{"index":3,"name":"stone-brick","quality":"normal","comparator":"=","count":20}]}]}'
 e m/e25 medium-electric-pole -20,91
 e m/e26 medium-electric-pole -20,95
-e m/e27 assembling-machine-2 -18,93 recipe=passive-provider-chest
-e m/e28 fast-inserter -18,91 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"passive-provider-chest"},"comparator":"<","constant":30}'
+e m/e27 assembling-machine-2 -18,93 recipe=productivity-module
+e m/e28 fast-inserter -18,91 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"productivity-module"},"comparator":"<","constant":30}'
 e m/e29 passive-provider-chest -18,90
 e m/e30 fast-inserter -18,95 S
-e m/e31 requester-chest -18,96 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":18},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":6},{"index":3,"name":"steel-chest","quality":"normal","comparator":"=","count":6}]}]}'
-e m/e32 assembling-machine-2 -15,93 recipe=requester-chest
-e m/e33 fast-inserter -15,91 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"requester-chest"},"comparator":"<","constant":30}'
+e m/e31 requester-chest -18,96 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":15},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":15}]}]}'
+e m/e32 assembling-machine-2 -15,93 recipe=rail
+e m/e33 fast-inserter -15,91 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rail"},"comparator":"<","constant":200}'
 e m/e34 passive-provider-chest -15,90
 e m/e35 fast-inserter -15,95 S
-e m/e36 requester-chest -15,96 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":18},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":6},{"index":3,"name":"steel-chest","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e36 requester-chest -15,96 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":20},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":20},{"index":3,"name":"iron-stick","quality":"normal","comparator":"=","count":20}]}]}'
 e m/e37 medium-electric-pole -13,91
 e m/e38 medium-electric-pole -13,95
-e m/e39 assembling-machine-2 -11,93 recipe=electric-furnace
-e m/e40 fast-inserter -11,91 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-furnace"},"comparator":"<","constant":20}'
+e m/e39 assembling-machine-2 -11,93 recipe=iron-stick
+e m/e40 fast-inserter -11,91 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-stick"},"comparator":"<","constant":200}'
 e m/e41 passive-provider-chest -11,90
 e m/e42 fast-inserter -11,95 S
-e m/e43 requester-chest -11,96 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":20},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":10},{"index":3,"name":"stone-brick","quality":"normal","comparator":"=","count":20}]}]}'
-e m/e44 assembling-machine-2 -8,93 recipe=productivity-module
-e m/e45 fast-inserter -8,91 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"productivity-module"},"comparator":"<","constant":30}'
+e m/e43 requester-chest -11,96 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":20}]}]}'
+e m/e44 assembling-machine-2 -8,93 recipe=stone-wall
+e m/e45 fast-inserter -8,91 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-wall"},"comparator":"<","constant":100}'
 e m/e46 passive-provider-chest -8,90
 e m/e47 fast-inserter -8,95 S
-e m/e48 requester-chest -8,96 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":15},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":15}]}]}'
+e m/e48 requester-chest -8,96 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone-brick","quality":"normal","comparator":"=","count":50}]}]}'
 e m/e49 medium-electric-pole -6,91
 e m/e50 medium-electric-pole -6,95
 e m/e51 medium-electric-pole -34,100
 e m/e52 medium-electric-pole -34,104
-e m/e53 assembling-machine-2 -32,102 recipe=rail
-e m/e54 fast-inserter -32,100 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rail"},"comparator":"<","constant":200}'
+e m/e53 assembling-machine-2 -32,102 recipe=piercing-rounds-magazine
+e m/e54 fast-inserter -32,100 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"piercing-rounds-magazine"},"comparator":"<","constant":400}'
 e m/e55 passive-provider-chest -32,99
 e m/e56 fast-inserter -32,104 S
-e m/e57 requester-chest -32,105 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":20},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":20},{"index":3,"name":"iron-stick","quality":"normal","comparator":"=","count":20}]}]}'
-e m/e58 assembling-machine-2 -29,102 recipe=iron-stick
-e m/e59 fast-inserter -29,100 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-stick"},"comparator":"<","constant":200}'
+e m/e57 requester-chest -32,105 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":12},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":6},{"index":3,"name":"firearm-magazine","quality":"normal","comparator":"=","count":12}]}]}'
+e m/e58 assembling-machine-2 -29,102 recipe=grenade
+e m/e59 fast-inserter -29,100 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"grenade"},"comparator":"<","constant":100}'
 e m/e60 passive-provider-chest -29,99
 e m/e61 fast-inserter -29,104 S
-e m/e62 requester-chest -29,105 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":20}]}]}'
+e m/e62 requester-chest -29,105 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":60},{"index":2,"name":"iron-plate","quality":"normal","comparator":"=","count":30}]}]}'
 e m/e63 medium-electric-pole -27,100
 e m/e64 medium-electric-pole -27,104
-e m/e65 assembling-machine-2 -25,102 recipe=copper-cable
-e m/e66 fast-inserter -25,100 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-cable"},"comparator":"<","constant":1000}'
+e m/e65 assembling-machine-2 -25,102 recipe=military-science-pack
+e m/e66 fast-inserter -25,100 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"military-science-pack"},"comparator":"<","constant":200}'
 e m/e67 passive-provider-chest -25,99
 e m/e68 fast-inserter -25,104 S
-e m/e69 requester-chest -25,105 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":100}]}]}'
-e m/e70 assembling-machine-2 -22,102 recipe=low-density-structure
-e m/e71 fast-inserter -22,100 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":100}'
+e m/e69 requester-chest -25,105 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"piercing-rounds-magazine","quality":"normal","comparator":"=","count":3},{"index":2,"name":"grenade","quality":"normal","comparator":"=","count":3},{"index":3,"name":"stone-wall","quality":"normal","comparator":"=","count":6}]}]}'
+e m/e70 assembling-machine-2 -22,102 recipe=military-science-pack
+e m/e71 fast-inserter -22,100 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"military-science-pack"},"comparator":"<","constant":200}'
 e m/e72 passive-provider-chest -22,99
 e m/e73 fast-inserter -22,104 S
-e m/e74 requester-chest -22,105 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":60},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":6},{"index":3,"name":"plastic-bar","quality":"normal","comparator":"=","count":15}]}]}'
+e m/e74 requester-chest -22,105 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"piercing-rounds-magazine","quality":"normal","comparator":"=","count":3},{"index":2,"name":"grenade","quality":"normal","comparator":"=","count":3},{"index":3,"name":"stone-wall","quality":"normal","comparator":"=","count":6}]}]}'
 e m/e75 medium-electric-pole -20,100
 e m/e76 medium-electric-pole -20,104
 e m/e77 assembling-machine-2 -18,102 recipe=utility-science-pack
-e m/e78 fast-inserter -18,100 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"utility-science-pack"},"comparator":"<","constant":300}'
+e m/e78 fast-inserter -18,100 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"utility-science-pack"},"comparator":"<","constant":200}'
 e m/e79 passive-provider-chest -18,99
 e m/e80 fast-inserter -18,104 S
 e m/e81 requester-chest -18,105 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":4},{"index":2,"name":"flying-robot-frame","quality":"normal","comparator":"=","count":2},{"index":3,"name":"low-density-structure","quality":"normal","comparator":"=","count":6}]}]}'
 e m/e82 assembling-machine-2 -15,102 recipe=utility-science-pack
-e m/e83 fast-inserter -15,100 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"utility-science-pack"},"comparator":"<","constant":300}'
+e m/e83 fast-inserter -15,100 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"utility-science-pack"},"comparator":"<","constant":200}'
 e m/e84 passive-provider-chest -15,99
 e m/e85 fast-inserter -15,104 S
 e m/e86 requester-chest -15,105 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":4},{"index":2,"name":"flying-robot-frame","quality":"normal","comparator":"=","count":2},{"index":3,"name":"low-density-structure","quality":"normal","comparator":"=","count":6}]}]}'
 e m/e87 medium-electric-pole -13,100
 e m/e88 medium-electric-pole -13,104
 e m/e89 assembling-machine-2 -11,102 recipe=production-science-pack
-e m/e90 fast-inserter -11,100 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"production-science-pack"},"comparator":"<","constant":300}'
+e m/e90 fast-inserter -11,100 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"production-science-pack"},"comparator":"<","constant":200}'
 e m/e91 passive-provider-chest -11,99
 e m/e92 fast-inserter -11,104 S
 e m/e93 requester-chest -11,105 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"rail","quality":"normal","comparator":"=","count":60},{"index":2,"name":"electric-furnace","quality":"normal","comparator":"=","count":2},{"index":3,"name":"productivity-module","quality":"normal","comparator":"=","count":2}]}]}'
 e m/e94 assembling-machine-2 -8,102 recipe=production-science-pack
-e m/e95 fast-inserter -8,100 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"production-science-pack"},"comparator":"<","constant":300}'
+e m/e95 fast-inserter -8,100 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"production-science-pack"},"comparator":"<","constant":200}'
 e m/e96 passive-provider-chest -8,99
 e m/e97 fast-inserter -8,104 S
 e m/e98 requester-chest -8,105 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"rail","quality":"normal","comparator":"=","count":60},{"index":2,"name":"electric-furnace","quality":"normal","comparator":"=","count":2},{"index":3,"name":"productivity-module","quality":"normal","comparator":"=","count":2}]}]}'
