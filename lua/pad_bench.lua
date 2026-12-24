@@ -1,2 +1,2 @@
 -- BENCH ONLY: a landing pad for free
-local e=game.surfaces.gleba.find_entities_filtered{name="storage-chest",position={47.5,79.5},radius=.4}[1] rcon.print(e.insert{name="cargo-landing-pad",count=1})
+local e=game.surfaces.gleba.find_entities_filtered{name="storage-chest",position={47.5,79.5},radius=.4}[1] rcon.print(e.insert{name="cargo-landing-pad",count=1}) for _,n in pairs{"automation-science-pack","logistic-science-pack","chemical-science-pack"} do rcon.print(e.insert{name=n,count=600}) end local g=game.surfaces.gleba.find_entities_filtered{name="storage-chest",position={47.5,122.5}}[1] g.insert{name="requester-chest",count=2}

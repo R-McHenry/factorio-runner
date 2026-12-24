@@ -1,54 +1,17 @@
-from s9b
-game --file lua/orbit_bench.lua
+from p5
 [
-  request @64,42 requester-chest processing-unit=10 low-density-structure=10 rocket-fuel=10 space-platform-starter-pack=1
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
-  at +20s
-  game --file lua/silo_trace.lua
+  game --file lua/pad_bench.lua
+  pa: paste out/pad.fkp @0,0 ghosts
+  when built pa
+  request @38,46 cargo-landing-pad space-science-pack=500
+  paste out/labrq.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  research logistic-system
+  at +10m
+  game --file lua/pad.lua
+  game --file lua/lab.lua
+  at +20m
+  game --file lua/pad.lua
+  game --file lua/lab.lua
 ]
-end +9m
+end +31m

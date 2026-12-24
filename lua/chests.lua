@@ -1,0 +1,2 @@
+-- every chest over half full, and what fills it: the ones that end a line kill it when they are full
+local s=game.surfaces.gleba for _,e in pairs(s.find_entities_filtered{type={"container","logistic-container"},force="player"}) do local v=e.get_inventory(1) local f=v.count_empty_stacks() if f<#v/2 or e.name=="iron-chest" then local r="" for _,c in pairs(v.get_contents()) do r=r..c.name.."="..c.count.." " end rcon.print(e.name:sub(1,9).." "..math.floor(e.position.x)..","..math.floor(e.position.y).." free "..f.."/"..#v.." "..r:sub(1,150)) end end

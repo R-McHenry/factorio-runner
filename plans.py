@@ -158,7 +158,7 @@ def stage10(hours):      # real: the platform's goods, the flights, the pad, the
         mk("gun-turret", 5, iron_gear_wheel=30), mk("iron-stick", 40), mk("medium-electric-pole", 12, iron_stick=20, steel_plate=20), GEARS(), ["  when have iron-gear-wheel >= 100", "  when have space-platform-foundation >= 60"], mk("space-platform-starter-pack", 1, steel_plate=40, processing_unit=20, space_platform_foundation=60), GEARS()),
     ["on sup repeat 30s when made space-platform-starter-pack >= 1 do " + G("supply.lua").strip(), "on wir repeat 1m when research space-platform do " + G("wireup.lua surface=platform-1").strip(), "on col repeat 1m when research space-platform do " + G("collect.lua -3=carbonic+oxide 2=metallic").strip()],
     block("the platform's layouts", ["  when research space-platform", "  at +1m"], PASTE),
-    block("packs down, labs", ["  when built pa", "  request @38,46 cargo-landing-pad space-science-pack=500", "  when have space-science-pack >= 100", "  save s10", "  decon 50,49,50,49", "  at +1m"], paste("labrq"), ["  research logistic-system", "  when research logistic-system", "  save s11"]),
+    block("packs down, labs", ["  when built pa", "  request @38,46 cargo-landing-pad space-science-pack=500", "  when have space-science-pack >= 100", "  save s10", "  decon 50,49,50,49", "  at +1m"], paste("labrq"), [G("front.lua logistic-system space-platform-thruster"), "  when research logistic-system", "  save s11"]),
     ]
 PASTE = [f"  o{n}: paste out/orb{n}.fkp @0,0 ghosts on platform-1" for n in "gabc"]
 H10 = float(os.environ.get("H10", "14"))
