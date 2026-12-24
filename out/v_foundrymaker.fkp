@@ -1,0 +1,43 @@
+fkp 3 v_foundrymaker
+w 0 copper v_base/1 v_base/116
+w 0 copper v_base/1 v_melt/118
+w 0 copper v_base/1 v_pack/122
+w 0 copper v_base/116 v_base/117
+w 0 copper v_melt/118 v_pack/123
+w 0 copper v_melt/118 v_melt/119
+w 0 copper v_melt/118 v_pack/122
+w 0 copper v_melt/119 v_melt/120
+w 0 copper v_melt/119 v_pack/123
+w 0 copper v_melt/120 v_melt/121
+w 0 copper v_drillmaker/124 v_melt/120
+w 0 copper v_drillmaker/124 v_melt/121
+w 0 copper v_carbide/125 v_carbide/126
+w 0 copper v_carbide/125 v_pack/122
+w 0 copper v_carbide/126 v_foundrymaker/127
+w 0 copper v_foundrymaker/127 v_foundrymaker/128
+e v_base/1 medium-electric-pole -80,-240
+e v_base/116 medium-electric-pole -72,-242
+e v_base/117 medium-electric-pole -65,-242
+e v_melt/118 medium-electric-pole -76,-233
+e v_melt/119 medium-electric-pole -75,-231
+e v_melt/120 medium-electric-pole -67,-228
+e v_melt/121 medium-electric-pole -66,-227
+e v_pack/122 medium-electric-pole -80,-239
+e v_pack/123 medium-electric-pole -75,-234
+e v_drillmaker/124 medium-electric-pole -67,-232
+e v_carbide/125 medium-electric-pole -86,-233
+e v_carbide/126 medium-electric-pole -89,-235
+e v_foundrymaker/94 assembling-machine-2 -100,-237 recipe=empty-lubricant-barrel
+e v_foundrymaker/95 requester-chest -103,-237 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"lubricant-barrel","quality":"normal"}],"index":1}]}'
+e v_foundrymaker/96 inserter -102,-237 W
+e v_foundrymaker/97 inserter -98,-237 W
+e v_foundrymaker/98 passive-provider-chest -97,-237
+e v_foundrymaker/99 pipe -100,-235
+e v_foundrymaker/100 pipe -100,-234
+e v_foundrymaker/101 assembling-machine-2 -100,-232 recipe=foundry
+e v_foundrymaker/102 requester-chest -97,-232 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"refined-concrete","quality":"normal"}],"index":1}]}'
+e v_foundrymaker/103 inserter -98,-232 E filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","index":4,"name":"refined-concrete","quality":"normal"}]' use_filters=true
+e v_foundrymaker/104 inserter -102,-232 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"foundry","type":"item"}}'
+e v_foundrymaker/105 passive-provider-chest -103,-232
+e v_foundrymaker/127 medium-electric-pole -96,-235
+e v_foundrymaker/128 medium-electric-pole -99,-235

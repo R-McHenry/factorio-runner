@@ -1,0 +1,13 @@
+fkp 3 v_base
+w 0 copper v_base/1 v_base/116
+w 0 copper v_base/116 v_base/117
+e v_base/1 medium-electric-pole -80,-240
+e v_base/2 roboport -84,-244
+e v_base/3 roboport -60,-246
+e v_base/4 cargo-landing-pad -96,-246
+e v_base/5 storage-chest -79,-243
+e v_base/6 storage-chest -78,-243
+e v_base/7 storage-chest -77,-243
+e v_base/8 storage-chest -76,-243
+e v_base/116 medium-electric-pole -72,-242
+e v_base/117 medium-electric-pole -65,-242

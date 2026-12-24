@@ -1,0 +1,19 @@
+fkp 3 v_calcite
+w 0 copper v_calcite/1 v_calcite/15
+w 0 copper v_calcite/1 v_calcite/14
+w 0 copper v_calcite/14 v_calcite/15
+e v_calcite/1 medium-electric-pole 152,82
+e v_calcite/2 steel-chest 152,84
+e v_calcite/3 electric-mining-drill 150,84 E
+e v_calcite/4 electric-mining-drill 154,84 W
+e v_calcite/5 steel-chest 159,84
+e v_calcite/6 electric-mining-drill 157,84 E
+e v_calcite/7 electric-mining-drill 161,84 W
+e v_calcite/8 solar-panel 147,80
+e v_calcite/9 solar-panel 150,80
+e v_calcite/10 solar-panel 153,80
+e v_calcite/11 solar-panel 156,80
+e v_calcite/12 solar-panel 159,80
+e v_calcite/13 solar-panel 162,80
+e v_calcite/14 medium-electric-pole 158,82
+e v_calcite/15 medium-electric-pole 151,82

@@ -1,0 +1,36 @@
+fkp 3 v_drill1
+w 0 copper v_base/1 v_base/116
+w 0 copper v_base/1 v_melt/118
+w 0 copper v_base/1 v_pack/122
+w 0 copper v_base/116 v_drill1/129
+w 0 copper v_base/116 v_base/117
+w 0 copper v_base/117 v_drill1/129
+w 0 copper v_melt/118 v_pack/123
+w 0 copper v_melt/118 v_melt/119
+w 0 copper v_melt/118 v_pack/122
+w 0 copper v_melt/119 v_melt/120
+w 0 copper v_melt/119 v_pack/123
+w 0 copper v_melt/120 v_melt/121
+w 0 copper v_drillmaker/124 v_melt/120
+w 0 copper v_drillmaker/124 v_melt/121
+w 0 copper v_carbide/125 v_carbide/126
+w 0 copper v_carbide/125 v_pack/122
+w 0 copper v_carbide/126 v_foundrymaker/127
+w 0 copper v_foundrymaker/127 v_foundrymaker/128
+e v_base/1 medium-electric-pole -80,-240
+e v_base/116 medium-electric-pole -72,-242
+e v_base/117 medium-electric-pole -65,-242
+e v_melt/118 medium-electric-pole -76,-233
+e v_melt/119 medium-electric-pole -75,-231
+e v_melt/120 medium-electric-pole -67,-228
+e v_melt/121 medium-electric-pole -66,-227
+e v_pack/122 medium-electric-pole -80,-239
+e v_pack/123 medium-electric-pole -75,-234
+e v_drillmaker/124 medium-electric-pole -67,-232
+e v_carbide/125 medium-electric-pole -86,-233
+e v_carbide/126 medium-electric-pole -89,-235
+e v_foundrymaker/127 medium-electric-pole -96,-235
+e v_foundrymaker/128 medium-electric-pole -99,-235
+e v_drill1/106 big-mining-drill -58,-239 W
+e v_drill1/107 passive-provider-chest -61,-239
+e v_drill1/129 medium-electric-pole -63,-242

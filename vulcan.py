@@ -1,0 +1,70 @@
+"""Vulcanus: the calcite post, the works at the tungsten field. python challenge/vulcan.py writes out/v_*.fkp"""
+from lib import *
+import sys
+from collections import Counter
+V = World('vulcanus.txt'); A2 = 'assembling-machine-2'
+V.ore = {}      # nothing here is kept off ore
+def hand(g, x, y, d, name='inserter', **a): return V.add(g, name, x, y, d, **a)
+def ing(r): return filt(*[i['name'] for i in CAT.recipe(r)['ingredients'] if i['type'] == 'item'][:5])
+def ask(g, x, y, **r): V.add(g, 'requester-chest', x, y, **reqs(**r))
+def give(g, x, y): V.add(g, 'passive-provider-chest', x, y)
+# ---- calcite post: four drills into two chests; the spider's robots take a full chest down and carry what it holds
+W0 = V; V = World('vulcanus.txt'); V.ore = {}; g = 'v_calcite'; KX, KY = 152, 84
+V.add(g, 'medium-electric-pole', KX, KY - 2)
+for dx in (0, 7):
+    V.add(g, 'steel-chest', KX + dx, KY); V.add(g, 'electric-mining-drill', KX + dx - 2, KY, 'E'); V.add(g, 'electric-mining-drill', KX + dx + 2, KY, 'W')
+for i in range(6): V.add(g, 'solar-panel', KX - 5 + 3 * i, KY - 4 - (3 if False else 0))
+V.autopole(g); V.write(g); print(g, dict(Counter(V.ents[e]['name'] for e in V.groups[g])), V.unpowered(g)); V = W0
+# ---- the works
+V.poles_first = True
+g = 'v_base'; V.add(g, 'medium-electric-pole', -80, -240)
+V.add(g, 'roboport', -84, -244); V.add(g, 'roboport', -60, -246); V.add(g, 'cargo-landing-pad', -96, -246)
+for x in (-79, -78, -77, -76): V.add(g, 'storage-chest', x, -243)
+g = 'v_lava'
+V.add(g, 'offshore-pump', -63, -225, 'E'); 
+for x in range(-79, -63): V.add(g, 'pipe', x, -226)
+V.add(g, 'pipe', -64, -225)
+FE, CU, FW, FP = (-70, -229), (-78, -229), (-70, -236), (-78, -236)
+def found(g, c, r): V.add(g, 'foundry', *c, recipe=r)
+found('v_f1', FE, 'molten-iron-from-lava'); found('v_f2', FW, 'tungsten-plate'); found('v_f3', CU, 'molten-copper-from-lava'); found('v_f4', FP, 'metallurgic-science-pack')
+g = 'v_melt'
+for x, y in ((-71, -232), (-71, -233), (-77, -232), (-77, -233), (-69, -232), (-69, -233), (-68, -233), (-67, -233)): V.add(g, 'pipe', x, y)
+ask(g, -74, -230, calcite=100); hand(g, -73, -230, 'W'); hand(g, -75, -230, 'E')
+hand(g, -73, -228, 'E', **filt('stone')); hand(g, -75, -228, 'W', **filt('stone'))
+V.belt(g, [(-74, -228), (-74, -228)], last='S') if False else V.add(g, 'transport-belt', -74, -228, 'S')
+V.add(g, 'underground-belt', -74, -227, 'S', ug='in'); V.add(g, 'underground-belt', -74, -225, 'S', ug='out')
+V.belt(g, [(-74, -224), (-64, -224)]); hand(g, -63, -224, 'W')
+g = 'v_pack'
+ask(g, -74, -237, tungsten_ore=100); hand(g, -73, -237, 'W')
+hand(g, -73, -235, 'E', **limit('tungsten-plate', 200)); give(g, -74, -235); hand(g, -75, -235, 'E')
+ask(g, -82, -236, tungsten_carbide=60); hand(g, -81, -236, 'W', 'fast-inserter'); hand(g, -81, -238, 'E'); give(g, -82, -238)
+g = 'v_drillmaker'; V.add(g, A2, -65, -233, 'W', recipe='big-mining-drill')
+ask(g, -65, -236, advanced_circuit=20, electric_engine_unit=20, tungsten_carbide=40, electric_mining_drill=2); hand(g, -65, -235, 'N', **ing('big-mining-drill'))
+hand(g, -65, -231, 'N', **limit('big-mining-drill', 1)); give(g, -65, -230)
+g = 'v_carbide'
+def empt(x, y, what):
+    V.add(g, A2, x, y, recipe=f'empty-{what}-barrel'); ask(g, x - 3, y, **{what + '-barrel': 10}); hand(g, x - 2, y, 'W'); hand(g, x + 2, y, 'W'); give(g, x + 3, y)
+empt(-90, -237, 'sulfuric-acid')
+for x, y in ((-90, -235), (-90, -234), *[(x, -234) for x in range(-89, -83)]): V.add(g, 'pipe', x, y)
+V.add(g, A2, -90, -232, recipe='tungsten-carbide'); V.add(g, A2, -84, -232, recipe='tungsten-carbide')
+ask(g, -87, -232, tungsten_ore=100, carbon=60); hand(g, -88, -232, 'E'); hand(g, -86, -232, 'W')
+hand(g, -88, -231, 'W', **limit('tungsten-carbide', 300)); hand(g, -86, -231, 'E', **limit('tungsten-carbide', 300)); give(g, -87, -231)
+g = 'v_foundrymaker'
+empt(-100, -237, 'lubricant'); V.add(g, 'pipe', -100, -235); V.add(g, 'pipe', -100, -234); V.add(g, A2, -100, -232, recipe='foundry')
+ask(g, -97, -232, steel_plate=50, electronic_circuit=30, tungsten_carbide=50, refined_concrete=20); hand(g, -98, -232, 'E', **ing('foundry'))
+hand(g, -102, -232, 'E', **limit('foundry', 1)); give(g, -103, -232)
+for i, (x, y) in enumerate(((-58, -239), (-58, -233), (-50, -239), (-50, -233), (-50, -227), (-58, -227 - 100))):
+    if y < -300: continue
+    g = f'v_drill{i+1}'; V.add(g, 'big-mining-drill', x, y, 'W'); give(g, x - 3, y)
+for g in ('v_base', 'v_melt', 'v_pack', 'v_drillmaker', 'v_carbide', 'v_foundrymaker', 'v_f1', 'v_f2', 'v_f3', 'v_f4') + tuple(f'v_drill{i}' for i in range(1, 6)): V.autopole(g)
+g = 'v_solar'; n = 0
+for y in (-221, -218, -214, -211):
+    for x in range(-100, -65, 3):
+        if n < 44:
+            try: V.add(g, 'solar-panel', x, y); n += 1
+            except Clash: pass
+V.autopole(g); print('panels', n)
+for k in V.groups:
+    if k != 'kit': V.write(k); print(k, dict(Counter(V.ents[e]['name'] for e in V.groups[k])), V.unpowered(k) or '')
+print('nets', [len(v) for v in V.nets().values()])
+if len(sys.argv) > 1: V.draw(*map(int, sys.argv[1].split(',')))
