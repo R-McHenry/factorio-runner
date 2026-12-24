@@ -22,6 +22,7 @@ local pk={} for _,k in pairs{"automation","logistic","chemical","space","militar
 rcon.print(string.format("h%%.1f techs %%d %%s %%d%%%% | free %%d |",game.tick/216000,c,r and r.name or "NONE",F.research_progress*100,i.count_empty_stacks()).." "..table.concat(st," ").." | made "..table.concat(pk," "))""" % " ".join(WATCH)
 def done(u):
     k, v = u.split(":")
+    if k == "none": return int(lua(f'for _,p in pairs(game.forces.player.platforms) do rcon.print(#p.surface.find_entities_filtered{{ghost_name="{v}"}}) return end') or 0) == 0      # no ghost of it waits any more
     if k == "tech": return lua(f'rcon.print(tostring(game.forces.player.technologies["{v}"].researched))').endswith("true")
     return int(lua(f'for _,p in pairs(game.forces.player.platforms) do rcon.print(p.hub.get_inventory(defines.inventory.hub_main).get_item_count("{k}")) return end') or 0) >= int(v)
 print(lua(Q() + P)); t = 0; m = int(step[:-1]); t0 = time.time(); i = 0
