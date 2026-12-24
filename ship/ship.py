@@ -1,6 +1,7 @@
 """The fast ship. python ship.py -> out/ship.txt (blueprint string) and the drawing. y runs aft; the hub's middle is 0,0."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hull import *
+AIM = {"front": ("huge", "big"), "launch": ("medium", "small"), "gun": ("medium", "small"), "flank": ("big", "huge"), "corner": ("big", "medium", "small")}      # who shoots at what
 ROCK = ("metallic", "carbonic", "oxide", "promethium")
 def aim(*sizes): return {"priority-list": [dict(index=i + 1, name=f"{z}-{k}-asteroid") for i, (z, k) in enumerate((z, k) for z in sizes for k in ROCK)], "ignore-unprioritised": True}
 def bow(h, x0, x1, top, mag="firearm-magazine", skip=(), side=True):
@@ -8,18 +9,18 @@ def bow(h, x0, x1, top, mag="firearm-magazine", skip=(), side=True):
     for side in (-1, 1):
         cols = [(-1 - 3 * (i + 1)) if side < 0 else (1 + 3 * i) for i in range(((-1 - x0) if side < 0 else (x1)) // 3)]
         for c in cols:
-            h.put("railgun-turret", c, top, **aim("huge", "big")); h.hand(c + 1, top + 5, N, name="bulk-inserter")
+            h.put("railgun-turret", c, top, **aim(*AIM["front"])); h.hand(c + 1, top + 5, N, name="bulk-inserter")
             if (cols.index(c) * side) in skip or cols.index(c) in skip: continue
-            h.put("rocket-turret", c, top + 8, **aim("medium", "small")); h.hand(c + 1, top + 7, S, name="bulk-inserter")
+            h.put("rocket-turret", c, top + 8, **aim(*AIM["launch"])); h.hand(c + 1, top + 7, S, name="bulk-inserter")
         two = [(-1 - 2 * (i + 1)) if side < 0 else (1 + 2 * i) for i in range(((-1 - x0) if side < 0 else (x1)) // 2)]
         for i, c in enumerate(two):
             if i in (3, 8): h.put("substation", c, top + 11)
-            else: h.put("gun-turret", c, top + 11, **aim("medium", "small")); h.hand(c, top + 13, N, name="fast-inserter")
+            else: h.put("gun-turret", c, top + 11, **aim(*AIM["gun"])); h.hand(c, top + 13, N, name="fast-inserter")
     out = 4 if side else 0
     if side:                                             # bench/hits.py: what tears the hull open are big rocks drifting in from 34 tiles beside it, out of the front rails' arc
         for s, d, a, b in ((-1, W, x0 - 5, x0 - 3), (1, E, x1 + 1, x1 + 1)):
-            h.put("railgun-turret", a, top + 8, d, **aim("big", "huge")); h.hand(b + 1 if s < 0 else b + 1, top + 7, S, name="bulk-inserter")
-            h.put("rocket-turret", b, top + 2, **aim("big", "medium", "small")); h.hand(b + 1, top + 5, N, name="bulk-inserter")
+            h.put("railgun-turret", a, top + 8, d, **aim(*AIM["flank"])); h.hand(b + 1 if s < 0 else b + 1, top + 7, S, name="bulk-inserter")
+            h.put("rocket-turret", b, top + 2, **aim(*AIM["corner"])); h.hand(b + 1, top + 5, N, name="bulk-inserter")
     h.belt((-1, top + 7), (-1, top + 6), (x0 - out, top + 6)); h.belt((0, top + 7), (0, top + 6), (x1 + out, top + 6)); h.split(-1, top + 8, N)
     h.belt((-1, top + 11), (-1, top + 9)); h.dive(-1, top + 18, N, 6)
     h.belt((-1, top + 15), (-1, top + 14), (x0, top + 14)); h.belt((0, top + 15), (0, top + 14), (x1, top + 14)); h.split(-1, top + 16, N)

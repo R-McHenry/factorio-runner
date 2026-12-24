@@ -34,7 +34,10 @@ HURT = r'''local p for _,q in pairs(game.forces.player.platforms) do if q.name==
 for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) do o[#o+1]=(e.type=="tile-ghost" and "floor" or e.ghost_name).."@"..math.floor(e.position.x)..","..math.floor(e.position.y-dy) end rcon.print("lost: "..table.concat(o," ",1,math.min(#o,14)))
 local low=0 local m for _,e in pairs(s.find_entities_filtered{force="player"}) do if e.max_health>0 and e.health<e.max_health then low=low+1 end end local g=s.find_entities_filtered{name="railgun-turret"} local ge=1 for _,e in pairs(g) do ge=math.min(ge,e.energy/e.electric_buffer_size) end rcon.print("hurt "..low.." railguns "..#g.." least charge "..string.format("%.2f",ge))'''
 def fly(bench, string, at, limit, step, count, stat=0, hurt=os.environ.get('HURT'), know=KNOW):
-    out = [f"== {bench} from {at} limit {limit}: " + launch(bench, string, STOCK, know, 0)]; out.append(lua(bench, START % (json.dumps(SPARE), limit, "24,34"), "st"))
+    log = open(f"/tmp/run.{bench}", "w", buffering=1)                                  # lines as they come; the caller prints them again at the end
+    class Out(list):
+        def append(s, x): list.append(s, x); log.write(x + "\n")
+    out = Out(); out.append(f"== {bench} from {at} limit {limit}: " + launch(bench, string, STOCK, know, 0)); out.append(lua(bench, START % (json.dumps(SPARE), limit, "24,34"), "st"))
     for i in range(6): topup(bench, STOCK); go(bench, "10s")                  # loading in orbit: belts, guns and tanks fill before it leaves
     topup(bench, STOCK); depart(bench, at); old = look(bench)[0]; pw = float((lua(bench, MW, "mw").split() or [0])[0])
     for i in range(count):
@@ -47,11 +50,19 @@ def fly(bench, string, at, limit, step, count, stat=0, hurt=os.environ.get('HURT
         out.append(f"{(i + 1) * step}s d {r['d']:.4f} v {r['v']:.0f} hub {r['hub']:.0f} tiles {r['tiles']} ghosts {sum(r['ghost'].values()) if r['ghost'] else 0} dry {r['dry'] or 0} free {r['free']} | " + " ".join(f"{a}:{f(H, k)}(+{M(k):.1f}-{U(k):.1f})" for a, k in (("rnd", "railgun-ammo"), ("rkt", "explosive-rocket"), ("mag", "firearm-magazine"), ("Fe", "iron-ore"), ("Cu", "copper-ore"), ("C", "carbon"), ("S", "sulfur"), ("ice", "ice"), ("ca", "calcite"), ("exp", "explosives"), ("coal", "coal"), ("plate", "iron-plate"), ("st", "steel-plate"), ("cab", "copper-cable"))))
         q = lua(bench, MW, "mw").split(); q = [float(x) for x in q] if len(q) == 2 else [0, 0]; out[-1] += f" | {(q[0] - pw) / step / 1e6:.0f} MW, sat {q[1]:.2f}"; pw = q[0]
         if hurt: out.append(lua(bench, HURT, 'hurt'))
+        if r["v"] < 5: out.append("STANDS STILL"); break
         old = r
         if stat and (i + 1) % stat == 0: out.append(lua(bench, STAT, "stat"))
     return "\n".join(out)
-if __name__ == "__main__":
-    ats = [float(a) for a in sys.argv[1].split(",")]; step, count = int(sys.argv[2]), int(sys.argv[3]); lim = [int(a) for a in (sys.argv[4].split(",") if len(sys.argv) > 4 else ["1000"])]; stat = int(sys.argv[5]) if len(sys.argv) > 5 else 0
-    st = S.ship().string()
+def many(jobs, step, count, stat=0):
+    """jobs: (start, limit, blueprint string); four at a time, a bench each"""
+    import queue; free = queue.Queue(); [free.put(b) for b in ("rig", "rig2", "rig3", "rig4")]
+    def one(j):
+        b = free.get()
+        try: return fly(b, j[2], j[0], j[1], step, count, stat)
+        finally: free.put(b)
     with TP(4) as ex:
-        for o in ex.map(lambda q: fly(q[0], st, q[1], lim[ats.index(q[1]) % len(lim)], step, count, stat), zip(("rig", "rig2", "rig3", "rig4"), ats)): print(o, flush=True)
+        for o in ex.map(one, jobs): print(o, flush=True)
+if __name__ == "__main__":
+    ats = [float(a) for a in sys.argv[1].split(",")]; lim = [int(a) for a in (sys.argv[4].split(",") if len(sys.argv) > 4 else ["1000"])]; st = S.ship().string()
+    many([(a, lim[i % len(lim)], st) for i, a in enumerate(ats)], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[5]) if len(sys.argv) > 5 else 0)
