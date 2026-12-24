@@ -104,7 +104,7 @@ def guard31():
     """guns and lasers round the new mine; the smelter's south side gets two guns"""
     a = post(G31, 10, "guns 31", ammo="piercing-rounds-magazine"); b = laser_posts(L31, "lasers 31"); b.place(); return count(a), count(b)
 import s25_high_science
-s25_high_science.packs.__defaults__ = (30,)      # the labs are fed by robots only when my rounds call them: 8 packs a lab last a quarter of a minute's work
+s25_high_science.packs.__defaults__ = (40, (170, -50, 200, -20), s25_high_science.PACKS)      # the labs are fed by robots only when my rounds call them: 8 packs a lab last a quarter of a minute's work
 def mendbox(b, *pts, extra={}, stay=14, maxmin=.8):
     W=wants(b); print("wants",W)
     if not W: return

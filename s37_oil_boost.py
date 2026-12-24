@@ -95,3 +95,10 @@ def frame_pod_to_circuits():
         h = [q for q in hands_of(x, y) if abs(q[2]-x) <= 1.5 and abs(q[3]-y) <= 1.5 and max(abs(q[4]-x), abs(q[5]-y)) > 1.6]
         out.append((r, h)); recipe(x, y, r, h[0][0], h[0][1], 600)
     return out
+def pack_taps():
+    """red, green and blue packs for the nine first labs at home: hands off the science belts into storage chests that robots draw on"""
+    p = Plan("pack taps"); k = lambda i: {**fl(i), **K(i, 150)}
+    p.ins(186, -25, S, "fast-inserter", **k("automation-science-pack")); p.chest(186, -24, "storage-chest")
+    p.ins(172, -25, S, "fast-inserter", **k("logistic-science-pack")); p.chest(172, -24, "storage-chest")
+    p.ins(200, -42, N, "fast-inserter", **k("chemical-science-pack")); p.chest(200, -43, "storage-chest")
+    poles(p, [(173, -25), (201, -42)]); return p

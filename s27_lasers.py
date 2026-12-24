@@ -14,9 +14,10 @@ def lasers(pts, name):
 def coal_tap():
     """two of the iron smelter's coal chests turn into provider chests: coal for engines and for the fuel stop's front chest"""
     return lua("for _,q in pairs{{102.5,91.5},{107.5,91.5}} do local e=S.find_entities_filtered{type='container',position=q,radius=.4}[1] P(e and e.name, e and e.order_upgrade{target='passive-provider-chest',force=F}) end")
+HOME_KINDS = PACKS+("automation-science-pack", "logistic-science-pack", "chemical-science-pack")
 def chores():
     """asked for again as time goes by: packs for the labs, coal for engines in the robots' reach and for the fuel stop"""
-    packs(); fuel_up("rocket-fuel", 10, 5); [feed(70, y, {"rocket-fuel": 100}) for y in (91, 75, 87)]      # until minute 2420: coal, which robots took from the iron smelter
+    packs(); packs(24, (45, 15, 62, 36), HOME_KINDS); fuel_up("rocket-fuel", 10, 5); [feed(70, y, {"rocket-fuel": 100}) for y in (91, 75, 87)]      # until minute 2420: coal, which robots took from the iron smelter
 def stone_taps():
     """two hands on the brickworks' belt give stone to the robots, for rails"""
     p = Plan("stone taps"); f = {**fl("stone"), **K("stone", 1500)}

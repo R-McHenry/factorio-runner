@@ -85,6 +85,18 @@ Each script holds its functions; the calls were given one at a time from the she
 - 2064..2080 construction robots again, train jam at the fuel stop cleared. 2090..2124 Line east, second iron mine and smelter.
 - 2124..2155 played once and dropped. 2127..2141 five more boilers. 2150 Fulgora discovered. 2162 raid, blackout, far copper mine razed; both rebuilt by 2182.
 - 2193..2204 four nests. 2214 raid, blackout to ~2219. 2230 home refineries on advanced processing; 2237 four light crackers; 2240 pumpjack modules.
+- 2250..2330 second copper mine at (540,-142) with a stub at x 415; lasers round the far copper mine after a raid razed it; engine shop on lubricant; two more pods for
+  purple and yellow science; the oil field rebuilt with guns (raids had taken four of seven pumpjacks). Gleba and Vulcanus discovered.
+- ~2340, ~2350, ~2361 three blackouts of the steam plant (belt and pipe cut again). Then: second water pipe, four roboports in a row from the oil works to the plant,
+  and a grid of its own for the plant's coal mine (`s36_robot_road.isolate`), so that a brownout can not starve its own drills.
+- ~2385..2425 **both iron smelters dark for ~40 minutes** and nothing said so but the falling science. Two causes: a raid had taken the stop `Coal mine`, and ore trains
+  held the platforms of full smelters, so the coal train never got in. Now a third coal train serves the iron smelters only, ore trains leave after 10 s without unloading,
+  engines and fuel stop burn rocket fuel (1500 lay unused) and robots no longer take the smelter's coal.
+- 2425..2432 nests (-268,221), (363,272), (108,284). 2438 two beacons at the oil wells (+30 % crude).
+- 2445 raid on the plant's coal mine: 20 drills, 68 belts; 0 MW until ~2453. Restarted with 6 rocket fuel in each boiler, brought by the spidertron: far quicker than coal.
+- 2456..2472 nests (215,-211), (47,-107), (-198,183). 2466 four more boilers on the west side: 54 MW by the numbers, not yet asked for in full.
+- 2475 speed modules in the blue works' cable and circuit makers; the frame pod at (214,66) makes circuits for the robots, which had none for an hour of play.
 
 ## What comes next
-A second power plant or a second water pipe; more purple and yellow science; iron up to Keel; the nests at (215,-211), (566,-201), (681,-27).
+Circuits for the robots' shops (drills, repair packs, beacons and modules all wait for them); more beacons at the wells; productivity modules in refineries and plastic
+makers; more advanced circuits for blue science; a watch that names dark smelters (`tf/look.py` prints it); iron up to Keel; nests at (650,-83), (572,107), (-388,-49), (-586,248).
