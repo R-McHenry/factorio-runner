@@ -78,7 +78,7 @@ class Hull:
             n = (c[0] + STEP[d][0], c[1] + STEP[d][1])
             if n in s.net and BACK[d] in s.open[n] and s.net[n] != fluid: return False
         return True
-    def join(s, fluid, *ends, box=(-24, -10, 24, 60), new=3.0, avoid=()):
+    def join(s, fluid, *ends, box=(-25, -10, 24, 60), new=3.0, avoid=()):
         """ties machine ends (lists from ports(), or a plain cell) into one net of the fluid, nearest way first; dives where it must"""
         def cost(c): return 1 if c in s.tiles else new
         def free(c): return c not in s.cell and c not in s.hole and c not in avoid and box[0] <= c[0] <= box[2] and box[1] <= c[1] <= box[3]
@@ -119,7 +119,7 @@ class Hull:
                         c2 = c0 + cost(t)
                         for L in range(1, 11):
                             u = (t[0] + L * dx, t[1] + L * dy)
-                            if u in s.hole or not (box[0] <= u[0] <= box[2] and box[1] <= u[1] <= box[3]) or (d in (N, S)) in s.spans.get(u, ()) or (*u, d in (N, S)) in lines: break
+                            if u in s.hole or u in avoid or not (box[0] <= u[0] <= box[2] and box[1] <= u[1] <= box[3]) or (d in (N, S)) in s.spans.get(u, ()) or (*u, d in (N, S)) in lines: break
                             c2 += .3 + (cost(u) - 1)
                             if L > 1 and free(u) and u not in mine and s.fits(u, [d], fluid):
                                 s3 = (u, d); c3 = c2 + 2.5
@@ -131,7 +131,7 @@ class Hull:
                 if how == "p": s.pipes(fluid, [st[0]]); laid.append(st[0])
                 else: s.pdive(fluid, *how[0], how[1], how[2])
                 st = prev
-            e = ends.pop(i); have = [("cell", c) for c in s.net if s.net[c] == fluid and len(s.open[c]) == 4] + [h for h in have if h[0] == "port" and h[1][0] not in s.cell] + ([("port", p) for p in e if p[0] not in s.cell] if isinstance(e, list) else [])
+            ends.pop(i); have = [("cell", c) for c in s.net if s.net[c] == fluid and len(s.open[c]) == 4] + [h for h in have if h[0] == "port" and h[1][0] not in s.cell]     # a machine does not pass fluid on: only the first end gives from all its mouths
     def power(s, reach=14, far=28, box=(-24, -26, 24, 60), skip=("pipe", "hub")):
         """substations where floor and room allow until every piece that wants power is covered"""
         want = {}
