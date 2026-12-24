@@ -153,7 +153,7 @@ class Spine:
         self.readbelt = f"{tag}ringread"
         n, x, y, d, kv = sh.e.pop(self.key_at(3, -6)); sh.e[self.readbelt] = (n, x, y, d, dict(circuit_read_hand_contents=True, circuit_contents_read_mode=2)); sh.cell[x, y] = self.readbelt
         for i, y in enumerate(range(top + 1, -6)): self.add(f"{tag}ret{i}", b, 0, y, S)
-        self.add(f"{tag}retA", b, 0, -6, E); self.add(f"{tag}retB", b, 1, -6, E)
+        self.add(f"{tag}retA", b, 0, -6, E); self.add(f"{tag}retB", b, 1, -6, S)      # its end looks at the hub: facing on, it would drip onto the ring
         self.src = [self.add(f"{tag}src{i}", hand, x, -5, S, use_filters=True, circuit_set_filters=True) for i, x in enumerate((-4, -3, -2, 2, 3))]
         for i, x in enumerate((0, 1)): self.add(f"{tag}back{i}", rhand, x, -5, N)
         # what the ring lacks and the hub holds
