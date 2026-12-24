@@ -1,0 +1,39 @@
+fkp 3 qchip2
+e qchip21 requester-chest 45,-18 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":80,"index":4,"name":"copper-cable","quality":"normal"}],"index":1}]}'
+e qchip22 assembling-machine-2 45,-21 recipe=processing-unit
+e qchip23 fast-inserter 45,-19 S
+e qchip24 inserter 43,-21 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"processing-unit","type":"item"}}'
+e qchip25 assembling-machine-2 42,-18 W recipe=processing-unit
+e qchip26 fast-inserter 44,-18 E
+e qchip27 inserter 42,-20 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"processing-unit","type":"item"}}'
+e qchip28 assembling-machine-2 48,-18 E recipe=advanced-circuit
+e qchip29 fast-inserter 46,-18 W
+e qchip210 inserter 48,-16 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e qchip211 assembling-machine-2 45,-15 S recipe=advanced-circuit
+e qchip212 fast-inserter 45,-17
+e qchip213 inserter 47,-15 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e qchip214 passive-provider-chest 48,-15
+e qchip215 passive-provider-chest 42,-21
+e qchip216 medium-electric-pole 43,-20
+e qchip217 medium-electric-pole 47,-16
+e qchip218 pipe 45,-23
+e qchip219 pipe 40,-18
+e qchip220 pipe-to-ground 40,-19 S
+e qchip221 pipe-to-ground 40,-22
+e qchip222 pipe 40,-23
+e qchip223 pipe 41,-23
+e qchip224 pipe 42,-23
+e qchip225 pipe 43,-23
+e qchip226 pipe 44,-23
+e qchip227 pipe 46,-23
+e qchip228 pipe-to-ground 46,-24 S
+e qchip229 pipe-to-ground 46,-34
+e qchip230 pipe 46,-35
+e qchip231 pipe-to-ground 47,-35 W
+e qchip232 pipe-to-ground 50,-35 E
+e qchip233 pipe 51,-35
+e p35 medium-electric-pole 36,-25
+e calc3 medium-electric-pole 45,-25
+w 0 copper qchip216 calc3
+w 0 copper qchip217 qchip216
+w 0 copper qchip216 p35

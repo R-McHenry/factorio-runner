@@ -292,7 +292,7 @@ def hub(L, cx, cy, ask, m, hand="inserter"):
     L.add("passive-provider-chest", cx + 3, cy + 3); L.add("passive-provider-chest", cx - 3, cy - 3); L.pole(cx - 2, cy - 2); L.pole(cx + 2, cy + 2)
 h = site.layer("qchip")
 hub(h, 8, 83, {"electronic-circuit": 200, "advanced-circuit": 20, "plastic-bar": 40, "copper-cable": 80, "carbon": 40, "tungsten-ore": 80},
-    {"N": (A, "tungsten-carbide", 600), "W": (A, "processing-unit", 500), "E": (A, "advanced-circuit", 200), "S": (A, "advanced-circuit", 200)}, hand="fast-inserter")
+    {"N": (A, "processing-unit", 500), "W": (A, "processing-unit", 500), "E": (A, "advanced-circuit", 200), "S": (A, "advanced-circuit", 200)}, hand="fast-inserter")
 h.pipe(8, 78, 8, 78); p = way(site, (3, 83), (7, 78), fluid=True); main(h, p)
 polechain(h, (-20, 84), (6, 81)); h.write()
 h = site.layer("qfuel")
@@ -533,6 +533,16 @@ h.pole(-18, -53)
 h.add("inserter", -17, -53, "N", **below("stone", 1500)); h.add("requester-chest", -17, -54, **requests({"steel-plate": 100}))     # a slow hand, and only for want of stone: a fast one filled the belt and the melters stood on their stone
 h.add("fast-inserter", -29, -46, "E", **filters(["stone"]), **below("stone", 3000)); h.add("passive-provider-chest", -30, -46)
 h.write()
+# -- 34e: plastic left its plant by one slow hand
+c = site.layer("plas"); c.add("long-handed-inserter", 7, 61, "E"); c.add("passive-provider-chest", 5, 61); c.write()
+# -- 34f: chips: a rocket takes fifty processing units, and one machine made four a minute
+bench("advs", {z: ("advanced-circuit", 400) for z in "NESW"}, {"electronic-circuit": 60, "plastic-bar": 60, "copper-cable": 100}, near=(8, 70))
+x, y = slot((50, -30), r=6); h = site.layer("qchip2"); print("    qchip2", x, y)
+hub(h, x, y, {"electronic-circuit": 200, "advanced-circuit": 40, "plastic-bar": 40, "copper-cable": 80},
+    {"N": (A, "processing-unit", 500), "W": (A, "processing-unit", 500), "E": (A, "advanced-circuit", 400), "S": (A, "advanced-circuit", 400)}, hand="fast-inserter")
+h.pipe(x, y - 5, x, y - 5); p = way(site, (x - 5, y), (x - 1, y - 5), fluid=True); main(h, p)
+tube(h, (x + 1, y - 5), (51, -35))          # off the acid main
+polechain(h, (43, -22), (x - 2, y - 2)) if 0 else None; h.write()
 # -- 34d: and a second row on the calcite, where it is rich
 c = site.layer("calc3")
 for k in range(7): c.add("electric-mining-drill", 161 + 3 * k, 80, "S"); c.add("electric-mining-drill", 161 + 3 * k, 84, "N")
@@ -540,6 +550,6 @@ for x in range(162, 184, 6): c.pole(x, 78)
 c.belt([(181, 82), (159, 82), (159, 89)]); c.pole(160, 78); c.pole(159, 81); c.write()
 # -- 34c: the shipyard: what the ship and the station are mended with
 bench("yard", {"N": ("thruster", 2), "E": ("storage-tank", 2), "S": ("assembling-machine-1", 6), "W": ("solar-panel", 20)}, {"steel-plate": 60, "processing-unit": 20, "electric-engine-unit": 10, "iron-plate": 60, "iron-gear-wheel": 20, "electronic-circuit": 60, "copper-plate": 80})
-bench("yard2", {"N": ("engine-unit", 200), "E": ("chemical-plant", 4), "S": ("assembling-machine-2", 6), "W": ("engine-unit", 200)}, {"steel-plate": 40, "iron-gear-wheel": 40, "pipe": 60, "electronic-circuit": 40, "assembling-machine-1": 4})
+bench("yard2", {"N": ("engine-unit", 200), "E": ("chemical-plant", 4), "S": ("assembling-machine-2", 6), "W": ("inserter", 80)}, {"steel-plate": 40, "iron-gear-wheel": 60, "iron-plate": 60, "pipe": 60, "electronic-circuit": 40, "assembling-machine-1": 4})
 # -- 35: a battery against the demolisher whose strip lies along our west side (number 4): guns at the border, each laid with its rounds. A hundred at damage 4 kill one in seven seconds (bench_guns.py)
 battery("battle4", flat(-88, -88, 140, (-94, -94, -70, -56)))

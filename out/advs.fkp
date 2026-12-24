@@ -1,0 +1,27 @@
+fkp 3 advs
+e advs1 requester-chest -13,75 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"copper-cable","quality":"normal"}],"index":1}]}'
+e advs2 assembling-machine-2 -13,72 recipe=advanced-circuit
+e advs3 inserter -13,74 S
+e advs4 inserter -15,72 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e advs5 assembling-machine-2 -10,75 recipe=advanced-circuit
+e advs6 inserter -12,75 W
+e advs7 inserter -10,77 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e advs8 assembling-machine-2 -13,78 recipe=advanced-circuit
+e advs9 inserter -13,76
+e advs10 inserter -11,78 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e advs11 assembling-machine-2 -16,75 recipe=advanced-circuit
+e advs12 inserter -14,75 E
+e advs13 inserter -16,73 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e advs14 passive-provider-chest -10,78
+e advs15 passive-provider-chest -16,72
+e advs16 medium-electric-pole -15,73
+e advs17 medium-electric-pole -11,77
+e feed115 medium-electric-pole -20,76
+e feed167 medium-electric-pole -20,72
+e qchip27 medium-electric-pole -11,84
+e fuel216 medium-electric-pole -8,71
+w 0 copper advs16 feed167
+w 0 copper advs17 advs16
+w 0 copper advs16 feed115
+w 0 copper advs17 fuel216
+w 0 copper advs17 qchip27

@@ -42,9 +42,9 @@ f.quad(-22, 8, {"N": ("asteroid-collector", 4), "E": ("space-platform-foundation
 s = Site(); f = s.layer("packs")
 f.quad(-22, 8, {"N": ("asteroid-collector", 4), "E": ("space-platform-foundation", 900), "S": ("space-platform-starter-pack", 2), "W": ("gun-turret", 150)},
        {"steel-plate": 100, "processing-unit": 20, "electric-engine-unit": 20, "copper-cable": 100, "low-density-structure": 40, "iron-plate": 200, "copper-plate": 100, "iron-gear-wheel": 100, "space-platform-foundation": 60}, asm="assembling-machine-2"); f.write()
-# boot: the parts bench makes plain assemblers (north) and steel chests (west), what every new bench begins with. `recipe @-2,15 assembling-machine-1 assembling-machine-1`, `recipe @-5,18 assembling-machine-1 steel-chest`
+# boot: the parts bench makes plain assemblers (north) and pipes (west; first eight steel chests), what every new bench begins with. `recipe @-2,15 assembling-machine-1 assembling-machine-1`, `recipe @-5,18 assembling-machine-1 pipe`
 s = Site(); f = s.layer("boot")
-f.quad(-2, 18, {"N": ("assembling-machine-1", 8), "E": ("repair-pack", 80), "S": ("assembling-machine-2", 10), "W": ("steel-chest", 8)},
+f.quad(-2, 18, {"N": ("assembling-machine-1", 8), "E": ("repair-pack", 80), "S": ("assembling-machine-2", 10), "W": ("pipe", 300)},
        {"iron-plate": 100, "steel-plate": 90, "iron-gear-wheel": 90, "electronic-circuit": 80, "assembling-machine-1": 6}, asm="assembling-machine-1", chest=("passive-provider-chest", "storage-chest"))
 f.write()
 # providers: the pole bench's west machine makes provider chests. `recipe @-17,-2 assembling-machine-2 passive-provider-chest`

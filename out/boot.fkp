@@ -9,9 +9,9 @@ e boot7 inserter 1,20 connect_to_logistic_network=true logistic_condition='{"com
 e boot8 assembling-machine-1 -2,21 recipe=assembling-machine-2
 e boot9 inserter -2,19
 e boot10 inserter 0,21 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
-e boot11 assembling-machine-1 -5,18 recipe=steel-chest
+e boot11 assembling-machine-1 -5,18 recipe=pipe
 e boot12 inserter -3,18 E
-e boot13 inserter -5,16 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"steel-chest","type":"item"}}'
+e boot13 inserter -5,16 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"pipe","type":"item"}}'
 e boot14 passive-provider-chest 1,21
 e boot15 storage-chest -5,15
 e boot16 medium-electric-pole -4,16
