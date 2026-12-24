@@ -4,7 +4,7 @@ from hop import hop
 from common import limits, LIM
 OUT = {"b1": (29, 3), "b2": (26, 13), "b3": (26, 20), "b4": (29, 26), "b5": (25, 31)}
 B = lambda b, item, n: limits(x=(*OUT[b], item, n)).strip()
-SHELF = limits(a=(17,-69,'processing-unit',60), c=(-48,-12,'electric-engine-unit',400), d=(29,-58,'rocket-fuel',200), e=(31,-58,'low-density-structure',200), f=(0,-61,'concrete',1500), g=(33,-51,'advanced-circuit',300))
+SHELF = limits(a=(17,-69,'processing-unit',60), c=(-48,-12,'electric-engine-unit',400), d=(30,-59,'rocket-fuel',200), e=(31,-58,'low-density-structure',200), f=(0,-61,'concrete',1500), g=(33,-51,'advanced-circuit',300))
 AFTER = {"rocket-silo": "  paste out/s10silo.fkp @0,0 ghosts\n  save silo", "cargo-landing-pad": "  paste out/s10pad.fkp @0,0 ghosts"}
 def track(b, steps, skip=()):
     out = []
@@ -14,13 +14,13 @@ def track(b, steps, skip=()):
     return "[" + "\n".join(out)[1:] + "\n]\n"
 S = dict
 PROG = {
+    "b4": [("steel-chest", 2, S(steel_plate=16)), ("passive-provider-chest", 2, S(steel_chest=2, electronic_circuit=6, advanced_circuit=2)), ("space-platform-foundation", 400, S(steel_plate=200, copper_cable=200))],
     "b1": [("rocket-silo", 1, S(steel_plate=1000, concrete=1000, pipe=100, processing_unit=200, electric_engine_unit=200)), ("solar-panel", 14, S(copper_plate=50, steel_plate=50, electronic_circuit=150)),
            ("electric-furnace", 2, S(steel_plate=20, advanced_circuit=10, stone_brick=20)), ("crusher", 4, S(steel_plate=30, electric_engine_unit=30, low_density_structure=60)),
            ("flying-robot-frame", 60, S(steel_plate=10, battery=20, electronic_circuit=30, electric_engine_unit=10)), ("construction-robot", 60, S(flying_robot_frame=20, electronic_circuit=40))],
     "b2": [("space-platform-foundation", 400, S(steel_plate=200, copper_cable=200))],
     "b3": [("cargo-landing-pad", 1, S(steel_plate=25, concrete=200, processing_unit=10)), ("space-platform-starter-pack", 1, S(space_platform_foundation=60, steel_plate=20, processing_unit=20)),
            ("asteroid-collector", 5, S(processing_unit=10, electric_engine_unit=16, low_density_structure=40))],
-    "b4": [("space-platform-foundation", 400, S(steel_plate=200, copper_cable=200))],
     "b5": [("copper-cable", 9999999, S(copper_plate=200))],
 }
 def programme(only=None, skip=()): return "".join(track(b, s, skip) for b, s in PROG.items() if not only or b in only)
@@ -34,6 +34,11 @@ def standing():
     return ONS + KEEP + "\n".join(GUNS + g2) + """
 on spent repeat 60m when time >= 5h do carry depleted-uranium-fuel-cell 40 out @-12,-14 --name nuclear-reactor
 on crew repeat 5m when have construction-robot >= 5 do carry construction-robot 5 in @8,8 --name roboport
+on irona repeat 3m when time >= 11h do carry iron-plate 100 in @2,44 --name assembling-machine-2
+on ironb repeat 6m when time >= 11h do carry iron-plate 50 in @0,33 --name assembling-machine-1
+on ironc repeat 6m when time >= 11h do carry iron-plate 50 in @3,36 --name assembling-machine-1
+on irond repeat 20m when time >= 11h do carry iron-plate 50 in @0,39 --name assembling-machine-1
+on irone repeat 20m when time >= 11h do carry iron-plate 50 in @-3,36 --name assembling-machine-1
 on conc1 repeat 6m when time >= 7h55m do carry iron-ore 20 in @-4,-68 --name assembling-machine-2
 on conc2 repeat 6m when time >= 7h55m do carry stone-brick 100 in @-4,-68 --name assembling-machine-2
 """

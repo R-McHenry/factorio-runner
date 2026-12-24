@@ -1,8 +1,10 @@
-# --- day 15: the sixth iron row and the second steel row are dead, their coal goes east; the opening's iron strand hangs on the west's from now on
-gone fe_r0_0 fe_r0_1 fe_r1_0 fe_r1_1 fe_r2_0 fe_r2_1 fe_r3_0 fe_r3_1 fs6 steel2 feore9 coal9 feplate9 co_v00 co_v01 co_s0_0 co_s0_1 feplate
+# --- day 15: the sixth iron row and the second steel row are dead, their coal goes east; robots bring the west's plates to the opening's strand
+gone fe_r0_0 fe_r0_1 fe_r1_0 fe_r1_1 fe_r2_0 fe_r2_1 fe_r3_0 fe_r3_1 fs6 steel2 feore9 coal9 feplate9 co_v00 co_v01 co_s0_0 co_s0_1
 less steel9: steel2[-1].p_out
 less coal12: co_v00.out, co_v01.out
 import Coalway from "coalway.fk"
 coalway = Coalway @(0, 0)
 more coal12: coalway.z ->
-more feplate4: fs[-1].p_out, fs2[-1].p_out -> feout.fill, gear1.feed, ec1.feed, ka_n.feed rate=0.2/s, ka_e.feed rate=0.1/s, ka_s.feed rate=0.2/s, ka_w.feed rate=0.2/s
+import Provider from "machines.fk"
+ironbox = Provider @(-78, 85)
+more feplate4: -> ironbox.fill rate=1.5/s

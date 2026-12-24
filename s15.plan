@@ -1,0 +1,459 @@
+# days 13, 14 and 15 in one: copper from the north; batteries, robots, rocket fuel; the dead rows' coal goes east
+from s12x
+on f0 repeat 5m when time >= 6m do carry coal 11 in @43,46 --name burner-mining-drill
+on f1 repeat 5m when time >= 6m do carry coal 11 in @45,50 --name burner-mining-drill
+on f2 repeat 5m when time >= 6m do carry coal 11 in @-13,72 --name burner-mining-drill
+on f3 repeat 5m when time >= 6m do carry coal 11 in @-10,72 --name burner-mining-drill
+on f4 repeat 5m when time >= 6m do carry coal 11 in @-7,72 --name burner-mining-drill
+on f5 repeat 5m when time >= 6m do carry coal 11 in @-9,68 --name burner-mining-drill
+on f6 repeat 5m when time >= 6m do carry coal 11 in @-6,68 --name burner-mining-drill
+on f7 repeat 5m when time >= 6m do carry coal 11 in @-41,32 --name burner-mining-drill
+on f8 repeat 5m when time >= 6m do carry coal 11 in @-44,32 --name burner-mining-drill
+on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining-drill
+on study repeat 15m when time >= 6m do research logistics logistic-science-pack steel-processing automation-2 electric-energy-distribution-1 engine fluid-handling oil-gathering advanced-material-processing gun-turret plastics sulfur-processing advanced-circuit chemical-science-pack stone-wall military fast-inserter flammables battery concrete research-speed-1 advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel advanced-material-processing-2 rocket-silo research-speed-2 mining-productivity-1 solar-energy space-platform-thruster planet-discovery-vulcanus logistic-system modules speed-module worker-robots-speed-2 military-2 military-science-pack logistics-2 bulk-inserter physical-projectile-damage-1 physical-projectile-damage-2 physical-projectile-damage-3 weapon-shooting-speed-1 weapon-shooting-speed-2 weapon-shooting-speed-3 research-speed-3 productivity-module mining-productivity-2 electric-energy-accumulators uranium-mining utility-science-pack landfill
+on g0 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @28,-66 --name gun-turret
+on g1 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @31,-66 --name gun-turret
+on g2 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @28,-62 --name gun-turret
+on g3 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @31,-62 --name gun-turret
+on g4 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @62,-51 --name gun-turret
+on g5 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @66,-52 --name gun-turret
+on g6 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @62,-48 --name gun-turret
+on g7 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @66,-48 --name gun-turret
+on g8 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-58,-26 --name gun-turret
+on g9 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-54,-26 --name gun-turret
+on g10 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-58,-22 --name gun-turret
+on g11 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-54,-22 --name gun-turret
+on g12 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-76,22 --name gun-turret
+on g13 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-72,22 --name gun-turret
+on g14 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-76,26 --name gun-turret
+on g15 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-72,26 --name gun-turret
+on g16 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @82,-14 --name gun-turret
+on g17 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @86,-14 --name gun-turret
+on g18 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @82,-10 --name gun-turret
+on g19 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @86,-10 --name gun-turret
+on g20 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @74,58 --name gun-turret
+on g21 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @78,58 --name gun-turret
+on g22 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @74,62 --name gun-turret
+on g23 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @78,62 --name gun-turret
+on g24 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-76,66 --name gun-turret
+on g25 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-72,66 --name gun-turret
+on g26 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-78,66 --name gun-turret
+on g27 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-72,64 --name gun-turret
+on g28 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-12,98 --name gun-turret
+on g29 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-8,98 --name gun-turret
+on g30 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-12,100 --name gun-turret
+on g31 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-7,100 --name gun-turret
+on gw0 repeat 40m when time >= 10h do carry firearm-magazine 10 in @-162,70 --name gun-turret
+on gw1 repeat 40m when time >= 10h do carry firearm-magazine 10 in @-162,88 --name gun-turret
+on gw2 repeat 40m when time >= 10h do carry firearm-magazine 10 in @-140,66 --name gun-turret
+on gw3 repeat 40m when time >= 10h do carry firearm-magazine 10 in @-138,100 --name gun-turret
+on gw4 repeat 40m when time >= 10h do carry firearm-magazine 10 in @270,-72 --name gun-turret
+on gw5 repeat 40m when time >= 10h do carry firearm-magazine 10 in @310,-66 --name gun-turret
+on gw6 repeat 40m when time >= 10h do carry firearm-magazine 10 in @308,-38 --name gun-turret
+on gw7 repeat 40m when time >= 10h do carry firearm-magazine 10 in @270,-36 --name gun-turret
+on gw8 repeat 40m when time >= 10h do carry firearm-magazine 10 in @150,-46 --name gun-turret
+on gw9 repeat 40m when time >= 10h do carry firearm-magazine 10 in @150,6 --name gun-turret
+on gw10 repeat 40m when time >= 10h do carry firearm-magazine 10 in @38,-222 --name gun-turret
+on gw11 repeat 40m when time >= 10h do carry firearm-magazine 10 in @44,-216 --name gun-turret
+on gw12 repeat 40m when time >= 10h do carry firearm-magazine 10 in @44,-206 --name gun-turret
+on gw13 repeat 40m when time >= 10h do carry firearm-magazine 10 in @38,-196 --name gun-turret
+on gw14 repeat 40m when time >= 10h do carry firearm-magazine 10 in @24,-224 --name gun-turret
+on gw15 repeat 40m when time >= 10h do carry firearm-magazine 10 in @10,-222 --name gun-turret
+on gw16 repeat 40m when time >= 10h do carry firearm-magazine 10 in @10,-204 --name gun-turret
+on gw17 repeat 40m when time >= 10h do carry firearm-magazine 10 in @42,-150 --name gun-turret
+on spent repeat 60m when time >= 5h do carry depleted-uranium-fuel-cell 40 out @-12,-14 --name nuclear-reactor
+on crew repeat 5m when have construction-robot >= 5 do carry construction-robot 5 in @8,8 --name roboport
+on irona repeat 3m when time >= 11h do carry iron-plate 100 in @2,44 --name assembling-machine-2
+on ironb repeat 6m when time >= 11h do carry iron-plate 50 in @0,33 --name assembling-machine-1
+on ironc repeat 6m when time >= 11h do carry iron-plate 50 in @3,36 --name assembling-machine-1
+on irond repeat 20m when time >= 11h do carry iron-plate 50 in @0,39 --name assembling-machine-1
+on irone repeat 20m when time >= 11h do carry iron-plate 50 in @-3,36 --name assembling-machine-1
+on conc1 repeat 6m when time >= 7h55m do carry iron-ore 20 in @-4,-68 --name assembling-machine-2
+on conc2 repeat 6m when time >= 7h55m do carry stone-brick 100 in @-4,-68 --name assembling-machine-2
+on hand0 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @126,-40 --name stone-furnace
+on hand1 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @124,-40 --name stone-furnace
+on hand2 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @122,-40 --name stone-furnace
+on hand3 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @120,-40 --name stone-furnace
+on hand4 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @118,-40 --name stone-furnace
+on hand5 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @116,-40 --name stone-furnace
+on hand6 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @114,-40 --name stone-furnace
+on hand7 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @112,-40 --name stone-furnace
+on hand8 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @110,-40 --name stone-furnace
+on hand9 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @108,-40 --name stone-furnace
+on hand10 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @106,-40 --name stone-furnace
+on hand11 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @104,-40 --name stone-furnace
+on hand12 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @102,-40 --name stone-furnace
+on hand13 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @100,-40 --name stone-furnace
+on hand14 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @98,-40 --name stone-furnace
+on hand15 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @96,-40 --name stone-furnace
+on hand16 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @126,-4 --name stone-furnace
+on hand17 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @124,-4 --name stone-furnace
+on hand18 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @122,-4 --name stone-furnace
+on hand19 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @120,-4 --name stone-furnace
+on hand20 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @118,-4 --name stone-furnace
+on hand21 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @116,-4 --name stone-furnace
+on hand22 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @114,-4 --name stone-furnace
+on hand23 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @112,-4 --name stone-furnace
+on hand24 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @110,-4 --name stone-furnace
+on hand25 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @108,-4 --name stone-furnace
+on hand26 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @106,-4 --name stone-furnace
+on hand27 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @104,-4 --name stone-furnace
+on hand28 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @102,-4 --name stone-furnace
+on hand29 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @100,-4 --name stone-furnace
+on hand30 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @98,-4 --name stone-furnace
+on hand31 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @96,-4 --name stone-furnace
+on hand32 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @122,12 --name stone-furnace
+on hand33 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @120,12 --name stone-furnace
+on hand34 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @118,12 --name stone-furnace
+on hand35 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @116,12 --name stone-furnace
+on hand36 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @114,12 --name stone-furnace
+on hand37 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @112,12 --name stone-furnace
+on hand38 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @110,12 --name stone-furnace
+on hand39 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @108,12 --name stone-furnace
+on hand40 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @106,12 --name stone-furnace
+on hand41 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @104,12 --name stone-furnace
+on hand42 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @102,12 --name stone-furnace
+on hand43 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @100,12 --name stone-furnace
+on hand44 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @104,22 --name steel-furnace
+on hand45 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @102,22 --name steel-furnace
+on hand46 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @100,22 --name steel-furnace
+on hand47 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @98,22 --name steel-furnace
+on hand48 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @96,22 --name steel-furnace
+on hand49 repeat 30m when time >= 6m and time < 13h do carry coal 45 in @94,22 --name steel-furnace
+game --file lua/limit.lua 0 35 transport-belt 2000
+game --file lua/limit.lua 24 43 underground-belt 300
+game --file lua/limit.lua 24 41 splitter 50
+game --file lua/limit.lua 1 36 inserter 300
+game --file lua/limit.lua -24 2 pipe 300
+game --file lua/limit.lua -23 3 pipe-to-ground 150
+game --file lua/limit.lua -25 3 long-handed-inserter 100
+game --file lua/limit.lua 0 37 assembling-machine-1 40
+game --file lua/limit.lua -1 36 electric-mining-drill 40
+game --file lua/limit.lua 23 42 stone-furnace 48
+game --file lua/limit.lua -26 -9 assembling-machine-2 50
+on bat1 repeat 3m when time >= 10h do carry iron-plate 20 in @-10,-73 --name chemical-plant
+on bat2 repeat 3m when time >= 10h do carry copper-plate 20 in @-10,-73 --name chemical-plant
+on bat3 repeat 3m when time >= 10h do carry battery 20 out @-10,-73 --name chemical-plant
+[ decon 26,9,26,9
+  recipe @26,11 assembling-machine-1 roboport
+  at +90s
+  h1: paste inserter @26,9 N ghosts
+  when built h1
+  request @26,8 requester-chest steel-plate=45 iron-gear-wheel=45 advanced-circuit=45
+  game --file lua/limit.lua 26 13 roboport 6
+  when have roboport >= 3
+  paste out/s13port.fkp @0,0 ghosts force
+  warn "ports go out"
+  decon 26,9,26,9
+  recipe @26,11 assembling-machine-1 space-platform-foundation
+  at +90s
+  h2: paste inserter @26,9 N ghosts
+  when built h2
+  request @26,8 requester-chest steel-plate=200 copper-cable=200
+  game --file lua/limit.lua 26 13 space-platform-foundation 400
+  when made space-platform-foundation >= 400
+  warn "b2: 400 space-platform-foundation"
+]
+[ when have assembling-machine-2 >= 4 and have chemical-plant >= 2 and have electric-mining-drill >= 6 and have gun-turret >= 8 and have inserter >= 17 and have long-handed-inserter >= 7 and have pipe-to-ground >= 8 and have small-electric-pole >= 53 and have splitter >= 3 and have stone-furnace >= 14 and have transport-belt >= 336 and have underground-belt >= 50
+  warn "the parts are there"
+  decon 106,25,106,25
+  decon -38,54,-38,54
+  decon 33,-79,33,-78
+  decon 28,-74,28,-73
+  decon 29,-73,29,-65
+  decon 33,-73,33,-72
+  decon 11,-72,11,-72
+  decon 13,-72,17,-72
+  decon 34,-72,40,-72
+  decon 17,-71,17,-70
+  decon 40,-71,40,-69
+  decon 39,-70,39,-69
+  decon 41,-69,43,-69
+  decon 43,-68,43,-68
+  decon 17,-60,17,-58
+  decon 29,-60,29,-58
+  decon 28,-59,28,-58
+  decon 16,-58,16,-58
+  decon 55,-46,55,-46
+  decon 57,-35,57,-35
+  decon 57,-30,57,-30
+  decon 58,-29,58,-29
+  decon 34,-24,34,-21
+  decon 44,-24,44,-19
+  decon 142,-23,142,-23
+  decon -58,-21,-45,-21
+  decon -40,-21,-39,-21
+  decon -34,-21,-33,-21
+  decon 135,-21,135,-21
+  decon -58,-20,-58,21
+  decon -33,-20,-33,-19
+  decon -32,-19,-32,-19
+  decon -27,-19,-21,-19
+  decon -16,-19,-9,-19
+  decon -4,-19,-3,-19
+  decon 45,-19,55,-19
+  decon -3,-18,-3,-18
+  decon 55,-18,55,-18
+  decon 129,-17,129,-17
+  decon 34,-16,34,-15
+  decon 14,-15,14,-15
+  decon 33,-15,33,-15
+  decon 123,-14,123,-14
+  decon -3,-13,-3,-5
+  decon 55,-13,55,-10
+  decon 57,-13,57,-10
+  decon 64,-13,64,-11
+  decon 56,-12,56,-10
+  decon 14,-11,14,-10
+  decon 58,-11,58,-11
+  decon 63,-11,63,-11
+  decon 14,-7,14,-6
+  decon 9,-6,13,-6
+  decon 56,-6,56,-6
+  decon -2,-5,-2,-5
+  decon 4,-5,10,-5
+  decon 10,-4,10,-3
+  decon 7,-1,8,0
+  decon -7,0,-6,0
+  decon -1,0,3,0
+  decon 12,0,12,2
+  decon -7,1,-7,1
+  decon 10,2,10,2
+  decon -7,6,-7,8
+  decon 12,7,12,8
+  decon 10,9,10,9
+  decon -34,10,-34,11
+  decon -30,10,-30,15
+  decon -40,11,-39,11
+  decon -35,11,-35,11
+  decon 124,12,124,14
+  decon 125,13,125,18
+  decon 128,13,128,15
+  decon -42,14,-41,14
+  decon 108,14,108,14
+  decon 112,14,112,14
+  decon 116,14,116,14
+  decon 120,14,120,14
+  decon 122,14,122,14
+  decon -41,15,-38,15
+  decon -33,15,-31,15
+  decon 126,15,127,15
+  decon 105,16,123,16
+  decon 104,17,105,17
+  decon 122,17,124,17
+  decon 129,17,129,18
+  decon 124,18,124,18
+  decon 128,18,128,18
+  decon -53,20,-53,21
+  decon -57,21,-57,21
+  decon -54,21,-54,21
+  decon 47,47,50,47
+  decon 50,48,50,50
+  decon 59,49,61,51
+  decon 58,51,58,51
+  decon 59,53,61,55
+  decon 50,55,51,56
+  decon 51,57,51,102
+  decon -74,62,-55,62
+  decon -50,62,-50,62
+  decon -47,62,-42,62
+  decon -25,66,-15,66
+  decon -10,66,-1,66
+  decon -25,67,-25,71
+  decon -1,67,-1,67
+  decon -35,68,-33,70
+  decon -31,68,-26,70
+  decon -24,68,-22,70
+  decon -32,69,-32,72
+  decon -31,71,-31,71
+  decon -26,71,-26,71
+  decon -36,72,-33,72
+  decon -1,72,-1,79
+  decon -36,73,-36,73
+  decon -4,75,-2,77
+  decon -36,78,-36,79
+  decon -3,78,-2,81
+  decon -75,79,-75,82
+  decon -4,79,-4,81
+  decon -36,83,-36,84
+  decon -1,84,-1,86
+  decon -10,85,-8,87
+  decon -6,85,-4,87
+  decon -7,86,-7,86
+  decon -2,86,-2,86
+  decon -36,87,-36,89
+  decon -42,88,-37,89
+  decon -75,89,-75,90
+  decon -35,89,-18,89
+  decon -42,90,-41,94
+  decon -39,90,-39,94
+  decon -37,90,-37,94
+  decon -35,90,-35,94
+  decon -33,90,-33,94
+  decon -31,90,-31,102
+  decon -29,90,-29,96
+  decon -27,90,-27,96
+  decon -25,90,-25,96
+  decon -23,90,-23,96
+  decon -21,90,-21,96
+  decon -19,90,-19,96
+  decon -40,91,-40,92
+  decon -38,91,-38,92
+  decon -36,91,-36,92
+  decon -34,91,-34,92
+  decon -32,91,-32,92
+  decon -30,91,-30,92
+  decon -28,91,-28,92
+  decon -26,91,-26,92
+  decon -24,91,-24,92
+  decon -22,91,-22,92
+  decon -20,91,-20,92
+  decon -18,91,-18,92
+  decon -40,94,-40,94
+  decon -38,94,-38,94
+  decon -36,94,-36,94
+  decon -34,94,-34,94
+  decon -32,94,-32,94
+  decon -30,94,-30,102
+  decon -28,94,-28,102
+  decon -26,94,-26,102
+  decon -24,94,-24,102
+  decon -22,94,-22,102
+  decon -20,94,-20,102
+  decon -18,94,-17,96
+  decon -42,95,-42,97
+  decon -16,95,-16,102
+  decon -15,96,-15,96
+  decon -41,97,-32,97
+  decon -18,97,-18,102
+  decon -32,98,-32,98
+  decon -29,98,-29,99
+  decon -27,98,-27,99
+  decon -25,98,-25,99
+  decon -23,98,-23,99
+  decon -21,98,-21,99
+  decon -19,98,-19,99
+  decon -17,98,-17,99
+  decon -15,98,-15,99
+  decon -29,101,-29,102
+  decon -27,101,-27,102
+  decon -25,101,-25,102
+  decon -23,101,-23,102
+  decon -21,101,-21,102
+  decon -19,101,-19,102
+  decon -17,101,-17,102
+  decon -15,101,-15,102
+  decon -14,102,50,102
+  at +110s
+  paste out/s15a.fkp @0,0 ghosts force
+  at +10m
+  game --file lua/limit.lua 0 35 transport-belt 2000
+game --file lua/limit.lua 24 43 underground-belt 300
+game --file lua/limit.lua 24 41 splitter 50
+game --file lua/limit.lua 1 36 inserter 300
+game --file lua/limit.lua -24 2 pipe 300
+game --file lua/limit.lua -23 3 pipe-to-ground 150
+game --file lua/limit.lua -25 3 long-handed-inserter 100
+game --file lua/limit.lua 0 37 assembling-machine-1 40
+game --file lua/limit.lua -1 36 electric-mining-drill 40
+game --file lua/limit.lua 23 42 stone-furnace 48
+game --file lua/limit.lua -26 -9 assembling-machine-2 50
+  game --file lua/limit.lua 17 -69 processing-unit 60
+game --file lua/limit.lua -48 -12 electric-engine-unit 400
+game --file lua/limit.lua 30 -59 rocket-fuel 200
+game --file lua/limit.lua 31 -58 low-density-structure 200
+game --file lua/limit.lua 0 -61 concrete 1500
+game --file lua/limit.lua 33 -51 advanced-circuit 300
+  save s15a
+]
+[ decon 25,26,25,26
+  recipe @27,26 assembling-machine-1 steel-chest
+  at +90s
+  h3: paste inserter @25,26 W ghosts
+  when built h3
+  request @24,26 requester-chest steel-plate=16
+  game --file lua/limit.lua 29 26 steel-chest 2
+  when made steel-chest >= 2
+  warn "b4: 2 steel-chest"
+  decon 25,26,25,26
+  recipe @27,26 assembling-machine-1 passive-provider-chest
+  at +90s
+  h4: paste inserter @25,26 W ghosts
+  when built h4
+  request @24,26 requester-chest steel-chest=2 electronic-circuit=6 advanced-circuit=2
+  game --file lua/limit.lua 29 26 passive-provider-chest 2
+  when made passive-provider-chest >= 2
+  warn "b4: 2 passive-provider-chest"
+  decon 25,26,25,26
+  recipe @27,26 assembling-machine-1 space-platform-foundation
+  at +90s
+  h5: paste inserter @25,26 W ghosts
+  when built h5
+  request @24,26 requester-chest steel-plate=200 copper-cable=200
+  game --file lua/limit.lua 29 26 space-platform-foundation 400
+  when made space-platform-foundation >= 400
+  warn "b4: 400 space-platform-foundation"
+]
+[ decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 crusher
+  at +90s
+  h6: paste inserter @25,3 W ghosts
+  when built h6
+  request @24,3 requester-chest steel-plate=30 electric-engine-unit=30 low-density-structure=60
+  game --file lua/limit.lua 29 3 crusher 4
+  when made crusher >= 4
+  warn "b1: 4 crusher"
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 flying-robot-frame
+  at +90s
+  h7: paste inserter @25,3 W ghosts
+  when built h7
+  request @24,3 requester-chest steel-plate=10 battery=20 electronic-circuit=30 electric-engine-unit=10
+  game --file lua/limit.lua 29 3 flying-robot-frame 60
+  when made flying-robot-frame >= 60
+  warn "b1: 60 flying-robot-frame"
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 construction-robot
+  at +90s
+  h8: paste inserter @25,3 W ghosts
+  when built h8
+  request @24,3 requester-chest flying-robot-frame=20 electronic-circuit=40
+  game --file lua/limit.lua 29 3 construction-robot 60
+  when made construction-robot >= 60
+  warn "b1: 60 construction-robot"
+]
+[ decon 30,20,30,20
+  recipe @28,20 assembling-machine-1 asteroid-collector
+  at +90s
+  h9: paste inserter @30,20 E ghosts
+  when built h9
+  request @31,20 requester-chest processing-unit=10 electric-engine-unit=16 low-density-structure=40
+  game --file lua/limit.lua 26 20 asteroid-collector 5
+  when made asteroid-collector >= 5
+  warn "b3: 5 asteroid-collector"
+]
+[ decon 29,31,29,31
+  recipe @27,31 assembling-machine-1 copper-cable
+  at +90s
+  h10: paste inserter @29,31 E ghosts
+  when built h10
+  request @30,31 requester-chest copper-plate=200
+  game --file lua/limit.lua 25 31 copper-cable 9999999
+  when made copper-cable >= 9999999
+  warn "b5: 9999999 copper-cable"
+]
+
+[ when made space-platform-starter-pack >= 1
+  # asked for already
+  when used space-platform-starter-pack >= 1
+  warn "the tangle is up"
+  at +2m
+  game --file out/station_floor.lua surface=platform-1
+  at +50m
+  paste out/station.fkp @0,0 ghosts on platform-1
+  game --file lua/meter.lua surface=platform-1 x=0 y=-5
+  request @4,-80 cargo-landing-pad space-science-pack=2000
+]
+[ at +239m
+  save s15x ]
+end +240m

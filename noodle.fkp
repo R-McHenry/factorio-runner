@@ -104,10 +104,6 @@ inst co_r0 module origin 41,48 rot 2 box -1,-1,1,1
 inst co_r0/m literal origin 41,48 rot 2
 inst co_r1 module origin 41,52 rot 0 box -1,-1,1,1
 inst co_r1/m literal origin 41,52 rot 0
-inst co_s0_0 module origin 47,45 rot 2 box -1,-1,1,1
-inst co_s0_0/m literal origin 47,45 rot 2
-inst co_s0_1 module origin 47,49 rot 0 box -1,-1,1,1
-inst co_s0_1/m literal origin 47,49 rot 0
 inst co_t0_0 module origin 42,62 rot 1 box -1,-1,1,1
 inst co_t0_0/m literal origin 42,62 rot 1
 inst co_t0_1 module origin 46,62 rot 3 box -1,-1,1,1
@@ -116,12 +112,14 @@ inst co_u0 module origin 53,59 rot 2 box -1,-1,1,1
 inst co_u0/m literal origin 53,59 rot 2
 inst co_u1 module origin 53,63 rot 0 box -1,-1,1,1
 inst co_u1/m literal origin 53,63 rot 0
-inst co_v00 module origin 60,50 rot 2 box -1,-1,1,1
-inst co_v00/m literal origin 60,50 rot 2
-inst co_v01 module origin 60,54 rot 0 box -1,-1,1,1
-inst co_v01/m literal origin 60,54 rot 0
 inst coal0 module origin 44,48 rot 0 box 0,0,0,0
 inst coal0/m literal origin 44,48 rot 0
+inst coalway module origin 0,0 rot 0 box 46,43,59,52
+inst coalway/c literal origin 0,0 rot 0
+inst coalway/d0 module origin 47,45 rot 2 box -1,-1,1,1
+inst coalway/d0/m literal origin 47,45 rot 2
+inst coalway/d1 module origin 47,49 rot 0 box -1,-1,1,1
+inst coalway/d1/m literal origin 47,49 rot 0
 inst conc module origin -4,-68 rot 0 box -1,-1,1,1
 inst conc/m literal origin -4,-68 rot 0
 inst crc1 module origin 34,-28 rot 0 box -1,-1,1,1
@@ -536,22 +534,6 @@ inst fe_n0 module origin -12,85 rot 2 box -1,-1,1,1
 inst fe_n0/m literal origin -12,85 rot 2
 inst fe_n1 module origin -12,89 rot 0 box -1,-1,1,1
 inst fe_n1/m literal origin -12,89 rot 0
-inst fe_r0_0 module origin -27,69 rot 1 box -1,-1,1,1
-inst fe_r0_0/m literal origin -27,69 rot 1
-inst fe_r0_1 module origin -23,69 rot 3 box -1,-1,1,1
-inst fe_r0_1/m literal origin -23,69 rot 3
-inst fe_r1_0 module origin -3,76 rot 2 box -1,-1,1,1
-inst fe_r1_0/m literal origin -3,76 rot 2
-inst fe_r1_1 module origin -3,80 rot 0 box -1,-1,1,1
-inst fe_r1_1/m literal origin -3,80 rot 0
-inst fe_r2_0 module origin -9,86 rot 1 box -1,-1,1,1
-inst fe_r2_0/m literal origin -9,86 rot 1
-inst fe_r2_1 module origin -5,86 rot 3 box -1,-1,1,1
-inst fe_r2_1/m literal origin -5,86 rot 3
-inst fe_r3_0 module origin -34,69 rot 1 box -1,-1,1,1
-inst fe_r3_0/m literal origin -34,69 rot 1
-inst fe_r3_1 module origin -30,69 rot 3 box -1,-1,1,1
-inst fe_r3_1/m literal origin -30,69 rot 3
 inst fe_wa0 module origin -156,75 rot 1 box -1,-1,1,1
 inst fe_wa0/m literal origin -156,75 rot 1
 inst fe_wa1 module origin -152,75 rot 3 box -1,-1,1,1
@@ -759,55 +741,6 @@ inst fs5/11 module origin -44,52 rot 0 box -1,-3,0,2
 inst fs5/11/c literal origin -44,52 rot 0
 inst fs5/11/m module origin -44,52 rot 0 box -1,-1,0,0
 inst fs5/11/m/m literal origin -44,52 rot 0
-inst fs6 stack origin -40,92 rot 0
-inst fs6/0 module origin -40,92 rot 0 box -1,-3,0,2
-inst fs6/0/c literal origin -40,92 rot 0
-inst fs6/0/m module origin -40,92 rot 0 box -1,-1,0,0
-inst fs6/0/m/m literal origin -40,92 rot 0
-inst fs6/1 module origin -38,92 rot 0 box -1,-3,0,2
-inst fs6/1/c literal origin -38,92 rot 0
-inst fs6/1/m module origin -38,92 rot 0 box -1,-1,0,0
-inst fs6/1/m/m literal origin -38,92 rot 0
-inst fs6/2 module origin -36,92 rot 0 box -1,-3,0,2
-inst fs6/2/c literal origin -36,92 rot 0
-inst fs6/2/m module origin -36,92 rot 0 box -1,-1,0,0
-inst fs6/2/m/m literal origin -36,92 rot 0
-inst fs6/3 module origin -34,92 rot 0 box -1,-3,0,2
-inst fs6/3/c literal origin -34,92 rot 0
-inst fs6/3/m module origin -34,92 rot 0 box -1,-1,0,0
-inst fs6/3/m/m literal origin -34,92 rot 0
-inst fs6/4 module origin -32,92 rot 0 box -1,-3,0,2
-inst fs6/4/c literal origin -32,92 rot 0
-inst fs6/4/m module origin -32,92 rot 0 box -1,-1,0,0
-inst fs6/4/m/m literal origin -32,92 rot 0
-inst fs6/5 module origin -30,92 rot 0 box -1,-3,0,2
-inst fs6/5/c literal origin -30,92 rot 0
-inst fs6/5/m module origin -30,92 rot 0 box -1,-1,0,0
-inst fs6/5/m/m literal origin -30,92 rot 0
-inst fs6/6 module origin -28,92 rot 0 box -1,-3,0,2
-inst fs6/6/c literal origin -28,92 rot 0
-inst fs6/6/m module origin -28,92 rot 0 box -1,-1,0,0
-inst fs6/6/m/m literal origin -28,92 rot 0
-inst fs6/7 module origin -26,92 rot 0 box -1,-3,0,2
-inst fs6/7/c literal origin -26,92 rot 0
-inst fs6/7/m module origin -26,92 rot 0 box -1,-1,0,0
-inst fs6/7/m/m literal origin -26,92 rot 0
-inst fs6/8 module origin -24,92 rot 0 box -1,-3,0,2
-inst fs6/8/c literal origin -24,92 rot 0
-inst fs6/8/m module origin -24,92 rot 0 box -1,-1,0,0
-inst fs6/8/m/m literal origin -24,92 rot 0
-inst fs6/9 module origin -22,92 rot 0 box -1,-3,0,2
-inst fs6/9/c literal origin -22,92 rot 0
-inst fs6/9/m module origin -22,92 rot 0 box -1,-1,0,0
-inst fs6/9/m/m literal origin -22,92 rot 0
-inst fs6/10 module origin -20,92 rot 0 box -1,-3,0,2
-inst fs6/10/c literal origin -20,92 rot 0
-inst fs6/10/m module origin -20,92 rot 0 box -1,-1,0,0
-inst fs6/10/m/m literal origin -20,92 rot 0
-inst fs6/11 module origin -18,92 rot 0 box -1,-3,0,2
-inst fs6/11/c literal origin -18,92 rot 0
-inst fs6/11/m module origin -18,92 rot 0 box -1,-1,0,0
-inst fs6/11/m/m literal origin -18,92 rot 0
 inst fs7 stack origin -100,92 rot 0
 inst fs7/0 module origin -100,92 rot 0 box -1,-3,0,2
 inst fs7/0/c literal origin -100,92 rot 0
@@ -1235,6 +1168,8 @@ inst gunn7 module origin 42,-150 rot 0 box -1,-1,0,0
 inst gunn7/m literal origin 42,-150 rot 0
 inst hc module origin -12,-28 rot 0 box -1,-1,1,1
 inst hc/m literal origin -12,-28 rot 0
+inst ironbox module origin -78,85 rot 0 box 0,0,0,0
+inst ironbox/m literal origin -78,85 rot 0
 inst ka module origin 0,36 rot 0 box -1,-1,1,1
 inst ka/h literal origin 0,36 rot 0
 inst ka_e module origin 3,36 rot 0 box -1,-1,1,1
@@ -1536,39 +1471,6 @@ inst solid/m literal origin 5,-68 rot 0
 inst steel stack origin -30,43 rot 0
 inst steel0 module origin -10,47 rot 0 box 0,0,0,0
 inst steel0/m literal origin -10,47 rot 0
-inst steel2 stack origin -29,99 rot 0
-inst steel2/0 module origin -29,99 rot 0 box -1,-3,0,2
-inst steel2/0/c literal origin -29,99 rot 0
-inst steel2/0/m module origin -29,99 rot 0 box -1,-1,0,0
-inst steel2/0/m/m literal origin -29,99 rot 0
-inst steel2/1 module origin -27,99 rot 0 box -1,-3,0,2
-inst steel2/1/c literal origin -27,99 rot 0
-inst steel2/1/m module origin -27,99 rot 0 box -1,-1,0,0
-inst steel2/1/m/m literal origin -27,99 rot 0
-inst steel2/2 module origin -25,99 rot 0 box -1,-3,0,2
-inst steel2/2/c literal origin -25,99 rot 0
-inst steel2/2/m module origin -25,99 rot 0 box -1,-1,0,0
-inst steel2/2/m/m literal origin -25,99 rot 0
-inst steel2/3 module origin -23,99 rot 0 box -1,-3,0,2
-inst steel2/3/c literal origin -23,99 rot 0
-inst steel2/3/m module origin -23,99 rot 0 box -1,-1,0,0
-inst steel2/3/m/m literal origin -23,99 rot 0
-inst steel2/4 module origin -21,99 rot 0 box -1,-3,0,2
-inst steel2/4/c literal origin -21,99 rot 0
-inst steel2/4/m module origin -21,99 rot 0 box -1,-1,0,0
-inst steel2/4/m/m literal origin -21,99 rot 0
-inst steel2/5 module origin -19,99 rot 0 box -1,-3,0,2
-inst steel2/5/c literal origin -19,99 rot 0
-inst steel2/5/m module origin -19,99 rot 0 box -1,-1,0,0
-inst steel2/5/m/m literal origin -19,99 rot 0
-inst steel2/6 module origin -17,99 rot 0 box -1,-3,0,2
-inst steel2/6/c literal origin -17,99 rot 0
-inst steel2/6/m module origin -17,99 rot 0 box -1,-1,0,0
-inst steel2/6/m/m literal origin -17,99 rot 0
-inst steel2/7 module origin -15,99 rot 0 box -1,-3,0,2
-inst steel2/7/c literal origin -15,99 rot 0
-inst steel2/7/m module origin -15,99 rot 0 box -1,-1,0,0
-inst steel2/7/m/m literal origin -15,99 rot 0
 inst steel3 stack origin 104,22 rot 2
 inst steel3/0 module origin 104,22 rot 2 box -1,-3,0,2
 inst steel3/0/c literal origin 104,22 rot 2
@@ -1673,11 +1575,11 @@ net coal4
 net coal5
 net coal6
 net coal7
-net coal9
 net coal10
 net coal11
 net coal12
 net coalp
+net coalway/t
 net conc
 net crude
 net cs2/0/fuel
@@ -1987,7 +1889,6 @@ net feore2
 net feore3
 net feore4
 net feore7
-net feore9
 net feore11
 net feore14
 net feore15
@@ -1995,7 +1896,6 @@ net feplate
 net feplate3
 net feplate4
 net feplate7
-net feplate9
 net feplate11
 net feplate13
 net fs2/0/fuel
@@ -2238,75 +2138,6 @@ net fs5/mate2.7
 net fs5/mate2.8
 net fs5/mate2.9
 net fs5/mate2.10
-net fs6/0/fuel
-net fs6/0/ore
-net fs6/0/p
-net fs6/1/fuel
-net fs6/1/ore
-net fs6/1/p
-net fs6/2/fuel
-net fs6/2/ore
-net fs6/2/p
-net fs6/3/fuel
-net fs6/3/ore
-net fs6/3/p
-net fs6/4/fuel
-net fs6/4/ore
-net fs6/4/p
-net fs6/5/fuel
-net fs6/5/ore
-net fs6/5/p
-net fs6/6/fuel
-net fs6/6/ore
-net fs6/6/p
-net fs6/7/fuel
-net fs6/7/ore
-net fs6/7/p
-net fs6/8/fuel
-net fs6/8/ore
-net fs6/8/p
-net fs6/9/fuel
-net fs6/9/ore
-net fs6/9/p
-net fs6/10/fuel
-net fs6/10/ore
-net fs6/10/p
-net fs6/11/fuel
-net fs6/11/ore
-net fs6/11/p
-net fs6/mate0.0
-net fs6/mate0.1
-net fs6/mate0.2
-net fs6/mate0.3
-net fs6/mate0.4
-net fs6/mate0.5
-net fs6/mate0.6
-net fs6/mate0.7
-net fs6/mate0.8
-net fs6/mate0.9
-net fs6/mate0.10
-net fs6/mate1.0
-net fs6/mate1.1
-net fs6/mate1.2
-net fs6/mate1.3
-net fs6/mate1.4
-net fs6/mate1.5
-net fs6/mate1.6
-net fs6/mate1.7
-net fs6/mate1.8
-net fs6/mate1.9
-net fs6/mate1.10
-net fs6/mate2.0
-net fs6/mate2.1
-net fs6/mate2.2
-net fs6/mate2.3
-net fs6/mate2.4
-net fs6/mate2.5
-net fs6/mate2.6
-net fs6/mate2.7
-net fs6/mate2.8
-net fs6/mate2.9
-net fs6/mate2.10
 net fs7/0/fuel
 net fs7/0/ore
 net fs7/0/p
@@ -3001,51 +2832,6 @@ net rocketstuff
 net solid
 net solid2
 net steel
-net steel2/0/fuel
-net steel2/0/ore
-net steel2/0/p
-net steel2/1/fuel
-net steel2/1/ore
-net steel2/1/p
-net steel2/2/fuel
-net steel2/2/ore
-net steel2/2/p
-net steel2/3/fuel
-net steel2/3/ore
-net steel2/3/p
-net steel2/4/fuel
-net steel2/4/ore
-net steel2/4/p
-net steel2/5/fuel
-net steel2/5/ore
-net steel2/5/p
-net steel2/6/fuel
-net steel2/6/ore
-net steel2/6/p
-net steel2/7/fuel
-net steel2/7/ore
-net steel2/7/p
-net steel2/mate0.0
-net steel2/mate0.1
-net steel2/mate0.2
-net steel2/mate0.3
-net steel2/mate0.4
-net steel2/mate0.5
-net steel2/mate0.6
-net steel2/mate1.0
-net steel2/mate1.1
-net steel2/mate1.2
-net steel2/mate1.3
-net steel2/mate1.4
-net steel2/mate1.5
-net steel2/mate1.6
-net steel2/mate2.0
-net steel2/mate2.1
-net steel2/mate2.2
-net steel2/mate2.3
-net steel2/mate2.4
-net steel2/mate2.5
-net steel2/mate2.6
 net steel3/0/fuel
 net steel3/0/ore
 net steel3/0/p
@@ -3134,6 +2920,7 @@ cover ds11
 cover ds12
 cover ds13
 cover ds14
+cover ds15
 cover power
 cover stands
 w 0 copper +ds04/p0 +ds04/p13
@@ -3198,8 +2985,6 @@ w 0 copper +ds04/p40 +ds05/p53
 w 0 copper +ds04/p41 +ds04/p58
 w 0 copper +ds04/p41 +ds04/p61
 w 0 copper +ds04/p42 +ds04/p59
-w 0 copper +ds04/p43 +ds04/p58
-w 0 copper +ds04/p43 +ds05/p33
 w 0 copper +ds04/p44 +ds05/p38
 w 0 copper +ds04/p45 +power/p9
 w 0 copper +ds04/p46 +ds07/p19
@@ -3276,8 +3061,6 @@ w 0 copper +ds05/p31 +ds05/p52
 w 0 copper +ds05/p31 +ds06/p41
 w 0 copper +ds05/p32 +ds07/p46
 w 0 copper +ds05/p32 +ds09/p52
-w 0 copper +ds05/p33 +ds05/p35
-w 0 copper +ds05/p35 +ds12/p85
 w 0 copper +ds05/p37 +ds07/p32
 w 0 copper +ds05/p39 +power/p14
 w 0 copper +ds05/p40 +ds07/p36
@@ -3318,11 +3101,6 @@ w 0 copper +ds06/p11 +ds06/p17
 w 0 copper +ds06/p12 +ds06/p31
 w 0 copper +ds06/p12 +ds06/p50
 w 0 copper +ds06/p13 +ds06/p57
-w 0 copper +ds06/p14 +ds06/p61
-w 0 copper +ds06/p14 +ds10/p2
-w 0 copper +ds06/p15 +ds06/p60
-w 0 copper +ds06/p15 +ds06/p62
-w 0 copper +ds06/p15 +ds09/p13
 w 0 copper +ds06/p17 +ds06/p35
 w 0 copper +ds06/p17 +ds06/p46
 w 0 copper +ds06/p19 +ds06/p47
@@ -3332,9 +3110,6 @@ w 0 copper +ds06/p21 +ds06/p35
 w 0 copper +ds06/p21 +ds06/p40
 w 0 copper +ds06/p22 +ds06/p39
 w 0 copper +ds06/p23 +ds08/p11
-w 0 copper +ds06/p24 +ds06/p60
-w 0 copper +ds06/p25 +ds06/p59
-w 0 copper +ds06/p25 +ds12/p34
 w 0 copper +ds06/p26 +ds09/p55
 w 0 copper +ds06/p27 +ds06/p63
 w 0 copper +ds06/p29 +ds06/p64
@@ -3364,9 +3139,9 @@ w 0 copper +ds06/p52 +ds07/p23
 w 0 copper +ds06/p54 +ds09/p47
 w 0 copper +ds06/p58 +ds07/p5
 w 0 copper +ds06/p58 +ds07/p47
-w 0 copper +ds06/p60 +ds06/p61
-w 0 copper +ds06/p61 +ds08/p15
-w 0 copper +ds06/p61 +ds08/p16
+w 0 copper +ds06/p59 +ds15/p41
+w 0 copper +ds06/p62 +ds15/p40
+w 0 copper +ds06/p62 +ds15/p46
 w 0 copper +ds06/p64 +ds08/p8
 w 0 copper +ds06/p64 +ds09/p45
 w 0 copper +ds06/p65 +power/p15
@@ -3423,10 +3198,9 @@ w 0 copper +ds08/p2 +ds08/p9
 w 0 copper +ds08/p4 +ds08/p18
 w 0 copper +ds08/p4 +ds09/p56
 w 0 copper +ds08/p10 +ds08/p18
+w 0 copper +ds08/p12 +ds08/p14
 w 0 copper +ds08/p13 +ds08/p17
 w 0 copper +ds08/p14 +ds09/p23
-w 0 copper +ds08/p16 +ds09/p0
-w 0 copper +ds09/p0 +ds09/p22
 w 0 copper +ds09/p1 +ds09/p23
 w 0 copper +ds09/p1 +ds09/p58
 w 0 copper +ds09/p2 +ds09/p12
@@ -3437,13 +3211,10 @@ w 0 copper +ds09/p3 +ds09/p58
 w 0 copper +ds09/p5 +ds09/p7
 w 0 copper +ds09/p5 +ds09/p8
 w 0 copper +ds09/p5 +ds09/p62
-w 0 copper +ds09/p6 +ds09/p52
 w 0 copper +ds09/p7 +ds09/p9
 w 0 copper +ds09/p8 +ds09/p10
 w 0 copper +ds09/p9 +ds09/p11
 w 0 copper +ds09/p10 +ds09/p29
-w 0 copper +ds09/p13 +ds09/p27
-w 0 copper +ds09/p14 +ds09/p23
 w 0 copper +ds09/p15 +ds09/p30
 w 0 copper +ds09/p17 +ds09/p33
 w 0 copper +ds09/p18 +ds09/p19
@@ -3466,6 +3237,8 @@ w 0 copper +ds09/p36 +ds09/p61
 w 0 copper +ds09/p41 +ds09/p61
 w 0 copper +ds09/p42 +ds09/p44
 w 0 copper +ds09/p51 +ds10/p14
+w 0 copper +ds09/p52 +ds15/p35
+w 0 copper +ds09/p52 +ds15/p45
 w 0 copper +ds09/p54 +ds09/p57
 w 0 copper +ds09/p59 +ds09/p60
 w 0 copper +ds09/p60 +ds10/p1
@@ -3509,6 +3282,7 @@ w 0 copper +ds11/p14 +ds11/p50
 w 0 copper +ds11/p15 +ds11/p46
 w 0 copper +ds11/p17 +ds12/p44
 w 0 copper +ds11/p21 +ds11/p22
+w 0 copper +ds11/p21 +ds15/p44
 w 0 copper +ds11/p22 +ds11/p23
 w 0 copper +ds11/p22 +ds11/p24
 w 0 copper +ds11/p24 +ds11/p25
@@ -3541,82 +3315,33 @@ w 0 copper +ds12/p0 +ds12/p73
 w 0 copper +ds12/p1 +ds12/p54
 w 0 copper +ds12/p1 +ds12/p57
 w 0 copper +ds12/p1 +ds12/p73
-w 0 copper +ds12/p2 +ds12/p35
-w 0 copper +ds12/p3 +ds12/p8
-w 0 copper +ds12/p4 +ds12/p5
-w 0 copper +ds12/p4 +ds12/p76
-w 0 copper +ds12/p5 +ds12/p10
-w 0 copper +ds12/p5 +ds12/p58
-w 0 copper +ds12/p6 +ds12/p11
-w 0 copper +ds12/p6 +ds12/p76
-w 0 copper +ds12/p7 +ds12/p35
-w 0 copper +ds12/p7 +ds12/p36
-w 0 copper +ds12/p8 +ds12/p35
-w 0 copper +ds12/p9 +ds12/p13
-w 0 copper +ds12/p9 +ds12/p76
-w 0 copper +ds12/p10 +ds12/p14
-w 0 copper +ds12/p11 +ds12/p36
-w 0 copper +ds12/p12 +ds12/p15
-w 0 copper +ds12/p12 +ds12/p16
-w 0 copper +ds12/p12 +ds12/p74
-w 0 copper +ds12/p13 +ds12/p18
-w 0 copper +ds12/p14 +ds12/p19
-w 0 copper +ds12/p15 +ds12/p20
-w 0 copper +ds12/p16 +ds12/p21
-w 0 copper +ds12/p17 +ds12/p38
-w 0 copper +ds12/p18 +ds12/p23
-w 0 copper +ds12/p19 +ds12/p25
-w 0 copper +ds12/p20 +ds12/p24
-w 0 copper +ds12/p21 +ds12/p26
-w 0 copper +ds12/p22 +ds12/p39
-w 0 copper +ds12/p24 +ds12/p27
-w 0 copper +ds12/p25 +ds12/p40
-w 0 copper +ds12/p25 +ds12/p61
-w 0 copper +ds12/p26 +ds12/p28
-w 0 copper +ds12/p27 +ds12/p29
-w 0 copper +ds12/p28 +ds12/p48
-w 0 copper +ds12/p29 +ds12/p49
 w 0 copper +ds12/p30 +ds12/p56
 w 0 copper +ds12/p31 +ds12/p53
 w 0 copper +ds12/p31 +ds12/p55
 w 0 copper +ds12/p32 +ds12/p57
 w 0 copper +ds12/p33 +ds12/p41
 w 0 copper +ds12/p33 +ds12/p53
-w 0 copper +ds12/p35 +ds12/p46
-w 0 copper +ds12/p36 +ds12/p37
-w 0 copper +ds12/p37 +ds12/p38
-w 0 copper +ds12/p38 +ds12/p39
-w 0 copper +ds12/p39 +ds12/p47
 w 0 copper +ds12/p42 +power/p13
-w 0 copper +ds12/p45 +ds12/p58
-w 0 copper +ds12/p45 +ds12/p75
-w 0 copper +ds12/p45 +ds12/p83
-w 0 copper +ds12/p50 +ds12/p59
-w 0 copper +ds12/p50 +ds12/p67
 w 0 copper +ds12/p51 +ds12/p62
 w 0 copper +ds12/p51 +ds12/p82
 w 0 copper +ds12/p52 +ds12/p68
 w 0 copper +ds12/p52 +ds12/p77
 w 0 copper +ds12/p56 +ds12/p72
-w 0 copper +ds12/p59 +ds12/p60
-w 0 copper +ds12/p60 +ds12/p61
 w 0 copper +ds12/p62 +ds12/p63
 w 0 copper +ds12/p63 +ds12/p64
 w 0 copper +ds12/p64 +ds12/p65
 w 0 copper +ds12/p65 +ds12/p66
 w 0 copper +ds12/p66 +ds12/p67
+w 0 copper +ds12/p67 +ds15/p57
 w 0 copper +ds12/p68 +ds12/p69
 w 0 copper +ds12/p69 +ds12/p70
 w 0 copper +ds12/p70 +ds12/p71
 w 0 copper +ds12/p71 +ds12/p72
-w 0 copper +ds12/p74 +ds12/p75
 w 0 copper +ds12/p77 +ds12/p78
 w 0 copper +ds12/p78 +ds12/p79
 w 0 copper +ds12/p79 +ds12/p80
 w 0 copper +ds12/p80 +ds12/p81
 w 0 copper +ds12/p81 +ds12/p82
-w 0 copper +ds12/p83 +ds12/p84
-w 0 copper +ds12/p84 +ds12/p85
 w 0 copper +ds13/p0 +ds13/p13
 w 0 copper +ds13/p0 +ds13/p18
 w 0 copper +ds13/p1 +ds13/p20
@@ -3671,6 +3396,63 @@ w 0 copper +ds14/p0 +ds14/p4
 w 0 copper +ds14/p1 +ds14/p3
 w 0 copper +ds14/p1 +ds14/p5
 w 0 copper +ds14/p3 +ds14/p6
+w 0 copper +ds15/p0 +ds15/p38
+w 0 copper +ds15/p0 +ds15/p45
+w 0 copper +ds15/p1 +ds15/p39
+w 0 copper +ds15/p1 +ds15/p53
+w 0 copper +ds15/p2 +ds15/p37
+w 0 copper +ds15/p2 +ds15/p45
+w 0 copper +ds15/p3 +ds15/p47
+w 0 copper +ds15/p4 +ds15/p5
+w 0 copper +ds15/p4 +ds15/p10
+w 0 copper +ds15/p4 +ds15/p52
+w 0 copper +ds15/p5 +ds15/p56
+w 0 copper +ds15/p6 +ds15/p42
+w 0 copper +ds15/p7 +ds15/p14
+w 0 copper +ds15/p8 +ds15/p12
+w 0 copper +ds15/p8 +ds15/p15
+w 0 copper +ds15/p8 +ds15/p56
+w 0 copper +ds15/p9 +ds15/p13
+w 0 copper +ds15/p9 +ds15/p16
+w 0 copper +ds15/p9 +ds15/p54
+w 0 copper +ds15/p10 +ds15/p17
+w 0 copper +ds15/p11 +ds15/p18
+w 0 copper +ds15/p11 +ds15/p56
+w 0 copper +ds15/p12 +ds15/p19
+w 0 copper +ds15/p12 +ds15/p42
+w 0 copper +ds15/p13 +ds15/p20
+w 0 copper +ds15/p14 +ds15/p42
+w 0 copper +ds15/p15 +ds15/p21
+w 0 copper +ds15/p16 +ds15/p22
+w 0 copper +ds15/p17 +ds15/p24
+w 0 copper +ds15/p18 +ds15/p25
+w 0 copper +ds15/p19 +ds15/p23
+w 0 copper +ds15/p20 +ds15/p26
+w 0 copper +ds15/p21 +ds15/p27
+w 0 copper +ds15/p22 +ds15/p28
+w 0 copper +ds15/p23 +ds15/p29
+w 0 copper +ds15/p24 +ds15/p30
+w 0 copper +ds15/p25 +ds15/p31
+w 0 copper +ds15/p26 +ds15/p32
+w 0 copper +ds15/p28 +ds15/p33
+w 0 copper +ds15/p30 +ds15/p43
+w 0 copper +ds15/p32 +ds15/p34
+w 0 copper +ds15/p33 +ds15/p50
+w 0 copper +ds15/p34 +ds15/p51
+w 0 copper +ds15/p36 +ds15/p46
+w 0 copper +ds15/p38 +ds15/p53
+w 0 copper +ds15/p39 +ds15/p62
+w 0 copper +ds15/p40 +ds15/p47
+w 0 copper +ds15/p42 +ds15/p49
+w 0 copper +ds15/p48 +ds15/p52
+w 0 copper +ds15/p48 +ds15/p55
+w 0 copper +ds15/p48 +ds15/p60
+w 0 copper +ds15/p50 +ds15/p59
+w 0 copper +ds15/p54 +ds15/p55
+w 0 copper +ds15/p57 +ds15/p58
+w 0 copper +ds15/p58 +ds15/p59
+w 0 copper +ds15/p60 +ds15/p61
+w 0 copper +ds15/p61 +ds15/p62
 w 0 copper +power/p0 +power/p16
 w 0 copper +power/p0 +power/p19
 w 0 copper +power/p0 +power/p20
@@ -3767,7 +3549,6 @@ e +ds04/p39 small-electric-pole 44,16 power=0
 e +ds04/p40 small-electric-pole -36,58 power=0
 e +ds04/p41 small-electric-pole 52,-6 power=0
 e +ds04/p42 small-electric-pole -32,80 power=0
-e +ds04/p43 small-electric-pole 57,-13 power=0
 e +ds04/p44 small-electric-pole -7,25 power=0
 e +ds04/p45 small-electric-pole 26,33 power=0
 e +ds04/p46 small-electric-pole -20,28 power=0
@@ -3821,9 +3602,7 @@ e +ds05/p29 small-electric-pole 51,46 power=0
 e +ds05/p30 small-electric-pole 47,59 power=0
 e +ds05/p31 small-electric-pole 43,-22 power=0
 e +ds05/p32 small-electric-pole 49,-22 power=0
-e +ds05/p33 small-electric-pole 63,-13 power=0
 e +ds05/p34 small-electric-pole -44,84 power=0
-e +ds05/p35 small-electric-pole 70,-14 power=0
 e +ds05/p36 small-electric-pole 2,17 power=0
 e +ds05/p37 small-electric-pole -5,15 power=0
 e +ds05/p38 small-electric-pole -9,24 power=0
@@ -3856,8 +3635,6 @@ e +ds06/p10 small-electric-pole -37,2 power=0
 e +ds06/p11 small-electric-pole -39,9 power=0
 e +ds06/p12 small-electric-pole 29,-30 power=0
 e +ds06/p13 small-electric-pole 29,-37 power=0
-e +ds06/p14 small-electric-pole 55,-27 power=0
-e +ds06/p15 small-electric-pole 57,-35 power=0
 e +ds06/p16 small-electric-pole -38,-2 power=0
 e +ds06/p17 small-electric-pole -43,11 power=0
 e +ds06/p18 small-electric-pole -38,-10 power=0
@@ -3867,7 +3644,6 @@ e +ds06/p21 small-electric-pole -49,4 power=0
 e +ds06/p22 small-electric-pole -42,-20 power=0
 e +ds06/p23 small-electric-pole 39,-36 power=0
 e +ds06/p24 small-electric-pole 50,-32 power=0
-e +ds06/p25 small-electric-pole 56,51 power=0
 e +ds06/p26 small-electric-pole 42,-42 power=0
 e +ds06/p27 small-electric-pole 8,-7 power=0
 e +ds06/p28 small-electric-pole -7,-19 power=0
@@ -3902,8 +3678,6 @@ e +ds06/p56 small-electric-pole -54,9 power=0
 e +ds06/p57 small-electric-pole 30,-38 power=0
 e +ds06/p58 small-electric-pole 32,-43 power=0
 e +ds06/p59 small-electric-pole 51,53 power=0
-e +ds06/p60 small-electric-pole 55,-32 power=0
-e +ds06/p61 small-electric-pole 58,-29 power=0
 e +ds06/p62 small-electric-pole 54,-37 power=0
 e +ds06/p63 small-electric-pole 6,-14 power=0
 e +ds06/p64 small-electric-pole -26,-24 power=0
@@ -3976,25 +3750,19 @@ e +ds08/p11 small-electric-pole 39,-37 power=0
 e +ds08/p12 small-electric-pole 46,-38 power=0
 e +ds08/p13 small-electric-pole 20,-56 power=0
 e +ds08/p14 small-electric-pole 50,-38 power=0
-e +ds08/p15 small-electric-pole 57,-30 power=0
-e +ds08/p16 small-electric-pole 59,-29 power=0
 e +ds08/p17 small-electric-pole 16,-60 power=0
 e +ds08/p18 small-electric-pole -1,-54 power=0
-e +ds09/p0 small-electric-pole 61,-23 power=0
 e +ds09/p1 small-electric-pole 49,-47 power=0
 e +ds09/p2 small-electric-pole 8,-71 power=0
 e +ds09/p3 small-electric-pole 42,-50 power=0
 e +ds09/p4 small-electric-pole 23,-37 power=0
 e +ds09/p5 small-electric-pole -63,10 power=0
-e +ds09/p6 small-electric-pole 56,-19 power=0
 e +ds09/p7 small-electric-pole -63,17 power=0
 e +ds09/p8 small-electric-pole -69,10 power=0
 e +ds09/p9 small-electric-pole -69,17 power=0
 e +ds09/p10 small-electric-pole -75,10 power=0
 e +ds09/p11 small-electric-pole -75,17 power=0
 e +ds09/p12 small-electric-pole 9,-67 power=0
-e +ds09/p13 small-electric-pole 62,-37 power=0
-e +ds09/p14 small-electric-pole 55,-46 power=0
 e +ds09/p15 small-electric-pole -21,88 power=0
 e +ds09/p16 small-electric-pole -27,88 power=0
 e +ds09/p17 small-electric-pole -33,88 power=0
@@ -4002,12 +3770,10 @@ e +ds09/p18 small-electric-pole -32,95 power=0
 e +ds09/p19 small-electric-pole -37,95 power=0
 e +ds09/p20 small-electric-pole -32,37 power=0
 e +ds09/p21 small-electric-pole -54,29 power=0
-e +ds09/p22 small-electric-pole 65,-22 power=0
 e +ds09/p23 small-electric-pole 50,-43 power=0
 e +ds09/p24 small-electric-pole 37,-53 power=0
 e +ds09/p25 small-electric-pole -1,-63 power=0
 e +ds09/p26 small-electric-pole 30,-57 power=0
-e +ds09/p27 small-electric-pole 60,-40 power=0
 e +ds09/p28 small-electric-pole 15,-67 power=0
 e +ds09/p29 small-electric-pole -81,13 power=0
 e +ds09/p30 small-electric-pole -20,93 power=0
@@ -4045,7 +3811,6 @@ e +ds09/p61 small-electric-pole -27,97 power=0
 e +ds09/p62 small-electric-pole -60,4 power=0
 e +ds10/p0 small-electric-pole 34,-75 power=0
 e +ds10/p1 small-electric-pole 0,-73 power=0
-e +ds10/p2 small-electric-pole 56,-25 power=0
 e +ds10/p3 small-electric-pole 31,-49 power=0
 e +ds10/p4 small-electric-pole 42,-59 power=0
 e +ds10/p5 small-electric-pole 34,84 power=0
@@ -4117,55 +3882,14 @@ e +ds11/p54 small-electric-pole -108,86 power=0
 e +ds11/p55 small-electric-pole -55,81 power=0
 e +ds12/p0 small-electric-pole 283,-54 power=0
 e +ds12/p1 small-electric-pole 292,-54 power=0
-e +ds12/p2 small-electric-pole 97,19 power=0
-e +ds12/p3 small-electric-pole 97,26 power=0
-e +ds12/p4 small-electric-pole 99,0 power=0
-e +ds12/p5 small-electric-pole 99,-7 power=0
-e +ds12/p6 small-electric-pole 103,9 power=0
-e +ds12/p7 small-electric-pole 103,16 power=0
-e +ds12/p8 small-electric-pole 103,26 power=0
-e +ds12/p9 small-electric-pole 105,0 power=0
-e +ds12/p10 small-electric-pole 105,-7 power=0
-e +ds12/p11 small-electric-pole 109,9 power=0
-e +ds12/p12 small-electric-pole 99,-36 power=0
-e +ds12/p13 small-electric-pole 111,0 power=0
-e +ds12/p14 small-electric-pole 111,-7 power=0
-e +ds12/p15 small-electric-pole 99,-43 power=0
-e +ds12/p16 small-electric-pole 105,-36 power=0
-e +ds12/p17 small-electric-pole 115,9 power=0
-e +ds12/p18 small-electric-pole 117,0 power=0
-e +ds12/p19 small-electric-pole 117,-7 power=0
-e +ds12/p20 small-electric-pole 105,-43 power=0
-e +ds12/p21 small-electric-pole 111,-36 power=0
-e +ds12/p22 small-electric-pole 121,9 power=0
-e +ds12/p23 small-electric-pole 123,0 power=0
-e +ds12/p24 small-electric-pole 111,-43 power=0
-e +ds12/p25 small-electric-pole 123,-7 power=0
-e +ds12/p26 small-electric-pole 117,-36 power=0
-e +ds12/p27 small-electric-pole 117,-43 power=0
-e +ds12/p28 small-electric-pole 123,-36 power=0
-e +ds12/p29 small-electric-pole 123,-43 power=0
 e +ds12/p30 small-electric-pole 283,-45 power=0
 e +ds12/p31 small-electric-pole 283,-62 power=0
 e +ds12/p32 small-electric-pole 292,-45 power=0
 e +ds12/p33 small-electric-pole 287,-69 power=0
-e +ds12/p34 small-electric-pole 58,51 power=0
-e +ds12/p35 small-electric-pole 102,21 power=0
-e +ds12/p36 small-electric-pole 108,14 power=0
-e +ds12/p37 small-electric-pole 112,14 power=0
-e +ds12/p38 small-electric-pole 116,14 power=0
-e +ds12/p39 small-electric-pole 120,14 power=0
-e +ds12/p40 small-electric-pole 129,-4 power=0
 e +ds12/p41 small-electric-pole 293,-69 power=0
 e +ds12/p42 small-electric-pole 19,30 power=0
 e +ds12/p43 small-electric-pole 44,-3 power=0
 e +ds12/p44 small-electric-pole 22,-72 power=0
-e +ds12/p45 small-electric-pole 94,-15 power=0
-e +ds12/p46 small-electric-pole 104,21 power=0
-e +ds12/p47 small-electric-pole 122,14 power=0
-e +ds12/p48 small-electric-pole 125,-36 power=0
-e +ds12/p49 small-electric-pole 125,-43 power=0
-e +ds12/p50 small-electric-pole 142,-23 power=0
 e +ds12/p51 small-electric-pole 190,-33 power=0
 e +ds12/p52 small-electric-pole 238,-43 power=0
 e +ds12/p53 medium-electric-pole 285,-62 power=0
@@ -4173,10 +3897,6 @@ e +ds12/p54 medium-electric-pole 297,-59 power=0
 e +ds12/p55 small-electric-pole 278,-59 power=0
 e +ds12/p56 small-electric-pole 278,-49 power=0
 e +ds12/p57 small-electric-pole 297,-49 power=0
-e +ds12/p58 small-electric-pole 97,-14 power=0
-e +ds12/p59 small-electric-pole 135,-21 power=0
-e +ds12/p60 small-electric-pole 129,-17 power=0
-e +ds12/p61 small-electric-pole 123,-14 power=0
 e +ds12/p62 small-electric-pole 183,-31 power=0
 e +ds12/p63 small-electric-pole 176,-29 power=0
 e +ds12/p64 small-electric-pole 169,-27 power=0
@@ -4189,18 +3909,12 @@ e +ds12/p70 small-electric-pole 257,-43 power=0
 e +ds12/p71 small-electric-pole 264,-45 power=0
 e +ds12/p72 small-electric-pole 271,-47 power=0
 e +ds12/p73 small-electric-pole 285,-54 power=0
-e +ds12/p74 small-electric-pole 97,-29 power=0
-e +ds12/p75 small-electric-pole 95,-22 power=0
-e +ds12/p76 small-electric-pole 101,2 power=0
 e +ds12/p77 small-electric-pole 231,-41 power=0
 e +ds12/p78 small-electric-pole 224,-39 power=0
 e +ds12/p79 small-electric-pole 217,-37 power=0
 e +ds12/p80 small-electric-pole 210,-35 power=0
 e +ds12/p81 small-electric-pole 203,-33 power=0
 e +ds12/p82 small-electric-pole 196,-35 power=0
-e +ds12/p83 small-electric-pole 87,-13 power=0
-e +ds12/p84 small-electric-pole 80,-11 power=0
-e +ds12/p85 small-electric-pole 76,-17 power=0
 e +ds13/p0 small-electric-pole 53,-96 power=0
 e +ds13/p1 small-electric-pole 59,-96 power=0
 e +ds13/p2 small-electric-pole 73,-89 power=0
@@ -4259,6 +3973,69 @@ e +ds14/p3 small-electric-pole 14,-90 power=0
 e +ds14/p4 small-electric-pole 8,-93 power=0
 e +ds14/p5 small-electric-pole 24,-93 power=0
 e +ds14/p6 small-electric-pole 16,-94 power=0
+e +ds15/p0 small-electric-pole 61,-23 power=0
+e +ds15/p1 small-electric-pole 63,-13 power=0
+e +ds15/p2 small-electric-pole 55,-27 power=0
+e +ds15/p3 small-electric-pole 62,-37 power=0
+e +ds15/p4 small-electric-pole 99,-7 power=0
+e +ds15/p5 small-electric-pole 99,0 power=0
+e +ds15/p6 small-electric-pole 97,19 power=0
+e +ds15/p7 small-electric-pole 97,26 power=0
+e +ds15/p8 small-electric-pole 103,9 power=0
+e +ds15/p9 small-electric-pole 99,-36 power=0
+e +ds15/p10 small-electric-pole 105,-7 power=0
+e +ds15/p11 small-electric-pole 105,0 power=0
+e +ds15/p12 small-electric-pole 103,16 power=0
+e +ds15/p13 small-electric-pole 99,-43 power=0
+e +ds15/p14 small-electric-pole 103,26 power=0
+e +ds15/p15 small-electric-pole 109,9 power=0
+e +ds15/p16 small-electric-pole 105,-36 power=0
+e +ds15/p17 small-electric-pole 111,-7 power=0
+e +ds15/p18 small-electric-pole 111,0 power=0
+e +ds15/p19 small-electric-pole 109,16 power=0
+e +ds15/p20 small-electric-pole 105,-43 power=0
+e +ds15/p21 small-electric-pole 115,9 power=0
+e +ds15/p22 small-electric-pole 111,-36 power=0
+e +ds15/p23 small-electric-pole 115,16 power=0
+e +ds15/p24 small-electric-pole 117,-7 power=0
+e +ds15/p25 small-electric-pole 117,0 power=0
+e +ds15/p26 small-electric-pole 111,-43 power=0
+e +ds15/p27 small-electric-pole 121,9 power=0
+e +ds15/p28 small-electric-pole 117,-36 power=0
+e +ds15/p29 small-electric-pole 121,16 power=0
+e +ds15/p30 small-electric-pole 123,-7 power=0
+e +ds15/p31 small-electric-pole 123,0 power=0
+e +ds15/p32 small-electric-pole 117,-43 power=0
+e +ds15/p33 small-electric-pole 123,-36 power=0
+e +ds15/p34 small-electric-pole 123,-43 power=0
+e +ds15/p35 small-electric-pole 56,-19 power=0
+e +ds15/p36 small-electric-pole 55,-32 power=0
+e +ds15/p37 small-electric-pole 59,-29 power=0
+e +ds15/p38 small-electric-pole 65,-22 power=0
+e +ds15/p39 small-electric-pole 70,-14 power=0
+e +ds15/p40 small-electric-pole 57,-43 power=0
+e +ds15/p41 small-electric-pole 56,51 power=0
+e +ds15/p42 small-electric-pole 102,21 power=0
+e +ds15/p43 small-electric-pole 129,-4 power=0
+e +ds15/p44 small-electric-pole -77,84 power=0
+e +ds15/p45 small-electric-pole 56,-25 power=0
+e +ds15/p46 small-electric-pole 56,-34 power=0
+e +ds15/p47 small-electric-pole 60,-40 power=0
+e +ds15/p48 small-electric-pole 94,-15 power=0
+e +ds15/p49 small-electric-pole 104,21 power=0
+e +ds15/p50 small-electric-pole 125,-36 power=0
+e +ds15/p51 small-electric-pole 125,-43 power=0
+e +ds15/p52 small-electric-pole 97,-14 power=0
+e +ds15/p53 small-electric-pole 65,-20 power=0
+e +ds15/p54 small-electric-pole 97,-29 power=0
+e +ds15/p55 small-electric-pole 95,-22 power=0
+e +ds15/p56 small-electric-pole 101,2 power=0
+e +ds15/p57 small-electric-pole 141,-23 power=0
+e +ds15/p58 small-electric-pole 134,-25 power=0
+e +ds15/p59 small-electric-pole 129,-30 power=0
+e +ds15/p60 small-electric-pole 87,-13 power=0
+e +ds15/p61 small-electric-pole 80,-11 power=0
+e +ds15/p62 small-electric-pole 76,-17 power=0
 e +power/p0 medium-electric-pole -1,35 power=0
 e +power/p1 medium-electric-pole -16,31 power=0
 e +power/p2 medium-electric-pole 12,48 power=0
@@ -4394,15 +4171,38 @@ e co_p0/m/m electric-mining-drill 57,49 S resource=coal
 e co_p1/m/m electric-mining-drill 57,53 resource=coal
 e co_r0/m/m electric-mining-drill 41,48 S resource=coal
 e co_r1/m/m electric-mining-drill 41,52 resource=coal
-e co_s0_0/m/m electric-mining-drill 47,45 S resource=coal
-e co_s0_1/m/m electric-mining-drill 47,49 resource=coal
 e co_t0_0/m/m electric-mining-drill 42,62 E resource=coal
 e co_t0_1/m/m electric-mining-drill 46,62 W resource=coal
 e co_u0/m/m electric-mining-drill 53,59 S resource=coal
 e co_u1/m/m electric-mining-drill 53,63 resource=coal
-e co_v00/m/m electric-mining-drill 60,50 S resource=coal
-e co_v01/m/m electric-mining-drill 60,54 resource=coal
 e coal0/m/m passive-provider-chest 44,48
+e coalway/c/1 transport-belt 50,48
+e coalway/c/2 transport-belt 47,47 E
+e coalway/c/3 transport-belt 48,47 E
+e coalway/c/4 transport-belt 49,47 E
+e coalway/c/5 transport-belt 50,47
+e coalway/c/6 transport-belt 50,46
+e coalway/c/7 transport-belt 50,45
+e coalway/c/8 transport-belt 50,44
+e coalway/c/9 underground-belt 50,43 E ug=in
+e coalway/c/10 underground-belt 52,43 E ug=out
+e coalway/c/11 transport-belt 53,43 E
+e coalway/c/12 transport-belt 54,43 E
+e coalway/c/13 underground-belt 55,43 E ug=in
+e coalway/c/14 underground-belt 57,43 E ug=out
+e coalway/c/15 transport-belt 58,43 E
+e coalway/c/16 transport-belt 59,43 S
+e coalway/c/17 transport-belt 59,44 S
+e coalway/c/18 transport-belt 59,45 S
+e coalway/c/19 transport-belt 59,46 S
+e coalway/c/20 transport-belt 59,47 S
+e coalway/c/21 transport-belt 59,48 S
+e coalway/c/22 transport-belt 59,49 S
+e coalway/c/23 transport-belt 59,50 S
+e coalway/c/24 transport-belt 59,51 S
+e coalway/c/25 transport-belt 59,52 E
+e coalway/d0/m/m electric-mining-drill 47,45 S resource=coal
+e coalway/d1/m/m electric-mining-drill 47,49 resource=coal
 e conc/m/m assembling-machine-2 -4,-68 recipe=concrete
 e crc1/m/m assembling-machine-2 34,-28 recipe=copper-cable
 e cs2/0/c/3 transport-belt -32,31 E
@@ -5232,14 +5032,6 @@ e fe_m0/m/m electric-mining-drill -15,85 S resource=iron-ore
 e fe_m1/m/m electric-mining-drill -15,89 resource=iron-ore
 e fe_n0/m/m electric-mining-drill -12,85 S resource=iron-ore
 e fe_n1/m/m electric-mining-drill -12,89 resource=iron-ore
-e fe_r0_0/m/m electric-mining-drill -27,69 E resource=iron-ore
-e fe_r0_1/m/m electric-mining-drill -23,69 W resource=iron-ore
-e fe_r1_0/m/m electric-mining-drill -3,76 S resource=iron-ore
-e fe_r1_1/m/m electric-mining-drill -3,80 resource=iron-ore
-e fe_r2_0/m/m electric-mining-drill -9,86 E resource=iron-ore
-e fe_r2_1/m/m electric-mining-drill -5,86 W resource=iron-ore
-e fe_r3_0/m/m electric-mining-drill -34,69 E resource=iron-ore
-e fe_r3_1/m/m electric-mining-drill -30,69 W resource=iron-ore
 e fe_wa0/m/m electric-mining-drill -156,75 E resource=iron-ore
 e fe_wa1/m/m electric-mining-drill -152,75 W resource=iron-ore
 e fe_wa2/m/m electric-mining-drill -156,78 E resource=iron-ore
@@ -5551,90 +5343,6 @@ e fs5/11/c/6 transport-belt -44,54 E
 e fs5/11/c/feed inserter -45,50
 e fs5/11/c/take inserter -45,53
 e fs5/11/m/m/m stone-furnace -44,52 recipe=iron-plate fuel=coal
-e fs6/0/c/3 transport-belt -41,89 E
-e fs6/0/c/4 transport-belt -40,89 E
-e fs6/0/c/5 transport-belt -41,94 E
-e fs6/0/c/6 transport-belt -40,94 E
-e fs6/0/c/feed inserter -41,90
-e fs6/0/c/take inserter -41,93
-e fs6/0/m/m/m stone-furnace -40,92 recipe=iron-plate fuel=coal
-e fs6/1/c/3 transport-belt -39,89 E
-e fs6/1/c/4 transport-belt -38,89 E
-e fs6/1/c/5 transport-belt -39,94 E
-e fs6/1/c/6 transport-belt -38,94 E
-e fs6/1/c/feed inserter -39,90
-e fs6/1/c/take inserter -39,93
-e fs6/1/m/m/m stone-furnace -38,92 recipe=iron-plate fuel=coal
-e fs6/2/c/3 transport-belt -37,89 E
-e fs6/2/c/4 transport-belt -36,89 E
-e fs6/2/c/5 transport-belt -37,94 E
-e fs6/2/c/6 transport-belt -36,94 E
-e fs6/2/c/feed inserter -37,90
-e fs6/2/c/take inserter -37,93
-e fs6/2/m/m/m stone-furnace -36,92 recipe=iron-plate fuel=coal
-e fs6/3/c/3 transport-belt -35,89 E
-e fs6/3/c/4 transport-belt -34,89 E
-e fs6/3/c/5 transport-belt -35,94 E
-e fs6/3/c/6 transport-belt -34,94 E
-e fs6/3/c/feed inserter -35,90
-e fs6/3/c/take inserter -35,93
-e fs6/3/m/m/m stone-furnace -34,92 recipe=iron-plate fuel=coal
-e fs6/4/c/3 transport-belt -33,89 E
-e fs6/4/c/4 transport-belt -32,89 E
-e fs6/4/c/5 transport-belt -33,94 E
-e fs6/4/c/6 transport-belt -32,94 E
-e fs6/4/c/feed inserter -33,90
-e fs6/4/c/take inserter -33,93
-e fs6/4/m/m/m stone-furnace -32,92 recipe=iron-plate fuel=coal
-e fs6/5/c/3 transport-belt -31,89 E
-e fs6/5/c/4 transport-belt -30,89 E
-e fs6/5/c/5 transport-belt -31,94 E
-e fs6/5/c/6 transport-belt -30,94 E
-e fs6/5/c/feed inserter -31,90
-e fs6/5/c/take inserter -31,93
-e fs6/5/m/m/m stone-furnace -30,92 recipe=iron-plate fuel=coal
-e fs6/6/c/3 transport-belt -29,89 E
-e fs6/6/c/4 transport-belt -28,89 E
-e fs6/6/c/5 transport-belt -29,94 E
-e fs6/6/c/6 transport-belt -28,94 E
-e fs6/6/c/feed inserter -29,90
-e fs6/6/c/take inserter -29,93
-e fs6/6/m/m/m stone-furnace -28,92 recipe=iron-plate fuel=coal
-e fs6/7/c/3 transport-belt -27,89 E
-e fs6/7/c/4 transport-belt -26,89 E
-e fs6/7/c/5 transport-belt -27,94 E
-e fs6/7/c/6 transport-belt -26,94 E
-e fs6/7/c/feed inserter -27,90
-e fs6/7/c/take inserter -27,93
-e fs6/7/m/m/m stone-furnace -26,92 recipe=iron-plate fuel=coal
-e fs6/8/c/3 transport-belt -25,89 E
-e fs6/8/c/4 transport-belt -24,89 E
-e fs6/8/c/5 transport-belt -25,94 E
-e fs6/8/c/6 transport-belt -24,94 E
-e fs6/8/c/feed inserter -25,90
-e fs6/8/c/take inserter -25,93
-e fs6/8/m/m/m stone-furnace -24,92 recipe=iron-plate fuel=coal
-e fs6/9/c/3 transport-belt -23,89 E
-e fs6/9/c/4 transport-belt -22,89 E
-e fs6/9/c/5 transport-belt -23,94 E
-e fs6/9/c/6 transport-belt -22,94 E
-e fs6/9/c/feed inserter -23,90
-e fs6/9/c/take inserter -23,93
-e fs6/9/m/m/m stone-furnace -22,92 recipe=iron-plate fuel=coal
-e fs6/10/c/3 transport-belt -21,89 E
-e fs6/10/c/4 transport-belt -20,89 E
-e fs6/10/c/5 transport-belt -21,94 E
-e fs6/10/c/6 transport-belt -20,94 E
-e fs6/10/c/feed inserter -21,90
-e fs6/10/c/take inserter -21,93
-e fs6/10/m/m/m stone-furnace -20,92 recipe=iron-plate fuel=coal
-e fs6/11/c/3 transport-belt -19,89 E
-e fs6/11/c/4 transport-belt -18,89 E
-e fs6/11/c/5 transport-belt -19,94 E
-e fs6/11/c/6 transport-belt -18,94 E
-e fs6/11/c/feed inserter -19,90
-e fs6/11/c/take inserter -19,93
-e fs6/11/m/m/m stone-furnace -18,92 recipe=iron-plate fuel=coal
 e fs7/0/c/3 transport-belt -101,89 E
 e fs7/0/c/4 transport-belt -100,89 E
 e fs7/0/c/5 transport-belt -101,94 E
@@ -6211,6 +5919,7 @@ e gunn5/m/m gun-turret 10,-222
 e gunn6/m/m gun-turret 10,-204
 e gunn7/m/m gun-turret 42,-150
 e hc/m/m chemical-plant -12,-28 recipe=heavy-oil-cracking
+e ironbox/m/m passive-provider-chest -78,85
 e ka/h/box storage-chest 0,36
 e ka/h/he inserter 1,36 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"inserter","type":"item"}}'
 e ka/h/hn inserter 0,35 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1100,"first_signal":{"name":"transport-belt","type":"item"}}'
@@ -6764,62 +6473,6 @@ e silo/m/m rocket-silo 40,-81 recipe=rocket-part use_transitional_requests=true
 e solid2/m/m chemical-plant 14,-92 recipe=solid-fuel-from-light-oil
 e solid/m/m chemical-plant 5,-68 recipe=solid-fuel-from-light-oil
 e steel0/m/m passive-provider-chest -10,47
-e steel2/0/c/3 transport-belt -30,96 E
-e steel2/0/c/4 transport-belt -29,96 E
-e steel2/0/c/5 transport-belt -30,101 E
-e steel2/0/c/6 transport-belt -29,101 E
-e steel2/0/c/feed inserter -30,97
-e steel2/0/c/take inserter -30,100
-e steel2/0/m/m/m steel-furnace -29,99 recipe=steel-plate fuel=coal
-e steel2/1/c/3 transport-belt -28,96 E
-e steel2/1/c/4 transport-belt -27,96 E
-e steel2/1/c/5 transport-belt -28,101 E
-e steel2/1/c/6 transport-belt -27,101 E
-e steel2/1/c/feed inserter -28,97
-e steel2/1/c/take inserter -28,100
-e steel2/1/m/m/m steel-furnace -27,99 recipe=steel-plate fuel=coal
-e steel2/2/c/3 transport-belt -26,96 E
-e steel2/2/c/4 transport-belt -25,96 E
-e steel2/2/c/5 transport-belt -26,101 E
-e steel2/2/c/6 transport-belt -25,101 E
-e steel2/2/c/feed inserter -26,97
-e steel2/2/c/take inserter -26,100
-e steel2/2/m/m/m steel-furnace -25,99 recipe=steel-plate fuel=coal
-e steel2/3/c/3 transport-belt -24,96 E
-e steel2/3/c/4 transport-belt -23,96 E
-e steel2/3/c/5 transport-belt -24,101 E
-e steel2/3/c/6 transport-belt -23,101 E
-e steel2/3/c/feed inserter -24,97
-e steel2/3/c/take inserter -24,100
-e steel2/3/m/m/m steel-furnace -23,99 recipe=steel-plate fuel=coal
-e steel2/4/c/3 transport-belt -22,96 E
-e steel2/4/c/4 transport-belt -21,96 E
-e steel2/4/c/5 transport-belt -22,101 E
-e steel2/4/c/6 transport-belt -21,101 E
-e steel2/4/c/feed inserter -22,97
-e steel2/4/c/take inserter -22,100
-e steel2/4/m/m/m steel-furnace -21,99 recipe=steel-plate fuel=coal
-e steel2/5/c/3 transport-belt -20,96 E
-e steel2/5/c/4 transport-belt -19,96 E
-e steel2/5/c/5 transport-belt -20,101 E
-e steel2/5/c/6 transport-belt -19,101 E
-e steel2/5/c/feed inserter -20,97
-e steel2/5/c/take inserter -20,100
-e steel2/5/m/m/m steel-furnace -19,99 recipe=steel-plate fuel=coal
-e steel2/6/c/3 transport-belt -18,96 E
-e steel2/6/c/4 transport-belt -17,96 E
-e steel2/6/c/5 transport-belt -18,101 E
-e steel2/6/c/6 transport-belt -17,101 E
-e steel2/6/c/feed inserter -18,97
-e steel2/6/c/take inserter -18,100
-e steel2/6/m/m/m steel-furnace -17,99 recipe=steel-plate fuel=coal
-e steel2/7/c/3 transport-belt -16,96 E
-e steel2/7/c/4 transport-belt -15,96 E
-e steel2/7/c/5 transport-belt -16,101 E
-e steel2/7/c/6 transport-belt -15,101 E
-e steel2/7/c/feed inserter -16,97
-e steel2/7/c/take inserter -16,100
-e steel2/7/m/m/m steel-furnace -15,99 recipe=steel-plate fuel=coal
 e steel3/0/c/3 transport-belt 105,25 W
 e steel3/0/c/4 transport-belt 104,25 W
 e steel3/0/c/5 transport-belt 105,20 W
@@ -8446,170 +8099,6 @@ e ~coal5/u4 underground-belt 71,-38 net=coal5 ug=in host=cuore13
 e ~coal5/u5 underground-belt 71,-43 net=coal5 ug=out host=cuore13
 e ~coal5/u6 underground-belt 49,-94 net=coal5 ug=in host=cuore13
 e ~coal5/u7 underground-belt 49,-99 net=coal5 ug=out host=cuore13
-e ~coal9/b0 transport-belt 51,56 S net=coal9
-e ~coal9/b1 transport-belt 51,57 S net=coal9
-e ~coal9/b2 transport-belt 51,58 S net=coal9
-e ~coal9/b3 transport-belt 51,59 S net=coal9
-e ~coal9/b4 transport-belt 51,60 S net=coal9
-e ~coal9/b5 transport-belt 51,61 S net=coal9
-e ~coal9/b6 transport-belt 51,62 S net=coal9
-e ~coal9/b7 transport-belt 51,63 S net=coal9
-e ~coal9/b8 transport-belt 51,64 S net=coal9
-e ~coal9/b9 transport-belt 51,65 S net=coal9
-e ~coal9/b10 transport-belt 51,66 S net=coal9
-e ~coal9/b11 transport-belt 51,67 S net=coal9
-e ~coal9/b12 transport-belt 51,68 S net=coal9
-e ~coal9/b13 transport-belt 51,69 S net=coal9
-e ~coal9/b14 transport-belt 51,70 S net=coal9
-e ~coal9/b15 transport-belt 51,71 S net=coal9
-e ~coal9/b16 transport-belt 51,72 S net=coal9
-e ~coal9/b17 transport-belt 51,73 S net=coal9
-e ~coal9/b18 transport-belt 51,74 S net=coal9
-e ~coal9/b19 transport-belt 51,75 S net=coal9
-e ~coal9/b20 transport-belt 51,76 S net=coal9
-e ~coal9/b21 transport-belt 51,77 S net=coal9
-e ~coal9/b22 transport-belt 51,78 S net=coal9
-e ~coal9/b23 transport-belt 51,79 S net=coal9
-e ~coal9/b24 transport-belt 51,80 S net=coal9
-e ~coal9/b25 transport-belt 51,81 S net=coal9
-e ~coal9/b26 transport-belt 51,82 S net=coal9
-e ~coal9/b27 transport-belt 51,83 S net=coal9
-e ~coal9/b28 transport-belt 51,84 S net=coal9
-e ~coal9/b29 transport-belt 51,85 S net=coal9
-e ~coal9/b30 transport-belt 51,86 S net=coal9
-e ~coal9/b31 transport-belt 51,87 S net=coal9
-e ~coal9/b32 transport-belt 51,88 S net=coal9
-e ~coal9/b33 transport-belt 51,89 S net=coal9
-e ~coal9/b34 transport-belt 51,90 S net=coal9
-e ~coal9/b35 transport-belt 51,91 S net=coal9
-e ~coal9/b36 transport-belt 51,92 S net=coal9
-e ~coal9/b37 transport-belt 51,93 S net=coal9
-e ~coal9/b38 transport-belt 51,94 S net=coal9
-e ~coal9/b39 transport-belt 51,95 S net=coal9
-e ~coal9/b40 transport-belt 51,96 S net=coal9
-e ~coal9/b41 transport-belt 51,97 S net=coal9
-e ~coal9/b42 transport-belt 51,98 S net=coal9
-e ~coal9/b43 transport-belt 51,99 S net=coal9
-e ~coal9/b44 transport-belt 51,100 S net=coal9
-e ~coal9/b45 transport-belt 51,101 S net=coal9
-e ~coal9/b46 transport-belt 51,102 W net=coal9
-e ~coal9/b47 transport-belt 50,102 W net=coal9
-e ~coal9/b48 transport-belt 49,102 W net=coal9
-e ~coal9/b49 transport-belt 48,102 W net=coal9
-e ~coal9/b50 transport-belt 47,102 W net=coal9
-e ~coal9/b51 transport-belt 46,102 W net=coal9
-e ~coal9/b52 transport-belt 45,102 W net=coal9
-e ~coal9/b53 transport-belt 44,102 W net=coal9
-e ~coal9/b54 transport-belt 43,102 W net=coal9
-e ~coal9/b55 transport-belt 42,102 W net=coal9
-e ~coal9/b56 transport-belt 41,102 W net=coal9
-e ~coal9/b57 transport-belt 40,102 W net=coal9
-e ~coal9/b58 transport-belt 39,102 W net=coal9
-e ~coal9/b59 transport-belt 38,102 W net=coal9
-e ~coal9/b60 transport-belt 37,102 W net=coal9
-e ~coal9/b61 transport-belt 36,102 W net=coal9
-e ~coal9/b62 transport-belt 35,102 W net=coal9
-e ~coal9/b63 transport-belt 34,102 W net=coal9
-e ~coal9/b64 transport-belt 33,102 W net=coal9
-e ~coal9/b65 transport-belt 32,102 W net=coal9
-e ~coal9/b66 transport-belt 31,102 W net=coal9
-e ~coal9/b67 transport-belt 30,102 W net=coal9
-e ~coal9/b68 transport-belt 29,102 W net=coal9
-e ~coal9/b69 transport-belt 28,102 W net=coal9
-e ~coal9/b70 transport-belt 27,102 W net=coal9
-e ~coal9/b71 transport-belt 26,102 W net=coal9
-e ~coal9/b72 transport-belt 25,102 W net=coal9
-e ~coal9/b73 transport-belt 24,102 W net=coal9
-e ~coal9/b74 transport-belt 23,102 W net=coal9
-e ~coal9/b75 transport-belt 22,102 W net=coal9
-e ~coal9/b76 transport-belt 21,102 W net=coal9
-e ~coal9/b77 transport-belt 20,102 W net=coal9
-e ~coal9/b78 transport-belt 19,102 W net=coal9
-e ~coal9/b79 transport-belt 18,102 W net=coal9
-e ~coal9/b80 transport-belt 17,102 W net=coal9
-e ~coal9/b81 transport-belt 16,102 W net=coal9
-e ~coal9/b82 transport-belt 15,102 W net=coal9
-e ~coal9/b83 transport-belt 14,102 W net=coal9
-e ~coal9/b84 transport-belt 13,102 W net=coal9
-e ~coal9/b85 transport-belt 12,102 W net=coal9
-e ~coal9/b86 transport-belt 11,102 W net=coal9
-e ~coal9/b87 transport-belt 10,102 W net=coal9
-e ~coal9/b88 transport-belt 9,102 W net=coal9
-e ~coal9/b89 transport-belt 8,102 W net=coal9
-e ~coal9/b90 transport-belt 7,102 W net=coal9
-e ~coal9/b91 transport-belt 6,102 W net=coal9
-e ~coal9/b92 transport-belt 5,102 W net=coal9
-e ~coal9/b93 transport-belt 4,102 W net=coal9
-e ~coal9/b94 transport-belt 3,102 W net=coal9
-e ~coal9/b95 transport-belt 2,102 W net=coal9
-e ~coal9/b96 transport-belt 1,102 W net=coal9
-e ~coal9/b97 transport-belt 0,102 W net=coal9
-e ~coal9/b98 transport-belt -1,102 W net=coal9
-e ~coal9/b99 transport-belt -2,102 W net=coal9
-e ~coal9/b100 transport-belt -3,102 W net=coal9
-e ~coal9/b101 transport-belt -4,102 W net=coal9
-e ~coal9/b102 transport-belt -5,102 W net=coal9
-e ~coal9/b103 transport-belt -6,102 W net=coal9
-e ~coal9/b104 transport-belt -7,102 W net=coal9
-e ~coal9/b105 transport-belt -8,102 W net=coal9
-e ~coal9/b106 transport-belt -9,102 W net=coal9
-e ~coal9/b107 transport-belt -10,102 W net=coal9
-e ~coal9/b108 transport-belt -11,102 W net=coal9
-e ~coal9/b109 transport-belt -12,102 W net=coal9
-e ~coal9/b110 transport-belt -13,102 W net=coal9
-e ~coal9/b111 transport-belt -14,102 W net=coal9
-e ~coal9/b112 transport-belt -15,102 W net=coal9
-e ~coal9/b113 transport-belt -16,102 W net=coal9
-e ~coal9/b114 transport-belt -17,102 W net=coal9
-e ~coal9/b115 transport-belt -18,102 W net=coal9
-e ~coal9/b116 transport-belt -19,102 W net=coal9
-e ~coal9/b117 transport-belt -20,102 W net=coal9
-e ~coal9/b118 transport-belt -21,102 W net=coal9
-e ~coal9/b119 transport-belt -22,102 W net=coal9
-e ~coal9/b120 transport-belt -23,102 W net=coal9
-e ~coal9/b121 transport-belt -24,102 W net=coal9
-e ~coal9/b122 transport-belt -25,102 W net=coal9
-e ~coal9/b123 transport-belt -26,102 W net=coal9
-e ~coal9/b124 transport-belt -27,102 W net=coal9
-e ~coal9/b125 transport-belt -28,102 W net=coal9
-e ~coal9/b126 transport-belt -29,102 W net=coal9
-e ~coal9/b127 transport-belt -30,102 W net=coal9
-e ~coal9/b128 transport-belt -31,102 net=coal9
-e ~coal9/b129 transport-belt -31,101 net=coal9
-e ~coal9/b130 transport-belt -31,100 net=coal9
-e ~coal9/b131 transport-belt -31,99 net=coal9
-e ~coal9/b132 transport-belt -31,97 net=coal9
-e ~coal9/b133 transport-belt -31,96 E net=feplate9|coal9
-e ~coal9/b134 transport-belt -32,97 W net=coal9
-e ~coal9/b135 transport-belt -33,97 W net=coal9
-e ~coal9/b136 transport-belt -34,97 W net=coal9
-e ~coal9/b137 transport-belt -35,97 W net=coal9
-e ~coal9/b138 transport-belt -36,97 W net=coal9
-e ~coal9/b139 transport-belt -37,97 W net=coal9
-e ~coal9/b140 transport-belt -38,97 W net=coal9
-e ~coal9/b141 transport-belt -39,97 W net=coal9
-e ~coal9/b142 transport-belt -40,97 W net=coal9
-e ~coal9/b143 transport-belt -41,97 W net=coal9
-e ~coal9/b144 transport-belt -42,97 net=coal9
-e ~coal9/b145 transport-belt -42,96 net=coal9
-e ~coal9/b146 transport-belt -42,95 net=coal9
-e ~coal9/b147 transport-belt -42,94 net=coal9
-e ~coal9/b148 transport-belt -42,93 net=coal9
-e ~coal9/b149 transport-belt -42,92 net=coal9
-e ~coal9/b150 transport-belt -42,91 net=coal9
-e ~coal9/b151 transport-belt -42,90 net=coal9
-e ~coal9/b152 transport-belt -42,89 E net=feore9|coal9
-e ~coal9/b153 transport-belt 47,47 E net=coal9
-e ~coal9/b154 transport-belt 48,47 E net=coal9
-e ~coal9/b155 transport-belt 49,47 E net=coal9
-e ~coal9/b156 transport-belt 50,47 S net=coal9
-e ~coal9/b157 transport-belt 50,48 S net=coal9
-e ~coal9/b158 transport-belt 50,49 S net=coal9
-e ~coal9/b159 transport-belt 50,56 E net=coal9
-e ~coal9/s0 splitter -31,98 net=coal9
-e ~coal9/u0 underground-belt 50,50 S net=coal9 ug=in
-e ~coal9/u1 underground-belt 50,55 S net=coal9 ug=out
-e ~coal9/z0 transport-belt 51,55 S net=coal9
 e ~coal12/b0 transport-belt 60,52 E net=coal12 host=feore14
 e ~coal12/b1 transport-belt 61,52 E net=coal12 host=feore14
 e ~coal12/b2 transport-belt 62,52 E net=coal12 host=feore14
@@ -8689,100 +8178,93 @@ e ~coal12/b75 transport-belt 100,17 E net=coal12 host=feore14
 e ~coal12/b76 transport-belt 101,17 E net=coal12 host=feore14
 e ~coal12/b77 transport-belt 102,17 E net=coal12 host=feore14
 e ~coal12/b78 transport-belt 103,17 E net=coal12 host=feore14
-e ~coal12/b79 transport-belt 104,17 E net=coal12 host=feore14
+e ~coal12/b79 transport-belt 105,17 E net=coal12 host=feore14
 e ~coal12/b80 transport-belt 106,17 S net=coal12 host=feore14
 e ~coal12/b81 transport-belt 106,24 S net=coal12 host=feore14
-e ~coal12/b82 transport-belt 106,16 E net=coal12 host=feore14
-e ~coal12/b83 transport-belt 107,16 E net=coal12 host=feore14
-e ~coal12/b84 transport-belt 108,16 E net=coal12 host=feore14
-e ~coal12/b85 transport-belt 109,16 E net=coal12 host=feore14
-e ~coal12/b86 transport-belt 110,16 E net=coal12 host=feore14
-e ~coal12/b87 transport-belt 111,16 E net=coal12 host=feore14
-e ~coal12/b88 transport-belt 112,16 E net=coal12 host=feore14
-e ~coal12/b89 transport-belt 113,16 E net=coal12 host=feore14
-e ~coal12/b90 transport-belt 114,16 E net=coal12 host=feore14
-e ~coal12/b91 transport-belt 115,16 E net=coal12 host=feore14
-e ~coal12/b92 transport-belt 116,16 E net=coal12 host=feore14
-e ~coal12/b93 transport-belt 117,16 E net=coal12 host=feore14
-e ~coal12/b94 transport-belt 118,16 E net=coal12 host=feore14
-e ~coal12/b95 transport-belt 119,16 E net=coal12 host=feore14
-e ~coal12/b96 transport-belt 120,16 E net=coal12 host=feore14
-e ~coal12/b97 transport-belt 121,16 E net=coal12 host=feore14
-e ~coal12/b98 transport-belt 122,16 E net=coal12 host=feore14
-e ~coal12/b99 transport-belt 123,16 S net=coal12 host=feore14
-e ~coal12/b100 transport-belt 123,17 E net=coal12 host=feore14
-e ~coal12/b101 transport-belt 125,17 net=coal12 host=feore14
-e ~coal12/b102 transport-belt 125,13 W net=coal12 host=feore14
-e ~coal12/b103 transport-belt 124,13 S net=coal12 host=feore14
-e ~coal12/b104 transport-belt 124,14 S net=coal12 host=feore14
-e ~coal12/b105 transport-belt 125,18 E net=coal12 host=feore14
-e ~coal12/b106 transport-belt 126,18 E net=coal12 host=feore14
-e ~coal12/b107 transport-belt 127,18 E net=coal12 host=feore14
-e ~coal12/b108 transport-belt 128,18 E net=coal12 host=feore14
-e ~coal12/b109 transport-belt 129,18 net=coal12 host=feore14
-e ~coal12/b110 transport-belt 129,17 net=coal12 host=feore14
-e ~coal12/b111 transport-belt 129,16 net=coal12 host=feore14
-e ~coal12/b112 transport-belt 129,15 net=coal12 host=feore14
-e ~coal12/b113 transport-belt 129,14 net=coal12 host=feore14
-e ~coal12/b114 transport-belt 129,13 net=coal12 host=feore14
-e ~coal12/b115 transport-belt 129,12 net=coal12 host=feore14
-e ~coal12/b116 transport-belt 129,11 net=coal12 host=feore14
-e ~coal12/b117 transport-belt 129,10 net=coal12 host=feore14
-e ~coal12/b118 transport-belt 129,9 net=coal12 host=feore14
-e ~coal12/b119 transport-belt 129,8 net=coal12 host=feore14
-e ~coal12/b120 transport-belt 129,7 net=coal12 host=feore14
-e ~coal12/b121 transport-belt 129,6 net=coal12 host=feore14
-e ~coal12/b122 transport-belt 129,5 net=coal12 host=feore14
-e ~coal12/b123 transport-belt 129,-3 E net=coal12 host=feore14
-e ~coal12/b124 transport-belt 130,3 net=coal12 host=feore14
-e ~coal12/b125 transport-belt 130,2 net=coal12 host=feore14
-e ~coal12/b126 transport-belt 130,1 net=coal12 host=feore14
-e ~coal12/b127 transport-belt 130,-6 net=coal12 host=feore14
-e ~coal12/b128 transport-belt 130,-7 net=coal12 host=feore14
-e ~coal12/b129 transport-belt 130,-8 net=coal12 host=feore14
-e ~coal12/b130 transport-belt 130,-9 net=coal12 host=feore14
-e ~coal12/b131 transport-belt 130,-10 net=coal12 host=feore14
-e ~coal12/b132 transport-belt 130,-11 net=coal12 host=feore14
-e ~coal12/b133 transport-belt 130,-12 net=coal12 host=feore14
-e ~coal12/b134 transport-belt 130,-13 net=coal12 host=feore14
-e ~coal12/b135 transport-belt 130,-14 net=coal12 host=feore14
-e ~coal12/b136 transport-belt 130,-15 net=coal12 host=feore14
-e ~coal12/b137 transport-belt 130,-16 net=coal12 host=feore14
-e ~coal12/b138 transport-belt 130,-17 net=coal12 host=feore14
-e ~coal12/b139 transport-belt 130,-18 net=coal12 host=feore14
-e ~coal12/b140 transport-belt 130,-19 net=coal12 host=feore14
-e ~coal12/b141 transport-belt 130,-20 net=coal12 host=feore14
-e ~coal12/b142 transport-belt 130,-21 net=coal12 host=feore14
-e ~coal12/b143 transport-belt 130,-22 net=coal12 host=feore14
-e ~coal12/b144 transport-belt 130,-23 net=coal12 host=feore14
-e ~coal12/b145 transport-belt 130,-24 net=coal12 host=feore14
-e ~coal12/b146 transport-belt 130,-25 net=coal12 host=feore14
-e ~coal12/b147 transport-belt 130,-26 net=coal12 host=feore14
-e ~coal12/b148 transport-belt 130,-27 net=coal12 host=feore14
-e ~coal12/b149 transport-belt 130,-28 net=coal12 host=feore14
-e ~coal12/b150 transport-belt 130,-29 net=coal12 host=feore14
-e ~coal12/b151 transport-belt 130,-30 net=coal12 host=feore14
-e ~coal12/b152 transport-belt 130,-31 net=coal12 host=feore14
-e ~coal12/b153 transport-belt 130,-32 net=coal12 host=feore14
-e ~coal12/b154 transport-belt 130,-39 W net=coal12 host=feore14
-e ~coal12/b155 transport-belt 129,-39 S net=coal12 host=feore14
-e ~coal12/b156 transport-belt 129,-38 S net=coal12 host=feore14
-e ~coal12/s0 splitter 105,17 E net=coal12 host=feore14
-e ~coal12/s1 splitter 124,18 E net=coal12 host=feore14
+e ~coal12/b82 transport-belt 111,18 E net=coal12 host=feore14
+e ~coal12/b83 transport-belt 112,18 E net=coal12 host=feore14
+e ~coal12/b84 transport-belt 113,18 E net=coal12 host=feore14
+e ~coal12/b85 transport-belt 114,18 E net=coal12 host=feore14
+e ~coal12/b86 transport-belt 115,18 E net=coal12 host=feore14
+e ~coal12/b87 transport-belt 116,18 E net=coal12 host=feore14
+e ~coal12/b88 transport-belt 117,18 E net=coal12 host=feore14
+e ~coal12/b89 transport-belt 118,18 E net=coal12 host=feore14
+e ~coal12/b90 transport-belt 119,18 E net=coal12 host=feore14
+e ~coal12/b91 transport-belt 120,18 E net=coal12 host=feore14
+e ~coal12/b92 transport-belt 121,18 E net=coal12 host=feore14
+e ~coal12/b93 transport-belt 122,18 E net=coal12 host=feore14
+e ~coal12/b94 transport-belt 123,18 E net=coal12 host=feore14
+e ~coal12/b95 transport-belt 124,18 E net=coal12 host=feore14
+e ~coal12/b96 transport-belt 126,18 E net=coal12 host=feore14
+e ~coal12/b97 transport-belt 127,18 net=coal12 host=feore14
+e ~coal12/b98 transport-belt 127,13 E net=coal12 host=feore14
+e ~coal12/b99 transport-belt 126,17 net=coal12 host=feore14
+e ~coal12/b100 transport-belt 126,16 E net=coal12 host=feore14
+e ~coal12/b101 transport-belt 127,16 E net=coal12 host=feore14
+e ~coal12/b102 transport-belt 128,16 E net=coal12 host=feore14
+e ~coal12/b103 transport-belt 129,16 net=coal12 host=feore14
+e ~coal12/b104 transport-belt 129,15 net=coal12 host=feore14
+e ~coal12/b105 transport-belt 129,14 net=coal12 host=feore14
+e ~coal12/b106 transport-belt 129,13 net=coal12 host=feore14
+e ~coal12/b107 transport-belt 129,12 net=coal12 host=feore14
+e ~coal12/b108 transport-belt 129,11 net=coal12 host=feore14
+e ~coal12/b109 transport-belt 129,10 net=coal12 host=feore14
+e ~coal12/b110 transport-belt 129,9 net=coal12 host=feore14
+e ~coal12/b111 transport-belt 129,8 net=coal12 host=feore14
+e ~coal12/b112 transport-belt 129,7 net=coal12 host=feore14
+e ~coal12/b113 transport-belt 129,6 net=coal12 host=feore14
+e ~coal12/b114 transport-belt 129,5 net=coal12 host=feore14
+e ~coal12/b115 transport-belt 129,-3 E net=coal12 host=feore14
+e ~coal12/b116 transport-belt 130,3 net=coal12 host=feore14
+e ~coal12/b117 transport-belt 130,2 net=coal12 host=feore14
+e ~coal12/b118 transport-belt 130,1 net=coal12 host=feore14
+e ~coal12/b119 transport-belt 130,-6 net=coal12 host=feore14
+e ~coal12/b120 transport-belt 130,-7 net=coal12 host=feore14
+e ~coal12/b121 transport-belt 130,-8 net=coal12 host=feore14
+e ~coal12/b122 transport-belt 130,-9 net=coal12 host=feore14
+e ~coal12/b123 transport-belt 130,-10 net=coal12 host=feore14
+e ~coal12/b124 transport-belt 130,-11 net=coal12 host=feore14
+e ~coal12/b125 transport-belt 130,-12 net=coal12 host=feore14
+e ~coal12/b126 transport-belt 130,-13 net=coal12 host=feore14
+e ~coal12/b127 transport-belt 130,-14 net=coal12 host=feore14
+e ~coal12/b128 transport-belt 130,-15 net=coal12 host=feore14
+e ~coal12/b129 transport-belt 130,-16 net=coal12 host=feore14
+e ~coal12/b130 transport-belt 130,-17 net=coal12 host=feore14
+e ~coal12/b131 transport-belt 130,-18 net=coal12 host=feore14
+e ~coal12/b132 transport-belt 130,-19 net=coal12 host=feore14
+e ~coal12/b133 transport-belt 130,-20 net=coal12 host=feore14
+e ~coal12/b134 transport-belt 130,-21 net=coal12 host=feore14
+e ~coal12/b135 transport-belt 130,-22 net=coal12 host=feore14
+e ~coal12/b136 transport-belt 130,-23 net=coal12 host=feore14
+e ~coal12/b137 transport-belt 130,-24 net=coal12 host=feore14
+e ~coal12/b138 transport-belt 130,-25 net=coal12 host=feore14
+e ~coal12/b139 transport-belt 130,-26 net=coal12 host=feore14
+e ~coal12/b140 transport-belt 130,-27 net=coal12 host=feore14
+e ~coal12/b141 transport-belt 130,-28 net=coal12 host=feore14
+e ~coal12/b142 transport-belt 130,-29 net=coal12 host=feore14
+e ~coal12/b143 transport-belt 130,-30 net=coal12 host=feore14
+e ~coal12/b144 transport-belt 130,-31 net=coal12 host=feore14
+e ~coal12/b145 transport-belt 130,-32 net=coal12 host=feore14
+e ~coal12/b146 transport-belt 130,-39 W net=coal12 host=feore14
+e ~coal12/b147 transport-belt 129,-39 S net=coal12 host=feore14
+e ~coal12/b148 transport-belt 129,-38 S net=coal12 host=feore14
+e ~coal12/s0 splitter 104,18 E net=coal12 host=feore14
+e ~coal12/s1 splitter 125,18 E net=coal12 host=feore14
 e ~coal12/s2 splitter 130,4 net=coal12 host=feore14
 e ~coal12/u0 underground-belt 106,18 S net=coal12 ug=in host=feore14
 e ~coal12/u1 underground-belt 106,23 S net=coal12 ug=out host=feore14
-e ~coal12/u2 underground-belt 125,16 net=coal12 ug=in host=feore14
-e ~coal12/u3 underground-belt 125,14 net=coal12 ug=out host=feore14
-e ~coal12/u4 underground-belt 129,3 net=coal12 ug=in host=feore14
-e ~coal12/u5 underground-belt 129,-2 net=coal12 ug=out host=feore14
-e ~coal12/u6 underground-belt 130,0 net=coal12 ug=in host=feore14
-e ~coal12/u7 underground-belt 130,-5 net=coal12 ug=out host=feore14
-e ~coal12/u8 underground-belt 130,-33 net=coal12 ug=in host=feore14
-e ~coal12/u9 underground-belt 130,-38 net=coal12 ug=out host=feore14
-e ~coal12/z0 transport-belt 122,17 E net=coal12 host=feore14
-e ~coal12/z1 transport-belt 124,12 S net=coal12 host=feore14
-e ~coal12/z2 transport-belt 129,-40 S net=coal12 host=feore14
+e ~coal12/u2 underground-belt 105,18 E net=coal12 ug=in host=feore14
+e ~coal12/u3 underground-belt 110,18 E net=coal12 ug=out host=feore14
+e ~coal12/u4 underground-belt 127,17 net=coal12 ug=in host=feore14
+e ~coal12/u5 underground-belt 127,14 net=coal12 ug=out host=feore14
+e ~coal12/u6 underground-belt 129,3 net=coal12 ug=in host=feore14
+e ~coal12/u7 underground-belt 129,-2 net=coal12 ug=out host=feore14
+e ~coal12/u8 underground-belt 130,0 net=coal12 ug=in host=feore14
+e ~coal12/u9 underground-belt 130,-5 net=coal12 ug=out host=feore14
+e ~coal12/u10 underground-belt 130,-33 net=coal12 ug=in host=feore14
+e ~coal12/u11 underground-belt 130,-38 net=coal12 ug=out host=feore14
+e ~coal12/z0 transport-belt 125,16 E net=coal12 host=feore14
+e ~coal12/z1 transport-belt 129,-40 S net=coal12 host=feore14
 e ~coal/b0 transport-belt 46,60 W net=coal
 e ~coal/b1 transport-belt 45,60 W net=coal
 e ~coal/b2 transport-belt 44,60 W net=coal
@@ -10810,71 +10292,6 @@ e ~feore7|coal7/ru6 underground-belt -9,65 W net=coal7 ug=in
 e ~feore7|coal7/ru7 underground-belt -14,65 W net=coal7 ug=out
 e ~feore7|coal7/ru8 underground-belt -41,56 W net=coal7 ug=in
 e ~feore7|coal7/ru9 underground-belt -46,56 W net=coal7 ug=out
-e ~feore9/b0 transport-belt -1,86 net=feore9 host=coal9
-e ~feore9/b1 transport-belt -1,85 net=feore9 host=coal9
-e ~feore9/b2 transport-belt -1,78 net=feore9 host=coal9
-e ~feore9/b3 transport-belt -1,77 net=feore9 host=coal9
-e ~feore9/b4 transport-belt -1,76 net=feore9 host=coal9
-e ~feore9/b5 transport-belt -1,75 net=feore9 host=coal9
-e ~feore9/b6 transport-belt -1,74 net=feore9 host=coal9
-e ~feore9/b7 transport-belt -1,73 net=feore9 host=coal9
-e ~feore9/b8 transport-belt -1,66 W net=feore9 host=coal9
-e ~feore9/b9 transport-belt -2,66 W net=feore9 host=coal9
-e ~feore9/b10 transport-belt -3,66 W net=feore9 host=coal9
-e ~feore9/b11 transport-belt -4,66 W net=feore9 host=coal9
-e ~feore9/b12 transport-belt -5,66 W net=feore9 host=coal9
-e ~feore9/b13 transport-belt -6,66 W net=feore9 host=coal9
-e ~feore9/b14 transport-belt -7,66 W net=feore9 host=coal9
-e ~feore9/b15 transport-belt -8,66 W net=feore9 host=coal9
-e ~feore9/b16 transport-belt -9,66 W net=feore9 host=coal9
-e ~feore9/b17 transport-belt -16,66 W net=feore9 host=coal9
-e ~feore9/b18 transport-belt -17,66 W net=feore9 host=coal9
-e ~feore9/b19 transport-belt -18,66 W net=feore9 host=coal9
-e ~feore9/b20 transport-belt -19,66 W net=feore9 host=coal9
-e ~feore9/b21 transport-belt -20,66 W net=feore9 host=coal9
-e ~feore9/b22 transport-belt -21,66 W net=feore9 host=coal9
-e ~feore9/b23 transport-belt -22,66 W net=feore9 host=coal9
-e ~feore9/b24 transport-belt -23,66 W net=feore9 host=coal9
-e ~feore9/b25 transport-belt -24,66 W net=feore9 host=coal9
-e ~feore9/b26 transport-belt -25,66 S net=feore9 host=coal9
-e ~feore9/b27 transport-belt -25,67 S net=feore9 host=coal9
-e ~feore9/b28 transport-belt -25,68 S net=feore9 host=coal9
-e ~feore9/b29 transport-belt -25,69 S net=feore9 host=coal9
-e ~feore9/b30 transport-belt -25,70 S net=feore9 host=coal9
-e ~feore9/b31 transport-belt -25,71 W net=feore9 host=coal9
-e ~feore9/b32 transport-belt -32,71 S net=feore9 host=coal9
-e ~feore9/b33 transport-belt -32,72 W net=feore9 host=coal9
-e ~feore9/b34 transport-belt -33,72 W net=feore9 host=coal9
-e ~feore9/b35 transport-belt -34,72 W net=feore9 host=coal9
-e ~feore9/b36 transport-belt -35,72 W net=feore9 host=coal9
-e ~feore9/b37 transport-belt -36,72 S net=feore9 host=coal9
-e ~feore9/b38 transport-belt -36,88 W net=feore9 host=coal9
-e ~feore9/b39 transport-belt -37,88 W net=feore9 host=coal9
-e ~feore9/b40 transport-belt -38,88 W net=feore9 host=coal9
-e ~feore9/b41 transport-belt -39,88 W net=feore9 host=coal9
-e ~feore9/b42 transport-belt -40,88 W net=feore9 host=coal9
-e ~feore9/b43 transport-belt -41,88 W net=feore9 host=coal9
-e ~feore9/b44 transport-belt -42,88 S net=feore9 host=coal9
-e ~feore9/b45 transport-belt -3,78 E net=feore9 host=coal9
-e ~feore9/b46 transport-belt -2,78 E net=feore9 host=coal9
-e ~feore9/b47 transport-belt -32,69 S net=feore9 host=coal9
-e ~feore9/b48 transport-belt -32,70 S net=feore9 host=coal9
-e ~feore9/u0 underground-belt -7,86 E net=feore9 ug=in host=coal9
-e ~feore9/u1 underground-belt -2,86 E net=feore9 ug=out host=coal9
-e ~feore9/u2 underground-belt -1,84 net=feore9 ug=in host=coal9
-e ~feore9/u3 underground-belt -1,79 net=feore9 ug=out host=coal9
-e ~feore9/u4 underground-belt -1,72 net=feore9 ug=in host=coal9
-e ~feore9/u5 underground-belt -1,67 net=feore9 ug=out host=coal9
-e ~feore9/u6 underground-belt -10,66 W net=feore9 ug=in host=coal9
-e ~feore9/u7 underground-belt -15,66 W net=feore9 ug=out host=coal9
-e ~feore9/u8 underground-belt -26,71 W net=feore9 ug=in host=coal9
-e ~feore9/u9 underground-belt -31,71 W net=feore9 ug=out host=coal9
-e ~feore9/u10 underground-belt -36,73 S net=feore9 ug=in host=coal9
-e ~feore9/u11 underground-belt -36,78 S net=feore9 ug=out host=coal9
-e ~feore9/u12 underground-belt -36,79 S net=feore9 ug=in host=coal9
-e ~feore9/u13 underground-belt -36,83 S net=feore9 ug=out host=coal9
-e ~feore9/u14 underground-belt -36,84 S net=feore9 ug=in host=coal9
-e ~feore9/u15 underground-belt -36,87 S net=feore9 ug=out host=coal9
 e ~feore11|coal11/b0 transport-belt -102,89 E net=feore11|coal11
 e ~feore11|coal11/b1 transport-belt -74,89 E net=feore11|coal11
 e ~feore11|coal11/lb0 transport-belt -154,75 net=feore11
@@ -11313,12 +10730,12 @@ e ~feore15/b52 transport-belt 128,9 S net=feore15
 e ~feore15/b53 transport-belt 128,10 S net=feore15
 e ~feore15/b54 transport-belt 128,11 S net=feore15
 e ~feore15/b55 transport-belt 128,12 S net=feore15
-e ~feore15/b56 transport-belt 128,13 S net=feore15
-e ~feore15/b57 transport-belt 128,14 S net=feore15
-e ~feore15/b58 transport-belt 128,15 W net=feore15
-e ~feore15/b59 transport-belt 127,15 W net=feore15
-e ~feore15/b60 transport-belt 126,15 W net=feore15
-e ~feore15/b61 transport-belt 125,15 W net=feore15
+e ~feore15/b56 transport-belt 128,13 S net=feore15|coal12
+e ~feore15/b57 transport-belt 128,14 S net=feore15|coal12
+e ~feore15/b58 transport-belt 128,15 W net=feore15|coal12
+e ~feore15/b59 transport-belt 127,15 W net=feore15|coal12
+e ~feore15/b60 transport-belt 126,15 W net=feore15|coal12
+e ~feore15/b61 transport-belt 125,15 W net=feore15|coal12
 e ~feore15/b62 transport-belt 124,15 W net=feore15|coal12
 e ~feore15/u0 underground-belt 128,-39 S net=feore15 ug=in
 e ~feore15/u1 underground-belt 128,-34 S net=feore15 ug=out
@@ -11602,251 +11019,316 @@ e ~feplate3/u38 underground-belt 54,-1 W net=feplate3 ug=in
 e ~feplate3/u39 underground-belt 49,-1 W net=feplate3 ug=out
 e ~feplate3/z0 transport-belt 19,46 net=feplate3
 e ~feplate3/z1 transport-belt -14,39 W net=feplate3
-e ~feplate4/b0 transport-belt -42,63 net=feplate4
-e ~feplate4/b1 transport-belt -42,62 net=feplate4
-e ~feplate4/b2 transport-belt -42,61 net=feplate4
-e ~feplate4/b3 transport-belt -42,60 net=feplate4
-e ~feplate4/b4 transport-belt -42,59 net=feplate4
-e ~feplate4/b5 transport-belt -42,58 net=feplate4
-e ~feplate4/b6 transport-belt -42,57 net=feplate4
-e ~feplate4/b7 transport-belt -42,56 net=feplate4
-e ~feplate4/b8 transport-belt -42,55 net=feplate4
-e ~feplate4/b9 transport-belt -42,54 net=feplate4
-e ~feplate4/b10 transport-belt -42,53 net=feplate4
-e ~feplate4/b11 transport-belt -42,52 net=feplate4
-e ~feplate4/b12 transport-belt -42,51 net=feplate4
-e ~feplate4/b13 transport-belt -42,50 net=feplate4
-e ~feplate4/b14 transport-belt -42,49 net=feplate4
-e ~feplate4/b15 transport-belt -42,48 net=feplate4
-e ~feplate4/b16 transport-belt -42,47 net=feplate4
-e ~feplate4/b17 transport-belt -42,46 net=feplate4
-e ~feplate4/b18 transport-belt -42,45 net=feplate4
-e ~feplate4/b19 transport-belt -42,44 net=feplate4
-e ~feplate4/b20 transport-belt -42,43 net=feplate4
-e ~feplate4/b21 transport-belt -42,42 net=feplate4
-e ~feplate4/b22 transport-belt -42,41 net=feplate4
-e ~feplate4/b23 transport-belt -42,40 net=feplate4
-e ~feplate4/b24 transport-belt -42,39 net=feplate4
-e ~feplate4/b25 transport-belt -42,38 net=feplate4
-e ~feplate4/b26 transport-belt -42,37 net=feplate4
-e ~feplate4/b27 transport-belt -42,36 net=feplate4
-e ~feplate4/b28 transport-belt -42,35 net=feplate4
-e ~feplate4/b29 transport-belt -42,34 net=feplate4
-e ~feplate4/b30 transport-belt -42,33 E net=feplate4
-e ~feplate4/b31 transport-belt -41,33 E net=feplate4
-e ~feplate4/b32 transport-belt -40,33 E net=feplate4
-e ~feplate4/b33 transport-belt -39,33 E net=feplate4
-e ~feplate4/b34 transport-belt -38,33 E net=feplate4
-e ~feplate4/b35 transport-belt -37,33 E net=feplate4
-e ~feplate4/b36 transport-belt -36,33 net=feplate4
-e ~feplate4/b37 transport-belt -36,32 net=feplate4
-e ~feplate4/b38 transport-belt -36,25 net=feplate4
-e ~feplate4/b39 transport-belt -36,24 net=feplate4
-e ~feplate4/b40 transport-belt -36,23 net=feplate4
-e ~feplate4/b41 transport-belt -36,22 net=feplate4
-e ~feplate4/b42 transport-belt -36,21 net=feplate4
-e ~feplate4/b43 transport-belt -36,20 net=feplate4
-e ~feplate4/b44 transport-belt -36,19 net=feplate4
-e ~feplate4/b45 transport-belt -36,18 net=feplate4
-e ~feplate4/b46 transport-belt -36,17 net=feplate4
-e ~feplate4/b47 transport-belt -36,16 net=feplate4
-e ~feplate4/b48 transport-belt -36,15 net=feplate4
-e ~feplate4/b49 transport-belt -36,13 net=feplate4
-e ~feplate4/b50 transport-belt -36,12 net=feplate4
-e ~feplate4/b51 transport-belt -36,11 net=feplate4
-e ~feplate4/b52 transport-belt -36,10 net=feplate4
-e ~feplate4/b53 transport-belt -36,9 net=feplate4
-e ~feplate4/b54 transport-belt -36,8 E net=feplate4
-e ~feplate4/b55 transport-belt -35,8 net=feplate4
-e ~feplate4/b56 transport-belt -35,2 E net=feplate4
-e ~feplate4/b57 transport-belt -34,2 net=feplate4
-e ~feplate4/b58 transport-belt -34,1 net=feplate4
-e ~feplate4/b59 transport-belt -34,0 net=feplate4
-e ~feplate4/b60 transport-belt -34,-1 net=feplate4
-e ~feplate4/b61 transport-belt -34,-2 E net=feplate4
-e ~feplate4/b62 transport-belt -33,-2 E net=feplate4
-e ~feplate4/b63 transport-belt -32,-2 E net=feplate4
-e ~feplate4/b64 transport-belt -31,-2 E net=feplate4
-e ~feplate4/b65 transport-belt -29,-2 E net=feplate4
-e ~feplate4/b66 transport-belt -28,-2 S net=feplate4
-e ~feplate4/b67 transport-belt -28,-1 E net=feplate4
-e ~feplate4/b68 transport-belt -27,-1 net=feplate4
-e ~feplate4/b69 transport-belt -27,-2 E net=feplate4
-e ~feplate4/b70 transport-belt -26,-2 E net=feplate4
-e ~feplate4/b71 transport-belt -25,-2 E net=feplate4
-e ~feplate4/b72 transport-belt -24,-2 E net=feplate4
-e ~feplate4/b73 transport-belt -22,-2 S net=feplate4
-e ~feplate4/b74 transport-belt -22,-1 S net=feplate4
-e ~feplate4/b75 transport-belt -17,-3 S net=feplate4
-e ~feplate4/b76 transport-belt -17,-2 S net=feplate4
-e ~feplate4/b77 transport-belt -17,-1 S net=feplate4
-e ~feplate4/b78 transport-belt -17,0 S net=feplate4
-e ~feplate4/b79 transport-belt -17,1 S net=feplate4
-e ~feplate4/b80 transport-belt -17,2 S net=feplate4
-e ~feplate4/b81 transport-belt -17,3 S net=feplate4
-e ~feplate4/b82 transport-belt -17,4 E net=feplate4
-e ~feplate4/b83 transport-belt -16,4 E net=feplate4
-e ~feplate4/b84 transport-belt -15,4 E net=feplate4
-e ~feplate4/b85 transport-belt -14,4 E net=feplate4
-e ~feplate4/b86 transport-belt -13,4 E net=feplate4
-e ~feplate4/b87 transport-belt -12,4 E net=feplate4
-e ~feplate4/b88 transport-belt -11,4 E net=feplate4
-e ~feplate4/b89 transport-belt -10,4 E net=feplate4
-e ~feplate4/b90 transport-belt -9,4 E net=feplate4
-e ~feplate4/b91 transport-belt -8,4 E net=feplate4
-e ~feplate4/b92 transport-belt -7,4 E net=feplate4
-e ~feplate4/b93 transport-belt -6,4 E net=feplate4
-e ~feplate4/b94 transport-belt -5,4 E net=feplate4
-e ~feplate4/b95 transport-belt -4,4 E net=feplate4
-e ~feplate4/b96 transport-belt -3,4 E net=feplate4
-e ~feplate4/b97 transport-belt -2,4 E net=feplate4
-e ~feplate4/b98 transport-belt -1,4 E net=feplate4
-e ~feplate4/b99 transport-belt 6,4 E net=feplate4
-e ~feplate4/b100 transport-belt 7,4 E net=feplate4
-e ~feplate4/b101 transport-belt 8,4 E net=feplate4
-e ~feplate4/b102 transport-belt 9,4 E net=feplate4
-e ~feplate4/b103 transport-belt 10,4 E net=feplate4
-e ~feplate4/b104 transport-belt 11,4 E net=feplate4
-e ~feplate4/b105 transport-belt 12,4 E net=feplate4
-e ~feplate4/b106 transport-belt 13,4 E net=feplate4
-e ~feplate4/b107 transport-belt 14,4 E net=feplate4
-e ~feplate4/b108 transport-belt 15,4 E net=feplate4
-e ~feplate4/b109 transport-belt 16,4 E net=feplate4
-e ~feplate4/b110 transport-belt 17,4 E net=feplate4
-e ~feplate4/b111 transport-belt 18,4 E net=feplate4
-e ~feplate4/b112 transport-belt 19,4 E net=feplate4
-e ~feplate4/b113 transport-belt 20,4 E net=feplate4
-e ~feplate4/b114 transport-belt 21,4 net=feplate4
-e ~feplate4/b115 transport-belt 21,3 net=feplate4
-e ~feplate4/b116 transport-belt 21,2 net=feplate4
-e ~feplate4/b117 transport-belt 21,1 net=feplate4
-e ~feplate4/b118 transport-belt 21,0 net=feplate4
-e ~feplate4/b119 transport-belt 21,-1 net=feplate4
-e ~feplate4/b120 transport-belt 21,-2 net=feplate4
-e ~feplate4/b121 transport-belt 21,-3 net=feplate4
-e ~feplate4/b122 transport-belt 21,-4 net=feplate4
-e ~feplate4/b123 transport-belt 21,-5 E net=feplate4
-e ~feplate4/b124 transport-belt 22,-5 E net=feplate4
-e ~feplate4/b125 transport-belt 29,-5 E net=feplate4
-e ~feplate4/b126 transport-belt 30,-5 E net=feplate4
-e ~feplate4/b127 transport-belt 31,-5 E net=feplate4
-e ~feplate4/b128 transport-belt 32,-5 E net=feplate4
-e ~feplate4/b129 transport-belt 33,-5 E net=feplate4
-e ~feplate4/b130 transport-belt -29,-3 net=feplate4
-e ~feplate4/b131 transport-belt -29,-14 E net=feplate4
-e ~feplate4/b132 transport-belt -35,13 E net=feplate4
-e ~feplate4/b133 transport-belt -34,13 net=feplate4
-e ~feplate4/b134 transport-belt -34,6 W net=feplate4
-e ~feplate4/b135 transport-belt -35,6 W net=feplate4
-e ~feplate4/b136 transport-belt -36,6 W net=feplate4
-e ~feplate4/b137 transport-belt -37,6 net=feplate4
-e ~feplate4/b138 transport-belt -37,5 net=feplate4
-e ~feplate4/b139 transport-belt -37,-2 net=feplate4
-e ~feplate4/b140 transport-belt -37,-3 net=feplate4
-e ~feplate4/b141 transport-belt -37,-4 net=feplate4
-e ~feplate4/b142 transport-belt -37,-5 net=feplate4
-e ~feplate4/b143 transport-belt -37,-6 W net=feplate4
-e ~feplate4/b144 transport-belt -38,-6 W net=feplate4
-e ~feplate4/b145 transport-belt -39,-6 W net=feplate4
-e ~feplate4/b146 transport-belt -40,-6 W net=feplate4
-e ~feplate4/b147 transport-belt -77,94 E net=feplate4
-e ~feplate4/b148 transport-belt -76,94 E net=feplate4
-e ~feplate4/b149 transport-belt -75,94 net=feplate4
-e ~feplate4/b150 transport-belt -75,93 net=feplate4
-e ~feplate4/b151 transport-belt -75,92 net=feplate4
-e ~feplate4/b152 transport-belt -75,91 net=feplate4
-e ~feplate4/b153 transport-belt -75,90 net=feplate4
-e ~feplate4/b154 transport-belt -75,83 net=feplate4
-e ~feplate4/b155 transport-belt -75,82 net=feplate4
-e ~feplate4/b156 transport-belt -75,81 net=feplate4
-e ~feplate4/b157 transport-belt -75,80 net=feplate4
-e ~feplate4/b158 transport-belt -75,79 net=feplate4
-e ~feplate4/b159 transport-belt -75,78 net=feplate4
-e ~feplate4/b160 transport-belt -75,77 net=feplate4
-e ~feplate4/b161 transport-belt -75,76 net=feplate4
-e ~feplate4/b162 transport-belt -75,75 net=feplate4
-e ~feplate4/b163 transport-belt -75,74 net=feplate4
-e ~feplate4/b164 transport-belt -75,73 net=feplate4
-e ~feplate4/b165 transport-belt -75,72 net=feplate4
-e ~feplate4/b166 transport-belt -75,71 net=feplate4
-e ~feplate4/b167 transport-belt -75,70 net=feplate4
-e ~feplate4/b168 transport-belt -75,69 net=feplate4
-e ~feplate4/b169 transport-belt -75,68 net=feplate4
-e ~feplate4/b170 transport-belt -75,67 net=feplate4
-e ~feplate4/b171 transport-belt -75,66 net=feplate4
-e ~feplate4/b172 transport-belt -75,65 net=feplate4
-e ~feplate4/b173 transport-belt -75,64 net=feplate4
-e ~feplate4/b174 transport-belt -75,63 net=feplate4
-e ~feplate4/b175 transport-belt -75,62 E net=feplate4
-e ~feplate4/b176 transport-belt -74,62 E net=feplate4
-e ~feplate4/b177 transport-belt -73,62 E net=feplate4
-e ~feplate4/b178 transport-belt -72,62 E net=feplate4
-e ~feplate4/b179 transport-belt -71,62 E net=feplate4
-e ~feplate4/b180 transport-belt -70,62 E net=feplate4
-e ~feplate4/b181 transport-belt -69,62 E net=feplate4
-e ~feplate4/b182 transport-belt -68,62 E net=feplate4
-e ~feplate4/b183 transport-belt -67,62 E net=feplate4
-e ~feplate4/b184 transport-belt -66,62 E net=feplate4
-e ~feplate4/b185 transport-belt -65,62 E net=feplate4
-e ~feplate4/b186 transport-belt -64,62 E net=feplate4
-e ~feplate4/b187 transport-belt -63,62 E net=feplate4
-e ~feplate4/b188 transport-belt -62,62 E net=feplate4
-e ~feplate4/b189 transport-belt -61,62 E net=feplate4
-e ~feplate4/b190 transport-belt -60,62 E net=feplate4
-e ~feplate4/b191 transport-belt -59,62 E net=feplate4
-e ~feplate4/b192 transport-belt -58,62 E net=feplate4
-e ~feplate4/b193 transport-belt -57,62 E net=feplate4
-e ~feplate4/b194 transport-belt -56,62 E net=feplate4
-e ~feplate4/b195 transport-belt -49,62 E net=feplate4
-e ~feplate4/b196 transport-belt -48,62 E net=feplate4
-e ~feplate4/b197 transport-belt -47,62 E net=feplate4
-e ~feplate4/b198 transport-belt -46,62 E net=feplate4
-e ~feplate4/b199 transport-belt -45,62 E net=feplate4
-e ~feplate4/b200 transport-belt -44,62 E net=feplate4
-e ~feplate4/b201 transport-belt -43,62 E net=feplate4
-e ~feplate4/i0 long-handed-inserter -33,8 W net=feplate4
-e ~feplate4/i1 long-handed-inserter -37,3 E net=feplate4
-e ~feplate4/i2 inserter -33,1 W net=feplate4
-e ~feplate4/i3 inserter -33,0 W net=feplate4
-e ~feplate4/i4 inserter -33,-1 W net=feplate4
-e ~feplate4/i5 long-handed-inserter -26,-1 W net=feplate4
-e ~feplate4/i6 long-handed-inserter -28,0 net=feplate4
-e ~feplate4/i7 long-handed-inserter -22,1 net=feplate4
-e ~feplate4/i8 inserter -28,-13 W net=feplate4
-e ~feplate4/i9 long-handed-inserter -24,-12 net=feplate4
-e ~feplate4/i10 inserter -38,-3 E net=feplate4
-e ~feplate4/i11 inserter -38,-4 E net=feplate4
-e ~feplate4/i12 inserter -38,-5 E net=feplate4
-e ~feplate4/i13 long-handed-inserter -42,-6 E net=feplate4
-e ~feplate4/i14 long-handed-inserter 23,-4 W net=feplate4
-e ~feplate4/i15 long-handed-inserter 33,-7 S net=feplate4
-e ~feplate4/s0 splitter -35,14 net=feplate4
-e ~feplate4/s1 splitter -30,-2 E net=feplate4
-e ~feplate4/s2 splitter -23,-2 E net=feplate4
-e ~feplate4/u0 underground-belt -36,31 net=feplate4 ug=in
-e ~feplate4/u1 underground-belt -36,26 net=feplate4 ug=out
-e ~feplate4/u2 underground-belt -35,7 net=feplate4 ug=in
-e ~feplate4/u3 underground-belt -35,3 net=feplate4 ug=out
-e ~feplate4/u4 underground-belt -22,-3 E net=feplate4 ug=in
-e ~feplate4/u5 underground-belt -18,-3 E net=feplate4 ug=out
-e ~feplate4/u6 underground-belt 0,4 E net=feplate4 ug=in
-e ~feplate4/u7 underground-belt 5,4 E net=feplate4 ug=out
-e ~feplate4/u8 underground-belt 23,-5 E net=feplate4 ug=in
-e ~feplate4/u9 underground-belt 28,-5 E net=feplate4 ug=out
-e ~feplate4/u10 underground-belt -29,-4 net=feplate4 ug=in
-e ~feplate4/u11 underground-belt -29,-7 net=feplate4 ug=out
-e ~feplate4/u12 underground-belt -29,-8 net=feplate4 ug=in
-e ~feplate4/u13 underground-belt -29,-13 net=feplate4 ug=out
-e ~feplate4/u14 underground-belt -28,-14 E net=feplate4 ug=in
-e ~feplate4/u15 underground-belt -24,-14 E net=feplate4 ug=out
-e ~feplate4/u16 underground-belt -34,12 net=feplate4 ug=in
-e ~feplate4/u17 underground-belt -34,7 net=feplate4 ug=out
-e ~feplate4/u18 underground-belt -37,4 net=feplate4 ug=in
-e ~feplate4/u19 underground-belt -37,-1 net=feplate4 ug=out
-e ~feplate4/u20 underground-belt -75,89 net=feplate4 ug=in
-e ~feplate4/u21 underground-belt -75,84 net=feplate4 ug=out
-e ~feplate4/u22 underground-belt -55,62 E net=feplate4 ug=in
-e ~feplate4/u23 underground-belt -50,62 E net=feplate4 ug=out
+e ~feplate4/b0 transport-belt -77,94 E net=feplate4
+e ~feplate4/b1 transport-belt -76,94 E net=feplate4
+e ~feplate4/b2 transport-belt -75,94 net=feplate4
+e ~feplate4/b3 transport-belt -75,93 net=feplate4
+e ~feplate4/b4 transport-belt -75,92 net=feplate4
+e ~feplate4/b5 transport-belt -75,91 net=feplate4
+e ~feplate4/b6 transport-belt -75,78 net=feplate4
+e ~feplate4/b7 transport-belt -75,77 net=feplate4
+e ~feplate4/b8 transport-belt -75,76 net=feplate4
+e ~feplate4/b9 transport-belt -75,75 net=feplate4
+e ~feplate4/b10 transport-belt -75,74 net=feplate4
+e ~feplate4/b11 transport-belt -75,73 net=feplate4
+e ~feplate4/b12 transport-belt -75,72 net=feplate4
+e ~feplate4/b13 transport-belt -75,71 net=feplate4
+e ~feplate4/b14 transport-belt -75,70 net=feplate4
+e ~feplate4/b15 transport-belt -75,69 net=feplate4
+e ~feplate4/b16 transport-belt -75,68 net=feplate4
+e ~feplate4/b17 transport-belt -75,67 net=feplate4
+e ~feplate4/b18 transport-belt -75,66 net=feplate4
+e ~feplate4/b19 transport-belt -75,65 net=feplate4
+e ~feplate4/b20 transport-belt -75,64 net=feplate4
+e ~feplate4/b21 transport-belt -75,63 net=feplate4
+e ~feplate4/b22 transport-belt -75,62 net=feplate4
+e ~feplate4/b23 transport-belt -75,61 E net=feplate4
+e ~feplate4/b24 transport-belt -74,61 E net=feplate4
+e ~feplate4/b25 transport-belt -73,61 E net=feplate4
+e ~feplate4/b26 transport-belt -72,61 E net=feplate4
+e ~feplate4/b27 transport-belt -71,61 E net=feplate4
+e ~feplate4/b28 transport-belt -70,61 E net=feplate4
+e ~feplate4/b29 transport-belt -69,61 E net=feplate4
+e ~feplate4/b30 transport-belt -68,61 E net=feplate4
+e ~feplate4/b31 transport-belt -67,61 E net=feplate4
+e ~feplate4/b32 transport-belt -66,61 E net=feplate4
+e ~feplate4/b33 transport-belt -65,61 E net=feplate4
+e ~feplate4/b34 transport-belt -64,61 E net=feplate4
+e ~feplate4/b35 transport-belt -63,61 E net=feplate4
+e ~feplate4/b36 transport-belt -62,61 E net=feplate4
+e ~feplate4/b37 transport-belt -61,61 E net=feplate4
+e ~feplate4/b38 transport-belt -60,61 E net=feplate4
+e ~feplate4/b39 transport-belt -59,61 E net=feplate4
+e ~feplate4/b40 transport-belt -58,61 E net=feplate4
+e ~feplate4/b41 transport-belt -57,61 E net=feplate4
+e ~feplate4/b42 transport-belt -56,61 E net=feplate4
+e ~feplate4/b43 transport-belt -49,61 S net=feplate4
+e ~feplate4/b44 transport-belt -49,62 W net=feplate4
+e ~feplate4/b45 transport-belt -50,62 S net=feplate4
+e ~feplate4/b46 transport-belt -50,63 S net=feplate4
+e ~feplate4/b47 transport-belt -50,64 S net=feplate4
+e ~feplate4/b48 transport-belt -50,66 S net=feplate4
+e ~feplate4/b49 transport-belt -50,67 S net=feplate4
+e ~feplate4/b50 transport-belt -50,68 S net=feplate4
+e ~feplate4/b51 transport-belt -50,69 S net=feplate4
+e ~feplate4/b52 transport-belt -50,70 S net=feplate4
+e ~feplate4/b53 transport-belt -50,71 S net=feplate4
+e ~feplate4/b54 transport-belt -50,72 S net=feplate4
+e ~feplate4/b55 transport-belt -50,73 S net=feplate4
+e ~feplate4/b56 transport-belt -50,74 S net=feplate4
+e ~feplate4/b57 transport-belt -50,75 S net=feplate4
+e ~feplate4/b58 transport-belt -50,76 S net=feplate4
+e ~feplate4/b59 transport-belt -50,77 S net=feplate4
+e ~feplate4/b60 transport-belt -50,78 S net=feplate4
+e ~feplate4/b61 transport-belt -50,79 S net=feplate4
+e ~feplate4/b62 transport-belt -50,80 S net=feplate4
+e ~feplate4/b63 transport-belt -50,81 S net=feplate4
+e ~feplate4/b64 transport-belt -50,82 S net=feplate4
+e ~feplate4/b65 transport-belt -50,83 W net=feplate4
+e ~feplate4/b66 transport-belt -51,83 W net=feplate4
+e ~feplate4/b67 transport-belt -52,83 W net=feplate4
+e ~feplate4/b68 transport-belt -53,83 W net=feplate4
+e ~feplate4/b69 transport-belt -54,83 W net=feplate4
+e ~feplate4/b70 transport-belt -55,83 W net=feplate4
+e ~feplate4/b71 transport-belt -56,83 W net=feplate4
+e ~feplate4/b72 transport-belt -57,83 W net=feplate4
+e ~feplate4/b73 transport-belt -58,83 W net=feplate4
+e ~feplate4/b74 transport-belt -59,83 W net=feplate4
+e ~feplate4/b75 transport-belt -60,83 W net=feplate4
+e ~feplate4/b76 transport-belt -61,83 W net=feplate4
+e ~feplate4/b77 transport-belt -62,83 W net=feplate4
+e ~feplate4/b78 transport-belt -63,83 W net=feplate4
+e ~feplate4/b79 transport-belt -64,83 W net=feplate4
+e ~feplate4/b80 transport-belt -65,83 W net=feplate4
+e ~feplate4/b81 transport-belt -66,83 W net=feplate4
+e ~feplate4/b82 transport-belt -67,83 W net=feplate4
+e ~feplate4/b83 transport-belt -68,83 W net=feplate4
+e ~feplate4/b84 transport-belt -69,83 W net=feplate4
+e ~feplate4/b85 transport-belt -70,83 W net=feplate4
+e ~feplate4/b86 transport-belt -71,83 W net=feplate4
+e ~feplate4/b87 transport-belt -72,83 W net=feplate4
+e ~feplate4/b88 transport-belt -73,83 W net=feplate4
+e ~feplate4/b89 transport-belt -74,83 W net=feplate4
+e ~feplate4/b90 transport-belt -75,83 W net=feplate4
+e ~feplate4/b91 transport-belt -76,83 W net=feplate4
+e ~feplate4/b92 transport-belt -77,83 W net=feplate4
+e ~feplate4/b93 transport-belt -78,83 W net=feplate4
+e ~feplate4/b94 transport-belt -79,83 W net=feplate4
+e ~feplate4/b95 transport-belt -80,83 S net=feplate4
+e ~feplate4/b96 transport-belt -80,84 S net=feplate4
+e ~feplate4/b97 transport-belt -80,85 S net=feplate4
+e ~feplate4/b98 transport-belt -51,66 W net=feplate4
+e ~feplate4/b99 transport-belt -52,66 net=feplate4
+e ~feplate4/b100 transport-belt -52,65 net=feplate4
+e ~feplate4/b101 transport-belt -52,64 E net=feplate4
+e ~feplate4/b102 transport-belt -48,64 net=feplate4
+e ~feplate4/b103 transport-belt -48,63 net=feplate4
+e ~feplate4/b104 transport-belt -48,62 net=feplate4
+e ~feplate4/b105 transport-belt -48,61 E net=feplate4
+e ~feplate4/b106 transport-belt -47,61 E net=feplate4
+e ~feplate4/b107 transport-belt -46,61 E net=feplate4
+e ~feplate4/b108 transport-belt -45,61 E net=feplate4
+e ~feplate4/b109 transport-belt -44,61 E net=feplate4
+e ~feplate4/b110 transport-belt -43,61 E net=feplate4
+e ~feplate4/b111 transport-belt -42,61 net=feplate4
+e ~feplate4/b112 transport-belt -42,60 net=feplate4
+e ~feplate4/b113 transport-belt -42,59 net=feplate4
+e ~feplate4/b114 transport-belt -42,58 net=feplate4
+e ~feplate4/b115 transport-belt -42,57 net=feplate4
+e ~feplate4/b116 transport-belt -42,56 net=feplate4
+e ~feplate4/b117 transport-belt -42,55 net=feplate4
+e ~feplate4/b118 transport-belt -42,54 net=feplate4
+e ~feplate4/b119 transport-belt -42,53 net=feplate4
+e ~feplate4/b120 transport-belt -42,52 net=feplate4
+e ~feplate4/b121 transport-belt -42,51 net=feplate4
+e ~feplate4/b122 transport-belt -42,50 net=feplate4
+e ~feplate4/b123 transport-belt -42,49 net=feplate4
+e ~feplate4/b124 transport-belt -42,48 net=feplate4
+e ~feplate4/b125 transport-belt -42,47 net=feplate4
+e ~feplate4/b126 transport-belt -42,46 net=feplate4
+e ~feplate4/b127 transport-belt -42,45 net=feplate4
+e ~feplate4/b128 transport-belt -42,44 net=feplate4
+e ~feplate4/b129 transport-belt -42,43 net=feplate4
+e ~feplate4/b130 transport-belt -42,42 net=feplate4
+e ~feplate4/b131 transport-belt -42,41 net=feplate4
+e ~feplate4/b132 transport-belt -42,40 net=feplate4
+e ~feplate4/b133 transport-belt -42,39 net=feplate4
+e ~feplate4/b134 transport-belt -42,38 net=feplate4
+e ~feplate4/b135 transport-belt -42,37 net=feplate4
+e ~feplate4/b136 transport-belt -42,36 net=feplate4
+e ~feplate4/b137 transport-belt -42,35 net=feplate4
+e ~feplate4/b138 transport-belt -42,34 net=feplate4
+e ~feplate4/b139 transport-belt -42,33 E net=feplate4
+e ~feplate4/b140 transport-belt -41,33 E net=feplate4
+e ~feplate4/b141 transport-belt -40,33 E net=feplate4
+e ~feplate4/b142 transport-belt -39,33 E net=feplate4
+e ~feplate4/b143 transport-belt -38,33 E net=feplate4
+e ~feplate4/b144 transport-belt -37,33 E net=feplate4
+e ~feplate4/b145 transport-belt -36,33 net=feplate4
+e ~feplate4/b146 transport-belt -36,32 net=feplate4
+e ~feplate4/b147 transport-belt -36,25 net=feplate4
+e ~feplate4/b148 transport-belt -36,24 net=feplate4
+e ~feplate4/b149 transport-belt -36,23 net=feplate4
+e ~feplate4/b150 transport-belt -36,22 net=feplate4
+e ~feplate4/b151 transport-belt -36,21 net=feplate4
+e ~feplate4/b152 transport-belt -36,20 net=feplate4
+e ~feplate4/b153 transport-belt -36,19 net=feplate4
+e ~feplate4/b154 transport-belt -36,18 net=feplate4
+e ~feplate4/b155 transport-belt -36,17 net=feplate4
+e ~feplate4/b156 transport-belt -36,16 net=feplate4
+e ~feplate4/b157 transport-belt -36,15 net=feplate4
+e ~feplate4/b158 transport-belt -36,13 net=feplate4
+e ~feplate4/b159 transport-belt -36,12 net=feplate4
+e ~feplate4/b160 transport-belt -36,11 net=feplate4
+e ~feplate4/b161 transport-belt -36,10 net=feplate4
+e ~feplate4/b162 transport-belt -36,9 net=feplate4
+e ~feplate4/b163 transport-belt -36,8 E net=feplate4
+e ~feplate4/b164 transport-belt -35,8 net=feplate4
+e ~feplate4/b165 transport-belt -35,2 E net=feplate4
+e ~feplate4/b166 transport-belt -34,2 net=feplate4
+e ~feplate4/b167 transport-belt -34,1 net=feplate4
+e ~feplate4/b168 transport-belt -34,0 net=feplate4
+e ~feplate4/b169 transport-belt -34,-1 net=feplate4
+e ~feplate4/b170 transport-belt -34,-2 E net=feplate4
+e ~feplate4/b171 transport-belt -33,-2 E net=feplate4
+e ~feplate4/b172 transport-belt -32,-2 E net=feplate4
+e ~feplate4/b173 transport-belt -31,-2 E net=feplate4
+e ~feplate4/b174 transport-belt -29,-2 E net=feplate4
+e ~feplate4/b175 transport-belt -28,-2 S net=feplate4
+e ~feplate4/b176 transport-belt -28,-1 E net=feplate4
+e ~feplate4/b177 transport-belt -27,-1 net=feplate4
+e ~feplate4/b178 transport-belt -27,-2 E net=feplate4
+e ~feplate4/b179 transport-belt -26,-2 E net=feplate4
+e ~feplate4/b180 transport-belt -25,-2 E net=feplate4
+e ~feplate4/b181 transport-belt -24,-2 E net=feplate4
+e ~feplate4/b182 transport-belt -22,-2 S net=feplate4
+e ~feplate4/b183 transport-belt -22,-1 S net=feplate4
+e ~feplate4/b184 transport-belt -17,-3 S net=feplate4
+e ~feplate4/b185 transport-belt -17,-2 S net=feplate4
+e ~feplate4/b186 transport-belt -17,-1 S net=feplate4
+e ~feplate4/b187 transport-belt -17,0 S net=feplate4
+e ~feplate4/b188 transport-belt -17,1 S net=feplate4
+e ~feplate4/b189 transport-belt -17,2 S net=feplate4
+e ~feplate4/b190 transport-belt -17,3 S net=feplate4
+e ~feplate4/b191 transport-belt -17,4 E net=feplate4
+e ~feplate4/b192 transport-belt -16,4 E net=feplate4
+e ~feplate4/b193 transport-belt -15,4 E net=feplate4
+e ~feplate4/b194 transport-belt -14,4 E net=feplate4
+e ~feplate4/b195 transport-belt -13,4 E net=feplate4
+e ~feplate4/b196 transport-belt -12,4 E net=feplate4
+e ~feplate4/b197 transport-belt -11,4 E net=feplate4
+e ~feplate4/b198 transport-belt -10,4 E net=feplate4
+e ~feplate4/b199 transport-belt -9,4 E net=feplate4
+e ~feplate4/b200 transport-belt -8,4 E net=feplate4
+e ~feplate4/b201 transport-belt -7,4 E net=feplate4
+e ~feplate4/b202 transport-belt -6,4 E net=feplate4
+e ~feplate4/b203 transport-belt -5,4 E net=feplate4
+e ~feplate4/b204 transport-belt -4,4 E net=feplate4
+e ~feplate4/b205 transport-belt -3,4 E net=feplate4
+e ~feplate4/b206 transport-belt -2,4 E net=feplate4
+e ~feplate4/b207 transport-belt -1,4 E net=feplate4
+e ~feplate4/b208 transport-belt 6,4 E net=feplate4
+e ~feplate4/b209 transport-belt 7,4 E net=feplate4
+e ~feplate4/b210 transport-belt 8,4 E net=feplate4
+e ~feplate4/b211 transport-belt 9,4 E net=feplate4
+e ~feplate4/b212 transport-belt 10,4 E net=feplate4
+e ~feplate4/b213 transport-belt 11,4 E net=feplate4
+e ~feplate4/b214 transport-belt 12,4 E net=feplate4
+e ~feplate4/b215 transport-belt 13,4 E net=feplate4
+e ~feplate4/b216 transport-belt 14,4 E net=feplate4
+e ~feplate4/b217 transport-belt 15,4 E net=feplate4
+e ~feplate4/b218 transport-belt 16,4 E net=feplate4
+e ~feplate4/b219 transport-belt 17,4 E net=feplate4
+e ~feplate4/b220 transport-belt 18,4 E net=feplate4
+e ~feplate4/b221 transport-belt 19,4 E net=feplate4
+e ~feplate4/b222 transport-belt 20,4 E net=feplate4
+e ~feplate4/b223 transport-belt 21,4 net=feplate4
+e ~feplate4/b224 transport-belt 21,3 net=feplate4
+e ~feplate4/b225 transport-belt 21,2 net=feplate4
+e ~feplate4/b226 transport-belt 21,1 net=feplate4
+e ~feplate4/b227 transport-belt 21,0 net=feplate4
+e ~feplate4/b228 transport-belt 21,-1 net=feplate4
+e ~feplate4/b229 transport-belt 21,-2 net=feplate4
+e ~feplate4/b230 transport-belt 21,-3 net=feplate4
+e ~feplate4/b231 transport-belt 21,-4 net=feplate4
+e ~feplate4/b232 transport-belt 21,-5 E net=feplate4
+e ~feplate4/b233 transport-belt 22,-5 E net=feplate4
+e ~feplate4/b234 transport-belt 29,-5 E net=feplate4
+e ~feplate4/b235 transport-belt 30,-5 E net=feplate4
+e ~feplate4/b236 transport-belt 31,-5 E net=feplate4
+e ~feplate4/b237 transport-belt 32,-5 E net=feplate4
+e ~feplate4/b238 transport-belt 33,-5 E net=feplate4
+e ~feplate4/b239 transport-belt -29,-3 net=feplate4
+e ~feplate4/b240 transport-belt -29,-14 E net=feplate4
+e ~feplate4/b241 transport-belt -35,13 E net=feplate4
+e ~feplate4/b242 transport-belt -34,13 net=feplate4
+e ~feplate4/b243 transport-belt -34,6 W net=feplate4
+e ~feplate4/b244 transport-belt -35,6 W net=feplate4
+e ~feplate4/b245 transport-belt -36,6 W net=feplate4
+e ~feplate4/b246 transport-belt -37,6 net=feplate4
+e ~feplate4/b247 transport-belt -37,5 net=feplate4
+e ~feplate4/b248 transport-belt -37,-2 net=feplate4
+e ~feplate4/b249 transport-belt -37,-3 net=feplate4
+e ~feplate4/b250 transport-belt -37,-4 net=feplate4
+e ~feplate4/b251 transport-belt -37,-5 net=feplate4
+e ~feplate4/b252 transport-belt -37,-6 W net=feplate4
+e ~feplate4/b253 transport-belt -38,-6 W net=feplate4
+e ~feplate4/b254 transport-belt -39,-6 W net=feplate4
+e ~feplate4/b255 transport-belt -40,-6 W net=feplate4
+e ~feplate4/b256 transport-belt -42,63 W net=feplate4
+e ~feplate4/b257 transport-belt -43,63 W net=feplate4
+e ~feplate4/i0 inserter -78,84 net=feplate4
+e ~feplate4/i1 inserter -79,85 W net=feplate4
+e ~feplate4/i2 long-handed-inserter -33,8 W net=feplate4
+e ~feplate4/i3 long-handed-inserter -37,3 E net=feplate4
+e ~feplate4/i4 inserter -33,1 W net=feplate4
+e ~feplate4/i5 inserter -33,0 W net=feplate4
+e ~feplate4/i6 inserter -33,-1 W net=feplate4
+e ~feplate4/i7 long-handed-inserter -26,-1 W net=feplate4
+e ~feplate4/i8 long-handed-inserter -28,0 net=feplate4
+e ~feplate4/i9 long-handed-inserter -22,1 net=feplate4
+e ~feplate4/i10 inserter -28,-13 W net=feplate4
+e ~feplate4/i11 long-handed-inserter -24,-12 net=feplate4
+e ~feplate4/i12 inserter -38,-3 E net=feplate4
+e ~feplate4/i13 inserter -38,-4 E net=feplate4
+e ~feplate4/i14 inserter -38,-5 E net=feplate4
+e ~feplate4/i15 long-handed-inserter -42,-6 E net=feplate4
+e ~feplate4/i16 long-handed-inserter 23,-4 W net=feplate4
+e ~feplate4/i17 long-handed-inserter 33,-7 S net=feplate4
+e ~feplate4/s0 splitter -51,65 S net=feplate4
+e ~feplate4/s1 splitter -35,14 net=feplate4
+e ~feplate4/s2 splitter -30,-2 E net=feplate4
+e ~feplate4/s3 splitter -23,-2 E net=feplate4
+e ~feplate4/u0 underground-belt -75,90 net=feplate4 ug=in
+e ~feplate4/u1 underground-belt -75,85 net=feplate4 ug=out
+e ~feplate4/u2 underground-belt -75,84 net=feplate4 ug=in
+e ~feplate4/u3 underground-belt -75,79 net=feplate4 ug=out
+e ~feplate4/u4 underground-belt -55,61 E net=feplate4 ug=in
+e ~feplate4/u5 underground-belt -50,61 E net=feplate4 ug=out
+e ~feplate4/u6 underground-belt -51,64 E net=feplate4 ug=in
+e ~feplate4/u7 underground-belt -49,64 E net=feplate4 ug=out
+e ~feplate4/u8 underground-belt -36,31 net=feplate4 ug=in
+e ~feplate4/u9 underground-belt -36,26 net=feplate4 ug=out
+e ~feplate4/u10 underground-belt -35,7 net=feplate4 ug=in
+e ~feplate4/u11 underground-belt -35,3 net=feplate4 ug=out
+e ~feplate4/u12 underground-belt -22,-3 E net=feplate4 ug=in
+e ~feplate4/u13 underground-belt -18,-3 E net=feplate4 ug=out
+e ~feplate4/u14 underground-belt 0,4 E net=feplate4 ug=in
+e ~feplate4/u15 underground-belt 5,4 E net=feplate4 ug=out
+e ~feplate4/u16 underground-belt 23,-5 E net=feplate4 ug=in
+e ~feplate4/u17 underground-belt 28,-5 E net=feplate4 ug=out
+e ~feplate4/u18 underground-belt -29,-4 net=feplate4 ug=in
+e ~feplate4/u19 underground-belt -29,-7 net=feplate4 ug=out
+e ~feplate4/u20 underground-belt -29,-8 net=feplate4 ug=in
+e ~feplate4/u21 underground-belt -29,-13 net=feplate4 ug=out
+e ~feplate4/u22 underground-belt -28,-14 E net=feplate4 ug=in
+e ~feplate4/u23 underground-belt -24,-14 E net=feplate4 ug=out
+e ~feplate4/u24 underground-belt -34,12 net=feplate4 ug=in
+e ~feplate4/u25 underground-belt -34,7 net=feplate4 ug=out
+e ~feplate4/u26 underground-belt -37,4 net=feplate4 ug=in
+e ~feplate4/u27 underground-belt -37,-1 net=feplate4 ug=out
+e ~feplate4/u28 underground-belt -44,63 W net=feplate4 ug=in
+e ~feplate4/u29 underground-belt -49,63 W net=feplate4 ug=out
 e ~feplate7/b0 transport-belt -49,94 net=feplate7
 e ~feplate7/b1 transport-belt -49,93 net=feplate7
 e ~feplate7/b2 transport-belt -49,92 net=feplate7
@@ -12096,23 +11578,6 @@ e ~feplate7/u68 underground-belt -2,-16 net=feplate7 ug=in
 e ~feplate7/u69 underground-belt -2,-21 net=feplate7 ug=out
 e ~feplate7/u70 underground-belt -2,-26 net=feplate7 ug=in
 e ~feplate7/u71 underground-belt -2,-31 net=feplate7 ug=out
-e ~feplate9/b0 transport-belt -17,95 W net=feplate9 host=coal9
-e ~feplate9/b1 transport-belt -18,95 W net=feplate9 host=coal9
-e ~feplate9/b2 transport-belt -19,95 W net=feplate9 host=coal9
-e ~feplate9/b3 transport-belt -20,95 W net=feplate9 host=coal9
-e ~feplate9/b4 transport-belt -21,95 W net=feplate9 host=coal9
-e ~feplate9/b5 transport-belt -22,95 W net=feplate9 host=coal9
-e ~feplate9/b6 transport-belt -23,95 W net=feplate9 host=coal9
-e ~feplate9/b7 transport-belt -24,95 W net=feplate9 host=coal9
-e ~feplate9/b8 transport-belt -25,95 W net=feplate9 host=coal9
-e ~feplate9/b9 transport-belt -26,95 W net=feplate9 host=coal9
-e ~feplate9/b10 transport-belt -27,95 W net=feplate9 host=coal9
-e ~feplate9/b11 transport-belt -28,95 W net=feplate9 host=coal9
-e ~feplate9/b12 transport-belt -29,95 W net=feplate9 host=coal9
-e ~feplate9/b13 transport-belt -30,95 W net=feplate9 host=coal9
-e ~feplate9/b14 transport-belt -31,95 S net=feplate9 host=coal9
-e ~feplate9/b15 transport-belt -17,94 S net=feplate9 host=coal9
-e ~feplate9/z0 transport-belt -16,95 W net=feplate9 host=coal9
 e ~feplate11/b0 transport-belt 95,-42 W net=feplate11
 e ~feplate11/b1 transport-belt 94,-42 W net=feplate11
 e ~feplate11/b2 transport-belt 93,-42 W net=feplate11
