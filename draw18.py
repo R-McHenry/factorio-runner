@@ -22,3 +22,6 @@ em = W.layer("enginetap")               # blue science's engines stand full on t
 for y in (104, 106): em.put("fast-inserter", 138, y, "W", **below("engine-unit", 200)); em.put("passive-provider-chest", 139, y)
 em.put("fast-inserter", 208, 77, "W"); em.put("requester-chest", 207, 77, **want(engine_unit=60))
 em.cover(MP); em.write()
+pf = Layer(W, "pufast")                 # one long hand gave each processing-unit maker 72 circuits a minute, 3.6 units' worth; the belt's end lies next to them
+for x in (204, 211, 218, 225): pf.put("fast-inserter", x, 49, W.occ[(x, 49)][3], force=True)
+pf.write()
