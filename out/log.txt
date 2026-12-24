@@ -5950,3 +5950,46 @@
 19:15:27  quad 0: 4 machines -> transport-belt, up to 219
 19:15:27  quad 1: 4 machines -> transport-belt, up to 219
 19:15:27  bench 0: engine-unit -> transport-belt, up to 219
+20:13:27  GAVE UP the works whole needs {} ghosts {'_': 29, 'underground-belt': 1, 'transport-belt': 22, 'electric-mining-drill': 4, 'medium-electric-pole': 2, 'piercing-rounds-magazine': 56}
+20:14:27  no power: ['fast-inserter -18,12', 'inserter 90,-12', 'electric-mining-drill 278,-57', 'electric-mining-drill 281,-57', 'electric-mining-drill 285,-57']
+20:14:27  saved s11w
+20:15:27  swap: taken away 33 of 33
+20:20:27  GAVE UP waiting: 
+20:20:27  paste out/chem.fkp
+20:20:27  quad 0: 4 machines -> pipe, up to 115
+20:20:27  bench 0: transport-belt -> chemical-plant, up to 7
+20:20:27  town 1 lacks 4 {'medium-electric-pole': 1, 'transport-belt': 3}
+20:20:27  lay town 1 import 0 entities 6 ghosts 1 revived 0 bad 0
+20:20:27    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+20:20:27  turrets ask for rounds: 0
+20:20:27  to bring {'electric-mining-drill': 4, 'transport-belt': 19, 'medium-electric-pole': 2, 'piercing-rounds-magazine': 56}
+20:20:27  ok: parts to mend
+20:20:30  spider: asked 1
+20:22:20  ok: spider loaded
+20:22:20  no road to [(271.5, -58.5), (272.5, -58.5), (273.5, -58.5), (274.5, -58.5), (275.5, -58.5), (276.5, -59.5), (276.5, -58.5), (277.5, -58.5)]
+20:24:00  after mending {'electric-mining-drill': 4, 'transport-belt': 19, 'medium-electric-pole': 2}
+20:32:00  quad 0: 4 machines -> medium-electric-pole, up to 16
+21:00:40  GAVE UP the chemistry needs {} ghosts {'_': 29, 'underground-belt': 1, 'transport-belt': 22, 'electric-mining-drill': 4, 'medium-electric-pole': 2}
+21:00:40  asks asks asks asks
+21:01:40  no power: ['inserter 90,-12', 'electric-mining-drill 278,-57', 'electric-mining-drill 281,-57', 'electric-mining-drill 285,-57']
+21:01:40  saved s11d
+21:01:40  asks labs keep sixty
+21:01:40  lay still to stand import 0 entities 3 ghosts 2 revived 0 bad 0
+22:02:20  GAVE UP the works whole needs {} ghosts {'_': 29, 'transport-belt': 19, 'electric-mining-drill': 8, 'medium-electric-pole': 2, 'piercing-rounds-magazine': 23}
+22:03:20  no power: ['inserter 90,-12']
+22:03:20  saved s11w
+22:03:20  saved s12s
+22:03:20  the districts want {'locomotive': 5, 'cargo-wagon': 6, 'fluid-wagon': 4, 'gun-turret': 80, 'piercing-rounds-magazine': 1400, 'rail-chain-signal': 33, 'rail': 1163, 'rail-signal': 46, 'fast-inserter': 63, 'inserter': 36, 'steel-chest': 36, 'medium-electric-pole': 63, 'transport-belt': 433, 'train-stop': 10, 'arithmetic-combinator': 21, 'decider-combinator': 6, 'radar': 7, 'electric-mining-drill': 16, 'underground-belt': 4, 'big-electric-pole': 36, 'constant-combinator': 4, 'pump': 4, 'pipe': 197, 'storage-tank': 13, 'pipe-to-ground': 124, 'offshore-pump': 1, 'chemical-plant': 7, 'long-handed-inserter': 3, 'oil-refinery': 3, 'pumpjack': 7, 'passive-provider-chest': 24, 'roboport': 2}
+22:03:20  quad 0: 4 machines -> firearm-magazine, up to 548
+22:03:20  quad 1 is not there
+22:03:20  bench 0: chemical-plant -> gun-turret, up to 82
+22:07:20  quad 0: 4 machines -> advanced-circuit, up to 117
+22:07:20  quad 1 is not there
+22:07:20  bench 0: gun-turret -> pipe, up to 903
+22:23:20  quad 0: 4 machines -> copper-cable, up to 2944
+22:27:20  quad 0: 4 machines -> firearm-magazine, up to 1426
+22:27:20  quad 1 is not there
+22:27:20  bench 0: pipe -> iron-gear-wheel, up to 1675
+22:31:20  quad 0: 4 machines -> copper-cable, up to 3959
+22:31:20  quad 1 is not there
+22:31:20  bench 0: iron-gear-wheel -> copper-cable, up to 3959

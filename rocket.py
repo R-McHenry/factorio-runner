@@ -18,7 +18,7 @@ def upipe(S, *pts):
             S.tile("pipe-to-ground", x0 + dx * i, y0 + dy * i, (f + 8) % 16); S.tile("pipe-to-ground", x0 + dx * j, y0 + dy * j, f); i = j + 1
 def under(S, x0, y0, x1, y1, d): S._one("underground-belt", x0, y0, d); S.e[next(k for k in S.e if k[0] == "underground-belt" and k[1:3] == (x0 + .5, y0 + .5))]["type"] = "input"; S.tile("underground-belt", x1, y1, d, type="output")
 def ports():
-    S = Sheet2(); S.put("roboport", 70, -44); S.put("roboport", 120, -64)
+    S = Sheet2(); S.put("roboport", 70, -44); S.put("roboport", 120, -64); S.put("roboport", 144, 8); S.chain(MP, [(137, 14), (141, 10)])
     for y in (-34, -20): S.tile("inserter", 90, y, 4); S.tile("passive-provider-chest", 89, y, bar=9)          # circuits and cable of the blue works for the robots
     S.chain(MP, [(96, -32), (90, -31)]); S.chain(MP, [(96, -21), (90, -22)])
     k = S.chain(MP, [(118, -34), (118, -41), (117, -47), (110, -51), (110, -58), (117, -61)]); S.chain(MP, [(81, -12), (80, -20), (80, -28), (80, -36), (79, -44), (72, -46)])

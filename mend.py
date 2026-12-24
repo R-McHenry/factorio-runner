@@ -34,7 +34,7 @@ def stops(at, route, reach=14):
         if not seen: break
         pick.add(i); left -= seen
     return [route[i] for i in sorted(pick)], left
-ROAD = ROUTE + [(208, 30), (224, 40), (237, -20), (237, -44), (469, 12), (469, -4), (252, -66), (262, 70), (404, 66)]
+ROAD = ROUTE + [(266, -56), (284, -58), (300, -58), (208, 30), (224, 40), (237, -20), (237, -44), (469, 12), (469, -4), (252, -66), (262, 70), (404, 66)]
 def crew(r, sp, port=(52, 0), n=25):
     """The spider's robots wear out on the road. Idle ones sleep in a home roboport: lifting it frees them, and the port goes back."""
     have = lambda: int(r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] rcon.print(v.logistic_cell.logistic_network.all_construction_robots)"))

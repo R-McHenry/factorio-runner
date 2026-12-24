@@ -1,0 +1,4 @@
+local S=game.surfaces.nauvis local o={} for _,e in pairs(S.find_entities_filtered{name='roboport',force='player'}) do o[#o+1]='PORT '..e.position.x..','..e.position.y..' st '..e.status..' '..math.floor(e.energy/1e6) end
+for _,e in pairs(S.find_entities_filtered{name='entity-ghost'}) do o[#o+1]='ghost '..e.ghost_name..' '..e.position.x..','..e.position.y end
+for _,e in pairs(S.find_entities_filtered{name={'requester-chest','storage-chest','passive-provider-chest'}}) do local n=S.find_logistic_network_by_position(e.position,'player') local c={} for _,i in pairs(e.get_inventory(1).get_contents()) do c[#c+1]=i.name..'='..i.count end o[#o+1]=string.sub(e.name,1,7)..' '..e.position.x..','..e.position.y..' net '..(n and n.network_id or '-')..' '..table.concat(c,' ') end
+rcon.print(table.concat(o,'\n'))
