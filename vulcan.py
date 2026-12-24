@@ -40,9 +40,10 @@ g = 'v_pack'
 ask(g, -74, -237, tungsten_ore=100); hand(g, -73, -237, 'W')
 hand(g, -73, -235, 'E', **limit('tungsten-plate', 200)); give(g, -74, -235); hand(g, -75, -235, 'E')
 ask(g, -82, -236, tungsten_carbide=60); hand(g, -81, -236, 'W', 'fast-inserter'); hand(g, -81, -238, 'E'); give(g, -82, -238)
-g = 'v_drillmaker'; V.add(g, A2, -65, -233, 'W', recipe='big-mining-drill')
-ask(g, -65, -236, advanced_circuit=20, electric_engine_unit=20, tungsten_carbide=40, electric_mining_drill=2); hand(g, -65, -235, 'N', **ing('big-mining-drill'))
-hand(g, -65, -231, 'N', **limit('big-mining-drill', 1)); give(g, -65, -230)
+g = 'v_drillmaker'; V.add(g, 'foundry', -64, -234, 'E', recipe='big-mining-drill')      # a foundry's recipe: the second foundry
+V.add(g, 'pipe', -67, -234); V.add(g, 'pipe', -67, -235)
+ask(g, -64, -238, advanced_circuit=20, electric_engine_unit=20, tungsten_carbide=40, electric_mining_drill=2); hand(g, -64, -237, 'N', **ing('big-mining-drill'))
+hand(g, -64, -231, 'N', **limit('big-mining-drill', 1)); give(g, -64, -230)
 g = 'v_carbide'
 def empt(x, y, what):
     V.add(g, A2, x, y, recipe=f'empty-{what}-barrel'); ask(g, x - 3, y, **{what + '-barrel': 10}); hand(g, x - 2, y, 'W'); hand(g, x + 2, y, 'W'); give(g, x + 3, y)

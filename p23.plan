@@ -1,0 +1,38 @@
+# (goes on from p22 stopped and saved as s22a) the shop's chest asks for everything its jobs may need; the kit's last pieces
+from s22a
+on keepc repeat 30s when alert no-research do research inserter-capacity-bonus-3 research-speed-4 productivity-module-2 speed-module-2 quality-module electric-energy-distribution-2
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
+on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48,-40 --name steel-chest
+( [ request @33,-4 requester-chest iron-plate=60 iron-gear-wheel=60 electronic-circuit=100 steel-plate=100 pipe=60 iron-stick=60 copper-cable=60 copper-plate=40 advanced-circuit=60 stone-brick=20 assembling-machine-1=4 flying-robot-frame=6 steel-chest=4 inserter=10 processing-unit=10 battery=10 electric-engine-unit=10 low-density-structure=10
+    decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_asm2b.fkp @0,0 ghosts
+    when have assembling-machine-2 >= 14
+    decon 33,-3,33,-3
+    decon 32,-2,34,0
+    decon 33,1,33,1
+    paste out/job_con.fkp @0,0 ghosts
+  ]
+  [ decon 34,-4,34,-4
+    decon 35,-5,37,-3
+    decon 38,-4,38,-4
+    paste out/job_log.fkp @0,0 ghosts
+  ]
+  [ decon 32,-4,32,-4
+    decon 29,-5,31,-3
+    decon 28,-4,28,-4
+    paste out/job_fast.fkp @0,0 ghosts
+    when have fast-inserter >= 12
+    decon 32,-4,32,-4
+    decon 29,-5,31,-3
+    decon 28,-4,28,-4
+    paste out/job_askb.fkp @0,0 ghosts
+    when have requester-chest >= 12
+    decon 32,-4,32,-4
+    decon 29,-5,31,-3
+    decon 28,-4,28,-4
+    paste out/job_solarc.fkp @0,0 ghosts
+  ]
+)
+end +700m

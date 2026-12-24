@@ -54,3 +54,19 @@ job('job_boil', R4, 'E', 'boiler', 12); job('job_seng', R4, 'S', 'steam-engine',
 W.variants['kitport'] = ['fkp 3 kitport', 'e kp1 roboport 8,8']        # the kit's first port, put back after it was lent to the north
 W.flush()
 p = os.path.join(HERE, 'out', 'steam.fkp'); L = [l for l in open(p) if 'oil2/' not in l]; open(p, 'w').writelines(L)   # the oil field's far poles are none of its business
+# ==== p21: the west furnaces give the circuit lines copper whatever the whole stock is; the acid plant asks for its iron
+W.flush()
+g = 'fix21'
+for k in range(7): W.rm(22, -105 + 3 * k, 22, -105 + 3 * k); hand(g, 22, -105 + 3 * k, 'E')
+W.rm(21, -41, 21, -41); W.add(g, 'requester-chest', 21, -41, **reqs(iron_plate=100))
+W.flush()
+p = os.path.join(HERE, 'out', 'fix21.fkp'); L = [l for l in open(p) if 'oil2/' not in l]; open(p, 'w').writelines(L)
+# ==== p22: eight more red circuit makers round two asking chests in the east
+W.flush()
+g = 'reds2'
+for R in ((75, -54), (75, -36)):
+    frame(g, R, copper_cable=200, electronic_circuit=100, plastic_bar=100, copper_plate=100)
+    site(g, *R, 'N', 'copper-cable', 2000, mach=A2, inn='fast-inserter', out='passive-provider-chest', outname='fast-inserter')
+    for d in 'SEW': site(g, *R, d, 'advanced-circuit', 2000, mach=A2, inn='fast-inserter', out='passive-provider-chest')
+W.autopole(g); W.connect(g); W.flush()
+p = os.path.join(HERE, 'out', 'reds2.fkp'); L = [l for l in open(p) if 'oil2/' not in l]; open(p, 'w').writelines(L)

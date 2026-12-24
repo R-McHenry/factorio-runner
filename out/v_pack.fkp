@@ -1,25 +1,25 @@
 fkp 3 v_pack
-w 0 copper v_base/1 v_base/124
-w 0 copper v_base/1 v_melt/126
-w 0 copper v_base/1 v_base/123
-w 0 copper v_base/1 v_pack/130
-w 0 copper v_base/123 v_base/124
-w 0 copper v_base/123 v_melt/126
-w 0 copper v_base/123 v_pack/130
-w 0 copper v_base/124 v_base/125
-w 0 copper v_melt/126 v_melt/127
-w 0 copper v_melt/126 v_pack/131
-w 0 copper v_melt/127 v_pack/131
-w 0 copper v_melt/127 v_melt/128
+w 0 copper v_base/1 v_base/126
+w 0 copper v_base/1 v_melt/128
+w 0 copper v_base/1 v_base/125
+w 0 copper v_base/1 v_pack/132
+w 0 copper v_base/125 v_base/126
+w 0 copper v_base/125 v_melt/128
+w 0 copper v_base/125 v_pack/132
+w 0 copper v_base/126 v_base/127
+w 0 copper v_melt/128 v_pack/133
 w 0 copper v_melt/128 v_melt/129
+w 0 copper v_melt/129 v_pack/133
+w 0 copper v_melt/129 v_melt/130
+w 0 copper v_melt/130 v_melt/131
 e v_base/1 medium-electric-pole -80,-240
-e v_base/123 medium-electric-pole -80,-241
-e v_base/124 medium-electric-pole -72,-242
-e v_base/125 medium-electric-pole -65,-242
-e v_melt/126 medium-electric-pole -76,-233
-e v_melt/127 medium-electric-pole -75,-231
-e v_melt/128 medium-electric-pole -67,-228
-e v_melt/129 medium-electric-pole -66,-227
+e v_base/125 medium-electric-pole -80,-241
+e v_base/126 medium-electric-pole -72,-242
+e v_base/127 medium-electric-pole -65,-242
+e v_melt/128 medium-electric-pole -76,-233
+e v_melt/129 medium-electric-pole -75,-231
+e v_melt/130 medium-electric-pole -67,-228
+e v_melt/131 medium-electric-pole -66,-227
 e v_pack/66 requester-chest -74,-237 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"tungsten-ore","quality":"normal"}],"index":1}]}'
 e v_pack/67 inserter -73,-237 W
 e v_pack/68 inserter -73,-235 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"tungsten-plate","type":"item"}}'
@@ -29,5 +29,5 @@ e v_pack/71 requester-chest -82,-236 request_filters='{"sections":[{"filters":[{
 e v_pack/72 fast-inserter -81,-236 W
 e v_pack/73 inserter -81,-238 E
 e v_pack/74 passive-provider-chest -82,-238
-e v_pack/130 medium-electric-pole -80,-239
-e v_pack/131 medium-electric-pole -75,-234
+e v_pack/132 medium-electric-pole -80,-239
+e v_pack/133 medium-electric-pole -75,-234

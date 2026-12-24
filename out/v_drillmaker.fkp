@@ -1,32 +1,34 @@
 fkp 3 v_drillmaker
-w 0 copper v_base/1 v_base/124
-w 0 copper v_base/1 v_melt/126
-w 0 copper v_base/1 v_base/123
-w 0 copper v_base/1 v_pack/130
-w 0 copper v_base/123 v_base/124
-w 0 copper v_base/123 v_melt/126
-w 0 copper v_base/123 v_pack/130
-w 0 copper v_base/124 v_base/125
-w 0 copper v_melt/126 v_melt/127
-w 0 copper v_melt/126 v_pack/131
-w 0 copper v_melt/127 v_pack/131
-w 0 copper v_melt/127 v_melt/128
+w 0 copper v_base/1 v_base/126
+w 0 copper v_base/1 v_melt/128
+w 0 copper v_base/1 v_base/125
+w 0 copper v_base/1 v_pack/132
+w 0 copper v_base/125 v_base/126
+w 0 copper v_base/125 v_melt/128
+w 0 copper v_base/125 v_pack/132
+w 0 copper v_base/126 v_base/127
+w 0 copper v_base/126 v_drillmaker/134
+w 0 copper v_base/127 v_drillmaker/134
+w 0 copper v_melt/128 v_pack/133
 w 0 copper v_melt/128 v_melt/129
-w 0 copper v_drillmaker/132 v_melt/128
-w 0 copper v_drillmaker/132 v_melt/129
+w 0 copper v_melt/129 v_pack/133
+w 0 copper v_melt/129 v_melt/130
+w 0 copper v_melt/130 v_melt/131
 e v_base/1 medium-electric-pole -80,-240
-e v_base/123 medium-electric-pole -80,-241
-e v_base/124 medium-electric-pole -72,-242
-e v_base/125 medium-electric-pole -65,-242
-e v_melt/126 medium-electric-pole -76,-233
-e v_melt/127 medium-electric-pole -75,-231
-e v_melt/128 medium-electric-pole -67,-228
-e v_melt/129 medium-electric-pole -66,-227
-e v_pack/130 medium-electric-pole -80,-239
-e v_pack/131 medium-electric-pole -75,-234
-e v_drillmaker/75 assembling-machine-2 -65,-233 W recipe=big-mining-drill
-e v_drillmaker/76 requester-chest -65,-236 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":2,"index":4,"name":"electric-mining-drill","quality":"normal"}],"index":1}]}'
-e v_drillmaker/77 inserter -65,-235 filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","index":2,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","index":4,"name":"electric-mining-drill","quality":"normal"}]' use_filters=true
-e v_drillmaker/78 inserter -65,-231 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"big-mining-drill","type":"item"}}'
-e v_drillmaker/79 passive-provider-chest -65,-230
-e v_drillmaker/132 medium-electric-pole -67,-232
+e v_base/125 medium-electric-pole -80,-241
+e v_base/126 medium-electric-pole -72,-242
+e v_base/127 medium-electric-pole -65,-242
+e v_melt/128 medium-electric-pole -76,-233
+e v_melt/129 medium-electric-pole -75,-231
+e v_melt/130 medium-electric-pole -67,-228
+e v_melt/131 medium-electric-pole -66,-227
+e v_pack/132 medium-electric-pole -80,-239
+e v_pack/133 medium-electric-pole -75,-234
+e v_drillmaker/75 foundry -64,-234 E recipe=big-mining-drill
+e v_drillmaker/76 pipe -67,-234
+e v_drillmaker/77 pipe -67,-235
+e v_drillmaker/78 requester-chest -64,-238 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":2,"index":4,"name":"electric-mining-drill","quality":"normal"}],"index":1}]}'
+e v_drillmaker/79 inserter -64,-237 filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","index":2,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","index":4,"name":"electric-mining-drill","quality":"normal"}]' use_filters=true
+e v_drillmaker/80 inserter -64,-231 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"big-mining-drill","type":"item"}}'
+e v_drillmaker/81 passive-provider-chest -64,-230
+e v_drillmaker/134 medium-electric-pole -65,-239

@@ -1,19 +1,18 @@
-# bench: first foundry, first drills on the tungsten ore, then plate and packs; each step opens the next recipe
+# bench: two foundries (iron melt, drill maker), the first drill on the tungsten ore, then plate and packs; each step opens the next recipe
 from v3
 [
   when research big-mining-drill
-  decon -101,-233,-99,-231 on vulcanus
-  at +1m
   paste ../out/v_drillmaker.fkp @0,0 ghosts on vulcanus
+  at +10m
+  decon -101,-233,-99,-231 on vulcanus
   when research tungsten-steel
   paste ../out/v_drill1.fkp @0,0 ghosts on vulcanus
-  at +3m
+  at +15m
+  paste ../out/v_drill2.fkp @0,0 ghosts on vulcanus
   paste ../out/v_foundrymaker.fkp @0,0 ghosts on vulcanus
   paste ../out/v_f2.fkp @0,0 ghosts on vulcanus
   paste ../out/v_pack.fkp @0,0 ghosts on vulcanus
-  at +10m
-  paste ../out/v_drill2.fkp @0,0 ghosts on vulcanus
-  at +10m
+  at +20m
   paste ../out/v_f3.fkp @0,0 ghosts on vulcanus
   when research metallurgic-science-pack
   paste ../out/v_f4.fkp @0,0 ghosts on vulcanus
@@ -21,4 +20,4 @@ from v3
   paste ../out/v_drill4.fkp @0,0 ghosts on vulcanus
   paste ../out/v_drill5.fkp @0,0 ghosts on vulcanus
 ]
-end +120m
+end +180m

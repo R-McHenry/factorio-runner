@@ -1,0 +1,20 @@
+# (goes on from p20 stopped and saved as s20a) copper to the circuit lines without a stock limit, the acid plant's iron by order, research on
+from s20a
+on keepc repeat 30s when alert no-research do research inserter-capacity-bonus-3 research-speed-4 landing-pad-unloading-bay productivity-module-2 speed-module-2 quality-module electric-energy-distribution-2
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
+on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48,-40 --name steel-chest
+on robs repeat 1m when have logistic-robot >= 5 do carry logistic-robot 5 in @29,-21 --name roboport
+[ decon 22,-105,22,-105
+  decon 22,-102,22,-102
+  decon 22,-99,22,-99
+  decon 22,-96,22,-96
+  decon 22,-93,22,-93
+  decon 22,-90,22,-90
+  decon 22,-87,22,-87
+  decon 21,-41,21,-41
+  at +1m
+  paste out/fix21.fkp @0,0 ghosts
+  game --file spider.lua go 166,204 166,8 160,-13 70,-13 64,-60
+  swap R4 S job_portb
+]
+end +700m
