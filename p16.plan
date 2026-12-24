@@ -26,8 +26,8 @@ on depl repeat 1m when stands spidertron < 1 do game --file spider.lua deploy su
   when built n1c
   save p16a
 ]
-[ # the uranium runs out: two boilers on rocket fuel take the places of the heat exchangers
-  when have uranium-fuel-cell < 6 and stands heat-exchanger >= 2
+[ # the uranium runs out: two boilers on solid fuel take the places of the heat exchangers
+  when have solid-fuel >= 40 and stands heat-exchanger >= 2
   decon -30,-110,-28,-108
   decon -26,-110,-24,-108
   decon -28,-110,-27,-110

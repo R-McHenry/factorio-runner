@@ -1,1 +1,3 @@
-local w=ARGS.words for _,e in pairs(game.surfaces.fulgora.find_entities_filtered{area={{tonumber(w[1]),tonumber(w[2])},{tonumber(w[3])+1,tonumber(w[4])+1}},type={'pipe','pipe-to-ground'}}) do local f='?' local ok,c=pcall(function() return e.get_fluid_contents() end) if ok then f='' for k,v in pairs(c) do f=f..k..' ' end end rcon.print(math.floor(e.position.x)..' '..math.floor(e.position.y)..' '..e.name..' '..e.direction..' '..f) end
+-- pipes, plants and tanks with their fluid: ARGS words x0,y0,x1,y1
+local a,b,c,d=ARGS.words[1]:match('([-%d]+),([-%d]+),([-%d]+),([-%d]+)') local s=game.surfaces.fulgora
+for _,e in pairs(s.find_entities_filtered{area={{a,b},{c,d}},type={'pipe','pipe-to-ground','assembling-machine','storage-tank','furnace'}}) do local t={} for i=1,e.fluids_count or 0 do local f=e.get_fluid(i) if f then t[#t+1]=f.name..'='..math.floor(f.amount) end end if #t>0 then rcon.print(e.name..' '..e.position.x..','..e.position.y..' '..table.concat(t,' ')) end end

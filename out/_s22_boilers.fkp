@@ -68,7 +68,7 @@ w 0 copper P_-57_-113 P_-63_-109
 w 0 copper P_-46_-98 P_-47_-90
 e k1 boiler -29,-109 S
 e k2 inserter -29,-110
-e k3 requester-chest -29,-111 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e k3 requester-chest -29,-111 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
 e k4 boiler -25,-109 S
 e k5 inserter -25,-110
-e k6 requester-chest -25,-111 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e k6 requester-chest -25,-111 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
