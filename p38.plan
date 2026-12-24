@@ -1,0 +1,46 @@
+# (goes on from p37 stopped and saved as s37a) Fulgora: panels and the maker of lightning rods first, then rods and accumulators, then the ports (a first try with the ports first had no power, and lightning took the panels)
+from s37a
+on keepc repeat 30s when alert no-research do research physical-projectile-damage-3 weapon-shooting-speed-3 asteroid-reprocessing physical-projectile-damage-4 weapon-shooting-speed-4 worker-robots-storage-2 inserter-capacity-bonus-4 research-speed-5 mining-productivity-3
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 900 do carry iron-ore 50 in @48,-40 --name steel-chest
+on mods repeat 10m when have efficiency-module >= 6 do game --file lua/mods.lua item=efficiency-module of=electric-furnace,electric-mining-drill
+[ game --file lua/ask.lua hub=ship firearm-magazine=1000 steel-plate=300 copper-plate=880
+  game --file lua/shippierce.lua step=2
+  game --file spider.lua go -47,-86 unit=fspider
+  at +15s
+  game --file spider.lua empty x=-46 y=-86 radius=16 unit=fspider
+  at +3m
+  game --file spider.lua empty x=-46 y=-86 radius=16 unit=fspider
+  game --file spider.lua go -37,-120 unit=fspider
+  at +20s
+  game --file lua/ruins.lua a=-53,-133,-21,-112
+  at +3m
+  game --file lua/ruins.lua a=-53,-133,-21,-112
+  paste out/f_mall.fkp @0,0 ghosts on fulgora
+  paste out/f_boot.fkp @0,0 ghosts on fulgora
+  at +2m
+  game --file lua/feed.lua surface=fulgora x=-28 y=-118 steel-plate=200 copper-cable=192 stone-brick=80
+  at +8m
+  game --file lua/spider.lua
+  game --file lua/fst.lua
+  decon -34,-118,-34,-118 on fulgora
+  at +1m
+  paste out/f_rods.fkp @0,0 ghosts on fulgora
+  paste out/f_mall.fkp @0,0 ghosts on fulgora
+  at +1m
+  game --file lua/ruins.lua a=-42,-112,-22,-77
+  game --file spider.lua go -36,-98 unit=fspider
+  at +2m
+  paste out/f_acc.fkp @0,0 ghosts on fulgora
+  at +2m
+  game --file spider.lua go -36,-116 unit=fspider
+  game --file lua/spider.lua
+  game --file lua/fst.lua
+  at +4m
+  decon -34,-118,-34,-118 on fulgora
+  at +1m
+  paste out/f_mall.fkp @0,0 ghosts on fulgora
+  game --file lua/spider.lua
+  game --file lua/fst.lua
+  save s38a
+]
+end +700m

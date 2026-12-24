@@ -1,5 +1,5 @@
 fkp 3 f_rec3
-e f_rec3/42 recycler -41,-120
-e f_rec3/43 requester-chest -42,-117 request_filters='{"sections":[{"filters":[{"comparator":"=","count":300,"index":1,"name":"scrap","quality":"normal"}],"index":1}]}'
-e f_rec3/44 fast-inserter -42,-118 S
-e f_rec3/45 active-provider-chest -42,-123
+e f_rec3/56 recycler -41,-120
+e f_rec3/57 requester-chest -42,-117 request_filters='{"sections":[{"filters":[{"comparator":"=","count":300,"index":1,"name":"scrap","quality":"normal"}],"index":1}]}'
+e f_rec3/58 fast-inserter -42,-118 S
+e f_rec3/59 active-provider-chest -42,-123

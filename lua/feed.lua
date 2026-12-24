@@ -1,0 +1,4 @@
+-- the spider's robots put items from its trunk into a chest (the game's own item request, as a player sets on an entity): surface= x= y= ITEM=N ...
+local s=game.surfaces[ARGS.kv.surface] local e=s.find_entities_filtered{position={tonumber(ARGS.kv.x)+.5,tonumber(ARGS.kv.y)+.5},radius=.6,type={'logistic-container','container'}}[1] if not e then rcon.print('no chest') return end
+local plans,slot,o={},0,{} for k,v in pairs(ARGS.kv) do local p=prototypes.item[k] if p then local n=tonumber(v) local at={} while n>0 do local c=math.min(n,p.stack_size) at[#at+1]={inventory=defines.inventory.chest,stack=slot,count=c} slot=slot+1 n=n-c end plans[#plans+1]={id={name=k,quality='normal'},items={in_inventory=at}} o[#o+1]=k..'='..v end end
+s.create_entity{name='item-request-proxy',position=e.position,force='player',target=e,modules=plans} rcon.print('asked into '..e.name..': '..table.concat(o,' '))

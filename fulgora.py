@@ -17,7 +17,8 @@ def pipe(g, *cs):
 def ug(g, x0, y0, x1, y1, a, b): F.add(g, 'pipe-to-ground', OX + x0, OY + y0, a); F.add(g, 'pipe-to-ground', OX + x1, OY + y1, b)
 F.poles_first = True
 # ---- ports, pad, stores
-g = 'f_base'; F.add(g, 'medium-electric-pole', -42, -101)
+g = 'f_mall'; F.add(g, 'medium-electric-pole', -26, -120)
+g = 'f_base'
 F.add(g, 'roboport', -46, -112); F.add(g, 'roboport', -46, -88); F.add(g, 'cargo-landing-pad', -36, -104)
 for k in range(5): F.add(g, 'storage-chest', -48 + k, -99); F.add(g, 'storage-chest', -48 + k, -98)
 ask(g, -43, -112, construction_robot=20); hand(g, -44, -112, 'E')
@@ -26,7 +27,11 @@ g = 'f_mall'; MX, MY = -28, -118
 ask(g, MX, MY, steel_plate=100, iron_gear_wheel=80, processing_unit=60, concrete=40, refined_concrete=60, copper_cable=60, stone_brick=20, holmium_plate=160, battery=20, iron_plate=20)
 for d, r, n in (('W', 'lightning-rod', 24), ('E', 'accumulator', 100), ('S', 'recycler', 2)):
     dx, dy = D[d]; hand(g, MX + dx, MY + dy, OPP[d], **ing(r)); F.add(g, A2, MX + 3 * dx, MY + 3 * dy, recipe=r)
-    hand(g, MX + 5 * dx, MY + 5 * dy, OPP[d], **limit(r, n)); give(g, MX + 6 * dx, MY + 6 * dy)
+    hand(g, MX + 5 * dx, MY + 5 * dy, OPP[d], **(limit(r, n) if r != 'lightning-rod' else {})); give(g, MX + 6 * dx, MY + 6 * dy)
+g = 'f_boot'; n = 0      # the first power: panels beside the maker, before any port draws on them
+for y in (-127, -130):
+    for x in range(-49, -28, 3): F.add(g, 'solar-panel', x, y); n += 1
+print('first panels', n)
 g = 'f_empmaker'; hand(g, MX, MY - 1, 'S', **ing('electromagnetic-plant')); F.add(g, A2, MX, MY - 3, recipe='electromagnetic-plant'); hand(g, MX, MY - 5, 'S', **limit('electromagnetic-plant', 1)); give(g, MX, MY - 6)
 # ---- recyclers: robots bring scrap, what comes out goes to the stores
 def rec(i, x, y): g = f'f_rec{i}'; F.add(g, 'recycler', x, y, 'N'); ask(g, x - 1, y + 3, scrap=300); hand(g, x - 1, y + 2, 'S', 'fast-inserter'); F.add(g, 'active-provider-chest', x - 1, y - 3); return g
@@ -84,7 +89,7 @@ for a, x, y in best:
         try: F.add(f'f_drill{k + 1}', 'electric-mining-drill', x, y, d)
         except Clash: break
         give(f'f_drill{k + 1}', *c); k += 1; print('drill', x, y, d, -a); break
-GR = ['f_base', 'f_mall', 'f_empmaker'] + RECS + ['f_sol', 'f_oil', 'f_el', 'f_pk', 'f_sp', 'f_sc', 'f_acc', 'f_rods', 'f_sun'] + [f'f_drill{i + 1}' for i in range(k)]
+GR = ['f_mall', 'f_boot', 'f_base', 'f_empmaker'] + RECS + ['f_sol', 'f_oil', 'f_el', 'f_pk', 'f_sp', 'f_sc', 'f_acc', 'f_rods', 'f_sun'] + [f'f_drill{i + 1}' for i in range(k)]
 for g in GR: F.autopole(g); 
 for g in GR: F.connect(g)
 for g in GR: F.write(g); u = F.unpowered(g); print(g, dict(Counter(F.ents[e]['name'] for e in F.groups[g])), 'UNPOWERED ' + str(u) if u else '')

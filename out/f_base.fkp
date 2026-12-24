@@ -1,7 +1,28 @@
 fkp 3 f_base
-w 0 copper f_base/1 f_base/310
-w 0 copper f_base/1 f_base/311
-e f_base/1 medium-electric-pole -42,-101
+w 0 copper f_mall/1 f_mall/323
+w 0 copper f_boot/324 f_mall/323
+w 0 copper f_boot/324 f_mall/1
+w 0 copper f_boot/324 f_boot/325
+w 0 copper f_boot/325 f_boot/326
+w 0 copper f_boot/326 f_boot/329
+w 0 copper f_boot/326 f_boot/327
+w 0 copper f_boot/326 f_boot/328
+w 0 copper f_boot/327 f_boot/328
+w 0 copper f_boot/328 f_boot/329
+w 0 copper f_base/330 f_boot/327
+w 0 copper f_base/330 f_boot/328
+w 0 copper f_base/330 f_base/331
+w 0 copper f_base/331 f_base/332
+w 0 copper f_base/332 f_base/333
+w 0 copper f_base/333 f_base/334
+e f_mall/1 medium-electric-pole -26,-120
+e f_mall/323 medium-electric-pole -30,-116
+e f_boot/324 medium-electric-pole -33,-123
+e f_boot/325 medium-electric-pole -33,-132
+e f_boot/326 medium-electric-pole -42,-132
+e f_boot/327 medium-electric-pole -42,-125
+e f_boot/328 medium-electric-pole -45,-125
+e f_boot/329 medium-electric-pole -45,-132
 e f_base/2 roboport -46,-112
 e f_base/3 roboport -46,-88
 e f_base/4 cargo-landing-pad -36,-104
@@ -17,5 +38,8 @@ e f_base/13 storage-chest -44,-99
 e f_base/14 storage-chest -44,-98
 e f_base/15 requester-chest -43,-112 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"construction-robot","quality":"normal"}],"index":1}]}'
 e f_base/16 inserter -44,-112 E
-e f_base/310 medium-electric-pole -44,-109
-e f_base/311 medium-electric-pole -42,-93
+e f_base/330 medium-electric-pole -43,-117
+e f_base/331 medium-electric-pole -43,-115
+e f_base/332 medium-electric-pole -43,-107
+e f_base/333 medium-electric-pole -43,-99
+e f_base/334 medium-electric-pole -43,-93
