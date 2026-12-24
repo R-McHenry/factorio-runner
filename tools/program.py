@@ -11,7 +11,7 @@ import seed
 from seed import BENCHES, LIMIT, AUTO, M, Part, bench_at
 
 ON = True                # False plays the older way: the player lays the organs (run.growth)
-import territory
+import territory, robots
 STANDING = territory.STANDING    # what the mall goes on making when the tape has run out: the next cell of the territory
 FIRST = 10               # pages 1 to 9 are cells
 STEM = (10, 9)           # the meristem's deployer
@@ -107,6 +107,9 @@ def nerve():
 REDS = {"plastic-bar": 20, "copper-cable": 40, "electronic-circuit": 20}
 ENGINE = ("engine-unit", {"steel-plate": 10, "iron-gear-wheel": 10, "pipe": 20}, 50)
 BLUE = ("chemical-science-pack", {"advanced-circuit": 12, "engine-unit": 8, "sulfur": 4}, 30)
+POLES = ("medium-electric-pole", {"steel-plate": 12, "iron-stick": 24, "copper-cable": 20}, 40)      # what the bench does between laps
+STEEL = ("steel-chest", {"steel-plate": 40}, 20)
+CHESTS = ("passive-provider-chest", {"steel-chest": 10, "electronic-circuit": 15, "advanced-circuit": 5}, 16)
 HEAVY = {"steel-plate": 10, "iron-gear-wheel": 20, "electronic-circuit": 20, "pipe": 20}
 
 
@@ -140,7 +143,7 @@ def steps():
         ("wells, bricks", all_of(P["wells"], P["bricks"]), {2: ("chemical-plant", HEAVY, 2)}, (9, 43, 1, 3)),   # the red packs' requester goes to the oil
         ("bench 2: refinery", Cell(), {2: ("oil-refinery", dict(HEAVY, **{"stone-brick": 10}), 1)}, None, {"chemical-plant": 2}),
         ("oil", all_of(P["oil"]), {}),
-        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", REDS, 100), 1: ENGINE, 7: ("assembling-machine-2", {"assembling-machine-1": 4, "steel-plate": 10, "electronic-circuit": 15, "iron-gear-wheel": 25}, 28)}, None, {"plastic-bar": 10}),
+        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", REDS, 100), 1: ENGINE, 7: ("assembling-machine-2", {"assembling-machine-1": 4, "steel-plate": 10, "electronic-circuit": 15, "iron-gear-wheel": 25}, 30)}, None, {"plastic-bar": 10}),
         # the second generation of the packs organ: laid over its first cell, and from there cell by cell
         ("packs II", Cell().merge(flower2(territory.PACKS2, linked=False)[0], 22, 36, "ii_"), {}, None, {"assembling-machine-2": 24}),
         ("blue packs", all_of(P["blue"]), {5: BLUE, 7: BLUE, 4: ("advanced-circuit", REDS, 100), 0: ENGINE}, None,
@@ -150,6 +153,17 @@ def steps():
         ("rest", Cell(), {}, None, {"advanced-circuit": 95, "engine-unit": 48}),
         ("roboports", Cell(), {4: ("roboport", {"steel-plate": 45, "iron-gear-wheel": 45, "advanced-circuit": 45}, 2), 0: POLES}),
         ("territory", all_of(P["territory"]), {}, None, {"decider-combinator": 9, "constant-combinator": 9, "area-scanner": 10}),
+        # fifty robots of the kit carry everything: the base must make its own. A roboport of its own in stock is the sign
+        # that construction-robotics is known
+        ("wait for a roboport", Cell(), {}),
+        ("rest 2", Cell(), {}, None, {"roboport": 1}),
+        ("chests and plants", Cell(), {0: STEEL, 7: ("chemical-plant", HEAVY, 3)}),
+        ("bench 7: refinery", Cell(), {7: ("oil-refinery", dict(HEAVY, **{"stone-brick": 10}), 1)}, None, {"steel-chest": 12, "chemical-plant": 3}),
+        ("provider chests", Cell(), {0: CHESTS}, None, {"oil-refinery": 1}),
+        ("bench 7: tanks", Cell(), {7: ("storage-tank", {"iron-plate": 40, "steel-plate": 10}, 3)}, None, {"passive-provider-chest": 6}),
+        ("give up a bench", Cell(), {}, (-16, 25, 1, 1), {"storage-tank": 3}),        # the works need a requester chest
+        ("robot works", Cell().merge(robots.works(), pre="rw_"), {}),
+        ("poles", Cell(), {0: POLES}, None, {"electric-engine-unit": 1, "battery": 2}),
     ]
     return P, body, out
 
@@ -203,19 +217,24 @@ def benches(c, trade, bill, changed=(), rest=()):
             c.add(f"out{i}", "inserter", x + 1, y + 2, E, **stock_below(rec, n))
 
 
-# After the tape the meristem goes round: three trades for one bench, which makes poles otherwise, turn by turn, a rest after each so that no hand is
-# caught. (name, {bench: trade}, what must lie in stock before the next page)
-POLES = ("medium-electric-pole", {"steel-plate": 12, "iron-stick": 24, "copper-cable": 20}, 40)      # what the bench does between laps
+# After the tape the meristem goes round: trades for one bench, which makes poles otherwise, turn by turn, a rest after
+# each so that no hand is caught. (name, {bench: trade}, what must lie in stock before the next page)
 LAP = [("rest", {}, {}),
-       ("steel chests", {0: ("steel-chest", {"steel-plate": 40}, 20)}, {"steel-chest": 16}),
+       ("steel chests", {0: STEEL}, {"steel-chest": 16}),
        ("rest", {}, {}),
-       ("provider chests", {0: ("passive-provider-chest", {"steel-chest": 10, "electronic-circuit": 15, "advanced-circuit": 5}, 16)}, {"passive-provider-chest": 12}),
+       ("provider chests", {0: CHESTS}, {"passive-provider-chest": 12}),
        ("rest", {}, {}),
        ("turrets", {0: ("gun-turret", {"iron-plate": 40, "copper-plate": 20, "iron-gear-wheel": 20}, 12)}, {"gun-turret": 8}),
        ("rest", {}, {}),
        ("poles", {0: POLES}, {"medium-electric-pole": 20}),
+       ("rest", {}, {}),
+       ("robot frames", {0: ("flying-robot-frame", {"steel-plate": 10, "battery": 20, "electronic-circuit": 30, "electric-engine-unit": 10}, 24)}, {"flying-robot-frame": 20}),
+       ("rest", {}, {}),
+       ("robots", {0: ("logistic-robot", {"flying-robot-frame": 10, "advanced-circuit": 20}, 40)}, {"logistic-robot": 18}),
+       ("rest", {}, {}),
+       ("poles", {0: POLES}, {"medium-electric-pole": 20}),
        ("wait", {}, {})]
-LOW = {"passive-provider-chest": 6, "gun-turret": 5}
+LOW = {"passive-provider-chest": 6, "gun-turret": 5, "logistic-robot": 10}
 
 
 def program():
@@ -235,8 +254,8 @@ def program():
         benches(p, trade, nxt, trades, [i for b in coming for i in b[2]])
         if k + 1 < len(B):
             q = stem(FIRST + k + 1, nxt, cut, over=B[k + 1][0].endswith("II"))
-        elif k + 1 == len(B):   # the lap needs construction-robotics: it waits for the first roboport of our own, and quickly,
-            q = stem(loop, {"roboport": 1}, cut, wait=60)      # for the territory takes it
+        elif k + 1 == len(B):   # the lap begins
+            q = stem(loop, {}, cut)
         elif k + 1 < len(B) + len(turns):
             q = stem(FIRST + k + 1, turns[k - len(B)][3])
         else:               # and the last of the lap names the first again, once something runs short

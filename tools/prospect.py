@@ -22,11 +22,11 @@ def post():
     return c
 
 
-def cell(page=1, find=6, guard=None, first=True):
+def cell(page=1, find=6, guard=None, first=True, more={}):
     """page: its own; find: the first of the four pages that plant a mine; guard: the page of the post, or none.
     first: only one port may put the stock on the long red wire, for the wire adds up what many put there"""
     n = 9 if guard else 8
-    c = lattice.cell(page, bill={"roboport": 1, M: 14, "blueprint-deployer": n, "constant-combinator": n, "decider-combinator": n, "area-scanner": n + bool(guard)})
+    c = lattice.cell(page, bill={"roboport": 1, M: 14, "blueprint-deployer": n, "constant-combinator": n, "decider-combinator": n, "area-scanner": n + bool(guard), **more})
     c.add("p2", M, 0, -7), c.copper("mid", "p2"), c.red("mid", "p2")
     last = "nif"               # the stock goes on from brain to brain: the port itself is out of a wire's reach
     for i, (k, (x, y, _)) in enumerate(SITES.items()):
