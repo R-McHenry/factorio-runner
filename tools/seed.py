@@ -56,22 +56,25 @@ class Part(Cell):
 
 
 RAW = dict(iron="iron-plate", gear="iron-gear-wheel", circ="electronic-circuit", cable="copper-cable")
-BENCHES = [  # want, need, first recipe
-    ({"iron-gear-wheel": 150, "stone-furnace": 14, "iron-stick": 10}, {"iron-plate": 60, "stone": 20}, "iron-gear-wheel"),
-    ({"copper-cable": 200}, {"copper-plate": 50}, "copper-cable"),
-    ({"electronic-circuit": 120}, {"iron-plate": 30, "copper-cable": 90}, "electronic-circuit"),
-    ({"assembling-machine-1": 7, "electric-mining-drill": 6, "lab": 4}, {"iron-plate": 40, "iron-gear-wheel": 40, "electronic-circuit": 40, "transport-belt": 8, "stone": 20}, "assembling-machine-1"),
-    ({"transport-belt": 100, "inserter": 30}, {"iron-plate": 40, "iron-gear-wheel": 40, "electronic-circuit": 20}, "inserter"),
-    ({"automation-science-pack": 30}, {"copper-plate": 20, "iron-gear-wheel": 20}, "automation-science-pack"),
-    ({"blueprint-deployer": 3, "constant-combinator": 3, "decider-combinator": 3, "area-scanner": 2, "arithmetic-combinator": 1},
-     {"iron-plate": 16, "iron-gear-wheel": 6, "electronic-circuit": 30, "copper-cable": 40}, "blueprint-deployer"),
-    ({"long-handed-inserter": 16, "underground-belt": 6, "splitter": 2, "electric-mining-drill": 6},
-     {"iron-plate": 40, "iron-gear-wheel": 30, "inserter": 10, "transport-belt": 20, "electronic-circuit": 20}, "long-handed-inserter"),
-    ({"electronic-circuit": 120}, {"iron-plate": 30, "copper-cable": 90}, "electronic-circuit"),
+BENCHES = [  # want, need, first recipe, slots of the chest. All recipes of one bench eat the same things:
+    # a hand that holds a plate when the recipe turns to something without plates never lets go of it.
+    ({}, {"iron-plate": 50}, "iron-gear-wheel", 1),                                                         # 0 until the gear works stand
+    ({}, {"copper-plate": 50}, "copper-cable", 1),                                                          # 1 until the cable works stands
+    ({}, {"iron-plate": 30, "copper-cable": 90}, "electronic-circuit", 1),                                  # 2
+    ({"assembling-machine-1": 7, "electric-mining-drill": 8, "inserter": 30, "blueprint-deployer": 3},
+     {"iron-plate": 60, "iron-gear-wheel": 40, "electronic-circuit": 30}, "assembling-machine-1", 12),      # 3
+    ({}, {"iron-plate": 30, "iron-gear-wheel": 30}, "transport-belt", 2),                                   # 4
+    ({}, {"copper-plate": 20, "iron-gear-wheel": 20}, "automation-science-pack", 1),                        # 5 until the packs organ runs
+    ({"constant-combinator": 4, "decider-combinator": 4, "area-scanner": 3, "arithmetic-combinator": 1},
+     {"electronic-circuit": 20, "copper-cable": 30}, "arithmetic-combinator", 12),                          # 6
+    ({}, {"iron-plate": 10, "iron-gear-wheel": 10, "inserter": 10}, "long-handed-inserter", 1),             # 7
+    ({}, {"stone": 50}, "stone-furnace", 1),                                                                # 8 until the kiln at the quarry stands
+    ({}, {"iron-gear-wheel": 20, "electronic-circuit": 20, "transport-belt": 8}, "lab", 1),                 # 9
+    ({}, {"iron-plate": 20, "transport-belt": 10}, "underground-belt", 1),                                  # 10
+    ({}, {"steel-plate": 6, "iron-stick": 12, "copper-cable": 10}, "medium-electric-pole", 1),              # 11
 ]
-
-
-BARS = {0: 4, 1: 1, 2: 1, 5: 1, 8: 1}
+LIMIT = {0: 30, 1: 60, 2: 100, 4: 150, 5: 20, 7: 25, 9: 4, 10: 8, 11: 12}   # out-hands stop at this stock
+AUTO = (3, 6)   # benches whose recipe the wires choose
 
 
 def bench_at(i):
@@ -115,17 +118,18 @@ def parts():
                 m.copper(k, o), m.red(k, o)
         if i == 0:
             m.copper("pole6,20", k)
-    for i, (want, need, rec) in enumerate(BENCHES):
+    for i, (want, need, rec, bar) in enumerate(BENCHES):
         x, y = bench_at(i)
         c = part(f"bench{i}")
-        b = bench(want, need, rec, hand=True, bar=BARS.get(i, 12))
+        b = bench(want, need, rec, hand=True, bar=bar, limit=(rec, LIMIT[i]) if i in LIMIT else None)
         del b.ents["pole"]
         c.merge(b, x, y)
     P["auto"] = Cell()   # the same benches with their wires and constants, laid over them once combinators are known
-    for i, (want, need, rec) in enumerate(BENCHES):
+    for i, (want, need, rec, bar) in enumerate(BENCHES):
         x, y = bench_at(i)
-        c = bench(want, need, rec, bar=BARS.get(i, 12))
-        P[f"auto{i}"] = Cell().merge(c, x, y)
+        c = bench(want, need, rec, bar=bar)
+        if i in AUTO:
+            P[f"auto{i}"] = Cell().merge(c, x, y)
     st = part("stock")   # what the network holds, times -1, on the mall's red wire
     st.add("port", "roboport", 6, 6, again=True, control_behavior={"read_items_mode": 1})
     st.add("neg", "arithmetic-combinator", 6, 12, E, control_behavior={"arithmetic_conditions": {
@@ -193,9 +197,19 @@ def parts():
     q.run("head", [(1, 14), (0, 14)])
     q.under("u", 0, 15, 2, 15, E)
     q.run("out", [(3, 15), (4, 15), (4, 23), (12, 23), (12, 35)])
-    q.add("mp", M, 0, 26, again=True), q.poles((6, 26)), q.copper("mp", "pole6,26")
-    q.add("ci", "fast-inserter", 5, 24, N)
-    chest(q, "cc", 5, 25, "copper-plate", 8)
+    q.add("ci", "fast-inserter", 3, 18, E)
+    chest(q, "cc", 2, 18, "copper-plate", 4)
+    # -- makers that eat from the belts, no requester: gears and sticks south of the iron plates, cable under the copper
+    mk = part("makers")
+    mk.poles((6, 56), (10, 56), start=(4, 51))
+    for n, (x, rec) in enumerate(((3, "iron-gear-wheel"), (7, "iron-gear-wheel"), (11, "iron-stick"))):
+        mk.add(f"m{n}", "assembling-machine-1", x, 55, recipe=rec)
+        mk.add(f"i{n}", "inserter", min(x + 1, 11), 54, N), mk.add(f"o{n}", "inserter", x + 1, 58, N)
+        chest(mk, f"c{n}", x + 1, 59, rec, 1)
+    cw = part("cablemaker")
+    cw.add("b0", M, 0, 23, again=True), cw.add("p", M, 4, 26), cw.copper("b0", "p")
+    cw.add("m", "assembling-machine-1", 5, 25, recipe="copper-cable")
+    cw.add("i", "inserter", 6, 24, N), cw.add("o", "inserter", 6, 28, N), chest(cw, "c", 6, 29, "copper-cable", 2)
     r = part("copperore")
     c, o, _ = miner(3, "copper-ore", linked=False)
     r.merge(c, -40, 31, "m_")
@@ -204,10 +218,15 @@ def parts():
     r.run("ore", [(-33, 31), (-33, 20), (1, 20), (1, 15)])
     # -- stone
     s = part("stone")
-    s.poles((29, 11), (37, 8), (44, 4), (50, -2), (56, -8), (60, -9), start=(21, 13))
+    s.poles((29, 11), (37, 8), (44, 4), (50, -2), (54, -6), (58, -9), start=(21, 13))
     s.add("r3", "roboport", 46, 0)
     s.add("d1", "electric-mining-drill", 61, -12, W), s.add("d2", "electric-mining-drill", 57, -12, E)
     chest(s, "c", 60, -11, "stone", 20)
+    kl = part("kiln")   # furnaces made at the quarry's own chest
+    kl.add("m", "assembling-machine-1", 59, -15, recipe="stone-furnace") if 0 else None
+    kl.add("i", "inserter", 60, -10, N)
+    kl.add("m", "assembling-machine-1", 59, -9, recipe="stone-furnace")
+    kl.add("o", "inserter", 60, -6, N), kl.add("c", "passive-provider-chest", 60, -5, bar=1)
     # -- science
     f = part("packs")
     c, o, _ = flower(6, linked=False)

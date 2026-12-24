@@ -150,7 +150,13 @@ def labs(page, linked=True, fast=False):
     return c, (0, -2), (-L, 0)
 
 
-def bench(want, need, recipe=None, am="assembling-machine-1", hand=False, bar=12):
+def stock_below(item, n):
+    """a hand that works only while the robots' stock holds less than n: no wire needed"""
+    return {"control_behavior": {"connect_to_logistic_network": True, "logistic_condition": {
+        "first_signal": {"name": item}, "comparator": "<", "constant": n}}}
+
+
+def bench(want, need, recipe=None, am="assembling-machine-1", hand=False, bar=12, limit=None):
     """A mall bench, 5 by 3, vanilla: the assembler takes its recipe off the wires: `want` (green, its own constant)
     less what the network holds (red, from pole to pole). It holds on to a recipe until that is met."""
     c = Cell()
@@ -161,7 +167,7 @@ def bench(want, need, recipe=None, am="assembling-machine-1", hand=False, bar=12
         c.add("am", am, 2, 0, recipe=recipe)
     else:
         c.add("am", am, 2, 0, control_behavior={"set_recipe": True})
-    c.add("out", "inserter", 1, 2, E)
+    c.add("out", "inserter", 1, 2, E, **(stock_below(*limit) if limit else {}))
     c.add("pr", "passive-provider-chest", 0, 2, bar=bar)
     c.add("pole", "medium-electric-pole", 1, 1)
     if not hand:

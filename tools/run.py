@@ -117,40 +117,69 @@ class Run:
         self.say("know", r["known"], r["tech"], f"{r['prog']:.0%}", r["n"], "have", {k: v for k, v in r["have"].items()}, "deploys", r["deploys"])
 
 
+ROOT_OF = {"iron": [(-7, 50), (-8, 68)], "coal": [(40, 48)], "copper": [(-7, 12)], "copperore": [(-40, 29)], "packs": [(28, 37)], "labs": [(1, 34)]}
+
+
 def play(folder, minutes):
     r = Run(folder)
     g = r.g
     gen = encode(genome())
+    made, have, when = r.made, r.have, r.keep.append
+
+    def root(n):
+        """lay a root, and put the genome into its deployer(s) as soon as they stand"""
+        r.lay(n)
+        for x, y in ROOT_OF.get(n, ()):
+            def there(x=x, y=y):
+                return g.lua(f"rcon.print(game.surfaces.nauvis.find_entity('blueprint-deployer',{{{x}.5,{y}.5}}) and 1 or 0)".replace(f"{{{x}.5,{y}.5}}", f"{{{x}+.5,{y}+.5}}")) == "1"
+            when((there, lambda x=x, y=y: r.say("genome into", n, (x, y), g.genome(x, y, gen))))
+
     r.fkp("plant.fkp")
-    r.lay("grid", "bench3", "hearth")
-    r.recipe(3, "stone-furnace")
+    # the spider's own ten robots would carry what is taken down into its trunk: it walks clear
+    g.lua("game.surfaces.nauvis.find_entities_filtered{name='spidertron'}[1].autopilot_destination={50,-35} rcon.print(1)")
+    r.lay("grid", "hearth", "bench8", "bench1", "bench2")
+    when((r.warm, lambda: r.say("the reactor is warm")))
     r.until("hearth", lambda: r.ghosts("hearth") == 0)
     for x, y in ((22, 22), (30, 22), (22, 19), (30, 19)):
-        for f, o in ((x, "iron-ore"), (x + 5, "copper-ore" if y == 22 else "iron-ore")):
+        for f, o in ((x, "iron-ore"), (x + 5, "copper-ore")):
             r.carry(f, y, "coal", 5), r.carry(f, y, o, 50)
-    r.until("furnaces", lambda: r.made("stone-furnace") >= 13)
-    r.recipe(3, "iron-gear-wheel")
-    r.lay("bench1", "bench2")
-    r.until("gears", lambda: r.made("iron-gear-wheel") >= 42 and r.made("electronic-circuit") >= 12)
-    r.recipe(3, "assembling-machine-1")
-    r.until("machines", lambda: r.made("assembling-machine-1") >= 2)
-    r.recipe(3, "lab")
-    r.lay("bench0", "bench5", "trunk", "labs")
-    r.keep.append((r.warm, lambda: r.say("the reactor is warm")))
-    r.until("warm", r.warm)
-    r.lay("west", "yolk")
-    r.until("yolk", lambda: r.ghosts("yolk") == 0)
-    for x in (-17, -14, -11, -8, -5):
-        r.carry(x, 78, "coal", 8), r.carry(x, 80, "coal", 8)
-    r.until("a lab", lambda: r.made("lab") >= 1)
-    r.recipe(3, "assembling-machine-1")
+    def fuel(n=8):
+        for x in (-17, -14, -11, -8, -5):
+            r.carry(x, 78, "coal", n - 2), r.carry(x, 80, "coal", n)
+    def again():
+        for x in (22, 30):
+            for y in (19, 22):
+                r.carry(x, y, "iron-ore", 50)
+        for x, y in ((27, 19), (35, 19)):
+            r.carry(x, y, "coal", 3)
+    t1 = g.g.tick()
+    r.lay("trunk", "west", "yolk")
+    when((lambda: r.ghosts("yolk") == 0, fuel))
+    when((lambda: g.g.tick() > t1 + 6 * 3600, lambda: fuel(5)))
+    when((lambda: g.g.tick() > t1 + 3 * 3600, again))
+    r.until("furnaces", lambda: made("stone-furnace") >= 26)
+    r.decon("bench8"), r.lay("bench0")
+    r.until("gears", lambda: made("iron-gear-wheel") >= 25 and made("electronic-circuit") >= 85)
+    r.decon("bench1"), r.decon("bench2"), r.lay( "bench9", "bench5", "labs")
+    r.until("a lab", lambda: made("lab") >= 1)
     r.step()
     r.research("automation", "electric-mining-drill", "recursive-blueprints", "logistics", "steel-processing", "logistic-science-pack")
+    r.until("two labs", lambda: made("lab") >= 2)
+    r.decon("bench9"), r.lay("bench3")
+    r.until("automation", lambda: r.known("automation"))
+    r.until("machines", lambda: made("assembling-machine-1") >= 2)
+    r.lay("bench2", "bench1")
+    r.until("machines", lambda: made("assembling-machine-1") >= 3)
     r.lay("bench4")
-    for _ in range(int(minutes - g.g.tick() / 3600)):
-        r.step(1)
-        if _ % 2 == 0:
-            r.glance()
+    when((lambda: r.known("electric-mining-drill"), lambda: (r.recipe(3, "electric-mining-drill"), root("iron"), root("coal"), r.lay("stone", "coalnorth"), root("copper"), root("copperore"))))
+    when((lambda: r.known("electric-mining-drill"), lambda: r.lay("bench7")))
+    when((lambda: r.known("recursive-blueprints"), lambda: (r.lay("bench6"),)))
+    def show(until):
+        while g.g.tick() < until * 3600:
+            r.step(1)
+            if int(g.g.tick() / 3600) % 3 == 0:
+                r.glance()
+    show(minutes)
     r.say("ghosts", r.short())
     return r
 
