@@ -17,6 +17,7 @@ def camp():
     for x in range(-50,-37,2):
         for y in (-120,-118,-114,-112): l.add("accumulator",x,y)
     for y in (-119,-118,-117,-116): l.add(ST,-34,y); l.add(ST,-35,y)
+    l.req(-30,-101,{"construction-robot":20}); hand(l,-29,-101,"W")      # robots into the port: a hand does it, a carry of builders by builders never came
     for p in ((-36,-127),(-27,-127),(-25,-117),(-26,-109),(-28,-117),(-35,-120),(-28,-103),(-28,-94),(-43,-124),(-51,-127),(-58,-122),(-64,-116),(-68,-109),(-70,-101),(-68,-94),(-61,-94),(-48,-116),(-41,-116)): l.pole(*p)
     l.save()
 UNITS=[-33-3*i for i in range(7)]

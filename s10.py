@@ -44,6 +44,7 @@ on land repeat 1m when done sail do game --file spider.lua deploy surface=fulgor
   {{mk('logistic-robot',30)}}
   {{mk('storage-chest',8)}}
   {{mk('roboport',2)}}
+  {{mk('iron-stick',328)}}
   {{mk('medium-electric-pole',80,copper_cable=40)}}
   {{mk('electric-mining-drill',14)}}
   {{mk('fast-inserter',60)}}
@@ -59,18 +60,17 @@ on land repeat 1m when done sail do game --file spider.lua deploy surface=fulgor
   sail: game --file lua/route.lua name=swift nauvis:spidertron>0,loaded,firearm-magazine>1000 fulgora:spidertron<1,quiet>1800
   save s10a
   when arrived scout
+  game --file lua/spider.lua drop platform=swift over=fulgora x=-39 y=-106 spiders=0 requester-chest=1 fast-inserter=1
   at +1m
-  game --file spider.lua empty x=-34 y=-110 radius=12 unit=scout
+  game --file spider.lua empty x=-36 y=-108 radius=12 unit=scout
   at +1m
-  game --file spider.lua empty x=-34 y=-110 radius=12 unit=scout
+  game --file spider.lua empty x=-36 y=-108 radius=12 unit=scout
   at +1m
   c: paste out/fulgora_camp.fkp @0,0 ghosts force on fulgora
   at +4m
   game --file spider.lua go -54,-106 unit=scout
   at +5m
   game --file spider.lua go -36,-104 unit=scout
-  at +1m
-  carry construction-robot 20 in @-26,-100 --name roboport on fulgora
   at +1m
   carry logistic-robot 25 in @-26,-100 --name roboport on fulgora
   at +2m

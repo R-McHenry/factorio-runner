@@ -53,6 +53,7 @@ on acid2 repeat 3h when free iron-plate >= 200 and stands requester-chest < 12 d
   {{mk('assembling-machine-2',36)}}
   {{mk('inserter',55)}}
   {{mk('fast-inserter',45)}}
+  {{mk('iron-stick',188)}}
   {{mk('medium-electric-pole',45,copper_cable=40)}}
   {{mk('passive-provider-chest',15)}}
   {{mk('logistic-robot',50)}}

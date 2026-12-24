@@ -42,6 +42,15 @@ on acid2 repeat 3h when free iron-plate >= 200 and stands requester-chest < 12 d
   paste fast-inserter @18,29 N ghosts
   paste out/mk_fast-inserter_45.fkp @0,0 ghosts
   when have fast-inserter >= 45
+  request @18,28 requester-chest copper-plate=40 iron-plate=60
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 iron-stick
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_iron-stick_188.fkp @0,0 ghosts
+  when have iron-stick >= 188
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=10 iron-stick=16 copper-cable=40
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 medium-electric-pole

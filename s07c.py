@@ -49,6 +49,7 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   {{mk('chemical-plant',4)}}
   {{mk('assembling-machine-1',2)}}
   {{mk('assembling-machine-2',2)}}
+  {{mk('iron-stick',188)}}
   {{mk('medium-electric-pole',45,copper_cable=40)}}
   f: paste out/fuel.fkp @0,0 ghosts force
   paste out/taps.fkp @0,0 ghosts force

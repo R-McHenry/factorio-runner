@@ -60,38 +60,40 @@ e fulgora_camp/58 storage-chest -34,-117
 e fulgora_camp/59 storage-chest -35,-117
 e fulgora_camp/60 storage-chest -34,-116
 e fulgora_camp/61 storage-chest -35,-116
-e fulgora_camp/62 medium-electric-pole -36,-127
-e fulgora_camp/63 medium-electric-pole -27,-127
-e fulgora_camp/64 medium-electric-pole -25,-117
-e fulgora_camp/65 medium-electric-pole -26,-109
-e fulgora_camp/66 medium-electric-pole -28,-117
-e fulgora_camp/67 medium-electric-pole -35,-120
-e fulgora_camp/68 medium-electric-pole -28,-103
-e fulgora_camp/69 medium-electric-pole -28,-94
-e fulgora_camp/70 medium-electric-pole -43,-124
-e fulgora_camp/71 medium-electric-pole -51,-127
-e fulgora_camp/72 medium-electric-pole -58,-122
-e fulgora_camp/73 medium-electric-pole -64,-116
-e fulgora_camp/74 medium-electric-pole -68,-109
-e fulgora_camp/75 medium-electric-pole -70,-101
-e fulgora_camp/76 medium-electric-pole -68,-94
-e fulgora_camp/77 medium-electric-pole -61,-94
-e fulgora_camp/78 medium-electric-pole -48,-116
-e fulgora_camp/79 medium-electric-pole -41,-116
-w 0 copper fulgora_camp/67 fulgora_camp/62
-w 0 copper fulgora_camp/79 fulgora_camp/67
-w 0 copper fulgora_camp/78 fulgora_camp/79
-w 0 copper fulgora_camp/66 fulgora_camp/67
-w 0 copper fulgora_camp/64 fulgora_camp/66
-w 0 copper fulgora_camp/70 fulgora_camp/62
-w 0 copper fulgora_camp/65 fulgora_camp/64
-w 0 copper fulgora_camp/68 fulgora_camp/65
-w 0 copper fulgora_camp/71 fulgora_camp/70
-w 0 copper fulgora_camp/72 fulgora_camp/71
+e fulgora_camp/62 requester-chest -30,-101 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"construction-robot","quality":"normal"}],"index":1}]}'
+e fulgora_camp/63 fast-inserter -29,-101 W
+e fulgora_camp/64 medium-electric-pole -36,-127
+e fulgora_camp/65 medium-electric-pole -27,-127
+e fulgora_camp/66 medium-electric-pole -25,-117
+e fulgora_camp/67 medium-electric-pole -26,-109
+e fulgora_camp/68 medium-electric-pole -28,-117
+e fulgora_camp/69 medium-electric-pole -35,-120
+e fulgora_camp/70 medium-electric-pole -28,-103
+e fulgora_camp/71 medium-electric-pole -28,-94
+e fulgora_camp/72 medium-electric-pole -43,-124
+e fulgora_camp/73 medium-electric-pole -51,-127
+e fulgora_camp/74 medium-electric-pole -58,-122
+e fulgora_camp/75 medium-electric-pole -64,-116
+e fulgora_camp/76 medium-electric-pole -68,-109
+e fulgora_camp/77 medium-electric-pole -70,-101
+e fulgora_camp/78 medium-electric-pole -68,-94
+e fulgora_camp/79 medium-electric-pole -61,-94
+e fulgora_camp/80 medium-electric-pole -48,-116
+e fulgora_camp/81 medium-electric-pole -41,-116
+w 0 copper fulgora_camp/69 fulgora_camp/64
+w 0 copper fulgora_camp/81 fulgora_camp/69
+w 0 copper fulgora_camp/80 fulgora_camp/81
+w 0 copper fulgora_camp/68 fulgora_camp/69
+w 0 copper fulgora_camp/66 fulgora_camp/68
+w 0 copper fulgora_camp/72 fulgora_camp/64
+w 0 copper fulgora_camp/67 fulgora_camp/66
+w 0 copper fulgora_camp/70 fulgora_camp/67
 w 0 copper fulgora_camp/73 fulgora_camp/72
 w 0 copper fulgora_camp/74 fulgora_camp/73
 w 0 copper fulgora_camp/75 fulgora_camp/74
 w 0 copper fulgora_camp/76 fulgora_camp/75
 w 0 copper fulgora_camp/77 fulgora_camp/76
-w 0 copper fulgora_camp/63 fulgora_camp/62
-w 0 copper fulgora_camp/69 fulgora_camp/68
+w 0 copper fulgora_camp/78 fulgora_camp/77
+w 0 copper fulgora_camp/79 fulgora_camp/78
+w 0 copper fulgora_camp/65 fulgora_camp/64
+w 0 copper fulgora_camp/71 fulgora_camp/70
