@@ -248,8 +248,8 @@ e m/e245 transport-belt -38,-11 E
 e m/e246 transport-belt -37,-11 E
 e m/e247 transport-belt -36,-11 S
 e m/e248 transport-belt -36,-10 S
-e m/e249 medium-electric-pole -4,-45
-e m/e250 medium-electric-pole 1,-48
+e m/e249 medium-electric-pole -7,-45
+e m/e250 medium-electric-pole 1,-47
 e m/e251 medium-electric-pole 5,-40
 w 0 copper m/e140 m/e182
 w 0 copper m/e142 m/e184
@@ -274,5 +274,6 @@ w 0 copper m/e142 m/e144
 w 0 copper m/e144 m/e146
 w 0 copper m/e146 m/e148
 w 0 copper m/e148 m/e150
-w 0 copper m/e249 m/e250
+w 0 copper m/e183 m/e249
 w 0 copper m/e250 m/e251
+w 0 copper m/e249 m/e250

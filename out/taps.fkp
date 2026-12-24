@@ -1,12 +1,11 @@
 fkp 3 taps
-inst m literal origin -7,-46 rot 0 box 0,0,12,6
-cover power
-w 0 copper +power/p0 +power/p1
-w 0 copper +power/p1 m/e5
-e +power/p0 medium-electric-pole -4,-45 power=0
-e +power/p1 medium-electric-pole 1,-48 power=0
+inst m literal origin -7,-47 rot 0 box 0,0,12,7
 e m/e1 fast-inserter -4,-46 W
 e m/e2 passive-provider-chest -3,-46
 e m/e3 fast-inserter -6,-46 E
 e m/e4 passive-provider-chest -7,-46
-e m/e5 medium-electric-pole 5,-40
+e m/e5 medium-electric-pole 1,-47
+e m/e6 medium-electric-pole -7,-45
+e m/e7 medium-electric-pole 5,-40
+w 0 copper m/e5 m/e7
+w 0 copper m/e5 m/e6
