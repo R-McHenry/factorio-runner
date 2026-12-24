@@ -6,8 +6,8 @@ draw() { (cd challenge; python make_ship.py $1 | head -1); }
 say start; draw s1; ./challenge/run1.sh $f | tail -3; d 0.3 9m
 g bill.lua u=1 oil-refinery=1 chemical-plant=10 lab=4 long-handed-inserter=20; d 0.6 10m until=tech:automation-2
 say the full ship; draw s9; challenge/build.sh $f s9 1m | grep paste
-g bill.lua u=1 assembling-machine-2=8 chemical-plant=2 lab=1 oil-refinery=1 medium-electric-pole=6 long-handed-inserter=10; d 3 20m until=tech:productivity-module; d 6 20m until=none:assembling-machine-2
-g bill.lua u=1 productivity-module=30 lab=1 assembling-machine-2=2 pipe=60; d 3 15m until=productivity-module:28
+g bill.lua u=1 assembling-machine-1=4 assembling-machine-2=8 chemical-plant=2 lab=1 oil-refinery=1 medium-electric-pole=6 long-handed-inserter=10; d 3 20m until=tech:productivity-module; d 6 20m until=none:assembling-machine-2
+g bill.lua u=1 productivity-module=30 lab=1 assembling-machine-1=2 assembling-machine-2=2 pipe=60; d 3 15m until=productivity-module:28
 g putmods.lua module=productivity-module plastic-bar:3 advanced-circuit:2 simple-coal-liquefaction:3 heavy-oil-cracking:3 light-oil-cracking:3 coal-synthesis:3 carbonic-asteroid-crushing:2 advanced-carbonic-asteroid-crushing:2 chemical-science-pack:2
 g bill.lua u=1 pipe=60 productivity-module=18 fast-inserter=6 lab=1; d 8 20m until=tech:bulk-inserter until=productivity-module:18; g putmods.lua module=productivity-module lab:2
 say quick belts; g bill.lua ring=N underground-belt=2 fast-inserter=1
