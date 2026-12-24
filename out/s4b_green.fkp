@@ -38,7 +38,7 @@ e P_-34_-98 medium-electric-pole -34,-98
 e k3 assembling-machine-1 -60,-93 recipe=transport-belt
 e k4 inserter -60,-95
 e k5 inserter -60,-91 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"transport-belt"},"constant":100,"comparator":"<"}'
-e k6 storage-chest -60,-90 bar=2
+e k6 storage-chest -60,-90 bar=2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":0,"index":1,"name":"transport-belt","quality":"normal"}],"index":1}]}'
 e k7 assembling-machine-1 -56,-93 recipe=logistic-science-pack
 e k8 inserter -56,-95
 e k9 inserter -56,-91
@@ -46,7 +46,7 @@ e k10 passive-provider-chest -56,-90 bar=4
 e k11 assembling-machine-1 -52,-93 recipe=inserter
 e k12 inserter -52,-95
 e k13 inserter -52,-91 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"inserter"},"constant":100,"comparator":"<"}'
-e k14 storage-chest -52,-90 bar=2
+e k14 storage-chest -52,-90 bar=2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":0,"index":1,"name":"inserter","quality":"normal"}],"index":1}]}'
 e k15 assembling-machine-1 -48,-93 recipe=logistic-science-pack
 e k16 inserter -48,-95
 e k17 inserter -48,-91
@@ -54,7 +54,7 @@ e k18 passive-provider-chest -48,-90 bar=4
 e k19 assembling-machine-1 -44,-93 recipe=transport-belt
 e k20 inserter -44,-95
 e k21 inserter -44,-91 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"transport-belt"},"constant":100,"comparator":"<"}'
-e k22 storage-chest -44,-90 bar=2
+e k22 storage-chest -44,-90 bar=2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":0,"index":1,"name":"transport-belt","quality":"normal"}],"index":1}]}'
 e k23 assembling-machine-1 -40,-93 recipe=logistic-science-pack
 e k24 inserter -40,-95
 e k25 inserter -40,-91
@@ -62,11 +62,11 @@ e k26 passive-provider-chest -40,-90 bar=4
 e k27 assembling-machine-1 -36,-93 recipe=inserter
 e k28 inserter -36,-95
 e k29 inserter -36,-91 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"inserter"},"constant":100,"comparator":"<"}'
-e k30 storage-chest -36,-90 bar=2
+e k30 storage-chest -36,-90 bar=2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":0,"index":1,"name":"inserter","quality":"normal"}],"index":1}]}'
 e k31 assembling-machine-1 -32,-93 recipe=pipe
 e k32 inserter -32,-95
 e k33 inserter -33,-91 connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"pipe"},"constant":100,"comparator":"<"}'
-e k34 storage-chest -33,-90 bar=2
+e k34 storage-chest -33,-90 bar=2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":0,"index":1,"name":"pipe","quality":"normal"}],"index":1}]}'
 e k35 inserter -58,-92 W
 e k36 inserter -54,-92 E
 e k37 inserter -50,-92 W

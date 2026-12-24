@@ -39,19 +39,19 @@ w 0 copper P_-32_-90 P_-34_-98
 e k1 assembling-machine-1 -60,-99 recipe=recycler
 e k2 inserter -60,-97 S
 e k3 inserter -61,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"recycler"},"constant":8,"comparator":"<"}'
-e k4 storage-chest -61,-102 bar=4
+e k4 storage-chest -61,-102 bar=4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":0,"index":1,"name":"recycler","quality":"normal"}],"index":1}]}'
 e k5 inserter -59,-101
 e k6 requester-chest -59,-102 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"concrete","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":80,"index":4,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
 e k7 assembling-machine-1 -56,-99 recipe=electric-mining-drill
 e k8 inserter -56,-97 S
 e k9 inserter -57,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"electric-mining-drill"},"constant":14,"comparator":"<"}'
-e k10 storage-chest -57,-102 bar=4
+e k10 storage-chest -57,-102 bar=4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":0,"index":1,"name":"electric-mining-drill","quality":"normal"}],"index":1}]}'
 e k11 inserter -55,-101
 e k12 requester-chest -55,-102
 e k13 assembling-machine-1 -52,-99 recipe=assembling-machine-1
 e k14 inserter -52,-97 S
 e k15 inserter -53,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"assembling-machine-1"},"constant":12,"comparator":"<"}'
-e k16 storage-chest -53,-102 bar=4
+e k16 storage-chest -53,-102 bar=4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":0,"index":1,"name":"assembling-machine-1","quality":"normal"}],"index":1}]}'
 e k17 inserter -51,-101
 e k18 requester-chest -51,-102 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
 e P_-57_-118 medium-electric-pole -57,-118

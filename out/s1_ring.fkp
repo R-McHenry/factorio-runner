@@ -145,19 +145,19 @@ e k131 storage-chest -56,-87
 e k132 assembling-machine-1 -60,-99 recipe=stone-furnace
 e k133 inserter -60,-97 S
 e k134 inserter -61,-101 S
-e k135 storage-chest -61,-102 bar=4
+e k135 storage-chest -61,-102 bar=4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":0,"index":1,"name":"stone-furnace","quality":"normal"}],"index":1}]}'
 e k136 inserter -59,-101
 e k137 requester-chest -59,-102
 e k138 assembling-machine-1 -56,-99 recipe=lightning-rod
 e k139 inserter -56,-97 S
 e k140 inserter -57,-101 S
-e k141 storage-chest -57,-102 bar=4
+e k141 storage-chest -57,-102 bar=4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":0,"index":1,"name":"lightning-rod","quality":"normal"}],"index":1}]}'
 e k142 inserter -55,-101
 e k143 requester-chest -55,-102
 e k144 assembling-machine-1 -52,-99 recipe=lab
 e k145 inserter -52,-97 S
 e k146 inserter -53,-101 S
-e k147 storage-chest -53,-102 bar=4
+e k147 storage-chest -53,-102 bar=4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":0,"index":1,"name":"lab","quality":"normal"}],"index":1}]}'
 e k148 inserter -51,-101
 e k149 requester-chest -51,-102
 e k150 stone-furnace -33,-87

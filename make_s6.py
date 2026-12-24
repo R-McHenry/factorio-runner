@@ -9,7 +9,7 @@ b.add("pumpjack", -29, -121); b.add("pumpjack", -25, -120); b.pipe((-32, -124), 
 b.add("oil-refinery", -33, -127, recipe="basic-oil-processing")
 b.pipe((-31, -130), (-31, -131), (-36, -131), (-36, -124), (-36, -122), (-35, -122)); b.add("pipe-to-ground", -35, -121, "N"); b.add("pipe-to-ground", -35, -117, "S")
 b.pipe((-35, -116), (-35, -113), (-34, -113)); b.add(CHEM, -33, -115, "S", recipe="sulfur"); b.pipe((-31, -110), (-31, -113), (-32, -113))
-b.ins(-33, -117, "S"); b.add(STORE, -33, -118, bar=3)
+b.ins(-33, -117, "S"); b.add(STORE, -33, -118, bar=3, **only("sulfur"))
 b.pole((-37, -127), (-27, -118)); b.write()
 for name, r, n in (("pj", "pumpjack", 3), ("chem", "chemical-plant", 3), ("ref", "oil-refinery", 1), ("ptg", "pipe-to-ground", 30), ("tank", "chemical-plant", 8)):
     s = Lay("_slot_" + name); slot(s, -36, recipe=r, stock=n, bar=3, out="active-provider-chest", pipe=20, **({"stone_brick": 20} if r == "oil-refinery" else {})); s.write()

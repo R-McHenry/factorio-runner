@@ -90,7 +90,7 @@ e k42 pipe -31,-112
 e k43 pipe -31,-113
 e k44 pipe -32,-113
 e k45 inserter -33,-117 S
-e k46 storage-chest -33,-118 bar=3
+e k46 storage-chest -33,-118 bar=3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":0,"index":1,"name":"sulfur","quality":"normal"}],"index":1}]}'
 e P_-37_-127 medium-electric-pole -37,-127
 e P_-27_-118 medium-electric-pole -27,-118
 e P_-57_-118 medium-electric-pole -57,-118

@@ -12,7 +12,7 @@ b.pole((-42, -98), (-34, -98))
 row = [BLT, G, INSR, G, BLT, G, INSR, "pipe"]
 for i, r in enumerate(row):
     x = -60 + 4 * i; b.add(A1, x, -93, recipe=r); b.ins(x, -95, "N"); cx = x if r != "pipe" else x - 1
-    b.ins(cx, -91, "N", **(limit(r, 100) if r != G else {})); b.add(STORE if r != G else PASS, cx, -90, bar=2 if r != G else 4)
+    b.ins(cx, -91, "N", **(limit(r, 100) if r != G else {})); b.add(STORE if r != G else PASS, cx, -90, bar=2 if r != G else 4, **(only(r) if r != G else {}))
 for x, d in ((-58, "W"), (-54, "E"), (-50, "W"), (-46, "E"), (-42, "W"), (-38, "E")): b.ins(x, -92, d)
 b.write()
 c = Lay("s4c_red")

@@ -11,6 +11,9 @@ STORE, PASS, REQ = "storage-chest", "passive-provider-chest", "requester-chest"
 def flt(*names): return json.dumps([{"comparator": "=", "index": i + 1, "name": n, "quality": "normal"} for i, n in enumerate(names)], separators=(",", ":"))
 def reqs(**kw):
     return dict(request_filters=json.dumps({"sections": [{"filters": [{"comparator": "=", "count": c, "index": i + 1, "name": n.replace("_", "-"), "quality": "normal"} for i, (n, c) in enumerate(kw.items())], "index": 1}]}, separators=(",", ":")))
+def only(item):
+    """a storage chest's filter: robots put nothing else there"""
+    return reqs(**{item.replace('-', '_'): 0}) if item else {}
 def limit(item, n):
     """settings of a hand that works only while the robots' network holds fewer than n of the item"""
     return dict(connect_to_logistic_network="true", logistic_condition=json.dumps({"first_signal": {"name": item}, "constant": n, "comparator": "<"}, separators=(",", ":")))
