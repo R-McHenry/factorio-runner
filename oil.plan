@@ -85,7 +85,6 @@ warn "opening b40fcfd5eafb"
   upgrade @28,56 assembling-machine-1 assembling-machine-2
   upgrade @31,49 assembling-machine-1 assembling-machine-2
   upgrade @31,56 assembling-machine-1 assembling-machine-2
-  at +20s
 ]
 [ # blue packs and engines on the second assembler as they come
   when built rc
@@ -176,7 +175,6 @@ warn "opening b40fcfd5eafb"
   at +20s
   when have assembling-machine-2 >= 1
   upgrade @29,-68 assembling-machine-1 assembling-machine-2
-  at +20s
 ]
 [ # oil and what stands on it
   when made pipe-to-ground >= 40 and research oil-gathering

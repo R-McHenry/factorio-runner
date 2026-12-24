@@ -17,6 +17,7 @@ from opening import spider_track
 L = "transport-belt=150 inserter=40 long-handed-inserter=30 stone-furnace=12 small-electric-pole=20 underground-belt=6 splitter=2 pipe-to-ground=10"
 t = t.replace("{SPIDER}", spider_track([(32.1, 80, L)], 10) + "\n" + spider_track([(80, 150, L)], 30))
 import hashlib, re
+t = re.sub(r'(  at \+20s\n)+(?=\])', '', t)      # a wait nothing waits on is refused
 op = open("opening.plan").read(); h = hashlib.md5(op.encode())
 for f in re.findall(r"out/\w+\.fkp", op): h.update(open(f, "rb").read())
 h.update(open("sp.lua", "rb").read())
