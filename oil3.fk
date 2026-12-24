@@ -1,0 +1,22 @@
+# The second oil works, east of the rings beside the coal line: crude from the seven wells far south-east, and plastic from its gas.
+import Refinery, ChemPlant from "machines.fk"
+import Tank from "power.fk"
+r1 = Refinery<recipe=advanced-oil-processing> @(113, 32)
+r2 = Refinery<recipe=advanced-oil-processing> @(121, 32)
+r3 = Refinery<recipe=advanced-oil-processing> @(129, 32)
+th = Tank<fluid=heavy-oil> @(111, 24)
+tl = Tank<fluid=light-oil> @(119, 24)
+tg = Tank<fluid=petroleum-gas> @(130, 24)
+hc = ChemPlant<recipe=heavy-oil-cracking> @(112, 17, rot 2)
+lc1 = ChemPlant<recipe=light-oil-cracking> @(118, 17, rot 2)
+lc2 = ChemPlant<recipe=light-oil-cracking> @(124, 17, rot 2)
+p1 = ChemPlant<recipe=plastic-bar> @(114, 8, rot 2)
+p2 = ChemPlant<recipe=plastic-bar> @(120, 8, rot 2)
+p3 = ChemPlant<recipe=plastic-bar> @(126, 8, rot 2)
+port water: in water @(109, 40, s) rate=120/s
+port crude: in crude-oil @(117, 40, s) rate=60/s
+net water: water -> r1.in1, r2.in1, r3.in1, hc.in1, lc1.in1, lc2.in1
+net crude: crude -> r1.in2, r2.in2, r3.in2
+net heavy: r1.out1, r2.out1, r3.out1 -> hc.in2, th.fill
+net light: r1.out2, r2.out2, r3.out2, hc.out1 -> lc1.in2, lc2.in2, tl.fill
+net gas: r1.out3, r2.out3, r3.out3, lc1.out1, lc2.out1 -> p1.in1, p2.in1, p3.in1, tg.fill

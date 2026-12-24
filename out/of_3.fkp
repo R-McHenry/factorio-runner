@@ -1,0 +1,13 @@
+fkp 3 of_3
+cover power
+w 0 copper w/big6087 w/big6084
+w 1 copper w/medium6089 w/big6087
+w 2 copper w/medium6090 w/medium6089
+w 3 red w/big6087 w/big6084
+w 4 red w/medium6089 w/big6087
+w 5 red w/medium6090 w/medium6089
+e w/big6084 big-electric-pole 151,133
+e w/big6087 big-electric-pole 161,162
+e w/medium6089 medium-electric-pole 153,157
+e w/medium6090 medium-electric-pole 144,157
+e w/roboport6088 roboport 147,154

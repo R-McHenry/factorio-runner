@@ -20,7 +20,8 @@ def ring4fast(w):
     print(len(es), "loop belts"); w.retune_as("ring4fast", es, FAST)
 def grenades(w):
     """Ten coal a grenade, and one lap of ring 1 brought forty: more coal a lap, and a second maker."""
-    k = w.at[11, 22]; k.attrs["sections"] = board({**FEED1, "coal": 75, "firearm-magazine": 10, "piercing-rounds-magazine": 10, "grenade": 12, "stone-wall": 20, Y: 30}); es = [k]
+    k = w.at[11, 22]; k.attrs["sections"] = board({**FEED1, "coal": 50, "firearm-magazine": 10, "piercing-rounds-magazine": 10, "grenade": 12, "stone-wall": 20, "chemical-science-pack": 25, Y: 15}); es = [k]
+    c = w.at[10, 22]; c.attrs["sections"] = board({i: -n for i, n in {**CEIL, "coal": 100, "piercing-rounds-magazine": 40, "grenade": 40, "stone-wall": 50, "rail": 100}.items()}); es.append(c)        # or the purge takes out what the feeder puts in
     for e in w.gates("ring", "iron-plate"): e.attrs["circuit_condition"] = dict(e.attrs["circuit_condition"], constant=185); es.append(e)
     w.retune("coal60", es)
     w.r1.inner("L", 10, "grenade", 50, "grenade2", am="assembling-machine-2")

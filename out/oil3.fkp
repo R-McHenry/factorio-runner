@@ -1,0 +1,291 @@
+fkp 3 oil3
+cover power
+w 0 copper w/medium6069 w/medium5554
+w 1 copper w/medium6070 w/medium5555
+w 2 copper w/medium6071 w/medium6069
+w 3 copper w/medium6072 w/medium6071
+w 4 copper w/medium6073 w/medium6071
+w 5 copper w/medium6074 w/medium6073
+w 6 copper w/medium6079 w/medium6074
+w 7 copper w/medium6080 w/medium6079
+w 8 copper w/medium6075 w/medium6074
+w 9 red w/medium6071 w/medium6069
+w 10 red w/medium6072 w/medium6071
+w 11 red w/medium6070 w/medium6069
+w 12 red w/medium6073 w/medium6071
+w 13 red w/medium6074 w/medium6073
+w 14 red w/medium6079 w/medium6074
+w 15 red w/medium6080 w/medium6079
+w 16 red w/medium6075 w/medium6074
+w 17 red w/medium6071 w/Loil3hc_m_m
+w 18 red w/medium6072 w/Loil3lc1_m_m
+w 19 red w/medium6072 w/Loil3lc2_m_m
+w 20 red w/medium6069 w/Loil3p1_m_m
+w 21 red w/medium6069 w/Loil3p2_m_m
+w 22 red w/medium6070 w/Loil3p3_m_m
+w 23 red w/medium6074 w/Loil3r1_m_m
+w 24 red w/medium6074 w/Loil3r2_m_m
+w 25 red w/medium6075 w/Loil3r3_m_m
+w 26 red w/medium6075 w/Loil3tg_m_m
+w 27 red w/medium6073 w/Loil3th_m_m
+w 28 red w/medium6073 w/Loil3tl_m_m
+w 29 red w/medium6070 w/transport6038
+w 30 copper w/medium5554 w/medium5555
+w 31 red w/medium5554 w/medium5555
+e w/Loil3hc_m_m chemical-plant 112,17 S recipe=heavy-oil-cracking circuit_enabled=true circuit_condition='{"comparator":">","constant":4000,"first_signal":{"name":"heavy-oil","type":"fluid"}}'
+e w/Loil3lc1_m_m chemical-plant 118,17 S recipe=light-oil-cracking circuit_enabled=true circuit_condition='{"comparator":">","constant":3000,"first_signal":{"name":"light-oil","type":"fluid"}}'
+e w/Loil3lc2_m_m chemical-plant 124,17 S recipe=light-oil-cracking circuit_enabled=true circuit_condition='{"comparator":">","constant":3000,"first_signal":{"name":"light-oil","type":"fluid"}}'
+e w/Loil3p1_m_m chemical-plant 114,8 S recipe=plastic-bar circuit_enabled=true circuit_condition='{"comparator":"<","constant":180,"first_signal":{"name":"plastic-bar","type":"item"}}'
+e w/Loil3p2_m_m chemical-plant 120,8 S recipe=plastic-bar circuit_enabled=true circuit_condition='{"comparator":"<","constant":180,"first_signal":{"name":"plastic-bar","type":"item"}}'
+e w/Loil3p3_m_m chemical-plant 126,8 S recipe=plastic-bar circuit_enabled=true circuit_condition='{"comparator":"<","constant":180,"first_signal":{"name":"plastic-bar","type":"item"}}'
+e w/Loil3r1_m_m oil-refinery 113,32 recipe=advanced-oil-processing circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/Loil3r2_m_m oil-refinery 121,32 recipe=advanced-oil-processing circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/Loil3r3_m_m oil-refinery 129,32 recipe=advanced-oil-processing circuit_enabled=true circuit_condition='{"comparator":"<","constant":20000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/Loil3tg_m_m storage-tank 130,24
+e w/Loil3th_m_m storage-tank 111,24
+e w/Loil3tl_m_m storage-tank 119,24
+e w/Loil3~crude_g0 pipe-to-ground 121,36 E
+e w/Loil3~crude_g1 pipe-to-ground 115,36 W
+e w/Loil3~crude_g2 pipe-to-ground 129,36 E
+e w/Loil3~crude_g3 pipe-to-ground 123,36 W
+e w/Loil3~crude_p0 pipe 114,35 W
+e w/Loil3~crude_p1 pipe 114,36 W
+e w/Loil3~crude_p10 pipe 122,36 W
+e w/Loil3~crude_p11 pipe 130,35 W
+e w/Loil3~crude_p12 pipe 130,36 W
+e w/Loil3~crude_p2 pipe 114,37 W
+e w/Loil3~crude_p3 pipe 114,38 W
+e w/Loil3~crude_p4 pipe 114,39 W
+e w/Loil3~crude_p5 pipe 114,40 W
+e w/Loil3~crude_p6 pipe 115,40 W
+e w/Loil3~crude_p7 pipe 116,40 W
+e w/Loil3~crude_p8 pipe 117,40 W
+e w/Loil3~crude_p9 pipe 122,35 W
+e w/Loil3~gas_g0 pipe-to-ground 124,15 E
+e w/Loil3~gas_g1 pipe-to-ground 120,15 W
+e w/Loil3~gas_g2 pipe-to-ground 126,10 E
+e w/Loil3~gas_g3 pipe-to-ground 122,10 W
+e w/Loil3~gas_g4 pipe-to-ground 127,22 S
+e w/Loil3~gas_g5 pipe-to-ground 127,12
+e w/Loil3~gas_g6 pipe-to-ground 124,28 W
+e w/Loil3~gas_g7 pipe-to-ground 130,28 E
+e w/Loil3~gas_g8 pipe-to-ground 117,27 W
+e w/Loil3~gas_g9 pipe-to-ground 122,27 E
+e w/Loil3~gas_p0 pipe 125,15 W
+e w/Loil3~gas_p1 pipe 119,15 W
+e w/Loil3~gas_p10 pipe 115,11 W
+e w/Loil3~gas_p11 pipe 115,12 W
+e w/Loil3~gas_p12 pipe 116,12 W
+e w/Loil3~gas_p13 pipe 117,12 W
+e w/Loil3~gas_p14 pipe 118,12 W
+e w/Loil3~gas_p15 pipe 127,10 W
+e w/Loil3~gas_p16 pipe 128,23 W
+e w/Loil3~gas_p17 pipe 127,23 W
+e w/Loil3~gas_p18 pipe 127,11 W
+e w/Loil3~gas_p19 pipe 131,29 W
+e w/Loil3~gas_p2 pipe 121,10 W
+e w/Loil3~gas_p20 pipe 131,28 W
+e w/Loil3~gas_p21 pipe 131,27 W
+e w/Loil3~gas_p22 pipe 131,26 W
+e w/Loil3~gas_p23 pipe 123,29 W
+e w/Loil3~gas_p24 pipe 123,28 W
+e w/Loil3~gas_p25 pipe 115,29 W
+e w/Loil3~gas_p26 pipe 116,29 W
+e w/Loil3~gas_p27 pipe 116,28 W
+e w/Loil3~gas_p28 pipe 116,27 W
+e w/Loil3~gas_p29 pipe 123,27 W
+e w/Loil3~gas_p3 pipe 121,11 W
+e w/Loil3~gas_p4 pipe 121,12 W
+e w/Loil3~gas_p5 pipe 120,12 W
+e w/Loil3~gas_p6 pipe 119,12 W
+e w/Loil3~gas_p7 pipe 119,13 W
+e w/Loil3~gas_p8 pipe 119,14 W
+e w/Loil3~gas_p9 pipe 115,10 W
+e w/Loil3~heavy_g0 pipe-to-ground 118,29 E
+e w/Loil3~heavy_g1 pipe-to-ground 110,29 W
+e w/Loil3~heavy_g2 pipe-to-ground 124,26 E
+e w/Loil3~heavy_g3 pipe-to-ground 114,26 W
+e w/Loil3~heavy_p0 pipe 112,26 W
+e w/Loil3~heavy_p1 pipe 112,27 W
+e w/Loil3~heavy_p10 pipe 119,29 W
+e w/Loil3~heavy_p11 pipe 109,29 W
+e w/Loil3~heavy_p12 pipe 109,28 W
+e w/Loil3~heavy_p13 pipe 110,28 W
+e w/Loil3~heavy_p14 pipe 127,29 W
+e w/Loil3~heavy_p15 pipe 127,28 W
+e w/Loil3~heavy_p16 pipe 127,27 W
+e w/Loil3~heavy_p17 pipe 127,26 W
+e w/Loil3~heavy_p18 pipe 126,26 W
+e w/Loil3~heavy_p19 pipe 125,26 W
+e w/Loil3~heavy_p2 pipe 112,28 W
+e w/Loil3~heavy_p20 pipe 113,26 W
+e w/Loil3~heavy_p3 pipe 111,28 W
+e w/Loil3~heavy_p4 pipe 111,29 W
+e w/Loil3~heavy_p5 pipe 111,19 W
+e w/Loil3~heavy_p6 pipe 111,20 W
+e w/Loil3~heavy_p7 pipe 111,21 W
+e w/Loil3~heavy_p8 pipe 111,22 W
+e w/Loil3~heavy_p9 pipe 110,22 W
+e w/Loil3~light_g0 pipe-to-ground 116,19 E
+e w/Loil3~light_g1 pipe-to-ground 109,19 W
+e w/Loil3~light_g10 pipe-to-ground 122,21 E
+e w/Loil3~light_g11 pipe-to-ground 119,21 W
+e w/Loil3~light_g12 pipe-to-ground 113,29 S
+e w/Loil3~light_g13 pipe-to-ground 113,24
+e w/Loil3~light_g14 pipe-to-ground 114,23 W
+e w/Loil3~light_g15 pipe-to-ground 116,23 E
+e w/Loil3~light_g2 pipe-to-ground 109,15 W
+e w/Loil3~light_g3 pipe-to-ground 112,15 E
+e w/Loil3~light_g4 pipe-to-ground 122,29 W
+e w/Loil3~light_g5 pipe-to-ground 128,29 E
+e w/Loil3~light_g6 pipe-to-ground 129,28 S
+e w/Loil3~light_g7 pipe-to-ground 129,21
+e w/Loil3~light_g8 pipe-to-ground 128,20 E
+e w/Loil3~light_g9 pipe-to-ground 119,20 W
+e w/Loil3~light_p0 pipe 117,19 W
+e w/Loil3~light_p1 pipe 108,19 W
+e w/Loil3~light_p10 pipe 117,20 W
+e w/Loil3~light_p11 pipe 121,29 W
+e w/Loil3~light_p12 pipe 129,29 W
+e w/Loil3~light_p13 pipe 129,20 W
+e w/Loil3~light_p14 pipe 123,19 W
+e w/Loil3~light_p15 pipe 123,20 W
+e w/Loil3~light_p16 pipe 123,21 W
+e w/Loil3~light_p17 pipe 113,23 W
+e w/Loil3~light_p18 pipe 117,23 W
+e w/Loil3~light_p2 pipe 108,18 W
+e w/Loil3~light_p3 pipe 108,17 W
+e w/Loil3~light_p4 pipe 108,16 W
+e w/Loil3~light_p5 pipe 108,15 W
+e w/Loil3~light_p6 pipe 113,15 W
+e w/Loil3~light_p7 pipe 118,22 W
+e w/Loil3~light_p8 pipe 118,21 W
+e w/Loil3~light_p9 pipe 118,20 W
+e w/Loil3~water_g0 pipe-to-ground 119,35 E
+e w/Loil3~water_g1 pipe-to-ground 111,35 W
+e w/Loil3~water_g10 pipe-to-ground 119,19
+e w/Loil3~water_g11 pipe-to-ground 119,27 S
+e w/Loil3~water_g12 pipe-to-ground 119,28
+e w/Loil3~water_g13 pipe-to-ground 119,38 S
+e w/Loil3~water_g14 pipe-to-ground 118,39 E
+e w/Loil3~water_g15 pipe-to-ground 113,39 W
+e w/Loil3~water_g16 pipe-to-ground 126,20
+e w/Loil3~water_g17 pipe-to-ground 126,30 S
+e w/Loil3~water_g2 pipe-to-ground 126,37 E
+e w/Loil3~water_g3 pipe-to-ground 119,37 W
+e w/Loil3~water_g4 pipe-to-ground 118,37 E
+e w/Loil3~water_g5 pipe-to-ground 111,37 W
+e w/Loil3~water_g6 pipe-to-ground 113,21 E
+e w/Loil3~water_g7 pipe-to-ground 109,21 W
+e w/Loil3~water_g8 pipe-to-ground 108,22
+e w/Loil3~water_g9 pipe-to-ground 108,32 S
+e w/Loil3~water_p0 pipe 112,35 W
+e w/Loil3~water_p1 pipe 112,36 W
+e w/Loil3~water_p10 pipe 110,35 W
+e w/Loil3~water_p11 pipe 110,36 W
+e w/Loil3~water_p12 pipe 111,36 W
+e w/Loil3~water_p13 pipe 128,35 W
+e w/Loil3~water_p14 pipe 127,35 W
+e w/Loil3~water_p15 pipe 127,36 W
+e w/Loil3~water_p16 pipe 127,37 W
+e w/Loil3~water_p17 pipe 110,37 W
+e w/Loil3~water_p18 pipe 113,19 W
+e w/Loil3~water_p19 pipe 113,20 W
+e w/Loil3~water_p2 pipe 112,37 W
+e w/Loil3~water_p20 pipe 114,20 W
+e w/Loil3~water_p21 pipe 114,21 W
+e w/Loil3~water_p22 pipe 108,21 W
+e w/Loil3~water_p23 pipe 108,33 W
+e w/Loil3~water_p24 pipe 108,34 W
+e w/Loil3~water_p25 pipe 108,35 W
+e w/Loil3~water_p26 pipe 109,35 W
+e w/Loil3~water_p27 pipe 119,39 W
+e w/Loil3~water_p28 pipe 125,19 W
+e w/Loil3~water_p29 pipe 126,19 W
+e w/Loil3~water_p3 pipe 112,38 W
+e w/Loil3~water_p30 pipe 126,31 W
+e w/Loil3~water_p31 pipe 126,32 W
+e w/Loil3~water_p32 pipe 126,33 W
+e w/Loil3~water_p33 pipe 126,34 W
+e w/Loil3~water_p34 pipe 126,35 W
+e w/Loil3~water_p4 pipe 112,39 W
+e w/Loil3~water_p5 pipe 112,40 W
+e w/Loil3~water_p6 pipe 111,40 W
+e w/Loil3~water_p7 pipe 110,40 W
+e w/Loil3~water_p8 pipe 109,40 W
+e w/Loil3~water_p9 pipe 120,35 W
+e w/inserter6005 inserter 113,6
+e w/inserter6007 inserter 119,6
+e w/inserter6009 inserter 125,6
+e w/long6006 long-handed-inserter 115,6 S
+e w/long6008 long-handed-inserter 121,6 S
+e w/long6010 long-handed-inserter 127,6 S
+e w/medium5554 medium-electric-pole 117,0
+e w/medium5555 medium-electric-pole 123,0
+e w/medium6069 medium-electric-pole 116,6
+e w/medium6070 medium-electric-pole 124,6
+e w/medium6071 medium-electric-pole 114,13
+e w/medium6072 medium-electric-pole 120,13
+e w/medium6073 medium-electric-pole 114,22
+e w/medium6074 medium-electric-pole 116,30
+e w/medium6075 medium-electric-pole 124,27
+e w/medium6079 medium-electric-pole 116,38
+e w/medium6080 medium-electric-pole 121,44
+e w/splitter6011 splitter 106,8
+e w/transport6012 transport-belt 106,7 N
+e w/transport6013 transport-belt 106,6 N
+e w/transport6014 transport-belt 106,5 E
+e w/transport6015 transport-belt 107,5 E
+e w/transport6016 transport-belt 108,5 E
+e w/transport6017 transport-belt 109,5 E
+e w/transport6018 transport-belt 110,5 E
+e w/transport6019 transport-belt 111,5 E
+e w/transport6020 transport-belt 112,5 E
+e w/transport6021 transport-belt 113,5 E
+e w/transport6022 transport-belt 114,5 E
+e w/transport6023 transport-belt 115,5 E
+e w/transport6024 transport-belt 116,5 E
+e w/transport6025 transport-belt 117,5 E
+e w/transport6026 transport-belt 118,5 E
+e w/transport6027 transport-belt 119,5 E
+e w/transport6028 transport-belt 120,5 E
+e w/transport6029 transport-belt 121,5 E
+e w/transport6030 transport-belt 122,5 E
+e w/transport6031 transport-belt 123,5 E
+e w/transport6032 transport-belt 124,5 E
+e w/transport6033 transport-belt 125,5 E
+e w/transport6034 transport-belt 126,5 E
+e w/transport6035 transport-belt 127,5 E
+e w/transport6036 transport-belt 128,4 W
+e w/transport6037 transport-belt 127,4 W
+e w/transport6038 transport-belt 126,4 W circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/transport6039 transport-belt 125,4 W
+e w/transport6040 transport-belt 124,4 W
+e w/transport6041 transport-belt 123,4 W
+e w/transport6042 transport-belt 122,4 W
+e w/transport6043 transport-belt 121,4 W
+e w/transport6044 transport-belt 120,4 W
+e w/transport6045 transport-belt 119,4 W
+e w/transport6046 transport-belt 118,4 W
+e w/transport6047 transport-belt 117,4 W
+e w/transport6048 transport-belt 116,4 W
+e w/transport6049 transport-belt 115,4 W
+e w/transport6050 transport-belt 114,4 W
+e w/transport6051 transport-belt 113,4 W
+e w/transport6052 transport-belt 112,4 W
+e w/transport6053 transport-belt 111,4 W
+e w/transport6054 transport-belt 110,4 W
+e w/transport6055 transport-belt 109,4 W
+e w/transport6056 transport-belt 108,4 W
+e w/transport6059 transport-belt 102,4 W
+e w/transport6060 transport-belt 101,4 W
+e w/transport6061 transport-belt 100,4 W
+e w/transport6062 transport-belt 99,4 W
+e w/transport6063 transport-belt 98,4 W
+e w/transport6064 transport-belt 97,4 W
+e w/transport6065 transport-belt 96,4 W
+e w/transport6066 transport-belt 95,4 W
+e w/underground6057 underground-belt 107,4 W ug=in
+e w/underground6058 underground-belt 103,4 W ug=out
+e w/underground6067 underground-belt 94,4 W ug=in
+e w/underground6068 underground-belt 92,4 W ug=out
