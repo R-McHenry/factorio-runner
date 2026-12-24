@@ -22,9 +22,12 @@
 | s7 | 6h03m | stone mine, plastic, sulfur, advanced circuits, blue packs, 40 techs |
 | s8 | 13h25m | rocket silo researched; second circuit bench, steel, assembler 2s |
 | s9 | 23h17m | copper smelter at the chambers, heating towers, concrete, processing units, light structures, electric engines, foundations; rocket silo built from the base's own goods |
+| q3 | 26h17m | landing pad, foundations, poles, assemblers, solar energy researched (plan `s10.plan` as it then was; `s10b.plan` goes on from here) |
+| s10 | 30h32m | platform `lantern` over Gleba, first 50 space packs on the ground |
+| s11 | 31h57m | **logistic-system researched**: 610 space packs made in orbit, 504 of each pack spent |
 
-After s9 the real game has flown a platform three times (227 tiles, science machine set), each time replayed from q3 (26h17m)
-because of a fault named below; no space science made for real yet.
+The flight was replayed five times from q3; what each lacked is under "learned". The last one waited until 750 processing
+units and light structures and 600 rocket fuel lay in store, and carried spare collectors and assemblers.
 
 Two raids with the spider on the western nests lost the spider both times; no raid since. Breeding is
 off, so the count of biochambers is fixed.
