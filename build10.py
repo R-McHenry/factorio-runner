@@ -36,3 +36,7 @@ g = 'sfuel'      # the coal under the west drills is dug out: solid fuel onto th
 for x in (24, 27): W.add(g, 'requester-chest', x, 56, **reqs(solid_fuel=100)); hand(g, x, 55, 'S')
 W.autopole(g); W.connect(g); W.flush()
 trim(g)
+g = 'stfeed'      # eastern plates by robot into the big steel row
+for x, y, d in ((-50, 70, 'W'), (-48, 70, 'E')):
+    hand(g, x, y, d, 'fast-inserter'); W.add(g, 'requester-chest', x + D[d][0], y, **reqs(iron_plate=600))
+W.autopole(g); W.connect(g); trim(g)

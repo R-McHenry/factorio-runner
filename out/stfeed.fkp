@@ -1,0 +1,5 @@
+fkp 3 stfeed
+e stfeed/4770 fast-inserter -50,70 W
+e stfeed/4771 requester-chest -51,70 request_filters='{"sections":[{"filters":[{"comparator":"=","count":600,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e stfeed/4772 fast-inserter -48,70 E
+e stfeed/4773 requester-chest -47,70 request_filters='{"sections":[{"filters":[{"comparator":"=","count":600,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'

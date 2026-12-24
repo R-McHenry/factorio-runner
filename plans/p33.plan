@@ -1,0 +1,54 @@
+# (goes on from p32 stopped and saved as s32a) third trip: the silo on Vulcanus, and the first packs lifted from there; home: drills and ports of the copper line
+from s32a
+on keepc repeat 30s when alert no-research do research production-science-pack
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 900 do carry iron-ore 50 in @48,-40 --name steel-chest
+( [ game --file platform.lua go name=ship to=vulcanus
+    game --file lua/ask.lua hub=ship
+    at +8m
+    game --file lua/shipwatch.lua x=1
+    game --file spider.lua drop platform=ship x=-92 y=-227 spiders=0 processing-unit=310 low-density-structure=100 requester-chest=8 fast-inserter=5
+    at +40s
+    game --file spider.lua drop platform=ship x=-96 y=-229 spiders=0 concrete=600 medium-electric-pole=30
+    at +40s
+    game --file spider.lua drop platform=ship x=-88 y=-229 spiders=0 carbon=500
+    at +40s
+    game --file spider.lua drop platform=ship x=-100 y=-226 spiders=0 rocket-fuel=100
+    at +50s
+    game --file spider.lua go -93,-223 unit=vspider
+    game --file spider.lua requests construction-robot=10 trash=yes unit=vspider
+    paste out/v_silomaker.fkp @0,0 force ghosts on vulcanus
+    paste out/v_silo.fkp @0,0 force ghosts on vulcanus
+    decon -101,-233,-97,-231 on vulcanus
+    game --file spider.lua empty x=-93 y=-227 radius=14 unit=vspider
+    at +2m
+    game --file spider.lua empty x=-93 y=-227 radius=14 unit=vspider
+    at +2m
+    game --file lua/ask.lua hub=ship from=vulcanus least=200 metallurgic-science-pack=1000
+    game --file lua/vst.lua surface=vulcanus
+    at +6m
+    game --file lua/vst.lua surface=vulcanus
+    game --file lua/shipwatch.lua x=1
+    at +6m
+    game --file spider.lua requests clear trash=no unit=vspider
+    game --file lua/vst.lua surface=vulcanus
+    game --file lua/shipwatch.lua x=1
+    at +6m
+    game --file lua/vst.lua surface=vulcanus
+    game --file lua/shipwatch.lua x=1
+    at +6m
+    game --file lua/vst.lua surface=vulcanus
+    game --file lua/shipwatch.lua x=1
+    save s33v
+    at +700m
+    game --file lua/shipwatch.lua x=1
+  ]
+  [ swap R4 S job_portf
+    when made roboport >= 27
+    swap R4 S job_chestS
+  ]
+  [ when made electric-furnace >= 69
+    swap R4 E job_drill
+  ]
+  [ swap R4 W job_pole2 ]
+)
+end +700m
