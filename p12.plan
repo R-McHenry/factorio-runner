@@ -1,0 +1,67 @@
+# the ring as a workshop: platform floor, panels, turrets, collectors; the first platform, Ember, over Fulgora; the landing pad
+from p11
+research military gun-turret solar-energy military-2 physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2
+paste out/s11b_silo.fkp @0,0 ghosts          # the silo takes what platforms ask for
+[ # the pad's ground: a new roboport first
+  paste out/s13a_port.fkp @0,0 ghosts
+  at +2m
+  decon -69,-105,-66,-102
+  decon -66,-98,-66,-98
+  at +10s
+  decon -63,-101,-63,-101
+]
+[ # floor, for the starter pack and for Ember
+  decon -44,-127,-44,-127                    # a hundred carriers are enough: two request chests come free
+  decon -40,-133,-40,-133
+  decon -61,-102,-59,-97
+  decon -41,-102,-39,-97
+  at +30s
+  paste out/_shop_floor.fkp @0,0 ghosts
+  paste out/_shop_pack.fkp @0,0 ghosts
+  game --file ../fk/library/platform.lua create name=ember planet=fulgora
+  when made space-platform-starter-pack >= 1
+  save p12a
+  at +5m
+  game --file ../fk/library/platform.lua launch name=ember x=-61.5 y=-114.5
+  at +1m
+  game --file lua/ember_floor.lua surface=platform-1
+  paste out/ember.fkp @0,0 ghosts on platform-1
+  decon -41,-101,-39,-97
+  at +30s
+  paste out/_shop_collector.fkp @0,0 ghosts
+  when made asteroid-collector >= 4
+  decon -41,-101,-39,-97
+  at +30s
+  paste out/_shop_crusher.fkp @0,0 ghosts
+  when made crusher >= 1 and research military-2
+  decon -41,-101,-39,-97
+  at +30s
+  paste out/_shop_pierce.fkp @0,0 ghosts
+]
+[ # panels, then the pad
+  decon -57,-102,-55,-97
+  when research solar-energy
+  paste out/_shop_solar.fkp @0,0 ghosts
+  when made solar-panel >= 11
+  decon -57,-102,-55,-97
+  at +30s
+  paste out/_shop_pad.fkp @0,0 ghosts
+  when made cargo-landing-pad >= 1
+  paste out/s13b_pad.fkp @0,0 ghosts
+]
+[ decon -53,-102,-51,-97
+  at +30s
+  paste out/_shop_mag.fkp @0,0 ghosts
+]
+[ decon -37,-102,-35,-97
+  when research gun-turret
+  paste out/_shop_turret.fkp @0,0 ghosts
+]
+[ when used space-platform-starter-pack >= 1 and made piercing-rounds-magazine >= 200
+  wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-1
+  game --file lua/ask.lua hub=ember iron-plate=500:500 ice=400:400 piercing-rounds-magazine=200:100
+  request @-44,-116 requester-chest automation-science-pack=20 logistic-science-pack=20 chemical-science-pack=20 space-science-pack=20
+  save p12
+]
+on keep repeat 1m when alert no-research do research physical-projectile-damage-2 weapon-shooting-speed-2 electric-energy-accumulators stack-inserter advanced-material-processing-2 railway productivity-module production-science-pack utility-science-pack research-speed-3 research-speed-4 mining-productivity-2
+end +700m

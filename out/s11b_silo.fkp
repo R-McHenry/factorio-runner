@@ -72,7 +72,7 @@ e k5 accumulator -68,-110
 e k6 accumulator -68,-108
 e P_-67_-112 medium-electric-pole -67,-112
 e P_-67_-118 medium-electric-pole -67,-118
-e k9 rocket-silo -62,-115 recipe=rocket-part
+e k9 rocket-silo -62,-115 recipe=rocket-part use_transitional_requests=true
 e k10 fast-inserter -57,-114 E
 e k11 requester-chest -56,-114 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
 e P_-57_-113 medium-electric-pole -57,-113
