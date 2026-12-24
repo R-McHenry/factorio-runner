@@ -4,6 +4,7 @@ crusher makes iron ore, a furnace plates. An assembler makes white packs of ice,
 Medium asteroids come even to a station that stands still: five guns, their rounds pressed aboard. Hands on one red wire
 to the hub keep the hold from filling. `python challenge/station.py` writes out/station.fkp"""
 from b import *
+from collections import Counter
 space = Site()
 for x in range(-4, 4):
     for y in range(-4, 4): space.cells[(x, y)] = "the hub"
@@ -36,6 +37,14 @@ while off:
     d, a, b = min((math.dist(a[1:], b[1:]), a, b) for a in on for b in off); assert d <= 9
     f.write(f"w {len(on)} red {a[0]} {b[0]}\n"); on.append(b); off.remove(b)
 f.close()
+# stage one alone: the guns, their press, poles and panels near the hub. It goes up first: what stands before the guns are loaded is lost
+G = [r for r in s.rows if any(k in r for k in ("gun-turret", "firearm-magazine", "solar-panel 5,6", "solar-panel -1,9", "solar-panel 2,9", "solar-panel 5,9", "medium-electric-pole")) and "2,15" not in r and "2,11" not in r]
+at = {tuple(map(int, r.split()[3].split(","))): r for r in s.rows}
+G += [at[c] for c in ((-2, 4), (3, -5), (-5, -4), (-5, 6), (4, -4), (2, 4))]
+G = list(dict.fromkeys(G)); keys = {r.split()[1] for r in G}
+W = [l for l in open(os.path.join(OUT, "station.fkp")) if l.startswith("w ") and l.split()[3] in keys and l.split()[4] in keys]
+open(os.path.join(OUT, "guns.fkp"), "w").write("fkp 3 guns\n" + "\n".join(G) + "\n" + "".join(W))
+print("guns first:", Counter(r.split()[2] for r in G))
 F = {(x, y) for x, y in space.cells if not (-5 <= x <= 4 and -5 <= y <= 4)}
-print("foundation beyond the starter floor:", len(F)); from collections import Counter
+print("foundation beyond the starter floor:", len(F))
 print(Counter(r.split()[2] for r in s.rows))

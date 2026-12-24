@@ -1,0 +1,34 @@
+fkp 3 guns
+e station1 inserter -4,4 circuit_enabled=true circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e station20 assembling-machine-2 -3,6 recipe=firearm-magazine
+e station23 gun-turret 4,-6
+e station25 gun-turret -6,-4
+e station27 gun-turret -6,6
+e station29 gun-turret 6,-4
+e station31 gun-turret 3,6
+e station32 solar-panel 5,6
+e station33 solar-panel -1,9
+e station34 solar-panel 2,9
+e station35 solar-panel 5,9
+e station42 medium-electric-pole -1,-5
+e station43 medium-electric-pole 2,-5
+e station44 medium-electric-pole -5,-2
+e station45 medium-electric-pole -5,2
+e station46 medium-electric-pole -1,4
+e station47 medium-electric-pole 4,0
+e station48 medium-electric-pole 2,7
+e station21 inserter -2,4 S
+e station22 inserter 3,-5 S
+e station24 inserter -5,-4 E
+e station26 inserter -5,6 E
+e station28 inserter 4,-4 W
+e station30 inserter 2,4
+w 0 copper station43 station42
+w 0 copper station45 station44
+w 0 copper station48 station46
+w 0 copper station46 station45
+w 0 copper station44 station42
+w 0 copper station47 station43
+w 0 copper station47 station46
+w 0 copper station47 station42
+w 0 copper station44 station43
