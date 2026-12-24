@@ -42,8 +42,20 @@ paste out/op_frame.fkp @0,0 ghosts
   paste out/fe1_d0.fkp @0,0 ghosts
   when made electric-mining-drill >= 4
   save drills4
+  when research gun-turret                # four turrets before the next drills: the first raid may come at 16
+  request @22,4 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=40
+  recipe @19,4 assembling-machine-1 gun-turret
+  decon 21,4,21,4
+  at +4s
+  paste out/handW.fkp @0,0 ghosts
+  when made gun-turret >= 4
+  request @22,4 requester-chest copper-plate=20 iron-plate=60 iron-gear-wheel=30 electronic-circuit=12
+  recipe @19,4 assembling-machine-1 electric-mining-drill
+  decon 21,4,21,4
+  at +4s
+  paste out/handW.fkp @0,0 ghosts
   paste out/fe1_d1.fkp @0,0 ghosts
-  when made electric-mining-drill >= 8 and research automation
+  when made electric-mining-drill >= 8 and made firearm-magazine >= 24
   request @16,27 requester-chest copper-ore=100 coal=20
   paste out/port_ne.fkp @0,0 ghosts
   game --file lua/poles.lua
@@ -51,8 +63,9 @@ paste out/op_frame.fkp @0,0 ghosts
   request @22,4 requester-chest copper-plate=60 iron-plate=60 iron-gear-wheel=30 copper-cable=60 electronic-circuit=12
   recipe @19,4 assembling-machine-1 copper-cable
   decon 21,4,21,4
-  paste out/h1_am.fkp @0,0 ghosts         # the red packs' machine makes machines
+  decon 22,5,22,5
   at +4s
+  paste out/h1_am.fkp @0,0 ghosts         # the red packs' machine makes machines
   paste out/handW.fkp @0,0 ghosts
   decon 22,3,22,3                        # it stood before an empty place and may hold anything
   at +4s
@@ -75,9 +88,14 @@ paste out/op_frame.fkp @0,0 ghosts
   paste out/fe1_d3.fkp @0,0 ghosts
   paste out/arm1e.fkp @0,0 ghosts
 ]
+[ when research automation
+  decon 22,5,22,5                        # the hand may hold what the new work never wants
+  at +3s
+  paste out/h1_mags.fkp @0,0 ghosts
+]
 # the rush: everything the belt gives goes into guns and rounds, and the nest beside the iron goes before its waves are many
 [ when have gun-turret >= 4 and have firearm-magazine >= 20      # a first raid of forty may come at 18
-  game --file lua/stand.lua at=-20,63 n=4 rounds=6
+  game --file lua/stand.lua at=-20,63 n=4 rounds=5
   when have gun-turret >= 4 and have firearm-magazine >= 40
   game --file lua/stand.lua at=-20,63 n=4 rounds=9
   save guns8

@@ -66,3 +66,4 @@ q.pole(-44, 30); fac.LATER.append("cu1_d0"); q.link(near=["ports1"]); q.save()
 fac.STANDING.remove("h1_red"); side("h1_guns", H1, "S", "gun-turret", 14, fast=True)
 
 side("h1_am", H1, "S", "assembling-machine-1", 4, fast=True)
+side("h1_mags", H1, "S", "firearm-magazine", 60, fast=True)
