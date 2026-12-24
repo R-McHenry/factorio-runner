@@ -12,6 +12,7 @@ from cells import *
 from organs import bench, stock_below
 M, P = "medium-electric-pole", 48
 VITAMINS = ("roboport", "requester-chest", "passive-provider-chest")
+ROBOTS = {"logistic-robot": 40, "construction-robot": 10}
 SIDES = dict(e=(P, 0), s=(0, P), w=(-P, 0), n=(0, -P))
 ORE = {}      # tile box of each field, relative to the middle pole
 
@@ -88,7 +89,9 @@ def body(want):
         if e["name"] == "fast-inserter":      # nothing in the cell makes those
             e["name"] = "inserter"
     # the middle: port, the eye that tells every cell of ghosts, and the gate from the long wire to the cell's own
-    c.add("port", "roboport", 1, 1, control_behavior={"read_items_mode": 1})
+    # a cell brings its own carriers: without them the 26 cells of the first try shared 200 robots, and none was ever free
+    c.add("port", "roboport", 1, 1, control_behavior={"read_items_mode": 1}, items=[
+        {"id": {"name": n}, "items": {"in_inventory": [{"inventory": 1, "stack": i, "count": k}]}} for i, (n, k) in enumerate(ROBOTS.items())])
     c.red("port", "neg")
     c.add("watch", "area-scanner", -2, -2, **scanner(-24, -24, P + 4, P + 4))
     c.red("watch", "mid")
@@ -153,7 +156,7 @@ if __name__ == "__main__":
       S.create_entity{{name='electric-energy-interface',position={{-2,-11}},force='player'}}
       local r=S.find_entities_filtered{{name='roboport'}}[1] r.insert{{name='construction-robot',count=150}} r.insert{{name='logistic-robot',count=350}}
       F=game.forces.player F.worker_robots_speed_modifier=2 F.worker_robots_storage_bonus=3
-      for i,n in ipairs{{'roboport','requester-chest','passive-provider-chest'}} do for k=0,3 do local b=S.create_entity{{name='passive-provider-chest',position={{-14.5+i,-10.5-k}},force='player'}} b.insert{{name=n,count=2400}} end end
+      for i,n in ipairs{{'roboport','requester-chest','passive-provider-chest','logistic-robot'}} do for k=0,3 do local b=S.create_entity{{name='passive-provider-chest',position={{-15.5+i,-10.5-k}},force='player'}} b.insert{{name=n,count=2400}} end end
       rcon.print(#m..' laid, ghosts left '..S.count_entities_filtered{{type='entity-ghost'}}..', water '..w)"""))
     g.text(s)
     print("genome in:", g.lua("rcon.print(tostring(remote.call('seed','import',-2,-5,table.concat(_G.T),'tiled')))"))
@@ -163,6 +166,6 @@ if __name__ == "__main__":
         rows.append(g.j("""(function() local S,F=game.surfaces.tiled,game.forces.player local w=F.logistic_networks.tiled[1] local h={} for _,n in pairs{'iron-plate','copper-plate','steel-plate','coal','stone','iron-ore','copper-ore','iron-gear-wheel','electronic-circuit','assembling-machine-1','electric-mining-drill','inserter','stone-furnace','medium-electric-pole','decider-combinator','blueprint-deployer','area-scanner','constant-combinator'} do h[n]=w.get_item_count(n) end
           return {t=game.tick/3600,cells=S.count_entities_filtered{name='roboport'},ghosts=S.count_entities_filtered{type='entity-ghost'},drills=S.count_entities_filtered{name='electric-mining-drill'},ams=S.count_entities_filtered{name='assembling-machine-1'},have=h,laid=remote.call('seed','count')} end)()"""))
         r = rows[-1]
-        print(m + 2, "cells", r["cells"], "ghosts", r["ghosts"], "drills", r["drills"], "ams", r["ams"], " ".join(f"{k[:9]}{v}" for k, v in r["have"].items()), flush=True)
+        print(m + 2, "free robots", g.lua("local w=game.forces.player.logistic_networks.tiled[1] rcon.print(w.available_logistic_robots..'/'..w.all_logistic_robots)"), "cells", r["cells"], "ghosts", r["ghosts"], "drills", r["drills"], "ams", r["ams"], " ".join(f"{k[:9]}{v}" for k, v in r["have"].items()), flush=True)
         json.dump(rows, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out", "replicator_fast.json" if FAST else "replicator.json"), "w"))
     g.g.save("end")

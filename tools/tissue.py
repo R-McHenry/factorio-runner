@@ -12,11 +12,12 @@ from organs import bench, stock_below
 import flood
 from replicator import smelt, P
 M = "medium-electric-pole"
-PAGES = ["port", "iron", "copper", "steel", "mall", "ore e", "ore s", "ore w", "ore n", "find e", "find s", "find w", "find n"]
+PAGES = ["port", "iron", "copper", "steel", "mall", "ore e", "ore s", "ore w", "ore n", "find e", "find s", "find w", "find n", "find e2", "find s2", "find w2", "find n2"]
 PLOTS = dict(ne=(2, -16), se=(2, 6), sw=(-22, 6))
 NEEDS = {"iron-ore": 4000, "copper-ore": 2500, "coal": 1000, "stone": 600}     # an ore is dug for only while less than this lies in stock
 SOCKET = (10, -1)          # a pole of the cell, seen from each plot's corner
-SITES = dict(e=(13, 1, (16, 0)), s=(1, 13, (0, 16)), w=(-19, 1, (-16, 0)), n=(1, -19, (0, -16)))
+SITES = dict(e=(13, 1, (16, 0)), s=(1, 13, (0, 16)), w=(-19, 1, (-16, 0)), n=(1, -19, (0, -16)),
+             e2=(13, -9, (16, 0)), s2=(-7, 13, (0, 16)), w2=(-19, -9, (-16, 0)), n2=(-14, -23, (-6, -21)))   # both sides of each arm, for an arm cuts a patch in two
 SIDES = dict(e=(P, 0), s=(0, P), w=(-P, 0), n=(0, -P))
 I, C_, G_, X, K, ST, T = "iron-plate", "copper-plate", "iron-gear-wheel", "electronic-circuit", "copper-cable", "steel-plate", "iron-stick"
 
@@ -73,7 +74,7 @@ def port(bills):
             p = c.add(f"p{k}{r}", M, sx // P * r, sy // P * r)
             c.copper(last, p), c.red(last, p)
             last = p
-    for k, (x, y, b) in dict(se=(12, 5, "pe8"), sw=(-12, 5, "pw8"), n1=(8, -18, "pn16"), ne=(12, -17, "k_n1"), h1=(-6, -7, "pn8"), h2=(-6, -14, "k_h1")).items():
+    for k, (x, y, b) in dict(se=(12, 5, "pe8"), sw=(-12, 5, "pw8"), n1=(8, -18, "pn16"), ne=(12, -17, "k_n1"), h1=(-6, -7, "pn8"), h2=(-6, -14, "k_h1"), h3=(-6, -21, "k_h2")).items():
         c.add("k_" + k, M, x, y), c.copper("k_" + k, b), c.red("k_" + k, b)
 
     def brain(k, row, eye, page, xy, conds, wait):
@@ -87,7 +88,7 @@ def port(bills):
             kw["control_behavior"]["decider_conditions"]["outputs"].append({"signal": sig("P"), "copy_count_from_input": True, "networks": {"red": True, "green": False}})
         c.add(f, "decider-combinator", -4, row, E, **kw)
         c.wire(f, GREEN, e, GREEN), c.wire(f, OGREEN, f, GREEN), c.wire(f, OGREEN, d, GREEN), c.green(d, a)
-        c.red(d, "k_h1" if row > -12 else "k_h2")
+        c.red(d, "k_h1" if row > -12 else "k_h3")
         if page:
             c.wire(f, RED, d, RED)
     pay = lambda b: [(n, ">=", v, "red") for n, v in b.items()] + [("L", "=", 0, "red")]
@@ -99,12 +100,12 @@ def port(bills):
         for j, o in enumerate(flood.ORES):
             g = [(o, ">=", 3000, "green")] + free + pay(flood.BILL) + [(o, "<", NEEDS[o], "red")]
             conds += [("or",) + g[0]] + g[1:] if j else g
-        brain("F" + k, -5 - i, (x, y, flood.TW, flood.TH), 10 + i, (x, y), conds, 300 + 30 * i)
+        brain("F" + k, -5 - i if i < 4 else -14 - i, (x, y, flood.TW, flood.TH), 10 + i, (x, y), conds, 300 + 30 * i)
     for i, (k, (x, y)) in enumerate(PLOTS.items()):
         noore = [(o, "=", 0, "green") for o in flood.ORES]
         brain("O" + k, -9 - i, (x, y, 21, 16), 0, (x, y), [("P", ">", 0, "red")] + free + noore, 600 + 60 * i)
     # what is short: at most one of these is true
-    low = dict(iron=(I, 800), copper=(C_, 400), steel=(ST, 80))
+    low = dict(iron=(I, 800), copper=(C_, 400), steel=(ST, 50))
     enough = lambda *w: [(low[k][0], ">=", low[k][1], "red") for k in w]
     short = lambda k: [(low[k][0], "<", low[k][1], "red")]
     need = dict(iron=(2, short("iron") + [("iron-ore", ">=", 600, "red"), ("coal", ">=", 100, "red")]),
