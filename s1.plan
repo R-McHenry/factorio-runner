@@ -1,26 +1,68 @@
-# Stage 1: the reactor, the first smelters, a lab, the first ten red packs. The spider fetches iron.
-[ pl: paste out/plant.fkp @0,0 ghosts
-  pp: paste out/plantpoles.fkp @0,0 ghosts
+# written by plans.py
+[ # the reactor first, two cells carried in by hand while the robots are full; six panels cannot feed a port's chargers
+  pl: paste out/plant.fkp @0,0 ghosts
+  paste out/plantpoles.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  when built pl
+  carry uranium-fuel-cell 2 in @80,77
+  at +4m
   a: paste out/s1a.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
   lb: paste out/labs1.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
   dk: paste out/dock.fkp @0,0 ghosts
-  game --file lua/wireup.lua
+  game --file lua/wireup.lua surface=gleba
   game --file lua/pick_base.lua copper-stromatolite 56,116,84,144
+  request @50,95 requester-chest iron-plate=100 copper-plate=60 stone=50
+  recipe @47,95 assembling-machine-1 stone-furnace
+  when finished @47,95 >= 10
+  recipe @47,95 assembling-machine-1 iron-gear-wheel
+  when finished @47,95 >= 46
+  request @50,95 requester-chest iron-plate=50 copper-plate=50 electronic-circuit=20 iron-gear-wheel=20 transport-belt=8
+  recipe @47,95 assembling-machine-1 lab
+  when finished @47,95 >= 48
+  research automation logistics logistic-science-pack gun-turret steel-processing
+  recipe @47,95 assembling-machine-1 automation-science-pack
+  when finished @47,95 >= 58
+  when research automation
+  request @50,95 requester-chest iron-plate=100 copper-plate=100
+  recipe @47,95 assembling-machine-1 iron-gear-wheel
+  when finished @47,95 >= 103
+  save s1
 ]
-[ game --file lua/spider.lua go 132,-70
-  at +20s
+[ # the spider and the first iron
+  game --file lua/spider.lua go 132,-70
+  at +25s
+  game --file lua/spider.lua go 132,-70
+  at +6s
   game --file lua/pick.lua iron-stromatolite
-  at +7m
+  at +6m
   game --file lua/pick.lua iron-stromatolite
-  at +1m
+  at +6m
   game --file lua/spi.lua
-  game --file lua/spider.lua go 84,117
-  at +20s
   game --file lua/spider.lua go 84,119
-  at +10s
+  at +25s
   game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  at +4m
   game --file lua/spi.lua
+  game --file lua/spider.lua go 132,-70
+  at +25s
+  game --file lua/spider.lua go 132,-70
+  at +6s
+  game --file lua/pick.lua iron-stromatolite
   at +3m
   game --file lua/spi.lua
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
 ]
-end +13m
+end +35m
