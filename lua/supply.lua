@@ -1,7 +1,7 @@
 -- supply.lua: robots are asked (item requests, as `fk carry` makes them) to bring rounds to guns that run low and packs no belt brings to the labs.
 -- one rule in place of a hundred `on ... carry` rules, which slowed the game to a tenth
 local s=game.surfaces.nauvis local f=game.forces.player local stock={}
-for _,l in pairs(f.logistic_networks) do for _,n in pairs(l) do for _,i in pairs{"firearm-magazine","piercing-rounds-magazine","military-science-pack","space-science-pack","repair-pack"} do stock[i]=(stock[i] or 0)+n.get_item_count(i) end end end
+for _,l in pairs(f.logistic_networks) do for _,n in pairs(l) do for _,i in pairs{"firearm-magazine","piercing-rounds-magazine","military-science-pack","space-science-pack","repair-pack","productivity-module","flying-robot-frame","processing-unit"} do stock[i]=(stock[i] or 0)+n.get_item_count(i) end end end
 local asked={} for _,p in pairs(s.find_entities_filtered{type="item-request-proxy",force=f}) do if p.proxy_target then asked[p.proxy_target.unit_number]=true end end
 local out={}
 local function ask(e,id,item,n) local v=e.get_inventory(id) local spots,left={},n
@@ -12,6 +12,9 @@ for _,g in pairs(s.find_entities_filtered{name="gun-turret",force=f}) do local v
 local L=s.find_entities_filtered{name="lab",force=f}
 for _,k in pairs{{"military-science-pack",8},{"space-science-pack",20}} do local low={} for _,l in pairs(L) do if not asked[l.unit_number] and l.get_inventory(defines.inventory.lab_input).get_item_count(k[1])<k[2]/2 then low[#low+1]=l end end
  local n=math.min(k[2],math.floor((stock[k[1]] or 0)/math.max(1,#low))) if #low>0 and n>=2 then for _,l in pairs(low) do if ask(l,defines.inventory.lab_input,k[1],n) then asked[l.unit_number]=true end end end end
+-- what the pack makers wait for is brought from the stock: module, frame and unit
+for _,e in pairs(s.find_entities_filtered{type="assembling-machine",force=f}) do local r=e.get_recipe() local L=r and ({["production-science-pack"]={{"productivity-module",4,8,0}},["utility-science-pack"]={{"processing-unit",5,20,200},{"flying-robot-frame",3,6,4}}})[r.name]
+ for _,w in pairs(L or {}) do if not asked[e.unit_number] and e.get_item_count(w[1])<w[2] and stock[w[1]]>=w[3]+w[4] then if ask(e,defines.inventory.crafter_input,w[1],w[3]) then asked[e.unit_number]=true end end end end
 -- finished logistic robots go into a roboport in the middle; construction robots too while the ports hold under 300
 local P=s.find_entities_filtered{name="roboport",force=f,position={166,60},radius=90} local cons=0 for _,l in pairs(f.logistic_networks) do for _,n in pairs(l) do cons=cons+n.all_construction_robots end end
 for _,k in pairs{{"logistic-robot",5,0},{"construction-robot",20,20}} do local have=0 for _,l in pairs(f.logistic_networks) do for _,n in pairs(l) do have=have+n.get_item_count(k[1]) end end

@@ -31,3 +31,6 @@ for l in ("copper1", "copper2", "iron1", "iron2"):
     for k, (n, x, y, d, a) in W.layers[l].e.items():
         if n == "stone-furnace": fx.put("steel-furnace", x, y, d, force=True)
 fx.write()
+fr = W.layer("frames")                  # robot frames were what yellow packs waited for: four more makers, robot-fed, next to the port at 94,95
+for x, y in ((73, 98), (77, 98), (73, 106), (77, 106)): bench(fr, x, y, "flying-robot-frame", 60, dict(electric_engine_unit=8, battery=16, steel_plate=8, electronic_circuit=24), bar=3)
+fr.cover(MP); fr.write()
