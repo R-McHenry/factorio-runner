@@ -27,9 +27,32 @@ See the bottom of this file for the latest state.
 - The spider's robots pocket whatever is taken down near it: it leaves the yard in the first second.
 - Limits on every shop's last hand (stock below N) decide what grows; guns and rounds unlimited ate all the iron.
 
-## State (real game, from ghosts, on the base's own goods)
-- 0:23 the first great wave (115) dies with nothing lost. 0:38 copper on its belt. 0:44 red science, 0:57 green.
-- 0:58:40 to 1:02:50 **the strike: the whole south-west cluster (12 spawners, 2 worms) destroyed.** The spider walks to (-44,86) with 400
-  rounds and 20 turrets aboard, 24 turret ghosts at (-50,92), then 14 at (-60,102), then 14 at (-66,113); afterwards the turrets behind go back to store.
-  Before it: gun damage 1, firing speed 1, 5 makers of rounds, 350 rounds in stock.
-- 1:12 iron 450, copper 312, rounds 90 a minute, 72 turrets, 2800 kills, 62 pieces lost since the start.
+## State (real game, from ghosts, on the base's own goods; every number read from the plays)
+| game time | plan, from save | what stood |
+|---|---|---|
+| 0:23 | `p1_open` (start) | the first great wave (115) dies, nothing lost |
+| 0:44 / 0:57 | `p1_open`, `p2_science` (copper2) | red / green science |
+| 1:03 | `p2_science` | the south-west cluster (12 spawners, 2 worms) destroyed by spider and turret creep |
+| 1:45 | `p3_steel` (h112) | steel, a belt-fed science block with 12 labs, a full ring of guards; 620 iron a minute |
+| 2:02 | `p4_blue` (h145) | second iron works (15 drills, 12 steel furnaces): 1000 iron a minute; 24 labs on two pack belts |
+| 2:19 | `p4_blue` | the routed oil and blue works laid when sulfur is known; first blue packs about 2:33 |
+| 2:41 | `p4_blue` | flamethrowers known; military packs flow |
+| 3:15 | `p5_fire` (h245) | a ring main of crude to flame turrets, 24 labs busy for the whole half hour, robotics known |
+Next: `p6_silo` (h315): advanced oil with cracking, the rocket's parts, the silo.
+
+**Only drawn, not yet played** at this line: whatever plan is named "Next".
+
+### How the plans chain
+`p1_open` > `p2_science` > `p3_steel` > `p4_blue` > `p5_fire` > `p6_silo`. Each begins with `from SAVE`. Two drawings read what stands from the
+save before them: `lua/occ.lua` writes `occ-SAVE.txt`, then `python ring.py h245` draws the fire ring and `python silo.py h315 45,-21,52,-16` the silo works.
+All other drawings: `python make_*.py`.
+
+### Learned after 1:45
+- **A wave breaks a base whose robots are busy.** With 500 ghosts laid at once the guards got neither rounds nor repairs and a wave of 160 went
+  through from the east at 2:53. So: guards first, iron second, big works last, and each big work only when the one before stands.
+- Doubling iron before oil brought blue science 14 minutes earlier than oil first.
+- When the shop turns every small assembler into a bigger one, drawings that ask for small ones wait for ever.
+- Swapping rounds in turrets by robots must count what is already ordered, or turrets stand empty waiting for rounds that do not exist.
+- A pumpjack must run before oil processing can be researched (the game's own trigger).
+- 3 wells at 95% give about 28 crude a second: basic processing carries about 20 blue packs a minute, advanced with cracking twice that.
+- The robots build only within 55 cells of a port: anything drawn outside waits for ever.

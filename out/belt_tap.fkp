@@ -1,0 +1,4 @@
+fkp 3 belt_tap
+e a0 inserter 63,34 W use_filters=true filters='[{"comparator":"=","index":1,"name":"transport-belt","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"transport-belt","type":"item"}}'
+e a1 passive-provider-chest 64,34
+e a2 medium-electric-pole 60,35

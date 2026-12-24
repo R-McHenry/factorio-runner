@@ -1,0 +1,90 @@
+# Advanced oil, the silo's parts, chests of our own making
+from h315
+[ when research logistic-robotics
+  decon 22,3,22,3                        # the small shop's north side: steel chests for the logistic ones
+  decon 24,2,24,2
+  recipe @22,1 assembling-machine-1 steel-chest
+  recipe @22,1 assembling-machine-2 steel-chest
+  request @22,4 requester-chest iron-plate=80 iron-gear-wheel=40 copper-plate=30 copper-cable=20 steel-plate=30 iron-stick=20 electronic-circuit=30
+  decon 40,4,40,4                        # H3 is done: its requester and two chests go to the silo works
+  decon 39,0,41,2
+  decon 40,3,40,3
+  decon 36,3,39,5
+  decon 40,5,40,7
+  decon 39,7,39,7
+  decon 37,1,38,2
+  decon 42,2,43,2
+  decon 37,7,38,7
+  decon 16,26,16,26
+  decon 14,24,14,24
+  decon 51,-15,51,-15
+  decon 51,-16,51,-16
+  decon 55,-16,55,-16
+  decon 50,-15,50,-15
+  decon 50,-11,50,-11
+  decon 49,-16,49,-16
+  decon 45,-16,45,-16
+  decon 50,-17,50,-17
+  decon 50,-21,50,-21
+  decon 53,-13,53,-13
+  decon 47,-19,47,-19
+  decon 40,-14,40,-14
+  decon 59,-16,59,-16
+  decon 50,-7,50,-7
+  decon 41,-16,41,-16
+  decon 50,-25,50,-25
+  decon 53,-18,53,-18
+  decon 53,-14,53,-14
+  decon 46,-18,46,-18
+  decon 46,-14,46,-14
+  decon 48,-8,48,-8
+  decon 58,-14,58,-14
+  decon 50,-23,50,-23
+  decon 50,-24,50,-24
+  game --file lua/away.lua box=43,-54,56,-46
+  game --file lua/away.lua box=60,-25,64,-18
+  at +10s
+  paste out/taps.fkp @0,0 ghosts
+  paste out/h1n_steel-chest.fkp @0,0 ghosts
+  recipe @16,24 assembling-machine-1 passive-provider-chest
+  recipe @16,24 assembling-machine-2 passive-provider-chest
+  request @16,27 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=60 transport-belt=20 firearm-magazine=40 copper-plate=40 pipe=30 assembling-machine-1=4 advanced-circuit=6 steel-chest=6
+  paste out/m1n_passive-provider-chest.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  game --file lua/stand.lua at=54,-61 n=8 rounds=12
+  save chests
+  when have passive-provider-chest >= 11
+  decon 16,26,16,26
+  decon 14,24,14,24
+  recipe @16,24 assembling-machine-1 chemical-plant
+  recipe @16,24 assembling-machine-2 chemical-plant
+  at +8s
+  paste out/m1n_chemical-plant.fkp @0,0 ghosts
+  paste out/belt_tap.fkp @0,0 ghosts
+  recipe @-6,28 assembling-machine-1 firearm-magazine
+  recipe @-6,28 assembling-machine-2 firearm-magazine
+  paste out/mags3.fkp @0,0 ghosts
+  when have chemical-plant >= 5 and have pipe-to-ground >= 60 and have pipe >= 53
+  decon 3,20,3,20                        # turrets come from the first shop from now on
+  paste out/silo_works.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  save silo_laid
+  when made chemical-plant >= 9
+  decon 16,26,16,26
+  decon 14,24,14,24
+  recipe @16,24 assembling-machine-1 gun-turret
+  recipe @16,24 assembling-machine-2 gun-turret
+  at +8s
+  paste out/m1n_gun-turret.fkp @0,0 ghosts
+]
+on conv repeat 20s when made chemical-plant >= 5 do game --file lua/conv.lua
+on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=physical-projectile-damage-3,logistic-robotics,worker-robots-speed-2,refined-flammables-1,weapon-shooting-speed-3,refined-flammables-2,physical-projectile-damage-4,low-density-structure,processing-unit,rocket-fuel,advanced-material-processing-2,rocket-silo,construction-robotics,worker-robots-speed-2
+on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=7 to=13
+on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=80,30 keep=40
+on up3 repeat 30s when have assembling-machine-2 >= 1 do game --file lua/upg.lua box=-9,-12,30,35 from=assembling-machine-1 to=assembling-machine-2 keep=8
+on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
+on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
+[ at 4h
+  save h400
+]
+end 4h0m10s

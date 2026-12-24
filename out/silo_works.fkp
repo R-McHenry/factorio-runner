@@ -1,7 +1,7 @@
 fkp 3 silo_works
 e a0 chemical-plant 41,-21 S recipe=light-oil-cracking
-e a1 chemical-plant 47,-18 S recipe=light-oil-cracking
-e a2 chemical-plant 55,-16 S recipe=heavy-oil-cracking
+e a1 chemical-plant 45,-21 S recipe=light-oil-cracking
+e a2 chemical-plant 52,-16 S recipe=heavy-oil-cracking
 e a3 chemical-plant 43,-27 S recipe=lubricant
 e a4 chemical-plant 47,-27 S recipe=solid-fuel-from-light-oil
 e a5 inserter 49,-27 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"solid-fuel","type":"item"}}'
@@ -58,8 +58,8 @@ e a55 pipe-to-ground 44,-16 S
 e a56 pipe-to-ground 44,-25
 e a57 pipe 44,-14
 e a58 pipe-to-ground 45,-14 W
-e a59 pipe-to-ground 53,-14 E
-e a60 pipe 54,-14
+e a59 pipe-to-ground 50,-14 E
+e a60 pipe 51,-14
 e a61 pipe-to-ground 24,-12 S
 e a62 pipe-to-ground 24,-15
 e a63 pipe 24,-16
@@ -73,136 +73,125 @@ e a70 pipe-to-ground 39,-16 E
 e a71 pipe 40,-16
 e a72 pipe-to-ground 40,-17 S
 e a73 pipe-to-ground 40,-19
-e a74 pipe-to-ground 40,-15
-e a75 pipe-to-ground 40,-13 S
-e a76 pipe 40,-12
-e a77 pipe-to-ground 41,-12 W
-e a78 pipe-to-ground 45,-12 E
-e a79 pipe 46,-12
-e a80 pipe-to-ground 46,-13 S
-e a81 pipe-to-ground 46,-16
-e a82 pipe-to-ground 47,-12 W
-e a83 pipe-to-ground 56,-12 E
-e a84 pipe 57,-12
-e a85 pipe-to-ground 57,-13 S
-e a86 pipe-to-ground 57,-17
-e a87 pipe 57,-18
-e a88 pipe 56,-18
-e a89 pipe-to-ground 55,-18 E
-e a90 pipe-to-ground 50,-18 W
-e a91 pipe 49,-18
-e a92 pipe-to-ground 49,-19 S
-e a93 pipe-to-ground 49,-24
-e a94 pipe 49,-25
-e a95 pipe 48,-25
-e a96 pipe 50,-25
-e a97 pipe 51,-25
-e a98 pipe-to-ground 51,-26 S
-e a99 pipe-to-ground 51,-36
-e a100 pipe 51,-37
-e a101 pipe 37,-16
-e a102 pipe-to-ground 37,-17 S
-e a103 pipe-to-ground 37,-22
-e a104 pipe 37,-23
-e a105 pipe-to-ground 38,-23 W
-e a106 pipe-to-ground 41,-23 E
-e a107 pipe 42,-23
-e a108 pipe-to-ground 43,-23 W
-e a109 pipe-to-ground 47,-23 E
-e a110 pipe 48,-23
-e a111 pipe-to-ground 48,-22
-e a112 pipe-to-ground 48,-20 S
-e a113 pipe-to-ground -9,-57 W
-e a114 pipe-to-ground -2,-57 E
-e a115 pipe -1,-57
-e a116 pipe-to-ground -1,-56
-e a117 pipe-to-ground -1,-48 S
-e a118 pipe-to-ground -1,-47
-e a119 pipe-to-ground -1,-37 S
-e a120 pipe-to-ground -1,-36
-e a121 pipe-to-ground -1,-26 S
-e a122 pipe-to-ground -1,-25
-e a123 pipe-to-ground -1,-16 S
-e a124 pipe -1,-15
-e a125 pipe-to-ground 0,-15 W
-e a126 pipe-to-ground 10,-15 E
-e a127 pipe 11,-15
-e a128 pipe-to-ground 11,-14
-e a129 pipe-to-ground 11,-4 S
-e a130 pipe 11,-3
-e a131 pipe-to-ground 12,-3 W
-e a132 pipe-to-ground 22,-3 E
-e a133 pipe 23,-3
-e a134 pipe-to-ground 23,-4 S
-e a135 pipe-to-ground 23,-6
-e a136 pipe 23,-2
-e a137 pipe-to-ground 24,-2 W
-e a138 pipe-to-ground 30,-2 E
-e a139 pipe 31,-2
-e a140 pipe-to-ground 31,-3 S
-e a141 pipe-to-ground 31,-6
-e a142 pipe-to-ground 32,-2 W
-e a143 pipe-to-ground 41,-2 E
-e a144 pipe 42,-2
-e a145 pipe-to-ground 42,-3 S
-e a146 pipe-to-ground 42,-13
-e a147 pipe-to-ground 42,-14 S
-e a148 pipe-to-ground 42,-19
-e a149 pipe-to-ground 43,-2 W
-e a150 pipe-to-ground 47,-2 E
-e a151 pipe 48,-2
-e a152 pipe-to-ground 48,-3 S
-e a153 pipe-to-ground 48,-13
-e a154 pipe-to-ground 48,-14 S
-e a155 pipe-to-ground 48,-16
-e a156 pipe 49,-2
-e a157 pipe-to-ground 50,-2 W
-e a158 pipe-to-ground 60,-2 E
-e a159 pipe 61,-2
-e a160 pipe-to-ground 61,-3 S
-e a161 pipe-to-ground 61,-13
-e a162 pipe 61,-14
-e a163 pipe-to-ground 60,-14 E
-e a164 pipe-to-ground 57,-14 W
-e a165 pipe 56,-14
-e a166 pipe-to-ground 61,-15 S
-e a167 pipe-to-ground 61,-20
-e a168 pipe 61,-21
-e a169 pipe-to-ground 60,-21 E
-e a170 pipe-to-ground 55,-21 W
-e a171 pipe 54,-21
-e a172 pipe-to-ground 54,-22 S
-e a173 pipe-to-ground 54,-27
-e a174 pipe 54,-28
-e a175 pipe 55,-28
-e a176 pipe 54,-20
-e a177 pipe-to-ground 55,-20 W
-e a178 pipe-to-ground 58,-20 E
-e a179 pipe 59,-20
-e a180 pipe 59,-21
-e a181 pipe 44,-29
-e a182 pipe 44,-30
-e a183 pipe 44,-31
-e a184 pipe-to-ground 45,-31 W
-e a185 pipe-to-ground 51,-31 E
-e a186 pipe 55,-24
-e a187 pipe 55,-23
-e a188 pipe 56,-23
-e a189 pipe-to-ground 56,-24 S
-e a190 pipe-to-ground 56,-32
-e a191 pipe-to-ground 57,-23 W
-e a192 pipe-to-ground 65,-23 E
-e a193 pipe 66,-23
-e a194 pipe-to-ground 66,-24 S
-e a195 pipe-to-ground 66,-27
-e a196 pipe 66,-28
-e a197 pipe-to-ground 65,-28 E
-e a198 pipe-to-ground 62,-28 W
-e a199 pipe 61,-28
-e a200 medium-electric-pole 52,-35
-e a201 medium-electric-pole 47,-30
-e a202 medium-electric-pole 45,-22
-e a203 medium-electric-pole 54,-35
-e a204 medium-electric-pole 60,-27
-e a205 medium-electric-pole 57,-20
-e a206 medium-electric-pole 57,-11
+e a74 pipe 32,-17
+e a75 pipe 32,-18
+e a76 pipe-to-ground 33,-18 W
+e a77 pipe-to-ground 43,-18 E
+e a78 pipe 44,-18
+e a79 pipe 44,-19
+e a80 pipe-to-ground 45,-18 W
+e a81 pipe-to-ground 52,-18 E
+e a82 pipe 53,-18
+e a83 pipe-to-ground 45,-19 W
+e a84 pipe-to-ground 47,-19 E
+e a85 pipe 48,-19
+e a86 pipe-to-ground 48,-20 S
+e a87 pipe-to-ground 48,-25
+e a88 pipe-to-ground 53,-19 S
+e a89 pipe-to-ground 53,-28
+e a90 pipe 53,-29
+e a91 pipe 52,-29
+e a92 pipe 51,-29
+e a93 pipe-to-ground 51,-30 S
+e a94 pipe-to-ground 51,-36
+e a95 pipe 51,-37
+e a96 pipe 37,-16
+e a97 pipe-to-ground 37,-17 S
+e a98 pipe-to-ground 37,-22
+e a99 pipe 37,-23
+e a100 pipe-to-ground 38,-23 W
+e a101 pipe-to-ground 41,-23 E
+e a102 pipe 42,-23
+e a103 pipe-to-ground 43,-23 W
+e a104 pipe-to-ground 45,-23 E
+e a105 pipe 46,-23
+e a106 pipe-to-ground -9,-57 W
+e a107 pipe-to-ground -2,-57 E
+e a108 pipe -1,-57
+e a109 pipe-to-ground -1,-56
+e a110 pipe-to-ground -1,-48 S
+e a111 pipe-to-ground -1,-47
+e a112 pipe-to-ground -1,-37 S
+e a113 pipe-to-ground -1,-36
+e a114 pipe-to-ground -1,-26 S
+e a115 pipe-to-ground -1,-25
+e a116 pipe-to-ground -1,-16 S
+e a117 pipe -1,-15
+e a118 pipe-to-ground 0,-15 W
+e a119 pipe-to-ground 10,-15 E
+e a120 pipe 11,-15
+e a121 pipe-to-ground 11,-14
+e a122 pipe-to-ground 11,-4 S
+e a123 pipe 11,-3
+e a124 pipe-to-ground 12,-3 W
+e a125 pipe-to-ground 22,-3 E
+e a126 pipe 23,-3
+e a127 pipe-to-ground 23,-4 S
+e a128 pipe-to-ground 23,-6
+e a129 pipe 23,-2
+e a130 pipe-to-ground 24,-2 W
+e a131 pipe-to-ground 30,-2 E
+e a132 pipe 31,-2
+e a133 pipe-to-ground 31,-3 S
+e a134 pipe-to-ground 31,-6
+e a135 pipe-to-ground 32,-2 W
+e a136 pipe-to-ground 41,-2 E
+e a137 pipe 42,-2
+e a138 pipe-to-ground 42,-3 S
+e a139 pipe-to-ground 42,-13
+e a140 pipe-to-ground 42,-14 S
+e a141 pipe-to-ground 42,-19
+e a142 pipe-to-ground 43,-2 W
+e a143 pipe-to-ground 45,-2 E
+e a144 pipe 46,-2
+e a145 pipe-to-ground 46,-3 S
+e a146 pipe-to-ground 46,-13
+e a147 pipe-to-ground 46,-14 S
+e a148 pipe-to-ground 46,-19
+e a149 pipe-to-ground 47,-2 W
+e a150 pipe-to-ground 52,-2 E
+e a151 pipe 53,-2
+e a152 pipe-to-ground 53,-3 S
+e a153 pipe-to-ground 53,-13
+e a154 pipe 53,-14
+e a155 pipe 54,-14
+e a156 pipe 55,-14
+e a157 pipe 56,-14
+e a158 pipe-to-ground 56,-15 S
+e a159 pipe-to-ground 56,-23
+e a160 pipe-to-ground 56,-24 S
+e a161 pipe-to-ground 56,-28
+e a162 pipe 56,-29
+e a163 pipe 55,-29
+e a164 pipe 55,-28
+e a165 pipe 57,-14
+e a166 pipe 58,-14
+e a167 pipe 59,-14
+e a168 pipe-to-ground 59,-15 S
+e a169 pipe-to-ground 59,-21
+e a170 pipe 44,-29
+e a171 pipe 44,-30
+e a172 pipe 44,-31
+e a173 pipe-to-ground 45,-31 W
+e a174 pipe-to-ground 51,-31 E
+e a175 pipe-to-ground 55,-24
+e a176 pipe-to-ground 55,-22 S
+e a177 pipe 55,-21
+e a178 pipe 56,-21
+e a179 pipe 57,-21
+e a180 pipe-to-ground 57,-22 S
+e a181 pipe-to-ground 57,-31
+e a182 pipe 57,-32
+e a183 pipe 56,-32
+e a184 pipe-to-ground 58,-32 W
+e a185 pipe-to-ground 60,-32 E
+e a186 pipe 61,-32
+e a187 pipe-to-ground 61,-31
+e a188 pipe-to-ground 61,-28 S
+e a189 medium-electric-pole 52,-35
+e a190 medium-electric-pole 47,-30
+e a191 medium-electric-pole 45,-25
+e a192 medium-electric-pole 54,-35
+e a193 medium-electric-pole 60,-27
+e a194 medium-electric-pole 49,-20
+e a195 medium-electric-pole 47,-12

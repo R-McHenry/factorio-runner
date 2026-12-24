@@ -18,13 +18,15 @@ UND = {tuple(c) for n in ("blue",) for l in [read_layout(f"{OUT}/{n}.fkp")] for 
 SHUT = set()          # cells before the pipe mouths of machines: only their own line may stand there
 MINE = {}             # our own pieces: cell -> what
 L = Lay("ring"); END = (999, 999)
+PORTS = [(8, 8), (38, -12), (-25, 56), (40, 38), (24, -32)]
+def reach(c): return any(abs(c[0] - x) <= 53 and abs(c[1] - y) <= 53 for x, y in PORTS)       # where the robots of some port build
 def near(c, S): return any((c[0] + a, c[1] + b) in S for a, b in D.values())
 def free(c): return c not in T and c not in MINE
 def path(src, sport, dst, dport, ok_touch=()):
     """Pieces from cell src (it must open to sport) to cell dst (it must open to dport)."""
     N = lambda c, d, k=1: (c[0] + D[d][0] * k, c[1] + D[d][1] * k)
     d0 = next(d for d in D if N(sport, d) == src); d1 = next(d for d in D if N(dst, d) == dport)
-    box = lambda c: -80 <= c[0] <= 95 and -68 <= c[1] <= 111
+    box = reach
     H = [(0, 0, src, d0, 0, None)]; best = {}; n = 0; came = {}
     while H:
         f, g, c, d, _, prev = heapq.heappop(H)
@@ -66,7 +68,7 @@ def turret(wx, wy, face):
                 if face == "S": a, b = (cx, cy), (cx + 1, cy); m = ((cx - 1, cy), (cx + 2, cy))
                 if face == "E": a, b = (cx, cy), (cx, cy + 1); m = ((cx, cy - 1), (cx, cy + 2))
                 if face == "W": a, b = (cx + 2, cy), (cx + 2, cy + 1); m = ((cx + 2, cy - 1), (cx + 2, cy + 2))
-                if all(free(c) for c in cs + list(m)) and not near(m[0], PIPE) and not near(m[1], PIPE): return cs, ((m[0], a), (m[1], b)), (cx + (1 if face in "NS" else 1), cy + 1)
+                if all(free(c) and reach(c) for c in cs + list(m)) and not near(m[0], PIPE) and not near(m[1], PIPE): return cs, ((m[0], a), (m[1], b)), (cx + (1 if face in "NS" else 1), cy + 1)
     raise SystemExit(f"no place for a turret at {wx},{wy}")
 def chain(src, sport, wishes, touch):
     for wx, wy, face in wishes:
@@ -82,5 +84,5 @@ def chain(src, sport, wishes, touch):
 if __name__ == "__main__":
     chain((34, -6), (33, -6), [(91, 6, "E"), (91, 20, "E"), (91, 40, "E"), (64, 66, "S"), (30, 80, "S"), (4, 82, "S")], {(33, -6)})
     chain((18, -12), (17, -12), [(20, -66, "N"), (52, -56, "N"), (76, -42, "E")], {(17, -12)})
-    chain((6, -12), (7, -12), [(-42, -16, "W"), (-52, 2, "W"), (-66, 30, "W"), (-30, 100, "S"), (-6, 96, "S")], {(7, -12)})
+    chain((6, -12), (7, -12), [(-42, -16, "W"), (-43, 4, "W"), (-66, 30, "W"), (-30, 100, "S"), (-6, 96, "S")], {(7, -12)})
     L.save()

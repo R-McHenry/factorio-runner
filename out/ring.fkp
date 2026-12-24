@@ -8,18 +8,18 @@ e a5 pipe-to-ground 66,-6 E
 e a6 pipe-to-ground 67,-6 W
 e a7 pipe-to-ground 77,-6 E
 e a8 pipe-to-ground 78,-6 W
-e a9 pipe-to-ground 88,-6 E
-e a10 pipe-to-ground 89,-6 W
-e a11 pipe-to-ground 92,-6 E
-e a12 pipe 93,-6
-e a13 pipe-to-ground 93,-5
-e a14 pipe-to-ground 93,3 S
-e a15 flamethrower-turret 94,5 E
-e a16 pipe-to-ground 93,6
-e a17 pipe-to-ground 93,15 S
-e a18 pipe 93,16
-e a19 pipe 92,16
-e a20 pipe 91,16
+e a9 pipe-to-ground 86,-6 E
+e a10 pipe 87,-6
+e a11 pipe-to-ground 87,-5
+e a12 pipe-to-ground 87,1 S
+e a13 flamethrower-turret 88,3 E
+e a14 pipe-to-ground 87,4
+e a15 pipe-to-ground 87,14 S
+e a16 pipe 87,15
+e a17 pipe 87,16
+e a18 pipe 87,17
+e a19 pipe-to-ground 88,17 W
+e a20 pipe-to-ground 90,17 E
 e a21 pipe 91,17
 e a22 flamethrower-turret 92,19 E
 e a23 pipe-to-ground 91,20
@@ -117,55 +117,54 @@ e a114 pipe -40,-14
 e a115 flamethrower-turret -41,-16 W
 e a116 pipe -40,-17
 e a117 pipe-to-ground -41,-17 E
-e a118 pipe-to-ground -49,-17 W
-e a119 pipe -50,-17
-e a120 pipe-to-ground -50,-16
-e a121 pipe-to-ground -50,-6 S
-e a122 pipe-to-ground -50,-5
-e a123 pipe-to-ground -50,1 S
-e a124 flamethrower-turret -51,2 W
-e a125 pipe-to-ground -50,4
-e a126 pipe-to-ground -50,14 S
-e a127 pipe-to-ground -50,15
-e a128 pipe-to-ground -50,25 S
-e a129 pipe -50,26
-e a130 pipe-to-ground -51,26 E
-e a131 pipe-to-ground -61,26 W
-e a132 pipe-to-ground -62,26 E
-e a133 pipe-to-ground -65,26 W
-e a134 pipe -66,26
-e a135 pipe -66,27
-e a136 flamethrower-turret -67,28 W
-e a137 pipe-to-ground -66,30
-e a138 pipe-to-ground -66,40 S
-e a139 pipe-to-ground -66,41
-e a140 pipe-to-ground -66,51 S
-e a141 pipe-to-ground -66,52
-e a142 pipe-to-ground -66,62 S
-e a143 pipe-to-ground -66,63
-e a144 pipe-to-ground -66,73 S
-e a145 pipe-to-ground -66,74
-e a146 pipe-to-ground -66,84 S
-e a147 pipe-to-ground -66,85
-e a148 pipe-to-ground -66,95 S
-e a149 pipe-to-ground -66,96
-e a150 pipe-to-ground -66,99 S
-e a151 pipe -66,100
-e a152 pipe-to-ground -65,100 W
-e a153 pipe-to-ground -55,100 E
-e a154 pipe-to-ground -54,100 W
-e a155 pipe-to-ground -44,100 E
-e a156 pipe-to-ground -43,100 W
-e a157 pipe-to-ground -33,100 E
-e a158 pipe -32,100
-e a159 pipe -31,100
-e a160 flamethrower-turret -30,101 S
-e a161 pipe-to-ground -28,100 W
-e a162 pipe-to-ground -18,100 E
-e a163 pipe -17,100
-e a164 pipe-to-ground -17,99 S
-e a165 pipe-to-ground -17,97
-e a166 pipe -17,96
-e a167 pipe-to-ground -16,96 W
-e a168 pipe-to-ground -7,96 E
-e a169 flamethrower-turret -6,97 S
+e a118 pipe-to-ground -43,-17 W
+e a119 pipe -44,-17
+e a120 pipe-to-ground -44,-16
+e a121 pipe-to-ground -44,-6 S
+e a122 pipe-to-ground -44,-5
+e a123 pipe-to-ground -44,2 S
+e a124 flamethrower-turret -45,3 W
+e a125 pipe-to-ground -44,5
+e a126 pipe-to-ground -44,15 S
+e a127 pipe -44,16
+e a128 pipe-to-ground -45,16 E
+e a129 pipe-to-ground -55,16 W
+e a130 pipe-to-ground -56,16 E
+e a131 pipe-to-ground -65,16 W
+e a132 pipe -66,16
+e a133 pipe-to-ground -66,17
+e a134 pipe-to-ground -66,27 S
+e a135 flamethrower-turret -67,28 W
+e a136 pipe-to-ground -66,30
+e a137 pipe-to-ground -66,40 S
+e a138 pipe-to-ground -66,41
+e a139 pipe-to-ground -66,51 S
+e a140 pipe-to-ground -66,52
+e a141 pipe-to-ground -66,62 S
+e a142 pipe-to-ground -66,63
+e a143 pipe-to-ground -66,73 S
+e a144 pipe-to-ground -66,74
+e a145 pipe-to-ground -66,84 S
+e a146 pipe-to-ground -66,85
+e a147 pipe-to-ground -66,95 S
+e a148 pipe-to-ground -66,96
+e a149 pipe-to-ground -66,99 S
+e a150 pipe -66,100
+e a151 pipe-to-ground -65,100 W
+e a152 pipe-to-ground -55,100 E
+e a153 pipe-to-ground -54,100 W
+e a154 pipe-to-ground -44,100 E
+e a155 pipe-to-ground -43,100 W
+e a156 pipe-to-ground -33,100 E
+e a157 pipe -32,100
+e a158 pipe -31,100
+e a159 flamethrower-turret -30,101 S
+e a160 pipe-to-ground -28,100 W
+e a161 pipe-to-ground -18,100 E
+e a162 pipe -17,100
+e a163 pipe-to-ground -17,99 S
+e a164 pipe-to-ground -17,97
+e a165 pipe -17,96
+e a166 pipe-to-ground -16,96 W
+e a167 pipe-to-ground -7,96 E
+e a168 flamethrower-turret -6,97 S
