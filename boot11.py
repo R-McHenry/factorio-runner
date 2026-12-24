@@ -1,0 +1,12 @@
+import base; from base import *; from bench import *; from repair import mend
+g=Game(sys.argv[1] if len(sys.argv)>1 else ROOT+'/.game/main')
+drawn(); [f() for q in [S2,S3]+PRE for f in q]; shop=Shop(g,BENCH[:7]); shop.pull=PULL; st=Study(g,BLUE+PATH,('automation','logistic','chemical'))
+print(g.ghosts(),g.queue(),g.lua("rcon.print(tostring(f.technologies['rocket-silo'].researched))"))
+ammo(g,shop,GUNS[:-20])
+raise_stage(g,shop,'advoil',w,st)
+raise_stage(g,shop,'orechest',w,st)
+for x in OX: g.recipe(x,OY,'advanced-oil-processing')
+raise_stage(g,shop,'works',w,st); ammo(g,shop,GUNS[:-20])
+raise_stage(g,shop,'guns3',w,st); ammo(g,shop,GUNS)
+g.run(60); ammo(g,shop,GUNS)
+g.say(g.robots(),g.queue(),'lost',losses(g),g.status()); g.save('b12')

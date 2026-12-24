@@ -350,38 +350,73 @@ def advoil():
     for r,x,a,b,c in P:
         w.put('chemical-plant',x,Y,N,recipe=r); w.fport(x,Y-1,a); w.fport(x+2,Y-1,b); w.fport(x,Y+3,c); w.fport(x+2,Y+3,'no'+str(x))
     Z=-33
-    for i,x in enumerate((40,44)):
+    for i,x in enumerate((45,49)):
         w.put('chemical-plant',x,Z,N,recipe='solid-fuel-from-light-oil'); w.fport(x,Z-1,'light'); w.fport(x+2,Z-1,'nol'+str(x)); w.ins(x+1,Z+3,S)
     # rocket fuel: solid fuel on a belt under the plants, the fuel on the belt under that
-    w.b(40,Z+4,E,19)
-    for x in (48,52,56): asm(x,Z,'rocket-fuel','assembling-machine-2'); w.fport(x+1,Z-1,'light'); w.ins(x,Z+3,N); w.ins(x+2,Z+3,S,'long-handed-inserter')
-    w.b(48,Z+5,E,12)
+    w.b(45,Z+4,E,19)
+    for x in (53,57,61): asm(x,Z,'rocket-fuel','assembling-machine-2'); w.fport(x+1,Z-1,'light'); w.ins(x,Z+3,N); w.ins(x+2,Z+3,S,'long-handed-inserter')
+    w.b(53,Z+5,E,12)
     # the wet workshop
     for x,r,f in ((-2,'electric-engine-unit','lube'),(3,'electric-engine-unit','lube'),(-2,'concrete','water')):
         y=-36 if f=='lube' else -26
         asm(x,y,r,'assembling-machine-2'); w.fport(x+1,y-1,f); w.ins(x+1,y+3,S); w.put('passive-provider-chest',x+1,y+4,bar=11); WETP.setdefault(r,[]).append((x,y))
     w.put('chemical-plant',8,Y,N,recipe='lubricant'); w.fport(8,Y-1,'heavy'); w.fport(10,Y-1,'nolu'); w.fport(8,Y+3,'lube'); w.fport(10,Y+3,'nolv')
 def advoil_nets():
-    w.reserved|={(41,OY-4),(42,OY-4)}
-    w.pipe([(x-2,OY-3) for x in OX],'heavy'); w.pipe([(x,OY-3) for x in OX],'light')
-    w.pipe([(14,OY-3),(16,-37),(8,-37)],'heavy')
-    w.pipe([(16,OY-3),(14,-33)],'light'); w.pipe([(24,OY-3),(24,-37),(31,-37)],'light'); w.pipe([(31,-37),(40,-34),(44,-34),(49,-34),(53,-34),(57,-34)],'light')
-    w.pipe([(26,OY-3),(22,-33),(29,-33)],'gas')
+    w.strict=True
+    for x in OX: w.pug(x-2,-25,x-2,-27,'heavy'); w.pug(x,-25,x,-29,'light')
+    w.pipe([(14,-28),(38,-28)],'heavy',ugc=99); w.pipe([(16,-30),(40,-30)],'light',ugc=99)
+    for x in (14,22,29): w.pug(x,-37,x,-39,'water')
+    w.pipe([(14,-40),(29,-40)],'water',ugc=99)
+    w.pipe([(14,-28),(16,-37),(8,-37)],'heavy')
+    w.pipe([(16,-30),(14,-33)],'light'); w.pipe([(24,-30),(24,-37),(31,-37)],'light'); w.pipe([(40,-30),(45,-34),(49,-34),(54,-34),(58,-34),(62,-34)],'light')
+    w.pipe([(18,-25),(22,-33),(29,-33)],'gas')
     w.pipe([(28,-1),(15,OY+3)],'water'); w.pipe([(x-1,OY+3) for x in OX],'water')
-    w.pipe([(15,OY+3),(14,-37),(22,-37),(29,-37)],'water')
-    w.pipe([(8,-33),(4,-37),(-1,-37)],'lube'); w.pipe([(8,-8),(-1,-27)],'water')
-    w.reserved-={(41,OY-4),(42,OY-4)}
+    w.pipe([(15,OY+3),(14,-40)],'water')
+    w.pipe([(8,-33),(4,-37),(-1,-37)],'lube'); w.pipe([(-8,-8),(-1,-27)],'water')
+    w.strict=False
+only=lambda i:dict(use_filters=True,filters=[{'index':1,'name':i,'quality':'normal','comparator':'='}])
+SILO=(222,8)
 def works():
     """structures over processing units, one belt of parts between them to the silo's hands; acid at the end of the sulfur"""
     w.begin('works'); w.reserved={c for c in w.reserved if c[0]<196}
-    X=204
-    w.b(196,5,E,40)                                            # plastic | sulfur, far belt
-    w.b(X,6,E,17); 
+    for c in ((203,10),(210,12),(217,14),(224,15)): w.take(*c)
+    X=203
+    w.b(196,5,E,39)                                            # plastic | sulfur, far belt, on to the acid plant
+    w.b(X,6,E,15)                                              # copper | steel
     for i in range(4):
-        x=X+4*i; asm(x,8,'low-density-structure','assembling-machine-2'); w.ins(x,7,S); w.ins(x+1,7,S,'long-handed-inserter'); w.ins(x+1,11,S)
-    w.b(X,12,E,17)
+        x=X+4*i; asm(x,8,'low-density-structure','assembling-machine-2'); w.ins(x,7,S,'fast-inserter'); w.ins(x+1,7,S,'long-handed-inserter'); w.ins(x+1,11,S)
+    w.b(X,12,E,17); w.b(220,12,S,5)
     for i in range(3):
-        x=X+4*i; asm(x,14,'processing-unit','assembling-machine-2',d=S); w.ins(x+1,13,N); w.ins(x,17,N,'fast-inserter'); w.ins(x+2,17,N,'long-handed-inserter'); w.fport(x+1,17,'acid')
-    w.b(X,18,E,11); w.b(X,19,E,11)                             # circuits near, red circuits far
-    # acid plant
-    w.put('chemical-plant',231,7,N,recipe='sulfuric-acid')
+        x=X+4*i; asm(x,14,'processing-unit','assembling-machine-2',d=S); w.ins(x+1,13,N); w.ins(x,17,N); w.ins(x+2,17,N,'long-handed-inserter'); w.fport(x+1,17,'acid')
+    w.b(X,18,E,11); w.b(X,19,E,11)                             # red circuits near, circuits far
+    w.put('chemical-plant',233,7,N,recipe='sulfuric-acid'); w.fport(233,6,'water'); w.fport(235,6,'noa'); w.fport(233,10,'acid'); w.fport(235,10,'nob')
+    w.ins(234,6,S); w.ins(236,8,W)
+    w.ins(198,3,N,**only('engine-unit')); w.put('iron-chest',198,2,bar=5); w.b(196,4,E,3)
+    # chests the robots empty: parts for the silo's own bill
+    for x,i in ((217,'low-density-structure'),(219,'processing-unit')): w.ins(x,13,S,**only(i)); w.put('iron-chest',x,14,bar=9); PULL.append((x,14,i))
+    PULL.append((198,2,'engine-unit'))
+def silo():
+    w.begin('silo'); sx,sy=SILO; w.put('rocket-silo',sx,sy,recipe='rocket-part')
+    for y in (13,15): w.ins(221,y,E,'fast-inserter')
+    w.ins(221,14,E,'fast-inserter')
+    w.b(222,6,E,9); w.ins(225,7,S); w.ins(227,7,S)
+    w.ins(231,13,W); w.put('iron-chest',232,13)
+def works_nets():
+    w.stage='works'
+    w.b(196,19,E,7); w.b(200,6,E,3); w.b(200,7,N,1); lanes(200,8,N,L=((196,28),E),R=((196,34),E))
+    w.route((199,4),E,(202,18),E)
+    w.route((196,22),E,(237,8),N)
+    w.route((65,-28),E,(221,6),E)
+    w.strict=True
+    for i in range(3): w.pug(204+4*i,20,204+4*i,17,'acid')
+    w.pipe([(204,21),(212,21)],'acid',ugc=99); w.pipe([(233,10),(212,21)],'acid')
+    w.pipe([(39,OY+3),(233,6)],'water',into=S)
+    w.strict=False
+S10=[lambda:(advoil(),advoil_nets(),w.poles(SP)),lambda:(works(),silo(),works_nets(),w.poles(SP))]
+PRE.append(S10)
+RING3=[(248,-10),(250,12),(250,38),(222,-22),(220,42)]
+def orechest():
+    """iron ore for concrete"""
+    w.begin('orechest'); w.ins(8,76,N); w.put('iron-chest',8,75,bar=3); PULL.append((8,75,'iron-ore'))
+S11=[lambda:(orechest(),w.poles(SP)),lambda:stands('guns3',RING3)]
+PRE.append(S11)

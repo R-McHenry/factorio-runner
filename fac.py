@@ -139,7 +139,7 @@ class World:
             if w.fluid.get(c,net)!=net: return False
             for v in V.values():
                 m=(c[0]+v[0],c[1]+v[1]); f=w.fluid.get(m)
-                if f and f!=net and m in w.occ and w.occ[m]['n']=='pipe': return False
+                if f and f!=net and (w.strict or m in w.occ and w.occ[m]['n']=='pipe') and not (m in w.occ and w.occ[m]['n']!='pipe'): return False
                 if (m,opp_v(v)) in w.uopen and w.uopen[(m,opp_v(v))]!=net: return False
             return True
         h=lambda p:abs(p[0]-dst[0])+abs(p[1]-dst[1])
@@ -171,6 +171,15 @@ class World:
         ch=[];s=end
         while s: ch.append(s);s=prev[s]
         ch.reverse()
+        cells=[]
+        for i,(p,ud) in enumerate(ch):
+            if ud is not None: cells.append((ch[i-1][0][0]+V[ud][0],ch[i-1][0][1]+V[ud][1]))
+            cells.append(p)
+        dup=[c for c in cells if cells.count(c)>1]
+        if dup:
+            new=[c for c in set(dup) if c not in w.reserved and c not in(src,dst)] or [next(c for c in cells if c not in(src,dst) and c not in w.reserved)]; w.reserved|=set(new)
+            try: return w._pipe(src,dst,net,box,lim,ugc,into)
+            finally: w.reserved-=set(new)
         for i,(p,ud) in enumerate(ch):
             if ud is None:
                 if p not in w.occ: w.put('pipe',*p); w.fluid[p]=net
@@ -179,7 +188,12 @@ class World:
                 w.put('pipe-to-ground',c[0],c[1],opp(ud)); w.put('pipe-to-ground',p[0],p[1],ud)   # faces its open end
                 w.fluid[c]=w.fluid[p]=net; w.uopen[(c,(-v[0],-v[1]))]=net; w.uopen[(p,v)]=net
                 for j in range(abs(p[0]-c[0])+abs(p[1]-c[1])+1): w.spans[(c[0]+v[0]*j,c[1]+v[1]*j)].add(('p',ud%8))
-    uopen={}
+    uopen={}; strict=False      # strict: keep clear of another net's ports before their pipes are laid, too
+    def pug(w,x0,y0,x1,y1,net):
+        '''one pair of underground pipes, straight, open at both far ends'''
+        d=E if x1>x0 else W if x1<x0 else S if y1>y0 else N; v=V[d]
+        w.put('pipe-to-ground',x0,y0,opp(d)); w.put('pipe-to-ground',x1,y1,d); w.fluid[(x0,y0)]=w.fluid[(x1,y1)]=net; w.uopen[((x0,y0),(-v[0],-v[1]))]=net; w.uopen[((x1,y1),v)]=net
+        for j in range(abs(x1-x0)+abs(y1-y0)+1): w.spans[(x0+v[0]*j,y0+v[1]*j)].add(('p',d%8))
     # ---- poles
     def poles(w,pole='medium-electric-pole',targets=None,box=None,avoid=()):
         """Greedy: poles so that every electric thing of this stage is supplied, all joined to the poles that stand."""
