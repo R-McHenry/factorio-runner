@@ -1,0 +1,4 @@
+-- BENCH ONLY, never in the real run: technologies and goods for free, to try drawings early
+local f=game.forces.player for _,n in pairs{"processing-unit","low-density-structure","logistic-robotics","robotics","advanced-material-processing-2","flammables","rocket-fuel","rocket-silo"} do f.technologies[n].researched=true end
+local s=game.surfaces.gleba for _,q in pairs{{47,79},{47,122},{47,112},{57,92},{47,60}} do local e=s.find_entities_filtered{type="logistic-container",position={q[1]+.5,q[2]+.5},radius=.4}[1]
+ e.clear_items_inside() for n,c in pairs{["steel-plate"]=600,["electronic-circuit"]=1600,["advanced-circuit"]=200,["copper-plate"]=1000,["engine-unit"]=100,["iron-gear-wheel"]=100,["pipe"]=50,["plastic-bar"]=100,inserter=10,["rocket-fuel"]=40} do e.insert{name=n,count=c} end end rcon.print("bench filled")
