@@ -1,12 +1,14 @@
 """The seed's workshops worked from one list: every machine takes the next thing that is short, its requester chest asks for what it needs.
 python challenge/lib/mall.py MINUTES item=n ...      (the list is kept in challenge/mall.json)"""
 from cluster import *; from g import *; import sys, json, time
-CITY = [(178, 54), (190, 54), ]      # s38.py: the workshops stand in the city, by the rail-fed stores; the other groups' requester chests went to the forward depots and the yellow block
+CITY = [(178, 54), (190, 54)]      # s38.py: the workshops stand in the city, by the rail-fed stores; the other groups' requester chests went to the forward depots and the yellow block
 around = lambda x, y: [(x+3, y), (x, y-3), (x-3, y), (x, y+3)]
 SHOPS = {c: around(*c) for c in CITY}
-FIXED = {(166, 54): {'iron-plate': 200, 'copper-plate': 60, 'steel-plate': 10, 'iron-gear-wheel': 15, 'pipe': 20}}   # what the machines that never change need
+FIXED = {(166, 54): {'iron-plate': 200, 'copper-plate': 60, 'steel-plate': 10, 'iron-gear-wheel': 15, 'pipe': 20},
+         (202, 54): {'firearm-magazine': 80, 'copper-plate': 200, 'steel-plate': 60, 'iron-plate': 100}}   # the second is the magazine works; what the machines that never change need
 RUN = {(169, 54): ('engine-unit', 300), (166, 51): ('iron-gear-wheel', 2500), (163, 54): ('copper-cable', 1500), (166, 57): ('iron-stick', 800)}
-SHOPS[(166, 54)] = []
+RUN.update({(202, 57): ('firearm-magazine', 1500), (205, 54): ('piercing-rounds-magazine', 6000), (202, 51): ('piercing-rounds-magazine', 6000), (199, 54): ('piercing-rounds-magazine', 6000)})
+SHOPS[(166, 54)] = []; SHOPS[(202, 54)] = []
 F = 'challenge/mall.json'
 def recipes(g, items):
     return json.loads(g.lua("local o={} for _,n in ipairs{%s} do local r=game.forces.player.recipes[n] local t={} for _,i in pairs(r.ingredients) do t[i.name]=i.amount end o[n]={ing=t,out=r.products[1].amount,ok=r.enabled,t=r.energy} end rcon.print(helpers.table_to_json(o))" % ','.join(f"'{i}'" for i in items)))
@@ -34,7 +36,7 @@ def mall(g, want, minutes, step=3, hook=None):
                 if n != k or m not in now:
                     now[m] = n; changed.add(chest)
                     if n: recipe(g, *m, n, want[n]+R[n]['out'])
-        for chest in changed | ({(166, 54)} if idle == 0 else set()):
+        for chest in changed | ({(166, 54), (202, 54)} if idle == 0 else set()):
             d = dict(FIXED.get(chest, {}))
             for m in SHOPS[chest]:
                 if now.get(m):
