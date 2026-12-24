@@ -19,7 +19,7 @@ class Brain:
     def __init__(s, b): s.b, s.rows = b, {}
     def dec(s, x, y, conds, outs): return s.b.add("decider-combinator", x+.5, y+1, 0, control_behavior=decider(conds, outs))
     def ari(s, x, y, a, op, c, o): return s.b.add("arithmetic-combinator", x+.5, y+1, 0, control_behavior=dict(arithmetic_conditions=dict(first_signal=sig(a), operation=op, second_constant=c, output_signal=sig(o))))
-    def row(s, c, recipes, speed, targets, smelt=False, dwell_s=20, ox=0):
+    def row(s, c, recipes, speed, targets, smelt=False, dwell_s=20, ox=0, hold=False):
         """recipes: names, best first (or (name, floor, batch)); c the machine's centre row. Returns ids."""
         b, n, oc = s.b, len(recipes), 4 if smelt else 3; R1, R2, p1, p2 = [], [], None, None
         for i, rec in enumerate(recipes):
@@ -40,10 +40,10 @@ class Brain:
         for p, q in zip(ps, ps[1:]): b.wire(p, 5, q, 5)
         # its own clock (signal-C, 1..dwell) and targets, in the pole row
         one = E(b, "constant-combinator", ox-16, c, control_behavior=constant([("signal-C", 1)])); tgt = E(b, "constant-combinator", ox-17, c, control_behavior=constant([(RECIPES.get(k, {}).get("out", k), v) for k, v in targets.items()]))
-        clk = b.add("decider-combinator", ox-18, c+.5, 4, control_behavior=decider([cond("signal-C", "<", dwell_s*60)], [out("signal-C")]))
+        clk = b.add("decider-combinator", ox-18, c+.5, 4, control_behavior=decider([cond("signal-C", "<", dwell_s*60, R)]+([cond("signal-W", ">", 0, G, kind="or")] if hold else []), [out("signal-C", nets=R)]))      # hold: the turn lasts while the machine works
         b.wire(one, 1, clk, 1); b.wire(clk, 3, clk, 1); b.wire(clk, 3, lb, 1); b.wire(clk, 4, la, 2); b.wire(tgt, 2, R1[0], 2)
         if any("signal-G" in str(r[3]) for r in recipes if isinstance(r, tuple) and len(r) > 3):       # the slow clock: signal-G beside the targets
-            g1 = E(b, "constant-combinator", ox-23, c, control_behavior=constant([("signal-G", 1)])); g2 = b.add("decider-combinator", ox-24, c+.5, 4, control_behavior=decider([cond("signal-G", "<", PHASES*dwell_s*60)], [out("signal-G")]))
+            g1 = E(b, "constant-combinator", ox-23, c, control_behavior=constant([("signal-G", 1)])); g2 = b.add("decider-combinator", ox-24, c+.5, 4, control_behavior=decider([cond("signal-G", "<", PHASES*1200 if dwell_s == 20 else 7900)], [out("signal-G")]))
             b.wire(g1, 1, g2, 1); b.wire(g2, 3, g2, 1); b.wire(g2, 4, tgt, 2)
         # the stock comes down the row of first poles on red
         b.wire(ps[0], 1, R1[0], 1)
@@ -52,17 +52,18 @@ class Brain:
             if o in s.rows: b.wire(s.rows[o]["pole"], 1, ps[0], 1); b.wire(s.rows[o]["pole"], 5, ps[0], 5)
         if not smelt:
             f1 = s.dec(ox-15, c+1, [cond("signal-each", ">=", BIG)], [out("signal-each", 1)])
-            f2 = s.dec(ox-16, c+1, [cond("signal-each", "<", BIG), cond("signal-each", ">", 0)], [out("signal-each")])
+            f2 = s.dec(ox-16, c+1, [cond("signal-each", "<", BIG, R), cond("signal-each", ">", 0, R)]+([cond("signal-C", "<", dwell_s*54, G)] if hold else []), [out("signal-each", nets=R)])
             b.wire(R2[0], 3, f2, 1); b.wire(f2, 1, f1, 1); me.update(recipe=f1, parts=f2)
+            if hold: b.wire(lb, 2, f2, 2); b.wire(f1, 4, clk, 2)      # no more parts from nine tenths of the turn on: what is begun gets done, nothing is thrown out half made
             if any(RECIPES[x[0] if isinstance(x, tuple) else x]["fl"] for x in recipes):        # signal-S beside the parts: the last seconds before a switch and the first ticks after it, valves shut
                 sh = b.add("decider-combinator", ox-20, c+.5, 4, control_behavior=decider([cond("signal-C", ">", dwell_s*60-360), cond("signal-C", "<", 15, kind="or")], [out("signal-S", 1)]))
                 b.wire(clk, 3, sh, 1); b.wire(sh, 4, f2, 4)
                 cc = b.add("decider-combinator", ox-27, c+.5, 4, control_behavior=decider([cond("signal-C", ">", 0)], [out("signal-C")])); b.wire(sh, 1, cc, 1); b.wire(cc, 4, sh, 4)      # and the clock itself, for the valves' first window
         return me
-    def crafter(s, c, recipes, speed, targets, name, chest="requester-chest", hand="fast-inserter", reads=False, out_y=0, **kw):
+    def crafter(s, c, recipes, speed, targets, name, dwell_s=20, chest="requester-chest", hand="fast-inserter", reads=False, out_y=0, **kw):
         """a 3x3 crafter at column -10 with its request chest, wired to its block. kw: more entity fields"""
-        m = s.row(c, recipes, speed, targets)
-        a = E(s.b, name, -11, c-1, kw.pop("direction", 0), w=3, h=3, control_behavior=dict(set_recipe=True, **(dict(read_contents=True, include_in_crafting=False, read_ingredients=True, **WORK) if reads else {})), **kw)
+        m = s.row(c, recipes, speed, targets, dwell_s=dwell_s, hold=True)
+        a = E(s.b, name, -11, c-1, kw.pop("direction", 0), w=3, h=3, control_behavior=dict(set_recipe=True, **(dict(read_contents=True, include_in_crafting=False, read_ingredients=True, **WORK) if reads else WORK)), **kw)
         q = E(s.b, chest, REQ_X, c, **req(circuit=True)); s.b.wire(m["recipe"], 4, a, 2); s.b.wire(m["parts"], 4, q, 2); m.update(machine=a, chest=q)
         E(s.b, hand, INS_X, c, 12); E(s.b, hand, OUT_X, c+out_y, 12); E(s.b, "passive-provider-chest", PRV_X, c+out_y); return m
     def valve(s, pump_xy, d, fluid, dec_xy, below, early=110):

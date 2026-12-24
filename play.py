@@ -2,7 +2,7 @@
 Stops early when /tmp/stop_GAME exists (so a next step can be laid in)."""
 import sys, os; sys.path.insert(0, 'challenge/lib')
 from brain import *
-RESEARCH = """productivity-module logistics-2 railway advanced-material-processing-2 production-science-pack effect-transmission automation-3
+RESEARCH = """productivity-module logistics-2 railway advanced-material-processing-2 production-science-pack effect-transmission bulk-inserter automation-3
 low-density-structure battery robotics rocket-fuel logistic-robotics rocket-silo mining-productivity-1 research-speed-3 research-speed-4 mining-productivity-2""".split()
 KEYS = "iron-ore copper-ore coal stone iron-plate copper-plate steel-plate electronic-circuit advanced-circuit engine-unit plastic-bar sulfur automation-science-pack logistic-science-pack chemical-science-pack".split()
 def fill(g, names):
