@@ -1,0 +1,13 @@
+fkp 3 silo
+e silo/1 rocket-silo 50,12 N recipe=rocket-part
+e silo/2 inserter 45,10 W
+e silo/3 steel-chest 44,10
+e silo/4 inserter 45,12 W
+e silo/5 steel-chest 44,12
+e silo/6 inserter 45,14 W
+e silo/7 steel-chest 44,14
+e silo/8 medium-electric-pole 45,8
+e silo/9 medium-electric-pole 45,11
+e silo/10 medium-electric-pole 42,1
+w 0 copper silo/8 silo/10
+w 0 copper silo/9 silo/8

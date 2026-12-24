@@ -126,11 +126,11 @@ def under(l,a,b):
     o={"W":"E","E":"W","N":"S","S":"N"}[d]
     l.add("pipe-to-ground",x,y,d); l.add("pipe-to-ground",X,Y,o)
 BASE={"copper-plate":40,"iron-plate":60,"iron-gear-wheel":20,"electronic-circuit":20}
-def mk(item,n,machine="assembling-machine-2",stop=None,**extra):
+def mk(item,n,machine="assembling-machine-2",stop=None,hand="inserter",**extra):
     """plan lines: the mall's free arm (M1 S) makes an item until n are in store; its output hand stops there too"""
     r=dict(BASE); r.update({k.replace("_","-"):v for k,v in extra.items()})
     l=L("mk_"+item); l.hand(21,30,"W",limit=(item,stop or n)); l.raw()
-    return "request @18,28 requester-chest "+" ".join(f"{k}={v}" for k,v in r.items())+"\n  "+swap(18,28,"S",machine,item)+f"\n  paste out/mk_{item}.fkp @0,0 ghosts\n  when have {item} >= {n}"
+    return "request @18,28 requester-chest "+" ".join(f"{k}={v}" for k,v in r.items())+"\n  "+swap(18,28,"S",machine,item,kind=hand)+f"\n  paste out/mk_{item}.fkp @0,0 ghosts\n  when have {item} >= {n}"
 # each stage starts from the registers the stage before it left, so a script may be run again
 import sys,atexit,glob,re as _re,shutil
 STAGE=_re.match(r"(s\d+[a-z]?)",os.path.basename(sys.argv[0] or ""))
@@ -142,3 +142,27 @@ if STAGE:
     @atexit.register
     def _keep():
         shutil.copy(PF,f"{H}/out/after_{STAGE}_poles.json"); shutil.copy(WF,f"{H}/out/after_{STAGE}_wires.json")
+
+def cond(item,op,n): return {"comparator":op,"constant":n,"first_signal":{"name":item,"type":"item"}}
+class Ship(L):
+    """a platform: the hub is at 0,0 (cells -4..3); every hand joined by red wire to the hub's stock"""
+    def __init__(s,name): super().__init__(name); s.red=[]
+    def link(s,k): s.red.append(k)
+    def hub(s,x,y,d,only=None,when=None,kind="inserter"):
+        kw={}
+        if when: kw=dict(circuit_enabled="true",circuit_condition=cond(*when))
+        k=s.hand(x,y,d,only=only,kind=kind,**kw)
+        if when: s.red.append((k,x,y))
+        return k
+    def save(s):
+        lines=[]; ps=[(k,x,y) for k,x,y,n in s.poles]
+        tree=[ps[0]] if ps else []; todo=ps[1:]
+        while todo:
+            d,p,q=min((math.dist(p[1:],q[1:]),p,q) for p in todo for q in tree)
+            if d>9: print(s.name,"POLES NOT JOINED",todo); break
+            todo.remove(p); tree.append(p); lines.append(f"w 0 copper {p[0]} {q[0]}"); lines.append(f"w stock red {p[0]} {q[0]}")
+        for k,x,y in s.red:
+            d,q=min((math.dist((x,y),p[1:]),p[0]) for p in ps); lines.append(f"w stock red {k} {q}")
+            if d>9: print("far wire",k)
+        s.power_check([])
+        open(f"{H}/out/{s.name}.fkp","w").write(f"fkp 3 {s.name}\n"+"\n".join(s.e+lines)+"\n")
