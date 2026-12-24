@@ -60,6 +60,8 @@ paste out/op_frame.fkp @0,0 ghosts
   paste out/port_ne.fkp @0,0 ghosts
   game --file lua/poles.lua
   save drills8
+  decon 30,13,32,13                      # the bench's chest and hand
+  paste out/cuA.fkp @0,0 ghosts           # the kit's copper ore ends at 19
   request @22,4 requester-chest copper-plate=60 iron-plate=60 iron-gear-wheel=30 copper-cable=60 electronic-circuit=12
   recipe @19,4 assembling-machine-1 copper-cable
   decon 21,4,21,4
@@ -76,17 +78,17 @@ paste out/op_frame.fkp @0,0 ghosts
   when made assembling-machine-1 >= 4
   paste out/arm1.fkp @0,0 ghosts
   when made assembling-machine-1 >= 6
+  paste out/s_circ.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 8
   paste out/s_drill.fkp @0,0 ghosts
   game --file lua/poles.lua
-  decon 30,13,32,13                      # the bench's chest and hand
-  paste out/cuA.fkp @0,0 ghosts
-  game --file lua/poles.lua
-  when made electric-mining-drill >= 16
-  paste out/fe1_d2.fkp @0,0 ghosts
   save machines
-  when made electric-mining-drill >= 20
+  when have electric-mining-drill >= 4
+  paste out/fe1_d2.fkp @0,0 ghosts
+  at +30s
+  when have electric-mining-drill >= 4
   paste out/fe1_d3.fkp @0,0 ghosts
-  paste out/arm1e.fkp @0,0 ghosts
+  save drills16
 ]
 [ when research automation
   decon 22,5,22,5                        # the hand may hold what the new work never wants
@@ -99,7 +101,10 @@ paste out/op_frame.fkp @0,0 ghosts
   when have gun-turret >= 4 and have firearm-magazine >= 40
   game --file lua/stand.lua at=-20,63 n=4 rounds=9
   save guns8
-  when have gun-turret >= 16 and have firearm-magazine >= 220
+  when have gun-turret >= 4 and have firearm-magazine >= 40
+  game --file lua/stand.lua at=-34,42 n=4 rounds=9       # the copper field's own
+  save guns12
+  when have gun-turret >= 16 and have firearm-magazine >= 200
   save rush
   game --file spider.lua go -46,60 -46,84
   at +12s

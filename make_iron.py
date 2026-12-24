@@ -42,7 +42,7 @@ def arms(name, rows):
         if (sx, y) == (1, 33): m.ins(1, 31, "N", **upto(r, k)); m.add("storage-chest", 1, 30)        # its chest one cell inside the first port's reach
         else: m.ins(-3 + 5 * sx, y, "E" if sx > 0 else "W", **upto(r, k)); m.add("storage-chest", -3 + 6 * sx, y)
     return m
-m = arms("arm1", ((-1, 33, "firearm-magazine", 150), (1, 28, "iron-gear-wheel", 80))); m.pole(-2, 30); m.pole(-5, 31); m.cover(near=["fe1", "plant"]); m.link(near=["fe1"]); done(m)
+m = arms("arm1", ((-1, 33, "firearm-magazine", 300), (1, 28, "iron-gear-wheel", 80))); m.pole(-2, 30); m.pole(-5, 31); m.cover(near=["fe1", "plant"]); m.link(near=["fe1"]); done(m)
 done(arms("arm1e", ((1, 33, "firearm-magazine", 900),)))      # the second: only when twelve drills feed the belt, or it eats all the iron
 
 def cell(name, sx, y, recipe, limit, asks, chest="passive-provider-chest", over=()):
@@ -54,3 +54,8 @@ def cell(name, sx, y, recipe, limit, asks, chest="passive-provider-chest", over=
     m.ins(-3 + 3 * sx, y - 6, "N", **upto(recipe, limit)); m.add(chest, -3 + 3 * sx, y - 7)
     m.cover(near=["fe1", "arm1", "plant"]); m.link(near=["fe1"]); return done(m)
 cell("s_guns", 1, 24, "gun-turret", 30, dict(copper_plate=40)); cell("s_drill", -1, 24, "electric-mining-drill", 8, dict(electronic_circuit=12))
+
+m = Lay("s_circ")          # circuits on the plate belt: cable made beside them out of the robots' copper
+m.ins(-4, 28, "W", "fast-inserter"); m.add("assembling-machine-1", -6, 28, recipe="electronic-circuit"); m.ins(-8, 28, "E", "fast-inserter"); m.add("assembling-machine-1", -10, 27, recipe="copper-cable")
+m.ins(-12, 27, "E", "fast-inserter"); m.add("requester-chest", -13, 27, request_filters=req(copper_plate=80)); m.ins(-8, 29, "W", **upto("electronic-circuit", 80)); m.add("passive-provider-chest", -9, 29)
+m.cover(near=["fe1", "arm1", "plant", "s_drill"]); m.link(near=["fe1", "arm1"]); done(m)

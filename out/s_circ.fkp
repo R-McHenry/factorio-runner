@@ -1,0 +1,10 @@
+fkp 3 s_circ
+e a0 fast-inserter -4,28 E
+e a1 assembling-machine-1 -6,28 recipe=electronic-circuit
+e a2 fast-inserter -8,28 W
+e a3 assembling-machine-1 -10,27 recipe=copper-cable
+e a4 fast-inserter -12,27 W
+e a5 requester-chest -13,27 request_filters='{"sections":[{"filters":[{"comparator":"=","count":80,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e a6 inserter -8,29 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e a7 passive-provider-chest -9,29
+e a8 medium-electric-pole -9,30

@@ -1,6 +1,6 @@
 """The opening: the kit's three assemblers round one hub, a hub that smelts the kit's ore, burner pits, first turrets."""
 import fac; from parts import *
-fac.STANDING[:] = ["kit", "plant"]; fac.LATER[:] = ["fe1", "cu1", "coal_line", "coal_more", "arm1", "arm1e", "coalfeed", "s_guns", "s_drill"] + [f"fe1_d{i}" for i in range(4)]
+fac.STANDING[:] = ["kit", "plant"]; fac.LATER[:] = ["fe1", "cu1", "coal_line", "coal_more", "arm1", "arm1e", "coalfeed", "s_guns", "s_drill", "s_circ"] + [f"fe1_d{i}" for i in range(4)]
 def done(l): l.save(); fac.STANDING.append(l.name); return l
 H1, T, SM = (22, 4), (26, 13), (16, 27)
 f = Lay("op_frame"); hub_core(f, *H1, copper_plate=60, iron_plate=40, copper_cable=60)
