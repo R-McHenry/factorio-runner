@@ -3,10 +3,15 @@ import sys; sys.path.insert(0, 'challenge/lib'); sys.path.insert(0, 'challenge')
 import importlib; s7 = importlib.import_module("07_second"); s8 = importlib.import_module("08_oil")
 from brain import *
 jam = lambda f, n: [cond(f, ">=", n, R)]                    # the refinery's own box fills only when its pipe is full: that reads as a level
-turn = lambda k: [cond("solid-fuel", "<", "solid-fuel", R, G, kind="or")]+phase(k, k+1)      # or: one turn of the clock is its own, full or not
+def relief(fluid, full, k):
+    """solid fuel out of a full box, but only while plastic or sulfur is short: 3 wells made 38,000 of it by 95h and filled every chest. One turn of the clock (k) is this fluid's own, full or not"""
+    o = []
+    for want in ("plastic-bar", "sulfur"):
+        for when in (jam(fluid, full)+phase(1, 6), phase(k, k+1)): o += [cond("solid-fuel", "<", "solid-fuel", R, G, kind="or"), cond(want, "<", want, R, G)]+when
+    return o[1:]
 # the relief comes first: a full light or heavy box stops the refinery, and with it the gas all else here waits for;
 # every fluid has a turn of its own, so a rest in the shared pipe is used up and cannot bar the way for ever
-CHEM = [("solid-fuel-from-heavy-oil", 1, 1, jam("heavy-oil", 60)+phase(1, 6)+turn(1)), ("solid-fuel-from-light-oil", 1, 1, jam("light-oil", 90)+phase(1, 6)+turn(3)), ("sulfur", 2, None, phase(0, 4)), ("plastic-bar", 2, None, phase(0, 4)), ("lubricant", 1, 1, phase(4, 5)+[cond("electric-engine-unit", "<", "electric-engine-unit", R, G), cond("engine-unit", ">=", 1, R)]), ("solid-fuel-from-petroleum-gas", 1, 1, jam("petroleum-gas", 100)), "sulfuric-acid"]
+CHEM = [("solid-fuel-from-heavy-oil", 1, 1, relief("heavy-oil", 60, 1)), ("solid-fuel-from-light-oil", 1, 1, relief("light-oil", 90, 3)), ("sulfur", 2, None, phase(0, 4)), ("plastic-bar", 2, None, phase(0, 4)), ("lubricant", 1, 1, phase(4, 5)+[cond("electric-engine-unit", "<", "electric-engine-unit", R, G), cond("engine-unit", ">=", 1, R)]), ("solid-fuel-from-petroleum-gas", 1, 1, jam("petroleum-gas", 100)+[cond("rocket-fuel", "<", "rocket-fuel", R, G)]), "sulfuric-acid"]
 TC = {"sulfur": 20, "plastic-bar": 60, "solid-fuel": 40000, "sulfuric-acid": 3000, "lubricant": 1, "electric-engine-unit": 0}      # lubricant is made while electric engines are asked for and engines lie there
 AM2 = ["advanced-circuit", "engine-unit", "pump", "storage-tank", "electric-furnace", ("processing-unit", 2, 2, phase(0, 2)), ("electric-engine-unit", 2, 2, phase(2, 3)), ("rocket-fuel", 1, 2, phase(3, 4)), ("concrete", 2, 2, phase(4, 5)), "low-density-structure", "inserter", "fast-inserter", "chemical-science-pack", "logistic-science-pack", "automation-science-pack"]
 T2 = {"advanced-circuit": 15, "engine-unit": 6, "inserter": 15, "chemical-science-pack": 30, "logistic-science-pack": 30, "automation-science-pack": 20}
