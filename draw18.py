@@ -55,4 +55,7 @@ guns_at(hr, [(-40, 2, 4), (-36, 66, 4), (-50, 84, 4), (-6, 72, 4), (-46, -20, 3)
 r5 = Layer(W, "row54")
 for (x, y), v in list(W.occ.items()):
     if y == 54 and -25 <= x <= 24 and v[0] == "transport-belt": r5.put("transport-belt", x, y, v[3], force=True)
-r5.write(); g5 = Layer(W, "gate55"); g5.put("transport-belt", -25, 55, "N", force=True); g5.write()
+r5.write(); g5 = Layer(W, "gate55"); g5.put("transport-belt", -25, 55, "N", force=True); g5.put("transport-belt", -25, 53, "S", force=True); g5.write()
+ei = W.layer("ironshelf")               # plates for the robots off the eastern row, which stood full while the battery makers waited
+for y in (-2, 0): ei.put("fast-inserter", 170, y, "W", **below("iron-plate", 1500)); ei.put("passive-provider-chest", 171, y)
+ei.cover(MP); ei.write()
