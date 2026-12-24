@@ -6,7 +6,7 @@ SITES = [(x, 23) for x in range(100, 310, 30)] + [(231, -10), (237, -40), (290, 
 HOMES = [(-30, 60), (12, 60), (50, 60), (95, 45), (-60, 10), (40, -50), (120, -100), (180, -60)]
 HOME_ROAD = [(-30, 56), (14, 60), (45, 70), (80, 60), (110, 50), (20, -52), (62, -74), (110, -100), (170, -62), (-54, 10)]
 KIT = {"gun-turret": 48, "piercing-rounds-magazine": 700}
-ARMS = {"rocketry": 100, "physical-projectile-damage-3": 220, "weapon-shooting-speed-3": 220, "physical-projectile-damage-4": 300, "weapon-shooting-speed-4": 300}
+ARMS = {"rocketry": 60, "physical-projectile-damage-3": 220, "weapon-shooting-speed-3": 220, "physical-projectile-damage-4": 300, "weapon-shooting-speed-4": 300}
 def arms(r):
     """Once the store holds enough grey packs, the next stronger round goes to the head of the queue."""
     left = [t for t in ARMS if not r.known(t)]
@@ -52,6 +52,11 @@ class Guard:
         if s.posts is None: s.posts = Sheet2(); s.posts.merge(turrets([tuple(p) for p in s.r.js("local o={} for _,t in pairs(game.surfaces.nauvis.find_entities_filtered{force='player',area={{-80,-120},{185,125}}}) do if t.name=='gun-turret' or t.name=='entity-ghost' and t.ghost_name=='gun-turret' then o[#o+1]={t.position.x,t.position.y} end end return {o=o}")["o"] or []])); return
         k = lost(s.r, s.posts)
         if k: s.r.say("home posts lost", len(k), k[:3]); s.r.lay(patch(s.posts, k), "home posts")
+    def small(s):
+        """The household round, without the spider: rounds for home posts, coal for the pits, steel and explosives for the arms block, the research."""
+        if s.r.tick - s.last < 3 * MIN: return
+        s.last = s.r.tick; p = power.state(s.r); defence.fill(s.r); s.home(); pits(s.r); arms(s.r); armsblock.feed(s.r)
+        if p["low"]: s.r.say("LIGHTS LOW", p)
     def look(s, force=False):
         if s.busy or not force and s.r.tick - s.last < s.every: return
         s.busy = True; s.last = s.r.tick; p = power.state(s.r); defence.fill(s.r); s.home(); pits(s.r); arms(s.r); armsblock.feed(s.r)
