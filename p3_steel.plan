@@ -1,16 +1,24 @@
-# Steel, better machines, the oil's research
+# Steel, better machines, the science block on belts
 from h112
-[ request @22,4 requester-chest iron-plate=80 iron-gear-wheel=60 copper-plate=30 copper-cable=20 wood=20 electronic-circuit=30      # the kit's poles are used up, and steel is not made yet: wooden ones
+[ request @22,4 requester-chest iron-plate=80 iron-gear-wheel=60 copper-plate=30 copper-cable=20 wood=20 electronic-circuit=60 transport-belt=12      # the kit's poles are used up, and steel is not made yet: wooden ones
   decon 21,4,21,4
   decon 20,2,20,2
+  decon 22,5,22,5
+  decon 20,7,20,7
   decon 4,9,4,9                          # one more of the kit's chests
   at +6s
   paste out/h1_poles.fkp @0,0 ghosts
+  paste out/h1_amS.fkp @0,0 ghosts        # rounds enough: that machine makes machines again
   when have electric-mining-drill >= 6 and have inserter >= 22 and have stone-furnace >= 6 and have transport-belt >= 120 and have small-electric-pole >= 16
   paste out/steel.fkp @0,0 ghosts
   paste out/labs16.fkp @0,0 ghosts
   game --file lua/poles.lua
-  when made steel-plate >= 16
+  paste out/depots.fkp @0,0 ghosts
+  decon 21,4,21,4
+  at +6s
+  paste out/h1_labs.fkp @0,0 ghosts
+  paste out/block_belts.fkp @0,0 ghosts
+  when made steel-plate >= 40 and research electric-energy-distribution-1 and have lab >= 12
   save steel
   request @22,4 requester-chest iron-plate=80 iron-gear-wheel=40 copper-plate=30 steel-plate=10 iron-stick=20 electronic-circuit=30
   decon 22,3,22,3
@@ -18,26 +26,24 @@ from h112
   at +6s
   paste out/h1_stick.fkp @0,0 ghosts
   paste out/h1_mpoles.fkp @0,0 ghosts
+  when have medium-electric-pole >= 16
+  paste out/block.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  when have medium-electric-pole >= 6
+  paste out/block_labs.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  save block
   when have medium-electric-pole >= 6 and have inserter >= 24 and have stone-furnace >= 12
   paste out/steel_b.fkp @0,0 ghosts
   game --file lua/poles.lua
-  when have medium-electric-pole >= 16 and research automation-2
   save steel2
-  request @22,4 requester-chest iron-plate=80 iron-gear-wheel=60 steel-plate=16 electronic-circuit=60 assembling-machine-1=4
-  decon 21,4,21,4
-  at +6s
-  paste out/h1_am2.fkp @0,0 ghosts
-  when have assembling-machine-2 >= 8
-  paste out/sc_red2.fkp @0,0 ghosts
-  paste out/sc_green2.fkp @0,0 ghosts
-  save am2
 ]
-on keep repeat 20s when alert no-research do research fast-inserter military-2 automation-2 engine fluid-handling physical-projectile-damage oil-gathering
-on keeq repeat 20s when alert no-research and research fluid-handling do research military-science-pack sulfur-processing plastics advanced-circuit chemical-science-pack weapon-shooting-speed flamethrower
+on keep repeat 20s when alert no-research do research electric-energy-distribution-1 fast-inserter automation-2 worker-robots-speed-2 military-2 engine fluid-handling
+on keeq repeat 20s when alert no-research and research fluid-handling do research oil-gathering physical-projectile-damage military-science-pack sulfur-processing plastics advanced-circuit chemical-science-pack weapon-shooting-speed flamethrower
 on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=7 to=13
 on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
 on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
-[ at 1h40m
-  save h140
+[ at 1h45m
+  save h145
 ]
-end 1h40m10s
+end 1h45m10s

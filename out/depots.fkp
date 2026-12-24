@@ -1,0 +1,5 @@
+fkp 3 depots
+e a0 fast-inserter -4,11 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e a1 fast-inserter -2,11 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e a2 fast-inserter 10,26 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"copper-plate","type":"item"}}'
+e a3 fast-inserter 10,28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"copper-plate","type":"item"}}'

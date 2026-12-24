@@ -1,0 +1,65 @@
+fkp 3 block
+e a0 inserter 30,27 S
+e a1 assembling-machine-1 30,25 recipe=iron-gear-wheel
+e a2 inserter 30,23 S
+e a3 inserter 29,27 S
+e a4 inserter 27,29
+e a5 assembling-machine-1 27,31 recipe=iron-gear-wheel
+e a6 inserter 31,29
+e a7 assembling-machine-1 31,31 recipe=transport-belt
+e a8 inserter 37,29
+e a9 assembling-machine-1 37,31 recipe=inserter
+e a10 inserter 41,29
+e a11 assembling-machine-1 41,31 recipe=iron-gear-wheel
+e a12 inserter 26,29
+e a13 inserter 40,29
+e a14 inserter 29,31 W
+e a15 inserter 33,31 W
+e a16 inserter 39,31 E
+e a17 inserter 35,31 E
+e a18 inserter 37,33 S
+e a19 requester-chest 37,34 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e a20 inserter 46,23
+e a21 assembling-machine-1 46,25 recipe=automation-science-pack
+e a22 inserter 46,27
+e a23 inserter 49,23
+e a24 assembling-machine-1 49,25 recipe=automation-science-pack
+e a25 inserter 49,27
+e a26 inserter 52,23
+e a27 assembling-machine-1 52,25 recipe=automation-science-pack
+e a28 inserter 52,27
+e a29 inserter 55,23
+e a30 assembling-machine-1 55,25 recipe=automation-science-pack
+e a31 inserter 55,27
+e a32 inserter 58,23
+e a33 assembling-machine-1 58,25 recipe=automation-science-pack
+e a34 inserter 58,27
+e a35 inserter 46,33 S
+e a36 assembling-machine-1 46,31 recipe=logistic-science-pack
+e a37 inserter 46,29 S
+e a38 inserter 49,33 S
+e a39 assembling-machine-1 49,31 recipe=logistic-science-pack
+e a40 inserter 49,29 S
+e a41 inserter 52,33 S
+e a42 assembling-machine-1 52,31 recipe=logistic-science-pack
+e a43 inserter 52,29 S
+e a44 inserter 55,33 S
+e a45 assembling-machine-1 55,31 recipe=logistic-science-pack
+e a46 inserter 55,29 S
+e a47 inserter 58,33 S
+e a48 assembling-machine-1 58,31 recipe=logistic-science-pack
+e a49 inserter 58,29 S
+e a50 inserter 61,33 S
+e a51 assembling-machine-1 61,31 recipe=logistic-science-pack
+e a52 inserter 61,29 S
+e a53 medium-electric-pole 39,32
+e a54 medium-electric-pole 47,29
+e a55 medium-electric-pole 54,29
+e a56 medium-electric-pole 28,26
+e a57 medium-electric-pole 59,29
+e a58 medium-electric-pole 55,35
+e a59 medium-electric-pole 55,21
+e a60 medium-electric-pole 32,34
+e a61 medium-electric-pole 47,33
+e a62 medium-electric-pole 49,21
+e a63 medium-electric-pole 58,35
