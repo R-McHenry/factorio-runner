@@ -10,7 +10,7 @@ def stoke():
     if a[3]: return
     S=g.stock()
     for i,n in zip(('low-density-structure','processing-unit','rocket-fuel'),a):
-        if n<6 and S.get(i,0)>=20: g.carry(i,min(10,S[i]),si.x,si.y,inv='crafter_input',name='rocket-silo')
+        if n<12 and S.get(i,0)>=20: g.carry(i,min(25,S[i]),si.x,si.y,inv='crafter_input',name='rocket-silo')
 SH='Magpie'; W=ship(); 
 def rocket(items,tiles=True):
     si.wait(stoke,1800) and si.fill(items,st) and si.send(SH); info(feed())
