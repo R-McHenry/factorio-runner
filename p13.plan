@@ -29,7 +29,11 @@ game --file lua/first.lua logistic-system space-platform-thruster efficiency-mod
   decon -37,-102,-35,-97
   at +2m
   paste out/_shop_passive.fkp @0,0 ghosts
-  when have passive-provider-chest >= 16 and research logistic-system
+  when have passive-provider-chest >= 16
+  decon -37,-102,-35,-97
+  at +2m
+  paste out/_shop_steel36.fkp @0,0 ghosts
+  when have steel-chest >= 30 and research logistic-system
   decon -37,-102,-35,-97
   at +2m
   paste out/_shop_requester.fkp @0,0 ghosts

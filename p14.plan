@@ -17,6 +17,21 @@ game --file lua/first.lua repair-pack landfill steel-plate-productivity effect-t
   paste out/_m_pole.fkp @0,0 ghosts
   when have medium-electric-pole >= 30
   parts1: warn "panels and poles are in stock"
+  paste out/_m_drill.fkp @0,0 ghosts                # from here on for the outpost on Nauvis
+  when have electric-mining-drill >= 21
+  paste out/_m_port.fkp @0,0 ghosts
+  when have roboport >= 6
+  paste out/_m_pole2.fkp @0,0 ghosts
+  when done w and have medium-electric-pole >= 60
+  paste out/_m_big.fkp @0,0 ghosts
+  when have big-electric-pole >= 8
+  paste out/_m_boiler.fkp @0,0 ghosts
+  when have boiler >= 3
+  paste out/_m_engine.fkp @0,0 ghosts
+  when have steam-engine >= 6
+  paste out/_m_solar2.fkp @0,0 ghosts
+  when have solar-panel >= 8
+  n_a: warn "the outpost's power is in stock"
 ]
 [
   paste out/_m_turret.fkp @0,0 ghosts
@@ -30,12 +45,23 @@ game --file lua/first.lua repair-pack landfill steel-plate-productivity effect-t
   paste out/_m_am2.fkp @0,0 ghosts
   when have assembling-machine-2 >= 4 and have electric-furnace >= 3 and have pipe >= 44 and have firearm-magazine >= 1500
   parts2: warn "guns and machines are in stock"
+  when done w
+  paste out/_m_turret2.fkp @0,0 ghosts
+  when have gun-turret >= 8 and have steel-chest >= 26
+  paste out/_m_rchest.fkp @0,0 ghosts
+  when have requester-chest >= 24 and have steel-chest >= 34
+  paste out/_m_pchest.fkp @0,0 ghosts
+  when have passive-provider-chest >= 30
+  paste out/_m_stchest.fkp @0,0 ghosts
+  when have storage-chest >= 4
+  n_b: warn "the outpost's chests are in stock"
 ]
 [
   when done floor and done parts1 and done parts2
   save p14a
   game --file ../fk/library/platform.lua create name=wren planet=fulgora
   when used space-platform-starter-pack >= 2
+  paste out/_m_schest.fkp @0,0 ghosts
   at +1m
   game --file lua/wren_floor1.lua name=wren
   paste out/wren_guns.fkp @0,0 ghosts on platform-2
@@ -48,7 +74,7 @@ game --file lua/first.lua repair-pack landfill steel-plate-productivity effect-t
   save p14b
 ]
 on helm repeat 2m when used space-platform-starter-pack >= 2 and time < 60h do game --file lua/helm.lua surface=platform-2 -2,-9 -2,-5 1,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
-[ when have space-science-pack >= 1000
+[ when have space-science-pack >= 1000 and done n_a and done n_b
   save p14
 ]
 on keep repeat 1m when alert no-research do research research-speed-3 research-speed-4 mining-productivity-1 mining-productivity-2 worker-robots-speed-3

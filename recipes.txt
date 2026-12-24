@@ -11,6 +11,7 @@ cargo-landing-pad: steel-plate 25, processing-unit 10, concrete 200 -> 1 in 30 s
 chemical-plant: steel-plate 5, iron-gear-wheel 5, electronic-circuit 5, pipe 5 -> 1 in 5 s
 crusher: steel-plate 10, electric-engine-unit 10, low-density-structure 20 -> 1 in 10 s
 electric-furnace: steel-plate 10, advanced-circuit 5, stone-brick 10 -> 1 in 5 s
+electric-mining-drill: iron-plate 10, iron-gear-wheel 5, electronic-circuit 3 -> 1 in 2 s
 electromagnetic-plant: steel-plate 50, processing-unit 50, holmium-plate 150, refined-concrete 50 -> 1 in 10 s
 fast-inserter: iron-plate 2, electronic-circuit 2, inserter 1 -> 1 in 0.5 s
 firearm-magazine: iron-plate 4 -> 1 in 1 s
@@ -18,6 +19,7 @@ foundry: steel-plate 50, electronic-circuit 30, tungsten-carbide 50, refined-con
 grenade: coal 10, iron-plate 5 -> 1 in 8 s
 gun-turret: iron-plate 20, copper-plate 10, iron-gear-wheel 10 -> 1 in 8 s
 inserter: iron-plate 1, iron-gear-wheel 1, electronic-circuit 1 -> 1 in 0.5 s
+iron-stick: iron-plate 1 -> 2 in 0.5 s
 lab: iron-gear-wheel 10, electronic-circuit 10, transport-belt 4 -> 1 in 2 s
 long-handed-inserter: iron-plate 1, iron-gear-wheel 1, inserter 1 -> 1 in 0.5 s
 medium-electric-pole: steel-plate 2, iron-stick 4, copper-cable 2 -> 1 in 0.5 s
@@ -37,7 +39,11 @@ solar-panel: copper-plate 5, steel-plate 5, electronic-circuit 15 -> 1 in 10 s
 space-platform-foundation: steel-plate 20, copper-cable 20 -> 1 in 10 s
 space-platform-starter-pack: steel-plate 20, processing-unit 20, space-platform-foundation 60 -> 1 in 60 s
 steam-engine: iron-plate 10, iron-gear-wheel 8, pipe 5 -> 1 in 0.5 s
+steel-chest: steel-plate 8 -> 1 in 0.5 s
+stone-furnace: stone 5 -> 1 in 0.5 s
 stone-wall: stone-brick 5 -> 1 in 0.5 s
+storage-chest: electronic-circuit 3, advanced-circuit 1, steel-chest 1 -> 1 in 0.5 s
 thruster: steel-plate 10, processing-unit 10, electric-engine-unit 5 -> 1 in 10 s
 tungsten-carbide: carbon 1, tungsten-ore 2, sulfuric-acid 10 -> 1 in 1 s
 tungsten-plate: tungsten-ore 4, molten-iron 10 -> 1 in 10 s
+wooden-chest: wood 2 -> 1 in 0.5 s

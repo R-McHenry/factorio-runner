@@ -2,10 +2,12 @@
 import json, lib, collections
 from lib import *
 from make_s21 import need
+from make_s19 import ask as eff
 DR, EF, SP = "electric-mining-drill", "electric-furnace", "solar-panel"
 def rows(L, units):
+    """a unit: machine, hand and request chest, hand and network chest; two efficiency modules"""
     for cx, cy, kind, rec, ask, lim in units:
-        at = dict(recipe=rec) if kind == A2 else {}
+        at = dict(recipe=rec, items=eff(A2)) if kind == A2 else {}
         L.add(kind, cx, cy, **at); L.ins(cx - 1, cy - 2, "N")
         r = ask or {k: v * 3 for k, v in need(rec).items()}
         L.add(REQ, cx - 1, cy - 3, **reqs(**{k.replace("-", "_"): v for k, v in r.items()}))
@@ -26,13 +28,13 @@ if __name__ == "__main__":
     # steam
     N.add("offshore-pump", -42, -29); N.pipe((-42, -28), (-42, -24), (-40, -24)); N.pipe((-36, -24), (-36, -24)); N.pipe((-32, -24), (-32, -24))
     for x in (-38, -34, -30):
-        N.add("boiler", x, -24, "S"); N.ins(x, -25, "N"); N.add(REQ, x, -26, **reqs(coal=50)); N.add("steam-engine", x, -20); N.add("steam-engine", x, -15)
+        N.add("boiler", x, -24, "S"); N.ins(x, -25, "N"); N.add(REQ, x, -26, **reqs(coal=50, rocket_fuel=5)); N.add("steam-engine", x, -20); N.add("steam-engine", x, -15)
     N.pole((-36, -25), (-32, -25), (-36, -17), (-32, -17), (-32, -9))
     N.name = "n1a_steam"; N.write(); first = len(N.ents); N.wires = []; ents0 = list(N.ents); N.name = "n1b_works"
     def mine(x1, x2, ys):
-        for y in ys: N.add(DR, x1, y, "E"); N.add(PASS, x1 + 2, y, bar=20); N.add(DR, x2, y, "W"); N.add(PASS, x2 - 2, y, bar=20)
+        for y in ys: N.add(DR, x1, y, "E", items=eff(DR)); N.add(PASS, x1 + 2, y, bar=20); N.add(DR, x2, y, "W", items=eff(DR)); N.add(PASS, x2 - 2, y, bar=20)
     mine(-12, -6, (68, 72, 76)); N.pole((-9, 66), (-9, 70), (-9, 74))
-    mine(44, 50, (49, 53)); N.pole((47, 51), (47, 47), (52, 42))
+    mine(44, 50, (49, 53, 57)); N.pole((47, 51), (47, 47), (52, 42), (47, 55))
     mine(-44, -38, (29, 33)); N.pole((-41, 31), (-41, 36), (-38, 42))
     mine(59, 65, (-14, -10)); N.pole((62, -12), (62, -5), (58, 1))
     # guns

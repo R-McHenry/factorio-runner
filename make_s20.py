@@ -10,13 +10,13 @@ if __name__ == "__main__":
         k = L.ins(x, y, frm, **({**at, **when(sig, n, cmp)} if sig else at))
         if sig: wired.append(k)
     # the bow: two collectors feed their crushers straight, the crushers give to the hub; the press beside them
-    for x, hx, bx, chunk, rec, sig, n in ((-1, -2, -2, Q, "metallic-asteroid-crushing", "iron-ore", 800), (1, 1, 1, C, "carbonic-asteroid-crushing", "carbon", 200)):
+    for x, hx, bx, chunk, rec, sig, n in ((-1, -2, -2, Q, "metallic-asteroid-crushing", "iron-ore", 300), (1, 1, 1, C, "carbonic-asteroid-crushing", "carbon", 200)):
         L.add("crusher", x, -7, recipe=rec); L.add("asteroid-collector", bx, -11, **{"chunk-filter": json.dumps([chunk])})
         hand(hx, -9, "N", sig, n, only=chunk); hand(hx, -5, "S", sig, n, only=chunk); hand(hx + (1 if x < 0 else -1), -5, "N", kind="fast-inserter" if x < 0 else INS)
     L.add(A2, -4, -7, recipe=M); hand(-4, -5, "S", M, 2500, kind="fast-inserter", only="iron-plate"); hand(-3, -5, "N")
     L.tl("gun-turret", -8, -8); hand(-6, -7, "E"); L.tl("gun-turret", -5, -11); hand(-4, -9, "S")
-    L.add("electric-furnace", 6, -3); hand(4, -3, "W", "iron-ore", 150, cmp=">", only="iron-ore"); hand(4, -2, "E")
-    L.add("electric-furnace", -7, -3); hand(-5, -3, "E", "iron-ore", 150, cmp=">", only="iron-ore"); hand(-5, -2, "W")
+    L.add("electric-furnace", 6, -3); hand(4, -3, "W", "iron-ore", 80, cmp=">", only="iron-ore"); hand(4, -2, "E")
+    L.add("electric-furnace", -7, -3); hand(-5, -3, "E", "iron-ore", 80, cmp=">", only="iron-ore"); hand(-5, -2, "W")
     for x, y, hx, hy, d in ((3, -7, 3, -5, "S"), (5, -1, 4, -1, "W"), (-7, -1, -5, 0, "E")): L.tl("gun-turret", x, y); hand(hx, hy, d, only=M)
     L.add(CHEM, 6, 2, recipe="ice-melting"); L.ins(4, 2, "W", only="ice")
     L.add(A2, -7, 2, recipe=P); hand(-5, 1, "E", P, 2000); L.ins(-5, 3, "W")
