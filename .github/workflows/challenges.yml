@@ -1,0 +1,83 @@
+# Factorio challenge runs: one full Claude Code session per run, each saved to its own branch run/<id>-<name>.
+# Briefs are in challenges/runs.json. Started by hand only.
+name: challenges
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "run ids as a JSON list, e.g. [\"01\",\"02\"]"
+        required: true
+      minutes:
+        description: "minutes of play for each job (at most 325)"
+        default: "325"
+      model:
+        description: "Claude model"
+        default: "claude-opus-5-6"
+permissions:
+  contents: write
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(inputs.ids) }}
+    concurrency:
+      group: challenge-${{ matrix.id }}
+    env:
+      RUN_ID: ${{ matrix.id }}
+      MINUTES: ${{ inputs.minutes }}
+      MODEL: ${{ inputs.model }}
+      FK_CHECKPOINT_HOURS: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Toolkit, game, router and Claude Code
+        shell: bash
+        run: |
+          set -euo pipefail
+          name=$(jq -er --arg i "$RUN_ID" '.[]|select(.id==$i)|.name' challenges/runs.json)
+          B="run/$RUN_ID-$name"; T=$HOME/factorio-toolkit; G=$HOME/factorio-2.1.28
+          echo "BRANCH=$B" >> "$GITHUB_ENV"; echo "HERE=$PWD/challenges" >> "$GITHUB_ENV"
+          echo "FK_FACTORIO=$G/factorio/bin/x64/factorio" >> "$GITHUB_ENV"
+          git clone -q --depth 1 https://github.com/R-McHenry/factorio-toolkit "$T"
+          git clone -q --depth 1 -b claude/keystone-run https://github.com/R-McHenry/factorio-toolkit /tmp/ks && mv /tmp/ks/keystone /tmp/keystone && rm -rf /tmp/ks
+          mkdir -p "$G"; curl -sSfL https://factorio.com/get-download/2.1.28/headless/linux64 | tar -xJ -C "$G"
+          "$G/factorio/bin/x64/factorio" --version | head -1; ls "$G/factorio/data"
+          npm install -g --silent @anthropic-ai/claude-code; claude --version
+          cd "$T"; python tools/native_build.py | tail -2
+          if git ls-remote --exit-code --heads "https://github.com/$GITHUB_REPOSITORY" "$B" >/dev/null; then
+            git clone -q -b "$B" "https://github.com/$GITHUB_REPOSITORY" challenge; git -C challenge update-ref refs/saved HEAD
+          else
+            git init -q -b "$B" challenge; printf '.game/\n__pycache__/\n*.zip\n' > challenge/.gitignore
+          fi
+          git -C challenge config user.name Claude; git -C challenge config user.email noreply@anthropic.com
+      - name: Play
+        shell: bash
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GH_PUSH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$HOME/factorio-toolkit"
+          ( while sleep 240; do "$HERE/save.sh" "$PWD/challenge"; done ) &
+          saver=$!
+          env -u GH_PUSH_TOKEN "$HERE/play.sh"
+          kill $saver; "$HERE/save.sh" "$PWD/challenge"
+      - name: Last saves of the game
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /tmp/saves; cd "$HOME/factorio-toolkit" 2>/dev/null || exit 0
+          find .game -name '*.zip' -size -80M -printf '%T@ %p\n' 2>/dev/null | sort -rn | head -5 | cut -d' ' -f2- | while read -r f; do cp "$f" "/tmp/saves/$(echo "$f" | tr / _)"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: saves-${{ matrix.id }}
+          path: /tmp/saves
+          if-no-files-found: ignore
+          retention-days: 14

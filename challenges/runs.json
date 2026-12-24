@@ -1,0 +1,152 @@
+[
+ {
+  "id": "01",
+  "name": "minimal-buildings",
+  "brief": "Minimal buildings: one of each building; each assembler tier counts separately. Belts, inserters, pipes, poles, chests and combinators are unlimited. Modules, beacons and quality are allowed. Switch recipes by circuit from stock levels. Raise the limit only for miners, pumps and power, only after a real stall, and record when."
+ },
+ {
+  "id": "02",
+  "name": "sushi",
+  "brief": "Sushi only: mixed-item belts for all production."
+ },
+ {
+  "id": "03",
+  "name": "belt-free",
+  "brief": "Belt-free: no belts, undergrounds or splitters."
+ },
+ {
+  "id": "04",
+  "name": "no-logistic-bots",
+  "brief": "No logistic bots: construction bots are fine; logistic bots only as needed to get started."
+ },
+ {
+  "id": "05",
+  "name": "direct-insertion",
+  "brief": "Direct insertion only: machine to machine, no belts between crafting steps."
+ },
+ {
+  "id": "06",
+  "name": "trains-from-start",
+  "brief": "Trains from the start: rail as early as possible, and the main transport throughout."
+ },
+ {
+  "id": "07",
+  "name": "train-design",
+  "brief": "Train-based design: focus on reusable stations, junctions and schedules."
+ },
+ {
+  "id": "08",
+  "name": "one-patch",
+  "brief": "One ore patch per type: everything is long-distance logistics."
+ },
+ {
+  "id": "09",
+  "name": "spaghetti",
+  "brief": "Spaghetti: no master plan, build where it fits."
+ },
+ {
+  "id": "10",
+  "name": "circuit-megabase",
+  "brief": "Circuit megabase: high-volume circuit production."
+ },
+ {
+  "id": "11",
+  "name": "train-megabase",
+  "brief": "Train megabase."
+ },
+ {
+  "id": "12",
+  "name": "circuit-belt-megabase",
+  "brief": "Circuit-controlled belt megabase."
+ },
+ {
+  "id": "13",
+  "name": "city-blocks",
+  "brief": "City-block megabase."
+ },
+ {
+  "id": "14",
+  "name": "all-circuits",
+  "brief": "Everything circuit-controlled: every process measured and gated."
+ },
+ {
+  "id": "15",
+  "name": "recursive-blueprints",
+  "brief": "Recursive blueprints: explore self-expanding designs; ideas and prototypes both count."
+ },
+ {
+  "id": "16",
+  "name": "no-biters",
+  "brief": "No biters."
+ },
+ {
+  "id": "17",
+  "name": "deathworld",
+  "brief": "Deathworld."
+ },
+ {
+  "id": "18",
+  "name": "tiny-island",
+  "brief": "Tiny island."
+ },
+ {
+  "id": "19",
+  "name": "solar-only",
+  "brief": "Solar power only."
+ },
+ {
+  "id": "20",
+  "name": "base-game",
+  "brief": "Base game, no Space Age."
+ },
+ {
+  "id": "21",
+  "name": "rocket-speedrun",
+  "brief": "Rocket speedrun: least game time to first launch."
+ },
+ {
+  "id": "22",
+  "name": "low-cpu",
+  "brief": "Lowest CPU load: most science per unit of update time."
+ },
+ {
+  "id": "23",
+  "name": "symmetry",
+  "brief": "All symmetry: looks come first."
+ },
+ {
+  "id": "24",
+  "name": "legendary",
+  "brief": "Legendary everything: quality as the goal."
+ },
+ {
+  "id": "25",
+  "name": "space-only",
+  "brief": "Space platform only: fixed starting supply of stone and stone products; budget it and report the amount used."
+ },
+ {
+  "id": "26",
+  "name": "fast-ship",
+  "brief": "Fastest ship to the shattered planet."
+ },
+ {
+  "id": "27",
+  "name": "max-asteroids",
+  "brief": "Maximum asteroid density."
+ },
+ {
+  "id": "28",
+  "name": "vulcanus-start",
+  "brief": "Vulcanus start: Spidertron in the kit."
+ },
+ {
+  "id": "29",
+  "name": "gleba-start",
+  "brief": "Gleba start: Spidertron in the kit."
+ },
+ {
+  "id": "30",
+  "name": "fulgora-start",
+  "brief": "Fulgora start: Spidertron in the kit."
+ }
+]
