@@ -1,0 +1,3 @@
+"""for every line: which of its stops its trains cannot reach"""
+from g import *; g=main()
+print(g.lua("""local seen={} for _,t in pairs(game.train_manager.get_trains{surface='nauvis'}) do if t.schedule and not seen[t.group] then seen[t.group]=true for _,q in pairs(t.schedule.records) do for _,e in pairs(game.train_manager.get_train_stops{station_name=q.station}) do local r=game.train_manager.request_train_path{type='path',train=t,goals={e}} if not r.found_path then rcon.print((t.group or '')..' at '..t.front_stock.position.x..','..t.front_stock.position.y..' cannot reach '..q.station..' '..e.position.x..','..e.position.y) end end end end end"""))
