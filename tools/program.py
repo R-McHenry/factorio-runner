@@ -129,6 +129,10 @@ def steps():
             c.merge(o, pre=f"{i}_")
         return c
     T = {i: (b[2], b[1]) for i, b in enumerate(BENCHES)}
+    better = Cell()     # the benches that keep their trade from now on, with better machines
+    for i, r in ((1, ENGINE[0]), (2, "advanced-circuit"), (5, BLUE[0]), (7, BLUE[0])):
+        x, y = bench_at(i)
+        better.add(f"am{i}", "assembling-machine-2", x + 2, y, recipe=r)
     out = [
         ("ground", all_of(first[1][0], first[2][0], first[3][0]), {}),
         ("works", all_of(P["wafer"], P["makers"], P["kiln"], P["cablemaker"]), {}),
@@ -145,20 +149,20 @@ def steps():
         ("wells, bricks", all_of(P["wells"], P["bricks"]), {2: ("chemical-plant", HEAVY, 2)}, (9, 43, 1, 3)),   # the red packs' requester goes to the oil
         ("bench 2: refinery", Cell(), {2: ("oil-refinery", dict(HEAVY, **{"stone-brick": 10}), 1)}, None, {"chemical-plant": 2}),
         ("oil", all_of(P["oil"]), {}),
-        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", REDS, 100), 1: ENGINE, 7: ("assembling-machine-2", AM2, 28)}, None, {"plastic-bar": 10}),
+        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", REDS, 100), 1: ENGINE, 7: ("assembling-machine-2", AM2, 36)}, None, {"plastic-bar": 10}),
         # the second generation of the packs organ: laid over its first cell, and from there cell by cell
-        ("packs II", Cell().merge(flower2(territory.PACKS2, linked=False)[0], 22, 36, "ii_"), {}, None, {"assembling-machine-2": 24}),
+        ("packs II", Cell().merge(flower2(territory.PACKS2, linked=False)[0], 22, 36, "ii_"), {}, None, {"assembling-machine-2": 33}),
         ("blue packs", all_of(P["blue"]), {5: BLUE, 7: BLUE, 4: ("advanced-circuit", REDS, 100), 0: ENGINE}, None,
          {"advanced-circuit": 6, "engine-unit": 4, "sulfur": 2}),
         # both stocks full: one maker of each is enough, and the other bench is free. The recipe works once
         # construction-robotics is known
-        ("rest", Cell(), {}, None, {"advanced-circuit": 95, "engine-unit": 48}),
+        ("benches II", better, {}, None, {"advanced-circuit": 95, "engine-unit": 48, "assembling-machine-2": 4}),
         ("roboports", Cell(), {4: ROBOPORT, 0: POLES}),
         ("territory", all_of(P["territory"]), {}, None, {"decider-combinator": 9, "constant-combinator": 9, "area-scanner": 10}),
         # fifty robots of the kit carry everything: the base must make its own. A roboport of its own in stock is the sign
         # that construction-robotics is known
-        ("wait for a roboport", Cell(), {}),
-        ("rest 2", Cell(), {}, None, {"roboport": 1}),
+        ("a roboport is made", Cell(), {}, None, {"roboport": 1}),
+        ("rest 2", Cell(), {}),
         ("chests and plants", Cell(), {0: STEEL, 4: ("chemical-plant", HEAVY, 3)}),
         ("bench 4: refinery", Cell(), {4: ("oil-refinery", dict(HEAVY, **{"stone-brick": 10}), 1)}, None, {"steel-chest": 12, "chemical-plant": 3}),
         ("provider chests, assembler", Cell(), {0: CHESTS, 4: ("assembling-machine-2", AM2, 2)}, None, {"oil-refinery": 1}),
