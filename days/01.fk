@@ -7,7 +7,7 @@ import Port, Bench from "lib.fk"
 # --- day 1: the kit
 plant = StarterPlant @(-12, -14)
 pump = OffshorePump @(-33, -33, rot 0)
-net water: pump.out -> plant.water
+more water: pump.out -> plant.water
 rp_iron = Port @(-4, 48)
 rp_cu = Port @(-27, 14)
 rp_coal = Port @(38, 38)
@@ -16,7 +16,7 @@ b2 = Bench<recipe=copper-cable, sig=copper-cable, limit=90> @(26, 8, rot 1)
 b3 = Bench<recipe=electronic-circuit, sig=electronic-circuit, limit=100> @(31, 20, rot 2)
 lab1in = Requester<item=automation-science-pack, count=10> @(17, 27)
 lab1 = Lab @(20, 27)
-net red0: lab1in.take rate=0.2/s -> lab1.feed
+more red0: lab1in.take rate=0.2/s -> lab1.feed
 
 # coal straight into a chest, two burner drills over it
 coal0 = Provider @(44, 48)
@@ -32,7 +32,7 @@ fd5 = BurnerDrill<item=iron-ore, fuel=coal> @(-6, 68, rot 2)
 fs = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron-plate, n=5> @(-8, 60)
 fcoal = Requester<item=coal, count=40> @(-13, 60)
 feout = Provider @(6, 62)
-net fecoal: fcoal.take rate=0.8/s -> fs[0].fuel_in
+more fecoal: fcoal.take rate=0.8/s -> fs[0].fuel_in
 
 # copper: three more
 cd1 = BurnerDrill<item=copper-ore, fuel=coal> @(-41, 32)
@@ -41,7 +41,7 @@ cd3 = BurnerDrill<item=copper-ore, fuel=coal> @(-43, 28, rot 2)
 cs = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=3> @(-31, 25)
 ccoal = Requester<item=coal, count=40> @(-34, 18)
 cuout = Provider @(-20, 26)
-net cucoal: ccoal.take rate=0.8/s -> cs[0].fuel_in
+more cucoal: ccoal.take rate=0.8/s -> cs[0].fuel_in
 
 # --- day 2: two more benches, beside the lab
 b4 = Bench<recipe=inserter, sig=assembling-machine-1, limit=60> @(24, 26)

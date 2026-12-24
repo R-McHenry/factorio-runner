@@ -25,7 +25,26 @@ def without(lay, name, pick):
     s = lay.with_entities(remove=ks); s = dataclasses.replace(s, wires=tuple(w for w in lay.wires if w.a not in ks and w.b not in ks))
     print("  ", name, write_layout(s, P(f"out/{name}.fkp")).entities)
 
-def main(step, day, research="none", tier="transport-belt", hands=("inserter", "long-handed-inserter"), pole="medium-electric-pole", fresh=False, src="noodle.fk", state="noodle.fkp", stands="kit.json", extra=(), work=None, surface=("water",)):
+def grow_by(d, lay, t, skip, groups, off, eff, surface, work, state):
+    """One strand after another. What comes out whole is kept in the state, so the next try only lays what failed."""
+    todo = [n for n in d.nets if n not in skip and "/" not in n]; done = set(d.nets) - set(todo); r = None
+    order = [tuple(x for x in g if x in todo) for g in groups]; order = [g for g in order if g]
+    order += [(n,) for n in todo if not any(n in g for g in order)]
+    for g in order:
+        s = time.time()
+        opt = Options(skip=tuple(skip) + tuple(n for o in order if o is not g for n in o), keep_off=off, work=work, effort=Scoped(eff, nets=tuple((n, dataclasses.replace(eff, ground=False)) for n in surface)))
+        r1 = route(d, lay, t, options=opt); j = judge(d, r1.layout, t, routed=r1)
+        whole = [f for f in j.findings if not f.warning]
+        known = {n for o in order if o is not g for n in o}; whole = [f for f in whole if f.where not in known and not any(f"net {n} " in f.msg for n in known)]; mine = whole
+        others = []
+        ok = not mine and not others
+        print(f"    {'+'.join(g)}: {'laid' if ok else 'NOT LAID'} {time.time()-s:.0f}s", "" if ok else " | ".join(f"{f.code} {f.where} {f.msg[:260]}" for f in (mine or others)[:2]), flush=True)
+        if ok: lay = r1.layout; write_layout(lay, P(state)); r = r1
+        elif r is None: r = dataclasses.replace(r1, layout=lay) if dataclasses.is_dataclass(r1) else r1
+    if r is None: r = route(d, lay, t, options=Options(skip=tuple(skip), keep_off=off))
+    return dataclasses.replace(r, layout=lay)
+
+def main(step, day, groups=(), research="none", tier="transport-belt", hands=("inserter", "long-handed-inserter"), pole="medium-electric-pole", fresh=False, src="noodle.fk", state="noodle.fkp", stands="kit.json", extra=(), work=None, surface=("water",)):
     t0 = time.time(); force(research=research); write(day)
     d = elaborate(P(src)); g = read_terrain(P("ground.txt"))
     for f in d.findings:
@@ -47,7 +66,7 @@ def main(step, day, research="none", tier="transport-belt", hands=("inserter", "
     eff = Effort(lanes=True, ground=True, inserters=hands, tier=tier)
     skip = [] if not prior else [n for n, how, _ in plan_routes(d, base, t).nets if how in ("keep", "carried")]
     print("  to route:", [n for n in d.nets if n not in skip and "/" not in n])
-    r = route(d, base, t, options=Options(skip=tuple(skip), keep_off=off, effort=Scoped(eff, nets=tuple((n, dataclasses.replace(eff, ground=False)) for n in surface)), work=work))
+    r = grow_by(d, base, t, skip, groups, off, eff, surface, work, state)
     t1 = time.time()
     j = judge(d, r.layout, t, routed=r); t2 = time.time()
     say = [f for f in j.findings if not f.warning]
