@@ -1,17 +1,17 @@
 fkp 3 pit2
-e a0 requester-chest -13,69 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
-e a1 burner-mining-drill -16,68 S items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":6,"inventory":1,"stack":0}]}}]'
-e a2 stone-furnace -15,71 items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":6,"inventory":1,"stack":0}]}}]'
-e a3 inserter -14,69 E
-e a4 inserter -14,71 E
-e a5 inserter -15,72
-e a6 passive-provider-chest -15,73
-e a7 burner-mining-drill -11,68 S items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":6,"inventory":1,"stack":0}]}}]'
-e a8 stone-furnace -10,71 items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":6,"inventory":1,"stack":0}]}}]'
-e a9 inserter -12,69 W
-e a10 inserter -12,71 W
-e a11 inserter -11,72
-e a12 storage-chest -11,73
-e a13 inserter -13,70
-e a14 transport-belt -13,71 S
-e a15 medium-electric-pole -14,70
+e a0 requester-chest -29,69 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e a1 burner-mining-drill -32,68 S items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":6,"inventory":1,"stack":0}]}}]'
+e a2 stone-furnace -31,71 items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":6,"inventory":1,"stack":0}]}}]'
+e a3 inserter -30,69 E
+e a4 inserter -30,71 E
+e a5 inserter -31,72
+e a6 passive-provider-chest -31,73
+e a7 burner-mining-drill -27,68 S items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":6,"inventory":1,"stack":0}]}}]'
+e a8 stone-furnace -26,71 items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":6,"inventory":1,"stack":0}]}}]'
+e a9 inserter -28,69 W
+e a10 inserter -28,71 W
+e a11 inserter -27,72
+e a12 storage-chest -27,73
+e a13 inserter -29,70
+e a14 transport-belt -29,71 S
+e a15 medium-electric-pole -28,70

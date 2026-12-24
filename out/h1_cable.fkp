@@ -1,5 +1,5 @@
 fkp 3 h1_cable
 e a0 fast-inserter 21,4 E
 e a1 assembling-machine-1 19,4 recipe=copper-cable
-e a2 fast-inserter 20,2 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"copper-cable","type":"item"}}'
+e a2 fast-inserter 20,2 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":130,"first_signal":{"name":"copper-cable","type":"item"}}'
 e a3 passive-provider-chest 20,1

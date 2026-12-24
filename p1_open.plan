@@ -1,52 +1,57 @@
-# Opening: kit to turrets, first income of plates, automation
+# Opening: kit to turrets, first income of plates, automation. Nothing has power before the reactor is warm (the sun sets at minute 2).
+# The first attack comes six minutes after the pits start: they wait for the labs, and four turrets stand before it.
 from start
 paste out/op_frame.fkp @0,0 ghosts
-game --file lua/poles.lua
 [ heat: paste out/plant.fkp @0,0 ghosts
-  game --file lua/poles.lua
-  when built heat
-  at +5m
+  when made copper-cable >= 20
   legs: paste out/ports1.fkp @0,0 ghosts
   game --file lua/poles.lua
   when built legs
   paste out/coal0.fkp @0,0 ghosts
+  when made gun-turret >= 8 and made firearm-magazine >= 40      # pits mean smoke, smoke means biters: not one minute sooner
   paste out/pit0.fkp @0,0 ghosts
-  paste out/pit3.fkp @0,0 ghosts
   paste out/pit1.fkp @0,0 ghosts
   paste out/pit2.fkp @0,0 ghosts
   game --file lua/poles.lua
+  save pits
 ]
 [ paste out/h1_gear.fkp @0,0 ghosts
   paste out/h1_cable.fkp @0,0 ghosts
-  paste out/t_bench.fkp @0,0 ghosts
+  paste out/h1_circ.fkp @0,0 ghosts
   paste out/smelt0.fkp @0,0 ghosts
   game --file lua/poles.lua
+  when made copper-cable >= 120
+  request @22,4 requester-chest stone=60 iron-plate=40 copper-cable=60
+  recipe @19,4 assembling-machine-1 stone-furnace
   when made stone-furnace >= 12
-  decon 28,12,30,14
-  request @22,4 requester-chest copper-plate=60 iron-plate=40 copper-cable=60
-  paste out/h1_circ.fkp @0,0 ghosts
-  request @26,13 requester-chest electronic-circuit=20 iron-gear-wheel=20 transport-belt=8
-  when made electronic-circuit >= 40
-  decon 21,0,23,2
-  at +5s
+  request @22,4 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=40 copper-cable=20
+  when research gun-turret
+  recipe @19,4 assembling-machine-1 gun-turret
+  when made gun-turret >= 12
+  game --file lua/stand.lua at=-34,81 n=4 rounds=10
+  when made gun-turret >= 16
+  game --file lua/stand.lua at=-34,81 n=4 rounds=10
+  save turrets
+]
+[ when made automation-science-pack >= 6 and made iron-gear-wheel >= 100
+  recipe @25,4 assembling-machine-1 firearm-magazine
+  when made firearm-magazine >= 80
+  recipe @25,4 assembling-machine-1 iron-gear-wheel
+  when made iron-gear-wheel >= 190
+  recipe @25,4 assembling-machine-1 firearm-magazine
+]
+[ when made electronic-circuit >= 21
+  at +10s
   paste out/t_lab.fkp @0,0 ghosts
+  decon 21,0,23,2
   when made lab >= 2
   decon 28,12,30,14
   request @26,13 requester-chest automation-science-pack=10
   paste out/labs1.fkp @0,0 ghosts
-  request @22,4 requester-chest copper-plate=60 iron-plate=40 copper-cable=60 iron-gear-wheel=20
   paste out/h1_red.fkp @0,0 ghosts
-  research gun-turret automation electric-mining-drill logistics stone-wall logistic-science-pack
-  when research automation
-  request @26,13 requester-chest automation-science-pack=10 electronic-circuit=12 iron-gear-wheel=20 iron-plate=36
-  decon 21,6,23,8
-  at +5s
-  paste out/t_am.fkp @0,0 ghosts
-  when made assembling-machine-1 >= 4
-  request @26,13 requester-chest automation-science-pack=10
-  decon 28,12,30,14
-  paste out/h1_red.fkp @0,0 ghosts
-  paste out/h1_circ.fkp @0,0 ghosts
-  save s1
+  research gun-turret automation
+  when research gun-turret
+  paste out/guns0.fkp @0,0 ghosts
 ]
-end 25m
+on refill repeat 30s when made gun-turret >= 5 do game --file lua/refill.lua min=5 to=10
+end 26m
