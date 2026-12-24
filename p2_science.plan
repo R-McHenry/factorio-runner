@@ -2,23 +2,35 @@
 from copper2
 [ paste out/arm1e.fkp @0,0 ghosts
   paste out/arm1_x.fkp @0,0 ghosts
+  game --file lua/stand.lua at=60,59 n=6 rounds=12       # the south-east comes over the coal, and without coal all stops
   when have gun-turret >= 8 and have firearm-magazine >= 96
   game --file lua/stand.lua at=-46,40 n=6 rounds=12       # copper: the west comes over it
-  when have gun-turret >= 8 and have firearm-magazine >= 96
-  game --file lua/stand.lua at=60,59 n=4 rounds=12
   save guns48
   decon 22,5,22,5
+  decon 20,7,20,7
   at +4s
   paste out/h1_mags_x.fkp @0,0 ghosts     # twenty machines are enough: the third maker of rounds
+  when have gun-turret >= 12 and have firearm-magazine >= 100
+  game --file lua/stand.lua at=60,56 n=4 rounds=12
+  game --file lua/stand.lua at=-20,63 n=6 rounds=12
+  save guns58
+  when have gun-turret >= 24 and have firearm-magazine >= 300     # the strike's stock comes out of what is left
   paste out/depot.fkp @0,0 ghosts
+  game --file lua/poles.lua
   game --file spider.lua requests firearm-magazine=300 gun-turret=16
+  save stock
 ]
 [ when have electric-mining-drill >= 4
   paste out/coal_more.fkp @0,0 ghosts
   when have electric-mining-drill >= 5
   paste out/cu1_d1.fkp @0,0 ghosts
 ]
-[ decon 13,24,16,30                      # the old smelting hub: its chests and its requester, round the pole at 17,28 that feeds the south
+[ decon -2,64,-1,64                      # the coal belts run by themselves: the two feeding chests come home
+  decon 10,32,11,32
+  at +5s
+  paste out/coal_line.fkp @0,0 ghosts     # their last cells of belt were under those chests
+  paste out/cu1.fkp @0,0 ghosts
+  decon 13,24,16,30                      # the old smelting hub: its chests and its requester, round the pole at 17,28 that feeds the south
   decon 17,24,20,27
   decon 18,28,20,28
   decon 17,29,20,30

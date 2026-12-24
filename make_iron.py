@@ -43,7 +43,7 @@ def arms(name, rows, hand="fast-inserter"):
         else: m.ins(-3 + 5 * sx, y, "E" if sx > 0 else "W", **upto(r, k)); m.add("storage-chest", -3 + 6 * sx, y)
     return m
 m = arms("arm1", ((-1, 33, "firearm-magazine", 90), (1, 28, "iron-gear-wheel", 80))); m.pole(-2, 30); m.pole(-5, 31); m.cover(near=["fe1", "plant"]); m.link(near=["fe1"]); done(m)
-done(arms("arm1e", ((1, 33, "firearm-magazine", 900),), "inserter"))      # the second: only when twelve drills feed the belt, or it eats all the iron
+m = arms("arm1e", ((1, 33, "firearm-magazine", 900),), "inserter"); m.ins(-2, 32, "E"); m.ins(-2, 34, "E"); done(m)      # the second: only when twelve drills feed the belt, or it eats all the iron
 
 def cell(name, sx, y, recipe, limit, asks, chest="passive-provider-chest", over=()):
     """A shop on the plate belt: a gear machine at Y hands its gears north to the machine; plates from the belt, the rest from a requester."""
