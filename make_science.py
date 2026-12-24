@@ -8,17 +8,20 @@ def hub(name, at, asks, near, sides, recipe, limit, chests):
     l.cover(near=near); l.link(near=near); return done(l)
 P, S = "passive-provider-chest", "storage-chest"      # ten providers are all in use; a storage chest gives as well
 R, G, L = (16, 27), (51, 4), (50, -16)
-def ring(name, at, asks, recipe, near, limit=None, chest=S, out=None):
+def ring(name, at, asks, recipe, near, limit=None, chest=S, kind="assembling-machine-1"):
     """Four machines round a requester; they hand their work to two chests between them (E and S to one, W and N to the other)."""
     x, y = at; l = Lay(name); hub_core(l, x, y, **asks)
     for (hx, hy), (mx, my), d in (((1, 0), (3, 0), "E"), ((0, 1), (0, 3), "S"), ((-1, 0), (-3, 0), "W"), ((0, -1), (0, -3), "N")):
-        l.ins(x + hx, y + hy, d); l.add("assembling-machine-1", x + mx, y + my, recipe=recipe)
+        l.ins(x + hx, y + hy, d); l.add(kind, x + mx, y + my, recipe=recipe)
     lim = upto(recipe, limit) if limit else {}
     l.ins(x + 3, y + 2, "S", **lim); l.add(chest, x + 3, y + 3); l.ins(x + 2, y + 3, "E", **lim)
     l.ins(x - 3, y - 2, "N", **lim); l.add(chest, x - 3, y - 3); l.ins(x - 2, y - 3, "W", **lim)
-    l.cover(near=near); l.link(near=near); return done(l)
+    l.cover(near=near); l.link(near=near); l.save(); return l
 ring("sc_red", R, dict(iron_gear_wheel=30, copper_plate=30), "automation-science-pack", ["kit", "op_frame"], 100)
 ring("sc_green", G, dict(inserter=20, transport_belt=20), "logistic-science-pack", ["h3a", "port_ne"], 100)
+for n, a, q, r, near in (("sc_red2", R, dict(iron_gear_wheel=40, copper_plate=40), "automation-science-pack", ["kit", "op_frame"]), ("sc_green2", G, dict(inserter=30, transport_belt=30), "logistic-science-pack", ["h3a", "port_ne"])):
+    ring(n, a, q, r, near, 200, S, "assembling-machine-2")
+fac.STANDING += ["sc_red", "sc_green"]
 l = Lay("labs8"); x, y = L; l.add("requester-chest", x, y, request_filters=req(automation_science_pack=20, logistic_science_pack=20, military_science_pack=20)); l.pole(x + 1, y + 1)
 for dx, dy, d in ((1, 0, "E"), (0, 1, "S"), (-1, 0, "W"), (0, -1, "N")):
     l.ins(x + dx, y + dy, d); l.add("lab", x + 3 * dx, y + 3 * dy); l.ins(x + 5 * dx, y + 5 * dy, d); l.add("lab", x + 7 * dx, y + 7 * dy)
@@ -27,3 +30,8 @@ l.cover(near=["port_ne"]); l.link(near=["port_ne"]); done(l)
 # the arms depot: rounds and turrets come to the front by the logistic robots, so that the builders' trips are short
 d = Lay("depot"); d.add("requester-chest", -20, 58, request_filters=req(firearm_magazine=100, gun_turret=6))
 d.ins(-19, 58, "E"); d.add("passive-provider-chest", -18, 58); d.cover(near=["ports1", "mine_poles"]); d.link(near=["ports1", "mine_poles"]); d.save()
+
+e = Lay("labs16", over=["labs8"]); x, y = L          # the field grows by eight: each lab hands on what it does not use
+for dx, dy, d in ((1, 0, "E"), (0, 1, "S"), (-1, 0, "W"), (0, -1, "N")): e.ins(x + 9 * dx, y + 9 * dy, d); e.add("lab", x + 11 * dx, y + 11 * dy)
+e.ins(53, -18, "N"); e.add("lab", 53, -20); e.ins(53, -14, "S"); e.add("lab", 53, -12); e.ins(46, -18, "N"); e.add("lab", 46, -20); e.ins(46, -14, "S"); e.add("lab", 45, -12)
+e.cover("small-electric-pole", near=["labs8", "port_ne", "stone1", "sc_green"]); e.link("small-electric-pole", near=["labs8", "port_ne", "stone1", "sc_green"]); e.save()

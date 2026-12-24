@@ -1,0 +1,154 @@
+fkp 3 steel
+e a0 transport-belt -19,81 E
+e a1 transport-belt -18,81 E
+e a2 transport-belt -17,81 E
+e a3 transport-belt -16,81 E
+e a4 transport-belt -15,81 E
+e a5 transport-belt -14,81 E
+e a6 transport-belt -13,81 E
+e a7 transport-belt -12,81 E
+e a8 transport-belt -11,81 E
+e a9 transport-belt -10,81 E
+e a10 transport-belt -9,81 E
+e a11 transport-belt -8,81 E
+e a12 transport-belt -7,81 E
+e a13 transport-belt -6,81 E
+e a14 transport-belt -5,81 E
+e a15 transport-belt -4,81 E
+e a16 transport-belt -3,81 E
+e a17 transport-belt -2,81 E
+e a18 transport-belt -1,81 E
+e a19 transport-belt 0,81 E
+e a20 transport-belt 1,81 E
+e a21 transport-belt 2,81 E
+e a22 transport-belt 3,81 E
+e a23 transport-belt 4,81 E
+e a24 transport-belt 5,81 E
+e a25 transport-belt 6,81 E
+e a26 transport-belt 7,81 E
+e a27 transport-belt 8,81 E
+e a28 transport-belt 9,81 E
+e a29 transport-belt 10,81 E
+e a30 transport-belt 11,81 E
+e a31 transport-belt 12,81 E
+e a32 transport-belt 13,81 E
+e a33 transport-belt 14,81 E
+e a34 transport-belt 15,81 E
+e a35 transport-belt 16,81 E
+e a36 transport-belt 17,81 E
+e a37 transport-belt 18,81 E
+e a38 transport-belt 19,81 E
+e a39 transport-belt 20,81 E
+e a40 transport-belt 21,81 E
+e a41 transport-belt 22,81
+e a42 transport-belt 22,80
+e a43 transport-belt 22,79
+e a44 transport-belt 22,78
+e a45 transport-belt 22,77
+e a46 transport-belt 22,76
+e a47 transport-belt 22,75
+e a48 transport-belt 22,74
+e a49 transport-belt 22,73
+e a50 transport-belt 22,72
+e a51 transport-belt 22,71
+e a52 transport-belt 22,70
+e a53 transport-belt 22,69
+e a54 transport-belt 22,68
+e a55 transport-belt 22,67
+e a56 transport-belt 22,66
+e a57 transport-belt 22,65
+e a58 transport-belt 22,64
+e a59 transport-belt 22,63
+e a60 transport-belt 22,62
+e a61 transport-belt 22,61
+e a62 transport-belt 22,60
+e a63 transport-belt 22,59
+e a64 transport-belt 22,58
+e a65 underground-belt 22,57 ug=in
+e a66 underground-belt 22,55 ug=out
+e a67 transport-belt 22,54 E
+e a68 transport-belt 23,54
+e a69 transport-belt 23,53
+e a70 transport-belt 23,52
+e a71 transport-belt 23,51
+e a72 transport-belt 23,50
+e a73 transport-belt 23,49
+e a74 transport-belt 23,48
+e a75 transport-belt 23,47
+e a76 transport-belt 23,46
+e a77 transport-belt 23,45
+e a78 transport-belt 23,44
+e a79 transport-belt 23,43
+e a80 transport-belt 23,42
+e a81 transport-belt 23,41
+e a82 transport-belt 23,40
+e a83 transport-belt 23,39
+e a84 transport-belt 23,38
+e a85 transport-belt 23,37
+e a86 transport-belt 23,36
+e a87 transport-belt 23,35
+e a88 transport-belt 23,34
+e a89 transport-belt 23,33
+e a90 splitter 25,55 W
+e a91 transport-belt 24,55
+e a92 transport-belt 24,54 W
+e a93 splitter 17,55 W
+e a94 transport-belt 16,55
+e a95 transport-belt 16,54 W
+e a96 transport-belt 15,55
+e a97 transport-belt 15,54
+e a98 transport-belt 15,53
+e a99 transport-belt 15,52
+e a100 transport-belt 15,51
+e a101 transport-belt 15,50
+e a102 transport-belt 15,49
+e a103 transport-belt 15,48
+e a104 transport-belt 15,47
+e a105 transport-belt 15,46
+e a106 transport-belt 15,45
+e a107 transport-belt 15,44
+e a108 transport-belt 15,43
+e a109 transport-belt 15,42
+e a110 transport-belt 15,41
+e a111 transport-belt 15,40
+e a112 transport-belt 15,39
+e a113 transport-belt 15,38
+e a114 transport-belt 15,37
+e a115 transport-belt 15,36
+e a116 transport-belt 15,35
+e a117 transport-belt 15,34
+e a118 medium-electric-pole 22,53
+e a119 medium-electric-pole 19,53
+e a120 inserter 22,52 E
+e a121 stone-furnace 21,52
+e a122 inserter 19,52 E
+e a123 stone-furnace 18,52
+e a124 inserter 16,51 W
+e a125 inserter 16,52 E
+e a126 inserter 22,50 E
+e a127 stone-furnace 21,50
+e a128 inserter 19,50 E
+e a129 stone-furnace 18,50
+e a130 inserter 16,49 W
+e a131 inserter 16,50 E
+e a132 inserter 22,48 E
+e a133 stone-furnace 21,48
+e a134 inserter 19,48 E
+e a135 stone-furnace 18,48
+e a136 inserter 16,47 W
+e a137 inserter 16,48 E
+e a138 medium-electric-pole 22,46
+e a139 medium-electric-pole 19,46
+e a140 medium-electric-pole 16,46
+e a141 inserter 15,33 S use_filters=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]'
+e a142 storage-chest 15,32
+e a143 small-electric-pole 16,33
+e a144 electric-mining-drill -18,79 S
+e a145 electric-mining-drill -18,83
+e a146 electric-mining-drill -14,79 S
+e a147 electric-mining-drill -14,83
+e a148 electric-mining-drill -10,79 S
+e a149 electric-mining-drill -10,83
+e a150 small-electric-pole -16,80
+e a151 small-electric-pole -12,80
+e a152 small-electric-pole 10,47

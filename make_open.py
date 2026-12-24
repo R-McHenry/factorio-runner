@@ -70,3 +70,6 @@ side("h1_mags", H1, "S", "firearm-magazine", 60, fast=True); side("h1_mags_x", H
 side("h1_furn", H1, "W", "stone-furnace", 40, fast=True); side("h1_ins", H1, "W", "inserter", 40, fast=True)
 side("h1_lab", H1, "W", "lab", 10, fast=True)
 side("h1_amN", H1, "N", "assembling-machine-1", 8)
+side("h1_am2", H1, "W", "assembling-machine-2", 8)
+side("h1_poles", H1, "W", "small-electric-pole", 30); side("h1_mpoles", H1, "W", "medium-electric-pole", 30)
+side("h1_stick", H1, "N", "iron-stick", 60)

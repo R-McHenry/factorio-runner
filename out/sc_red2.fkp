@@ -1,0 +1,18 @@
+fkp 3 sc_red2
+e a0 requester-chest 16,27 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e a1 medium-electric-pole 17,28
+e a2 inserter 17,27 W
+e a3 assembling-machine-2 19,27 recipe=automation-science-pack
+e a4 inserter 16,28
+e a5 assembling-machine-2 16,30 recipe=automation-science-pack
+e a6 inserter 15,27 E
+e a7 assembling-machine-2 13,27 recipe=automation-science-pack
+e a8 inserter 16,26 S
+e a9 assembling-machine-2 16,24 recipe=automation-science-pack
+e a10 inserter 19,29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e a11 storage-chest 19,30
+e a12 inserter 18,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e a13 inserter 13,25 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e a14 storage-chest 13,24
+e a15 inserter 14,24 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e a16 medium-electric-pole 15,26

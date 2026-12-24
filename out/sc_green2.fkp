@@ -1,0 +1,19 @@
+fkp 3 sc_green2
+e a0 requester-chest 51,4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"inserter","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"transport-belt","quality":"normal"}],"index":1}]}'
+e a1 medium-electric-pole 52,5
+e a2 inserter 52,4 W
+e a3 assembling-machine-2 54,4 recipe=logistic-science-pack
+e a4 inserter 51,5
+e a5 assembling-machine-2 51,7 recipe=logistic-science-pack
+e a6 inserter 50,4 E
+e a7 assembling-machine-2 48,4 recipe=logistic-science-pack
+e a8 inserter 51,3 S
+e a9 assembling-machine-2 51,1 recipe=logistic-science-pack
+e a10 inserter 54,6 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e a11 storage-chest 54,7
+e a12 inserter 53,7 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e a13 inserter 48,2 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e a14 storage-chest 48,1
+e a15 inserter 49,1 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"logistic-science-pack","type":"item"}}'
+e a16 medium-electric-pole 50,3
+e a17 medium-electric-pole 42,5
