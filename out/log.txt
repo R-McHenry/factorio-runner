@@ -8681,3 +8681,69 @@
 42:36:26  robots to the ports {'construction-robot': 9}
 42:37:06  ghosts {'medium-electric-pole': 1} {'mw': 20.3, 'low': False, 'heat': 504, 'cells': 0}
 42:37:46  ghosts {'medium-electric-pole': 1} {'mw': 18.2, 'low': False, 'heat': 504, 'cells': 0}
+42:38:26  ghosts {'medium-electric-pole': 1} {'mw': 17.4, 'low': False, 'heat': 504, 'cells': 0}
+42:39:06  ghosts {'medium-electric-pole': 1} {'mw': 18.4, 'low': False, 'heat': 504, 'cells': 0}
+42:39:46  ghosts {'medium-electric-pole': 1} {'mw': 18.6, 'low': False, 'heat': 504, 'cells': 0}
+42:40:26  ghosts {'medium-electric-pole': 1} {'mw': 19.4, 'low': False, 'heat': 504, 'cells': 0}
+42:41:06  ghosts {'medium-electric-pole': 1} {'mw': 20.7, 'low': False, 'heat': 504, 'cells': 0}
+42:41:46  ghosts {'medium-electric-pole': 1} {'mw': 20.5, 'low': False, 'heat': 504, 'cells': 0}
+42:42:26  ghosts {'medium-electric-pole': 1} {'mw': 20.8, 'low': False, 'heat': 504, 'cells': 0}
+42:42:26  quad 1: 4 machines -> firearm-magazine, up to 109
+42:43:06  ghosts {'medium-electric-pole': 1} {'mw': 19.1, 'low': False, 'heat': 504, 'cells': 0}
+42:43:46  ghosts {'medium-electric-pole': 1} {'mw': 17.2, 'low': False, 'heat': 504, 'cells': 0}
+42:43:46  quad 1: 4 machines -> piercing-rounds-magazine, up to 81
+42:44:26  ghosts {'medium-electric-pole': 1} {'mw': 16.1, 'low': False, 'heat': 504, 'cells': 0}
+42:45:06  ghosts {'medium-electric-pole': 1} {'mw': 14.6, 'low': False, 'heat': 504, 'cells': 0}
+42:45:06  bench 0: laser-turret -> firearm-magazine, up to 136
+42:45:46  ghosts {'medium-electric-pole': 1} {'mw': 14.2, 'low': False, 'heat': 504, 'cells': 0}
+42:46:26  ghosts {'medium-electric-pole': 1} {'mw': 13.4, 'low': False, 'heat': 504, 'cells': 0}
+42:47:06  ghosts {'medium-electric-pole': 1} {'mw': 13.6, 'low': False, 'heat': 504, 'cells': 0}
+42:47:46  ghosts {'medium-electric-pole': 1} {'mw': 13, 'low': False, 'heat': 504, 'cells': 0}
+42:47:46  quad 1: 4 machines -> construction-robot, up to 69
+42:47:46  bench 0: firearm-magazine -> pipe-to-ground, up to 32
+42:48:26  ghosts {'medium-electric-pole': 1} {'mw': 13.3, 'low': False, 'heat': 504, 'cells': 0}
+42:48:26  robots to the ports {'construction-robot': 10}
+42:49:06  ghosts {'medium-electric-pole': 1} {'mw': 13.5, 'low': False, 'heat': 504, 'cells': 0}
+42:49:06  bench 0: pipe-to-ground -> flying-robot-frame, up to 14
+42:49:06  robots to the ports {'construction-robot': 32}
+42:49:46  ghosts {'medium-electric-pole': 1} {'mw': 12.8, 'low': False, 'heat': 504, 'cells': 0}
+42:49:46  robots to the ports {'construction-robot': 34}
+42:50:26  ghosts {'medium-electric-pole': 1} {'mw': 12.8, 'low': False, 'heat': 504, 'cells': 0}
+42:50:26  robots to the ports {'construction-robot': 27}
+42:51:06  ghosts {'transport-belt': 6, 'assembling-machine-2': 1, 'medium-electric-pole': 1} {'mw': 13.5, 'low': False, 'heat': 504, 'cells': 0}
+42:51:46  ghosts {'transport-belt': 16, 'underground-belt': 1, 'inserter': 2, 'medium-electric-pole': 1} {'mw': 14.5, 'low': False, 'heat': 504, 'cells': 0}
+42:52:26  ghosts {'transport-belt': 6, 'underground-belt': 1, 'medium-electric-pole': 2, 'inserter': 1, 'assembling-machine-2': 1} {'mw': 13.6, 'low': False, 'heat': 504, 'cells': 0}
+42:52:26  robots to the ports {'construction-robot': 10}
+42:53:06  ghosts {'transport-belt': 13, 'medium-electric-pole': 1} {'mw': 12, 'low': False, 'heat': 504, 'cells': 0}
+42:53:06  robots to the ports {'construction-robot': 10}
+42:53:46  ghosts {'transport-belt': 7, 'medium-electric-pole': 1} {'mw': 12.6, 'low': False, 'heat': 504, 'cells': 0}
+42:53:46  quad 1: 4 machines -> laser-turret, up to 12
+42:53:46  robots to the ports {'construction-robot': 11}
+42:54:26  ghosts {'transport-belt': 10, 'inserter': 2, 'assembling-machine-2': 1, 'medium-electric-pole': 2} {'mw': 15.3, 'low': False, 'heat': 504, 'cells': 0}
+42:54:26  robots to the ports {'construction-robot': 11}
+42:55:06  ghosts {'transport-belt': 18, 'assembling-machine-2': 2, 'inserter': 1, 'medium-electric-pole': 1} {'mw': 15.9, 'low': False, 'heat': 504, 'cells': 0}
+42:55:46  ghosts {'inserter': 1, 'lab': 1, 'transport-belt': 24, 'assembling-machine-2': 2, 'medium-electric-pole': 1} {'mw': 15.5, 'low': False, 'heat': 504, 'cells': 0}
+42:56:26  ghosts {'transport-belt': 24, 'assembling-machine-2': 2, 'medium-electric-pole': 1} {'mw': 15.8, 'low': False, 'heat': 504, 'cells': 0}
+42:57:06  ghosts {'transport-belt': 24, 'assembling-machine-2': 2, 'medium-electric-pole': 1} {'mw': 15, 'low': False, 'heat': 504, 'cells': 0}
+42:57:46  ghosts {'transport-belt': 24, 'assembling-machine-2': 2, 'medium-electric-pole': 1} {'mw': 15, 'low': False, 'heat': 504, 'cells': 0}
+42:58:26  ghosts {'transport-belt': 24, 'assembling-machine-2': 2, 'medium-electric-pole': 1} {'mw': 16.7, 'low': False, 'heat': 504, 'cells': 0}
+42:59:06  ghosts {'transport-belt': 24, 'assembling-machine-2': 2, 'medium-electric-pole': 1} {'mw': 15.6, 'low': False, 'heat': 504, 'cells': 0}
+42:59:46  ghosts {'transport-belt': 24, 'assembling-machine-2': 2, 'medium-electric-pole': 1} {'mw': 14.4, 'low': False, 'heat': 504, 'cells': 0}
+42:59:46  quad 1: 4 machines -> piercing-rounds-magazine, up to 220
+43:00:26  ghosts {'transport-belt': 24, 'assembling-machine-2': 2, 'medium-electric-pole': 1} {'mw': 15.1, 'low': False, 'heat': 504, 'cells': 0}
+43:00:26  bench 0: flying-robot-frame -> flying-robot-frame, up to 99
+43:01:06  ghosts {'transport-belt': 24, 'assembling-machine-2': 2, 'medium-electric-pole': 1} {'mw': 14.7, 'low': False, 'heat': 504, 'cells': 0}
+43:01:06  bench 0: flying-robot-frame -> firearm-magazine, up to 197
+43:01:06  robots to the ports {'construction-robot': 11}
+43:01:46  ghosts {'transport-belt': 24, 'assembling-machine-2': 2, 'medium-electric-pole': 1} {'mw': 15.6, 'low': False, 'heat': 504, 'cells': 0}
+43:02:26  ghosts {'transport-belt': 24, 'assembling-machine-2': 2, 'medium-electric-pole': 1} {'mw': 16, 'low': False, 'heat': 504, 'cells': 0}
+43:03:06  ghosts {'transport-belt': 24, 'assembling-machine-2': 2, 'medium-electric-pole': 1} {'mw': 15.2, 'low': False, 'heat': 504, 'cells': 0}
+43:03:06  robots to the ports {'construction-robot': 11}
+43:03:46  ghosts {'transport-belt': 24, 'assembling-machine-2': 2, 'medium-electric-pole': 1} {'mw': 16.3, 'low': False, 'heat': 504, 'cells': 0}
+43:04:26  ghosts {'transport-belt': 24, 'assembling-machine-2': 2, 'medium-electric-pole': 1} {'mw': 15.6, 'low': False, 'heat': 504, 'cells': 0}
+43:05:06  ghosts {'transport-belt': 24, 'assembling-machine-2': 2, 'medium-electric-pole': 1} {'mw': 15.1, 'low': False, 'heat': 504, 'cells': 0}
+43:05:06  ok: house ghosts built
+43:05:06  saved s19c
+43:05:24  lay the seam's belt goes east again import 0 entities 11 ghosts 11 revived 0 bad 0
+43:07:24  {'mw': 14.4, 'low': False, 'heat': 504, 'cells': 0}
+43:07:24  saved s19d

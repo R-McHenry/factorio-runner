@@ -48,7 +48,7 @@ def lit(r): return sum(r.lua(f"rcon.print(game.surfaces.nauvis.count_entities_fi
 def watch(r, sp, g, at):
     g.small(); g.tubes()
     if sp.hp() < 1400 or g.rockets() < 120 and r.stock("rocket") > 200: g.heal(2500, limit=4 * MIN); sentry(r, sp, g, at=at)
-SHELF = {"rocket": 400, "piercing-rounds-magazine": 500, "laser-turret": 6, "medium-electric-pole": 12, "construction-robot": 4, "logistic-robot": 4, "repair-pack": 40, "military-science-pack": 100}
+SHELF = {"rocket": 400, "piercing-rounds-magazine": 500, "laser-turret": 6, "medium-electric-pole": 12, "construction-robot": 4, "logistic-robot": 8, "transport-belt": 60, "repair-pack": 40, "military-science-pack": 100}
 def minder(r, sp, w, g, look=None):
     """What goes on beside every stage: the guard's rounds, and a new laser post whenever six are in store."""
     def hook():

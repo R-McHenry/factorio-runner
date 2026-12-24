@@ -19,3 +19,4 @@ if __name__ == "__main__":
     if sys.argv[2] == "staff": staff_now(r, sp, w, g)
     if sys.argv[2] == "parts":
         sp.unload(keep=("rocket", "piercing-rounds-magazine", "construction-robot")); r.go(60 * SEC); r.say(sp.trunk()); staff_now(r, sp, w, g)
+    if sys.argv[2] == "east": power.seam_back(r); r.go(2 * MIN); r.say(power.state(r)); r.save("s19d")
