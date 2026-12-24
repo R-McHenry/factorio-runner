@@ -221,16 +221,15 @@ MP, EF = "medium-electric-pole", "electric-furnace"
 def side(l, kind, c, din, dout, hin, hout, *goods, d=None, **a):
     """A machine beside the hub with a hand in (only its goods) and a hand out."""
     l.put(kind, *c, d, **a); l.put(IN, *hin, din, **filt(*goods)); l.put(IN, *hout, dout)
-chunks = lambda *ks: {"chunk-filter": [dict(index=i + 1, name=f"{k}-asteroid-chunk") for i, k in enumerate(ks)]}
 l = Lay("orba")      # science first: one collector, a crusher for coal and one for ice, the pack assembler, two panels
-l.put("asteroid-collector", -3, -7, "N", **chunks("carbonic", "oxide")); l.put(IN, -3, -5, "N")
+l.put("asteroid-collector", -3, -7, "N"); l.put(IN, -3, -5, "N")
 side(l, "crusher", (6, -3), "W", "E", (4, -4), (4, -3), "carbonic-asteroid-chunk", d="E", recipe="carbonic-asteroid-crushing"); side(l, "crusher", (6, -1), "W", "E", (4, -2), (4, -1), "oxide-asteroid-chunk", d="E", recipe="oxide-asteroid-crushing")
 side(l, A2, (-7, -3), "E", "W", (-5, -3), (-5, -2), "ice", "carbon", "iron-plate", recipe="space-science-pack")
 for q in (3, -6): l.put("solar-panel", q, 6)
 for q in ((-1, -5), (4, 0), (-5, -1), (-2, 4), (3, 4), (4, -5)): l.put(MP, *q)
 l.save(); CA = set(WORLD)
 l = Lay("orbb")      # then what keeps it alive: metal to plates to magazines, four guns fed out of the hub
-l.put("asteroid-collector", 2, -7, "N", **chunks("metallic")); l.put(IN, 2, -5, "N"); side(l, "crusher", (6, 2), "W", "E", (4, 1), (4, 2), "metallic-asteroid-chunk", d="E", recipe="metallic-asteroid-crushing")
+l.put("asteroid-collector", 2, -7, "N"); l.put(IN, 2, -5, "N"); side(l, "crusher", (6, 2), "W", "E", (4, 1), (4, 2), "metallic-asteroid-chunk", d="E", recipe="metallic-asteroid-crushing")
 side(l, EF, (-3, 6), "N", "S", (-4, 4), (-3, 4), "iron-ore"); side(l, A2, (-7, 1), "E", "W", (-5, 0), (-5, 1), "iron-plate", recipe="firearm-magazine")
 for q, h, s in (((6, 4), (4, 3), "W"), ((-6, 4), (-5, 3), "E"), ((0, -6), (0, -5), "S"), ((1, 6), (1, 4), "N")): l.put("gun-turret", *q); l.put(IN, *h, s, **filt("firearm-magazine"))
 l.put("solar-panel", 6, 6); l.put(MP, 4, 4); l.put(MP, -5, 2); l.save()

@@ -9,3 +9,4 @@
 - `research` only appends to the queue, there is no way to put one first.
 - Pasting a layout again over standing poles leaves poles unwired; `lua/wireup.lua` after every paste.
 - The spider's trunk sorts itself, so an order for many kinds arrives in part; two kinds at a time, twice, works.
+- A layout with an asteroid collector that carries `chunk-filter` does not import (`import failed -1`, nothing placed, no stop); without the field it pastes. `lua/collect.lua` sets the filters on the built collector.

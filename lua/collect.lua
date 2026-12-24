@@ -1,0 +1,2 @@
+-- what each collector gathers, set as in its own window: X=chunk+chunk (X the collector's cell); done again after a rebuild
+for _,p in pairs(game.forces.player.platforms) do if p.surface then local r="" for _,e in pairs(p.surface.find_entities_filtered{name="asteroid-collector",force="player"}) do local w=ARGS.kv[tostring(math.floor(e.position.x))] if w then local i=0 for k in w:gmatch("[^+]+") do i=i+1 e.set_filter(i,k.."-asteroid-chunk") end r=r..e.position.x.." "..w.." " end end rcon.print(r) end end

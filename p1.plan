@@ -5,346 +5,284 @@ game --file lua/orbit_bench.lua
   at +8m
   at +1m
   game --file lua/floora.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floora.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floora.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floora.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floora.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floora.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floora.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floora.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
   at +1m
   game --file lua/floorb.lua
-  paste out/orba.fkp @0,0 ghosts on platform-1
-  paste out/orbb.fkp @0,0 ghosts on platform-1
   game --file lua/wireup.lua surface=platform-1
+  game --file lua/collect.lua -3=carbonic+oxide 2=metallic
 ]
 [
   at +7m
@@ -353,31 +291,93 @@ game --file lua/orbit_bench.lua
   game --file platform.lua create name=lantern planet=gleba
   game --file platform.lua launch name=lantern x=70 y=42
   at +15s
-  at +40s
+  oa: paste out/orba.fkp @0,0 ghosts on platform-1
+  at +20s
   game --file lua/siloload.lua space-platform-foundation=37 inserter=7 medium-electric-pole=5 solar-panel=1
-  at +50s
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
   game --file lua/rocket.lua name=lantern
   at +40s
   game --file lua/wireup.lua surface=platform-1
-  at +1m50s
+  at +1m
   game --file lua/siloload.lua asteroid-collector=1 crusher=2 assembling-machine-2=1 solar-panel=1 medium-electric-pole=1 space-platform-foundation=12 iron-plate=400
-  at +50s
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
   game --file lua/rocket.lua name=lantern
   at +1m30s
   game --file lua/wireup.lua surface=platform-1
-  at +1m40s
+  obb: paste out/orbb.fkp @0,0 ghosts on platform-1
+  at +1m
   game --file lua/siloload.lua space-platform-foundation=50
-  at +50s
+  at +25s
   game --file lua/rocket.lua name=lantern
-  at +3m10s
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +1m30s
   game --file lua/siloload.lua asteroid-collector=1 crusher=1 electric-furnace=1 assembling-machine-2=1 inserter=11 medium-electric-pole=2 solar-panel=1 gun-turret=4 space-platform-foundation=21
-  at +50s
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
   game --file lua/rocket.lua name=lantern
   at +1m30s
   game --file lua/wireup.lua surface=platform-1
-  at +1m40s
+  at +1m
   game --file lua/siloload.lua space-platform-foundation=20 iron-plate=600
-  at +50s
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
+  game --file lua/rocket.lua name=lantern
+  at +25s
   game --file lua/rocket.lua name=lantern
   at +1m30s
   game --file lua/wireup.lua surface=platform-1

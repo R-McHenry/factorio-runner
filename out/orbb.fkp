@@ -1,5 +1,5 @@
 fkp 3 orbb
-e orbb0 asteroid-collector 2,-7 chunk-filter='[{"index":1,"name":"metallic-asteroid-chunk"}]'
+e orbb0 asteroid-collector 2,-7
 e orbb1 inserter 2,-5
 e orbb2 crusher 6,2 E recipe=metallic-asteroid-crushing
 e orbb3 inserter 4,1 W use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]'

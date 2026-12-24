@@ -146,17 +146,16 @@ H9 = float(os.environ.get("H9", "7"))
 plan("s9", "s8", stage9(H9), f"{int(H9 * 60)}m")
 
 # ---- stage 10: the platform. Each rocket is loaded by robots (lua/siloload.lua) and sent by hand (lua/rocket.lua: at most 1,000 kg)
-def flight(ready="4m20s", **kv): return [f"  at +{ready}", G("siloload.lua " + " ".join(f"{k.replace('_', '-')}={v}" for k, v in kv.items())), "  at +50s", G("rocket.lua name=lantern")]
+def flight(ready="4m20s", **kv): return [f"  at +{ready}", G("siloload.lua " + " ".join(f"{k.replace('_', '-')}={v}" for k, v in kv.items()))] + ["  at +25s", G("rocket.lua name=lantern")] * 7
 def orbit():
     up = lambda n, tag: [f"  {tag}: paste out/{n}.fkp @0,0 ghosts on platform-1"]; W = ["  at +1m30s", G("wireup.lua surface=platform-1")]
-    return ["  at +7m", G("siloload.lua space-platform-starter-pack=1"), "  at +50s", "  game --file platform.lua create name=lantern planet=gleba", "  game --file platform.lua launch name=lantern x=70 y=42", "  at +15s"]  + \
-        flight("40s", space_platform_foundation=37, inserter=7, medium_electric_pole=5, solar_panel=1) + ["  at +40s", G("wireup.lua surface=platform-1")] + flight("1m50s", asteroid_collector=1, crusher=2, assembling_machine_2=1, solar_panel=1, medium_electric_pole=1, space_platform_foundation=12, iron_plate=400) + W + \
-        flight("1m40s", space_platform_foundation=50) + flight("3m10s", asteroid_collector=1, crusher=1, electric_furnace=1, assembling_machine_2=1, inserter=11, medium_electric_pole=2, solar_panel=1, gun_turret=4, space_platform_foundation=21) + W + flight("1m40s", space_platform_foundation=20, iron_plate=600) + W
+    return ["  at +7m", G("siloload.lua space-platform-starter-pack=1"), "  at +50s", "  game --file platform.lua create name=lantern planet=gleba", "  game --file platform.lua launch name=lantern x=70 y=42", "  at +15s", "  oa: paste out/orba.fkp @0,0 ghosts on platform-1"]  + \
+        flight("20s", space_platform_foundation=37, inserter=7, medium_electric_pole=5, solar_panel=1) + ["  at +40s", G("wireup.lua surface=platform-1")] + flight("1m", asteroid_collector=1, crusher=2, assembling_machine_2=1, solar_panel=1, medium_electric_pole=1, space_platform_foundation=12, iron_plate=400) + W + ["  obb: paste out/orbb.fkp @0,0 ghosts on platform-1"] + \
+        flight("1m", space_platform_foundation=50) + flight("1m30s", asteroid_collector=1, crusher=1, electric_furnace=1, assembling_machine_2=1, inserter=11, medium_electric_pole=2, solar_panel=1, gun_turret=4, space_platform_foundation=21) + W + flight("1m", space_platform_foundation=20, iron_plate=600) + W
 def tend(first, n, b_from):
-    """Every minute: broken floor and lost machines ordered again (a paste lays floor but drops what has none yet), wires pulled."""
+    """Every minute: broken floor ordered again, wires pulled, the collectors told what to gather."""
     o = ["[ # tending the platform", f"  at +{first}"]
-    for i in range(n):
-        o += ["  at +1m", G("floora.lua" if i < b_from else "floorb.lua"), "  paste out/orba.fkp @0,0 ghosts on platform-1"] + (["  paste out/orbb.fkp @0,0 ghosts on platform-1"] if i >= b_from else []) + [G("wireup.lua surface=platform-1")]
+    for i in range(n): o += ["  at +1m", G("floora.lua" if i < b_from else "floorb.lua"), G("wireup.lua surface=platform-1"), G("collect.lua -3=carbonic+oxide 2=metallic")]
     return o + ["]"]
 bench = ["from s9b", "game --file lua/unlock_bench.lua", "game --file lua/orbit_bench.lua"] + tend("8m", 70, 8) + ["["] + orbit()
 for i in range(8): bench += ["  at +5m", G("orbit.lua" + (" map" if i % 3 == 0 else "")), "  save p%d" % i]
