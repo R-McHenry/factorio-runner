@@ -75,7 +75,7 @@ from rg
 [ # oil and what stands on it
   when made pipe-to-ground >= 60 and research oil-gathering
   recipe @58,-1 assembling-machine-1 pumpjack
-  research engine advanced-material-processing concrete
+  research gun-turret engine advanced-material-processing concrete
   w: paste out/wells.fkp @0,0 ghosts
   g: paste out/gas.fkp @0,0 ghosts
   wa: paste out/water.fkp @0,0 ghosts
@@ -146,10 +146,7 @@ from rg
 ]
 [ # the silo's bench and the platform's floor, filled while the last study runs
   when research robotics
-  recipe @32,-1 assembling-machine-1 iron-chest
-  when made iron-chest >= 14
-  recipe @32,-1 assembling-machine-1 transport-belt
-  when research rocket-fuel
+  when research rocket-fuel and made iron-chest >= 14
   fo: paste out/found.fkp @0,0 ghosts
   sb: paste out/silob.fkp @0,0 ghosts
   when built sb
@@ -181,5 +178,33 @@ from rg
   si: paste out/silo.fkp @0,0 ghosts
   when made space-platform-starter-pack >= 1
   warn "the pack is made"
+]
+[ # guns to the north
+  when built rc
+  recipe @32,-1 assembling-machine-1 gun-turret
+  when made gun-turret >= 16
+  recipe @32,-1 assembling-machine-1 firearm-magazine
+  gu: paste out/guard.fkp @0,0 ghosts
+  when built gu and made firearm-magazine >= 160
+  carry firearm-magazine 10 in @7,-89
+  carry firearm-magazine 10 in @9,-89
+  carry firearm-magazine 10 in @19,-89
+  carry firearm-magazine 10 in @21,-89
+  carry firearm-magazine 10 in @31,-89
+  carry firearm-magazine 10 in @33,-89
+  carry firearm-magazine 10 in @43,-89
+  carry firearm-magazine 10 in @45,-89
+  carry firearm-magazine 10 in @55,-89
+  carry firearm-magazine 10 in @57,-89
+  carry firearm-magazine 10 in @67,-89
+  carry firearm-magazine 10 in @69,-89
+  carry firearm-magazine 10 in @79,-89
+  carry firearm-magazine 10 in @81,-89
+  carry firearm-magazine 10 in @91,-89
+  carry firearm-magazine 10 in @93,-89
+  when made firearm-magazine >= 400
+  recipe @32,-1 assembling-machine-1 iron-chest
+  when made iron-chest >= 14
+  recipe @32,-1 assembling-machine-1 transport-belt
 ]
 end 2h30m
