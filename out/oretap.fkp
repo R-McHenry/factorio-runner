@@ -1,0 +1,3 @@
+fkp 3 oretap
+e oretap/2281 inserter -9,62 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-ore","type":"item"}}'
+e oretap/2282 passive-provider-chest -8,62

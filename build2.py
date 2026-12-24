@@ -232,10 +232,9 @@ W.autopole('redc'); W.autopole('blue1')
 
 import re
 RG = '''logistic-science-pack fast-inserter steel-processing automation-2 logistics electric-energy-distribution-1 fluid-handling engine oil-gathering
- oil-processing plastics advanced-circuit sulfur-processing chemical-science-pack advanced-material-processing concrete flammables battery research-speed-1 research-speed-2
- mining-productivity-1 modules logistics-2 productivity-module speed-module efficiency-module electric-energy-accumulators solar-energy landfill bulk-inserter inserter-capacity-bonus-1'''.split()
-RGB = '''advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel advanced-material-processing-2
- rocket-silo worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 research-speed-3 mining-productivity-2 inserter-capacity-bonus-2 effect-transmission uranium-mining'''.split()
+ oil-processing plastics advanced-circuit sulfur-processing chemical-science-pack'''.split()
+RGB = '''flammables battery advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel advanced-material-processing concrete advanced-material-processing-2 research-speed-1
+ rocket-silo research-speed-2 worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 research-speed-3 mining-productivity-2 inserter-capacity-bonus-2 uranium-mining research-speed-2 mining-productivity-1 modules logistics-2 productivity-module speed-module efficiency-module electric-energy-accumulators solar-energy landfill bulk-inserter inserter-capacity-bonus-1'''.split()
 KEEP = ('on keep repeat 30s when alert no-research do research ' + ' '.join(RG) + '\non keepb repeat 30s when alert no-research and have chemical-science-pack >= 1 do research ' + ' '.join(RGB))
 TECHS = []
 def expand(text):

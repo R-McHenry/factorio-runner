@@ -2,7 +2,11 @@
 from s04
 KEEP
 ( [ swap R4 E job_chest
-    upgrade @35,8 inserter fast-inserter
+    upgrade @32,2 inserter fast-inserter
+    upgrade @28,2 inserter fast-inserter
+    upgrade @30,2 assembling-machine-1 assembling-machine-2
+    upgrade @14,41 inserter fast-inserter
+    upgrade @14,39 assembling-machine-1 assembling-machine-2
     paste out/co4.fkp @0,0 ghosts
     paste out/st2_k.fkp @0,0 ghosts
     paste out/st2_b.fkp @0,0 ghosts

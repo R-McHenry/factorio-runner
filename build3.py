@@ -89,4 +89,4 @@ job('job_silo', R4, 'S', 'rocket-silo', 1, mach=A2, inn='fast-inserter'); job('j
 # the reactor's cells by order, so that its asking chest is free
 W.flush(); W.rm(-16, -14, -16, -14); W.add('cells', 'steel-chest', -16, -14)
 hand('oretap', -9, 62, 'W', **limit('iron-ore', 200)); W.add('oretap', 'passive-provider-chest', -8, 62); W.autopole('oretap')
-labarm('labs3', 0, -1, [2]); labarm('labs3', 1, 0, [2]); labarm('labs3', -1, 0, [3]); W.autopole('labs3')
+labarm('labs3', 0, -1, [2]); labarm('labs3', 0, 1, []); labarm('labs3', -1, 0, [3]); W.autopole('labs3')

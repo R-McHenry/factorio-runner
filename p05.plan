@@ -1,17 +1,33 @@
 # advanced oil, acid, lubricant; the second iron field into steel; the lattices for parts and robots
 from s04
-on keep repeat 30s when alert no-research do research logistic-science-pack fast-inserter steel-processing automation-2 logistics electric-energy-distribution-1 fluid-handling engine oil-gathering oil-processing plastics advanced-circuit sulfur-processing chemical-science-pack advanced-material-processing concrete flammables battery research-speed-1 research-speed-2 mining-productivity-1 modules logistics-2 productivity-module speed-module efficiency-module electric-energy-accumulators solar-energy landfill bulk-inserter inserter-capacity-bonus-1
-on keepb repeat 30s when alert no-research and have chemical-science-pack >= 1 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel advanced-material-processing-2 rocket-silo worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 research-speed-3 mining-productivity-2 inserter-capacity-bonus-2 effect-transmission uranium-mining
-( [ paste out/job_steelf.fkp @0,0 ghosts
-    upgrade @35,8 inserter fast-inserter
+on keep repeat 30s when alert no-research do research logistic-science-pack fast-inserter steel-processing automation-2 logistics electric-energy-distribution-1 fluid-handling engine oil-gathering oil-processing plastics advanced-circuit sulfur-processing chemical-science-pack
+on keepb repeat 30s when alert no-research and have chemical-science-pack >= 1 do research flammables battery advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel advanced-material-processing concrete advanced-material-processing-2 research-speed-1 rocket-silo research-speed-2 worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 research-speed-3 mining-productivity-2 inserter-capacity-bonus-2 uranium-mining research-speed-2 mining-productivity-1 modules logistics-2 productivity-module speed-module efficiency-module electric-energy-accumulators solar-energy landfill bulk-inserter inserter-capacity-bonus-1
+( [ swap R4 E job_chest
+    upgrade @32,2 inserter fast-inserter
+    upgrade @28,2 inserter fast-inserter
+    upgrade @30,2 assembling-machine-1 assembling-machine-2
+    upgrade @14,41 inserter fast-inserter
+    upgrade @14,39 assembling-machine-1 assembling-machine-2
     paste out/co4.fkp @0,0 ghosts
     paste out/st2_k.fkp @0,0 ghosts
     paste out/st2_b.fkp @0,0 ghosts
-    paste out/st2_a.fkp @0,0 ghosts
+    a: paste out/st2_a.fkp @0,0 ghosts
     paste out/st2_mine.fkp @0,0 ghosts
     paste out/st2_d.fkp @0,0 ghosts
-    paste out/st2_c.fkp @0,0 ghosts
+    c: paste out/st2_c.fkp @0,0 ghosts
     paste out/port6.fkp @0,0 ghosts
+    paste out/oretap.fkp @0,0 ghosts
+    paste out/labs3.fkp @0,0 ghosts
+    when built a and built c
+    request @27,2 requester-chest iron-plate=60 copper-plate=60 copper-cable=60 steel-plate=40 iron-stick=40 iron-gear-wheel=20 pipe=20
+    decon 27,1,27,1
+    decon 26,-2,28,0
+    decon 27,-3,27,-3
+    paste out/job_engine.fkp @0,0 ghosts
+    decon 44,8,44,8
+    decon 41,7,43,9
+    decon 40,8,40,8
+    paste out/job_blueW.fkp @0,0 ghosts
   ]
   [ when research advanced-oil-processing
     adv: paste out/adv.fkp @0,0 ghosts
