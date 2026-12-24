@@ -26,7 +26,7 @@ def mine_fe():
     for b in (c-5, c+4):
         for y in (-66, -62, -59, -55, -52, -48): p.add(DR, b-3, y, E); p.add(DR, b+1, y, W)
         p.belt([(b, -66), (b, FE_MINE["end"]+20)])
-        for y in (-63, -56, -49, -42, -35, -28, -21, -14, -7, 0): p.add("medium-electric-pole", b+1, y)
+        for y in (-63, -56, -49, -42, -35, -28, -21, -14, -7): p.add("medium-electric-pole", b+1, y)
     load(p, FE_MINE, True); load(p, FE_MINE, False)
     return p
 def big(p, pts):
@@ -54,12 +54,28 @@ def coal_far():
     """four drills north of the line, a belt under both tracks to the coal stub"""
     p = Plan("coal load"); c = COAL["c"]
     for x in (52, 55):
-        p.add(DR, x, 43, S) if x != 0 else None
+        p.add(DR, x, 43, S)
         p.add(DR, x, 47, N)
     p.belt([(52, 46), (58, 46), (58, 48)]); p.ug(58, 49, 58, 52); p.ug(58, 53, 58, 56); p.belt([(58, 57), (58, 75), (c-5, 75), (c-5, 89)])
     load(p, COAL, True); poles(p, [(58, 44), (59, 49), (59, 53), (59, 60), (59, 68), (64, 74)])
     return p
-def trains(n_fe=2):
-    """ore, coal and plate trains, each standing at a stub to begin with"""
+INACT = lambda sec: {"type": "inactivity", "compare_type": "or", "ticks": sec*60}
+def cond_load(sec=30): return [{"type": "full", "compare_type": "or"}, INACT(sec)] if sec else [{"type": "full", "compare_type": "or"}]
+UN = [{"type": "empty", "compare_type": "or"}, INACT(15)]
+def auto():
+    """every train set to run by its timetable (the switch in its window)"""
+    return lua("local n=0 for _,t in pairs(game.train_manager.get_trains{}) do if t.manual_mode and #t.carriages==4 then t.manual_mode=false n=n+1 end end P('set to run',n)")
+def fuel_rule(station="Fe smelter", n=6):
+    """each train goes to the station with coal hands when a locomotive has fewer than n coal"""
+    return lua(f"""local k=0 for _,t in pairs(game.train_manager.get_trains{{}}) do local s=t.get_schedule() if s.interrupt_count==0 then
+      s.add_interrupt{{name='fuel',inside_interrupt=false,conditions={{{{type='fuel_item_count_any',compare_type='or',condition={{first_signal={{type='item',name='coal'}},constant={n},comparator='<'}}}}}},targets={{{{station='{station}',wait_conditions={{{{type='time',compare_type='or',ticks=1500}}}}}}}}}} k=k+1 end end P('fuel rule on',k)""")
+def tlook():
+    return lua("local N={} for k,v in pairs(defines.train_state) do N[v]=k end for _,t in pairs(game.train_manager.get_trains{}) do local s=t.schedule local f={} for _,l in pairs(t.locomotives.front_movers) do f[#f+1]=l.get_fuel_inventory().get_item_count() end for _,l in pairs(t.locomotives.back_movers) do f[#f+1]=l.get_fuel_inventory().get_item_count() end P(t.id,N[t.state],'to',s and s.records[s.current].station,'cargo',serpent.line(t.get_contents()):gsub('quality = \"normal\"',''),'fuel',table.concat(f,'/'),'at',math.floor(t.front_stock.position.x),math.floor(t.front_stock.position.y)) end")
+def trains1():
+    p = Plan("trains 1")
+    train(p, FE_IN, "iron-ore", "Fe mine", "Fe smelter", cond=cond_load(0), group="Iron ore")
+    train(p, COAL, "coal", "Coal mine", "Fe smelter", cond=[{"type": "time", "compare_type": "or", "ticks": 7200}], group="Coal")
+    for q in p.sched: q["schedule"]["records"][1]["wait_conditions"] = UN
+    return p
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)

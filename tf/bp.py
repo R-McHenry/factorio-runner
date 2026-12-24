@@ -214,3 +214,24 @@ def hand_limit(x, y, item, n):
     """the hand on tile x,y works only while the network holds fewer than n of item (its own window's logistic condition)"""
     return lua(f"""local e=S.find_entities_filtered{{position={{{x+.5},{y+.5}}},type='inserter'}}[1] if not e then P('no hand') return end
       local b=e.get_or_create_control_behavior() b.connect_to_logistic_network=true b.logistic_condition={{first_signal={{type='item',name='{item}'}},constant={n},comparator='<'}} P('ok')""")
+RQ = """automation-2 fluid-handling oil-gathering advanced-material-processing fluid-wagon military stone-wall gun-turret fast-inserter oil-processing plastics sulfur-processing
+advanced-circuit chemical-science-pack military-2 research-speed-1 research-speed-2 modules landfill concrete solar-energy bulk-inserter flammables battery steel-axe""".split()
+def rq(lst=RQ):
+    """fills the research queue from the list, in order"""
+    lua("for _,n in pairs{" + ",".join(f"'{t}'" for t in lst) + "} do local t=F.technologies[n] if t and not t.researched and #F.research_queue<7 then F.add_research(n) end end")
+    return queue()
+def standing(p, ignore=()):
+    """our own things that stand where a plan wants to put another kind"""
+    L = []
+    for e in p.ents:
+        w, h = SZ.get(e["name"], (3, 3))[:2]
+        if e.get("direction", 0) in (4, 12): w, h = h, w
+        if "rail" in e["name"] and "signal" not in e["name"]: w = h = 2
+        L.append("{'%s',%g,%g,%g,%g}" % (e["name"], e["position"]["x"], e["position"]["y"], w/2-.1, h/2-.1))
+    r = []
+    for i in range(0, len(L), 400):
+        r += jl("R={} for _,q in pairs({" + ",".join(L[i:i+400]) + "}) do for _,e in pairs(S.find_entities_filtered{area={{q[2]-q[4],q[3]-q[5]},{q[2]+q[4],q[3]+q[5]}},force=F}) do local n=e.name=='entity-ghost' and e.ghost_name or e.name if not (n==q[1] and math.abs(e.position.x-q[2])<.1 and math.abs(e.position.y-q[3])<.1) and e.type~='spider-vehicle' and e.type~='construction-robot' and e.type~='logistic-robot' and not n:find('spidertron') then R[#R+1]=q[1]..' '..q[2]..','..q[3]..' on '..n end end end") or []
+    # curves lie over each other at a switch: that is meant
+    r = [x for x in r if not ("rail" in x.split(" on ")[0] and "rail" in x.split(" on ")[1])]
+    if r: print(f"  ! {p.name}: {len(r)} stand in the way:", r[:8])
+    return r

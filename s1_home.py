@@ -237,5 +237,18 @@ def packs(n):
     """the pack machines' hands stop when the store holds n of each"""
     for cx, it in ((39, "automation-science-pack"), (48, "logistic-science-pack")):
         for dx, dy in ((2, -3), (3, -2), (-2, 3), (-3, 2)): hand_limit(cx+dx, 12+dy, it, n)
+def podG():
+    """building parts: sticks, drills, medium poles, better assemblers"""
+    p = Plan("pod G")
+    pod(p, 66, 12, {"N": "iron-stick", "E": DR, "S": "medium-electric-pole", "W": "assembling-machine-2"},
+        {"iron-plate": 60, "steel-plate": 30, "iron-gear-wheel": 30, "electronic-circuit": 20, "copper-cable": 16, "iron-stick": 30, "assembling-machine-1": 4},
+        [(2, -3, "E", "storage-chest", K("iron-stick", 200)), (3, -2, "N", None, K(DR, 12)), (-2, 3, "W", "storage-chest", K("medium-electric-pole", 60)), (-3, 2, "S", None, K("assembling-machine-2", 20))])
+    p.place()
+def podE2():
+    """pod E keeps two engine machines; its south one makes sticks, its west one drills"""
+    recipe(57, 15, "iron-stick"); recipe(54, 12, DR)
+    request(57, 12, {"steel-plate": 12, "iron-gear-wheel": 30, "pipe": 24, "iron-plate": 60, "electronic-circuit": 12})
+    hand_limit(55, 15, "iron-stick", 200); hand_limit(54, 14, DR, 12)
+    unstick(57, 13, "iron-stick", S); unstick(56, 12, DR, W)
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); eval(a)
