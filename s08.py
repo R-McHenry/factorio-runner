@@ -130,7 +130,7 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   decon 8,18,16,20
   paste out/station.fkp @0,0 ghosts on platform-1
   {{coll}}
-  request @0,0 space-platform-hub iron-plate=300 on platform-1
+  game --file lua/cargo.lua on=station list=1 from=nauvis iron-plate=1000:500
   request @20,2 cargo-landing-pad space-science-pack=1000
   request @28,8 requester-chest automation-science-pack=12 logistic-science-pack=12 chemical-science-pack=12 space-science-pack=12
   when made space-science-pack >= 5

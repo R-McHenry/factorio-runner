@@ -56,6 +56,10 @@ on acid repeat 20m when free sulfur >= 200 and stands requester-chest < 12 do ca
 on acid2 repeat 3h when free iron-plate >= 200 and stands requester-chest < 12 do carry iron-plate 200 in @42,-29
 [
   request @20,2 cargo-landing-pad space-science-pack=1000
+  upgrade @38,-12 inserter fast-inserter
+  upgrade @27,-11 inserter fast-inserter
+  request @38,-11 requester-chest iron-plate=20 copper-plate=20 steel-plate=10 electronic-circuit=160 advanced-circuit=16 engine-unit=10
+  request @28,-11 requester-chest coal=20 copper-plate=160 steel-plate=16 electronic-circuit=40
   {{mk('assembling-machine-1',26)}}
   {{mk('assembling-machine-2',36)}}
   {{mk('inserter',55)}}
