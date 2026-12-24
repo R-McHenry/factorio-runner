@@ -1,0 +1,4 @@
+-- fills the research queue with the cheapest open studies that want only packs we make: ARGS packs without "-science-pack" ... [max=N units]
+local f=game.forces.player local ok={} for _,w in ipairs(ARGS.words) do ok[w]=true end if #f.research_queue>2 then return end local c={}
+for n,t in pairs(f.technologies) do if t.enabled and not t.researched and not t.prototype.research_trigger then local g=true for _,p in pairs(t.prerequisites) do if not p.researched then g=false end end local m=0 for _,i in pairs(t.research_unit_ingredients) do if not ok[(i.name:gsub('-science%-pack',''))] then g=false end m=m+i.amount end if g and t.research_unit_count<=tonumber(ARGS.kv.max or 2000) then c[#c+1]={n,t.research_unit_count*m} end end end
+table.sort(c,function(a,b) return a[2]<b[2] end) local o={} for i=1,math.min(5,#c) do if f.add_research(c[i][1]) then o[#o+1]=c[i][1] end end rcon.print('queued '..table.concat(o,', '))

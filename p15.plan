@@ -39,4 +39,5 @@ on leave repeat 1m when done asked do game --file lua/depart.lua name=wren to=na
   at +20s
   paste out/_s22_boilers.fkp @0,0 ghosts
 ]
+on study repeat 5m when alert no-research do game --file lua/auto.lua automation logistic chemical space production utility electromagnetic
 end +2400m

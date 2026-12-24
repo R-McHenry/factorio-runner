@@ -83,4 +83,5 @@ game --file lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-3 p
   when have construction-robot >= 30
   v4: warn "chests and robots are in stock"
 ]
+on study repeat 5m when alert no-research do game --file lua/auto.lua automation logistic chemical space production utility electromagnetic
 end +2400m
