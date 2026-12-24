@@ -29,7 +29,7 @@ def load(**kv):
     for i in range(0, len(k), 2): o += [G("load.lua " + " ".join(k[i:i + 2])), "  at +50s"]
     for i in range(0, len(k), 4): o += [G("load.lua " + " ".join(k[i:i + 4])), "  at +40s"]      # what did not arrive the first time
     return o + [G("spi.lua")]
-SEED = ["on seedi repeat 5m when have jellynut >= 40 do carry jellynut 15 in @20,94"]      # a bacteria culture dies when its belt stands still for a minute
+SEED = ["on seedi repeat 5m when have jellynut >= 40 do carry jellynut 30 in @20,94"]      # a bacteria culture dies when its belt stands still for a minute
 def plan(name, start, blocks, end, save=None):
     t = [f"# written by plans.py"] + ([f"from {start}"] if start else []) + [l for b in blocks for l in b] + [f"end +{end}", ""]
     open(os.path.join(HERE, name + ".plan"), "w").write("\n".join(t))
@@ -86,11 +86,11 @@ def courier(n, seeds=40):
     o = []
     for i in range(n): o += load(jellynut_seed=seeds) + go(268, -108) + [G(f"putinto.lua item=jellynut-seed n={seeds} at=273,-103"), G("take.lua item=jellynut box=266,-104,268,-101"), "  at +2m30s"] + home() + unload(1)
     return o
-FEED = SEED + ["on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94", "on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,121"]
+FEED = SEED + ["on unjam repeat 45s when time >= 1m do game --file lua/unjam.lua", "on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94", "on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,121"]
 plan("s6", "s5", [FEED,
     block("the jellynut round", ask(60, 105, inserter=20, transport_belt=20), courier(8), ["  save s6"]),
-    block("yumako by belt, so that the robots are free", [G("fill.lua box=143,128,146,128"), "  at +1m"], paste("ybelt", "yb"), ["  when built yb", "  at +3m"], ask(30, 64, jellynut=60)),
-    block("rocket fuel for the furnaces, eight more of them", ["  decon 2,66,2,66", "  decon 26,75,26,75", "  at +40s", "  paste out/icf.fkp @0,0 ghosts"], paste("rf", "rf"), paste("twice"), paste("s1c"), ["  when built rf", "  when have rocket-fuel >= 5"], ask(67, 82, iron_ore=100, spoilage=100, rocket_fuel=10), ask(67, 115, iron_plate=100, spoilage=100, rocket_fuel=10)),
+    block("yumako by belt, so that the robots are free", paste("ybelt", "yb"), ["  when built yb", "  at +3m"], ask(30, 64, jellynut=60)),
+    block("rocket fuel for the furnaces, eight more of them", ["  decon 2,66,2,66", "  decon 26,75,26,75", "  at +40s", "  paste out/icf.fkp @0,0 ghosts"], paste("sink"), ["  decon 2,76,2,76", "  at +20s", "  paste out/open.fkp @0,0 ghosts"], paste("rf", "rf"), paste("twice"), paste("s1c"), ["  when built rf", "  when have rocket-fuel >= 5"], ask(67, 82, iron_ore=100, spoilage=20, rocket_fuel=10), ask(67, 115, iron_plate=100, rocket_fuel=10), ["  when have steel-plate >= 60"], ask(67, 115, copper_ore=100, rocket_fuel=10)),
     ["request @67,115 requester-chest iron-plate=100 spoilage=100"],
     block("oil: one well, to open its processing", ["  when research oil-gathering"], ask(50, 95, iron_plate=100, copper_plate=60, steel_plate=5, iron_gear_wheel=10, electronic_circuit=5, pipe=10), rehand(49, 95, "E"), job(47, 95, "pumpjack", 1), ask(50, 95, iron_plate=100, copper_plate=100), rehand(49, 95, "E"), ["  recipe @47,95 assembling-machine-1 iron-gear-wheel", "  op: paste out/oil.fkp @0,0 ghosts", G("wireup.lua surface=gleba")]),
     block("labs", paste("labs3")),

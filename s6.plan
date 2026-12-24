@@ -1,6 +1,7 @@
 # written by plans.py
 from s5
-on seedi repeat 5m when have jellynut >= 40 do carry jellynut 15 in @20,94
+on seedi repeat 5m when have jellynut >= 40 do carry jellynut 30 in @20,94
+on unjam repeat 45s when time >= 1m do game --file lua/unjam.lua
 on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
 on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,121
 [ # the jellynut round
@@ -184,8 +185,6 @@ on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,1
   save s6
 ]
 [ # yumako by belt, so that the robots are free
-  game --file lua/fill.lua box=143,128,146,128
-  at +1m
   yb: paste out/ybelt.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   when built yb
@@ -197,6 +196,11 @@ on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,1
   decon 26,75,26,75
   at +40s
   paste out/icf.fkp @0,0 ghosts
+  paste out/sink.fkp @0,0 ghosts
+  game --file lua/wireup.lua surface=gleba
+  decon 2,76,2,76
+  at +20s
+  paste out/open.fkp @0,0 ghosts
   rf: paste out/rf.fkp @0,0 ghosts
   game --file lua/wireup.lua surface=gleba
   paste out/twice.fkp @0,0 ghosts
@@ -205,8 +209,10 @@ on seedy repeat 6m when have yumako-seed >= 10 do carry yumako-seed 10 in @144,1
   game --file lua/wireup.lua surface=gleba
   when built rf
   when have rocket-fuel >= 5
-  request @67,82 requester-chest iron-ore=100 spoilage=100 rocket-fuel=10
-  request @67,115 requester-chest iron-plate=100 spoilage=100 rocket-fuel=10
+  request @67,82 requester-chest iron-ore=100 spoilage=20 rocket-fuel=10
+  request @67,115 requester-chest iron-plate=100 rocket-fuel=10
+  when have steel-plate >= 60
+  request @67,115 requester-chest copper-ore=100 rocket-fuel=10
 ]
 request @67,115 requester-chest iron-plate=100 spoilage=100
 [ # oil: one well, to open its processing

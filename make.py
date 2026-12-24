@@ -127,7 +127,7 @@ l = Lay("nbloop"); l.put(FI, 10, 74, "W", **filt("nutrients")); l.belt((11, 74),
 l = Lay("pulp"); l.put(BC, 18, 69, over=True, recipe="yumako-processing"); l.put(BC, 26, 69, over=True, recipe="jellynut-processing"); l.save()      # half again as much out of every fruit, seeds too
 l = Lay("reserve"); l.put(FI, 10, 71, "S", **filt("bioflux"), **when("bioflux", "<", 100)); l.put(SC, 10, 70, **ask(bioflux=1)); l.poles(); l.save()      # just behind the nutrient chamber's own hand: what lies here says that it has enough, and everything that only spends looks at it
 l = Lay("gates"); [l.put(FI, 17, y, d, over=True, **filt("nutrients"), **when("nutrients", ">", 12)) for y, d in ((73, "N"), (77, "S"))]; l.save()      # the breeder gets nutrients once the makers of bioflux have theirs
-l = Lay("open"); l.put(SC, 2, 75, over=True, **ask(spoilage=1)); l.put(IN, 2, 76, "N", over=True, **when("nutrients", "<", 5)); l.save()      # the ring's rejects are fuel for the smelters; the machine that makes nutrients of them only restarts a dead ring
+l = Lay("open"); l.put(SC, 2, 75, over=True, **ask(spoilage=1)); l.put(IN, 2, 76, "N", over=True, **when("spoilage", ">", 800)); l.save()      # the ring's rejects are fuel for the smelters; the machine that makes nutrients of them only restarts a dead ring
 # ---- the farms
 AT = "agricultural-tower"
 l = Lay("farmy")      # yumako at 147,120: a port half way, a chest its robots empty, a chest for seeds
@@ -144,13 +144,12 @@ for q in (49, 45): l.put("inserter", q, 76, "E"); l.put("lab", q - 2, 76)
 l.poles(); l.save()
 l = Lay("oil"); l.put("pumpjack", 30, 120, "N"); l.poles(); l.save()
 # ---- fruit by belt, rocket fuel, more smelting
-import lay as _lay
-_lay.FILL |= {(x, 128) for x in range(143, 147)}
 l = Lay("ybelt")      # yumako from the tower's south side to the fruit belt; the side entry at 41,66 puts it all on the south lane, jelly keeps the north one
-l.put(FI, 147, 122, "N"); l.belt((147, 123), (147, 128), (136, 128), (136, 131), (101, 131), (101, 125), (41, 125), (41, 74)); l.put("underground-belt", 41, 73, "N", ug="in"); l.put("underground-belt", 41, 71, "N", ug="out"); l.belt((41, 70), (41, 67)); l.belt((42, 66), (31, 66)); l.poles(); l.save()
+l.put(FI, 147, 122, "N"); l.belt((147, 123), (147, 125), (146, 125)); l.put("underground-belt", 145, 125, "W", ug="in"); l.put("underground-belt", 140, 125, "W", ug="out"); l.belt((139, 125), (136, 125), (136, 131), (101, 131), (101, 125), (41, 125), (41, 74)); l.put("underground-belt", 41, 73, "N", ug="in"); l.put("underground-belt", 41, 71, "N", ug="out"); l.belt((41, 70), (41, 67)); l.belt((42, 66), (31, 66)); l.poles(); l.save()
 l = Lay("rf")      # rocket fuel from jelly beside the pulper: 100 MJ apiece for the furnaces
-l.put(BC, 30, 69, recipe="rocket-fuel-from-jelly"); l.put(FI, 28, 69, "W", **filt("jelly")); l.put(IN, 30, 71, "S", **filt("bioflux", "nutrients"), **when("bioflux", ">", 20)); l.put(IN, 32, 69, "W", **filt("rocket-fuel", "spoilage"), **when("rocket-fuel", "<", 100)); l.put(SC, 33, 69, **ask(rocket_fuel=1))
+l.put(BC, 30, 69, recipe="rocket-fuel-from-jelly"); l.put(FI, 28, 69, "W", **filt("jelly"), **when("jellynut", ">", 200)); l.put(IN, 30, 71, "S", **filt("bioflux", "nutrients"), **when("bioflux", ">", 20)); l.put(IN, 32, 69, "W", **filt("rocket-fuel", "spoilage"), **when("rocket-fuel", "<", 30)); l.put(SC, 33, 69, **ask(rocket_fuel=1))
 l.put("pipe-to-ground", 31, 63, "N"); l.put("pipe-to-ground", 31, 67, "S"); l.poles(); l.save()
 l = Lay("icf"); l.put(IC, 2, 66, over=True); l.save()
 l = Lay("s1c"); l.belt((56, 84), (50, 84)); smelter_cols(l, 84, (57, 55, 53, 51)); l.poles(); l.save()
 l = Lay("twice"); [l.put(IN, x, R + 5, "N", **filt("iron-bacteria", "iron-ore", "spoilage")) for x in (22, 26)]; l.save()      # a second hand out of each iron chamber
+l = Lay("sink"); l.put(A1, 36, 81, recipe="nutrients-from-spoilage"); [l.put(IN, 38, y, "E", **filt("spoilage")) for y in (80, 81)]; l.put(IN, 35, 79, "S", **filt("nutrients", "spoilage")); l.poles(); l.save()      # the chambers' spoilage comes off the ore belt; ten of it make one nutrient for the ring

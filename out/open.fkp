@@ -1,3 +1,3 @@
 fkp 3 open
 e open0 storage-chest 2,75 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"spoilage","quality":"normal","comparator":"=","count":1}]}]}'
-e open1 inserter 2,76 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"nutrients","type":"item"}}'
+e open1 inserter 2,76 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":800,"first_signal":{"name":"spoilage","type":"item"}}'
