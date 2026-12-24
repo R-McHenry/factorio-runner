@@ -39,8 +39,8 @@ g = 'f_empmaker'; hand(g, MX, MY - 1, 'S', **ing('electromagnetic-plant')); F.ad
 def rec(i, x, y): g = f'f_rec{i}'; F.add(g, 'recycler', x, y, 'N'); ask(g, x - 1, y + 3, scrap=300); hand(g, x - 1, y + 2, 'S', 'fast-inserter'); F.add(g, 'active-provider-chest', x - 1, y - 3); return g
 RECS = [rec(i + 1, -47 + 3 * i, -120) for i in range(5)]
 def rec2(g, x, y, **rq): F.add(g, 'recycler', x, y, 'N'); ask(g, x - 1, y + 3, **rq); hand(g, x - 1, y + 2, 'S', 'fast-inserter'); F.add(g, 'active-provider-chest', x - 1, y - 3)      # the same, for another thing than scrap
-rec2('f_rplas', -36, -95, advanced_circuit=200)
-rec2('f_rgear', -32, -96, iron_gear_wheel=400)
+rec2('f_rplas', -36, -95, copper_cable=400, low_density_structure=60, iron_plate=100)
+rec2('f_rgear', -32, -96, solid_fuel=200, iron_gear_wheel=300, concrete=200)
 # ---- the fluids: heavy oil at the row OY, solution down x+2, electrolyte down x-3, water down x-9
 g = 'f_sol'
 F.add(g, 'chemical-plant', OX + 3, OY - 14, 'N', recipe='ice-melting'); ask(g, OX + 6, OY - 14, ice=50); hand(g, OX + 5, OY - 14, 'E')
