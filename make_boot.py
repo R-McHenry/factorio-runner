@@ -3,6 +3,11 @@ burner drills at coal and iron, and the first long line: iron ore, 428 cells."""
 from base import *
 KITPOLES = [(MED, 8, 11), (MED, 10, 14), (MED, 14, 14), (MED, 10, 18), (MED, 14, 18), (MED, 21, 13), (MED, 21, 17)]
 V = {"W": (-1, 0), "E": (1, 0), "N": (0, -1), "S": (0, 1)}
+def pit2(L):
+    L.ask(*H5, {"copper-ore": 20, "coal": 10})
+    for s in "WEN":
+        arm(L, *H5, s, "copper-plate", 100000, kind="stone-furnace", w=2)
+    for x, y in ((H5[0] - 5, H5[1]), (H5[0] + 5, H5[1])): L.drop((x, y)); L.put("passive-provider-chest", x, y)
 def limit(item, n): return dict(connect_to_logistic_network=True, logistic_condition={"first_signal": {"type": "item", "name": item}, "comparator": "<", "constant": n})
 def arm(L, hx, hy, side, recipe, n, kind="assembling-machine-1", w=3, hand="inserter"):
     """hand, machine, hand, chest, going out from the hub chest at hx,hy"""
@@ -12,10 +17,10 @@ def arm(L, hx, hy, side, recipe, n, kind="assembling-machine-1", w=3, hand="inse
     L.put(kind, cx - o, cy - o, **({} if kind == "lab" else dict(recipe=recipe)))
     if kind == "lab": return
     L.ins(*at(2 + w), BACK[side], **limit(recipe, n)); L.put("storage-chest" if kind == "stone-furnace" else "passive-provider-chest", *at(3 + w))
-H1, H2, H3, H4 = (-6, 12), (-6, 26), (14, 28), (4, 28)
+H1, H2, H3, H4, H5 = (-6, 12), (-6, 26), (14, 28), (4, 28), (-6, -4)
 ARMS = {"gear": (H1, "W", "iron-gear-wheel", 60), "cable": (H1, "E", "copper-cable", 90), "circuit": (H1, "N", "electronic-circuit", 60), "kiln": (H1, "S", "stone-furnace", 30),
-        "belts": (H1, "S", "transport-belt", 700),
-        "lab": (H2, "W", "lab", 2), "red": (H2, "E", "automation-science-pack", 30), "maker": (H2, "N", "assembling-machine-1", 6), "drill": (H2, "S", "electric-mining-drill", 10)}
+        "belts": (H1, "S", "transport-belt", 455),
+        "lab": (H2, "W", "lab", 2), "red": (H2, "E", "automation-science-pack", 30), "maker": (H2, "N", "assembling-machine-1", 3), "drill": (H2, "S", "electric-mining-drill", 9)}
 box = {}
 def build():
     allarms = Lay("arms")
@@ -31,6 +36,7 @@ def build():
     for s in "WENS": arm(F, *H3, s, "iron-plate", 100000, kind="stone-furnace", w=2)
     F.ask(*H4, {"automation-science-pack": 10})
     for s in "WE": arm(F, *H4, s, None, 0, kind="lab")
+    pit2(F)
     # poles for all of it, seen together with the arms
     A = Lay("boot_frame")
     for LL in (allarms, F):
@@ -48,6 +54,7 @@ def build():
     print("frame poles", len(fr.entities)); 
     R = Lay("port2"); R.put("roboport", 6, -44); R.save()
     F.save()
+    PF = Lay("pit2"); pit2(PF); PF.save()
     B = Lay("burn_coal"); I = Lay("burn_iron")
     def pair(L, x, y):
         L.put("burner-mining-drill", x, y, "E"); L.put("storage-chest", x + 2, y); L.put("burner-mining-drill", x + 3, y - 1, "W")

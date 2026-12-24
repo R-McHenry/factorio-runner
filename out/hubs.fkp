@@ -1,5 +1,5 @@
 fkp 3 hubs
-inst m literal origin -6,12 rot 0 box 0,0,25,21
+inst m literal origin -11,-9 rot 0 box 0,0,30,42
 e m/e1 requester-chest -6,12 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":60},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":40},{"index":3,"name":"copper-cable","quality":"normal","comparator":"=","count":60},{"index":4,"name":"stone","quality":"normal","comparator":"=","count":20},{"index":5,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":20}]}]}'
 e m/e2 requester-chest -6,26 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":40},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":40},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":30},{"index":4,"name":"copper-plate","quality":"normal","comparator":"=","count":10},{"index":5,"name":"transport-belt","quality":"normal","comparator":"=","count":4}]}]}'
 e m/e3 requester-chest 14,28 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-ore","quality":"normal","comparator":"=","count":60},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
@@ -24,3 +24,16 @@ e m/e21 inserter 3,28 E
 e m/e22 lab 1,28
 e m/e23 inserter 5,28 W
 e m/e24 lab 7,28
+e m/e25 requester-chest -6,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-ore","quality":"normal","comparator":"=","count":20},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
+e m/e26 inserter -7,-4 E
+e m/e27 stone-furnace -8,-3 recipe=copper-plate
+e m/e28 inserter -10,-4 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":100000}'
+e m/e30 inserter -5,-4 W
+e m/e31 stone-furnace -3,-3 recipe=copper-plate
+e m/e32 inserter -2,-4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":100000}'
+e m/e34 inserter -6,-5 S
+e m/e35 stone-furnace -5,-6 recipe=copper-plate
+e m/e36 inserter -6,-8 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":100000}'
+e m/e37 storage-chest -6,-9
+e m/e38 passive-provider-chest -11,-4
+e m/e39 passive-provider-chest -1,-4

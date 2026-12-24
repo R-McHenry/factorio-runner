@@ -1,0 +1,15 @@
+fkp 3 pit2
+inst m literal origin -11,-9 rot 0 box 0,0,10,6
+e m/e1 requester-chest -6,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-ore","quality":"normal","comparator":"=","count":20},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
+e m/e2 inserter -7,-4 E
+e m/e3 stone-furnace -8,-3 recipe=copper-plate
+e m/e4 inserter -10,-4 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":100000}'
+e m/e6 inserter -5,-4 W
+e m/e7 stone-furnace -3,-3 recipe=copper-plate
+e m/e8 inserter -2,-4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":100000}'
+e m/e10 inserter -6,-5 S
+e m/e11 stone-furnace -5,-6 recipe=copper-plate
+e m/e12 inserter -6,-8 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":100000}'
+e m/e13 storage-chest -6,-9
+e m/e14 passive-provider-chest -11,-4
+e m/e15 passive-provider-chest -1,-4

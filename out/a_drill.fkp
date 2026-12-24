@@ -2,5 +2,5 @@ fkp 3 a_drill
 inst m literal origin -7,27 rot 0 box 0,0,2,5
 e m/e1 inserter -6,27
 e m/e2 assembling-machine-1 -6,29 recipe=electric-mining-drill
-e m/e3 inserter -6,31 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-mining-drill"},"comparator":"<","constant":10}'
+e m/e3 inserter -6,31 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-mining-drill"},"comparator":"<","constant":9}'
 e m/e4 passive-provider-chest -6,32

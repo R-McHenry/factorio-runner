@@ -23,8 +23,10 @@ class Lay:
     def put(self, name, x, y, d="N", **kw):
         """`name` with its top-left cell at x,y"""
         w, h = size(name, d)
-        if name.endswith("splitter"): ax, ay = {"N": (x + 1, y), "S": (x, y), "E": (x, y + 1), "W": (x, y)}[d]
-        else: ax, ay = x + w // 2, y + h // 2
+        w0, h0 = (2, 1) if name.endswith("splitter") else CAT.size(name)         # the origin cell turns with the piece
+        i, j = w0 // 2, h0 // 2
+        i, j = {"N": (i, j), "E": (h0 - 1 - j, i), "S": (w0 - 1 - i, h0 - 1 - j), "W": (j, w0 - 1 - i)}[d]
+        ax, ay = x + i, y + j
         cs = [(x + i, y + j) for i in range(w) for j in range(h)]
         for c in cs:
             if c in self.at: raise Clash(f"{self.name}: {name} at {x},{y} on {c}: {self.e[self.at[c]][:4]}")

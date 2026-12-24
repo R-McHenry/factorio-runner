@@ -1,54 +1,150 @@
 # The opening. The kit's three assemblers move from bench to bench; the spider sets burner drills at coal and iron, then lays the iron line.
 from start
+on keep repeat 20s when alert no-research do research automation electric-mining-drill logistics logistic-science-pack steel-processing
 [ paste out/boot_frame.fkp @0,0 ghosts
   paste out/plant.fkp @0,0 ghosts
   paste out/hubs.fkp @0,0 ghosts
+  paste out/a_kiln.fkp @0,0 ghosts
   paste out/a_gear.fkp @0,0 ghosts
   paste out/a_cable.fkp @0,0 ghosts
-  paste out/a_kiln.fkp @0,0 ghosts
-  when made stone-furnace >= 8
+  when made stone-furnace >= 7
   decon -7,13,-5,18
   paste out/a_circuit.fkp @0,0 ghosts
-  when made electronic-circuit >= 18
+  when made electronic-circuit >= 26
   decon -7,6,-5,11
   paste out/a_lab.fkp @0,0 ghosts
-  when made lab >= 1
+  when made lab >= 2
   decon -12,25,-7,27
-  research automation electric-mining-drill logistics
   paste out/a_circuit.fkp @0,0 ghosts
-  when made copper-cable >= 170
+  when made copper-cable >= 200
   decon -5,11,0,13
   paste out/a_red.fkp @0,0 ghosts
-  when made electronic-circuit >= 55
+  when made electronic-circuit >= 66
   decon -7,6,-5,11
   paste out/a_belts.fkp @0,0 ghosts
 ]
-[ when research automation and made electronic-circuit >= 30
+[ when research automation
+  decon -5,25,0,27
   paste out/a_maker.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 3
+  decon -7,20,-5,25
+  paste out/a_red.fkp @0,0 ghosts
+  when research electric-mining-drill
+  paste out/a_drill.fkp @0,0 ghosts
 ]
-[ when research electric-mining-drill
-  paste out/a_drill.fkp @0,0 ghosts ]
-[ game --file spider.lua requests clear burner-mining-drill=10 coal=150 storage-chest=5 construction-robot=20 trash=yes
-  at +40s
+[ when made automation-science-pack >= 60
+  decon -5,25,0,27
+]
+[ game --file spider.lua requests clear burner-mining-drill=10 coal=150 storage-chest=5 construction-robot=10 trash=yes
+  at +30s
   game --file spider.lua go 30,-200 28,-398
   p1: paste out/burn_coal.fkp @0,0 ghosts
   p2: paste out/burn_iron.fkp @0,0 ghosts
   when built p1
-  carry coal 15 in @31,-399 --name burner-mining-drill
-  carry coal 15 in @34,-400 --name burner-mining-drill
-  carry coal 15 in @31,-395 --name burner-mining-drill
-  carry coal 15 in @34,-396 --name burner-mining-drill
+  carry coal 14 in @30,-399 --name burner-mining-drill
+  carry coal 14 in @34,-400 --name burner-mining-drill
+  carry coal 14 in @30,-395 --name burner-mining-drill
+  carry coal 14 in @34,-396 --name burner-mining-drill
   at +10s
   game --file spider.lua go 200,-200 402,0
   when built p2
-  carry coal 15 in @405,-1 --name burner-mining-drill
-  carry coal 15 in @408,-2 --name burner-mining-drill
-  carry coal 15 in @405,3 --name burner-mining-drill
-  carry coal 15 in @408,2 --name burner-mining-drill
-  carry coal 15 in @405,7 --name burner-mining-drill
-  carry coal 15 in @408,6 --name burner-mining-drill
+  carry coal 14 in @404,-1 --name burner-mining-drill
+  carry coal 14 in @408,-2 --name burner-mining-drill
+  carry coal 14 in @404,3 --name burner-mining-drill
+  carry coal 14 in @408,2 --name burner-mining-drill
+  carry coal 14 in @404,7 --name burner-mining-drill
+  carry coal 14 in @408,6 --name burner-mining-drill
   at +10s
   game --file spider.lua go 200,-40 14,4
-  save open1
+  game --file spider.lua requests clear construction-robot=10 trash=yes
+  at 5m
+  game --file spider.lua go 30,-200 28,-398
+  decon 26,-404,40,-392
+  when arrived kit-spider
+  at +70s
+  game --file spider.lua go 14,4
+  when arrived kit-spider
+  game --file spider.lua requests clear coal=90 construction-robot=10 storage-chest=2 trash=yes
+  at +25s
+  game --file spider.lua go 200,-40 406,0
+  when arrived kit-spider
+  carry coal 15 in @404,-1 --name burner-mining-drill
+  carry coal 15 in @408,-2 --name burner-mining-drill
+  carry coal 15 in @404,3 --name burner-mining-drill
+  carry coal 15 in @408,2 --name burner-mining-drill
+  carry coal 15 in @404,7 --name burner-mining-drill
+  carry coal 15 in @408,6 --name burner-mining-drill
+  decon 406,-2,406,-2
+  decon 406,2,406,2
+  decon 406,6,406,6
+  at +80s
+  paste out/burn_iron.fkp @0,0 ghosts
+  at +15s
+  game --file spider.lua go 200,-40 14,4
+  when arrived kit-spider
+  game --file spider.lua requests clear construction-robot=10 trash=yes
+  request @-6,-4 requester-chest iron-ore=20 copper-ore=10 coal=10
+  when have transport-belt >= 445 and have electric-mining-drill >= 4
+  game --file spider.lua requests clear transport-belt=460 electric-mining-drill=4 medium-electric-pole=46 construction-robot=10 trash=yes
+  at +40s
+  l1: paste out/line_iron.fkp @0,0 ghosts
+  game --file spider.lua go -2,-50
+  at +20s
+  game --file spider.lua go -2,-36
+  at +6s
+  game --file spider.lua go -2,-21
+  at +6s
+  game --file spider.lua go 16,-21
+  at +6s
+  game --file spider.lua go 35,-21
+  at +6s
+  game --file spider.lua go 53,-21
+  at +6s
+  game --file spider.lua go 71,-21
+  at +6s
+  game --file spider.lua go 89,-21
+  at +6s
+  game --file spider.lua go 108,-21
+  at +6s
+  game --file spider.lua go 126,-21
+  at +6s
+  game --file spider.lua go 144,-21
+  at +6s
+  game --file spider.lua go 162,-21
+  at +6s
+  game --file spider.lua go 181,-21
+  at +6s
+  game --file spider.lua go 199,-21
+  at +6s
+  game --file spider.lua go 217,-21
+  at +6s
+  game --file spider.lua go 235,-21
+  at +6s
+  game --file spider.lua go 254,-21
+  at +6s
+  game --file spider.lua go 272,-21
+  at +6s
+  game --file spider.lua go 290,-21
+  at +6s
+  game --file spider.lua go 308,-21
+  at +6s
+  game --file spider.lua go 327,-21
+  at +6s
+  game --file spider.lua go 345,-21
+  at +6s
+  game --file spider.lua go 363,-21
+  at +6s
+  game --file spider.lua go 381,-21
+  at +6s
+  game --file spider.lua go 400,-21
+  at +6s
+  game --file spider.lua go 418,-21
+  at +6s
+  at +15s
+  decon 400,-6,412,10
+  at +70s
+  game --file spider.lua go 200,-40 14,4
+  game --file spider.lua requests clear construction-robot=10 trash=yes
+  save iron
 ]
-end 9m
+end 26m

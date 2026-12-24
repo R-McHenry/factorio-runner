@@ -1,8 +1,8 @@
 fkp 3 burn_coal
 inst m literal origin 30,-401 rot 0 box 0,0,4,6
-e m/e1 burner-mining-drill 31,-399 E
+e m/e1 burner-mining-drill 30,-399 E
 e m/e2 storage-chest 32,-400
-e m/e3 burner-mining-drill 34,-400 W
-e m/e4 burner-mining-drill 31,-395 E
+e m/e3 burner-mining-drill 34,-401 W
+e m/e4 burner-mining-drill 30,-395 E
 e m/e5 storage-chest 32,-396
-e m/e6 burner-mining-drill 34,-396 W
+e m/e6 burner-mining-drill 34,-397 W
