@@ -54,6 +54,7 @@ w 0 copper core.frame/medium-electric-pole@-43,75 blue.frame/medium-electric-pol
 w 0 copper core.frame/medium-electric-pole@-31,68 core.frame/medium-electric-pole@-27,64
 w 0 copper stands/medium-electric-pole@-12,-11 stands/medium-electric-pole@-16,-7
 w 0 copper stands/medium-electric-pole@14,14 stands/medium-electric-pole@10,18
+w 0 copper pad/medium-electric-pole@28,42 line/medium-electric-pole@31,37
 w 0 copper blue.frame/medium-electric-pole@-13,88 blue.frame/medium-electric-pole@-13,94
 w 0 copper blue.frame/medium-electric-pole@-20,88 blue.frame/medium-electric-pole@-20,94
 w 0 copper blue.frame/medium-electric-pole@-27,88 blue.frame/medium-electric-pole@-27,94
@@ -110,7 +111,9 @@ w 0 copper line/medium-electric-pole@46,52 line/medium-electric-pole@46,58
 w 0 copper line/medium-electric-pole@-4,21 line/medium-electric-pole@-10,22
 w 0 copper line/medium-electric-pole@40,46 line/medium-electric-pole@46,47
 w 0 copper line/medium-electric-pole@46,47 line/medium-electric-pole@52,48
-w 0 copper line/medium-electric-pole@34,44 line/medium-electric-pole@40,46
+w 0 copper pad/medium-electric-pole@22,41 pad/medium-electric-pole@28,42
+w 0 copper pad/medium-electric-pole@28,42 pad/medium-electric-pole@34,44
+w 0 copper pad/medium-electric-pole@34,44 line/medium-electric-pole@40,46
 w 0 copper black.frame/medium-electric-pole@57,-1 black.frame/medium-electric-pole@57,6
 w 0 copper black.frame/medium-electric-pole@57,13 black.frame/medium-electric-pole@57,20
 w 0 copper black.frame/medium-electric-pole@57,20 black.frame/medium-electric-pole@57,27
@@ -194,7 +197,7 @@ w 0 copper line/medium-electric-pole@3,19 line/medium-electric-pole@-4,21
 w 0 copper core.frame/medium-electric-pole@-31,54 line/medium-electric-pole@-24,51
 w 0 copper core.frame/medium-electric-pole@-37,68 core.frame/medium-electric-pole@-34,75
 w 0 copper line/medium-electric-pole@28,30 line/medium-electric-pole@31,37
-w 0 copper line/medium-electric-pole@31,37 line/medium-electric-pole@34,44
+w 0 copper pad/medium-electric-pole@34,44 line/medium-electric-pole@31,37
 w 0 copper stands/medium-electric-pole@21,17 line/medium-electric-pole@24,24
 w 0 copper core.frame/medium-electric-pole@-6,80 blue.frame/medium-electric-pole@-6,88
 w 0 copper black.frame/medium-electric-pole@61,-8 black.frame/medium-electric-pole@57,-1
@@ -465,6 +468,9 @@ w 0 red core.frame/medium-electric-pole@-13,75 core.smelt/inserter@-16,73
 w 0 red core.frame/medium-electric-pole@-13,75 core.smelt/inserter@-14,73
 w 0 red core.frame/medium-electric-pole@-13,75 core.smelt/inserter@-11,73
 w 0 red core.frame/medium-electric-pole@-6,75 core.smelt/inserter@-9,73
+w 0 red core.frame/medium-electric-pole@-31,47 core.far/fast-inserter@-33,47
+w 0 red core.frame/medium-electric-pole@-31,54 core.far/fast-inserter@-33,54
+w 0 red core.frame/medium-electric-pole@-31,61 core.far/fast-inserter@-33,61
 w 0 red core.frame/medium-electric-pole@-34,75 core.decider-combinator.h/inserter@-31,73
 w 0 red core.frame/medium-electric-pole@-27,75 core.constant-combinator.h/inserter@-28,73
 w 0 red core.frame/medium-electric-pole@-6,75 core.link/fast-inserter@-6,74
@@ -560,6 +566,9 @@ w 0 green core.smelt/inserter@-16,73 core.belt/transport-belt@-16,72
 w 0 green core.smelt/inserter@-14,73 core.belt/transport-belt@-14,72
 w 0 green core.smelt/inserter@-11,73 core.belt/transport-belt@-11,72
 w 0 green core.smelt/inserter@-9,73 core.belt/transport-belt@-9,72
+w 0 green core.far/fast-inserter@-33,47 core.belt/transport-belt@-34,47
+w 0 green core.far/fast-inserter@-33,54 core.belt/transport-belt@-34,54
+w 0 green core.far/fast-inserter@-33,61 core.belt/transport-belt@-34,61
 w 0 green core.decider-combinator.h/inserter@-31,73 core.belt/transport-belt@-31,72
 w 0 green core.constant-combinator.h/inserter@-28,73 core.belt/transport-belt@-28,72
 w 0 green core.link/fast-inserter@-6,74 core.belt/transport-belt@-7,75
@@ -2471,6 +2480,12 @@ e core.electronic-circuit.h/inserter@-35,30 inserter -35,30 E use_filters=true f
 e core.electronic-circuit.h/inserter@-35,31 inserter -35,31 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-cable","quality":"normal","comparator":"="}]'
 e core.electronic-circuit.h/inserter@-35,32 inserter -35,32 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"electronic-circuit","type":"item"},"comparator":"<","constant":2}'
 e core.electronic-circuit/assembling-machine-1@-37,31 assembling-machine-1 -37,31 recipe=electronic-circuit
+e core.far/fast-inserter@-33,47 fast-inserter -33,47 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"space-science-pack","type":"item"},"comparator":"<","constant":1}'
+e core.far/fast-inserter@-33,54 fast-inserter -33,54 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"production-science-pack","type":"item"},"comparator":"<","constant":1}'
+e core.far/fast-inserter@-33,61 fast-inserter -33,61 E circuit_enabled=true circuit_condition='{"first_signal":{"name":"utility-science-pack","type":"item"},"comparator":"<","constant":1}'
+e core.far/requester-chest@-32,47 requester-chest -32,47 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"space-science-pack","quality":"normal","comparator":"=","count":20}]}]}'
+e core.far/requester-chest@-32,54 requester-chest -32,54 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"production-science-pack","quality":"normal","comparator":"=","count":20}]}]}'
+e core.far/requester-chest@-32,61 requester-chest -32,61 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"utility-science-pack","quality":"normal","comparator":"=","count":20}]}]}'
 e core.fast-inserter.h/inserter@-29,39 inserter -29,39 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"fast-inserter","type":"item"},"comparator":"<","constant":60}'
 e core.fast-inserter.h/inserter@-33,37 inserter -33,37 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":3,"name":"inserter","quality":"normal","comparator":"="}]'
 e core.fast-inserter.h/inserter@-33,38 inserter -33,38 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":3,"name":"inserter","quality":"normal","comparator":"="}]'
@@ -2574,7 +2589,7 @@ e core.green3/assembling-machine-1@-37,63 assembling-machine-1 -37,63 recipe=log
 e core.green4.h/inserter@-35,65 inserter -35,65 E use_filters=true filters='[{"index":1,"name":"transport-belt","quality":"normal","comparator":"="},{"index":2,"name":"inserter","quality":"normal","comparator":"="}]'
 e core.green4.h/inserter@-35,67 inserter -35,67 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"logistic-science-pack","type":"item"},"comparator":"<","constant":1}'
 e core.green4/assembling-machine-1@-37,66 assembling-machine-1 -37,66 recipe=logistic-science-pack
-e core.guard/constant-combinator@-44,62 constant-combinator -44,62 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":2,"name":"chemical-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":3,"name":"coal","quality":"normal","comparator":"=","type":"item","count":-80},{"index":4,"name":"constant-combinator","quality":"normal","comparator":"=","type":"item","count":-6},{"index":5,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":-90},{"index":6,"name":"copper-ore","quality":"normal","comparator":"=","type":"item","count":-80},{"index":7,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":-110},{"index":8,"name":"decider-combinator","quality":"normal","comparator":"=","type":"item","count":-6},{"index":9,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":-60},{"index":10,"name":"inserter","quality":"normal","comparator":"=","type":"item","count":-14},{"index":11,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":-80},{"index":12,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-180},{"index":13,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-250},{"index":14,"name":"iron-stick","quality":"normal","comparator":"=","type":"item","count":-24},{"index":15,"name":"logistic-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":16,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":-40},{"index":17,"name":"stone","quality":"normal","comparator":"=","type":"item","count":-25},{"index":18,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":-20},{"index":19,"name":"transport-belt","quality":"normal","comparator":"=","type":"item","count":-14}]}]}'
+e core.guard/constant-combinator@-44,62 constant-combinator -44,62 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":2,"name":"chemical-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":3,"name":"coal","quality":"normal","comparator":"=","type":"item","count":-80},{"index":4,"name":"constant-combinator","quality":"normal","comparator":"=","type":"item","count":-6},{"index":5,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":-90},{"index":6,"name":"copper-ore","quality":"normal","comparator":"=","type":"item","count":-80},{"index":7,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":-110},{"index":8,"name":"decider-combinator","quality":"normal","comparator":"=","type":"item","count":-6},{"index":9,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":-60},{"index":10,"name":"inserter","quality":"normal","comparator":"=","type":"item","count":-14},{"index":11,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":-80},{"index":12,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-180},{"index":13,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-250},{"index":14,"name":"iron-stick","quality":"normal","comparator":"=","type":"item","count":-24},{"index":15,"name":"logistic-science-pack","quality":"normal","comparator":"=","type":"item","count":-24},{"index":16,"name":"production-science-pack","quality":"normal","comparator":"=","type":"item","count":-14},{"index":17,"name":"space-science-pack","quality":"normal","comparator":"=","type":"item","count":-14},{"index":18,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":-40},{"index":19,"name":"stone","quality":"normal","comparator":"=","type":"item","count":-25},{"index":20,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":-20},{"index":21,"name":"transport-belt","quality":"normal","comparator":"=","type":"item","count":-14},{"index":22,"name":"utility-science-pack","quality":"normal","comparator":"=","type":"item","count":-14}]}]}'
 e core.guard/decider-combinator@-44,61 decider-combinator -44,61 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","constant":0}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":true}]}'
 e core.inserter.h/inserter@-29,50 inserter -29,50 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"inserter","type":"item"},"comparator":"<","constant":60}'
 e core.inserter.h/inserter@-33,48 inserter -33,48 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
@@ -2592,12 +2607,12 @@ e core.lab.h/inserter@-29,64 inserter -29,64 W connect_to_logistic_network=true 
 e core.lab.h/inserter@-33,62 inserter -33,62 W use_filters=true filters='[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":3,"name":"transport-belt","quality":"normal","comparator":"="}]'
 e core.lab.h/inserter@-33,63 inserter -33,63 W use_filters=true filters='[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":3,"name":"transport-belt","quality":"normal","comparator":"="}]'
 e core.lab/assembling-machine-1@-31,63 assembling-machine-1 -31,63 recipe=lab
-e core.labs/inserter@-35,13 inserter -35,13 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
-e core.labs/inserter@-35,17 inserter -35,17 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
-e core.labs/inserter@-35,21 inserter -35,21 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
-e core.labs/inserter@-39,13 inserter -39,13 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
-e core.labs/inserter@-39,17 inserter -39,17 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
-e core.labs/inserter@-39,21 inserter -39,21 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.labs/inserter@-35,13 inserter -35,13 S
+e core.labs/inserter@-35,17 inserter -35,17 S
+e core.labs/inserter@-35,21 inserter -35,21 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.labs/inserter@-39,13 inserter -39,13 S
+e core.labs/inserter@-39,17 inserter -39,17 S
+e core.labs/inserter@-39,21 inserter -39,21 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"space-science-pack","quality":"normal","comparator":"="}]'
 e core.labs/lab@-35,11 lab -35,11
 e core.labs/lab@-35,15 lab -35,15
 e core.labs/lab@-35,19 lab -35,19
@@ -2612,15 +2627,17 @@ e core.medium-electric-pole.h/inserter@-29,43 inserter -29,43 W connect_to_logis
 e core.medium-electric-pole.h/inserter@-33,41 inserter -33,41 W use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-stick","quality":"normal","comparator":"="},{"index":3,"name":"copper-cable","quality":"normal","comparator":"="}]'
 e core.medium-electric-pole.h/inserter@-33,42 inserter -33,42 W use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-stick","quality":"normal","comparator":"="},{"index":3,"name":"copper-cable","quality":"normal","comparator":"="}]'
 e core.medium-electric-pole/assembling-machine-1@-31,42 assembling-machine-1 -31,42 recipe=medium-electric-pole
-e core.more/inserter@-25,11 inserter -25,11 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
-e core.more/inserter@-25,15 inserter -25,15 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
-e core.more/inserter@-25,19 inserter -25,19 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
-e core.more/inserter@-29,11 inserter -29,11 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
-e core.more/inserter@-29,15 inserter -29,15 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
-e core.more/inserter@-29,19 inserter -29,19 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
-e core.more/inserter@-33,11 inserter -33,11 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
-e core.more/inserter@-33,15 inserter -33,15 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
-e core.more/inserter@-33,19 inserter -33,19 W use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e core.more/inserter@-25,11 inserter -25,11 W
+e core.more/inserter@-25,15 inserter -25,15 W
+e core.more/inserter@-25,19 inserter -25,19 W
+e core.more/inserter@-29,11 inserter -29,11 W
+e core.more/inserter@-29,15 inserter -29,15 W
+e core.more/inserter@-29,19 inserter -29,19 W
+e core.more/inserter@-33,11 inserter -33,11 W
+e core.more/inserter@-33,15 inserter -33,15 W
+e core.more/inserter@-33,19 inserter -33,19 W
+e core.more/inserter@-34,21 inserter -34,21 S use_filters=true filters='[{"index":1,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"metallurgic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="}]'
+e core.more/inserter@-40,21 inserter -40,21 S use_filters=true filters='[{"index":1,"name":"production-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"utility-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"military-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"metallurgic-science-pack","quality":"normal","comparator":"="},{"index":5,"name":"electromagnetic-science-pack","quality":"normal","comparator":"="}]'
 e core.more/lab@-23,11 lab -23,11
 e core.more/lab@-23,15 lab -23,15
 e core.more/lab@-23,19 lab -23,19
@@ -2731,13 +2748,18 @@ e line/medium-electric-pole@24,24 medium-electric-pole 24,24
 e line/medium-electric-pole@28,30 medium-electric-pole 28,30
 e line/medium-electric-pole@3,19 medium-electric-pole 3,19
 e line/medium-electric-pole@31,37 medium-electric-pole 31,37
-e line/medium-electric-pole@34,44 medium-electric-pole 34,44
 e line/medium-electric-pole@40,46 medium-electric-pole 40,46
 e line/medium-electric-pole@45,47 medium-electric-pole 45,47
 e line/medium-electric-pole@46,47 medium-electric-pole 46,47
 e line/medium-electric-pole@46,52 medium-electric-pole 46,52
 e line/medium-electric-pole@46,58 medium-electric-pole 46,58
 e line/medium-electric-pole@52,48 medium-electric-pole 52,48
+e pad/cargo-landing-pad@18,42 cargo-landing-pad 18,42 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"space-science-pack","quality":"normal","comparator":"=","count":200}]}]}'
+e pad/fast-inserter@22,42 fast-inserter 22,42 W
+e pad/medium-electric-pole@22,41 medium-electric-pole 22,41
+e pad/medium-electric-pole@28,42 medium-electric-pole 28,42
+e pad/medium-electric-pole@34,44 medium-electric-pole 34,44
+e pad/passive-provider-chest@23,42 passive-provider-chest 23,42
 e port1/roboport@-23,54 roboport -23,54
 e port2/roboport@33,47 roboport 33,47
 e port3/roboport@-41,4 roboport -41,4

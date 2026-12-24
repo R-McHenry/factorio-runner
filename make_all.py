@@ -6,7 +6,7 @@ L.line((4, 3), (9, -7), tag="line", step=8); L.line((9, -7), (14, -7), tag="line
 LATE = ("chemical-plant", "assembling-machine-2")
 def early(k, e):
     """What stands before the white ring: not its machines, nor the crackers and the lubricant plant."""
-    return not k.startswith("white") and not (e["tag"] == "oil" and e["name"] in LATE and (e["x"] < -50 or e["y"] < -13))
+    return not k.startswith(("white", "pad", "core.far", "core.more")) and not (e["tag"] == "oil" and e["name"] in LATE and (e["x"] < -50 or e["y"] < -13))
 def recipes(new):
     for e in L.e.values():
         if e["name"] == "oil-refinery": e["raw"] = e["raw"].replace("recipe=advanced-oil-processing", "recipe=" + new).replace("recipe=basic-oil-processing", "recipe=" + new)

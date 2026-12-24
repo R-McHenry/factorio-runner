@@ -16,7 +16,7 @@ D = {(0, -1): "N", (1, 0): "E", (0, 1): "S", (-1, 0): "W"}
 SIZE = {}
 for n in "assembling-machine-1 assembling-machine-2 assembling-machine-3 lab electric-mining-drill chemical-plant electric-furnace solar-panel storage-tank beacon pumpjack centrifuge".split(): SIZE[n] = (3, 3)
 SIZE.update({"stone-furnace": (2, 2), "steel-furnace": (2, 2), "roboport": (4, 4), "burner-mining-drill": (2, 2), "gun-turret": (2, 2),
-             "accumulator": (2, 2), "laser-turret": (2, 2), "substation": (2, 2), "big-electric-pole": (2, 2), "oil-refinery": (5, 5), "rocket-silo": (9, 9), "radar": (3, 3), "decider-combinator": (1, 2), "arithmetic-combinator": (1, 2)})
+             "accumulator": (2, 2), "laser-turret": (2, 2), "substation": (2, 2), "big-electric-pole": (2, 2), "oil-refinery": (5, 5), "rocket-silo": (9, 9), "cargo-landing-pad": (8, 8), "radar": (3, 3), "decider-combinator": (1, 2), "arithmetic-combinator": (1, 2)})
 REACH = {"small-electric-pole": 7.5, "medium-electric-pole": 9, "big-electric-pole": 32, "substation": 18}
 SUPPLY = {"small-electric-pole": 2, "medium-electric-pole": 3, "big-electric-pole": 2, "substation": 9}
 
@@ -43,7 +43,8 @@ def eats(recipe):
         from fk.api import Catalog
         _cat = Catalog.load()
     return [i["name"] for i in _cat.recipe(recipe)["ingredients"] if i["type"] == "item"]
-PACKS = ["automation-science-pack", "logistic-science-pack", "chemical-science-pack", "military-science-pack", "space-science-pack"]
+PACKS = ["automation-science-pack", "logistic-science-pack", "chemical-science-pack", "space-science-pack"]
+PACKS2 = ["production-science-pack", "utility-science-pack", "military-science-pack", "metallurgic-science-pack", "electromagnetic-science-pack"]
 def js(v): return json.dumps(v, separators=(",", ":"))
 def cond(item, cmp, n, typ="item"): return {"first_signal": {"name": item, "type": typ}, "comparator": cmp, "constant": n}
 def filt(items): return [{"index": i + 1, "name": n, "quality": "normal", "comparator": "="} for i, n in enumerate(items)]
@@ -204,7 +205,7 @@ class Ring:
     def labs(s, side, u, n=3, tag="labs", kind="inserter"):
         out, inn = s.dirs(side)
         for i in range(n):
-            s.hand(*s.place(side, u, 1 + 4 * i), inn, kind, items=PACKS, tag=tag); s.l.put("lab", *s.place(side, u, 3 + 4 * i), tag=f"{s.name}.{tag}")
+            s.hand(*s.place(side, u, 1 + 4 * i), inn, kind, items=PACKS if i == 0 else None, tag=tag); s.l.put("lab", *s.place(side, u, 3 + 4 * i), tag=f"{s.name}.{tag}")
     def burner(s, side, u, tag="burners"):
         """A burner drill on cells u..u+1, v=1..2, dropping on the belt."""
         out, inn = s.dirs(side); a, b = s.place(side, u, 1), s.place(side, u + 1, 2); x0, y0 = min(a[0], b[0]), min(a[1], b[1])

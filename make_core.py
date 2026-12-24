@@ -50,15 +50,21 @@ R.pole(GX + 1, 64);
 R.labs(to, -39, 3); R.labs(to, -35, 3); R.pole(-37, 9)
 # nine more labs, each fed by the one before it
 for y in (19, 15, 11):
-    for x in (-31, -27, -23): R.hand(x - 2, y, "W", items=PACKS, tag="more"); L.put("lab", x, y, tag="core.more")
+    for x in (-31, -27, -23): R.hand(x - 2, y, "W", tag="more"); L.put("lab", x, y, tag="core.more")
 for x in (-29, -25):
     for y in (17, 13): R.pole(x, y)
 R.pole(-33, 17); R.pole(-33, 13)
+for x in (-40, -34): R.hand(x, YT - 1, "S", items=PACKS2, tag="more")
 # what robots bring
 if '--opening' in sys.argv:
     for k, (it, n, lim) in enumerate([("coal", 100, 80), ("coal", 100, 80)]): R.ask(li, -37 + k, it, n, lim)
     for k, (it, n, lim) in enumerate([("iron-plate", 50, 150), ("copper-plate", 50, 100), ("copper-ore", 50, 60), ("iron-ore", 50, 100)]): R.ask(ui, -33 + (0 if k < 0 else k + 2), it, n, lim, tag="lend")
     R.ask(eo, 36, "stone", 50, 30); R.ask(li, -33, "transport-belt", 5, 6, tag="lend"); R.limits["transport-belt"] = 14
+# packs that come from orbit and from the white ring: robots bring them to the pole rows
+if "--opening" not in sys.argv:
+    for p, it in ((47, "space-science-pack"), (54, "production-science-pack"), (61, "utility-science-pack")): R.ask(eo, p, it, 20, 14, tag="far")
+    L.put("cargo-landing-pad", 18, 42, tag="pad", request_filters={"sections": [{"index": 1, "filters": [dict(f, count=200) for f in filt(["space-science-pack"])]}]})
+    L.put("fast-inserter", 22, 42, "W", tag="pad"); L.put("passive-provider-chest", 23, 42, tag="pad"); L.line((22, 41), (34, 44), tag="pad")
 # the guard, once circuit networks are known. Its parts are made on the ring; two hands tap them off for the robots
 if "--opening" not in sys.argv:
     R.asm(ui, -32, "decider-combinator", limit=6, second=True); R.asm(ui, -29, "constant-combinator", limit=6, second=True)
@@ -88,7 +94,7 @@ if __name__ == "__main__":
     L.write("ports", port)
     if "--opening" not in sys.argv: port = None
     a = L.write("core_a" if port else "core_unused", lambda k, e: not machine(e) and not (e["tag"] == "core.labs" and e["y"] < 21) and not (e["tag"] == "core.smelt" and (-41 >= e["x"] and e["y"] < 58 or e["x"] > -34 and e["y"] > 28 and e["y"] < 60)) and not any(t in k for t in later) and not k.startswith(("port", "line", "stands")) or "electric-pole" in e["name"]); print("first:", dict(a))
-    b = L.write("core_o" if "--opening" in sys.argv else "core_b", lambda k, e: e["tag"] not in ("core.burners", "core.guard", "core.more") and not machine(e)); print("then:", dict(b))
+    b = L.write("core_o" if "--opening" in sys.argv else "core_b", lambda k, e: e["tag"] not in ("core.burners", "core.guard", "core.more", "core.far", "pad") and not machine(e)); print("then:", dict(b))
     if GUARD: L.write("core_g", lambda k, e: e["tag"] != "core.burners"); sys.exit()
     for n in ("stone-furnace" if "--opening" in sys.argv else "steel-furnace", "iron-gear-wheel", "copper-cable", "electronic-circuit", "lab", "automation-science-pack", "assembling-machine-1", "inserter", "transport-belt", "electric-mining-drill", "red2", "red3", "gear2", "cable2", "circuit2", "green1", "green2", "green3", "green4", "medium-electric-pole", "fast-inserter", "iron-stick") + (() if "--opening" in sys.argv else ("decider-combinator", "constant-combinator")):
         if port is None and os.path.exists(f"{OUT}/m_{n}.fkp") and n not in ("steel-furnace", "decider-combinator", "constant-combinator"): continue
