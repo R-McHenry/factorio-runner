@@ -4,7 +4,7 @@
 F=$1; P=$2; cd "$(dirname $0)/.."; S="--sim --folder $F"; X="@0,-55 --name rocket-silo --inventory rocket_silo_attached_cargo_unit"
 g() { f=$1; shift; python -m fk game $S --file $f "$@"; }
 g challenge/lua/ship.lua auto=no
-python -m fk carry iron-plate 1000 out $X $S
+# (whatever an earlier try left aboard: `fk carry ITEM N out`)
 g fk/library/platform.lua create name=$P planet=vulcanus | cut -c1-120
 python -m fk carry space-platform-starter-pack 1 in $X $S
 for i in $(seq 40); do g fk/library/platform.lua launch name=$P x=0 y=-55 | tee /tmp/l.out | grep -q '"ok":true' && break; sleep 0.5; done; cut -c1-160 /tmp/l.out

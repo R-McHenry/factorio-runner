@@ -43,8 +43,13 @@ e fuel241 pipe -15,54
 e fuel242 pipe-to-ground -14,54 W
 e fuel243 pipe-to-ground -9,54 E
 e fuel244 pipe -8,54
+e fuel245 medium-electric-pole -3,63
+e fuel246 medium-electric-pole -3,71
 e c16 medium-electric-pole -9,59
-e c17 medium-electric-pole -16,64
+e oilpw1 medium-electric-pole 0,59
 w 0 copper fuel28 c16
+w 0 copper fuel245 oilpw1
+w 0 copper fuel245 fuel28
+w 0 copper fuel246 fuel216
+w 0 copper fuel245 c16
 w 0 copper fuel216 fuel28
-w 0 copper fuel28 c17

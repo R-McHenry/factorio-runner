@@ -304,8 +304,8 @@ polechain(h, (-9, 41), (-7, 44)); h.write()
 # -- 14c: the silo, its chest, and a foundry beside it that casts low density structures out of both metals
 h = site.layer("silo")
 h.add("rocket-silo", 0, -55, use_transitional_requests="true")
-h.add("requester-chest", 0, -49, **requests({"processing-unit": 20, "rocket-fuel": 20, "plastic-bar": 60}))
-h.add("fast-inserter", 0, -50, "S", **filters(["processing-unit", "rocket-fuel"])); h.add("inserter", -1, -49, "E", **filters(["plastic-bar"])); h.add("fast-inserter", -3, -50, "S")
+h.add("requester-chest", 0, -49, **requests({"processing-unit": 20, "rocket-fuel": 20, "plastic-bar": 60, "low-density-structure": 20}))
+h.add("fast-inserter", 0, -50, "S", **filters(["processing-unit", "rocket-fuel", "low-density-structure"])); h.add("inserter", -1, -49, "E", **filters(["plastic-bar"])); h.add("fast-inserter", -3, -50, "S")
 h.add("foundry", -4, -47, "N", recipe="casting-low-density-structure")
 h.add("inserter", -7, -48, "E", **below("low-density-structure", 400)); h.add("passive-provider-chest", -8, -48)
 h.pipe(-22, -43, -12, -43); h.pipe(-11, -43, -6, -43); h.line("pipe", -5, -43, -5, -44)
@@ -414,4 +414,9 @@ def fuel2(X, Y):
         h.pole(X + 2, y + k)
     h.line("pipe", X - 1, Y, X + 9, Y)
     return h
-h = fuel2(-10, 67); h.line("pipe", -7, 51, -6, 51); h.line("pipe", -8, 50, -7, 50); h.add("pipe-to-ground", -8, 51, "N"); h.add("pipe-to-ground", -8, 53, "S"); main(h, way(site, (-12, 67), (-8, 54), fluid=True)); polechain(h, (-9, 59), (-8, 63)); polechain(h, (-8, 63), (-8, 71)); h.write()
+h = fuel2(-10, 67); h.line("pipe", -7, 51, -6, 51); h.line("pipe", -8, 50, -7, 50); h.add("pipe-to-ground", -8, 51, "N"); h.add("pipe-to-ground", -8, 53, "S"); main(h, way(site, (-12, 67), (-8, 54), fluid=True)); polechain(h, (-9, 59), (-8, 63)); polechain(h, (-8, 63), (-8, 71)); h.pole(-3, 63); h.pole(-3, 71); h.write()
+# -- 23: calcite for the robots (the steam plant eats it), off the belt to the second metal works: the far chest at 151,79 ran dry and the turbines stopped
+h = site.layer("caltap"); h.add("inserter", -78, 36, "W", **filters(["calcite"])); h.add("passive-provider-chest", -77, 36); h.add("fast-inserter", -78, 34, "W", **filters(["calcite"])); h.add("passive-provider-chest", -77, 34)
+h.pole(-77, 35); polechain(h, (-59, 40), (-77, 35)); h.write()
+# -- 24: calcite in earnest: the first drills stood on the edge of the field and dug it out in thirty hours
+c = site.layer("calc2"); drills(c, 161, 7, 90, 0); c.belt([(181, 90), (159, 90)]); c.write()

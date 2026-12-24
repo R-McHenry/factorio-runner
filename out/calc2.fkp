@@ -1,0 +1,60 @@
+fkp 3 calc2
+e calc21 electric-mining-drill 161,88 S
+e calc22 electric-mining-drill 161,92
+e calc23 electric-mining-drill 164,88 S
+e calc24 electric-mining-drill 164,92
+e calc25 electric-mining-drill 167,88 S
+e calc26 electric-mining-drill 167,92
+e calc27 electric-mining-drill 170,88 S
+e calc28 electric-mining-drill 170,92
+e calc29 electric-mining-drill 173,88 S
+e calc210 electric-mining-drill 173,92
+e calc211 electric-mining-drill 176,88 S
+e calc212 electric-mining-drill 176,92
+e calc213 electric-mining-drill 179,88 S
+e calc214 electric-mining-drill 179,92
+e calc215 medium-electric-pole 162,86
+e calc216 medium-electric-pole 162,94
+e calc217 medium-electric-pole 168,86
+e calc218 medium-electric-pole 168,94
+e calc219 medium-electric-pole 174,86
+e calc220 medium-electric-pole 174,94
+e calc221 medium-electric-pole 180,86
+e calc222 medium-electric-pole 180,94
+e calc223 transport-belt 181,90 W
+e calc224 transport-belt 180,90 W
+e calc225 transport-belt 179,90 W
+e calc226 transport-belt 178,90 W
+e calc227 transport-belt 177,90 W
+e calc228 transport-belt 176,90 W
+e calc229 transport-belt 175,90 W
+e calc230 transport-belt 174,90 W
+e calc231 transport-belt 173,90 W
+e calc232 transport-belt 172,90 W
+e calc233 transport-belt 171,90 W
+e calc234 transport-belt 170,90 W
+e calc235 transport-belt 169,90 W
+e calc236 transport-belt 168,90 W
+e calc237 transport-belt 167,90 W
+e calc238 transport-belt 166,90 W
+e calc239 transport-belt 165,90 W
+e calc240 transport-belt 164,90 W
+e calc241 transport-belt 163,90 W
+e calc242 transport-belt 162,90 W
+e calc243 transport-belt 161,90 W
+e calc244 transport-belt 160,90 W
+e calc245 transport-belt 159,90 W
+e feed29 medium-electric-pole 158,86
+e feed210 medium-electric-pole 158,94
+w 0 copper calc215 feed29
+w 0 copper calc216 feed210
+w 0 copper calc217 calc215
+w 0 copper calc218 calc216
+w 0 copper calc219 calc217
+w 0 copper calc220 calc218
+w 0 copper calc221 calc219
+w 0 copper calc222 calc220
+w 0 copper calc216 calc215
+w 0 copper calc218 calc217
+w 0 copper calc220 calc219
+w 0 copper calc222 calc221
