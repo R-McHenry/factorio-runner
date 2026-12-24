@@ -59,14 +59,16 @@ def space_file(name, ents, wires=()):
     # the whole paste as one Lua file: fk's own paste lays floor under a collector's mouth, and the game then refuses the collector
     from fk.layout import text, blueprint
     from fk.game.write import _anchor
-    lay = text.loads('\n'.join(L + body) + '\n', name); bp = blueprint.encode(blueprint.to_blueprint(lay, CAT)); (_, (ax, ay)) = _anchor(lay, CAT)
+    lay = text.loads('\n'.join(L + [b for b in body if ' asteroid-collector ' not in b]) + '\n', name); bp = blueprint.encode(blueprint.to_blueprint(lay, CAT)); (_, (ax, ay)) = _anchor(lay, CAT)
+    cols = ', '.join('{%s, %s, %d, "%s"}' % (*W.center(dict(cells=[tuple(c) for c in CAT.cells(n, (x, y), IDX[d])])), IDX[d], a['chunk-filter'][0]['name']) for n, x, y, d, a in ents if n == 'asteroid-collector')
     ctr = [W.center(dict(cells=[tuple(c) for c in CAT.cells(n, (x, y), IDX[d])])) for n, x, y, d, a in ents if n not in ('asteroid-collector', 'thruster')]; mx = min(c[0] for c in ctr); my = min(c[1] for c in ctr)
     open(os.path.join(HERE, 'lua', name + '.lua'), 'w').write(
         f'-- {name} as ghosts on a platform whose floor stands: surface=NAME\nlocal s = game.surfaces[ARGS.kv.surface] local i = game.create_inventory(1) i.insert("blueprint") i[1].import_stack("{bp}")\n'
         f'local function put(x, y) return i[1].build_blueprint{{surface = s, force = "player", position = {{x, y}}, build_mode = defines.build_mode.forced, skip_fog_of_war = false}} end\n'
-        f'local ax, ay = {ax}, {ay} local g = put(ax, ay) local mx, my = 1e9, 1e9 for _, e in pairs(g) do if e.ghost_name ~= "asteroid-collector" and e.ghost_name ~= "thruster" then mx = math.min(mx, e.position.x) my = math.min(my, e.position.y) end end\n'
-        f'local dx, dy = {mx} - mx, {my} - my if dx ~= 0 or dy ~= 0 then for _, e in pairs(g) do if e.valid then e.destroy() end end g = put(ax + dx, ay + dy) end\n'
-        f'i.destroy() rcon.print("ghosts " .. #g .. " of {len(ents)}, moved " .. dx .. "," .. dy)\n')
+        f'local ax, ay, g, say = {ax}, {ay}, nil, "" for k = 1, 5 do g = put(ax, ay) local mx, my = 1e9, 1e9 for _, e in pairs(g) do if e.ghost_name ~= "asteroid-collector" and e.ghost_name ~= "thruster" then mx = math.min(mx, e.position.x) my = math.min(my, e.position.y) end end\n'
+        f'local dx, dy = {mx} - mx, {my} - my say = say .. " " .. dx .. "," .. dy if #g == 0 or (dx == 0 and dy == 0) then break end for _, e in pairs(g) do if e.valid then e.destroy() end end ax = ax + dx ay = ay + dy end\n'
+        f'local cs = {{{cols}}} for _, c in pairs(cs) do local e = s.create_entity{{name = "entity-ghost", inner_name = "asteroid-collector", position = {{c[1], c[2]}}, direction = c[3], force = "player"}} if e then e.set_filter(1, c[4]) say = say .. " collector" end end\n'
+        f'i.destroy() rcon.print("ghosts " .. #g .. " of {len(ents)}, moves" .. say)\n')
 def chunk(k): return {'chunk-filter': [{"index": 1, "name": k + '-asteroid-chunk'}]}
 def station():
     F = lambda *n: filt(*n)
