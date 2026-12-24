@@ -1,7 +1,7 @@
 """Stage 10: silo.plan (from town_stands): the raft's third trip (engines, plastic, fuel), a silo made and set on Vulcanus, and the first load the other way."""
 from make_growth import *
 HUBV = (113, 38)
-S3 = {"electric-engine-unit": 210, "plastic-bar": 600, "rocket-fuel": 110, "advanced-circuit": 100, "lubricant-barrel": 3, "refined-concrete": 100}
+S3 = {"electric-engine-unit": 200, "plastic-bar": 600, "rocket-fuel": 60, "advanced-circuit": 100, "refined-concrete": 100, "assembling-machine-2": 8, "lab": 7, "requester-chest": 4, "passive-provider-chest": 4, "inserter": 26, "roboport": 1}
 BACK = {"foundry": 3, "calcite": 200}
 def vbox(side, c=HUBV):
     x, y = c; return {"E": (x + 1, y - 1, x + 4, y + 1), "W": (x - 4, y - 1, x - 1, y + 1), "S": (x - 1, y + 1, x + 1, y + 4), "N": (x - 1, y - 4, x + 1, y - 1)}[side]
@@ -16,8 +16,11 @@ def trip(asks, label, rounds=1750):
     h = " and ".join(f"have {k} >= {v}" for k, v in asks.items())
     return [f"[ when {h}", f"  {label}: game --file lua/ask.lua hub=raft least=1 {kv(asks)}", f"  game --file lua/route.lua name=raft nauvis:{ABOARD(asks)},firearm-magazine>{rounds} vulcanus:quiet>36000", "]",
             f"on un{label} repeat 1m when done {label} do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods={','.join(asks)}"]
+st = Draw("s_"); st.put("s", "inserter", 79, -41, "S", only_("sulfur") + " " + limit_attr("sulfur", 800)); st.put("s", "storage-chest", 79, -42); save(st.layout(), "sulfur_tap")
 if __name__ == "__main__":
-    plan = ["# Stage 10 (written by make_silo.py): the third trip and a silo on Vulcanus.", "from town_stands", "game --file lua/ask.lua hub=raft", "research military-2",
+    plan = ["# Stage 10 (written by make_silo.py): the third trip and a silo on Vulcanus.", "from town_stands", "game --file lua/ask.lua hub=raft", "research military-2", "paste out/sulfur_tap.fkp @0,0 ghosts",
+     "[ at +5s"] + job(5, "S", "requester-chest", 6, {}, base5) + job(5, "S", "passive-provider-chest", 6, {}, base5) + ["  game --file lua/now.lua", "]",
+     "[ at +5s"] + job(7, "W", "roboport", 2, {"iron-gear-wheel": 45, "advanced-circuit": 45}, A7) + ["  game --file lua/now.lua", "]",
      vpad("silo_pad", S3).strip()] + trip(S3, "third") + \
      ["# the spider throws out the stone and ore it carries (the town's robots take them) and goes round again for the rocks it had no room for",
       "[ game --file spider.lua go 128,34", "  at +10s", "  game --file spider.lua trash stone iron-ore copper-ore", "  at +15m"] + \

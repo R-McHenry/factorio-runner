@@ -1,0 +1,4 @@
+fkp 3 flat
+cover w
+e +w/s_s_0 inserter 79,-41 S connect_to_logistic_network=true filters='[{"index":1,"name":"sulfur","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"sulfur"},"comparator":"<","constant":800}' use_filters=true
+e +w/s_s_1 storage-chest 79,-42

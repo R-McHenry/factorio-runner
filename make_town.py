@@ -29,7 +29,7 @@ d.put("c", "roboport", 122, 38); d.put("c", "roboport", 171, 41); d.put("c", "st
 SIL = (108, 26)
 d.put("silo", "rocket-silo", *SIL, attrs="recipe=rocket-part use_transitional_requests=true")
 d.put("silo", RQ, 108, 32, attrs=asks_attr({"low-density-structure": 20, "processing-unit": 20, "rocket-fuel": 20})); d.put("silo", "fast-inserter", 108, 31, "S")
-EXTRA = {"refined-concrete": 100, "lubricant-barrel": 2, "steel-plate": 200, "electronic-circuit": 150, "logistic-robot": 30, "construction-robot": 3, "carbon": 200}
+EXTRA = {"refined-concrete": 100, "lubricant-barrel": 2, "steel-plate": 100, "electronic-circuit": 150, "logistic-robot": 30, "construction-robot": 3, "carbon": 200}
 FIRST = {"cargo-landing-pad": 1, "roboport": 1, "inserter": 1, "medium-electric-pole": 8}      # what the spider sets by hand; the rest the pad asks for itself
 G2 = json.load(open(os.path.join(OUT, "town_goods.json"))) if os.path.exists(os.path.join(OUT, "town_goods.json")) else EXTRA
 d.put("pad", "cargo-landing-pad", 164, 24, attrs=asks_attr(G2))      # it snaps to even tiles

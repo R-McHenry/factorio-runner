@@ -2,12 +2,34 @@
 from town_stands
 game --file lua/ask.lua hub=raft
 research military-2
-paste out/silo_pad.fkp @0,0 ghosts force on vulcanus
-[ when have electric-engine-unit >= 210 and have plastic-bar >= 600 and have rocket-fuel >= 110 and have advanced-circuit >= 100 and have lubricant-barrel >= 3 and have refined-concrete >= 100
-  third: game --file lua/ask.lua hub=raft least=1 electric-engine-unit=210 plastic-bar=600 rocket-fuel=110 advanced-circuit=100 lubricant-barrel=3 refined-concrete=100
-  game --file lua/route.lua name=raft nauvis:electric-engine-unit>209,plastic-bar>599,rocket-fuel>109,advanced-circuit>99,lubricant-barrel>2,refined-concrete>99,firearm-magazine>1750 vulcanus:quiet>36000
+paste out/sulfur_tap.fkp @0,0 ghosts
+[ at +5s
+  decon 25,14,27,17
+  at +40s
+  request @26,13 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 pipe=40 stone-brick=20 steel-chest=10 advanced-circuit=10 assembling-machine-1=4
+  paste out/job_h5s_requester-chest.fkp @0,0 ghosts
+  when have requester-chest >= 6
+  decon 25,14,27,17
+  at +40s
+  request @26,13 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 pipe=40 stone-brick=20 steel-chest=10 advanced-circuit=10 assembling-machine-1=4
+  paste out/job_h5s_passive-provider-chest.fkp @0,0 ghosts
+  when have passive-provider-chest >= 6
+  game --file lua/now.lua
 ]
-on unthird repeat 1m when done third do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=electric-engine-unit,plastic-bar,rocket-fuel,advanced-circuit,lubricant-barrel,refined-concrete
+[ at +5s
+  decon -54,-37,-51,-35
+  at +40s
+  request @-50,-36 requester-chest copper-plate=120 steel-plate=100 plastic-bar=30 copper-cable=80 iron-gear-wheel=45 advanced-circuit=45
+  paste out/job_h7w_roboport.fkp @0,0 ghosts
+  when have roboport >= 2
+  game --file lua/now.lua
+]
+paste out/silo_pad.fkp @0,0 ghosts force on vulcanus
+[ when have electric-engine-unit >= 200 and have plastic-bar >= 600 and have rocket-fuel >= 60 and have advanced-circuit >= 100 and have refined-concrete >= 100 and have assembling-machine-2 >= 8 and have lab >= 7 and have requester-chest >= 4 and have passive-provider-chest >= 4 and have inserter >= 26 and have roboport >= 1
+  third: game --file lua/ask.lua hub=raft least=1 electric-engine-unit=200 plastic-bar=600 rocket-fuel=60 advanced-circuit=100 refined-concrete=100 assembling-machine-2=8 lab=7 requester-chest=4 passive-provider-chest=4 inserter=26 roboport=1
+  game --file lua/route.lua name=raft nauvis:electric-engine-unit>199,plastic-bar>599,rocket-fuel>59,advanced-circuit>99,refined-concrete>99,assembling-machine-2>7,lab>6,requester-chest>3,passive-provider-chest>3,inserter>25,roboport>0,firearm-magazine>1750 vulcanus:quiet>36000
+]
+on unthird repeat 1m when done third do game --file lua/unload.lua platform=raft over=vulcanus home=nauvis x=150 y=21 first=pipe:1 goods=electric-engine-unit,plastic-bar,rocket-fuel,advanced-circuit,refined-concrete,assembling-machine-2,lab,requester-chest,passive-provider-chest,inserter,roboport
 # the spider throws out the stone and ore it carries (the town's robots take them) and goes round again for the rocks it had no room for
 [ game --file spider.lua go 128,34
   at +10s
