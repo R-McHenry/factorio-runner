@@ -43,7 +43,14 @@ def engine(h, n, x0, y0):
 P3, S3, E3 = "productivity-module-3", "speed-module-3", "efficiency-module-3"
 RKT, RND, MAG = "explosive-rocket", "railgun-ammo", "firearm-magazine"
 def beacon(h, x, y, kind=((S3, 2),)): h.put("beacon", x, y, mods=list(kind))
-def made(h, name, x, y, recipe, mods, d=N, **k): h.put(name, x, y, d, recipe=recipe, recipe_quality="normal", mods=mods, **k)
+ENDS = {"iron-ore-melting": [("iron", [(-1, -3), (1, -3)])], "copper-ore-melting": [("copper", [(-1, -3), (1, -3)])], "casting-iron": [("iron", [(-1, 3), (1, 3)])], "casting-steel": [("iron", [(-1, 3), (1, 3)])],
+        "casting-copper-cable": [("copper", [(-1, 3), (1, 3)])], "cryo": [("water", [(-2, 3), (0, 3), (2, 3)])], "fluoroketone-cooling": [("hot", [(-2, 3), (0, 3), (2, 3)]), ("cold", [(-2, -3), (0, -3), (2, -3)])],
+        "coal-synthesis": [("water", [(-1, -2), (1, -2)])], "explosives": [("water", [(-1, -2), (1, -2)])], "ice-melting": [("water", [(-1, 2), (1, 2)])],
+        "advanced-thruster-fuel": [("water", [(-1, -2), (1, -2)]), ("fuel", [(-1, 2), (1, 2)])], "advanced-thruster-oxidizer": [("water", [(-1, -2), (1, -2)]), ("ox", [(-1, 2), (1, 2)])]}
+def made(h, name, x, y, recipe, mods, d=N, **k):
+    """a machine with its recipe; gives back its pipe ends by fluid"""
+    h.put(name, x, y, d, recipe=recipe, recipe_quality="normal", mods=mods, **k); w, t = SIZE[name]
+    return {f: h.ports(x, y, w, t, d, f, c) for f, c in ENDS.get("cryo" if name[:4] == "cryo" and recipe == "explosives" else recipe, [])}
 LIMIT = {"iron-ore": 1000, "copper-ore": 300, "carbon": 1000, "sulfur": 1000, "ice": 600, "calcite": 400, RND: 300, RKT: 1500, MAG: 1500}
 def crusher(h, x, y, up, kind, gives, dump=()):
     """an advanced crusher (2 wide, 3 high) with its top left at x,y between a chunk belt and the product belt. up: the chunk belt is above it.
@@ -57,44 +64,57 @@ def crusher(h, x, y, up, kind, gives, dump=()):
     for i, g in enumerate(dump): h.hand(x + 2, y + 2 * i, E, g, (g, ">", LIMIT[g] - 100))
 def works(h):
     # ---- catching: collectors in the pocket west of the works, mouths west. chunk belts: carbon above (y -6), metal and oxide a lane each below (y 6)
-    for y, k in ((-9, "carbonic"), (-6, "carbonic"), (-3, "carbonic"), (0, "metallic"), (3, "metallic"), (6, "oxide"), (9, "oxide")):
+    for y, k in ((-9, "carbonic"), (-6, "carbonic"), (-3, "carbonic"), (0, "metallic"), (3, "metallic"), (6, "oxide")):
         h.put("asteroid-collector", -22, y, W, **{"chunk-filter": [dict(index=1, name=k + "-asteroid-chunk")]}); h.hand(-19, y + 1, E)
     h.belt((-18, -8), (-18, -7)); h.belt((-18, -1), (-18, -5)); h.belt((-18, -6), (-13, -6))
-    h.belt((-18, 1), (-18, 5)); h.belt((-18, 10), (-18, 7)); h.belt((-18, 6), (-13, 6))
+    h.belt((-18, 1), (-18, 5)); h.belt((-18, 8), (-18, 7)); h.belt((-18, 6), (-13, 6))
     # ---- crushing: product belt y 0 runs east to the hub's west side
     crusher(h, -17, -4, True, "carbonic", ("carbon", "sulfur"), ("carbon",)); crusher(h, -13, -4, True, "carbonic", ("carbon", "sulfur"), ("carbon",))
     crusher(h, -17, 2, False, "metallic", ("iron-ore", "copper-ore"), ("copper-ore", "iron-ore")); crusher(h, -13, 2, False, "oxide", ("ice", "calcite"), ("calcite", "ice"))
     h.belt((-17, 0), (-6, 0), (-6, 3))
     for y in range(4): h.hand(-5, y, E)
     for x in (-17, -14, -11): beacon(h, x, -9); beacon(h, x, 7)
-    # ---- store
-    h.put("cargo-bay", -8, -4); h.put("cargo-bay", -9, -8)
+    P = {}
+    # ---- fuel and oxidizer, off the product belt
+    P["ox"] = made(h, "chemical-plant", -9, -4, "advanced-thruster-oxidizer", [(P3, 3)]); h.hand(-8, -1, N, ("iron-ore", "calcite"))
+    P["fu"] = made(h, "chemical-plant", -9, 2, "advanced-thruster-fuel", [(P3, 3)]); h.hand(-8, 1, S, ("carbon", "calcite"))
+    h.put("cargo-bay", -6, -8)
     # ---- water, coal, explosives (east)
-    made(h, "chemical-plant", 2, -8, "ice-melting", [(P3, 3)]); h.hand(3, -5, N, "ice"); beacon(h, 5, -7); beacon(h, 8, -7); beacon(h, 11, -7)
-    made(h, "cryogenic-plant", 5, -4, "explosives", [(P3, 8)]); h.hand(4, -1, E, "sulfur")
-    made(h, "chemical-plant", 5, 2, "coal-synthesis", [(P3, 3)]); h.hand(4, 2, E, "carbon"); h.hand(4, 3, E, "sulfur"); h.hand(6, 1, N, "coal"); beacon(h, 8, 1); beacon(h, 8, 4)
+    P["ice"] = made(h, "chemical-plant", 2, -8, "ice-melting", [(P3, 3)]); h.hand(3, -5, N, "ice"); beacon(h, 5, -7); beacon(h, 8, -7); beacon(h, 11, -7)
+    P["exp"] = made(h, "cryogenic-plant", 5, -4, "explosives", [(P3, 8)], E); h.hand(4, -1, E, "sulfur")
+    P["coal"] = made(h, "chemical-plant", 5, 2, "coal-synthesis", [(P3, 3)]); h.hand(4, 2, E, "carbon"); h.hand(4, 3, E, "sulfur"); h.hand(6, 1, N, "coal"); beacon(h, 8, 1); beacon(h, 8, 4)
     h.hand(10, -4, E, "explosives"); h.hand(10, -3, E, "explosives")
     # ---- rounds: X (explosives east lane, rounds west lane) runs south past five assemblers, SC (steel and cable) comes up from the south
     for i in range(5):
         y = -4 + 3 * i; made(h, "assembling-machine-3", 13, y, RND, [(S3, 4)]); beacon(h, 18, y)
         h.hand(12, y, E, "explosives"); h.hand(12, y + 2, W, RND, (RND, "<", LIMIT[RND])); h.hand(16, y, W); h.hand(16, y + 1, W)
-    h.belt((11, -4), (11, 11)); h.belt((17, 17), (17, -4))
+    h.belt((11, -4), (11, 11)); h.belt((14, 17), (17, 17), (17, -4))
     h.put("turbo-splitter", 10, 12, S, "normal", filter=dict(name=RND, quality="normal", comparator="="), output_priority="right")
-    h.belt((10, 13), (10, 13, W)); h.belt((9, 13), (9, 11), (3, 11), (3, 10)); h.belt((3, 10), (0, 10)) if False else None
+    h.belt((10, 13), (10, 13, W)); h.belt((9, 13), (9, 10), (0, 10))
     h.belt((11, 13), (11, 16), (-22, 16))                      # Z: explosives on its south lane, plates on its north lane
-    # ---- rockets and magazines: Z below, O (what is done) above, seven beacons under Z
-    for x in (-22,): made(h, "assembling-machine-3", x, 12, MAG, [(S3, 4)]); h.hand(x, 15, N, "iron-plate"); h.hand(x + 1, 15, N, "iron-plate"); h.hand(x + 1, 11, N, MAG, (MAG, "<", LIMIT[MAG]))
+    # ---- rockets and magazines: Z below, O (what is done) above, beacons under Z
+    made(h, "assembling-machine-3", -22, 12, MAG, [(S3, 4)]); h.hand(-22, 15, N, "iron-plate"); h.hand(-21, 15, N, "iron-plate"); h.hand(-21, 11, N, MAG, (MAG, "<", LIMIT[MAG]))
     for x in (-19, -8):
         made(h, "assembling-machine-3", x, 12, RKT, [(S3, 4)]); made(h, "assembling-machine-3", x + 4, 12, "rocket", [(S3, 4)]); made(h, "assembling-machine-3", x + 8, 12, RKT, [(S3, 4)])
         h.hand(x + 3, 13, W, "rocket"); h.hand(x + 7, 13, E, "rocket"); h.hand(x + 4, 15, N, "iron-plate"); h.hand(x + 5, 15, N, "explosives")
         for a in (x, x + 8): h.hand(a + 1, 15, N, "explosives"); h.hand(a + 1, 11, N, RKT, (RKT, "<", LIMIT[RKT]))
-    for i in range(8): beacon(h, -22 + 3 * i, 17)
-    h.belt((-22, 10), (-2, 10)); h.belt((3, 10), (0, 10)); h.belt((-1, 10), (-1, 5)); h.hand(-1, 4, N)
+    for x in (-22, -19, -16, -13, -10, -4, -1): beacon(h, x, 17)
+    h.belt((-22, 10), (-2, 10)); h.belt((-1, 10), (-1, 5), (-2, 5)); h.hand(-1, 4, N); h.hand(-2, 4, N)
     # ---- metal: melters at the hub, casters in the south east
     F4 = [(P3, 4)]
-    made(h, "foundry", -7, 5, "iron-ore-melting", F4, N); h.hand(-4, 4, S, "iron-ore"); h.hand(-3, 4, S, "calcite")
-    made(h, "foundry", 0, 5, "copper-ore-melting", F4, N); h.hand(0, 4, S, "copper-ore"); h.hand(1, 4, S, "calcite")
-    beacon(h, 4, 13); beacon(h, 7, 13) if False else None
-    made(h, "foundry", 2, 18, "casting-iron", F4, N); h.hand(3, 17, N, "iron-plate"); h.hand(4, 17, N, "iron-plate"); h.hand(5, 17, N, "iron-plate")
+    P["cu"] = made(h, "foundry", -7, 5, "copper-ore-melting", F4, E); h.hand(-4, 4, S, "copper-ore"); h.hand(-3, 4, S, "calcite")
+    P["fe"] = made(h, "foundry", 0, 5, "iron-ore-melting", F4, E); h.hand(0, 4, S, "iron-ore"); h.hand(1, 4, S, "calcite"); beacon(h, 5, 11)
+    P["plate"] = made(h, "foundry", 2, 18, "casting-iron", F4, S)
+    for x in (2, 4, 6): h.hand(x, 17, N, "iron-plate")
+    P["cable"] = made(h, "foundry", 12, 11, "casting-copper-cable", F4, N); h.hand(14, 16, S, "copper-cable"); h.hand(16, 16, S, "copper-cable"); beacon(h, 18, 11)
+    P["steel"] = made(h, "foundry", 12, 19, "casting-steel", F4, W); h.hand(14, 18, N, "steel-plate"); h.hand(15, 18, N, "steel-plate"); beacon(h, 8, 18); beacon(h, 8, 21); beacon(h, 18, 19)
+    # ---- power: a fusion set lying west to east, its coolant cooled beside it
+    X, Y = -22, 20; h.put("fusion-reactor", X + 5, Y + 1, E); G = []
+    for i in (0, 1): h.put("fusion-generator", X, Y + 3 * i, W); h.put("fusion-generator", X + 11, Y + 3 * i, E)
+    P["cool"] = made(h, "cryogenic-plant", -5, 20, "fluoroketone-cooling", [(S3, 4), (E3, 4)], S)
+    return P
+def lines(h, P, y0):
+    h.join("water", P["ice"]["water"], P["exp"]["water"], P["coal"]["water"], P["ox"]["water"], P["fu"]["water"])
+    h.join("copper", P["cu"]["copper"], P["cable"]["copper"]); h.join("iron", P["fe"]["iron"], P["plate"]["iron"], P["steel"]["iron"])
 if __name__ == "__main__":
-    h = Hull("Dart"); bow(h, -25, 24, -25); works(h); print(h.show())
+    h = Hull("Dart"); bow(h, -25, 24, -25); P = works(h); lines(h, P, 0); print(h.show())

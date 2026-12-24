@@ -8,7 +8,7 @@ SIZE = {"railgun-turret": (3, 5), "rocket-turret": (3, 3), "gun-turret": (2, 2),
         "storage-tank": (3, 3), "turbo-splitter": (2, 1), "pump": (1, 2), "electromagnetic-plant": (4, 4), "accumulator": (2, 2), "solar-panel": (3, 3), "nuclear-reactor": (5, 5)}
 MODS = {"beacon": 1}
 class Hull:
-    def __init__(s, name): s.name, s.ents, s.cell, s.tiles, s.hole = name, [], {}, set(), set(); s.block(-4, -4, 8, 8, "hub"); s.net = {}
+    def __init__(s, name): s.name, s.ents, s.cell, s.tiles, s.hole = name, [], {}, set(), set(); s.block(-4, -4, 8, 8, "hub"); s.net = {}; s.open = {}; s.port = {}; s.spans = {}; s.legs = {}
     def block(s, x, y, w, h, what, floor=True):
         for i in range(x, x + w):
             for j in range(y, y + h):
@@ -56,40 +56,100 @@ class Hull:
     def split(s, x, y, d): return s.put("turbo-splitter", x, y, d, "normal")
     # ---- pipes: cells of one fluid; a pipe may not lie beside another fluid's pipe or a port not its own
     def pipes(s, fluid, cells):
-        for x, y in cells: s.put("pipe", x, y, N, "normal"); s.net[x, y] = fluid
+        for x, y in cells: s.put("pipe", x, y, N, "normal"); s.net[x, y] = fluid; s.open[x, y] = set(STEP)
     def pdive(s, fluid, x, y, d, n):
         """pipe-to-ground pair: mouth at x,y looking back against d, the other n cells on looking along d"""
         dx, dy = STEP[d]; s.floor(min(x, x + n * dx), min(y, y + n * dy), max(x, x + n * dx), max(y, y + n * dy)); s.put("pipe-to-ground", x, y, BACK[d], "normal"); s.put("pipe-to-ground", x + n * dx, y + n * dy, d, "normal"); s.net[x, y] = fluid; s.net[x + n * dx, y + n * dy] = fluid
-    def pipe_route(s, fluid, a, b, ports=(), box=(-30, -40, 30, 60)):
-        """lays pipe from cell a to cell b round what stands; diving where it must. ports: other machines' port cells to keep away from"""
-        def free(c): return c not in s.cell and c not in s.hole
-        def clean(c): return all(s.net.get((c[0] + dx, c[1] + dy), fluid) == fluid for dx, dy in STEP.values()) and c not in ports
-        start = (a, None); Q = [(0, 0, start)]; cost = {start: 0}; came = {}; n = 0
-        ok0 = a in s.net and s.net[a] == fluid
-        while Q:
-            _, c, st = heapq.heappop(Q); (x, y), _m = st
-            if st == (b, None): break
-            for d, (dx, dy) in STEP.items():
-                t = (x + dx, y + dy)
-                mouth = st[1]                                   # leaving a dive's far end only straight on
-                if mouth is not None and mouth != d: continue
-                if free(t) and clean(t) or t == b and (free(t) or s.net.get(t) == fluid):
-                    st2 = (t, None); c2 = c + 1
-                    if c2 < cost.get(st2, 1e9): cost[st2] = c2; came[st2] = (st, "p"); n += 1; heapq.heappush(Q, (c2 + abs(t[0] - b[0]) + abs(t[1] - b[1]), c2, st2))
-                    if free(t):
-                        for L in range(2, 11):
+        s.open[x, y] = {BACK[d]}; s.open[x + n * dx, y + n * dy] = {d}
+        for i in range(n + 1): s.spans.setdefault((x + i * dx, y + i * dy), set()).add(d in (N, S))
+    def ports(s, x, y, w, h, d, fluid, cells):
+        """a machine's own pipe ends: cells are the cells just outside it as measured from its middle when it faces north"""
+        cx, cy = x + w / 2, y + h / 2; out = []
+        for px, py in cells:
+            for _ in range(d // 4): px, py = -py, px
+            c = (int(cx + px - .5), int(cy + py - .5)) if (cx + px - .5) == int(cx + px - .5) else (round(cx + px - .5), round(cy + py - .5))
+            way = [k for k, (dx, dy) in STEP.items() if x <= c[0] + dx < x + w and y <= c[1] + dy < y + h][0]     # from the cell into the machine
+            s.port[c, way] = fluid; out.append((c, way))
+        return out
+    def fits(s, c, dirs, fluid):
+        """may a piece open on these sides stand on c without touching another fluid"""
+        for d in dirs:
+            if s.port.get((c, d), fluid) != fluid: return False
+            n = (c[0] + STEP[d][0], c[1] + STEP[d][1])
+            if n in s.net and BACK[d] in s.open[n] and s.net[n] != fluid: return False
+        return True
+    def join(s, fluid, *ends, box=(-24, -10, 24, 60), new=3.0, avoid=()):
+        """ties machine ends (lists from ports(), or a plain cell) into one net of the fluid, nearest way first; dives where it must"""
+        def cost(c): return 1 if c in s.tiles else new
+        def free(c): return c not in s.cell and c not in s.hole and c not in avoid and box[0] <= c[0] <= box[2] and box[1] <= c[1] <= box[3]
+        ends = list(ends); have = [("cell", c) for c in s.net if s.net[c] == fluid and len(s.open[c]) == 4]
+        if not have:
+            e = ends.pop(0); have = [("port", p) for p in e] if isinstance(e, list) else [("bare", e)]
+        while ends:
+            goals = {}
+            for i, e in enumerate(ends):
+                for p in (e if isinstance(e, list) else [(e, None)]): goals[p[0]] = (i, p[1])
+            Q, best, came, n = [], {}, {}, 0
+            for k, v in have:
+                if k == "port": (c, way) = v; st = ((c[0] + STEP[way][0], c[1] + STEP[way][1]), BACK[way])
+                elif k == "bare": st = (v, None); s.pipes(fluid, [v]) if v not in s.cell else None
+                else: st = (v, None)
+                best[st] = 0; n += 1; Q.append((0, n, st))
+            heapq.heapify(Q); end = None
+            while Q:
+                c0, _, st = heapq.heappop(Q)
+                if c0 > best[st]: continue
+                (x, y), m = st
+                if st in came and (x, y) in goals and (m is None or m == goals[x, y][1]): end = st; break
+                mine, lines, z = set(), set(), st                      # what this very way already stands on
+                while z in came:
+                    prev, how = came[z]; mine.add(z[0])
+                    if how != "p":
+                        mine.add(how[0]); lines |= {(how[0][0] + STEP[how[1]][0] * i, how[0][1] + STEP[how[1]][1] * i, how[1] in (N, S)) for i in range(how[2] + 1)}
+                    z = prev
+                for d, (dx, dy) in STEP.items():
+                    if m is not None and m != d: continue
+                    t = (x + dx, y + dy)
+                    if not free(t) or t in mine:
+                        continue
+                    if s.fits(t, STEP, fluid):
+                        s2, c2 = (t, None), c0 + cost(t)
+                        if c2 < best.get(s2, 1e9): best[s2] = c2; came[s2] = (st, "p"); n += 1; heapq.heappush(Q, (c2, n, s2))
+                    if s.fits(t, [BACK[d]], fluid) and (d in (N, S)) not in s.spans.get(t, ()) and (*t, d in (N, S)) not in lines:
+                        c2 = c0 + cost(t)
+                        for L in range(1, 11):
                             u = (t[0] + L * dx, t[1] + L * dy)
-                            if free(u) and box[0] <= u[0] <= box[2] and box[1] <= u[1] <= box[3]:
-                                st3 = (u, d); c3 = c + 3 + L * 1.0
-                                if c3 < cost.get(st3, 1e9): cost[st3] = c3; came[st3] = (st, ("d", t, d, L)); heapq.heappush(Q, (c3 + abs(u[0] - b[0]) + abs(u[1] - b[1]), c3, st3))
-        else: raise SystemExit(f"no way for {fluid} from {a} to {b}")
-        while st != start:
-            prev, how = came[st]
-            if how == "p":
-                if st[0] not in s.cell: s.pipes(fluid, [st[0]])
-            else: s.pdive(fluid, how[1][0], how[1][1], how[2], how[3])
-            st = prev
-        if a not in s.cell: s.pipes(fluid, [a])
+                            if u in s.hole or not (box[0] <= u[0] <= box[2] and box[1] <= u[1] <= box[3]) or (d in (N, S)) in s.spans.get(u, ()) or (*u, d in (N, S)) in lines: break
+                            c2 += .3 + (cost(u) - 1)
+                            if L > 1 and free(u) and u not in mine and s.fits(u, [d], fluid):
+                                s3 = (u, d); c3 = c2 + 2.5
+                                if c3 < best.get(s3, 1e9): best[s3] = c3; came[s3] = (st, (t, d, L)); n += 1; heapq.heappush(Q, (c3, n, s3))
+            if end is None: raise SystemExit(f"{s.name}: no way for {fluid} to {sorted(goals)}\n" + s.show())
+            i = goals[end[0]][0]; st = end; laid = []
+            while st in came:
+                prev, how = came[st]
+                if how == "p": s.pipes(fluid, [st[0]]); laid.append(st[0])
+                else: s.pdive(fluid, *how[0], how[1], how[2])
+                st = prev
+            e = ends.pop(i); have = [("cell", c) for c in s.net if s.net[c] == fluid and len(s.open[c]) == 4] + [h for h in have if h[0] == "port" and h[1][0] not in s.cell] + ([("port", p) for p in e if p[0] not in s.cell] if isinstance(e, list) else [])
+    def power(s, reach=14, far=28, box=(-24, -26, 24, 60), skip=("pipe", "hub")):
+        """substations where floor and room allow until every piece that wants power is covered"""
+        want = {}
+        for i, e in enumerate(s.ents):
+            nme = e["name"]
+            if any(k in nme for k in ("inserter", "beacon", "foundry", "plant", "assembling", "crusher", "collector", "turret", "reactor", "generator", "pump")) and nme not in ("gun-turret", "rocket-turret"): want[i] = (e["position"]["x"], e["position"]["y"])
+        subs = [(e["position"]["x"], e["position"]["y"]) for e in s.ents if e["name"] == "substation"]
+        cover = lambda c, p: abs(c[0] - p[0]) < reach and abs(c[1] - p[1]) < reach
+        left = {i for i, p in want.items() if not any(cover(c, p) for c in subs)}
+        spots = [(x, y) for x in range(box[0], box[2]) for y in range(box[1], box[3]) if all((x + i, y + j) not in s.cell and (x + i, y + j) not in s.hole for i in (0, 1) for j in (0, 1)) and any((x + i, y + j) in s.tiles for i in range(-1, 3) for j in range(-1, 3))]
+        while left:
+            def gain(q):
+                c = (q[0] + 1, q[1] + 1)
+                if subs and not any((c[0] - a) ** 2 + (c[1] - b) ** 2 <= far ** 2 for a, b in subs): return -1
+                return sum(cover(c, want[i]) for i in left) - 2 * sum((q[0] + i, q[1] + j) not in s.tiles for i in (0, 1) for j in (0, 1))
+            q = max(spots, key=gain)
+            if gain(q) <= 0: print("no power for", [s.ents[i]["name"] + str(want[i]) for i in left]); break
+            s.put("substation", *q); c = (q[0] + 1, q[1] + 1); subs.append(c); left = {i for i in left if not cover(c, want[i])}; spots = [p for p in spots if abs(p[0] - q[0]) > 1 or abs(p[1] - q[1]) > 1]
     # ---- what comes out
     def floor(s, x0, y0, x1, y1): s.tiles |= {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1) if (x, y) not in s.hole}
     def islands(s):
