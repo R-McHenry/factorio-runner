@@ -43,6 +43,17 @@ def shop(r, w):
     w.until(lambda: not bill_of_ghosts(r, 64, -9, 88, 15), "two more quads", limit=40 * MIN); quads(w); r.save("s20b")
 def quads(w):
     w.B.Q.plots = [(80, 9), (91, 10), (70, 0)]; w.benches = [0, 100, 101, 102]
+EAST = [(208, 30), (224, 40), (237, -20), (237, -44), (252, -52), (266, -56), (284, -56), (298, -56), (306, -60), (284, -66)]
+def iron(r, sp, w, g):
+    """The eastern iron mine again, and lasers with it: guns alone fell three times. Everything else waits, for without it no plate is made."""
+    w.only = True; w.want = {"laser-turret": 18}; g.guns_off = True
+    S = Sheet2()
+    for q in ((290, -66), (308, -50), (270, -64)): L = laser_post(r, *q)
+    left = bill_of_ghosts(r, 205, -90, 330, 0); left.pop("_", None); left.pop("gun-turret", 0); w.want = {"electronic-circuit": 200, **left, "repair-pack": 40, "firearm-magazine": 200}; r.say("the iron mine wants", left)
+    ok = lambda: all(r.stock(k) + sp.trunk().get(k, 0) >= v for k, v in left.items())
+    w.until(ok, "parts for the iron mine", limit=150 * MIN, hook=HOOK(g)); g.heal(2700)
+    n = sp.trunk().get("gun-turret", 0); crew(r, sp); t = sp.trunk(); sp.load({**left, "gun-turret": n, "firearm-magazine": min(200, r.stock("firearm-magazine")), "rocket": min(600, r.stock("rocket") + t.get("rocket", 0))}, limit=8 * MIN); g.tubes(); sp.bold = 40; r.say("off to the iron mine, rockets", g.rockets(), "health", int(sp.hp()))
+    sp.build(EAST); sp.crew_in(); sp.walk((237, -20), (224, 40), (120, 24), (14, 4)); sp.bold = 0; r.say("still missing", bill_of_ghosts(r, 205, -90, 330, 0)); r.save("s20c")
 def staff_now(r, sp, w, g):
     """Builders first: with one robot in the air nothing that is drawn gets built."""
     defence.staff(r); w.want = {"construction-robot": 40, "pipe-to-ground": 30, "pipe": 40, "medium-electric-pole": 20, "laser-turret": 6}; t0 = r.tick
@@ -79,3 +90,4 @@ if __name__ == "__main__":
     if sys.argv[2] == "poles": COAL.append(over); poles(r, sp, w, g); north_coal(r, sp, w, g)
     if sys.argv[2] == "north": COAL.append(over); north_coal(r, sp, w, g)
     if sys.argv[2] == "shop": shop(r, w)
+    if sys.argv[2] == "iron": COAL.append(over); quads(w); iron(r, sp, w, g)
