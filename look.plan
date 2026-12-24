@@ -1,0 +1,6 @@
+# Stands still at hunted so that things can be looked at and tried live.
+from hunted
+[ at +600m
+  stop
+]
+end 3000m
