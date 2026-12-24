@@ -1,0 +1,2 @@
+-- orders out the ruins in a box: ruins X0 Y0 X1 Y1 [NAME part]
+local w=ARGS.words local s=game.surfaces.fulgora local c={} for _,e in pairs(s.find_entities_filtered{area={{tonumber(w[1]),tonumber(w[2])},{tonumber(w[3]),tonumber(w[4])}}}) do if e.name:find("ruin") and e.name~="fulgoran-ruin-attractor" and (not w[5] or e.name:find(w[5])) then if e.order_deconstruction("player") then c[e.name]=(c[e.name] or 0)+1 end end end rcon.print(serpent.line(c))

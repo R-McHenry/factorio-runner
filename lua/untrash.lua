@@ -1,0 +1,2 @@
+-- what lies in the spider's bin goes back to its trunk (a drag of the mouse)
+local s=game.surfaces[ARGS.words[1]].find_entities_filtered{name="spidertron"}[1] local t,k=s.get_inventory(defines.inventory.spider_trash),s.get_inventory(defines.inventory.spider_trunk) local n=0 for i=1,#t do if t[i].valid_for_read then local m=k.insert(t[i]) n=n+m t[i].count=t[i].count-m end end rcon.print(n.." back")
