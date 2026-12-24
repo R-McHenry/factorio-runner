@@ -45,6 +45,12 @@ on cabl0 repeat 1m when have copper-cable >= 2500 do carry copper-cable 200 in @
 on cabl1 repeat 1m when have copper-cable >= 2500 do carry copper-cable 200 in @-39,2 --name assembling-machine-2
 on cabl2 repeat 1m when have copper-cable >= 2500 do carry copper-cable 200 in @-18,21 --name assembling-machine-2
 on cabl3 repeat 1m when have copper-cable >= 2500 do carry copper-cable 200 in @23,-70 --name assembling-machine-2
+on silo1 repeat 3m when have low-density-structure >= 150 do carry low-density-structure 60 in @40,-81 --name rocket-silo
+on silo2 repeat 3m when have processing-unit >= 120 do carry processing-unit 60 in @40,-81 --name rocket-silo
+on silo3 repeat 3m when have rocket-fuel >= 150 do carry rocket-fuel 60 in @40,-81 --name rocket-silo
+on bat1 repeat 3m when have iron-plate >= 200 do carry iron-plate 20 in @-10,-73 --name chemical-plant
+on bat2 repeat 3m when time >= 10h do carry copper-plate 20 in @-10,-73 --name chemical-plant
+on bat3 repeat 2m when time >= 10h do carry battery 20 out @-10,-73 --name chemical-plant
 on conc1 repeat 6m when time >= 7h55m do carry iron-ore 20 in @-4,-68 --name assembling-machine-2
 on conc2 repeat 6m when time >= 7h55m do carry stone-brick 100 in @-4,-68 --name assembling-machine-2
 """
