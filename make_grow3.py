@@ -22,7 +22,7 @@ on keep repeat 20s when alert no-research do research logistics logistic-science
   {dc('maker')}
   {dc('circuit')}
   game --file lua/takeup.lua -7,-46,-3,-44
-  when ghosts <= 0
+  when ghosts <= 1
   save mall
 ]
 end +22m
