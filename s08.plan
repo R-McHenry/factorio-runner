@@ -110,6 +110,16 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   save s08b
   # a rebuild says `game --file lua/autosilo.lua` before `create`: the first run did it by hand, and only then did the silo take the starter pack
   game --file lua/autosilo.lua
+  request @18,28 requester-chest copper-plate=40 iron-plate=80 iron-gear-wheel=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 gun-turret
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_gun-turret_40.fkp @0,0 ghosts
+  when have gun-turret >= 40
+  paste out/homeguard3.fkp @0,0 ghosts force
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=80 copper-cable=80
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 space-platform-foundation

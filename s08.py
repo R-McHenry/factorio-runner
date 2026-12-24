@@ -21,6 +21,12 @@ if __name__=="__main__":
     for x,y in ((5,-6),(-4,-7),(5,6),(-6,6)): s.add("solar-panel",x,y)
     for p in ((0,-5),(4,-4),(-5,-4),(4,4),(-1,4),(-5,4),(4,1),(-5,1)): s.pole(*p)
     s.save()
+    # the attack of 25h10 came from the nests at (120,0): the east and north side had no turrets
+    l=L("homeguard3")
+    for x,y,n in ((92,-2,3),(92,-21,3),(92,-36,3),(99,38,2),(84,-46,2),(46,-60,2),(0,-56,2),(62,-12,2)):
+        for i in range(n):
+            for j in range(2): l.add("gun-turret",x+3*i,y+3*j,"N")
+    l.raw()
     plan("s08",'''# Stage 8: the silo, the first platform and white packs.
 from s07f
 on keep repeat 10m when alert no-research do research worker-robots-speed-2 rocket-silo electric-energy-accumulators solar-energy modules quality-module research-speed-1 research-speed-2 advanced-material-processing-2
@@ -69,6 +75,8 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   save s08b
   # a rebuild says `game --file lua/autosilo.lua` before `create`: the first run did it by hand, and only then did the silo take the starter pack
   game --file lua/autosilo.lua
+  {{mk('gun-turret',40,hand='fast-inserter')}}
+  paste out/homeguard3.fkp @0,0 ghosts force
   {{mk('space-platform-foundation',90,hand='fast-inserter')}}
   {{mk('assembling-machine-2',4,hand='fast-inserter')}}
   {{mk('medium-electric-pole',12,hand='fast-inserter',copper_cable=40)}}
