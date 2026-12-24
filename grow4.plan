@@ -1,0 +1,16 @@
+# Growth, part four: circuits, the bus, red and green science with labs, the mall's east half, then steel.
+from mall
+on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
+on keep repeat 20s when alert no-research do research logistics logistic-science-pack steel-processing automation-2 fast-inserter electric-energy-distribution-1 engine advanced-material-processing logistics-2 railway fluid-handling automated-rail-transportation oil-gathering stone-wall gun-turret military
+[ paste out/mall_tap.fkp @0,0 ghosts
+  paste out/mall_e.fkp @0,0 ghosts
+  paste out/port5.fkp @0,0 ghosts
+  paste out/bus1.fkp @0,0 ghosts
+  paste out/rg.fkp @0,0 ghosts
+  research logistics fast-inserter logistic-science-pack steel-processing
+  when have fast-inserter >= 30
+  paste out/circuits.fkp @0,0 ghosts
+  when made logistic-science-pack >= 20
+  save rg
+]
+end +40m

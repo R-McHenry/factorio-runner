@@ -1,0 +1,4 @@
+fkp 3 mall_tap
+inst m literal origin -43,-12 rot 0 box 0,0,1,1
+e m/e1 splitter -43,-12 S
+e m/e2 transport-belt -43,-11 S

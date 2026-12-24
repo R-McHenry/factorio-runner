@@ -17,8 +17,13 @@ on keep repeat 20s when alert no-research do research logistics logistic-science
   game --file lua/takeup.lua 9,23,19,33
   game --file lua/takeup.lua -9,-9,1,1
   paste out/mall_w.fkp @0,0 ghosts
+  when made splitter >= 4 and made underground-belt >= 4
+  {dc('hands')}
+  {dc('maker')}
+  {dc('circuit')}
+  game --file lua/takeup.lua -7,-46,-3,-44
   when ghosts <= 0
   save mall
 ]
-end +30m
+end +22m
 """)
