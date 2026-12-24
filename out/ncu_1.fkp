@@ -1,0 +1,11 @@
+fkp 3 ncu_1
+cover power
+w 0 copper w/big4647 w/medium2546
+w 1 copper w/big4648 w/big4647
+w 2 copper w/medium4650 w/big4648
+w 3 copper w/medium2546 w/medium2546
+e w/big4647 big-electric-pole 26,-48
+e w/big4648 big-electric-pole 26,-77
+e w/medium2546 medium-electric-pole 24,-42
+e w/medium4650 medium-electric-pole 26,-79
+e w/roboport4649 roboport 31,-74

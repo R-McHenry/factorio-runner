@@ -190,6 +190,12 @@ class World:
         L = ["fkp 3 " + name]
         for e in ents: L.append(f"e {e.key} {e.name} {e.x},{e.y}" + (f" {e.d}" if e.d != "N" or "belt" in e.name else "") + " " + " ".join(f"{p}={q(v)}" for p, v in e.attrs.items()))
         open(os.path.join(OUT, name + ".fkp"), "w").write("\n".join(L) + "\n")
+    def retune_as(s, name, ents, kind):
+        """The same places with another kind of entity, as a file: an upgrade for later; the model keeps what it has."""
+        old = [e.name for e in ents]
+        for e in ents: e.name = kind
+        s.retune(name, ents)
+        for e, o in zip(ents, old): e.name = o
     def clear(s, x0, y0, x1, y1, keep=("medium-electric-pole",)):
         """Forget what stands in a box (poles stay) and give the plan's line that has robots take it."""
         gone = {s.at[x, y].key: s.at[x, y] for x in range(x0, x1 + 1) for y in range(y0, y1 + 1) if (x, y) in s.at and s.at[x, y].name not in keep}

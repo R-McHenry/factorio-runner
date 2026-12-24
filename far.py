@@ -18,15 +18,17 @@ def far(w):
     with w.stage(st):
         r1 = w.belt([(273, -58), (273, -55)]); r2 = w.belt([(273, -51), (273, -53)])
         for r in (r1, r2): pass
+        for x, y in ((269, -47), (274, -44)): w.pole(x, y, N)
     w.autopoles(st, N, [e for e in w.ents.values() if e.stage == st])
     with w.stage("far_belt"):
-        w.belt([(273, -54), (104, -54), (104, 64), (31, 64)], FAST); w.put("splitter", 30, 64, "W"); w.put("transport-belt", 29, 64, "W")
+        w.belt([(273, -54), (104, -54), (104, 64), (31, 64)]); w.put("splitter", 30, 64, "W"); w.put("transport-belt", 29, 64, "W")
         # half goes on west under the hand and the old line, and comes to the upper feed by the belt that already leads there
         w.belt([(29, 65), (13, 65)]); w.ug(12, 65, "W", 4); w.belt([(7, 65), (-3, 65)]); w.ug(-4, 65, "W", 4); w.belt([(-9, 65), (-12, 65)])
     es = []
     for e in w.ents.values():
         if e.name == "transport-belt" and e.y in (62, 52) and -6 < e.x < 30: e.name = FAST; es.append(e)
     w.retune("feedfast", es)
+    es = [e for e in w.ents.values() if e.stage == "far_belt" and e.name == "transport-belt" and (e.y <= 64 and e.x >= 31)]; w.retune_as("farfast", es, FAST)
     return w
 if __name__ == "__main__":
     w = all_packs(); far(w); g = guard2(w, "far_guard", EAST); print(len(g), "turrets")
@@ -34,8 +36,8 @@ if __name__ == "__main__":
     es = []
     for e in w.ents.values():
         g = e.attrs.get("circuit_condition") or {}
-        for i, n in (("fast-transport-belt", 400), ("electric-mining-drill", 40), ("big-electric-pole", 20)):
-            if g.get("first_signal", {}).get("name") == i and e.y < 40: g["constant"] = n; es.append(e)
+        for i, n in (("fast-transport-belt", 400), ("transport-belt", 400), ("electric-mining-drill", 40), ("big-electric-pole", 20)):
+            if g.get("first_signal", {}).get("name") == i and 26 < e.y < 38 and -20 < e.x < 34 and "assembling" + e.name + "inserter" and any(t[0] is e and t[1] == "green" for t in w.todo): g["constant"] = n; es.append(e)
     w.retune("limits2", es); print(len(es), "limits")
     w.write(only=[s for s in w.stages if s.startswith("far")])
     for s in w.stages:

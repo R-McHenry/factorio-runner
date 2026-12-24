@@ -1,19 +1,7 @@
 # The first rocket: a platform over Nauvis for white packs.
-from silo
-paste out/ironup.fkp @0,0 ghosts
-paste out/copper4.fkp @0,0 ghosts
-paste out/siloauto.fkp @0,0 ghosts
-paste out/bricks.fkp @0,0 ghosts
-paste out/arms.fkp @0,0 ghosts
-paste out/arms4.fkp @0,0 ghosts
+from farmine
 on ammo repeat 1m when time >= 1m do game --file lua/ammo.lua lo=12 hi=20
-[ # the two nests by the western iron
-  when have roboport >= 1
-  a: paste out/aw_port.fkp @0,0 ghosts
-  when built a and have gun-turret >= 24 and have firearm-magazine >= 300
-  paste out/aw_guns.fkp @0,0 ghosts
-]
-on keep repeat 1m when alert no-research do game --file lua/study.lua red green blue white black only=physical-projectile-damage-3,weapon-shooting-speed-3,utility-science-pack,production-science-pack,research-speed-3,research-speed-4,mining-productivity-2,electric-energy-distribution-2,worker-robots-speed-2
+on keep repeat 1m when alert no-research do game --file lua/study.lua red green blue white black only=physical-projectile-damage-3,weapon-shooting-speed-3,utility-science-pack,production-science-pack,logistic-system,mining-productivity-2,research-speed-3,research-speed-4,mining-productivity-2,electric-energy-distribution-2,worker-robots-speed-2
 [ when have space-platform-starter-pack >= 1
   game --file platform.lua create name=ledger
   when used space-platform-starter-pack >= 1

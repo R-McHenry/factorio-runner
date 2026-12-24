@@ -1,6 +1,9 @@
 -- fills the research queue with what can be studied with the packs named (words: red green blue white black yellow purple), cheapest first; `only=name,name` puts those at the head
 local P={red="automation-science-pack",green="logistic-science-pack",blue="chemical-science-pack",white="space-science-pack",black="military-science-pack",yellow="utility-science-pack",purple="production-science-pack"}
-local f=game.forces.player local ok={} for _,w in pairs(ARGS.words) do ok[P[w] or w]=true end
+local f=game.forces.player local ok={}
+-- a pack counts only once some lab holds it: a study that wants what nobody brings stops every lab
+local held={} for _,l in pairs(game.surfaces.nauvis.find_entities_filtered{type="lab"}) do for _,i in pairs(l.get_inventory(defines.inventory.lab_input).get_contents()) do held[i.name]=(held[i.name] or 0)+i.count end end
+for _,w in pairs(ARGS.words) do local n=P[w] or w if (held[n] or 0)>=8 then ok[n]=true end end
 local known,q,c={}, {}, {}
 for n,t in pairs(f.technologies) do known[n]=t.researched end
 local function can(t) if t.researched or not t.enabled or t.prototype.research_trigger then return false end for _,i in pairs(t.research_unit_ingredients) do if not ok[i.name] then return false end end return true end

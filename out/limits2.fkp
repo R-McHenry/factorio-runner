@@ -1,6 +1,8 @@
 fkp 3 limits2
 e w/assembling609 assembling-machine-1 -17,35 recipe=electric-mining-drill circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
 e w/inserter611 inserter -17,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e w/assembling612 assembling-machine-1 -14,29 recipe=transport-belt circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"transport-belt","type":"item"}}'
+e w/inserter614 inserter -14,31 circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"transport-belt","type":"item"}}'
 e w/assembling957 assembling-machine-1 25,35 recipe=big-electric-pole circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"big-electric-pole","type":"item"}}'
 e w/inserter959 inserter 25,33 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"big-electric-pole","type":"item"}}'
 e w/assembling2630 assembling-machine-1 28,29 recipe=fast-transport-belt circuit_enabled=true circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"fast-transport-belt","type":"item"}}'

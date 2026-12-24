@@ -1,0 +1,27 @@
+# The eastern iron, before anything that eats iron; rounds enough for every turret.
+from silo
+paste out/ironup.fkp @0,0 ghosts
+paste out/copper4.fkp @0,0 ghosts
+paste out/siloauto.fkp @0,0 ghosts
+paste out/bricks.fkp @0,0 ghosts
+paste out/arms.fkp @0,0 ghosts
+paste out/arms4.fkp @0,0 ghosts
+paste out/limits2.fkp @0,0 ghosts
+on ammo repeat 1m when time >= 1m do game --file lua/ammo.lua lo=12 hi=20
+on keep repeat 1m when alert no-research do game --file lua/study.lua red green blue black only=physical-projectile-damage-3,weapon-shooting-speed-3,utility-science-pack,production-science-pack,mining-productivity-2,physical-projectile-damage-4,weapon-shooting-speed-4
+[ when have roboport >= 1
+  a: paste out/far_1.fkp @0,0 ghosts
+  when built a and have roboport >= 1
+  b: paste out/far_2.fkp @0,0 ghosts
+  when built b and have roboport >= 1
+  c: paste out/far_3.fkp @0,0 ghosts
+  when built c and have roboport >= 1
+  d: paste out/far_4.fkp @0,0 ghosts
+  when built d
+  paste out/far_belt.fkp @0,0 ghosts
+  paste out/far_guard.fkp @0,0 ghosts
+  m: paste out/far_mine.fkp @0,0 ghosts
+  when built m
+  save farmine
+]
+end +600m
