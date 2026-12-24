@@ -8,7 +8,7 @@ g.lua("for x=2,3 do local e=S.find_entity('pipe',{x+.5,-3.5}) if e then e.destro
 print(g.lua("for _,e in pairs(S.find_entities_filtered{name='entity-ghost'}) do rcon.print('GHOST '..e.ghost_name..' '..e.position.x..','..e.position.y) end"))
 g.lua("local c=S.find_entities_filtered{name='storage-chest'} for _,i in pairs{'iron-plate','copper-plate','steel-plate','electronic-circuit','advanced-circuit','engine-unit','stone-brick','sulfur'} do c[1].insert{name=i,count=800} c[2].insert{name=i,count=400} end")
 targets(g,10,processing_unit=20,electric_engine_unit=20,rocket_fuel=10,concrete=100,low_density_structure=3)
-for k in range(9):
+for k in range(7):
     g.run(150); st=h.stock(); print(g.clock(), {k:st.get(k,0) for k in ('solid-fuel','processing-unit','electric-engine-unit','rocket-fuel','concrete','low-density-structure','sulfuric-acid')})
     print('  ',g.lua("""local function t(e) return tostring(e.get_recipe() and e.get_recipe().name)..' '..e.status..' '..e.products_finished..serpent.line(e.get_fluid_contents()):gsub('%s+','') end local function f(x,y) local p=S.find_entities_filtered{position={x+.5,y+.5},name={'pipe','storage-tank'}}[1] return p and serpent.line(p.get_fluid_contents()):gsub('%s+','') or '-' end
 rcon.print('CHEM '..t(S.find_entity('chemical-plant',{0.5,-0.5}))..' AM2 '..t(S.find_entity('assembling-machine-2',{-9.5,10.5}))..' REF '..t(S.find_entity('oil-refinery',{9.5,-16.5}))..' Mchem '..f(1,-6)..' Mam '..f(-9,8)..' lube '..f(5,5)..' light '..f(-4,11)..' tank '..f(-3,3))"""))

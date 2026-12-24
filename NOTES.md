@@ -23,6 +23,12 @@ From the kit, standing at the start: six solar panels, two accumulators (to come
 A replay from the kit has not been done yet; `06_fix.py` was a one-time repair.
 
 ## Learned
+- One port, several fluids, no flush pump: a valve pump lets in one 20-unit pulse at a time while the machine holds little of it, shuts six seconds before a switch, and the machine drinks the pipe empty (under 2 s at any length). A machine's own box takes four runs' worth and is voided by the recipe change.
+- A plant's left port is water in every two-fluid recipe; a recipe with one fluid takes it at either port.
+- A refinery with `read_contents` shows its fluids on the wire: its box only fills when the pipe behind it is full, a level gauge without a tank.
+- A stone furnace that is the only maker of iron can lock itself: half a steel run inside, no plates left. Steel now asks for fifty plates in stock.
+- A shorter recipe list leaves stale columns that still vote (196 red packs): `tidy` orders them out.
+- A paste writes the target combinators anew: order things after the paste.
 - An assembler ignores the count of recipe signals and picks by the game's item order; reading its ingredients back mixes into its own choice. So the choice is made before it.
 - Inserters cannot load a spidertron and `carry` is refused; its own logistic requests (toolkit `spider.lua requests`) work.
 - A circuit or copper wire over nine tiles is dropped without a word; `BP.check` prints it.

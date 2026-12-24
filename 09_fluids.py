@@ -41,7 +41,7 @@ def fluids(b, B, a2):
     b.add("pump", 1.5, 2, 8, fluid_filter="lubricant"); pipes(b, [(1, 3), (1, 5), (11, 5)])
     # assembler 2's port at -10,8 and its row of valves: water, acid, lubricant from the north, light oil from the south
     pipes(b, [(-10, 8), (1, 8)]); pipes(b, [(-6, -7), (-6, 5)]); pipes(b, [(-2, 5), (-2, 5)])
-    w = [B.valve((x+.5, 7), 8, f, dxy, 1 if f == "sulfuric-acid" else 200 if f == "water" else 15) for x, f, dxy in ((-6, "water", (-5, 6)), (-2, "sulfuric-acid", (-3, 6)), (1, "lubricant", (0, 6)))]
+    w = [B.valve((x+.5, 7), 8, f, dxy, 5 if f == "sulfuric-acid" else 200 if f == "water" else 15) for x, f, dxy in ((-6, "water", (-5, 6)), (-2, "sulfuric-acid", (-3, 6)), (1, "lubricant", (0, 6)))]
     w.append(B.valve((-3.5, 10), 0, "light-oil", (-2, 9), 10)); t = B.pulse(0, 9, 1, 9); b.wire(t, 3, w[3], 1)
     # an acid box holds only one pulse, so what is left goes back to the tank, which always has room
     bk = b.add("pump", -.5, 7, 0, fluid_filter="sulfuric-acid", control_behavior=dict(circuit_enabled=True, circuit_condition=dict(first_signal=sig("sulfuric-acid"), comparator="=", constant=0))); pipes(b, [(-1, 5), (-1, 5)]); b.wire(bk, 2, w[2], 2)
