@@ -134,7 +134,7 @@ e bio1131 inserter 7,73 use_filters=true filters='[{"index":1,"name":"bioflux","
 e bio1132 fast-inserter 9,73 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
 e bio1133 inserter 8,77 use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
 e bio1134 fast-inserter 3,75 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
-e bio1135 storage-chest 2,75 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"spoilage","quality":"normal","comparator":"=","count":1}]}]}'
+e bio1135 iron-chest 2,75
 e bio1136 inserter 2,76
 e bio1137 assembling-machine-1 1,78 recipe=nutrients-from-spoilage
 e bio1138 inserter 3,78 W use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]'

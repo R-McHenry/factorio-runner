@@ -12,17 +12,16 @@ from s2
   request @50,95 requester-chest iron-plate=100 spoilage=170 nutrients=10 electronic-circuit=20 landfill=3 pentapod-egg=3
   recipe @51,99 assembling-machine-1 biochamber
   when made biochamber >= 3
+  request @50,95 requester-chest spoilage=170
   when built bio
-  carry nutrients 5 in @22,69
-  carry nutrients 10 in @17,75
   carry pentapod-egg 1 in @17,75
-  carry spoilage 400 in @2,75
-  at +1m
-  carry nutrients 5 in @22,69
-  carry nutrients 10 in @17,75
+  carry nutrients 6 in @22,69
+  at +1m30s
+  carry nutrients 5 in @8,75
+  carry spoilage 200 in @2,75
   at +4m
   save s3
 ]
 bio: paste out/bio1.fkp @0,0 ghosts
 game --file lua/wireup.lua surface=gleba
-end +25m
+end +15m

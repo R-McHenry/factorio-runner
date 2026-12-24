@@ -54,6 +54,6 @@ plan("s2", "s1", [
 plan("s3", "s2", [
     block("the eggs home", [G("unload.lua only=pentapod-egg"), "  at +1m", G("unload.lua")]),
     block("three chambers out of the circuit machine while its neighbour makes nutrients of spoilage", paste("eggs"), ["  paste out/s_open.fkp @0,0 ghosts"], ask(50, 95, iron_plate=100, spoilage=170, nutrients=10, electronic_circuit=20, landfill=3, pentapod_egg=3), job(51, 99, "biochamber", 3),
-        ["  when built bio", "  carry nutrients 5 in @22,69", "  carry nutrients 10 in @17,75", "  carry pentapod-egg 1 in @17,75", "  carry spoilage 400 in @2,75", "  at +1m", "  carry nutrients 5 in @22,69", "  carry nutrients 10 in @17,75", "  at +4m", "  save s3"]),
+        ask(50, 95, spoilage=170), ["  when built bio", "  carry pentapod-egg 1 in @17,75", "  carry nutrients 6 in @22,69", "  at +1m30s", "  carry nutrients 5 in @8,75", "  carry spoilage 200 in @2,75", "  at +4m", "  save s3"]),
     ["bio: paste out/bio1.fkp @0,0 ghosts", G("wireup.lua surface=gleba").strip()],
-], "25m")
+], "15m")
