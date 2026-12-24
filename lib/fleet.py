@@ -1,7 +1,7 @@
 """Trains lost in raids are replaced: every line has its number; what is missing is set down at a free loading platform of its first item (robots bring it)."""
 import sys; sys.path[:0]=['challenge/lib','challenge','.']
 from step import *; import json
-FLEET={'coal':7,'iron-ore':7,'copper-ore':4,'iron-plate':5,'copper-plate':4,'electronic-circuit':3,'advanced-circuit':1,'copper-plate+plastic-bar':4,'electronic-circuit+advanced-circuit':2,'copper-plate+electronic-circuit':1,
+FLEET={'coal':10,'iron-ore':7,'copper-ore':4,'iron-plate':5,'copper-plate':4,'electronic-circuit':3,'advanced-circuit':1,'copper-plate+plastic-bar':4,'electronic-circuit+advanced-circuit':2,'copper-plate+electronic-circuit':1,
  'iron-plate+steel-plate':2,'steel-plate+iron-plate':2,'iron-plate+copper-plate':3,'iron-plate+sulfur':1,'advanced-circuit+sulfur':1,'steel-plate+plastic-bar':1,'processing-unit':1,'plastic-bar':1,'steel-plate':1,
  'automation-science-pack+logistic-science-pack':1,'chemical-science-pack':1,'production-science-pack':1,'utility-science-pack':1}
 def fleet(g, most=6):

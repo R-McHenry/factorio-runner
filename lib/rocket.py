@@ -13,4 +13,4 @@ def feed_silo(g, n=10):
             if w>0: it.append(dict(id=dict(name=q),items=dict(in_inventory=[dict(inventory=t['i'],stack=k,count=w)])))
         if it: L=Layout(); L.add('rocket-silo',t['x'],t['y'],0,9,9,recipe='rocket-part',items=it); L.paste(g)
     return f"silo: parts {t['parts']} status {t['rs']}/{t['st']} waiting {t['p']} has/stock {t['T']}"
-if __name__=='__main__': print(feed_silo(main(), int(sys.argv[1]) if len(sys.argv)>1 else 10))
+if __name__=='__main__': print(feed_silo(main(), int(sys.argv[1]) if len(sys.argv)>1 else 20))

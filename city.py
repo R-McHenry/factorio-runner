@@ -92,7 +92,7 @@ def stops(c, b):
     """the block's train stops.  A stop where one item is unloaded counts its chests and is open only while a whole train's load has room."""
     for (side, name), (s_, k, items) in zip(stations(b), b.st):
         g = Seg(*b.sides[side][:3]); sd = b.sides[side][3]; x, y = g.at(STOP, OFF*sd + 2)
-        kw = dict(station=name, manual_trains_limit=1, **(dict(priority=200) if PLAN[c][0].startswith('steam') else {})); its = {clean(q) for q in items}
+        kw = dict(station=name, manual_trains_limit=1, **(dict(priority=200) if PLAN[c][0].startswith('steam') else dict(priority=120) if PLAN[c][0].startswith('oil') else {})); its = {clean(q) for q in items}
         w, inn = b.cells(side); dx, dy = VEC[inn]; cs = {b.c(cx+dx, cy+dy) for q in w for cx, cy in q}
         ch = [e for e in b.L.ents if 'chest' in e['name'] and (int(e['position']['x']//1), int(e['position']['y']//1)) in cs]
         if k == 'L':

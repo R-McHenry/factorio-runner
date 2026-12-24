@@ -2,7 +2,7 @@
 python challenge/defend.py MINUTES [WIDTH]     the drawing is taken from s42, s43, s44's own code and kept in challenge/defence.json"""
 import sys; sys.path[:0]=['challenge/seed','challenge/lib','challenge','.']
 from cluster import *; from g import *; import os, json, math
-import pierce, mall
+import pierce, mall, rocket, stardo
 PIERCE=int(os.environ.get("PIERCE","70"))
 F='challenge/defence.json'
 def drawing():
@@ -36,5 +36,7 @@ if __name__=='__main__':
         print(g.lua(STEP%('false' if os.environ.get('KEEP') else 'true',json.dumps(D),w)).strip(),flush=True)
         if i%2==0: print(pierce.swap(g,PIERCE)); queue(g)
         if i%4==3: print(bridge(g))
+        rocket.feed_silo(g,20)
+        if i%2: print(stardo.step(g)[:250])
         run(g,1)
         if guard(g)<1500: print('!!! coal: stopped'); break
