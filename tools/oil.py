@@ -3,9 +3,8 @@ from cells import *
 M = "medium-electric-pole"
 
 
-def oil(c):
-    for i, x in enumerate((5, 10, 15)):
-        c.add(f"jack{i}", "pumpjack", x, -11, N)
+def oil(c, what="all"):
+    """what: the wells with their pipe, the works, or both; the wells come first, for crude in a pipe unlocks the works"""
     def pipes(pts):
         for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
             dx, dy = (x1 > x0) - (x1 < x0), (y1 > y0) - (y1 < y0)
@@ -13,7 +12,22 @@ def oil(c):
                 p = (x0 + dx * i, y0 + dy * i)
                 if p not in c.taken:
                     c.add("pipe%d,%d" % p, "pipe", *p)
-    pipes([(7, -12), (17, -12)])
+    def poles(pts):
+        last = None
+        for i, (x, y) in enumerate(pts):
+            k = f"pole{x},{y}"
+            if k not in c.ents:
+                c.add(k, M, x, y, **({"again": True} if i == 0 and hasattr(c, "shared") else {}))
+            if last:
+                c.copper(last, k)
+            last = k
+    if what in ("all", "wells"):
+        for i, x in enumerate((5, 10, 15)):
+            c.add(f"jack{i}", "pumpjack", x, -11, N)
+        pipes([(7, -12), (17, -12)])
+        poles([(11, 10), (11, 2), (11, -6), (13, -10), (13, -14)]), poles([(11, -6), (8, -10)])
+    if what == "wells":
+        return c
     c.add("refinery", "oil-refinery", 14, -17, N, recipe="basic-oil-processing")
     pipes([(18, -18), (29, -18)])
     c.add("plastic", "chemical-plant", 24, -21, S, recipe="plastic-bar")
@@ -27,10 +41,5 @@ def oil(c):
         # the kit has ten storage chests and no way to more before blue packs: sulfur leaves through a passive one
         c.add(k + "c", "storage-chest" if k == "pl" else "passive-provider-chest", x, -23, bar=4, **({"request_filters": {"sections": [{"index": 1, "filters": [
             {"index": 1, "name": item, "quality": "normal", "comparator": "=", "count": 0}]}]}} if k == "pl" else {}))
-    last = c.add("tp", M, 11, 10, again=True)
-    for x, y in ((11, 2), (11, -6), (13, -10), (13, -14), (21, -15), (27, -20)):
-        k = c.add(f"pole{x},{y}", M, x, y)
-        c.copper(last, k)
-        last = k
-    c.add("pole8", M, 8, -10), c.copper("pole11,-6", "pole8")
+    poles([(13, -14), (21, -15), (27, -20)])
     return c

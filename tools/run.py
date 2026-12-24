@@ -284,8 +284,8 @@ def tape(r, pages, minutes, seen=0, laid=0):
         for l in g.j(f"remote.call('seed','log',{seen + 1})") or []:
             seen += 1
             if l["k"] == "deploy" and l["p"] >= program.FIRST:
-                last, left = l["t"], left - 1
-                if l["p"] % 3 == 0:
+                last, left = l["t"], len(pages) - 1 - (l["p"] - program.FIRST)
+                if l["p"] % 2 == 0:
                     g.g.save(f"p{l['p']}")
                 r.say("THE MERISTEM LAYS", l["p"], pages[l["p"] - program.FIRST]["blueprint"]["label"], "things", l["n"])
         if g.g.tick() >= r.told:
@@ -321,6 +321,8 @@ if __name__ == "__main__":
         n = r.g.g.lua("rcon.print(remote.call('seed','count'))")
         k = [l["p"] for l in r.g.j("remote.call('seed','log')") if l["k"] == "deploy"]
         k = max(k) + 1 - program.FIRST
+        rest = sys.argv[sys.argv.index("resume") + 2:]
+        k = int(rest[0]) - program.FIRST if rest else k      # or say which page is next
         # the order that waits is drawn again too
         c = Cell()
         nxt = program.bills()[k]

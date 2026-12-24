@@ -1,0 +1,3 @@
+#!/bin/sh
+# ghosts.sh NAME: what is still a ghost and where, and what the meristem waits for
+python q.py $1 "local b={} for _,e in pairs(S.find_entities_filtered{type='entity-ghost'}) do local k=e.ghost_name..' @'..math.floor(e.position.x/15)*15 ..','..math.floor(e.position.y/15)*15 b[k]=(b[k] or 0)+1 end for k,v in pairs(b) do P(v,k) end local d=S.find_entity('decider-combinator',{13,9.5}) local w={} for _,s in pairs(d.get_signals(defines.wire_connector_id.combinator_input_green) or {}) do w[s.signal.name]=s.count end for _,c in pairs(d.get_control_behavior().parameters.conditions) do P(c.first_signal.name,c.comparator,c.constant,'has',w[c.first_signal.name] or 0) end for _,e in pairs(S.find_entities_filtered{name='roboport'}) do P('port',e.position,e.status) end"

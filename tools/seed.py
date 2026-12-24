@@ -281,7 +281,7 @@ def parts():
     br.add("i", "inserter", 60, -10, N)
     br.add("f", "stone-furnace", 60, -9, items=[{"id": {"name": "coal"}, "items": {"in_inventory": [{"inventory": 1, "stack": 0, "count": 5}]}}])
     br.add("o", "inserter", 60, -7, N), br.add("c", "passive-provider-chest", 60, -6, bar=1)
-    oil(part("oil"))
+    oil(part("wells"), "wells"), oil(part("oil"), "works")
     bl = part("blue")   # from the bench's own chest along the north labs
     bl.add("take", "inserter", -6, 28, N)
     bl.run("lane", [(-6, 29), (-6, 30), (-29, 30)])
