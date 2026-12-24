@@ -24,5 +24,8 @@ def steam_plant(shore=-222, X=400):
     while y > shore: p.add("pipe", X, y); y -= 1
     p.add("offshore-pump", X, shore, N)
     return p
+def second_line():
+    """big poles from the plant's south end past the mine: the first line ran through the mine's own small poles and a raid there cut the whole base off"""
+    p = Plan("second line"); big(p, [(386, -178), (360, -172), (338, -166)]); return p
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)
