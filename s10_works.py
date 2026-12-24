@@ -6,6 +6,7 @@ def main(r):
     w = Workshop(r, benches(r), SHELF); w.benches.remove(6); w.speed = .75; r.agenda = ["advanced-oil-processing", "construction-robotics", "low-density-structure", "laser", "laser-turret"]
     P = {k: v for k, v in SHELF.items() if v and k not in ("chemical-science-pack", "advanced-circuit", "engine-unit", "electronic-circuit", "iron-gear-wheel", "copper-cable")}
     w.until(lambda: not {k for k in P if r.stock(k) < P[k]}, "parts for the works", limit=90 * MIN)
+    Spider(r).unload()
     for i in (2, 3, 5): x, y = w.B.plots[i]; r.decon(x, y, x + 6, y + 2); w.benches.remove(i); w.B.job.pop(i, None)
     r.decon(110, 14, 112, 16, ["train-stop"]); r.wait(lambda: r.stock("requester-chest") >= 0 and r.stock("train-stop") >= 1, "a depot lifted", limit=5 * MIN)
     r.go(40 * SEC); r.paste("out/blue.fkp"); r.lay(works.hook(), "the works on the line"); r.splice(works.PLATES)

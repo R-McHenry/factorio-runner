@@ -9,6 +9,10 @@ class Spider:
         """The trunk's own logistic list, as a player sets it in the spider's window."""
         slots = " ".join(f"sec.set_slot({i + 1},{{value={{type='item',name='{k}',quality='normal',comparator='='}},min={int(n)}}})" for i, (k, n) in enumerate(bill.items()))
         return s.r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] local p=v.get_logistic_point(defines.logistic_member_index.spidertron_requester) p.trash_not_requested=false while p.sections_count>0 do p.remove_section(1) end p.enabled=true local sec=p.add_section() " + slots + " rcon.print('asked '..p.sections_count)")
+    def unload(s, home=(14, 4), keep=("construction-robot",)):
+        """At home the trunk is emptied into the store, but for its crew: what it picked up on the road is wanted by others."""
+        s.walk(home); s.r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] local p=v.get_logistic_point(defines.logistic_member_index.spidertron_requester) while p.sections_count>0 do p.remove_section(1) end p.enabled=true local sec=p.add_section() sec.set_slot(1,{value={type='item',name='construction-robot',quality='normal',comparator='='},min=1,max=100}) p.trash_not_requested=true rcon.print(1)")
+        s.r.wait(lambda: all(k in keep or k == "_" for k in s.trunk()), "", every=5 * SEC, limit=2 * MIN); s.ask({})
     def walk(s, *pts, wait=True):
         s.r.lua("local v=game.surfaces.nauvis.find_entities_filtered{type='spider-vehicle',force='player'}[1] v.autopilot_destination=nil " + " ".join(f"v.add_autopilot_destination{{{x},{y}}}" for x, y in pts) + " rcon.print(1)")
         if wait:

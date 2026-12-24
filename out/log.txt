@@ -3457,3 +3457,55 @@
 10:36:21  bench 1: assembling-machine-1 -> electronic-circuit, up to 205
 10:36:21  bench 0: medium-electric-pole -> assembling-machine-2, up to 22
 10:37:01  bench 0: assembling-machine-2 -> electronic-circuit, up to 202
+11:33:01  GAVE UP the works needs {} ghosts {'_': 1, 'requester-chest': 1, 'piercing-rounds-magazine': 20}
+11:33:01  {'_': 1, 'requester-chest': 1}
+11:33:01  wire medium-electric-pole{x = 130.5, y = 14.5} big-electric-pole{x = 137, y = 23} false
+11:33:01  wire no pole
+11:33:01  saved s10a
+10:20:33  bench 5: copper-cable -> advanced-circuit, up to 103
+10:20:33  bench 3: copper-cable -> engine-unit, up to 82
+10:20:33  bench 2: electronic-circuit -> copper-cable, up to 1373
+10:20:33  bench 1: electronic-circuit -> electronic-circuit, up to 471
+10:20:33  bench 0: train-stop -> iron-gear-wheel, up to 295
+10:21:13  bench 2: copper-cable -> assembling-machine-2, up to 21
+10:21:13  bench 1: electronic-circuit -> underground-belt, up to 42
+10:21:13  bench 0: iron-gear-wheel -> long-handed-inserter, up to 26
+10:21:53  bench 2: assembling-machine-2 -> chemical-science-pack, up to 43
+10:21:53  bench 1: underground-belt -> iron-gear-wheel, up to 359
+10:21:53  bench 0: long-handed-inserter -> electronic-circuit, up to 484
+10:22:33  bench 2: chemical-science-pack -> assembling-machine-2, up to 20
+10:22:33  bench 1: iron-gear-wheel -> assembling-machine-1, up to 18
+10:22:33  bench 0: electronic-circuit -> underground-belt, up to 42
+10:23:13  bench 2: assembling-machine-2 -> chemical-science-pack, up to 43
+10:23:13  bench 1: assembling-machine-1 -> iron-gear-wheel, up to 313
+10:23:13  bench 0: underground-belt -> electronic-circuit, up to 440
+10:23:53  bench 1: iron-gear-wheel -> assembling-machine-2, up to 20
+10:23:53  bench 0: electronic-circuit -> transport-belt, up to 702
+10:24:33  bench 1: assembling-machine-2 -> electronic-circuit, up to 426
+10:24:33  bench 0: transport-belt -> iron-gear-wheel, up to 238
+10:25:13  bench 1: electronic-circuit -> assembling-machine-2, up to 20
+10:25:13  bench 0: iron-gear-wheel -> assembling-machine-1, up to 8
+10:25:53  bench 1: assembling-machine-2 -> electronic-circuit, up to 412
+10:25:53  bench 0: assembling-machine-1 -> iron-gear-wheel, up to 218
+10:26:33  bench 1: electronic-circuit -> advanced-circuit, up to 102
+10:26:33  bench 0: iron-gear-wheel -> assembling-machine-2, up to 20
+10:27:13  bench 5: advanced-circuit -> electronic-circuit, up to 376
+10:27:13  bench 0: assembling-machine-2 -> copper-cable, up to 835
+10:27:53  bench 5: electronic-circuit -> advanced-circuit, up to 102
+10:27:53  bench 0: copper-cable -> assembling-machine-2, up to 20
+10:28:33  ok: parts for the works
+10:29:26  ok: a depot lifted
+10:30:06  paste out/blue.fkp
+10:30:06  lay the works on the line import 0 entities 84 ghosts 83 revived 0 bad 0
+10:33:14  GAVE UP waiting: 
+10:33:14  lay 1 splitters import 0 entities 1 ghosts 1 revived 0 bad 0
+10:33:14  bench 1: advanced-circuit -> copper-cable, up to 660
+10:33:14  bench 0: assembling-machine-2 -> iron-gear-wheel, up to 172
+10:33:54  bench 1: copper-cable -> assembling-machine-1, up to 5
+10:33:54  bench 0: iron-gear-wheel -> medium-electric-pole, up to 34
+10:34:34  bench 1: assembling-machine-1 -> iron-gear-wheel, up to 167
+10:34:34  bench 0: medium-electric-pole -> assembling-machine-2, up to 23
+10:35:14  bench 0: assembling-machine-2 -> electronic-circuit, up to 202
+10:36:34  bench 0: electronic-circuit -> iron-gear-wheel, up to 152
+10:38:34  bench 1: iron-gear-wheel -> electronic-circuit, up to 202
+10:38:34  bench 0: iron-gear-wheel -> electronic-circuit, up to 202
