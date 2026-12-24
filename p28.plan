@@ -1,0 +1,46 @@
+# (goes on from p27 stopped at 46h10 and saved as s27dark) home stood dark since about 43h30, its steam coal dug out: the kit's six panels alone wake three
+# ports, robots fire the boilers with rocket fuel, then solid fuel out of the oil heats them; Vulcanus goes on with its last foundry
+from s27dark
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 600 do carry iron-ore 50 in @48,-40 --name steel-chest
+on brick repeat 45m when have stone-brick >= 900 do carry stone-brick 250 in @48,-40 --name steel-chest
+on keepc repeat 30s when alert no-research do research worker-robots-speed-3 worker-robots-speed-4 toolbelt laser nuclear-power production-science-pack
+(
+  [ game --file lua/island.lua cut=yes
+    at +40m
+    game --file lua/island.lua look=yes
+    carry rocket-fuel 10 in @18,59 --name boiler
+    carry rocket-fuel 10 in @22,59 --name boiler
+    carry rocket-fuel 10 in @18,62 --name boiler
+    carry rocket-fuel 10 in @22,62 --name boiler
+    carry rocket-fuel 10 in @18,65 --name boiler
+    carry rocket-fuel 10 in @22,65 --name boiler
+    carry rocket-fuel 10 in @18,68 --name boiler
+    carry rocket-fuel 10 in @22,68 --name boiler
+    carry rocket-fuel 10 in @18,71 --name boiler
+    carry rocket-fuel 10 in @22,71 --name boiler
+    carry rocket-fuel 10 in @18,74 --name boiler
+    carry rocket-fuel 10 in @22,74 --name boiler
+    at +4m
+    game --file lua/island.lua cut=no
+    decon 32,-4,32,-4
+    decon 29,-5,31,-3
+    decon 28,-4,28,-4
+    paste out/job_chem.fkp @0,0 ghosts
+    paste out/solid.fkp @0,0 ghosts
+    at +5m
+    game --file lua/health.lua x=1
+    when have passive-provider-chest >= 16
+    decon 34,-4,34,-4
+    decon 35,-5,37,-3
+    decon 38,-4,38,-4
+    paste out/job_log.fkp @0,0 ghosts
+  ]
+  [
+  when research metallurgic-science-pack
+  paste out/v_f4.fkp @0,0 ghosts on vulcanus
+  paste out/v_drill3.fkp @0,0 ghosts on vulcanus
+  paste out/v_drill4.fkp @0,0 ghosts on vulcanus
+  paste out/v_drill5.fkp @0,0 ghosts on vulcanus
+  ]
+)
+end +700m

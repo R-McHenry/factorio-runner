@@ -82,3 +82,15 @@ W.variants['padstore'] = ['fkp 3 padstore'] + [f'e ps{i} storage-chest {x},{y}' 
 W.flush()
 job('job_pump', R4, 'S', 'pump', 2, mach=A2)
 W.flush()
+# ==== p28: the coal by the steam belt is dug out: solid fuel out of the south-east oil heats the boilers
+W.flush()
+g = 'solid'
+for c in [c for c, v in W.reserve.items() if v == 'chem' or v == 'pipes']: W.reserve.pop(c)
+for x in (18, 22, 33, 37):
+    W.add(g, 'chemical-plant', x, -24, 'N', recipe='solid-fuel-from-light-oil')
+    for s_ in (-1, 1): dive(g, x + s_, -31, -26)
+    hand(g, x, -22, 'N', **limit('solid-fuel', 2000)); W.add(g, 'passive-provider-chest', x, -21)
+W.add(g, 'requester-chest', 18, 55, **reqs(solid_fuel=200)); hand(g, 19, 55, 'W', 'fast-inserter')
+W.add(g, 'requester-chest', 18, 56, **reqs(rocket_fuel=40)); hand(g, 19, 56, 'W')
+W.autopole(g); W.connect(g); W.flush()
+p = os.path.join(HERE, 'out', 'solid.fkp'); L = [l for l in open(p) if 'oil2/' not in l]; open(p, 'w').writelines(L)
