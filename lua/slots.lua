@@ -1,0 +1,1 @@
+for _,p in pairs(game.forces.player.platforms) do if p.name==ARGS.kv.name then local i=p.hub.get_inventory(defines.inventory.hub_main) local t={} for n=1,#i do local s=i[n] if s.valid_for_read then t[s.name]=(t[s.name] or 0)+1 end end local o={} for k,v in pairs(t) do if v>1 then o[#o+1]=k..' '..v end end rcon.print(#i..' slots; more than one: '..table.concat(o,', ')) end end

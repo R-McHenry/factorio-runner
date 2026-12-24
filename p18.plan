@@ -1,12 +1,18 @@
 # robin is loaded into her bare hub: the floor last, for a bare hub loses two tiles a minute; ice too, for without it she cannot leave
 from p17b
 game --file ../fk/library/platform.lua create name=robin planet=fulgora
+[ decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_bay.fkp @0,0 ghosts
+]
 [
   when used space-platform-starter-pack >= 3
-  game --file lua/ask.lua hub=robin space-platform-foundation=50:50 gun-turret=12:12 transport-belt=24:24 splitter=1:1 underground-belt=2:2 fast-inserter=4:4 long-handed-inserter=3:3 accumulator=3:3 crusher=2:2 asteroid-collector=3:3 chemical-plant=3:3 pump=1:1 thruster=1:1 repair-pack=50:50 ice=100:100 inserter=46:46 medium-electric-pole=36:36 solar-panel=12:12 assembling-machine-2=6:6 electric-furnace=5:5 pipe=20:20 processing-unit=260:260 electric-engine-unit=200:200 low-density-structure=60:60 rocket-fuel=60:60 requester-chest=8:8 passive-provider-chest=8:8 logistic-robot=30:30 automation-science-pack=200:200 logistic-science-pack=200:200 firearm-magazine=1300:100
+  game --file lua/bay_floor.lua name=robin
+  paste out/freighter_bay.fkp @0,0 ghosts on platform-2        # twenty slots more
+  game --file lua/ask.lua hub=robin space-platform-foundation=50:50 gun-turret=12:12 transport-belt=24:24 splitter=1:1 underground-belt=2:2 fast-inserter=4:4 long-handed-inserter=3:3 accumulator=3:3 crusher=2:2 asteroid-collector=3:3 chemical-plant=3:3 pump=1:1 thruster=1:1 repair-pack=50:50 ice=100:100 inserter=46:46 medium-electric-pole=36:36 solar-panel=12:12 assembling-machine-2=6:6 electric-furnace=4:4 pipe=20:20 processing-unit=260:260 electric-engine-unit=200:200 low-density-structure=60:60 rocket-fuel=60:60 requester-chest=8:8 passive-provider-chest=8:8 logistic-robot=30:30 automation-science-pack=600:600 logistic-science-pack=600:600 chemical-science-pack=600:600 firearm-magazine=1700:100
   asked: warn "the hub is asked for everything but the floor"
-  at +75m
-  game --file lua/ask.lua hub=robin space-platform-foundation=450:50 gun-turret=12:12 transport-belt=24:24 splitter=1:1 underground-belt=2:2 fast-inserter=4:4 long-handed-inserter=3:3 accumulator=3:3 crusher=2:2 asteroid-collector=3:3 chemical-plant=3:3 pump=1:1 thruster=1:1 repair-pack=50:50 ice=100:100 inserter=46:46 medium-electric-pole=36:36 solar-panel=12:12 assembling-machine-2=6:6 electric-furnace=5:5 pipe=20:20 processing-unit=260:260 electric-engine-unit=200:200 low-density-structure=60:60 rocket-fuel=60:60 requester-chest=8:8 passive-provider-chest=8:8 logistic-robot=30:30 automation-science-pack=200:200 logistic-science-pack=200:200 firearm-magazine=1300:100
+  at +85m
+  game --file lua/ask.lua hub=robin space-platform-foundation=450:50 gun-turret=12:12 transport-belt=24:24 splitter=1:1 underground-belt=2:2 fast-inserter=4:4 long-handed-inserter=3:3 accumulator=3:3 crusher=2:2 asteroid-collector=3:3 chemical-plant=3:3 pump=1:1 thruster=1:1 repair-pack=50:50 ice=100:100 inserter=46:46 medium-electric-pole=36:36 solar-panel=12:12 assembling-machine-2=6:6 electric-furnace=4:4 pipe=20:20 processing-unit=260:260 electric-engine-unit=200:200 low-density-structure=60:60 rocket-fuel=60:60 requester-chest=8:8 passive-provider-chest=8:8 logistic-robot=30:30 automation-science-pack=600:600 logistic-science-pack=600:600 chemical-science-pack=600:600 firearm-magazine=1700:100
   at +20m
   game --file lua/held.lua name=robin
   save p18

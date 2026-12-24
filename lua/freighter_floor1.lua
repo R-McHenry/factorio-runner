@@ -1,0 +1,4 @@
+-- the floor of Wren (written by make_s20.py): ARGS surface=platform-N
+local s, n = (ARGS.kv.name and (function() for _,p in pairs(game.forces.player.platforms) do if p.name==ARGS.kv.name then return p.surface end end end)() or game.surfaces[ARGS.kv.surface]), 0
+for _, c in ipairs{{-7,-1},{-7,0},{-6,-1},{-6,0},{1,-9},{2,-9},{2,-8},{3,-9},{3,-8},{3,-7},{3,-6},{4,-12},{4,-11},{4,-10},{4,-9},{5,-12},{5,-11},{5,-10},{5,-9},{5,-8},{5,-7},{5,-6},{6,-12},{6,-11},{6,-10},{6,-9},{6,-8},{6,-7},{6,-6},{7,-12},{7,-11},{7,-9},{7,-8},{7,-7},{7,-6},{7,-5},{8,-12},{8,-11},{8,-10},{8,-9},{9,-12},{9,-11},{9,-10},{9,-9},{10,-12},{10,-11},{10,-10},{10,-9},{11,-12},{11,-11}} do if s.get_tile(c[1], c[2]).name == 'empty-space' then s.create_entity{name='tile-ghost', inner_name='space-platform-foundation', position={c[1]+0.5, c[2]+0.5}, force='player'} n = n + 1 end end
+rcon.print(n .. ' floor ghosts')
