@@ -1,0 +1,432 @@
+fkp 3 green
+inst s module origin 0,0 rot 0 box -300,-300,300,300
+w 0 copper s/m0 s/m1
+w 0 copper s/m0 s/m2362
+w 0 copper s/m1 s/m2
+w 0 copper s/m1 s/m3
+w 0 copper s/m2 s/m4
+w 0 copper s/m3 s/m5
+w 0 copper s/m5 s/m6
+w 0 copper s/m5 s/m2366
+w 0 copper s/m6 s/m2371
+w 0 copper s/m94 s/m99
+w 0 copper s/m94 s/m2367
+w 0 copper s/m99 s/m104
+w 0 copper s/m179 s/m184
+w 0 copper s/m179 s/m1128
+w 0 copper s/m184 s/m189
+w 0 copper s/m250 s/m269
+w 0 copper s/m250 s/m2372
+w 0 copper s/m269 s/m288
+w 0 copper s/m269 s/m1199
+w 0 copper s/m288 s/m307
+w 0 copper s/m307 s/m326
+w 0 copper s/m326 s/m327
+w 0 copper s/m327 s/m2373
+w 0 copper s/m651 s/m656
+w 0 copper s/m651 s/m907
+w 0 copper s/m651 s/m2380
+w 0 copper s/m656 s/m661
+w 0 copper s/m760 s/m779
+w 0 copper s/m779 s/m798
+w 0 copper s/m798 s/m817
+w 0 copper s/m817 s/m818
+w 0 copper s/m818 s/m2361
+w 0 copper s/m818 s/m2362
+w 0 copper s/m818 s/m2374
+w 0 copper s/m907 s/m912
+w 0 copper s/m907 s/m2397
+w 0 copper s/m912 s/m917
+w 0 copper s/m917 s/m2381
+w 0 copper s/m1003 s/m1022
+w 0 copper s/m1003 s/m2382
+w 0 copper s/m1022 s/m1041
+w 0 copper s/m1041 s/m1060
+w 0 copper s/m1060 s/m2373
+w 0 copper s/m1060 s/m2374
+w 0 copper s/m1061 s/m2374
+w 0 copper s/m1128 s/m1133
+w 0 copper s/m1128 s/m2375
+w 0 copper s/m1133 s/m1138
+w 0 copper s/m1199 s/m1218
+w 0 copper s/m1199 s/m2399
+w 0 copper s/m1218 s/m1237
+w 0 copper s/m1237 s/m1256
+w 0 copper s/m1256 s/m1275
+w 0 copper s/m1275 s/m1276
+w 0 copper s/m1275 s/m2405
+w 0 copper s/m2360 s/m2361
+w 0 copper s/m2360 s/m2379
+w 0 copper s/m2363 s/m2364
+w 0 copper s/m2363 s/m2365
+w 0 copper s/m2363 s/m2366
+w 0 copper s/m2364 s/m2396
+w 0 copper s/m2365 s/m2389
+w 0 copper s/m2367 s/m2368
+w 0 copper s/m2368 s/m2415
+w 0 copper s/m2369 s/m2407
+w 0 copper s/m2370 s/m2406
+w 0 copper s/m2370 s/m2412
+w 0 copper s/m2372 s/m2375
+w 0 copper s/m2376 s/m2377
+w 0 copper s/m2377 s/m2378
+w 0 copper s/m2378 s/m2379
+w 0 copper s/m2381 s/m2398
+w 0 copper s/m2382 s/m2398
+w 0 copper s/m2383 s/m2384
+w 0 copper s/m2383 s/m2386
+w 0 copper s/m2383 s/m2396
+w 0 copper s/m2384 s/m2387
+w 0 copper s/m2384 s/m2391
+w 0 copper s/m2385 s/m2390
+w 0 copper s/m2385 s/m2391
+w 0 copper s/m2385 s/m2392
+w 0 copper s/m2388 s/m2391
+w 0 copper s/m2388 s/m2393
+w 0 copper s/m2392 s/m2394
+w 0 copper s/m2394 s/m2395
+w 0 copper s/m2400 s/m2402
+w 0 copper s/m2400 s/m2404
+w 0 copper s/m2400 s/m2412
+w 0 copper s/m2401 s/m2403
+w 0 copper s/m2401 s/m2404
+w 0 copper s/m2401 s/m2405
+w 0 copper s/m2407 s/m2412
+w 0 copper s/m2408 s/m2409
+w 0 copper s/m2408 s/m2416
+w 0 copper s/m2409 s/m2410
+w 0 copper s/m2409 s/m2411
+w 0 copper s/m2409 s/m2415
+w 0 copper s/m2410 s/m2413
+w 0 copper s/m2411 s/m2414
+w 0 copper s/m2412 s/m2415
+e s/m0 medium-electric-pole 8,11
+e s/m1 medium-electric-pole 10,14
+e s/m2 medium-electric-pole 10,18
+e s/m3 medium-electric-pole 14,14
+e s/m4 medium-electric-pole 14,18
+e s/m5 medium-electric-pole 21,13
+e s/m6 medium-electric-pole 21,17
+e s/m94 medium-electric-pole 40,57
+e s/m99 medium-electric-pole 47,57
+e s/m104 medium-electric-pole 54,57
+e s/m179 medium-electric-pole -13,72
+e s/m184 medium-electric-pole -13,79
+e s/m189 medium-electric-pole -13,86
+e s/m250 medium-electric-pole -10,60
+e s/m269 medium-electric-pole -8,58
+e s/m288 medium-electric-pole -8,51
+e s/m307 medium-electric-pole -8,44
+e s/m326 medium-electric-pole -8,37
+e s/m327 medium-electric-pole -8,30
+e s/m651 medium-electric-pole -49,36
+e s/m656 medium-electric-pole -42,36
+e s/m661 medium-electric-pole -35,36
+e s/m760 medium-electric-pole -29,11
+e s/m779 medium-electric-pole -22,11
+e s/m798 medium-electric-pole -15,11
+e s/m817 medium-electric-pole -8,11
+e s/m818 medium-electric-pole -1,11
+e s/m907 medium-electric-pole -52,29
+e s/m912 medium-electric-pole -45,29
+e s/m917 medium-electric-pole -38,29
+e s/m1003 medium-electric-pole -28,19
+e s/m1022 medium-electric-pole -21,19
+e s/m1041 medium-electric-pole -14,19
+e s/m1060 medium-electric-pole -7,19
+e s/m1061 medium-electric-pole 0,19
+e s/m1128 medium-electric-pole -6,71
+e s/m1133 medium-electric-pole -6,78
+e s/m1138 medium-electric-pole -6,85
+e s/m1199 medium-electric-pole -3,60
+e s/m1218 medium-electric-pole 0,58
+e s/m1237 medium-electric-pole 0,51
+e s/m1256 medium-electric-pole 0,44
+e s/m1275 medium-electric-pole 0,37
+e s/m1276 medium-electric-pole 0,30
+e s/m1493 assembling-machine-1 25,34 recipe=iron-gear-wheel
+e s/m1494 inserter 24,36 S
+e s/m1495 inserter 26,36 S
+e s/m1496 long-handed-inserter 25,36
+e s/m1497 assembling-machine-1 31,41 recipe=copper-cable
+e s/m1498 long-handed-inserter 30,39
+e s/m1499 assembling-machine-1 23,41 recipe=copper-cable
+e s/m1500 long-handed-inserter 22,39
+e s/m1501 assembling-machine-1 27,41 recipe=electronic-circuit
+e s/m1502 long-handed-inserter 26,39
+e s/m1503 inserter 27,39 S
+e s/m1504 inserter 28,39 S
+e s/m1505 inserter 29,40 E
+e s/m1506 inserter 29,41 E
+e s/m1507 inserter 25,40 W
+e s/m1508 inserter 25,41 W
+e s/m1509 assembling-machine-1 20,41 recipe=inserter
+e s/m1510 inserter 19,39
+e s/m1511 inserter 20,39
+e s/m1512 long-handed-inserter 21,39
+e s/m1513 inserter 20,43
+e s/m1514 assembling-machine-1 17,41 recipe=inserter
+e s/m1515 inserter 16,39
+e s/m1516 inserter 17,39
+e s/m1517 long-handed-inserter 18,39
+e s/m1518 inserter 17,43
+e s/m1519 assembling-machine-1 14,41 recipe=transport-belt
+e s/m1520 inserter 13,39
+e s/m1521 long-handed-inserter 14,39
+e s/m1522 long-handed-inserter 13,43
+e s/m1523 long-handed-inserter 14,43
+e s/m1524 transport-belt 21,44 W
+e s/m1525 transport-belt 20,44 W
+e s/m1526 transport-belt 19,44 W
+e s/m1527 transport-belt 18,44 W
+e s/m1528 transport-belt 17,44 W
+e s/m1529 transport-belt 16,44 W
+e s/m1530 transport-belt 15,44 W
+e s/m1531 transport-belt 14,44 W
+e s/m1532 transport-belt 13,44 W
+e s/m1533 transport-belt 12,44 W
+e s/m1534 transport-belt 11,44 W
+e s/m1535 transport-belt 10,44 S
+e s/m1536 transport-belt 10,45 S
+e s/m1537 transport-belt 10,46 S
+e s/m1538 transport-belt 10,47 S
+e s/m1539 transport-belt 10,48 S
+e s/m1540 transport-belt 10,49 S
+e s/m1541 transport-belt 10,50 S
+e s/m1542 transport-belt 10,51 S
+e s/m1543 transport-belt 10,52 S
+e s/m1544 transport-belt 10,53 E
+e s/m1545 transport-belt 11,53 E
+e s/m1546 transport-belt 12,53 E
+e s/m1547 transport-belt 13,53 E
+e s/m1548 transport-belt 14,53 E
+e s/m1549 transport-belt 15,53 E
+e s/m1550 transport-belt 16,53 E
+e s/m1551 transport-belt 17,53 E
+e s/m1552 transport-belt 18,53 E
+e s/m1553 transport-belt 19,53 E
+e s/m1554 transport-belt 20,53 E
+e s/m1555 transport-belt 21,53 E
+e s/m1556 transport-belt 22,53 E
+e s/m1557 transport-belt 23,53 E
+e s/m1558 transport-belt 24,53 E
+e s/m1559 transport-belt 25,53 E
+e s/m1560 transport-belt 26,53 E
+e s/m1561 transport-belt 27,53 E
+e s/m1562 transport-belt 28,53 E
+e s/m1563 transport-belt 29,53 E
+e s/m1564 transport-belt 30,53 E
+e s/m1565 transport-belt 31,53 E
+e s/m1566 transport-belt 32,53 E
+e s/m1567 transport-belt 15,45 W
+e s/m1568 transport-belt 14,45 W
+e s/m1569 transport-belt 13,45 W
+e s/m1570 transport-belt 12,45 W
+e s/m1571 transport-belt 11,45 S
+e s/m1572 transport-belt 11,46 S
+e s/m1573 transport-belt 11,47 S
+e s/m1574 transport-belt 11,48 S
+e s/m1575 transport-belt 11,49 S
+e s/m1576 transport-belt 11,50 S
+e s/m1577 transport-belt 11,51 S
+e s/m1578 transport-belt 11,52 E
+e s/m1579 transport-belt 12,52 E
+e s/m1580 transport-belt 13,52 E
+e s/m1581 transport-belt 14,52 E
+e s/m1582 transport-belt 15,52 E
+e s/m1583 transport-belt 16,52 E
+e s/m1584 transport-belt 17,52 E
+e s/m1585 transport-belt 18,52 E
+e s/m1586 transport-belt 19,52 E
+e s/m1587 transport-belt 20,52 E
+e s/m1588 transport-belt 21,52 E
+e s/m1589 transport-belt 22,52 E
+e s/m1590 transport-belt 23,52 E
+e s/m1591 transport-belt 24,52 E
+e s/m1592 transport-belt 25,52 E
+e s/m1593 transport-belt 26,52 E
+e s/m1594 transport-belt 27,52 E
+e s/m1595 transport-belt 28,52 E
+e s/m1596 transport-belt 29,52 E
+e s/m1597 transport-belt 30,52 E
+e s/m1598 transport-belt 31,52 E
+e s/m1599 transport-belt 32,52 E
+e s/m1600 assembling-machine-1 16,49 recipe=logistic-science-pack
+e s/m1601 inserter 15,51 S
+e s/m1602 long-handed-inserter 16,51 S
+e s/m1603 inserter 16,47 S
+e s/m1604 assembling-machine-1 16,56 recipe=logistic-science-pack
+e s/m1605 inserter 15,54
+e s/m1606 long-handed-inserter 16,54
+e s/m1607 inserter 16,58
+e s/m1608 assembling-machine-1 19,49 recipe=logistic-science-pack
+e s/m1609 inserter 18,51 S
+e s/m1610 long-handed-inserter 19,51 S
+e s/m1611 inserter 19,47 S
+e s/m1612 assembling-machine-1 19,56 recipe=logistic-science-pack
+e s/m1613 inserter 18,54
+e s/m1614 long-handed-inserter 19,54
+e s/m1615 inserter 19,58
+e s/m1616 assembling-machine-1 22,49 recipe=logistic-science-pack
+e s/m1617 inserter 21,51 S
+e s/m1618 long-handed-inserter 22,51 S
+e s/m1619 inserter 22,47 S
+e s/m1620 assembling-machine-1 22,56 recipe=logistic-science-pack
+e s/m1621 inserter 21,54
+e s/m1622 long-handed-inserter 22,54
+e s/m1623 inserter 22,58
+e s/m1624 assembling-machine-1 25,49 recipe=logistic-science-pack
+e s/m1625 inserter 24,51 S
+e s/m1626 long-handed-inserter 25,51 S
+e s/m1627 inserter 25,47 S
+e s/m1628 assembling-machine-1 25,56 recipe=logistic-science-pack
+e s/m1629 inserter 24,54
+e s/m1630 long-handed-inserter 25,54
+e s/m1631 inserter 25,58
+e s/m1632 assembling-machine-1 28,49 recipe=logistic-science-pack
+e s/m1633 inserter 27,51 S
+e s/m1634 long-handed-inserter 28,51 S
+e s/m1635 inserter 28,47 S
+e s/m1636 assembling-machine-1 28,56 recipe=logistic-science-pack
+e s/m1637 inserter 27,54
+e s/m1638 long-handed-inserter 28,54
+e s/m1639 inserter 28,58
+e s/m1640 assembling-machine-1 31,49 recipe=logistic-science-pack
+e s/m1641 inserter 30,51 S
+e s/m1642 long-handed-inserter 31,51 S
+e s/m1643 inserter 31,47 S
+e s/m1644 assembling-machine-1 31,56 recipe=logistic-science-pack
+e s/m1645 inserter 30,54
+e s/m1646 long-handed-inserter 31,54
+e s/m1647 inserter 31,58
+e s/m1648 transport-belt 32,59 W
+e s/m1649 transport-belt 31,59 W
+e s/m1650 transport-belt 30,59 W
+e s/m1651 transport-belt 29,59 W
+e s/m1652 transport-belt 28,59 W
+e s/m1653 transport-belt 27,59 W
+e s/m1654 transport-belt 26,59 W
+e s/m1655 transport-belt 25,59 W
+e s/m1656 transport-belt 24,59 W
+e s/m1657 transport-belt 23,59 W
+e s/m1658 transport-belt 22,59 W
+e s/m1659 transport-belt 21,59 W
+e s/m1660 transport-belt 20,59 W
+e s/m1661 transport-belt 19,59 W
+e s/m1662 transport-belt 18,59 W
+e s/m1663 transport-belt 17,59 W
+e s/m1664 transport-belt 16,59 W
+e s/m1665 transport-belt 15,59 W
+e s/m1666 transport-belt 14,59 W
+e s/m1667 transport-belt 13,59 W
+e s/m1668 transport-belt 12,59 W
+e s/m1669 transport-belt 11,59 W
+e s/m1670 transport-belt 10,59 W
+e s/m1671 transport-belt 9,59
+e s/m1672 transport-belt 9,58
+e s/m1673 transport-belt 9,57
+e s/m1674 transport-belt 9,56
+e s/m1675 transport-belt 9,55
+e s/m1676 transport-belt 9,54
+e s/m1677 transport-belt 9,53
+e s/m1678 transport-belt 9,52
+e s/m1679 transport-belt 9,51
+e s/m1680 transport-belt 9,50
+e s/m1681 transport-belt 9,49
+e s/m1682 transport-belt 9,48
+e s/m1683 transport-belt 9,47
+e s/m1684 underground-belt 9,46 E ug=in
+e s/m1685 underground-belt 12,46 E ug=out
+e s/m1686 transport-belt 13,46 E
+e s/m1687 transport-belt 14,46 E
+e s/m1688 transport-belt 15,46 E
+e s/m1689 transport-belt 16,46 E
+e s/m1690 transport-belt 17,46 E
+e s/m1691 transport-belt 18,46 E
+e s/m1692 transport-belt 19,46 E
+e s/m1693 transport-belt 20,46 E
+e s/m1694 transport-belt 21,46 E
+e s/m1695 transport-belt 22,46 E
+e s/m1696 transport-belt 23,46 E
+e s/m1697 transport-belt 24,46 E
+e s/m1698 transport-belt 25,46 E
+e s/m1699 transport-belt 26,46 E
+e s/m1700 transport-belt 27,46 E
+e s/m1701 transport-belt 28,46 E
+e s/m1702 transport-belt 29,46 E
+e s/m1703 transport-belt 30,46 E
+e s/m1704 transport-belt 31,46 E
+e s/m1705 transport-belt 32,46 E
+e s/m1706 transport-belt 33,46 E
+e s/m1707 transport-belt 34,46 E
+e s/m1708 transport-belt 35,46 E
+e s/m1709 transport-belt 36,46
+e s/m1710 transport-belt 36,45
+e s/m1711 transport-belt 36,44
+e s/m1712 transport-belt 36,43
+e s/m1713 transport-belt 36,42
+e s/m1714 transport-belt 36,41
+e s/m1715 transport-belt 36,40
+e s/m1716 transport-belt 36,39
+e s/m1717 transport-belt 36,38
+e s/m1718 transport-belt 36,37
+e s/m1719 transport-belt 36,36
+e s/m1720 transport-belt 36,35
+e s/m1721 transport-belt 36,34
+e s/m2360 medium-electric-pole -12,1
+e s/m2361 medium-electric-pole -4,5
+e s/m2362 medium-electric-pole 2,11
+e s/m2363 medium-electric-pole 24,4
+e s/m2364 medium-electric-pole 29,7
+e s/m2365 medium-electric-pole 24,1
+e s/m2366 medium-electric-pole 21,12
+e s/m2367 medium-electric-pole 39,54
+e s/m2368 medium-electric-pole 34,47
+e s/m2369 medium-electric-pole 31,39
+e s/m2370 medium-electric-pole 26,32
+e s/m2371 medium-electric-pole 26,23
+e s/m2372 medium-electric-pole -10,63
+e s/m2373 medium-electric-pole -7,22
+e s/m2374 medium-electric-pole -1,16
+e s/m2375 medium-electric-pole -10,64
+e s/m2376 medium-electric-pole -12,-24
+e s/m2377 medium-electric-pole -15,-16
+e s/m2378 medium-electric-pole -16,-8
+e s/m2379 medium-electric-pole -12,0
+e s/m2380 medium-electric-pole -50,38
+e s/m2381 medium-electric-pole -35,27
+e s/m2382 medium-electric-pole -32,19
+e s/m2383 medium-electric-pole 36,4
+e s/m2384 medium-electric-pole 43,4
+e s/m2385 medium-electric-pole 49,1
+e s/m2386 medium-electric-pole 34,0
+e s/m2387 medium-electric-pole 41,-3
+e s/m2388 medium-electric-pole 49,10
+e s/m2389 medium-electric-pole 27,1
+e s/m2390 medium-electric-pole 49,0
+e s/m2391 medium-electric-pole 44,5
+e s/m2392 medium-electric-pole 52,1
+e s/m2393 medium-electric-pole 52,10
+e s/m2394 medium-electric-pole 56,0
+e s/m2395 medium-electric-pole 60,5
+e s/m2396 medium-electric-pole 36,8
+e s/m2397 medium-electric-pole -59,29
+e s/m2398 medium-electric-pole -33,27
+e s/m2399 medium-electric-pole -3,62
+e s/m2400 medium-electric-pole 20,36
+e s/m2401 medium-electric-pole 11,36
+e s/m2402 medium-electric-pole 19,29
+e s/m2403 medium-electric-pole 10,29
+e s/m2404 medium-electric-pole 17,36
+e s/m2405 medium-electric-pole 8,36
+e s/m2406 medium-electric-pole 27,32
+e s/m2407 medium-electric-pole 29,39
+e s/m2408 medium-electric-pole 29,54
+e s/m2409 medium-electric-pole 23,51
+e s/m2410 medium-electric-pole 17,54
+e s/m2411 medium-electric-pole 19,45
+e s/m2412 medium-electric-pole 25,39
+e s/m2413 medium-electric-pole 19,60
+e s/m2414 medium-electric-pole 16,45
+e s/m2415 medium-electric-pole 26,47
+e s/m2416 medium-electric-pole 28,60

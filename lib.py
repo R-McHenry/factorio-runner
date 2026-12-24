@@ -80,7 +80,7 @@ class World:
             if busy(cells[i]): raise ValueError(f"belt starts or turns on {s.grid.get((x, y)) and s.grid[x, y].name} at {x, y}")
             if i + 1 < len(cells) and busy(cells[i + 1]):
                 j = i + 1
-                while j < len(cells) and busy(cells[j]): j += 1
+                while j < len(cells) and (busy(cells[j]) or (j + 1 < len(cells) and busy(cells[j + 1]))): j += 1
                 if j >= len(cells) or any(c[2] != d for c in cells[i:j]) or j - i > 5: raise ValueError(f"cannot tunnel from {x, y} over {cells[i + 1][:2]}..{cells[min(j, len(cells) - 1)][:2]} ({j - i})")
                 # the entry must be reached straight on
                 out.append((x, y, d, "in")); out.append((cells[j][0], cells[j][1], d, "out")); i = j + 1; continue
@@ -106,9 +106,10 @@ class World:
                 else: raise ValueError(f"pipe blocked at {at(i)} by {s.grid[at(i)].name}")
                 s.add("pipe-to-ground", *at(i + k), d); i += k + 1
     # ---- poles
+    def standing(s): q = set(s.stages[:s.stages.index(s.stage) + 1]); return [e for e in s.ents if e.name in SUPPLY and e.stage in q]
     def poles(s, kind="medium-electric-pole", only=None, avoid=(), power=()):
         """Poles for whatever of this stage no pole supplies yet, then one net with all poles there are."""
-        r = SUPPLY[kind]; ps = [e for e in s.ents if e.name in SUPPLY]; avoid = set(avoid) | s.nopole
+        r = SUPPLY[kind]; ps = s.standing(); avoid = set(avoid) | s.nopole
         def supplied(e): return any(e.x <= p.x + SUPPLY[p.name] and e.x + e.w - 1 >= p.x - SUPPLY[p.name] and e.y <= p.y + SUPPLY[p.name] and e.y + e.h - 1 >= p.y - SUPPLY[p.name] for p in ps)
         need = {e.id: e for e in s.ents if e.stage == s.stage and (e.name not in NOPOWER or e.name == "steam-turbine") and not supplied(e)}
         cov = {}
@@ -131,7 +132,7 @@ class World:
     def join(s, kind="medium-electric-pole", avoid=()):
         avoid = set(avoid) | s.nopole
         while True:
-            ps = [e for e in s.ents if e.name in SUPPLY]; top = list(range(len(ps)))
+            ps = s.standing(); top = list(range(len(ps)))
             def root(i):
                 while top[i] != i: i = top[i]
                 return i

@@ -1,40 +1,18 @@
 fkp 3 mall1
 inst s module origin 0,0 rot 0 box -300,-300,300,300
 w 0 copper s/m0 s/m1
-w 0 copper s/m0 s/m579
+w 0 copper s/m0 s/m2362
 w 0 copper s/m1 s/m2
 w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
-w 0 copper s/m2 s/m576
 w 0 copper s/m3 s/m5
 w 0 copper s/m5 s/m6
-w 0 copper s/m5 s/m592
-w 0 copper s/m6 s/m583
-w 0 copper s/m94 s/m588
-w 0 copper s/m154 s/m159
-w 0 copper s/m154 s/m577
-w 0 copper s/m159 s/m164
-w 0 copper s/m225 s/m226
-w 0 copper s/m225 s/m577
-w 0 copper s/m226 s/m245
-w 0 copper s/m245 s/m264
-w 0 copper s/m264 s/m283
-w 0 copper s/m283 s/m302
-w 0 copper s/m302 s/m575
-w 0 copper s/m574 s/m578
-w 0 copper s/m574 s/m587
-w 0 copper s/m575 s/m576
-w 0 copper s/m578 s/m579
-w 0 copper s/m580 s/m581
-w 0 copper s/m580 s/m588
-w 0 copper s/m581 s/m582
-w 0 copper s/m582 s/m583
-w 0 copper s/m584 s/m585
-w 0 copper s/m585 s/m586
-w 0 copper s/m586 s/m587
-w 0 copper s/m589 s/m590
-w 0 copper s/m589 s/m591
-w 0 copper s/m589 s/m592
+w 0 copper s/m5 s/m2366
+w 0 copper s/m2360 s/m2361
+w 0 copper s/m2361 s/m2362
+w 0 copper s/m2363 s/m2364
+w 0 copper s/m2363 s/m2365
+w 0 copper s/m2363 s/m2366
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -42,51 +20,29 @@ e s/m3 medium-electric-pole 14,14
 e s/m4 medium-electric-pole 14,18
 e s/m5 medium-electric-pole 21,13
 e s/m6 medium-electric-pole 21,17
-e s/m94 medium-electric-pole 40,57
-e s/m154 medium-electric-pole -13,72
-e s/m159 medium-electric-pole -13,79
-e s/m164 medium-electric-pole -13,86
-e s/m225 medium-electric-pole -10,60
-e s/m226 medium-electric-pole -5,59
-e s/m245 medium-electric-pole -8,52
-e s/m264 medium-electric-pole -8,45
-e s/m283 medium-electric-pole -8,38
-e s/m302 medium-electric-pole -8,31
-e s/m460 assembling-machine-1 23,-1 recipe=iron-gear-wheel
-e s/m461 fast-inserter 22,1 S
-e s/m462 long-handed-inserter 23,1
-e s/m463 assembling-machine-1 23,6 recipe=copper-cable
-e s/m464 long-handed-inserter 22,4
-e s/m465 assembling-machine-1 27,6 recipe=electronic-circuit
-e s/m466 long-handed-inserter 26,4
-e s/m467 fast-inserter 27,4 S
-e s/m468 inserter 25,5 W
-e s/m469 inserter 25,6 W
-e s/m470 inserter 29,5 E
-e s/m471 inserter 29,6 E
-e s/m472 assembling-machine-1 31,6 recipe=copper-cable
-e s/m473 long-handed-inserter 30,4
-e s/m474 assembling-machine-1 26,-1 recipe=iron-gear-wheel
-e s/m475 fast-inserter 25,1 S
-e s/m476 long-handed-inserter 26,1
-e s/m477 inserter 27,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"electronic-circuit","type":"item"}}'
-e s/m478 passive-provider-chest 27,9
-e s/m574 medium-electric-pole -12,1
-e s/m575 medium-electric-pole 0,27
-e s/m576 medium-electric-pole 6,21
-e s/m577 medium-electric-pole -10,64
-e s/m578 medium-electric-pole -4,5
-e s/m579 medium-electric-pole 3,10
-e s/m580 medium-electric-pole 36,49
-e s/m581 medium-electric-pole 32,41
-e s/m582 medium-electric-pole 28,33
-e s/m583 medium-electric-pole 24,25
-e s/m584 medium-electric-pole -12,-24
-e s/m585 medium-electric-pole -15,-16
-e s/m586 medium-electric-pole -16,-8
-e s/m587 medium-electric-pole -12,0
-e s/m588 medium-electric-pole 36,52
-e s/m589 medium-electric-pole 24,4
-e s/m590 medium-electric-pole 29,7
-e s/m591 medium-electric-pole 24,1
-e s/m592 medium-electric-pole 21,12
+e s/m485 assembling-machine-1 23,-1 recipe=iron-gear-wheel
+e s/m486 fast-inserter 22,1 S
+e s/m487 long-handed-inserter 23,1
+e s/m488 assembling-machine-1 23,6 recipe=copper-cable
+e s/m489 long-handed-inserter 22,4
+e s/m490 assembling-machine-1 27,6 recipe=electronic-circuit
+e s/m491 long-handed-inserter 26,4
+e s/m492 fast-inserter 27,4 S
+e s/m493 inserter 25,5 W
+e s/m494 inserter 25,6 W
+e s/m495 inserter 29,5 E
+e s/m496 inserter 29,6 E
+e s/m497 assembling-machine-1 31,6 recipe=copper-cable
+e s/m498 long-handed-inserter 30,4
+e s/m499 assembling-machine-1 26,-1 recipe=iron-gear-wheel
+e s/m500 fast-inserter 25,1 S
+e s/m501 long-handed-inserter 26,1
+e s/m502 inserter 27,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e s/m503 passive-provider-chest 27,9
+e s/m2360 medium-electric-pole -12,1
+e s/m2361 medium-electric-pole -4,5
+e s/m2362 medium-electric-pole 2,11
+e s/m2363 medium-electric-pole 24,4
+e s/m2364 medium-electric-pole 29,7
+e s/m2365 medium-electric-pole 24,1
+e s/m2366 medium-electric-pole 21,12

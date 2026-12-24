@@ -31,17 +31,18 @@ def drills(ore, belt, along, units, vertical=True, start=0, pole=MP, least=8, co
         p = along + 7 * u + 6; w.add(pole, *((belt - 1, p) if vertical else (p, belt - 1)))
     return n
 
-def smelter(flow, X, Y, mods, first=0, kind="stone-furnace", pole=MP):
+def smelter(flow, X, Y, mods, first=0, kind="stone-furnace", pole=MP, last=True):
     """Furnaces either side of two belts: b1 (ore | coal) at v=0 and b2 (plates) at v=1; u runs along the flow. Seven cells a module of six furnaces."""
     R, L = (flow + 1) % 4, (flow + 3) % 4
     def at(u, v, lu=1, lv=1): return (X + v, Y - u - lu + 1) if flow == N else (X + u, Y + v)
     for k in range(first, first + mods):
-        for f in (0, 2, 4):
+        for f in (1, 3, 5):
             u = 7 * k + f
             w.add(kind, *at(u, -3, 2, 2)); w.add(kind, *at(u, 3, 2, 2))
             w.hand(*at(u, -1), R); w.hand(*at(u + 1, -1), L, LONG)
             w.hand(*at(u, 2), L, LONG); w.hand(*at(u + 1, 2), R)
-        w.add(pole, *at(7 * k + 6, -1))
+        w.add(pole, *at(7 * k, -1))
+    if last: w.add(pole, *at(7 * (first + mods), -1))
 
 def iron(xm, xb, top, units, trunk=61):
     """Mine belt at xm flowing north, under the coal trunk, squeezed on one lane, coal on the other, then the smelter at xb (28 furnaces' length)."""
@@ -50,7 +51,6 @@ def iron(xm, xb, top, units, trunk=61):
     w.add("transport-belt", xm - 1, trunk - 2, E); w.run([(xm, trunk - 2), (xb, trunk - 2), (xb, trunk - 3 - 26)])
     w.hand(xm + 1, trunk - 1, S)
     w.add(MP, xm + 2, trunk - 1)
-    w.add(MP, xb + 2, trunk - 2)
     smelter(N, xb, trunk - 3, 4)
     return n
 
@@ -67,6 +67,7 @@ w.pipe([(-14, -45), (-6, -45), (-6, -8), (-8, -8)])
 w.begin("power2"); half(-1); w.pipe([(-7, -20), (-8, -20)])
 # ---------------------------------------------------------------- coal
 w.begin("coal1"); drills("coal", 58, 34, 1, vertical=False)
+w.begin("coal2"); drills("coal", 58, 41, 2, vertical=False); w.run([(54, 58), (40, 58)])
 w.begin("trunk1"); w.run([(39, 58), (33, 58), (33, 61), (-12, 61)])
 # ---------------------------------------------------------------- iron 2: the mall's
 w.begin("iron2"); n2 = iron(-12, -7, 66, 3)
@@ -106,8 +107,53 @@ top(53, "pipe", 1, 0); out("pipe", 54, True, "storage-chest"); w.hand(56, -1, W)
 bot(57, "automation-science-pack"); out("automation-science-pack", 58, False, "storage-chest", n=100)
 w.begin("port3"); w.add("roboport", 36, 11)
 
+# ---------------------------------------------------------------- copper: two rows of drills, two smelters
+w.begin("trunk2"); w.run([(-13, 61), (-33, 61), (-33, 32)])
+w.begin("copper2"); drills("copper-ore", 37, -55, 3, vertical=False)
+w.run([(-55, 37), (-35, 37)]); w.tunnel(-34, 37, E, 2); w.add("transport-belt", -31, 38, N); w.run([(-31, 37), (-31, 12), (-3, 12)])
+w.hand(-32, 35, W); w.hand(-32, 33, W); smelter(E, -29, 12, 4)
+w.begin("platecu2"); w.run([(-29, 13), (2, 13), (2, 23), (16, 23)]); w.add("splitter", 17, 23, E); w.run([(18, 23), (18, 0), (20, 0), (20, 1)])
+w.begin("copper1"); drills("copper-ore", 30, -58, 3, vertical=False)
+w.run([(-58, 30), (-35, 30)]); w.tunnel(-34, 30, E, 4); w.add("transport-belt", -29, 31, N); w.run([(-29, 30), (-29, 20), (-1, 20)])
+w.hand(-30, 26, W, filt="coal"); smelter(E, -28, 20, 4)
+w.begin("platecu1"); w.run([(-28, 21), (1, 21), (1, -12)])
+# ---------------------------------------------------------------- science: gears, circuits, inserters, belts; red above, green below
+w.begin("iron1"); iron(-5, 1, 65, 3); w.run([(2, 58), (2, 30), (33, 30), (33, 36)])
+w.begin("sci0"); w.run([(18, 24), (34, 24), (34, 39), (33, 39), (33, 38)]); w.run([(33, 37), (6, 37)]); w.run([(32, 38), (6, 38)])
+Y1, Y2 = 37, 38                                                 # M1 (iron | copper), M2 (gear | circuit); machines at 33..35 above and 40..42 below
+def sgear(x): w.add(AM1, x, 33, 0, recipe="iron-gear-wheel"); w.hand(x, 36, S); w.hand(x + 2, 36, S); w.hand(x + 1, 36, N, LONG)
+def sred(x): w.add(AM1, x, 33, 0, recipe="automation-science-pack"); w.hand(x, 36, S); w.hand(x + 1, 36, S, LONG); w.hand(x + 1, 32, S)
+def scable(x): w.add(AM1, x, 40, 0, recipe="copper-cable"); w.hand(x, 39, N, LONG)
+w.begin("red")
+sgear(30); sgear(27); [sred(x) for x in (21, 18, 15, 12, 9, 6)]; w.run([(6, 31), (36, 31), (36, 32)])
+w.begin("green"); sgear(24)
+scable(30); scable(22); w.add(AM1, 26, 40, 0, recipe="electronic-circuit"); w.hand(26, 39, N, LONG); w.hand(27, 39, S); w.hand(28, 39, S)
+[w.hand(29, y, E) for y in (40, 41)]; [w.hand(25, y, W) for y in (40, 41)]
+for x in (19, 16): w.add(AM1, x, 40, 0, recipe="inserter"); w.hand(x, 39, N); w.hand(x + 1, 39, N); w.hand(x + 2, 39, N, LONG); w.hand(x + 1, 43, N)
+w.add(AM1, 13, 40, 0, recipe="transport-belt"); w.hand(13, 39, N); w.hand(14, 39, N, LONG); w.hand(13, 43, N, LONG); w.hand(14, 43, N, LONG)
+w.run([(21, 44), (10, 44), (10, 53), (32, 53)]); w.run([(15, 45), (11, 45), (11, 52), (32, 52)])
+for x in range(15, 33, 3):
+    w.add(AM1, x, 48, 0, recipe="logistic-science-pack"); w.hand(x, 51, S); w.hand(x + 1, 51, S, LONG); w.hand(x + 1, 47, S)
+    w.add(AM1, x, 55, 0, recipe="logistic-science-pack"); w.hand(x, 54, N); w.hand(x + 1, 54, N, LONG); w.hand(x + 1, 58, N)
+w.run([(32, 59), (9, 59), (9, 46), (36, 46), (36, 34)])
+# ---------------------------------------------------------------- labs
+LY = 33
+w.begin("labs0"); w.run([(36, LY), (73, LY)])
+def labs(k):
+    x = 38 + 3 * k
+    for y in (-8, -4, 3, 7): w.add("lab", x, LY + y)
+    w.hand(x, LY - 1, S); w.hand(x + 1, LY - 1, S, LONG); w.hand(x + 1, LY - 5, S); w.hand(x, LY + 2, N); w.hand(x + 1, LY + 2, N, LONG); w.hand(x + 1, LY + 6, N)
+w.begin("labs1"); [labs(k) for k in range(0, 4)]
+w.begin("labs2"); [labs(k) for k in range(4, 8)]
+w.begin("labs3"); [labs(k) for k in range(8, 12)]
+# ---------------------------------------------------------------- iron 3 and 4
+w.begin("iron4"); iron(-26, -23, 67, 3); w.run([(-22, 58), (-22, 27), (3, 27), (3, -12)])
+w.begin("iron3"); iron(-19, -15, 67, 3); w.run([(-14, 58), (-14, 28), (4, 28), (4, -12)])
+
 if __name__ == "__main__":
     print("drills", n2)
+    # the order the stages are built in: each one's poles stand on those of the stages before it
+    first = "kit power1 mall0 mall1 coal1 trunk1 iron2 plate2 power2 coal2 trunk2 copper2 platecu2 mall2 mall3 mall4 port3".split(); w.stages = first + [s for s in w.stages if s not in first]
     for st in w.stages[1:]: w.begin(st); w.poles()
     for st in w.stages[1:]: print(st, w.write(st), dict(w.count([st])))
     w.show(-20, 20, 62, 92) if "-m" in sys.argv else None
