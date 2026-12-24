@@ -6,20 +6,20 @@ w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
 w 0 copper s/m5 s/m6
 w 0 copper s/m3 s/m5
-w 0 copper s/m4521 s/m0
-w 0 copper s/m4519 s/m4520
-w 0 copper s/m4516 s/m4517
-w 0 copper s/m4517 s/m4518
-w 0 copper s/m4518 s/m4519
-w 0 copper s/m4520 s/m4521
-w 0 copper s/m4523 s/m4519
-w 0 copper s/m4522 s/m4523
-w 0 copper s/m4529 s/m2
-w 0 copper s/m4525 s/m4526
-w 0 copper s/m4524 s/m4525
-w 0 copper s/m4526 s/m4527
-w 0 copper s/m4527 s/m4528
-w 0 copper s/m4528 s/m4529
+w 0 copper s/m4565 s/m0
+w 0 copper s/m4563 s/m4564
+w 0 copper s/m4560 s/m4561
+w 0 copper s/m4561 s/m4562
+w 0 copper s/m4562 s/m4563
+w 0 copper s/m4564 s/m4565
+w 0 copper s/m4567 s/m4563
+w 0 copper s/m4566 s/m4567
+w 0 copper s/m4573 s/m2
+w 0 copper s/m4569 s/m4570
+w 0 copper s/m4568 s/m4569
+w 0 copper s/m4570 s/m4571
+w 0 copper s/m4571 s/m4572
+w 0 copper s/m4572 s/m4573
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -28,17 +28,17 @@ e s/m4 medium-electric-pole 14,18
 e s/m5 medium-electric-pole 21,13
 e s/m6 medium-electric-pole 21,17
 e s/m641 roboport -29,54
-e s/m4516 medium-electric-pole -8,-34
-e s/m4517 medium-electric-pole -4,-26
-e s/m4518 medium-electric-pole 0,-18
-e s/m4519 medium-electric-pole 0,-9
-e s/m4520 medium-electric-pole 5,-2
-e s/m4521 medium-electric-pole 5,7
-e s/m4522 medium-electric-pole -12,-7
-e s/m4523 medium-electric-pole -3,-7
-e s/m4524 medium-electric-pole -25,51
-e s/m4525 medium-electric-pole -20,44
-e s/m4526 medium-electric-pole -16,37
-e s/m4527 medium-electric-pole -11,30
-e s/m4528 medium-electric-pole -3,26
-e s/m4529 medium-electric-pole 5,22
+e s/m4560 medium-electric-pole -8,-34
+e s/m4561 medium-electric-pole -4,-26
+e s/m4562 medium-electric-pole 0,-18
+e s/m4563 medium-electric-pole 0,-9
+e s/m4564 medium-electric-pole 5,-2
+e s/m4565 medium-electric-pole 5,7
+e s/m4566 medium-electric-pole -12,-7
+e s/m4567 medium-electric-pole -3,-7
+e s/m4568 medium-electric-pole -25,51
+e s/m4569 medium-electric-pole -20,44
+e s/m4570 medium-electric-pole -16,37
+e s/m4571 medium-electric-pole -11,30
+e s/m4572 medium-electric-pole -3,26
+e s/m4573 medium-electric-pole 5,22

@@ -110,4 +110,6 @@ w.begin("silo"); w.mid("rocket-silo", 62, -28, 0, recipe="rocket-part"); w.req(6
 w.begin("guard"); GUNS = []                                     # the nest 240 tiles north sends its first eighty at 1h21m
 for x in range(38, 98, 8):
     for dx in (0, 2): w.add("gun-turret", x + dx, -90); GUNS.append((x + dx + 1, -89))
-NORTH = "wells refine gas water trunks coal3 port4 steel taps0 engines ec plastic sulfur rc blue port5 red2 guard crack lube fuel ec2 pu taps lds concrete brick silob found silo".split()
+w.begin("guard2"); GUNS2 = []                                   # the nests to the west come for the mines later
+for x, y in ((-64, 22), (-64, 24), (-64, 38), (-64, 40), (-46, 66), (-46, 68), (-46, 84), (-46, 86)): w.add("gun-turret", x, y); GUNS2.append((x + 1, y + 1))
+NORTH = "wells refine gas water trunks coal3 port4 steel taps0 engines ec plastic sulfur rc blue port5 red2 guard guard2 crack lube fuel ec2 pu taps lds concrete brick silob found silo".split()

@@ -17,6 +17,10 @@ from rg
   when built st
   cu1: paste out/copper1.fkp @0,0 ghosts
   pc1: paste out/platecu1.fkp @0,0 ghosts
+  when built cu1
+  when built ec
+  paste out/copper1c.fkp @0,0 ghosts
+  paste out/cushare.fkp @0,0 ghosts
 ]
 [ # the first steel's coal
   s0t: paste out/st0.fkp @0,0 ghosts
@@ -87,8 +91,6 @@ from rg
   rc: paste out/rc.fkp @0,0 ghosts
   when built rc
   bl: paste out/blue.fkp @0,0 ghosts
-  when built bl
-  r2: paste out/red2.fkp @0,0 ghosts
 ]
 [ when built ec
   l3: paste out/labs3.fkp @0,0 ghosts
@@ -372,8 +374,20 @@ from rg
   when built gu and have firearm-magazine >= 160
 {GUNS}
 ]
+[ # the west's guard
+  when built gu and built cr
+  g2: paste out/guard2.fkp @0,0 ghosts
+  when built g2 and have firearm-magazine >= 80
+{GUNS2}
+  at +10m
+  when have firearm-magazine >= 80
+{GUNS2}
+  at +15m
+  when have firearm-magazine >= 80
+{GUNS2}
+]
 [ # more rounds: the arm lets go of the copper it holds, then iron alone
-  when made gun-turret >= 16
+  when made gun-turret >= 24
   remove 31,1,31,1
   at +20s
   paste out/t31b.fkp @0,0 force

@@ -1,6 +1,6 @@
 # written by oil.py from oil.in
 from rg
-warn "opening d8145cb91836"
+warn "opening 6fa6a7e522e8"
 [ # iron for steel, the trunks north, coal
   paste out/red1b.fkp @0,0 ghosts
   i4: paste out/iron4.fkp @0,0 ghosts
@@ -19,6 +19,10 @@ warn "opening d8145cb91836"
   when built st
   cu1: paste out/copper1.fkp @0,0 ghosts
   pc1: paste out/platecu1.fkp @0,0 ghosts
+  when built cu1
+  when built ec
+  paste out/copper1c.fkp @0,0 ghosts
+  paste out/cushare.fkp @0,0 ghosts
 ]
 [ # the first steel's coal
   s0t: paste out/st0.fkp @0,0 ghosts
@@ -608,10 +612,13 @@ warn "opening d8145cb91836"
   at +30s
   game --file up.lua keep=0
 ]
+[ # something to study while the wells go up
+  when research oil-gathering
+  research gun-turret research-speed-1 advanced-material-processing concrete
+]
 [ # oil and what stands on it
   when made pipe-to-ground >= 40 and research oil-gathering
   recipe @58,-1 assembling-machine-1 pumpjack
-  research gun-turret advanced-material-processing concrete
   w: paste out/wells.fkp @0,0 ghosts
   g: paste out/gas.fkp @0,0 ghosts
   wa: paste out/water.fkp @0,0 ghosts
@@ -650,25 +657,21 @@ warn "opening d8145cb91836"
   rc: paste out/rc.fkp @0,0 ghosts
   when built rc
   bl: paste out/blue.fkp @0,0 ghosts
-  when built bl
-  r2: paste out/red2.fkp @0,0 ghosts
 ]
-[ when built bl
+[ when built ec
   l3: paste out/labs3.fkp @0,0 ghosts
 ]
-[ # blue studies: the game keeps seven in its queue
+[ # blue studies: the game keeps seven in its queue. Studies without blue fill the time until blue flows
   when research chemical-science-pack
-  research modules speed-module advanced-oil-processing lubricant electric-engine advanced-material-processing robotics
-  when research electric-engine
-  research logistic-robotics concrete
-  when research robotics
-  research processing-unit research-speed-1
+  game --file queue.lua modules speed-module flammables battery advanced-material-processing concrete research-speed-1
+  when made chemical-science-pack >= 30
+  game --file queue.lua advanced-oil-processing modules speed-module lubricant battery advanced-material-processing concrete
+  when research lubricant and research speed-module
+  research electric-engine robotics processing-unit
+  when research robotics and research concrete
+  research flammables research-speed-1 research-speed-2 logistic-robotics low-density-structure
   when research logistic-robotics
-  research low-density-structure rocket-fuel
-  when research processing-unit
-  research battery advanced-material-processing-2
-  when research low-density-structure
-  research research-speed-2 rocket-silo
+  research rocket-fuel advanced-material-processing-2 rocket-silo
 ]
 [ # the second half of the oil
   when built bl and made chemical-plant >= 3
@@ -932,6 +935,7 @@ warn "opening d8145cb91836"
   when built en
   p5: paste out/port5.fkp @0,0 ghosts
   when built p5
+  when built bl
   gu: paste out/guard.fkp @0,0 ghosts
   when built gu and have firearm-magazine >= 160
   carry firearm-magazine 10 in @39,-89
@@ -951,8 +955,41 @@ warn "opening d8145cb91836"
   carry firearm-magazine 10 in @95,-89
   carry firearm-magazine 10 in @97,-89
 ]
+[ # the west's guard
+  when built gu and built cr
+  g2: paste out/guard2.fkp @0,0 ghosts
+  when built g2 and have firearm-magazine >= 80
+  carry firearm-magazine 10 in @-63,23
+  carry firearm-magazine 10 in @-63,25
+  carry firearm-magazine 10 in @-63,39
+  carry firearm-magazine 10 in @-63,41
+  carry firearm-magazine 10 in @-45,67
+  carry firearm-magazine 10 in @-45,69
+  carry firearm-magazine 10 in @-45,85
+  carry firearm-magazine 10 in @-45,87
+  at +10m
+  when have firearm-magazine >= 80
+  carry firearm-magazine 10 in @-63,23
+  carry firearm-magazine 10 in @-63,25
+  carry firearm-magazine 10 in @-63,39
+  carry firearm-magazine 10 in @-63,41
+  carry firearm-magazine 10 in @-45,67
+  carry firearm-magazine 10 in @-45,69
+  carry firearm-magazine 10 in @-45,85
+  carry firearm-magazine 10 in @-45,87
+  at +15m
+  when have firearm-magazine >= 80
+  carry firearm-magazine 10 in @-63,23
+  carry firearm-magazine 10 in @-63,25
+  carry firearm-magazine 10 in @-63,39
+  carry firearm-magazine 10 in @-63,41
+  carry firearm-magazine 10 in @-45,67
+  carry firearm-magazine 10 in @-45,69
+  carry firearm-magazine 10 in @-45,85
+  carry firearm-magazine 10 in @-45,87
+]
 [ # more rounds: the arm lets go of the copper it holds, then iron alone
-  when made gun-turret >= 16
+  when made gun-turret >= 24
   remove 31,1,31,1
   at +20s
   paste out/t31b.fkp @0,0 force

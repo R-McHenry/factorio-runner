@@ -7,6 +7,7 @@ def slow(stage, kind, n=3):
     for i in range(0, len(c), n): out += [f"  when have {D.AM2} >= {len(c[i:i + n])}"] + [f"  upgrade @{x},{y} {D.AM1} {D.AM2}" for x, y in c[i:i + n]] + ["  at +20s"]
     return "\n".join(out)
 t = t.replace("{GUNS}", "\n".join(f"  carry firearm-magazine 10 in @{x},{y}" for x, y in D.GUNS))
+t = t.replace("{GUNS2}", "\n".join(f"  carry firearm-magazine 10 in @{x},{y}" for x, y in D.GUNS2))
 from opening import spider_track
 L = "transport-belt=150 inserter=40 long-handed-inserter=30 stone-furnace=12 small-electric-pole=20 underground-belt=6 splitter=2 pipe-to-ground=10"
 t = t.replace("{SPIDER}", spider_track([(32.1, 80, L)], 10) + "\n" + spider_track([(80, 150, L)], 30))
