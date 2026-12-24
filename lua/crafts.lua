@@ -1,0 +1,3 @@
+-- crafts.lua: every recipe by side of the map: crafts finished, and ingredients (for eaters.py, which takes two of these)
+local o={t=game.tick,r={}} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type={"assembling-machine","rocket-silo","furnace"},force="player"}) do local r=e.get_recipe() or (e.type=="furnace" and e.previous_recipe and prototypes.recipe[e.previous_recipe.name.name or e.previous_recipe.name]) if r then local k=r.name..(e.position.x>165 and "@E" or "@W") local t=o.r[k] or {n=0,w=0,d=0,i={}} o.r[k]=t t.n=t.n+1 t.d=t.d+e.products_finished if e.status==defines.entity_status.working then t.w=t.w+1 end for _,i in pairs(r.ingredients) do t.i[i.name]=i.amount end end end
+rcon.print(helpers.table_to_json(o))

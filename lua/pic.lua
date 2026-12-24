@@ -1,0 +1,6 @@
+-- pic.lua X0,Y0,X1,Y1: the built things as letters: belts > < ^ v (fast ones too), undergrounds { in } out, splitters S, inserters i, machines M, furnaces F, poles +, drills D, chests C, pipes =
+local a={} for n in ARGS.words[1]:gmatch("-?%d+") do a[#a+1]=tonumber(n) end local s=game.surfaces.nauvis local g={}
+local D={[0]="^",[4]=">",[8]="v",[12]="<"} local T={["splitter"]="S",["inserter"]="i",["assembling-machine"]="M",["furnace"]="F",["electric-pole"]="+",["mining-drill"]="D",["logistic-container"]="C",["container"]="C",["pipe"]="=",["pipe-to-ground"]="=",["ammo-turret"]="T",["electric-turret"]="L",["entity-ghost"]="?",["roboport"]="R"}
+for _,e in pairs(s.find_entities_filtered{area={{a[1],a[2]},{a[3]+1,a[4]+1}}}) do local c=T[e.type] if e.type=="transport-belt" then c=D[e.direction] elseif e.type=="underground-belt" then c=e.belt_to_ground_type=="input" and "{" or "}" elseif not c and (e.force.name=="player") then c="#" end
+ if c then local b=e.bounding_box for x=math.floor(b.left_top.x),math.ceil(b.right_bottom.x)-1 do for y=math.floor(b.left_top.y),math.ceil(b.right_bottom.y)-1 do g[x..","..y]=c end end end end
+local o={} for y=a[2],a[4] do local r={} for x=a[1],a[3] do r[#r+1]=g[x..","..y] or "." end o[#o+1]=string.format("%5d ",y)..table.concat(r) end rcon.print(table.concat(o,"\n"))
