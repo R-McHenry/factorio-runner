@@ -68,7 +68,7 @@ def ghosted(g): return g.lua("for _,e in pairs(game.surfaces.nauvis.find_entitie
 if __name__ == '__main__':
     g = main(); c, a = sys.argv[1], sys.argv[2:]
     if c == 'yard': yard(g)
-    elif c == 'ports': ports(g)
+    elif c == 'ports': n = list(map(int, a)); ports(g, list(zip(n[::2], n[1::2])) or PHASE)
     elif c == 'block': n = list(map(int, a)); blocks(g, *zip(n[::2], n[1::2])); settle(g, 2)
     elif c == 'restop': n = list(map(int, a)); restop(g, *zip(n[::2], n[1::2]))
     elif c == 'reline': reline(g)

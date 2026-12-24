@@ -135,29 +135,36 @@ def poles(L, kind='medium-electric-pole', off=(), standing=(), box=None, spare=0
         if best is None or not cand[best] & left: break
         put(best)
     L.unpowered = [need[i] for i in left]
-    # join the parts
-    def comps():
-        par = list(range(len(P)))
-        def f(i):
-            while par[i] != i: par[i] = par[par[i]]; i = par[i]
-            return i
-        for i in range(len(P)):
-            for j in range(i):
-                if dist(P[i], P[j]) <= rch(P[i], P[j]) + 1e-6: par[f(i)] = f(j)
-        return [f(i) for i in range(len(P))]
-    for _ in range(400):
-        c = comps()
-        if len(set(c)) <= 1: break
-        main = c[0]
-        a, b = min(((i, j) for i in range(len(P)) for j in range(len(P)) if c[i] == main and c[j] != main), key=lambda ij: dist(P[ij[0]], P[ij[1]]))
+    # join the parts (a union kept up as poles are added)
+    par = list(range(len(P))); XY = [(p[0], p[1]) for p in P]; RC = [POLE[p[2]][1] for p in P]; cellmap = {}
+    def f(i):
+        while par[i] != i: par[i] = par[par[i]]; i = par[i]
+        return i
+    G_ = 32
+    def link(i):
+        x, y = XY[i]; gx, gy = int(x)//G_, int(y)//G_
+        for u in (gx-1, gx, gx+1):
+            for v in (gy-1, gy, gy+1):
+                for j in cellmap.get((u, v), ()):
+                    if math.hypot(x-XY[j][0], y-XY[j][1]) <= min(RC[i], RC[j]) + 1e-6: par[f(i)] = f(j)
+        cellmap.setdefault((gx, gy), []).append(i)
+    for i in range(len(P)): link(i)
+    dead = set()
+    for _ in range(1500):
+        roots = [f(i) for i in range(len(P))]; cnt = {}
+        for r in roots: cnt[r] = cnt.get(r, 0)+1
+        if len(cnt) <= 1: break
+        main = max(cnt, key=cnt.get); others = [r for r in cnt if r != main and r not in dead]
+        if not others: break
+        r0 = min(others, key=cnt.get); J = [j for j in range(len(P)) if roots[j] != r0]
+        a, b = min(((i, min(J, key=lambda j: (XY[i][0]-XY[j][0])**2+(XY[i][1]-XY[j][1])**2)) for i in range(len(P)) if roots[i] == r0), key=lambda q: dist(P[q[0]], P[q[1]]))
         A, B = P[a], P[b]
         rr = min(reach, POLE[A[2]][1]); ir = int(rr)+1
         ok = [(int(A[0])+i, int(A[1])+j) for i in range(-ir, ir+1) for j in range(-ir, ir+1) if dist((int(A[0])+i+off_c, int(A[1])+j+off_c), A) <= rr and free(int(A[0])+i, int(A[1])+j)]
-        if not ok: break
-        k = min(ok, key=lambda k: dist((k[0]+off_c, k[1]+off_c), B))
-        if dist((k[0]+off_c, k[1]+off_c), B) >= dist(A, B): break
-        put(k)
-    L.pole_parts = len(set(comps())) if P else 0
+        k = min(ok, key=lambda k: dist((k[0]+off_c, k[1]+off_c), B)) if ok else None
+        if k is None or dist((k[0]+off_c, k[1]+off_c), B) >= dist(A, B): dead.add(r0); continue
+        put(k); par.append(len(par)); XY.append((P[-1][0], P[-1][1])); RC.append(POLE[kind][1]); link(len(P)-1)
+    L.pole_parts = len({f(i) for i in range(len(P))}) if P else 0
     num = {}
     for e in L.ents:
         if e['name'] in POLE: num[e['position']['x'], e['position']['y']] = e['entity_number']
