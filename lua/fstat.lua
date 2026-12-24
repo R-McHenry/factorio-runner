@@ -1,0 +1,7 @@
+-- the sorter: what rides, what the wire says, what each machine does, what is kept
+local s=game.surfaces.fulgora local nm={} for k,v in pairs(defines.entity_status) do nm[v]=k end
+local c={} local n=0 for _,b in pairs(s.find_entities_filtered{type="transport-belt",area={{-80,-107},{-20,-90}}}) do n=n+1 for i=1,2 do for _,x in pairs(b.get_transport_line(i).get_contents()) do c[x.name]=(c[x.name] or 0)+x.count end end end rcon.print(n.." belts ride "..serpent.line(c))
+local st={} for _,e in pairs(s.find_entities_filtered{force="player"}) do if e.type=="mining-drill" or e.type=="furnace" or e.type=="inserter" or e.type=="assembling-machine" then local k=e.name.." "..(nm[e.status] or "?") st[k]=st[k] or {0,""} st[k][1]=st[k][1]+1 if st[k][1]<5 then st[k][2]=st[k][2].." "..e.position.x..","..e.position.y end end end for k,v in pairs(st) do rcon.print(k.." "..v[1].." @"..v[2]) end
+local k={} for _,e in pairs(s.find_entities_filtered{type="logistic-container"}) do for _,i in pairs(e.get_inventory(1).get_contents()) do k[i.name]=(k[i.name] or 0)+i.count end end rcon.print("kept "..serpent.line(k))
+local a=s.find_entities_filtered{name="arithmetic-combinator"}[1] if a then rcon.print("T "..serpent.line(a.get_signal({type="virtual",name="signal-T"},defines.wire_connector_id.combinator_output_green))) end
+local e,m=0,0 for _,x in pairs(s.find_entities_filtered{type="accumulator"}) do e=e+x.energy m=m+x.electric_buffer_size end rcon.print("accu "..math.floor(100*e/math.max(m,1)).."% t"..game.tick)

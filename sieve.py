@@ -40,7 +40,7 @@ def yard(w):
         w.put("cargo-landing-pad", -44, -84); w.put("roboport", -38, -84); w.put("roboport", -40, -115)
         w.put("requester-chest", -35, -85, request_filters=request(construction_robot=50, logistic_robot=50)); w.put("inserter", -36, -85, "E")
         for y in (-84, -83, -82): w.put("storage-chest", -35, y)
-        for x, y in ((-56, -80), (-28, -80)):
+        for x, y in ((-56, -80), (-40, -76)):
             w.pole(x, y, N, name="substation")
             for i in range(-4, 5):
                 for j in (-3, -2, -1, 1, 2, 3):

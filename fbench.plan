@@ -1,0 +1,15 @@
+# BENCH: the Fulgora sorter on free ground, everything free. Nothing of this is in the real run.
+from bare
+game --file lua/fbench.lua start
+[ at +2s
+paste out/ring_f.fkp @0,0 ghosts on fulgora force
+paste out/scrap.fkp @0,0 ghosts on fulgora force
+paste out/keep_f.fkp @0,0 ghosts on fulgora force
+paste out/yard_f.fkp @0,0 ghosts on fulgora force
+game --file lua/fbench.lua power=-20,-80
+at +1m
+save fb1
+at +4m
+save fb5
+]
+end +600m
