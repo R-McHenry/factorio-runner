@@ -38,5 +38,6 @@ on keep repeat 20s when alert no-research do research chemical-science-pack adva
   carry rocket-fuel 50 in @12,34 --name iron-chest
   when made rocket-part >= 50
   save rocket
+  stop
 ]
 end +240m

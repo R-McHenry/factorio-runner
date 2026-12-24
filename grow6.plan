@@ -15,5 +15,6 @@ on keep repeat 20s when alert no-research do research electric-energy-distributi
   save oil
   when made chemical-science-pack >= 20
   save blue
+  stop
 ]
 end +150m

@@ -13,8 +13,14 @@ on keep repeat 20s when alert no-research do research logistic-science-pack elec
   recipe @-20,-5 assembling-machine-1 iron-chest
   when made iron-chest >= 14
   recipe @-20,-5 assembling-machine-1 splitter
+  paste out/bench.fkp @0,0 ghosts
+  when have assembling-machine-2 >= 1 and ghosts <= 200
+  at +1m
+  recipe @17,46 assembling-machine-2 stone-furnace
+  carry stone 125 in @14,45 --name iron-chest
   when ghosts <= 0
   at +1m
   save circ
+  stop
 ]
 end +90m

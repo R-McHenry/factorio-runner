@@ -7,7 +7,6 @@ on keep repeat 20s when alert no-research do research chemical-science-pack adva
 [ game --file lua/research.lua advanced-oil-processing concrete lubricant electric-engine advanced-material-processing low-density-structure processing-unit
   paste out/bus3.fkp @0,0 ghosts
   paste out/works.fkp @0,0 ghosts
-  paste out/bench.fkp @0,0 ghosts
   paste out/chem2.fkp @0,0 ghosts
   paste out/kiln.fkp @0,0 ghosts
   paste out/concrete.fkp @0,0 ghosts
@@ -23,5 +22,6 @@ on keep repeat 20s when alert no-research do research chemical-science-pack adva
   when made passive-provider-chest >= 20
   when ghosts <= 0
   save works
+  stop
 ]
 end +120m

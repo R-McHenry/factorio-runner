@@ -26,5 +26,6 @@ on keep repeat 20s when alert no-research do research steel-processing fast-inse
   paste out/bus1.fkp @0,0 ghosts
   when ghosts <= 0 and made logistic-science-pack >= 20
   save rg
+  stop
 ]
 end +110m
