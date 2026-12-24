@@ -16,7 +16,7 @@ w 0 copper P_-39_-90 P_-47_-90
 w 0 copper P_-47_-90 P_-55_-90
 w 0 copper P_-55_-103 P_-55_-111
 w 0 copper P_-47_-90 P_-50_-98
-e k1 requester-chest -44,-116 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"automation-science-pack","quality":"normal"}],"index":1}]}'
+e k1 requester-chest -44,-116 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"logistic-science-pack","quality":"normal"}],"index":1}]}'
 e k2 inserter -45,-116 E
 e k3 lab -47,-116
 e P_-55_-103 medium-electric-pole -55,-103

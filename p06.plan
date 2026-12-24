@@ -1,0 +1,17 @@
+# fifteen labs, research to oil, the other mall slots
+from p05
+[
+  request @-44,-116 requester-chest automation-science-pack=20 logistic-science-pack=20
+  research automation-2 engine fluid-handling oil-gathering fast-inserter electric-energy-distribution-1 logistics
+  paste out/s4e_rods.fkp @0,0 ghosts
+  l: paste out/s2b_labs.fkp @0,0 ghosts
+  at +20s
+  paste lab @-40,-119 N ghosts
+  when have electronic-circuit >= 150
+  m: paste out/s4d_mall.fkp @0,0 ghosts
+  when built l
+  when research oil-gathering
+  read
+  save p06
+]
+end +70m

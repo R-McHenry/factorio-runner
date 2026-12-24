@@ -1,10 +1,10 @@
 """s1: the ring belt, the first two scrap recyclers, a request chest that feeds them the loot, the sink, three mall slots, a furnace."""
 from lib import *
-def slot(L, x, y=-99, bar=4, out=STORE, am=A1, recipe=None, req=True):
+def slot(L, x, y=-99, bar=4, out=STORE, am=A1, recipe=None, req=True, stock=None, **rq):
     """a mall slot north of the ring's first row: takes from the ring, from its request chest, gives to a network chest"""
     at = dict(recipe=recipe) if recipe else {}
-    L.add(am, x, y, **at); L.ins(x, y + 2, "S"); L.ins(x - 1, y - 2, "S"); L.add(out, x - 1, y - 3, bar=bar)
-    if req: L.ins(x + 1, y - 2, "N"); L.add(REQ, x + 1, y - 3)
+    L.add(am, x, y, **at); L.ins(x, y + 2, "S"); L.ins(x - 1, y - 2, "S", **(limit(recipe, stock) if stock else {})); L.add(out, x - 1, y - 3, bar=bar)
+    if req: L.ins(x + 1, y - 2, "N"); L.add(REQ, x + 1, y - 3, **(reqs(**rq) if rq else {}))
 if __name__ == "__main__":
     L = Lay("s1_ring")
     L.belt((-64, -79), (-64, -96), (-28, -96), (-28, -79), (-58, -79), (-58, -88))

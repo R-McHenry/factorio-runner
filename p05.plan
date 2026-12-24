@@ -2,14 +2,12 @@
 from p04
 [
   request @-72,-95 requester-chest scrap=100 iron-gear-wheel=100 low-density-structure=10
-  recipe @-56,-99 assembling-machine-1 recycler
-  request @-55,-102 requester-chest steel-plate=40 iron-gear-wheel=80 concrete=40 processing-unit=12
+  paste out/s4f_slots.fkp @0,0 ghosts
   paste out/s4a_void.fkp @0,0 ghosts
   when made recycler >= 5
   paste out/s4b_green.fkp @0,0 ghosts
   paste out/s4c_red.fkp @0,0 ghosts
-  at +20m
-  read
+  at +10m
   save p05
 ]
 end +60m

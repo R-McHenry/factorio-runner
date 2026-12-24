@@ -38,28 +38,28 @@ w 0 copper P_-58_-98 P_-63_-93
 w 0 copper P_-32_-90 P_-34_-98
 e k1 assembling-machine-1 -48,-99 recipe=fast-inserter
 e k2 inserter -48,-97 S
-e k3 inserter -49,-101 S
+e k3 inserter -49,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"fast-inserter"},"constant":40,"comparator":"<"}'
 e k4 passive-provider-chest -49,-102 bar=2
 e k5 inserter -47,-101
-e k6 requester-chest -47,-102
+e k6 requester-chest -47,-102 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"inserter","quality":"normal"}],"index":1}]}'
 e k7 assembling-machine-1 -44,-99 recipe=medium-electric-pole
 e k8 inserter -44,-97 S
-e k9 inserter -45,-101 S
+e k9 inserter -45,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"medium-electric-pole"},"constant":80,"comparator":"<"}'
 e k10 passive-provider-chest -45,-102 bar=2
 e k11 inserter -43,-101
-e k12 requester-chest -43,-102
+e k12 requester-chest -43,-102 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-stick","quality":"normal"}],"index":1}]}'
 e k13 assembling-machine-1 -40,-99 recipe=lab
 e k14 inserter -40,-97 S
-e k15 inserter -41,-101 S
+e k15 inserter -41,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"lab"},"constant":8,"comparator":"<"}'
 e k16 passive-provider-chest -41,-102 bar=3
 e k17 inserter -39,-101
-e k18 requester-chest -39,-102
+e k18 requester-chest -39,-102 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"transport-belt","quality":"normal"}],"index":1}]}'
 e k19 assembling-machine-1 -36,-99 recipe=pipe-to-ground
 e k20 inserter -36,-97 S
-e k21 inserter -37,-101 S
-e k22 active-provider-chest -37,-102 bar=2
+e k21 inserter -37,-101 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"pipe-to-ground"},"constant":30,"comparator":"<"}'
+e k22 active-provider-chest -37,-102 bar=3
 e k23 inserter -35,-101
-e k24 requester-chest -35,-102
+e k24 requester-chest -35,-102 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"pipe","quality":"normal"}],"index":1}]}'
 e P_-57_-118 medium-electric-pole -57,-118
 e P_-63_-115 medium-electric-pole -63,-115
 e P_-63_-109 medium-electric-pole -63,-109

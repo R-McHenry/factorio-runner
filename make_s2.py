@@ -1,7 +1,7 @@
 """s2: the lab block, 15 labs round one request chest (a: the first lab, b: the rest)."""
 from lib import *
 def ins_to(L, x, y, side): L.ins(x, y, side)
-a = Lay("s2a_lab"); a.add(REQ, -44, -116, **reqs(automation_science_pack=10)); a.ins(-45, -116, "E"); a.add("lab", -47, -116)
+a = Lay("s2a_lab"); a.add(REQ, -44, -116, **reqs(automation_science_pack=20, logistic_science_pack=20)); a.ins(-45, -116, "E"); a.add("lab", -47, -116)
 a.pole((-55, -103), (-47, -103), (-47, -108), (-46, -114), (-46, -118))
 a.write()
 b = Lay("s2b_labs"); b.used = {c: n for c, n in a.used.items() if n != POLE}
