@@ -81,7 +81,7 @@ M1, M2 = 2, 3
 w.run([(20, 2), (59, 2)]); w.run([(22, 3), (59, 3)])
 G_, C_, F_, U_ = "iron-gear-wheel", "electronic-circuit", "iron-plate", "copper-plate"
 NEED = {"transport-belt": (G_, F_), "lab": (G_, C_), "underground-belt": (F_,), "splitter": (F_, C_), "assembling-machine-1": (G_, F_, C_), "assembling-machine-2": (G_, C_), "pipe": (F_,), "pipe-to-ground": (F_,), "inserter": (G_, C_, F_),
-        "long-handed-inserter": (G_, F_), "electric-mining-drill": (G_, C_, F_), "automation-science-pack": (G_, U_), "copper-cable": (U_,), G_: (F_,), C_: (F_,), "logistic-science-pack": None, "small-electric-pole": ()}
+        "long-handed-inserter": (G_, F_), "electric-mining-drill": (G_, C_, F_), "automation-science-pack": (G_, U_), "copper-cable": (U_,), G_: (F_,), C_: (F_,), "logistic-science-pack": None, "small-electric-pole": (), "iron-stick": (F_,)}
 def filt(recipe, *lanes):
     """What a hand of this recipe may take off the belt it reaches: without it a hand that stands before its machine picks up what the machine has no use for, and holds it for ever."""
     f = [i for i in NEED[recipe] if i in lanes]; return f or None
@@ -111,13 +111,18 @@ bot(51, "electric-mining-drill", 1, 2); out("electric-mining-drill", 52, False, 
 w.begin("mall2c"); gear(28); w.hand(34, -1, W); top(35, "lab", 0, 2); out("lab", 36, True, "storage-chest"); w.hand(38, -1, E); top(39, "transport-belt", nk=FAST); out("transport-belt", 40, True, "storage-chest", kind=FAST)
 w.hand(42, -1, W); top(43, "underground-belt"); out("underground-belt", 44, True, "storage-chest")
 w.begin("sticks"); w.hand(31, 8, N, cond=("copper-cable", 60)); w.add("passive-provider-chest", 31, 9)       # small poles from felled trees
-w.req(32, 11, wood=10, copper_cable=20); w.hand(33, 11, W); w.add(AM1, 34, 10, 0, recipe="small-electric-pole"); w.hand(37, 11, W, cond=("small-electric-pole", 60)); w.add("passive-provider-chest", 38, 11)
+w.req(32, 11, wood=10, copper_cable=20, iron_stick=16, steel_plate=8, copper_plate=8); w.hand(33, 11, W); w.add(AM1, 34, 10, 0, recipe="small-electric-pole"); w.hand(37, 11, W); w.add("passive-provider-chest", 38, 11)
 w.begin("mall3")
 w.add(AM1, 54, 5, 0, recipe="stone-furnace"); w.req(54, 9, stone=50); w.hand(54, 8, S); out("stone-furnace", 55, False, "storage-chest")
 w.begin("mall4")
 w.hand(49, -1, W); top(50, "assembling-machine-2", 0, 2, nk=FAST); w.req(50, -4, steel_plate=20); w.hand(50, -3, N); out("assembling-machine-2", 51, True, "storage-chest")
-top(53, "pipe", 1, 0); out("pipe", 54, True, "storage-chest"); w.hand(56, -1, W); top(57, "pipe-to-ground"); out("pipe-to-ground", 58, True, "storage-chest"); w.req(57, -4, steel_plate=30, stone_brick=20, pipe=20); w.hand(57, -3, N)
-bot(57, "automation-science-pack"); out("automation-science-pack", 58, False, "storage-chest", n=100)
+top(53, "pipe", 1, 0); out("pipe", 54, True, "storage-chest"); w.hand(56, -1, W); top(57, "pipe-to-ground"); w.hand(58, -3, S); w.add("storage-chest", 58, -4);      # the bench: the plan changes its recipe
+w.req(57, -4, steel_plate=30, stone_brick=20, pipe=20); w.hand(57, -3, N)
+bot(57, "iron-stick", 0, 1); out("iron-stick", 58, False, "storage-chest", n=100)
+w.begin("st0"); w.run([(60, 2), (71, 2)])                       # the first steel: six furnaces at the end of the mall's iron
+for x in range(60, 72, 2): w.add("stone-furnace", x, -1); w.hand(x, 1, S, filt=F_); w.hand(x, -2, S)
+w.run([(71, -3), (61, -3)]); w.hand(60, -3, E); w.add("storage-chest", 59, -3)
+w.begin("gearbox"); w.hand(29, -3, S, cond=("iron-gear-wheel", 80)); w.add("storage-chest", 29, -4)
 w.begin("quarry")
 for y in (-10, -7): w.mid("electric-mining-drill", 62, y, E); w.add("passive-provider-chest", 64, y); w.mid("electric-mining-drill", 66, y, W)
 w.begin("port3"); w.add("roboport", 40, 12)
@@ -169,9 +174,9 @@ iron(-19, -15, 67, 3, "iron3"); w.begin("plate3"); w.run([(-14, 58), (-14, 28), 
 
 exec(open(os.path.join(HERE, "north.py")).read().split("import design as D\n")[1])
 # the order the stages are built in: each one's poles stand on those of the stages before it
-ORDER = "kit boil power1 port1 mall1 trunk1 iron2 plate2 mall0 mall2a mall2l mall2d coal1 iron2d iron2e port3 trunk2 copper2 platecu2 copper2d iron2b coal2 sticks quarry mall2b mall2c mall3 copper2b power2 mall4 iron1 iron1d plate1 sci0 red green labs0 labs1 labs2 labs3 copper1 platecu1 iron4 iron4d plate4 iron3 iron3d plate3".split() + NORTH
+ORDER = "kit boil power1 port1 mall1 trunk1 iron2 plate2 mall0 mall2a mall2l mall2d coal1 iron2d iron2e port3 trunk2 copper2 platecu2 copper2d iron2b coal2 sticks quarry mall2b mall2c mall3 copper2b power2 mall4 iron1 iron1d plate1 sci0 red green labs0 labs1 labs2 labs3 st0 gearbox copper1 platecu1 iron4 iron4d plate4 iron3 iron3d plate3".split() + NORTH
 w.stages = ORDER + [s for s in w.stages if s not in ORDER]
-SMALL = "quarry mall2b mall2c mall3 mall4 power2 sci0 labs0 red green labs1 labs2 labs3 iron4d".split() + [s for s in NORTH if s not in ("wells", "port4", "steel")]      # wired with small poles: the kit has 93 medium ones
+SMALL = "quarry mall2b mall2c mall3 mall4 st0 gearbox power2 sci0 labs0 red green labs1 labs2 labs3 iron4d".split() + [s for s in NORTH if s not in ("wells", "port4", "steel")]      # wired with small poles: the kit has 93 medium ones
 def finish():
     for st in w.stages[1:]: w.begin(st); w.poles(SP if st in SMALL else MP)
 if __name__ == "__main__":

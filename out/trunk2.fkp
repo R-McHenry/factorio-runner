@@ -1,52 +1,52 @@
 fkp 3 trunk2
 inst s module origin 0,0 rot 0 box -300,-300,300,300
 w 0 copper s/m0 s/m1
-w 0 copper s/m0 s/m4044
+w 0 copper s/m0 s/m4088
 w 0 copper s/m1 s/m2
 w 0 copper s/m1 s/m3
 w 0 copper s/m2 s/m4
-w 0 copper s/m2 s/m4052
+w 0 copper s/m2 s/m4096
 w 0 copper s/m3 s/m5
 w 0 copper s/m5 s/m6
-w 0 copper s/m5 s/m4056
-w 0 copper s/m6 s/m4069
-w 0 copper s/m79 s/m4065
+w 0 copper s/m5 s/m4100
+w 0 copper s/m6 s/m4113
+w 0 copper s/m79 s/m4109
 w 0 copper s/m196 s/m215
-w 0 copper s/m196 s/m4071
+w 0 copper s/m196 s/m4115
 w 0 copper s/m215 s/m234
-w 0 copper s/m234 s/m4057
+w 0 copper s/m234 s/m4101
 w 0 copper s/m302 s/m307
 w 0 copper s/m302 s/m312
-w 0 copper s/m312 s/m4070
-w 0 copper s/m312 s/m4071
-w 0 copper s/m4039 s/m4040
-w 0 copper s/m4040 s/m4041
-w 0 copper s/m4041 s/m4042
-w 0 copper s/m4042 s/m4043
-w 0 copper s/m4042 s/m4046
-w 0 copper s/m4043 s/m4044
-w 0 copper s/m4045 s/m4046
-w 0 copper s/m4047 s/m4048
-w 0 copper s/m4048 s/m4049
-w 0 copper s/m4048 s/m4058
-w 0 copper s/m4049 s/m4050
-w 0 copper s/m4050 s/m4051
-w 0 copper s/m4051 s/m4052
-w 0 copper s/m4053 s/m4054
-w 0 copper s/m4053 s/m4055
-w 0 copper s/m4053 s/m4056
-w 0 copper s/m4054 s/m4059
-w 0 copper s/m4057 s/m4058
-w 0 copper s/m4059 s/m4060
-w 0 copper s/m4060 s/m4061
-w 0 copper s/m4060 s/m4062
-w 0 copper s/m4061 s/m4072
-w 0 copper s/m4062 s/m4063
-w 0 copper s/m4063 s/m4064
-w 0 copper s/m4065 s/m4066
-w 0 copper s/m4066 s/m4067
-w 0 copper s/m4067 s/m4068
-w 0 copper s/m4068 s/m4069
+w 0 copper s/m312 s/m4114
+w 0 copper s/m312 s/m4115
+w 0 copper s/m4083 s/m4084
+w 0 copper s/m4084 s/m4085
+w 0 copper s/m4085 s/m4086
+w 0 copper s/m4086 s/m4087
+w 0 copper s/m4086 s/m4090
+w 0 copper s/m4087 s/m4088
+w 0 copper s/m4089 s/m4090
+w 0 copper s/m4091 s/m4092
+w 0 copper s/m4092 s/m4093
+w 0 copper s/m4092 s/m4102
+w 0 copper s/m4093 s/m4094
+w 0 copper s/m4094 s/m4095
+w 0 copper s/m4095 s/m4096
+w 0 copper s/m4097 s/m4098
+w 0 copper s/m4097 s/m4099
+w 0 copper s/m4097 s/m4100
+w 0 copper s/m4098 s/m4103
+w 0 copper s/m4101 s/m4102
+w 0 copper s/m4103 s/m4104
+w 0 copper s/m4104 s/m4105
+w 0 copper s/m4104 s/m4106
+w 0 copper s/m4105 s/m4116
+w 0 copper s/m4106 s/m4107
+w 0 copper s/m4107 s/m4108
+w 0 copper s/m4109 s/m4110
+w 0 copper s/m4110 s/m4111
+w 0 copper s/m4111 s/m4112
+w 0 copper s/m4112 s/m4113
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -61,87 +61,87 @@ e s/m234 medium-electric-pole -8,51
 e s/m302 medium-electric-pole -13,79
 e s/m307 medium-electric-pole -13,86
 e s/m312 medium-electric-pole -13,72
-e s/m598 transport-belt -13,61 W
-e s/m599 transport-belt -14,61 W
-e s/m600 transport-belt -15,61 W
-e s/m601 transport-belt -16,61 W
-e s/m602 transport-belt -17,61 W
-e s/m603 transport-belt -18,61 W
-e s/m604 transport-belt -19,61 W
-e s/m605 transport-belt -20,61 W
-e s/m606 transport-belt -21,61 W
-e s/m607 transport-belt -22,61 W
-e s/m608 transport-belt -23,61 W
-e s/m609 transport-belt -24,61 W
-e s/m610 transport-belt -25,61 W
-e s/m611 transport-belt -26,61 W
-e s/m612 transport-belt -27,61 W
-e s/m613 transport-belt -28,61 W
-e s/m614 transport-belt -29,61 W
-e s/m615 transport-belt -30,61 W
-e s/m616 transport-belt -31,61 W
-e s/m617 transport-belt -32,61 W
-e s/m618 transport-belt -33,61
-e s/m619 transport-belt -33,60
-e s/m620 transport-belt -33,59
-e s/m621 transport-belt -33,58
-e s/m622 transport-belt -33,57
-e s/m623 transport-belt -33,56
-e s/m624 transport-belt -33,55
-e s/m625 transport-belt -33,54
-e s/m626 transport-belt -33,53
-e s/m627 transport-belt -33,52
-e s/m628 transport-belt -33,51
-e s/m629 transport-belt -33,50
-e s/m630 transport-belt -33,49
-e s/m631 transport-belt -33,48
-e s/m632 transport-belt -33,47
-e s/m633 transport-belt -33,46
-e s/m634 transport-belt -33,45
-e s/m635 transport-belt -33,44
-e s/m636 transport-belt -33,43
-e s/m637 transport-belt -33,42
-e s/m638 transport-belt -33,41
-e s/m639 transport-belt -33,40
-e s/m640 transport-belt -33,39
-e s/m641 transport-belt -33,38
-e s/m642 transport-belt -33,37
-e s/m643 transport-belt -33,36
-e s/m644 transport-belt -33,35
-e s/m645 transport-belt -33,34
-e s/m646 transport-belt -33,33
-e s/m647 transport-belt -33,32
-e s/m4039 medium-electric-pole -8,-34
-e s/m4040 medium-electric-pole -4,-26
-e s/m4041 medium-electric-pole 0,-18
-e s/m4042 medium-electric-pole 0,-9
-e s/m4043 medium-electric-pole 5,-2
-e s/m4044 medium-electric-pole 5,7
-e s/m4045 medium-electric-pole -12,-7
-e s/m4046 medium-electric-pole -3,-7
-e s/m4047 medium-electric-pole -25,51
-e s/m4048 medium-electric-pole -20,44
-e s/m4049 medium-electric-pole -17,37
-e s/m4050 medium-electric-pole -12,30
-e s/m4051 medium-electric-pole -4,26
-e s/m4052 medium-electric-pole 4,24
-e s/m4053 medium-electric-pole 24,4
-e s/m4054 medium-electric-pole 29,7
-e s/m4055 medium-electric-pole 24,1
-e s/m4056 medium-electric-pole 21,12
-e s/m4057 medium-electric-pole -5,44
-e s/m4058 medium-electric-pole -13,44
-e s/m4059 medium-electric-pole 34,0
-e s/m4060 medium-electric-pole 39,4
-e s/m4061 medium-electric-pole 39,8
-e s/m4062 medium-electric-pole 44,5
-e s/m4063 medium-electric-pole 47,4
-e s/m4064 medium-electric-pole 47,8
-e s/m4065 medium-electric-pole 39,54
-e s/m4066 medium-electric-pole 34,47
-e s/m4067 medium-electric-pole 31,39
-e s/m4068 medium-electric-pole 26,32
-e s/m4069 medium-electric-pole 26,23
-e s/m4070 medium-electric-pole -14,72
-e s/m4071 medium-electric-pole -10,64
-e s/m4072 medium-electric-pole 39,9
+e s/m642 transport-belt -13,61 W
+e s/m643 transport-belt -14,61 W
+e s/m644 transport-belt -15,61 W
+e s/m645 transport-belt -16,61 W
+e s/m646 transport-belt -17,61 W
+e s/m647 transport-belt -18,61 W
+e s/m648 transport-belt -19,61 W
+e s/m649 transport-belt -20,61 W
+e s/m650 transport-belt -21,61 W
+e s/m651 transport-belt -22,61 W
+e s/m652 transport-belt -23,61 W
+e s/m653 transport-belt -24,61 W
+e s/m654 transport-belt -25,61 W
+e s/m655 transport-belt -26,61 W
+e s/m656 transport-belt -27,61 W
+e s/m657 transport-belt -28,61 W
+e s/m658 transport-belt -29,61 W
+e s/m659 transport-belt -30,61 W
+e s/m660 transport-belt -31,61 W
+e s/m661 transport-belt -32,61 W
+e s/m662 transport-belt -33,61
+e s/m663 transport-belt -33,60
+e s/m664 transport-belt -33,59
+e s/m665 transport-belt -33,58
+e s/m666 transport-belt -33,57
+e s/m667 transport-belt -33,56
+e s/m668 transport-belt -33,55
+e s/m669 transport-belt -33,54
+e s/m670 transport-belt -33,53
+e s/m671 transport-belt -33,52
+e s/m672 transport-belt -33,51
+e s/m673 transport-belt -33,50
+e s/m674 transport-belt -33,49
+e s/m675 transport-belt -33,48
+e s/m676 transport-belt -33,47
+e s/m677 transport-belt -33,46
+e s/m678 transport-belt -33,45
+e s/m679 transport-belt -33,44
+e s/m680 transport-belt -33,43
+e s/m681 transport-belt -33,42
+e s/m682 transport-belt -33,41
+e s/m683 transport-belt -33,40
+e s/m684 transport-belt -33,39
+e s/m685 transport-belt -33,38
+e s/m686 transport-belt -33,37
+e s/m687 transport-belt -33,36
+e s/m688 transport-belt -33,35
+e s/m689 transport-belt -33,34
+e s/m690 transport-belt -33,33
+e s/m691 transport-belt -33,32
+e s/m4083 medium-electric-pole -8,-34
+e s/m4084 medium-electric-pole -4,-26
+e s/m4085 medium-electric-pole 0,-18
+e s/m4086 medium-electric-pole 0,-9
+e s/m4087 medium-electric-pole 5,-2
+e s/m4088 medium-electric-pole 5,7
+e s/m4089 medium-electric-pole -12,-7
+e s/m4090 medium-electric-pole -3,-7
+e s/m4091 medium-electric-pole -25,51
+e s/m4092 medium-electric-pole -20,44
+e s/m4093 medium-electric-pole -17,37
+e s/m4094 medium-electric-pole -12,30
+e s/m4095 medium-electric-pole -4,26
+e s/m4096 medium-electric-pole 4,24
+e s/m4097 medium-electric-pole 24,4
+e s/m4098 medium-electric-pole 29,7
+e s/m4099 medium-electric-pole 24,1
+e s/m4100 medium-electric-pole 21,12
+e s/m4101 medium-electric-pole -5,44
+e s/m4102 medium-electric-pole -13,44
+e s/m4103 medium-electric-pole 34,0
+e s/m4104 medium-electric-pole 39,4
+e s/m4105 medium-electric-pole 39,8
+e s/m4106 medium-electric-pole 44,5
+e s/m4107 medium-electric-pole 47,4
+e s/m4108 medium-electric-pole 47,8
+e s/m4109 medium-electric-pole 39,54
+e s/m4110 medium-electric-pole 34,47
+e s/m4111 medium-electric-pole 31,39
+e s/m4112 medium-electric-pole 26,32
+e s/m4113 medium-electric-pole 26,23
+e s/m4114 medium-electric-pole -14,72
+e s/m4115 medium-electric-pole -10,64
+e s/m4116 medium-electric-pole 39,9

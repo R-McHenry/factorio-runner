@@ -104,12 +104,20 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   red: paste out/red.fkp @0,0 ghosts
   l1: paste out/labs1.fkp @0,0 ghosts
   when built red
-  research logistic-science-pack logistics steel-processing
+  research logistic-science-pack steel-processing electric-energy-distribution-1 automation-2 fluid-handling oil-gathering logistics
   gr: paste out/green.fkp @0,0 ghosts
+  s0t: paste out/st0.fkp @0,0 ghosts
+  gb: paste out/gearbox.fkp @0,0 ghosts
+  m4: paste out/mall4.fkp @0,0 ghosts
+  when built s0t
+  carry coal 12 in @61,0
+  carry coal 12 in @63,0
+  carry coal 12 in @65,0
+  carry coal 12 in @67,0
+  carry coal 12 in @69,0
+  carry coal 12 in @71,0
   when built gr
   l2: paste out/labs2.fkp @0,0 ghosts
-  when built l2
-  l3: paste out/labs3.fkp @0,0 ghosts
 ]
 [ when built bo                          # nothing else before this: a robot has a minute in the air, and the port nothing to charge it with
   wire @8,11 medium-electric-pole @10,14 medium-electric-pole copper
@@ -146,4 +154,4 @@ cut @8,11 medium-electric-pole @10,14 medium-electric-pole copper      # until t
   at +200s
   decon -9,6,2,11
 ]
-end 40m
+end 36m

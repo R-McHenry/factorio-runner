@@ -1,0 +1,51 @@
+from rg
+[ # iron for steel, the trunks north, coal
+  i3: paste out/iron3.fkp @0,0 ghosts
+  i3d: paste out/iron3d.fkp @0,0 ghosts
+  p4: paste out/port4.fkp @0,0 ghosts
+  when built i3
+  pl3: paste out/plate3.fkp @0,0 ghosts
+  br: paste out/brick.fkp @0,0 ghosts
+  when built pl3
+  tr: paste out/trunks.fkp @0,0 ghosts
+  c3: paste out/coal3.fkp @0,0 ghosts
+  when built tr
+  st: paste out/steel.fkp @0,0 ghosts
+  t0: paste out/taps0.fkp @0,0 ghosts
+  when built st
+  cu1: paste out/copper1.fkp @0,0 ghosts
+  pc1: paste out/platecu1.fkp @0,0 ghosts
+  when built cu1
+  i4: paste out/iron4.fkp @0,0 ghosts
+  i4d: paste out/iron4d.fkp @0,0 ghosts
+  pl4: paste out/plate4.fkp @0,0 ghosts
+  when built i4
+  l3: paste out/labs3.fkp @0,0 ghosts
+]
+[ # oil and what stands on it
+  when made pipe-to-ground >= 60 and research oil-gathering
+  recipe @58,-1 assembling-machine-1 pumpjack
+  research engine advanced-material-processing concrete
+  w: paste out/wells.fkp @0,0 ghosts
+  g: paste out/gas.fkp @0,0 ghosts
+  wa: paste out/water.fkp @0,0 ghosts
+  when made pumpjack >= 3
+  when research oil-processing
+  recipe @58,-1 assembling-machine-1 oil-refinery
+  research plastics advanced-circuit sulfur-processing chemical-science-pack flammables battery
+  r: paste out/refine.fkp @0,0 ghosts
+  when made oil-refinery >= 2
+  recipe @58,-1 assembling-machine-1 chemical-plant
+  when built p4 and built st
+  ec: paste out/ec.fkp @0,0 ghosts
+  when built ec
+  en: paste out/engines.fkp @0,0 ghosts
+  when built en
+  pl: paste out/plastic.fkp @0,0 ghosts
+  su: paste out/sulfur.fkp @0,0 ghosts
+  rc: paste out/rc.fkp @0,0 ghosts
+  when built rc
+  bl: paste out/blue.fkp @0,0 ghosts
+  p5: paste out/port5.fkp @0,0 ghosts
+]
+end 1h20m
