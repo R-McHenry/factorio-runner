@@ -1,0 +1,217 @@
+# day 10: the silo, the pad, and what the station over Nauvis is made of
+from s09c
+on f0 repeat 5m when time >= 6m do carry coal 11 in @43,46 --name burner-mining-drill
+on f1 repeat 5m when time >= 6m do carry coal 11 in @45,50 --name burner-mining-drill
+on f2 repeat 5m when time >= 6m do carry coal 11 in @-13,72 --name burner-mining-drill
+on f3 repeat 5m when time >= 6m do carry coal 11 in @-10,72 --name burner-mining-drill
+on f4 repeat 5m when time >= 6m do carry coal 11 in @-7,72 --name burner-mining-drill
+on f5 repeat 5m when time >= 6m do carry coal 11 in @-9,68 --name burner-mining-drill
+on f6 repeat 5m when time >= 6m do carry coal 11 in @-6,68 --name burner-mining-drill
+on f7 repeat 5m when time >= 6m do carry coal 11 in @-41,32 --name burner-mining-drill
+on f8 repeat 5m when time >= 6m do carry coal 11 in @-44,32 --name burner-mining-drill
+on f9 repeat 5m when time >= 6m do carry coal 11 in @-43,28 --name burner-mining-drill
+on study repeat 1m when alert no-research do research logistics logistic-science-pack steel-processing automation-2 electric-energy-distribution-1 engine fluid-handling oil-gathering advanced-material-processing gun-turret plastics sulfur-processing advanced-circuit chemical-science-pack stone-wall military fast-inserter flammables battery concrete research-speed-1 advanced-oil-processing lubricant electric-engine robotics construction-robotics logistic-robotics low-density-structure processing-unit rocket-fuel advanced-material-processing-2 rocket-silo research-speed-2 mining-productivity-1 logistics-2 solar-energy bulk-inserter electric-energy-accumulators utility-science-pack uranium-mining military-science-pack modules productivity-module worker-robots-speed-2 research-speed-3 speed-module mining-productivity-2 landfill
+on g0 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @28,-66 --name gun-turret
+on g1 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @31,-66 --name gun-turret
+on g2 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @28,-62 --name gun-turret
+on g3 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @31,-62 --name gun-turret
+on g4 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @62,-51 --name gun-turret
+on g5 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @66,-52 --name gun-turret
+on g6 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @62,-48 --name gun-turret
+on g7 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @66,-48 --name gun-turret
+on g8 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-58,-26 --name gun-turret
+on g9 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-54,-26 --name gun-turret
+on g10 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-58,-22 --name gun-turret
+on g11 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-54,-22 --name gun-turret
+on g12 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-76,22 --name gun-turret
+on g13 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-72,22 --name gun-turret
+on g14 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-76,26 --name gun-turret
+on g15 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-72,26 --name gun-turret
+on g16 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @82,-14 --name gun-turret
+on g17 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @86,-14 --name gun-turret
+on g18 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @82,-10 --name gun-turret
+on g19 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @86,-10 --name gun-turret
+on g20 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @74,58 --name gun-turret
+on g21 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @78,58 --name gun-turret
+on g22 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @74,62 --name gun-turret
+on g23 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @78,62 --name gun-turret
+on g24 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-76,66 --name gun-turret
+on g25 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-72,66 --name gun-turret
+on g26 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-78,66 --name gun-turret
+on g27 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-72,64 --name gun-turret
+on g28 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-12,98 --name gun-turret
+on g29 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-8,98 --name gun-turret
+on g30 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-12,100 --name gun-turret
+on g31 repeat 40m when time >= 4h45m do carry firearm-magazine 10 in @-7,100 --name gun-turret
+on spent repeat 60m when time >= 5h do carry depleted-uranium-fuel-cell 40 out @-12,-14 --name nuclear-reactor
+on conc1 repeat 4m when time >= 7h55m do carry iron-ore 20 in @-4,-68 --name assembling-machine-2
+on conc2 repeat 4m when time >= 7h55m do carry stone-brick 100 in @-4,-68 --name assembling-machine-2
+[ # strays off the belts and what the day takes up; then the whole drawing again
+  decon 45,-38,45,-38
+  decon -5,-37,-5,-33
+  decon 48,-32,48,-32
+  decon -1,-29,8,-29
+  decon 24,-29,25,-29
+  decon 31,-29,32,-29
+  decon 41,-29,45,-29
+  decon 42,-28,43,-28
+  decon 45,-28,45,-28
+  decon 47,-28,47,-27
+  decon 59,-28,59,-28
+  decon 48,-27,48,-27
+  decon -33,31,-33,31
+  decon -32,39,-15,39
+  decon -32,40,-32,40
+  decon -38,54,-38,54
+  decon 11,60,11,60
+  decon 36,85,39,88
+  decon -42,89,-42,89
+  decon 7,-70,7,-70
+  decon 9,-69,10,-68
+  decon 18,-69,18,-69
+  decon 7,-68,8,-68
+  decon 11,-68,17,-68
+  decon 19,-68,26,-68
+  decon 16,-67,16,-67
+  decon 26,-67,26,-65
+  decon 18,-66,18,-66
+  decon 8,-65,8,-65
+  decon 10,-65,10,-65
+  decon 10,-62,11,-61
+  decon 33,-61,56,-61
+  decon 26,-60,26,-58
+  decon 56,-60,56,-51
+  decon 28,-58,28,-58
+  decon 32,-58,32,-58
+  decon 38,-57,38,-57
+  decon -11,-55,-10,-55
+  decon 38,-55,38,-55
+  decon 38,-53,38,-52
+  decon 40,-52,40,-52
+  decon 42,-52,47,-52
+  decon 42,-51,43,-51
+  decon 47,-50,47,-50
+  decon 47,-48,47,-46
+  decon 49,-48,49,-48
+  decon 51,-48,51,-48
+  decon 53,-48,53,-48
+  decon 55,-48,55,-47
+  decon 46,-47,46,-46
+  decon 57,-47,57,-47
+  decon 59,-47,59,-47
+  decon 60,-25,60,-25
+  decon 62,-25,62,-25
+  decon 64,-25,64,-25
+  decon 59,-23,59,-23
+  at +110s
+  paste out/s10a.fkp @0,0 ghosts
+  at +5m
+  game --file lua/limit.lua 0 35 transport-belt 2000
+game --file lua/limit.lua 24 43 underground-belt 300
+game --file lua/limit.lua 24 41 splitter 50
+game --file lua/limit.lua 1 36 inserter 300
+game --file lua/limit.lua -24 2 pipe 300
+game --file lua/limit.lua -23 3 pipe-to-ground 150
+game --file lua/limit.lua -25 3 long-handed-inserter 100
+game --file lua/limit.lua 0 37 assembling-machine-1 40
+game --file lua/limit.lua -1 36 electric-mining-drill 40
+game --file lua/limit.lua 23 42 stone-furnace 48
+game --file lua/limit.lua -26 -9 assembling-machine-2 50
+  game --file lua/limit.lua 17 -69 processing-unit 900
+game --file lua/limit.lua -48 -12 electric-engine-unit 400
+game --file lua/limit.lua 29 -58 rocket-fuel 200
+game --file lua/limit.lua 31 -58 low-density-structure 400
+game --file lua/limit.lua 0 -61 concrete 1500
+game --file lua/limit.lua 33 -51 advanced-circuit 300
+  save s10a
+]
+[ when research rocket-silo
+  at +10s
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 rocket-silo
+  at +30s
+  h1: paste inserter @25,3 W ghosts
+  when built h1
+  request @24,3 requester-chest steel-plate=1000 concrete=1000 pipe=100 processing-unit=200 electric-engine-unit=200
+  game --file lua/limit.lua 29 3 rocket-silo 1
+  when made rocket-silo >= 1
+  warn "a silo"
+  paste out/s10silo.fkp @0,0 ghosts
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 solar-panel
+  at +30s
+  h2: paste inserter @25,3 W ghosts
+  when built h2
+  request @24,3 requester-chest copper-plate=50 steel-plate=50 electronic-circuit=150
+  game --file lua/limit.lua 29 3 solar-panel 14
+  save silo
+  when made solar-panel >= 14
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 electric-furnace
+  at +30s
+  h3: paste inserter @25,3 W ghosts
+  when built h3
+  request @24,3 requester-chest steel-plate=20 advanced-circuit=10 stone-brick=20
+  game --file lua/limit.lua 29 3 electric-furnace 2
+  when made electric-furnace >= 2
+  decon 25,3,25,3
+  recipe @27,3 assembling-machine-1 crusher
+  at +30s
+  h4: paste inserter @25,3 W ghosts
+  when built h4
+  request @24,3 requester-chest steel-plate=30 electric-engine-unit=30 low-density-structure=60
+  game --file lua/limit.lua 29 3 crusher 4
+]
+[ at 7h56m
+  decon 29,31,29,31
+  recipe @27,31 assembling-machine-1 copper-cable
+  at +30s
+  h5: paste inserter @29,31 E ghosts
+  when built h5
+  request @30,31 requester-chest copper-plate=200
+  game --file lua/limit.lua 25 31 copper-cable 1000
+  when research rocket-silo
+  at +10s
+  decon 26,9,26,9
+  recipe @26,11 assembling-machine-1 space-platform-foundation
+  at +30s
+  h6: paste inserter @26,9 N ghosts
+  when built h6
+  request @26,8 requester-chest steel-plate=200 copper-cable=200
+  game --file lua/limit.lua 26 13 space-platform-foundation 400
+  decon 25,26,25,26
+  recipe @27,26 assembling-machine-1 space-platform-foundation
+  at +30s
+  h7: paste inserter @25,26 W ghosts
+  when built h7
+  request @24,26 requester-chest steel-plate=200 copper-cable=200
+  game --file lua/limit.lua 29 26 space-platform-foundation 400
+  decon 30,20,30,20
+  recipe @28,20 assembling-machine-1 cargo-landing-pad
+  at +30s
+  h8: paste inserter @30,20 E ghosts
+  when built h8
+  request @31,20 requester-chest steel-plate=25 concrete=200 processing-unit=10
+  game --file lua/limit.lua 26 20 cargo-landing-pad 1
+  when made cargo-landing-pad >= 1
+  paste out/s10pad.fkp @0,0 ghosts
+  decon 30,20,30,20
+  recipe @28,20 assembling-machine-1 space-platform-starter-pack
+  at +30s
+  h9: paste inserter @30,20 E ghosts
+  when built h9
+  request @31,20 requester-chest space-platform-foundation=60 steel-plate=20 processing-unit=20
+  game --file lua/limit.lua 26 20 space-platform-starter-pack 1
+  when made space-platform-starter-pack >= 1
+  warn "a starter pack"
+  decon 30,20,30,20
+  recipe @28,20 assembling-machine-1 asteroid-collector
+  at +30s
+  h10: paste inserter @30,20 E ghosts
+  when built h10
+  request @31,20 requester-chest processing-unit=10 electric-engine-unit=16 low-density-structure=40
+  game --file lua/limit.lua 26 20 asteroid-collector 5
+]
+[ at 659m
+  save s10x ]
+end 660m
