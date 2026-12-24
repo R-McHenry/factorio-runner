@@ -31,4 +31,5 @@ if __name__ == "__main__":
     shop("barrel", 2, "barrel", 6); shop("solar3", 3, "solar-panel", 26); shop("port2", 2, "roboport", 4, times=1); shop("big2", 4, "big-electric-pole", 6, times=2); shop("rchest2", 4, "requester-chest", 14); shop("schest2", 4, "steel-chest", 60)
     shop("accu", 2, "accumulator", 70, times=4)
     shop("turret3", 4, "gun-turret", 27); shop("schest3", 2, "steel-chest", 80)
+    shop("thrust", 3, "thruster", 3, times=1); shop("sbar", 2, "barrel", 4)
     shop("frame4", 4, "flying-robot-frame", 40)

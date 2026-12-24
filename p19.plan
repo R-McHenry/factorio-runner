@@ -1,0 +1,114 @@
+# Robin is built in one go and flies; at home the third freighter, Swift, gets her parts and the seat on Vulcanus; on Nauvis the silo's works
+from p18
+game --file lua/ask.lua hub=robin ice=200:200
+game --file lua/wren_floor.lua name=robin
+paste out/wren.fkp @0,0 ghosts on platform-2
+on helm repeat 2m when time < 200h do game --file lua/helm.lua name=robin -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+on way repeat 1m when time < 200h do game --file lua/where.lua
+on leave repeat 1m when time < 200h do game --file lua/depart.lua name=robin to=nauvis firearm-magazine=600 ice=20 ghosts=0
+[ # Nauvis, once Robin's goods have come down
+  when used space-platform-starter-pack >= 3
+  at +40m
+  n2: paste out/_n2_silo.fkp @0,0 ghosts force on nauvis
+  when built n2
+  n3: paste out/n3_concrete.fkp @0,0 ghosts force on nauvis
+  when built n3
+  save p19a
+]
+paste out/_shop_floor.fkp @0,0 ghosts
+[
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_floor2.fkp @0,0 ghosts
+  when have space-platform-foundation >= 520
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_pad.fkp @0,0 ghosts
+  when have cargo-landing-pad >= 1
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_sbar.fkp @0,0 ghosts
+  when have barrel >= 2
+  decon -48,-128,-48,-128
+  at +1m
+  paste out/_s23_barrel.fkp @0,0 ghosts
+  when have lubricant-barrel >= 2
+  paste out/_s23_back.fkp @0,0 ghosts
+  decon -23,-118,-23,-118
+  at +1m
+  paste out/_m_frame.fkp @0,0 ghosts
+  when have flying-robot-frame >= 20
+  w1: warn "floor, pad, lubricant for Swift"
+]
+[
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_thrust.fkp @0,0 ghosts
+  when have thruster >= 1
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_solar3.fkp @0,0 ghosts
+  when have solar-panel >= 26
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_big.fkp @0,0 ghosts
+  when have big-electric-pole >= 5
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_port.fkp @0,0 ghosts
+  when have roboport >= 3
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_drill.fkp @0,0 ghosts
+  when have electric-mining-drill >= 2
+  decon -23,-113,-23,-113
+  at +1m
+  paste out/_m_pole2.fkp @0,0 ghosts
+  when have medium-electric-pole >= 50
+  w2: warn "thruster, panels, poles, ports"
+]
+[
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_turret3.fkp @0,0 ghosts
+  when have gun-turret >= 12
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_collector.fkp @0,0 ghosts
+  when have asteroid-collector >= 3
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_crusher.fkp @0,0 ghosts
+  when have crusher >= 2
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_rchest.fkp @0,0 ghosts
+  when have requester-chest >= 11
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_pchest.fkp @0,0 ghosts
+  when have passive-provider-chest >= 8
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_stchest.fkp @0,0 ghosts
+  when have storage-chest >= 4
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_pipe.fkp @0,0 ghosts
+  when have pipe >= 50
+  when done w1
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_crobot.fkp @0,0 ghosts
+  when have construction-robot >= 25
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_am2.fkp @0,0 ghosts
+  when have assembling-machine-2 >= 6
+  w3: warn "guns, chests, robots"
+]
+[
+  when done w1 and done w2 and done w3
+  save p19
+]
+end +2400m

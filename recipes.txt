@@ -34,6 +34,7 @@ pipe: iron-plate 1 -> 1 in 0.5 s
 pump: steel-plate 1, engine-unit 1, pipe 1 -> 1 in 2 s
 pumpjack: steel-plate 5, iron-gear-wheel 10, electronic-circuit 5, pipe 10 -> 1 in 5 s
 radar: iron-plate 10, iron-gear-wheel 5, electronic-circuit 5 -> 1 in 0.5 s
+refined-concrete: steel-plate 1, iron-stick 8, concrete 20, water 100 -> 10 in 15 s
 repair-pack: iron-gear-wheel 2, electronic-circuit 2 -> 1 in 0.5 s
 requester-chest: electronic-circuit 3, advanced-circuit 1, steel-chest 1 -> 1 in 0.5 s
 roboport: steel-plate 45, iron-gear-wheel 45, advanced-circuit 45 -> 1 in 5 s

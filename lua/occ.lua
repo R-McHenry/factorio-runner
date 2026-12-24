@@ -1,4 +1,4 @@
 -- a map of what stands: ARGS words x0,y0,x1,y1 (l light oil, g petroleum, h heavy, # other, ~ cannot build, . free)
-local a,b,c,d=ARGS.words[1]:match('([-%d]+),([-%d]+),([-%d]+),([-%d]+)') a,b,c,d=tonumber(a),tonumber(b),tonumber(c),tonumber(d) local s=game.surfaces.fulgora
+local a,b,c,d=ARGS.words[1]:match('([-%d]+),([-%d]+),([-%d]+),([-%d]+)') a,b,c,d=tonumber(a),tonumber(b),tonumber(c),tonumber(d) local s=game.surfaces[ARGS.kv.on or 'fulgora']
 for y=b,d do local r={} for x=a,c do local p={x+.5,y+.5} local ch=s.can_place_entity{name='pipe',position=p,force='player',build_check_type=defines.build_check_type.manual} and '.' or '~'
 for _,e in pairs(s.find_entities_filtered{area={{x+.3,y+.3},{x+.7,y+.7}},force='player'}) do if e.type~='logistic-robot' and e.type~='construction-robot' then ch='#' if e.type=='electric-pole' then ch='P' elseif e.type=='pipe' then local f=e.get_fluid(1) ch=f and f.name:sub(1,1) or 'o' elseif e.type=='pipe-to-ground' then local f=e.get_fluid(1) ch=f and f.name:sub(1,1):upper() or 'O' end end end r[#r+1]=ch end rcon.print(string.format('%5d ',y)..table.concat(r)) end
