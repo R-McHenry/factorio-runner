@@ -1,11 +1,11 @@
 """The seed's workshops worked from one list: every machine takes the next thing that is short, its requester chest asks for what it needs.
 python challenge/lib/mall.py MINUTES item=n ...      (the list is kept in challenge/mall.json)"""
 from cluster import *; from g import *; import sys, json, time
-CITY = [(178, 54), (190, 54), (202, 54), (166, 68), (178, 68), (190, 68), (202, 68)]      # s38.py: the workshops stand in the city, by the rail-fed stores
+CITY = [(178, 54), (190, 54), (202, 54), (166, 68), (178, 68), (190, 68), ]      # s38.py: the workshops stand in the city, by the rail-fed stores
 around = lambda x, y: [(x+3, y), (x, y-3), (x-3, y), (x, y+3)]
-SHOPS = {c: around(*c) for c in CITY}; SHOPS[(202, 68)] = SHOPS[(202, 68)][1:]
-FIXED = {(202, 68): {'steel-plate': 10, 'iron-gear-wheel': 15, 'pipe': 20}, (166, 54): {'iron-plate': 200, 'copper-plate': 60}}   # what the machines that never change need
-RUN = {(169, 54): ('iron-gear-wheel', 2500), (166, 51): ('iron-gear-wheel', 2500), (163, 54): ('copper-cable', 1500), (166, 57): ('iron-stick', 800), (205, 68): ('engine-unit', 300)}
+SHOPS = {c: around(*c) for c in CITY}
+FIXED = {(166, 54): {'iron-plate': 200, 'copper-plate': 60, 'steel-plate': 10, 'iron-gear-wheel': 15, 'pipe': 20}}   # what the machines that never change need
+RUN = {(169, 54): ('engine-unit', 300), (166, 51): ('iron-gear-wheel', 2500), (163, 54): ('copper-cable', 1500), (166, 57): ('iron-stick', 800)}
 SHOPS[(166, 54)] = []
 F = 'challenge/mall.json'
 def recipes(g, items):

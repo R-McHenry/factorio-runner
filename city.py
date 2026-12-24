@@ -45,6 +45,10 @@ PLAN.update({      # phase C: rows 3 and 4.  Blocks with many lanes stand on eve
     (1, 4): ('red circuits 2', redcircuits),
     (3, 4): ('iron mine 3', lambda i, j: mine(i, j, 'iron-ore', field('iron-ore'), ns=(50, 58), ss=(42, 66))),
 })
+PLAN.update({      # phase D: iron was the limit
+    (4, 3): ('iron smelter 3', lambda i, j: smelter(i, j, 'iron-ore', 'iron-plate', pairs=2, **S_)),
+    (4, 4): ('iron smelter 4', lambda i, j: smelter(i, j, 'iron-ore', 'iron-plate', pairs=2, **S_)),
+})
 BOX = json.load(open('challenge/box.json')) if __import__('os').path.exists('challenge/box.json') else [2, 2]
 DEPOTS = 24
 def clean(it): return it.split('#')[0]
