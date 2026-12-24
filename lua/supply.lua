@@ -10,7 +10,11 @@ local hub=p and p.hub local net=e.logistic_network or g.find_logistic_network_by
 local wt=function(n) return prototypes.item[n].weight/1000 end
 local load,w,lack={},0,{}
 local function want(n,c) if c<=0 then return end local have=net.get_item_count(n)-(load[n] or 0) local fit=math.floor((1000-w)/wt(n)+1e-6) local k=math.min(c,have,fit) if have<c then lack[#lack+1]=n..":"..(c-math.max(have,0)) end if k>0 then load[n]=(load[n] or 0)+k w=w+k*wt(n) end end
-if hub then local s=p.surface local left={} for _,i in pairs(hub.get_inventory(defines.inventory.hub_main).get_contents()) do left[i.name]=(left[i.name] or 0)+i.count end
+if hub then local s=p.surface
+ storage.jam=storage.jam or {} local seen={} local have=hub.get_item_count("space-platform-foundation") -- a floor order the hub leaves lying two minutes though it holds foundations (some cells jam for good after a hit): laid out of the hub's own stock
+ for _,g in pairs(s.find_entities_filtered{name="tile-ghost"}) do local x,y=math.floor(g.position.x),math.floor(g.position.y) local k=x..","..y if have>0 and not seen[k] then seen[k]=storage.jam[k] or game.tick local near=false for _,d in pairs{{1,0},{-1,0},{0,1},{0,-1}} do if s.get_tile(x+d[1],y+d[2]).name=="space-platform-foundation" then near=true end end
+  if near and game.tick-seen[k]>=7200 then hub.remove_item{name="space-platform-foundation",count=1} have=have-1 for _,h in pairs(s.find_entities_filtered{name="tile-ghost",position={x+0.5,y+0.5}}) do h.destroy() end s.set_tiles{{name="space-platform-foundation",position={x,y}}} seen[k]=nil say("jammed floor "..k.." laid") end end end storage.jam=seen
+ local left={} for _,i in pairs(hub.get_inventory(defines.inventory.hub_main).get_contents()) do left[i.name]=(left[i.name] or 0)+i.count end
  local open,held=true,false
  for k,C in ipairs(STG) do local hold=false local need={} local n=0 local seen={}
   for _,c in pairs(C) do local q={c[1]+0.5,c[2]+0.5} if s.get_tile(c[1],c[2]).name~="space-platform-foundation" then n=n+1 if open and s.count_entities_filtered{name="tile-ghost",position=q}==0 then s.create_entity{name="tile-ghost",inner_name="space-platform-foundation",position=q,force=F} end end

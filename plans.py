@@ -166,7 +166,6 @@ def stage10(hours):      # real: the platform's goods, the flights, the pad, the
         mkx("space-platform-starter-pack", 1, 4, steel_plate=20, processing_unit=20, space_platform_foundation=60), ["  when research solar-energy"], mkx("solar-panel", 8, 8, copper_plate=5, steel_plate=5, electronic_circuit=15), GEARS(), ["  request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20"],
         ["  when research space-platform"], mkx("asteroid-collector", 3, 4, processing_unit=5, electric_engine_unit=8, low_density_structure=20), mkx("crusher", 4, 4, steel_plate=10, electric_engine_unit=10, low_density_structure=20), GEARS()),
     ["on sup repeat 30s when made space-platform-starter-pack >= 1 do " + G("supply.lua").strip(), "on wir repeat 1m when research space-platform do " + G("wireup.lua surface=platform-1").strip(), "on col repeat 30s when research space-platform do " + G("collect.lua -3=carbonic+oxide 2=metallic").strip()],
-    [f"on re{n} repeat 2m when made asteroid-collector >= 1 do paste out/orb{n}.fkp @0,0 ghosts on platform-1" for n in "gabc"],      # a machine whose floor is shot away leaves no ghost
     block("the platform's layouts", ["  when research space-platform", "  at +1m"], PASTE),
     block("packs down, labs", ["  when built pa", "  request @38,46 cargo-landing-pad space-science-pack=504", "  when have space-science-pack >= 50", "  save s10", "  when have space-science-pack >= 504", G("front.lua logistic-system space-platform-thruster"), G("labs.lua automation-science-pack=504 logistic-science-pack=504 chemical-science-pack=504 space-science-pack=504"), "  when research logistic-system", "  save s11"]),
     ]
@@ -184,7 +183,7 @@ def stage10c(hours, save):      # the platform flies: only its rules, the packs 
     for b in stage10(hours):
         s = str(b)
         if any(k in s for k in ("panels need", "goods for the platform", "platform's layouts")): continue
-        if "packs down" in s: b = [x for x in b if "built pa" not in x and "save s10" not in x and ">= 50" not in x]
+        if "packs down" in s: b = [x for x in b if "built pa" not in x and "save s10" not in x and ">= 50" != x.strip()[-5:]]
         o += b
     return o + [f"end +{int(hours * 60)}m", ""]
 PASTE = [f"  o{n}: paste out/orb{n}.fkp @0,0 ghosts on platform-1" for n in "gabc"]

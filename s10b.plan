@@ -2754,10 +2754,6 @@ game --file lua/cap.lua at=32,69 item=rocket-fuel n=700
 on sup repeat 30s when made space-platform-starter-pack >= 1 do game --file lua/supply.lua
 on wir repeat 1m when research space-platform do game --file lua/wireup.lua surface=platform-1
 on col repeat 30s when research space-platform do game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-on reg repeat 2m when made asteroid-collector >= 1 do paste out/orbg.fkp @0,0 ghosts on platform-1
-on rea repeat 2m when made asteroid-collector >= 1 do paste out/orba.fkp @0,0 ghosts on platform-1
-on reb repeat 2m when made asteroid-collector >= 1 do paste out/orbb.fkp @0,0 ghosts on platform-1
-on rec repeat 2m when made asteroid-collector >= 1 do paste out/orbc.fkp @0,0 ghosts on platform-1
 [ # the platform's layouts
   when research space-platform
   at +1m

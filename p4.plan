@@ -1,9 +1,16 @@
 from ul
 [
-  game --file lua/probe.lua z=1
+  game --file lua/supply.lua
   at +1m
-  game --file lua/probe.lua d=1
+  game --file lua/supply.lua
+  at +90s
+  game --file lua/supply.lua
+  at +30s
+  game --file lua/supply.lua
+  at +10s
+  game --file lua/supply.lua
   at +1m
-  game --file lua/probe.lua z=1
+  game --file lua/supply.lua
+  game --file lua/pm.lua
 ]
-end +3m
+end +5m
