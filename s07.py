@@ -46,16 +46,32 @@ if __name__=="__main__":
     for y in (58,61,65):
         l.add("steel-furnace",5,y+1); l.hand(3,y,"W"); l.hand(3,y+1,"W",kind=LG); l.hand(6,y,"W"); l.add(P,7,y)
     l.add("electric-mining-drill",-6,68,"E"); l.add(P,-4,68); l.save()
+    # the furnace wheel keeps its brick arm; the other three become two blue makers and a red circuit
+    l=L("k"); wheel(l,8,28,{"stone":20,"coal":10,"engine-unit":12,"advanced-circuit":18,"sulfur":8,"copper-cable":24,"plastic-bar":12,"electronic-circuit":12},
+        {"E":(A2,"chemical-science-pack"),"S":(A2,"chemical-science-pack"),"N":(A2,"advanced-circuit")},
+        out={"Ea":("chemical-science-pack",150),"Sa":("chemical-science-pack",150),"Nc":("advanced-circuit",300)},chest=P); l.save()
+    l=L("plastic"); l.hand(29,-15,"W",limit=("plastic-bar",200)); l.add(P,30,-15); l.save()
     l=L("brick"); l.hand(5,27,"S",limit=("stone-brick",700)); l.raw()
     l=L("sul"); l.hand(28,-19,"N",limit=("sulfur",1500)); l.raw()
     plan("s07",'''# Stage 7: advanced oil and everything a silo is made of.
 from s06
-on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo advanced-material-processing-2 research-speed-1 research-speed-2
+on keep repeat 1m when alert no-research do research advanced-material-processing-2 low-density-structure processing-unit rocket-fuel rocket-silo research-speed-1 research-speed-2
 [
   paste out/brick.fkp @0,0 ghosts
   {{mk('long-handed-inserter',20)}}
   {{mk('steel-furnace',6)}}
   s: paste out/steel6.fkp @0,0 ghosts force
+  paste out/plastic.fkp @0,0 ghosts
+  when built s
+  decon 10,27,11,30
+  decon 9,28,9,28
+  decon 8,29,8,29
+  decon 8,30,10,31
+  decon 7,25,8,26
+  decon 8,27,8,27
+  decon 6,26,6,26
+  at +40s
+  k: paste out/k.fkp @0,0 ghosts force
   {{mk('fast-inserter',30)}}
   a: paste out/steam.fkp @0,0 ghosts force
   b: paste out/oil2.fkp @0,0 ghosts force
@@ -64,7 +80,7 @@ on keep repeat 1m when alert no-research do research low-density-structure proce
   paste out/sul.fkp @0,0 ghosts
   recipe @9,-17 oil-refinery advanced-oil-processing
   recipe @17,-17 oil-refinery advanced-oil-processing
-  when built b and built g and built s
+  when built b and built g
   carry iron-plate 200 in @42,-29
   carry sulfur 200 in @42,-28
   carry stone-brick 500 in @44,-27

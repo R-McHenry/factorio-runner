@@ -1,0 +1,3 @@
+fkp 3 plastic
+e plastic/1 inserter 29,-15 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"plastic-bar","type":"item"}}'
+e plastic/2 passive-provider-chest 30,-15
