@@ -332,6 +332,11 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
                 if k == "r1": A.pole(-2, -30)
             else: s.add(p[1].replace("~", "f_").replace("/", "_"), p[2], x, y, d, **kv)
         for x, y in ((-10, -26), (-10, -35), (-10, -43)): A.pole(x, y)
+        # coal is made only while the hold is short of it and has sulfur to spare: else blue science goes without
+        g = {"type": "virtual", "name": "signal-C"}
+        gate = A.add("coalgate", "decider-combinator", -7, -9, N, decider_conditions={"conditions": [{"first_signal": sig("coal"), "comparator": "<", "constant": 30}, {"first_signal": sig("sulfur"), "comparator": ">", "constant": 15, "compare_type": "and"}], "outputs": [{"signal": g, "copy_count_from_input": False}]})
+        A.hubnet.append(gate + ".in"); s.net("red", [gate + ".out", "c1", "c2"])
+        for k in ("c1", "c2"): s.e[k][4].update(circuit_enabled=True, circuit_condition={"first_signal": g, "comparator": ">", "constant": 0})
     if fly:      # rounds: two makers fill the hold, and from the ring's tip hands lay them on the belts that run round the ship
         for side, x0 in ((W, -1), (E, 1)):
             A.cell(side, -61, f"mag{side}", am, ("firearm-magazine", 3000), recipe="firearm-magazine", hand="fast-inserter"); A.pole(2 * x0, -63)
