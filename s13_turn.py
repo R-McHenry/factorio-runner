@@ -19,5 +19,7 @@ def arms(on=True):
     else:
         parts_pod(39, 12, {"N": ("medium-electric-pole", 100), "E": ("assembling-machine-2", 45), "S": ("advanced-circuit", 150), "W": ("electric-mining-drill", 45)})
         parts_pod(57, 12, {"N": ("engine-unit", 50), "E": ("piercing-rounds-magazine", 600), "S": ("iron-stick", 200), "W": ("firearm-magazine", 300)})
+def fe_train2():
+    p = Plan("iron train 2"); train(p, dict(c=-17, side="s", end=98), "iron-ore", "Fe mine", "Fe smelter", cond=cond_load(0), group="Iron ore"); return p
 if __name__ == "__main__":
     for a in sys.argv[1:]: print("==", a); r = eval(a); r is not None and print(r)

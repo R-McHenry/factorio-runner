@@ -29,3 +29,29 @@ def post(pts, mags=10, name="post", ammo="firearm-magazine", near=None):
     return p
 def units(x0=-300, y0=-200, x1=400, y1=300):
     return jl(f"R={{}} for _,e in pairs(S.find_entities_filtered{{type='unit',force='enemy',area={{{{{x0},{y0}}},{{{x1},{y1}}}}}}}) do R[#R+1]={{math.floor(e.position.x),math.floor(e.position.y)}} end") or []
+def waves(nx, ny, sx, sy, plan, mags=7, ammo="piercing-rounds-magazine"):
+    """rows of guns that step toward a nest under each other's cover. plan: [(distance of the row's front, how many, seconds)]. Nothing is taken up in between"""
+    L = math.hypot(sx-nx, sy-ny); ux, uy = (sx-nx)/L, (sy-ny)/L
+    for d, n, sec in plan:
+        go((round(nx+ux*(d+20)), round(ny+uy*(d+20)))); p = Plan("wave")
+        for i in range(n):
+            a, b = d + 2*(i//8), (i % 8 - 3.5)*2
+            gun(p, round(nx+ux*a-uy*b), round(ny+uy*a+ux*b), mags, ammo)
+        p.place(poles=False, show=False); go((round(nx+ux*(d+13)), round(ny+uy*(d+13))))
+        for k in range(sec//5):
+            run(300)
+            if not nests(nx-20, ny-20, nx+20, ny+20): break
+        T = trunk(); print(f"  [{tick()/3600:.1f}m] wave at {d}: nest left", len(nests(nx-20, ny-20, nx+20, ny+20)), "biters", len(units(nx-50, ny-50, nx+50, ny+50)), "guns", lua(f"P(S.count_entities_filtered{{name='gun-turret',position={{{nx},{ny}}},radius=50}})"), "ghosts", lua(f"P(S.count_entities_filtered{{name='entity-ghost',position={{{nx},{ny}}},radius=50}})"), "robots", T.get("construction-robot"), "health", lua(SP+"P(s.health)"))
+def alarm(verbose=True):
+    """what died and is not yet standing again (ghosts by place), machines without power by place, and biters near the base"""
+    g = jl("R={} for _,e in pairs(S.find_entities_filtered{name='entity-ghost'}) do local k=math.floor(e.position.x/40)*40 ..','..math.floor(e.position.y/40)*40 R[k]=(R[k] or 0)+1 end")
+    d = jl("R={} for _,e in pairs(S.find_entities_filtered{force=F,type={'inserter','assembling-machine','mining-drill','lab','roboport'}}) do if e.status==defines.entity_status.no_power or e.status==defines.entity_status.not_plugged_in_electric_network then local k=math.floor(e.position.x/40)*40 ..','..math.floor(e.position.y/40)*40 R[k]=(R[k] or 0)+1 end end")
+    print("  dead or unbuilt", g, "| dark", d, "| biters", units(-250, -100, 340, 210)[:12]); return g, d
+def collect(nx, ny):
+    """takes up every gun round (nx,ny), walking to those left"""
+    pack_up(nx, ny); q = f"R={{}} for _,e in pairs(S.find_entities_filtered{{to_be_deconstructed=true,position={{{nx},{ny}}},radius=45}}) do R[#R+1]={{e.position.x,e.position.y}} end"
+    for i in range(8):
+        L = jl(q)
+        if not L: break
+        go((round(L[0][0])+3, round(L[0][1]))); run(300)
+    wait_robots(); T = trunk(); print("  guns", T.get("gun-turret"), "rounds", T.get("piercing-rounds-magazine"), "robots", T.get("construction-robot"))

@@ -8,6 +8,7 @@ def ask(**items):
 def trunk(): return jl(SP + "R={} for _,c in pairs(s.get_inventory(defines.inventory.spider_trunk).get_contents()) do R[c.name]=c.count end")
 def pos(): return jl(SP + "R={s.position.x,s.position.y,#s.autopilot_destinations}")
 def go(*pts, maxmin=4):
+    wait_robots(20)
     for i, (x, y) in enumerate(pts): lua(SP + (f"s.autopilot_destination={{{x},{y}}}" if i == 0 else f"s.add_autopilot_destination({{{x},{y}}})"))
     t = 0
     while t < maxmin*60:
