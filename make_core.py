@@ -21,9 +21,9 @@ for a in (-27, -20, -13):
 R.drill(uo, -29, "iron-ore", 180, tag="drills0"); R.drill(lo, -29, "iron-ore", 180, tag="drills2"); R.drill(lo, -32, "iron-ore", 180, tag="drills2")
 # furnaces: iron on the way north, copper and brick after the copper drills
 for p in (47, 54, 61, 68):
-    for u in (p - 2, p + 1): R.furnace(wo, u, *(("iron-ore", "iron-plate", 250) if u > 52 or "--opening" in sys.argv else ("iron-plate", "steel-plate", 40)), kind="fast-inserter" if p > 57 else "inserter")
+    for u in (p - 2, p + 1): R.furnace(wo, u, *(("iron-ore", "iron-plate", 130) if u > 52 or "--opening" in sys.argv else ("iron-plate", "steel-plate", 40)), kind="fast-inserter" if p > 57 else "inserter")
 for p in (47, 54, 61):
-    R.furnace(wo, p + 3, *(("iron-ore", "iron-plate", 250) if p > 47 or "--opening" in sys.argv else ("iron-plate", "steel-plate", 40)))
+    R.furnace(wo, p + 3, *(("iron-ore", "iron-plate", 130) if p > 47 or "--opening" in sys.argv else ("iron-plate", "steel-plate", 40)))
 for p in (26, 33):
     for u in (p - 2, p + 1): R.furnace(eo, u, "copper-ore", "copper-plate", 110)
 R.furnace(eo, 29, "stone", "stone-brick", 20)
@@ -41,10 +41,10 @@ GX = XE + 6
 R.asm(wo, 43, "iron-stick", limit=24)
 for p in (-27, -20, -13) if "--opening" not in sys.argv else ():
     for u in (p + 1, p + 3, p + 5): 
-        if u < -9 and "--late" not in sys.argv: R.furnace(ui, u, "iron-ore", "iron-plate", 250)
+        if u < -9 and "--late" not in sys.argv: R.furnace(ui, u, "iron-ore", "iron-plate", 130)
 # hour 15: all the ore under the old drills is gone; what is left lies between the two runs, so the furnaces there make room for drills
 if "--late" in sys.argv:
-    for x in (-25, -22, -18, -15, -11): R.drill(li, x, "iron-ore", 180, tag="drills3")
+    for x in (-25, -22, -18, -15, -11): R.drill(li, x, "iron-ore", 60, tag="drills3")
 for y in range(38, 68): L.put("transport-belt", GX, y, "S", tag="core.goods0" if y > 52 else "core.goods")
 for y, c in ((65, "a"), (66, "b"), (67, "c")):
     L.put("inserter", GX + 1, y, "W", tag="core.goods0"); L.put("passive-provider-chest", GX + 2, y, tag="core.goods0")
