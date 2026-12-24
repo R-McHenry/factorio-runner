@@ -51,7 +51,7 @@ def miner(page, ore, tip=-1, flow=None, least=4000, linked=True, belt_full=7):
           [(ore, ">", least, "green"), ("G", "=", 0), (ore, "<", belt_full, "red")], scan=None)
     c.red("if", "b3")   # the ore on the belt comes in on the decider's red side, the ore in the ground on its green
     # the eye stands at 0,3: the box it looks at is the next cell's ground; its own ghosts are watched too
-    c.add("eye", "area-scanner", 0, 3, **scanner(-L if s < 0 else 1, -6, L, 7))
+    c.add("eye", "area-scanner", 0, 3, **scanner(-L if s < 0 else 1, -6, L, 7, 6))
     c.green("if", "eye")
     if linked:
         link(c, "pole", -s * L, 0)
@@ -67,7 +67,7 @@ def smelter(page, ore, plate, fuel="coal", tip=-1, linked=True, furnace="stone-f
     out, home = (W, E) if s < 0 else (E, W)
     for i in range(7):
         c.add(f"f{i}", "transport-belt", X(i), 0, out, **(READ if i == 0 else {}))
-        c.add(f"p{i}", "transport-belt", X(i), 1, home, **(READ if i == 6 else {}))
+        c.add(f"p{i}", "transport-belt", X(i), 1, home, **(READ if i in (0, 6) else {}))
     for i, a in enumerate((1, 3, 5)):
         x = a if s < 0 else -a - 1
         c.add(f"fn{i}", furnace, x, -3)
@@ -78,9 +78,12 @@ def smelter(page, ore, plate, fuel="coal", tip=-1, linked=True, furnace="stone-f
         c.add(f"os{i}", "inserter", x, 2, S)               # south furnace -> plates
         c.add(f"is{i}", "long-handed-inserter", x + 1, 2, N)    # feed -> south furnace
     c.add("pole", "medium-electric-pole", 0, -1)
-    brain(c, dict(dep=(0, -2), say=(0, -3), **{"if": (0, 2)}), page, (s * L, 0),
-          [(ore, ">=", pile), (fuel, ">=", pile), (plate, "<", 6)], reads=("f0", "p6"))
+    brain(c, dict(dep=(0, -2), say=(0, -3), eye=(0, 4), **{"if": (0, 2)}), page, (s * L, 0),
+          [("G", "=", 0), (ore, ">=", pile), (fuel, ">=", pile), (plate, "<", 7)], reads=("f0", "p6"), scan=(0 if s < 0 else -6, -7, 7, 8, 1))
     if linked:
+        # the parent's plates: where they stand still, a new cell's own empty belt must not say "more"
+        c.add("theirs", "transport-belt", -s * L, 1, home, **READ)
+        c.green("if", "theirs")
         link(c, "pole", -s * L, 0)
     return c, (0, -2), (s * L, 0)
 
@@ -120,9 +123,9 @@ def flower(page, linked=True, am="assembling-machine-1", length=15):
     c.add("p1", M, 4, -1), c.add("pole", M, 11, -1), c.add("p3", M, 9, -6), c.add("p4", M, 9, 5)
     c.copper("p1", "pole", "p3"), c.copper("pole", "p4")
     A = [("iron-plate", ">=", 4), ("copper-plate", ">=", 4)]
-    brain(c, dict(dep=(14, 1), say=(14, 2), **{"if": (13, 1)}), page, (length, 0),
-          A + [("logistic-science-pack", "<", 4)] + [("or",) + A[0], A[1], ("automation-science-pack", "<", 4)],
-          reads=(f"f{length-1}",))
+    brain(c, dict(dep=(14, 1), say=(14, 2), eye=(14, 3), **{"if": (13, 1)}), page, (length, 0),
+          A + [("G", "=", 0), ("logistic-science-pack", "<", 4)] + [("or",) + A[0], A[1], ("G", "=", 0), ("automation-science-pack", "<", 4)],
+          reads=(f"f{length-1}",), scan=(-14, -13, 15, 17, 0))
     c.green("if", "pole", "p3", "go10")
     c.green("pole", "p4", "ro5")
     if linked:
@@ -144,8 +147,8 @@ def labs(page, linked=True, fast=False):
         c.add(f"in{i}", "inserter", x + 1, -1, S)
         c.add(f"is{i}", "inserter", x + 1, 1, N)
     c.add("pole", "medium-electric-pole", 0, -1)
-    brain(c, dict(dep=(0, -2), say=(0, -3), **{"if": (0, 1)}), page, (-L, 0),
-          [("automation-science-pack", ">=", 4), ("logistic-science-pack", ">=", 4)], reads=("f0",))
+    brain(c, dict(dep=(0, -2), say=(0, -3), eye=(0, 3), **{"if": (0, 1)}), page, (-L, 0),
+          [("G", "=", 0), ("automation-science-pack", ">=", 4), ("logistic-science-pack", ">=", 4)], reads=("f0",), scan=(0, -7, 7, 9, 0))
     if linked:
         link(c, "pole", L, 0)
     return c, (0, -2), (-L, 0)

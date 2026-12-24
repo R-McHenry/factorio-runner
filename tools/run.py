@@ -201,7 +201,7 @@ def growth(r, minutes):
     for n in ("coal", "iron", "copper", "copperore", "labs"):
         root(n, False)
     pages = genome()["blueprint_book"]["blueprints"]
-    for p, x, y in ((1, -8 - 7, 68), (2, -7 - 7, 50)):     # the first copy of each iron root by hand: the drills lie there
+    for p, x, y in ((1, -8 - 7, 68), (2, -7 - 7, 50), (3, -40 - 7, 29)):     # the first copy of each iron root by hand: the drills lie there
         r.say("page", p, "by hand at", (x, y), g.lay(encode({"blueprint": pages[p - 1]["blueprint"]}), x, y))
     # first what makes circuits, gears and furnaces by the belt, then the brains: a brain costs twenty circuits
     r.decon("yolk"), r.decon("coaltap")
@@ -214,7 +214,8 @@ def growth(r, minutes):
     r.lay("wafer", "makers", "kiln", "cablemaker", "bench9")
     r.until("hands", lambda: made("inserter") >= 34)
     r.recipe(3, "assembling-machine-1", 3)
-    when((lambda: made("constant-combinator") >= 11, lambda: r.lay("stock", "auto3", "auto6")))
+    when((lambda: made("constant-combinator") >= 11 and sum(r.ghosts(n) for n in ("wafer", "makers", "kiln", "cablemaker")) == 0, lambda: r.lay("auto6")))
+    when((lambda: made("constant-combinator") >= 10, lambda: r.lay("stock", "auto3")))
     when((lambda: "makers" in r.laid and r.ghosts("makers") == 0, lambda: r.decon("bench0")))
     when((lambda: "cablemaker" in r.laid and r.ghosts("cablemaker") == 0, lambda: r.decon("bench1")))
     r.research("electric-energy-distribution-1", "research-speed-1", "automation-2")

@@ -117,8 +117,8 @@ def constant(values):
     return {"control_behavior": {"sections": {"sections": [section(1, values)]}}}
 
 
-def scanner(x, y, w, h):
-    return {"control_behavior": {"sections": {"sections": [section(1, dict(X=x, Y=y, W=w, H=h), active=False)]}}}
+def scanner(x, y, w, h, m=0):
+    return {"control_behavior": {"sections": {"sections": [section(1, dict(X=x, Y=y, W=w, H=h, **({'M': m} if m else {})), active=False)]}}}
 
 
 def decider(conds, out="construction-robot", n=1):

@@ -68,7 +68,7 @@ BENCHES = [  # want, need, first recipe, slots of the chest. All recipes of one 
      {"iron-plate": 60, "iron-gear-wheel": 40, "electronic-circuit": 30}, "assembling-machine-1", 12),      # 3
     ({}, {"iron-plate": 30, "iron-gear-wheel": 30}, "transport-belt", 2),                                   # 4
     ({}, {"copper-plate": 20, "iron-gear-wheel": 20}, "automation-science-pack", 1),                        # 5 until the packs organ runs
-    ({"constant-combinator": 4, "decider-combinator": 4, "area-scanner": 3, "arithmetic-combinator": 1},
+    ({"constant-combinator": 4, "decider-combinator": 4, "area-scanner": 4, "arithmetic-combinator": 1},
      {"electronic-circuit": 20, "copper-cable": 30}, "arithmetic-combinator", 12),                          # 6
     ({}, {"iron-plate": 10, "iron-gear-wheel": 10, "inserter": 10}, "long-handed-inserter", 1),             # 7
     ({}, {"stone": 50}, "stone-furnace", 1),                                                                # 8 until the kiln at the quarry stands

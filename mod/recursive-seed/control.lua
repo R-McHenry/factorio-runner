@@ -11,7 +11,7 @@
 --                            a blueprint cannot hold itself, so the wire hands it down
 -- area-scanner (a constant combinator; its first section, switched off, holds X, Y, W, H:
 --   a box W by H whose north-west tile is X,Y tiles from the scanner). Once a second it puts out:
---   each ore's amount in the box, signal-G ghosts, signal-B tiles that cannot be built on (water, cliffs),
+--   each ore's amount in the box, signal-G ghosts (in the box and signal-M tiles round it), signal-B tiles that cannot be built on (water, cliffs),
 --   signal-E enemy nests and worms, signal-N things of ours that stand there
 local R, G = defines.wire_connector_id.circuit_red, defines.wire_connector_id.circuit_green
 local V = {}
@@ -103,7 +103,7 @@ local function scan(e)
   if not cb then return end
   local a = cb.get_section(1)
   if not a then return end
-  local p = {X = 0, Y = 0, W = 0, H = 0}
+  local p = {X = 0, Y = 0, W = 0, H = 0, M = 0}
   for _, f in pairs(a.filters) do
     if f.value and f.value.name then
       local l = f.value.name:match("^signal%-(%u)$")
@@ -126,7 +126,8 @@ local function scan(e)
   local function put(l, v)
     if v > 0 then out[#out + 1] = {value = {type = "virtual", name = "signal-" .. l, quality = "normal"}, min = v} end
   end
-  put("G", s.count_entities_filtered{type = "entity-ghost", force = e.force, area = area})
+  local wide = {{x - p.M, y - p.M}, {x + p.W + p.M, y + p.H + p.M}}
+  put("G", s.count_entities_filtered{type = "entity-ghost", force = e.force, area = wide})
   put("B", s.count_tiles_filtered{collision_mask = "water_tile", area = area} + s.count_entities_filtered{type = "cliff", area = area})
   put("E", s.count_entities_filtered{type = {"unit-spawner", "turret"}, force = "enemy", area = area})
   put("N", s.count_entities_filtered{force = e.force, area = area}
