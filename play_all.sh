@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The whole run again, from nothing, without a hand on it: play_all.sh FOLDER   (about 75 game hours a real hour). Each step waits for what it needs.
-cd "$(dirname "$0")/.."; f=$1; g() { python -m fk game --sim --folder .game/$f --file challenge/lua/"$@"; }; L=research=challenge/research_all.txt
+cd "$(dirname "$0")/.."; f=$1; g() { python -m fk game --sim --folder .game/$f --file challenge/lua/"$@"; }; L=research=challenge/research_play.txt
 d() { python challenge/drive.py $f "$@" $L | tail -2; }; say() { echo "== $* ($(date +%H:%M))"; }
 draw() { (cd challenge; python make_ship.py $1 | head -1); }
 say start; draw s1; ./challenge/run1.sh $f | tail -3; d 0.3 9m
@@ -19,4 +19,4 @@ d 20 20m until=asteroid-collector:10 until=medium-electric-pole:20 until=transpo
 say better modules; d 20 20m until=tech:productivity-module-2; g bill.lua u=1 pipe=60 productivity-module=8 productivity-module-2=8; g bill.lua ring=N productivity-module=8
 for job in lab:2:18 plastic-bar:3:3 simple-coal-liquefaction:3:3 heavy-oil-cracking:3:3 light-oil-cracking:3:3 coal-synthesis:3:6 chemical-science-pack:2:2 advanced-circuit:2:4 military-science-pack:2:2 production-science-pack:2:2; do
  IFS=: read r c n <<< "$job"; g bill.lua u=1 pipe=60 productivity-module=8 productivity-module-2=$((n+2)); d 30 20m until=productivity-module-2:$n; g putmods.lua module=productivity-module-2 $r:$c; done
-say "the stone-free technologies"; g bill.lua u=1 pipe=60; d 200 20m until=tech:rocket-silo
+say "done: play_stone.sh is next"; g bill.lua u=1 pipe=60

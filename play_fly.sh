@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Engines and guns, a full hold of rounds and floor to mend with, then PLANET and home.  play_fly.sh FOLDER PLANET [built]   ("built": the ship has its engines already)
 cd "$(dirname "$0")/.."; f=$1; to=$2; g() { python -m fk game --sim --folder .game/$f --file challenge/lua/"$@"; }; run() { python -m fk sim run $1 --folder .game/$f >/dev/null; }
-L="research=$([ $f = main ] && echo challenge/research.txt || echo challenge/research_all.txt)"; d() { python challenge/drive.py $f "$@" $L | tail -1; }
+L="research=$([ $f = main ] && echo challenge/research.txt || echo challenge/research_play.txt)"; d() { python challenge/drive.py $f "$@" $L | tail -1; }
 if [ -z "$3" ]; then
  g bill.lua u=1 pipe=60 iron-stick=60 pipe-to-ground=14 chemical-plant=3; g bill.lua u=2 inserter=70 transport-belt=130 fast-inserter=6 bulk-inserter=3 medium-electric-pole=14 thruster=2 gun-turret=40 space-platform-foundation=480
  d 40 20m until=gun-turret:36 until=space-platform-foundation:470 until=thruster:2 until=tech:space-platform-thruster until=pipe-to-ground:12 until=chemical-plant:3
