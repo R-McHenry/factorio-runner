@@ -1,0 +1,10 @@
+fkp 3 wcu_base
+e w/big-0 big-electric-pole -328,182
+e w/medi1 medium-electric-pole -335,186
+w 2 copper w/big-0 w/medi1
+e w/requ2 requester-chest -337,187 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"firearm-magazine","count":400,"comparator":"=","quality":"normal"},{"index":2,"name":"gun-turret","count":24,"comparator":"=","quality":"normal"},{"index":3,"name":"roboport","count":1,"comparator":"=","quality":"normal"}]}]}'
+e w/fast3 fast-inserter -336,187 W
+e w/stor4 storage-chest -335,187
+e w/requ5 requester-chest -337,188 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"firearm-magazine","count":400,"comparator":"=","quality":"normal"},{"index":2,"name":"gun-turret","count":24,"comparator":"=","quality":"normal"},{"index":3,"name":"roboport","count":1,"comparator":"=","quality":"normal"}]}]}'
+e w/fast6 fast-inserter -336,188 W
+e w/stor7 storage-chest -335,188

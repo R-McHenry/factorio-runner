@@ -1,5 +1,4 @@
 fkp 3 wcu_mine
-e w/tran0 transport-belt -426,216 E
 e w/tran1 transport-belt -425,216 E
 e w/tran2 transport-belt -424,216 E
 e w/tran3 transport-belt -423,216 E
@@ -37,35 +36,62 @@ e w/tran34 transport-belt -392,216 E
 e w/big-35 big-electric-pole -380,212
 e w/medi36 medium-electric-pole -386,215
 w 37 copper w/big-35 w/medi36
-e w/medi37 medium-electric-pole -392,215
-w 38 copper w/medi36 w/medi37
-e w/elec38 electric-mining-drill -394,214 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/elec39 electric-mining-drill -394,218 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/elec40 electric-mining-drill -397,214 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/elec41 electric-mining-drill -397,218 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/medi42 medium-electric-pole -399,215
-w 43 copper w/medi37 w/medi42
-e w/elec43 electric-mining-drill -401,214 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/elec44 electric-mining-drill -401,218 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/elec45 electric-mining-drill -404,214 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/elec46 electric-mining-drill -404,218 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/medi47 medium-electric-pole -406,215
-w 48 copper w/medi42 w/medi47
-e w/elec48 electric-mining-drill -408,214 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/elec49 electric-mining-drill -408,218 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/elec50 electric-mining-drill -411,214 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/elec51 electric-mining-drill -411,218 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/medi52 medium-electric-pole -413,215
-w 53 copper w/medi47 w/medi52
-e w/elec53 electric-mining-drill -415,214 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/elec54 electric-mining-drill -415,218 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/elec55 electric-mining-drill -418,214 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/elec56 electric-mining-drill -418,218 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/medi57 medium-electric-pole -420,215
-w 58 copper w/medi52 w/medi57
-e w/elec58 electric-mining-drill -422,214 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/elec59 electric-mining-drill -422,218 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/elec60 electric-mining-drill -425,214 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/elec61 electric-mining-drill -425,218 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":1000}'
-e w/medi62 medium-electric-pole -427,215
-w 63 copper w/medi57 w/medi62
+e w/tran37 transport-belt -426,216 E circuit_read_hand_contents=true circuit_contents_read_mode=2
+e w/medi38 medium-electric-pole -392,215
+w 39 copper w/medi36 w/medi38
+e w/elec39 electric-mining-drill -394,214 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 239 red w/medi38 w/elec39
+e w/elec40 electric-mining-drill -394,218 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 240 red w/medi38 w/elec40
+e w/elec41 electric-mining-drill -397,214 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 241 red w/medi38 w/elec41
+e w/elec42 electric-mining-drill -397,218 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 242 red w/medi38 w/elec42
+e w/medi43 medium-electric-pole -399,215
+w 44 copper w/medi38 w/medi43
+w 101 red w/medi38 w/medi43
+e w/elec44 electric-mining-drill -401,214 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 244 red w/medi43 w/elec44
+e w/elec45 electric-mining-drill -401,218 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 245 red w/medi43 w/elec45
+e w/elec46 electric-mining-drill -404,214 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 246 red w/medi43 w/elec46
+e w/elec47 electric-mining-drill -404,218 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 247 red w/medi43 w/elec47
+e w/medi48 medium-electric-pole -406,215
+w 49 copper w/medi43 w/medi48
+w 102 red w/medi43 w/medi48
+e w/elec49 electric-mining-drill -408,214 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 249 red w/medi48 w/elec49
+e w/elec50 electric-mining-drill -408,218 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 250 red w/medi48 w/elec50
+e w/elec51 electric-mining-drill -411,214 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 251 red w/medi48 w/elec51
+e w/elec52 electric-mining-drill -411,218 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 252 red w/medi48 w/elec52
+e w/medi53 medium-electric-pole -413,215
+w 54 copper w/medi48 w/medi53
+w 103 red w/medi48 w/medi53
+e w/elec54 electric-mining-drill -415,214 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 254 red w/medi53 w/elec54
+e w/elec55 electric-mining-drill -415,218 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 255 red w/medi53 w/elec55
+e w/elec56 electric-mining-drill -418,214 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 256 red w/medi53 w/elec56
+e w/elec57 electric-mining-drill -418,218 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 257 red w/medi53 w/elec57
+e w/medi58 medium-electric-pole -420,215
+w 59 copper w/medi53 w/medi58
+w 104 red w/medi53 w/medi58
+e w/elec59 electric-mining-drill -422,214 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 259 red w/medi58 w/elec59
+e w/elec60 electric-mining-drill -422,218 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 260 red w/medi58 w/elec60
+e w/elec61 electric-mining-drill -425,214 S circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 261 red w/medi58 w/elec61
+e w/elec62 electric-mining-drill -425,218 N circuit_read_resources=false circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"copper-ore"},"comparator":"<","constant":2600}'
+w 262 red w/medi58 w/elec62
+e w/medi63 medium-electric-pole -427,215
+w 64 copper w/medi58 w/medi63
+w 105 red w/medi58 w/medi63
+w 300 red w/medi63 w/tran37

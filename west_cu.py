@@ -3,7 +3,8 @@ mine at y=216, belt east to x=-325, north to y=130, east to x=-175, north to the
 Stages: wcu_bridge | wcu_a (to x=-313: four ports) | wcu_b (two ports, the rest of the way) | wcu_mine | guards wcu_ga, wcu_gb, wcu_gm."""
 import json
 J = lambda v: "'" + json.dumps(v, separators=(",", ":")) + "'"
-GATE = "connect_to_logistic_network=true logistic_condition=" + J({"first_signal": {"type": "item", "name": "copper-ore"}, "comparator": "<", "constant": 1000})
+# the mine lies past the robots' network, whose signal would read nothing and shut the drills: the gate is the road itself, read whole by its first belt piece, on a red wire over the mine's poles
+GATE = "circuit_read_resources=false circuit_enabled=true circuit_condition=" + J({"first_signal": {"type": "item", "name": "copper-ore"}, "comparator": "<", "constant": 2600})
 class S:
     def __init__(s, name): s.name, s.L, s.n, s.last = name, [f"fkp 3 {name}"], 0, None
     def e(s, name, x, y, rest=""): s.L.append(f"e w/{name[:4]}{s.n} {name} {x},{y} {rest}".rstrip()); s.n += 1; return f"w/{name[:4]}{s.n - 1}"
@@ -33,10 +34,15 @@ for x, y in ((-328, 158), (-328, 182), (-328, 210), (-352, 212), (-380, 212)): c
 for x, y in ((-331, 182), (-355, 212), (-383, 212)): c.e("roboport", x, y)
 c.write()
 m = S("wcu_mine"); m.belt([(-426, 216), (-391, 216)]); m.pole(-380, 212); m.pole(-386, 215, "medium-electric-pole")
+m.L = [l for l in m.L if " transport-belt -426,216 " not in l]; m.e("transport-belt", -426, 216, "E circuit_read_hand_contents=true circuit_contents_read_mode=2"); read, was = f"w/tran{m.n - 1}", None
 for k in range(6):
-    g = -392 - 7 * k; m.pole(g, 215, "medium-electric-pole")
+    g = -392 - 7 * k; p = m.pole(g, 215, "medium-electric-pole")
+    if was: m.L.append(f"w {100 + k} red {was} {p}")
+    was = p
     if k < 5:
-        for x in (g - 2, g - 5): m.e("electric-mining-drill", x, 214, "S " + GATE); m.e("electric-mining-drill", x, 218, "N " + GATE)
+        for x in (g - 2, g - 5):
+            for y, d in ((214, "S "), (218, "N ")): m.L.append(f"w {200 + m.n} red {p} {m.e('electric-mining-drill', x, y, d + GATE)}")
+m.L.append(f"w 300 red {was} {read}")
 m.write()
 g = S("wcu_ga")
 for x, y in ((-168, 110), (-206, 138), (-256, 138), (-306, 138)): g.clump(x, y)
@@ -52,3 +58,11 @@ d = S("wcu_depot"); Q = lambda **k: "request_filters=" + J({"sections": [{"index
 d.pole(-386, 215, "medium-electric-pole"); d.pole(-380, 218, "medium-electric-pole")
 d.e("requester-chest", -382, 219, Q(firearm_magazine=400, gun_turret=24)); d.e("fast-inserter", -381, 219, "W"); d.e("storage-chest", -380, 219); d.e("requester-chest", -382, 220, Q(firearm_magazine=400)); d.e("fast-inserter", -381, 220, "W"); d.e("storage-chest", -380, 220)
 d.write()
+
+# the depot at the last safe port, filled before anything goes further
+f = S("wcu_base"); f.pole(-328, 182); f.pole(-335, 186, "medium-electric-pole")
+for y in (187, 188): f.e("requester-chest", -337, y, Q(firearm_magazine=400, gun_turret=24, roboport=1)); f.e("fast-inserter", -336, y, "W"); f.e("storage-chest", -335, y)
+f.write()
+g = S("wcu_gc")          # the bridgehead: twenty at once round the port at (-355,212)
+for x, y in ((-362, 200), (-354, 200), (-346, 200), (-362, 206), (-364, 219)): g.clump(x, y)
+g.write()
