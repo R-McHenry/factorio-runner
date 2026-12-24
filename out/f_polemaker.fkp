@@ -1,0 +1,37 @@
+fkp 3 f_polemaker
+w 0 copper f_mall/1 f_mall/312
+w 0 copper f_mall/312 f_polemaker/324
+w 0 copper f_boot/313 f_boot/314
+w 0 copper f_boot/313 f_mall/312
+w 0 copper f_boot/313 f_mall/1
+w 0 copper f_boot/314 f_boot/315
+w 0 copper f_boot/315 f_boot/316
+w 0 copper f_boot/315 f_boot/318
+w 0 copper f_boot/315 f_boot/317
+w 0 copper f_boot/316 f_boot/317
+w 0 copper f_boot/317 f_boot/318
+w 0 copper f_base/319 f_base/320
+w 0 copper f_base/319 f_boot/316
+w 0 copper f_base/319 f_boot/317
+w 0 copper f_base/320 f_base/321
+w 0 copper f_base/321 f_base/322
+w 0 copper f_base/322 f_base/323
+e f_mall/1 medium-electric-pole -26,-120
+e f_mall/312 medium-electric-pole -30,-116
+e f_boot/313 medium-electric-pole -33,-123
+e f_boot/314 medium-electric-pole -33,-132
+e f_boot/315 medium-electric-pole -42,-132
+e f_boot/316 medium-electric-pole -42,-125
+e f_boot/317 medium-electric-pole -45,-125
+e f_boot/318 medium-electric-pole -45,-132
+e f_base/319 medium-electric-pole -43,-117
+e f_base/320 medium-electric-pole -43,-115
+e f_base/321 medium-electric-pole -43,-107
+e f_base/322 medium-electric-pole -45,-99
+e f_base/323 medium-electric-pole -43,-93
+e f_polemaker/44 requester-chest -31,-106 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"iron-stick","quality":"normal"}],"index":1}]}'
+e f_polemaker/45 inserter -30,-106 W
+e f_polemaker/46 assembling-machine-2 -28,-106 recipe=medium-electric-pole
+e f_polemaker/47 inserter -26,-106 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
+e f_polemaker/48 passive-provider-chest -25,-106
+e f_polemaker/324 medium-electric-pole -29,-109

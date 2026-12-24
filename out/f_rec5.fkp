@@ -1,43 +1,45 @@
 fkp 3 f_rec5
-w 0 copper f_mall/1 f_mall/323
-w 0 copper f_mall/323 f_rec5/337
-w 0 copper f_boot/324 f_mall/323
-w 0 copper f_boot/324 f_mall/1
-w 0 copper f_boot/324 f_boot/325
-w 0 copper f_boot/324 f_rec5/337
-w 0 copper f_boot/325 f_boot/326
-w 0 copper f_boot/326 f_boot/329
-w 0 copper f_boot/326 f_boot/327
-w 0 copper f_boot/326 f_boot/328
-w 0 copper f_boot/327 f_boot/328
-w 0 copper f_boot/328 f_boot/329
-w 0 copper f_base/330 f_boot/327
-w 0 copper f_base/330 f_boot/328
-w 0 copper f_base/330 f_base/331
-w 0 copper f_base/330 f_rec4/336
-w 0 copper f_base/330 f_rec1/335
-w 0 copper f_base/331 f_base/332
-w 0 copper f_base/331 f_rec4/336
-w 0 copper f_base/331 f_rec1/335
-w 0 copper f_base/332 f_base/333
-w 0 copper f_base/333 f_base/334
+w 0 copper f_mall/1 f_mall/312
+w 0 copper f_mall/312 f_polemaker/324
+w 0 copper f_mall/312 f_rec5/327
+w 0 copper f_boot/313 f_rec5/327
+w 0 copper f_boot/313 f_boot/314
+w 0 copper f_boot/313 f_mall/312
+w 0 copper f_boot/313 f_mall/1
+w 0 copper f_boot/314 f_boot/315
+w 0 copper f_boot/315 f_boot/316
+w 0 copper f_boot/315 f_boot/318
+w 0 copper f_boot/315 f_boot/317
+w 0 copper f_boot/316 f_boot/317
+w 0 copper f_boot/317 f_boot/318
+w 0 copper f_base/319 f_base/320
+w 0 copper f_base/319 f_boot/316
+w 0 copper f_base/319 f_rec1/325
+w 0 copper f_base/319 f_boot/317
+w 0 copper f_base/319 f_rec4/326
+w 0 copper f_base/320 f_rec1/325
+w 0 copper f_base/320 f_base/321
+w 0 copper f_base/320 f_rec4/326
+w 0 copper f_base/321 f_base/322
+w 0 copper f_base/322 f_base/323
 e f_mall/1 medium-electric-pole -26,-120
-e f_mall/323 medium-electric-pole -30,-116
-e f_boot/324 medium-electric-pole -33,-123
-e f_boot/325 medium-electric-pole -33,-132
-e f_boot/326 medium-electric-pole -42,-132
-e f_boot/327 medium-electric-pole -42,-125
-e f_boot/328 medium-electric-pole -45,-125
-e f_boot/329 medium-electric-pole -45,-132
-e f_base/330 medium-electric-pole -43,-117
-e f_base/331 medium-electric-pole -43,-115
-e f_base/332 medium-electric-pole -43,-107
-e f_base/333 medium-electric-pole -43,-99
-e f_base/334 medium-electric-pole -43,-93
-e f_rec1/335 medium-electric-pole -45,-115
-e f_rec4/336 medium-electric-pole -42,-115
-e f_rec5/64 recycler -35,-120
-e f_rec5/65 requester-chest -36,-117 request_filters='{"sections":[{"filters":[{"comparator":"=","count":300,"index":1,"name":"scrap","quality":"normal"}],"index":1}]}'
-e f_rec5/66 fast-inserter -36,-118 S
-e f_rec5/67 active-provider-chest -36,-123
-e f_rec5/337 medium-electric-pole -33,-121
+e f_mall/312 medium-electric-pole -30,-116
+e f_boot/313 medium-electric-pole -33,-123
+e f_boot/314 medium-electric-pole -33,-132
+e f_boot/315 medium-electric-pole -42,-132
+e f_boot/316 medium-electric-pole -42,-125
+e f_boot/317 medium-electric-pole -45,-125
+e f_boot/318 medium-electric-pole -45,-132
+e f_base/319 medium-electric-pole -43,-117
+e f_base/320 medium-electric-pole -43,-115
+e f_base/321 medium-electric-pole -43,-107
+e f_base/322 medium-electric-pole -45,-99
+e f_base/323 medium-electric-pole -43,-93
+e f_polemaker/324 medium-electric-pole -29,-109
+e f_rec1/325 medium-electric-pole -45,-115
+e f_rec4/326 medium-electric-pole -42,-115
+e f_rec5/69 recycler -35,-120
+e f_rec5/70 requester-chest -36,-117 request_filters='{"sections":[{"filters":[{"comparator":"=","count":300,"index":1,"name":"scrap","quality":"normal"}],"index":1}]}'
+e f_rec5/71 fast-inserter -36,-118 S
+e f_rec5/72 active-provider-chest -36,-123
+e f_rec5/327 medium-electric-pole -33,-121

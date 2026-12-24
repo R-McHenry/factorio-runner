@@ -27,20 +27,26 @@ on mods repeat 10m when have efficiency-module >= 6 do game --file lua/mods.lua 
   paste out/f_rods.fkp @0,0 ghosts on fulgora
   paste out/f_mall.fkp @0,0 ghosts on fulgora
   at +1m
-  game --file lua/ruins.lua a=-42,-112,-22,-77
-  game --file spider.lua go -36,-98 unit=fspider
-  at +2m
+  game --file spider.lua go -42,-88 unit=fspider
+  game --file lua/ruins.lua a=-57,-91,-22,-72
+  at +3m
+  paste out/f_base.fkp @0,0 ghosts on fulgora
   paste out/f_acc.fkp @0,0 ghosts on fulgora
-  at +2m
-  game --file spider.lua go -36,-116 unit=fspider
+  paste out/f_rods.fkp @0,0 ghosts on fulgora
+  at +4m
+  game --file spider.lua go -38,-104 unit=fspider
   game --file lua/spider.lua
   game --file lua/fst.lua
-  at +4m
+  at +2m
+  carry logistic-robot 43 in @-46,-112 --name roboport on fulgora
+  at +2m
+  game --file spider.lua requests construction-robot=10 trash=yes unit=fspider
+  at +5m
+  game --file lua/spider.lua
+  game --file lua/fst.lua
   decon -34,-118,-34,-118 on fulgora
   at +1m
   paste out/f_mall.fkp @0,0 ghosts on fulgora
-  game --file lua/spider.lua
-  game --file lua/fst.lua
   save s38a
 ]
 end +700m

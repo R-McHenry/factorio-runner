@@ -1,6 +1,6 @@
 """Fulgora: the works on the vault island. python challenge/fulgora.py writes out/f_*.fkp"""
 from lib import *
-import sys
+import sys, lib; lib.POWERED = lib.POWERED + ('lightning-rod',)
 from collections import Counter
 F = World('fulgora.txt'); A2 = 'assembling-machine-2'; ORE = dict(F.ore); F.ore = {}
 OX, OY = -55, -104
@@ -19,8 +19,8 @@ F.poles_first = True
 # ---- ports, pad, stores
 g = 'f_mall'; F.add(g, 'medium-electric-pole', -26, -120)
 g = 'f_base'
-F.add(g, 'roboport', -46, -112); F.add(g, 'roboport', -46, -88); F.add(g, 'cargo-landing-pad', -36, -104)
-for k in range(5): F.add(g, 'storage-chest', -48 + k, -99); F.add(g, 'storage-chest', -48 + k, -98)
+F.add(g, 'roboport', -46, -112); F.add(g, 'roboport', -46, -88); F.add('f_pad', 'cargo-landing-pad', -36, -104)
+for k in range(5): F.add(g, 'storage-chest', -51 + k, -83); F.add(g, 'storage-chest', -51 + k, -82)
 ask(g, -43, -112, construction_robot=20); hand(g, -44, -112, 'E')
 # ---- the maker's corner: rods, recyclers, accumulators, EM plants round one chest
 g = 'f_mall'; MX, MY = -28, -118
@@ -32,6 +32,8 @@ g = 'f_boot'; n = 0      # the first power: panels beside the maker, before any 
 for y in (-127, -130):
     for x in range(-49, -28, 3): F.add(g, 'solar-panel', x, y); n += 1
 print('first panels', n)
+g = 'f_polemaker'; ask(g, -31, -106, steel_plate=50, copper_plate=50, iron_stick=100); hand(g, -30, -106, 'W'); F.add(g, A2, -28, -106, recipe='medium-electric-pole')
+hand(g, -26, -106, 'W', **limit('medium-electric-pole', 50)); give(g, -25, -106)
 g = 'f_empmaker'; hand(g, MX, MY - 1, 'S', **ing('electromagnetic-plant')); F.add(g, A2, MX, MY - 3, recipe='electromagnetic-plant'); hand(g, MX, MY - 5, 'S', **limit('electromagnetic-plant', 1)); give(g, MX, MY - 6)
 # ---- recyclers: robots bring scrap, what comes out goes to the stores
 def rec(i, x, y): g = f'f_rec{i}'; F.add(g, 'recycler', x, y, 'N'); ask(g, x - 1, y + 3, scrap=300); hand(g, x - 1, y + 2, 'S', 'fast-inserter'); F.add(g, 'active-provider-chest', x - 1, y - 3); return g
@@ -57,7 +59,7 @@ two('f_sp', 16, 'supercapacitor', 100, battery=20, electronic_circuit=80, holmiu
 two('f_sc', 24, 'superconductor', 200, copper_plate=40, plastic_bar=40, holmium_plate=40)
 # ---- power: accumulators, rods, a few panels to start with
 g = 'f_acc'; n = 0
-for y in range(-96, -78, 2):
+for y in range(-90, -72, 2):
     for x in (-39, -37, -34, -32, -29, -27):
         if n < 100:
             try: F.add(g, 'accumulator', x, y); n += 1
@@ -70,8 +72,8 @@ for x, y in ((-68, -112), (-52, -128), (-40, -128), (-28, -126), (-26, -110), (-
         except Clash: pass
 print('rods', n)
 g = 'f_sun'; n = 0
-for y in (-77, -74):
-    for x in range(-54, -30, 3):
+for y in (-77,):
+    for x in range(-54, -44, 3):
         try: F.add(g, 'solar-panel', x, y); n += 1
         except Clash: pass
 print('panels', n)
@@ -89,7 +91,7 @@ for a, x, y in best:
         try: F.add(f'f_drill{k + 1}', 'electric-mining-drill', x, y, d)
         except Clash: break
         give(f'f_drill{k + 1}', *c); k += 1; print('drill', x, y, d, -a); break
-GR = ['f_mall', 'f_boot', 'f_base', 'f_empmaker'] + RECS + ['f_sol', 'f_oil', 'f_el', 'f_pk', 'f_sp', 'f_sc', 'f_acc', 'f_rods', 'f_sun'] + [f'f_drill{i + 1}' for i in range(k)]
+GR = ['f_mall', 'f_boot', 'f_base', 'f_pad', 'f_polemaker', 'f_empmaker'] + RECS + ['f_sol', 'f_oil', 'f_el', 'f_pk', 'f_sp', 'f_sc', 'f_acc', 'f_rods', 'f_sun'] + [f'f_drill{i + 1}' for i in range(k)]
 for g in GR: F.autopole(g); 
 for g in GR: F.connect(g)
 for g in GR: F.write(g); u = F.unpowered(g); print(g, dict(Counter(F.ents[e]['name'] for e in F.groups[g])), 'UNPOWERED ' + str(u) if u else '')
