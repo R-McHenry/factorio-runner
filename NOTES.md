@@ -38,6 +38,21 @@
 - Fulgora's works (`make_fulgora.py`) ran **free on a bench**: 5 packs a minute after two hours; the vault that teaches recycling was taken down by the spider on a bench too. Neither has been played for real.
 - Saves are lost with the machine: `mid3` depends on the whole chain start, open, grow1 to grow10. Tools that lived in /tmp are kept in `tools/`.
 
+### Flights and rehearsal (all FREE, in `.game/eye` and `.game/look`; nothing here counts as played)
+| Swallow, weapon studies at | round trip 1 | round trip 2 |
+|---|---|---|
+| level 2 | reaches Fulgora, 9 of 16 turrets and 130 floor lost | - |
+| level 3, 40 spares | home, 3 collectors, 11 turrets, a cargo bay lost | - |
+| level 4, 10 or 40 spares | 1 to 5 turrets, mended | fails: collectors gone, no fuel (lost once) |
+
+So the plan waits for damage 4 and speed 4 and carries spares (`own` in `make_cargo.py`). `ride.plan` (cut from grow11 by `make_ride.py`) rehearsed boarding, the drop, the camp,
+the works, the vault and trips 2 and 3: **54 electromagnetic packs lay in the chest on Fulgora two game hours after landing.** A silo weighs 10 t and cannot be flown,
+so trip 4 brings engines, pipes and rocket fuel and Fulgora builds its own (`make_fsilo.py`); that trip is being rehearsed.
+
+### Robots were the bottleneck (played, 15h18 to 15h45)
+Fifty carriers served 26 yard cells 90 tiles away, all asking at once, and nothing got its full set. `lua/asks.lua off` rests the cells that can wait; the two hand benches by the stores make
+the first robots. A stale order for 2,237 cables had also held every carrier (`lua/cancel.lua`). A frame takes 2 batteries: 70 make 35, and a plan waiting for 36 waits for ever.
+
 ## How to look
 - `python look.py grow6 1`: the last look a play recorded, and what it did. `now.sh` loads the newest state into a second game, `lk.sh lua/idle.lua` asks it why machines stand.
 

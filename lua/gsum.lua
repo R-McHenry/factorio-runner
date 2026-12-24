@@ -1,0 +1,4 @@
+-- ghosts by kind and by 64-tile box, robots, wanted
+local s=game.surfaces.nauvis local k,b={},{} for _,e in pairs(s.find_entities_filtered{type='entity-ghost'}) do k[e.ghost_name]=(k[e.ghost_name] or 0)+1 local c=math.floor(e.position.x/64)*64 ..','..math.floor(e.position.y/64)*64 b[c]=(b[c] or 0)+1 end
+rcon.print(serpent.line(k)) rcon.print(serpent.line(b))
+for _,n in pairs(game.forces.player.logistic_networks.nauvis or {}) do if n.all_logistic_robots+n.all_construction_robots>0 then local w=0 for _,c in pairs(n.requester_points) do local f=c.filters or {} for _,q in pairs(f) do w=w+math.max(0,q.count-(c.owner.get_inventory(1) and c.owner.get_inventory(1).get_item_count(q.name) or 0)) end end rcon.print('net ports '..#n.cells..' carriers '..n.available_logistic_robots..'/'..n.all_logistic_robots..' builders '..n.available_construction_robots..'/'..n.all_construction_robots..' wanted '..w) end end
