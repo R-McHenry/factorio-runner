@@ -64,15 +64,19 @@ e iron1/62 medium-electric-pole 4,71
 e iron1/63 medium-electric-pole 4,64
 e iron1/64 medium-electric-pole 4,57
 e iron1/65 medium-electric-pole 3,79
-e iron1/66 inserter 0,70 E
-e iron1/67 fast-inserter 0,69 E
-e iron1/68 storage-chest -1,70
-e iron1/69 storage-chest -1,69
-e iron1/70 medium-electric-pole 9,58
-w 0 copper iron1/64 iron1/70
+e iron1/66 medium-electric-pole -19,77
+e iron1/67 medium-electric-pole -2,68
+e iron1/68 inserter 0,70 E
+e iron1/69 fast-inserter 0,69 E
+e iron1/70 storage-chest -1,70
+e iron1/71 storage-chest -1,69
+e iron1/72 medium-electric-pole 9,58
+w 0 copper iron1/64 iron1/72
 w 0 copper iron1/63 iron1/64
 w 0 copper iron1/62 iron1/63
+w 0 copper iron1/67 iron1/62
 w 0 copper iron1/65 iron1/62
 w 0 copper iron1/25 iron1/65
 w 0 copper iron1/26 iron1/25
 w 0 copper iron1/27 iron1/26
+w 0 copper iron1/66 iron1/27

@@ -25,7 +25,7 @@ from s01
   at +8s
   paste inserter @18,29 N ghosts
   research electric-mining-drill automation
-  when research electric-mining-drill
+  when research electric-mining-drill and research automation
   decon 18,29,18,29
   recipe @19,31 assembling-machine-1 iron-gear-wheel
   at +8s

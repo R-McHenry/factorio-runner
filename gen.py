@@ -3,7 +3,7 @@ A wheel is one requester chest with up to four machines round it; neighbours can
 chests at the outer corners. Every output hand has a stock limit (logistic condition)."""
 import json,math,os
 H=os.path.dirname(os.path.abspath(__file__))
-PF=H+"/out/poles.json"
+PF=H+"/out/poles.json"; WF=H+"/out/wires.json"
 FURN={"stone-furnace","steel-furnace"}
 def filt(name,q="normal",i=1): 
     d={"index":i,"name":name}
@@ -32,10 +32,26 @@ class L:
             s.add(kind,x,y,d)
             if (x,y)==(X,Y):break
             x+=dx;y+=dy
+    def power_check(s,stand):
+        """names every electric piece no pole's square touches"""
+        R={"medium-electric-pole":3.5,"small-electric-pole":2.5,"big-electric-pole":2,"substation":9}
+        ps=[(x,y,n) for x,y,n in stand]+[(p[1],p[2],p[3]) for p in s.poles]
+        for ln in s.e:
+            t=ln.split();n=t[2];x,y=map(int,t[3].split(","))
+            if "inserter" in n: h=.5
+            elif n in("roboport",): h=2
+            elif "assembling" in n or n in("lab","electric-mining-drill","electric-furnace","chemical-plant","centrifuge"): h=1.5
+            elif n=="oil-refinery": h=2.5
+            else: continue
+            if not any(abs(px-x)<R[pn]+h and abs(py-y)<R[pn]+h for px,py,pn in ps): print(s.name,"NO POWER",n,(x,y))
     def save(s,reach={"medium-electric-pole":9,"small-electric-pole":7.5,"big-electric-pole":32,"substation":18}):
         stand=[tuple(p) for p in json.load(open(PF))] if os.path.exists(PF) else []
         seen={(p[0],p[1]) for p in stand}
         new=[p for p in s.poles if (p[1],p[2]) not in seen]
+        # poles that stand already are not laid again
+        for p in s.poles:
+            if (p[1],p[2]) in seen: s.e=[e for e in s.e if e.split()[1]!=p[0]]
+        wires=[tuple(map(tuple,w)) for w in json.load(open(WF))] if os.path.exists(WF) else []; fresh=[]
         # join: grow a tree from what stands
         tree=[(None,x,y,n) for x,y,n in stand]; todo=list(new); used={}
         lines=[]
@@ -52,7 +68,12 @@ class L:
                 if (q[1],q[2]) not in used: used[(q[1],q[2])]=s.add(q[3],q[1],q[2]) 
                 qk=used[(q[1],q[2])]
             else: qk=q[0]
-            lines.append(f"w 0 copper {p[0]} {qk}")
+            lines.append(f"w 0 copper {p[0]} {qk}"); fresh.append((p[1:3],q[1:3]))
+        # a paste cuts any wire between two listed poles that the file leaves out, so the standing ones are said again
+        for a,b in wires:
+            if a in used and b in used: lines.append(f"w 0 copper {used[a]} {used[b]}")
+        json.dump(wires+[(tuple(a),tuple(b)) for a,b in fresh],open(WF,"w"))
+        s.power_check(stand)
         open(f"{H}/out/{s.name}.fkp","w").write(f"fkp 3 {s.name}\n"+"\n".join(s.e+lines)+"\n")
         json.dump(stand+[(p[1],p[2],p[3]) for p in new],open(PF,"w"))
 # arms: centre of a 3x3 machine; centre key of a 2x2 (its higher cell); arm hand; its pick-up side

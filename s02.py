@@ -24,7 +24,7 @@ if __name__=="__main__":
     l.pole(34,56); l.save()
     l=row("iron1",[-5,-8,-11,-14,-17,-20],74)
     l.belt((-21,80),(0,80)); l.belt((1,80),(1,72)) ; l.belt((1,71),(1,69))
-    l.pole(4,71);l.pole(4,64);l.pole(4,57);l.pole(3,79)
+    l.pole(4,71);l.pole(4,64);l.pole(4,57);l.pole(3,79);l.pole(-19,77);l.pole(-2,68)
     l.hand(0,70,"E"); l.hand(0,69,"E",kind="fast-inserter"); l.add("storage-chest",-1,70); l.add("storage-chest",-1,69)
     l.save()
     plan("s02",'''# Stage 2: a lab, forty red packs, electric drills; the coal mine and the iron row.
@@ -42,7 +42,7 @@ from s01
   request @18,28 requester-chest copper-plate=40 iron-plate=20 iron-gear-wheel=20
   {{A('automation-science-pack')}}
   research electric-mining-drill automation
-  when research electric-mining-drill
+  when research electric-mining-drill and research automation
   {{A('iron-gear-wheel')}}
   request @18,28 requester-chest copper-plate=40 iron-plate=60
   when have iron-gear-wheel >= 50

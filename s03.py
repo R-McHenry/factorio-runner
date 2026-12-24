@@ -4,7 +4,7 @@ from s02 import unit
 A1="assembling-machine-1"
 if __name__=="__main__":
     l=L("port3"); l.add("roboport",-20,30)
-    for x in (-2,-10): l.pole(x,28)
+    for x in (-1,-9): l.pole(x,28)
     l.pole(-17,28); l.save()
     l=L("copper1")
     for x in (-40,-43,-46): unit(l,x,28)
@@ -29,6 +29,9 @@ if __name__=="__main__":
     plan("s03",'''# Stage 3: machines for the mall, then copper, packs and labs.
 from s02
 [
+  {{A('iron-gear-wheel')}}
+  request @18,28 requester-chest copper-plate=40 iron-plate=60
+  when have iron-gear-wheel >= 45
   {{A('assembling-machine-1')}}
   research automation logistic-science-pack steel-processing automation-2
   request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=20

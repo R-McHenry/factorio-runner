@@ -2,6 +2,12 @@
 from s02
 [
   decon 18,29,18,29
+  recipe @19,31 assembling-machine-1 iron-gear-wheel
+  at +8s
+  paste inserter @18,29 N ghosts
+  request @18,28 requester-chest copper-plate=40 iron-plate=60
+  when have iron-gear-wheel >= 45
+  decon 18,29,18,29
   recipe @19,31 assembling-machine-1 assembling-machine-1
   at +8s
   paste inserter @18,29 N ghosts
