@@ -309,7 +309,7 @@ def ship(stage=9, build1=BUILD1, build2=BUILD2, am="assembling-machine-2", more=
         asm("blue", E, -27, "chemical-science-pack", 2000)
         asm("adv", E, -33, "advanced-circuit", 100)
         asm("adv2", E, -39, "advanced-circuit", 100)
-        asm("lds", E, -42, "low-density-structure", 60)
+        asm("lds", E, -42, "low-density-structure", 25)
         asm("white", E, -45, "space-science-pack", 600)
         asm("purple", W, -52, "production-science-pack", 200)
         asm("yellow", W, -55, "utility-science-pack", 200)
