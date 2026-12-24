@@ -39,12 +39,6 @@ from rg
   carry coal 20 in @69,0
   carry coal 20 in @71,0
 ]
-[ # medium poles as soon as they are known
-  when research electric-energy-distribution-1
-  recipe @35,11 assembling-machine-1 medium-electric-pole
-  when made medium-electric-pole >= 60
-  recipe @35,11 assembling-machine-1 small-electric-pole
-]
 [ # red and green faster: the second assembler
   when research automation-2 and made assembling-machine-2 >= 8
 {RED2}
@@ -54,7 +48,7 @@ from rg
 [ # oil and what stands on it
   when made pipe-to-ground >= 60 and research oil-gathering
   recipe @58,-1 assembling-machine-1 pumpjack
-  research gun-turret engine advanced-material-processing concrete
+  research gun-turret engine
   w: paste out/wells.fkp @0,0 ghosts
   g: paste out/gas.fkp @0,0 ghosts
   wa: paste out/water.fkp @0,0 ghosts
@@ -62,7 +56,7 @@ from rg
   recipe @58,-1 assembling-machine-1 pipe-to-ground
   when research oil-processing
   recipe @58,-1 assembling-machine-1 oil-refinery
-  research plastics advanced-circuit sulfur-processing chemical-science-pack flammables battery
+  research plastics advanced-circuit sulfur-processing chemical-science-pack flammables
   r: paste out/refine.fkp @0,0 ghosts
   when made oil-refinery >= 2
   recipe @58,-1 assembling-machine-1 chemical-plant
@@ -80,11 +74,10 @@ from rg
   rc: paste out/rc.fkp @0,0 ghosts
   when built rc
   bl: paste out/blue.fkp @0,0 ghosts
-  p5: paste out/port5.fkp @0,0 ghosts
 ]
 [ # blue studies
   when research chemical-science-pack
-  research advanced-oil-processing lubricant electric-engine processing-unit robotics logistic-robotics low-density-structure
+  research advanced-material-processing advanced-oil-processing concrete lubricant electric-engine processing-unit battery robotics logistic-robotics low-density-structure
   when research robotics
   research advanced-material-processing-2 rocket-fuel rocket-silo
 ]
@@ -159,14 +152,19 @@ from rg
   game --file ../fk/library/platform.lua create name=P
 ]
 [ # guns to the north
-  when built rc
+  when built st and research gun-turret
+  t31: paste out/t31.fkp @0,0 force
   recipe @32,-1 assembling-machine-1 gun-turret
   when made gun-turret >= 16
   recipe @32,-1 assembling-machine-1 firearm-magazine
+  when built en
+  p5: paste out/port5.fkp @0,0 ghosts
+  when built p5
   gu: paste out/guard.fkp @0,0 ghosts
   when built gu and made firearm-magazine >= 160
 {GUNS}
-  when made firearm-magazine >= 400
+  when made firearm-magazine >= 320
+{GUNS}
   recipe @32,-1 assembling-machine-1 iron-chest
   when made iron-chest >= 14
   recipe @32,-1 assembling-machine-1 transport-belt

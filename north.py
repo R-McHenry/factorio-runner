@@ -58,13 +58,13 @@ for k in range(11):
         else: w.hand(c, SY + 2, N, "inserter" if e else LONG, filt=ST if e else F_)
         if e: w.hand(c - 2, y, W); w.hand(c + 2, y, E); w.hand(c, -49 if sd > 0 else -38, S if sd > 0 else N)
 # ---------------------------------------------------------------- circuits: cables and boards on copper (y=-65) and iron (y=-64)
-def cab(x, y, top): w.add(AM1, x, y, 0, recipe="copper-cable"); w.hand(x + 1, -66 if top else -63, S if top else N, FAST if top else LONG, filt=U_)
-def brd(x, y, top):
-    w.add(AM1, x, y, 0, recipe=C_); w.hand(x, -66 if top else -63, S if top else N, LONG if top else FAST, filt=F_)
-    for yy in (y, y + 1): w.hand(x - 1, yy, W); w.hand(x + 3, yy, E)
+def cab(x, y, top, m=AM1): w.add(m, x, y, 0, recipe="copper-cable"); w.hand(x + 1, -66 if top else -63, S if top else N, FAST if top else LONG, filt=U_); (m == AM2) and w.hand(x, -66 if top else -63, S if top else N, FAST if top else LONG, filt=U_)
+def brd(x, y, top, m=AM1):
+    w.add(m, x, y, 0, recipe=C_); w.hand(x, -66 if top else -63, S if top else N, LONG if top else FAST, filt=F_)
+    for yy in (y, y + 1): w.hand(x - 1, yy, W, FAST if m == AM2 else "inserter"); w.hand(x + 3, yy, E, FAST if m == AM2 else "inserter")
     w.hand(x + 1, -70 if top else -59, S if top else N, FAST)
 w.begin("ec")
-[cab(x, -62, 0) for x in (8, 16, 24, 28, 31, 34)]; [brd(x, -62, 0) for x in (12, 20)]
+[cab(x, -62, 0, AM2) for x in (8, 16, 24, 28, 31, 34)]; [brd(x, -62, 0, AM2) for x in (12, 20)]
 [w.hand(x + i, -59, N, LONG) for x in (28, 31, 34) for i in (0, 2)]
 w.run([(8, -58), (44, -58)]); w.run([(44, -57), (16, -57)])
 w.begin("plastic")
@@ -103,6 +103,6 @@ for x in FOUND: w.mid(AM2, x, -11, 0, recipe="space-platform-foundation"); w.han
 w.run([(29, -8), (53, -8)]); w.hand(54, -8, W, FAST); w.mid(AM2, 56, -8, 0, recipe="space-platform-starter-pack"); w.hand(56, -10, N, FAST); w.add("iron-chest", 56, -11); w.hand(58, -8, W); w.add(STORE, 59, -8)
 w.begin("silo"); w.mid("rocket-silo", 62, -28, 0, recipe="rocket-part"); w.req(62, -22, processing_unit=20, low_density_structure=20, rocket_fuel=20); w.hand(62, -23, S, FAST); w.hand(64, -23, S, FAST)
 w.begin("guard"); GUNS = []                                     # the nest 240 tiles north sends its first eighty at 1h21m
-for x in range(6, 92, 12):
+for x in range(38, 98, 8):
     for dx in (0, 2): w.add("gun-turret", x + dx, -90); GUNS.append((x + dx + 1, -89))
 NORTH = "wells refine gas water trunks coal3 port4 steel taps0 engines ec plastic sulfur rc blue port5 guard crack lube fuel ec2 pu taps lds concrete brick silob found silo".split()

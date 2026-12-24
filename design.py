@@ -1,3 +1,4 @@
+import json
 """The whole base, drawn in one World. `python design.py` writes out/STAGE.fkp for every stage and prints the bill of each."""
 from lib import *
 w = World()
@@ -17,6 +18,7 @@ MP, SP = "medium-electric-pole", "small-electric-pole"
 AM1, AM2 = "assembling-machine-1", "assembling-machine-2"
 LONG, FAST = "long-handed-inserter", "fast-inserter"
 
+SMALLP = [False]      # set: no medium poles of its own, small ones are found for it
 def drills(ore, belt, along, units, vertical=True, start=0, pole=MP, least=8, count=None):
     """Drills in pairs either side of a mine belt at x=belt (vertical) or y=belt: two pairs, then a row with a pole. along: first cell; units: how many units."""
     n = 0; cells = ORE[ore]
@@ -28,7 +30,7 @@ def drills(ore, belt, along, units, vertical=True, start=0, pole=MP, least=8, co
                 have = sum((cx + i, cy + j) in cells for i in range(-2, 3) for j in range(-2, 3))
                 if have < least: continue
                 w.mid("electric-mining-drill", cx, cy, (E if side < 0 else W) if vertical else (S if side < 0 else N)); n += 1
-        p = along + 7 * u + 6; w.add(pole, *((belt - 1, p) if vertical else (p, belt - 1)))
+        p = along + 7 * u + 6; SMALLP[0] or w.add(pole, *((belt - 1, p) if vertical else (p, belt - 1)))
     return n
 
 def smelter(flow, X, Y, mods, first=0, kind="stone-furnace", pole=MP, last=True):
@@ -41,8 +43,8 @@ def smelter(flow, X, Y, mods, first=0, kind="stone-furnace", pole=MP, last=True)
             w.add(kind, *at(u, -3, 2, 2)); w.add(kind, *at(u, 3, 2, 2))
             w.hand(*at(u, -1), R); w.hand(*at(u + 1, -1), L, LONG)
             w.hand(*at(u, 2), L, LONG); w.hand(*at(u + 1, 2), R)
-        w.add(pole, *at(7 * k, -1))
-    if last: w.add(pole, *at(7 * (first + mods), -1))
+        SMALLP[0] or w.add(pole, *at(7 * k, -1))
+    if last and not SMALLP[0]: w.add(pole, *at(7 * (first + mods), -1))
 
 def iron(xm, xb, top, units, name, trunk=61, split=False):
     """Mine belt at xm flowing north, under the coal trunk, squeezed on one lane, coal on the other, then the smelter at xb. Stages: NAME (belts and furnaces), NAMEd (drills);
@@ -50,7 +52,7 @@ def iron(xm, xb, top, units, name, trunk=61, split=False):
     b, end, mid = xb, top + 7 * units - 2, top + 9; u = trunk - 3
     w.begin(name); w.run([(xm, mid if split else end), (xm, trunk + 2)]); w.tunnel(xm, trunk + 1, N, 2)
     w.add("transport-belt", xm - 1, trunk - 2, E); w.run([(xm, trunk - 2), (b, trunk - 2), (b, u - (12 if split else 26))])
-    w.hand(xm + 1, trunk - 1, S); w.add(MP, xm + 2, trunk - 1); smelter(N, b, u, 2 if split else 4, last=not split)
+    w.hand(xm + 1, trunk - 1, S); SMALLP[0] or w.add(MP, xm + 2, trunk - 1); smelter(N, b, u, 2 if split else 4, last=not split)
     if split: w.begin(name + "b"); w.run([(xm, end), (xm, mid + 1)]); w.run([(b, u - 13), (b, u - 26)]); smelter(N, b, u, 2, first=2)
     w.begin(name + "d")
     if not split: return drills("iron-ore", xm, top, units)
@@ -137,12 +139,12 @@ w.begin("copper2")
 w.run([(-55, 37), (-35, 37)]); w.tunnel(-34, 37, E, 2); w.add("transport-belt", -31, 38, N); w.run([(-31, 37), (-31, 12), (-3, 12)])
 w.hand(-32, 35, W); w.hand(-32, 33, W); smelter(E, -29, 12, 2, last=False); w.begin("copper2b"); smelter(E, -29, 12, 2, first=2)
 w.begin("platecu2"); w.run([(-29, 13), (2, 13), (2, 23), (16, 23)]); w.add("splitter", 17, 23, E); w.run([(18, 23), (18, 0), (20, 0), (20, 1)])
-w.begin("copper1"); drills("copper-ore", 30, -58, 3, vertical=False)
+SMALLP[0] = True; w.begin("copper1"); drills("copper-ore", 30, -58, 3, vertical=False)
 w.run([(-58, 30), (-35, 30)]); w.tunnel(-34, 30, E, 4); w.add("transport-belt", -29, 31, N); w.run([(-29, 30), (-29, 20), (-1, 20)])
-w.hand(-30, 26, W, filt="coal"); smelter(E, -28, 20, 4)
+w.hand(-30, 26, W, filt="coal"); smelter(E, -28, 20, 4); SMALLP[0] = False
 w.begin("platecu1"); w.run([(-28, 21), (1, 21), (1, -12)])
 # ---------------------------------------------------------------- science: gears, circuits, inserters, belts; red above, green below
-iron(-5, 1, 65, 3, "iron1"); w.begin("plate1"); w.run([(2, 58), (2, 30), (33, 30), (33, 36)])
+SMALLP[0] = True; iron(-5, 1, 65, 3, "iron1"); SMALLP[0] = False; w.begin("plate1"); w.run([(2, 58), (2, 30), (33, 30), (33, 36)])
 w.begin("sci0"); w.run([(18, 24), (34, 24), (34, 39), (33, 39), (33, 38)]); w.run([(33, 37), (6, 37)]); w.run([(32, 38), (6, 38)])
 Y1, Y2 = 37, 38                                                 # M1 (iron | copper), M2 (gear | circuit); machines at 33..35 above and 40..42 below
 def sgear(x): w.add(AM1, x, 33, 0, recipe="iron-gear-wheel"); w.hand(x, 36, S, filt=F_); w.hand(x + 2, 36, S, filt=F_); w.hand(x + 1, 36, N, LONG)
@@ -171,8 +173,8 @@ w.begin("labs1"); [labs(k) for k in range(0, 4)]
 w.begin("labs2"); [labs(k) for k in range(4, 8)]
 w.begin("labs3"); [labs(k) for k in range(8, 12)]
 # ---------------------------------------------------------------- iron 3 and 4
-iron(-26, -23, 67, 3, "iron4"); w.begin("plate4"); w.run([(-22, 58), (-22, 27), (3, 27), (3, -12)])
-iron(-19, -15, 67, 3, "iron3"); w.begin("plate3"); w.run([(-14, 58), (-14, 28), (1, 28)]); w.add("splitter", 2, 28, E); w.run([(3, 28), (4, 28), (4, -4)]); w.run([(4, -6), (4, -12)]); w.add("transport-belt", 3, 29, S)      # half of it helps the science line, whose own ore is thin, while that has room
+SMALLP[0] = True; iron(-26, -23, 67, 3, "iron4"); SMALLP[0] = False; w.begin("plate4"); w.run([(-22, 58), (-22, 27), (3, 27), (3, -12)])
+SMALLP[0] = True; iron(-19, -15, 67, 3, "iron3"); SMALLP[0] = False; w.begin("plate3"); w.run([(-14, 58), (-14, 28), (1, 28)]); w.add("splitter", 2, 28, E); w.run([(3, 28), (4, 28), (4, -4)]); w.run([(4, -6), (4, -12)]); w.add("transport-belt", 3, 29, S)      # half of it helps the science line, whose own ore is thin, while that has room
 w.begin("gearfeed"); w.add("splitter", 4, -5, N); w.run([(5, -6), (19, -6), (19, -4), (27, -4)]); [w.hand(x, -3, N, FAST) for x in (23, 26)]      # the first two gear machines get iron of their own, and the mall's belt keeps its iron
 w.begin("iron4e"); drills("iron-ore", -33, 70, 2); w.run([(-33, 82), (-33, 64), (-27, 64)])
 
@@ -180,10 +182,12 @@ exec(open(os.path.join(HERE, "north.py")).read().split("import design as D\n")[1
 # the order the stages are built in: each one's poles stand on those of the stages before it
 ORDER = "kit boil power1 port1 mall1 trunk1 iron2 plate2 mall0 mall2a mall2l mall2d coal1 iron2d iron2e port3 trunk2 copper2 platecu2 copper2d iron2b coaltap coal2 sticks quarry mall2b iron3 iron3d plate3 gearfeed mall2c mall3 copper2b power2 mall4 iron1 iron1d plate1 sci0 red green labs0 labs1 labs2 labs3 st0 gearbox port4 trunks coal3 steel taps0 copper1 platecu1 iron4 iron4d plate4 iron4e".split(); ORDER += [s for s in NORTH if s not in ORDER]
 w.stages = ORDER + [s for s in w.stages if s not in ORDER]
-SMALL = "gearfeed quarry mall2b mall2c mall3 mall4 st0 gearbox power2 sci0 labs0 red green labs1 labs2 labs3 iron4d iron4e".split() + [s for s in NORTH if s not in ("wells", "port4", "steel")]      # wired with small poles: the kit has 93 medium ones
+SMALL = "gearfeed quarry mall2b mall2c mall3 mall4 st0 gearbox power2 sci0 labs0 red green labs1 labs2 labs3 iron3 iron3d copper2b coal3 steel iron4 iron4d iron4e copper1 iron1 iron1d".split() + [s for s in NORTH if s not in ("wells", "port4")]      # wired with small poles: the kit has 93 medium ones
 def finish():
     for st in w.stages[1:]: w.begin(st); w.poles(SP if st in SMALL else MP)
 if __name__ == "__main__":
+    # the bench at 32,-1 with an arm for what it makes later: the belt bench's own arm stops while there are 120 belts
+    _f = ["gun-turret", "firearm-magazine", "iron-chest", "steel-chest"]; open(os.path.join(HERE, "out", "t31.fkp"), "w").write("fkp 3 t31\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter 32,-3 S use_filters=true filters='" + json.dumps([{"comparator": "=", "index": i + 1, "name": n, "quality": "normal"} for i, n in enumerate(_f)], separators=(",", ":")) + "'\n")
     print("drills", n2)
     finish()
     for st in w.stages[1:]: print(st, w.write(st), dict(w.count([st])))
