@@ -40,6 +40,27 @@ What was changed from the standard start: nothing. No item was made by script in
 | 5:30 | western iron (616k): iron plates 750 -> 1,050 a minute |
 | 6:22 | **rocket silo** |
 | 6:54 | **first rocket, the platform "ledger" over Nauvis** |
+| 12:48 | save p3; coal station (`coalpower.py`: 16 boilers, 32 engines), western guard, far iron field (290,-54), far oil field (170,240) follow |
+| 24:08 | **total blackout** (see below), relit by the spidertron |
+| 30:21 | station and its coal drills on a grid of their own, tied by a power switch with a latch |
+| 31-43 | second platform, the **Kite** (four thrusters); eastern guard; solid fuel for the boilers |
+| ~43 | **the Kite flies to Fulgora and lands a pad, a port, rods, accumulators and a scrap yard**; back unharmed, twice |
+| ~47 | recycling researched; the sorter on Fulgora runs for real; first holmium ore on its ring |
+| 48:40 | **coal out, all 40 generators cold.** New: solar field, coal under the labs, latch retuned |
+| 50:30 | 102 solar panels, 52 accumulators; iron, copper and oil roads mended |
+
+47 rockets launched by 50 h. Science made: red 22.9k, green 22.4k, blue 14.9k, plus black, white, purple, yellow in smaller lots.
+
+## Order of what was pasted live since 12:48
+Everything is in `out/NAME.fkp`; `python -m fk paste out/NAME.fkp @0,0 ghosts --sim`:
+coal60, limits3, guards, of_1..of_5, oil3, of_pipe, of_jacks, of_guard, of_6, platform Kite + ship_floor, requesters, copper120, relief2, iron_in, plastic4, taps, shops, accus | (24 h, blackout) | cut of the coal grid,
+grid1, grid2, grid4, grid3 | (30:21) | east_guard, coal3, solid, sulfur2, sulfur2b, chests, ship.fkp on platform-2 + the hub's wire, sulfur3, speed modules in 11 northern copper drills, lay17, feed, radars, fuel2, fuel3, floor fix |
+Fulgora: yard_f, ring_f, scrap, keep_f, (second flight) keep2, holm | (48:40) solar_0..2, coal5, repairs by re-pasting ncu_belt, ncu_guard, farfast, far_mine, far_guard, far_4, raid1, of_guard, of_pipe, of_jacks.
+Do not paste `far_belt` again: it is the old, slower belt, and marks the standing one for a change down.
+
+## Scripts and plans since then
+`coalpower east_guard solid sulfur2 sulfur3 feed fuel2 fuel3 raid1 radars grid solar coal5` (home), `ship` (the Kite), `sieve holm make_holm holm_hands` (Fulgora). `standing.py` caches the world up to plastic4.
+`ship.plan` is the play that runs now (from a named save, rounds and research kept). `fbench.plan`, `tb.plan` are **benches** in another folder (`.game/t`), with free items: only there was anything given.
 
 ## What failed, and why
 - **5:50, first try: the reactor was lost.** A pack of small biters came from the north between clumps of four turrets with six magazines each, and with no power everything stopped. That line of time was given up and played again from 4:58 with a guard line without gaps.
@@ -53,3 +74,10 @@ What was changed from the standard start: nothing. No item was made by script in
 - Hands with a circuit filter and no positive signal take *anything*: they need a condition `anything > 0` too.
 - Coal gates on a feed belt must allow a whole lane, else the coal runs to the far furnaces and the near ones starve.
 - Plain hands (0.83 a second) throttle cable and circuit makers on a loop: fast hands there, and bulk circuits in works of their own.
+- **24:08, blackout.** The station's coal drills hung on the grid they feed: less power, less coal, less power. Now a latch on four accumulators drops the base before the drills slow.
+- **48:40, blackout again, for want of coal itself**: the drills had dug out what was under them; 110k lay beside them under the labs. Nothing measured *ore left under the drills*, the one thing not on a wire. The latch was too lax as well
+  (it let go at 80 of 400, long after the accumulators' small output had been passed); at 385/260 it worked at once.
+- **Builders (construction robots) died by about 1,200, and it was the rounds that killed them**: `ammo.lua` leaves item requests on turrets, builders carry them, also to outposts under siege. Rounds are now asked only inside the core and along the copper road;
+  ghosts of what dies are switched off (`force.create_ghost_on_entity_death=false`), so nobody flies out unasked. With that, 8 builders lived where 10 had died in two minutes.
+- The game runs 30 to 60 minutes a minute, also while one thinks. `game.speed` holds: 3 to think, 10 to build. Found late; much ore and many turrets went for nothing.
+- Outposts of four turrets do not last at evolution 0.6; 28 at once, with the rounds ordered every few seconds, took the oil field back.

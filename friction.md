@@ -13,3 +13,6 @@
 - **A platform's last floor cells never laid (31 h to 35 h).** 17 of the Kite's floor ghosts stood unbuilt with 33 foundations in its hub; `revive` on a bench copy refused them too, with every other thing on the hull taken away; `set_tiles` took them. Cause not found. Done in the real run by `lua/lay17.lua`: 17 foundations out of the hub's stock, 17 cells laid; nothing made.
 - **`fk sim play` of a plan that ends stops the planner**, and whatever was done live since the last save lives only in the play's end checkpoint (`play-HASH.zip`): found by date and copied.
 - **`fk game` refuses Lua that registers a handler**, rightly; a hand-worked switch had to wait for a real one.
+- **`paste ... ghosts` of an older stage marks newer belts for a change down** (353 fast belts, `far_belt` over `farfast`): a paste over what stands should say "would downgrade" or leave better pieces alone.
+- `fk sim play` has no word for a slower clock; `game.speed` set through `fk game` holds, and is the only way to think without the base ageing.
+- `~/bin/fk paste` with a wire line that lacks its net number says only `w <net> red|green|copper <key> <key>`: clear and quick to mend.
