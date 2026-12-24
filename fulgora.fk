@@ -1,0 +1,30 @@
+# The fluid side of the Fulgora ring: heavy oil from the ocean, water from ice, the holmium solution, and who drinks them.
+import ChemPlant from "machines.fk"
+import OffshorePump from "power.fk"
+module Wet<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=$recipe> @(0, 0)
+  port in1: in @m.fluid1
+}
+module Emp<recipe> box (-2, -2) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=electromagnetic-plant, recipe=$recipe> @(0, 0)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+}
+sea = OffshorePump @(-21, 98, rot 3)
+ice1 = ChemPlant<recipe=ice-melting> @(-14, 85, rot 2)
+ice2 = ChemPlant<recipe=ice-melting> @(-10, 85, rot 2)
+sol = ChemPlant<recipe=holmium-solution> @(-5, 97, rot 3)
+plate = Wet<recipe=holmium-plate> @(-14, 97, rot 2)
+refined = Wet<recipe=refined-concrete> @(-10, 97, rot 2)
+rfuel = Wet<recipe=rocket-fuel> @(-6, 85)
+crack = ChemPlant<recipe=heavy-oil-cracking> @(-10, 104)
+lytE = Emp<recipe=electrolyte> @(18, 98)
+cond = Emp<recipe=superconductor> @(26, 98)
+cap = Emp<recipe=supercapacitor> @(34, 98)
+sci = Emp<recipe=electromagnetic-science-pack> @(42, 98)
+net heavy: sea.out -> crack.in2, lytE.in1
+net water: ice1.out1, ice2.out1 -> crack.in1, sol.in1, refined.in1
+net light: crack.out1 -> cond.in1, rfuel.in1
+net solution: sol.out1 -> plate.in1, lytE.in2, sci.in2
+net lyte: lytE.out1 -> cap.in1, sci.in1

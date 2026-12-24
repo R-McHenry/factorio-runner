@@ -15,16 +15,20 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = HERE + "/out"
 D = {(0, -1): "N", (1, 0): "E", (0, 1): "S", (-1, 0): "W"}
 SIZE = {}
 for n in "assembling-machine-1 assembling-machine-2 assembling-machine-3 lab electric-mining-drill chemical-plant electric-furnace solar-panel storage-tank beacon pumpjack centrifuge".split(): SIZE[n] = (3, 3)
-SIZE.update({"stone-furnace": (2, 2), "steel-furnace": (2, 2), "roboport": (4, 4), "burner-mining-drill": (2, 2), "gun-turret": (2, 2),
+SIZE.update({"electromagnetic-plant": (4, 4), "recycler": (2, 4), "stone-furnace": (2, 2), "steel-furnace": (2, 2), "roboport": (4, 4), "burner-mining-drill": (2, 2), "gun-turret": (2, 2),
              "accumulator": (2, 2), "laser-turret": (2, 2), "substation": (2, 2), "big-electric-pole": (2, 2), "oil-refinery": (5, 5), "rocket-silo": (9, 9), "cargo-landing-pad": (8, 8), "radar": (3, 3), "decider-combinator": (1, 2), "arithmetic-combinator": (1, 2)})
 REACH = {"small-electric-pole": 7.5, "medium-electric-pole": 9, "big-electric-pole": 32, "substation": 18}
 SUPPLY = {"small-electric-pole": 2, "medium-electric-pole": 3, "big-electric-pole": 2, "substation": 9}
 
 def cells_of(name, x, y, d="N"):
     """A layout file keeps an even piece by the cell it turns about: higher x and y when it faces north, lower when south."""
-    w, h = SIZE.get(name, (1, 1)); x0 = x - w // 2; y0 = y - h // 2
-    if w % 2 == 0 and w == h: x0 += d in "ES"; y0 += d in "SW"
-    return [(i, j) for i in range(x0, x0 + w) for j in range(y0, y0 + h)]
+    w, h = SIZE.get(name, (1, 1)); q = "NESW".index(d); out = []
+    for i in range(-(w // 2), w - w // 2):
+        for j in range(-(h // 2), h - h // 2):
+            a, b = i, j
+            for _ in range(q): a, b = -b, a
+            out.append((x + a, y + b))
+    return out
 def corner(name, x0, y0, d="N"):
     """The anchor of an even piece whose lowest cell is x0, y0."""
     w, h = SIZE[name]; return x0 + w // 2 - (d in "ES"), y0 + h // 2 - (d in "SW")
@@ -136,7 +140,7 @@ class Lay:
         V = {"N": (0, -1), "E": (1, 0), "S": (0, 1), "W": (-1, 0)}; idx = {c: i for i, (c, _) in enumerate(ring.path)}; n = len(ring.path); used = set(); dens = collections.Counter()
         cut = max(1, round(n / K)); seg = lambda i: i * cut // n; key = [s.at[c] for c, _ in ring.path]; tile = lambda i: "wired" in s.e[key[i]] and s.e[key[i]]["wired"]
         for k, e in list(s.e.items()):
-            if e["ring"] != ring.name or "circuit_condition" not in e["a"] or "belt" in e["name"]: continue
+            if e["ring"] != ring.name or "circuit_condition" not in e["a"] or "belt" in e["name"] or e["a"]["circuit_condition"]["first_signal"]["type"] == "virtual": continue
             dx, dy = V[e["d"]]; m = 2 if "drill" in e["name"] else 1 if e["a"]["circuit_condition"]["comparator"] == ">" else -1; c = (e["x"] + m * dx, e["y"] + m * dy)
             if c not in idx: print("  DROPS BESIDE THE RING:", k, c); continue
             i = idx[c]
@@ -162,7 +166,7 @@ class Lay:
             e = s.e[k]; r = SUPPLY[e["name"]]
             for a in range(-r, r + 1):
                 for b in range(-r, r + 1): cov.add((e["x"] + a, e["y"] + b))
-        need = ("inserter", "assembling", "lab", "electric-mining", "chemical", "electric-furnace", "roboport", "laser", "pump", "beacon", "refinery", "silo", "radar", "centrifuge", "decider", "arithmetic")
+        need = ("recycler", "electromagnetic", "inserter", "assembling", "lab", "electric-mining", "chemical", "electric-furnace", "roboport", "laser", "pump", "beacon", "refinery", "silo", "radar", "centrifuge", "decider", "arithmetic")
         for k, e in s.e.items():
             if any(n in e["name"] for n in need) and "burner" not in e["name"] and e["name"] != "offshore-pump" and not any(c in cov for c in cells_of(e["name"], e["x"], e["y"], e["d"])): print("  NO POLE reaches", k)
     def check(s, off=()):

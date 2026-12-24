@@ -1,0 +1,77 @@
+"""Ring 6, "gold", on Fulgora: sushi out of scrap. Drills throw scrap straight into recyclers and those throw what comes out on the ring:
+twelve kinds of goods on one belt, nothing sorted. What the ring holds beyond its limit of any item goes through a voiding
+recycler, whose hands are told by wire what is over, and a quarter of what it was made of comes back: that is where plates, plastic
+and circuits come from. The drills stop while the ring is full. Fluids: fulgora.fk."""
+import sys, os
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+from sushi import *
+L = Lay(); G = Ring(L, "gold"); AM2 = "assembling-machine-2"
+X0, X1, YT, YL = -16, 44, 88, 94
+G.run([(X0, YT), (X1, YT), (X1, YL), (X0, YL)], reader=(X1, 91))
+no = ((0, YT), (1, 0), (0, -1)); so = ((0, YL), (1, 0), (0, 1)); ni = ((0, YT), (1, 0), (0, 1)); si = ((0, YL), (1, 0), (0, -1))
+G.limits.update({"iron-gear-wheel": 45, "solid-fuel": 40, "concrete": 60, "ice": 40, "steel-plate": 60, "battery": 40, "stone": 24, "advanced-circuit": 12, "copper-cable": 30, "processing-unit": 40, "low-density-structure": 12, "holmium-ore": 60,
+    "electronic-circuit": 40, "plastic-bar": 16, "copper-plate": 16, "iron-plate": 24, "stone-brick": 8, "iron-ore": 6, "copper-ore": 4, "coal": 4, "recycler": 3, "pipe": 24, "electric-engine-unit": 10})
+FULL = 640
+def dig(side, r):
+    """A recycler on cells r..r+1 with its mouth on the ring, and a drill on each side and one behind it."""
+    out, inn = G.dirs(side); up = side[2][1] < 0
+    lo = G.place(side, r, 1); hi = G.place(side, r + 1, 4); x0, y0 = min(lo[0], hi[0]), min(lo[1], hi[1])
+    L.put("recycler", x0 + (inn == "N"), y0 + (2 if inn == "N" else 1), inn, tag="gold.dig")
+    on = dict(ring="gold", wired=True, circuit_enabled=True, circuit_read_resources=False, circuit_condition=cond("signal-T", "<", FULL, "virtual"))
+    for u, v, d in ((r - 2, 3, "E"), (r + 3, 3, "W"), (r + 1, 6, inn)): L.put("electric-mining-drill", *G.place(side, u, v), d, tag="gold.dig", **on)
+    G.pole(*G.place(side, r - 1, 5))
+for r in (0, 8, 16): dig(no, r)
+for r in (0, 8): dig(so, r)
+def void(side, u):
+    """Hands on u..u+2, told by the guard's wire what is over; a recycler lying above them; three belts bring what is left back."""
+    for k in range(3):
+        L.put("fast-inserter", *G.place(side, u + k, 1), G.dirs(side)[1], tag="gold.void", ring="gold", wired=True, circuit_set_filters=True, use_filters=True)
+    x0, y0 = G.place(side, u, 3); L.put("recycler", x0 + 1, y0 + 1, "E", tag="gold.void")
+    for v in (3, 2, 1): L.put("transport-belt", *G.place(side, u + 4, v), G.dirs(side)[1], tag="gold.void")
+for u in (22, 28): void(no, u); G.pole(*G.place(no, u + 3, 1))
+void(no, 34 - 0) if "--three" in sys.argv else None
+# hands of what stands in fulgora.fk
+def wet(side, u, rec, lim=0, item=None, n=1, dx=1, kind="fast-inserter", tag=None):
+    out, inn = G.dirs(side)
+    if eats(rec): G.hand(*G.place(side, u - dx, 1), inn, kind, items=eats(rec), tag=tag or rec)
+    if n > 1: G.hand(*G.place(side, u, 1), inn, kind, items=eats(rec), tag=tag or rec)
+    if lim: G.hand(*G.place(side, u + dx, 1), out, limit=(item or rec, lim), tag=tag or rec)
+wet(no, -14, "ice-melting"); wet(no, -10, "ice-melting"); wet(no, -6, "rocket-fuel", 16)
+wet(so, -14, "holmium-plate", 24); wet(so, -10, "refined-concrete", 24); wet(so, -5, "holmium-solution", n=2)
+G.hand(18, YL + 1, "N", "inserter", items=["stone"], tag="lyte")
+for u, rec, lim in ((26, "superconductor", 14), (34, "supercapacitor", 6), (42, "electromagnetic-science-pack", 20)):
+    G.hand(u - 2, YL + 1, "N", "fast-inserter", items=eats(rec), tag=rec); G.hand(u - 1, YL + 1, "N", "fast-inserter", items=eats(rec), tag=rec); G.hand(u + 1, YL + 1, "S", limit=(rec, lim), tag=rec)
+for x in (-16, -12, -8, -3): G.pole(x, YT - 1); G.pole(x, YL + 1)
+for x in (14, 22, 30, 38): G.pole(x, YL + 1)
+L.pole(-10, 101, tag="gold.line")
+# inside: the dry makers
+def dry(side, u, rec, lim, **k): G.asm(side, u, rec, limit=lim, machine=AM2, second=True, kind="fast-inserter", tag="in." + rec, **k)
+for p in range(-14, 43, 7): G.pole(p, 91)
+dry(ni, -12, "iron-stick", 24); dry(ni, -9, "accumulator", 10);
+G.asm(ni, -5, "accumulator", limit=10, machine=AM2, second=True, kind="fast-inserter", tag="in.acc2")
+dry(ni, -2, "lightning-rod", 6)
+dry(si, 2, "electromagnetic-plant", 1); dry(si, 5, "recycler", 2); dry(si, 9, "rocket-silo", 1)
+dry(ni, 12, "electric-mining-drill", 3); dry(ni, 16, "low-density-structure", 14)
+G.guard(37, 91)
+total = L.put("arithmetic-combinator", 40, 91, tag="gold.guard", arithmetic_conditions={"first_signal": {"type": "virtual", "name": "signal-each"}, "second_constant": 0, "operation": "+", "output_signal": {"type": "virtual", "name": "signal-T"}})
+G.pole(38, 89)
+# out of the ring, into the robots' stock
+k0 = 0
+for u, it, n in ((40, "electromagnetic-science-pack", 2000), (41, "electromagnetic-plant", 5), (34, "recycler", 4), (35, "accumulator", 200), (37, "lightning-rod", 30), (38, "rocket-silo", 1), (39, "electric-mining-drill", 10)): G.tap(no, u, it, n)
+G.pole(36, YT - 1); G.pole(42, YT - 1)
+if __name__ == "__main__":
+    raw = OUT + "/fulgora_raw.fkp"
+    if "--route" in sys.argv:
+        from fk.api import *
+        force(research="none"); cat = Catalog.load(); g = read_terrain(HERE + "/fulgora_ground.txt"); off = set(g.blocking()) | set(L.at)
+        d = elaborate(HERE + "/fulgora.fk"); base = standing_layout(d); off -= {tuple(c) for e in base.entities.values() for c in base.cells(cat, e)}
+        t = asks(d); r = route(d, base, t, options=Options(keep_off=frozenset(off), effort=Scoped(Effort(lanes=True, ground=True)))); j = judge(d, r.layout, t, routed=r); print(j.verdict)
+        for f in j.findings:
+            if not f.warning: print(f.code, f.where, f.msg[:200])
+        write_layout(r.layout, raw)
+    L.take_in(raw, "gfluid"); L.wire_up(); L.even(G); L.powered()
+    rd = next(L.at[c] for c, _ in G.path if L.e[L.at[c]]["wired"])
+    L.w += [f"w 0 red {rd} {total}#in", f"w 0 red {total}#out {L.at[38, 89]}"]
+    from fk.api import read_terrain
+    L.check(read_terrain(HERE + "/fulgora_ground.txt").blocking())
+    n = L.write("fulgora"); print(dict(n)); G.report()

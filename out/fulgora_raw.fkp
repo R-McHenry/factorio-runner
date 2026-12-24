@@ -1,0 +1,131 @@
+fkp 3 fulgora
+inst cap module origin 34,98 rot 0 box -2,-2,1,1
+inst cap/m literal origin 34,98 rot 0
+inst cond module origin 26,98 rot 0 box -2,-2,1,1
+inst cond/m literal origin 26,98 rot 0
+inst crack module origin -10,104 rot 0 box -1,-1,1,1
+inst crack/m literal origin -10,104 rot 0
+inst ice1 module origin -14,85 rot 2 box -1,-1,1,1
+inst ice1/m literal origin -14,85 rot 2
+inst ice2 module origin -10,85 rot 2 box -1,-1,1,1
+inst ice2/m literal origin -10,85 rot 2
+inst lytE module origin 18,98 rot 0 box -2,-2,1,1
+inst lytE/m literal origin 18,98 rot 0
+inst plate module origin -14,97 rot 2 box -1,-1,1,1
+inst plate/m literal origin -14,97 rot 2
+inst refined module origin -10,97 rot 2 box -1,-1,1,1
+inst refined/m literal origin -10,97 rot 2
+inst rfuel module origin -6,85 rot 0 box -1,-1,1,1
+inst rfuel/m literal origin -6,85 rot 0
+inst sci module origin 42,98 rot 0 box -2,-2,1,1
+inst sci/m literal origin 42,98 rot 0
+inst sea module origin -21,98 rot 3 box 0,0,0,0
+inst sea/m literal origin -21,98 rot 3
+inst sol module origin -5,97 rot 3 box -1,-1,1,1
+inst sol/m literal origin -5,97 rot 3
+net heavy
+net light
+net lyte
+net solution
+net water
+e cap/m/m electromagnetic-plant 34,98 recipe=supercapacitor
+e cond/m/m electromagnetic-plant 26,98 recipe=superconductor
+e crack/m/m chemical-plant -10,104 recipe=heavy-oil-cracking
+e ice1/m/m chemical-plant -14,85 S recipe=ice-melting
+e ice2/m/m chemical-plant -10,85 S recipe=ice-melting
+e lytE/m/m electromagnetic-plant 18,98 recipe=electrolyte
+e plate/m/m assembling-machine-2 -14,97 S recipe=holmium-plate
+e refined/m/m assembling-machine-2 -10,97 S recipe=refined-concrete
+e rfuel/m/m assembling-machine-2 -6,85 recipe=rocket-fuel
+e sci/m/m electromagnetic-plant 42,98 recipe=electromagnetic-science-pack
+e sea/m/m offshore-pump -21,98 W
+e sol/m/m chemical-plant -5,97 W recipe=holmium-solution
+e ~heavy/g0 pipe-to-ground -9,100 E net=heavy
+e ~heavy/g1 pipe-to-ground -19,100 W net=heavy
+e ~heavy/g2 pipe-to-ground 14,100 E net=heavy
+e ~heavy/g3 pipe-to-ground 4,100 W net=heavy
+e ~heavy/g4 pipe-to-ground 3,100 E net=heavy
+e ~heavy/g5 pipe-to-ground -7,100 W net=heavy
+e ~heavy/p0 pipe -9,102 S net=heavy
+e ~heavy/p1 pipe -9,101 S net=heavy
+e ~heavy/p2 pipe -8,101 S net=heavy
+e ~heavy/p3 pipe -8,100 S net=heavy
+e ~heavy/p4 pipe -20,100 S net=heavy
+e ~heavy/p5 pipe -20,99 S net=heavy
+e ~heavy/p6 pipe -20,98 S net=heavy
+e ~heavy/p7 pipe 15,98 S net=heavy
+e ~heavy/p8 pipe 15,99 S net=heavy
+e ~heavy/p9 pipe 15,100 S net=heavy
+e ~light/g0 pipe-to-ground -7,83 net=light
+e ~light/g1 pipe-to-ground -7,92 S net=light
+e ~light/g2 pipe-to-ground -7,93 net=light
+e ~light/g3 pipe-to-ground -7,103 S net=light
+e ~light/g4 pipe-to-ground 22,104 E net=light
+e ~light/g5 pipe-to-ground 12,104 W net=light
+e ~light/g6 pipe-to-ground 11,104 E net=light
+e ~light/g7 pipe-to-ground 2,104 W net=light
+e ~light/g8 pipe-to-ground 1,104 E net=light
+e ~light/g9 pipe-to-ground -6,104 W net=light
+e ~light/p0 pipe -6,83 S net=light
+e ~light/p1 pipe -6,82 S net=light
+e ~light/p2 pipe -7,82 S net=light
+e ~light/p3 pipe -7,104 S net=light
+e ~light/p4 pipe -7,105 S net=light
+e ~light/p5 pipe -7,106 S net=light
+e ~light/p6 pipe -7,107 S net=light
+e ~light/p7 pipe -8,107 S net=light
+e ~light/p8 pipe -9,107 S net=light
+e ~light/p9 pipe -10,107 S net=light
+e ~light/p10 pipe -11,107 S net=light
+e ~light/p11 pipe -11,106 S net=light
+e ~light/p12 pipe 23,98 S net=light
+e ~light/p13 pipe 23,99 S net=light
+e ~light/p14 pipe 23,100 S net=light
+e ~light/p15 pipe 23,101 S net=light
+e ~light/p16 pipe 23,102 S net=light
+e ~light/p17 pipe 23,103 S net=light
+e ~light/p18 pipe 23,104 S net=light
+e ~lyte/g0 pipe-to-ground 30,100 E net=lyte
+e ~lyte/g1 pipe-to-ground 20,100 W net=lyte
+e ~lyte/g2 pipe-to-ground 38,100 E net=lyte
+e ~lyte/g3 pipe-to-ground 32,100 W net=lyte
+e ~lyte/p0 pipe 31,98 S net=lyte
+e ~lyte/p1 pipe 31,99 S net=lyte
+e ~lyte/p2 pipe 31,100 S net=lyte
+e ~lyte/p3 pipe 19,100 S net=lyte
+e ~lyte/p4 pipe 18,100 S net=lyte
+e ~lyte/p5 pipe 39,98 S net=lyte
+e ~lyte/p6 pipe 39,99 S net=lyte
+e ~lyte/p7 pipe 39,100 S net=lyte
+e ~water/g0 pipe-to-ground -12,96 S net=water
+e ~water/g1 pipe-to-ground -12,86 net=water
+e ~water/g2 pipe-to-ground -8,98 E net=water
+e ~water/g3 pipe-to-ground -16,98 W net=water
+e ~water/p0 pipe -9,83 S net=water
+e ~water/p1 pipe -9,82 S net=water
+e ~water/p2 pipe -10,82 S net=water
+e ~water/p3 pipe -11,82 S net=water
+e ~water/p4 pipe -12,82 S net=water
+e ~water/p5 pipe -13,82 S net=water
+e ~water/p6 pipe -13,83 S net=water
+e ~water/p7 pipe -10,99 S net=water
+e ~water/p8 pipe -11,99 S net=water
+e ~water/p9 pipe -12,99 S net=water
+e ~water/p10 pipe -12,98 S net=water
+e ~water/p11 pipe -12,97 S net=water
+e ~water/p12 pipe -12,85 S net=water
+e ~water/p13 pipe -12,84 S net=water
+e ~water/p14 pipe -12,83 S net=water
+e ~water/p15 pipe -11,102 S net=water
+e ~water/p16 pipe -11,101 S net=water
+e ~water/p17 pipe -11,100 S net=water
+e ~water/p18 pipe -7,98 S net=water
+e ~water/p19 pipe -17,98 S net=water
+e ~water/p20 pipe -17,99 S net=water
+e ~water/p21 pipe -17,100 S net=water
+e ~water/p22 pipe -17,101 S net=water
+e ~water/p23 pipe -16,101 S net=water
+e ~water/p24 pipe -15,101 S net=water
+e ~water/p25 pipe -14,101 S net=water
+e ~water/p26 pipe -13,101 S net=water
+e ~water/p27 pipe -12,101 S net=water
