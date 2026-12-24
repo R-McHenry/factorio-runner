@@ -61,3 +61,7 @@ def bring(x, y, items, inv="crafter_input"):
       for _,q in pairs(S.find_entities_filtered{{name='item-request-proxy',position=e.position,radius=1}}) do q.destroy() end local m={{}}
       for _,r in pairs{{{L}}} do local c=e.get_inventory(defines.inventory.{inv}).get_item_count(r[1]) if c<r[3] then m[#m+1]={{id={{name=r[1]}},items={{in_inventory={{{{inventory=defines.inventory.{inv},stack=r[2],count=r[3]-c}}}}}}}} end end
       if #m>0 then S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules=m}} end P('asked',#m)""")
+def staff(x, y, items):
+    """robots carry new robots into the roboport at x,y: {robot: how many more}"""
+    m = ",".join(f"{{id={{name='{k}'}},items={{in_inventory={{{{inventory=defines.inventory.roboport_robot,stack={i+3},count={n}}}}}}}}}" for i, (k, n) in enumerate(items.items()))
+    return lua(f"local e=S.find_entities_filtered{{name='roboport',position={{{x},{y}}},radius=3}}[1] if not e then P('no port') return end S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{m}}}}} P('asked')")

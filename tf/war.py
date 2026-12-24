@@ -63,7 +63,7 @@ def rearm(low=5, n=10, ammo="piercing-rounds-magazine"):
       S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{{id={{name=nm}},items={{in_inventory={{{{inventory=defines.inventory.turret_ammo,stack=0,count={n}-c}}}}}}}}}}}}
       if not S.find_logistic_network_by_position(e.position,F) then local near=false for _,r in pairs(S.find_entities_filtered{{type='roboport',force=F}}) do if math.abs(r.position.x-e.position.x)<54 and math.abs(r.position.y-e.position.y)<54 then near=true end end if not near then R[#R+1]={{e.position.x,e.position.y}} end end end end""") or []
     print("  guns that wait for the spider:", L); return L
-def arms_left(): return jl(SP + "R={math.floor(s.health),s.get_inventory(defines.inventory.spider_ammo).get_item_count()+s.get_inventory(defines.inventory.spider_trunk).get_item_count('rocket'),math.floor(s.position.x),math.floor(s.position.y)}")
+def arms_left(): return jl(SP + "R={math.floor(s.health),s.get_inventory(defines.inventory.spider_ammo).get_item_count()+s.get_inventory(defines.inventory.spider_trunk).get_item_count('rocket')+s.get_inventory(defines.inventory.spider_trunk).get_item_count('explosive-rocket'),math.floor(s.position.x),math.floor(s.position.y)}")
 def siege(nx, ny, sx, sy, r=30, keep_off=32, low=1300, maxmin=8, spare=6):
     """the spider shells a nest with rockets from beyond the worms' reach: it stands `keep_off` tiles from the nearest building of the nest,
     coming from the side of (sx,sy), moves on as they fall, and walks home when its health or its rockets run low. True when the nest is gone"""
