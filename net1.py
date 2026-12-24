@@ -12,7 +12,7 @@ def draw():
     n = layby(t, 2, names=[DEPOT, None]); N["depot"] = n[:1]; N["fuel"] = n[1:]; t.fwd(2)
     N["drop_ore"] = layby(t); t.fwd(2)
     xt = t.x + 30                                  # the tee is seen from the westbound lane: its branch goes north
-    J = tee(s, xt, WB, 12)
+    J = tee(s, xt, WB, 12, short_exit=True)
     assert J["in_far"][:2] == (t.x, E), (J["in_far"], t)
     w = J["on"]; w.fwd(2); N["load_plate"] = layby(w); w.fwd(4); N["depot"] = N["depot"] + layby(w, 1, names=[DEPOT]); back(w, (X0, WB)); w.signal()
     L = loop(w); assert (L.x, L.y, L.h) == (X0, E, 4), L

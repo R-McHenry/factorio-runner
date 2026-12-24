@@ -119,15 +119,15 @@ def loop(out, n_after=0):
     t = out.copy(); shift(t, 1, 3); t.left(4); t.fwd(2); t.left(4); shift(t, -1, 3)
     return t
 
-def tee(s, x, y, h=4):
+def tee(s, x, y, h=4, short_exit=False):
     """Junction on a main line running along h whose outgoing lane enters at (x, y); the branch leaves to the right.
     Returns dict of turtles: 'on' (main outgoing leaves), 'back' (main incoming leaves, at the near end),
     'branch' (branch outgoing leaves) and points where the other lanes must arrive: 'in_far', 'in_branch' (x, y, h)."""
     f, r = unit(h), unit(h + 4)
     P = lambda a, b: (x + f[0] * a + r[0] * b, y + f[1] * a + r[1] * b)
     def T(a, b, hh): return Turtle(s, *P(a, b), (h + hh) % 16)
-    on = T(0, 0, 0).signal(chain=True); on.fwd(30); on.signal()
-    west = T(30, -4, 8).signal(chain=True); west.fwd(30); west.signal()
+    on = T(0, 0, 0).signal(chain=True); on.fwd(30); on.signal(chain=short_exit)
+    west = T(30, -4, 8).signal(chain=True); west.fwd(30); west.signal()          # short_exit: less than a train fits behind this tee, so nobody may stop there: he would stand in the junction
     b = T(0, 0, 0); b.right(4); b.signal()
     T(26, -4, 8).left(4).fwd(4)
     n = T(17, 13, -4).signal(chain=True); n.copy().right(4)

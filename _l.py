@@ -1,2 +1,2 @@
 from s16_space import *
-r=Run(log=False); r.load("s16b"); print(r.clock(), r.lua(open("lab/_f.lua").read()))
+r=Run(); go_to(r,33,"Fuel","inactivity"); r.go(30*SEC); r.save("s16b2")

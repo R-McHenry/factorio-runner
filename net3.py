@@ -12,6 +12,11 @@ def south(y_turn=226, x_end=286, bays=3):
     s = Sheet(); N = {}; J = net2.draw()[1]["tee"]; b = J["branch"]; t = Turtle(s, b.x, b.y, b.h); t.fwd(2); N["drop_coal"] = layby(t); t.fwd(2); N["load_a"] = layby(t)
     t.signal(); lane(t, y_turn - t.y); t.right(4); t.signal(); lane(t, int(t.x) - x_end); N["load_crude"] = layby(t); t.fwd(2); r = loop(t); r.signal()
     lane(r, 370 - int(r.x)); r.left(4); r.signal(); r.fwd(6); N["drop_crude"] = layby(r); r.fwd(2); N["depot"] = layby(r, bays, names=[DEPOT] * bays); back(r, J["in_branch"][:2]); return s, N
+def depots(k=4, up=0):
+    """The southern stub as a parking place: k bays on the way down, a loop, k bays on the way back. No power, no guns: a Depot is only a name and a limit of one.
+    There must be more Depots than trains less busy stations, or an empty train rests in a Drop and the loaded one behind it waits for ever."""
+    s = Sheet(); N = {}; J = net2.draw()[1]["tee"]; b = J["branch"]; t = Turtle(s, b.x, b.y, b.h); t.fwd(2); N["down"] = layby(t, k, names=[DEPOT] * k); t.fwd(2); r = loop(t); r.signal(); r.fwd(2)
+    N["up"] = layby(r, up, names=[DEPOT] * up) if up else []; back(r, J["in_branch"][:2]); return s, N
 def yard(stops=2):
     """The home yard: a double line south out of the western loop, with stops that empty into provider chests: what the trains bring is
     then the robots' to carry. The way out leaves the loop where it heads south, the way back joins it where it heads home."""

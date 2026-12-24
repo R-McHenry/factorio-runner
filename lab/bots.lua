@@ -1,0 +1,5 @@
+local S=game.surfaces.nauvis local o={} local nets={}
+for _,p in pairs(S.find_entities_filtered{type='roboport',force='player'}) do local n=p.logistic_network local id=n and n.network_id or 0 o[#o+1]='port '..p.position.x..','..p.position.y..' net '..id..' c'..p.get_inventory(1).get_item_count('construction-robot')..' l'..p.get_inventory(1).get_item_count('logistic-robot')..' E'..math.floor(p.energy/1e6)..' charging '..p.logistic_cell.charging_robot_count..' wait '..p.logistic_cell.to_charge_robot_count nets[id]=n end
+for id,n in pairs(nets) do o[#o+1]='net '..id..' con '..n.available_construction_robots..'/'..n.all_construction_robots..' log '..n.available_logistic_robots..'/'..n.all_logistic_robots local c={} for _,b in pairs(n.logistic_robots) do local v=b.get_inventory(defines.inventory.robot_cargo) local k=v and v[1].valid_for_read and v[1].name or 'empty' c[k]=(c[k] or 0)+1 end for k,v in pairs(c) do o[#o+1]='   '..k..' '..v end end
+o[#o+1]='items con '..S.find_entities_filtered{type='roboport',position={8,8},radius=2}[1].logistic_network.get_item_count('construction-robot')
+rcon.print(table.concat(o,'\n'))

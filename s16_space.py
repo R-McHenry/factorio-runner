@@ -17,6 +17,33 @@ def hangar2(r):
     """The same for carriers: what the benches make goes into the air by itself."""
     S = Sheet2(); S.tile("storage-chest", 9, 11); S.tile("inserter", 9, 10, 8); r.lay(S, "a hangar for the carriers"); r.go(60 * SEC)
     r.say(r.lua("local c=game.surfaces.nauvis.find_entities_filtered{name='storage-chest',position={9.5,11.5},radius=.4}[1] if c then c.storage_filter='logistic-robot' end rcon.print(tostring(c))"))
+def go_to(r, train, stop, wait="empty"):
+    """A temporary stop by hand, as a player clicks it on the map."""
+    r.say("train", train, "to", stop, r.lua(f"for _,t in pairs(game.train_manager.get_trains{{}}) do if t.id=={train} then local s=t.get_schedule() local i=s.add_record{{station='{stop}',temporary=true,wait_conditions={{{{type='{wait}',compare_type='or'}}}}}} s.go_to_station(i) rcon.print(t.state) end end"))
+def depot_yard():
+    import net3; S = Sheet2(); s, N = net3.depots(); S.merge(s); return S
+ROAD_D = [(375, y) for y in (66, 80, 96, 112, 128, 144, 160, 176, 192, 205)]
+def busy(r, w, cond, why, limit, hook, every=20 * SEC):
+    t0 = r.tick
+    while not cond():
+        if r.tick - t0 > limit: r.say("GAVE UP", why); return False
+        hook(); r.study(); r.go(every)
+    r.say("ok:", why); return True
+def alarm(r, sp, w, g):
+    """The guns of the northern posts were empty and the store had no round left: first what the spider carries, then rounds from both benches, repair packs, grey packs for laser turrets."""
+    sp.unload(); g.last = 0; g.small(); r.say("guns ask", rounds(r, low=7, n=12, area=defence.HOME)); w.B.set(0, "firearm-magazine", 500, secs=90); w.B.set(101, "repair-pack", 60, secs=60); busy(r, w, lambda: r.stock("repair-pack") >= 30, "repair packs", 20 * MIN, g.small)
+    w.B.set(101, "piercing-rounds-magazine", 700, secs=60); busy(r, w, lambda: r.stock("piercing-rounds-magazine") >= 250, "rounds in store", 40 * MIN, g.small); g.heal(); g.hunt(60)
+    busy(r, w, lambda: r.stock("piercing-rounds-magazine") >= 500, "more rounds", 40 * MIN, g.small); r.save("s16b3a")
+def lasers(r, sp, w, g, n=150):
+    """Grey packs on the quad, laser turrets learnt: guns that need no carrier."""
+    r.agenda = ["laser-turret"] + [t for t in r.agenda if t != "laser-turret"]; w.want = {"grenade": n // 2, "stone-wall": n, "construction-robot": 40}; w.until(lambda: r.stock("grenade") >= n // 2 and r.stock("stone-wall") >= n, "grenades and walls", limit=60 * MIN, hook=g.small)
+    w.B.set(101, "military-science-pack", n + 10, secs=60); w.benches = [0]; w.want = {"construction-robot": 40, "logistic-robot": 30, "rocket": 300}; w.until(lambda: r.stock("military-science-pack") + r.in_labs("military-science-pack") >= n, "grey packs", limit=90 * MIN, hook=g.small); w.benches = [0, 101]; r.save("s16b3b")
+def health(r, sp, w, g):
+    """Repair packs before anything else, then the nests, then the four depots on the southern stub."""
+    w.want = {"repair-pack": 60}; w.until(lambda: r.stock("repair-pack") >= 30, "repair packs", limit=60 * MIN, hook=g.small); g.hunt(90); r.save("s16b3"); parking(r, sp, w, g)
+def parking(r, sp, w, g):
+    S = depot_yard(); g.sites += [(375, 100), (375, 160)]; g.heal(2000); r.lay(S, "four more depots"); need = Counter(bill(S)); w.want = {k: n + 20 for k, n in need.items()}; w.until(lambda: not {k for k, n in need.items() if r.stock(k) < n}, "parts for the depots", limit=60 * MIN)
+    crew(r, sp); sp.load(dict(need), limit=10 * MIN); sp.walk((404, 60)); sp.build(ROAD_D); r.say("lacking", lost(r, S)[:9]); sp.crew_in(); g.sheets["depots"] = depot_yard; g.road = g.road + ROAD_D; g.__dict__.pop("_d", None); r.save("s16b4")
 def crafted(r): return r.lua(f"local s=game.surfaces.nauvis.find_entities_filtered{{type='rocket-silo',position={{{SILO[0]}.5,{SILO[1]}.5}},radius=2}}[1] rcon.print(s.rocket_silo_status==defines.rocket_silo_status.rocket_ready and 1 or 0)") == "1"
 def cargo(r): return r.js(f"local s=game.surfaces.nauvis.find_entities_filtered{{type='rocket-silo',position={{{SILO[0]}.5,{SILO[1]}.5}},radius=2}}[1] local o={{_=0}} local c=s.get_inventory(defines.inventory.rocket_silo_attached_cargo_unit) for _,q in pairs(c and c.get_contents() or {{}}) do o[q.name]=q.count end return o")
 def aboard(r, load, limit=20 * MIN):
@@ -63,9 +90,9 @@ def send(r, load, name="Ring"):
     if not aboard(r, load): r.say("aboard only", cargo(r))
     r.say("launch", cargo(r), r.lua(f"local s=game.surfaces.nauvis.find_entities_filtered{{type='rocket-silo',position={{{SILO[0]}.5,{SILO[1]}.5}},radius=2}}[1] local p for _,q in pairs(game.forces.player.platforms) do if q.name=='{name}' then p=q end end rcon.print(tostring(s.launch_rocket({{type=defines.cargo_destination.station,station=p.hub}})))"))
 def hub(r): return r.js("local p for _,q in pairs(game.forces.player.platforms) do p=q end local o={_=0} for _,q in pairs(p.hub.get_inventory(defines.inventory.hub_main).get_contents()) do o[q.name]=q.count end for _,e in pairs(p.surface.find_entities_filtered{name='entity-ghost'}) do o._=o._+1 end return o")
-def orbit(r, sp, w, g):
-    ring(r)
-    for i, load in enumerate(LOADS):
+def orbit(r, sp, w, g, start=0):
+    if start == 0 and hub(r)['_'] == 0: ring(r)
+    for i, load in list(enumerate(LOADS))[start:]:
         have = {k for k in r.js("local o={_=1} for n,x in pairs(game.forces.player.recipes) do if x.enabled then o[n]=1 end end return o")}
         w.want = {k: n for l in LOADS[i:] for k, n in l.items() if k in have or k == "inserter"}; w.want["space-platform-foundation"] = sum(l.get("space-platform-foundation", 0) for l in LOADS[i:]) ; w.want.pop("iron-plate", None); w.want.update({"construction-robot": 4, "logistic-robot": 4})
         w.until(lambda: crafted(r) and all(r.stock(k) >= n for k, n in load.items()), f"load {i + 1} and its rocket", limit=300 * MIN, hook=g.look); send(r, load); r.go(90 * SEC); rules(r); r.say("hub", hub(r)); r.save(f"s16c{i}")
@@ -75,4 +102,8 @@ def first(r, sp, w, g):
 if __name__ == "__main__":
     a = sys.argv[1] if len(sys.argv) > 1 else "s15c"; r, sp, w, g = begin16(a)
     if a == "s15c": first(r, sp, w, g); a = "s16a"
-    if a in ("s16a", "s16b"): orbit(r, sp, w, g)
+    if a == "s16b2": go_to(r, 33, "Fuel", "inactivity") if len(sys.argv) > 2 else None; alarm(r, sp, w, g); a = "s16b3a"
+    if a == "s16b3a": lasers(r, sp, w, g); a = "s16b3b"
+    if a == "s16b3b": health(r, sp, w, g); a = "s16b4"
+    if a == "s16b3": parking(r, sp, w, g); a = "s16b4"
+    if a in ("s16b4", "s16c0", "s16c1"): g.sheets["depots"] = depot_yard; g.road = g.road + ROAD_D; g.sites += [(375, 100), (375, 160)]; orbit(r, sp, w, g, {"s16c0": 1, "s16c1": 2}.get(a, 0))
